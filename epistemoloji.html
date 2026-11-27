@@ -40,7 +40,9 @@ body.app-page canvas.ep-canvas{display:block;width:100%;height:auto;aspect-ratio
 .ep-tcase .res b.y{color:var(--accent)}.ep-tcase .res b.n{color:var(--danger)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ep-intro,.ep-grid,.ep-cards,.ep-nodes{grid-template-columns:1fr}.ep-panel{padding:14px}.ep-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.ep-prop{grid-template-columns:auto minmax(0,1fr)}.ep-prop select{grid-column:1/-1}.ep-tri{grid-template-columns:1fr}body.app-page canvas.ep-canvas{aspect-ratio:1.45}}
-</style></head>
+</style>
+<link rel="stylesheet" href="shared/workshop-response.css">
+</head>
 <body class="app-page" data-page="epistemoloji"><main class="app-content"><h1>Epistemoloji: Bilgi Felsefesi</h1><p class="hint">Bir şeyi bildiğini ne zaman söyleyebilirsin? Doğru tahmin etmek yetmez, iyi gerekçe de her zaman yetmez. Vakaları kendin yargıla, şüphecinin argümanında hangi öncülü bırakacağını seç, gerekçe zincirini kur ve tümevarımın bilmecelerini Bayes kuralıyla sına.</p>
 
 <section class="ep-intro" aria-label="Alanın temel soruları"><article><h2>Üç soru</h2><p>Epistemoloji bilginin ne olduğunu, herhangi bir şey bilip bilmediğimizi ve inançlarımızın nasıl gerekçelendiğini sorar. “Bilgi” burada bir öğrenme ürünü değil, bir kişiyle bir önerme arasındaki ilişkidir: “Ayşe yağmur yağdığını biliyor.”</p></article><article><h2>Alan nasıl bilir?</h2><p>Kavram çözümlemesi önerir (“bilgi = …”), karşı örnek çürütür. Düşünce deneyleri ve onlar hakkındaki sezgiler veri gibi kullanılır; olasılık kuramı gibi biçimsel araçlar da kanıtın inancı nasıl değiştirmesi gerektiğini modeller. Sezgilerin ne kadar güvenilir olduğu ise ayrı bir tartışmadır.</p></article><article><h2>Bir ad karışıklığı</h2><p>Bu sayfadaki bilgi, Shannon'ın <a href="bilgi-kurami-ve-sikistirma.html">bilgi kuramındaki</a> ölçülebilir bilgi (entropi, bit) değildir. Argümanların biçimi için <a href="mantik-ve-argumantasyon.html">mantık</a>, Bayes kuralının hesabı için <a href="bayes-olasilik.html">Bayes ve koşullu olasılık</a> sayfasına bak.</p></article></section>
@@ -193,6 +195,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="ep-note" style="margin-bottom:12px">Coady (1992) bu kutunun gerçekte işaretlenemeyeceğini savunur: tanıklığın genel güvenilirliğini sınamak için bile başkalarının raporlarına dayanırız. Her vakada dinleyicinin inanmakta gerekçeli olup olmadığına karar ver; sayfa dört görüşün yargısını gösterir.</p>
 <div class="ep-stats" aria-live="polite"><div class="ep-stat"><small>Yargıladığın vaka</small><strong id="tsAnswered"></strong></div><div class="ep-stat"><small>Yargılarına en uygun görüş</small><strong id="tsBest"></strong></div></div>
 <div id="tsCases"></div>
+<p class="ep-note"><a href="#taniklik-atolyesi">İki tanığın sözüne ne zaman güvenirsin? Kendi ölçütünü yaz.</a></p>
 <section class="ep-sec"><h2>Akran anlaşmazlığı</h2>
 <p class="ep-note" style="margin-bottom:12px">İki kişi aynı kanıta bakıyor, eşit derecede yetkinler (epistemik akran) ve farklı sonuca varıyorlar. Christensen'in (2007) restoran hesabı örneği: beş kişi hesabı %20 bahşişle eşit bölüyor; sen kişi başına 43 dolar buluyorsun, matematikte senin kadar iyi arkadaşın 45 dolar. Ne yapmalısın?</p>
 <div class="ep-grid"><div>
@@ -211,12 +214,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="ep-note" style="margin-top:12px">Toplumsal epistemoloji bunun ötesine geçer: Hardwig (1985) bilimsel bilginin kaçınılmaz olarak başkalarına güvene dayandığını savundu; Goldman (2001) uzman olmayanın birbiriyle çelişen uzmanlardan hangisine güveneceğini nasıl seçebileceğini sordu.</p></section>
 </section>
 
+<section class="workshop-response" id="taniklik-atolyesi" data-lesson-workshop aria-labelledby="taniklik-baslik">
+  <h2 id="taniklik-baslik">İki tanık, kaç kaynak?</h2>
+  <p>Ada, derse girmeden önce iki ayrı mesaj alıyor. Ece de Can da “Bugünkü ders Ekin Salonu’nda” diyor. İkisi de daha önce Ada’ya doğru salonu tarif etmiş. Ada onlara inanıyor. O gün ders gerçekten Ekin Salonu’nda yapılıyor.</p>
+  <form>
+    <label for="taniklik-yargi">Mesajları okuduğu anda Ada dersin yerini biliyor mu?</label>
+    <select id="taniklik-yargi" name="yargi" data-answer-label="İlk yargın" required>
+      <option value="">Yargını seç</option>
+      <option value="bilir">Ada dersin yerini biliyor.</option>
+      <option value="yetmez">Bu iki mesaj bilgi için yetersiz.</option>
+      <option value="askida">Yargımı şimdilik askıya alıyorum.</option>
+    </select>
+    <label for="taniklik-olcut">Senin için hangi ayrıntı belirleyici? Bu örnekte kullandığın ölçütü bir cümleyle yaz.</label>
+    <textarea id="taniklik-olcut" name="olcut" rows="3" maxlength="1200" data-answer-label="Bilgi için ölçütün" required></textarea>
+    <button type="submit" class="app-btn-ghost">Yargımı kaydet ve iki olasılığı aç</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button id="taniklik-vakalari" type="button" class="app-btn-ghost">Diğer tanıklık vakalarını incele</button>
+  </div>
+</section>
+
 <details class="ep-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/knowledge-analysis/" rel="noopener">The Analysis of Knowledge</a>, <a href="https://plato.stanford.edu/entries/skepticism/" rel="noopener">Skepticism</a>, <a href="https://plato.stanford.edu/entries/justep-foundational/" rel="noopener">Foundationalist Theories of Epistemic Justification</a>, <a href="https://plato.stanford.edu/entries/justep-coherence/" rel="noopener">Coherentist Theories of Epistemic Justification</a>, <a href="https://plato.stanford.edu/entries/justep-intext/" rel="noopener">Internalist vs. Externalist Conceptions of Epistemic Justification</a>, <a href="https://plato.stanford.edu/entries/induction-problem/" rel="noopener">The Problem of Induction</a>, <a href="https://plato.stanford.edu/entries/confirmation/" rel="noopener">Confirmation</a>, <a href="https://plato.stanford.edu/entries/epistemology-bayesian/" rel="noopener">Bayesian Epistemology</a>, <a href="https://plato.stanford.edu/entries/testimony-episprob/" rel="noopener">Epistemological Problems of Testimony</a>, <a href="https://plato.stanford.edu/entries/disagreement/" rel="noopener">Disagreement</a>.</li>
 <li>Internet Encyclopedia of Philosophy: <a href="https://iep.utm.edu/gettier/" rel="noopener">Gettier Problems</a>, <a href="https://iep.utm.edu/brainvat/" rel="noopener">Brains in Vats</a>.</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Raven_paradox" rel="noopener">Raven paradox</a>, <a href="https://en.wikipedia.org/wiki/New_riddle_of_induction" rel="noopener">New riddle of induction</a>, <a href="https://en.wikipedia.org/wiki/Here_is_one_hand" rel="noopener">Here is one hand</a>, <a href="https://en.wikipedia.org/wiki/M%C3%BCnchhausen_trilemma" rel="noopener">Münchhausen trilemma</a>, <a href="https://en.wikipedia.org/wiki/Dream_argument" rel="noopener">Dream argument</a>.</li>
 </ul><p class="ep-note">Vaka metinleri sayfanın kendi anlatımıdır. Durmuş saat, piyango ve kavanoz beyni vakaları ile tanıklık vakalarındaki özellik atamaları (gerekçeli mi, güvenli mi…) literatürde tartışılan yorumların sayfa tarafından seçilmiş bir okumasıdır; tartışmalı olanlar vakada belirtilir. Kuzgun dünyalarındaki sayılar öğretim değerleridir; Good'un 1967 örneğindeki kuzgun sayıları kaynaktaki gibidir; kaynağın renk belirtmediği “bir milyon başka kuş” sayfada siyah olmayan, kuzgun olmayan hücreye konmuştur.</p></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -573,6 +597,22 @@ function updateDg(){const me=+$('dgMe').value,pe=+$('dgPeer').value,w=+$('dgW').
 ['dgMe','dgPeer','dgW'].forEach(id=>$(id).addEventListener('input',updateDg));$('dgSteadfast').onclick=()=>{$('dgW').value=0;updateDg();};$('dgEqual').onclick=()=>{$('dgW').value=0.5;updateDg();};$('dgDefer').onclick=()=>{$('dgW').value=1;updateDg();};
 function resetTs(){for(const k of Object.keys(tsAns))delete tsAns[k];$('tsGlobal').checked=false;$('dgMe').value=0.9;$('dgPeer').value=0.1;$('dgW').value=0.5;updateTs();updateDg();}
 $('taniklikReset').onclick=resetTs;
+
+window.AcelyaWorkshopResponse.mount($('taniklik-atolyesi'), {
+  compare({ yargi }) {
+    const questions = {
+      bilir: 'İkinci durumda da “biliyor” der miydin? Eski duyuruyu güvenilir bir kaynaktan duymak ölçütünü karşılıyor mu?',
+      yetmez: 'İlk durumda da mesajlar yetersiz mi? Ada’nın gerçekten birbirinden bağımsız iki tanığı olduğunu öğrenmesi yargını değiştirir miydi?',
+      askida: 'Ada, Ece ile Can’a tek bir soru sorabilseydi ne sormalıydı? Hangi yanıt yargını bir yönde değiştirirdi?',
+    };
+    return [
+      { label: 'İki ayrı gözlem', text: 'İlk olasılıkta Ece salona girip öğretmenin derse başladığını görüyor. Can başka bir kapıdan aynı dersi görüp Ada’ya yazıyor. Biri salonu karıştırsa ötekinin de aynı hataya düşmesi gerekmez.' },
+      { label: 'Tek bir söylenti', text: 'İkinci olasılıkta Ece geçen haftanın duyurusunu bugün için geçerli sanıyor. Can salonu Ece’den duyup Ada’ya yazıyor. Öğretmen bu sabah tesadüfen yine Ekin Salonu’nu seçmiş. Mesajların ikisi de doğru çıkıyor ama aynı eski duyuruya dayanıyor.' },
+      { label: 'Ölçütünü yeniden sına', text: questions[yargi] },
+    ];
+  },
+});
+$('taniklik-vakalari').addEventListener('click', () => show('taniklik', true));
 
 /* ortak */
 function reset(k){({bilgi:resetBilgi,supheci:resetSk,gerekce:resetRg,tumevarim:resetTv,taniklik:resetTs})[k]();}

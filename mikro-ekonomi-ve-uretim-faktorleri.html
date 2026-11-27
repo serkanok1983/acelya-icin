@@ -6,6 +6,7 @@
 <title>Mikro Ekonomi: Piyasa Dengesi, Tüketici ve Firma</title>
 <meta name="description" content="Arz ve talep doğrularını kaydır, artıkları ve vergi kamasını ölç; bütçe doğrusu üzerinde en iyi sepeti ara, fiyat değişimini ikame ve gelir etkisine ayır; üretim fonksiyonundan maliyet eğrilerini türet ve kapanma fiyatını bul.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .mk-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -227,6 +228,27 @@ body.app-page canvas.mk-canvas.mk-tall{aspect-ratio:.85}
 </div>
 </section>
 
+<section id="vergi-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="vergi-baslik">
+  <h2 id="vergi-baslik">12 TL verginin kaçı etikete yansır?</h2>
+  <p>İki pazarda da bir defter 60 TL’ye satılıyor ve günde 40 defter el değiştiriyor. Satıcıların her defter için 12 TL vergi ödemesi gerekecek. İki pazarda satıcılar fiyat değişince aynı tepkiyi veriyor. Alıcıların başka bir deftere geçme isteği ise farklı.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>A pazarı · Çok alternatif var</figcaption><p>Etiket 2 TL yükselirse alıcılar toplam 4 defter daha az istiyor.</p></figure>
+    <figure><figcaption>B pazarı · Az alternatif var</figcaption><p>Etiket 2 TL yükselirse alıcılar toplam 1 defter daha az istiyor.</p></figure>
+  </div>
+  <p>Her iki pazarda da satıcının eline geçen tutar 1 TL azalırsa satıcılar toplam 1 defter daha az sunuyor. Bu tepkilerin doğrusal kaldığını varsay. Vergiden sonra alıcının ödediği fiyatın kaç TL artacağını tahmin et.</p>
+  <form>
+    <label for="vergi-a">A pazarında beklediğin artış (TL)</label>
+    <input id="vergi-a" name="a" type="text" inputmode="decimal" pattern="[0-9]+([,.][0-9]{1,2})?" maxlength="12" required data-answer-label="A pazarı için tahminin (TL)">
+    <label for="vergi-b">B pazarında beklediğin artış (TL)</label>
+    <input id="vergi-b" name="b" type="text" inputmode="decimal" pattern="[0-9]+([,.][0-9]{1,2})?" maxlength="12" required data-answer-label="B pazarı için tahminin (TL)">
+    <button type="submit" class="app-btn-ghost">Tahminlerimi kaydet ve fiyatları karşılaştır</button>
+  </form>
+  <div class="mk-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-pazar="a">A pazarını grafikte aç</button>
+    <button type="button" class="app-btn-ghost" data-pazar="b">B pazarını grafikte aç</button>
+  </div>
+</section>
+
 <details class="mk-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Bu sayfadaki üç sekme de neoklasik ders kitabı modelleridir: tam rekabet, tam bilgi, kendi faydasını ya da kârını en büyük yapan karar vericiler. Modeller bir düşünme aracıdır; gerçek piyasalarda piyasa gücü, eksik bilgi, dışsallıklar, işlem maliyetleri ve davranışsal sapmalar sonucu değiştirebilir. Davranışsal iktisat, kurumsal iktisat ve başka okullar bu varsayımları farklı ölçülerde eleştirir. Sayfa hiçbir politika için “doğru” ya da “yanlış” hükmü vermez; yalnız modelin kendi içinde ne söylediğini ölçer. Bütün sayılar öğretim değeridir; hiçbir ülkenin ya da tarihin verisi değildir.</p>
 <p>Sayı biçimi: ondalık virgül, binlik ayırıcı nokta (1.250,5), eksi değerlerde eksi işareti (−60). Farklar kurama göre yüzde olarak yazılır. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
@@ -237,6 +259,7 @@ body.app-page canvas.mk-canvas.mk-tall{aspect-ratio:.85}
 </ul>
 </details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -481,6 +504,35 @@ $('mTax40').onclick=()=>values({...defaults.market,mMode:'tax',mT:40});
 $('mCeil').onclick=()=>values({...defaults.market,mMode:'ceiling',mPc:50});
 $('mFloor').onclick=()=>values({...defaults.market,mMode:'floor',mPc:90});
 $('mInel').onclick=()=>values({...defaults.market,mB:3,mMode:'tax',mT:20});
+const taxWorkshop = $('vergi-atolyesi');
+const taxMarkets = { a: { a: 80, b: 0.5 }, b: { a: 140, b: 2 } };
+function taxScenario(id) {
+  return { ...taxMarkets[id], c: 20, d: 1, mode: 'tax', t: 12 };
+}
+window.AcelyaWorkshopResponse.mount(taxWorkshop, {
+  compare(answers) {
+    const prices = Object.keys(taxMarkets).map(id => {
+      const { free, iv } = market(taxScenario(id));
+      const rise = iv.Pb - free.P;
+      const gap = Math.round(100 * (rise - Number(answers[id].replace(',', '.')))) / 100;
+      const comparison = gap === 0 ? 'Tahminin modelle örtüşüyor.' :
+        `Artış tahmininden ${fmt(Math.abs(gap))} TL ${gap > 0 ? 'fazla' : 'az'}.`;
+      return {
+        label: id.toUpperCase() + ' pazarında fiyat',
+        text: `Alıcı ${fmt(iv.Pb)} TL ödüyor. Satıcıya vergiden sonra ${fmt(iv.Psell)} TL kalıyor. Etiket ${fmt(rise)} TL arttı. ${comparison}`,
+      };
+    });
+    return [...prices, { label: 'İki fiyat neden ayrıldı?', text: 'A pazarında küçük bir zam daha çok alıcıyı başka defterlere yöneltiyor. Satıcı burada verginin daha büyük bölümünü üstleniyor. B pazarında alıcıların miktarı fiyata daha az tepki verdiği için verginin daha büyük bölümü etikete yansıyor.' }];
+  },
+});
+for (const button of taxWorkshop.querySelectorAll('[data-pazar]')) {
+  button.addEventListener('click', () => {
+    const cfg = taxScenario(button.dataset.pazar);
+    tab('market');
+    values({ mA: cfg.a, mB: cfg.b, mC: cfg.c, mD: cfg.d, mMode: cfg.mode, mT: cfg.t });
+    $('tab-market').focus();
+  });
+}
 $('uRise').onclick=()=>values({...defaults.consumer,uPx2:8});
 $('uSubs').onclick=()=>values({...defaults.consumer,uType:'subs'});
 $('uComp').onclick=()=>values({...defaults.consumer,uType:'comp'});

@@ -6,11 +6,13 @@
 <title>Besin Ağı ve Enerji Akışı Laboratuvarı</title>
 <meta name="description" content="Bir çayır besin ağında enerji yollarını izle, trofik aktarım verimini hesapla ve bir canlı grubu çıkarıldığında üreticilere bağlı kalan yolları karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <style>
 body.app-page .app-content{max-width:1160px;padding-bottom:36px}.eco-lab{--leaf:#88d3a2;--ochre:#edba72;--clay:#f18d78;--eco-paper:#101d22}[data-theme="light"] .eco-lab{--leaf:#287149;--ochre:#94601e;--clay:#b53f32;--eco-paper:#f3f7f2}.eco-lab *{box-sizing:border-box}.eco-kicker{margin:28px 0 8px;color:var(--leaf);font-size:.78rem;font-weight:600;letter-spacing:.12em}.eco-lab h1{max-width:780px;margin:0 0 12px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.035em}.eco-lab .hint{max-width:780px;margin-bottom:24px;line-height:1.65}.eco-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:5px;border:1px solid var(--border);border-radius:12px;background:var(--bg-panel)}.eco-tabs button{flex:1 1 170px;min-height:45px;border:0;border-radius:8px;padding:10px 14px;background:transparent;color:var(--text-muted);font:inherit;cursor:pointer}.eco-tabs button[aria-selected="true"]{background:var(--leaf);color:#10271a;font-weight:600}[data-theme="light"] .eco-tabs button[aria-selected="true"]{color:white}.eco-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:16px;align-items:start}.eco-stage,.eco-panel,.eco-note,.eco-budget{min-width:0;border:1px solid var(--border);border-radius:14px;background:var(--bg-card)}.eco-stage{overflow:hidden}.eco-stage-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:15px 18px;border-bottom:1px solid var(--border)}.eco-stage-head h2,.eco-panel h2,.eco-note h2,.eco-budget h2{margin:0;font-size:1.05rem;font-weight:600}.eco-stage-head span{color:var(--text-muted);font-size:.8rem}body.app-page canvas.eco-canvas{display:block;width:100%;height:450px;background:var(--eco-paper)}#webCanvas{cursor:pointer}#energyCanvas{height:330px}#removalCanvas{height:430px}.eco-caption{margin:0;padding:14px 18px;border-top:1px solid var(--border);font-size:.84rem;color:var(--text-muted);line-height:1.55}.eco-panel{padding:18px;display:grid;gap:17px}.eco-panel h2{color:var(--leaf)}.eco-field{display:grid;gap:7px;min-width:0}.eco-field label{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;font-weight:500}.eco-field output{color:var(--leaf);font-variant-numeric:tabular-nums;white-space:nowrap}.eco-field select{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg-input);color:var(--text);font:inherit}.eco-field input[type="range"]{width:100%;accent-color:var(--leaf);margin:0}.eco-controls{display:flex;flex-wrap:wrap;gap:7px}.eco-controls button{padding:9px 12px;min-height:40px;border:1px solid var(--border);border-radius:7px;font:inherit;font-size:.82rem;background:var(--bg-input);color:var(--text);cursor:pointer}.eco-controls button:hover{border-color:var(--leaf)}.eco-small{margin:0;color:var(--text-muted);font-size:.83rem;line-height:1.6}.eco-selection{border-top:1px solid var(--border);padding-top:14px}.eco-selection h3{margin:0 0 6px;font-size:1.08rem}.eco-selection p{margin:0;font-size:.87rem;line-height:1.6}.eco-detail{margin:13px 0 0;padding:0 0 0 18px;font-size:.83rem;line-height:1.65;overflow-wrap:anywhere}.eco-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.eco-stat{padding:13px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;min-width:0}.eco-stat small{display:block;color:var(--text-muted);font-size:.76rem;line-height:1.4}.eco-stat strong{display:block;margin-top:5px;font-size:1.35rem;color:var(--leaf);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.eco-note{margin-top:16px;padding:18px}.eco-note p{margin:9px 0 0;font-size:.87rem;line-height:1.65}.eco-note a,.eco-sources a{color:var(--leaf)}.eco-note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.eco-cycle{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:.8rem}.eco-cycle span{padding:7px 9px;background:var(--bg-input);border-radius:6px}.eco-cycle b{color:var(--ochre)}.eco-budget{margin-top:16px;padding:18px}.eco-table-wrap{width:100%;overflow-x:auto;margin-top:12px}.eco-table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}.eco-table th,.eco-table td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right;line-height:1.4}.eco-table th:first-child,.eco-table td:first-child{text-align:left}.eco-table th{color:var(--text-muted);font-size:.76rem;font-weight:500}.eco-table caption{text-align:left;font-size:.8rem;color:var(--text-muted);margin-bottom:6px}.eco-status{margin:13px 0 0;font-size:.85rem;line-height:1.65}.eco-formula{padding:12px;background:var(--bg-input);border-left:3px solid var(--leaf);border-radius:6px;font-size:.9rem;line-height:1.7}.eco-sources{margin-top:24px;border-top:1px solid var(--border);padding-top:16px;color:var(--text-muted);font-size:.8rem;line-height:1.8}.eco-sources summary{cursor:pointer;color:var(--text);font-size:.9rem}.eco-sources ul{margin:10px 0 0;padding-left:20px}
 @media(max-width:760px){.eco-grid,.eco-note-grid{grid-template-columns:1fr}.eco-lab h1{font-size:2.2rem}body.app-page canvas.eco-canvas{height:430px}.eco-stage-head{padding:13px}}@media(max-width:420px){.eco-stats{gap:6px}.eco-stat{padding:10px 8px}.eco-stat strong{font-size:1.15rem}.eco-panel,.eco-note,.eco-budget{padding:14px}.eco-table th,.eco-table td{padding:9px 4px;font-size:.75rem}}
 </style>
 <script src="shared/app.js"></script>
+<script src="shared/workshop-response.js"></script>
 </head>
 <body class="app-page" data-page="besin-agi">
 <div class="app-content eco-lab">
@@ -77,6 +79,27 @@ body.app-page .app-content{max-width:1160px;padding-bottom:36px}.eco-lab{--leaf:
 </aside></div>
 <div class="eco-budget"><h2>Önce ve sonra: kaynağa erişim</h2><div class="eco-table-wrap"><table class="eco-table"><caption>“Yol”, bu modelde bir üreticiden başlayan, ok yönünde ilerleyen farklı düğüm dizisidir.</caption><thead><tr><th scope="col">Canlı grubu</th><th scope="col">Önce</th><th scope="col">Sonra</th><th scope="col">Durum</th></tr></thead><tbody id="removalRows"></tbody></table></div><p id="removalStatus" class="eco-status" aria-live="polite" aria-atomic="true"></p></div>
 <article class="eco-note"><h2>İki soru, iki farklı model.</h2><p>“Üreticiden baykuşa hâlâ bir yol var mı?” sorusu çizgeyle cevaplanır. “Baykuş sayısı artar mı, azalır mı?” sorusu için tüketim hızları, kaynak sınırlaması, üreme, ölüm ve başka etkiler gerekir. Dinamik bir modelle çalışmak için <a href="av-avci-lotka-volterra.html">Av–Avcı Laboratuvarı</a>'na geçebilirsin; orada da sonuçlar modelin varsayımlarına bağlıdır.</p></article>
+</section>
+<section id="baykus-yollari" class="workshop-response" data-lesson-workshop aria-labelledby="baykus-yollari-baslik">
+  <h2 id="baykus-yollari-baslik">Baykuşa kaç yol kalır?</h2>
+  <p>Çayırda otlar tarla faresini besliyor. Çekirge hem otlarla hem yoncayla besleniyor. Kurbağa çekirgeyi yiyor. Yılanın besinleri fare ile kurbağa, baykuşunki fare ile yılan.</p>
+  <p>Ağın iki kopyasını düşün. Birinden tarla faresini, ötekinden çekirgeyi çıkar. Her kopyada bir bitkiden başlayıp baykuşa kadar giden farklı yolları izle.</p>
+  <form>
+    <label for="baykus-tahmin">Hangi kopyada baykuşa daha çok besin yolu kalır?</label>
+    <select id="baykus-tahmin" name="yol" required data-answer-label="Tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="fare">Tarla faresi çıkarılan ağda</option>
+      <option value="cekirge">Çekirge çıkarılan ağda</option>
+      <option value="esit">İkisinde de eşit sayıda yol kalır</option>
+    </select>
+    <label for="baykus-gerekce">Tahminini yaparken hangi besin yolunu izledin?</label>
+    <textarea id="baykus-gerekce" name="gerekce" required rows="2" maxlength="1000" data-answer-label="İzlediğin yol"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve yolları say</button>
+  </form>
+  <div class="eco-controls" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" id="inspectWithoutMouse">Faresiz ağı incele</button>
+    <button type="button" class="app-btn-ghost" id="inspectWithoutGrasshopper">Çekirgesiz ağı incele</button>
+  </div>
 </section>
 <details class="eco-sources"><summary>Modelin dayanakları ve sınırları</summary><ul>
 <li><a href="https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems" target="_blank" rel="noopener">OpenStax Biology 2e · 46.1 Ecology of Ecosystems</a> — zincir, ağ ve model türleri. Buradaki sekiz düğümlü ağ özgün bir öğretim örneğidir.</li>
@@ -217,7 +240,40 @@ body.app-page .app-content{max-width:1160px;padding-bottom:36px}.eco-lab{--leaf:
   ui.node.addEventListener("change",updateWeb);ui.view.addEventListener("change",updateWeb);$("owlPaths").addEventListener("click",()=>{ui.node.value="baykus";ui.view.value="ancestors";updateWeb();});$("webReset").addEventListener("click",()=>{ui.node.value="kurbaga";ui.view.value="food";updateWeb();});
   $("webCanvas").addEventListener("pointerdown",event=>{const rect=event.currentTarget.getBoundingClientRect(),positions=nodeLayout(rect.width,rect.height),x=event.clientX-rect.left,y=event.clientY-rect.top,hit=NODES.find(n=>Math.hypot(x-positions[n.id].x,y-positions[n.id].y)<=positions[n.id].r+8);if(hit){ui.node.value=hit.id;updateWeb();}});
   [ui.production,...ui.efficiencies].forEach(el=>el.addEventListener("input",updateEnergy));$("efficiency20").addEventListener("click",()=>{ui.efficiencies.forEach(el=>el.value="20");updateEnergy();});$("energyReset").addEventListener("click",()=>{ui.production.value="10000";ui.efficiencies.forEach(el=>el.value="10");updateEnergy();});
-  [ui.remove,ui.target].forEach(el=>el.addEventListener("change",updateRemoval));$("removeGrasshopper").addEventListener("click",()=>{ui.remove.value="cekirge";ui.target.value="baykus";updateRemoval();});$("removeMouse").addEventListener("click",()=>{ui.remove.value="fare";ui.target.value="baykus";updateRemoval();});$("removalReset").addEventListener("click",()=>{ui.remove.value="none";ui.target.value="baykus";updateRemoval();});
+  [ui.remove,ui.target].forEach(el=>el.addEventListener("change",updateRemoval));
+  function showOwlPathsWithout(removed) {
+    ui.remove.value = removed;
+    ui.target.value = "baykus";
+    updateRemoval();
+  }
+  $("removeGrasshopper").addEventListener("click", () => showOwlPathsWithout("cekirge"));
+  $("removeMouse").addEventListener("click", () => showOwlPathsWithout("fare"));
+  $("removalReset").addEventListener("click", () => showOwlPathsWithout("none"));
+  function inspectOwlPaths(removed) {
+    selectTab(2, true);
+    showOwlPathsWithout(removed);
+  }
+  $("inspectWithoutMouse").addEventListener("click", () => inspectOwlPaths("fare"));
+  $("inspectWithoutGrasshopper").addEventListener("click", () => inspectOwlPaths("cekirge"));
+
+  window.AcelyaWorkshopResponse.mount($("baykus-yollari"), {
+    compare(answers) {
+      const withoutMouse = pathsTo("baykus", "fare");
+      const withoutGrasshopper = pathsTo("baykus", "cekirge");
+      const outcomes = {
+        fare: withoutMouse.length > withoutGrasshopper.length,
+        cekirge: withoutGrasshopper.length > withoutMouse.length,
+        esit: withoutMouse.length === withoutGrasshopper.length,
+      };
+      const list = paths => [`${paths.length} yol kalır.`, ...paths.map(labelPath)].join("\n");
+      return [
+        { label: "Başlangıç ağı", text: `Üreticilerden baykuşa ${pathsTo("baykus").length} yol var. ${outcomes[answers.yol] ? "Tahminin iki ağın sayımıyla örtüşüyor." : "Tahminini aşağıdaki yollarla karşılaştır."}` },
+        { label: "Tarla faresi çıkarılınca", text: list(withoutMouse) },
+        { label: "Çekirge çıkarılınca", text: list(withoutGrasshopper) },
+        { label: "Kurbağaya bak", text: `Tarla faresi çıkarılınca kurbağaya ${pathsTo("kurbaga", "fare").length} yol kalır. Çekirge çıkarılınca bu sayı ${pathsTo("kurbaga", "cekirge").length} olur. İki üretici de kurbağaya çekirge üzerinden ulaşır. Baykuşta aynı sayı görünse de ağın başka bir yerinde farklı bir sonuç çıkar. Taşınan enerji miktarını öğrenmek için her bağlantıdaki besin akışını da ölçmek gerekir.` },
+      ];
+    },
+  });
   const observer=new ResizeObserver(renderCanvas);canvases.forEach(canvas=>observer.observe(canvas));new MutationObserver(renderCanvas).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("resize",renderCanvas);if(document.fonts?.ready)document.fonts.ready.then(renderCanvas);
   updateWeb();updateEnergy();updateRemoval();
 })();

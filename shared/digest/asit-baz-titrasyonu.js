@@ -83,7 +83,7 @@ window.ACELYA_DIGEST["asit-baz-titrasyonu"] = {
         title: "Eşdeğerlik 7'de değil; HCN'de sıçrama da yok",
         predict:
           "HCN'nin Kₐ'sı asetik asidinkinden yaklaşık 37 000 kat küçüktür. Eşdeğerlikte pH kaç olur? Sıçrama görünür mü? Fenolftalein ne zaman pembeleşmeye başlar?",
-        do: "Sekme 02'de asetik asitle Sonuna kadar ekle ve eşdeğerlik kartlarını yaz. Sonra HCN (0.1 M) hazırına bas, büreti aç ve İndikatör rengi kartını izle; en sonda Sonuna kadar ekle.",
+        do: "Önce <a href='#esdegerlik-atolyesi'>iki asit için hacim ve pH tahminlerini kaydet</a>. Asetik asit eğrisini eşdeğerliğe kadar çiz ve kartlarını oku. Ardından sekme 02'de HCN (0.1 M) hazırına bas, büreti aç ve İndikatör rengi kartını izle. En sonda Sonuna kadar ekle.",
         observe:
           "Asetikte eşdeğerlik pH'ı 8.72, K<sub>b</sub> formülü de 8.72 (fark 0.00). HCN'de 11.00 ve formül 11.00. Fenolftalein daha 1.2 mL'de pembeleşmeye başlar; İndikatör uç noktası kartı '8.22 mL (−67.10 %)' yazar: rengin yarı yolu eşdeğerlikten 16.78 mL önce gelir. Ölçülen V<sub>eş</sub> 24.948 mL (−0.052) ve durum satırı eğimin tepesinin eşdeğerlikten 0.05 mL önce geldiğini yazar.",
         explain:

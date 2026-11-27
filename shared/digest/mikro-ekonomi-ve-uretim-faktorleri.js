@@ -68,7 +68,7 @@ window.ACELYA_DIGEST["mikro-ekonomi-ve-uretim-faktorleri"] = {
       {
         title: "Yük kimde kalır?",
         predict: "Eşit eğimlerde 20 TL'lik verginin 10 TL'si alıcıya, 10 TL'si satıcıya yansıdı. Talep doğrusu dikleşirse (b = 3) alıcının payı büyür mü, küçülür mü? Dikleşen arz doğrusu olsaydı ne olurdu?",
-        do: "Aynı sekmede 'Dik talep: b = 3' düğmesine bas; durum satırını ve tablodaki 'Alıcının vergi payı' satırını oku. Sonra 'Talep eğimi b' kaydırıcısını 1 TL/birime geri al ve 'Arz eğimi d' kaydırıcısını 3 TL/birim yap.",
+        do: "Önce <a href='#vergi-atolyesi'>iki defter pazarında fiyat artışını tahmin et</a>. Ardından Arz, talep ve refah sekmesinde ‘Dik talep: b = 3’ düğmesine bas ve tablodaki alıcı payını oku. Talep eğimini 1, arz eğimini 3 TL/birim yapıp payı yeniden kontrol et.",
         observe: "b = 3'te serbest denge 45 TL ve 25 birimdir; tabloda ε_D = −0,6, ε_S = 1,8. Vergiyle alıcı 60 TL öder, satıcıya 40 TL kalır: 20 TL'nin 15'i alıcıdadır, pay 0,75 (kuram 0,75). Vergi geliri 400 TL, refah kaybı 50 TL. d = 3'te denge 95 TL ve 25 birim olur; alıcı 100 TL öder, satıcıya 80 TL kalır, pay 0,25'e iner.",
         explain: "Pay = ε_S/(ε_S + |ε_D|) = 1,8/2,4 = 0,75; eğimlerle b/(b + d) = 3/4. Fiyat değişince miktarını az oynatabilen taraf kamadan kaçamaz ve yükün büyüğünü taşır. Modelde verginin kimden tahsil edildiği sonucu değiştirmez, çünkü kama aynıdır. Kayıp da küçülmüştür (100 yerine 50 TL): dik eğrilerde miktar vergiye daha az tepki verir. Gerçek bir piyasada esneklikleri ölçmek ise ayrı ve zor bir iştir.",
       },

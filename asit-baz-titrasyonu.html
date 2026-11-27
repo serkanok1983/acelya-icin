@@ -6,6 +6,7 @@
 <title>Asit-Baz Titrasyonu Laboratuvarı</title>
 <meta name="description" content="Büretten damla damla baz ekle, eğriyi kendin kaydet, eşdeğerliği türevin tepesinden ölç. Her noktadaki pH tek bir denklemin tam çözümü; ders kitabı formülleri yanında durur ve nerede yanıldıkları görünür.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .tt-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -80,6 +81,28 @@ body.app-page canvas.tt-deriv{aspect-ratio:2.2}
 <main class="app-content">
 <h1>Asit-Baz Titrasyonu Laboratuvarı</h1>
 <p class="hint">Büretten NaOH ekle, eğriyi kendin kaydet ve eşdeğerlik noktasını eğrinin türevinden ölç. Her noktadaki pH yük denkliğinin tam çözümüdür; ders kitabı formülleri yalnız karşılaştırma için yanında durur. Kısayollar: <kbd>Boşluk</kbd> büreti açar ya da kapar, <kbd>R</kbd> sekmeyi sıfırlar.</p>
+
+<section id="esdegerlik-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="esdegerlik-baslik">
+  <h2 id="esdegerlik-baslik">İki asit aynı noktada mı biter?</h2>
+  <p>İki erlenin birinde hidroklorik asit (HCl), diğerinde asetik asit (CH₃COOH) var. Her birinde 25,00 mL, 0,100 M çözelti bulunuyor. İkisini de 25 °C’de 0,100 M NaOH ile ayrı ayrı titre edeceksin.</p>
+  <form>
+    <label for="esdegerlik-hacim">Eşdeğerliğe ulaşmak için hangi erlene daha çok NaOH eklemek gerekir?</label>
+    <select id="esdegerlik-hacim" name="hacim" data-answer-label="Baz hacmi tahminin" required>
+      <option value="">Tahminini seç</option>
+      <option value="hcl">HCl içeren erlene daha çok</option>
+      <option value="asetik">Asetik asit içeren erlene daha çok</option>
+      <option value="esit">İkisine de aynı hacimde</option>
+    </select>
+    <label for="esdegerlik-ph">Asetik asit eşdeğerliğe ulaştığında pH kaç olur?</label>
+    <input id="esdegerlik-ph" name="ph" type="text" inputmode="decimal" pattern="-?[0-9]{1,2}([.,][0-9]{1,2})?" maxlength="6" data-answer-label="Asetik asit için pH tahminin" aria-describedby="esdegerlik-ipucu" required>
+    <small id="esdegerlik-ipucu">En çok iki ondalık basamak kullanabilirsin.</small>
+    <button type="submit" class="app-btn-ghost">Tahminlerimi kaydet ve sonuçları karşılaştır</button>
+  </form>
+  <div class="tt-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-equivalence-sample="strong">HCl eğrisini eşdeğerliğe kadar çiz</button>
+    <button type="button" class="app-btn-ghost" data-equivalence-sample="weak">Asetik asit eğrisini eşdeğerliğe kadar çiz</button>
+  </div>
+</section>
 
 <div class="tt-tabs" role="tablist" aria-label="Titrasyon deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-strong" role="tab" aria-controls="panel-strong" aria-selected="true" tabindex="0">01 · Kuvvetli asit – kuvvetli baz</button>
@@ -321,6 +344,7 @@ body.app-page canvas.tt-deriv{aspect-ratio:2.2}
 </details>
 </main>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -539,7 +563,13 @@ function Titrator(prefix, opts) {
     if (T.V >= T.Vstop - 1e-9) T.setFlow(false);
     return true;
   };
-  T.fillAll = () => { T.setFlow(false); const dv = T.drop(); let n = 0; while (T.V < T.Vstop - 1e-9 && n++ < 20000) T.add(dv, false); };
+  T.fillTo = (target) => {
+    T.setFlow(false);
+    const end = Math.min(target, T.Vstop);
+    const drop = T.drop();
+    while (T.V < end - 1e-6) T.add(Math.min(drop, end - T.V), false);
+  };
+  T.fillAll = () => T.fillTo(T.Vstop);
   T.setFlow = (on) => { T.flowing = on && T.V < T.Vstop - 1e-9; const b = $(prefix + 'Flow'); if (b) { b.textContent = T.flowing ? 'Büreti kapat' : 'Büreti aç'; b.setAttribute('aria-pressed', String(T.flowing)); } };
   T.step = (dt) => {
     for (const d of T.drops) { d.v += 2.2 * dt; d.y += d.v * dt; }
@@ -881,6 +911,46 @@ function apply(vals) { for (const [id, v] of Object.entries(vals)) { const e = $
 function reset(t) {
   apply(defaults[t]);
   if (t === 'strong') strongSetup(); else if (t === 'weak') weakSetup(); else if (t === 'poly') { $('pV2').value = '0'; polySetup(false); } else { $('uCursor').value = '0'; unknownSetup(); }
+}
+const trialConditions = { Ca: 0.1, Va: 25, Cb: 0.1 };
+const trialSystems = {
+  strong: { ...trialConditions, acid: 'hcl' },
+  weak: { ...trialConditions, acid: 'acetic' },
+};
+const trialNumber = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+window.AcelyaWorkshopResponse.mount($('esdegerlik-atolyesi'), {
+  compare({ hacim, ph }) {
+    const samples = Object.values(trialSystems).map(sys => {
+      const volume = K.veq(sys);
+      return { volume, pH: K.phAt(sys, volume) };
+    });
+    const [strong, weak] = samples;
+    const reading = sample => `${trialNumber.format(sample.volume)} mL NaOH · pH ${trialNumber.format(sample.pH)}`;
+    const guess = Number(ph.replace(',', '.'));
+    const phComparison = trialNumber.format(guess) === trialNumber.format(weak.pH)
+      ? 'pH tahminin hesaplanan değerle iki ondalık basamakta örtüşüyor.'
+      : `pH tahminin ile hesaplanan değer arasında ${trialNumber.format(Math.abs(weak.pH - guess))} pH birimi fark var.`;
+    return [
+      { label: 'HCl eşdeğerlikte', text: reading(strong) },
+      { label: 'Asetik asit eşdeğerlikte', text: reading(weak) },
+      { label: 'Hacmi ne belirledi?', text: (hacim === 'esit' ? 'Hacim tahminin hesapla örtüşüyor. ' : '') + 'İki erlende de başlangıçta 2,50 mmol asit var. Her iki asidin de bir molü bir mol OH⁻ ile tepkimeye giriyor. Asetik asit başlangıçta kısmen iyonlaşsa da aynı miktarda baz tüketiyor.' },
+      { label: 'pH neden değişti?', text: phComparison + ' HCl ile oluşan tuzun çözeltisi bu modelde nötr. Asetik asitten kalan asetat iyonlarının bir bölümü sudan proton alıyor. Bu sırada oluşan OH⁻, çözeltinin pH’ını yükseltiyor.' },
+    ];
+  },
+});
+for (const button of document.querySelectorAll('[data-equivalence-sample]')) {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.equivalenceSample;
+    const sys = trialSystems[mode];
+    const trial = mode === 'strong' ? ST : WT;
+    const p = trial.prefix;
+    if (mode === 'weak') $('wAcid').value = sys.acid;
+    apply({ [p + 'Ca']: Math.log10(sys.Ca), [p + 'Cb']: Math.log10(sys.Cb), [p + 'Va']: sys.Va });
+    tab(mode);
+    if (mode === 'strong') strongSetup(); else weakSetup();
+    trial.fillTo(K.veq(sys));
+    $('tab-' + mode).focus();
+  });
 }
 tabs.forEach((t, i) => {
   $('tab-' + t).addEventListener('click', () => tab(t));

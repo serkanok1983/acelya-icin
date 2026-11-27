@@ -71,8 +71,8 @@ window.ACELYA_DIGEST["besin-agi"] = {
       },
       {
         title: "Aynı yol sayısı, farklı kırılma",
-        predict: "Çekirgeyi veya fareyi çıkardıktan sonra baykuşa ikişer yol kalırsa iki müdahale ağın geri kalanı için de eşdeğer midir?",
-        do: "Bir düğümü çıkar sekmesinde Karşılaştırmayı sıfırla'ya bas. Hedef Baykuş iken önce Çekirgeyi çıkar, sonra Fareyi çıkar düğmelerini dene. Kaynağa erişim tablosunda Kurbağa satırını özellikle karşılaştır.",
+        predict: "Çayır ağından çekirgeyi veya tarla faresini ayrı ayrı çıkar. Hangi durumda baykuşa daha çok yol kalmasını beklersin?",
+        do: "<a href='#baykus-yollari'>Baykuşun besin yolları için tahminini kaydet</a>. Sonuçtan iki ağı da aç, okları izle. Kaynağa erişim tablosunda Kurbağa satırını karşılaştır.",
         observe: "Başlangıçta 8 grubun 8'inin kaynak yolu vardır; baykuşa 4 yol gelir. Çekirge çıkarılınca 7 grup kalır: 6'sının yolu vardır, yalnız kurbağanın yolu kalmaz; baykuşa fare üzerinden 2 yol kalır. Fare çıkarılınca kalan 7 grubun da yolu vardır; baykuşa yine 2 yol gelir, bu kez iki üreticiden çekirge–kurbağa–yılan üzerinden.",
         explain: "Baykuşun yol sayısı iki durumda aynı, diğer düğümlerin durumu farklıdır. Ayrıca iki yol ortak düğümler taşıdığı için tam bağımsız değildir. Yolu olan bir grup için yeterli enerji garanti edilmez; yolu olmayan kurbağa da program tarafından yok olmuş sayılmaz. Gerçek popülasyon sonucu için bu modelde bulunmayan hızlar ve alternatif beslenme ilişkileri gerekir.",
       },

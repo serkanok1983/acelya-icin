@@ -9,12 +9,14 @@ const workshops = [
   {
     page: "siir-cozumleme", id: "dize-sonu-atolyesi",
     answers: { dayanak: "gelen / ışık", yorum: "Dize sonunda durunca ışığı bekledim." },
+    invalid: { dayanak: "  ", yorum: "ışık" },
     revision: { yorum: "İkinci dizilişi tek nefeste okudum." },
     evidence: [/A’da dize sonu “gelen” ile “ışık”/, /B’de “karanlığından” ile “gelen”/, /Örnek okuma/],
   },
   {
     page: "fourier-ses", id: "fourier-atolyesi",
     answers: { frequency: "1250,50" }, revision: { frequency: "1.000" },
+    invalid: { frequency: "8,2,1" },
     evidence: [/tepe 3\.000 Hz/, /tepe 1\.000 Hz/, /250,5 Hz fark/],
     revisedEvidence: /Tahminin bu tepeyle örtüşüyor/,
   },
@@ -28,6 +30,33 @@ const workshops = [
     page: "arkeoloji-ve-tarihleme", id: "kazi-atolyesi",
     answers: { sira: "duvar", dayanak: "Yangın ikisini de örtüyor." }, revision: { sira: "acik" },
     evidence: [/10 tam sıra/, /7 tanesinde önce duvar/, /3 tanesinde önce çukur/],
+  },
+  {
+    page: "besin-agi", id: "baykus-yollari",
+    answers: { yol: "fare", gerekce: "Baykuş fareyle doğrudan besleniyor." }, revision: { yol: "esit" },
+    evidence: [/baykuşa 4 yol/, /kurbağaya 2 yol kalır/, /bu sayı 0 olur/],
+    revisedEvidence: /Tahminin iki ağın sayımıyla örtüşüyor/,
+  },
+  {
+    page: "asit-baz-titrasyonu", id: "esdegerlik-atolyesi",
+    answers: { hacim: "asetik", ph: "7" }, revision: { hacim: "esit", ph: "8,72" },
+    invalid: { hacim: "esit", ph: "8,7,2" },
+    evidence: [/25,00 mL NaOH · pH 7,00/, /25,00 mL NaOH · pH 8,72/, /1,72 pH birimi/],
+    revisedEvidence: /iki ondalık basamakta örtüşüyor/,
+  },
+  {
+    page: "epistemoloji", id: "taniklik-atolyesi",
+    answers: { yargi: "bilir", olcut: "İki tanık ayrı ayrı gözlem yapmışsa anlatılarına güvenirim." },
+    revision: { yargi: "askida" },
+    evidence: [/İki ayrı gözlem/, /Tek bir söylenti/, /İkinci durumda da “biliyor” der miydin/],
+    revisedEvidence: /tek bir soru sorabilseydi/,
+  },
+  {
+    page: "mikro-ekonomi-ve-uretim-faktorleri", id: "vergi-atolyesi",
+    answers: { a: "6,50", b: "6" }, revision: { a: "4", b: "8.00" },
+    invalid: { a: "4,5,2", b: "8" },
+    evidence: [/Alıcı 64 TL ödüyor/, /Alıcı 68 TL ödüyor/, /tahmininden 2,5 TL az/, /tahmininden 2 TL fazla/],
+    revisedEvidence: /Tahminin modelle örtüşüyor/,
   },
 ];
 
@@ -71,8 +100,8 @@ async function checkWorkshop(page, item) {
   assert.ok(await comparison.isHidden());
   assert.equal(await saved(), null);
 
-  if (item.page === "fourier-ses" || item.page === "siir-cozumleme") {
-    await setAnswers(form, item.page === "fourier-ses" ? { frequency: "8,2,1" } : { dayanak: "  ", yorum: "ışık" });
+  if (item.invalid) {
+    await setAnswers(form, item.invalid);
     await submit.click();
     assert.ok(await comparison.isHidden());
     assert.equal(await saved(), null);
@@ -114,6 +143,33 @@ async function checkWorkshop(page, item) {
       await trial.locator(`[data-trial-rate="${rate}"]`).click();
       assert.ok(await page.locator("#samplePeak").isVisible());
       assert.ok((await page.locator("#samplePeak").textContent()).includes(freq));
+    }
+  }
+  if (item.page === "besin-agi") {
+    for (const [button, species] of [["inspectWithoutMouse", "fare"], ["inspectWithoutGrasshopper", "cekirge"]]) {
+      await trial.locator("#" + button).click();
+      assert.equal(await page.locator("#removeSelect").inputValue(), species);
+      assert.match(await page.locator("#pathComparison").innerText(), /Önce 4 yol; sonra 2 yol/);
+      assert.equal(await page.locator("#targetPaths li").count(), 2);
+    }
+  }
+  if (item.page === "asit-baz-titrasyonu") {
+    for (const [sample, prefix, ph] of [["strong", "s", "7.00"], ["weak", "w", "8.72"]]) {
+      await trial.locator(`[data-equivalence-sample="${sample}"]`).click();
+      await page.locator("#" + prefix + "V").filter({ hasText: /^25\.00 mL$/ }).waitFor();
+      assert.equal(await page.locator("#" + prefix + "PH").innerText(), ph);
+    }
+  }
+  if (item.page === "epistemoloji") {
+    await trial.locator("#taniklik-vakalari").click();
+    assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-taniklik");
+  }
+  if (item.page === "mikro-ekonomi-ve-uretim-faktorleri") {
+    for (const [id, buyer, seller, quantity] of [["a", "64 TL", "52 TL", "32 birim"], ["b", "68 TL", "56 TL", "36 birim"]]) {
+      await trial.locator(`[data-pazar="${id}"]`).click();
+      assert.equal(await page.locator("#ivPbM").innerText(), buyer);
+      assert.equal(await page.locator("#ivPsM").innerText(), seller);
+      assert.equal(await page.locator("#ivQM").innerText(), quantity);
     }
   }
 }
@@ -164,7 +220,7 @@ try {
     assert.deepEqual(errors, []);
     await context.close();
   }
-  console.log("4 atölye, 2 ekran boyutu, yerel kayıt ve depolama kesintileri PASS");
+  console.log(workshops.length + " atölye, 2 ekran boyutu, yerel kayıt ve depolama kesintileri PASS");
 } finally {
   await browser.close();
 }

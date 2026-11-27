@@ -28,7 +28,11 @@ yorumunu örnek okumayla, Sarkaç Laboratuvarı’nda ise tahminini iki ölçüm
 karşılaştırabilirsin. Şiir Çözümleme’de dize sonuna ilişkin yorumunu, Arkeoloji
 ve Tarihleme’de kazı kesitinden çıkardığın sırayı kaydedebilirsin. Fourier Ses
 atölyesinde frekans tahminini ölçülen tayfla, Sıralama Yarışı’nda öngörünü
-iki dizinin karşılaştırma sayılarıyla sınayabilirsin. Kaydettiğin yanıtlar
+iki dizinin karşılaştırma sayılarıyla sınayabilirsin. Besin Ağı’nda bir türü
+çıkardığında kalan besin yollarını, Asit-Baz Titrasyonu’nda iki asidin
+eşdeğerlik noktasını ve Mikro Ekonomi’de aynı verginin iki ayrı piyasada fiyata
+yansımasını tahmin edebilirsin. Epistemoloji’de iki tanığın sözünü bağımsız
+kılan koşullar üzerine kendi ölçütünü yazabilirsin. Kaydettiğin yanıtlar
 kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -71,7 +75,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # şiir, kazı, ses ve sıralama etkinliklerinde kayıt ve karşılaştırma
+npm run test:atolyeler # sekiz atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim
