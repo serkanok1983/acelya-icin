@@ -780,9 +780,9 @@
             <input
               type="search"
               id="searchInput"
-              aria-label="Ders ve oyun ara"
+              aria-label="Ders, oyun veya kavram ara"
               aria-controls="menuBody"
-              placeholder="Ders ve oyun ara… (ör. Güneş Sistemi)"
+              placeholder="Ders, oyun veya kavram ara…"
               autocomplete="off"
             />
           </div>
@@ -1286,28 +1286,41 @@
         return 0;
       }
 
-      const searchIndex = MENU.flatMap((cat) => cat.items.map((item) => {
+      function searchField(value, weight) {
+        const text = normalizeSearch(value);
+        return { text, weight, words: text ? text.split(" ") : [] };
+      }
+
+      const searchIndex = MENU.flatMap((cat) => cat.items.flatMap((item) => {
         const info = catalogInfo(item);
-        const title = normalizeSearch(item.label);
         const fields = [
           [item.label, 12], [info?.title, 11],
           [item.href.replace(/\.html$/, ""), 10], [item.keywords, 8],
           [item.sub, 5], [cat.title, 4], [info?.field, 4], [info?.tagline, 2],
-        ].map(([value, weight]) => {
-          const text = normalizeSearch(value);
-          return { text, weight, words: text ? text.split(" ") : [] };
+        ].map(([value, weight]) => searchField(value, weight));
+        const lesson = { item, cat, title: fields[0].text, fields };
+        const lessonContext = searchField(item.label, 2);
+        const concepts = (info?.glossary || []).map((term) => {
+          const termField = searchField(term, 7);
+          return { item, cat, term, title: termField.text, fields: [termField, lessonContext] };
         });
-        return { item, cat, title, fields };
+        return [lesson, ...concepts];
       }));
 
       function searchScore(query, terms, entry) {
+        // Ders adını tek başına aramak o dersin her sözlük maddesini getirmesin.
+        if (entry.term) {
+          const [concept, lesson] = entry.fields;
+          if (lesson.text === query && concept.text !== query) return 0;
+          if (!terms.some((term) => tokenScore(term, concept))) return 0;
+        }
         let score = 0;
         for (const term of terms) {
           const best = Math.max(...entry.fields.map((field) => tokenScore(term, field)));
           if (!best) return 0;
           score += best;
         }
-        if (entry.title === query) return score + 100;
+        if (entry.title === query) return score + (entry.term ? 70 : 100);
         const phrase = " " + query + " ";
         const bonus = Math.max(0, ...entry.fields.map(({ text, weight }) =>
           (" " + text + " ").includes(phrase) ? weight * 2 : 0
@@ -1318,11 +1331,17 @@
       function renderCards(entries) {
         const grid = document.createElement("div");
         grid.className = "card-grid";
-        for (const { item, cat } of entries) {
+        for (const { item, cat, term } of entries) {
           const a = document.createElement("a");
           a.className = "menu-card";
-          a.href = item.href;
           a.style.setProperty("--card-accent", cat.accent);
+          if (term) {
+            a.href = item.href + "#kavram-" + encodeURIComponent(term.replace(/\s+/g, "-"));
+            a.innerHTML = `<span class="dot"></span><span class="menu-card-copy"><span>${escapeHtml(term)}</span><span class="menu-card-meta">${escapeHtml(item.label)} · Sözlük</span></span>`;
+            grid.appendChild(a);
+            continue;
+          }
+          a.href = item.href;
           const info = catalogInfo(item);
           const metaParts = info
             ? [info.level, info.minutes ? `~${info.minutes} dk` : ""]

@@ -154,7 +154,7 @@ if (process.argv.includes("--browser")) {
       eq(await page.locator(".sub-head").count(), 0, `${width}: aramada ara başlık yok`);
       ok((await page.locator('.menu-card[href="turev.html"]').count()) === 1, `${width}: arama türevi buluyor`);
 
-      const input = page.getByRole("search", { name: "Katalog" }).getByRole("searchbox", { name: "Ders ve oyun ara" });
+      const input = page.getByRole("search", { name: "Katalog" }).getByRole("searchbox", { name: "Ders, oyun veya kavram ara" });
       const cards = page.locator(".menu-card");
       const picker = page.getByRole("combobox", { name: "Kategori", exact: true });
       const isMobile = width <= 600;
@@ -179,6 +179,34 @@ if (process.argv.includes("--browser")) {
         await input.fill(query);
         ok(await page.locator(`.menu-card[href="${href}"]`).count(), `${width}: "${query}" → ${href}`);
       }
+      for (const [query, term, slug] of [
+        ["sicramali kesme", "Sıçramalı kesme", "sinema-akimlari"],
+        ["USTKURMACA", "Üstkurmaca", "edebiyat-akimlari"],
+        ["mazmun", "Mazmun", "edebiyat-akimlari"],
+        ["pKa", "pKa", "asit-baz-titrasyonu"],
+      ]) {
+        await input.fill(query);
+        const href = slug + ".html#kavram-" + encodeURIComponent(term.replace(/\s+/g, "-"));
+        ok(await page.locator(`.menu-card[href="${href}"]`).isVisible(), `${width}: "${query}" doğrudan sözlük maddesini bulur`);
+      }
+      await input.fill("kesme sıçramalı sinema");
+      const termCard = cards.filter({ hasText: "Sıçramalı kesme" }).filter({ hasText: "Sinema Akımları · Sözlük" });
+      await pickCategory("mat");
+      eq(await termCard.count(), 0, `${width}: sözlük sonuçlarında kategori filtresi`);
+      await pickCategory("all");
+      await termCard.press("Enter");
+      await page.waitForFunction(() => document.activeElement?.matches(".digest-glossary dt") && document.activeElement.textContent === "Sıçramalı kesme");
+      ok(await page.locator(".digest-glossary dt:focus").evaluate((term) => {
+        const { top, bottom } = term.getBoundingClientRect();
+        return top >= 0 && bottom <= innerHeight && term.nextElementSibling.textContent.length > 0;
+      }), `${width}: eşleşen terim görünümde ve tanımı hemen ardından okunur`);
+      await page.getByRole("button", { name: "Dersin atölyesine git" }).press("Enter");
+      ok(await page.evaluate(() => Boolean(document.activeElement.closest(".app-workshop-target"))),
+        `${width}: sözlük maddesinden tek adımda dersin atölyesine erişilir`);
+      await page.getByRole("link", { name: "Ana sayfaya dön" }).click();
+      await page.waitForURL(`${base}/index.html`);
+      eq(await input.inputValue(), "kesme sıçramalı sinema", `${width}: tanımdan dönüşte sorgu korunur`);
+      ok(await termCard.evaluate((card) => card === document.activeElement), `${width}: tanımdan dönüşte kavram kartı odaklanır`);
       await input.fill("güneş sistemi");
       if (isMobile) {
         await picker.focus();

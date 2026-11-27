@@ -603,12 +603,26 @@ body.app-page .digest .digest-idea-label {
 .digest-glossary dt {
   font-weight: 700;
   margin-bottom: 3px;
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+
+.digest-glossary div:has(dt:target),
+.digest-glossary div:has(dt:focus) {
+  outline: 2px solid var(--digest-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .digest-glossary dd {
   margin: 0;
   line-height: 1.55;
   font-size: 0.95rem;
+}
+
+body.app-page .digest .digest-glossary-jump {
+  display: block;
+  margin-top: 10px;
+  min-height: 44px;
 }
 
 /* —— Köprü —— */

@@ -156,6 +156,68 @@ if (process.argv.includes("--browser")) {
         await sceneSelect.selectOption("son");
         assert.equal(await page.locator("#arsiv-durum").textContent(), "");
 
+        const pilot = page.locator("#ayna-atolyesi");
+        const notes = pilot.locator("#ayna-notu");
+        const comparison = pilot.locator("#ayna-karsilastirma");
+        const edit = pilot.getByRole("button", { name: "Notumu düzenle" });
+        const save = pilot.getByRole("button", { name: "Yorumumu kaydet ve karşılaştır" });
+        const firstNote = "Kadrajdaki kapı ve yansımayı birlikte gördüm.";
+        const lastNote = "Yansıma <img src=x> aynı yerde kaldı.";
+        const interpretation = "İlk karşılaşma ile son görüntünün zamanı birbirinden ayrılıyor.";
+        const mirrorScenes = films.find(({ id }) => id === "frankenstein").scenes;
+        const mirror = mirrorScenes.find(({ id }) => id === "ayna");
+        const finale = mirrorScenes.find(({ id }) => id === "son");
+        await visit(workshop + ".html");
+        await page.getByRole("link", { name: "Frankenstein’da ayna", exact: true }).click();
+        assert.equal(new URL(page.url()).hash, "#ayna-atolyesi");
+        for (const id of ["ayna", "son"]) {
+          await pilot.locator(`[data-mirror-scene="${id}"]`).click();
+          assert.equal(await filmSelect.inputValue(), "frankenstein");
+          assert.equal(await sceneSelect.inputValue(), id);
+          assert.ok(!(await page.locator("#sahne-okumasi").isVisible()));
+          await page.locator("#sahne-ornegini-ac").click();
+          assert.ok(await page.locator("#sahne-okumasi").isVisible());
+          await page.locator("#ayna-notuna-don").click();
+        }
+        await notes.getByLabel("6:47 · İlk sahnede ne gördün?").fill("   ");
+        await notes.getByLabel("11:07 · Son sahnede ne değişti?").fill(lastNote);
+        await notes.getByLabel("İki ayrıntıyı birlikte nasıl yorumluyorsun?").fill(interpretation);
+        await save.click();
+        assert.ok(await notes.isVisible());
+        assert.ok(!(await comparison.isVisible()));
+        await notes.getByLabel("6:47 · İlk sahnede ne gördün?").fill(firstNote);
+        await save.click();
+        const paired = [firstNote, mirror.readouts[0], lastNote, finale.readouts[0], interpretation, finale.answer];
+        assert.deepEqual(await comparison.locator("dd").allTextContents(), paired);
+        assert.equal(await comparison.locator("img").count(), 0);
+        assert.ok(await comparison.locator("h3").evaluate((element) => document.activeElement === element));
+        assert.ok(await fits());
+        await page.reload({ waitUntil: "domcontentloaded" });
+        assert.deepEqual(await comparison.locator("dd").allTextContents(), paired);
+        await edit.click();
+        assert.equal(await notes.getByLabel("6:47 · İlk sahnede ne gördün?").inputValue(), firstNote);
+        assert.equal(await notes.locator("textarea:focus").count(), 1);
+        await notes.getByLabel("İki ayrıntıyı birlikte nasıl yorumluyorsun?").fill("Aynanın ikinci görünüşü ilkini yeniden düşündürdü.");
+        await save.click();
+        await page.reload({ waitUntil: "domcontentloaded" });
+        assert.match(await comparison.innerText(), /ikinci görünüşü/u);
+        await filmSelect.selectOption("tren");
+        assert.ok(await page.locator("#sahne-okumasi").isVisible());
+        assert.ok(!(await page.locator("#ayna-notuna-don").isVisible()));
+        await page.evaluate(() => localStorage.setItem("acelya-frankenstein-ayna-v1", "{"));
+        await page.reload({ waitUntil: "domcontentloaded" });
+        assert.ok(await notes.isVisible());
+        assert.equal(await notes.locator("textarea").first().inputValue(), "");
+        await page.evaluate(() => {
+          Storage.prototype.setItem = () => { throw new DOMException("Storage unavailable", "QuotaExceededError"); };
+        });
+        await notes.getByLabel("6:47 · İlk sahnede ne gördün?").fill(firstNote);
+        await notes.getByLabel("11:07 · Son sahnede ne değişti?").fill(lastNote);
+        await notes.getByLabel("İki ayrıntıyı birlikte nasıl yorumluyorsun?").fill(interpretation);
+        await save.click();
+        assert.deepEqual(await comparison.locator("dd").allTextContents(), paired);
+        assert.match(await pilot.getByRole("status").innerText(), /saklayamadı/u);
+
         await visit("index.html");
         await page.locator("#searchInput").fill("frankenstein film cozümleme");
         assert.ok(await page.locator(`a[href="${workshop}.html"]`).isVisible());
@@ -164,7 +226,7 @@ if (process.argv.includes("--browser")) {
         assert.deepEqual(errors, []);
         await context.close();
       }
-      console.log(`U10 Chromium: ${choices} seçim, mizansen, ses, arşiv, hata yolu ve katalog PASS`);
+      console.log(`U10 Chromium: ${choices} seçim, mizansen, ses, arşiv, ayna atölyesinde kayıt ve karşılaştırma, hata yolu ve katalog PASS`);
     } finally {
       await browser.close();
     }

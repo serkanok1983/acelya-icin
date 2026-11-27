@@ -212,7 +212,10 @@
   function renderGlossary(d) {
     if (!d.glossary?.length) return "";
     const items = d.glossary
-      .map((g) => `<div><dt>${sanitize(g.term)}</dt><dd>${sanitize(g.definition)}</dd></div>`)
+      .map((g) => {
+        const key = String(g.term).replace(/<[^>]+>/g, "").trim().replace(/\s+/g, "-");
+        return `<div><dt id="kavram-${esc(key)}" tabindex="-1">${sanitize(g.term)}</dt><dd>${sanitize(g.definition)}</dd></div>`;
+      })
       .join("");
     return `
       <section class="digest-section" id="defter-sozluk" aria-labelledby="defter-sozluk-baslik" tabindex="-1">
@@ -500,6 +503,31 @@
     document.head.appendChild(meta);
   }
 
+  function focusLinkedTerm() {
+    // Defter asenkron eklendiği için ilk sayfa yükünde tarayıcı hedefi henüz bulamamış olabilir.
+    if (!location.hash.startsWith("#kavram-")) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    const term = document.getElementById(id);
+    if (!term?.matches(".digest-glossary dt")) return;
+    const workshop = document.querySelector(".app-workshop-target");
+    const workshopLink = workshop && document.querySelector(`.app-lesson-nav a[href="#${CSS.escape(workshop.id)}"]`);
+    if (workshopLink) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "digest-btn digest-glossary-jump";
+      button.textContent = "Dersin atölyesine git";
+      button.addEventListener("click", () => workshopLink.click());
+      term.nextElementSibling.append(button);
+    }
+    term.focus({ preventScroll: true });
+    const align = () => {
+      if (document.activeElement === term) term.scrollIntoView({ block: "center", behavior: "instant" });
+    };
+    align();
+    document.querySelector('link[href="shared/digest.css"]')?.addEventListener("load", align, { once: true });
+  }
+
   function mount(d) {
     if (document.getElementById("kesif-defteri")) return;
     const section = document.createElement("section");
@@ -516,6 +544,7 @@
     addTopbarButton(section);
     ensureMeta(d);
     window.dispatchEvent(new CustomEvent("acelya-digest-ready", { detail: { slug: d.slug || pageId, next: d.next?.[0] } }));
+    focusLinkedTerm();
   }
 
   function loadCss() {

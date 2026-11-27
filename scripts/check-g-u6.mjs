@@ -160,7 +160,7 @@ if (process.argv.includes("--browser")) {
         }
         await page.goto(`${base}/ogrenme-yollari.html#psikolog`);
         for (const slug of slugs) {
-          eq(await page.locator(`#psikolog a[href="${slug}.html"]`).count(), 1, `${width} psikolog yolunda ${slug}`);
+          eq(await page.locator(`#psikolog .yol-link[href="${slug}.html?yol=psikolog"]`).count(), 1, `${width} psikolog yolunda ${slug}`);
         }
         eq(errors, [], `${width} sayfa hatası yok`);
         await context.close();

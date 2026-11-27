@@ -214,3 +214,71 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+.mirror-scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 1.25rem;
+}
+
+.mirror-workshop button, #sahne-ornegini-ac {
+  min-height: 44px;
+}
+
+#sahne-ornegini-ac, #ayna-notuna-don {
+  margin-block: .5rem;
+}
+
+#ayna-notuna-don {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.mirror-notes, #ayna-okumalari dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mirror-workshop label {
+  display: block;
+  margin-bottom: .8rem;
+  font-weight: 600;
+}
+
+.mirror-workshop textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .65rem .8rem;
+  resize: vertical;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.mirror-save {
+  margin-top: .6rem;
+  border-color: var(--cinema-edge);
+  background: var(--cinema-paper);
+  color: var(--cinema-ink);
+  font-weight: 700;
+}
+
+.mirror-save:hover { background: var(--cinema-edge); color: var(--cinema-ink); }
+
+#ayna-okumalari section {
+  padding-block: .7rem;
+  border-block-start: 1px solid var(--border);
+}
+
+#ayna-okumalari h4, #ayna-okumalari dl { margin: 0; }
+#ayna-okumalari dl { margin-top: .4rem; }
+#ayna-okumalari dt { color: var(--cinema-accent-text); font-size: .86rem; font-weight: 650; }
+#ayna-okumalari dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+@media (max-width: 660px) {
+  .mirror-notes, #ayna-okumalari dl { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}

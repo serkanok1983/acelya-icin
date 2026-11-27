@@ -125,7 +125,7 @@ if (process.argv.includes("--browser")) {
         await page.locator("#searchInput").fill("psikoloji ekolleri dizini");
         assert.ok(await page.locator(`a[href="${directory}.html"]`).isVisible());
         await go("ogrenme-yollari.html#psikolog");
-        assert.equal(await page.locator(`a[href="${directory}.html"]`).count(), 1);
+        assert.equal(await page.locator(`#psikolog .yol-link[href="${directory}.html?yol=psikolog"]`).count(), 1);
         assert.deepEqual(errors, []);
         await context.close();
       }

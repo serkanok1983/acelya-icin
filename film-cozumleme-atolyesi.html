@@ -18,6 +18,7 @@
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Atölye</a>
+      <a href="#ayna-atolyesi">Frankenstein’da ayna</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
@@ -60,13 +61,15 @@
             <a id="arsiv-kopyasi" href="https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903),_Original_version.webm">Arşiv kopyasını aç</a>
           </p>
           <p id="arsiv-hak" class="lesson-limit">Edwin S. Porter (1870–1941). ABD’de 1903’te yayımlanan film, yayım tarihi ve yönetmenin ölüm yılı bakımından kamu malıdır. Bu arşiv kopyasında ses izi yoktur.</p>
+          <a id="ayna-notuna-don" href="#ayna-atolyesi" hidden>Ayna sahnelerine ilişkin notuma dön</a>
           <figure class="cinema-storyboard">
             <figcaption>Seçili bölüm · <span class="cinema-scene-time" id="sahne-zamani">0:00–0:25</span></figcaption>
             <ol class="cinema-shots" id="plan-dizisi" aria-label="Bölümün izleme sırası">
               <li>Filmin adı ve Edison’a ait bilgiler görüntüden önce verilir.</li>
             </ol>
           </figure>
-          <dl class="lesson-metrics cinema-readouts" aria-live="polite">
+          <button type="button" id="sahne-ornegini-ac" class="app-btn-ghost" aria-controls="sahne-okumasi" aria-expanded="false" hidden>Örnek sahne okuması</button>
+          <dl id="sahne-okumasi" class="lesson-metrics cinema-readouts" aria-live="polite">
             <div><dt>Gözlem</dt><dd data-result>Başlık kartı ilk kurmaca mekânı göstermeden yapıtı ve yapım bağlamını tanıtır.</dd></div>
             <div><dt>Yorum</dt><dd data-result>İlk görüntü bize arşiv kopyasının nasıl sunulduğu hakkında kanıt sağlar. Sonra kurmaca eylemin başladığı planı ayırabiliriz.</dd></div>
             <div><dt>Yorumun sınırı</dt><dd data-result>Bir arşiv kopyasının başlığı, süresi veya hızı başka bir kopyayla aynı olmayabilir. Aşağıdaki zamanlar bu oynatıcıdaki sürüme aittir.</dd></div>
@@ -77,6 +80,36 @@
           </details>
         </div>
       </div>
+    </section>
+    <section class="lesson-lab mirror-workshop" id="ayna-atolyesi" aria-labelledby="ayna-baslik" tabindex="-1">
+      <h2 id="ayna-baslik">Frankenstein’da ayna neyi değiştiriyor?</h2>
+      <p>İki sahneyi izle. Her birinden yorumunu destekleyen bir ayrıntı seç. Ayna iki sahnede aynı işi mi görüyor? Seçtiğin ayrıntılar başka bir okumayı da destekliyor mu?</p>
+      <div class="mirror-scenes" aria-label="Frankenstein’ın ayna sahneleri" role="group">
+        <button type="button" class="app-btn-ghost" data-mirror-scene="ayna">6:47 · İlk ayna sahnesini izle</button>
+        <button type="button" class="app-btn-ghost" data-mirror-scene="son">11:07 · Son ayna sahnesini izle</button>
+      </div>
+      <form id="ayna-notu" autocomplete="off">
+        <div class="mirror-notes">
+          <label>6:47 · İlk sahnede ne gördün?
+            <textarea name="ayna" rows="3" required maxlength="2400"></textarea>
+          </label>
+          <label>11:07 · Son sahnede ne değişti?
+            <textarea name="son" rows="3" required maxlength="2400"></textarea>
+          </label>
+        </div>
+        <label>İki ayrıntıyı birlikte nasıl yorumluyorsun?
+          <textarea name="yorum" rows="3" required maxlength="2400"></textarea>
+        </label>
+        <p class="lesson-limit">Kaydettiğin gözlemler ve yorum bu tarayıcıda saklanır.</p>
+        <button type="submit" class="app-btn-ghost mirror-save">Yorumumu kaydet ve karşılaştır</button>
+      </form>
+      <div id="ayna-karsilastirma" hidden>
+        <h3 tabindex="-1">Notun ve örnek okuma</h3>
+        <div id="ayna-okumalari"></div>
+        <p>Hangi ayrıntıya iki okuma da dayanıyor? Sence sahnede başka bir yorumu destekleyen ne var?</p>
+        <button type="button" class="app-btn-ghost" id="ayna-duzenle">Notumu düzenle</button>
+      </div>
+      <p id="ayna-kayit-durumu" class="lesson-limit cinema-status" role="status"></p>
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>

@@ -58,9 +58,9 @@ window.ACELYA_DIGEST["sarkac"] = {
         explain: "Yerçekimi kuvveti kütleyle orantılı, ivmeye direnç de kütleyle orantılı; ikisi sadeleşir. Serbest düşmede neden aynı anda düştüklerini hatırla.",
       },
       {
-        title: "Dört kat uzunluk, iki kat periyot",
-        predict: "Uzunluğu 0.50 m'den 2.00 m'ye çıkarırsan periyot kaç katına çıkar? Dört kat mı, iki kat mı?",
-        do: "θ₀ = 15° ve L = 0.50 m seçip sıfırla, ölçülen periyodu kaydet; ardından L = 2.00 m yapıp yeniden sıfırla ve ölç.",
+        title: "İpi dört kat uzatırsan ne olur?",
+        predict: "İpi 0,50 m’den 2,00 m’ye uzattığında bir tam salınımın süresi kaç katına çıkar?",
+        do: "<a href='#sarkac-atolyesi'>Sarkaç atölyesinde tahminini kaydet</a>. İki sarkacı da Dünya’da, 15° başlangıç açısı ve sönümsüz hareketle ölç. İkinci süreyi birinciye bölüp tahmininle karşılaştır.",
         observe: "1.425 s ve 2.849 s: tam iki kat; 2 × 1.425 = 2.850 ile aradaki binde birlik fark yalnız yuvarlamadır. Grafikteki kesikli çizgiler (formül periyodu T₀) kırmızı eğrinin orta çizgiyi aşağıdan yukarı kestiği noktalara neredeyse tam oturur; 15°'de gerçek periyot formülden yalnız % 0.4 uzundur.",
         explain: "Periyot L'nin kendisiyle değil kareköküyle büyür. √4 = 2 olduğu için dört kat uzunluk iki kat süre demektir.",
       },

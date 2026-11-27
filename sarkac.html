@@ -71,6 +71,26 @@
     .bar.tot i b { background: var(--accent-warm); }
     .bar span { font-variant-numeric: tabular-nums; text-align: right; }
     .note { font-size: 0.82rem; line-height: 1.5; margin: 0; }
+    .prediction {
+      margin-block: 0 16px;
+      padding: clamp(16px, 3vw, 24px);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+    .prediction h2 { margin: 0; font-size: clamp(1.15rem, 2.8vw, 1.45rem); }
+    .prediction p { margin: 6px 0 0; line-height: 1.5; }
+    .prediction form { margin-top: 14px; }
+    .prediction label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .prediction input { box-sizing: border-box; width: 8ch; min-height: 44px; padding: 6px 9px; font: inherit; }
+    .prediction .row { align-items: center; }
+    .prediction .row button { min-height: 44px; }
+    .prediction dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; margin: 14px 0 0; border-top: 1px solid var(--border); padding-top: 12px; }
+    .prediction dl[hidden] { display: none; }
+    .prediction dt { font-size: 0.83rem; color: var(--text-muted); }
+    .prediction dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    #trialStatus:empty { margin: 0; }
     @media (max-width: 760px) {
       .lab { grid-template-columns: 1fr; }
     }
@@ -83,11 +103,32 @@
   <h1>Sarkaç Laboratuvarı</h1>
   <p class="hint">Topu sürükleyip bırak ya da kaydırıcıları değiştir. Küçük açılarda periyot yalnızca uzunluğa ve yerçekimine bağlıdır: T = 2π√(L/g). Formülün verdiği değerle ölçülen değeri karşılaştır.</p>
 
+  <section class="prediction" id="sarkac-atolyesi" data-lesson-workshop aria-labelledby="trialTitle">
+    <h2 id="trialTitle">İp dört kat uzarsa periyot nasıl değişir?</h2>
+    <p>Simülasyon, Dünya’da 1 kg’lık kütleyi önce 0,50 m, sonra 2,00 m uzunluğunda bir iple 15°’den bırakacak. Sönüm kapalıyken bir tam salınımın süresini iki uzunlukta da ölçecek.</p>
+    <form id="trialForm">
+      <label for="trialGuess">Uzun sarkacın periyodu kısa sarkacın kaç katı olur?</label>
+      <div class="row">
+        <input id="trialGuess" type="text" inputmode="decimal" maxlength="14" autocomplete="off" required aria-describedby="trialStorage">
+        <button id="trialSubmit" type="submit">Tahminimi kaydet ve ölç</button>
+      </div>
+    </form>
+    <p class="note" id="trialStorage">Son tahminin ve ölçümlerin bu tarayıcıda saklanır.</p>
+    <p id="trialStatus" role="status"></p>
+    <dl id="trialResults" hidden>
+      <div><dt>Tahminin</dt><dd id="trialPrediction">—</dd></div>
+      <div><dt>0,50 m’de ölçülen süre</dt><dd id="trialShort">—</dd></div>
+      <div><dt>2,00 m’de ölçülen süre</dt><dd id="trialLong">—</dd></div>
+      <div><dt>Ölçülen oran</dt><dd id="trialRatio">—</dd></div>
+    </dl>
+    <p id="trialTheory" class="note" hidden>Küçük açı formülü periyodu uzunluğun kareköküne bağlar. Uzunluk dört katına çıkınca beklenen oran √4 = 2’dir. Tablodaki süreler, simülasyonda denge noktasından aynı yönde art arda iki geçiş arasındaki zamandır.</p>
+  </section>
+
   <div class="lab">
     <div class="lab-stage">
       <canvas id="pendulumCanvas" class="sim-canvas" width="900" height="600" role="img" aria-label="Sarkaç animasyonu: çubuğu, topu ve açıyı gösterir"></canvas>
       <canvas id="angleChart" class="chart-canvas" width="900" height="300" role="img" aria-label="Açı-zaman grafiği"></canvas>
-      <div class="readouts" aria-live="polite">
+      <div class="readouts" role="group" aria-label="Anlık simülasyon ölçümleri">
         <div class="readout"><small>Açı θ</small><strong id="angleDisplay">0.0°</strong></div>
         <div class="readout"><small>Açısal hız ω</small><strong id="angularVelocityDisplay">0.00 rad/s</strong></div>
         <div class="readout"><small>Formül T₀ = 2π√(L/g)</small><strong id="periodDisplay">—</strong></div>
@@ -197,7 +238,115 @@
   let lastFrame = 0;
   let dpr = 1;
 
-  function readControls() {
+  const trialKey = "acelya-sarkac-tahmin-v1";
+  const trialInput = document.getElementById("trialGuess");
+  const trialButton = document.getElementById("trialSubmit");
+  const trialStatus = document.getElementById("trialStatus");
+  const trialNumber = new Intl.NumberFormat("tr-TR", { useGrouping: false, maximumSignificantDigits: 14 });
+  const periodNumber = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  let trial = null;
+  let measuring = false;
+
+  function storageUnavailable() {
+    document.getElementById("trialStorage").textContent = "Tarayıcı kayda izin vermiyor. Tahminin ve ölçümlerin bu sayfa açıkken kullanılabilir.";
+  }
+
+  function readTrial() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(trialKey));
+      const positive = value => Number.isFinite(value) && value > 0;
+      if (positive(saved?.guess)) {
+        const short = positive(saved.short) ? saved.short : null;
+        return { guess: saved.guess, short, long: short && positive(saved.long) ? saved.long : null };
+      }
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) storageUnavailable();
+    }
+    return null;
+  }
+
+  function saveTrial() {
+    try {
+      localStorage.setItem(trialKey, JSON.stringify(trial));
+    } catch {
+      storageUnavailable();
+    }
+  }
+
+  function showTrial() {
+    document.getElementById("trialResults").hidden = !trial;
+    document.getElementById("trialTheory").hidden = !trial?.long;
+    trialInput.readOnly = measuring;
+    trialButton.textContent = measuring ? "Ölçümü durdur" : "Tahminimi kaydet ve ölç";
+    if (!trial) {
+      trialStatus.textContent = "";
+      return;
+    }
+    document.getElementById("trialPrediction").textContent = trialNumber.format(trial.guess) + " kat";
+    document.getElementById("trialShort").textContent = trial.short ? periodNumber.format(trial.short) + " s" : "—";
+    document.getElementById("trialLong").textContent = trial.long ? periodNumber.format(trial.long) + " s" : "—";
+    const ratio = trial.long ? periodNumber.format(trial.long / trial.short) : null;
+    document.getElementById("trialRatio").textContent = ratio ? ratio + " kat" : "—";
+    if (measuring) {
+      const length = trial.short ? "2,00" : "0,50";
+      trialStatus.textContent = state.running ? length + " m için denge geçişleri ölçülüyor…" : "Simülasyon duraklatıldı. Ölçüm için simülasyona devam et.";
+    } else if (ratio) {
+      trialStatus.textContent = "Tahminin " + trialNumber.format(trial.guess) + " kattı. Ölçülen oran yaklaşık " + ratio + " kat.";
+      trialButton.textContent = "Tahminimi kaydet ve yeniden ölç";
+    } else {
+      trialStatus.textContent = "Ölçüm yarıda kaldı. Aynı tahminle kaldığın uzunluktan devam edebilirsin.";
+    }
+  }
+
+  function restoreTrial() {
+    measuring = false;
+    trial = readTrial();
+    trialInput.value = trial ? trialNumber.format(trial.guess) : "";
+    showTrial();
+  }
+
+  function stopTrial() {
+    if (!measuring) return;
+    measuring = false;
+    showTrial();
+  }
+
+  function measureTrialLength() {
+    ui.length.value = trial.short ? "2" : "0.5";
+    ui.angle.value = "15";
+    ui.mass.value = "1";
+    ui.gravity.value = "9.81";
+    ui.dampingCheck.checked = false;
+    readControls(true);
+    resetMotion();
+    setRunning(true);
+  }
+
+  document.getElementById("trialForm").addEventListener("submit", event => {
+    event.preventDefault();
+    if (measuring) {
+      stopTrial();
+      return;
+    }
+    const input = trialInput.value.trim().replace(",", ".");
+    const guess = Number(input);
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(input) || !Number.isFinite(guess) || guess <= 0) {
+      trialInput.setCustomValidity("Sıfırdan büyük bir sayı gir. Ondalık için virgül kullanabilirsin.");
+      trialInput.reportValidity();
+      return;
+    }
+    if (trial?.guess !== guess || trial.long) trial = { guess, short: null, long: null };
+    saveTrial();
+    measuring = true;
+    measureTrialLength();
+  });
+  trialInput.addEventListener("input", () => trialInput.setCustomValidity(""));
+  window.addEventListener("storage", event => {
+    if (event.key === trialKey || event.key === null) restoreTrial();
+  });
+
+  function readControls(keepTrial = false) {
+    if (!keepTrial) stopTrial();
     state.L = Number(ui.length.value);
     state.m = Number(ui.mass.value);
     state.g = Number(ui.gravity.value);
@@ -263,6 +412,17 @@
     ui.measuredDisplay.textContent = `${measured.toFixed(3)} s`;
     const diff = ((measured - formula) / formula) * 100;
     ui.diffDisplay.textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} %`;
+    if (measuring) {
+      if (trial.short === null) {
+        trial.short = measured;
+        saveTrial();
+        measureTrialLength();
+      } else {
+        trial.long = measured;
+        saveTrial();
+        stopTrial();
+      }
+    }
   }
 
   function updateReadouts() {
@@ -490,6 +650,7 @@
     state.running = run;
     ui.toggle.textContent = run ? "Duraklat" : "Devam et";
     ui.toggle.setAttribute("aria-pressed", String(!run));
+    if (measuring) showTrial();
   }
   ui.toggle.addEventListener("click", () => setRunning(!state.running));
   ui.reset.addEventListener("click", () => { readControls(); resetMotion(); setRunning(true); });
@@ -532,6 +693,7 @@
   canvas.addEventListener("pointercancel", () => { state.dragging = false; canvas.classList.remove("is-dragging"); });
   canvas.addEventListener("pointerdown", (evt) => {
     if (evt.pointerType === "touch" && window.AcelyaTouch?.isCoarse() && !nearBob(evt.clientX, evt.clientY)) return;
+    stopTrial();
     state.dragging = true;
     canvas.classList.add("is-dragging");
     canvas.setPointerCapture(evt.pointerId);
@@ -565,6 +727,7 @@
 
   window.addEventListener("resize", resize);
   new ResizeObserver(resize).observe(canvas);
+  restoreTrial();
   readControls();
   resetMotion();
   resize();

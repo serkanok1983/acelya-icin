@@ -46,7 +46,7 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
       {
         "title": "İki ayna sahnesini izle",
         "predict": "Bir nesne aynı konumda kalsa da sahnedeki anlatı görevi değişebilir mi?",
-        "do": "Frankenstein’ın iki ayna sahnesini karşılaştır ve görünür figürleri ayrı listele.",
+        "do": "<a href='#ayna-atolyesi'>Frankenstein’da ayna atölyesini aç</a>. Her sahneden bir ayrıntı seç, kendi yorumunu kaydet ve örnek okumayla karşılaştır.",
         "observe": "İlkinde yüzeyin tanınmasına, ikincide beden ile yansıma arasındaki farka bak.",
         "explain": "Yinelenen nesne, kurguda değişen bir görsel ilişki kurduğunda yorum için güçlü bir dayanak sağlar."
       }

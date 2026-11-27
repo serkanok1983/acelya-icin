@@ -80,6 +80,8 @@ try {
   await context.setOffline(true);
   const home = await page.goto(url(""));
   assert.equal(home.status(), 200, "kök URL çevrimdışı kabuktan açılır");
+  await page.getByRole("searchbox").fill("sıçramalı kesme");
+  await page.locator('a[href^="sinema-akimlari.html#"]').filter({ hasText: "Sıçramalı kesme" }).first().waitFor();
   const missing = await page.goto(url(untouched));
   assert.equal(missing.status(), 503, "ziyaret edilmemiş ders için çevrimdışı ekran");
   assert(await page.getByRole("link", { name: "Ana sayfa" }).isVisible(), "çevrimdışı ekrandan kataloğa dönüş");

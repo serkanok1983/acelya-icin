@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * shared/catalog.js üretir: ana sayfa kartları ve arama için her defterin
- * başlığı, etiketi, alanı, düzeyi ve süresi.
+ * başlığı, etiketi, alanı, düzeyi, süresi ve sözlük terimleri.
  *
  * Kullanım: node scripts/build-catalog.mjs [--check]
  */
@@ -34,6 +34,7 @@ if (existsSync(DIR)) {
       field: d.field || "",
       level: d.level || "",
       minutes: Number(d.minutes) || 0,
+      glossary: (d.glossary || []).map(({ term }) => text(term)),
     };
   }
 }
