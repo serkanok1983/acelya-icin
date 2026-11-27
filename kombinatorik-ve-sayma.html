@@ -6,6 +6,7 @@
 <title>Kombinatorik ve Sayma: Seçimler, Güvercin Yuvası, İçerme–Dışlama ve Catalan</title>
 <meta name="description" content="23 kişilik bir odada iki kişinin aynı gün doğmuş olma olasılığı neden yarıyı aşar? Seçimleri, güvercinleri, şapkaları ve parantezleri önce formülle say, sonra bilgisayara tek tek saydır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .ks-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -53,6 +54,9 @@ body.app-page canvas.ks-canvas.ks-wide{aspect-ratio:2.4}
 .ks-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
 .ks-sources summary{cursor:pointer;color:var(--accent)}
 .ks-sources a{overflow-wrap:anywhere}
+.ks-hat-deals summary{cursor:pointer}
+.ks-hat-deals .ks-table :is(td,th){white-space:normal;text-align:start}
+.ks-hat-deals .ks-table td:last-child{font-family:ui-monospace,monospace}
 button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:760px){.ks-grid,.ks-bottom{grid-template-columns:1fr}.ks-panel{padding:16px}.ks-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.ks-stat strong{font-size:.98rem}body.app-page canvas.ks-canvas{aspect-ratio:1.15}body.app-page canvas.ks-canvas.ks-sq{aspect-ratio:1}body.app-page canvas.ks-canvas.ks-wide{aspect-ratio:1.5}body.app-page canvas.ks-canvas.ks-tall{aspect-ratio:.62}.ks-table{font-size:.76rem}.ks-table td,.ks-table th{padding:8px 7px}}
@@ -291,6 +295,26 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <article><h2>Fibonacci ile karşılaştırma</h2><p class="ks-note"><a href="fibo.html">Fibonacci</a> sayıları iki önceki terime bakar ve yaklaşık 1,618ⁿ ile büyür. Catalan özyinelemesi önceki bütün terimleri çiftler, büyüme 4ⁿ'ye yaklaşır ama n^(3/2) payıyla yavaşlar. Euler 1751'de Goldbach'a yazdığı bir mektupta çokgen üçgenlemelerini saydı; dengeli dizilerle bağ sonradan kuruldu. Eugène Catalan 1838'de çokgeni üçgenlere bölme problemini bu sayılarla çözen bir yazı yayımladı; dizi bugünkü adını ona çok sonra, 20. yüzyılda John Riordan'ın yazılarıyla aldı. Ağaçların ve <a href="cizge-teorisi.html">çizgelerin</a> sayımı aynı yöntemle sürer.</p></article></div>
 </section>
 
+<section class="workshop-response" id="sapka-atolyesi" data-lesson-workshop aria-labelledby="sapka-baslik">
+  <h2 id="sapka-baslik">Vestiyerde kaç şapka sahibine döner?</h2>
+  <p>Ada, Bora, Cem ve Duru vestiyere birer şapka bıraktı. Çıkışta herkes bir şapka alıyor. Görevli dört farklı şapkayı bu dört kişiye 24 farklı biçimde dağıtabilir. Bunların kaçında tam iki kişi, kaçında tam üç kişi kendi şapkasını alır?</p>
+  <form>
+    <label for="sapka-iki">Tam iki kişinin kendi şapkasını aldığı dağıtım sayısı (0–24)</label>
+    <input id="sapka-iki" name="iki" type="text" inputmode="numeric" pattern="[0-9]|1[0-9]|2[0-4]" maxlength="2" required data-answer-label="Tam iki kişi için tahminin">
+    <label for="sapka-uc">Tam üç kişinin kendi şapkasını aldığı dağıtım sayısı (0–24)</label>
+    <input id="sapka-uc" name="uc" type="text" inputmode="numeric" pattern="[0-9]|1[0-9]|2[0-4]" maxlength="2" required data-answer-label="Tam üç kişi için tahminin">
+    <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve sayımla karşılaştır</button>
+  </form>
+  <details class="ks-hat-deals" data-after-comparison hidden>
+    <summary>24 dağıtımı tek tek incele</summary>
+    <p>Her dizide alan kişilerin sırası Ada, Bora, Cem, Duru. Harfler ise şapkaların sahipleri. Örneğin BACD dizisinde Ada ile Bora birbirinin şapkasını alır, Cem ve Duru kendi şapkalarını alır.</p>
+    <table class="ks-table" aria-label="Kendi şapkasını alan kişi sayısına göre dağıtımlar">
+      <thead><tr><th scope="col">Kendi şapkasını alan kişi</th><th scope="col">Dağıtım sayısı</th><th scope="col">Dağıtımlar</th></tr></thead>
+      <tbody id="sapka-dagitimlari"></tbody>
+    </table>
+  </details>
+</section>
+
 <details class="ks-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Kaba kuvvet sayımları sınırlıdır: tek bir sayımda en çok 2 000 000 nesne, permütasyon taramasında n ≤ 10, Catalan ailelerinde n ≤ 9. Sınırın ötesinde yalnız formül gösterilir ve bu açıkça yazılır. Bütün rastgele deneyler tohumlu bir sözde rastgele üreteçle yapılır; aynı tohum aynı sonucu verir. Benzetim sonuçlarının yanındaki ± değeri bir standart hatadır, √(p(1 − p)/deneme). Sayı biçimi: ondalık virgül, binlik ayırıcı bölünmez boşluk, eksi işareti “−”; tam sayılar bütün basamaklarıyla yazılır, olasılıklar yüzde olarak iki ondalıkla verilir ve farkları yüzde puanla. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
@@ -302,6 +326,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <li><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/">MIT 6.042J · Mathematics for Computer Science</a>: sayma ilkeleri, permütasyon ve kombinasyon (ders notları ve videolar).</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -649,7 +674,7 @@ const tabs=['count','pigeon','ie','cat'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});outputs();renders[name]();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>values(t,defaults[t]);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 const sub1={sbR:renderStars,aWord:renderAnagram,tIdx:()=>renderCat(),gN:renderGrowth,dN:renderDivisor,dCount:renderDivisor,dSeed:renderDivisor,bD:renderBirthday,bN:renderBirthday,bTrials:renderBirthday,bSeed:renderBirthday,hN:renderHat,hTrials:renderHat,hSeed:renderHat};
-for(const e of document.querySelectorAll('.app-content input,.app-content select')){const panel=e.closest('[role=tabpanel]').id.replace('panel-','');e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{outputs();if(e.id==='cN'||e.id==='cK'||e.id==='cKind')cPageNo=0;if(e.id==='tN')$('tIdx').value='1';(sub1[e.id]||renders[panel])();});}
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select')){const panel=e.closest('[role=tabpanel]').id.replace('panel-','');e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{outputs();if(e.id==='cN'||e.id==='cK'||e.id==='cKind')cPageNo=0;if(e.id==='tN')$('tIdx').value='1';(sub1[e.id]||renders[panel])();});}
 $('cPrev').onclick=()=>{if(cPageNo>0){cPageNo--;renderCount();}};$('cNext').onclick=()=>{cPageNo++;renderCount();};
 $('cPreset53').onclick=()=>values('count',{cN:5,cK:3});$('cPreset2010').onclick=()=>values('count',{cN:20,cK:10,cKind:'C'});$('cPresetKN').onclick=()=>values('count',{cN:3,cK:5,cKind:'CR'});
 $('aAnanas').onclick=()=>{$('aWord').value='ANANAS';renderAnagram();};$('aMiss').onclick=()=>{$('aWord').value='MISSISSIPPI';renderAnagram();};$('aLong').onclick=()=>{$('aWord').value='KOMBİNATORİK';renderAnagram();};
@@ -663,6 +688,37 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
 let lastWidth=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastWidth)<.5)return;lastWidth=w;renders[active]();}).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>renders[active]()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 Object.values(defaults).forEach(setVals);outputs();renderCount();
+
+const hatWorkshop = $('sapka-atolyesi');
+window.AcelyaWorkshopResponse.mount(hatWorkshop, {
+  compare({ iki, uc }) {
+    const counts = K.permFixedHist(4);
+    function feedback(guess, count) {
+      const difference = Math.abs(Number(guess) - count);
+      if (!difference) return 'Tahminin sayımla örtüşüyor.';
+      return 'Tahminin sayımdan ' + difference + (Number(guess) > count ? ' fazla.' : ' eksik.');
+    }
+    return [
+      { label: 'Tam iki kişi', text: counts[2] + ' dağıtım. Kendi şapkasını alan ikiliyi seçmek yeterli. Kalan iki kişi şapkalarını birbiriyle değişir. ' + feedback(iki, counts[2]) },
+      { label: 'Tam üç kişi', text: counts[3] + ' dağıtım. Üç kişi kendi şapkasını alırsa askıda kalan son şapka da dördüncü kişinindir. ' + feedback(uc, counts[3]) },
+    ];
+  },
+});
+// Listeyi eksiksiz üret; her diziyi kendi şapkasını alan kişi sayısına göre grupla.
+const hatGroups = Array.from({ length: 5 }, () => []);
+for (const deal of K.listPage(4, 4, 'P', 0, 24)) {
+  const matches = deal.filter((hat, person) => hat === person).length;
+  hatGroups[matches].push(deal.map(hat => ALPHA[hat]).join(''));
+}
+hatGroups.forEach((deals, matches) => {
+  const row = $('sapka-dagitimlari').insertRow();
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = matches;
+  row.append(heading);
+  row.insertCell().textContent = deals.length;
+  row.insertCell().textContent = deals.join(', ') || 'Hiçbir dağıtım yok';
+});
 })();
 </script>
 </body>

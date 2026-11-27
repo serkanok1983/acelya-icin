@@ -53,6 +53,14 @@ aralığı koruyacağını tahmin edebilirsin. Üretim Planlama’da iki istasyo
 birini hızlandırmanın saatlik çıktıyı nasıl etkilediğini modelde sınayabilirsin.
 Roma Hukuku’nda ise harcamak ve sergilemek üzere ödünç verilen sikkelerin
 nasıl geri verileceğini yorumlayıp dönemin hukuk metinlerini okuyabilirsin.
+
+Demografi ve Nüfus’ta Japonya ile Nijerya’nın yaş piramitlerine bakıp
+doğurganlık yenileme düzeyine gelirse nüfuslarının nasıl değişeceğini tahmin
+edebilirsin. Yenilenebilir Enerji’de iki deponun akşamdan sabaha talebi
+karşılayıp karşılamayacağını şebeke modelinde sınayabilirsin. Akademik
+Yazma’da bir bisiklet yolu haberini iki caddenin kayıtlarına dayanarak
+yeniden yazabilir, Kombinatorik ve Sayma’da dört şapkanın nasıl el
+değiştireceğine ilişkin tahminlerini olası 24 dağıtımla karşılaştırabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -95,7 +103,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # yirmi atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # yirmi dört atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Akademik Yazma ve Kaynak Kullanımı: İddia, Kanıt, Alıntı ve Atıf</title><meta name="description" content="Akademik bir metin nasıl kurulur, kanıt nasıl tartılır, alıntı ile açımlama nasıl ayrılır? Paragrafları sırala, kaynakları değerlendir, açımlamanı kaynakla karşılaştır, APA, Chicago ve İSNAD biçiminde atıf üret ve sık hataları gör."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Akademik Yazma ve Kaynak Kullanımı: İddia, Kanıt, Alıntı ve Atıf</title><meta name="description" content="Akademik bir metin nasıl kurulur, kanıt nasıl tartılır, alıntı ile açımlama nasıl ayrılır? Paragrafları sırala, kaynakları değerlendir, açımlamanı kaynakla karşılaştır, APA, Chicago ve İSNAD biçiminde atıf üret ve sık hataları gör."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .ay-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ay-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ay-intro h2{font-size:.95rem;margin:0 0 6px}.ay-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ay-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ay-tabs button{flex:1 1 140px;padding:13px 8px;font:inherit;font-size:.84rem;min-height:44px}.ay-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ay-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:18px;align-items:start}.ay-grid>div,.ay-grid>aside{min-width:0}.ay-grid.eq{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -56,6 +56,37 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </style></head><body class="app-page" data-page="akademik-yazma-ve-kaynak-kullanimi"><main class="app-content"><h1>Akademik Yazma ve Kaynak Kullanımı</h1><p class="hint">Akademik bir metin, bir soruya verilmiş, gerekçelendirilmiş ve izi sürülebilir bir yanıttır. Paragrafları mantıklı bir sıraya koy, kaynakları tart, açımlamanı kaynakla karşılaştır, APA, Chicago ve İSNAD biçiminde atıf üret; sonra sık yapılan hataları ve alıştırmaları dene.</p>
 
 <section class="ay-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>İddia, kanıt, iz</h2><p>Akademik yazının üç sözü vardır: ne savunduğunu açıkça söylersin (tez), neden inandığını gösterirsin (gerekçe ve kanıt), okurun bunu denetleyebilmesi için her ödünç bilginin izini bırakırsın (atıf). Biçim kuralları bu üç sözün araçlarıdır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Akademik bilgi tek bir metinde değil, metinler arasındaki bağlarda yaşar: hakemler yayımlanmadan önce denetler, atıflar her iddiayı kaynağına bağlar, başka araştırmacılar sonuçları yeniden sınar. Atıf zinciri koparsa denetim de kopar.</p></article><article><h2>Önce mantık</h2><p>Bir argümanın geçerli olup olmadığını <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfası anlatır; bilgi ve gerekçe kavramlarını <a href="epistemoloji.html">Epistemoloji</a> tartışır. Bu sayfa o araçları yazıya döker: argümanı paragraflara, kanıtı kaynaklara bağlar.</p></article></section>
+
+<section id="mansetten-bulguya-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="bulgu-baslik">
+  <h2 id="bulgu-baslik">Bu manşet araştırma özetine girer mi?</h2>
+  <p>Bir araştırma özeti yazıyorsun. Masanda bisiklet yolunun açılışıyla ilgili bir haber ve bir kayıt dökümü var. İkisi de bu alıştırma için oluşturuldu.</p>
+  <div class="workshop-materials">
+    <figure>
+      <figcaption>Yerel gazete · 2024</figcaption>
+      <blockquote id="bulgu-manset"></blockquote>
+      <p>Muhabir, belediye başkanının açıklamasını aktarıyor. Haberde kayıtların dökümü yok.</p>
+    </figure>
+    <figure>
+      <figcaption>Polis kayıtları · Yaralanmalı bisiklet kazaları</figcaption>
+      <p>Bisiklet yolunun açılışından önceki 12 ayda ana caddede 12 kaza, sonraki 12 ayda 6 kaza kayda geçti. Yeni yol yapılmayan komşu caddede aynı dönemlerde sırasıyla 8 ve 4 kaza kaydedildi.</p>
+    </figure>
+  </div>
+  <form>
+    <label for="bulgu-kapsam">Bu dökümden hangi sonucu çıkarırsın?</label>
+    <select id="bulgu-kapsam" name="kapsam" required data-answer-label="İddianın kapsamı">
+      <option value="">Bir sonuç seç</option>
+      <option value="risk">Yolculuk başına kaza riski yarıya indi.</option>
+      <option value="kayit">İki caddede de kaza sayısı yarıya indi.</option>
+      <option value="etki">Ana caddedeki azalmanın tek nedeni yeni yol.</option>
+    </select>
+    <label for="bulgu-cumle">Araştırma özetine hangi cümleyi yazardın? Veriyi ve kaynağını kendi sözlerinle aktar.</label>
+    <textarea id="bulgu-cumle" name="cumle" rows="3" maxlength="900" required data-answer-label="Özet cümlen"></textarea>
+    <button type="submit" class="app-btn-ghost">Cümlemi kaydet ve örnek bulguyla karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button type="button" id="bulgu-kaynagi-ac" class="app-btn-ghost">Haberi kaynak inceleme sekmesinde aç</button>
+  </div>
+</section>
 
 <div class="ay-tabs" role="tablist" aria-label="Akademik yazma bölümleri"><button type="button" class="app-btn-ghost" id="tab-yapi" role="tab" aria-controls="panel-yapi" aria-selected="true" tabindex="0">01 · Metnin yapısı</button><button type="button" class="app-btn-ghost" id="tab-kanit" role="tab" aria-controls="panel-kanit" aria-selected="false" tabindex="-1">02 · Kanıt ve kaynak</button><button type="button" class="app-btn-ghost" id="tab-alinti" role="tab" aria-controls="panel-alinti" aria-selected="false" tabindex="-1">03 · Alıntı ve açımlama</button><button type="button" class="app-btn-ghost" id="tab-intihal" role="tab" aria-controls="panel-intihal" aria-selected="false" tabindex="-1">04 · İntihal ve sık hatalar</button><button type="button" class="app-btn-ghost" id="tab-atif" role="tab" aria-controls="panel-atif" aria-selected="false" tabindex="-1">05 · Atıf biçimlendirici</button><button type="button" class="app-btn-ghost" id="tab-alistirma" role="tab" aria-controls="panel-alistirma" aria-selected="false" tabindex="-1">06 · Alıştırma</button></div>
 
@@ -187,7 +218,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <aside class="ay-panel"><h3>Durum</h3>
 <div class="ay-stats"><div class="ay-stat"><small>Düzey · soru tohumu</small><strong id="pSeed">—</strong></div><div class="ay-stat"><small>Bu oturumda ilk denemede doğru</small><strong id="pScore">—</strong></div></div>
 <div class="ay-row"><button type="button" class="app-btn-ghost" id="alistirmaReset">Sıfırla</button></div>
-<p class="ay-note">Sorular tohumlu rastgele üretilir: aynı düzey ve tohum hep aynı soruyu verir. Yazılı yanıtlarda büyük–küçük harf (İ/i ve I/ı Türkçe kurala göre), şapkalı harfler, fazladan boşluk ve noktalama önemsenmez. Metin içi atıf sorularında tırnak türü, “&amp;/ve/and”, “p./s.”, “pp./ss.” ve “et al./vd.” farkı kabul edilir; ad, yıl ve sayfanın sırası, aralarındaki işaretler ve tek sayfada “p.”, aralıkta “pp.” ayrımı denetlenir. Hiçbir yanıt saklanmaz ve hiçbir yere gönderilmez.</p></aside></div>
+<p class="ay-note">Sorular tohumlu rastgele üretilir: aynı düzey ve tohum hep aynı soruyu verir. Yazılı yanıtlarda büyük–küçük harf (İ/i ve I/ı Türkçe kurala göre), şapkalı harfler, fazladan boşluk ve noktalama önemsenmez. Metin içi atıf sorularında tırnak türü, “&amp;/ve/and”, “p./s.”, “pp./ss.” ve “et al./vd.” farkı kabul edilir; ad, yıl ve sayfanın sırası, aralarındaki işaretler ve tek sayfada “p.”, aralıkta “pp.” ayrımı denetlenir. Bu sekmedeki alıştırma yanıtları yalnızca oturum boyunca tutulur.</p></aside></div>
 </section>
 
 <section class="ay-next" aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
@@ -200,7 +231,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <p>APA ve Chicago kuralları için açılan ikincil rehberler: <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/in_text_citations_author_authors.html" rel="noopener">Purdue OWL, APA 7 metin içi atıf</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_author_authors.html" rel="noopener">Purdue OWL, APA 7 kaynakçada yazarlar</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_articles_in_periodicals.html" rel="noopener">Purdue OWL, APA 7 makaleler</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_electronic_sources.html" rel="noopener">Purdue OWL, APA 7 elektronik kaynaklar</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/chicago_manual_18th_edition/cmos_formatting_and_style_guide/periodicals.html" rel="noopener">Purdue OWL, Chicago 18 süreli yayınlar</a> · <a href="https://libguides.up.edu/chicago/whats_new" rel="noopener">University of Portland, Chicago 18’de yenilikler</a> · <a href="https://academictutorials.massey.ac.nz/referencing/chicago-17th-vs-18th-edition.php" rel="noopener">Massey University, Chicago 17 ve 18 farkları</a>. Açılamayan: <a href="https://apastyle.apa.org/style-grammar-guidelines/references/examples" rel="noopener">APA Style, reference examples</a> (bot koruması).</p>
 <p>Metin notları: Ömer Seyfettin (1884–1920) ve Ahmet Haşim (1884–1933) 1956’dan önce öldüğü için eserleri Türkiye’de kamu malıdır; parçalar Vikikaynak’taki metinden alınmıştır, yazım Vikikaynak sürümünü izler. Model deneme, paragraflar, kaynak değerlendirme örnekleri, bütün kişi ve dergi adları ile sınıf içi “çalışmalar” bu sayfa için uydurulmuştur; gerçek kişi, kurum ya da yayın organı hakkında bir yargı taşımaz. Örnek DOI’lerdeki 10.5555 öneki gösterim amaçlıdır. www.example.org örnek kullanım için ayrılmış bir alan adıdır.</p>
 <p>Sayılar Türkçe yazılır: yüzde işareti sayıdan önce (%38), ondalık ayırıcı virgül. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
-</main><script>
+</main><script src="shared/workshop-response.js"></script><script>
 /* KERNEL-BEGIN */
 /* Akademik yazma çekirdeği: saf işlevler ve veri; DOM'a dokunmaz. Bütün rastgelelik tohumlu. */
 /* ---------- Türkçe metin normalleştirme ---------- */
@@ -737,6 +768,32 @@ $('pOpts').addEventListener('click',e=>{const b=e.target.closest('button[data-o]
 $('pCheck').onclick=()=>prAnswer($('pAns').value);$('pAns').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();prAnswer($('pAns').value);}});
 $('pHintBtn').onclick=()=>{pr.hint=!pr.hint;prAux();};$('pSolBtn').onclick=()=>{pr.sol=!pr.sol;prAux();};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')RESET[active]();});
+const haber = K.EVAL_SOURCES.find(kaynak => kaynak.id === 's3');
+put('bulgu-manset', haber.title);
+window.AcelyaWorkshopResponse.mount($('mansetten-bulguya-atolyesi'), {
+  compare({ kapsam }) {
+    const okumalar = {
+      kayit: 'Seçimin iki caddenin kayıtlarıyla örtüşüyor. Cümlende hangi kazaların sayıldığını ve sayıları kimin kaydettiğini okur bulabiliyor mu?',
+      etki: 'Yeni yol yapılmayan caddede de sayı yarıya indi. Ana caddedeki değişimin ne kadarını bisiklet yoluna bağlayabileceğini bu döküm tek başına gösterir mi?',
+      risk: 'Bir yolculuktaki riski hesaplamak için her dönemde kaç bisiklet yolculuğu yapıldığını da bilmen gerekir. Bu kayıtlar yalnızca kaza sayısını veriyor.',
+    };
+    return [
+      { label: 'Örnek bulgu cümlesi', text: 'Polis kayıtlarına göre, bisiklet yolunun açılmasını izleyen 12 ayda yaralanmalı bisiklet kazalarının sayısı önceki 12 aya kıyasla ana caddede 12’den 6’ya, komşu caddede 8’den 4’e düştü.' },
+      { label: 'Manşetteki fiil', text: '“İndirdi” sözü düşüşü bisiklet yoluna bağlıyor. “Düştü” sözü kayıtlardaki değişimi aktarıyor. İki caddede de düşüş görülmesi, ana caddedeki değişimin nedenini açık bırakıyor.' },
+      { label: 'Cümleni yeniden oku', text: okumalar[kapsam] },
+    ];
+  },
+});
+$('bulgu-kaynagi-ac').addEventListener('click', () => {
+  tab('kanit');
+  const secim = $('eSrc');
+  if (secim.value !== haber.id) {
+    secim.value = haber.id;
+    secim.dispatchEvent(new Event('change'));
+  }
+  secim.focus();
+});
+
 /* başlangıç */
 resetYapi();resetKanit();resetAlinti();resetIntihal();resetAtif();resetPr();
 })();

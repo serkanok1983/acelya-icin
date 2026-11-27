@@ -34,7 +34,9 @@ body.app-page canvas.dm-canvas.pyr{aspect-ratio:1.15}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:560px){.dm-two{grid-template-columns:1fr}body.app-page .dm-table td,body.app-page .dm-table th{white-space:normal;padding:5px 3px;font-size:.7rem}body.app-page .dm-table td input{width:4.4em;padding:3px 4px}body.app-page .dm-table .tcol{display:none}}
 @media(max-width:760px){.dm-intro,.dm-grid,.dm-cards,.dm-pyrs{grid-template-columns:1fr}.dm-panel{padding:14px}.dm-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.dm-sliders{grid-template-columns:1fr 1fr}body.app-page canvas.dm-canvas{aspect-ratio:1.35}body.app-page canvas.dm-canvas.pyr{aspect-ratio:1.05}}
-</style></head>
+</style>
+<link rel="stylesheet" href="shared/workshop-response.css">
+</head>
 <body class="app-page" data-page="demografi-ve-nufus"><main class="app-content"><h1>Demografi: İnsan Nüfusunun Bilimi</h1><p class="hint">Bir ülkenin nüfusu yalnız üç şeyle değişir: doğum, ölüm ve göç. Yaşa özel hızlardan toplam doğurganlığı kendin hesapla, ölüm hızlarından yaşam tablosunu kur, Birleşmiş Milletler tahminleriyle nüfus piramitlerini karşılaştır, demografik geçiş modelini gerçek serilere karşı sına ve kendi koşullu projeksiyonunu çalıştır.</p>
 
 <section class="dm-intro" aria-label="Alanın temel soruları"><article><h2>Alan ne sorar?</h2><p>Demografi bir nüfusun büyüklüğünü, yaş ve cinsiyet yapısını ve bunların nasıl değiştiğini inceler. Temel muhasebe denklemi basittir: gelecek yılın nüfusu = bu yılın nüfusu + doğumlar − ölümler + gelen göç − giden göç. Zor olan, bu akışları yaşa göre ölçmek ve yorumlamaktır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Kaynaklar nüfus sayımları, doğum ve ölüm kayıtları, örneklem araştırmaları ve göç istatistikleridir. Kaydın eksik olduğu yerlerde dolaylı yöntemler ve modeller boşluğu doldurur. Bu sayfadaki ülke verileri, BM Nüfus Bölümü'nün <em>World Population Prospects 2024</em> (WPP 2024) tahminleridir; her yeni revizyon geçmiş yılların değerlerini de değiştirebilir ve ulusal istatistik kurumlarının (Türkiye için TÜİK) kayıt temelli rakamları bunlardan farklı olabilir.</p></article><article><h2>Komşu sayfalar</h2><p>Hayvan nüfuslarında lojistik büyüme ve Leslie matrisinin kuramı <a href="nufus-ekolojisi.html">nüfus ekolojisi</a> sayfasında; salgınların ölüm hızlarına etkisinin modeli <a href="salgin-modelleri-sir.html">SIR</a> sayfasında; sayımlardan önceki dünya nüfusu tahminleri ve belirsizlikleri <a href="tarihsel-veri-ve-haritalar.html">tarihsel veri</a> sayfasında; iki değişken arasındaki ilişkinin ölçülmesi <a href="regresyon-ve-korelasyon.html">regresyon</a> sayfasında.</p><p>Sayfa nüfus politikası önermez: hangi doğurganlık ya da göç düzeyinin “iyi” olduğu demografinin ölçebileceği bir şey değil, değerlere bağlı bir sorudur.</p></article></section>
@@ -147,6 +149,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <section class="dm-sec"><h2>Nüfus ivmesi</h2><div class="dm-cards"><article class="dm-card"><h3>Doğurganlık düşse de nüfus büyüyebilir</h3><p>Genç bir nüfusta doğurganlık bugün yenileme düzeyine inse bile doğum sayısı on yıllarca yüksek kalır, çünkü geçmişin yüksek doğurganlığı doğurma çağına girecek kalabalık kuşaklar bırakmıştır. Nijerya'yı seçip “Hemen yenileme düzeyi, göç yok” düğmesine bas: TDH yenileme düzeyinde olduğu hâlde nüfus artmaya devam eder. Ters yönde Japonya'da aynı düğme nüfusu baştan azaltır, Güney Kore'de kısa bir artışın ardından azalma gelir: ikisinin ivmesi 1'den küçüktür (eksi ivme).</p></article><article class="dm-card"><h3>İvme nasıl ölçülür?</h3><p>İvme, doğurganlık hemen yenileme düzeyine indirilip ölümlülük sabit tutulduğunda ve göç olmadığında nüfusun sonunda ulaştığı durağan büyüklüğün başlangıç nüfusuna oranıdır. Sayfa bunu aynı modeli 300 yıl çalıştırarak bulur. 1'den büyükse yaş yapısı büyümeye, küçükse azalmaya “yüklüdür”.</p></article></div></section>
 </section>
 
+<section class="workshop-response" id="nufus-ivmesi-atolyesi" data-lesson-workshop aria-labelledby="nufus-ivmesi-baslik">
+  <h2 id="nufus-ivmesi-baslik">Hangi ülkenin nüfusu 80 yılda artar?</h2>
+  <p>Nijerya ile Japonya’yı 2023’ten başlayarak izle. Her ülkede doğurganlığın hemen kendi yenileme düzeyine geldiğini düşün. Bu düzeyde bir anne kuşağının yerini ortalama aynı büyüklükte bir kız kuşağı alır. Modelde yaşa göre ölüm hızları sabit kalıyor ve net göç sıfır.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Nijerya · 2023</figcaption><p>Nüfusun <strong>%41,5’i</strong> 15 yaşından küçük. 65 yaş ve üstündekilerin payı <strong>%3,0</strong>.</p></figure>
+    <figure><figcaption>Japonya · 2023</figcaption><p>Nüfusun <strong>%11,6’sı</strong> 15 yaşından küçük. 65 yaş ve üstündekilerin payı <strong>%29,6</strong>.</p></figure>
+  </div>
+  <p>2103 değerlerini dersin modeli üretecek. Başlangıçtaki yaş dağılımlarının kaynağı BM’nin <a href="https://population.un.org/wpp/">World Population Prospects 2024</a> tahminleri.</p>
+  <form>
+    <label for="ivme-buyuyen">2103’te hangi ülkenin nüfusu kendi 2023 nüfusunu aşar?</label>
+    <select id="ivme-buyuyen" name="buyuyen" required data-answer-label="Tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="nijerya">Yalnız Nijerya</option>
+      <option value="japonya">Yalnız Japonya</option>
+      <option value="ikisi">İkisi de</option>
+      <option value="hicbiri">Hiçbiri</option>
+    </select>
+    <label for="ivme-gerekce">Bugünkü çocuklar büyüdüğünde yaş yapısı doğumları nasıl etkiler? Tahminini gerekçelendir.</label>
+    <textarea id="ivme-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve sonuçları karşılaştır</button>
+  </form>
+  <div class="dm-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-ivme-ulke="NGA">Nijerya’yı projeksiyonda aç</button>
+    <button type="button" class="app-btn-ghost" data-ivme-ulke="JPN">Japonya’yı projeksiyonda aç</button>
+  </div>
+</section>
+
 <details class="dm-sources"><summary>Kaynaklar, veri sürümleri ve sınırlar</summary><ul>
 <li>Ülke verileri: United Nations, Department of Economic and Social Affairs, Population Division (2024), <em>World Population Prospects 2024</em>, tahmin dizisi 1950–2023; Our World in Data'nın işlediği biçimiyle (OWID'in WPP sürümü 12 Temmuz 2024). Kullanılan göstergeler: cinsiyet ve 5 yaşlık gruplara göre nüfus (1 Temmuz), yaşa ve cinsiyete göre ölümler, yaşa özel doğurganlık hızları, toplam doğurganlık, kaba doğum ve ölüm hızları, doğumda yaşam beklentisi, bebek ölüm hızı, doğumda cinsiyet oranı, bağımlılık oranları, ortanca yaş, net göç hızı. <a href="https://ourworldindata.org/explorers/population-and-demography">OWID nüfus ve demografi gezgini</a>, <a href="https://ourworldindata.org/grapher/population-by-five-year-age-group">yaş gruplarına göre nüfus</a>, <a href="https://ourworldindata.org/grapher/children-per-woman-un">kadın başına çocuk</a>, <a href="https://ourworldindata.org/grapher/birth-rate-vs-death-rate">doğum ve ölüm hızı</a>, <a href="https://ourworldindata.org/grapher/life-expectancy">yaşam beklentisi</a>.</li>
 <li>Uzun seriler: İsveç (1751–2023) ve Fransa (1816–2023) kaba ölüm hızı Human Mortality Database (2025), OWID'in işlediği biçimiyle (<a href="https://ourworldindata.org/grapher/crude-death-rate-hmd">kaba ölüm hızı, HMD</a>); kaba doğum hızı 1950 öncesi HMD, 1950'den sonra WPP 2024 (<a href="https://ourworldindata.org/grapher/long-run-birth-rate">uzun dönem doğum hızı</a>). 1950 sonrasında iki kaynağın değerleri küçük farklarla birleşir.</li>
@@ -155,6 +184,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li>Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde dar boşluklu binlik ayırıcı; yüzdeler “%12,3” biçiminde.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -441,11 +471,61 @@ function drawJ(){if(active!=='proj'||!pjRes)return;{const cv=$('cvJ'),P=prep(cv)
   drawPyr($('cvJP'),null,{m:last.m,f:last.f},{mode:'pct',vmax:niceMax(v),outline:{m:first.m,f:first.f},title:D.NAMES[pjOpts().base]+' · 2103'});}
 ['pjTfr','pjE0','pjMig'].forEach(id=>$(id).addEventListener('input',updatePj));$('pjPath').addEventListener('change',updatePj);$('pjBase').addEventListener('change',()=>{pjDefaults($('pjBase').value);updatePj();});
 $('pjPresetBase').onclick=()=>{pjDefaults($('pjBase').value);$('pjPath').value='hemen';updatePj();};
-$('pjPresetRepl').onclick=()=>{const c=$('pjBase').value;pjDefaults(c);if(!(c in pjMomCache))pjMomCache[c]=D.momentum(c);$('pjTfr').value=Math.round(pjMomCache[c].repl*100)/100;$('pjMig').value=0;$('pjPath').value='hemen';updatePj();};
+function replacementScenario(country) {
+  if (!(country in pjMomCache)) pjMomCache[country] = D.momentum(country);
+  const baseline = D.baseOf(country);
+  return {
+    base: country,
+    tfr: Math.round(pjMomCache[country].repl * 100) / 100,
+    e0: Math.round(baseline.e0 * 10) / 10,
+    mig: 0,
+    path: 'hemen',
+  };
+}
+function loadReplacementScenario(country) {
+  const scenario = replacementScenario(country);
+  $('pjBase').value = country;
+  $('pjTfr').value = scenario.tfr;
+  $('pjE0').value = scenario.e0;
+  $('pjMig').value = scenario.mig;
+  $('pjPath').value = scenario.path;
+  updatePj();
+}
+$('pjPresetRepl').onclick = () => loadReplacementScenario($('pjBase').value);
 $('pjPresetLow').onclick=()=>{$('pjTfr').value=1;updatePj();};
 function resetPj(){$('pjBase').value='TUR';pjDefaults('TUR');$('pjPath').value='kademeli';updatePj();}
 $('projReset').onclick=resetPj;
 $('pjBase').innerHTML=opts(D.COUNTRIES,c=>D.NAMES[c]);
+
+const momentumTrial = $('nufus-ivmesi-atolyesi');
+window.AcelyaWorkshopResponse.mount(momentumTrial, {
+  compare({ buyuyen }) {
+    const rows = ['NGA', 'JPN'].map(country => {
+      const scenario = replacementScenario(country);
+      const steps = D.project(scenario).steps;
+      const start = steps[0].tot;
+      const end = steps[steps.length - 1].tot;
+      const change = fmtPct(Math.abs(end / start - 1) * 100, 1);
+      return {
+        label: D.NAMES[country],
+        text: '2023’te ' + fmtPop(start) + ', 2103’te ' + fmtPop(end) + ' kişi. ' +
+          'Kadın başına ' + fmt(scenario.tfr, 2) + ' çocukla modelde nüfus ' + change + (end > start ? ' artıyor.' : ' azalıyor.'),
+      };
+    });
+    rows.push({
+      label: 'Yaş piramitlerinin anlattığı',
+      text: (buyuyen === 'nijerya' ? 'Tahminin modelle örtüşüyor. ' : 'Modelde yalnız Nijerya kendi 2023 nüfusunu aşıyor. ') +
+        'Nijerya’nın kalabalık çocuk kuşakları doğurganlık çağına geldikçe, kadın başına çocuk sayısı azalsa bile toplam doğum sayısı yüksek kalır. Japonya’da o yaşlara gelen kuşaklar daha küçük, ileri yaşlardakiler daha kalabalıktır. Yenileme düzeyine geçildiği gün doğumlarla ölümlerin dengelenmesi gerekmez.',
+    });
+    return rows;
+  },
+});
+for (const button of momentumTrial.querySelectorAll('[data-ivme-ulke]')) {
+  button.addEventListener('click', () => {
+    loadReplacementScenario(button.dataset.ivmeUlke);
+    show('proj', true);
+  });
+}
 
 /* ortak */
 function drawAll(){legendSwatch();drawF();drawL();drawPy();drawT();drawJ();}

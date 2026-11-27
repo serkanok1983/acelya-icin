@@ -6,6 +6,7 @@
 <title>Yenilenebilir Enerji: Rüzgâr, Güneş Hücresi ve Hidroelektrik</title>
 <meta name="description" content="Rüzgâr, güneş ışığı ve yüksekteki su: üçü de fiziğin koyduğu sınırlarla elektriğe döner. Bir rotor rüzgârın en çok 16/27'sini alabilir, bir hücre ısındıkça gerilim kaybeder, su ise yüksekliği kadar enerji taşır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .re-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -234,7 +235,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <div class="re-stat"><small>Üretim süresi · türbin gücü (dolu → boş)</small><strong id="hDrain"></strong></div>
   <div class="re-stat"><small>1 kg bataryaya denk su kütlesi · 1 MWh için su hacmi (H₀ düşüsünde)</small><strong id="hBat"></strong></div>
  </div>
- <div class="re-plate"><h2>Oyuncak model: bir günlük arz, talep ve depo</h2>
+ <div class="re-plate"><h2 id="depo-gunluk-grafik" tabindex="-1">Oyuncak model: bir günlük arz, talep ve depo</h2>
   <canvas class="re-canvas re-c-wide" id="hDay" role="img" aria-label="Bir gün boyunca talep, güneş ve rüzgâr üretimi ile deponun dolulük düzeyi"></canvas>
   <p class="re-caption">Yığılmış alanlar: güneş (sarı) ve rüzgâr (mavi) üretimi. Kalın çizgi: talep. Mor çizgi: deponun doluluğu (sağ eksen), seçilen sığa ile durağan günlük döngüde. Profiller öğretim için seçilmiş biçimlerdir, gerçek bir şebekenin verisi değildir.</p></div>
  <div class="re-stats" aria-live="polite">
@@ -286,6 +287,31 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
+<section class="workshop-response" id="depo-atolyesi" data-lesson-workshop aria-labelledby="depo-atolye-baslik">
+  <h2 id="depo-atolye-baslik">Hangi depo sabaha kadar yeter?</h2>
+  <p>Bir kasabanın güneş panelleri ve rüzgâr türbinleri günde yaklaşık 2788 MWh elektrik üretiyor. Kasaba 2400 MWh tüketiyor. Modelde her gün aynı üretim ve tüketim eğrileri tekrarlanıyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Gündüz</figcaption><p>Üretimin talebi aştığı saatlerde yaklaşık <strong>921 MWh</strong> fazla elektrik var. Depoda yer kalırsa bu enerji akşama saklanabilir.</p></figure>
+    <figure><figcaption>Akşamdan sabaha</figcaption><p>Üretimin talebin altında kaldığı saatlerde toplam <strong>533 MWh</strong> eksik var. Her iki depo da içindeki enerjinin yaklaşık %89,4’ünü şebekeye geri verebiliyor.</p></figure>
+  </div>
+  <form>
+    <label for="depo-secim">550 MWh ve 650 MWh kapasiteli depolardan hangisi bu açığın tamamını karşılar?</label>
+    <select id="depo-secim" name="depo" data-answer-label="Depo tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="ikisi">Her iki depo da yeter</option>
+      <option value="buyuk">Yalnız 650 MWh’lik depo yeter</option>
+      <option value="hicbiri">İki depo da yetersiz kalır</option>
+    </select>
+    <label for="depo-gerekce">Kapasiteyi, akşam açığını ve depodan çıkarken kaybedilen enerjiyi nasıl hesaba kattın?</label>
+    <textarea id="depo-gerekce" name="gerekce" rows="2" maxlength="800" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki depoyu karşılaştır</button>
+  </form>
+  <div class="re-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-depo-kapasitesi="550">550 MWh’lik depoyu grafikte gör</button>
+    <button type="button" class="app-btn-ghost" data-depo-kapasitesi="650">650 MWh’lik depoyu grafikte gör</button>
+  </div>
+</section>
+
 <div class="re-bottom">
  <article><h2>Üç kaynak, üç sınır</h2><p class="re-note">Rüzgârın taşıdığı güç hızın küpüyle artar, ama türbin havayı durduramaz: durdursa arkadan gelen hava geçemezdi. Momentum kuramı, havayı üçte bir oranında yavaşlatan bir diskin akan enerjinin en çok 16/27'sini alabileceğini söyler. Güneş hücresi bir diyot ile bir akım kaynağının birleşimidir; gerilim arttıkça diyot akımı yutar, bu yüzden güç tek bir noktada en büyüktür. Suyun gücü ise düşü ile debinin çarpımıdır; aynı güç, çok suyla az düşüden ya da az suyla çok düşüden gelebilir ve türbinin biçimini bu oran belirler.</p></article>
  <article><h2>Modelin sınırları</h2><p class="re-note">Betz sınırı ideal bir disk içindir; kanat ucu kayıpları, izin dönmesi ve sürtünme gerçek türbinleri bunun altında tutar. Tek diyotlu hücre modeli yeniden birleşme mekanizmalarını tek bir n ile özetler. Açık gök modeli bulutsuz bir gündür; gerçek ışınım hava durumuna bağlıdır. Kapasite faktörü ve depo hesapları seçilen dağılım ve profillerin sonucudur; gerçek bir yerin ölçümlerinin yerini tutmaz. Kesintili üretim burada yalnız fiziksel bir zamanlama sorunu olarak ele alınır.</p></article>
@@ -304,6 +330,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity">Wikipedia · Pumped-storage hydroelectricity</a> — gidiş-dönüş verimi %70 ile %80 arasında değişir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(root){'use strict';
@@ -754,6 +781,37 @@ const reset={wind(){setDef('w');wRenderDisc();wRenderDist();},cell(){setDef('c')
 tabs.forEach(t=>$((t==='wind'?'w':t==='cell'?'c':t==='sun'?'g':'h')+'Reset').addEventListener('click',()=>reset[t]()));
 function redraw(){if(active==='wind'){wRenderDisc();wDrawDist();}else if(active==='cell'){cDrawIV();cDrawTemp();}else if(active==='sun'){gDrawDay();gDrawSky();gDrawTilt();}else{hDrawNs(K.specificSpeed(K.syncSpeed(num('hPP')),K.hydroPower(num('hEta'),hQv(),hHv())/1000,hHv()),hHv());hDrawCyc();hDrawDay();}}
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});redraw();}
+const storageTrial = $('depo-atolyesi');
+const gridDay = { Dm: 100, solar: 200, wind: 150, regime: 'orta', eta: 0.8 };
+window.AcelyaWorkshopResponse.mount(storageTrial, {
+  compare({ depo }) {
+    const small = K.toyDay({ ...gridDay, E: 550 });
+    const large = K.toyDay({ ...gridDay, E: 650 });
+    const feedback = {
+      ikisi: 'Küçük depoda 550 MWh saklansa da bunun ancak ' + fmt(550 * Math.sqrt(gridDay.eta), 1) + ' MWh kadarı şebekeye ulaşır.',
+      buyuk: 'Tahminin iki benzetimle örtüşüyor. Büyük deponun gece boyunca verebildiği enerji açığı kapatıyor.',
+      hicbiri: 'Öğlen fazlası büyük depoyu doldurmaya yetiyor. Bu depoyla sabaha kadar tüm talep karşılanıyor.',
+    };
+    return [
+      { label: '550 MWh kapasite', text: 'Bu depoyla ' + fmt(small.sim.unmet, 1) + ' MWh talep karşılanamıyor. Depo sabah üretim yeniden yeterli düzeye gelmeden boşalıyor.' },
+      { label: '650 MWh kapasite', text: 'Karşılanamayan talep ' + fmt(large.sim.unmet, 1) + ' MWh. Model, bu gün için gereken en küçük kapasiteyi yaklaşık ' + fmt(large.required, 1) + ' MWh olarak hesaplıyor.' },
+      { label: 'Tahminin ve enerji dengesi', text: feedback[depo] + ' Modelde depoya giriş ve çıkışta verim ayrı ayrı yaklaşık %89,4. İkisi birlikte %80 gidiş-dönüş verimi veriyor.' },
+    ];
+  },
+});
+for (const button of storageTrial.querySelectorAll('[data-depo-kapasitesi]')) {
+  button.addEventListener('click', () => {
+    $('hDm').value = gridDay.Dm;
+    $('hSol').value = gridDay.solar;
+    $('hWind').value = gridDay.wind;
+    $('hReg').value = gridDay.regime;
+    $('hRt').value = gridDay.eta;
+    $('hCap').value = button.dataset.depoKapasitesi;
+    tab('hydro');
+    hRenderToy();
+    $('depo-gunluk-grafik').focus();
+  });
+}
 tabs.forEach((t,i)=>{$('tab-'+t).addEventListener('click',()=>tab(t));$('tab-'+t).addEventListener('keydown',e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}});});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,button,a,summary'))return;if(e.key==='r'||e.key==='R'){e.preventDefault();reset[active]();}});
 let rz=0;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(redraw);}).observe(document.querySelector('.app-content'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

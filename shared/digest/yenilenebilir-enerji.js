@@ -55,7 +55,7 @@ window.ACELYA_DIGEST["yenilenebilir-enerji"] = {
   ],
   lab: {
     intro:
-      "Laboratuvarın dört sekmesi var: <strong>01 · Rüzgâr ve Betz sınırı</strong>, <strong>02 · Güneş hücresi I–V</strong>, <strong>03 · Güneş geometrisi ve enerji</strong> ve <strong>04 · Hidroelektrik ve depolama</strong>. Okumaların çoğu bir çift ya da üçlüdür: sayfanın sayısal olarak ölçtüğü değer (arama, integral, örnekleme ya da benzetim), formülün verdiği değer ve aradaki fark. Fark sıfıra yakınsa iki yol aynı fiziği anlatıyordur; değilse nedeni modelde ya da örneklemededir. Her sekmenin <strong>Bu sekmeyi sıfırla</strong> düğmesi varsayılanlara döner.",
+      "<a href='#depo-atolyesi'>Hangi depo sabaha kadar yeter?</a> Bir kasabanın akşam açığını hangi deponun karşılayacağını tahmin et ve iki kapasiteyi günlük üretim grafiğinde karşılaştır. Laboratuvarın dört sekmesi var: <strong>01 · Rüzgâr ve Betz sınırı</strong>, <strong>02 · Güneş hücresi I–V</strong>, <strong>03 · Güneş geometrisi ve enerji</strong> ve <strong>04 · Hidroelektrik ve depolama</strong>. Okumaların çoğu bir çift ya da üçlüdür: sayfanın sayısal olarak ölçtüğü değer (arama, integral, örnekleme ya da benzetim), formülün verdiği değer ve aradaki fark. Fark sıfıra yakınsa iki yol aynı fiziği anlatıyordur; değilse nedeni modelde ya da örneklemededir. Her sekmenin <strong>Bu sekmeyi sıfırla</strong> düğmesi varsayılanlara döner.",
     experiments: [
       {
         title: "Rüzgârı ne kadar yavaşlatmalı?",

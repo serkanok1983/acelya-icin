@@ -138,6 +138,35 @@ const workshops = [
     evidence: [/Tüketim ödüncü \(mutuum\)/, /teslim alınan on sikkenin kendisi/, /İki kesenin değeri eşit/],
     revisedEvidence: /Yorumun iki metindeki ayrımla örtüşüyor/,
   },
+  {
+    page: "demografi-ve-nufus", id: "nufus-ivmesi-atolyesi",
+    answers: { buyuyen: "ikisi", gerekce: "İki ülkede de her kuşak kendini yenileyecek." },
+    revision: { buyuyen: "nijerya" },
+    evidence: [/330,53 milyon/, /92,29 milyon/, /Modelde yalnız Nijerya/],
+    revisedEvidence: /Tahminin modelle örtüşüyor/,
+  },
+  {
+    page: "yenilenebilir-enerji", id: "depo-atolyesi",
+    answers: { depo: "ikisi", gerekce: "İki kapasite de akşam açığından büyük." },
+    revision: { depo: "buyuk" },
+    evidence: [/41,3 MWh/, /0,0 MWh/, /596,2 MWh/],
+    revisedEvidence: /Tahminin iki benzetimle örtüşüyor/,
+  },
+  {
+    page: "akademik-yazma-ve-kaynak-kullanimi", id: "mansetten-bulguya-atolyesi",
+    answers: { kapsam: "risk", cumle: "Ana caddede riskin yarıya indiğini düşünüyorum." },
+    invalid: { kapsam: "risk", cumle: "   " },
+    revision: { kapsam: "kayit", cumle: "Polis iki caddede de önceki yılın yarısı kadar yaralanmalı bisiklet kazası kaydetti." },
+    evidence: [/ana caddede 12’den 6’ya, komşu caddede 8’den 4’e/, /Manşetteki fiil/, /kaç bisiklet yolculuğu yapıldığını/],
+    revisedEvidence: /Seçimin iki caddenin kayıtlarıyla örtüşüyor/,
+  },
+  {
+    page: "kombinatorik-ve-sayma", id: "sapka-atolyesi",
+    answers: { iki: "4", uc: "1" }, revision: { iki: "6", uc: "0" },
+    invalid: { iki: "25", uc: "-1" },
+    evidence: [/6 dağıtım/, /0 dağıtım/, /sayımdan 2 eksik/, /sayımdan 1 fazla/],
+    revisedEvidence: /Tahminin sayımla örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -350,6 +379,51 @@ async function checkWorkshop(page, item) {
     await page.keyboard.press("Enter");
     assert.ok(await sources.getByRole("link", { name: /Institutiones 3\.14/ }).isVisible());
     assert.ok(await sources.getByRole("link", { name: /Digesta 13\.6\.3\.6/ }).isVisible());
+  }
+  if (item.page === "demografi-ve-nufus") {
+    for (const [country, result] of [["NGA", "330,53 milyon (+%45,0)"], ["JPN", "92,29 milyon (−%25,8)"]]) {
+      await trial.locator(`[data-ivme-ulke="${country}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-proj");
+      assert.equal(await page.locator("#pjBase").inputValue(), country);
+      assert.equal(await page.locator("#pjPath").inputValue(), "hemen");
+      assert.equal(await page.locator("#pjMig").inputValue(), "0");
+      assert.equal(await page.locator("#pjEnd").innerText(), result);
+    }
+  }
+  if (item.page === "yenilenebilir-enerji") {
+    for (const [capacity, result] of [["550", "41,3 · 306,3 MWh"], ["650", "0,0 · 254,6 MWh"]]) {
+      await trial.locator(`[data-depo-kapasitesi="${capacity}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-hydro");
+      assert.equal(await page.locator("#hCap").inputValue(), capacity);
+      assert.equal(await page.locator("#hUnmet").innerText(), result);
+    }
+  }
+  if (item.page === "akademik-yazma-ve-kaynak-kullanimi") {
+    await trial.locator("#bulgu-kaynagi-ac").click();
+    assert.ok(await page.locator("#panel-kanit").isVisible());
+    assert.equal(await page.locator("#eSrc").inputValue(), "s3");
+    assert.equal(await page.locator("#eTitle").innerText(), "“Bisiklet yolu kazaları yarıya indirdi”");
+  }
+  if (item.page === "kombinatorik-ve-sayma") {
+    await trial.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    const rows = trial.locator("tbody tr");
+    assert.ok(await rows.first().isVisible());
+    const deals = [];
+    for (const [matches, expected] of [9, 8, 6, 0, 1].entries()) {
+      const cells = rows.nth(matches).locator("td");
+      assert.equal(await cells.first().innerText(), String(expected));
+      const text = await cells.last().innerText();
+      const group = expected ? text.split(", ") : [];
+      if (!expected) assert.equal(text, "Hiçbir dağıtım yok");
+      assert.equal(group.length, expected);
+      for (const deal of group) {
+        assert.equal([...deal].sort().join(""), "ABCD");
+        assert.equal([...deal].filter((letter, position) => letter === "ABCD"[position]).length, matches);
+      }
+      deals.push(...group);
+    }
+    assert.equal(new Set(deals).size, 24);
   }
 }
 
