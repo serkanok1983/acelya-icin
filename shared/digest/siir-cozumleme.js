@@ -38,6 +38,13 @@ window.ACELYA_DIGEST["siir-cozumleme"] = {
   "lab": {
     "experiments": [
       {
+        "title": "Dize nerede bitsin?",
+        "predict": "“Camın karanlığından gelen” dizesinde durduğunda sonraki dizeden ne bekliyorsun?",
+        "do": "<a href='#dize-sonu-atolyesi'>İki dizilişi oku ve yorumunu kaydet</a>. Her birinde dize sonunu çevreleyen sözcükleri göster.",
+        "observe": "İlk dizeyi bitiren sözcüğü ve “ışık” sözcüğünü nerede vurguladığına dikkat et.",
+        "explain": "Kaydını örnek okumayla karşılaştır. Aynı sözcükte farklı bir etki duyduysan iki dizilişi bir kez de yüksek sesle oku."
+      },
+      {
         "title": "İmge · Duyusal iz",
         "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
         "do": "Atölyede ‘İmge · Duyusal iz’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",

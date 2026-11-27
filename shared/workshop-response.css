@@ -1,0 +1,69 @@
+.workshop-response {
+  margin-block: clamp(20px, 4vw, 38px);
+  padding: clamp(16px, 3vw, 30px);
+  scroll-margin-top: calc(var(--topbar-h) + 14px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  color: var(--text);
+  line-height: 1.6;
+}
+.workshop-response [hidden], .workshop-response form:not([data-ready]) { display: none !important; }
+.workshop-response h2 {
+  margin: 0 0 .45em;
+  font: 600 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display, Georgia, serif);
+  text-align: start;
+  text-wrap: balance;
+}
+.workshop-response h3 { margin: 0 0 12px; font-size: 1.08rem; }
+.workshop-response > p { max-width: 72ch; margin: .5em 0 1em; }
+.workshop-response form { display: grid; gap: 8px; max-width: 68ch; }
+.workshop-response label { display: block; font-weight: 600; }
+.workshop-response :is(textarea, input, select) {
+  box-sizing: border-box;
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 9px 12px;
+  font: inherit;
+  background: var(--bg-input);
+  border: 1px solid var(--border-hover);
+  border-radius: 6px;
+  color: var(--text);
+}
+.workshop-response textarea { resize: vertical; }
+.workshop-response button { width: fit-content; min-height: 44px; white-space: normal; }
+.workshop-response :is(input, select, textarea, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.workshop-response .workshop-storage { margin: 12px 0 0; font-size: .82rem; color: var(--text-muted); }
+.workshop-columns, .workshop-materials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+  margin: 14px 0;
+}
+.workshop-columns dl, .workshop-materials figure {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--bg-input);
+  border-radius: 8px;
+}
+.workshop-columns dl:last-child { border-top: 2px solid var(--accent); }
+.workshop-columns dt, .workshop-materials figcaption { color: var(--text-muted); font-size: .84rem; font-weight: 650; }
+.workshop-columns dd { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.workshop-columns dd + dt { margin-top: 12px; }
+.workshop-materials blockquote {
+  margin: 8px 0 0;
+  font: 500 clamp(1.03rem, 2.2vw, 1.28rem)/1.65 var(--font-display, Georgia, serif);
+  white-space: pre-line;
+}
+.workshop-response [data-after-comparison] { margin-top: 12px; }
+@media (max-width: 640px) {
+  .workshop-columns, .workshop-materials { grid-template-columns: minmax(0, 1fr); }
+}

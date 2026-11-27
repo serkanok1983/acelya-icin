@@ -61,7 +61,7 @@ window.ACELYA_DIGEST["arkeoloji-ve-tarihleme"] = {
       {
         title: "On sıralama, bir eksik ilişki",
         predict: "Matris tamamlandığında 11 birimin kaç farklı takvim sırası kalır? Doğru bir ilişkiyi, 1 → 4'ü silersen bu sayı ne kadar büyür?",
-        do: "Stratigrafi sekmesinde <strong>Çözümü göster</strong>'e bas, “Bu matrisle uyumlu tam sıralama” kutusunu oku. Sonra listede “1 → 4” satırının <strong>Sil</strong> düğmesine bas. Ardından <strong>Gözlenen bütün temaslar</strong>'ı dene.",
+        do: "Önce <a href='#kazi-atolyesi'>duvar ile çukurun sırasına ilişkin yorumunu kaydet</a>. Ardından Stratigrafi sekmesinde <strong>Çözümü göster</strong>'e bas ve uyumlu sıra sayısını oku. Listeden “1 → 4” ilişkisini sil. Son olarak <strong>Gözlenen bütün temaslar</strong>'ı dene.",
         observe: "Çözümle 11 / 11 doğrudan ilişki ve 10 sıralama görünür. 1 → 4 silinince bulunan ilişki 10 / 11'e düşer, sıralama sayısı 1650'ye fırlar. Bütün temaslar yüklenince fazlalık kutusu 4 der ama sıralama yine 10'dur ve matris aynı 11 kenarla çizilir.",
         explain: "Matriste üst grup (2, 3, 1) ile alttaki sekiz birimi bağlayan tek kenar 1 → 4'tür. O kopunca iki grup birbirinden tümüyle kopar: üç birimlik zincir, alttaki grubun 10 sırasından her birine 11 yerden üçüne yerleşebilir ve C(11, 3) × 10 = 165 × 10 = 1650 olur. Yalnız bu matrise bakılırsa üst toprak doğal topraktan bile eski olabilir. Fazlalık kenarlar ise yeni bilgi taşımaz: geçişlilikten zaten çıkarlar. Kalan 10 sıralama, iki kolun birbirine göre bilinmeyen sırasıdır; onu ancak başka bir kanıt, örneğin bir sikke ya da radyokarbon tarihi daraltabilir.",
       },

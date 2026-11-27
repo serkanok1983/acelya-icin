@@ -42,7 +42,9 @@ body.app-page .ar-table td.bad{color:var(--danger)!important;font-weight:700}bod
 .ar-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.ar-sources summary{cursor:pointer;color:var(--accent);min-height:36px}.ar-sources a{color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ar-grid.ctl-first>aside{order:-1}.ar-intro,.ar-grid,.ar-cards{grid-template-columns:1fr}.ar-panel{padding:14px}.ar-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}body.app-page canvas.ar-canvas{aspect-ratio:1.35}body.app-page canvas.ar-canvas.short{aspect-ratio:2}body.app-page .ar-table{font-size:.74rem}body.app-page .ar-table td,body.app-page .ar-table th{padding:5px 2px}}
-</style></head>
+</style>
+<link rel="stylesheet" href="shared/workshop-response.css">
+</head>
 <body class="app-page" data-page="arkeoloji-ve-tarihleme"><main class="app-content"><h1>Arkeoloji ve Tarihleme: Geçmişin Sırası ve Yaşı</h1><p class="hint">Bir çukurun dolgusu, kestiği tabakadan neden gençtir? Bir radyokarbon yaşı neden tek bir yıl değil de birkaç aralık verir? Kesitten Harris matrisini kendin kur, gerçek IntCal20 eğrisiyle bir yaşı kalibre et, ağaç halkası dizisini ana kronoloji üzerinde kaydır, buluntu topluluklarını seriasyonla sırala ve yöntemlerin birbirini nasıl denetlediğini gör.</p>
 
 <section class="ar-intro" aria-label="Alanın temel soruları"><article><h2>Göreli ve mutlak tarih</h2><p>Göreli tarih neyin neyden önce geldiğini söyler: stratigrafi, seriasyon, tipoloji. Mutlak tarih takvimde bir yıl ya da bir aralık verir: radyokarbon, ağaç halkası, lüminesans, sikke ve yazıt. İkisi birlikte çalışır: bir tabakanın tarihi, altındakilerin ve üstündekilerin yaşını da sınırlar.</p></article><article><h2>Alan nasıl bilir?</h2><p>Arkeolog geçmişi doğrudan görmez. Buluntunun bağlamını, yani nerede, neyin içinde ve neyle birlikte bulunduğunu kaydeder, birbirinden bağımsız yöntemleri çapraz denetler. Her yöntemin bir varsayımı vardır: bozulmamış dizi, ölümle başlayan bir ¹⁴C saati, bilinen bir atmosfer geçmişi, bir kez yükselip sönen moda. İki yöntem çelişince varsayımlardan biri yeniden sorgulanır.</p></article><article><h2>Komşu sayfalar</h2><p>Kayaçların milyonlarca yıllık yaşı ve izokronlar için <a href="derin-zaman-ve-radyometrik-tarihleme.html">derin zaman</a>, bozunma yasasının kendisi için <a href="radyoaktif-bozunma.html">radyoaktif bozunma</a>, yazılı kaynaklarla çalışan tarih için <a href="tarihsel-veri-ve-haritalar.html">tarihsel veri ve haritalar</a>, ölçüm belirsizliği için <a href="bilimsel-yontem-olcme-ve-belirsizlik.html">ölçme ve belirsizlik</a> sayfasına bak.</p></article></section>
@@ -68,6 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <g class="sx-u" data-u="3"><path class="sx-hit" d="M455,15 L455,178 L495,178 L495,15"/><path class="sx-cut" d="M455,15 L455,178 L495,178 L495,15"/></g>
 <g id="sxBadges"></g>
 </svg><figcaption id="sxCap">Sentetik bir kazı kesiti (sayfanın çizimi). Daireler birikinti, dolgu ve yapı birimleri; eşkenar dörtgenler ve kesikli çizgiler kesikler (yüzeyler). Birimler: 1 üst toprak, 2 boru hendeğinin dolgusu, 3 hendeğin kesiği, 4 yangın yıkıntısı, 5 taş duvar, 6 temel çukurunun dolgusu, 7 temel çukurunun kesiği, 8 yerleşim tabakası, 9 çukurun dolgusu, 10 çukurun kesiği, 11 doğal toprak.</figcaption></figure>
+<p class="ar-note"><a href="#kazi-atolyesi">Duvar ile çukurun sırasını yorumla</a></p>
 <p class="ar-status" id="sxStatus" role="status"></p>
 <div class="ar-stats" aria-live="polite"><div class="ar-stat"><small>Bulunan doğrudan ilişki</small><strong id="sxFound"></strong></div><div class="ar-stat"><small>Yanlış ya da dayanaksız ilişki</small><strong id="sxBad"></strong></div><div class="ar-stat"><small>Fazlalık (doğru ama dolaylı)</small><strong id="sxRed"></strong></div><div class="ar-stat"><small>Bu matrisle uyumlu tam sıralama</small><strong id="sxExt"></strong></div></div>
 <h3 style="font-size:.95rem;margin:16px 0 8px">Senin Harris matrisin</h3>
@@ -190,12 +193,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="ar-cards"><article class="ar-card"><h3>Tipoloji, sikke ve yazıt</h3><p>Biçimi tarihli bağlamlarda iyi bilinen bir çanak çömlek türü, başka bir yerde bulunduğunda o bağlama yaklaşık bir tarih taşır. Sikke ve yazıt kesin bir yıl verebilir, ama yalnız bir sınır olarak: TPQ “en erken” demektir, “o yıl” değil. Wikipedia'nın örneğinde 1588, 1595 ve 1590–1625 tarihli sikkeler içeren bir gömünün TPQ'su 1595'tir; daha güvenli tarihlenmiş bir 1625 sikkesi TPQ'yu 1625'e taşırdı.</p></article><article class="ar-card"><h3>Stratigrafi + radyokarbon: Bayes modelleri</h3><p>Bir dizi tabakanın radyokarbon tarihleri birlikte kalibre edilirken stratigrafik sıra da hesaba katılabilir: alttaki tabakanın tarihi üsttekinden eski olmalıdır. Bayesçi modeller bu kısıtla dağılımları daraltır ve sıraya uymayan tarihleri aykırı olarak işaretleyebilir. OxCal gibi programlar bunu yapar; kısıtın kendisi ise kazıda kaydedilen matristen gelir.</p></article><article class="ar-card"><h3>Göbeklitepe: eski ağaç etkisi</h3><p>Şanlıurfa'daki Göbeklitepe ilk kez 1963'te Halet Çambel ve Robert Braidwood'un yüzey araştırmasında kaydedildi; Klaus Schmidt 1995'te kazıya başladı, alan 2018'de UNESCO Dünya Mirası Listesi'ne girdi. Yapıların dolgusundan alınan ilk radyokarbon örnekleri beklenenden 500–1000 yıl genç çıktı; duvar sıvasındaki organik malzemenin tarihleri ise daha eskiydi. Sonraki çalışmalar doğrudan sıva tarihlerinin “eski ağaç etkisi”yle bozulduğunu gösterdi ve kronoloji yeniden düzenlendi: bugünkü özete göre yaklaşık MÖ 9500–8000, en az 1500 yılda sekiz evre.</p></article><article class="ar-card"><h3>Çatalhöyük: üst üste on sekiz yerleşim</h3><p>Konya Ovası'ndaki Çatalhöyük'ü James Mellaart 1958'de buldu ve 1961–1965 arasında dört mevsim kazdı; Ian Hodder'ın projesi 1993'te yüzey araştırmasıyla başladı, kazılar 1995–2018 arasında sürdü. On sekize kadar ardışık yapı katı ortaya çıktı. Wikipedia'nın özeti yerleşimi yaklaşık MÖ 7500–5600 (bilgi kutusunda yaklaşık MÖ 7100–5600) arasına koyar; farklı kaynaklar farklı aralıklar verir. Alan 2012'de Dünya Mirası Listesi'ne girdi.</p></article><article class="ar-card"><h3>Bağlam ve kaçak kazı</h3><p>Bağlam, bir buluntunun nerede ve neyle birlikte bulunduğuna ilişkin bilgidir. Bu sayfadaki her yöntem bağlama dayanır: TPQ'yu bir birime bağlayan, seriasyonu bir mezar topluluğuna bağlayan, radyokarbon örneğini bir olaya bağlayan odur. Kaçak kazıyla yerinden sökülen bir nesne güzel kalabilir ama tarihini anlatamaz. UNESCO'nun 1970 sözleşmesi kültür varlıklarının yasa dışı ticaretine karşı uluslararası işbirliğini düzenler; 1972'de yürürlüğe girdi.</p></article><article class="ar-card"><h3>Açık sorular</h3><p>Yöntemler kesinleştikçe tartışma bitmez, yer değiştirir: hangi örnek hangi olayı tarihler (kömür ağacın kesildiği yılı mı, yakıldığı yılı mı?), rezervuar düzeltmesi yerel olarak ne kadardır, bir seriasyon zamanı mı yoksa bölgesel ya da toplumsal farkları mı yansıtıyor? Her sonuç, varsayımlarıyla birlikte okunmalıdır.</p></article></div></section>
 </section>
 
+<section id="kazi-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="kazi-baslik">
+  <h2 id="kazi-baslik">Önce duvar mı örüldü, çukur mu doldu?</h2>
+  <p>Kazı çiziminde taş duvar (5) solda, çukurun dolgusu (9) sağda. İkisinin de üstünde aynı yangın yıkıntısı (4) uzanıyor. Duvarın temeli ile çukur ayrı yerlerde açılmış. <a id="kazi-kesit-link" href="#sxSvg">Kazı kesitini incele</a>.</p>
+  <form>
+    <label for="kazi-sira">Bu kesitten hangi sırayı çıkarabilirsin?</label>
+    <select id="kazi-sira" name="sira" data-answer-label="Önerdiğin sıra" required>
+      <option value="">Bir yorum seç</option>
+      <option value="duvar">Önce duvar örüldü.</option>
+      <option value="dolgu">Önce çukur doldu.</option>
+      <option value="acik">Her iki sıra da mümkün.</option>
+    </select>
+    <label for="kazi-dayanak">Hangi tabaka ya da temas yorumunu destekliyor?</label>
+    <textarea id="kazi-dayanak" name="dayanak" rows="2" maxlength="1200" data-answer-label="Kesitteki dayanağın" required></textarea>
+    <button type="submit" class="app-btn-ghost">Yorumumu kaydet ve sıraları karşılaştır</button>
+  </form>
+</section>
+
 <details class="ar-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Reimer, P. J. ve ark. (2020). The IntCal20 Northern Hemisphere radiocarbon age calibration curve (0–55 cal kBP). <em>Radiocarbon</em> 62(4): 725–757, doi:10.1017/RDC.2020.41 (<a href="https://www.cambridge.org/core/journals/radiocarbon/article/intcal20-northern-hemisphere-radiocarbon-age-calibration-curve-055-cal-kbp/83257B63DC3AF9CFA6243F59D7503EFF" rel="noopener">makale</a>, açık erişim, CC BY 4.0). Eğri dosyası: <a href="https://intcal.org/curves.html" rel="noopener">intcal.org</a> (intcal20.14c). Sayfadaki eğri bu dosyanın 0–15 000 kal. BP satırlarının (takvim yaşı, ¹⁴C yaşı, 1σ) değiştirilmemiş kopyasıdır.</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Radiocarbon_dating" rel="noopener">Radiocarbon dating</a>, <a href="https://en.wikipedia.org/wiki/Radiocarbon_calibration" rel="noopener">Radiocarbon calibration</a>, <a href="https://en.wikipedia.org/wiki/Harris_matrix" rel="noopener">Harris matrix</a>, <a href="https://en.wikipedia.org/wiki/Dendrochronology" rel="noopener">Dendrochronology</a>, <a href="https://en.wikipedia.org/wiki/Seriation_(archaeology)" rel="noopener">Seriation (archaeology)</a>, <a href="https://en.wikipedia.org/wiki/Thermoluminescence_dating" rel="noopener">Thermoluminescence dating</a>, <a href="https://en.wikipedia.org/wiki/Obsidian_hydration_dating" rel="noopener">Obsidian hydration dating</a>, <a href="https://en.wikipedia.org/wiki/Terminus_post_quem" rel="noopener">Terminus post quem</a>, <a href="https://en.wikipedia.org/wiki/Context_(archaeology)" rel="noopener">Context (archaeology)</a>, <a href="https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe" rel="noopener">Göbekli Tepe</a>, <a href="https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk" rel="noopener">Çatalhöyük</a>, <a href="https://en.wikipedia.org/wiki/UNESCO_Convention_on_the_Means_of_Prohibiting_and_Preventing_the_Illicit_Import,_Export_and_Transfer_of_Ownership_of_Cultural_Property" rel="noopener">1970 UNESCO Convention</a>.</li>
 <li><a href="https://harrismatrix.com/" rel="noopener">harrismatrix.com</a> (Harris matrisinin tarihi ve kitabın ücretsiz sürümü). Carlson, D. L. (2017), “Seriation”, <em>Quantitative Methods in Archaeology Using R</em>, Cambridge University Press (bölüm özeti). McNutt, C. H. (1973), On the methodological validity of frequency seriation, <em>American Antiquity</em> 38(1): 45–60 (özet).</li>
 </ul><p class="ar-note">Kazı kesiti, bulgular, ağaç halkası dizileri ve seriasyon tabloları sayfanın kendi sentetik öğretim verileridir; gerçek bir alana ait değildir. Lüminesans ve obsidyen hesaplarındaki sayılar öğretim değerleridir. Yalnız kalibrasyon eğrisi gerçek veridir.</p></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -510,6 +531,20 @@ function resetCapraz(){resetTqOnly();$('tlDe').value=5;$('tlRate').value=3;$('tl
 $('caprazReset').onclick=resetCapraz;
 
 /* ortak */
+$('kazi-kesit-link').addEventListener('click', () => show('strat'));
+window.AcelyaWorkshopResponse.mount($('kazi-atolyesi'), {
+  compare() {
+    // Matris kenarları sonraki birimden önceki birime gider.
+    const wallFirst = A.linearExtensions([...A.TRUTH_R, [9, 5]]);
+    const fillFirst = A.linearExtensions([...A.TRUTH_R, [5, 9]]);
+    const total = wallFirst + fillFirst;
+    return [
+      { label: 'Harris matrisinin izin verdiği sıralar', text: `Kesitteki 11 birim için ${total} tam sıra var. Bunların ${wallFirst} tanesinde önce duvar örülüyor, ${fillFirst} tanesinde önce çukur doluyor.` },
+      { label: 'Kesitteki kanıt', text: 'Yangın yıkıntısı duvarı da dolguyu da örttüğüne göre ikisi de yangından önce oluşmuş. Duvarla dolgu arasında hangisinin önce geldiğini gösterecek bir temas yok. Her iki olay dizisi de bu izleri bırakabilir.' },
+      { label: 'Hangi bulgu kararını değiştirirdi?', text: 'Hayal et ki kazı genişletilince çukurun duvarın temelini kestiği görülüyor. Bu yeni temas, duvarın çukurdan önce var olduğunu gösterirdi. Sıraların sayısı ise tek başına bir tarihlendirme ya da olasılık ölçüsü vermez.' },
+    ];
+  },
+});
 new MutationObserver(()=>{drawCal();drawDendro();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function reset(k){({strat:resetStrat,radyo:resetRadyo,dendro:resetDendro,seri:resetSeri,capraz:resetCapraz})[k]();}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});

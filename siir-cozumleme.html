@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="siir-cozumleme">
@@ -19,6 +20,7 @@
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
+      <a href="#dize-sonu-atolyesi">Dize sonunu yorumla</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
 
@@ -55,6 +57,27 @@ Camı yalayan rüzgâr</blockquote>
         </div>
       </div>
 
+    </section>
+    <section id="dize-sonu-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="dize-sonu-baslik">
+      <h2 id="dize-sonu-baslik">Dize nerede bitsin?</h2>
+      <p>Bu iki dizilişte sözcükler ve noktalama aynı. İkisini de önce ilk dizenin sonunda bir nefes bekleyerek, sonra durmadan oku.</p>
+      <div class="workshop-materials">
+        <figure>
+          <figcaption>A dizilişi</figcaption>
+          <blockquote>Camın karanlığından gelen<span class="visually-hidden"> (dize sonu) </span><br>ışık, masada kırıldı.</blockquote>
+        </figure>
+        <figure>
+          <figcaption>B dizilişi</figcaption>
+          <blockquote>Camın karanlığından<span class="visually-hidden"> (dize sonu) </span><br>gelen ışık, masada kırıldı.</blockquote>
+        </figure>
+      </div>
+      <form>
+        <label for="dize-dayanak">A ve B’de dize sonu hangi iki sözcüğün arasına geliyor?</label>
+        <input id="dize-dayanak" name="dayanak" type="text" required maxlength="300" data-answer-label="Seçtiğin sözcükler">
+        <label for="dize-yorum">Her dizilişte “ışık” sözcüğüne nasıl vardın? Durduğun ya da vurguladığın bir sözcükle anlat.</label>
+        <textarea id="dize-yorum" name="yorum" rows="3" required maxlength="2000" data-answer-label="Senin yorumun"></textarea>
+        <button type="submit">Yorumumu kaydet ve karşılaştır</button>
+      </form>
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
@@ -123,5 +146,16 @@ Camı yalayan rüzgâr</blockquote>
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    window.AcelyaWorkshopResponse.mount(document.getElementById("dize-sonu-atolyesi"), {
+      compare() {
+        return [
+          { label: "Metindeki dayanak", text: "A’da dize sonu “gelen” ile “ışık” arasına giriyor. B’de “karanlığından” ile “gelen” arasına geliyor." },
+          { label: "Örnek okuma", text: "A’da “gelen” deyip durduğumda neyin geldiğini bir an bekliyorum. “Işık” yeni dizeyi tek başına açınca ansızın görünür gibi oluyor. B’de “karanlığından” sözcüğünde biraz oyalanıyorum. Ardından “gelen ışık”ı tek nefeste söyleyince geçişi daha yumuşak duyuyorum." },
+        ];
+      },
+    });
+  </script>
 </body>
 </html>

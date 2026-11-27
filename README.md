@@ -25,7 +25,11 @@ Her konu sayfası iki katmandan oluşur:
 Ana sayfada bir sözlük terimini arayarak ilgili dersin tanımını açabilirsin.
 Film Çözümleme Atölyesi’nde Frankenstein’ın iki ayna sahnesine ilişkin
 yorumunu örnek okumayla, Sarkaç Laboratuvarı’nda ise tahminini iki ölçümle
-karşılaştırabilirsin. Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
+karşılaştırabilirsin. Şiir Çözümleme’de dize sonuna ilişkin yorumunu, Arkeoloji
+ve Tarihleme’de kazı kesitinden çıkardığın sırayı kaydedebilirsin. Fourier Ses
+atölyesinde frekans tahminini ölçülen tayfla, Sıralama Yarışı’nda öngörünü
+iki dizinin karşılaştırma sayılarıyla sınayabilirsin. Kaydettiğin yanıtlar
+kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
 yıldız arka planını, PWA kaydını sağlar; sayfalar hesapsız açılır. Oyun sayfaları
@@ -67,6 +71,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
+npm run test:atolyeler # şiir, kazı, ses ve sıralama etkinliklerinde kayıt ve karşılaştırma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

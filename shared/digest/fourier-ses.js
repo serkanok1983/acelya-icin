@@ -56,10 +56,10 @@ window.ACELYA_DIGEST["fourier-ses"] = {
         explain: "Tam periyotta farklı harmonikler ortogonaldir. Bileşen kaldırılınca RMS'nin artması enerji yaratmaz: paydadaki normalizasyon da 1,5'ten 1'e iner. Birinci sinüsün gerçek normalize genliği 2/3'ten 1'e çıkar. Sıfır dalganın seçilmiş en küçük pozitif periyodu yoktur.",
       },
       {
-        title: "3.000 Hz neden 1.000 Hz görünür?",
-        predict: "Saniyede 4.000 örnekle 3.000 Hz sinüsü çözersen, en büyük kutu kaynak frekansını mı gösterir? Kaynağı tam 2.000 Hz yaparsan ne olur?",
-        do: "02 · Örnekleri çöz sekmesinde Örneklemeyi sıfırla. Başlangıç kartlarını oku; ardından 3.000 Hz / 4.000 Hz düğmesine bas. Kaynak frekansı f sürgüsünü 2.000 Hz'e getir. Son olarak aynı örnekleme hızıyla f = 0 dene.",
-        observe: "Varsayılan f = 1.000 Hz, fₛ = 8.000 Hz, N = 128 için süre 16 ms, kutu aralığı 62,5 Hz ve tepe k = 16'da 1.000 Hz / 1. Hazır ayarda süre 32 ms, aralık 31,25 Hz; k = 32 yine 1.000 Hz / 1 verir. f = 2.000 Hz ve ardından 0 için örnekler sayısal hassasiyet içinde sıfırdır; belirgin tepe yoktur.",
+        title: "Aynı sesin iki kaydında tepe nerede?",
+        predict: "3.000 Hz’lik sinüsten saniyede önce 8.000, sonra 4.000 örnek alınıyor. İkinci kayıtta en güçlü tepe hangi frekansta çıkar?",
+        do: "<a href='#fourier-atolyesi'>Aynı ses, iki kayıt atölyesinde tahminini kaydet</a>. İki ölçümü karşılaştır. Ardından 4.000 örnek/s grafiğini aç ve kaynak frekansını 2.000 Hz’e, sonra sıfıra getir. Tepeyi ve örneklenmiş dalgayı izle.",
+        observe: "128 örnekle hızlı kayıt 16 ms sürer. En büyük kutu 3.000 Hz’dedir. Yavaş kayıt 32 ms sürer ve en büyük kutu 1.000 Hz’e kayar. Kaynağı 2.000 Hz’e ve ardından sıfıra ayarladığında örnekler sayısal hassasiyet içinde sıfır olur, belirgin tepe kalmaz.",
         explain: "3.000/4.000 örnekleri, 1.000/4.000 sıfır fazlı sinüsünün negatifidir: aynı genlik spektrumu, ters işaret. 2.000/4.000 durumunda sin(πn) = 0 olur. Bu sonuç 'yüksek ses yok' değil, seçilen fazdaki örneklerin bilgi taşımadığı anlamına gelir. Bu sekme fiziksel ses üretmez.",
       },
       {

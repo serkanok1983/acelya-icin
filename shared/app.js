@@ -748,7 +748,8 @@ window.AcelyaTouch = (function () {
       });
     }
 
-    const workshop = holder.querySelector("[data-lesson-workshop], [role='tablist'], .lesson-lab, #atolye") ||
+    const workshop = holder.querySelector("[data-lesson-workshop]") ||
+      holder.querySelector("[role='tablist'], .lesson-lab, #atolye") ||
       holder.querySelector("form, .controls, .control-panel, .panel, canvas:not(#starCanvas)");
     if (workshop) {
       if (!workshop.id) workshop.id = "ders-atolye";
