@@ -6,6 +6,7 @@
 <title>Müzik Kuramı ve Akort: Harmonikler, Komalar ve Makam Perdeleri</title>
 <meta name="description" content="On iki saf beşli yedi oktava oturmaz; aradaki 23,46 sentlik koma hiçbir akortla yok edilemez, yalnızca dağıtılır. Harmoniklerden makam perdelerine, müziğin içindeki sayı kuramı.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .mk-sound{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:12px 16px;margin:18px 0 0}
@@ -236,6 +237,31 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <p class="mk-note">İlgili sayfalar: <a href="duran-dalgalar.html">Duran dalgalar</a> · <a href="fourier-ses.html">Fourier ve ses</a> · <a href="ses-sentezleyici.html">Ses sentezleyici</a> · <a href="dalga-superpozisyonu.html">Dalga süperpozisyonu ve vuru</a> · <a href="pisagor.html">Pisagor teoremi</a> (adı aynı okula bağlanan bir başka buluş).</p>
 
+<section id="besliyi-tasima-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="besliyi-tasima-baslik">
+  <h2 id="besliyi-tasima-baslik">Beşliyi Do’dan Re’ye taşırsan ne değişir?</h2>
+  <p>Bir piyanist önce Do–Sol çalıyor. Aynı iki notalık motife bu kez Re’den başlayıp Re–La çalıyor. İki aralık da kâğıt üzerinde tam beşli. Piyanist bunu farklı akort edilmiş iki klavyede deniyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>12 eşit akortlu klavye</figcaption><p>Bir oktav on iki eşit adıma bölünmüş. Do–Sol ve Re–La aralıklarının her biri yedi adım.</p></figure>
+    <figure><figcaption>Do üzerine saf akortlu klavye</figcaption><p>Do’nun frekansını 1 alırsan Re = 9/8, Sol = 3/2 ve La = 5/3. Piyanist Re’ye geçerken tuşların akordunu değiştirmiyor.</p></figure>
+  </div>
+  <form>
+    <label for="tasima-klavye">Hangi klavyede Re–La aralığı Do–Sol ile aynı genişlikte kalır?</label>
+    <select id="tasima-klavye" name="klavye" required data-answer-label="Tahminin">
+      <option value="">Klavye seç</option><option value="ikisi">Her ikisinde de</option><option value="et">Yalnız 12 eşit akortta</option><option value="just">Yalnız Do üzerine saf akortta</option><option value="hicbiri">Hiçbirinde</option>
+    </select>
+    <label for="tasima-gerekce">Kararını hangi adım sayısına ya da frekans oranına dayandırdın?</label>
+    <textarea id="tasima-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki klavyeyi karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>İki akorttan birini aç. Grafikte beşlinin her kökteki sapmasını görebilir, “Aralığı dinlet” ile Re–La’yı dinleyebilirsin.</p>
+    <div class="mk-row">
+      <button type="button" class="app-btn-ghost" data-tasima-akordu="et">Re–La’yı 12 eşit akortta aç</button>
+      <button type="button" class="app-btn-ghost" data-tasima-akordu="just">Re–La’yı Do üzerine saf akortta aç</button>
+    </div>
+  </div>
+</section>
+
 <details class="mk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır. Aralıklar sent olarak verilir (1200 · log₂ oran). Mutlak frekanslar La4 = 440 Hz eşit akortuna göredir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; Esc tuşu sesi keser. Hesap çekirdeği <code>window.TuningLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Sınırlar: harmonikler idealdir (tam katlar, sıfır faz). Pürüzlülük modeli saf sinüs çiftlerinin ortalama yargılarına uydurulmuş tek bir eğridir; kişiden kişiye fark, ses düzeyi, süre, bağlam ve kültür modelde yoktur. Akort tabloları kuramsal değerlerdir: gerçek çalgılarda akort payı, telin harmonik dışılığı ve icracının perde oynatması bunlara eklenir. Makam bölümündeki ölçüm bilgisi yayımlanmış bir çalışmanın özetidir; sayfa yeni bir ölçüm yapmaz. Ses Web Audio ile tarayıcıda üretilir, hiçbir yere gönderilmez ve kaydedilmez.</p>
@@ -257,6 +283,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Tını önayarları, seçilen kökler, kaydırıcı aralıkları ve dinletme süreleri bu sayfanın öğretim değerleridir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -752,6 +779,37 @@ $('tnPlayJust').addEventListener('click', () => { const S = tnState(), E = K.int
 $('tnTriad').addEventListener('click', () => { const S = tnState(), f = C4 * K.ratioOf(S.t[S.root]); play([{ t: 0, dur: 3, freqs: [f, f * K.ratioOf(K.intervalAt(S.t, S.root, 4)), f * K.ratioOf(K.intervalAt(S.t, S.root, 7))], amps: PIANO }], SYS_NAMES[S.sys] + ', ' + K.NOTE_NAMES[S.root] + ' majör'); });
 function resetTN() { for (const [k, v] of Object.entries(TN_DEF)) $(k).value = v; updateTN(); }
 $('tnReset').addEventListener('click', () => { stopAll(); resetTN(); });
+
+const fifthTrial = $('besliyi-tasima-atolyesi');
+window.AcelyaWorkshopResponse.mount(fifthTrial, {
+  compare({ klavye }) {
+    const measurements = ['et', 'just'].map(system => {
+      const scale = K.tuning(system);
+      const fromC = K.intervalAt(scale, 0, 7), fromD = K.intervalAt(scale, 2, 7);
+      const drop = fromC - fromD;
+      const detail = system === 'et'
+        ? 'Her iki kökten de aynı yedi eşit adımı çıktın.'
+        : `Re–La’nın frekans oranı (5/3) ÷ (9/8) = 40/27. Do–Sol’ün 3/2 oranından küçük olduğu için aralık ${sent(drop)} daralıyor.`;
+      return { label: SYS_NAMES[system], text: `Do–Sol ${sent(fromC)}, Re–La ${sent(fromD)}. ${detail}` };
+    });
+    const question = {
+      et: 'Tahminin iki klavyenin ölçümleriyle örtüşüyor. Re–La’yı saf klavyede de Do–Sol kadar genişletmek istesen Re sabitken La’yı hangi yöne kaydırırdın?',
+      just: 'Saf klavyede oranları karşılaştır. La’yı Re’ye böldüğünde Do–Sol’ün oranını buluyor musun? Eşit akortlu klavyedeki iki ölçümü de yan yana oku.',
+      ikisi: 'Beşli adı iki klavyede de aynı kaldı. Saf klavyedeki Re–La ölçümü ilk gerekçeni nasıl etkiliyor?',
+      hicbiri: '12 eşit akortta başlangıç tuşunu değiştirdiğinde yedi adımın her birinin genişliğine ne oldu?',
+    };
+    return [...measurements, { label: 'Tahminine dön', text: question[klavye] }];
+  },
+});
+for (const button of fifthTrial.querySelectorAll('[data-tasima-akordu]')) {
+  button.addEventListener('click', () => {
+    $('tnSys').value = button.dataset.tasimaAkordu;
+    $('tnFifth').value = K.FIFTHS.et;
+    $('tnRoot').value = '2';
+    $('tnInt').value = '7';
+    select('tn', true);
+  });
+}
 
 /* ═══ 4 · Eşit bölmeler ═══ */
 const ED_DEF = { edN: '12' };

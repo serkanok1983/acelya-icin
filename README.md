@@ -46,6 +46,13 @@ getireceğini, Levha Tektoniği’nde okyanus sırtının iki yanından alınan 
 ovalin hangi noktadan çember olarak göründüğünü sınayabilirsin. Antropoloji’de
 ortak sofraya ilişkin saha notunu yorumlayıp katılımcıların sözleriyle ve
 farklı günlerde tutulmuş kayıtlarla karşılaştırabilirsin.
+
+Atmosfer ve Hava’da aynı dağın yamacında hangi gün bulut oluşacağını,
+Müzik Kuramı ve Akort’ta bir beşliyi Do’dan Re’ye taşıyınca hangi akordun
+aralığı koruyacağını tahmin edebilirsin. Üretim Planlama’da iki istasyondan
+birini hızlandırmanın saatlik çıktıyı nasıl etkilediğini modelde sınayabilirsin.
+Roma Hukuku’nda ise harcamak ve sergilemek üzere ödünç verilen sikkelerin
+nasıl geri verileceğini yorumlayıp dönemin hukuk metinlerini okuyabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -88,7 +95,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # on altı atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # yirmi atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

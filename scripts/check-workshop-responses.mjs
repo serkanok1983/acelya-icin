@@ -112,6 +112,32 @@ const workshops = [
     evidence: [/Seçtiğin kayıt · Üç cumartesi daha/, /annem de ayırırdı/, /akşam komşusuna götürdü/, /üçüncü cumartesiyi/],
     revisedEvidence: /Seçtiğin kayıt · Altı yıl önceki toplantı defteri/,
   },
+  {
+    page: "atmosfer-ve-hava", id: "yamac-bulutu-atolyesi",
+    answers: { gun: "ikisi", gerekce: "Her iki günde de yükselen hava soğur." }, revision: { gun: "a" },
+    evidence: [/448 m/, /1738 m/, /tepeye kadar bulut oluşmaz/],
+    revisedEvidence: /Tahminin modelle örtüşüyor/,
+  },
+  {
+    page: "muzik-kurami-ve-akort", id: "besliyi-tasima-atolyesi",
+    answers: { klavye: "ikisi", gerekce: "Notalar değişse de ikisi de beşli." }, revision: { klavye: "et" },
+    evidence: [/Do–Sol 700,00 sent, Re–La 700,00 sent/, /Do–Sol 701,96 sent, Re–La 680,45 sent/, /21,51 sent daralıyor/],
+    revisedEvidence: /Tahminin iki klavyenin ölçümleriyle örtüşüyor/,
+  },
+  {
+    page: "uretim-planlama-ve-endustri-muhendisligi", id: "darbogaz-atolyesi",
+    answers: { kesim: "12,5", montaj: "15" }, revision: { kesim: "10", montaj: "12" },
+    invalid: { kesim: "3,2,1", montaj: "8" },
+    evidence: [/Çıktı 10 iş\/saat/, /Çıktı 12 iş\/saat/, /Darboğaz paketleme/, /2,5 iş fazla/],
+    revisedEvidence: /İki tahminin de modelle örtüşüyor/,
+  },
+  {
+    page: "roma-hukuku", id: "sikke-atolyesi",
+    answers: { iade: "ikisi", gerekce: "Sikkelerin değeri iki olayda da aynı." }, revision: { iade: "pazar" },
+    invalid: { iade: "pazar", gerekce: "   " },
+    evidence: [/Tüketim ödüncü \(mutuum\)/, /teslim alınan on sikkenin kendisi/, /İki kesenin değeri eşit/],
+    revisedEvidence: /Yorumun iki metindeki ayrımla örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -292,6 +318,38 @@ async function checkWorkshop(page, item) {
     assert.match(await comparison.innerText(), /Seçtiğin kayıt · Sofradaki iki ses/);
     await trial.locator("#sofra-yaklasim").click();
     assert.equal(await page.locator("#arguman-sec").inputValue(), "geertz");
+  }
+  if (item.page === "atmosfer-ve-hava") {
+    for (const [day, humidity, height] of [["a", "80", "448 m"], ["b", "40", "1738 m"]]) {
+      await trial.locator(`[data-bulut-gunu="${day}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-lift");
+      assert.equal(await page.locator("#lfRH").inputValue(), humidity);
+      assert.equal(await page.locator("#lfHm").inputValue(), "1500");
+      assert.equal(await page.locator("#lfLCL").innerText(), height);
+    }
+  }
+  if (item.page === "muzik-kurami-ve-akort") {
+    for (const [system, width] of [["et", "700,00"], ["just", "680,45"]]) {
+      await trial.locator(`[data-tasima-akordu="${system}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-tn");
+      assert.equal(await page.locator("#tnSys").inputValue(), system);
+      assert.ok((await page.locator("#tnSel").innerText()).includes("Re üstünde tam beşli: " + width + " sent"));
+    }
+  }
+  if (item.page === "uretim-planlama-ve-endustri-muhendisligi") {
+    for (const [plan, rate] of [["kesim", "10.00"], ["montaj", "12.00"]]) {
+      await trial.locator(`[data-hat-plani="${plan}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-flow");
+      assert.equal(await page.locator("#flowWip").inputValue(), "4");
+      assert.equal(await page.locator("#flowTH").innerText(), rate + " ve " + rate + " iş/saat");
+    }
+  }
+  if (item.page === "roma-hukuku") {
+    const sources = trial.locator("details");
+    await sources.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    assert.ok(await sources.getByRole("link", { name: /Institutiones 3\.14/ }).isVisible());
+    assert.ok(await sources.getByRole("link", { name: /Digesta 13\.6\.3\.6/ }).isVisible());
   }
 }
 

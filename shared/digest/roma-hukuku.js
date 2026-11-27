@@ -56,7 +56,7 @@ window.ACELYA_DIGEST["roma-hukuku"] = {
   ],
   lab: {
     intro:
-      "Bu sayfada kaydırıcı ya da canlı hesap yok; kontroller tıklanabilir kartlardır. <strong>Tarihsel Dönemler</strong>'deki beş kutu, <strong>Hukukun Dalları</strong>'ndaki altı kart ve <strong>Corpus Iuris Civilis</strong>'teki dört kart tıklanınca alttaki açıklama kutusunu doldurur. <strong>Kaynaklar</strong> (altı kart) ve <strong>Temel Kavramlar</strong> (dokuz kart) metni kartın üzerinde gösterir; tıklamak bir şey açmaz. Görevlerin cevabı sayfanın kendi metnindedir; birinde sayfanın kendisini de denetleyeceksin.",
+      "<a href='#sikke-atolyesi'>Başka on sikke borcu kapatır mı?</a> Harcamak ve göstermek üzere verilen parayı karşılaştır. Yorumunu kaydettikten sonra iki anlaşmayı Roma hukuk metinleriyle oku. <strong>Tarihsel Dönemler</strong>'deki beş kutu, <strong>Hukukun Dalları</strong>'ndaki altı kart ve <strong>Corpus Iuris Civilis</strong>'teki dört kart tıklanınca alttaki açıklama kutusunu doldurur. <strong>Kaynaklar</strong> ve <strong>Temel Kavramlar</strong> metni kartın üzerinde gösterir.",
     experiments: [
       {
         title: "Çizelge ölçekli mi?",

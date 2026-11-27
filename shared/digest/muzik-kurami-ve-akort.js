@@ -56,7 +56,7 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
   ],
   lab: {
     intro:
-      "Laboratuvar beş sekmedir: <strong>01 · Harmonik dizi ve tını</strong>, <strong>02 · Aralık ve uyuşum</strong>, <strong>03 · Akort sistemleri</strong>, <strong>04 · Neden 12? Neden 53?</strong> ve <strong>05 · Makam perdeleri</strong>. Bütün deneyler sessiz yapılabilir: sayılar kartlarda, tablolarda ve tuvallerde görünür. Dinlemek istersen her sekmedeki dinletme düğmeleri birkaç saniyelik kısa sesler çalar; üstteki <strong>Sesi durdur</strong> düğmesi ya da Esc tuşu sesi keser. Mutlak frekanslar La4 = 440 Hz eşit akortuna göredir; <strong>Sekmeyi sıfırla</strong> sekmeyi varsayılana döndürür.",
+      "<a href='#besliyi-tasima-atolyesi'>Beşliyi Do’dan Re’ye taşırsan ne değişir?</a> Tahminini kaydet, sonra iki klavyedeki aralıkları sent cinsinden karşılaştır ve dilersen dinle. Laboratuvar beş sekmedir: <strong>01 · Harmonik dizi ve tını</strong>, <strong>02 · Aralık ve uyuşum</strong>, <strong>03 · Akort sistemleri</strong>, <strong>04 · Neden 12? Neden 53?</strong> ve <strong>05 · Makam perdeleri</strong>. Bütün deneyler sessiz yapılabilir: sayılar kartlarda, tablolarda ve tuvallerde görünür. Dinlemek istersen her sekmedeki dinletme düğmeleri birkaç saniyelik kısa sesler çalar; üstteki <strong>Sesi durdur</strong> düğmesi ya da Esc tuşu sesi keser. Mutlak frekanslar La4 = 440 Hz eşit akortuna göredir; <strong>Sekmeyi sıfırla</strong> sekmeyi varsayılana döndürür.",
     experiments: [
       {
         title: "7. harmonik ne kadar falsolu?",

@@ -47,7 +47,7 @@ window.ACELYA_DIGEST["uretim-planlama-ve-endustri-muhendisligi"] = {
     },
   ],
   lab: {
-    intro: "Sayfada üç sekme var; hiçbirinde canlandırma yok, her ayar değişikliği hesabı ve tohumlu benzetimi baştan çalıştırır. Aynı ayar ve aynı <strong>Tohum</strong> hep aynı sayıları verir; aşağıdaki değerlerin hepsi Tohum = 1 içindir ve sayfadaki gibi ondalık noktayla yazılmıştır. Kartlar ölçüleni kuramın yanına koyar; ‘±’ bir standart hatadır. Her deneye o sekmenin <strong>Sıfırla</strong> düğmesiyle başla. Tohumu değiştirip ölçümün ne kadar oynadığına bakmak her deneyin gizli beşinci adımıdır.",
+    intro: "<a href='#darbogaz-atolyesi'>İki dakikayı hangi istasyondan kazanırsın?</a> Kesim ve montajı ayrı ayrı hızlandırdığında saatte kaç parçanın çıkacağını tahmin et. Sonra iki planı akış modelinde çalıştır. Sayfada üç sekme var; hiçbirinde canlandırma yok, her ayar değişikliği hesabı ve tohumlu benzetimi baştan çalıştırır. Aynı ayar ve aynı <strong>Tohum</strong> hep aynı sayıları verir; aşağıdaki değerlerin hepsi Tohum = 1 içindir ve sayfadaki gibi ondalık noktayla yazılmıştır. Kartlar ölçüleni kuramın yanına koyar; ‘±’ bir standart hatadır. Her deneye o sekmenin <strong>Sıfırla</strong> düğmesiyle başla. Tohumu değiştirip ölçümün ne kadar oynadığına bakmak her deneyin gizli beşinci adımıdır.",
     experiments: [
       {
         title: "Çanağın dibi ve rafın sigortası",

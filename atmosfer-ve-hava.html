@@ -6,6 +6,7 @@
 <title>Atmosfer ve Hava: Basınç, Bulut Tabanı, Kararlılık ve Coriolis</title>
 <meta name="description" content="Havanın kütlesinin yarısı ilk 5,5 km'dedir, yükselen hava her kilometrede yaklaşık 10 derece soğur ve rüzgâr alçak basınca doğru değil, izobarlara paralel eser. Hepsi birkaç denklemden çıkar.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .at-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -204,6 +205,32 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="at-bottom"><article><h2>Rüzgâr neden alçağa doğru esmez?</h2><p class="at-note">Durgun hava, basınç gradyanıyla alçak basınca doğru hızlanır. Dönen Dünya'da hareket eden her şey, kuzey yarımkürede hareket yönünün sağına, güneyde soluna sapar. Bu Coriolis ivmesi hızla büyür ve sonunda basınç kuvvetini tam karşılar. Varılan denge rüzgârı izobarlara paraleldir; kuzeyde alçak basınç rüzgârı arkasına alan gözlemcinin solunda kalır (Buys Ballot kuralı). Dengeye doğrudan oturmaz; parsel bir eylemsizlik çemberi çizerek 2π/f periyotla salınır.</p></article><article><h2>Sürtünme ve siklonlar</h2><p class="at-note">Yere yakın havada sürtünme rüzgârı yavaşlatır, Coriolis ivmesi küçülür ve basınç kuvveti ağır basar. Rüzgâr izobarları bir açıyla keserek alçağa doğru akar. Alçak basınç merkezine bu yüzden hava yakınsar ve yükselir; bulut ve yağış burada oluşur. Yüksek basınçtan ise hava dışarı ıraksar ve çöker. Ekvatorda f sıfırdır: orada jeostrofik denge kurulamaz, tropik siklonlar da doğrudan ekvator üstünde oluşmaz.</p></article></div>
 </section>
 
+<section class="workshop-response" id="yamac-bulutu-atolyesi" data-lesson-workshop aria-labelledby="yamac-bulutu-baslik">
+  <h2 id="yamac-bulutu-baslik">Bulut hangi gün yamaçta oluşur?</h2>
+  <p>Rüzgâr iki ayrı günde vadi tabanından aldığı havayı aynı dağın yamacına taşıyor. Zirve vadiden 1500 m yukarıda. Her iki günde de hava yola 20 °C sıcaklıkta ve 1000 hPa basınçta çıkıyor. Modelde hava yükselirken çevresiyle karışmıyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>A günü · Vadi tabanı</figcaption><p>Bağıl nem <strong>%80</strong>.</p></figure>
+    <figure><figcaption>B günü · Vadi tabanı</figcaption><p>Bağıl nem <strong>%40</strong>.</p></figure>
+  </div>
+  <form>
+    <label for="yamac-gunu">Hangi gün yükselen hava zirveye varmadan bir bulut oluşturur?</label>
+    <select id="yamac-gunu" name="gun" required data-answer-label="Bulut tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="a">Yalnız A günü</option>
+      <option value="b">Yalnız B günü</option>
+      <option value="ikisi">İki gün de</option>
+      <option value="hicbiri">İki günde de bulut oluşmaz</option>
+    </select>
+    <label for="yamac-gerekce">Başlangıç nemi ve dağın yüksekliği kararını nasıl etkiledi?</label>
+    <textarea id="yamac-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki yükselişi karşılaştır</button>
+  </form>
+  <div class="at-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-bulut-gunu="a">A gününü dağ kesitinde gör</button>
+    <button type="button" class="app-btn-ghost" data-bulut-gunu="b">B gününü dağ kesitinde gör</button>
+  </div>
+</section>
+
 <details class="at-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük sayılarda binler dar boşlukla ayrılır; çok küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/|kuram| olarak yüzdeyle verilir. Sıcaklık farkları K ile yazılır (1 K = 1 °C fark). R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; boşluk tuşu canlı sekmeyi (3 ve 4) duraklatır.</p>
 <p>Modeller öğretim amaçlıdır. Hava kuru ideal gaz karışımı sayılır; nemin ısı sığasına ve yoğunluğa katkısı (sanal sıcaklık) atlanır. Bolton bağıntısı −30 °C ile 35 °C arasında %0,1 hata için verilmiştir; bu aralığın dışında, özellikle buz üstünde, doymuş buhar basıncı yaklaşık kalır. Yükseklikle g'nin değişimi, Dünya'nın eğriliği ve f'nin enlemle değişimi (β etkisi) yok sayılır. Hidrostatik basınç için <a href="basinc.html">Basınç</a>, gaz yasası için <a href="ideal-gaz.html">İdeal Gaz</a>, adyabatik süreçler için <a href="termodinamik.html">Termodinamik</a>, dönen çerçevede sözde kuvvetler için <a href="dairesel-hareket.html">Dairesel Hareket</a> sayfasına bak.</p>
@@ -216,6 +243,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Bu sayfadaki örnek senaryolar (dağ yüksekliği, sondalar, 20 hPa'lık merkez, sürtünme katsayısı) öğretim değerleridir; gerçek bir istasyonun ya da günün ölçümü değildir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -687,6 +715,38 @@ $('lfDry').onclick = () => { setVals({ lfT: 35, lfRH: 20 }); lfUpdate(); };
 $('lfFoehn').onclick = () => { setVals({ lfT: 15, lfRH: 80, lfHm: 3000 }); lfUpdate(); };
 $('lfSat').onclick = () => { setVals({ lfRH: 100 }); lfUpdate(); };
 $('lfReset').onclick = () => { setVals(LF_DEF); lfUpdate(); };
+
+const cloudTrial = $('yamac-bulutu-atolyesi');
+const cloudStart = { Tc: 20, ps: 100000, Hm: 1500 };
+const cloudHumidity = { a: 80, b: 40 };
+window.AcelyaWorkshopResponse.mount(cloudTrial, {
+  compare({ gun }) {
+    const rows = Object.entries(cloudHumidity).map(([day, RH]) => {
+      const r = K.liftExperiment({ ...cloudStart, RH });
+      const level = fmt(r.lcl.z, 0) + ' m';
+      return {
+        label: day.toUpperCase() + ' günü · Bağıl nem %' + RH,
+        text: 'Vadide çiğ noktası ' + fmt(r.Td, 1) + ' °C. ' +
+          (r.condensed
+            ? 'Yükselen hava vadiden ' + level + ' yukarıda doyar. Bulut tabanı bu yamaçtadır.'
+            : 'Havanın doyması için vadiden ' + level + ' yükselmesi gerekirdi. Dağ daha alçak olduğu için tepeye kadar bulut oluşmaz.'),
+      };
+    });
+    rows.push({
+      label: 'İki günü karşılaştır',
+      text: (gun === 'a' ? 'Tahminin modelle örtüşüyor. ' : 'Modelde yalnız A günü yamaçta bulut oluşuyor. ') +
+        'Her iki hava parseli de yükselirken soğur. Daha nemli olan A parselinde sıcaklık ve çiğ noktası daha az yükselişle birbirine ulaşır. B gününü dağ kesitinde açıp dağı yükselterek bulutun nerede başladığını sınayabilirsin.',
+    });
+    return rows;
+  },
+});
+for (const button of cloudTrial.querySelectorAll('[data-bulut-gunu]')) {
+  button.addEventListener('click', () => {
+    setVals({ lfT: cloudStart.Tc, lfPs: cloudStart.ps / 100, lfHm: cloudStart.Hm, lfRH: cloudHumidity[button.dataset.bulutGunu] });
+    setTab('lift');
+    $('tab-lift').focus();
+  });
+}
 
 /* ══════════ 3 · KARARLILIK ══════════ */
 const st = { env: null, snd: null, osc: null, running: true, acc: 0, hist: [], rel: null };

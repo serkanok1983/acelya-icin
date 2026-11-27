@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Bir ipotek, bir kira sözleşmesi, bir miras davası: üçünün de iskeleti Roma'da kuruldu. Kanun kitabı değil, bin yıl boyunca dava dava biriken bir düşünme yönteminin hikâyesi.">
   <title>Roma Hukuku</title>
@@ -175,6 +176,34 @@
     <div class="branch-detail" id="branchDetail">🖱️ Bir hukuk dalına tıklayın.</div>
   </div>
 
+  <section class="workshop-response" id="sikke-atolyesi" data-lesson-workshop aria-labelledby="sikke-baslik">
+    <h2 id="sikke-baslik">Başka on sikke borcu kapatır mı?</h2>
+    <p>Roma’da birinin arkadaşına üç günlüğüne on gümüş denarius ödünç verdiğini düşün. İki anlaşmada da faiz ya da kullanım ücreti alınmıyor. Değişen tek şey sikkelerin ne için verildiği.</p>
+    <div class="workshop-materials">
+      <figure><figcaption>Pazarda harcamak için</figcaption><blockquote>“Bunlarla pazar alışverişini yapabilirsin.”</blockquote></figure>
+      <figure><figcaption>Bir yemekte göstermek için</figcaption><blockquote>“Konuklarına üzerlerindeki portreleri gösterebilirsin.”</blockquote></figure>
+    </div>
+    <p>Üç gün sonra arkadaşı aynı tür, nitelik ve değerde başka on denarius getiriyor.</p>
+    <form>
+      <label for="sikke-iade">Hangi anlaşmada başka sikkeler vermek yeterli?</label>
+      <select id="sikke-iade" name="iade" required data-answer-label="İadeye ilişkin yorumun">
+        <option value="">Bir yorum seç</option>
+        <option value="pazar">Yalnız pazarda harcama anlaşmasında</option>
+        <option value="gosterim">Yalnız konuklara gösterme anlaşmasında</option>
+        <option value="ikisi">Her ikisinde de</option>
+        <option value="hicbiri">Hiçbirinde</option>
+      </select>
+      <label for="sikke-gerekce">Karar verirken sikke sahibinin hangi sözüne dayandın?</label>
+      <textarea id="sikke-gerekce" name="gerekce" rows="2" maxlength="900" required data-answer-label="Dayanağın"></textarea>
+      <button type="submit" class="app-btn-ghost">Yorumumu kaydet ve iki anlaşmayı karşılaştır</button>
+    </form>
+    <details data-after-comparison hidden>
+      <summary>Roma metinlerinde bu ayrımı oku</summary>
+      <p>Justinianus’un ders kitabı, sayıyla verilen para ödüncünde aynı tür ve nitelikten geri verileceğini anlatır. Kullanılmak üzere verilen eşyada ise alınan şeyin kendisi geri verilir. <a href="https://www.thelatinlibrary.com/justinian/institutes3.shtml#:~:text=Re%20contrahitur%20obligatio">Institutiones 3.14, başlangıç ve § 2 (Latince)</a></p>
+      <p>Ulpianus, olağan kullanımda tüketilen bir şeyin sergilemek üzere kullanım ödüncüne verilebileceğini belirtir. İkinci olay bu örnekten uyarlandı. <a href="https://thelatinlibrary.com/justinian/digest13.shtml#:~:text=Non%20potest%20commodari">Digesta 13.6.3.6 (Latince)</a></p>
+    </details>
+  </section>
+
   <!-- ══════════════════════════════════════════════════════════ -->
   <!-- 5. CORPUS IURIS CIVILIS                                     -->
   <!-- ══════════════════════════════════════════════════════════ -->
@@ -226,7 +255,24 @@
 
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
+window.AcelyaWorkshopResponse.mount(document.getElementById("sikke-atolyesi"), {
+  compare({ iade }) {
+    const prompts = {
+      pazar: "Yorumun iki metindeki ayrımla örtüşüyor. Pazarda harcanan sikkeler el değiştirirken portreleri gösterilen sikkeler ödünç alanda kalabilir.",
+      gosterim: "Konuklara göstermek için verilen sikkelerde portreleri düşün. Başka on sikke, sahibinin seçtiği parçaları ona geri getirir mi?",
+      ikisi: "İki kesenin değeri eşit. Peki konuklara gösterilecek portreleri sikke sahibinin seçmesi, geri verilecek parçalar açısından neyi değiştirir?",
+      hicbiri: "Pazar anlaşmasında sahibi sikkelerin harcanmasına izin verdi. Ödünç alan, satıcıya verdiği parçaları geri toplamadan borcunu nasıl ödeyebilir?",
+    };
+    return [
+      { label: "Pazar · Tüketim ödüncü (mutuum)", text: "Harcama izniyle verilen para ödünç alanın mülkiyetine geçer. Aynı tür ve nitelikte başka on denarius geri verme borcunu karşılar." },
+      { label: "Konuklar · Kullanım ödüncü (commodatum)", text: "İzin, belirli sikkeleri bedelsiz göstermeyi kapsar. Mülkiyet sahibinde kalır. Gösterim bitince teslim alınan on sikkenin kendisi geri verilmelidir." },
+      { label: "Yorumunu iki olaya uygula", text: prompts[iade] },
+    ];
+  },
+});
+
 // ╔══════════════════════════════════════════════════════════════╗
 // ║  1. TIMELINE                                                ║
 // ╚══════════════════════════════════════════════════════════════╝
