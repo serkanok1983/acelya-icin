@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -44,28 +42,47 @@ jobs:
       - name: Her sayfayı tarayıcıda aç (JS hatası, defter görünürlüğü)
         run: node scripts/smoke.mjs --digest --jobs 4
 
-  deploy:
-    name: GitHub Pages
+      - name: Atölyelerde kayıt, karşılaştırma ve düzenleme
+        run: npm run test:atolyeler
+
+  package:
+    name: Yayın paketini hazırla
     needs: check
     if: github.event_name == 'push'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.prepare.outputs.artifact_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Prepare site (exclude repo metadata)
+        id: prepare
         run: |
-          mkdir -p _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='scripts' --exclude='docs' --exclude='package.json' ./ _site/
+          mkdir "$RUNNER_TEMP/pages-site"
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='node_modules' --exclude='scripts' --exclude='docs' --exclude='package.json' ./ "$RUNNER_TEMP/pages-site/"
+          echo "artifact_name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          name: ${{ steps.prepare.outputs.artifact_name }}
+          path: ${{ runner.temp }}/pages-site
+          retention-days: 30
 
+  deploy:
+    name: GitHub Pages
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.package.outputs.artifact_name }}

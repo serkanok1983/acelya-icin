@@ -86,6 +86,32 @@ const workshops = [
     evidence: [/0,500 iken 0,345 oldu/, /hepsinde x = 8/, /eğim belirlenemiyor/],
     revisedEvidence: /Tahminin iki hesapla da örtüşüyor/,
   },
+  {
+    page: "kent-planlama", id: "kopru-esigi-atolyesi",
+    answers: { oniki: "600", onsekiz: "400" }, revision: { oniki: "400", onsekiz: "0" },
+    invalid: { oniki: "1001", onsekiz: "-1" },
+    evidence: [/400 kişi ilk kez eşiğin içine giriyor/, /Erişime yeni katılan kişi sayısı 0/, /17 dakikadan 5 dakikaya/],
+    revisedEvidence: /İki tahminin de modelle örtüşüyor/,
+  },
+  {
+    page: "levha-tektonigi", id: "iki-karot-atolyesi",
+    answers: { yas: "esit", gerekce: "İki örnek de eksenden 60 km uzakta." }, revision: { yas: "sol" },
+    evidence: [/3 milyon yıl/, /2 milyon yıl/, /normal kutuplanma/, /ters kutuplanma/],
+    revisedEvidence: /Tahminin karot yaşlarıyla örtüşüyor/,
+  },
+  {
+    page: "perspektif-ve-simetri", id: "bakis-noktasi-atolyesi",
+    answers: { yer: "karsi", ipucu: "Çapların kesişimine baktım." }, revision: { yer: "egik" },
+    evidence: [/30° bakış/, /En-boy oranı 1,000/, /En-boy oranı 2,034/],
+    revisedEvidence: /Seçtiğin noktada iki çap yeniden eşit/,
+  },
+  {
+    page: "antropoloji-kuramlari", id: "sofra-atolyesi",
+    answers: { yorum: "Fırında çalışırken sofraya geç kalana pay ayırıyorlar.", kayit: "gozlem" },
+    invalid: { yorum: "  ", kayit: "gozlem" }, revision: { kayit: "defter" },
+    evidence: [/Seçtiğin kayıt · Üç cumartesi daha/, /annem de ayırırdı/, /akşam komşusuna götürdü/, /üçüncü cumartesiyi/],
+    revisedEvidence: /Seçtiğin kayıt · Altı yıl önceki toplantı defteri/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -231,6 +257,41 @@ async function checkWorkshop(page, item) {
     assert.ok(await trial.locator("[data-after-comparison]").isHidden());
     const pointsOnly = await images();
     assert.ok(fitted.every((data, index) => data !== pointsOnly[index]), "Her iki grafikte de tahminden sonra doğru gösterilir");
+  }
+  if (item.page === "kent-planlama") {
+    for (const budget of ["12", "18"]) {
+      await trial.locator(`[data-kopru-esigi="${budget}"]`).click();
+      assert.equal(await page.locator("#erisim-budget").inputValue(), budget);
+      assert.equal(await page.locator("#erisim-bridge").inputValue(), "1");
+      assert.ok(await page.locator("#erisim .lesson-data[open] tbody").isVisible());
+    }
+  }
+  if (item.page === "levha-tektonigi") {
+    for (const [mode, ages] of [["asym", /Sol 3 milyon yıl · sağ 2 milyon yıl/], ["sym", /Sol 2,4 milyon yıl · sağ 2,4 milyon yıl/]]) {
+      await trial.locator(`[data-karot-model="${mode}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-mag");
+      await page.locator("#karot-okuma").filter({ hasText: ages }).waitFor();
+    }
+  }
+  if (item.page === "perspektif-ve-simetri") {
+    for (const [angle, ratio] of [["30", "1,000"], ["90", "2,034"]]) {
+      await trial.locator(`[data-bakis-acisi="${angle}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-an");
+      assert.equal(await page.locator("#anDesign").inputValue(), "30");
+      assert.equal(await page.locator("#anView").inputValue(), angle);
+      assert.equal(await page.locator("#anAspect").innerText(), ratio + " × asıl");
+    }
+  }
+  if (item.page === "antropoloji-kuramlari") {
+    await trial.locator("#sofra-yaklasim").click();
+    assert.equal(await page.locator("#arguman-sec").inputValue(), "boas");
+    assert.match(await page.locator("#argumanlar [data-result]").first().innerText(), /Methods of Ethnology/);
+    await comparison.getByRole("button", { name: "Yanıtımı düzenle" }).click();
+    await form.locator("[name=kayit]").selectOption("anlati");
+    await submit.click();
+    assert.match(await comparison.innerText(), /Seçtiğin kayıt · Sofradaki iki ses/);
+    await trial.locator("#sofra-yaklasim").click();
+    assert.equal(await page.locator("#arguman-sec").inputValue(), "geertz");
   }
 }
 

@@ -56,7 +56,7 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
   ],
   lab: {
     intro:
-      "Laboratuvar beş sekmedir ve her sekmede bir <strong>Sıfırla</strong> düğmesi vardır (R tuşu da etkin sekmeyi varsayılana döndürür). Sayılar ondalık virgülle yazılır. Kartlar hep iki şeyi yan yana koyar: <strong>01 · Kaçış noktaları</strong>'nda kenar kesişimiyle ölçülen nokta ve formül, <strong>02 · Döşeme ve uzaklık noktası</strong>'nda adım adım yapı ve formül, <strong>03 · Anamorfoz</strong>'da tam izdüşüm ve uzaktan bakış kuralı, <strong>04 · Şerit ve duvar kâğıdı</strong>'nda seçtiğin grup ve desenin kendisinden kaba kuvvetle bulunan grup, <strong>05 · İslam geometrik desenleri</strong>'nde renkli ve renksiz sayım. Kaçış noktası koordinatları göz uzaklığı d birim alınarak verilir.",
+      "<a href='#bakis-noktasi-atolyesi'>Çemberi hangi noktadan görürsün?</a> Ressamın hedefini duvardaki çizimle karşılaştır. Hangi noktadan bakacağını ve dayandığın ipucunu kaydet, sonra iki bakışı modelde incele. Laboratuvar beş sekmedir ve her sekmede bir <strong>Sıfırla</strong> düğmesi vardır (R tuşu da etkin sekmeyi varsayılana döndürür). Sayılar ondalık virgülle yazılır. Kartlar hep iki şeyi yan yana koyar: <strong>01 · Kaçış noktaları</strong>'nda kenar kesişimiyle ölçülen nokta ve formül, <strong>02 · Döşeme ve uzaklık noktası</strong>'nda adım adım yapı ve formül, <strong>03 · Anamorfoz</strong>'da tam izdüşüm ve uzaktan bakış kuralı, <strong>04 · Şerit ve duvar kâğıdı</strong>'nda seçtiğin grup ve desenin kendisinden kaba kuvvetle bulunan grup, <strong>05 · İslam geometrik desenleri</strong>'nde renkli ve renksiz sayım. Kaçış noktası koordinatları göz uzaklığı d birim alınarak verilir.",
     experiments: [
       {
         title: "Kutuyu çevir, çarpım kıpırdamasın",

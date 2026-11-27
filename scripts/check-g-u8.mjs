@@ -28,9 +28,10 @@ function near(actual, expected, message) {
 function model(slug) {
   const html = readFileSync(resolve(root, `${slug}.html`), "utf8");
   const code = html.match(/\/\* KERNEL-BEGIN \*\/([\s\S]+?)\/\* KERNEL-END \*\//u)[1];
+  const argumentSelect = html.match(/<select\b[^>]*\bid="arguman-sec"[^>]*>([\s\S]*?)<\/select>/u)[1];
   return {
     api: vm.runInNewContext(`(() => {${code}})()`),
-    keys: [...html.matchAll(/<option value="([^"]+)">/gu)].map(([, key]) => key),
+    keys: [...argumentSelect.matchAll(/<option value="([^"]+)">/gu)].map(([, key]) => key),
   };
 }
 

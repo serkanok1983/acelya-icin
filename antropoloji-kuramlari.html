@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="antropoloji-kuramlari">
@@ -57,6 +58,30 @@
       <p class="lesson-limit">Savlar ve itirazlar öğretim amacıyla yeniden kuruldu. Metinler kaynak bölümünde yer alıyor.</p>
     </section>
 
+    <section class="workshop-response" id="sofra-atolyesi" data-lesson-workshop aria-labelledby="sofra-baslik">
+      <h2 id="sofra-baslik">Sofrada kimin payı ayrılıyor?</h2>
+      <p>Bir mahalle fırınındaki ortak sofrayı ilk kez izlediğini düşün. Aşağıdaki saha notları bu etkinlik için kurgulandı.</p>
+      <figure class="history-claims">
+        <figcaption>İlk ziyaret · Cumartesi, öğle</figcaption>
+        <blockquote>Sevim ilk ekmeği ikiye böldü. Yarısını sofraya bıraktı, öteki yarısını bir beze sardı. Yemek başladıktan sonra fırının başındaki Deniz geldi. Sevim bezi Deniz’e uzattı.</blockquote>
+      </figure>
+      <form>
+        <label for="sofra-yorum">Ekmek neden ayrılmış olabilir? Notta hangi ayrıntıya dayandığını da yaz.</label>
+        <textarea id="sofra-yorum" name="yorum" rows="3" maxlength="1200" required data-answer-label="İlk yorumun ve dayanağın"></textarea>
+        <label for="sofra-kayit">Yorumunu sınamak için önce hangi kaydı açardın?</label>
+        <select id="sofra-kayit" name="kayit" required data-answer-label="İlk bakacağın kayıt">
+          <option value="">Bir kayıt seç</option>
+          <option value="anlati">Sofraya katılan iki kişinin sözleri</option>
+          <option value="gozlem">Sonraki üç cumartesinin gözlemleri</option>
+          <option value="defter">Fırının eski toplantı defteri</option>
+        </select>
+        <button type="submit" class="app-btn-ghost">Yorumumu kaydet ve saha notlarını aç</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" id="sofra-yaklasim" class="app-btn-ghost"></button>
+      </div>
+    </section>
+
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
       <h3>Alan çalışması ve tarih</h3>
@@ -87,6 +112,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -142,6 +168,48 @@
       argumanlar({ argument }) {
         return { readouts: window.LessonModel.read(argument) };
       },
+    });
+
+    const fieldNotes = {
+      anlati: {
+        label: "Sofradaki iki ses",
+        text: "Sevim, “Sofraya geç gelenin de payı olsun, annem de ayırırdı” diyor. Deniz ise “O gün son tepsiyi ben bekledim. Önceki hafta ekmeği ben böldüm, payı fırını bekleyen aldı” diye hatırlıyor.",
+        question: "Sevim bir aile alışkanlığını, Deniz iş sırasını anlatıyor. İlk yorumun kimin deneyimine daha yakın? Ötekinin anlatısı ona ne ekliyor?",
+        method: "geertz",
+      },
+      gozlem: {
+        label: "Üç cumartesi daha",
+        text: "İki hafta sarılı ekmeği son tepsiyi bekleyen kişi aldı. Üçüncü hafta fırın erken söndü, herkes birlikte oturdu. Sevim yine bir pay ayırdı ve akşam komşusuna götürdü.",
+        question: "Fırın erken söndüğünde de bir pay ayrıldı. İlk yorumun bu üçüncü cumartesiyi nasıl açıklıyor?",
+        method: "malinowski",
+      },
+      defter: {
+        label: "Altı yıl önceki toplantı defteri",
+        text: "Bir sayfada “Son tepsiyi çıkaran sofraya geç kalıyor. Ona yarım ekmek ayıralım” yazıyor. Sayfada öneriyi kimin getirdiği veya daha önce de ekmek ayrılıp ayrılmadığı yazmıyor.",
+        question: "Defterde bir kararın tarihi var. Uygulamanın ne zaman başladığını araştırmak için bu tarihten önceye ait hangi izi arardın?",
+        method: "boas",
+      },
+    };
+    const notebook = document.getElementById("sofra-atolyesi");
+    const evidenceChoice = document.getElementById("sofra-kayit");
+    const methodButton = document.getElementById("sofra-yaklasim");
+    window.AcelyaWorkshopResponse.mount(notebook, {
+      compare({ kayit }) {
+        const first = fieldNotes[kayit];
+        const others = Object.values(fieldNotes).filter(note => note !== first);
+        const methodName = select.querySelector(`option[value="${first.method}"]`).textContent;
+        methodButton.textContent = methodName + " yaklaşımını haritada aç";
+        return [
+          { label: "Seçtiğin kayıt · " + first.label, text: first.text },
+          ...others,
+          { label: "Yorumuna dön", text: first.question },
+        ];
+      },
+    });
+    methodButton.addEventListener("click", () => {
+      select.value = fieldNotes[evidenceChoice.value].method;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.focus();
     });
   </script>
 </body>

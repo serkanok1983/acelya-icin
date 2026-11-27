@@ -6,6 +6,7 @@
 <title>Perspektif ve Simetri: Kaçış Noktaları, Duvar Kâğıdı Grupları ve Girih</title>
 <meta name="description" content="Ressamların bulduğu geometri: bir kutuyu çevirip kaçış noktalarını ölç, Alberti'nin döşemesini adım adım kur, anamorfik bir resmi doğru açıdan gör, 17 duvar kâğıdı grubundan desen üret ve tanı, İslam geometrik desenlerini değen çokgenlerle çiz.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .ps-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -264,6 +265,29 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p>Montesinos gibi desenleri grup kuramıyla sınıflandırmayı anlamlı bulan yazarlar da vardır; Grünbaum ise matematiğin süsleme incelemesinde yeri olduğunu, ama onu yapan kültürün kavramlarıyla düşünülmesi gerektiğini savunur. Elhamra ayrıca M. C. Escher'in döşeme matematiğine yönelmesinde önemli bir esin kaynağı oldu. Hangi ölçütün "doğru" olduğu bir uzlaşma sorusudur: aynı duvar, iki dürüst sayımda farklı sayılar verebilir.</p></div>
 </section>
 
+<section id="bakis-noktasi-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="bakis-noktasi-baslik">
+  <h2 id="bakis-noktasi-baslik">Çemberi hangi noktadan görürsün?</h2>
+  <p>Bir ressam, duvara bakan izleyicinin ortasında iki çapı kesişen bir çember görmesini istiyor. Hedef çizimiyle duvara aktardığı izi karşılaştır.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Ressamın hedefi</figcaption><canvas class="ps-canvas" id="bakis-hedef" role="img" aria-label="Yatay ve düşey çapları eşit uzunlukta, merkezde kesişen bir çember."></canvas></figure>
+    <figure><figcaption>Duvardaki çizim, tam karşıdan</figcaption><canvas class="ps-canvas" id="bakis-iz" role="img" aria-label="Yatayda uzamış oval bir çizim. İçindeki düşey çizgi ovalin orta noktasının sağında kalıyor."></canvas></figure>
+  </div>
+  <p>Yerde çizimin merkezine eşit uzaklıkta iki yer işaretli. A, duvarın sağ yanında ve bakış doğrultusu duvarla 30° açı yapıyor. B, çizimin tam karşısında ve açı 90°.</p>
+  <form>
+    <label for="bakis-yer">Hangi işaretten bakarsan hedefi görürsün?</label>
+    <select id="bakis-yer" name="yer" required data-answer-label="Seçtiğin bakış noktası">
+      <option value="">Bir nokta seç</option><option value="egik">A · Sağ yandan, 30°</option><option value="karsi">B · Tam karşıdan, 90°</option>
+    </select>
+    <label for="bakis-ipucu">Duvardaki hangi çizgi ya da oran seçimini etkiledi?</label>
+    <textarea id="bakis-ipucu" name="ipucu" rows="2" maxlength="600" required data-answer-label="Çizimdeki ipucun"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki bakışı karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden class="ps-row">
+    <button type="button" class="app-btn-ghost" data-bakis-acisi="30">A noktasından bak</button>
+    <button type="button" class="app-btn-ghost" data-bakis-acisi="90">B noktasından bak</button>
+  </div>
+</section>
+
 <p class="ps-note">İlgili sayfalar: <a href="grup-teorisi.html">Grup teorisi</a> · <a href="matris-donusumleri.html">Matris dönüşümleri</a> · <a href="penrose-dosemesi.html">Penrose döşemesi</a> · <a href="altin-oran.html">Altın oran</a> · <a href="mercek-isinlari.html">İnce mercekler</a> · <a href="renk-teorisi.html">Renk</a> (resimdeki renklerin kendi geometrisi).</p>
 
 <details class="ps-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
@@ -292,6 +316,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Kutu boyutu, döşeme ve anamorfoz kaydırıcılarının aralıkları, motifler, renk örneği ve sınav deseni dizisi bu sayfanın öğretim değerleridir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1025,6 +1050,45 @@ function resetAN() { for (const k in AN_DEF) $(k).value = AN_DEF[k]; updateAN();
 $('anShape').addEventListener('change', updateAN);
 $('anMatch').addEventListener('click', () => { $('anView').value = $('anDesign').value; updateAN(); });
 $('anFront').addEventListener('click', () => { $('anView').value = 90; updateAN(); });
+
+const trialDesign = 30, trialSize = 12;
+const trialCircle = shapeLines('circle', Math.tan(trialSize / 2 * K.DEG));
+const trialPoints = trialCircle.flat();
+const trialWall = K.anaDesign(trialPoints, trialDesign, 1);
+const trialImages = [
+  { id: 'bakis-hedef', lines: trialCircle, bounds: K.bbox(trialPoints) },
+  { id: 'bakis-iz', lines: splitBack(trialWall, trialCircle), bounds: K.bbox(trialWall) },
+];
+function drawViewTrial() {
+  for (const { id, lines, bounds } of trialImages) {
+    const g = prep($(id));
+    if (!g) continue;
+    const f = frame(g, bounds.x0, bounds.x1, bounds.y0, bounds.y1, 20);
+    for (const segment of lines) polyl(g.ctx, segment, f.X, f.Y, g.P.b, 2 * g.s);
+  }
+}
+const viewTrial = $('bakis-noktasi-atolyesi');
+window.AcelyaWorkshopResponse.mount(viewTrial, {
+  compare({ yer }) {
+    const rows = [trialDesign, 90].map(angle => {
+      const image = K.anaView(trialWall, angle, 1);
+      return { label: deg(angle) + ' bakış', text: `En-boy oranı ${fmt(K.aspect(image), 3)}. Hedef çizimle aynı ölçeğe getirildiğinde biçim sapması %${fmt(100 * K.shapeError(trialPoints, image), 1)}.` };
+    });
+    rows.push({ label: 'Çapları izle', text: yer === 'egik'
+      ? 'Seçtiğin noktada iki çap yeniden eşit görünüyor ve çemberin ortasında kesişiyor. Bakış eğildikçe duvardaki yatay genişlik görüntüde kısalıyor.'
+      : 'Tam karşıdan baktığında yatay çizgi düşey çizgiden uzun kalıyor. A noktasına geçince iki çapın uzunluğunu ve kesiştikleri yeri hedef çizimle karşılaştır.' });
+    return rows;
+  },
+});
+viewTrial.querySelectorAll('[data-bakis-acisi]').forEach(button => {
+  button.addEventListener('click', () => {
+    $('anShape').value = 'circle';
+    $('anSize').value = trialSize;
+    $('anDesign').value = trialDesign;
+    $('anView').value = button.dataset.bakisAcisi;
+    select('an', true);
+  });
+});
 $('anReset').addEventListener('click', resetAN);
 
 /* ═══ 4 · Simetri ═══ */
@@ -1245,7 +1309,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'r' || e.key === 'R') RESET[active]();
 });
 let raf = 0;
-const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => UPD[active]()); };
+const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { UPD[active](); drawViewTrial(); }); };
 const ro = new ResizeObserver(redraw);
 document.querySelectorAll('canvas.ps-canvas').forEach((c) => ro.observe(c));
 new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

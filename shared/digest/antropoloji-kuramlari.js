@@ -31,6 +31,7 @@ window.ACELYA_DIGEST["antropoloji-kuramlari"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#sofra-atolyesi'>Sofrada kimin payı ayrılıyor?</a> İlk saha notuna bakarak yorumunu yaz. Sonra bu yorumu katılanların sözleri, başka günlerin gözlemleri ve eski bir defterle karşılaştır.",
     "experiments": [
       {
         "title": "Malinowski ve katılımlı gözlem",

@@ -7,6 +7,7 @@
   <meta name="description" content="Bir okul haritada yakın görünürken nehir geçişi yürüyüşü uzatabilir. Kurgusal bir mahallede ağ üzerindeki süreyi ve erişimin kimlere ulaştığını hesaplayın.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="kent-planlama">
@@ -56,6 +57,27 @@
       <p class="lesson-limit">Kurgusal mahalle ve süre. Her bağ iki yönlü ve maliyeti sabit. Yokuş, erişilebilirlik, geçit güvenliği, hizmet kapasitesi ve kapanış saatleri gerçek çalışmada ayrıca ölçülür.</p>
     </section>
 
+    <section id="kopru-esigi-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="kopru-esigi-baslik">
+      <h2 id="kopru-esigi-baslik">Köprünün kazancı hangi eşikte görünür?</h2>
+      <p>Bir belediye yeni yaya köprüsünün kaç kişiye okula erişim sağladığını açıklayacak. Aynı mahalleler için iki rapor hazırlanıyor. Biri okula en fazla 12 dakikada, diğeri en fazla 18 dakikada yürüyebilenleri sayıyor.</p>
+      <div class="workshop-materials">
+        <figure><figcaption>Batı · 600 kişi</figcaption><p>Batı’dan meydana yürümek 6 dakika, meydandan okula yürümek 5 dakika. Köprü bu yolu değiştirmiyor.</p></figure>
+        <figure><figcaption>Doğu · 400 kişi</figcaption><p>Doğu’dan meydana yürümek 12 dakika. Köprü açılınca Doğu’dan okula doğrudan 5 dakikada yürünebiliyor.</p></figure>
+      </div>
+      <p>Her rapor için yalnızca köprü açılınca ilk kez süre sınırına giren kişileri say.</p>
+      <form>
+        <label for="kopru-oniki">12 dakikalık sınırda kaç kişi yeni erişim kazanır?</label>
+        <input id="kopru-oniki" name="oniki" type="text" inputmode="numeric" pattern="(0|[1-9][0-9]{0,2}|1000)" maxlength="4" title="0 ile 1000 arasında tam sayı" required data-answer-label="12 dakika için tahminin (kişi)">
+        <label for="kopru-onsekiz">18 dakikalık sınırda kaç kişi yeni erişim kazanır?</label>
+        <input id="kopru-onsekiz" name="onsekiz" type="text" inputmode="numeric" pattern="(0|[1-9][0-9]{0,2}|1000)" maxlength="4" title="0 ile 1000 arasında tam sayı" required data-answer-label="18 dakika için tahminin (kişi)">
+        <button type="submit" class="app-btn-ghost">Tahminlerimi kaydet ve erişimi karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-kopru-esigi="12">12 dakikalık raporun yollarını incele</button>
+        <button type="button" class="app-btn-ghost" data-kopru-esigi="18">18 dakikalık raporun yollarını incele</button>
+      </div>
+    </section>
+
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
       <h3>Kuş uçuşu mesafe ve ağ süresi</h3>
@@ -92,6 +114,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -156,6 +179,50 @@
         };
       },
     });
+
+    const bridgeWorkshop = document.getElementById("kopru-esigi-atolyesi");
+    window.AcelyaWorkshopResponse.mount(bridgeWorkshop, {
+      compare(answers) {
+        const reports = [[12, "oniki"], [18, "onsekiz"]].map(([budget, field]) => {
+          const before = model.access(false, budget);
+          const after = model.access(true, budget);
+          return { budget, before, after, gain: after.school - before.school, prediction: Number(answers[field]) };
+        });
+        const rows = reports.map(({ budget, before, after, gain }) => ({
+          label: budget + " dakikalık rapor",
+          text: `Köprüden önce ${f(before.school)}, köprüyle ${f(after.school)} kişi okula süre sınırı içinde ulaşabiliyor. ` +
+            (gain ? `${f(gain)} kişi ilk kez eşiğin içine giriyor.` : "Erişime yeni katılan kişi sayısı 0."),
+        }));
+        const eastBefore = reports[0].before.districts[1][0];
+        const eastAfter = reports[0].after.districts[1][0];
+        rows.push({
+          label: "Doğu’dan okula",
+          text: `Köprü yürüyüşü ${eastBefore.minutes} dakikadan ${eastAfter.minutes} dakikaya indiriyor. 18 dakikalık raporda Doğu köprü açılmadan önce de sayılıyordu. Okula varmak için kazanılan süreyi hangi ölçüyle rapora eklerdin?`,
+        });
+        let feedback = "İki tahminin de modelle örtüşüyor.";
+        if (reports.some(report => report.prediction !== report.gain)) {
+          feedback = reports.map(({ budget, gain, prediction }) => {
+            const gap = prediction - gain;
+            if (gap === 0) return `${budget} dakika için tahminin örtüşüyor.`;
+            return `${budget} dakika için tahminin yeni erişim kazananların sayısından ${f(Math.abs(gap))} kişi ${gap > 0 ? "fazla" : "eksik"}.`;
+          }).join(" ");
+        }
+        rows.push({ label: "Tahminlerinle karşılaştır", text: feedback });
+        return rows;
+      },
+    });
+    for (const button of bridgeWorkshop.querySelectorAll("[data-kopru-esigi]")) {
+      button.addEventListener("click", () => {
+        const bridge = document.getElementById("erisim-bridge");
+        const budget = document.getElementById("erisim-budget");
+        bridge.value = "1";
+        budget.value = button.dataset.kopruEsigi;
+        budget.dispatchEvent(new Event("input", { bubbles: true }));
+        const table = document.querySelector("#erisim .lesson-data");
+        table.open = true;
+        table.querySelector("summary").focus();
+      });
+    }
   </script>
 </body>
 </html>

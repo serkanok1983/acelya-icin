@@ -39,6 +39,13 @@ Bellek ve Öğrenme’de ikinci güne ilişkin tahminini iki deneyin ölçümler
 sınayabilirsin. Anlambilim ve Edimbilim’de “Kapı açık” sözünü yorumlayıp
 iki olası devamı okuyabilirsin. Regresyon ve Korelasyon’da ise tek bir noktayı
 çıkarmanın iki veri kümesinin eğimini nasıl etkilediğini grafiklerde görebilirsin.
+
+Kent Planlama’da bir yaya köprüsünün kaç kişiyi okula yürüme mesafesine
+getireceğini, Levha Tektoniği’nde okyanus sırtının iki yanından alınan kaya
+örneklerinin yaşını tahmin edebilirsin. Perspektif ve Simetri’de duvara çizilen
+ovalin hangi noktadan çember olarak göründüğünü sınayabilirsin. Antropoloji’de
+ortak sofraya ilişkin saha notunu yorumlayıp katılımcıların sözleriyle ve
+farklı günlerde tutulmuş kayıtlarla karşılaştırabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -81,7 +88,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # on iki atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # on altı atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim
@@ -106,21 +113,25 @@ Yeni bir konu eklerken:
 
 ## Dağıtım
 
-Güncel yayın yolu GitHub Pages'in `gh-pages` dalıdır. GitHub Actions
-kullanılamadığı için aynı denetimleri yerelde yapan yardımcı kullanılır:
+GitHub Pages’in yapılandırılmış yayın dalı `gh-pages`’tir. Ana dalın
+GitHub Actions akışı site ve atölye testlerinden sonra bir yayın paketi
+hazırlar. Dağıtım işi o paketin adını paketleme işinden alır. Yalnız
+dağıtımı yeniden çalıştırdığında aynı paket kullanılır. Tüm akışı yeniden
+çalıştırdığında yeni deneme kendi adını taşıyan bir paket üretir.
+Paketler 30 gün saklanır.
+
+Yerel yayın yardımcısı da aynı siteyi commit’lenmiş dosyalardan hazırlar:
 
 ```bash
 npm run deploy:check # denetler ve commit'lenmiş HEAD'den _site paketini oluşturur
-npm run deploy       # denetler, paketler ve gh-pages dalına yayınlar
+npm run deploy       # yerel paketi gh-pages dalına zorla gönderir
 ```
 
 Paketleme HEAD'den yapıldığı için yayınlanacak değişiklikler önce commit
 edilmelidir. Pages ayarı: **Deploy from a branch → gh-pages / (root)**.
-Her kodlama turunun sonunda denetim ve build sonrasında commit oluşturulur,
-`git push origin main` ve `npm run deploy` çalıştırılır; canlı sitenin yeni
-`sw.js` sürümünü sunduğu doğrulanır (kullanıcının 10 Kasım 2026 talimatı).
-Depodaki Actions workflow'u korunur; katı defter denetimi eksik defterler
-tamamlanmadan geçmez. Güncel kapsam ve devam sırası
+Bu turlarda test edilen dosyalar `gh-pages` dalına normal bir commit ile
+gönderilir. Yayından sonra canlı dosyalar ve atölye akışları doğrulanır.
+Güncel kapsam ve devam sırası
 [`docs/DEVAM-PLANI.md`](docs/DEVAM-PLANI.md) içindedir. Fizikte konu–ön koşul–deney
 eşlemesi ve açık kalan kapsam [`docs/fizik-kapsam-haritasi.md`](docs/fizik-kapsam-haritasi.md) dosyasındadır.
 

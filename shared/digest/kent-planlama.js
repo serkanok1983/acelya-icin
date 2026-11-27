@@ -27,6 +27,7 @@ window.ACELYA_DIGEST["kent-planlama"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#kopru-esigi-atolyesi'>Köprünün kazancı hangi eşikte görünür?</a> Aynı yaya köprüsü için iki tahmin kaydet. Okula yeni erişim kazananların sayısını 12 ve 18 dakikalık raporlarda karşılaştır.",
     "experiments": [
       {
         "title": "Bir bağlantı ekle",

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Levha Tektoniği: Yayılan Sırtlar, Manyetik Şeritler, Sıcak Noktalar ve İzostazi</title>
 <meta name="description" content="Okyanus tabanı, levhaların ne hızla ve hangi yöne gittiğini yazan bir kayıt bandıdır. Yaşından, derinliğinden, manyetik şeritlerinden ve volkan zincirlerinden hızı kendin ölç.">
@@ -113,6 +114,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="lt-grid"><div>
 <div class="lt-plate"><h2>Taban şeritleri ve deneme modeli</h2>
 <canvas class="lt-canvas" id="m2Stripes" role="img" aria-label="Deniz tabanının manyetik şeritleri, deneme modelinin şeritleri ve jeomanyetik kutup zaman ölçeği"></canvas>
+<p class="lt-caption" id="karot-okuma" hidden></p>
 <p class="lt-caption">Üst bant: tabanın gerçek kutuplanması (turuncu: normal, gri: ters). Orta bant: deneme hızıyla simetrik model. Alt bant: GTS2020 kutup zaman ölçeği, 0–6.02 Ma.</p></div>
 <div class="lt-plate"><h2>Gemi izi boyunca manyetik anomali</h2>
 <canvas class="lt-canvas" id="m2Profile" role="img" aria-label="Gözlenen manyetik anomali profili ve deneme modelinin profili"></canvas>
@@ -239,6 +241,28 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <article><h2>Buz kalkınca kara yükselir</h2><p class="lt-note">Buz yükü kabuğu mantonun içine bastırır. Tam dengede çökme H_i·ρ_i/ρₘ'dir; 3 km buz için yaklaşık 830 m. Buz eridiğinde yüzey hemen geri dönmez; viskoz manto akarken kara yavaşça yükselir. Kaynaklara göre bugün bile Botni Körfezi'nin kuzeyinde yılda yaklaşık 11 mm yükselme ölçülüyor. Bu sayfada geri sekme tek bir üstel gevşeme süresiyle modellenir.</p></article></div>
 </section>
 
+<section class="workshop-response" id="iki-karot-atolyesi" data-lesson-workshop aria-labelledby="iki-karot-baslik">
+  <h2 id="iki-karot-baslik">Sırttan aynı uzaklık, aynı yaş mı?</h2>
+  <p>Bir araştırma gemisi okyanus ortası sırtının iki yanından bazalt karotları, yani silindir biçiminde kaya örnekleri alıyor. Yeni taban sırt ekseninde oluşuyor. Modelde her kanadın yayılma hızı zaman içinde sabit.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Sol kanat</figcaption><p>1 milyon yıl önce oluşmuş bazalt bugün eksenden <strong>20 km</strong> uzakta.</p></figure>
+    <figure><figcaption>Sağ kanat</figcaption><p>Aynı yaştaki bazalt bugün eksenden <strong>30 km</strong> uzakta.</p></figure>
+  </div>
+  <form>
+    <label for="karot-yas">Gemi her iki kanatta da eksenden 60 km uzakta sondaj yaparsa hangi karot daha yaşlı çıkar?</label>
+    <select id="karot-yas" name="yas" required data-answer-label="Yaş tahminin">
+      <option value="">Bir tahmin seç</option><option value="sol">Sol karot daha yaşlı</option><option value="sag">Sağ karot daha yaşlı</option><option value="esit">İkisi aynı yaşta</option>
+    </select>
+    <label for="karot-gerekce">Bir milyon yıllık örneklerin konumları tahminini nasıl etkiledi?</label>
+    <textarea id="karot-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-ghost">Tahminimi kaydet ve karotları karşılaştır</button>
+  </form>
+  <div class="lt-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-karot-model="asym">Karotları manyetik şeritlerde gör</button>
+    <button type="button" class="app-btn-ghost" data-karot-model="sym">İki kanadı eşit hızda dene</button>
+  </div>
+</section>
+
 <details class="lt-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Bütün sayılar ondalık noktayla ve sabit basamakla yazılır; eksi işareti "−"dir. Farklar (ölçülen − kurulan)/kurulan olarak yüzde verilir. Ölçülen değerler benzetimden (uydurma, ilinti taraması, sayısal denge, sayısal integral) gelir; kuram değerleri kapalı formüldendir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; Boşluk sekme 3 ve 4'teki oynatmayı başlatır ya da durdurur.</p>
 <p>Kaynaklarda bulunmayan değerler öğretim değeri olarak işaretlidir: mıknatıslanma M = 5 A/m ve katman kalınlığı 0.5 km, Pratt dengelenme derinliği, buz geri sekmesinin gevşeme süresi τ, yüzen bloğun sönüm oranı ve sekme 3'ün varsayılan levha hızları.</p>
@@ -254,6 +278,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="https://en.wikipedia.org/wiki/Ice">Wikipedia · Ice</a>: 0 °C'de buz yoğunluğu 0.9167 g/cm³.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -345,6 +370,13 @@ function drawSpread(p,r){const P=pal();{const s=surface('s1Section');if(s){const
 /* ── 02 ── */
 let magCache={key:'',prof:null,scan:null},magTimer=0,magPending=false;
 function m2Cfg(){return{mode:$('m2Mode').value,u:num('m2U'),asym:num('m2Asym')/100,tj:num('m2Tj'),dtJ:num('m2DtJ'),z1:num('m2Z'),noise:num('m2Noise'),seed:num('m2Seed')};}
+const coreDistance = 60;
+const coreRidge = { mode: 'asym', u: 25, asym: 0.2 };
+let showCoreSites = false;
+const formatAge = age => age.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' milyon yıl';
+function coreAges(cfg) {
+  return [-coreDistance, coreDistance].map(x => K.crustAge(x, cfg));
+}
 function trueRates(c){if(c.mode==='asym')return{L:c.u*(1-c.asym),R:c.u*(1+c.asym),mean:c.u};return{L:c.u,R:c.u,mean:c.u};}
 function ensureProfile(){const c=m2Cfg(),key=JSON.stringify(c);if(magCache.key!==key){magCache={key,prof:K.magneticProfile(c),scan:null};scheduleScan();}return magCache;}
 function scheduleScan(){magPending=true;clearTimeout(magTimer);magTimer=setTimeout(()=>{if(!magCache.prof)return;magCache.scan=K.scanRates(magCache.prof);magPending=false;if(active==='mag')updMag();},140);}
@@ -356,8 +388,20 @@ const sc=mc.scan;if(!sc){for(const id of['m2Best','m2BestDiff','m2Left','m2Right
 let st='';if(b.all.r<0.6)st=b.left.r>0.9&&b.right.r>0.9?'İki kanat birlikte zayıf eşleşiyor (r = '+fmt(b.all.r,2)+'), tek tek iyi eşleşiyor: sorun gürültü değil, kanatların farklı olması. ':'En iyi eşleşmede bile r = '+fmt(b.all.r,2)+': gürültü, derinlik ya da simetrik modelin dışında kalan bir geçmiş (örneğin sırt sıçraması) deseni bozuyor; tek bir hız güvenilir değil. ';else if(hide)st='Gerçek hız gizli. Deneme hızını kaydırarak r\'yi büyütmeye çalış, sonra kutuyu kaldırıp karşılaştır. ';
 if(!hide){if(c.mode==='sym')st+='Simetrik sırt: iki kanat aynı hızı veriyor (sol '+fmt(b.left.u,2)+', sağ '+fmt(b.right.u,2)+' mm/yıl). ';else if(c.mode==='asym')st+='Asimetrik yayılma: tek bir simetrik model iki kanada birden uymuyor; iki kanadın ortak taraması '+fmt(b.all.u,2)+' mm/yıl verir. Kanatları ayrı tarayınca sol '+fmt(b.left.u,2)+', sağ '+fmt(b.right.u,2)+' mm/yıl çıkar; toplam açılma '+fmt(b.left.u+b.right.u,2)+' mm/yıl (kurulan '+fmt(tr.L+tr.R,1)+'). ';else st+='Sırt sıçraması: sol kanatta '+fmt(c.tj,2)+'–'+fmt(c.tj+c.dtJ,2)+' Ma aralığı iki kez görünür, sağ kanatta hiç görünmez. Bu yüzden kanatların en iyi r değerleri farklı: sol '+fmt(b.left.r,3)+', sağ '+fmt(b.right.r,3)+'. Sabit hızlı simetrik model sıçramayı açıklayamaz. ';}
 const wd=0.032*c.u;st+=wd<c.z1?'En kısa olaylar ('+fmt(wd,2)+' km) su derinliğinden ('+fmt(c.z1,1)+' km) dar; profilde ayrı tepe vermezler.':'Kısa olaylar bile ('+fmt(wd,2)+' km) su derinliğinden geniş; profilde ayrı tepe olarak seçilebilirler.';put('m2Status',st);}
+const coreReading = $('karot-okuma');
+coreReading.hidden = !showCoreSites || hide || coreDistance > prof.X;
+if (!coreReading.hidden) {
+  const [left, right] = coreAges(c);
+  coreReading.textContent = 'Eksenden 60 km uzaktaki karotlar. Sol ' + formatAge(left) + ' · sağ ' + formatAge(right) + '.';
+}
 drawMag(c,prof,model,trial,sc,hide);}
 function drawMag(c,prof,model,trial,sc,hide){{const s=surface('m2Stripes');if(s){const X0=-prof.X,X1=prof.X,L=12,R=12,W=s.w-L-R,xp=x=>L+(x-X0)/(X1-X0)*W,bandH=Math.max(16,s.h*.16);const band=(y,ivals,label)=>{s.g.fillStyle=s.p.rev;s.g.fillRect(L,y,W,bandH);s.g.fillStyle=s.p.warm;for(const[a,b,pp]of ivals){if(pp!==1)continue;const x0=xp(Math.max(a,X0)),x1=xp(Math.min(b,X1));if(x1>x0)s.g.fillRect(x0,y,Math.max(.6,x1-x0),bandH);}s.g.strokeStyle=s.p.muted;s.g.lineWidth=1;s.g.strokeRect(L,y,W,bandH);text(s,label,L+2,y-5,s.p.muted,'left',10.5);};const y1=s.h*.13,y2=y1+bandH+s.h*.13;band(y1,prof.ivals,'taban (gözlenen)');band(y2,K.intervalsSym(trial,trial,X0,X1),'deneme modeli: u = '+fmt(trial,1)+' mm/yıl');line(s,xp(0),y1-2,xp(0),y2+bandH+2,s.p.red,1.5,[3,3]);text(s,'sol kanat',L+2,y2+bandH+15,s.p.muted,'left',10);text(s,'sağ kanat',L+W-2,y2+bandH+15,s.p.muted,'right',10);text(s,fmt(-prof.X,0)+' km',L+2,y2+bandH+28,s.p.muted,'left',10);text(s,fmt(prof.X,0)+' km',L+W-2,y2+bandH+28,s.p.muted,'right',10);
+if (!$('karot-okuma').hidden) {
+  for (const x of [-coreDistance, coreDistance]) {
+    line(s, xp(x), y1, xp(x), y1 + bandH + 3, s.p.ink, 2);
+    text(s, x < 0 ? 'Sol karot' : 'Sağ karot', xp(x), y1 + bandH + 13, s.p.ink, 'center', 10);
+  }
+}
 const y3=s.h*.78,gx=t=>L+t/K.GPTS_END*W;s.g.fillStyle=s.p.rev;s.g.fillRect(L,y3,W,bandH*.8);s.g.fillStyle=s.p.warm;let top=0;for(const[b,pp]of K.GPTS){if(pp===1)s.g.fillRect(gx(top),y3,Math.max(.6,gx(b)-gx(top)),bandH*.8);top=b;}s.g.strokeStyle=s.p.muted;s.g.strokeRect(L,y3,W,bandH*.8);text(s,'kutup zaman ölçeği (yaş →)',L+2,y3-5,s.p.muted,'left',10.5);for(const[a,b,n]of K.EPOCHS)text(s,n,(gx(a)+gx(b))/2,y3+bandH*.8+13,s.p.muted,'center',10);for(const t of[0,2,4,6])text(s,t+' Ma',gx(t),y3+bandH*.8+26,s.p.muted,'center',9.5);}}
 {const s=surface('m2Profile');if(s){let lo=Infinity,hi=-Infinity;for(const v of prof.obs){lo=Math.min(lo,v);hi=Math.max(hi,v);}for(const v of model){lo=Math.min(lo,v);hi=Math.max(hi,v);}const pad=(hi-lo)*.08||10,cc=chart(s,{x0:-prof.X,x1:prof.X,y0:lo-pad,y1:hi+pad,xl:'gemi izi boyunca uzaklık / km',yl:'anomali / nT'});clipRect(s,cc);const step=Math.max(1,Math.floor(prof.xs.length/400));poly(s,Array.from(prof.xs).filter((_,i)=>i%step===0).map((x,i)=>[cc.X(x),cc.Y(prof.obs[i*step])]),s.p.muted,1.2);poly(s,Array.from(prof.xs).map((x,i)=>[cc.X(x),cc.Y(model[i])]),s.p.warm,2);line(s,cc.X(0),cc.T,cc.X(0),cc.T+cc.H,s.p.red,1,[3,3]);s.g.restore();}}
 {const s=surface('m2Corr');if(s){const cc=chart(s,{x0:5,x1:100,y0:-1,y1:1,xl:'deneme yarı hızı u / mm/yıl',yl:'ilinti r'});clipRect(s,cc);if(sc){for(const[k,col]of[['all',s.p.warm],['left',s.p.accent],['right',s.p.violet]])poly(s,sc.coarse.map(q=>[cc.X(q.u),cc.Y(q[k])]),col,k==='all'?2.2:1.4);for(const[k,col]of[['all',s.p.warm],['left',s.p.accent],['right',s.p.violet]])dot(s,cc.X(sc.best[k].u),cc.Y(sc.best[k].r),3.5,col);}else text(s,'hesaplanıyor…',cc.L+cc.W/2,cc.T+cc.H/2,s.p.muted);line(s,cc.X(trial),cc.T,cc.X(trial),cc.T+cc.H,s.p.ink,1,[4,3]);if(!hide){const tr=trueRates(m2Cfg());line(s,cc.X(tr.mean),cc.T,cc.X(tr.mean),cc.T+cc.H,s.p.red,1,[2,4]);}s.g.restore();text(s,hide?'kesikli: deneme hızı':'kesikli siyah: deneme · kırmızı: kurulan ortalama',cc.L+6,cc.T+12,s.p.muted,'left',10);}}}
@@ -403,12 +447,37 @@ function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{co
 function render(){outputs();if(active==='spread')updSpread();else if(active==='mag'){updMag();m2Table();}else if(active==='hot'){updHot();h3Table();}else updIso();}
 const defaults={spread:{s1U:12.5,s1Ocean:'atlantic',s1TMax:20,s1N:24,s1SigT:0.3,s1SigD:100,s1Seed:1,s1PlateShow:true},mag:{m2Mode:'sym',m2U:25,m2Asym:10,m2Tj:1.5,m2DtJ:0.5,m2Z:3,m2Noise:20,m2Seed:1,m2Trial:20,m2Hide:false},hot:{h3Data:'sim',h3V1:8.5,h3Az1:300,h3Bend:true,h3Tb:47,h3V2:5.5,h3Az2:350,h3Dt:3,h3TMax:80,h3Sig:1,h3Seed:1},iso:{i4Model:'airy',i4H:4,i4Rc:2750,i4Rm:3300,i4H0:40,i4Dc:100,i4L:10,i4Rb:917,i4Rf:1000,i4Zeta:0.2,i4Dir:'unload',i4Hi:3000,i4Tau:4000,i4T:10000,i4Sig:3,i4Seed:1}};
 function values(v){Object.entries(v).forEach(([id,x])=>{const e=$(id);if(e.type==='checkbox')e.checked=!!x;else e.value=x;});}
-function reset(name){values(defaults[name]);if(name==='hot'){hot.playing=false;hot.time=null;}if(name==='iso'){ice.playing=false;flt.key='';}render();}
+function reset(name){values(defaults[name]);if(name==='mag')showCoreSites=false;if(name==='hot'){hot.playing=false;hot.time=null;}if(name==='iso'){ice.playing=false;flt.key='';}render();}
 const tabs=['spread','mag','hot','iso'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});render();}
+const coreWorkshop = $('iki-karot-atolyesi');
+window.AcelyaWorkshopResponse.mount(coreWorkshop, {
+  compare({ yas }) {
+    const ages = coreAges(coreRidge);
+    const rates = trueRates(coreRidge);
+    const rows = ages.map((age, i) => {
+      const magnetic = K.polarityAt(age) === 1 ? 'normal' : 'ters';
+      const speed = i === 0 ? rates.L : rates.R;
+      return {
+        label: i === 0 ? 'Sol karot' : 'Sağ karot',
+        text: `Taban 60 km’yi ${formatAge(age)} içinde katetti. Bu kanat her milyon yılda ${speed} km yol alıyor. Karottaki bazalt ${magnetic} kutuplanma kaydetmiş.`,
+      };
+    });
+    rows.push({ label: 'Yaş farkını nasıl okursun?', text: (yas === 'sol' ? 'Tahminin karot yaşlarıyla örtüşüyor.' : 'Sol karot daha yaşlı çıktı.') + ' Yavaş yayılan kanadın aynı uzaklığa ulaşması daha uzun sürüyor. İki kanadın hızını eşitlediğinde aynı sondaj noktalarındaki yaşların nasıl değiştiğini görebilirsin.' });
+    return rows;
+  },
+});
+coreWorkshop.querySelectorAll('[data-karot-model]').forEach(button => {
+  button.addEventListener('click', () => {
+    values({ ...defaults.mag, m2Mode: button.dataset.karotModel, m2U: coreRidge.u, m2Trial: coreRidge.u, m2Asym: coreRidge.asym * 100, m2Noise: 0 });
+    showCoreSites = true;
+    tab('mag');
+    $('tab-mag').focus();
+  });
+});
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 $('s1Reset').onclick=()=>reset('spread');$('m2Reset').onclick=()=>reset('mag');$('h3Reset').onclick=()=>reset('hot');$('i4Reset').onclick=()=>reset('iso');
-for(const e of document.querySelectorAll('main input, main select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(e.id.startsWith('h3')){hot.time=null;hot.playing=false;}if(e.id.startsWith('i4')&&e.id!=='i4T')ice.playing=false;if(e.id==='i4T')ice.playing=false;render();});
+for(const e of document.querySelectorAll('[role="tabpanel"] input, [role="tabpanel"] select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(e.id.startsWith('h3')){hot.time=null;hot.playing=false;}if(e.id.startsWith('i4')&&e.id!=='i4T')ice.playing=false;if(e.id==='i4T')ice.playing=false;render();});
 $('s1Slow').onclick=()=>{values({s1U:12.5,s1Ocean:'atlantic'});render();};$('s1Fast').onclick=()=>{values({s1U:70,s1Ocean:'pacific'});render();};$('s1Ultra').onclick=()=>{values({s1U:7,s1Ocean:'atlantic'});render();};$('s1NewSeed').onclick=()=>{values({s1Seed:num('s1Seed')%99+1});render();};
 $('m2Match').onclick=()=>{const sc=magCache.scan;if(!sc)return;values({m2Trial:Math.round(sc.best.all.u*2)/2});render();};
 $('m2Mystery').onclick=()=>{const r=K.rng(num('m2Seed')*7919+17),u=Math.round((8+70*r())*2)/2;values({m2Mode:'sym',m2U:u,m2Hide:true,m2Trial:20});render();};
