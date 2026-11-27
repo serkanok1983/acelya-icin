@@ -75,11 +75,39 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
  .bl-stage{font-size:1.8rem;min-height:130px}
 }
 </style>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="bellek-ve-ogrenme">
 <main class="app-content">
 <h1>Bellek ve Öğrenme</h1>
-<p class="hint">Bellek doğrudan görülmez; deneysel psikoloji onu ne kadar sürede yeniden öğrendiğimizden, hangi sözcükleri geri çağırdığımızdan, yanlış olarak neyi "hatırladığımızdan" çıkarır. Bu sayfada Hermann Ebbinghaus'un 1885'te yayımladığı unutma verisine model uydurur, kendi üzerinde bir serbest hatırlama, bir sayı uzamı ve bir yanlış anı deneyi yapar, aralıklı tekrarın bir modelini kurcalarsın. Yanıtların yalnız bu sekmede, bellekte durur: hiçbir yere gönderilmez, tarayıcıya kaydedilmez, sayfa kapanınca silinir. Sonuçlar bir öğrenme deneyidir; bir yeteneğin, sağlığın ya da tanının ölçüsü değildir.</p>
+<p class="hint">Bellek doğrudan görülmez; deneysel psikoloji onu ne kadar sürede yeniden öğrendiğimizden, hangi sözcükleri geri çağırdığımızdan, yanlış olarak neyi "hatırladığımızdan" çıkarır. Bu sayfada Hermann Ebbinghaus'un 1885'te yayımladığı unutma verisine model uydurur, kendi üzerinde bir serbest hatırlama, bir sayı uzamı ve bir yanlış anı deneyi yapar, aralıklı tekrarın bir modelini kurcalarsın. Kendi üzerinde yaptığın bellek deneylerinin yanıtları sayfa kapanınca silinir. Sonuçlar bir öğrenme deneyidir; bir yeteneğin, sağlığın ya da tanının ölçüsü değildir.</p>
+
+
+<section id="ikinci-gun-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="ikinci-gun-baslik">
+  <h2 id="ikinci-gun-baslik">İkinci gün ne değişti?</h2>
+  <p>Ebbinghaus ve yıllar sonra deneyi yineleyen Mack, hece listelerini öğrendiler. Her listeyi belirli bir süre bekledikten sonra yeniden öğrendiler. İlk öğrenme süresinin ne kadarını ikinci seferde kazandıklarını ölçtüler. Buna <strong>tasarruf</strong> deniyor.</p>
+  <p>Bir gün bekletilen listelerde tasarruf Ebbinghaus’ta <strong id="ilk-gun-ebbinghaus"></strong>, Mack’te <strong id="ilk-gun-mack"></strong> olarak ölçüldü. İki gün bekletilen listelerde bu oranın nasıl değiştiğini tahmin et.</p>
+  <form>
+    <label for="ikinci-gun-ebbinghaus">Ebbinghaus’un iki günlük ölçümü bir güne göre nasıl değişir?</label>
+    <select id="ikinci-gun-ebbinghaus" name="ebbinghaus" data-answer-label="Ebbinghaus için tahminin" required>
+      <option value="">Yön seç</option>
+      <option value="azalir">Tasarruf azalır</option><option value="ayni">Aynı kalır</option><option value="artar">Tasarruf artar</option>
+    </select>
+    <label for="ikinci-gun-mack">Mack’in iki günlük ölçümü bir güne göre nasıl değişir?</label>
+    <select id="ikinci-gun-mack" name="mack" data-answer-label="Mack için tahminin" required>
+      <option value="">Yön seç</option>
+      <option value="azalir">Tasarruf azalır</option><option value="ayni">Aynı kalır</option><option value="artar">Tasarruf artar</option>
+    </select>
+    <button type="submit" class="app-btn-ghost">Tahminlerimi kaydet ve ölçümleri aç</button>
+  </form>
+  <div data-after-comparison hidden>
+    <div class="bl-row">
+      <button type="button" class="app-btn-ghost" data-bellek-dizisi="ebbinghaus">Ebbinghaus’un yedi ölçümünü incele</button>
+      <button type="button" class="app-btn-ghost" data-bellek-dizisi="mack">Mack’in yedi ölçümünü incele</button>
+    </div>
+    <p class="bl-note"><a href="https://doi.org/10.1371/journal.pone.0120644.t003" rel="noopener">Murre ve Dros’un yayımladığı karşılaştırma tablosu (2015)</a></p>
+  </div>
+</section>
 
 <div class="bl-tabs" role="tablist" aria-label="Bellek deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-fg" role="tab" aria-controls="panel-fg" aria-selected="true" tabindex="0">01 · Unutma eğrisi</button>
@@ -271,6 +299,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li>Wikipedia, "Deese–Roediger–McDermott paradigm" (Deese 1959; Roediger ve McDermott 1995: %40, %72; uyarının zamanı; çocuklar; Pezdek ve Lam eleştirisi), "Misinformation effect" (McCloskey ve Zaragoza 1985) ve "Elizabeth Loftus" (alışverişte kaybolma, %25, eleştiriler).</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -871,6 +900,38 @@ $('fmStart').onclick = fmStart; $('fmYes').onclick = () => fmAnswer(true); $('fm
 $('fmRem').onclick = () => fmRK('R'); $('fmKnow').onclick = () => fmRK('K');
 $('fmClear').onclick = fmClear;
 $('lpReveal').onclick = lpReveal; $('lpGuess').addEventListener('change', () => { if (fm.lpShown) lpReveal(); });
+
+
+const savingsDays = [1, 2].map(days => K.FORGET.t.indexOf(days * 1440));
+const savingsCases = [['ebbinghaus', 'Ebbinghaus'], ['mack', 'Mack']];
+for (const [key] of savingsCases) {
+  put('ilk-gun-' + key, pc(K.FORGET.sets[key].q[savingsDays[0]]));
+}
+window.AcelyaWorkshopResponse.mount($('ikinci-gun-atolyesi'), {
+  compare(answers) {
+    const mismatches = [];
+    const rows = savingsCases.map(([key, name]) => {
+      const [first, second] = savingsDays.map(index => K.FORGET.sets[key].q[index]);
+      const change = second - first;
+      const rises = change > 0;
+      if (answers[key] !== (rises ? 'artar' : 'azalir')) {
+        mismatches.push(name + ' için ' + (rises ? 'artış' : 'azalış') + ' ölçüldü.');
+      }
+      return { label: name, text: `Bir günlük beklemede ${pc(first)}, iki günlük beklemede ${pc(second)}. Tasarruf ${fmt(Math.abs(change) * 100, 1)} yüzde puan ${rises ? 'arttı' : 'azaldı'}.` };
+    });
+    rows.push({ label: 'Tahminlerin ve ölçümler', text: mismatches.join(' ') || 'İki tahminin de ölçümlerin yönüyle örtüşüyor.' });
+    rows.push({ label: 'Noktaları nasıl okumalı?', text: 'Her bekleme süresinde ayrı listeler kullanıldı. Mack’in iki günlük listelerdeki tasarrufu daha yüksek. Bu iki ölçüm arasındaki farkı bekleme süresine bağlayabilmek için başka hangi verileri görmek isterdin? Grafikte diğer beş bekleme süresini de inceleyebilirsin.' });
+    return rows;
+  },
+});
+document.querySelectorAll('[data-bellek-dizisi]').forEach(button => {
+  button.addEventListener('click', () => {
+    setTab('fg');
+    $('fgData').value = button.dataset.bellekDizisi;
+    fgModelChange(false);
+    $('tab-fg').focus();
+  });
+});
 
 function resetActive() { if (active === 'fg') fgReset(); else if (active === 'sp') spReset(); else if (active === 'wm') wmReset(); else if (active === 'rs') rsReset(); else fmReset(); }
 document.addEventListener('keydown', (e) => {

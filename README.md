@@ -32,8 +32,14 @@ iki dizinin karşılaştırma sayılarıyla sınayabilirsin. Besin Ağı’nda b
 çıkardığında kalan besin yollarını, Asit-Baz Titrasyonu’nda iki asidin
 eşdeğerlik noktasını ve Mikro Ekonomi’de aynı verginin iki ayrı piyasada fiyata
 yansımasını tahmin edebilirsin. Epistemoloji’de iki tanığın sözünü bağımsız
-kılan koşullar üzerine kendi ölçütünü yazabilirsin. Kaydettiğin yanıtlar
-kullandığın tarayıcıda tutulur.
+kılan koşullar üzerine kendi ölçütünü yazabilirsin.
+
+Ay Evreleri’nde gün batımında hangi yarım Ay’ı görebileceğini modelde,
+Bellek ve Öğrenme’de ikinci güne ilişkin tahminini iki deneyin ölçümlerinde
+sınayabilirsin. Anlambilim ve Edimbilim’de “Kapı açık” sözünü yorumlayıp
+iki olası devamı okuyabilirsin. Regresyon ve Korelasyon’da ise tek bir noktayı
+çıkarmanın iki veri kümesinin eğimini nasıl etkilediğini grafiklerde görebilirsin.
+Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
 yıldız arka planını, PWA kaydını sağlar; sayfalar hesapsız açılır. Oyun sayfaları
@@ -75,7 +81,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # sekiz atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # on iki atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

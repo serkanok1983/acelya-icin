@@ -56,6 +56,7 @@ window.ACELYA_DIGEST["anlambilim-ve-edimbilim"] = {
   ],
   lab: {
     intro:
+      "<a href='#kapi-acik-atolyesi'>“Kapı açık” bir rica mı?</a> Bir ses kaydından önce söylenen bu sözü nasıl anladığını ve hangi ipucuna dayandığını yaz. Aynı sahnenin iki olası devamını açıp ilk yorumunu karşılaştır. " +
       "Sayfa bir yargı ve sınama tezgâhıdır; tuval yok. Her etkileşimde önce sen yargını verirsin, sonra sayfa onu ya bir hesapla (durumları tek tek sayarak, küçük bir dünyada cümleyi değerlendirerek) ya da açıklamalı bir sınıflamayla karşılaştırır. Beş sekme var: <strong>01 · Sözcük anlamı</strong> (anlam ilişkileri, bileşen çözümlemesi, kuşlarla örnekçe), <strong>02 · Anlam, gönderge, gerektirme</strong> (Frege ve on bir cümle çifti), <strong>03 · Niceleyiciler ve kapsam</strong> (hemşire ve hasta tablosu, altı kişilik sınıf), <strong>04 · Grice, sezdirim, önvarsayım</strong> (konuşmalar, iptal satırları, ölçekler, tetikleyiciler, Türkiye'nin kralı) ve <strong>05 · Söz edimleri ve gösterim</strong> (dokuz söz, uygunluk koşulları, masada unutulmuş not). Her sekmenin altında <strong>Bu sekmeyi sıfırla</strong> düğmesi vardır; R tuşu etkin sekmeyi sıfırlar. Sözcük çiftlerinin sınama yanıtları, kuş özellikleri ve söz sınıfları sayfanın öğretim atamalarıdır; tartışmalı olanlar yerinde belirtilir.",
     experiments: [
       {

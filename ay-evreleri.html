@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ay Evreleri, Tutulmalar ve Mevsimler</title>
   <meta name="description" content="Ay'ın yarısı hep aydınlıktır; evre, o yarının ne kadarını gördüğümüzdür. Tutulmaları 5,145°'lik bir eğiklik seyrekleştirir, mevsimleri ise uzaklık değil 23,44°'lik eksen eğikliği yaratır.">
@@ -64,6 +65,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+  <script src="shared/workshop-response.js"></script>
 </head>
 <body class="app-page" data-page="ay-evreleri">
 <main class="app-content">
@@ -330,6 +332,28 @@
         <div class="ay-formula">sin δ = sin ε · sin λ (λ: Güneş'in ekliptik boylamı)<br>öğle yüksekliği = 90° − |φ − δ| (φ ≥ δ iken 90° − φ + δ)<br>cos H₀ = −tan φ · tan δ; gündüz = 2H₀/15° saat<br>Q = (S₀/π)(a/r)² (H₀ sin φ sin δ + cos φ cos δ sin H₀)</div>
         <p class="ay-note">δ, Kepler denklemi Newton yöntemiyle çözülerek Güneş'in o günkü boylamından bulunur (ölçülen); kosinüs formülü yalnız yaklaşımdır. Öğle yüksekliği ve gündüz süresi, gün boyunca 8.640 saat açısı adımında Güneş ve zenit vektörlerinden sayılır; ışınım 2.000 adımlı Simpson integraliyle de hesaplanır. Model: δ gün içinde sabit, Güneş'in merkezi ufukta sayılır, kırılma ve atmosfer yok (gerçek gündüz birkaç dakika uzundur), artık yıl yok, günberi 3,5. gün (öğretim değeri: 2024–2027'de 3–4 Ocak). S₀ = 1361 W/m², eğiklik 23,44°, dışmerkezlik 0,0167.</p>
       </aside>
+    </div>
+  </section>
+
+  <section id="gun-batimi-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="gun-batimi-baslik">
+    <h2 id="gun-batimi-baslik">Gün batımında hangi yarım Ay görünür?</h2>
+    <p>Ekvator’da aynı noktadan iki farklı akşamı gözleyeceğini düşün. Bir gözlemde Ay öğle vakti ilk dördünde, diğerinde öğle vakti son dördünde. Her iki gözlemde de öğlen Ay diskinin yaklaşık yarısı aydınlık. Modelde yörüngeler eğiksiz ve Güneş yerel güneş saatiyle 18.00’de batıyor.</p>
+    <form>
+      <label for="gun-batimi-evre">Saat 18.00’de hangi gün Ay ufkun üstünde olur?</label>
+      <select id="gun-batimi-evre" name="evre" required data-answer-label="Gözlem tahminin">
+        <option value="">Bir tahmin seç</option>
+        <option value="ilk">Yalnız ilk dördün günü</option>
+        <option value="son">Yalnız son dördün günü</option>
+        <option value="ikisi">Her iki gün de</option>
+        <option value="hicbiri">İki günde de Ay ufkun altında olur</option>
+      </select>
+      <label for="gun-batimi-gerekce">Ay ile Güneş’in gökteki konumlarını nasıl düşündün?</label>
+      <textarea id="gun-batimi-gerekce" name="gerekce" required rows="2" maxlength="1000" data-answer-label="Gerekçen"></textarea>
+      <button type="submit" class="app-btn-primary">Tahminimi kaydet ve gökyüzüyle karşılaştır</button>
+    </form>
+    <div class="ay-row" data-after-comparison hidden>
+      <button type="button" class="app-btn-ghost" data-sunset-phase="90">İlk dördün akşamını göster</button>
+      <button type="button" class="app-btn-ghost" data-sunset-phase="270">Son dördün akşamını göster</button>
     </div>
   </section>
 
@@ -1017,6 +1041,32 @@
     if (name !== "phase") setPhasePlay(false); if (name !== "month") setMonthPlay(false);
     render();
   }
+  const sunsetHour = 18;
+  const sunsetTrial = $("gun-batimi-atolyesi");
+  window.AcelyaWorkshopResponse.mount(sunsetTrial, {
+    compare(answers) {
+      const phases = [90, 270].map(E => ({
+        name: K.phaseName(E),
+        altitude: K.altitude(K.moonHour(E, sunsetHour)),
+        transit: riseEvents(E).transit,
+      }));
+      return [
+        ...phases.map(phase => ({
+          label: phase.name,
+          text: `Saat 18.00’de Ay’ın yüksekliği ${nf(phase.altitude, 1)}°. Ay ufkun ${phase.altitude > 0 ? "üstünde" : "altında"}. Gökte en yüksek olduğu saat ${hhmm(phase.transit)}.`,
+        })),
+        { label: "Gözlem defterin", text: (answers.evre === "ilk" ? "Tahminin ufuk çizgisiyle örtüşüyor." : "Tahminini iki yükseklik değerinin işaretiyle karşılaştır.") + " İlk dördünde Ay gökte Güneş’in yaklaşık 90° doğusunda, son dördünde yaklaşık 90° batısındadır. Bu yüzden ilk dördün akşam, son dördün sabah göğünde en yükseğe çıkar." },
+      ];
+    },
+  });
+  sunsetTrial.querySelectorAll("[data-sunset-phase]").forEach(button => {
+    button.addEventListener("click", () => {
+      $("rE").value = button.dataset.sunsetPhase;
+      $("rClock").value = sunsetHour * 60;
+      tab("rise");
+      $("tab-rise").focus();
+    });
+  });
   tabs.forEach((t, i) => {
     $("tab-" + t).addEventListener("click", () => tab(t));
     $("tab-" + t).addEventListener("keydown", (e) => { const j = e.key === "ArrowRight" ? (i + 1) % 5 : e.key === "ArrowLeft" ? (i + 4) % 5 : e.key === "Home" ? 0 : e.key === "End" ? 4 : null; if (j !== null) { e.preventDefault(); tab(tabs[j]); $("tab-" + tabs[j]).focus(); } });

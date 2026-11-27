@@ -77,7 +77,7 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
         title: "Ay neden her gün geç kalır?",
         predict:
           "Ay yıldızlara göre 27,32 günde döner. Evreler kaç günde tekrarlar? Ay her gün kaç dakika geç doğar: 24 saati 29,53'e bölmek yeter mi?",
-        do: "<strong>02 · Sinodik ve yıldızıl ay</strong>'da <strong>1 yıl ileri</strong>'ye bas. Sonra Y menüsünde “Dünya durur”u seçip yeniden bas. <strong>03 · Ay ne zaman doğar?</strong>'da İlk Dördün, Dolunay ve Son Dördün düğmelerini dene.",
+        do: "<strong>02 · Sinodik ve yıldızıl ay</strong>'da <strong>1 yıl ileri</strong>'ye bas. Sonra Y menüsünde “Dünya durur”u seçip yeniden bas. <a href='#gun-batimi-atolyesi'>Gün batımında hangi yarım Ay’ın görüneceğini tahmin et.</a> Yanıtını kaydedince iki akşamın gökyüzünü açıp Ay’ı ufuk çizgisine göre bul. Dolunay için de aynı saati dene.",
         observe:
           "365,26 günde 13 yıldızıl tur · 12 evre döngüsü; P = 27,3217, S = 29,5306 gün, S − P = 2,209 gün, açı 26,93°. Dünya durunca S = P = 27,3217 gün. İlk Dördün 12.00'de doğar, 18.13'te en yüksektedir, 18.00'de 87,0°; gecikme 50,47 dk (kaba tahmin 48,76 dk). Dolunay 18.13'te doğar, Son Dördün 05.47'de en yüksektedir.",
         explain:

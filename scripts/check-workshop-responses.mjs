@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
-const origin = "http://atolye.test";
+const baseArg = process.argv.indexOf("--base");
+const base = new URL(baseArg === -1 ? "http://atolye.test/" : process.argv[baseArg + 1]);
+if (!base.pathname.endsWith("/")) base.pathname += "/";
 const workshops = [
   {
     page: "siir-cozumleme", id: "dize-sonu-atolyesi",
@@ -58,6 +60,32 @@ const workshops = [
     evidence: [/Alıcı 64 TL ödüyor/, /Alıcı 68 TL ödüyor/, /tahmininden 2,5 TL az/, /tahmininden 2 TL fazla/],
     revisedEvidence: /Tahminin modelle örtüşüyor/,
   },
+  {
+    page: "ay-evreleri", id: "gun-batimi-atolyesi",
+    answers: { evre: "son", gerekce: "İki günde de Ay’ın yarısı aydınlık." },
+    revision: { evre: "ilk" },
+    evidence: [/87,0°/, /18\.13/, /05\.47/], revisedEvidence: /Tahminin ufuk çizgisiyle örtüşüyor/,
+  },
+  {
+    page: "bellek-ve-ogrenme", id: "ikinci-gun-atolyesi",
+    answers: { ebbinghaus: "azalir", mack: "azalir" }, revision: { mack: "artar" },
+    evidence: [/5,9 yüzde puan azaldı/, /4,9 yüzde puan arttı/, /Mack için artış ölçüldü/],
+    revisedEvidence: /İki tahminin de ölçümlerin yönüyle örtüşüyor/,
+  },
+  {
+    page: "anlambilim-ve-edimbilim", id: "kapi-acik-atolyesi",
+    answers: { okuma: "rica", dayanak: "Koridordaki ses geliyor ve Cem kapının yanında." },
+    invalid: { okuma: "baska", dayanak: "   " }, revision: { okuma: "gozlem" },
+    evidence: [/Rica açıkça dile geliyor/, /Kapı açık kalıyor/, /hangi ayrıntı ricayı/],
+    revisedEvidence: /ilk devamı okuyunca/,
+  },
+  {
+    page: "regresyon-ve-korelasyon", id: "tek-nokta-atolyesi",
+    answers: { kume: "ikisi", dayanak: "Her iki grafikte on nokta kalıyor." },
+    revision: { kume: "iii" },
+    evidence: [/0,500 iken 0,345 oldu/, /hepsinde x = 8/, /eğim belirlenemiyor/],
+    revisedEvidence: /Tahminin iki hesapla da örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -76,7 +104,7 @@ async function setAnswers(form, answers) {
 }
 
 async function checkWorkshop(page, item) {
-  await page.goto(`${origin}/${item.page}.html`);
+  await page.goto(new URL(item.page + ".html", base).href);
   const hash = "#" + item.id;
   const trial = page.locator(hash);
   const form = trial.locator("form");
@@ -172,11 +200,43 @@ async function checkWorkshop(page, item) {
       assert.equal(await page.locator("#ivQM").innerText(), quantity);
     }
   }
+  if (item.page === "ay-evreleri") {
+    for (const [phase, altitude] of [["90", "87,0°"], ["270", "ufkun altında (−87,0°)"]]) {
+      await trial.locator(`[data-sunset-phase="${phase}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-rise");
+      assert.equal(await page.locator("#rClock").inputValue(), "1080");
+      assert.equal(await page.locator("#rE").inputValue(), phase);
+      assert.equal(await page.locator("#rAltSunset").innerText(), altitude);
+    }
+  }
+  if (item.page === "bellek-ve-ogrenme") {
+    for (const [dataset, expected] of [["ebbinghaus", "27,8"], ["mack", "36,5"]]) {
+      await trial.locator(`[data-bellek-dizisi="${dataset}"]`).click();
+      assert.equal(await page.locator("#fgData").inputValue(), dataset);
+      const row = page.locator("#fgTable tr").filter({ hasText: "2 gün" });
+      assert.ok((await row.locator("td").nth(1).innerText()).includes(expected));
+    }
+  }
+  if (item.page === "anlambilim-ve-edimbilim") {
+    await trial.locator("#kapi-soz-edimleri").click();
+    assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-soz");
+    assert.equal(await page.locator("#saU-soguk").getAttribute("aria-pressed"), "true");
+  }
+  if (item.page === "regresyon-ve-korelasyon") {
+    const charts = trial.locator("canvas");
+    const images = () => charts.evaluateAll(canvases => canvases.map(c => c.toDataURL()));
+    const fitted = await images();
+    assert.equal(fitted.length, 2);
+    await comparison.getByRole("button", { name: "Yanıtımı düzenle" }).click();
+    assert.ok(await trial.locator("[data-after-comparison]").isHidden());
+    const pointsOnly = await images();
+    assert.ok(fitted.every((data, index) => data !== pointsOnly[index]), "Her iki grafikte de tahminden sonra doğru gösterilir");
+  }
 }
 
 async function checkUnavailableStorage(page) {
   const item = workshops.find(item => item.page === "siir-cozumleme");
-  await page.goto(`${origin}/${item.page}.html`);
+  await page.goto(new URL(item.page + ".html", base).href);
   const trial = page.locator("#" + item.id);
   const form = trial.locator("form");
   await page.evaluate(() => localStorage.setItem("acelya-atolye-v1:siir-cozumleme:dize-sonu-atolyesi", "{"));
@@ -198,9 +258,9 @@ try {
   for (const viewport of [{width: 360, height: 740}, {width: 1280, height: 800}]) {
     const context = await browser.newContext({viewport, locale: "tr-TR", reducedMotion: "reduce", serviceWorkers: "block"});
     // Gerçek sayfaları aynı kökenden sun; dış fontlar ve ağ erişimi testin sonucunu değiştirmesin.
-    await context.route("**/*", async route => {
+    if (baseArg === -1) await context.route("**/*", async route => {
       const url = new URL(route.request().url());
-      if (url.origin !== origin) return route.abort();
+      if (url.origin !== base.origin) return route.abort();
       const path = resolve(root, "." + decodeURIComponent(url.pathname));
       if (!path.startsWith(root + sep)) return route.fulfill({status: 403, body: ""});
       try { await route.fulfill({path}); }

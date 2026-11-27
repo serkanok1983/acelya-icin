@@ -6,6 +6,7 @@
 <title>Regresyon ve Korelasyon: En Küçük Kareler, Artıklar ve Nedensellik</title>
 <meta name="description" content="Bir nokta bulutundan geçen en iyi doğru iki satırlık bir denklemle bulunur. Zor olan, o doğrunun ne zaman yalan söylediğini anlamaktır: artıklar, tek bir uzak nokta ve gizli bir ortak neden.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .rk-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -230,6 +231,27 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="rk-bottom"><article><h2>Korelasyon nedensellik değildir</h2><p class="rk-note">İki değişkenin birlikte değişmesi başlıca üç yapıdan gelebilir: X, Y'ye yol açar; Y, X'e yol açar; ya da üçüncü bir Z ikisini birden etkiler. Veri tek başına bu yapıları çoğu zaman ayırt edemez; r aynı çıkar. Bu sekmedeki Z deneyinde γ = 0 iken X'in Y'ye hiçbir etkisi yoktur, yine de r büyüktür. Z ölçülmüşse ve bilinen tek ortak nedense, Z'ye göre denetlemek (kısmi korelasyon) bağı sıfıra indirir. Ölçülmemiş bir neden ise hiçbir hesapla denetlenemez.</p></article><article><h2>Müdahale neden güçlüdür?</h2><p class="rk-note">X'i kurayla belirlemek, Z'den X'e giden oku keser: artık X'i hiçbir gizli neden seçemez. "Müdahale" kutusunu işaretleyince γ = 0'da korelasyon sıfıra iner, γ ≠ 0'da yalnız doğrudan etki kalır. Rastgele atamalı deneylerin gücü budur. Denetleme her zaman iyi de değildir: X'in sonucu olan bir değişkene göre denetlemek, gerçek bir etkiyi gizleyebilir ya da var olmayan bir bağ yaratabilir. Hangi değişkene göre denetleneceğine veri değil, varsayılan nedensel yapı karar verir.</p></article></div>
 </section>
 
+<section class="workshop-response" id="tek-nokta-atolyesi" data-lesson-workshop aria-labelledby="tek-nokta-baslik">
+  <h2 id="tek-nokta-baslik">Bir noktayı silince eğim kalır mı?</h2>
+  <p>Anscombe’un iki veri kümesinde de on bir nokta var. İkisine de bir doğru uydurunca eğimi yaklaşık 0,50 çıkıyor. Aşağıda halkayla işaretlenmiş noktayı her kümeden çıkaracağını düşün.</p>
+  <div class="workshop-materials" id="egim-grafikleri" tabindex="-1" role="group" aria-label="Anscombe’un iki nokta grafiği">
+    <figure><figcaption>III. küme · x = 13 olan noktayı çıkar</figcaption>
+      <canvas id="anscombe-iii" class="rk-canvas" role="img" aria-label="On nokta soldan sağa yükselen dar bir şerit oluşturuyor. Halkalı nokta x = 13’te, şeridin yukarısında."></canvas></figure>
+    <figure><figcaption>IV. küme · x = 19 olan noktayı çıkar</figcaption>
+      <canvas id="anscombe-iv" class="rk-canvas" role="img" aria-label="On nokta x = 8 doğrusu üzerinde alt alta duruyor. Halkalı nokta sağda, x = 19’da tek başına."></canvas></figure>
+  </div>
+  <form>
+    <label for="egim-kumesi">Kalan on noktadan hangi kümede y’nin x’e göre eğimini hâlâ hesaplayabilirsin?</label>
+    <select id="egim-kumesi" name="kume" required data-answer-label="Eğim için tahminin">
+      <option value="">Bir tahmin seç</option><option value="iii">Yalnız III. kümede</option><option value="iv">Yalnız IV. kümede</option><option value="ikisi">İki kümede de</option><option value="hicbiri">Hiçbirinde</option>
+    </select>
+    <label for="egim-dayanak">Kalan noktaların hangi özelliği seni bu tahmine götürdü?</label>
+    <textarea id="egim-dayanak" name="dayanak" rows="2" maxlength="600" required data-answer-label="Grafikten çıkardığın gerekçe"></textarea>
+    <button type="submit" class="app-btn-ghost">Tahminimi kaydet ve eğimleri karşılaştır</button>
+  </form>
+  <p data-after-comparison hidden><a href="#egim-grafikleri">İki grafiğe yeniden bak.</a> Kesikli doğru on bir noktayla hesaplanan eğimi gösteriyor. Düz doğru, halkalı nokta çıkarıldığında kalan on noktadan hesaplanabildiği yerde çizildi.</p>
+</section>
+
 <details class="rk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Bütün rastgele veriler tohumlu bir üreteçle (mulberry32) ve Box–Muller dönüşümüyle üretilir: aynı tohum aynı veriyi verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.RegressionLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Bütün modeller tek açıklayıcılı doğrusal regresyondur (p = 2 parametre); x hatasız kabul edilir. Güven aralığı ve testler bağımsız, normal dağılımlı ve sabit varyanslı hatalar varsayar; varsayım bozulduğunda bu sayfa sonuçları göstermeyi sürdürür ama durum satırı uyarır. Breusch–Pagan testi Koenker'in n·R² biçimidir ve χ²₁ ile değerlendirilir. Aralık kısıtlaması formülü seçimin yalnız x üzerinden yapıldığını ve x ile y'nin birlikte normal olduğunu varsayar. Korelasyon sekmesindeki bütün değişkenler soyut öğretim değişkenleridir; gerçek bir sağlık, toplum ya da siyaset verisi değildir.</p>
@@ -242,6 +264,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Anscombe dışındaki bütün veriler bu sayfanın ürettiği öğretim verisidir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1160,9 +1183,44 @@ document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'r' || e.key === 'R') resetActive();
 });
+const slopeTrial = $('tek-nokta-atolyesi');
+const slopeLegend = slopeTrial.querySelector('[data-after-comparison]');
+const trialSets = [
+  { canvas: 'anscombe-iii', data: K.ANSCOMBE[2], removeX: 13 },
+  { canvas: 'anscombe-iv', data: K.ANSCOMBE[3], removeX: 19 },
+].map(({ canvas, data, removeX }) => {
+  const keep = (_, i) => data.x[i] !== removeX;
+  return { canvas, data, removeX, before: K.fit(data.x, data.y), after: K.fit(data.x.filter(keep), data.y.filter(keep)) };
+});
+window.AcelyaWorkshopResponse.mount(slopeTrial, {
+  compare({ kume }) {
+    const [third, fourth] = trialSets;
+    return [
+      { label: 'III. kümede tek noktayı çıkarınca', text: `Eğim ${fmt(third.before.b, 3)} iken ${fmt(third.after.b, 3)} oldu. Kalan noktalar farklı x değerlerinde, dolayısıyla x değişirken y’nin ne kadar arttığı hesaplanabiliyor.` },
+      { label: 'IV. kümede tek noktayı çıkarınca', text: `Başta eğim ${fmt(fourth.before.b, 3)}. Kalan on noktanın hepsinde x = 8. Bu noktalar y’nin tek bir x değerindeki dağılımını gösteriyor. Başka bir x değerinde y’nin nasıl değiştiğini söyleyecek gözlem kalmadığı için eğim belirlenemiyor.` },
+      { label: 'Tahmininle karşılaştır', text: kume === 'iii' ? 'Tahminin iki hesapla da örtüşüyor. III. kümede eğimin değeri değişti. IV. kümede eğimi hesaplayabilmek o tek noktaya bağlıydı.' : 'Halkalı noktaları dışarıda bırakarak iki grafiği soldan sağa oku. Bir x değerinden diğerine geçip y’leri karşılaştırabildiğin tek küme III. küme.' },
+    ];
+  },
+});
+function drawTrialSets() {
+  for (const { canvas, data, removeX, before, after } of trialSets) {
+    const s = surface(canvas);
+    if (!s) continue;
+    const b = axes(s, { x0: 2, x1: 21, y0: 4, y1: 14, xlab: 'x', ylab: 'y' });
+    if (!slopeLegend.hidden) {
+      clip(s, b);
+      fnLine(s, b, before.a, before.b, s.p.muted, 1.6, [5, 4]);
+      if (after.ok) fnLine(s, b, after.a, after.b, s.p.accent, 2.4);
+      unclip(s);
+    }
+    data.x.forEach((x, i) => dot(s, b.X(x), b.Y(data.y[i]), 3.4, s.p.ink, x === removeX ? s.p.warm : null));
+  }
+}
+new MutationObserver(drawTrialSets).observe(slopeLegend, { attributes: true, attributeFilter: ['hidden'] });
+function redraw() { drawActive(); drawTrialSets(); }
 let resizeQueued = false;
-new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; drawActive(); }); }).observe(document.querySelector('.app-content'));
-new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; redraw(); }); }).observe(document.querySelector('.app-content'));
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 olGenerate(); rsCompute(false); infBase(); infCompute(); crCompute();
 setTab('ols');
 })();

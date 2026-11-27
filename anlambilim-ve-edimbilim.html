@@ -36,7 +36,7 @@ body.app-page .ab-table input[type=checkbox]{width:32px;height:32px;margin:0;ver
 .ab-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.ab-sources summary{cursor:pointer;color:var(--accent);min-height:36px}.ab-sources a{color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ab-intro,.ab-grid,.ab-cards{grid-template-columns:1fr}.ab-panel{padding:14px}.ab-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.ab-fsel{grid-template-columns:1fr}}
-</style></head>
+</style><link rel="stylesheet" href="shared/workshop-response.css"></head>
 <body class="app-page" data-page="anlambilim-ve-edimbilim"><main class="app-content"><h1>Anlambilim ve Edimbilim: Dil Nasıl Anlam Taşır?</h1><p class="hint">“Bazı öğrenciler geldi” cümlesi hepsinin gelmediğini söyler mi, yoksa yalnız sezdirir mi? Sözcükler arasındaki ilişkileri sınıflandır, cümlelerin birbirini gerektirip gerektirmediğini durumları tek tek sayarak gör, bir cümlenin iki okunuşunu küçük dünyalarda sına, bir çıkarımı iptal etmeyi dene ve bir sözün “olmadığı” koşulları kendin kur.</p>
 
 <section class="ab-intro" aria-label="Alanın temel soruları"><article><h2>İki komşu alan</h2><p><b>Anlambilim</b> sözcüklerin ve cümlelerin kendi anlamını inceler: bir cümle hangi durumlarda doğrudur, hangi cümle hangisini gerektirir? <b>Edimbilim</b> konuşucunun bir bağlamda söyleyerek ne kastettiğini inceler. Grice'ın, sözcüklerin kalıcı anlamı ile konuşucunun bir sözle kastettiği arasında yaptığı ayrım alanın temel taşlarındandır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Başlıca veri, dili konuşanların yargılarıdır: “Bu iki cümle birlikte doğru olabilir mi?”, “Bu söz tuhaf mı?” Kuramlar bu yargıları öngörebilmelidir. Biçimsel anlambilimde gerektirme ilişkileri kuramları sınamanın temel verisidir; edimbilim iptal ve olumsuzlama gibi sınamalar, deneyler ve gerçek konuşma kayıtları kullanır. Yargıların ne kadar kararlı olduğu da ayrı bir sorudur.</p></article><article><h2>Komşu sayfalar</h2><p>Önermelerin biçimi ve doğruluk tabloları için <a href="mantik-ve-argumantasyon.html">mantık ve argümantasyon</a>; söz dizimin anlam için yetip yetmediği tartışması (Çin odası) için <a href="felsefi-dusunce-deneyleri.html">felsefi düşünce deneyleri</a>; sözcüklerin kökeni ve anlam değişmesi için <a href="etimoloji-ve-dil-aileleri.html">etimoloji ve dil aileleri</a>. Öbek yapısı, biçimbirimler ve cümle ağaçları <a href="sozdizimi-ve-dilbilgisi.html">söz dizimi ve dil bilgisi</a> sayfasının konusudur.</p></article></section>
@@ -275,12 +275,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </aside></div></section>
 </section>
 
+<section id="kapi-acik-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="kapi-acik-baslik">
+  <h2 id="kapi-acik-baslik">“Kapı açık” bir rica mı?</h2>
+  <p>Ekin prova odasında bir ses kaydı almaya hazırlanıyor. Koridordan sandalye sesleri geliyor. Mikrofonu açarken kapının yanında duran Cem’e dönüp “Kapı açık” diyor.</p>
+  <form>
+    <label for="kapi-okuma">Cem’in yerinde olsan bu sözü nasıl anlardın?</label>
+    <select id="kapi-okuma" name="okuma" data-answer-label="İlk yorumun" required>
+      <option value="">Yorumunu seç</option>
+      <option value="rica">Ekin kapıyı kapatmamı istiyor.</option>
+      <option value="gozlem">Ekin kaydın nasıl alındığını belirtiyor.</option>
+      <option value="baska">Başka türlü okudum ya da iki yorum arasında kaldım.</option>
+    </select>
+    <label for="kapi-dayanak">Hangi ayrıntı seni bu yoruma götürdü? Başka bir okuman varsa burada anlat.</label>
+    <textarea id="kapi-dayanak" name="dayanak" rows="3" maxlength="1200" data-answer-label="Dayandığın ipucu" required></textarea>
+    <button type="submit" class="app-btn-ghost">Yorumumu kaydet ve iki olası devamı oku</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button id="kapi-soz-edimleri" type="button" class="app-btn-ghost">“Burası çok soğuk” sözünü de incele</button>
+  </div>
+</section>
+
 <details class="ab-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/frege/" rel="noopener">Gottlob Frege</a>, <a href="https://plato.stanford.edu/entries/implicature/" rel="noopener">Implicature</a>, <a href="https://plato.stanford.edu/entries/presupposition/" rel="noopener">Presupposition</a>, <a href="https://plato.stanford.edu/entries/speech-acts/" rel="noopener">Speech Acts</a>.</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Opposite_(semantics)" rel="noopener">Opposite (semantics)</a>, <a href="https://en.wikipedia.org/wiki/Hyponymy_and_hypernymy" rel="noopener">Hyponymy and hypernymy</a>, <a href="https://en.wikipedia.org/wiki/Polysemy" rel="noopener">Polysemy</a>, <a href="https://en.wikipedia.org/wiki/Componential_analysis" rel="noopener">Componential analysis</a>, <a href="https://en.wikipedia.org/wiki/Prototype_theory" rel="noopener">Prototype theory</a>, <a href="https://en.wikipedia.org/wiki/Cognitive_semantics" rel="noopener">Cognitive semantics</a>, <a href="https://en.wikipedia.org/wiki/Formal_semantics_(natural_language)" rel="noopener">Formal semantics (natural language)</a>, <a href="https://en.wikipedia.org/wiki/Scope_(formal_semantics)" rel="noopener">Scope (formal semantics)</a>, <a href="https://en.wikipedia.org/wiki/Cooperative_principle" rel="noopener">Cooperative principle</a>, <a href="https://en.wikipedia.org/wiki/Paul_Grice" rel="noopener">Paul Grice</a>, <a href="https://en.wikipedia.org/wiki/Scalar_implicature" rel="noopener">Scalar implicature</a>, <a href="https://en.wikipedia.org/wiki/Relevance_theory" rel="noopener">Relevance theory</a>, <a href="https://en.wikipedia.org/wiki/J._L._Austin" rel="noopener">J. L. Austin</a>, <a href="https://en.wikipedia.org/wiki/Speech_act" rel="noopener">Speech act</a>, <a href="https://en.wikipedia.org/wiki/Illocutionary_act" rel="noopener">Illocutionary act</a>, <a href="https://en.wikipedia.org/wiki/Felicity_conditions" rel="noopener">Felicity conditions</a>, <a href="https://en.wikipedia.org/wiki/Deixis" rel="noopener">Deixis</a>.</li>
 <li>Wiktionary: <a href="https://en.wiktionary.org/wiki/%C3%A7ay" rel="noopener">çay</a> (iki ayrı köken).</li>
 </ul><p class="ab-note">Bütün örnek cümleler, konuşmalar ve öyküler sayfanın kendi Türkçe örnekleridir. Sözcük çiftlerinin sınama yanıtları, bileşen çözümlemesinin özellik değerleri ve kuşların özellik tablosu sayfanın öğretim atamalarıdır; tartışmalı olanlar yerinde belirtilir. Grice'ın ilkeleri, Searle'ün sınıfları ve koşulları sayfanın Türkçe anlatımıdır, çeviri alıntı değildir.</p></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -691,6 +712,27 @@ function updateDx(){const ctx={writer:$('dxWriter').value,wday:$('dxWDay').value
 ['dxWriter','dxWDay','dxWPlace','dxRDay','dxRPlace'].forEach(id=>$(id).addEventListener('change',updateDx));
 function resetSoz(){for(const k of Object.keys(saAns))delete saAns[k];saCur=E.UTTS[0].k;$('flScen').value='nikah';buildFl();$('dxWriter').value='Ayşe';$('dxWDay').value='Pazartesi';$('dxWPlace').value='kütüphane';$('dxRDay').value='Çarşamba';$('dxRPlace').value='kafe';updateSa();updateDx();}
 $('sozReset').onclick=resetSoz;
+
+window.AcelyaWorkshopResponse.mount($('kapi-acik-atolyesi'), {
+  compare({ okuma }) {
+    const sorular = {
+      rica: 'İlk sahnede hangi ayrıntı ricayı sezmeni sağladı? İkinci devamı okuyunca bu ipucu hâlâ aynı ağırlıkta mı?',
+      gozlem: 'Gözlemin iki durumda da doğru. Peki ilk devamı okuyunca Ekin’in o gözlemi özellikle Cem’e söylemesine nasıl bir anlam veriyorsun?',
+      baska: 'İlk yorumunu düşün. İki devamda hangi söz onu güçlendirdi, hangisi yeniden düşünmene yol açtı?',
+    };
+    return [
+      { label: 'Rica açıkça dile geliyor', text: 'Cem “Kapatayım mı?” diye soruyor. Ekin “Evet lütfen, sandalyelerin sesi kayda girmesin” diyor. Bu konuşmada Ekin kapının durumunu bildirirken Cem’den bir şey yapmasını da istemiş.' },
+      { label: 'Kapı açık kalıyor', text: 'Cem yine “Kapatayım mı?” diye soruyor. Ekin “Açık kalsın. İlk kayıtta koridorun sesi de olsun, ikincisini kapı kapalıyken alacağız” diyor. Burada aynı söz ilk kaydın hangi koşulda alındığını belirtiyor.' },
+      { label: 'İpucunu yeniden tart', text: sorular[okuma] },
+    ];
+  },
+});
+$('kapi-soz-edimleri').addEventListener('click', () => {
+  show('soz', false);
+  saCur = 'soguk';
+  updateSa();
+  $('saU-soguk').focus();
+});
 
 function reset(k){({sozcuk:resetSozcuk,gonderge:resetGonderge,kapsam:resetKapsam,edim:resetEdim,soz:resetSoz})[k]();}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
