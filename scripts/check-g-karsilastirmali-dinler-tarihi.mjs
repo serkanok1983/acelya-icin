@@ -112,7 +112,7 @@ const m3=K.measure({nominal:30,folk:10,none:20,twoStep:false,drop:40,folkOption:
 /* 6. Üçüncü halka kuralları: metin denetimleri */
 const body=html.split('<body')[1];const text=body.replace(/<script[\s\S]*?<\/script>/g,' ').replace(/<[^>]+>/g,' ');
 ok(!/<img\b|<svg\b|<video\b|<iframe\b/i.test(body),'görüntü yok (peygamber tasviri olanağı yok)');
-ok(!/https?:\/\/(?!(?:en\.wikipedia\.org|plato\.stanford\.edu|islamansiklopedisi\.org\.tr|www\.pewresearch\.org)\/)[^"' ]+/.test(html.replace(/<script[\s\S]*$/,'')),'yalnız izinli kaynak alan adları');
+ok(!/https?:\/\/(?!(?:en\.wikipedia\.org|plato\.stanford\.edu|islamansiklopedisi\.org\.tr|www\.pewresearch\.org|www\.birmingham\.ac\.uk)\/)[^"' ]+/.test(html.replace(/<script[\s\S]*$/,'')),'yalnız izinli kaynak alan adları');
 const SP=fs.readFileSync(new URL('./check-site.mjs',import.meta.url),'utf8');for(const u of [...html.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]))ok(/SOURCE_PREFIXES/.test(SP)&&[...SP.matchAll(/"(https?:\/\/[^"]+)"/g)].some(m=>u.startsWith(m[1])),'izinli önek '+u);
 for(const bad of[/(?<!\p{L})batıl(?!\p{L})/iu,/hurafe/iu,/sapkın/iu,/gerçek din(?!\p{L})/iu,/yanlış din/iu,/daha üstün/iu,/daha ileri(?!\p{L})/iu])ok(!bad.test(text),'yargı dili yok: '+bad);
 ok((text.match(/ilkel/g)||[]).length===0&&html.includes('ilkel düşüncesini gösterir'),'“ilkel” yalnız alıştırma cümlesinde (çekirdek verisi)');

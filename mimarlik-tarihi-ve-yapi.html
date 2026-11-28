@@ -36,7 +36,9 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
 .mt-svgbox svg text,.mt-views svg text,.mt-card svg text{font-family:system-ui,sans-serif}
 @media (max-width:900px){.mt-grid{grid-template-columns:1fr}.mt-intro{grid-template-columns:1fr}.mt-cards.three{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.mt-okctl{grid-template-columns:1fr}.mt-cards,.mt-cards.three{grid-template-columns:1fr}.mt-views{grid-template-columns:1fr}.mt-tl button{grid-template-columns:6.4em minmax(0,1fr)}.mt-tl p{padding-left:12px}body.app-page canvas.mt-canvas{aspect-ratio:1.15}body.app-page canvas.mt-canvas.wide{aspect-ratio:1.5}}
-</style></head>
+</style>
+<link rel="stylesheet" href="shared/workshop-response.css">
+</head>
 <body class="app-page" data-page="mimarlik-tarihi-ve-yapi"><main class="app-content"><h1>Mimarlık Tarihi ve Yapı</h1><p class="hint">Çelik ve betonarme hesabından yüzyıllar önce taş ve tuğla yapılar nasıl ayakta kaldı? Bir kemer kur ve kuvvetin taşın içinden geçip geçmediğine bak, bir kubbenin hangi bölgesinin çatladığını hesapla, büyük kubbeleri zaman içinde yerleştir, Vitruvius'un oran kuralını sına ve bir yapıyı plan, kesit ve görünüşünden okumayı dene.</p>
 
 <section class="mt-intro" aria-label="Alanın temel soruları"><article><h2>İki soru, bir alan</h2><p>Mimarlık tarihi yapıların ne zaman, kimin için ve hangi biçimde yapıldığını sorar; yapı tarihi ise onların nasıl ayakta durduğunu. Bu sayfa ikisini birlikte okur: bir kubbenin biçimi çoğu zaman taşın neyi kaldırıp neyi kaldıramadığının da izidir.</p></article><article><h2>Alan nasıl bilir?</h2><p>Yapının kendisi (ölçüm, rölöve, malzeme çözümlemesi), yazılı kaynaklar (yapım kayıtları, Vitruvius gibi kuram metinleri, yaşam öyküleri) ve mekanik modeller. Kaynaklar sık sık birbirini tutmaz: aynı kubbe için farklı çaplar, farklı tarihler okunur. Sayfa bu farkları gizlemez.</p></article><article><h2>Komşu sayfalar</h2><p>Kiriş, mesnet ve denge hesabı <a href="statik.html">statik</a>, gerilme ve burkulma <a href="mukavemet.html">mukavemet</a>, modern çelik <a href="celik-yapilar.html">çelik yapılar</a> sayfasındadır. Perspektif ve İslam geometrik desenleri <a href="perspektif-ve-simetri.html">perspektif ve simetri</a>, φ'nin kendisi <a href="altin-oran.html">altın oran</a> sayfasında.</p></article></section>
@@ -151,7 +153,7 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
 <!-- 4. SEKME -->
 <section id="panel-oran" role="tabpanel" aria-labelledby="tab-oran" hidden>
 <div class="mt-grid"><div>
-<div class="mt-svgbox"><svg id="vtSvg" viewBox="0 0 640 300" role="img" aria-label="Vitruvius kuralıyla kurulan tapınak cephesi; modül ızgarası"></svg></div>
+<div class="mt-svgbox"><svg id="vtSvg" viewBox="0 0 640 300" role="img" tabindex="-1" aria-label="Vitruvius kuralıyla kurulan tapınak cephesi; modül ızgarası" aria-describedby="vtStatus"></svg></div>
 <p class="mt-status" id="vtStatus" aria-live="polite"></p>
 <div class="mt-table-wrap"><table class="mt-table"><caption>Cephe, soldan sağa: her parça modül (M) ve metre olarak. Toplam, Vitruvius'un cepheyi böldüğü sayıya eşit mi?</caption><thead><tr><th class="l" scope="col">Parça</th><th scope="col">Modül</th><th scope="col">Metre</th></tr></thead><tbody id="vtRows"></tbody></table></div>
 </div>
@@ -217,6 +219,31 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
 </div></section>
 </section>
 
+<section class="workshop-response" id="sutun-modulu-atolyesi" data-lesson-workshop aria-labelledby="sutun-modulu-baslik">
+  <h2 id="sutun-modulu-baslik">Aynı cepheye iki sütun daha sığarsa ne değişir?</h2>
+  <p>18 metre genişliğinde bir tapınak cephesi için iki çizim hazırlıyorsun. İkisinde de Vitruvius’un eustylos kuralını uyguluyorsun. Bir sütun 1 modül kalınlığında ve 9,5 modül yüksekliğinde. Ortadaki açıklık 3 modül, öteki açıklıkların her biri 2,25 modül.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Dört sütunlu çizim</figcaption><p>Ortadaki açıklığın sağında ve solunda birer açıklık var. Dört sütunla aralarındaki üç açıklık, cephenin 18 metresini dolduruyor.</p></figure>
+    <figure><figcaption>Altı sütunlu çizim</figcaption><p>Ortadaki açıklığın sağında ve solunda ikişer açıklık var. Altı sütunla aralarındaki beş açıklık, yine 18 metreye sığıyor.</p></figure>
+  </div>
+  <form>
+    <label for="sutun-yukseklik">Dört sütundan altıya geçtiğinde bir sütunun metre cinsinden yüksekliği nasıl değişir?</label>
+    <select id="sutun-yukseklik" name="yukseklik" data-answer-label="Yükseklik tahminin" required>
+      <option value="">Tahminini seç</option>
+      <option value="uzar">Sütun uzar</option>
+      <option value="ayni">Aynı yükseklikte kalır</option>
+      <option value="kisalir">Sütun kısalır</option>
+    </select>
+    <label for="sutun-gerekce">18 metreyi sütunlarla açıklıklar arasında nasıl paylaştırdın? Bir modülün uzunluğunu düşünerek tahminini açıkla.</label>
+    <textarea id="sutun-gerekce" name="gerekce" rows="2" maxlength="800" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve cepheleri karşılaştır</button>
+  </form>
+  <div class="mt-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-sutun-sayisi="4">Dört sütunlu cepheyi çizimde aç</button>
+    <button type="button" class="app-btn-ghost" data-sutun-sayisi="6">Altı sütunlu cepheyi çizimde aç</button>
+  </div>
+</section>
+
 <details class="mt-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Vitruvius, <em>The Ten Books on Architecture</em>, çev. M. H. Morgan (1914), <a href="https://www.gutenberg.org/ebooks/20239" rel="noopener">Project Gutenberg #20239</a>: I.3.2; III.1.1–4; III.3.6–7 (eustylos); IV.3.3–8 (Dor modülü, triglif ve metop).</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Pantheon,_Rome" rel="noopener">Pantheon, Rome</a>, <a href="https://en.wikipedia.org/wiki/Hagia_Sophia" rel="noopener">Hagia Sophia</a>, <a href="https://en.wikipedia.org/wiki/Florence_Cathedral" rel="noopener">Florence Cathedral</a>, <a href="https://en.wikipedia.org/wiki/S%C3%BCleymaniye_Mosque" rel="noopener">Süleymaniye Mosque</a>, <a href="https://en.wikipedia.org/wiki/Selimiye_Mosque,_Edirne" rel="noopener">Selimiye Mosque, Edirne</a>, <a href="https://en.wikipedia.org/wiki/%C5%9Eehzade_Mosque" rel="noopener">Şehzade Mosque</a>, <a href="https://en.wikipedia.org/wiki/Catenary" rel="noopener">Catenary</a>, <a href="https://en.wikipedia.org/wiki/Line_of_thrust" rel="noopener">Line of thrust</a>, <a href="https://en.wikipedia.org/wiki/Giovanni_Poleni" rel="noopener">Giovanni Poleni</a>, <a href="https://en.wikipedia.org/wiki/Dome" rel="noopener">Dome</a>, <a href="https://en.wikipedia.org/wiki/Flying_buttress" rel="noopener">Flying buttress</a>, <a href="https://en.wikipedia.org/wiki/Groin_vault" rel="noopener">Groin vault</a>, <a href="https://en.wikipedia.org/wiki/Pendentive" rel="noopener">Pendentive</a>, <a href="https://en.wikipedia.org/wiki/Squinch" rel="noopener">Squinch</a>, <a href="https://en.wikipedia.org/wiki/Gothic_architecture" rel="noopener">Gothic architecture</a>, <a href="https://en.wikipedia.org/wiki/De_architectura" rel="noopener">De architectura</a>, <a href="https://en.wikipedia.org/wiki/Modulor" rel="noopener">Modulor</a>, <a href="https://en.wikipedia.org/wiki/Golden_ratio" rel="noopener">Golden ratio</a>.</li>
@@ -224,6 +251,7 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
 <li>Heyman'a adanan özel sayının sunuş yazısı, <a href="https://msp.org/jomms/2018/13-5/p01.xhtml" rel="noopener">Journal of Mechanics of Materials and Structures 13(5), 2018</a>; J. Heyman (1966), "The stone skeleton", <em>International Journal of Solids and Structures</em> 2(2), 249–279 (künye Line of thrust maddesinden).</li>
 </ul><p class="mt-note">Kemer ve kubbe hesapları sayfanın kendi modelidir; birim ağırlık, kalınlık ve örnek kubbe değerleri öğretim değeridir. Tarihler ve ölçüler yukarıdaki kaynaklardan alınmıştır; kaynakların birbirini tutmadığı yerlerde (Ayasofya'nın kubbe çapı, 558'de ilk kubbenin mi doğu yarım kubbesinin mi çöktüğü, yeni kubbenin 562 ya da 563 tarihi, Süleymaniye'nin çapı, Selimiye'nin yüksekliği) iki değer de belirtilir. Ayasofya, Süleymaniye ve Selimiye'nin UNESCO sayfaları bu çalışmada açılamadı; Selimiye'nin 2011 kaydı Wikipedia'dandır.</p></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -708,4 +736,37 @@ function reset(k){({kemer:resetKemer,kubbe:resetKubbe,zaman:resetZaman,oran:rese
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
 new ResizeObserver(()=>redraw()).observe(document.querySelector('main'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 modulor();resetKemer();resetKubbe();resetZaman();resetOran();resetOkuma();
+
+const facadeWorkshop = $('sutun-modulu-atolyesi');
+const trialOrder = 'eustyle';
+const trialWidth = 18;
+window.AcelyaWorkshopResponse.mount(facadeWorkshop, {
+  compare({ yukseklik }) {
+    const feedback = {
+      uzar: 'Altı sütunlu çizimde her modül daha kısa. Aynı sayıda modül üst üste gelince sütun da daha kısa oluyor.',
+      ayni: '9,5 modül iki çizimde de aynı sayıda birim demek. Altı sütunlu çizimin birimi küçüldüğü için metre cinsinden yükseklik azalıyor.',
+      kisalir: 'Tahminin cephe çizimindeki ölçülerle örtüşüyor. Sabit genişliğe daha çok modül sığdığı için sütun kısalıyor.',
+    };
+    const rows = [4, 6].map(count => {
+      const facade = Y.facade(trialOrder, count, trialWidth);
+      return {
+        label: count + ' sütunlu cephe',
+        text: '18 metre ' + fmt(facade.divisor, 1) + ' modüle bölünüyor. Modül uzunluğu ' +
+          fmt(facade.module, 3) + ' m. Sütun yüksekliği ' + fmt(facade.colH, 2) + ' m.',
+      };
+    });
+    rows.push({ label: 'Tahmininle karşılaştır', text: feedback[yukseklik] });
+    return rows;
+  },
+});
+for (const button of facadeWorkshop.querySelectorAll('[data-sutun-sayisi]')) {
+  button.addEventListener('click', () => {
+    $('vtOrder').value = trialOrder;
+    $('vtCount').value = button.dataset.sutunSayisi;
+    $('vtWidth').value = trialWidth;
+    show('oran');
+    updateVt();
+    $('vtSvg').focus();
+  });
+}
 })();</script></body></html>

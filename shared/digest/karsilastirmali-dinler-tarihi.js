@@ -53,7 +53,7 @@ window.ACELYA_DIGEST["karsilastirmali-dinler-tarihi"] = {
   ],
   lab: {
     intro:
-      "Sayfa beş sekmeden oluşur: <strong>Din nedir?</strong> (tanım sınayıcı ve cümle alıştırması), <strong>Gelenekler: zaman ve harita</strong> (yıl kaydırıcısı, harita, zaman çizelgesi ve “Hangisi önce?” aracı), <strong>Kutsal metinler ve kanon</strong> (derleme çizelgesi, bir yazmayı iki yöntemle tarihleme, Tanah sayımı), <strong>Karşılaştırmalı yapılar</strong> (bayram takvimleri, ay takviminde kayma, geçiş törenlerinin evreleri) ve <strong>Sayılar nasıl yapılır?</strong> (Pew tablosu ve sentetik sayım). Vaka kodlamaları ve alıştırma yanıtları sayfanın tartışılabilir önerisidir; hiçbir seçimin saklanmaz ya da gönderilmez. Her sekmenin kendi “Bu sekmeyi sıfırla” düğmesi vardır.",
+      "Sayfa beş sekmeden oluşur: <strong>Din nedir?</strong> (tanım sınayıcı ve cümle alıştırması), <strong>Gelenekler: zaman ve harita</strong> (yıl kaydırıcısı, harita, zaman çizelgesi ve “Hangisi önce?” aracı), <strong>Kutsal metinler ve kanon</strong> (derleme çizelgesi, bir yazmayı iki yöntemle tarihleme, Tanah sayımı), <strong>Karşılaştırmalı yapılar</strong> (bayram takvimleri, ay takviminde kayma, geçiş törenlerinin evreleri) ve <strong>Sayılar nasıl yapılır?</strong> (Pew tablosu ve sentetik sayım). <a href='#yazma-etiketi-atolyesi'>Yazmanın müze etiketini seç</a>, gerekçeni kaydet ve laboratuvarın ölçümüyle karşılaştır. Etiketin bu tarayıcıda saklanır. Vaka kodlamaları ve sekmelerdeki alıştırma yanıtları sayfanın tartışılabilir önerisidir. Her sekmenin kendi “Bu sekmeyi sıfırla” düğmesi vardır.",
     experiments: [
       {
         title: "Theravāda her tanımda din midir?",
@@ -193,6 +193,7 @@ window.ACELYA_DIGEST["karsilastirmali-dinler-tarihi"] = {
     { href: "etimoloji-ve-dil-aileleri.html", title: "Etimoloji ve Dil Aileleri: Ses Denklikleri, Soy Ağaçları, Alıntılar", why: "Müller'in örnek aldığı karşılaştırmalı yöntem dilde: ses denkliklerini say, akrabalığı rastlantıdan ayır, dil ailelerinde gez." },
   ],
   sources: [
+    { title: "Birmingham Üniversitesi · Birmingham Kur’an yazması", url: "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/faqs", note: "Koleksiyon kaydı, ölçüm numarası ve parşömen örneği için kalibre edilmiş tarih aralığı." },
     { title: "Stanford Encyclopedia of Philosophy · The Concept of Religion", url: "https://plato.stanford.edu/entries/concept-religion/", note: "Öz ve işlevsel tanımlar (Tylor, Durkheim, Geertz, Tillich, Spiro), tek ve çok ölçütlü yaklaşımlar, J. Z. Smith ve Asad'ın eleştirileri, Barton ve Boyarin (İngilizce)." },
     { title: "Wikipedia · Religious studies", url: "https://en.wikipedia.org/wiki/Religious_studies", note: "Alanın tarihi: Şehristânî, Müller'in 1873 kitabı, Chantepie de la Saussaye ve fenomenoloji, yöntem tartışmaları (İngilizce)." },
     { title: "Wikipedia · Birmingham Quran manuscript", url: "https://en.wikipedia.org/wiki/Birmingham_Quran_manuscript", note: "Yaprakların tanınması, 2015 radyokarbon ölçümü (568–645, yüzde 95,4) ve ölçümün yazım tarihi için ne söylediği (İngilizce)." },

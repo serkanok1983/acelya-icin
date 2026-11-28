@@ -55,6 +55,7 @@ window.ACELYA_DIGEST["bilgi-kurami-ve-sikistirma"] = {
   ],
   lab: {
     intro:
+      "<a href='#lz-ileti-atolyesi'>Aynı harfler, aynı sayıda bit mi?</a> İki iletiden hangisinin daha kısa kodlanacağını tahmin et. Yanıtını kaydettikten sonra LZ77’nin bulduğu tekrarları ve bit sayısını karşılaştır. " +
       "Sayfa dört sekmeli bir laboratuvar: <strong>01 · Shannon entropisi</strong> kaynaktan tohumlu örnek çekip ortalama şaşkınlığı kuramla karşılaştırır, metin entropisini ve 2 × 2 tabloda ortak bilgiyi ölçer; <strong>02 · Huffman ve aritmetik kodlama</strong> ağacı birleştirme birleştirme kurar, blok kodlama tablosu ve bir mesajın iki kodla gerçekten kodlanıp çözülmesini gösterir; <strong>03 · LZ ve gerçek sıkıştırma</strong> LZ77, LZ78 ve tarayıcının gerçek DEFLATE'ini aynı veri üzerinde yarıştırır, güvercin yuvası sayımını yapar; <strong>04 · Kanal kapasitesi</strong> ikili simetrik kanalda tekrarlama ve Hamming(7,4) kodlarını benzetir ve hız–hata düzleminde Shannon sınırını çizer. Bütün rastgelelik tohumludur: aynı tohum aynı sonucu verir. <kbd>R</kbd> tuşu etkin sekmeyi varsayılana döndürür. Harf sıklıkları yalnız sayfanın kendi iki kısa örnek metninden gelir.",
     experiments: [
       {

@@ -31,6 +31,7 @@ const ALLOWED_TAGS = new Set(["p", "strong", "em", "b", "i", "sup", "sub", "code
 const FIELDS = new Set(["Matematik", "Fizik", "Kimya", "Biyoloji", "Bilgisayar Bilimi", "Yer ve Uzay", "Yer ve Çevre Bilimleri", "Mühendislik", "Toplum ve Ekonomi", "Oyun", "Dil ve Edebiyat", "Zihin ve Davranış", "Tarih ve Toplum", "Felsefe ve Mantık", "Sanat ve Müzik", "İnsan Bedeni", "Din ve İnanç", "Sinema"]);
 const LEVELS = new Set(["Lise hazırlık", "Lise", "Lise ileri", "Lise–Lisans", "Lisans"]);
 const SOURCE_PREFIXES = [
+  "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/",
   "https://openstax.org/", "https://ocw.mit.edu/", "https://phet.colorado.edu/",
   "https://tr.wikipedia.org/wiki/", "https://en.wikipedia.org/wiki/",
   "https://tr.khanacademy.org/", "https://www.khanacademy.org/",

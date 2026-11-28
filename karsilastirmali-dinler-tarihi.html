@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Karşılaştırmalı Dinler Tarihi: Tanımlar, Gelenekler, Kutsal Metinler, Sayılar</title><meta name="description" content="Din araştırması neyi nasıl bilir? Din tanımlarını vakalarla sına, gelenekleri zaman çizelgesi ve haritada yıl yıl izle, kutsal metinlerin yazıya geçişini ve tarihleme yöntemlerini karşılaştır, inanç sayımlarının nasıl yapıldığını gör."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Karşılaştırmalı Dinler Tarihi: Tanımlar, Gelenekler, Kutsal Metinler, Sayılar</title><meta name="description" content="Din araştırması neyi nasıl bilir? Din tanımlarını vakalarla sına, gelenekleri zaman çizelgesi ve haritada yıl yıl izle, kutsal metinlerin yazıya geçişini ve tarihleme yöntemlerini karşılaştır, inanç sayımlarının nasıl yapıldığını gör."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .dn-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.dn-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.dn-intro h2{font-size:.95rem;margin:0 0 6px}.dn-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .dn-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.dn-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.dn-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .dn-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px;align-items:start}.dn-grid>div,.dn-grid>aside{min-width:0}
@@ -224,6 +224,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </section>
 </section>
 
+<section class="workshop-response" id="yazma-etiketi-atolyesi" data-lesson-workshop aria-labelledby="yazma-etiketi-baslik">
+<h2 id="yazma-etiketi-baslik">Bir yazmanın müze etiketine hangi tarihi yazarsın?</h2>
+<p>Birmingham’da korunan iki parşömen yaprakta Kur’an’ın 18, 19 ve 20. surelerinden bölümler var. Sergiyi hazırlayan ekip, yapraktan alınan örneğin radyokarbon ölçümünü etikete eklemek istiyor.</p>
+<form>
+  <label for="yazma-etiket">Ölçüm sonucunu ziyaretçiye nasıl anlatırdın?</label>
+  <select id="yazma-etiket" name="etiket" data-answer-label="Etiket seçimin" required>
+    <option value="">Bir etiket seç</option>
+    <option value="yazi">Tarih aralığı, kâtibin bu satırları ne zaman yazdığını gösterir.</option>
+    <option value="deri">Tarih aralığı, parşömenin yapıldığı hayvan derisine aittir.</option>
+    <option value="metin">Tarih aralığı, bu surelerin ilk kez ne zaman yazıya geçirildiğini gösterir.</option>
+  </select>
+  <label for="yazma-gerekce">Etiketini savunmak için hangi kanıta dayanırsın? Hangi ayrıntı hâlâ açık kalır?</label>
+  <textarea id="yazma-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+  <button type="submit" class="app-btn-primary">Etiketimi kaydet ve ölçümle karşılaştır</button>
+</form>
+<div data-after-comparison hidden>
+  <p><a href="https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/faqs" rel="noopener">Birmingham Üniversitesi koleksiyonunda OxA-29418 ölçüm kaydını oku</a></p>
+  <button type="button" class="app-btn-ghost" data-yazim-yili="625">MS 625’te yazılmış olabilir mi?</button>
+  <button type="button" class="app-btn-ghost" data-yazim-yili="652">MS 652’de yazılmış olabilir mi?</button>
+</div>
+</section>
+
 <details class="dn-sources"><summary>Kaynaklar (açılıp okunanlar, 13 Kasım 2026)</summary><ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/concept-religion/" rel="noopener">The Concept of Religion</a> (öz ve işlevsel tanımlar; Tylor 1871, Durkheim 1912, Geertz 1973, Tillich 1957, James 1902, Spiro 1966; tek ve çok ölçütlü yaklaşımlar; J. Z. Smith, Asad, W. C. Smith, Fitzgerald; Barton ve Boyarin).</li>
 <li>Wikipedia (İngilizce), yöntem: <a href="https://en.wikipedia.org/wiki/Religious_studies" rel="noopener">Religious studies</a>, <a href="https://en.wikipedia.org/wiki/Definition_of_religion" rel="noopener">Definition of religion</a>, <a href="https://en.wikipedia.org/wiki/Ninian_Smart" rel="noopener">Ninian Smart</a>, <a href="https://en.wikipedia.org/wiki/Emic_and_etic" rel="noopener">Emic and etic</a>, <a href="https://en.wikipedia.org/wiki/Rite_of_passage" rel="noopener">Rite of passage</a>, <a href="https://en.wikipedia.org/wiki/Sacred%E2%80%93profane_dichotomy" rel="noopener">Sacred–profane dichotomy</a>, <a href="https://en.wikipedia.org/wiki/Mircea_Eliade" rel="noopener">Mircea Eliade</a>, <a href="https://en.wikipedia.org/wiki/Indigenous_religion" rel="noopener">Indigenous religion</a>.</li>
@@ -234,6 +256,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li>Pew Araştırma Merkezi: <a href="https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/" rel="noopener">How the Global Religious Landscape Changed From 2010 to 2020</a> (9 Haziran 2025) ve <a href="https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_report.pdf" rel="noopener">raporun PDF'i</a> (ana tablo, yöntem, Çin'de zongjiao ölçüsü, halk dinleri, soru biçimi); <a href="https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-exec/" rel="noopener">The Global Religious Landscape</a> (18 Aralık 2012); <a href="https://www.pewresearch.org/religion/2015/04/02/religious-projections-2010-2050/" rel="noopener">The Future of World Religions</a> (2 Nisan 2015).</li>
 </ul><p class="dn-note">Haritanın kıyı çizgisi sayfanın kendi kaba çizimidir (yalnız yön bulmak için); noktaların konumları kaynaklarda adı geçen yerlerin yaklaşık koordinatlarıdır. Vaka kodlamaları, cümle ve bayram alıştırmalarının yanıtları, geçiş töreni örnekleri ve sentetik sayım modeli sayfanın kendi öğretim malzemesidir. Kitap sayımı, aralık karşılaştırmaları, yüzde değişimler ve kayma süreleri sayfanın hesaplarıdır.</p></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -681,6 +704,35 @@ function updateMs(){const p={nominal:+$('msNom').value,folk:+$('msFolk').value,n
   $('msListed').textContent=pct(m.listed);$('msOther').textContent=p.folkOption?pct(m.other):'seçenek yok';$('msNone').textContent=pct(m.none);$('msTrue').textContent=pct(m.trueNone,0);
   const gap=m.none-m.trueNone;setStatus('msStatus',Math.abs(gap)<0.05?`Bu tasarımla ölçülen “yok” payı girdiyle aynı (${pct(m.none)}).`:`Aynı nüfus, farklı soru: ölçülen “yok” payı ${pct(m.none)}, modelin girdisi ${pct(m.trueNone,0)}. Fark ${D.fmtSigned(gap,1)} puan; nüfus değişmedi, yalnız soru tasarımı değişti. Pew bu yüzden iki yılı karşılaştırırken mümkün olduğunca aynı soru biçimini kullanır.`,Math.abs(gap)<0.05?null:'is-warm');}
 function resetSayi(){pwGroup='bagsiz';pwMode='share';$('pwGroup').value=pwGroup;$('pwMode').value=pwMode;$('msNom').value=30;$('msFolk').value=10;$('msNoneIn').value=20;$('msDrop').value=40;$('msFolkTo').value=60;$('msTwo').checked=false;$('msFolkOpt').checked=true;updatePw();updateMs();}
+
+const etiketAtolyesi = $('yazma-etiketi-atolyesi');
+window.AcelyaWorkshopResponse.mount(etiketAtolyesi, {
+  compare({ etiket }) {
+    const yazma = D.DATING.find(kayit => kayit.id === 'birmingham');
+    const [, baslangic, bitis] = yazma.est.find(([yontem]) => yontem === 'c');
+    const yorumlar = {
+      yazi: 'Etiketin kâtibin yaptığı işe bir tarih veriyor. Parşömen boş olarak saklandıysa aynı ölçümü veren bir yaprağa daha sonra da yazılabilir. Etiketinde hangi sözcüğü değiştirirdin?',
+      deri: 'Etiketin laboratuvara giden örneği doğru adlandırıyor. Gerekçende kâtibin ne zaman yazdığına ilişkin hangi soruyu açık bıraktın?',
+      metin: 'Elimizde bu surelerden bölümler taşıyan iki yaprak var. Daha eski bir nüsha bulunursa bu yaprakların ölçümü değişir mi? İlk yazıya geçiriliş için hangi ek kanıtı arardın?',
+    };
+    return [
+      { label: 'Ölçüm kaydı · OxA-29418', text: 'Oxford laboratuvarında parşömenden alınan örnek için ' + D.rangeLabel(baslangic, bitis) + ' aralığı %95,4 olasılıkla hesaplandı. Radyokarbon, derinin alındığı hayvanın ölümünü tarihler.' },
+      { label: 'Yazım için açık kalan soru', text: 'Kâtip, hazırlanmış bir yaprağı hemen kullanmış ya da bir süre bekletmiş olabilir. Yazıyı ayrıca tarihlemek için harf biçimlerini tarihi bilinen başka yazmalarla karşılaştırabilirsin.' },
+      { label: 'Etiketini yeniden oku', text: yorumlar[etiket] },
+    ];
+  },
+});
+for (const button of etiketAtolyesi.querySelectorAll('[data-yazim-yili]')) {
+  button.addEventListener('click', () => {
+    rcMs = 'birmingham';
+    rcYear = Number(button.dataset.yazimYili);
+    $('rcMs').value = rcMs;
+    $('rcYear').value = rcYear;
+    show('metin');
+    updateRc();
+    $('rcYear').focus();
+  });
+}
 
 /* ortak */
 function redraw(){if(active==='gelenek'){drawMap();drawTl();}else if(active==='metin'){drawCp();drawRc();}else if(active==='sayi')drawPw();}

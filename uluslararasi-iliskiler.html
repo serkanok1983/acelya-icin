@@ -6,6 +6,7 @@
 <title>Uluslararası İlişkiler: İşbirliği, Güvenlik ve Güç Modelleri</title>
 <meta name="description" content="Yinelenen tutuklu ikileminde stratejileri yarıştır, Richardson silahlanma modelinde dengeyi ve kararlılığı ölç, ağırlıklı oylamada Banzhaf ve Shapley–Shubik endekslerini say: üç biçimsel model, varsayımları ve eleştirileriyle.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .ir-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -252,7 +253,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <p class="ir-note">Sayım kesindir: n oyuncu için 2ⁿ koalisyonun hepsi dolaşılır; Shapley–Shubik kesirleri tam sayılarla hesaplanıp sadeleştirilir. “Ölçülen” sütunu 20.000 rastgele sıralamadan çıkar ve kesin değerin yanına konur.</p>
 </aside>
 </div>
-<p class="ir-tcap" id="vtCaption"></p><div class="ir-table-wrap" tabindex="0" role="region" aria-label="Oyuncu başına güç endeksleri"><table class="ir-table" aria-live="polite"><thead><tr><th scope="col">Oyuncu</th><th scope="col">Ağırlık</th><th scope="col">Ağırlık payı</th><th scope="col">Kritik olduğu koalisyon</th><th scope="col">Banzhaf</th><th scope="col">Shapley–Shubik (kesir)</th><th scope="col">Shapley–Shubik</th><th scope="col">Ölçülen S–S</th><th scope="col">Fark</th><th scope="col">Rol</th></tr></thead><tbody id="vtRows"></tbody></table></div>
+<p class="ir-tcap" id="vtCaption" tabindex="-1"></p><div class="ir-table-wrap" tabindex="0" role="region" aria-label="Oyuncu başına güç endeksleri"><table class="ir-table" aria-live="polite"><thead><tr><th scope="col">Oyuncu</th><th scope="col">Ağırlık</th><th scope="col">Ağırlık payı</th><th scope="col">Kritik olduğu koalisyon</th><th scope="col">Banzhaf</th><th scope="col">Shapley–Shubik (kesir)</th><th scope="col">Shapley–Shubik</th><th scope="col">Ölçülen S–S</th><th scope="col">Fark</th><th scope="col">Rol</th></tr></thead><tbody id="vtRows"></tbody></table></div>
 <div class="ir-bottom">
 <article><h3>Endeksler neyi sayar?</h3>
 <ul>
@@ -268,6 +269,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <li>Güvenlik Konseyi düzeni yalnızca Şart’ın 27. maddesindeki sayım kuralının modelidir; Konsey’in işleyişi, kararların içeriği ya da üyelerin davranışı hakkında hiçbir şey söylemez.</li>
 </ul></article>
 </div>
+</section>
+
+<section class="workshop-response" id="ceviri-fonu-atolyesi" data-lesson-workshop aria-labelledby="ceviri-fonu-baslik">
+  <h2 id="ceviri-fonu-baslik">Çeviri fonunda iki oy ne zaman belirleyici olur?</h2>
+  <p>Üç ülke, bir kitabın çevirisini ortak bir fondan destekleyecek. A ülkesinin 4, B’nin 3, C’nin 2 oyu var. Her ülke bütün oylarını birlikte kullanıyor. Kurul iki kuralı tartışıyor. İlkinde destek için en az 5 evet oyu gerekiyor, ikincisinde en az 7.</p>
+  <form>
+    <label for="fon-esik">Hangi kuralda C’nin katılması, reddedilecek bir başvurunun kabul edilmesini sağlayabilir?</label>
+    <select id="fon-esik" name="esik" required data-answer-label="Tahmin ettiğin eşik">
+      <option value="">Bir tahmin seç</option>
+      <option value="bes">Yalnızca 5 oy gereken kuralda</option>
+      <option value="yedi">Yalnızca 7 oy gereken kuralda</option>
+      <option value="ikisi">Her iki kuralda da</option>
+      <option value="hicbiri">İki kuralda da C sonucu değiştiremez</option>
+    </select>
+    <label for="fon-gerekce">Önce kimler evet desin? C onlara katılmadan önceki ve sonraki oy toplamlarıyla tahminini açıkla.</label>
+    <textarea id="fon-gerekce" name="gerekce" rows="3" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve koalisyonları karşılaştır</button>
+  </form>
+  <div class="ir-row" data-after-comparison hidden>
+    <button type="button" id="fon-bes" data-fon-esigi="5" class="app-btn-ghost">5 oy eşiğini modelde aç</button>
+    <button type="button" id="fon-yedi" data-fon-esigi="7" class="app-btn-ghost">7 oy eşiğini modelde aç</button>
+  </div>
 </section>
 
 <section class="ir-ref" aria-labelledby="ir-ref-h">
@@ -316,6 +339,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <li><a href="https://en.wikipedia.org/wiki/International_relations_theory">Wikipedia · International relations theory</a>: düşünce okulları.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -562,6 +586,42 @@ $('pdForgive').onclick=()=>values({...defaults.pd,pdA:'gtft',pdB:'gtft',pdNoise:
 $('pdOne').onclick=()=>values({pdDelta:0});
 $('pdNewSeed').onclick=()=>{const v=seedOf('pdSeed');values({pdSeed:String(v===null||v>=999999?1:v+1)});};
 $('vtNewSeed').onclick=()=>{const v=seedOf('vtSeed');$('vtSeed').value=String(v===null||v>=999999?1:v+1);render();};
+const fundWorkshop = $('ceviri-fonu-atolyesi');
+const fundWeights = [4, 3, 2];
+window.AcelyaWorkshopResponse.mount(fundWorkshop, {
+  compare({ esik }) {
+    const feedback = {
+      bes: 'Tahminin koalisyon sayımıyla örtüşüyor. Eşik yükselince C’nin iki oyu aynı kaldığı hâlde karardaki rolü değişiyor.',
+      yedi: '7 oy gereken kuralda A ile B birlikte evet dediğinde eşiğe zaten ulaşıyor. C, A’ya ya da B’ye tek başına katıldığında ise toplam 7’nin altında kalıyor.',
+      ikisi: 'Her iki eşikte de C iki oy kullanıyor. Yazdığın örnekte toplam kaçtan kaça çıkıyor? Bu artış hangi eşiğe ulaşmaya yetiyor?',
+      hicbiri: 'Yalnızca B evet derse 3 oy çıkar. C ona katıldığında toplam 5’e yükselir. Bu değişim hangi kuralda başvuruyu geçirir?',
+    };
+    const accounts = [
+      { quota: 5, text: 'C iki koalisyonda kritik. A tek başına evet derse 4 oy çıkar, C ona katılırsa toplam 6’ya yükselir. B ile başlayan koalisyonda ise toplam 3’ten 5’e çıkar. İki durumda da C’nin katılması başvuruyu geçirir.' },
+      { quota: 7, text: 'C hiçbir koalisyonda kritik değil. A ile B birlikte 7 oya ulaşır. İkisinden yalnızca biri evet derse C’nin katılmasıyla en çok 6 oy toplanır.' },
+    ];
+    const results = accounts.map(({ quota, text }) => {
+      const game = K.votingGame(fundWeights, quota);
+      return {
+        label: quota + ' oy eşiğinde ' + game.winning + ' kazanan koalisyon',
+        text: text + ' C’nin Banzhaf endeksi ' + PC(game.players[2].banzhaf) + '.',
+      };
+    });
+    results.push({ label: 'Tahmininle karşılaştır', text: feedback[esik] });
+    return results;
+  },
+});
+for (const button of fundWorkshop.querySelectorAll('[data-fon-esigi]')) {
+  button.addEventListener('click', () => {
+    $('vtPreset').value = 'custom';
+    applyPreset();
+    $('vtWeights').value = fundWeights.join(', ');
+    $('vtQuota').value = button.dataset.fonEsigi;
+    $('vtSeed').value = defaults.vt.vtSeed;
+    tab('vt');
+    $('vtCaption').focus();
+  });
+}
 $('rsStable').onclick=()=>values(defaults.rs);
 $('rsRunaway').onclick=()=>values({rsA:1.2,rsB:1.2,rsM:1,rsN:1,rsG:.5,rsH:.5,rsX0:1,rsY0:.5});
 $('rsDisarm').onclick=()=>values({rsA:.5,rsB:.5,rsM:1,rsN:1,rsG:-.5,rsH:-.5,rsX0:4,rsY0:3});

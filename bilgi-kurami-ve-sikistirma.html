@@ -6,6 +6,7 @@
 <title>Bilgi Kuramı ve Sıkıştırma: Entropi, Huffman, LZ ve Kanal Kapasitesi</title>
 <meta name="description" content="Bir mesaj kaç bite sığar, gürültülü bir hat saniyede kaç bit taşır? Shannon'ın iki sınırı, ZIP dosyasından cep telefonuna kadar her dijital iletişimin görünmez tavanıdır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .bk-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -73,6 +74,29 @@ canvas.bk-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3
 <main class="app-content">
 <h1>Bilgi Kuramı ve Sıkıştırma</h1>
 <p class="hint">Bir mesajın içindeki bilgi, alıcıyı ne kadar şaşırttığıyla ölçülür ve birimi bittir. Bu laboratuvarda bir kaynağın entropisini örnek çekerek ölçecek, Huffman ağacını adım adım kuracak, aritmetik kodlamayla aralığı daraltacak, LZ ile gerçek metinleri sıkıştıracak, rastgele verinin neden küçülmediğini sayacak ve gürültülü bir kanalda hata düzelten kodların bedelini Shannon sınırıyla karşılaştıracaksın. Her kartta ölçülen değer kuramın yanında durur.</p>
+
+<section id="lz-ileti-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="lz-ileti-baslik">
+<h2 id="lz-ileti-baslik">Aynı harfler, aynı sayıda bit mi?</h2>
+<p>İki iletide de sekiz A ve sekiz B var. LZ77 bir harf dizisinin tekrarını bulunca kaç bayt geriye gidileceğini, kaç bayt kopyalanacağını ve ardından hangi harfin yazılacağını tek bir simgeyle bildirir.</p>
+<div class="workshop-materials">
+  <figure><figcaption>Birinci ileti</figcaption><p><code id="lz-ilk-veri">ABABABABABABABAB</code></p></figure>
+  <figure><figcaption>İkinci ileti</figcaption><p><code id="lz-ikinci-veri">AABABBBAABABBAAB</code></p></figure>
+</div>
+<p>Bu deneyde her simge 20 bit tutuyor. Uzaklık için 8, eşleşme uzunluğu için 4, sonraki harf için 8 bit ayrılıyor. Kopyalama sırasında yeni yazılan harfler de okunabiliyor.</p>
+<form>
+  <label for="lz-ileti-secim">LZ77 hangi iletiyi daha az bitle yazar?</label>
+  <select id="lz-ileti-secim" name="ileti" required data-answer-label="Boy tahminin">
+    <option value="">Tahminini seç</option><option value="ilk">Birinci ileti</option><option value="ikinci">İkinci ileti</option><option value="esit">İkisi de eşit</option>
+  </select>
+  <label for="lz-ileti-gerekce">Tahminini hangi tekrara ya da sayıma dayandırdın?</label>
+  <textarea id="lz-ileti-gerekce" name="gerekce" rows="2" maxlength="600" required data-answer-label="Gerekçen"></textarea>
+  <button type="submit" class="app-btn-ghost">Tahminimi kaydet ve kodları karşılaştır</button>
+</form>
+<div data-after-comparison hidden>
+  <button type="button" class="app-btn-ghost" data-lz-ileti="ilk">Birinci iletiyi LZ77 tablosunda aç</button>
+  <button type="button" class="app-btn-ghost" data-lz-ileti="ikinci">İkinci iletiyi LZ77 tablosunda aç</button>
+</div>
+</section>
 
 <div class="bk-tabs" role="tablist" aria-label="Bilgi kuramı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ent" role="tab" aria-controls="panel-ent" aria-selected="true" tabindex="0">01 · Shannon entropisi</button>
@@ -228,7 +252,7 @@ canvas.bk-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3
 <div class="bk-table-wrap" tabindex="0" role="region" aria-label="İlk simgeler"><table class="bk-table"><caption id="zTokCap"></caption><thead id="zTokHead"></thead><tbody id="zTokRows"></tbody></table></div>
 </div>
 <aside class="bk-panel"><h2>Veri ve sıkıştırıcı</h2>
-<div class="bk-field"><label for="zSrc">Veri</label><select id="zSrc"><option value="rep">Tekrarlı: "ali ata bak " × 60</option><option value="tr" selected>Doğal dil: Türkçe örnek metin</option><option value="en">Doğal dil: İngilizce örnek metin</option><option value="rndL">Rastgele harfler (26 harf, eşit, 1 000)</option><option value="rndB">Rastgele baytlar (0–255, 1 000)</option><option value="own">Kendi metnin</option></select></div>
+<div class="bk-field"><label for="zSrc">Veri</label><select id="zSrc"><option value="rep">Tekrarlı: "ali ata bak " × 60</option><option value="tr" selected>Doğal dil: Türkçe örnek metin</option><option value="en">Doğal dil: İngilizce örnek metin</option><option value="rndL">Rastgele harfler (26 harf, eşit, 1 000)</option><option value="rndB">Rastgele baytlar (0–255, 1 000)</option><option value="ilk">Atölye · Birinci ileti</option><option value="ikinci">Atölye · İkinci ileti</option><option value="own">Kendi metnin</option></select></div>
 <div class="bk-field"><label for="zText">Metin (yalnız "Kendi metnin"de düzenlenir)</label><textarea id="zText" rows="5" spellcheck="false"></textarea></div>
 <div class="bk-field"><label for="zAlg">Tabloda gösterilen</label><select id="zAlg"><option value="lz77">LZ77 simgeleri (uzaklık, boy, sonraki bayt)</option><option value="lz78">LZ78 simgeleri (sözlük no, sonraki bayt)</option></select></div>
 <div class="bk-field"><label for="zW">LZ77 pencere W</label><select id="zW"><option value="256">256 bayt (8 bit uzaklık)</option><option value="1024" selected>1 024 bayt (10 bit)</option><option value="4096">4 096 bayt (12 bit)</option></select></div>
@@ -320,6 +344,7 @@ canvas.bk-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3
 <li>P. Deutsch, RFC 1951, "DEFLATE Compressed Data Format Specification version 1.3" (1996): tarayıcının deflate-raw biçimi.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1008,9 +1033,15 @@ $('hReset').onclick = hReset;
 const Z_DEF = { zSrc: 'tr', zAlg: 'lz77', zW: '1024', zL: '15', zSeed: '1', zPn: 4, zPk: 1 };
 const Z_OWN_DEF = 'Bir berber bir berbere gel beraber bir berber dükkânı açalım demiş.';
 const z = { own: Z_OWN_DEF, job: 0 };
+const workshopMessages = { ilk: $('lz-ilk-veri').textContent, ikinci: $('lz-ikinci-veri').textContent };
+const workshopWindow = 256, workshopMatch = 15;
 const hex = (a) => a.slice(0, 48).map((x) => x.toString(16).padStart(2, '0')).join(' ');
 function zData() {
   const k = $('zSrc').value, seed = parseSeed('zSeed');
+  if (k === 'ilk' || k === 'ikinci') {
+    const text = workshopMessages[k];
+    return { bytes: K.utf8(text), text, trueH: null, name: k === 'ilk' ? 'birinci ileti' : 'ikinci ileti' };
+  }
   if (k === 'rep') return { bytes: K.utf8(K.repText(60)), text: K.repText(60), trueH: null, name: 'tekrarlı metin' };
   if (k === 'tr') return { bytes: K.utf8(K.SAMPLE_TR), text: K.SAMPLE_TR, trueH: null, name: 'Türkçe örnek metin' };
   if (k === 'en') return { bytes: K.utf8(K.SAMPLE_EN), text: K.SAMPLE_EN, trueH: null, name: 'İngilizce örnek metin' };
@@ -1269,6 +1300,46 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 put('srcTr', K.SAMPLE_TR); put('srcEn', K.SAMPLE_EN);
 eReset(); hReset(); zReset(); cReset();
 setTab('ent');
+const messageWorkshop = $('lz-ileti-atolyesi');
+window.AcelyaWorkshopResponse.mount(messageWorkshop, {
+  compare(answers) {
+    const reports = Object.values(workshopMessages).map(text => {
+      const bytes = K.utf8(text);
+      const tokens = K.lz77(bytes, workshopWindow, workshopMatch);
+      return { tokens, bits: K.lz77Bits(tokens.length, workshopWindow, workshopMatch), entropy: K.byteStats(bytes).H1 };
+    });
+    const bitsPerToken = K.lz77Bits(1, workshopWindow, workshopMatch);
+    const rows = reports.map(({ tokens, bits }, index) => ({
+      label: index === 0 ? 'Birinci iletinin kodu' : 'İkinci iletinin kodu',
+      text: `${tokens.length} simge × ${bitsPerToken} bit = ${bits} bit. ` +
+        tokens.map(([offset, length, next]) => `(${offset}, ${length}, ${String.fromCharCode(next)})`).join(' · '),
+    }));
+    const [first, second] = reports;
+    const longest = first.tokens.reduce((a, b) => a[1] >= b[1] ? a : b);
+    rows.push({
+      label: 'Harf sıklığı ve tekrar sırası',
+      text: `Birinci iletide H₁ = ${int(first.entropy)} bit/bayt, ikincide de H₁ = ${int(second.entropy)} bit/bayt. ` +
+        `Birinci iletide A ve B birer kez yazıldıktan sonra kodlayıcı ${longest[0]} bayt geriye gidip ${longest[1]} bayt kopyalıyor ve son B’yi ekliyor. İkinci iletide aynı harf sayıları daha kısa eşleşmelere yol açıyor.`,
+    });
+    const winner = first.bits === second.bits ? 'esit' : first.bits < second.bits ? 'ilk' : 'ikinci';
+    let feedback = 'Tahminin LZ77 çıktısıyla örtüşüyor.';
+    if (answers.ileti !== winner) {
+      feedback = answers.ileti === 'esit' ? 'Eşit boy tahminin harf sayılarıyla uyumlu.' : 'İkinci iletinin daha az bit tutacağını düşündün.';
+      feedback += ` Kodlayıcı birinci iletiyi ${second.bits - first.bits} bit daha kısa yazdı.`;
+    }
+    rows.push({ label: 'Tahmininle karşılaştır', text: feedback });
+    return rows;
+  },
+});
+for (const button of messageWorkshop.querySelectorAll('[data-lz-ileti]')) {
+  button.addEventListener('click', () => {
+    setVals({ zSrc: button.dataset.lzIleti, zAlg: 'lz77', zW: workshopWindow, zL: workshopMatch });
+    zShowText();
+    zCompute();
+    setTab('lz');
+    $('zTokCap').closest('[role="region"]').focus();
+  });
+}
 })();
 </script>
 </body>

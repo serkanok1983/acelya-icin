@@ -75,6 +75,14 @@ uzama görüleceğini tahmin edebilirsin. Veritabanları’nda kütüphanenin ik
 ödünç raporundaki sayıları tahmin edip sorguları çalıştırabilirsin.
 Sosyolojinin Kurucuları’nda bir okul radyosunun iki toplantısında üçüncü
 üyenin rolünü yorumlayıp gerekçeni konuşma ve oy kayıtlarıyla sınayabilirsin.
+
+Mimarlık Tarihi ve Yapı’da aynı genişlikteki cepheye iki sütun eklenince sütunların
+yüksekliğinin nasıl değişeceğini çizimde sınayabilirsin. Bilgi Kuramı ve Sıkıştırma’da
+aynı sayıda A ve B içeren iki iletinin LZ77 ile kaç bit tuttuğunu karşılaştırabilirsin.
+Uluslararası İlişkiler’de küçük bir ülkenin oyunun hangi kabul eşiğinde belirleyici
+olacağını koalisyonları sayarak görebilirsin. Karşılaştırmalı Dinler Tarihi’nde
+Birmingham Kur’an yazması için seçtiğin müze etiketini parşömenin tarihleme
+kaydıyla karşılaştırabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -117,7 +125,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # otuz iki atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # otuz altı atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

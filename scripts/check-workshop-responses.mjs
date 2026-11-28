@@ -222,6 +222,34 @@ const workshops = [
     evidence: [/oylamaya gerek kalmadı/, /Karar ikiye bir alındı/, /o karara da uzlaşma der miydin/],
     revisedEvidence: /Aradığın kanıt hangi notta var/,
   },
+  {
+    page: "mimarlik-tarihi-ve-yapi", id: "sutun-modulu-atolyesi",
+    answers: { yukseklik: "ayni", gerekce: "İki çizimin cephe genişliği aynı." },
+    invalid: { yukseklik: "kisalir", gerekce: "   " }, revision: { yukseklik: "kisalir" },
+    evidence: [/Sütun yüksekliği 14,87 m/, /Sütun yüksekliği 9,50 m/, /9,5 modül iki çizimde de aynı/],
+    revisedEvidence: /Tahminin cephe çizimindeki ölçülerle örtüşüyor/,
+  },
+  {
+    page: "bilgi-kurami-ve-sikistirma", id: "lz-ileti-atolyesi",
+    answers: { ileti: "esit", gerekce: "İkisinde de sekiz A ve sekiz B var." },
+    invalid: { ileti: "ilk", gerekce: "   " }, revision: { ileti: "ilk" },
+    evidence: [/3 simge × 20 bit = 60 bit/, /6 simge × 20 bit = 120 bit/, /H₁ = 1 bit\/bayt/, /Eşit boy tahminin/],
+    revisedEvidence: /Tahminin LZ77 çıktısıyla örtüşüyor/,
+  },
+  {
+    page: "uluslararasi-iliskiler", id: "ceviri-fonu-atolyesi",
+    answers: { esik: "ikisi", gerekce: "C her iki kurulda da iki oy kullanır." },
+    invalid: { esik: "bes", gerekce: "   " }, revision: { esik: "bes" },
+    evidence: [/iki koalisyonda kritik/, /hiçbir koalisyonda kritik/, /Her iki eşikte de/],
+    revisedEvidence: /Tahminin koalisyon sayımıyla örtüşüyor/,
+  },
+  {
+    page: "karsilastirmali-dinler-tarihi", id: "yazma-etiketi-atolyesi",
+    answers: { etiket: "yazi", gerekce: "Örneğin yaprağın neresinden alındığını bilmek isterdim." },
+    invalid: { etiket: "deri", gerekce: "   " }, revision: { etiket: "deri" },
+    evidence: [/OxA-29418/, /MS 568–645 aralığı %95,4/, /Parşömen boş olarak saklandıysa/],
+    revisedEvidence: /laboratuvara giden örneği doğru adlandırıyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -572,6 +600,62 @@ async function checkWorkshop(page, item) {
     await form.locator("[name=rol]").selectOption("oy");
     await submit.click();
     assert.match(await comparison.innerText(), /İkinci haftadaki oy kaydı yorumunu destekliyor/);
+  }
+  if (item.page === "mimarlik-tarihi-ve-yapi") {
+    for (const [count, height] of [["4", /14,87 m yüksekliğinde/], ["6", /9,50 m yüksekliğinde/]]) {
+      await trial.locator(`[data-sutun-sayisi="${count}"]`).click();
+      assert.equal(await page.locator("#tab-oran").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#vtCount").inputValue(), count);
+      assert.equal(await page.locator("#vtOrder").inputValue(), "eustyle");
+      assert.equal(await page.locator("#vtWidth").inputValue(), "18");
+      assert.match(await page.locator("#vtStatus").innerText(), height);
+      assert.ok(await page.locator("#vtSvg").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "bilgi-kurami-ve-sikistirma") {
+    for (const [choice, message, bits, tokens] of [
+      ["ilk", "ABABABABABABABAB", "60 bit", 3], ["ikinci", "AABABBBAABABBAAB", "120 bit", 6],
+    ]) {
+      await trial.locator(`[data-lz-ileti="${choice}"]`).click();
+      assert.equal(await page.locator("#tab-lz").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#zText").inputValue(), message);
+      assert.equal(await page.locator("#zW").inputValue(), "256");
+      assert.equal(await page.locator("#zL").inputValue(), "15");
+      assert.equal(await page.locator("#zAlg").inputValue(), "lz77");
+      assert.equal(await page.locator("#z77").innerText(), bits);
+      assert.equal(await page.locator("#zTokRows tr").count(), tokens);
+      assert.equal(await page.locator("#zH1").innerText(), "16 bit");
+      assert.ok(await page.locator("#zTokCap").evaluate(el => el.closest('[role="region"]') === document.activeElement));
+    }
+  }
+  if (item.page === "uluslararasi-iliskiler") {
+    for (const [button, quota, swings, wins, dummy] of [
+      ["fon-bes", "5", "2", "4 / 8", "Yok"], ["fon-yedi", "7", "0", "2 / 8", "C"],
+    ]) {
+      await trial.locator("#" + button).click();
+      assert.equal(await page.locator("#tab-vt").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#vtPreset").inputValue(), "custom");
+      assert.equal(await page.locator("#vtWeights").inputValue(), "4, 3, 2");
+      assert.equal(await page.locator("#vtQuota").inputValue(), quota);
+      assert.equal(await page.locator("#vtRows tr").last().locator("td:nth-child(4)").innerText(), swings);
+      assert.equal(await page.locator("#vtWin").innerText(), wins);
+      assert.equal(await page.locator("#vtDummy").innerText(), dummy);
+      assert.ok(await page.locator("#vtCaption").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "karsilastirmali-dinler-tarihi") {
+    for (const [year, finding] of [["625", /aralığın içinde/], ["652", /parşömen yazımdan önce saklanmış olabilir/]]) {
+      await trial.locator(`[data-yazim-yili="${year}"]`).click();
+      assert.equal(await page.locator("#tab-metin").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#rcMs").inputValue(), "birmingham");
+      assert.equal(await page.locator("#rcYear").inputValue(), year);
+      assert.match(await page.locator("#rcStatus").innerText(), finding);
+      assert.ok(await page.locator("#rcYear").evaluate(el => el === document.activeElement));
+    }
+    await comparison.getByRole("button", { name: "Yanıtımı düzenle" }).click();
+    await form.locator("[name=etiket]").selectOption("metin");
+    await submit.click();
+    assert.match(await comparison.innerText(), /İlk yazıya geçiriliş için hangi ek kanıtı arardın/);
   }
 }
 
