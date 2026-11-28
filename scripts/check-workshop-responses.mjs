@@ -196,6 +196,32 @@ const workshops = [
     evidence: [/Önce ses · Bir okuma/, /Önce replik · Bir okuma/, /Sesi öne aldın/],
     revisedEvidence: /Sözü öne aldın/,
   },
+  {
+    page: "fotosentez-solunum", id: "los-isik-atolyesi",
+    answers: { sicaklik: "ikisi", gerekce: "Yaprak iki denemede de aynı ışığı alıyor." },
+    invalid: { sicaklik: "serin", gerekce: "   " }, revision: { sicaklik: "serin" },
+    evidence: [/net 0,46 µmol CO₂/, /net 0,58 µmol CO₂/, /20,3 ve 43,3/],
+    revisedEvidence: /Tahminin iki sıcaklıktaki gaz alışverişiyle örtüşüyor/,
+  },
+  {
+    page: "metalurji-ve-malzeme-muhendisligi", id: "sac-serit-atolyesi",
+    answers: { serit: "ikisi", gerekce: "İki şerit de aynı gerilmeye ulaşıyor." }, revision: { serit: "a" },
+    evidence: [/Akma sınırı 144 MPa/, /Akma sınırı 218 MPa/, /Aynı gerilmeyi uyguladın/],
+    revisedEvidence: /Tahminin iki akma sınırıyla örtüşüyor/,
+  },
+  {
+    page: "veritabanlari", id: "odunc-sayimi-atolyesi",
+    answers: { satir: "30", kayit: "32" }, invalid: { satir: "-1", kayit: "2" }, revision: { satir: "32", kayit: "30" },
+    evidence: [/Kitap başına sayıları topladığında 32 çıkar/, /Kitap başına sayıları topladığında 30 çıkar/, /Olasılık ve Bilim Tarihi/, /Tahminin sonuçtan 2 eksik/],
+    revisedEvidence: /Tahminin sorgu toplamıyla örtüşüyor/,
+  },
+  {
+    page: "sosyolojinin-kuruculari", id: "ucuncu-uye-atolyesi",
+    answers: { rol: "araci", dayanak: "Duru bir öneri getirdiğinde diğer iki üyenin ne dediğini dinlerdim." },
+    invalid: { rol: "oy", dayanak: "   " }, revision: { rol: "acik", dayanak: "Bir önerinin kabul edilmesi ile çoğunluk oyunu ayırmak için tutanağa bakardım." },
+    evidence: [/oylamaya gerek kalmadı/, /Karar ikiye bir alındı/, /o karara da uzlaşma der miydin/],
+    revisedEvidence: /Aradığın kanıt hangi notta var/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -500,6 +526,52 @@ async function checkWorkshop(page, item) {
     }
     await page.locator("#yaklasim-sec").selectOption("cehov");
     assert.match(await page.locator("#okuma-metni mark").innerText(), /testere sesi/);
+  }
+  if (item.page === "fotosentez-solunum") {
+    for (const [temperature, net, threshold] of [["25", "0.46", "20.3"], ["35", "−0.58", "43.3"]]) {
+      await trial.locator(`[data-yaprak-sicakligi="${temperature}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-curve");
+      assert.equal(await page.locator("#cI").inputValue(), "30");
+      assert.equal(await page.locator("#cT").inputValue(), temperature);
+      assert.equal(await page.locator("#cA").innerText(), net + " µmol m⁻² s⁻¹");
+      assert.equal(await page.locator("#cIcTh").innerText(), threshold);
+    }
+  }
+  if (item.page === "metalurji-ve-malzeme-muhendisligi") {
+    for (const [strip, grain, stress] of [["a", "100", "144,0 MPa"], ["b", "25", "218,0 MPa"]]) {
+      await trial.locator(`[data-sac-serit="${strip}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-difuzyon");
+      assert.equal(await page.locator("#hpD").inputValue(), grain);
+      assert.equal(await page.locator("#hpNoise").inputValue(), "0");
+      assert.equal(await page.locator("#hpSy").innerText(), stress);
+    }
+  }
+  if (item.page === "veritabanlari") {
+    for (const [query, count, total] of [["satir", "1", 32], ["kayit", "0", 30]]) {
+      await trial.locator(`[data-odunc-sorgusu="${query}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-sql");
+      assert.equal(await page.locator("#sqlPreset").inputValue(), query);
+      const rows = page.locator("#sqlResult tbody tr");
+      assert.equal(await rows.count(), 10);
+      for (const title of ["Olasılık", "Bilim Tarihi"]) {
+        assert.deepEqual(await rows.filter({ hasText: title }).locator("td").allTextContents(), [title, count]);
+      }
+      const counts = await rows.locator("td:last-child").allTextContents();
+      assert.equal(counts.reduce((sum, value) => sum + Number(value), 0), total);
+    }
+  }
+  if (item.page === "sosyolojinin-kuruculari") {
+    await trial.locator("summary").press("Enter");
+    const notes = trial.locator("details[open]");
+    assert.match(await notes.innerText(), /Oylama yapılmadı/);
+    assert.match(await notes.innerText(), /Ela’nın karşı oyu/);
+    await trial.locator("#ucuncu-uye-simmel").click();
+    assert.equal(await page.locator("#arguman-sec").inputValue(), "simmel");
+    assert.match(await page.locator("#argumanlar [data-result]").first().innerText(), /Grup büyüklüğü/);
+    await comparison.getByRole("button", { name: "Yanıtımı düzenle" }).click();
+    await form.locator("[name=rol]").selectOption("oy");
+    await submit.click();
+    assert.match(await comparison.innerText(), /İkinci haftadaki oy kaydı yorumunu destekliyor/);
   }
 }
 

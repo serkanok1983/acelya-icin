@@ -6,6 +6,7 @@
 <title>Fotosentez ve Solunum Laboratuvarı: Enerji, Işık, Proton</title>
 <meta name="description" content="Bir glikozun ATP defterini basamak basamak tut, tek renkli ışıkla oksijen say, ışık eğrisinde kompansasyon noktasını ölç ve mitokondride protonları tek tek izle: fotosentez ve solunum bir enerji muhasebesidir.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .fs-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -175,7 +176,7 @@ body.app-page canvas.fs-chart{aspect-ratio:1.3}
 <section id="panel-curve" role="tabpanel" aria-labelledby="tab-curve" hidden>
 <div class="fs-grid">
 <div>
-<div class="fs-plate"><h2>Net fotosentez – ışık şiddeti</h2>
+<div class="fs-plate"><h2 id="yaprak-isik-egrisi" tabindex="-1">Net fotosentez – ışık şiddeti</h2>
 <canvas class="fs-canvas fs-chart" id="curveChart" role="img" aria-label="Net fotosentez hızının ışık şiddetiyle değişimi: model eğrisi, ölçüm noktaları, kompansasyon ve doygunluk işaretleri, Blackman sınır çizgileri"></canvas>
 <p class="fs-caption">Turkuaz eğri model, noktalar ölçüm turunun okumaları. Kesikli çizgiler Blackman'ın iki sınırıdır: düşük ışıkta αI − R<sub>d</sub>, yüksek ışıkta P<sub>maks</sub> − R<sub>d</sub>. Mavi işaret kompansasyon noktası (net sıfır), turuncu işaret brüt hızın P<sub>maks</sub>'ın 90 %'ına ulaştığı ışık.</p></div>
 <div class="fs-plate"><h2>Aynı yaprak, değişen CO₂</h2>
@@ -272,6 +273,32 @@ body.app-page canvas.fs-chart{aspect-ratio:1.3}
 </div>
 </section>
 
+<section class="workshop-response" id="los-isik-atolyesi" data-lesson-workshop aria-labelledby="los-isik-baslik">
+  <h2 id="los-isik-baslik">Aynı ışıkta yaprak hangi sıcaklıkta CO₂ alır?</h2>
+  <p>Modelde bir yaprağa loş bir lamba tutuyorsun. Yaprağa saniyede metrekare başına 30 µmol foton geliyor. Ortamdaki CO₂ derişimi iki denemede de 420 ppm. Yaprak bu ışıkta her iki sıcaklıkta da fotosentez yapıyor. Peki havayla alışverişinin yönü aynı mı?</p>
+  <div class="workshop-materials">
+    <figure><figcaption>25 °C’de yaprak</figcaption><p>Fotosentez saniyede metrekare başına yaklaşık <strong>1,46 µmol CO₂</strong> bağlıyor. Solunum aynı sürede <strong>1,00 µmol CO₂</strong> açığa çıkarıyor.</p></figure>
+    <figure><figcaption>35 °C’de aynı yaprak</figcaption><p>Lambayı aynı ayarda bırakıyorsun. Dersin modelinde bu sıcaklıkta fotosentez kapasitesi azalıyor, solunumla açığa çıkan CO₂ miktarı iki katına çıkıyor.</p></figure>
+  </div>
+  <form>
+    <label for="yaprak-sicaklik">Yaprak hangi denemede havadan, solunumla geri verdiğinden daha fazla CO₂ alır?</label>
+    <select id="yaprak-sicaklik" name="sicaklik" data-answer-label="Net CO₂ alımı tahminin" required>
+      <option value="">Tahminini seç</option>
+      <option value="serin">Yalnız 25 °C’de</option>
+      <option value="sicak">Yalnız 35 °C’de</option>
+      <option value="ikisi">İki sıcaklıkta da</option>
+      <option value="hicbiri">İkisinde de net alım olmaz</option>
+    </select>
+    <label for="yaprak-gerekce">Fotosentezin bağladığı CO₂ ile solunumun açığa çıkardığı CO₂’yi nasıl karşılaştırdın?</label>
+    <textarea id="yaprak-gerekce" name="gerekce" rows="2" maxlength="800" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve gaz alışverişini karşılaştır</button>
+  </form>
+  <div class="fs-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-yaprak-sicakligi="25">25 °C’yi ışık eğrisinde aç</button>
+    <button type="button" class="app-btn-ghost" data-yaprak-sicakligi="35">35 °C’yi ışık eğrisinde aç</button>
+  </div>
+</section>
+
 <details class="fs-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık noktayla, eksi işareti − ile, binlik ayırıcısız yazılır; çok büyük ve küçük değerler a×10ᵇ biçimindedir; farklar yüzde olarak iki ondalıkla verilir. Sabitler 2019 SI tanım değerleridir: h = 6.62607015×10⁻³⁴ J·s, c = 299792458 m/s, N<sub>A</sub> = 6.02214076×10²³ mol⁻¹, e = 1.602176634×10⁻¹⁹ C; F = eN<sub>A</sub>, R = k<sub>B</sub>N<sub>A</sub>. Aşağıdaki kaynaklar açılıp okundu. Kaynakta bulunmayan değerler (pigment oranları, eğri biçimleri, ışık eğrisi katsayıları, simülasyon hız sabitleri, ΔpH = 0.5) öğretim değeridir ve sayfada öyle yazılıdır.</p>
 <ul>
@@ -285,6 +312,7 @@ body.app-page canvas.fs-chart{aspect-ratio:1.3}
 <li><a href="https://en.wikipedia.org/wiki/Photosynthetic_efficiency">Wikipedia · Photosynthetic efficiency</a>: bir CO₂ için 8 (ya da daha fazla) foton, bir mol CO₂'yi glikoza çevirmek için 114 kcal.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -621,6 +649,49 @@ document.addEventListener('keydown',ev=>{if(ev.target.closest('input,select,butt
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 new ResizeObserver(()=>draw()).observe(document.querySelector('main'));
 for(const t of tabs)setValues(defaults[t]);resetPhoton();resetETC();tab('ledger');requestAnimationFrame(frame);
+
+const leafTrial = $('los-isik-atolyesi');
+const dimLight = { ...defaults.curve, cI: 30, cStep: '25' };
+const formatReading = (value, digits) => value.toLocaleString('tr-TR', {
+  minimumFractionDigits: digits, maximumFractionDigits: digits,
+});
+window.AcelyaWorkshopResponse.mount(leafTrial, {
+  compare({ sicaklik }) {
+    const readings = [25, 35].map(temperature => {
+      const capacity = K.pmax(dimLight.cCO2, temperature);
+      const respiration = K.rdark(dimLight.cRd25, temperature);
+      const gross = K.gross(dimLight.cI, dimLight.cAlpha, dimLight.cTheta, capacity);
+      const threshold = K.compensation(dimLight.cAlpha, dimLight.cTheta, capacity, respiration);
+      return { temperature, respiration, gross, net: gross - respiration, threshold };
+    });
+    const feedback = {
+      serin: 'Tahminin iki sıcaklıktaki gaz alışverişiyle örtüşüyor.',
+      sicak: '35 °C’de hızlanan solunum, bu ışıkta fotosentezin bağladığından daha çok CO₂ açığa çıkarıyor.',
+      ikisi: 'İki sıcaklıkta da fotosentez sürüyor. Yalnız 25 °C’de fotosentezin bağladığı CO₂ solunumla verileni aşıyor.',
+      hicbiri: '25 °C’de yaprağın bağladığı CO₂, solunumun havaya geri verdiğinden fazla.',
+    };
+    const rows = readings.map(({ temperature, respiration, gross, net }) => ({
+      label: temperature + ' °C · Modelin gaz alışverişi',
+      text: 'Yaprak saniyede metrekare başına ' + formatReading(gross, 2) + ' µmol CO₂ bağlıyor, ' +
+        formatReading(respiration, 2) + ' µmol CO₂ açığa çıkarıyor. Bu koşulda yaprak net ' +
+        formatReading(Math.abs(net), 2) + ' µmol CO₂ ' + (net > 0 ? 'alıyor.' : 'veriyor.'),
+    }));
+    rows.push({
+      label: 'Işık telafi noktası',
+      text: feedback[sicaklik] + ' İki hızın dengelendiği ışık şiddetleri sırasıyla ' +
+        readings.map(row => formatReading(row.threshold, 1)).join(' ve ') +
+        ' µmol foton m⁻² s⁻¹. Lambanın verdiği 30 bu iki eşiğin arasında. Her eğride ışığı değiştirerek net hızın nerede işaret değiştirdiğini sınayabilirsin.',
+    });
+    return rows;
+  },
+});
+for (const button of leafTrial.querySelectorAll('[data-yaprak-sicakligi]')) {
+  button.addEventListener('click', () => {
+    setValues({ ...dimLight, cT: Number(button.dataset.yaprakSicakligi) });
+    tab('curve');
+    $('yaprak-isik-egrisi').focus();
+  });
+}
 })();</script>
 </body>
 </html>

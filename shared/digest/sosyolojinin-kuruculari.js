@@ -35,6 +35,7 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#ucuncu-uye-atolyesi'>Üçüncü üye kararı nasıl değiştirdi?</a> Okul radyosunun iki haftalık kararını yorumla. Ardından aradığın kanıtı konuşma ve oy notlarıyla karşılaştır.",
     "experiments": [
       {
         "title": "Durkheim ve toplumsal olgu",

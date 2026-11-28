@@ -6,6 +6,7 @@
 <title>Malzeme Bilimi: Faz Diyagramı, Çekme Deneyi ve Difüzyon</title>
 <meta name="description" content="Demir–karbon diyagramında bir noktayı sürükle ve kaldıraç kuralıyla faz oranlarını oku; bir çekme deneyini akmadan boyun vermeye izle; karbonun çeliğe yayılmasını sonlu farklarla çözüp hata fonksiyonuyla karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .mm-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -215,7 +216,7 @@ body.app-page canvas.mm-strip{aspect-ratio:3}
 </aside>
 </div>
 
-<h2 class="mm-sub">C · Hall–Petch: taneyi küçült, akmayı yükselt</h2>
+<h2 class="mm-sub" id="tane-boyutu-baslik" tabindex="-1">C · Hall–Petch: taneyi küçült, akmayı yükselt</h2>
 <div class="mm-grid">
 <div>
 <div class="mm-plate"><h2>σ_akma – d<sup>−1/2</sup> doğrusu</h2>
@@ -245,6 +246,33 @@ body.app-page canvas.mm-strip{aspect-ratio:3}
 </div>
 </section>
 
+<section class="workshop-response" id="sac-serit-atolyesi" data-lesson-workshop aria-labelledby="sac-serit-baslik">
+  <h2 id="sac-serit-baslik">Yük kalkınca hangi sac şerit uzun kalır?</h2>
+  <p>Metal kutu üreten bir atölyede iki sac şeridi boyuna çekip bırakıyorsun. Çeliğin bileşimi, şeritlerin başlangıç boyu ve kesiti aynı. Mikroskopta çeliği oluşturan kristal tanelerinin boyutları farklı çıkıyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>A şeridi</figcaption><p>Ortalama tane çapı <strong>100 µm</strong>.</p></figure>
+    <figure><figcaption>B şeridi</figcaption><p>Ortalama tane çapı <strong>25 µm</strong>.</p></figure>
+  </div>
+  <p>İki şeritte de çekme gerilmesini 180 MPa düzeyine çıkarıp sıfıra indiriyorsun. Akma sınırı aşılırsa uzamanın bir kısmı kalıcı olur. Modelde bu sınır, 70 MPa’lık bir taban değere tane sınırlarının katkısı eklenerek bulunur. 100 µm çapta bu katkı 74 MPa’dır. Tane çapı dörtte birine inince katkı iki katına çıkar.</p>
+  <form>
+    <label for="sac-serit-secim">Yükü kaldırınca hangi şerit başlangıçtakinden daha uzun kalır?</label>
+    <select id="sac-serit-secim" name="serit" required data-answer-label="Şerit tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="a">Yalnız A şeridi</option>
+      <option value="b">Yalnız B şeridi</option>
+      <option value="ikisi">Her iki şerit</option>
+      <option value="hicbiri">Hiçbiri</option>
+    </select>
+    <label for="sac-serit-gerekce">İki şeridin akma sınırını uyguladığın gerilmeyle nasıl karşılaştırdın?</label>
+    <textarea id="sac-serit-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve akma sınırlarını karşılaştır</button>
+  </form>
+  <div class="mm-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-sac-serit="a">A şeridini tane boyutu grafiğinde aç</button>
+    <button type="button" class="app-btn-ghost" data-sac-serit="b">B şeridini tane boyutu grafiğinde aç</button>
+  </div>
+</section>
+
 <details class="mm-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Faz diyagramı: değişmez noktalar çizelgeden alındı (ötektoid 0,76 % C / 727 °C; ötektik 4,30 % C / 1148 °C; ferritte en çok 0,022 % C; sementit 6,70 % C; peritektik 0,16 % C / 1493 °C; saf demir 912, 1394 ve 1538 °C; ostenitte en çok 2,14 % C). Sınır eğrileri bu noktalar arasında doğru parçası alındı: gerçek A₃ ve A_cm eğrileri hafifçe eğridir, ara sıcaklıklarda okunan bileşimler onda bir puan mertebesinde sapabilir. Peritektik köşe (δ fazı) çözülmez. Sementitin sıvılaşma eğrisinin sağ ucu (1227 °C) şematiktir; ferritin 727 °C altındaki çözünürlük sınırı 0 °C'de 0,005 % değerine doğrusal iner. Sayı biçimi: ondalık virgül, binlik ayırıcı yok.</p>
 <p>Çekme modeli: malzeme değerleri (E, K, n, kopma uzaması) gerçek bir standarttan değil, tipik büyüklükleri taşıyan öğretim değerleridir. Boyundan sonraki mühendislik eğrisi, en büyük gerilmeden onun 0,8 katına inen şematik bir paraboldür. Difüzyon: çiftlerin D₀ ve Q değerleri aşağıdaki problem setinde verilen sayılardır; γ-Fe içinde karbon değeri (2,3 × 10⁻⁵ m²/s; 148 kJ/mol) Callister'in Tablo 5.2'sine dayanan ders slaytlarında bu sayılarla geçer; problem seti de aynı tabloya gönderme yapar, ama tablonun kendisi açılmadığı için değer öğretim değeri olarak etiketlendi.</p>
@@ -255,6 +283,7 @@ body.app-page canvas.mm-strip{aspect-ratio:3}
 <li><a href="https://faculty.ksu.edu.sa/sites/default/files/ex._chapter_5.pdf">Callister, Materials Science and Engineering (7. baskı), 5. bölüm soruları</a> — difüzyon çiftlerinin D₀ ve Q değerleri.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -575,7 +604,7 @@ const tabs=['faz','cekme','difuzyon'];
 function tab(name){if(active==='cekme'&&name!=='cekme'&&anim.prog<1)stopAnim();active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 $('arrPair').innerHTML=MalzemeLab.PAIRS.map(p=>'<option value="'+p.id+'">'+p.name+(p.sourced?'':' · öğretim değeri')+'</option>').join('');
-for(const e of document.querySelectorAll('input,select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{
  if(e.id==='fazC'||e.id==='fazT'){if(num('fazC')>2.2)$('fazZoom').value='tum';}
  if(e.id==='cekMat'&&MATS[e.value])Object.entries(MATS[e.value]).forEach(([id,x])=>{$(id).value=x;});
  if(['cekE','cekK','cekN','cekEf'].includes(e.id)){const m=Object.entries(MATS).find(([,v])=>Object.entries(v).every(([id,x])=>Math.abs(num(id)-x)<1e-9));$('cekMat').value=m?m[0]:'ozel';}
@@ -596,6 +625,38 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button
 new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
+
+const stripTrial = $('sac-serit-atolyesi');
+const grainSizes = { a: 100, b: 25 };
+const stripModel = { hpS0: 70, hpK: 0.74, hpNoise: 0 };
+const testStress = 180;
+window.AcelyaWorkshopResponse.mount(stripTrial, {
+  compare({ serit }) {
+    const results = Object.entries(grainSizes).map(([id, diameter]) => {
+      const limit = MalzemeLab.hallPetch(stripModel.hpS0, stripModel.hpK, diameter);
+      const margin = fmt(Math.abs(testStress - limit), 0) + ' MPa';
+      const outcome = testStress > limit
+        ? 'Uygulanan gerilme bu sınırın ' + margin + ' üzerinde. Şerit ilk boyundan daha uzun kalır.'
+        : 'Uygulanan gerilme bu sınırın ' + margin + ' altında. Yük kalkınca şerit ilk boyuna döner.';
+      return { label: id.toUpperCase() + ' şeridi · ' + diameter + ' µm', text: 'Akma sınırı ' + fmt(limit, 0) + ' MPa. ' + outcome };
+    });
+    const feedback = {
+      a: 'Tahminin iki akma sınırıyla örtüşüyor.',
+      b: 'B şeridindeki küçük taneler akmanın başlaması için gereken gerilmeyi yükseltiyor.',
+      ikisi: 'Aynı gerilmeyi uyguladın. Bu gerilme iri taneli şeridin akma sınırını aşarken ince taneli şerit elastik kalıyor.',
+      hicbiri: 'A şeridinin akma sınırı çekme sırasında aşıldı. Yükü kaldırdığında uzamanın elastik kısmı geri döner.',
+    };
+    results.push({ label: 'Tahminindeki sınırı sına', text: feedback[serit] + ' Grafikte tane çapını değiştir. 180 MPa hangi çapta akma sınırına en çok yaklaşıyor?' });
+    return results;
+  },
+});
+for (const button of stripTrial.querySelectorAll('[data-sac-serit]')) {
+  button.addEventListener('click', () => {
+    values({ ...stripModel, hpD: grainSizes[button.dataset.sacSerit] });
+    if (active !== 'difuzyon') tab('difuzyon');
+    $('tane-boyutu-baslik').focus();
+  });
+}
 })();
 </script>
 </body>

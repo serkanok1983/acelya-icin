@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Veritabanları: İlişkisel Model, Sorgular ve İndeksler</title><meta name="description" content="Gerçek bir SQL alt kümesini dört tablo üzerinde çalıştır, planını ilişkisel cebirle gör; B+ağacına anahtar ekleyip sil, bölünmeleri say; fonksiyonel bağımlılıklardan aday anahtarları ve normal formları hesapla; iki işlemin çizelgesini karıştırıp serileştirilebilirliğini sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Veritabanları: İlişkisel Model, Sorgular ve İndeksler</title><meta name="description" content="Gerçek bir SQL alt kümesini dört tablo üzerinde çalıştır, planını ilişkisel cebirle gör; B+ağacına anahtar ekleyip sil, bölünmeleri say; fonksiyonel bağımlılıklardan aday anahtarları ve normal formları hesapla; iki işlemin çizelgesini karıştırıp serileştirilebilirliğini sına."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .db-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.db-tabs button{flex:1;padding:14px 8px;font:inherit;font-size:.86rem}.db-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent);color:var(--text)}
 .db-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px;align-items:start;margin-bottom:20px}.db-grid>*{min-width:0}
 .db-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:18px;display:grid;gap:14px}.db-panel h2,.db-plate h2,.db-bottom h2{font-size:1.02rem;margin:0}
@@ -116,12 +116,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <p class="db-note">Tablo, SQL standardının tanımını PostgreSQL 18 belgelerindeki Tablo 13.1'in aktardığı biçimiyle verir. Kayıp güncelleme bu tabloda ayrı bir sütun değildir; hiçbir seri sırayla açıklanamadığı için bir serileştirme aykırılığıdır.</p>
 </section>
 
+<section class="workshop-response" id="odunc-sayimi-atolyesi" data-lesson-workshop aria-labelledby="odunc-sayimi-baslik">
+  <h2 id="odunc-sayimi-baslik">İki sorgu kaç ödünç işlemi sayar?</h2>
+  <p>Kütüphanede 10 kitap ve bugüne kadar yapılmış 30 ödünç işlemi var. Olasılık ve Bilim Tarihi hiç ödünç alınmamış. Kütüphaneci, hiç alınmayanlar da listede kalacak şekilde her kitabın kaç kez ödünç verildiğini görmek istiyor.</p>
+  <p>İki sorgu da kitapları ödünç kayıtlarıyla <code>LEFT JOIN</code> kullanarak eşleştiriyor ve kitaba göre grupluyor. Eşleşme bulunmayınca kitap sonuçta kalıyor, o satırdaki ödünç numarası (<code>o.id</code>) ise <code>NULL</code> oluyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>A sorgusu · Satır sayısı</figcaption><p><code>COUNT(*)</code> her kitap için gruptaki satırları sayıyor.</p></figure>
+    <figure><figcaption>B sorgusu · Ödünç numarası sayısı</figcaption><p><code>COUNT(o.id)</code> her kitap için dolu ödünç numaralarını sayıyor.</p></figure>
+  </div>
+  <form>
+    <label for="odunc-satir">A sorgusunda 10 kitabın sayılarını toplarsan kaç çıkar?</label>
+    <input id="odunc-satir" name="satir" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="4" required data-answer-label="COUNT(*) için tahminin">
+    <label for="odunc-kayit">B sorgusunda aynı toplam kaç çıkar?</label>
+    <input id="odunc-kayit" name="kayit" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="4" required data-answer-label="COUNT(o.id) için tahminin">
+    <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve iki sonucu karşılaştır</button>
+  </form>
+  <div class="db-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-odunc-sorgusu="satir">A sorgusunu SQL alanında aç</button>
+    <button type="button" class="app-btn-ghost" data-odunc-sorgusu="kayit">B sorgusunu SQL alanında aç</button>
+  </div>
+</section>
+
 <details class="db-sources"><summary>Başvuru notu, model sınırları ve kaynaklar</summary>
 <h2>İlişkisel olan ve olmayan depolar</h2><p>İlişkisel model veriyi tablolarda (ilişkilerde) tutar, satırları anahtarlarla tanımlar ve sorguyu bildirimsel bir dille sorar; şema önceden belirlenir, birleştirme (JOIN) modelin parçasıdır. Belge depoları iç içe belgeler (çoğunlukla JSON benzeri) saklar; birlikte okunan veri tek belgede durur, belgeler arası birleştirme ve çok belgeli tutarlılık sisteme göre değişir. Anahtar-değer depoları yalnız “anahtarı ver, değeri al” işlemini sunar; değer sistem için opaktır, sorgu yeteneği dardır, yatay bölme kolaydır. Çizge depoları düğümleri ve kenarları doğrudan saklar; komşudan komşuya yürüyen sorgular, ilişkisel modelde art arda birleştirme gerektirirken burada kenar izlemeye dönüşür. Bunlar veri modelleridir, üstünlük sıralaması değildir; aynı sistem birden çok modeli sunabilir ve hangi modelin uygun olduğu veriye ve sorgulara bağlıdır.</p>
 <h2>CAP teoremi, tam ifadesiyle</h2><p>Gilbert ve Lynch'in 2002'de kanıtladığı sonuç şunu söyler: iletilerin kaybolabildiği eşzamansız bir ağda, bir okuma/yazma nesnesi için hem <em>erişilebilirliği</em> (çökmemiş bir düğüme gelen her istek bir yanıt alır) hem de <em>atomik tutarlılığı</em> (her okuma en son yazılanı görür; işlemler tek kopya varmış gibi sıralanabilir) her çalışmada birlikte sağlayan bir algoritma yoktur. Ağ bölünmesi seçilen bir özellik değil, katlanılan bir arızadır: bölünme sürerken sistem ya bazı istekleri yanıtsız bırakır ya da eski veri döndürebilir. Bölünme yokken teorem ikisinin birlikte sağlanmasını yasaklamaz. Buradaki “tutarlılık”, ACID'deki C (bütünlük kısıtlarının korunması) ile aynı kavram değildir.</p>
 <h2>Bu sayfanın sınırları</h2><p>SQL motoru bir öğretim motorudur: alt sorgu, pencere işlevi, veri değiştirme, sorgu iyileştirme ve tip dönüşümü yoktur; sayaçlar disk sayfalarını değil satır ve düğüm erişimlerini sayar. B+ağacı bellekte yaşar; gerçek indekslerde düğüm bir sayfadır, yaprak doluluğu ve bölünme kuralları sistemden sisteme değişir (yaprakların çift yönlü zincirlenmesi, ertelenmiş birleştirme gibi). Normal form sınamaları yalnız yazdığın fonksiyonel bağımlılıkları bilir; çok değerli bağımlılıklar ve 4NF kapsam dışıdır. İşlem bölümü çakışma-serileştirilebilirliği sınar; görünüm-serileştirilebilirlik, kilitlenme ve anlık görüntü yalıtımı (snapshot isolation) ele alınmaz. Sayılar Türkçe biçimde yazılır: ondalık ayırıcı virgül, binlik ayırıcı nokta; SQL sonuç tablosundaki tam sayılar (yıl, kimlik) ayırıcısız gösterilir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <h2>Kaynaklar</h2><ul><li><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL 18 belgeleri · 13.2 Transaction Isolation</a> — Tablo 13.1: SQL standardının dört yalıtım düzeyi ve izin verilen olgular; kirli okuma, yinelenemeyen okuma, hayalet okuma ve serileştirme aykırılığı tanımları (11 Kasım 2026'da açıldı).</li><li><a href="https://en.wikipedia.org/wiki/CAP_theorem">Wikipedia · CAP theorem</a> — tutarlılık, erişilebilirlik ve bölünme dayanıklılığı tanımları; Gilbert ve Lynch'in 2002 kanıtı (11 Kasım 2026'da açıldı).</li><li><a href="https://en.wikipedia.org/wiki/Isolation_(database_systems)">Wikipedia · Isolation (database systems)</a> — okuma olguları ve yalıtım düzeyleri çizelgesi (11 Kasım 2026'da açıldı).</li><li><a href="https://www.postgresql.org/docs/current/queries-order.html">PostgreSQL 18 belgeleri · 7.5 Sorting Rows (ORDER BY)</a> ve <a href="https://www.sqlite.org/datatype3.html">SQLite · Datatypes In SQLite</a> (bölüm 4.1, 6 ve 7) — NULL'ın sıralamadaki yeri: PostgreSQL'de varsayılan olarak her değerden büyük, SQLite'ta her değerden küçük; SQLite'ın varsayılan BINARY karşılaştırması (11 Kasım 2026'da açıldı).</li></ul><p>B+ağacı kuralları, kapanış, aday anahtar, BCNF ayrışımı, 3NF sentezi, tablo (chase) sınaması ve öncelik grafiği ders kitaplarındaki standart tanımlarla yazılmış; doğrulukları <code>scripts/check-g-veritabanlari.mjs</code> içindeki bağımsız kaba kuvvet başvurularıyla sınanır.</p></details>
-</main><script>
+</main><script src="shared/workshop-response.js"></script><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 const DbLab=(()=>{
@@ -556,6 +577,17 @@ function palette(){const light=document.documentElement.dataset.theme==='light';
 
 /* ---------------- 01 · SQL ---------------- */
 const db=K.createDb(4);
+const loanCounts = [
+  { id: 'satir', label: 'A sorgusu · COUNT(*)', expression: 'COUNT(*)' },
+  { id: 'kayit', label: 'B sorgusu · COUNT(o.id)', expression: 'COUNT(o.id)' },
+];
+function loanCountQuery(expression) {
+  return `SELECT k.baslik, ${expression} AS adet
+FROM kitaplar k
+LEFT JOIN odunc o ON k.id = o.kitap_id
+GROUP BY k.id, k.baslik
+ORDER BY k.id`;
+}
 const SQL_PRESETS=[
 ['join','İki JOIN: şu an ödünçte olan kitaplar',"SELECT g.ad, k.baslik, o.verilis\nFROM odunc o\nJOIN ogrenciler g ON g.id = o.ogrenci_id\nJOIN kitaplar k ON k.id = o.kitap_id\nWHERE o.iade IS NULL\nORDER BY o.verilis"],
 ['all','Bütün öğrenciler',"SELECT * FROM ogrenciler"],
@@ -569,7 +601,8 @@ const SQL_PRESETS=[
 ['agg','Kümeleme işlevleri',"SELECT tur, COUNT(*) AS kitap, COUNT(yil) AS yili_bilinen, MIN(yil) AS en_eski, AVG(yil) AS ortalama\nFROM kitaplar\nGROUP BY tur\nORDER BY tur"],
 ['distinct','DISTINCT, LIKE, IN, LIMIT',"SELECT DISTINCT yazar\nFROM kitaplar\nWHERE baslik LIKE '%i%' AND tur IN ('bilgisayar', 'matematik')\nORDER BY yazar\nLIMIT 3"],
 ['point','Tek kayıt: indeksi dene',"SELECT * FROM odunc WHERE id = 17"],
-['fk','Yabancı anahtarla arama: indeksi dene',"SELECT o.id, o.verilis, k.baslik\nFROM odunc o\nJOIN kitaplar k ON k.id = o.kitap_id\nWHERE o.ogrenci_id = 7"]];
+['fk','Yabancı anahtarla arama: indeksi dene',"SELECT o.id, o.verilis, k.baslik\nFROM odunc o\nJOIN kitaplar k ON k.id = o.kitap_id\nWHERE o.ogrenci_id = 7"],
+...loanCounts.map(({ id, label, expression }) => [id, label, loanCountQuery(expression)])];
 function cell(v){return v===null?'<span class="db-null">NULL</span>':typeof v==='number'?(Number.isInteger(v)?String(v):v.toLocaleString('tr-TR',{maximumFractionDigits:3,useGrouping:false})):esc(v);}
 function renderTables(){$('sqlTables').innerHTML=Object.entries(db.tables).map(([name,t])=>'<div class="db-table-wrap" tabindex="0" role="region" aria-label="'+name+' tablosu"><table class="db-table"><caption><strong>'+name+'</strong> · '+t.rows.length+' satır</caption><thead><tr>'+t.cols.map(c=>'<th scope="col">'+(c.pk?'<u>'+c.n+'</u>':c.n)+(c.fk?' → '+c.fk:'')+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(v=>'<td>'+cell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('');
   const tv=['D','Y','B'],val={D:true,Y:false,B:null},name=v=>v===true?'D':v===false?'Y':'B',rows=[];
@@ -801,5 +834,37 @@ $('txTimeline').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')X
 $('normReset').onclick=normDefaults;
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary,[tabindex="0"]')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)resets[active]();});
 renderTables();sqlDefaults();treeDefaults();normDefaults();
+
+const loanTrial = $('odunc-sayimi-atolyesi');
+window.AcelyaWorkshopResponse.mount(loanTrial, {
+  compare(answers) {
+    const comparisons = [];
+    for (const { id, label, expression } of loanCounts) {
+      const { rows } = db.run(loanCountQuery(expression));
+      const total = rows.reduce((sum, [, count]) => sum + count, 0);
+      const difference = Number(answers[id]) - total;
+      const feedback = difference === 0 ? 'Tahminin sorgu toplamıyla örtüşüyor.'
+        : 'Tahminin sonuçtan ' + Math.abs(difference) + (difference > 0 ? ' fazla.' : ' eksik.');
+      comparisons.push({ label, text: 'Kitap başına sayıları topladığında ' + total + ' çıkar. ' + feedback });
+      if (id === 'kayit') {
+        const unborrowed = rows.filter(([, count]) => count === 0).map(([title]) => title);
+        comparisons.push({
+          label: 'Farkı hangi kitaplar yarattı?',
+          text: unborrowed.join(' ve ') + ' için eşleşen ödünç kaydı yok. LEFT JOIN her birini bir satırla temsil ediyor. A sorgusu bu kitapların her birine 1, B sorgusu ise 0 yazdı. Ödünç verilen kitaplarda iki sayı birbirine eşit.',
+        });
+      }
+    }
+    return comparisons;
+  },
+});
+for (const button of loanTrial.querySelectorAll('[data-odunc-sorgusu]')) {
+  button.addEventListener('click', () => {
+    tab('sql');
+    const preset = $('sqlPreset');
+    preset.value = button.dataset.oduncSorgusu;
+    preset.dispatchEvent(new Event('change'));
+    $('sqlText').focus();
+  });
+}
 new ResizeObserver(redraw).observe(document.querySelector('.app-content'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();</script></body></html>

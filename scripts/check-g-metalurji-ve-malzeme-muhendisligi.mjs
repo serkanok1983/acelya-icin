@@ -192,7 +192,7 @@ if (process.argv.includes('--browser')) {
       // Erişilebilirlik: her denetimin etiketi, tuvallerin rolü, canlı okumalar
       eq(await page.evaluate(() => [...document.querySelectorAll('main input, main select')].filter((e) => !document.querySelector(`label[for="${e.id}"]`)).map((e) => e.id).join()), '', 'etiketsiz denetim');
       eq(await page.evaluate(() => [...document.querySelectorAll('main canvas')].filter((c) => c.getAttribute('role') !== 'img' || !c.getAttribute('aria-label')).length), 0);
-      eq(await page.evaluate(() => document.querySelectorAll('main canvas').length), 8); eq(await page.evaluate(() => document.querySelectorAll('main [role=status]').length), 5);
+      eq(await page.evaluate(() => document.querySelectorAll('main canvas').length), 8); eq(await page.evaluate(() => document.querySelectorAll('[role=tabpanel] [role=status]').length), 5);
       eq(await page.evaluate(() => Object.isFrozen(MalzemeLab) && !Object.getOwnPropertyDescriptor(window, 'MalzemeLab').writable), true);
       // 01 · Faz diyagramı
       await has('fazCOut', '0,40 % C'); await has('fazTOut', '750 °C'); await has('fazAlan', 'α (ferrit) + γ (ostenit)'); await has('fazUc', 'α: 0,019 % C · γ: 0,67 % C'); await has('fazOran', 'α: 41,1 % · γ: 58,9 %'); await has('mikroOzet', 'Perlit: 51,2 % · ön-ötektoid ferrit: 48,8 %');
