@@ -46,7 +46,7 @@ window.ACELYA_DIGEST["koch-kar-tanesi"] = {
     },
   ],
   lab: {
-    intro: "Üç sekmenin ayarları bağımsızdır. <strong>Yap ve ölç</strong> gerçek köşelerden uzunluk ve alan hesaplar; <strong>Limite yaklaş</strong> büyük n için yalnız bağıntıları değerlendirir; <strong>Ölçeği değiştir</strong> sabit bir açık eğrinin ölçümünü inceltir. Her sekmenin kendi sıfırlama düğmesi vardır. Değerleri kartlardan ve açılır sayısal tablolardan okuyabilirsin.",
+    intro: "<a href='#iki-cetvel-atolyesi'>Hangi kıyı daha uzun ölçülür?</a> Aynı uzunluğu veren iki çizim için tahminini kaydet, ardından daha ince cetvelle köşeleri izle. Üç sekmenin ayarları bağımsızdır. <strong>Yap ve ölç</strong> gerçek köşelerden uzunluk ve alan hesaplar; <strong>Limite yaklaş</strong> büyük n için yalnız bağıntıları değerlendirir; <strong>Ölçeği değiştir</strong> sabit bir açık eğrinin ölçümünü inceltir. Her sekmenin kendi sıfırlama düğmesi vardır. Değerleri kartlardan ve açılır sayısal tablolardan okuyabilirsin.",
     experiments: [
       {
         title: "Küçülen parçaların büyüyen toplamı",

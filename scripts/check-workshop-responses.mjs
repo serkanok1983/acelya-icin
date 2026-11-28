@@ -390,6 +390,34 @@ const workshops = [
     evidence: [/Dadı 10\. parçada yara izini tanır/, /av 11\. parçada anlatılır/, /Av 1\. sırada, tanıma 10\. sırada/, /Yorumunda saraydaki bekleyişi öne çıkardın/],
     revisedEvidence: /Yorumunun merkezinde dadının tanıklığı var/,
   },
+  {
+    page: "koch-kar-tanesi", id: "iki-cetvel-atolyesi",
+    answers: { kiyi: "ikisi", gerekce: "İki kıyıda da daha çok ölçüm parçası gerekecek." },
+    invalid: { kiyi: "b", gerekce: "   " }, revision: { kiyi: "b" },
+    evidence: [/1 cm’lik cetvelle 16 parça, 16 cm/, /İnce cetvelle 48 parça, 16 cm/, /İnce cetvelle 64 parça, 21,33 cm/, /A’da 1 cm’lik düzlüğü üçe bölmek/],
+    revisedEvidence: /Tahminin iki ölçümle örtüşüyor/,
+  },
+  {
+    page: "kontrol-kurami", id: "pikap-hizi-atolyesi",
+    answers: { ayar: "ikisi", gerekce: "İki pikap da hız farkını ölçüyor." },
+    invalid: { ayar: "pi", gerekce: "   " }, revision: { ayar: "pi" },
+    evidence: [/33,75 dev\/dk/, /29,25 dev\/dk/, /45,00 dev\/dk/, /İki ayar da tablanın hızını ölçüyor/],
+    revisedEvidence: /PI ayarını seçmen hız kaydıyla örtüşüyor/,
+  },
+  {
+    page: "turkcenin-ses-yapisi", id: "ikinci-hece-atolyesi",
+    answers: { kalan: "ikisi", gerekce: "İki kök de aynı seslerle bitiyor." },
+    invalid: { kalan: "burun", gerekce: "   " }, revision: { kalan: "burun" },
+    evidence: [/burun → burnu \(bur-nu, 2 hece\)/, /oyun → oyunu \(o-yu-nu, 3 hece\)/, /-rnu/, /İki kökün sonu aynı/],
+    revisedEvidence: /Tahminin iki sözcüğün hece sayısıyla örtüşüyor/,
+  },
+  {
+    page: "spektroskopi-beer-lambert", id: "iki-filtre-atolyesi",
+    answers: { cift: "esit", gerekce: "Filtrelerin aralığı aynı." },
+    invalid: { cift: "a", gerekce: "   " }, revision: { cift: "a" },
+    evidence: [/A kartı · 430 ve 630 nm/, /Sarı boyada 0,117 µmol\/L, mavi boyada 0,094 µmol\/L/, /B kartı · 490 ve 690 nm/, /Sarı boyada 0,558 µmol\/L, mavi boyada 0,764 µmol\/L/, /İki kartta da filtre aralığı 200 nm/],
+    revisedEvidence: /A kartı için tahminin iki boyanın ölçümleriyle örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -1066,6 +1094,57 @@ async function checkWorkshop(page, item) {
     }
     assert.equal(await page.locator("#oDisc").innerText(), "0 / 65");
     assert.equal(await page.locator("#oAna").innerText(), "6 parça (6 dış)");
+  }
+  if (item.page === "koch-kar-tanesi") {
+    for (const [coast, step, pieces, total] of [["a", "2", "48", "16,0000"], ["b", "3", "64", "21,3333"]]) {
+      await trial.locator('[data-kiyi="' + coast + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-ruler").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#curveN").inputValue(), step);
+      assert.equal(await page.locator("#measureM").inputValue(), "3");
+      assert.equal(await page.locator("#rulerCount").innerText(), pieces);
+      assert.equal(await page.locator("#rulerMeasured").innerText(), total + " / " + total);
+      assert.ok(await page.locator("#rulerStatus").evaluate(el => el === document.activeElement));
+      await page.locator("#measureM").press("ArrowLeft");
+      assert.equal(await page.locator("#rulerCount").innerText(), "16");
+      assert.equal(await page.locator("#rulerMeasured").innerText(), "16,0000 / " + total);
+    }
+  }
+  if (item.page === "kontrol-kurami") {
+    for (const [mode, ki, error, theory] of [["p", "0", "0,3500", "0,3500"], ["pi", "0.8", "8,343 × 10⁻⁷", "0"]]) {
+      await trial.locator('[data-pikap-ayari="' + mode + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-pd").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#pdPlant").inputValue(), "fopdt");
+      assert.equal(await page.locator("#pdKi").inputValue(), ki);
+      assert.equal(await page.locator("#pdEssPost").innerText(), error);
+      assert.equal(await page.locator("#pdEssPostTh").innerText(), theory);
+      assert.ok(await page.locator("#pikap-hata-olcumu").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "turkcenin-ses-yapisi") {
+    for (const [root, form, syllables, intact] of [["burun", "burnu", "bur-nu", "burunu"], ["oyun", "oyunu", "o-yu-nu", "oyunu"]]) {
+      await trial.locator('[data-hece-koku="' + root + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-engine").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#egWord").inputValue(), root);
+      assert.equal(await page.locator("#egCase").inputValue(), "ACC");
+      assert.equal(await page.locator("#egForm").innerText(), form);
+      assert.equal(await page.locator("#egSyl").innerText(), syllables);
+      const rule = page.locator("#rule-drop");
+      assert.ok(await rule.evaluate(el => el === document.activeElement));
+      assert.ok(await rule.isChecked());
+      await rule.press("Space");
+      assert.equal(await page.locator("#egForm").innerText(), intact);
+    }
+  }
+  if (item.page === "spektroskopi-beer-lambert") {
+    for (const [card, l1, l2, yellow, blue] of [["a", "430", "630", "0,117 / 0,120", "0,094 / 0,094"], ["b", "490", "690", "0,558 / 0,571", "0,764 / 0,766"]]) {
+      await trial.locator('[data-filtre-karti="' + card + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-uv").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#mxL1").inputValue(), l1);
+      assert.equal(await page.locator("#mxL2").inputValue(), l2);
+      assert.equal(await page.locator("#mxSY").innerText(), yellow);
+      assert.equal(await page.locator("#mxSB").innerText(), blue);
+      assert.ok(await page.locator("#mxStatus").evaluate(el => el === document.activeElement));
+    }
   }
 }
 

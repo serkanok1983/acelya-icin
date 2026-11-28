@@ -6,6 +6,7 @@
 <title>Spektroskopi ve Beer–Lambert Yasası: Absorbans, Kalibrasyon, UV–Vis ve IR</title>
 <meta name="description" content="Bir çözeltinin içinden geçen ışığı saymak, içinde ne kadar madde olduğunu söyler. Beer–Lambert yasasını foton foton ölç, kalibrasyonla bilinmeyeni bul, renkten ve IR tepelerinden molekülü tanı.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .sp-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -208,7 +209,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="sp-stat"><small>c<sub>Y</sub>'nin SD'si: Monte Carlo ve yayılım formülü</small><strong id="mxSY"></strong><em id="mxSYE"></em></div>
 <div class="sp-stat"><small>c<sub>B</sub>'nin SD'si: Monte Carlo ve yayılım formülü</small><strong id="mxSB"></strong><em id="mxSBE"></em></div>
 </div>
-<p class="sp-status" id="mxStatus" role="status"></p>
+<p class="sp-status" id="mxStatus" role="status" tabindex="-1"></p>
 </div>
 <aside class="sp-panel"><h2>Karışım ve ölçüm</h2>
 <div class="sp-field"><label for="mxCY"><span>Sarı boyanın gerçek derişimi c<sub>Y</sub></span><output id="mxCYOut"></output></label><input id="mxCY" type="range" min="0" max="40" step="0.5" value="10"></div>
@@ -296,6 +297,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="sp-bottom"><article><h2>Tepe yeri neden bağı ele verir?</h2><p class="sp-note">Bir bağ, iki kütle arasındaki bir yay gibi titreşir. Hafif bir atom ya da sert bir yay yüksek dalga sayısı verir. H içeren bağlar (O–H, C–H) bu yüzden 2800 cm⁻¹'in üstünde toplanır. İkili bağlar (C=O, C=C) tekli bağlardan serttir ve 1600–1800 cm⁻¹ arasına düşer. Hidrojeni döteryumla değiştirmek k'yi değiştirmez, μ'yü neredeyse iki katına çıkarır ve tepe √2'ye yakın bir oranda aşağı kayar. Ölçülen oran 1,34 civarındadır. Bunun iki nedeni var: karbon sonsuz ağır değildir ve gerçek potansiyel harmonik değildir. Morse seçeneği ikinci etkiyi gösterir.</p></article><article><h2>O–H neden geniş?</h2><p class="sp-note">Gazda ya da çok seyreltik çözeltide etanolün O–H tepesi 3630 cm⁻¹ civarında dar bir banttır. Sıvıda ve derişik çözeltide ise molekülleri hidrojen bağları birbirine bağlar. Her O–H bir komşu oksijene farklı uzaklıkta ve açıda bağlıdır. Hidrojen bağı O–H yayını gevşetir, gevşeme miktarı da molekülden moleküle değişir. Spektrum, bu farklı ortamların hepsinin toplamıdır: 3330 cm⁻¹ civarında, yarı yükseklikte yaklaşık 240 cm⁻¹ genişliğinde bir tepe. Karboksilik asitler çift hidrojen bağıyla dimer kurar, bu yüzden O–H bantları daha da geniş ve daha aşağıdadır.</p></article></div>
 </section>
 
+<section class="workshop-response" id="iki-filtre-atolyesi" data-lesson-workshop aria-labelledby="iki-filtre-baslik">
+  <h2 id="iki-filtre-baslik">Hangi filtre çiftiyle boyaların derişimini daha hassas ölçersin?</h2>
+  <p>Bir renk atölyesinde sarı ve mavi boya aynı küvette. İki boyanın derişimini ayrı ayrı bulmak için ışığın ne kadar soğurulduğunu iki dalga boyunda ölçüyorsun. Saf boyaların tayflarını daha önce çizdin. Sarı boyanın en güçlü soğurma bandı 430 nm, mavi boyanınki 630 nm çevresinde.</p>
+  <p>Elinde iki filtre kartı var. A kartı 430 ve 630 nm’de, B kartı 490 ve 690 nm’de okuma alıyor. Aynı karışımı aynı cihazda tekrar tekrar ölçeceksin. Cihazın absorbans okumalarındaki gürültü dört dalga boyunda da aynı.</p>
+  <form>
+    <label for="filtre-cifti">Hangi kartla hesaplanan derişimlerin, her iki boya için de, tekrarlar arasında daha az değişmesini beklersin?</label>
+    <select id="filtre-cifti" name="cift" data-answer-label="Filtre tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="a">A kartıyla iki boya da daha az saçılır.</option>
+      <option value="b">B kartıyla iki boya da daha az saçılır.</option>
+      <option value="esit">İki kart aynı saçılmayı verir.</option>
+      <option value="farkli">Sarı için bir kart, mavi için diğeri daha az saçılma verir.</option>
+    </select>
+    <label for="filtre-gerekce">Filtrelerin soğurma bantlarına göre yerini düşün. Aynı büyüklükteki bir okuma hatası derişim hesabını nasıl etkiler?</label>
+    <textarea id="filtre-gerekce" name="gerekce" data-answer-label="Gerekçen" rows="3" maxlength="900" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve ölçümleri karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Kartı açıp tayftaki iki ölçüm çizgisini bul. Standart sapma kutularında ilk sayı 2000 tekrarın saçılmasını, ikinci sayı hata yayılımı formülünün öngörüsünü veriyor.</p>
+    <button type="button" class="app-btn-ghost" data-filtre-karti="a">A kartını tayfta aç</button>
+    <button type="button" class="app-btn-ghost" data-filtre-karti="b">B kartını tayfta aç</button>
+  </div>
+</section>
+
 <details class="sp-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bu laboratuvar bir öğretim modelidir. Gerçek bir spektrofotometrede yansıma, saçılma, sıcaklık, çözücü etkileşimleri ve dedektörün doğrusallığı da rol oynar. Tepe biçimleri Gauss eğrisiyle sadeleştirilmiştir. Gerçek UV–Vis bantları çoğu kez asimetriktir. IR bantları da titreşim–dönme yapısı taşır. Sayılar ondalık virgülle yazılır, eksi işareti "−" ile gösterilir. 10 000 ve üstündeki sayılarda binler dar boşlukla ayrılır. Rastgele sayılar tohumlu bir üreteçten (mulberry32) gelir: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <ul>
@@ -307,6 +332,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="http://cvrl.ucl.ac.uk/">CVRL</a>: CIE 1931 2° renk eşleme fonksiyonları; D65 aydınlatıcısı (CIE 015:2018).</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -810,7 +836,7 @@ function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$(
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 $('absReset').onclick=()=>reset('abs');$('calReset').onclick=()=>reset('cal');$('uvReset').onclick=()=>reset('uv');$('irReset').onclick=()=>reset('ir');
 buildQuiz();
-for(const e of document.querySelectorAll('main input,main select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='text'?'change':'input',()=>{if(e.id==='osPreset')applyOsPreset(e.value);if(e.id.startsWith('irq-'))return;if(e.id==='irMol'){clearQuiz();}schedule();});
+for(const e of document.querySelectorAll('[role="tabpanel"] input,[role="tabpanel"] select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='text'?'change':'input',()=>{if(e.id==='osPreset')applyOsPreset(e.value);if(e.id.startsWith('irq-'))return;if(e.id==='irMol'){clearQuiz();}schedule();});
 const bump=id=>{$(id).value=String(intSeed(id)+1);schedule();};
 $('abNew').onclick=()=>bump('abSeed');$('caNew').onclick=()=>bump('caSeed');$('mxNew').onclick=()=>bump('mxSeed');
 $('abP1').onclick=()=>{setVals({...defaults.abs,abC:1,abModel:'stray',abStray:1});schedule();};
@@ -829,6 +855,37 @@ $('irHide').addEventListener('change',()=>{irUnknownKey=null;clearQuiz();});
 $('irSpec').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const st=e.shiftKey?50:5,v=num('irCursor')+(e.key==='ArrowLeft'?st:-st);$('irCursor').value=Math.max(400,Math.min(4000,v));schedule();});
 $('irSpec').addEventListener('pointerdown',e=>{const r=$('irSpec').getBoundingClientRect(),L=r.width<420?46:54,R=14,W=r.width-L-R,x=e.clientX-r.left;if(x<L||x>L+W)return;$('irCursor').value=Math.round(4000-(x-L)/W*3600);schedule();});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary,canvas[tabindex]')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
+const filterWorkshop = $('iki-filtre-atolyesi');
+const filterCards = { a: { l1: 430, l2: 630 }, b: { l1: 490, l2: 690 } };
+const dyeSample = { cY: 10, cB: 15, sig: 0.003, seed: 1, K: 2000 };
+window.AcelyaWorkshopResponse.mount(filterWorkshop, {
+  compare({ cift }) {
+    const readings = Object.entries(filterCards).map(([card, wavelengths]) => {
+      const { sdMC } = K.mixture({ ...dyeSample, ...wavelengths });
+      return {
+        label: card.toUpperCase() + ' kartı · ' + wavelengths.l1 + ' ve ' + wavelengths.l2 + ' nm',
+        text: 'Sarı boyada ' + fmt(sdMC[0], 3) + ' µmol/L, mavi boyada ' + fmt(sdMC[1], 3) + ' µmol/L standart sapma.',
+      };
+    });
+    const feedback = {
+      a: 'A kartı için tahminin iki boyanın ölçümleriyle örtüşüyor. Karttaki her filtre bir boyanın güçlü soğurduğu bölgede. Küçük bir derişim değişikliği bile cihazda belirgin bir iz bırakıyor.',
+      b: 'B kartının iki filtresi de ilgili soğurma tepesinin uzağında. Aynı miktarda boya eklediğinde bu filtrelerde absorbans daha az değişiyor. Bu yüzden aynı okuma gürültüsü hesaplanan derişime daha çok yansıyor.',
+      esit: 'İki kartta da filtre aralığı 200 nm. A kartının ölçüm çizgileri birer soğurma tepesinden geçerken B kartındakiler bantların zayıfladığı yere denk geliyor. Eşit aralık, eşit duyarlılık sağlamıyor.',
+      farkli: 'Her boya için iki kartın standart sapmalarını ayrı ayrı karşılaştır. A kartının ilk filtresi sarının, ikinci filtresi mavinin en güçlü soğurma bandına denk geliyor.',
+    };
+    return [...readings,
+      { label: 'Sanal ölçüm koşulları', text: 'Aynı 1 cm küvette sarı boya 10 µmol/L, mavi boya 15 µmol/L. Her kartla 2000 ölçüm çifti alındı. Absorbans okumalarına eklenen rastgele gürültünün standart sapması her iki kartta da 0,003. İki denemede de tohum 1.' },
+      { label: 'Tahminini tart', text: feedback[cift] }];
+  },
+});
+for (const button of filterWorkshop.querySelectorAll('[data-filtre-karti]')) {
+  button.addEventListener('click', () => {
+    const { l1, l2 } = filterCards[button.dataset.filtreKarti];
+    setVals({ mxCY: dyeSample.cY, mxCB: dyeSample.cB, mxSig: dyeSample.sig, mxSeed: dyeSample.seed, mxL1: l1, mxL2: l2 });
+    tab('uv');
+    $('mxStatus').focus();
+  });
+}
 new ResizeObserver(schedule).observe(document.querySelector('.app-content'));
 new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();

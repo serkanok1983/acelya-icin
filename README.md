@@ -124,6 +124,14 @@ aynı toplamı yazdıran iki mutfak fişinden hangisinin çalışırken çarpma 
 komut listesinde sınayabilirsin. Anlatı Yapısı’nda Odysseus’un yara izinin
 tanındığı sahneyi yorumlayabilir, av anısını olay sırasındaki yerine taşıdığında
 sahneyi nasıl okuduğunu karşılaştırabilirsin.
+
+Koch Kar Tanesi’nde iki kıyı çizgisini daha ince bir cetvelle ölçtüğünde
+hangisinin daha uzun çıkacağını tahmin edip ölçüm noktalarını izleyebilirsin.
+Kontrol Kuramı’nda bir temizleme fırçası plak tablasına değince hangi hız
+ayarının hedefi koruduğunu iki kayıtta inceleyebilirsin. Türkçenin Ses Yapısı’nda
+“burun” ve “oyun” belirtme eki aldığında hece sayısının nasıl değişeceğini
+tahmin edip iki sözcüğü heceleyebilirsin. Spektroskopi’de sarı ve mavi boyaların
+derişimlerini hangi filtre çiftinin daha tutarlı ölçtüğünü modelde sınayabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -166,7 +174,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # elli altı atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # altmış atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

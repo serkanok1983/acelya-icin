@@ -6,6 +6,7 @@
 <title>Koch Kar Tanesi: Uzunluk, Alan ve Ölçek Laboratuvarı</title>
 <meta name="description" content="Koch eğrisini adım adım kur; köşelerden hesaplanan çevre ve alanı bağıntılarla karşılaştır. Sonlu çizim, sonsuz limit ve ölçüm ölçeği arasındaki farkı keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <style>
 body.app-page .app-content{max-width:1160px;padding-bottom:40px}.koch-lab{--ice:#8edbe0;--ember:#f4b282;--paper:#112028;--ink:#e7eff2;--muted-ink:#a6bcc5}[data-theme=light] .koch-lab{--ice:#126a77;--ember:#a84f23;--paper:#f7f5ed;--ink:#253b43;--muted-ink:#536a72}.koch-lab *{box-sizing:border-box}.koch-kicker{margin:25px 0 9px;color:var(--ice);font-size:.77rem;letter-spacing:.13em}.koch-lab h1{font-family:Georgia,serif;max-width:850px;font-size:clamp(2.15rem,5vw,3.7rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 17px}.koch-lab .hint{max-width:800px;line-height:1.75;margin-bottom:23px}.koch-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}.koch-tabs button{flex:1 1 170px;padding:12px 10px;font:inherit;cursor:pointer;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--text)}body.app-page .koch-tabs button[aria-selected=true]{background:var(--ice)!important;color:var(--paper)!important;border-color:var(--ice)!important;font-weight:650}.koch-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:17px;align-items:start}.koch-stage,.koch-panel,.koch-note{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--bg-card)}.koch-stage{overflow:hidden}.koch-stage-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:15px 18px;border-bottom:1px solid var(--border)}.koch-stage h2,.koch-panel h2,.koch-note h2{font-family:Georgia,serif;font-size:1.13rem;margin:0}.koch-stage-head span{color:var(--text-muted);font-size:.77rem}.koch-panel{padding:19px;display:grid;gap:17px}.koch-panel h2{color:var(--ice)}body.app-page canvas.koch-canvas{display:block;width:100%;height:390px;background:var(--paper)}body.app-page canvas.koch-canvas.short{height:255px}.koch-caption{font-size:.82rem;line-height:1.6;color:var(--text-muted);padding:12px 17px;margin:0;border-top:1px solid var(--border)}.koch-field{display:grid;gap:7px;min-width:0}.koch-field label{display:flex;justify-content:space-between;gap:9px;font-size:.86rem}.koch-field output{color:var(--ice);white-space:nowrap;font-variant-numeric:tabular-nums}.koch-field input[type=range]{width:100%;margin:0;accent-color:var(--ice)}.koch-field select{width:100%;padding:10px;font:inherit;color:var(--text);background:var(--bg-input);border:1px solid var(--border);border-radius:6px}.koch-row{display:flex;gap:7px;flex-wrap:wrap}.koch-row button{font:inherit;font-size:.83rem;min-height:40px;padding:8px 11px;background:var(--bg-input);color:var(--text);border:1px solid var(--border);border-radius:6px;cursor:pointer}.koch-row button:disabled{opacity:.45;cursor:default}.koch-check{display:flex;align-items:center;gap:8px;font-size:.85rem}.koch-small{font-size:.83rem;color:var(--text-muted);line-height:1.65;margin:0}.koch-formula{padding:12px 13px;background:var(--bg-input);border-left:3px solid var(--ice);font-size:.9rem;line-height:1.8;overflow-wrap:anywhere}.koch-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.koch-stat{min-width:0;padding:13px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:9px}.koch-stat small{display:block;font-size:.76rem;color:var(--text-muted);line-height:1.5}.koch-stat strong{display:block;color:var(--ice);font-size:1.2rem;font-variant-numeric:tabular-nums;line-height:1.5;overflow-wrap:anywhere}.koch-stat span{display:block;color:var(--text-muted);font-size:.75rem;margin-top:3px}.koch-status{margin:14px 0 0;padding:12px 15px;border-left:3px solid var(--ember);background:var(--bg-card);font-size:.86rem;line-height:1.65}.koch-note{margin-top:17px;padding:18px}.koch-note p{font-size:.88rem;line-height:1.75;margin:9px 0 0}.koch-notes{display:grid;grid-template-columns:1fr 1fr;gap:17px}.koch-table-wrap{overflow:auto;max-height:370px;margin-top:12px}.koch-table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}.koch-table caption{text-align:left;margin-bottom:9px;color:var(--text-muted);line-height:1.6}.koch-table th,.koch-table td{padding:9px 7px;text-align:right;border-bottom:1px solid var(--border)}.koch-table th:first-child,.koch-table td:first-child{text-align:left}.koch-table th{font-size:.75rem}body.app-page .koch-table tr.selected td,body.app-page .koch-table tr.selected th{background:color-mix(in srgb,var(--ice) 16%,var(--bg-card))!important}.koch-lab details>summary{cursor:pointer;font-size:.9rem}.koch-sources{margin-top:23px;padding-top:16px;border-top:1px solid var(--border);font-size:.82rem;line-height:1.8;color:var(--text-muted)}.koch-sources a{color:var(--ice)}.koch-sources ul{padding-left:20px}.koch-lab button:focus-visible,.koch-lab select:focus-visible,.koch-lab input:focus-visible,.koch-lab summary:focus-visible{outline:3px solid var(--ember);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.koch-grid,.koch-notes{grid-template-columns:1fr}.koch-panel{padding:16px}body.app-page canvas.koch-canvas{height:355px}body.app-page canvas.koch-canvas.short{height:240px}.koch-tabs button{font-size:.83rem}.koch-lab h1{font-size:2.4rem}}@media(max-width:420px){.koch-stat{padding:11px}.koch-stat strong{font-size:1.05rem}.koch-stage-head{padding:13px}.koch-table th,.koch-table td{padding:9px 4px;font-size:.71rem}}
@@ -82,7 +83,7 @@ body.app-page .app-content{max-width:1160px;padding-bottom:40px}.koch-lab{--ice:
 <div class="koch-stat"><small>Ölçüm parçası sayısı N</small><strong id="rulerCount"></strong><span>Gerçek ölçüm noktalarından</span></div>
 <div class="koch-stat"><small>Ölçülen / eğrinin tam uzunluğu</small><strong id="rulerMeasured"></strong><span>cm</span></div>
 <div class="koch-stat"><small>Son iki ölçekteki üs Dₘ</small><strong id="localDimension"></strong><span>log(Nₘ/Nₘ₋₁) / log 3</span></div>
-</div><p class="koch-status" id="rulerStatus" aria-live="polite"></p>
+</div><p class="koch-status" id="rulerStatus" aria-live="polite" tabindex="-1"></p>
 </div><aside class="koch-panel" aria-label="Ölçüm ölçeği ayarları">
 <h2>Ayrıntı bittiğinde</h2>
 <div class="koch-field"><label for="curveN">Çizilmiş eğrinin adımı n <output id="curveNOut">4</output></label><input id="curveN" type="range" min="0" max="6" value="4" step="1"></div>
@@ -95,12 +96,36 @@ body.app-page .app-content{max-width:1160px;padding-bottom:40px}.koch-lab{--ice:
 <details class="koch-note"><summary>Dokuz ölçekte bütün sonuçlar</summary><div class="koch-table-wrap"><table class="koch-table"><caption>Tek açık eğri; a = 9 cm. m = 0'da bir önceki ölçüm olmadığı için Dₘ tanımsızdır.</caption><thead><tr><th scope="col">m</th><th scope="col">ε (cm)</th><th scope="col">N</th><th scope="col">Uzunluk (cm)</th><th scope="col">Dₘ</th></tr></thead><tbody id="rulerTable"></tbody></table></div></details>
 <article class="koch-note"><h2>Hangi nesnenin boyutu?</h2><p>Buradaki 1,26186 değeri limitteki <strong>sınırın</strong> kendine benzerlik boyutudur; Koch eğrisi için Hausdorff boyutuyla da aynıdır. Kar tanesinin alanla doldurulmuş iç bölgesi iki boyutludur. Sonlu bir iterasyonun kırık çizgisi ise yeterince küçük ölçekte düz parçalardan oluşur ve bir boyutludur.</p></article>
 </section>
+<section class="workshop-response" id="iki-cetvel-atolyesi" data-lesson-workshop aria-labelledby="iki-cetvel-baslik">
+  <h2 id="iki-cetvel-baslik">1 cm’lik cetvelle eşit ölçülen iki kıyı çizgisi, daha ince ölçümde de eşit çıkar mı?</h2>
+  <p>İki kurmaca kıyı çizimini 9 cm’lik birer doğruyla başlat. Her adımda her parçanın ortadaki üçte birini, onunla aynı uzunlukta iki kenardan oluşan bir tepeyle değiştir. A kıyısını iki adımda, B kıyısını üç adımda bitir.</p>
+  <p>Yapım köşelerine hizalanmış 1 cm’lik ölçüm parçalarıyla iki kıyı da 16 cm geliyor. Çizimler aynı kalacak. Bu kez ölçüm parçasının uzunluğunu ⅓ cm’ye indir.</p>
+  <form>
+    <label for="kiyi-tahmin">İnce ölçümde hangi kıyının ölçülen uzunluğu artar?</label>
+    <select id="kiyi-tahmin" name="kiyi" data-answer-label="Ölçüm tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="ikisi">Her iki kıyının da.</option>
+      <option value="a">Yalnız A kıyısının.</option>
+      <option value="b">Yalnız B kıyısının.</option>
+      <option value="hicbiri">İki ölçüm de 16 cm kalır.</option>
+    </select>
+    <label for="kiyi-gerekce">Her kıyıda 1 cm’lik bir parçanın iki ucu arasını düşün. Daha kısa parçalarla izleyince hangi köşelerden geçersin?</label>
+    <textarea id="kiyi-gerekce" name="gerekce" data-answer-label="Çizimden çıkardığın gerekçe" rows="3" maxlength="900" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki kıyıyı ölç</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir kıyının ince ölçümünü aç. Ölçüm adımını 3’ten 2’ye indirip turuncu çizginin hangi noktaları birleştirdiğini izle.</p>
+    <button type="button" class="app-btn-ghost" data-kiyi="a">A kıyısını cetvelle aç</button>
+    <button type="button" class="app-btn-ghost" data-kiyi="b">B kıyısını cetvelle aç</button>
+  </div>
+</section>
 <details class="koch-sources"><summary>Model, yöntem ve kaynaklar</summary><p>Dışa büyüyen standart Koch yapımı kullanılır. Uzunluklar cm, alanlar cm² cinsindedir; ölçek keyfîdir, bir kar kristalinin fizik modeli değildir. Üç sekmenin ayarları bağımsızdır. R, bir form denetimi odakta değilken açık sekmeyi sıfırlar.</p><ul>
 <li><a href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series" target="_blank" rel="noopener">OpenStax · Calculus 2, §5.2: sonsuz seriler ve Koch alanı</a></li>
 <li><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf" target="_blank" rel="noopener">MIT · Mathematics for Computer Science, Problem 5.12</a> — n = 0 tanımı ve alan bağıntısı.</li>
 <li><a href="https://pi.math.cornell.edu/~erin/docs/dimension.pdf" target="_blank" rel="noopener">Erin Pearse · Boyut kuramı ve fraktal geometri</a> — kendine benzerlik, uzunluk ölçeği ve boyut.</li>
 </ul></details>
 </div>
+<script src="shared/workshop-response.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),SQRT3=Math.sqrt(3),D=Math.log(4)/Math.log(3);
@@ -137,6 +162,37 @@ const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(butto
 ['limitN','areaTolerance'].forEach(id=>$(id).addEventListener('input',updateLimit));$('chooseTarget').onclick=()=>{$('limitN').value=targetIteration(+$('areaTolerance').value);updateLimit();};$('limitReset').onclick=resetLimit;
 ['curveN','measureM'].forEach(id=>$(id).addEventListener('input',updateRuler));$('finerThanDrawing').onclick=()=>{$('measureM').value=+$('curveN').value+1;updateRuler();};$('rulerReset').onclick=resetRuler;
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='r'||e.target.closest('input,select,textarea,button,a,summary,[contenteditable=true]'))return;e.preventDefault();if(!$('panel-build').hidden)resetBuild();else if(!$('panel-limit').hidden)resetLimit();else resetRuler();});
+const coastWorkshop = $('iki-cetvel-atolyesi');
+const coastSteps = { a: 2, b: 3 };
+window.AcelyaWorkshopResponse.mount(coastWorkshop, {
+  compare({ kiyi }) {
+    const measurements = Object.entries(coastSteps).map(([coast, n]) => {
+      const coarse = rulerData(n, 2);
+      const fine = rulerData(n, 3);
+      return {
+        label: coast.toUpperCase() + ' kıyısında cetvelin izlediği yol',
+        text: '1 cm’lik cetvelle ' + coarse.count + ' parça, ' + fmt(coarse.length, 2) +
+          ' cm. İnce cetvelle ' + fine.count + ' parça, ' + fmt(fine.length, 2) + ' cm.',
+      };
+    });
+    const feedback = {
+      ikisi: 'İnce cetvel iki kıyıda da daha çok parça sayıyor. A’da 1 cm’lik düzlüğü üçe bölmek toplam uzunluğu nasıl etkiliyor?',
+      a: 'A’da üç kısa parça aynı doğru üzerinde kalıyor. İki ucun arasında bir tepeyi dolaşan dört kısa parçayı hangi kıyıda buluyorsun?',
+      b: 'Tahminin iki ölçümle örtüşüyor. A’da üç kısa parça önceki düzlüğü tamamlıyor. B’de ise dört kısa parça, kaba ölçümün atladığı tepeyi dolaşıyor.',
+      hicbiri: 'Çizimleri sabit tuttun. B’de daha ince ölçümün geçtiği tepeyi 1 cm’lik cetvelin iki köşe arasında izlediği kestirmeyle karşılaştır.',
+    };
+    return [...measurements, { label: 'Tahmininle karşılaştır', text: feedback[kiyi] }];
+  },
+});
+for (const button of coastWorkshop.querySelectorAll('[data-kiyi]')) {
+  button.addEventListener('click', () => {
+    $('curveN').value = coastSteps[button.dataset.kiyi];
+    $('measureM').value = 3;
+    selectTab($('tab-ruler'));
+    updateRuler();
+    $('rulerStatus').focus();
+  });
+}
 updateBuild();updateLimit();updateRuler();new ResizeObserver(drawAll).observe(document.querySelector('.koch-lab'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 </script>
 </body>

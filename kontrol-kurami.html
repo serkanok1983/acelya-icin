@@ -6,6 +6,7 @@
 <title>Kontrol Kuramı: Transfer Fonksiyonu, Kök Yeri, Bode ve PID</title>
 <meta name="description" content="Termostat, hız sabitleyici, dümen: hepsi ölçer, karşılaştırır, düzeltir. Bir çevrimin sakin mi kalacağını, salınıp mı duracağını birkaç sayı söyler: kutuplar, sınır kazancı ve faz payı.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .kk-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -253,7 +254,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="kk-stat is-meas"><small>Ölçülen kalıcı hata, bozucudan önce</small><strong id="pdEssPre"></strong></div>
 <div class="kk-stat"><small id="pdEssPreThLabel">Kuram</small><strong id="pdEssPreTh"></strong></div>
 <div class="kk-stat"><small>Fark</small><strong id="pdEssPreDiff"></strong></div>
-<div class="kk-stat is-meas"><small>Ölçülen kalıcı hata, bozucudan sonra</small><strong id="pdEssPost"></strong></div>
+<div class="kk-stat is-meas" id="pikap-hata-olcumu" tabindex="-1"><small>Ölçülen kalıcı hata, bozucudan sonra</small><strong id="pdEssPost"></strong></div>
 <div class="kk-stat"><small id="pdEssPostThLabel">Kuram</small><strong id="pdEssPostTh"></strong></div>
 <div class="kk-stat"><small>Fark</small><strong id="pdEssPostDiff"></strong></div>
 <div class="kk-stat is-meas"><small>Doymada aşma, kenetleme kapalı</small><strong id="pdWindOff"></strong></div>
@@ -287,6 +288,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
+<section class="workshop-response" id="pikap-hizi-atolyesi" data-lesson-workshop aria-labelledby="pikap-hizi-baslik">
+  <h2 id="pikap-hizi-baslik">Fırça plağa değdiğinde hangi ayar 45 devri korur?</h2>
+  <p>Aynı pikap motorunu iki ayarla deniyorsun. Her denemede tabla dururken hedefi 45 dev/dk yapıyorsun. 40. saniyede bir temizleme fırçasını plağa değdirip orada tutuyorsun. Fırça dönen tablaya sabit bir yük bindiriyor.</p>
+  <p><strong>P ayarı</strong> motoru o andaki hız farkıyla orantılı sürüyor. <strong>PI ayarı</strong> aynı oransal tepkiye, önceki hız farklarının zaman içinde biriken etkisini ekliyor. Bu basitleştirilmiş modelde motorun sürme gücüne sınır konmuyor.</p>
+  <form>
+    <label for="pikap-ayar">Fırça yerinde kalırken hangi ayarda tablanın 45 dev/dk hızda dengelenmesini beklersin?</label>
+    <select id="pikap-ayar" name="ayar" required data-answer-label="Ayar tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="p">Yalnız P ayarında</option>
+      <option value="pi">Yalnız PI ayarında</option>
+      <option value="ikisi">İki ayarda da</option>
+      <option value="hicbiri">İkisinde de hedefin altında kalır.</option>
+    </select>
+    <label for="pikap-gerekce">Tabla tam 45 dev/dk ile dönerken hız farkı sıfırdır. Her ayarda fırçanın yükünü karşılayacak motor komutunu ne sağlar?</label>
+    <textarea id="pikap-gerekce" name="gerekce" rows="3" maxlength="900" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve hız kayıtlarını karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Grafikte 1 birim hız 45 dev/dk. Mor çizgi fırçanın değdiği anı gösteriyor. Hız farkını okuduktan sonra motor komutunun nasıl değiştiğini alttaki grafikte izleyebilirsin.</p>
+    <button type="button" class="app-btn-ghost" data-pikap-ayari="p">P ayarının hız kaydını aç</button>
+    <button type="button" class="app-btn-ghost" data-pikap-ayari="pi">PI ayarının hız kaydını aç</button>
+  </div>
+</section>
+
 <details class="kk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/|kuram| olarak yüzdeyle verilir; kuram sıfır ya da tanımsızsa fark yazılmaz (aşmada fark yüzde puandır). Süreler, tesisin ölçeğine göre s ya da ms ile yazılır. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşları, Home ve End ile gezilir.</p>
 <p>Bütün tesisler doğrusal ve zamanla değişmeyendir; yalnız dördüncü sekmedeki doyma doğrusal değildir. Gerçek denetim sistemlerinde ölçüm gürültüsü, örnekleme (sayısal denetleyici), sürtünme, boşluk ve parametre belirsizliği önemlidir; bu sayfada yoktur (örnekleme etkisi için mekatronik sayfasının servo sekmesine bak). Kararlılık sınırlarının benzetimle ölçümü sonlu süreli bir benzetimin genlik oranına dayanır; sınıra çok yakın kazançlarda sonuç benzetim süresine bağlıdır.</p>
@@ -297,6 +322,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>DC motor parametreleri, tesis seçenekleri ve PID varsayılanları öğretim değerleridir; belirli bir ürünü temsil etmez.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 "use strict";
@@ -1123,7 +1149,7 @@ const updaters = { tf: updateTf, rl: updateRl, bd: updateBd, pd: updatePd };
 let pending = false;
 function render() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; updaters[active](); }); }
 function renderNow() { updaters[active](); }
-function setValues(v) { Object.entries(v).forEach(([id, x]) => { const e = $(id); if (e.type === "checkbox") e.checked = x; else e.value = x; }); renderNow(); }
+function setValues(v, nextTab) { Object.entries(v).forEach(([id, x]) => { const e = $(id); if (e.type === "checkbox") e.checked = x; else e.value = x; }); if (nextTab) tab(nextTab); else renderNow(); }
 function reset(name) { setValues(defaults[name]); }
 const tabs = ["tf", "rl", "bd", "pd"];
 function tab(name) { active = name; tabs.forEach((t) => { $("panel-" + t).hidden = t !== name; $("tab-" + t).setAttribute("aria-selected", String(t === name)); $("tab-" + t).tabIndex = t === name ? 0 : -1; }); renderNow(); }
@@ -1132,7 +1158,7 @@ tabs.forEach((t, i) => {
   $(t + "Reset").addEventListener("click", () => reset(t));
   $("tab-" + t).addEventListener("keydown", (e) => { const j = e.key === "ArrowRight" ? (i + 1) % 4 : e.key === "ArrowLeft" ? (i + 3) % 4 : e.key === "Home" ? 0 : e.key === "End" ? 3 : null; if (j !== null) { e.preventDefault(); tab(tabs[j]); $("tab-" + tabs[j]).focus(); } });
 });
-for (const e of document.querySelectorAll("main input, main select")) e.addEventListener(e.tagName === "SELECT" || e.type === "checkbox" ? "change" : "input", render);
+for (const e of document.querySelectorAll("[role=tabpanel] input, [role=tabpanel] select")) e.addEventListener(e.tagName === "SELECT" || e.type === "checkbox" ? "change" : "input", render);
 const logK = (k) => String(Math.round(Math.log10(k) * 1000) / 1000);
 $("rlPlant").addEventListener("change", () => setValues({ rlK: logK(L.LOOP[$("rlPlant").value].kdef) }));
 $("bdPlant").addEventListener("change", () => setValues({ bdK: logK(L.LOOP[$("bdPlant").value].kdef), bdT: 0 }));
@@ -1151,6 +1177,37 @@ $("pdManual").onclick = () => setValues({ pdKp: 2, pdKi: 0.6, pdKd: 1.6 });
 $("pdPonly").onclick = () => setValues({ pdKp: 3, pdKi: 0, pdKd: 0 });
 $("pdWindup").onclick = () => { const zn = znGains(pdUlt($("pdPlant").value, num("pdDelay"))); if (zn) setValues({ pdKp: zn.Kp, pdKi: zn.Ki, pdKd: zn.Kd, pdSat: true, pdUmax: 2, pdAw: false }); };
 document.addEventListener("keydown", (e) => { if ((e.key === "r" || e.key === "R") && !e.target.closest("input,select,button,a,textarea,summary") && !e.ctrlKey && !e.metaKey && !e.altKey) reset(active); });
+const turntableWorkshop = $("pikap-hizi-atolyesi");
+const turntable = { plant: "fopdt", delay: 0, Kp: 3, Kd: 0, r: 1, d: -0.4, sat: false, umax: 2, aw: false };
+const turntableGains = { p: 0, pi: 0.8 };
+window.AcelyaWorkshopResponse.mount(turntableWorkshop, {
+  compare({ ayar }) {
+    const records = Object.entries(turntableGains).map(([mode, Ki]) => {
+      const run = L.pidRun({ ...turntable, Ki });
+      const rpm = error => fx(45 * (turntable.r - error), 2) + " dev/dk";
+      return {
+        label: mode.toUpperCase() + " ayarında ölçülen hız",
+        text: "Fırçadan önceki son dört saniyenin ortalaması " + rpm(run.essPre) +
+          ". Fırça yerindeyken 76–80 s ortalaması " + rpm(run.essPost) + ".",
+      };
+    });
+    const feedback = {
+      p: "P ayarında hız tam hedefte olsaydı anlık fark ve motor komutu sıfır olurdu. Fırçanın sürekli yükünü karşılayabilmesi için bu ayarda ne kadar hız farkı kaldığına bak.",
+      pi: "PI ayarını seçmen hız kaydıyla örtüşüyor. Biriken hız farkı motor komutuna katkı sağlıyor. Anlık fark sıfıra yaklaşırken bu katkı fırçanın sürekli yükünü karşılamayı sürdürüyor.",
+      ikisi: "İki ayar da tablanın hızını ölçüyor. P ayarında motorun yükü karşılayacak komutu üretmesi için bir hız farkı kalması gerekiyor. PI ayarında hata küçüldüğünde önceki farkların etkisi sürüyor.",
+      hicbiri: "Fırça iki denemede de yerinde. PI ayarında hız hedefe yaklaştığında birikmiş katkı motoru sürmeye devam ediyor. İki ayarın son hızlarını karşılaştır.",
+    };
+    return [...records, { label: "Tahminini yeniden incele", text: feedback[ayar] }];
+  },
+});
+for (const button of turntableWorkshop.querySelectorAll("[data-pikap-ayari]")) {
+  button.addEventListener("click", () => {
+    setValues({ pdPlant: turntable.plant, pdDelay: turntable.delay, pdKp: turntable.Kp,
+      pdKi: turntableGains[button.dataset.pikapAyari], pdKd: turntable.Kd, pdR: turntable.r,
+      pdD: turntable.d, pdSat: turntable.sat, pdUmax: turntable.umax, pdAw: turntable.aw }, "pd");
+    $("pikap-hata-olcumu").focus();
+  });
+}
 new ResizeObserver(render).observe(document.querySelector(".app-content"));
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 renderNow();

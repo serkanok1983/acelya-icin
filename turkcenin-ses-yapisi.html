@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Türkçenin Ses Yapısı: Ünlü Uyumu, Ünsüz Değişimi ve Hece</title><meta name="description" content="Kitapta ama kalemde, kitabı ama atı: her Türkçe konuşan bu seçimleri düşünmeden yapar. Sekiz ünlü, birkaç ses kuralı ve bir sözlük bunun nasıl işlediğini adım adım gösteriyor."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Türkçenin Ses Yapısı: Ünlü Uyumu, Ünsüz Değişimi ve Hece</title><meta name="description" content="Kitapta ama kalemde, kitabı ama atı: her Türkçe konuşan bu seçimleri düşünmeden yapar. Sekiz ünlü, birkaç ses kuralı ve bir sözlük bunun nasıl işlediğini adım adım gösteriyor."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .ts-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.ts-tabs button{flex:1;min-width:130px;padding:14px 8px;font:inherit;font-size:.86rem}.ts-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .ts-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}.ts-grid>div{min-width:0}
 .ts-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.ts-panel h2,.ts-plate h2{font-size:1.05rem;margin:0}
@@ -62,6 +62,29 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><div class="ts-grid"><div><div class="ts-plate"><h2 id="qzCounter"></h2><div class="ts-in"><p class="ts-q" id="qzPrompt"></p><div class="ts-opts" id="qzOptions" role="group" aria-label="Seçenekler"></div></div></div><p class="ts-status" id="qzFeedback" role="status"></p><div class="ts-plate" id="qzExplain" hidden><h2>Motorun gerekçesi</h2><div class="ts-in"><ol class="ts-steps" id="qzSteps"></ol><p class="ts-note" id="qzWrong"></p></div></div></div>
 <aside class="ts-panel"><h2>Tahmin et, sonra gerekçeyi oku</h2><div class="ts-stats" aria-live="polite" style="margin:0"><div class="ts-stat"><small>Doğru</small><strong id="qzScore"></strong></div><div class="ts-stat"><small>Yanıtlanan</small><strong id="qzDone"></strong></div></div><div class="ts-row"><button type="button" class="app-btn-ghost" id="qzNext">Sonraki soru</button><button type="button" class="app-btn-ghost" id="qzReset">Sınamayı sıfırla</button></div><p class="ts-note ts-muted">Yanlış seçenekler rastgele değildir: her biri tek bir kuralı kapatınca motorun ürettiği biçimdir. Yanıtın kaydedilmez, hiçbir yere gönderilmez.</p></aside></div></section>
 
+<section class="workshop-response" id="ikinci-hece-atolyesi" data-lesson-workshop aria-labelledby="ikinci-hece-baslik">
+  <h2 id="ikinci-hece-baslik">Belirtme eki gelince hangi sözcük iki hecede kalır?</h2>
+  <p>Bir kuklanın yüzünü çizen çocuk “Önce şu … çizdim” diyor. Boşluğu “burun” ile tamamla. Sonra “Dün bu … oynadım” cümlesini “oyun” ile tamamla. İkisine de belirtme eki <strong>-u</strong> geliyor.</p>
+  <form>
+    <label for="hece-kalan">Yalın biçimleri bu-run ve o-yun. Ek geldiğinde hangisini hâlâ iki hecede söylersin?</label>
+    <select id="hece-kalan" name="kalan" data-answer-label="İki hecede kalacağını düşündüğün sözcük" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="ikisi">İkisi de</option>
+      <option value="burun">Yalnız burun</option>
+      <option value="oyun">Yalnız oyun</option>
+      <option value="hicbiri">Hiçbiri</option>
+    </select>
+    <label for="hece-gerekce">Boşluklara koyduğun iki biçimi hecelerine ayır. Kökün son hecesindeki u sesine ne oldu?</label>
+    <textarea id="hece-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Heceleyişin ve gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve heceleri karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir sözcüğü ek motorunda aç. “Ünlü düşmesi” kutusunun işaretini kaldırıp yeniden koy. Hangi sözcüğün biçimi değişiyor?</p>
+    <button type="button" class="app-btn-ghost" data-hece-koku="burun">Burun sözcüğünü ek motorunda aç</button>
+    <button type="button" class="app-btn-ghost" data-hece-koku="oyun">Oyun sözcüğünü ek motorunda aç</button>
+  </div>
+</section>
+
 <details class="ts-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bu sayfa standart yazı dilinin biçimlerini üretir; ağız farkları, konuşmadaki kısalmalar (geliyom), vurgu ve tonlama, özel adların yazımı (kesme işareti) ve birleşik fiiller kapsam dışıdır. Ek motoru, sözlüğünde bulunmayan bir sözcük için yalnız kuralın tahminini verir; bu tahmin yanlış olabilir (örneğin -t ile biten alıntılarda). Ünlü uyumu denetimi yazıya bakar; ince l ya da k gibi söyleyiş incelikleri yazıda görünmez. Sayılar ondalık virgül ve yüzde işaretiyle yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar.</p><ul>
 <li><a href="https://tdk.gov.tr/icerik/yazim-kurallari/buyuk-unlu-uyumu/">TDK · Büyük Ünlü Uyumu</a> — kural, yerli ve alıntı istisnalar, uyuma girmeyen ekler, ince ek alan alıntılar (saate, alkolü, hakikati).</li>
 <li><a href="https://tdk.gov.tr/icerik/yazim-kurallari/kucuk-unlu-uyumu/">TDK · Küçük Ünlü Uyumu</a> — düz/yuvarlak kuralı, kavun ve yağmur gibi istisnalar, -ki’nin bugünkü, dünkü, öbürkü biçimleri.</li>
@@ -69,7 +92,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li><a href="https://sozluk.gov.tr/">TDK · Güncel Türkçe Sözlük</a> — 188 ad ve 48 fiilin madde başı ekleri ve köken bilgisi (12 Kasım 2026).</li>
 <li><a href="https://www.tdk.gov.tr/wp-content/uploads/2021/02/Zeynep-Korkmaz-_-TR-T%C3%9CRK%C3%87ES%C4%B0N%C4%B0N-SES-B%C4%B0LG%C4%B0S%C4%B0-%C3%9CZER%C4%B0NE-NOTLAR-2-13.pdf">Zeynep Korkmaz · Türkiye Türkçesinin Ses Bilgisi Üzerine Notlar-2</a> — Türk Dili, Şubat 2021: ünlülerin üç özelliği, tonlu/tonsuz ünsüzler, ünlü daralması (başlıyor, yiyecek), ünlü düşmesi (burnu, omzu), hece türleri.</li>
 <li><a href="https://en.wikipedia.org/wiki/Turkish_phonology">Wikipedia · Turkish phonology</a> — dil bilimi terimleri, sonda tonsuzlaşma çözümlemesi, şefte/şevde, rol/role ve -iyor, -ken, -ki’nin davranışı.</li>
-<li><a href="https://en.wikipedia.org/wiki/Vowel_harmony">Wikipedia · Vowel harmony</a> — Türkçe bölümü: iki ve dört seçenekli ekler, kapıdır/gündür/karpuzdur, saatler.</li></ul></details></main><script>
+<li><a href="https://en.wikipedia.org/wiki/Vowel_harmony">Wikipedia · Vowel harmony</a> — Türkçe bölümü: iki ve dört seçenekli ekler, kapıdır/gündür/karpuzdur, saatler.</li></ul></details></main><script src="shared/workshop-response.js"></script><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 /* Türkçe ses kuralları çekirdeği. Ünlü özellikleri [kalın, yuvarlak, dar]; â, î, û harmonide a, i, u gibi sayılır. */
@@ -263,5 +286,34 @@ $('vowelReset').onclick=()=>{vSel='a';$('cubeSet').value='';updateVowel();};$('h
 const tabs=['vowel','engine','data','quiz'];function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)RESET[active]();});
+const syllableWorkshop = $('ikinci-hece-atolyesi');
+window.AcelyaWorkshopResponse.mount(syllableWorkshop, {
+  compare({ kalan }) {
+    const forms = ['burun', 'oyun'].map(word => {
+      const record = NOUNS.find(row => row.word === word);
+      const { form } = T.derive(word, 'n', ['ACC']);
+      const { syllables } = T.syllabify(form);
+      const entry = record.taki
+        ? 'TDK kaydındaki -' + record.taki + ' gösterimi, ekten önce gövdede kalan ünsüzleri ve ekin ünlüsünü veriyor.'
+        : 'Dersteki TDK kaydında gövde için özel bir değişim gösterilmiyor. Son hecedeki u korunuyor.';
+      return { label: word === 'burun' ? 'Kuklanın çizimi' : 'Dünkü oyun',
+        text: word + ' → ' + form + ' (' + syllables.join('-') + ', ' + syllables.length + ' hece). ' + entry };
+    });
+    const feedback = {
+      ikisi: 'İki kökün sonu aynı. “Oyunu” derken kökün u sesini de ekin u sesini de duyabilirsin. Heceleyişinde ikisine ayrı yer verdin mi?',
+      burun: 'Tahminin iki sözcüğün hece sayısıyla örtüşüyor. “Burnu” derken kökün ikinci u sesi düşer, yeni son hecede duyduğun u belirtme ekidir.',
+      oyun: '“Oyunu” derken üç ünlü duyulur. “Burnu” biçiminde ise r ile n arasında bir ünlü var mı? İki heceleyişine yeniden bak.',
+      hicbiri: 'Bir ünlü eklenince iki kökün de birer hece kazanacağını düşündün. “Burnu” derken kökün ikinci hecesinden hangi sesin eksildiğini dinle.',
+    };
+    return [...forms, { label: 'Heceleyişine dön', text: feedback[kalan] }];
+  },
+});
+for (const button of syllableWorkshop.querySelectorAll('[data-hece-koku]')) {
+  button.addEventListener('click', () => {
+    setEngine({ egWord: button.dataset.heceKoku, egCase: 'ACC' });
+    tab('engine');
+    $('rule-drop').focus();
+  });
+}
 updateVowel();updateWord();setEngine(EG_DEFAULT);updateData();showQuiz();
 })();</script></body></html>
