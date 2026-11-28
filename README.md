@@ -132,6 +132,14 @@ ayarının hedefi koruduğunu iki kayıtta inceleyebilirsin. Türkçenin Ses Yap
 “burun” ve “oyun” belirtme eki aldığında hece sayısının nasıl değişeceğini
 tahmin edip iki sözcüğü heceleyebilirsin. Spektroskopi’de sarı ve mavi boyaların
 derişimlerini hangi filtre çiftinin daha tutarlı ölçtüğünü modelde sınayabilirsin.
+
+Kalite Kontrol’de sekiz oyun pulunun çaplarını iki siparişin kabul sınırlarıyla
+karşılaştırabilir, hangi pulların süreçteki değişim için sinyal verdiğini görebilirsin.
+Yapı Fiziği’nde iki müzik odası arasındaki açıklıkları sırayla kapatıp her seferinde
+kaç desibel kazandığını ölçebilirsin. Algı Psikolojisi’nde iki mozaiğin merkezlerini
+yorumlayıp çevre taşlarını kaldırdığında izleniminin değişip değişmediğine bakabilirsin.
+Kuantum Hesaplama’da aynı iki kapı arasına bir ölçüm eklemenin son ölçümün
+olasılıklarını nasıl etkilediğini tahmin edip iki devreyi çalıştırabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -174,7 +182,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # altmış atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # altmış dört atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

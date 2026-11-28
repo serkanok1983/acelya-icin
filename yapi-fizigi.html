@@ -7,6 +7,7 @@
   <meta name="description" content="Bir cephenin, bir armatürün ve bir bölmenin davranışını üç modelle okuyun. Alan, uzaklık ve geçirgenlik farklı sonuçları nasıl değiştirir?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="yapi-fizigi">
@@ -124,6 +125,28 @@
       <p>40 dB azaltımda gelen ses gücünün 10⁻⁴ kadarı geçer. Açıklıktan geçen payı bulmak için önce her yolu doğrusal güç oranına çevirin ve alanla ağırlıklandırın. Toplam orana −10 log₁₀ uygulayarak birleşik azaltımı elde edersiniz. Oda içi soğurma ve odalar arası yalıtım ayrı problemlerdir.</p>
     </section>
 
+    <section class="workshop-response" id="iki-aciklik-atolyesi" data-lesson-workshop aria-labelledby="iki-aciklik-baslik">
+      <h2 id="iki-aciklik-baslik">İki eşit açıklığı sırayla kapatınca hangi adım daha çok desibel kazandırır?</h2>
+      <p>İki müzik odası arasındaki 20 m² bölmede, her biri 0,1 m² olan iki açıklık var. Ses açıklıklardan kayıpsız geçiyor. Bölmenin geri kalanı 40 dB ses azaltımı sağlıyor. Önce bir açıklığı, sonra diğerini bölmeyle aynı malzemeyle kapatıyorsun. Her adımda bölmeye gelen ses gücü ve frekans aynı kalıyor.</p>
+      <form>
+        <label for="aciklik-tahmini">Birleşik ses azaltımı hangi kapamada daha fazla artar?</label>
+        <select id="aciklik-tahmini" name="kapama" data-answer-label="Kapama tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="ilk">İlk açıklığı kapatınca</option>
+          <option value="ikinci">İkinci açıklığı kapatınca</option>
+          <option value="esit">İki kapamada da artış eşit olur.</option>
+        </select>
+        <label for="aciklik-gerekcesi">İlk ve ikinci kapamadan sonra ses öteki odaya hangi yollardan geçebilir? Tahminini bu yollarla gerekçelendir.</label>
+        <textarea id="aciklik-gerekcesi" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki kapamayı karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>Bir durumu bölme modelinde aç. “Geçen güçte açıklığın payı” değerine bakıp sürgüyü ok tuşlarıyla oynatarak kendi açıklığını deneyebilirsin.</p>
+        <button type="button" class="app-btn-ghost" data-ses-durumu="iki">İki açıklıklı bölmeyi aç</button>
+        <button type="button" class="app-btn-ghost" data-ses-durumu="tek">Tek açıklıklı bölmeyi aç</button>
+        <button type="button" class="app-btn-ghost" data-ses-durumu="kapali">Kapalı bölmeyi aç</button>
+      </div>
+    </section>
     <section class="lesson-explanation" id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question">
@@ -151,6 +174,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -200,6 +224,34 @@
         return { readouts: [`${f(r.reduction)} dB`, `% ${f(r.openingShare)}`] };
       },
     });
+
+    const partitionWorkshop = document.getElementById("iki-aciklik-atolyesi");
+    const openingPercent = { iki: 1, tek: 0.5, kapali: 0 };
+    window.AcelyaWorkshopResponse.mount(partitionWorkshop, {
+      compare({ kapama }) {
+        const initial = model.sound(openingPercent.iki);
+        const middle = model.sound(openingPercent.tek);
+        const sealed = model.sound(openingPercent.kapali);
+        const feedback = {
+          ilk: "İlk kapamada diğer açıklık hâlâ ses geçiriyor. Tek açıklıklı bölmede geçen gücün ne kadarının bu yoldan geldiğine bak.",
+          ikinci: "İkinci kapamayı seçmen modelle örtüşüyor. Son açıklık kapandığında sesin geçebileceği tek yol bölme malzemesi.",
+          esit: "Eşit alanları karşılaştırdın. Her kapama aynı miktarda ses gücünün geçişini önlüyor. İkinci kapama öncesinde geçen güç daha az. Aynı azalma bu kez kalan gücün daha büyük bir bölümüne karşılık geliyor.",
+        };
+        return [
+          { label: "Bölmenin üç durumu", text: `İki açıklık varken ${f(initial.reduction)} dB. Bir açıklık kalınca ${f(middle.reduction)} dB. İkisi de kapanınca ${f(sealed.reduction)} dB.` },
+          { label: "Desibel kazancı", text: `İlk kapamada yaklaşık ${f(middle.reduction - initial.reduction, 1)} dB, ikinci kapamada yaklaşık ${f(sealed.reduction - middle.reduction, 1)} dB kazanılıyor. Tek açıklık bölmenin yalnızca % 0,5’ini kaplarken geçen ses gücünün % ${f(middle.openingShare)}’ini taşıyor.` },
+          { label: "Tahminini gözden geçir", text: feedback[kapama] },
+        ];
+      },
+    });
+    for (const button of partitionWorkshop.querySelectorAll("[data-ses-durumu]")) {
+      button.addEventListener("click", () => {
+        const slider = document.getElementById("ses-opening");
+        slider.value = openingPercent[button.dataset.sesDurumu];
+        slider.dispatchEvent(new Event("input", { bubbles: true }));
+        slider.focus();
+      });
+    }
   </script>
 </body>
 </html>

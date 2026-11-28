@@ -418,6 +418,34 @@ const workshops = [
     evidence: [/A kartı · 430 ve 630 nm/, /Sarı boyada 0,117 µmol\/L, mavi boyada 0,094 µmol\/L/, /B kartı · 490 ve 690 nm/, /Sarı boyada 0,558 µmol\/L, mavi boyada 0,764 µmol\/L/, /İki kartta da filtre aralığı 200 nm/],
     revisedEvidence: /A kartı için tahminin iki boyanın ölçümleriyle örtüşüyor/,
   },
+  {
+    page: "kalite-kontrol-ve-istatistiksel-surec-kontrolu", id: "iki-siparis-atolyesi",
+    answers: { sinyal: "5", disarida: "3", gerekce: "13. pul ikinci siparişin üst sınırını geçmiş." },
+    invalid: { sinyal: "3", disarida: "5", gerekce: "   " }, revision: { sinyal: "3", disarida: "5" },
+    evidence: [/Kontrol sinyali veren 3 pul, şartname dışında 0 pul/, /Kontrol sinyali veren 3 pul, şartname dışında 5 pul/, /13\. pul 10,43 mm/, /15\. pul 10,54 mm/, /ilk 12 puldan gelen limitleri kullan/],
+    revisedEvidence: /İki sayımın da ölçüm tablosuyla örtüşüyor/,
+  },
+  {
+    page: "yapi-fizigi", id: "iki-aciklik-atolyesi",
+    answers: { kapama: "esit", gerekce: "İki açıklığın alanı eşit." },
+    invalid: { kapama: "ikinci", gerekce: "   " }, revision: { kapama: "ikinci" },
+    evidence: [/İki açıklık varken 19,96 dB/, /Bir açıklık kalınca 22,92 dB/, /İkisi de kapanınca 40 dB/, /Eşit alanları karşılaştırdın/],
+    revisedEvidence: /İkinci kapamayı seçmen modelle örtüşüyor/,
+  },
+  {
+    page: "kuantum-hesaplama", id: "ara-olcum-atolyesi",
+    answers: { devre: "ikisi", gerekce: "İki devrede de aynı iki H kapısı var." },
+    invalid: { devre: "b", gerekce: "   " }, revision: { devre: "b" },
+    evidence: [/A devresi · H → H/, /1 olasılığı %0\. 1000 denemede 0 kez 1/, /1 olasılığı %50\. 1000 denemede 495 kez 1/, /İlk H her iki devrede de aynı durumu hazırlar/],
+    revisedEvidence: /B devresi için tahminin ölçümle örtüşüyor/,
+  },
+  {
+    page: "algi-psikolojisi", id: "mozaik-merkezi-atolyesi",
+    answers: { izlenim: "sag", gerekce: "Küçük taşların arasında sağdaki turuncu merkez daha iri görünüyor." },
+    invalid: { izlenim: "ayni", gerekce: "   " }, revision: { izlenim: "ayni" },
+    evidence: [/Soldaki merkezin çapı 52 birim/, /sağdaki merkezin çapı 52 birim/, /72 birim/, /18 birim/, /Sağdaki merkezi daha büyük gördün/],
+    revisedEvidence: /İki merkezi eşit gördün/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -1144,6 +1172,57 @@ async function checkWorkshop(page, item) {
       assert.equal(await page.locator("#mxSY").innerText(), yellow);
       assert.equal(await page.locator("#mxSB").innerText(), blue);
       assert.ok(await page.locator("#mxStatus").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "kalite-kontrol-ve-istatistiksel-surec-kontrolu") {
+    for (const [order, tolerance, rejected] of [["genis", "0.8", "0 / 8"], ["dar", "0.35", "5 / 8"]]) {
+      await trial.locator('[data-pul-siparisi="' + order + '"]').press("Enter");
+      assert.equal(await page.locator("#kalite-shift").inputValue(), "0.4");
+      assert.equal(await page.locator("#kalite-tolerance").inputValue(), tolerance);
+      const results = page.locator("#kalite [data-result]");
+      assert.equal(await results.nth(3).innerText(), "3 / 8");
+      assert.equal(await results.nth(4).innerText(), rejected);
+      const rows = page.locator("#kalite details[open] tbody tr");
+      const customer = order === "genis" ? "Şartname içinde" : "Şartname dışı";
+      assert.deepEqual(await rows.nth(12).locator("td").allTextContents(), ["10,43 mm", "Limit içinde", customer]);
+      assert.deepEqual(await rows.nth(14).locator("td").allTextContents(), ["10,54 mm", "Sinyal", customer]);
+      assert.deepEqual(await rows.nth(19).locator("td").allTextContents(), ["10,35 mm", "Limit içinde", "Şartname içinde"]);
+      assert.ok(await rows.nth(12).evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "yapi-fizigi") {
+    for (const [state, opening, reduction, share] of [["iki", "1", "19,96 dB", "% 99,02"], ["tek", "0.5", "22,92 dB", "% 98,05"], ["kapali", "0", "40 dB", "% 0"]]) {
+      await trial.locator('[data-ses-durumu="' + state + '"]').press("Enter");
+      const slider = page.locator("#ses-opening");
+      assert.equal(await slider.inputValue(), opening);
+      assert.ok(await slider.evaluate(el => el === document.activeElement));
+      assert.deepEqual(await page.locator("#ses [data-result]").allInnerTexts(), [reduction, share]);
+    }
+  }
+  if (item.page === "kuantum-hesaplama") {
+    for (const [circuit, probability, observed] of [["a", "0,0000", "0"], ["b", "0,5000", "495"]]) {
+      await trial.locator('[data-ara-olcum="' + circuit + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-circ").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#cxN").inputValue(), "2");
+      assert.equal(await page.locator("#cxShots").inputValue(), "1000");
+      const row = page.locator("#cxTable tr").nth(2).locator("td");
+      assert.equal(await row.nth(2).innerText(), probability);
+      assert.equal(await row.nth(3).innerText(), observed);
+      assert.ok(await page.locator("#ara-olcum-tablosu").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "algi-psikolojisi") {
+    for (const [view, revealed] of [["cevreli", "false"], ["yalin", "true"]]) {
+      await trial.locator('[data-mozaik-gorunumu="' + view + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-il").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#ilKind").inputValue(), "eb");
+      assert.equal(await page.locator("#adj").inputValue(), "100");
+      assert.equal(await page.locator("#ilTruthD").innerText(), "iki daire de 52 birim çaplı");
+      const reveal = page.locator("#ilReveal");
+      assert.equal(await reveal.getAttribute("aria-pressed"), revealed);
+      assert.ok(await reveal.evaluate(el => el === document.activeElement));
+      await reveal.press("Enter");
+      assert.notEqual(await reveal.getAttribute("aria-pressed"), revealed);
     }
   }
 }

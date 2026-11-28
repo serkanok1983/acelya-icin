@@ -30,6 +30,7 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#iki-aciklik-atolyesi'>İki eşit açıklığı sırayla kapatınca hangi adım daha çok desibel kazandırır?</a> Tahminini kaydet, ardından iki müzik odası arasındaki bölmenin üç durumunu incele.",
     "experiments": [
       {
         "title": "Açıklığın alanı",

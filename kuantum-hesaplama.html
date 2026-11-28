@@ -6,6 +6,7 @@
 <title>Kuantum Hesaplama: Kübit, Dolanıklık, Deutsch–Jozsa ve Grover</title>
 <meta name="description" content="Bir kübit, ölçülene kadar bir küre üzerindeki oktur; iki kübit, hiçbir klasik talimatın taklit edemediği biçimde birbirine bağlanabilir. Kuantum algoritmaları bu genliklerin girişimiyle çalışır, sihirle değil.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .qc-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -51,7 +52,7 @@ body.app-page canvas.qc-canvas.is-sq{aspect-ratio:1.35;touch-action:pan-y;cursor
 .qc-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
 .qc-sources summary{cursor:pointer;color:var(--accent)}
 .qc-sources a{overflow-wrap:anywhere}
-button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,#ara-olcum-tablosu:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:760px){
  .qc-grid{grid-template-columns:1fr}
@@ -165,7 +166,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="qc-plate"><h2>Son durumun ölçüm olasılıkları</h2>
 <canvas class="qc-canvas is-low" id="cxProbs" role="img" aria-label="Her taban durumu için kuramsal olasılık çubuğu ve atışlarla ölçülen sıklık, hata çubuklarıyla"></canvas>
 <p class="qc-caption">Turkuaz çubuk: kesin olasılık (ara ölçüm varsa iki dalın ağırlıklı toplamı). Turuncu nokta: atışlarla ölçülen sıklık, ±1σ binom hata çubuğuyla. Kübit sırası |q0 q1 q2⟩: soldaki bit q0.</p></div>
-<div class="qc-tablewrap"><table class="qc-table" aria-describedby="cxStatus"><thead><tr><th scope="col">Taban</th><th scope="col">Genlik (bu tohum)</th><th scope="col">Kuram p</th><th scope="col">Sayım</th><th scope="col">Ölçülen f</th><th scope="col">(f − p)/σ</th></tr></thead><tbody id="cxTable"></tbody></table></div>
+<div class="qc-tablewrap"><table id="ara-olcum-tablosu" class="qc-table" tabindex="-1" aria-label="Son ölçümün olasılıkları ve sayımları" aria-describedby="cxStatus"><thead><tr><th scope="col">Taban</th><th scope="col">Genlik (bu tohum)</th><th scope="col">Kuram p</th><th scope="col">Sayım</th><th scope="col">Ölçülen f</th><th scope="col">(f − p)/σ</th></tr></thead><tbody id="cxTable"></tbody></table></div>
 <div class="qc-stats" aria-live="polite">
 <div class="qc-stat"><small>Durum vektörü boyutu 2ⁿ</small><strong id="cxDim"></strong></div>
 <div class="qc-stat is-meas"><small>Yerinde benzetici − tam matris çarpımı (en büyük fark)</small><strong id="cxDev"></strong></div>
@@ -323,6 +324,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 </aside></div>
 </section>
 
+<section class="workshop-response" id="ara-olcum-atolyesi" data-lesson-workshop aria-labelledby="ara-olcum-baslik">
+  <h2 id="ara-olcum-baslik">Arada yapılan ölçüm son biti değiştirir mi?</h2>
+  <p>Her denemeye 0 durumunda bir kübitle başla. İki devrede de bu kübite iki Hadamard (H) kapısı uygula ve en sonda Z tabanında 0 ya da 1 oku. A devresinde kapılar art arda geliyor. B devresinde ilk H’den sonra aynı kübiti Z tabanında ölçüyorsun. Ara sonuç ne olursa olsun ikinci H’yi uyguluyorsun.</p>
+  <form>
+    <label for="ara-olcum-devre">Hangi devrede son ölçüm 1 verebilir?</label>
+    <select id="ara-olcum-devre" name="devre" required data-answer-label="Devre tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="ikisi">Her iki devrede de</option>
+      <option value="a">Yalnız A devresinde</option>
+      <option value="b">Yalnız B devresinde</option>
+      <option value="hicbiri">İkisinde de son ölçüm hep 0 verir.</option>
+    </select>
+    <label for="ara-olcum-gerekce">İkinci H’ye giren kübitin durumunu iki devre için nasıl tarif edersin? Tahminini buna dayandır.</label>
+    <textarea id="ara-olcum-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki devreyi karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir devreyi aç. Tabloda soldaki bit deneyi yaptığın q0, sağdaki bit hep 0 kalan q1. |10⟩ satırında q0’ın 1 çıktığı denemeleri bulabilirsin. “Yeni tohum” ile sayımı tekrarlayıp olasılık sütunuyla karşılaştır.</p>
+    <button type="button" class="app-btn-ghost" data-ara-olcum="a">A devresinin sayımını aç</button>
+    <button type="button" class="app-btn-ghost" data-ara-olcum="b">B devresinin sayımını aç</button>
+  </div>
+</section>
 <details class="qc-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok küçük sayılar a × 10ᵇ biçimindedir. Karmaşık genlikler a + bi biçimindedir. Açılar derecedir. Rastgele sayılar tohumlu bir üreteçten (mulberry32) gelir; aynı tohum aynı atışları verir. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar; Grover sekmesinde boşluk tuşu oynatmayı başlatır ya da durdurur.</p>
 <p>Bu sayfa ideal, gürültüsüz kübitleri bir durum vektörüyle benzetir (Grover sekmesindeki basit gürültü modeli dışında). Gerçek donanımda kapı hataları, okuma hataları ve dekoherans vardır; bugünkü aygıtlar bu yüzden sınırlı derinlikte devre çalıştırabilir ve büyük ölçekli algoritmalar hata düzeltme gerektirir. Klasik bilgisayarda durum vektörü 2ⁿ sayı tuttuğu için, n büyüdükçe benzetimin bellek gereksinimi her kübitte ikiye katlanır.</p>
@@ -334,6 +357,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <li>M. A. Nielsen ve I. L. Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge University Press (genel başvuru: kapılar, Bloch küresi, Deutsch–Jozsa ve Grover algoritmaları).</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 "use strict";
@@ -729,12 +753,19 @@ function circMsg() {
   $("cxAdd").disabled = !!err || circ.length >= MAX_STEPS; $("cxPop").disabled = circ.length === 0; $("cxClear").disabled = circ.length === 0;
   return err ? err + "." : circ.length >= MAX_STEPS ? `En çok ${MAX_STEPS} adım.` : "";
 }
+function circuitReadings(n, steps, shots, seed) {
+  return {
+    P: Q.exactProbs(n, steps),
+    counts: Q.circuitShots(n, steps, shots, Q.mixSeed(seed, 99)),
+  };
+}
 function updateCirc() {
   const n = num("cxN"), N = 1 << n, shots = num("cxShots");
   ["chA", "chA2", "chB", "chB2"].forEach((id) => put(id + "Out", fx(num(id), 0) + "°"));
   put("cxMsg", circMsg());
   put("cxList", "Adımlar: " + (circ.length ? circ.map(stepText).join(" · ") : "yok (bütün kübitler |0⟩)"));
-  const run = Q.runCircuit(n, circ, cxSeedV), chk = Q.denseCheck(n, circ, run), P = Q.exactProbs(n, circ), counts = Q.circuitShots(n, circ, shots, Q.mixSeed(cxSeedV, 99));
+  const run = Q.runCircuit(n, circ, cxSeedV), chk = Q.denseCheck(n, circ, run);
+  const { P, counts } = circuitReadings(n, circ, shots, cxSeedV);
   const ent = Q.entanglement(run.state), hasM = circ.some((s) => s.g === "M");
   put("cxDim", `2${"⁰¹²³"[n]} = ${N} genlik`); put("cxDev", circ.length ? tiny(chk.dev) : "— (adım yok)"); put("cxUnit", circ.some((s) => s.g !== "M") ? tiny(chk.unit) : "—");
   put("cxPur", fx(ent.purity, 4)); put("cxEnt", fx(ent.entropy, 4) + " bit");
@@ -933,7 +964,7 @@ tabs.forEach((t, i) => {
   $(resetIds[t]).addEventListener("click", () => reset(t));
   $("tab-" + t).addEventListener("keydown", (e) => { const j = e.key === "ArrowRight" ? (i + 1) % 4 : e.key === "ArrowLeft" ? (i + 3) % 4 : e.key === "Home" ? 0 : e.key === "End" ? 3 : null; if (j !== null) { e.preventDefault(); tab(tabs[j]); $("tab-" + tabs[j]).focus(); } });
 });
-for (const e of document.querySelectorAll("main input, main select")) e.addEventListener(e.tagName === "SELECT" ? "change" : "input", () => { if (e.id === "cxN") { const n = num("cxN"); const before = circ.length; circ = circ.filter((st) => !Q.checkStep(n, st)); if (circ.length < before) put("cxMsg", ""); } render(); });
+for (const e of document.querySelectorAll("[role=tabpanel] input, [role=tabpanel] select")) e.addEventListener(e.tagName === "SELECT" ? "change" : "input", () => { if (e.id === "cxN") { const n = num("cxN"); const before = circ.length; circ = circ.filter((st) => !Q.checkStep(n, st)); if (circ.length < before) put("cxMsg", ""); } render(); });
 // 1
 ["X", "Y", "Z", "H", "S", "T", "Rx", "Ry", "Rz"].forEach((k) => { $("blg" + k).addEventListener("click", () => addGate(k)); });
 $("blUndo").onclick = () => { blSeq.pop(); renderNow(); };
@@ -985,6 +1016,38 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "r" || e.key === "R") reset(active);
   else if (e.key === " " && active === "gr") { e.preventDefault(); grToggle(); }
 });
+const measurementWorkshop = $("ara-olcum-atolyesi");
+const gateSequences = { a: ["H", "H"], b: ["H", "M", "H"] };
+const workshopShots = 1000, workshopSeed = 1;
+function stepsOnFirstQubit(gates) { return gates.map(g => ({ g, t: 0 })); }
+window.AcelyaWorkshopResponse.mount(measurementWorkshop, {
+  compare({ devre }) {
+    const trials = Object.entries(gateSequences).map(([key, gates]) => {
+      const { P, counts } = circuitReadings(2, stepsOnFirstQubit(gates), workshopShots, workshopSeed);
+      return {
+        label: key.toUpperCase() + " devresi · " + gates.join(" → "),
+        text: "Son ölçümde 1 olasılığı %" + fx(100 * P[2], 0) + ". " + workshopShots + " denemede " + counts[2] + " kez 1 okundu.",
+      };
+    });
+    const feedback = {
+      ikisi: "İlk H her iki devrede de aynı durumu hazırlar. A’da ikinci H ilkini geri alır. B’de ikinci H’ye ulaşan durum, ara ölçümde okunan 0 ya da 1’dir.",
+      a: "A’da iki H art arda gelince kübit başlangıçtaki 0 durumuna döner. B’de ara ölçümün iki olası sonucundan birini seçip ikinci H’nin bu duruma ne yaptığını izle.",
+      b: "B devresi için tahminin ölçümle örtüşüyor. Ara ölçüm 0 da verse 1 de verse, ikinci H bu durumdan son ölçümde eşit olasılıkla 0 ve 1 veren bir durum hazırlar.",
+      hicbiri: "İki H kapısının birbirini geri alması A’daki sonucu açıklıyor. B’de ilk H ile hazırlanan durum, ikinci kapıya ulaşmadan önce ölçülüyor.",
+    };
+    return [...trials, { label: "Tahminine dön", text: feedback[devre] }];
+  },
+});
+for (const button of measurementWorkshop.querySelectorAll("[data-ara-olcum]")) {
+  button.addEventListener("click", () => {
+    circ = stepsOnFirstQubit(gateSequences[button.dataset.araOlcum]);
+    cxSeedV = workshopSeed;
+    $("cxN").value = "2";
+    $("cxShots").value = String(workshopShots);
+    tab("circ");
+    $("ara-olcum-tablosu").focus();
+  });
+}
 new ResizeObserver(render).observe(document.querySelector(".app-content"));
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 renderNow();

@@ -29,6 +29,7 @@ window.ACELYA_DIGEST["kalite-kontrol-ve-istatistiksel-surec-kontrolu"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#iki-siparis-atolyesi'>Sekiz oyun pulunu iki sipariş için incele.</a> Kaçının kontrol sinyali vereceğini ve kaçının müşterinin kabul aralığı dışında kalacağını tahmin et. Ardından pulları ölçüm tablosunda tek tek izle.",
     "experiments": [
       {
         "title": "Ürün uygun, grafik uyarıyor",

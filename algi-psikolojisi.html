@@ -6,6 +6,7 @@
 <title>Algı Psikolojisi: Yanılsamalar, Eşikler, Sinyal Saptama ve Tepki Süresi</title>
 <meta name="description" content="İki çizgi aynı uzunlukta, ama biri açıkça uzun görünüyor. Ne kadar uzun? Psikofizik algıyı sayıya döker; bu sayfada denek sensin: eşiğini, ölçütünü ve tepki süreni kendin ölç.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .ap-tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
@@ -35,6 +36,7 @@
 body.app-page canvas.ap-canvas{display:block;width:100%;height:auto;aspect-ratio:600/340;border:0;border-radius:0}
 body.app-page canvas.ap-canvas.is-chart{aspect-ratio:2}
 body.app-page canvas.ap-canvas.is-square{aspect-ratio:1;max-width:380px;margin:0 auto}
+body.app-page #mozaik-onizleme{max-width:600px;border-radius:8px;margin:12px 0}
 .ap-caption{padding:10px 16px;font-size:.78rem;line-height:1.65;color:var(--text-muted);margin:0}
 .ap-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
 .ap-stat{border:1px solid var(--border);background:var(--bg-card);border-radius:9px;padding:12px;min-width:0}
@@ -77,7 +79,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="algi-psikolojisi">
 <main class="app-content">
 <h1>Algı Psikolojisi</h1>
-<p class="hint">Algı ölçülebilir mi? Psikofizik, fiziksel uyaranla onun yarattığı duyum arasındaki ilişkiyi sayıya döker. Bu sayfada denek sensin: yanılsamalarda öznel eşitlik noktanı, bir uzunluk farkını fark etme eşiğini, gürültü içinde bir işareti seçme duyarlılığını ve tepki süreni ölç. Her görevin bir benzetilmiş gözlemcisi var; görevleri yapmadan da sayfayı kullanabilirsin. Yanıtların yalnız bu sekmede, bellekte durur: hiçbir yere gönderilmez, saklanmaz, sayfa kapanınca silinir. Sonuçlar bir öğrenme deneyidir, tanı ya da değerlendirme değildir.</p>
+<p class="hint">Algı ölçülebilir mi? Psikofizik, fiziksel uyaranla onun yarattığı duyum arasındaki ilişkiyi sayıya döker. Bu sayfada denek sensin: yanılsamalarda öznel eşitlik noktanı, bir uzunluk farkını fark etme eşiğini, gürültü içinde bir işareti seçme duyarlılığını ve tepki süreni ölç. Her görevin bir benzetilmiş gözlemcisi var; görevleri yapmadan da sayfayı kullanabilirsin. Beş deney sekmesindeki denemelerin sayfa açıkken bellekte durur. Mozaik atölyesinde kaydettiğin yorum aynı tarayıcıda tekrar açılır. Sonuçlar bir öğrenme deneyidir, tanı ya da değerlendirme değildir.</p>
 
 <div class="ap-tabs" role="tablist" aria-label="Algı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-il" role="tab" aria-controls="panel-il" aria-selected="true" tabindex="0">01 · Yanılsamalar</button>
@@ -91,7 +93,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <section id="panel-il" role="tabpanel" aria-labelledby="tab-il">
 <div class="ap-grid"><div>
 <div class="ap-plate"><h2 id="ilTitle">Müller-Lyer</h2><canvas class="ap-canvas" id="ilCanvas" role="img" aria-label="Seçilen görsel yanılsamanın çizimi; standart ve ayarlanabilir karşılaştırma uyaranı"></canvas>
-<div style="padding:12px 16px 0"><div id="adjBox">
+<div style="padding:12px 16px 0"><div class="ap-row" id="ilRevealRow"><button type="button" class="app-btn-ghost" id="ilReveal" aria-pressed="false">Hileyi göster</button></div><div id="adjBox">
 <div class="ap-field"><label for="adj"><span id="adjLabel">Karşılaştırma uzunluğu</span> <output id="adjOut"></output></label>
 <div class="ap-adj"><button type="button" class="app-btn-ghost" id="adjMinus" aria-label="Biraz azalt">−</button><input id="adj" type="range" min="70" max="130" step="0.5" value="100"><button type="button" class="app-btn-ghost" id="adjPlus" aria-label="Biraz artır">+</button></div></div>
 <div class="ap-row" style="margin-top:10px"><button type="button" class="app-btn-ghost" id="ilRecord">Eşit görünüyor</button><button type="button" class="app-btn-ghost" id="ilNew">Yeni başlangıç</button></div>
@@ -135,7 +137,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="ap-field"><label for="hgSt">Sokak genişliği <output id="hgStOut"></output></label><input id="hgSt" type="range" min="4" max="24" step="2" value="12"></div>
 
 </div>
-<div class="ap-row" id="ilRevealRow"><button type="button" class="app-btn-ghost" id="ilReveal" aria-pressed="false">Hileyi göster</button></div>
 <div class="ap-row"><button type="button" class="app-btn-ghost" id="ilReset">Varsayılana dön</button><button type="button" class="app-btn-ghost" id="ilClear">Denemelerimi sil</button></div>
 <p class="ap-note" id="ilHow"></p>
 <p class="ap-note" id="ilMethod">Yöntem, psikofiziğin klasik <strong>ayarlama yöntemidir</strong>: karşılaştırma uyaranını standarda eşit görünene dek değiştirirsin; vardığın değer <strong>öznel eşitlik noktasıdır</strong> (ÖEN). Her deneme rastgele bir başlangıçtan açılır; böylece başlangıca takılıp kalma (çapa) etkisi ortalamada dengelenir. Birkaç deneme yapıp ortalamaya bak.</p>
@@ -292,9 +293,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="ap-bottom"><article><h2>Zihnin kronometresi</h2><p class="ap-note">F. C. Donders 1868'de, seçimli tepki süresinden basit tepki süresini çıkararak bir zihinsel işlemin süresini ölçmeyi önerdi (çıkarma yöntemi). Yöntem, bir işlem eklemenin ötekileri değiştirmediğini varsayar; bu varsayımın her zaman tutmadığı sonradan gösterildi. W. E. Hick 1952'de, R. Hyman 1953'te, seçimli tepki süresinin seçenek sayısıyla değil, seçeneklerin taşıdığı bilgiyle (bit) doğrusal arttığını buldu. Bilginin bit ile ölçülmesi için <a href="bilgi-kurami-ve-sikistirma.html">Bilgi Kuramı ve Sıkıştırma</a> sayfasına bak. Üniversite öğrencilerinde basit tepki süresi görsel uyaranda yaklaşık 190 ms, işitsel uyaranda yaklaşık 160 ms olarak bildirilir.</p></article><article><h2>Yasanın sınırları</h2><p class="ap-note">Logaritmik artış, seçeneklerin eşit olası olduğu ve uyaran ile tepkinin eşleşmesinin öğrenilmiş olduğu durumlar içindir. Çok alışılmış eşleşmelerde (bir rakamı sesli okumak gibi) ya da göz hareketiyle verilen tepkilerde artış çok azdır, hatta hiç yoktur. Rastgele dizilmiş bir listede aramak doğrusal zaman alır; yasa menü tasarımına bu yüzden dikkatle uygulanmalıdır. Hızlanınca hata artar (hız–doğruluk ödünleşimi): hata oranın yüksekse ortanca süren yanıltıcı biçimde kısa olabilir. Sinir sisteminde iletimin kendisi için <a href="sinir-hucresi-ve-aksiyon-potansiyeli.html">Sinir Hücresi ve Aksiyon Potansiyeli</a> sayfasına bak.</p></article></div>
 </section>
 
+<section class="workshop-response" id="mozaik-merkezi-atolyesi" data-lesson-workshop aria-labelledby="mozaik-merkezi-baslik">
+  <h2 id="mozaik-merkezi-baslik">Hangi mozaiğin göbeği daha büyük görünüyor?</h2>
+  <p>Bir seramikçi iki mozaik taslağını yan yana koydu. Soldaki turuncu taşın çevresine altı büyük taş, sağdakinin çevresine sekiz küçük taş dizdi. Ölçmeden önce iki turuncu taşa bak.</p>
+  <canvas id="mozaik-onizleme" class="ap-canvas" width="600" height="340" role="img" aria-label="İki yuvarlak mozaik deseni. Solda altı büyük gri taş turuncu merkezi çevreliyor. Sağda sekiz küçük gri taş turuncu merkezi çevreliyor."></canvas>
+  <form>
+    <label for="mozaik-izlenim">İlk bakışta iki turuncu merkezi nasıl gördün?</label>
+    <select id="mozaik-izlenim" name="izlenim" data-answer-label="İlk izlenimin" required>
+      <option value="">Bir izlenim seç</option>
+      <option value="sol">Soldaki daha büyük göründü.</option>
+      <option value="sag">Sağdaki daha büyük göründü.</option>
+      <option value="ayni">İkisi aynı büyüklükte göründü.</option>
+      <option value="belirsiz">Karar veremedim.</option>
+    </select>
+    <label for="mozaik-gerekce">Gözün hangi kenarları karşılaştırdı? Çevredeki taşları kaldırırsan ne görmeyi bekliyorsun?</label>
+    <textarea id="mozaik-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gözlemin ve gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">İzlenimimi kaydet ve çapları karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir görünümü aç. Çizimin altındaki düğmeye basarak çevredeki taşları kaldırıp geri getirebilirsin. İlk izlenimin hangi görünümde daha belirgin?</p>
+    <button type="button" class="app-btn-ghost" data-mozaik-gorunumu="cevreli">Desenleri çevre taşlarıyla aç</button>
+    <button type="button" class="app-btn-ghost" data-mozaik-gorunumu="yalin">Yalnız iki merkezi aç</button>
+  </div>
+</section>
+
 <details class="ap-sources"><summary>Yöntem, sayı biçimi, gizlilik ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on bin ve üstündeki tam sayılarda binler dar boşlukla ayrılır; eksi işareti "−"dir. Oranlar yüzde işareti önde yazılır (%70,7). Rastgele süreçler (başlangıç değerleri, deneme sırası, gürültü, benzetimler) tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. R tuşu, bir yazı alanında değilken etkin sekmenin ayarlarını varsayılana döndürür; senin yanıtlarını silmez.</p>
-<p><strong>Gizlilik.</strong> Bu sayfa yanıtlarını, sürelerini ve ayarlarını tarayıcının belleğinde tutar; sunucuya göndermez, tarayıcı deposuna yazmaz. Sayfayı yenilediğinde ya da kapattığında silinir. Deneyler öğrenme amaçlıdır; sonuçlar bir yeteneğin, sağlığın ya da kişiliğin ölçüsü değildir.</p>
+<p><strong>Gizlilik.</strong> Beş deney sekmesindeki yanıtlar, süreler ve ayarlar sayfayı yenilediğinde ya da kapattığında silinir. Mozaik atölyesindeki kaydetme düğmesi izlenimini ve gerekçeni bu tarayıcının yerel deposuna yazar. Deneyler öğrenme amaçlıdır; sonuçlar bir yeteneğin, sağlığın ya da kişiliğin ölçüsü değildir.</p>
 <p>Benzetilmiş gözlemcilerin parametreleri (Weber oranı, Stevens üssü, d′, a, b, gecikme) öğretim değerleridir. Stevens üsleri tablosu aşağıdaki kaynaktan aktarılmıştır. Normal dağılım fonksiyonu tamamlayıcı hata fonksiyonunun seri ve sürekli kesir açılımlarıyla, tersi ikiye bölme yöntemiyle hesaplanır. Tepki süreleri <code>performance.now()</code> ve olay zaman damgasıyla ölçülür; tarayıcılar bu saati güvenlik için 0,1 ms'ye (yalıtılmış sayfalarda 5 µs) kabalaştırır, ekran ve dokunmatik gecikmeleri bunun çok üstündedir.</p>
 <ul>
 <li>Wikipedia, "Weber–Fechner law": Weber'in yasası dS = kS, Fechner'in 1860 tarihli <em>Elemente der Psychophysik</em>'i, p = α ln(S/S₀), yasaların düşük ve yüksek şiddetlerde bozulması (12 Kasım 2026'da okundu).</li>
@@ -307,6 +332,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li>MDN Web Docs, "Performance: now() method": zaman değerlerinin 100 µs ya da 5 µs çözünürlüğe yuvarlanması.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -547,6 +573,8 @@ function setVals(v) { Object.entries(v).forEach(([id, x]) => { $(id).value = Str
 
 /* ══════════ 1 · Yanılsamalar ══════════ */
 const IL_DEF = { ilKind: 'ml', mlAngle: 30, mlFin: 40, mlCmp: 'in', ebBig: 36, ebGap: 10, cfMortar: 125, cfWidth: 3, cfShift: '0.3333', scBg: 100, scSize: 90, hgStyle: 'classic', hgSq: 50, hgSt: 12 };
+const EB_RADIUS = 26, EB_SMALL_RADIUS = 9;
+const mosaic = { ratio: 100, bigRadius: IL_DEF.ebBig, gap: IL_DEF.ebGap };
 const il = { kind: 'ml', reveal: false, starts: { ml: 0, eb: 0, cafe: 0, sc: 0 }, log: { ml: [], eb: [], cafe: [], sc: [], hg: [] }, jitter: 0 };
 const IL_TEXT = {
   ml: { title: 'Müller-Lyer', adj: 'Alttaki çizginin uzunluğu', cap: 'Üstteki standart çizginin kanatları dışa açılır; alttaki karşılaştırma çizgisinin kanatları içe döner (ya da hiç yoktur). Alttaki çizgiyi, üsttekiyle aynı uzunlukta görünene dek ayarla. Ölçek: alttakinin uzunluğu, üsttekinin yüzdesi olarak. Çizgiler yatayda rastgele kaydırılır.', how: 'Kanatlar uzadıkça ve açı daraldıkça etki genellikle büyür. Kanatsız karşılaştırmayla, iki uçtaki kanat türünün katkısını ayrı ayrı görebilirsin.' },
@@ -650,7 +678,7 @@ function ilScale(s) { const k = s.w / 600; s.g.save(); s.g.scale(k, k); return k
 function ilDraw() {
   const s = surface('ilCanvas'); if (!s) return;
   const k = il.kind;
-  if (k === 'ml') drawML(s); else if (k === 'eb') drawEB(s); else if (k === 'cafe') drawCafe(s); else if (k === 'sc') drawSC(s); else drawHG(s);
+  if (k === 'ml') drawML(s); else if (k === 'eb') drawEB(s, adjVal(), +$('ebBig').value, +$('ebGap').value, il.reveal); else if (k === 'cafe') drawCafe(s); else if (k === 'sc') drawSC(s); else drawHG(s);
 }
 function drawML(s) {
   ilScale(s); const g = s.g, ink = s.p.ink;
@@ -664,17 +692,17 @@ function drawML(s) {
   if (il.reveal) { g.strokeStyle = s.p.warm; g.lineWidth = 1.5; g.setLineDash([6, 5]); [[c1 - L0 / 2, c1 + L0 / 2], [c2 - L1 / 2, c2 + L1 / 2]].forEach(([a, b], i) => { seg(a, 80, a, 270); seg(b, 80, b, 270); }); g.setLineDash([]); g.font = '15px Outfit, system-ui, sans-serif'; g.fillStyle = s.p.warm; g.textAlign = 'left'; g.fillText('üst: 240 birim · alt: ' + fmt(L1, 1) + ' birim', 12, 325); }
   g.restore();
 }
-function drawEB(s) {
+function drawEB(s, ratio, R, gap, reveal) {
   ilScale(s); const g = s.g;
-  const r0 = 26, rc = r0 * adjVal() / 100, R = +$('ebBig').value, gap = +$('ebGap').value, light = s.p.light;
+  const r0 = EB_RADIUS, rc = r0 * ratio / 100, light = s.p.light;
   const circ = (x, y, r, col) => { g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fillStyle = col; g.fill(); };
   const centre = light ? '#c0561c' : '#f2a865', ring = light ? '#6f8890' : '#7d969c';
-  if (!il.reveal) {
+  if (!reveal) {
     for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3, d = r0 + gap + R; circ(150 + d * Math.cos(t), 170 + d * Math.sin(t), R, ring); }
-    for (let i = 0; i < 8; i++) { const t = i * Math.PI / 4, d = rc + 6 + 9; circ(450 + d * Math.cos(t), 170 + d * Math.sin(t), 9, ring); }
+    for (let i = 0; i < 8; i++) { const t = i * Math.PI / 4, d = rc + 6 + EB_SMALL_RADIUS; circ(450 + d * Math.cos(t), 170 + d * Math.sin(t), EB_SMALL_RADIUS, ring); }
   }
   circ(150, 170, r0, centre); circ(450, 170, rc, centre);
-  if (il.reveal) { g.font = '15px Outfit, system-ui, sans-serif'; g.fillStyle = s.p.muted; g.textAlign = 'center'; g.fillText('çap 52 birim', 150, 240); g.fillText('çap ' + fmt(2 * rc, 1) + ' birim', 450, 240); }
+  if (reveal) { g.font = '15px Outfit, system-ui, sans-serif'; g.fillStyle = s.p.muted; g.textAlign = 'center'; g.fillText('çap ' + 2 * r0 + ' birim', 150, 240); g.fillText('çap ' + fmt(2 * rc, 1) + ' birim', 450, 240); }
   g.restore();
 }
 function drawCafe(s) {
@@ -1178,9 +1206,42 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'r' || e.key === 'R') resetActive();
 });
 
+const mosaicWorkshop = $('mozaik-merkezi-atolyesi');
+window.AcelyaWorkshopResponse.mount(mosaicWorkshop, {
+  compare({ izlenim }) {
+    const feedback = {
+      sol: 'Soldaki merkezi daha büyük gördün. Büyük çevre taşları kalkınca sol merkezin görünümü nasıl değişiyor?',
+      sag: 'Sağdaki merkezi daha büyük gördün. Sağdaki küçük taşlar kalkınca aynı büyüklük farkını hâlâ görüyor musun?',
+      ayni: 'İki merkezi eşit gördün. Gerekçende hangi kenarları dayanak aldın? Çevreyi geri getirdiğinde aynı kenarlara bakmayı dene.',
+      belirsiz: 'İlk bakışta karar veremedin. Yalnız iki merkez açıkken bir kez daha bak, ardından çevre taşlarını geri getir.',
+    };
+    return [
+      { label: 'Çizimdeki çaplar', text: 'Soldaki merkezin çapı ' + 2 * EB_RADIUS + ' birim, sağdaki merkezin çapı ' + 2 * EB_RADIUS * mosaic.ratio / 100 + ' birim. Soldaki çevre taşları ' + 2 * mosaic.bigRadius + ' birim, sağdakiler ' + 2 * EB_SMALL_RADIUS + ' birim çapında.' },
+      { label: 'İlk izlenimine dön', text: feedback[izlenim] + ' Ebbinghaus düzeninde çevre taşları, aynı fiziksel çapın ne kadar büyük göründüğünü etkileyebilir.' },
+    ];
+  },
+});
+for (const button of mosaicWorkshop.querySelectorAll('[data-mozaik-gorunumu]')) {
+  button.addEventListener('click', () => {
+    setTab('il');
+    il.kind = 'eb';
+    setVals({ ilKind: 'eb', ebBig: mosaic.bigRadius, ebGap: mosaic.gap });
+    ilShowKind();
+    $('adj').value = mosaic.ratio;
+    il.reveal = button.dataset.mozaikGorunumu === 'yalin';
+    $('ilReveal').setAttribute('aria-pressed', String(il.reveal));
+    ilUpdate();
+    $('ilReveal').focus();
+  });
+}
+function redrawPage() {
+  drawActive();
+  const preview = surface('mozaik-onizleme');
+  if (preview) drawEB(preview, mosaic.ratio, mosaic.bigRadius, mosaic.gap, false);
+}
 let resizeQueued = false;
-new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; drawActive(); }); }).observe(document.querySelector('.app-content'));
-new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; redrawPage(); }); }).observe(document.querySelector('.app-content'));
+new MutationObserver(redrawPage).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 setTab('il');
 })();
 </script>
