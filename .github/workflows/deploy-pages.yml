@@ -48,7 +48,7 @@ jobs:
       - name: Kavram aramasından etkinliğe geçiş
         run: npm run test:arama
 
-      - name: Üç atölyeli soru yolunda kayıt ve gezinme
+      - name: Soru yollarında kayıt, yorum geliştirme ve gezinme
         run: npm run test:soru-yolu
 
   package:

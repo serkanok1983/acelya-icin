@@ -62,10 +62,13 @@
   function questionHtml(track, open) {
     const stops = track.stages.map((stage, i) => {
       const href = DATA.lessonHref(stage.items[0], track);
+      const saved = stage.revision
+        ? `<details class="yol-saved" hidden><summary>${i + 1}. duraktaki yorumunu oku</summary><blockquote></blockquote></details>`
+        : '<span class="yol-saved" hidden>Yanıtın kayıtlı</span>';
       return `<li class="yol-item">
         <span class="yol-n" aria-hidden="true">${i + 1}</span>
         <div><a class="yol-link" href="${esc(href)}"><span class="yol-name">${esc(stage.title)}</span></a>
-        <p class="yol-note">${esc(stage.note)}</p><span class="yol-saved" hidden>Yanıtın kayıtlı</span></div>
+        <p class="yol-note">${esc(stage.note)}</p>${saved}</div>
       </li>`;
     }).join("");
     return `<details class="yol yol-question" id="${esc(track.id)}"${open ? " open" : ""}>
@@ -90,13 +93,19 @@
       let nextStage;
       track.stages.forEach((stage, i) => {
         const slug = stage.items[0];
-        const saved = Boolean(window.AcelyaWorkshopResponse.readSaved(slug, CATALOG[slug].workshop.anchor, stage.answerFields));
+        const response = window.AcelyaWorkshopResponse;
+        const saved = stage.revision
+          ? response.readRouteRevision(track.id, slug)
+          : response.readSaved(slug, CATALOG[slug].workshop.anchor, stage.answerFields);
         if (saved) count++;
         else if (!nextStage) nextStage = stage;
-        items[i].classList.toggle("is-done", saved);
-        items[i].querySelector(".yol-saved").hidden = !saved;
+        items[i].classList.toggle("is-done", Boolean(saved));
+        const record = items[i].querySelector(".yol-saved");
+        record.hidden = !saved;
+        if (stage.revision) record.querySelector("blockquote").textContent = saved || "";
       });
-      card.querySelector(".yol-stats").textContent = `${items.length} durak · ${count} kayıtlı yanıt`;
+      const unit = track.stages.every(stage => stage.revision) ? "yol yorumu" : "yanıt";
+      card.querySelector(".yol-stats").textContent = `${items.length} durak · ${count} kayıtlı ${unit}`;
       const next = card.querySelector("a.yol-next");
       next.hidden = !nextStage;
       card.querySelector(".yol-next--done").hidden = Boolean(nextStage);

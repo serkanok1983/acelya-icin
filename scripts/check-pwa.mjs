@@ -85,6 +85,10 @@ try {
   await page.getByRole("searchbox").fill("Bir görüntü neyi kanıtlar?");
   await page.locator('a[href="ogrenme-yollari.html#bir-goruntu-neyi-kanitlar"]').click();
   await page.locator('#bir-goruntu-neyi-kanitlar[open] a.yol-next').waitFor();
+  await page.goto(url("index.html"));
+  await page.getByRole("searchbox").fill("okul radyosu");
+  await page.locator('a[href="ogrenme-yollari.html#oylari-sayinca-neyi-ogreniriz"]').click();
+  await page.locator('#oylari-sayinca-neyi-ogreniriz[open] a.yol-next').waitFor();
   const missing = await page.goto(url(untouched));
   assert.equal(missing.status(), 503, "ziyaret edilmemiş ders için çevrimdışı ekran");
   assert(await page.getByRole("link", { name: "Ana sayfa" }).isVisible(), "çevrimdışı ekrandan kataloğa dönüş");

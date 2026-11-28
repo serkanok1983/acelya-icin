@@ -1368,7 +1368,9 @@
       for (const route of window.ACELYA_YOLLAR?.yollar || []) {
         if (!route.question) continue;
         const title = searchField(route.title, 14);
-        searchIndex.push({ route, title: title.text, fields: [title, searchField("soru yolu öğrenme yolu", 7)] });
+        const fields = [title, searchField("soru yolu öğrenme yolu", 7),
+          searchField(route.stages.map(stage => stage.title).join(" "), 5), searchField(route.summary, 3)];
+        searchIndex.push({ route, title: title.text, fields });
       }
 
       function searchScore(query, terms, entry) {
@@ -1401,6 +1403,7 @@
           if (route) {
             a.href = "ogrenme-yollari.html#" + encodeURIComponent(route.id);
             a.innerHTML = `<span class="dot"></span><span class="menu-card-copy"><span>${escapeHtml(route.title)}</span>
+              <span class="menu-card-teaser">${escapeHtml(route.summary)}</span>
               <span class="menu-card-meta">Öğrenme yolu · ${route.stages.length} durak</span></span>`;
             grid.appendChild(a);
             continue;

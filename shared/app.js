@@ -735,7 +735,8 @@ window.AcelyaTouch = (function () {
           overview.className = "question-route-context";
           section.querySelector("h2").after(overview);
           const previousStage = route.stages[position - 1];
-          if (previousStage?.recall) addPreviousResponse(overview, previousStage, catalog);
+          if (stage.revision) window.AcelyaWorkshopResponse.mountRouteRevision(section, route, position);
+          else if (previousStage?.recall) addPreviousResponse(overview, previousStage, catalog);
           const bridge = document.createElement("p");
           bridge.className = "question-route-bridge";
           bridge.textContent = stage.bridge;

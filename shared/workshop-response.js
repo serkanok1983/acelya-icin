@@ -3,6 +3,8 @@
 
   const keyPrefix = "acelya-atolye-v1:";
   const storageKey = (slug, anchor) => keyPrefix + slug + ":" + anchor;
+  const revisionPrefix = "acelya-yol-yorumu-v1:";
+  const revisionKey = (routeId, slug) => revisionPrefix + routeId + ":" + slug;
 
   function parseSaved(raw, names) {
     const answers = JSON.parse(raw);
@@ -20,10 +22,142 @@
 
   function subscribe(refresh) {
     window.addEventListener("storage", event => {
-      if (event.key === null || event.key.startsWith(keyPrefix)) refresh();
+      if (event.key === null || event.key.startsWith(keyPrefix) || event.key.startsWith(revisionPrefix)) refresh();
     });
     window.addEventListener("pageshow", event => {
       if (event.persisted) refresh();
+    });
+  }
+
+  function readRouteRevision(routeId, slug) {
+    try {
+      return localStorage.getItem(revisionKey(routeId, slug))?.trim() || null;
+    } catch {
+      return null;
+    }
+  }
+
+  function showPreviousRevision(section, route, previous) {
+    const slug = previous.items[0];
+    const aside = document.createElement("aside");
+    aside.dataset.routePrevious = "";
+    aside.setAttribute("aria-label", "Önceki duraktaki yol yorumun");
+    const label = document.createElement("strong");
+    label.textContent = "Önceki duraktaki yol yorumun";
+    const quote = document.createElement("blockquote");
+    const missing = document.createElement("p");
+    missing.textContent = "Önceki durakta henüz bir yol yorumu kaydetmedin.";
+    const link = document.createElement("a");
+    link.href = window.ACELYA_YOLLAR.lessonHref(slug, route);
+    link.textContent = previous.title;
+    aside.append(label, quote, missing, link);
+    section.querySelector("form").before(aside);
+
+    function refresh() {
+      const text = readRouteRevision(route.id, slug);
+      quote.textContent = text || "";
+      quote.hidden = !text;
+      missing.hidden = Boolean(text);
+    }
+    refresh();
+    subscribe(refresh);
+  }
+
+  function mountRouteRevision(section, route, position) {
+    const stage = route.stages[position];
+    const slug = stage.items[0];
+    const previous = route.stages[position - 1];
+    const workshop = section.querySelector("form");
+    if (previous) showPreviousRevision(section, route, previous);
+
+    const form = document.createElement("form");
+    form.dataset.routeRevision = "";
+    const heading = document.createElement("h3");
+    heading.textContent = "Yol yorumun";
+    heading.id = section.id + "-yol-baslik";
+    form.setAttribute("aria-labelledby", heading.id);
+    const prompt = document.createElement("label");
+    prompt.textContent = stage.revision;
+    const input = document.createElement("textarea");
+    input.id = section.id + "-yol-yorumu";
+    input.rows = 3;
+    input.required = true;
+    prompt.htmlFor = input.id;
+    const seed = document.createElement("button");
+    seed.type = "button";
+    seed.dataset.routeSeed = "";
+    seed.className = "app-btn-ghost";
+    seed.textContent = previous ? "Önceki yorumumla başla" : "Gerekçemle başla";
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.className = "app-btn-primary";
+    save.textContent = "Yol yorumumu kaydet";
+    const status = document.createElement("p");
+    status.className = "workshop-storage";
+    status.setAttribute("role", "status");
+    let saved = readRouteRevision(route.id, slug);
+    input.value = saved || "";
+    form.append(heading, prompt, seed, input, save, status);
+    const extra = section.querySelector("[data-after-comparison]");
+    extra.insertBefore(form, extra.querySelector(":scope > .app-route"));
+
+    function sourceText() {
+      if (previous) return readRouteRevision(route.id, previous.items[0]);
+      return workshop.elements.namedItem(stage.revisionSeed)?.value.trim();
+    }
+    function updateSeed() {
+      seed.hidden = Boolean(input.value) || !sourceText();
+    }
+    function updateDraft() {
+      input.setCustomValidity("");
+      let message = saved ? "Yol yorumun bu tarayıcıda kayıtlı." : "Yol yorumun bu tarayıcıda saklanır.";
+      if (input.value !== (saved || "")) message = "Bu değişikliği henüz kaydetmedin.";
+      if (status.textContent !== message) status.textContent = message;
+      updateSeed();
+    }
+    updateDraft();
+    workshop.addEventListener("submit", updateSeed);
+    input.addEventListener("input", updateDraft);
+    seed.addEventListener("click", () => {
+      const text = sourceText();
+      if (text && !input.value) {
+        input.value = text;
+        updateDraft();
+        input.focus();
+      } else {
+        updateSeed();
+      }
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) {
+        input.setCustomValidity("Yol yorumunu yazıp yeniden dene.");
+        input.reportValidity();
+        return;
+      }
+      try {
+        localStorage.setItem(revisionKey(route.id, slug), text);
+        saved = text;
+        input.value = text;
+        status.textContent = "Yol yorumun bu tarayıcıya kaydedildi.";
+      } catch {
+        status.textContent = "Tarayıcın kalıcı kayda izin vermiyor. Yol yorumunu bu sayfa açıkken kullanabilirsin.";
+      }
+    });
+    subscribe(() => {
+      const latest = readRouteRevision(route.id, slug);
+      if (latest !== saved) {
+        if (input.value === (saved || "")) {
+          input.value = latest || "";
+          input.setCustomValidity("");
+          status.textContent = latest ? "Kayıtlı yol yorumun güncellendi." : "Bu duraktaki yol yorumu kaydın silindi.";
+        } else {
+          status.textContent = "Diğer sekmedeki kayıt değişti. Burada yazdığın yorumu kaydedebilirsin.";
+        }
+        saved = latest;
+      }
+      updateSeed();
     });
   }
 
@@ -131,5 +265,5 @@
     form.dataset.ready = "";
   }
 
-  window.AcelyaWorkshopResponse = Object.freeze({ mount, readSaved, subscribe });
+  window.AcelyaWorkshopResponse = Object.freeze({ mount, readSaved, subscribe, mountRouteRevision, readRouteRevision });
 })();

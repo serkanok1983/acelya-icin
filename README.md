@@ -33,6 +33,13 @@ kayıtlarını, son olarak bir öykünün film taslağını inceleyebilirsin. He
 yorumunu ya da tahminini kaydeder, bir sonraki durakta önceki gerekçene
 dönebilirsin. Yol, bu tarayıcıda kaydı bulunan durakları gösterir.
 
+[Oyları sayınca neyi öğreniriz?](ogrenme-yollari.html#oylari-sayinca-neyi-ogreniriz)
+yolunda bir çizgi deneyindeki sesli ve gizli yanıtları, okul radyosunun iki
+toplantısını ve bir kasabanın su kararını incelersin. İlk durakta tahminini
+sayımla karşılaştırıp kendi yorumunu yazarsın. Sonraki duraklarda önceki
+yorumunu yeniden okuyup yeni kayıtların ışığında geliştirebilirsin.
+Üç yorumun da yol rehberinde, yazdığın sırayla saklanır.
+
 Film Çözümleme Atölyesi’nde Frankenstein’ın iki ayna sahnesine ilişkin
 yorumunu örnek okumayla, Sarkaç Laboratuvarı’nda ise tahminini iki ölçümle
 karşılaştırabilirsin. Şiir Çözümleme’de dize sonuna ilişkin yorumunu, Arkeoloji
@@ -217,7 +224,7 @@ npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkile
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
 npm run test:atolyeler # yetmiş iki atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
-npm run test:soru-yolu # üç atölye boyunca kayıt, önceki yanıta dönüş ve ilerleme
+npm run test:soru-yolu # iki soru yolunda kayıt, yorum geliştirme ve ilerleme
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

@@ -9,7 +9,7 @@
   color: var(--text);
   line-height: 1.6;
 }
-.workshop-response [hidden], .workshop-response form:not([data-ready]) { display: none !important; }
+.workshop-response [hidden], .workshop-response form:not([data-ready], [data-route-revision]) { display: none !important; }
 .workshop-response h2 {
   margin: 0 0 .45em;
   font: 600 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display, Georgia, serif);
@@ -83,6 +83,25 @@
   white-space: pre-wrap;
 }
 .workshop-response .question-route-bridge { color: var(--text); max-width: 68ch; }
+.workshop-response [data-route-previous] {
+  max-width: 68ch;
+  margin: 1rem 0;
+  padding: .75rem 1rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--bg-input);
+}
+.workshop-response [data-route-previous] :is(blockquote, p) {
+  margin: .35rem 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.workshop-response [data-route-previous] a { color: var(--accent); }
+.workshop-response form[data-route-revision] {
+  margin-block: 1.25rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border);
+}
+.workshop-response [data-route-revision] :is(h3, .workshop-storage) { margin: 0; }
 @media (max-width: 640px) {
   .workshop-columns, .workshop-materials { grid-template-columns: minmax(0, 1fr); }
 }
