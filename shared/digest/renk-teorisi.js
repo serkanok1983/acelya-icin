@@ -46,7 +46,7 @@ window.ACELYA_DIGEST["renk-teorisi"] = {
     },
   ],
   lab: {
-    intro: "Üç sekme birbirinden bağımsızdır. <strong>Rengi dönüştür</strong> aynı rengin koordinatlarını, <strong>Işığı karıştır</strong> iki işlem sırasını, <strong>Ekle ve süz</strong> ideal kanal modelini gösterir. Bütün okumalar hesap sonucudur; fiziksel ekrandan bir sensörle ölçüm yapılmaz. Renk seçmek için çarkın yanında klavyeyle kullanılabilen kaydırıcılar, grafiklerin yanında sayısal tablolar vardır.",
+    intro: "<a href='#gri-harita-atolyesi'>Gri haritada hangi iki hat aynı tona dönüşür?</a> Tahminini kaydet ve üç hattın gri kodunu bağıl luminanslarıyla karşılaştır. Üç sekme birbirinden bağımsızdır. <strong>Rengi dönüştür</strong> aynı rengin koordinatlarını, <strong>Işığı karıştır</strong> iki işlem sırasını, <strong>Ekle ve süz</strong> ideal kanal modelini gösterir. Bütün okumalar hesap sonucudur; fiziksel ekrandan bir sensörle ölçüm yapılmaz. Renk seçmek için çarkın yanında klavyeyle kullanılabilen kaydırıcılar, grafiklerin yanında sayısal tablolar vardır.",
     experiments: [
       {
         title: "Renk aynı kalırken sayılar değişebilir mi?",

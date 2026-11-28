@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DC Devre Laboratuvarı: Ohm ve Kirchhoff Yasaları</title>
   <meta name="description" content="Bir pil, birkaç direnç ve tel: hepsi iki korunum yasasına ve tek bir doğrusal denklem sistemine iner. Ohm'un termoçiftinden Wheatstone köprüsüne, en büyük güç aktarımından SPICE'a uzanan bir yol.">
@@ -230,7 +231,7 @@
 
   <div class="tables">
     <section class="panel" aria-labelledby="elTitle">
-      <h2 id="elTitle">Elemanlar: V, I, P</h2>
+      <h2 id="elTitle" tabindex="-1">Elemanlar: V, I, P</h2>
       <div class="table-wrap">
         <table class="data-table no-lamp" id="elTable">
           <thead><tr><th scope="col">Eleman</th><th scope="col">Değer</th><th scope="col">V</th><th scope="col">I</th><th scope="col">P</th><th scope="col" class="col-lamp">Parlaklık</th></tr></thead>
@@ -251,8 +252,31 @@
       <p class="note">KAY (Kirchhoff akım yasası): bir düğüme giren akımların toplamı çıkanlarınkine eşittir. KGY (gerilim yasası): kapalı bir ilmekte gerilim artışları ile düşüşlerinin toplamı sıfırdır. Toplam sütunundaki 10⁻¹⁵ mertebesindeki değerler kayan nokta yuvarlamasıdır.</p>
     </section>
   </div>
+
+  <section class="workshop-response" id="ikinci-lamba-atolyesi" data-lesson-workshop aria-labelledby="ikinci-lamba-baslik">
+    <h2 id="ikinci-lamba-baslik">İkinci lamba yanınca ilki nasıl görünür?</h2>
+    <p>Bir maket evde 10 Ω’luk tek lamba yanıyor. Pilin elektromotor kuvveti 6 V, iç direnci 5 Ω. Aynı pile ikinci bir 10 Ω’luk lambayı ilkine paralel bağlıyorsun. Modelde lambaların dirençleri sabit ve parlaklıkları harcadıkları güçle orantılı.</p>
+    <form>
+      <label for="ikinci-lamba-degisim">İkinci kol eklenince pilin verdiği toplam akım ve ilk lambanın parlaklığı nasıl değişir?</label>
+      <select id="ikinci-lamba-degisim" name="degisim" data-answer-label="Tahminin" required>
+        <option value="">Bir tahmin seç</option>
+        <option value="artar">Pil akımı artar, ilk lamba daha parlak yanar.</option>
+        <option value="ayni">Pil akımı artar, ilk lamba aynı parlaklıkta kalır.</option>
+        <option value="azalir">Pil akımı artar, ilk lamba daha sönük yanar.</option>
+        <option value="ikisi-azalir">Pil akımı azalır, ilk lamba daha sönük yanar.</option>
+      </select>
+      <label for="ikinci-lamba-gerekce">Pilin iç direncindeki gerilim düşümünün ilk lambayı nasıl etkileyeceğini düşünüyorsun?</label>
+      <textarea id="ikinci-lamba-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Tahminimi kaydet ve ölçümleri karşılaştır</button>
+    </form>
+    <div data-after-comparison hidden>
+      <button type="button" class="app-btn-ghost" data-lamba-sayisi="1">Tek lambanın ölçümlerini aç</button>
+      <button type="button" class="app-btn-ghost" data-lamba-sayisi="2">İki paralel lambanın ölçümlerini aç</button>
+    </div>
+  </section>
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1589,6 +1613,35 @@
   canvas.addEventListener("pointermove", (evt) => {
     canvas.classList.toggle("is-pointer", Boolean(hitTest(toLogical(evt))));
   });
+
+  const lampWorkshop = $("ikinci-lamba-atolyesi");
+  const lampCircuit = { topo: "paralel", emf: 6, rint: 5, closed: true, R: { R1: 10, R2: 10 } };
+  window.AcelyaWorkshopResponse.mount(lampWorkshop, {
+    compare({ degisim }) {
+      const measurements = [1, 2].map(count => {
+        const { I, V } = DCCore.solve(DCCore.build({ ...lampCircuit, count }));
+        const number = value => value.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+        return {
+          label: count === 1 ? "Tek lamba" : "İki paralel lamba",
+          text: `Pil akımı ${number(I.rint * 1000)} mA, uç gerilimi ${number(V.P)} V. İlk lambadan ${number(I.R1 * 1000)} mA geçiyor ve gücü ${number(V.P * I.R1)} W.`,
+        };
+      });
+      const feedback = {
+        artar: "Pil daha fazla akım veriyor. İki lambalı devrede bu akım iki kola ayrılıyor. İlk lambanın gücünü hesaplarken hangi akımı kullandın?",
+        ayni: "Aynı bağlantıda iki kolun gerilimleri eşit. Peki pilin uç gerilimi ikinci kol eklenmeden önce ve sonra kaç volt?",
+        azalir: "Tahminin iki ölçümle örtüşüyor. İkinci kol eklendiğinde pilin iç direncinden daha fazla akım geçiyor. İç dirençteki gerilim düşümü büyüyor ve ilk lambanın uçlarında daha az gerilim kalıyor.",
+        "ikisi-azalir": "İlk lambanın sönükleşeceğini öngördün. İki lambalı devrede iki kolun akımlarını topla. Pilin verdiği toplam akım nasıl değişmiş?",
+      };
+      return [...measurements, { label: "Tahmininle karşılaştır", text: feedback[degisim] }];
+    },
+  });
+  for (const button of lampWorkshop.querySelectorAll("[data-lamba-sayisi]")) {
+    button.addEventListener("click", () => {
+      ui.preset.value = "";
+      applySettings({ ...lampCircuit, ...lampCircuit.R, count: Number(button.dataset.lambaSayisi), lamps: true, element: "R1" });
+      $("elTitle").focus();
+    });
+  }
 
   window.addEventListener("resize", resize);
   const ro = new ResizeObserver(resize);

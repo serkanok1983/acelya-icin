@@ -42,7 +42,7 @@ window.ACELYA_DIGEST["mantik-ve-argumantasyon"] = {
     {
       heading: "“Her” ve “bir”in sırası",
       body:
-        "Önermeler mantığı “Her öğrenci bir kitap okudu” cümlesini bölünmez bir p sayar; içine girmek için yüklem mantığının niceleyicileri gerekir: ∀x (her x için) ve ∃y (en az bir y vardır ki). Bu cümle iki ayrı önerme söyleyebilir: ∀x ∃y O(x, y), yani herkesin okuduğu bir kitap var ama kitaplar farklı olabilir; ya da ∃y ∀x O(x, y), yani herkesin okuduğu tek bir kitap var. İkincisi birinciyi gerektirir, tersi geçmez. Sayfadaki üç öğrenci ve üç kitaplık dünyada 9 olası okuma ilişkisi, dolayısıyla 2⁹ = 512 dünya vardır; sayfa hepsini tarar: birincinin doğru, ikincinin yanlış olduğu 174 dünya, tersi için 0 dünya bulur. Sonsuz modelli tam yüklem mantığında böyle bir tarama artık mümkün değildir; orada geçerliliği göstermenin yolu kanıttır.",
+        "Önermeler mantığı “Her öğrenci bir kitap okudu” cümlesini bölünmez bir p sayar; içine girmek için yüklem mantığının niceleyicileri gerekir: ∀x (her x için) ve ∃y (en az bir y vardır ki). Bu cümle iki ayrı önerme söyleyebilir: ∀x ∃y O(x, y), yani herkesin okuduğu bir kitap var ama kitaplar farklı olabilir; ya da ∃y ∀x O(x, y), yani herkesin okuduğu en az bir kitap var. İkincisi birinciyi gerektirir, tersi geçmez. Sayfadaki üç öğrenci ve üç kitaplık dünyada 9 olası okuma ilişkisi, dolayısıyla 2⁹ = 512 dünya vardır; sayfa hepsini tarar: birincinin doğru, ikincinin yanlış olduğu 174 dünya, tersi için 0 dünya bulur. Sonsuz modelli tam yüklem mantığında böyle bir tarama artık mümkün değildir; orada geçerliliği göstermenin yolu kanıttır.",
       formula: "∃y ∀x O(x, y) ⊨ ∀x ∃y O(x, y), ama ∀x ∃y O(x, y) ⊭ ∃y ∀x O(x, y)",
       formulaNote: "O(x, y): x öğrencisi y kitabını okudu. Niceleyicilerin yerini değiştirmek çoğu zaman anlamı değiştirir.",
     },
@@ -56,7 +56,7 @@ window.ACELYA_DIGEST["mantik-ve-argumantasyon"] = {
   ],
   lab: {
     intro:
-      "Sayfa beş sekmeli bir formül ve argüman tezgâhıdır. <strong>01 · Önermeler ve doğruluk tabloları</strong> sekmesinde Formül 1 ve Formül 2 kutularına yazdığın formüllerin tablosu kurulur; satırlar bütün değişkenlerin D olduğu durumdan başlar, iki formülün ayrıldığı satırlar kırmızıdır. <strong>02 · Geçerlilik ve karşı model</strong> bütün satırları tarayıp karşı modeli kırmızıyla gösterir; altında niceleyicilerin küçük dünyası durur. <strong>03 · Doğal çıkarımla kanıt</strong> her satırı kural kural denetler, <strong>04 · Safsatalar</strong> on üç örnekte teşhis ister, <strong>05 · Paradokslar</strong> yalancı, yığın, Akhilleus ve Curry'yi yarışan çözümleriyle gösterir. Formül kutularında ¬ ∧ ∨ → ↔ simge düğmeleri vardır; “ve”, “veya”, “ise” diye Türkçe de yazabilirsin.",
+      "<a href='#ortak-kitap-atolyesi'>Okuma kulübünün ortak bir kitabı var mı?</a> Kendi listelerini yaz, ardından iki haftanın kayıtlarıyla çıkarımını sına. Sayfa beş sekmeli bir formül ve argüman tezgâhıdır. <strong>01 · Önermeler ve doğruluk tabloları</strong> sekmesinde Formül 1 ve Formül 2 kutularına yazdığın formüllerin tablosu kurulur; satırlar bütün değişkenlerin D olduğu durumdan başlar, iki formülün ayrıldığı satırlar kırmızıdır. <strong>02 · Geçerlilik ve karşı model</strong> bütün satırları tarayıp karşı modeli kırmızıyla gösterir; altında niceleyicilerin küçük dünyası durur. <strong>03 · Doğal çıkarımla kanıt</strong> her satırı kural kural denetler, <strong>04 · Safsatalar</strong> on üç örnekte teşhis ister, <strong>05 · Paradokslar</strong> yalancı, yığın, Akhilleus ve Curry'yi yarışan çözümleriyle gösterir. Formül kutularında ¬ ∧ ∨ → ↔ simge düğmeleri vardır; “ve”, “veya”, “ise” diye Türkçe de yazabilirsin.",
     experiments: [
       {
         title: "Evrik bir tuzak mı?",
@@ -173,7 +173,7 @@ window.ACELYA_DIGEST["mantik-ve-argumantasyon"] = {
       explanation: "Öncül eklemek, öncüllerin hepsinin doğru olduğu satırları yalnız azaltır; karşı model daha önce yoktu, şimdi de olamaz. Bu yüzden klasik mantık “tekdüzedir”. Uç durum: çelişkili öncüller hiçbir satırı bırakmaz ve argüman boş yere geçerli olur (2. sekmede “Çelişkiden her şey”: 0 / 4).",
     },
     {
-      question: "Üç öğrenci ve üç kitaplık bir dünyada “Bütün öğrencilerin okuduğu tek bir kitap var” (∃y ∀x O) doğru. “Her öğrencinin okuduğu en az bir kitap var” (∀x ∃y O) için ne söylenebilir?",
+      question: "Üç öğrenci ve üç kitaplık bir dünyada “Bütün öğrencilerin okuduğu en az bir kitap var” (∃y ∀x O) doğru. “Her öğrencinin okuduğu en az bir kitap var” (∀x ∃y O) için ne söylenebilir?",
       options: ["Kesinlikle doğrudur", "Kesinlikle yanlıştır", "Dünyaya bağlıdır", "Yalnız köşegen dünyada doğrudur"],
       answer: 0,
       explanation: "Herkesin okuduğu bir kitap varsa, her öğrenci için o kitap bir tanık olur. Sayfa 512 dünyanın hepsini tarar ve ∃∀'nın doğru, ∀∃'nin yanlış olduğu 0 dünya bulur; tersi için 174 dünya vardır, örneğin “Herkes ayrı kitap” köşegeni.",

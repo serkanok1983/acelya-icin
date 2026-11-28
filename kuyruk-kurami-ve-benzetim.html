@@ -7,6 +7,7 @@
   <meta name="description" content="Tek bir hizmet noktasında ortalama talep kapasitenin altında kalsa bile kuyruk oluşur. Rastgele gelişleri oynatın ve ölçümü kuramla karşılaştırın.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="kuyruk-kurami-ve-benzetim">
@@ -43,7 +44,7 @@
           <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
         </form>
         <div class="lesson-output">
-          <dl class="lesson-metrics" aria-live="polite">
+          <dl id="kuyruk-olcumleri" class="lesson-metrics" aria-label="Benzetim ölçümü ve kuramsal sonuçlar" aria-live="polite" tabindex="-1">
             <div><dt>Sunucu yükü λ/μ</dt><dd data-result>—</dd></div>
             <div><dt>Ölçülen kuyruk beklemesi</dt><dd data-result>—</dd></div>
             <div><dt>Kuramsal kuyruk beklemesi</dt><dd data-result>—</dd></div>
@@ -65,6 +66,28 @@
         </div>
       </div>
       <p class="lesson-limit">Her çalıştırmada boş bir kuyruktan başlanır. İlk 2000 geliş ölçüme girmez, sonraki 20 000 geliş kullanılır. λ ≥ μ ise sonlu örneklem ortalaması hesaplanabilir, ancak M/M/1 için durağan bir ortalama yoktur.</p>
+    </section>
+
+    <section class="workshop-response" id="yazici-kuyrugu-atolyesi" data-lesson-workshop aria-labelledby="yazici-kuyrugu-baslik">
+      <h2 id="yazici-kuyrugu-baslik">Hangi kütüphanede baskı daha çabuk başlar?</h2>
+      <p>Kavak Kütüphanesi’ne saatte ortalama 6 baskı işi geliyor. Yazıcı sürekli çalışırsa saatte ortalama 9 işi bitirebiliyor. Çınar Kütüphanesi’nde ise saatte 12 iş geliyor ve yazıcı saatte 18 işi bitirebiliyor. Her şubede tek yazıcı var. İşler geliş sırasıyla basılıyor. Geliş araları ve baskı süreleri birbirinden bağımsız, üstel dağılımlı.</p>
+      <form>
+        <label for="yazici-sube">Uzun dönemde bir işin gönderilmesinden baskının başlamasına kadar ortalama bekleme hangi şubede daha kısa olur?</label>
+        <select id="yazici-sube" name="sube" data-answer-label="Şube tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="kavak">Kavak’ta daha kısa olur.</option>
+          <option value="cinar">Çınar’da daha kısa olur.</option>
+          <option value="esit">İki şubede de aynı olur.</option>
+        </select>
+        <label for="yazici-gerekce">İşlerin geliş sıklığını ve yazıcının hızını birlikte düşününce bu sonuca nasıl vardın?</label>
+        <textarea id="yazici-gerekce" name="gerekce" data-answer-label="Gerekçen" rows="3" maxlength="900" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve bekleme sürelerini karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>Benzetimde ilk 2.000 işten sonra gelen 20.000 iş ölçüldü. İki şube için de aynı rastgele sayı tohumu (7) kullanıldı. Laboratuvardaki her kişi bu örnekte bir baskı işini temsil ediyor. Tohumu değiştirerek başka bir iş dizisini deneyebilirsin.</p>
+        <button type="button" class="app-btn-ghost" data-yazici-subesi="kavak">Kavak’ın ölçümünü aç</button>
+        <button type="button" class="app-btn-ghost" data-yazici-subesi="cinar">Çınar’ın ölçümünü aç</button>
+      </div>
     </section>
 
     <section class="lesson-explanation">
@@ -103,6 +126,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -162,6 +186,42 @@
         };
       },
     });
+
+    const printerWorkshop = document.getElementById("yazici-kuyrugu-atolyesi");
+    const branches = {
+      kavak: { name: "Kavak", arrival: 6, service: 9 },
+      cinar: { name: "Çınar", arrival: 12, service: 18 },
+    };
+    const printerSeed = 7;
+    window.AcelyaWorkshopResponse.mount(printerWorkshop, {
+      compare({ sube }) {
+        const results = Object.values(branches).map(({ name, arrival, service }) => {
+          const theory = model.theory(arrival, service);
+          const observed = model.simulate(arrival, service, printerSeed).at(-1);
+          return {
+            label: name + " · Baskı başlamadan önce",
+            text: `Kuramsal bekleme ${f(theory.wait)} dakika. Benzetimde ölçülen ortalama ${f(observed)} dakika. Kurama göre sırada ortalama ${f(theory.length)} iş bekliyor.`,
+          };
+        });
+        const feedback = {
+          kavak: "Kavak’a daha seyrek iş geliyor. Kavak’taki yazıcı da bir işi ortalama iki kat uzun sürede basıyor. Önündeki işler için bunun ne anlama geldiğini düşün.",
+          cinar: "Çınar tahminin kuramsal beklemeyle örtüşüyor. İki şubede de yazıcı zamanın üçte ikisinde meşgul. Çınar’da işler iki kat hızlı basılınca aynı ortalama kuyruk uzunluğu yarı süre beklemeye karşılık geliyor.",
+          esit: "İki yazıcının doluluk oranını karşılaştırınca ikisinde de 2/3 bulursun. Sıradaki ortalama iş sayısı da aynı. Peki önündeki bir iş her iki şubede de aynı sürede mi tamamlanıyor?",
+        };
+        return [...results, { label: "Tahminini sürelerle sına", text: feedback[sube] }];
+      },
+    });
+    for (const button of printerWorkshop.querySelectorAll("[data-yazici-subesi]")) {
+      button.addEventListener("click", () => {
+        const { arrival, service } = branches[button.dataset.yaziciSubesi];
+        const form = document.querySelector("#kuyruk .lesson-controls");
+        form.elements.arrival.value = arrival;
+        form.elements.service.value = service;
+        form.elements.seed.value = printerSeed;
+        form.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("kuyruk-olcumleri").focus();
+      });
+    }
   </script>
 </body>
 </html>

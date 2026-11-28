@@ -29,6 +29,7 @@ window.ACELYA_DIGEST["kuyruk-kurami-ve-benzetim"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#yazici-kuyrugu-atolyesi'>Hangi kütüphanede baskı daha çabuk başlar?</a> Şube tahminini ve gerekçeni kaydet. Kuramsal bekleme sürelerini aynı tohumla yapılan iki benzetimin ölçümleriyle karşılaştır.",
     "experiments": [
       {
         "title": "Başlangıçtaki kuram",

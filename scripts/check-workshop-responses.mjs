@@ -306,6 +306,34 @@ const workshops = [
     evidence: [/beş bahçeye her akşam sulama izni/, /ayrı bir heyet/, /İstisnayı önceledin/],
     revisedEvidence: /İtiraz yolunu önceledin/,
   },
+  {
+    page: "elektrik-devresi-simulasyonu", id: "ikinci-lamba-atolyesi",
+    answers: { degisim: "ayni", gerekce: "Paralel kollardaki gerilimlerin aynı olduğunu düşündüm." },
+    invalid: { degisim: "azalir", gerekce: "   " }, revision: { degisim: "azalir" },
+    evidence: [/Pil akımı 400 mA, uç gerilimi 4 V/, /Pil akımı 600 mA, uç gerilimi 3 V/, /gücü 1,6 W/, /gücü 0,9 W/, /Aynı bağlantıda iki kolun gerilimleri eşit/],
+    revisedEvidence: /Tahminin iki ölçümle örtüşüyor/,
+  },
+  {
+    page: "kuyruk-kurami-ve-benzetim", id: "yazici-kuyrugu-atolyesi",
+    answers: { sube: "esit", gerekce: "Yazıcılar aynı oranda dolu." },
+    invalid: { sube: "cinar", gerekce: "   " }, revision: { sube: "cinar" },
+    evidence: [/Kuramsal bekleme 13,33 dakika/, /Kuramsal bekleme 6,67 dakika/, /13,69 dakika/, /6,84 dakika/, /İki yazıcının doluluk oranını/],
+    revisedEvidence: /Çınar tahminin kuramsal beklemeyle örtüşüyor/,
+  },
+  {
+    page: "renk-teorisi", id: "gri-harita-atolyesi",
+    answers: { cift: "ac", gerekce: "Kırmızı ve mavi kanalların ikisi de 255." },
+    invalid: { cift: "ab", gerekce: "   " }, revision: { cift: "ab" },
+    evidence: [/A · Kırmızı · #FF0000/, /B · Yeşil · #009400/, /C · Mavi · #0000FF/, /127 \(#7F7F7F\)/, /76 \(#4C4C4C\)/, /İki kanalın kodu da 255/],
+    revisedEvidence: /Tahminin gri önizlemeyle örtüşüyor/,
+  },
+  {
+    page: "mantik-ve-argumantasyon", id: "ortak-kitap-atolyesi",
+    answers: { sonuc: "zorunlu", gerekce: "İki kişinin bulduğu kitabı üçüncü kişinin de okuduğunu varsaydım." },
+    invalid: { sonuc: "olabilir", gerekce: "   " }, revision: { sonuc: "olabilir" },
+    evidence: [/Ayşe \(K1, K2\)/, /Üç listede birden yer alan kitap yok/, /K2 her üç listede de var/, /Üç ikilinin verdiği adların/],
+    revisedEvidence: /zorunlu olarak çıkmadığını gösteren bir karşı örnek/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -816,6 +844,67 @@ async function checkWorkshop(page, item) {
     await form.locator("[name=olcut]").selectOption("birlikte");
     await submit.click();
     assert.match(await comparison.innerText(), /İki kaydı yan yana istedin/);
+  }
+  if (item.page === "elektrik-devresi-simulasyonu") {
+    for (const [count, current, voltage, power] of [
+      ["1", "400.0 mA", "4.000 V", "1.60 W"], ["2", "600.0 mA", "3.000 V", "900 mW"],
+    ]) {
+      await trial.locator(`[data-lamba-sayisi="${count}"]`).click();
+      assert.equal(await page.locator("#topoSelect").inputValue(), "paralel");
+      assert.equal(await page.locator("#countSelect").inputValue(), count);
+      assert.equal(await page.locator("#iMeas").innerText(), current);
+      assert.equal(await page.locator("#vTerm").innerText(), voltage);
+      assert.equal(await page.locator('#elBody tr[data-el="R1"] td:nth-child(5)').innerText(), power);
+      assert.ok(await page.locator("#elTitle").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "kuyruk-kurami-ve-benzetim") {
+    for (const [branch, arrival, service, mean, theory] of [
+      ["kavak", "6", "9", "13,69 dk", "13,33 dk"], ["cinar", "12", "18", "6,84 dk", "6,67 dk"],
+    ]) {
+      await trial.locator(`[data-yazici-subesi="${branch}"]`).click();
+      assert.equal(await page.locator("#kuyruk-arrival").inputValue(), arrival);
+      assert.equal(await page.locator("#kuyruk-service").inputValue(), service);
+      assert.equal(await page.locator("#kuyruk-seed").inputValue(), "7");
+      const readings = page.locator("#kuyruk-olcumleri");
+      assert.equal(await readings.locator("dd").nth(1).innerText(), mean);
+      assert.equal(await readings.locator("dd").nth(2).innerText(), theory);
+      assert.equal(await readings.locator("dd").nth(5).innerText(), "1,33 kişi");
+      assert.ok(await readings.evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "renk-teorisi") {
+    for (const [line, color, luminance, gray] of [
+      ["a", "#FF0000", "0,2126", "127 (#7F7F7F)"],
+      ["b", "#009400", "0,211798", "127 (#7F7F7F)"],
+      ["c", "#0000FF", "0,0722", "76 (#4C4C4C)"],
+    ]) {
+      await trial.locator(`[data-harita-hatti="${line}"]`).click();
+      assert.equal(await page.locator("#tab-picker").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#colorMode").inputValue(), "rgb");
+      assert.equal(await page.locator("#colorHex").innerText(), color);
+      assert.equal(await page.locator("#colorY").innerText(), luminance);
+      assert.equal(await page.locator("#colorGrayValue").innerText(), gray);
+      assert.ok(await page.locator("#gri-okumasi").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "mantik-ve-argumantasyon") {
+    for (const [week, common, checked] of [["ilk", "Yanlış", "false"], ["ikinci", "Doğru", "true"]]) {
+      await trial.locator(`[data-okuma-haftasi="${week}"]`).click();
+      assert.equal(await page.locator("#tab-gecerlilik").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#qSentence").inputValue(), "0");
+      assert.equal(await page.locator("#qR0 em").innerText(), "Doğru");
+      assert.equal(await page.locator("#qR1 em").innerText(), common);
+      const changed = page.locator("#qc21");
+      assert.equal(await changed.getAttribute("aria-pressed"), checked);
+      assert.ok(await changed.evaluate(el => el === document.activeElement));
+      await changed.press("Space");
+      assert.equal(await page.locator("#qR1 em").innerText(), checked === "true" ? "Yanlış" : "Doğru");
+    }
+    await comparison.getByRole("button", { name: "Yanıtımı düzenle" }).click();
+    await form.locator("[name=sonuc]").selectOption("olanaksiz");
+    await submit.click();
+    assert.match(await comparison.innerText(), /İkinci haftada üç listenin hepsinde K2 var/);
   }
 }
 

@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mantık ve Argümantasyon: Geçerlilik, Kanıt, Safsatalar ve Paradokslar</title><meta name="description" content="Doğru bir sonuç, iyi bir argüman demek değildir. Doğruluk tablosu kur, karşı model ara, kuralları tek tek uygulayarak kanıt yaz; sonra safsatalara ve iki bin yılı aşkın paradokslara bak."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mantık ve Argümantasyon: Geçerlilik, Kanıt, Safsatalar ve Paradokslar</title><meta name="description" content="Doğru bir sonuç, iyi bir argüman demek değildir. Doğruluk tablosu kur, karşı model ara, kuralları tek tek uygulayarak kanıt yaz; sonra safsatalara ve iki bin yılı aşkın paradokslara bak."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .ma-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ma-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ma-intro h2{font-size:.95rem;margin:0 0 6px}.ma-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ma-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ma-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.ma-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ma-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.ma-grid>div,.ma-grid>aside{min-width:0}
@@ -200,11 +200,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </article>
 </section>
 
+<section class="workshop-response" id="ortak-kitap-atolyesi" data-lesson-workshop aria-labelledby="ortak-kitap-baslik">
+  <h2 id="ortak-kitap-baslik">İkişer ikişer ortak kitap bulan üç kişi, aynı kitabı okumuş mudur?</h2>
+  <p>Bir okuma kulübünde Ayşe, Bora ve Cem’in haftalık listeleri karşılaştırılıyor. Ayşe ile Bora, Ayşe ile Cem ve Bora ile Cem en az birer ortak kitap buluyor. Kulüp bültenine “Üçümüzün de okuduğu en az bir kitap var” yazılması öneriliyor.</p>
+  <form>
+    <label for="ortak-kitap-karar">Yalnızca ikili karşılaştırmaları biliyorsan bu cümle için ne söyleyebilirsin?</label>
+    <select id="ortak-kitap-karar" name="sonuc" data-answer-label="İlk yorumun" required>
+      <option value="">Bir yorum seç</option>
+      <option value="zorunlu">Üçünün de okuduğu bir kitap mutlaka vardır.</option>
+      <option value="olabilir">Üçünün de okuduğu bir kitap olabilir. Listeleri görmem gerekir.</option>
+      <option value="olanaksiz">Üçünün de okuduğu bir kitap olması olanaksızdır.</option>
+    </select>
+    <label for="ortak-kitap-dayanak">Yorumunu sınayacak bir örnek kur. K1, K2 ve K3 kitaplarını Ayşe, Bora ve Cem’e nasıl paylaştırırdın?</label>
+    <textarea id="ortak-kitap-dayanak" name="gerekce" rows="3" maxlength="900" data-answer-label="Senin okuma listelerin" required></textarea>
+    <button type="submit" class="app-btn-primary">Yorumumu kaydet ve iki haftanın kayıtlarını aç</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>İki haftanın kayıtları arasında yalnızca Cem’in K2 kutusu değişiyor. Kutuyu kendin değiştirip herkes için ortak bir kitap olup olmadığını yeniden sınayabilirsin.</p>
+    <button type="button" class="app-btn-ghost" data-okuma-haftasi="ilk">İlk haftayı okuma tablosunda aç</button>
+    <button type="button" class="app-btn-ghost" data-okuma-haftasi="ikinci">İkinci haftayı okuma tablosunda aç</button>
+  </div>
+</section>
+
 <details class="ma-sources"><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
 <p>Açılan kaynaklar: <a href="https://plato.stanford.edu/entries/liar-paradox/" rel="noopener">SEP, Liar Paradox</a> (Beall, Glanzberg, Ripley, Rossi) · <a href="https://plato.stanford.edu/entries/sorites-paradox/" rel="noopener">SEP, Sorites Paradox</a> · <a href="https://plato.stanford.edu/entries/paradox-zeno/" rel="noopener">SEP, Zeno's Paradoxes</a> · <a href="https://plato.stanford.edu/entries/curry-paradox/" rel="noopener">SEP, Curry's Paradox</a> · <a href="https://plato.stanford.edu/entries/natural-deduction/" rel="noopener">SEP, Natural Deduction Systems in Logic</a> · <a href="https://plato.stanford.edu/entries/logic-classical/" rel="noopener">SEP, Classical Logic</a> · <a href="https://plato.stanford.edu/entries/fallacies/" rel="noopener">SEP, Fallacies</a> · <a href="https://iep.utm.edu/fallacy/" rel="noopener">IEP, Fallacies</a> · <a href="https://iep.utm.edu/val-snd/" rel="noopener">IEP, Validity and Soundness</a> · <a href="https://iep.utm.edu/prop-log/" rel="noopener">IEP, Propositional Logic</a>.</p>
 <p>İlişkili sayfalar: aynı Boole cebirinin kapılarla devreye dönüşmesi <a href="mantik-devresi.html">Mantık Devreleri</a> ve <a href="mantik-kapilari.html">Mantık Kapıları</a> sayfalarında; kendinden söz etmenin hesaplamadaki karşılığı (köşegen yöntemi, durma problemi) <a href="hesaplama-teorisi.html">Hesaplama Teorisi</a> sayfasında; biçimsel dillerin dil bilgisi <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomata</a> sayfasında.</p>
 <p>Model sınırları: bu sayfa klasik, iki değerli önermeler mantığını işler (en çok altı değişken, 64 satır); niceleyici bölümü üç öğrenci ve üç kitaplık sonlu bir dünyadır. Safsata örneklerinin hepsi bu sayfa için yazılmıştır. Sayılar Türkçe yazılır: ondalık ayırıcı virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı ince boşluktur. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
-</main><script>
+</main><script src="shared/workshop-response.js"></script><script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
 const VARS=['p','q','r','s','t','u'];
@@ -361,8 +383,8 @@ const TASKS=Object.freeze({
 /* ---- niceleyiciler: 3 öğrenci (x) × 3 kitap (y); bit x*3+y ---- */
 const Q=(q,v,b)=>({q,v,b}),N=b=>({neg:b}),O={atom:1};
 const SENTENCES=Object.freeze([
-  {text:'Her öğrenci bir kitap okudu.',readings:[{f:'∀x ∃y O(x, y)',gloss:'Her öğrencinin okuduğu en az bir kitap var; kitaplar farklı olabilir.',ast:Q('A','x',Q('E','y',O))},{f:'∃y ∀x O(x, y)',gloss:'Bütün öğrencilerin okuduğu tek bir kitap var.',ast:Q('E','y',Q('A','x',O))}]},
-  {text:'Her kitabı bir öğrenci okudu.',readings:[{f:'∀y ∃x O(x, y)',gloss:'Her kitabın en az bir okuru var; okurlar farklı olabilir.',ast:Q('A','y',Q('E','x',O))},{f:'∃x ∀y O(x, y)',gloss:'Bütün kitapları okumuş tek bir öğrenci var.',ast:Q('E','x',Q('A','y',O))}]},
+  {text:'Her öğrenci bir kitap okudu.',readings:[{f:'∀x ∃y O(x, y)',gloss:'Her öğrencinin okuduğu en az bir kitap var; kitaplar farklı olabilir.',ast:Q('A','x',Q('E','y',O))},{f:'∃y ∀x O(x, y)',gloss:'Bütün öğrencilerin okuduğu en az bir kitap var.',ast:Q('E','y',Q('A','x',O))}]},
+  {text:'Her kitabı bir öğrenci okudu.',readings:[{f:'∀y ∃x O(x, y)',gloss:'Her kitabın en az bir okuru var; okurlar farklı olabilir.',ast:Q('A','y',Q('E','x',O))},{f:'∃x ∀y O(x, y)',gloss:'Bütün kitapları okumuş en az bir öğrenci var.',ast:Q('E','x',Q('A','y',O))}]},
   {text:'Her öğrenci bütün kitapları okumadı.',readings:[{f:'¬∀x ∀y O(x, y)',gloss:'Her öğrencinin her kitabı okuduğu doğru değil: en az bir eksik okuma var.',ast:N(Q('A','x',Q('A','y',O)))},{f:'∀x ¬∀y O(x, y)',gloss:'Her öğrencinin okumadığı en az bir kitap var.',ast:Q('A','x',N(Q('A','y',O)))},{f:'∀x ∀y ¬O(x, y)',gloss:'Hiçbir öğrenci hiçbir kitabı okumadı.',ast:Q('A','x',Q('A','y',N(O)))}]}
 ]);
 function qEval(f,mask,env){env=env||{};if(f.atom)return(mask>>(env.x*3+env.y))&1;if(f.neg)return 1-qEval(f.neg,mask,env);
@@ -622,6 +644,38 @@ $('sorExp').addEventListener('input',updateSorites);$('sorReset').onclick=()=>{$
 ['acVA','acVT','acD'].forEach(id=>$(id).addEventListener('input',updateAch));$('acReset').onclick=()=>{$('acVA').value=10;$('acVT').value=1;$('acD').value=90;updateAch();};
 $('cuQ').addEventListener('input',updateCurry);
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
+const bookWorkshop = $('ortak-kitap-atolyesi');
+const firstWeek = [[1, 1, 0], [0, 1, 1], [1, 0, 1]];
+const readingWeeks = { ilk: firstWeek, ikinci: [firstWeek[0], firstWeek[1], [1, 1, 1]] };
+window.AcelyaWorkshopResponse.mount(bookWorkshop, {
+  compare({ sonuc }) {
+    const feedback = {
+      zorunlu: 'İlk haftada her ikili bir kitap adı verebiliyor. Üç ikilinin verdiği adların aynı olmasını hangi kayıt gerektiriyor? Kendi listelerinde de her ikiliyi ayrı kontrol et.',
+      olabilir: 'İki kayıt yorumunu destekliyor. İlk hafta, bültendeki cümlenin ikili karşılaştırmalardan zorunlu olarak çıkmadığını gösteren bir karşı örnek. Senin listelerin hangi haftaya benziyor?',
+      olanaksiz: 'İkinci haftada üç listenin hepsinde K2 var. Her ikilinin ortak kitap bulması, üçünün de aynı kitabı okumasına nasıl engel olabilirdi?',
+    };
+    const observations = Object.entries(readingWeeks).map(([week, rows]) => {
+      const lists = rows.map((row, student) => STUD[student] + ' (' + BOOK.filter((_, book) => row[book]).join(', ') + ')');
+      const common = BOOK.filter((_, book) => rows.every(row => row[book]));
+      return {
+        label: week === 'ilk' ? 'İlk haftanın okuma kaydı' : 'İkinci haftanın okuma kaydı',
+        text: lists.join(' · ') + '. ' + (common.length ? common.join(', ') + ' her üç listede de var.' : 'Üç listede birden yer alan kitap yok.'),
+      };
+    });
+    return [...observations, { label: 'Çıkarımını sına', text: feedback[sonuc] }];
+  },
+});
+for (const button of bookWorkshop.querySelectorAll('[data-okuma-haftasi]')) {
+  button.addEventListener('click', () => {
+    const rows = readingWeeks[button.dataset.okumaHaftasi];
+    qMask = rows.flat().reduce((mask, read, index) => mask | (read << index), 0);
+    $('qSentence').value = '0';
+    tab('gecerlilik');
+    updateQ();
+    $('qc21').focus();
+  });
+}
+
 /* başlangıç */
 buildQGrid();buildFallacies();fillInit();
 updateTablo();setG('ac');updateQ();kLoad('mt',true);updateSafsata();updateLiar();updateSorites();updateSoritesChain();updateAch();updateCurry();
