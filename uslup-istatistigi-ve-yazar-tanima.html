@@ -6,6 +6,7 @@
 <title>Üslup İstatistiği ve Yazar Tanıma: Sözcük Sayarak Yazarı Bulmak</title>
 <meta name="description" content="Bir yazarı, seçtiği konudan değil, farkına varmadan kullandığı küçük sözcüklerden tanımak mümkün mü? Mendenhall'ın sözcük uzunluğu eğrilerini, Mosteller ile Wallace'ın Federalist çözümlemesini ve Burrows'un Delta yöntemini gerçek kamu malı metinlerde kendin dene; Türkçe metinlerde kör bir atama oyunu oyna.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .us-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -62,6 +63,9 @@ body.app-page canvas.us-canvas.is-wide{aspect-ratio:2.4}
 .us-passage{border:1px solid var(--border);background:var(--bg-card);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
 .us-passage blockquote{margin:0;font-size:.9rem;line-height:1.85;overflow-wrap:anywhere}
 .us-passage .us-field{max-width:340px}
+.us-workshop-excerpt{margin:1em 0;max-width:68ch}
+.us-workshop-excerpt blockquote{white-space:pre-line}
+.us-passage .res:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .us-passage .res{font-size:.84rem;line-height:1.7;margin:0}
 .us-words{font-size:.84rem;line-height:1.9;overflow-wrap:anywhere;margin:0}
 .us-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
@@ -86,7 +90,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="uslup-istatistigi-ve-yazar-tanima">
 <main class="app-content">
 <h1>Üslup İstatistiği ve Yazar Tanıma</h1>
-<p class="hint">Bir yazarın konusunu değiştirmek kolaydır; "ve", "bu", "upon" gibi küçük sözcükleri hangi sıklıkla kullandığını değiştirmek zordur, çünkü çoğu zaman farkında bile değildir. Üslup istatistiği (stilometri) bu izleri sayar. Burada, 1887'de sözcük uzunluğu sayan bir fizikçiden 1960'ların Bayesçi Federalist çözümlemesine ve bugün de kullanılan Burrows Delta'sına kadar yöntemleri gerçek kamu malı metinlerde kendin deneyecek, Türkçe metinlerde kör bir atama oyunu oynayacak ve bu yöntemlerin ne zaman yanıldığını ölçeceksin. Bütün hesaplar tarayıcında, sayfadaki metinler üzerinde yapılır; hiçbir şey gönderilmez ya da saklanmaz.</p>
+<p class="hint">Bir yazarın konusunu değiştirmek kolaydır; "ve", "bu", "upon" gibi küçük sözcükleri hangi sıklıkla kullandığını değiştirmek zordur, çünkü çoğu zaman farkında bile değildir. Üslup istatistiği (stilometri) bu izleri sayar. Burada, 1887'de sözcük uzunluğu sayan bir fizikçiden 1960'ların Bayesçi Federalist çözümlemesine ve bugün de kullanılan Burrows Delta'sına kadar yöntemleri gerçek kamu malı metinlerde kendin deneyecek, Türkçe metinlerde kör bir atama oyunu oynayacak ve bu yöntemlerin ne zaman yanıldığını ölçeceksin. Hesaplar tarayıcında, sayfadaki metinler üzerinde yapılır. Atölyede kaydettiğin tahmini yine bu tarayıcıda açabilirsin.</p>
 
 <div class="us-tabs" role="tablist" aria-label="Üslup istatistiği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-u" role="tab" aria-controls="panel-u" aria-selected="true" tabindex="0">01 · Sözcük uzunluğu</button>
@@ -298,7 +302,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </ul>
 <p>İlgili sayfalar: <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf yasası ve dil istatistiği</a> (sıklık–sıra ve Heaps yasası burada yinelenmiyor), <a href="bayes-olasilik.html">Bayes olasılığı</a>, <a href="regresyon-ve-korelasyon.html">regresyon ve korelasyon</a> (z puanları), <a href="hipotez-testi-ve-guven-araligi.html">hipotez testi ve güven aralığı</a>.</p>
 </details>
+</section>
+<section id="imzasiz-parca-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="imzasiz-parca-baslik">
+<h2 id="imzasiz-parca-baslik">Bir musiki gecesini kim anlatıyor?</h2>
+<p>Bu 120 sözcüklük parçanın başlığını ve yazarını şimdilik kapattık. Anlatıcı sazın sesini nasıl duyuruyor? Bir cümlesini seçip kimin kaleminden çıkmış olabileceğini düşün.</p>
+<div class="us-passage us-workshop-excerpt"><blockquote id="imzasiz-alinti"></blockquote></div>
+<form>
+  <label for="imzasiz-yazar">Bu anlatımı hangi yazara yakıştırıyorsun?</label>
+  <select id="imzasiz-yazar" name="yazar" data-answer-label="İlk yorumun" required>
+    <option value="">Bir yorum seç</option>
+    <option value="OS">Ömer Seyfettin</option>
+    <option value="AH">Ahmet Haşim</option>
+    <option value="ZP">Ziya Paşa</option>
+    <option value="X">Yazar bu üç adayın dışında olabilir.</option>
+  </select>
+  <label for="imzasiz-gerekce">Hangi söz, cümle ya da anlatım biçimi seni bu yoruma götürdü?</label>
+  <textarea id="imzasiz-gerekce" name="gerekce" data-answer-label="Metindeki dayanağın" rows="3" maxlength="900" required></textarea>
+  <button type="submit" class="app-btn-primary">Yorumumu kaydet ve kaynakla karşılaştır</button>
+</form>
+<div data-after-comparison hidden>
+  <button type="button" class="app-btn-ghost" id="imzasiz-parcayi-ac">Kör atamada 14. turun dördüncü parçasını aç</button>
+</div>
+</section>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -784,7 +811,7 @@ function parseSeed(id) { const v = parseInt(String($(id).value).replace(/[^0-9]/
 function tGameBuild() {
   const seed = parseSeed('tSeed'); t.game = K.gamePassages(seed, GAME_L); t.shown = false;
   const opts = `<option value="">Seçilmedi</option>${K.TR_CANDS.map((a) => `<option value="${a}">${esc(AN[a])}</option>`).join('')}<option value="X">Hiçbiri (aday dışı)</option>`;
-  html('tGame', t.game.map((g, i) => `<div class="us-passage"><b>Parça ${i + 1}</b><blockquote>${g.atStart ? '' : '… '}${esc(g.text)}${g.atEnd ? '' : ' …'}</blockquote><div class="us-field"><label for="tG${i}">Senin tahminin</label><select id="tG${i}">${opts}</select></div><p class="res" id="tR${i}" aria-live="polite"></p></div>`).join(''));
+  html('tGame', t.game.map((g, i) => `<div class="us-passage"><b>Parça ${i + 1}</b><blockquote>${g.atStart ? '' : '… '}${esc(g.text)}${g.atEnd ? '' : ' …'}</blockquote><div class="us-field"><label for="tG${i}">Senin tahminin</label><select id="tG${i}">${opts}</select></div><p class="res" id="tR${i}" aria-live="polite" tabindex="-1"></p></div>`).join(''));
   put('tScore', `Tur ${seed}: dört parçayı oku ve her biri için bir yazar seç; sonra "Yanıtları göster".`);
 }
 function tGameCheck() {
@@ -899,6 +926,42 @@ put('srcFedH', String(K.FED.filter((p) => p.a === 'H').length));
 html('srcTr', K.TR.map((x) => `${esc(AN[x.a])}, <a href="https://tr.wikisource.org/wiki/${encodeURIComponent(x.page.replace(/ /g, '_'))}">${esc(x.title)}</a> (${esc(x.venue)}; ${esc(x.sign)})`).join('; '));
 uReset(); bReset();
 setTab('u');
+
+const caseSeed = 14;
+const caseRound = K.gamePassages(caseSeed, GAME_L);
+const caseIndex = caseRound.findIndex(passage => passage.author === 'AR');
+const casePassage = caseRound[caseIndex];
+const caseSource = K.TR.find(source => source.id === casePassage.id);
+put('imzasiz-alinti', '… ' + casePassage.text + ' …');
+window.AcelyaWorkshopResponse.mount($('imzasiz-parca-atolyesi'), {
+  compare({ yazar }) {
+    const result = K.attributePassage(casePassage, T_DEF.tKind, Number(T_DEF.tN), T_DEF.tDist, Number(T_DEF.tChunk));
+    const ranking = K.TR_CANDS.slice().sort((a, b) => result.d[a] - result.d[b])
+      .map(author => AN[author] + ' ' + fmtU(result.d[author], 3)).join(' · ');
+    let reply;
+    if (yazar === 'X') {
+      reply = 'Aday listesini açık tutman kaynak kaydıyla örtüşüyor. Modele dördüncü bir yazar sunulmadığı için bu olasılığı seçemiyor.';
+    } else if (yazar === result.best) {
+      reply = 'Seçtiğin aday modelin en yakın bulduğu yazar. Kaynak kaydında başka bir imza var. İşaretlediğin dil izini bir anı yazarı da kullanabilir mi?';
+    } else {
+      reply = AN[yazar] + ' tahminini hangi sözün desteklediğine yeniden bak. Model sık sözcükleri sayınca başka bir aday öne çıkıyor. Kaynakta ise üç adayın dışında bir imza var.';
+    }
+    return [
+      { label: 'Sık sözcükler hangi adaya yakın?', text: 'Sözcük sıklıklarıyla hesaplanan kosinüs uzaklıkları küçükten büyüğe şöyle sıralanıyor. ' + ranking + '. Ölçüm, okuduğun parçayı adayların bütün metinlerinden çıkarılan en sık 100 sözcük üzerinden karşılaştırıyor.' },
+      { label: 'Kaynakta kimin adı var?', text: AN[casePassage.author] + ', «' + caseSource.title + '» (' + caseSource.venue + '). “Hicaz faslı bitti” diye söze girip “şimdi bile hissediyorum” diyen anlatıcı, hatırladığı bir geceyi aktarıyor. Üslup benzerliği tek başına yazarlığı kanıtlamaz.' },
+      { label: 'Yorumuna yeniden bak', text: reply },
+    ];
+  },
+});
+$('imzasiz-parcayi-ac').addEventListener('click', () => {
+  setTab('t');
+  $('tSeed').value = String(caseSeed);
+  tGameBuild();
+  tReset();
+  $('tG' + caseIndex).value = $('imzasiz-yazar').value;
+  tGameCheck();
+  $('tR' + caseIndex).focus();
+});
 
 })();
 </script>

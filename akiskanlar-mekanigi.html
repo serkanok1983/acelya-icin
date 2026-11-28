@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Akışkanlar Mekaniği: Akış, Kayıp ve Pompa</title>
   <meta name="description" content="Daralan boruyu, boşalan tankı ve viskoz akışı karşılaştır. Boru kayıplarını hesaba kat, pompanın çalışma debisini iki eğrinin kesişiminden bul; enerji bütçesini ve model sınırlarını denetle.">
@@ -270,7 +271,7 @@
         <div class="res-col">
           <p class="group-title">Ölçülen ve kuram</p>
           <div class="table-wrap">
-            <table class="meas" id="vTable">
+            <table class="meas" id="vTable" tabindex="-1" aria-label="Venturi borusunda ölçülen ve kuramsal değerler">
               <thead><tr><th scope="col">Büyüklük</th><th scope="col">Ölçülen</th><th scope="col">Kuram</th><th scope="col">Fark</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Boğaz hızı v<sub>2</sub><small>parçacık zamanlaması · Q/A<sub>2</sub></small></th><td id="vV2Meas" class="meas-cell">—</td><td id="vV2Th">—</td><td id="vV2Diff" class="meas-cell">—</td></tr>
@@ -379,8 +380,32 @@
       <div class="panel"><h2>Modelin sınırları</h2><p class="note">20 °C su: ρ = 998,2 kg/m³, μ = 1,002 mPa·s; g = 9,81 m/s². Kararlı, sıkıştırılamaz, tam gelişmiş akış; tek dairesel boru, iki geniş açık depo. H<sub>s</sub> = Δz + (f L/D + ΣK) v²/(2g). ΣK giriş, çıkış ve bağlantı kayıplarının seçilen toplamıdır; Reynolds sayısına bağlı değişimi burada modellenmez. Laminer örnekte karşılaştırmayı temiz tutmak için ΣK = 0 seçilir.</p><p class="note">Laminerde f = 64/Re; türbülansta Colebrook–White denklemi sayısal çözülür. Bunlar <strong>Darcy</strong> katsayılarıdır; Fanning katsayısının dört katıdır. Geçiş eşikleri yaklaşık ölçütlerdir. Pompa eğrisi H<sub>p</sub> = H₀[1 − (Q/Q₀)²], 0 ≤ Q ≤ Q₀ aralığında bir öğretim eğrisidir; gerçek pompa katalog verisi değildir. Q₀ güvenli çalışma sınırı anlamına gelmez.</p><p class="note">Δz ≥ H₀ durumunda ideal çekvalf geri akışı engeller; ileri debi sıfırdır. Hidrolik güç ρgQH'dir; şaft/elektrik gücü ve pompa ısınması bu modelde hesaplanmaz. Su darbesi, kavitasyon/NPSH, giriş gelişimi ve viskozite–sıcaklık değişimi kapsam dışıdır. <a href="hidrolik-sistemler.html">Hidrolik sistemler</a> laboratuvarında pompa–silindir güç bütçesine geç.</p><p class="note">Model kaynakları: <a href="https://www.cs.cornell.edu/courses/cs4220/2026sp/lec/2026-03-20.html">Cornell · Colebrook denklemi ve kök çözümü</a>; <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274">KSB · sistem eğrisi</a>; <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/operating-point-1117036">KSB · çalışma noktası</a>.</p></div>
     </div>
   </section>
+
+  <section class="workshop-response" id="yukselen-bogaz-atolyesi" data-lesson-workshop aria-labelledby="yukselen-bogaz-baslik">
+    <h2 id="yukselen-bogaz-baslik">Venturi borusunun boğazı yükselirse iki su sütunu ne gösterir?</h2>
+    <p>Yatay bir boruya üstü açık iki ince tüp bağlı. Biri borunun girişinde, diğeri dar boğazında. Tüplerdeki su yüzeylerinin yüksekliğini aynı zeminden okuyorsun. Boğazı girişten 30 cm yukarı alıyorsun. İki düzende de giriş çapı 5 cm, boğaz çapı 2,5 cm, debi 2 L/s ve girişteki gösterge basıncı 15 kPa. Model 20 °C’de suyun kararlı, sürtünmesiz ve sıkıştırılamaz akışını ele alıyor.</p>
+    <form>
+      <label for="bogaz-degisim">Boğaz yükseldiğinde giriş ile boğaz arasındaki statik basınç farkı (P₁ − P₂) ve tüplerdeki su yüzeyleri arasındaki seviye farkı nasıl değişir?</label>
+      <select id="bogaz-degisim" name="degisim" data-answer-label="Tahminin" required>
+        <option value="">Bir tahmin seç</option>
+        <option value="ikisi-artar">Basınç farkı da seviye farkı da artar.</option>
+        <option value="basinc-artar">Basınç farkı artar, seviye farkı aynı kalır.</option>
+        <option value="ikisi-ayni">Her iki fark da aynı kalır.</option>
+        <option value="seviye-azalir">Basınç farkı aynı kalır, seviye farkı azalır.</option>
+      </select>
+      <label for="bogaz-gerekce">Boğazdaki hız, basınç ve tüpün başlangıç yüksekliği tahmininde nasıl bir rol oynadı?</label>
+      <textarea id="bogaz-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki konumu karşılaştır</button>
+    </form>
+    <div data-after-comparison hidden>
+      <p>Ölçüm tablosunda sütun farkının kararlı değerini almak için tüplerdeki suyun durulmasını bekle.</p>
+      <button type="button" class="app-btn-ghost" data-bogaz-konumu="yatay">Yatay borunun ölçümlerini aç</button>
+      <button type="button" class="app-btn-ghost" data-bogaz-konumu="yuksek">Boğaz 30 cm yukarıdayken ölçümleri aç</button>
+    </div>
+  </section>
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2033,6 +2058,44 @@
   window.addEventListener("resize", resize);
   const ro = new ResizeObserver(resize);
   [stage, chart].forEach((c) => ro.observe(c));
+
+  const throatWorkshop = $("yukselen-bogaz-atolyesi");
+  const throatSetup = { fluid: "su", D1: 0.05, beta: 0.5, Q: 0.002, p1g: 15000 };
+  const throatElevations = { yatay: 0, yuksek: 0.3 };
+  window.AcelyaWorkshopResponse.mount(throatWorkshop, {
+    compare({ degisim }) {
+      const number = value => value.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+      const readings = Object.entries(throatElevations).map(([position, dy]) => {
+        const m = venModel({ ...throatSetup, dy });
+        return {
+          label: position === "yatay" ? "Yatay boru" : "Boğaz 30 cm yukarıda",
+          text: `Basınç farkı ${number(m.dP / 1000)} kPa, sütunların seviye farkı ${number(m.dh * 100)} cm. Boğazdaki suyun hızı ${number(m.v2)} m/s.`,
+        };
+      });
+      const feedback = {
+        "ikisi-artar": "İki sütunun tepesini aynı zeminden okuyorsun. Boğaz yükselirken basıncı düştüğü için üzerindeki su sütunu kısalıyor. Bu iki değişimin tüpteki su yüzeyine etkisini ölçümlerde izleyebilirsin.",
+        "basinc-artar": "Tahminin iki konumun hesabıyla örtüşüyor. Debi ve kesitler sabitken hızlar aynı kalır. Boğaz 30 cm yükseldiğinde statik basınçtaki düşüş, üzerindeki su sütununu 30 cm kısaltır. Böylece tüpteki su yüzeyi zemine göre aynı yükseklikte kalır.",
+        "ikisi-ayni": "Debi ve kesitler sabitken her kesitte hız korunur. Yükselen suyun yerçekimi potansiyel enerjisi artarken boğazdaki statik basınca ne olduğunu iki konumda karşılaştır.",
+        "seviye-azalir": "Boğazdaki suyun hızı değişmediği halde yükseklik kazanır. Boğazdaki basıncın ve onun taşıdığı su sütununun yüksekliğinin nasıl değiştiğini izleyip tüpün başlangıç noktasını da hesaba kat.",
+      };
+      return [...readings, { label: "Tahmininle karşılaştır", text: feedback[degisim] }];
+    },
+  });
+  for (const button of throatWorkshop.querySelectorAll("[data-bogaz-konumu]")) {
+    button.addEventListener("click", () => {
+      setScenario("venturi", true);
+      ui.vFluid.value = throatSetup.fluid;
+      ui.vD1.value = String(throatSetup.D1 * 100);
+      ui.vBeta.value = String(throatSetup.beta);
+      ui.vQ.value = String(Q_LIST.indexOf(throatSetup.Q));
+      ui.vP1.value = String(throatSetup.p1g / 1000);
+      ui.vRise.value = String(throatElevations[button.dataset.bogazKonumu]);
+      venRead();
+      setRunning(true);
+      updateDom();
+      out.vTable.focus();
+    });
+  }
 
   venRead();
   venSeed();

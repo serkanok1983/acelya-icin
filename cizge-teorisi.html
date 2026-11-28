@@ -6,6 +6,7 @@
 <title>Çizge Teorisi: Yapı, Değişmezler ve Teoremler</title>
 <meta name="description" content="Yedi köprü, beş nokta, dört renk: çizge kuramının teoremleri resme bakarak değil, sayarak kanıtlanır. Dereceleri, ağaçları, renkleri ve yüzleri say; sayfa her sonucu teoremin verdiği değerle yan yana koyar.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .cz-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -106,6 +107,8 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
 <option value="tree">Bir ağaç (9 düğüm)</option>
 <option value="map">Düzlemsel harita (8 bölge)</option>
 <option value="crown">Taç çizgesi (8 düğüm)</option>
+<option value="club-ring">Kulüp toplantıları, ilk hafta</option>
+<option value="club-triangles">Kulüp toplantıları, ikinci hafta</option>
 <option value="kn">Tam çizge Kₙ</option>
 <option value="random">Rastgele G(n, p)</option>
 <option value="empty">Boş tuval</option>
@@ -223,7 +226,7 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
 <div class="cz-stat"><small>Bulunan tek döngü</small><strong id="colOdd"></strong></div>
 <div class="cz-stat"><small>Renk sınaması: aynı renkli komşu</small><strong id="colConflict"></strong></div>
 </div>
-<p class="cz-status" id="colStatus" role="status"></p>
+<p class="cz-status" id="colStatus" role="status" tabindex="-1"></p>
 <p class="cz-seq" id="colSeq"></p>
 </div>
 <aside class="cz-side">
@@ -296,6 +299,33 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
 </div></aside></div>
 </section>
 
+<section class="workshop-response" id="kulup-saatleri-atolyesi" data-lesson-workshop aria-labelledby="kulup-saatleri-baslik">
+  <h2 id="kulup-saatleri-baslik">Altı kulübün toplantısı en az kaç saate sığar?</h2>
+  <p>Altı okul kulübünün her biri haftada bir saat toplanıyor. Yeterince oda var. Aşağıdaki çiftlerin her biri en az bir öğrenciyi paylaşıyor ve aynı saatte toplanamıyor. Geri kalan çiftler aynı saati kullanabilir.</p>
+  <ul>
+    <li><strong>İlk hafta</strong> · A–B, B–C, C–D, D–E, E–F, F–A</li>
+    <li><strong>İkinci hafta</strong> · A–B, B–C, C–A, D–E, E–F, F–D</li>
+  </ul>
+  <form>
+    <label for="kulup-saat-tahmini">Her hafta için gereken en az saat sayısını tahmin et.</label>
+    <select id="kulup-saat-tahmini" name="saatler" data-answer-label="Saat tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="2-2">İlk hafta 2, ikinci hafta 2</option>
+      <option value="2-3">İlk hafta 2, ikinci hafta 3</option>
+      <option value="3-2">İlk hafta 3, ikinci hafta 2</option>
+      <option value="3-3">İlk hafta 3, ikinci hafta 3</option>
+    </select>
+    <label for="kulup-saat-gerekce">Hangi kulüpleri aynı saate koyardın? Bir saat daha azaltmayı deneyince ne oluyor?</label>
+    <textarea id="kulup-saat-gerekce" name="gerekce" data-answer-label="Kurmak istediğin program" rows="3" maxlength="900" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve programları karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Her renk bir toplantı saatini gösteriyor. İkinci haftayı aç. Önce A–C çakışmasını kaldır, sonra D–F çakışmasını da kaldır. Hangi adımda iki saat yetiyor?</p>
+    <button type="button" class="app-btn-ghost" data-kulup-cizgesi="club-ring">İlk haftayı çizgede aç</button>
+    <button type="button" class="app-btn-ghost" data-kulup-cizgesi="club-triangles">İkinci haftayı çizgede aç</button>
+  </div>
+</section>
+
 <details class="cz-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Çizgeler sonlu ve yönsüzdür; çoklu kenar ve ilmek kullanılabilir. Ağırlıklar yalnız kapsayan ağaç sekmesinde kullanılır ve pozitif sayılardır. En kısa yollar bu sayfanın konusu değildir: BFS, DFS, Dijkstra ve Bellman–Ford için <a href="algoritmalar.html">Algoritmalar</a>, ızgarada A* için <a href="yol-bulma-algoritmalari.html">Yol Bulma</a> sayfasına bak. Kenarlar düz çizilir; paralel kenarlar ve ilmekler eğri olarak çizilir ve kesişme sayımında 16 parçalı kırık çizgi olarak ele alınır. Ortak ucu olan iki kenarın o uçta buluşması kesişme sayılmaz. Kesin kromatik sayı 12 düğüme, kaba kuvvet ağaç sayımı 1,5 milyon alt kümeye kadar hesaplanır. Rastgele sayılar mulberry32 üretecinden gelir; aynı tohum aynı sonucu verir. Sayı biçimi: ondalık virgül, binlik ayırıcı boşluk, eksi işareti −.</p>
 <ul>
@@ -309,6 +339,7 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
 </ul>
 </details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -319,6 +350,11 @@ function circle(n,r=.4,rot=-Math.PI/2,cx=.5,cy=.5){return Array.from({length:n},
 function preset(name,{n=6,p=.4,seed=1}={}){
   let pos,E,names=null;const pairs=k=>{const out=[];for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)out.push([i,j]);return out;};
   switch(name){
+    case 'club-ring':
+      pos=circle(6);names=[...'ABCDEF'];E=[[0,1],[1,2],[2,3],[3,4],[4,5],[0,5]];break;
+    case 'club-triangles':
+      pos=[...circle(3,.21,-Math.PI/2,.25,.5),...circle(3,.21,-Math.PI/2,.75,.5)];
+      names=[...'ABCDEF'];E=[[0,1],[1,2],[0,2],[3,4],[4,5],[3,5]];break;
     case 'konigsberg':pos=[[.42,.5],[.42,.1],[.42,.9],[.86,.5]];names=['A','B','C','D'];E=[[0,1],[0,1],[0,2],[0,2],[0,3],[1,3],[2,3]];break;
     case 'k5':pos=circle(5);E=pairs(5);break;
     case 'kn':{const m=Math.max(2,Math.min(10,Math.round(n)));pos=circle(m);E=pairs(m);break;}
@@ -619,6 +655,35 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textar
 new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 // İç yüzlerin yönelim işareti: köşegenli bir karede iki iç üçgenin alanı dış turdan küçüktür.
 {const t={pos:[[.1,.1],[.9,.1],[.9,.9],[.1,.9]],names:['a','b','c','d'],edges:[[0,1,1],[1,2,1],[2,3,1],[3,0,1],[0,2,1]]},f=K.faces(t),small=f.orbits.reduce((a,o)=>Math.abs(o.area)<Math.abs(a.area)?o:a);INNER=Math.sign(small.area);}
+const clubWorkshop = $('kulup-saatleri-atolyesi');
+window.AcelyaWorkshopResponse.mount(clubWorkshop, {
+  compare({ saatler }) {
+    const programs = [['club-ring', 'İlk hafta'], ['club-triangles', 'İkinci hafta']].map(([preset, week]) => {
+      const graph = K.preset(preset);
+      const { chi, colors } = K.chromatic(graph);
+      const slots = Array.from({ length: chi }, (_, i) =>
+        (i + 1) + '. saat (' + graph.names.filter((_, v) => colors[v] === i).join(', ') + ')');
+      return { label: week + ' için örnek program', text: 'En az ' + chi + ' saat. ' + slots.join(' · ') + '.' };
+    });
+    const feedback = {
+      '2-2': 'İlk haftada kullandığın iki saati ikinci haftada A ve B’ye ver. İkisiyle de öğrenci paylaşan C’ye hangi saat kalıyor?',
+      '2-3': 'Tahminin iki haftanın en kısa programlarıyla örtüşüyor. Gerekçende hangi çakışma üçüncü saati zorunlu kıldı?',
+      '3-2': 'İlk hafta halkayı iki saat arasında sırayla dolaş. İkinci hafta aynı işlemi A, B ve C arasında deneyince hangi çift çakışıyor?',
+      '3-3': 'İkinci hafta için üç saati buldun. İlk haftada A, C ve E aynı saatte buluşursa diğer üç kulübü hangi tek saate alabilirsin?',
+    };
+    return [...programs, { label: 'İki haftayı ayıran çakışma', text: 'İlk hafta altı kulüplük halkada iki saat dönüşümlü kullanılabilir. A ile B çakıştığı için tek saat yetmez. İkinci hafta A, B ve C birbirleriyle çakışır ve üç ayrı saat gerekir. D, E ve F aynı üç saati yeniden kullanabilir.' },
+      { label: 'Programını sına', text: feedback[saatler] }];
+  },
+});
+for (const button of clubWorkshop.querySelectorAll('[data-kulup-cizgesi]')) {
+  button.addEventListener('click', () => {
+    const preset = button.dataset.kulupCizgesi;
+    setVals({ edPreset: preset, edSeed: 1, colShow: 'exact', colOrder: 'index', colSeed: 1 });
+    tab('color');
+    loadGraph(presetGraph(), $('edPreset').selectedOptions[0].textContent + ' yüklendi.');
+    $('colStatus').focus();
+  });
+}
 refreshSelects();tab('euler');
 })();
 </script>

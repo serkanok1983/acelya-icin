@@ -107,6 +107,14 @@ Kuyruk Kuramı’nda doluluk oranları aynı olan iki kütüphane yazıcısını
 sürelerini, Renk Teorisi’nde üç harita çizgisinin gri kodlarını karşılaştırabilirsin.
 Mantık ve Argümantasyon’da üç okurun ikişer ikişer ortak kitap bulmasından
 hangi sonuçların çıkacağını kendi örneğin ve iki haftanın kayıtlarıyla sınayabilirsin.
+
+Çizge Teorisi’nde altı kulübün toplantı programını kurup iki haftanın hangi
+çakışmalar yüzünden farklı sayıda saat gerektirdiğini görebilirsin. Akışkanlar
+Mekaniği’nde bir borunun boğazı yükselirken basınç ve su sütunu ölçümlerinin
+nasıl değişeceğini tahmin edebilirsin. Tarihsel Veri ve Haritalar’da John Snow’un
+haritasındaki iki bölgeyi hem kayıt sayısına hem de kayıt yoğunluğuna göre
+karşılaştırabilirsin. Üslup İstatistiği’nde imzası gizlenen bir parçayı okuyup
+yazar tahminini modelin sıralaması ve metnin gerçek künyesiyle sınayabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -149,7 +157,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # kırk sekiz atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # elli iki atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

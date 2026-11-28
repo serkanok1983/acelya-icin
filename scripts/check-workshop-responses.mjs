@@ -334,6 +334,34 @@ const workshops = [
     evidence: [/Ayşe \(K1, K2\)/, /Üç listede birden yer alan kitap yok/, /K2 her üç listede de var/, /Üç ikilinin verdiği adların/],
     revisedEvidence: /zorunlu olarak çıkmadığını gösteren bir karşı örnek/,
   },
+  {
+    page: "cizge-teorisi", id: "kulup-saatleri-atolyesi",
+    answers: { saatler: "2-2", gerekce: "İki haftada da her kulübün iki çakışması var." },
+    invalid: { saatler: "2-3", gerekce: "   " }, revision: { saatler: "2-3" },
+    evidence: [/En az 2 saat/, /En az 3 saat/, /C’ye hangi saat kalıyor/],
+    revisedEvidence: /Tahminin iki haftanın en kısa programlarıyla örtüşüyor/,
+  },
+  {
+    page: "akiskanlar-mekanigi", id: "yukselen-bogaz-atolyesi",
+    answers: { degisim: "ikisi-artar", gerekce: "Yükselen boğazın iki ölçümü de etkileyeceğini düşünüyorum." },
+    invalid: { degisim: "basinc-artar", gerekce: "   " }, revision: { degisim: "basinc-artar" },
+    evidence: [/Basınç farkı 7,77 kPa/, /Basınç farkı 10,71 kPa/, /sütunların seviye farkı 79,32 cm/, /İki sütunun tepesini/],
+    revisedEvidence: /Tahminin iki konumun hesabıyla örtüşüyor/,
+  },
+  {
+    page: "tarihsel-veri-ve-haritalar", id: "iki-halka-atolyesi",
+    answers: { sayi: "ic", yogunluk: "dis", gerekce: "Pompaya en yakın noktalar gözüme daha sık göründü." },
+    invalid: { sayi: "ic", yogunluk: "dis", gerekce: "   " }, revision: { sayi: "dis", yogunluk: "ic" },
+    evidence: [/İç diskte 227 kayıt/, /dış halkada 283 kayıt/, /yaklaşık 2,4 katı/],
+    revisedEvidence: /İki tahminin de haritadaki kayıtlarla örtüşüyor/,
+  },
+  {
+    page: "uslup-istatistigi-ve-yazar-tanima", id: "imzasiz-parca-atolyesi",
+    answers: { yazar: "OS", gerekce: "Konuşma ile kısa cümleler bir hikâyeyi andırıyor." },
+    invalid: { yazar: "X", gerekce: "   " }, revision: { yazar: "X", gerekce: "Aynı anlatım bir anıda da görülebilir." },
+    evidence: [/Ömer Seyfettin 0,899/, /Ziya Paşa 1,055/, /Ahmet Haşim 1,081/, /Ahmet Rasim/, /Nedim Bey Merhum/, /Seçtiğin aday modelin en yakın bulduğu yazar/],
+    revisedEvidence: /Aday listesini açık tutman kaynak kaydıyla örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -905,6 +933,60 @@ async function checkWorkshop(page, item) {
     await form.locator("[name=sonuc]").selectOption("olanaksiz");
     await submit.click();
     assert.match(await comparison.innerText(), /İkinci haftada üç listenin hepsinde K2 var/);
+  }
+  if (item.page === "cizge-teorisi") {
+    const weeks = await comparison.locator("dl").last().locator("dd").allTextContents();
+    for (const [index, clashes] of ["AB BC CD DE EF FA", "AB BC CA DE EF FD"].entries()) {
+      const slots = Array.from(weeks[index].matchAll(/\d+\. saat \(([A-F, ]+)\)/g), match => match[1].split(", "));
+      assert.equal(slots.length, index + 2);
+      assert.deepEqual(slots.flat().sort(), [..."ABCDEF"]);
+      for (const [a, b] of clashes.split(" ")) assert.ok(slots.every(slot => !(slot.includes(a) && slot.includes(b))));
+    }
+    for (const [preset, chi, bip] of [["club-ring", "2", "Evet"], ["club-triangles", "3", "Hayır"]]) {
+      await trial.locator('[data-kulup-cizgesi="' + preset + '"]').click();
+      assert.equal(await page.locator("#tab-color").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#edPreset").inputValue(), preset);
+      assert.equal(await page.locator("#colShow").inputValue(), "exact");
+      assert.equal(await page.locator("#colChi").innerText(), chi);
+      assert.equal(await page.locator("#colBip").innerText(), bip);
+      assert.equal(await page.locator("#colConflict").innerText(), "0 kenar");
+      assert.ok(await page.locator("#colStatus").evaluate(el => el === document.activeElement));
+    }
+    for (const [edge, chi] of [["A–C", "3"], ["D–F", "2"]]) {
+      const option = page.locator("#edEdge option").filter({ hasText: edge });
+      await page.locator("#edEdge").selectOption(await option.getAttribute("value"));
+      await page.locator("#edDelEdge").press("Enter");
+      assert.equal(await page.locator("#colChi").innerText(), chi);
+    }
+  }
+  if (item.page === "akiskanlar-mekanigi") {
+    for (const [position, rise, dp] of [["yatay", "0", "7.767 kPa"], ["yuksek", "0.3", "10.71 kPa"]]) {
+      await trial.locator('[data-bogaz-konumu="' + position + '"]').click();
+      assert.equal(await page.locator("#tab-venturi").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#vRise").inputValue(), rise);
+      assert.equal(await page.locator("#vDP").innerText(), dp);
+      assert.equal(await page.locator("#vDhTh").innerText(), "79.32 cm");
+      assert.ok(await page.locator("#vTable").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "tarihsel-veri-ve-haritalar") {
+    await trial.locator("#iki-halka-haritada").click();
+    assert.equal(await page.locator("#tab-snow").getAttribute("aria-selected"), "true");
+    assert.equal(await page.locator("#snowR1").innerText(), "227");
+    assert.match(await page.locator("#snowR1E").innerText(), /200 m içinde 510/);
+    assert.match(await page.locator("#snowBands").innerText(), /dış halkada 283 kayıt/);
+    assert.ok(await page.locator("#snowMap").evaluate(el => el === document.activeElement));
+  }
+  if (item.page === "uslup-istatistigi-ve-yazar-tanima") {
+    await trial.locator("#imzasiz-parcayi-ac").click();
+    assert.equal(await page.locator("#tab-t").getAttribute("aria-selected"), "true");
+    for (const [id, value] of [["tSeed", "14"], ["tN", "100"], ["tKind", "word"], ["tDist", "cosine"], ["tChunk", "0"], ["tG3", "X"]]) {
+      assert.equal(await page.locator("#" + id).inputValue(), value);
+    }
+    const result = page.locator("#tR3");
+    assert.match(await result.innerText(), /Gerçek: Ahmet Rasim/);
+    assert.match(await result.innerText(), /Yöntem: Ömer Seyfettin/);
+    assert.ok(await result.evaluate(el => el === document.activeElement));
   }
 }
 

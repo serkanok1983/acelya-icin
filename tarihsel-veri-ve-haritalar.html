@@ -93,6 +93,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
  body.app-page .tv-table td,body.app-page .tv-table th{padding:7px 5px}
 }
 </style>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="tarihsel-veri-ve-haritalar">
 <main class="app-content">
@@ -179,7 +180,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <dl class="tv-facts"><dt>Belge</dt><dd>J. Snow, <i>On the Mode of Communication of Cholera</i>, 2. baskı 1855 (ilk baskı 1849)</dd><dt>Veri</dt><dd>578 ölüm, 13 pompa, sokaklar: R. Dodson'ın 1992 sayısallaştırması (Tobler 1994), HistData paketi</dd><dt>Ölçek</dt><dd>Kaynak harita yaklaşık 1:2000; koordinat birimi yaklaşık 54 m (HistData belgesi 100 m der; bkz. 4. sekme)</dd><dt>Belge durumu</dt><dd>Haritaya yalnız ev numarası bilinen ölümler girdi; Snow'un tablosunda 616 ölüm vardır</dd></dl>
 </div>
 <div class="tv-grid"><div>
-<div class="tv-plate"><h2>Soho, Ağustos–Eylül 1854 (verinin yeniden çizimi)</h2><canvas class="tv-canvas is-square" id="snowMap" role="img" aria-label="Snow'un haritasının verisi: sokaklar, 578 ölümün konumu, 13 pompa ve sürüklenebilir şüpheli kaynak işareti"></canvas><p class="tv-caption" id="snowMapCap"></p></div>
+<div class="tv-plate"><h2>Soho, Ağustos–Eylül 1854 (verinin yeniden çizimi)</h2><canvas class="tv-canvas is-square" id="snowMap" tabindex="-1" role="img" aria-label="Snow'un haritasının verisi: sokaklar, 578 ölümün konumu, 13 pompa ve sürüklenebilir şüpheli kaynak işareti" aria-describedby="snowMapCap snowBands"></canvas><p class="tv-caption" id="snowMapCap"></p><p class="tv-caption" id="snowBands"></p></div>
 <div class="tv-stats" aria-live="polite">
 <div class="tv-stat is-key"><small>Seçilen pompaya en yakın ölümler</small><strong id="snowNear"></strong><em id="snowNearE"></em></div>
 <div class="tv-stat"><small>Bu pompaya en yakın sokak uzunluğu payı</small><strong id="snowShare"></strong><em>ölümler sokaklara düzgün dağılsaydı beklenen</em></div>
@@ -339,12 +340,36 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </ul>
 </section>
 
+<section id="iki-halka-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="iki-halka-baslik">
+  <h2 id="iki-halka-baslik">Broad Street’te kayıtlar nerede daha sık?</h2>
+  <p>John Snow’un 1854 Londra haritasındaki her ölüm işaretini bir kayıt say. Broad Street pompasından kuş uçuşu 100 metreye kadar <strong id="halka-yuz"></strong>, 200 metreye kadar <strong id="halka-ikiyuz"></strong> kayıt var. İkinci sayım birinciyi de içeriyor.</p>
+  <p>Haritayı iki parçaya ayır. İç disk pompadan 100 metreye kadar uzanıyor. Dış halka yalnızca 100 metreyi geçtikten sonra başlıyor ve 200 metrede bitiyor.</p>
+  <form>
+    <label for="halka-sayi">Hangi bölgede toplam kayıt sayısı daha büyük?</label>
+    <select id="halka-sayi" name="sayi" required data-answer-label="Toplam kayıt tahminin">
+      <option value="">Bir bölge seç</option>
+      <option value="ic">İç diskte</option><option value="dis">Dış halkada</option>
+    </select>
+    <label for="halka-yogunluk">Hangi bölgede hektar başına daha çok kayıt düşüyor?</label>
+    <select id="halka-yogunluk" name="yogunluk" required data-answer-label="Yoğunluk tahminin">
+      <option value="">Bir bölge seç</option>
+      <option value="ic">İç diskte</option><option value="dis">Dış halkada</option>
+    </select>
+    <label for="halka-gerekce">İki bölgenin alanını ve kayıt sayılarını nasıl karşılaştırdın?</label>
+    <textarea id="halka-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve haritayla karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" id="iki-halka-haritada">İki bölgeyi Broad Street haritasında gör</button>
+  </div>
+</section>
 <details class="tv-sources"><summary>Veri, yöntem, sayı biçimi ve komşu sayfalar</summary>
 <p>Minard ve Snow verileri R dilindeki HistData paketinden (Rdatasets kopyası) 13 Kasım 2026'da indirildi ve sayfaya gömüldü; Snow koordinatları üç ondalığa yuvarlandı. Snow'un sayıları Project Gutenberg'deki 1855 baskısından, nüfus tahminleri Wikipedia tablosundan aynı gün okundu. Özgün haritaların görüntüleri kullanılmadı; bütün çizimler bu verilerden yapıldı.</p>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir, on bin ve üstündeki sayılarda binler dar boşlukla ayrılır. R tuşu (bir form denetiminde değilken) etkin sekmeyi sıfırlar. Snow haritasındaki işaret fareyle ya da parmakla sürüklenebilir, kaydırıcılarla da taşınabilir.</p>
 <p>Komşu sayfalar: <a href="salgin-modelleri-sir.html">Salgın Modelleri (SIR)</a>, <a href="nufus-ekolojisi.html">Nüfus Ekolojisi</a>, <a href="regresyon-ve-korelasyon.html">Regresyon ve Korelasyon</a> (ilişki ve nedensellik), <a href="bilim-tarihinden-deneyler.html">Bilim Tarihinden Deneyler</a>, <a href="roma-hukuku.html">Roma Hukuku</a>.</p>
 </details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -771,6 +796,13 @@ function snowFrame(s) {
   return { k, X: (x) => ox + (x - SNOW_BOX.x0) * k, Y: (y) => oy + (SNOW_BOX.y1 - y) * k, ix: (px) => SNOW_BOX.x0 + (px - ox) / k, iy: (py) => SNOW_BOX.y1 - (py - oy) / k };
 }
 function snowMarker() { return snow.m.slice(); }
+function snowBands(distances) {
+  const inner = distances.within(R100);
+  const total = distances.within(2 * R100);
+  const outer = total - inner;
+  // 100 m yarıçaplı disk π hektar, 100–200 m halkası (4π − π) hektardır.
+  return { inner, outer, total, innerDensity: inner / Math.PI, outerDensity: outer / (3 * Math.PI) };
+}
 function snowUpdate() {
   const i = +$('snowPump').value, n = COUNTS[i], share = SHARES[i], obs = n / K.DEATHS.length, [mx, my] = snowMarker(), D = K.distStats(mx, my), name = K.PUMPS[i][0] === 'Broad St' ? 'Broad Street' : K.PUMPS[i][0];
   put('snowXOut', fmt(mx, 2)); put('snowYOut', fmt(my, 2));
@@ -778,7 +810,9 @@ function snowUpdate() {
   put('snowShare', pct(share * 100, 1));
   put('snowRatio', fmt(obs / share, 2) + ' kat'); put('snowRatioE', obs > share ? 'beklenenden yoğun' : 'beklenenden seyrek');
   put('snowMean', '≈ ' + metres(D.mean)); put('snowMeanE', 'ortanca ≈ ' + metres(D.median));
-  put('snowR1', fmt(D.within(R100), 0)); put('snowR1E', pct(D.within(R100) / D.n * 100, 1) + ' · 200 m içinde ' + fmt(D.within(2 * R100), 0));
+  const bands = snowBands(D);
+  put('snowR1', fmt(bands.inner, 0)); put('snowR1E', pct(bands.inner / D.n * 100, 1) + ' · 200 m içinde ' + fmt(bands.total, 0));
+  put('snowBands', 'İç diskte ' + bands.inner + ' kayıt (hektar başına ' + fmt(bands.innerDensity, 1) + '), dış halkada ' + bands.outer + ' kayıt (hektar başına ' + fmt(bands.outerDensity, 1) + ').');
   const bp = K.PUMPS[K.BROAD], toP = Math.hypot(mx - bp[1], my - bp[2]); put('snowToPump', '≈ ' + metres(toP));
   let msg = name + ' pompasına en yakın evlerde ' + n + ' ölüm var (' + pct(obs * 100, 1) + '). Sokak uzunluğunun ' + pct(share * 100, 1) + ' kadarı bu pompaya en yakın; ölümler sokaklara düzgün dağılsaydı aşağı yukarı bu payı beklerdik. ';
   msg += i === K.BROAD ? 'Gözlenen pay beklenenin ' + fmt(obs / share, 1) + ' katı. Bu tek başına bir kanıt değildir (nüfus yoğunluğu bilinmiyor), ama Snow\'un dikkatini çeken örüntü budur. ' : (obs < share ? 'Bu pompanın çevresi beklenenden seyrek. ' : 'Bu pompanın çevresi de beklenenden yoğun; komşu olduğu Broad Street bölgesine bak. ');
@@ -809,11 +843,12 @@ function snowDraw() {
   });
   if (snow.best) { const bx = F.X(snow.best[0]), by = F.Y(snow.best[1]); g.fillStyle = p.warm; g.beginPath(); g.moveTo(bx, by - 7); g.lineTo(bx + 7, by); g.lineTo(bx, by + 7); g.lineTo(bx - 7, by); g.closePath(); g.fill(); }
   const [mx, my] = snowMarker(), X = F.X(mx), Y = F.Y(my);
+  ring(s, X, Y, F.k * 2 * R100, p.violet, 1.4);
   ring(s, X, Y, F.k * R100, p.violet, 1.4, [4, 4]); ring(s, X, Y, 9, p.violet, 2.5); line(s, X - 14, Y, X + 14, Y, p.violet, 1.5); line(s, X, Y - 14, X, Y + 14, p.violet, 1.5);
   // ölçek çubuğu: 200 m
   const sx = 12, sy = s.h - 12; line(s, sx, sy, sx + 2 * R100 * F.k, sy, p.ink, 2.5); text(s, '200 m (yaklaşık)', sx + 2 * R100 * F.k + 6, sy + 4, p.muted, 'left', 10);
   text(s, 'K ↑', s.w - 10, 16, p.muted, 'right', 10.5);
-  put('snowMapCap', 'Kırmızı noktalar ölümler (aynı evdeki ölümler sokaktan dışarı doğru dizilir), kareler pompalar. Mor artı kaynak işaretidir; kesikli çember 100 m yarıçaplıdır.' + (snow.best ? ' Turuncu eşkenar dörtgen, ölümlere toplam uzaklığı en küçük nokta.' : '') + ($('snowCells').checked ? ' Renkli bölgeler her pompaya en yakın alanlardır (Voronoi bölgeleri).' : ''));
+  put('snowMapCap', 'Noktalar ölümleri, kareler pompaları gösterir. Aynı evdeki ölümler sokaktan dışarı doğru dizilir. Mor artı kaynak işaretidir. İşaretten kesikli çembere uzaklık 100 m, düz çembere uzaklık 200 m’dir.' + (snow.best ? ' Turuncu eşkenar dörtgen, ölümlere toplam uzaklığı en küçük nokta.' : '') + ($('snowCells').checked ? ' Renkli bölgeler her pompaya en yakın alanlardır (Voronoi bölgeleri).' : ''));
 }
 function snowTimeDraw() {
   const s = surface('snowTime'); if (!s) return; const p = s.p, A = K.EPI.attacks, Dd = K.EPI.deaths, n = A.length, narrow = s.w < 520;
@@ -993,6 +1028,35 @@ const TABS = ['min', 'snow', 'pop', 'src'];
 let active = 'min';
 function drawActive() { if (active === 'min') minDraw(); else if (active === 'snow') { snowDraw(); snowTimeDraw(); } else if (active === 'pop') popUpdate(); }
 function setTab(name) { active = name; TABS.forEach((t) => { $('panel-' + t).hidden = t !== name; $('tab-' + t).setAttribute('aria-selected', String(t === name)); $('tab-' + t).tabIndex = t === name ? 0 : -1; }); drawActive(); }
+const broad = K.PUMPS[K.BROAD];
+const broadBands = snowBands(K.distStats(broad[1], broad[2]));
+put('halka-yuz', String(broadBands.inner));
+put('halka-ikiyuz', String(broadBands.total));
+window.AcelyaWorkshopResponse.mount($('iki-halka-atolyesi'), {
+  compare({ sayi, yogunluk }) {
+    const { inner, outer, total, innerDensity, outerDensity } = broadBands;
+    const countMatches = sayi === (outer > inner ? 'dis' : 'ic');
+    const densityMatches = yogunluk === (innerDensity > outerDensity ? 'ic' : 'dis');
+    const feedback = countMatches && densityMatches ? 'İki tahminin de haritadaki kayıtlarla örtüşüyor.'
+      : [countMatches ? 'Toplam sayı tahminin örtüşüyor.' : 'Dış halkayı sayarken iç diskteki kayıtları çıkar.',
+         densityMatches ? 'Yoğunluk tahminin örtüşüyor.' : 'Bir hektara düşen kayıtları bulmak için her sayıyı kendi bölgesinin alanına böl.'].join(' ');
+    return [
+      { label: 'Haritadaki kayıtlar', text: 'İç diskte ' + inner + ' kayıt, dış halkada ' + outer + ' kayıt var (' + total + ' − ' + inner + ' = ' + outer + ').' },
+      { label: 'Alanı hesaba katınca', text: 'Yarıçap iki katına çıkınca diskin alanı dört katına çıkar. İç diski çıkarınca dış halkaya üç iç disk kadar alan kalır. Hektar başına iç diskte ' + fmt(innerDensity, 1) + ', dış halkada ' + fmt(outerDensity, 1) + ' kayıt düşer. İçerideki yoğunluk dışarıdakinin yaklaşık ' + fmt(innerDensity / outerDensity, 1) + ' katı.' },
+      { label: 'Tahminin ve haritanın sınırı', text: feedback + ' Bu hesap haritaya giren ölüm kayıtlarının alana dağılımını gösteriyor. Kişi başına bir oran için o dönemde her bölgede kaç kişinin yaşadığını da bilmek gerekir.' },
+    ];
+  },
+});
+$('iki-halka-haritada').addEventListener('click', () => {
+  setTab('snow');
+  $('snowPump').value = String(K.BROAD);
+  $('snowColor').checked = false;
+  $('snowCells').checked = false;
+  snow.best = null;
+  snowSetMarker(broad[1], broad[2]);
+  $('snowMap').focus();
+  $('snowMap').scrollIntoView({ block: 'center' });
+});
 TABS.forEach((t, i) => {
   $('tab-' + t).addEventListener('click', () => setTab(t));
   $('tab-' + t).addEventListener('keydown', (e) => { const n = TABS.length, j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null; if (j !== null) { e.preventDefault(); setTab(TABS[j]); $('tab-' + TABS[j]).focus(); } });
