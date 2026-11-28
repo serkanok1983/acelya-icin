@@ -1,11 +1,37 @@
 (() => {
   "use strict";
 
+  const keyPrefix = "acelya-atolye-v1:";
+  const storageKey = (slug, anchor) => keyPrefix + slug + ":" + anchor;
+
+  function parseSaved(raw, names) {
+    const answers = JSON.parse(raw);
+    if (!answers || typeof answers !== "object" || Array.isArray(answers)) return null;
+    return names.every(name => typeof answers[name] === "string" && answers[name].trim()) ? answers : null;
+  }
+
+  function readSaved(slug, anchor, names) {
+    try {
+      return parseSaved(localStorage.getItem(storageKey(slug, anchor)), names);
+    } catch {
+      return null;
+    }
+  }
+
+  function subscribe(refresh) {
+    window.addEventListener("storage", event => {
+      if (event.key === null || event.key.startsWith(keyPrefix)) refresh();
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) refresh();
+    });
+  }
+
   function mount(section, { compare }) {
     const form = section.querySelector("form");
     const fields = Array.from(form.querySelectorAll("[data-answer-label]"));
     const extra = section.querySelector("[data-after-comparison]");
-    const key = "acelya-atolye-v1:" + document.body.dataset.page + ":" + section.id;
+    const key = storageKey(document.body.dataset.page, section.id);
 
     const note = document.createElement("p");
     note.className = "workshop-storage";
@@ -90,8 +116,8 @@
 
     if (saved) {
       let answers;
-      try { answers = JSON.parse(saved); } catch { /* Hasarlı bir kayıtta yeni bir yanıt girilebilir. */ }
-      if (fields.every(field => typeof answers?.[field.name] === "string")) {
+      try { answers = parseSaved(saved, fields.filter(field => field.required).map(field => field.name)); } catch { /* Hasarlı bir kayıtta yeni bir yanıt girilebilir. */ }
+      if (answers && fields.every(field => typeof answers[field.name] === "string")) {
         for (const field of fields) field.value = answers[field.name].trim();
         const valid = fields.every(field => field.validity.valid &&
           !(field.maxLength >= 0 && field.value.length > field.maxLength));
@@ -105,5 +131,5 @@
     form.dataset.ready = "";
   }
 
-  window.AcelyaWorkshopResponse = Object.freeze({ mount });
+  window.AcelyaWorkshopResponse = Object.freeze({ mount, readSaved, subscribe });
 })();

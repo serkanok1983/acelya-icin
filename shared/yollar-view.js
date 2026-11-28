@@ -20,14 +20,14 @@
 
   const exists = (slug) => Object.prototype.hasOwnProperty.call(CATALOG, slug);
   const shortTitle = (t) => String(t).split(":")[0].trim();
-  const lessonHref = (slug, trackId) => `${slug}.html?yol=${encodeURIComponent(trackId)}`;
+  const questions = mode === "yollar" ? DATA.yollar.filter((track) => track.question) : [];
 
-  function itemHtml(slug, n, progress, trackId) {
+  function itemHtml(slug, n, progress, track) {
     if (exists(slug)) {
       const info = CATALOG[slug];
       const meta = [info.level, info.minutes ? `~${info.minutes} dk` : ""].filter(Boolean).join(" · ");
       const done = Boolean(progress[slug]);
-      const href = lessonHref(slug, trackId);
+      const href = DATA.lessonHref(slug, track);
       return `<li class="yol-item${done ? " is-done" : ""}">
         <span class="yol-n" aria-hidden="true">${n}</span>
         <a class="yol-link" href="${esc(href)}" title="${esc(info.title)}"><span class="yol-name">${esc(shortTitle(info.title))}</span><span class="yol-meta">${esc(meta)}</span></a>
@@ -59,6 +59,55 @@
     return String(h).replace(".", ",");
   }
 
+  function questionHtml(track, open) {
+    const stops = track.stages.map((stage, i) => {
+      const href = DATA.lessonHref(stage.items[0], track);
+      return `<li class="yol-item">
+        <span class="yol-n" aria-hidden="true">${i + 1}</span>
+        <div><a class="yol-link" href="${esc(href)}"><span class="yol-name">${esc(stage.title)}</span></a>
+        <p class="yol-note">${esc(stage.note)}</p><span class="yol-saved" hidden>Yanıtın kayıtlı</span></div>
+      </li>`;
+    }).join("");
+    return `<details class="yol yol-question" id="${esc(track.id)}"${open ? " open" : ""}>
+      <summary>
+        <span class="yol-icon" aria-hidden="true">${esc(track.icon)}</span>
+        <span class="yol-head"><span class="yol-title">${esc(track.title)}</span>
+          <span class="yol-sum">${esc(track.summary)}</span><span class="yol-stats"></span></span>
+      </summary>
+      <div class="yol-body">
+        <a class="yol-next" hidden><span class="yol-next-copy"><span></span><strong></strong></span><span class="yol-next-arrow" aria-hidden="true">→</span></a>
+        <p class="yol-next yol-next--done" hidden>Bütün duraklarda yanıtın kayıtlı.</p>
+        <ol class="yol-list" aria-label="Yolun durakları">${stops}</ol>
+      </div>
+    </details>`;
+  }
+
+  function updateQuestionProgress() {
+    for (const track of questions) {
+      const card = document.getElementById(track.id);
+      const items = card.querySelectorAll(".yol-item");
+      let count = 0;
+      let nextStage;
+      track.stages.forEach((stage, i) => {
+        const slug = stage.items[0];
+        const saved = Boolean(window.AcelyaWorkshopResponse.readSaved(slug, CATALOG[slug].workshop.anchor, stage.answerFields));
+        if (saved) count++;
+        else if (!nextStage) nextStage = stage;
+        items[i].classList.toggle("is-done", saved);
+        items[i].querySelector(".yol-saved").hidden = !saved;
+      });
+      card.querySelector(".yol-stats").textContent = `${items.length} durak · ${count} kayıtlı yanıt`;
+      const next = card.querySelector("a.yol-next");
+      next.hidden = !nextStage;
+      card.querySelector(".yol-next--done").hidden = Boolean(nextStage);
+      if (nextStage) {
+        next.href = DATA.lessonHref(nextStage.items[0], track);
+        next.querySelector(".yol-next-copy > span").textContent = count ? "Kaldığın yerden devam et" : "Yola başla";
+        next.querySelector("strong").textContent = nextStage.title;
+      }
+    }
+  }
+
   function trackHtml(track, progress, openId) {
     const st = stats(track, progress);
     const pct = st.ready ? Math.round((100 * st.done) / st.ready) : 0;
@@ -67,7 +116,7 @@
     const nextStatus = planned ? "Hazır dersler tamamlandı." : "Bütün dersler tamamlandı.";
     const nextPreview = st.next ? `Sıradaki ders · ${nextTitle}` : st.ready ? nextStatus : "";
     const nextLink = st.next
-      ? `<a class="yol-next" href="${esc(lessonHref(st.next, track.id))}">
+      ? `<a class="yol-next" href="${esc(DATA.lessonHref(st.next, track))}">
           <span class="yol-next-copy"><span>Sıradaki ders</span><strong>${nextTitle}</strong></span>
           <span class="yol-next-arrow" aria-hidden="true">→</span>
         </a>`
@@ -82,7 +131,7 @@
         (s) => `<div class="yol-stage">
           <h3>${esc(s.title)}</h3>
           ${s.note ? `<p class="yol-note">${esc(s.note)}</p>` : ""}
-          <ol class="yol-list">${s.items.map((slug) => itemHtml(slug, ++n, progress, track.id)).join("")}</ol>
+          <ol class="yol-list">${s.items.map((slug) => itemHtml(slug, ++n, progress, track)).join("")}</ol>
         </div>`,
       )
       .join("");
@@ -131,12 +180,18 @@
       root.innerHTML = trackList(DATA.onsart, "Önşart dizileri", progress, openSet);
       return;
     }
-    root.innerHTML = [
+    if (!root.querySelector("details.yol") && !location.hash && questions.length) openSet.add(questions[0].id);
+    const questionGroup = questions.length
+      ? `<section class="yol-group" aria-labelledby="soruyla-baslayan-yollar"><h2 id="soruyla-baslayan-yollar" tabindex="-1">Soruyla başlayan yollar</h2>
+          ${questions.map((track) => questionHtml(track, openSet.has(track.id))).join("")}</section>`
+      : "";
+    root.innerHTML = questionGroup + [
       { id: "secmeli-yollar", label: "Seçmeli Yollar", tracks: DATA.yollar.filter((y) => y.elective) },
-      { id: "meslek-yollari", label: "Meslek Yolları", tracks: DATA.yollar.filter((y) => !y.elective) },
+      { id: "meslek-yollari", label: "Meslek Yolları", tracks: DATA.yollar.filter((y) => !y.elective && !y.question) },
     ].map(({ id, label, tracks }) =>
       `<section class="yol-group" aria-labelledby="${id}"><h2 id="${id}" tabindex="-1">${label}</h2>${trackList(tracks, label, progress, openSet)}</section>`,
     ).join("");
+    updateQuestionProgress();
   }
 
   root.addEventListener("change", (e) => {
@@ -180,5 +235,6 @@
   window.addEventListener("hashchange", focusTrack);
 
   render();
+  if (questions.length) window.AcelyaWorkshopResponse.subscribe(updateQuestionProgress);
   focusTrack();
 })();

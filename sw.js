@@ -8,7 +8,7 @@
  */
 
 // --- generated:version ---
-const VERSION = "acelya-507b2cda01";
+const VERSION = "acelya-ddc8b7eccb";
 // --- end:version ---
 
 // --- generated:core ---
@@ -23,6 +23,7 @@ const CORE = [
   "shared/digest.js",
   "shared/icons.js",
   "shared/theme.css",
+  "shared/workshop-response.js",
   "shared/yollar-view.js",
   "shared/yollar.css",
   "shared/yollar.js",

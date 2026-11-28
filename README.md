@@ -26,6 +26,13 @@ Ana sayfada bir kavramı arayarak hem dersteki tanımını hem de ilgili
 etkinlikleri bulabilirsin. Atölye kartında yapacağın deney veya yorum ve onu
 hangi gözlemle karşılaştıracağın yazılıdır. “Etkinliğe geç” bağlantısı doğrudan
 yanıtını gireceğin bölümü açar. Tüm atölyeleri görmek için “etkinlik” yaz.
+
+[Bir görüntü neyi kanıtlar?](ogrenme-yollari.html#bir-goruntu-neyi-kanitlar)
+yolunda önce boş bir iskele çekimini, sonra 1854 Londra haritasındaki ölüm
+kayıtlarını, son olarak bir öykünün film taslağını inceleyebilirsin. Her durakta
+yorumunu ya da tahminini kaydeder, bir sonraki durakta önceki gerekçene
+dönebilirsin. Yol, bu tarayıcıda kaydı bulunan durakları gösterir.
+
 Film Çözümleme Atölyesi’nde Frankenstein’ın iki ayna sahnesine ilişkin
 yorumunu örnek okumayla, Sarkaç Laboratuvarı’nda ise tahminini iki ölçümle
 karşılaştırabilirsin. Şiir Çözümleme’de dize sonuna ilişkin yorumunu, Arkeoloji
@@ -210,6 +217,7 @@ npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkile
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
 npm run test:atolyeler # yetmiş iki atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
+npm run test:soru-yolu # üç atölye boyunca kayıt, önceki yanıta dönüş ve ilerleme
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

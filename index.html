@@ -789,7 +789,7 @@
               <span class="guide-card-copy">
                 <strong>Öğrenme Yolları</strong>
                 <span
-                  >Edebiyat, sinema, düşünce tarihi ve meslekler için önerilen ders sıralarını keşfet.</span
+                  >Bir sorunun peşinden atölyeleri gez veya ilgi alanına ve meslek hedefine göre bir yol seç.</span
                 >
               </span>
               <span class="guide-card-cta">Yolunu seç →</span>
@@ -839,6 +839,7 @@
     </div>
 
     <script src="shared/catalog.js"></script>
+    <script src="shared/yollar.js"></script>
     <script>
       const MENU = [
         {
@@ -1364,6 +1365,11 @@
         ];
         return [lesson, { item, cat, workshop, title: title.text, fields: workshopFields }, ...concepts];
       }));
+      for (const route of window.ACELYA_YOLLAR?.yollar || []) {
+        if (!route.question) continue;
+        const title = searchField(route.title, 14);
+        searchIndex.push({ route, title: title.text, fields: [title, searchField("soru yolu öğrenme yolu", 7)] });
+      }
 
       function searchScore(query, terms, entry) {
         // Ders adını tek başına aramak o dersin her sözlük maddesini getirmesin.
@@ -1389,9 +1395,16 @@
       function renderCards(entries, searchResults = false) {
         const grid = document.createElement("div");
         grid.className = searchResults ? "card-grid search-grid" : "card-grid";
-        for (const { item, cat, term, workshop } of entries) {
+        for (const { item, cat, term, workshop, route } of entries) {
           const a = document.createElement("a");
           a.className = "menu-card";
+          if (route) {
+            a.href = "ogrenme-yollari.html#" + encodeURIComponent(route.id);
+            a.innerHTML = `<span class="dot"></span><span class="menu-card-copy"><span>${escapeHtml(route.title)}</span>
+              <span class="menu-card-meta">Öğrenme yolu · ${route.stages.length} durak</span></span>`;
+            grid.appendChild(a);
+            continue;
+          }
           a.style.setProperty("--card-accent", cat.accent);
           if (workshop) {
             a.classList.add("workshop-card");

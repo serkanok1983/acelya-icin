@@ -13,6 +13,7 @@
     "test:sarkac": "node scripts/check-sarkac-tahmin.mjs",
     "test:atolyeler": "node scripts/check-workshop-responses.mjs",
     "test:arama": "node scripts/check-concept-search.mjs",
+    "test:soru-yolu": "node scripts/check-question-route.mjs",
     "shot": "node scripts/shot.mjs",
     "build:catalog": "node scripts/build-catalog.mjs",
     "build": "node scripts/build-catalog.mjs && node scripts/build-sw.mjs",

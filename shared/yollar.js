@@ -7,6 +7,11 @@
  * Denetim: scripts/check-yollar.mjs
  */
 window.ACELYA_YOLLAR = {
+  lessonHref(slug, route, catalog = window.ACELYA_CATALOG) {
+    const href = slug + ".html?yol=" + encodeURIComponent(route.id);
+    const anchor = route.question && catalog?.[slug]?.workshop?.anchor;
+    return anchor ? href + "#" + encodeURIComponent(anchor) : href;
+  },
   planned: {
     "aritmetik-ve-sayilar": "Aritmetik ve Sayılar: Kesir, Oran, Yüzde",
     "cebirin-temelleri": "Cebirin Temelleri: Denklem ve Eşitsizlik",
@@ -346,6 +351,38 @@ window.ACELYA_YOLLAR = {
           items: ["fenomenoloji-ve-varolusculuk", "analitik-felsefe", "pragmatizm", "yapisalcilik-ve-sonrasi"] },
         { title: "Toplum ve siyaset", note: "Devlet, kurum ve gündelik etkileşim için kurulan açıklamaların ölçeğini ve dayanağını tart.",
           items: ["ibn-haldun-ve-tarih-felsefesi", "toplum-sozlesmesi-ve-siyaset-felsefesi", "sosyolojinin-kuruculari", "frankfurt-okulu-ve-habermas", "yirminci-yuzyil-sosyal-kurami", "modern-siyaset-kurami"] },
+      ],
+    },
+    {
+      id: "bir-goruntu-neyi-kanitlar",
+      icon: "◎",
+      title: "Bir görüntü neyi kanıtlar?",
+      question: true,
+      summary: "Boş bir iskeleye, Londra’daki ölüm kayıtlarının haritasına ve çekmece başında duran bir ele bak. Her durakta gördüğün ayrıntının hangi iddiayı desteklediğini, neyi öğrenmek için ek kanıt arayacağını düşün.",
+      stages: [
+        {
+          title: "Belgesel · İskele ne zaman boş?",
+          note: "“Bu iskele artık kullanılmıyor” diyen dış sesi boş bankların görüntüsüyle birlikte değerlendir. İddia hakkında karar vermeden önce hangi çekimi görmek isterdin?",
+          items: ["belgesel-ve-deneysel-sinema"],
+          answerFields: ["yorum", "kayit"],
+          recall: { field: "kayit", label: "İskelede aradığın ek kanıt" },
+          bridge: "İskeleye başka bir saatte bakmak yorumunu nasıl etkiledi? Şimdi haritaya geç. “Burada daha çok kayıt var” derken hangi alanı saydığını nasıl gösterebilirsin?",
+        },
+        {
+          title: "Tarihsel harita · Noktalar nerede daha sık?",
+          note: "1854 Londra haritasında Broad Street pompasının çevresindeki iki bölgeye bak. Hangisinde toplam kayıt, hangisinde hektar başına kayıt daha fazla? Tahminlerini haritanın sayımıyla karşılaştır.",
+          items: ["tarihsel-veri-ve-haritalar"],
+          answerFields: ["sayi", "yogunluk", "gerekce"],
+          recall: { field: "gerekce", label: "Haritadaki sayım ve alan karşılaştırman" },
+          bridge: "Harita, ölüm kayıtlarının nerede toplandığını gösterdi. Bunun nedenini araştırmak için hangi ek kaydı isterdin? Sonraki sahnede de elin hareketini gördüğünde nedenini hangi ipucundan çıkardığına dikkat et.",
+        },
+        {
+          title: "Uyarlama · Mektubu tutan el neden durdu?",
+          note: "Öyküde mektubu saklayan kişinin sözlerini, film taslağında koridordan gelen sesi ve elin hareketini karşılaştır. Kendi yorumunu bu ayrıntılardan hangisine dayandırıyorsun?",
+          items: ["metinlerarasilik-ve-uyarlama"],
+          answerFields: ["yorum", "gerekce"],
+          bridge: "İskelede çekim saati, haritada sayılan alan, çekmece sahnesinde ayak sesi… Bu ayrıntılardan hangisi ilk yorumunu güçlendirdi ya da değiştirmeni sağladı? O duraktaki gözlemini ve ona dayanarak savunabileceğin iddiayı birer cümleyle anlat.",
+        },
       ],
     },
   ],

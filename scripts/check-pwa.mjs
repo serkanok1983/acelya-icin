@@ -82,6 +82,9 @@ try {
   assert.equal(home.status(), 200, "kök URL çevrimdışı kabuktan açılır");
   await page.getByRole("searchbox").fill("sıçramalı kesme");
   await page.locator('a[href^="sinema-akimlari.html#"]').filter({ hasText: "Sıçramalı kesme" }).first().waitFor();
+  await page.getByRole("searchbox").fill("Bir görüntü neyi kanıtlar?");
+  await page.locator('a[href="ogrenme-yollari.html#bir-goruntu-neyi-kanitlar"]').click();
+  await page.locator('#bir-goruntu-neyi-kanitlar[open] a.yol-next').waitFor();
   const missing = await page.goto(url(untouched));
   assert.equal(missing.status(), 503, "ziyaret edilmemiş ders için çevrimdışı ekran");
   assert(await page.getByRole("link", { name: "Ana sayfa" }).isVisible(), "çevrimdışı ekrandan kataloğa dönüş");

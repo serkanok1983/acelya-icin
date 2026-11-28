@@ -64,6 +64,25 @@
   white-space: pre-line;
 }
 .workshop-response [data-after-comparison] { margin-top: 12px; }
+.workshop-response .question-route-context {
+  font-size: .88rem;
+  color: var(--text-muted);
+}
+.question-route-context a { color: var(--accent); }
+.question-route-recall {
+  max-width: 68ch;
+  margin: .6rem 0 1rem;
+  padding: .4rem .8rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--bg-input);
+}
+.question-route-recall summary { cursor: pointer; padding-block: .35rem; }
+.question-route-recall blockquote {
+  margin: .4rem 0 .7rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.workshop-response .question-route-bridge { color: var(--text); max-width: 68ch; }
 @media (max-width: 640px) {
   .workshop-columns, .workshop-materials { grid-template-columns: minmax(0, 1fr); }
 }

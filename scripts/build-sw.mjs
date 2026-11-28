@@ -28,7 +28,7 @@ const all = [...pages, ...shared, ...digests, ...media];
 const core = [
   "index.html", "404.html", "ogrenme-yollari.html", "onsart.html",
   "shared/app.js", "shared/catalog.js", "shared/digest.css", "shared/digest.js",
-  "shared/icons.js", "shared/theme.css", "shared/yollar-view.js", "shared/yollar.css", "shared/yollar.js",
+  "shared/icons.js", "shared/theme.css", "shared/workshop-response.js", "shared/yollar-view.js", "shared/yollar.css", "shared/yollar.js",
   "manifest.json", "favicon.svg", "favicon-32.png", "apple-touch-icon.png",
 ];
 let src = readFileSync(SW, "utf8");

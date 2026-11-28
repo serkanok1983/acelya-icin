@@ -680,6 +680,24 @@ window.AcelyaTouch = (function () {
     });
   }
 
+  function addPreviousResponse(context, stage, catalog) {
+    const slug = stage.items[0];
+    const recall = document.createElement("details");
+    recall.className = "question-route-recall";
+    const label = document.createElement("summary");
+    label.textContent = stage.recall.label;
+    const response = document.createElement("blockquote");
+    recall.append(label, response);
+    context.after(recall);
+    const refresh = () => {
+      const answers = window.AcelyaWorkshopResponse.readSaved(slug, catalog[slug].workshop.anchor, stage.answerFields);
+      response.textContent = answers?.[stage.recall.field] || "";
+      recall.hidden = !answers;
+    };
+    refresh();
+    window.AcelyaWorkshopResponse.subscribe(refresh);
+  }
+
   function loadRouteNavigation(holder, routeId, updateNext) {
     const useDigestSuggestion = () => updateNext(undefined);
     loadScriptOnce("shared/yollar.js", () => {
@@ -694,29 +712,57 @@ window.AcelyaTouch = (function () {
         const catalog = window.ACELYA_CATALOG;
         const nav = document.createElement("nav");
         nav.className = "app-route";
-        nav.setAttribute("aria-label", prerequisites ? "Önşart dizisi" : route.elective ? "Seçmeli yol" : "Öğrenme yolu");
+        nav.setAttribute("aria-label", route.question ? "Soru yolu" : prerequisites ? "Önşart dizisi" : route.elective ? "Seçmeli yol" : "Öğrenme yolu");
         const encodedRoute = encodeURIComponent(routeId);
 
         const overview = document.createElement("p");
         const routeLink = document.createElement("a");
         routeLink.href = `${prerequisites ? "onsart" : "ogrenme-yollari"}.html#${encodedRoute}`;
         routeLink.textContent = route.title;
-        overview.append(routeLink, ` · ${position + 1} / ${lessons.length} ders`);
-        nav.append(overview);
+        overview.append(routeLink, ` · ${position + 1} / ${lessons.length} ${route.question ? "durak" : "ders"}`);
 
         const neighbors = [
           lessons.slice(0, position).reverse().find((slug) => catalog?.[slug]),
           lessons.slice(position + 1).find((slug) => catalog?.[slug]),
-        ].map((slug) => slug ? { href: `${slug}.html?yol=${encodedRoute}`, title: catalog[slug].title.split(":")[0].trim() } : null);
+        ].map((slug) => slug ? {
+          href: data.lessonHref(slug, route, catalog),
+          title: route.question ? route.stages.find(stage => stage.items.includes(slug)).title : catalog[slug].title.split(":")[0].trim(),
+          label: route.question ? "Sıradaki durak" : "Sıradaki ders",
+        } : null);
+        if (route.question) {
+          const section = document.getElementById(catalog[pageId].workshop.anchor);
+          const stage = route.stages[position];
+          overview.className = "question-route-context";
+          section.querySelector("h2").after(overview);
+          const previousStage = route.stages[position - 1];
+          if (previousStage?.recall) addPreviousResponse(overview, previousStage, catalog);
+          const bridge = document.createElement("p");
+          bridge.className = "question-route-bridge";
+          bridge.textContent = stage.bridge;
+          nav.append(bridge);
+          section.querySelector("[data-after-comparison]").append(nav);
+        } else {
+          nav.append(overview);
+        }
         for (const [i, lesson] of neighbors.entries()) {
           if (!lesson) continue;
           const link = document.createElement("a");
           link.className = "app-btn-ghost";
           link.href = lesson.href;
-          link.textContent = `${i === 0 ? "Önceki" : "Sıradaki"} · ${lesson.title}`;
+          link.textContent = `${i === 0 ? "Önceki" : "Sıradaki"}${route.question ? " durak" : ""} · ${lesson.title}`;
           nav.append(link);
         }
         updateNext(neighbors[1]);
+        if (route.question) {
+          if (!neighbors[1]) {
+            const finish = document.createElement("a");
+            finish.href = routeLink.getAttribute("href");
+            finish.className = "app-btn-ghost";
+            finish.textContent = "Yolun duraklarına dön";
+            nav.append(finish);
+          }
+          return;
+        }
         const digest = holder === document.body && document.getElementById("kesif-defteri");
         if (digest) digest.before(nav);
         else holder.append(nav);
@@ -793,7 +839,8 @@ window.AcelyaTouch = (function () {
       nextLink.hidden = !next;
       if (next) {
         nextLink.href = next.href;
-        nextLink.setAttribute("aria-label", `Sıradaki ders · ${next.title}`);
+        nextLink.textContent = next.label || "Sıradaki ders";
+        nextLink.setAttribute("aria-label", `${nextLink.textContent} · ${next.title}`);
         nextLink.title = next.title;
       }
       nav.hidden = !workshop && digestLink.hidden && nextLink.hidden;
