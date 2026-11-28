@@ -6,6 +6,7 @@
 <title>Psikometri: Güvenirlik, Geçerlik, Faktör Analizi, Madde Tepki Kuramı, Normlar</title>
 <meta name="description" content="Psikoloji göremediği bir özelliği nasıl ölçer? Uydurma katılımcılar üret, madde ekleyip Cronbach alfasını ve Spearman–Brown kestirimini izle; çok özellik–çok yöntem matrisini, Spearman'ın 1904 korelasyonlarını, madde karakteristik eğrilerini, uyarlamalı testi ve normları kurcala.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .pm-tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
@@ -78,7 +79,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <main class="app-content">
 <h1>Psikometri ve Ölçme</h1>
 <p class="hint">Bir yetenek, bir tutum ya da bir kişilik özelliği cetvelle ölçülemez; psikometri onu insanların sorulara verdiği yanıtlardan çıkarır. Bunun için bir model gerekir: gözlenen puan, görülmeyen bir "gerçek puan" ile bir hatanın toplamıdır; birçok test birbirleriyle ilişkiliyse ortak bir etmen düşünülebilir; bir sorunun doğru yanıtlanma olasılığı kişinin düzeyine ve sorunun güçlüğüne bağlıdır. Bu sayfada bu modellerin içine girersin: uydurma katılımcılar üretir, madde ekler, güvenirliği, geçerliği, etmenleri ve normları kendi elinle hesaplarsın.</p>
-<p class="pm-privacy">Bu sayfa seni ölçmez. Bütün katılımcılar, maddeler ve puanlar bu sayfada üretilen <strong>benzetilmiş (sentetik) verilerdir</strong>; tek gerçek veri, Spearman'ın 1904'te yayımladığı korelasyon tablosudur. Hiçbir gerçek testin maddesi kullanılmaz. Ayarların yalnız bu sekmede, bellekte durur; hiçbir şey kaydedilmez ya da gönderilmez. Sayfa bir tanı ya da tarama aracı değildir. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.</p>
+<p class="pm-privacy">Bu sayfa seni ölçmez. Bütün katılımcılar, maddeler ve puanlar bu sayfada üretilen <strong>benzetilmiş (sentetik) verilerdir</strong>; tek gerçek veri, Spearman'ın 1904'te yayımladığı korelasyon tablosudur. Hiçbir gerçek testin maddesi kullanılmaz. Benzetim ayarları bu sekmenin belleğinde kalır. Atölyede kaydettiğin tahmin ve gerekçe bu tarayıcıda saklanır. Sayfa bir tanı ya da tarama aracı değildir. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.</p>
 
 <div class="pm-tabs" role="tablist" aria-label="Psikometri konuları">
 <button type="button" class="app-btn-ghost" id="tab-gv" role="tab" aria-controls="panel-gv" aria-selected="true" tabindex="0">01 · Güvenirlik</button>
@@ -228,7 +229,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="pm-plate"><h2>Madde karakteristik eğrileri</h2><canvas class="pm-canvas" id="mtIcc" role="img" aria-label="Üç uydurma maddenin doğru yanıt olasılığının yetenek düzeyine göre eğrileri"></canvas>
 <div class="pm-legend"><span style="--sw:var(--accent)">madde 1</span><span style="--sw:var(--accent-warm)">madde 2</span><span style="--sw:#8b7bd8">madde 3</span></div>
 <p class="pm-caption">Yatay eksen gizil düzey θ (ortalama 0, ss 1 olan bir ölçek), düşey eksen doğru yanıt olasılığı. Seçili madde kalın çizilir; dikey kesikli çizgi seçilen θ. Maddeler uydurmadır, içerikleri yoktur.</p></div>
-<div class="pm-stats" aria-live="polite">
+<div class="pm-stats" id="madde-olcumleri" role="group" aria-label="Madde olasılıkları ve bilgi değerleri" aria-live="polite" tabindex="-1">
 <div class="pm-stat is-key"><small>Seçilen θ'da doğru yanıt olasılığı (1 · 2 · 3)</small><strong id="mtP"></strong><em id="mtPD"></em></div>
 <div class="pm-stat"><small>Madde bilgisi (1 · 2 · 3)</small><strong id="mtI"></strong><em id="mtID"></em></div>
 <div class="pm-stat"><small>Test bilgisi ve ölçme hatası 1/√I</small><strong id="mtSe"></strong><em id="mtSeD"></em></div>
@@ -312,9 +313,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="pm-bottom"><article><h2>Standart puanlar ve normlar</h2><p class="pm-note">z puanı, bir puanın ortalamadan kaç standart sapma uzakta olduğudur. T puanı z'yi ortalama 50, ss 10 olan bir ölçeğe taşır (Japonya'da okul ve üniversite kabulünde kullanılan hensachi budur). Stanin ("standart dokuz") ortalaması 5, ss'si 2 olan dokuz basamaklı bir ölçektir; bilinen ilk kullanımı 1942'de ABD Ordu Hava Kuvvetleri'ndedir ve normal dağılımda basamaklara %4, 7, 12, 17, 20, 17, 12, 7, 4 düşer. Zekâ testleri ortalaması 100, ss'si 15 olan bir ölçek kullanır; normal dağılımda insanların yaklaşık %68'i 85 ile 115 arasında kalır. Yüzdelik ile z arasındaki bağ yalnız dağılım normalse geçerlidir (z = 1 için %84,13). Puanın anlamı norm grubundan gelir: Binet'in 1900'lerin başındaki testinin uygulanışını Lewis Terman standartlaştırdı ve 1916'da Stanford–Binet ölçeğini çıkardı; David Wechsler 1939'da Wechsler–Bellevue ölçeğini geliştirdi. OpenStax'in vurguladığı gibi normlar bir grubun ne bilmesi gerektiğini değil, ne bildiğini gösterir. Ölçmenin tarihi kötüye kullanımları da içerir: zekâ testleri öjeniği desteklemek için kullanıldı ve ABD'de Buck v. Bell kararından sonra yaklaşık 65 000 kişi zorla kısırlaştırıldı.</p></article><article><h2>Flynn etkisi: belgelenmiş bir olgu, tartışmalı açıklamalar</h2><p class="pm-note">James Flynn'ın (1934–2020) adıyla anılan etki, 20. yüzyıl boyunca hem akıcı hem kristalize zekâ testlerindeki puanların uzun süren ve büyük artışıdır; yeni norm örneklemleri eski testlerde 100'ün belirgin üstünde puan alır. Bu yüzden eski normlarla puanlanan bir test, bugünkü insanları olduğundan yüksek gösterir; bir eşikle karar veriliyorsa eşiği aşanların payı değişir (modeli kurcala). Açıklamalar yarışır: beslenme (boy da on yılda 1 cm'den fazla uzadı), okullaşma (Ritchie ve Tucker-Drob 2018: bir yıllık ek eğitim için 1–5 puan), testlere alışkanlık (aynı testi yeniden almak tipik olarak 5–6 puan ekler) ve giderek soyutlaşan bir çevre (Dickens ve Flynn 2001; Flynn 2007). Flynn, kazançların g'deki bir artıştan çok değişen toplumsal öncelikleri yansıttığını savunur. Wicherts ve arkadaşları (2004) testlerin kuşaklar arasında aynı yapıları ölçmediğini, yani kazançların yalnız gizil yeteneklerdeki artışla açıklanamayacağını buldu. Bazı ülkelerde 1990'lardan sonra durma ya da düşüş bildirildi. Bu sayfa bir açıklamayı seçmez; tablo yalnız bildirilen büyüklükleri aktarır.</p></article></div>
 </section>
 
+<section class="workshop-response" id="madde-egimi-atolyesi" data-lesson-workshop aria-labelledby="madde-egimi-baslik">
+  <h2 id="madde-egimi-baslik">Hedef düzeye yakın iki öğrenciyi hangi soru daha iyi ayırt eder?</h2>
+  <p>Bir matematik sınavı için iki sorudan birini seçeceksin. İki parametreli madde tepki modelinde hedef düzeyi 0 aldın. Bu düzeyde iki sorunun da doğru yanıtlanma olasılığı %50. Yarım birim daha aşağıda ise ilk soru için bu olasılık <span id="madde-alt-bir"></span>, ikinci soru için <span id="madde-alt-iki"></span>. Bunlar kurmaca maddeler için modelin verdiği olasılıklar.</p>
+  <form>
+    <label for="madde-secimi">Hedefin hemen altı ile hemen üstünü ayırt etmek için hangi soruyu seçerdin?</label>
+    <select id="madde-secimi" name="madde" required data-answer-label="Seçimin">
+      <option value="">Bir tahmin seç</option>
+      <option value="ilk">Birinci soruyu seçerdim.</option>
+      <option value="ikinci">İkinci soruyu seçerdim.</option>
+      <option value="esit">İkisi de bu çevrede eşit ölçüde ayırt eder.</option>
+    </select>
+    <label for="madde-gerekce">İki düzeydeki olasılıkları nasıl kullandın? Hedefin biraz üstünde ne görmeyi beklersin?</label>
+    <textarea id="madde-gerekce" name="gerekce" rows="3" maxlength="900" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve eğrilerle karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-madde-duzeyi="0">Hedef düzeydeki ölçümleri aç</button>
+    <button type="button" class="app-btn-ghost" data-madde-duzeyi="0.5">Hedefin yarım birim üstündeki ölçümleri aç</button>
+  </div>
+</section>
+
 <details class="pm-sources"><summary>Yöntem, sayı biçimi, gizlilik ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on bin ve üstündeki tam sayılarda binler dar boşlukla ayrılır; eksi işareti "−"dir. Oranlar yüzde işareti önde yazılır (%93,3). Korelasyonlar ve katsayılar iki ya da üç ondalıkla verilir. Bütün benzetimler tohumlu bir üreteçle (mulberry32, Box–Muller) kurulur: aynı tohum aynı katılımcıları verir. Normal dağılım fonksiyonu tamamlayıcı hata fonksiyonunun bir yaklaşımıyla (göreli hata 1,2·10⁻⁷'den küçük) hesaplanır. Faktör yükleri ana eksen yöntemiyle (Jacobi özdeğer ayrışımı, ortak varyans 0,995'te kırpılır), döndürme Kaiser normalleştirmeli varimaxla yapılır. R tuşu, bir yazı alanında değilken etkin sekmenin ayarlarını varsayılana döndürür.</p>
-<p><strong>Gizlilik ve sınırlar.</strong> Sayfa okuru ölçmez, bir şey sormaz, yanıt toplamaz; ayarlar tarayıcıya yazılmaz ve hiçbir yere gönderilmez. Bütün maddeler, katılımcılar ve norm grupları uydurmadır; hiçbir gerçek testin maddesi ya da normu kullanılmaz ve sonuçlar hiçbir kişi hakkında bir şey söylemez. Gerçek bir değerlendirme ancak bu işin eğitimini almış bir uzmanın standart koşullarda uyguladığı, normları güncel testlerle yapılır. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.</p>
+<p><strong>Gizlilik ve sınırlar.</strong> Atölyede iki kurmaca maddeyi karşılaştırırsın. Tahminin ve gerekçen tarayıcında saklanır. Benzetim ayarları ise sekme kapanınca silinir. Bütün maddeler, katılımcılar ve norm grupları uydurmadır; hiçbir gerçek testin maddesi ya da normu kullanılmaz ve sonuçlar hiçbir kişi hakkında bir şey söylemez. Gerçek bir değerlendirme ancak bu işin eğitimini almış bir uzmanın standart koşullarda uyguladığı, normları güncel testlerle yapılır. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.</p>
 <ul>
 <li>Wikipedia, "Classical test theory" (X = T + E, güvenirlik tanımı, paralel testler, α'nın alt sınır olması, gelenek eşikleri ,8 ve ,9; Spearman 1904, Novick 1966, Lord ve Novick 1968; eksiklikler: herkes için aynı ölçme hatası varsayımı), "Reliability (statistics)" (test–tekrar test, paralel formlar, yarıya bölme, iç tutarlılık ve zayıflıkları).</li>
 <li>Wikipedia, "Cronbach's alpha" (Cronbach 1951; Novick ve Lewis 1967, özünde tau-eşdeğerlik; tek boyutluluk ön koşul; madde silme ile alfa şişmesi; Cronbach ve Shavelson 2004), "Spearman–Brown prediction formula" (formül, gereken uzatma, 50 madde ,80 → ,95 için yaklaşık 238 madde örneği; Spearman ve Brown 1910; "Brown–Spearman" önerisi), "Congeneric reliability" (formül; Jöreskog 1971; Werts, Linn ve Jöreskog 1974; McDonald 1970; ω adları), "Correction for attenuation" (Spearman 1904; r/√(rₓₓ·r_yy); hataların ilişkisiz olması varsayımı).</li>
@@ -329,6 +351,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p>Bu sayfadaki modeller (madde yükleri, MTMM modeli, seçim benzetimi, madde bankası, Flynn modeli) öğretim modelleridir; parametreleri öğretim değeridir ve hiçbir gerçek veriye uydurulmamıştır. Seçilmiş grupta korelasyonun küçülmesi, iki değişkenli normal dağılımdan çıkan bir sonuç olarak benzetimle gösterilir. Gerçek puanın regresyon kestirimi (50 + α(X − 50)) normal dağılım varsayımıyla türetilir.</p>
 </details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1047,6 +1070,38 @@ $('catRunBatch').onclick = catBatchRun;
 ['nrShape', 'nrSeed'].forEach((id) => $(id).addEventListener('change', nrUpdate));
 ['flY0', 'flY', 'flGain', 'flCut'].forEach((id) => $(id).addEventListener('input', () => { flUpdate(); nrDraw(); }));
 $('nrReset').onclick = nrReset;
+
+const itemWorkshop = $('madde-egimi-atolyesi');
+const workshopItems = [{ a: 1, b: 0, c: 0 }, { a: 2, b: 0, c: 0 }];
+const probability = (theta, item) => pc(K.irtP(theta, item.a, item.b, item.c));
+put('madde-alt-bir', probability(-0.5, workshopItems[0]));
+put('madde-alt-iki', probability(-0.5, workshopItems[1]));
+window.AcelyaWorkshopResponse.mount(itemWorkshop, {
+  compare({ madde }) {
+    const feedback = {
+      ilk: 'Birinci soruyu hedefin altında daha çok öğrenci doğru yanıtlıyor. Düzey yükseldiğinde hangi sorunun doğru yanıt olasılığı daha hızlı değişiyor?',
+      ikinci: 'İkinci maddeyi seçmen modelle örtüşüyor. Gerekçende beklediğin değişimi hedefin iki yanındaki olasılıklarla karşılaştır.',
+      esit: 'İki eğri hedefte kesişiyor. Hedefin biraz üstünde birbirlerinden ne kadar ayrıldıklarına bakınca seçimini değiştirir miydin?',
+    };
+    const [info1, info2] = workshopItems.map(({ a, b, c }) => fmt(K.irtInfo(0, a, b, c), 3));
+    const [p1, p2] = workshopItems.map(item => probability(0.5, item));
+    return [
+      { label: 'Hedef düzeydeki madde bilgisi', text: `Madde 1 için ${info1}, Madde 2 için ${info2}. İkinci eğri hedef çevresinde daha dik. Bu yüzden tek yanıtın bu düzeyi kestirmeye katkısı ikinci soruda daha yüksek.` },
+      { label: 'Hedefin yarım birim üstünde', text: `Doğru yanıt olasılıkları sırasıyla ${p1} ve ${p2}. İki sorunun güçlüğü de 0. Modelde ayırt edicilik katsayısı ilkinde 1, ikincide 2.` },
+      { label: 'Tahminini yeniden düşün', text: feedback[madde] },
+    ];
+  },
+});
+for (const button of itemWorkshop.querySelectorAll('[data-madde-duzeyi]')) {
+  button.addEventListener('click', () => {
+    workshopItems.forEach((item, index) => { mt.items[index] = { ...item }; });
+    setVals({ mtModel: '2pl', mtItem: 1, mtTheta: button.dataset.maddeDuzeyi });
+    setTab('mt');
+    mtLoad();
+    mtUpdate(false);
+    $('madde-olcumleri').focus();
+  });
+}
 
 function resetActive() { if (active === 'gv') gvReset(); else if (active === 'gc') gcReset(); else if (active === 'fa') faReset(); else if (active === 'mt') { mtReset(); catReset(); } else nrReset(); }
 document.addEventListener('keydown', (e) => {

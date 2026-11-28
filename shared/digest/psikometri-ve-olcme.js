@@ -56,7 +56,7 @@ window.ACELYA_DIGEST["psikometri-ve-olcme"] = {
   ],
   lab: {
     intro:
-      "Sayfa seni ölçmez: hiçbir soru sormaz, yanıt toplamaz. Bütün katılımcılar, maddeler ve norm grupları <strong>benzetilmiş (sentetik)</strong> verilerdir; tek gerçek veri Spearman'ın 1904 korelasyon tablosudur. Beş sekme var: <strong>Güvenirlik</strong>, <strong>Geçerlik</strong>, <strong>Faktör analizi</strong>, <strong>Madde tepki kuramı</strong>, <strong>Normlar</strong>. Benzetimler tohumludur: aynı <strong>Tohum</strong> aynı katılımcıları verir, bu yüzden aşağıdaki sayılar tohum 1'de birebir tekrarlanır. Okumalar çoğu yerde \"örneklem · kuram\" çifti olarak yazılır; aradaki fark örnekleme hatasıdır. R tuşu etkin sekmeyi varsayılana döndürür. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.",
+      "<a href='#madde-egimi-atolyesi'>Hedef düzeyde hangi soruyu seçerdin?</a> İki sorunun eğrilerini incelemeden önce tahminini ve gerekçeni kaydet. Bütün katılımcılar, maddeler ve norm grupları <strong>benzetilmiş (sentetik)</strong> verilerdir; tek gerçek veri Spearman'ın 1904 korelasyon tablosudur. Beş sekme var: <strong>Güvenirlik</strong>, <strong>Geçerlik</strong>, <strong>Faktör analizi</strong>, <strong>Madde tepki kuramı</strong>, <strong>Normlar</strong>. Benzetimler tohumludur: aynı <strong>Tohum</strong> aynı katılımcıları verir, bu yüzden aşağıdaki sayılar tohum 1'de birebir tekrarlanır. Okumalar çoğu yerde \"örneklem · kuram\" çifti olarak yazılır; aradaki fark örnekleme hatasıdır. R tuşu etkin sekmeyi varsayılana döndürür. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.",
     experiments: [
       {
         title: "Alfa yüksek, ama test tek bir şey mi ölçüyor?",

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="toplum-sozlesmesi-ve-siyaset-felsefesi">
@@ -41,7 +42,7 @@
           <button type="reset" class="app-btn-ghost">Başlangıç seçimi</button>
         </form>
         <div class="lesson-output">
-          <dl class="lesson-metrics history-claims" aria-live="polite">
+          <dl class="lesson-metrics history-claims" id="su-sav-metni" tabindex="-1" aria-live="polite">
             <div><dt>Metin ve bağlam</dt><dd data-result>Hükümdar (1532) · Söylevler (1531)</dd></div>
             <div><dt>Sav</dt><dd data-result>Yönetimin devamlılığı, yöneticilerin değişen koşullara karşı geliştirebildiği siyasi kapasiteyle ilişkilidir.</dd></div>
             <div><dt>Gerekçe</dt><dd data-result>Kıtlığın şiddeti ve kurulun desteği değişebilir. Hükümdar’da koşula uyum ve itibar, Söylevler’de çatışmayı işleyen kurumlar ayrı önem kazanır.</dd></div>
@@ -58,6 +59,32 @@
       <p class="lesson-limit">Savlar ve itirazlar öğretim amacıyla yeniden kuruldu. Metinler kaynak bölümünde yer alıyor.</p>
     </section>
 
+    <section class="workshop-response" id="su-karari-atolyesi" data-lesson-workshop aria-labelledby="su-karari-baslik">
+      <h2 id="su-karari-baslik">60 kabul, 30 ret. Su kararı hakkında ne biliyoruz?</h2>
+      <p>Kurmaca bir kasabada 90 yurttaş, kıtlık boyunca bahçelerin hangi akşamlar sulanacağını oyladı. İlanda yalnızca oy sayıları var. Bir komşun, “Çoğunluk kabul ettiğine göre bu karar hepimizin çıkarına,” diyor.</p>
+      <form>
+        <label for="su-karari-olcut">Komşunun yorumunu tartarken önce hangi kaydı görmek isterdin?</label>
+        <select id="su-karari-olcut" name="olcut" required data-answer-label="Önce bakacağın kayıt">
+          <option value="">Bir kayıt seç</option>
+          <option value="kapsam">Kararın hangi bahçelere nasıl uygulandığını gösteren eki</option>
+          <option value="denetim">Bir yurttaşın itirazını kimin, nasıl incelediğini gösteren tutanağı</option>
+          <option value="birlikte">Karar ekini ve itiraz tutanağını birlikte</option>
+        </select>
+        <label for="su-karari-gerekce">Şimdiki yorumun ne? Kayıtta ne görürsen bu yorumunu değiştirirsin?</label>
+        <textarea id="su-karari-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Yorumun ve aradığın kanıt" required></textarea>
+        <button type="submit" class="app-btn-primary">Yorumumu kaydet ve kasabanın kayıtlarını aç</button>
+      </form>
+      <div data-after-comparison hidden>
+        <details id="su-karari-kayitlari"><summary>Karar ekini ve itiraz tutanağını oku</summary>
+          <div class="workshop-materials">
+            <figure><figcaption>Karar eki · Sulama çizelgesi</figcaption><p>Haftada iki akşam sulama yapılabilir. Ekli listedeki beş bahçe her akşam sulanabilir. Listede parsel numaraları var. Bu beşinin hangi ölçüte göre seçildiği yazılmamış.</p></figure>
+            <figure><figcaption>İtiraz tutanağı · İlk oturum</figcaption><p>Bir bahçe sahibi, kendi parselinin niçin listede olmadığını sordu. İtirazı inceleyen üç kişinin hiçbiri su kurulunda görev almıyor. Heyetin kararı üzerine su kurulundan beş parselin seçimi için yazılı gerekçe istendi. Dosya açık.</p></figure>
+          </div>
+        </details>
+        <button type="button" class="app-btn-ghost" data-su-sav="rousseau">Rousseau’nun ortak çıkar savını aç</button>
+        <button type="button" class="app-btn-ghost" data-su-sav="montesquieu">Montesquieu’nün yetki dengesi savını aç</button>
+      </div>
+    </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
       <h3>İktidarın işleyişi</h3>
@@ -89,6 +116,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -152,6 +180,28 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+    const waterWorkshop = document.getElementById("su-karari-atolyesi");
+    window.AcelyaWorkshopResponse.mount(waterWorkshop, {
+      compare({ olcut }) {
+        const prompts = {
+          kapsam: "İstisnayı önceledin. Beş bahçeye daha çok su verilmesi hangi koşulda kasabanın ortak yararına olabilir? Bunun için kayıtta hangi bilgi eksik?",
+          denetim: "İtiraz yolunu önceledin. Heyet su kurulundan gerekçe istedi. Dosya hâlâ açıkken, denetimin işleyişi ve kararın sonucu hakkında neler söyleyebilirsin?",
+          birlikte: "İki kaydı yan yana istedin. Heyet yarın farklı bir karar verirse sulama çizelgesine ilişkin hangi sorunun yanıtını yine de ararsın?",
+        };
+        return [
+          { label: "Rousseau’nun sorusu · Kural kimin yararına?", text: "Karar eki beş bahçeye her akşam sulama izni veriyor. Çizelgeden kimlerin yararlandığını görüyoruz. Beş bahçeyi ötekilerden ayıran bir kamusal ihtiyaç var mı? Oy sayıları ve parsel listesi bu soruyu açık bırakıyor." },
+          { label: "Montesquieu’nün sorusu · Kararı kim denetliyor?", text: "İtirazı su kurulundan ayrı bir heyet dinlemiş ve kuruldan seçim ölçütünü istemiş. Böylece kararı uygulayanlar başka bir makam önünde gerekçe sunacak. Tutanak, sulama izninin kaldırılıp kaldırılmadığını henüz söylemiyor." },
+          { label: "Yorumuna dön", text: prompts[olcut] },
+        ];
+      },
+    });
+    for (const button of waterWorkshop.querySelectorAll("[data-su-sav]")) {
+      button.addEventListener("click", () => {
+        select.value = button.dataset.suSav;
+        select.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("su-sav-metni").focus();
+      });
+    }
   </script>
 </body>
 </html>

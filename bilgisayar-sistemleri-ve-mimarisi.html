@@ -6,6 +6,7 @@
 <title>Bilgisayar Mimarisi Laboratuvarı</title>
 <meta name="description" content="Bir komut bitlerle başlar, saat çevrimleriyle biter. İkiye tümleyen ve kayan nokta, beş aşamalı boru hattı, önbellek ve Amdahl yasası: dört deneyde sayfanın saydığını kuramın söylediğiyle karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .ar-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -76,6 +77,30 @@ body.app-page .ar-bits button.f-exp[aria-pressed=true]{background:#c98420;color:
 <main class="app-content">
 <h1>Bilgisayar Mimarisi Laboratuvarı</h1>
 <p class="hint">Dört deney, tek soru: bir komut bitlerden başlayıp saat çevrimlerine nasıl dönüşür? Her sekmede önce tahmin et, sonra sayfanın saydığı değeri kuramın verdiği değerle karşılaştır.</p>
+
+<section id="ikinci-tarama-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="ikinci-tarama-baslik">
+  <h2 id="ikinci-tarama-baslik">Bir simgeyi ikinci kez okurken önbellekte ne kalır?</h2>
+  <p>Bir program 8 × 8 piksellik bir simgenin önce en açık, sonra en koyu pikselini arıyor. Her taramada sol üstten başlayıp bellekte yan yana duran 64 pikseli aynı sırayla okuyor. Her piksel 4 bayt yer kaplıyor ve ilk piksel 16 baytlık bir bloğun başında duruyor. Önbellek boş başlıyor ve arada başka veri okunmuyor.</p>
+  <p>İki ayrı önbellekle deneyeceksin. Biri 128 bayt, diğeri 256 bayt. İkisi de doğrudan eşlemeli. Bir piksel önbellekte yoksa bu bir ıska sayılıyor ve ana bellekten o pikseli içeren 16 baytlık blok getiriliyor.</p>
+  <form>
+    <label for="tarama-onbellek">Hangi önbellekle ikinci taramada ana bellekten yeniden blok getirmek gerekir?</label>
+    <select id="tarama-onbellek" name="onbellek" data-answer-label="İkinci tarama tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="kucuk">Yalnız 128 baytlık önbellekle</option>
+      <option value="buyuk">Yalnız 256 baytlık önbellekle</option>
+      <option value="ikisi">İkisiyle de</option>
+      <option value="hicbiri">Hiçbiriyle</option>
+    </select>
+    <label for="tarama-gerekce">İlk tarama bittiğinde hangi blokların hâlâ önbellekte olacağını düşünüyorsun?</label>
+    <textarea id="tarama-gerekce" name="gerekce" rows="3" maxlength="800" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve taramaları karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Modelin sayacı iki taramayı birlikte sayar. İlk taramanın sonu 64., ikinci taramanın sonu 128. adımdır. İki adımın ıska sayılarını karşılaştırabilirsin.</p>
+    <button type="button" class="app-btn-ghost" data-simge-onbellegi="128">128 baytlık önbelleğin adımlarını incele</button>
+    <button type="button" class="app-btn-ghost" data-simge-onbellegi="256">256 baytlık önbelleğin adımlarını incele</button>
+  </div>
+</section>
 
 <div class="ar-tabs" role="tablist" aria-label="Mimari deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-num" role="tab" aria-controls="panel-num" aria-selected="true" tabindex="0">01 · Sayıların gösterimi</button>
@@ -319,6 +344,7 @@ body.app-page .ar-bits button.f-exp[aria-pressed=true]{background:#c98420;color:
 </section>
 </main>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -948,6 +974,46 @@ $('cP1').addEventListener('click',()=>setCache({...CACHE_DEFAULT,cTrace:'col'}))
 $('cP2').addEventListener('click',()=>setCache({...CACHE_DEFAULT,cTrace:'col',cAssoc:'full'}));
 $('cP3').addEventListener('click',()=>setCache({...CACHE_DEFAULT,cTrace:'random',cAssoc:'4'}));
 $('cacheReset').addEventListener('click',()=>setCache(CACHE_DEFAULT));
+
+const iconWorkshop = $('ikinci-tarama-atolyesi');
+const iconScan = { rows: 8, cols: 8, stride: 1, passes: 2 };
+const iconCache = { block: 16, assoc: 1 };
+window.AcelyaWorkshopResponse.mount(iconWorkshop, {
+  compare({ onbellek }) {
+    const trace = makeTrace('stride', iconScan);
+    const pixels = iconScan.rows * iconScan.cols;
+    const observations = [128, 256].map(size => {
+      const cfg = { ...iconCache, size };
+      const first = cacheSim(cfg, trace, pixels);
+      const both = cacheSim(cfg, trace);
+      const explanation = size === 128
+        ? 'İlk taramanın sonunda son sekiz blok içeride. İkinci tarama baştan başlayınca ilk sekiz blok bunların yerini alıyor. Son sekize sıra gelince onları da yeniden getirmek gerekiyor.'
+        : 'Simgenin on altı bloğu da önbelleğe sığıyor. İkinci tarama başladığında ilk pikselin bloğu da son pikselin bloğu da yerinde.';
+      return {
+        label: size + ' baytlık önbellek',
+        text: 'İlk taramada ' + first.misses + ' ıska, ikinci taramada ' + (both.misses - first.misses) + ' ıska. ' + explanation,
+      };
+    });
+    const feedback = {
+      kucuk: 'Tahminin iki taramanın sayımıyla örtüşüyor. Gerekçende küçük önbellekte son sekiz bloğun ne zaman yerini kaybettiğini göstermiş miydin?',
+      buyuk: 'İki düzen aynı büyüklükte blok getiriyor. Simgenin tamamına yer ayırabilen hangisi? İkinci taramadaki ilk isteği o düzende izle.',
+      ikisi: 'İki düzenin ilk taramadaki ıska sayısı aynı. İkinci tarama başlayınca ilk dört pikseli içeren blok hangi önbellekte hâlâ duruyor?',
+      hicbiri: 'Küçük önbellekte son sekiz blok dururken ilk sekizi yeniden okumak gerekiyor. Modelde ikinci taramanın ilk adımını açıp hangi bloğun yerinden çıktığını incele.',
+    };
+    return [...observations, { label: 'Tahmininle karşılaştır', text: feedback[onbellek] }];
+  },
+});
+for (const button of iconWorkshop.querySelectorAll('[data-simge-onbellegi]')) {
+  button.addEventListener('click', () => {
+    setCache({
+      cSize: button.dataset.simgeOnbellegi, cBlock: iconCache.block, cAssoc: iconCache.assoc,
+      cTrace: 'stride', cRows: iconScan.rows, cCols: iconScan.cols,
+      cStride: iconScan.stride, cPasses: iconScan.passes,
+    });
+    showTab('cache');
+    $('cStep').focus();
+  });
+}
 
 /* ================= 04 · başarım ================= */
 const SAMPLE=100000,WORK=1000,CLASS_NAMES=['aritmetik','yükleme','saklama','dallanma'];

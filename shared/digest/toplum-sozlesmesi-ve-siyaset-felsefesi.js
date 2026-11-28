@@ -35,6 +35,7 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#su-karari-atolyesi'>Su kararının kayıtlarını incele.</a> Oy sonucuna ilişkin yorumunu kaydet, ardından sulama çizelgesi ve itiraz tutanağıyla karşılaştır. Argüman haritasında Rousseau’nun ortak çıkar ve Montesquieu’nün yetki dengesi sorularını açabilirsin.",
     "experiments": [
       {
         "title": "Hobbes ve ortak güvenlik",

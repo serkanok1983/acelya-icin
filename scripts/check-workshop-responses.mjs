@@ -278,6 +278,34 @@ const workshops = [
     evidence: [/İtalyanca scala → iskele/, /Fransızca station → istasyon/, /Arapça insān → insan/, /Yorumundaki i harfini/],
     revisedEvidence: /Yorumun iki kaynak biçimle örtüşüyor/,
   },
+  {
+    page: "termodinamik", id: "isi-makinesi-atolyesi",
+    answers: { makine: "esit", gerekce: "İki düzeneğin sıcaklık farkı da 300 K." },
+    invalid: { makine: "a", gerekce: "   " }, revision: { makine: "a" },
+    evidence: [/500 J kadarı net işe dönüşür/, /375 J kadarı net işe dönüşür/, /Soğuk kaynağa 625 J aktarılır/, /Bu farkı önce 600 K’ye/],
+    revisedEvidence: /Tahminin enerji hesabıyla örtüşüyor/,
+  },
+  {
+    page: "bilgisayar-sistemleri-ve-mimarisi", id: "ikinci-tarama-atolyesi",
+    answers: { onbellek: "ikisi", gerekce: "İkincide de aynı pikseller okunuyor." },
+    invalid: { onbellek: "kucuk", gerekce: "   " }, revision: { onbellek: "kucuk" },
+    evidence: [/İlk taramada 16 ıska, ikinci taramada 16 ıska/, /İlk taramada 16 ıska, ikinci taramada 0 ıska/, /İki düzenin ilk taramadaki ıska sayısı aynı/],
+    revisedEvidence: /Tahminin iki taramanın sayımıyla örtüşüyor/,
+  },
+  {
+    page: "psikometri-ve-olcme", id: "madde-egimi-atolyesi",
+    answers: { madde: "esit", gerekce: "Hedef düzeyde iki olasılık da yüzde elli." },
+    invalid: { madde: "ikinci", gerekce: "   " }, revision: { madde: "ikinci" },
+    evidence: [/Madde 1 için 0,250/, /Madde 2 için 1,000/, /%62,2 ve %73,1/, /İki eğri hedefte kesişiyor/],
+    revisedEvidence: /İkinci maddeyi seçmen modelle örtüşüyor/,
+  },
+  {
+    page: "toplum-sozlesmesi-ve-siyaset-felsefesi", id: "su-karari-atolyesi",
+    answers: { olcut: "kapsam", gerekce: "Beş bahçeye ayrıcalık tanınmasının gerekçesini arardım." },
+    invalid: { olcut: "denetim", gerekce: "   " }, revision: { olcut: "denetim" },
+    evidence: [/beş bahçeye her akşam sulama izni/, /ayrı bir heyet/, /İstisnayı önceledin/],
+    revisedEvidence: /İtiraz yolunu önceledin/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -734,6 +762,60 @@ async function checkWorkshop(page, item) {
       assert.deepEqual(await page.locator("#wdList .et-word b").allTextContents(), words);
       assert.ok(await page.locator("#wdListTitle").evaluate(el => el === document.activeElement));
     }
+  }
+  if (item.page === "termodinamik") {
+    for (const [choice, hot, cold, work] of [["a", "600", "300", 500], ["b", "800", "500", 375]]) {
+      await trial.locator(`[data-carnot-makinesi="${choice}"]`).click();
+      assert.equal(await page.locator("#cycleSelect").inputValue(), "carnot");
+      assert.equal(await page.locator("#thRange").inputValue(), hot);
+      assert.equal(await page.locator("#tcRange").inputValue(), cold);
+      assert.equal(await page.locator("#stepRows tr").count(), 4);
+      const netWork = parseFloat(await page.locator("#wNetDisplay").innerText());
+      const heatIn = parseFloat(await page.locator("#qInDisplay").innerText());
+      assert.equal(Math.round(1000 * netWork / heatIn), work);
+      assert.ok(await page.locator("#cycleTitle").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "bilgisayar-sistemleri-ve-mimarisi") {
+    for (const [size, counts] of [["128", "128 · 96 · 32"], ["256", "128 · 112 · 16"]]) {
+      await trial.locator(`[data-simge-onbellegi="${size}"]`).click();
+      assert.equal(await page.locator("#tab-cache").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#cSize").inputValue(), size);
+      const step = page.locator("#cStep");
+      assert.equal(await step.inputValue(), "128");
+      assert.ok(await step.evaluate(el => el === document.activeElement));
+      assert.equal(await page.locator("#cCounts").innerText(), counts);
+      await step.evaluate(el => { el.value = "64"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+      assert.equal(await page.locator("#cCounts").innerText(), "64 · 48 · 16");
+    }
+  }
+  if (item.page === "psikometri-ve-olcme") {
+    for (const [level, probabilities] of [["0", /^%50,0 · %50,0/], ["0.5", /^%62,2 · %73,1/]]) {
+      await trial.locator(`[data-madde-duzeyi="${level}"]`).click();
+      assert.equal(await page.locator("#tab-mt").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#mtModel").inputValue(), "2pl");
+      assert.equal(await page.locator("#mtTheta").inputValue(), level);
+      assert.match(await page.locator("#mtP").innerText(), probabilities);
+      if (level === "0") assert.match(await page.locator("#mtI").innerText(), /^0,250 · 1,000/);
+      assert.ok(await page.locator("#madde-olcumleri").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "toplum-sozlesmesi-ve-siyaset-felsefesi") {
+    await trial.locator("#su-karari-kayitlari summary").press("Enter");
+    const records = trial.locator("#su-karari-kayitlari[open]");
+    assert.match(await records.innerText(), /Haftada iki akşam/);
+    assert.match(await records.innerText(), /yazılı gerekçe istendi/);
+    for (const [writer, work] of [["rousseau", /Toplum Sözleşmesi/], ["montesquieu", /Kanunların Ruhu/]]) {
+      await trial.locator(`[data-su-sav="${writer}"]`).click();
+      assert.equal(await page.locator("#arguman-sec").inputValue(), writer);
+      const passage = page.locator("#su-sav-metni");
+      assert.match(await passage.innerText(), work);
+      assert.ok(await passage.evaluate(el => el === document.activeElement));
+    }
+    await comparison.getByRole("button", { name: "Yanıtımı düzenle" }).click();
+    await form.locator("[name=olcut]").selectOption("birlikte");
+    await submit.click();
+    assert.match(await comparison.innerText(), /İki kaydı yan yana istedin/);
   }
 }
 

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Termodinamik: PV Diyagramı, İş, Isı ve Çevrimler</title>
   <meta name="description" content="Isı enerjidir ama çevrimle çalışan hiçbir makine onu tamamen işe çeviremez. Bir gazı PV diyagramında adım adım yönet, birinci yasanın defterini tut; Carnot, Otto ve Stirling'in yüzde yüze neden ulaşamadığını ölç.">
@@ -140,7 +141,7 @@
           <div class="readout"><small id="wFormLabel">Formül</small><strong id="wFormDisplay">—</strong></div>
           <div class="readout"><small>Fark</small><strong id="wDiffDisplay">—</strong></div>
         </div>
-        <p class="group-title" id="cycleTitle">Çevrim (yol kapanınca)</p>
+        <p class="group-title" id="cycleTitle" tabindex="-1">Çevrim (yol kapanınca)</p>
         <div class="readouts">
           <div class="readout"><small>Net iş W<sub>net</sub> = ΣW</small><strong id="wNetDisplay">—</strong></div>
           <div class="readout"><small>Alınan ısı Q<sub>in</sub></small><strong id="qInDisplay">—</strong></div>
@@ -280,8 +281,31 @@
     </div>
     <p class="note">İşaret kuralı: W gazın yaptığı iştir (genleşmede pozitif), Q gaza giren ısıdır. Her satırda ΔU = Q − W. Kapalı çevrimde ΣΔU = 0 ve ΣΔS = 0 olur, çünkü U ve S durum fonksiyonudur; ΣW = ΣQ ise yola bağlıdır.</p>
   </section>
+
+  <section class="workshop-response" id="isi-makinesi-atolyesi" data-lesson-workshop aria-labelledby="isi-makinesi-baslik">
+    <h2 id="isi-makinesi-baslik">Aynı sıcaklık farkında hangi makine daha çok iş yapar?</h2>
+    <p>İki ideal, tersinir Carnot makinesini karşılaştırıyorsun. A makinesi 600 K sıcak kaynaktan ısı alıp 300 K soğuk kaynağa ısı veriyor. B makinesinde bu sıcaklıklar 800 K ve 500 K. İki makinede de sıcaklık farkı 300 K.</p>
+    <form>
+      <label for="isi-makinesi-sec">Her biri sıcak kaynağından 1.000 J ısı aldığında hangisi daha çok net iş üretir?</label>
+      <select id="isi-makinesi-sec" name="makine" data-answer-label="İş tahminin" required>
+        <option value="">Bir tahmin seç</option>
+        <option value="a">A daha çok iş üretir.</option>
+        <option value="b">B daha çok iş üretir.</option>
+        <option value="esit">İkisi eşit iş üretir.</option>
+      </select>
+      <label for="isi-makinesi-gerekce">Sıcak ve soğuk kaynakların sıcaklıklarını tahmininde nasıl kullandın?</label>
+      <textarea id="isi-makinesi-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Tahminimi kaydet ve enerji hesabını aç</button>
+    </form>
+    <div data-after-comparison hidden>
+      <p>Laboratuvarda bir çevrimin net işini aldığı ısıya böl. Bulduğun oranı 1.000 J ile çarparak buradaki hesapla karşılaştırabilirsin.</p>
+      <button type="button" class="app-btn-ghost" data-carnot-makinesi="a">A çevrimini laboratuvarda kur</button>
+      <button type="button" class="app-btn-ghost" data-carnot-makinesi="b">B çevrimini laboratuvarda kur</button>
+    </div>
+  </section>
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1581,6 +1605,43 @@
     readPresetUI();
     if (path.preset && path.preset.type === ui.cycle.value) applyPreset(presetParams(), false);
   }));
+
+  const cycleWorkshop = $("isi-makinesi-atolyesi");
+  const machines = {
+    a: { type: "carnot", Th: 600, Tc: 300 },
+    b: { type: "carnot", Th: 800, Tc: 500 },
+  };
+  window.AcelyaWorkshopResponse.mount(cycleWorkshop, {
+    compare({ makine }) {
+      const heatIn = 1000;
+      const results = Object.entries(machines).map(([key, machine]) => {
+        const { eta } = presetEta(machine);
+        const work = Math.round(heatIn * eta);
+        return {
+          label: `${key.toUpperCase()} makinesi · ${machine.Th} K ve ${machine.Tc} K`,
+          text: `Carnot verimi 1 − ${machine.Tc}/${machine.Th} = %${(100 * eta).toLocaleString("tr-TR")}. Alınan 1.000 J ısının ${work} J kadarı net işe dönüşür. Soğuk kaynağa ${heatIn - work} J aktarılır.`,
+        };
+      });
+      const feedback = {
+        a: "Tahminin enerji hesabıyla örtüşüyor. A makinesinde alınan ısının hangi payı soğuk kaynağa gidiyor? B makinesinde bu pay nasıl değişiyor?",
+        b: "B’nin sıcak kaynağı daha sıcak. Soğuk kaynağı da 500 K. Her makinede soğuk kaynak sıcaklığını sıcak kaynak sıcaklığına böl. Bulduğun oranı 1’den çıkarınca alınan ısının işe dönüşen payı kaç oluyor?",
+        esit: "300 K fark iki makinede de aynı. Bu farkı önce 600 K’ye, sonra 800 K’ye böldüğünde alınan ısının ne kadarının işe dönüşebildiğini görebilirsin.",
+      };
+      return [...results, { label: "Tahmininle karşılaştır", text: feedback[makine] }];
+    },
+  });
+  for (const button of cycleWorkshop.querySelectorAll("[data-carnot-makinesi]")) {
+    button.addEventListener("click", () => {
+      const machine = machines[button.dataset.carnotMakinesi];
+      ui.cycle.value = machine.type;
+      ui.th.value = machine.Th;
+      ui.tc.value = machine.Tc;
+      readPresetUI();
+      stopPlayback();
+      applyPreset(presetParams(), false);
+      ui.cycleTitle.focus();
+    });
+  }
 
   window.addEventListener("resize", resize);
   const ro = new ResizeObserver(resize);
