@@ -18,7 +18,17 @@ window.ACELYA_CATALOG = {
       "Atıf",
       "Kaynakça",
       "N-gram (ikili, üçlü dizi)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "mansetten-bulguya-atolyesi",
+      "title": "Bu manşet araştırma özetine girer mi?",
+      "summary": "Bisiklet yolu hakkındaki bir manşeti iki caddenin kaza kayıtlarıyla sına ve araştırma özeti için kendi bulgu cümleni yaz.",
+      "concepts": [
+        "Birincil kaynak",
+        "Nedensellik",
+        "Araştırma özeti"
+      ]
+    }
   },
   "akiskanlar-mekanigi": {
     "title": "Akışkanlar Mekaniği: Borudan Pompaya",
@@ -35,7 +45,17 @@ window.ACELYA_CATALOG = {
       "Çalışma noktası",
       "Reynolds sayısı (Re)",
       "Kavitasyon"
-    ]
+    ],
+    "workshop": {
+      "anchor": "yukselen-bogaz-atolyesi",
+      "title": "Venturi borusunun boğazı yükselirse iki su sütunu ne gösterir?",
+      "summary": "Venturi borusunun boğazını yükseltince basıncın ve su sütunlarının nasıl değişeceğini tahmin et, iki borunun ölçümlerini karşılaştır.",
+      "concepts": [
+        "Bernoulli denklemi",
+        "Statik basınç",
+        "Venturi borusu"
+      ]
+    }
   },
   "algi-psikolojisi": {
     "title": "Algı Psikolojisi: Duyumu Ölçmek",
@@ -52,7 +72,17 @@ window.ACELYA_CATALOG = {
       "Duyarlılık (d′)",
       "ROC eğrisi",
       "Hick–Hyman yasası"
-    ]
+    ],
+    "workshop": {
+      "anchor": "mozaik-merkezi-atolyesi",
+      "title": "Hangi mozaiğin göbeği daha büyük görünüyor?",
+      "summary": "İki mozaiğin ortasındaki taşlardan hangisini daha büyük gördüğünü belirt, sonra çevre taşlarını kaldırıp çapları ölç.",
+      "concepts": [
+        "Ebbinghaus yanılsaması",
+        "Büyüklük algısı",
+        "Görsel bağlam"
+      ]
+    }
   },
   "algoritma-karmasikligi": {
     "title": "Algoritma Karmaşıklığı: Büyüme, NP ve Yaklaşık Çözümler",
@@ -199,7 +229,17 @@ window.ACELYA_CATALOG = {
       "Sezdirim",
       "Önvarsayım",
       "Edimsöz"
-    ]
+    ],
+    "workshop": {
+      "anchor": "kapi-acik-atolyesi",
+      "title": "“Kapı açık” bir rica mı?",
+      "summary": "Kayıt öncesinde söylenen “Kapı açık” sözünü yorumla, sahnenin iki olası devamında hangi ipuçlarının yorumunu desteklediğini bul.",
+      "concepts": [
+        "Sezdirim",
+        "Edimsöz",
+        "Bağlam"
+      ]
+    }
   },
   "anlati-yapisi-ve-edebiyat-cozumlemesi": {
     "title": "Anlatı Yapısı: Bir Öyküyü Parçalarına Ayırmak",
@@ -216,7 +256,17 @@ window.ACELYA_CATALOG = {
       "Anakroni",
       "Odaklanma",
       "Anlatı düzeyi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "yara-izi-atolyesi",
+      "title": "Dadı yara izini tanıyınca anlatı niçin saraydan ayrılıyor?",
+      "summary": "Odysseia’da dadının yara izini tanıdığı sahneyi yorumla, av anısının anlatım sırası ile olay sırasındaki yerini karşılaştır.",
+      "concepts": [
+        "Anakroni",
+        "Geriye dönüş",
+        "Tanıma"
+      ]
+    }
   },
   "anlatim-teknikleri": {
     "title": "Anlatım Teknikleri ve Bakış Açısı",
@@ -244,7 +294,17 @@ window.ACELYA_CATALOG = {
       "Tarihsel özgüllük",
       "Varyant",
       "Yoğun betimleme"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sofra-atolyesi",
+      "title": "Sofrada kimin payı ayrılıyor?",
+      "summary": "Ortak sofrada bir ekmeğin neden ayrıldığını yorumla, saha notundaki ilk izlenimini katılanların sözleri ve eski bir defterle sına.",
+      "concepts": [
+        "Etnografi",
+        "Katılımlı gözlem",
+        "Saha notu"
+      ]
+    }
   },
   "aristoteles-felsefesi": {
     "title": "Aristoteles: Neden, Değişim ve Erdem",
@@ -292,7 +352,17 @@ window.ACELYA_CATALOG = {
       "Çapraz tarihleme",
       "Seriasyon",
       "TPQ ve TAQ"
-    ]
+    ],
+    "workshop": {
+      "anchor": "kazi-atolyesi",
+      "title": "Önce duvar mı örüldü, çukur mu doldu?",
+      "summary": "Kazı kesitine bakıp duvar ile çukuru tarihe göre sıralamayı dene, yorumunu katman ilişkilerinin izin verdiği sıralarla karşılaştır.",
+      "concepts": [
+        "Stratigrafi",
+        "Harris matrisi",
+        "Göreli tarihleme"
+      ]
+    }
   },
   "aruz-ve-hece-olcusu": {
     "title": "Aruz ve Hece Ölçüsü: Şiirin İki Saati",
@@ -343,7 +413,17 @@ window.ACELYA_CATALOG = {
       "pKa",
       "Yük denkliği",
       "Amfoter tür"
-    ]
+    ],
+    "workshop": {
+      "anchor": "esdegerlik-atolyesi",
+      "title": "İki asit aynı noktada mı biter?",
+      "summary": "İki asidin eşdeğerlik noktasında gereken baz hacmini ve pH’ı tahmin et, iki titrasyon eğrisini karşılaştır.",
+      "concepts": [
+        "Eşdeğerlik noktası",
+        "Titrasyon",
+        "pH"
+      ]
+    }
   },
   "asteroids": {
     "title": "Asteroids: Uzayda Eylemsizlik Dersi",
@@ -394,7 +474,17 @@ window.ACELYA_CATALOG = {
       "Potansiyel sıcaklık (θ)",
       "CAPE",
       "Jeostrofik rüzgâr"
-    ]
+    ],
+    "workshop": {
+      "anchor": "yamac-bulutu-atolyesi",
+      "title": "Bulut hangi gün yamaçta oluşur?",
+      "summary": "Nemi farklı iki hava kütlesinden hangisinin zirveye ulaşmadan bulut oluşturacağını tahmin et ve yükselişlerini dağ kesitinde izle.",
+      "concepts": [
+        "Çiğ noktası",
+        "Yükselme yoğuşma düzeyi",
+        "Nem"
+      ]
+    }
   },
   "atom-orbitalleri": {
     "title": "Atom Orbitalleri: Hidrojenin Kesin Çözümü",
@@ -445,7 +535,17 @@ window.ACELYA_CATALOG = {
       "Tam gölge ve yarı gölge",
       "Dik açıklık (deklinasyon)",
       "Gündönümü ve ekinoks"
-    ]
+    ],
+    "workshop": {
+      "anchor": "gun-batimi-atolyesi",
+      "title": "Gün batımında hangi yarım Ay görünür?",
+      "summary": "İlk ve son dördünde Ay’ın gün batımında nerede olacağını tahmin et ve iki akşamın gökyüzünü ufuk çizgisine göre karşılaştır.",
+      "concepts": [
+        "İlk dördün",
+        "Son dördün",
+        "Ufuk"
+      ]
+    }
   },
   "bagisiklik-ve-mikrobiyoloji": {
     "title": "Bağışıklık ve Mikrobiyoloji: Mikroplar, Savunma, Aşı ve Direnç",
@@ -545,7 +645,17 @@ window.ACELYA_CATALOG = {
       "Düşünümsellik",
       "Soyut film",
       "Yeniden canlandırma"
-    ]
+    ],
+    "workshop": {
+      "anchor": "bos-iskele-atolyesi",
+      "title": "Bu iskele artık kullanılmıyor mu?",
+      "summary": "Boş iskele görüntüsüne eşlik eden dış sesi yorumla, ardından aynı kadrajın iki çekimini ve çekim saatlerini karşılaştır.",
+      "concepts": [
+        "Kanıt",
+        "Kadraj",
+        "Düşünümsellik"
+      ]
+    }
   },
   "bellek-ve-ogrenme": {
     "title": "Bellek ve Öğrenme: Unutmayı Ölçmek",
@@ -562,7 +672,17 @@ window.ACELYA_CATALOG = {
       "Aralık etkisi",
       "Sınanma etkisi",
       "AIC"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ikinci-gun-atolyesi",
+      "title": "İkinci gün ne değişti?",
+      "summary": "Bir hece listesi için bir veya iki gün beklemenin yeniden öğrenme süresini nasıl değiştireceğini tahmin et, Ebbinghaus ve Mack’in kayıtlarını karşılaştır.",
+      "concepts": [
+        "Yeniden öğrenme",
+        "Tasarruf yöntemi",
+        "Unutma eğrisi"
+      ]
+    }
   },
   "besin-agi": {
     "title": "Besin Ağı: Bir Lokmanın Yolculuğu",
@@ -579,7 +699,17 @@ window.ACELYA_CATALOG = {
       "Detritus",
       "Erişilebilirlik",
       "Trofik konum"
-    ]
+    ],
+    "workshop": {
+      "anchor": "baykus-yollari",
+      "title": "Baykuşa kaç yol kalır?",
+      "summary": "Besin ağından bir tür çıkarıldığında baykuşa kaç besin yolu kalacağını tahmin et ve iki ağın oklarını izle.",
+      "concepts": [
+        "Besin ağı",
+        "Besin zinciri",
+        "Erişilebilirlik"
+      ]
+    }
   },
   "bicimsel-diller-ve-otomata-teorisi": {
     "title": "Otomatlar: Dört Daireyle Düşünen Makine",
@@ -613,7 +743,17 @@ window.ACELYA_CATALOG = {
       "Kraft eşitsizliği",
       "Kanal kapasitesi C",
       "Sendrom"
-    ]
+    ],
+    "workshop": {
+      "anchor": "lz-ileti-atolyesi",
+      "title": "Aynı harfler, aynı sayıda bit mi?",
+      "summary": "Aynı harfleri farklı sırada kullanan iki iletiyi LZ77 ile sıkıştır, tahminini bulunan tekrarlar ve bit sayılarıyla karşılaştır.",
+      "concepts": [
+        "LZ77",
+        "Kayıpsız sıkıştırma",
+        "Artıklık"
+      ]
+    }
   },
   "bilgisayar-sistemleri-ve-mimarisi": {
     "title": "Bilgisayar Mimarisi: Bir Saat Çevriminin İçi",
@@ -630,7 +770,17 @@ window.ACELYA_CATALOG = {
       "İkiye tümleyen",
       "Aralık (ulp)",
       "Iska (cache miss)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ikinci-tarama-atolyesi",
+      "title": "Bir simgeyi ikinci kez okurken önbellekte ne kalır?",
+      "summary": "Bir simge ikinci kez taranırken hangi önbelleğin ana belleğe dönmesi gerekeceğini tahmin et ve iki taramanın sayaçlarını oku.",
+      "concepts": [
+        "Önbellek",
+        "Önbellek ıskası",
+        "Cache miss"
+      ]
+    }
   },
   "bilim-felsefesi": {
     "title": "Bilim Felsefesi: Sınır, Sınama, Devrim ve Gerçeklik",
@@ -681,7 +831,17 @@ window.ACELYA_CATALOG = {
       "Ortalamanın standart hatası",
       "Kalibrasyon",
       "χ²/ν"
-    ]
+    ],
+    "workshop": {
+      "anchor": "yuz-olcum-atolyesi",
+      "title": "Yüz ölçüm sıfırı kaymış bir aleti düzeltir mi?",
+      "summary": "Sıfırı kaymış bir aletle 100 ölçüm almanın etkisini tahmin et, aynı okumaların kalibrasyon öncesi ve sonrası ortalamalarını karşılaştır.",
+      "concepts": [
+        "Sistematik hata",
+        "Kalibrasyon",
+        "Ortalamanın standart hatası"
+      ]
+    }
   },
   "bilinc-kuramlari": {
     "title": "Bilinç: Zor Sorun ve Yarışan Kuramlar",
@@ -865,7 +1025,17 @@ window.ACELYA_CATALOG = {
       "İki parçalı çizge",
       "Düzlemsel çizge ve yüz",
       "G(n, p)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "kulup-saatleri-atolyesi",
+      "title": "Altı kulübün toplantısı en az kaç saate sığar?",
+      "summary": "Öğrencileri ortak olan altı kulübe çakışmasız toplantı saatleri öner, programını çizgenin en az renkli boyamasıyla karşılaştır.",
+      "concepts": [
+        "Çizge boyama",
+        "Kromatik sayı",
+        "Çizelgeleme"
+      ]
+    }
   },
   "cok-degiskenli-kalkulus": {
     "title": "Çok Değişkenli Kalkülüs: Dağda Pusula, Kısıtta Fiyat",
@@ -981,7 +1151,17 @@ window.ACELYA_CATALOG = {
       "Dönem ve kuşak ölçüsü",
       "Bağımlılık oranı",
       "Nüfus ivmesi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "nufus-ivmesi-atolyesi",
+      "title": "Hangi ülkenin nüfusu 80 yılda artar?",
+      "summary": "Nijerya ve Japonya’nın yaş dağılımlarına bakıp nüfuslarının nasıl değişeceğini tahmin et ve iki ülkenin 80 yıllık eğrilerini incele.",
+      "concepts": [
+        "Nüfus ivmesi",
+        "Yenilenme düzeyi",
+        "Yaş yapısı"
+      ]
+    }
   },
   "denklem-denklestirme": {
     "title": "Denklem Denkleştirme: Atom Sayımından Sıfır Uzayına",
@@ -1015,7 +1195,17 @@ window.ACELYA_CATALOG = {
       "Moment büyüklüğü (M_w)",
       "b değeri",
       "Tamlık büyüklüğü (M_c)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ikinci-dalga-atolyesi",
+      "title": "P dalgaları aynı anda geldi. Peki ya S dalgaları?",
+      "summary": "İki farklı kayaçta S dalgasının ne zaman varacağını tahmin et ve alıcı kayıtlarındaki dalga tepelerini karşılaştır.",
+      "concepts": [
+        "P dalgası",
+        "S dalgası",
+        "Kayma modülü"
+      ]
+    }
   },
   "derin-zaman-ve-radyometrik-tarihleme": {
     "title": "Derin Zaman: Kayaçların ve Yaşamın Yaşı",
@@ -1049,7 +1239,17 @@ window.ACELYA_CATALOG = {
       "Üç adresli kod",
       "Bytecode ve yığın makinesi",
       "JIT (tam zamanında derleme)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-fis-atolyesi",
+      "title": "İki mutfak fişinin hangisinde makine hâlâ çarpma yapar?",
+      "summary": "İki mutfak fişinde hangi çarpma işleminin derleme sırasında yapılacağını tahmin et, üretilen makine komutlarını incele.",
+      "concepts": [
+        "Sabit katlama",
+        "Bytecode",
+        "Derleyici optimizasyonu"
+      ]
+    }
   },
   "diferansiyel-denklemler": {
     "title": "Diferansiyel Denklemler: Yerel Kuraldan Bütün Öyküye",
@@ -1148,7 +1348,17 @@ window.ACELYA_CATALOG = {
       "Sahne dışı ses",
       "Epik tiyatro",
       "Absürt tiyatro"
-    ]
+    ],
+    "workshop": {
+      "anchor": "tren-sesi-atolyesi",
+      "title": "Tren sesi repliğin neresine girmeli?",
+      "summary": "Tren sesini replikten önce mi sonra mı vereceğine karar ver, aynı sahneyi iki sırayla prova edip yönetmen notuna dön.",
+      "concepts": [
+        "Sahne dışı ses",
+        "Alt metin",
+        "Sahneleme"
+      ]
+    }
   },
   "duran-dalgalar": {
     "title": "Duran Dalgalar: Tele ve Boruya Sığan Notalar",
@@ -1267,7 +1477,17 @@ window.ACELYA_CATALOG = {
       "Düğüm ve ilmek",
       "Thevenin eşdeğeri",
       "Wheatstone köprüsü"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ikinci-lamba-atolyesi",
+      "title": "İkinci lamba yanınca ilki nasıl görünür?",
+      "summary": "Pile paralel bir lamba eklenince ilk lambanın parlaklığını tahmin et, iki devrede akımı ve lambanın gücünü karşılaştır.",
+      "concepts": [
+        "Paralel devre",
+        "İç direnç",
+        "Elektrik gücü"
+      ]
+    }
   },
   "elektrik-muhendisligi": {
     "title": "Elektrik Mühendisliği: Enerji Yolda Nasıl Kaybolmaz?",
@@ -1485,7 +1705,17 @@ window.ACELYA_CATALOG = {
       "Bozucu",
       "Bayes çarpanı",
       "Epistemik akran"
-    ]
+    ],
+    "workshop": {
+      "anchor": "taniklik-atolyesi",
+      "title": "İki tanık, kaç kaynak?",
+      "summary": "Aynı haberi veren iki tanığa neden güvendiğini yaz, haberin tek kaynaktan veya ayrı kaynaklardan geldiği iki vakayı incele.",
+      "concepts": [
+        "Tanıklık",
+        "Gerekçe",
+        "Kaynak bağımsızlığı"
+      ]
+    }
   },
   "etimoloji-ve-dil-aileleri": {
     "title": "Etimoloji ve Dil Aileleri: Benzerlik Değil Düzen",
@@ -1502,7 +1732,17 @@ window.ACELYA_CATALOG = {
       "Eşses çizgisi (izoglos)",
       "Dil birliği (Sprachbund)",
       "Halk etimolojisi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "bastaki-unlu-atolyesi",
+      "title": "İskele ile istasyonun başındaki i nereden geliyor?",
+      "summary": "İskele ve istasyon sözcüklerinin başındaki i sesinin kökenini yorumla, iki sözcüğün kaynak dildeki biçimlerini karşılaştır.",
+      "concepts": [
+        "Ön türeme",
+        "Ödünçleme",
+        "Ses değişimi"
+      ]
+    }
   },
   "evrimsel-psikoloji-ve-karsilastirmali-yontem": {
     "title": "Evrimsel Psikoloji ve Karşılaştırmalı Yöntem",
@@ -1613,7 +1853,17 @@ window.ACELYA_CATALOG = {
       "Arşiv kopyası",
       "Çözümleme",
       "Zaman damgası"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ayna-atolyesi",
+      "title": "Frankenstein’da ayna neyi değiştiriyor?",
+      "summary": "Frankenstein’ın iki ayna sahnesini izle, seçtiğin görsel ayrıntılara dayanan yorumunu örnek okumayla karşılaştır.",
+      "concepts": [
+        "Film çözümleme",
+        "Görsel motif",
+        "Sahne"
+      ]
+    }
   },
   "film-kuramlari": {
     "title": "Film Kuramları",
@@ -1642,7 +1892,17 @@ window.ACELYA_CATALOG = {
       "İskonto oranı",
       "Nakit akışı",
       "Net bugünkü değer"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sahne-perdesi-atolyesi",
+      "title": "Hangi plan üç yıl sonra sahne perdesini karşılar?",
+      "summary": "Tiyatro kulübünün hangi birikim planıyla sahne perdesini alabileceğini tahmin et, yıllık ve aylık bileşik faizin bakiyelerini karşılaştır.",
+      "concepts": [
+        "Bileşik faiz",
+        "Nominal faiz",
+        "Bileştirme sıklığı"
+      ]
+    }
   },
   "fonksiyon-grafigi": {
     "title": "Fonksiyon Grafikleri: Bir Kuralın Portresi",
@@ -1710,7 +1970,17 @@ window.ACELYA_CATALOG = {
       "Oksidatif fosforilasyon",
       "Proton itici kuvvet",
       "P/O oranı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "los-isik-atolyesi",
+      "title": "Aynı ışıkta yaprak hangi sıcaklıkta CO₂ alır?",
+      "summary": "Loş ışıkta bir yaprağın net CO₂ alımını tahmin et, iki sıcaklığın gaz alışverişini ışık eğrilerinde karşılaştır.",
+      "concepts": [
+        "Fotosentez",
+        "Solunum",
+        "Kompansasyon noktası"
+      ]
+    }
   },
   "fourier-ses": {
     "title": "Fourier: Bir Sesin İçindeki Sayılar",
@@ -1727,7 +1997,17 @@ window.ACELYA_CATALOG = {
       "DFT ve FFT",
       "Spektral sızıntı",
       "Pencere"
-    ]
+    ],
+    "workshop": {
+      "anchor": "fourier-atolyesi",
+      "title": "Aynı ses, iki kayıt",
+      "summary": "Aynı sesi iki farklı hızda örneklerken frekans tepesinin yerini tahmin et ve iki kaydın spektrumunu karşılaştır.",
+      "concepts": [
+        "Örnekleme hızı",
+        "Katlanma (aliasing)",
+        "Nyquist frekansı"
+      ]
+    }
   },
   "frankfurt-okulu-ve-habermas": {
     "title": "Frankfurt Okulu ve Habermas",
@@ -1837,7 +2117,17 @@ window.ACELYA_CATALOG = {
       "Hemizigot",
       "Rekombinasyon oranı (r)",
       "Santimorgan (cM)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "duzgun-tohum-atolyesi",
+      "title": "Düzgün bir bezelye tohumu buruşukluk alelini taşıyor mu?",
+      "summary": "Düzgün bir bezelye tohumunun buruşukluk alelini taşıma olasılığını tahmin et ve Punnett karesindeki uygun hücreleri say.",
+      "concepts": [
+        "Heterozigot",
+        "Koşullu olasılık",
+        "Punnett karesi"
+      ]
+    }
   },
   "geometrinin-temelleri": {
     "title": "Geometrinin Temelleri: Beş Kabulden Hacme",
@@ -2313,7 +2603,17 @@ window.ACELYA_CATALOG = {
       "TLB",
       "Yarış durumu",
       "inode"
-    ]
+    ],
+    "workshop": {
+      "anchor": "uc-cizim-atolyesi",
+      "title": "Üç çizim aynı anda hazırsa sonuncusu ne zaman sıra alır?",
+      "summary": "İşlemci zaman dilimi kısalınca üç çizimin sırasını ve bitişini tahmin et, iki zaman çizelgesini karşılaştır.",
+      "concepts": [
+        "CPU zamanlama",
+        "Zaman dilimi",
+        "Bağlam değiştirme"
+      ]
+    }
   },
   "isletme-bilimi-ve-yonetim": {
     "title": "İşletme Bilimi: Dört Model, Dört Soru",
@@ -2330,7 +2630,17 @@ window.ACELYA_CATALOG = {
       "Çift taraflı kayıt",
       "DuPont özdeşliği",
       "Beklenen parasal değer (BPD)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "veresiye-atolyesi",
+      "title": "Bir satışın kârı hangi gün, parası hangi gün gelir?",
+      "summary": "Veresiye satışta kârın ve kasadaki paranın hangi gün artacağını tahmin et ve iki günün muhasebe kayıtlarını karşılaştır.",
+      "concepts": [
+        "Tahakkuk",
+        "Nakit akışı",
+        "Kâr"
+      ]
+    }
   },
   "ispat-yontemleri": {
     "title": "İspat Yöntemleri: Örnekten Kesinliğe",
@@ -2395,7 +2705,17 @@ window.ACELYA_CATALOG = {
       "Hareketli aralık",
       "Özel neden",
       "Cpk"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-siparis-atolyesi",
+      "title": "Aynı oyun pulları iki siparişte de kabul edilir mi?",
+      "summary": "Oyun pullarının çaplarını iki siparişin kabul sınırlarıyla karşılaştır ve süreç kontrol sınırlarını aşan pulları say.",
+      "concepts": [
+        "Şartname",
+        "Kontrol limiti",
+        "Özel neden"
+      ]
+    }
   },
   "kalp-dolasim": {
     "title": "Kalp ve Dolaşım: Pompa, Esnek Depo ve Oksijen",
@@ -2508,7 +2828,17 @@ window.ACELYA_CATALOG = {
       "Kanon",
       "Paleografi",
       "Eşik evresi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "yazma-etiketi-atolyesi",
+      "title": "Bir yazmanın müze etiketine hangi tarihi yazarsın?",
+      "summary": "Radyokarbon ölçümünden bir yazmanın müze etiketini yaz, ifadenin parşömeni mi yoksa yazının kendisini mi tarihlediğini incele.",
+      "concepts": [
+        "Radyokarbon tarihleme",
+        "Paleografi",
+        "Parşömen"
+      ]
+    }
   },
   "kent-planlama": {
     "title": "Bir Şehirde Kim Nereye Ulaşır?",
@@ -2522,7 +2852,17 @@ window.ACELYA_CATALOG = {
       "Erişilebilirlik",
       "Süre eşiği",
       "Arazi kullanımı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "kopru-esigi-atolyesi",
+      "title": "Köprünün kazancı hangi eşikte görünür?",
+      "summary": "Yeni bir yaya köprüsüyle kaç kişinin okula erişeceğini tahmin et, yürüme süresi sınırını değiştirip iki haritayı karşılaştır.",
+      "concepts": [
+        "Erişilebilirlik",
+        "Süre eşiği",
+        "Yaya ağı"
+      ]
+    }
   },
   "kepler-yasalari": {
     "title": "Kepler Yasaları: Sekiz Yay Dakikalık İnat",
@@ -2669,7 +3009,17 @@ window.ACELYA_CATALOG = {
       "Kendine benzerlik boyutu",
       "Hausdorff boyutu",
       "Son ayrıntı ölçeği"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-cetvel-atolyesi",
+      "title": "1 cm’lik cetvelle eşit ölçülen iki kıyı çizgisi, daha ince ölçümde de eşit çıkar mı?",
+      "summary": "Daha ince bir cetvele geçince hangi kıyının uzayacağını tahmin et, iki Koch çizgisinin farklı ölçeklerdeki ölçümlerini karşılaştır.",
+      "concepts": [
+        "Kıyı çizgisi paradoksu",
+        "Ölçüm ölçeği",
+        "Fraktal"
+      ]
+    }
   },
   "kombinatorik-ve-sayma": {
     "title": "Kombinatorik: Listelemeden Saymanın Sanatı",
@@ -2686,7 +3036,17 @@ window.ACELYA_CATALOG = {
       "İçerme–dışlama",
       "Düzensizlik D(n)",
       "Catalan sayısı C(n)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sapka-atolyesi",
+      "title": "Vestiyerde kaç şapka sahibine döner?",
+      "summary": "Vestiyerde tam iki şapkanın sahibine döndüğü kaç dağıtım olduğunu tahmin et ve dört şapkanın olası dağıtımlarını say.",
+      "concepts": [
+        "Permütasyon",
+        "Sabit nokta",
+        "Düzensizlik"
+      ]
+    }
   },
   "konik-kesitler": {
     "title": "Konik Kesitler: Bir Koni, Bir Düzlem, Üç Eğri",
@@ -2720,7 +3080,17 @@ window.ACELYA_CATALOG = {
       "Kazanç payı",
       "Nyquist ölçütü",
       "İntegral şişmesi (windup)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "pikap-hizi-atolyesi",
+      "title": "Fırça plağa değdiğinde hangi ayar 45 devri korur?",
+      "summary": "Temizleme fırçası plağa değdiğinde hangi hız ayarının 45 devri koruyacağını tahmin et ve pikabın iki hız kaydını karşılaştır.",
+      "concepts": [
+        "Geri besleme",
+        "PI denetim",
+        "Kalıcı durum hatası"
+      ]
+    }
   },
   "kristal-yapilar": {
     "title": "Kristal Yapılar: Küre İstiflerinden X Işını Desenlerine",
@@ -2737,7 +3107,17 @@ window.ACELYA_CATALOG = {
       "Miller indisleri (hkl)",
       "Bragg yasası",
       "Yapı çarpanı ve sönme"
-    ]
+    ],
+    "workshop": {
+      "anchor": "komsu-kabugu-atolyesi",
+      "title": "Komşuları sayarak iki kristali ayırabilir misin?",
+      "summary": "İki bilye istifinin ilk kez hangi komşu kabuğunda ayrılacağını tahmin et ve iki kristal modelinde komşuları say.",
+      "concepts": [
+        "Komşu kabuğu",
+        "Koordinasyon sayısı",
+        "Sıkı istif"
+      ]
+    }
   },
   "kuantum-dalga": {
     "title": "Kuantum Kuyuları: Düzeyler, Vurular ve Tünelleme",
@@ -2771,7 +3151,17 @@ window.ACELYA_CATALOG = {
       "Dolanıklık",
       "Kahin (oracle)",
       "Dekoherans"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ara-olcum-atolyesi",
+      "title": "Arada yapılan ölçüm son biti değiştirir mi?",
+      "summary": "İki Hadamard kapısı arasına ölçüm ekleyince son bitin nasıl değişeceğini tahmin et ve iki devrenin ölçüm sonuçlarını karşılaştır.",
+      "concepts": [
+        "Hadamard kapısı",
+        "Kuantum ölçümü",
+        "Girişim"
+      ]
+    }
   },
   "kuantum-mekanigi": {
     "title": "Kuantum Çift Yarık: Tek Elektron, İki Yol",
@@ -2833,7 +3223,17 @@ window.ACELYA_CATALOG = {
       "Sunucu yükü",
       "Durağan dağılım",
       "Ayrık olay benzetimi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "yazici-kuyrugu-atolyesi",
+      "title": "Hangi kütüphanede baskı daha çabuk başlar?",
+      "summary": "Baskının hangi kütüphanede daha çabuk başlayacağını tahmin et, iki yazıcı kuyruğunun ortalama bekleme sürelerini karşılaştır.",
+      "concepts": [
+        "Geliş hızı",
+        "Hizmet hızı",
+        "Bekleme süresi"
+      ]
+    }
   },
   "lacan-fromm-ve-horney": {
     "title": "Lacan, Fromm ve Horney",
@@ -2881,7 +3281,17 @@ window.ACELYA_CATALOG = {
       "Sıcak nokta",
       "İzostazi",
       "Gevşeme süresi (τ)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-karot-atolyesi",
+      "title": "Sırttan aynı uzaklık, aynı yaş mı?",
+      "summary": "Okyanus sırtının iki yanından eşit uzaklıkta alınan karotların yaşlarını tahmin et ve deniz tabanı modelindeki ölçümleri karşılaştır.",
+      "concepts": [
+        "Okyanus ortası sırt",
+        "Yarı yayılma hızı",
+        "Deniz tabanı yayılması"
+      ]
+    }
   },
   "limit-ve-sureklilik": {
     "title": "Limit ve Süreklilik: İstediğin Kadar Yaklaşmak",
@@ -3153,7 +3563,17 @@ window.ACELYA_CATALOG = {
       "Maddi koşul (→)",
       "Alt kanıt",
       "Safsata"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ortak-kitap-atolyesi",
+      "title": "İkişer ikişer ortak kitap bulan üç kişi, aynı kitabı okumuş mudur?",
+      "summary": "İkili kitap listelerinden üç kişinin ortak bir kitap okuyup okumadığını çıkar, gerekçeni örnek listelerle sına.",
+      "concepts": [
+        "Gerektirme",
+        "Karşı model",
+        "Niceleyici"
+      ]
+    }
   },
   "manyetik-alan": {
     "title": "Manyetik Alan: Akımdan Alana, Alandan Akıma",
@@ -3269,7 +3689,17 @@ window.ACELYA_CATALOG = {
       "Açısal büyütme (M)",
       "Afokal düzen",
       "Küresel sapma"
-    ]
+    ],
+    "workshop": {
+      "anchor": "perdede-netlik-atolyesi",
+      "title": "Perde sabitken merceği nereye koyarsın?",
+      "summary": "Sabit bir perdede görüntüyü netleştirecek mercek konumlarını tahmin et ve ışın çizimlerinde netliği kontrol et.",
+      "concepts": [
+        "Odak uzaklığı",
+        "Gerçek görüntü",
+        "İnce mercek"
+      ]
+    }
   },
   "metalurji-ve-malzeme-muhendisligi": {
     "title": "Metalurji ve Malzeme: Atomların Dizilişi, Çeliğin Kaderi",
@@ -3286,7 +3716,17 @@ window.ACELYA_CATALOG = {
       "Akma dayanımı",
       "Pekleşme",
       "Aktivasyon enerjisi (Q)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sac-serit-atolyesi",
+      "title": "Yük kalkınca hangi sac şerit uzun kalır?",
+      "summary": "Çekme yükü kalkınca hangi sac şeritte kalıcı uzama olacağını tahmin et ve şeritlerin akma sınırlarını karşılaştır.",
+      "concepts": [
+        "Akma dayanımı",
+        "Plastik deformasyon",
+        "Tane boyutu"
+      ]
+    }
   },
   "metinlerarasilik-ve-uyarlama": {
     "title": "Metinlerarasılık ve Uyarlama",
@@ -3301,7 +3741,17 @@ window.ACELYA_CATALOG = {
       "Parodi",
       "Ara yazı",
       "Uyarlama"
-    ]
+    ],
+    "workshop": {
+      "anchor": "cekmece-atolyesi",
+      "title": "Mektubu çekmeceye iten el neden duruyor?",
+      "summary": "Mektubu saklayan elin neden durduğunu yorumla, öyküdeki iç sesi film taslağındaki ayak sesi ve hareketle karşılaştır.",
+      "concepts": [
+        "Uyarlama",
+        "İç ses",
+        "Görsel anlatım"
+      ]
+    }
   },
   "mikro-ekonomi-ve-uretim-faktorleri": {
     "title": "Mikroekonomi: Kıtlık, Fiyat ve Seçim",
@@ -3318,7 +3768,17 @@ window.ACELYA_CATALOG = {
       "Telafi edilmiş gelir",
       "Kapanma fiyatı",
       "Nash dengesi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "vergi-atolyesi",
+      "title": "12 TL verginin kaçı etikete yansır?",
+      "summary": "Defter başına verginin ne kadarının fiyata yansıyacağını tahmin et, iki pazardaki arz ve talep eğrilerinin yeni dengesini incele.",
+      "concepts": [
+        "Vergi yansıması",
+        "Talebin fiyat esnekliği",
+        "Piyasa dengesi"
+      ]
+    }
   },
   "mimarlik-tarihi-ve-yapi": {
     "title": "Mimarlık Tarihi ve Yapı: Taşı Ayakta Tutan Biçim",
@@ -3335,7 +3795,17 @@ window.ACELYA_CATALOG = {
       "Tromp",
       "Uçan payanda",
       "Modül"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sutun-modulu-atolyesi",
+      "title": "Aynı cepheye iki sütun daha sığarsa ne değişir?",
+      "summary": "Aynı tapınak cephesine iki sütun eklenince sütun yüksekliğini tahmin et ve iki çizimin modüllerini karşılaştır.",
+      "concepts": [
+        "Modül",
+        "Sütun aralığı",
+        "Vitruvius"
+      ]
+    }
   },
   "mitoz-mayoz": {
     "title": "Mitoz ve Mayoz: Kopyalamak ve Karıştırmak",
@@ -3483,7 +3953,17 @@ window.ACELYA_CATALOG = {
       "Ortalama ses akordu",
       "Kurt beşli",
       "Holder koması"
-    ]
+    ],
+    "workshop": {
+      "anchor": "besliyi-tasima-atolyesi",
+      "title": "Beşliyi Do’dan Re’ye taşırsan ne değişir?",
+      "summary": "Do–Sol aralığını Re–La’ya taşıyınca genişliğinin değişip değişmeyeceğini tahmin et, iki klavyedeki aralıkları ölç ve dinle.",
+      "concepts": [
+        "Transpozisyon",
+        "Tam beşli",
+        "Sent"
+      ]
+    }
   },
   "neoklasik-iktisat-keynes-ve-karsitlari": {
     "title": "Neoklasik İktisat, Keynes ve Karşıtları",
@@ -3582,7 +4062,17 @@ window.ACELYA_CATALOG = {
       "Kabelleşme",
       "Brunt–Väisälä frekansı (N)",
       "Grup hızı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-limanda-gelgit-atolyesi",
+      "title": "Hangi limanda yüksek su daha sık görülür?",
+      "summary": "Hangi limanda yüksek suyun daha sık görüleceğini tahmin et ve iki limanın üç günlük gelgit kayıtlarındaki tepeleri say.",
+      "concepts": [
+        "Gelgit bileşeni",
+        "Yüksek su",
+        "Gelgit periyodu"
+      ]
+    }
   },
   "on-dokuzuncu-yuzyil-felsefesi": {
     "title": "19. Yüzyıl: Schopenhauer, Kierkegaard, Nietzsche ve Mill",
@@ -3729,7 +4219,17 @@ window.ACELYA_CATALOG = {
       "Oyunun değeri (v)",
       "Devam olasılığı (δ)",
       "Evrimsel kararlı strateji"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ortak-katalog-atolyesi",
+      "title": "İki kütüphane de kitap listesini yayımlar mı?",
+      "summary": "Katalog hazırlama bedeli değişince iki kütüphanenin kararlarını tahmin et ve iki kazanç tablosundaki dengeleri karşılaştır.",
+      "concepts": [
+        "Nash dengesi",
+        "En iyi yanıt",
+        "Kazanç matrisi"
+      ]
+    }
   },
   "pascal-ucgeni": {
     "title": "Pascal Üçgeni: Saymak, Tartmak, Desen Bulmak",
@@ -3797,7 +4297,17 @@ window.ACELYA_CATALOG = {
       "Kayan yansıma",
       "Duvar kâğıdı grubu",
       "Orbifold işareti"
-    ]
+    ],
+    "workshop": {
+      "anchor": "bakis-noktasi-atolyesi",
+      "title": "Çemberi hangi noktadan görürsün?",
+      "summary": "Duvardaki çizimin hangi bakış noktasından çember görüneceğini tahmin et ve iki görünümü hedef çizimle karşılaştır.",
+      "concepts": [
+        "Anamorfoz",
+        "Merkezî izdüşüm",
+        "Bakış noktası"
+      ]
+    }
   },
   "ph-indikator": {
     "title": "pH ve İndikatörler: Su Dengesi, Logaritma ve Renk",
@@ -4037,7 +4547,17 @@ window.ACELYA_CATALOG = {
       "Yöntem varyansı",
       "Faktör yükü",
       "Madde bilgi fonksiyonu"
-    ]
+    ],
+    "workshop": {
+      "anchor": "madde-egimi-atolyesi",
+      "title": "Hedef düzeye yakın iki öğrenciyi hangi soru daha iyi ayırt eder?",
+      "summary": "İki sorudan hangisinin birbirine yakın düzeydeki öğrencileri ayırt edeceğini tahmin et ve madde tepki eğrilerinin eğimlerini karşılaştır.",
+      "concepts": [
+        "Madde tepki kuramı",
+        "Ayırt edicilik",
+        "Madde bilgi fonksiyonu"
+      ]
+    }
   },
   "psikopatoloji-ve-psikoterapi-ekolleri": {
     "title": "Psikopatoloji Modelleri ve Psikoterapi Ekolleri",
@@ -4116,7 +4636,17 @@ window.ACELYA_CATALOG = {
       "Cook uzaklığı",
       "Spearman sıra korelasyonu",
       "Kısmi korelasyon"
-    ]
+    ],
+    "workshop": {
+      "anchor": "tek-nokta-atolyesi",
+      "title": "Bir noktayı silince eğim kalır mı?",
+      "summary": "İşaretli nokta çıkarılınca hangi veri kümesinde eğimin hesaplanabileceğini tahmin et ve iki saçılım grafiğinde sonucu gör.",
+      "concepts": [
+        "Kaldıraç",
+        "Regresyon eğimi",
+        "Anscombe dörtlüsü"
+      ]
+    }
   },
   "renk-teorisi": {
     "title": "Renk: Kodun Yarısı, Işığın Yarısı",
@@ -4133,7 +4663,17 @@ window.ACELYA_CATALOG = {
       "Gamut",
       "Nicemleme",
       "Geçirgenlik"
-    ]
+    ],
+    "workshop": {
+      "anchor": "gri-harita-atolyesi",
+      "title": "Gri haritada hangi iki hat aynı tona dönüşür?",
+      "summary": "Bir ulaşım haritası griye çevrilince hangi iki hattın aynı görüneceğini tahmin et, gri kodlarını ve bağıl luminanslarını incele.",
+      "concepts": [
+        "Bağıl luminans",
+        "sRGB",
+        "Gri tonlama"
+      ]
+    }
   },
   "riemann-toplamlari": {
     "title": "Riemann Toplamları: Hatanın Hızı ve Monte Carlo",
@@ -4167,7 +4707,17 @@ window.ACELYA_CATALOG = {
       "Tekillik",
       "Yöndürülebilirlik elipsi",
       "Sönümlü en küçük kareler (DLS)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "cizici-atolyesi",
+      "title": "Robot kalemi hangi çizgiyi tamamlar?",
+      "summary": "Robot kolunun kalemi kaldırmadan hangi çizgiyi tamamlayacağını tahmin et ve modelde kalemin izlediği yolu gör.",
+      "concepts": [
+        "Ters kinematik",
+        "Çalışma alanı",
+        "Erişilebilirlik"
+      ]
+    }
   },
   "roma-hukuku": {
     "title": "Roma Hukuku: Taş Kaybolur, Kural Kalır",
@@ -4184,7 +4734,17 @@ window.ACELYA_CATALOG = {
       "Usucapio",
       "Pater familias",
       "Digesta (Pandectae)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sikke-atolyesi",
+      "title": "Başka on sikke borcu kapatır mı?",
+      "summary": "Ödünç alınan sikkelerin yerine başkalarının verilip verilemeyeceğini yorumla, iki anlaşmayı Roma hukuku metinleriyle karşılaştır.",
+      "concepts": [
+        "Mutuum",
+        "Commodatum",
+        "Tüketim ödüncü"
+      ]
+    }
   },
   "salgin-modelleri-sir": {
     "title": "Salgın Modelleri: Üç Kutu, İki Hız, Bir Eşik",
@@ -4218,7 +4778,17 @@ window.ACELYA_CATALOG = {
       "Sönüm",
       "Eşzamanlılık (izokronizm)",
       "Açısal hız (ω)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "sarkac-atolyesi",
+      "title": "İp dört kat uzarsa periyot nasıl değişir?",
+      "summary": "Sarkacın ipi dört kat uzadığında periyodun kaç katına çıkacağını tahmin et, iki uzunlukta birer tam salınımı ölç.",
+      "concepts": [
+        "Periyot",
+        "İp uzunluğu",
+        "Basit harmonik hareket"
+      ]
+    }
   },
   "sayisal-analiz": {
     "title": "Sayısal Analiz: Yaklaşık Hesabın Kesin Bilimi",
@@ -4367,7 +4937,17 @@ window.ACELYA_CATALOG = {
       "Redif",
       "Uyak",
       "Dize taşması"
-    ]
+    ],
+    "workshop": {
+      "anchor": "dize-sonu-atolyesi",
+      "title": "Dize nerede bitsin?",
+      "summary": "Aynı sözcükleri iki ayrı dize düzeninde sesli oku, durak yerinin vurgu ve anlamı nasıl değiştirdiğini yorumla.",
+      "concepts": [
+        "Dize taşması",
+        "Durak",
+        "Vurgu"
+      ]
+    }
   },
   "sinema-akimlari": {
     "title": "Sinema Akımları",
@@ -4526,7 +5106,17 @@ window.ACELYA_CATALOG = {
       "Θ gösterimi",
       "En kötü durum",
       "Karar ağacı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "kabarcik-tahmini",
+      "title": "Hangi dizi daha çok karşılaştırma gerektirir?",
+      "summary": "Kabarcık sıralamasının hangi dizide daha çok karşılaştırma yapacağını tahmin et ve iki çalıştırmanın sayaçlarını karşılaştır.",
+      "concepts": [
+        "Kabarcık sıralaması",
+        "Karşılaştırma sayısı",
+        "Erken durma"
+      ]
+    }
   },
   "sistemik-psikoloji-ve-aile-yaklasimlari": {
     "title": "Sistemik Psikoloji ve Aile Yaklaşımları",
@@ -4602,7 +5192,17 @@ window.ACELYA_CATALOG = {
       "Atıf",
       "Rastgele atama",
       "Simpson paradoksu"
-    ]
+    ],
+    "workshop": {
+      "anchor": "cizgi-oylamasi-atolyesi",
+      "title": "Yanıt sesli verildiğinde daha çok kişi çoğunluğa katılır mı?",
+      "summary": "Çizgileri ayırt etmek zorlaşınca çoğunluğa katılma oranını tahmin et, kurgusal çalışmadaki sesli ve gizli oyları karşılaştır.",
+      "concepts": [
+        "Uyma",
+        "Normatif etki",
+        "Çoğunluk"
+      ]
+    }
   },
   "sosyolojinin-kuruculari": {
     "title": "Sosyolojinin Kurucuları",
@@ -4616,7 +5216,17 @@ window.ACELYA_CATALOG = {
       "İdeal tip",
       "Üçlü ilişki",
       "Cemaat–cemiyet"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ucuncu-uye-atolyesi",
+      "title": "Üçüncü üye kararı nasıl değiştirdi?",
+      "summary": "Okul radyosunda üçüncü üyenin yayın saati kararını nasıl etkilediğini yorumla, iki haftanın konuşma ve oy kayıtlarını incele.",
+      "concepts": [
+        "Üçlü ilişki",
+        "Arabuluculuk",
+        "Koalisyon"
+      ]
+    }
   },
   "sozdizimi-ve-dilbilgisi": {
     "title": "Söz Dizimi ve Dil Bilgisi: Sözcüğün ve Cümlenin Mimarisi",
@@ -4650,7 +5260,17 @@ window.ACELYA_CATALOG = {
       "Eş soğurma noktası",
       "Dalga sayısı (ṽ)",
       "İndirgenmiş kütle (μ)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-filtre-atolyesi",
+      "title": "Hangi filtre çiftiyle boyaların derişimini daha hassas ölçersin?",
+      "summary": "İki boyanın derişimini hangi filtre çiftinin daha hassas ölçeceğini tahmin et ve tekrarlı ölçümlerin saçılmasını karşılaştır.",
+      "concepts": [
+        "Absorbans",
+        "Beer-Lambert yasası",
+        "Ölçüm belirsizliği"
+      ]
+    }
   },
   "statik": {
     "title": "Statik: Denge Neyin Cevabıdır?",
@@ -4701,7 +5321,17 @@ window.ACELYA_CATALOG = {
       "Jülyen gün numarası (JGN)",
       "Eski Usul / Yeni Usul (O.S. / N.S.)",
       "Astronomik yıl numarası"
-    ]
+    ],
+    "workshop": {
+      "anchor": "liman-kayitlari-atolyesi",
+      "title": "Hangi limanda yükleme önce yapıldı?",
+      "summary": "İki liman defterindeki yüklemeleri tarih sırasına koy, kayıtları aynı takvime çevirip sıralamanı kontrol et.",
+      "concepts": [
+        "Jülyen takvimi",
+        "Gregoryen takvimi",
+        "Jülyen gün numarası"
+      ]
+    }
   },
   "tarihsel-veri-ve-haritalar": {
     "title": "Tarihsel Veri ve Haritalar: Sayılarla Tarih Okumak",
@@ -4718,7 +5348,17 @@ window.ACELYA_CATALOG = {
       "Voronoi bölgesi",
       "Hane çarpanı",
       "Göreli risk"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-halka-atolyesi",
+      "title": "Broad Street’te kayıtlar nerede daha sık?",
+      "summary": "Broad Street pompası çevresinde kayıtların nerede yoğunlaştığını tahmin et, iki bölgenin toplamını ve hektar başına sayısını karşılaştır.",
+      "concepts": [
+        "Mekânsal yoğunluk",
+        "Alan",
+        "Tarihsel harita"
+      ]
+    }
   },
   "tasarim-desenleri": {
     "title": "Tasarım Desenleri: Her Çözümün Bir Bedeli",
@@ -4820,7 +5460,17 @@ window.ACELYA_CATALOG = {
       "Adyabatik üs (γ)",
       "Isı kaynağı (rezervuar)",
       "Entropi (S)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "isi-makinesi-atolyesi",
+      "title": "Aynı sıcaklık farkında hangi makine daha çok iş yapar?",
+      "summary": "Aynı miktarda ısı alan iki Carnot makinesinden hangisinin daha çok iş üreteceğini tahmin et ve çevrimlerin enerji hesaplarını karşılaştır.",
+      "concepts": [
+        "Carnot çevrimi",
+        "Isıl verim",
+        "Net iş"
+      ]
+    }
   },
   "termokimya-ve-hess-yasasi": {
     "title": "Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak",
@@ -4885,7 +5535,17 @@ window.ACELYA_CATALOG = {
       "Genel irade",
       "Kuvvetler ayrılığı",
       "Meşruiyet"
-    ]
+    ],
+    "workshop": {
+      "anchor": "su-karari-atolyesi",
+      "title": "60 kabul, 30 ret. Su kararı hakkında ne biliyoruz?",
+      "summary": "Kasabanın su paylaşımı kararını oy sonucuna bakarak yorumla, gerekçeni sulama çizelgesi ve itiraz tutanağıyla sına.",
+      "concepts": [
+        "Genel irade",
+        "Meşruiyet",
+        "Kuvvetler ayrılığı"
+      ]
+    }
   },
   "tork-denge": {
     "title": "Tork ve Denge: Kaldıraçtan Kayan Merdivene",
@@ -4953,7 +5613,17 @@ window.ACELYA_CATALOG = {
       "Kaynaştırma ünsüzü",
       "Ünlü düşmesi",
       "Ünlü daralması"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ikinci-hece-atolyesi",
+      "title": "Belirtme eki gelince hangi sözcük iki hecede kalır?",
+      "summary": "Burun ve oyun sözcüklerine belirtme eki geldiğinde hece sayılarını tahmin et ve eklenmiş biçimlerini heceleyerek karşılaştır.",
+      "concepts": [
+        "Ünlü düşmesi",
+        "Hece",
+        "Belirtme eki"
+      ]
+    }
   },
   "turlerin-poetikasi": {
     "title": "Türlerin Poetikası",
@@ -5001,7 +5671,17 @@ window.ACELYA_CATALOG = {
       "Grim tetik",
       "Eyer noktası",
       "Etkisiz (kukla) oyuncu"
-    ]
+    ],
+    "workshop": {
+      "anchor": "ceviri-fonu-atolyesi",
+      "title": "Çeviri fonunda iki oy ne zaman belirleyici olur?",
+      "summary": "Çeviri fonunda en küçük ortağın hangi oy eşiğinde kararı değiştireceğini tahmin et ve iki kuralın kazanan koalisyonlarını karşılaştır.",
+      "concepts": [
+        "Oylama gücü",
+        "Kota",
+        "Kazanan koalisyon"
+      ]
+    }
   },
   "uretim-planlama-ve-endustri-muhendisligi": {
     "title": "Üretim Planlama: Düz Eğriler, Dik Eğriler",
@@ -5018,7 +5698,17 @@ window.ACELYA_CATALOG = {
       "Süreç yeterliliği (Cp, Cpk)",
       "Darboğaz",
       "CONWIP"
-    ]
+    ],
+    "workshop": {
+      "anchor": "darbogaz-atolyesi",
+      "title": "İki dakikayı hangi istasyondan kazanırsın?",
+      "summary": "Kesim veya montajı hızlandırmanın saatlik üretime etkisini tahmin et ve iki planı aynı üretim hattında çalıştır.",
+      "concepts": [
+        "Darboğaz",
+        "Çevrim süresi",
+        "Üretim hızı"
+      ]
+    }
   },
   "us-ve-logaritma": {
     "title": "Üs ve Logaritma: Çarparak Büyümenin Dili",
@@ -5052,7 +5742,17 @@ window.ACELYA_CATALOG = {
       "z puanı",
       "Burrows Delta",
       "Bir metni dışarıda bırakma"
-    ]
+    ],
+    "workshop": {
+      "anchor": "imzasiz-parca-atolyesi",
+      "title": "Bir musiki gecesini kim anlatıyor?",
+      "summary": "İmzasız bir müzik anlatısından bir dil ipucu seç, yazar tahminini modelin önerisi ve parçanın kaynak kaydıyla karşılaştır.",
+      "concepts": [
+        "Stilometri",
+        "Yazar tanıma",
+        "Burrows Delta"
+      ]
+    }
   },
   "uzay-kosucusu": {
     "title": "Uzay Koşucusu: Tek Tuşla Yerçekimi",
@@ -5136,7 +5836,17 @@ window.ACELYA_CATALOG = {
       "İndeks",
       "İşlem (transaction)",
       "Önden yazma günlüğü (WAL)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "odunc-sayimi-atolyesi",
+      "title": "İki sorgu kaç ödünç işlemi sayar?",
+      "summary": "Hiç ödünç alınmamış kitaplar varken iki SQL sorgusunun kaçar işlem sayacağını tahmin et ve dönen satırları karşılaştır.",
+      "concepts": [
+        "LEFT JOIN",
+        "COUNT",
+        "NULL"
+      ]
+    }
   },
   "yapi-fizigi": {
     "title": "Bir Binada Isı, Işık, Ses",
@@ -5150,7 +5860,17 @@ window.ACELYA_CATALOG = {
       "Aydınlık düzeyi",
       "Lux",
       "Ses azaltımı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-aciklik-atolyesi",
+      "title": "İki eşit açıklığı sırayla kapatınca hangi adım daha çok desibel kazandırır?",
+      "summary": "İki oda arasındaki açıklıkları sırayla kapatınca ses yalıtımının nasıl değişeceğini tahmin et ve üç durumun desibel ölçülerini karşılaştır.",
+      "concepts": [
+        "Ses azaltımı",
+        "Ses yalıtımı",
+        "Desibel"
+      ]
+    }
   },
   "yapisalcilik-ve-sonrasi": {
     "title": "Yapısalcılık ve Sonrası",
@@ -5249,7 +5969,17 @@ window.ACELYA_CATALOG = {
       "Dolum çarpanı (FF)",
       "Hava kütlesi",
       "Özgül hız (ns)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "depo-atolyesi",
+      "title": "Hangi depo sabaha kadar yeter?",
+      "summary": "Kasabanın akşam enerji açığını hangi deponun karşılayacağını tahmin et, iki kapasiteyi günlük üretim ve tüketimle karşılaştır.",
+      "concepts": [
+        "Enerji depolama",
+        "Kapasite",
+        "Enerji açığı"
+      ]
+    }
   },
   "yildiz-yasam-dongusu": {
     "title": "Yıldızların Hayatı: Kaderi Kütle Yazar",
@@ -5329,7 +6059,17 @@ window.ACELYA_CATALOG = {
       "Konsolidasyon",
       "Kayma dayanımı",
       "Şerit temel"
-    ]
+    ],
+    "workshop": {
+      "anchor": "kil-drenaji-atolyesi",
+      "title": "Kil tabakasının altından da su çıkarsa ne değişir?",
+      "summary": "Suyu tek veya iki yüzden boşalan kilin oturmasını tahmin et ve drenaj eğrilerinde 60. günü ve uzun vadeli sınırı karşılaştır.",
+      "concepts": [
+        "Konsolidasyon",
+        "Drenaj yolu",
+        "Oturma"
+      ]
+    }
   },
   "zipf-yasasi-ve-dil-istatistigi": {
     "title": "Zipf Yasası: Sözcüklerin Sıklığı, Sırası ve Maymunun Metni",

@@ -154,7 +154,7 @@ if (process.argv.includes("--browser")) {
       eq(await page.locator(".sub-head").count(), 0, `${width}: aramada ara başlık yok`);
       ok((await page.locator('.menu-card[href="turev.html"]').count()) === 1, `${width}: arama türevi buluyor`);
 
-      const input = page.getByRole("search", { name: "Katalog" }).getByRole("searchbox", { name: "Ders, oyun veya kavram ara" });
+      const input = page.getByRole("search", { name: "Katalog" }).getByRole("searchbox", { name: "Ders, kavram, atölye veya oyun ara" });
       const cards = page.locator(".menu-card");
       const picker = page.getByRole("combobox", { name: "Kategori", exact: true });
       const isMobile = width <= 600;
@@ -408,7 +408,7 @@ if (process.argv.includes("--browser")) {
       ok(!(await lessonNav.getByRole("link", { name: /^Sıradaki ders/ }).isVisible()), `${width}: son basamakta başka yola gidilmez`);
       await page.goto(`${base}/index.html`);
       await input.fill("film cozumleme atolyesi");
-      await cards.filter({ hasText: "Film Çözümleme Atölyesi" }).click();
+      await page.locator('a.menu-card[href="film-cozumleme-atolyesi.html"]').click();
       await page.waitForURL(`${base}/film-cozumleme-atolyesi.html`);
       eq(await route.count(), 0, `${width}: aramadan ders doğrudan açılır`);
 

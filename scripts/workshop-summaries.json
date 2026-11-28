@@ -1,0 +1,298 @@
+{
+  "akademik-yazma-ve-kaynak-kullanimi": {
+    "summary": "Bisiklet yolu hakkındaki bir manşeti iki caddenin kaza kayıtlarıyla sına ve araştırma özeti için kendi bulgu cümleni yaz.",
+    "concepts": ["Birincil kaynak", "Nedensellik", "Araştırma özeti"]
+  },
+  "akiskanlar-mekanigi": {
+    "summary": "Venturi borusunun boğazını yükseltince basıncın ve su sütunlarının nasıl değişeceğini tahmin et, iki borunun ölçümlerini karşılaştır.",
+    "concepts": ["Bernoulli denklemi", "Statik basınç", "Venturi borusu"]
+  },
+  "algi-psikolojisi": {
+    "summary": "İki mozaiğin ortasındaki taşlardan hangisini daha büyük gördüğünü belirt, sonra çevre taşlarını kaldırıp çapları ölç.",
+    "concepts": ["Ebbinghaus yanılsaması", "Büyüklük algısı", "Görsel bağlam"]
+  },
+  "anlambilim-ve-edimbilim": {
+    "summary": "Kayıt öncesinde söylenen “Kapı açık” sözünü yorumla, sahnenin iki olası devamında hangi ipuçlarının yorumunu desteklediğini bul.",
+    "concepts": ["Sezdirim", "Edimsöz", "Bağlam"]
+  },
+  "anlati-yapisi-ve-edebiyat-cozumlemesi": {
+    "summary": "Odysseia’da dadının yara izini tanıdığı sahneyi yorumla, av anısının anlatım sırası ile olay sırasındaki yerini karşılaştır.",
+    "concepts": ["Anakroni", "Geriye dönüş", "Tanıma"]
+  },
+  "antropoloji-kuramlari": {
+    "summary": "Ortak sofrada bir ekmeğin neden ayrıldığını yorumla, saha notundaki ilk izlenimini katılanların sözleri ve eski bir defterle sına.",
+    "concepts": ["Etnografi", "Katılımlı gözlem", "Saha notu"]
+  },
+  "arkeoloji-ve-tarihleme": {
+    "summary": "Kazı kesitine bakıp duvar ile çukuru tarihe göre sıralamayı dene, yorumunu katman ilişkilerinin izin verdiği sıralarla karşılaştır.",
+    "concepts": ["Stratigrafi", "Harris matrisi", "Göreli tarihleme"]
+  },
+  "asit-baz-titrasyonu": {
+    "summary": "İki asidin eşdeğerlik noktasında gereken baz hacmini ve pH’ı tahmin et, iki titrasyon eğrisini karşılaştır.",
+    "concepts": ["Eşdeğerlik noktası", "Titrasyon", "pH"]
+  },
+  "atmosfer-ve-hava": {
+    "summary": "Nemi farklı iki hava kütlesinden hangisinin zirveye ulaşmadan bulut oluşturacağını tahmin et ve yükselişlerini dağ kesitinde izle.",
+    "concepts": ["Çiğ noktası", "Yükselme yoğuşma düzeyi", "Nem"]
+  },
+  "ay-evreleri": {
+    "summary": "İlk ve son dördünde Ay’ın gün batımında nerede olacağını tahmin et ve iki akşamın gökyüzünü ufuk çizgisine göre karşılaştır.",
+    "concepts": ["İlk dördün", "Son dördün", "Ufuk"]
+  },
+  "belgesel-ve-deneysel-sinema": {
+    "summary": "Boş iskele görüntüsüne eşlik eden dış sesi yorumla, ardından aynı kadrajın iki çekimini ve çekim saatlerini karşılaştır.",
+    "concepts": ["Kanıt", "Kadraj", "Düşünümsellik"]
+  },
+  "bellek-ve-ogrenme": {
+    "summary": "Bir hece listesi için bir veya iki gün beklemenin yeniden öğrenme süresini nasıl değiştireceğini tahmin et, Ebbinghaus ve Mack’in kayıtlarını karşılaştır.",
+    "concepts": ["Yeniden öğrenme", "Tasarruf yöntemi", "Unutma eğrisi"]
+  },
+  "besin-agi": {
+    "summary": "Besin ağından bir tür çıkarıldığında baykuşa kaç besin yolu kalacağını tahmin et ve iki ağın oklarını izle.",
+    "concepts": ["Besin ağı", "Besin zinciri", "Erişilebilirlik"]
+  },
+  "bilgi-kurami-ve-sikistirma": {
+    "summary": "Aynı harfleri farklı sırada kullanan iki iletiyi LZ77 ile sıkıştır, tahminini bulunan tekrarlar ve bit sayılarıyla karşılaştır.",
+    "concepts": ["LZ77", "Kayıpsız sıkıştırma", "Artıklık"]
+  },
+  "bilgisayar-sistemleri-ve-mimarisi": {
+    "summary": "Bir simge ikinci kez taranırken hangi önbelleğin ana belleğe dönmesi gerekeceğini tahmin et ve iki taramanın sayaçlarını oku.",
+    "concepts": ["Önbellek", "Önbellek ıskası", "Cache miss"]
+  },
+  "bilimsel-yontem-olcme-ve-belirsizlik": {
+    "summary": "Sıfırı kaymış bir aletle 100 ölçüm almanın etkisini tahmin et, aynı okumaların kalibrasyon öncesi ve sonrası ortalamalarını karşılaştır.",
+    "concepts": ["Sistematik hata", "Kalibrasyon", "Ortalamanın standart hatası"]
+  },
+  "cizge-teorisi": {
+    "summary": "Öğrencileri ortak olan altı kulübe çakışmasız toplantı saatleri öner, programını çizgenin en az renkli boyamasıyla karşılaştır.",
+    "concepts": ["Çizge boyama", "Kromatik sayı", "Çizelgeleme"]
+  },
+  "demografi-ve-nufus": {
+    "summary": "Nijerya ve Japonya’nın yaş dağılımlarına bakıp nüfuslarının nasıl değişeceğini tahmin et ve iki ülkenin 80 yıllık eğrilerini incele.",
+    "concepts": ["Nüfus ivmesi", "Yenilenme düzeyi", "Yaş yapısı"]
+  },
+  "depremler-ve-sismik-dalgalar": {
+    "summary": "İki farklı kayaçta S dalgasının ne zaman varacağını tahmin et ve alıcı kayıtlarındaki dalga tepelerini karşılaştır.",
+    "concepts": ["P dalgası", "S dalgası", "Kayma modülü"]
+  },
+  "derleyici-ve-yorumlayicilar": {
+    "summary": "İki mutfak fişinde hangi çarpma işleminin derleme sırasında yapılacağını tahmin et, üretilen makine komutlarını incele.",
+    "concepts": ["Sabit katlama", "Bytecode", "Derleyici optimizasyonu"]
+  },
+  "dram-ve-tiyatro": {
+    "summary": "Tren sesini replikten önce mi sonra mı vereceğine karar ver, aynı sahneyi iki sırayla prova edip yönetmen notuna dön.",
+    "concepts": ["Sahne dışı ses", "Alt metin", "Sahneleme"]
+  },
+  "elektrik-devresi-simulasyonu": {
+    "summary": "Pile paralel bir lamba eklenince ilk lambanın parlaklığını tahmin et, iki devrede akımı ve lambanın gücünü karşılaştır.",
+    "concepts": ["Paralel devre", "İç direnç", "Elektrik gücü"]
+  },
+  "epistemoloji": {
+    "summary": "Aynı haberi veren iki tanığa neden güvendiğini yaz, haberin tek kaynaktan veya ayrı kaynaklardan geldiği iki vakayı incele.",
+    "concepts": ["Tanıklık", "Gerekçe", "Kaynak bağımsızlığı"]
+  },
+  "etimoloji-ve-dil-aileleri": {
+    "summary": "İskele ve istasyon sözcüklerinin başındaki i sesinin kökenini yorumla, iki sözcüğün kaynak dildeki biçimlerini karşılaştır.",
+    "concepts": ["Ön türeme", "Ödünçleme", "Ses değişimi"]
+  },
+  "film-cozumleme-atolyesi": {
+    "summary": "Frankenstein’ın iki ayna sahnesini izle, seçtiğin görsel ayrıntılara dayanan yorumunu örnek okumayla karşılaştır.",
+    "concepts": ["Film çözümleme", "Görsel motif", "Sahne"]
+  },
+  "finans-matematigi": {
+    "summary": "Tiyatro kulübünün hangi birikim planıyla sahne perdesini alabileceğini tahmin et, yıllık ve aylık bileşik faizin bakiyelerini karşılaştır.",
+    "concepts": ["Bileşik faiz", "Nominal faiz", "Bileştirme sıklığı"]
+  },
+  "fotosentez-solunum": {
+    "summary": "Loş ışıkta bir yaprağın net CO₂ alımını tahmin et, iki sıcaklığın gaz alışverişini ışık eğrilerinde karşılaştır.",
+    "concepts": ["Fotosentez", "Solunum", "Kompansasyon noktası"]
+  },
+  "fourier-ses": {
+    "summary": "Aynı sesi iki farklı hızda örneklerken frekans tepesinin yerini tahmin et ve iki kaydın spektrumunu karşılaştır.",
+    "concepts": ["Örnekleme hızı", "Katlanma (aliasing)", "Nyquist frekansı"]
+  },
+  "genetik-caprazlama": {
+    "summary": "Düzgün bir bezelye tohumunun buruşukluk alelini taşıma olasılığını tahmin et ve Punnett karesindeki uygun hücreleri say.",
+    "concepts": ["Heterozigot", "Koşullu olasılık", "Punnett karesi"]
+  },
+  "isletim-sistemleri-ve-linux": {
+    "summary": "İşlemci zaman dilimi kısalınca üç çizimin sırasını ve bitişini tahmin et, iki zaman çizelgesini karşılaştır.",
+    "concepts": ["CPU zamanlama", "Zaman dilimi", "Bağlam değiştirme"]
+  },
+  "isletme-bilimi-ve-yonetim": {
+    "summary": "Veresiye satışta kârın ve kasadaki paranın hangi gün artacağını tahmin et ve iki günün muhasebe kayıtlarını karşılaştır.",
+    "concepts": ["Tahakkuk", "Nakit akışı", "Kâr"]
+  },
+  "kalite-kontrol-ve-istatistiksel-surec-kontrolu": {
+    "summary": "Oyun pullarının çaplarını iki siparişin kabul sınırlarıyla karşılaştır ve süreç kontrol sınırlarını aşan pulları say.",
+    "concepts": ["Şartname", "Kontrol limiti", "Özel neden"]
+  },
+  "karsilastirmali-dinler-tarihi": {
+    "summary": "Radyokarbon ölçümünden bir yazmanın müze etiketini yaz, ifadenin parşömeni mi yoksa yazının kendisini mi tarihlediğini incele.",
+    "concepts": ["Radyokarbon tarihleme", "Paleografi", "Parşömen"]
+  },
+  "kent-planlama": {
+    "summary": "Yeni bir yaya köprüsüyle kaç kişinin okula erişeceğini tahmin et, yürüme süresi sınırını değiştirip iki haritayı karşılaştır.",
+    "concepts": ["Erişilebilirlik", "Süre eşiği", "Yaya ağı"]
+  },
+  "koch-kar-tanesi": {
+    "summary": "Daha ince bir cetvele geçince hangi kıyının uzayacağını tahmin et, iki Koch çizgisinin farklı ölçeklerdeki ölçümlerini karşılaştır.",
+    "concepts": ["Kıyı çizgisi paradoksu", "Ölçüm ölçeği", "Fraktal"]
+  },
+  "kombinatorik-ve-sayma": {
+    "summary": "Vestiyerde tam iki şapkanın sahibine döndüğü kaç dağıtım olduğunu tahmin et ve dört şapkanın olası dağıtımlarını say.",
+    "concepts": ["Permütasyon", "Sabit nokta", "Düzensizlik"]
+  },
+  "kontrol-kurami": {
+    "summary": "Temizleme fırçası plağa değdiğinde hangi hız ayarının 45 devri koruyacağını tahmin et ve pikabın iki hız kaydını karşılaştır.",
+    "concepts": ["Geri besleme", "PI denetim", "Kalıcı durum hatası"]
+  },
+  "kristal-yapilar": {
+    "summary": "İki bilye istifinin ilk kez hangi komşu kabuğunda ayrılacağını tahmin et ve iki kristal modelinde komşuları say.",
+    "concepts": ["Komşu kabuğu", "Koordinasyon sayısı", "Sıkı istif"]
+  },
+  "kuantum-hesaplama": {
+    "summary": "İki Hadamard kapısı arasına ölçüm ekleyince son bitin nasıl değişeceğini tahmin et ve iki devrenin ölçüm sonuçlarını karşılaştır.",
+    "concepts": ["Hadamard kapısı", "Kuantum ölçümü", "Girişim"]
+  },
+  "kuyruk-kurami-ve-benzetim": {
+    "summary": "Baskının hangi kütüphanede daha çabuk başlayacağını tahmin et, iki yazıcı kuyruğunun ortalama bekleme sürelerini karşılaştır.",
+    "concepts": ["Geliş hızı", "Hizmet hızı", "Bekleme süresi"]
+  },
+  "levha-tektonigi": {
+    "summary": "Okyanus sırtının iki yanından eşit uzaklıkta alınan karotların yaşlarını tahmin et ve deniz tabanı modelindeki ölçümleri karşılaştır.",
+    "concepts": ["Okyanus ortası sırt", "Yarı yayılma hızı", "Deniz tabanı yayılması"]
+  },
+  "mantik-ve-argumantasyon": {
+    "summary": "İkili kitap listelerinden üç kişinin ortak bir kitap okuyup okumadığını çıkar, gerekçeni örnek listelerle sına.",
+    "concepts": ["Gerektirme", "Karşı model", "Niceleyici"]
+  },
+  "mercek-isinlari": {
+    "summary": "Sabit bir perdede görüntüyü netleştirecek mercek konumlarını tahmin et ve ışın çizimlerinde netliği kontrol et.",
+    "concepts": ["Odak uzaklığı", "Gerçek görüntü", "İnce mercek"]
+  },
+  "metalurji-ve-malzeme-muhendisligi": {
+    "summary": "Çekme yükü kalkınca hangi sac şeritte kalıcı uzama olacağını tahmin et ve şeritlerin akma sınırlarını karşılaştır.",
+    "concepts": ["Akma dayanımı", "Plastik deformasyon", "Tane boyutu"]
+  },
+  "metinlerarasilik-ve-uyarlama": {
+    "summary": "Mektubu saklayan elin neden durduğunu yorumla, öyküdeki iç sesi film taslağındaki ayak sesi ve hareketle karşılaştır.",
+    "concepts": ["Uyarlama", "İç ses", "Görsel anlatım"]
+  },
+  "mikro-ekonomi-ve-uretim-faktorleri": {
+    "summary": "Defter başına verginin ne kadarının fiyata yansıyacağını tahmin et, iki pazardaki arz ve talep eğrilerinin yeni dengesini incele.",
+    "concepts": ["Vergi yansıması", "Talebin fiyat esnekliği", "Piyasa dengesi"]
+  },
+  "mimarlik-tarihi-ve-yapi": {
+    "summary": "Aynı tapınak cephesine iki sütun eklenince sütun yüksekliğini tahmin et ve iki çizimin modüllerini karşılaştır.",
+    "concepts": ["Modül", "Sütun aralığı", "Vitruvius"]
+  },
+  "muzik-kurami-ve-akort": {
+    "summary": "Do–Sol aralığını Re–La’ya taşıyınca genişliğinin değişip değişmeyeceğini tahmin et, iki klavyedeki aralıkları ölç ve dinle.",
+    "concepts": ["Transpozisyon", "Tam beşli", "Sent"]
+  },
+  "okyanus-ve-gelgitler": {
+    "summary": "Hangi limanda yüksek suyun daha sık görüleceğini tahmin et ve iki limanın üç günlük gelgit kayıtlarındaki tepeleri say.",
+    "concepts": ["Gelgit bileşeni", "Yüksek su", "Gelgit periyodu"]
+  },
+  "oyun-kurami": {
+    "summary": "Katalog hazırlama bedeli değişince iki kütüphanenin kararlarını tahmin et ve iki kazanç tablosundaki dengeleri karşılaştır.",
+    "concepts": ["Nash dengesi", "En iyi yanıt", "Kazanç matrisi"]
+  },
+  "perspektif-ve-simetri": {
+    "summary": "Duvardaki çizimin hangi bakış noktasından çember görüneceğini tahmin et ve iki görünümü hedef çizimle karşılaştır.",
+    "concepts": ["Anamorfoz", "Merkezî izdüşüm", "Bakış noktası"]
+  },
+  "psikometri-ve-olcme": {
+    "summary": "İki sorudan hangisinin birbirine yakın düzeydeki öğrencileri ayırt edeceğini tahmin et ve madde tepki eğrilerinin eğimlerini karşılaştır.",
+    "concepts": ["Madde tepki kuramı", "Ayırt edicilik", "Madde bilgi fonksiyonu"]
+  },
+  "regresyon-ve-korelasyon": {
+    "summary": "İşaretli nokta çıkarılınca hangi veri kümesinde eğimin hesaplanabileceğini tahmin et ve iki saçılım grafiğinde sonucu gör.",
+    "concepts": ["Kaldıraç", "Regresyon eğimi", "Anscombe dörtlüsü"]
+  },
+  "renk-teorisi": {
+    "summary": "Bir ulaşım haritası griye çevrilince hangi iki hattın aynı görüneceğini tahmin et, gri kodlarını ve bağıl luminanslarını incele.",
+    "concepts": ["Bağıl luminans", "sRGB", "Gri tonlama"]
+  },
+  "robotik-ve-kinematik": {
+    "summary": "Robot kolunun kalemi kaldırmadan hangi çizgiyi tamamlayacağını tahmin et ve modelde kalemin izlediği yolu gör.",
+    "concepts": ["Ters kinematik", "Çalışma alanı", "Erişilebilirlik"]
+  },
+  "roma-hukuku": {
+    "summary": "Ödünç alınan sikkelerin yerine başkalarının verilip verilemeyeceğini yorumla, iki anlaşmayı Roma hukuku metinleriyle karşılaştır.",
+    "concepts": ["Mutuum", "Commodatum", "Tüketim ödüncü"]
+  },
+  "sarkac": {
+    "summary": "Sarkacın ipi dört kat uzadığında periyodun kaç katına çıkacağını tahmin et, iki uzunlukta birer tam salınımı ölç.",
+    "concepts": ["Periyot", "İp uzunluğu", "Basit harmonik hareket"]
+  },
+  "siir-cozumleme": {
+    "summary": "Aynı sözcükleri iki ayrı dize düzeninde sesli oku, durak yerinin vurgu ve anlamı nasıl değiştirdiğini yorumla.",
+    "concepts": ["Dize taşması", "Durak", "Vurgu"]
+  },
+  "siralama-yarisi": {
+    "summary": "Kabarcık sıralamasının hangi dizide daha çok karşılaştırma yapacağını tahmin et ve iki çalıştırmanın sayaçlarını karşılaştır.",
+    "concepts": ["Kabarcık sıralaması", "Karşılaştırma sayısı", "Erken durma"]
+  },
+  "sosyal-psikoloji": {
+    "summary": "Çizgileri ayırt etmek zorlaşınca çoğunluğa katılma oranını tahmin et, kurgusal çalışmadaki sesli ve gizli oyları karşılaştır.",
+    "concepts": ["Uyma", "Normatif etki", "Çoğunluk"]
+  },
+  "sosyolojinin-kuruculari": {
+    "summary": "Okul radyosunda üçüncü üyenin yayın saati kararını nasıl etkilediğini yorumla, iki haftanın konuşma ve oy kayıtlarını incele.",
+    "concepts": ["Üçlü ilişki", "Arabuluculuk", "Koalisyon"]
+  },
+  "spektroskopi-beer-lambert": {
+    "summary": "İki boyanın derişimini hangi filtre çiftinin daha hassas ölçeceğini tahmin et ve tekrarlı ölçümlerin saçılmasını karşılaştır.",
+    "concepts": ["Absorbans", "Beer-Lambert yasası", "Ölçüm belirsizliği"]
+  },
+  "takvimler-ve-zaman-olcumu": {
+    "summary": "İki liman defterindeki yüklemeleri tarih sırasına koy, kayıtları aynı takvime çevirip sıralamanı kontrol et.",
+    "concepts": ["Jülyen takvimi", "Gregoryen takvimi", "Jülyen gün numarası"]
+  },
+  "tarihsel-veri-ve-haritalar": {
+    "summary": "Broad Street pompası çevresinde kayıtların nerede yoğunlaştığını tahmin et, iki bölgenin toplamını ve hektar başına sayısını karşılaştır.",
+    "concepts": ["Mekânsal yoğunluk", "Alan", "Tarihsel harita"]
+  },
+  "termodinamik": {
+    "summary": "Aynı miktarda ısı alan iki Carnot makinesinden hangisinin daha çok iş üreteceğini tahmin et ve çevrimlerin enerji hesaplarını karşılaştır.",
+    "concepts": ["Carnot çevrimi", "Isıl verim", "Net iş"]
+  },
+  "toplum-sozlesmesi-ve-siyaset-felsefesi": {
+    "summary": "Kasabanın su paylaşımı kararını oy sonucuna bakarak yorumla, gerekçeni sulama çizelgesi ve itiraz tutanağıyla sına.",
+    "concepts": ["Genel irade", "Meşruiyet", "Kuvvetler ayrılığı"]
+  },
+  "turkcenin-ses-yapisi": {
+    "summary": "Burun ve oyun sözcüklerine belirtme eki geldiğinde hece sayılarını tahmin et ve eklenmiş biçimlerini heceleyerek karşılaştır.",
+    "concepts": ["Ünlü düşmesi", "Hece", "Belirtme eki"]
+  },
+  "uluslararasi-iliskiler": {
+    "summary": "Çeviri fonunda en küçük ortağın hangi oy eşiğinde kararı değiştireceğini tahmin et ve iki kuralın kazanan koalisyonlarını karşılaştır.",
+    "concepts": ["Oylama gücü", "Kota", "Kazanan koalisyon"]
+  },
+  "uretim-planlama-ve-endustri-muhendisligi": {
+    "summary": "Kesim veya montajı hızlandırmanın saatlik üretime etkisini tahmin et ve iki planı aynı üretim hattında çalıştır.",
+    "concepts": ["Darboğaz", "Çevrim süresi", "Üretim hızı"]
+  },
+  "uslup-istatistigi-ve-yazar-tanima": {
+    "summary": "İmzasız bir müzik anlatısından bir dil ipucu seç, yazar tahminini modelin önerisi ve parçanın kaynak kaydıyla karşılaştır.",
+    "concepts": ["Stilometri", "Yazar tanıma", "Burrows Delta"]
+  },
+  "veritabanlari": {
+    "summary": "Hiç ödünç alınmamış kitaplar varken iki SQL sorgusunun kaçar işlem sayacağını tahmin et ve dönen satırları karşılaştır.",
+    "concepts": ["LEFT JOIN", "COUNT", "NULL"]
+  },
+  "yapi-fizigi": {
+    "summary": "İki oda arasındaki açıklıkları sırayla kapatınca ses yalıtımının nasıl değişeceğini tahmin et ve üç durumun desibel ölçülerini karşılaştır.",
+    "concepts": ["Ses azaltımı", "Ses yalıtımı", "Desibel"]
+  },
+  "yenilenebilir-enerji": {
+    "summary": "Kasabanın akşam enerji açığını hangi deponun karşılayacağını tahmin et, iki kapasiteyi günlük üretim ve tüketimle karşılaştır.",
+    "concepts": ["Enerji depolama", "Kapasite", "Enerji açığı"]
+  },
+  "zemin-mekanigi": {
+    "summary": "Suyu tek veya iki yüzden boşalan kilin oturmasını tahmin et ve drenaj eğrilerinde 60. günü ve uzun vadeli sınırı karşılaştır.",
+    "concepts": ["Konsolidasyon", "Drenaj yolu", "Oturma"]
+  }
+}

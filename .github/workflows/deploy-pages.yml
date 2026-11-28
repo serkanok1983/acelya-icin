@@ -45,6 +45,9 @@ jobs:
       - name: Atölyelerde kayıt, karşılaştırma ve düzenleme
         run: npm run test:atolyeler
 
+      - name: Kavram aramasından etkinliğe geçiş
+        run: npm run test:arama
+
   package:
     name: Yayın paketini hazırla
     needs: check

@@ -22,7 +22,10 @@ Her konu sayfası iki katmandan oluşur:
    [`docs/icerik-rehberi.md`](docs/icerik-rehberi.md); örnek:
    [`shared/digest/sarkac.js`](shared/digest/sarkac.js).
 
-Ana sayfada bir sözlük terimini arayarak ilgili dersin tanımını açabilirsin.
+Ana sayfada bir kavramı arayarak hem dersteki tanımını hem de ilgili
+etkinlikleri bulabilirsin. Atölye kartında yapacağın deney veya yorum ve onu
+hangi gözlemle karşılaştıracağın yazılıdır. “Etkinliğe geç” bağlantısı doğrudan
+yanıtını gireceğin bölümü açar. Tüm atölyeleri görmek için “etkinlik” yaz.
 Film Çözümleme Atölyesi’nde Frankenstein’ın iki ayna sahnesine ilişkin
 yorumunu örnek okumayla, Sarkaç Laboratuvarı’nda ise tahminini iki ölçümle
 karşılaştırabilirsin. Şiir Çözümleme’de dize sonuna ilişkin yorumunu, Arkeoloji
@@ -184,7 +187,12 @@ sw.js                   service worker (listeleri scripts/build-sw.mjs üretir)
 
 ## Geliştirme
 
-Derleme adımı yoktur; statik bir sunucu yeter:
+Arama kataloğu, her etkinliğin bağlantısını ve başlığını ders sayfasındaki
+`data-lesson-workshop` bölümünden alır. Kart açıklamasını ve etkinlikte
+kullanılan kavramları [atölye özetlerinde](scripts/workshop-summaries.json)
+güncelledikten sonra `npm run build` ile kataloğu ve çevrimdışı paketi yenile.
+
+Siteyi yerelde açmak için statik bir sunucu yeter.
 
 ```bash
 npm start            # python3 -m http.server 8000 → http://localhost:8000/
@@ -201,6 +209,7 @@ node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
 npm run test:atolyeler # yetmiş iki atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

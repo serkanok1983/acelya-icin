@@ -633,6 +633,45 @@
         margin-top: 0.45rem;
       }
 
+      .search-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      }
+
+      .workshop-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+        border-inline-start: 3px solid var(--card-accent);
+        overflow-wrap: anywhere;
+      }
+
+      .workshop-card .workshop-lesson {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+      }
+
+      .workshop-card .workshop-title {
+        font-size: 0.98rem;
+        font-weight: 600;
+      }
+
+      .workshop-card .workshop-summary {
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+
+      .workshop-card .workshop-action {
+        margin-top: auto;
+        padding-top: 0.35rem;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      [data-theme="light"] .workshop-action {
+        color: var(--guide-cta-bg);
+      }
+
       :where(a, button, input, select, textarea):focus-visible {
         outline: 3px solid var(--accent-warm);
         outline-offset: 3px;
@@ -780,9 +819,9 @@
             <input
               type="search"
               id="searchInput"
-              aria-label="Ders, oyun veya kavram ara"
+              aria-label="Ders, kavram, atölye veya oyun ara"
               aria-controls="menuBody"
-              placeholder="Ders, oyun veya kavram ara…"
+              placeholder="Ders, kavram, atölye veya oyun ara…"
               autocomplete="off"
             />
           </div>
@@ -1278,10 +1317,20 @@
           .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
       }
 
-      function tokenScore(term, { words, weight }) {
-        if (words.includes(term)) return weight;
-        if (term.length >= 3 && words.some((word) => word.startsWith(term))) {
+      function searchToken(text) {
+        // Örneğin "çoğunluk" araması, "çoğunluğa" yazılmış bir eylemi de bulur.
+        const ending = { k: "g", p: "b", t: "d" }[text.at(-1)];
+        const softened = text.length >= 4 && ending ? text.slice(0, -1) + ending : "";
+        return { text, softened };
+      }
+
+      function tokenScore({ text, softened }, { words, weight }) {
+        if (words.includes(text)) return weight;
+        if (text.length >= 3 && words.some((word) => word.startsWith(text))) {
           return weight * 0.75;
+        }
+        if (softened && words.some((word) => word.startsWith(softened) && /^[aeiou]/.test(word.slice(text.length)))) {
+          return weight * 0.7;
         }
         return 0;
       }
@@ -1290,6 +1339,8 @@
         const text = normalizeSearch(value);
         return { text, weight, words: text ? text.split(" ") : [] };
       }
+
+      const workshopType = searchField("atölye atölyeler etkinlik etkinlikler", 16);
 
       const searchIndex = MENU.flatMap((cat) => cat.items.flatMap((item) => {
         const info = catalogInfo(item);
@@ -1304,7 +1355,14 @@
           const termField = searchField(term, 7);
           return { item, cat, term, title: termField.text, fields: [termField, lessonContext] };
         });
-        return [lesson, ...concepts];
+        if (!info?.workshop) return [lesson, ...concepts];
+        const workshop = info.workshop;
+        const title = searchField(workshop.title, 14);
+        const workshopFields = [
+          title, searchField(workshop.summary, 11), searchField(workshop.concepts?.join(" "), 12),
+          workshopType, searchField(item.label, 9),
+        ];
+        return [lesson, { item, cat, workshop, title: title.text, fields: workshopFields }, ...concepts];
       }));
 
       function searchScore(query, terms, entry) {
@@ -1328,13 +1386,23 @@
         return score + bonus;
       }
 
-      function renderCards(entries) {
+      function renderCards(entries, searchResults = false) {
         const grid = document.createElement("div");
-        grid.className = "card-grid";
-        for (const { item, cat, term } of entries) {
+        grid.className = searchResults ? "card-grid search-grid" : "card-grid";
+        for (const { item, cat, term, workshop } of entries) {
           const a = document.createElement("a");
           a.className = "menu-card";
           a.style.setProperty("--card-accent", cat.accent);
+          if (workshop) {
+            a.classList.add("workshop-card");
+            a.href = item.href + "#" + workshop.anchor;
+            a.innerHTML = `<span class="workshop-lesson">${escapeHtml(item.label)}</span>
+              <span class="workshop-title">${escapeHtml(workshop.title)}</span>
+              <span class="workshop-summary">${escapeHtml(workshop.summary)}</span>
+              <span class="workshop-action">Etkinliğe geç <span aria-hidden="true">→</span></span>`;
+            grid.appendChild(a);
+            continue;
+          }
           if (term) {
             a.href = item.href + "#kavram-" + encodeURIComponent(term.replace(/\s+/g, "-"));
             a.innerHTML = `<span class="dot"></span><span class="menu-card-copy"><span>${escapeHtml(term)}</span><span class="menu-card-meta">${escapeHtml(item.label)} · Sözlük</span></span>`;
@@ -1364,7 +1432,7 @@
         const query = normalizeSearch(rawQuery);
 
         if (rawQuery) {
-          const terms = query ? [...new Set(query.split(" "))] : [];
+          const terms = query ? [...new Set(query.split(" "))].map(searchToken) : [];
           const results = terms.length ? searchIndex
             .filter(({ cat }) => !category || cat === category)
             .map((entry) => ({ ...entry, score: searchScore(query, terms, entry) }))
@@ -1373,7 +1441,7 @@
           const scope = category ? category.title + " · " : "";
           searchStatus.textContent = `${scope}“${rawQuery}” için ${results.length} sonuç`;
           if (results.length) {
-            body.replaceChildren(renderCards(results));
+            body.replaceChildren(renderCards(results, true));
           } else {
             const empty = document.createElement("div");
             empty.className = "empty-search";

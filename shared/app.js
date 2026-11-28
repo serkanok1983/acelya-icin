@@ -748,7 +748,8 @@ window.AcelyaTouch = (function () {
       });
     }
 
-    const workshop = holder.querySelector("[data-lesson-workshop]") ||
+    const readerWorkshop = holder.querySelector("[data-lesson-workshop]");
+    const workshop = readerWorkshop ||
       holder.querySelector("[role='tablist'], .lesson-lab, #atolye") ||
       holder.querySelector("form, .controls, .control-panel, .panel, canvas:not(#starCanvas)");
     if (workshop) {
@@ -756,12 +757,27 @@ window.AcelyaTouch = (function () {
       workshop.classList.add("app-workshop-target");
       const jump = makeLink("Atölye");
       jump.href = "#" + workshop.id;
-      onAnchor(jump, () => {
+      function focusWorkshop() {
         const target = workshop.querySelector("[role='tab'][aria-selected='true'], h2, h3") || workshop;
         if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
         target.focus({ preventScroll: true });
         workshop.scrollIntoView({ block: "start" });
-      });
+      }
+      onAnchor(jump, focusWorkshop);
+      if (readerWorkshop) {
+        const followWorkshopHash = () => {
+          if (location.hash === jump.hash) focusWorkshop();
+        };
+        window.addEventListener("hashchange", followWorkshopHash);
+        if (location.hash === jump.hash) {
+          // Tarayıcının ilk çapa kaydırmasından sonra odağı etkinliğin başlığına taşı.
+          const onArrival = () => requestAnimationFrame(() => {
+            if (document.activeElement === document.body || document.activeElement === workshop) followWorkshopHash();
+          });
+          if (document.readyState === "complete") onArrival();
+          else window.addEventListener("load", onArrival, { once: true });
+        }
+      }
     }
 
     const digestLink = makeLink("Keşif Defteri");
