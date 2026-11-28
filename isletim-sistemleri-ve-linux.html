@@ -6,6 +6,7 @@
 <title>İşletim Sistemleri ve Linux Laboratuvarı</title>
 <meta name="description" content="Tek işlemci, sınırlı bellek, ortak bir sayaç, tek bir disk: işletim sistemi dördünü de paylaştırır. Bekleyişi, sayfa hatalarını, kaybolan güncellemeleri ve inode'ları say; her sayıyı kuramıyla karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .os-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -400,7 +401,33 @@ details.os-more summary{cursor:pointer;font-weight:600}
 </aside>
 </div>
 </section>
+<section class="workshop-response" id="uc-cizim-atolyesi" data-lesson-workshop aria-labelledby="uc-cizim-baslik">
+  <h2 id="uc-cizim-baslik">Üç çizim aynı anda hazırsa sonuncusu ne zaman sıra alır?</h2>
+  <p>Bir çizim atölyesinde tek çekirdekli bilgisayar üç çizimi dışa aktaracak. P1, P2 ve P3 işleri sıfır anında bu sırayla kuyruğa giriyor. Her biri 4 birim işlem istiyor. Bilgisayar bir işten diğerine geçerken 1 birim harcıyor. İlk işe başlamak için geçiş gerekmiyor.</p>
+  <p>İşlemci sıranın başındaki işe bir zaman dilimi veriyor. İş bitmediyse kuyruğun sonuna dönüyor. Önce 4 birimlik, sonra 1 birimlik dilim kullanıldığını düşün.</p>
+  <form>
+    <label for="cizim-ilk">Dilim 4’ten 1’e inince P3 işlemciyi ilk kez ne zaman alır?</label>
+    <select id="cizim-ilk" name="ilk" data-answer-label="P3’ün ilk çalışma anı" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="erken">Daha erken</option><option value="ayni">Aynı anda</option><option value="gec">Daha geç</option>
+    </select>
+    <label for="cizim-bitis">Peki üç çizimin de hazır olduğu an nasıl değişir?</label>
+    <select id="cizim-bitis" name="bitis" data-answer-label="Üç işin bitiş anı" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="erken">Daha erken</option><option value="ayni">Aynı anda</option><option value="gec">Daha geç</option>
+    </select>
+    <label for="cizim-gerekce">P3’ün ilk sırasına kadar kimler çalışır? Son çizim bitene kadar geçen süreyi hesaplarken hangi aralıkları saydın?</label>
+    <textarea id="cizim-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Zaman hesabın" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve zaman çizelgelerini karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir çizelgeyi açıp P3 satırında ilk çalışma ve bitiş anlarını bul. Dilimi ok tuşlarıyla değiştirip aradaki geçişleri Gantt şemasında izleyebilirsin.</p>
+    <button type="button" class="app-btn-ghost" data-cizim-dilimi="4">4 birimlik dilimi aç</button>
+    <button type="button" class="app-btn-ghost" data-cizim-dilimi="1">1 birimlik dilimi aç</button>
+  </div>
+</section>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -1105,6 +1132,36 @@ const tabs=['cpu','mem','sync','fs'],resets={cpu:cpuReset,mem:memReset,sync:sync
 function redraw(){if(active==='cpu')drawGantt();else if(active==='mem'){if(mem.table)drawMemChart(mem.table);}else if(active==='sync'){raceStats();drawDine();}}
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});redraw();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
+const drawingWorkshop = $('uc-cizim-atolyesi');
+const drawingJobs = [[0,4,2], [0,4,2], [0,4,2]];
+const switchCost = 1;
+window.AcelyaWorkshopResponse.mount(drawingWorkshop, {
+  compare({ ilk, bitis }) {
+    const observations = [4, 1].map(quantum => {
+      const run = L.schedule(toProcs(drawingJobs), { algo: 'rr', quantum, cs: switchCost });
+      return {
+        label: quantum + ' birimlik dilim',
+        text: 'P3 ilk kez ' + run.stats[2].first + '. birimde çalışıyor. Üç çizim ' + run.end +
+          '. birimde tamamlanıyor. İşlemci çizimlere ' + run.busy + ' birim ayırıyor. ' +
+          run.switches + ' geçiş toplam ' + run.csTime + ' birim sürüyor.',
+      };
+    });
+    const feedback = ilk === 'erken' && bitis === 'gec'
+      ? 'İki tahminin de zaman çizelgesiyle örtüşüyor. Kısa dilim P3’e daha çabuk sıra getiriyor. Son çizim bitene kadar işlerin birbirine kaç kez sıra verdiğine bak.'
+      : [ilk === 'erken' ? 'P3’ün ilk çalışma anını doğru öngördün.' : 'P3 ilk sırasını alırken P1 ve P2 kısa dilimde henüz işlerini bitirmemiş oluyor.',
+         bitis === 'gec' ? 'Son çizimin daha geç biteceğini doğru öngördün.' : 'Geçişlere harcanan süreyi de toplama kat. Çizimleri işlemek iki düzende de 12 birim sürüyor.'].join(' ');
+    return [...observations, { label: 'Tahminini çizelgede sına', text: feedback }];
+  },
+});
+for (const button of drawingWorkshop.querySelectorAll('[data-cizim-dilimi]')) {
+  button.addEventListener('click', () => {
+    $('cpuQ').value = button.dataset.cizimDilimi;
+    $('cpuCs').value = switchCost;
+    cpuSet(drawingJobs, 'rr');
+    tab('cpu');
+    $('cpuQ').focus();
+  });
+}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary,[role=log]'))return;if(e.key.toLowerCase()==='r')resets[active]();else if(e.key===' '&&active==='mem'){e.preventDefault();memGo(mem.step>=mem.refs.length?0:mem.step+1);}});
 new ResizeObserver(redraw).observe($('panel-cpu').parentElement);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

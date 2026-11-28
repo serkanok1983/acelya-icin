@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kristal Yapılar: Birim Hücre, Paketleme ve X-Işını Kırınımı</title>
   <meta name="description" content="Bir milimetrelik tuz kristali, aynı küçük kutunun milyarlarca milyar kez tekrarıdır. Küreleri istifle, düzlemleri çiz, X ışınlarının yansıdığı açıları ölç: atomları görmeden dizilişlerini böyle okuruz.">
@@ -483,8 +484,35 @@
       </div>
     </div>
   </div>
+<section class="workshop-response" id="komsu-kabugu-atolyesi" data-lesson-workshop aria-labelledby="komsu-kabugu-baslik">
+  <h2 id="komsu-kabugu-baslik">Komşuları sayarak iki kristali ayırabilir misin?</h2>
+  <p>Eşit boyda bilyelerle iki sıkı yığın kuruyorsun. Her yeni katmanda bilyeler bir alt katmanın çukurlarına oturuyor. A, B ve C, katmanların yatay konumlarını gösteriyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>ABCABC istifi</figcaption><p>Üçüncü katman yeni bir konuma oturuyor. Dördüncü katman ilk katmanla hizalanıyor.</p></figure>
+    <figure><figcaption>ABAB istifi</figcaption><p>Üçüncü katman ilk katmanla hizalanıyor. Dördüncü katman ikinci katmanın üzerine geliyor.</p></figure>
+  </div>
+  <p>Her yığının içinden bir bilye seç. Merkezleri bu bilyenin merkezine aynı uzaklıkta olan komşular bir kabuk oluşturur. Kabukları en yakından başlayarak sırala.</p>
+  <form>
+    <label for="komsu-kabugu-secim">İki istifin komşu sayıları ilk kez hangi kabukta ayrılır?</label>
+    <select id="komsu-kabugu-secim" name="kabuk" required data-answer-label="Kabuk tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="ilk">Birinci kabukta</option>
+      <option value="ikinci">İkinci kabukta</option>
+      <option value="ucuncu">Üçüncü kabukta</option>
+      <option value="ayni">İlk üç kabukta sayılar aynıdır</option>
+    </select>
+    <label for="komsu-kabugu-gerekce">Bir bilyenin üstündeki ve altındaki katmanları düşün. Tahminini hangi yerleşime dayandırdın?</label>
+    <textarea id="komsu-kabugu-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve komşuları say</button>
+  </form>
+  <div class="row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-istif="fcc">ABCABC istifini modelde aç</button>
+    <button type="button" class="app-btn-ghost" data-istif="hcp">ABAB istifini modelde aç</button>
+  </div>
+</section>
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2237,6 +2265,39 @@
   }
 
   /* ── Başlat ── */
+  const shellWorkshop = $("komsu-kabugu-atolyesi");
+  const stacks = { fcc: "ABCABC", hcp: "ABAB" };
+  window.AcelyaWorkshopResponse.mount(shellWorkshop, {
+    compare({ kabuk }) {
+      const results = Object.entries(stacks).map(([key, sequence]) => {
+        const structure = STRUCTS[key];
+        const [first, second, third] = shells(structure, caOf(structure), 0, 3).list;
+        const ratio = (third.d / first.d).toLocaleString("tr-TR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+        return {
+          label: sequence + " · " + structure.name,
+          text: `Merkezden dışa doğru ${first.n}, ${second.n} ve ${third.n} bilye. Üçüncü kabuğun uzaklığı en yakın komşu uzaklığının ${ratio} katı.`,
+        };
+      });
+      const feedback = {
+        ilk: "İlk kabuğu seçtin. Her iki istifte de bir bilyeye kendi katmanında altı, üstünde üç, altında üç bilye değiyor.",
+        ikinci: "İkinci kabuğu seçtin. Bu uzaklıkta her iki istifte de merkezdeki bilyenin altı komşusu var.",
+        ucuncu: "Üçüncü kabuk tahminin iki sayımla örtüşüyor. ABAB istifinde başlangıç katmanının iki kat ötede aynı konuma dönmesi üçüncü kabuğu oluşturuyor.",
+        ayni: "İlk üç sayımın da aynı kalacağını düşündün. ABAB istifinde iki kat yukarıdaki ve iki kat aşağıdaki bilyeler merkezle hizalanıyor. Bu ikisi üçüncü kabuğu oluşturuyor.",
+      };
+      results.push({ label: "Tahmininle karşılaştır", text: feedback[kabuk] + " İki modeli açıp “İkinci komşu kabuğu” ölçümünün altındaki üçüncü kabuk sayısını karşılaştır." });
+      return results;
+    },
+  });
+  for (const button of shellWorkshop.querySelectorAll("[data-istif]")) {
+    button.addEventListener("click", () => {
+      selectTab("hucre", false, true);
+      A.u = 1;
+      A.neigh = true;
+      A.rot = false;
+      setStructA(button.dataset.istif);
+      aUI.neigh.focus();
+    });
+  }
   fillMats(aUI.mat, "fcc");
   syncA();
   syncB();

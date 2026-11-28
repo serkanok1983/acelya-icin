@@ -140,6 +140,15 @@ kaç desibel kazandığını ölçebilirsin. Algı Psikolojisi’nde iki mozaiğ
 yorumlayıp çevre taşlarını kaldırdığında izleniminin değişip değişmediğine bakabilirsin.
 Kuantum Hesaplama’da aynı iki kapı arasına bir ölçüm eklemenin son ölçümün
 olasılıklarını nasıl etkilediğini tahmin edip iki devreyi çalıştırabilirsin.
+
+Kristal Yapılar’da eşit bilyelerle kurulan iki sıkı istifin ilk kez hangi
+komşu kabuğunda ayrıldığını sayabilirsin. Metinlerarasılık ve Uyarlama’da
+mektubu saklama hareketini yorumlayabilir, öyküde dile getirilen korkunun
+filmde hangi hareket ve sesle sezdirildiğini inceleyebilirsin. İşletim
+Sistemleri’nde üç çizim işlemciyi sırayla kullanırken zaman dilimini kısaltıp
+ilk çalışma ve bitiş anlarını karşılaştırabilirsin. Finans Matematiği’nde
+ise bir tiyatro kulübünün hangi birikim planıyla sahne perdesini
+alabileceğini iki planın yıl sonu bakiyelerinden kontrol edebilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -182,7 +191,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # altmış dört atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # altmış sekiz atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

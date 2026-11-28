@@ -446,6 +446,34 @@ const workshops = [
     evidence: [/Soldaki merkezin çapı 52 birim/, /sağdaki merkezin çapı 52 birim/, /72 birim/, /18 birim/, /Sağdaki merkezi daha büyük gördün/],
     revisedEvidence: /İki merkezi eşit gördün/,
   },
+  {
+    page: "finans-matematigi", id: "sahne-perdesi-atolyesi",
+    answers: { plan: "a", gerekce: "Yüzde on iki, on bir buçuktan büyük." },
+    invalid: { plan: "b", gerekce: "   " }, revision: { plan: "b" },
+    evidence: [/Üçüncü yıl sonunda 1404,93 PB/, /eksik kalan 2,07 PB/, /Üçüncü yıl sonunda 1409,67 PB/, /artan 2,67 PB/, /B’de ilk ay eklenen faiz/],
+    revisedEvidence: /Tahminin üç yıllık bakiyelerle örtüşüyor/,
+  },
+  {
+    page: "kristal-yapilar", id: "komsu-kabugu-atolyesi",
+    answers: { kabuk: "ilk", gerekce: "Katmanların farklı olması en yakın komşuları da değiştirebilir." },
+    invalid: { kabuk: "ucuncu", gerekce: "   " }, revision: { kabuk: "ucuncu" },
+    evidence: [/Merkezden dışa doğru 12, 6 ve 24 bilye/, /Merkezden dışa doğru 12, 6 ve 2 bilye/, /1,732 katı/, /1,633 katı/, /İlk kabuğu seçtin/],
+    revisedEvidence: /Üçüncü kabuk tahminin iki sayımla örtüşüyor/,
+  },
+  {
+    page: "isletim-sistemleri-ve-linux", id: "uc-cizim-atolyesi",
+    answers: { ilk: "erken", bitis: "ayni", gerekce: "Üç çizimin toplam işi aynı kalır." },
+    invalid: { ilk: "erken", bitis: "gec", gerekce: "   " }, revision: { bitis: "gec" },
+    evidence: [/P3 ilk kez 10\. birimde çalışıyor/, /Üç çizim 14\. birimde tamamlanıyor/, /P3 ilk kez 4\. birimde çalışıyor/, /Üç çizim 23\. birimde tamamlanıyor/, /Geçişlere harcanan süreyi de toplama kat/],
+    revisedEvidence: /İki tahminin de zaman çizelgesiyle örtüşüyor/,
+  },
+  {
+    page: "metinlerarasilik-ve-uyarlama", id: "cekmece-atolyesi",
+    answers: { yorum: "saklama", gerekce: "Elini ayak sesinden hemen sonra çekiyor." },
+    invalid: { yorum: "donus", gerekce: "   " }, revision: { yorum: "donus" },
+    evidence: [/Anlatıcı korkusunun nedenini kendi ağzından söyler/, /Ayak sesinin kime ait olduğunu gösteren bir plan yok/, /Mektubun görülme ihtimalini öne çıkardın/],
+    revisedEvidence: /Koridordaki sesi beklenen kişinin dönüşüne bağladın/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -1223,6 +1251,53 @@ async function checkWorkshop(page, item) {
       assert.ok(await reveal.evaluate(el => el === document.activeElement));
       await reveal.press("Enter");
       assert.notEqual(await reveal.getAttribute("aria-pressed"), revealed);
+    }
+  }
+  if (item.page === "finans-matematigi") {
+    for (const [plan, rate, periods, first, last] of [
+      ["a", "12", "1", "1120 PB", "1404,93 PB"], ["b", "11.5", "12", "1121,26 PB", "1409,67 PB"],
+    ]) {
+      await trial.locator('[data-perde-plani="' + plan + '"]').press("Enter");
+      assert.equal(await page.locator("#faiz-rate").inputValue(), rate);
+      assert.equal(await page.locator("#faiz-periods").inputValue(), periods);
+      assert.equal(await page.locator("#faiz-years").inputValue(), "3");
+      const rows = page.locator("#faiz details[open] tbody tr");
+      assert.equal(await rows.nth(1).locator("td").first().innerText(), first);
+      assert.equal(await rows.nth(3).locator("td").first().innerText(), last);
+      assert.ok(await rows.nth(1).evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "kristal-yapilar") {
+    for (const [stack, material, note] of [["fcc", "cu", "üçüncü kabuk: 24 atom, oran 1.7321"], ["hcp", "hid", "üçüncü kabuk: 2 atom, oran 1.6330"]]) {
+      await trial.locator('[data-istif="' + stack + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-hucre").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#aStruct").inputValue(), stack);
+      assert.equal(await page.locator("#aMat").inputValue(), material);
+      const neighbors = page.locator("#aNeigh");
+      assert.ok(await neighbors.isChecked());
+      assert.ok(await neighbors.evaluate(el => el === document.activeElement));
+      await page.locator("#aD2Note").filter({ hasText: note }).waitFor();
+    }
+  }
+  if (item.page === "isletim-sistemleri-ve-linux") {
+    for (const [quantum, first, end, switches] of [["4", "10", "14 birim", "2"], ["1", "4", "23 birim", "11"]]) {
+      await trial.locator('[data-cizim-dilimi="' + quantum + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-cpu").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#cpuAlgo").inputValue(), "rr");
+      assert.equal(await page.locator("#cpuCs").inputValue(), "1");
+      assert.equal(await page.locator("#cpuQ").inputValue(), quantum);
+      assert.ok(await page.locator("#cpuQ").evaluate(el => el === document.activeElement));
+      assert.equal(await page.locator("#cpuRows tr").nth(2).locator("td").nth(2).innerText(), first);
+      assert.equal(await page.locator("#cpuEnd").innerText(), end);
+      assert.equal(await page.locator("#cpuSwitches").innerText(), switches);
+    }
+  }
+  if (item.page === "metinlerarasilik-ve-uyarlama") {
+    for (const [version, marked] of [["oyku", "Onun dönüp dönmeyeceğini öğrenmekten korkuyordum."], ["film", "Koridorda ayak sesi duyulur. Elini çeker."]]) {
+      await trial.locator('[data-mektup-taslagi="' + version + '"]').press("Enter");
+      assert.equal(await page.locator("#yaklasim-sec").inputValue(), "mektup-" + version);
+      assert.equal(await page.locator("#okuma-metni mark").innerText(), marked);
+      assert.ok(await page.locator("#okuma-metni").evaluate(el => el === document.activeElement));
     }
   }
 }

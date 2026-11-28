@@ -29,6 +29,7 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#sahne-perdesi-atolyesi'>Tiyatro kulübünün birikimi perdeye yetecek mi?</a> İki plan için tahminini kaydet ve yıl sonu bakiyelerini karşılaştır.",
     "experiments": [
       {
         "title": "Faiz üzerinde faiz",

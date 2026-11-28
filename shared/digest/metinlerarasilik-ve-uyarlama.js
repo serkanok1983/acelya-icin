@@ -36,6 +36,7 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#cekmece-atolyesi'>Mektubu çekmeceye iten el neden duruyor?</a> Öykünün iç sesini filmdeki ayak sesi ve hareketle karşılaştır. Yorumunu kaydedip iki taslağın dayanaklarını incele.",
     "experiments": [
       {
         "title": "Alıntı",

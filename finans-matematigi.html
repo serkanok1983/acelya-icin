@@ -7,6 +7,7 @@
   <meta name="description" content="Farklı tarihlerdeki ödemeleri aynı tarihe taşıyın. Bir öğretim örneğinde bileşik büyümeyi ve iskonto oranının proje değerine etkisini görün.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="finans-matematigi">
@@ -100,6 +101,32 @@
       <p class="lesson-limit">Yıl sonu ödemeleri, tek bir sabit iskonto oranı. Belirsizlik, enflasyon, finansman ve vergi ayrıca modellenir. Bu örnek yatırım tavsiyesi içermez.</p>
     </section>
 
+    <section class="workshop-response" id="sahne-perdesi-atolyesi" data-lesson-workshop aria-labelledby="perde-baslik">
+      <h2 id="perde-baslik">Hangi plan üç yıl sonra sahne perdesini karşılar?</h2>
+      <p>Bir tiyatro kulübünün bütçe alıştırmasında başlangıç bakiyesi 1.000 para birimi (PB). Perdenin fiyatı üç yıl boyunca 1.407 PB kalıyor. Kulüp bu sürede para eklemiyor ve hesabından kesinti yapılmıyor.</p>
+      <ul>
+        <li><strong>A planı</strong> yılda %12 faiz veriyor. Faiz her yılın sonunda bakiyeye ekleniyor.</li>
+        <li><strong>B planı</strong> yıllık %11,5 nominal faiz veriyor. Her ayın sonunda yıllık oranın on ikide biri o ayın başlangıç bakiyesine uygulanıyor ve faiz bakiyeye ekleniyor.</li>
+      </ul>
+      <form>
+        <label for="perde-plan">Üçüncü yılın sonunda hangi planda kasada perdeye yetecek kadar para olur?</label>
+        <select id="perde-plan" name="plan" data-answer-label="Bütçe tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="a">Yalnız A planında</option>
+          <option value="b">Yalnız B planında</option>
+          <option value="ikisi">İki planda da</option>
+          <option value="hicbiri">Hiçbirinde</option>
+        </select>
+        <label for="perde-gerekce">İlk yıl içinde kazanılan faiz ne zaman kendisi de faiz kazanmaya başlar? Tahminini yaparken bunu nasıl hesaba kattın?</label>
+        <textarea id="perde-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Hesabın ve gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve bakiyeleri karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>Bir planın yıl sonu bakiyelerini aç. İlk yıl oluşan farkı bulup üçüncü yıla kadar izle.</p>
+        <button type="button" class="app-btn-ghost" data-perde-plani="a">A planının bakiyelerini aç</button>
+        <button type="button" class="app-btn-ghost" data-perde-plani="b">B planının bakiyelerini aç</button>
+      </div>
+    </section>
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
       <h3>Dönemleri eşleştir</h3>
@@ -136,6 +163,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -185,6 +213,45 @@
         };
       },
     });
+    const curtainWorkshop = document.getElementById("sahne-perdesi-atolyesi");
+    const curtainPlans = { a: { rate: 12, periods: 1 }, b: { rate: 11.5, periods: 12 } };
+    const curtainPrice = 1407, curtainYears = 3;
+    window.AcelyaWorkshopResponse.mount(curtainWorkshop, {
+      compare({ plan }) {
+        const balances = Object.entries(curtainPlans).map(([key, { rate, periods }]) => {
+          const first = model.grow(1000, rate / 100, 1, periods);
+          const last = model.grow(1000, rate / 100, curtainYears, periods);
+          const difference = last.compound - curtainPrice;
+          return {
+            label: key.toUpperCase() + " planının bütçe kaydı",
+            text: "İlk yıl sonunda " + f(first.compound) + " PB. Üçüncü yıl sonunda " + f(last.compound) +
+              " PB. " + (difference < 0 ? "Perde için eksik kalan " : "Perde alındığında artan ") + f(Math.abs(difference)) + " PB.",
+          };
+        });
+        const feedback = {
+          a: "A’nın yıllık oranı daha yüksek. B’de ilk ay eklenen faiz, ikinci aydan itibaren bakiyenin içinde. İlk yılın iki kapanış tutarını karşılaştır.",
+          b: "Tahminin üç yıllık bakiyelerle örtüşüyor. B’de ilk yıl içinde bakiyeye eklenen faiz sonraki aylarda da faiz kazandırıyor. Birinci yılda oluşan küçük fark üçüncü yıl perdeyi karşılamaya yetiyor.",
+          ikisi: "İki bakiye de artıyor. A’nın üçüncü yıl kapanışını perdenin fiyatından çıkarıp aradaki tutarı kontrol et.",
+          hicbiri: "B planının tablosunda üçüncü yılın basit ve bileşik tutarlarını karşılaştır. Her ayın faizi hangi tutara yansıyor?",
+        };
+        return [...balances, { label: "Tahminini gözden geçir", text: feedback[plan] }];
+      },
+    });
+    for (const button of curtainWorkshop.querySelectorAll("[data-perde-plani]")) {
+      button.addEventListener("click", () => {
+        const plan = curtainPlans[button.dataset.perdePlani];
+        const panel = document.getElementById("faiz");
+        const { rate, years, periods } = panel.querySelector("form").elements;
+        rate.value = plan.rate;
+        years.value = curtainYears;
+        periods.value = plan.periods;
+        periods.dispatchEvent(new Event("input", { bubbles: true }));
+        panel.querySelector("details").open = true;
+        const firstYear = panel.querySelector("tbody").rows[1];
+        firstYear.tabIndex = -1;
+        firstYear.focus();
+      });
+    }
   </script>
 </body>
 </html>

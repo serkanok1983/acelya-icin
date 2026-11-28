@@ -56,6 +56,7 @@ window.ACELYA_DIGEST["kristal-yapilar"] = {
   ],
   lab: {
     intro:
+      "<a href='#komsu-kabugu-atolyesi'>Komşuları sayarak iki kristali ayırabilir misin?</a> İki bilye istifinin ilk hangi kabukta ayrıldığını tahmin et, ardından sayımları birim hücre modelinde karşılaştır. " +
       "Sayfa üç sekmedir ve her sekmenin kendi <strong>Sıfırla</strong> düğmesi vardır. <strong>Birim hücre</strong>'de <strong>Yapı</strong> ve <strong>Örnek madde</strong> menüleriyle yedi yapı ve on dört gerçek madde arasında gezinir, <strong>Küre yarıçapı r / r<sub>temas</sub></strong> kaydırıcısıyla küreleri noktadan temasa büyütürsün; <strong>Ölçüm ve kuram</strong> tablosu hücredeki atom sayısını, komşu sayısını ve doluluğu geometriden ölçüp formülle karşılaştırır, ± değeri 32 rastgele kaydırmalı ölçümün standart hatasıdır. <strong>Düzlemler ve Miller indisleri</strong>'nde h, k, l menüleri ya da hazır düğmelerle bir düzlem ailesi seçer, aralığını, düzlemdeki atom yoğunluğunu ve katmanların istif sırasını okursun. <strong>X-ışını kırınımı</strong>'nda toz deseni Bragg yasası ve yapı çarpanıyla üretilir; tepe tablosu sin²θ oranlarını ve indisleri, <strong>Uydurulan a</strong> kartı en küçük karelerle bulunan örgü sabitini verir. <strong>Bilinmeyen örnek getir</strong> düğmesi seni bir yapı bulma sınavına sokar.",
     experiments: [
       {

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="metinlerarasilik-ve-uyarlama">
@@ -36,13 +37,15 @@
               <option value="parodi">Parodi</option>
               <option value="romandan">Romandan filme · Görüntü ve ses</option>
               <option value="frankenstein">1818 romanı ve 1910 filmi</option>
+              <option value="mektup-oyku">Çekmecedeki mektup · Öykü</option>
+              <option value="mektup-film">Çekmecedeki mektup · Film</option>
             </select>
           </div>
           <button type="reset" class="app-btn-ghost">Başlangıç seçimi</button>
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Önceki özgün metin: ‘Saat tam dörtte sustu.’ Yeni anlatıcı: Defterde <mark>‘Saat tam dörtte sustu’</mark> yazıyordu.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite" tabindex="-1">Önceki özgün metin: ‘Saat tam dörtte sustu.’ Yeni anlatıcı: Defterde <mark>‘Saat tam dörtte sustu’</mark> yazıyordu.</blockquote>
 
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
@@ -54,6 +57,31 @@
         </div>
       </div>
 
+    </section>
+    <section class="workshop-response" id="cekmece-atolyesi" data-lesson-workshop aria-labelledby="cekmece-baslik">
+      <h2 id="cekmece-baslik">Mektubu çekmeceye iten el neden duruyor?</h2>
+      <p>Bu ders için yazılmış öykü parçasını ve onun film taslağını oku. Filmde dış ses yok. Anlatıcının öyküde dile getirdiği korkudan perdeye ne kalıyor?</p>
+      <div class="workshop-materials">
+        <figure><figcaption>Öykü taslağı</figcaption><blockquote data-mektup-metni="oyku"></blockquote></figure>
+        <figure><figcaption>Film taslağı</figcaption><blockquote data-mektup-metni="film"></blockquote></figure>
+      </div>
+      <form>
+        <label for="cekmece-yorum">Film taslağında elin çekilmesini nasıl yorumladın?</label>
+        <select id="cekmece-yorum" name="yorum" data-answer-label="Sahneye ilişkin yorumun" required>
+          <option value="">Bir okuma seç</option>
+          <option value="donus">Beklediği kişinin dönmüş olabileceğini düşünüyor.</option>
+          <option value="saklama">Mektubu saklarken görülmekten çekiniyor.</option>
+          <option value="acik">İki olasılık da akla geliyor.</option>
+          <option value="baska">Aklıma başka bir neden geliyor.</option>
+        </select>
+        <label for="cekmece-gerekce">Öyküden bir söz, filmden bir ses ya da hareket seç. Bunlar elin durmasını nasıl açıklıyor?</label>
+        <textarea id="cekmece-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="İki taslaktan dayanağın" required></textarea>
+        <button type="submit" class="app-btn-primary">Yorumumu kaydet ve iki taslağı karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-mektup-taslagi="oyku">Öykünün iç sesini okuma aracında aç</button>
+        <button type="button" class="app-btn-ghost" data-mektup-taslagi="film">Filmin ses ve hareket sırasını okuma aracında aç</button>
+      </div>
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
@@ -117,10 +145,55 @@
         "Mary Shelley’nin romanı anlatıcıların birbirine ilettiği çerçeveler kullanır. Edison’un J. Searle Dawley yönetimindeki sessiz kısa filmi olayları görsel sahne ve ara yazılara sıkıştırır.",
         "Bir sayfayı kare sayısına çevirmek yerine bilgiyi nereden aldığını düşün. Mektupta aracı bir anlatıcı, filmde görünür hareket ve kurgu iletişimi taşıyabilir.",
         "1910 filmi çok sayıdaki Frankenstein uyarlamasından biridir. Bu kısa filmdeki kararları başka filmlerin biçimine genelleme."
+      ],
+      "mektup-oyku": [
+        "Mektubu sakladım. ⟦Onun dönüp dönmeyeceğini öğrenmekten korkuyordum.⟧",
+        "Anlatıcı korkusunun nedenini kendi ağzından söyler. Okur, mektubu saklama hareketini dönüş haberini öğrenme korkusuyla birlikte okur.",
+        "İlk cümledeki “sakladım” yapılan işi bildirir. İkinci cümledeki “öğrenmekten korkuyordum” bu işe anlatıcının içinden bir bakış açar.",
+        "Mektubu saklamak, başkalarının onu okumasını da önleyebilir. Anlatıcı kimin okuyabileceğini söylemediği için bu olasılık metinde açık kalır."
+      ],
+      "mektup-film": [
+        "Mektubu çekmeceye iter. ⟦Koridorda ayak sesi duyulur. Elini çeker.⟧ Çekmece açık kalır.",
+        "Ayak sesinin kime ait olduğunu gösteren bir plan yok. Seyirci sesin ardından elin durduğunu görür. Biri geliyor olabilir, ama kişi kim ve mektubu gördü mü?",
+        "Ses, mektubun çekmeceye girişi ile elin geri çekilişi arasında duyulur. Açık kalan çekmece, saklama işinin yarıda kesildiğini gösterir.",
+        "Ayak sesini beklenen kişinin dönüşü olarak duyabilirsin. Sesi yaklaşan bir tanığa bağlarsan aynı hareket, mektubu saklarken yakalanma kaygısını düşündürür."
       ]
     }
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    (() => {
+      const workshop = document.getElementById("cekmece-atolyesi");
+      const readings = JSON.parse(document.getElementById("reading-options").textContent);
+      for (const excerpt of workshop.querySelectorAll("[data-mektup-metni]")) {
+        excerpt.textContent = readings["mektup-" + excerpt.dataset.mektupMetni][0].replace(/[⟦⟧]/gu, "");
+      }
+      const responses = {
+        donus: "Koridordaki sesi beklenen kişinin dönüşüne bağladın. Öyküyü okumamış bir seyircinin sesi tanıyabilmesi için filmin daha önceki bir sahnesinde ne duyması gerekirdi?",
+        saklama: "Mektubun görülme ihtimalini öne çıkardın. Çekmecenin açık kalması bu okumana nasıl katkı yapıyor? Gelen kişinin kimliğini hangi ayrıntıdan çıkarabilirsin?",
+        acik: "Ayak sesiyle kesilen hareket, iki okumaya da yer bırakıyor. Koridordaki kişiyi gösteren tek bir karşı plan eklesen hangi yorum güçlenirdi?",
+        baska: "Önerdiğin gerekçeyi çekmecenin açık kaldığı son görüntüyle sına. Öyküdeki korku cümlesini hiç duymamış bir seyirci de senin okumana ulaşabilir miydi?",
+      };
+      window.AcelyaWorkshopResponse.mount(workshop, {
+        compare({ yorum }) {
+          return [
+            { label: "Öyküdeki dayanak", text: readings["mektup-oyku"][1] },
+            { label: "Filmden iki olası okuma", text: readings["mektup-film"][1] + " " + readings["mektup-film"][3] },
+            { label: "Yorumuna dön", text: responses[yorum] },
+          ];
+        },
+      });
+      for (const button of workshop.querySelectorAll("[data-mektup-taslagi]")) {
+        button.addEventListener("click", () => {
+          const select = document.getElementById("yaklasim-sec");
+          select.value = "mektup-" + button.dataset.mektupTaslagi;
+          select.dispatchEvent(new Event("input", { bubbles: true }));
+          document.getElementById("okuma-metni").focus();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
