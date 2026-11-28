@@ -31,8 +31,6 @@ const stops = [
 ];
 const stopHref = (stop) => stop.page + ".html?yol=" + id + "#" + stop.anchor;
 const absolute = (href) => new URL(href, base).href;
-const votesId = "oylari-sayinca-neyi-ogreniriz";
-const votesGuide = "ogrenme-yollari.html#" + votesId;
 const votesStops = [
   {
     page: "sosyal-psikoloji", anchor: "cizgi-oylamasi-atolyesi",
@@ -54,7 +52,41 @@ const votesStops = [
     revision: "Radyoda kararın nasıl alındığına bakmıştım. Suda ise kararın kimleri etkilediğine ve itiraza da bakarım.",
   },
 ];
-const votesHref = stop => stop.page + ".html?yol=" + votesId + "#" + stop.anchor;
+const votingRoute = {
+  id: "oylari-sayinca-neyi-ogreniriz",
+  title: "Oyları sayınca neyi öğreniriz?",
+  seedField: "gerekce",
+  firstAmendment: "Açık ve gizli yanıtları ayrı saymalıyım.",
+  secondAmendment: "İkinci hafta Ela karşı oy kullandı.",
+  stops: votesStops,
+};
+const repetitionRoute = {
+  id: "tekrar-ne-zaman-daha-guclu-kanit-saglar",
+  title: "Tekrar ne zaman daha güçlü kanıt sağlar?",
+  seedField: "olcut",
+  firstAmendment: "İki tanığa da haberi nereden aldığını sorarım.",
+  secondAmendment: "Sapmayı bilinen uzunluklarla denetlemeliyim.",
+  stops: [
+    {
+      page: "epistemoloji", anchor: "taniklik-atolyesi",
+      choices: { yargi: "askida" }, text: { olcut: "İki mesajın birbirinden bağımsız gözlemlerden gelmesini ararım." },
+      evidence: /Can başka bir kapıdan[\s\S]*aynı eski duyuruya dayanıyor/,
+      revision: "Ayrı kapılardan görülen ders ikinci bir dayanak sağlıyor. Eski duyurunun aktarılması aynı kaynağa dönüyor.",
+    },
+    {
+      page: "bilimsel-yontem-olcme-ve-belirsizlik", anchor: "yuz-olcum-atolyesi",
+      choices: { tekrar: "kayma", kalibrasyon: "azalir" }, text: { gerekce: "Bütün okumalarda aletin aynı sıfır kayması var." },
+      evidence: /100 ham okuma[\s\S]*sistematik kısmı \+0,8000 mm[\s\S]*İki referansla düzeltilen aynı 100 okuma/,
+      revision: "Tanıklarda kaynağı sormuştum. Ölçümde de yüz okumanın aynı aletin kaymasını taşıdığını iki referansla görebilirim.",
+    },
+    {
+      page: "bellek-ve-ogrenme", anchor: "ikinci-gun-atolyesi",
+      choices: { ebbinghaus: "azalir", mack: "azalir" },
+      evidence: /%33,7[\s\S]*%27,8[\s\S]*%31,6[\s\S]*%36,5/,
+      revision: "Ebbinghaus ve Mack’in iki günlük değişimleri ters yönlü. Farkı yorumlarken kişilerin yanı sıra kullanılan listeleri de karşılaştırırım.",
+    },
+  ],
+};
 
 async function serveLocalFile(route) {
   const url = new URL(route.request().url());
@@ -92,12 +124,13 @@ function disableStorage(page) {
 async function answerWorkshop(section, stop, touch) {
   const form = section.locator("form[data-ready]");
   for (const [key, val] of Object.entries(stop.choices || {})) await form.locator('[name="' + key + '"]').selectOption(val);
-  for (const [key, val] of Object.entries(stop.text)) await form.locator('[name="' + key + '"]').fill(val);
+  const textAnswers = stop.text || {};
+  for (const [key, val] of Object.entries(textAnswers)) await form.locator('[name="' + key + '"]').fill(val);
   await activateControl(form.locator('[type="submit"]'), touch);
   const comparison = section.locator(".workshop-comparison");
   await comparison.waitFor();
   assert.match(await comparison.innerText(), stop.evidence);
-  for (const value of Object.values(stop.text)) assert.ok((await comparison.innerText()).includes(value));
+  for (const value of Object.values(textAnswers)) assert.ok((await comparison.innerText()).includes(value));
   return comparison;
 }
 
@@ -225,7 +258,7 @@ async function checkRoute(browser, width, height) {
   }
 }
 
-async function checkVotingRoute(browser, width, height) {
+async function checkRevisionRoute(browser, route, width, height) {
   const touch = width === 360;
   const activate = control => activateControl(control, touch);
   const context = await createContext(browser, width, height);
@@ -233,12 +266,15 @@ async function checkVotingRoute(browser, width, height) {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    const [first, second] = votesStops;
+    const [first, second] = route.stops;
+    const guideHref = "ogrenme-yollari.html#" + route.id;
+    const lessonHref = stop => stop.page + ".html?yol=" + route.id + "#" + stop.anchor;
+    const seedText = first.text[route.seedField];
 
     // Doğrudan ikinci durakta başlayan bir okura önceki durak sunulur.
-    await page.goto(absolute(votesHref(second)));
+    await page.goto(absolute(lessonHref(second)));
     const previous = page.locator("[data-route-previous]");
-    await previous.locator('a[href="' + votesHref(first) + '"]').waitFor();
+    await previous.locator('a[href="' + lessonHref(first) + '"]').waitFor();
     assert.ok(!(await previous.locator("blockquote").isVisible()));
     assert.ok(!(await page.locator("[data-route-revision]").isVisible()));
 
@@ -247,33 +283,33 @@ async function checkVotingRoute(browser, width, height) {
     await answerWorkshop(page.locator("#" + first.anchor), first, touch);
     assert.equal(await page.locator("[data-route-revision], [data-route-previous]").count(), 0);
     await page.goto(absolute("index.html"));
-    await page.getByRole("searchbox").fill("Oyları sayınca neyi öğreniriz?");
-    await activate(page.locator('#menuBody a[href="' + votesGuide + '"]'));
-    await page.waitForURL(absolute(votesGuide));
-    const card = page.locator("details#" + votesId + "[open]");
+    await page.getByRole("searchbox").fill(route.title);
+    await activate(page.locator('#menuBody a[href="' + guideHref + '"]'));
+    await page.waitForURL(absolute(guideHref));
+    const card = page.locator("details#" + route.id + "[open]");
     const start = card.locator("a.yol-next");
     await start.waitFor();
-    assert.deepEqual(await card.locator("a.yol-link").evaluateAll(links => links.map(a => a.getAttribute("href"))), votesStops.map(votesHref));
+    assert.deepEqual(await card.locator("a.yol-link").evaluateAll(links => links.map(a => a.getAttribute("href"))), route.stops.map(lessonHref));
     assert.equal(await card.locator(".is-done").count(), 0);
-    assert.equal(await start.getAttribute("href"), votesHref(first));
+    assert.equal(await start.getAttribute("href"), lessonHref(first));
 
     // Bu sekme açıkken diğer sekmedeki gerçek kayıtlarla ilerleme güncellenir.
     const guideTab = await context.newPage();
-    await guideTab.goto(absolute(votesGuide));
-    const guideCard = guideTab.locator("details#" + votesId + "[open]");
+    await guideTab.goto(absolute(guideHref));
+    const guideCard = guideTab.locator("details#" + route.id + "[open]");
     const goOn = guideCard.locator("a.yol-next");
     await goOn.waitFor();
     await activate(start);
     const savedNotes = [];
-    for (const [index, stop] of votesStops.entries()) {
-      await page.waitForURL(absolute(votesHref(stop)));
+    for (const [index, stop] of route.stops.entries()) {
+      await page.waitForURL(absolute(lessonHref(stop)));
       const section = page.locator("#" + stop.anchor);
       await section.locator(".question-route-context").waitFor();
       const reflection = section.locator("form[data-route-revision]");
       const note = reflection.getByRole("textbox", { name: /.+/ });
       if (index === 0) {
         await section.locator(".workshop-comparison").waitFor();
-        assert.ok((await section.locator(".workshop-comparison").innerText()).includes(first.text.gerekce));
+        assert.ok((await section.locator(".workshop-comparison").innerText()).includes(seedText));
       } else {
         await previous.locator("blockquote").waitFor();
         assert.equal(await previous.locator("blockquote").innerText(), savedNotes[index - 1]);
@@ -282,9 +318,8 @@ async function checkVotingRoute(browser, width, height) {
       }
       await note.waitFor();
       assert.equal(await guideCard.locator(".is-done").count(), index);
-      assert.equal(await goOn.getAttribute("href"), votesHref(stop));
+      assert.equal(await goOn.getAttribute("href"), lessonHref(stop));
 
-      let revised = stop.revision;
       if (index === 0) {
         await note.fill("   ");
         await activate(reflection.locator('[type="submit"]'));
@@ -292,23 +327,21 @@ async function checkVotingRoute(browser, width, height) {
         assert.equal(await guideCard.locator(".is-done").count(), 0);
         await note.fill("");
       }
-      if (index < 2) {
-        const seed = reflection.getByRole("button", { name: index === 0 ? "Gerekçemle başla" : "Önceki yorumumla başla" });
-        await activate(seed);
-        const source = index === 0 ? first.text.gerekce : savedNotes[0];
-        assert.equal(await note.inputValue(), source);
-        assert.ok(await note.evaluate(el => el === document.activeElement));
-        assert.ok(!(await seed.isVisible()));
-        assert.equal(await guideCard.locator(".is-done").count(), index);
-        revised = source + " " + stop.revision;
-      }
+      const seed = reflection.getByRole("button", { name: index === 0 ? "Gerekçemle başla" : "Önceki yorumumla başla" });
+      await activate(seed);
+      const source = index === 0 ? seedText : savedNotes[index - 1];
+      assert.equal(await note.inputValue(), source);
+      assert.ok(await note.evaluate(el => el === document.activeElement));
+      assert.ok(!(await seed.isVisible()));
+      assert.equal(await guideCard.locator(".is-done").count(), index);
+      let revised = source + " " + stop.revision;
       await note.fill(revised);
       if (index === 2) {
         // Önceki durakta başka sekmeden yapılan düzeltme taslağın üzerine yazmaz.
         const editor = await context.newPage();
-        await editor.goto(absolute(votesHref(second)));
+        await editor.goto(absolute(lessonHref(second)));
         const previousForm = editor.locator("form[data-route-revision]");
-        const amendment = savedNotes[1] + " İkinci hafta Ela karşı oy kullandı.";
+        const amendment = savedNotes[1] + " " + route.secondAmendment;
         await previousForm.getByRole("textbox").fill(amendment);
         await activate(previousForm.locator('[type="submit"]'));
         await previous.locator("blockquote").filter({ hasText: amendment }).waitFor();
@@ -318,8 +351,8 @@ async function checkVotingRoute(browser, width, height) {
       }
       await activate(reflection.locator('[type="submit"]'));
       if (index === 0) {
-        await guideCard.locator('a.yol-next[href="' + votesHref(second) + '"]').waitFor();
-        revised += " Açık ve gizli yanıtları ayrı saymalıyım.";
+        await guideCard.locator('a.yol-next[href="' + lessonHref(second) + '"]').waitFor();
+        revised += " " + route.firstAmendment;
         await note.fill(revised);
         await activate(reflection.locator('[type="submit"]'));
       }
@@ -330,14 +363,23 @@ async function checkVotingRoute(browser, width, height) {
       await guideCard.locator(".is-done").nth(index).waitFor();
       assert.equal(await guideCard.locator(".is-done").count(), index + 1);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      const nextHref = index + 1 < votesStops.length ? votesHref(votesStops[index + 1]) : votesGuide;
+      const nextHref = index + 1 < route.stops.length ? lessonHref(route.stops[index + 1]) : guideHref;
       const nav = section.getByRole("navigation", { name: "Soru yolu", exact: true });
-      await activate(nav.locator('a[href="' + nextHref + '"]'));
+      const next = nav.locator('a[href="' + nextHref + '"]');
+      for (const control of [reflection, note, next]) {
+        assert.ok(await control.evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          const section = el.closest("[data-lesson-workshop]").getBoundingClientRect();
+          return rect.width > 0 && rect.left >= section.left - 1 && rect.right <= section.right + 1 &&
+            el.scrollWidth <= el.clientWidth + 1;
+        }), stop.page + " · " + width + " px · form ve geçiş bağlantısı atölyeye sığıyor");
+      }
+      await activate(next);
     }
-    await page.waitForURL(absolute(votesGuide));
+    await page.waitForURL(absolute(guideHref));
     await card.locator(".yol-next--done").waitFor();
     assert.match(await card.locator(".yol-stats").innerText(), /3 kayıtlı yol yorumu/);
-    assert.equal(await page.locator("details#" + id + " .is-done").count(), 0);
+    assert.equal(await page.locator(".yol-question:not(#" + route.id + ") .is-done").count(), 0);
     const records = card.locator("details.yol-saved");
     assert.equal(await records.count(), 3);
     for (const [index, value] of savedNotes.entries()) {
@@ -347,7 +389,7 @@ async function checkVotingRoute(browser, width, height) {
     }
     if (!touch) {
       await disableStorage(page);
-      await page.goto(absolute(votesHref(first)));
+      await page.goto(absolute(lessonHref(first)));
       const section = page.locator("#" + first.anchor);
       await answerWorkshop(section, first, touch);
       const reflection = section.locator("form[data-route-revision]");
@@ -355,12 +397,12 @@ async function checkVotingRoute(browser, width, height) {
       await activate(reflection.locator('[type="submit"]'));
       assert.match(await reflection.getByRole("status").innerText(), /kalıcı kayda izin vermiyor/);
       assert.equal(await reflection.getByRole("textbox").inputValue(), first.revision);
-      await page.goto(absolute(votesGuide));
+      await page.goto(absolute(guideHref));
       await start.waitFor();
       assert.equal(await card.locator(".is-done").count(), 0);
     }
     assert.deepEqual(errors, []);
-    console.log(width + " px · oylama yolu, üç gelişen yorum, düzenleme, bağımsız kayıt ve rehberde karşılaştırma PASS");
+    console.log(width + " px · " + route.title + " · üç gelişen yorum, düzenleme, bağımsız kayıt ve rehberde karşılaştırma PASS");
   } finally {
     await context.close();
   }
@@ -370,8 +412,10 @@ const browser = await chromium.launch();
 try {
   await checkRoute(browser, 360, 740);
   await checkRoute(browser, 1280, 800);
-  await checkVotingRoute(browser, 360, 740);
-  await checkVotingRoute(browser, 1280, 800);
+  for (const route of [votingRoute, repetitionRoute]) {
+    await checkRevisionRoute(browser, route, 360, 740);
+    await checkRevisionRoute(browser, route, 1280, 800);
+  }
 } finally {
   await browser.close();
 }

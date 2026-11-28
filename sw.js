@@ -8,7 +8,7 @@
  */
 
 // --- generated:version ---
-const VERSION = "acelya-acd50880f5";
+const VERSION = "acelya-53679aa222";
 // --- end:version ---
 
 // --- generated:core ---

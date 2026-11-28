@@ -40,6 +40,13 @@ sayımla karşılaştırıp kendi yorumunu yazarsın. Sonraki duraklarda önceki
 yorumunu yeniden okuyup yeni kayıtların ışığında geliştirebilirsin.
 Üç yorumun da yol rehberinde, yazdığın sırayla saklanır.
 
+[Tekrar ne zaman daha güçlü kanıt sağlar?](ogrenme-yollari.html#tekrar-ne-zaman-daha-guclu-kanit-saglar)
+yolunda aynı dersliği bildiren iki kişinin mesajlarından yola çıkarsın.
+İlk yorumunu, sıfırı kaymış bir aletle yapılan yüz ölçümü incelerken
+yeniden ele alırsın. Son durakta Ebbinghaus ile Mack’in ayrı hece listelerini
+bir ve iki gün sonra yeniden öğrenirken ne kadar zaman kazandıklarını karşılaştırırsın.
+Her durakta önceki düşünceni geliştirip üç yorumunu rehberde karşılaştırabilirsin.
+
 Film Çözümleme Atölyesi’nde Frankenstein’ın iki ayna sahnesine ilişkin
 yorumunu örnek okumayla, Sarkaç Laboratuvarı’nda ise tahminini iki ölçümle
 karşılaştırabilirsin. Şiir Çözümleme’de dize sonuna ilişkin yorumunu, Arkeoloji
@@ -224,7 +231,7 @@ npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkile
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
 npm run test:atolyeler # yetmiş iki atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
-npm run test:soru-yolu # iki soru yolunda kayıt, yorum geliştirme ve ilerleme
+npm run test:soru-yolu # soru yollarında kayıt, yorum geliştirme ve ilerleme
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

@@ -288,9 +288,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     <textarea id="yuz-olcum-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
     <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve ölçümleri karşılaştır</button>
   </form>
-  <div class="mb-row" data-after-comparison hidden>
-    <button type="button" class="app-btn-ghost" data-olcum-serisi="ham">100 ham okumayı ölçme masasında aç</button>
-    <button type="button" class="app-btn-ghost" data-olcum-serisi="kalibre">100 kalibre edilmiş okumayı aç</button>
+  <div data-after-comparison hidden>
+    <div class="mb-row">
+      <button type="button" class="app-btn-ghost" data-olcum-serisi="ham">100 ham okumayı ölçme masasında aç</button>
+      <button type="button" class="app-btn-ghost" data-olcum-serisi="kalibre">100 kalibre edilmiş okumayı aç</button>
+    </div>
   </div>
 </section>
 
