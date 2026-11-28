@@ -55,7 +55,7 @@ window.ACELYA_DIGEST["robotik-ve-kinematik"] = {
   ],
   lab: {
     intro:
-      "Laboratuvarda dört sekme var: <strong>01 · İleri kinematik</strong>, <strong>02 · Ters kinematik</strong>, <strong>03 · Jacobian ve tekillik</strong> ve <strong>04 · Yörünge planlama</strong>. Kartların bir kısmı kuramın formülünü, bir kısmı sayfanın kendi ölçümünü gösterir: örneklenmiş hücreleri sayarak bulunan alan, sonlu farklarla alınan Jacobian, sanal işle bulunan tork, konum örneklerinden türetilen hız. Fark kartları ikisini karşılaştırır. Zaman türevleri üs işaretiyle yazılır: θ′ = dθ/dt, θ″ = d²θ/dt². Model yalnız kinematiktir; kütle, yerçekimi ve motor sınırları yoktur.",
+      "<a href='#cizici-atolyesi'>Robot kalemi hangi çizgiyi tamamlar?</a> İki çizgiyi karşılaştır, tahminini gerekçesiyle kaydet ve kalemin yolunu modelde izle. Laboratuvarda dört sekme var: <strong>01 · İleri kinematik</strong>, <strong>02 · Ters kinematik</strong>, <strong>03 · Jacobian ve tekillik</strong> ve <strong>04 · Yörünge planlama</strong>. Kartların bir kısmı kuramın formülünü, bir kısmı sayfanın kendi ölçümünü gösterir: örneklenmiş hücreleri sayarak bulunan alan, sonlu farklarla alınan Jacobian, sanal işle bulunan tork, konum örneklerinden türetilen hız. Fark kartları ikisini karşılaştırır. Zaman türevleri üs işaretiyle yazılır: θ′ = dθ/dt, θ″ = d²θ/dt². Model yalnız kinematiktir; kütle, yerçekimi ve motor sınırları yoktur.",
     experiments: [
       {
         title: "Halkanın alanı ve ızgaranın payı",

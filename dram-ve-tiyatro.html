@@ -9,6 +9,12 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <style>
+    #tren-sesi-atolyesi [role="group"] { display: flex; gap: .5rem; flex-wrap: wrap; }
+    #tren-sesi-atolyesi [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+    #prova-isareti { padding: .8em 1em; border-inline-start: 3px solid var(--accent); background: var(--bg-input); }
+  </style>
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="dram-ve-tiyatro">
@@ -55,6 +61,35 @@
         </div>
       </div>
 
+    </section>
+    <section class="workshop-response" id="tren-sesi-atolyesi" data-lesson-workshop aria-labelledby="tren-sesi-baslik">
+      <h2 id="tren-sesi-baslik">Tren sesi repliğin neresine girmeli?</h2>
+      <p>Deniz ile Ece bir istasyonda son treni bekliyor. Seyirci peronu göremiyor. Bu kısa sahnenin yönetmeni sensin. Oyuncuların sözü ve hareketi iki provada da aynı kalacak.</p>
+      <div class="workshop-materials">
+        <figure><figcaption>Oyuncunun repliği</figcaption><blockquote>Deniz, Ece’ye dönüp “Daha vaktimiz var,” der.</blockquote></figure>
+        <figure><figcaption>Sahne dışındaki ses</figcaption><blockquote>Trenin tekerlekleri hızlanır. Rayların sesi uzaklaşır.</blockquote></figure>
+      </div>
+      <p>Sahnenin sonunda Ece valizini bankın altından çekip dizlerine alıyor. Bu harekete gelene kadar seyircinin Deniz’in sözüne nasıl bir anlam vermesini istersin?</p>
+      <form>
+        <label for="tren-sira">Tren sesini ne zaman verirsin?</label>
+        <select id="tren-sira" name="sira" required data-answer-label="Sahneleme kararın">
+          <option value="">Bir zamanlama seç</option>
+          <option value="ses">Deniz konuşmadan önce</option>
+          <option value="replik">Deniz konuştuktan sonra</option>
+        </select>
+        <label for="tren-yorum">Bu sırayla oynandığında “Daha vaktimiz var” sözü sana nasıl geliyor? Seyircinin o anda ne bildiğini düşün.</label>
+        <textarea id="tren-yorum" name="yorum" rows="3" maxlength="900" required data-answer-label="Yönetmen notun"></textarea>
+        <button type="submit" class="app-btn-primary">Yorumumu kaydet ve iki provayı karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <h3>Prova metnini adım adım oku</h3>
+        <div role="group" aria-label="Prova sırası">
+          <button type="button" class="app-btn-ghost" data-prova="ses">Önce ses</button>
+          <button type="button" class="app-btn-ghost" data-prova="replik">Önce replik</button>
+        </div>
+        <p id="prova-isareti" role="status" aria-atomic="true"></p>
+        <button type="button" class="app-btn-ghost" id="prova-sonraki">Sonraki sahne işareti</button>
+      </div>
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
@@ -131,5 +166,43 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    (() => {
+      const trial = document.getElementById('tren-sesi-atolyesi');
+      const [line, sound] = Array.from(trial.querySelectorAll('blockquote'), quote => quote.textContent);
+      const gesture = 'Ece valizini bankın altından çekip dizlerine alır.';
+      const rehearsals = { ses: [sound, line, gesture], replik: [line, sound, gesture] };
+      const controls = trial.querySelectorAll('[data-prova]');
+      const next = document.getElementById('prova-sonraki');
+      const cue = document.getElementById('prova-isareti');
+      let order, step;
+
+      function showCue() {
+        cue.textContent = (step + 1) + ' / 3 · ' + rehearsals[order][step];
+        next.disabled = step === rehearsals[order].length - 1;
+      }
+      function startRehearsal(choice) {
+        order = choice;
+        step = 0;
+        for (const button of controls) button.setAttribute('aria-pressed', String(button.dataset.prova === order));
+        showCue();
+      }
+      for (const button of controls) button.addEventListener('click', () => startRehearsal(button.dataset.prova));
+      next.addEventListener('click', () => { step++; showCue(); });
+      window.AcelyaWorkshopResponse.mount(trial, {
+        compare({ sira }) {
+          startRehearsal(sira);
+          return [
+            { label: 'Önce ses · Bir okuma', text: 'Deniz konuşurken seyirci trenin uzaklaştığını çoktan işitti. “Daha vaktimiz var” sözü Ece’yi avutma çabası gibi duyulabilir. Ece’nin valizi dizine alışı bu teselliyi kabul ettiği anlamına mı geliyor?' },
+            { label: 'Önce replik · Bir okuma', text: 'Seyirci sözü duyduğunda trenin hâlâ peronda olduğunu düşünebilir. Ardından uzaklaşan tekerlekler bu güveni sarsar. Ece’nin aynı hareketi şimdi gidişe bir tepki gibi görünebilir.' },
+            { label: 'Yönetmen notuna dön', text: sira === 'ses'
+              ? 'Sesi öne aldın. Deniz’in de treni işittiğini seyirciye göstermek istesen, replikten önce oyuncunun bakışını nereye çevirirdin?'
+              : 'Sözü öne aldın. Replikle tren sesi arasındaki sessizliği uzatırsan seyirci Deniz’e inanmak için daha çok zaman bulur mu?' },
+          ];
+        },
+      });
+    })();
+  </script>
 </body>
 </html>

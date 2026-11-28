@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Takvimler ve Zaman Ölçümü: Jülyen, Gregoryen, Hicrî, Rumî ve Tarih Çevirme</title><meta name="description" content="Gün, ay ve yıl birbirine tam bölünmez. Artık yıl kurallarını ve Metonik döngüyü kendin kur, Jülyen–Gregoryen farkını yıl yıl gör, Hicrî ve Rumî tarihleri çevir, Paskalya hesabını adım adım izle."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Takvimler ve Zaman Ölçümü: Jülyen, Gregoryen, Hicrî, Rumî ve Tarih Çevirme</title><meta name="description" content="Gün, ay ve yıl birbirine tam bölünmez. Artık yıl kurallarını ve Metonik döngüyü kendin kur, Jülyen–Gregoryen farkını yıl yıl gör, Hicrî ve Rumî tarihleri çevir, Paskalya hesabını adım adım izle."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .tk-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.tk-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.tk-intro h2{font-size:.95rem;margin:0 0 6px}.tk-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .tk-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.tk-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.tk-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .tk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px;align-items:start}.tk-grid>div,.tk-grid>aside{min-width:0}
@@ -166,7 +166,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="tk-cards"><article class="tk-card"><h3>Çekirdek nasıl çevirir?</h3><p>Her tarih önce tek bir sayıya, Jülyen gün numarasına (JGN) çevrilir: 0 numaralı gün, Jülyen takvimle 1 Ocak MÖ 4713 öğlen başlayan gündür. Sonra o sayıdan öbür takvime geçilir. Haftanın günü (JGN + 1) mod 7'dir (0 = Pazar). Jülyen ve Gregoryen için taban bölmeli tam sayı formülleri, Hicrî için 30 yıllık döngünün gün sayımı, Rumî için 1840, 1917 ve 1926 kuralları kullanılır.</p></article><article class="tk-card"><h3>Neyle sınandı?</h3><p>ABD Deniz Gözlemevi'nin (USNO) dönüştürücüsünden alınan dokuz tarih (JGN 0; 4 ve 15 Ekim 1582; 16 Temmuz 622; 13 Mart 1840; 14 Eylül 1752; 1 Mart 1917; 1 Ocak 1926; 1 Ocak 2000), kaynaklardaki haftanın günleri ve Paskalya tarihleri, ayrıca bağımsız bir gün gün sayan uygulama: kalıcı test dosyası her birini denetler.</p></article></div>
 </div>
 <aside class="tk-panel"><h2>Bir tarih gir</h2>
-<div class="tk-field"><label for="cvPreset">Hazır tarih</label><select id="cvPreset"><option value="kanun698">698 sayılı Kanun (Rumî 26 Kânunuevvel 1341)</option><option value="reform1">Son Jülyen gün: 4 Ekim 1582</option><option value="reform2">İlk Gregoryen gün: 15 Ekim 1582</option><option value="jd0">JGN 0</option><option value="j2000">JGN 2 451 545 (1 Ocak 2000)</option><option value="hicret">Hicrî 1 Muharrem 1</option><option value="rumi1256">Rumî 1 Mart 1256</option><option value="rumi1332">Rumî 15 Şubat 1332</option><option value="brit1752">Britanya: Jülyen 2 Eylül 1752</option><option value="ekim1917">Rusya: Jülyen 25 Ekim 1917</option><option value="custom">Kendi tarihim</option></select></div>
+<div class="tk-field"><label for="cvPreset">Hazır tarih</label><select id="cvPreset"><option value="kanun698">698 sayılı Kanun (Rumî 26 Kânunuevvel 1341)</option><option value="reform1">Son Jülyen gün: 4 Ekim 1582</option><option value="reform2">İlk Gregoryen gün: 15 Ekim 1582</option><option value="jd0">JGN 0</option><option value="j2000">JGN 2 451 545 (1 Ocak 2000)</option><option value="hicret">Hicrî 1 Muharrem 1</option><option value="rumi1256">Rumî 1 Mart 1256</option><option value="rumi1332">Rumî 15 Şubat 1332</option><option value="brit1752">Britanya: Jülyen 2 Eylül 1752</option><option value="paris1752">Paris: Gregoryen 12 Eylül 1752</option><option value="ekim1917">Rusya: Jülyen 25 Ekim 1917</option><option value="custom">Kendi tarihim</option></select></div>
 <div class="tk-field"><label for="cvCal">Girdiğin takvim</label><select id="cvCal"><option value="greg">Gregoryen</option><option value="jul">Jülyen</option><option value="jdn">Jülyen gün numarası</option><option value="hijri">Hicrî (tablo)</option><option value="rumi">Rumî</option></select></div>
 <div class="tk-fields ymd" id="cvYmd"><div class="tk-field"><label for="cvD">Gün</label><input id="cvD" type="number" inputmode="numeric" min="1" max="31" step="1"></div><div class="tk-field"><label for="cvM">Ay</label><select id="cvM"></select></div><div class="tk-field"><label for="cvY">Yıl</label><input id="cvY" type="number" inputmode="numeric" step="1"></div></div>
 <div class="tk-field" id="cvJdnBox" hidden><label for="cvJdnIn">Jülyen gün numarası</label><input id="cvJdnIn" type="text" inputmode="numeric" autocomplete="off"></div>
@@ -223,6 +223,35 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </aside></div>
 </section>
 
+<section class="workshop-response" id="liman-kayitlari-atolyesi" data-lesson-workshop aria-labelledby="liman-baslik">
+  <h2 id="liman-baslik">Hangi limanda yükleme önce yapıldı?</h2>
+  <p>1752’de iki ayrı gemiye yapılan yüklemeleri tarih sırasına koyuyorsun. Bu alıştırma için yazılan iki kurmaca defter kaydında kâtipler kendi şehirlerinin takvimini kullanıyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Londra · Jülyen takvim</figcaption><blockquote>2 Eylül 1752. Öğle vakti yün balyaları gemiye yüklendi.</blockquote></figure>
+    <figure><figcaption>Paris · Gregoryen takvim</figcaption><blockquote>12 Eylül 1752. Öğle vakti un çuvalları mavnaya yüklendi.</blockquote></figure>
+  </div>
+  <p>O hafta Britanya’da takvim değişti. Londra’daki kâtip, 2 Eylül’ü izleyen güne yeni takvimle 14 Eylül yazacaktı. Paris’teki kâtip aynı hafta boyunca Gregoryen takvimi kullandı.</p>
+  <form>
+    <label for="liman-sira">Hangi yükleme daha önce gerçekleşti?</label>
+    <select id="liman-sira" name="once" required data-answer-label="Sıralaman">
+      <option value="">Bir sıralama seç</option>
+      <option value="londra">Önce Londra’daki yükleme</option>
+      <option value="paris">Önce Paris’teki yükleme</option>
+      <option value="ayni">İki yükleme aynı gün</option>
+    </select>
+    <label for="liman-dayanak">İki tarihi karşılaştırırken takvim değişimini nasıl hesaba kattın?</label>
+    <textarea id="liman-dayanak" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Sıralamamı kaydet ve tarihleri karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <div class="tk-row">
+      <button type="button" class="app-btn-ghost" data-liman-tarihi="brit1752">Londra kaydını çeviricide aç</button>
+      <button type="button" class="app-btn-ghost" data-liman-tarihi="paris1752">Paris kaydını çeviricide aç</button>
+    </div>
+    <p>İki ülkedeki geçiş tarihlerini dönemin belgelerinde okuyabilirsin. <a href="https://www.legislation.gov.uk/apgb/Geo2/24/23/contents">Britanya’nın 1750 tarihli Takvim Yasası</a> · <a href="https://archives.cotedor.fr/v2/site/AD21/Apprendre/Atelier_du_chancelier_Rolin/Paleographie/Groupe_debutants/Documents_etudies_en_2009-2010/Document_8_-_Retranchement_de_dix_jours_sur_lannee_1582">Fransa’nın 1582 tarihli takvim fermanı</a></p>
+  </div>
+</section>
+
 <details class="tk-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Tropical_year" rel="noopener">Tropical year</a>, <a href="https://en.wikipedia.org/wiki/Lunar_month" rel="noopener">Lunar month</a>, <a href="https://en.wikipedia.org/wiki/Sidereal_time" rel="noopener">Sidereal time</a>, <a href="https://en.wikipedia.org/wiki/Metonic_cycle" rel="noopener">Metonic cycle</a>, <a href="https://en.wikipedia.org/wiki/Julian_calendar" rel="noopener">Julian calendar</a>, <a href="https://en.wikipedia.org/wiki/Gregorian_calendar" rel="noopener">Gregorian calendar</a>, <a href="https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar" rel="noopener">Adoption of the Gregorian calendar</a>, <a href="https://en.wikipedia.org/wiki/Julian_day" rel="noopener">Julian day</a>, <a href="https://en.wikipedia.org/wiki/Date_of_Easter" rel="noopener">Date of Easter</a>, <a href="https://en.wikipedia.org/wiki/Islamic_calendar" rel="noopener">Islamic calendar</a>, <a href="https://en.wikipedia.org/wiki/Tabular_Islamic_calendar" rel="noopener">Tabular Islamic calendar</a>, <a href="https://en.wikipedia.org/wiki/Rumi_calendar" rel="noopener">Rumi calendar</a>, <a href="https://en.wikipedia.org/wiki/Hebrew_calendar" rel="noopener">Hebrew calendar</a>, <a href="https://en.wikipedia.org/wiki/Chinese_calendar" rel="noopener">Chinese calendar</a>, <a href="https://en.wikipedia.org/wiki/Solar_Hijri_calendar" rel="noopener">Solar Hijri calendar</a>, <a href="https://en.wikipedia.org/wiki/Year_zero" rel="noopener">Year zero</a>, <a href="https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates" rel="noopener">Old Style and New Style dates</a>.</li>
 <li>Vikipedi (Türkçe): <a href="https://tr.wikipedia.org/wiki/Rumi_takvim" rel="noopener">Rumi takvim</a> (125 sayılı kanun, ay adları ve gün sayıları).</li>
@@ -231,6 +260,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li>U.S. Naval Observatory, Astronomical Applications: <a href="https://aa.usno.navy.mil/data/JulianDate" rel="noopener">Julian Date Converter</a> (4 Ekim 1582 ve öncesi Jülyen takvimle). Test edilen başvuru değerleri bu dönüştürücünün yanıtlarıdır.</li>
 </ul><p class="tk-note">Ortalama yıl hataları, kayma süreleri, zincir kesirler, haftanın günleri ve tablo Hicrî tarihler sayfanın kendi hesaplarıdır; girdileri yukarıdaki kaynaklardaki değerlerdir. Rumî takvimin 1917 öncesi yıl kuralı (Mart–Aralık için fark 584, Ocak–Şubat için 585) yılın Mart'ta başlamasından çıkarılmıştır.</p></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -474,7 +504,7 @@ function resetAy(){$('hjYear').value=1448;$('hjVariant').value='std';$('hjMonth'
 $('ayReset').onclick=resetAy;
 
 /* ---------- 4. Çevirici ---------- */
-const PRESETS={kanun698:['rumi',1341,12,26],reform1:['jul',1582,10,4],reform2:['greg',1582,10,15],jd0:['jdn',0],j2000:['jdn',2451545],hicret:['hijri',1,1,1],rumi1256:['rumi',1256,3,1],rumi1332:['rumi',1332,2,15],brit1752:['jul',1752,9,2],ekim1917:['jul',1917,10,25]};
+const PRESETS={kanun698:['rumi',1341,12,26],reform1:['jul',1582,10,4],reform2:['greg',1582,10,15],jd0:['jdn',0],j2000:['jdn',2451545],hicret:['hijri',1,1,1],rumi1256:['rumi',1256,3,1],rumi1332:['rumi',1332,2,15],brit1752:['jul',1752,9,2],paris1752:['greg',1752,9,12],ekim1917:['jul',1917,10,25]};
 const RORDER=[3,4,5,6,7,8,9,10,11,12,1,2];
 function fillMonths(cal){const sel=$('cvM'),cur=sel.value;const opts=cal==='hijri'?T.HMONTHS.map((n,i)=>[i+1,n]):cal==='rumi'?RORDER.map(m=>[m,T.RMONTHS[m-1]]):T.MONTHS.map((n,i)=>[i+1,n]);sel.innerHTML=opts.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');if(cur)sel.value=cur;}
 let cvJ=null;
@@ -570,4 +600,30 @@ function reset(k){({gok:resetGok,jg:resetJg,ay:resetAy,cevir:resetCv,tarihci:res
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
 initGok();buildAdopt();buildAy();buildTh();
 resetGok();resetJg();resetAy();resetCv();resetTh();
+
+const portWorkshop = $('liman-kayitlari-atolyesi');
+window.AcelyaWorkshopResponse.mount(portWorkshop, {
+  compare({ once }) {
+    const london = T.julToJdn(...PRESETS.brit1752.slice(1));
+    const paris = T.gregToJdn(...PRESETS.paris1752.slice(1));
+    const feedback = {
+      londra: 'Defterde 2 sayısı 12’den küçük görünüyor. Londra tarihini Paris’te kullanılan takvime çevirdiğinde sıra değişiyor.',
+      paris: 'Sıralaman gün sayımıyla örtüşüyor. Londra’da yeni takvimle 14 Eylül yazılacak günün bir gün öncesini buldun.',
+      ayni: 'Aynı güne denk gelselerdi gün numaraları eşit olurdu. Burada iki kayıt art arda gelen günlere düşüyor.',
+    };
+    return [
+      { label: 'Londra kaydının Gregoryen karşılığı', text: dstr(T.jdnToGreg(london)) + ' ' + T.WEEKDAYS[T.dow(london)] + '. Jülyen gün numarası ' + fmt(london) + '.' },
+      { label: 'Paris kaydının Gregoryen karşılığı', text: dstr(T.jdnToGreg(paris)) + ' ' + T.WEEKDAYS[T.dow(paris)] + '. Jülyen gün numarası ' + fmt(paris) + '.' },
+      { label: 'Yüklemelerin sırası', text: 'Paris’teki yükleme Londra’dakinden ' + (london - paris) + ' gün önce gerçekleşti. ' + feedback[once] },
+    ];
+  },
+});
+for (const button of portWorkshop.querySelectorAll('[data-liman-tarihi]')) {
+  button.addEventListener('click', () => {
+    const preset = button.dataset.limanTarihi;
+    $('cvPreset').value = preset;
+    loadPreset(preset);
+    show('cevir', true);
+  });
+}
 })();</script></body></html>

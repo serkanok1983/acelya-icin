@@ -36,6 +36,7 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#tren-sesi-atolyesi'>Tren sesi repliğin neresine girmeli?</a> Sahneleme kararını ve yönetmen notunu kaydet. Aynı sözü iki ayrı sırayla prova et.",
     "experiments": [
       {
         "title": "Aristoteles · Eylem ve tanıma",

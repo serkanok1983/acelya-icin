@@ -6,6 +6,7 @@
 <title>Okyanus ve Gelgitler: Gelgit Kuvveti, Deniz Suyu ve Dalgalar</title>
 <meta name="description" content="Güneş Dünya'yı Ay'dan 179 kat güçlü çeker, ama gelgiti Ay yönetir. Gelgit çekimin değil çekim farkının işidir; aynı okyanusta tuz ve sıcaklık suyu katmanlara ayırır, derinlik dalganın hızını belirler.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .og-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -125,7 +126,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <div class="og-plate"><h2>Yapay gelgit kaydı ve harmonik uyum</h2>
   <canvas class="og-canvas og-c-wide" id="cCanvas" role="img" aria-label="Saatlik yapay gelgit kaydı, gürültülü noktalar, uydurulan eğri ve büyük ile küçük gelgit işaretleri"></canvas>
   <p class="og-caption">Noktalar: saatlik gürültülü kayıt. Çizgi: en küçük kareler uyumu. Turuncu dikey çizgiler: ölçülen büyük gelgitler (yarım günlük genlik en büyük), mor: küçük gelgitler.</p></div>
- <div class="og-plate"><h2>İlk üç gün: günlük eşitsizlik</h2>
+ <div class="og-plate"><h2 id="gelgit-uc-gun-grafik" tabindex="-1">İlk üç gün: günlük eşitsizlik</h2>
   <canvas class="og-canvas og-c-wide" id="cZoom" role="img" aria-label="Kaydın ilk üç günü, yüksek su noktaları işaretli"></canvas>
   <p class="og-caption">Gürültüsüz toplam ve yüksek sular (noktalar). K₁ ile O₁ açıkken art arda iki yüksek su eşit olmaz.</p></div>
  <div class="og-stats" aria-live="polite">
@@ -295,6 +296,32 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
+<section class="workshop-response" id="iki-limanda-gelgit-atolyesi" data-lesson-workshop aria-labelledby="iki-liman-baslik">
+  <h2 id="iki-liman-baslik">Hangi limanda yüksek su daha sık görülür?</h2>
+  <p>İki limana birer su seviyesi ölçer yerleştirdiğini düşün. Su yükselmeyi bırakıp alçalmaya başladığında kayıtta bir tepe görürsün. Her limanda yaklaşık 12 saatlik ve yaklaşık 24 saatlik ritimler üst üste biniyor. Aşağıdaki genlikler, her ritmin su seviyesini kaç santimetre oynattığını gösteriyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>Eastport · Maine</figcaption><p id="gelgit-eastport-genlik"></p></figure>
+    <figure><figcaption>Biloxi · Mississippi</figcaption><p id="gelgit-biloxi-genlik"></p></figure>
+  </div>
+  <p>Model, iki istasyonun genliklerini kullanarak örnek kayıtlar üretiyor. Başlangıçta bütün ritimler tepe noktasında. Başlangıç tepesini atlayıp sonraki 72 saatte görülen tepeleri sayacaksın.</p>
+  <form>
+    <label for="gelgit-liman">Üç günde hangi kayıtta daha çok yüksek su beklersin?</label>
+    <select id="gelgit-liman" name="liman" required data-answer-label="Yüksek su tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="eastport">Eastport’ta daha çok</option>
+      <option value="biloxi">Biloxi’de daha çok</option>
+      <option value="esit">İkisinde de eşit sayıda</option>
+    </select>
+    <label for="gelgit-gerekce">Hangi ritimlere baktın? Genliklerin kararını nasıl etkilediğini yaz.</label>
+    <textarea id="gelgit-gerekce" name="gerekce" rows="2" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve tepeleri karşılaştır</button>
+  </form>
+  <div class="og-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-gelgit-istasyonu="eastport">Eastport’un üç günlük grafiğini aç</button>
+    <button type="button" class="app-btn-ghost" data-gelgit-istasyonu="biloxi">Biloxi’nin üç günlük grafiğini aç</button>
+  </div>
+</section>
+
 <div class="og-bottom">
  <article><h2>Neden iki şişkinlik, neden iki dalga hızı?</h2><p class="og-note">Gelgiti yaratan çekimin kendisi değil, Dünya boyunca değişimidir: Ay, yakın yüzü merkezden biraz daha çok, uzak yüzü biraz daha az çeker. Merkezin ivmesini çıkarınca geriye iki yana doğru açılan bir alan kalır; bu yüzden iki şişkinlik vardır ve etki uzaklığın küpüyle azalır. Dalgalarda da benzer bir ayrım vardır: tek bir tepenin hızı (faz hızı) ile enerjinin taşındığı zarfın hızı (grup hızı) derin suda farklı, sığ suda eşittir. Tsunami okyanusta sığ su dalgasıdır, çünkü dalga boyu derinliğin onlarca katıdır.</p></article>
  <article><h2>Modelin sınırları</h2><p class="og-note">Denge gelgiti, gerçek gelgitin yalnız sürücüsüdür: okyanus havzalarının rezonansı, kıtalar ve Coriolis etkisi gerçek açıklığı yer yer on metreyi aşacak kadar değiştirir. Harmonik uyumda yalnız dört bileşen ve sıfır evre kullanılır; gerçek analizlerde düzinelerce bileşen ve yıllık kayıtlar gerekir. Deniz suyu yoğunluğu 1 atm'de hesaplanır, basınç ve sıcaklığın basınçla değişimi yoktur. Dalgalar doğrusal kuramla, düz ya da yavaş değişen dipte incelenir; kırılma, sürtünme ve doğrusal olmayan dalgalar yoktur.</p></article>
@@ -311,6 +338,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="https://en.wikipedia.org/wiki/Seawater">Wikipedia · Seawater</a> ve <a href="https://en.wikipedia.org/wiki/Cabbeling">Cabbeling</a> — yüzey yoğunluğu, tuzluluk aralığı, karışımla yoğunlaşma.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(root){'use strict';
@@ -724,6 +752,40 @@ const reset={force(){set(['fM','fD','fView']);F.view='tidal';F.bulge=true;$('fBu
 $('fReset').addEventListener('click',reset.force);$('cReset').addEventListener('click',reset.cal);$('tReset').addEventListener('click',reset.ts);$('wReset').addEventListener('click',reset.wave);
 function redraw(){if(active==='force'){fDraw();fChart();}else if(active==='cal'){cDraw();cZoom();}else if(active==='ts'){tDraw();tColDraw();}else{wDraw();wChart();wShoal();}}
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});redraw();}
+const portTrial = $('iki-limanda-gelgit-atolyesi');
+const tidePorts = ['eastport', 'biloxi'];
+for (const port of tidePorts) {
+  const [m2, s2, k1, o1] = K.STATIONS[port].map(value => fmt(value, 1));
+  put('gelgit-' + port + '-genlik', 'Yarım günlük bileşenlerin genlikleri ' + m2 + ' ve ' + s2 + ' cm. Günlük bileşenlerinki ' + k1 + ' ve ' + o1 + ' cm.');
+}
+window.AcelyaWorkshopResponse.mount(portTrial, {
+  compare({ liman }) {
+    const rows = tidePorts.map(port => {
+      const peaks = K.inequality(K.STATIONS[port], 3).hw;
+      const times = peaks.map(peak => fmt(peak.t, 1)).join(' · ');
+      return { label: K.STATION_NAMES[port], text: peaks.length + ' yüksek su. Tepeler kaydın şu saatlerinde görülüyor (' + times + ').' };
+    });
+    const feedback = {
+      eastport: 'Tahminin iki kayıttaki tepe sayısıyla örtüşüyor.',
+      biloxi: 'Biloxi kaydındaki ilk iki tepe arasında yaklaşık bir gün var. Eastport’ta bu aralık yarım güne yakın.',
+      esit: 'Kayıtların süresi aynı. Buna karşılık iki limanda su seviyesini en çok değiştiren ritimlerin süreleri farklı.',
+    };
+    rows.push({ label: 'Ritimlerin izi', text: feedback[liman] + ' Eastport’ta yarım günlük bileşenler, Biloxi’de günlük bileşenler daha güçlü. Grafikteki noktalar her bir yüksek suyu işaretliyor.' });
+    return rows;
+  },
+});
+for (const button of portTrial.querySelectorAll('[data-gelgit-istasyonu]')) {
+  button.addEventListener('click', () => {
+    const port = button.dataset.gelgitIstasyonu;
+    set(['cDays', 'cSeed', 'cFitSet']);
+    $('cSta').value = port;
+    cStation(port);
+    $('cNoise').value = 0;
+    tab('cal');
+    cRender();
+    $('gelgit-uc-gun-grafik').focus();
+  });
+}
 tabs.forEach((t,i)=>{$('tab-'+t).addEventListener('click',()=>tab(t));$('tab-'+t).addEventListener('keydown',e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}});});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,button,a,summary'))return;if(e.key==='r'||e.key==='R'){e.preventDefault();reset[active]();}else if(e.code==='Space'&&active==='wave'){e.preventDefault();wSetRun(!W.running);}});
 let rz=0;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(redraw);}).observe(document.querySelector('.app-content'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

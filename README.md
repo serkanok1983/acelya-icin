@@ -61,6 +61,13 @@ karşılayıp karşılamayacağını şebeke modelinde sınayabilirsin. Akademik
 Yazma’da bir bisiklet yolu haberini iki caddenin kayıtlarına dayanarak
 yeniden yazabilir, Kombinatorik ve Sayma’da dört şapkanın nasıl el
 değiştireceğine ilişkin tahminlerini olası 24 dağıtımla karşılaştırabilirsin.
+
+Robotik ve Kinematik’te bir çizici kolun hangi çizgiyi kesintisiz çizeceğini,
+Okyanus ve Gelgitler’de iki limanın hangisinde 72 saatte daha çok yüksek su
+görüleceğini tahmin edip modeli inceleyebilirsin. Takvimler ve Zaman Ölçümü’nde
+Londra ve Paris’te farklı takvimlerle tarihlenen iki yüklemeyi sıralayabilirsin.
+Dram ve Tiyatro’da tren sesinin bir repliğin anlamını nasıl değiştirdiğine dair
+yönetmen notunu yazıp sahneyi iki farklı sırayla prova edebilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -103,7 +110,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # yirmi dört atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # yirmi sekiz atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

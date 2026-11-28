@@ -6,6 +6,7 @@
 <title>Robotik ve Kinematik: Eklem Açılarından Uç Noktaya ve Geri</title>
 <meta name="description" content="Açılardan uç noktaya gitmek tek satırlık bir hesap; geri dönmek ise iki, bir ya da hiç çözümü olan bir bulmaca. Jacobian bu iki yönü birbirine bağlar ve kolun nerede çaresiz kaldığını söyler.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .rb-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -272,6 +273,32 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
+<section class="workshop-response" id="cizici-atolyesi" data-lesson-workshop aria-labelledby="cizici-baslik">
+  <h2 id="cizici-baslik">Robot kalemi hangi çizgiyi tamamlar?</h2>
+  <p>Bir çizim masasında robot kolunun omzu sabit. Omuzdan dirseğe 100 cm, dirsekten kalemin ucuna 70 cm var. İki eklem de masa düzleminde serbestçe dönebiliyor. Kalem, masaya çizilmiş iki düz çizginin de başlangıç ve bitiş noktalarına ulaşabiliyor.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>A çizgisi</figcaption><p>Çizginin ortası omzun <strong>20 cm önünde</strong>. Buradan sola ve sağa 100’er cm uzanıyor.</p></figure>
+    <figure><figcaption>B çizgisi</figcaption><p>Çizginin ortası omzun <strong>40 cm önünde</strong>. Buradan sola ve sağa yine 100’er cm uzanıyor.</p></figure>
+  </div>
+  <form>
+    <label for="cizici-cizgi">Kalem hangi çizgiyi kâğıttan kalkmadan ve çizgiden ayrılmadan izleyebilir?</label>
+    <select id="cizici-cizgi" name="cizgi" data-answer-label="Çizgi tahminin" required>
+      <option value="">Tahminini seç</option>
+      <option value="a">Yalnız A çizgisini</option>
+      <option value="b">Yalnız B çizgisini</option>
+      <option value="ikisi">İki çizgiyi de</option>
+      <option value="hicbiri">Hiçbirini</option>
+    </select>
+    <label for="cizici-gerekce">Kalem çizginin ortasından geçerken kolun nasıl katlanacağını düşün. Tahmininin gerekçesi ne?</label>
+    <textarea id="cizici-gerekce" name="gerekce" rows="2" maxlength="800" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve çizgileri karşılaştır</button>
+  </form>
+  <div class="rb-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-cizici-cizgi="a">A çizgisini robotla dene</button>
+    <button type="button" class="app-btn-ghost" data-cizici-cizgi="b">B çizgisini robotla dene</button>
+  </div>
+</section>
+
 <details class="rb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/kuram olarak yüzdeyle verilir; kuram sıfır ya da tanımsızsa fark yazılmaz. Açılar derece, uzunluklar metre, hızlar m/s ve rad/s, kuvvet newton, tork N·m'dir. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <p>Bu sayfa yalnız kinematiği (ve dördüncü sekmede zamanlamayı) inceler: kütle, eylemsizlik, motor torku sınırı, esneklik, dişli boşluğu ve kontrol döngüsü yoktur. Gerçek kollar altı eklemli ve üç boyutludur; aynı fikirler (homojen matrisler, Jacobian, tekillik, ters kinematik dalları) orada 4×4 matrislerle sürer.</p>
@@ -281,6 +308,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Kübik ve beşinci derece zaman profilleri, yöndürülebilirlik elipsi ve τ = JᵀF: standart robotik ders konuları (genel arka plan). Kol boyutları, hız sınırı ve engel öğretim değerleridir; belirli bir robotu temsil etmez.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 "use strict";
@@ -898,7 +926,7 @@ tabs.forEach((t, i) => {
   $(t + "Reset").addEventListener("click", () => reset(t));
   $("tab-" + t).addEventListener("keydown", (e) => { const j = e.key === "ArrowRight" ? (i + 1) % 4 : e.key === "ArrowLeft" ? (i + 3) % 4 : e.key === "Home" ? 0 : e.key === "End" ? 3 : null; if (j !== null) { e.preventDefault(); tab(tabs[j]); $("tab-" + tabs[j]).focus(); } });
 });
-for (const e of document.querySelectorAll("main input, main select")) e.addEventListener(e.tagName === "SELECT" || e.type === "checkbox" ? "change" : "input", () => { if (e.id.startsWith("tr")) { anim.on = false; anim.t = 0; put("trPlay", "Oynat"); } render(); });
+for (const e of document.querySelectorAll("[role=tabpanel] input, [role=tabpanel] select")) e.addEventListener(e.tagName === "SELECT" || e.type === "checkbox" ? "change" : "input", () => { if (e.id.startsWith("tr")) { anim.on = false; anim.t = 0; put("trPlay", "Oynat"); } render(); });
 $("fkStraight").onclick = () => setValues({ fkT2: 0 });
 $("fkFolded").onclick = () => setValues({ fkT2: 180 });
 $("fkEqual").onclick = () => setValues({ fkL1: 1, fkL2: 1, fkThird: false, fkLim: 180 });
@@ -926,6 +954,41 @@ document.addEventListener("keydown", (e) => { if ((e.key === "r" || e.key === "R
 new ResizeObserver(render).observe(document.querySelector(".app-content"));
 new MutationObserver(() => { wsCache.theme = null; render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 renderNow();
+
+const plotter = $("cizici-atolyesi");
+const plotterOffsets = { a: 0.2, b: 0.4 };
+window.AcelyaWorkshopResponse.mount(plotter, {
+  compare({ cizgi }) {
+    const observations = Object.entries(plotterOffsets).map(([id, y]) => {
+      const path = R.trajectory({ L: TR_L, A: [-1, y], B: [1, y], T: 6 });
+      const middle = R.ikAnalytic(TR_L[0], TR_L[1], 0, y);
+      const text = path.cart.bad < 0
+        ? "Model çizgi boyunca sınadığı " + (path.n + 1) + " konumun tamamına erişiyor. Çizginin omza en yakın noktası bile erişim halkasının içinde kalıyor."
+        : "Dirsek tam katlandığında bile kalem ortadaki noktaya " + fx(middle.d * 100, 0) + " cm uzakta kalıyor. Aradaki boşluğu geçmek için çizgiden ayrılması gerekir.";
+      return { label: id.toUpperCase() + " çizgisi · " + fx(y * 100, 0) + " cm", text };
+    });
+    const feedback = {
+      a: "Omza yakın çizginin ortasında dirseğin daha da katlanması gerekirdi.",
+      b: "Tahminin iki çizginin ölçümüyle örtüşüyor.",
+      ikisi: "İki uca da ulaşmak aralarındaki her noktaya ulaşmayı garanti etmiyor.",
+      hicbiri: "B çizgisinin uçları da arada kalan bütün noktaları da erişim halkasında.",
+    };
+    observations.push({
+      label: "Kol katlanınca",
+      text: feedback[cizgi] + " İki parça üst üste geldiğinde kalemin omza uzaklığı " +
+        fx(R.reach(TR_L).r * 100, 0) + " cm olur. Yörüngeyi açıp iki ucun y değerini değiştirerek çizginin nerede kesintisiz hâle geldiğini sınayabilirsin.",
+    });
+    return observations;
+  },
+});
+for (const button of plotter.querySelectorAll("[data-cizici-cizgi]")) {
+  button.addEventListener("click", () => {
+    const y = plotterOffsets[button.dataset.ciziciCizgi];
+    setValues({ ...defaults.traj, trAx: -1, trAy: y, trBx: 1, trBy: y, trT: 6, trObs: false });
+    if (active !== "traj") tab("traj");
+    $("trajStage").focus();
+  });
+}
 })();
 </script>
 </body>

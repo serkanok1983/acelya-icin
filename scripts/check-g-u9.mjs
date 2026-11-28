@@ -21,7 +21,9 @@ const lessons = new Map();
 for (const slug of [...literature, ...psychology]) {
   const text = html(slug);
   const records = JSON.parse(text.match(/id="reading-options">\s*([\s\S]+?)<\/script>/u)[1]);
-  const options = [...text.matchAll(/<option value="([^"]+)">/gu)].map(([, key]) => key);
+  const readingSelect = text.match(/<select\b[^>]*\bid="yaklasim-sec"[^>]*>([\s\S]*?)<\/select>/u);
+  assert.ok(readingSelect, slug + " okuma biçimi seçicisi");
+  const options = [...readingSelect[1].matchAll(/<option value="([^"]+)">/gu)].map(([, key]) => key);
   assert.deepEqual(options, Object.keys(records), slug);
   for (const [key, [sample, ...readouts]] of Object.entries(records)) {
     assert.match(sample, /⟦[^⟧]+⟧/u, slug + "/" + key);

@@ -167,6 +167,35 @@ const workshops = [
     evidence: [/6 dağıtım/, /0 dağıtım/, /sayımdan 2 eksik/, /sayımdan 1 fazla/],
     revisedEvidence: /Tahminin sayımla örtüşüyor/,
   },
+  {
+    page: "robotik-ve-kinematik", id: "cizici-atolyesi",
+    answers: { cizgi: "ikisi", gerekce: "İki çizginin de uç noktaları kolun erişim alanında." },
+    revision: { cizgi: "b" },
+    evidence: [/kalem ortadaki noktaya 10 cm uzakta kalıyor/, /801 konumun tamamına erişiyor/, /İki uca da ulaşmak/],
+    revisedEvidence: /Tahminin iki çizginin ölçümüyle örtüşüyor/,
+  },
+  {
+    page: "okyanus-ve-gelgitler", id: "iki-limanda-gelgit-atolyesi",
+    answers: { liman: "esit", gerekce: "İki kayıtta da aynı süre geçtiği için sayılar eşit olabilir." },
+    revision: { liman: "eastport" },
+    evidence: [/5 yüksek su/, /2 yüksek su/, /12,4 · 24,7 · 37,1 · 49,5 · 61,8/, /24,6 · 49,3/],
+    revisedEvidence: /Tahminin iki kayıttaki tepe sayısıyla örtüşüyor/,
+  },
+  {
+    page: "takvimler-ve-zaman-olcumu", id: "liman-kayitlari-atolyesi",
+    answers: { once: "londra", gerekce: "Londra defterindeki gün daha küçük." },
+    invalid: { once: "paris", gerekce: "   " }, revision: { once: "paris" },
+    evidence: [/13 Eylül 1752 Çarşamba/, /12 Eylül 1752 Salı/, /1 gün önce gerçekleşti/],
+    revisedEvidence: /Sıralaman gün sayımıyla örtüşüyor/,
+  },
+  {
+    page: "dram-ve-tiyatro", id: "tren-sesi-atolyesi",
+    answers: { sira: "ses", yorum: "Deniz, Ece’yi biraz daha beklemeye ikna etmeye çalışıyor." },
+    invalid: { sira: "ses", yorum: "   " },
+    revision: { sira: "replik", yorum: "Treni duyunca ben de Deniz’in az önceki güvenini sorguladım." },
+    evidence: [/Önce ses · Bir okuma/, /Önce replik · Bir okuma/, /Sesi öne aldın/],
+    revisedEvidence: /Sözü öne aldın/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -424,6 +453,53 @@ async function checkWorkshop(page, item) {
       deals.push(...group);
     }
     assert.equal(new Set(deals).size, 24);
+  }
+  if (item.page === "robotik-ve-kinematik") {
+    for (const [line, height, outcome] of [["a", 0.2, /bu doğru izlenemez/], ["b", 0.4, /Kartezyen doğru tam düz/]]) {
+      await trial.locator(`[data-cizici-cizgi="${line}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-traj");
+      for (const id of ["trAy", "trBy"]) assert.equal(Number(await page.locator("#" + id).inputValue()), height);
+      assert.equal(Number(await page.locator("#trT").inputValue()), 6);
+      assert.equal(await page.locator("#trObs").isChecked(), false);
+      assert.match(await page.locator("#trStatus").innerText(), outcome);
+    }
+  }
+  if (item.page === "okyanus-ve-gelgitler") {
+    for (const [station, inequality] of [["eastport", "36,3 cm"], ["biloxi", "5,7 cm"]]) {
+      await trial.locator(`[data-gelgit-istasyonu="${station}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-cal");
+      assert.equal(await page.locator("#cSta").inputValue(), station);
+      assert.equal(await page.locator("#cDays").inputValue(), "30");
+      assert.equal(await page.locator("#cNoise").inputValue(), "0");
+      assert.equal(await page.locator("#cIneq").innerText(), inequality);
+    }
+  }
+  if (item.page === "takvimler-ve-zaman-olcumu") {
+    for (const [record, calendar, day, gregorian] of [
+      ["brit1752", "jul", "2", "13 Eylül 1752"], ["paris1752", "greg", "12", "12 Eylül 1752"],
+    ]) {
+      await trial.locator(`[data-liman-tarihi="${record}"]`).click();
+      assert.equal(await page.getByRole("tab", { selected: true }).getAttribute("id"), "tab-cevir");
+      assert.equal(await page.locator("#cvCal").inputValue(), calendar);
+      assert.equal(await page.locator("#cvD").inputValue(), day);
+      assert.equal(await page.locator("#cvG").innerText(), gregorian);
+    }
+  }
+  if (item.page === "dram-ve-tiyatro") {
+    const cue = trial.locator("#prova-isareti");
+    const next = trial.locator("#prova-sonraki");
+    assert.equal(await trial.locator('[data-prova="replik"]').getAttribute("aria-pressed"), "true");
+    for (const [order, first, second] of [["ses", /Rayların sesi/, /Daha vaktimiz var/], ["replik", /Daha vaktimiz var/, /Rayların sesi/]]) {
+      await trial.locator(`[data-prova="${order}"]`).click();
+      assert.match(await cue.innerText(), first);
+      await next.click();
+      assert.match(await cue.innerText(), second);
+      await next.click();
+      assert.match(await cue.innerText(), /3 \/ 3 · Ece valizini/);
+      assert.ok(await next.isDisabled());
+    }
+    await page.locator("#yaklasim-sec").selectOption("cehov");
+    assert.match(await page.locator("#okuma-metni mark").innerText(), /testere sesi/);
   }
 }
 
