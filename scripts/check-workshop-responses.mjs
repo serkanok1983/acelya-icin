@@ -250,6 +250,34 @@ const workshops = [
     evidence: [/OxA-29418/, /MS 568–645 aralığı %95,4/, /Parşömen boş olarak saklandıysa/],
     revisedEvidence: /laboratuvara giden örneği doğru adlandırıyor/,
   },
+  {
+    page: "mercek-isinlari", id: "perdede-netlik-atolyesi",
+    answers: { konum: "ilk", gerekce: "İlk işarette mercekle perde arasında 30 cm var." },
+    invalid: { konum: "ikisi", gerekce: "   " }, revision: { konum: "ikisi" },
+    evidence: [/merceğin 30 cm arkasında/, /merceğin 15 cm arkasında/, /Perdede 6 cm boyunda ters/, /Perdede 1,5 cm boyunda ters/, /15 cm işaretindeki tahminin tuttu/],
+    revisedEvidence: /İki işaret için de tahminin ölçümle örtüşüyor/,
+  },
+  {
+    page: "genetik-caprazlama", id: "duzgun-tohum-atolyesi",
+    answers: { pay: "yarim", gerekce: "Dört hücrenin ikisinde Aa görüyorum." },
+    invalid: { pay: "ucte-iki", gerekce: "   " }, revision: { pay: "ucte-iki" },
+    evidence: [/düzgün tohumlar arasında Aa olasılığı 2\/3/, /372 bitki hem düzgün hem buruşuk/, /193 bitki yalnız düzgün/, /Yarım tahminin/],
+    revisedEvidence: /Tahminin Punnett karesiyle örtüşüyor/,
+  },
+  {
+    page: "isletme-bilimi-ve-yonetim", id: "veresiye-atolyesi",
+    answers: { gun: "pazartesi", gerekce: "Ödemeyi pazartesi alınca satış tamamlanır diye düşündüm." },
+    invalid: { gun: "ayri", gerekce: "   " }, revision: { gun: "ayri" },
+    evidence: [/Dönem kârı 400 TL, kasa 0 TL/, /Dönem kârı 400 TL, kasa 1.000 TL/, /Pazartesi satırında ikinci bir satış var mı/],
+    revisedEvidence: /Tahminin iki günün kayıtlarıyla örtüşüyor/,
+  },
+  {
+    page: "etimoloji-ve-dil-aileleri", id: "bastaki-unlu-atolyesi",
+    answers: { unlu: "kaynak", gerekce: "İki sözcük de aynı harfle başlıyor." },
+    invalid: { unlu: "ekleme", gerekce: "   " }, revision: { unlu: "ekleme" },
+    evidence: [/İtalyanca scala → iskele/, /Fransızca station → istasyon/, /Arapça insān → insan/, /Yorumundaki i harfini/],
+    revisedEvidence: /Yorumun iki kaynak biçimle örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -656,6 +684,56 @@ async function checkWorkshop(page, item) {
     await form.locator("[name=etiket]").selectOption("metin");
     await submit.click();
     assert.match(await comparison.innerText(), /İlk yazıya geçiriliş için hangi ek kanıtı arardın/);
+  }
+  if (item.page === "mercek-isinlari") {
+    await page.locator("#tab-iki").click();
+    for (const [distance, imageDistance, imageHeight] of [["15", "+30.00 cm", "−6.00 cm"], ["30", "+15.00 cm", "−1.50 cm"]]) {
+      await trial.locator(`[data-perde-konumu="${distance}"]`).click();
+      assert.equal(await page.locator("#tab-tek").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#aSo").inputValue(), distance);
+      assert.equal(await page.locator("#aF").inputValue(), "10");
+      assert.equal(await page.locator("#aSiM").innerText(), imageDistance);
+      assert.equal(await page.locator("#aHiM").innerText(), imageHeight);
+      assert.equal(await page.locator("#aOrient").innerText(), "ters");
+      assert.ok(await page.locator("#tek-mercek-olcumleri").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "genetik-caprazlama") {
+    for (const target of ["aPq", "aCarOut"]) {
+      await trial.locator(`[data-bezelye-hedef="${target}"]`).click();
+      assert.equal(await page.locator("#tab-mendel").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#aData").inputValue(), "m1");
+      assert.equal(await page.locator("#aGenes").inputValue(), "1");
+      assert.equal(await page.locator("#aP1g1").inputValue(), "1");
+      assert.equal(await page.locator("#aP2g1").inputValue(), "1");
+      assert.equal(await page.locator("#aPq tbody td").count(), 4);
+      assert.match(await page.locator("#aCarOut").innerText(), /372\/565/);
+      assert.ok(await page.locator("#" + target).evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "isletme-bilimi-ve-yonetim") {
+    await trial.locator("#veresiye-defteri-ac").click();
+    assert.equal(await page.locator("#tab-books").getAttribute("aria-selected"), "true");
+    const rows = page.locator("#veresiye-satirlari tr");
+    assert.deepEqual(await rows.evaluateAll(rows => rows.map(row => Array.from(row.cells, cell => cell.innerText))), [
+      ["Cuma", "Ticari alacaklar", "Satışlar", "1.000 TL"],
+      ["Cuma", "Satılan malın maliyeti", "Stoklar", "600 TL"],
+      ["Pazartesi", "Kasa", "Ticari alacaklar", "1.000 TL"],
+    ]);
+    assert.ok(await page.locator("#veresiye-yevmiye").evaluate(el => el === document.activeElement));
+  }
+  if (item.page === "etimoloji-ve-dil-aileleri") {
+    for (const [button, filter, query, words] of [
+      ["unlu-iki-kayit", "prothesis", "", ["istasyon", "iskele"]],
+      ["unlu-insan-kaydi", "", "insan", ["insan"]],
+    ]) {
+      await trial.locator("#" + button).click();
+      assert.equal(await page.locator("#tab-layers").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#wdAdapt").inputValue(), filter);
+      assert.equal(await page.locator("#wdSearch").inputValue(), query);
+      assert.deepEqual(await page.locator("#wdList .et-word b").allTextContents(), words);
+      assert.ok(await page.locator("#wdListTitle").evaluate(el => el === document.activeElement));
+    }
   }
 }
 

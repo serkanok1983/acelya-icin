@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Genetik Çaprazlama: Mendel Oranları, Ki-Kare ve Bağlı Genler</title>
   <meta name="description" content="Mendel'in 3 : 1'i bir kota değil, bir olasılıktır. Yavruları tek tek say ve ki-kareyle sına; X'e bağlı genleri soyağacında izle, bağlı genlerin ne sıklıkla ayrıldığından kromozom haritası çıkar.">
@@ -151,6 +152,30 @@
   <h1>Genetik Çaprazlama: Mendel Oranları, Ki-Kare ve Bağlı Genler</h1>
   <p class="hint">İki ebeveynin genotipini seç: Punnett karesi kuramsal oranları verir, tohumlu benzetim yavruları mayoz ve döllenmeyle tek tek üretir. Sayımı ki-kare sınamasıyla kuramla karşılaştır; aynı tohum aynı yavruları verir.</p>
 
+  <section class="workshop-response" id="duzgun-tohum-atolyesi" data-lesson-workshop aria-labelledby="duzgun-tohum-baslik">
+    <h2 id="duzgun-tohum-baslik">Düzgün bir bezelye tohumu buruşukluk alelini taşıyor mu?</h2>
+    <p>İki Aa bezelye bitkisinin çaprazlanmasından gelen tohumları biçimine göre ayırıyorsun. A aleli tam baskın. AA ve Aa tohumlar düzgün, aa tohumlar buruşuk görünüyor. Yalnızca düzgün tohumların bulunduğu torbadan rastgele bir tohum çekiyorsun.</p>
+    <form>
+      <label for="duzgun-tohum-pay">Çektiğin tohumun Aa olma olasılığı sence nedir?</label>
+      <select id="duzgun-tohum-pay" name="pay" required data-answer-label="Olasılık tahminin">
+        <option value="">Bir olasılık seç</option>
+        <option value="yarim">1/2</option>
+        <option value="ucte-iki">2/3</option>
+        <option value="dortte-uc">3/4</option>
+      </select>
+      <label for="duzgun-tohum-gerekce">Kesrin payına hangi tohumları, paydasına hangilerini aldın?</label>
+      <textarea id="duzgun-tohum-gerekce" name="gerekce" required rows="3" maxlength="800" data-answer-label="Gerekçen"></textarea>
+      <button type="submit" class="app-btn-primary">Tahminimi kaydet ve Mendel’in sayımıyla karşılaştır</button>
+    </form>
+    <div data-after-comparison hidden>
+      <div class="row">
+        <button type="button" class="app-btn-ghost" data-bezelye-hedef="aPq">Punnett karesinde hücreleri incele</button>
+        <button type="button" class="app-btn-ghost" data-bezelye-hedef="aCarOut">Sonraki kuşağın sayımını aç</button>
+      </div>
+      <p><a href="https://www.mendelianum.cz/images/files/Mendel-paper-1866-english.pdf">Mendel’in bezelye deneyini kendi makalesinden oku (İngilizce, PDF)</a></p>
+    </div>
+  </section>
+
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-mendel" data-tab="mendel" aria-selected="true" aria-controls="labPanel">Bir ve iki karakter</button>
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-cinsiyet" data-tab="cinsiyet" aria-selected="false" aria-controls="labPanel" tabindex="-1">Cinsiyete bağlı kalıtım</button>
@@ -181,12 +206,12 @@
         <div class="readout is-highlight"><small>Fenotip oranı (ölçülen)</small><strong id="aPhOut">—</strong><span class="sub" id="aPhSub">—</span></div>
         <div class="readout is-highlight"><small>Genotip oranı (ölçülen)</small><strong id="aGeOut">—</strong><span class="sub" id="aGeSub">—</span></div>
         <div class="readout"><small id="aTestLabel">Uyum sınaması</small><strong id="aTestOut">—</strong><span class="sub" id="aTestSub">—</span></div>
-        <div class="readout is-highlight"><small>Baskın görünenlerde taşıyıcı payı</small><strong id="aCarOut">—</strong><span class="sub" id="aCarSub">—</span></div>
+        <div class="readout is-highlight"><small>Baskın görünenlerde taşıyıcı payı</small><strong id="aCarOut" tabindex="-1" aria-describedby="aCarSub">—</strong><span class="sub" id="aCarSub">—</span></div>
       </div>
       <p class="note" data-for="mendel">Taşıyıcı payı ters yönde sorulan bir olasılıktır: Aa × Aa'da AA : Aa : aa = 1 : 2 : 1, baskın görünenler 3 pay, bunların 2'si Aa. Koşullu olasılıkla P(Aa | baskın) = P(Aa)/P(baskın) = (1/2)/(3/4) = 2/3; aynı hesap <a href="bayes-olasilik.html">Bayes Olasılığı</a> sayfasının dilidir.</p>
       <div data-for="mendel">
         <p class="group-title" id="aPqTitle">Punnett karesi (kuram): satırlar dişinin, sütunlar erkeğin gametleri</p>
-        <div class="table-wrap"><table class="pq" id="aPq" aria-labelledby="aPqTitle"></table></div>
+        <div class="table-wrap"><table class="pq" id="aPq" tabindex="-1" aria-labelledby="aPqTitle"></table></div>
         <p class="note" id="aPqNote"></p>
       </div>
       <div data-for="mendel">
@@ -539,6 +564,7 @@
   </div>
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2381,6 +2407,35 @@
       else resetC();
     }
   });
+
+  const seedWorkshop = $("duzgun-tohum-atolyesi");
+  window.AcelyaWorkshopResponse.mount(seedWorkshop, {
+    compare({ pay }) {
+      const { het, dom } = carrierTheory(crossSetup(["tamA"], [1], [1]));
+      const record = MENDEL.m1.f3;
+      const feedback = {
+        yarim: "Yarım tahminin bütün tohumlar içindeki Aa payına karşılık geliyor. Buruşuk tohumu ayırınca paydanda kaç eş olasılıklı hücre kalıyor?",
+        "ucte-iki": "Tahminin Punnett karesiyle örtüşüyor. Torbaya girebilen üç hücrenin ikisinde Aa var. Gerekçendeki paydayı Mendel’in ektiği tohumlarla karşılaştır.",
+        "dortte-uc": "3/4, bütün tohumlar içindeki düzgünlerin payı. Bu torbadan çekilen tohumun düzgün olduğunu zaten biliyorsun. Düzgün hücrelerin kaçında a aleli var?",
+      };
+      return [
+        { label: "Punnett karesinde seçim", text: `AA bir hücrede, Aa iki hücrede, aa bir hücrede görülür. Hücreler eş olasılıklı. Buruşuk aa tohumu ayrılınca düzgün tohumlar arasında Aa olasılığı ${fracText(het, dom)} olur.` },
+        { label: "Mendel’in sonraki kuşak kaydı", text: `Mendel düzgün tohumlardan ${record.n} bitki yetiştirdi. Bitkiler kendi polenleriyle döllendiğinde ${record.het} bitki hem düzgün hem buruşuk tohum, ${record.n - record.het} bitki yalnız düzgün tohum verdi. Buruşuk bir tohumun oluşması, ana bitkinin a alelini taşıdığını gösterir. İki biçimi de verenlerin gözlenen payı ${record.het}/${record.n} oldu.` },
+        { label: "Tahmininle karşılaştır", text: feedback[pay] },
+      ];
+    },
+  });
+  for (const button of seedWorkshop.querySelectorAll("[data-bezelye-hedef]")) {
+    button.addEventListener("click", () => {
+      selectTab("mendel", false, false);
+      if (ui.aData.value !== "m1") {
+        ui.aData.value = "m1";
+        ui.aData.dispatchEvent(new Event("change"));
+      }
+      readoutsA();
+      $(button.dataset.bezelyeHedef).focus();
+    });
+  }
 
   /* ── Başlat ── */
   resetA();

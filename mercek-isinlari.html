@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu</title>
   <meta name="description" content="Eğri bir cam parçası, bir noktadan saçılan ışığı başka bir noktada yeniden toplar. Gözlüğü, mikroskobu ve teleskobu doğuran bu fikrin geometrisi tek bir denkleme sığar.">
@@ -340,7 +341,7 @@
             <div class="readout"><small>Boyu</small><strong id="aSize">—</strong></div>
             <div class="readout"><small>Kırıcılık P = 1/f</small><strong id="aPow">—</strong></div>
           </div>
-          <table class="cmp">
+          <table class="cmp" id="tek-mercek-olcumleri" tabindex="-1">
             <caption class="visually-hidden">Işınların kesişiminden ölçülen görüntü ile ince mercek denkleminin karşılaştırması</caption>
             <colgroup><col class="c-name"><col><col><col></colgroup>
             <thead><tr><th scope="col">Nicelik</th><th scope="col">Ölçülen (ışınlar)</th><th scope="col">Kuram</th><th scope="col">Fark</th></tr></thead>
@@ -419,8 +420,30 @@
       </div>
     </div>
   </div>
+  <section class="workshop-response" id="perdede-netlik-atolyesi" data-lesson-workshop aria-labelledby="perdede-netlik-baslik">
+    <h2 id="perdede-netlik-baslik">Perde sabitken merceği nereye koyarsın?</h2>
+    <p>3 cm boyunda ışıklı bir ok ile beyaz bir perdeyi aralarında 45 cm kalacak şekilde sabitledin. Aralarında odak uzaklığı 10 cm olan ince, yakınsak bir mercek var. Ray üzerinde oktan 15 cm ve 30 cm uzağa iki işaret koydun.</p>
+    <form>
+      <label for="netlik-konum">Merceği hangi işarete koyarsan okun görüntüsü perdede netleşir?</label>
+      <select id="netlik-konum" name="konum" data-answer-label="Konum tahminin" required>
+        <option value="">Bir tahmin seç</option>
+        <option value="ilk">Yalnız 15 cm işaretinde</option>
+        <option value="ikinci">Yalnız 30 cm işaretinde</option>
+        <option value="ikisi">İki işarette de</option>
+        <option value="hicbiri">İki işarette de netleşmez</option>
+      </select>
+      <label for="netlik-gerekce">Işınların mercekten çıktıktan sonra nerede buluşacağını düşünüyorsun? Gerekçeni yaz.</label>
+      <textarea id="netlik-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Tahminimi kaydet ve ışınları karşılaştır</button>
+    </form>
+    <div data-after-comparison hidden>
+      <button type="button" data-perde-konumu="15" class="app-btn-ghost">15 cm işaretinin ölçümünü aç</button>
+      <button type="button" data-perde-konumu="30" class="app-btn-ghost">30 cm işaretinin ölçümünü aç</button>
+    </div>
+  </section>
 </div>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (function () {
   "use strict";
@@ -933,14 +956,16 @@
     A.res = PHYS.singleLens(A.so, A.ho, fA());
     dirty = true;
   }
-  function presetA(key) {
-    const p = A_PRESETS[key], u = A.ui;
-    u.type.value = p[0];
-    u.f.value = String(p[1]);
-    u.so.value = String(p[2]);
-    u.ho.value = String(p[3]);
-    if (key === "reset") u.fan.checked = false;
+  function applySingleLens([type, focalLength, distance, height]) {
+    A.ui.type.value = type;
+    A.ui.f.value = String(focalLength);
+    A.ui.so.value = String(distance);
+    A.ui.ho.value = String(height);
     syncA();
+  }
+  function presetA(key) {
+    if (key === "reset") A.ui.fan.checked = false;
+    applySingleLens(A_PRESETS[key]);
   }
 
   function statusA() {
@@ -1833,6 +1858,37 @@
   });
 
   /* ── Başlat ── */
+  const screenWorkshop = $("perdede-netlik-atolyesi");
+  const lensMarks = [15, 30];
+  const focalLength = 10;
+  const arrowHeight = 3;
+  const cm = value => value.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " cm";
+  window.AcelyaWorkshopResponse.mount(screenWorkshop, {
+    compare({ konum }) {
+      const observations = lensMarks.map(distance => {
+        const { meas } = PHYS.singleLens(distance, arrowHeight, focalLength);
+        return {
+          label: cm(distance) + " işaretinde",
+          text: `Işınlar merceğin ${cm(meas.si)} arkasında kesişiyor. Oktan kesişime uzaklık ${cm(distance + meas.si)}. Perdede ${cm(Math.abs(meas.hi))} boyunda ters bir ok oluşuyor.`,
+        };
+      });
+      const feedback = {
+        ilk: "15 cm işaretindeki tahminin tuttu. Merceği 30 cm işaretine alınca ışınların kesişimini perdeye göre nerede görüyorsun?",
+        ikinci: "30 cm işaretindeki tahminin tuttu. Mercek oka yaklaştığında kesişim mercekten uzaklaşıyor. İlk işarette kalan perde mesafesi kaç santimetre?",
+        ikisi: "İki işaret için de tahminin ölçümle örtüşüyor. Cisim ve görüntü uzaklıkları yer değiştirince görüntü boyu nasıl değişti?",
+        hicbiri: "Her çizimde oktan merceğe ve mercekten kesişime olan uzaklıkları topla. Bulduğun toplamı perdenin konumuyla karşılaştır.",
+      };
+      return [...observations, { label: "Tahmininle karşılaştır", text: feedback[konum] }];
+    },
+  });
+  for (const button of screenWorkshop.querySelectorAll("[data-perde-konumu]")) {
+    button.addEventListener("click", () => {
+      applySingleLens(["yakinsak", focalLength, Number(button.dataset.perdeKonumu), arrowHeight]);
+      selectTab("tek", false, true);
+      readoutsA();
+      $("tek-mercek-olcumleri").focus();
+    });
+  }
   syncA();
   syncB("shape");
   syncC("preset");

@@ -83,6 +83,15 @@ Uluslararası İlişkiler’de küçük bir ülkenin oyunun hangi kabul eşiğin
 olacağını koalisyonları sayarak görebilirsin. Karşılaştırmalı Dinler Tarihi’nde
 Birmingham Kur’an yazması için seçtiğin müze etiketini parşömenin tarihleme
 kaydıyla karşılaştırabilirsin.
+
+İnce Mercekler’de sabit bir perdeye net görüntü düşüren mercek konumlarını
+tahmin edip görüntünün yerini ve boyunu ışınlar üzerinde ölçebilirsin.
+Genetik Çaprazlama’da düzgün görünümlü bezelyelerin hangi oranının çekinik
+aleli taşıdığını tahmin edip Mendel’in kayıtlarıyla karşılaştırabilirsin.
+İşletme Bilimi ve Yönetim’de veresiye satış ile tahsilatın kârı ve kasayı
+hangi gün değiştirdiğini yevmiye defterinde izleyebilirsin. Etimoloji ve Dil
+Aileleri’nde “iskele” ve “istasyon”un başındaki ünlüye dair yorumunu
+sözcüklerin kaynak dildeki biçimleriyle sınayabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -125,7 +134,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # otuz altı atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # kırk atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

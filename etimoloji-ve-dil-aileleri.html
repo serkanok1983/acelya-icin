@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Etimoloji ve Dil Aileleri: Ses Denklikleri, Soy Ağaçları, Alıntılar</title><meta name="description" content="İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu nasıl bilir? Ses denkliklerini say, rastlantının olasılığını hesapla, dil ailelerinde gez, Türkçenin alıntı katmanlarını ve halk etimolojilerini sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Etimoloji ve Dil Aileleri: Ses Denklikleri, Soy Ağaçları, Alıntılar</title><meta name="description" content="İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu nasıl bilir? Ses denkliklerini say, rastlantının olasılığını hesapla, dil ailelerinde gez, Türkçenin alıntı katmanlarını ve halk etimolojilerini sına."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .et-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.et-tabs button{flex:1;min-width:120px;padding:14px 8px;font:inherit;font-size:.84rem}.et-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .et-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}.et-grid>div,.et-grid>aside{min-width:0}
 .et-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.et-panel h2,.et-plate h2{font-size:1.05rem;margin:0}
@@ -64,7 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="et-grid"><div><div class="et-plate"><h2>TDK’nin 2005 dökümü: alıntılar hangi dilden?</h2><div class="et-in"><div class="et-bars" id="tdkBars"></div></div><p class="et-caption">Türkçe Sözlük (2005, 10. baskı) için TDK’nin yayımladığı köken dökümü: 24 dilden 14 816 alıntı. Wikipedia aynı sayıları verir ve Türkçe sözlerin yaklaşık yüzde 14’ünün yabancı kökenli olduğunu yazar. Rumca ve Yunanca TDK’de ayrı sayılmıştır.</p></div></div>
 <aside class="et-panel"><h2>Veri ve iddia</h2><div class="et-stats" aria-live="polite" style="margin:0"><div class="et-stat"><small>Alıntıların toplamı</small><strong id="tdkTotal"></strong></div><div class="et-stat"><small>Arapça payı</small><strong id="tdkAr"></strong></div><div class="et-stat"><small>Fransızca payı</small><strong id="tdkFr"></strong></div><div class="et-stat"><small>Farsça payı</small><strong id="tdkFa"></strong></div></div><div class="et-field"><label for="tdkSort">Sıralama</label><select id="tdkSort"><option value="count">Sayıya göre</option><option value="alpha">Dil adına göre</option></select></div><label class="et-check" for="tdkSmall"><input id="tdkSmall" type="checkbox">Yüzden az alıntı veren dilleri de göster</label><p class="et-note et-muted">Sözlük sayımı kullanım sıklığını ölçmez: az kullanılan bir Arapça terim ile her gün söylenen “su” sözlükte birer madde sayılır.</p></aside></div>
 
-<div class="et-grid" style="margin-top:20px"><div><div class="et-plate"><h2>Sözcük gezgini</h2><div class="et-in"><div class="et-words" id="wdList" aria-live="polite"></div></div><p class="et-caption">Köken ve kaynak biçim TDK Güncel Türkçe Sözlük’ün köken alanından (sozluk.gov.tr, 13 Kasım 2026). TDK kökeni belirtmiyorsa sözcük yerli sayıldı. Ses notları kaynak biçim ile Türkçe biçimin karşılaştırılmasından otomatik çıkarılır.</p></div></div>
+<div class="et-grid" style="margin-top:20px"><div><div class="et-plate"><h2 id="wdListTitle" tabindex="-1">Sözcük gezgini</h2><div class="et-in"><div class="et-words" id="wdList" aria-live="polite"></div></div><p class="et-caption">Köken ve kaynak biçim TDK Güncel Türkçe Sözlük’ün köken alanından (sozluk.gov.tr, 13 Kasım 2026). TDK kökeni belirtmiyorsa sözcük yerli sayıldı. Ses notları kaynak biçim ile Türkçe biçimin karşılaştırılmasından otomatik çıkarılır.</p></div></div>
 <aside class="et-panel"><h2>Süz ve karşılaştır</h2><div class="et-field"><label for="wdLayer">Katman</label><select id="wdLayer"></select></div><div class="et-field"><label for="wdAdapt">Ses uyarlaması</label><select id="wdAdapt"></select></div><div class="et-field"><label for="wdSearch">Sözcük ara</label><input id="wdSearch" type="text" maxlength="20" autocomplete="off" spellcheck="false"></div><button type="button" class="app-btn-ghost" id="wdReset">Gezgini sıfırla</button><div class="et-stats" aria-live="polite" style="margin:0"><div class="et-stat"><small>Gösterilen</small><strong id="wdShown"></strong></div><div class="et-stat"><small>Ünlü uyumuna uyan (gösterilenler)</small><strong id="wdHarm"></strong></div></div><p class="et-note et-muted">Ünlü uyumu yerli sözcüklerin eğilimidir; alıntıların çoğu uyum dışında kalır (kitap, otobüs), bazıları uyuma uydurulur (İtalyanca fortunale → fırtına).</p></aside></div>
 
 <div class="et-grid" style="margin-top:20px"><div><div class="et-plate"><h2 id="gsCounter"></h2><div class="et-in"><p class="et-q" id="gsWord"></p><p class="et-note et-muted">Bu sözcük TDK’ye göre hangi dilden geliyor?</p><div class="et-opts" id="gsOptions" role="group" aria-label="Köken seçenekleri"></div></div></div><p class="et-status" id="gsFeedback" role="status"></p></div>
@@ -81,6 +81,27 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="et-tw et-long" tabindex="0" role="region" aria-label="Yanıtladığın iddialar"><table class="et-table"><caption>Yanıtladığın iddialar ve karar veren ölçüt</caption><thead><tr><th scope="col">İddia</th><th scope="col">Senin yanıtın</th><th scope="col">Kaynaklar</th><th scope="col">Belirleyici ölçüt</th></tr></thead><tbody id="fkRows"></tbody></table></div>
 <div class="et-bottom"><article><h2>İki ayrı olgu</h2><p class="et-note">Yanlış etimoloji, bir sözcüğün kökeni hakkında yanlış bir inanıştır (golf’ün bir kısaltma sanılması). Halk etimolojisi ise yanlış inanışın sözcüğü <em>değiştirmesidir</em>: İngilizce cockroach, İspanyolca cucaracha’nın cock ve roach sözlerine benzetilmesiyle biçim aldı; sparrowgrass, asparagus’un serçe ve ot sözlerine uydurulmuş halk biçimidir. Terim, Almanca Volksetymologie’nin çevirisidir ve 1852’de Ernst Förstemann tarafından ortaya atıldı.</p></article><article><h2>Etimolog nasıl karar verir?</h2><p class="et-note">Önce tanıklık: sözcüğün en eski yazılı örnekleri hangi tarihte, hangi biçimde? İstanbul biçimi 10. yüzyıldan beri tanıklanırken İslambol 1453’ten sonra ortaya çıkar; sonra gelen, önce geleni doğuramaz. Sonra ses: önerilen geçiş aynı dönemin düzenli ses değişimlerine uyuyor mu? Sonra anlam: anlam kayması akla yatkın ve benzer örneklerle destekli mi? Son olarak yol: sözcük hangi dilden, hangi aracı üzerinden gelmiş olabilir? Bir öneri ancak hepsinden geçerse kabul görür; geçemezse “kökeni bilinmiyor” demek dürüst yanıttır.</p></article></div></section>
 
+<section class="workshop-response" id="bastaki-unlu-atolyesi" data-lesson-workshop aria-labelledby="bastaki-unlu-baslik">
+  <h2 id="bastaki-unlu-baslik">İskele ile istasyonun başındaki i nereden geliyor?</h2>
+  <p>Bir yolculuk günlüğünde “Vapur iskeleye yanaştı” ve “Tren istasyondan kalktı” cümlelerini okudun. İki yer adında da i sesinden sonra iki ünsüz geliyor. Sözlüğü açmadan önce bu benzerliği nasıl açıklarsın?</p>
+  <form>
+    <label for="unlu-yorum">Baştaki i için hangi açıklamayı sınamak istersin?</label>
+    <select id="unlu-yorum" name="unlu" required data-answer-label="İlk yorumun">
+      <option value="">Bir açıklama seç</option>
+      <option value="kaynak">Her iki sözcüğün kaynak dildeki biçiminde de i vardı.</option>
+      <option value="ekleme">İki sözcüğün de Türkçedeki biçimine baştan i eklendi.</option>
+      <option value="biri">Birinde i zaten vardı, öbürüne Türkçede eklendi.</option>
+    </select>
+    <label for="unlu-gerekce">Yorumun doğruysa kaynak sözcüklerin başında hangi sesleri bulmayı beklersin?</label>
+    <textarea id="unlu-gerekce" name="gerekce" rows="3" maxlength="900" required data-answer-label="Kaynak biçimlerde aradığın iz"></textarea>
+    <button type="submit" class="app-btn-primary">Yorumumu kaydet ve kaynak biçimleri aç</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" id="unlu-iki-kayit">İskele ile istasyonu sözcük gezgininde aç</button>
+    <button type="button" class="app-btn-ghost" id="unlu-insan-kaydi">İnsan sözcüğünün kaydını aç</button>
+  </div>
+</section>
+
 <details class="et-sources"><summary>Model sınırları ve kaynaklar</summary><p>Sözcük biçimleri ve kökenler yalnız aşağıdaki kaynaklardan alındı; doğrulanamayan hiçbir köken eklenmedi. Nişanyan Sözlük’e bu sayfa hazırlanırken erişilemedi (site otomatik istekleri engelledi); bu yüzden ilk tanıklık tarihleri sözcük gezgininde verilmedi, yalnız kaynakların açıkça tarih verdiği yerlerde anıldı. Denklik sayacı ilk ünsüzü yazıdan okur; gerçek karşılaştırma yazıya değil sese ve bütün sözcüğe bakar. Rastlantı hesabı bir öğretim modelidir. Dil sayıları, kaynağın dil ile lehçe ayrımına bağlıdır. Sayılar ondalık virgülle, yüzdeler “%” işaretiyle, 10 000 ve üstü ince boşlukla yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar. Komşu sayfalar: <a href="turkcenin-ses-yapisi.html">Türkçenin Ses Yapısı</a> (ünlü uyumu ve ünsüz değişimi), <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf Yasası ve Dil İstatistiği</a> (sözcük sıklıkları), <a href="dogal-secilim.html">Doğal Seçilim</a> (soy ağacı düşüncesi), <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomata</a> (kural sistemleri).</p><ul>
 <li><a href="https://en.wikipedia.org/wiki/Comparative_method">Wikipedia · Comparative method</a> — düzenli denklik ilkesi; ten/two/tow/tongue/tooth – decem/duo/dūco/dingua/dent-; day – diēs (rastlantı), devil – diabolus (alıntı); taboo, äiti, kuningas alıntıları; Neogrammarian ilkesi (1878).</li>
 <li><a href="https://en.wikipedia.org/wiki/Grimm%27s_law">Wikipedia · Grimm’s law</a> — üç evreli kayma; foot, three, hound, what, ten, cold, brother, mead, goose örnekleri ve Yunanca, Latince, Sanskritçe soydaşları; Schlegel 1806, Rask 1818, Grimm 1822.</li>
@@ -92,7 +113,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li><a href="https://sozluk.gov.tr/">TDK · Güncel Türkçe Sözlük</a> — gezgindeki 104 sözcüğün ve Dil Devrimi çiftlerinin köken alanı ve madde göndermeleri (13 Kasım 2026). TDK’nin altı çizili s harfi (TDK’de muselles ve misāl sözlerinde) burada düz s ile yazıldı.</li>
 <li><a href="https://web.archive.org/web/20110929114554/http://www.tdk.gov.tr/TR/Genel/BelgeGoster.aspx?F6E10F8892433CFFAAF6AA849816B2EF1A46C5FBFA979D0C">TDK · Türkçe Sözlük (2005)’teki sözlerin kökenlerine ait sayısal döküm</a> — İnternet Arşivi kopyası, 29 Eylül 2011.</li>
 <li><a href="https://en.wikipedia.org/wiki/Turkish_language">Wikipedia · Turkish language</a> ve <a href="https://en.wikipedia.org/wiki/List_of_replaced_loanwords_in_Turkish">List of replaced loanwords in Turkish</a> — Dil Devrimi örnekleri, TDK’nin 1932’de kuruluşu, fırka/bölem/parti, kuşak farkı.</li>
-<li><a href="https://en.wikipedia.org/wiki/Folk_etymology">Wikipedia · Folk etymology</a>, <a href="https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words">List of common false etymologies of English words</a>, <a href="https://en.wikipedia.org/wiki/Names_of_Istanbul">Names of Istanbul</a>, <a href="https://tr.wikipedia.org/wiki/Halk_etimolojisi">Vikipedi · Halk etimolojisi</a> — örnekler ve tarihler.</li></ul></details></main><script>
+<li><a href="https://en.wikipedia.org/wiki/Folk_etymology">Wikipedia · Folk etymology</a>, <a href="https://en.wikipedia.org/wiki/List_of_common_false_etymologies_of_English_words">List of common false etymologies of English words</a>, <a href="https://en.wikipedia.org/wiki/Names_of_Istanbul">Names of Istanbul</a>, <a href="https://tr.wikipedia.org/wiki/Halk_etimolojisi">Vikipedi · Halk etimolojisi</a> — örnekler ve tarihler.</li></ul></details></main><script src="shared/workshop-response.js"></script><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 /* Tarihsel dilbilim çekirdeği: denklik sayımı, rastlantı olasılığı, ağaç, Türk eşses çizgileri, Türkçe alıntılar ve ses uyarlamaları.
@@ -363,6 +384,35 @@ function showFolk(){fAns=false;put('fkCounter','İddia '+(fi+1)+' / '+E.CLAIMS.l
 function renderFolkRows(){$('fkRows').innerHTML=fHist.size?[...fHist].map(([i,v])=>{const c=E.CLAIMS[i];return'<tr><td data-label="İddia">'+esc(c.t)+'</td><td data-label="Senin yanıtın" class="'+(v===c.ok?'et-ok':'et-bad')+'">'+(v?'doğrulanıyor':'yanlış')+'</td><td data-label="Kaynaklar">'+(c.ok?'doğrulanıyor':'yanlış / yakıştırma')+'</td><td data-label="Belirleyici ölçüt">'+esc(E.CRITERIA[c.crit])+'</td></tr>';}).join(''):'<tr><td colspan="4" class="et-muted">Henüz yanıt yok.</td></tr>';}
 $('fkOptions').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(fAns)return;fAns=true;const c=E.CLAIMS[fi],v=b.dataset.v==='1',ok=v===c.ok;if(!fHist.has(fi)){fDone++;if(ok)fScore++;}fHist.set(fi,v);$('fkOptions').querySelectorAll('button').forEach(x=>{x.disabled=true;if((x.dataset.v==='1')===c.ok)x.classList.add('right');else if(x===b)x.classList.add('wrong');});put('fkFeedback',(ok?'Doğru. ':'Kaynaklar öteki yanıtı veriyor. ')+'Belirleyici ölçüt: '+E.CRITERIA[c.crit]+'. '+c.why);put('fkScore',String(fScore));put('fkDone',fDone+' / '+E.CLAIMS.length);renderFolkRows();});
 $('fkNext').onclick=()=>{fi=(fi+1)%E.CLAIMS.length;showFolk();};function resetFolk(){fi=0;fScore=0;fDone=0;fHist.clear();showFolk();}$('fkReset').onclick=resetFolk;
+const vowelWorkshop = $('bastaki-unlu-atolyesi');
+function wordRecord(word) {
+  const entry = E.WORDS.find(item => item.w === word);
+  return LNAME[entry.l] + ' ' + entry.src + ' → ' + entry.w;
+}
+window.AcelyaWorkshopResponse.mount(vowelWorkshop, {
+  compare({ unlu }) {
+    const feedback = {
+      kaynak: 'Yorumundaki i harfini iki kaynak biçimin başında ara. Bu kayıtlara göre hangi iki sesin önüne bir ünlü gelmiş?',
+      ekleme: 'Yorumun iki kaynak biçimle örtüşüyor. Birinde sk, ötekinde st başlangıcı var. Gerekçende öngördüğün seslerle bu ikisini karşılaştır.',
+      biri: 'Yalnız bir kaynak biçimin i ile başlayacağını düşündün. Kaynak biçimlerin ilk ikişer harfini oku. İkisini ayrı açıklamak için bir gerekçe kaldı mı?',
+    };
+    return [
+      { label: 'TDK kayıtları', text: wordRecord('iskele') + '. ' + wordRecord('istasyon') + '. İtalyancada scala sözcüğünün başındaki sc, sk diye okunur. İki kaynak biçim de s ve bir başka ünsüzle başlar. Türkçe biçimlerinde bu seslerin önünde bir i vardır.' },
+      { label: 'Yorumunu kayıtlarla sına', text: feedback[unlu] },
+      { label: 'Başka bir alıntıyla dene', text: wordRecord('insan') + '. Bu örnekte i kaynak biçimde de var. Yeni bir sözcüğü incelerken baştaki i için hangi kaydı ararsın?' },
+    ];
+  },
+});
+function openVowelRecords(adaptation, query) {
+  $('wdLayer').value = '';
+  $('wdAdapt').value = adaptation;
+  $('wdSearch').value = query;
+  renderWords();
+  tab('layers');
+  $('wdListTitle').focus();
+}
+$('unlu-iki-kayit').onclick = () => openVowelRecords('prothesis', '');
+$('unlu-insan-kaydi').onclick = () => openVowelRecords('', 'insan');
 /* ── sekmeler ── */
 const RESET={comp:()=>{setCorr(E.CORR.map(c=>c.id));resetClass();resetChance();},tree:resetTree,layers:()=>{$('tdkSort').value='count';$('tdkSmall').checked=false;renderBars();resetWords();resetGuess();},reform:resetReform,folk:resetFolk};
 const tabs=['comp','tree','layers','reform','folk'];function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});}

@@ -6,6 +6,7 @@
 <title>İşletme Bilimi: Başabaş, Yatırım, Mali Tablolar ve Karar</title>
 <meta name="description" content="Kaç adette zarar biter, yarınki para bugün ne eder, kâr neden kasadaki para değildir, belirsizken hangi dal seçilir? Dört model, her biri kendi varsayımlarıyla: önce say, sonra formülle karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .ib-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -219,6 +220,12 @@ body.app-page canvas.ib-canvas.is-short{aspect-ratio:1.5}
 
 <!-- ═════════ 03 · Mali tablolar ═════════ -->
 <section id="panel-books" role="tabpanel" aria-labelledby="tab-books" hidden>
+<div id="veresiye-yevmiye" class="ib-table-wrap" tabindex="0" role="region" aria-labelledby="veresiye-kayit-baslik" hidden>
+  <table class="ib-table"><caption id="veresiye-kayit-baslik">Kırtasiyenin yevmiye defteri · satış ve tahsilat fişleri</caption>
+    <thead><tr><th scope="col">Gün</th><th scope="col">Borçlanan hesap</th><th scope="col">Alacaklanan hesap</th><th scope="col">Tutar</th></tr></thead>
+    <tbody id="veresiye-satirlari"></tbody>
+  </table>
+</div>
 <div class="ib-grid">
 <div>
 <div class="ib-plate"><h2>Bilanço dengesi ve kâr–nakit ayrımı</h2>
@@ -329,6 +336,27 @@ body.app-page canvas.ib-canvas.is-short{aspect-ratio:1.5}
 </div>
 </section>
 
+<section class="workshop-response" id="veresiye-atolyesi" data-lesson-workshop aria-labelledby="veresiye-baslik">
+  <h2 id="veresiye-baslik">Bir satışın kârı hangi gün, parası hangi gün gelir?</h2>
+  <p>Bir kırtasiye cuma sabahına boş kasayla başlıyor. Elinde toptancıdan veresiye aldığı 600 TL maliyetli defterler var. Cuma günü defterlerin tamamını 1.000 TL’ye bir müşteriye teslim edip faturayı kesiyor. Müşteri pazartesi günü 1.000 TL’nin tamamını ödüyor. Bu sürede başka işlem veya gider yok.</p>
+  <form>
+    <label for="veresiye-gun">Bu satışın kârı ve kasadaki para hangi gün artar?</label>
+    <select id="veresiye-gun" name="gun" required data-answer-label="Gün tahminin">
+      <option value="">Bir tahmin seç</option>
+      <option value="cuma">İkisi de cuma günü artar.</option>
+      <option value="pazartesi">İkisi de pazartesi günü artar.</option>
+      <option value="ayri">Kâr cuma, kasadaki para pazartesi artar.</option>
+      <option value="ters">Kasadaki para cuma, kâr pazartesi artar.</option>
+    </select>
+    <label for="veresiye-gerekce">Cuma akşamı müşteriden alacağın tutarı ve pazartesi neyin değişeceğini düşünerek tahminini açıkla.</label>
+    <textarea id="veresiye-gerekce" name="gerekce" rows="3" maxlength="800" required data-answer-label="Gerekçen"></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve hesapları karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <button type="button" id="veresiye-defteri-ac" class="app-btn-ghost">Kırtasiyenin iki günlük yevmiye kayıtlarını aç</button>
+  </div>
+</section>
+
 <!-- ═════════ Yönetim düşüncesi ═════════ -->
 <section class="ib-schools" aria-labelledby="schoolsTitle">
 <h2 id="schoolsTitle">Yönetim düşüncesi: okullar ve çekinceleri</h2>
@@ -368,6 +396,7 @@ body.app-page canvas.ib-canvas.is-short{aspect-ratio:1.5}
 </details>
 </main>
 
+<script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -805,7 +834,7 @@ function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$(
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);
   $('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 buildFlows();setFlows(TV_DEF.A,TV_DEF.B);
-for(const e of document.querySelectorAll('input,select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',render);
+for(const e of document.querySelectorAll('[role="tabpanel"] :is(input,select)'))e.addEventListener(e.tagName==='SELECT'?'change':'input',render);
 $('cvpPreLabor').onclick=()=>values({...defaults.cvp,cvpF:12000,cvpV:55});
 $('cvpPreAuto').onclick=()=>values({...defaults.cvp,cvpF:54000,cvpV:20});
 $('cvpPreFrac').onclick=()=>values({...defaults.cvp,cvpF:10000,cvpQ:400,cvpT:2000});
@@ -816,6 +845,39 @@ $('tvPreNone').onclick=()=>{setFlows([-1000,2000,-1100],[]);values({tvRate:10});
 document.querySelectorAll('[data-do]').forEach(b=>{b.onclick=()=>postEntry(b.dataset.do);});
 $('bkUndo').onclick=()=>{if(entries.length){entries=entries.slice(0,-1);booksMsg='Son kayıt geri alındı.';}else booksMsg='Geri alınacak kayıt yok.';updateBooks();};
 $('bkClear').onclick=()=>{entries=[];booksMsg='';updateBooks();};
+const shopSale = [
+  { type: 'buyInv', amount: 600 },
+  { type: 'sale', amount: 1000, costRatio: 0.6, cash: false },
+];
+const friday = BizLab.books(shopSale);
+const monday = BizLab.books([...shopSale, { type: 'collect', amount: 1000 }]);
+window.AcelyaWorkshopResponse.mount($('veresiye-atolyesi'), {
+  compare({ gun }) {
+    const feedback = {
+      cuma: 'Cuma günü müşteriye bir fatura kesildi. Karşılığında kasaya ne girdi? Defterde satışın karşısına hangi hesabın yazıldığına bak.',
+      pazartesi: 'Pazartesi satırında ikinci bir satış var mı? Müşterinin borcunu kapatan kaydın hangi iki hesabı değiştirdiğine bak.',
+      ayri: 'Tahminin iki günün kayıtlarıyla örtüşüyor. Cuma doğan alacağın pazartesi hangi hesaba geçtiğini defterde izleyebilirsin.',
+      ters: 'Paranın el değiştirdiği günü yeniden düşün. Cuma günü teslim edilen defterler hangi kayıtta stoktan çıkıyor?',
+    };
+    return [
+      { label: 'Cuma · Fatura ve teslim', text: 'Dönem kârı ' + tl(friday.is.net) + ', kasa ' + tl(friday.bs.cash) + '. Faturadaki ' + tl(friday.is.sales) + ' satış geliriyle satılan defterlerin ' + tl(friday.is.cogs) + ' maliyeti aynı gün kaydedildi. Müşteriden ' + tl(friday.bs.ar) + ' alacak var.' },
+      { label: 'Pazartesi · Tahsilat', text: 'Dönem kârı ' + tl(monday.is.net) + ', kasa ' + tl(monday.bs.cash) + '. Kasa artarken müşteriden alacak ' + tl(monday.bs.ar) + ' oldu. İki günün toplam satış geliri hâlâ ' + tl(monday.is.sales) + '.' },
+      { label: 'Tahminini kayıtlarla sına', text: feedback[gun] },
+    ];
+  },
+});
+$('veresiye-defteri-ac').addEventListener('click', () => {
+  const rows = [];
+  for (const [day, closing] of [['Cuma', friday], ['Pazartesi', monday]]) {
+    for (const line of closing.journal.at(-1).lines) {
+      rows.push([day, BizLab.ACCOUNTS[line.debit], BizLab.ACCOUNTS[line.credit], tl(line.amount)]);
+    }
+  }
+  table('veresiye-satirlari', rows);
+  $('veresiye-yevmiye').hidden = false;
+  tab('books');
+  $('veresiye-yevmiye').focus();
+});
 $('trReseed').onclick=()=>{const s=parseInt($('trSeed').value,10);$('trSeed').value=String(Number.isFinite(s)&&s>=0&&s<4294967295?s+1:1);render();};
 $('trPrePerfect').onclick=()=>values({...defaults.tree,trSens:1,trFpos:0});
 $('trPreBlind').onclick=()=>values({...defaults.tree,trSens:.5,trFpos:.5});
