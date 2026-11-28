@@ -27,6 +27,7 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#cizgi-oylamasi-atolyesi'>Çizgi oylamasına geç.</a> Yanıtın sesli veya gizli verilmesinin çoğunluğa katılmayı nasıl etkileyebileceğini tahmin et. Ardından iki görevin oylarını karşılaştır.",
     "experiments": [
       {
         "title": "Açık ve gizli yanıt",

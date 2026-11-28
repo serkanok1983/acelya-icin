@@ -7,6 +7,7 @@
   <meta name="description" content="Yeraltı suyu zeminin tane iskeletini nasıl etkiler? Etkin gerilmeyi, zamana bağlı oturmayı ve taşıma gücünü üç ayrı hesapla inceleyin.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="zemin-mekanigi">
@@ -61,9 +62,35 @@
       <p class="lesson-limit">Hidrostatik su basıncı, su üstünde kapiler etki yok. Öğretim değerleri: üst zeminde 18, doygun zeminde 20, suda 9,81 kN/m³.</p>
     </section>
 
+    <section class="workshop-response" id="kil-drenaji-atolyesi" data-lesson-workshop aria-labelledby="kil-drenaji-baslik">
+      <h2 id="kil-drenaji-baslik">Kil tabakasının altından da su çıkarsa ne değişir?</h2>
+      <p>Yan yana iki deneyde aynı doygun kilden 4 m kalınlığında birer tabaka var. İkisine de 40 kPa ek yük uygulanıyor ve yük sabit tutuluyor. İlkinde su yalnız üst yüzden çıkabiliyor. İkincisinde hem üst hem alt yüz su geçiriyor.</p>
+      <form>
+        <label for="drenaj-gun">60. gün ölçtüğünde hangi tabaka daha çok oturmuş olur?</label>
+        <select id="drenaj-gun" name="gun" data-answer-label="60. gün tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="tek">Suyun yalnız üst yüzden çıktığı tabaka</option>
+          <option value="cift">Suyun iki yüzden çıktığı tabaka</option>
+          <option value="esit">İki tabakada da oturma eşit olur</option>
+        </select>
+        <label for="drenaj-son">Yükün oluşturduğu fazla su basıncı bütünüyle sönümlendiğinde hangi tabaka daha çok oturmuş olur?</label>
+        <select id="drenaj-son" name="son" data-answer-label="Uzun vade tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="tek">Suyun yalnız üst yüzden çıktığı tabaka</option>
+          <option value="cift">Suyun iki yüzden çıktığı tabaka</option>
+          <option value="esit">İki tabakada da oturma eşit olur</option>
+        </select>
+        <label for="drenaj-gerekce">Suyun tabakadan çıkmak için gideceği en uzun yolu düşün. İki tahminini nasıl açıklarsın?</label>
+        <textarea id="drenaj-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve oturmaları karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-drenaj-karsilastir>İki eğriyi ve 60. günün ölçülerini aç</button>
+      </div>
+    </section>
     <section id="oturma" class="lesson-lab" aria-labelledby="oturma-title">
       <h2 id="oturma-title">Drenaj yolu ve oturma süresi</h2>
-      <p>Yaygın bir yük, 4 m kalınlığındaki doygun kilde zamanla oturma oluşturur. Aynı son oturmaya tek ve çift yüzlü drenajla hangi hızda yaklaşıldığını karşılaştırın.</p>
+      <p>Yaygın bir yük, 4 m kalınlığındaki doygun kilde zamanla oturma oluşturur. Bir drenaj düzeni seçip ölçüleri okuyun. Grafikte iki düzeni aynı yük ve sürede karşılaştırın.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -87,12 +114,12 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>İlk noktadan seçili güne kadar oturma. Kesikli çizgi birincil oturmanın uzun vadeli sınırıdır.</figcaption>
+            <figcaption>Turkuaz eğri tek yüzlü, mor eğri çift yüzlü drenajı gösterir. Yatay kesikli çizgi birincil oturmanın uzun vadeli sınırıdır.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
             <table aria-label="Drenaj yolu ve oturma süresi">
-              <thead><tr><th scope="col">Gün</th><th scope="col">Oturma</th><th scope="col">Son oturma</th></tr></thead>
+              <thead><tr><th scope="col">Gün</th><th scope="col">Tek yüz</th><th scope="col">Çift yüz</th><th scope="col">Son oturma</th></tr></thead>
               <tbody></tbody>
             </table>
           </details>
@@ -172,6 +199,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -234,19 +262,53 @@
       oturma({ load, day, drain }) {
         const result = model.consolidation(+load, +day, +drain);
         const days = Array.from({ length: 9 }, (_, i) => +day * i / 8);
-        const points = days.map((t) => model.consolidation(+load, t, +drain).settlement);
+        const single = days.map((t) => model.consolidation(+load, t, 1).settlement);
+        const double = days.map((t) => model.consolidation(+load, t, 2).settlement);
         const mm = (x) => `${f(x)} mm`;
         return {
           readouts: [mm(result.end), mm(result.settlement), `% ${f(result.fraction * 100, 1)}`],
           chart: { labels: days.map((t, i) => i && !t ? "" : `${f(t, 1)} g`), axis: "Oturma (mm)",
-            series: [{ values: points }, { values: days.map(() => result.end), dashed: true }] },
-          rows: days.map((t, i) => [f(t), mm(points[i]), mm(result.end)]),
+            series: [{ values: single }, { values: double }, { values: days.map(() => result.end), dashed: true }] },
+          rows: days.map((t, i) => [f(t), mm(single[i]), mm(double[i]), mm(result.end)]),
         };
       },
       tasima({ width, force, strength }) {
         const r = model.bearing(+width, +force, +strength);
         return { readouts: [`${f(r.pressure)} kPa`, `${f(r.capacity)} kPa`, f(r.ratio)] };
       },
+    });
+
+    const clayWorkshop = document.getElementById("kil-drenaji-atolyesi");
+    const clayLoad = 40, observationDay = 60;
+    window.AcelyaWorkshopResponse.mount(clayWorkshop, {
+      compare({ gun, son }) {
+        const single = model.consolidation(clayLoad, observationDay, 1);
+        const double = model.consolidation(clayLoad, observationDay, 2);
+        const feedback = [];
+        if (gun === "cift" && son === "esit") {
+          feedback.push("İki tahminin de modelle örtüşüyor.");
+        } else {
+          if (gun !== "cift") feedback.push("60. gün tahminini iki ölçüyle karşılaştır. Suya iki çıkış açılınca en uzun drenaj yolu 4 metreden 2 metreye iner.");
+          if (son !== "esit") feedback.push("Son oturma tahminini grafikteki kesikli çizgiyle karşılaştır. İki tabakanın yükü, kalınlığı ve sıkışabilirliği aynı.");
+        }
+        return [
+          { label: "60. gün ölçüleri", text: "Tek yüzlü drenajda " + f(single.settlement) + " mm, çift yüzlü drenajda " + f(double.settlement) + " mm oturma var. Çıkış yolu kısalınca fazla su basıncı daha çabuk sönümleniyor." },
+          { label: "Birincil oturmanın sonu", text: "Her iki tabaka da " + f(single.end) + " mm oturmaya yaklaşıyor. Yük aynı kaldığı için su basıncı sönümlendiğinde tane iskeletine aktarılan ek yük de aynı." },
+          { label: "Tahminlerinle karşılaştır", text: feedback.join(" ") },
+        ];
+      },
+    });
+    clayWorkshop.querySelector("[data-drenaj-karsilastir]").addEventListener("click", () => {
+      const panel = document.getElementById("oturma");
+      const { load, day, drain } = panel.querySelector("form").elements;
+      load.value = clayLoad;
+      day.value = observationDay;
+      drain.value = "2";
+      drain.dispatchEvent(new Event("input", { bubbles: true }));
+      panel.querySelector("details").open = true;
+      const observation = panel.querySelector("tbody tr:last-child");
+      observation.tabIndex = -1;
+      observation.focus();
     });
   </script>
 </body>

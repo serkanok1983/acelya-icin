@@ -6,6 +6,7 @@
 <title>Bilimsel Yöntem, Ölçme ve Belirsizlik: Basamak, Yayılım, Hata ve Uydurma</title>
 <meta name="description" content="Her ölçüm üç şey taşır: sayı, birim ve belirsizlik. Bir ölçeği oku, belirsizliği formülden ve Monte Carlo ile geçir, sistematik hatayı kalibrasyonla yakala, modelini artıklara sorgulat.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .mb-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -202,7 +203,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="mb-stat"><small>x ortalaması</small><strong id="syMean"></strong><em id="syMeanE"></em></div>
 <div class="mb-stat"><small>Tek ölçümün standart sapması s</small><strong id="sySd"></strong><em id="sySdE"></em></div>
 <div class="mb-stat is-key"><small>Ortalamanın standart hatası s/√n</small><strong id="sySem"></strong><em id="sySemE"></em></div>
-<div class="mb-stat is-key"><small>Ortalamanın hatası: ortalama − X₀</small><strong id="syErr"></strong><em id="syErrE"></em></div>
+<div class="mb-stat is-key"><small>Ortalamanın hatası: ortalama − X₀</small><strong id="syErr" tabindex="-1"></strong><em id="syErrE"></em></div>
 <div class="mb-stat"><small>Rastgele kısım: hata − sistematik</small><strong id="syRand"></strong><em id="syRandE"></em></div>
 </div>
 <div class="mb-stats" aria-live="polite" id="syCalStats" hidden>
@@ -264,6 +265,35 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="mb-bottom"><article><h2>Artıklar modelin itirafıdır</h2><p class="mb-note">Doğru model uydurulduysa artıklar sıfırın çevresinde gelişigüzel saçılır: işaretleri sık sık değişir, çoğu ±1 bandındadır, χ²/ν 1'e yakındır. Eğri bir veriye doğru uydurulursa artıklar bir "gülümseme" çizer: uçlarda artı, ortada eksi. İşaret dizilerinin sayısı beklenenden çok azdır; Wald–Wolfowitz testi bunu z değeriyle ölçer.</p></article><article><h2>Kuvvet yasasını doğruya çevirmek</h2><p class="mb-note">y = A·x^p ise ln y = ln A + p·ln x: log–log grafikte bir doğru. Eğimi üssü, kesişimi katsayıyı verir. Kepler'in üçüncü yasasının üssü (p = 1,5) ve sarkaç periyodununki (T ∝ L^0,5) böyle bir grafikte eğim olarak okunur. Oransal gürültü log uzayında sabit σ'ya dönüşür; sabit gürültü ise küçük y'lerde büyük log hatası demektir, ağırlıklar bunu hesaba katar.</p></article></div>
 </section>
 
+<section class="workshop-response" id="yuz-olcum-atolyesi" data-lesson-workshop aria-labelledby="yuz-olcum-baslik">
+  <h2 id="yuz-olcum-baslik">Yüz ölçüm sıfırı kaymış bir aleti düzeltir mi?</h2>
+  <p>Bir parçadaki deliğin konumunu ölçüyorsun. Aletin sıfırı +0,80 mm kaymış. Tek bir okumanın rastgele dalgalanması 0,50 mm standart sapmaya sahip. Ölçeğin adım aralığı doğru ve delik yerinden oynamıyor.</p>
+  <p>Önce 100 okumanın ortalamasını alacaksın. Sonra uzunlukları bilinen 10 mm ve 90 mm’lik iki referansı yirmişer kez ölçüp aleti kalibre edeceksin. Karşılaştırma için aynı 100 okumayı bu düzeltmeyle yeniden hesaplayacaksın.</p>
+  <form>
+    <label for="yuz-olcum-tekrar">Kalibrasyondan önce 100 okumanın ortalaması gerçek konumdan yaklaşık ne kadar sapar?</label>
+    <select id="yuz-olcum-tekrar" name="tekrar" data-answer-label="Yüz okuma için tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="sifir">Sıfıra yakın bir sapma beklerim.</option>
+      <option value="onda">Yaklaşık +0,08 mm beklerim.</option>
+      <option value="kayma">Yaklaşık +0,80 mm beklerim.</option>
+    </select>
+    <label for="yuz-olcum-kalibrasyon">İki referansla kalibrasyondan sonra aletin bu konumdaki sistematik hatasına ne olur?</label>
+    <select id="yuz-olcum-kalibrasyon" name="kalibrasyon" data-answer-label="Kalibrasyon için tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="tam">Tam olarak sıfıra iner.</option>
+      <option value="azalir">Küçülmesini beklerim. Bir miktar sapma kalabilir.</option>
+      <option value="ayni">Yaklaşık +0,80 mm kalır.</option>
+    </select>
+    <label for="yuz-olcum-gerekce">Yüz okumada ortak olan ne? İki referans ölçüme hangi yeni bilgiyi katıyor?</label>
+    <textarea id="yuz-olcum-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve ölçümleri karşılaştır</button>
+  </form>
+  <div class="mb-row" data-after-comparison hidden>
+    <button type="button" class="app-btn-ghost" data-olcum-serisi="ham">100 ham okumayı ölçme masasında aç</button>
+    <button type="button" class="app-btn-ghost" data-olcum-serisi="kalibre">100 kalibre edilmiş okumayı aç</button>
+  </div>
+</section>
+
 <details class="mb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Kutulara ondalık virgül ya da nokta yazabilirsin. Bütün rastgele süreçler tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. Normal sayılar Box–Muller dönüşümüyle üretilir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; boşluk tuşu 03. sekmedeki ölçümü duraklatır.</p>
 <p>Okuyucu modeli algı hatası içermez; gerçek bir okuyucuda paralaks ve kestirim alışkanlıkları ek belirsizlik getirir. Monte Carlo girdileri normal dağılımlıdır; GUM Ek 1, dikdörtgen ya da üçgen dağılımlı girdilere de izin verir. Kalibrasyonda referans mastarların belirsizliği ihmal edilir. Uydurmada x hatasızdır. Komşu sayfalar: <a href="normal-dagilim.html">Normal Dağılım</a> (σ/√n ve merkezî limit), <a href="sarkac.html">Sarkaç</a> (g ölçümünün arkasındaki fizik), <a href="rastgele-yuruyus.html">Rastgele Yürüyüş</a> (√n yasası), rotanın sonraki durağı <a href="vektorler.html">Vektörler</a>.</p>
@@ -275,6 +305,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Sayfadaki ölçüm değerleri (sarkaç, silindir, ölçme masası, mastarlar) öğretim değerleridir; gerçek bir deneyden alınmamıştır.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1178,6 +1209,47 @@ $('syUncal').onclick = () => syStart(false);
 const SY_DEF = { syB: '0.3', syS: '1.006', syNoise: '0.5', sySpeed: '100', sySeed: '1' };
 function syReset() { setVals(SY_DEF); syStart(false); setSyRunning(true); }
 $('syReset').onclick = syReset;
+
+const referenceTrial = { b: 0.8, s: 1, sigma: 0.5, seed: 1 };
+const measurementWorkshop = $('yuz-olcum-atolyesi');
+window.AcelyaWorkshopResponse.mount(measurementWorkshop, {
+  compare({ tekrar, kalibrasyon }) {
+    const { b, s, sigma, seed } = referenceTrial;
+    const calibration = K.calibrate(b, s, sigma, seed);
+    const raw = K.measureSeries(referenceTrial);
+    const corrected = K.measureSeries({ ...referenceTrial, cal: calibration });
+    raw.add(100);
+    corrected.add(100);
+    const repeatNote = tekrar === 'kayma'
+      ? 'Yüz okuma için tahminin ortalamanın sapmasıyla örtüşüyor.'
+      : 'Her okuma aynı sıfır kaymasını içeriyor. Ortalama almak rastgele dalgalanmanın etkisini küçültüyor.';
+    const calibrationNotes = {
+      tam: 'İki referansı da gürültülü aletle ölçtün. Bu yüzden düzeltmeden sonra küçük bir sistematik hata kaldı.',
+      azalir: 'Beklediğin gibi iki referansla düzeltmeden sonra sistematik hata küçüldü.',
+      ayni: 'Bilinen iki uzunluk aletin sıfırını ve eğimini kestirmeyi sağlıyor. Kalan sistematik hatanın büyüklüğünü başlangıçtaki kaymayla karşılaştır.',
+    };
+    return [
+      { label: '100 ham okuma', text: 'Ortalamanın gerçek konumdan sapması ' + signed(raw.stats().errX, 4) +
+        ' mm. Bunun sistematik kısmı ' + signed(raw.bias, 4) + ' mm. Ortalamanın ölçülen standart hatası ' + fmt(raw.stats().semX, 4) + ' mm.' },
+      { label: 'İki referansla düzeltilen aynı 100 okuma', text: 'Ortalamanın gerçek konumdan sapması ' + signed(corrected.stats().errX, 4) +
+        ' mm. Ölçme masasının modelinde bu konumda kalan sistematik hata ' + signed(corrected.bias, 4) + ' mm.' },
+      { label: 'Gerekçeni gözden geçir', text: tekrar === 'kayma' && kalibrasyon === 'azalir'
+        ? 'İki tahminin de ölçüm serileriyle örtüşüyor. Ham serinin standart hatasını ilk sıfır kaymasıyla karşılaştır. Referansların ölçümündeki dalgalanma düzeltmeyi nasıl etkiledi?'
+        : repeatNote + ' ' + calibrationNotes[kalibrasyon] },
+    ];
+  },
+});
+for (const button of measurementWorkshop.querySelectorAll('[data-olcum-serisi]')) {
+  button.addEventListener('click', () => {
+    const { b, s, sigma, seed } = referenceTrial;
+    setVals({ syB: b, syS: s, syNoise: sigma, sySeed: seed });
+    setSyRunning(false);
+    $(button.dataset.olcumSerisi === 'kalibre' ? 'syCal' : 'syUncal').click();
+    $('syAdd100').click();
+    setTab('sys');
+    $('syErr').focus();
+  });
+}
 
 // 4
 ['ftLaw', 'ftModel', 'ftNoise', 'ftDecl'].forEach((id) => $(id).addEventListener('change', () => {

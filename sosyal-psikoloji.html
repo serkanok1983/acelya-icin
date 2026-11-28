@@ -7,6 +7,7 @@
   <meta name="description" content="Bir grupta herkes aynı yanıtı verdiğinde yeni gelen de ona katılır mı? İki kurgusal çalışmada grup baskısını ve durumun davranış üzerindeki payını inceleyin.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="sosyal-psikoloji">
@@ -20,6 +21,34 @@
       <a href="#baglam">Bağlamı ayırınca değişen ilişki</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+
+    <section class="workshop-response" id="cizgi-oylamasi-atolyesi" data-lesson-workshop aria-labelledby="cizgi-oylamasi-baslik">
+      <h2 id="cizgi-oylamasi-baslik">Yanıt sesli verildiğinde daha çok kişi çoğunluğa katılır mı?</h2>
+      <p>Kurgusal bir çizgi karşılaştırmasında katılımcı, hangi çizginin örnekle aynı uzunlukta olduğuna karar veriyor. Sırası gelmeden önce gruptaki herkesin aynı çizgiyi seçtiğini duyuyor. Kimi katılımcı seçimini sesli söylüyor, kimi gizlice işaretliyor. Her koşulda 40 kişi var.</p>
+      <form>
+        <label for="cizgi-oylamasi-gorunurluk">Çizgilerin boyları kolay ayırt edilirken hangi koşulda daha çok kişi çoğunluğun seçimine katılır?</label>
+        <select id="cizgi-oylamasi-gorunurluk" name="gorunurluk" data-answer-label="İlk görev için tahminin" required>
+          <option value="">Bir koşul seç</option>
+          <option value="acik">Yanıtını sesli söyleyenlerde</option>
+          <option value="gizli">Yanıtını gizlice işaretleyenlerde</option>
+          <option value="esit">İki koşulda da aynı sayıda</option>
+        </select>
+        <label for="cizgi-oylamasi-fark">İkinci görevde çizgilerin boyları birbirine çok yakın. Sence sesli ve gizli yanıt verenlerin çoğunluğa katılma oranları arasındaki fark nasıl değişir?</label>
+        <select id="cizgi-oylamasi-fark" name="fark" data-answer-label="İki oran arasındaki fark için tahminin" required>
+          <option value="">Bir değişim seç</option>
+          <option value="buyur">Fark büyür</option>
+          <option value="ayni">Fark aynı kalır</option>
+          <option value="daralir">Fark küçülür</option>
+        </select>
+        <label for="cizgi-oylamasi-gerekce">Çizgileri ayırt etmek zorlaşınca grubun yanıtını duymak iki koşulda kararı nasıl etkileyebilir? Tahmininin gerekçesini yaz.</label>
+        <textarea id="cizgi-oylamasi-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve oyları karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-cizgi-gorevi="clear">Kolay ayırt edilen çizgilerin oylarını aç</button>
+        <button type="button" class="app-btn-ghost" data-cizgi-gorevi="ambiguous">Yakın uzunluktaki çizgilerin oylarını aç</button>
+      </div>
+    </section>
 
     <section id="uyma" class="lesson-lab" aria-labelledby="uyma-title">
       <h2 id="uyma-title">Çoğunluk ve yanıtın görünürlüğü</h2>
@@ -113,6 +142,7 @@
     </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
   <script>
     "use strict";
 
@@ -162,6 +192,43 @@
         };
       },
     });
+    const lineWorkshop = document.getElementById("cizgi-oylamasi-atolyesi");
+    window.AcelyaWorkshopResponse.mount(lineWorkshop, {
+      compare({ gorunurluk, fark }) {
+        const tasks = { clear: "Kolay ayırt edilen çizgiler", ambiguous: "Yakın uzunluktaki çizgiler" };
+        const observations = Object.entries(tasks).map(([task, label]) => {
+          const [spoken, privateVote] = model.conformity(task);
+          return {
+            label,
+            text: "Sesli yanıt veren " + spoken.total + " kişiden " + spoken.count + " kişi (%" + f(spoken.rate * 100) +
+              "), gizli yanıt veren " + privateVote.total + " kişiden " + privateVote.count + " kişi (%" + f(privateVote.rate * 100) +
+              ") çoğunluğa katıldı. Aradaki fark " + f(100 * (spoken.rate - privateVote.rate)) + " yüzde puan.",
+          };
+        });
+        const visibilityFeedback = {
+          acik: "Sesli yanıt verenlerde daha çok katılım bekledin. İlk görevin sayımıyla örtüşüyor.",
+          gizli: "Gizli oylamada daha çok katılım bekledin. İlk görevde çoğunluğa katılanların sayısını iki koşulda karşılaştır.",
+          esit: "İlk görevde eşit sayılar bekledin. Her iki koşulda da 40 kişi var. Kaçının çoğunluğa katıldığına bak.",
+        };
+        const gapFeedback = {
+          buyur: "Farkın büyümesini bekledin. İkinci görevde gizli yanıt verenlerin oranının da ne kadar arttığına bak.",
+          ayni: "Farkın aynı kalacağı tahminin bu sayımla örtüşüyor. İki oran da yükseliyor.",
+          daralir: "Farkın küçülmesini bekledin. İki görev arasında her iki grupta da çoğunluğa kaç kişinin daha katıldığını say.",
+        };
+        return [...observations, { label: "Tahminine dön", text: visibilityFeedback[gorunurluk] + " " + gapFeedback[fark] },
+          { label: "Yorumunu sına", text: "Bir katılımcı gruba güvendiği için de herkes onu duyduğu için de aynı çizgiyi seçebilir. Bu iki açıklamayı ayırt etmek için o kişiye ne sorardın?" }];
+      },
+    });
+    for (const button of lineWorkshop.querySelectorAll("[data-cizgi-gorevi]")) {
+      button.addEventListener("click", () => {
+        const task = document.getElementById("uyma-task");
+        task.value = button.dataset.cizgiGorevi;
+        task.dispatchEvent(new Event("input", { bubbles: true }));
+        const table = document.querySelector("#uyma details");
+        table.open = true;
+        table.querySelector("summary").focus();
+      });
+    }
   </script>
 </body>
 </html>

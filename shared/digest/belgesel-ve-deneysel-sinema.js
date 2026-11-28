@@ -36,6 +36,7 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#bos-iskele-atolyesi'>Bu iskele artık kullanılmıyor mu?</a> Boş iskelenin görüntüsüne dayanarak dış sesi yorumla. Yorumunu kaydedip aynı yerde çekilen iki planı ve çekim saatlerini karşılaştır.",
     "experiments": [
       {
         "title": "Açıklayıcı belgesel",

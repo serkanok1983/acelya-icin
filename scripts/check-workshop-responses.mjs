@@ -474,6 +474,35 @@ const workshops = [
     evidence: [/Anlatıcı korkusunun nedenini kendi ağzından söyler/, /Ayak sesinin kime ait olduğunu gösteren bir plan yok/, /Mektubun görülme ihtimalini öne çıkardın/],
     revisedEvidence: /Koridordaki sesi beklenen kişinin dönüşüne bağladın/,
   },
+  {
+    page: "zemin-mekanigi", id: "kil-drenaji-atolyesi",
+    answers: { gun: "cift", son: "cift", gerekce: "Su daha kısa bir yoldan çıkıyor." },
+    invalid: { gun: "cift", son: "esit", gerekce: "   " }, revision: { son: "esit" },
+    evidence: [/24,72 mm/, /49,06 mm/, /80 mm/, /Son oturma tahminini/],
+    revisedEvidence: /İki tahminin de modelle örtüşüyor/,
+  },
+  {
+    page: "belgesel-ve-deneysel-sinema", id: "bos-iskele-atolyesi",
+    answers: { yorum: "İskele o gün kapanmış olabilir.", kayit: "Sabah sefer saatindeki görüntüyü de görmek isterim." },
+    invalid: { yorum: "Boş bir iskele görüyorum.", kayit: "   " },
+    revision: { yorum: "İlk çekim yalnızca o anda kimsenin görünmediğini gösteriyor." },
+    evidence: [/06\.10/, /08\.10/, /vapura biner/, /sefer çizelgesi/],
+  },
+  {
+    page: "bilimsel-yontem-olcme-ve-belirsizlik", id: "yuz-olcum-atolyesi",
+    answers: { tekrar: "sifir", kalibrasyon: "tam", gerekce: "Tekrar sayısı artınca sapmaların birbirini götürmesini bekliyorum." },
+    invalid: { tekrar: "kayma", kalibrasyon: "azalir", gerekce: "   " },
+    revision: { tekrar: "kayma", kalibrasyon: "azalir" },
+    evidence: [/\+0,8626 mm/, /\+0,0465 mm/, /−0,0160 mm/],
+    revisedEvidence: /İki tahminin de ölçüm serileriyle örtüşüyor/,
+  },
+  {
+    page: "sosyal-psikoloji", id: "cizgi-oylamasi-atolyesi",
+    answers: { gorunurluk: "acik", fark: "buyur", gerekce: "Çizgiler benzerse sesli yanıt verenler gruba daha çok güvenebilir." },
+    invalid: { gorunurluk: "gizli", fark: "ayni", gerekce: "   " }, revision: { fark: "ayni" },
+    evidence: [/14 kişi \(%35\)/, /6 kişi \(%15\)/, /24 kişi \(%60\)/, /16 kişi \(%40\)/, /Aradaki fark 20 yüzde puan/, /Farkın büyümesini bekledin/],
+    revisedEvidence: /Farkın aynı kalacağı tahminin bu sayımla örtüşüyor/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -1298,6 +1327,49 @@ async function checkWorkshop(page, item) {
       assert.equal(await page.locator("#yaklasim-sec").inputValue(), "mektup-" + version);
       assert.equal(await page.locator("#okuma-metni mark").innerText(), marked);
       assert.ok(await page.locator("#okuma-metni").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "zemin-mekanigi") {
+    await trial.locator("[data-drenaj-karsilastir]").press("Enter");
+    assert.equal(await page.locator("#oturma-load").inputValue(), "40");
+    assert.equal(await page.locator("#oturma-day").inputValue(), "60");
+    const day = page.locator("#oturma details[open] tbody tr").last();
+    assert.deepEqual(await day.locator("th, td").allTextContents(), ["60", "24,72 mm", "49,06 mm", "80 mm"]);
+    assert.ok(await day.evaluate(el => el === document.activeElement));
+  }
+  if (item.page === "belgesel-ve-deneysel-sinema") {
+    await trial.locator("[data-iskele-kaydi]").press("Enter");
+    assert.equal(await page.locator("#sinema-sec").inputValue(), "dusunumsellik");
+    const shots = page.locator("#plan-dizisi");
+    assert.match(await shots.locator("li").nth(1).innerText(), /vapura biner/);
+    assert.match(await shots.locator("li").last().innerText(), /06\.10.*08\.10/);
+    assert.ok(await shots.evaluate(el => el === document.activeElement));
+  }
+  if (item.page === "bilimsel-yontem-olcme-ve-belirsizlik") {
+    for (const [series, averageError] of [["ham", "+0,8626 mm"], ["kalibre", "+0,0465 mm"]]) {
+      await trial.locator('[data-olcum-serisi="' + series + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-sys").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#syB").inputValue(), "0.8");
+      assert.equal(await page.locator("#syS").inputValue(), "1");
+      assert.equal(await page.locator("#syNoise").inputValue(), "0.5");
+      assert.equal(await page.locator("#sySeed").inputValue(), "1");
+      assert.equal(await page.locator("#syN").innerText(), "100");
+      const error = page.locator("#syErr");
+      assert.equal(await error.innerText(), averageError);
+      assert.ok(await error.evaluate(el => el === document.activeElement));
+      assert.equal(await page.locator("#syCalStats").isVisible(), series === "kalibre");
+    }
+    assert.equal(await page.locator("#syCr").innerText(), "−0,0160 mm");
+  }
+  if (item.page === "sosyal-psikoloji") {
+    for (const [task, spoken, privateVote] of [["clear", ["14", "% 35"], ["6", "% 15"]], ["ambiguous", ["24", "% 60"], ["16", "% 40"]]]) {
+      await trial.locator('[data-cizgi-gorevi="' + task + '"]').press("Enter");
+      assert.equal(await page.locator("#uyma-task").inputValue(), task);
+      const table = page.locator("#uyma details[open]");
+      const rows = table.locator("tbody tr");
+      assert.deepEqual(await rows.first().locator("td").allTextContents(), [spoken[0], "40", spoken[1]]);
+      assert.deepEqual(await rows.last().locator("td").allTextContents(), [privateVote[0], "40", privateVote[1]]);
+      assert.ok(await table.locator("summary").evaluate(el => el === document.activeElement));
     }
   }
 }

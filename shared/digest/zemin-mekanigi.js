@@ -30,6 +30,7 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#kil-drenaji-atolyesi'>Kil tabakasının altından da su çıkarsa ne değişir?</a> 60. gün ve uzun vade için iki tahminini kaydet. Tek ve çift yüzlü drenaj eğrilerini aynı grafikte karşılaştır.",
     "experiments": [
       {
         "title": "İnceleme noktası suyun altında",

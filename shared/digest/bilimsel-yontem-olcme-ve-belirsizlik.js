@@ -55,6 +55,7 @@ window.ACELYA_DIGEST["bilimsel-yontem-olcme-ve-belirsizlik"] = {
   ],
   lab: {
     intro:
+      "<a href='#yuz-olcum-atolyesi'>Yüz ölçüm sıfırı kaymış bir aleti düzeltir mi?</a> Tahminini kaydet, aynı 100 okumanın kalibrasyondan önceki ve sonraki ortalamalarını ölçme masasında karşılaştır. " +
       "Sayfanın dört sekmesi var. <strong>01 · Anlamlı basamak ve yuvarlama</strong> bir ölçeği okutur, 400 okumanın hatasını sayar, hesaplanan sonuçların basamaklarını belirsizlikle karşılaştırır ve iki yuvarlama kuralını yarıştırır. <strong>02 · Belirsizlik yayılımı</strong> doğrusal formülü Monte Carlo ile yan yana koyar. <strong>03 · Sistematik ve rastgele hata</strong> canlı bir ölçme masasıdır: sıfır kayması, eğim hatası ve gürültü ayrı ayrı ayarlanır, istenince referans mastarlarla kalibre edilir. <strong>04 · Grafik uydurma ve artıklar</strong> ağırlıklı en küçük kareler yapar, χ²/ν ve işaret dizisi testiyle modeli sorgular. Bütün rastgelelik tohumludur: aynı tohum aynı sayıları verir. Her sekmenin bir <em>Sekmeyi sıfırla</em> düğmesi var; R tuşu etkin sekmeyi varsayılana döndürür.",
     experiments: [
       {

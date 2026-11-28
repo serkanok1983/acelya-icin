@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
 </head>
 <body class="app-page" data-page="belgesel-ve-deneysel-sinema">
@@ -17,10 +18,25 @@
       <p>Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">İskele planları</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+    <section class="workshop-response" id="bos-iskele-atolyesi" data-lesson-workshop aria-labelledby="bos-iskele-baslik">
+      <h2 id="bos-iskele-baslik">Bu iskele artık kullanılmıyor mu?</h2>
+      <p>Bir belgesel taslağında dış ses “Bu iskele artık kullanılmıyor” diyor. Kurgucunun bu cümlenin altına koyduğu planı oku.</p>
+      <blockquote id="bos-iskele-plani"></blockquote>
+      <form>
+        <label for="bos-iskele-yorum">Dış sesin iddiası sana ne kadar inandırıcı geldi? Yorumunu plandaki bir ayrıntıya dayandır.</label>
+        <textarea id="bos-iskele-yorum" name="yorum" rows="3" maxlength="900" data-answer-label="İlk planı nasıl okudun?" required></textarea>
+        <label for="bos-iskele-kayit">İskelede hâlâ yolcu taşınıp taşınmadığını sınamak için hangi ek çekimi ya da kaydı isterdin? Neden?</label>
+        <textarea id="bos-iskele-kayit" name="kayit" rows="2" maxlength="900" data-answer-label="Aradığın ek kanıt" required></textarea>
+        <button type="submit" class="app-btn-primary">Yorumumu kaydet ve çekim notlarını aç</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-iskele-kaydi>İki planı çekim notlarıyla sırayla oku</button>
+      </div>
+    </section>
     <section id="atolye" class="lesson-lab" aria-labelledby="atolye-title">
       <h2 id="atolye-title">Bir iskeleyi altı biçimde göster</h2>
       <p>Her sürüm aynı iskele çevresinde geçiyor. Hangi görüntünün olgu kaydı, hangi cümlenin iddia, hangi kesmenin biçimsel tercih olduğunu söyle.</p>
@@ -43,7 +59,7 @@
         <div class="lesson-output">
 
           <figure class="cinema-storyboard">
-            <ol class="cinema-shots" id="plan-dizisi" aria-label="Örneğin izleme sırası">
+            <ol class="cinema-shots" id="plan-dizisi" aria-label="Örneğin izleme sırası" tabindex="-1">
               <li>Geniş plan · İskeleye çok kişi gelir.</li>
               <li>Ekran yazısı · Bir yılın geçiş sayısı kayıt defterinden alınır.</li>
               <li>Dış ses · Belirtilen yıllar arasındaki farkı yorumlar.</li>
@@ -127,9 +143,9 @@
       },
       "dusunumsellik": {
         "shots": [
-          "İlk plan · Boş iskele gösterilir.",
-          "İkinci plan · Bir ekran, aynı yerin dolu bir saate ait kullanılmamış görüntüsünü açar.",
-          "Kayıt notu iki çekim saatini belirtir."
+          "Sabit geniş plan · Banklar boş. Kadrajda bir yolcu ya da vapur görünmüyor.",
+          "Kurguya girmeyen plan · Kamera aynı yerde. Bekleyen yolcular iskeleye yanaşan vapura biner.",
+          "Çekim notu · Aynı salı, aynı kadraj. Boş iskele 06.10, yolcuların binişi 08.10."
         ],
         "readouts": [
           "Aynı yerin farklı saatlerden iki görüntüsü var. Filmin kendi seçim süreci ve bu seçimin sonucu görünür olur.",
@@ -164,5 +180,28 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/cinema-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    (() => {
+      const workshop = document.getElementById("bos-iskele-atolyesi");
+      const { shots } = JSON.parse(document.getElementById("cinema-options").textContent).dusunumsellik;
+      document.getElementById("bos-iskele-plani").textContent = shots[0];
+      window.AcelyaWorkshopResponse.mount(workshop, {
+        compare() {
+          return [
+            { label: "Kurgucunun ayırdığı çekim", text: shots[1] },
+            { label: "Çekim notundaki saatler", text: shots[2] },
+            { label: "Yorumuna dön", text: "O salı iskeleden yolcu bindiğini biliyorsun. Dış sesi şimdi nasıl yazardın? Haftalık kullanım hakkında da konuşmak istesen sefer çizelgesi, farklı günlerin yolcu kayıtları ya da başka çekimler sana ne söylerdi?" },
+          ];
+        },
+      });
+      workshop.querySelector("[data-iskele-kaydi]").addEventListener("click", () => {
+        const choice = document.getElementById("sinema-sec");
+        choice.value = "dusunumsellik";
+        choice.dispatchEvent(new Event("input", { bubbles: true }));
+        document.getElementById("plan-dizisi").focus();
+      });
+    })();
+  </script>
 </body>
 </html>

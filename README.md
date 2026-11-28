@@ -149,6 +149,15 @@ Sistemleri’nde üç çizim işlemciyi sırayla kullanırken zaman dilimini kı
 ilk çalışma ve bitiş anlarını karşılaştırabilirsin. Finans Matematiği’nde
 ise bir tiyatro kulübünün hangi birikim planıyla sahne perdesini
 alabileceğini iki planın yıl sonu bakiyelerinden kontrol edebilirsin.
+
+Zemin Mekaniği’nde suyu tek ya da iki yüzden boşalan kilin 60. gündeki ve uzun
+vadedeki oturmasını karşılaştırabilirsin. Belgesel ve Deneysel Sinema’da boş bir
+iskele planını yorumlayıp çekim saatini öğrendikten sonra yorumuna dönebilirsin.
+Ölçme ve Belirsizlik’te sıfırı kaymış bir aletle yüz ölçüm almanın ve aleti iki
+referansla kalibre etmenin etkisini ayrı ayrı sınayabilirsin. Sosyal Psikoloji’de
+ise çizgileri ayırt etmek güçleştiğinde çoğunluğa katılma oranının sesli ve gizli
+oylamada nasıl değişeceğini tahmin edip kurgusal çalışmanın oylarını sayabilirsin.
+
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -191,7 +200,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # altmış sekiz atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # yetmiş iki atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim
