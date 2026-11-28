@@ -55,7 +55,7 @@ window.ACELYA_DIGEST["oyun-kurami"] = {
   ],
   lab: {
     intro:
-      "Laboratuvarın dört sekmesi var: <strong>01 · Nash dengesi</strong> (hazır ya da kendi 2×2 ve 3×3 oyunun, dengeler iki ayrı yoldan), <strong>02 · Karma stratejiler ve sıfır toplam</strong> (oyunun değeri üç yoldan, tohumlu yinelenen oyun ve hayali oyun), <strong>03 · Tutsak ikilemi turnuvası</strong> (sekiz strateji, ölçülen ve Markov zinciriyle kesin değerler, senin bir tur bellekli stratejin) ve <strong>04 · Evrimsel oyunlar</strong>. Her kartta ölçülen değer kuramın yanında durur; sayılar ondalık virgülle yazılır. Bütün rastgele çekilişler tohumludur: aynı tohum aynı sonucu verir. <strong>Sekmeyi sıfırla</strong> düğmesi ya da R tuşu etkin sekmeyi varsayılana döndürür.",
+      "<a href='#ortak-katalog-atolyesi'>İki kütüphane de listesini yayımlar mı?</a> Hazırlama bedeli düşünce hangi seçimin değişeceğini tahmin et ve iki kazanç matrisinde sına. Laboratuvarın dört sekmesi var: <strong>01 · Nash dengesi</strong> (hazır ya da kendi 2×2 ve 3×3 oyunun, dengeler iki ayrı yoldan), <strong>02 · Karma stratejiler ve sıfır toplam</strong> (oyunun değeri üç yoldan, tohumlu yinelenen oyun ve hayali oyun), <strong>03 · Tutsak ikilemi turnuvası</strong> (sekiz strateji, ölçülen ve Markov zinciriyle kesin değerler, senin bir tur bellekli stratejin) ve <strong>04 · Evrimsel oyunlar</strong>. Her kartta ölçülen değer kuramın yanında durur; sayılar ondalık virgülle yazılır. Bütün rastgele çekilişler tohumludur: aynı tohum aynı sonucu verir. <strong>Sekmeyi sıfırla</strong> düğmesi ya da R tuşu etkin sekmeyi varsayılana döndürür.",
     experiments: [
       {
         title: "Cinsiyetler savaşı: üç denge, biri ikisine de kötü",

@@ -6,6 +6,7 @@
 <title>Depremler ve Sismik Dalgalar: P ve S, Merkez Üssü, Büyüklük ve Gutenberg–Richter</title>
 <meta name="description" content="P ve S dalgalarının hızı kayacın sertliğinden gelir; aralarındaki gecikme uzaklığı, fayın boyutu büyüklüğü, binlerce depremin sayımı istatistiği verir. Dördünü de ölç ve kuramla karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .sz-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -94,7 +95,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="sz-stat"><small>v_P/v_S (kuram · ölçülen)</small><strong id="s1Ratio"></strong><em id="s1RatioM"></em></div>
 <div class="sz-stat"><small>Poisson oranı ν (modüllerden · ölçülen orandan)</small><strong id="s1Nu"></strong><em id="s1NuM"></em></div>
 </div>
-<p class="sz-status" id="s1Status" role="status"></p>
+<p class="sz-status" id="s1Status" role="status" tabindex="-1"></p>
 <div class="sz-plate"><h2>Hız oranı ve Poisson oranı</h2><canvas class="sz-canvas" id="s1Curve" role="img" aria-label="v_P/v_S oranının Poisson oranına bağlılığı; geçerli kayacın noktası işaretli"></canvas><p class="sz-caption">Eğri v_P/v_S = √((2 − 2ν)/(1 − 2ν)). Daire modüllerden hesaplanan, üçgen ölçülen orandır. ν = 0,25 olan bir kayaçta oran √3 ≈ 1,73'tür; ν → 0,5 (neredeyse sıkıştırılamaz, çok yumuşak kayma) olunca oran sınırsız büyür.</p></div>
 </div>
 <aside class="sz-panel"><h2>Elastik ortam</h2>
@@ -219,6 +220,32 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="sz-bottom"><article><h2>Bu bir tahmin değildir</h2><p class="sz-note">Buradaki olasılıklar seçtiğin varsayımlardan hesaplanır; hiçbir yerin gelecekteki depremini söylemez. Deprem tehlikesi çalışmaları gerçek katalogları, fay kayma hızlarını, jeodezik ölçümleri ve kümelenmeyi birlikte kullanır ve sonuçlarını belirsizlik aralıklarıyla verir. Bugün hiçbir yöntem bir depremin yerini, zamanını ve büyüklüğünü önceden bildiremiyor.</p></article><article><h2>Neden en çok olabilirlik?</h2><p class="sz-note">Büyük büyüklüklerde birkaç olay vardır; kümülatif eğrinin kuyruğu rastlantıyla oynar ve en küçük kareler bu noktalara gereğinden fazla ağırlık verir. Aki'nin kestiricisi her olayı bir kez sayar ve yalnız ortalama büyüklüğe dayanır. Ama ikisi de tamlık büyüklüğünün altına inilince yanılır: eksik kaydedilmiş küçük depremler eğriyi düzleştirir, b'yi küçük gösterir.</p></article></div>
 </section>
 
+<section class="workshop-response" id="ikinci-dalga-atolyesi" data-lesson-workshop aria-labelledby="ikinci-dalga-baslik">
+  <h2 id="ikinci-dalga-baslik">P dalgaları aynı anda geldi. Peki ya S dalgaları?</h2>
+  <p>İki benzetimde de kaynak aynı anda bir sıkışma atması (P) ve bir kayma atması (S) üretiyor. Alıcı kaynaktan 35 km uzakta. İki kayacın yoğunluğu da 2700 kg/m³. Alıcının iki kaydını üst üste koyduğunda P tepeleri çakışıyor.</p>
+  <ul>
+    <li><strong>A kayacı</strong> · Hacim modülü 50 GPa, kayma modülü 30 GPa.</li>
+    <li><strong>B kayacı</strong> · Hacim modülü 70 GPa, kayma modülü 15 GPa.</li>
+  </ul>
+  <form>
+    <label for="ikinci-dalga-varis">B kayacındaki S tepesini A’dakiyle karşılaştırınca nerede görmeyi beklersin?</label>
+    <select id="ikinci-dalga-varis" name="varis" data-answer-label="S tepeleri için tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="b-erken">B’de daha erken.</option>
+      <option value="ayni">İkisinde de aynı anda.</option>
+      <option value="b-gec">B’de daha geç.</option>
+    </select>
+    <label for="ikinci-dalga-gerekce">Hangi özelliği esas aldın? Kayacın sıkışmaya ve kaymaya gösterdiği direnci ayrı ayrı düşün.</label>
+    <textarea id="ikinci-dalga-gerekce" name="gerekce" data-answer-label="Gerekçen" rows="3" maxlength="900" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki kaydı karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir kaydı açıp grafiğin üst ve alt bantlarında R₂ için işaretlenen tepelere bak. Kayaç değiştiğinde hangi tepe yer değiştirdi?</p>
+    <button type="button" class="app-btn-ghost" data-kayac-kaydi="a">A kayacının dalga kaydını aç</button>
+    <button type="button" class="app-btn-ghost" data-kayac-kaydi="b">B kayacının dalga kaydını aç</button>
+  </div>
+</section>
+
 <details class="sz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Rastgele süreçler tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; boşluk tuşu ilk sekmedeki benzetimi duraklatır.</p>
 <p>Kayaç hızları ve modülleri öğretim değerleridir: kaynaklar yer kabuğunda P hızlarının 6 km/s'nin biraz altında, deprem P dalgaları için tipik olarak 5–8 km/s olduğunu ve P'nin S'den yaklaşık 1,7 kat hızlı olduğunu söyler. Kayma modülü için kullanılan 30 GPa yaygın bir ders kitabı değeridir. Gerçek konum belirleme katmanlı hız modelleri, odak derinliği ve çok sayıda istasyonla yapılır.</p>
@@ -230,6 +257,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <li>USGS, "20 Largest Earthquakes in the World Since 1900" ve USGS olay sayfaları: 17 Ağustos 1999 Kocaeli (usp0009d4z, M 7,6), 6 Şubat 2023 Pazarcık (us6000jllz, M_ww 7,8) ve Elbistan (us6000jlqa, M_ww 7,5). Değerler 12 Kasım 2026'da okundu; kataloglar zamanla güncellenebilir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -822,12 +850,45 @@ function setVals(v) { Object.entries(v).forEach(([id, x]) => { $(id).value = Str
 function s1SetRunning(run) { s1.running = run; put('s1Run', run ? 'Duraklat' : 'Devam et'); $('s1Run').setAttribute('aria-pressed', String(!run)); }
 ['s1K', 's1Mu', 's1Rho'].forEach((id) => $(id).addEventListener('input', s1Start));
 $('s1Run').onclick = () => s1SetRunning(!s1.running);
-$('s1Skip').onclick = () => { s1.sim.run(); s1Update(); s1Draw(); };
+function finishWaveRecord() { s1.sim.run(); s1Update(); s1Draw(); }
+$('s1Skip').onclick = finishWaveRecord;
 const s1Preset = (Kv, mu, rho) => { setVals({ s1K: Kv, s1Mu: mu, s1Rho: rho }); s1Start(); s1SetRunning(true); };
 $('s1Granite').onclick = () => s1Preset(50, 30, 2700); $('s1Sed').onclick = () => s1Preset(10, 2, 2000);
 $('s1Water').onclick = () => s1Preset(2.2, 0, 1000); $('s1Iron').onclick = () => s1Preset(1100, 0, 11000);
 function s1Reset() { setVals(S1_DEF); s1Start(); s1SetRunning(true); }
 $('s1Reset').onclick = s1Reset;
+
+const waveWorkshop = $('ikinci-dalga-atolyesi');
+const rockSamples = { a: { K: 50, mu: 30, rho: 2700 }, b: { K: 70, mu: 15, rho: 2700 } };
+window.AcelyaWorkshopResponse.mount(waveWorkshop, {
+  compare({ varis }) {
+    const records = Object.entries(rockSamples).map(([sample, config]) => {
+      const { tP, tS } = K.waveSim(config).run();
+      return {
+        label: sample.toUpperCase() + ' kayacında alıcının kaydı',
+        text: 'P tepesi ' + fmt(tP[1]) + ' s, S tepesi ' + fmt(tS[1]) + ' s. İki tepe arasındaki gecikme ' + fmt(tS[1] - tP[1]) + ' s.',
+      };
+    });
+    const feedback = {
+      'b-erken': 'B’nin hacim modülü daha büyük. S dalgası geçerken tanecikler yana kayıyor. Bu hareketi geri çeken kayma direnci hangi kayaçta daha büyük?',
+      'ayni': 'P tepelerinin çakışması iki kayacın aynı sıkışma dalgası hızını verdiğini gösteriyor. Enine dalganın hızını belirleyen kayma modüllerini de karşılaştır.',
+      'b-gec': 'B’de daha geç bir S tepesi beklemen iki alıcı kaydıyla örtüşüyor. Aynı yol boyunca daha küçük kayma modülü, S dalgasının daha yavaş ilerlemesine yol açıyor.',
+    };
+    return [...records,
+      { label: 'İki dalga neden ayrıldı?', text: 'P hızını belirleyen K + 4μ/3 her iki kayaçta da 90 GPa. S hızı ise kayma modülünün yoğunluğa oranının karekökü. B’nin kayma modülü A’nınkinin yarısı olduğu için S dalgası B’de aynı yolu daha uzun sürede alıyor. Gecikmeler, tepe zamanları yuvarlanmadan önce hesaplandı.' },
+      { label: 'Tahminini kayıtla sına', text: feedback[varis] },
+    ];
+  },
+});
+for (const button of waveWorkshop.querySelectorAll('[data-kayac-kaydi]')) {
+  button.addEventListener('click', () => {
+    const sample = rockSamples[button.dataset.kayacKaydi];
+    setTab('waves');
+    s1Preset(sample.K, sample.mu, sample.rho);
+    finishWaveRecord();
+    $('s1Status').focus();
+  });
+}
 
 ['s2N', 's2Noise'].forEach((id) => $(id).addEventListener('change', s2Start));
 $('s2Seed').addEventListener('change', s2Start);

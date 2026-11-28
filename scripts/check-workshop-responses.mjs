@@ -362,6 +362,34 @@ const workshops = [
     evidence: [/Ömer Seyfettin 0,899/, /Ziya Paşa 1,055/, /Ahmet Haşim 1,081/, /Ahmet Rasim/, /Nedim Bey Merhum/, /Seçtiğin aday modelin en yakın bulduğu yazar/],
     revisedEvidence: /Aday listesini açık tutman kaynak kaydıyla örtüşüyor/,
   },
+  {
+    page: "oyun-kurami", id: "ortak-katalog-atolyesi",
+    answers: { denge: "hep-yayin", gerekce: "İki listeden iki kütüphane de yararlanıyor." },
+    invalid: { denge: "sablon", gerekce: "   " }, revision: { denge: "sablon" },
+    evidence: [/sen bekleyerek 3, yayımlayarak 2 puan/, /sırasıyla 0 ve −1 puan/, /Denge \(Bekle, Bekle\)/, /Denge \(Yayımla, Yayımla\)/, /kendi listesini geri çeken/],
+    revisedEvidence: /Tahminin iki dengeyle örtüşüyor/,
+  },
+  {
+    page: "depremler-ve-sismik-dalgalar", id: "ikinci-dalga-atolyesi",
+    answers: { varis: "ayni", gerekce: "P tepeleri çakıştığı için S tepelerinin de çakışacağını düşündüm." },
+    invalid: { varis: "b-gec", gerekce: "   " }, revision: { varis: "b-gec" },
+    evidence: [/P tepesi 6,06 s, S tepesi 10,51 s/, /P tepesi 6,06 s, S tepesi 14,86 s/, /gecikme 4,44 s/, /gecikme 8,79 s/, /P tepelerinin çakışması/],
+    revisedEvidence: /B’de daha geç bir S tepesi beklemen/,
+  },
+  {
+    page: "derleyici-ve-yorumlayicilar", id: "iki-fis-atolyesi",
+    answers: { carpma: "hicbiri", gerekce: "İki fişte de dört tepsi var." },
+    invalid: { carpma: "degisken", gerekce: "   " }, revision: { carpma: "degisken" },
+    evidence: [/9 → 5 komut/, /9 → 7 komut/, /PUSH 12/, /LOAD tepsi · MUL/, /İki fişte de toplamı görebiliyorsun/],
+    revisedEvidence: /Tahminin iki komut listesiyle örtüşüyor/,
+  },
+  {
+    page: "anlati-yapisi-ve-edebiyat-cozumlemesi", id: "yara-izi-atolyesi",
+    answers: { etki: "bekleyis", gerekce: "Dadının ne yapacağını beklerken anlatı ava dönüyor." },
+    invalid: { etki: "tanima", gerekce: "   " }, revision: { etki: "tanima" },
+    evidence: [/Dadı 10\. parçada yara izini tanır/, /av 11\. parçada anlatılır/, /Av 1\. sırada, tanıma 10\. sırada/, /Yorumunda saraydaki bekleyişi öne çıkardın/],
+    revisedEvidence: /Yorumunun merkezinde dadının tanıklığı var/,
+  },
 ];
 
 async function setAnswers(form, answers) {
@@ -987,6 +1015,57 @@ async function checkWorkshop(page, item) {
     assert.match(await result.innerText(), /Gerçek: Ahmet Rasim/);
     assert.match(await result.innerText(), /Yöntem: Ömer Seyfettin/);
     assert.ok(await result.evaluate(el => el === document.activeElement));
+  }
+  if (item.page === "oyun-kurami") {
+    for (const [mode, pair, reward] of [["manual", "(Bekle, Bekle)", "2"], ["template", "(Yayımla, Yayımla)", "4"]]) {
+      await trial.locator('[data-katalog-oyunu="' + mode + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-ne").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#neGame").inputValue(), mode);
+      assert.ok((await page.locator("#neBRres").innerText()).includes(pair));
+      assert.ok((await page.locator("#neBrute").innerText()).includes(pair));
+      assert.equal(await page.locator("#neA00").inputValue(), reward);
+      assert.equal(await page.locator("#neB00").inputValue(), reward);
+      assert.ok(await page.locator("#neStatus").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "depremler-ve-sismik-dalgalar") {
+    for (const [rock, bulk, shear, velocity, delay] of [["a", "50", "30", "3,332 km/s", "4,44 s"], ["b", "70", "15", "2,356 km/s", "8,79 s"]]) {
+      await trial.locator('[data-kayac-kaydi="' + rock + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-waves").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#s1K").inputValue(), bulk);
+      assert.equal(await page.locator("#s1Mu").inputValue(), shear);
+      assert.equal(await page.locator("#s1VPme").innerText(), "5,771 km/s");
+      assert.equal(await page.locator("#s1VSme").innerText(), velocity);
+      assert.ok((await page.locator("#s1Status").innerText()).includes(delay));
+      assert.ok(await page.locator("#s1Status").evaluate(el => el === document.activeElement));
+    }
+  }
+  if (item.page === "derleyici-ve-yorumlayicilar") {
+    for (const [receipt, count] of [["rakam", "9 → 5 komut"], ["degisken", "9 → 7 komut"]]) {
+      await trial.locator('[data-fis="' + receipt + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-gen").getAttribute("aria-selected"), "true");
+      assert.equal(await page.locator("#genView").inputValue(), "opt");
+      assert.ok(await page.locator("#optFold").isChecked());
+      assert.ok(!await page.locator("#optSimplify").isChecked());
+      assert.ok(!await page.locator("#optDce").isChecked());
+      assert.equal(await page.locator("#bcCount").innerText(), count);
+      const bytecode = page.locator("#bcRows");
+      assert.match(await bytecode.innerText(), receipt === "rakam" ? /PUSH 12/ : /LOAD tepsi[\s\S]*MUL/);
+      assert.ok(await page.locator("#fis-komutlari").evaluate(el => el === document.activeElement));
+      await page.locator("#genView").selectOption("raw");
+      assert.match(await bytecode.innerText(), /MUL/);
+    }
+  }
+  if (item.page === "anlati-yapisi-ve-edebiyat-cozumlemesi") {
+    for (const [order, index] of [["anlati", 10], ["olay", 0]]) {
+      await trial.locator('[data-yara-sirasi="' + order + '"]').press("Enter");
+      assert.equal(await page.locator("#tab-order").getAttribute("aria-selected"), "true");
+      const hunt = page.locator("#oList li").nth(index);
+      assert.match(await hunt.innerText(), /Parnassos/);
+      assert.ok(await hunt.evaluate(el => el === document.activeElement));
+    }
+    assert.equal(await page.locator("#oDisc").innerText(), "0 / 65");
+    assert.equal(await page.locator("#oAna").innerText(), "6 parça (6 dış)");
   }
 }
 

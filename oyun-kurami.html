@@ -6,6 +6,7 @@
 <title>Oyun Kuramı: Nash Dengesi, Minimaks ve İşbirliğinin Evrimi</title>
 <meta name="description" content="Senin en iyi hamlen rakibinin hamlesine, onunki de seninkine bağlıysa nerede durulur? Nash dengesi, minimaks, tutsak ikilemi turnuvaları ve evrimsel oyunlar: kararların matematiği, varsayımlarıyla birlikte.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
 .gk-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -106,10 +107,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-stat"><small>Denge sayısı ve Wilson'ın teklik kuralı</small><strong id="neOdd"></strong><em id="neOddE"></em></div>
 <div class="gk-stat"><small>Karma dengede beklenen kazançlar</small><strong id="nePay"></strong><em id="nePayE"></em></div>
 </div>
-<p class="gk-status" id="neStatus" role="status"></p>
+<p class="gk-status" id="neStatus" role="status" tabindex="-1"></p>
 </div>
 <aside class="gk-panel"><h2>Oyun</h2>
-<div class="gk-field"><label for="neGame">Hazır oyun</label><select id="neGame"><option value="pd">Tutsak ikilemi</option><option value="stag">Geyik avı (eşgüdüm)</option><option value="hd">Şahin–güvercin (tavuk)</option><option value="mp">Yazı tura eşleştirme</option><option value="bos">Cinsiyetler savaşı</option><option value="rps">Taş–kâğıt–makas (3×3)</option><option value="coord3">Üçlü eşgüdüm (3×3)</option><option value="shapley">Shapley oyunu (3×3)</option><option value="custom">Kendi oyunun</option></select></div>
+<div class="gk-field"><label for="neGame">Hazır oyun</label><select id="neGame"><option value="pd">Tutsak ikilemi</option><option value="stag">Geyik avı (eşgüdüm)</option><option value="hd">Şahin–güvercin (tavuk)</option><option value="mp">Yazı tura eşleştirme</option><option value="bos">Cinsiyetler savaşı</option><option value="rps">Taş–kâğıt–makas (3×3)</option><option value="coord3">Üçlü eşgüdüm (3×3)</option><option value="shapley">Shapley oyunu (3×3)</option><option value="manual">Ortak katalog · elle giriş</option><option value="template">Ortak katalog · hazır şablon</option><option value="custom">Kendi oyunun</option></select></div>
 <div class="gk-field"><label for="neSize">Boyut</label><select id="neSize"><option value="2">2 × 2</option><option value="3">3 × 3</option></select></div>
 <div id="neEdit"></div>
 <div class="gk-field"><label for="neSeed">Rastgele oyunun tohumu</label><input id="neSeed" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
@@ -249,6 +250,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-bottom"><article><h2>Akılcılık yerine seçilim</h2><p class="gk-note">Evrimsel oyun kuramında oyuncular hesap yapmaz; stratejiler kalıtılan davranışlardır. Bir stratejinin payı, kazancı nüfusun ortalamasından büyükse artar: yineleyici denklemi (Taylor ve Jonker, 1978) bunu yazar. Evrimsel kararlı strateji (ESS), az sayıda mutantın istila edemediği bir stratejidir (Maynard Smith ve Price, 1973). Şahin–güvercin oyununda C > V iken ESS, şahin oranı V/C olan karışık nüfustur. Kazanç burada üreme başarısı olarak okunur; bu, 01. sekmedeki faydadan farklı bir yorumdur. Kalıtım ve seçilimin kendisi için <a href="dogal-secilim.html">Doğal Seçilim</a> sayfasına bak.</p></article><article><h2>Döngüler</h2><p class="gk-note">Taş–kâğıt–makas oyununda hiçbir saf strateji kalıcı değildir. Kazanma ve kaybetme eşitse (a = b) nüfus iç dengenin çevresinde sonsuza dek döner ve x₁x₂x₃ çarpımı korunur; a > b ise dönüş içe doğru sönümlenir, a < b ise sınıra doğru açılır. Benzer döngüsel üstünlükler bazı kertenkele ve bakteri topluluklarında da tartışılmıştır; ancak gerçek topluluklarda mekân, rastlantı ve göç gibi bu modelde olmayan etkiler önemlidir.</p></article></div>
 </section>
 
+<section class="workshop-response" id="ortak-katalog-atolyesi" data-lesson-workshop aria-labelledby="ortak-katalog-baslik">
+  <h2 id="ortak-katalog-baslik">İki kütüphane de kitap listesini yayımlar mı?</h2>
+  <p>İki kütüphaneye farklı kitaplar bağışlandı. Her kütüphane kendi listesini ortak kataloğa ekleyebilir ya da bekleyebilir. Yayımlanan her liste iki kütüphanenin her birine 3 puan kazandırıyor. Hazırlama bedelini yalnız listeyi yayımlayan ödüyor.</p>
+  <p>Elle girişte bir liste hazırlamak 4 puan. Hazır şablonla aynı iş 2 puan. Her iki durumda da kararlar bir kez, aynı anda veriliyor. Her kütüphane kendi puanını yüksek tutmak istiyor.</p>
+  <form>
+    <label for="katalog-karar">Hangi sonuçta hiçbir kütüphane tek başına karar değiştirerek puanını artıramaz?</label>
+    <select id="katalog-karar" name="denge" data-answer-label="Denge tahminin" required>
+      <option value="">Bir tahmin seç</option>
+      <option value="hep-yayin">Her iki yöntemde de iki kütüphane yayımlar.</option>
+      <option value="sablon">Elle girişte ikisi de bekler, şablonla ikisi de yayımlar.</option>
+      <option value="hep-bekle">Her iki yöntemde de iki kütüphane bekler.</option>
+      <option value="bir-liste">Her iki yöntemde de yalnız bir kütüphane yayımlar.</option>
+    </select>
+    <label for="katalog-gerekce">Kendini ilk kütüphanenin yerine koy. Diğeri listesini yayımlarsa sen bekleyince kaç puan alırsın? Kendi listeni de eklersen ne değişir?</label>
+    <textarea id="katalog-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Puan hesabın ve gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki oyunu karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir yöntemi matriste aç. Diğer kütüphanenin seçimini sabit tutup aynı sütundaki iki kazancını karşılaştırabilirsin.</p>
+    <button type="button" class="app-btn-ghost" data-katalog-oyunu="manual">Elle girişi matriste aç</button>
+    <button type="button" class="app-btn-ghost" data-katalog-oyunu="template">Şablonla girişi matriste aç</button>
+  </div>
+</section>
+
 <details class="gk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok küçük sayılar a × 10ᵇ biçimindedir. Rastgele bütün çekilişler tohumlu bir üreteçle (mulberry32) yapılır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.GameLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Varsayımlar: iki oyuncu; kazançlar herkesçe bilinir ve oyuncunun tercihlerini ölçen fayda sayılarıdır; oyuncular akılcıdır ve bunu da herkes bilir (ortak bilgi). Destek sayımı dejenere olmayan oyunlar için bütün dengeleri bulur; dejenere oyunlarda denge kümeleri sürekli olabilir ve sayfa bunu durum satırında söyler. Turnuva ve evrim sekmelerindeki stratejiler öğretim için seçilmiştir. Bu sayfadaki hiçbir sonuç gerçek bir siyasi, askerî ya da ekonomik durum hakkında bir yargı değildir. Tavuk oyunu, örneğin, Bertrand Russell tarafından nükleer kenara itme siyasetine benzetilmiş ve karşılıklı caydırmayı anlatmak için kullanılmıştır; bu kullanımın ne kadar yerinde olduğu tartışmalıdır, çünkü gerçek bunalımlarda kazançlar, oyuncu sayısı ve bilgi modeldeki kadar açık değildir.</p>
@@ -262,6 +287,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Penaltı oyunu, rastgele oyunlar ve bütün başka sayılar bu sayfanın öğretim değerleridir.</li>
 </ul></details>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 (() => {
 'use strict';
@@ -416,7 +442,15 @@ function brDiff2x2(A, B) {
     col: (p) => (B[0][0] - B[0][1]) * p + (B[1][0] - B[1][1]) * (1 - p),
   };
 }
+function catalogGame(name, cost) {
+  // İlk satır/sütun listeyi yayımlamak, ikincisi beklemektir.
+  const A = [[6 - cost, 3 - cost], [3, 0]];
+  const B = [[6 - cost, 3], [3 - cost, 0]];
+  return Object.freeze({ name, rows: ['Yayımla', 'Bekle'], cols: ['Yayımla', 'Bekle'], A, B });
+}
 const GAMES = Object.freeze({
+  manual: catalogGame('Ortak katalog · elle giriş', 4),
+  template: catalogGame('Ortak katalog · hazır şablon', 2),
   pd: Object.freeze({ name: 'Tutsak ikilemi', rows: ['İşbirliği', 'Bozma'], cols: ['İşbirliği', 'Bozma'], A: [[3, 0], [5, 1]], B: [[3, 5], [0, 1]] }),
   stag: Object.freeze({ name: 'Geyik avı (eşgüdüm)', rows: ['Geyik', 'Tavşan'], cols: ['Geyik', 'Tavşan'], A: [[4, 0], [3, 3]], B: [[4, 3], [0, 3]] }),
   hd: Object.freeze({ name: 'Şahin–güvercin (tavuk)', rows: ['Şahin', 'Güvercin'], cols: ['Şahin', 'Güvercin'], A: [[-1, 4], [0, 2]], B: [[-1, 0], [4, 2]] }),
@@ -1367,6 +1401,36 @@ document.addEventListener('keydown', (e) => {
 let resizeQueued = false;
 new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; drawActive(); }); }).observe(document.querySelector('.app-content'));
 new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const catalogWorkshop = $('ortak-katalog-atolyesi');
+const catalogModes = ['manual', 'template'];
+window.AcelyaWorkshopResponse.mount(catalogWorkshop, {
+  compare({ denge }) {
+    const outcomes = catalogModes.map(key => {
+      const game = K.GAMES[key];
+      const [[i, j]] = K.pureNashBR(game.A, game.B).eq;
+      return {
+        label: game.name,
+        text: 'Diğer kütüphane yayımlarsa sen bekleyerek ' + game.A[1][0] + ', yayımlayarak ' + game.A[0][0] +
+          ' puan alırsın. Diğeri beklerse bu iki kazanç sırasıyla ' + game.A[1][1] + ' ve ' + fmt(game.A[0][1], 0) +
+          ' puan olur. Denge (' + game.rows[i] + ', ' + game.cols[j] + '). Kütüphane başına ' + game.A[i][j] + ' puan.',
+      };
+    });
+    const feedback = {
+      'hep-yayin': 'Elle girişte ikisi de yayımlarsa her biri 2 puan alır. Diğerinin listesi katalogda kalırken kendi listesini geri çeken kütüphanenin kazancına bak.',
+      'sablon': 'Tahminin iki dengeyle örtüşüyor. Bir listeyi hazırlayan kütüphane iki yöntemde de 3 puanlık fayda elde eder. 4 puanlık bedelle geri çekilmek, 2 puanlık bedelle yayımlamak kendi kazancını artırır.',
+      'hep-bekle': 'Şablonla iki kütüphane de beklerse kazançları sıfır. İçlerinden biri ilk listeyi 2 puana hazırlarsa kendi hanesine kaç puan yazılır?',
+      'bir-liste': 'Tek liste yayımlandığını düşün. Elle girişte listeyi hazırlayanın, şablonla girişte ise bekleyenin kararını değiştirdiğinde kazanacağı puanı incele.',
+    };
+    return [...outcomes, { label: 'Tahminini yeniden oku', text: feedback[denge] }];
+  },
+});
+for (const button of catalogWorkshop.querySelectorAll('[data-katalog-oyunu]')) {
+  button.addEventListener('click', () => {
+    setTab('ne');
+    neLoad(button.dataset.katalogOyunu);
+    $('neStatus').focus();
+  });
+}
 neLoad('pd'); setVals(ZS_DEF); zsLoad('mp'); pdApplyPreset(); pdCompute(); evCompute();
 setTab('ne');
 })();

@@ -115,6 +115,15 @@ nasıl değişeceğini tahmin edebilirsin. Tarihsel Veri ve Haritalar’da John 
 haritasındaki iki bölgeyi hem kayıt sayısına hem de kayıt yoğunluğuna göre
 karşılaştırabilirsin. Üslup İstatistiği’nde imzası gizlenen bir parçayı okuyup
 yazar tahminini modelin sıralaması ve metnin gerçek künyesiyle sınayabilirsin.
+
+Oyun Kuramı’nda iki kütüphanenin hangi koşulda kitap listelerini ortak kataloğa
+ekleyeceğini tahmin edip her kararın puanını görebilirsin. Depremler ve Sismik
+Dalgalar’da P dalgası tepeleri aynı anda gelen iki kayaçta S dalgasını ne zaman
+göreceğini tahmin edip alıcı kayıtlarını açabilirsin. Derleyici ve Yorumlayıcılar’da
+aynı toplamı yazdıran iki mutfak fişinden hangisinin çalışırken çarpma yaptığını
+komut listesinde sınayabilirsin. Anlatı Yapısı’nda Odysseus’un yara izinin
+tanındığı sahneyi yorumlayabilir, av anısını olay sırasındaki yerine taşıdığında
+sahneyi nasıl okuduğunu karşılaştırabilirsin.
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,
@@ -157,7 +166,7 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # elli iki atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # elli altı atölyede kayıt, karşılaştırma ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

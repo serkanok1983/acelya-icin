@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Derleyici ve Yorumlayıcılar</title><meta name="description" content="Küçük bir dilde yazdığın program gözünün önünde tokenlara, ağaca, ara koda ve bytecode'a dönüşür; dört ayrı yürütücü aynı sonucu bulup bulmadığını komut komut sayarak gösterir."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Derleyici ve Yorumlayıcılar</title><meta name="description" content="Küçük bir dilde yazdığın program gözünün önünde tokenlara, ağaca, ara koda ve bytecode'a dönüşür; dört ayrı yürütücü aynı sonucu bulup bulmadığını komut komut sayarak gösterir."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .dy-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}.dy-tabs button{flex:1 1 150px;padding:14px 8px;font:inherit;font-size:.86rem}.dy-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .dy-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px;align-items:start}.dy-grid>div,.dy-grid>aside{min-width:0}.dy-side{display:grid;gap:16px}
 .dy-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0}.dy-panel h2,.dy-plate h2,.dy-bottom h2,.dy-sum h2{font-size:1.05rem;margin:0}
@@ -93,7 +93,7 @@ birincil= SAYI | AD | "(" ifade ")"</div><p class="dy-note">Öncelik gramerin ka
 
 <section id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" hidden><div class="dy-grid"><div>
 <div class="dy-plate"><h2>Üç adresli kod</h2><div class="dy-two"><div><h3>İyileştirmeden</h3><pre class="dy-pre" id="tacRaw" tabindex="0" role="region" aria-label="İyileştirilmemiş üç adresli kod"></pre></div><div><h3>Seçili iyileştirmelerle</h3><pre class="dy-pre" id="tacOpt" tabindex="0" role="region" aria-label="İyileştirilmiş üç adresli kod"></pre></div></div><p class="dy-caption">Her satırda en çok bir işleç ve en çok üç ad vardır: iki işlenen, bir hedef. t1, t2… derleyicinin ürettiği geçici adlardır. L1: gibi etiketler komut sayılmaz.</p></div>
-<div class="dy-plate"><h2>Yığın makinesi bytecode'u</h2><div class="dy-table-wrap" tabindex="0" role="region" aria-label="Bytecode listesi"><table class="dy-table"><thead><tr><th scope="col">Adres</th><th scope="col">Baytlar</th><th scope="col">Komut</th><th scope="col">Kaynak</th></tr></thead><tbody id="bcRows"></tbody></table></div><p class="dy-caption">Adres komutun sıra numarasıdır; atlamalar bu numarayı hedefler. “Baytlar” komutun kodlanmış hâlidir (onaltılık): 1 bayt işlem kodu, ardından varsa işlenen. “Kaynak” komutu doğuran tokenın satır:sütun konumudur.</p></div>
+<div class="dy-plate"><h2>Yığın makinesi bytecode'u</h2><div class="dy-table-wrap" id="fis-komutlari" tabindex="0" role="region" aria-label="Bytecode listesi"><table class="dy-table"><thead><tr><th scope="col">Adres</th><th scope="col">Baytlar</th><th scope="col">Komut</th><th scope="col">Kaynak</th></tr></thead><tbody id="bcRows"></tbody></table></div><p class="dy-caption">Adres komutun sıra numarasıdır; atlamalar bu numarayı hedefler. “Baytlar” komutun kodlanmış hâlidir (onaltılık): 1 bayt işlem kodu, ardından varsa işlenen. “Kaynak” komutu doğuran tokenın satır:sütun konumudur.</p></div>
 <div class="dy-plate"><h2>Uygulanan dönüşümler</h2><div class="dy-table-wrap" tabindex="0" role="region" aria-label="Uygulanan dönüşümler"><table class="dy-table dy-wrap"><thead><tr><th scope="col">Dönüşüm</th><th scope="col">Konum</th><th scope="col">Önce</th><th scope="col">Sonra</th></tr></thead><tbody id="optRows"></tbody></table></div><details class="dy-more"><summary>İyileştirilmiş ağacın kaynak karşılığı</summary><pre class="dy-pre" id="optSrc" tabindex="0" role="region" aria-label="İyileştirilmiş programın kaynak karşılığı"></pre></details></div>
 </div><aside class="dy-side"><div class="dy-panel"><h2>İyileştirmeler</h2>
 <label class="dy-check" for="optFold"><input type="checkbox" id="optFold" checked><span>Sabit katlama<small>İki sabitin işlemini derleme anında yapar: 3 * 4 → 12.</small></span></label>
@@ -127,6 +127,31 @@ birincil= SAYI | AD | "(" ifade ")"</div><p class="dy-note">Öncelik gramerin ka
 <div class="dy-bottom"><article><h2>İyileştirme kendini kaç çalıştırmada öder?</h2><div class="dy-field"><label for="runCount">Programın çalıştırılma sayısı N<output id="runCountOut" for="runCount"></output></label><input id="runCount" type="range" min="1" max="1000" step="1" value="100"></div><div class="dy-stats" style="margin-top:12px"><div class="dy-stat dy-wide"><small>Toplam iş (komut + düğüm ziyareti)</small><strong id="payback"></strong><em id="paybackNote"></em></div></div><p class="dy-note" style="margin-top:12px">Bu bir sayım modelidir, süre ölçümü değil: iyileştiricinin gezdiği her düğüm ile makinenin yürüttüğü her komut 1 iş birimi sayılır. Gerçek bir sistemde bu bedeller eşit değildir; ama denge aynı biçimdedir: çeviriye harcanan iş bir kez ödenir, kazanç her çalıştırmada yeniden alınır. Bir kez çalışacak kısa betikte iyileştirme israf, milyon kez dönecek kodda ucuzdur; JIT bu kararı çalışma sırasında, sayaçlara bakarak verir.</p></article>
 <article><h2>Sayaçlar neyi ölçer, neyi ölçmez?</h2><p class="dy-note">Kuram sütunu makineye hiç bakmaz: ağaç gezen yorumlayıcı değerlendirdiği her yaprağı, işleci, atamayı, print'i, koşul sınamasını ve geri atlamayı sayar; bunlar yığın makinesinin komutlarıyla bire bir eşleşir (sona 1 HALT eklenir). İki ayrı program aynı sayıyı buluyorsa ikisi de aynı yolu yürümüştür.</p><p class="dy-note">Yığın derinliğinin üst sınırı ağaçtan hesaplanır: yaprak 1, tekli işleç çocuğu kadar, ikili işleç en çok(sol, 1 + sağ). Sola yatık a - b - c için 2, sağa yatık a - (b - c) için 3 yer gerekir. En derin ifade çalışmayan bir dalda kalırsa ölçülen değer sınırın altında kalır.</p><p class="dy-note">Durma: sayfa bir döngünün sonsuz olduğunu kanıtlayamaz (genel olarak hiçbir program kanıtlayamaz); yalnız adım sınırının aşıldığını bildirir. Sınır aşıldığında çıktılar yalnız ortak başlangıçları kadar karşılaştırılabilir.</p></article></div></section>
 
+<section class="workshop-response" id="iki-fis-atolyesi" data-lesson-workshop aria-labelledby="iki-fis-baslik">
+  <h2 id="iki-fis-baslik">İki mutfak fişinin hangisinde makine hâlâ çarpma yapar?</h2>
+  <p>Mutfak dört tepsinin her birine iki peynirli, bir zeytinli poğaça koyuyor. İki fiş de toplam poğaça sayısını yazdırıyor. Derleyicide yalnızca sabit katlama açık.</p>
+  <div class="workshop-materials">
+    <figure><figcaption>A fişi · tepsi sayısı rakamla</figcaption><pre class="dy-pre" id="fis-rakam">tepsi = 4;
+print (2 + 1) * 4;</pre></figure>
+    <figure><figcaption>B fişi · tepsi sayısı değişkenle</figcaption><pre class="dy-pre" id="fis-degisken">tepsi = 4;
+print (2 + 1) * tepsi;</pre></figure>
+  </div>
+  <form>
+    <label for="fis-tahmini">Hangi fişin derlenmiş komutlarında çarpma işlemi (MUL) kalır?</label>
+    <select id="fis-tahmini" name="carpma" data-answer-label="Çarpma komutuna ilişkin tahminin" required>
+      <option value="">Bir tahmin seç</option><option value="rakam">Yalnız A fişinde</option><option value="degisken">Yalnız B fişinde</option><option value="ikisi">İki fişte de</option><option value="hicbiri">Hiçbirinde</option>
+    </select>
+    <label for="fis-gerekce">Derleyici hangi işlemleri önceden yapabilir? İki çarpanın kodda nasıl yazıldığına bakarak gerekçeni yaz.</label>
+    <textarea id="fis-gerekce" name="gerekce" data-answer-label="Gerekçen" rows="3" maxlength="900" required></textarea>
+    <button type="submit" class="app-btn-primary">Tahminimi kaydet ve komutları karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir fişi düzenleyiciye yükle. Listede önce seçili iyileştirmeyle, sonra iyileştirmeden üretilen komutlara bak. İlk satırdaki tepsi sayısını beşe çıkarırsan hangi fişin çıktısı değişir?</p>
+    <button type="button" class="app-btn-ghost" data-fis="rakam">A fişini düzenleyicide aç</button>
+    <button type="button" class="app-btn-ghost" data-fis="degisken">B fişini düzenleyicide aç</button>
+  </div>
+</section>
+
 <section class="dy-sum" aria-labelledby="sumTitle"><h2 id="sumTitle">Derleyici, yorumlayıcı, sanal makine, JIT: dört ayrı yol</h2><div class="dy-table-wrap" tabindex="0" role="region" aria-label="Bir programı çalıştırmanın dört yolu"><table class="dy-table dy-wrap"><thead><tr><th scope="col">Yol</th><th scope="col">Çeviri ne zaman?</th><th scope="col">Çalışan şey</th><th scope="col">Bu sayfada</th><th scope="col">Örnek</th></tr></thead><tbody>
 <tr><th scope="row">Önceden derleme</th><td>Çalıştırmadan önce, bir kez</td><td>İşlemcinin kendi makine kodu</td><td>Yok. Üç adresli kod bu yolun ara durağıdır; sayfa makine kodu üretmez.</td><td>C, C++, Rust ve Go derleyicileri</td></tr>
 <tr><th scope="row">Ağaç gezen yorumlayıcı</th><td>Hiç; ağaç her çalıştırmada yeniden gezilir</td><td>Soyut söz dizimi ağacı</td><td>“Ağaç gezen yorumlayıcı” satırı</td><td>Öğretim yorumlayıcılarının çoğu</td></tr>
@@ -137,6 +162,7 @@ birincil= SAYI | AD | "(" ifade ")"</div><p class="dy-note">Öncelik gramerin ka
 <h2>Model ve sınırlar</h2><ul><li>Bütün değerler 32 bit işaretli tam sayıdır; taşma sarar: 2147483647 + 1 = -2147483648. Bölme sıfıra doğru yuvarlar (-7 / 2 = -3), kalanın işareti bölünenle aynıdır (-7 % 2 = -1). Sıfıra bölme ve sıfıra göre kalan çalışma hatasıdır.</li><li>Karşılaştırmalar 1 ya da 0 üretir; if ve while 0'ı yanlış, öbür her değeri doğru sayar. Mantıksal işleç (ve, veya, değil), fonksiyon, dizi, metin ve ondalık sayı yoktur. Değişkenlerin hepsi geneldir.</li><li>Anlam denetimi bir değişkenin okunmadan önce <em>her yoldan</em> değer almış olmasını ister ve koşulların değerine bakmaz: “if (1) { x = 1; } print x;” reddedilir, çünkü denetim if'in çalışacağını varsaymaz.</li><li>En küçük sayı sabit olarak yazılamaz (tekli eksi bir işleçtir): -2147483648 yerine -2147483647 - 1 yazılır.</li><li>Kaynak en çok 4000 karakter, en çok 256 değişken. Adım sınırı seçilebilir; varsayılanı 100.000 komuttur.</li><li>Sayılar: sayımlar Türkçe biçimde (binlik ayırıcı nokta, ondalık virgül) yazılır; programın çıktıları ve koddaki sabitler ise makinenin yazdığı gibi ayırıcısız ve ASCII eksi işaretiyle gösterilir.</li></ul>
 <p>Yakın sayfalar: lexer'ın ardındaki sonlu otomatlar ve gramerler <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomata Teorisi</a> sayfasında, gerçek bir işlemcinin makine kodu <a href="makine-dili-assembly-c.html">Makine Dili, Assembly ve C</a> sayfasında denenir.</p></section>
 </main>
+<script src="shared/workshop-response.js"></script>
 <script>
 /* KERNEL-BEGIN */
 (function(){'use strict';
@@ -620,6 +646,47 @@ $('vmPlay').onclick=()=>{if(playing){stop();return;}if(!M||M.status!=='run')retu
 $('vmEnd').onclick=()=>{stop();while(step());renderRun();};
 $('vmRewind').onclick=()=>vmRewind();
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary,[role=tab]'))return;if(e.key.toLowerCase()==='r')reset(active);else if(e.key===' '&&active==='run'){e.preventDefault();stop();step();renderRun();}});
+const ticketWorkshop = $('iki-fis-atolyesi');
+const tickets = [
+  { key: 'rakam', label: 'A fişi', source: $('fis-rakam').textContent },
+  { key: 'degisken', label: 'B fişi', source: $('fis-degisken').textContent },
+];
+const foldingOnly = { fold: true, simplify: false, dce: false };
+window.AcelyaWorkshopResponse.mount(ticketWorkshop, {
+  compare({ carpma }) {
+    const listings = tickets.map(ticket => {
+      const { bc0, bc1 } = K.compile(ticket.source, foldingOnly);
+      const listing = bc1.code.map(i => K.insText(i, bc1.vars)).join(' · ');
+      const output = K.runVM(bc1, DEF.limit).output.join(', ');
+      return {
+        label: ticket.label,
+        text: bc0.code.length + ' → ' + bc1.code.length + ' komut. ' + listing + '. Yazdırılan toplam ' + output + '.',
+      };
+    });
+    const feedback = {
+      rakam: 'A fişinde derleyici 3 ile 4’ü derleme sırasında çarpıp sonucu doğrudan yığına koyuyor. B fişinde MUL komutundan hemen önce hangi değer yükleniyor?',
+      degisken: 'Tahminin iki komut listesiyle örtüşüyor. A fişinde derleyici 12’yi doğrudan yığına koyuyor. B fişinde makine 3 ile tepsi değişkeninden okuduğu değeri çarpıyor.',
+      ikisi: 'İki kaynakta da çarpma işareti var. A fişinin komutlarında PUSH 12 yazdığına göre bu çarpma hangi aşamada yapılmış olabilir?',
+      hicbiri: 'İki fişte de toplamı görebiliyorsun. Bu derleyicinin sabit katlama işlemi önceki satırdaki atamayı çarpımın içine taşımıyor. B fişinde tepsi değerini yükleyen komutu izle.',
+    };
+    return [...listings, { label: 'Tahminini komutlarda izle', text: feedback[carpma] }];
+  },
+});
+for (const ticket of tickets) {
+  ticketWorkshop.querySelector('[data-fis="' + ticket.key + '"]').addEventListener('click', () => {
+    $('optFold').checked = S.fold = foldingOnly.fold;
+    $('optSimplify').checked = S.simplify = foldingOnly.simplify;
+    $('optDce').checked = S.dce = foldingOnly.dce;
+    $('genView').value = S.view = 'opt';
+    $('preset').value = 'custom';
+    $('src').value = ticket.source;
+    $('src').scrollTop = 0;
+    S.stmt = 'all';
+    compute();
+    tab('gen');
+    $('fis-komutlari').focus();
+  });
+}
 $('src').value=K.PRESETS[DEF.preset].src;$('preset').value=DEF.preset;compute();
 new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
 })();

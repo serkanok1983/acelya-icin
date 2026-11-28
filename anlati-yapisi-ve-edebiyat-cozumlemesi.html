@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Anlatı Yapısı: Aristoteles, Propp ve Genette ile Metin Çözümleme</title><meta name="description" content="Oidipus’un sahnelerini Freytag piramidine yerleştir, Grimm ve Kúnos masallarında Propp’un işlevlerini bul, Odysseia’nın bölümlerini olay sırasına diz, Poe’nun anlatıcısına güvenip güvenmeyeceğine karar ver. Yalnız kamu malı metinler."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Anlatı Yapısı: Aristoteles, Propp ve Genette ile Metin Çözümleme</title><meta name="description" content="Oidipus’un sahnelerini Freytag piramidine yerleştir, Grimm ve Kúnos masallarında Propp’un işlevlerini bul, Odysseia’nın bölümlerini olay sırasına diz, Poe’nun anlatıcısına güvenip güvenmeyeceğine karar ver. Yalnız kamu malı metinler."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .an-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.an-tabs button{flex:1;min-width:130px;padding:14px 8px;font:inherit;font-size:.86rem}.an-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .an-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px;align-items:start}.an-grid>div{min-width:0}
 .an-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.an-panel h2,.an-plate h2{font-size:1.05rem;margin:0}
@@ -90,6 +90,32 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="an-note an-muted">Poe’nun öyküsünde anlatıcının ses için önerdiği açıklama tek okuma değildir: eleştirmenler sesi bir sanrı, anlatıcının kendi kalbi ya da duvardaki böcekler olarak da okumuştur. Eşleştirme, anlatıcının iddiaları ile kendi anlattıkları arasındaki çatlakları gösterir; bir tanı koymaz.</p>
 <p class="an-note"><b>Okura seslenen anlatıcı.</b> Türk romanında Ahmet Mithat Efendi (1844–1912) okurla konuşan, konudan konuya geçerek bilgi veren (istitrat) anlatıcısıyla bilinir; TDV İslâm Ansiklopedisi bu tavrın çok eleştirildiğini ve alay konusu olduğunu not eder. Böyle bir anlatıcı “kim konuşuyor?” sorusuna kendini öne çıkararak cevap verir.</p></aside></div></section>
 
+<section class="workshop-response" id="yara-izi-atolyesi" data-lesson-workshop aria-labelledby="yara-izi-baslik">
+  <h2 id="yara-izi-baslik">Dadı yara izini tanıyınca anlatı niçin saraydan ayrılıyor?</h2>
+  <p><em>Odysseia</em>’nın 19. kitabında Odysseus, kendi sarayında dilenci kılığındadır. Aşağıda destanda art arda gelen iki parçanın özeti var.</p>
+  <ol>
+    <li id="yara-tanima-parcasi"></li>
+    <li id="yara-av-parcasi"></li>
+  </ol>
+  <form>
+    <label for="yara-etki">Bu noktada avın anlatılması sahneyi okuyuşunu nasıl etkiliyor?</label>
+    <select id="yara-etki" name="etki" data-answer-label="İlk okuman" required>
+      <option value="">Bir okuma seç</option>
+      <option value="bekleyis">Dadının şimdi ne yapacağını merak ediyorum.</option>
+      <option value="tanima">Dadının tanıdığı izin Odysseus’un geçmişindeki yerini düşünüyorum.</option>
+      <option value="baska">Bende başka bir etki uyandırıyor.</option>
+    </select>
+    <label for="yara-gerekce">Hangi ayrıntı bu etkiyi yaratıyor? Avı en başta okusaydın aynı ayrıntı sana nasıl görünürdü?</label>
+    <textarea id="yara-gerekce" name="gerekce" data-answer-label="Sahnedeki dayanağın" rows="3" maxlength="900" required></textarea>
+    <button type="submit" class="app-btn-primary">Yorumumu kaydet ve iki sırayı karşılaştır</button>
+  </form>
+  <div data-after-comparison hidden>
+    <p>Bir dizilişi seçince dersteki on iki parça o sıraya yerleşir. Av parçasına gittiğinde yanındaki oklarla yerini değiştirebilirsin.</p>
+    <button type="button" class="app-btn-ghost" data-yara-sirasi="anlati">Parçaları destandaki sıraya diz</button>
+    <button type="button" class="app-btn-ghost" data-yara-sirasi="olay">Parçaları olay sırasına diz</button>
+  </div>
+</section>
+
 <h2 style="font-size:1.15rem;margin:30px 0 6px">Okullar ve sınırları</h2><p class="an-note an-muted">Bu sayfadaki araçlar belli okulların araçlarıdır. Hiçbiri edebiyatı çözümlemenin tek yolu değildir; her biri başka bir soruyu sorar ve başka bir şeyi görmez.</p>
 <div class="an-schools"><article><h3>Rus biçimciliği (1910’lar–1930’lar)</h3><p class="an-note">OPOYAZ ve Moskova Dilbilim Çevresi; Şklovski, Tınyanov, Eyhenbaum, Jakobson, Propp. Edebiyatı edebiyat yapan nedir? Psikoloji ya da toplum yerine biçime ve tekniklere bakar. Şklovski’nin “yabancılaştırma” (ostranenie) kavramı ve fabula–syuzhet ayrımı buradan çıkar. Troçki 1924’te biçim çözümlemesini gerekli ama yetersiz buldu; Stalin döneminde biçimciler baskı gördü.</p></article><article><h3>Yapısalcılık ve anlatıbilim</h3><p class="an-note">1966’da Communications dergisinin Barthes, Genette ve Greimas’lı sayısı bir program oldu; “anlatıbilim” (narratologie) adını Todorov 1969’da koydu. Konu odaklı kol (Propp, Bremond, Greimas) eylem dizilerini, kip odaklı kol (Genette, Prince) anlatma biçimini inceler. Lévi-Strauss mitlerde karşıtlık yapıları aradı.</p></article><article><h3>Okur-tepki kuramı</h3><p class="an-note">Anlam metinde hazır değildir, okurla birlikte oluşur. Louise Rosenblatt (1938), Wolfgang Iser’in metindeki “boşluklar”ı dolduran örtük okuru, Stanley Fish’in yorum toplulukları, Hans-Robert Jauss’un beklenti ufku. Metin merkezli okullara karşı çıkar; biçimciler onu öznelcilikle eleştirir. Poe alıştırmasındaki “ses neydi?” sorusu bu okulun sorusudur.</p></article><article><h3>Yapısalcılık sonrası</h3><p class="an-note">Barthes’ın “Yazarın Ölümü” (1967): metne bir yazar vermek ona bir sınır koymaktır; anlam okurda doğar. Foucault (1969) “yazar işlevi”ni önerdi; Yale okulunun yapıbozumcuları metnin kendi içindeki çatlaklara baktı. Bu bakışla bir cevap anahtarı ancak bir yorum topluluğunun uzlaşmasıdır. Seán Burke gibi eleştirmenler yazarın geri dönüşünü savundu.</p></article><article><h3>Bilişsel anlatıbilim</h3><p class="an-note">Metnin yapısından çok insanların öyküleri nasıl anlamlandırdığını sorar. Nünning’in güvenilmez anlatıcıyı okurun stratejisi sayması bu yönelimin bir örneğidir. Sternberg, Ricœur ve Baroni gibi yazarlar konu ve kip çözümlemesinin ayrı ayrı yapılmaması gerektiğini savunur.</p></article></div>
 
@@ -110,7 +136,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li><a href="https://en.wikipedia.org/wiki/Madame_Bovary">Vikipedi · Madame Bovary</a>, <a href="https://en.wikipedia.org/wiki/The_Ring_and_the_Book">The Ring and the Book</a>, <a href="https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days">Around the World in Eighty Days</a> — yayın yılları ve yapı; yazarların ölüm yılları kendi Vikipedi maddelerinden.</li>
 <li><a href="https://islamansiklopedisi.org.tr/ahmed-midhat-efendi">M. Orhan Okay · “Ahmed Midhat Efendi”, TDV İslâm Ansiklopedisi, c. 2, 1989</a> — istitrat ve okurla konuşma.</li>
 <li><a href="https://en.wikipedia.org/wiki/Narratology">Vikipedi · Narratology</a>, <a href="https://en.wikipedia.org/wiki/Fabula_and_syuzhet">Fabula and syuzhet</a>, <a href="https://en.wikipedia.org/wiki/Russian_formalism">Russian formalism</a>, <a href="https://en.wikipedia.org/wiki/Reader-response_criticism">Reader-response criticism</a>, <a href="https://en.wikipedia.org/wiki/The_Death_of_the_Author">The Death of the Author</a> — okullar.</li></ul>
-<p>Yakın sayfalar: <a href="anlatim-teknikleri.html">Anlatım Teknikleri ve Bakış Açısı</a> (odaklanma, iç ses ve zaman), <a href="aruz-ve-hece-olcusu.html">Aruz ve Hece Ölçüsü</a> (şiirin ölçüsü), <a href="sozdizimi-ve-dilbilgisi.html">Söz Dizimi ve Dil Bilgisi</a> (tümcenin yapısı), <a href="anlambilim-ve-edimbilim.html">Anlambilim ve Edimbilim</a> (anlam ve bağlam), <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf Yasası ve Dil İstatistiği</a> (metni saymak).</p></details></main><script>
+<p>Yakın sayfalar: <a href="anlatim-teknikleri.html">Anlatım Teknikleri ve Bakış Açısı</a> (odaklanma, iç ses ve zaman), <a href="aruz-ve-hece-olcusu.html">Aruz ve Hece Ölçüsü</a> (şiirin ölçüsü), <a href="sozdizimi-ve-dilbilgisi.html">Söz Dizimi ve Dil Bilgisi</a> (tümcenin yapısı), <a href="anlambilim-ve-edimbilim.html">Anlambilim ve Edimbilim</a> (anlam ve bağlam), <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf Yasası ve Dil İstatistiği</a> (metni saymak).</p></details></main><script src="shared/workshop-response.js"></script><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 /* Anlatı çözümleme çekirdeği: veriler (cevap anahtarları ve gerekçeleri) ve denetim işlevleri.
@@ -399,5 +425,39 @@ const RESET={plot:pReset,propp:prReset,order:oReset,voice:vReset};
 const tabs=['plot','propp','order','voice'];function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)RESET[active]();});
+const scarWorkshop = $('yara-izi-atolyesi');
+const recognition = oSeg('D11'), hunt = oSeg('D12');
+const tellingOrder = K.ODY.map(segment => segment.id);
+const eventOrder = K.keyOrder();
+put('yara-tanima-parcasi', recognition.t);
+put('yara-av-parcasi', hunt.t);
+window.AcelyaWorkshopResponse.mount(scarWorkshop, {
+  compare({ etki }) {
+    const feedback = {
+      bekleyis: 'Yorumunda saraydaki bekleyişi öne çıkardın. Dadının elinin ize değdiği anda geçmişe gidiyoruz. Av en başta anlatılsaydı burada onun tepkisini okumak için bekler miydin?',
+      tanima: 'Yorumunun merkezinde dadının tanıklığı var. Bugün dokunduğu iz, genç Odysseus’un bedeninde oluşmuştu. Avı en başa aldığında kimin neyi tanıyacağını önceden seziyor musun?',
+      baska: 'Seçtiğin ayrıntıyı iki dizilişte de izle. Avı önce okuyunca o ayrıntı sana olacakları mı sezdiriyor, yoksa geçmişte olanları mı hatırlatıyor?',
+    };
+    return [
+      { label: 'Destanda anlatım sırası', text: 'Dadı ' + (tellingOrder.indexOf(recognition.id) + 1) + '. parçada yara izini tanır, av ' + (tellingOrder.indexOf(hunt.id) + 1) + '. parçada anlatılır. Bunlar dersin on iki parçası içindeki yerleridir. İki parça da 19. kitaptadır.' },
+      { label: 'Aynı iki olayın kronolojisi', text: 'Av ' + (eventOrder.indexOf(hunt.id) + 1) + '. sırada, tanıma ' + (eventOrder.indexOf(recognition.id) + 1) + '. sırada. Birinde delikanlı Odysseus, diğerinde yıllar sonra evine dönmüş Odysseus var.' },
+      { label: 'İki olası okuma', text: 'Anlatı saraydan ayrılınca dadının tepkisi beklemede kalır. Aynı aralıkta okur izin nasıl oluştuğunu öğrenir. Bir okur burada bekleyişi, bir başkası ise dokunulan iz ile geçmişte yaşanan olay arasındaki bağı öne çıkarabilir.' },
+      { label: 'Okumana dön', text: feedback[etki] },
+    ];
+  },
+});
+for (const button of scarWorkshop.querySelectorAll('[data-yara-sirasi]')) {
+  button.addEventListener('click', () => {
+    const chronological = button.dataset.yaraSirasi === 'olay';
+    oOrder = [...(chronological ? eventOrder : tellingOrder)];
+    oChecked = chronological;
+    tab('order');
+    oRender();
+    const passage = $('oList').children[oOrder.indexOf(hunt.id)];
+    passage.tabIndex = -1;
+    passage.focus();
+  });
+}
+
 pReset();prReset();oReset();vReset();
 })();</script></body></html>
