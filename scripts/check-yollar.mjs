@@ -42,8 +42,8 @@ eq(new Set(D.yollar.map((y) => y.id)).size, D.yollar.length, "yol kimlikleri tek
 ok(D.onsart.length >= 8 && D.yollar.length >= 11, "en az 8 önşart dizisi ve 11 yol");
 for (const id of ["uygulamali-matematik", "teorik-matematik", "temel-fizik", "temel-kimya", "dil-ve-yazi"]) ok(onsartIds.has(id), `önşart dizisi var: ${id}`);
 for (const id of ["bilgisayar-muhendisi", "elektrik-elektronik-muhendisi", "genetik-muhendisi", "endustri-muhendisi", "hekim", "mimar", "hukukcu"]) ok(D.yollar.some((y) => y.id === id), `yol var: ${id}`);
-const electiveIds = ["edebiyat-cozumleme", "sinema-cozumleme", "dusunce-tarihi"];
-eq(Array.from(D.yollar.filter((y) => y.elective), (y) => y.id), electiveIds, "seçmeli yollar ayrı ve üçü de tanımlı");
+const electiveIds = ["edebiyat-cozumleme", "sinema-cozumleme", "dusunce-tarihi", "evren-dunya-yasam", "goz-ve-olcum"];
+eq(Array.from(D.yollar.filter((y) => y.elective), (y) => y.id), electiveIds, "seçmeli yollar ayrı ve beşi de tanımlı");
 const statistics = D.onsart.find((seq) => seq.id === "olasilik-istatistik");
 eq(statistics.stages[0].items[0], "veri-ve-ornekleme", "istatistik veri ve örneklemeyle başlıyor");
 for (const id of ["hekim", "iktisatci", "psikolog"]) {

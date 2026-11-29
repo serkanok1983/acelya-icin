@@ -91,7 +91,7 @@ window.ACELYA_YOLLAR = {
       title: "Temel Fizik",
       summary: "Ölçmekten başlayan mekanik rotası, sonra madde ve ısı, dalgalar, elektrik ve modern fiziğe ilk bakış.",
       stages: [
-        { title: "Ölçme ve hareket", note: "Mekanik rotası: ölçme ve birimler, vektör, hareket grafiği, Newton, enerji ve momentum, dairesel hareket, dönme, yörünge ve kozmik genişleme.", items: ["bilimsel-yontem-olcme-ve-belirsizlik", "vektorler", "hareket-ve-grafikler", "newton-hareket-yasalari", "serbest-dusme", "is-enerji", "momentum-itme-ve-carpismalar", "dairesel-hareket", "donme-dinamigi-ve-acisal-momentum", "kepler-yasalari", "kozmoloji-ve-evrenin-genislemesi", "yay-kutle"] },
+        { title: "Ölçme ve hareket", note: "Mekanik rotası: ölçme ve birimler, vektör, hareket grafiği, Newton, enerji ve momentum, dairesel hareket, dönme, yörünge, ötegezegenler ve kozmik genişleme.", items: ["bilimsel-yontem-olcme-ve-belirsizlik", "vektorler", "hareket-ve-grafikler", "newton-hareket-yasalari", "serbest-dusme", "is-enerji", "momentum-itme-ve-carpismalar", "dairesel-hareket", "donme-dinamigi-ve-acisal-momentum", "kepler-yasalari", "otegezegenler-ve-yasanabilir-bolge", "kozmoloji-ve-evrenin-genislemesi", "yay-kutle"] },
         { title: "Madde ve ısı", note: "Basınç, kaldırma, gaz yasası ve enerjinin korunumu.", items: ["basinc", "kaldirma-kuvveti", "ideal-gaz", "termodinamik"] },
         { title: "Dalgalar ve ışık", note: "Üst üste binme, kırılma ve girişim.", items: ["dalga-superpozisyonu", "optik-yansima-kirilma", "klasik-girisim"] },
         { title: "Elektrik ve manyetizma", note: "Yük, devre, alan ve indüksiyon.", items: ["elektrostatik", "elektrik-devresi-simulasyonu", "manyetik-alan", "elektromanyetik-induksiyon"] },
@@ -118,7 +118,7 @@ window.ACELYA_YOLLAR = {
       stages: [
         { title: "Hücre", note: "Zar, organeller, enzimler ve hücrenin enerji ekonomisi.", items: ["hucre-biyolojisi", "enzim-kinetigi", "fotosentez-solunum"] },
         { title: "Kalıtım", note: "DNA'nın kopyalanması, hücre bölünmesi ve Mendel.", items: ["dna-replikasyon", "mitoz-mayoz", "genetik-caprazlama"] },
-        { title: "Evrim ve ekoloji", note: "Değişimin mekanizması ve canlıların birbirine bağlılığı.", items: ["dogal-secilim", "besin-agi"] },
+        { title: "Evrim ve ekoloji", note: "Değişimin mekanizması, fosil kaydı ve canlıların birbirine bağlılığı.", items: ["dogal-secilim", "paleontoloji-ve-fosil-kaydi", "besin-agi"] },
       ],
     },
     {
@@ -128,7 +128,7 @@ window.ACELYA_YOLLAR = {
       summary: "Türkçenin ses ve yapı kuralları, anlamın nasıl kurulduğu, sağlam bir argümanın ve kaynaklı bir metnin nasıl yazıldığı.",
       stages: [
         { title: "Türkçenin yapısı", note: "Ses kuralları, sözcük türleri, ekler ve cümle öğeleri.", items: ["turkcenin-ses-yapisi", "turkce-dilbilgisinin-temelleri", "sozdizimi-ve-dilbilgisi"] },
-        { title: "Anlam ve argüman", note: "Bir cümlenin söylediği ile ima ettiği; geçerli ve geçersiz çıkarım.", items: ["anlambilim-ve-edimbilim", "mantik-ve-argumantasyon"] },
+        { title: "Anlam ve argüman", note: "Bir cümlenin söylediği ile ima ettiği; felsefi soru, geçerli çıkarım ve ahlak tartışması.", items: ["anlambilim-ve-edimbilim", "felsefenin-dogasi", "mantik-ve-argumantasyon", "etik-ve-ahlak-felsefesi"] },
         { title: "Okuma ve yazma", note: "Bir iddiayı kaynakla desteklemek ve dürüstçe alıntılamak.", items: ["akademik-yazma-ve-kaynak-kullanimi"] },
       ],
     },
@@ -226,7 +226,7 @@ window.ACELYA_YOLLAR = {
       onsart: ["temel-kimya", "temel-biyoloji", "olasilik-istatistik", "programlama"],
       stages: [
         { title: "Molekülden hücreye", note: "Proteinler, enzimler ve genetik bilginin akışı.", items: ["organik-kimya-ve-izomeri", "enzim-kinetigi", "dna-replikasyon", "gen-ifadesi-ve-molekuler-biyoloji"] },
-        { title: "Kalıtım ve evrim", note: "Bireyden popülasyona.", items: ["mitoz-mayoz", "genetik-caprazlama", "populasyon-genetigi", "dogal-secilim"] },
+        { title: "Kalıtım ve evrim", note: "Bireyden popülasyona ve fosil kaydına.", items: ["mitoz-mayoz", "genetik-caprazlama", "populasyon-genetigi", "dogal-secilim", "paleontoloji-ve-fosil-kaydi"] },
         { title: "Laboratuvar yöntemleri", note: "Ölçmek, çoğaltmak ve değiştirmek.", items: ["spektroskopi-beer-lambert", "kimyasal-kinetik", "kimyasal-denge-ve-gibbs-enerjisi", "gen-muhendisligi"] },
         { title: "Hesaplamalı biyoloji", note: "Dizileri karşılaştırmak ve veriden sonuç çıkarmak.", items: ["biyoinformatik-ve-dizi-hizalama", "algoritmalar", "hipotez-testi-ve-guven-araligi", "makine-ogrenmesi-derin-ogrenme-llm"] },
       ],
@@ -253,7 +253,7 @@ window.ACELYA_YOLLAR = {
       summary: "Biçim ve geometri, mimarlık tarihi, taşıyıcı sistem, yapı fiziği ve kent.",
       onsart: ["uygulamali-matematik", "temel-fizik"],
       stages: [
-        { title: "Biçim ve geometri", note: "Perspektif, oran, simetri ve desen.", items: ["perspektif-ve-simetri", "altin-oran", "penrose-dosemesi", "konik-kesitler"] },
+        { title: "Biçim ve geometri", note: "Perspektif, kompozisyon, oran, simetri ve desen.", items: ["perspektif-ve-simetri", "gorsel-sanatlar-ve-kompozisyon", "altin-oran", "penrose-dosemesi", "konik-kesitler"] },
         { title: "Mimarlık tarihi", note: "Kemerden kubbeye, Pantheon'dan Süleymaniye'ye.", items: ["mimarlik-tarihi-ve-yapi", "arkeoloji-ve-tarihleme"] },
         { title: "Taşıyıcı sistem", note: "Mimarın mühendisle ortak dili.", items: ["statik", "mukavemet", "celik-yapilar", "depremler-ve-sismik-dalgalar"] },
         { title: "Yapı fiziği ve çevre", note: "Isı, ışık, ses, renk ve iklim.", items: ["yapi-fizigi", "renk-teorisi", "iklim-ve-sera-etkisi", "yenilenebilir-enerji"] },
@@ -271,7 +271,7 @@ window.ACELYA_YOLLAR = {
         { title: "Kamu hukuku", note: "Devletin kuruluşu, temel haklar, suç ve ceza, devletler arası ilişkiler.", items: ["anayasa-hukuku-ve-temel-haklar", "ceza-hukukunun-genel-ilkeleri", "uluslararasi-iliskiler"] },
         { title: "Özel hukuk", note: "Sözleşme, borç ve sorumluluk.", items: ["borclar-ve-sozlesme-hukuku"] },
         { title: "Akıl yürütme ve kanıt", note: "Metni yorumlamak, argüman kurmak, kanıtı tartmak.", items: ["mantik-ve-argumantasyon", "anlambilim-ve-edimbilim", "epistemoloji", "bayes-olasilik", "karar-ve-bilissel-yanliliklar"] },
-        { title: "Hukuk ve toplum", note: "Adalet sezgileri ve kuralların teşvikleri.", items: ["felsefi-dusunce-deneyleri", "oyun-kurami", "mikro-ekonomi-ve-uretim-faktorleri"] },
+        { title: "Hukuk ve toplum", note: "Adalet sezgileri, ahlak kuramları ve kuralların teşvikleri.", items: ["etik-ve-ahlak-felsefesi", "felsefi-dusunce-deneyleri", "oyun-kurami", "mikro-ekonomi-ve-uretim-faktorleri"] },
       ],
     },
     {
@@ -341,8 +341,8 @@ window.ACELYA_YOLLAR = {
       elective: true,
       summary: "Felsefi bir savı çözümle, dönemler arasında izle ve toplumun nasıl açıklandığına uygula.",
       stages: [
-        { title: "Sav okumak ve düşünür bulmak", note: "Öncülü ve sonucu ayır. Dizin üzerinden aynı soruyu soran düşünürleri bul.",
-          items: ["mantik-ve-argumantasyon", "dusunurler-dizini"] },
+        { title: "Sav okumak ve düşünür bulmak", note: "Felsefi soruyu ayır, öncülü ve sonucu işaretle; dizin üzerinden aynı soruyu soran düşünürleri bul.",
+          items: ["felsefenin-dogasi", "mantik-ve-argumantasyon", "dusunurler-dizini"] },
         { title: "Antikçağdan Orta Çağa", note: "Doğa, bilgi ve iyi yaşam sorularının farklı gerekçelerini karşılaştır.",
           items: ["sokrates-oncesi-felsefe", "platon-felsefesi", "aristoteles-felsefesi", "helenistik-felsefe", "orta-cag-ve-islam-felsefesi"] },
         { title: "Modern felsefe ve 19. yüzyıl", note: "Deneyim ve aklın nerede ayrıldığını, Kant’ın ve sonraki düşünürlerin bu soruya nasıl döndüğünü incele.",
@@ -350,7 +350,37 @@ window.ACELYA_YOLLAR = {
         { title: "Yirminci yüzyılda felsefe", note: "Deneyim, dil, pratik sonuç ve tarihsel yapılar çevresinde gelişen yöntemleri karşılaştır.",
           items: ["fenomenoloji-ve-varolusculuk", "analitik-felsefe", "pragmatizm", "yapisalcilik-ve-sonrasi"] },
         { title: "Toplum ve siyaset", note: "Devlet, kurum ve gündelik etkileşim için kurulan açıklamaların ölçeğini ve dayanağını tart.",
-          items: ["ibn-haldun-ve-tarih-felsefesi", "toplum-sozlesmesi-ve-siyaset-felsefesi", "sosyolojinin-kuruculari", "frankfurt-okulu-ve-habermas", "yirminci-yuzyil-sosyal-kurami", "modern-siyaset-kurami"] },
+          items: ["ibn-haldun-ve-tarih-felsefesi", "toplum-sozlesmesi-ve-siyaset-felsefesi", "etik-ve-ahlak-felsefesi", "sosyolojinin-kuruculari", "frankfurt-okulu-ve-habermas", "yirminci-yuzyil-sosyal-kurami", "modern-siyaset-kurami"] },
+      ],
+    },
+    {
+      id: "evren-dunya-yasam",
+      icon: "✧",
+      title: "Evren, Dünya ve Yaşam",
+      elective: true,
+      summary: "Kozmik genişlemeden ötegezegenlere, derin zamandan fosil kaydı ve ekolojiye: gökyüzü ile biyosferi tek zincirde oku.",
+      stages: [
+        { title: "Uzayın ölçeği", note: "Genişleyen evren, yıldızlar ve yörünge dinamikleri.",
+          items: ["kozmoloji-ve-evrenin-genislemesi", "yildiz-yasam-dongusu", "kepler-yasalari", "otegezegenler-ve-yasanabilir-bolge"] },
+        { title: "Dünya’nın saati", note: "Levhalar, kayaç yaşları ve fosil kaydının örnekleme yanlılıkları.",
+          items: ["levha-tektonigi", "derin-zaman-ve-radyometrik-tarihleme", "paleontoloji-ve-fosil-kaydi"] },
+        { title: "Yaşamın ağı", note: "Seçilim, nüfus ve besin ilişkileri.",
+          items: ["dogal-secilim", "nufus-ekolojisi", "besin-agi"] },
+      ],
+    },
+    {
+      id: "goz-ve-olcum",
+      icon: "◈",
+      title: "Göz ve Ölçüm Ne Seçer?",
+      elective: true,
+      summary: "Algı, renk, kompozisyon ve spektroskopi üzerinden ölçüm aracının neyi görünür kıldığını, neyi elediğini karşılaştır.",
+      stages: [
+        { title: "Görmenin seçimleri", note: "Algı psikolojisi, renk kodları ve kadrajın ağırlık merkezi.",
+          items: ["algi-psikolojisi", "renk-teorisi", "gorsel-sanatlar-ve-kompozisyon", "perspektif-ve-simetri"] },
+        { title: "Ölçüm ve tayf", note: "Işık şiddetinden tayf çizgisine: aletin seçtiği dalga boyu ve süzgeç.",
+          items: ["spektroskopi-beer-lambert", "elektromanyetik-dalgalar-ve-polarizasyon", "kara-cisim-isimasi"] },
+        { title: "Sahne ve kayıt", note: "Kadraj, mizansen ve belgesel iddiasında görüntünün kanıt değeri.",
+          items: ["sinema-dili-ve-kurgu", "sinemada-mizansen", "belgesel-ve-deneysel-sinema"] },
       ],
     },
     {

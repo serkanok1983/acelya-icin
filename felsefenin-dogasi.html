@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Felsefenin Doğası: Soru, Argüman ve Bilme Türleri</title>
+  <meta name="description" content="Felsefe hangi soruları sorar? Soru türlerini ayır, öncül ile sonucu bul, geçerlilik ve sağlamlığı dene, a priori ile a posteriori bilgiyi öğretim ızgarasına yerleştir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+  <style>
+    .fd-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+    .fd-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}
+    .fd-intro h2{font-size:.95rem;margin:0 0 6px}.fd-intro p{font-size:.84rem;line-height:1.7;margin:0}
+    .fd-privacy{font-size:.84rem;line-height:1.7;border:1px dashed var(--border);border-radius:10px;padding:10px 13px;margin:14px 0 0;color:var(--text-muted)}
+    .fd-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:18px;align-items:start}
+    .fd-grid>div,.fd-grid>aside{min-width:0}
+    .fd-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+    .fd-panel h2,.fd-panel h3{font-size:1rem;margin:0}
+    .fd-field{display:grid;gap:6px}.fd-field label{font-size:.85rem;display:flex;justify-content:space-between;gap:8px}
+    .fd-field select{width:100%;min-width:0;font:inherit;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);min-height:44px}
+    .fd-row{display:flex;gap:8px;flex-wrap:wrap}.fd-row button{padding:9px 12px;min-height:44px;font:inherit;font-size:.84rem}
+    .fd-row button[aria-pressed=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 0 0 2px var(--accent)}
+    .fd-note{font-size:.85rem;line-height:1.75;margin:0}.fd-muted{color:var(--text-muted)}
+    .fd-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+    .fd-stat{border:1px solid var(--border);background:var(--bg-card);border-radius:9px;padding:11px;min-width:0}
+    .fd-stat small{display:block;color:var(--text-muted);font-size:.76rem;line-height:1.5}
+    .fd-stat strong{display:block;font-size:.98rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:5px;line-height:1.45}
+    .fd-status{border-left:3px solid var(--accent);background:var(--bg-card);padding:12px 15px;font-size:.87rem;line-height:1.75;margin:0 0 12px}
+    .fd-status.is-warm{border-left-color:var(--accent-warm)}.fd-status.is-bad{border-left-color:var(--danger)}
+    .fd-prompt{border:1px solid var(--border);background:var(--bg-panel);border-radius:12px;padding:16px;margin:0 0 12px;font-size:.92rem;line-height:1.8}
+    .fd-card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg-card);display:grid;gap:8px;margin-bottom:8px}
+    .fd-card p{margin:0;font-size:.88rem;line-height:1.65}
+    .fd-card .fd-row{margin-top:4px}
+    .fd-card[aria-pressed=true].role-prem{border-color:var(--accent-2)}.fd-card[aria-pressed=true].role-son{border-color:var(--accent)}
+    .fd-buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .fd-buckets button{min-height:48px;font:inherit;font-size:.82rem;text-align:center;padding:8px}
+    .fd-grid2{display:grid;grid-template-columns:auto repeat(2,minmax(72px,1fr));gap:6px;align-items:stretch;max-width:520px}
+    .fd-grid2 span,.fd-grid2 button{font-size:.8rem}
+    .fd-grid2 .h{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;font-weight:600;line-height:1.35}
+    .fd-grid2 .l{display:flex;align-items:center;padding:0 8px;color:var(--text-muted);line-height:1.35}
+    .fd-grid2 button{min-height:52px;border-radius:8px;font:inherit;padding:6px}
+    .fd-grid2 button.is-pick{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,var(--bg-card))!important}
+    .fd-grid2 button.is-key{box-shadow:inset 0 0 0 2px var(--accent-warm)}
+    .fd-fb{font-size:.84rem;line-height:1.7;background:var(--bg-input);border-radius:8px;padding:10px 12px}
+    .fd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .fd-cards article{border:1px solid var(--border);background:var(--bg-card);border-radius:11px;padding:13px 14px;min-width:0}
+    .fd-cards h3{font-size:.92rem;margin:0 0 6px}.fd-cards p{font-size:.84rem;line-height:1.72;margin:0}
+    .fd-counter{border:2px dashed var(--accent-warm);border-radius:10px;padding:12px;font-size:.85rem;line-height:1.7;background:var(--bg-card)}
+    button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    [hidden]{display:none!important}
+    @media(max-width:760px){.fd-intro,.fd-grid,.fd-cards,.fd-buckets{grid-template-columns:1fr}.fd-grid2{max-width:none}}
+  </style>
+</head>
+<body class="app-page" data-page="felsefenin-dogasi">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Felsefenin Doğası: Soru, Argüman ve Bilme Türleri</h1>
+      <p>Felsefe yalnızca “büyük” sorular sormak değildir; doğru türde soru sormayı, argümanı parçalarına ayırmayı ve bilgiyi nasıl sınıflandırdığımızı bilmeyi öğretir. Bu sayfa etik veya düşünce deneyi senaryolarına girmez; felsefenin kendi yöntemine giriş yapar.</p>
+    </header>
+
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#soru-turleri">Soru türleri</a>
+      <a href="#arguman">Argüman anatomisi</a>
+      <a href="#bilme">Bilme ızgarası</a>
+      <a href="#felsefi-soru-atolyesi">Felsefi soru atölyesi</a>
+    </nav>
+
+    <section class="fd-intro" aria-label="Felsefenin üç yüzü">
+      <article><h2>Sorular</h2><p>Bir soru ampirik yanıt ister (ölçüm, gözlem), kavramsal açılım ister (“adalet nedir?”), yalnızca sözcük düzenine bağlıdır ya da ölçütü belirsiz olduğu için kötü kurulmuştur. Türü ayırmak, hangi kanıtın uygun olduğunu gösterir.</p></article>
+      <article><h2>Argümanlar</h2><p>Geçerlilik: öncüller doğruyken sonuç yanlış olamaz mı? Sağlamlık: geçerli mi ve öncüller gerçekten doğru mu? Mantık sayfası biçimsel kurallara odaklanır; burada doğal dildeki iskeleti kuruyorsun.</p></article>
+      <article><h2>Bilme türleri</h2><p>Kant’ın öğretim ayrımı: bilgi deneyimden mi gelir (a posteriori), gelmez mi (a priori)? İçerik tanımdan mı çıkar (analitik), dış dünyaya mı bağlıdır (sentetik)? Quine ve sonrası bu ızgarayı sorguladı; aşağıda öğretim anahtarı, tartışmayı çözmez.</p></article>
+    </section>
+    <p class="fd-privacy">Laboratuvar yanıtların yalnız bu oturumda bellekte tutulur; sayfayı yenileyince ya da “Sıfırla” deyince silinir. Atölye kaydı tarayıcıdaki mevcut düzenle aynı kurallarla tutulur.</p>
+
+    <section id="soru-turleri" class="lesson-lab" aria-labelledby="soru-turleri-baslik">
+      <h2 id="soru-turleri-baslik">Soru sınıflandırma tahtası</h2>
+      <p>Kısa bir soruyu oku ve dört kutudan birine yerleştir. Her seçimden hemen sonra kısa bir gerekçe görürsün; sonuçlar oturum puanına eklenir.</p>
+      <div class="fd-grid">
+        <div>
+          <div class="fd-stats" aria-live="polite">
+            <div class="fd-stat"><small>Sıradaki soru</small><strong id="stQIdx">1 / 10</strong></div>
+            <div class="fd-stat"><small>Doğru sınıflandırma</small><strong id="stQScore">0 / 0</strong></div>
+          </div>
+          <blockquote class="fd-prompt" id="stQText" cite="">—</blockquote>
+          <div class="fd-buckets" role="group" aria-label="Soru türü seç">
+            <button type="button" class="app-btn-ghost" id="stQ-ampirik" data-cat="ampirik">Ampirik (ölçüm veya gözlem)</button>
+            <button type="button" class="app-btn-ghost" id="stQ-kavramsal" data-cat="kavramsal">Kavramsal / felsefi</button>
+            <button type="button" class="app-btn-ghost" id="stQ-sozel" data-cat="sozel">Yalnızca sözel / tanımsal</button>
+            <button type="button" class="app-btn-ghost" id="stQ-yanlis" data-cat="yanlis">Yanlış kurulmuş</button>
+          </div>
+          <p class="fd-status" id="stQStatus" role="status">Bir kutu seç.</p>
+          <div class="fd-fb" id="stQFb" hidden></div>
+        </div>
+        <aside class="fd-panel">
+          <h2>Tahta</h2>
+          <p class="fd-note">Ampirik soruların yanıtı deney veya gözleme bağlıdır. Kavramsal sorular ölçülebilir bir niceliğe indirgenmeden anlam veya ilke sorar. Sözel sorularda yanıt çoğu kez tanımdan çıkar. Yanlış kurulmuş soruda ölçüt, bağlam veya tutarlılık eksiktir.</p>
+          <div class="fd-row"><button type="button" class="app-btn-ghost" id="stQSkip">Bu soruyu atla</button><button type="button" class="app-btn-ghost" id="stQReset">Desteyi sıfırla</button></div>
+        </aside>
+      </div>
+      <p class="lesson-limit">Sınıflandırma öğretim anahtarıdır; sınırda duran sorular (örneğin dilbilimsel olgular) literatürde farklı etiketlenir. Burada amaç tartışmayı kapatmak değil, türleri ayırt etmeyi alıştırmaktır.</p>
+    </section>
+
+    <section id="arguman" class="lesson-lab" aria-labelledby="arguman-baslik">
+      <h2 id="arguman-baslik">Argüman anatomisi</h2>
+      <p>Üç cümle kartı verilir. Her birini öncül ya da sonuç diye işaretle; sonra geçerlilik ve sağlamlık hükümlerini ver. Öncüllerin doğruluğu metinde varsayım olarak verilir; gerçek dünyada ispat gerekir.</p>
+      <div class="fd-grid">
+        <div>
+          <div class="fd-field"><label for="stArgCase">Örnek argüman</label>
+            <select id="stArgCase">
+              <option value="barbara">Barbara ökümmesi (Sokrates)</option>
+              <option value="sonuc">Sonucu doğrulama (yağmur örneği)</option>
+            </select>
+          </div>
+          <div id="stArgCards" aria-live="polite"></div>
+          <div class="fd-stats" style="margin-top:12px" aria-live="polite">
+            <div class="fd-stat"><small>Yapı (öncül / sonuç)</small><strong id="stArgStruct">—</strong></div>
+            <div class="fd-stat"><small>Geçerlilik yargın</small><strong id="stArgVal">—</strong></div>
+            <div class="fd-stat"><small>Sağlamlık yargın</small><strong id="stArgSound">—</strong></div>
+            <div class="fd-stat"><small>Öğretim özeti</small><strong id="stArgTeach">—</strong></div>
+          </div>
+          <p class="fd-note fd-muted" style="margin:8px 0 4px">Öncüller doğru kabul edildiğinde sonuç zorunlu mu?</p>
+          <div class="fd-row" role="group" aria-label="Geçerlilik">
+            <button type="button" class="app-btn-ghost" id="stValEvet" data-v="1" aria-pressed="false">Geçerli</button>
+            <button type="button" class="app-btn-ghost" id="stValHayir" data-v="0" aria-pressed="false">Geçersiz</button>
+          </div>
+          <p class="fd-note fd-muted" style="margin:8px 0 4px">Hem geçerli hem de varsayılan öncüller doğruysa:</p>
+          <div class="fd-row" role="group" aria-label="Sağlamlık">
+            <button type="button" class="app-btn-ghost" id="stSoundEvet" data-v="1" aria-pressed="false">Sağlam</button>
+            <button type="button" class="app-btn-ghost" id="stSoundHayir" data-v="0" aria-pressed="false">Sağlam değil</button>
+          </div>
+          <p class="fd-status" id="stArgStatus" role="status">Önce her kartın yerini belirle.</p>
+          <label class="fd-note" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="stArgCounter"> Karşı modeli göster (öncüller doğru, sonuç yanlış senaryo)</label>
+          <div class="fd-counter" id="stArgCounterBox" hidden></div>
+        </div>
+        <aside class="fd-panel">
+          <h2>Okuma notu</h2>
+          <p class="fd-note"><b>Geçerlilik</b> yalnız çıkarım biçimine bakar. <b>Sağlamlık</b> geçerlilik artı doğru öncüller ister. Geçerli ama yanlış öncüllü argümanlar (sahte kanıtla doğru sonuç) mümkündür; burada öncüller metinde doğru varsayılır.</p>
+          <div class="fd-row"><button type="button" class="app-btn-ghost" id="stArgReset">Bu laboratuvarı sıfırla</button></div>
+        </aside>
+      </div>
+      <p class="lesson-limit">Doğal dildeki “eğer… ise…” ile mantıktaki materyal koşul birbirine tam denk değildir. Ayrıntılı biçimsel analiz için <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasına bak.</p>
+    </section>
+
+    <section id="bilme" class="lesson-lab" aria-labelledby="bilme-baslik">
+      <h2 id="bilme-baslik">A priori / a posteriori ve analitik / sentetik</h2>
+      <p>Her önermeyi 2×2 ızgarada bir hücreye yerleştir. Dikey eksen: bilgi kaynağı (deneyim öncesi / deneyim sonrası). Yatay eksen: öğretimdeki içerik ayrımı (analitik / sentetik).</p>
+      <div class="fd-grid">
+        <div>
+          <div class="fd-stats" aria-live="polite">
+            <div class="fd-stat"><small>Önerme</small><strong id="stGIdx">1 / 8</strong></div>
+            <div class="fd-stat"><small>Doğru yerleşim</small><strong id="stGScore">0 / 0</strong></div>
+          </div>
+          <blockquote class="fd-prompt" id="stGText">—</blockquote>
+          <div class="fd-grid2" id="stGGrid" role="group" aria-label="Bilme türü ızgarası">
+            <span></span>
+            <span class="h">Analitik</span>
+            <span class="h">Sentetik</span>
+            <span class="l">A priori</span>
+            <button type="button" class="app-btn-ghost" data-cell="apriori-analitik" id="stG-aa">A priori · analitik</button>
+            <button type="button" class="app-btn-ghost" data-cell="apriori-sentetik" id="stG-as">A priori · sentetik</button>
+            <span class="l">A posteriori</span>
+            <button type="button" class="app-btn-ghost" data-cell="aposteriori-analitik" id="stG-pa">A posteriori · analitik</button>
+            <button type="button" class="app-btn-ghost" data-cell="aposteriori-sentetik" id="stG-ps">A posteriori · sentetik</button>
+          </div>
+          <p class="fd-status" id="stGStatus" role="status">Bir hücre seç.</p>
+          <div class="fd-fb" id="stGFb" hidden></div>
+        </div>
+        <aside class="fd-panel">
+          <h2>Öğretim anahtarı</h2>
+          <p class="fd-note">Analitik önermede çelişki, tanımı reddetmeyi gerektirir. Sentetik önermede dünya farklı olabilirdi. A priori bilgi deneyimden sonra da aynı kalmalıdır; a posteriori için gözlem veya ölçüm gerekir.</p>
+          <div class="fd-row"><button type="button" class="app-btn-ghost" id="stGReveal">Anahtarı göster (bu önerme)</button><button type="button" class="app-btn-ghost" id="stGReset">Izgara sıfırla</button></div>
+        </aside>
+      </div>
+      <p class="lesson-limit">W. V. O. Quine 1951’de “analitik / sentetik” ayrımının savunulabilirliğini sorguladı; Kripke sonrası “a posteriori zorunlu” örnekleri (örneğin su = H<sub>2</sub>O) anahtarı zayıflatır. Bu sayfa Kant’ın öğretim ızgarasını kullanır, tartışmayı sonuçlandırmaz.</p>
+    </section>
+
+    <section class="workshop-response" id="felsefi-soru-atolyesi" data-lesson-workshop aria-labelledby="felsefi-atolye-baslik">
+      <h2 id="felsefi-atolye-baslik">Hangi soru en açık biçimde felsefi (kavramsal)?</h2>
+      <p>Üç araştırma sorusu aynı fakülte toplantısında önerildi. Biri doğrudan laboratuvar veya ölçüm tasarımına gider; biri kavramların kendisine. Hangisinin ampirik laboratuvar sorusu değil, kavramsal felsefe sorusu olduğunu seç ve gerekçeni yaz.</p>
+      <form>
+        <label for="felsefi-soru">En açık biçimde kavramsal (felsefi) soru hangisi?</label>
+        <select id="felsefi-soru" name="soru" data-answer-label="Seçtiğin soru" required>
+          <option value="">Bir soru seç</option>
+          <option value="a">A · Bu alaşımın oda sıcaklığındaki çekme dayanımı kaç megapaskaldır?</option>
+          <option value="b">B · Bir eylem ne zaman yalnızca sonucu iyi diye doğru sayılır; niyetin rolü nedir?</option>
+          <option value="c">C · Son altı ayda şehirde ölçülen ortalama pM2,5 değeri nedir?</option>
+        </select>
+        <label for="felsefi-gerekce">Neden bu soru kavramsal; diğer ikisi neden ölçüm veya veri toplama sorusuna daha yakın?</label>
+        <textarea id="felsefi-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Seçimimi kaydet ve karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden></div>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Felsefe nasıl ilerler?</h2>
+      <p>Felsefe deney yapar, ama çoğu kez deneyin konusu kavramlardır: adalet, bilgi, neden, zihin. Argüman kurar, karşı örnek arar, öncülleri reddeder veya ayırt eder. Bilim belirli ölçülebilir sorulara odaklanırken felsefe, o soruların önündeki kavramsal ölçütleri açığa çıkarır; ikisi rakip değil, farklı türde soru sorar.</p>
+      <div class="fd-cards" style="margin-top:14px">
+        <article><h3>Düşünce deneyi değil</h3><p>Düşünce deneyleri belirli senaryolarla sezgiyi sınar. Bu sayfa onların yerine geçmez; <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> sayfasında tramvay, Theseus ve benzeri örnekler var.</p></article>
+        <article><h3>Biçimsel mantık değil</h3><p>Geçerlilik burada öğretim düzeyinde doğal dil ile anlatılır. Doğruluk tablosu ve kanıt için <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasına geç.</p></article>
+        <article><h3>Etik derinleşmesi</h3><p>Niyet ve sonuç tartışması ahlak felsefesinin kalbidir; <a href="etik-ve-ahlak-felsefesi.html">Etik ve Ahlak Felsefesi</a> sayfasında kuramlar ayrıntılandırılır (sayfa henüz hazırlanıyor olabilir).</p></article>
+        <article><h3>Zihin ve bilinç</h3><p>Bilme türleri epistemoloji ile birleşir; zihnin doğası için <a href="bilinc-kuramlari.html">Bilinç Kuramları</a> sayfasına bak.</p></article>
+      </div>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="epistemoloji.html">Epistemoloji</a></li>
+        <li><a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a></li>
+        <li><a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a></li>
+        <li><a href="bilinc-kuramlari.html">Bilinç Kuramları</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://plato.stanford.edu/">Stanford Encyclopedia of Philosophy (ana sayfa)</a></li>
+        <li><a href="https://plato.stanford.edu/entries/epistemology/">Stanford Encyclopedia of Philosophy · Epistemology</a></li>
+        <li><a href="https://plato.stanford.edu/entries/kant/">Stanford Encyclopedia of Philosophy · Immanuel Kant</a></li>
+        <li><a href="https://iep.utm.edu/">Internet Encyclopedia of Philosophy (giriş)</a></li>
+        <li><a href="https://www.britannica.com/topic/philosophy">Encyclopaedia Britannica · Philosophy</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+    /* KERNEL-BEGIN */
+    (function () {
+      const NB = " ";
+      function fmt(n, d) {
+        d = d || 0;
+        let s = Math.abs(n).toFixed(d);
+        const neg = n < 0 && +s !== 0;
+        let parts = s.split(".");
+        if (parts[0].length >= 5) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+        return (neg ? "−" : "") + parts[0] + (parts[1] ? "," + parts[1] : "");
+      }
+      const CAT_LABEL = { ampirik: "Ampirik", kavramsal: "Kavramsal / felsefi", sozel: "Yalnızca sözel / tanımsal", yanlis: "Yanlış kurulmuş" };
+      const QUESTIONS = Object.freeze([
+        { id: "q1", text: "Deniz seviyesinde saf suyun kaynama sıcaklığı kaç derecedir?", cat: "ampirik", why: "Yanıt ölçüm ve koşullara bağlıdır; tek doğru değer deneyle belirlenir." },
+        { id: "q2", text: "Bilgi ile yalnızca doğru inanç arasındaki fark nedir?", cat: "kavramsal", why: "Ölçülebilir bir nicelik değil; bilgi kavramının açılımı istenir." },
+        { id: "q3", text: "Bekar kelimesinin eşanlamlısı nedir?", cat: "sozel", why: "Yanıt sözcük anlamından çıkar; dünyayı ölçmek gerekmez." },
+        { id: "q4", text: "Bu cümle doğru mu?", cat: "yanlis", why: "Cümle kendine gönderme yapmadan belirsiz; ölçüt verilmemiş." },
+        { id: "q5", text: "İnsan özgür iradeye sahip midir?", cat: "kavramsal", why: "Özgürlük ve sorumluluk kavramları tartışılır; tek laboratuvar protokolü yoktur." },
+        { id: "q6", text: "Geçen ay şehrin ortalama yağışı kaç milimetreydi?", cat: "ampirik", why: "Meteorolojik kayıtlarla yanıtlanır." },
+        { id: "q7", text: "Tüm bekarlar evli değildir önermesi çelişki içerir mi?", cat: "sozel", why: "Bekar tanımından mantıksal çıkarım yeterlidir." },
+        { id: "q8", text: "Güzel sanat eseri nesnel olarak ölçülebilir mi?", cat: "kavramsal", why: "Güzellik ve ölçüt kavramları sorgulanır; ölçüm yöntemi tartışmanın parçasıdır." },
+        { id: "q9", text: "Etik kurallar evrensel midir?", cat: "kavramsal", why: "Evrensellik ve kültür ilişkisi kavramsal bir tartışmadır." },
+        { id: "q10", text: "Ne kadar uzun cevap vermeliyim?", cat: "yanlis", why: "Süre, bağlam ve amaç belirtilmeden soru yanıtlanamaz." }
+      ]);
+      function sortVerdict(id, pick) {
+        const q = QUESTIONS.find(x => x.id === id);
+        if (!q || !pick) return null;
+        return { ok: q.cat === pick, expected: q.cat, pick, why: q.why, label: CAT_LABEL[q.cat] };
+      }
+      function sortScore(answers) {
+        let n = 0, ok = 0;
+        for (const q of QUESTIONS) {
+          const p = answers[q.id];
+          if (!p) continue;
+          n++;
+          if (p === q.cat) ok++;
+        }
+        return { ok, n, total: QUESTIONS.length };
+      }
+      const ARG = Object.freeze({
+        barbara: {
+          id: "barbara",
+          cards: Object.freeze([
+            { id: "b1", text: "Tüm insanlar ölümlüdür.", role: "premise", trueStip: true },
+            { id: "b2", text: "Sokrates bir insandır.", role: "premise", trueStip: true },
+            { id: "b3", text: "Sokrates ölümlüdür.", role: "conclusion", trueStip: true }
+          ]),
+          valid: true,
+          counter: "Bu ökümmenin geçerliliği biçimseldir: öncüller doğruyken sonuç yanlış olamaz. Karşı model aranmaz çünkü geçersizlik durumu yoktur."
+        },
+        sonuc: {
+          id: "sonuc",
+          cards: Object.freeze([
+            { id: "s1", text: "Yağmur yağarsa sokaklar ıslanır.", role: "premise", trueStip: true },
+            { id: "s2", text: "Sokaklar ıslaktır.", role: "premise", trueStip: true },
+            { id: "s3", text: "Yağmur yağmıştır.", role: "conclusion", trueStip: false }
+          ]),
+          valid: false,
+          counter: "Öncüller doğru tutulabilir: sokaklar sondaj suyu veya sokak yıkama ile ıslanmış, yağmur yağmamış olabilir. Öyleyse sonuç yanlıştır; çıkarım geçersizdir (sonucu doğrulama)."
+        }
+      });
+      function argStructure(caseId, marks) {
+        const c = ARG[caseId];
+        if (!c) return { complete: false, correct: 0, total: 0 };
+        let correct = 0;
+        for (const card of c.cards) {
+          const m = marks[card.id];
+          if (!m) return { complete: false, correct, total: c.cards.length };
+          if (m === card.role) correct++;
+        }
+        return { complete: true, correct, total: c.cards.length, ok: correct === c.cards.length };
+      }
+      function argMetrics(caseId, marks, valGuess, soundGuess) {
+        const c = ARG[caseId];
+        const st = argStructure(caseId, marks);
+        const valid = c.valid;
+        const sound = valid && c.cards.filter(card => card.role === "premise").every(card => card.trueStip);
+        const out = {
+          structureOk: st.ok,
+          structureCorrect: st.correct,
+          structureTotal: st.total,
+          structureComplete: st.complete,
+          valid,
+          sound,
+          valJudgment: valGuess === null ? null : valGuess === valid,
+          soundJudgment: soundGuess === null ? null : soundGuess === sound
+        };
+        return Object.freeze(out);
+      }
+      const STATEMENTS = Object.freeze([
+        { id: "g1", text: "2 + 2 = 4.", cell: "apriori-analitik", note: "Deneyimden bağımsız; çelişki tanım veya aritmetiği reddetmeyi gerektirir." },
+        { id: "g2", text: "Karın yağdığına dair gözlem raporu.", cell: "aposteriori-sentetik", note: "Duyu deneyimine dayanır; içerik dünyaya bağlıdır." },
+        { id: "g3", text: "Hiçbir bekar evli değildir.", cell: "apriori-analitik", note: "Bekarlık tanımından çıkar; olumsuzluk yine analitik sayılır." },
+        { id: "g4", text: "Saf su 100 °C’de kaynar (deniz seviyesi).", cell: "aposteriori-sentetik", note: "Ölçümle öğrenilir; içerik dünyaya bağlıdır (öğretim düzeyi)." },
+        { id: "g5", text: "Her üçgenin iç açıları toplamı iki dik açıya eşittir.", cell: "apriori-sentetik", note: "Kant’a göre sentetik a priori örneği; geometri tartışması sürer." },
+        { id: "g6", text: "Bu elma kırmızıdır.", cell: "aposteriori-sentetik", note: "Algı veya ölçüm gerekir." },
+        { id: "g7", text: "Erkek kardeş, erkek kardeştir.", cell: "apriori-analitik", note: "Tautolojik; analitik." },
+        { id: "g8", text: "Parlayan cisimler hafiftir.", cell: "aposteriori-sentetik", note: "Tarihsel olarak ampirik genelleme; içerik dünyaya bağlı." }
+      ]);
+      function gridVerdict(id, cell) {
+        const s = STATEMENTS.find(x => x.id === id);
+        if (!s || !cell) return null;
+        return { ok: s.cell === cell, expected: s.cell, pick: cell, note: s.note };
+      }
+      function gridScore(places) {
+        let n = 0, ok = 0;
+        for (const s of STATEMENTS) {
+          const p = places[s.id];
+          if (!p) continue;
+          n++;
+          if (p === s.cell) ok++;
+        }
+        return { ok, n, total: STATEMENTS.length };
+      }
+      const WORKSHOP = Object.freeze({ key: "b", labels: { a: "ampirik ölçüm", b: "kavramsal felsefe", c: "ampirik ölçüm" } });
+      window.FelsefeDoga = Object.freeze({
+        fmt,
+        CAT_LABEL,
+        QUESTIONS,
+        sortVerdict,
+        sortScore,
+        ARG,
+        argStructure,
+        argMetrics,
+        STATEMENTS,
+        gridVerdict,
+        gridScore,
+        WORKSHOP
+      });
+    })();
+    /* KERNEL-END */
+
+    const K = window.FelsefeDoga;
+  </script>
+  <script>
+    "use strict";
+    (function () {
+      const $ = id => document.getElementById(id);
+      const K = window.FelsefeDoga;
+
+      let qAnswers = {};
+      let qIndex = 0;
+      let argMarks = {};
+      let argVal = null, argSound = null;
+      let gPlaces = {};
+      let gIndex = 0;
+
+      function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+      function renderQ() {
+        const q = K.QUESTIONS[qIndex];
+        $("stQIdx").textContent = (qIndex + 1) + " / " + K.QUESTIONS.length;
+        $("stQText").textContent = q.text;
+        const sc = K.sortScore(qAnswers);
+        $("stQScore").textContent = sc.ok + " / " + sc.n;
+        const done = qAnswers[q.id];
+        document.querySelectorAll("#soru-turleri [data-cat]").forEach(b => {
+          b.disabled = !!done;
+          b.setAttribute("aria-pressed", done === b.dataset.cat ? "true" : "false");
+        });
+        if (!done) {
+          $("stQStatus").textContent = "Bir kutu seç.";
+          $("stQFb").hidden = true;
+        }
+      }
+
+      function pickQ(cat) {
+        const q = K.QUESTIONS[qIndex];
+        if (qAnswers[q.id]) return;
+        qAnswers[q.id] = cat;
+        const v = K.sortVerdict(q.id, cat);
+        $("stQScore").textContent = K.sortScore(qAnswers).ok + " / " + K.sortScore(qAnswers).n;
+        $("stQStatus").textContent = v.ok ? "Doğru sınıf: " + K.CAT_LABEL[v.expected] + "." : "Bu örnekte beklenen: " + K.CAT_LABEL[v.expected] + ".";
+        $("stQStatus").classList.toggle("is-bad", !v.ok);
+        $("stQFb").hidden = false;
+        $("stQFb").textContent = v.why;
+        document.querySelectorAll("#soru-turleri [data-cat]").forEach(b => {
+          b.disabled = true;
+          b.setAttribute("aria-pressed", b.dataset.cat === cat ? "true" : "false");
+        });
+        if (qIndex < K.QUESTIONS.length - 1) setTimeout(() => { qIndex++; renderQ(); }, v.ok ? 400 : 900);
+        else $("stQStatus").textContent += " Deste bitti.";
+      }
+
+      function resetQ() {
+        qAnswers = {};
+        qIndex = 0;
+        renderQ();
+        $("stQStatus").textContent = "Deste yenilendi.";
+        $("stQStatus").classList.remove("is-bad");
+        $("stQFb").hidden = true;
+      }
+
+      function renderArg() {
+        const cid = $("stArgCase").value;
+        const c = K.ARG[cid];
+        $("stArgCards").innerHTML = c.cards.map(card => {
+          const m = argMarks[card.id] || "";
+          return '<article class="fd-card role-' + (m === "conclusion" ? "son" : "prem") + '" data-id="' + card.id + '"><p>' + esc(card.text) + '</p>' +
+            '<p class="fd-note fd-muted">Varsayım: öncül ise ' + (card.trueStip ? "doğru kabul edilir" : "doğruluk tartışmalı değil, biçim öğretilir") + '</p>' +
+            '<div class="fd-row" role="group" aria-label="' + esc(card.text) + '"><button type="button" class="app-btn-ghost" data-role="premise" data-card="' + card.id + '" aria-pressed="' + (m === "premise" ? "true" : "false") + '">Öncül</button>' +
+            '<button type="button" class="app-btn-ghost" data-role="conclusion" data-card="' + card.id + '" aria-pressed="' + (m === "conclusion" ? "true" : "false") + '">Sonuç</button></div></article>';
+        }).join("");
+        const m = K.argMetrics(cid, argMarks, argVal, argSound);
+        $("stArgStruct").textContent = m.structureComplete ? (m.structureCorrect + " / " + m.structureTotal) : "—";
+        $("stArgVal").textContent = argVal === null ? "—" : (argVal ? "Geçerli" : "Geçersiz");
+        $("stArgSound").textContent = argSound === null ? "—" : (argSound ? "Sağlam" : "Sağlam değil");
+        $("stArgTeach").textContent = c.valid ? "Geçerli" : "Geçersiz";
+        let parts = [];
+        if (!m.structureComplete) parts.push("Her kartı öncül veya sonuç diye işaretle.");
+        else if (!m.structureOk) parts.push("Yapıda hata var; öncül sayısı ve tek sonuç kuralını kontrol et.");
+        else {
+          parts.push("Yapı doğru.");
+          if (argVal === null) parts.push("Geçerliliğe karar ver.");
+          else if (m.valJudgment === false) parts.push("Geçerlilik: öğretim " + (c.valid ? "geçerli" : "geçersiz") + " diyor.");
+          else if (argSound === null) parts.push("Sağlamlığa karar ver.");
+          else if (m.soundJudgment === false) parts.push("Sağlamlık: geçerli + doğru öncüller koşuluna bak.");
+          else parts.push("Yapı, geçerlilik ve sağlamlık öğretimle uyumlu.");
+        }
+        $("stArgStatus").textContent = parts.join(" ");
+        $("stArgCounterBox").textContent = c.counter;
+        $("stArgCounterBox").hidden = !$("stArgCounter").checked;
+      }
+
+      function resetArg() {
+        argMarks = {};
+        argVal = null;
+        argSound = null;
+        $("stArgCounter").checked = false;
+        ["stValEvet", "stValHayir", "stSoundEvet", "stSoundHayir"].forEach(id => {
+          $(id).setAttribute("aria-pressed", "false");
+        });
+        renderArg();
+      }
+
+      function renderG() {
+        const s = K.STATEMENTS[gIndex];
+        $("stGIdx").textContent = (gIndex + 1) + " / " + K.STATEMENTS.length;
+        $("stGText").textContent = s.text;
+        const sc = K.gridScore(gPlaces);
+        $("stGScore").textContent = sc.ok + " / " + sc.n;
+        const done = gPlaces[s.id];
+        document.querySelectorAll("#stGGrid [data-cell]").forEach(b => {
+          b.classList.toggle("is-pick", done === b.dataset.cell);
+          b.disabled = !!done;
+        });
+        if (!done) {
+          $("stGStatus").textContent = "Bir hücre seç.";
+          $("stGFb").hidden = true;
+        }
+      }
+
+      function pickG(cell) {
+        const s = K.STATEMENTS[gIndex];
+        if (gPlaces[s.id]) return;
+        gPlaces[s.id] = cell;
+        const v = K.gridVerdict(s.id, cell);
+        $("stGScore").textContent = K.gridScore(gPlaces).ok + " / " + K.gridScore(gPlaces).n;
+        $("stGStatus").textContent = v.ok ? "Doğru hücre." : "Öğretim anahtarı: " + v.expected.replace("-", " · ").replace("apriori", "A priori").replace("aposteriori", "A posteriori").replace("analitik", "analitik").replace("sentetik", "sentetik") + ".";
+        $("stGStatus").classList.toggle("is-bad", !v.ok);
+        $("stGFb").hidden = false;
+        $("stGFb").textContent = v.note;
+        document.querySelectorAll("#stGGrid [data-cell]").forEach(b => {
+          b.classList.toggle("is-pick", b.dataset.cell === cell);
+          b.classList.toggle("is-key", v.expected === b.dataset.cell);
+          b.disabled = true;
+        });
+        if (gIndex < K.STATEMENTS.length - 1) setTimeout(() => { gIndex++; renderG(); }, v.ok ? 400 : 900);
+        else $("stGStatus").textContent += " Liste bitti.";
+      }
+
+      function resetG() {
+        gPlaces = {};
+        gIndex = 0;
+        document.querySelectorAll("#stGGrid [data-cell]").forEach(b => b.classList.remove("is-key"));
+        renderG();
+        $("stGStatus").classList.remove("is-bad");
+        $("stGFb").hidden = true;
+      }
+
+      document.querySelectorAll("#soru-turleri [data-cat]").forEach(b => b.addEventListener("click", () => pickQ(b.dataset.cat)));
+      $("stQReset").addEventListener("click", resetQ);
+      $("stQSkip").addEventListener("click", () => {
+        if (qIndex < K.QUESTIONS.length - 1) { qIndex++; renderQ(); $("stQFb").hidden = true; }
+      });
+
+      $("stArgCase").addEventListener("change", resetArg);
+      $("stArgCards").addEventListener("click", e => {
+        const b = e.target.closest("[data-role]");
+        if (!b) return;
+        argMarks[b.dataset.card] = b.dataset.role;
+        renderArg();
+      });
+      function setArgVal(v) {
+        argVal = v;
+        $("stValEvet").setAttribute("aria-pressed", v === true ? "true" : "false");
+        $("stValHayir").setAttribute("aria-pressed", v === false ? "true" : "false");
+        renderArg();
+      }
+      function setArgSound(v) {
+        argSound = v;
+        $("stSoundEvet").setAttribute("aria-pressed", v === true ? "true" : "false");
+        $("stSoundHayir").setAttribute("aria-pressed", v === false ? "true" : "false");
+        renderArg();
+      }
+      $("stValEvet").addEventListener("click", () => setArgVal(true));
+      $("stValHayir").addEventListener("click", () => setArgVal(false));
+      $("stSoundEvet").addEventListener("click", () => setArgSound(true));
+      $("stSoundHayir").addEventListener("click", () => setArgSound(false));
+      $("stArgCounter").addEventListener("change", renderArg);
+      $("stArgReset").addEventListener("click", resetArg);
+
+      document.querySelectorAll("#stGGrid [data-cell]").forEach(b => b.addEventListener("click", () => pickG(b.dataset.cell)));
+      $("stGReset").addEventListener("click", resetG);
+      $("stGReveal").addEventListener("click", () => {
+        const s = K.STATEMENTS[gIndex];
+        $("stGFb").hidden = false;
+        $("stGFb").textContent = "Anahtar: " + s.cell + ". " + s.note;
+        document.querySelectorAll("#stGGrid [data-cell]").forEach(b => b.classList.toggle("is-key", b.dataset.cell === s.cell));
+      });
+
+      const workshop = $("felsefi-soru-atolyesi");
+      window.AcelyaWorkshopResponse.mount(workshop, {
+        compare({ soru }) {
+          const fb = soru === K.WORKSHOP.key
+            ? "B sorusu niyet, sonuç ve doğruluk ölçütünü kavramsal düzlemde açıyor; A ve C nicel ölçüm veya veri kaydı ister."
+            : "Öğretim anahtarı B: kavramsal felsefe sorusu. A ve C doğrudan ölçüm veya istatistikle yanıtlanır.";
+          return [
+            { label: "A · Malzeme", text: "Çekme dayanımı standart deneyle ölçülür; hipotez laboratuvara gider." },
+            { label: "B · Etik", text: "Niyet ile sonucun ahlaki ağırlığı kuramlar arasında tartışılır; ölçüm tek başına yetmez." },
+            { label: "C · Çevre", text: "Ortalama pM2,5 saha ölçümü ve istatistik gerektirir." },
+            { label: "Seçimin", text: fb }
+          ];
+        }
+      });
+
+      renderQ();
+      renderArg();
+      renderG();
+    })();
+  </script>
+</body>
+</html>

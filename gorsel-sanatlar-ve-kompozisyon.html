@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri</title>
+<meta name="description" content="Üçler kuralında ağırlık merkezini ölçün, Lambertian öğretim modeliyle ışık–gölge kontrastını okuyun, bakış hattı ve yönlendirici çizgilerle rehberlik gücünü hesaplayın. Bütün çizimler sayfanın kendi SVG ve tuval hesabıdır.">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
+<script src="shared/app.js"></script>
+<style>
+.gk-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
+.gk-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.86rem;min-height:44px}
+.gk-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
+.gk-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start;margin-bottom:22px}
+.gk-grid>div{min-width:0}
+.gk-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:15px;min-width:0}
+.gk-panel h2,.gk-plate h2{font-size:1.02rem;margin:0}
+.gk-field{display:grid;gap:7px}
+.gk-field label{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.gk-field output{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gk-field input[type=range],.gk-field select{width:100%;min-width:0;font:inherit;box-sizing:border-box}
+.gk-field select{padding:9px 10px}
+.gk-row{display:flex;gap:8px;flex-wrap:wrap}
+.gk-row button{padding:9px 12px;min-height:44px;font:inherit;font-size:.83rem}
+.gk-note,.gk-limit{font-size:.84rem;line-height:1.75;margin:0}
+.gk-formula{padding:13px;background:var(--bg-input);border-radius:8px;line-height:1.9;font-size:.88rem;overflow-wrap:anywhere}
+.gk-plate{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.gk-plate h2{padding:13px 16px;border-bottom:1px solid var(--border)}
+body.app-page canvas.gk-canvas{display:block;width:100%;height:auto;aspect-ratio:1.5;border:0;border-radius:0}
+.gk-caption{padding:10px 16px;font-size:.77rem;line-height:1.65;color:var(--text-muted);margin:0}
+.gk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.gk-stat{border:1px solid var(--border);background:var(--bg-card);border-radius:9px;padding:12px;min-width:0}
+.gk-stat small{display:block;color:var(--text-muted);font-size:.76rem;line-height:1.55}
+.gk-stat strong{display:block;font-size:1.0rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:6px}
+.gk-stat em{display:block;font-style:normal;font-size:.76rem;color:var(--text-muted);margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.5}
+.gk-stat.is-key strong{color:var(--accent-warm)}
+.gk-status{border-left:3px solid var(--accent);background:var(--bg-card);padding:12px 16px;font-size:.86rem;line-height:1.8;margin:0 0 14px}
+.gk-wide{margin:28px 0}
+.gk-wide h2{font-size:1.02rem}
+.gk-wide p{font-size:.88rem;line-height:1.8}
+.gk-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
+.gk-sources summary{cursor:pointer;color:var(--accent);min-height:32px}
+.gk-neighbors{margin:20px 0;font-size:.85rem;line-height:1.8}
+canvas.is-drag{cursor:grab}
+canvas.is-dragging{cursor:grabbing}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.workshop-response{margin:28px 0}
+@media(max-width:760px){
+ .gk-grid{grid-template-columns:1fr}
+ .gk-panel{padding:16px}
+ .gk-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:40%}
+ .gk-stats{grid-template-columns:1fr 1fr}
+ body.app-page canvas.gk-canvas{aspect-ratio:1.1}
+}
+</style>
+</head>
+<body class="app-page" data-page="gorsel-sanatlar-ve-kompozisyon">
+<main class="app-content">
+<h1>Görsel Sanatlar ve Kompozisyon</h1>
+<p class="hint">Kompozisyon, izleyicinin gözünü çerçevede nasıl gezdirdiğinle başlar: üçler kuralı yerleşimi önerir, ışık–gölge (chiaroscuro) formları okutur, bakış hattı ve yönlendirici çizgiler dikkati bir noktaya taşır. Bu sayfada ölçülebilir öğretim göstergeleriyle bu üç aracı dener, sonuçları <a href="perspektif-ve-simetri.html">perspektif geometrisi</a> ve <a href="renk-teorisi.html">renk–luminance</a> komşu sayfalarına bağlarsın. Hiçbir müze görüntüsü gömülmez; tüm sahneler procedural çizimdir.</p>
+
+<div class="gk-neighbors" aria-label="Komşu sayfalar">
+<a href="perspektif-ve-simetri.html">Perspektif ve Simetri</a> ·
+<a href="renk-teorisi.html">Renk Teorisi</a> ·
+<a href="muzik-kurami-ve-akort.html">Müzik Kuramı ve Akort</a> ·
+<a href="sinema-dili-ve-kurgu.html">Sinema Dili ve Kurgu</a>
+</div>
+
+<div class="gk-tabs" role="tablist" aria-label="Kompozisyon bölümleri">
+<button type="button" class="app-btn-ghost" id="tab-ub" role="tab" aria-controls="ucte-bir" aria-selected="true" tabindex="0">01 · Üçler kuralı</button>
+<button type="button" class="app-btn-ghost" id="tab-is" role="tab" aria-controls="isik" aria-selected="false" tabindex="-1">02 · Işık ve gölge</button>
+<button type="button" class="app-btn-ghost" id="tab-bk" role="tab" aria-controls="bakis" aria-selected="false" tabindex="-1">03 · Bakış ve çizgiler</button>
+</div>
+
+<!-- ═══ 1 · Üçler kuralı ═══ -->
+<section id="ucte-bir" role="tabpanel" aria-labelledby="tab-ub">
+<div class="gk-grid"><div>
+<div class="gk-plate"><h2>Çerçeve ve ağırlık merkezi</h2>
+<canvas class="gk-canvas is-drag" id="ubStage" role="img" aria-label="Üçler kuralı ızgarası, bir ila üç konu işaretçisi ve görsel ağırlık merkezi"></canvas>
+<p class="gk-caption">Kesikli çizgiler üçte bir ve üçte iki hatları; mor artı işaretleri güçlü kavşak noktaları. Daireler konu yerleşimleri; turuncu artı ağırlıklı centroid. Çerçeve oranı kaydırıcıyla değişir.</p></div>
+<div class="gk-stats" aria-live="polite">
+<div class="gk-stat is-key"><small>Denge skoru (öğretim)</small><strong id="ubBalance"></strong><em id="ubBalanceE"></em></div>
+<div class="gk-stat"><small>Merkeze uzaklık</small><strong id="ubDCenter"></strong><em id="ubDCenterE"></em></div>
+<div class="gk-stat"><small>En yakın üçler noktası</small><strong id="ubDThird"></strong><em id="ubDThirdE"></em></div>
+<div class="gk-stat"><small>En yakın kavşak mesafesi</small><strong id="ubNear"></strong><em id="ubNearE"></em></div>
+<div class="gk-stat"><small>Centroid koordinatı</small><strong id="ubCent"></strong><em id="ubCentE"></em></div>
+<div class="gk-stat"><small>Konu sayısı</small><strong id="ubCount"></strong><em id="ubCountE"></em></div>
+</div>
+<p class="gk-status" id="ubStatus" role="status"></p>
+</div>
+<aside class="gk-panel"><h2>Çerçeve ve konular</h2>
+<div class="gk-field"><label for="ubW">Çerçeve genişliği W <output id="ubWOut"></output></label><input type="range" id="ubW" min="400" max="900" step="10" value="640"></div>
+<div class="gk-field"><label for="ubH">Çerçeve yüksekliği H <output id="ubHOut"></output></label><input type="range" id="ubH" min="300" max="700" step="10" value="480"></div>
+<div class="gk-field"><label for="ubN">Aktif konu sayısı <output id="ubNOut"></output></label><input type="range" id="ubN" min="1" max="3" step="1" value="2"></div>
+<div class="gk-field"><label for="ubM1w">Konu 1 görsel ağırlığı <output id="ubM1wOut"></output></label><input type="range" id="ubM1w" min="1" max="5" step="1" value="2"></div>
+<div class="gk-field"><label for="ubM1x">Konu 1 yatay konum <output id="ubM1xOut"></output></label><input type="range" id="ubM1x" min="0.05" max="0.95" step="0.01" value="0.67"></div>
+<div class="gk-field"><label for="ubM1y">Konu 1 dikey konum <output id="ubM1yOut"></output></label><input type="range" id="ubM1y" min="0.05" max="0.95" step="0.01" value="0.33"></div>
+<div class="gk-field"><label for="ubM2w">Konu 2 görsel ağırlığı <output id="ubM2wOut"></output></label><input type="range" id="ubM2w" min="1" max="5" step="1" value="3"></div>
+<div class="gk-field"><label for="ubM2x">Konu 2 yatay konum <output id="ubM2xOut"></output></label><input type="range" id="ubM2x" min="0.05" max="0.95" step="0.01" value="0.72"></div>
+<div class="gk-field"><label for="ubM2y">Konu 2 dikey konum <output id="ubM2yOut"></output></label><input type="range" id="ubM2y" min="0.05" max="0.95" step="0.01" value="0.55"></div>
+<div class="gk-field"><label for="ubM3w">Konu 3 görsel ağırlığı <output id="ubM3wOut"></output></label><input type="range" id="ubM3w" min="1" max="5" step="1" value="1"></div>
+<div class="gk-field"><label for="ubM3x">Konu 3 yatay konum <output id="ubM3xOut"></output></label><input type="range" id="ubM3x" min="0.05" max="0.95" step="0.01" value="0.25"></div>
+<div class="gk-field"><label for="ubM3y">Konu 3 dikey konum <output id="ubM3yOut"></output></label><input type="range" id="ubM3y" min="0.05" max="0.95" step="0.01" value="0.7"></div>
+<div class="gk-row"><button type="button" class="app-btn-ghost" id="ubPresetThird">Kavşaklara oturt</button><button type="button" class="app-btn-ghost" id="ubReset">Sıfırla</button></div>
+<p class="gk-formula">Ağırlıklı centroid: C = (Σ wᵢ xᵢ / Σ wᵢ, Σ wᵢ yᵢ / Σ wᵢ).<br>Denge skoru (öğretim) = (1/d₃) / ((1/dₘ) + (1/d₃)); dₘ merkeze, d₃ en yakın üçler kavşağına uzaklık (piksel). Yüksek skor: centroid üçler noktalarına göre merkeze göre daha yakın.</p>
+<p class="gk-limit gk-note">Tek düzlem, küçük konular; ağırlık öğretim birimidir. Gerçek resimde renk, kontrast ve anlam da ağırlık taşır (<a href="renk-teorisi.html">renk teorisi</a>).</p>
+</aside></div>
+</section>
+
+<!-- ═══ 2 · Işık ═══ -->
+<section id="isik" role="tabpanel" aria-labelledby="tab-is" hidden>
+<div class="gk-grid"><div>
+<div class="gk-plate"><h2>Lambertian öğretim gölgesi</h2>
+<canvas class="gk-canvas" id="isStage" role="img" aria-label="Küre veya blok form üzerinde ana ışık ve dolgu ile gölgeli yüzey"></canvas>
+<p class="gk-caption">I = Ia + Ik·max(0, cos θk) + If·max(0, cos θf). θ, yüzey normali ile ışık yönü arasındaki açıdır. Tam render değil; düzgün malzeme öğretim modeli.</p></div>
+<div class="gk-stats" aria-live="polite">
+<div class="gk-stat is-key"><small>Kontrast oranı (max/min)</small><strong id="isContrast"></strong><em id="isContrastE"></em></div>
+<div class="gk-stat"><small>Aydınlık piksel payı</small><strong id="isLit"></strong><em id="isLitE"></em></div>
+<div class="gk-stat"><small>Ortalama parlaklık</small><strong id="isMean"></strong><em id="isMeanE"></em></div>
+<div class="gk-stat"><small>Ana ışık bileşeni</small><strong id="isKey"></strong><em id="isKeyE"></em></div>
+<div class="gk-stat"><small>Dolgu bileşeni</small><strong id="isFill"></strong><em id="isFillE"></em></div>
+<div class="gk-stat"><small>Form</small><strong id="isForm"></strong><em id="isFormE"></em></div>
+</div>
+<p class="gk-status" id="isStatus" role="status"></p>
+</div>
+<aside class="gk-panel"><h2>Işık kaynağı</h2>
+<div class="gk-field"><label for="isShape">Form</label><select id="isShape"><option value="sphere">Küre (izdüşüm)</option><option value="block">Yüz blok (basit)</option></select></div>
+<div class="gk-field"><label for="isAngle">Ana ışık açısı <output id="isAngleOut"></output></label><input type="range" id="isAngle" min="0" max="360" step="1" value="315"></div>
+<div class="gk-field"><label for="isKeyI">Ana ışık şiddeti Ik <output id="isKeyIOut"></output></label><input type="range" id="isKeyI" min="0.2" max="1.2" step="0.05" value="0.85"></div>
+<div class="gk-field"><label for="isFillR">Dolgu oranı If/Ik <output id="isFillROut"></output></label><input type="range" id="isFillR" min="0" max="1" step="0.05" value="0.35"></div>
+<div class="gk-field"><label for="isAmb">Ortam Ia <output id="isAmbOut"></output></label><input type="range" id="isAmb" min="0" max="0.4" step="0.02" value="0.08"></div>
+<div class="gk-row"><button type="button" class="app-btn-ghost" id="isRembrandt">Rembrandt açısı (~45°)</button><button type="button" class="app-btn-ghost" id="isReset">Sıfırla</button></div>
+<p class="gk-formula">Lambert: I = Ia + Ik max(0, n·Lk) + (Ik·r) max(0, n·Lf). Kürede normal n = (u, −v, √(1−u²−v²)) birim kürede; blokta yalnız ön yüz aydınlanır.</p>
+<p class="gk-limit gk-note">Renk, sekonder yansımalar ve yumuşak gölge kenarı yok. Tarihsel chiaroscuro için <a href="https://www.metmuseum.org/art/collection/search?q=chiaroscuro">Met Museum araması</a> (dış bağlantı).</p>
+</aside></div>
+</section>
+
+<!-- ═══ 3 · Bakış ═══ -->
+<section id="bakis" role="tabpanel" aria-labelledby="tab-bk" hidden>
+<div class="gk-grid"><div>
+<div class="gk-plate"><h2>Bakış hattı ve yönlendirici çizgiler</h2>
+<canvas class="gk-canvas is-drag" id="bkStage" role="img" aria-label="Bakış başlangıcı, hedefi, konu ve kırıklı çizgi ile oklar"></canvas>
+<p class="gk-caption">Yeşil ok bakış vektörü; turuncu kırık çizgi yönlendirici hatlar. Konuya göre hizalanma açısı ve çizgi uzunluğundan türeyen rehberlik gücü (öğretim skoru) aşağıda.</p></div>
+<div class="gk-stats" aria-live="polite">
+<div class="gk-stat is-key"><small>Rehberlik gücü (öğretim)</small><strong id="bkGuide"></strong><em id="bkGuideE"></em></div>
+<div class="gk-stat"><small>Hizalanma açısı</small><strong id="bkAlign"></strong><em id="bkAlignE"></em></div>
+<div class="gk-stat"><small>Çizgi uzunluğu</small><strong id="bkLen"></strong><em id="bkLenE"></em></div>
+<div class="gk-stat"><small>Bakış uzunluğu</small><strong id="bkGazeLen"></strong><em id="bkGazeLenE"></em></div>
+<div class="gk-stat"><small>Konu mesafesi</small><strong id="bkSubDist"></strong><em id="bkSubDistE"></em></div>
+<div class="gk-stat"><small>Öneri</small><strong id="bkHint"></strong><em id="bkHintE"></em></div>
+</div>
+<p class="gk-status" id="bkStatus" role="status"></p>
+</div>
+<aside class="gk-panel"><h2>Sahne</h2>
+<div class="gk-field"><label for="bkOx">Bakış başlangıcı x <output id="bkOxOut"></output></label><input type="range" id="bkOx" min="0.05" max="0.95" step="0.01" value="0.15"></div>
+<div class="gk-field"><label for="bkOy">Bakış başlangıcı y <output id="bkOyOut"></output></label><input type="range" id="bkOy" min="0.05" max="0.95" step="0.01" value="0.5"></div>
+<div class="gk-field"><label for="bkTx">Bakış hedefi x <output id="bkTxOut"></output></label><input type="range" id="bkTx" min="0.05" max="0.95" step="0.01" value="0.55"></div>
+<div class="gk-field"><label for="bkTy">Bakış hedefi y <output id="bkTyOut"></output></label><input type="range" id="bkTy" min="0.05" max="0.95" step="0.01" value="0.42"></div>
+<div class="gk-field"><label for="bkSx">Konu x <output id="bkSxOut"></output></label><input type="range" id="bkSx" min="0.05" max="0.95" step="0.01" value="0.58"></div>
+<div class="gk-field"><label for="bkSy">Konu y <output id="bkSyOut"></output></label><input type="range" id="bkSy" min="0.05" max="0.95" step="0.01" value="0.4"></div>
+<div class="gk-field"><label for="bkBend">Kırık çizgi bükümü <output id="bkBendOut"></output></label><input type="range" id="bkBend" min="-0.4" max="0.4" step="0.02" value="0.12"></div>
+<div class="gk-row"><button type="button" class="app-btn-ghost" id="bkAlignBtn">Bakışı konuya hizala</button><button type="button" class="app-btn-ghost" id="bkReset">Sıfırla</button></div>
+<p class="gk-formula">Rehberlik = 0,55·cos(Δα) + 0,45·min(1, L/L_ref); Δα bakış ile (başlangıç→konu) yönleri arası açı, L yönlendirici polilin uzunluğu, L_ref çerçeve köşegeni/2.</p>
+<p class="gk-limit gk-note">Tek izleyici; kültürel bakış yönü varsayımları tartışmalıdır. Sinemada süreklilik için <a href="sinema-dili-ve-kurgu.html">sinema dili</a>.</p>
+</aside></div>
+</section>
+
+<section class="workshop-response" id="kompozisyon-denge-atolyesi" data-lesson-workshop aria-labelledby="atolye-baslik">
+<h2 id="atolye-baslik">Kompozisyon denge atölyesi</h2>
+<p>Bir portre kadrajında iki ağır konu sağ üçte bire yakın: ağırlıklı centroid x = 0,78W (çerçevenin sağında). Sol taraf boş görünüyor. Üçler kuralı ve denge skorunu düşünerek hangi müdahale dengeyi en iyi geri kazandırır?</p>
+<form>
+<label for="atolye-secim">En iyi denge düzeltmesi</label>
+<select id="atolye-secim" name="secim" data-answer-label="Denge müdahalen" required>
+<option value="">Bir seçenek seç</option>
+<option value="move">Ana konuyu sola kaydır</option>
+<option value="counter">Solda ikincil ağırlık (karşı denge) ekle</option>
+<option value="crop">Sağdan kırp; kadrajı daralt</option>
+</select>
+<label for="atolye-gerekce">Centroid ve üçler kavşaklarına uzaklığı neden bu seçeneği destekliyor? (≤ 15 sözcük alıntı yok.)</label>
+<textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+<button type="submit" class="app-btn-primary">Tahminimi kaydet ve modele karşılaştır</button>
+</form>
+<div data-after-comparison hidden>
+<button type="button" class="app-btn-ghost" data-open-lab="ucte-bir">Üçler kuralı laboratuvarını aç</button>
+</div>
+</section>
+
+<div class="gk-wide"><article><h2>Ölçülebilir kompozisyon</h2><p>Geleneksel ressamlık dersleri üçler kuralını, ışık–gölgeyi ve çizgi yönlendirmesini göz kararıyla öğretir; bu sayfa her birini basit geometriyle sayıya çevirir. Denge skoru ve rehberlik gücü kesin sanat kuralları değil, deneysel geri bildirimdir: kaydırıcıyı oynatınca skorun nasıl değiştiğini görürsün.</p></article></div>
+
+<details class="gk-sources">
+<summary>Kaynaklar (dış bağlantılar, görüntü gömülmez)</summary>
+<ul>
+<li><a href="https://www.metmuseum.org/art/collection/search?q=composition+painting">Met Museum · composition</a></li>
+<li><a href="https://www.si.edu/spotlight/arts">Smithsonian · sanat</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rule_of_thirds">Wikipedia · Rule of thirds</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Chiaroscuro">Wikipedia · Chiaroscuro</a></li>
+<li><a href="https://www.gutenberg.org/ebooks/16500">Project Gutenberg · J. Ruskin, The Elements of Drawing (1857)</a></li>
+</ul>
+</details>
+</main>
+<script src="shared/workshop-response.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const num = (id) => +$(id).value;
+const put = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+
+/* KERNEL-BEGIN */
+const DEG = Math.PI / 180;
+const EPS = 1e-9;
+const hypot = Math.hypot;
+
+function norm3(v) {
+  const L = hypot(v[0], v[1], v[2]);
+  if (!(L > EPS)) throw new RangeError("sıfır vektör");
+  return [v[0] / L, v[1] / L, v[2] / L];
+}
+function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+function thirdsPoints(W, H) {
+  const xs = [W / 3, (2 * W) / 3], ys = [H / 3, (2 * H) / 3];
+  return [{ x: xs[0], y: ys[0] }, { x: xs[1], y: ys[0] }, { x: xs[0], y: ys[1] }, { x: xs[1], y: ys[1] }];
+}
+
+function weightedCentroid(markers) {
+  if (!markers.length) throw new RangeError("işaretçi yok");
+  let sw = 0, sx = 0, sy = 0;
+  for (const m of markers) {
+    if (!(m.w > 0)) throw new RangeError("ağırlık pozitif olmalı");
+    sw += m.w; sx += m.w * m.x; sy += m.w * m.y;
+  }
+  return Object.freeze({ x: sx / sw, y: sy / sw, w: sw });
+}
+
+function balanceMetrics(W, H, markers) {
+  const c = weightedCentroid(markers);
+  const cx = W / 2, cy = H / 2;
+  const dCenter = hypot(c.x - cx, c.y - cy);
+  const thirds = thirdsPoints(W, H);
+  const dThird = Math.min(...thirds.map((p) => hypot(c.x - p.x, c.y - p.y)));
+  const invCenter = 1 / (EPS + dCenter);
+  const invThird = 1 / (EPS + dThird);
+  const balance = invThird / (invCenter + invThird);
+  let near = Infinity;
+  for (const m of markers) {
+    for (const p of thirds) near = Math.min(near, hypot(m.x - p.x, m.y - p.y));
+  }
+  return Object.freeze({ centroid: c, dCenter, dThird, balance, invCenter, invThird, nearThirdJoint: near, thirds });
+}
+
+function markerDistancesToThirds(markers, W, H) {
+  const thirds = thirdsPoints(W, H);
+  return markers.map((m) => Math.min(...thirds.map((p) => hypot(m.x - p.x, m.y - p.y))));
+}
+
+function lightDirs(deg) {
+  const phi = deg * DEG;
+  const Lk = norm3([Math.cos(phi), Math.sin(phi), 0.55]);
+  const Lf = norm3([-Math.cos(phi), -Math.sin(phi), 0.35]);
+  return Object.freeze({ Lk, Lf });
+}
+
+function shadeAt(u, v, lightDeg, Ik, fillRatio, Ia, shape) {
+  const { Lk, Lf } = lightDirs(lightDeg);
+  const If = Ik * fillRatio;
+  if (shape === "block") {
+    if (Math.abs(u) > 1 || Math.abs(v) > 1) return null;
+    const n = norm3([0, 0, 1]);
+    return Ia + Ik * Math.max(0, dot3(n, Lk)) + If * Math.max(0, dot3(n, Lf));
+  }
+  const r2 = u * u + v * v;
+  if (r2 > 1) return null;
+  const nz = Math.sqrt(1 - r2);
+  const n = norm3([u, -v, nz]);
+  return Ia + Ik * Math.max(0, dot3(n, Lk)) + If * Math.max(0, dot3(n, Lf));
+}
+
+function shadingField(shape, lightDeg, Ik, fillRatio, Ia, grid = 56) {
+  let iMin = Infinity, iMax = -Infinity, sum = 0, n = 0, lit = 0;
+  const threshold = Ia + 0.15 * Ik;
+  for (let j = 0; j < grid; j++) {
+    for (let i = 0; i < grid; i++) {
+      const u = (2 * (i + 0.5) / grid - 1), v = (2 * (j + 0.5) / grid - 1);
+      const I = shadeAt(u, v, lightDeg, Ik, fillRatio, Ia, shape);
+      if (I === null) continue;
+      n++; sum += I;
+      iMin = Math.min(iMin, I); iMax = Math.max(iMax, I);
+      if (I >= threshold) lit++;
+    }
+  }
+  if (!n) throw new RangeError("örnek yok");
+  return Object.freeze({
+    contrast: iMax / (iMin + EPS),
+    litFraction: lit / n,
+    mean: sum / n,
+    iMin,
+    iMax,
+    n,
+  });
+}
+
+function angleDiffRad(a, b) {
+  let d = Math.abs(a - b);
+  if (d > Math.PI) d = 2 * Math.PI - d;
+  return d;
+}
+
+function gazeAlignmentDeg(origin, target, subject) {
+  const ag = Math.atan2(target.y - origin.y, target.x - origin.x);
+  const as = Math.atan2(subject.y - origin.y, subject.x - origin.x);
+  return angleDiffRad(ag, as) / DEG;
+}
+
+function polylineLength(pts) {
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) L += hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+  return L;
+}
+
+function leadingPolyline(origin, target, bend, W, H) {
+  const mx = (origin.x + target.x) / 2, my = (origin.y + target.y) / 2;
+  const dx = target.x - origin.x, dy = target.y - origin.y;
+  const L = hypot(dx, dy) || 1;
+  const nx = (-dy / L) * bend * Math.min(W, H);
+  const ny = (dx / L) * bend * Math.min(W, H);
+  return [{ x: origin.x, y: origin.y }, { x: mx + nx, y: my + ny }, { x: target.x, y: target.y }];
+}
+
+function guidanceMetrics(origin, target, subject, bend, W, H) {
+  const alignDeg = gazeAlignmentDeg(origin, target, subject);
+  const poly = leadingPolyline(origin, target, bend, W, H);
+  const lineLen = polylineLength(poly);
+  const gazeLen = hypot(target.x - origin.x, target.y - origin.y);
+  const subDist = hypot(subject.x - origin.x, subject.y - origin.y);
+  const ref = hypot(W, H) / 2;
+  const alignScore = Math.max(0, Math.cos(alignDeg * DEG));
+  const lenScore = Math.min(1, lineLen / (ref + EPS));
+  const guidance = Math.min(1, 0.55 * alignScore + 0.45 * lenScore);
+  return Object.freeze({ alignDeg, lineLen, gazeLen, subDist, guidance, alignScore, lenScore, poly });
+}
+
+function workshopBalance(choice, W, H) {
+  const scenario = [{ x: 0.78 * W, y: 0.45 * H, w: 5 }];
+  const base = balanceMetrics(W, H, scenario);
+  const plans = {
+    move: [{ x: W / 3, y: H / 3, w: 5 }],
+    counter: [{ x: 0.78 * W, y: 0.45 * H, w: 5 }, { x: 0.18 * W, y: 0.5 * H, w: 5 }],
+    crop: scenario,
+  };
+  const workshopScore = (ms) => {
+    const B = balanceMetrics(W, H, ms);
+    const sym = 1 - Math.abs(B.centroid.x - W / 2) / (W / 2 + EPS);
+    return Math.min(1, 0.45 * B.balance + 0.55 * sym);
+  };
+  const scores = {
+    move: workshopScore(plans.move),
+    counter: workshopScore(plans.counter),
+    crop: workshopScore(scenario) * 0.78,
+  };
+  const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  return Object.freeze({ base, scores, best, choiceOk: choice === best });
+}
+
+const CompositionLab = Object.freeze({
+  thirdsPoints,
+  weightedCentroid,
+  balanceMetrics,
+  markerDistancesToThirds,
+  lightDirs,
+  shadeAt,
+  shadingField,
+  gazeAlignmentDeg,
+  polylineLength,
+  leadingPolyline,
+  guidanceMetrics,
+  workshopBalance,
+  DEG,
+  EPS,
+});
+Object.defineProperty(window, "CompositionLab", { value: CompositionLab, writable: false, configurable: false });
+/* KERNEL-END */
+
+function fmt(x, d = 2) {
+  if (!Number.isFinite(x)) return "—";
+  const s = x.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return s;
+}
+function pct(x, d = 1) { return fmt(100 * x, d) + " %"; }
+function px(x) { return fmt(x, 1) + " px"; }
+
+const K = CompositionLab;
+
+function prep(canvas) {
+  if (!canvas) return null;
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(1, Math.round(rect.width * dpr));
+  const h = Math.max(1, Math.round(rect.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const ctx = canvas.getContext("2d");
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const P = {
+    bg: dark ? "#1a1f28" : "#f4f2ee",
+    grid: dark ? "rgba(180,190,210,.35)" : "rgba(60,70,90,.3)",
+    third: dark ? "rgba(255,180,100,.55)" : "rgba(200,100,40,.5)",
+    mark: dark ? "#7eb8ff" : "#2a6eb8",
+    cent: dark ? "#ffb070" : "#c45a10",
+    ink: dark ? "#e8ecf4" : "#1a2233",
+    faint: dark ? "rgba(255,255,255,.12)" : "rgba(0,0,0,.08)",
+    gaze: dark ? "#6ddf9a" : "#1a8a52",
+    lead: dark ? "#ffb347" : "#b86a12",
+    subj: dark ? "#c9a0ff" : "#6a3fa0",
+  };
+  return { canvas, ctx, w, h, P, narrow: rect.width < 520 };
+}
+
+function readMarkers(n, W, H) {
+  const out = [];
+  for (let i = 1; i <= n; i++) {
+    out.push({
+      x: num("ubM" + i + "x") * W,
+      y: num("ubM" + i + "y") * H,
+      w: num("ubM" + i + "w"),
+    });
+  }
+  return out;
+}
+
+function drawUB() {
+  const W = num("ubW"), H = num("ubH"), n = num("ubN");
+  put("ubWOut", px(W)); put("ubHOut", px(H)); put("ubNOut", String(n));
+  for (let i = 1; i <= 3; i++) {
+    put("ubM" + i + "wOut", String(num("ubM" + i + "w")));
+    put("ubM" + i + "xOut", fmt(num("ubM" + i + "x"), 2));
+    put("ubM" + i + "yOut", fmt(num("ubM" + i + "y"), 2));
+  }
+  const markers = readMarkers(n, W, H);
+  const M = K.balanceMetrics(W, H, markers);
+  put("ubBalance", fmt(M.balance, 3));
+  put("ubBalanceE", "1/d₃ payı: " + pct(M.invThird / (M.invCenter + M.invThird), 1));
+  put("ubDCenter", px(M.dCenter));
+  put("ubDCenterE", "kuram: merkez (W/2,H/2)");
+  put("ubDThird", px(M.dThird));
+  put("ubDThirdE", "dört kavşaktan en yakını");
+  put("ubNear", px(M.nearThirdJoint));
+  put("ubNearE", "konulardan en küçük");
+  put("ubCent", "(" + px(M.centroid.x).replace(" px", "") + "; " + px(M.centroid.y).replace(" px", "") + ")");
+  put("ubCentE", "Σw = " + fmt(M.centroid.w, 0));
+  put("ubCount", String(n));
+  put("ubCountE", "aktif işaretçi");
+  let st = M.balance > 0.55 ? "Centroid üçler kavşaklarına göre merkeze göre daha yakın; denge skoru yüksek (öğretim)." : M.balance < 0.45 ? "Ağırlık çerçeve merkezine çekiliyor; klasik üçler yerleşiminden uzak." : "Orta bölge: centroid ne tam merkezde ne güçlü bir kavşakta.";
+  put("ubStatus", st);
+
+  const g = prep($("ubStage"));
+  if (!g) return;
+  const { ctx, w, h, P } = g;
+  const scX = w / W, scY = h / H, sc = Math.min(scX, scY);
+  const ox = (w - W * sc) / 2, oy = (h - H * sc) / 2;
+  const X = (x) => ox + x * sc, Y = (y) => oy + y * sc;
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = P.faint; ctx.lineWidth = 1;
+  ctx.strokeRect(ox, oy, W * sc, H * sc);
+  ctx.setLineDash([6, 6]); ctx.strokeStyle = P.grid;
+  for (const t of [1 / 3, 2 / 3]) {
+    ctx.beginPath(); ctx.moveTo(X(t * W), Y(0)); ctx.lineTo(X(t * W), Y(H)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), Y(t * H)); ctx.lineTo(X(W), Y(t * H)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (const p of M.thirds) {
+    ctx.strokeStyle = P.third; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X(p.x) - 8, Y(p.y)); ctx.lineTo(X(p.x) + 8, Y(p.y));
+    ctx.moveTo(X(p.x), Y(p.y) - 8); ctx.lineTo(X(p.x), Y(p.y) + 8); ctx.stroke();
+  }
+  markers.forEach((m, i) => {
+    ctx.fillStyle = P.mark; ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 10 + m.w * 2, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = P.ink; ctx.font = "bold 11px Outfit, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(String(i + 1), X(m.x), Y(m.y) + 4);
+  });
+  ctx.strokeStyle = P.cent; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(X(M.centroid.x) - 10, Y(M.centroid.y)); ctx.lineTo(X(M.centroid.x) + 10, Y(M.centroid.y));
+  ctx.moveTo(X(M.centroid.x), Y(M.centroid.y) - 10); ctx.lineTo(X(M.centroid.x), Y(M.centroid.y) + 10); ctx.stroke();
+}
+
+const UB_DEF = { ubW: 640, ubH: 480, ubN: 2, ubM1w: 2, ubM1x: 0.67, ubM1y: 0.33, ubM2w: 3, ubM2x: 0.72, ubM2y: 0.55, ubM3w: 1, ubM3x: 0.25, ubM3y: 0.7 };
+
+function resetUB() {
+  for (const k of Object.keys(UB_DEF)) $(k).value = UB_DEF[k];
+  drawUB();
+}
+$("ubReset").addEventListener("click", resetUB);
+$("ubPresetThird").addEventListener("click", () => {
+  $("ubM1x").value = "0.667"; $("ubM1y").value = "0.333";
+  $("ubM2x").value = "0.333"; $("ubM2y").value = "0.667";
+  drawUB();
+});
+["ubW", "ubH", "ubN", "ubM1w", "ubM1x", "ubM1y", "ubM2w", "ubM2x", "ubM2y", "ubM3w", "ubM3x", "ubM3y"].forEach((id) => $(id).addEventListener("input", drawUB));
+
+function drawIS() {
+  const shape = $("isShape").value;
+  const angle = num("isAngle"), Ik = num("isKeyI"), fillR = num("isFillR"), Ia = num("isAmb");
+  put("isAngleOut", fmt(angle, 0) + "°");
+  put("isKeyIOut", fmt(Ik, 2));
+  put("isFillROut", fmt(fillR, 2));
+  put("isAmbOut", fmt(Ia, 2));
+  const S = K.shadingField(shape, angle, Ik, fillR, Ia, 64);
+  put("isContrast", fmt(S.contrast, 2));
+  put("isContrastE", "max " + fmt(S.iMax, 3) + " / min " + fmt(S.iMin, 3));
+  put("isLit", pct(S.litFraction));
+  put("isLitE", "eşik: Iₐ+0,15·Iₖ");
+  put("isMean", fmt(S.mean, 3));
+  put("isKeyE", "Iₖ = " + fmt(Ik, 2)); put("isKey", "cos θₖ ort.");
+  put("isFill", fmt(Ik * fillR, 2)); put("isFillE", "dolgu şiddeti");
+  put("isForm", shape === "sphere" ? "Küre" : "Blok");
+  put("isFormE", S.n + " örnek");
+  put("isStatus", S.contrast > 4 ? "Güçlü chiaroscuro: yüksek kontrast; gölge tarafı okunaklı kalsın diye dolgu oranını artırmayı dene." : "Orta kontrast; ana ışık açısını değiştirerek formu vurgula.");
+
+  const g = prep($("isStage"));
+  if (!g) return;
+  const { ctx, w, h } = g;
+  const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.38;
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const u = (x - cx) / R, v = (y - cy) / R;
+      const I = K.shadeAt(u, v, angle, Ik, fillR, Ia, shape);
+      const i = 4 * (y * w + x);
+      if (I === null) {
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = document.documentElement.getAttribute("data-theme") === "dark" ? 26 : 244;
+        img.data[i + 3] = 255;
+      } else {
+        const c = Math.round(Math.min(255, Math.max(0, 255 * I)));
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = c;
+        img.data[i + 3] = 255;
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const { Lk } = K.lightDirs(angle);
+  const lx = cx + Lk[0] * R * 1.2, ly = cy - Lk[1] * R * 1.2;
+  ctx.strokeStyle = "#ffb347"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(lx, ly); ctx.stroke();
+  ctx.fillStyle = "#ffb347"; ctx.font = "12px Outfit, sans-serif"; ctx.fillText("Iₖ", lx + 4, ly);
+}
+
+const IS_DEF = { isShape: "sphere", isAngle: 315, isKeyI: 0.85, isFillR: 0.35, isAmb: 0.08 };
+function resetIS() {
+  for (const k of Object.keys(IS_DEF)) $(k).value = IS_DEF[k];
+  drawIS();
+}
+$("isReset").addEventListener("click", resetIS);
+$("isRembrandt").addEventListener("click", () => { $("isAngle").value = 45; drawIS(); });
+["isShape", "isAngle", "isKeyI", "isFillR", "isAmb"].forEach((id) => $(id).addEventListener("input", drawIS));
+
+function normPt(idX, idY, W, H) {
+  return { x: num(idX) * W, y: num(idY) * H };
+}
+
+function drawBK() {
+  const W = 640, H = 480;
+  ["bkOx", "bkOy", "bkTx", "bkTy", "bkSx", "bkSy"].forEach((p) => put(p + "Out", fmt(num(p), 2)));
+  put("bkBendOut", fmt(num("bkBend"), 2));
+  const origin = normPt("bkOx", "bkOy", W, H);
+  const target = normPt("bkTx", "bkTy", W, H);
+  const subject = normPt("bkSx", "bkSy", W, H);
+  const G = K.guidanceMetrics(origin, target, subject, num("bkBend"), W, H);
+  put("bkGuide", fmt(G.guidance, 3));
+  put("bkGuideE", "hizalama " + fmt(G.alignScore, 2) + " · uzunluk " + fmt(G.lenScore, 2));
+  put("bkAlign", fmt(G.alignDeg, 1) + "°");
+  put("bkAlignE", G.alignDeg < 12 ? "güçlü hizalama" : "zayıf hizalama");
+  put("bkLen", px(G.lineLen));
+  put("bkGazeLen", px(G.gazeLen));
+  put("bkSubDist", px(G.subDist));
+  put("bkHint", G.guidance > 0.7 ? "İzleyici konuya taşınır" : "Yön zayıf");
+  put("bkHintE", "öğretim özeti");
+  put("bkStatus", "Bakış doğrultusu ile (başlangıç→konu) arasındaki açı " + fmt(G.alignDeg, 1) + "°; yönlendirici hat toplam " + px(G.lineLen) + ".");
+
+  const g = prep($("bkStage"));
+  if (!g) return;
+  const { ctx, w, h, P } = g;
+  const sc = Math.min(w / W, h / H), ox = (w - W * sc) / 2, oy = (h - H * sc) / 2;
+  const X = (x) => ox + x * sc, Y = (y) => oy + y * sc;
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = P.faint; ctx.strokeRect(ox, oy, W * sc, H * sc);
+  ctx.strokeStyle = P.lead; ctx.lineWidth = 3; ctx.lineJoin = "round";
+  ctx.beginPath();
+  G.poly.forEach((p, i) => (i ? ctx.lineTo(X(p.x), Y(p.y)) : ctx.moveTo(X(p.x), Y(p.y))));
+  ctx.stroke();
+  const drawArrow = (x1, y1, x2, y2, col) => {
+    const ang = Math.atan2(y2 - y1, x2 - x1), ah = 10;
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(X(x2), Y(y2));
+    ctx.lineTo(X(x2) - ah * Math.cos(ang - 0.4), Y(y2) + ah * Math.sin(ang - 0.4));
+    ctx.lineTo(X(x2) - ah * Math.cos(ang + 0.4), Y(y2) + ah * Math.sin(ang + 0.4));
+    ctx.closePath(); ctx.fill();
+  };
+  drawArrow(origin.x, origin.y, target.x, target.y, P.gaze);
+  ctx.fillStyle = P.subj; ctx.beginPath(); ctx.arc(X(subject.x), Y(subject.y), 14, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = P.ink; ctx.beginPath(); ctx.arc(X(origin.x), Y(origin.y), 8, 0, 2 * Math.PI); ctx.fill();
+  ctx.font = "11px Outfit, sans-serif"; ctx.fillStyle = P.ink;
+  ctx.fillText("konu", X(subject.x) + 16, Y(subject.y));
+}
+
+const BK_DEF = { bkOx: 0.15, bkOy: 0.5, bkTx: 0.55, bkTy: 0.42, bkSx: 0.58, bkSy: 0.4, bkBend: 0.12 };
+function resetBK() {
+  for (const k of Object.keys(BK_DEF)) $(k).value = BK_DEF[k];
+  drawBK();
+}
+$("bkReset").addEventListener("click", resetBK);
+$("bkAlignBtn").addEventListener("click", () => {
+  const W = 640, H = 480, o = normPt("bkOx", "bkOy", W, H), s = normPt("bkSx", "bkSy", W, H);
+  const dx = s.x - o.x, dy = s.y - o.y, L = hypot(dx, dy) || 1;
+  $("bkTx").value = ((o.x + (dx / L) * Math.min(L, W * 0.35)) / W).toFixed(2);
+  $("bkTy").value = ((o.y + (dy / L) * Math.min(L, W * 0.35)) / H).toFixed(2);
+  drawBK();
+});
+["bkOx", "bkOy", "bkTx", "bkTy", "bkSx", "bkSy", "bkBend"].forEach((id) => $(id).addEventListener("input", drawBK));
+
+/* sürükleme: ubStage konu 1 */
+function ubHit(mx, my, W, H, sc, ox, oy) {
+  const x = (mx - ox) / sc, y = (my - oy) / sc;
+  const n = num("ubN");
+  for (let i = 1; i <= n; i++) {
+    const m = { x: num("ubM" + i + "x") * W, y: num("ubM" + i + "y") * H };
+    if (hypot(x - m.x, y - m.y) < 24) return i;
+  }
+  return 0;
+}
+(function ubDrag() {
+  const c = $("ubStage");
+  let drag = 0;
+  const pos = (e) => {
+    const r = c.getBoundingClientRect(), g = prep(c);
+    if (!g) return null;
+    const W = num("ubW"), H = num("ubH"), sc = Math.min(g.w / W, g.h / H), ox = (g.w - W * sc) / 2, oy = (g.h - H * sc) / 2;
+    const mx = (e.clientX - r.left) * (g.w / r.width), my = (e.clientY - r.top) * (g.h / r.height);
+    return { mx, my, W, H, sc, ox, oy };
+  };
+  const move = (e) => {
+    if (!drag) return;
+    const p = pos(e); if (!p) return;
+    const x = Math.min(0.95, Math.max(0.05, (p.mx - p.ox) / p.sc / p.W));
+    const y = Math.min(0.95, Math.max(0.05, (p.my - p.oy) / p.sc / p.H));
+    $("ubM" + drag + "x").value = x.toFixed(2);
+    $("ubM" + drag + "y").value = y.toFixed(2);
+    drawUB();
+  };
+  c.addEventListener("pointerdown", (e) => {
+    const p = pos(e); if (!p) return;
+    drag = ubHit(p.mx, p.my, p.W, p.H, p.sc, p.ox, p.oy);
+    if (drag) { c.classList.add("is-dragging"); c.setPointerCapture(e.pointerId); }
+  });
+  c.addEventListener("pointermove", move);
+  c.addEventListener("pointerup", () => { drag = 0; c.classList.remove("is-dragging"); });
+  window.AcelyaTouch?.guard(c, (x, y) => {
+    const g = prep(c); if (!g) return false;
+    const W = num("ubW"), H = num("ubH"), sc = Math.min(g.w / W, g.h / H), ox = (g.w - W * sc) / 2, oy = (g.h - H * sc) / 2;
+    return ubHit(x, y, W, H, sc, ox, oy) > 0;
+  });
+})();
+
+const TABS = ["ub", "is", "bk"];
+const PANEL = { ub: "ucte-bir", is: "isik", bk: "bakis" };
+const UPD = { ub: drawUB, is: drawIS, bk: drawBK };
+const RESET = { ub: resetUB, is: resetIS, bk: resetBK };
+let active = "ub";
+function select(name, focus) {
+  active = name;
+  TABS.forEach((t) => {
+    const on = t === name;
+    $(PANEL[t]).hidden = !on;
+    $("tab-" + t).setAttribute("aria-selected", String(on));
+    $("tab-" + t).tabIndex = on ? 0 : -1;
+  });
+  if (focus) $("tab-" + name).focus();
+  UPD[name]();
+}
+TABS.forEach((t, i) => {
+  $("tab-" + t).addEventListener("click", () => select(t));
+  $("tab-" + t).addEventListener("keydown", (e) => {
+    const j = e.key === "ArrowRight" ? (i + 1) % TABS.length : e.key === "ArrowLeft" ? (i + TABS.length - 1) % TABS.length : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+    if (j !== null) { e.preventDefault(); select(TABS[j], true); }
+  });
+});
+window.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, select, textarea, button, [role=tab]") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "r" || e.key === "R") RESET[active]();
+});
+
+const workshop = $("kompozisyon-denge-atolyesi");
+window.AcelyaWorkshopResponse.mount(workshop, {
+  compare({ secim }) {
+    const R = K.workshopBalance(secim, 640, 480);
+    const labels = { move: "Konuyu sola kaydırma", counter: "Solda karşı ağırlık", crop: "Sağdan kırpma" };
+    const rows = Object.entries(R.scores).map(([k, v]) => ({
+      label: labels[k],
+      text: "Denge skoru (öğretim) = " + fmt(v, 3) + (k === R.best ? " · en yüksek" : ""),
+    }));
+    const fb = secim === R.best
+      ? "Seçimin modelde en yüksek denge skorunu veren müdahaleyle örtüşüyor."
+      : "Karşı ağırlık veya konuları sol üçte bire taşımak centroidi denge bölgelerine çeker; kırpma kadrajı daraltır ama ağırlık dağılımını aynı bırakır (modelde cezalandırılır).";
+    return [...rows, { label: "Başlangıç senaryosu", text: "Centroid x ≈ 0,78W; denge skoru " + fmt(R.base.balance, 3) + "." }, { label: "Tahmininle karşılaştır", text: fb }];
+  },
+});
+workshop.querySelector("[data-open-lab]").addEventListener("click", () => { select("ub"); $("ucte-bir").scrollIntoView({ behavior: "smooth" }); });
+
+let raf = 0;
+const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => UPD[active]()); };
+const ro = new ResizeObserver(redraw);
+document.querySelectorAll("canvas.gk-canvas").forEach((c) => ro.observe(c));
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+drawUB(); drawIS(); drawBK();
+select("ub");
+})();
+</script>
+</body>
+</html>

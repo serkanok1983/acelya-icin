@@ -188,6 +188,10 @@ akımın kesilip kesilmediğini ve hız ikiye katlanınca ısınma gücünü sı
 Faz Diyagramları’nda erime ve kaynama platolarının süre oranını, Kromatografi’de
 kolonu uzatmanın çözünürlüğe yetip yetmeyeceğini, Kozmoloji’de ise aynı gökada
 tayfında Hα kaymasını ve arka plan sıcaklığını tahmin edebilirsin.
+Ötegezegenler’de Dünya ve Jüpiter geçiş derinliklerini, Paleontoloji’de yaygın
+ve nadir türün son görünüşünü, Etik’te makas ile köprü ikilemini, Felsefenin
+Doğası’nda kavramsal soruyu, Görsel Kompozisyon’da denge müdahalesini
+tahmin edip laboratuvarla karşılaştırabilirsin.
 
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 

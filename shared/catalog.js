@@ -1769,6 +1769,32 @@ window.ACELYA_CATALOG = {
       ]
     }
   },
+  "etik-ve-ahlak-felsefesi": {
+    "title": "Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem",
+    "tagline": "Belediye planı, kapıdaki katil ve tramvay makası aynı sayfada: toplam fayda, evrensellik sınavı ve altın orta yan yana; hangi kuramın kazandığını ilan etmiyor, sen kaydırıcı ve vakalarla görüyorsun.",
+    "field": "Felsefe ve Mantık",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Sonuççuluk",
+      "Utilitarizm",
+      "Ödev etiği",
+      "Azim (maxim)",
+      "Erdem etiği",
+      "Altın orta",
+      "Kişiyi araç olarak kullanma"
+    ],
+    "workshop": {
+      "anchor": "vagon-ikilemi-atolyesi",
+      "title": "Vagon ikilemi atölyesi: makas ve köprü",
+      "summary": "Makas ve köprü vagon senaryolarında sonuççu ile ödevci eğilimlerin nasıl ayrıldığını seç; gerekçeni kuramlarla karşılaştır.",
+      "concepts": [
+        "Sonuççuluk",
+        "Ödev etiği",
+        "Erdem"
+      ]
+    }
+  },
   "etimoloji-ve-dil-aileleri": {
     "title": "Etimoloji ve Dil Aileleri: Benzerlik Değil Düzen",
     "tagline": "İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu benzerlikten değil, sözcükten sözcüğe yinelenen ses denkliklerinden bilir; rastlantının payını da hesaplayabilir.",
@@ -1850,6 +1876,32 @@ window.ACELYA_CATALOG = {
         "Gizli ısı",
         "Erime platosu",
         "Kaynama platosu"
+      ]
+    }
+  },
+  "felsefenin-dogasi": {
+    "title": "Felsefenin Doğası: Soru, Argüman ve Bilme Türleri",
+    "tagline": "Felsefe yalnızca büyük sorular sormaz: hangi sorunun ölçüm, hangisinin kavram işi olduğunu ayırır, öncül ile sonucu kurar ve Kant'ın öğretim ızgarasında bilgi türlerini yerleştirir.",
+    "field": "Felsefe ve Mantık",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Ampirik soru",
+      "Kavramsal (felsefi) soru",
+      "Geçerlilik",
+      "Sağlamlık",
+      "Sonucu doğrulama",
+      "A priori",
+      "Analitik önerme"
+    ],
+    "workshop": {
+      "anchor": "felsefi-soru-atolyesi",
+      "title": "Hangi soru en açık biçimde felsefi (kavramsal)?",
+      "summary": "Üç aday sorudan hangisinin kavramsal/felsefi olduğunu seç; ampirik laboratuvar sorusundan ve sözel tanımdan ayır.",
+      "concepts": [
+        "Soru türleri",
+        "Argüman anatomisi",
+        "Bilme ızgarası"
       ]
     }
   },
@@ -2272,6 +2324,32 @@ window.ACELYA_CATALOG = {
       "Işık konisi",
       "Hızlılık (φ)"
     ]
+  },
+  "gorsel-sanatlar-ve-kompozisyon": {
+    "title": "Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri",
+    "tagline": "Tuvalde nereye baktığını, ışığın formu nasıl okuttuğunu ve çizgilerin gözü nereye taşıdığını ölçmek için üç öğretim göstergesi kullan: ağırlık merkezi, Lambert gölge modeli ve bakış hizası.",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Üçler kuralı",
+      "Ağırlıklı centroid",
+      "Denge skoru (öğretim)",
+      "Chiaroscuro",
+      "Lambert yansıması",
+      "Rehberlik gücü (öğretim)",
+      "Bakış hattı"
+    ],
+    "workshop": {
+      "anchor": "kompozisyon-denge-atolyesi",
+      "title": "Kompozisyon denge atölyesi",
+      "summary": "Sağa yığılmış bir kompozisyonda dengeyi en çok hangi müdahalenin (kaydırma, karşı ağırlık, kırpma) düzelteceğini tahmin et ve öğretim skorlarıyla karşılaştır.",
+      "concepts": [
+        "Üçler kuralı",
+        "Chiaroscuro",
+        "Bakış hattı"
+      ]
+    }
   },
   "grup-teorisi": {
     "title": "Grup Teorisi: Simetrinin Dil Bilgisi",
@@ -4283,6 +4361,32 @@ window.ACELYA_CATALOG = {
       "Tevil"
     ]
   },
+  "otegezegenler-ve-yasanabilir-bolge": {
+    "title": "Ötegezegenler: Geçiş, Hız ve Yaşanabilir Bölge",
+    "tagline": "Dünya ölçeğinde bir geçiş ~84 ppm derinlikte, Güneş benzeri yıldızın radyal hız salınımı ise ~0,09 m/s mertebesindedir. Geçiş derinliği δ, radyal hız K ve denge sıcaklığı Teq ile yaşanabilir kuşağı üç laboratuvarda birleştirin.",
+    "field": "Yer ve Uzay",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Ötegezegen (exoplanet)",
+      "Geçiş derinliği (δ)",
+      "Radyal hız genliği (K)",
+      "Mp sin i",
+      "Denge sıcaklığı (Teq)",
+      "Bond albedosu (A)",
+      "Yaşanabilir kuşak (habitable zone)"
+    ],
+    "workshop": {
+      "anchor": "gecis-derinligi-atolyesi",
+      "title": "Güneş benzeri yıldızda Dünya ve Jüpiter geçiş derinlikleri",
+      "summary": "Güneş benzeri bir yıldız önünden geçen Dünya ve Jüpiter ölçekli gezegenlerin geçiş derinliğini ppm ve yüzde olarak tahmin edip laboratuvarla karşılaştır.",
+      "concepts": [
+        "Geçiş derinliği",
+        "Radyal hız",
+        "Yaşanabilir kuşak"
+      ]
+    }
+  },
   "otomotiv-muhendisligi": {
     "title": "Otomotiv Mühendisliği: Pistondan Tekerleğe, Tekerlekten Yola",
     "tagline": "Pistonun gidip gelişi nasıl dönüşe, dönüş çekiş kuvvetine, kuvvet hıza ve durma mesafesine dönüşür? Krank-biyeli, Otto çevrimini, vitesi, freni ve virajı üç sekmede ölç, formülle karşılaştır.",
@@ -4358,6 +4462,32 @@ window.ACELYA_CATALOG = {
         "Nash dengesi",
         "En iyi yanıt",
         "Kazanç matrisi"
+      ]
+    }
+  },
+  "paleontoloji-ve-fosil-kaydi": {
+    "title": "Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş",
+    "tagline": "Fosil kaydı yaşamın defteri değil, yırtık bir örneklemdir: korunma şansı, tabaka sırası ve radyometrik sınırlar bir araya gelince zaman çizelgesi nasıl kurulur?",
+    "field": "Biyoloji",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Biostratigrafi",
+      "Fauna ardışıklığı",
+      "Bracket (yaş sınırlama)",
+      "Signor–Lipps etkisi",
+      "GSSP",
+      "Ma",
+      "Korunma olasılığı (p)"
+    ],
+    "workshop": {
+      "anchor": "fosil-son-gorunus-atolyesi",
+      "title": "Son görünüş: yaygın mı, nadir tür mü daha kademeli kaybolur?",
+      "summary": "Aynı yok oluş ufkunda yaygın ve nadir türün son görünüşünün hangisinin daha kademeli görüneceğini tahmin et; Signor–Lipps gecikmesini ölç.",
+      "concepts": [
+        "Fosil örnekleme",
+        "Signor–Lipps",
+        "Kitlesel yok oluş"
       ]
     }
   },

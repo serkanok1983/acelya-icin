@@ -199,6 +199,14 @@
       "Kaynak bağımsızlığı"
     ]
   },
+  "etik-ve-ahlak-felsefesi": {
+    "summary": "Makas ve köprü vagon senaryolarında sonuççu ile ödevci eğilimlerin nasıl ayrıldığını seç; gerekçeni kuramlarla karşılaştır.",
+    "concepts": [
+      "Sonuççuluk",
+      "Ödev etiği",
+      "Erdem"
+    ]
+  },
   "etimoloji-ve-dil-aileleri": {
     "summary": "İskele ve istasyon sözcüklerinin başındaki i sesinin kökenini yorumla, iki sözcüğün kaynak dildeki biçimlerini karşılaştır.",
     "concepts": [
@@ -213,6 +221,14 @@
       "Gizli ısı",
       "Erime platosu",
       "Kaynama platosu"
+    ]
+  },
+  "felsefenin-dogasi": {
+    "summary": "Üç aday sorudan hangisinin kavramsal/felsefi olduğunu seç; ampirik laboratuvar sorusundan ve sözel tanımdan ayır.",
+    "concepts": [
+      "Soru türleri",
+      "Argüman anatomisi",
+      "Bilme ızgarası"
     ]
   },
   "film-cozumleme-atolyesi": {
@@ -253,6 +269,14 @@
       "Heterozigot",
       "Koşullu olasılık",
       "Punnett karesi"
+    ]
+  },
+  "gorsel-sanatlar-ve-kompozisyon": {
+    "summary": "Sağa yığılmış bir kompozisyonda dengeyi en çok hangi müdahalenin (kaydırma, karşı ağırlık, kırpma) düzelteceğini tahmin et ve öğretim skorlarıyla karşılaştır.",
+    "concepts": [
+      "Üçler kuralı",
+      "Chiaroscuro",
+      "Bakış hattı"
     ]
   },
   "isletim-sistemleri-ve-linux": {
@@ -431,12 +455,28 @@
       "Gelgit periyodu"
     ]
   },
+  "otegezegenler-ve-yasanabilir-bolge": {
+    "summary": "Güneş benzeri bir yıldız önünden geçen Dünya ve Jüpiter ölçekli gezegenlerin geçiş derinliğini ppm ve yüzde olarak tahmin edip laboratuvarla karşılaştır.",
+    "concepts": [
+      "Geçiş derinliği",
+      "Radyal hız",
+      "Yaşanabilir kuşak"
+    ]
+  },
   "oyun-kurami": {
     "summary": "Katalog hazırlama bedeli değişince iki kütüphanenin kararlarını tahmin et ve iki kazanç tablosundaki dengeleri karşılaştır.",
     "concepts": [
       "Nash dengesi",
       "En iyi yanıt",
       "Kazanç matrisi"
+    ]
+  },
+  "paleontoloji-ve-fosil-kaydi": {
+    "summary": "Aynı yok oluş ufkunda yaygın ve nadir türün son görünüşünün hangisinin daha kademeli görüneceğini tahmin et; Signor–Lipps gecikmesini ölç.",
+    "concepts": [
+      "Fosil örnekleme",
+      "Signor–Lipps",
+      "Kitlesel yok oluş"
     ]
   },
   "perspektif-ve-simetri": {

@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş</title>
+  <meta name="description" content="Fosil kaydı neden eksiktir? Tabakalar nasıl sıralanır ve kül yataklarıyla yaş sınırlanır? Kitlesel yok oluşlar stratigrafide nasıl okunur?">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+  <style>
+    .pf-strat figcaption { max-width: 52ch; }
+    body.app-page .pf-strat canvas { min-height: 220px; aspect-ratio: 0.55; }
+    .pf-theory { font-size: 0.88rem; color: var(--text-muted); margin: 0.25rem 0 0; }
+    .lesson-metrics div[data-theory] dd:last-child { font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body class="app-page" data-page="paleontoloji-ve-fosil-kaydi">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş</h1>
+      <p>Fosiller yaşamın tarihini yazmış bir defterdir; ancak defter yırtık, sayfalar eksik ve yazı silinmiştir. Bu sayfada örnekleme olasılığını, tabakalar arası yaş sıkıştırmasını ve yok oluş imzalarını ölçüyle kuramsal değerin yanında okursunuz.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#ornekleme">Fosil örnekleme ve bulunma olasılığı</a>
+      <a href="#tarihleme">Tabaka yaşı ve göreli sıralama</a>
+      <a href="#yokolus">Kitlesel yok oluş imzası</a>
+      <a href="#fosil-son-gorunus-atolyesi">Son görünüş atölyesi</a>
+    </nav>
+
+    <section id="ornekleme" class="lesson-lab" aria-labelledby="ornekleme-title">
+      <h2 id="ornekleme-title">Fosil örnekleme ve bulunma olasılığı</h2>
+      <p>Bir zaman diliminde <var>N</var> birey varsa ve her bireyin korunma olasılığı <var>p</var> ise, o dilimde en az bir fosil bulma olasılığı <var>1 − (1 − p)<sup>N</sup></var> olur. Beklenen bulgu sayısı <var>E = N·p</var>dır (bağımsız Bernoulli denemeleri; yeniden işleme yok).</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="ornekleme-N">Tür başına bolluk <var>N</var></label>
+            <span data-setting="N" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="N" id="ornekleme-N" min="10" max="10000" step="10" value="200">
+          </div>
+          <div>
+            <label for="ornekleme-p">Korunma olasılığı <var>p</var></label>
+            <span data-setting="p" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="p" id="ornekleme-p" min="0.001" max="0.2" step="0.001" value="0.02">
+          </div>
+          <div>
+            <label for="ornekleme-H">Ufuk (tabaka) sayısı <var>H</var></label>
+            <span data-setting="H" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="H" id="ornekleme-H" min="5" max="40" step="1" value="20">
+          </div>
+          <div>
+            <label for="ornekleme-seed">Benzetim tohumu</label>
+            <span data-setting="seed" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="seed" id="ornekleme-seed" min="1" max="9999" step="1" value="42">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Beklenen bulgu / ufuk <var>E</var></dt><dd data-result>—</dd><dd class="pf-theory" data-theory>—</dd></div>
+            <div><dt>En az bir bulgu olasılığı</dt><dd data-result>—</dd><dd class="pf-theory" data-theory>—</dd></div>
+            <div><dt>Yaygın tür: son bulgu gecikmesi (ufuk)</dt><dd data-result>—</dd><dd class="pf-theory" data-theory>—</dd></div>
+            <div><dt>Nadir tür: son bulgu gecikmesi (ufuk)</dt><dd data-result>—</dd><dd class="pf-theory" data-theory>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Beklenen bulgu ve en az bir bulgu olasılığı (<var>N</var> ve <var>p</var> ile).</figcaption>
+          </figure>
+          <figure class="pf-strat">
+            <canvas id="ornekleme-canvas" aria-hidden="true"></canvas>
+            <figcaption>Stratigrafik sütun: yukarı genç, aşağı eski. Sol sütunda yaygın (<var>N</var>), sağda nadir (<var>N</var>/10) türün fosil noktaları; kırmızı çizgi gerçek yok oluş ufku.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Ufuk tablosu</summary>
+            <table aria-label="Fosil örnekleme ufukları">
+              <thead><tr><th scope="col">Ufuk</th><th scope="col">Yaygın bulgu</th><th scope="col">Nadir bulgu</th><th scope="col">Yaşayan (sim.)</th></tr></thead>
+              <tbody id="ornekleme-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Bağımsız Bernoulli bulguları; biyoturbasyon, yeniden işleme ve taşınma yok. Signor–Lipps gecikmesi, sabit <var>N</var> ve <var>p</var> ile 500 yinelemedeki ortalama son-görünüş farkıdır (öğretim).</p>
+    </section>
+
+    <section id="tarihleme" class="lesson-lab" aria-labelledby="tarihleme-title">
+      <h2 id="tarihleme-title">Tabaka yaşı ve göreli sıralama</h2>
+      <p>İki tarihlenmiş kül yatağı arasına sıkışan bir fosilli tabakanın yaşı, göreli konumuyla tahmin edilir. Tam radyometrik yaşlandırma için <a href="derin-zaman-ve-radyometrik-tarihleme.html">Derin Zaman ve Radyometrik Tarihleme</a> sayfasına bakın; burada yalnızca yaş sınırlama ve kısa bir <sup>40</sup>K–<sup>40</sup>Ar öğretim eğrisi vardır.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="tarihleme-Tolder">Alt kül yaşı <var>T</var><sub>eski</sub></label>
+            <span data-setting="Tolder" data-unit="Ma" aria-hidden="true"></span>
+            <input type="range" name="Tolder" id="tarihleme-Tolder" min="50" max="500" step="1" value="252">
+          </div>
+          <div>
+            <label for="tarihleme-Tyounger">Üst kül yaşı <var>T</var><sub>genç</sub></label>
+            <span data-setting="Tyounger" data-unit="Ma" aria-hidden="true"></span>
+            <input type="range" name="Tyounger" id="tarihleme-Tyounger" min="0" max="400" step="1" value="248">
+          </div>
+          <div>
+            <label for="tarihleme-frac">Fosilin göreli konumu (0 = alt kül, 1 = üst kül)</label>
+            <span data-setting="frac" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="frac" id="tarihleme-frac" min="0" max="1" step="0.01" value="0.45">
+          </div>
+          <div>
+            <label for="tarihleme-ageK">Kayaç yaşı (radyometrik örnek)</label>
+            <span data-setting="ageK" data-unit="Ma" aria-hidden="true"></span>
+            <input type="range" name="ageK" id="tarihleme-ageK" min="0" max="500" step="1" value="252">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Yaş aralığı (sınırlama)</dt><dd data-result>—</dd></div>
+            <div><dt>Doğrusal aralık yaşı</dt><dd data-result>—</dd></div>
+            <div><dt>Kalan ebeveyn oranı <sup>40</sup>K</dt><dd data-result>—</dd></div>
+            <div><dt>Kuramsal kalan oran</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Üst: kesitte kül–fosil–kül sırası. Alt: <sup>40</sup>K ebeveyn kesri (yarı ömür öğretim değeri 1 248 Ma, NNDC).</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Yaş–oran tablosu</summary>
+            <table aria-label="K–Ar öğretim eğrisi">
+              <thead><tr><th scope="col">Yaş / Ma</th><th scope="col">Kalan <sup>40</sup>K</th><th scope="col">Kuramsal</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Tortul fosiller doğrudan tarihlenemez; yaşlar magmatik birimlerle sınırlanır (USGS). Doğrusal enterpolasyon öğretim içindir; gerçek birikim hızları değişir.</p>
+    </section>
+
+    <section id="yokolus" class="lesson-lab" aria-labelledby="yokolus-title">
+      <h2 id="yokolus-title">Kitlesel yok oluş imzası</h2>
+      <p>Arka plan yok oluş oranı <var>b</var> ile sınırda ek bir darbe <var>f</var>; hayatta kalan pay ve çeşitlilik eğrisi. Hazır ayarlar öğretim derecesi kayıplardır (tam sayım değil).</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="yokolus-preset">Hazır sınır</label>
+            <select name="preset" id="yokolus-preset">
+              <option value="custom">Özel</option>
+              <option value="pt" selected>Permiyen–Triyas (öğretim ~%90)</option>
+              <option value="kpg">Kretase–Paleojen (öğretim ~%75)</option>
+            </select>
+          </div>
+          <div>
+            <label for="yokolus-b">Arka plan yok oluş oranı <var>b</var> / ufuk</label>
+            <span data-setting="b" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="b" id="yokolus-b" min="0" max="0.15" step="0.005" value="0.02">
+          </div>
+          <div>
+            <label for="yokolus-f">Sınırda ek kayıp payı <var>f</var></label>
+            <span data-setting="f" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="f" id="yokolus-f" min="0" max="0.95" step="0.01" value="0.9">
+          </div>
+          <div>
+            <label for="yokolus-steps">Ufuk sayısı</label>
+            <span data-setting="steps" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="steps" id="yokolus-steps" min="20" max="80" step="2" value="40">
+          </div>
+          <div class="lesson-check">
+            <label for="yokolus-smear">Signor–Lipps yayılımı (fosil kaydı)</label>
+            <input type="checkbox" name="smear" id="yokolus-smear" value="1">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Hayatta kalan pay (sınır sonrası)</dt><dd data-result>—</dd></div>
+            <div><dt>Ölçülen çeşitlilik düşüşü</dt><dd data-result>—</dd></div>
+            <div><dt>Kuramsal düşüş (gerçek model)</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turkuaz: gerçek çeşitlilik modeli. Turuncu: fosil kaydının gördüğü (isteğe bağlı Signor–Lipps yumuşatması).</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Çeşitlilik tablosu</summary>
+            <table aria-label="Çeşitlilik zaman serisi">
+              <thead><tr><th scope="col">Ufuk</th><th scope="col">Gerçek</th><th scope="col">Kayıt</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Tek ufuklu darbe modeli; coğrafi heterojenlik ve tür tanımı belirsizliği yok. Oranlar derleme ders kitabı düzenindedir.</p>
+    </section>
+
+    <section class="workshop-response" id="fosil-son-gorunus-atolyesi" data-lesson-workshop aria-labelledby="fosil-atolye-baslik">
+      <h2 id="fosil-atolye-baslik">Son görünüş: yaygın mı, nadir tür mü daha kademeli kaybolur?</h2>
+      <p>Aynı gerçek yok oluş ufkunda <var>N</var> = 2 000 (yaygın) ile <var>N</var> = 20 (nadir) türü, <var>p</var> = 0,02 ve 20 ufukla 300 kez benzetildi. Son fosil ufku ile gerçek ufuk arasındaki farkı düşünün.</p>
+      <form>
+        <label for="fosil-atolye-secim">Fosil kaydına göre hangi türün son görünüşü gerçek sınıra daha uzak (daha kademeli yok oluş izlenimi)?</label>
+        <select id="fosil-atolye-secim" name="secim" data-answer-label="Tahminin" required>
+          <option value="">Bir seçenek seçin</option>
+          <option value="yaygın">Yaygın tür</option>
+          <option value="nadir">Nadir tür</option>
+          <option value="esit">İkisinde de ortalama gecikme aynı</option>
+        </select>
+        <label for="fosil-atolye-gerekce">Neden? (örnekleme olasılığı ve <var>1 − (1 − p)<sup>N</sup></var> düşünün)</label>
+        <textarea id="fosil-atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçeniz" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve karşılaştır</button>
+      </form>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Fosil kaydı neden yanlı?</h3>
+      <p>Korunma, gömülme ve keşif şansına bağlıdır. Nadir türlerde ufuk başına bulgu olasılığı düşük olduğundan son fosil, gerçek yok oluştan önceye düşer; bu Signor–Lipps etkisinin özüdür.</p>
+      <h3>Yaş hem göreli hem mutlak</h3>
+      <p>Tabakaların sırası Steno ilkeleriyle okunur; mutlak yaşlar magmatik saatlerle bağlanır. Stratigrafi komisyonu (ICS) sınırları GSSP düzlemleriyle tanımlar.</p>
+      <h3>Yok oluş tek çizgi değildir</h3>
+      <p>Kayıt ani bir sıçrama gösterebilir veya yumuşatılmış bir düşüş; ikisi de örnekleme ve çözünürlükle ilgili olabilir.</p>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="derin-zaman-ve-radyometrik-tarihleme.html">Derin Zaman ve Radyometrik Tarihleme</a></li>
+        <li><a href="dogal-secilim.html">Doğal Seçilim</a></li>
+        <li><a href="populasyon-genetigi.html">Populasyon Genetiği</a></li>
+        <li><a href="nufus-ekolojisi.html">Nüfus Ekolojisi</a></li>
+        <li><a href="levha-tektonigi.html">Levha Tektoniği</a></li>
+        <li><a href="kozmoloji-ve-evrenin-genislemesi.html">Kozmoloji ve Evrenin Genişlemesi</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://stratigraphy.org/">Stratigraphy.org · ICS jeolojik zaman çizelgesi</a></li>
+        <li><a href="https://pubs.usgs.gov/gip/geotime/">USGS · Jeolojik zaman ve tarihleme</a></li>
+        <li><a href="https://pubs.usgs.gov/gip/geotime/radiometric.html">USGS · Radyometrik tarihleme özeti</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    /* KERNEL-BEGIN */
+    (function () {
+      const HALF_K40_MA = 1248;
+      const LAMBDA_K40 = Math.LN2 / HALF_K40_MA;
+      const PRESETS = Object.freeze({
+        pt: Object.freeze({ f: 0.9, b: 0.02, label: "Permiyen–Triyas" }),
+        kpg: Object.freeze({ f: 0.75, b: 0.015, label: "Kretase–Paleojen" }),
+        custom: Object.freeze({ f: null, b: null, label: "Özel" }),
+      });
+
+      function rng(seed) {
+        let a = (seed >>> 0) || 1;
+        return function () {
+          a = (a + 0x6d2b79f5) >>> 0;
+          let t = a;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function clamp(x, lo, hi) {
+        return Math.min(hi, Math.max(lo, x));
+      }
+
+      function expectedFinds(N, p) {
+        if (!(N > 0) || !(p >= 0) || !(p <= 1)) throw new RangeError("N ve p geçersiz");
+        return N * p;
+      }
+
+      function probAtLeastOne(N, p) {
+        if (p <= 0) return 0;
+        if (p >= 1) return 1;
+        return 1 - (1 - p) ** N;
+      }
+
+      function horizonFind(r, N, p) {
+        if (p <= 0) return false;
+        if (p >= 1) return true;
+        for (let i = 0; i < N; i++) if (r() < p) return true;
+        return false;
+      }
+
+      function simulateColumn(N, p, H, seed, extIndex) {
+        const r = rng(seed);
+        const ext = extIndex == null ? 0 : clamp(Math.round(extIndex), 0, H - 1);
+        const common = [];
+        const rare = [];
+        const Nr = Math.max(1, Math.round(N / 10));
+        for (let i = 0; i < H; i++) {
+          const alive = i > ext;
+          common.push(alive && horizonFind(r, N, p));
+          rare.push(alive && horizonFind(r, Nr, p));
+        }
+        return Object.freeze({ common, rare, extIndex: ext, N, Nr, p, H });
+      }
+
+      function youngestFindHorizon(flags) {
+        for (let i = 0; i < flags.length; i++) if (flags[i]) return i;
+        return null;
+      }
+
+      function signorLippsGap(flags, ext) {
+        const lad = youngestFindHorizon(flags);
+        if (lad == null) return null;
+        const gap = lad - ext - 1;
+        return gap >= 0 ? gap : 0;
+      }
+
+      function meanLag(N, p, H, reps, seed) {
+        const ext = 0;
+        let sumCommon = 0;
+        let sumRare = 0;
+        let nCommon = 0;
+        let nRare = 0;
+        for (let k = 0; k < reps; k++) {
+          const col = simulateColumn(N, p, H, seed + k * 9973, ext);
+          const gc = signorLippsGap(col.common, ext);
+          const gr = signorLippsGap(col.rare, ext);
+          if (gc != null) { sumCommon += gc; nCommon++; }
+          if (gr != null) { sumRare += gr; nRare++; }
+        }
+        return Object.freeze({
+          common: nCommon ? sumCommon / nCommon : null,
+          rare: nRare ? sumRare / nRare : null,
+          reps,
+        });
+      }
+
+      function bracketAge(Tolder, Tyounger, frac) {
+        if (!(Tolder > Tyounger)) throw new RangeError("Teski > Tgenç olmalı");
+        const f = clamp(frac, 0, 1);
+        const age = Tyounger + f * (Tolder - Tyounger);
+        return Object.freeze({
+          Tolder,
+          Tyounger,
+          frac: f,
+          age,
+          span: `${Tyounger} – ${Tolder} Ma`,
+        });
+      }
+
+      function parentFraction(ageMa) {
+        if (!(ageMa >= 0)) throw new RangeError("Yaş negatif olamaz");
+        return Math.exp(-LAMBDA_K40 * ageMa);
+      }
+
+      function decayCurve(ageMa, samples) {
+        const n = Math.max(3, samples | 0);
+        const ages = Array.from({ length: n }, (_, i) => (ageMa * i) / (n - 1));
+        const frac = ages.map(parentFraction);
+        return Object.freeze({ ages, frac, halfLifeMa: HALF_K40_MA, lambda: LAMBDA_K40 });
+      }
+
+      function diversitySeries(steps, b, f, smear) {
+        const S = Math.max(5, steps | 0);
+        const bg = clamp(b, 0, 0.5);
+        const pulse = clamp(f, 0, 0.99);
+        const boundary = Math.floor(S / 2);
+        const trueDiv = [];
+        let D = 1;
+        for (let t = 0; t < S; t++) {
+          if (t === boundary) D *= 1 - pulse;
+          else if (t > 0) D *= 1 - bg;
+          trueDiv.push(D);
+        }
+        let record = trueDiv.slice();
+        if (smear) {
+          const win = 3;
+          record = trueDiv.map((_, i) => {
+            let s = 0;
+            let c = 0;
+            for (let j = Math.max(0, i - win); j <= Math.min(S - 1, i + win); j++) {
+              s += trueDiv[j];
+              c++;
+            }
+            return s / c;
+          });
+        }
+        const before = trueDiv[boundary - 1] ?? trueDiv[0];
+        const after = trueDiv[boundary + 1] ?? trueDiv[boundary];
+        const dropTheory = before > 0 ? 1 - after / before : 0;
+        const recBefore = record[boundary - 1] ?? record[0];
+        const recAfter = record[boundary + 1] ?? record[boundary];
+        const dropRecord = recBefore > 0 ? 1 - recAfter / recBefore : 0;
+        return Object.freeze({
+          trueDiv,
+          record,
+          boundary,
+          survivor: 1 - pulse,
+          dropTheory,
+          dropRecord,
+        });
+      }
+
+      function workshopStats(Ncommon, Nrare, p, H, reps, seed) {
+        const lagC = meanLag(Ncommon, p, H, reps, seed);
+        const lagR = meanLag(Nrare, p, H, reps, seed + 17);
+        return Object.freeze({
+          Ncommon,
+          Nrare,
+          p,
+          H,
+          reps,
+          lagCommon: lagC.common,
+          lagRare: lagR.rare,
+          probCommon: probAtLeastOne(Ncommon, p),
+          probRare: probAtLeastOne(Nrare, p),
+        });
+      }
+
+      Object.defineProperty(window, "PaleontolojiLab", {
+        configurable: false,
+        enumerable: true,
+        writable: false,
+        value: Object.freeze({
+          HALF_K40_MA,
+          LAMBDA_K40,
+          PRESETS,
+          rng,
+          expectedFinds,
+          probAtLeastOne,
+          simulateColumn,
+          youngestFindHorizon,
+          signorLippsGap,
+          meanLag,
+          bracketAge,
+          parentFraction,
+          decayCurve,
+          diversitySeries,
+          workshopStats,
+        }),
+      });
+    })();
+    /* KERNEL-END */
+
+    const { format: f, mount } = window.AcelyaLessonLab;
+    const K = window.PaleontolojiLab;
+
+    function drawStrat(canvas, col) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const theme = getComputedStyle(canvas);
+      const c = (tok) => theme.getPropertyValue(tok).trim();
+      ctx.fillStyle = c("--bg-card");
+      ctx.fillRect(0, 0, w, h);
+      const pad = 12;
+      const colW = (w - pad * 3) / 2;
+      const top = 28;
+      const bottom = h - 20;
+      const row = (bottom - top) / col.H;
+      const drawCol = (x0, flags, tone) => {
+        ctx.fillStyle = c("--bg-input");
+        ctx.fillRect(x0, top, colW, bottom - top);
+        for (let i = 0; i < col.H; i++) {
+          const y = top + i * row;
+          if (i === col.extIndex + 1) {
+            ctx.strokeStyle = c("--danger");
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x0, y + 2);
+            ctx.lineTo(x0 + colW, y + 2);
+            ctx.stroke();
+          }
+          if (flags[i]) {
+            ctx.fillStyle = c(tone);
+            ctx.beginPath();
+            ctx.arc(x0 + colW / 2, y + row / 2, Math.min(6, row * 0.35), 0, 2 * Math.PI);
+            ctx.fill();
+          }
+        }
+      };
+      drawCol(pad, col.common, "--accent");
+      drawCol(pad * 2 + colW, col.rare, "--accent-warm");
+      ctx.fillStyle = c("--text-muted");
+      ctx.font = "11px system-ui";
+      ctx.textAlign = "center";
+      ctx.fillText("Yaygın", pad + colW / 2, 16);
+      ctx.fillText("Nadir", pad * 2 + colW + colW / 2, 16);
+    }
+
+    mount({
+      ornekleme({ N, p, H, seed }) {
+        const n = +N;
+        const prob = +p;
+        const h = +H;
+        const E = K.expectedFinds(n, prob);
+        const Pa = K.probAtLeastOne(n, prob);
+        const col = K.simulateColumn(n, prob, h, +seed, 0);
+        const lag = K.meanLag(n, prob, h, 500, +seed);
+        const pct = (x) => `% ${f(x * 100, 1)}`;
+        const canvas = document.getElementById("ornekleme-canvas");
+        drawStrat(canvas, col);
+        const tbody = document.getElementById("ornekleme-rows");
+        tbody.replaceChildren(...col.common.map((fc, i) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<th scope="row">${i + 1}</th><td>${fc ? "var" : "—"}</td><td>${col.rare[i] ? "var" : "—"}</td><td>${i > col.extIndex ? "evet" : "hayır"}</td>`;
+          return tr;
+        }));
+        const panel = document.getElementById("ornekleme");
+        const th = panel.querySelectorAll("[data-theory]");
+        th[0].textContent = `Kuram: E = ${f(E, 2)}`;
+        th[1].textContent = `Kuram: ${pct(Pa)}`;
+        th[2].textContent = lag.common != null ? `500 yineleme ort.: ${f(lag.common, 2)} ufuk` : "";
+        th[3].textContent = lag.rare != null ? `500 yineleme ort.: ${f(lag.rare, 2)} ufuk` : "";
+        const PaHor = K.probAtLeastOne(n, prob);
+        const probSeries = [PaHor, K.probAtLeastOne(Math.max(1, Math.round(n / 10)), prob), E];
+        return {
+          readouts: [f(E, 2), pct(Pa),
+            lag.common != null ? f(lag.common, 2) : "—",
+            lag.rare != null ? f(lag.rare, 2) : "—"],
+          chart: {
+            axis: "Ölçekli değer",
+            labels: ["P≥1 yaygın", "P≥1 nadir", "E"],
+            series: [{ values: probSeries, tone: "--accent-2" }],
+          },
+          rows: col.common.map((fc, i) => [
+            String(i + 1),
+            fc ? "var" : "—",
+            col.rare[i] ? "var" : "—",
+            i > col.extIndex ? "evet" : "hayır",
+          ]),
+        };
+      },
+
+      tarihleme({ Tolder, Tyounger, frac, ageK }) {
+        const br = K.bracketAge(+Tolder, +Tyounger, +frac);
+        const parent = K.parentFraction(+ageK);
+        const theory = K.parentFraction(+ageK);
+        const curve = K.decayCurve(+Tolder, 9);
+        const pctP = (x) => `% ${f(x * 100, 2)}`;
+        return {
+          readouts: [br.span, `${f(br.age, 1)} Ma`, pctP(parent), pctP(theory)],
+          chart: {
+            axis: "Kalan ⁴⁰K kesri",
+            labels: curve.ages.map((a) => (a === 0 ? "0" : f(a, 0))),
+            series: [{ values: curve.frac, tone: "--accent" }],
+          },
+          rows: curve.ages.map((a, i) => [
+            `${f(a, 1)} Ma`,
+            pctP(curve.frac[i]),
+            pctP(K.parentFraction(a)),
+          ]),
+        };
+      },
+
+      yokolus(inputs) {
+        let b = +inputs.b;
+        let fLoss = +inputs.f;
+        if (inputs.preset && inputs.preset !== "custom" && K.PRESETS[inputs.preset]) {
+          b = K.PRESETS[inputs.preset].b;
+          fLoss = K.PRESETS[inputs.preset].f;
+        }
+        const smear = inputs.smear === "1" || inputs.smear === true;
+        const series = K.diversitySeries(+inputs.steps, b, fLoss, smear);
+        const pct = (x) => `% ${f(x * 100, 1)}`;
+        return {
+          readouts: [
+            `% ${f(series.survivor * 100, 1)}`,
+            pct(series.dropRecord),
+            pct(series.dropTheory),
+          ],
+          chart: {
+            axis: "Göreli çeşitlilik",
+            labels: series.trueDiv.map((_, i) => (i % 5 === 0 ? String(i) : "")),
+            series: [
+              { values: series.trueDiv, tone: "--accent" },
+              { values: series.record, tone: "--accent-warm", dashed: smear },
+            ],
+          },
+          rows: series.trueDiv.map((d, i) => [
+            String(i),
+            f(d, 3),
+            f(series.record[i], 3),
+          ]),
+        };
+      },
+    });
+
+    function refreshStrat() {
+      const form = document.getElementById("ornekleme").querySelector("form");
+      const fd = new FormData(form);
+      const col = K.simulateColumn(+fd.get("N"), +fd.get("p"), +fd.get("H"), +fd.get("seed"), 0);
+      drawStrat(document.getElementById("ornekleme-canvas"), col);
+    }
+    const stratCanvas = document.getElementById("ornekleme-canvas");
+    new ResizeObserver(refreshStrat).observe(stratCanvas);
+    document.getElementById("ornekleme").querySelector("form").addEventListener("input", refreshStrat);
+    refreshStrat();
+
+    document.getElementById("yokolus-preset").addEventListener("change", (ev) => {
+      const key = ev.target.value;
+      if (key === "custom") return;
+      const pr = K.PRESETS[key];
+      const form = ev.target.form;
+      form.elements.b.value = pr.b;
+      form.elements.f.value = pr.f;
+      form.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    const workshop = document.getElementById("fosil-son-gorunus-atolyesi");
+    const WS = K.workshopStats(2000, 20, 0.02, 20, 300, 7);
+    window.AcelyaWorkshopResponse.mount(workshop, {
+      compare({ secim }) {
+        const correct = "nadir";
+        const feedback = [];
+        if (secim !== correct) {
+          feedback.push("Nadir türde ufuk başına en az bir fosil olasılığı çok daha düşük; son kayıt gerçek sınırdan daha erken kesilir ve kayıt daha 'kademeli' görünebilir.");
+        } else {
+          feedback.push("Evet: düşük N, düşük bulunma olasılığı → son görünüş daha erken, saçılma daha geniş.");
+        }
+        return [
+          {
+            label: "Ortalama son-görünüş gecikmesi (ufuk)",
+            text: `Yaygın: ${f(WS.lagCommon, 2)}; nadir: ${f(WS.lagRare, 2)}. Gerçek yok oluş ufkundan geriye doğru ölçülür.`,
+          },
+          {
+            label: "Ufuk başına en az bir fosil olasılığı",
+            text: `Yaygın: % ${f(WS.probCommon * 100, 1)}; nadir: % ${f(WS.probRare * 100, 1)}.`,
+          },
+          {
+            label: "Tahmininiz",
+            text: feedback.join(" "),
+          },
+        ];
+      },
+    });
+  </script>
+</body>
+</html>
