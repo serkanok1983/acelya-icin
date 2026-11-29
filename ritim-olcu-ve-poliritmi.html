@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü</title>
+<meta name="description" content="Ölçüde payda notası vuruşu belirler: bir ölçünün süresini, vuruş süresini ve 9/8 aksak gruplarını hesapla; poliritmide iki nabızın birlikte vurduğu döngüyü LCM ile bul. Sessiz de okunur; tıklama ile kısa tık sesi.">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
+<script src="shared/app.js"></script>
+<style>
+.ro-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
+.ro-tabs button{flex:1 1 140px;padding:13px 8px;font:inherit;font-size:.86rem;min-height:44px}
+.ro-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
+.ro-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:20px;align-items:start;margin-bottom:22px}
+.ro-grid>div{min-width:0}
+.ro-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:15px;min-width:0}
+.ro-panel h2,.ro-plate h2{font-size:1.02rem;margin:0}
+.ro-field{display:grid;gap:7px}
+.ro-field label{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.ro-field output{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro-field input[type=range],.ro-field select{width:100%;min-width:0;font:inherit;box-sizing:border-box}
+.ro-field select{padding:9px 10px}
+.ro-row{display:flex;gap:8px;flex-wrap:wrap}
+.ro-row button{padding:9px 12px;min-height:44px;font:inherit;font-size:.83rem}
+.ro-row button.is-stop{border-color:var(--accent-warm)!important}
+.ro-note,.ro-limit{font-size:.84rem;line-height:1.75;margin:0}
+.ro-formula{padding:13px;background:var(--bg-input);border-radius:8px;line-height:1.9;font-size:.88rem;overflow-wrap:anywhere}
+.ro-plate{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.ro-plate h2{padding:13px 16px;border-bottom:1px solid var(--border)}
+body.app-page canvas.ro-canvas{display:block;width:100%;height:auto;aspect-ratio:2.4;border:0;border-radius:0;touch-action:pan-y}
+body.app-page canvas.ro-canvas.is-tall{aspect-ratio:1.6}
+.ro-caption{padding:10px 16px;font-size:.77rem;line-height:1.65;color:var(--text-muted);margin:0}
+.ro-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.ro-stat{border:1px solid var(--border);background:var(--bg-card);border-radius:9px;padding:12px;min-width:0}
+.ro-stat small{display:block;color:var(--text-muted);font-size:.76rem;line-height:1.55}
+.ro-stat strong{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:6px}
+.ro-stat.is-key strong{color:var(--accent-warm)}
+.ro-status{border-left:3px solid var(--accent);background:var(--bg-card);padding:12px 16px;font-size:.86rem;line-height:1.8;margin:0 0 14px}
+.ro-sound{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:12px 16px;margin:18px 0 0}
+.ro-sound p{margin:0;font-size:.82rem;line-height:1.6;color:var(--text-muted);grid-column:1/-1}
+.ro-neighbors{margin:12px 0 20px;font-size:.85rem;line-height:1.8}
+.ro-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
+.ro-sources summary{cursor:pointer;color:var(--accent);min-height:32px}
+.workshop-response{margin:28px 0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .ro-grid{grid-template-columns:1fr}
+ .ro-panel{padding:16px}
+ .ro-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:42%}
+ .ro-stats{grid-template-columns:1fr 1fr}
+ body.app-page canvas.ro-canvas{aspect-ratio:1.5}
+ .ro-sound{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="app-page" data-page="ritim-olcu-ve-poliritmi">
+<main class="app-content">
+<h1>Ritim, Ölçü ve Döngü</h1>
+<p class="hint">Zaman imzası (4/4, 9/8…) bir ölçüde kaç vuruş olduğunu ve hangi notanın vuruşu taşıdığını yazar; tempo (BPM) o vuruşun ne kadar sürdüğünü verir. Bu sayfada bir ölçünün süresini hesaplar, 9/8’in farklı aksak gruplarını karşılaştırır ve iki ayrı nabız döngüsünün ne zaman üst üste geldiğini poliritmiyle okursun. Her şey sessiz de anlaşılır; dinletmek için düğmeye basman yeterli.</p>
+
+<div class="ro-neighbors" aria-label="Komşu sayfalar">
+<a href="muzik-kurami-ve-akort.html">Müzik Kuramı ve Akort</a> ·
+<a href="fourier-ses.html">Fourier ve Ses</a> ·
+<a href="aruz-ve-hece-olcusu.html">Aruz ve Hece Ölçüsü</a> ·
+<a href="sinemada-ses-ve-film-muzigi.html">Sinemada Ses ve Film Müziği</a>
+</div>
+
+<div class="ro-sound" aria-label="Ses denetimi">
+<div class="ro-field"><label for="vol">Ses düzeyi <output id="volOut">35 %</output></label><input type="range" id="vol" min="0" max="100" step="5" value="35"></div>
+<div class="ro-row"><button type="button" class="app-btn-ghost is-stop" id="stopAll">Sesi durdur</button></div>
+<p id="soundStatus" role="status" aria-live="polite">Ses kapalı. Dinletme yalnızca düğmeye bastığında başlar; en yüksek düzey sınırlıdır. Esc tuşu sesi keser.</p>
+</div>
+
+<div class="ro-tabs" role="tablist" aria-label="Ritim bölümleri">
+<button type="button" class="app-btn-ghost" id="tab-olcu" role="tab" aria-controls="olcu" aria-selected="true" tabindex="0">01 · Ölçü ve tempo</button>
+<button type="button" class="app-btn-ghost" id="tab-aksak" role="tab" aria-controls="aksak" aria-selected="false" tabindex="-1">02 · 9/8 ve aksak</button>
+<button type="button" class="app-btn-ghost" id="tab-poliritmi" role="tab" aria-controls="poliritmi" aria-selected="false" tabindex="-1">03 · Poliritmi</button>
+</div>
+
+<section id="olcu" role="tabpanel" aria-labelledby="tab-olcu">
+<div class="ro-grid"><div>
+<div class="ro-plate"><h2>Bir ölçü: vuruş kutuları</h2>
+<canvas class="ro-canvas" id="olcuCanvas" role="img" aria-label="Seçilen ölçüde bir ölçülük vuruş kutuları; her kutu bir vuruşu temsil eder"></canvas>
+<p class="ro-caption">Her kutu bir vuruş. Birinci vuruş vurgulu çizilir. Pay (üst sayı) ölçüdeki vuruş sayısı; payda hangi notanın bir vuruşu taşıdığını belirler (bu sayfada payda = vuruş notası).</p></div>
+<div class="ro-stats" aria-live="polite">
+<div class="ro-stat is-key"><small>Ölçü süresi</small><strong id="olcuBar">—</strong></div>
+<div class="ro-stat"><small>Vuruş süresi</small><strong id="olcuBeat">—</strong></div>
+<div class="ro-stat"><small>Zaman imzası</small><strong id="olcuSig">—</strong></div>
+</div>
+<p class="ro-status" id="olcuStatus" role="status"></p>
+</div>
+<aside class="ro-panel"><h2>Ölçü kurmak</h2>
+<div class="ro-field"><label for="olcuN">Vuruş sayısı (pay) <output id="olcuNOut">4</output></label><input type="range" id="olcuN" min="2" max="12" step="1" value="4"></div>
+<div class="ro-field"><label for="olcuUnit">Vuruş notası (payda)</label>
+<select id="olcuUnit"><option value="2">2 (yarım nota)</option><option value="4" selected>4 (dörtlük)</option><option value="8">8 (sekizlik)</option><option value="16">16 (onaltılık)</option></select></div>
+<div class="ro-field"><label for="olcuBpm">Tempo (BPM) <output id="olcuBpmOut">96</output></label><input type="range" id="olcuBpm" min="40" max="200" step="1" value="96"></div>
+<div class="ro-row"><button type="button" class="app-btn-ghost" id="olcuReset">Sıfırla</button></div>
+<div class="ro-formula">BPM: dörtlük başına dakikadaki vuruş sayısı (metronom gösterimi).<br>Vuruş süresi = (60 / BPM) · (4 / payda) s<br>Ölçü süresi = pay · vuruş süresi</div>
+<p class="ro-note ro-limit">Basit ölçü modeli: her vuruş eşit; noktalı, bağ ve aksan dışarıda. 6/8 gibi bileşik ölçülerde yorum farklı olabilir; burada pay kadar sekizlik vuruş sayılır.</p>
+</aside></div>
+</section>
+
+<section id="aksak" role="tabpanel" aria-labelledby="tab-aksak" hidden>
+<div class="ro-grid"><div>
+<div class="ro-plate"><h2>9/8 aksan çizgisi</h2>
+<canvas class="ro-canvas is-tall" id="aksakCanvas" role="img" aria-label="Dokuz sekizlikten oluşan aksan zaman çizgisi; grup başları vurgulu"></canvas>
+<p class="ro-caption">Her ince çizgi bir sekizlik. Kalın çizgi grup başındaki vurgu. Tüm kalıplar toplamda 9 sekizlik eder; fark, vurguların nereye düştüğüdür.</p></div>
+<div class="ro-stats" aria-live="polite">
+<div class="ro-stat is-key"><small>Grup dizisi</small><strong id="aksakGroups">—</strong></div>
+<div class="ro-stat"><small>Öğretim sınıfı</small><strong id="aksakClass">—</strong></div>
+<div class="ro-stat"><small>Toplam sekizlik</small><strong id="aksakSum">9</strong></div>
+</div>
+<p class="ro-status" id="aksakStatus" role="status"></p>
+</div>
+<aside class="ro-panel"><h2>Grup seç</h2>
+<div class="ro-field"><label for="aksakPreset">Hazır 9/8 dizilimi</label>
+<select id="aksakPreset">
+<option value="2+2+2+3">2 + 2 + 2 + 3</option>
+<option value="3+2+2+2" selected>3 + 2 + 2 + 2</option>
+<option value="2+3+2+2">2 + 3 + 2 + 2</option>
+<option value="3+3+3">3 + 3 + 3 (düz)</option>
+</select></div>
+<div class="ro-formula">Bu sayfada <b>aksak</b>: gruplardan en az biri 3 birimlik ve düzen <b>3+3+3</b> değil.<br><b>Düz 9/8</b>: 3+3+3 — üç eşit vuruşlu grup (öğretim tanımı: aksak değil).<br>Hepsi 9 sekizlik toplar; aksan döngüsü farklıdır.</div>
+<p class="ro-note ro-limit">Türk halk ve klasik müziğinde 9/8 çok yaygındır; notada yazım tek, vurgu söyleyene aittir. Burada sekizlikler eşit uzunlukta sayılır.</p>
+</aside></div>
+</section>
+
+<section id="poliritmi" role="tabpanel" aria-labelledby="tab-poliritmi" hidden>
+<div class="ro-grid"><div>
+<div class="ro-plate"><h2>İki nabız: üst üste gelme</h2>
+<canvas class="ro-canvas is-tall" id="poliCanvas" role="img" aria-label="İki satırda farklı periyotlarda nabızlar; birlikte vuruşlar işaretli"></canvas>
+<p class="ro-caption">Üst satır a nabız, alt satır b nabız. Turuncu işaret: iki nabız aynı anda. Döngü uzunluğu LCM(a, b) vuruş.</p></div>
+<div class="ro-stats" aria-live="polite">
+<div class="ro-stat is-key"><small>Birlikte vuruş periyodu</small><strong id="poliLcm">—</strong></div>
+<div class="ro-stat"><small>Bir döngüde birlikte vuruş</small><strong id="poliCoinc">—</strong></div>
+<div class="ro-stat"><small>Sonraki birlikte vuruş</small><strong id="poliNext">—</strong></div>
+</div>
+<p class="ro-status" id="poliStatus" role="status"></p>
+</div>
+<aside class="ro-panel"><h2>Nabızlar</h2>
+<div class="ro-field"><label for="poliA">Üst nabız a <output id="poliAOut">3</output></label><input type="range" id="poliA" min="2" max="7" step="1" value="3"></div>
+<div class="ro-field"><label for="poliB">Alt nabız b <output id="poliBOut">2</output></label><input type="range" id="poliB" min="2" max="7" step="1" value="2"></div>
+<div class="ro-field"><label for="poliBpm">Referans tempo <output id="poliBpmOut">96</output></label><input type="range" id="poliBpm" min="40" max="200" step="1" value="96"></div>
+<div class="ro-row">
+<button type="button" class="app-btn-ghost" id="poliPlay">Dinlet (tıklama)</button>
+<button type="button" class="app-btn-ghost is-stop" id="poliStop">Durdur</button>
+<button type="button" class="app-btn-ghost" id="poliReset">Sıfırla</button>
+</div>
+<div class="ro-formula">Döngü = LCM(a, b) vuruş<br>Birlikte vuruş: vuruş numarası hem a’ya hem b’ye bölünüyorsa<br>Örnek: a=3, b=2 → LCM = 6; vuruş 0, 6, 12…</div>
+<p class="ro-note ro-limit">Poliritmi Afrika ve Latin müziklerinde sık; Batı yazımında çoğu zaman iki ayrı çizgiyle gösterilir. Ses yalnızca kısa tıklardan oluşur, melodi yok.</p>
+</aside></div>
+</section>
+
+<section class="workshop-response" id="aksak-grup-atolyesi" data-lesson-workshop aria-labelledby="aksak-atolye-baslik">
+<h2 id="aksak-atolye-baslik">9/8 aksak grup atölyesi</h2>
+<p>Bir parça 9/8 ölçüsünde ve sekizlikler <strong>uzun–kısa–kısa–kısa</strong> diye vurgulanıyor; yani gruplama <strong>3 + 2 + 2 + 2</strong>. Bu sayfadaki öğretim tanımına göre hangi etiket uygun?</p>
+<form>
+<label for="aksak-mc">En uygun etiket</label>
+<select id="aksak-mc" name="etiket" data-answer-label="Etiket seçimin" required>
+<option value="">Bir seçenek seç</option>
+<option value="duz">Düz 9/8 (3+3+3)</option>
+<option value="aksak">Aksak 9/8</option>
+<option value="dortdort">4/4’e aktarılmış ölçü</option>
+</select>
+<label for="aksak-atolye-gerekce">3+2+2+2 dizilimini neden bu etiketle adlandırırsın? (En az bir cümle.)</label>
+<textarea id="aksak-atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+<button type="submit" class="app-btn-primary">Tahminimi kaydet ve karşılaştır</button>
+</form>
+<div data-after-comparison hidden>
+<button type="button" class="app-btn-ghost" data-open-aksak>Aksak sekmesini aç</button>
+</div>
+</section>
+
+<div class="ro-note" style="margin-top:18px"><h2 style="font-size:1.05rem">Ritim neden sayı?</h2>
+<p>Müzikte süre oranları kulak için anlamlıdır; <a href="muzik-kurami-ve-akort.html">akort</a> frekans oranlarıyla, <a href="fourier-ses.html">Fourier</a> ise dalganın tekrarını sayılarla anlatır. Şiirde <a href="aruz-ve-hece-olcusu.html">aruz ve hece</a> farklı ölçü mantıkları kullanır; filmde kesim ritmi <a href="sinemada-ses-ve-film-muzigi.html">ses ve müzikle</a> birlikte okunur.</p></div>
+
+<details class="ro-sources"><summary>Kaynaklar</summary>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Time_signature">Wikipedia · Time signature</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Polyrhythm">Wikipedia · Polyrhythm</a></li>
+<li><a href="https://www.britannica.com/art/meter-music">Britannica · Metre (music)</a></li>
+<li><a href="https://www.metmuseum.org/art/collection/search?q=metronome">Met Museum · metronome</a></li>
+<li><a href="https://www.gutenberg.org/ebooks/4939">Project Gutenberg · W. S. B. Mathews, How to Understand Music (1880)</a></li>
+</ul>
+</details>
+</main>
+<script src="shared/workshop-response.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const num = (id) => +$(id).value;
+const fmt = (x, d = 2) => (Number.isFinite(x) ? x : 0).toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtInt = (x) => x.toLocaleString("tr-TR");
+
+/* KERNEL-BEGIN */
+function gcd(a, b) {
+  a = Math.abs(Math.trunc(a)); b = Math.abs(Math.trunc(b));
+  if (!(a > 0 && b > 0)) throw new RangeError("gcd: pozitif tam sayı gerekli");
+  while (b) { const t = b; b = a % b; a = t; }
+  return a;
+}
+function lcm(a, b) {
+  return Math.abs(Math.trunc(a) * Math.trunc(b)) / gcd(a, b);
+}
+function beatDurationSec(bpm, denominator) {
+  const u = +denominator;
+  if (!(bpm > 0) || ![2, 4, 8, 16].includes(u)) throw new RangeError("ölçü parametreleri");
+  return (60 / bpm) * (4 / u);
+}
+function barDurationSec(beats, bpm, denominator) {
+  const n = +beats;
+  if (!(n >= 1 && n <= 32)) throw new RangeError("vuruş sayısı");
+  return n * beatDurationSec(bpm, denominator);
+}
+function parseGrouping(text) {
+  const parts = String(text).split("+").map((s) => +s.trim());
+  if (parts.some((p) => !(p > 0 && Number.isInteger(p)))) throw new RangeError("grup");
+  return parts;
+}
+function sumGroups(groups) { return groups.reduce((s, g) => s + g, 0); }
+function classifyNineEight(groups) {
+  if (sumGroups(groups) !== 9) return { kind: "geçersiz", label: "9 sekizlik değil" };
+  const even = groups.length === 3 && groups.every((g) => g === 3);
+  if (even) return { kind: "duz", label: "Düz 9/8 (3+3+3)" };
+  if (groups.some((g) => g === 3)) return { kind: "aksak", label: "Aksak 9/8" };
+  return { kind: "diger", label: "9/8 (eşit grupsuz)" };
+}
+function coincidencePeriod(a, b) { return lcm(a, b); }
+function coincidenceIndices(a, b, maxBeat) {
+  const L = lcm(a, b);
+  const out = [];
+  for (let t = 0; t <= maxBeat; t += 1) if (t % a === 0 && t % b === 0) out.push(t);
+  return { period: L, indices: out };
+}
+function workshopAksakAnswer() {
+  return classifyNineEight([3, 2, 2, 2]);
+}
+window.LessonModel = Object.freeze({
+  gcd, lcm, beatDurationSec, barDurationSec, parseGrouping, sumGroups,
+  classifyNineEight, coincidencePeriod, coincidenceIndices, workshopAksakAnswer,
+});
+/* KERNEL-END */
+
+const M = window.LessonModel;
+const TABS = ["olcu", "aksak", "poliritmi"];
+let active = "olcu";
+let audioCtx = null;
+let playTimer = null;
+const MAX_GAIN = 0.22;
+
+function theme() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    text: s.getPropertyValue("--text").trim() || "#1a1a1a",
+    muted: s.getPropertyValue("--text-muted").trim() || "#666",
+    accent: s.getPropertyValue("--accent").trim() || "#2563eb",
+    warm: s.getPropertyValue("--accent-warm").trim() || "#d97706",
+    border: s.getPropertyValue("--border").trim() || "#ccc",
+    card: s.getPropertyValue("--bg-card").trim() || "#fff",
+    input: s.getPropertyValue("--bg-input").trim() || "#f4f4f4",
+  };
+}
+
+function volFactor() {
+  const v = num("vol") / 100;
+  return Math.min(1, Math.max(0, v)) * MAX_GAIN;
+}
+
+function setSoundStatus(t) { $("soundStatus").textContent = t; }
+
+function stopSound() {
+  if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+  if (audioCtx) {
+    try { audioCtx.close(); } catch (_) { /* */ }
+    audioCtx = null;
+  }
+  setSoundStatus("Ses durduruldu.");
+}
+
+function ensureAudio() {
+  if (window.AcelyaSounds?.isMuted?.()) {
+    setSoundStatus("Sitenin sesi kapalı. Üst çubuktan açabilirsin.");
+    return null;
+  }
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch { setSoundStatus("Tarayıcı sesi desteklemiyor."); return null; }
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function clickAt(when, pitch) {
+  const ctx = audioCtx;
+  if (!ctx) return;
+  const g = volFactor();
+  if (g <= 0) return;
+  const o = ctx.createOscillator();
+  const amp = ctx.createGain();
+  o.type = "sine";
+  o.frequency.value = pitch;
+  amp.gain.setValueAtTime(0, when);
+  amp.gain.linearRampToValueAtTime(g, when + 0.004);
+  amp.gain.exponentialRampToValueAtTime(0.0001, when + 0.07);
+  o.connect(amp); amp.connect(ctx.destination);
+  o.start(when); o.stop(when + 0.08);
+}
+
+function syncOutputs() {
+  $("olcuNOut").textContent = $("olcuN").value;
+  $("olcuBpmOut").textContent = $("olcuBpm").value;
+  $("poliAOut").textContent = $("poliA").value;
+  $("poliBOut").textContent = $("poliB").value;
+  $("poliBpmOut").textContent = $("poliBpm").value;
+  $("volOut").textContent = `${$("vol").value} %`;
+}
+
+function drawOlcu() {
+  const c = $("olcuCanvas");
+  const dpr = devicePixelRatio || 1;
+  const w = c.clientWidth, h = Math.max(120, c.clientWidth / 2.4);
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const g = c.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pal = theme();
+  g.fillStyle = pal.card; g.fillRect(0, 0, w, h);
+  const n = num("olcuN"), unit = num("olcuUnit"), bpm = num("olcuBpm");
+  const beat = M.beatDurationSec(bpm, unit);
+  const bar = M.barDurationSec(n, bpm, unit);
+  put("olcuBar", `${fmt(bar, 2)} s`);
+  put("olcuBeat", `${fmt(beat, 2)} s`);
+  put("olcuSig", `${n}/${unit}`);
+  const pad = 14, boxH = h - 2 * pad;
+  const gap = 4;
+  const boxW = (w - 2 * pad - gap * (n - 1)) / n;
+  for (let i = 0; i < n; i++) {
+    const x = pad + i * (boxW + gap);
+    g.fillStyle = i === 0 ? pal.accent : pal.input;
+    g.strokeStyle = pal.border;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.roundRect(x, pad, boxW, boxH, 6);
+    g.fill(); g.stroke();
+    g.fillStyle = i === 0 ? "#fff" : pal.text;
+    g.font = "600 13px system-ui,sans-serif";
+    g.textAlign = "center";
+    g.fillText(String(i + 1), x + boxW / 2, pad + boxH / 2 + 5);
+  }
+  $("olcuStatus").textContent = `${n}/${unit} ölçüsünde payda ${unit} = bir vuruş bir ${unit === 2 ? "yarım" : unit === 4 ? "dörtlük" : unit === 8 ? "sekizlik" : "onaltılık"} nota. Tempo ${bpm} iken bir ölçü ${fmt(bar, 3)} saniye sürer.`;
+}
+
+function drawAksak() {
+  const c = $("aksakCanvas");
+  const dpr = devicePixelRatio || 1;
+  const w = c.clientWidth, h = Math.max(140, c.clientWidth / 1.6);
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const g = c.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pal = theme();
+  g.fillStyle = pal.card; g.fillRect(0, 0, w, h);
+  const groups = M.parseGrouping($("aksakPreset").value);
+  const cls = M.classifyNineEight(groups);
+  put("aksakGroups", groups.join(" + "));
+  put("aksakClass", cls.label);
+  put("aksakSum", fmtInt(M.sumGroups(groups)));
+  const total = 9, pad = 16, rowY = h / 2;
+  const step = (w - 2 * pad) / total;
+  let idx = 0;
+  for (let gi = 0; gi < groups.length; gi++) {
+    for (let j = 0; j < groups[gi]; j++) {
+      const x = pad + idx * step + step / 2;
+      const accent = j === 0;
+      g.strokeStyle = accent ? pal.warm : pal.border;
+      g.lineWidth = accent ? 3 : 1;
+      g.beginPath();
+      g.moveTo(x, rowY - 36);
+      g.lineTo(x, rowY + 36);
+      g.stroke();
+      idx++;
+    }
+  }
+  g.fillStyle = pal.muted;
+  g.font = "12px system-ui,sans-serif";
+  g.textAlign = "left";
+  g.fillText(groups.map((x, i) => (i ? "+" : "") + x).join(" "), pad, h - 12);
+  $("aksakStatus").textContent = cls.kind === "aksak"
+    ? "Bu düzen aksaktır: üçlü bir grup var ve düzen 3+3+3 değil; vurgu döngüsü düz 9/8’den farklıdır."
+    : cls.kind === "duz"
+      ? "3+3+3: üç eşit grup; bu sayfada düz 9/8 sayılır, aksak değil."
+      : cls.label;
+}
+
+function drawPoli() {
+  const c = $("poliCanvas");
+  const dpr = devicePixelRatio || 1;
+  const w = c.clientWidth, h = Math.max(160, c.clientWidth / 1.6);
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const g = c.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pal = theme();
+  g.fillStyle = pal.card; g.fillRect(0, 0, w, h);
+  const a = num("poliA"), b = num("poliB");
+  const L = M.coincidencePeriod(a, b);
+  const { indices } = M.coincidenceIndices(a, b, L);
+  put("poliLcm", `${fmtInt(L)} vuruş`);
+  put("poliCoinc", `${fmtInt(indices.length)} kez / döngü`);
+  put("poliNext", indices.length > 1 ? `vuruş ${fmtInt(L)}` : "—");
+  const pad = 14, rows = 2, rowH = (h - 2 * pad) / rows;
+  const cell = (w - 2 * pad) / L;
+  for (let row = 0; row < 2; row++) {
+    const period = row === 0 ? a : b;
+    const y = pad + row * rowH + rowH / 2;
+    for (let t = 0; t <= L; t++) {
+      const x = pad + t * cell + cell / 2;
+      const on = t % period === 0;
+      const coin = indices.includes(t);
+      g.fillStyle = coin ? pal.warm : on ? pal.accent : pal.border;
+      g.beginPath();
+      g.arc(x, y, coin ? 7 : on ? 5 : 3, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = pal.muted;
+    g.font = "11px system-ui,sans-serif";
+    g.textAlign = "left";
+    g.fillText(row === 0 ? `a = ${a}` : `b = ${b}`, pad, pad + row * rowH + 12);
+  }
+  $("poliStatus").textContent = `LCM(${a}, ${b}) = ${L}. Vuruş 0 ve ${L} (ve katları) her iki nabızla birden çalar; arada tek nabızlar ayrı kalır.`;
+}
+
+function put(id, t) { const e = $(id); if (e) e.textContent = t; }
+
+function playPoli() {
+  stopSound();
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const a = num("poliA"), b = num("poliB"), bpm = num("poliBpm");
+  const beat = 60 / bpm;
+  const L = M.coincidencePeriod(a, b);
+  const cycles = 2;
+  const total = L * cycles;
+  setSoundStatus("Çalıyor: iki nabız tıkları.");
+  let t = 0;
+  const base = ctx.currentTime + 0.05;
+  function schedule() {
+    if (t > total) { setSoundStatus("Dinletme bitti."); playTimer = null; return; }
+    const when = base + t * beat;
+    if (t % a === 0) clickAt(when, 880);
+    if (t % b === 0) clickAt(when, 520);
+    t += 1;
+    playTimer = setTimeout(schedule, beat * 1000);
+  }
+  schedule();
+}
+
+function select(tab, focus) {
+  active = tab;
+  TABS.forEach((t) => {
+    const on = t === tab;
+    $(t).hidden = !on;
+    const tb = $("tab-" + t);
+    tb.setAttribute("aria-selected", on ? "true" : "false");
+    tb.tabIndex = on ? 0 : -1;
+    if (on && focus) tb.focus();
+  });
+  if (tab === "olcu") drawOlcu();
+  if (tab === "aksak") drawAksak();
+  if (tab === "poliritmi") drawPoli();
+}
+
+function resetOlcu() {
+  $("olcuN").value = 4;
+  $("olcuUnit").value = "4";
+  $("olcuBpm").value = 96;
+  syncOutputs(); drawOlcu();
+}
+function resetPoli() {
+  $("poliA").value = 3;
+  $("poliB").value = 2;
+  $("poliBpm").value = 96;
+  syncOutputs(); drawPoli();
+}
+
+["olcuN", "olcuUnit", "olcuBpm"].forEach((id) => $(id).addEventListener("input", () => { syncOutputs(); drawOlcu(); }));
+$("aksakPreset").addEventListener("input", drawAksak);
+["poliA", "poliB", "poliBpm"].forEach((id) => $(id).addEventListener("input", () => { syncOutputs(); drawPoli(); }));
+$("olcuReset").addEventListener("click", resetOlcu);
+$("poliReset").addEventListener("click", resetPoli);
+$("poliPlay").addEventListener("click", playPoli);
+$("poliStop").addEventListener("click", stopSound);
+$("stopAll").addEventListener("click", stopSound);
+$("vol").addEventListener("input", () => { syncOutputs(); if (volFactor() === 0) setSoundStatus("Ses düzeyi 0 %."); });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") stopSound(); });
+
+TABS.forEach((t, i) => {
+  $("tab-" + t).addEventListener("click", () => select(t));
+  $("tab-" + t).addEventListener("keydown", (e) => {
+    const j = e.key === "ArrowRight" ? (i + 1) % TABS.length : e.key === "ArrowLeft" ? (i + TABS.length - 1) % TABS.length : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+    if (j !== null) { e.preventDefault(); select(TABS[j], true); }
+  });
+});
+window.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, select, textarea, button, [role=tab]") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "r" || e.key === "R") { if (active === "olcu") resetOlcu(); else if (active === "poliritmi") resetPoli(); }
+});
+
+const workshop = $("aksak-grup-atolyesi");
+window.AcelyaWorkshopResponse.mount(workshop, {
+  compare({ etiket }) {
+    const cls = M.workshopAksakAnswer();
+    const fb = etiket === "aksak"
+      ? "Seçimin öğretim tanımıyla uyumlu: 3+2+2+2’de üçlü grup var ve düzen 3+3+3 değil."
+      : etiket === "duz"
+        ? "Düz 9/8 yalnızca 3+3+3 için kullanılır; 3+2+2+2 farklı bir vurgu döngüsüdür."
+        : etiket === "dortdort"
+          ? "4/4 farklı bir ölçü ailesidir; sekizlik gruplaması 9/8 içinde kalır."
+          : "Bir etiket seç.";
+    return [
+      { label: "Model yanıtı", text: cls.label + " — gruplar 3+2+2+2, toplam 9 sekizlik." },
+      { label: "Tanım", text: "Aksak: en az bir 3’lü grup ve düzen 3+3+3 değil. Düz 9/8: yalnız 3+3+3." },
+      { label: "Tahmininle karşılaştır", text: fb },
+    ];
+  },
+});
+workshop.querySelector("[data-open-aksak]").addEventListener("click", () => {
+  select("aksak");
+  $("aksak").scrollIntoView({ behavior: "smooth" });
+  $("aksakPreset").value = "3+2+2+2";
+  drawAksak();
+});
+
+let raf = 0;
+const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (active === "olcu") drawOlcu(); else if (active === "aksak") drawAksak(); else drawPoli(); }); };
+const ro = new ResizeObserver(redraw);
+document.querySelectorAll("canvas.ro-canvas").forEach((cv) => {
+  ro.observe(cv);
+  window.AcelyaTouch?.guard(cv, () => true);
+});
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+syncOutputs();
+select("olcu");
+})();
+</script>
+</body>
+</html>

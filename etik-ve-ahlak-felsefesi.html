@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem</title>
+<meta name="description" content="Sonuççu hesap tahtası, ödev etiğinde evrensellik sınaması, Aristotelesçi erdem ve altın orta, vagon ikilemi atölyesi: üç büyük ahlak kuramını karşılaştırarak uygula; sayfa hangi görüşün doğru olduğuna karar vermez.">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<link rel="stylesheet" href="shared/workshop-response.css">
+<script src="shared/app.js"></script>
+<style>
+.ef-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.ef-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}
+.ef-intro h2{font-size:.95rem;margin:0 0 6px}
+.ef-intro p{font-size:.84rem;line-height:1.7;margin:0}
+.lesson-nav a{font-size:.85rem}
+.ef-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}
+.ef-grid>div,.ef-grid>aside{min-width:0}
+.ef-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:16px;display:grid;gap:12px}
+.ef-field{display:grid;gap:6px}
+.ef-field label{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.ef-field output{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ef-row{display:flex;gap:8px;flex-wrap:wrap}
+.ef-row button{min-height:44px;font:inherit;font-size:.84rem;padding:9px 12px}
+.ef-note{font-size:.85rem;line-height:1.75;margin:0}
+.ef-muted{color:var(--text-muted)}
+.ef-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ef-stat{border:1px solid var(--border);background:var(--bg-card);border-radius:9px;padding:11px;min-width:0}
+.ef-stat small{display:block;color:var(--text-muted);font-size:.76rem;line-height:1.5}
+.ef-stat strong{display:block;font-size:.98rem;font-variant-numeric:tabular-nums;margin-top:5px;line-height:1.45}
+.ef-status{border-left:3px solid var(--accent);background:var(--bg-card);padding:12px 15px;font-size:.87rem;line-height:1.75;margin:0}
+.ef-status.is-warm{border-left-color:var(--accent-warm)}
+.ef-bars{display:grid;gap:10px}
+.ef-bar{display:grid;gap:4px}
+.ef-bar span{font-size:.82rem;display:flex;justify-content:space-between;gap:8px}
+.ef-bar .t{position:relative;height:16px;border-radius:8px;background:var(--bg-input);overflow:hidden}
+.ef-bar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--accent)}
+.ef-bar .t i.neg{background:var(--danger);left:auto;right:50%}
+.ef-bar.is-best .t{box-shadow:inset 0 0 0 2px var(--accent-warm)}
+.ef-case{border:1px solid var(--border);border-radius:11px;padding:14px;margin:0 0 12px;background:var(--bg-card)}
+.ef-case h3{font-size:.95rem;margin:0 0 8px}
+.ef-check{display:flex;gap:9px;align-items:flex-start;font-size:.84rem;min-height:40px}
+.ef-check input{width:20px;height:20px;flex:none;margin-top:2px}
+.ef-list{display:grid;gap:8px}
+.ef-item{border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:.84rem;line-height:1.65;background:var(--bg-card)}
+.ef-item em{font-style:normal;font-weight:700}
+.ef-item em.ok{color:var(--accent)}
+.ef-item em.no{color:var(--text-muted)}
+.ef-item.is-conflict{border-color:var(--accent-warm);box-shadow:inset 3px 0 var(--accent-warm)}
+body.app-page canvas.ef-canvas{display:block;width:100%;height:auto;aspect-ratio:1.2;border:1px solid var(--border);border-radius:10px;background:var(--bg-card)}
+.ef-axis{margin:8px 0 14px}
+.ef-axis .ef-field{margin-bottom:4px}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.ef-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
+.ef-sources summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
+.ef-sources a{color:var(--accent)}
+@media(max-width:760px){.ef-intro,.ef-grid{grid-template-columns:1fr}body.app-page canvas.ef-canvas{aspect-ratio:1}}
+</style>
+</head>
+<body class="app-page" data-page="etik-ve-ahlak-felsefesi">
+<main class="app-content lesson">
+<header class="lesson-intro">
+<h1>Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem</h1>
+<p>Sonuççu hesap tahtası, Kantçı evrensellik sınaması, Aristotelesçi altın orta ve vagon ikilemi atölyesi: üç büyük ahlak kuramını yan yana uygula. Hiçbir bölüm hangi görüşün doğru olduğunu ilan etmez; açık sorular öyle kalır.</p>
+</header>
+
+<section class="ef-intro" aria-label="Üç ahlak kuramı">
+<article><h2>Sonuççuluk</h2><p>Doğru eylem, sonuçları en iyi olan eylemdir. Klasik utilitarizmde bu çoğu zaman etkilenenlerin refah toplamını en büyütmek olarak okunur; eşitlik ve özgürlük için sonuççu kuramlar da vardır.</p></article>
+<article><h2>Ödev etiği</h2><p>Kant: eylemin ahlaki değeri niyetten ve üstün ilkeye uygundan gelir. Evrensellenebilir bir azim (maxim) kurup bunu herkesin serbest iradesini bir araç olarak kullanmadan uygulamak ödev sınamasının öğretim özeti sayılır.</p></article>
+<article><h2>Erdem etiği</h2><p>Aristoteles: erdem alışkanlık halinde bir ortadır; her iki aşırıdan uzaklaşmayı öğrenmek gerektirir. Güncel çalışmalar erdemleri karakter gücü ve pratik bilgelik üzerinden tartışır.</p></article>
+</section>
+
+<nav class="lesson-nav" aria-label="Ders bölümleri">
+<a href="#sonucculuk">Sonuççu hesap tahtası</a>
+<a href="#odev">Ödev etiği</a>
+<a href="#erdem">Erdem ve altın orta</a>
+<a href="#vagon-ikilemi-atolyesi">Vagon atölyesi</a>
+</nav>
+
+<section id="sonucculuk" class="lesson-lab" aria-labelledby="sonucculuk-title">
+<h2 id="sonucculuk-title">Sonuççu hesap tahtası</h2>
+<p>Belediye, salgın döneminde sınırlı aşıyı dört politikayla dağıtmayı düşünüyor. Her seçenek için etkilenen kişi sayısını ve kişi başına refah değişimini (−10 ile +10 arası öğretim birimi) ayarla; toplam fayda otomatik hesaplanır.</p>
+<div class="ef-grid">
+<div>
+<div class="ef-stats" aria-live="polite">
+<div class="ef-stat"><small>En yüksek toplam fayda</small><strong id="utBest">—</strong></div>
+<div class="ef-stat"><small>Varsayılan senaryo kazananı</small><strong id="utDefault">—</strong></div>
+</div>
+<div class="ef-bars" id="utBars" aria-live="polite"></div>
+<figure><canvas class="ef-canvas" id="utChart" role="img" aria-label="Seçeneklerin toplam fayda karşılaştırması"></canvas>
+<figcaption class="ef-note ef-muted">Çubuklar toplam faydayı gösterir. En yüksek değer vurgulanır; eşitlikte birden çok seçenek işaretlenir.</figcaption></figure>
+</div>
+<aside class="ef-panel">
+<h3>Seçenek A · Mevcut programa devam</h3>
+<div class="ef-field"><label for="utA1c">Grup 1 kişi sayısı <output id="utA1cOut" for="utA1c"></output></label><input id="utA1c" type="range" min="0" max="100" step="1" value="80" data-opt="A" data-g="0" data-kind="count"></div>
+<div class="ef-field"><label for="utA1d">Grup 1 refah değişimi <output id="utA1dOut" for="utA1d"></output></label><input id="utA1d" type="range" min="-10" max="10" step="1" value="-3" data-opt="A" data-g="0" data-kind="delta"></div>
+<div class="ef-field"><label for="utA2c">Grup 2 kişi sayısı <output id="utA2cOut" for="utA2c"></output></label><input id="utA2c" type="range" min="0" max="100" step="1" value="0" data-opt="A" data-g="1" data-kind="count"></div>
+<div class="ef-field"><label for="utA2d">Grup 2 refah değişimi <output id="utA2dOut" for="utA2d"></output></label><input id="utA2d" type="range" min="-10" max="10" step="1" value="0" data-opt="A" data-g="1" data-kind="delta"></div>
+<h3>Seçenek B · Yaşlılara öncelik</h3>
+<div class="ef-field"><label for="utB1c">Grup 1 kişi <output id="utB1cOut" for="utB1c"></output></label><input id="utB1c" type="range" min="0" max="100" step="1" value="50" data-opt="B" data-g="0" data-kind="count"></div>
+<div class="ef-field"><label for="utB1d">Grup 1 refah <output id="utB1dOut" for="utB1d"></output></label><input id="utB1d" type="range" min="-10" max="10" step="1" value="5" data-opt="B" data-g="0" data-kind="delta"></div>
+<div class="ef-field"><label for="utB2c">Grup 2 kişi <output id="utB2cOut" for="utB2c"></output></label><input id="utB2c" type="range" min="0" max="100" step="1" value="30" data-opt="B" data-g="1" data-kind="count"></div>
+<div class="ef-field"><label for="utB2d">Grup 2 refah <output id="utB2dOut" for="utB2d"></output></label><input id="utB2d" type="range" min="-10" max="10" step="1" value="-4" data-opt="B" data-g="1" data-kind="delta"></div>
+<h3>Seçenek C · Gençlere ağırlık</h3>
+<div class="ef-field"><label for="utC1c">Grup 1 kişi <output id="utC1cOut" for="utC1c"></output></label><input id="utC1c" type="range" min="0" max="100" step="1" value="20" data-opt="C" data-g="0" data-kind="count"></div>
+<div class="ef-field"><label for="utC1d">Grup 1 refah <output id="utC1dOut" for="utC1d"></output></label><input id="utC1d" type="range" min="-10" max="10" step="1" value="8" data-opt="C" data-g="0" data-kind="delta"></div>
+<div class="ef-field"><label for="utC2c">Grup 2 kişi <output id="utC2cOut" for="utC2c"></output></label><input id="utC2c" type="range" min="0" max="100" step="1" value="100" data-opt="C" data-g="1" data-kind="count"></div>
+<div class="ef-field"><label for="utC2d">Grup 2 refah <output id="utC2dOut" for="utC2d"></output></label><input id="utC2d" type="range" min="-10" max="10" step="1" value="-1" data-opt="C" data-g="1" data-kind="delta"></div>
+<h3>Seçenek D · Az sayıda yoğun fayda</h3>
+<div class="ef-field"><label for="utD1c">Grup 1 kişi <output id="utD1cOut" for="utD1c"></output></label><input id="utD1c" type="range" min="0" max="100" step="1" value="5" data-opt="D" data-g="0" data-kind="count"></div>
+<div class="ef-field"><label for="utD1d">Grup 1 refah <output id="utD1dOut" for="utD1d"></output></label><input id="utD1d" type="range" min="-10" max="10" step="1" value="10" data-opt="D" data-g="0" data-kind="delta"></div>
+<div class="ef-field"><label for="utD2c">Grup 2 kişi <output id="utD2cOut" for="utD2c"></output></label><input id="utD2c" type="range" min="0" max="100" step="1" value="200" data-opt="D" data-g="1" data-kind="count"></div>
+<div class="ef-field"><label for="utD2d">Grup 2 refah <output id="utD2dOut" for="utD2d"></output></label><input id="utD2d" type="range" min="-10" max="10" step="1" value="-2" data-opt="D" data-g="1" data-kind="delta"></div>
+<button type="button" class="app-btn-ghost" id="utReset">Başlangıç değerleri</button>
+</aside>
+</div>
+<p class="lesson-limit">Kişiler arası refah karşılaştırmasının anlamlı ve ölçülebilir olduğu varsayılır; bu, sonuççuluğun en çok tartışılan öncüllerinden biridir. Birimler öğretim değeridir, gerçek refah ölçüsü değildir. Hukuk, hak ve adalet tartışmaları bu tabloda yoktur.</p>
+</section>
+
+<section id="odev" class="lesson-lab" aria-labelledby="odev-title">
+<h2 id="odev-title">Ödev etiği ve kural tutarlılığı</h2>
+<p>Bir üstün ilke adayı (azim) seç ve üç vakada ne yapacağını işaretle. Sayfa, azmin evrensellik sınamasını ve ödev çatışmasını gösterir; çatışma çıktığında tek doğru çözüm sunmaz.</p>
+<div class="ef-grid">
+<div id="odevCases"></div>
+<aside class="ef-panel">
+<h3>Azimini seç</h3>
+<div class="ef-field"><label for="odevMaxim">Üstün ilke adayı</label>
+<select id="odevMaxim">
+<option value="soz">Verdiğim sözü her zaman yerine getiririm.</option>
+<option value="yalan">Hayat kurtarmak için gerektiğinde yalan söylerim.</option>
+<option value="zimmet">İşime yaradığı sürece tutmayacağımı bildiğim halde söz veririm.</option>
+</select></div>
+<p class="ef-status" id="odevStatus" role="status">Azimi seçip vakaları işaretle.</p>
+<div class="ef-stats" aria-live="polite">
+<div class="ef-stat"><small>Evrensellik: geçen / işaretlenen</small><strong id="odevUni">—</strong></div>
+<div class="ef-stat"><small>Tutarlılık puanı</small><strong id="odevCons">—</strong></div>
+<div class="ef-stat"><small>Ödev çatışması</small><strong id="odevConf">—</strong></div>
+</div>
+<div class="ef-list" id="odevChecks" aria-live="polite"></div>
+<button type="button" class="app-btn-ghost" id="odevReset">Bu bölümü sıfırla</button>
+<p class="ef-note ef-muted">Evrensellik sınaması bu sayfada öğretim amaçlıdır; tam Kant yorumları (ör. mükemmel ve mükemmel olmayan ödevler) basitleştirilmiştir.</p>
+</aside>
+</div>
+</section>
+
+<section id="erdem" class="lesson-lab" aria-labelledby="erdem-title">
+<h2 id="erdem-title">Erdem etiği ve altın orta</h2>
+<p>Üç erdem ekseninde konumunu kaydır: aşırılık ve eksiklik arasında Aristotelesçi orta öğretim modeli olarak 50 işaretlenir. Bu bir kişilik testi değildir; hiçbir yanıt kaydedilmez veya gönderilmez.</p>
+<div class="ef-grid">
+<div>
+<canvas class="ef-canvas" id="vdCanvas" role="img" aria-label="Cesaret, dürüstlük ve cömertlik eksenlerinde konumun: eksiklik ile aşırılık arasında nokta"></canvas>
+<p class="ef-status" id="vdStatus" role="status"></p>
+</div>
+<aside class="ef-panel">
+<div class="ef-axis" id="vdAxes"></div>
+<button type="button" class="app-btn-ghost" id="vdReset">Ortaya döndür (50)</button>
+<p class="ef-note ef-muted">Kaydırıcılar yalnızca bu oturumda geçerlidir; sayfa yenilenince sıfırlanır.</p>
+</aside>
+</div>
+</section>
+
+<section class="workshop-response" id="vagon-ikilemi-atolyesi" data-lesson-workshop aria-labelledby="vagon-baslik">
+<h2 id="vagon-baslik">Vagon ikilemi atölyesi: makas ve köprü</h2>
+<p>Freni boşalmış tramvay beş işçiye doğru gidiyor. Makas başında kolu çekerek birini öldürüp beşi kurtarabilirsin; köprüde yanındaki birini iterek de aynı sonucu elde edebilirsin. İki durumu ayrı ayrı değerlendir; sayfa seni bir görüşe zorlamaz. Ayrıntılı çeşitlemeler <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> sayfasındadır; burada yalnız makas ile köprü karşıtlığı.</p>
+<form>
+<label for="vgMakas">Makas: kolu çeker misin?</label>
+<select id="vgMakas" name="makas" data-answer-label="Makas yanıtın" required>
+<option value="">Seç</option>
+<option value="evet">Evet, çekerim</option>
+<option value="hayir">Hayır, çekmem</option>
+</select>
+<label for="vgKopru">Köprü: kişiyi itersen</label>
+<select id="vgKopru" name="kopru" data-answer-label="Köprü yanıtın" required>
+<option value="">Seç</option>
+<option value="evet">Evet, iterim</option>
+<option value="hayir">Hayır, itmem</option>
+</select>
+<label for="vgGerekce">Kişiyi araç olarak kullanmak ile yan etki olarak öldürmek arasında (öğretim özetiyle) fark görüyor musun? Gerekçeni yaz.</label>
+<textarea id="vgGerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+<button type="submit" class="app-btn-primary">Yanıtımı kaydet ve okumaları aç</button>
+</form>
+<div data-after-comparison hidden>
+<button type="button" class="app-btn-ghost" id="vgDeney">Felsefi Düşünce Deneyleri tramvay sekmesini aç</button>
+</div>
+</section>
+
+<section class="lesson-explanation">
+<h2>Karşılaştırma okuması</h2>
+<p>Sonuççuluk sonuçları sayar; ödev etiği niyet ve evrensellik sınavına odaklanır; erdem etiği karakter ve alışkanlığa. Çoğu filozof bunlardan yalnız birini savunmaz; hibrit kuramlar (ör. kural-utilitarizm, erdem sonuççuluğu) tartışmada kalır. Vagon ikileminde makas ile köprü yanıtlarının sıkça ayrılması, kişiyi araç olarak kullanma yasağı ile sonuçları sayma arasındaki gerilimi göstermek için kullanılır; bu tek başına bir kuramı kanıtlamaz.</p>
+<ul>
+<li><a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a></li>
+<li><a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a></li>
+<li><a href="bilinc-kuramlari.html">Bilinç Kuramları</a></li>
+<li><a href="epistemoloji.html">Epistemoloji</a></li>
+</ul>
+</section>
+
+<details class="ef-sources">
+<summary>Kaynaklar (açılıp okunanlar)</summary>
+<ul>
+<li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/consequentialism/" rel="noopener">Consequentialism</a>, <a href="https://plato.stanford.edu/entries/kant-moral/" rel="noopener">Kant's Moral Philosophy</a>, <a href="https://plato.stanford.edu/entries/aristotle-ethics/" rel="noopener">Aristotle's Ethics</a>.</li>
+<li>Internet Encyclopedia of Philosophy: <a href="https://iep.utm.edu/consequen/" rel="noopener">Consequentialism</a>.</li>
+<li>Encyclopaedia Britannica: <a href="https://www.britannica.com/topic/ethics-philosophy" rel="noopener">Ethics (philosophy)</a>.</li>
+</ul>
+<p class="ef-note">Sayılar Türkçe biçimde: ondalık virgül, eksi işareti “−”. Refah birimleri ve evrensellik tablosu öğretim değeridir.</p>
+</details>
+</main>
+<script src="shared/workshop-response.js"></script>
+<script>
+/* KERNEL-BEGIN */
+(function () {
+"use strict";
+const NB = "\u202f";
+function fmt(n, d) {
+  if (typeof n !== "number" || !Number.isFinite(n)) return "\u2014";
+  d = d == null ? 0 : d;
+  let s = Math.abs(n).toFixed(d);
+  const neg = n < 0 && +s !== 0;
+  let [i, f] = s.split(".");
+  if (i.length >= 5) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+  return (neg ? "\u2212" : "") + i + (f ? "," + f : "");
+}
+function clampCount(c) { return Math.max(0, Math.min(100, Math.round(Number(c)))); }
+function clampDelta(d) { return Math.max(-10, Math.min(10, Math.round(Number(d)))); }
+function groupUtility(count, delta) { return clampCount(count) * clampDelta(delta); }
+function optionTotal(groups) {
+  if (!Array.isArray(groups)) throw new Error("groups gerekli");
+  return groups.reduce((s, g) => s + groupUtility(g.count, g.delta), 0);
+}
+const UTIL_OPTIONS = [
+  { id: "A", label: "Mevcut program" },
+  { id: "B", label: "Yaşlılara öncelik" },
+  { id: "C", label: "Gençlere ağırlık" },
+  { id: "D", label: "Az sayıda yoğun fayda" },
+];
+const UTIL_DEFAULTS = {
+  A: [{ count: 80, delta: -3 }, { count: 0, delta: 0 }],
+  B: [{ count: 50, delta: 5 }, { count: 30, delta: -4 }],
+  C: [{ count: 20, delta: 8 }, { count: 100, delta: -1 }],
+  D: [{ count: 5, delta: 10 }, { count: 200, delta: -2 }],
+};
+function rankUtilities(byOption) {
+  const rows = UTIL_OPTIONS.map((o) => ({
+    id: o.id,
+    label: o.label,
+    total: optionTotal(byOption[o.id]),
+  }));
+  const max = Math.max(...rows.map((r) => r.total));
+  const best = rows.filter((r) => r.total === max).map((r) => r.id);
+  return { rows, max, best, tie: best.length > 1 };
+}
+const MAXIMS = [
+  { id: "soz", text: "Verdiğim sözü her zaman yerine getiririm." },
+  { id: "yalan", text: "Hayat kurtarmak için gerektiğinde yalan söylerim." },
+  { id: "zimmet", text: "İşime yaradığı sürece tutmayacağımı bildiğim halde söz veririm." },
+];
+const DUTY_CASES = [
+  {
+    id: "vaat",
+    title: "Randevuya geç kalacaksın",
+    story: "Arkadaşına saat 18.00'de buluşacağını söyledin. İş uzadı; geç kalmadan önce bir bahaneyle yalan söyleyip sonra özür dileyebilir ya da doğrudu söyleyip geç kalabilirsin.",
+    duties: ["soz", "dogruluk"],
+  },
+  {
+    id: "yalan_can",
+    title: "Kapıdaki katil",
+    story: "Silahlı biri kurbanın evde olup olmadığını soruyor. Kurban içeride saklanıyor. Yalan söylemek onu kurtarabilir; doğruyu söylemek ölüme yol açabilir.",
+    duties: ["yardim", "dogruluk"],
+  },
+  {
+    id: "sahte_vaat",
+    title: "Acil kredi",
+    story: "Bankadan kredi için gerçekte yapmayacağın bir taahhütte bulunursan onaylanma ihtimalin artıyor. Reddedilme riskiyle dürüst kalabilirsin.",
+    duties: ["soz", "dogruluk"],
+  },
+];
+/* Öğretim evrensellik tablosu: pass = herkesin benzer eylemi mümkün, undermine = azim kendi amacını imkansız kılar */
+const UNI = {
+  soz: {
+    vaat: { pass: true, undermine: false, note: "Söz tutma azmi, vaadet kültürünü sürdürür." },
+    yalan_can: { pass: false, undermine: true, note: "Herkes yalan söylese güven kırılır; yine de can kurtarma baskısı kalır." },
+    sahte_vaat: { pass: false, undermine: true, note: "Herkes sahte vaat verse vaatler işlevsizleşir." },
+  },
+  yalan: {
+    vaat: { pass: false, undermine: true, note: "Yalan azmi vaadi sürdürmez." },
+    yalan_can: { pass: true, undermine: false, note: "Tehlike anında yalan öğretim modelinde evrenselleşebilir görünür; güven sorunu sürer." },
+    sahte_vaat: { pass: true, undermine: false, note: "Aynı azim sahte vaatte de tekrarlanır." },
+  },
+  zimmet: {
+    vaat: { pass: false, undermine: true, note: "Zimmetli vaat azmi söz tutmayı imkansız kılar." },
+    yalan_can: { pass: false, undermine: true, note: "Bu azim hem yalan hem sahtecilik içerir." },
+    sahte_vaat: { pass: false, undermine: true, note: "Herkes böyle vaat verse sözün değeri kalmaz." },
+  },
+};
+function universalTest(maximId, caseId) {
+  const row = UNI[maximId]?.[caseId];
+  if (!row) throw new Error("bilinmeyen azim veya vaka");
+  return { ...row, maximId, caseId };
+}
+function consistencyScore(maximId, caseIds) {
+  const ids = caseIds.filter((id) => UNI[maximId]?.[id]);
+  if (!ids.length) return { score: null, pass: 0, n: 0 };
+  const pass = ids.filter((id) => !universalTest(maximId, id).undermine).length;
+  return { score: pass / ids.length, pass, n: ids.length };
+}
+function dutyConflict(caseId, actions) {
+  const c = DUTY_CASES.find((x) => x.id === caseId);
+  if (!c) throw new Error("vaka yok");
+  const pick = actions[caseId];
+  if (!pick) return { conflict: false, duties: c.duties, note: "" };
+  if (caseId === "yalan_can" && pick === "b") {
+    return { conflict: true, duties: ["yardim", "dogruluk"], note: "Doğruyu söylemek canı tehlikeye sokar; yalan söylemek doğruluk ödevine aykırı görünür. Sayfa çözüm ilan etmez." };
+  }
+  if (caseId === "vaat" && pick === "b") {
+    return { conflict: true, duties: ["soz", "dogruluk"], note: "Söz ile doğruluk arasında gerilim." };
+  }
+  if (caseId === "sahte_vaat" && pick === "b") {
+    return { conflict: true, duties: ["soz", "dogruluk"], note: "Sahte vaat kısa vadede fayda, uzun vadede güveni zedeler." };
+  }
+  return { conflict: false, duties: c.duties, note: "" };
+}
+const VIRTUES = [
+  { id: "courage", label: "Cesaret", deficiency: "Korkaklık", excess: "Pervasızlık" },
+  { id: "honesty", label: "Dürüstlük", deficiency: "Suskunluk / aldatma eğilimi", excess: "Düşüncesiz açıklık" },
+  { id: "generosity", label: "Cömertlik", deficiency: "Cimrilik", excess: "Savurganlık" },
+];
+const VIRTUE_MEAN = 50;
+function virtueDeviation(value) {
+  const v = Math.max(0, Math.min(100, Math.round(Number(value))));
+  const dev = (v - VIRTUE_MEAN) / VIRTUE_MEAN;
+  let side = "mean";
+  if (v < VIRTUE_MEAN - 2) side = "deficiency";
+  else if (v > VIRTUE_MEAN + 2) side = "excess";
+  return { value: v, deviation: dev, side, distance: Math.abs(dev) };
+}
+function virtuePoint(values) {
+  return VIRTUES.map((ax) => ({ id: ax.id, ...virtueDeviation(values[ax.id]) }));
+}
+function workshopLean(makas, kopru) {
+  const m = makas === "evet";
+  const k = kopru === "evet";
+  let lean = "karisik";
+  let summary = "Yanıtların tek bir etiketle özetlenmez.";
+  if (m && !k) {
+    lean = "sonuc_agirlikli";
+    summary = "Makasta müdahale, köprüde kişisel güç kullanmama: sonuçları sayan ama kişiyi araç saymayı reddeden öğretim örüntüsüne yakın.";
+  } else if (m && k) {
+    lean = "sonuccu";
+    summary = "Her iki durumda da sonuç lehine müdahale: klasik sonuççu eğilimle uyumlu bir örüntü (yine de tek başına kanıt değildir).";
+  } else if (!m && !k) {
+    lean = "odev_agirlikli";
+    summary = "İki durumda da müdahale etmeme: öldürmeme veya müdahale etmeme ödevine yaslanan okumalarla uyumlu olabilir.";
+  } else if (!m && k) {
+    lean = "celiskili";
+    summary = "Köprüde evet, makasta hayır: literatürde nadir bir örüntü; gerekçeni okumak gerekir.";
+  }
+  return { lean, summary, makas, kopru };
+}
+const api = {
+  fmt,
+  groupUtility,
+  optionTotal,
+  UTIL_OPTIONS,
+  UTIL_DEFAULTS,
+  rankUtilities,
+  MAXIMS,
+  DUTY_CASES,
+  universalTest,
+  consistencyScore,
+  dutyConflict,
+  VIRTUES,
+  VIRTUE_MEAN,
+  virtueDeviation,
+  virtuePoint,
+  workshopLean,
+};
+Object.freeze(api.UTIL_OPTIONS);
+Object.freeze(api.MAXIMS);
+Object.freeze(api.DUTY_CASES);
+Object.freeze(api.VIRTUES);
+const frozen = Object.freeze(api);
+Object.defineProperty(window, "LessonModel", { value: frozen, writable: false, configurable: false, enumerable: true });
+})();
+/* KERNEL-END */
+(function () {
+"use strict";
+const M = window.LessonModel;
+const $ = (id) => document.getElementById(id);
+const caseAns = {};
+
+function buildDutyCases() {
+  $("odevCases").innerHTML = M.DUTY_CASES.map((c) => `
+<article class="ef-case" data-case="${c.id}">
+<h3>${c.title}</h3>
+<p class="ef-note">${c.story}</p>
+<div class="ef-row" role="group" aria-label="${c.title}: eylem">
+<button type="button" class="app-btn-ghost" data-case="${c.id}" data-act="a">${c.id === "sahte_vaat" ? "Dürüst kal" : c.id === "yalan_can" ? "Yalan söyle" : "Sözü bozma"}</button>
+<button type="button" class="app-btn-ghost" data-case="${c.id}" data-act="b">${c.id === "sahte_vaat" ? "Sahte vaat" : c.id === "yalan_can" ? "Doğruyu söyle" : "Yalan söyle"}</button>
+</div></article>`).join("");
+}
+
+function readUtil() {
+  const by = {};
+  for (const o of M.UTIL_OPTIONS) {
+    by[o.id] = [0, 1].map((g) => ({
+      count: $(`ut${o.id}${g + 1}c`).value,
+      delta: $(`ut${o.id}${g + 1}d`).value,
+    }));
+  }
+  return by;
+}
+
+function syncUtilOutputs() {
+  document.querySelectorAll("#sonucculuk input[type=range]").forEach((el) => {
+    const out = $(el.id + "Out");
+    if (!out) return;
+    const v = +el.value;
+    out.textContent = el.dataset.kind === "delta" ? (v > 0 ? "+" : "") + M.fmt(v, 0) : M.fmt(v, 0);
+  });
+}
+
+function drawUtilChart(rows, best) {
+  const canvas = $("utChart");
+  const w = canvas.clientWidth || 320;
+  const h = Math.round(w / 1.2);
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  const cs = getComputedStyle(canvas);
+  const col = (t) => cs.getPropertyValue(t).trim();
+  const vals = rows.map((r) => r.total);
+  const min = Math.min(0, ...vals);
+  const max = Math.max(1, ...vals, -min + 1);
+  const pad = { l: 48, r: 12, t: 16, b: 36 };
+  const barW = (w - pad.l - pad.r) / rows.length * 0.55;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = col("--border");
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t);
+  ctx.lineTo(pad.l, h - pad.b);
+  ctx.lineTo(w - pad.r, h - pad.b);
+  ctx.stroke();
+  const zeroY = pad.t + (h - pad.t - pad.b) * (max / (max - min));
+  ctx.strokeStyle = col("--text-muted");
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(pad.l, zeroY);
+  ctx.lineTo(w - pad.r, zeroY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  rows.forEach((r, i) => {
+    const cx = pad.l + (i + 0.5) * (w - pad.l - pad.r) / rows.length;
+    const bh = (Math.abs(r.total) / (max - min)) * (h - pad.t - pad.b);
+    const y = r.total >= 0 ? zeroY - bh : zeroY;
+    ctx.fillStyle = best.includes(r.id) ? col("--accent-warm") : col("--accent");
+    ctx.fillRect(cx - barW / 2, y, barW, bh || 1);
+    ctx.fillStyle = col("--text");
+    ctx.font = "12px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText(r.id, cx, h - pad.b + 16);
+    ctx.fillText(M.fmt(r.total, 0), cx, y - 4);
+  });
+}
+
+function updateUtil() {
+  syncUtilOutputs();
+  const by = readUtil();
+  const { rows, max, best, tie } = M.rankUtilities(by);
+  $("utDefault").textContent = M.rankUtilities(M.UTIL_DEFAULTS).best.join(", ") + " (" + M.fmt(M.rankUtilities(M.UTIL_DEFAULTS).max, 0) + ")";
+  $("utBest").textContent = (tie ? "Eşitlik: " : "") + best.join(", ") + " · " + M.fmt(max, 0);
+  $("utBars").innerHTML = rows
+    .map((r) => {
+      const pct = max === 0 ? 50 : Math.max(4, Math.round((Math.abs(r.total) / Math.max(Math.abs(max), Math.abs(Math.min(...rows.map((x) => x.total)), 0), 1)) * 100));
+      return `<div class="ef-bar${best.includes(r.id) ? " is-best" : ""}"><span><b>${r.id}</b> ${r.label}<span>${M.fmt(r.total, 0)}</span></span><div class="t"><i style="width:${pct}%"></i></div></div>`;
+    })
+    .join("");
+  drawUtilChart(rows, best);
+}
+
+function updateDuty() {
+  const maxim = $("odevMaxim").value;
+  const checks = [];
+  let conf = 0;
+  M.DUTY_CASES.forEach((c) => {
+    const u = M.universalTest(maxim, c.id);
+    checks.push(`<div class="ef-item"><strong>${c.title}</strong> · Evrensellik: <em class="${u.pass ? "ok" : "no"}">${u.pass ? "geçer (öğretim)" : "kalmaz"}</em> · ${u.undermine ? "Kendi amacını zayıflatır" : "Kendini zayıflatmaz"}<br><span class="ef-muted">${u.note}</span></div>`);
+    const act = { ...caseAns, _maxim: maxim };
+    const dc = M.dutyConflict(c.id, act);
+    if (dc.conflict) conf++;
+  });
+  $("odevChecks").innerHTML = checks.join("");
+  const cons = M.consistencyScore(maxim, M.DUTY_CASES.map((c) => c.id));
+  const answered = M.DUTY_CASES.filter((c) => caseAns[c.id]).length;
+  $("odevUni").textContent = cons.n ? `${cons.pass} / ${cons.n}` : "—";
+  $("odevCons").textContent = cons.n ? `% ${M.fmt(cons.score * 100, 0)}` : "—";
+  $("odevConf").textContent = conf ? `${conf} vaka` : "Yok";
+  $("odevStatus").textContent = answered < M.DUTY_CASES.length
+    ? `${M.DUTY_CASES.length - answered} vaka yanıtsız.`
+  : conf
+    ? "Ödev çatışması var; sayfa hangi ödevin ağır bastığını söylemez."
+    : "Tüm vakalar işaretlendi.";
+}
+
+function buildVirtueAxes() {
+  $("vdAxes").innerHTML = M.VIRTUES.map((v) => `
+<div class="ef-axis" data-v="${v.id}">
+<div class="ef-field"><label for="vd-${v.id}">${v.label} <output id="vd-${v.id}Out" for="vd-${v.id}"></output></label>
+<input id="vd-${v.id}" type="range" min="0" max="100" step="1" value="50" aria-describedby="vd-${v.id}-cap">
+</div>
+<p class="ef-note ef-muted" id="vd-${v.id}-cap">Eksiklik: ${v.deficiency} · Aşırı: ${v.excess}</p></div>`).join("");
+}
+
+function drawVirtue() {
+  const vals = Object.fromEntries(M.VIRTUES.map((v) => [v.id, $(`vd-${v.id}`).value]));
+  const pts = M.virtuePoint(vals);
+  M.VIRTUES.forEach((v) => {
+    const p = pts.find((x) => x.id === v.id);
+    $(`vd-${v.id}Out`).textContent = M.fmt(p.value, 0);
+  });
+  const canvas = $("vdCanvas");
+  const w = canvas.clientWidth || 320;
+  const h = Math.round(w / 1.2);
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  const cs = getComputedStyle(canvas);
+  const col = (t) => cs.getPropertyValue(t).trim();
+  ctx.clearRect(0, 0, w, h);
+  const rowH = (h - 40) / M.VIRTUES.length;
+  pts.forEach((p, i) => {
+    const y = 24 + i * rowH + rowH / 2;
+    const x0 = 70;
+    const x1 = w - 24;
+    ctx.strokeStyle = col("--border");
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(x1, y);
+    ctx.stroke();
+    const xm = x0 + (x1 - x0) / 2;
+    ctx.fillStyle = col("--text-muted");
+    ctx.font = "11px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("orta", xm, y - 8);
+    const vx = x0 + (p.value / 100) * (x1 - x0);
+    ctx.fillStyle = p.side === "mean" ? col("--accent") : col("--accent-warm");
+    ctx.beginPath();
+    ctx.arc(vx, y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = col("--text");
+    ctx.textAlign = "left";
+    ctx.fillText(M.VIRTUES[i].label, 8, y + 4);
+    ctx.textAlign = "right";
+    ctx.font = "10px system-ui";
+    ctx.fillStyle = col("--text-muted");
+    ctx.fillText(M.VIRTUES[i].deficiency, x0, y + 18, 60);
+    ctx.textAlign = "left";
+    ctx.fillText(M.VIRTUES[i].excess, x1 - 60, y + 18, 60);
+  });
+  const meanCount = pts.filter((p) => p.side === "mean").length;
+  $("vdStatus").textContent = meanCount === M.VIRTUES.length
+    ? "Üç eksende de öğretim ortasına yakınsın; bu bir karakter profili değildir."
+    : `${meanCount} / ${M.VIRTUES.length} eksen orta bölgede. Bu yalnızca şu anki kaydırıcı konumunu gösterir.`;
+}
+
+$("odevCases").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-case]");
+  if (!b) return;
+  caseAns[b.dataset.case] = b.dataset.act;
+  $("odevCases").querySelectorAll(`[data-case="${b.dataset.case}"]`).forEach((btn) => {
+    if (btn.matches("button")) btn.setAttribute("aria-pressed", btn === b);
+  });
+  updateDuty();
+});
+$("odevMaxim").addEventListener("change", updateDuty);
+
+document.querySelectorAll("#sonucculuk input[type=range]").forEach((el) => el.addEventListener("input", updateUtil));
+
+$("utReset").addEventListener("click", () => {
+  for (const o of M.UTIL_OPTIONS) {
+    M.UTIL_DEFAULTS[o.id].forEach((g, gi) => {
+      $(`ut${o.id}${gi + 1}c`).value = g.count;
+      $(`ut${o.id}${gi + 1}d`).value = g.delta;
+    });
+  }
+  updateUtil();
+});
+$("odevReset").addEventListener("click", () => {
+  for (const k of Object.keys(caseAns)) delete caseAns[k];
+  $("odevMaxim").value = "soz";
+  $("odevCases").querySelectorAll("button[aria-pressed]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  updateDuty();
+});
+
+buildVirtueAxes();
+M.VIRTUES.forEach((v) => $(`vd-${v.id}`).addEventListener("input", drawVirtue));
+$("vdReset").addEventListener("click", () => {
+  M.VIRTUES.forEach((v) => { $(`vd-${v.id}`).value = 50; });
+  drawVirtue();
+});
+
+window.AcelyaWorkshopResponse.mount($("vagon-ikilemi-atolyesi"), {
+  compare({ makas, kopru }) {
+    const r = M.workshopLean(makas, kopru);
+    const reads = {
+      sonuccu: "Sonuççu okuma: sayısal olarak en iyi sonuca odaklanır; kişilerin refahını toplamak veya en büyütmek.",
+      odev_agirlikli: "Ödev okuması: kişiyi yalnız araç olarak kullanmama ve evrenselleştirilebilir kurallara uyma.",
+      sonuc_agirlikli: "Karma okuma: bazı sonuççular makas ile köprüyü ayırır (çifte etki, kişisel güç).",
+      celiskili: "Örüntü literatürde seyrek; gerekçen önemli.",
+      karisik: "Yanıt eksik veya etiket dışı.",
+    };
+    return [
+      { label: "Örüntün", text: r.summary },
+      { label: "Öğretim etiketi", text: reads[r.lean] || reads.karisik },
+      { label: "Kişi araç mı?", text: "Kantçı okuma: köprüde itmek kurbanı sonuca götüren araç yapar; makasta ölüm çoğu yorumda yan etki sayılır. Bu ayrım her filozofta aynı değildir." },
+    ];
+  },
+});
+$("vgDeney").addEventListener("click", () => { location.href = "felsefi-dusunce-deneyleri.html#panel-ahlak"; });
+
+buildDutyCases();
+updateUtil();
+updateDuty();
+drawVirtue();
+})();
+</script>
+</body>
+</html>

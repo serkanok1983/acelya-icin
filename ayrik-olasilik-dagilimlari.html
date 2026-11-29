@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ayrık Olasılık: Binom, Poisson ve Geometrik</title>
+  <meta name="description" content="Aynı başarı olasılığı p ile n deneme: binom dağılımı. n büyürken nadir olay sayısı Poisson'a yaklaşır. İlk başarıya kadar bekleme geometrik ve belleksizdir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+  <style>
+    .aod-tabs { display: flex; gap: 8px; margin: 24px 0 18px; flex-wrap: wrap; }
+    .aod-tabs button { flex: 1 1 140px; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; cursor: pointer; }
+    .aod-tabs [aria-selected="true"] { border-color: var(--accent) !important; box-shadow: inset 0 -3px var(--accent); }
+  .aod-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 16px; align-items: start; margin-bottom: 8px; }
+    .aod-grid > div, .aod-grid > aside { min-width: 0; }
+    .aod-panel { border: 1px solid var(--border); background: var(--bg-card); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+    .aod-panel h2 { margin: 0; font-size: 0.95rem; color: var(--accent) !important; }
+    .aod-field { display: grid; gap: 6px; }
+    .aod-field label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 600; }
+    .aod-field output { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .aod-field input[type="range"], .aod-field select { width: 100%; min-width: 0; font: inherit; }
+    .aod-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .aod-row button { padding: 9px 12px; min-height: 44px; font: inherit; font-size: 0.84rem; cursor: pointer; }
+    .aod-formula { padding: 12px 14px; background: var(--bg-input); border-radius: 8px; line-height: 1.85; font-size: 0.86rem; overflow-wrap: anywhere; }
+    .aod-note { font-size: 0.82rem; line-height: 1.7; margin: 0; color: var(--text-muted); }
+    .aod-plate { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-card); margin-bottom: 12px; }
+    .aod-plate h3 { margin: 0; padding: 10px 14px; font-size: 0.86rem; border-bottom: 1px solid var(--border); }
+    body.app-page canvas.aod-canvas { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border: 0; border-radius: 0; background: var(--bg-input); }
+    .aod-caption { margin: 0; padding: 8px 14px; font-size: 0.76rem; line-height: 1.55; color: var(--text-muted); }
+    .aod-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+    .aod-stat { border: 1px solid var(--border); border-radius: 9px; padding: 11px; background: var(--bg-card); min-width: 0; }
+    .aod-stat small { display: block; font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
+    .aod-stat strong { display: block; font-size: 1.02rem; font-variant-numeric: tabular-nums; margin-top: 4px; overflow-wrap: anywhere; }
+    .aod-stat span { display: block; font-size: 0.76rem; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .aod-status { border-left: 3px solid var(--accent); padding: 11px 14px; font-size: 0.85rem; line-height: 1.7; margin: 10px 0; background: var(--bg-card); }
+    .aod-limit { font-size: 0.8rem; line-height: 1.65; color: var(--text-muted); margin: 14px 0 0; }
+    .aod-neighbors { margin-top: 28px; font-size: 0.85rem; line-height: 1.85; }
+    .aod-neighbors ul { margin: 8px 0; padding-left: 1.2rem; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) { .aod-grid { grid-template-columns: 1fr; } body.app-page canvas.aod-canvas { aspect-ratio: 1.35; } }
+  </style>
+</head>
+<body class="app-page" data-page="ayrik-olasilik-dagilimlari">
+<main class="app-content">
+  <h1>Ayrık Olasılık: Binom, Poisson ve Geometrik</h1>
+  <p class="hint">Üç klasik ayrık model: sabit <var>p</var> ile <var>n</var> bağımsız denemede başarı sayısı (binom); birim zamanda ortalama <var>λ</var> olay (Poisson); ilk başarıya kadar bekleme (geometrik). Her sekmede kuram değeri yanında ölçüm veya sınır karşılaştırması vardır.</p>
+
+  <div class="aod-tabs" role="tablist" aria-label="Ayrık dağılım deneyleri">
+    <button type="button" class="app-btn-ghost" id="tab-binom" role="tab" aria-controls="binom" aria-selected="true" tabindex="0">01 · Binom</button>
+    <button type="button" class="app-btn-ghost" id="tab-poisson" role="tab" aria-controls="poisson" aria-selected="false" tabindex="-1">02 · Poisson</button>
+    <button type="button" class="app-btn-ghost" id="tab-geometrik" role="tab" aria-controls="geometrik" aria-selected="false" tabindex="-1">03 · Geometrik</button>
+  </div>
+
+  <section id="binom" role="tabpanel" aria-labelledby="tab-binom">
+    <div class="aod-grid"><div>
+      <p class="aod-note"><var>X</var> bağımsız denemelerdeki başarı sayısı. <a href="kombinatorik-ve-sayma.html">Kombinatorik</a> ile <var>C(n, k)</var> sayılır; sürekli yaklaşım için <a href="normal-dagilim.html">normal dağılım</a> ve büyük <var>n</var>de merkezi limit.</p>
+      <div class="aod-plate"><h3>Olasılık kütle fonksiyonu (çubuk grafik)</h3>
+        <canvas class="aod-canvas" id="binomChart" role="img" aria-label="Binom dağılımının k başına olasılık çubukları"></canvas>
+        <p class="aod-caption">Seçili <var>k</var> turkuaz vurgulanır. Birikimli <var>P(X ≤ k)</var> aşağıdaki ölçülerde.</p></div>
+      <div class="aod-stats" aria-live="polite">
+        <div class="aod-stat"><small id="binom-pmf-label">Kuram: P(X = k)</small><strong id="binom-pmf">—</strong><span id="binom-pmf-f">—</span></div>
+        <div class="aod-stat"><small>Kuram: E[X] = np</small><strong id="binom-mean">—</strong><span id="binom-mean-n">—</span></div>
+        <div class="aod-stat"><small>Kuram: Var(X) = np(1 − p)</small><strong id="binom-var">—</strong><span id="binom-var-n">—</span></div>
+        <div class="aod-stat"><small>Birikmiş: P(X ≤ k)</small><strong id="binom-cdf">—</strong><span id="binom-cdf-f">—</span></div>
+      </div>
+      <p class="aod-status" id="binom-status" role="status"></p>
+      <p class="aod-limit">Binom modeli: denemeler bağımsız, her denemede başarı olasılığı <var>p</var> sabit. <var>n ≤ 40</var> (grafik üst sınırı). Ölçek: ondalık virgül, binlik ayırıcı kesilmez boşluk.</p>
+    </div>
+    <aside class="aod-panel" aria-label="Binom denetimleri">
+      <h2>Deneme sayısı ve başarı olasılığı</h2>
+      <div class="aod-field"><label for="binom-n">Deneme sayısı n<output id="binom-n-out">—</output></label>
+        <input id="binom-n" type="range" name="trials" min="1" max="40" step="1" value="10"></div>
+      <div class="aod-field"><label for="binom-p">Başarı olasılığı p<output id="binom-p-out">—</output></label>
+        <input id="binom-p" type="range" name="success" min="5" max="95" step="5" value="50"></div>
+      <div class="aod-field"><label for="binom-k">Başarı sayısı k<output id="binom-k-out">—</output></label>
+        <input id="binom-k" type="range" name="hits" min="0" max="10" step="1" value="7"></div>
+      <div class="aod-formula">P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n − k</sup><br>E[X] = np, Var(X) = np(1 − p)</div>
+      <div class="aod-row"><button type="button" class="app-btn-ghost" id="binom-reset">Başlangıç değerleri</button></div>
+    </aside></div>
+
+    <section class="workshop-response" id="binom-yedi-atolyesi" data-lesson-workshop aria-labelledby="binom-atolye-baslik">
+      <h2 id="binom-atolye-baslik">Adil madeni para: tam 7 yazı</h2>
+      <p>Adil bir madeni parayı 10 kez atıyorsun. Tam 7 yazı gelme olasılığı 0,12 civarında mı, yoksa 0,02 civarında mı? Önce tahmin et; kaydettikten sonra tam değer C(10, 7)/2<sup>10</sup> = 120/1024 ve 50 000 denemelik sayım karşılaştırması açılır.</p>
+      <form>
+        <label for="binom-atolye-yakin">7 yazı olasılığı hangi değere daha yakın?</label>
+        <select id="binom-atolye-yakin" name="yakin" data-answer-label="Yakınlık tahminin" required>
+          <option value="">Bir seçenek seç</option>
+          <option value="oniki">0,12 civarı</option>
+          <option value="sifiriki">0,02 civarı</option>
+          <option value="bes">0,50 civarı</option>
+        </select>
+        <label for="binom-atolye-gerekce">C(10, 7) ve 2<sup>10</sup> düşünerek kısa gerekçe yaz.</label>
+        <textarea id="binom-atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve sayımı gör</button>
+      </form>
+    </section>
+  </section>
+
+  <section id="poisson" role="tabpanel" aria-labelledby="tab-poisson" hidden>
+    <div class="aod-grid"><div>
+      <p class="aod-note">Sabit <var>λ</var> ortalamalı sayım sürecinin yaklaşımı: <var>n</var> büyük, <var>p = λ/n</var> küçük iken binom Poisson'a yaklaşır (<a href="bayes-olasilik.html">Bayes</a> ve güncelleme ayrı konudur).</p>
+      <div class="aod-plate"><h3>Poisson ve binom sınırı (n = 100, p = λ/n)</h3>
+        <canvas class="aod-canvas" id="poissonChart" role="img" aria-label="Poisson ve yaklaşık binom olasılıkları"></canvas>
+        <p class="aod-caption">Turkuaz: Poisson e<sup>−λ</sup> λ<sup>k</sup>/k!. Mor kesikli: B(100, λ/100, k). Seçili <var>k</var> dikey çizgiyle.</p></div>
+      <div class="aod-stats" aria-live="polite">
+        <div class="aod-stat"><small>Kuram: P(X = k) Poisson</small><strong id="poisson-pmf">—</strong><span id="poisson-pmf-b">—</span></div>
+        <div class="aod-stat"><small>Binom sınırı B(100, λ/100, k)</small><strong id="poisson-binom">—</strong><span id="poisson-diff">—</span></div>
+        <div class="aod-stat"><small>E[X] = Var(X) = λ</small><strong id="poisson-mean">—</strong><span id="poisson-var">—</span></div>
+      </div>
+      <p class="aod-status" id="poisson-status" role="status"></p>
+      <p class="aod-limit">Poisson: olaylar bağımsız, birim sürede ortalama λ sabit. Binom karşılaştırması öğretim amaçlı n = 100 sabitidir.</p>
+    </div>
+    <aside class="aod-panel" aria-label="Poisson denetimleri">
+      <h2>λ ve k</h2>
+      <div class="aod-field"><label for="poisson-lam">Ortalama λ<output id="poisson-lam-out">—</output></label>
+        <input id="poisson-lam" type="range" name="rate" min="2" max="200" step="1" value="30"></div>
+      <div class="aod-field"><label for="poisson-k">Olay sayısı k<output id="poisson-k-out">—</output></label>
+        <input id="poisson-k" type="range" name="count" min="0" max="40" step="1" value="3"></div>
+      <div class="aod-formula">P(X = k) = e<sup>−λ</sup> λ<sup>k</sup> / k!<br>E[X] = Var(X) = λ</div>
+      <div class="aod-row"><button type="button" class="app-btn-ghost" id="poisson-reset">Başlangıç değerleri</button></div>
+    </aside></div>
+  </section>
+
+  <section id="geometrik" role="tabpanel" aria-labelledby="tab-geometrik" hidden>
+    <div class="aod-grid"><div>
+      <p class="aod-note">İlk başarıya kadar deneme sayısı <var>X</var>. Geometrik dağılım belleksizdir: daha önce başarısız olduğunu bilmek, kalan beklemeyi değiştirmez.</p>
+      <div class="aod-plate"><h3>Geometrik pmf (k = 1, 2, …)</h3>
+        <canvas class="aod-canvas" id="geomChart" role="img" aria-label="Geometrik dağılım çubukları"></canvas>
+        <p class="aod-caption"><var>k</var> = ilk başarı denemesinin sırası. P(X = k) = (1 − p)<sup>k − 1</sup> p.</p></div>
+      <div class="aod-stats" aria-live="polite">
+        <div class="aod-stat"><small>Kuram: P(X = k)</small><strong id="geom-pmf">—</strong><span id="geom-mean">E[X] = 1/p</span></div>
+        <div class="aod-stat"><small>Belleksizlik: P(X &gt; m + k′ | X &gt; m)</small><strong id="geom-cond">—</strong><span id="geom-marg">P(X &gt; k′) = —</span></div>
+        <div class="aod-stat"><small>Sayısal fark (koşullu − marjinal)</small><strong id="geom-gap">—</strong><span id="geom-gap-note">—</span></div>
+      </div>
+      <p class="aod-status" id="geom-status" role="status"></p>
+      <p class="aod-limit">Geometrik model: denemeler bağımsız, sabit başarı olasılığı <var>p</var>, ilk başarıda durulur. Belleksizlik özdeşliği sayısal olarak doğrulanır.</p>
+    </div>
+    <aside class="aod-panel" aria-label="Geometrik denetimleri">
+      <h2>p, k ve m</h2>
+      <div class="aod-field"><label for="geom-p">Başarı olasılığı p<output id="geom-p-out">—</output></label>
+        <input id="geom-p" type="range" name="prob" min="5" max="90" step="5" value="25"></div>
+      <div class="aod-field"><label for="geom-k">Deneme sırası k (ilk başarı)<output id="geom-k-out">—</output></label>
+        <input id="geom-k" type="range" name="trial" min="1" max="30" step="1" value="4"></div>
+      <div class="aod-field"><label for="geom-m">Koşul: zaten m kez başarısız<output id="geom-m-out">—</output></label>
+        <input id="geom-m" type="range" name="waited" min="0" max="25" step="1" value="5"></div>
+      <div class="aod-formula">P(X = k) = (1 − p)<sup>k − 1</sup> p, E[X] = 1/p<br>P(X &gt; m + k | X &gt; m) = P(X &gt; k)</div>
+      <div class="aod-field"><label for="geom-mem-k">Belleksizlikte ek k′<output id="geom-mem-k-out">—</output></label>
+        <input id="geom-mem-k" type="range" name="extra" min="1" max="20" step="1" value="3"></div>
+      <div class="aod-row"><button type="button" class="app-btn-ghost" id="geom-reset">Başlangıç değerleri</button></div>
+    </aside></div>
+  </section>
+
+  <section class="aod-neighbors lesson-explanation">
+    <h2>Bundan sonra</h2>
+    <ul>
+      <li><a href="kombinatorik-ve-sayma.html">Kombinatorik ve Sayma</a></li>
+      <li><a href="normal-dagilim.html">Normal Dağılım ve Merkezi Limit Teoremi</a></li>
+      <li><a href="bayes-olasilik.html">Bayes ve Koşullu Olasılık Laboratuvarı</a></li>
+      <li><a href="hipotez-testi-ve-guven-araligi.html">Hipotez Testi ve Güven Aralığı</a></li>
+    </ul>
+    <h2>Kaynaklar</h2>
+    <ul>
+      <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/4-3-geometric-distribution">OpenStax · Geometrik dağılım</a></li>
+      <li><a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/resources/mit18_05_s14_ch05/">MIT OCW · Kesikli dağılımlar</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Poisson_distribution">Wikipedia · Poisson dağılımı</a></li>
+      <li><a href="https://www.feynmanlectures.caltech.edu/I_06.html">Feynman Lectures · Olasılık</a></li>
+    </ul>
+  </section>
+</main>
+<script src="shared/workshop-response.js"></script>
+<script>
+"use strict";
+/* KERNEL-BEGIN */
+(function () {
+  const POISSON_BINOM_N = 100;
+  const isInt = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+  function chooseRef(n, k) {
+    if (!isInt(n, 0, 10_000) || !isInt(k, 0, n)) return 0;
+    k = Math.min(k, n - k);
+    let c = 1;
+    for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+    return c;
+  }
+  function logFact(k) {
+    if (!isInt(k, 0, 200)) throw new RangeError("k");
+    let s = 0;
+    for (let i = 2; i <= k; i++) s += Math.log(i);
+    return s;
+  }
+  function rng(seed) {
+    let a = (seed >>> 0) || 1;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function binomPmf(n, p, k) {
+    if (!isInt(n, 1, 10_000) || p < 0 || p > 1 || !isInt(k, 0, n)) throw new RangeError("binom");
+    if (k < 0 || k > n) return 0;
+    return chooseRef(n, k) * p ** k * (1 - p) ** (n - k);
+  }
+  function binomCdf(n, p, k) {
+    if (!isInt(n, 1, 10_000) || p < 0 || p > 1 || !isInt(k, 0, n)) throw new RangeError("cdf");
+    let s = 0;
+    for (let i = 0; i <= k; i++) s += binomPmf(n, p, i);
+    return s;
+  }
+  function binomPmfSeries(n, p) {
+    if (!isInt(n, 1, 40) || p < 0 || p > 1) throw new RangeError("series");
+    const out = [];
+    for (let k = 0; k <= n; k++) out.push({ k, p: binomPmf(n, p, k) });
+    return out;
+  }
+  function poissonPmf(lam, k) {
+    if (lam <= 0 || lam > 200 || !isInt(k, 0, 500)) throw new RangeError("poisson");
+    return Math.exp(-lam + k * Math.log(lam) - logFact(k));
+  }
+  function poissonPmfSeries(lam, kMax) {
+    if (lam <= 0 || !isInt(kMax, 0, 200)) throw new RangeError("poisson series");
+    const out = [];
+    for (let k = 0; k <= kMax; k++) out.push({ k, p: poissonPmf(lam, k) });
+    return out;
+  }
+  function binomialLimitPmf(lam, k, n) {
+    if (n == null) n = POISSON_BINOM_N;
+    const p = lam / n;
+    return binomPmf(n, p, k);
+  }
+  function geomPmf(p, k) {
+    if (p <= 0 || p > 1 || !isInt(k, 1, 10_000)) throw new RangeError("geom");
+    return (1 - p) ** (k - 1) * p;
+  }
+  function geomSurvival(p, k) {
+    if (p <= 0 || p > 1 || !isInt(k, 0, 10_000)) throw new RangeError("surv");
+    return (1 - p) ** k;
+  }
+  function memorylessCheck(p, m, k) {
+    if (p <= 0 || p > 1 || !isInt(m, 0, 10_000) || !isInt(k, 0, 10_000)) throw new RangeError("mem");
+    const cond = geomSurvival(p, m + k) / geomSurvival(p, m);
+    const marginal = geomSurvival(p, k);
+    return { cond, marginal, diff: cond - marginal };
+  }
+  function geomPmfSeries(p, kMax) {
+    if (p <= 0 || p > 1 || !isInt(kMax, 1, 80)) throw new RangeError("geom series");
+    const out = [];
+    for (let k = 1; k <= kMax; k++) out.push({ k, p: geomPmf(p, k) });
+    return out;
+  }
+  function coinWorkshopExact(n, k) {
+    if (!isInt(n, 1, 100) || !isInt(k, 0, n)) throw new RangeError("coin");
+    return chooseRef(n, k) / 2 ** n;
+  }
+  function coinMc(n, k, trials, seed) {
+    if (!isInt(n, 1, 100) || !isInt(k, 0, n) || !isInt(trials, 1, 10_000_000)) throw new RangeError("mc");
+    const r = rng(seed);
+    let hits = 0;
+    for (let t = 0; t < trials; t++) {
+      let s = 0;
+      for (let i = 0; i < n; i++) if (r() < 0.5) s++;
+      if (s === k) hits++;
+    }
+    return { hits, rate: hits / trials, trials };
+  }
+  window.LessonModel = Object.freeze({
+    POISSON_BINOM_N,
+    choose: chooseRef,
+    binomPmf,
+    binomCdf,
+    binomPmfSeries,
+    binomMean: (n, p) => n * p,
+    binomVar: (n, p) => n * p * (1 - p),
+    poissonPmf,
+    poissonPmfSeries,
+    poissonMean: (lam) => lam,
+    poissonVar: (lam) => lam,
+    binomialLimitPmf,
+    geomPmf,
+    geomMean: (p) => 1 / p,
+    geomSurvival,
+    memorylessCheck,
+    geomPmfSeries,
+    coinWorkshopExact,
+    coinMc,
+    rng,
+  });
+})();
+/* KERNEL-END */
+
+const M = window.LessonModel;
+const $ = (id) => document.getElementById(id);
+const num = (id) => +$(id).value;
+const put = (id, t) => { const e = $(id); const s = String(t); if (e.textContent !== s) e.textContent = s; };
+const NB = "\u00a0";
+function fmt(x, d = 4, keep = false) {
+  if (!Number.isFinite(x)) return "—";
+  const s = Math.abs(x).toFixed(d);
+  let [i, f] = s.split(".");
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+  if (f && !keep) f = f.replace(/0+$/, "");
+  return (x < 0 && +s !== 0 ? "−" : "") + i + (f ? "," + f : "");
+}
+function pct(p, d = 2) {
+  const r = +(100 * p).toFixed(d);
+  if (p > 0 && r <= 0) return "< " + fmt(10 ** -d, d, true) + " %";
+  return fmt(100 * p, d, true) + " %";
+}
+function pToOut(v) { return fmt(v / 100, 2, true); }
+
+function surface(id) {
+  const c = $(id);
+  const r = c.getBoundingClientRect();
+  if (!r.width) return null;
+  const d = Math.min(devicePixelRatio || 1, 2);
+  c.width = Math.round(r.width * d);
+  c.height = Math.round(r.height * d);
+  const g = c.getContext("2d");
+  g.setTransform(d, 0, 0, d, 0, 0);
+  const light = document.documentElement.dataset.theme === "light";
+  const pal = light
+    ? { bg: "#f4f6f8", ink: "#1a2a32", grid: "#d0d8dc", accent: "#0f7c76", warm: "#b4561c", mute: "#6a7a80" }
+    : { bg: "#0e1a22", ink: "#e4eeec", grid: "#2d4248", accent: "#6fd8cb", warm: "#f4ad6c", mute: "#8aa0a4" };
+  g.fillStyle = pal.bg;
+  g.fillRect(0, 0, r.width, r.height);
+  return { g, w: r.width, h: r.height, pal };
+}
+function barChart(id, series, hi, sel) {
+  const s = surface(id);
+  if (!s) return;
+  const { g, w, h, pal } = s;
+  const pad = { l: 36, r: 12, t: 16, b: 28 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const n = series.length;
+  if (!n) return;
+  const maxP = Math.max(hi, ...series.map((x) => x.p), 1e-12);
+  g.strokeStyle = pal.grid;
+  g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + (ph * i) / 4;
+    g.beginPath();
+    g.moveTo(pad.l, y);
+    g.lineTo(pad.l + pw, y);
+    g.stroke();
+    g.fillStyle = pal.mute;
+    g.font = "11px system-ui,sans-serif";
+    g.textAlign = "right";
+    g.fillText(fmt((maxP * (4 - i)) / 4, 2), pad.l - 4, y + 4);
+  }
+  const bw = pw / n * 0.72;
+  const gap = pw / n;
+  series.forEach((pt, i) => {
+    const x = pad.l + i * gap + (gap - bw) / 2;
+    const bh = (pt.p / maxP) * ph;
+    g.fillStyle = pt.k === sel ? pal.accent : pal.warm;
+    g.globalAlpha = pt.k === sel ? 1 : 0.55;
+    g.fillRect(x, pad.t + ph - bh, bw, bh);
+    g.globalAlpha = 1;
+    g.fillStyle = pal.ink;
+    g.font = "10px system-ui,sans-serif";
+    g.textAlign = "center";
+    g.fillText(String(pt.k), x + bw / 2, h - 8);
+  });
+  g.fillStyle = pal.ink;
+  g.font = "11px system-ui,sans-serif";
+  g.textAlign = "left";
+  g.fillText("k", pad.l + pw - 10, h - 8);
+}
+
+function syncBinomKMax() {
+  const n = num("binom-n");
+  const kEl = $("binom-k");
+  kEl.max = String(n);
+  if (+kEl.value > n) kEl.value = String(n);
+}
+
+function renderBinom() {
+  syncBinomKMax();
+  const n = num("binom-n");
+  const p = num("binom-p") / 100;
+  const k = num("binom-k");
+  put("binom-n-out", String(n));
+  put("binom-p-out", pToOut(num("binom-p")));
+  put("binom-k-out", String(k));
+  const pmf = M.binomPmf(n, p, k);
+  const cdf = M.binomCdf(n, p, k);
+  const mean = M.binomMean(n, p);
+  const va = M.binomVar(n, p);
+  const c = M.choose(n, k);
+  put("binom-pmf", smallP(pmf));
+  put("binom-pmf-f", "C(" + n + ", " + k + ") = " + fmt(c, 0) + " · p^" + k + " (1−p)^" + (n - k));
+  put("binom-mean", fmt(mean, 4, true));
+  put("binom-mean-n", "np = " + n + " × " + pToOut(num("binom-p")));
+  put("binom-var", fmt(va, 4, true));
+  put("binom-var-n", "n p (1−p)");
+  put("binom-cdf", smallP(cdf));
+  put("binom-cdf-f", k + " ve altındaki kümülatif pay");
+  const series = M.binomPmfSeries(n, p);
+  barChart("binomChart", series, Math.max(pmf * 1.2, 0.15), k);
+  put("binom-status", "Varsayılan paranın 10 atışında 7 yazı: P = " + fmt(M.coinWorkshopExact(10, 7), 4, true) + " ≈ " + pct(M.coinWorkshopExact(10, 7)) + ". Atölye bölümünde tahminini sına.");
+}
+function smallP(p) {
+  if (p >= 1e-4) return fmt(p, 4, true) + " (" + pct(p) + ")";
+  const e = Math.floor(Math.log10(p));
+  const m = p / 10 ** e;
+  return fmt(m, 2, true) + " × 10" + String(e).replace(/-/g, "⁻") + " (" + pct(p) + ")";
+}
+
+function renderPoisson() {
+  const lam = num("poisson-lam") / 10;
+  const k = num("poisson-k");
+  put("poisson-lam-out", fmt(lam, 1, true));
+  put("poisson-k-out", String(k));
+  const pp = M.poissonPmf(lam, k);
+  const bp = M.binomialLimitPmf(lam, k);
+  put("poisson-pmf", smallP(pp));
+  put("poisson-pmf-b", "e^−" + fmt(lam, 1, true) + " · " + fmt(lam, 1, true) + "^" + k + " / " + k + "!");
+  put("poisson-binom", smallP(bp));
+  put("poisson-diff", "fark " + fmt(pp - bp, 4, true) + " · n = " + M.POISSON_BINOM_N);
+  put("poisson-mean", fmt(lam, 1, true));
+  put("poisson-var", "Var = " + fmt(lam, 1, true));
+  const kMax = Math.min(40, Math.max(12, Math.ceil(lam + 4 * Math.sqrt(lam))));
+  const ps = M.poissonPmfSeries(lam, kMax);
+  const bs = ps.map((pt) => ({ k: pt.k, p: M.binomialLimitPmf(lam, pt.k) }));
+  const chartEl = $("poissonChart");
+  const s = surface("poissonChart");
+  if (s) {
+    const { g, w, h, pal } = s;
+    const pad = { l: 36, r: 12, t: 16, b: 28 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const maxP = Math.max(...ps.map((x) => x.p), ...bs.map((x) => x.p), 1e-12);
+    const n = ps.length;
+    const gap = pw / n;
+    const bw = gap * 0.35;
+    ps.forEach((pt, i) => {
+      const x0 = pad.l + i * gap;
+      const bh = (pt.p / maxP) * ph;
+      const bb = (bs[i].p / maxP) * ph;
+      g.fillStyle = pal.accent;
+      g.globalAlpha = pt.k === k ? 1 : 0.45;
+      g.fillRect(x0, pad.t + ph - bh, bw, bh);
+      g.strokeStyle = pal.warm;
+      g.setLineDash([3, 3]);
+      g.strokeRect(x0 + bw + 2, pad.t + ph - bb, bw, bb);
+      g.setLineDash([]);
+      g.globalAlpha = 1;
+    });
+    if (k < n) {
+      const x = pad.l + k * gap + gap / 2;
+      g.strokeStyle = pal.ink;
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(x, pad.t);
+      g.lineTo(x, pad.t + ph);
+      g.stroke();
+    }
+    chartEl.setAttribute("aria-label", "Poisson ve binom sınırı, seçili k = " + k);
+  }
+  put("poisson-status", "λ = " + fmt(lam, 1, true) + " iken Poisson ile B(100, λ/100) arasındaki fark, λ büyüdükçe genelde küçülür; her iki dağılımda da ortalama ve varyans λ.");
+}
+
+function renderGeom() {
+  const p = num("geom-p") / 100;
+  const k = num("geom-k");
+  const m = num("geom-m");
+  const memK = num("geom-mem-k");
+  put("geom-p-out", pToOut(num("geom-p")));
+  put("geom-k-out", String(k));
+  put("geom-m-out", String(m));
+  put("geom-mem-k-out", String(memK));
+  const pmf = M.geomPmf(p, k);
+  put("geom-pmf", smallP(pmf));
+  put("geom-mean", "E[X] = " + fmt(M.geomMean(p), 2, true));
+  const chk = M.memorylessCheck(p, m, memK);
+  put("geom-cond", fmt(chk.cond, 4, true));
+  put("geom-marg", "P(X > " + memK + ") = " + fmt(chk.marginal, 4, true));
+  put("geom-gap", fmt(chk.diff, 6, true));
+  put("geom-gap-note", Math.abs(chk.diff) < 1e-12 ? "özdeşlik sayısal olarak sıfır" : "yuvarlama farkı");
+  const series = M.geomPmfSeries(p, 20);
+  barChart("geomChart", series, Math.max(pmf * 1.2, 0.12), k);
+  put("geom-status", "Belleksizlik: (1−p)^(" + (m + memK) + ") / (1−p)^" + m + " = (1−p)^" + memK + ". Başarısız geçmiş, kalan bekleme dağılımını değiştirmez.");
+}
+
+// Poisson λ: slider 2..200 → λ = v/10 gives 0.2..20, default 30 → 3
+const tabs = [
+  { tab: "tab-binom", panel: "binom" },
+  { tab: "tab-poisson", panel: "poisson" },
+  { tab: "tab-geometrik", panel: "geometrik" },
+];
+function activate(slug) {
+  tabs.forEach(({ tab, panel }) => {
+    const on = panel === slug;
+    $(tab).setAttribute("aria-selected", on ? "true" : "false");
+    $(tab).tabIndex = on ? 0 : -1;
+    $(panel).hidden = !on;
+  });
+  if (slug === "binom") renderBinom();
+  if (slug === "poisson") renderPoisson();
+  if (slug === "geometrik") renderGeom();
+}
+tabs.forEach(({ tab, panel }) => {
+  $(tab).addEventListener("click", () => activate(panel));
+  $(tab).addEventListener("keydown", (ev) => {
+    const i = tabs.findIndex((t) => t.panel === panel);
+    if (ev.key === "ArrowRight") { ev.preventDefault(); const t = tabs[(i + 1) % tabs.length]; $(t.tab).focus(); activate(t.panel); }
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); const t = tabs[(i + tabs.length - 1) % tabs.length]; $(t.tab).focus(); activate(t.panel); }
+    if (ev.key === "Home") { ev.preventDefault(); $(tabs[0].tab).focus(); activate(tabs[0].panel); }
+    if (ev.key === "End") { ev.preventDefault(); $(tabs[tabs.length - 1].tab).focus(); activate(tabs[tabs.length - 1].panel); }
+  });
+});
+["binom-n", "binom-p", "binom-k"].forEach((id) => $(id).addEventListener("input", renderBinom));
+["poisson-lam", "poisson-k"].forEach((id) => $(id).addEventListener("input", renderPoisson));
+["geom-p", "geom-k", "geom-m", "geom-mem-k"].forEach((id) => $(id).addEventListener("input", renderGeom));
+$("binom-reset").addEventListener("click", () => {
+  $("binom-n").value = "10";
+  $("binom-p").value = "50";
+  $("binom-k").value = "7";
+  renderBinom();
+});
+$("poisson-reset").addEventListener("click", () => {
+  $("poisson-lam").value = "30";
+  $("poisson-k").value = "3";
+  renderPoisson();
+});
+$("geom-reset").addEventListener("click", () => {
+  $("geom-p").value = "25";
+  $("geom-k").value = "4";
+  $("geom-m").value = "5";
+  $("geom-mem-k").value = "3";
+  renderGeom();
+});
+
+const workshop = $("binom-yedi-atolyesi");
+window.AcelyaWorkshopResponse.mount(workshop, {
+  compare({ yakin }) {
+    const exact = M.coinWorkshopExact(10, 7);
+    const mc = M.coinMc(10, 7, 50000, 1);
+    const feedback = [];
+    if (yakin === "oniki") feedback.push("0,12 civarı tahminin tam değerle örtüşüyor.");
+    else if (yakin === "sifiriki") feedback.push("0,02 çok küçük; 7 yazı nadir ama bu kadar değil.");
+    else feedback.push("0,50 tek bir sonuç değil; tam 7 yazı ortadan uzak bir noktadır.");
+    return [
+      { label: "Tam olasılık", text: "C(10, 7) = " + fmt(M.choose(10, 7), 0) + ", toplam 2^10 = 1024 eşit sonuç. P = 120/1024 = " + fmt(exact, 4, true) + " ≈ %11,7; yani 0,12'ye yakın, 0,02'ye değil." },
+      { label: "Monte Carlo (50 000 deneme)", text: "Tam 7 yazı " + fmt(mc.hits, 0) + " kez görüldü; ölçülen oran " + fmt(mc.rate, 4, true) + ", kuramdan fark " + fmt(mc.rate - exact, 4, true) + "." },
+      { label: "Tahmininle karşılaştır", text: feedback.join(" ") },
+    ];
+  },
+});
+
+window.addEventListener("resize", () => {
+  const on = tabs.find((t) => $(t.tab).getAttribute("aria-selected") === "true");
+  if (on) {
+    if (on.panel === "binom") renderBinom();
+    if (on.panel === "poisson") renderPoisson();
+    if (on.panel === "geometrik") renderGeom();
+  }
+});
+document.documentElement.addEventListener("themechange", () => {
+  const on = tabs.find((t) => $(t.tab).getAttribute("aria-selected") === "true");
+  if (on) activate(on.panel);
+});
+activate("binom");
+</script>
+</body>
+</html>

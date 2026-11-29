@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet</title>
+  <meta name="description" content="Dirsek örneğinde üçüncü sınıf kaldıracın neden kas kuvvetini yükün çok üzerine çıkardığını, kaldıraç sınıflarını ve durgun tutuşta eklem tepkisini iki boyutlu statik denklemle inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <style>
+    body.app-page .lesson canvas.bm-diagram {
+      width: 100%;
+      height: clamp(220px, 32vw, 300px);
+      display: block;
+      touch-action: pan-y;
+    }
+    .lesson-controls .lesson-check {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .lesson-equilibrium {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 520px) {
+      body.app-page .lesson canvas.bm-diagram {
+        height: 280px;
+      }
+    }
+  </style>
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="biyomekanik-ve-eklem-kaldiraci">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet</h1>
+      <p>İskelet–kas düzeni çoğu ekleme bir kaldıraç yüklenir: kas kuvveti, yükün ağırlığı ve her birinin dirseğe uzaklığı moment denklemini belirler. Burada tek bir eklem üzerinde statik dengeyi kuruyoruz; bu sayfa tıbbi tavsiye veya tanı aracı değildir.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#dirsek">Dirsek ve biceps kuvveti</a>
+      <a href="#sinif">Kaldıraç sınıfları</a>
+      <a href="#denge">Durgun tutuş ve eklem tepkisi</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="dirsek" class="lesson-lab" aria-labelledby="dirsek-title">
+      <h2 id="dirsek-title">Dirsek: üçüncü sınıf kaldıraç</h2>
+      <p>Ön kolu yatay düzlemde tutarken biceps, üst kol üzerinde noktadan çeker; eklem dirsek dayanağıdır, yük elde. Dirsek açısı θ ön kolun üst kola göre fleksiyonudur; yatay ön kol için θ = 90° ve sin θ = 1, τ = F d ilişkisiyle moment kolu tam kullanılır.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="dirsek-theta">Dirsek fleksiyon açısı θ</label>
+            <span data-setting="theta" data-unit="°" aria-hidden="true"></span>
+            <input type="range" name="theta" id="dirsek-theta" min="0" max="90" step="1" value="90">
+          </div>
+          <div>
+            <label for="dirsek-mass">Eldeki kütle m</label>
+            <span data-setting="mass" data-unit="kg" aria-hidden="true"></span>
+            <input type="range" name="mass" id="dirsek-mass" min="0" max="10" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="dirsek-dload">Yükün dirseğe uzaklığı d<sub>yük</sub></label>
+            <span data-setting="dload" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="dload" id="dirsek-dload" min="0.25" max="0.4" step="0.01" value="0.35">
+          </div>
+          <div>
+            <label for="dirsek-dm">Biceps moment kolu d<sub>m</sub></label>
+            <span data-setting="dm" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="dm" id="dirsek-dm" min="0.02" max="0.06" step="0.005" value="0.04">
+          </div>
+          <div class="lesson-check">
+            <input type="checkbox" name="useArm" id="dirsek-arm" value="1" checked>
+            <label for="dirsek-arm">Ön kol + el ağırlığını ekle</label>
+          </div>
+          <div>
+            <label for="dirsek-warm">Kol ağırlığı W<sub>kol</sub></label>
+            <span data-setting="warm" data-unit="N" aria-hidden="true"></span>
+            <input type="range" name="warm" id="dirsek-warm" min="5" max="25" step="1" value="15">
+          </div>
+          <div>
+            <label for="dirsek-darm">Kol ağırlığının moment kolu d<sub>kol</sub></label>
+            <span data-setting="darm" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="darm" id="dirsek-darm" min="0.1" max="0.2" step="0.01" value="0.15">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Biceps kuvveti F<sub>m</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Yük kuvveti mg</dt><dd data-result>—</dd></div>
+            <div><dt>Mekanik üstünlük MA = d<sub>m</sub>/d<sub>yük</sub></dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas class="bm-diagram" role="img" aria-label="Dirsek, üst kol, ön kol, biceps kuvveti ve eldeki yük şeması"></canvas>
+            <figcaption>Dayanak dirsekte; biceps kısa kolda, yük uzakta. MA &lt; 1 olduğunda kas kuvveti yükten büyük olmalıdır.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Moment denklemi ve θ taraması</summary>
+            <table aria-label="Dirsek momentleri">
+              <thead><tr><th scope="col">θ / °</th><th scope="col">τ<sub>yük</sub> / N·m</th><th scope="col">F<sub>m</sub> / N</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">İki boyutlu düzlem, rijit kol parçaları, biceps tek çekim kası; tendon sarılması ve dinamik ivme yok. g = 9,81 m/s². Anatomik norm iddiası yok; ölçekler öğretim içindir.</p>
+    </section>
+
+    <section class="workshop-response" id="dirsek-kuvvet-atolyesi" data-lesson-workshop aria-labelledby="dirsek-atolye-baslik">
+      <h2 id="dirsek-atolye-baslik">Yatay ön kol, 2 kg: biceps yirmi newtona mı yakın?</h2>
+      <p>Ön kol yatay (θ = 90°), biceps moment kolu d<sub>m</sub> = 4 cm, yük mesafesi 35 cm, elde m = 2 kg; kol ağırlığı ihmal ediliyor.</p>
+      <form>
+        <label for="dirsek-mc">Biceps kuvveti hangisine daha yakındır?</label>
+        <select id="dirsek-mc" name="mc" data-answer-label="Kuvvet tahminin" required>
+          <option value="">Bir seçenek seç</option>
+          <option value="20">Yaklaşık 20 N</option>
+          <option value="170">Yaklaşık 170 N</option>
+        </select>
+        <label for="dirsek-gerekce">Moment denklemini yazarak seçimini açıkla (kısa).</label>
+        <textarea id="dirsek-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve hesapla</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-dirsek-atolye-ac>Dirsek deneyinde aynı ölçüleri aç</button>
+      </div>
+    </section>
+
+    <section id="sinif" class="lesson-lab" aria-labelledby="sinif-title">
+      <h2 id="sinif-title">Kaldıraç sınıfları</h2>
+      <p>Dayanak, yük ve kas kuvvetinin sırası sınıfı belirler. Aşağıda sabit öğretim örnekleri var; çaba ve yük kollarını değiştirerek aynı τ = F r denklemini üç düzende karşılaştırın.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="sinif-class">Sınıf ve örnek</label>
+            <select name="klass" id="sinif-class">
+              <option value="1" selected>1 · Baş–boyun eğmesi (atlanto-okipital)</option>
+              <option value="2">2 · Baldır kalkışı (topuk dayanağı)</option>
+              <option value="3">3 · Dirsek / biceps</option>
+            </select>
+          </div>
+          <div>
+            <label for="sinif-reff">Çaba (kas) kolu r<sub>ç</sub></label>
+            <span data-setting="reff" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="reff" id="sinif-reff" min="0.01" max="0.5" step="0.01" value="0.04">
+          </div>
+          <div>
+            <label for="sinif-rres">Yük kolu r<sub>y</sub></label>
+            <span data-setting="rres" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="rres" id="sinif-rres" min="0.05" max="0.5" step="0.01" value="0.35">
+          </div>
+          <div>
+            <label for="sinif-wres">Yük (direnç) W</label>
+            <span data-setting="wres" data-unit="N" aria-hidden="true"></span>
+            <input type="range" name="wres" id="sinif-wres" min="5" max="800" step="5" value="20">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Gereken kas kuvveti F<sub>ç</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Yük kuvveti W</dt><dd data-result>—</dd></div>
+            <div><dt>Kuvvet MA = W/F<sub>ç</sub></dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas class="bm-diagram" role="img" aria-label="Seçili kaldıraç sınıfında dayanak, yük ve çaba kolları"></canvas>
+            <figcaption>Mor: dayanak; turuncu: yük; turkuaz: kas çabası. Sıra sınıf numarasını verir; klinik norm değildir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Üç sınıf, aynı yük W = 20 N</summary>
+            <table aria-label="Kaldıraç sınıfları karşılaştırması">
+              <thead><tr><th scope="col">Sınıf</th><th scope="col">r<sub>ç</sub> / m</th><th scope="col">r<sub>y</sub> / m</th><th scope="col">F<sub>ç</sub> / N</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Her örnek tek düzlemde bir kas çekimidir; çoklu kas paylaşımı ve bireysel farklar modelde yoktur.</p>
+    </section>
+
+    <section id="denge" class="lesson-lab" aria-labelledby="denge-title">
+      <h2 id="denge-title">Durgun tutuş: denge ve eklem basıncı</h2>
+      <p>Durgun ön kol için ΣF = 0 ve Στ = 0. Antagonist (örnekte triceps) eklenirse aynı yükü tutmak için biceps daha da yükselir; eklem tepkisi R kabaca biceps ölçeğinde kalır, küçük el yükünde bile.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="denge-mass">Kütle m</label>
+            <span data-setting="mass" data-unit="kg" aria-hidden="true"></span>
+            <input type="range" name="mass" id="denge-mass" min="0" max="10" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="denge-theta">Fleksiyon θ</label>
+            <span data-setting="theta" data-unit="°" aria-hidden="true"></span>
+            <input type="range" name="theta" id="denge-theta" min="0" max="90" step="1" value="90">
+          </div>
+          <div>
+            <label for="denge-ant">Antagonist oranı (triceps / F<sub>m,baz</sub>)</label>
+            <span data-setting="ant" data-unit="%" aria-hidden="true"></span>
+            <input type="range" name="ant" id="denge-ant" min="0" max="40" step="1" value="0">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Biceps F<sub>m</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Antagonist F<sub>ant</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Eklem tepkisi |R| (basınca yakın bileşen)</dt><dd data-result>—</dd></div>
+          </dl>
+          <p class="lesson-equilibrium" id="denge-check" role="status"></p>
+          <figure>
+            <canvas class="bm-diagram" role="img" aria-label="Durgun ön kol serbest cisim diyagramı: biceps, antagonist, yük ve eklem tepkisi"></canvas>
+            <figcaption>Kesikli ok R: eklemdeki bileşke tepki. Model iki boyutlu; tendon yolu düz çizgidir.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="lesson-limit">Dinamik hızlanma, üç boyutlu omuz hareketi ve tendon sarılması yok. R, öğretim amaçlı basitleştirilmiş bileşkedir; klinik ölçüm değildir.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>MA = d<sub>m</sub>/d<sub>yük</sub> = 0,11 ise kas, yükten kaç kat güçlü çekmelidir (kol ağırlığı olmadan)?</summary>
+        <p>Yaklaşık 1/0,11 ≈ 9 kat; bu nedenle doksan newtonluk yük bile yüzlerce newtonluk biceps gerektirebilir.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>İkinci sınıf kaldıraçta tipik olarak F<sub>ç</sub> ve W nasıl karşılaştırılır?</summary>
+        <p>Yük kaldıraç dayanağı ile kas arasındadır; çaba kolu genelde yük kolundan uzundur, bu yüzden F<sub>ç</sub> &lt; W olabilir (baldır örneği).</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="anatomi-ve-fizyoloji.html">Anatomi ve Fizyoloji</a></li>
+        <li><a href="tork-denge.html">Tork ve Denge</a></li>
+        <li><a href="homeostaz-ve-geri-besleme.html">Homeostaz ve Geri Besleme</a></li>
+        <li><a href="statik.html">Statik: Yük, Mesnet ve Denge</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax · Vücut kaldıraç düzenleri (Anatomy and Physiology 2e)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Lever#Classes_of_levers">Wikipedia · Kaldıraç sınıfları</a></li>
+        <li><a href="https://www.britannica.com/science/biomechanics">Encyclopaedia Britannica · Biyomekanik</a></li>
+        <li><a href="https://www.nobelprize.org/prizes/medicine/1939/hill/facts/">Nobel · A. V. Hill (kas mekaniği)</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    window.LessonModel = (() => {
+      /* KERNEL-BEGIN */
+      const G = 9.81;
+      const DEG = Math.PI / 180;
+
+      function sinTheta(thetaDeg) {
+        const t = +thetaDeg;
+        if (!Number.isFinite(t) || t < 0 || t > 90) throw RangeError("θ sınırı");
+        if (t >= 89.5) return 1;
+        return Math.sin(t * DEG);
+      }
+
+      function dirsek({
+        mass = 2,
+        dload = 0.35,
+        dm = 0.04,
+        darm = 0.15,
+        warm = 15,
+        theta = 90,
+        useArm = true,
+      } = {}) {
+        const m = +mass;
+        const dLoad = +dload;
+        const dM = +dm;
+        const dArm = +darm;
+        const W = +warm;
+        const s = sinTheta(theta);
+        if (m < 0 || m > 10 || dLoad <= 0 || dM <= 0) throw RangeError("dirsek girdi");
+        const armTorque = useArm ? W * dArm * s : 0;
+        const loadTorque = m * G * dLoad * s;
+        const torque = armTorque + loadTorque;
+        const Fm = torque / dM;
+        const Fload = m * G;
+        const MA = dM / dLoad;
+        return { Fm, Fload, MA, torque, s, armTorque, loadTorque };
+      }
+
+      const LEVER_PRESETS = Object.freeze({
+        1: { reff: 0.05, rres: 0.12, wres: 50, label: "atlanto-okipital" },
+        2: { reff: 0.42, rres: 0.18, wres: 700, label: "baldır" },
+        3: { reff: 0.04, rres: 0.35, wres: 19.62, label: "biceps" },
+      });
+
+      function kaldirac({ klass = 3, reff = 0.04, rres = 0.35, wres = 20 } = {}) {
+        const rc = +reff;
+        const ry = +rres;
+        const W = +wres;
+        const k = +klass;
+        if (rc <= 0 || ry <= 0 || W < 0) throw RangeError("kaldıraç");
+        const Feff = (W * ry) / rc;
+        const MAforce = W > 0 ? W / Feff : 0;
+        return { Feff, W, MAforce, rc, ry, klass: k };
+      }
+
+      function denge({ mass = 2, theta = 90, ant = 0, dload = 0.35, dm = 0.04, useArm = false, warm = 0, darm = 0.15 } = {}) {
+        const base = dirsek({ mass, dload, dm, darm, warm, theta, useArm });
+        const antFrac = Math.max(0, Math.min(0.4, +ant / 100));
+        const dAnt = dm * 1.2;
+        const Fant = antFrac * base.Fm;
+        const extraMoment = Fant * dAnt;
+        const Fm = (base.torque + extraMoment) / dm;
+        const vert = (useArm ? warm : 0) + mass * G;
+        const sumF = Fm - vert - Fant;
+        const RY = -sumF;
+        const Rmag = Math.hypot(RY, Fant * 0.15);
+        const tauCheck = Fm * dm - base.torque - Fant * dAnt;
+        const forceCheck = Fm + RY - vert - Fant;
+        return {
+          Fm,
+          Fant,
+          Rmag,
+          RY,
+          tauCheck,
+          forceCheck,
+          dAnt,
+          Fload: base.Fload,
+        };
+      }
+
+      function torqueScan(step = 15) {
+        const rows = [];
+        for (let th = 0; th <= 90; th += step) {
+          const r = dirsek({ theta: th });
+          rows.push({ theta: th, torque: r.torque, Fm: r.Fm });
+        }
+        return rows;
+      }
+
+      function workshopAnswer() {
+        const r = dirsek({ mass: 2, dload: 0.35, dm: 0.04, theta: 90, useArm: false });
+        return { Fm: r.Fm, choice: "170", near20: 20, near170: r.Fm };
+      }
+
+      return Object.freeze({
+        G,
+        dirsek,
+        kaldirac,
+        denge,
+        torqueScan,
+        workshopAnswer,
+        LEVER_PRESETS,
+      });
+      /* KERNEL-END */
+    })();
+
+    const { format: f } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    function showRows(table, rows) {
+      const body = table.tBodies[0];
+      body.replaceChildren(...rows.map(([label, ...values]) => {
+        const row = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        row.append(heading);
+        for (const value of values) row.insertCell().textContent = value;
+        return row;
+      }));
+    }
+
+    function mountDiagramLabs(models) {
+      for (const [id, view] of Object.entries(models)) {
+        const panel = document.getElementById(id);
+        const form = panel.querySelector("form");
+        const table = panel.querySelector("table");
+        const readouts = panel.querySelectorAll("[data-result]");
+        const settings = panel.querySelectorAll("[data-setting]");
+        const refresh = () => {
+          const inputs = Object.fromEntries(new FormData(form));
+          settings.forEach((output) => {
+            const value = f(Number(inputs[output.dataset.setting]));
+            const label = output.dataset.unit === "%" ? `%\u00a0${value}` : `${value} ${output.dataset.unit}`.trim();
+            output.textContent = label;
+            form.elements.namedItem(output.dataset.setting).setAttribute("aria-valuetext", label);
+          });
+          const result = view(inputs);
+          readouts.forEach((output, i) => { output.textContent = result.readouts[i]; });
+          if (table && result.rows) showRows(table, result.rows);
+        };
+        form.addEventListener("submit", (event) => event.preventDefault());
+        form.addEventListener("input", refresh);
+        form.addEventListener("reset", () => requestAnimationFrame(refresh));
+        refresh();
+      }
+    }
+
+    function themeColors(canvas) {
+      const light = document.documentElement.dataset.theme === "light";
+      return light
+        ? { bg: "#f4f7fb", ink: "#1e293b", muted: "#64748b", accent: "#0d9488", warm: "#c2410c", joint: "#7c3aed" }
+        : { bg: "#0f172a", ink: "#e2e8f0", muted: "#94a3b8", accent: "#5eead4", warm: "#fb923c", joint: "#c4b5fd" };
+    }
+
+    function setupCanvas(canvas) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return null;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      const p = themeColors(canvas);
+      ctx.fillStyle = p.bg;
+      ctx.fillRect(0, 0, w, h);
+      return { ctx, w, h, p };
+    }
+
+    function drawArrow(ctx, x0, y0, x1, y1, col) {
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+      const a = Math.atan2(y1 - y0, x1 - x0);
+      const head = 7;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - head * Math.cos(a - 0.45), y1 - head * Math.sin(a - 0.45));
+      ctx.lineTo(x1 - head * Math.cos(a + 0.45), y1 - head * Math.sin(a + 0.45));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawDirsekDiagram(canvas, thetaDeg, r) {
+      const s = setupCanvas(canvas);
+      if (!s) return;
+      const { ctx, w, h, p } = s;
+      const elbowX = w * 0.28;
+      const elbowY = h * 0.55;
+      const rad = (90 - thetaDeg) * Math.PI / 180;
+      const fore = 0.42 * w;
+      const handX = elbowX + fore * Math.cos(rad);
+      const handY = elbowY - fore * Math.sin(rad);
+      const upper = 0.22 * w;
+      ctx.strokeStyle = p.ink;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(elbowX - upper, elbowY - upper * 0.35);
+      ctx.lineTo(elbowX, elbowY);
+      ctx.lineTo(handX, handY);
+      ctx.stroke();
+      ctx.fillStyle = p.muted;
+      ctx.beginPath();
+      ctx.arc(elbowX, elbowY, 6, 0, 2 * Math.PI);
+      ctx.fill();
+      const loadLen = Math.min(55, 15 + r.Fload * 1.2);
+      drawArrow(ctx, handX, handY, handX, handY + loadLen, p.warm);
+      ctx.fillStyle = p.warm;
+      ctx.font = "11px system-ui";
+      ctx.fillText("mg", handX + 8, handY + loadLen * 0.6);
+      const bicepY = elbowY - 38;
+      drawArrow(ctx, elbowX + 8, bicepY - r.Fm * 0.08, elbowX + 8, bicepY, p.accent);
+      ctx.fillStyle = p.accent;
+      ctx.fillText("F_m", elbowX + 14, bicepY - r.Fm * 0.05);
+      ctx.fillStyle = p.muted;
+      ctx.font = "10px system-ui";
+      ctx.fillText("θ = " + f(thetaDeg, 0) + "°", elbowX + 20, elbowY + 28);
+    }
+
+    function drawSinifDiagram(canvas, data) {
+      const s = setupCanvas(canvas);
+      if (!s) return;
+      const { ctx, w, h, p } = s;
+      const y = h * 0.62;
+      const fulcrum = w * 0.2;
+      const loadX = w * (0.25 + data.ry * 0.9);
+      const effX = w * (0.25 + data.rc * 2.2);
+      ctx.strokeStyle = p.ink;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(fulcrum, y);
+      ctx.lineTo(Math.max(loadX, effX) + 30, y - 4);
+      ctx.stroke();
+      ctx.fillStyle = p.joint;
+      ctx.beginPath();
+      ctx.moveTo(fulcrum, y + 18);
+      ctx.lineTo(fulcrum - 10, y + 30);
+      ctx.lineTo(fulcrum + 10, y + 30);
+      ctx.closePath();
+      ctx.fill();
+      drawArrow(ctx, loadX, y, loadX, y + Math.min(60, data.W * 0.07), p.warm);
+      drawArrow(ctx, effX, y, effX, y - Math.min(70, data.Feff * 0.07), p.accent);
+      ctx.fillStyle = p.muted;
+      ctx.font = "11px system-ui";
+      ctx.fillText("Sınıf " + data.klass, w * 0.06, h * 0.2);
+      ctx.fillText("r_y", loadX - 6, y + 48);
+      ctx.fillText("r_ç", effX - 6, y - 52);
+    }
+
+    function drawDengeDiagram(canvas, state) {
+      const s = setupCanvas(canvas);
+      if (!s) return;
+      const { ctx, w, h, p } = s;
+      const ex = w * 0.3;
+      const ey = h * 0.5;
+      const hx = w * 0.78;
+      ctx.strokeStyle = p.ink;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(ex - 70, ey - 20);
+      ctx.lineTo(ex, ey);
+      ctx.lineTo(hx, ey);
+      ctx.stroke();
+      drawArrow(ctx, ex + 18, ey - 55, ex + 18, ey - 55 - Math.min(80, state.Fm * 0.06), p.accent);
+      drawArrow(ctx, ex + 40, ey + 12, ex + 40, ey + 12 + Math.min(50, state.Fant * 0.12 + 8), p.warm);
+      drawArrow(ctx, hx, ey, hx, ey + 40, p.warm);
+      drawArrow(ctx, ex, ey, ex - 35, ey + 25, p.joint);
+      ctx.setLineDash([4, 4]);
+      drawArrow(ctx, ex, ey, ex, ey - Math.min(90, state.Rmag * 0.05), p.joint);
+      ctx.setLineDash([]);
+      ctx.fillStyle = p.muted;
+      ctx.font = "11px system-ui";
+      ctx.fillText("R", ex - 22, ey - Math.min(70, state.Rmag * 0.04));
+    }
+
+    mountDiagramLabs({
+      dirsek(inputs) {
+        const useArm = inputs.useArm === "1";
+        const r = model.dirsek({
+          mass: inputs.mass,
+          dload: inputs.dload,
+          dm: inputs.dm,
+          darm: inputs.darm,
+          warm: inputs.warm,
+          theta: inputs.theta,
+          useArm,
+        });
+        const canvas = document.querySelector("#dirsek canvas");
+        drawDirsekDiagram(canvas, +inputs.theta, r);
+        const scan = model.torqueScan(15);
+        return {
+          readouts: [`${f(r.Fm)} N`, `${f(r.Fload)} N`, f(r.MA, 3)],
+          rows: scan.map((row) => [`${f(row.theta, 0)}`, `${f(row.torque, 2)} N·m`, `${f(row.Fm)} N`]),
+        };
+      },
+      sinif(inputs) {
+        const klass = +inputs.klass;
+        const preset = model.LEVER_PRESETS[klass];
+        const data = model.kaldirac({
+          klass,
+          reff: inputs.reff,
+          rres: inputs.rres,
+          wres: inputs.wres,
+        });
+        drawSinifDiagram(document.querySelector("#sinif canvas"), data);
+        const compare = [1, 2, 3].map((k) => {
+          const pr = model.LEVER_PRESETS[k];
+          const row = model.kaldirac({ klass: k, reff: pr.reff, rres: pr.rres, wres: 20 });
+          return [`${k} · ${pr.label}`, f(pr.reff, 2), f(pr.rres, 2), `${f(row.Feff)} N`];
+        });
+        return {
+          readouts: [`${f(data.Feff)} N`, `${f(data.W)} N`, f(data.MAforce, 2)],
+          rows: compare,
+        };
+      },
+      denge(inputs) {
+        const state = model.denge({
+          mass: inputs.mass,
+          theta: inputs.theta,
+          ant: inputs.ant,
+        });
+        drawDengeDiagram(document.querySelector("#denge canvas"), state);
+        const check = document.getElementById("denge-check");
+        check.textContent =
+          "Στ kontrolü: " + f(state.tauCheck, 3) + " N·m · ΣF_y kontrolü: " + f(state.forceCheck, 3) +
+          " N. Küçük m ile |R| ≈ " + f(state.Rmag) + " N, F_m ile aynı büyüklük düzeninde.";
+        return {
+          readouts: [`${f(state.Fm)} N`, `${f(state.Fant)} N`, `${f(state.Rmag)} N`],
+        };
+      },
+    });
+
+    const sinifForm = document.querySelector("#sinif form");
+    sinifForm.addEventListener("change", (e) => {
+      if (e.target.name !== "klass") return;
+      const pr = model.LEVER_PRESETS[+e.target.value];
+      sinifForm.elements.reff.value = pr.reff;
+      sinifForm.elements.rres.value = pr.rres;
+      sinifForm.elements.wres.value = pr.wres;
+      sinifForm.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    const ws = document.getElementById("dirsek-kuvvet-atolyesi");
+    const ans = model.workshopAnswer();
+    window.AcelyaWorkshopResponse.mount(ws, {
+      compare({ mc }) {
+        const feedback = [];
+        if (mc !== ans.choice) {
+          feedback.push("Yükteki moment mg·d = " + f(2 * model.G * 0.35, 2) + " N·m; d_m = 0,04 m ile F_m ≈ " + f(ans.Fm, 1) + " N.");
+        }
+        return [
+          {
+            label: "Hesap",
+            text: "F_m = m g d_yük / d_m = 2 × 9,81 × 0,35 / 0,04 ≈ " + f(ans.Fm, 1) + " N — yani ~170 N bandı, ~20 N değil.",
+          },
+          {
+            label: "Mekanik üstünlük",
+            text: "MA = d_m/d_yük ≈ 0,11; üçüncü sınıf kaldıraç kası yükten bir sıra büyük zorlar.",
+          },
+          {
+            label: "Tahmininle karşılaştır",
+            text: mc === ans.choice ? "Seçimin modelle örtüşüyor." : feedback.join(" "),
+          },
+        ];
+      },
+    });
+
+    ws.querySelector("[data-dirsek-atolye-ac]").addEventListener("click", () => {
+      const panel = document.getElementById("dirsek");
+      const form = panel.querySelector("form");
+      form.elements.theta.value = "90";
+      form.elements.mass.value = "2";
+      form.elements.dload.value = "0.35";
+      form.elements.dm.value = "0.04";
+      form.elements.useArm.checked = false;
+      form.dispatchEvent(new Event("input", { bubbles: true }));
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    new ResizeObserver(() => {
+      document.querySelectorAll("#dirsek canvas, #sinif canvas, #denge canvas").forEach((c) => {
+        const panel = c.closest(".lesson-lab");
+        if (!panel) return;
+        panel.querySelector("form")?.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }).observe(document.querySelector(".lesson"));
+
+    new MutationObserver(() => {
+      document.querySelectorAll("#dirsek form, #sinif form, #denge form").forEach((form) => {
+        form.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  </script>
+</body>
+</html>

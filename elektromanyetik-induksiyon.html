@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elektromanyetik İndüksiyon: Faraday Yasası, Lenz Kuralı ve Güç</title>
+  <meta name="description" content="Manyetik alana girip çıkan iletken çerçevede akıyı ve indüksiyon akımını izleyin, Lenz fren kuvvetiyle mekanik iş–Joule ısısı bütçesini doğrulayın ve dönen sarımda alternatif EMK üretimini inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <style>
+    .induksiyon-figure {
+      margin: 0 0 14px;
+    }
+    .induksiyon-sema {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      overflow: hidden;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .induksiyon-ek-grafik {
+      margin: 14px 0 0;
+    }
+    body.app-page .lesson canvas.induksiyon-kisa-tuval {
+      height: clamp(175px, 24vw, 215px);
+    }
+    .induksiyon-atolye-dugmeler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .lesson-metrics:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  </style>
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="elektromanyetik-induksiyon">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Elektromanyetik İndüksiyon: Faraday Yasası, Lenz Kuralı ve Güç</h1>
+      <p>Durgun bir manyetik alan tek başına akım üretmez; gerilimi doğuran şey yüzeyden geçen manyetik akının zamanla değişmesidir. Alana girip çıkan bir çerçevede, frenlenen iletken çubukta ve dönen sarımda akıyı, EMK yönünü ve güç bütçesini üç ayrı düzenekte inceleyin.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#cerceve">Manyetik bölgeye giren ve çıkan çerçeve</a>
+      <a href="#cerceve-akisi-atolyesi">Tahmin atölyesi</a>
+      <a href="#lenz-guc">Lenz kuvveti ve güç bütçesi</a>
+      <a href="#jenerator">Dönen sarım ve alternatif EMK</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="cerceve" class="lesson-lab" aria-labelledby="cerceve-title">
+      <h2 id="cerceve-title">Manyetik bölgeye giren ve çıkan iletken çerçeve</h2>
+      <p>Genişliği d = 0,30 m olan dikdörtgen iletken çerçeve, genişliği W = 0,60 m olan düzgün manyetik alan bölgesinden (sayfa içine doğru ×) sabit v süratiyle sağa çekiliyor. Ön kenar konumu x sürgüsünü 0 ile 0,90 m arasında kaydırarak giriş, tam içeride kalış ve çıkış evrelerini karşılaştırın.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="cerceve-x">Ön kenar konumu x</label>
+            <span data-setting="x" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="x" id="cerceve-x" min="0" max="0.9" step="0.01" value="0.15">
+          </div>
+          <div>
+            <label for="cerceve-h">Çerçeve yüksekliği h</label>
+            <span data-setting="h" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="h" id="cerceve-h" min="0.1" max="0.6" step="0.05" value="0.2">
+          </div>
+          <div>
+            <label for="cerceve-b">Manyetik alan şiddeti B</label>
+            <span data-setting="B" data-unit="T" aria-hidden="true"></span>
+            <input type="range" name="B" id="cerceve-b" min="0.2" max="2" step="0.1" value="0.5">
+          </div>
+          <div>
+            <label for="cerceve-v">Çekme sürati v</label>
+            <span data-setting="v" data-unit="m/s" aria-hidden="true"></span>
+            <input type="range" name="v" id="cerceve-v" min="0.5" max="8" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="cerceve-r">Çerçeve direnci R</label>
+            <span data-setting="R" data-unit="Ω" aria-hidden="true"></span>
+            <input type="range" name="R" id="cerceve-r" min="0.5" max="10" step="0.5" value="2">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl id="cerceve-olcumleri" class="lesson-metrics" aria-label="Çerçeve akı, EMK ve akım ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Manyetik akı Φ<sub>B</sub>(x)</dt><dd data-result>—</dd></div>
+            <div><dt>Tepe akı B·h·d</dt><dd data-result>—</dd></div>
+            <div><dt>İndüksiyon EMK'si ℰ</dt><dd data-result>—</dd></div>
+            <div><dt>İndüksiyon akımı I</dt><dd data-result>—</dd></div>
+            <div><dt>Manyetik fren kuvveti</dt><dd data-result>—</dd></div>
+            <div><dt>Geçiş evresi</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure class="induksiyon-figure">
+            <svg id="cerceve-sahne" class="induksiyon-sema" viewBox="0 0 600 184" role="img" aria-label="Manyetik alan bölgesinden geçen dikdörtgen iletken çerçeve, akım okları ve manyetik fren kuvveti"></svg>
+            <figcaption>Gölgeli bölge (0 ≤ x ≤ 0,60 m) sayfa içine doğru düzgün B alanını gösterir. Oklar indüksiyon akımının yönünü ve harekete karşı koyan manyetik kuvveti belirtir.</figcaption>
+          </figure>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Ön kenar konumu x boyunca manyetik akı Φ<sub>B</sub>(x) (mWb). Yamuk tepesinde (0,30–0,60 m) akı en büyük değerinde sabit kalır; kesikli çizgi seçili konumdaki akıyı gösterir.</figcaption>
+          </figure>
+          <figure class="induksiyon-ek-grafik">
+            <canvas id="cerceve-emk-tuval" class="induksiyon-kisa-tuval" aria-hidden="true"></canvas>
+            <figcaption>Aynı konum ekseninde indüksiyon EMK'si ℰ(x) = −dΦ<sub>B</sub>/dt (V). Girişte negatif (saat yönü tersi), tam içeride sıfır, çıkışta pozitif (saat yönünde) darbe oluşur.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Manyetik bölgeye giren ve çıkan çerçeve konum tablosu">
+              <thead><tr><th scope="col">Ön kenar x</th><th scope="col">Akı Φ<sub>B</sub></th><th scope="col">EMK ℰ</th><th scope="col">Akım ve yön</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Sabit çekme sürati, keskin kenarlı düzgün manyetik alan (kenar saçaklanması yok) ve ihmal edilebilir öz-indüktans varsayılır. Pozitif dolaşım yönü sayfa içine bakan yüzey normaliyle sağ el kuralına göre saat yönüdür; bu seçime göre girişte ℰ = −Bhv, çıkışta ℰ = +Bhv olur.</p>
+    </section>
+
+    <section class="workshop-response" id="cerceve-akisi-atolyesi" data-lesson-workshop aria-labelledby="cerceve-akisi-baslik">
+      <h2 id="cerceve-akisi-baslik">Akı en büyükken akım ne olur, çekme hızı ikiye katlanınca ısınma gücü kaç kat artar?</h2>
+      <p>Yüksekliği h = 0,20 m, genişliği d = 0,30 m ve toplam direnci R = 2,0 Ω olan dikdörtgen iletken çerçeve, W = 0,60 m genişliğindeki düzgün B = 0,50 T manyetik alan bölgesinden sabit süratle geçiriliyor. İlk soru: çerçeve tamamen alanın içindeyken (0,30 m &lt; x &lt; 0,60 m) 2,0 m/s hızla ilerlerken çerçeveden geçen manyetik akı en büyük değerindedir (0,030 Wb); indüksiyon akımına ne olur? İkinci soru: ön kenar alana girerken çekme hızı 2,0 m/s değerinden 4,0 m/s değerine iki katına çıkarılırsa dirençteki ısınma gücü (I²R) kaç katına çıkar?</p>
+      <form>
+        <label for="atolye-iceride">Çerçeve tamamen manyetik alanın içindeyken (0,30 m &lt; x &lt; 0,60 m) indüksiyon akımı nasıl davranır?</label>
+        <select id="atolye-iceride" name="iceride" data-answer-label="Çerçeve tamamen alanın içindeyken akım" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="sifir">Akım sıfır olur</option>
+          <option value="en-buyuk">Akı en büyük olduğu için akım da en büyük olur</option>
+          <option value="sabit-ters">Girişteki akımın tersi yönde sabit akar</option>
+        </select>
+        <label for="atolye-guc">Ön kenar alana girerken çekme hızı 2,0 m/s yerine 4,0 m/s yapılırsa dirençteki ısınma gücü (I²R) nasıl değişir?</label>
+        <select id="atolye-guc" name="guc" data-answer-label="Çekme hızı iki katına çıkınca ısınma gücü" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="iki">2 katına çıkar</option>
+          <option value="dort">4 katına çıkar</option>
+          <option value="ayni">Değişmez</option>
+        </select>
+        <label for="atolye-gerekce">Akının büyüklüğü ile zamana göre değişim hızını ve çekme hızının hem akıma hem kuvvete etkisini düşünerek iki tahminini nasıl açıklarsın?</label>
+        <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve modelle karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>İki durumu ilgili laboratuvar düzeneklerinde doğrudan açıp akı, EMK ve güç bütçesi okumalarını inceleyebilirsin.</p>
+        <div class="induksiyon-atolye-dugmeler">
+          <button type="button" class="app-btn-ghost" data-induksiyon-durum="icerde">Tam içerideki çerçeveyi aç (x = 0,45 m)</button>
+          <button type="button" class="app-btn-ghost" data-induksiyon-durum="hizli">4,0 m/s hızda güç bütçesini aç</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="lenz-guc" class="lesson-lab" aria-labelledby="lenz-guc-title">
+      <h2 id="lenz-guc-title">Lenz kuvveti ve mekanik iş–Joule ısısı bütçesi</h2>
+      <p>Boyu L olan iletken çubuk (veya alana giren çerçevenin ön kenarı), R dirençli ray devresi üzerinde B manyetik alanı içinde sabit v süratiyle çekiliyor. İndüklenen akım I = BLv/R, harekete zıt yönlü F<sub>manyetik</sub> = ILB = B²L²v/R fren kuvveti doğurur. Sabit hız için dış çekme gücünün P<sub>mek</sub> = F<sub>dış</sub>·v elektriksel ısınma gücüne P<sub>ısıtma</sub> = I²R bire bir eşit olduğunu ve P ∝ v² ile P ∝ B² ölçeklenmesini sınayın.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="lenz-b">Manyetik alan şiddeti B</label>
+            <span data-setting="B" data-unit="T" aria-hidden="true"></span>
+            <input type="range" name="B" id="lenz-b" min="0.2" max="2" step="0.1" value="0.5">
+          </div>
+          <div>
+            <label for="lenz-l">İletken boyu L</label>
+            <span data-setting="L" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="L" id="lenz-l" min="0.1" max="0.6" step="0.05" value="0.2">
+          </div>
+          <div>
+            <label for="lenz-v">Çekme sürati v</label>
+            <span data-setting="v" data-unit="m/s" aria-hidden="true"></span>
+            <input type="range" name="v" id="lenz-v" min="0.5" max="8" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="lenz-r">Devre direnci R</label>
+            <span data-setting="R" data-unit="Ω" aria-hidden="true"></span>
+            <input type="range" name="R" id="lenz-r" min="0.5" max="10" step="0.5" value="2">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl id="lenz-guc-olcumleri" class="lesson-metrics" aria-label="Lenz kuvveti ve güç bütçesi ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Hareket EMK'si |ℰ|</dt><dd data-result>—</dd></div>
+            <div><dt>İndüksiyon akımı I</dt><dd data-result>—</dd></div>
+            <div><dt>Manyetik fren kuvveti</dt><dd data-result>—</dd></div>
+            <div><dt>Mekanik çekme gücü P<sub>mek</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Joule ısınma gücü I²R</dt><dd data-result>—</dd></div>
+            <div><dt>Güç bütçesi farkı</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure class="induksiyon-figure">
+            <svg id="lenz-sahne" class="induksiyon-sema" viewBox="0 0 600 176" role="img" aria-label="Ray üzerinde çekilen iletken çubukta dış çekme kuvveti, manyetik fren kuvveti ve dirençte Joule ısınması"></svg>
+            <figcaption>Sabit hızda sağa çeken F<sub>dış</sub> ile sola frenleyen F<sub>manyetik</sub> = ILB dengededir; mekanik iş doğrudan R direncinde Joule ısısına dönüşür.</figcaption>
+          </figure>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Çekme sürati v boyunca mekanik güç P<sub>mek</sub> (düz turkuaz parabol) ve elektriksel ısınma gücü I²R (kesikli kehribar eğri) üst üste çakışır. Yatay kesikli mor çizgi seçili süratteki gücü gösterir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Çekme süratine göre kuvvet ve güç bütçesi">
+              <thead><tr><th scope="col">Sürat v</th><th scope="col">|ℰ|</th><th scope="col">Akım I</th><th scope="col">P<sub>mek</sub></th><th scope="col">I²R</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Sabit süratli durağan rejim (ivme a = 0, F<sub>dış</sub> = F<sub>manyetik</sub>) modellenir. Çevrimin öz-indüktansı (L<sub>öz</sub>), tel ısındıkça direncin kayması, ray–çubuk mekanik sürtünmesi ve elektromanyetik ışıma kayıpları ihmal edilmiştir.</p>
+    </section>
+
+    <section id="jenerator" class="lesson-lab" aria-labelledby="jenerator-title">
+      <h2 id="jenerator-title">Dönen sarım ve alternatif EMK üretimi</h2>
+      <p>Alanı A = 0,04 m² olan N sarımlı bobin, düzgün B manyetik alanı içinde f frekansıyla dönüyor. Toplam akı bağı Φ(t) = NBA cos(2πft) iken indüklenen gerilim ℰ(t) = 2πfNBA sin(2πft) olur. Anlık dönme açısı θ sürgüsüyle akı sıfırdan geçerken EMK'nin neden tepe yaptığını gözlemleyin.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="jen-n">Sarım sayısı N</label>
+            <span data-setting="N" data-unit="sarım" aria-hidden="true"></span>
+            <input type="range" name="N" id="jen-n" min="10" max="200" step="5" value="50">
+          </div>
+          <div>
+            <label for="jen-f">Dönme frekansı f</label>
+            <span data-setting="freq" data-unit="Hz" aria-hidden="true"></span>
+            <input type="range" name="freq" id="jen-f" min="1" max="60" step="1" value="10">
+          </div>
+          <div>
+            <label for="jen-b">Manyetik alan şiddeti B</label>
+            <span data-setting="B" data-unit="T" aria-hidden="true"></span>
+            <input type="range" name="B" id="jen-b" min="0.1" max="2" step="0.1" value="0.5">
+          </div>
+          <div>
+            <label for="jen-aci">Anlık dönme açısı θ</label>
+            <span data-setting="angle" data-unit="°" aria-hidden="true"></span>
+            <input type="range" name="angle" id="jen-aci" min="0" max="360" step="15" value="90">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl id="jenerator-olcumleri" class="lesson-metrics" aria-label="Alternatif EMK jeneratörü ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Tepe EMK ℰ<sub>tepe</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Etkin EMK ℰ<sub>etkin</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Tepe akı bağı N·B·A</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili açıda Φ(θ)</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili açıda ℰ(θ)</dt><dd data-result>—</dd></div>
+            <div><dt>Periyot T</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure class="induksiyon-figure">
+            <svg id="jenerator-sahne" class="induksiyon-sema" viewBox="0 0 600 184" role="img" aria-label="Düzgün manyetik alanda dönen sarım kesiti ve akı ile EMK arasındaki 90 derece faz farkı"></svg>
+            <figcaption>Solda θ açısındaki sarım kesiti ve yüzey normali n; sağda normalize akı Φ/Φ<sub>tepe</sub> = cos θ (mor) ile normalize EMK ℰ/ℰ<sub>tepe</sub> = sin θ (turkuaz) arasındaki 90° faz farkı görülür.</figcaption>
+          </figure>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Bir tam periyot (0–T) boyunca alternatif EMK ℰ(t) (turkuaz sinüs eğrisi). Kesikli mor çizgiler ±ℰ<sub>etkin</sub> = ±ℰ<sub>tepe</sub>/√2 düzeyini gösterir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Dönen sarımda açıya göre akı ve EMK tablosu">
+              <thead><tr><th scope="col">Açı θ (zaman)</th><th scope="col">Akı bağı Φ(t)</th><th scope="col">Anlık EMK ℰ(t)</th><th scope="col">Fiziksel durum</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Sabit A = 0,04 m² sarım alanı, düzgün manyetik alan ve sabit açısal hız ω = 2πf varsayılır. Yük akımının oluşturduğu armatür manyetik tepkisi, demir çekirdek doyumu/histerezisi ve bilezik–fırça temas gerilim düşümü model dışındadır.</p>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Akının kendisi değil, akının değişim hızı</h3>
+      <p>Bir yüzeyden geçen manyetik akı Φ<sub>B</sub> = ∫ B·dA yüzey içindeki alan çizgisi sayısının ölçüsüdür; ancak Faraday yasası ℰ = −dΦ<sub>B</sub>/dt bağıntısıyla yalnızca bu akının zamana göre türevine bakar. Dikdörtgen çerçeve W = 0,60 m genişliğindeki bölgenin bütünüyle içindeyken (0,30 m ≤ x ≤ 0,60 m) akı B·h·d tepe değerindedir, fakat çerçeveye giren yeni alan çizgisi kadar çıkan çizgi de yoktur. Aynı sonucu yük taşıyıcılarına etkiyen Lorentz kuvvetinden de okuyabilirsiniz: sağ ve sol düşey kenarlar aynı B alanında aynı v hızıyla ilerlediğinden iki kenarda da yukarı yönlü eşit Bhv hareket EMK'si oluşur ve kapalı çevrim boyunca net EMK sıfırlanır.</p>
+      <h3>Lenz kuralı ve enerji korunumu</h3>
+      <p>Faraday yasasındaki eksi işareti (Lenz kuralı), indüksiyon akımının kendisini doğuran akı değişimine karşı koyacak yönde manyetik alan ürettiğini söyler. İletken çubuk sağa çekilirken indüksiyon akımı saat yönünün tersine dolaşır ve çubuk üzerinde sola doğru F<sub>manyetik</sub> = ILB = B²L²v/R fren kuvveti oluşturur. İşaret ters olsaydı küçük bir itmeyle başlayan çubuk hem kendi kendini hızlandırır hem de R direncini ısıtarak yoktan enerji üretirdi. Gerçekte sabit v süratini korumak için dışarıdan uygulanan P<sub>mek</sub> = F<sub>dış</sub>·v = B²L²v²/R mekanik gücü, dirençte birim zamanda açığa çıkan I²R Joule ısısına tam eşittir.</p>
+      <h3>Dönen sarımda çeyrek periyotluk faz kayması ve etkin değer</h3>
+      <p>Sarım düzlemi alan çizgilerine dikken (θ = 0°) içinden geçen akı en büyüktür (Φ<sub>tepe</sub> = NBA), fakat kenar telleri o an alan çizgilerine paralel hareket ettiği için cos(ωt) eğrisinin eğimi sıfırdır ve ℰ = 0 V olur. Çeyrek tur sonra (θ = 90°) sarım düzlemi alana paraleldir; içinden geçen anlık akı sıfırdır ama kenar telleri alan çizgilerini dik keser ve akı en dik eğimle işaret değiştirir, dolayısıyla ℰ<sub>tepe</sub> = 2πfNBA tepe değerine ulaşır. Bir tam periyotta sin²(ωt) ortalaması 1/2 olduğundan aynı dirençte aynı ortalama ısıyı üreten doğru gerilim eşdeğeri ℰ<sub>etkin</sub> = ℰ<sub>tepe</sub>/√2 olur.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>Çerçeve alandan çıkarken akım yön değiştirir; peki manyetik kuvvet neden yine sola (harekete zıt) yönelir?</summary>
+        <p>Çıkışta ön kenar artık alan dışındadır; manyetik kuvvet yalnızca hâlâ alan içinde kalan sol (arka) kenara etkir. Akım saat yönüne döndüğü için sol kenardan yukarı doğru geçer ve sayfa içine bakan B alanında I(L × B) kuvveti yine sola, yani çerçevenin alandan çıkışını frenleyecek yöne işaret eder.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Jeneratörde yalnızca dönme frekansı f = 10 Hz değerinden 30 Hz değerine üç katına çıkarılırsa tepe akı bağı ve tepe EMK nasıl değişir?</summary>
+        <p>Tepe akı bağı Φ<sub>tepe</sub> = NBA yalnızca sarım sayısına, alana ve manyetik alana bağlı olduğu için 1,000 Wb değerinde sabit kalır. Buna karşılık aynı akı değişimi üçte bir sürede gerçekleştiği için ℰ<sub>tepe</sub> = 2πfNBA üç katına (62,83 V değerinden 188,50 V değerine) çıkar.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Çerçevede küçük bir kesik açılsa (açık devre, R → ∞) çerçeve alana girerken EMK ve çekme kuvveti ne olur?</summary>
+        <p>Ön kenardaki serbest yükler Lorentz kuvvetiyle uçlarda birikene kadar ayrışır ve kesik uçları arasında yine |ℰ| = Bhv gerilimi oluşur. Ancak kapalı çevrimden sürekli I akımı geçmediği için F<sub>manyetik</sub> = ILB = 0 olur; kararlı durumda çerçeveyi sabit hızla çekmek mekanik güç gerektirmez.</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="manyetik-alan.html">Manyetik Alan Laboratuvarı: Akımdan Alana, Alandan Akıma</a></li>
+        <li><a href="lorentz-kuvveti.html">Lorentz Kuvveti: Yüklü Parçacık Laboratuvarı</a></li>
+        <li><a href="alternatif-akim.html">Alternatif Akım: RLC Devresi, Fazörler ve Rezonans</a></li>
+        <li><a href="maxwell-denklemleri-ve-alanlar.html">Maxwell Denklemleri ve Alanlar: Akı, Dolaşım ve Işık</a></li>
+        <li><a href="onsart.html#temel-fizik">Önşart · Temel Fizik Dizisi</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law">OpenStax · University Physics Volume 2, Bölüm 13: Elektromanyetik İndüksiyon</a></li>
+        <li><a href="https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/">MIT OpenCourseWare · 8.02 Physics II: Electricity and Magnetism</a></li>
+        <li><a href="https://www.feynmanlectures.caltech.edu/II_17.html">The Feynman Lectures on Physics · Cilt II, Bölüm 17: İndüksiyon Yasaları</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    Object.defineProperty(window, "LessonModel", {
+      value: (() => {
+        /* KERNEL-BEGIN */
+        const FIELD_WIDTH = 0.6;
+        const LOOP_WIDTH = 0.3;
+        const COIL_AREA = 0.04;
+        const EPS = 1e-9;
+
+        function requireFinite(name, value) {
+          if (!Number.isFinite(value)) throw new RangeError(`${name} sonlu bir sayı olmalı.`);
+        }
+
+        function overlapLength(x, d = LOOP_WIDTH, W = FIELD_WIDTH) {
+          requireFinite("x", x);
+          requireFinite("d", d);
+          requireFinite("W", W);
+          if (d <= 0 || W <= 0) throw new RangeError("Genişlikler pozitif olmalı.");
+          return Math.max(0, Math.min(x, W) - Math.max(x - d, 0));
+        }
+
+        function fluxAtPosition(x, h = 0.2, B = 0.5, d = LOOP_WIDTH, W = FIELD_WIDTH) {
+          requireFinite("h", h);
+          requireFinite("B", B);
+          if (h <= 0 || B < 0) throw new RangeError("h > 0 ve B ≥ 0 olmalı.");
+          return B * h * overlapLength(x, d, W);
+        }
+
+        function frame(x, h = 0.2, R = 2, v = 2, B = 0.5, d = LOOP_WIDTH, W = FIELD_WIDTH) {
+          requireFinite("x", x);
+          requireFinite("h", h);
+          requireFinite("R", R);
+          requireFinite("v", v);
+          requireFinite("B", B);
+          requireFinite("d", d);
+          requireFinite("W", W);
+          if (h <= 0 || R <= 0 || v < 0 || B < 0 || d <= 0 || W < d) {
+            throw new RangeError("Geçersiz çerçeve parametresi.");
+          }
+          const overlap = overlapLength(x, d, W);
+          const flux = B * h * overlap;
+          const maxFlux = B * h * d;
+          let phase = "disarida";
+          let dFluxDx = 0;
+          if (x > EPS && x < d - EPS) {
+            phase = "giris";
+            dFluxDx = B * h;
+          } else if (x >= d - EPS && x <= W + EPS) {
+            phase = "icerde";
+            dFluxDx = 0;
+          } else if (x > W + EPS && x < W + d - EPS) {
+            phase = "cikis";
+            dFluxDx = -B * h;
+          }
+          const dFluxDt = dFluxDx === 0 || v === 0 ? 0 : dFluxDx * v;
+          const emf = dFluxDt === 0 ? 0 : -dFluxDt;
+          const current = emf === 0 ? 0 : emf / R;
+          const brakingForce = B * Math.abs(current) * h;
+          const power = current * current * R;
+          const direction = Math.abs(current) < 1e-12
+            ? "Akım yok"
+            : (current < 0 ? "Saat yönü tersi" : "Saat yönünde");
+          return Object.freeze({
+            x, h, d, W, R, v, B,
+            overlap, flux, maxFlux,
+            dFluxDt, emf, current,
+            brakingForce, power,
+            phase, direction,
+          });
+        }
+
+        function braking(B = 0.5, L = 0.2, v = 2, R = 2, distance = LOOP_WIDTH) {
+          requireFinite("B", B);
+          requireFinite("L", L);
+          requireFinite("v", v);
+          requireFinite("R", R);
+          requireFinite("distance", distance);
+          if (B < 0 || L <= 0 || v < 0 || R <= 0 || distance < 0) {
+            throw new RangeError("Geçersiz güç bütçesi parametresi.");
+          }
+          const emf = B * L * v;
+          const current = emf / R;
+          const magneticForce = current * L * B;
+          const externalForce = magneticForce;
+          const mechanicalPower = externalForce * v;
+          const heatingPower = current * current * R;
+          const powerGap = Math.abs(mechanicalPower - heatingPower);
+          const traversalTime = v > 0 ? distance / v : Infinity;
+          const mechanicalWork = externalForce * distance;
+          const jouleEnergy = v > 0 ? heatingPower * traversalTime : 0;
+          return Object.freeze({
+            B, L, v, R, distance,
+            emf, current,
+            magneticForce, externalForce,
+            mechanicalPower, heatingPower, powerGap,
+            traversalTime, mechanicalWork, jouleEnergy,
+          });
+        }
+
+        function generatorAtTime(N = 50, freq = 10, B = 0.5, t = 0, A = COIL_AREA) {
+          requireFinite("N", N);
+          requireFinite("freq", freq);
+          requireFinite("B", B);
+          requireFinite("t", t);
+          requireFinite("A", A);
+          if (N < 1 || freq <= 0 || B < 0 || A <= 0) {
+            throw new RangeError("Geçersiz jeneratör parametresi.");
+          }
+          const omega = 2 * Math.PI * freq;
+          const fluxPeak = N * B * A;
+          const emfPeak = omega * fluxPeak;
+          const theta = omega * t;
+          const flux = fluxPeak * Math.cos(theta);
+          const emf = emfPeak * Math.sin(theta);
+          return Object.freeze({
+            N, freq, B, A, t, omega, theta,
+            fluxPeak, emfPeak,
+            emfRms: emfPeak / Math.SQRT2,
+            flux, emf,
+          });
+        }
+
+        function generator(N = 50, freq = 10, B = 0.5, angleDeg = 90, A = COIL_AREA) {
+          requireFinite("angleDeg", angleDeg);
+          if (N < 1 || freq <= 0 || B < 0 || A <= 0) {
+            throw new RangeError("Geçersiz jeneratör parametresi.");
+          }
+          const period = 1 / freq;
+          const time = (angleDeg / 360) * period;
+          const snap = generatorAtTime(N, freq, B, time, A);
+          const rad = angleDeg * Math.PI / 180;
+          return Object.freeze({
+            N, freq, B, A,
+            angleDeg,
+            theta: rad,
+            omega: snap.omega,
+            period,
+            time,
+            singleTurnFluxPeak: B * A,
+            fluxPeak: snap.fluxPeak,
+            emfPeak: snap.emfPeak,
+            emfRms: snap.emfRms,
+            flux: snap.fluxPeak * Math.cos(rad),
+            emf: snap.emfPeak * Math.sin(rad),
+          });
+        }
+
+        return Object.freeze({
+          FIELD_WIDTH,
+          LOOP_WIDTH,
+          COIL_AREA,
+          overlapLength,
+          fluxAtPosition,
+          frame,
+          braking,
+          generatorAtTime,
+          generator,
+        });
+        /* KERNEL-END */
+      })(),
+      writable: false,
+      configurable: false,
+      enumerable: true,
+    });
+
+    const { format: f, mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    function fixed(value, digits = 2) {
+      const clean = Math.abs(value) < 1e-12 ? 0 : value;
+      return new Intl.NumberFormat("tr", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+        useGrouping: false,
+      })
+        .format(clean)
+        .replace(/^-/u, "−")
+        .replace(/\d{5,}/u, (whole) => whole.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
+    }
+
+    function signedVolt(value, digits = 2) {
+      if (Math.abs(value) < 1e-12) return "0 V";
+      const sign = value > 0 ? "+" : "";
+      return `${sign}${fixed(value, digits)} V`;
+    }
+
+    function voltText(value, digits = 2) {
+      return Math.abs(value) < 1e-12 ? "0 V" : `${fixed(value, digits)} V`;
+    }
+
+    function weberText(value, digits = 3) {
+      return Math.abs(value) < 1e-12 ? "0 Wb" : `${fixed(value, digits)} Wb`;
+    }
+
+    function powerWithMw(watts) {
+      if (Math.abs(watts) < 1e-12) return "0 W";
+      if (watts < 1) return `${fixed(watts, 3)} W (${f(watts * 1000, 1)} mW)`;
+      return `${fixed(watts, 2)} W`;
+    }
+
+    function forceWithMn(newtons) {
+      if (Math.abs(newtons) < 1e-12) return "0 N";
+      if (newtons < 1) return `${fixed(newtons, 3)} N (${f(newtons * 1000, 1)} mN)`;
+      return `${fixed(newtons, 2)} N`;
+    }
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs = {}, text = "") {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function drawArrowSvg(parent, x1, y1, x2, y2, stroke, width = 2.2, head = 7) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 1) return;
+      const ux = dx / len;
+      const uy = dy / len;
+      parent.append(svgEl("line", { x1, y1, x2, y2, stroke, "stroke-width": width, "stroke-linecap": "round" }));
+      const px = -uy;
+      const py = ux;
+      const bx = x2 - ux * head;
+      const by = y2 - uy * head;
+      const points = `${x2},${y2} ${bx + px * (head * 0.52)},${by + py * (head * 0.52)} ${bx - px * (head * 0.52)},${by - py * (head * 0.52)}`;
+      parent.append(svgEl("polygon", { points, fill: stroke }));
+    }
+
+    const cerceveSvg = document.getElementById("cerceve-sahne");
+    const cerceveEmkCanvas = document.getElementById("cerceve-emk-tuval");
+    let lastCerceveState = null;
+
+    function renderCerceveSvg(state) {
+      cerceveSvg.replaceChildren();
+      const mapX = (posM) => 56 + ((posM + 0.3) / 1.25) * 500;
+      const fieldX1 = mapX(0);
+      const fieldX2 = mapX(state.W);
+      const fieldY1 = 22;
+      const fieldY2 = 144;
+
+      cerceveSvg.append(svgEl("rect", {
+        x: fieldX1, y: fieldY1, width: fieldX2 - fieldX1, height: fieldY2 - fieldY1,
+        rx: 6, fill: "var(--accent)", "fill-opacity": "0.10",
+        stroke: "var(--accent)", "stroke-dasharray": "5 4", "stroke-width": 1.3,
+      }));
+
+      for (let gx = fieldX1 + 22; gx <= fieldX2 - 14; gx += 34) {
+        for (let gy = fieldY1 + 22; gy <= fieldY2 - 16; gy += 30) {
+          cerceveSvg.append(svgEl("line", { x1: gx - 4, y1: gy - 4, x2: gx + 4, y2: gy + 4, stroke: "var(--text-muted)", "stroke-width": 1.3, "stroke-opacity": "0.65" }));
+          cerceveSvg.append(svgEl("line", { x1: gx - 4, y1: gy + 4, x2: gx + 4, y2: gy - 4, stroke: "var(--text-muted)", "stroke-width": 1.3, "stroke-opacity": "0.65" }));
+        }
+      }
+      cerceveSvg.append(svgEl("text", {
+        x: fieldX1 + 8, y: fieldY1 + 15, fill: "var(--text-muted)", "font-size": 12, "font-family": "system-ui",
+      }, `Düzgün B = ${fixed(state.B, 1)} T (sayfa içine ×)`));
+
+      for (const mark of [0, 0.3, 0.6, 0.9]) {
+        const mx = mapX(mark);
+        cerceveSvg.append(svgEl("line", { x1: mx, y1: 148, x2: mx, y2: 155, stroke: "var(--border-hover)", "stroke-width": 1.2 }));
+        cerceveSvg.append(svgEl("text", {
+          x: mx, y: 170, fill: "var(--text-muted)", "font-size": 11.5, "font-family": "system-ui", "text-anchor": "middle",
+        }, `${fixed(mark, 2)} m`));
+      }
+      cerceveSvg.append(svgEl("line", { x1: mapX(-0.3), y1: 151, x2: mapX(0.95), y2: 151, stroke: "var(--border-hover)", "stroke-width": 1 }));
+
+      const loopX1 = mapX(state.x - state.d);
+      const loopX2 = mapX(state.x);
+      const halfH = 22 + (state.h / 0.6) * 32;
+      const cy = 86;
+      const loopY1 = cy - halfH;
+      const loopY2 = cy + halfH;
+      const activeTone = state.phase === "giris"
+        ? "var(--accent)"
+        : (state.phase === "cikis" ? "var(--accent-warm)" : "var(--text-muted)");
+
+      cerceveSvg.append(svgEl("rect", {
+        x: loopX1, y: loopY1, width: loopX2 - loopX1, height: loopY2 - loopY1,
+        rx: 3, fill: activeTone, "fill-opacity": Math.abs(state.current) > 1e-12 ? "0.12" : "0.04",
+        stroke: activeTone, "stroke-width": 2.8,
+      }));
+
+      if (state.phase === "giris") {
+        drawArrowSvg(cerceveSvg, loopX2, loopY2 - 8, loopX2, loopY1 + 8, "var(--accent)", 2.4, 7);
+        drawArrowSvg(cerceveSvg, loopX2 - 10, loopY1, loopX1 + 10, loopY1, "var(--accent)", 2.2, 6.5);
+        drawArrowSvg(cerceveSvg, loopX1, loopY1 + 8, loopX1, loopY2 - 8, "var(--accent)", 2.2, 6.5);
+        drawArrowSvg(cerceveSvg, loopX1 + 10, loopY2, loopX2 - 10, loopY2, "var(--accent)", 2.2, 6.5);
+        drawArrowSvg(cerceveSvg, loopX2 - 4, cy, Math.max(24, loopX2 - 46), cy, "var(--danger)", 2.5, 7);
+        cerceveSvg.append(svgEl("text", {
+          x: Math.max(28, loopX2 - 48), y: cy - 8, fill: "var(--danger)", "font-size": 11.5, "font-family": "system-ui", "text-anchor": "end",
+        }, "F_manyetik"));
+      } else if (state.phase === "cikis") {
+        drawArrowSvg(cerceveSvg, loopX1, loopY2 - 8, loopX1, loopY1 + 8, "var(--accent-warm)", 2.4, 7);
+        drawArrowSvg(cerceveSvg, loopX1 + 10, loopY1, loopX2 - 10, loopY1, "var(--accent-warm)", 2.2, 6.5);
+        drawArrowSvg(cerceveSvg, loopX2, loopY1 + 8, loopX2, loopY2 - 8, "var(--accent-warm)", 2.2, 6.5);
+        drawArrowSvg(cerceveSvg, loopX2 - 10, loopY2, loopX1 + 10, loopY2, "var(--accent-warm)", 2.2, 6.5);
+        drawArrowSvg(cerceveSvg, loopX1 - 2, cy, Math.max(22, loopX1 - 44), cy, "var(--danger)", 2.5, 7);
+        cerceveSvg.append(svgEl("text", {
+          x: Math.max(26, loopX1 - 46), y: cy - 8, fill: "var(--danger)", "font-size": 11.5, "font-family": "system-ui", "text-anchor": "end",
+        }, "F_manyetik"));
+      } else if (state.phase === "icerde") {
+        cerceveSvg.append(svgEl("text", {
+          x: (loopX1 + loopX2) / 2, y: cy + 4, fill: "var(--text)", "font-size": 12, "font-weight": "600", "font-family": "system-ui", "text-anchor": "middle",
+        }, "Φ tepe · I = 0 A"));
+      }
+
+      const vxEnd = Math.min(584, loopX2 + 34);
+      drawArrowSvg(cerceveSvg, loopX2 + 5, loopY1 + 12, vxEnd, loopY1 + 12, "var(--accent-2)", 2.3, 6.5);
+      cerceveSvg.append(svgEl("text", {
+        x: Math.min(582, vxEnd - 2), y: loopY1 + 4, fill: "var(--accent-2)", "font-size": 11.5, "font-family": "system-ui", "text-anchor": "end",
+      }, `v = ${f(state.v, 1)} m/s`));
+    }
+
+    function drawCerceveEmkCanvas() {
+      const state = lastCerceveState;
+      if (!state || !cerceveEmkCanvas) return;
+      const width = cerceveEmkCanvas.clientWidth;
+      const height = cerceveEmkCanvas.clientHeight;
+      if (!width || !height) return;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      cerceveEmkCanvas.width = width * scale;
+      cerceveEmkCanvas.height = height * scale;
+
+      const ctx = cerceveEmkCanvas.getContext("2d");
+      ctx.scale(scale, scale);
+      const styles = getComputedStyle(cerceveEmkCanvas);
+      const color = (token) => styles.getPropertyValue(token).trim();
+
+      const peak = Math.max(0.05, state.B * state.h * state.v);
+      const max = peak * 1.25;
+      const min = -max;
+      const left = width < 360 ? 52 : 70;
+      const right = width - 14;
+      const top = 24;
+      const bottom = height - 26;
+      const mapX = (pos) => left + (right - left) * (pos / 0.9);
+      const mapY = (val) => bottom - (bottom - top) * ((val - min) / (max - min));
+
+      ctx.font = "12px system-ui";
+      ctx.fillStyle = color("--text");
+      ctx.fillText("EMK ℰ (V)", 10, 15);
+
+      ctx.textAlign = "right";
+      for (const val of [-peak, 0, peak]) {
+        const py = mapY(val);
+        ctx.strokeStyle = val === 0 ? color("--text-muted") : color("--border-hover");
+        ctx.setLineDash(val === 0 ? [3, 3] : []);
+        ctx.beginPath();
+        ctx.moveTo(left, py);
+        ctx.lineTo(right, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = color("--text-muted");
+        ctx.fillText(fixed(val, 2), left - 6, py + 4, left - 10);
+      }
+
+      ctx.textAlign = "center";
+      for (const mark of [0, 0.3, 0.6, 0.9]) {
+        ctx.fillStyle = color("--text-muted");
+        ctx.fillText(`${fixed(mark, 2)} m`, mapX(mark), height - 7);
+      }
+
+      ctx.strokeStyle = color("--accent-warm");
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(mapX(0), mapY(0));
+      ctx.lineTo(mapX(0), mapY(-peak));
+      ctx.lineTo(mapX(0.3), mapY(-peak));
+      ctx.lineTo(mapX(0.3), mapY(0));
+      ctx.lineTo(mapX(0.6), mapY(0));
+      ctx.lineTo(mapX(0.6), mapY(peak));
+      ctx.lineTo(mapX(0.9), mapY(peak));
+      ctx.lineTo(mapX(0.9), mapY(0));
+      ctx.stroke();
+
+      const curX = mapX(state.x);
+      const curY = mapY(state.emf);
+      ctx.strokeStyle = color("--accent");
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(curX, top);
+      ctx.lineTo(curX, bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = color("--accent");
+      ctx.beginPath();
+      ctx.arc(curX, curY, 4.5, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function powerCompact(watts) {
+      if (Math.abs(watts) < 1e-12) return "0 W";
+      if (watts < 1) return `${f(watts * 1000, 1)} mW`;
+      return `${fixed(watts, 2)} W`;
+    }
+
+    const lenzSvg = document.getElementById("lenz-sahne");
+    function renderLenzSvg(state) {
+      lenzSvg.replaceChildren();
+      const railX1 = 128;
+      const railX2 = 548;
+      const railY1 = 38;
+      const railY2 = 138;
+      const barX = 356;
+
+      lenzSvg.append(svgEl("rect", {
+        x: railX1 + 26, y: railY1 - 12, width: railX2 - railX1 - 36, height: railY2 - railY1 + 24,
+        rx: 6, fill: "var(--accent)", "fill-opacity": "0.09",
+        stroke: "var(--accent)", "stroke-dasharray": "5 4", "stroke-width": 1.2,
+      }));
+      for (let gx = railX1 + 52; gx <= railX2 - 26; gx += 44) {
+        for (let gy = railY1 + 14; gy <= railY2 - 12; gy += 34) {
+          lenzSvg.append(svgEl("line", { x1: gx - 4, y1: gy - 4, x2: gx + 4, y2: gy + 4, stroke: "var(--text-muted)", "stroke-width": 1.3, "stroke-opacity": "0.6" }));
+          lenzSvg.append(svgEl("line", { x1: gx - 4, y1: gy + 4, x2: gx + 4, y2: gy - 4, stroke: "var(--text-muted)", "stroke-width": 1.3, "stroke-opacity": "0.6" }));
+        }
+      }
+
+      lenzSvg.append(svgEl("line", { x1: railX1, y1: railY1, x2: railX2, y2: railY1, stroke: "var(--text)", "stroke-width": 3 }));
+      lenzSvg.append(svgEl("line", { x1: railX1, y1: railY2, x2: railX2, y2: railY2, stroke: "var(--text)", "stroke-width": 3 }));
+      lenzSvg.append(svgEl("line", { x1: railX1, y1: railY1, x2: railX1, y2: 64, stroke: "var(--text)", "stroke-width": 3 }));
+      lenzSvg.append(svgEl("line", { x1: railX1, y1: 112, x2: railX1, y2: railY2, stroke: "var(--text)", "stroke-width": 3 }));
+
+      const glowOpacity = Math.min(0.55, 0.12 + Math.log10(1 + state.heatingPower * 40) * 0.22);
+      lenzSvg.append(svgEl("rect", {
+        x: railX1 - 16, y: 64, width: 32, height: 48, rx: 5,
+        fill: "var(--accent-warm)", "fill-opacity": glowOpacity.toFixed(2),
+        stroke: "var(--accent-warm)", "stroke-width": 2.2,
+      }));
+      lenzSvg.append(svgEl("text", {
+        x: railX1 - 22, y: 85, fill: "var(--text)", "font-size": 12, "font-family": "system-ui", "text-anchor": "end",
+      }, `R = ${f(state.R, 1)} Ω`));
+      lenzSvg.append(svgEl("text", {
+        x: railX1 - 22, y: 103, fill: "var(--accent-warm)", "font-size": 11.5, "font-weight": "600", "font-family": "system-ui", "text-anchor": "end",
+      }, `I²R = ${powerCompact(state.heatingPower)}`));
+
+      lenzSvg.append(svgEl("rect", {
+        x: barX - 6, y: railY1 - 8, width: 12, height: railY2 - railY1 + 16, rx: 4,
+        fill: "var(--accent)", stroke: "var(--text)", "stroke-width": 1.6,
+      }));
+
+      if (state.current > 1e-12) {
+        drawArrowSvg(lenzSvg, barX, railY2 - 12, barX, railY1 + 12, "var(--accent)", 2.4, 7);
+        drawArrowSvg(lenzSvg, barX - 24, railY1 - 6, railX1 + 36, railY1 - 6, "var(--accent)", 2, 6.5);
+        drawArrowSvg(lenzSvg, railX1 + 36, railY2 + 6, barX - 24, railY2 + 6, "var(--accent)", 2, 6.5);
+      }
+
+      const arrowLen = Math.min(108, 34 + Math.sqrt(state.magneticForce) * 140);
+      const cy = (railY1 + railY2) / 2;
+      drawArrowSvg(lenzSvg, barX + 10, cy, Math.min(580, barX + 10 + arrowLen), cy, "var(--accent-2)", 2.8, 7.5);
+      drawArrowSvg(lenzSvg, barX - 10, cy, Math.max(railX1 + 26, barX - 10 - arrowLen), cy, "var(--danger)", 2.8, 7.5);
+
+      lenzSvg.append(svgEl("text", {
+        x: barX + 14, y: cy - 10, fill: "var(--accent-2)", "font-size": 12, "font-weight": "600", "font-family": "system-ui",
+      }, `F_dış · v = ${powerCompact(state.mechanicalPower)}`));
+      lenzSvg.append(svgEl("text", {
+        x: barX - 14, y: cy - 10, fill: "var(--danger)", "font-size": 12, "font-weight": "600", "font-family": "system-ui", "text-anchor": "end",
+      }, "F_manyetik"));
+      lenzSvg.append(svgEl("text", {
+        x: barX + 14, y: railY2 - 6, fill: "var(--text)", "font-size": 12, "font-family": "system-ui",
+      }, `L = ${fixed(state.L, 2)} m · I = ${fixed(state.current, 2)} A`));
+    }
+
+    const jenSvg = document.getElementById("jenerator-sahne");
+    function renderJeneratorSvg(state) {
+      jenSvg.replaceChildren();
+      const cx = 132;
+      const cy = 92;
+      const radius = 50;
+
+      for (const fy of [38, 65, 92, 119, 146]) {
+        drawArrowSvg(jenSvg, 26, fy, 238, fy, "var(--border-hover)", 1.3, 5.5);
+      }
+      jenSvg.append(svgEl("text", {
+        x: 28, y: 24, fill: "var(--text-muted)", "font-size": 12, "font-family": "system-ui",
+      }, `Düzgün B = ${fixed(state.B, 1)} T (sağa)`));
+
+      jenSvg.append(svgEl("circle", {
+        cx, cy, r: radius, fill: "none", stroke: "var(--border-hover)", "stroke-dasharray": "4 4", "stroke-width": 1.1,
+      }));
+
+      const rad = state.theta;
+      const nx = Math.cos(rad);
+      const ny = -Math.sin(rad);
+      const tx = Math.sin(rad);
+      const ty = Math.cos(rad);
+
+      const xA = cx + tx * radius;
+      const yA = cy + ty * radius;
+      const xB = cx - tx * radius;
+      const yB = cy - ty * radius;
+
+      jenSvg.append(svgEl("line", { x1: xB, y1: yB, x2: xA, y2: yA, stroke: "var(--text)", "stroke-width": 3.4, "stroke-linecap": "round" }));
+      drawArrowSvg(jenSvg, cx, cy, cx + nx * 38, cy + ny * 38, "var(--accent-2)", 2.3, 6.5);
+      jenSvg.append(svgEl("text", {
+        x: cx + nx * 45, y: cy + ny * 45 + 4, fill: "var(--accent-2)", "font-size": 12, "font-weight": "600", "font-family": "system-ui", "text-anchor": "middle",
+      }, "n"));
+
+      jenSvg.append(svgEl("circle", { cx: xA, cy: yA, r: 7, fill: "var(--bg-card)", stroke: "var(--accent)", "stroke-width": 2 }));
+      jenSvg.append(svgEl("circle", { cx: xB, cy: yB, r: 7, fill: "var(--bg-card)", stroke: "var(--accent-warm)", "stroke-width": 2 }));
+      jenSvg.append(svgEl("text", {
+        x: cx, y: 170, fill: "var(--text)", "font-size": 12, "font-family": "system-ui", "text-anchor": "middle",
+      }, `θ = ${f(state.angleDeg, 0)}° · N = ${f(state.N, 0)} sarım`));
+
+      const pLeft = 286;
+      const pRight = 576;
+      const pTop = 30;
+      const pBottom = 152;
+      const pMid = (pTop + pBottom) / 2;
+      const mapA = (deg) => pLeft + (pRight - pLeft) * (deg / 360);
+      const mapV = (u) => pMid - ((pBottom - pTop) / 2) * u;
+
+      jenSvg.append(svgEl("line", { x1: pLeft, y1: pMid, x2: pRight, y2: pMid, stroke: "var(--border-hover)", "stroke-width": 1.2 }));
+      jenSvg.append(svgEl("text", {
+        x: pLeft, y: 20, fill: "var(--text-muted)", "font-size": 12, "font-family": "system-ui",
+      }, "Faz karşılaştırması: cos θ (akı) ve sin θ (EMK)"));
+
+      let dFlux = "";
+      let dEmf = "";
+      for (let deg = 0; deg <= 360; deg += 6) {
+        const r = deg * Math.PI / 180;
+        const px = mapA(deg).toFixed(1);
+        const pyF = mapV(Math.cos(r)).toFixed(1);
+        const pyE = mapV(Math.sin(r)).toFixed(1);
+        dFlux += (deg === 0 ? "M" : "L") + px + "," + pyF + " ";
+        dEmf += (deg === 0 ? "M" : "L") + px + "," + pyE + " ";
+      }
+      jenSvg.append(svgEl("path", { d: dFlux.trim(), fill: "none", stroke: "var(--accent-2)", "stroke-width": 2.1, "stroke-dasharray": "5 4" }));
+      jenSvg.append(svgEl("path", { d: dEmf.trim(), fill: "none", stroke: "var(--accent)", "stroke-width": 2.4 }));
+
+      const curPx = mapA(state.angleDeg);
+      jenSvg.append(svgEl("line", { x1: curPx, y1: pTop - 4, x2: curPx, y2: pBottom + 4, stroke: "var(--accent-warm)", "stroke-dasharray": "3 3", "stroke-width": 1.5 }));
+      jenSvg.append(svgEl("circle", { cx: curPx, cy: mapV(Math.cos(rad)), r: 4.2, fill: "var(--accent-2)" }));
+      jenSvg.append(svgEl("circle", { cx: curPx, cy: mapV(Math.sin(rad)), r: 4.5, fill: "var(--accent)" }));
+
+      for (const deg of [0, 90, 180, 270, 360]) {
+        jenSvg.append(svgEl("text", {
+          x: mapA(deg), y: 170, fill: "var(--text-muted)", "font-size": 11.5, "font-family": "system-ui", "text-anchor": "middle",
+        }, `${deg}°`));
+      }
+    }
+
+    const phaseDescriptions = {
+      disarida: "Alan sınırında / dışında",
+      giris: "Alana giriyor (0 < x < 0,30 m)",
+      icerde: "Tamamen içeride (0,30 ≤ x ≤ 0,60 m)",
+      cikis: "Alandan çıkıyor (0,60 < x < 0,90 m)",
+    };
+
+    mount({
+      cerceve({ x, h, B, v, R }) {
+        const state = model.frame(+x, +h, +R, +v, +B);
+        lastCerceveState = state;
+        renderCerceveSvg(state);
+        drawCerceveEmkCanvas();
+
+        const xs = Array.from({ length: 19 }, (_, i) => i * 0.05);
+        const fluxMwb = xs.map((pos) => model.fluxAtPosition(pos, +h, +B) * 1000);
+        const tablePositions = [0, 0.15, 0.25, 0.3, 0.45, 0.6, 0.75, 0.85, 0.9];
+        const currentText = Math.abs(state.current) < 1e-12
+          ? "0 A · Akım yok"
+          : `${fixed(Math.abs(state.current), 2)} A · ${state.direction}`;
+        const fluxReadout = Math.abs(state.flux) < 1e-12
+          ? "0 Wb"
+          : `${fixed(state.flux, 3)} Wb (${f(state.flux * 1000, 1)} mWb)`;
+
+        return {
+          readouts: [
+            fluxReadout,
+            `${fixed(state.maxFlux, 3)} Wb`,
+            signedVolt(state.emf, 2),
+            currentText,
+            forceWithMn(state.brakingForce),
+            phaseDescriptions[state.phase],
+          ],
+          chart: {
+            labels: xs.map((pos) => `${fixed(pos, 2)} m`),
+            axis: "Manyetik akı Φ_B (mWb)",
+            min: 0,
+            max: Math.max(1, state.maxFlux * 1000 * 1.15),
+            series: [
+              { values: fluxMwb },
+              { values: xs.map(() => state.flux * 1000), dashed: true, tone: "--accent-2" },
+            ],
+          },
+          rows: tablePositions.map((pos) => {
+            const snap = model.frame(pos, +h, +R, +v, +B);
+            const cur = Math.abs(snap.current) < 1e-12
+              ? "0 A (Akım yok)"
+              : `${fixed(Math.abs(snap.current), 2)} A (${snap.direction})`;
+            return [`${fixed(pos, 2)} m`, weberText(snap.flux, 3), signedVolt(snap.emf, 2), cur];
+          }),
+        };
+      },
+
+      "lenz-guc"({ B, L, v, R }) {
+        const state = model.braking(+B, +L, +v, +R);
+        renderLenzSvg(state);
+        const speeds = Array.from({ length: 17 }, (_, i) => i * 0.5);
+        const mechSeries = speeds.map((sp) => model.braking(+B, +L, sp, +R).mechanicalPower);
+        const heatSeries = speeds.map((sp) => model.braking(+B, +L, sp, +R).heatingPower);
+        const tableSpeeds = [0.5, 1, 2, 3, 4, 6, 8];
+
+        return {
+          readouts: [
+            voltText(state.emf, 2),
+            `${fixed(state.current, 2)} A`,
+            forceWithMn(state.magneticForce),
+            powerWithMw(state.mechanicalPower),
+            powerWithMw(state.heatingPower),
+            state.powerGap < 1e-12 ? "0 W" : `${f(state.powerGap, 6)} W`,
+          ],
+          chart: {
+            labels: speeds.map((sp) => `${f(sp, 1)} m/s`),
+            axis: "Güç (W)",
+            min: 0,
+            series: [
+              { values: mechSeries },
+              { values: heatSeries, dashed: true, tone: "--accent-warm" },
+              { values: speeds.map(() => state.mechanicalPower), dashed: true, tone: "--accent-2" },
+            ],
+          },
+          rows: tableSpeeds.map((sp) => {
+            const row = model.braking(+B, +L, sp, +R);
+            return [
+              `${f(sp, 1)} m/s`,
+              voltText(row.emf, 2),
+              `${fixed(row.current, 2)} A`,
+              powerWithMw(row.mechanicalPower),
+              powerWithMw(row.heatingPower),
+            ];
+          }),
+        };
+      },
+
+      jenerator({ N, freq, B, angle }) {
+        const state = model.generator(+N, +freq, +B, +angle);
+        renderJeneratorSvg(state);
+        const angles = Array.from({ length: 25 }, (_, i) => i * 15);
+        const periodMs = state.period * 1000;
+        const emfWave = angles.map((deg) => model.generator(+N, +freq, +B, deg).emf);
+        const tableAngles = [
+          [0, "Akı tepe (+), değişim hızı sıfır"],
+          [45, "Akı azalıyor, EMK yükseliyor"],
+          [90, "Akı sıfır, EMK pozitif tepe"],
+          [135, "Ters akı büyüyor, EMK azalıyor"],
+          [180, "Akı ters tepe (−), EMK sıfır"],
+          [225, "Ters akı azalıyor, EMK negatif"],
+          [270, "Akı sıfır, EMK negatif tepe"],
+          [315, "Akı büyüyor, EMK sıfıra yaklaşıyor"],
+          [360, "Tam periyot tamamlandı"],
+        ];
+
+        return {
+          readouts: [
+            `${fixed(state.emfPeak, 2)} V`,
+            `${fixed(state.emfRms, 2)} V`,
+            `${fixed(state.fluxPeak, 3)} Wb`,
+            weberText(state.flux, 3),
+            signedVolt(state.emf, 2),
+            `${fixed(periodMs, 1)} ms`,
+          ],
+          chart: {
+            labels: angles.map((deg) => `${f((deg / 360) * periodMs, 1)} ms`),
+            axis: "Anlık EMK ℰ(t) (V)",
+            min: -state.emfPeak * 1.12,
+            max: state.emfPeak * 1.12,
+            series: [
+              { values: emfWave },
+              { values: angles.map(() => state.emfRms), dashed: true, tone: "--accent-2" },
+              { values: angles.map(() => -state.emfRms), dashed: true, tone: "--accent-2" },
+            ],
+          },
+          rows: tableAngles.map(([deg, note]) => {
+            const snap = model.generator(+N, +freq, +B, deg);
+            const tMs = (deg / 360) * periodMs;
+            return [
+              `${deg}° (${f(tMs, 1)} ms)`,
+              weberText(snap.flux, 3),
+              signedVolt(snap.emf, 2),
+              note,
+            ];
+          }),
+        };
+      },
+    });
+
+    new ResizeObserver(drawCerceveEmkCanvas).observe(cerceveEmkCanvas);
+    new MutationObserver(drawCerceveEmkCanvas).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    const workshop = document.getElementById("cerceve-akisi-atolyesi");
+    window.AcelyaWorkshopResponse.mount(workshop, {
+      compare({ iceride, guc }) {
+        const girisYavas = model.frame(0.15, 0.2, 2, 2, 0.5);
+        const tamIcerde = model.frame(0.45, 0.2, 2, 2, 0.5);
+        const girisHizli = model.braking(0.5, 0.2, 4, 2);
+        const kat = girisHizli.heatingPower / girisYavas.power;
+
+        const feedback = [];
+        if (iceride === "sifir" && guc === "dort") {
+          feedback.push("İki tahminin de modelle örtüşüyor.");
+        } else {
+          if (iceride !== "sifir") {
+            feedback.push("Çerçeve tamamen içerideyken akı en büyük değerinde (0,030 Wb) sabit kaldığı için zamana göre türevi dΦ_B/dt = 0 olur; akım doğmaz.");
+          }
+          if (guc !== "dort") {
+            feedback.push("Çekme hızı iki katına çıkınca hem |ℰ| hem akım iki katına yükselir; P = I²R bağıntısındaki kareden dolayı ısınma gücü 4 katına çıkar.");
+          }
+        }
+
+        return [
+          {
+            label: "Tam içerideki çerçeve (0,30 m < x < 0,60 m)",
+            text: `Çerçeve bütünüyle alan içindeyken Φ = ${fixed(tamIcerde.flux, 3)} Wb sabit kalır; bu nedenle ℰ = 0 V ve I = 0 A olur. Sağ ve sol düşey kenarlarda oluşan ${fixed(Math.abs(girisYavas.emf), 2)} V büyüklüğündeki hareket EMK'leri kapalı çevrimde birbirini dengeler.`,
+          },
+          {
+            label: "Giriş evresinde 2,0 m/s ve 4,0 m/s ölçümleri",
+            text: `2,0 m/s hızla girerken |ℰ| = ${fixed(Math.abs(girisYavas.emf), 2)} V, |I| = ${fixed(Math.abs(girisYavas.current), 2)} A ve P = ${fixed(girisYavas.power, 3)} W (${f(girisYavas.power * 1000, 0)} mW) olur. Hız 4,0 m/s yapıldığında |ℰ| = ${fixed(girisHizli.emf, 2)} V, |I| = ${fixed(girisHizli.current, 2)} A ve P = ${fixed(girisHizli.heatingPower, 3)} W (${f(girisHizli.heatingPower * 1000, 0)} mW) değerine, yani ${f(kat, 0)} katına çıkar.`,
+          },
+          {
+            label: "Tahminlerinle karşılaştır",
+            text: feedback.join(" "),
+          },
+        ];
+      },
+    });
+
+    for (const button of workshop.querySelectorAll("[data-induksiyon-durum]")) {
+      button.addEventListener("click", () => {
+        if (button.dataset.induksiyonDurum === "icerde") {
+          const panel = document.getElementById("cerceve");
+          const { x, h, B, v, R } = panel.querySelector("form").elements;
+          h.value = "0.2";
+          B.value = "0.5";
+          v.value = "2";
+          R.value = "2";
+          x.value = "0.45";
+          x.dispatchEvent(new Event("input", { bubbles: true }));
+          document.getElementById("cerceve-olcumleri").focus();
+        } else {
+          const panel = document.getElementById("lenz-guc");
+          const { B, L, v, R } = panel.querySelector("form").elements;
+          B.value = "0.5";
+          L.value = "0.2";
+          R.value = "2";
+          v.value = "4";
+          v.dispatchEvent(new Event("input", { bubbles: true }));
+          panel.querySelector("details").open = true;
+          document.getElementById("lenz-guc-olcumleri").focus();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

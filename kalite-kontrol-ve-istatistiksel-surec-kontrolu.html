@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalite Kontrol ve İstatistiksel Süreç Kontrolü</title>
+  <meta name="description" content="Bir parçanın ölçüsü şartnameye uyarken süreç değişmiş olabilir. Aynı yapay ölçümleri hem kontrol limitleriyle hem ürün şartnamesiyle inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="kalite-kontrol-ve-istatistiksel-surec-kontrolu">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Kalite Kontrol ve İstatistiksel Süreç Kontrolü</h1>
+      <p>Bir parçanın ölçüsü şartnameye uyarken süreç değişmiş olabilir. Aynı yapay ölçümleri hem kontrol limitleriyle hem ürün şartnamesiyle inceleyin.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#kalite">Ölçüm dizisi ve iki farklı sınır</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="kalite" class="lesson-lab" aria-labelledby="kalite-title">
+      <h2 id="kalite-title">Ölçüm dizisi ve iki farklı sınır</h2>
+      <p>İlk 12 ölçümden bireysel kontrol grafiğinin merkezini ve limitlerini öğrenin. Son 8 ölçüme bir ayar kayması ekleyin. Şartname, hedef 10 mm çevresinde simetriktir.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="kalite-shift">İkinci seride ortalama kayması</label>
+            <span data-setting="shift" data-unit="mm" aria-hidden="true"></span>
+            <input type="range" name="shift" id="kalite-shift" min="-1" max="1" step="0.05" value="0.55">
+          </div>
+          <div>
+            <label for="kalite-tolerance">Şartname yarı genişliği</label>
+            <span data-setting="tolerance" data-unit="mm" aria-hidden="true"></span>
+            <input type="range" name="tolerance" id="kalite-tolerance" min="0.15" max="1" step="0.05" value="0.8">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Başlangıç ortalaması</dt><dd data-result>—</dd></div>
+            <div><dt>Alt / üst kontrol limiti</dt><dd data-result>—</dd></div>
+            <div><dt>Alt / üst şartname</dt><dd data-result>—</dd></div>
+            <div><dt>İzlemede kontrol sinyali</dt><dd data-result>—</dd></div>
+            <div><dt>İzlemede şartname dışı</dt><dd data-result>—</dd></div>
+            <div><dt>Başlangıç Cp / Cpk</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Her nokta bir ölçüm. Gri çizgi başlangıç ortalamasını, mor çizgiler kontrol limitlerini, sarı çizgiler şartname sınırlarını gösterir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Ölçüm dizisi ve iki farklı sınır">
+              <thead><tr><th scope="col">Ölçüm</th><th scope="col">Çap</th><th scope="col">Kontrol</th><th scope="col">Şartname</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Yapay küçük örneklem. Yalnız limit dışı nokta kuralı uygulanır. Cp ve Cpk başlangıç verisinden öğretim amaçlı tahmin edilir. Yeterlilik yorumu için istikrarlı süreç, yeterli veri ve dağılım incelemesi gerekir.</p>
+    </section>
+
+    <section class="workshop-response" id="iki-siparis-atolyesi" data-lesson-workshop aria-labelledby="iki-siparis-baslik">
+      <h2 id="iki-siparis-baslik">Aynı oyun pulları iki siparişte de kabul edilir mi?</h2>
+      <p>Bir atölye 10 mm çapında ahşap oyun pulları kesiyor. İlk 12 pulun ölçümünden çıkan kontrol limitleri <strong id="pul-limitleri"></strong>. Ardından kesilen sekiz pulun çapları, 13. puldan 20. pula doğru sırayla <strong id="pul-caplari"></strong>.</p>
+      <p>Bir müşteri 9,20–10,80 mm arasındaki pulları kabul ediyor. Diğeri 9,65–10,35 mm istiyor. İki müşteri de tam sınırdaki çapları kabul ediyor. Aynı sekiz pulu ikinci sipariş için değerlendir. Bir pul iki sayımda da yer alabilir.</p>
+      <form>
+        <label for="pul-sinyal">İkinci siparişte kaç pul başlangıçtan gelen kontrol limitlerini aşıyor?</label>
+        <select id="pul-sinyal" name="sinyal" data-answer-label="Kontrol sinyali tahminin" required><option value="">Bir sayı seç</option></select>
+        <label for="pul-uygunluk">Bu sekiz pulun kaçı ikinci müşterinin kabul aralığı dışında?</label>
+        <select id="pul-uygunluk" name="disarida" data-answer-label="Şartname dışı pul tahminin" required><option value="">Bir sayı seç</option></select>
+        <label for="pul-gerekce">13. veya 15. pulu örnek al. Çapını hangi sınırlarla karşılaştırdın ve hangi sayımlara kattın?</label>
+        <textarea id="pul-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Ölçüme dayanan gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve iki siparişi karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>Bir siparişi açıp 13. ve 15. pulun satırlarını incele. Sipariş değişince hangi sütundaki işaretlerin yerinde kaldığını görebilirsin.</p>
+        <button type="button" class="app-btn-ghost" data-pul-siparisi="genis">Geniş aralıklı siparişin ölçüm tablosunu aç</button>
+        <button type="button" class="app-btn-ghost" data-pul-siparisi="dar">Dar aralıklı siparişin ölçüm tablosunu aç</button>
+      </div>
+    </section>
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Süreci ölç, sonra izle</h3>
+      <p>Ardışık iki ölçümün mutlak farkı hareketli aralıktır. Bu farkların ortalaması MR<sub>ort</sub> için σ ≈ MR<sub>ort</sub>/1,128 kestirimi kullanılır. Bireysel grafiğin limitleri başlangıç ortalamasının üç σ altı ve üstüdür. İzleme döneminde limitleri sabit tutmak, yeni bir kaymanın merkez çizgisine karışmasını önler.</p>
+      <h3>İki soru, iki limit</h3>
+      <p>Kontrol limitleri süreç verisinden gelir ve olağandışı davranışı araştırmaya çağırır. Şartname sınırları ürünün gereklerinden gelir ve ölçülen parçanın uygunluğunu değerlendirir. Sinyal alınca önce ölçüm sistemini ve süreç koşullarını araştırın.</p>
+      <h3>Yayılım ve merkezlenme</h3>
+      <p>Cp şartname genişliğini 6σ ile kıyaslar. Cpk ortalamanın en yakın şartname sınırına uzaklığını 3σ ile kıyaslar. Ortalama tam ortadaysa eşittirler. Merkez kaydıkça Cpk düşer. Durağanlık ve dağılım koşulları anlaşılmadan bu oranı kusurlu parça yüzdesi gibi okumak yanıltır.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>Şartnameyi daraltınca kontrol limitleri neden yerinde kalır?</summary>
+        <p>Kontrol limitleri başlangıç dizisiyle hesaplanıyor. Şartname değişikliği bu diziyi değiştirmez.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Son 8 ölçümü başlangıç hesabına katsaydınız ne kaybolabilirdi?</summary>
+        <p>Kaymış ölçümler ortalamayı kaydırır, geçişteki fark da yayılım tahminine girer. Daha geniş veya kaymış limitler değişimi gizleyebilir.</p>
+      </details>
+    </section>
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="hipotez-testi-ve-guven-araligi.html">Hipotez Testi ve Güven Aralığı</a></li>
+        <li><a href="normal-dagilim.html">Normal Dağılım</a></li>
+        <li><a href="kuyruk-kurami-ve-benzetim.html">Kuyruk Kuramı ve Benzetim</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm">NIST/SEMATECH · Bireysel kontrol grafikleri</a></li>
+        <li><a href="https://www.itl.nist.gov/div898/handbook/ppc/section4/ppc46.htm">NIST/SEMATECH · Süreç yeterliliğinin değerlendirilmesi</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    window.LessonModel = (() => {
+      /* KERNEL-BEGIN */
+
+      const baseline = Object.freeze([9.91, 10.10, 9.98, 10.16, 9.86, 10.07, 10.04, 9.87, 10.15, 9.99, 10.08, 9.94]);
+      const followup = Object.freeze([10.03, 9.87, 10.14, 9.98, 10.09, 9.90, 10.12, 9.95]);
+
+      function inspect(shift, tolerance) {
+        const mean = baseline.reduce((a, b) => a + b) / baseline.length;
+        const averageRange = baseline.slice(1).reduce((sum, x, i) => sum + Math.abs(x - baseline[i]), 0) / (baseline.length - 1);
+        const sigma = averageRange / 1.128;
+        const lower = mean - 3 * sigma;
+        const upper = mean + 3 * sigma;
+        const lsl = 10 - tolerance;
+        const usl = 10 + tolerance;
+        const points = [...baseline, ...followup.map((x) => x + shift)].map((value, index) => ({
+          value, monitoring: index >= baseline.length,
+          signal: value < lower || value > upper,
+          nonconforming: value < lsl - 1e-9 || value > usl + 1e-9,
+        }));
+        const monitored = points.filter((p) => p.monitoring);
+        return {
+          mean, lower, upper, lsl, usl, points,
+          signals: monitored.filter((p) => p.signal).length,
+          fails: monitored.filter((p) => p.nonconforming).length,
+          cp: (usl - lsl) / (6 * sigma),
+          cpk: Math.min(usl - mean, mean - lsl) / (3 * sigma),
+        };
+      }
+
+      return Object.freeze({ inspect });
+      /* KERNEL-END */
+    })();
+
+    const { format: f, mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+    mount({
+
+      kalite({ shift, tolerance }) {
+        const r = model.inspect(+shift, +tolerance);
+        const mm = (x) => `${f(x, 3)} mm`;
+        const limits = (a, b) => `${f(a, 3)} / ${f(b, 3)} mm`;
+        const line = (n, tone) => ({ values: r.points.map(() => n), dashed: true, tone });
+        const points = r.points.map((p) => p.value);
+        return {
+          readouts: [mm(r.mean), limits(r.lower, r.upper), limits(r.lsl, r.usl), `${r.signals} / 8`,
+            `${r.fails} / 8`, `${f(r.cp)} / ${f(r.cpk)}`],
+          chart: { labels: points.map((_, i) => f(i + 1)), axis: "Çap (mm)",
+            min: Math.min(r.lsl, r.lower, ...points) - 0.1, max: Math.max(r.usl, r.upper, ...points) + 0.1,
+            series: [{ values: points }, line(r.lower, "--accent-2"), line(r.upper, "--accent-2"),
+              line(r.lsl, "--accent-warm"), line(r.usl, "--accent-warm"), line(r.mean, "--text-muted")] },
+          rows: r.points.map((p, i) => [`${i + 1}${p.monitoring ? " · izleme" : ""}`, mm(p.value),
+            p.signal ? "Sinyal" : "Limit içinde", p.nonconforming ? "Şartname dışı" : "Şartname içinde"]),
+        };
+      },
+    });
+    const tokenWorkshop = document.getElementById("iki-siparis-atolyesi");
+    const tokenShift = 0.4;
+    const orders = { genis: 0.8, dar: 0.35 };
+    const wideOrder = model.inspect(tokenShift, orders.genis);
+    const narrowOrder = model.inspect(tokenShift, orders.dar);
+    const batch = wideOrder.points.filter(point => point.monitoring);
+    document.getElementById("pul-limitleri").textContent = f(wideOrder.lower, 3) + "–" + f(wideOrder.upper, 3) + " mm";
+    document.getElementById("pul-caplari").textContent = batch.map(point => f(point.value)).join(" · ") + " mm";
+    for (const field of tokenWorkshop.querySelectorAll("select")) {
+      for (let i = 0; i <= batch.length; i++) field.add(new Option(String(i), String(i)));
+    }
+    window.AcelyaWorkshopResponse.mount(tokenWorkshop, {
+      compare({ sinyal, disarida }) {
+        const observations = [wideOrder, narrowOrder].map((order, index) => ({
+          label: index === 0 ? "İlk siparişin sayımı" : "İkinci siparişin sayımı",
+          text: "Kabul aralığı " + f(order.lsl) + "–" + f(order.usl) + " mm. Kontrol sinyali veren " + order.signals +
+            " pul, şartname dışında " + order.fails + " pul.",
+        }));
+        const signalsMatch = Number(sinyal) === narrowOrder.signals;
+        const rejectsMatch = Number(disarida) === narrowOrder.fails;
+        const feedback = signalsMatch && rejectsMatch ? "İki sayımın da ölçüm tablosuyla örtüşüyor." :
+          [signalsMatch ? "Kontrol sinyallerini doğru saydın." : "Kontrol sinyallerini sayarken ilk 12 puldan gelen limitleri kullan.",
+           rejectsMatch ? "Müşterinin kabul aralığı dışında kalan pulları doğru saydın." : "Şartname sayımında ikinci müşterinin alt ve üst sınırlarını kullan."].join(" ");
+        return [...observations,
+          { label: "İki pulu izle", text: "13. pul " + f(batch[0].value) + " mm. Kontrol limitleri içinde kalıyor, ikinci siparişin üst sınırını aşıyor. 15. pul " +
+            f(batch[2].value) + " mm. İki siparişte de kontrol sinyali veriyor, ilk müşterinin kabul aralığında kalıyor." },
+          { label: "Tahminine dön", text: feedback }];
+      },
+    });
+    for (const button of tokenWorkshop.querySelectorAll("[data-pul-siparisi]")) {
+      button.addEventListener("click", () => {
+        const panel = document.getElementById("kalite");
+        const tolerance = document.getElementById("kalite-tolerance");
+        document.getElementById("kalite-shift").value = tokenShift;
+        tolerance.value = orders[button.dataset.pulSiparisi];
+        tolerance.dispatchEvent(new Event("input", { bubbles: true }));
+        panel.querySelector(".lesson-data").open = true;
+        const firstMonitoredRow = panel.querySelector("tbody").rows[wideOrder.points.length - batch.length];
+        firstMonitoredRow.tabIndex = -1;
+        firstMonitoredRow.focus();
+      });
+    }
+  </script>
+</body>
+</html>

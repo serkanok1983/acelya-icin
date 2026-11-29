@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kromatografi ve Ayırma Yöntemleri: Tutunma, Seçicilik ve Çözünürlük</title>
+  <meta name="description" content="Bir karışımdaki bileşenler sabit ve hareketli faz arasında nasıl ayrılır? İnce tabaka kromatografisinde Rf değerini, kolon kromatogramında teorik plaka sayısını ve Purnell çözünürlük denklemini etkileşimli olarak inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+  <style>
+    .tlc-levha-kutu {
+      margin-top: 14px;
+    }
+    body.app-page .lesson canvas.tlc-levha-tuval {
+      height: clamp(230px, 32vw, 285px);
+    }
+    .purnell-uyari {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hover);
+      border-inline-start: 4px solid var(--danger);
+      background: var(--bg-input);
+      font-size: 0.9rem;
+    }
+    .atolye-dugmeler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body class="app-page" data-page="kromatografi-ve-ayirma-yontemleri">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Kromatografi ve Ayırma Yöntemleri: Tutunma, Seçicilik ve Çözünürlük</h1>
+      <p>Bir karışımdaki moleküller sabit fazda tutunurken hareketli fazla sürüklenir. İnce tabaka plakasında gecikme faktörünü, kolonda Gauss pik genişliğini ve Purnell denklemindeki üç çarpanı birlikte sınayın.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#tlc">İnce tabaka (TLC) ve R<sub>f</sub></a>
+      <a href="#kromatogram">Kolon elüsyonu ve plaka sayısı</a>
+      <a href="#purnell">Purnell çözünürlük denklemi</a>
+      <a href="#kolon-cozunurluk-atolyesi">Tahmin atölyesi</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="tlc" class="lesson-lab" aria-labelledby="tlc-title">
+      <h2 id="tlc-title">İnce Tabaka Kromatografisi (TLC) ve Dağılma Dengesi (R<sub>f</sub> ve k)</h2>
+      <p>Polar silika jel tabakası üzerinde üç farklı polaritedeki bileşeni yürütün. Hareketli fazın polaritesi p arttıkça çözücü silika yüzeyindeki tutunma noktaları için analitle yarışır; tutunma faktörü k<sub>i</sub> düşer ve gecikme faktörü R<sub>f,i</sub> = 1 / (1 + k<sub>i</sub>) büyür.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="tlc-polarity">Hareketli faz polaritesi (p)</label>
+            <span data-setting="polarity" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="polarity" id="tlc-polarity" min="0.1" max="0.9" step="0.05" value="0.4">
+          </div>
+          <div>
+            <label for="tlc-front">Çözücü cephesi uzaklığı (Z<sub>f</sub>)</label>
+            <span data-setting="front" data-unit="cm" aria-hidden="true"></span>
+            <input type="range" name="front" id="tlc-front" min="4" max="10" step="0.5" value="8">
+          </div>
+          <button type="reset" class="app-btn-ghost" id="tlc-reset">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" id="tlc-olcumleri" aria-live="polite">
+            <div><dt>Apolar leke (A) · R<sub>f</sub> ve z</dt><dd data-result id="tlc-out-a">—</dd></div>
+            <div><dt>Orta polar leke (B) · R<sub>f</sub> ve z</dt><dd data-result id="tlc-out-b">—</dd></div>
+            <div><dt>Güçlü polar leke (C) · R<sub>f</sub> ve z</dt><dd data-result id="tlc-out-c">—</dd></div>
+            <div><dt>En yakın leke aralığı (Δz)</dt><dd data-result id="tlc-out-gap">—</dd></div>
+          </dl>
+          <figure>
+            <canvas id="tlc-grafik" role="img" aria-label="Hareketli faz polaritesine göre üç bileşenin gecikme faktörü Rf eğrileri"></canvas>
+            <figcaption>Üstten alta sarı (A · apolar), mor (B · orta polar) ve turkuaz (C · güçlü polar) eğriler p = 0,10–0,90 aralığında R<sub>f</sub> değişimini gösterir.</figcaption>
+          </figure>
+          <figure class="tlc-levha-kutu">
+            <canvas id="tlc-levha" class="tlc-levha-tuval" role="img" aria-label="Silika jel ince tabaka plakası üzerinde başlangıç çizgisi, üç leke, çözücü cephesi ve elüsyon yoğunluk profili"></canvas>
+            <figcaption>Solda polar silika plakadaki göç konumları (z<sub>i</sub> = R<sub>f,i</sub> · Z<sub>f</sub>), sağda plaka boyunca karşılık gelen yoğunluk profili görülür.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="İnce tabaka kromatografisi tutunma ve göç tablosu">
+              <thead><tr><th scope="col">Bileşen</th><th scope="col">Tutunma k</th><th scope="col">Gecikme R<sub>f</sub></th><th scope="col">Göç uzaklığı z</th></tr></thead>
+              <tbody id="tlc-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Normal faz (polar silika sabit faz) öğretim modeli: p = 0,40 referansında k<sub>0</sub> = 0,25; 1,00; 3,00 ve log<sub>10</sub> k<sub>i</sub>(p) = log<sub>10</sub> k<sub>i,0</sub> − m<sub>i</sub>(p − 0,40) (m = 1,5; 2,0; 2,5). Buhar doygunluğu kusursuz, kenar etkisi ve kuyruklanma dışarıda.</p>
+    </section>
+
+    <section id="kromatogram" class="lesson-lab" aria-labelledby="kromatogram-title">
+      <h2 id="kromatogram-title">Kolon Elüsyonu, Alıkonma Süresi ve Teorik Plaka Sayısı (N)</h2>
+      <p>Tutulmayan çözücü molekülleri kolonu t<sub>M</sub> ölü süresinde geçer; tutunma faktörü k olan bileşen ise t<sub>R</sub> = t<sub>M</sub>(1 + k) anında çıkar. Teorik plaka sayısı N arttıkça Gauss piki daralır (σ<sub>t</sub> = t<sub>R</sub> / √N, taban genişliği W = 4σ<sub>t</sub>) ve toplam dedektör sinyalindeki vadi taban çizgisine iner.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="krom-tm">Ölü süre (t<sub>M</sub>)</label>
+            <span data-setting="deadTime" data-unit="dk" aria-hidden="true"></span>
+            <input type="range" name="deadTime" id="krom-tm" min="0.5" max="4.0" step="0.1" value="1.0">
+          </div>
+          <div>
+            <label for="krom-k1">1. bileşen tutunması (k<sub>1</sub>)</label>
+            <span data-setting="k1" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="k1" id="krom-k1" min="0.5" max="8.0" step="0.1" value="2.0">
+          </div>
+          <div>
+            <label for="krom-k2">2. bileşen tutunması (k<sub>2</sub>)</label>
+            <span data-setting="k2" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="k2" id="krom-k2" min="0.5" max="10.0" step="0.1" value="2.5">
+          </div>
+          <div>
+            <label for="krom-n">Teorik plaka sayısı (N)</label>
+            <span data-setting="plates" data-unit="plaka" aria-hidden="true"></span>
+            <input type="range" name="plates" id="krom-n" min="200" max="10000" step="100" value="1600">
+          </div>
+          <button type="reset" class="app-btn-ghost" id="krom-reset">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" id="krom-olcumleri" aria-live="polite">
+            <div><dt>1. pik t<sub>R1</sub> ve W<sub>1</sub></dt><dd data-result id="krom-out-p1">—</dd></div>
+            <div><dt>2. pik t<sub>R2</sub> ve W<sub>2</sub></dt><dd data-result id="krom-out-p2">—</dd></div>
+            <div><dt>Gauss sapmaları (σ<sub>1</sub> · σ<sub>2</sub>)</dt><dd data-result id="krom-out-sigma">—</dd></div>
+            <div><dt>İki pik çözünürlüğü (R<sub>s</sub>)</dt><dd data-result id="krom-out-rs">—</dd></div>
+            <div><dt>Sayısal moment kontrolü (σ<sub>2</sub>)</dt><dd data-result id="krom-out-moment">—</dd></div>
+            <div><dt>Ayırma durumu</dt><dd data-result id="krom-out-durum">—</dd></div>
+          </dl>
+          <figure>
+            <canvas id="krom-grafik" role="img" aria-label="Kolon elüsyon kromatogramı: C1(t), C2(t) Gauss pikleri ve C1(t) + C2(t) toplam dedektör sinyali"></canvas>
+            <figcaption>Düz sarı eğri C<sub>1</sub>(t) + C<sub>2</sub>(t) toplam dedektör sinyalini, kesikli turkuaz C<sub>1</sub>(t) ve kesikli mor C<sub>2</sub>(t) ayrı bileşen piklerini gösterir. R<sub>s</sub> ≥ 1,50 olduğunda pikler taban çizgisine kadar ayrılır.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Kolon elüsyonu pik parametreleri ve sayısal moment doğrulaması">
+              <thead><tr><th scope="col">Ölçüt</th><th scope="col">Alıkonma / Fark</th><th scope="col">Kuramsal σ / R<sub>s</sub></th><th scope="col">Sayısal / Taban W</th></tr></thead>
+              <tbody id="krom-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Eşit birim alanlı (A<sub>1</sub> = A<sub>2</sub> = 1) simetrik Gauss pikleri, doğrusal izoterm ve izokratik akış varsayılır. Geç çıkan pik kolonda daha uzun kaldığından σ<sub>t</sub> büyür ve pik yüksekliği düşer.</p>
+    </section>
+
+    <section id="purnell" class="lesson-lab" aria-labelledby="purnell-title">
+      <h2 id="purnell-title">Purnell Çözünürlük Denklemi — Neden Yalnız Kolonu Uzatmak Yetmez?</h2>
+      <p>Purnell denklemi çözünürlüğü üç bağımsız çarpana ayırır: R<sub>s</sub> = (√N / 4) · ((α − 1) / α) · (k<sub>2</sub> / (1 + k<sub>2</sub>)). Sabit akış hızında kolonu uzatmak N ile analiz süresini doğrusal büyütürken çözünürlüğü yalnız √N oranında artırır; seçicilik α = 1,00 ise hiçbir kolon uzunluğu pikleri ayıramaz.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="purnell-n">Teorik plaka sayısı (N)</label>
+            <span data-setting="plates" data-unit="plaka" aria-hidden="true"></span>
+            <input type="range" name="plates" id="purnell-n" min="400" max="6400" step="25" value="1600">
+          </div>
+          <div>
+            <label for="purnell-k1">1. bileşen tutunması (k<sub>1</sub>)</label>
+            <span data-setting="k1" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="k1" id="purnell-k1" min="0.5" max="10.0" step="0.1" value="2.0">
+          </div>
+          <div>
+            <label for="purnell-alpha">Seçicilik faktörü (α = k<sub>2</sub> / k<sub>1</sub>)</label>
+            <span data-setting="alpha" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="alpha" id="purnell-alpha" min="1.00" max="2.00" step="0.01" value="1.15">
+          </div>
+          <button type="reset" class="app-btn-ghost" id="purnell-reset">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <p class="purnell-uyari" id="purnell-iflas-notu" role="status" hidden>Seçicilik α = 1,00 olduğunda k<sub>1</sub> = k<sub>2</sub> olur ve (α − 1) / α = 0 çarpanı yüzünden N ne kadar büyütülürse büyütülsün çözünürlük R<sub>s</sub> = 0,00 kalır. Ayırma için faz kimyasını (sabit veya hareketli fazı) değiştirmek zorunludur.</p>
+          <dl class="lesson-metrics" id="purnell-olcumleri" aria-label="Purnell çözünürlük çarpanları ve süre sonuçları" aria-live="polite" tabindex="-1">
+            <div><dt>Verimlilik (√N / 4)</dt><dd data-result id="purnell-out-eff">—</dd></div>
+            <div><dt>Seçicilik ((α − 1) / α)</dt><dd data-result id="purnell-out-sel">—</dd></div>
+            <div><dt>Tutunma (k<sub>2</sub> / (1 + k<sub>2</sub>))</dt><dd data-result id="purnell-out-ret">—</dd></div>
+            <div><dt>Purnell çözünürlüğü (R<sub>s</sub>)</dt><dd data-result id="purnell-out-rs">—</dd></div>
+            <div><dt>Kolon boyu ve süre (t<sub>R2</sub>)</dt><dd data-result id="purnell-out-time">—</dd></div>
+            <div><dt>R<sub>s</sub> = 1,50 için gereken N</dt><dd data-result id="purnell-out-req">—</dd></div>
+          </dl>
+          <figure>
+            <canvas id="purnell-grafik" role="img" aria-label="Plaka sayısı N arttıkça Purnell çözünürlüğü, tam iki pik çözünürlüğü ve 1,50 taban çizgisi eşiği"></canvas>
+            <figcaption>Turkuaz eğri Purnell R<sub>s</sub>(N), mor eğri tam iki-pik R<sub>s</sub>(N) değerini gösterir. Sarı kesikli çizgi R<sub>s</sub> = 1,50 tam ayrım eşiğidir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Kolon uzunluğu ve plaka sayısına göre çözünürlük ve elüsyon süresi">
+              <thead><tr><th scope="col">Plaka N (Kolon L)</th><th scope="col">Purnell R<sub>s</sub></th><th scope="col">Tam iki-pik R<sub>s</sub></th><th scope="col">Bitiş süresi t<sub>R2</sub></th></tr></thead>
+              <tbody id="purnell-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Sabit doğrusal akış hızı (u = 15,0 cm/dk) ve sabit teorik plaka yüksekliği (H = 0,24 mm; N = 625 plakada L = 15,0 cm ve t<sub>M</sub> = 1,00 dk) öğretim referansı alınmıştır. Basınç düşümü sınırı ayrıca modellenmez.</p>
+    </section>
+
+    <section class="workshop-response" id="kolon-cozunurluk-atolyesi" data-lesson-workshop aria-labelledby="kolon-cozunurluk-baslik">
+      <h2 id="kolon-cozunurluk-baslik">Kolonu iki kat uzatmak R<sub>s</sub> = 1,50 tam ayrımına yeter mi?</h2>
+      <p>Laboratuvarda 15,0 cm uzunluğunda bir kolonda (N = 625 teorik plaka, ölü süre t<sub>M</sub> = 1,00 dk) iki bileşen k<sub>1</sub> = 3,2 ve α = 1,25 (dolayısıyla k<sub>2</sub> = 4,0) ile yürüyor. Purnell denklemine göre başlangıç çözünürlüğü tam R<sub>s</sub> = 1,00 ve ikinci pikin çıkış süresi t<sub>R2</sub> = 5,00 dk; yani iki pik taban çizgisinde henüz tam ayrılmıyor (hedef R<sub>s</sub> ≥ 1,50).</p>
+      <form>
+        <label for="atolye-boy">Akış hızını ve faz kimyasını değiştirmeden kolon uzunluğunu ve plaka sayısını 2 katına (30,0 cm, N = 1250) çıkarırsan R<sub>s</sub> ne olur?</label>
+        <select id="atolye-boy" name="boy" data-answer-label="Kolon uzunluğu ve plaka sayısı 2 katına çıkınca R_s" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="iki">R_s = 2,00 olur ve tam ayrım sağlanır</option>
+          <option value="kok-iki">R_s ≈ 1,41 olur, 1,50 eşiğinin altında kalır</option>
+          <option value="ayni">R_s değişmez, yalnız süre uzar</option>
+        </select>
+        <label for="atolye-alfa">Akiral bir kolonda seçiciliği α = 1,00 olan iki enantiyomerde kolonu 4 kat uzatırsan (60,0 cm, N = 2500) sonuç ne olur?</label>
+        <select id="atolye-alfa" name="alfa" data-answer-label="Seçicilik α = 1,00 olan iki enantiyomerde kolonu 4 kat uzatmak" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="ayrilir">Yeterince uzun kolonda iki pik ayrılır</option>
+          <option value="sifir">Çözünürlük 0 kalır, pikler üst üste çıkar</option>
+        </select>
+        <label for="atolye-gerekce">Purnell denklemindeki √N ve (α − 1) / α çarpanları ile elüsyon süresinin N ile ilişkisini düşünerek iki tahminini açıkla.</label>
+        <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve kolon planlarını karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>Senaryoları yukarıdaki Purnell laboratuvarına tek tıkla yükleyip çarpanları ve veri tablosunu doğrudan karşılaştırabilirsin.</p>
+        <div class="atolye-dugmeler">
+          <button type="button" class="app-btn-ghost" data-purnell-plan="uzat">2 kat uzun kolonu (N = 1250) aç</button>
+          <button type="button" class="app-btn-ghost" data-purnell-plan="es-secicilik">α = 1,00 ve 4 kat kolonu (N = 2500) aç</button>
+          <button type="button" class="app-btn-ghost" data-purnell-plan="secicilik">Aynı kolonda seçiciliği α = 1,50 yap</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Dağılma dengesinden göç hızına: k ve R<sub>f</sub></h3>
+      <p>Mikhail Tsvet’in 1900’lerin başında yaprak pigmentlerini kalsiyum karbonat kolonunda renkli bantlara ayırmasından ve Archer Martin ile Richard Synge’in 1952 Nobel Kimya Ödülü’nü getiren dağılma kromatografisi kuramından beri temel ilke aynıdır: her analit sabit faz (S) ile hareketli faz (M) arasında termodinamik bir denge kurar. Tutunma faktörü k = n<sub>S</sub> / n<sub>M</sub>, molekülün sabit fazda geçirdiği sürenin hareketli fazdaki süreye oranıdır. Düzlemsel kromatografide (TLC) gecikme faktörü R<sub>f</sub> = z / Z<sub>f</sub> = 1 / (1 + k), analitin herhangi bir anda hareketli fazda bulunan kesrini verir ve her zaman 0 &lt; R<sub>f</sub> &lt; 1 aralığındadır.</p>
+      <h3>Teorik plaka modeli ve neden pikler yayılır?</h3>
+      <p>Martin ve Synge kolonu art arda dizilmiş N adet mikroskobik denge basamağı (teorik plaka, H = L / N) olarak modelledi. Binom dağılımının sürekli sınırında N büyüdükçe elüsyon profili merkezi t<sub>R</sub> = t<sub>M</sub>(1 + k) ve standart sapması σ<sub>t</sub> = t<sub>R</sub> / √N olan bir Gauss eğrisine yakınsar. Dikkat edilirse taban genişliği W = 4t<sub>R</sub> / √N kolonda kalma süresiyle doğru orantılıdır: kolondan geç çıkan pikler daha geniş yayılır ve aynı madde miktarı için daha alçak tepe verir.</p>
+      <h3>Purnell denklemi: verimlilik, seçicilik ve tutunma</h3>
+      <p>İki komşu Gauss pikinin tam çözünürlüğü R<sub>s</sub> = 2(t<sub>R2</sub> − t<sub>R1</sub>) / (W<sub>1</sub> + W<sub>2</sub>) olarak tanımlanır. Komşu piklerde W<sub>1</sub> ≈ W<sub>2</sub> yaklaşıklığı yapıldığında John H. Purnell’in üç çarpanlı denklemi elde edilir. Tutunma faktörü k<sub>2</sub> çok büyüdüğünde k<sub>2</sub> / (1 + k<sub>2</sub>) terimi 1’e doygunlaşır ve analiz süresini gereksiz uzatır (uygulamada genellikle 1 ≤ k ≤ 10 hedeflenir). Kolon verimliliği N karekök yasasına takılırken seçicilik α = k<sub>2</sub> / k<sub>1</sub> doğrudan fazlar arası serbest enerji farkından (ΔΔG°) beslenir; bu yüzden zor ayrımlarda kolonu uzatmak yerine çözücü bileşimini, pH’ı veya sabit faz kimyasını (örneğin enantiyomerler için kiral sabit fazı) değiştirmek en güçlü kaldıraçtır.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>Bir TLC plakasında çözücü cephesi 8,0 cm ilerlediğinde leke 2,0 cm yükseldiyse R<sub>f</sub> ve k kaçtır?</summary>
+        <p>R<sub>f</sub> = 2,0 / 8,0 = 0,25 bulunur. R<sub>f</sub> = 1 / (1 + k) bağıntısından k = (1 − R<sub>f</sub>) / R<sub>f</sub> = 0,75 / 0,25 = 3,00 olur; molekül zamanının dörtte üçünü sabit fazda geçirir.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Purnell çözünürlüğü R<sub>s</sub> = 0,75 olan iki piki yalnız kolonu uzatarak R<sub>s</sub> = 1,50 değerine çıkarmak için kolon kaç kat uzatılmalıdır?</summary>
+        <p>Çözünürlük √N ile orantılıdır. R<sub>s</sub> değerini 2 katına çıkarmak için N ve dolayısıyla kolon uzunluğu 2² = 4 katına çıkarılmalıdır; sabit akış hızında analiz süresi de 4 katına çıkar.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>İki pikin tam çözünürlük tanımı 2(t<sub>R2</sub> − t<sub>R1</sub>)/(W<sub>1</sub> + W<sub>2</sub>) ile Purnell denklemi ne zaman birbirine yaklaşır?</summary>
+        <p>İki pikin alıkonma süreleri birbirine yaklaştığında (α → 1, dolayısıyla k<sub>1</sub> ≈ k<sub>2</sub> ve W<sub>1</sub> ≈ W<sub>2</sub>) iki formülün oranı 2(1 + k<sub>2</sub>)/(2 + k<sub>1</sub> + k<sub>2</sub>) → 1 olur. α büyüdükçe ilk pik ikinciden daha dar olduğundan Purnell denklemi tam iki-pik tanımına göre biraz daha tutucu (küçük) bir R<sub>s</sub> verir.</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="cozeltiler-ve-koligatif-ozellikler.html">Çözeltiler ve Koligatif Özellikler</a></li>
+        <li><a href="kimyasal-denge-ve-gibbs-enerjisi.html">Kimyasal Denge ve Gibbs Enerjisi</a></li>
+        <li><a href="spektroskopi-beer-lambert.html">Spektroskopi ve Beer–Lambert Yasası</a></li>
+        <li><a href="organik-kimya-ve-izomeri.html">Organik Kimya ve İzomeri</a></li>
+        <li><a href="onsart.html#temel-kimya">Önşart · Temel Kimya Dizisi</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://www.nobelprize.org/prizes/chemistry/1952/summary/">NobelPrize.org · 1952 Kimya Ödülü (A. J. P. Martin ve R. L. M. Synge, dağılma kromatografisi)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Chromatography">Wikipedia · Chromatography (temel terimler, normal/ters faz ve TLC ilkeleri)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Retardation_factor">Wikipedia · Retardation factor (IUPAC R<sub>F</sub> ve tutunma faktörü k bağıntısı)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Resolution_(chromatography)">Wikipedia · Resolution in chromatography (pik çözünürlüğü R<sub>s</sub> ve teorik plaka sayısı N)</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    /* KERNEL-BEGIN */
+    Object.defineProperty(window, "LessonModel", {
+      configurable: false,
+      enumerable: true,
+      writable: false,
+      value: Object.freeze((() => {
+        const ANALYTES = Object.freeze([
+          Object.freeze({ id: "apolar", code: "A", name: "Apolar bileşen (A)", kRef: 0.25, slope: 1.5, tone: "--accent-warm" }),
+          Object.freeze({ id: "orta", code: "B", name: "Orta polar bileşen (B)", kRef: 1.0, slope: 2.0, tone: "--accent-2" }),
+          Object.freeze({ id: "polar", code: "C", name: "Güçlü polar bileşen (C)", kRef: 3.0, slope: 2.5, tone: "--accent" }),
+        ]);
+
+        const REF_PLATE_HEIGHT_CM = 0.024;
+        const REF_VELOCITY_CM_MIN = 15;
+        const TLC_SPOT_SIGMA0_CM = 0.1;
+        const TLC_PLATE_HEIGHT_CM = 0.02;
+
+        function assertFinitePositive(val, name, allowZero = false) {
+          if (!Number.isFinite(val) || (allowZero ? val < 0 : val <= 0)) {
+            throw new RangeError(`${name} geçerli pozitif sayı olmalıdır: ${val}`);
+          }
+        }
+
+        function tlcSpot(analyte, polarity, frontCm = 8) {
+          if (!analyte || typeof analyte.kRef !== "number" || typeof analyte.slope !== "number") {
+            throw new TypeError("Geçersiz analit tanımı");
+          }
+          if (!Number.isFinite(polarity) || polarity <= 0 || polarity >= 1) {
+            throw new RangeError(`Polarite (0, 1) aralığında olmalıdır: ${polarity}`);
+          }
+          assertFinitePositive(frontCm, "frontCm");
+          const k = analyte.kRef * 10 ** (-analyte.slope * (polarity - 0.4));
+          const rf = 1 / (1 + k);
+          const stationaryShare = k / (1 + k);
+          const distanceCm = rf * frontCm;
+          const spotSigmaCm = Math.sqrt(TLC_SPOT_SIGMA0_CM ** 2 + TLC_PLATE_HEIGHT_CM * distanceCm);
+          return Object.freeze({
+            id: analyte.id,
+            code: analyte.code,
+            name: analyte.name,
+            tone: analyte.tone,
+            k,
+            rf,
+            stationaryShare,
+            distanceCm,
+            spotSigmaCm,
+          });
+        }
+
+        function tlcPlate(polarity, frontCm = 8) {
+          const spots = Object.freeze(ANALYTES.map((a) => tlcSpot(a, polarity, frontCm)));
+          const gapAB = spots[0].distanceCm - spots[1].distanceCm;
+          const gapBC = spots[1].distanceCm - spots[2].distanceCm;
+          const minGapCm = Math.min(gapAB, gapBC);
+          const rsAB = gapAB / (2 * (spots[0].spotSigmaCm + spots[1].spotSigmaCm));
+          const rsBC = gapBC / (2 * (spots[1].spotSigmaCm + spots[2].spotSigmaCm));
+          return Object.freeze({ polarity, frontCm, spots, gapAB, gapBC, minGapCm, rsAB, rsBC });
+        }
+
+        function gaussianPeak(t, tR, sigma, area = 1) {
+          if (!Number.isFinite(t) || !Number.isFinite(tR)) throw new RangeError("Geçersiz zaman");
+          assertFinitePositive(sigma, "sigma");
+          assertFinitePositive(area, "area", true);
+          const z = (t - tR) / sigma;
+          return (area / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * z * z);
+        }
+
+        function elutionPeak(deadTime, k, plates) {
+          assertFinitePositive(deadTime, "deadTime");
+          assertFinitePositive(k, "k", true);
+          assertFinitePositive(plates, "plates");
+          const tR = deadTime * (1 + k);
+          const tRPrime = deadTime * k;
+          const sigma = tR / Math.sqrt(plates);
+          const width = 4 * sigma;
+          const fwhm = 2 * Math.sqrt(2 * Math.LN2) * sigma;
+          const height = 1 / (sigma * Math.sqrt(2 * Math.PI));
+          return Object.freeze({ deadTime, k, plates, tR, tRPrime, sigma, width, fwhm, height });
+        }
+
+        function numericalMoments(times, signal) {
+          if (!Array.isArray(times) || !Array.isArray(signal) || times.length !== signal.length || times.length < 3) {
+            throw new RangeError("Geçersiz zaman/sinyal dizisi");
+          }
+          let area = 0;
+          let firstMoment = 0;
+          for (let i = 1; i < times.length; i++) {
+            const dt = times[i] - times[i - 1];
+            const y0 = signal[i - 1];
+            const y1 = signal[i];
+            area += 0.5 * (y0 + y1) * dt;
+            firstMoment += 0.5 * (times[i - 1] * y0 + times[i] * y1) * dt;
+          }
+          if (area <= 0) return Object.freeze({ area: 0, mean: 0, variance: 0, sigma: 0 });
+          const mean = firstMoment / area;
+          let secondCentral = 0;
+          for (let i = 1; i < times.length; i++) {
+            const dt = times[i] - times[i - 1];
+            const d0 = times[i - 1] - mean;
+            const d1 = times[i] - mean;
+            secondCentral += 0.5 * (d0 * d0 * signal[i - 1] + d1 * d1 * signal[i]) * dt;
+          }
+          const variance = secondCentral / area;
+          return Object.freeze({ area, mean, variance, sigma: Math.sqrt(Math.max(0, variance)) });
+        }
+
+        function chromatogram(deadTime, k1, k2, plates, sampleCount = 241) {
+          assertFinitePositive(deadTime, "deadTime");
+          assertFinitePositive(k1, "k1", true);
+          assertFinitePositive(k2, "k2", true);
+          if (!Number.isFinite(plates) || plates < 10) throw new RangeError("plates en az 10 olmalıdır");
+          if (!Number.isInteger(sampleCount) || sampleCount < 21) throw new RangeError("sampleCount en az 21 tam sayı olmalıdır");
+
+          const peak1 = elutionPeak(deadTime, k1, plates);
+          const peak2 = elutionPeak(deadTime, k2, plates);
+          const [early, late] = peak1.k <= peak2.k ? [peak1, peak2] : [peak2, peak1];
+          const alpha = early.k === 0 ? (late.k === 0 ? 1 : Infinity) : late.k / early.k;
+          const deltaTR = late.tR - early.tR;
+          const rsExact = (2 * deltaTR) / (early.width + late.width);
+          const rsPurnell = deltaTR === 0
+            ? 0
+            : (Math.sqrt(plates) / 4) * ((alpha - 1) / alpha) * (late.k / (1 + late.k));
+
+          const tMax = Math.max(peak1.tR + 5 * peak1.sigma, peak2.tR + 5 * peak2.sigma, deadTime * 1.4) * 1.03;
+          const times = Array.from({ length: sampleCount }, (_, i) => (tMax * i) / (sampleCount - 1));
+          const c1 = times.map((t) => gaussianPeak(t, peak1.tR, peak1.sigma, 1));
+          const c2 = times.map((t) => gaussianPeak(t, peak2.tR, peak2.sigma, 1));
+          const total = times.map((_, i) => c1[i] + c2[i]);
+
+          const moments1 = numericalMoments(times, c1);
+          const moments2 = numericalMoments(times, c2);
+
+          let status = "Tam ayrım (R_s ≥ 1,50)";
+          if (rsExact === 0) status = "Tam çakışma (R_s = 0)";
+          else if (rsExact < 1.0) status = "Güçlü binişme (R_s < 1,00)";
+          else if (rsExact < 1.5) status = "Kısmi binişme (1,00 ≤ R_s < 1,50)";
+
+          return Object.freeze({
+            deadTime,
+            plates,
+            peak1,
+            peak2,
+            alpha,
+            deltaTR,
+            rsExact,
+            rsPurnell,
+            status,
+            tMax,
+            times,
+            c1,
+            c2,
+            total,
+            moments1,
+            moments2,
+          });
+        }
+
+        function purnell(plates, k1, alpha, opts = {}) {
+          assertFinitePositive(plates, "plates");
+          assertFinitePositive(k1, "k1");
+          if (!Number.isFinite(alpha) || alpha < 1) throw new RangeError(`alpha ≥ 1 olmalıdır: ${alpha}`);
+          const plateHeightCm = opts.plateHeightCm ?? REF_PLATE_HEIGHT_CM;
+          const velocityCmPerMin = opts.velocityCmPerMin ?? REF_VELOCITY_CM_MIN;
+          assertFinitePositive(plateHeightCm, "plateHeightCm");
+          assertFinitePositive(velocityCmPerMin, "velocityCmPerMin");
+
+          const k2 = alpha * k1;
+          const efficiency = Math.sqrt(plates) / 4;
+          const selectivity = (alpha - 1) / alpha;
+          const retention = k2 / (1 + k2);
+          const rs = efficiency * selectivity * retention;
+
+          const lengthCm = plates * plateHeightCm;
+          const deadTime = lengthCm / velocityCmPerMin;
+          const tR1 = deadTime * (1 + k1);
+          const tR2 = deadTime * (1 + k2);
+          const w1 = (4 * tR1) / Math.sqrt(plates);
+          const w2 = (4 * tR2) / Math.sqrt(plates);
+          const rsExact = (2 * (tR2 - tR1)) / (w1 + w2);
+
+          const denom = selectivity * retention;
+          const platesForBaseline = denom <= 0 ? Infinity : (6 / denom) ** 2;
+          const timeForBaseline = Number.isFinite(platesForBaseline)
+            ? ((platesForBaseline * plateHeightCm) / velocityCmPerMin) * (1 + k2)
+            : Infinity;
+
+          return Object.freeze({
+            plates,
+            k1,
+            k2,
+            alpha,
+            efficiency,
+            selectivity,
+            retention,
+            rs,
+            rsExact,
+            lengthCm,
+            deadTime,
+            tR1,
+            tR2,
+            w1,
+            w2,
+            platesForBaseline,
+            timeForBaseline,
+          });
+        }
+
+        return {
+          ANALYTES,
+          REF_PLATE_HEIGHT_CM,
+          REF_VELOCITY_CM_MIN,
+          tlcSpot,
+          tlcPlate,
+          gaussianPeak,
+          elutionPeak,
+          numericalMoments,
+          chromatogram,
+          purnell,
+        };
+      })()),
+    });
+    /* KERNEL-END */
+
+    const { mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    function trFixed(value, digits = 2) {
+      const clean = Math.abs(value) < 0.5 * 10 ** (-digits) ? 0 : value;
+      return new Intl.NumberFormat("tr", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+        useGrouping: false,
+      })
+        .format(Object.is(clean, -0) ? 0 : clean)
+        .replace(/^-/u, "−")
+        .replace(/\d{5,}/u, (whole) => whole.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
+    }
+
+    const tlcPlateCanvas = document.getElementById("tlc-levha");
+    let latestTlcState = model.tlcPlate(0.4, 8);
+
+    function drawTlcPlate() {
+      const width = tlcPlateCanvas.clientWidth;
+      const height = tlcPlateCanvas.clientHeight;
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      tlcPlateCanvas.width = Math.round(width * dpr);
+      tlcPlateCanvas.height = Math.round(height * dpr);
+
+      const ctx = tlcPlateCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const styles = getComputedStyle(tlcPlateCanvas);
+      const col = (token) => styles.getPropertyValue(token).trim();
+
+      const maxScaleCm = 10.5;
+      const padTop = 24;
+      const padBottom = 26;
+      const usableH = height - padTop - padBottom;
+      const yOfCm = (cm) => height - padBottom - (cm / maxScaleCm) * usableH;
+
+      const compact = width < 430;
+      const rulerX = compact ? 34 : 46;
+      const plateLeft = rulerX + 10;
+      const plateWidth = Math.min(compact ? 96 : 138, Math.max(76, width * 0.28));
+      const plateRight = plateLeft + plateWidth;
+
+      // Silika plaka gövdesi
+      ctx.fillStyle = col("--bg-card");
+      ctx.strokeStyle = col("--border-hover");
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(plateLeft, padTop - 8, plateWidth, usableH + 16, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Çözücü ıslatma bölgesi (0 -> Z_f)
+      const yOrigin = yOfCm(0);
+      const yFront = yOfCm(latestTlcState.frontCm);
+      ctx.fillStyle = col("--bg-input");
+      ctx.fillRect(plateLeft + 2, yFront, plateWidth - 4, yOrigin - yFront + 6);
+
+      // Cetvel (0..10 cm)
+      ctx.font = "12px system-ui";
+      ctx.textAlign = "right";
+      ctx.fillStyle = col("--text-muted");
+      ctx.strokeStyle = col("--border-hover");
+      ctx.lineWidth = 1;
+      for (let cm = 0; cm <= 10; cm += 2) {
+        const y = yOfCm(cm);
+        ctx.beginPath();
+        ctx.moveTo(rulerX - 5, y);
+        ctx.lineTo(rulerX, y);
+        ctx.stroke();
+        ctx.fillText(`${cm}`, rulerX - 8, y + 4);
+      }
+      ctx.textAlign = "left";
+      ctx.fillStyle = col("--text");
+      ctx.fillText("z (cm)", 6, 15);
+
+      // Başlangıç çizgisi (z = 0)
+      ctx.strokeStyle = col("--text-muted");
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(plateLeft + 6, yOrigin);
+      ctx.lineTo(plateRight - 6, yOrigin);
+      ctx.stroke();
+
+      // Çözücü cephesi (z = Z_f)
+      ctx.strokeStyle = col("--accent");
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(plateLeft + 4, yFront);
+      ctx.lineTo(plateRight - 4, yFront);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Başlangıç damlatma izi
+      const laneCenter = plateLeft + plateWidth * 0.5;
+      ctx.strokeStyle = col("--text-muted");
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(laneCenter, yOrigin, 4.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Sağ bölüm: plaka boyunca yoğunluk profili (densitogram)
+      const profLeft = plateRight + (compact ? 18 : 30);
+      const profRight = width - (compact ? 58 : 88);
+      const profW = Math.max(52, profRight - profLeft);
+
+      ctx.strokeStyle = col("--border-hover");
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(profLeft, yOfCm(maxScaleCm));
+      ctx.lineTo(profLeft, yOrigin);
+      ctx.lineTo(profLeft + profW, yOrigin);
+      ctx.stroke();
+
+      ctx.fillStyle = col("--text");
+      ctx.textAlign = "left";
+      ctx.fillText(compact ? "Profil" : "Yoğunluk profili", profLeft, 15);
+
+      const zSamples = 140;
+      const densities = latestTlcState.spots.map((s) =>
+        Array.from({ length: zSamples + 1 }, (_, idx) => {
+          const z = (latestTlcState.frontCm * idx) / zSamples;
+          return model.gaussianPeak(z, s.distanceCm, s.spotSigmaCm, 1);
+        })
+      );
+      const maxDensity = Math.max(0.5, ...densities.flat());
+
+      // Lekeler ve ayrı yoğunluk eğrileri
+      latestTlcState.spots.forEach((spot, idx) => {
+        const ySpot = yOfCm(spot.distanceCm);
+        const ry = Math.max(5, (spot.spotSigmaCm / maxScaleCm) * usableH * 1.45);
+        const rx = Math.min(plateWidth * 0.28, Math.max(7, ry * 1.25));
+        const spotColor = col(spot.tone);
+
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = spotColor;
+        ctx.beginPath();
+        ctx.ellipse(laneCenter, ySpot, rx * 1.35, ry * 1.35, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.ellipse(laneCenter, ySpot, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = spotColor;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        densities[idx].forEach((d, j) => {
+          const z = (latestTlcState.frontCm * j) / zSamples;
+          const py = yOfCm(z);
+          const px = profLeft + (d / maxDensity) * profW;
+          if (j === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      });
+
+      // Çakışmasız sağ etiketler (A, B, C ve Z_f)
+      const labelItems = [
+        { text: `Z_f ${trFixed(latestTlcState.frontCm, 1)}`, y: yFront, color: col("--accent") },
+        ...latestTlcState.spots.map((s) => ({
+          text: `${s.code}: ${trFixed(s.distanceCm, 2)}`,
+          y: yOfCm(s.distanceCm),
+          color: col(s.tone),
+        })),
+      ].sort((a, b) => a.y - b.y);
+
+      const minGapPx = 14;
+      for (let i = 1; i < labelItems.length; i++) {
+        if (labelItems[i].y - labelItems[i - 1].y < minGapPx) {
+          labelItems[i].y = labelItems[i - 1].y + minGapPx;
+        }
+      }
+      for (let i = labelItems.length - 2; i >= 0; i--) {
+        if (labelItems[i + 1].y > height - 8) labelItems[i + 1].y = height - 8;
+        if (labelItems[i + 1].y - labelItems[i].y < minGapPx) {
+          labelItems[i].y = Math.max(15, labelItems[i + 1].y - minGapPx);
+        }
+      }
+
+      ctx.textAlign = "left";
+      ctx.font = "12px system-ui";
+      for (const item of labelItems) {
+        ctx.fillStyle = item.color;
+        ctx.fillText(item.text, profLeft + profW + 6, item.y + 4);
+      }
+    }
+
+    new ResizeObserver(drawTlcPlate).observe(tlcPlateCanvas);
+    new MutationObserver(drawTlcPlate).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    const purnellWarning = document.getElementById("purnell-iflas-notu");
+
+    mount({
+      tlc({ polarity, front }) {
+        const p = +polarity;
+        const zf = +front;
+        const plate = model.tlcPlate(p, zf);
+        latestTlcState = plate;
+        drawTlcPlate();
+
+        const pGrid = Array.from({ length: 17 }, (_, i) => +(0.1 + 0.05 * i).toFixed(2));
+        const curves = model.ANALYTES.map((analyte) => ({
+          tone: analyte.tone,
+          values: pGrid.map((pv) => model.tlcSpot(analyte, pv, zf).rf),
+        }));
+
+        const spotText = (s) => `R_f ${trFixed(s.rf, 2)} · ${trFixed(s.distanceCm, 2)} cm`;
+        return {
+          readouts: [
+            spotText(plate.spots[0]),
+            spotText(plate.spots[1]),
+            spotText(plate.spots[2]),
+            `${trFixed(plate.minGapCm, 2)} cm`,
+          ],
+          chart: {
+            labels: pGrid.map((pv) => `p=${trFixed(pv, 2)}`),
+            axis: "Gecikme faktörü (R_f)",
+            min: 0,
+            max: 1,
+            series: curves,
+          },
+          rows: [
+            ...plate.spots.map((s) => [
+              s.name,
+              trFixed(s.k, 2),
+              trFixed(s.rf, 2),
+              `${trFixed(s.distanceCm, 2)} cm`,
+            ]),
+            [
+              "Çözücü cephesi (Z_f)",
+              "0,00",
+              "1,00",
+              `${trFixed(zf, 2)} cm`,
+            ],
+          ],
+        };
+      },
+
+      kromatogram({ deadTime, k1, k2, plates }) {
+        const res = model.chromatogram(+deadTime, +k1, +k2, +plates, 241);
+        const { peak1, peak2, moments1, moments2 } = res;
+        const diffSigma2 = moments2.sigma - peak2.sigma;
+
+        return {
+          readouts: [
+            `${trFixed(peak1.tR, 2)} dk · W=${trFixed(peak1.width, 2)} dk`,
+            `${trFixed(peak2.tR, 2)} dk · W=${trFixed(peak2.width, 2)} dk`,
+            `${trFixed(peak1.sigma, 3)} · ${trFixed(peak2.sigma, 3)} dk`,
+            `${trFixed(res.rsExact, 2)} (Purnell ${trFixed(res.rsPurnell, 2)})`,
+            `${trFixed(moments2.sigma, 4)} dk (fark ${trFixed(diffSigma2, 4)})`,
+            res.status,
+          ],
+          chart: {
+            labels: res.times.map((t) => `${trFixed(t, 1)} dk`),
+            axis: "Dedektör sinyali C(t) (1/dk)",
+            min: 0,
+            series: [
+              { values: res.total, tone: "--accent-warm" },
+              { values: res.c1, dashed: true, tone: "--accent" },
+              { values: res.c2, dashed: true, tone: "--accent-2" },
+            ],
+          },
+          rows: [
+            [
+              "1. bileşen piki",
+              `t_R1 = ${trFixed(peak1.tR, 2)} dk`,
+              `σ₁ = ${trFixed(peak1.sigma, 4)} dk`,
+              `Sayısal σ = ${trFixed(moments1.sigma, 4)} dk · W₁ = ${trFixed(peak1.width, 3)} dk`,
+            ],
+            [
+              "2. bileşen piki",
+              `t_R2 = ${trFixed(peak2.tR, 2)} dk`,
+              `σ₂ = ${trFixed(peak2.sigma, 4)} dk`,
+              `Sayısal σ = ${trFixed(moments2.sigma, 4)} dk · W₂ = ${trFixed(peak2.width, 3)} dk`,
+            ],
+            [
+              "Pik alanı integrali",
+              `A₁ = ${trFixed(moments1.area, 4)}`,
+              `A₂ = ${trFixed(moments2.area, 4)}`,
+              `Ölü süre t_M = ${trFixed(res.deadTime, 2)} dk`,
+            ],
+            [
+              "İki pik çözünürlüğü",
+              `Δt_R = ${trFixed(res.deltaTR, 2)} dk`,
+              `Tam R_s = ${trFixed(res.rsExact, 2)}`,
+              `Purnell R_s = ${trFixed(res.rsPurnell, 2)}`,
+            ],
+          ],
+        };
+      },
+
+      purnell({ plates, k1, alpha }) {
+        const nVal = +plates;
+        const k1Val = +k1;
+        const aVal = +alpha;
+        const cur = model.purnell(nVal, k1Val, aVal);
+
+        purnellWarning.hidden = aVal > 1.000001;
+
+        const nGrid = Array.from({ length: 25 }, (_, i) => 400 + 250 * i);
+        const gridRes = nGrid.map((n) => model.purnell(n, k1Val, aVal));
+
+        const tablePlates = [625, 1250, 1600, 2500, 3600, 6400];
+        if (!tablePlates.includes(nVal)) tablePlates.unshift(nVal);
+
+        const reqText = Number.isFinite(cur.platesForBaseline)
+          ? `${trFixed(Math.ceil(cur.platesForBaseline - 1e-9), 0)} plaka (${trFixed(cur.timeForBaseline, 2)} dk)`
+          : "Ayrım imkansız (α = 1,00)";
+
+        return {
+          readouts: [
+            trFixed(cur.efficiency, 2),
+            trFixed(cur.selectivity, 3),
+            `${trFixed(cur.retention, 3)} (k₂=${trFixed(cur.k2, 2)})`,
+            `${trFixed(cur.rs, 2)} (tam ${trFixed(cur.rsExact, 2)})`,
+            `${trFixed(cur.lengthCm, 1)} cm · ${trFixed(cur.tR2, 2)} dk`,
+            reqText,
+          ],
+          chart: {
+            labels: nGrid.map((n) => trFixed(n, 0)),
+            axis: "Çözünürlük (R_s)",
+            min: 0,
+            max: Math.max(1.8, ...gridRes.map((r) => r.rsExact * 1.08)),
+            series: [
+              { values: gridRes.map((r) => r.rs), tone: "--accent" },
+              { values: gridRes.map((r) => r.rsExact), tone: "--accent-2" },
+              { values: nGrid.map(() => 1.5), dashed: true, tone: "--accent-warm" },
+            ],
+          },
+          rows: tablePlates.map((n) => {
+            const r = model.purnell(n, k1Val, aVal);
+            const prefix = n === nVal ? "Seçili · " : "";
+            return [
+              `${prefix}${trFixed(n, 0)} (${trFixed(r.lengthCm, 1)} cm)`,
+              trFixed(r.rs, 2),
+              trFixed(r.rsExact, 2),
+              `${trFixed(r.tR2, 2)} dk`,
+            ];
+          }),
+        };
+      },
+    });
+
+    const columnWorkshop = document.getElementById("kolon-cozunurluk-atolyesi");
+    const workshopPlans = Object.freeze({
+      uzat: { plates: 1250, k1: 3.2, alpha: 1.25 },
+      "es-secicilik": { plates: 2500, k1: 3.2, alpha: 1.0 },
+      secicilik: { plates: 625, k1: 3.2, alpha: 1.5 },
+    });
+
+    window.AcelyaWorkshopResponse.mount(columnWorkshop, {
+      compare({ boy, alfa }) {
+        const base = model.purnell(625, 3.2, 1.25);
+        const doubled = model.purnell(1250, 3.2, 1.25);
+        const achiral = model.purnell(2500, 3.2, 1.0);
+        const selective = model.purnell(625, 3.2, 1.5);
+
+        const feedback = [];
+        if (boy === "kok-iki" && alfa === "sifir") {
+          feedback.push("İki tahminin de modelle örtüşüyor.");
+        } else {
+          if (boy !== "kok-iki") {
+            feedback.push(
+              "Kolon boyu 2 katına çıkınca N iki katına çıkar ama verimlilik terimi √N / 4 olduğundan çözünürlük yalnız √2 ≈ 1,41 katına yükselir ve 1,50 sınırının altında kalır."
+            );
+          }
+          if (alfa !== "sifir") {
+            feedback.push(
+              "Akiral ortamda iki enantiyomerin sabit fazla etkileşim enerjisi eşittir; α = 1,00 iken (α − 1) / α = 0 olduğundan N ne kadar büyütülürse büyütülsün R_s = 0 kalır."
+            );
+          }
+        }
+
+        return [
+          {
+            label: "Kolonu 2 kat uzatma (N = 625 → 1250)",
+            text: `Başlangıçta R_s = ${trFixed(base.rs, 2)} ve t_R2 = ${trFixed(base.tR2, 2)} dk. Kolon 30,0 cm yapıldığında R_s = ${trFixed(doubled.rs, 2)} (< 1,50) olurken süre ${trFixed(doubled.tR2, 2)} dk değerine ikiye katlanır. R_s = 1,50 için en az ${trFixed(Math.ceil(base.platesForBaseline - 1e-9), 0)} plaka (${trFixed(base.timeForBaseline, 2)} dk) gerekir.`,
+          },
+          {
+            label: "α = 1,00 vs seçiciliği artırma",
+            text: `α = 1,00 iken 60,0 cm kolonda (N = 2500) R_s = ${trFixed(achiral.rs, 2)} kalır ve süre ${trFixed(achiral.tR2, 2)} dk olur. Oysa 15,0 cm kolonda (N = 625) faz kimyasıyla seçicilik α = 1,50 yapılırsa R_s = ${trFixed(selective.rs, 2)} değerine yalnız ${trFixed(selective.tR2, 2)} dk içinde ulaşılır.`,
+          },
+          {
+            label: "Tahminlerinle karşılaştır",
+            text: feedback.join(" "),
+          },
+        ];
+      },
+    });
+
+    for (const button of columnWorkshop.querySelectorAll("[data-purnell-plan]")) {
+      button.addEventListener("click", () => {
+        const plan = workshopPlans[button.dataset.purnellPlan];
+        const panel = document.getElementById("purnell");
+        const { plates, k1, alpha } = panel.querySelector("form").elements;
+        plates.value = String(plan.plates);
+        k1.value = String(plan.k1);
+        alpha.value = String(plan.alpha);
+        alpha.dispatchEvent(new Event("input", { bubbles: true }));
+        panel.querySelector("details").open = true;
+        document.getElementById("purnell-olcumleri").focus();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Antropoloji Kuramları ve Etnografik Yöntem</title>
+  <meta name="description" content="Bir töreni var olan işleviyle, geçmişiyle, anlatı yapısıyla veya ona verilen anlamla incele. Dört antropolojik yaklaşımı karşılaştır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/philosophy-history.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="antropoloji-kuramlari">
+  <main class="app-content lesson philosophy-history">
+    <header class="lesson-intro">
+      <h1>Antropoloji Kuramları ve Etnografik Yöntem</h1>
+      <p>Bir töreni var olan işleviyle, geçmişiyle, anlatı yapısıyla veya ona verilen anlamla incele. Dört antropolojik yaklaşımı karşılaştır.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#argumanlar">Argüman haritası</a>
+      <a href="#baglam">Tarihsel bağlam</a>
+      <a href="#sinama">Kendini sına</a>
+      <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
+    </nav>
+
+    <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
+      <h2 id="argumanlar-baslik">Argüman haritası</h2>
+      <p>Kurgusal bir avlu töreninde elden ele dolaşan bir nesne var. Kimin ne yaptığını, olayın geçmişini, değişen anlatıları ve kişilerin yorumunu ayır.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="arguman-sec">Sav veya yaklaşım</label>
+            <select name="argument" id="arguman-sec">
+              <option value="malinowski">Malinowski ve katılımlı gözlem</option>
+              <option value="boas">Boas ve tarihsel özgüllük</option>
+              <option value="levi-strauss">Lévi-Strauss ve anlatı ilişkileri</option>
+              <option value="geertz">Geertz ve yoğun betimleme</option>
+            </select>
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç seçimi</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics history-claims" aria-live="polite">
+            <div><dt>Metin ve bağlam</dt><dd data-result>Batı Pasifik Argonautları (1922) · Kula ve alan yöntemi</dd></div>
+            <div><dt>Sav</dt><dd data-result>Bir değişim pratiğinin toplumsal işlevini anlamak için ilişkileri ve gündelik eylemleri yerinde izlemek gerekir.</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>Nesnenin kimden kime geçtiği, sonraki karşılaşmalar ve başka işleri nasıl etkilediği zaman içinde kaydedilebilir.</dd></div>
+          </dl>
+          <details class="history-objection">
+            <summary>İtiraz ve olası yanıt</summary>
+            <dl class="lesson-metrics history-claims" aria-live="polite">
+              <div><dt>İtiraz</dt><dd data-result>Bir uygulamanın şu anki işlevi onun nasıl başladığını açıklar mı?</dd></div>
+              <div><dt>Olası yanıt</dt><dd data-result>Bugünkü sonuçlar ile tarihsel köken ayrı araştırılır. Katılımcı anlatıları ve tarihsel belgeler gözlemi tamamlayabilir.</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Savlar ve itirazlar öğretim amacıyla yeniden kuruldu. Metinler kaynak bölümünde yer alıyor.</p>
+    </section>
+
+    <section class="workshop-response" id="sofra-atolyesi" data-lesson-workshop aria-labelledby="sofra-baslik">
+      <h2 id="sofra-baslik">Sofrada kimin payı ayrılıyor?</h2>
+      <p>Bir mahalle fırınındaki ortak sofrayı ilk kez izlediğini düşün. Aşağıdaki saha notları bu etkinlik için kurgulandı.</p>
+      <figure class="history-claims">
+        <figcaption>İlk ziyaret · Cumartesi, öğle</figcaption>
+        <blockquote>Sevim ilk ekmeği ikiye böldü. Yarısını sofraya bıraktı, öteki yarısını bir beze sardı. Yemek başladıktan sonra fırının başındaki Deniz geldi. Sevim bezi Deniz’e uzattı.</blockquote>
+      </figure>
+      <form>
+        <label for="sofra-yorum">Ekmek neden ayrılmış olabilir? Notta hangi ayrıntıya dayandığını da yaz.</label>
+        <textarea id="sofra-yorum" name="yorum" rows="3" maxlength="1200" required data-answer-label="İlk yorumun ve dayanağın"></textarea>
+        <label for="sofra-kayit">Yorumunu sınamak için önce hangi kaydı açardın?</label>
+        <select id="sofra-kayit" name="kayit" required data-answer-label="İlk bakacağın kayıt">
+          <option value="">Bir kayıt seç</option>
+          <option value="anlati">Sofraya katılan iki kişinin sözleri</option>
+          <option value="gozlem">Sonraki üç cumartesinin gözlemleri</option>
+          <option value="defter">Fırının eski toplantı defteri</option>
+        </select>
+        <button type="submit" class="app-btn-ghost">Yorumumu kaydet ve saha notlarını aç</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" id="sofra-yaklasim" class="app-btn-ghost"></button>
+      </div>
+    </section>
+
+    <section class="lesson-explanation" id="baglam">
+      <h2>Tarihsel bağlam</h2>
+      <h3>Alan çalışması ve tarih</h3>
+      <p>Malinowski Batı Pasifik Argonautları’nda (1922) uzun süreli alan çalışmasını ve Kula değişim ilişkilerini betimledi. Boas 1920 tarihli Etnoloji Yöntemleri yazısında benzer görünümlerin farklı tarihsel yollarla ortaya çıkabileceğini vurguladı. Her iki yaklaşım da araştırmacının kanıtı hangi ölçekte topladığına dikkat çeker.</p>
+      <h3>Yapı ve yorum</h3>
+      <p>Lévi-Strauss 1955 tarihli Mitlerin Yapısal İncelemesi’nde anlatıların farklı sürümleri arasındaki ilişkileri karşılaştırdı. Geertz, 1972’de yayımlanan Bali üzerine makalesinde belirli bir pratiğin nasıl anlam kazandığını inceledi. Gündelik söz ve davranışların kaydı araştırmacının seçtiği yorumlardan ayrılabilir. Katılım izni ve kişilerin bilgilerinin korunması alan çalışmasının koşullarındandır.</p>
+    </section>
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question"><summary>Benzer törenler farklı geçmişlerden gelmiş olabilir. Hangi yaklaşım bunu temel soru yapar?</summary><p>Boas benzer bir görünümün her yerde aynı tarihsel yoldan oluştuğu çıkarımını sorgular.</p></details>
+      <details class="lesson-question"><summary>Bir hareketin kimler için farklı anlam taşıdığını anlamak için hangi veri gerekir?</summary><p>Katılanların kendi yorumu ve eylemin bağlamı, gözlenen biçimi tamamlar.</p></details>
+      <details class="lesson-question"><summary>Bir öykünün birkaç sürümünü karşılaştırmak neyi görünür yapabilir?</summary><p>Yapısal karşılaştırma, sürümlerde dönüşen ve korunan ilişki öğelerini ayırır.</p></details>
+    </section>
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="yapisalcilik-ve-sonrasi.html">Lévi-Strauss’un ilişkiler yaklaşımını gösterge ve metin çözümlemesiyle karşılaştır</a></li>
+        <li><a href="yirminci-yuzyil-sosyal-kurami.html">Goffman ve Bourdieu’nün gündelik yaşama sorduğu sorulara bak</a></li>
+        <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://www.gutenberg.org/ebooks/55822">B. Malinowski, Batı Pasifik Argonautları (1922)</a></li>
+        <li><a href="https://www.jstor.org/stable/660328">Franz Boas, The Methods of Ethnology (1920)</a></li>
+        <li><a href="https://www.jstor.org/stable/536768">Claude Lévi-Strauss, The Structural Study of Myth (1955)</a></li>
+        <li><a href="https://www.jstor.org/stable/20024056">Clifford Geertz, Deep Play (1972)</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    window.LessonModel = (() => {
+      /* KERNEL-BEGIN */
+      const argumentsByKey = {
+        "malinowski": [
+          "Batı Pasifik Argonautları (1922) · Kula ve alan yöntemi",
+          "Bir değişim pratiğinin toplumsal işlevini anlamak için ilişkileri ve gündelik eylemleri yerinde izlemek gerekir.",
+          "Nesnenin kimden kime geçtiği, sonraki karşılaşmalar ve başka işleri nasıl etkilediği zaman içinde kaydedilebilir.",
+          "Bir uygulamanın şu anki işlevi onun nasıl başladığını açıklar mı?",
+          "Bugünkü sonuçlar ile tarihsel köken ayrı araştırılır. Katılımcı anlatıları ve tarihsel belgeler gözlemi tamamlayabilir."
+        ],
+        "boas": [
+          "The Methods of Ethnology (1920)",
+          "Yüzeyde benzer uygulamalar, farklı yerel geçmişler ve ilişkilerden doğabilir.",
+          "İki avluda aynı nesne devrediliyor olabilir. Birinin geçmişi aile davetine, diğerininki ortak iş düzenine dayanabilir.",
+          "Her olayı benzersiz görmek ortak mekanizmaların karşılaştırılmasını engeller mi?",
+          "Önce geçmişleri belgelemek, sonra gerçekten karşılaştırılabilir özellikleri seçmek genellemeyi daha güvenilir yapabilir."
+        ],
+        "levi-strauss": [
+          "The Structural Study of Myth (1955)",
+          "Bir anlatının sürümleri karşılaştırıldığında değişen kişiler altında benzer ilişkiler görülebilir.",
+          "Bir sürümde genç yaşlıya, ötekinde yaşlı gence nesneyi verir. Veren ve alanın ilişkisi dönüşürken devir kuralı sürebilir.",
+          "Sürüm sayısı arttığında araştırmacı istediği ilişkiyi seçebilir mi?",
+          "Kodlama kurallarını önce belirlemek ve uymayan sürümleri göstermek yorumun kapsamını sınar."
+        ],
+        "geertz": [
+          "Deep Play: Notes on the Balinese Cockfight (1972)",
+          "Bir hareketin anlamını açıklamak için katılanların kullandığı ayrımlar ve olayın bağlamı önemlidir.",
+          "Aynı nesneyi vermek bir yerde teşekkür, başka bir yerde sırayı bildirme anlamı taşıyabilir. Söylenen gerekçe ve gözlem aynı kayıt değildir.",
+          "Araştırmacı kendi yorumunu katılanın anlamı gibi sunarsa ne kaybolur?",
+          "Yorumun hangi konuşma, olay dizisi ve farklı görüşlere dayandığını belirtmek daha denetlenebilir bir betimleme sağlar."
+        ]
+      };
+
+      function read(key) {
+        if (!Object.hasOwn(argumentsByKey, key)) return null;
+        return argumentsByKey[key].slice();
+      }
+
+
+      return Object.freeze({ read });
+      /* KERNEL-END */
+    })();
+
+    const select = document.getElementById("arguman-sec");
+    const selection = new URLSearchParams(location.search).get("sav");
+    if (selection && window.LessonModel.read(selection)) select.value = selection;
+
+    const { mount } = window.AcelyaLessonLab;
+    mount({
+      argumanlar({ argument }) {
+        return { readouts: window.LessonModel.read(argument) };
+      },
+    });
+
+    const fieldNotes = {
+      anlati: {
+        label: "Sofradaki iki ses",
+        text: "Sevim, “Sofraya geç gelenin de payı olsun, annem de ayırırdı” diyor. Deniz ise “O gün son tepsiyi ben bekledim. Önceki hafta ekmeği ben böldüm, payı fırını bekleyen aldı” diye hatırlıyor.",
+        question: "Sevim bir aile alışkanlığını, Deniz iş sırasını anlatıyor. İlk yorumun kimin deneyimine daha yakın? Ötekinin anlatısı ona ne ekliyor?",
+        method: "geertz",
+      },
+      gozlem: {
+        label: "Üç cumartesi daha",
+        text: "İki hafta sarılı ekmeği son tepsiyi bekleyen kişi aldı. Üçüncü hafta fırın erken söndü, herkes birlikte oturdu. Sevim yine bir pay ayırdı ve akşam komşusuna götürdü.",
+        question: "Fırın erken söndüğünde de bir pay ayrıldı. İlk yorumun bu üçüncü cumartesiyi nasıl açıklıyor?",
+        method: "malinowski",
+      },
+      defter: {
+        label: "Altı yıl önceki toplantı defteri",
+        text: "Bir sayfada “Son tepsiyi çıkaran sofraya geç kalıyor. Ona yarım ekmek ayıralım” yazıyor. Sayfada öneriyi kimin getirdiği veya daha önce de ekmek ayrılıp ayrılmadığı yazmıyor.",
+        question: "Defterde bir kararın tarihi var. Uygulamanın ne zaman başladığını araştırmak için bu tarihten önceye ait hangi izi arardın?",
+        method: "boas",
+      },
+    };
+    const notebook = document.getElementById("sofra-atolyesi");
+    const evidenceChoice = document.getElementById("sofra-kayit");
+    const methodButton = document.getElementById("sofra-yaklasim");
+    window.AcelyaWorkshopResponse.mount(notebook, {
+      compare({ kayit }) {
+        const first = fieldNotes[kayit];
+        const others = Object.values(fieldNotes).filter(note => note !== first);
+        const methodName = select.querySelector(`option[value="${first.method}"]`).textContent;
+        methodButton.textContent = methodName + " yaklaşımını haritada aç";
+        return [
+          { label: "Seçtiğin kayıt · " + first.label, text: first.text },
+          ...others,
+          { label: "Yorumuna dön", text: first.question },
+        ];
+      },
+    });
+    methodButton.addEventListener("click", () => {
+      select.value = fieldNotes[evidenceChoice.value].method;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.focus();
+    });
+  </script>
+</body>
+</html>
