@@ -192,6 +192,10 @@ tayfında Hα kaymasını ve arka plan sıcaklığını tahmin edebilirsin.
 ve nadir türün son görünüşünü, Etik’te makas ile köprü ikilemini, Felsefenin
 Doğası’nda kavramsal soruyu, Görsel Kompozisyon’da denge müdahalesini
 tahmin edip laboratuvarla karşılaştırabilirsin.
+Kırınım’da tek yarığın ilk minimumunu, Ayrık Olasılık’ta on atışta yedi
+yazının olasılığını, Biyomekanik’te dirsek kasının yükten kaç kat büyük
+olduğunu, Ritim’de 9/8 aksak grubunu, Karbon Döngüsü’nde atmosferin kalma
+süresini tahmin edebilirsin.
 
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 

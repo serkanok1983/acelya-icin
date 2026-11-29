@@ -82,7 +82,7 @@ window.ACELYA_YOLLAR = {
       stages: [
         { title: "Veri ve örnekleme", note: "Veri türlerini ayır, örneklemin kimi kapsadığını incele ve bir dağılımı özetle.", items: ["veri-ve-ornekleme"] },
         { title: "Sayma ve olasılık", note: "Olasılık, olası durumları doğru saymakla başlar.", items: ["kombinatorik-ve-sayma", "bayes-olasilik", "rastgele-yuruyus"] },
-        { title: "Dağılımlar ve çıkarım", note: "Örneklemden genele: güven aralığı, test ve ilişki.", items: ["normal-dagilim", "hipotez-testi-ve-guven-araligi", "regresyon-ve-korelasyon"] },
+        { title: "Dağılımlar ve çıkarım", note: "Ayrık dağılımlardan normale, oradan güven aralığı, test ve ilişkiye.", items: ["ayrik-olasilik-dagilimlari", "normal-dagilim", "hipotez-testi-ve-guven-araligi", "regresyon-ve-korelasyon"] },
       ],
     },
     {
@@ -93,7 +93,7 @@ window.ACELYA_YOLLAR = {
       stages: [
         { title: "Ölçme ve hareket", note: "Mekanik rotası: ölçme ve birimler, vektör, hareket grafiği, Newton, enerji ve momentum, dairesel hareket, dönme, yörünge, ötegezegenler ve kozmik genişleme.", items: ["bilimsel-yontem-olcme-ve-belirsizlik", "vektorler", "hareket-ve-grafikler", "newton-hareket-yasalari", "serbest-dusme", "is-enerji", "momentum-itme-ve-carpismalar", "dairesel-hareket", "donme-dinamigi-ve-acisal-momentum", "kepler-yasalari", "otegezegenler-ve-yasanabilir-bolge", "kozmoloji-ve-evrenin-genislemesi", "yay-kutle"] },
         { title: "Madde ve ısı", note: "Basınç, kaldırma, gaz yasası ve enerjinin korunumu.", items: ["basinc", "kaldirma-kuvveti", "ideal-gaz", "termodinamik"] },
-        { title: "Dalgalar ve ışık", note: "Üst üste binme, kırılma ve girişim.", items: ["dalga-superpozisyonu", "optik-yansima-kirilma", "klasik-girisim"] },
+        { title: "Dalgalar ve ışık", note: "Üst üste binme, kırılma, girişim ve kırınımla çözünürlük.", items: ["dalga-superpozisyonu", "optik-yansima-kirilma", "klasik-girisim", "kirinim-ve-cozunurluk"] },
         { title: "Elektrik ve manyetizma", note: "Yük, devre, alan ve indüksiyon.", items: ["elektrostatik", "elektrik-devresi-simulasyonu", "manyetik-alan", "elektromanyetik-induksiyon"] },
         { title: "Modern fiziğe kapı", note: "Işığın parçacık yanı ve çekirdeğin bozunması.", items: ["fotoelektrik", "radyoaktif-bozunma"] },
       ],
@@ -211,7 +211,7 @@ window.ACELYA_YOLLAR = {
       summary: "Olasılık ve istatistikle ölçmek, optimizasyonla karar vermek, üretim ve hizmet sistemlerini tasarlamak.",
       onsart: ["uygulamali-matematik", "olasilik-istatistik", "programlama"],
       stages: [
-        { title: "Olasılık ve veri", note: "Değişkenliği ölçmek ve veriden sonuç çıkarmak.", items: ["kombinatorik-ve-sayma", "normal-dagilim", "hipotez-testi-ve-guven-araligi", "regresyon-ve-korelasyon"] },
+        { title: "Olasılık ve veri", note: "Değişkenliği ölçmek ve veriden sonuç çıkarmak.", items: ["kombinatorik-ve-sayma", "ayrik-olasilik-dagilimlari", "normal-dagilim", "hipotez-testi-ve-guven-araligi", "regresyon-ve-korelasyon"] },
         { title: "Optimizasyon", note: "Kısıtlar altında en iyi kararı bulmak.", items: ["lineer-cebir-ve-ozdegerler", "optimizasyon-ve-gradyan-inisi", "yoneylem-arastirmasi"] },
         { title: "Üretim ve hizmet sistemleri", note: "Planlama, bekleme hatları ve kalite.", items: ["uretim-planlama-ve-endustri-muhendisligi", "kuyruk-kurami-ve-benzetim", "kalite-kontrol-ve-istatistiksel-surec-kontrolu"] },
         { title: "Karar ve ekonomi", note: "İnsanların ve kurumların nasıl karar verdiği, paranın zaman değeri.", items: ["oyun-kurami", "karar-ve-bilissel-yanliliklar", "mikro-ekonomi-ve-uretim-faktorleri", "finans-matematigi", "isletme-bilimi-ve-yonetim"] },
@@ -239,7 +239,7 @@ window.ACELYA_YOLLAR = {
       onsart: ["temel-kimya", "temel-biyoloji", "temel-fizik", "olasilik-istatistik"],
       stages: [
         { title: "Hücre ve molekül", note: "Biyokimya ve moleküler biyolojinin çekirdeği.", items: ["organik-kimya-ve-izomeri", "enzim-kinetigi", "fotosentez-solunum", "dna-replikasyon", "gen-ifadesi-ve-molekuler-biyoloji"] },
-        { title: "Beden", note: "Anatomi ve fizyoloji: yapı, dolaşım, sinir sistemi, denge.", items: ["anatomi-ve-fizyoloji", "kalp-dolasim", "sinir-hucresi-ve-aksiyon-potansiyeli", "homeostaz-ve-geri-besleme"] },
+        { title: "Beden", note: "Anatomi ve fizyoloji: yapı, eklem kaldıracı, dolaşım, sinir sistemi, denge.", items: ["anatomi-ve-fizyoloji", "biyomekanik-ve-eklem-kaldiraci", "kalp-dolasim", "sinir-hucresi-ve-aksiyon-potansiyeli", "homeostaz-ve-geri-besleme"] },
         { title: "Hastalık ve savunma", note: "Mikroplar, bağışıklık, salgınlar ve direnç.", items: ["bagisiklik-ve-mikrobiyoloji", "salgin-modelleri-sir", "dogal-secilim"] },
         { title: "İlaç ve görüntü", note: "İlacın vücuttaki yolculuğu ve bedenin içini görmenin fiziği.", items: ["farmakokinetik", "tibbi-goruntuleme-fizigi", "radyoaktif-bozunma"] },
         { title: "Kanıta dayalı tıp", note: "Verinin nasıl toplandığından test ve tedavi sonuçlarını değerlendirmeye.", items: ["veri-ve-ornekleme", "bayes-olasilik", "hipotez-testi-ve-guven-araligi", "epidemiyoloji-ve-klinik-arastirma"] },
@@ -256,7 +256,7 @@ window.ACELYA_YOLLAR = {
         { title: "Biçim ve geometri", note: "Perspektif, kompozisyon, oran, simetri ve desen.", items: ["perspektif-ve-simetri", "gorsel-sanatlar-ve-kompozisyon", "altin-oran", "penrose-dosemesi", "konik-kesitler"] },
         { title: "Mimarlık tarihi", note: "Kemerden kubbeye, Pantheon'dan Süleymaniye'ye.", items: ["mimarlik-tarihi-ve-yapi", "arkeoloji-ve-tarihleme"] },
         { title: "Taşıyıcı sistem", note: "Mimarın mühendisle ortak dili.", items: ["statik", "mukavemet", "celik-yapilar", "depremler-ve-sismik-dalgalar"] },
-        { title: "Yapı fiziği ve çevre", note: "Isı, ışık, ses, renk ve iklim.", items: ["yapi-fizigi", "renk-teorisi", "iklim-ve-sera-etkisi", "yenilenebilir-enerji"] },
+        { title: "Yapı fiziği ve çevre", note: "Isı, ışık, ses, renk, iklim ve karbonun kutu modeli.", items: ["yapi-fizigi", "renk-teorisi", "iklim-ve-sera-etkisi", "karbon-dongusu-ve-rezervuarlar", "yenilenebilir-enerji"] },
         { title: "Kent ve toplum", note: "Binadan kente, kentten insana.", items: ["kent-planlama", "demografi-ve-nufus", "sosyal-modeller-ve-aglar"] },
       ],
     },
@@ -327,7 +327,7 @@ window.ACELYA_YOLLAR = {
       summary: "Bir sahnenin nasıl kurulduğunu gör, akımlar ve kuramlar üzerinden arşiv filmlerini çözümle.",
       stages: [
         { title: "Bir sahne nasıl kurulur?", note: "Kadrajın, mizansenin, oyuncunun, kesmenin ve sesin izleyiciye verdiği bilgiyi ayır.",
-          items: ["sinema-dili-ve-kurgu", "sinemada-mizansen", "sinemada-kurgu-ve-zaman", "sinemada-ses-ve-film-muzigi", "sinemada-oyunculuk-yontemleri"] },
+          items: ["sinema-dili-ve-kurgu", "sinemada-mizansen", "sinemada-kurgu-ve-zaman", "sinemada-ses-ve-film-muzigi", "ritim-olcu-ve-poliritmi", "sinemada-oyunculuk-yontemleri"] },
         { title: "Anlatı, akımlar ve kuramlar", note: "Sahne kararlarını anlatı yapısı, üretim koşulları ve farklı kuramsal bakışlarla karşılaştır.",
           items: ["senaryo-ve-dramaturji", "sinema-akimlari", "film-kuramlari", "belgesel-ve-deneysel-sinema"] },
         { title: "Arşivden sahne çözümleme", note: "Seçtiğin bir sahneyi izle. Bir gözlemi zaman damgasıyla göster ve gözlemden çıkardığın yorumu yaz.",

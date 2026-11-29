@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe</title>
+  <meta name="description" content="Tek yarıkta Fraunhofer kırınım desenini, dairesel açıklıkta Rayleigh çözünürlük ölçütünü ve mikroskopta Abbe sınırını üç laboratuvarda ölçün; ardından ilk kırınım minimumunu tahmin edin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="kirinim-ve-cozunurluk">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe</h1>
+      <p>Dalga boyu, açıklık genişliği ve mesafe birlikte kırınım desenini belirler. Young çift yarığında bindirme, burada ise tek açıklığın <code>(sin β / β)²</code> ölçeği devreye girer; çözünürlük sorusu ise iki noktanın veya iki çizginin ne zaman ayırt edilebileceğine döner.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#tek-yarik">Tek yarık Fraunhofer</a>
+      <a href="#rayleigh">Rayleigh ölçütü</a>
+      <a href="#abbe">Abbe mikroskop sınırı</a>
+      <a href="#kirinim-minimum-atolyesi">Atölye</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="tek-yarik" class="lesson-lab" aria-labelledby="tek-yarik-title">
+      <h2 id="tek-yarik-title">Tek yarık Fraunhofer kırınımı</h2>
+      <p>Monokromatik ışık dar bir yarıktan geçsin; uzak alanda (veya linse odaklandığında Fraunhofer düzleminde) ekranda yoğunluk <code>I(β)/I₀ = (sin β / β)²</code> ile dağılır, burada <code>β = π a sinθ / λ</code>. İlk minimum <code>sinθ = λ/a</code> koşulunu ve ekrandaki <code>y ≈ L tanθ</code> konumunu ölçün.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="tek-wavelength">Dalga boyu λ</label>
+            <span data-setting="wavelength" data-unit="nm" aria-hidden="true"></span>
+            <input type="range" name="wavelength" id="tek-wavelength" min="400" max="700" step="5" value="550">
+          </div>
+          <div>
+            <label for="tek-slit">Yarık genişliği a</label>
+            <span data-setting="slit" data-unit="µm" aria-hidden="true"></span>
+            <input type="range" name="slit" id="tek-slit" min="10" max="200" step="1" value="50">
+          </div>
+          <div>
+            <label for="tek-screen">Ekran uzaklığı L</label>
+            <span data-setting="screen" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="screen" id="tek-screen" min="0.5" max="3" step="0.1" value="1.5">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>İlk minimum sinθ = λ/a</dt><dd data-result>—</dd></div>
+            <div><dt>Açısal konum θ</dt><dd data-result>—</dd></div>
+            <div><dt>İlk minimum y (tek taraf)</dt><dd data-result>—</dd></div>
+            <div><dt>Merkez saçağı genişliği 2y</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turkuaz eğri normalize yoğunluk <code>I/I₀</code>; dikey kesikli çizgiler ilk minimumlarda. Küçük açı ve uzak alan yaklaşımı kullanılır.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Tek yarık kırınımı yoğunluk örnekleme">
+              <thead><tr><th scope="col">y (mm)</th><th scope="col">sinθ</th><th scope="col">β</th><th scope="col">I/I₀</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Monokromatik, uzak alan (Fraunhofer), düz dalga önü ve sonsuz ince yarık varsayımı. Düzlemsel ekranda küçük açıda <code>sinθ ≈ tanθ</code>; geniş açılarda odak düzlemi görüntüsü farklılaşır. Çift yarık girişimi için komşu sayfa <a href="klasik-girisim.html">Klasik Girişim</a> kullanılır; burada tek açıklık kırınımı modellenir.</p>
+    </section>
+
+    <section id="rayleigh" class="lesson-lab" aria-labelledby="rayleigh-title">
+      <h2 id="rayleigh-title">İki nokta kaynağı ve Rayleigh ölçütü</h2>
+      <p>Dairesel bir açıklıktan gelen ışık, Airy diski biçiminde yayılır. İki özdeş nokta kaynağının açısal aralığı α, merkez tepe ile birinci dip arasındaki açısal mesafe <code>θ_min = 1,22 λ/D</code> değerine eşit veya büyükse (Rayleigh tanımı) çözülmüş sayılır.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="ray-aperture">Açıklık çapı D</label>
+            <span data-setting="aperture" data-unit="mm" aria-hidden="true"></span>
+            <input type="range" name="aperture" id="ray-aperture" min="2" max="200" step="1" value="20">
+          </div>
+          <div>
+            <label for="ray-wavelength">Dalga boyu λ</label>
+            <span data-setting="wavelength" data-unit="nm" aria-hidden="true"></span>
+            <input type="range" name="wavelength" id="ray-wavelength" min="400" max="700" step="5" value="550">
+          </div>
+          <div>
+            <label for="ray-separation">Nokta ayrımı α</label>
+            <span data-setting="separation" data-unit="arcsn" aria-hidden="true"></span>
+            <input type="range" name="separation" id="ray-separation" min="0.1" max="30" step="0.1" value="10">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Rayleigh θ_min = 1,22 λ/D</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili α</dt><dd data-result>—</dd></div>
+            <div><dt>Durum (α ≥ θ_min)</dt><dd data-result>—</dd></div>
+            <div><dt>α / θ_min oranı</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>İki öğretim Airy tepesi (dairesel açıklık Fraunhofer profili, <code>[2J₁(z)/z]²</code>) α kadar aralıklı; mor kesikli çizgi Rayleigh θ_min konumunu işaretler.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Rayleigh çözünürlük örnekleme">
+              <thead><tr><th scope="col">θ (arcsn)</th><th scope="col">Tek disk I/I₀</th><th scope="col">Bindirme</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">İki eş parlaklıklı, koherent nokta kaynağı; dairesel açıklık Fraunhofer deseni. Gösterim yalnız θ düzlemi boyunca kesittir; gerçek teleskop görüntüsü atmosfer, bozukluk ve dedektör gürültüsüyle değişir.</p>
+    </section>
+
+    <section id="abbe" class="lesson-lab" aria-labelledby="abbe-title">
+      <h2 id="abbe-title">Mikroskop çözünürlüğü: Abbe ve Rayleigh okuması</h2>
+      <p>Objektif merceğin sayısal açıklığı NA ile giriş açısı ve kırılma birlikte en küçük ayırt edilebilir uzaklığı sınırlar. Abbe öğretim biçimi <code>d_min = λ/(2·NA)</code> (ayrık farklı fazlar); Rayleigh benzeri okuma <code>0,61 λ/NA</code> da karşılaştırma için gösterilir.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="abbe-na">Sayısal açıklık NA</label>
+            <span data-setting="numerical" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="numerical" id="abbe-na" min="0.1" max="1.4" step="0.05" value="0.65">
+          </div>
+          <div>
+            <label for="abbe-wavelength">Dalga boyu λ</label>
+            <span data-setting="wavelength" data-unit="nm" aria-hidden="true"></span>
+            <input type="range" name="wavelength" id="abbe-wavelength" min="400" max="700" step="5" value="550">
+          </div>
+          <div>
+            <label for="abbe-spacing">İki nokta aralığı d</label>
+            <span data-setting="spacing" data-unit="nm" aria-hidden="true"></span>
+            <input type="range" name="spacing" id="abbe-spacing" min="100" max="1200" step="10" value="350">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Abbe d_min = λ/(2 NA)</dt><dd data-result>—</dd></div>
+            <div><dt>Rayleigh d_R = 0,61 λ/NA</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili nokta aralığı</dt><dd data-result>—</dd></div>
+            <div><dt>Abbe'ye göre çözünürlük</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turkuaz: iki Gauss benzeri nokta tepesi; mor kesikli: Abbe d_min ile Rayleigh d_R referansları. Aralık sürgüsünü bu okumalarla karşılaştırın.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Abbe çözünürlük karşılaştırması">
+              <thead><tr><th scope="col">NA</th><th scope="col">λ (nm)</th><th scope="col">d_min Abbe</th><th scope="col">d_R Rayleigh</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Transmisyon ışık mikroskobu, tek λ, ideal objektif. Abbe sınırı eksenel uzaysal frekans bandını sınırlar; süper çözünürlük ve yapılandırılmış ışık teknikleri bu öğretim üst sınırını aşabilir.</p>
+    </section>
+
+    <section class="workshop-response" id="kirinim-minimum-atolyesi" data-lesson-workshop aria-labelledby="kirinim-minimum-baslik">
+      <h2 id="kirinim-minimum-baslik">λ = 550 nm ve a = 50 µm yarıkta ilk minimum nerede?</h2>
+      <p>Uzak alanda monokromatik ışık 50 µm genişlikte tek bir yarıktan geçiyor; dalga boyu 550 nm. Fraunhofer düzeninde ekrandaki <strong>ilk kırınım minimumunun</strong> açısal konumunu (sinθ veya θ) tahmin edin.</p>
+      <form>
+        <label for="atolye-minimum">İlk minimum için doğru açısal ifade hangisi?</label>
+        <select id="atolye-minimum" name="minimum" data-answer-label="İlk minimum açısal tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="buyuk">sinθ = 0,11 ve θ ≈ 110 mrad</option>
+          <option value="dogru">sinθ = 0,011 ve θ ≈ 11 mrad</option>
+          <option value="kucuk">sinθ = 0,0011 ve θ ≈ 1,1 mrad</option>
+          <option value="orta">sinθ = 0,055 ve θ ≈ 55 mrad</option>
+        </select>
+        <label for="atolye-gerekce">β = πa sinθ/λ ve sinβ = 0 koşulundan ilk minimumu nasıl bulursun? Kısa gerekçeni yaz.</label>
+        <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve modelle karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>550 nm ve 50 µm koşullarını tek yarık laboratuvarında açıp ölçülen sinθ ve θ değerlerini tabloda inceleyebilirsin.</p>
+        <button type="button" class="app-btn-ghost" data-kirinim-gorunum="tek">Tek yarık laboratuvarını atölye değerlerinde aç</button>
+      </div>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Tek yarık: kırınım, girişimden farklı</h3>
+      <p>Young deneyinde iki koherent kaynak bindirme oluşturur; tek yarıkta ise sınır koşulları açılı meydanı kısıtlar ve kırınım integralinden <code>I ∝ (sin β/β)²</code> çıkar. İlk minimum β = π iken, yani <code>a sinθ = λ</code>. Bu, çift yarıkta ardışık maksimum arası <code>Δy = λL/d</code> formülünden bağımsız bir tek-açıklık sonucudur.</p>
+      <h3>Rayleigh ve dairesel açıklık</h3>
+      <p>Teleskop veya gözbebeği dairesel bir açıklıkla sınırlandığında merkez disk dışındaki halkalar zayıflar; birinci kırınım halkası yaklaşık <code>1,22 λ/D</code> açısında başlar. İki yıldızın görüntüleri ayrı kabul edilirken merkez tepe biri diğerinin ilk dip noktasına denk gelir; bu tanım ölçüt sayısı 1,22'yi verir.</p>
+      <h3>Abbe mikroskop sınırı</h3>
+      <p>Ernst Abbe, mikroskobun ayırt etme gücünün yalnız optik kusur değil dalga boyu ve NA ile sınırlı olduğunu gösterdi. Öğretimde <code>d_min = λ/(2 NA)</code> ayrık uzaysal frekans bandı için; <code>0,61 λ/NA</code> ifadesi tekrarlı dairesel açıklık Rayleigh okumasıyla karıştırılmamalı, burada ikinci bir karşılaştırma satırı olarak verilir.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>Yarık genişliği iki katına çıkarsa ilk minimum ekranda nereye gider?</summary>
+        <p><code>sinθ = λ/a</code> küçülür; aynı L için y ≈ L tanθ yarıya iner. Daha geniş yarık kırınım desenini daraltır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Dalga boyu kırmızıya (λ büyürken) kayarsa Rayleigh θ_min nasıl değişir?</summary>
+        <p>θ_min ∝ λ olduğundan açısal çözünürlük kötüleşir (θ_min büyür); daha uzun dalga boyu detayı ayırmayı zorlaştırır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>NA iki katına çıkarsa Abbe d_min nasıl değişir?</summary>
+        <p>d_min = λ/(2 NA) ters orantılıdır; NA iki katına çıkınca ayırt edilebilir mesafe yarıya iner (daha iyi çözünürlük).</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="klasik-girisim.html">Klasik Girişim</a></li>
+        <li><a href="optik-yansima-kirilma.html">Optik: Yansıma ve Kırılma</a></li>
+        <li><a href="elektromanyetik-dalgalar-ve-polarizasyon.html">Elektromanyetik Dalgalar ve Polarizasyon</a></li>
+        <li><a href="mercek-isinlari.html">İnce Mercekler ve Işın Diyagramları</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://openstax.org/details/books/university-physics-volume-3">OpenStax · University Physics Vol. 3</a></li>
+        <li><a href="https://www.feynmanlectures.caltech.edu/I_30.html">The Feynman Lectures on Physics · Vol. I, Ch. 30: Diffraction</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Rayleigh_criterion">Wikipedia · Rayleigh criterion</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Abbe_diffraction_limit">Wikipedia · Abbe diffraction limit</a></li>
+        <li><a href="https://ocw.mit.edu/courses/8-03-physics-iii-vibrations-and-waves-fall-2004/pages/lecture-notes/">MIT OCW · 8.03 Physics III: Vibrations and Waves (ders notları)</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    window.LessonModel = (() => {
+      /* KERNEL-BEGIN */
+      const ARCSEC_TO_RAD = Math.PI / (648000);
+      const RAD_TO_ARCSEC = 648000 / Math.PI;
+
+      function besselJ1(x) {
+        if (Math.abs(x) < 1e-12) return 0;
+        let sum = 0;
+        let term = x / 2;
+        sum = term;
+        for (let k = 1; k < 30; k++) {
+          term *= -(x * x) / (4 * k * (k + 1));
+          sum += term;
+        }
+        return sum;
+      }
+
+      function airyCircular(theta, diameterM, lambdaM) {
+        const z = (Math.PI * diameterM * Math.sin(theta)) / lambdaM;
+        if (Math.abs(z) < 1e-14) return 1;
+        const j1 = besselJ1(z);
+        const ratio = (2 * j1) / z;
+        return ratio * ratio;
+      }
+
+      function sincSquared(beta) {
+        if (Math.abs(beta) < 1e-14) return 1;
+        const s = Math.sin(beta) / beta;
+        return s * s;
+      }
+
+      function singleSlit(lambdaNm, slitUm, screenM) {
+        const lambda = lambdaNm * 1e-9;
+        const a = slitUm * 1e-6;
+        const L = screenM;
+        const sinThetaMin = lambda / a;
+        const capped = Math.min(1, Math.max(-1, sinThetaMin));
+        const thetaMin = Math.asin(capped);
+        const yMin = L * Math.tan(thetaMin);
+        const thetaMrad = thetaMin * 1000;
+        const centralWidth = 2 * yMin;
+        return {
+          lambdaNm,
+          slitUm,
+          screenM: L,
+          sinThetaMin,
+          thetaMin,
+          thetaMrad,
+          yMin,
+          centralWidth,
+          singleSlitIntensity(yPos) {
+            const theta = Math.atan(yPos / L);
+            const beta = (Math.PI * a * Math.sin(theta)) / lambda;
+            return sincSquared(beta);
+          },
+        };
+      }
+
+      function rayleighCriterion(apertureMm, lambdaNm, alphaArcsec) {
+        const D = apertureMm * 1e-3;
+        const lambda = lambdaNm * 1e-9;
+        const thetaMinRad = 1.22 * (lambda / D);
+        const thetaMinArcsec = thetaMinRad * RAD_TO_ARCSEC;
+        const alphaRad = alphaArcsec * ARCSEC_TO_RAD;
+        const ratio = alphaArcsec / thetaMinArcsec;
+        const resolved = alphaRad >= thetaMinRad - 1e-15;
+        return {
+          apertureMm,
+          lambdaNm,
+          alphaArcsec,
+          thetaMinRad,
+          thetaMinArcsec,
+          ratio,
+          resolved,
+          peakIntensity(thetaRad) {
+            const off1 = thetaRad - alphaRad / 2;
+            const off2 = thetaRad + alphaRad / 2;
+            return airyCircular(off1, D, lambda) + airyCircular(off2, D, lambda);
+          },
+          singleDisk(thetaRad) {
+            return airyCircular(thetaRad, D, lambda);
+          },
+        };
+      }
+
+      function abbeMicroscope(na, lambdaNm, spacingNm) {
+        const lambda = lambdaNm * 1e-9;
+        const dAbbeM = lambda / (2 * na);
+        const dRayleighM = (0.61 * lambda) / na;
+        const dSelectedM = spacingNm * 1e-9;
+        const abbeResolved = dSelectedM >= dAbbeM - 1e-18;
+        return {
+          na,
+          lambdaNm,
+          spacingNm,
+          dAbbeNm: dAbbeM * 1e9,
+          dRayleighNm: dRayleighM * 1e9,
+          abbeResolved,
+          pairProfile(xNm) {
+            const sigma = dSelectedM / 2.8;
+            const x = xNm * 1e-9;
+            const half = dSelectedM / 2;
+            const g1 = Math.exp(-((x + half) ** 2) / (2 * sigma * sigma));
+            const g2 = Math.exp(-((x - half) ** 2) / (2 * sigma * sigma));
+            return g1 + g2;
+          },
+        };
+      }
+
+      return Object.freeze({
+        ARCSEC_TO_RAD,
+        RAD_TO_ARCSEC,
+        besselJ1,
+        airyCircular,
+        sincSquared,
+        singleSlit,
+        rayleighCriterion,
+        abbeMicroscope,
+      });
+      /* KERNEL-END */
+    })();
+
+    const { format: f, mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    mount({
+      "tek-yarik"(inputs) {
+        const r = model.singleSlit(+inputs.wavelength, +inputs.slit, +inputs.screen);
+        const ySpan = r.yMin * 2.4 || 0.001;
+        const sampleCount = 41;
+        const ys = Array.from({ length: sampleCount }, (_, i) => -ySpan + (2 * ySpan * i) / (sampleCount - 1));
+        const intensities = ys.map((y) => r.singleSlitIntensity(y));
+        const mm = (x) => `${f(x * 1000, 2)} mm`;
+        const rows = ys
+          .map((y, i) => ({ y, i, I: intensities[i] }))
+          .filter((row) => row.i % 4 === 0)
+          .map(({ y, I }) => {
+            const theta = Math.atan(y / r.screenM);
+            const beta = (Math.PI * r.slitUm * 1e-6 * Math.sin(theta)) / (r.lambdaNm * 1e-9);
+            return [mm(y), f(Math.sin(theta), 4), f(beta, 3), f(I, 3)];
+          });
+        return {
+          readouts: [
+            f(r.sinThetaMin, 4),
+            `${f(r.thetaMrad, 2)} mrad`,
+            mm(r.yMin),
+            mm(r.centralWidth),
+          ],
+          chart: {
+            labels: ys.map((y, i) => (i % 5 === 0 ? mm(y) : "")),
+            axis: "I / I₀",
+            max: 1.05,
+            min: 0,
+            series: [{ values: intensities }],
+          },
+          rows,
+        };
+      },
+
+      rayleigh(inputs) {
+        const r = model.rayleighCriterion(+inputs.aperture, +inputs.wavelength, +inputs.separation);
+        const span = Math.max(r.thetaMinArcsec * 2.5, r.alphaArcsec * 1.5);
+        const center = r.alphaArcsec / 2;
+        const count = 41;
+        const arcsecs = Array.from({ length: count }, (_, i) => -span + (2 * span * i) / (count - 1));
+        const radSamples = arcsecs.map((a) => (a * Math.PI) / (180 * 3600));
+        const combined = radSamples.map((th) => r.peakIntensity(th));
+        const single = radSamples.map((th) => r.singleDisk(th));
+        const status = r.resolved ? "Çözülmüş" : "Çözülmemiş";
+        return {
+          readouts: [
+            `${f(r.thetaMinArcsec, 2)} arcsn`,
+            `${f(r.alphaArcsec, 1)} arcsn`,
+            status,
+            f(r.ratio, 2),
+          ],
+          chart: {
+            labels: arcsecs.map((a, i) => (i % 5 === 0 ? `${f(a, 1)}″` : "")),
+            axis: "Bağıl yoğunluk",
+            series: [
+              { values: combined },
+              { values: single, dashed: true, tone: "--accent-2" },
+            ],
+          },
+          rows: arcsecs
+            .map((a, i) => ({ a, single: single[i], combined: combined[i] }))
+            .filter((row, i) => i % 4 === 0)
+            .map(({ a, single: sVal, combined: cVal }) => [
+              `${f(a, 2)}″`,
+              f(sVal, 3),
+              f(cVal, 3),
+            ]),
+        };
+      },
+
+      abbe(inputs) {
+        const r = model.abbeMicroscope(+inputs.numerical, +inputs.wavelength, +inputs.spacing);
+        const span = Math.max(r.dRayleighNm * 1.8, r.spacingNm * 1.5);
+        const count = 41;
+        const xs = Array.from({ length: count }, (_, i) => -span + (2 * span * i) / (count - 1));
+        const profile = xs.map((x) => r.pairProfile(x));
+        const status = r.abbeResolved ? "Ayırt edilebilir (d ≥ d_min)" : "Abbe altında (d < d_min)";
+        const rows = [
+          [f(0.4, 2), "400", `${f(model.abbeMicroscope(0.4, r.lambdaNm, r.spacingNm).dAbbeNm, 1)} nm`, `${f(model.abbeMicroscope(0.4, r.lambdaNm, r.spacingNm).dRayleighNm, 1)} nm`],
+          [f(r.na, 2), String(r.lambdaNm), `${f(r.dAbbeNm, 1)} nm`, `${f(r.dRayleighNm, 1)} nm`],
+          ["1,4", "550", `${f(model.abbeMicroscope(1.4, 550, r.spacingNm).dAbbeNm, 1)} nm`, `${f(model.abbeMicroscope(1.4, 550, r.spacingNm).dRayleighNm, 1)} nm`],
+        ];
+        return {
+          readouts: [
+            `${f(r.dAbbeNm, 1)} nm`,
+            `${f(r.dRayleighNm, 1)} nm`,
+            `${f(r.spacingNm, 0)} nm`,
+            status,
+          ],
+          chart: {
+            labels: xs.map((x, i) => (i % 5 === 0 ? `${f(x, 0)} nm` : "")),
+            axis: "İki nokta profili",
+            series: [{ values: profile }],
+          },
+          rows,
+        };
+      },
+    });
+
+    const workshop = document.getElementById("kirinim-minimum-atolyesi");
+    window.AcelyaWorkshopResponse.mount(workshop, {
+      compare({ minimum }) {
+        const ref = model.singleSlit(550, 50, 1.5);
+        const feedback = [];
+        if (minimum === "dogru") {
+          feedback.push("İlk minimum açısal tahminin modelle örtüşüyor.");
+        } else {
+          feedback.push("İlk minimumde β = π olduğundan a sinθ = λ; 550 nm / 50 µm = 0,011. Küçük açıda θ ≈ 11 mrad.");
+        }
+        return [
+          {
+            label: "Model ölçümü (λ = 550 nm, a = 50 µm, L = 1,5 m)",
+            text: `sinθ = ${f(ref.sinThetaMin, 4)}, θ = ${f(ref.thetaMrad, 2)} mrad, ilk minimum y = ${f(ref.yMin * 1000, 2)} mm (tek taraf).`,
+          },
+          {
+            label: "Koşul",
+            text: "(sin β / β)² ifadesinde β = π, 2π, … iken yoğunluk sıfıra iner; ilk minimum için sinθ = λ/a.",
+          },
+          { label: "Tahmininle karşılaştır", text: feedback.join(" ") },
+        ];
+      },
+    });
+
+    workshop.querySelector("[data-kirinim-gorunum]").addEventListener("click", () => {
+      const panel = document.getElementById("tek-yarik");
+      const form = panel.querySelector("form");
+      form.wavelength.value = 550;
+      form.slit.value = 50;
+      form.screen.value = 1.5;
+      form.dispatchEvent(new Event("input", { bubbles: true }));
+      panel.querySelector("details").open = true;
+      const row = panel.querySelector("tbody tr:nth-child(6)");
+      if (row) {
+        row.tabIndex = -1;
+        row.focus();
+      }
+    });
+  </script>
+</body>
+</html>

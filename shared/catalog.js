@@ -547,6 +547,32 @@ window.ACELYA_CATALOG = {
       ]
     }
   },
+  "ayrik-olasilik-dagilimlari": {
+    "title": "Ayrık Olasılık: Binom, Poisson ve Geometrik",
+    "tagline": "Sabit p ile n denemede kaç başarı (binom); birim sürede ortalama λ olay (Poisson); ilk başarıya kadar bekleme (geometrik). Üç model aynı sayfada formül, grafik ve sayım karşılaştırmasıyla yan yana.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Binom dağılımı",
+      "Poisson dağılımı",
+      "Geometrik dağılım (ilk başarı)",
+      "Belleksizlik",
+      "Olasılık kütle fonksiyonu (pmf)",
+      "Birikimli dağılım (cdf)",
+      "Binom–Poisson sınırı"
+    ],
+    "workshop": {
+      "anchor": "binom-yedi-atolyesi",
+      "title": "Adil madeni para: tam 7 yazı",
+      "summary": "Dürüst bir bozuk parayla on atışta tam yedi yazı olasılığının 0,12’ye mi yoksa 0,02’ye mi yakın olduğunu tahmin et ve 120/1024 ile doğrula.",
+      "concepts": [
+        "Binom dağılımı",
+        "Poisson limiti",
+        "Geometrik bellek"
+      ]
+    }
+  },
   "bagisiklik-ve-mikrobiyoloji": {
     "title": "Bağışıklık ve Mikrobiyoloji: Mikroplar, Savunma, Aşı ve Direnç",
     "tagline": "Bir bakteri kültürünün ikilenme süresini veriden ölç, bağışıklık belleğini kapatıp ne kaybettiğini gör, sürü bağışıklığı eşiğini hesapla ve direncin bir şişede nasıl seçildiğini izle.",
@@ -907,6 +933,32 @@ window.ACELYA_CATALOG = {
       "Homolog, paralog",
       "Moleküler saat"
     ]
+  },
+  "biyomekanik-ve-eklem-kaldiraci": {
+    "title": "Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet",
+    "tagline": "Dirsekte biceps neden eldeki birkaç kilogramı tutmak için yüzlerce newton çeker? Üç kaldıraç sınıfını ve durgun ön kolun eklem tepkisini aynı Στ = 0 denklemiyle ölç: bu bir öğretim modelidir, tanı veya tedavi değildir.",
+    "field": "İnsan Bedeni",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Moment (tork)",
+      "Moment kolu",
+      "Mekanik üstünlük (MA)",
+      "Üçüncü sınıf kaldıraç",
+      "Agonist ve antagonist",
+      "Eklem tepkisi (R)",
+      "Statik denge"
+    ],
+    "workshop": {
+      "anchor": "dirsek-kuvvet-atolyesi",
+      "title": "Yatay ön kol, 2 kg: biceps yirmi newtona mı yakın?",
+      "summary": "Yatay kolda 2 kg yük için pazı kuvvetinin 20 N’a mı yoksa yaklaşık 170 N’a mı yakın olduğunu moment dengesiyle tahmin et.",
+      "concepts": [
+        "Moment kolu",
+        "Üçüncü sınıf kaldıraç",
+        "Eklem tepkisi"
+      ]
+    }
   },
   "borclar-ve-sozlesme-hukuku": {
     "title": "Borçlar ve Sözleşme Hukuku: Öneri, Kabul, Sorumluluk",
@@ -2952,6 +3004,32 @@ window.ACELYA_CATALOG = {
       "Sınırlı akılcılık"
     ]
   },
+  "karbon-dongusu-ve-rezervuarlar": {
+    "title": "Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi",
+    "tagline": "Dört öğretim kutusunda karbon stokları ve akıları izleyin: emisyon E ile bir yıllık adım, τ = A/çıkış ile kalma süresi ve sabit α ile havadaki kalım. Sayılar GtC öğretim büyüklüğüdür; iklim politikası sonucu üretilmez.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Stok (GtC)",
+      "Akı (GtC/yıl)",
+      "Fosil emisyonu (E)",
+      "Değişim akısı (fao, fab)",
+      "Kalma süresi (τ)",
+      "Havadaki kalım oranı (α)",
+      "Öğretim stoku"
+    ],
+    "workshop": {
+      "anchor": "kalma-suresi-atolyesi",
+      "title": "Atmosferde kalma süresi: 4 yıl mı, 40 yıl mı?",
+      "summary": "870 GtC atmosfer ve 200 GtC/yıl çıkış için kalma süresinin 4 yıla mı yoksa 40 yıla mı yakın olduğunu tahmin et.",
+      "concepts": [
+        "Rezervuar",
+        "Kalma süresi",
+        "Hava payı"
+      ]
+    }
+  },
   "karmasik-sayilar": {
     "title": "Karmaşık Sayılar: Çarpmak Döndürmektir",
     "tagline": "i ile çarpmak düzlemi 90° döndürür; her karmaşık sayıyla çarpmak bir döndürme ve bir büyütmedir. Euler formülü, birim kökler ve açıları koruyan dönüşümler bu tek fikrin üstüne kurulur.",
@@ -3104,6 +3182,32 @@ window.ACELYA_CATALOG = {
       "Rydberg sabiti",
       "İndirgenmiş kütle (μ)"
     ]
+  },
+  "kirinim-ve-cozunurluk": {
+    "title": "Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe",
+    "tagline": "Dar bir yarıktan geçen ışık düzgün çizgide gitmez; ekranda (sin β/β)² deseni açılır. Aynı dalga mantığı teleskop gözbebeğinde iki yıldızı, mikroskop objektifinde iki noktayı ayırt edip edemeyeceğinizi söyler.",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Kırınım",
+      "Fraunhofer kırınımı",
+      "β (beta)",
+      "Airy diski",
+      "Rayleigh ölçütü",
+      "Sayısal açıklık (NA)",
+      "Abbe sınırı"
+    ],
+    "workshop": {
+      "anchor": "kirinim-minimum-atolyesi",
+      "title": "λ = 550 nm ve a = 50 µm yarıkta ilk minimum nerede?",
+      "summary": "550 nm ışık ve 50 µm yarık için ilk minimumun sinθ ve perde üzerindeki yerini tahmin et; Rayleigh ve Abbe okumalarıyla karşılaştır.",
+      "concepts": [
+        "Tek yarık",
+        "Rayleigh ölçütü",
+        "Abbe çözünürlüğü"
+      ]
+    }
   },
   "kisilik-kuramlari": {
     "title": "Kişilik Kuramları ve Bireysel Farklar",
@@ -4951,6 +5055,32 @@ window.ACELYA_CATALOG = {
       "Monte Carlo integrasyonu",
       "Boyut laneti"
     ]
+  },
+  "ritim-olcu-ve-poliritmi": {
+    "title": "Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü",
+    "tagline": "Zaman imzası vuruş sayısını ve vuruş notasını yazar; tempo vuruşların ne kadar sürdüğünü verir. Aksak 9/8 ile poliritmin birlikte vuruşları toplama, bölen ve en küçük ortak katla aynı sorudur.",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 32,
+    "glossary": [
+      "Zaman imzası",
+      "BPM",
+      "Vuruş",
+      "Aksak 9/8",
+      "Düz 9/8",
+      "Poliritmi",
+      "En küçük ortak kat (LCM)"
+    ],
+    "workshop": {
+      "anchor": "aksak-grup-atolyesi",
+      "title": "9/8 aksak grup atölyesi",
+      "summary": "3+2+2+2 vurgulu 9/8 kalıbının düz ölçü mü yoksa aksak mı olduğunu seç; 3’e karşı 2’nin ortak döngüsünü say.",
+      "concepts": [
+        "Ölçü süresi",
+        "Aksak",
+        "Poliritmi"
+      ]
+    }
   },
   "robotik-ve-kinematik": {
     "title": "Robotik ve Kinematik: Eklem Açılarından Uç Noktaya ve Geri",

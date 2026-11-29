@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi</title>
+  <meta name="description" content="Dört öğretim rezervuarı ve üç akı: fosil emisyonu, atmosfer–okyanus ve atmosfer–kara değişimini kutu modeliyle izleyin; kalma süresi ve havadaki kalım oranını ölçün.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+  <style>
+    .kd-stock-note { font-size: .8rem; color: var(--text-muted); margin: 0 0 8px; }
+    body.app-page canvas.kd-diagram { display: block; width: 100%; height: auto; aspect-ratio: 1.85; border: 0; border-radius: 8px; background: var(--bg-card); }
+    @media (max-width: 760px) {
+      body.app-page canvas.kd-diagram { aspect-ratio: 1.1; }
+    }
+  </style>
+</head>
+<body class="app-page" data-page="karbon-dongusu-ve-rezervuarlar">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi</h1>
+      <p>Karbon, atmosferde, yüzey okyanusunda, kara biyosferi ve topraklarda ve fosil havuzlarında stoklanır; rezervuarlar arası akılar bunları bağlar. Bu sayfa bir kutu modelidir: sayılar öğretim büyüklükleridir (GtC); iklim politikası sonucu üretmez. Atmosferik CO₂’nin radyasyon zorlamasına nasıl bağlandığını <a href="iklim-ve-sera-etkisi.html">İklim ve Sera Etkisi</a> sayfasında okuyun.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#rezervuar">Rezervuarlar ve bir yıllık adım</a>
+      <a href="#kalma">Kalma süresi</a>
+      <a href="#alim">Havadaki kalım (öğretim modeli)</a>
+      <a href="#kalma-suresi-atolyesi">Kalma süresi atölyesi</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="rezervuar" class="lesson-lab" aria-labelledby="rezervuar-title">
+      <h2 id="rezervuar-title">Rezervuarlar ve bir yıllık adım</h2>
+      <p>Dört kutu: atmosfer A, yüzey okyanusu O, kara biyosferi ve topraklar B, okuyucunun emisyonuna izin verilen fosil dilimi F. Çift yönlü değişim akıları f<sub>ao</sub> ve f<sub>ab</sub> varsayılanlarda dengelenir (net sıfır). Fosil emisyonu E yalnız atmosfere gider; okyanus ve kara alımı kapalıdır (açık öğretim modeli).</p>
+      <p class="kd-stock-note">Öğretim stokları (GtC): A₀ = 870, O₀ = 900, B₀ = 2 500, F₀ = 1 000.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="rez-emis">Fosil emisyonu E</label>
+            <span data-setting="E" data-unit="GtC/yıl" aria-hidden="true"></span>
+            <input type="range" name="E" id="rez-emis" min="0" max="20" step="0.1" value="0">
+          </div>
+          <div>
+            <label for="rez-fao">Atmosfer ↔ okyanus değişimi f<sub>ao</sub></label>
+            <span data-setting="fao" data-unit="GtC/yıl" aria-hidden="true"></span>
+            <input type="range" name="fao" id="rez-fao" min="0" max="200" step="1" value="80">
+          </div>
+          <div>
+            <label for="rez-fab">Atmosfer ↔ kara değişimi f<sub>ab</sub></label>
+            <span data-setting="fab" data-unit="GtC/yıl" aria-hidden="true"></span>
+            <input type="range" name="fab" id="rez-fab" min="0" max="200" step="1" value="120">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Bir yılda ΔA (model)</dt><dd data-result>—</dd></div>
+            <div><dt>Kuram: E, alım kapalı</dt><dd data-result>—</dd></div>
+            <div><dt>Stoklar (yıl sonu)</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas class="kd-diagram" id="rez-canvas" role="img" aria-label="Dört rezervuar kutusu ve aralarındaki karbon akıları; kutularda GtC stokları"></canvas>
+            <figcaption>Turuncu: atmosfer; mavi: yüzey okyanusu; yeşil: kara; gri: fosil dilimi. Ok kalınlığı E ile orantılıdır; f<sub>ao</sub> ve f<sub>ab</sub> çift yönlü gösterilir (varsayılanlarda net sıfır). Sayılar öğretim büyüklükleridir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Bir yıllık stok değişimi">
+              <thead><tr><th scope="col">Rezervuar</th><th scope="col">Başlangıç</th><th scope="col">Son</th><th scope="col">Δ</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Varsayım: fosilden çıkan E doğrudan atmosfere gider; okyanus ve kara bu sekmede ek CO₂ almaz (en basit açık model). f<sub>ao</sub> ve f<sub>ab</sub> iki yönlü değişimdir; E = 0 iken eşit karşılıklı akılar stokları sabit tutar. Tam karbon döngüsü genel dolaşım modeli (GCM) değildir.</p>
+    </section>
+
+    <section id="kalma" class="lesson-lab" aria-labelledby="kalma-title">
+      <h2 id="kalma-title">Kalma süresi (rezervuarda kalma)</h2>
+      <p>Bir rezervuardaki ortalama kalma süresi τ, stokun o rezervuardan çıkan toplam akıya oranıdır. Atmosfer için çıkış akısı f<sub>ao</sub> + f<sub>ab</sub> kabul edilir (öğretim tanımı).</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="kal-atm">Atmosfer stoku A</label>
+            <span data-setting="A" data-unit="GtC" aria-hidden="true"></span>
+            <input type="range" name="A" id="kal-atm" min="400" max="1200" step="1" value="870">
+          </div>
+          <div>
+            <label for="kal-fao">f<sub>ao</sub> (çıkış payı)</label>
+            <span data-setting="fao" data-unit="GtC/yıl" aria-hidden="true"></span>
+            <input type="range" name="fao" id="kal-fao" min="10" max="200" step="1" value="80">
+          </div>
+          <div>
+            <label for="kal-fab">f<sub>ab</sub> (çıkış payı)</label>
+            <span data-setting="fab" data-unit="GtC/yıl" aria-hidden="true"></span>
+            <input type="range" name="fab" id="kal-fab" min="10" max="200" step="1" value="120">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>τ<sub>A</sub>, ölçülen</dt><dd data-result>—</dd></div>
+            <div><dt>τ<sub>A</sub>, A/(f<sub>ao</sub>+f<sub>ab</sub>)</dt><dd data-result>—</dd></div>
+            <div><dt>Çıkış akısı iki katına çıkınca τ</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turuncu: A = 870 GtC ve f<sub>ao</sub>+f<sub>ab</sub> = 200 GtC/yıl iken τ. Mor: aynı A, çıkış akısı iki katı (τ yarıya iner).</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Kalma süresi karşılaştırması">
+              <thead><tr><th scope="col">Durum</th><th scope="col">Çıkış</th><th scope="col">τ</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Tek rezervuar, sabit çıkış hızı τ = stok/çıkış. Gerçek atmosferde CO₂’nin birden çok zaman ölçeği vardır; buradaki τ yalnızca bu iki öğretim akısının ortalamasıdır.</p>
+    </section>
+
+    <section id="alim" class="lesson-lab" aria-labelledby="alim-title">
+      <h2 id="alim-title">Havadaki kalım oranı (α)</h2>
+      <p>Sabit yıllık emisyon E altında, α kadarı havada kalır; kalanı eşit paylaşımla okyanus ve karaya gider. Bu bir karbon döngüsü GCM’i değil, havadaki kalım kavramını gösteren kapalı kutu öğretim modelidir.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="alim-emis">Emisyon E</label>
+            <span data-setting="E" data-unit="GtC/yıl" aria-hidden="true"></span>
+            <input type="range" name="E" id="alim-emis" min="0" max="20" step="0.1" value="5">
+          </div>
+          <div>
+            <label for="alim-alfa">Havadaki kalım oranı α</label>
+            <span data-setting="alpha" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="alpha" id="alim-alfa" min="0" max="1" step="0.01" value="0.45">
+          </div>
+          <div>
+            <label for="alim-yil">Süre T</label>
+            <span data-setting="T" data-unit="yıl" aria-hidden="true"></span>
+            <input type="range" name="T" id="alim-yil" min="1" max="200" step="1" value="10">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>ΔA = α E T</dt><dd data-result>—</dd></div>
+            <div><dt>ΔO = ΔB = (1−α) E T / 2</dt><dd data-result>—</dd></div>
+            <div><dt>Toplam eklenen</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turuncu: atmosfer stoku; mavi: okyanus; yeşil: kara. Yatay eksen yıl; başlangıç öğretim stoklarından doğrusal birikim.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="T yılı sonunda stok artışları">
+              <thead><tr><th scope="col">Rezervuar</th><th scope="col">Δ (GtC)</th><th scope="col">Son stok</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">α sabit ve emisyon sabit varsayılır; geri bildirimler, okyanus asitlenmesi ve bölgesel farklar yoktur. Sayılar politika veya güncel emisyon raporu değildir.</p>
+    </section>
+
+    <section class="workshop-response" id="kalma-suresi-atolyesi" data-lesson-workshop aria-labelledby="kalma-atolye-baslik">
+      <h2 id="kalma-atolye-baslik">Atmosferde kalma süresi: 4 yıl mı, 40 yıl mı?</h2>
+      <p>Öğretim değerleri: atmosferde 870 GtC karbon; yıllık çıkış akısı (f<sub>ao</sub> + f<sub>ab</sub>) 200 GtC/yıl. Ortalama kalma süresi τ = A / çıkış hangi büyüklük sırasındadır?</p>
+      <form>
+        <label for="atolye-tau">τ için en yakın tahmin</label>
+        <select id="atolye-tau" name="tau" data-answer-label="Kalma süresi tahminin" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="4">Yaklaşık 4 yıl</option>
+          <option value="40">Yaklaşık 40 yıl</option>
+          <option value="400">Yaklaşık 400 yıl</option>
+          <option value="4000">Yaklaşık 4 000 yıl</option>
+        </select>
+        <label for="atolye-gerekce">τ = stok / çıkış akısı bağıntısıyla gerekçelendir.</label>
+        <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve modelle karşılaştır</button>
+      </form>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Stok ve akı</h3>
+      <p>Rezervuarlardaki karbon kütlesi stoktur (GtC). Akılar (GtC/yıl) stokları birbirine bağlar. Fosil rezervuarından atmosfere giden emisyon, bu sayfada okuyucunun seçtiği E ile temsil edilir; geri kalanı model dışında bırakılır.</p>
+      <h3>Kalma süresi</h3>
+      <p>τ = stok / çıkış, o rezervuardaki karbonun ortalama ne kadar süre kaldığının basit ölçüsüdür. Çıkış akısı iki katına çıkarsa τ yarıya iner (stok sabitken).</p>
+      <h3>Havadaki kalım</h3>
+      <p>Gözlemlerde emisyonun bir kısmı uzun süre atmosferde kalır; α bu payın öğretim modelidir. Kalan karbon okyanus ve karaya gider; burada iki havuza eşit bölünür.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>E = 0 ve dengeli değişim akılarında stoklar neden değişmez?</summary>
+        <p>Her çift yönlü akıda okyanus veya karadan atmosfere giden miktar, atmosferden gidenle eşleştirilir; net akı sıfırdır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>α = 0,45, E = 10 GtC/yıl, T = 10 yıl için ΔA kaçtır?</summary>
+        <p>ΔA = 0,45 × 10 × 10 = 45 GtC (öğretim aritmetiği).</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="iklim-ve-sera-etkisi.html">İklim ve Sera Etkisi</a></li>
+        <li><a href="atmosfer-ve-hava.html">Atmosfer ve Hava</a></li>
+        <li><a href="okyanus-ve-gelgitler.html">Okyanus ve Gelgitler</a></li>
+        <li><a href="fotosentez-solunum.html">Fotosentez ve Solunum</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Carbon_cycle">Wikipedia · Carbon cycle</a> — rezervuarlar, atmosfer–okyanus değişimi ve havadaki kalım kavramları (sayılar öğretim ölçeğinde).</li>
+        <li><a href="https://earthobservatory.nasa.gov/features/CarbonCycle">NASA Earth Observatory · Carbon Cycle</a> — küresel karbon akılarının öğretim diyagramı.</li>
+        <li><a href="https://science.nasa.gov/earth/earth-observatory/">NASA Science · Earth Observatory</a> — Dünya sistemi ve karbon döngüsü bağlamı.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    window.LessonModel = (() => {
+      /* KERNEL-BEGIN */
+      const STOCKS = Object.freeze({
+        A0: 870,
+        O0: 900,
+        B0: 2500,
+        F0: 1000,
+      });
+
+      function fin(x) {
+        if (!Number.isFinite(x)) throw RangeError("Sonlu sayı gerekli");
+      }
+
+      function oneYearStep({ E, fao, fab }) {
+        fin(E);
+        fin(fao);
+        fin(fab);
+        if (E < 0 || fao < 0 || fab < 0) throw RangeError("Akı negatif olamaz");
+        const dA = E;
+        const dO = 0;
+        const dB = 0;
+        const dF = -E;
+        return Object.freeze({
+          start: STOCKS,
+          end: Object.freeze({
+            A: STOCKS.A0 + dA,
+            O: STOCKS.O0 + dO,
+            B: STOCKS.B0 + dB,
+            F: STOCKS.F0 + dF,
+          }),
+          delta: Object.freeze({ A: dA, O: dO, B: dB, F: dF }),
+          fao,
+          fab,
+          theoryDA: E,
+        });
+      }
+
+      function residenceTime(A, fao, fab) {
+        fin(A);
+        fin(fao);
+        fin(fab);
+        const out = fao + fab;
+        if (A <= 0 || out <= 0) throw RangeError("Stok ve çıkış pozitif olmalı");
+        return Object.freeze({
+          A,
+          fao,
+          fab,
+          outflow: out,
+          tau: A / out,
+          tauDoubledOutflow: A / (2 * out),
+        });
+      }
+
+      function airborne({ E, alpha, T }) {
+        fin(E);
+        fin(alpha);
+        fin(T);
+        if (E < 0 || alpha < 0 || alpha > 1 || T < 0) throw RangeError("Sınır dışı");
+        const dA = alpha * E * T;
+        const split = (1 - alpha) * E * T / 2;
+        const dO = split;
+        const dB = split;
+        return Object.freeze({
+          E,
+          alpha,
+          T,
+          dA,
+          dO,
+          dB,
+          total: dA + dO + dB,
+          end: Object.freeze({
+            A: STOCKS.A0 + dA,
+            O: STOCKS.O0 + dO,
+            B: STOCKS.B0 + dB,
+          }),
+        });
+      }
+
+      function trajectory({ E, alpha, T, points }) {
+        fin(E);
+        fin(alpha);
+        fin(T);
+        const n = Math.max(2, Math.floor(points));
+        const labels = [];
+        const seriesA = [];
+        const seriesO = [];
+        const seriesB = [];
+        for (let i = 0; i < n; i++) {
+          const t = (T * i) / (n - 1);
+          labels.push(t);
+          seriesA.push(STOCKS.A0 + alpha * E * t);
+          const half = (1 - alpha) * E * t / 2;
+          seriesO.push(STOCKS.O0 + half);
+          seriesB.push(STOCKS.B0 + half);
+        }
+        return Object.freeze({ labels, seriesA, seriesO, seriesB });
+      }
+
+      return Object.freeze({
+        STOCKS,
+        oneYearStep,
+        residenceTime,
+        airborne,
+        trajectory,
+      });
+      /* KERNEL-END */
+    })();
+
+    const { format: fLab, mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    function fmt(value, digits = 2) {
+      const n = Object.is(value, -0) ? 0 : value;
+      const abs = Math.abs(n);
+      const grouped = abs >= 10_000;
+      let s = new Intl.NumberFormat("tr", {
+        maximumFractionDigits: digits,
+        minimumFractionDigits: 0,
+        useGrouping: grouped,
+      }).format(n);
+      if (grouped) s = s.replace(/\./g, "\u202f");
+      return s.replace(/^-/u, "−");
+    }
+
+    const rezCanvas = document.getElementById("rez-canvas");
+
+    function drawRezervuar(canvas, step) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+      const theme = getComputedStyle(canvas);
+      const color = (token) => theme.getPropertyValue(token).trim();
+      ctx.fillStyle = color("--bg-card");
+      ctx.fillRect(0, 0, width, height);
+
+      const boxes = [
+        { key: "A", label: "Atmosfer A", x: 0.12, y: 0.12, w: 0.32, h: 0.32, fill: "--accent-warm", stock: step.end.A },
+        { key: "O", label: "Yüzey okyanusu O", x: 0.56, y: 0.08, w: 0.32, h: 0.28, fill: "--accent", stock: step.end.O },
+        { key: "B", label: "Kara B", x: 0.56, y: 0.48, w: 0.32, h: 0.32, fill: "--accent-2", stock: step.end.B },
+        { key: "F", label: "Fosil F", x: 0.12, y: 0.56, w: 0.32, h: 0.28, fill: "--text-muted", stock: step.end.F },
+      ];
+
+      const px = (frac) => frac * width;
+      const py = (frac) => frac * height;
+
+      function rect(b) {
+        return {
+          x: px(b.x),
+          y: py(b.y),
+          w: px(b.w),
+          h: py(b.h),
+          cx: px(b.x + b.w / 2),
+          cy: py(b.y + b.h / 2),
+        };
+      }
+
+      const R = Object.fromEntries(boxes.map((b) => [b.key, rect(b)]));
+
+      function arrow(x1, y1, x2, y2, widthPx) {
+        ctx.strokeStyle = color("--text-muted");
+        ctx.fillStyle = color("--text-muted");
+        ctx.lineWidth = widthPx;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const head = 6 + widthPx;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.35), y2 - head * Math.sin(ang - 0.35));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.35), y2 - head * Math.sin(ang + 0.35));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const eWidth = 1.5 + Math.min(8, step.delta.A * 0.4);
+      if (step.delta.A > 0) {
+        arrow(R.F.cx, R.F.y, R.A.cx, R.A.y + R.A.h, eWidth);
+        ctx.fillStyle = color("--text-muted");
+        ctx.font = "11px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText(`E = ${fmt(step.delta.A, 1)} GtC/yıl`, (R.F.cx + R.A.cx) / 2, (R.F.y + R.A.y + R.A.h) / 2);
+      }
+
+      const fluxW = 1 + (step.fao + step.fab) / 80;
+      arrow(R.A.x + R.A.w, R.A.cy - 10, R.O.x, R.O.cy, fluxW * 0.8);
+      arrow(R.O.x, R.O.cy + 10, R.A.x + R.A.w, R.A.cy + 10, fluxW * 0.8);
+      arrow(R.A.x + R.A.w, R.A.cy + 28, R.B.x, R.B.cy - 8, fluxW * 0.8);
+      arrow(R.B.x, R.B.cy + 8, R.A.x + R.A.w, R.A.cy + 36, fluxW * 0.8);
+
+      ctx.font = "12px system-ui";
+      boxes.forEach((b) => {
+        const r = R[b.key];
+        ctx.fillStyle = color(b.fill);
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = color(b.fill);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(r.x, r.y, r.w, r.h);
+        ctx.fillStyle = color("--text");
+        ctx.textAlign = "center";
+        ctx.fillText(b.label, r.cx, r.y + 18, r.w - 8);
+        ctx.font = "bold 13px system-ui";
+        ctx.fillText(`${fmt(b.stock, 1)} GtC`, r.cx, r.cy + 4);
+        ctx.font = "11px system-ui";
+        ctx.fillStyle = color("--text-muted");
+        const d = step.delta[b.key];
+        const dStr = d === 0 ? "Δ = 0" : `Δ = ${fmt(d, 1)}`;
+        ctx.fillText(dStr, r.cx, r.y + r.h - 10);
+      });
+
+      ctx.fillStyle = color("--text-muted");
+      ctx.textAlign = "left";
+      ctx.font = "11px system-ui";
+      ctx.fillText(`fao = ${fmt(step.fao, 0)} · fab = ${fmt(step.fab, 0)} GtC/yıl (çift yönlü)`, 8, height - 8);
+    }
+
+    function refreshRez(inputs) {
+      const step = model.oneYearStep({ E: +inputs.E, fao: +inputs.fao, fab: +inputs.fab });
+      drawRezervuar(rezCanvas, step);
+    }
+
+    new ResizeObserver(() => {
+      const form = document.querySelector("#rezervuar form");
+      refreshRez(Object.fromEntries(new FormData(form)));
+    }).observe(rezCanvas);
+
+    mount({
+      rezervuar(inputs) {
+        const step = model.oneYearStep({ E: +inputs.E, fao: +inputs.fao, fab: +inputs.fab });
+        drawRezervuar(rezCanvas, step);
+        return {
+          readouts: [
+            `${fmt(step.delta.A, 1)} GtC`,
+            `${fmt(step.theoryDA, 1)} GtC`,
+            `A ${fmt(step.end.A, 0)}, O ${fmt(step.end.O, 0)}, B ${fmt(step.end.B, 0)}, F ${fmt(step.end.F, 0)} GtC`,
+          ],
+          chart: {
+            labels: ["Baş", "Son"],
+            axis: "Atmosfer A (GtC)",
+            series: [{ values: [step.start.A0, step.end.A] }],
+          },
+          rows: [
+            ["Atmosfer A", `${fmt(step.start.A0)} GtC`, `${fmt(step.end.A)} GtC`, `${fmt(step.delta.A, 1)} GtC`],
+            ["Okyanus O", `${fmt(step.start.O0)} GtC`, `${fmt(step.end.O)} GtC`, `${fmt(step.delta.O, 1)} GtC`],
+            ["Kara B", `${fmt(step.start.B0)} GtC`, `${fmt(step.end.B)} GtC`, `${fmt(step.delta.B, 1)} GtC`],
+            ["Fosil F", `${fmt(step.start.F0)} GtC`, `${fmt(step.end.F)} GtC`, `${fmt(step.delta.F, 1)} GtC`],
+          ],
+        };
+      },
+
+      kalma(inputs) {
+        const r = model.residenceTime(+inputs.A, +inputs.fao, +inputs.fab);
+        const tauHalf = r.tau / 2;
+        return {
+          readouts: [
+            `${fmt(r.tau, 2)} yıl`,
+            `${fmt(r.tau, 2)} yıl`,
+            `${fmt(tauHalf, 2)} yıl`,
+          ],
+          chart: {
+            labels: ["τ (çıkış 1×)", "τ (çıkış 2×)"],
+            axis: "Kalma süresi (yıl)",
+            min: 0,
+            max: Math.max(r.tau * 1.15, 1),
+            series: [
+              { values: [r.tau, tauHalf], tone: "--accent-warm" },
+            ],
+          },
+          rows: [
+            ["Varsayılan çıkış", `${fmt(r.outflow)} GtC/yıl`, `${fmt(r.tau, 2)} yıl`],
+            ["Çıkış iki katı", `${fmt(2 * r.outflow)} GtC/yıl`, `${fmt(tauHalf, 2)} yıl`],
+          ],
+        };
+      },
+
+      alim(inputs) {
+        const a = model.airborne({ E: +inputs.E, alpha: +inputs.alpha, T: +inputs.T });
+        const traj = model.trajectory({ E: +inputs.E, alpha: +inputs.alpha, T: +inputs.T, points: 25 });
+        const yearLabels = traj.labels.map((t, i) => (i === 0 || i === traj.labels.length - 1 || i % 6 === 0 ? `${fmt(t, 0)} yıl` : ""));
+        return {
+          readouts: [
+            `${fmt(a.dA, 1)} GtC`,
+            `O ${fmt(a.dO, 1)} · B ${fmt(a.dB, 1)} GtC`,
+            `${fmt(a.total, 1)} GtC (= E·T)`,
+          ],
+          chart: {
+            labels: yearLabels,
+            axis: "Stok (GtC)",
+            series: [
+              { values: traj.seriesA, tone: "--accent-warm" },
+              { values: traj.seriesO, tone: "--accent" },
+              { values: traj.seriesB, tone: "--accent-2" },
+            ],
+          },
+          rows: [
+            ["Atmosfer A", `${fmt(a.dA, 1)} GtC`, `${fmt(a.end.A, 1)} GtC`],
+            ["Okyanus O", `${fmt(a.dO, 1)} GtC`, `${fmt(a.end.O, 1)} GtC`],
+            ["Kara B", `${fmt(a.dB, 1)} GtC`, `${fmt(a.end.B, 1)} GtC`],
+          ],
+        };
+      },
+    });
+
+    document.querySelector("#rezervuar form").addEventListener("input", (ev) => {
+      const inputs = Object.fromEntries(new FormData(ev.currentTarget));
+      refreshRez(inputs);
+    });
+
+    const workshop = document.getElementById("kalma-suresi-atolyesi");
+    const refTau = model.residenceTime(model.STOCKS.A0, 80, 120).tau;
+    window.AcelyaWorkshopResponse.mount(workshop, {
+      compare({ tau }) {
+        const feedback = [];
+        if (tau === "4") {
+          feedback.push("Tahminin modelle örtüşüyor.");
+        } else {
+          feedback.push(`870 / 200 = ${fmt(refTau, 2)} yıl; yaklaşık 4 yıl sırasındadır, 40 yıl değil.`);
+        }
+        return [
+          { label: "Model", text: `A = 870 GtC, fao + fab = 200 GtC/yıl iken τ = ${fmt(refTau, 2)} yıl.` },
+          { label: "Gerekçe", text: "Kalma süresi stok bölü çıkış akısıdır; 870/200 ≈ 4,35." },
+          { label: "Tahmininle karşılaştır", text: feedback.join(" ") },
+        ];
+      },
+    });
+  </script>
+</body>
+</html>
