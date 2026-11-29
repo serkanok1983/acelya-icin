@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kozmoloji ve Evrenin Genişlemesi: Kırmızıya Kayma ve Arka Plan</title>
+  <meta name="description" content="Gökada tayflarındaki oransal kırmızıya kaymayı, kozmik mikrodalga arka plan ışımasının soğumasını ve gökada dönme eğrilerindeki karanlık madde halesi etkisini üç etkileşimli laboratuvarda inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+  <style>
+    .kozmoloji-spectrum-fig {
+      margin: 0 0 14px;
+      padding: 10px 12px 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .kozmoloji-spectrum-fig svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .kozmoloji-workshop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .lesson-controls .control-note {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body class="app-page" data-page="kozmoloji-ve-evrenin-genislemesi">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Kozmoloji ve Evrenin Genişlemesi: Kırmızıya Kayma ve Arka Plan</h1>
+      <p>Uzak gökadaların tayf çizgileri neden sabit bir nanometre farkıyla değil, aynı <code>(1 + z)</code> çarpanıyla kayar? Uzayın ölçek çarpanını tayf çizgilerinden, kozmik mikrodalga arka plan sıcaklığından ve gökada dönme eğrilerinden okuyun.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#kirmiziya-kayma">Kırmızıya kayma ve Hubble–Lemaître</a>
+      <a href="#arka-plan">Kozmik arka plan (CMB)</a>
+      <a href="#donme-egrisi">Gökada dönme eğrileri</a>
+      <a href="#tayf-kaymasi-atolyesi">Tahmin atölyesi</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="kirmiziya-kayma" class="lesson-lab" aria-labelledby="kirmiziya-kayma-title">
+      <h2 id="kirmiziya-kayma-title">Tayf çizgilerinin kırmızıya kayması ve Hubble–Lemaître yasası</h2>
+      <p>Gökada uzaklığını ve Hubble sabitini seçin. Dört standart soğurma çizgisinin (Ca II K, Hβ, Na D ve Hα) her birinde dalga boyu farkı Δλ değişirken <code>Δλ / λ₀ = z</code> oranının nasıl sabit kaldığını karşılaştırın.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="kayma-distance">Gökada uzaklığı d</label>
+            <span data-setting="distance" data-unit="Mpc" aria-hidden="true"></span>
+            <input type="range" name="distance" id="kayma-distance" min="10" max="600" step="0.1" value="150">
+          </div>
+          <div>
+            <label for="kayma-h0">Hubble sabiti H₀</label>
+            <span data-setting="h0" data-unit="km/(s·Mpc)" aria-hidden="true"></span>
+            <input type="range" name="h0" id="kayma-h0" min="65" max="75" step="0.1" value="70">
+          </div>
+          <p class="control-note">Hubble gerilimi notu: Erken evren Planck CMB analizi H₀ ≈ 67,4 km/(s·Mpc), yerel Sefe değişenleri ve Tip Ia süpernova uzaklık merdiveni ise H₀ ≈ 73,0 km/(s·Mpc) verir; farkın kaynağı güncel bir araştırma konusudur.</p>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Uzaklaşma hızı v = H₀d</dt><dd data-result>—</dd></div>
+            <div><dt>Kırmızıya kayma z ≈ v/c</dt><dd data-result>—</dd></div>
+            <div><dt>Salım ölçek çarpanı a</dt><dd data-result>—</dd></div>
+            <div><dt>Gözlenen Hα dalga boyu</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure class="kozmoloji-spectrum-fig">
+            <svg id="tayf-seridi" viewBox="0 0 680 190" role="img" aria-label="Durgun laboratuvar tayfı ile kırmızıya kaymış gökada tayfının karşılaştırması"></svg>
+            <figcaption>Üst şerit laboratuvardaki durgun çizgileri (z = 0), alt şerit gözlenen gökada tayfını gösterir. Kesikli soluk işaretler, tüm çizgiler Ca II K kadar sabit nanometre kaysaydı düşecekleri yerleri belirtir.</figcaption>
+          </figure>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turkuaz seri gerçek oransal kaymayı (Δλ = z·λ₀), mor kesikli doğru ise sabit nanometre kayması varsayımını gösterir. Uzun dalga boylu Hα çizgisi, Ca II K çizgisinden daha fazla nanometre kayar.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Tayf çizgilerinin kırmızıya kayması">
+              <thead><tr><th scope="col">Çizgi</th><th scope="col">Durgun λ₀</th><th scope="col">Gözlenen λ</th><th scope="col">Kayma Δλ</th><th scope="col">Δλ / λ₀</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Model sınırı: Doğrusal v = H₀d ve z ≈ v / c bağıntıları (c = 299 792,458 km/s) düşük kırmızıya kayma (z ≪ 1) yaklaşımıdır; büyük z değerlerinde genel görelilik ve uzay-zaman genişleme integrali kullanılır. Buna karşılık λ<sub>gözlenen</sub> = λ₀(1 + z) = λ₀ / a ilişkisi her kozmik z değerinde tamdır.</p>
+    </section>
+
+    <section id="arka-plan" class="lesson-lab" aria-labelledby="arka-plan-title">
+      <h2 id="arka-plan-title">Kozmik mikrodalga arka plan ışıması (CMB) ve ölçek çarpanı</h2>
+      <p>Bugün T₀ = 2,7255 K kara cisim tayfıyla ölçülen kozmik mikrodalga arka planını geçmiş bir kırmızıya kayma z dönemine sarın. Işınım enerji yoğunluğunun <code>(1 + z)⁴</code>, madde yoğunluğunun ise <code>(1 + z)³</code> ile nasıl farklı ölçeklendiğini inceleyin.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="cmb-preset">Kozmik dönem seçimi</label>
+            <select name="preset" id="cmb-preset">
+              <option value="0">Bugün (z = 0)</option>
+              <option value="0.1">Yakın gökada örneği (z = 0,1)</option>
+              <option value="1" selected>Yarı ölçek dönemi (z = 1)</option>
+              <option value="9">Erken gökadalar (z = 9)</option>
+              <option value="1090">Son saçılma / yeniden birleşme (z = 1090)</option>
+              <option value="custom">Serbest (sürgü)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cmb-z">Kırmızıya kayma z</label>
+            <span data-setting="z" data-unit="" aria-hidden="true"></span>
+            <input type="range" name="z" id="cmb-z" min="0" max="1100" step="0.1" value="1">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Ölçek çarpanı a = 1/(1+z)</dt><dd data-result>—</dd></div>
+            <div><dt>CMB sıcaklığı T(z)</dt><dd data-result>—</dd></div>
+            <div><dt>Wien tepe dalga boyu λ<sub>max</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Işınım / madde yoğunluk artışı</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turkuaz eğri ışınım enerji yoğunluğu artışını u(z)/u₀ = (1 + z)⁴, mor kesikli eğri madde yoğunluğu artışını ρ<sub>m</sub>(z)/ρ<sub>m0</sub> = (1 + z)³ gösterir (z &gt; 5 için dikey eksen log₁₀ ölçeğine geçer).</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Kozmik mikrodalga arka plan ışıması dönem tablosu">
+              <thead><tr><th scope="col">Dönem</th><th scope="col">Ölçek a</th><th scope="col">T(z)</th><th scope="col">λ<sub>max</sub></th><th scope="col">u/u₀ · ρ<sub>m</sub>/ρ<sub>m0</sub></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Sabitler: Bugünkü CMB sıcaklığı T₀ = 2,7255 K (COBE/FIRAS), Wien sabiti b = 2,897771955 × 10⁶ nm·K. Etkileşimsiz serbest yayılım (son saçılma yüzeyi z ≈ 1090 sonrası) varsayılır; erken evrende nötrino katkıları ve yeniden iyonlaşma saçılmaları ayrıntı düzeyindedir.</p>
+    </section>
+
+    <section id="donme-egrisi" class="lesson-lab" aria-labelledby="donme-egrisi-title">
+      <h2 id="donme-egrisi-title">Gökada dönme eğrileri — görünür disk ve karanlık madde halesi</h2>
+      <p>Sarmal bir gökadanın merkezinden dışa doğru gidildikçe yıldız ve gaz diskinin kütlesi doyuma ulaşır. Yalnız görünür maddenin verdiği Kepler düşüşü ile sözde-eşsıcaklıklı karanlık madde halesi eklendiğinde oluşan düz dönme eğrisini yan yana karşılaştırın.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="donme-radius">Merkezden uzaklık r</label>
+            <span data-setting="radius" data-unit="kpc" aria-hidden="true"></span>
+            <input type="range" name="radius" id="donme-radius" min="1" max="30" step="1" value="20">
+          </div>
+          <div>
+            <label for="donme-halo">Karanlık hale ölçeği f<sub>hale</sub></label>
+            <span data-setting="halo" data-unit="kat" aria-hidden="true"></span>
+            <input type="range" name="halo" id="donme-halo" min="0" max="2" step="0.1" value="1">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics" aria-live="polite">
+            <div><dt>Toplam yörünge hızı v<sub>toplam</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Görünür kütle hızı v<sub>görünür</sub></dt><dd data-result>—</dd></div>
+            <div><dt>r içindeki toplam kütle</dt><dd data-result>—</dd></div>
+            <div><dt>r içinde karanlık hale payı</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>Turkuaz eğri toplam yörünge hızını v<sub>toplam</sub>(r), mor kesikli eğri yalnız görünür şişkinlik ve diskin hızını v<sub>görünür</sub>(r) gösterir. Hale ölçeğini 0 yaptığınızda iki eğri çakışır.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Gökada dönme eğrisi ve kütle dağılımı">
+              <thead><tr><th scope="col">Yarıçap r</th><th scope="col">v<sub>görünür</sub></th><th scope="col">v<sub>toplam</sub></th><th scope="col">Hale payı</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Küresel eşdeğer merkezcil denge modeli: v(r) = √(G M(r) / r). Öğretim parametreleri: şişkinlik M<sub>b</sub> = 1,0 × 10¹⁰ M<sub>☉</sub> (a<sub>b</sub> = 0,7 kpc), üstel disk M<sub>d</sub> = 5,0 × 10¹⁰ M<sub>☉</sub> (R<sub>d</sub> = 3,0 kpc), hale M<sub>h0</sub> = 1,0 × 10¹⁰ M<sub>☉</sub>/kpc (r<sub>c</sub> = 4,0 kpc). Düz dönme eğrileri, kütleçekimsel mercekleme ve CMB anizotropileriyle birlikte karanlık madde varsayımının temel gözlemsel dayanaklarındandır; değiştirilmiş kütleçekimi önerileri de ayrıca araştırılmaktadır.</p>
+    </section>
+
+    <section class="workshop-response" id="tayf-kaymasi-atolyesi" data-lesson-workshop aria-labelledby="tayf-kaymasi-baslik">
+      <h2 id="tayf-kaymasi-baslik">Aynı gökada tayfında Hα çizgisi ve o dönemin arka plan sıcaklığı ne olur?</h2>
+      <p>Uzak bir gökadanın tayfında, laboratuvar dalga boyu 400,0 nm olan bir referans çizgisi 440,0 nm değerinde gözleniyor (Δλ = +40,0 nm, yani z = 0,10). Aynı gökadanın tayfında durgun dalga boyu 656,28 nm olan hidrojen Hα çizgisi nerede gözlenir ve bu ışığın salındığı anda kozmik mikrodalga arka plan sıcaklığı (bugün T₀ = 2,7255 K) nasıldı?</p>
+      <form>
+        <label for="atolye-cizgi">Aynı gökada tayfında 656,28 nm hidrojen Hα çizgisi nerede gözlenir?</label>
+        <select id="atolye-cizgi" name="cizgi" data-answer-label="656,28 nm hidrojen çizgisinin gözlenen yeri" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="sabit">696,28 nm — her çizgi 40 nm kayar</option>
+          <option value="oransal">721,91 nm — her çizgi %10 oranında kayar</option>
+          <option value="ters">616,28 nm — uzun dalga boyları maviye kayar</option>
+        </select>
+        <label for="atolye-sicaklik">Işığın gökadadan salındığı z = 0,10 döneminde kozmik arka plan sıcaklığı nasıldı?</label>
+        <select id="atolye-sicaklik" name="sicaklik" data-answer-label="z = 0,10 iken kozmik arka plan sıcaklığı" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="ayni">2,73 K olarak aynı kalır</option>
+          <option value="yuksek">3,00 K ile bugünkünden %10 daha sıcaktır</option>
+          <option value="dusuk">2,48 K ile bugünkünden daha soğuktur</option>
+        </select>
+        <label for="atolye-gerekce">Ölçek çarpanı a = 1 / (1 + z) hem gökada tayfındaki dalga boylarını hem de kozmik arka plan fotonlarını nasıl etkiler? Tahminlerini gerekçelendir.</label>
+        <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve modelle karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>Bu gökadanın z = 0,10 koşullarını doğrudan yukarıdaki iki laboratuvarda açıp tablodaki değerleri inceleyebilirsin.</p>
+        <div class="kozmoloji-workshop-actions">
+          <button type="button" class="app-btn-ghost" data-kozmoloji-gorunum="tayf">Tayf kaymasını z = 0,10 örneğinde aç</button>
+          <button type="button" class="app-btn-ghost" data-kozmoloji-gorunum="cmb">Arka plan sıcaklığını z = 0,10 değerinde aç</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Kozmik kırmızıya kayma ve ölçek çarpanı</h3>
+      <p>Işık uzak bir gökadadan bize ulaşana dek uzayın ölçek çarpanı <code>a(t)</code> değerinden bugünkü <code>a₀ = 1</code> değerine büyür. Her fotonun dalga boyu aynı <code>1 / a = 1 + z</code> oranında gerildiği için tayftaki bütün çizgiler eşit bir nanometre farkıyla değil, eşit <code>Δλ / λ₀ = z</code> kesriyle kayar. Yerel evrende (<code>z ≪ 1</code>) bu kayma Hubble–Lemaître bağıntısıyla <code>v = H₀d ≈ cz</code> olarak okunur.</p>
+      <h3>Soğuyan arka plan ışıması ve enerji yoğunluğu</h3>
+      <p>Yaklaşık 380 000 yaşındaki evrende (<code>z ≈ 1090</code>, <code>T ≈ 2974 K</code>) elektronlarla protonlar nötr hidrojen oluşturduğunda fotonlar serbest kaldı. Evren genişledikçe birim eş-hareketli hacimdeki foton sayısı <code>(1 + z)³</code> ile seyrelirken her fotonun enerjisi <code>hc / λ</code> da ayrıca <code>(1 + z)</code> çarpanıyla azaldı. Bu nedenle ışınım enerji yoğunluğu <code>(1 + z)⁴</code>, durgun kütleli maddenin yoğunluğu ise <code>(1 + z)³</code> ile ölçeklenir; kara cisim tayfı biçimini koruyarak <code>T(z) = T₀(1 + z)</code> sıcaklığına soğur.</p>
+      <h3>Dönme eğrileri ve görünmeyen kütle</h3>
+      <p>Dairesel yörüngede <code>v² / r = G M(r) / r²</code> dengesi geçerlidir. Gökadanın parlak yıldız ve gaz diskinin dışında <code>M(r)</code> neredeyse sabit kalsaydı yörünge hızının <code>v ∝ 1 / √r</code> biçiminde düşmesi gerekirdi. Yirmi bir santimetre hidrojen ve optik çizgi ölçümlerinde hızın dış yarıçaplarda düz kalması, görünür diski saran geniş bir karanlık madde halesinin güçlü bir kanıtı sayılır.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>Bir gökada tayfında Ca II K (393,37 nm) çizgisi 39,34 nm kaymışsa Hα (656,28 nm) çizgisi neden 39,34 nm kaymaz?</summary>
+        <p>Uzayın genişlemesi her dalga boyunu sabit bir uzunluk eklemek yerine 1 + z = 1,10 çarpanıyla büyütür. Bu yüzden 393,37 nm çizgisi %10 artışla 39,34 nm kayarken 656,28 nm çizgisi aynı %10 artışla 65,63 nm kayar.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Evrenin ölçek çarpanı a = 0,5 iken (z = 1) ışınım enerji yoğunluğu madde yoğunluğuna göre neden iki kat fazla artmış görünür?</summary>
+        <p>Hem madde parçacıklarının hem de fotonların sayı yoğunluğu hacimle 1 / a³ = 8 katına çıkar. Fotonların dalga boyu yarıya indiği için her bir fotonun enerjisi de 2 kat büyüktür; böylece ışınım enerji yoğunluğu 8 × 2 = 16 katına ulaşır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Karanlık madde halesi olmasaydı (f<sub>hale</sub> = 0) gökadanın dış bölgelerinde yörünge hızı nasıl davranırdı?</summary>
+        <p>Yıldız diskinin büyük bölümü iç birkaç kiloparsekte toplandığı için dış yarıçaplarda içerilen kütle neredeyse sabit kalır ve yörünge hızı v(r) = √(GM / r) uyarınca Kepler düşüşü göstererek azalır.</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="doppler-etkisi.html">Doppler Etkisi</a></li>
+        <li><a href="kara-cisim-isimasi.html">Kara Cisim Işıması</a></li>
+        <li><a href="yildiz-yasam-dongusu.html">Yıldız Yaşam Döngüsü</a></li>
+        <li><a href="gorelilik-uzayzaman.html">Özel Görelilik: Uzay-Zaman Diyagramı</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/">NASA Science · Hubble Sabiti ve Hubble Gerilimi</a></li>
+        <li><a href="https://science.nasa.gov/universe/overview/">NASA Science · Evrenin Kozmik Tarihi ve Yeniden Birleşme</a></li>
+        <li><a href="https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background">ESA · Planck Gözlemevi ve Kozmik Mikrodalga Arka Plan Işıması</a></li>
+        <li><a href="https://www.nobelprize.org/prizes/physics/2006/summary/">Nobel Ödülü 2006 · COBE ile CMB Kara Cisim Tayfı ve Anizotropisi</a></li>
+        <li><a href="https://www.nobelprize.org/prizes/physics/2019/popular-information/">Nobel Ödülü 2019 · Fiziksel Kozmoloji, Arka Plan Işıması ve Karanlık Madde</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    window.LessonModel = (() => {
+      /* KERNEL-BEGIN */
+      const C_KMS = 299792.458;
+      const T_CMB0 = 2.7255;
+      const B_WIEN_NM_K = 2.897771955e6;
+      const H0_PLANCK = 67.4;
+      const H0_LOCAL = 73.0;
+      const G_KPC_MSUN = 4.30091727003628e-6;
+
+      const SPECTRAL_LINES = Object.freeze([
+        Object.freeze({ id: "ca2k", name: "Ca II K", restNm: 393.37 }),
+        Object.freeze({ id: "hbeta", name: "Hβ", restNm: 486.13 }),
+        Object.freeze({ id: "nad", name: "Na D", restNm: 589.29 }),
+        Object.freeze({ id: "halpha", name: "Hα", restNm: 656.28 }),
+      ]);
+
+      const GALAXY_PARAMS = Object.freeze({
+        bulgeMass: 1e10,
+        bulgeScaleKpc: 0.7,
+        diskMass: 5e10,
+        diskScaleKpc: 3.0,
+        haloScaleMassPerKpc: 1e10,
+        haloCoreKpc: 4.0,
+      });
+
+      function shiftedLine(restNm, z) {
+        const stretchFactor = 1 + z;
+        const observedNm = restNm * stretchFactor;
+        const deltaNm = observedNm - restNm;
+        const fractionalShift = deltaNm / restNm;
+        return { restNm, observedNm, deltaNm, fractionalShift, stretchFactor };
+      }
+
+      function redshiftFromLine(restNm, observedNm) {
+        return (observedNm - restNm) / restNm;
+      }
+
+      function hubble(distanceMpc, h0 = 70) {
+        const velocityKms = h0 * distanceMpc;
+        const z = velocityKms / C_KMS;
+        const stretchFactor = 1 + z;
+        const scaleFactor = 1 / stretchFactor;
+        const lines = SPECTRAL_LINES.map((line) => ({
+          ...line,
+          ...shiftedLine(line.restNm, z),
+        }));
+        return { distanceMpc, h0, velocityKms, z, scaleFactor, stretchFactor, lines };
+      }
+
+      function cmb(z) {
+        const stretchFactor = 1 + z;
+        const scaleFactor = 1 / stretchFactor;
+        const temperatureK = T_CMB0 * stretchFactor;
+        const lambdaMaxNm = B_WIEN_NM_K / temperatureK;
+        const lambdaMaxUm = lambdaMaxNm / 1e3;
+        const lambdaMaxMm = lambdaMaxNm / 1e6;
+        const radiationRatio = stretchFactor ** 4;
+        const matterRatio = stretchFactor ** 3;
+        const radiationToMatterFactor = stretchFactor;
+        return {
+          z,
+          scaleFactor,
+          temperatureK,
+          lambdaMaxNm,
+          lambdaMaxUm,
+          lambdaMaxMm,
+          radiationRatio,
+          matterRatio,
+          radiationToMatterFactor,
+        };
+      }
+
+      function galaxy(radiusKpc, haloScale = 1) {
+        const { bulgeMass: mb, bulgeScaleKpc: ab, diskMass: md, diskScaleKpc: rd, haloScaleMassPerKpc: mh0, haloCoreKpc: rc } = GALAXY_PARAMS;
+        const bulgeMass = mb * (radiusKpc ** 2) / ((radiusKpc + ab) ** 2);
+        const x = radiusKpc / rd;
+        const diskMass = md * (1 - (1 + x) * Math.exp(-x));
+        const visibleMass = bulgeMass + diskMass;
+        const unitHaloMass = mh0 * (radiusKpc - rc * Math.atan(radiusKpc / rc));
+        const haloMass = haloScale * unitHaloMass;
+        const totalMass = visibleMass + haloMass;
+        const visibleSpeedKms = Math.sqrt((G_KPC_MSUN * visibleMass) / radiusKpc);
+        const haloOnlySpeedKms = Math.sqrt((G_KPC_MSUN * haloMass) / radiusKpc);
+        const totalSpeedKms = Math.sqrt((G_KPC_MSUN * totalMass) / radiusKpc);
+        const haloFraction = totalMass > 0 ? haloMass / totalMass : 0;
+        return {
+          radiusKpc,
+          haloScale,
+          bulgeMass,
+          diskMass,
+          visibleMass,
+          haloMass,
+          totalMass,
+          visibleSpeedKms,
+          haloOnlySpeedKms,
+          totalSpeedKms,
+          haloFraction,
+        };
+      }
+
+      return Object.freeze({
+        C_KMS,
+        T_CMB0,
+        B_WIEN_NM_K,
+        H0_PLANCK,
+        H0_LOCAL,
+        G_KPC_MSUN,
+        SPECTRAL_LINES,
+        GALAXY_PARAMS,
+        shiftedLine,
+        redshiftFromLine,
+        hubble,
+        cmb,
+        galaxy,
+      });
+      /* KERNEL-END */
+    })();
+
+    const { format: f, mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    const SUPERSCRIPTS = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+    function toSuperscript(intValue) {
+      return String(intValue).replace(/[-0-9]/gu, (ch) => SUPERSCRIPTS[ch] || ch);
+    }
+
+    function formatRatio(value) {
+      if (value >= 1e6) {
+        const exp = Math.floor(Math.log10(value));
+        const mantissa = value / 10 ** exp;
+        return `${f(mantissa, 2)} × 10${toSuperscript(exp)}`;
+      }
+      if (value >= 100) return f(value, 0);
+      return f(value, 2);
+    }
+
+    function formatScaleFactor(a) {
+      if (a >= 0.01) return f(a, 4);
+      const exp = Math.floor(Math.log10(a));
+      const mantissa = a / 10 ** exp;
+      return `${f(mantissa, 2)} × 10${toSuperscript(exp)}`;
+    }
+
+    function formatWienShort(nm) {
+      if (nm >= 5e5) return `${f(nm / 1e6, 3)} mm`;
+      if (nm >= 1e3) return `${f(nm / 1e3, 2)} µm`;
+      return `${f(nm, 1)} nm`;
+    }
+
+    function formatWienDetail(nm) {
+      if (nm >= 5e5) return `${f(nm / 1e6, 3)} mm (${f(nm / 1e3, 1)} µm)`;
+      if (nm >= 1e3) return `${f(nm / 1e3, 2)} µm`;
+      return `${f(nm, 1)} nm (${f(nm / 1e3, 3)} µm)`;
+    }
+
+    const spectrumSvg = document.getElementById("tayf-seridi");
+    function renderSpectrumSvg(result) {
+      const minNm = 370;
+      const maxNm = 800;
+      const left = 84;
+      const right = 662;
+      const width = right - left;
+      const xOf = (nm) => left + ((nm - minNm) / (maxNm - minNm)) * width;
+      const xVisStart = xOf(380);
+      const xVisEnd = xOf(750);
+      const caShift = result.lines[0].deltaNm;
+
+      const svgParts = [
+        `<defs>
+          <linearGradient id="kozmoloji-vis-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.42"/>
+            <stop offset="18%" stop-color="#2563eb" stop-opacity="0.42"/>
+            <stop offset="35%" stop-color="#0d9488" stop-opacity="0.42"/>
+            <stop offset="52%" stop-color="#16a34a" stop-opacity="0.42"/>
+            <stop offset="68%" stop-color="#ca8a04" stop-opacity="0.45"/>
+            <stop offset="85%" stop-color="#dc2626" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.38"/>
+          </linearGradient>
+        </defs>`,
+        `<text x="8" y="42" fill="var(--text)" font-size="12" font-weight="600">Durgun</text>`,
+        `<text x="8" y="56" fill="var(--text-muted)" font-size="11.5">z = 0</text>`,
+        `<text x="8" y="130" fill="var(--text)" font-size="12" font-weight="600">Gözlenen</text>`,
+        `<text x="8" y="144" fill="var(--text-muted)" font-size="11.5">×${f(result.stretchFactor, 4)}</text>`,
+        `<rect x="${left}" y="26" width="${width}" height="34" rx="4" fill="var(--bg-card)" stroke="var(--border-hover)"/>`,
+        `<rect x="${xVisStart.toFixed(1)}" y="27" width="${(xVisEnd - xVisStart).toFixed(1)}" height="32" fill="url(#kozmoloji-vis-grad)"/>`,
+        `<rect x="${left}" y="114" width="${width}" height="34" rx="4" fill="var(--bg-card)" stroke="var(--border-hover)"/>`,
+        `<rect x="${xVisStart.toFixed(1)}" y="115" width="${(xVisEnd - xVisStart).toFixed(1)}" height="32" fill="url(#kozmoloji-vis-grad)"/>`,
+        `<line x1="${xVisEnd.toFixed(1)}" y1="26" x2="${xVisEnd.toFixed(1)}" y2="148" stroke="var(--border-hover)" stroke-dasharray="3 3"/>`,
+        `<text x="${((xVisEnd + right) / 2).toFixed(1)}" y="18" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">KÖ</text>`,
+      ];
+
+      for (const line of result.lines) {
+        const x0 = xOf(line.restNm);
+        const x1 = xOf(line.observedNm);
+        const xFixed = xOf(line.restNm + caShift);
+        svgParts.push(
+          `<text x="${x0.toFixed(1)}" y="19" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">${line.name}</text>`,
+          `<line data-rest-line="${line.id}" x1="${x0.toFixed(2)}" y1="26" x2="${x0.toFixed(2)}" y2="60" stroke="var(--text)" stroke-width="2.4"/>`,
+          `<path d="M ${x0.toFixed(2)} 60 L ${x1.toFixed(2)} 114" stroke="var(--accent)" stroke-width="1.7" fill="none"/>`,
+          `<line x1="${xFixed.toFixed(2)}" y1="114" x2="${xFixed.toFixed(2)}" y2="148" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85"/>`,
+          `<line data-obs-line="${line.id}" data-obs-nm="${line.observedNm.toFixed(3)}" x1="${x1.toFixed(2)}" y1="114" x2="${x1.toFixed(2)}" y2="148" stroke="var(--accent)" stroke-width="2.7"/>`,
+          `<text x="${x1.toFixed(1)}" y="108" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="600">+${f(line.deltaNm, 1)}</text>`
+        );
+      }
+
+      for (let wl = 400; wl <= 800; wl += 50) {
+        const x = xOf(wl);
+        svgParts.push(
+          `<line x1="${x.toFixed(1)}" y1="148" x2="${x.toFixed(1)}" y2="154" stroke="var(--text-muted)"/>`,
+          `<text x="${x.toFixed(1)}" y="170" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">${wl}</text>`
+        );
+      }
+      svgParts.push(`<text x="${((left + right) / 2).toFixed(1)}" y="186" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">Dalga boyu λ (nm)</text>`);
+
+      spectrumSvg.innerHTML = svgParts.join("");
+      spectrumSvg.setAttribute(
+        "aria-label",
+        `z = ${f(result.z, 4)} için tayf çizgileri: ` +
+          result.lines.map((l) => `${l.name} ${f(l.restNm, 2)} nm iken ${f(l.observedNm, 2)} nm`).join(", ")
+      );
+    }
+
+    const cmbPanel = document.getElementById("arka-plan");
+    const cmbPreset = document.getElementById("cmb-preset");
+    const cmbZ = document.getElementById("cmb-z");
+    const CMB_PRESET_VALUES = new Set(["0", "0.1", "1", "9", "1090"]);
+
+    cmbPreset.addEventListener("input", () => {
+      if (cmbPreset.value !== "custom") {
+        cmbZ.value = cmbPreset.value;
+      }
+    });
+    cmbPreset.addEventListener("change", () => {
+      if (cmbPreset.value !== "custom" && cmbZ.value !== cmbPreset.value) {
+        cmbZ.value = cmbPreset.value;
+        cmbZ.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    cmbZ.addEventListener("input", () => {
+      const normalized = String(Number(cmbZ.value));
+      cmbPreset.value = CMB_PRESET_VALUES.has(normalized) ? normalized : "custom";
+    });
+    cmbPanel.querySelector("form").addEventListener("reset", () => {
+      requestAnimationFrame(() => {
+        cmbPreset.value = "1";
+      });
+    });
+
+    mount({
+      "kirmiziya-kayma"({ distance, h0 }) {
+        const r = model.hubble(+distance, +h0);
+        const hAlpha = r.lines[3];
+        const caShift = r.lines[0].deltaNm;
+        renderSpectrumSvg(r);
+        return {
+          readouts: [
+            `${f(r.velocityKms, 1)} km/s`,
+            f(r.z, 4),
+            f(r.scaleFactor, 4),
+            `${f(hAlpha.observedNm, 2)} nm (+${f(hAlpha.deltaNm, 2)} nm)`,
+          ],
+          chart: {
+            labels: r.lines.map((l) => l.name),
+            axis: "Dalga boyu kayması Δλ (nm)",
+            min: 0,
+            series: [
+              { values: r.lines.map((l) => l.deltaNm) },
+              { values: r.lines.map(() => caShift), dashed: true },
+            ],
+          },
+          rows: r.lines.map((l) => [
+            l.name,
+            `${f(l.restNm, 2)} nm`,
+            `${f(l.observedNm, 2)} nm`,
+            `+${f(l.deltaNm, 2)} nm`,
+            f(l.fractionalShift, 4),
+          ]),
+        };
+      },
+
+      "arka-plan"({ z }) {
+        const zVal = +z;
+        const r = model.cmb(zVal);
+        const maxZ = Math.max(1, zVal);
+        const useLog = maxZ > 5;
+        const zGrid = useLog
+          ? Array.from({ length: 9 }, (_, i) => Math.expm1((Math.log1p(maxZ) * i) / 8))
+          : Array.from({ length: 9 }, (_, i) => (maxZ * i) / 8);
+        const gridData = zGrid.map((zv) => model.cmb(zv));
+
+        const epochPairs = [
+          ["Bugün (z = 0)", 0],
+          ["Yakın gökada (z = 0,1)", 0.1],
+          ["Yarı ölçek (z = 1)", 1],
+          ["Erken gökadalar (z = 9)", 9],
+          ["Son saçılma (z = 1090)", 1090],
+        ];
+        if (!epochPairs.some(([, zv]) => Math.abs(zv - zVal) < 1e-6)) {
+          epochPairs.push([`Seçili dönem (z = ${f(zVal, 1)})`, zVal]);
+          epochPairs.sort((a, b) => a[1] - b[1]);
+        }
+
+        return {
+          readouts: [
+            formatScaleFactor(r.scaleFactor),
+            `${f(r.temperatureK, 3)} K`,
+            formatWienDetail(r.lambdaMaxNm),
+            `${formatRatio(r.radiationRatio)} kat · ${formatRatio(r.matterRatio)} kat`,
+          ],
+          chart: {
+            labels: zGrid.map((zv) => `z=${f(zv, zv < 10 ? 1 : 0)}`),
+            axis: useLog ? "log₁₀(Yoğunluk oranı)" : "Yoğunluk oranı (kat)",
+            min: useLog ? 0 : 1,
+            series: [
+              { values: gridData.map((d) => (useLog ? Math.log10(d.radiationRatio) : d.radiationRatio)) },
+              { values: gridData.map((d) => (useLog ? Math.log10(d.matterRatio) : d.matterRatio)), dashed: true },
+            ],
+          },
+          rows: epochPairs.map(([label, zv]) => {
+            const item = model.cmb(zv);
+            return [
+              label,
+              formatScaleFactor(item.scaleFactor),
+              `${f(item.temperatureK, zv < 2 ? 3 : 2)} K`,
+              formatWienShort(item.lambdaMaxNm),
+              `${formatRatio(item.radiationRatio)} · ${formatRatio(item.matterRatio)}`,
+            ];
+          }),
+        };
+      },
+
+      "donme-egrisi"({ radius, halo }) {
+        const rVal = +radius;
+        const hVal = +halo;
+        const current = model.galaxy(rVal, hVal);
+        const radii = Array.from({ length: 30 }, (_, i) => i + 1);
+        const curve = radii.map((rk) => model.galaxy(rk, hVal));
+        const tableRadii = [2, 5, 10, 15, 20, 25, 30];
+        if (!tableRadii.includes(rVal)) {
+          tableRadii.push(rVal);
+          tableRadii.sort((a, b) => a - b);
+        }
+
+        return {
+          readouts: [
+            `${f(current.totalSpeedKms, 2)} km/s`,
+            `${f(current.visibleSpeedKms, 2)} km/s`,
+            `${f(current.totalMass / 1e10, 2)} × 10¹⁰ M☉`,
+            `% ${f(current.haloFraction * 100, 1)}`,
+          ],
+          chart: {
+            labels: radii.map((rk) => `${rk} kpc`),
+            axis: "Yörünge hızı (km/s)",
+            min: 0,
+            max: 300,
+            series: [
+              { values: curve.map((c) => c.totalSpeedKms) },
+              { values: curve.map((c) => c.visibleSpeedKms), dashed: true },
+            ],
+          },
+          rows: tableRadii.map((rk) => {
+            const c = model.galaxy(rk, hVal);
+            return [
+              `${f(rk, 0)} kpc`,
+              `${f(c.visibleSpeedKms, 2)} km/s`,
+              `${f(c.totalSpeedKms, 2)} km/s`,
+              `% ${f(c.haloFraction * 100, 1)}`,
+            ];
+          }),
+        };
+      },
+    });
+
+    const workshop = document.getElementById("tayf-kaymasi-atolyesi");
+    const REF_REST_NM = 400;
+    const REF_OBS_NM = 440;
+    const HALPHA_REST_NM = model.SPECTRAL_LINES[3].restNm;
+
+    window.AcelyaWorkshopResponse.mount(workshop, {
+      compare({ cizgi, sicaklik }) {
+        const z = model.redshiftFromLine(REF_REST_NM, REF_OBS_NM);
+        const hAlpha = model.shiftedLine(HALPHA_REST_NM, z);
+        const cmbState = model.cmb(z);
+        const feedback = [];
+
+        if (cizgi === "oransal" && sicaklik === "yuksek") {
+          feedback.push("İki tahminin de modelle örtüşüyor.");
+        } else {
+          if (cizgi === "sabit") {
+            feedback.push("Tayf çizgisi tahminini oransal çarpanla karşılaştır: 400,0 nm çizgisindeki +40,0 nm kayma %10 gerilme demektir; 656,28 nm çizgisi de %10 gerilerek +65,63 nm kayar ve 721,91 nm değerine ulaşır.");
+          } else if (cizgi === "ters") {
+            feedback.push("Tayf çizgisi tahminini yeniden gözden geçir: uzayın genişlemesi tüm dalga boylarını (1 + z) = 1,10 çarpanıyla kırmızıya doğru uzatır, uzun dalga boylarını maviye kaydırmaz.");
+          }
+          if (sicaklik === "ayni") {
+            feedback.push("Arka plan sıcaklığı tahminini ölçek çarpanıyla karşılaştır: kozmik arka plan fotonları da z = 0,10 döneminden bugüne %10 gerildiği için o dönemde sıcaklık T(z) = T₀(1 + z) ile bugünkünden %10 daha yüksekti.");
+          } else if (sicaklik === "dusuk") {
+            feedback.push("Arka plan sıcaklığı tahmininde yönü ters aldın: geçmişte ölçek çarpanı a = 1 / 1,10 ≈ 0,9091 daha küçüktü; daha sıkışık dalga boyları T(z) = T₀(1 + z) ≈ 3,00 K ile daha sıcak bir arka plan demektir.");
+          }
+        }
+
+        return [
+          {
+            label: "Hα çizgisinin gözlenen yeri",
+            text: `Referans çizgisinden z = 40 / 400 = ${new Intl.NumberFormat("tr", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(z)} (%${f(z * 100, 0)}) bulunur. Hα çizgisi 656,28 × 1,10 = ${f(hAlpha.observedNm, 2)} nm değerinde gözlenir (Δλ = +${f(hAlpha.deltaNm, 2)} nm, oran yine %10).`,
+          },
+          {
+            label: "z = 0,10 iken kozmik arka plan",
+            text: `Salım anında ölçek çarpanı a = ${f(cmbState.scaleFactor, 4)} idi. Arka plan sıcaklığı T(0,10) = 2,7255 × 1,10 = ${f(cmbState.temperatureK, 3)} K (yaklaşık 3,00 K) değerindeydi.`,
+          },
+          {
+            label: "Tahminlerinle karşılaştır",
+            text: feedback.join(" "),
+          },
+        ];
+      },
+    });
+
+    for (const button of workshop.querySelectorAll("[data-kozmoloji-gorunum]")) {
+      button.addEventListener("click", () => {
+        if (button.dataset.kozmolojiGorunum === "tayf") {
+          const panel = document.getElementById("kirmiziya-kayma");
+          const { distance, h0 } = panel.querySelector("form").elements;
+          distance.value = "428.3";
+          h0.value = "70";
+          distance.dispatchEvent(new Event("input", { bubbles: true }));
+          const details = panel.querySelector("details");
+          details.open = true;
+          const row = panel.querySelector("tbody tr:last-child");
+          row.tabIndex = -1;
+          row.focus();
+        } else {
+          const panel = document.getElementById("arka-plan");
+          cmbPreset.value = "0.1";
+          cmbZ.value = "0.1";
+          cmbZ.dispatchEvent(new Event("input", { bubbles: true }));
+          const details = panel.querySelector("details");
+          details.open = true;
+          const row = panel.querySelectorAll("tbody tr")[1];
+          row.tabIndex = -1;
+          row.focus();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

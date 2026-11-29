@@ -1319,6 +1319,32 @@ window.ACELYA_CATALOG = {
       "Endüstriyel melanizm"
     ]
   },
+  "donme-dinamigi-ve-acisal-momentum": {
+    "title": "Dönme Dinamiği ve Açısal Momentum: Yuvarlanma ve Korunum",
+    "tagline": "Ötelemede kütle yeterken dönmede kütlenin eksene uzaklığı da belirleyicidir. Eğik düzlemde kaymadan yuvarlanma yarışını, dış tork sıfırken L korunumunu ve eş eksenli disk kenetlenmesindeki enerji kaybını üç laboratuvarda ölçün.",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 35,
+    "glossary": [
+      "Eylemsizlik momenti (I)",
+      "Şekil katsayısı (c)",
+      "Açısal momentum (L)",
+      "Kaymadan yuvarlanma",
+      "İç mekanik iş",
+      "Azaltılmış kütle (μred)",
+      "Paralel eksen teoremi"
+    ],
+    "workshop": {
+      "anchor": "yuvarlanma-yarisi-atolyesi",
+      "title": "Eşit kütleli ve eşit yarıçaplı silindir ile halka yarışında ne olur?",
+      "summary": "Eşit kütleli silindir ile halkayı aynı eğik düzlemde yarıştırıp hangisinin önce varacağını ve alt uçta toplam kinetik enerjilerin eşit olup olmadığını tahmin et.",
+      "concepts": [
+        "Kaymadan yuvarlanma",
+        "Eylemsizlik momenti",
+        "Enerji paylaşımı"
+      ]
+    }
+  },
   "doppler-etkisi": {
     "title": "Doppler Etkisi: Sirenden Yıldızlara",
     "tagline": "Geçen ambulansın perdesi neden düşer, ses üstü bir jet neden önce sessiz gelip sonra patlamayla duyulur? Tepeleri say, frekansı ölç; aynı ilkenin başka güneşlerin gezegenlerini nasıl bulduğunu gör.",
@@ -1557,6 +1583,32 @@ window.ACELYA_CATALOG = {
       "Optik aktiflik"
     ]
   },
+  "elektromanyetik-induksiyon": {
+    "title": "Elektromanyetik İndüksiyon: Değişen Akının Doğurduğu Akım",
+    "tagline": "Durgun bir mıknatıs telde kıpırtı yaratmaz; gerilimi doğuran yalnızca manyetik akının zamanla değişmesidir. Çerçevede, frenlenen çubukta ve dönen sarımda akıyı, EMK yönünü ve güç bütçesini ölçün.",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 35,
+    "glossary": [
+      "Manyetik akı (ΦB)",
+      "İndüksiyon EMK'si (ℰ)",
+      "Lenz kuralı",
+      "Hareket EMK'si",
+      "Girdap akımları",
+      "Etkin (RMS) gerilim",
+      "Öz-indüktans (L)"
+    ],
+    "workshop": {
+      "anchor": "cerceve-akisi-atolyesi",
+      "title": "Akı en büyükken akım ne olur, çekme hızı ikiye katlanınca ısınma gücü kaç kat artar?",
+      "summary": "Çerçeve manyetik alanın tam içindeyken akımın ne olacağını ve çekme hızı ikiye katlanınca ısınma gücünün kaç kat artacağını tahmin edip ölçümlerle karşılaştır.",
+      "concepts": [
+        "Manyetik akı",
+        "Faraday–Lenz",
+        "Isınma gücü"
+      ]
+    }
+  },
   "elektronik-devre": {
     "title": "Geçici Rejim: Kondansatör Neden Bir Anda Dolmaz?",
     "tagline": "Anahtar çevrildiği an devre yeni dengesine sıçrayamaz; τ ölçeğinde üstel olarak ya da salınarak varır. Leyden şişesinden defibrilatöre, 555 zamanlayıcısından osiloskoba aynı birkaç denklem.",
@@ -1774,6 +1826,32 @@ window.ACELYA_CATALOG = {
       "Kararlı durum",
       "Michaelis–Menten atılımı"
     ]
+  },
+  "faz-diyagramlari-ve-hal-degisimleri": {
+    "title": "Faz Diyagramları: Gizli Isıdan Üçlü Noktaya",
+    "tagline": "Buz erirken ve su kaynarken termometre neden yerinde sayar, kuru buz neden hiç ıslatmadan kaybolur? Gizli ısı platolarını, basınca bağlı kaynama noktasını ve üçlü noktanın koyduğu sınırı birlikte inceleyin.",
+    "field": "Kimya",
+    "level": "Lise–Lisans",
+    "minutes": 30,
+    "glossary": [
+      "Gizli ısı (ΔH)",
+      "Duyulur ısı",
+      "Denge buhar basıncı",
+      "Üçlü nokta",
+      "Kritik nokta",
+      "Süperkritik akışkan",
+      "Süblimleşme"
+    ],
+    "workshop": {
+      "anchor": "erime-buharlasma-atolyesi",
+      "title": "Erime platosu mu daha uzun sürer, kaynama platosu mu?",
+      "summary": "Sabit güçle ısıtılan buzda erime platosunun mu yoksa kaynama platosunun mu daha uzun süreceğini tahmin et ve gizli ısı oranıyla doğrula.",
+      "concepts": [
+        "Gizli ısı",
+        "Erime platosu",
+        "Kaynama platosu"
+      ]
+    }
   },
   "felsefi-dusunce-deneyleri": {
     "title": "Felsefi Düşünce Deneyleri: Hayal Edilen Durum, Gerçek Sorun",
@@ -3092,6 +3170,32 @@ window.ACELYA_CATALOG = {
       ]
     }
   },
+  "kozmoloji-ve-evrenin-genislemesi": {
+    "title": "Kozmoloji: Kırmızıya Kayma ve Kozmik Arka Plan",
+    "tagline": "Bir gökadanın ışığı bize varana dek uzayın kendisi gerilir. Tayf çizgilerindeki oransal kaymayı, kozmik arka planın soğumasını ve karanlık madde halesinin izini üç laboratuvarda birleştirin.",
+    "field": "Yer ve Uzay",
+    "level": "Lise–Lisans",
+    "minutes": 30,
+    "glossary": [
+      "Ölçek çarpanı (a)",
+      "Kozmolojik kırmızıya kayma (z)",
+      "Hubble sabiti (H₀)",
+      "Megaparsek (Mpc)",
+      "Kozmik mikrodalga arka plan ışıması (CMB)",
+      "Son saçılma yüzeyi (yeniden birleşme)",
+      "Karanlık madde halesi"
+    ],
+    "workshop": {
+      "anchor": "tayf-kaymasi-atolyesi",
+      "title": "Aynı gökada tayfında Hα çizgisi ve o dönemin arka plan sıcaklığı ne olur?",
+      "summary": "Aynı gökada tayfında Hα çizgisinin nereye kayacağını ve o dönemin arka plan sıcaklığının nasıl değişeceğini tahmin edip ölçümlerle karşılaştır.",
+      "concepts": [
+        "Kırmızıya kayma",
+        "Hα çizgisi",
+        "CMB sıcaklığı"
+      ]
+    }
+  },
   "kristal-yapilar": {
     "title": "Kristal Yapılar: Küre İstiflerinden X Işını Desenlerine",
     "tagline": "Bir milimetrelik tuz kristali, aynı küçük kutunun milyarlarca milyar kez tekrarıdır. Küreleri istifle, düzlemleri çiz, X ışınlarının yansıdığı açıları ölç: atomları görmeden dizilişlerini böyle okuruz.",
@@ -3116,6 +3220,32 @@ window.ACELYA_CATALOG = {
         "Komşu kabuğu",
         "Koordinasyon sayısı",
         "Sıkı istif"
+      ]
+    }
+  },
+  "kromatografi-ve-ayirma-yontemleri": {
+    "title": "Kromatografi: Tutunma, Seçicilik ve Piklerin Yarışı",
+    "tagline": "Bir yaprak özütündeki gizli pigmentlerden ayna görüntüsü ilaç izomerlerine kadar karışımlar nasıl ayrılır? TLC'de R_f dengesini, kolonda teorik plaka sayısını ve Purnell denklemini birlikte sınayın.",
+    "field": "Kimya",
+    "level": "Lise–Lisans",
+    "minutes": 30,
+    "glossary": [
+      "Sabit ve hareketli faz",
+      "Tutunma faktörü (k)",
+      "Gecikme faktörü (R_f)",
+      "Ölü süre (t_M)",
+      "Teorik plaka sayısı (N)",
+      "Seçicilik faktörü (α)",
+      "Pik çözünürlüğü (R_s)"
+    ],
+    "workshop": {
+      "anchor": "kolon-cozunurluk-atolyesi",
+      "title": "Kolonu iki kat uzatmak Rs = 1,50 tam ayrımına yeter mi?",
+      "summary": "Kolonu iki kat uzatmanın çözünürlüğü R_s = 1,50 tam ayrımına yetip yetmeyeceğini tahmin et ve plaka sayısı–çözünürlük ilişkisini ölç.",
+      "concepts": [
+        "Çözünürlük",
+        "Plaka sayısı",
+        "Kolon boyu"
       ]
     }
   },

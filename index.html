@@ -919,6 +919,7 @@
             { href: "is-enerji.html", label: "İş–Enerji", sub: "Mekanik" },
             { href: "momentum-itme-ve-carpismalar.html", label: "Momentum, İtme ve Çarpışmalar", sub: "Mekanik", keywords: "momentum impuls itme kuvvet zaman esnek esnek olmayan çarpışma korunum" },
             { href: "dairesel-hareket.html", label: "Dairesel Hareket", sub: "Mekanik" },
+            { href: "donme-dinamigi-ve-acisal-momentum.html", label: "Dönme Dinamiği ve Açısal Momentum", sub: "Mekanik", keywords: "eylemsizlik momenti yuvarlanma açısal momentum korunum kenetlenme tork" },
             { href: "tork-denge.html", label: "Tork ve Denge", sub: "Mekanik" },
             { href: "basit-makineler.html", label: "Basit Makineler", sub: "Mekanik" },
             { href: "yay-kutle.html", label: "Yay–Kütle (SHM)", sub: "Mekanik" },
@@ -947,6 +948,7 @@
             { href: "elektronik-devre.html", label: "RC, RL ve RLC Devreleri", sub: "Elektrik ve Manyetizma" },
             { href: "manyetik-alan.html", label: "Manyetik Alan", sub: "Elektrik ve Manyetizma" },
             { href: "lorentz-kuvveti.html", label: "Lorentz Kuvveti", sub: "Elektrik ve Manyetizma" },
+            { href: "elektromanyetik-induksiyon.html", label: "Elektromanyetik İndüksiyon", sub: "Elektrik ve Manyetizma", keywords: "faraday lenz manyetik akı emk hareket emk jeneratör girdap" },
             { href: "alternatif-akim.html", label: "Alternatif Akım", sub: "Elektrik ve Manyetizma" },
             { href: "maxwell-denklemleri-ve-alanlar.html", label: "Maxwell Denklemleri ve Alanlar", sub: "Elektrik ve Manyetizma", keywords: "elektrik manyetik alan akı dolaşım indüksiyon elektromanyetik dalga" },
             { href: "fotoelektrik.html", label: "Fotoelektrik", sub: "Modern Fizik" },
@@ -979,6 +981,7 @@
             { href: "kepler-yasalari.html", label: "Kepler Yasaları", sub: "Uzay" },
             { href: "takimyildiz-haritasi.html", label: "Takımyıldız Haritası", sub: "Uzay" },
             { href: "yildiz-yasam-dongusu.html", label: "Yıldız Yaşam Döngüsü", sub: "Uzay" },
+            { href: "kozmoloji-ve-evrenin-genislemesi.html", label: "Kozmoloji ve Evrenin Genişlemesi", sub: "Uzay", keywords: "kırmızıya kayma hubble genişleme cmb karanlık madde" },
           ],
         },
         {
@@ -996,6 +999,7 @@
             { href: "mol-ve-stokiyometri.html", label: "Mol ve Stokiyometri", keywords: "önşart mol avogadro molar kütle formül sınırlayıcı bileşen verim derişim seyreltme" },
             { href: "denklem-denklestirme.html", label: "Denklem Denkleştirme" },
             { href: "termokimya-ve-hess-yasasi.html", label: "Termokimya ve Hess Yasası" },
+            { href: "faz-diyagramlari-ve-hal-degisimleri.html", label: "Faz Diyagramları ve Hâl Değişimleri", keywords: "gizli ısı clapeyron üçlü nokta süblimleşme kaynama erime" },
             { href: "kimyasal-kinetik.html", label: "Kimyasal Kinetik" },
             { href: "kimyasal-denge-ve-gibbs-enerjisi.html", label: "Kimyasal Denge ve Gibbs Enerjisi", keywords: "denge sabiti tepkime bölümü gibbs enerji Q K etkinlik" },
             { href: "cozeltiler-ve-koligatif-ozellikler.html", label: "Çözeltiler ve Koligatif Özellikler" },
@@ -1003,6 +1007,7 @@
             { href: "ph-indikator.html", label: "pH & İndikatörler" },
             { href: "elektrokimya.html", label: "Elektrokimya" },
             { href: "spektroskopi-beer-lambert.html", label: "Spektroskopi ve Beer–Lambert" },
+            { href: "kromatografi-ve-ayirma-yontemleri.html", label: "Kromatografi ve Ayırma Yöntemleri", keywords: "kolon rf tutulma çözücü polaritesi ayırma" },
             { href: "organik-kimya-ve-izomeri.html", label: "Organik Kimya ve İzomeri" },
           ],
         },
@@ -1268,9 +1273,38 @@
       history.scrollRestoration = "manual";
 
       const totalPages = MENU.reduce((n, c) => n + c.items.length, 0);
-      document.getElementById("statsBar").innerHTML =
-        `<span class="stat"><strong>${totalPages}</strong> sayfa</span>` +
-        `<span class="stat"><strong>${MENU.length}</strong> kategori</span>`;
+      const totalWorkshops = Object.values(window.ACELYA_CATALOG || {}).filter((info) => info?.workshop).length;
+      const totalRoutes = (window.ACELYA_YOLLAR?.yollar || []).length;
+
+      function readCompletedSet() {
+        const readObj = (key) => {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key));
+            return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+          } catch (_) {
+            return null;
+          }
+        };
+        const current = readObj("acelya-ders-ilerleme-v2");
+        const entries = current
+          ? Object.entries(current)
+          : ["acelya-yol-ilerleme-v1", "acelya-atlas-progress-v1"].flatMap((key) => Object.entries(readObj(key) || {}));
+        return new Set(entries.filter(([, done]) => done).map(([slug]) => slug));
+      }
+
+      let completedSlugs = readCompletedSet();
+
+      function renderStatsBar() {
+        const validSlugs = new Set(MENU.flatMap((c) => c.items.map((item) => String(item.href || "").replace(/\.html$/, ""))));
+        const doneCount = [...completedSlugs].filter((slug) => validSlugs.has(slug)).length;
+        document.getElementById("statsBar").innerHTML =
+          `<span class="stat"><strong>${totalPages}</strong> sayfa</span>` +
+          `<span class="stat"><strong>${MENU.length}</strong> kategori</span>` +
+          (totalWorkshops ? `<span class="stat"><strong>${totalWorkshops}</strong> atölye</span>` : "") +
+          (totalRoutes ? `<span class="stat"><strong>${totalRoutes}</strong> yol</span>` : "") +
+          (doneCount ? `<span class="stat"><strong>${doneCount}</strong> tamamlandı</span>` : "");
+      }
+      renderStatsBar();
 
       function catalogInfo(item) {
         const slug = String(item.href || "").replace(/\.html$/, "");
@@ -1426,9 +1460,15 @@
             continue;
           }
           a.href = item.href;
+          const slug = String(item.href || "").replace(/\.html$/, "");
           const info = catalogInfo(item);
           const metaParts = info
-            ? [info.level, info.minutes ? `~${info.minutes} dk` : ""]
+            ? [
+                info.level,
+                info.minutes ? `~${info.minutes} dk` : "",
+                info.workshop ? "Atölyeli" : "",
+                completedSlugs.has(slug) ? "Tamamlandı" : "",
+              ]
             : [item.level, item.duration];
           const meta = metaParts.filter(Boolean).join(" · ");
           const teaser = info?.tagline
@@ -1539,12 +1579,31 @@
       }
 
       window.addEventListener("pagehide", rememberMenu);
+      window.addEventListener("storage", (event) => {
+        if (event.key === null || event.key === "acelya-ders-ilerleme-v2") {
+          completedSlugs = readCompletedSet();
+          renderStatsBar();
+          renderMenu();
+        }
+      });
       window.addEventListener("pageshow", () => {
+        const latestCompleted = readCompletedSet();
+        const progressChanged = latestCompleted.size !== completedSlugs.size ||
+          [...latestCompleted].some((slug) => !completedSlugs.has(slug));
+        if (progressChanged) {
+          completedSlugs = latestCompleted;
+          renderStatsBar();
+        }
         const menu = history.state?.acelyaMenu;
-        if (!menu) return;
+        if (!menu) {
+          if (progressChanged) renderMenu();
+          return;
+        }
         if (searchInput.value !== menu.query || activeCategory !== menu.category) {
           searchInput.value = menu.query;
           setCategory(menu.category);
+        } else if (progressChanged) {
+          renderMenu();
         }
         window.scrollTo(0, menu.scrollTop);
         if (menu.openedCardHref) {

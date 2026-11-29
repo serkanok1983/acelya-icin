@@ -182,6 +182,13 @@ referansla kalibre etmenin etkisini ayrı ayrı sınayabilirsin. Sosyal Psikoloj
 ise çizgileri ayırt etmek güçleştiğinde çoğunluğa katılma oranının sesli ve gizli
 oylamada nasıl değişeceğini tahmin edip kurgusal çalışmanın oylarını sayabilirsin.
 
+Dönme Dinamiği’nde eşit kütleli silindir ile halkayı aynı eğik düzlemde
+yarıştırabilirsin. Elektromanyetik İndüksiyon’da çerçeve alanın tam içindeyken
+akımın kesilip kesilmediğini ve hız ikiye katlanınca ısınma gücünü sınayabilirsin.
+Faz Diyagramları’nda erime ve kaynama platolarının süre oranını, Kromatografi’de
+kolonu uzatmanın çözünürlüğe yetip yetmeyeceğini, Kozmoloji’de ise aynı gökada
+tayfında Hα kaymasını ve arka plan sıcaklığını tahmin edebilirsin.
+
 Kaydettiğin yanıtlar kullandığın tarayıcıda tutulur.
 
 Ortak kabuk (`shared/app.js`, `shared/theme.css`) üst çubuğu, temayı,

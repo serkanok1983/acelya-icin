@@ -86,6 +86,8 @@ try {
     ["Bir görüntü neyi kanıtlar?", "bir-goruntu-neyi-kanitlar"],
     ["okul radyosu", "oylari-sayinca-neyi-ogreniriz"],
     ["kalibrasyon bellek", "tekrar-ne-zaman-daha-guclu-kanit-saglar"],
+    ["darboğaz kuyruk", "sistemi-nerede-hizlandirirsin"],
+    ["mozaik filtre", "goz-ve-olcum-araci-neyi-secer"],
   ]) {
     await page.goto(url("index.html"));
     await page.getByRole("searchbox").fill(query);

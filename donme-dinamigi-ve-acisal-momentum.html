@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dönme Dinamiği ve Açısal Momentum: Eylemsizlik, Yuvarlanma ve Korunum</title>
+  <meta name="description" content="Kütlenin dönme eksenine göre dağılımı hareketi nasıl belirler? Eğik düzlemde kaymadan yuvarlanma yarışını, dış tork sıfırken açısal momentumun korunumunu ve eş eksenli disklerin kenetlenmesini üç laboratuvarda inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <style>
+    body.app-page .lesson canvas {
+      height: clamp(250px, 34vw, 305px);
+      touch-action: pan-y;
+    }
+    .lesson-controls .lesson-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .lesson-controls .lesson-btn-row button {
+      flex: 1 1 135px;
+    }
+    .lesson-status {
+      margin: 0 0 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border-inline-start: 3px solid var(--accent);
+      background: var(--bg-input);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+    .workshop-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      body.app-page .lesson canvas {
+        height: 360px;
+      }
+    }
+  </style>
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="donme-dinamigi-ve-acisal-momentum">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Dönme Dinamiği ve Açısal Momentum: Eylemsizlik, Yuvarlanma ve Korunum</h1>
+      <p>Öteleme hareketinde yalnız toplam kütle önemliyken dönme hareketinde kütlenin eksenden ne kadar uzağa yayıldığı belirleyicidir. Eğik düzlemde kaymadan yuvarlanmayı, dış tork sıfırken kollarını toplayan dönen sistemdeki iç işi ve eş eksenli iki diskin kenetlenmesini üç ayrı deneyle inceleyin.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#yuvarlanma">Kaymadan yuvarlanma yarışı</a>
+      <a href="#korunum">Açısal momentumun korunumu</a>
+      <a href="#kenetlenme">Eş eksenli disklerin kenetlenmesi</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="yuvarlanma" class="lesson-lab" aria-labelledby="yuvarlanma-title">
+      <h2 id="yuvarlanma-title">Eğik düzlemde kaymadan yuvarlanma yarışı</h2>
+      <p>Durgunluktan serbest bırakılan cisimler aynı yükseklikten iner; ancak şekil katsayısı c = I/(mR²) büyüdükçe potansiyel enerjinin daha büyük bir payı dönmeye gider. Kütle m ve yarıçap R sürgülerini oynatarak ivme ile varış süresinin değişip değişmediğini sınayın.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls" id="yuvarlanma-form">
+          <div>
+            <label for="yuvarlanma-body">İncelenen cisim</label>
+            <select name="body" id="yuvarlanma-body">
+              <option value="sphere" selected>İçi dolu küre (c = 2/5 = 0,40)</option>
+              <option value="cylinder">İçi dolu silindir / disk (c = 1/2 = 0,50)</option>
+              <option value="ring">İnce halka (c = 1,00)</option>
+              <option value="block">Sürtünmesiz kayan blok (c = 0)</option>
+            </select>
+          </div>
+          <div>
+            <label for="yuvarlanma-length">Eğik düzlem uzunluğu L</label>
+            <span data-setting="length" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="length" id="yuvarlanma-length" min="1" max="10" step="0.5" value="4">
+          </div>
+          <div>
+            <label for="yuvarlanma-angle">Eğim açısı θ</label>
+            <span data-setting="angle" data-unit="°" aria-hidden="true"></span>
+            <input type="range" name="angle" id="yuvarlanma-angle" min="5" max="45" step="1" value="20">
+          </div>
+          <div>
+            <label for="yuvarlanma-mass">Kütle m</label>
+            <span data-setting="mass" data-unit="kg" aria-hidden="true"></span>
+            <input type="range" name="mass" id="yuvarlanma-mass" min="0.5" max="10" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="yuvarlanma-radius">Dış yarıçap R</label>
+            <span data-setting="radius" data-unit="m" aria-hidden="true"></span>
+            <input type="range" name="radius" id="yuvarlanma-radius" min="0.05" max="0.5" step="0.05" value="0.15">
+          </div>
+          <div class="lesson-btn-row">
+            <button type="button" class="app-btn-primary" id="yuvarlanma-play">Yarışı oynat</button>
+            <button type="reset" class="app-btn-ghost" id="yuvarlanma-reset">Başlangıç değerleri</button>
+          </div>
+        </form>
+        <div class="lesson-output">
+          <dl id="yuvarlanma-olcumleri" class="lesson-metrics" aria-label="Kaymadan yuvarlanma ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Doğrusal ivme a</dt><dd id="yuvarlanma-a" data-result>—</dd></div>
+            <div><dt>Alt uç öteleme hızı v</dt><dd id="yuvarlanma-v" data-result>—</dd></div>
+            <div><dt>Varış süresi t</dt><dd id="yuvarlanma-t" data-result>—</dd></div>
+            <div><dt>Öteleme / dönme K</dt><dd id="yuvarlanma-k" data-result>—</dd></div>
+            <div><dt>Enerji payı (öte. / dön.)</dt><dd id="yuvarlanma-pay" data-result>—</dd></div>
+            <div><dt>Kaymama sınırı μ<sub>s,min</sub></dt><dd id="yuvarlanma-mu" data-result>—</dd></div>
+          </dl>
+          <p class="lesson-status" id="yuvarlanma-ozet" role="status"></p>
+          <figure>
+            <canvas id="yuvarlanma-canvas" role="img" aria-label="Eğik düzlemde dört cismin konum karşılaştırması ve alt uçta öteleme ile dönme kinetik enerjisi paylaşımı"></canvas>
+            <figcaption>Solda eğik düzlem ve seçili cisim, sağda dört cismin anlık yarış konumu ile alt uçtaki öteleme (turkuaz) ve dönme (mor) enerji payları gösterilir.</figcaption>
+          </figure>
+          <details class="lesson-data" id="yuvarlanma-detay">
+            <summary>Veri tablosu (dört cisim ve RK4 sayısal doğrulama)</summary>
+            <table aria-label="Eğik düzlemde dört cismin karşılaştırması">
+              <thead>
+                <tr>
+                  <th scope="col">Cisim</th>
+                  <th scope="col">İvme a</th>
+                  <th scope="col">Varış t (kuram / RK4)</th>
+                  <th scope="col">Alt uç v</th>
+                  <th scope="col">K<sub>öte</sub> + K<sub>dön</sub></th>
+                  <th scope="col">μ<sub>s,min</sub></th>
+                </tr>
+              </thead>
+              <tbody id="yuvarlanma-tbody"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Rijit homojen cisim, kaymadan saf yuvarlanma (v = ωR), hava direnci ve yuvarlanma direnci yok; g = 9,81 m/s². Yüzeyin statik sürtünme katsayısı μ<sub>s</sub> &lt; μ<sub>s,min</sub> olursa cisim hem kayar hem döner ve mekanik enerji korunmaz.</p>
+    </section>
+
+    <section class="workshop-response" id="yuvarlanma-yarisi-atolyesi" data-lesson-workshop aria-labelledby="yuvarlanma-yarisi-baslik">
+      <h2 id="yuvarlanma-yarisi-baslik">Eşit kütleli ve eşit yarıçaplı silindir ile halka yarışında ne olur?</h2>
+      <p>Kütleleri eşit (m = 2 kg) ve dış yarıçapları eşit (R = 0,15 m) içi dolu bir silindir (c = 0,5) ile ince bir halka (c = 1,0), 30° eğimli ve 4 m uzunluğundaki bir düzlemin tepesinden aynı anda durgunluktan serbest bırakılıyor. İki cisim de kaymadan yuvarlanıyor (g = 9,81 m/s²).</p>
+      <form>
+        <label for="yarisi-varis">Eğik düzlemin alt ucuna hangi cisim daha önce varır?</label>
+        <select id="yarisi-varis" name="varis" data-answer-label="Alt uca ilk varan cisim" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="silindir">İçi dolu silindir daha önce varır</option>
+          <option value="halka">İnce halka daha önce varır</option>
+          <option value="esit">Kütle ve yarıçap eşit olduğu için aynı anda varırlar</option>
+        </select>
+        <label for="yarisi-enerji">Alt uca vardıklarında iki cismin toplam kinetik enerjileri (öteleme + dönme) nasıl karşılaştırılır?</label>
+        <select id="yarisi-enerji" name="enerji" data-answer-label="Alt uçta toplam kinetik enerji" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="silindir">Silindirin toplam kinetik enerjisi daha büyüktür</option>
+          <option value="halka">Halkanın toplam kinetik enerjisi daha büyüktür</option>
+          <option value="esit">İkisinin toplam kinetik enerjisi eşittir</option>
+        </select>
+        <label for="yarisi-gerekce">Kütlenin eksene göre dağılımını ve potansiyel enerjinin nasıl paylaştığını düşünerek iki tahminini açıkla.</label>
+        <textarea id="yarisi-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve yarışı karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <p>İki cismi aynı eğik düzlem ayarlarıyla (L = 4 m, θ = 30°, m = 2 kg, R = 0,15 m) laboratuvarda açıp ölçümleri ve enerji paylaşımını doğrudan karşılaştırabilirsin.</p>
+        <div class="workshop-actions-row">
+          <button type="button" class="app-btn-ghost" data-yuvarlanma-cisim="cylinder">Silindiri eğik düzlemde aç</button>
+          <button type="button" class="app-btn-ghost" data-yuvarlanma-cisim="ring">Halkayı eğik düzlemde aç</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="korunum" class="lesson-lab" aria-labelledby="korunum-title">
+      <h2 id="korunum-title">Dış tork sıfırken açısal momentumun korunumu</h2>
+      <p>Sürtünmesiz yataklar üzerinde dönen bir taburedeki gözlemci veya buz patencisi, elindeki ağırlıkları merkeze yaklaştırıp uzaklaştırarak eylemsizlik momentini I₁ değerinden I₂ değerine değiştirir. Merkeze yönelik çekme kuvveti dönme ekseninden geçtiği için dış tork sıfırdır; L sabit kalırken dönme kinetik enerjisinin neden değiştiğini inceleyin.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls" id="korunum-form">
+          <div>
+            <label for="korunum-i1">İlk eylemsizlik momenti I₁</label>
+            <span data-setting="i1" data-unit="kg·m²" aria-hidden="true"></span>
+            <input type="range" name="i1" id="korunum-i1" min="1" max="6" step="0.2" value="3.6">
+          </div>
+          <div>
+            <label for="korunum-w1">İlk açısal sürat ω₁</label>
+            <span data-setting="w1" data-unit="rad/s" aria-hidden="true"></span>
+            <input type="range" name="w1" id="korunum-w1" min="1" max="12" step="0.5" value="4">
+          </div>
+          <div>
+            <label for="korunum-i2">Son eylemsizlik momenti I₂</label>
+            <span data-setting="i2" data-unit="kg·m²" aria-hidden="true"></span>
+            <input type="range" name="i2" id="korunum-i2" min="0.6" max="6" step="0.2" value="1.2">
+          </div>
+          <div class="lesson-btn-row">
+            <button type="button" class="app-btn-primary" id="korunum-play">Geçişi canlandır</button>
+            <button type="reset" class="app-btn-ghost" id="korunum-reset">Başlangıç değerleri</button>
+          </div>
+        </form>
+        <div class="lesson-output">
+          <dl id="korunum-olcumleri" class="lesson-metrics" aria-label="Açısal momentum korunumu ölçümleri" aria-live="polite">
+            <div><dt>Korunan açısal momentum L</dt><dd id="korunum-l" data-result>—</dd></div>
+            <div><dt>Son açısal sürat ω₂</dt><dd id="korunum-w2" data-result>—</dd></div>
+            <div><dt>İlk dönme enerjisi K₁</dt><dd id="korunum-k1" data-result>—</dd></div>
+            <div><dt>Son dönme enerjisi K₂</dt><dd id="korunum-k2" data-result>—</dd></div>
+            <div><dt>İç mekanik iş W<sub>iç</sub> = K₂ − K₁</dt><dd id="korunum-w" data-result>—</dd></div>
+            <div><dt>Çarpan I₁ / I₂</dt><dd id="korunum-oran" data-result>—</dd></div>
+          </dl>
+          <p class="lesson-status" id="korunum-ozet" role="status"></p>
+          <figure>
+            <canvas id="korunum-canvas" role="img" aria-label="Dönen kütlelerin yarıçap değişimi ve I, ω, L, K büyüklüklerinin ilk ve son durum karşılaştırması"></canvas>
+            <figcaption>Solda dönme eksenine göre ilk (kesikli) ve son (dolu) kütle yörüngeleri ile radyal çekme kuvvetleri; sağda I, ω, korunan L ve K karşılaştırması yer alır.</figcaption>
+          </figure>
+          <details class="lesson-data" id="korunum-detay">
+            <summary>Veri tablosu (ara adımlar ve radyal iş integrali)</summary>
+            <table aria-label="Eylemsizlik momenti değişirken açısal hız ve enerji adımları">
+              <thead>
+                <tr>
+                  <th scope="col">Eylemsizlik I</th>
+                  <th scope="col">Açısal sürat ω</th>
+                  <th scope="col">Momentum L</th>
+                  <th scope="col">Enerji K</th>
+                  <th scope="col">W<sub>iç</sub> (kuram / integral)</th>
+                </tr>
+              </thead>
+              <tbody id="korunum-tbody"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Sabit düşey asal eksen, yatak sürtünmesi ve hava direnci yok (Στ<sub>dış</sub> = 0). Sayısal iş sütunu, I₀ = 0,40 kg·m² gövde ve toplam 4 kg simetrik dambıl eşdeğeri için −∫ F<sub>r</sub>(r) dr integralini hesaplar; sonuç seçilen kütle ayrıştırmasından bağımsız olarak K₂ − K₁ değerine eşittir.</p>
+    </section>
+
+    <section id="kenetlenme" class="lesson-lab" aria-labelledby="kenetlenme-title">
+      <h2 id="kenetlenme-title">Eş eksenli iki diskin kenetlenmesi (açısal çarpışma)</h2>
+      <p>Aynı mil üzerinde serbestçe dönen üst disk (I₁, ω₁), alt diskin (I₂, ω₂) üzerine bırakılıyor. Yüzeyler arasındaki kinetik sürtünme bir iç tork çifti oluşturur (τ₁ = −τ₂): toplam açısal momentum korunurken bağıl kayma bitene kadar mekanik enerjinin bir bölümü ısıya dönüşür. Zıt yönlü dönüş için ω₂ değerini negatif seçin.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls" id="kenetlenme-form">
+          <div>
+            <label for="kenetlenme-i1">Üst disk eylemsizliği I₁</label>
+            <span data-setting="i1" data-unit="kg·m²" aria-hidden="true"></span>
+            <input type="range" name="i1" id="kenetlenme-i1" min="0.5" max="5" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="kenetlenme-w1">Üst disk ilk hızı ω₁</label>
+            <span data-setting="w1" data-unit="rad/s" aria-hidden="true"></span>
+            <input type="range" name="w1" id="kenetlenme-w1" min="-15" max="15" step="1" value="10">
+          </div>
+          <div>
+            <label for="kenetlenme-i2">Alt disk eylemsizliği I₂</label>
+            <span data-setting="i2" data-unit="kg·m²" aria-hidden="true"></span>
+            <input type="range" name="i2" id="kenetlenme-i2" min="0.5" max="5" step="0.5" value="3">
+          </div>
+          <div>
+            <label for="kenetlenme-w2">Alt disk ilk hızı ω₂</label>
+            <span data-setting="w2" data-unit="rad/s" aria-hidden="true"></span>
+            <input type="range" name="w2" id="kenetlenme-w2" min="-15" max="15" step="1" value="-5">
+          </div>
+          <div class="lesson-btn-row">
+            <button type="button" class="app-btn-primary" id="kenetlenme-play">Kenetlenmeyi canlandır</button>
+            <button type="reset" class="app-btn-ghost" id="kenetlenme-reset">Başlangıç değerleri</button>
+          </div>
+        </form>
+        <div class="lesson-output">
+          <dl id="kenetlenme-olcumleri" class="lesson-metrics" aria-label="Eş eksenli disk kenetlenmesi ölçümleri" aria-live="polite">
+            <div><dt>Ortak son hız ω<sub>son</sub></dt><dd id="kenetlenme-wson" data-result>—</dd></div>
+            <div><dt>Korunan toplam L</dt><dd id="kenetlenme-l" data-result>—</dd></div>
+            <div><dt>İlk toplam enerji K<sub>ilk</sub></dt><dd id="kenetlenme-kilk" data-result>—</dd></div>
+            <div><dt>Son kinetik enerji K<sub>son</sub></dt><dd id="kenetlenme-kson" data-result>—</dd></div>
+            <div><dt>Enerji değişimi ΔK</dt><dd id="kenetlenme-dk" data-result>—</dd></div>
+            <div><dt>Isıya dönüşen pay</dt><dd id="kenetlenme-isi" data-result>—</dd></div>
+          </dl>
+          <p class="lesson-status" id="kenetlenme-ozet" role="status"></p>
+          <figure>
+            <canvas id="kenetlenme-canvas" role="img" aria-label="Eş eksenli iki diskin kenetlenme şeması, işaretli açısal momentum dengesi ve mekanik enerji kaybı"></canvas>
+            <figcaption>Solda iki diskin ilk dönüş yönleri ve kenetlenmiş son durumu; sağda işaretli açısal momentum toplamı ile K<sub>son</sub> ve sürtünme ısısı bütçesi görülür.</figcaption>
+          </figure>
+          <details class="lesson-data" id="kenetlenme-detay">
+            <summary>Veri tablosu (disklerin öncesi, sonrası ve sürtünme işi)</summary>
+            <table aria-label="Eş eksenli iki diskin kenetlenme bilançosu">
+              <thead>
+                <tr>
+                  <th scope="col">Durum</th>
+                  <th scope="col">Eylemsizlik I</th>
+                  <th scope="col">Açısal hız ω</th>
+                  <th scope="col">Momentum L</th>
+                  <th scope="col">Kinetik enerji K</th>
+                </tr>
+              </thead>
+              <tbody id="kenetlenme-tbody"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Tam esnek olmayan eş eksenli kavrama; dış yatak torku yok, mil kütlesiz. Pozitif işaret saat yönünün tersini (+), negatif işaret saat yönünü (−) temsil eder. Canlandırma ve sayısal kayma hesabında öğretim amaçlı τ<sub>k</sub> = 6 N·m sabit sürtünme torku kullanılır; ω<sub>son</sub> ve ΔK değerleri τ<sub>k</sub> büyüklüğünden bağımsızdır.</p>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Eylemsizlik momenti: kütle kadar eksene uzaklık da belirleyicidir</h3>
+      <p>Sabit bir eksen etrafında dönen katı cisimde her m<sub>i</sub> kütle parçacığı v<sub>i</sub> = ω r<sub>i</sub> süratiyle çember çizer. Toplam dönme kinetik enerjisi K<sub>dön</sub> = ½ (∑ m<sub>i</sub> r<sub>i</sub>²) ω² biçiminde yazıldığında parantez içindeki I = ∑ m<sub>i</sub> r<sub>i</sub>² (sürekli cisimlerde I = ∫ r² dm) büyüklüğü <strong>eylemsizlik momenti</strong> olarak ortaya çıkar. Eşit kütleli ve eşit dış yarıçaplı bir halka (I = mR²), silindir (I = ½mR²) ve kürede (I = ⅖mR²) kütlenin eksene yakınlığı farklı olduğu için açısal ivmeye karşı gösterilen direnç de farklıdır. Dönme ekseni kütle merkezinden d kadar paralel kaydırıldığında ise paralel eksen teoremi uyarınca I = I<sub>km</sub> + md² kadar büyür.</p>
+      <h3>Kaymadan yuvarlanma ve statik sürtünmenin rolü</h3>
+      <p>Tekerlek ya da küre eğik düzlemde kaymadan yuvarlanırken kütle merkezinin ötelemesi ile dönme birbirine v = ωR ve a = αR bağıntılarıyla kilitlenir. Kütle merkezi boyunca m g sin θ − f<sub>s</sub> = m a ve kütle merkezine göre f<sub>s</sub> R = I α = c m R² (a/R) denklemleri birlikte çözüldüğünde f<sub>s</sub> = c m a ve a = g sin θ / (1 + c) bulunur; kütle m ile yarıçap R her iki terimde de sadeleşir. Temas noktasının yüzeye göre anlık hızı v<sub>temas</sub> = v − ωR = 0 olduğundan statik sürtünme mekanik iş yapmaz; enerjiyi ısıya çevirmek yerine doğrusal hareketin bir bölümünü dönmeye yönlendirir. Eğim artıp gereken f<sub>s</sub> değeri μ<sub>s</sub> m g cos θ sınırını aştığında (tan θ &gt; ((1 + c)/c) μ<sub>s</sub>) cisim kaymaya başlar ve kinetik sürtünme mekanik enerjiyi azaltır.</p>
+      <h3>Açısal momentum korunurken kinetik enerji neden değişebilir?</h3>
+      <p>Net dış tork sıfır olduğunda dL/dt = Στ<sub>dış</sub> = 0 denklemi toplam açısal momentumun L = Iω sabit kaldığını söyler; ancak mekanik enerjinin K = L²/(2I) ifadesindeki I paydada yer alır. Dönen patenci kollarını içeri çekerken merkezcil ivmeyi aşacak radyal bir iç kuvvet uygular: bu kuvvet dönme ekseninden geçtiği için tork üretmez, fakat kütleler içeri doğru dr kadar yol aldığından pozitif iç mekanik iş yapar (W<sub>iç</sub> = K₂ − K₁ &gt; 0). Tersine, eş eksenli iki diskin kenetlenmesinde yüzeyler arasındaki sürtünme torkları eşit ve zıt yönlü olduğu için toplam L korunur; ancak bağıl kayma süresince sürtünme negatif iç iş yaparak ΔK = −½ (I₁I₂/(I₁ + I₂))(ω₁ − ω₂)² kadar mekanik enerjiyi ısıya dönüştürür. Genel üç boyutlu harekette açısal momentum L = <strong>I</strong>ω tensör bağıntısıyla tanımlanır; buradaki üç model de tek bir sabit asal eksen etrafındaki dönmeyle sınırlıdır.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>İçi dolu kürenin hem kütlesini hem yarıçapını iki katına çıkarırsanız eğik düzlemdeki varış süresi nasıl değişir?</summary>
+        <p>Eylemsizlik momenti I = (2/5)mR² sekiz katına çıkar; ancak hem tork denkleminde hem öteleme denkleminde m ve R sadeleştiği için a = g sin θ / (1 + 2/5) ivmesi ve t = √(2L/a) varış süresi hiç değişmez. Yalnız alt uçtaki toplam kinetik enerji m g L sin θ kütleyle orantılı olarak iki katına çıkar.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Tamamen sürtünmesiz (μ<sub>s</sub> = 0) bir eğik düzlemde dolu küre ile ince halka bırakılırsa alt uca hangisi önce varır?</summary>
+        <p>Sürtünme sıfırsa kütle merkezine göre hiçbir kuvvet tork oluşturamaz (τ = 0, α = 0). İki cisim de hiç dönmeden, a = g sin θ ivmesiyle kayan bir blok gibi iner ve alt uca aynı anda ulaşır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Dönen taburede ağırlıkları içeri çeken kişi dış tork uygulamadığı hâlde dönme kinetik enerjisi nereden gelir?</summary>
+        <p>Kuvvet dönme eksenine doğru olduğu için kol uzunluğu sıfırdır ve dış tork üretmez; böylece L = Iω korunur. Buna karşılık ağırlıklar radyal doğrultuda içeri çekilirken kas kuvveti yer değiştirmeyle aynı yönde iç mekanik iş yapar (W<sub>iç</sub> = K₂ − K₁ &gt; 0); ek kinetik enerji kasların harcadığı kimyasal enerjiden sağlanır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Zıt yönlerde dönen iki disk kenetlendiğinde ikisi birden durabilir mi? Durursa açısal momentum nereye gider?</summary>
+        <p>Evet: I₁ω₁ + I₂ω₂ = 0 olacak biçimde (örneğin I₁ = 2 kg·m², ω₁ = +6 rad/s ve I₂ = 3 kg·m², ω₂ = −4 rad/s) seçilirse ω<sub>son</sub> = 0 olur. Açısal momentum işaretli bir büyüklük olduğu için başlangıçtaki toplam da zaten sıfırdır; korunum bozulmaz, başlangıçtaki toplam kinetik enerjinin tamamı sürtünmeyle ısıya dönüşür.</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="tork-denge.html">Tork ve Denge</a> sayfasında kuvvet kolunu, kütle merkezini ve Στ = 0 statik denge sınırlarını incele.</li>
+        <li><a href="dairesel-hareket.html">Dairesel Hareket</a> sayfasında merkezcil ivmeyi ve dönen referans çerçevesini karşılaştır.</li>
+        <li><a href="is-enerji.html">İş ve Enerji</a> sayfasında mekanik enerjinin korunumu ile sürtünme işinin enerji bütçesine etkisini sına.</li>
+        <li><a href="kepler-yasalari.html">Kepler Yasaları</a> sayfasında merkezî kütleçekim kuvveti altında açısal momentum korunumunun eşit alanlar yasasını nasıl doğurduğunu gör.</li>
+        <li><a href="onsart.html#temel-fizik">Temel Fizik önşart dizisi</a> üzerinden tüm mekanik basamaklarını sırayla takip et.</li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion">OpenStax · University Physics Vol. 1, 11.1 Rolling Motion</a></li>
+        <li><a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum">OpenStax · University Physics Vol. 1, 11.3 Conservation of Angular Momentum</a></li>
+        <li><a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/">MIT OpenCourseWare · 8.01SC Classical Mechanics (Rotational Motion &amp; Angular Momentum)</a></li>
+        <li><a href="https://www.feynmanlectures.caltech.edu/I_19.html">The Feynman Lectures on Physics · Vol. I, Ch. 19: Center of Mass; Moment of Inertia</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    Object.defineProperty(window, "LessonModel", {
+      value: (() => {
+        /* KERNEL-BEGIN */
+        const G = 9.81;
+        const SHAPE_ORDER = Object.freeze(["block", "sphere", "cylinder", "ring"]);
+        const SHAPES = Object.freeze({
+          block: Object.freeze({ id: "block", label: "Sürtünmesiz kayan blok", short: "Kayan blok", c: 0, ratioText: "0" }),
+          sphere: Object.freeze({ id: "sphere", label: "İçi dolu küre", short: "Dolu küre", c: 0.4, ratioText: "2/5" }),
+          cylinder: Object.freeze({ id: "cylinder", label: "İçi dolu silindir", short: "Dolu silindir", c: 0.5, ratioText: "1/2" }),
+          ring: Object.freeze({ id: "ring", label: "İnce halka", short: "İnce halka", c: 1, ratioText: "1" }),
+        });
+
+        function resolveShape(bodyOrC) {
+          if (typeof bodyOrC === "string") {
+            const shape = SHAPES[bodyOrC];
+            if (!shape) throw new RangeError("Bilinmeyen cisim: " + bodyOrC);
+            return shape;
+          }
+          if (typeof bodyOrC === "number" && Number.isFinite(bodyOrC) && bodyOrC >= 0) {
+            return { id: "custom", label: "Özel cisim", short: "Özel", c: bodyOrC, ratioText: String(bodyOrC) };
+          }
+          throw new RangeError("Geçersiz cisim tanımı");
+        }
+
+        function rolling({ body = "sphere", length = 4, angleDeg = 20, mass = 2, radius = 0.15 } = {}) {
+          const shape = resolveShape(body);
+          const L = Number(length);
+          const deg = Number(angleDeg);
+          const m = Number(mass);
+          const R = Number(radius);
+          if (!(L > 0 && Number.isFinite(L))) throw new RangeError("Uzunluk pozitif olmalı");
+          if (!(deg > 0 && deg < 90 && Number.isFinite(deg))) throw new RangeError("Açı 0 ile 90 derece arasında olmalı");
+          if (!(m > 0 && Number.isFinite(m))) throw new RangeError("Kütle pozitif olmalı");
+          if (!(R > 0 && Number.isFinite(R))) throw new RangeError("Yarıçap pozitif olmalı");
+
+          const c = shape.c;
+          const theta = deg * Math.PI / 180;
+          const sinT = Math.sin(theta);
+          const cosT = Math.cos(theta);
+          const height = L * sinT;
+          const inertia = c * m * R * R;
+          const acceleration = (G * sinT) / (1 + c);
+          const angularAcceleration = c > 0 ? acceleration / R : 0;
+          const time = Math.sqrt((2 * L) / acceleration);
+          const speed = acceleration * time;
+          const omega = c > 0 ? speed / R : 0;
+          const totalEnergy = m * G * height;
+          const transShare = 1 / (1 + c);
+          const rotShare = c / (1 + c);
+          const transEnergy = totalEnergy * transShare;
+          const rotEnergy = totalEnergy * rotShare;
+          const frictionForce = rotShare * m * G * sinT;
+          const normalForce = m * G * cosT;
+          const muMin = rotShare * Math.tan(theta);
+
+          return Object.freeze({
+            body: shape.id,
+            label: shape.label,
+            short: shape.short,
+            c,
+            ratioText: shape.ratioText,
+            length: L,
+            angleDeg: deg,
+            theta,
+            height,
+            mass: m,
+            radius: R,
+            inertia,
+            acceleration,
+            angularAcceleration,
+            time,
+            speed,
+            omega,
+            totalEnergy,
+            transEnergy,
+            rotEnergy,
+            transShare,
+            rotShare,
+            frictionForce,
+            normalForce,
+            muMin,
+          });
+        }
+
+        function rollingStateAt(params, elapsed) {
+          const r = rolling(params);
+          const t = Math.max(0, Number(elapsed) || 0);
+          if (t >= r.time) {
+            return Object.freeze({
+              t,
+              clampedTime: r.time,
+              s: r.length,
+              v: r.speed,
+              omega: r.omega,
+              phi: r.c > 0 ? r.length / r.radius : 0,
+              finished: true,
+            });
+          }
+          const s = 0.5 * r.acceleration * t * t;
+          const v = r.acceleration * t;
+          return Object.freeze({
+            t,
+            clampedTime: t,
+            s,
+            v,
+            omega: r.c > 0 ? v / r.radius : 0,
+            phi: r.c > 0 ? s / r.radius : 0,
+            finished: false,
+          });
+        }
+
+        // Bağlı Newton-Euler hareket denklemlerinin (m dv/dt = mg sinθ − f_s, I dω/dt = f_s R, v = ωR)
+        // sabit adımlı RK4 ile sayısal integrali ve s = L sınırında alt-adım aradeğerlemesi.
+        function rollingRk4({ body = "sphere", length = 4, angleDeg = 20, mass = 2, radius = 0.15, dt = 0.002 } = {}) {
+          const shape = resolveShape(body);
+          const L = Number(length);
+          const theta = Number(angleDeg) * Math.PI / 180;
+          const m = Number(mass);
+          const R = Number(radius);
+          const h = Number(dt);
+          if (!(L > 0 && theta > 0 && theta < Math.PI / 2 && m > 0 && R > 0 && h > 0)) {
+            throw new RangeError("Geçersiz RK4 parametresi");
+          }
+          const c = shape.c;
+          const inertia = c * m * R * R;
+          const weightAlong = m * G * Math.sin(theta);
+          // Kaymama kısıtından statik sürtünme kuvveti: dv/dt = R dω/dt => (F_g − f_s)/m = R (f_s R / I)
+          const constraintFriction = c > 0 ? weightAlong / (1 + (m * R * R) / inertia) : 0;
+          const linDeriv = () => (weightAlong - constraintFriction) / m;
+          const angDeriv = () => (c > 0 ? (constraintFriction * R) / inertia : 0);
+
+          let s = 0;
+          let v = 0;
+          let phi = 0;
+          let omega = 0;
+          let steps = 0;
+          const maxSteps = Math.ceil(120 / h) + 10;
+
+          while (s < L && steps < maxSteps) {
+            const k1s = v, k1v = linDeriv(), k1p = omega, k1w = angDeriv();
+            const k2s = v + 0.5 * h * k1v, k2v = linDeriv(), k2p = omega + 0.5 * h * k1w, k2w = angDeriv();
+            const k3s = v + 0.5 * h * k2v, k3v = linDeriv(), k3p = omega + 0.5 * h * k2w, k3w = angDeriv();
+            const k4s = v + h * k3v, k4v = linDeriv(), k4p = omega + h * k3w, k4w = angDeriv();
+
+            const sNext = s + (h / 6) * (k1s + 2 * k2s + 2 * k3s + k4s);
+            const vNext = v + (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+            const phiNext = phi + (h / 6) * (k1p + 2 * k2p + 2 * k3p + k4p);
+            const omegaNext = omega + (h / 6) * (k1w + 2 * k2w + 2 * k3w + k4w);
+
+            if (sNext >= L) {
+              // Adım içinde s(u) = s + v*(u*h) + 0.5*a*(u*h)² = L kökünü bul (0 < u <= 1)
+              const acc = (vNext - v) / h;
+              const ds = L - s;
+              const disc = Math.max(0, v * v + 2 * acc * ds);
+              const dtRem = acc > 1e-14 ? (-v + Math.sqrt(disc)) / acc : ds / Math.max(v, 1e-14);
+              const u = Math.min(1, Math.max(0, dtRem / h));
+              const time = (steps + u) * h;
+              const vEnd = v + u * (vNext - v);
+              const omegaEnd = omega + u * (omegaNext - omega);
+              const phiEnd = phi + v * dtRem / R * (c > 0 ? 1 : 0) + (c > 0 ? 0.5 * (omegaNext - omega) / h * dtRem * dtRem : 0);
+              const totalKinetic = 0.5 * m * vEnd * vEnd + 0.5 * inertia * omegaEnd * omegaEnd;
+              return Object.freeze({
+                time,
+                speed: vEnd,
+                omega: omegaEnd,
+                phi: c > 0 ? phiEnd : 0,
+                totalKinetic,
+                steps: steps + 1,
+              });
+            }
+
+            s = sNext;
+            v = vNext;
+            phi = phiNext;
+            omega = omegaNext;
+            steps++;
+          }
+          throw new RangeError("RK4 varış süresine yakınsamadı");
+        }
+
+        function rollingAll({ length = 4, angleDeg = 20, mass = 2, radius = 0.15 } = {}) {
+          return Object.freeze(
+            SHAPE_ORDER.map((id) => {
+              const theory = rolling({ body: id, length, angleDeg, mass, radius });
+              const rk4 = rollingRk4({ body: id, length, angleDeg, mass, radius });
+              return Object.freeze({ id, theory, rk4 });
+            })
+          );
+        }
+
+        function skater({ i1 = 3.6, omega1 = 4, i2 = 1.2, hubInertia = 0.4, pairMass = 4 } = {}) {
+          const I1 = Number(i1);
+          const w1 = Number(omega1);
+          const I2 = Number(i2);
+          if (!(I1 > 0 && Number.isFinite(I1))) throw new RangeError("I1 pozitif olmalı");
+          if (!(I2 > 0 && Number.isFinite(I2))) throw new RangeError("I2 pozitif olmalı");
+          if (!Number.isFinite(w1)) throw new RangeError("omega1 sonlu olmalı");
+
+          const L = I1 * w1;
+          const ratio = I1 / I2;
+          const omega2 = L / I2;
+          const k1 = 0.5 * I1 * w1 * w1;
+          const k2 = 0.5 * I2 * omega2 * omega2;
+          const workInternal = k2 - k1;
+
+          // Radyal çekme kuvvetinin mekanik iş integrali: W = −∫_{r1}^{r2} m_çift * ω(r)² * r dr
+          const iHub = Math.min(Math.max(0, Number(hubInertia)), 0.5 * Math.min(I1, I2));
+          const mPair = Number(pairMass) > 0 ? Number(pairMass) : 4;
+          const r1 = Math.sqrt((I1 - iHub) / mPair);
+          const r2 = Math.sqrt((I2 - iHub) / mPair);
+          const n = 400;
+          const dr = (r2 - r1) / n;
+          const radialForce = (r) => {
+            const instI = iHub + mPair * r * r;
+            const instW = L / instI;
+            return mPair * instW * instW * r;
+          };
+          let simpsonSum = radialForce(r1) + radialForce(r2);
+          for (let k = 1; k < n; k++) {
+            simpsonSum += (k % 2 === 1 ? 4 : 2) * radialForce(r1 + k * dr);
+          }
+          const workIntegral = -(dr / 3) * simpsonSum;
+
+          return Object.freeze({
+            i1: I1,
+            omega1: w1,
+            i2: I2,
+            omega2,
+            L,
+            ratio,
+            k1,
+            k2,
+            workInternal,
+            workIntegral,
+            r1,
+            r2,
+            iHub,
+            pairMass: mPair,
+          });
+        }
+
+        function skaterProfile({ i1 = 3.6, omega1 = 4, i2 = 1.2, steps = 5 } = {}) {
+          const count = Math.max(2, Math.trunc(steps));
+          const out = [];
+          for (let idx = 0; idx < count; idx++) {
+            const u = idx / (count - 1);
+            const curI = Number(i1) + u * (Number(i2) - Number(i1));
+            out.push(skater({ i1, omega1, i2: curI }));
+          }
+          return Object.freeze(out);
+        }
+
+        function clutch({ i1 = 2, omega1 = 10, i2 = 3, omega2 = -5, frictionTorque = 6 } = {}) {
+          const I1 = Number(i1);
+          const w1 = Number(omega1);
+          const I2 = Number(i2);
+          const w2 = Number(omega2);
+          const tauK = Number(frictionTorque);
+          if (!(I1 > 0 && Number.isFinite(I1))) throw new RangeError("I1 pozitif olmalı");
+          if (!(I2 > 0 && Number.isFinite(I2))) throw new RangeError("I2 pozitif olmalı");
+          if (!(Number.isFinite(w1) && Number.isFinite(w2))) throw new RangeError("Açısal hızlar sonlu olmalı");
+          if (!(tauK > 0 && Number.isFinite(tauK))) throw new RangeError("Sürtünme torku pozitif olmalı");
+
+          const L1 = I1 * w1;
+          const L2 = I2 * w2;
+          const LTotal = L1 + L2;
+          const iTotal = I1 + I2;
+          const omegaFinal = LTotal / iTotal;
+          const LFinal = iTotal * omegaFinal;
+          const k1 = 0.5 * I1 * w1 * w1;
+          const k2 = 0.5 * I2 * w2 * w2;
+          const kInitial = k1 + k2;
+          const kFinal = 0.5 * iTotal * omegaFinal * omegaFinal;
+          const rawDeltaK = kFinal - kInitial;
+          const deltaK = Math.abs(rawDeltaK) < 1e-13 ? 0 : rawDeltaK;
+          const heatLoss = -deltaK;
+          const lossFraction = kInitial > 0 ? heatLoss / kInitial : 0;
+
+          // Kayma evresinin zaman adımlaması: zıt iç sürtünme torkları altında bağıl kayma işi
+          const iReduced = (I1 * I2) / iTotal;
+          const relOmega0 = w1 - w2;
+          const lockTime = (iReduced * Math.abs(relOmega0)) / tauK;
+          let curW1 = w1;
+          let curW2 = w2;
+          let slipAngle = 0;
+          if (lockTime > 0) {
+            const n = 400;
+            const dt = lockTime / n;
+            const sgn = Math.sign(relOmega0);
+            for (let k = 0; k < n; k++) {
+              const nextW1 = curW1 - (sgn * tauK / I1) * dt;
+              const nextW2 = curW2 + (sgn * tauK / I2) * dt;
+              const relMid = 0.5 * (Math.abs(curW1 - curW2) + Math.abs(nextW1 - nextW2));
+              slipAngle += relMid * dt;
+              curW1 = nextW1;
+              curW2 = nextW2;
+            }
+          }
+          const heatNumeric = tauK * slipAngle;
+
+          return Object.freeze({
+            i1: I1,
+            omega1: w1,
+            i2: I2,
+            omega2: w2,
+            iTotal,
+            L1,
+            L2,
+            LTotal,
+            LFinal,
+            omegaFinal,
+            k1,
+            k2,
+            kInitial,
+            kFinal,
+            deltaK,
+            heatLoss,
+            lossFraction,
+            lockTime,
+            slipAngle,
+            omegaFinalNumeric: 0.5 * (curW1 + curW2),
+            heatNumeric,
+          });
+        }
+
+        return Object.freeze({
+          G,
+          SHAPE_ORDER,
+          SHAPES,
+          rolling,
+          rollingStateAt,
+          rollingRk4,
+          rollingAll,
+          skater,
+          skaterProfile,
+          clutch,
+        });
+        /* KERNEL-END */
+      })(),
+      writable: false,
+      configurable: false,
+    });
+
+    (() => {
+      const { format: f } = window.AcelyaLessonLab;
+      const model = window.LessonModel;
+      const MINUS = "\u2212";
+
+      function fsigned(value, digits = 2) {
+        const clean = Math.abs(value) < 0.5 * Math.pow(10, -(digits + 2)) ? 0 : value;
+        const base = f(clean, digits);
+        if (clean > 0 && base !== "0") return "+" + base;
+        return base;
+      }
+
+      function syncSettings(form) {
+        const data = Object.fromEntries(new FormData(form));
+        form.querySelectorAll("[data-setting]").forEach((el) => {
+          const name = el.dataset.setting;
+          const unit = el.dataset.unit || "";
+          const num = Number(data[name]);
+          const digits = name === "radius" ? 2 : 2;
+          const text = unit === "%" ? `%\u00a0${f(num, digits)}` : `${f(num, digits)} ${unit}`.trim();
+          el.textContent = text;
+          const input = form.elements.namedItem(name);
+          if (input) input.setAttribute("aria-valuetext", text);
+        });
+        return data;
+      }
+
+      function replaceRows(tbody, rows) {
+        tbody.replaceChildren(...rows.map(([head, ...cells]) => {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = head;
+          tr.append(th);
+          for (const c of cells) {
+            const td = document.createElement("td");
+            td.textContent = c;
+            tr.append(td);
+          }
+          return tr;
+        }));
+      }
+
+      function getPalette(canvas) {
+        const light = document.documentElement.getAttribute("data-theme") === "light";
+        const cs = getComputedStyle(canvas);
+        const token = (k, fallback) => cs.getPropertyValue(k).trim() || fallback;
+        return {
+          light,
+          text: token("--text", light ? "#1a1d2e" : "#e8ecf4"),
+          muted: token("--text-muted", light ? "#5a5f7a" : "#8b95a8"),
+          border: token("--border-hover", light ? "rgba(26,29,46,0.22)" : "rgba(232,236,244,0.2)"),
+          grid: light ? "rgba(26,29,46,0.10)" : "rgba(232,236,244,0.10)",
+          card: light ? "rgba(255,255,255,0.88)" : "rgba(10,15,28,0.82)",
+          accent: token("--accent", light ? "#0d9488" : "#5eead4"),
+          accent2: token("--accent-2", light ? "#7c3aed" : "#a78bfa"),
+          warm: token("--accent-warm", light ? "#d97706" : "#fbbf24"),
+          danger: token("--danger", light ? "#dc2626" : "#f87171"),
+          shapes: {
+            block: light ? "#0284c7" : "#38bdf8",
+            sphere: light ? "#0d9488" : "#5eead4",
+            cylinder: light ? "#7c3aed" : "#a78bfa",
+            ring: light ? "#d97706" : "#fbbf24",
+          },
+        };
+      }
+
+      function setupCanvas(canvas) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const pw = Math.round(w * dpr);
+        const ph = Math.round(h * dpr);
+        if (canvas.width !== pw || canvas.height !== ph) {
+          canvas.width = pw;
+          canvas.height = ph;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { ctx, w, h, pal: getPalette(canvas) };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width = 2) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 3) return;
+        const ux = dx / len;
+        const uy = dy / len;
+        const head = Math.min(8, len * 0.45);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2 - ux * head * 0.6, y2 - uy * head * 0.6);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - ux * head - uy * head * 0.48, y2 - uy * head + ux * head * 0.48);
+        ctx.lineTo(x2 - ux * head + uy * head * 0.48, y2 - uy * head - ux * head * 0.48);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBodyIcon(ctx, x, y, r, id, phi, color, pal) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (id === "block") {
+          ctx.fillStyle = color;
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 1.2;
+          ctx.fillRect(-r, -r * 0.72, 2 * r, r * 1.44);
+          ctx.strokeRect(-r, -r * 0.72, 2 * r, r * 1.44);
+          ctx.restore();
+          return;
+        }
+        ctx.rotate(phi);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        if (id === "ring") {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = Math.max(3, r * 0.34);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = color;
+          ctx.globalAlpha = id === "sphere" ? 0.92 : 0.78;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          if (id === "sphere") {
+            ctx.beginPath();
+            ctx.arc(-r * 0.28, -r * 0.28, r * 0.32, 0, Math.PI * 2);
+            ctx.fillStyle = pal.light ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.3)";
+            ctx.fill();
+          }
+        }
+        ctx.strokeStyle = pal.light ? "#1a1d2e" : "#0b1020";
+        if (id === "ring") ctx.strokeStyle = pal.text;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.82, 0);
+        ctx.lineTo(r * 0.82, 0);
+        ctx.moveTo(0, -r * 0.82);
+        ctx.lineTo(0, r * 0.82);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* ── Lab 1: Kaymadan Yuvarlanma Yarışı ── */
+      const rollForm = document.getElementById("yuvarlanma-form");
+      const rollCanvas = document.getElementById("yuvarlanma-canvas");
+      const rollTbody = document.getElementById("yuvarlanma-tbody");
+      const rollPlayBtn = document.getElementById("yuvarlanma-play");
+      const rollStatus = document.getElementById("yuvarlanma-ozet");
+      const rollState = { playing: false, t: null, raf: 0, lastTs: 0, current: null, all: [] };
+
+      function stopRollAnim() {
+        rollState.playing = false;
+        rollState.t = null;
+        rollState.lastTs = 0;
+        if (rollState.raf) cancelAnimationFrame(rollState.raf);
+        rollState.raf = 0;
+        rollPlayBtn.textContent = "Yarışı oynat";
+      }
+
+      function drawRollingCanvas() {
+        const env = setupCanvas(rollCanvas);
+        if (!env || !rollState.current) return;
+        const { ctx, w, h, pal } = env;
+        const sel = rollState.current;
+        const all = rollState.all;
+        const viewTime = rollState.t !== null ? rollState.t : sel.time;
+        const compact = w < 490;
+
+        const rampBox = compact
+          ? { x: 12, y: 10, w: w - 24, h: Math.round(h * 0.45) }
+          : { x: 12, y: 12, w: Math.round(w * 0.44), h: h - 24 };
+        const laneBox = compact
+          ? { x: 12, y: rampBox.y + rampBox.h + 10, w: w - 24, h: h - (rampBox.y + rampBox.h + 20) }
+          : { x: rampBox.x + rampBox.w + 16, y: 12, w: w - (rampBox.x + rampBox.w + 28), h: h - 24 };
+
+        // Sol/Üst bölme: Seçili cismin eğik düzlemdeki hareketi
+        const visDeg = 12 + ((sel.angleDeg - 5) / 40) * 26;
+        const visRad = visDeg * Math.PI / 180;
+        const padX = 18;
+        const padTop = 26;
+        const padBot = 24;
+        const maxBase = rampBox.w - 2 * padX;
+        const maxRise = rampBox.h - padTop - padBot;
+        const rampLenPx = Math.min(maxBase / Math.cos(visRad), maxRise / Math.sin(visRad));
+        const basePx = rampLenPx * Math.cos(visRad);
+        const risePx = rampLenPx * Math.sin(visRad);
+        const xTop = rampBox.x + padX + (maxBase - basePx) * 0.35;
+        const yBot = rampBox.y + rampBox.h - padBot;
+        const yTop = yBot - risePx;
+        const xBot = xTop + basePx;
+
+        ctx.fillStyle = pal.text;
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(
+          `${sel.short} · t = ${f(viewTime, 2)} s`,
+          rampBox.x + 2,
+          rampBox.y + 13
+        );
+
+        // Eğik düzlem üçgeni
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(xTop, yTop);
+        ctx.lineTo(xBot, yBot);
+        ctx.lineTo(xTop, yBot);
+        ctx.closePath();
+        ctx.fillStyle = pal.grid;
+        ctx.fill();
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Açı yayı ve yükseklik etiketi
+        ctx.beginPath();
+        ctx.arc(xBot, yBot, 26, Math.PI, Math.PI + visRad);
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = pal.muted;
+        ctx.font = "11.5px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(`θ = ${f(sel.angleDeg, 0)}°`, xBot - 30, yBot - 4);
+        ctx.textAlign = "left";
+        ctx.fillText(`h = ${f(sel.height, 2)} m`, xTop + 5, yBot - 6);
+
+        // Seçili cismin düzlem üzerindeki konumu
+        const stSel = model.rollingStateAt(sel, viewTime);
+        const frac = Math.min(1, stSel.s / sel.length);
+        const rObj = compact ? 11 : 13;
+        const ux = Math.cos(visRad);
+        const uy = Math.sin(visRad);
+        const nx = Math.sin(visRad);
+        const ny = -Math.cos(visRad);
+        const contactX = xTop + frac * (rObj > 0 ? basePx : 0);
+        const contactY = yTop + frac * risePx;
+        const cx = contactX + nx * rObj;
+        const cy = contactY + ny * rObj;
+
+        drawBodyIcon(ctx, cx, cy, rObj, sel.body, stSel.phi, pal.shapes[sel.body], pal);
+        if (stSel.v > 0.05) {
+          drawArrow(ctx, cx, cy, cx + ux * 26, cy + uy * 26, pal.accent, 2);
+        }
+        if (sel.c > 0) {
+          drawArrow(ctx, contactX, contactY, contactX - ux * 18, contactY - uy * 18, pal.warm, 1.8);
+        }
+        ctx.restore();
+
+        // Sağ/Alt bölme: 4 cismin anlık yarışı ve enerji paylaşımı çubuğu
+        ctx.fillStyle = pal.text;
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Yarış konumu (0→L) ve K paylaşımı", laneBox.x, laneBox.y + 13);
+
+        const headerH = 22;
+        const rowH = (laneBox.h - headerH) / all.length;
+        const labelW = compact ? 76 : 84;
+        const splitGap = 10;
+        const availW = Math.max(80, laneBox.w - labelW - 4);
+        const raceW = Math.round(availW * 0.54);
+        const barW = availW - raceW - splitGap;
+        const raceX = laneBox.x + labelW;
+        const barX = raceX + raceW + splitGap;
+
+        all.forEach(({ id, theory }, idx) => {
+          const yMid = laneBox.y + headerH + rowH * (idx + 0.5);
+          const isSelected = id === sel.body;
+          const st = model.rollingStateAt(theory, viewTime);
+          const posFrac = Math.min(1, st.s / theory.length);
+          const color = pal.shapes[id];
+
+          if (isSelected) {
+            ctx.fillStyle = pal.light ? "rgba(13,148,136,0.10)" : "rgba(94,234,212,0.09)";
+            ctx.fillRect(laneBox.x - 3, yMid - rowH * 0.44, laneBox.w + 6, rowH * 0.88);
+          }
+
+          ctx.fillStyle = isSelected ? pal.text : pal.muted;
+          ctx.font = `${isSelected ? "700" : "500"} 11.5px system-ui, sans-serif`;
+          ctx.textAlign = "left";
+          ctx.fillText(theory.short, laneBox.x, yMid + 4);
+
+          // Yarış hattı
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(raceX + 7, yMid);
+          ctx.lineTo(raceX + raceW - 7, yMid);
+          ctx.stroke();
+
+          const dotX = raceX + 7 + posFrac * (raceW - 14);
+          drawBodyIcon(ctx, dotX, yMid, 7.5, id, st.phi, color, pal);
+
+          // Öteleme + dönme enerji payı çubuğu
+          const bh = 11;
+          const by = yMid - bh / 2;
+          const wTrans = barW * theory.transShare;
+          const wRot = barW * theory.rotShare;
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(barX, by, wTrans, bh);
+          if (wRot > 0.5) {
+            ctx.fillStyle = pal.accent2;
+            ctx.fillRect(barX + wTrans, by, wRot, bh);
+          }
+          ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(barX, by, barW, bh);
+        });
+      }
+
+      function refreshRolling() {
+        const inputs = syncSettings(rollForm);
+        const params = {
+          body: inputs.body,
+          length: Number(inputs.length),
+          angleDeg: Number(inputs.angle),
+          mass: Number(inputs.mass),
+          radius: Number(inputs.radius),
+        };
+        const cur = model.rolling(params);
+        const curRk4 = model.rollingRk4(params);
+        const all = model.rollingAll(params);
+        rollState.current = cur;
+        rollState.all = all;
+
+        document.getElementById("yuvarlanma-a").textContent = `${f(cur.acceleration, 2)} m/s²`;
+        document.getElementById("yuvarlanma-v").textContent = `${f(cur.speed, 2)} m/s`;
+        document.getElementById("yuvarlanma-t").textContent = `${f(cur.time, 2)} s`;
+        document.getElementById("yuvarlanma-k").textContent = `${f(cur.transEnergy, 2)} / ${f(cur.rotEnergy, 2)} J`;
+        document.getElementById("yuvarlanma-pay").textContent = `% ${f(cur.transShare * 100, 1)} / % ${f(cur.rotShare * 100, 1)}`;
+        document.getElementById("yuvarlanma-mu").textContent = cur.c === 0 ? "0 (kayar)" : f(cur.muMin, 3);
+
+        const relErr = Math.abs(curRk4.time - cur.time) / cur.time * 100;
+        rollStatus.textContent =
+          `${cur.label}: I = ${f(cur.inertia, 4)} kg·m², toplam mekanik enerji m g L sin θ = ${f(cur.totalEnergy, 2)} J. ` +
+          `Sayısal RK4 varış süresi ${f(curRk4.time, 3)} s, kuram ${f(cur.time, 3)} s (fark % ${f(relErr, 3)}).`;
+
+        replaceRows(
+          rollTbody,
+          all.map(({ theory, rk4 }) => [
+            `${theory.short} (c = ${theory.ratioText})`,
+            `${f(theory.acceleration, 2)} m/s²`,
+            `${f(theory.time, 3)} / ${f(rk4.time, 3)} s`,
+            `${f(theory.speed, 2)} m/s`,
+            `${f(theory.transEnergy, 2)} + ${f(theory.rotEnergy, 2)} J`,
+            theory.c === 0 ? "0" : f(theory.muMin, 3),
+          ])
+        );
+        drawRollingCanvas();
+      }
+
+      function stepRollAnim(ts) {
+        if (!rollState.playing) return;
+        if (!rollState.lastTs) rollState.lastTs = ts;
+        const dt = Math.min(0.05, (ts - rollState.lastTs) / 1000);
+        rollState.lastTs = ts;
+        const maxTime = Math.max(...rollState.all.map((item) => item.theory.time));
+        rollState.t = (rollState.t || 0) + dt;
+        if (rollState.t >= maxTime) {
+          rollState.t = maxTime;
+          drawRollingCanvas();
+          rollState.playing = false;
+          rollPlayBtn.textContent = "Yarışı yeniden oynat";
+          return;
+        }
+        drawRollingCanvas();
+        rollState.raf = requestAnimationFrame(stepRollAnim);
+      }
+
+      rollPlayBtn.addEventListener("click", () => {
+        if (rollState.playing) {
+          stopRollAnim();
+          drawRollingCanvas();
+          return;
+        }
+        rollState.playing = true;
+        rollState.t = 0;
+        rollState.lastTs = 0;
+        rollPlayBtn.textContent = "Durdur";
+        drawRollingCanvas();
+        rollState.raf = requestAnimationFrame(stepRollAnim);
+      });
+
+      rollForm.addEventListener("submit", (e) => e.preventDefault());
+      rollForm.addEventListener("input", () => {
+        stopRollAnim();
+        refreshRolling();
+      });
+      rollForm.addEventListener("reset", () => {
+        stopRollAnim();
+        requestAnimationFrame(refreshRolling);
+      });
+
+      /* ── Kayıtlı Tahmin Atölyesi ── */
+      const raceWorkshop = document.getElementById("yuvarlanma-yarisi-atolyesi");
+      const workshopScenario = Object.freeze({ length: 4, angleDeg: 30, mass: 2, radius: 0.15 });
+      window.AcelyaWorkshopResponse.mount(raceWorkshop, {
+        compare({ varis, enerji }) {
+          const cyl = model.rolling({ ...workshopScenario, body: "cylinder" });
+          const ring = model.rolling({ ...workshopScenario, body: "ring" });
+          const feedback = [];
+          if (varis === "silindir" && enerji === "esit") {
+            feedback.push(
+              "İki tahminin de modelle örtüşüyor. Her iki cisim de aynı m g L sin 30° = 39,24 J potansiyel enerjiden başlar; silindirin kütlesi eksene daha yakın dağıldığı için bu enerjinin üçte ikisini (26,16 J) ötelemeye ayırır ve alt uca daha erken varır."
+            );
+          } else {
+            if (varis === "silindir") {
+              feedback.push("İlk varan cismi doğru belirledin: silindirin c = 0,5 katsayısı halkadan küçük olduğu için doğrusal ivmesi daha büyüktür.");
+            } else if (varis === "halka") {
+              feedback.push("Varış sırasını ölçümle karşılaştır: halkanın tüm kütlesi R dış çemberinde toplandığından eylemsizlik momenti (I = mR²) silindirin iki katıdır; dönmeye karşı bu ek direnç halkayı hızlandırmaz, yavaşlatır.");
+            } else {
+              feedback.push("Kütle ve dış yarıçap eşit olsa da kütle dağılımı farklıdır: silindirde c = 0,5 iken halkada c = 1,0 olduğundan ivme g sin θ / (1 + c) iki cisim için aynı çıkmaz.");
+            }
+            if (enerji === "esit") {
+              feedback.push("Toplam kinetik enerji tahminin doğru: statik sürtünme kaymadan yuvarlanmada iş yapmadığı için iki cisim de alt uçta tam 39,24 J toplam kinetik enerji taşır.");
+            } else if (enerji === "silindir") {
+              feedback.push("Silindir alt uca daha büyük öteleme hızıyla varır, ancak toplam kinetik enerji yalnızca ötelemeden ibaret değildir; halkanın eksik görünen öteleme enerjisi dönme kinetik enerjisinde (19,62 J) saklıdır.");
+            } else {
+              feedback.push("Halkanın dönme payı oransal olarak daha büyüktür (% 50), fakat iki cisim aynı düşey yüksekliği (h = 2 m) kayıpsız indiğinden toplam kinetik enerjileri m g h = 39,24 J değerinde eşittir.");
+            }
+          }
+          return [
+            {
+              label: "Varış süreleri ve hızlar",
+              text:
+                `İçi dolu silindir a = ${f(cyl.acceleration, 2)} m/s² ivmeyle ${f(cyl.time, 2)} s sürede (${f(cyl.speed, 2)} m/s hızla) alt uca varır. ` +
+                `İnce halka ise a = ${f(ring.acceleration, 2)} m/s² ivmeyle ${f(ring.time, 2)} s sürede (${f(ring.speed, 2)} m/s hızla) ulaşır; silindir ${f(ring.time - cyl.time, 2)} s öndedir.`,
+            },
+            {
+              label: "Toplam enerji ve paylaşım",
+              text:
+                `İki cismin de toplam kinetik enerjisi m g L sin 30° = ${f(cyl.totalEnergy, 2)} J değerindedir. ` +
+                `Silindirde bunun ${f(cyl.transEnergy, 2)} J kadarı öteleme + ${f(cyl.rotEnergy, 2)} J kadarı dönme; halkada ise ${f(ring.transEnergy, 2)} J öteleme + ${f(ring.rotEnergy, 2)} J dönmedir.`,
+            },
+            {
+              label: "Tahminlerinle karşılaştır",
+              text: feedback.join(" "),
+            },
+          ];
+        },
+      });
+
+      for (const button of raceWorkshop.querySelectorAll("[data-yuvarlanma-cisim]")) {
+        button.addEventListener("click", () => {
+          stopRollAnim();
+          // HTMLFormControlsCollection.length koleksiyon boyutu olduğu için
+          // name="length" alanına namedItem ile erişilir.
+          const field = (name) => rollForm.elements.namedItem(name);
+          field("body").value = button.dataset.yuvarlanmaCisim;
+          field("length").value = String(workshopScenario.length);
+          field("angle").value = String(workshopScenario.angleDeg);
+          field("mass").value = String(workshopScenario.mass);
+          field("radius").value = String(workshopScenario.radius);
+          rollForm.dispatchEvent(new Event("input", { bubbles: true }));
+          document.getElementById("yuvarlanma-detay").open = true;
+          const metrics = document.getElementById("yuvarlanma-olcumleri");
+          metrics.focus();
+        });
+      }
+
+      /* ── Lab 2: Açısal Momentumun Korunumu ── */
+      const skateForm = document.getElementById("korunum-form");
+      const skateCanvas = document.getElementById("korunum-canvas");
+      const skateTbody = document.getElementById("korunum-tbody");
+      const skatePlayBtn = document.getElementById("korunum-play");
+      const skateStatus = document.getElementById("korunum-ozet");
+      const skateState = { playing: false, progress: 1, angle: 0.4, raf: 0, lastTs: 0, data: null };
+
+      function stopSkateAnim() {
+        skateState.playing = false;
+        skateState.progress = 1;
+        skateState.lastTs = 0;
+        if (skateState.raf) cancelAnimationFrame(skateState.raf);
+        skateState.raf = 0;
+        skatePlayBtn.textContent = "Geçişi canlandır";
+      }
+
+      function drawSkaterCanvas() {
+        const env = setupCanvas(skateCanvas);
+        if (!env || !skateState.data) return;
+        const { ctx, w, h, pal } = env;
+        const d = skateState.data;
+        const compact = w < 490;
+
+        const leftBox = compact
+          ? { x: 12, y: 10, w: w - 24, h: Math.round(h * 0.47) }
+          : { x: 12, y: 12, w: Math.round(w * 0.42), h: h - 24 };
+        const rightBox = compact
+          ? { x: 12, y: leftBox.y + leftBox.h + 10, w: w - 24, h: h - (leftBox.y + leftBox.h + 20) }
+          : { x: leftBox.x + leftBox.w + 16, y: 12, w: w - (leftBox.x + leftBox.w + 28), h: h - 24 };
+
+        const curI = d.i1 + skateState.progress * (d.i2 - d.i1);
+        const curSnap = model.skater({ i1: d.i1, omega1: d.omega1, i2: curI });
+
+        // Sol/Üst bölme: Üstten dönen tabure ve simetrik kütleler
+        const cx = leftBox.x + leftBox.w * 0.5;
+        const cy = leftBox.y + 16 + (leftBox.h - 20) * 0.52;
+        const maxR = Math.min(leftBox.w * 0.42, (leftBox.h - 32) * 0.44);
+        const rMaxModel = Math.sqrt((6 - d.iHub) / d.pairMass);
+        const pxR1 = Math.max(16, (d.r1 / rMaxModel) * maxR);
+        const pxRCur = Math.max(14, (curSnap.r2 / rMaxModel) * maxR);
+
+        ctx.fillStyle = pal.text;
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`Üstten görünüm · ω = ${f(curSnap.omega2, 2)} rad/s`, leftBox.x, leftBox.y + 13);
+
+        // İlk yörünge (kesikli)
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = pal.muted;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, pxR1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Güncel yörünge
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, pxRCur, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Kollar ve dambıllar
+        const ux = Math.cos(skateState.angle);
+        const uy = Math.sin(skateState.angle);
+        ctx.strokeStyle = pal.text;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - ux * pxRCur, cy - uy * pxRCur);
+        ctx.lineTo(cx + ux * pxRCur, cy + uy * pxRCur);
+        ctx.stroke();
+
+        // Radyal iç kuvvet okları (fark varsa)
+        if (Math.abs(d.i2 - d.i1) > 1e-6 && pxRCur > 22) {
+          const inward = d.i2 < d.i1 ? 1 : -1;
+          for (const sgn of [-1, 1]) {
+            const mx = cx + sgn * ux * pxRCur;
+            const my = cy + sgn * uy * pxRCur;
+            drawArrow(
+              ctx,
+              mx,
+              my,
+              mx - sgn * ux * inward * 16,
+              my - sgn * uy * inward * 16,
+              pal.warm,
+              1.8
+            );
+          }
+        }
+
+        // Merkez gövde ve iki kütle
+        ctx.fillStyle = pal.accent2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const sgn of [-1, 1]) {
+          ctx.fillStyle = pal.accent;
+          ctx.beginPath();
+          ctx.arc(cx + sgn * ux * pxRCur, cy + sgn * uy * pxRCur, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Sağ/Alt bölme: İlk (gri/mor) ve Son (turkuaz/sarı) karşılaştırma çubukları
+        ctx.fillStyle = pal.text;
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("İlk (üst) ve son (alt) büyüklükler", rightBox.x, rightBox.y + 13);
+
+        const metrics = [
+          { name: "I", v1: d.i1, v2: d.i2, unit: "kg·m²", c2: pal.accent2 },
+          { name: "ω", v1: d.omega1, v2: d.omega2, unit: "rad/s", c2: pal.accent },
+          { name: "L = Iω", v1: d.L, v2: d.L, unit: "korunur", c2: pal.accent },
+          { name: "K", v1: d.k1, v2: d.k2, unit: "J", c2: pal.warm },
+        ];
+        const headerH = 22;
+        const groupH = (rightBox.h - headerH) / metrics.length;
+        const lblW = 54;
+        const valW = compact ? 92 : 102;
+        const barMaxW = Math.max(60, rightBox.w - lblW - valW - 8);
+        const bx = rightBox.x + lblW;
+
+        metrics.forEach((m, i) => {
+          const gy = rightBox.y + headerH + i * groupH;
+          const refMax = Math.max(m.v1, m.v2, 1e-9);
+          const w1 = (m.v1 / refMax) * barMaxW;
+          const w2 = (m.v2 / refMax) * barMaxW;
+          const bH = Math.min(8, Math.max(5.5, groupH * 0.24));
+
+          ctx.fillStyle = pal.text;
+          ctx.font = "600 11.5px system-ui, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(m.name, rightBox.x, gy + groupH * 0.56);
+
+          ctx.fillStyle = pal.muted;
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(bx, gy + groupH * 0.22, w1, bH);
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = m.c2;
+          ctx.fillRect(bx, gy + groupH * 0.22 + bH + 3, w2, bH);
+
+          ctx.fillStyle = pal.muted;
+          ctx.font = "11px system-ui, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(
+            `${f(m.v1, 1)} → ${f(m.v2, 1)} ${m.unit}`,
+            rightBox.x + rightBox.w,
+            gy + groupH * 0.58
+          );
+        });
+      }
+
+      function refreshSkater() {
+        const inputs = syncSettings(skateForm);
+        const d = model.skater({
+          i1: Number(inputs.i1),
+          omega1: Number(inputs.w1),
+          i2: Number(inputs.i2),
+        });
+        const profile = model.skaterProfile({
+          i1: d.i1,
+          omega1: d.omega1,
+          i2: d.i2,
+          steps: 5,
+        });
+        skateState.data = d;
+
+        document.getElementById("korunum-l").textContent = `${f(d.L, 2)} kg·m²/s`;
+        document.getElementById("korunum-w2").textContent = `${f(d.omega2, 2)} rad/s`;
+        document.getElementById("korunum-k1").textContent = `${f(d.k1, 2)} J`;
+        document.getElementById("korunum-k2").textContent = `${f(d.k2, 2)} J`;
+        document.getElementById("korunum-w").textContent = `${fsigned(d.workInternal, 2)} J`;
+        document.getElementById("korunum-oran").textContent = `${f(d.ratio, 2)} kat`;
+
+        const actionNote =
+          Math.abs(d.workInternal) < 1e-9
+            ? "Eylemsizlik momenti değişmediği için iç mekanik iş sıfırdır."
+            : d.workInternal > 0
+              ? `Kütleleri içeri çekerken kas kuvveti merkezcil etkiye karşı ${fsigned(d.workInternal, 2)} J pozitif iç iş yapar (radyal integral: ${fsigned(d.workIntegral, 2)} J).`
+              : `Kütleler dışarı açılırken sistem gözlemciye enerji aktarır; yapılan iç iş ${fsigned(d.workInternal, 2)} J (radyal integral: ${fsigned(d.workIntegral, 2)} J).`;
+        skateStatus.textContent = `Dış tork sıfır: L₁ = L₂ = ${f(d.L, 2)} kg·m²/s sabit. ${actionNote}`;
+
+        replaceRows(
+          skateTbody,
+          profile.map((step) => [
+            `${f(step.i2, 2)} kg·m²`,
+            `${f(step.omega2, 2)} rad/s`,
+            `${f(step.L, 2)} kg·m²/s`,
+            `${f(step.k2, 2)} J`,
+            `${fsigned(step.workInternal, 2)} / ${fsigned(step.workIntegral, 2)} J`,
+          ])
+        );
+        drawSkaterCanvas();
+      }
+
+      function stepSkateAnim(ts) {
+        if (!skateState.playing) return;
+        if (!skateState.lastTs) skateState.lastTs = ts;
+        const dt = Math.min(0.05, (ts - skateState.lastTs) / 1000);
+        skateState.lastTs = ts;
+        const d = skateState.data;
+        skateState.progress = Math.min(1, skateState.progress + dt / 1.8);
+        const curI = d.i1 + skateState.progress * (d.i2 - d.i1);
+        const curW = d.L / curI;
+        skateState.angle = (skateState.angle - curW * dt * 0.35) % (Math.PI * 2);
+        drawSkaterCanvas();
+        if (skateState.progress >= 1) {
+          skateState.playing = false;
+          skatePlayBtn.textContent = "Geçişi yeniden canlandır";
+          return;
+        }
+        skateState.raf = requestAnimationFrame(stepSkateAnim);
+      }
+
+      skatePlayBtn.addEventListener("click", () => {
+        if (skateState.playing) {
+          stopSkateAnim();
+          drawSkaterCanvas();
+          return;
+        }
+        skateState.playing = true;
+        skateState.progress = 0;
+        skateState.lastTs = 0;
+        skatePlayBtn.textContent = "Durdur";
+        drawSkaterCanvas();
+        skateState.raf = requestAnimationFrame(stepSkateAnim);
+      });
+
+      skateForm.addEventListener("submit", (e) => e.preventDefault());
+      skateForm.addEventListener("input", () => {
+        stopSkateAnim();
+        refreshSkater();
+      });
+      skateForm.addEventListener("reset", () => {
+        stopSkateAnim();
+        requestAnimationFrame(refreshSkater);
+      });
+
+      /* ── Lab 3: Eş Eksenli İki Diskin Kenetlenmesi ── */
+      const clutchForm = document.getElementById("kenetlenme-form");
+      const clutchCanvas = document.getElementById("kenetlenme-canvas");
+      const clutchTbody = document.getElementById("kenetlenme-tbody");
+      const clutchPlayBtn = document.getElementById("kenetlenme-play");
+      const clutchStatus = document.getElementById("kenetlenme-ozet");
+      const clutchState = { playing: false, progress: 1, a1: 0.2, a2: 1.1, raf: 0, lastTs: 0, data: null };
+
+      function stopClutchAnim() {
+        clutchState.playing = false;
+        clutchState.progress = 1;
+        clutchState.lastTs = 0;
+        if (clutchState.raf) cancelAnimationFrame(clutchState.raf);
+        clutchState.raf = 0;
+        clutchPlayBtn.textContent = "Kenetlenmeyi canlandır";
+      }
+
+      function drawDiskEllipse(ctx, cx, cy, rx, ry, thickness, angle, color, pal) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.32;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + thickness, rx, ry, 0, 0, Math.PI);
+        ctx.lineTo(cx - rx, cy);
+        ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, 0, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = pal.text;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.strokeStyle = pal.light ? "#1a1d2e" : "#0b1020";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(angle) * rx * 0.88, cy + Math.sin(angle) * ry * 0.88);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawClutchCanvas() {
+        const env = setupCanvas(clutchCanvas);
+        if (!env || !clutchState.data) return;
+        const { ctx, w, h, pal } = env;
+        const d = clutchState.data;
+        const compact = w < 490;
+
+        const leftBox = compact
+          ? { x: 12, y: 10, w: w - 24, h: Math.round(h * 0.45) }
+          : { x: 12, y: 12, w: Math.round(w * 0.40), h: h - 24 };
+        const rightBox = compact
+          ? { x: 12, y: leftBox.y + leftBox.h + 10, w: w - 24, h: h - (leftBox.y + leftBox.h + 20) }
+          : { x: leftBox.x + leftBox.w + 16, y: 12, w: w - (leftBox.x + leftBox.w + 28), h: h - 24 };
+
+        const u = clutchState.progress;
+        const dropFrac = Math.min(1, u / 0.35);
+        const slipFrac = u <= 0.35 ? 0 : (u - 0.35) / 0.65;
+        const curW1 = d.omega1 + slipFrac * (d.omegaFinal - d.omega1);
+        const curW2 = d.omega2 + slipFrac * (d.omegaFinal - d.omega2);
+
+        // Sol/Üst bölme: Eş eksenli iki disk
+        ctx.fillStyle = pal.text;
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(
+          u >= 0.999 ? `Kenetli · ω_son = ${fsigned(d.omegaFinal, 2)} rad/s` : "Kayma ve kenetlenme",
+          leftBox.x,
+          leftBox.y + 13
+        );
+
+        const shaftX = leftBox.x + leftBox.w * 0.46;
+        const topShaftY = leftBox.y + 24;
+        const botShaftY = leftBox.y + leftBox.h - 12;
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(shaftX, topShaftY);
+        ctx.lineTo(shaftX, botShaftY);
+        ctx.stroke();
+
+        const maxRx = Math.min(leftBox.w * 0.34, 62);
+        const rx1 = maxRx * (0.62 + 0.38 * (d.i1 / 5));
+        const rx2 = maxRx * (0.62 + 0.38 * (d.i2 / 5));
+        const y2 = leftBox.y + leftBox.h * 0.68;
+        const gapOpen = compact ? 30 : 38;
+        const y1 = y2 - 13 - (1 - dropFrac) * gapOpen;
+
+        drawDiskEllipse(ctx, shaftX, y2, rx2, rx2 * 0.34, 12, clutchState.a2, pal.accent2, pal);
+        drawDiskEllipse(ctx, shaftX, y1, rx1, rx1 * 0.34, 12, clutchState.a1, pal.accent, pal);
+
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(`ω₁: ${fsigned(curW1, 1)}`, leftBox.x + 2, y1 - 8);
+        ctx.fillStyle = pal.accent2;
+        ctx.fillText(`ω₂: ${fsigned(curW2, 1)}`, leftBox.x + 2, y2 + 18);
+
+        // Sağ/Alt bölme: İşaretli açısal momentum + Enerji kaybı
+        ctx.fillStyle = pal.text;
+        ctx.font = "600 12px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("İşaretli L dengesi ve K bütçesi", rightBox.x, rightBox.y + 13);
+
+        const momRows = [
+          { label: "L₁ (üst)", val: d.L1, col: pal.accent },
+          { label: "L₂ (alt)", val: d.L2, col: pal.accent2 },
+          { label: "L_son", val: d.LFinal, col: pal.text },
+        ];
+        const topAreaH = (rightBox.h - 24) * 0.60;
+        const lblW = 62;
+        const valW = 86;
+        const axisW = Math.max(60, rightBox.w - lblW - valW - 8);
+        const axisX0 = rightBox.x + lblW;
+        const zeroX = axisX0 + axisW * 0.5;
+        const maxAbsL = Math.max(Math.abs(d.L1), Math.abs(d.L2), Math.abs(d.LFinal), 1);
+
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(zeroX, rightBox.y + 22);
+        ctx.lineTo(zeroX, rightBox.y + 20 + topAreaH);
+        ctx.stroke();
+
+        const mRowH = topAreaH / momRows.length;
+        momRows.forEach((row, idx) => {
+          const ym = rightBox.y + 22 + mRowH * (idx + 0.5);
+          const halfSpan = axisW * 0.48;
+          const len = (Math.abs(row.val) / maxAbsL) * halfSpan;
+          ctx.fillStyle = pal.muted;
+          ctx.font = "11.5px system-ui, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(row.label, rightBox.x, ym + 4);
+
+          ctx.fillStyle = row.col;
+          if (len > 0.5) {
+            ctx.fillRect(row.val >= 0 ? zeroX : zeroX - len, ym - 5.5, len, 11);
+          }
+          ctx.fillStyle = pal.text;
+          ctx.font = "11px system-ui, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(`${fsigned(row.val, 1)}`, rightBox.x + rightBox.w, ym + 4);
+        });
+
+        // Alt şerit: Mekanik enerji K_ilk = K_son + Isı
+        const eY = rightBox.y + 28 + topAreaH;
+        const eBarW = Math.max(60, rightBox.w - lblW - valW - 8);
+        const kRef = Math.max(d.kInitial, 1e-9);
+        const wKept = d.kInitial > 0 ? (d.kFinal / kRef) * eBarW : 0;
+        const wHeat = d.kInitial > 0 ? (d.heatLoss / kRef) * eBarW : 0;
+
+        ctx.fillStyle = pal.muted;
+        ctx.font = "11.5px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Enerji K", rightBox.x, eY + 11);
+
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(axisX0, eY, wKept, 13);
+        ctx.fillStyle = pal.danger;
+        ctx.fillRect(axisX0 + wKept, eY, wHeat, 13);
+        ctx.strokeStyle = pal.border;
+        ctx.strokeRect(axisX0, eY, eBarW, 13);
+
+        ctx.fillStyle = pal.text;
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(`${f(d.kFinal, 1)} + ${f(d.heatLoss, 1)} J`, rightBox.x + rightBox.w, eY + 11);
+
+        ctx.fillStyle = pal.muted;
+        ctx.textAlign = "left";
+        ctx.fillText(`Turkuaz: K_son (${f(d.kFinal, 1)} J) · Kırmızı: sürtünme ısısı (${f(d.heatLoss, 1)} J)`, axisX0, eY + 28);
+      }
+
+      function refreshClutch() {
+        const inputs = syncSettings(clutchForm);
+        const d = model.clutch({
+          i1: Number(inputs.i1),
+          omega1: Number(inputs.w1),
+          i2: Number(inputs.i2),
+          omega2: Number(inputs.w2),
+        });
+        clutchState.data = d;
+
+        document.getElementById("kenetlenme-wson").textContent = `${fsigned(d.omegaFinal, 2)} rad/s`;
+        document.getElementById("kenetlenme-l").textContent = `${fsigned(d.LFinal, 2)} kg·m²/s`;
+        document.getElementById("kenetlenme-kilk").textContent = `${f(d.kInitial, 2)} J`;
+        document.getElementById("kenetlenme-kson").textContent = `${f(d.kFinal, 2)} J`;
+        document.getElementById("kenetlenme-dk").textContent = d.deltaK === 0 ? "0 J" : `${MINUS}${f(d.heatLoss, 2)} J`;
+        document.getElementById("kenetlenme-isi").textContent = `% ${f(d.lossFraction * 100, 1)}`;
+
+        const dirNote =
+          Math.abs(d.omegaFinal) < 1e-9
+            ? "İki diskin zıt yönlü açısal momentumları birbirini tam sıfırladı; kenetlenen sistem durdu."
+            : d.omega1 === d.omega2
+              ? "İki disk başlangıçta aynı açısal hızla döndüğü için bağıl kayma ve ısı kaybı oluşmadı."
+              : `Bağıl kaymada sürtünme işi W_sürtünme = ${MINUS}${f(d.heatNumeric, 2)} J (kuramsal ΔK = ${d.deltaK === 0 ? "0" : MINUS + f(d.heatLoss, 2)} J).`;
+        clutchStatus.textContent =
+          `L₁ + L₂ = ${fsigned(d.L1, 2)} + (${fsigned(d.L2, 2)}) = ${fsigned(d.LFinal, 2)} kg·m²/s korunur. ${dirNote}`;
+
+        replaceRows(clutchTbody, [
+          ["Üst disk (ilk)", `${f(d.i1, 2)} kg·m²`, `${fsigned(d.omega1, 2)} rad/s`, `${fsigned(d.L1, 2)} kg·m²/s`, `${f(d.k1, 2)} J`],
+          ["Alt disk (ilk)", `${f(d.i2, 2)} kg·m²`, `${fsigned(d.omega2, 2)} rad/s`, `${fsigned(d.L2, 2)} kg·m²/s`, `${f(d.k2, 2)} J`],
+          ["Kenetlenme öncesi toplam", `${f(d.iTotal, 2)} kg·m²`, "ayrı dönüş", `${fsigned(d.LTotal, 2)} kg·m²/s`, `${f(d.kInitial, 2)} J`],
+          ["Kenetlenme sonrası (kuram)", `${f(d.iTotal, 2)} kg·m²`, `${fsigned(d.omegaFinal, 2)} rad/s`, `${fsigned(d.LFinal, 2)} kg·m²/s`, `${f(d.kFinal, 2)} J`],
+          ["Sayısal kayma hesabı", `Δθ = ${f(d.slipAngle, 2)} rad`, `${fsigned(d.omegaFinalNumeric, 2)} rad/s`, `${fsigned(d.LFinal, 2)} kg·m²/s`, `Isı: ${f(d.heatNumeric, 2)} J`],
+        ]);
+        drawClutchCanvas();
+      }
+
+      function stepClutchAnim(ts) {
+        if (!clutchState.playing) return;
+        if (!clutchState.lastTs) clutchState.lastTs = ts;
+        const dt = Math.min(0.05, (ts - clutchState.lastTs) / 1000);
+        clutchState.lastTs = ts;
+        const d = clutchState.data;
+        clutchState.progress = Math.min(1, clutchState.progress + dt / 1.9);
+        const u = clutchState.progress;
+        const slipFrac = u <= 0.35 ? 0 : (u - 0.35) / 0.65;
+        const w1 = d.omega1 + slipFrac * (d.omegaFinal - d.omega1);
+        const w2 = d.omega2 + slipFrac * (d.omegaFinal - d.omega2);
+        clutchState.a1 = (clutchState.a1 - w1 * dt * 0.35) % (Math.PI * 2);
+        clutchState.a2 = (clutchState.a2 - w2 * dt * 0.35) % (Math.PI * 2);
+        drawClutchCanvas();
+        if (clutchState.progress >= 1) {
+          clutchState.playing = false;
+          clutchPlayBtn.textContent = "Kenetlenmeyi yeniden canlandır";
+          return;
+        }
+        clutchState.raf = requestAnimationFrame(stepClutchAnim);
+      }
+
+      clutchPlayBtn.addEventListener("click", () => {
+        if (clutchState.playing) {
+          stopClutchAnim();
+          drawClutchCanvas();
+          return;
+        }
+        clutchState.playing = true;
+        clutchState.progress = 0;
+        clutchState.lastTs = 0;
+        clutchPlayBtn.textContent = "Durdur";
+        drawClutchCanvas();
+        clutchState.raf = requestAnimationFrame(stepClutchAnim);
+      });
+
+      clutchForm.addEventListener("submit", (e) => e.preventDefault());
+      clutchForm.addEventListener("input", () => {
+        stopClutchAnim();
+        refreshClutch();
+      });
+      clutchForm.addEventListener("reset", () => {
+        stopClutchAnim();
+        requestAnimationFrame(refreshClutch);
+      });
+
+      /* ── Tema ve boyut gözlemcileri ── */
+      const redrawAll = () => {
+        drawRollingCanvas();
+        drawSkaterCanvas();
+        drawClutchCanvas();
+      };
+      const ro = new ResizeObserver(redrawAll);
+      ro.observe(rollCanvas);
+      ro.observe(skateCanvas);
+      ro.observe(clutchCanvas);
+      new MutationObserver(redrawAll).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+
+      refreshRolling();
+      refreshSkater();
+      refreshClutch();
+    })();
+  </script>
+</body>
+</html>

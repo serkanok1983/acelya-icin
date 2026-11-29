@@ -293,9 +293,11 @@
       <input id="tahmin-montaj" name="montaj" type="text" inputmode="decimal" pattern="[0-9]{1,3}([.,][0-9]{1,2})?" maxlength="6" required data-answer-label="Montajı hızlandırınca tahminin (iş/saat)">
       <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve iki hattı karşılaştır</button>
     </form>
-    <div class="up-row" data-after-comparison hidden>
-      <button type="button" class="app-btn-ghost" data-hat-plani="kesim">A planını hatta çalıştır</button>
-      <button type="button" class="app-btn-ghost" data-hat-plani="montaj">B planını hatta çalıştır</button>
+    <div data-after-comparison hidden>
+      <div class="up-row">
+        <button type="button" class="app-btn-ghost" data-hat-plani="kesim">A planını hatta çalıştır</button>
+        <button type="button" class="app-btn-ghost" data-hat-plani="montaj">B planını hatta çalıştır</button>
+      </div>
     </div>
   </section>
 

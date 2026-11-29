@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Faz Diyagramları ve Hâl Değişimleri: Gizli Isı ve Üçlü Nokta</title>
+  <meta name="description" content="Sabit güçte ısınma eğrisinde gizli ısı platolarını, Clausius–Clapeyron bağıntısıyla basınca bağlı kaynama noktasını ve H₂O ile CO₂ faz diyagramlarında üçlü noktayı inceleyin.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/workshop-response.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="faz-diyagramlari-ve-hal-degisimleri">
+  <main class="app-content lesson">
+    <header class="lesson-intro">
+      <h1>Faz Diyagramları ve Hâl Değişimleri: Gizli Isı ve Üçlü Nokta</h1>
+      <p>Hâl değişimi sırasında enerji verildiği hâlde termometre neden yerinde sayar? Suyun ısınma platolarını, dış basıncın kaynama sıcaklığına etkisini ve üçlü noktanın sıvı faz için koyduğu alt sınırı üç ayrı modelle inceleyin.</p>
+    </header>
+    <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#isinma">Isınma eğrisi ve gizli ısı</a>
+      <a href="#erime-buharlasma-atolyesi">Erime ve süblimleşme tahmini</a>
+      <a href="#clausius">Clausius–Clapeyron ve kaynama</a>
+      <a href="#faz-haritasi">Su ve CO₂ faz diyagramları</a>
+      <a href="#sinama">Kendini sına</a>
+    </nav>
+
+    <section id="isinma" class="lesson-lab" aria-labelledby="isinma-title">
+      <h2 id="isinma-title">Sabit güçte ısınma eğrisi ve gizli ısı</h2>
+      <p>1 atm sabit basınçta −20 °C sıcaklıktaki buz örneğine sabit güçle ısı aktarın. Erime (0 °C) ve kaynama (100 °C) platolarının genişliğini karşılaştırın; iki düzlüğün oranının kütleden ve ısıtıcı gücünden bağımsız olarak ΔH<sub>buh</sub> / ΔH<sub>erime</sub> = 2257 / 333,55 ≈ 6,77 kaldığını gözlemleyin.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="isinma-mass">Su / buz kütlesi</label>
+            <span data-setting="mass" data-unit="g" aria-hidden="true"></span>
+            <input type="range" name="mass" id="isinma-mass" min="50" max="500" step="10" value="100">
+          </div>
+          <div>
+            <label for="isinma-power">Sabit ısıtıcı gücü</label>
+            <span data-setting="power" data-unit="W" aria-hidden="true"></span>
+            <input type="range" name="power" id="isinma-power" min="100" max="1000" step="50" value="500">
+          </div>
+          <div>
+            <label for="isinma-heat">Eklenen ısı Q</label>
+            <span data-setting="heat" data-unit="kJ" aria-hidden="true"></span>
+            <input type="range" name="heat" id="isinma-heat" min="0" max="310" step="5" value="150">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl id="isinma-olcumleri" class="lesson-metrics" aria-label="Isınma eğrisi ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Örnek sıcaklığı</dt><dd data-result>—</dd></div>
+            <div><dt>Geçen süre (Q / P)</dt><dd data-result>—</dd></div>
+            <div><dt>Anlık faz durumu</dt><dd data-result>—</dd></div>
+            <div><dt>Kütle payları</dt><dd data-result>—</dd></div>
+            <div><dt>Erime platosu (0 °C)</dt><dd data-result>—</dd></div>
+            <div><dt>Kaynama platosu (100 °C)</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas role="img" aria-label="Sabit basınçta eklenen ısıya bağlı parçalı ısınma eğrisi"></canvas>
+            <figcaption>Kesikli mor eğri −20 °C buzdan 120 °C buhara tüm ısınma yolunu, düz turkuaz çizgi seçili Q değerine kadar kat edilen yolu, yatay kesikli turuncu çizgi ise anlık sıcaklığı gösterir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Sabit güçte ısınma eğrisi aşamaları">
+              <thead><tr><th scope="col">Aşama</th><th scope="col">Sıcaklık</th><th scope="col">Gereken ısı</th><th scope="col">Süre</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">1 atm (101,325 kPa) izobarik ısıtma, çevreye ısı kaybı yok, örnek içinde anlık ısıl denge. NIST sabitleri: c<sub>buz</sub> = 2,09 J/(g·K), ΔH<sub>erime</sub> = 333,55 J/g, c<sub>su</sub> = 4,184 J/(g·K), ΔH<sub>buharlaşma</sub> = 2257 J/g, c<sub>buhar</sub> = 2,01 J/(g·K) (100 °C yakınında izobarik su buharı).</p>
+    </section>
+
+    <section class="workshop-response" id="erime-buharlasma-atolyesi" data-lesson-workshop aria-labelledby="erime-buharlasma-baslik">
+      <h2 id="erime-buharlasma-baslik">Erime platosu mu daha uzun sürer, kaynama platosu mu?</h2>
+      <p>1 atm (101,325 kPa) dış basınçta 0 °C sıcaklıktaki 100 g saf buz, çevreye ısı kaybı olmayan bir kapta sabit 500 W (500 J/s) güçle ısıtılıyor. Buz bütünüyle eriyor, oluşan sıvı su 100 °C’ye ısınıyor ve tamamı buhara dönüşene dek kaynıyor. İkinci gözlemde ise aynı 1 atm açık hava basıncında −80 °C’deki katı karbondioksit (kuru buz) ısıtılıyor.</p>
+      <form>
+        <label for="atolye-sure">100 g örneğin 0 °C’de tamamen erimesi ile 100 °C’de tamamen buharlaşması süreleri nasıl karşılaştırılır?</label>
+        <select id="atolye-sure" name="sure" data-answer-label="Tamamen erime ile tamamen kaynama süreleri" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="yakin">İki hâl değişimi yaklaşık aynı süre sürer</option>
+          <option value="kaynama-uzun">Kaynama platosu erime platosunun 6 kattan fazlası kadar sürer</option>
+          <option value="erime-uzun">Katı örgüyü kırmak zor olduğu için erime daha uzun sürer</option>
+        </select>
+        <label for="atolye-co2">1 atm basınçta katı CO₂ ısıtılırsa hangi hâl değişimi gözlenir?</label>
+        <select id="atolye-co2" name="co2" data-answer-label="1 atm basınçta katı CO₂ ısıtılırsa" required>
+          <option value="">Bir tahmin seç</option>
+          <option value="eri">Önce sıvı CO₂’ye erir, sonra kaynar</option>
+          <option value="sublim">Üçlü nokta 1 atm’nin üstünde olduğu için doğrudan gaza geçer</option>
+          <option value="kritik">Doğrudan süperkritik akışkana geçer</option>
+        </select>
+        <label for="atolye-gerekce">Moleküller arası etkileşimlerin erimede kısmen gevşemesini, buharlaşmada tamamen kopmasını ve üçlü nokta basıncını düşünerek iki tahminini gerekçelendir.</label>
+        <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve hesapla karşılaştır</button>
+      </form>
+      <div data-after-comparison hidden>
+        <button type="button" class="app-btn-ghost" data-faz-deney="isinma">100 g suyun 500 W ısınma eğrisini ve plato sürelerini aç</button>
+        <button type="button" class="app-btn-ghost" data-faz-deney="co2">1 atm’de CO₂ süblimleşme yolunu faz diyagramında aç</button>
+      </div>
+    </section>
+
+    <section id="clausius" class="lesson-lab" aria-labelledby="clausius-title">
+      <h2 id="clausius-title">Clausius–Clapeyron ve basınca bağlı kaynama noktası</h2>
+      <p>Sıvının denge buhar basıncı dış basınca eşitlendiğinde sıvının içinden kabarcıklar yükselir ve kaynama başlar. Yüksek dağ zirvesinden (Everest ~33 kPa, Erzurum ~80 kPa) düdüklü tencereye (200 kPa) kadar dış basıncı değiştirip kaynama noktasını okuyun.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="clausius-substance">Sıvı türü</label>
+            <select name="substance" id="clausius-substance">
+              <option value="water">Su (H₂O · 40,65 kJ/mol)</option>
+              <option value="ethanol">Etanol (C₂H₅OH · 38,56 kJ/mol)</option>
+            </select>
+          </div>
+          <div>
+            <label for="clausius-pressure">Ortam dış basıncı P</label>
+            <span data-setting="pressure" data-unit="kPa" aria-hidden="true"></span>
+            <input type="range" name="pressure" id="clausius-pressure" min="20" max="200" step="1" value="80">
+          </div>
+          <div>
+            <label for="clausius-temp">Buhar basıncı için sıcaklık T</label>
+            <span data-setting="temp" data-unit="°C" aria-hidden="true"></span>
+            <input type="range" name="temp" id="clausius-temp" min="10" max="125" step="1" value="90">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl id="clausius-olcumleri" class="lesson-metrics" aria-label="Clausius–Clapeyron kaynama ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Kaynama sıcaklığı (°C)</dt><dd data-result>—</dd></div>
+            <div><dt>Kaynama sıcaklığı (K)</dt><dd data-result>—</dd></div>
+            <div><dt>1 atm’e göre kayma</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili T’de buhar basıncı</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili T ve P’de durum</dt><dd data-result>—</dd></div>
+            <div><dt>Kaynamada eğim dP/dT</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas role="img" aria-label="Sıcaklığa bağlı denge buhar basıncı eğrileri ve dış basınç kesişimi"></canvas>
+            <figcaption>Turkuaz eğri seçili sıvının, mor eğri karşılaştırılan sıvının P<sub>buhar</sub>(T) eğrisidir. Kesikli turuncu çizgi seçili dış basıncı P, kesikli gri çizgi 1 atm (101,325 kPa) düzeyini gösterir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="Farklı irtifa ve basınçlarda kaynama noktaları">
+              <thead><tr><th scope="col">Ortam · Basınç</th><th scope="col">Su T<sub>kay</sub></th><th scope="col">Etanol T<sub>kay</sub></th><th scope="col">dP/dT (seçili)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">Model sınırı: ln(P/P₀) = −(ΔH<sub>vap</sub>/R)(1/T − 1/T₀) bağıntısı ΔH<sub>vap</sub> değerini sıcaklıktan bağımsız kabul eder, buharı ideal gaz sayar (R = 8,314462618 J/(mol·K)) ve sıvının molar hacmini buharın yanında ihmal eder. Gerçekte ΔH<sub>vap</sub> sıcaklıkla hafifçe azaldığından (suda 0 °C’de ~45,05 kJ/mol, 100 °C’de 40,65 kJ/mol) denklem referans noktası T₀ çevresinde en doğrudur.</p>
+    </section>
+
+    <section id="faz-haritasi" class="lesson-lab" aria-labelledby="faz-haritasi-title">
+      <h2 id="faz-haritasi-title">Su ve karbondioksit faz diyagramları: üçlü nokta ve süblimleşme</h2>
+      <p>H₂O ve CO₂’nin (T, P) faz haritalarını karşılaştırın. Suyun üçlü noktası (0,01 °C; 0,611657 kPa) 1 atm’nin çok altındayken CO₂’nin üçlü noktası (−56,56 °C; 518 kPa ≈ 5,11 atm) 1 atm’nin üstündedir; bu yüzden kuru buz açık havada doğrudan süblimleşir, 518 kPa üzerinde ise sıvı CO₂ belirir.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="faz-substance">İncelenen madde</label>
+            <select name="substance" id="faz-substance">
+              <option value="H2O">Su (H₂O · üçlü nokta 0,612 kPa)</option>
+              <option value="CO2">Karbondioksit (CO₂ · üçlü nokta 518 kPa)</option>
+            </select>
+          </div>
+          <div>
+            <label for="faz-preset">Basınç rejimi (izobarik yol)</label>
+            <select name="preset" id="faz-preset">
+              <option value="atm">1 atm açık hava (101,325 kPa)</option>
+              <option value="vakum">Düşük vakum / liyofilizasyon (0,20 kPa)</option>
+              <option value="yuksek-co2">CO₂ üçlü nokta üstü (1000 kPa ≈ 9,87 atm)</option>
+              <option value="super-co2">CO₂ kritik üstü (9000 kPa)</option>
+              <option value="super-h2o">H₂O kritik üstü (25 000 kPa)</option>
+              <option value="custom">Sürgüyle seçili özel basınç</option>
+            </select>
+          </div>
+          <div>
+            <label for="faz-logp">Basınç düzeyi (log₁₀ ölçek)</label>
+            <span id="faz-p-setting" aria-hidden="true">101,33 kPa</span>
+            <input type="range" name="logp" id="faz-logp" min="-1" max="4.4" step="0.02" value="2">
+          </div>
+          <div>
+            <label for="faz-temp">İncelenen sıcaklık T</label>
+            <span id="faz-t-setting" aria-hidden="true">20 °C</span>
+            <input type="range" name="temp" id="faz-temp" min="-90" max="400" step="1" value="20">
+          </div>
+          <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
+        </form>
+        <div class="lesson-output">
+          <dl id="faz-olcumleri" class="lesson-metrics" aria-label="Faz diyagramı ölçümleri" aria-live="polite" tabindex="-1">
+            <div><dt>Seçili (T, P) fazı</dt><dd data-result>—</dd></div>
+            <div><dt>Üçlü nokta (T<sub>üç</sub>, P<sub>üç</sub>)</dt><dd data-result>—</dd></div>
+            <div><dt>Kritik nokta (T<sub>kr</sub>, P<sub>kr</sub>)</dt><dd data-result>—</dd></div>
+            <div><dt>Erime eğrisi eğimi dP/dT</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili P’de sınır geçişleri</dt><dd data-result>—</dd></div>
+            <div><dt>−80 → +40 °C izobarik yol</dt><dd data-result>—</dd></div>
+          </dl>
+          <figure>
+            <canvas id="faz-canvas" role="img" aria-label="Sıcaklık ve logaritmik basınç eksenlerinde faz diyagramı"></canvas>
+            <figcaption>Düşey eksen log₁₀(P/kPa) ölçeğindedir. Turuncu kesikli çizgi seçili P izobarını, kalın turuncu şerit −80 °C ile +40 °C arasındaki ısıtma yolunu, halka ise seçili (T, P) durumunu gösterir.</figcaption>
+          </figure>
+          <details class="lesson-data">
+            <summary>Veri tablosu</summary>
+            <table aria-label="H₂O ve CO₂ faz diyagramı karakteristik noktaları ve seçili basınç karşılaştırması">
+              <thead><tr><th scope="col">Özellik / Koşul</th><th scope="col">Su (H₂O)</th><th scope="col">Karbondioksit (CO₂)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+      <p class="lesson-limit">NIST / IUPAC sabitleri: H₂O üçlü nokta 0,01 °C ve 0,611657 kPa, kritik nokta 373,95 °C ve 22 064 kPa; CO₂ üçlü nokta −56,56 °C ve 518 kPa, kritik nokta 30,98 °C ve 7377 kPa. Çok yüksek basınçlardaki buz polimorfları (buz II, III, V, VI, VII; &gt;200 MPa) bu ölçeğin dışındadır.</p>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Modeli okumak</h2>
+      <h3>Gizli ısı neden sıcaklığı değiştirmez?</h3>
+      <p>Tek fazlı bölgede aktarılan ısı moleküllerin ortalama öteleme, dönme ve titreşim kinetik enerjisini büyütür; bu artış termometrede ΔT = Q/(mc) olarak okunur. Sabit basınçta erime veya kaynama sıcaklığına varıldığında ise verilen enerji sıcaklığı yükseltmek yerine moleküller arası çekimleri çözmeye (potansiyel enerjiyi artırmaya) gider. Suda erime sırasında hidrojen bağlarının yalnız küçük bir kesri koparken kaynamada moleküller birbirinden neredeyse tümüyle ayrılır; bu nedenle ΔH<sub>buh</sub> (2257 J/g), ΔH<sub>erime</sub> (333,55 J/g) değerinin 6,77 katıdır.</p>
+      <h3>Clapeyron eğimi ve suyun yoğunluk anomalisi</h3>
+      <p>İki fazın kimyasal potansiyellerinin eşitliğinden türetilen tam Clapeyron denklemi dP/dT = ΔH/(TΔV) biçimindedir. Buharlaşmada ΔV<sub>gaz−sıvı</sub> &gt; 0 ve ΔH<sub>vap</sub> &gt; 0 olduğundan her saf sıvının kaynama noktası basınçla yükselir. Erimede ise CO₂ gibi çoğu maddede katı sıvıdan yoğundur (ΔV<sub>erime</sub> &gt; 0, dP/dT &gt; 0); buna karşılık hekzagonal buz (buz Ih) sıvı sudan daha seyrek bir hidrojen bağı kafesi kurduğu için erirken hacim küçülür (ΔV<sub>erime</sub> = −1,634 cm³/mol &lt; 0) ve suyun erime eğrisi sola yatar (dP/dT ≈ −13,5 MPa/K &lt; 0).</p>
+      <h3>Gibbs faz kuralı, üçlü nokta ve kritik nokta</h3>
+      <p>Tek bileşenli (C = 1) saf bir maddede Gibbs faz kuralı F = C − P + 2 = 3 − P serbestlik derecesi verir. Tek fazlı bölgede (P = 1) sıcaklık ve basınç birbirinden bağımsız değiştirilebilir (F = 2). İki faz dengede iken (P = 2, F = 1) basınç seçildiğinde geçiş sıcaklığı tek olarak belirlenir. Üç fazın (katı, sıvı, gaz; P = 3) bir arada dengede kalabildiği üçlü noktada ise F = 0 olur: ne sıcaklık ne basınç oynatılabilir. Sıvı–gaz eğrisi kritik noktada sonlanır; T ≥ T<sub>kr</sub> ve P ≥ P<sub>kr</sub> bölgesinde sıvı ile gaz yoğunlukları eşitlenir ve faz sınırı ortadan kalkarak süperkritik akışkan oluşur.</p>
+    </section>
+
+    <section class="lesson-explanation" id="sinama">
+      <h2>Kendini sına</h2>
+      <details class="lesson-question">
+        <summary>Isıtıcı gücünü 500 W yerine 1000 W yaparsanız 100 g suyu kaynatmak için gereken enerji ve süre nasıl değişir?</summary>
+        <p>Gereken gizli ısı yalnız kütleye ve ΔH<sub>buh</sub> değerine bağlı olduğu için 225 700 J (225,7 kJ) olarak sabit kalır. Güç iki katına çıktığı için kaynama platosunun süresi yarıya, 451,40 saniyeden 225,70 saniyeye iner; kaynama/erime süre oranı ise yine 6,77 kalır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Suyu da kuru buz gibi hiç erimeden doğrudan süblimleştirmek mümkün müdür?</summary>
+        <p>Evet. Dış basınç suyun üçlü nokta basıncının (0,611657 kPa ≈ 0,006 atm) altına indirilirse sıvı su fazı kararlı olamaz; buz ısıtıldığında doğrudan su buharına geçer. Gıda ve ilaç sanayisinde dondurarak kurutma (liyofilizasyon) bu ilkeyle çalışır.</p>
+      </details>
+      <details class="lesson-question">
+        <summary>Oda sıcaklığındaki (20 °C) bir CO₂ yangın söndürücü tüpün içinde sıvı CO₂ bulunabilmesi için basınç en az ne olmalıdır?</summary>
+        <p>20 °C sıcaklık CO₂’nin kritik sıcaklığının (30,98 °C) altındadır; bu sıcaklıkta sıvı CO₂ ancak denge buhar basıncında (~5756 kPa ≈ 57 atm) veya üzerinde var olabilir. Tüpten dışarı (1 atm) çıkan akışkan ise hızla genleşip soğuyarak gaz ve kuru buz karına dönüşür.</p>
+      </details>
+    </section>
+
+    <section class="lesson-explanation">
+      <h2>Bundan sonra</h2>
+      <ul>
+        <li><a href="termokimya-ve-hess-yasasi.html">Termokimya ve Hess Yasası</a></li>
+        <li><a href="ideal-gaz.html">İdeal Gaz Yasası</a></li>
+        <li><a href="termodinamik.html">Termodinamik</a></li>
+        <li><a href="cozeltiler-ve-koligatif-ozellikler.html">Çözeltiler ve Koligatif Özellikler</a></li>
+        <li><a href="onsart.html#temel-kimya">Önşart · Temel Kimya</a></li>
+      </ul>
+      <h2>Kaynaklar</h2>
+      <ul>
+        <li><a href="https://webbook.nist.gov/">NIST Chemistry WebBook · Su ve karbondioksit termofiziksel sabitleri</a></li>
+        <li><a href="https://goldbook.iupac.org/">IUPAC Gold Book · Faz kuralı, üçlü nokta ve kritik nokta tanımları</a></li>
+        <li><a href="https://openstax.org/">OpenStax · Chemistry 2e, Faz geçişleri ve faz diyagramları</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="shared/lesson-lab.js"></script>
+  <script src="shared/workshop-response.js"></script>
+  <script>
+    "use strict";
+
+    const LessonModel = (() => {
+      /* KERNEL-BEGIN */
+
+      const CONSTANTS = Object.freeze({
+        R: 8.314462618,
+        P_ATM: 101.325,
+        T_ZERO: 273.15,
+        C_ICE: 2.09,
+        DH_MELT: 333.55,
+        C_WATER: 4.184,
+        DH_VAP_MASS: 2257,
+        C_STEAM: 2.01,
+        T_START_DEFAULT: -20,
+        T_END_DEFAULT: 120,
+      });
+
+      const CLAUSIUS_SUBSTANCES = Object.freeze({
+        water: Object.freeze({
+          key: "water",
+          name: "Su (H₂O)",
+          dHVap: 40650,
+          t0K: 373.15,
+          p0KPa: 101.325,
+        }),
+        ethanol: Object.freeze({
+          key: "ethanol",
+          name: "Etanol (C₂H₅OH)",
+          dHVap: 38560,
+          t0K: 351.5,
+          p0KPa: 101.325,
+        }),
+      });
+
+      function solveKirchhoffRankine(t1, p1, t2, p2, t3, p3) {
+        const x2 = 1 / t1 - 1 / t2;
+        const y2 = Math.log(t2 / t1);
+        const z2 = Math.log(p2 / p1);
+        const x3 = 1 / t1 - 1 / t3;
+        const y3 = Math.log(t3 / t1);
+        const z3 = Math.log(p3 / p1);
+        const det = x2 * y3 - x3 * y2;
+        return Object.freeze({
+          t1,
+          p1,
+          b: (z2 * y3 - z3 * y2) / det,
+          c: (x2 * z3 - x3 * z2) / det,
+        });
+      }
+
+      const co2SubB = Math.log(518 / 101.325) / (1 / 194.65 - 1 / 216.59);
+
+      const PHASE_SUBSTANCES = Object.freeze({
+        H2O: Object.freeze({
+          key: "H2O",
+          name: "Su (H₂O)",
+          tripleTC: 0.01,
+          tripleTK: 273.16,
+          triplePKPa: 0.611657,
+          critTC: 373.95,
+          critTK: 647.10,
+          critPKPa: 22064,
+          fusionSlopeKPaPerK: -13463,
+          subB: 51060 / CONSTANTS.R,
+          vapKR: solveKirchhoffRankine(273.16, 0.611657, 373.15, 101.325, 647.10, 22064),
+        }),
+        CO2: Object.freeze({
+          key: "CO2",
+          name: "Karbondioksit (CO₂)",
+          tripleTC: -56.56,
+          tripleTK: 216.59,
+          triplePKPa: 518,
+          critTC: 30.98,
+          critTK: 304.13,
+          critPKPa: 7377,
+          fusionSlopeKPaPerK: 5048,
+          subB: co2SubB,
+          vapKR: solveKirchhoffRankine(216.59, 518, 273.15, 3485, 304.13, 7377),
+        }),
+      });
+
+      function heatingBounds(massG, tStartC = CONSTANTS.T_START_DEFAULT, tEndC = CONSTANTS.T_END_DEFAULT) {
+        if (!(massG > 0) || !(tStartC <= 0) || !(tEndC >= 100)) {
+          throw new RangeError("Geçersiz kütle veya sıcaklık aralığı");
+        }
+        const qIce = massG * CONSTANTS.C_ICE * (0 - tStartC);
+        const qMelt = massG * CONSTANTS.DH_MELT;
+        const qWater = massG * CONSTANTS.C_WATER * 100;
+        const qBoil = massG * CONSTANTS.DH_VAP_MASS;
+        const qSteam = massG * CONSTANTS.C_STEAM * (tEndC - 100);
+        const Q1 = qIce;
+        const Q2 = Q1 + qMelt;
+        const Q3 = Q2 + qWater;
+        const Q4 = Q3 + qBoil;
+        const Q5 = Q4 + qSteam;
+        return Object.freeze({
+          massG,
+          tStartC,
+          tEndC,
+          qIce,
+          qMelt,
+          qWater,
+          qBoil,
+          qSteam,
+          Q1,
+          Q2,
+          Q3,
+          Q4,
+          Q5,
+          qTotal: Q5,
+          boilToMeltRatio: CONSTANTS.DH_VAP_MASS / CONSTANTS.DH_MELT,
+        });
+      }
+
+      function heatingState(massG, powerW, qJ, tStartC = CONSTANTS.T_START_DEFAULT, tEndC = CONSTANTS.T_END_DEFAULT) {
+        if (!(massG > 0) || !(powerW > 0) || !(qJ >= 0)) {
+          throw new RangeError("Kütle ve güç pozitif, ısı negatif olmayan sayı olmalıdır");
+        }
+        const bounds = heatingBounds(massG, tStartC, tEndC);
+        const timeS = qJ / powerW;
+        let tempC;
+        let phase;
+        let phaseLabel;
+        let solidFrac = 0;
+        let liquidFrac = 0;
+        let vaporFrac = 0;
+
+        if (qJ < bounds.Q1) {
+          tempC = tStartC + qJ / (massG * CONSTANTS.C_ICE);
+          phase = "solid";
+          phaseLabel = "Katı (buz)";
+          solidFrac = 1;
+        } else if (qJ <= bounds.Q2) {
+          tempC = 0;
+          phase = "melting";
+          phaseLabel = "Katı + sıvı (erime)";
+          liquidFrac = bounds.qMelt > 0 ? (qJ - bounds.Q1) / bounds.qMelt : 1;
+          solidFrac = 1 - liquidFrac;
+        } else if (qJ < bounds.Q3) {
+          tempC = (qJ - bounds.Q2) / (massG * CONSTANTS.C_WATER);
+          phase = "liquid";
+          phaseLabel = "Sıvı (su)";
+          liquidFrac = 1;
+        } else if (qJ <= bounds.Q4) {
+          tempC = 100;
+          phase = "boiling";
+          phaseLabel = "Sıvı + buhar (kaynama)";
+          vaporFrac = bounds.qBoil > 0 ? (qJ - bounds.Q3) / bounds.qBoil : 1;
+          liquidFrac = 1 - vaporFrac;
+        } else {
+          tempC = 100 + (qJ - bounds.Q4) / (massG * CONSTANTS.C_STEAM);
+          phase = "vapor";
+          phaseLabel = "Gaz (su buharı)";
+          vaporFrac = 1;
+        }
+
+        return Object.freeze({
+          qJ,
+          timeS,
+          tempC,
+          tempK: tempC + CONSTANTS.T_ZERO,
+          phase,
+          phaseLabel,
+          solidFrac,
+          liquidFrac,
+          vaporFrac,
+          bounds,
+        });
+      }
+
+      function heatForTemp(massG, tempC, phaseFrac = 0, tStartC = CONSTANTS.T_START_DEFAULT) {
+        if (!(massG > 0) || !(tempC >= tStartC) || !(phaseFrac >= 0 && phaseFrac <= 1)) {
+          throw new RangeError("Geçersiz ters ısınma parametresi");
+        }
+        const b = heatingBounds(massG, tStartC, Math.max(120, tempC));
+        if (tempC < 0) return massG * CONSTANTS.C_ICE * (tempC - tStartC);
+        if (tempC === 0) return b.Q1 + phaseFrac * b.qMelt;
+        if (tempC < 100) return b.Q2 + massG * CONSTANTS.C_WATER * tempC;
+        if (tempC === 100) return b.Q3 + phaseFrac * b.qBoil;
+        return b.Q4 + massG * CONSTANTS.C_STEAM * (tempC - 100);
+      }
+
+      function vaporPressure(substanceKey, tempC) {
+        const sub = CLAUSIUS_SUBSTANCES[substanceKey];
+        if (!sub) throw new RangeError("Bilinmeyen sıvı: " + substanceKey);
+        const tempK = tempC + CONSTANTS.T_ZERO;
+        if (!(tempK > 0)) throw new RangeError("Mutlak sıcaklık pozitif olmalıdır");
+        const pressureKPa = sub.p0KPa * Math.exp(-(sub.dHVap / CONSTANTS.R) * (1 / tempK - 1 / sub.t0K));
+        const slopeKPaPerK = (pressureKPa * sub.dHVap) / (CONSTANTS.R * tempK * tempK);
+        return Object.freeze({
+          substanceKey,
+          tempC,
+          tempK,
+          pressureKPa,
+          pressureAtm: pressureKPa / CONSTANTS.P_ATM,
+          slopeKPaPerK,
+        });
+      }
+
+      function boilingPoint(substanceKey, pressureKPa) {
+        const sub = CLAUSIUS_SUBSTANCES[substanceKey];
+        if (!sub) throw new RangeError("Bilinmeyen sıvı: " + substanceKey);
+        if (!(pressureKPa > 0)) throw new RangeError("Basınç pozitif olmalıdır");
+        const invT = 1 / sub.t0K - (CONSTANTS.R / sub.dHVap) * Math.log(pressureKPa / sub.p0KPa);
+        const tempK = 1 / invT;
+        const tempC = tempK - CONSTANTS.T_ZERO;
+        const slopeKPaPerK = (pressureKPa * sub.dHVap) / (CONSTANTS.R * tempK * tempK);
+        return Object.freeze({
+          substanceKey,
+          pressureKPa,
+          pressureAtm: pressureKPa / CONSTANTS.P_ATM,
+          tempK,
+          tempC,
+          deltaFromAtmC: tempK - sub.t0K,
+          slopeKPaPerK,
+        });
+      }
+
+      function getPhaseSubstance(substanceKey) {
+        const sub = PHASE_SUBSTANCES[substanceKey];
+        if (!sub) throw new RangeError("Bilinmeyen madde: " + substanceKey);
+        return sub;
+      }
+
+      function sublimationPressure(substanceKey, tempC) {
+        const sub = getPhaseSubstance(substanceKey);
+        const tempK = tempC + CONSTANTS.T_ZERO;
+        if (!(tempK > 0) || tempC > sub.tripleTC + 1e-9) {
+          throw new RangeError("Süblimleşme eğrisi üçlü nokta sıcaklığına kadar tanımlıdır");
+        }
+        return sub.triplePKPa * Math.exp(sub.subB * (1 / sub.tripleTK - 1 / tempK));
+      }
+
+      function sublimationTemp(substanceKey, pressureKPa) {
+        const sub = getPhaseSubstance(substanceKey);
+        if (!(pressureKPa > 0) || pressureKPa > sub.triplePKPa * (1 + 1e-12)) {
+          throw new RangeError("Süblimleşme sıcaklığı üçlü nokta basıncının altında tanımlıdır");
+        }
+        const invT = 1 / sub.tripleTK - Math.log(pressureKPa / sub.triplePKPa) / sub.subB;
+        return 1 / invT - CONSTANTS.T_ZERO;
+      }
+
+      function meltingTemp(substanceKey, pressureKPa) {
+        const sub = getPhaseSubstance(substanceKey);
+        if (pressureKPa < sub.triplePKPa * (1 - 1e-12)) {
+          throw new RangeError("Erime sınırı üçlü nokta basıncı ve üzerinde tanımlıdır");
+        }
+        return sub.tripleTC + (pressureKPa - sub.triplePKPa) / sub.fusionSlopeKPaPerK;
+      }
+
+      function meltingPressure(substanceKey, tempC) {
+        const sub = getPhaseSubstance(substanceKey);
+        return sub.triplePKPa + (tempC - sub.tripleTC) * sub.fusionSlopeKPaPerK;
+      }
+
+      function saturationPressure(substanceKey, tempC) {
+        const sub = getPhaseSubstance(substanceKey);
+        if (tempC < sub.tripleTC - 1e-9 || tempC > sub.critTC + 1e-9) {
+          throw new RangeError("Sıvı–gaz doygunluk eğrisi üçlü nokta ile kritik nokta arasındadır");
+        }
+        const tempK = tempC + CONSTANTS.T_ZERO;
+        const { t1, p1, b, c } = sub.vapKR;
+        return p1 * Math.exp(b * (1 / t1 - 1 / tempK) + c * Math.log(tempK / t1));
+      }
+
+      function boilingCurveTemp(substanceKey, pressureKPa) {
+        const sub = getPhaseSubstance(substanceKey);
+        if (pressureKPa < sub.triplePKPa * (1 - 1e-12) || pressureKPa > sub.critPKPa * (1 + 1e-12)) {
+          throw new RangeError("Kaynama eğrisi üçlü nokta ile kritik nokta basınçları arasındadır");
+        }
+        if (Math.abs(pressureKPa - sub.triplePKPa) <= 1e-12 * sub.triplePKPa) return sub.tripleTC;
+        if (Math.abs(pressureKPa - sub.critPKPa) <= 1e-12 * sub.critPKPa) return sub.critTC;
+        let lo = sub.tripleTC;
+        let hi = sub.critTC;
+        for (let i = 0; i < 64; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (saturationPressure(substanceKey, mid) < pressureKPa) lo = mid;
+          else hi = mid;
+        }
+        return 0.5 * (lo + hi);
+      }
+
+      function phasePoint(substanceKey, tempC, pressureKPa) {
+        const sub = getPhaseSubstance(substanceKey);
+        if (!(pressureKPa > 0) || !Number.isFinite(tempC)) {
+          throw new RangeError("Geçersiz sıcaklık veya basınç");
+        }
+        const liquidPossible = pressureKPa >= sub.triplePKPa;
+        const aboveCriticalP = pressureKPa >= sub.critPKPa;
+        const tSubC = !liquidPossible ? sublimationTemp(substanceKey, pressureKPa) : null;
+        const tMeltC = liquidPossible ? meltingTemp(substanceKey, pressureKPa) : null;
+        const tBoilC = liquidPossible && !aboveCriticalP ? boilingCurveTemp(substanceKey, pressureKPa) : null;
+
+        let phase;
+        let phaseLabel;
+        if (!liquidPossible) {
+          if (tempC < tSubC) {
+            phase = "solid";
+            phaseLabel = "Katı";
+          } else {
+            phase = "gas";
+            phaseLabel = "Gaz (buhar)";
+          }
+        } else if (!aboveCriticalP) {
+          if (tempC < tMeltC) {
+            phase = "solid";
+            phaseLabel = "Katı";
+          } else if (tempC < tBoilC) {
+            phase = "liquid";
+            phaseLabel = "Sıvı";
+          } else {
+            phase = "gas";
+            phaseLabel = "Gaz (buhar)";
+          }
+        } else {
+          if (tempC < tMeltC) {
+            phase = "solid";
+            phaseLabel = "Katı";
+          } else if (tempC < sub.critTC) {
+            phase = "liquid";
+            phaseLabel = "Sıkıştırılmış sıvı";
+          } else {
+            phase = "supercritical";
+            phaseLabel = "Süperkritik akışkan";
+          }
+        }
+
+        return Object.freeze({
+          substanceKey,
+          tempC,
+          pressureKPa,
+          pressureAtm: pressureKPa / CONSTANTS.P_ATM,
+          phase,
+          phaseLabel,
+          liquidPossible,
+          aboveCriticalP,
+          tSubC,
+          tMeltC,
+          tBoilC,
+          tripleTC: sub.tripleTC,
+          triplePKPa: sub.triplePKPa,
+          critTC: sub.critTC,
+          critPKPa: sub.critPKPa,
+          fusionSlopeKPaPerK: sub.fusionSlopeKPaPerK,
+        });
+      }
+
+      function isobarPath(substanceKey, pressureKPa, tFromC = -80, tToC = 40) {
+        if (!(tToC > tFromC)) throw new RangeError("Bitiş sıcaklığı başlangıçtan büyük olmalıdır");
+        const sub = getPhaseSubstance(substanceKey);
+        const info = phasePoint(substanceKey, tFromC, pressureKPa);
+        const transitions = [];
+        if (!info.liquidPossible) {
+          if (info.tSubC >= tFromC && info.tSubC <= tToC) {
+            transitions.push(Object.freeze({ type: "sublimation", label: "Süblimleşme", tempC: info.tSubC }));
+          }
+        } else {
+          if (info.tMeltC >= tFromC && info.tMeltC <= tToC) {
+            transitions.push(Object.freeze({ type: "melting", label: "Erime", tempC: info.tMeltC }));
+          }
+          if (!info.aboveCriticalP && info.tBoilC >= tFromC && info.tBoilC <= tToC) {
+            transitions.push(Object.freeze({ type: "boiling", label: "Kaynama", tempC: info.tBoilC }));
+          } else if (info.aboveCriticalP && sub.critTC >= tFromC && sub.critTC <= tToC) {
+            transitions.push(Object.freeze({ type: "supercritical", label: "Süperkritik geçiş", tempC: sub.critTC }));
+          }
+        }
+        const cuts = [tFromC, ...transitions.map((tr) => tr.tempC), tToC];
+        const segments = [];
+        for (let i = 0; i < cuts.length - 1; i++) {
+          const mid = 0.5 * (cuts[i] + cuts[i + 1]);
+          const st = phasePoint(substanceKey, mid, pressureKPa);
+          if (!segments.length || segments.at(-1).phase !== st.phase) {
+            segments.push(Object.freeze({ phase: st.phase, phaseLabel: st.phaseLabel, fromC: cuts[i], toC: cuts[i + 1] }));
+          } else {
+            const prev = segments.pop();
+            segments.push(Object.freeze({ phase: prev.phase, phaseLabel: prev.phaseLabel, fromC: prev.fromC, toC: cuts[i + 1] }));
+          }
+        }
+        const liquidAppears = segments.some((s) => s.phase === "liquid");
+        return Object.freeze({
+          substanceKey,
+          pressureKPa,
+          tFromC,
+          tToC,
+          liquidPossible: info.liquidPossible,
+          liquidAppears,
+          transitions: Object.freeze(transitions),
+          segments: Object.freeze(segments),
+        });
+      }
+
+      const api = Object.freeze({
+        CONSTANTS,
+        CLAUSIUS_SUBSTANCES,
+        PHASE_SUBSTANCES,
+        heatingBounds,
+        heatingState,
+        heatForTemp,
+        vaporPressure,
+        boilingPoint,
+        sublimationPressure,
+        sublimationTemp,
+        meltingTemp,
+        meltingPressure,
+        saturationPressure,
+        boilingCurveTemp,
+        phasePoint,
+        isobarPath,
+      });
+
+      if (typeof window === "object" && window) {
+        window.LessonModel = api;
+      }
+      return api;
+      /* KERNEL-END */
+    })();
+
+    Object.defineProperty(window, "LessonModel", {
+      value: LessonModel,
+      writable: false,
+      configurable: false,
+      enumerable: true,
+    });
+
+    const { format: f, mount } = window.AcelyaLessonLab;
+    const model = window.LessonModel;
+
+    function fFixed(value, digits = 2) {
+      return new Intl.NumberFormat("tr", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+        useGrouping: false,
+      })
+        .format(Object.is(value, -0) ? 0 : value)
+        .replace(/^-/u, "−")
+        .replace(/\d{5,}/u, (whole) => whole.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"));
+    }
+
+    const isinmaForm = document.querySelector("#isinma form");
+    function syncIsinmaHeatMax() {
+      const m = Number(isinmaForm.elements.mass.value) || 100;
+      const qMaxKJ = Math.ceil(model.heatingBounds(m).qTotal / 1000 / 5) * 5;
+      const heatInput = isinmaForm.elements.heat;
+      heatInput.max = String(qMaxKJ);
+      if (Number(heatInput.value) > qMaxKJ) {
+        heatInput.value = String(qMaxKJ);
+      }
+    }
+    isinmaForm.addEventListener("input", syncIsinmaHeatMax);
+    isinmaForm.addEventListener("reset", () => requestAnimationFrame(syncIsinmaHeatMax));
+    syncIsinmaHeatMax();
+
+    mount({
+      isinma({ mass, power, heat }) {
+        const m = +mass;
+        const p = +power;
+        const qJ = +heat * 1000;
+        const state = model.heatingState(m, p, qJ);
+        const b = state.bounds;
+        const maxQJ = Math.max(b.qTotal, qJ);
+        const steps = 120;
+        const qGrid = Array.from({ length: steps + 1 }, (_, i) => (maxQJ * i) / steps);
+
+        let fractionText;
+        if (state.phase === "melting") {
+          fractionText = `% ${f(state.solidFrac * 100, 1)} buz · % ${f(state.liquidFrac * 100, 1)} sıvı`;
+        } else if (state.phase === "boiling") {
+          fractionText = `% ${f(state.liquidFrac * 100, 1)} sıvı · % ${f(state.vaporFrac * 100, 1)} buhar`;
+        } else if (state.phase === "solid") {
+          fractionText = "% 100 katı buz";
+        } else if (state.phase === "liquid") {
+          fractionText = "% 100 sıvı su";
+        } else {
+          fractionText = "% 100 su buharı";
+        }
+
+        const stageRows = [
+          ["Buz ısınması", "−20 → 0 °C", `${f(b.qIce / 1000, 2)} kJ (${f(b.qIce, 0)} J)`, `${f(b.qIce / p, 2)} s`],
+          ["Erime platosu", "0 °C (sabit)", `${f(b.qMelt / 1000, 2)} kJ (${f(b.qMelt, 0)} J)`, `${f(b.qMelt / p, 2)} s`],
+          ["Sıvı su ısınması", "0 → 100 °C", `${f(b.qWater / 1000, 2)} kJ (${f(b.qWater, 0)} J)`, `${f(b.qWater / p, 2)} s`],
+          ["Kaynama platosu", "100 °C (sabit)", `${f(b.qBoil / 1000, 2)} kJ (${f(b.qBoil, 0)} J)`, `${f(b.qBoil / p, 2)} s`],
+          ["Buhar ısınması", "100 → 120 °C", `${f(b.qSteam / 1000, 2)} kJ (${f(b.qSteam, 0)} J)`, `${f(b.qSteam / p, 2)} s`],
+          ["Toplam (−20 → 120 °C)", "140 K aralık", `${f(b.qTotal / 1000, 2)} kJ (${f(b.qTotal, 0)} J)`, `${f(b.qTotal / p, 2)} s`],
+        ];
+
+        return {
+          readouts: [
+            `${f(state.tempC, 2)} °C (${f(state.tempK, 2)} K)`,
+            `${f(state.timeS, 2)} s`,
+            state.phaseLabel,
+            fractionText,
+            `${f(b.qMelt / 1000, 2)} kJ · ${f(b.qMelt / p, 2)} s`,
+            `${f(b.qBoil / 1000, 2)} kJ · ${f(b.qBoil / p, 2)} s (${f(b.boilToMeltRatio, 2)} kat)`,
+          ],
+          chart: {
+            labels: qGrid.map((q) => `${f(q / 1000, 0)} kJ`),
+            axis: "Sıcaklık (°C)",
+            min: -25,
+            max: Math.max(125, Math.ceil(state.tempC / 5) * 5 + 5),
+            series: [
+              { values: qGrid.map((q) => (q <= qJ + 1e-6 ? model.heatingState(m, p, q).tempC : NaN)), tone: "--accent" },
+              { values: qGrid.map((q) => model.heatingState(m, p, q).tempC), dashed: true, tone: "--accent-2" },
+              { values: qGrid.map(() => state.tempC), dashed: true, tone: "--accent-warm" },
+            ],
+          },
+          rows: stageRows,
+        };
+      },
+
+      clausius({ substance, pressure, temp }) {
+        const pExt = +pressure;
+        const tSel = +temp;
+        const boil = model.boilingPoint(substance, pExt);
+        const vap = model.vaporPressure(substance, tSel);
+        const otherKey = substance === "water" ? "ethanol" : "water";
+
+        const temps = Array.from({ length: 116 }, (_, i) => 10 + i);
+        const cap = (v) => (v <= 240 ? v : NaN);
+        const deltaSign = boil.deltaFromAtmC > 1e-6 ? "+" : "";
+        const stateNote = vap.pressureKPa >= pExt - 1e-6
+          ? "Kaynama eşiğinde / üstünde (buhar basıncı ≥ P)"
+          : "Kaynama altı, yüzeyden buharlaşma (buhar basıncı < P)";
+
+        const environments = [
+          ["Everest zirvesi (~8849 m)", 33],
+          ["Erzurum (~1900 m)", 80],
+          ["Ankara (~900 m)", 91],
+          ["Deniz seviyesi (1 atm)", 101.325],
+          ["Düdüklü tencere", 170],
+          ["Yüksek basınçlı kap", 200],
+        ];
+
+        return {
+          readouts: [
+            `${f(boil.tempC, 2)} °C`,
+            `${f(boil.tempK, 2)} K`,
+            `${deltaSign}${f(boil.deltaFromAtmC, 2)} K`,
+            `${f(vap.pressureKPa, 2)} kPa (${f(vap.pressureAtm, 2)} atm)`,
+            stateNote,
+            `${f(boil.slopeKPaPerK, 2)} kPa/K`,
+          ],
+          chart: {
+            labels: temps.map((t) => `${f(t, 0)} °C`),
+            axis: "Buhar basıncı (kPa)",
+            min: 0,
+            max: 240,
+            series: [
+              { values: temps.map((t) => cap(model.vaporPressure(substance, t).pressureKPa)), tone: "--accent" },
+              { values: temps.map((t) => cap(model.vaporPressure(otherKey, t).pressureKPa)), tone: "--accent-2" },
+              { values: temps.map(() => pExt), dashed: true, tone: "--accent-warm" },
+              { values: temps.map(() => 101.325), dashed: true, tone: "--text-muted" },
+            ],
+          },
+          rows: environments.map(([place, pVal]) => {
+            const w = model.boilingPoint("water", pVal);
+            const e = model.boilingPoint("ethanol", pVal);
+            const sel = substance === "water" ? w : e;
+            return [
+              `${place} · ${f(pVal, 2)} kPa`,
+              `${f(w.tempC, 2)} °C (${f(w.tempK, 2)} K)`,
+              `${f(e.tempC, 2)} °C (${f(e.tempK, 2)} K)`,
+              `${f(sel.slopeKPaPerK, 2)} kPa/K`,
+            ];
+          }),
+        };
+      },
+    });
+
+    /* ── Lab 3: 2B (T, log₁₀ P) Faz Diyagramı ── */
+    const fazPanel = document.getElementById("faz-haritasi");
+    const fazForm = fazPanel.querySelector("form");
+    const fazCanvas = document.getElementById("faz-canvas");
+    const fazReadouts = fazPanel.querySelectorAll("[data-result]");
+    const fazTableBody = fazPanel.querySelector("tbody");
+    const fazPSetting = document.getElementById("faz-p-setting");
+    const fazTSetting = document.getElementById("faz-t-setting");
+
+    const PRESET_PRESSURES = Object.freeze({
+      atm: 101.325,
+      vakum: 0.2,
+      "yuksek-co2": 1000,
+      "super-co2": 9000,
+      "super-h2o": 25000,
+    });
+
+    function currentFazPressure() {
+      const preset = fazForm.elements.preset.value;
+      if (preset !== "custom" && PRESET_PRESSURES[preset] !== undefined) {
+        return PRESET_PRESSURES[preset];
+      }
+      return 10 ** Number(fazForm.elements.logp.value);
+    }
+
+    function drawPhaseDiagram(substanceKey, tempC, pressureKPa) {
+      const width = fazCanvas.clientWidth;
+      const height = fazCanvas.clientHeight;
+      if (!width || !height) return;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      fazCanvas.width = width * scale;
+      fazCanvas.height = height * scale;
+
+      const ctx = fazCanvas.getContext("2d");
+      ctx.scale(scale, scale);
+      const cs = getComputedStyle(fazCanvas);
+      const color = (token) => cs.getPropertyValue(token).trim();
+
+      const sub = model.PHASE_SUBSTANCES[substanceKey];
+      const isH2O = substanceKey === "H2O";
+      const tMin = isH2O ? -90 : -100;
+      const tMax = isH2O ? 440 : 85;
+      const logMin = isH2O ? -1.3 : 0.8;
+      const logMax = isH2O ? 4.7 : 4.55;
+
+      const left = width < 380 ? 54 : 68;
+      const right = width - 16;
+      const top = 24;
+      const bottom = height - 28;
+      const xOf = (t) => left + ((t - tMin) / (tMax - tMin)) * (right - left);
+      const yOfLog = (lp) => bottom - ((lp - logMin) / (logMax - logMin)) * (bottom - top);
+      const yOfP = (p) => yOfLog(Math.log10(Math.max(1e-6, p)));
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Süperkritik bölge hafif dolgu
+      const xCrit = xOf(sub.critTC);
+      const yCrit = yOfP(sub.critPKPa);
+      ctx.fillStyle = "rgba(124, 156, 255, 0.10)";
+      ctx.fillRect(xCrit, top, Math.max(0, right - xCrit), Math.max(0, yCrit - top));
+
+      // Izgara çizgileri ve eksen etiketleri
+      ctx.font = "11.5px system-ui, sans-serif";
+      ctx.fillStyle = color("--text");
+      ctx.textAlign = "left";
+      ctx.fillText(`${sub.name} · log₁₀ P (kPa)`, 10, 15);
+
+      const logTicks = isH2O ? [-1, 0, 1, 2, 3, 4] : [1, 2, 3, 4];
+      ctx.textAlign = "right";
+      for (const lt of logTicks) {
+        const y = yOfLog(lt);
+        ctx.strokeStyle = color("--border-hover");
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+        ctx.fillStyle = color("--text-muted");
+        const pVal = 10 ** lt;
+        const label = pVal >= 1 ? f(pVal, 0) : f(pVal, 1);
+        ctx.fillText(label, left - 6, y + 4);
+      }
+
+      const tTicks = isH2O ? [-80, 0, 100, 250, 374] : [-80, -57, -20, 31, 70];
+      ctx.textAlign = "center";
+      for (const tt of tTicks) {
+        const x = xOf(tt);
+        ctx.fillStyle = color("--text-muted");
+        ctx.fillText(`${f(tt, 0)} °C`, x, height - 8);
+      }
+
+      // Süperkritik sınır kesikli çizgileri
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = color("--text-muted");
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(xCrit, yCrit);
+      ctx.lineTo(xCrit, top);
+      ctx.moveTo(xCrit, yCrit);
+      ctx.lineTo(right, yCrit);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, top, right - left, bottom - top);
+      ctx.clip();
+
+      // 1 atm referans çizgisi
+      const yAtm = yOfP(101.325);
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = color("--text-muted");
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(left, yAtm);
+      ctx.lineTo(right, yAtm);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 1) Süblimleşme eğrisi (Katı–Gaz)
+      ctx.strokeStyle = color("--accent");
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const t = tMin + ((sub.tripleTC - tMin) * i) / 60;
+        const p = model.sublimationPressure(substanceKey, t);
+        const x = xOf(t);
+        const y = yOfP(p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // 2) Buharlaşma eğrisi (Sıvı–Gaz)
+      ctx.strokeStyle = color("--accent");
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const t = sub.tripleTC + ((sub.critTC - sub.tripleTC) * i) / 80;
+        const p = model.saturationPressure(substanceKey, t);
+        const x = xOf(t);
+        const y = yOfP(p);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // 3) Erime eğrisi (Katı–Sıvı)
+      ctx.strokeStyle = color("--accent-2");
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const lp = Math.log10(sub.triplePKPa) + ((logMax - Math.log10(sub.triplePKPa)) * i) / 60;
+        const p = 10 ** lp;
+        const t = model.meltingTemp(substanceKey, p);
+        const x = xOf(t);
+        const y = yOfLog(lp);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Seçili izobar ve −80 → +40 °C ısıtma yolu
+      const ySel = yOfP(pressureKPa);
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = color("--accent-warm");
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(left, ySel);
+      ctx.lineTo(right, ySel);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const xPathStart = xOf(-80);
+      const xPathEnd = xOf(40);
+      ctx.strokeStyle = color("--accent-warm");
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(xPathStart, ySel);
+      ctx.lineTo(xPathEnd, ySel);
+      ctx.stroke();
+
+      // Üçlü nokta ve kritik nokta işaretleri
+      const xTp = xOf(sub.tripleTC);
+      const yTp = yOfP(sub.triplePKPa);
+      ctx.fillStyle = color("--accent-2");
+      ctx.beginPath();
+      ctx.arc(xTp, yTp, 4.5, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.fillStyle = color("--accent");
+      ctx.beginPath();
+      ctx.arc(xCrit, yCrit, 4.5, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Seçili (T, P) durum halkası
+      const xCur = xOf(Math.max(tMin, Math.min(tMax, tempC)));
+      const yCur = Math.max(top + 3, Math.min(bottom - 3, ySel));
+      ctx.fillStyle = color("--bg-input");
+      ctx.strokeStyle = color("--accent-warm");
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(xCur, yCur, 5.5, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+
+      // Bölge etiketleri
+      ctx.font = "600 11.5px system-ui, sans-serif";
+      ctx.fillStyle = color("--text");
+      ctx.textAlign = "left";
+      ctx.fillText("KATI", left + 8, top + 18);
+      if (isH2O) {
+        ctx.fillText("SIVI", xOf(85), yOfLog(3.1));
+        ctx.fillText("GAZ", xOf(190), yOfLog(0.4));
+        ctx.textAlign = "right";
+        ctx.fillText("Süperkritik", right - 6, top + 15);
+      } else {
+        ctx.fillText("SIVI", xOf(-36), yOfLog(3.55));
+        ctx.fillText("GAZ", xOf(5), yOfLog(1.75));
+        ctx.textAlign = "right";
+        ctx.fillText("Süperkritik", right - 6, top + 15);
+      }
+
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.fillStyle = color("--text-muted");
+      ctx.textAlign = "left";
+      ctx.fillText("Üçlü", xTp + 6, yTp + 12);
+      ctx.textAlign = "right";
+      ctx.fillText("1 atm", right - 6, yAtm - 4);
+
+      ctx.restore();
+    }
+
+    function showTableRows(tbody, rows) {
+      tbody.replaceChildren(
+        ...rows.map(([headingText, ...cells]) => {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = headingText;
+          tr.append(th);
+          for (const cell of cells) {
+            tr.insertCell().textContent = cell;
+          }
+          return tr;
+        })
+      );
+    }
+
+    function formatTransitionSummary(info) {
+      if (!info.liquidPossible) {
+        return `Süblimleşme ${f(info.tSubC, 2)} °C (sıvı faz yok)`;
+      }
+      if (!info.aboveCriticalP) {
+        return `Erime ${f(info.tMeltC, 2)} °C · Kaynama ${f(info.tBoilC, 2)} °C`;
+      }
+      return `Erime ${f(info.tMeltC, 2)} °C · Kritik üstü (${f(info.critTC, 2)} °C üstü süperkritik)`;
+    }
+
+    function formatPathSummary(path) {
+      const chain = path.segments.map((s) => s.phaseLabel).join(" → ");
+      if (!path.transitions.length) {
+        return `${chain} (bu aralıkta sınır geçilmez)`;
+      }
+      const details = path.transitions.map((tr) => `${tr.label} ${f(tr.tempC, 1)} °C`).join(", ");
+      return `${chain} (${details})`;
+    }
+
+    function refreshFazHaritasi(sourceTarget) {
+      if (sourceTarget === fazForm.elements.logp) {
+        fazForm.elements.preset.value = "custom";
+      } else if (sourceTarget === fazForm.elements.preset && fazForm.elements.preset.value !== "custom") {
+        const pPreset = PRESET_PRESSURES[fazForm.elements.preset.value];
+        const snapped = Math.round(Math.log10(pPreset) / 0.02) * 0.02;
+        fazForm.elements.logp.value = String(Math.max(-1, Math.min(4.4, Number(snapped.toFixed(2)))));
+      }
+
+      const substance = fazForm.elements.substance.value;
+      const tempC = Number(fazForm.elements.temp.value);
+      const pKPa = currentFazPressure();
+
+      const pLabel = `${f(pKPa, pKPa < 10 ? 3 : 2)} kPa (${f(pKPa / 101.325, pKPa < 10 ? 3 : 2)} atm)`;
+      const tLabel = `${f(tempC, 0)} °C`;
+      fazPSetting.textContent = `${f(pKPa, pKPa < 10 ? 3 : 2)} kPa`;
+      fazTSetting.textContent = tLabel;
+      fazForm.elements.logp.setAttribute("aria-valuetext", pLabel);
+      fazForm.elements.temp.setAttribute("aria-valuetext", tLabel);
+
+      const info = model.phasePoint(substance, tempC, pKPa);
+      const path = model.isobarPath(substance, pKPa, -80, 40);
+      const slopeSign = info.fusionSlopeKPaPerK > 0 ? "+" : "";
+      const slopeNote = info.fusionSlopeKPaPerK < 0 ? "negatif (buz sudan hafif)" : "pozitif (katı sıvıdan yoğun)";
+
+      const readoutTexts = [
+        `${info.phaseLabel} (${f(tempC, 0)} °C · ${f(pKPa, pKPa < 10 ? 3 : 2)} kPa)`,
+        `${f(info.tripleTC, 2)} °C · ${f(info.triplePKPa, 3)} kPa`,
+        `${f(info.critTC, 2)} °C · ${f(info.critPKPa, 0)} kPa`,
+        `${slopeSign}${f(info.fusionSlopeKPaPerK, 0)} kPa/K · ${slopeNote}`,
+        formatTransitionSummary(info),
+        formatPathSummary(path),
+      ];
+      fazReadouts.forEach((dd, idx) => {
+        dd.textContent = readoutTexts[idx];
+      });
+
+      const h2oAtP = model.phasePoint("H2O", tempC, pKPa);
+      const co2AtP = model.phasePoint("CO2", tempC, pKPa);
+      const h2oAtm = model.isobarPath("H2O", 101.325, -80, 40);
+      const co2Atm = model.isobarPath("CO2", 101.325, -80, 40);
+
+      showTableRows(fazTableBody, [
+        ["Üçlü nokta", "0,01 °C · 0,612 kPa (0,006 atm)", "−56,56 °C · 518 kPa (5,11 atm)"],
+        ["Kritik nokta", "373,95 °C · 22\u202f064 kPa", "30,98 °C · 7377 kPa"],
+        ["Erime eğimi dP/dT", "−13\u202f463 kPa/K (< 0)", "+5048 kPa/K (> 0)"],
+        ["1 atm’de −80 → +40 °C yolu", formatPathSummary(h2oAtm), formatPathSummary(co2Atm)],
+        [`Seçili P (${f(pKPa, pKPa < 10 ? 3 : 2)} kPa) geçişleri`, formatTransitionSummary(h2oAtP), formatTransitionSummary(co2AtP)],
+        [`Seçili nokta (${f(tempC, 0)} °C) fazı`, h2oAtP.phaseLabel, co2AtP.phaseLabel],
+      ]);
+
+      drawPhaseDiagram(substance, tempC, pKPa);
+    }
+
+    fazForm.addEventListener("submit", (event) => event.preventDefault());
+    fazForm.addEventListener("input", (event) => refreshFazHaritasi(event.target));
+    fazForm.addEventListener("reset", () => requestAnimationFrame(() => refreshFazHaritasi(null)));
+    new ResizeObserver(() => refreshFazHaritasi(null)).observe(fazCanvas);
+    new MutationObserver(() => refreshFazHaritasi(null)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    refreshFazHaritasi(null);
+
+    /* ── Kayıtlı Tahmin Atölyesi ── */
+    const workshop = document.getElementById("erime-buharlasma-atolyesi");
+    window.AcelyaWorkshopResponse.mount(workshop, {
+      compare({ sure, co2 }) {
+        const b = model.heatingBounds(100);
+        const power = 500;
+        const tMelt = b.qMelt / power;
+        const tWater = b.qWater / power;
+        const tBoil = b.qBoil / power;
+        const co2Atm = model.phasePoint("CO2", -60, 101.325);
+
+        const feedback = [];
+        if (sure === "kaynama-uzun" && co2 === "sublim") {
+          feedback.push("İki tahminin de modelle örtüşüyor.");
+        } else {
+          if (sure !== "kaynama-uzun") {
+            feedback.push("Plato sürelerini karşılaştır: erimede hidrojen bağları kısmen gevşerken kaynamada moleküller birbirinden tamamen kopar; bu yüzden 100 g suyun buharlaşması erimesinin 6,77 katı enerji ve süre ister.");
+          }
+          if (co2 !== "sublim") {
+            feedback.push("CO₂ faz diyagramında üçlü nokta basıncına (518 kPa) bak: 1 atm (101,325 kPa) bu sınırın altında kaldığı için sıvı CO₂ oluşamaz ve katı doğrudan gaza geçer.");
+          }
+        }
+
+        return [
+          {
+            label: "100 g buz–su–buhar enerji ve süre hesabı (500 W)",
+            text: `0 °C’de tamamen erime ${f(b.qMelt, 0)} J (${fFixed(tMelt, 2)} s), sıvı suyun 0 → 100 °C ısınması ${f(b.qWater, 0)} J (${fFixed(tWater, 2)} s), 100 °C’de tamamen kaynama ise ${f(b.qBoil, 0)} J (${fFixed(tBoil, 2)} s — erimenin ${fFixed(b.boilToMeltRatio, 2)} katı) sürer.`,
+          },
+          {
+            label: "1 atm basınçta katı CO₂ yolu",
+            text: `CO₂ üçlü noktası ${f(co2Atm.triplePKPa, 0)} kPa (${f(co2Atm.tripleTC, 2)} °C) düzeyindedir; 101,325 kPa (1 atm) dış basınç üçlü noktanın altında kaldığından katı CO₂ eriyemez ve ${f(co2Atm.tSubC, 1)} °C’de doğrudan gaza süblimleşir.`,
+          },
+          {
+            label: "Tahminlerinle karşılaştır",
+            text: feedback.join(" "),
+          },
+        ];
+      },
+    });
+
+    for (const button of workshop.querySelectorAll("[data-faz-deney]")) {
+      button.addEventListener("click", () => {
+        if (button.dataset.fazDeney === "isinma") {
+          const { mass, power, heat } = isinmaForm.elements;
+          mass.value = "100";
+          power.value = "500";
+          syncIsinmaHeatMax();
+          heat.value = "190";
+          heat.dispatchEvent(new Event("input", { bubbles: true }));
+          document.querySelector("#isinma .lesson-data").open = true;
+          document.getElementById("isinma-olcumleri").focus();
+        } else {
+          const { substance, preset, temp } = fazForm.elements;
+          substance.value = "CO2";
+          preset.value = "atm";
+          temp.value = "-60";
+          refreshFazHaritasi(preset);
+          fazPanel.querySelector(".lesson-data").open = true;
+          document.getElementById("faz-olcumleri").focus();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -87,6 +87,60 @@ const repetitionRoute = {
     },
   ],
 };
+const bottleneckRoute = {
+  id: "sistemi-nerede-hizlandirirsin",
+  title: "Bir sistemi hızlandırmak için nereye dokunursun?",
+  seedField: "gerekce",
+  firstAmendment: "Aynı dolulukta hız ölçeği beklemeyi kısaltıyor.",
+  secondAmendment: "Montaj hızlanınca paketleme yeni darboğaz oldu.",
+  stops: [
+    {
+      page: "kuyruk-kurami-ve-benzetim", anchor: "yazici-kuyrugu-atolyesi",
+      choices: { sube: "cinar" }, text: { gerekce: "Çınar’da her işin hizmet süresi daha kısa olduğu için kuyruk daha hızlı erir." },
+      evidence: /Kuramsal bekleme 13,33 dakika[\s\S]*Kuramsal bekleme 6,67 dakika/,
+      revision: "Doluluk oranları eşit olsa da geliş ve hizmet hızının iki katına çıkması beklemeyi yarıya indirdi.",
+    },
+    {
+      page: "uretim-planlama-ve-endustri-muhendisligi", anchor: "darbogaz-atolyesi",
+      text: { kesim: "10", montaj: "12" },
+      evidence: /Çıktı 10 iş\/saat[\s\S]*Çıktı 12 iş\/saat[\s\S]*Darboğaz paketleme/,
+      revision: "Çok aşamalı hatta ise yalnız en yavaş istasyonu hızlandırmak saatlik çıktıyı artırıyor.",
+    },
+    {
+      page: "isletim-sistemleri-ve-linux", anchor: "uc-cizim-atolyesi",
+      choices: { ilk: "erken", bitis: "gec" }, text: { gerekce: "Dilim kısalınca iş geçişlerinin sayısı artar." },
+      evidence: /P3 ilk kez 10\. birimde çalışıyor[\s\S]*14\. birimde tamamlanıyor[\s\S]*P3 ilk kez 4\. birimde çalışıyor[\s\S]*23\. birimde tamamlanıyor/,
+      revision: "Sırayı sıklaştırmak ilk yanıtı hızlandırırken geçiş yükü yüzünden toplam bitişi geciktirdi.",
+    },
+  ],
+};
+const perceptionRoute = {
+  id: "goz-ve-olcum-araci-neyi-secer",
+  title: "Gözümüz ve ölçüm aracımız neyi seçer?",
+  seedField: "gerekce",
+  firstAmendment: "Çevre taşları kalkınca iki merkez eşit görünüyor.",
+  secondAmendment: "Yeşil kanal bağıl luminansta en büyük ağırlığı taşıyor.",
+  stops: [
+    {
+      page: "algi-psikolojisi", anchor: "mozaik-merkezi-atolyesi",
+      choices: { izlenim: "sag" }, text: { gerekce: "Küçük çevre taşları sağdaki turuncu merkezi daha büyük gösteriyor." },
+      evidence: /Soldaki merkezin çapı 52 birim[\s\S]*sağdaki merkezin çapı 52 birim/,
+      revision: "Göz çevredeki taşlarla göreli karşılaştırma yaparken cetvel bağlamı dışarıda bırakıp yalnız çapı ölçüyor.",
+    },
+    {
+      page: "renk-teorisi", anchor: "gri-harita-atolyesi",
+      choices: { cift: "ab" }, text: { gerekce: "Göz yeşile maviden daha duyarlı olduğu için 148 yeşil, 255 kırmızıya yaklaşır." },
+      evidence: /127 \(#7F7F7F\)[\s\S]*76 \(#4C4C4C\)/,
+      revision: "Sayısal RGB kodu eşit olsa bile bağıl luminans gözün dalga boyu duyarlılığına göre ağırlık veriyor.",
+    },
+    {
+      page: "spektroskopi-beer-lambert", anchor: "iki-filtre-atolyesi",
+      choices: { cift: "a" }, text: { gerekce: "Soğurma tepelerinde alınan okumalar gürültüye karşı daha dayanıklıdır." },
+      evidence: /A kartı · 430 ve 630 nm[\s\S]*B kartı · 490 ve 690 nm/,
+      revision: "Ölçüm cihazında da soğurma tepelerine oturan filtre çiftini seçmek aynı okuma gürültüsünde derişim hatasını küçültüyor.",
+    },
+  ],
+};
 
 async function serveLocalFile(route) {
   const url = new URL(route.request().url());
@@ -412,7 +466,7 @@ const browser = await chromium.launch();
 try {
   await checkRoute(browser, 360, 740);
   await checkRoute(browser, 1280, 800);
-  for (const route of [votingRoute, repetitionRoute]) {
+  for (const route of [votingRoute, repetitionRoute, bottleneckRoute, perceptionRoute]) {
     await checkRevisionRoute(browser, route, 360, 740);
     await checkRevisionRoute(browser, route, 1280, 800);
   }
