@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Günışığı Çarpanı ile İç Mekânı Okumak · Açelya’nın Yeri</title>
+  <meta name="description" content="Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir? Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="gunisigi-carpani">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Günışığı Çarpanı ile İç Mekânı Okumak</h1><p>Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="lx" data-unit="lx" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Dış ölçümü içeri taşımak</h2>
+      <p>Kapalı bir gökte doğrudan güneş yok. Engel görmeyen yatay bir dış sensör ile pencereye yakın ve uzak iki masanın yatay yüzeylerini aynı anda ölçüyoruz. Örnek günışığı çarpanları yüzde 4 ve yüzde 1,5.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Dış yatay aydınlık (lx)</label></legend>
+          <output for="girdi">10000 lx</output>
+          <input aria-label="Dış yatay aydınlık" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Dış yatay aydınlık (lx) boyunca lx cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Pencere yanı %4</span><span>İç masa %1,5</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Pencere yanı %4 için 400 lx, İç masa %1,5 için 150 lx okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Günışığı Çarpanı ile İç Mekânı Okumak · lx</caption>
+            <thead><tr><th scope="col">Dış yatay aydınlık (lx)</th><th scope="col">Pencere yanı %4</th><th scope="col">İç masa %1,5</th></tr></thead>
+            <tbody>
+              <tr data-x="2000" data-a="80.0" data-b="30.0"><th scope="row">2000</th><td>80</td><td>30</td></tr>
+              <tr data-x="6000" data-a="240.0" data-b="90.0"><th scope="row">6000</th><td>240</td><td>90</td></tr>
+              <tr data-x="10000" data-a="400.0" data-b="150.0"><th scope="row">10000</th><td>400</td><td>150</td></tr>
+              <tr data-x="14000" data-a="560.0" data-b="210.0"><th scope="row">14000</th><td>560</td><td>210</td></tr>
+              <tr data-x="18000" data-a="720.0" data-b="270.0"><th scope="row">18000</th><td>720</td><td>270</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır. Aynı dağılımı koruyan gök aydınlanınca aynı çarpanla daha yüksek lüks elde edilir.</p><p>Masa aydınlığı (lx) = dış yatay aydınlık (lx) × günışığı çarpanı (%) / 100.</p><p>Yapay ışıklar kapalıdır. Gökyüzünün bağıl dağılımı ve oda yüzeyleri sabit tutulur. Doğrudan güneş, kamaşma veya bütün yıl aydınlatma yeterliliği bu tek oranla ölçülmez.</p></section>
+  </main>
+</body>
+</html>

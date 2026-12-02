@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Yalnızca iki noktada yükseklik ölçtüysen aradaki 110 metre çizgisini nereye koyarsın?">
+  <title>İki Kot Arasında Eş Yükseltinin Yeri</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="iki-kot-arasinda-es-yukselti-yeri">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>İki Kot Arasında Eş Yükseltinin Yeri</h1><p>Yalnızca iki noktada yükseklik ölçtüysen aradaki 110 metre çizgisini nereye koyarsın?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="isoline">
+      <h2 id="inceleme-baslik">Kot nasıl okunur?</h2>
+      <p>Bir arazide doğu-batı doğrultusunda 200 m aralıklı iki kazık var. Batıdaki kazığın kotu 80 m, doğudakinin 120 m. Harita çizerken aradaki belirli bir eş yükseltinin bu doğrultuyu nerede kestiğini tahmin ediyorsun.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Aranan çizginin kotu</label>
+          <output for="ayar" data-setting>100 m</output>
+          <input id="ayar" type="range" min="0" max="8" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Batıdan kesişime uzaklık</strong><output class="olcum-readout" for="ayar" data-result>100 m</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Yükseklik (m) · Kot bilgisi. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Kot bilgisi</th><th scope="col">Yükseklik (m)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "isoline", "values": [80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0], "unit": "m", "resultUnit": "m", "initial": 4, "yunit": "m", "referenceLabel": "Başlangıç ayarında 100 m"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Seçilen kotun batı kotundan farkını bütün kot artışına böl. Bulduğun oran, doğrusal değişim varsayımı altında toplam yatay uzaklığın da aynı payıdır. Bu payı 200 m ile çarpıp konumu batı kazığından ölç.</p><p>Yalnızca uç kotları bilindiği için gerçek yüzeyin arada doğrusal olup olmadığı açık değildir. Küçük bir çukur aynı kotun birden fazla yerde kesilmesine yol açabilir. Komşu hatlarla birleştirilen çizginin biçimi için başka ölçüler gerekir.</p></section>
+  </main>
+</body>
+</html>

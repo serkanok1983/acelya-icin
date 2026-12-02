@@ -3,6 +3,20 @@
  * Ana sayfa kartları ve arama için Keşif Defteri özetleri.
  */
 window.ACELYA_CATALOG = {
+  "acik-koyu-kutleleri": {
+    "title": "Açık ve koyu kütleleri saymak",
+    "tagline": "Bir kitap kapağı için sekiz eş karodan asimetrik bir işaret tasarlanıyor. Dört açık ve dört koyu kareyi yeniden dizerken alan oranını koruyup açık-koyu sınırını ne kadar değiştirebilirsin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kütle",
+      "Komşuluk",
+      "Alan oranı",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
   "akademik-yazma-ve-kaynak-kullanimi": {
     "title": "Akademik Yazma: İddia, Kanıt, Alıntı ve Atıf",
     "tagline": "Akademik metin, izi sürülebilir bir yanıttır. Paragrafları sırala, kaynakları tart, açımlamanı kaynakla sözcük sözcük karşılaştır, aynı kaydı APA, Chicago ve İSNAD biçiminde yaz.",
@@ -42,6 +56,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "akiferde-ozgul-verim": {
+    "title": "Akiferde Özgül Verim",
+    "tagline": "Su tablası bir metre düştüğünde bir metrekarelik yeraltı deposundan bir metreküp su mu çıkar? Su tablası düşerken boşalan toplam zemin hacminin yalnız bir bölümü su verir.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Özgül verim",
+      "Gözeneklilik",
+      "Su tablası",
+      "Tutulan su",
+      "Serbest akifer"
+    ]
   },
   "akiskanlar-mekanigi": {
     "title": "Akışkanlar Mekaniği: Borudan Pompaya",
@@ -83,6 +111,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "aktarma-penceresi-ve-esgudum": {
+    "title": "Aktarma Durağında İki Tarife",
+    "tagline": "İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Aktarma",
+      "Kalkış fazı",
+      "Aktarma yürüyüşü",
+      "Çevrim",
+      "Bağlantı payı"
+    ]
   },
   "algi-psikolojisi": {
     "title": "Algı Psikolojisi: Duyumu Ölçmek",
@@ -422,6 +464,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "arazi-profilinde-dusey-abarti": {
+    "title": "Arazi Profilinde Düşey Abartı",
+    "tagline": "Aynı tepe iki kitapta farklı diklikte çizilmişse hangi eksenin ölçeğini kontrol edersin?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Düşey abartı",
+      "Görünen eğim",
+      "Gerçek eğim",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
   "aristoteles-felsefesi": {
     "title": "Aristoteles: Neden, Değişim ve Erdem",
     "tagline": "Bir kabı açıklamak için kil, biçim, çömlekçi ve kullanım neyi söyler? Aristoteles’in dört nedenini, olanak ve erdem kavramlarıyla birlikte sına.",
@@ -492,6 +548,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "arsiv-fonu-ve-koken": {
+    "title": "Arşiv Fonunda Belgenin Kökeni",
+    "tagline": "Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Fon",
+      "Provenans",
+      "Suret",
+      "Kaynak bağlamı",
+      "Doğrulama"
+    ]
   },
   "aruz-ve-hece-olcusu": {
     "title": "Aruz ve Hece Ölçüsü: Şiirin İki Saati",
@@ -735,6 +805,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "ayni-ortalama-farkli-yayilim": {
+    "title": "Aynı Ortalama, Farklı Yayılım",
+    "tagline": "Beş otobüs yolculuğunun ortalaması hep 12 dakika. Yolcu, ortalama aynı kaldığı hâlde bir gün niçin daha erken yola çıkmak isteyebilir?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sapma",
+      "Evren varyansı",
+      "Standart sapma",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
   "ayrik-olasilik-dagilimlari": {
     "title": "Ayrık Olasılık: Binom, Poisson ve Geometrik",
     "tagline": "Sabit p ile n denemede kaç başarı (binom); birim sürede ortalama λ olay (Poisson); ilk başarıya kadar bekleme (geometrik). Üç model aynı sayfada formül, grafik ve sayım karşılaştırmasıyla yan yana.",
@@ -791,6 +875,20 @@ window.ACELYA_CATALOG = {
       "Mutant seçilim penceresi"
     ]
   },
+  "banzhaf-oy-gucu": {
+    "title": "Ağırlıklı Oylamada Banzhaf Gücü",
+    "tagline": "Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Koalisyon",
+      "Kota",
+      "Kritik katılım",
+      "Normalize güç",
+      "Ağırlıklı oy"
+    ]
+  },
   "barnsley-egreltiotu": {
     "title": "Barnsley: Rastgele Seçimden Bir Yaprak",
     "tagline": "Dört matrisle bir eğreltiotu çiz. Alan küçülmesini uzaklık küçülmesinden, ideal şekli ziyaret yoğunluğundan ayır; sonlu örneğin ortalamasını denklemle sınayarak ilerle.",
@@ -806,6 +904,20 @@ window.ACELYA_CATALOG = {
       "Durağan dağılım",
       "Destek",
       "Tohum"
+    ]
+  },
+  "base64-bloklari": {
+    "title": "Base64 Blokları ve Dolgu",
+    "tagline": "Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Bayt",
+      "Kod alfabesi",
+      "Dolgu",
+      "Blok",
+      "Anlamlı karakter"
     ]
   },
   "basinc": {
@@ -842,6 +954,34 @@ window.ACELYA_CATALOG = {
       "Bir tur ilerleme"
     ]
   },
+  "baski-boyutunda-cizgi-olcek": {
+    "title": "Baskı Boyutu Değişince Çizgi Ölçek",
+    "tagline": "Bir harita fotokopide küçültülürse üzerindeki ölçek çubuğu yol uzunluğunu hâlâ doğru verir mi?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Çizgi ölçek",
+      "Sayısal ölçek",
+      "Eş yönlü büyütme",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
+  "baski-kalibinda-ters-goruntu": {
+    "title": "Baskı kalıbında ters görüntü",
+    "tagline": "Bir atölye yol ayrımı için yön levhası basacak. Bir yön levhasının baskıda sola bakmasını istiyorsan kalıbın yüzünde oku hangi yöne çevirmelisin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kalıp yüzü",
+      "Ayna görüntüsü",
+      "Asimetri",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
   "bayes-olasilik": {
     "title": "Bayes Teoremi: Kanıtla Fikir Değiştirmenin Matematiği",
     "tagline": "Testin pozitif çıktı: hasta olma olasılığın %95 mi, %9 mu? Cevap hastalığın ne kadar nadir olduğunda saklı. Bayes kuralı, bir kanıttan sonra fikrini ne kadar değiştirmen gerektiğini söyler.",
@@ -857,6 +997,20 @@ window.ACELYA_CATALOG = {
       "İnanılır aralık",
       "Güven aralığı ve kapsama",
       "z değeri"
+    ]
+  },
+  "bekleme-gucu-ve-yillik-tuketim": {
+    "title": "Bir Watt Beklemenin Yıllık Karşılığı",
+    "tagline": "Bekleme modundaki küçük bir güç farkı yıl sonunda ne kadar enerjiye dönüşür? Enerji, gücün süreyle birikimidir.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Bekleme gücü",
+      "Bekleme süresi",
+      "Yıllık tüketim",
+      "Kilovatsaat",
+      "Çalışma modu"
     ]
   },
   "belgesel-ve-deneysel-sinema": {
@@ -992,6 +1146,20 @@ window.ACELYA_CATALOG = {
       "Pompalama lemması",
       "Yığınlı otomat (PDA)",
       "Belirsiz gramer"
+    ]
+  },
+  "bilesik-buyume-ve-geometrik-ortalama": {
+    "title": "Bileşik Değişimde Geometrik Ortalama",
+    "tagline": "100 puanlık bir endeks önce yüzde 25 yükseliyor. Onu başladığı değere hangi ikinci dönem yüzdesi geri getirir?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Değişim çarpanı",
+      "Geometrik ortalama",
+      "Endeks",
+      "Gözlem",
+      "Özet ölçü"
     ]
   },
   "bilgi-kurami-ve-sikistirma": {
@@ -1188,6 +1356,20 @@ window.ACELYA_CATALOG = {
       "ABC şeması"
     ]
   },
+  "birikimli-gorgul-dagilim": {
+    "title": "Görgül Dağılım ve Eşikler",
+    "tagline": "Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Eşik",
+      "Birikimli pay",
+      "Basamak",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
   "birim-cember": {
     "title": "Birim Çember: Dönen Bir Noktanın Gölgeleri",
     "tagline": "Yarıçapı 1 olan çemberde her açı bir noktadır; kosinüs ve sinüs onun iki gölgesi. İki dönmeyi art arda yapmak toplama formüllerini verir; sinüs de küçük dönmeleri kaydırıp toplayarak hesaplanabilir.",
@@ -1203,6 +1385,76 @@ window.ACELYA_CATALOG = {
       "Fazör",
       "En küçük kareler",
       "CORDIC"
+    ]
+  },
+  "birim-ogrenme-egrisi": {
+    "title": "Tekil Ürün Süresinde Öğrenme Eğrisi",
+    "tagline": "Sekizinci ürünün üretim süresi neden üçüncü ürünün süresinden sabit bir miktar çıkarılarak bulunamaz?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Üretim sırası",
+      "İkiye katlama",
+      "Öğrenme oranı",
+      "Birim süresi",
+      "Birikimli ortalama"
+    ]
+  },
+  "birini-disarida-birakma-jackknife": {
+    "title": "Birini Dışarıda Bırakarak Jackknife",
+    "tagline": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Jackknife",
+      "Alt tahmin",
+      "Etki",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
+  "birlesimlerde-isil-kopru": {
+    "title": "Birleşimlerde Çizgisel Isı Köprüsü",
+    "tagline": "Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Çizgisel ısı köprüsü",
+      "Çizgisel katsayı",
+      "Referans yüzey",
+      "Sıcaklık farkı",
+      "Noktasal köprü"
+    ]
+  },
+  "bisiklet-erisim-izi": {
+    "title": "Bisikletle Erişim ve Yol Ağı",
+    "tagline": "Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Dolambaç katsayısı",
+      "Ağ uzaklığı",
+      "Kuş uçuşu uzaklık",
+      "Süre bütçesi",
+      "Bağlanırlık"
+    ]
+  },
+  "bitki-katsayisi-ve-su-talebi": {
+    "title": "Bitki Katsayısıyla Su Talebi",
+    "tagline": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Referans yüzey",
+      "Bitki katsayısı",
+      "Terleme",
+      "Gelişme evresi",
+      "Su stresi"
     ]
   },
   "biyoinformatik-ve-dizi-hizalama": {
@@ -1260,6 +1512,34 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "bolgesel-isida-hat-kaybi": {
+    "title": "Isı Hattında Uzaklık ve Kayıp",
+    "tagline": "İki ısı hattı aynı binaları besliyorsa neden farklı miktarda ısıyı yolda bırakabilir? Birim uzunluk başına güç kaybı, hat uzunluğu ve çalışma süresiyle çarpıldığında kaybedilen ısı enerjisine dönüşür.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Doğrusal kayıp",
+      "Isı ağı",
+      "Çalışma süresi",
+      "Kayıp gücü",
+      "Isı enerjisi"
+    ]
+  },
+  "bootstrap-ortalamalarinin-tam-dagilimi": {
+    "title": "Bootstrap Ortalamalarının Tam Dağılımı",
+    "tagline": "Üç değerli bir listeyi yerine koyarak üç kez örneklediğinde ortalamalar kaç farklı şekilde oluşabilir? Rastgele benzetmek yerine bütün çekilişleri say.",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Bootstrap",
+      "Sıralı çekiliş",
+      "Bootstrap standart hatası",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
   "borclar-ve-sozlesme-hukuku": {
     "title": "Borçlar ve Sözleşme Hukuku: Öneri, Kabul, Sorumluluk",
     "tagline": "Mektupla giden bir öneri, yolda kalan bir kabul, kaçan bir köpek: sözleşmenin ne zaman kurulduğunu ve kimin zararı gidereceğini Türk Borçlar Kanunu'nun maddeleriyle adım adım çöz.",
@@ -1294,6 +1574,48 @@ window.ACELYA_CATALOG = {
       "Görüntü yöntemi"
     ]
   },
+  "buyumeye-katki": {
+    "title": "Toplam Büyümede Alt Grupların Katkısı",
+    "tagline": "Bir atölye yüzde on büyürken iki atölyenin toplam üretimi neden yalnız yüzde dört artar?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Katkı payı",
+      "Başlangıç ağırlığı",
+      "Değişim oranı",
+      "Fiziksel miktar",
+      "Yüzde puan"
+    ]
+  },
+  "cati-sarnici-ve-tasma": {
+    "title": "Çatı Sarnıcında Taşma",
+    "tagline": "Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sarnıç",
+      "Boş hacim",
+      "Çatı verimi",
+      "Taşma",
+      "Tutulan hacim"
+    ]
+  },
+  "catida-gunes-sogurmasi": {
+    "title": "Çatı Rengi ve Soğurulan Güneş Gücü",
+    "tagline": "Aynı güneş ışığı iki opak çatıdan hangisine daha fazla güç aktarır? Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Güneş yansıtıcılığı",
+      "Soğurma oranı",
+      "Opak yüzey",
+      "Isıl yayma",
+      "Enerji dengesi"
+    ]
+  },
   "cebirin-temelleri": {
     "title": "Cebirin Temelleri: Bilinmeyene Ad Vermek",
     "tagline": "İfade, denklem, eşitsizlik, iki bilinmeyenli sistem ve ikinci derece: her kuralı önce bir alan resminde, terazide ya da sayı doğrusunda görün, sonra neden doğru olduğunu anlayın.",
@@ -1326,6 +1648,20 @@ window.ACELYA_CATALOG = {
       "Narinlik λ",
       "Yanal bağ",
       "Euler özdeğeri"
+    ]
+  },
+  "ceyreklikler-ve-tukey-citleri": {
+    "title": "Çeyreklikler ve Tukey Çitleri",
+    "tagline": "En uzun teslimat kaç dakikaya çıktığında kutu grafiğinde ayrı bir nokta olur? Sekiz teslimatı sıralayıp önce kutunun iki kenarını bul.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Üst çeyrek",
+      "Çeyrekler açıklığı",
+      "İç çit",
+      "Gözlem",
+      "Özet ölçü"
     ]
   },
   "ceza-hukukunun-genel-ilkeleri": {
@@ -1403,6 +1739,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "cok-cevrimde-sure-olcumu": {
+    "title": "Bir Çevrimi Çok Çevrim Üzerinden Ölçmek",
+    "tagline": "Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Çevrim",
+      "Periyot",
+      "Hata sınırı",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
   "cok-degiskenli-kalkulus": {
     "title": "Çok Değişkenli Kalkülüs: Dağda Pusula, Kısıtta Fiyat",
     "tagline": "Sisli bir dağda en dik yokuşu bulmak, bir çember üzerinde en yüksek noktayı aramak, bir çan eğrisinin altından π'yi çıkarmak: hepsi aynı fikir, birden çok girdiyi aynı anda değiştirmek.",
@@ -1418,6 +1768,20 @@ window.ACELYA_CATALOG = {
       "Eyer noktası",
       "Lagrange çarpanı (λ)",
       "Fubini teoremi"
+    ]
+  },
+  "cokyuzlu-euler-bagintisi": {
+    "title": "Prizmalarda Euler Bağıntısı",
+    "tagline": "Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Prizma",
+      "Köşe",
+      "Kenar",
+      "Yüz",
+      "Euler karakteristiği"
     ]
   },
   "collatz": {
@@ -1454,6 +1818,20 @@ window.ACELYA_CATALOG = {
       "van 't Hoff faktörü (i)"
     ]
   },
+  "dahil-olma-olasiligi-ve-toplam": {
+    "title": "Dahil Olma Olasılığıyla Toplam",
+    "tagline": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Dahil olma olasılığı",
+      "Tasarım ağırlığı",
+      "Toplam tahmini",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
   "dairesel-hareket": {
     "title": "Dairesel Hareket: Hiç Yere Varmayan Düşüş",
     "tagline": "Sürat hiç değişmese bile çemberdeki cisim ivmelenir. Bu ivmeyi hız farkından ölç, onu hangi gerçek kuvvetin sağladığını bul, sonra aynı hareketi dönen bir diskin üstünden izle.",
@@ -1488,6 +1866,20 @@ window.ACELYA_CATALOG = {
       "Grup hızı ve faz hızı"
     ]
   },
+  "darcy-yuku-ve-egim": {
+    "title": "Darcy Akışında Hidrolik Eğim",
+    "tagline": "İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir? Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Hidrolik yük",
+      "Hidrolik eğim",
+      "İletkenlik",
+      "Debi",
+      "Doygun tabaka"
+    ]
+  },
   "davraniscilik-ve-ogrenme-kuramlari": {
     "title": "Davranışçılık ve Öğrenme Kuramları",
     "tagline": "Bir ses ne zaman ipucu, bir sonuç ne zaman pekiştireç olur? Pavlov, Watson, Thorndike, Skinner ve Bandura’yı kurgusal görevler ve bir öğrenme eğrisiyle karşılaştır.",
@@ -1500,6 +1892,20 @@ window.ACELYA_CATALOG = {
       "Sönme",
       "Oran düzeni",
       "Gözlemsel öğrenme"
+    ]
+  },
+  "de-bruijn-dongusu": {
+    "title": "Sekiz İşarette Bütün İkili Üçlüler",
+    "tagline": "Yalnız sıfır ve bir kullanarak sekiz olası üçlünün her birini bir halkada tam bir kez gösterebilir misin?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Alfabe",
+      "Pencere",
+      "Döngüsel dizi",
+      "Mertebe",
+      "de Bruijn döngüsü"
     ]
   },
   "demografi-ve-nufus": {
@@ -1693,6 +2099,20 @@ window.ACELYA_CATALOG = {
       "Vuru"
     ]
   },
+  "dilekce-ve-imza-listesi": {
+    "title": "Dilekçede İmzalar ve Temsil",
+    "tagline": "Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Dilekçe",
+      "İmzacı",
+      "Temsil",
+      "Kaynak bağlamı",
+      "Doğrulama"
+    ]
+  },
   "din-felsefesi-ve-kelam": {
     "title": "Din Felsefesi ve Kelâm: Argümanı Öncül Öncül Okumak",
     "tagline": "Tanrı’nın varlığına ve yokluğuna dair argümanların neredeyse hepsi biçimce geçerlidir; bin yıllık tartışma öncüllerde sürer. Hangi öncülü kabul ettiğine göre neyin çıktığını gör; kazanan ilan edilmez.",
@@ -1708,6 +2128,34 @@ window.ACELYA_CATALOG = {
       "Kuşkucu teizm",
       "Hudûs delili",
       "Kesb"
+    ]
+  },
+  "diplomatik-ve-normallestirilmis-ceviriyazi": {
+    "title": "Diplomatik ve Normalleştirilmiş Çevriyazı",
+    "tagline": "Eski harfli bir belgenin yazım özelliklerini bugünkü bir çevriyazıda gösterdiğini düşün. Bir dizinde kolay arama yapmak için yazımı birleştirirken belgenin hangi özelliğini ayrıca korumalısın?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Diplomatik aktarım",
+      "Normalleştirme",
+      "Arama anahtarı",
+      "Tanık",
+      "Editör"
+    ]
+  },
+  "dis-ticaret-hadleri": {
+    "title": "Dış Ticaret Haddi ve Satın Alma Gücü",
+    "tagline": "İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "İhracat fiyatı",
+      "İthalat fiyatı",
+      "Ticaret haddi",
+      "Hacim",
+      "Baz sepet"
     ]
   },
   "dna-replikasyon": {
@@ -1742,6 +2190,34 @@ window.ACELYA_CATALOG = {
       "Heterozigot üstünlüğü",
       "Mutasyon–seçilim dengesi",
       "Endüstriyel melanizm"
+    ]
+  },
+  "dogrusal-isik-karisimi": {
+    "title": "Griyi Işıkta ve sRGB Kodunda Karıştırmak",
+    "tagline": "Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "sRGB",
+      "Doğrusal ışık",
+      "Aktarım eğrisi",
+      "Gri kodu",
+      "Ağırlık"
+    ]
+  },
+  "donen-kolyelerde-sayma": {
+    "title": "Dönen İki Renkli Kolyeleri Saymak",
+    "tagline": "Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Dönüş",
+      "Yörünge",
+      "Sabit diziliş",
+      "Özdeşlik dönüşü",
+      "Burnside sayımı"
     ]
   },
   "donme-dinamigi-ve-acisal-momentum": {
@@ -1808,6 +2284,20 @@ window.ACELYA_CATALOG = {
       "Kırmızıya kayma (z)"
     ]
   },
+  "doseme-motifi-ve-oteleme": {
+    "title": "Döşeme motifinde tekrar adımı",
+    "tagline": "Bir seramik bordürünün ortasından bakıyorsun. Komşu iki motifin merkezleri aynı uzaklıktayken desenin kendini hangi kaydırmada yinelediğini nasıl bulursun?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Motif",
+      "Tekrar adımı",
+      "Yön dizisi",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
   "dram-ve-tiyatro": {
     "title": "Dram ve Tiyatro",
     "tagline": "Aynı kapı sahnesini tragedya, Shakespeare, Ibsen, Çehov, epik tiyatro ve absürt tiyatro kararlarıyla yeniden sahnele.",
@@ -1843,6 +2333,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "durak-araligi-ve-erisim-suresi": {
+    "title": "Durak Aralığı ve Yürüme Payı",
+    "tagline": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Erişim süresi",
+      "Duruş kaybı",
+      "Koridor",
+      "Ortalama uzaklık",
+      "Durak aralığı"
+    ]
   },
   "duran-dalgalar": {
     "title": "Duran Dalgalar: Tele ve Boruya Sığan Notalar",
@@ -1944,6 +2448,34 @@ window.ACELYA_CATALOG = {
       "Geçiş nesnesi",
       "Bağlanma",
       "Kendilik nesnesi"
+    ]
+  },
+  "ekonomik-siparis-miktari": {
+    "title": "Sipariş Sıklığı ile Stok Maliyetini Dengelemek",
+    "tagline": "Daha seyrek sipariş vermek sipariş giderini düşürürken toplam gideri neden artırabilir?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Parti",
+      "Çevrim stoku",
+      "Sipariş gideri",
+      "Elde tutma gideri",
+      "Ekonomik sipariş miktarı"
+    ]
+  },
+  "eksik-yanitta-kismi-tanimlama": {
+    "title": "Eksik Yanıtta Kısmi Tanımlama",
+    "tagline": "Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kısmi tanımlama",
+      "Alt sınır",
+      "Üst sınır",
+      "Örneklem",
+      "Kestirici"
     ]
   },
   "elektrik-devresi-simulasyonu": {
@@ -2167,6 +2699,48 @@ window.ACELYA_CATALOG = {
       "Tümevarım"
     ]
   },
+  "emsal-ve-taban-oturumu": {
+    "title": "Emsal, Kat Sayısı ve Taban Oturumu",
+    "tagline": "Parselin emsali sabitken kat sayısı zeminde kaplanan alanı nasıl değiştirir? Emsal, sayılan toplam kat alanının parsel alanına oranıdır.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Emsal",
+      "Parsel",
+      "Taban oturumu",
+      "Kat alanı",
+      "Toplam kat alanı"
+    ]
+  },
+  "en-buyuk-kalan-yontemi": {
+    "title": "Tam Sayılı Temsilde En Büyük Kalan",
+    "tagline": "Kotalar kesirli, sandalyeler tam sayılı olduğunda temsil toplamını nasıl korursun?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kota",
+      "Alt kota",
+      "Kalan",
+      "Bağ çözme",
+      "Temsil toplamı"
+    ]
+  },
+  "en-erken-teslim-tarihi": {
+    "title": "Tek Makinede En Erken Teslim Tarihi",
+    "tagline": "Geç kalan en kötü işi korumak için süreleri mi, teslim tarihlerini mi sıralamalısın?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Teslim tarihi",
+      "Tamamlanma zamanı",
+      "Teslim sapması",
+      "Azami sapma",
+      "Kesintisiz işlem"
+    ]
+  },
   "enigma-makinesi": {
     "title": "Enigma: Her Harften Önce Değişen Yol",
     "tagline": "Aynı A tuşu neden BDZGO üretir? Rotor adımını elektrik yolundan ayır; çift adımı, halka ayarını ve aynı başlangıçla çözmenin cebirini incele.",
@@ -2199,6 +2773,20 @@ window.ACELYA_CATALOG = {
       "Einstein katısı",
       "Kritik sıcaklık (Tc)",
       "Kritik yavaşlama"
+    ]
+  },
+  "envanter-ve-hane-kaydi": {
+    "title": "Envanter ile Hane Kaydını Ayırmak",
+    "tagline": "Bir sokağın geçmiş nüfusunu bulmak istiyorsun. Bir defterde her ev için bir tencere yazması, evlerde yalnızca birer kişinin yaşadığını gösterir mi?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Envanter",
+      "Hane",
+      "Sayım birimi",
+      "Kaynak bağlamı",
+      "Doğrulama"
     ]
   },
   "enzim-kinetigi": {
@@ -2274,6 +2862,62 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "es-yukselti-cizgilerinden-arazi-kesiti": {
+    "title": "Eş Yükselti Çizgilerinden Arazi Kesiti",
+    "tagline": "Bir haritada izlediğin düz hat boyunca yolun nerede dikleştiğini kesitte nasıl görürsün?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Eş yükselti çizgisi",
+      "Kesit hattı",
+      "Boyuna profil",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
+  "esdeger-hane-geliri": {
+    "title": "Hane Büyüklüğü ve Eşdeğer Gelir",
+    "tagline": "Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kullanılabilir gelir",
+      "Tüketim birimi",
+      "Eşdeğer gelir",
+      "Ölçek ekonomisi",
+      "Hane bileşimi"
+    ]
+  },
+  "esit-mesafede-harmonik-ortalama": {
+    "title": "Eşit Mesafede Harmonik Ortalama",
+    "tagline": "Bisikletle 12 kilometre gidip aynı yoldan döneceksin. Dönüşte hızını iki katına çıkarırsan turun ortalama hızı neden 18 km/sa olmaz?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Harmonik ortalama",
+      "Bölüm süresi",
+      "Toplam yol",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
+  "eslestirilmis-farklar-ve-kimlik": {
+    "title": "Eşleştirilmiş Farklarda Kayıt Kimliği",
+    "tagline": "Bir tabloyu sıralarken yalnız son ölçüm sütununu kaydırdın. Grup ortalaması aynı kaldıysa her kişinin değişimi de aynı mıdır?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Eşli gözlem",
+      "İç fark",
+      "Marjinal ortalama",
+      "Örneklem",
+      "Kestirici"
+    ]
   },
   "etik-ve-ahlak-felsefesi": {
     "title": "Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem",
@@ -2372,6 +3016,34 @@ window.ACELYA_CATALOG = {
       "Filogeni",
       "İşlev",
       "Yan ürün"
+    ]
+  },
+  "ezgisel-cevrim": {
+    "title": "Eksen çevresinde ezgisel çevrim",
+    "tagline": "Bir besteci re notasını başlangıç ve ayna noktası seçiyor. Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Ezgisel çevrim",
+      "Eksen sesi",
+      "Kromatik aralık",
+      "İcra",
+      "Karşılaştırmalı dinleme"
+    ]
+  },
+  "farey-komsulari": {
+    "title": "Farey Komşuları ve Aradaki İlk Kesir",
+    "tagline": "İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Farey dizisi",
+      "Ara kesir",
+      "Çapraz fark",
+      "İndirgenmiş kesir",
+      "Dizi mertebesi"
     ]
   },
   "farmakokinetik": {
@@ -2713,6 +3385,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "fotovoltaikte-sicaklik-katsayisi": {
+    "title": "Güneş Hücresinde Sıcaklık Katsayısı",
+    "tagline": "Aynı ışınımı alan eş güçte iki modül sıcak bir öğleden sonra neden farklı güç verir? Sıcaklık katsayısı referans güç üzerinden uygulanır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sıcaklık katsayısı",
+      "Hücre sıcaklığı",
+      "Referans güç",
+      "Işınım şiddeti",
+      "Doğru akım gücü"
+    ]
+  },
   "fourier-ses": {
     "title": "Fourier: Bir Sesin İçindeki Sayılar",
     "tagline": "Dalgayı kur, örneklerini çöz ve gerçek analizörle karşılaştır. Bir spektrumun ne söylediğini, neyi tek başına söyleyemediğini ölç.",
@@ -2759,6 +3445,20 @@ window.ACELYA_CATALOG = {
       "Alımlama"
     ]
   },
+  "frekans-sayacinda-zaman-penceresi": {
+    "title": "Frekans Sayacında Zaman Penceresi",
+    "tagline": "Düzenli titreşen bir kaynağı bir saniye sayınca iki farklı frekans okunabilir mi?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sayım penceresi",
+      "Başlangıç evresi",
+      "Frekans adımı",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
   "freud-ve-klasik-psikanaliz": {
     "title": "Freud ve Klasik Psikanaliz",
     "tagline": "Bir gecikmenin gözlemi ile ona yüklenen anlamı ayır. Freud’un bilinçdışı, savunma, aktarım ve yapısal model kavramlarını kurgusal konuşma üzerinden karşılaştır.",
@@ -2771,6 +3471,34 @@ window.ACELYA_CATALOG = {
       "Aktarım",
       "Ego",
       "Savunma"
+    ]
+  },
+  "gazete-baskilari-ve-duzeltme": {
+    "title": "Gazete Baskıları ve Düzeltme Haberi",
+    "tagline": "Tek bir gazete adı ile tarih bazen bir nüshayı ayırt etmeye yetmez. Aynı gün yayımlanan iki gazete nüshasında toplantı saati değişiyorsa bunu hangi sırayla aktarırsın?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Baskı",
+      "Düzeltme",
+      "Künye",
+      "Kaynak bağlamı",
+      "Doğrulama"
+    ]
+  },
+  "gecirimsiz-yuzey-ve-akis": {
+    "title": "Geçirimsiz Yüzeyin Akış Payı",
+    "tagline": "Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Geçirimsiz alan",
+      "Akış katsayısı",
+      "Alan ağırlığı",
+      "Hidrolik bağlantı",
+      "Olay hacmi"
     ]
   },
   "gelisim-psikolojisi": {
@@ -2878,6 +3606,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "genlik-nicemleme": {
+    "title": "Genlik Nicemlemesi ve Hata",
+    "tagline": "Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Nicemleme",
+      "Izgara aralığı",
+      "Kesir biti",
+      "Mutlak hata",
+      "Örnek"
+    ]
+  },
   "geometrinin-temelleri": {
     "title": "Geometrinin Temelleri: Beş Kabulden Hacme",
     "tagline": "Açılar, üçgenler, alan, benzerlik ve hacim: okul geometrisinin her formülü birkaç kabulden, kesip yeniden dizmekten ve ölçeklemekten çıkar. Sayfada her birini ölçüp nedenini görürsün.",
@@ -2893,6 +3635,20 @@ window.ACELYA_CATALOG = {
       "Açı fazlası",
       "Cavalieri ilkesi",
       "Tüketme yöntemi"
+    ]
+  },
+  "geri-kazanimda-iki-verim": {
+    "title": "Geri Kazanımda Toplama ve Ayırma",
+    "tagline": "Bir ambalajın doğru kutuya girme oranı, tesisten çıkan malzeme oranına neden eşit değildir? Ardışık aşamaların toplam verimi aşama verimlerinin çarpımıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Toplama oranı",
+      "Ayırma verimi",
+      "Kütle dengesi",
+      "Hedef çıkış",
+      "İşlem kaybı"
     ]
   },
   "gestalt-psikolojisi-ve-algi": {
@@ -2925,6 +3681,34 @@ window.ACELYA_CATALOG = {
       "Yerberi ve yeröte",
       "Vis-viva denklemi",
       "Simplektik bütünleyici"
+    ]
+  },
+  "girdi-cikti-gereksinimi": {
+    "title": "Girdi–Çıktı Modelinde Brüt Üretim",
+    "tagline": "Seksen birim nihai talebi karşılamak için neden seksenden fazla üretim gerekebilir?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Brüt üretim",
+      "Ara girdi",
+      "Nihai talep",
+      "Teknik katsayı",
+      "Gereksinim çarpanı"
+    ]
+  },
+  "golde-suyun-kalis-suresi": {
+    "title": "Gölde Suyun Kalış Süresi",
+    "tagline": "Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu? İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kalış süresi",
+      "Tam karışım",
+      "İzleyici",
+      "Giriş debisi",
+      "Üstel azalma"
     ]
   },
   "gorelilik-uzayzaman": {
@@ -2983,6 +3767,48 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "goruntu-satir-hizasi": {
+    "title": "Bir Piksel Satırında Hizalama ve Dolgu",
+    "tagline": "Her pikseli üç bayt olan bir resimde bir sonraki satırın adresi neden her zaman üç çarpı genişlik kadar ilerlemez?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Piksel",
+      "Kanal",
+      "Satır adımı",
+      "Hizalama",
+      "Dolgu baytı"
+    ]
+  },
+  "goruntude-kirpma-ve-kadraj": {
+    "title": "Kırpma ve kadrajın tanıklığı",
+    "tagline": "Parkın düzenini anlatan bir broşür için tek çizimden iki kadraj hazırlanıyor. Aynı bankın iki görüntüsünden birinde yön tabelası kaybolduğunda sahne hakkında hangi cümleyi savunabilirsin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kadraj",
+      "Kırpma",
+      "Bağlam kaybı",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
+  "gray-kodu": {
+    "title": "Gray Kodunda Komşu Sayaç Durumları",
+    "tagline": "Bir sayaç 7'den 8'e geçerken dört işaret birden değişiyor. Aynı sayıları tek bitlik geçişlerle sıralayabilir misin?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Gray kodu",
+      "Bit",
+      "XOR",
+      "Sağa kaydırma",
+      "Hamming uzaklığı"
+    ]
+  },
   "grup-teorisi": {
     "title": "Grup Teorisi: Simetrinin Dil Bilgisi",
     "tagline": "Bir kareyi döndürmek, kartları karıştırmak ve saat aritmetiği aynı dört kurala uyar. Grup teorisi bu kuralların bilimidir; Galois'nın 20 yaşında bıraktığı fikirlerden 15 bulmacasının yarısının neden çözülemediğine uzanır.",
@@ -3017,6 +3843,48 @@ window.ACELYA_CATALOG = {
       "Geri hareket"
     ]
   },
+  "gunisigi-carpani": {
+    "title": "Günışığı Çarpanı ile İç Mekânı Okumak",
+    "tagline": "Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir? Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Günışığı çarpanı",
+      "Aydınlık düzeyi",
+      "Lüks",
+      "Ölçüm düzlemi",
+      "Kapalı gök"
+    ]
+  },
+  "gurlesme-ve-dinamik-yay": {
+    "title": "Gürleşme ve sönmenin yönü",
+    "tagline": "Bir kısa filmin aynı sahnesinde dört eşit mi sesi yer alıyor. Aynı dört notanın perde ve süresini sabit tutarak cümlenin sonunu yaklaşan veya uzaklaşan bir olay gibi duyurabilir misin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Crescendo",
+      "Diminuendo",
+      "Dinamik eğri",
+      "İcra",
+      "Karşılaştırmalı dinleme"
+    ]
+  },
+  "hacimde-yankilanma-suresi": {
+    "title": "Bir Odanın Yankılanma Süresi",
+    "tagline": "Aynı miktarda soğurucu yüzey eklemek küçük ve büyük salonda aynı yankılanma süresini sağlar mı? Sabine yaklaşımında yankılanma süresi hacimle doğru, toplam eşdeğer soğurma alanıyla ters orantılıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yankılanma süresi",
+      "Eşdeğer soğurma alanı",
+      "Hacim",
+      "Dağınık alan",
+      "Frekans bandı"
+    ]
+  },
   "hanoi-kuleleri": {
     "title": "Hanoi Kuleleri: Kendini Çağıran Bulmaca",
     "tagline": "Üç çubuk, birkaç disk, tek kural. 1883'te Paris'te satılan bu oyuncak özyinelemenin, ikili sayıların ve üstel büyümenin en temiz dersidir: n disk tam 2ⁿ − 1 hamle ister, bir eksiği olmaz.",
@@ -3049,6 +3917,48 @@ window.ACELYA_CATALOG = {
       "Hata mertebesi (p)",
       "Riemann toplamı",
       "Savitzky–Golay süzgeci"
+    ]
+  },
+  "hasarli-metinde-tamamlama": {
+    "title": "Hasarlı Metinde Editörün Tamamlaması",
+    "tagline": "Kenarından yırtılmış bir hesap pusulasını aktarıyorsun. Bir yırtığın içindeki sözcüğü tahmin edebildiğinde baskıda hangi harfleri gerçekten görmüş sayılırsın?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Lakuna",
+      "Tamamlama",
+      "İşaret anahtarı",
+      "Tanık",
+      "Editör"
+    ]
+  },
+  "havza-hidrograflari": {
+    "title": "İki Havzanın Hidrografı",
+    "tagline": "Aynı hacimde yağmur suyu iki dereye ulaşırken neden birinin debisi daha erken doruğa çıkar? Hidrograf bir kesitten geçen debinin zamanla değişimini gösterir.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Hidrograf",
+      "Etkin yağış",
+      "Tepe debisi",
+      "Taban süresi",
+      "Havza"
+    ]
+  },
+  "havza-su-butcesi": {
+    "title": "Havzada Su Bütçesi Kapanışı",
+    "tagline": "Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Su bütçesi",
+      "Depolama değişimi",
+      "Buharlaşma-terleme",
+      "Akış yüksekliği",
+      "Sistem sınırı"
     ]
   },
   "helenistik-felsefe": {
@@ -3133,6 +4043,20 @@ window.ACELYA_CATALOG = {
       "Aile bazında hata oranı (FWER)"
     ]
   },
+  "histogram-sinif-baslangici": {
+    "title": "Histogramda Sınıf Başlangıcı",
+    "tagline": "Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sınıf genişliği",
+      "Sıklık",
+      "Yarı açık aralık",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
   "homeostaz-ve-geri-besleme": {
     "title": "Homeostaz ve Geri Besleme: Dengeyi Tutan Döngüler",
     "tagline": "Ayar noktası, algılayıcı, denetleyici ve etkileyici: aynı döngü glukozu, vücut ısısını ve iki durumlu bir anahtarı yönetir. Kazancın hatayı nasıl böldüğünü, gecikmenin neden salınım doğurduğunu ölç.",
@@ -3165,6 +4089,20 @@ window.ACELYA_CATALOG = {
       "Aktif taşıma",
       "Osmoz",
       "Endosimbiyoz"
+    ]
+  },
+  "huffman-onek-agaci": {
+    "title": "Huffman Ağacında Sıklık ve Kod Uzunluğu",
+    "tagline": "Dört simgeyi ikişer bitle yazmak mümkünken bir simgeye üç bit ayırmak toplam iletiyi nasıl kısaltır?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Önek kodu",
+      "Yaprak",
+      "Derinlik",
+      "Sıklık",
+      "Ağırlıklı uzunluk"
     ]
   },
   "hukuk-felsefesi": {
@@ -3215,6 +4153,20 @@ window.ACELYA_CATALOG = {
       "Varoluşçu kaygı"
     ]
   },
+  "iadeli-kaplarda-donus-orani": {
+    "title": "İadeli Kapların İkinci Yolculuğu",
+    "tagline": "Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır? Aynı dönüş olasılığı her turda kalan kaplara uygulanır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "İade olasılığı",
+      "Başlangıç partisi",
+      "Beklenen sayı",
+      "İade turu",
+      "Yenileme"
+    ]
+  },
   "ibn-haldun-ve-tarih-felsefesi": {
     "title": "İbn Haldun ve Tarih Felsefesi",
     "tagline": "Bir hanedan, bir kurum ve bir uygarlık aynı tarihsel birim midir? İbn Haldun, Vico, Hegel, Spengler ve Toynbee ile açıklama ölçeğini değiştir.",
@@ -3227,6 +4179,34 @@ window.ACELYA_CATALOG = {
       "Tarihsel birim",
       "Biçimbilim",
       "Karşı örnek"
+    ]
+  },
+  "ibre-ve-cetvelde-paralaks": {
+    "title": "İbre ile Cetvel Arasında Paralaks",
+    "tagline": "Aynı ibreyi sağdan ve soldan okuyan iki kişi neden farklı çizgiler seçebilir?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Paralaks",
+      "Görüş doğrultusu",
+      "Düzleme normal",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
+  "icrada-vurgu-ve-aksan": {
+    "title": "Aynı ezgide iki farklı vurgu",
+    "tagline": "Bir prova kaydında müzisyen dört kez aynı tuşa basıyor. Dört eşit aralıklı do sesi duyarken üçüncü sesi öne çıkaran icra tempo değişmiş gibi gelebilir mi?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Aksan",
+      "Gürlük",
+      "Başlangıç aralığı",
+      "İcra",
+      "Karşılaştırmalı dinleme"
     ]
   },
   "ideal-gaz": {
@@ -3246,6 +4226,90 @@ window.ACELYA_CATALOG = {
       "Adyabatik süreç"
     ]
   },
+  "iki-kot-arasinda-es-yukselti-yeri": {
+    "title": "İki Kot Arasında Eş Yükseltinin Yeri",
+    "tagline": "Yalnızca iki noktada yükseklik ölçtüysen aradaki 110 metre çizgisini nereye koyarsın?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kot",
+      "Doğrusal ara değer",
+      "Kot aralığı",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
+  "iki-referans-arasinda-suruklenme": {
+    "title": "İki Referans Arasında Sürüklenme",
+    "tagline": "Bir cihaz oturum sonunda başlangıca göre daha fazla sapıyorsa ortadaki okumayı nasıl düzeltirsin?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sürüklenme",
+      "Referans denetimi",
+      "Ara değer",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
+  "iki-renkli-baskida-hizalama": {
+    "title": "İki renkli baskıda hizalama",
+    "tagline": "İki ayrı renkle aynı üçgen basılacak. Bir baskının renkli kenarındaki çift çizginin desenden mi yoksa hizalama hatasından mı geldiğini nasıl sınarsın?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kayıt işareti",
+      "Renk ayrımı",
+      "Öteleme",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
+  "iki-yontem-arasinda-uyum": {
+    "title": "İki Ölçüm Yönteminde Uyum",
+    "tagline": "İki cetvel nesneleri aynı sıraya koyuyorsa ölçümleri birbirinin yerine kullanılabilir mi? Önce her parçadaki farkın yönüne bak.",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yöntem farkı",
+      "Sabit kayma",
+      "Uyum",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
+  "ikili-sabit-nokta": {
+    "title": "İkili Sabit Noktada Onda Üç",
+    "tagline": "Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sabit nokta",
+      "Ölçek çarpanı",
+      "Çözme",
+      "Kesir biti",
+      "Yuvarlama hatası"
+    ]
+  },
+  "ikinin-tumleyeni": {
+    "title": "Dört Bitte İkinin Tümleyeni",
+    "tagline": "Bir sayaç 0111’den 1000’e geçtiğinde neden bir okuyucu sekiz, başka bir okuyucu eksi sekiz görür?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Bit",
+      "Sözcük genişliği",
+      "İşaretsiz yorum",
+      "İkinin tümleyeni",
+      "Basamak ağırlığı"
+    ]
+  },
   "iklim-ve-sera-etkisi": {
     "title": "İklim ve Sera Etkisi: Enerji Dengesinden Geri Beslemeye",
     "tagline": "Bir gezegenin sıcaklığı tek bir hesapla başlar: soğurduğu güneş ışığı kadar kızılötesi yaymalıdır. Dört oyuncak modelle 255 K'den katmanlara, logaritmik zorlamaya ve geri beslemelere yürü.",
@@ -3261,6 +4325,20 @@ window.ACELYA_CATALOG = {
       "Geçici iklim yanıtı (TCR)",
       "Geri besleme oranı (f)",
       "Histerezis"
+    ]
+  },
+  "ilanlarda-fiyat-ve-olcu": {
+    "title": "Eski İlanda Fiyatın Birimi",
+    "tagline": "Bir gazete sayfasında iki dükkânın kumaş fiyatları görünüyor. Gazetede yan yana duran iki kumaş ilanından hangisinin metre başına daha ucuz olduğunu nasıl anlarsın?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Birim fiyat",
+      "İlan fiyatı",
+      "İşlem fiyatı",
+      "Kaynak bağlamı",
+      "Doğrulama"
     ]
   },
   "iliskisel-psikanaliz-ve-zihinsellestirme": {
@@ -3343,6 +4421,48 @@ window.ACELYA_CATALOG = {
       "Sarkan işaretçi (dangling pointer)",
       "Tanımsız davranış (undefined behavior)",
       "Bayt sırası (endianness)"
+    ]
+  },
+  "isaretlemede-hedef-genisligi": {
+    "title": "İşaretlemede Hedef Genişliği ve Fitts Yasası",
+    "tagline": "İşaretçi aynı uzaklığı katederken düğmenin genişlemesi seçim hareketini ne kadar kolaylaştırır? İşaretleme hareketinin uzaklık ve hedef genişliğinden hesaplanan model değeri.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Güçlük indisi",
+      "Hedef genişliği",
+      "Hareket genliği",
+      "İşaretleme",
+      "Hareket süresi"
+    ]
+  },
+  "isgucune-katilim": {
+    "title": "İşgücüne Katılım, İstihdam ve İşsizlik",
+    "tagline": "Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "İşgücü",
+      "İstihdam oranı",
+      "İşsizlik oranı",
+      "Katılım oranı",
+      "Referans dönemi"
+    ]
+  },
+  "isi-pompasinda-mevsimsel-performans": {
+    "title": "Isı Pompasında Mevsimsel Performans",
+    "tagline": "Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır? Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Performans katsayısı",
+      "Mevsimlik performans",
+      "Isı yükü",
+      "Soğuk dönem payı",
+      "Sistem sınırı"
     ]
   },
   "isi-transferi": {
@@ -3517,6 +4637,20 @@ window.ACELYA_CATALOG = {
       "Çekim havzası"
     ]
   },
+  "kaldirimda-kesintisiz-genislik": {
+    "title": "Kaldırımın En Dar Kesiti",
+    "tagline": "Aynı iki donatının kaldırım boyunca yerini değiştirmek geçilebilir genişliği nasıl değiştirir? Bir güzergâhın kesintisiz genişliği en dar kesitinden okunur.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Net açıklık",
+      "Enkesit",
+      "Donatı",
+      "Dar kesit",
+      "Süreklilik"
+    ]
+  },
   "kaldirma-kuvveti": {
     "title": "Kaldırma Kuvveti: Suyun İçinde Tartmak",
     "tagline": "Sıvıya giren her cisim, yerini aldığı sıvının ağırlığı kadar yukarı itilir. Bu tek ilke buzdağının ne kadarının gizli kaldığını, geminin neden devrilmediğini ve sahte bir tacın suda nasıl ele verildiğini açıklar.",
@@ -3551,6 +4685,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "kalibrasyon-dogrusundan-geri-okuma": {
+    "title": "Kalibrasyon Doğrusunu Tersten Okumak",
+    "tagline": "Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kalibrasyon doğrusu",
+      "Ofset",
+      "Duyarlılık",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
   },
   "kalite-kontrol-ve-istatistiksel-surec-kontrolu": {
     "title": "Süreç Sinyali ve Ürün Şartnamesi",
@@ -3606,6 +4754,20 @@ window.ACELYA_CATALOG = {
       "Fick ilkesi"
     ]
   },
+  "kanonda-giris-araligi": {
+    "title": "Kanonda ikinci ses ne zaman girer?",
+    "tagline": "Bir prova odasında iki çalgıcı aynı üç notalık cümleyi paylaşır. Kanondaki iki ses aynı ezgiyi çalarken ikinci girişin yerini kaydırmak üst üste duyulan bölümü nasıl değiştirir?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Giriş gecikmesi",
+      "Kanon",
+      "Örtüşme süresi",
+      "İcra",
+      "Karşılaştırmalı dinleme"
+    ]
+  },
   "kant-felsefesi": {
     "title": "Kant: Deneyimin Koşulları ve Ödev",
     "tagline": "Bir olayın ardışıklığını nasıl deneyimleriz, bir davranış kuralını nasıl sınarız? Kant’ın bilgi ve ahlak sorularını üç örnekle ayır.",
@@ -3618,6 +4780,48 @@ window.ACELYA_CATALOG = {
       "Kategori",
       "Maksim",
       "Kategorik buyruk"
+    ]
+  },
+  "kapali-guzergahta-kapanmazlik": {
+    "title": "Kapalı Güzergâhta Kapanmazlık",
+    "tagline": "Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kapalı güzergâh",
+      "Kapanmazlık vektörü",
+      "Doğrusal kapanmazlık",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
+  "kapasite-faktoru-ve-tam-yuk-saati": {
+    "title": "Kapasite Faktörü ve Tam Yük Saati",
+    "tagline": "Bir santral günün kaç saatinde çalıştıysa kapasite faktörü o paya mı eşittir? Kapasite faktörü, üretilen enerjinin bütün dönem boyunca anma gücünde üretilebilecek enerjiye oranıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kapasite faktörü",
+      "Anma gücü",
+      "Tam yük saati",
+      "İşletme saati",
+      "Dönem üretimi"
+    ]
+  },
+  "kapida-binis-ve-durus": {
+    "title": "İki Kapıda Biniş Süresi",
+    "tagline": "Aynı yirmi dört yolcu iki kapıya dağıldığında araç ne zaman hareket edebilir? İki paralel kapı kullanıldığında araç, son yolcuyu geçiren kapıyı bekler.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Duruş süresi",
+      "Paralel işlem",
+      "Darboğaz",
+      "İşlem süresi",
+      "Ortak süre"
     ]
   },
   "kara-cisim-isimasi": {
@@ -3708,6 +4912,34 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "karbon-geri-odeme-suresi": {
+    "title": "Bir İyileştirmenin Karbon Geri Ödeme Süresi",
+    "tagline": "İyileştirme başta ek salıma yol açıyorsa birikimli iklim etkisi ne zaman düşer? Geri ödeme anında başlangıçtaki ek salım, işletmede o güne kadar biriken tasarrufa eşit olur.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Gömülü salım",
+      "İşletme salımı",
+      "Geri ödeme süresi",
+      "CO₂ eşdeğeri",
+      "İnceleme dönemi"
+    ]
+  },
+  "karin-su-esdegeri": {
+    "title": "Kar Örtüsünün Su Eşdeğeri",
+    "tagline": "Karda ölçülen yirmi santimetre kalınlık, eridiğinde kaç milimetre suya dönüşür? Aynı kalınlıktaki sıkı kar daha fazla kütle taşır.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Su eşdeğeri",
+      "Kar yoğunluğu",
+      "Kar sütunu",
+      "Sıkışma",
+      "Alan ortalaması"
+    ]
+  },
   "karmasik-sayilar": {
     "title": "Karmaşık Sayılar: Çarpmak Döndürmektir",
     "tagline": "i ile çarpmak düzlemi 90° döndürür; her karmaşık sayıyla çarpmak bir döndürme ve bir büyütmedir. Euler formülü, birim kökler ve açıları koruyan dönüşümler bu tek fikrin üstüne kurulur.",
@@ -3765,6 +4997,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "kenar-notu-ve-ana-metin": {
+    "title": "Kenar Notu Kimin Sesi?",
+    "tagline": "Bir seyahat anlatısının satırları düzenli ilerlerken kenarda kısacık bir “hayır” beliriyor. Bir sayfanın kıyısındaki itiraz işareti hangi koşulda ana metinden ayrı aktarılmalıdır?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kenar notu",
+      "Bağlama işareti",
+      "Yazı eli",
+      "Tanık",
+      "Editör"
+    ]
+  },
   "kent-planlama": {
     "title": "Bir Şehirde Kim Nereye Ulaşır?",
     "tagline": "Kurgusal bir yaya ağında en kısa yolu bulun. Bir köprü eklemenin okula erişimi hangi mahallede iyileştirdiğini görün.",
@@ -3812,6 +5058,20 @@ window.ACELYA_CATALOG = {
       "Özgül yörünge enerjisi (ε)",
       "Özgül açısal momentum (h)",
       "İndirgenmiş kütle (μ)"
+    ]
+  },
+  "kesik-kontur-ve-tamamlama": {
+    "title": "Kesik konturu gözle tamamlamak",
+    "tagline": "Bir illüstratör çerçeveyi tek çizgide çizmiş, sağ kenarın ortasında kalemi kaldırmış. Bir kenarında açıklık bulunan çerçeveyi hangi izlerden yola çıkarak kapalı bir dikdörtgen gibi okursun?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kesik kontur",
+      "Hizalanma",
+      "Algısal tamamlama",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
     ]
   },
   "kimya-muhendisligi": {
@@ -3922,6 +5182,34 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "kirpilmis-ortalama": {
+    "title": "Kırpılmış Ortalama",
+    "tagline": "Bir hizmet gişesindeki tek uzun duraklama, günlük ortalamayı kaç dakika sürükler? En kısa ve en uzun gözlemi çıkaran başka bir özetle karşılaştır.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kırpma oranı",
+      "Kırpılmış ortalama",
+      "İş yükü",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
+  "kisaltmalarin-acilimi": {
+    "title": "Yazmada Kısaltma Nasıl Açılır?",
+    "tagline": "Kısaltılmış bir metin hem kâğıttan hem emekten tasarruf sağlar. Bir teslim kaydındaki “kr.” işaretini hangi komşu kayıt para birimi olarak okumayı destekler?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kısaltma",
+      "Açılım",
+      "Paralel kullanım",
+      "Tanık",
+      "Editör"
+    ]
+  },
   "kisilik-kuramlari": {
     "title": "Kişilik Kuramları ve Bireysel Farklar",
     "tagline": "Bir özellik kategori mi, boyut mu? Beş Faktör yaklaşımını ve kişilik kuramlarının farklı sorularını karşılaştır, sentetik ikiz korelasyonlarının ne anlattığını hesapla.",
@@ -4026,6 +5314,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "kok-bolgesi-su-deposu": {
+    "title": "Kök Bölgesinin Su Deposu",
+    "tagline": "Aynı yağmur kuru ve nemli iki tarlada köklerin eriştiği suyu eşit miktarda mı artırır? Başlangıç suyu ile yağışın toplamı depo kapasitesine eriştiğinde kök bölgesinde tutulabilen miktar sınıra ulaşır.",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kök bölgesi",
+      "Kullanılabilir su",
+      "Derine sızma",
+      "Tarla kapasitesi",
+      "Su yüksekliği"
+    ]
+  },
   "kombinatorik-ve-sayma": {
     "title": "Kombinatorik: Listelemeden Saymanın Sanatı",
     "tagline": "23 kişilik bir odada iki kişinin aynı gün doğmuş olma olasılığı neden yarıyı aşar? Seçimleri, güvercinleri, şapkaları ve parantezleri önce formülle say, sonra bilgisayara tek tek saydır.",
@@ -4119,6 +5421,34 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "koordinat-farkindan-semt-acisi": {
+    "title": "Koordinat Farkından Semt Açısı",
+    "tagline": "Hedef biraz batıya kayınca kuzeye yakın bir doğrultunun açısı neden birden 360'a yaklaşır?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Semt açısı",
+      "Izgara kuzeyi",
+      "Yön bileşeni",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
+  "kosu-uzunlugu-kodlamasi": {
+    "title": "Tekrar Dizilerini Koşu Uzunluğuyla Kodlamak",
+    "tagline": "Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Koşu",
+      "Sayaç",
+      "Ham veri",
+      "Kayıpsız kodlama",
+      "Başa baş noktası"
+    ]
+  },
   "kozmoloji-ve-evrenin-genislemesi": {
     "title": "Kozmoloji: Kırmızıya Kayma ve Kozmik Arka Plan",
     "tagline": "Bir gökadanın ışığı bize varana dek uzayın kendisi gerilir. Tayf çizgilerindeki oransal kaymayı, kozmik arka planın soğumasını ve karanlık madde halesinin izini üç laboratuvarda birleştirin.",
@@ -4206,6 +5536,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "kritik-yol-ve-bolluk": {
+    "title": "Proje Ağında Kritik Yol ve Bolluk",
+    "tagline": "Bir işi bir gün hızlandırmak hangi durumda projenin bitiş tarihini hiç değiştirmez?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Öncül iş",
+      "Kritik yol",
+      "Bolluk",
+      "Birleşme noktası",
+      "Proje süresi"
+    ]
   },
   "kromatografi-ve-ayirma-yontemleri": {
     "title": "Kromatografi: Tutunma, Seçicilik ve Piklerin Yarışı",
@@ -4342,6 +5686,20 @@ window.ACELYA_CATALOG = {
       "Özgürleşme psikolojisi"
     ]
   },
+  "kume-ici-benzerlik-ve-etkin-buyukluk": {
+    "title": "Küme İçi Benzerlik ve Etkin Büyüklük",
+    "tagline": "Yüz öğrenciyi yirmi sınıftan beşer kişi seçerek dinliyorsun. Aynı sınıftaki yanıtlar birbirine benzedikçe bağımsız yüz yanıta göre ne kaybedilir?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Küme",
+      "Sınıf içi korelasyon",
+      "Tasarım etkisi",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
   "kumeler-bagintilar-ve-fonksiyonlar": {
     "title": "Kümeler, Bağıntılar ve Fonksiyonlar: Matematiğin Ortak Dili",
     "tagline": "∅ ile {∅} neden farklıdır, simetrik ve geçişken bir bağıntı neden yansıyan olmayabilir, gerçek sayılar neden kesirlerden “daha çok”tur? Venn şemasını tara, okları çiz, köşegeni kendin kur.",
@@ -4410,6 +5768,20 @@ window.ACELYA_CATALOG = {
       "Toplumsal karakter"
     ]
   },
+  "laspeyres-ve-paasche": {
+    "title": "Fiyat Endekslerinde İki Sepet",
+    "tagline": "Aynı iki fiyat artışını izleyen iki endeks neden ayrı değerler verir?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Baz dönem",
+      "Sepet",
+      "Laspeyres endeksi",
+      "Paasche endeksi",
+      "Endeks puanı"
+    ]
+  },
   "lazer-ve-uyarilmis-salim": {
     "title": "Lazer ve Uyarılmış Salım: Einstein Katsayılarından Rezonatöre",
     "tagline": "Einstein 1916–1917'de Planck yasasını tutarlı kılmak için ışığa bir terim ekledi: gelen foton, uyarılmış bir atomdan kendi kopyasını koparabiliyordu. Lazer, o terimin kırk yıl sonra bir aynalı kutuda büyütülmesidir.",
@@ -4425,6 +5797,34 @@ window.ACELYA_CATALOG = {
       "Kazanç kilitlenmesi",
       "Boyuna kip",
       "Kip kilitleme"
+    ]
+  },
+  "legato-ve-staccato": {
+    "title": "Legato ve staccato arasında",
+    "tagline": "Dört basamak çıkan kısa bir ezgiyi iki icracı paylaşıyor. Ardışık tuşlara aynı anlarda basılıyorsa cümlenin bağlı veya kesik duyulmasını hangi hareket değiştirir?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Artikülasyon",
+      "Legato",
+      "Staccato",
+      "İcra",
+      "Karşılaştırmalı dinleme"
+    ]
+  },
+  "levha-kesiminde-fire": {
+    "title": "Levha Yerleşiminde Kesim Firesi",
+    "tagline": "Aynı dikdörtgen parçayı doksan derece çevirmek levhadan alınan parça sayısını ne zaman değiştirir? Kenar ölçüleri tam parça sayısına aşağı yuvarlanır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Fire",
+      "Yerleşim",
+      "Tam parça",
+      "Kesim izi",
+      "Yön kısıtı"
     ]
   },
   "levha-tektonigi": {
@@ -4567,6 +5967,20 @@ window.ACELYA_CATALOG = {
       "Küresel hata mertebesi",
       "Değişmez küme",
       "Diverjans"
+    ]
+  },
+  "lorenz-egrisi-ve-gini": {
+    "title": "Lorenz Eğrisi ve Gini Katsayısı",
+    "tagline": "Dört kişinin toplam geliri aynı kalırken eşitliğe yaklaştığımızı eğrinin neresinde görebiliriz?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Lorenz eğrisi",
+      "Gini katsayısı",
+      "Birikimli pay",
+      "Aktarım",
+      "Tam eşitlik"
     ]
   },
   "maden-muhendisligi": {
@@ -4861,6 +6275,20 @@ window.ACELYA_CATALOG = {
       "Yansıyan eylemsizlik"
     ]
   },
+  "mercator-izdusumunde-yerel-alan": {
+    "title": "Mercator İzdüşümünde Yerel Alan",
+    "tagline": "Ekvator ve 60° enlemindeki iki küçük gölet aynı gerçek alandaysa Mercator haritasında nasıl görünür?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yerel ölçek",
+      "Konform izdüşüm",
+      "Alan büyütmesi",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
   "mercek-isinlari": {
     "title": "Mercek ve Görüntü: Gözlükten Teleskoba",
     "tagline": "Eğri bir cam parçası, bir noktadan saçılan ışığı başka bir noktada yeniden toplar. Gözlüğü, mikroskobu ve teleskobu doğuran bu fikrin geometrisi tek bir denkleme sığar.",
@@ -4943,6 +6371,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "metin-zemin-karsitligi": {
+    "title": "Beyaz Zeminde Gri Metnin Karşıtlığı",
+    "tagline": "Birbirine çok yakın iki gri metinden hangisinin erişilebilirlik eşiğini geçtiğini yuvarlamadan belirleyebilir misin?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Bağıl ışıklılık",
+      "Karşıtlık oranı",
+      "Gri kodu",
+      "AA eşiği",
+      "Opaklık"
+    ]
+  },
   "metinlerarasilik-ve-uyarlama": {
     "title": "Metinlerarasılık ve Uyarlama",
     "tagline": "Alıntı, gönderme, parodi ve anlatı aktarımını incele, bir roman sahnesinin görüntü ve sesle nasıl değiştiğini karşılaştır.",
@@ -4981,6 +6423,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "meydanda-golgeli-oturma": {
+    "title": "Meydanda Gölge ve Koltuk-Saat",
+    "tagline": "İki saat gölge yapan bir örtü, meydanı kullananlara kaç saatlik gölgeli oturma sunar? Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Koltuk-saat",
+      "Zaman çakışması",
+      "Kullanım aralığı",
+      "Gölge aralığı",
+      "Doluluk"
+    ]
   },
   "mikro-ekonomi-ve-uretim-faktorleri": {
     "title": "Mikroekonomi: Kıtlık, Fiyat ve Seçim",
@@ -5056,6 +6512,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "minimaks-pismanlik": {
+    "title": "Belirsizlikte En Küçük Azami Pişmanlık",
+    "tagline": "Hangi günün geleceği bilinmiyorsa, sonradan en fazla ne kadar fırsat kaçırmış olabileceğini nasıl sınırlarsın?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Doğa durumu",
+      "Getiri matrisi",
+      "Pişmanlık",
+      "Azami kayıp",
+      "Karar ölçütü"
+    ]
   },
   "mitoz-mayoz": {
     "title": "Mitoz ve Mayoz: Kopyalamak ve Karıştırmak",
@@ -5157,6 +6627,48 @@ window.ACELYA_CATALOG = {
       "Kütle oranı"
     ]
   },
+  "montaj-hatti-dengeleme": {
+    "title": "Sabit İş Sırasında İstasyon Dengeleme",
+    "tagline": "Dört kısa işi iki istasyona yerleştirmek hangi çevrim sürelerinde mümkün olur?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Çevrim süresi",
+      "İş yükü",
+      "Öncelik",
+      "Boş süre",
+      "Hat verimi"
+    ]
+  },
+  "motifte-geriye-okuma": {
+    "title": "Motifi sondan başa duymak",
+    "tagline": "Bir çellist defterine re, fa, mi, la yazıyor. Dört notalık bir motifin sondan başa çalındığını, yalnızca genel iniş çıkış izlenimine kapılmadan nasıl denetlersin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Geriye okuma",
+      "Konum eşlemesi",
+      "Perde sırası",
+      "İcra",
+      "Karşılaştırmalı dinleme"
+    ]
+  },
+  "motifte-zamansal-genisleme": {
+    "title": "Motifin süresini genişletmek",
+    "tagline": "Bir besteci kısa bir işareti sahnenin sonunda daha geniş duymak istiyor. Üç notalık bir motif iki kat uzun sürerken hangi oranlar korunursa onu aynı ritmik biçim olarak tanıyabilirsin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Ritmik genişletme",
+      "Süre oranı",
+      "Motif sınırı",
+      "İcra",
+      "Karşılaştırmalı dinleme"
+    ]
+  },
   "motivasyon-ve-duygu-kuramlari": {
     "title": "Motivasyon ve Duygu Kuramları",
     "tagline": "Bir işi gönüllü sürdürmekle o işte heyecan duymak hangi süreçlere bağlı? Öz belirleme ve duygu kuramlarını sentetik grup verisiyle birlikte incele.",
@@ -5186,6 +6698,20 @@ window.ACELYA_CATALOG = {
       "Sehim",
       "Narinlik",
       "Burkulma"
+    ]
+  },
+  "muzede-nesne-biyografisi": {
+    "title": "Müze Nesnesinin Yaşam Öyküsü",
+    "tagline": "Vitrindeki bakır bir tasın etiketi yalnızca yapım dönemini yazıyor. Bir tasın üzerindeki tamir izi, bağış belgesindeki tarihten hangi bakımdan farklı bir kanıt verir?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Nesne biyografisi",
+      "Edinim",
+      "Kullanım izi",
+      "Kaynak bağlamı",
+      "Doğrulama"
     ]
   },
   "muzik-kurami-ve-akort": {
@@ -5228,6 +6754,20 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "negatif-alan-ve-siluet": {
+    "title": "Negatif alan ve siluet",
+    "tagline": "Bir afiş için koyu kâğıttan iki dikdörtgen kesiyorsun. İki koyu parçayı hiç büyütmeden aralarındaki boşluğu daha belirgin bir biçime dönüştürebilir misin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Negatif alan",
+      "Siluet",
+      "İç kenar",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
   },
   "neoklasik-iktisat-keynes-ve-karsitlari": {
     "title": "Neoklasik İktisat, Keynes ve Karşıtları",
@@ -5327,6 +6867,20 @@ window.ACELYA_CATALOG = {
       "Sihirli sayılar",
       "İzobar",
       "Q değeri"
+    ]
+  },
+  "nusha-farklari-ve-elestirel-aygit": {
+    "title": "Nüsha Farkları ve Eleştirel Aygıt",
+    "tagline": "Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Nüsha",
+      "Varyant",
+      "Eleştirel aygıt",
+      "Tanık",
+      "Editör"
     ]
   },
   "okyanus-ve-gelgitler": {
@@ -5446,6 +7000,62 @@ window.ACELYA_CATALOG = {
       "Zorunluluk",
       "Burhan",
       "Tevil"
+    ]
+  },
+  "ortak-hatanin-farka-etkisi": {
+    "title": "Ortak Hata Fark Ölçümünü Nasıl Etkiler?",
+    "tagline": "Aynı cetvelle ölçülen iki uzunluğun farkında cetvelin ortak hatasına ne olur?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kovaryans",
+      "Korelasyon katsayısı",
+      "Ortak hata bileşeni",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
+  "ortanca-mutlak-sapma": {
+    "title": "Ortanca Mutlak Sapma",
+    "tagline": "Bir cetvel okuması yanlış yazılırsa yayılımın her özeti aynı ölçüde mi etkilenir? Değişen kaydı ortancaya olan uzaklığıyla izle.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Ortanca mutlak sapma",
+      "Mutlak uzaklık",
+      "Dayanıklılık",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
+  "ortusme-ve-derinlik": {
+    "title": "Örtüşmeden derinlik okumak",
+    "tagline": "Bir tiyatro afişinin taslağında bir levha ve bir disk var. Bir çizimde çemberin bir parçası kaybolduğunda hangi şekli önde okuduğunu neye dayandırırsın?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Örtüşme",
+      "Kontur",
+      "Derinlik ipucu",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
+  "ostinato-ve-degisen-ezgi": {
+    "title": "Ostinatonun üzerinde değişen ezgi",
+    "tagline": "Küçük bir topluluk provasının ilk tekrarında yalnız bas hattı duyuluyor. Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Ostinato",
+      "Bas hattı",
+      "Üst ses",
+      "İcra",
+      "Karşılaştırmalı dinleme"
     ]
   },
   "otegezegenler-ve-yasanabilir-bolge": {
@@ -5589,6 +7199,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "ozel-adlarda-yazim-varyantlari": {
+    "title": "Özel Adlarda Yazım ve Kimlik Eşleme",
+    "tagline": "Bir kitapçı defteri hazırlarken iki kişi adı neredeyse aynı görünüyor. İki kayıtta benzer yazılan kişi adları tek dizin maddesinde birleştirilebilir mi?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Ad varyantı",
+      "Kimlik eşleme",
+      "Yetke kaydı",
+      "Tanık",
+      "Editör"
+    ]
+  },
   "paleontoloji-ve-fosil-kaydi": {
     "title": "Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş",
     "tagline": "Fosil kaydı yaşamın defteri değil, yırtık bir örneklemdir: korunma şansı, tabaka sırası ve radyometrik sınırlar bir araya gelince zaman çizelgesi nasıl kurulur?",
@@ -5628,6 +7252,34 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "panel-duzleminde-isik-acisi": {
+    "title": "Panel Düzleminde Işığın Geliş Açısı",
+    "tagline": "Işın ile yüzey normali arasındaki açı büyürken panelin aldığı doğrudan ışık nasıl değişir? Bir yüzeyin ışınlara sunduğu izdüşüm geliş açısının kosinüsüyle azalır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yüzey normali",
+      "Geliş açısı",
+      "Doğrudan ışınım",
+      "Yayılı ışınım",
+      "İzdüşüm"
+    ]
+  },
+  "pareto-siniri": {
+    "title": "İki Ölçütlü Tasarımda Pareto Sınırı",
+    "tagline": "Hem ucuzluğu hem kısa süreyi isteyen bir tasarımcı hangi seçenekleri baştan eleyebilir?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Amaç",
+      "Baskınlık",
+      "Pareto sınırı",
+      "Ödünleşim",
+      "Aday kümesi"
+    ]
+  },
   "pascal-ucgeni": {
     "title": "Pascal Üçgeni: Saymak, Tartmak, Desen Bulmak",
     "tagline": "İki komşunun toplamı nasıl seçimleri sayar, olasılık dağılımına dönüşür ve tek sayılardan bir fraktal çıkarır? Pascal üçgenini kombinasyondan Lucas teoremine kadar izle.",
@@ -5643,6 +7295,20 @@ window.ACELYA_CATALOG = {
       "Modüler aritmetik",
       "Lucas teoremi",
       "Tohum"
+    ]
+  },
+  "pedal-sesi-ve-armoni": {
+    "title": "Pedal sesi altında değişen uyum",
+    "tagline": "Bir klavyeci sol eliyle tek bir pes do tutuyor. Üstteki sesler üç kez değişirken aşağıda bir sesin kalıp kalmadığını en kolay hangi hattı izleyerek anlarsın?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Pedal sesi",
+      "Dikey birleşim",
+      "Hareketli bas",
+      "İcra",
+      "Karşılaştırmalı dinleme"
     ]
   },
   "penrose-dosemesi": {
@@ -5677,6 +7343,20 @@ window.ACELYA_CATALOG = {
       "Madelung (n + l) kuralı",
       "İyonlaşma enerjisi",
       "Elektronegatiflik (Pauling)"
+    ]
+  },
+  "permutasyonla-tam-etiket-sinamasi": {
+    "title": "Permütasyonla Tam Etiket Sınaması",
+    "tagline": "Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Permütasyon sınaması",
+      "Değiştirilebilirlik",
+      "İki yönlü uçluk",
+      "Örneklem",
+      "Kestirici"
     ]
   },
   "perspektif-ve-simetri": {
@@ -5752,6 +7432,20 @@ window.ACELYA_CATALOG = {
       "Aşkın sayı"
     ]
   },
+  "pick-teoremi": {
+    "title": "Kafes Noktalarından Alan: Pick Teoremi",
+    "tagline": "Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kafes noktası",
+      "İç nokta",
+      "Sınır noktası",
+      "Basit çokgen",
+      "Birimkare"
+    ]
+  },
   "pisagor": {
     "title": "Pisagor: Kare, Üçlü ve Küre",
     "tagline": "Dik üçgende iki karenin alanı üçüncüsüne eşittir. Açı sapınca kosinüs teoremi, kenarlar tam sayı olunca Öklid üçlüleri, yer eğrilince de açı fazlalığı aynı eşitliğin büyümüş hâlidir.",
@@ -5767,6 +7461,20 @@ window.ACELYA_CATALOG = {
       "Küresel fazlalık",
       "Büyük çember",
       "Jeodezik"
+    ]
+  },
+  "piyasa-yogunlasmasi": {
+    "title": "Pazar Payları ve Yoğunlaşma Endeksi",
+    "tagline": "Toplam satış değişmediği hâlde bir pazarın yoğunlaşma endeksi neden yükselir?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Pazar payı",
+      "HHI",
+      "Yüzde puan",
+      "Pazar tanımı",
+      "Yoğunlaşma"
     ]
   },
   "platon-felsefesi": {
@@ -5798,6 +7506,20 @@ window.ACELYA_CATALOG = {
       "Kaskat bağlantı",
       "G-kodu",
       "Takım yarıçapı telafisi"
+    ]
+  },
+  "pompajli-depolamada-enerji": {
+    "title": "İki Hazne Arasında Depolanan Enerji",
+    "tagline": "Üst hazneye kaldırılmış suyun enerjisi ile geri alınan elektrik neden farklıdır? Su kütlesi sabitse depolanan enerji yükseklik farkıyla doğrusal artar.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Düşü",
+      "Yerçekimsel enerji",
+      "Boşaltma verimi",
+      "Gidiş-dönüş verimi",
+      "Depolama kapasitesi"
     ]
   },
   "pong": {
@@ -5832,6 +7554,20 @@ window.ACELYA_CATALOG = {
       "Heterozigot üstünlüğü",
       "FST",
       "Klin"
+    ]
+  },
+  "posta-damgasi-ve-mektup-tarihi": {
+    "title": "Posta Damgası ve Mektubun Zamanı",
+    "tagline": "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "İç tarih",
+      "Çıkış damgası",
+      "Varış kaydı",
+      "Kaynak bağlamı",
+      "Doğrulama"
     ]
   },
   "pragmatizm": {
@@ -6012,6 +7748,48 @@ window.ACELYA_CATALOG = {
       "Metastabil durum (izomer)"
     ]
   },
+  "ramsey-ucgenleri": {
+    "title": "Altı Noktada Tek Renkli Üçgenler",
+    "tagline": "Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Tam çizge",
+      "Kenar boyaması",
+      "Tek renkli üçgen",
+      "Kiriş",
+      "Güvercin yuvası ilkesi"
+    ]
+  },
+  "raster-hucrelerinde-kiyi-siniri": {
+    "title": "Raster Hücrelerinde Kıyı Sınırı",
+    "tagline": "Bir kıyı çizgisi hücrenin ortasından geçiyorsa haritada o hücre kaç metrekare su sayılır?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Raster hücresi",
+      "Karma hücre",
+      "Sınıflama eşiği",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
+  "raster-satir-sutundan-harita-konumu": {
+    "title": "Raster Satır ve Sütunundan Harita Konumu",
+    "tagline": "Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Afin dönüşüm",
+      "Piksel köşesi",
+      "Çapraz terim",
+      "Ölçek",
+      "Referans sistemi"
+    ]
+  },
   "rastgele-yuruyus": {
     "title": "Rastgele Yürüyüş: Sarhoşun Yolu, Şansın Yasası",
     "tagline": "Her adımı yazı turayla seçilen bir yürüyüşçü N adımda yalnızca √N mertebesinde uzaklaşır. Mürekkebin yavaş yayılması, kumarbazın iflası ve uzayda kaybolan kuş aynı hesaptan çıkar.",
@@ -6041,6 +7819,20 @@ window.ACELYA_CATALOG = {
       "Kip",
       "Monad",
       "Yeter neden"
+    ]
+  },
+  "reddade-ve-yaprak-sirasi": {
+    "title": "Reddade ile Yaprak Sırasını Kurmak",
+    "tagline": "Bir yazmanın gevşeyen yapraklarını sıralayan görevlinin elinde iki aday var. Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Reddade",
+      "Yaprak",
+      "Forma",
+      "Tanık",
+      "Editör"
     ]
   },
   "regresyon-ve-korelasyon": {
@@ -6262,6 +8054,34 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "ruzgar-hizinin-dagilimi": {
+    "title": "Aynı Ortalama Hızda İki Rüzgâr",
+    "tagline": "Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Güç yoğunluğu",
+      "Zaman ortalaması",
+      "Hız sapması",
+      "Hava yoğunluğu",
+      "Güç eğrisi"
+    ]
+  },
+  "sacak-geometrisi-ve-golge": {
+    "title": "Saçağın Cepheye Düşürdüğü Gölge",
+    "tagline": "Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Güneş yüksekliği",
+      "Saçak derinliği",
+      "Kesit",
+      "Tanjant",
+      "Doğrudan gölge"
+    ]
+  },
   "salgin-modelleri-sir": {
     "title": "Salgın Modelleri: Üç Kutu, İki Hız, Bir Eşik",
     "tagline": "Üç kutu, iki hız ve tek bir eşik: SIR modeli bir salgının ne zaman büyüdüğünü, neden zirveden sonra da sürdüğünü ve şansın onu nasıl söndürebildiğini hesaplatır.",
@@ -6307,6 +8127,34 @@ window.ACELYA_CATALOG = {
       "fields": {}
     }
   },
+  "satir-atlama-ve-goz-yanilmasi": {
+    "title": "Satır Atlamasını Metinden Çıkarmak",
+    "tagline": "Bir yol defterinde aynı fiil iki satır sonunda karşına çıkıyor. Bir kopyada eksik olan satırın iki yanında aynı söz varsa nasıl bir aktarım hatası düşünülebilir?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Benzer son",
+      "Atlama",
+      "Hizalama",
+      "Tanık",
+      "Editör"
+    ]
+  },
+  "saydam-boya-katmanlari": {
+    "title": "Saydam boya katmanlarının sırası",
+    "tagline": "Renkli iki asetatı bir ışık masası yerine dijital bir çizim yüzeyinde modelliyorsun. İki saydam renk aynı alanı kaplarken yalnızca sürülme sırası değişirse görüntünün hangi bölgesi değişir?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Örtücülük",
+      "Kesişim bölgesi",
+      "Katman sırası",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
   "sayisal-analiz": {
     "title": "Sayısal Analiz: Yaklaşık Hesabın Kesin Bilimi",
     "tagline": "Bilgisayar 0,1 + 0,2'yi 0,3 bulmaz; ama hatasının ne kadar olacağını önceden söyleyebilir. Kök bulmadan integrale, yaklaşık hesabın hatasını ölçen ve evcilleştiren matematik.",
@@ -6322,6 +8170,62 @@ window.ACELYA_CATALOG = {
       "Kesme hatası",
       "Richardson ekstrapolasyonu",
       "Gauss–Legendre kuralı"
+    ]
+  },
+  "sayisal-gostergenin-kuantalama-araligi": {
+    "title": "Sayısal Göstergenin Son Basamağı",
+    "tagline": "Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kuantalama",
+      "Çözünürlük",
+      "Düzgün dağılım",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
+  "sefer-araligi-ve-bekleme": {
+    "title": "Sefer Aralığı ve Durakta Bekleme",
+    "tagline": "Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sefer aralığı",
+      "Hizmet sıklığı",
+      "Rastgele varış",
+      "Zaman ağırlığı",
+      "Bekleme"
+    ]
+  },
+  "sefer-tarifesi-ve-seyir-defteri": {
+    "title": "Sefer Tarifesi ile Seyir Defteri",
+    "tagline": "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Tarife",
+      "Seyir kaydı",
+      "Olay tanımı",
+      "Kaynak bağlamı",
+      "Doğrulama"
+    ]
+  },
+  "sehir-uzaklik-metrikleri": {
+    "title": "Bir Şehirde Üç Ayrı Uzaklık",
+    "tagline": "Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Metrik",
+      "Manhattan uzaklığı",
+      "Öklid uzaklığı",
+      "Çebişev uzaklığı",
+      "Adım maliyeti"
     ]
   },
   "senaryo-ve-dramaturji": {
@@ -6388,6 +8292,20 @@ window.ACELYA_CATALOG = {
       "Bilinen parça (crib)",
       "Çakışma oranı (IC)",
       "NFC"
+    ]
+  },
+  "shapley-ile-maliyet-paylasimi": {
+    "title": "Ortak Maliyeti Shapley Değeriyle Paylaşmak",
+    "tagline": "İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Koalisyon",
+      "Marjinal maliyet",
+      "Katılım sırası",
+      "Shapley değeri",
+      "Bütçe dengesi"
     ]
   },
   "siber-guvenlik": {
@@ -6473,6 +8391,34 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "siirde-satir-ve-dize-siniri": {
+    "title": "Şiirde Fiziksel Satır ve Dize Sınırı",
+    "tagline": "Bir şiir geniş kâğıda iki dize halinde yazılıyor. Dar bir sütunda alta düşen sözcüğü ayrı dize sanırsan şiirin hangi örüntüsü değişir?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Dize",
+      "Satır kırılması",
+      "Sütun genişliği",
+      "Tanık",
+      "Editör"
+    ]
+  },
+  "simpson-paradoksu-ve-grup-bilesimi": {
+    "title": "Simpson Paradoksu ve Grup Bileşimi",
+    "tagline": "Her zorluk düzeyinde A ekibinin başarı oranı daha yüksek. Bütün işler aynı sepete konunca B nasıl öne geçebilir?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Koşullu oran",
+      "Bileşim etkisi",
+      "Yüzde puanı",
+      "Gözlem",
+      "Özet ölçü"
+    ]
   },
   "sinema-akimlari": {
     "title": "Sinema Akımları",
@@ -6716,6 +8662,20 @@ window.ACELYA_CATALOG = {
       "Atomculuk"
     ]
   },
+  "sonlu-evren-duzeltmesi": {
+    "title": "Sonlu Evren Düzeltmesi",
+    "tagline": "Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sonlu evren",
+      "Yerine koymadan çekim",
+      "Örnekleme kesri",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
   "sosyal-modeller-ve-aglar": {
     "title": "Sosyal Modeller ve Ağlar: Basit Kurallar, Şaşırtıcı Toplumlar",
     "tagline": "Komşularının üçte birinin kendine benzemesini isteyen ajanlar ayrışmış bir harita çizer; tek kişilik bir fark bir kalabalığı yatıştırır. Toplum modelleri neyi gösterir, neyi asla gösteremez?",
@@ -6832,6 +8792,20 @@ window.ACELYA_CATALOG = {
       "Yapısal belirsizlik"
     ]
   },
+  "sozlu-tarihte-gorusmeci": {
+    "title": "Sözlü Tarihte Görüşmecinin Sorusu",
+    "tagline": "İskelede yapılan eski bir şenliği anlatan iki kısa görüşme kaydını karşılaştır. İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Görüşmeci",
+      "Açık soru",
+      "Yönlendirme",
+      "Kaynak bağlamı",
+      "Doğrulama"
+    ]
+  },
   "spektroskopi-beer-lambert": {
     "title": "Spektroskopi ve Beer–Lambert: Işığın Soğurulmasıyla Ölçmek",
     "tagline": "Bir boya çözeltisine giren ve ondan çıkan ışığı karşılaştır. Aynı dalga boyunda ve aynı yol uzunluğunda derişim artınca geçen ışığın payı ile absorbans nasıl değişir?",
@@ -6873,6 +8847,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "standart-puan-ve-referans-grubu": {
+    "title": "Standart Puanın Referans Grubu",
+    "tagline": "İki sınıfta aynı ham puanı alan bir öğrenci neden iki farklı standart puan görür? Ortalamayı ve yayılımı ayrı ayrı hesaba kat.",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Standart puan",
+      "Referans grubu",
+      "Ham puan",
+      "Gözlem",
+      "Özet ölçü"
+    ]
+  },
   "statik": {
     "title": "Statik: Denge Neyin Cevabıdır?",
     "tagline": "Aynı toplam yük farklı mesnet tepkileri doğurabilir; üç tepki de bir yapıyı tutmaya yetmeyebilir. Yayılı yük, kafes ve matrislerle dengenin ne söylediğini sınayalım.",
@@ -6888,6 +8876,48 @@ window.ACELYA_CATALOG = {
       "Rank",
       "Denge uyumluluğu",
       "İlk-mertebe mekanizma"
+    ]
+  },
+  "stok-devir-hizi": {
+    "title": "Stok Devir Hızı ve Stokta Kalma Süresi",
+    "tagline": "Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Devir hızı",
+      "Stok günü",
+      "Satılan mal maliyeti",
+      "Ortalama stok",
+      "Dönem sonu stoku"
+    ]
+  },
+  "surekli-kesir-yakinsaklari": {
+    "title": "Sürekli Kesirle Karekök İkiye Yaklaşmak",
+    "tagline": "Payda büyürken bir kesrin karekök ikiye hangi yönden ve ne hızla yaklaştığını nasıl ölçersin?",
+    "field": "Matematik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sürekli kesir",
+      "Yakınsak",
+      "Mutlak hata",
+      "İrrasyonel sayı",
+      "Yineleme"
+    ]
+  },
+  "sus-isareti-ve-fraz": {
+    "title": "Susun yeri ve müzik cümlesi",
+    "tagline": "Dört eşit zaman gözünden oluşan kısa bir çağrı besteleniyor. Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Sus",
+      "Zaman gözü",
+      "Cümleleme",
+      "İcra",
+      "Karşılaştırmalı dinleme"
     ]
   },
   "takimyildiz-haritasi": {
@@ -6946,6 +8976,34 @@ window.ACELYA_CATALOG = {
         }
       }
     }
+  },
+  "tarama-cizgileri-ve-ton": {
+    "title": "Tarama çizgileriyle ton kurmak",
+    "tagline": "Bir çizer gölge eklemek istiyor. Aynı kalemle aynı kalınlıkta izler çizerken bir alanın uzaktan daha koyu görünmesini nasıl sağlarsın?",
+    "field": "Sanat ve Müzik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Tarama",
+      "Çizgi aralığı",
+      "Ton değeri",
+      "Biçimsel çözümleme",
+      "Görsel kanıt"
+    ]
+  },
+  "tarihi-adres-ve-sokak-adi": {
+    "title": "Tarihsel Adreste Değişen Sokak Adları",
+    "tagline": "Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
+    "field": "Tarih ve Toplum",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Numarataj",
+      "Parsel",
+      "Toponim",
+      "Kaynak bağlamı",
+      "Doğrulama"
+    ]
   },
   "tarihsel-veri-ve-haritalar": {
     "title": "Tarihsel Veri ve Haritalar: Sayılarla Tarih Okumak",
@@ -7078,6 +9136,20 @@ window.ACELYA_CATALOG = {
       "Horner hesabı"
     ]
   },
+  "terazi-kollarini-degistirme": {
+    "title": "Terazide Kefeleri Değiştirmek",
+    "tagline": "Kolları tam eşit olmayan terazide kefeleri değiştirmek tek bir tartımdaki yanlılığı nasıl açığa çıkarır?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Denge momenti",
+      "Kol oranı",
+      "Geometrik ortalama",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
   "termodinamik": {
     "title": "Termodinamik: Isıyı İşe Çevirmenin Bedeli",
     "tagline": "Isı enerjidir ama çevrimle çalışan hiçbir makine onu tamamen işe çeviremez. Bir gazı PV diyagramında adım adım yönet, birinci yasanın defterini tut; Carnot, Otto ve Stirling'in yüzde yüze neden ulaşamadığını ölç.",
@@ -7167,6 +9239,20 @@ window.ACELYA_CATALOG = {
       "Larmor frekansı",
       "T1 ve T2",
       "Etkin doz"
+    ]
+  },
+  "toplama-oncesi-yuvarlama": {
+    "title": "Toplamadan Önce mi Sonra mı Yuvarlamalı?",
+    "tagline": "Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Erken yuvarlama",
+      "Koruma basamağı",
+      "İşaretli fark",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
     ]
   },
   "toplum-sozlesmesi-ve-siyaset-felsefesi": {
@@ -7388,6 +9474,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "unicode-yazibirimi": {
+    "title": "Bir Harfi Kaç Birimde Sayarız?",
+    "tagline": "Bir metin alanında tek bir işaret seçtiğin hâlde program neden iki ya da beş birim sayabilir?",
+    "field": "Bilgisayar Bilimi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Kod noktası",
+      "Kod birimi",
+      "Yazıbirim kümesi",
+      "Birleştirici",
+      "Vekil çifti"
+    ]
+  },
   "uretim-planlama-ve-endustri-muhendisligi": {
     "title": "Üretim Planlama: Düz Eğriler, Dik Eğriler",
     "tagline": "Ne kadar sipariş vermeli, süreç bozulduğunu nasıl anlamalı, işler neden kuyrukta bekler? Üç eski fabrika sorusunu türevle, normal dağılımla ve kuyruk kuramıyla ölçerek yanıtla.",
@@ -7601,6 +9701,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "yanitlamama-ve-grup-agirliklari": {
+    "title": "Yanıtlamama ve Grup Ağırlıkları",
+    "tagline": "Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?",
+    "field": "Matematik",
+    "level": "Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yanıtlama eğilimi",
+      "Son tabakalama",
+      "Ham ortalama",
+      "Örneklem",
+      "Kestirici"
+    ]
+  },
   "yapi-fizigi": {
     "title": "Bir Binada Isı, Işık, Ses",
     "tagline": "Bir cephede alanı, bir ışık kaynağında uzaklığı ve bir bölmede açıklığı değiştirip fiziksel konforu modelleyin.",
@@ -7703,6 +9817,34 @@ window.ACELYA_CATALOG = {
       "Rezonans"
     ]
   },
+  "yaya-gecidinde-dolambac": {
+    "title": "Yaya Geçidinin Konumu ve Dolambaç",
+    "tagline": "Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir? Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yürüme güzergâhı",
+      "Geçit konumu",
+      "Yanal sapma",
+      "Dolambaç",
+      "Sokak genişliği"
+    ]
+  },
+  "yazar-duzeltmeleri-ve-taslaklar": {
+    "title": "Yazarın Taslağında Düzeltme Katmanları",
+    "tagline": "Bir yazarın temize çekilmemiş taslağında aynı cümle iki eylem taşır. Üstü çizilmiş bir fiille satır üstüne eklenen fiili ayrı okuyunca anlatıcının kararı nasıl değişir?",
+    "field": "Dil ve Edebiyat",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Silinti",
+      "Ek",
+      "Yazım katmanı",
+      "Tanık",
+      "Editör"
+    ]
+  },
   "yazilim-muhendisligi": {
     "title": "Yazılım Mühendisliği: Kodun Ötesindeki Zanaat",
     "tagline": "Bir satır kod yazmak kolaydır; on milyon satırı yüz kişiyle, on yıl boyunca, kimseyi öldürmeden değiştirmek değil. Yazılım mühendisliği bu ikinci işin disiplinidir.",
@@ -7760,6 +9902,20 @@ window.ACELYA_CATALOG = {
       }
     }
   },
+  "yerinde-elektrik-kullanimi": {
+    "title": "Güneş Elektriğini Yerinde Kullanmak",
+    "tagline": "Bir binanın günlük üretimi tüketimine eşit olsa bile neden akşam dışarıdan enerji alır? Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Öz tüketim",
+      "Şebekeye verme",
+      "Şebekeden alım",
+      "Yük kaydırma",
+      "Zaman çözünürlüğü"
+    ]
+  },
   "yildiz-yasam-dongusu": {
     "title": "Yıldızların Hayatı: Kaderi Kütle Yazar",
     "tagline": "Işıtma, sıcaklık ve yarıçapı L = 4πR²σT⁴ ile birbirine bağla; yıldızları H-R diyagramına yerleştir, kütleden ömrü hesapla ve basit üs yasasının nerede yanıldığını kaynak tablolarıyla gör.",
@@ -7792,6 +9948,20 @@ window.ACELYA_CATALOG = {
       "Sistem–çevre"
     ]
   },
+  "yoksulluk-acigi": {
+    "title": "Yoksulluk Sınırı ve Açık Endeksi",
+    "tagline": "Eşik altında aynı sayıda hane kalırken yoksulluk açığı azalabilir mi?",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yoksulluk sınırı",
+      "Baş sayım oranı",
+      "Göreli açık",
+      "Ağırlık",
+      "Eşik altı gelir"
+    ]
+  },
   "yol-bulma-algoritmalari": {
     "title": "Yol Bulma: En Kısa Neyin Kısası?",
     "tagline": "On adımlık yol 46, on iki adımlık yol 12 maliyetli olabilir. BFS, Dijkstra ve A* ile aynı haritada amaç, öncelik ve kanıt arasındaki bağı incele.",
@@ -7809,6 +9979,20 @@ window.ACELYA_CATALOG = {
       "Manhattan uzaklığı"
     ]
   },
+  "yolcu-kilometre-ve-yolculuk": {
+    "title": "Otuz Yolculuk Kaç Yolcu-Kilometre Eder?",
+    "tagline": "Biniş sayısı aynı olan iki hatta sunulan ulaşım miktarı hangi ölçüyle ayrışır? Yolcu-kilometre, her kesitin uzunluğuyla o kesitte taşınan yolcu sayısının çarpımlarını toplar.",
+    "field": "Toplum ve Ekonomi",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yolcu-kilometre",
+      "Biniş sayısı",
+      "Kesit yükü",
+      "Yolculuk mesafesi",
+      "Ortalama yolculuk"
+    ]
+  },
   "yoneylem-arastirmasi": {
     "title": "Yöneylem Araştırması: En İyi Karar Hangi Köşede?",
     "tagline": "Bir tesise eklenen bir saat 1500 lira ederken ötekine eklenen saat hiçbir şey etmeyebilir. Köşeleri, gölge fiyatları, simpleks tablosunu ve bir projenin kritik yolunu kendi ellerinle sına.",
@@ -7824,6 +10008,48 @@ window.ACELYA_CATALOG = {
       "Dejenere köşe",
       "Toplam bolluk",
       "Kritik yol"
+    ]
+  },
+  "yuk-sure-egrisi": {
+    "title": "Yük-Süre Eğrisini Okumak",
+    "tagline": "Bir günün güç ölçümlerini büyükten küçüğe sıralayınca hangi bilgi korunur? Güçler süreleriyle birlikte sıralandığında yük-süre eğrisinin alanı toplam enerjiyi korur.",
+    "field": "Mühendislik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yük-süre eğrisi",
+      "Güç",
+      "Birikimli enerji",
+      "Tepe yük",
+      "Zaman dizisi"
+    ]
+  },
+  "yuku-artirip-azaltirken-histerezis": {
+    "title": "Yükü Artırıp Azaltırken Histerezis",
+    "tagline": "Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
+    "field": "Fizik",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Histerezis",
+      "Yükleme kolu",
+      "Boşaltma kolu",
+      "Ölçülen büyüklük",
+      "Ölçüm modeli"
+    ]
+  },
+  "yuzde-egim-ve-egim-acisi": {
+    "title": "Yüzde Eğim ile Eğim Açısı",
+    "tagline": "Bir rampanın tabelasındaki yüzde ile çizimdeki açı aynı sayıyı mı anlatır?",
+    "field": "Yer ve Çevre Bilimleri",
+    "level": "Lise–Lisans",
+    "minutes": 25,
+    "glossary": [
+      "Yüzde eğim",
+      "Eğim açısı",
+      "Kot farkı",
+      "Ölçek",
+      "Referans sistemi"
     ]
   },
   "zemin-mekanigi": {

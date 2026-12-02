@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sefer Aralığı ve Durakta Bekleme · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="sefer-araligi-ve-bekleme">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Sefer Aralığı ve Durakta Bekleme</h1><p>Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="dk" data-unit="dk" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Uzun aralığın ağırlığı</h2>
+      <p>İki hatta uzun bir gün boyunca saatte aynı sayıda sefer yapılıyor. Birinde otobüsler eşit aralıklarla, öbüründe ise kısa ve uzun aralıklarla geliyor. Yolcu tarifeye bakmadan durağa geliyor ve ilk otobüse binebiliyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Ortalama sefer aralığı (dk)</label></legend>
+          <output for="girdi">10 dk</output>
+          <input aria-label="Ortalama sefer aralığı" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Ortalama sefer aralığı (dk) boyunca dk cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Eşit aralıklı hat</span><span>Kısa ve uzun aralıklı hat</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Eşit aralıklı hat için 5 dk, Kısa ve uzun aralıklı hat için 6,25 dk okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Sefer Aralığı ve Durakta Bekleme · dk</caption>
+            <thead><tr><th scope="col">Ortalama sefer aralığı (dk)</th><th scope="col">Eşit aralıklı hat</th><th scope="col">Kısa ve uzun aralıklı hat</th></tr></thead>
+            <tbody>
+              <tr data-x="6" data-a="3.0" data-b="3.75"><th scope="row">6</th><td>3</td><td>3,75</td></tr>
+              <tr data-x="8" data-a="4.0" data-b="5.0"><th scope="row">8</th><td>4</td><td>5</td></tr>
+              <tr data-x="10" data-a="5.0" data-b="6.25"><th scope="row">10</th><td>5</td><td>6,25</td></tr>
+              <tr data-x="12" data-a="6.0" data-b="7.5"><th scope="row">12</th><td>6</td><td>7,5</td></tr>
+              <tr data-x="14" data-a="7.0" data-b="8.75"><th scope="row">14</th><td>7</td><td>8,75</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar. Yolcunun ortalama beklemesi, sefer aralıklarının basit ortalamasının yarısını aşabilir.</p><p>Bekleme = aralık karelerinin toplamı / (2 × aralıkların toplamı). Eşit aralıklı hatta h/2, değişken aralıklı hatta 5h/8 elde edilir.</p><p>İniş biniş süreleri, kapasite ve yolcunun tarifeye göre evden çıkması hesaba katılmadı. Kısa aralık h/2, uzun aralık 3h/2 alınmıştır.</p></section>
+  </main>
+</body>
+</html>

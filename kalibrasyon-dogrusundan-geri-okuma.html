@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?">
+  <title>Kalibrasyon Doğrusunu Tersten Okumak</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="kalibrasyon-dogrusundan-geri-okuma">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Kalibrasyon Doğrusunu Tersten Okumak</h1><p>Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="calibration">
+      <h2 id="inceleme-baslik">Kalibrasyon doğrusu nasıl okunur?</h2>
+      <p>Sınıftaki sensör 0 °C banyoda 2, 25 °C banyoda 28, 50 °C banyoda 54 gösteriyor. Geri kalan iki referans da aynı doğru üzerinde. Bir su örneği için yalnızca ham göstergeyi biliyorsun. Referanslarla kurduğun ilişkiyi kullanarak örneğin sıcaklığını bul.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Ham gösterge değeri</label>
+          <output for="ayar" data-setting>54 °C</output>
+          <input id="ayar" type="range" min="0" max="8" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Düzeltilmiş sıcaklık</strong><output class="olcum-readout" for="ayar" data-result>50 °C</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Ham gösterge (°C) · Karşılaştırma. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Karşılaştırma</th><th scope="col">Ham gösterge (°C)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "calibration", "values": [2.0, 15.0, 28.0, 41.0, 54.0, 67.0, 80.0, 93.0, 106.0], "unit": "°C", "resultUnit": "°C", "initial": 4, "yunit": "°C", "referenceLabel": "Başlangıç ayarında 54 °C"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Bilinen sıcaklığa T, göstergeye G diyelim. İki referans arasındaki gösterge artışı 26, gerçek artış 25 derecedir. Böylece G = 2 + 1,04T yazılır. Bilinmeyen sıcaklığı bulmak için önce ofseti çıkar, sonra eğime böl.</p><p>Model referanslardaki dağılımı sıfır sayar. Gerçek kalibrasyonda referansların belirsizliği, tekrarlanabilirlik ve doğrudan sapma incelenir. Referans aralığının dışında aynı doğruyu uzatmak ayrıca gerekçelendirilmelidir.</p></section>
+  </main>
+</body>
+</html>

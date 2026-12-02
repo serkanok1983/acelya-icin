@@ -16,6 +16,7 @@
     "test:arama": "node scripts/check-concept-search.mjs",
     "test:soru-yolu": "node scripts/check-question-route.mjs",
     "test:defter": "node scripts/check-notebook.mjs",
+    "test:genisleme": "node scripts/check-expansion.mjs",
     "test:deney": "node scripts/check-digest-practice.mjs",
     "shot": "node scripts/shot.mjs",
     "build:catalog": "node scripts/build-catalog.mjs",

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Toplam satış değişmediği hâlde bir pazarın yoğunlaşma endeksi neden yükselir?">
+  <title>Pazar Payları ve Yoğunlaşma Endeksi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="piyasa-yogunlasmasi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Pazar Payları ve Yoğunlaşma Endeksi</h1><p>Toplam satış değişmediği hâlde bir pazarın yoğunlaşma endeksi neden yükselir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">B’den A’ya geçen yüzde puan</h2>
+      <p>Dört yayınevi aynı tanımlı pazarda satışların yüzde yirmi beşer payına sahip. B’nin payından A’ya puan aktarıldığında C ile D’nin satışı değişmiyor. Hangi firmanın büyüdüğünü ve payların kareleri toplamının nasıl değiştiğini birlikte izle.</p>
+      <div class="compare-input"><label for="ayar">B’den A’ya geçen yüzde puan</label><input type="range" name="ayar" id="ayar" min="0" max="25" step="1" value="0"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Pazar payı (%) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Pazar payı (%)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Pazar payı (%)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Herfindahl–Hirschman endeksi yüzde cinsinden pazar paylarının karelerini toplar. Büyük bir paya eklenen bir puan daha büyük kare farkı yarattığı için eşit dağılımdan uzaklaşma endeksi yükseltir.</p><p>Endeksin anlamı pazarın tanımına bağlıdır. Aynı yayınevleri tek tür kitap için ölçüldüğünde ve bütün yayıncılık içinde ölçüldüğünde ayrı paylara sahip olabilir. İndeks tek başına fiyat davranışı veya hukuki sonuç saptamaz.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"puan"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const v = [25 + x, 25 - x, 25, 25];
+        return {
+          labels: ["A", "B", "C", "D"],
+          values: v,
+          answer:
+            "Yüzde payların kareleri toplamı (HHI) " +
+            f(
+              v.reduce((s, n) => s + n * n, 0),
+              0,
+            ) +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

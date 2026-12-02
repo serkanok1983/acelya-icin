@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?">
+  <title>Dış Ticaret Haddi ve Satın Alma Gücü</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="dis-ticaret-hadleri">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Dış Ticaret Haddi ve Satın Alma Gücü</h1><p>İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">İhracat fiyat endeksi</h2>
+      <p>İki mal sepeti için baz dönemde fiyat endeksleri 100 olsun. Yeni dönemde ithalat sepeti 120’ye çıkmış durumda. İhracat sepetinin fiyat endeksini değiştirip aynı ihracat miktarının baz döneme göre ne kadar ithalat satın alabildiğini izle.</p>
+      <div class="compare-input"><label for="ayar">İhracat fiyat endeksi</label><input type="range" name="ayar" id="ayar" min="60" max="180" step="10" value="120"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Baz dönem = 100 · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Baz dönem = 100"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Baz dönem = 100"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Net değişim ticaret haddi ihracat fiyat endeksinin ithalat fiyat endeksine oranının yüz katıdır. Miktarlar ve döviz kurları hakkında ek varsayımlar yapmadan yalnız fiyatların göreli hareketi yorumlanır.</p><p>Bu ölçüde ihracat hacmi yoktur. Bir malın fiyatı yükselse bile çok daha az satıldığında toplam ihracat geliri düşebilir. Model ikili fiyat oranını açıklarken ticaret dengesi, gelir dağılımı ve refah konusunda hüküm vermez.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"endeks"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const imports = 120;
+        return {
+          labels: ["İhracat fiyat endeksi", "İthalat fiyat endeksi", "Dış ticaret haddi"],
+          values: [x, imports, (100 * x) / imports],
+          answer:
+            "Sabit ihracat miktarının ithalat satın alma gücü baz dönemdekinin " +
+            f(x / imports) +
+            " katı.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

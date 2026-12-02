@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Dört simgeyi ikişer bitle yazmak mümkünken bir simgeye üç bit ayırmak toplam iletiyi nasıl kısaltır?">
+  <title>Huffman Ağacında Sıklık ve Kod Uzunluğu</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="huffman-onek-agaci">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Huffman Ağacında Sıklık ve Kod Uzunluğu</h1><p>Dört simgeyi ikişer bitle yazmak mümkünken bir simgeye üç bit ayırmak toplam iletiyi nasıl kısaltır?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">A simgesinin sıklığı</h2>
+      <p>Küçük bir işaret alfabesinde B üç, C iki, D bir kez kullanılıyor. A’nın sıklığını sen belirliyorsun. Bütün simgeler için aynı uzunluğu ayıran bir kodla Huffman ağacının ürettiği kod uzunluklarını karşılaştır.</p>
+      <div class="compare-input"><label for="ayar">A simgesinin sıklığı</label><input type="range" name="ayar" id="ayar" min="1" max="12" step="1" value="6"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Kod uzunluğu (bit) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Kod uzunluğu (bit)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Kod uzunluğu (bit)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Ağaç her adımda en küçük iki ağırlığı kardeş yapıp toplamlarını geri koyar. Bir yaprağın köke uzaklığı o simgenin bit sayısıdır. Toplam ileti uzunluğu, her sıklığın kendi derinliğiyle çarpımlarının toplamıdır.</p><p>Burada ağacın alıcıya zaten verildiği kabul edilir. Kısa bir dosyada ağacı iletme maliyeti kazancı azaltabilir. Eşit ağırlıklarda farklı bağ kırma seçimleri aynı asgari toplam maliyeti verebilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"kez"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const weights = [x, 3, 2, 1];
+        let nodes = weights.map((w, i) => ({ w, ids: [i] }));
+        const depth = [0, 0, 0, 0];
+        while (nodes.length > 1) {
+          nodes.sort((a, b) => a.w - b.w || a.ids[0] - b.ids[0]);
+          const [a, b] = nodes.splice(0, 2);
+          const ids = a.ids.concat(b.ids);
+          ids.forEach((i) => depth[i]++);
+          nodes.push({ w: a.w + b.w, ids });
+        }
+        return {
+          labels: ["A · " + x + " kez", "B · 3 kez", "C · 2 kez", "D · 1 kez"],
+          values: depth,
+          answer:
+            "Kodlu ileti " +
+            weights.reduce((s, w, i) => s + w * depth[i], 0) +
+            " bit. İki bitlik sabit kod " +
+            2 * (x + 6) +
+            " bit.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

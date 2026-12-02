@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Eşik altında aynı sayıda hane kalırken yoksulluk açığı azalabilir mi?">
+  <title>Yoksulluk Sınırı ve Açık Endeksi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="yoksulluk-acigi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Yoksulluk Sınırı ve Açık Endeksi</h1><p>Eşik altında aynı sayıda hane kalırken yoksulluk açığı azalabilir mi?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">A hanesinin geliri</h2>
+      <p>Dört eşit ağırlıklı hane için dönemlik sınırı 100 gelir birimi kabul et. B, C ve D’nin gelirleri 80, 120 ve 160 birim olarak kalıyor. A’nın gelirini değiştirerek hem sınırın altında kaç kişi kaldığını hem açığın derinliğini ayrı izle.</p>
+      <div class="compare-input"><label for="ayar">A hanesinin geliri</label><input type="range" name="ayar" id="ayar" min="20" max="120" step="10" value="40"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Eşiğe eksik kalan gelir birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Eşiğe eksik kalan gelir birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Eşiğe eksik kalan gelir birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Açık, sınırla gelir arasındaki pozitif farktır. Göreli açık endeksi, her açığı sınıra bölüp bütün haneler üzerinde ortalar. Sınırın üzerindekilerin katkısı sıfırdır.</p><p>Bu küçük örnekte herkes tek kişilik bir haneyi temsil eder. Örnekleme ağırlığı, bölgesel fiyat farkı ve hane büyüklüğü hesaba katılmamıştır. Gerçek bir uygulamada eşik, para birimi ve fiyat yılı birlikte belirtilmelidir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const incomes = [x, 80, 120, 160],
+          gaps = incomes.map((v) => Math.max(0, 100 - v));
+        return {
+          labels: ["A hanesi", "B hanesi", "C hanesi", "D hanesi"],
+          values: gaps,
+          answer:
+            "Eşik altındaki oran %" +
+            f(25 * gaps.filter((v) => v > 0).length) +
+            ", ortalama göreli açık %" +
+            f(gaps.reduce((a, b) => a + b) / 4) +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

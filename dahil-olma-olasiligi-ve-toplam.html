@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?">
+  <title>Dahil Olma Olasılığıyla Toplam</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="dahil-olma-olasiligi-ve-toplam">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Dahil Olma Olasılığıyla Toplam</h1><p>Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="inclusion">
+      <h2 id="inceleme-baslik">Dahil olma olasılığı nasıl okunur?</h2>
+      <p>Seçilmiş üç rafta 4, 6 ve 8 kitap sayılmıştır. İlk iki rafın örnekleme dahil olma olasılığı 0,5’tir. Üçüncü raf için tasarımın verdiği olasılığı değiştirebilirsin. Karşılaştırma aynı gözlenen yanıtların farklı tasarım bilgisiyle ne anlama geldiğini gösterir.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Üçüncü kaydın dahil olma olasılığı</label>
+          <output for="ayar" data-setting>0,4</output>
+          <input id="ayar" type="range" min="0" max="6" step="1" value="3">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Tahmin edilen toplam</strong><output class="olcum-readout" for="ayar" data-result>40 kitap</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Ağırlıklı katkı (kitap) · Seçilen kayıt. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Seçilen kayıt</th><th scope="col">Ağırlıklı katkı (kitap)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "inclusion", "values": [0.1, 0.2, 0.25, 0.4, 0.5, 0.8, 1.0], "unit": "", "resultUnit": "kitap", "initial": 3, "yunit": "kitap", "referenceLabel": "Başlangıç ayarında 0,4"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her gözlenen kitap sayısını o rafın dahil olma olasılığına böl. Bu katkıların toplamı Horvitz–Thompson toplam tahminidir. Bir rafın katkısı seçilmediğinde sıfır, seçildiğinde y/π olduğundan seçime göre beklenen katkı π × y/π = y eder.</p><p>Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı. Tek bir çekilişte sonuç gerçek toplama eşit olmak zorunda değildir. Bu örnek yalnız toplamı hesaplıyor. Tahminin varyansı için genellikle iki rafın birlikte örneğe girme olasılıkları da gerekir.</p></section>
+  </main>
+</body>
+</html>

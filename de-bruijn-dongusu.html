@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Yalnız sıfır ve bir kullanarak sekiz olası üçlünün her birini bir halkada tam bir kez gösterebilir misin?">
+  <title>Sekiz İşarette Bütün İkili Üçlüler</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="de-bruijn-dongusu">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Sekiz İşarette Bütün İkili Üçlüler</h1><p>Yalnız sıfır ve bir kullanarak sekiz olası üçlünün her birini bir halkada tam bir kez gösterebilir misin?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Okunan pencere sayısı</h2>
+      <p>Bir kâğıt şeride 00010111 yazıp uçlarını yapıştır. Saydam bir pencereden art arda üç işaret görülebiliyor. Pencereyi birer yer kaydırırken okuduğun üçlüleri kaydet. Şeridin sonuna geldiğinde pencere halkanın başındaki işaretleri de görür.</p>
+      <div class="compare-input"><label for="ayar">Okunan pencere sayısı</label><input type="range" name="ayar" id="ayar" min="1" max="8" step="1" value="3"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Üçlü sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Üçlü sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Üçlü sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>İki olasılıklı üç konum 2³ = 8 farklı sözcük üretir. Halkada sekiz başlangıç vardır. Her başlangıçtan üç işaret okunduğunda bu sekiz pencerenin hepsi farklıysa halka, iki simgeli ve üçüncü mertebeden bir de Bruijn döngüsüdür.</p><p>Rastgele sekiz işareti halka yapmak yeterli değildir. Örneğin yalnız sıfırlardan oluşan halka aynı pencereyi sürekli yineler. Döngü özelliği işaretlerin yalnız sayılarına değil dizilişine ve sondan başa sarma kuralına bağlıdır.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const word = "00010111",
+          windows = Array.from({ length: 8 }, (_, i) => (word + word).slice(i, i + 3));
+        const marked = windows.slice(0, x);
+        return {
+          labels: ["Görülen farklı üçlü", "Henüz görülmeyen üçlü"],
+          values: [new Set(marked).size, 8 - new Set(marked).size],
+          answer: "Sırayla okunan pencereler: " + marked.join(" · ") + ". Son sarmada başa dönülür.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

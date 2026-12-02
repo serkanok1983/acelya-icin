@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Hem ucuzluğu hem kısa süreyi isteyen bir tasarımcı hangi seçenekleri baştan eleyebilir?">
+  <title>İki Ölçütlü Tasarımda Pareto Sınırı</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="pareto-siniri">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>İki Ölçütlü Tasarımda Pareto Sınırı</h1><p>Hem ucuzluğu hem kısa süreyi isteyen bir tasarımcı hangi seçenekleri baştan eleyebilir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">M tasarımının süresi</h2>
+      <p>Bir ekip üç teslimat tasarımını inceliyor. K tasarımı 4 gün ve 8 maliyet birimi, L tasarımı 6 gün ve 5 birim gerektiriyor. M’nin maliyeti 6 birimken teslim süresini değiştir. Her iki ölçütte de küçük değer tercih edilir.</p>
+      <div class="compare-input"><label for="ayar">M tasarımının süresi</label><input type="range" name="ayar" id="ayar" min="3" max="9" step="1" value="6"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Tasarıma baskın olan alternatif sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Tasarıma baskın olan alternatif sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Tasarıma baskın olan alternatif sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Bir tasarım diğerinden her ölçütte en az onun kadar iyi ve en az bir ölçütte daha iyi ise ona baskındır. Hiçbir başka seçeneğin baskın olmadığı tasarımlar bu sonlu kümenin Pareto sınırını oluşturur.</p><p>Sınır seçenekleri daraltır ama tek başına zamanla maliyet arasında kur çevrimi yapmaz. Dördüncü bir tasarım ortaya çıkarsa eski sınırdaki bir nokta baskılanabilir. Sonuç yalnız gösterilen aday kümesi için geçerlidir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"gün"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const designs = [
+            [4, 8],
+            [6, 5],
+            [x, 6],
+          ],
+          labels = ["K", "L", "M"];
+        const counts = designs.map(
+          ([time, cost], i) =>
+            designs.filter(([t, c], j) => i !== j && t <= time && c <= cost && (t < time || c < cost))
+              .length,
+        );
+        return {
+          labels,
+          values: counts,
+          answer:
+            "Baskılanmayan tasarımlar: " +
+            labels.filter((_, i) => counts[i] === 0).join(", ") +
+            ". M için süre " +
+            x +
+            ", maliyet 6.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

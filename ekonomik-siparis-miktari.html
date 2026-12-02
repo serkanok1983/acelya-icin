@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Daha seyrek sipariş vermek sipariş giderini düşürürken toplam gideri neden artırabilir?">
+  <title>Sipariş Sıklığı ile Stok Maliyetini Dengelemek</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="ekonomik-siparis-miktari">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Sipariş Sıklığı ile Stok Maliyetini Dengelemek</h1><p>Daha seyrek sipariş vermek sipariş giderini düşürürken toplam gideri neden artırabilir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Sipariş başına miktar</h2>
+      <p>Bir kırtasiye yılda 1.200 dosya kullanıyor. Her siparişin işlem bedeli 12 birim, bir dosyayı bir yıl stokta tutmanın bedeli 2 birimdir. Talep sabit hızda gerçekleşiyor ve yeni parti, stok bittiği anda bir defada teslim alınıyor.</p>
+      <div class="compare-input"><label for="ayar">Sipariş başına miktar</label><input type="range" name="ayar" id="ayar" min="40" max="240" step="20" value="100"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Yıllık maliyet birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Yıllık maliyet birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Yıllık maliyet birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Parti Q ise yıldaki sipariş sayısı D/Q, ortalama çevrim stoku Q/2 olur. Bir gider Q arttıkça azalır, öteki doğrusal olarak artar. Toplam giderin en küçük olduğu noktada bu modelde iki bileşen eşitlenir.</p><p>Burada birim satın alma fiyatı parti büyüklüğünden bağımsızdır. İndirim, güvenlik stoku, belirsiz teslim süresi ve stokta kalmama maliyeti modele eklenirse önerilen parti değişebilir. Hesap yalnız belirtilen iki gideri karşılaştırır.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const ordering = (1200 / x) * 12,
+          holding = (x / 2) * 2;
+        return {
+          labels: ["Sipariş gideri", "Elde tutma gideri", "Toplam ilgili gider"],
+          values: [ordering, holding, ordering + holding],
+          answer: "Yılda " + f(1200 / x) + " sipariş. Ortalama çevrim stoku " + f(x / 2) + " birim.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

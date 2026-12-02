@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akiferde Özgül Verim · Açelya’nın Yeri</title>
+  <meta name="description" content="Su tablası bir metre düştüğünde bir metrekarelik yeraltı deposundan bir metreküp su mu çıkar? Su tablası düşerken boşalan toplam zemin hacminin yalnız bir bölümü su verir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="akiferde-ozgul-verim">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Akiferde Özgül Verim</h1><p>Su tablası bir metre düştüğünde bir metrekarelik yeraltı deposundan bir metreküp su mu çıkar?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m³" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Bir metrelik düşüm</h2>
+      <p>Alanı 1.000 m² olan iki serbest akifer örneğinde su tablası aşağı iniyor. Birinde özgül verim 0,10, ötekinde 0,25. Yerçekimiyle boşalan suyu aynı kot değişimi için ayrı ayrı hesapla.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Su tablası düşümü (m)</label></legend>
+          <output for="girdi">1 m</output>
+          <input aria-label="Su tablası düşümü" id="girdi" type="range" min="0" max="8" value="4" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Su tablası düşümü (m) boyunca m³ cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Özgül verim 0,10</span><span>Özgül verim 0,25</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Özgül verim 0,10 için 100 m³, Özgül verim 0,25 için 250 m³ okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Akiferde Özgül Verim · m³</caption>
+            <thead><tr><th scope="col">Su tablası düşümü (m)</th><th scope="col">Özgül verim 0,10</th><th scope="col">Özgül verim 0,25</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="0.0"><th scope="row">0</th><td>0</td><td>0</td></tr>
+              <tr data-x="0.25" data-a="25.0" data-b="62.5"><th scope="row">0,25</th><td>25</td><td>62,5</td></tr>
+              <tr data-x="0.5" data-a="50.0" data-b="125.0"><th scope="row">0,5</th><td>50</td><td>125</td></tr>
+              <tr data-x="0.75" data-a="75.0" data-b="187.5"><th scope="row">0,75</th><td>75</td><td>187,5</td></tr>
+              <tr data-x="1" data-a="100.0" data-b="250.0"><th scope="row">1</th><td>100</td><td>250</td></tr>
+              <tr data-x="1.25" data-a="125.0" data-b="312.5"><th scope="row">1,25</th><td>125</td><td>312,5</td></tr>
+              <tr data-x="1.5" data-a="150.0" data-b="375.0"><th scope="row">1,5</th><td>150</td><td>375</td></tr>
+              <tr data-x="1.75" data-a="175.0" data-b="437.5"><th scope="row">1,75</th><td>175</td><td>437,5</td></tr>
+              <tr data-x="2" data-a="200.0" data-b="500.0"><th scope="row">2</th><td>200</td><td>500</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Su tablası düşerken boşalan toplam zemin hacminin yalnız bir bölümü su verir. Özgül verim, yerçekimiyle ayrılan bu suyun toplam zemin hacmine oranıdır.</p><p>Açığa çıkan su hacmi = alan × su tablası düşümü × özgül verim.</p><p>İnce taneli zeminde boşalma gecikebilir. Model sabit özgül verim ve dengelenmiş bir serbest yüzey kabul eder. Basınçlı akiferlerde yük değişimi için aynı bağıntı doğrudan kullanılamaz.</p></section>
+  </main>
+</body>
+</html>

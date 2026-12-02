@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?">
+  <title>İkili Sabit Noktada Onda Üç</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="ikili-sabit-nokta">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>İkili Sabit Noktada Onda Üç</h1><p>Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Kesir biti sayısı</h2>
+      <p>Bir sayısal sayaç ölçümün kendisini değil, seçilen ölçeğe göre bir tam sayı saklıyor. Okuma sırasında bu sayı yeniden ölçeğe bölünüyor. Hedef 0,3 iken kesir kısmına ayrılan bitleri değiştir.</p>
+      <div class="compare-input"><label for="ayar">Kesir biti sayısı</label><input type="range" name="ayar" id="ayar" min="1" max="8" step="1" value="3"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Temsil edilen büyüklük · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Temsil edilen büyüklük"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Temsil edilen büyüklük"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Ölçek ikinin bir kuvvetidir. Hedefi ölçekle çarpıp en yakın tam sayıya yuvarla, sonra ölçeğe böl. Sonlu ikili kesirlerin paydası sadeleştirildiğinde ikinin bir kuvveti olur. Onda üçün paydasında ise beş çarpanı kalır.</p><p>Bu örnekte tam sayı alanı yeterince geniş tutulur. Ölçek seçiminde ayrılan toplam sözcük genişliği de sınırlıysa daha çok kesir biti aynı zamanda gösterilebilir en büyük büyüklüğü azaltabilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"bit"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const factor = 2 ** x,
+          value = 0.3,
+          coded = Math.round(value * factor),
+          decoded = coded / factor;
+        return {
+          labels: ["Hedef sayı", "Temsil edilen sayı", "Mutlak hata"],
+          values: [value, decoded, Math.abs(decoded - value)],
+          answer:
+            "Ölçek 2 üzeri " +
+            x +
+            " = " +
+            factor +
+            ". Saklanan tam sayı " +
+            coded +
+            ", çözülen değer " +
+            f(decoded, 6) +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

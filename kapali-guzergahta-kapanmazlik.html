@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?">
+  <title>Kapalı Güzergâhta Kapanmazlık</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="kapali-guzergahta-kapanmazlik">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Kapalı Güzergâhta Kapanmazlık</h1><p>Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="traverse">
+      <h2 id="inceleme-baslik">Kapalı güzergâh nasıl okunur?</h2>
+      <p>Bir ekip dikdörtgen avlunun çevresini dolaşıp başlangıç taşına dönüyor. Her kenar için doğu ve kuzey yer değiştirmelerini topluyor. Doğu bileşenleri toplamı +3 m kalmış. Kuzey toplamını sürgüden değiştirerek kayıtların kapanmadığı mesafeyi bul.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Kuzey doğrultusunda kalan fark</label>
+          <output for="ayar" data-setting>0 m</output>
+          <input id="ayar" type="range" min="0" max="6" step="1" value="3">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Doğrusal kapanmazlık</strong><output class="olcum-readout" for="ayar" data-result>3 m</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Artık konum farkı (m) · Bileşen. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Bileşen</th><th scope="col">Artık konum farkı (m)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "traverse", "values": [-8.0, -4.0, -2.0, 0.0, 2.0, 4.0, 8.0], "unit": "m", "resultUnit": "m", "initial": 3, "yunit": "m", "referenceLabel": "Başlangıç ayarında 0 m"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Gerçekte kapalı bir hat için her iki koordinat farkı toplamı sıfır olmalıdır. Hesaplanan bitiş ile başlangıç arasındaki doğrusal artık, doğu ve kuzey artıklarının kareleri toplamının kareköküdür. Bileşenlerin işareti artık vektörünün yönünde saklanır.</p><p>Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez. Farklı hatalar birbirini götürebilir; sıfır kapanmazlık da bütün köşelerin doğru olduğunu kanıtlamaz. Bağımsız bir kontrol noktası başka türden bilgi sağlar.</p></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,241 @@
+[
+  {
+    "topic": "Dağılımları Okumak",
+    "lessons": [
+      "ayni-ortalama-farkli-yayilim",
+      "birikimli-gorgul-dagilim",
+      "histogram-sinif-baslangici",
+      "ceyreklikler-ve-tukey-citleri",
+      "ortanca-mutlak-sapma",
+      "kirpilmis-ortalama",
+      "esit-mesafede-harmonik-ortalama",
+      "bilesik-buyume-ve-geometrik-ortalama",
+      "standart-puan-ve-referans-grubu",
+      "simpson-paradoksu-ve-grup-bilesimi"
+    ]
+  },
+  {
+    "topic": "Örneklemden Çıkarım",
+    "lessons": [
+      "sonlu-evren-duzeltmesi",
+      "kume-ici-benzerlik-ve-etkin-buyukluk",
+      "yanitlamama-ve-grup-agirliklari",
+      "dahil-olma-olasiligi-ve-toplam",
+      "eslestirilmis-farklar-ve-kimlik",
+      "bootstrap-ortalamalarinin-tam-dagilimi",
+      "permutasyonla-tam-etiket-sinamasi",
+      "birini-disarida-birakma-jackknife",
+      "eksik-yanitta-kismi-tanimlama",
+      "iki-yontem-arasinda-uyum"
+    ]
+  },
+  {
+    "topic": "Ölçüm ve Kalibrasyon",
+    "lessons": [
+      "sayisal-gostergenin-kuantalama-araligi",
+      "kalibrasyon-dogrusundan-geri-okuma",
+      "iki-referans-arasinda-suruklenme",
+      "ibre-ve-cetvelde-paralaks",
+      "ortak-hatanin-farka-etkisi",
+      "yuku-artirip-azaltirken-histerezis",
+      "cok-cevrimde-sure-olcumu",
+      "terazi-kollarini-degistirme",
+      "frekans-sayacinda-zaman-penceresi",
+      "toplama-oncesi-yuvarlama"
+    ]
+  },
+  {
+    "topic": "Harita ve Topografya",
+    "lessons": [
+      "es-yukselti-cizgilerinden-arazi-kesiti",
+      "yuzde-egim-ve-egim-acisi",
+      "baski-boyutunda-cizgi-olcek",
+      "koordinat-farkindan-semt-acisi",
+      "iki-kot-arasinda-es-yukselti-yeri",
+      "raster-hucrelerinde-kiyi-siniri",
+      "raster-satir-sutundan-harita-konumu",
+      "mercator-izdusumunde-yerel-alan",
+      "kapali-guzergahta-kapanmazlik",
+      "arazi-profilinde-dusey-abarti"
+    ]
+  },
+  {
+    "topic": "Su ve Havza",
+    "lessons": [
+      "havza-hidrograflari",
+      "kok-bolgesi-su-deposu",
+      "gecirimsiz-yuzey-ve-akis",
+      "cati-sarnici-ve-tasma",
+      "golde-suyun-kalis-suresi",
+      "karin-su-esdegeri",
+      "havza-su-butcesi",
+      "darcy-yuku-ve-egim",
+      "bitki-katsayisi-ve-su-talebi",
+      "akiferde-ozgul-verim"
+    ]
+  },
+  {
+    "topic": "Kent ve Ulaşım",
+    "lessons": [
+      "sefer-araligi-ve-bekleme",
+      "aktarma-penceresi-ve-esgudum",
+      "durak-araligi-ve-erisim-suresi",
+      "kapida-binis-ve-durus",
+      "bisiklet-erisim-izi",
+      "kaldirimda-kesintisiz-genislik",
+      "meydanda-golgeli-oturma",
+      "emsal-ve-taban-oturumu",
+      "yaya-gecidinde-dolambac",
+      "yolcu-kilometre-ve-yolculuk"
+    ]
+  },
+  {
+    "topic": "Enerji Kullanımı",
+    "lessons": [
+      "yuk-sure-egrisi",
+      "kapasite-faktoru-ve-tam-yuk-saati",
+      "yerinde-elektrik-kullanimi",
+      "fotovoltaikte-sicaklik-katsayisi",
+      "ruzgar-hizinin-dagilimi",
+      "bolgesel-isida-hat-kaybi",
+      "isi-pompasinda-mevsimsel-performans",
+      "panel-duzleminde-isik-acisi",
+      "pompajli-depolamada-enerji",
+      "bekleme-gucu-ve-yillik-tuketim"
+    ]
+  },
+  {
+    "topic": "Tasarım ve Malzeme",
+    "lessons": [
+      "sacak-geometrisi-ve-golge",
+      "hacimde-yankilanma-suresi",
+      "gunisigi-carpani",
+      "birlesimlerde-isil-kopru",
+      "catida-gunes-sogurmasi",
+      "levha-kesiminde-fire",
+      "iadeli-kaplarda-donus-orani",
+      "geri-kazanimda-iki-verim",
+      "karbon-geri-odeme-suresi",
+      "isaretlemede-hedef-genisligi"
+    ]
+  },
+  {
+    "topic": "Yazma ve Metin Tanıkları",
+    "lessons": [
+      "nusha-farklari-ve-elestirel-aygit",
+      "satir-atlama-ve-goz-yanilmasi",
+      "hasarli-metinde-tamamlama",
+      "kisaltmalarin-acilimi",
+      "yazar-duzeltmeleri-ve-taslaklar",
+      "diplomatik-ve-normallestirilmis-ceviriyazi",
+      "kenar-notu-ve-ana-metin",
+      "reddade-ve-yaprak-sirasi",
+      "siirde-satir-ve-dize-siniri",
+      "ozel-adlarda-yazim-varyantlari"
+    ]
+  },
+  {
+    "topic": "Arşivde İz Sürmek",
+    "lessons": [
+      "arsiv-fonu-ve-koken",
+      "envanter-ve-hane-kaydi",
+      "dilekce-ve-imza-listesi",
+      "posta-damgasi-ve-mektup-tarihi",
+      "sozlu-tarihte-gorusmeci",
+      "gazete-baskilari-ve-duzeltme",
+      "ilanlarda-fiyat-ve-olcu",
+      "sefer-tarifesi-ve-seyir-defteri",
+      "muzede-nesne-biyografisi",
+      "tarihi-adres-ve-sokak-adi"
+    ]
+  },
+  {
+    "topic": "Görüntü ve Baskı",
+    "lessons": [
+      "negatif-alan-ve-siluet",
+      "ortusme-ve-derinlik",
+      "tarama-cizgileri-ve-ton",
+      "baski-kalibinda-ters-goruntu",
+      "iki-renkli-baskida-hizalama",
+      "doseme-motifi-ve-oteleme",
+      "goruntude-kirpma-ve-kadraj",
+      "saydam-boya-katmanlari",
+      "kesik-kontur-ve-tamamlama",
+      "acik-koyu-kutleleri"
+    ]
+  },
+  {
+    "topic": "Müzikal İcra",
+    "lessons": [
+      "icrada-vurgu-ve-aksan",
+      "legato-ve-staccato",
+      "ostinato-ve-degisen-ezgi",
+      "motifte-zamansal-genisleme",
+      "ezgisel-cevrim",
+      "kanonda-giris-araligi",
+      "gurlesme-ve-dinamik-yay",
+      "pedal-sesi-ve-armoni",
+      "sus-isareti-ve-fraz",
+      "motifte-geriye-okuma"
+    ]
+  },
+  {
+    "topic": "Gelir, Üretim ve Bölüşüm",
+    "lessons": [
+      "lorenz-egrisi-ve-gini",
+      "yoksulluk-acigi",
+      "esdeger-hane-geliri",
+      "laspeyres-ve-paasche",
+      "buyumeye-katki",
+      "dis-ticaret-hadleri",
+      "isgucune-katilim",
+      "girdi-cikti-gereksinimi",
+      "shapley-ile-maliyet-paylasimi",
+      "piyasa-yogunlasmasi"
+    ]
+  },
+  {
+    "topic": "Karar ve Çizelgeleme",
+    "lessons": [
+      "minimaks-pismanlik",
+      "pareto-siniri",
+      "kritik-yol-ve-bolluk",
+      "montaj-hatti-dengeleme",
+      "ekonomik-siparis-miktari",
+      "birim-ogrenme-egrisi",
+      "stok-devir-hizi",
+      "banzhaf-oy-gucu",
+      "en-buyuk-kalan-yontemi",
+      "en-erken-teslim-tarihi"
+    ]
+  },
+  {
+    "topic": "Sayısal Temsil",
+    "lessons": [
+      "unicode-yazibirimi",
+      "base64-bloklari",
+      "genlik-nicemleme",
+      "dogrusal-isik-karisimi",
+      "metin-zemin-karsitligi",
+      "kosu-uzunlugu-kodlamasi",
+      "huffman-onek-agaci",
+      "ikinin-tumleyeni",
+      "ikili-sabit-nokta",
+      "goruntu-satir-hizasi"
+    ]
+  },
+  {
+    "topic": "Ayrık Yapılar",
+    "lessons": [
+      "farey-komsulari",
+      "surekli-kesir-yakinsaklari",
+      "pick-teoremi",
+      "cokyuzlu-euler-bagintisi",
+      "sehir-uzaklik-metrikleri",
+      "de-bruijn-dongusu",
+      "donen-kolyelerde-sayma",
+      "gray-kodu",
+      "ramsey-ucgenleri"
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İadeli Kapların İkinci Yolculuğu · Açelya’nın Yeri</title>
+  <meta name="description" content="Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır? Aynı dönüş olasılığı her turda kalan kaplara uygulanır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="iadeli-kaplarda-donus-orani">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>İadeli Kapların İkinci Yolculuğu</h1><p>Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="tur" data-unit="kap" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">İadenin ikinci turu</h2>
+      <p>Bir iade sistemine yüz sağlam kapla başla. Her kullanım sonunda kaplar bir sistemde %90, diğerinde %70 olasılıkla geri geliyor. Eksilen kapların yerine yenisi alınmıyor. Seçilen tur sonunda geri dönmüş kapların beklenen sayısını karşılaştır.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Tamamlanan iade turu (tur)</label></legend>
+          <output for="girdi">2 tur</output>
+          <input aria-label="Tamamlanan iade turu" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Tamamlanan iade turu (tur) boyunca kap cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>%90 iade olasılığı</span><span>%70 iade olasılığı</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">%90 iade olasılığı için 81 kap, %70 iade olasılığı için 49 kap okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>İadeli Kapların İkinci Yolculuğu · kap</caption>
+            <thead><tr><th scope="col">Tamamlanan iade turu (tur)</th><th scope="col">%90 iade olasılığı</th><th scope="col">%70 iade olasılığı</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="100.0" data-b="100.0"><th scope="row">0</th><td>100</td><td>100</td></tr>
+              <tr data-x="1" data-a="90.0" data-b="70.0"><th scope="row">1</th><td>90</td><td>70</td></tr>
+              <tr data-x="2" data-a="81.0" data-b="49.0"><th scope="row">2</th><td>81</td><td>49</td></tr>
+              <tr data-x="3" data-a="72.9" data-b="34.3"><th scope="row">3</th><td>72,9</td><td>34,3</td></tr>
+              <tr data-x="4" data-a="65.61" data-b="24.01"><th scope="row">4</th><td>65,61</td><td>24,01</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Aynı dönüş olasılığı her turda kalan kaplara uygulanır. Bir başlangıç partisinden sonraki tura ulaşması beklenen kap sayısı tur sayısıyla üstel azalır.</p><p>n tur sonunda beklenen iade = 100 × pⁿ. İlk kullanımdan önce hiçbir iade çevrimi tamamlanmadığı için n = 0 noktasında 100 kap vardır.</p><p>Her turdaki geri dönüş bağımsız ve aynı olasılıktadır. Hesap beklenen sayıyı verir. Gerçek küçük bir partide gözlenen sayı tamdır ve bu beklentiden ayrılabilir.</p></section>
+  </main>
+</body>
+</html>

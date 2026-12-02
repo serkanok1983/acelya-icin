@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?">
+  <title>Yükü Artırıp Azaltırken Histerezis</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="yuku-artirip-azaltirken-histerezis">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Yükü Artırıp Azaltırken Histerezis</h1><p>Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="hysteresis">
+      <h2 id="inceleme-baslik">Histerezis nasıl okunur?</h2>
+      <p>Bir yaylı göstergenin yükünü önce sıfırdan yüz newtona çıkarıyor, ardından yavaşça geri indiriyorsun. Aynı yükte iki okuma alıyorsun. Öğretim eğrilerinde okuma farkı uçlarda kapanıyor, arada açılıyor. Sürgü gerçek yükü seçiyor.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Uygulanan yük</label>
+          <output for="ayar" data-setting>50 N</output>
+          <input id="ayar" type="range" min="0" max="8" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Aynı yükte gösterge farkı</strong><output class="olcum-readout" for="ayar" data-result>2,5 N</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Gösterilen yük (N) · Yüke yaklaşım. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Yüke yaklaşım</th><th scope="col">Gösterilen yük (N)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "hysteresis", "values": [0.0, 10.0, 25.0, 40.0, 50.0, 60.0, 75.0, 90.0, 100.0], "unit": "N", "resultUnit": "N", "initial": 4, "yunit": "N", "referenceLabel": "Başlangıç ayarında 50 N"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>F yükündeki iki kol arası farkı bu örnekte F(100 − F)/1000 olarak tanımladık. Artan yükte gösterge F&#x27;den farkın yarısı kadar aşağıda, azalan yükte aynı miktar yukarıdadır. Dikey ayrımı aynı F için oku.</p><p>Bu denklem örnek göstergenin biçimini tanımlar. Başka bir yay farklı bir döngü çizebilir. Gerçek aygıtta yükleme hızı, bekleme süresi ve tepe yükü sonuçları değiştirebildiği için iki kol karşılaştırılırken izlenen yol da kaydedilir.</p></section>
+  </main>
+</body>
+</html>

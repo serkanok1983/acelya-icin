@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?">
+  <title>İşgücüne Katılım, İstihdam ve İşsizlik</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="isgucune-katilim">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>İşgücüne Katılım, İstihdam ve İşsizlik</h1><p>Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">İş aramaya başlayan kişi</h2>
+      <p>Yüz çalışma çağındaki yetişkinin 60’ı çalışıyor, 10’u işsiz ve iş arıyor. Kalan 30 kişi başlangıçta işgücüne dahil değil. Bu son gruptan bazı kişiler çalışmaya hazır biçimde iş aramaya başladığında çalışan sayısı aynı kalır.</p>
+      <div class="compare-input"><label for="ayar">İş aramaya başlayan kişi</label><input type="range" name="ayar" id="ayar" min="0" max="20" step="1" value="0"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Oran (%) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Oran (%)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Oran (%)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>İstihdam oranı çalışanları çalışma çağındaki nüfusa böler. İşsizlik oranı ise işsizleri işgücüne, yani istihdamdakilerle işsizlerin toplamına böler. Katılım oranı üçüncü bir oran olup işgücünü nüfusa bağlar.</p><p>Bu örnek sabit çalışma çağındaki nüfus ve açıkça tanımlanmış üç durum kullanır. Bir anketin referans haftası, işe hazır olma ve aktif arama ölçütleri değişirse sınıflandırma da değişebilir. Çizelge kişilerin neden iş aramadığını açıklamaz.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"kişi"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const employed = 60,
+          unemployed = 10 + x,
+          total = 100;
+        return {
+          labels: ["İstihdam oranı", "İşgücüne katılım", "İşsizlik oranı"],
+          values: [
+            (100 * employed) / total,
+            employed + unemployed,
+            (100 * unemployed) / (employed + unemployed),
+          ],
+          answer: "100 yetişkin içinde çalışan 60 kişi, iş arayan " + unemployed + " kişi.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

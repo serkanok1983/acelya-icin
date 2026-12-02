@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Havzada Su Bütçesi Kapanışı · Açelya’nın Yeri</title>
+  <meta name="description" content="Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="havza-su-butcesi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Havzada Su Bütçesi Kapanışı</h1><p>Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm" data-unit="mm" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Sıfır değişim koşulu</h2>
+      <p>Bir aylık kayıtta dere çıkışından geçen hacim havzanın alanına bölündüğünde 25 mm elde ediliyor. Yağış değişirken ilk hesapta buharlaşma-terleme 35 mm, ikinci hesapta 55 mm kabul ediliyor. Havza sınırından yeraltı suyu geçmediği varsayılıyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Aylık yağış (mm)</label></legend>
+          <output for="girdi">60 mm</output>
+          <input aria-label="Aylık yağış" id="girdi" type="range" min="0" max="8" value="4" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Aylık yağış (mm) boyunca mm cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>ET 35 mm</span><span>ET 55 mm</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">ET 35 mm için 0 mm, ET 55 mm için -20 mm okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Havzada Su Bütçesi Kapanışı · mm</caption>
+            <thead><tr><th scope="col">Aylık yağış (mm)</th><th scope="col">ET 35 mm</th><th scope="col">ET 55 mm</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="-60.0" data-b="-80.0"><th scope="row">0</th><td>-60</td><td>-80</td></tr>
+              <tr data-x="15" data-a="-45.0" data-b="-65.0"><th scope="row">15</th><td>-45</td><td>-65</td></tr>
+              <tr data-x="30" data-a="-30.0" data-b="-50.0"><th scope="row">30</th><td>-30</td><td>-50</td></tr>
+              <tr data-x="45" data-a="-15.0" data-b="-35.0"><th scope="row">45</th><td>-15</td><td>-35</td></tr>
+              <tr data-x="60" data-a="0.0" data-b="-20.0"><th scope="row">60</th><td>0</td><td>-20</td></tr>
+              <tr data-x="75" data-a="15.0" data-b="-5.0"><th scope="row">75</th><td>15</td><td>-5</td></tr>
+              <tr data-x="90" data-a="30.0" data-b="10.0"><th scope="row">90</th><td>30</td><td>10</td></tr>
+              <tr data-x="105" data-a="45.0" data-b="25.0"><th scope="row">105</th><td>45</td><td>25</td></tr>
+              <tr data-x="120" data-a="60.0" data-b="40.0"><th scope="row">120</th><td>60</td><td>40</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir. Negatif değer suyun eksik ölçüldüğünü tek başına göstermez.</p><p>ΔS = P − Q − ET. Bütün terimler aynı havza alanı ve ay için mm olarak yazılır.</p><p>Hesapta yağışın ve buharlaşmanın alan ortalamaları gerekir. Ölçüm hataları da farkta biriktiğinden bütçeden çıkarılan depolama değişimi, tek başına kesin bir yeraltı suyu ölçümü sayılamaz.</p></section>
+  </main>
+</body>
+</html>

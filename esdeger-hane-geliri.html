@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?">
+  <title>Hane Büyüklüğü ve Eşdeğer Gelir</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="esdeger-hane-geliri">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Hane Büyüklüğü ve Eşdeğer Gelir</h1><p>Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">14 yaşından küçük çocuk sayısı</h2>
+      <p>İki yetişkinin toplam kullanılabilir geliri 4.200 birim. Haneye çocuklar katıldıkça geliri önce kişi sayısına, sonra değiştirilmiş OECD ölçeğinin tüketim birimlerine böl. Bu işlemler aynı geliri iki farklı varsayımla paylaştırır.</p>
+      <div class="compare-input"><label for="ayar">14 yaşından küçük çocuk sayısı</label><input type="range" name="ayar" id="ayar" min="0" max="4" step="1" value="1"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Dönemlik gelir birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Dönemlik gelir birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Dönemlik gelir birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Ölçekte ilk yetişkin 1, ikinci yetişkin 0,5, 14 yaşından küçük her çocuk 0,3 birimdir. Eşdeğer gelir hanenin kullanılabilir gelirinin bu ağırlıklar toplamına bölümüdür.</p><p>Eşdeğer gelir her kişinin cebine giren tutarı ölçmez. Paylaşımın ve ölçek ekonomisinin ortak bir varsayımla karşılaştırılmasına yarar. Çocukların gerçek ihtiyaçları ile konut ve bakım koşulları haneler arasında değişebilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"çocuk"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const unit = 1.5 + 0.3 * x;
+        return {
+          labels: ["Kişi başına gelir", "Eşdeğer kullanılabilir gelir"],
+          values: [4200 / (2 + x), 4200 / unit],
+          answer: "Tüketim birimi " + f(unit) + ". Hane geliri 4.200 birim.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?">
+  <title>Base64 Blokları ve Dolgu</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="base64-bloklari">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Base64 Blokları ve Dolgu</h1><p>Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Giriş uzunluğu (bayt)</h2>
+      <p>Bir arşivde küçük bir resmin baytları yalnızca metin kabul eden bir alana aktarılıyor. Standart dolgulu Base64 akışı üçer bayt okur. Son bölüm kısa kalırsa veri ile tamamlayıcı işaretleri farklı sayaçlarda izleyebilirsin.</p>
+      <div class="compare-input"><label for="ayar">Giriş uzunluğu (bayt)</label><input type="range" name="ayar" id="ayar" min="1" max="12" step="1" value="1"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Çıktıdaki karakter sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Çıktıdaki karakter sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Çıktıdaki karakter sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Üç baytın yirmi dört biti dört tane altı bitlik gruba ayrılır. Her grup bir alfabetik kod simgesi seçer. Tamamlanmayan blokta bir ya da iki eşittir işareti, son grupta kaç bayt kullanıldığını belirtir.</p><p>Hesap tek satırlık standart dolgulu biçimi kullanır. Satır ayırıcıları, dosya başlıkları ve dolguyu atlayan protokoller farklı uzunluk üretir. Kodlama kendi başına kaynağın içeriğini gizlemez.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"bayt"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const total = 4 * Math.ceil(x / 3),
+          pad = (3 - (x % 3)) % 3;
+        return {
+          labels: ["Anlamlı Base64 karakteri", "Dolgu işareti", "Kodlanan uzunluk"],
+          values: [total - pad, pad, total],
+          answer: x + " giriş baytı, " + 8 * x + " veri biti ve " + pad + " eşittir işareti.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?">
+  <title>Stok Devir Hızı ve Stokta Kalma Süresi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="stok-devir-hizi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Stok Devir Hızı ve Stokta Kalma Süresi</h1><p>Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Dönem sonu stok maliyeti</h2>
+      <p>Bir dükkânın dönem başı stoku maliyetle 60 birim, yılda satılan malların maliyeti 600 birimdir. Son stoku seçtiğinde iki uç değerin ortalaması üzerinden devir ve yaklaşık stok günü hesaplanır.</p>
+      <div class="compare-input"><label for="ayar">Dönem sonu stok maliyeti</label><input type="range" name="ayar" id="ayar" min="20" max="140" step="10" value="60"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Maliyet birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Maliyet birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Maliyet birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Pay ve paydanın değerleme temeli aynı olmalıdır. Satılan malın maliyetini maliyetle ölçülen ortalama stoka bölmek bir yıl içindeki çevrim sayısını verir. Gün karşılığı aynı yılın gün sayısının bu devre bölünmesidir.</p><p>Sadece ilk ve son tarihin ortalaması mevsimsel dalgaları saklayabilir. Stok sık tükendiği için devir yükselmiş olabilir. Bu yüzden daha yüksek oranı hemen daha iyi hizmet veya daha yüksek kârlılık diye yorumlamak yanıltıcıdır.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const average = (60 + x) / 2,
+          turn = 600 / average;
+        return {
+          labels: ["Dönem başı stoku", "Dönem sonu stoku", "Ortalama stok"],
+          values: [60, x, average],
+          answer:
+            "Devir " + f(turn) + " kez/yıl. 365 günlük yılda yaklaşık " + f(365 / turn, 1) + " gün.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?">
+  <title>Permütasyonla Tam Etiket Sınaması</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="permutasyonla-tam-etiket-sinamasi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Permütasyonla Tam Etiket Sınaması</h1><p>Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="permute">
+      <h2 id="inceleme-baslik">Permütasyon sınaması nasıl okunur?</h2>
+      <p>Kartlarda 1, 2, 3 ve değiştirilen son puan yazılı. Gözlenen ilk grupta ilk iki kart var. Sıfır varsayımında dört konum için grup etiketleri yer değiştirebiliyor ve ikişer kişilik altı olası etiketleme aynı ağırlığı taşıyor. İki yönlü karşılaştırmada mutlak fark kullanılıyor.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Dördüncü gözlem</label>
+          <output for="ayar" data-setting>4 puan</output>
+          <input id="ayar" type="range" min="0" max="8" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>İki yönlü uç etiketleme payı</strong><output class="olcum-readout" for="ayar" data-result>33,3333 %</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Ortalama farkı (puan) · İlk gruba atanan iki kayıt. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">İlk gruba atanan iki kayıt</th><th scope="col">Ortalama farkı (puan)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "permute", "values": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0], "unit": "puan", "resultUnit": "%", "initial": 4, "yunit": "puan", "referenceLabel": "Başlangıç ayarında 4 puan"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>İlk gruba girecek iki kartı seçmenin altı yolunu listele. Her seferinde ilk grubun ortalamasından diğerinin ortalamasını çıkar. Mutlak farkı gözlenen mutlak fark kadar veya ondan büyük olan satırları sayıp altıya böl. Ters gruplama farkın işaretini değiştirir.</p><p>Etiketlerin gerçekten değiştirilebilir olması deney düzenine veya varsayıma bağlıdır. Aynı kişinin önce ve sonra kaydını gelişigüzel bağımsız etiketler gibi karıştırmak uygun olmayabilir. Altı olasılıklı bu örnekte küçük p değerlerinin çözünürlüğü de sınırlıdır.</p></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,228 @@
+// Katalogdan açılan her yeni dersin içerik ve klavye etkileşimini iki ekran genişliğinde sınar.
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { chromium } from "playwright";
+
+const { values } = parseArgs({ options: {
+  base: { type: "string" }, round: { type: "string" }, lesson: { type: "string" },
+  width: { type: "string" }, jobs: { type: "string", default: "3" }
+} });
+const root = fileURLToPath(new URL("../", import.meta.url));
+const rounds = JSON.parse(await readFile(new URL("expansion-rounds.json", import.meta.url), "utf8"));
+const jobs = Number(values.jobs);
+assert(Number.isInteger(jobs) && jobs >= 1 && jobs <= 4, "--jobs 1–4 olmalı");
+const widths = values.width ? [Number(values.width)] : [360, 1280];
+assert(widths.every(w => Number.isInteger(w) && w >= 320), "Geçersiz ekran genişliği");
+const lessons = rounds.flatMap((round, i) => values.round && Number(values.round) !== i + 1 ? [] : round.lessons)
+  .filter(slug => !values.lesson || slug === values.lesson);
+assert(lessons.length && new Set(lessons).size === lessons.length, "Tur veya ders bulunamadı ya da ders yineleniyor");
+if (!values.round && !values.lesson) {
+  assert.deepEqual(rounds.map(r => r.lessons.length), [...Array(15).fill(10), 9], "Turlar 10 × 15 + 9 ders içermeli");
+  assert.equal(lessons.length, 159, "Genişletme manifesti");
+}
+
+async function serve() {
+  const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
+    ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2" };
+  const server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const parts = pathname.split("/");
+      const extension = path.extname(pathname);
+      if (parts.some(p => p.startsWith(".")) || !mime[extension]) {
+        res.writeHead(404).end();
+        return;
+      }
+      const data = await readFile(path.join(root, pathname));
+      res.writeHead(200, { "Content-Type": mime[extension] }).end(data);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  await new Promise((resolve, reject) => server.once("error", reject).listen(0, "127.0.0.1", resolve));
+  return { address: "http://127.0.0.1:" + server.address().port + "/", close: () => server.close() };
+}
+
+async function checkWitnesses(lab) {
+  const choices = lab.locator("input[name=gorunum]");
+  const cards = lab.locator("[data-belge]");
+  assert.equal(await cards.count(), 2);
+  const texts = [];
+  for (const index of [0, 1]) {
+    const choice = choices.nth(index);
+    await choice.focus();
+    await choice.press("Space");
+    assert(await choice.isChecked() && await cards.nth(index).isVisible(), "Seçilen tanık gösterilmeli");
+    assert(await cards.nth(1 - index).isHidden(), "Diğer tanık kapanmalı");
+    texts.push((await cards.nth(index).innerText()).trim());
+  }
+  assert(texts.every(Boolean) && texts[0] !== texts[1], "İki tanık aynı içeriği gösteriyor");
+  await choices.last().press("Space");
+  assert.equal(await lab.locator("[data-belge]:visible").count(), 2, "Tanıklar birlikte okunabilmeli");
+}
+
+async function checkModel(lab, round) {
+  if (round >= 9 && round <= 12) return checkWitnesses(lab);
+  const paired = round >= 13;
+  const control = lab.locator(paired ? "[name=ayar]" : "input[type=range]");
+  const result = paired ? lab.locator(".compare-panel").last().locator("output, dl") :
+    round <= 4 ? lab.locator("[data-result], tbody") : lab.locator("[data-reading]");
+  if (round <= 4) {
+    // Bazı deneylerde sonuç sabit kalır, düzeltmenin nedeni değişen ölçüm çiftinde görülür.
+    await lab.locator("details:has(tbody) > summary").press("Enter");
+    assert(await lab.locator("tbody").isVisible(), "Ölçüm çizelgesi klavyeyle açılmalı");
+  }
+  const read = async () => (await result.allTextContents()).join("\n").trim();
+  await control.focus();
+  assert(await control.evaluate(el => el === document.activeElement && el.tabIndex >= 0), "Ayar klavye odağı almıyor");
+  assert(await control.evaluate(el => Boolean(el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.labels?.length)), "Ayarın erişilebilir adı bulunmuyor");
+  const isSelect = await control.evaluate(el => el.tagName === "SELECT");
+  if (isSelect) await control.selectOption({ index: 0 });
+  else await control.press("Home");
+  const first = await read();
+  assert(first, "İlk ayarda model çıktısı eksik");
+  if (isSelect) await control.selectOption({ index: await control.locator("option").count() - 1 });
+  else await control.press("End");
+  if (first === await read()) {
+    // Gölgeli süre ve hidrograf gibi deneyler iki uçta da sıfıra dönebilir.
+    if (isSelect) await control.selectOption({ index: Math.floor(await control.locator("option").count() / 2) });
+    else {
+      await control.press("Home");
+      const steps = await control.evaluate(el => Math.round((el.max - el.min) / (Number(el.step) || 1) / 2));
+      for (let i = 0; i < steps; i++) await control.press("ArrowRight");
+    }
+  }
+  assert.notEqual(await read(), first, "Klavye/ayar değişiminden sonra beklenen kanıt ve sonuç farkı yok");
+  if (paired) {
+    const panels = lab.locator(".compare-panel");
+    assert.equal(await panels.count(), 2);
+    await lab.locator("[data-keep]").press("Enter");
+    const saved = await panels.first().locator("output").textContent();
+    assert.equal(saved, await panels.last().locator("output").textContent(), "Sabitleme seçili sonucu korumalı");
+    if (isSelect) await control.selectOption({ index: 0 });
+    else await control.press("Home");
+    assert.equal(saved, await panels.first().locator("output").textContent(), "Referans, sonraki ayarda değişti");
+  }
+}
+
+// Dersin kendi cevap metninden bağımsız, elle çözülen örnekler.
+// İlk sekiz turda değer bir tablonun satır indisi, son dört turda fiziksel girdidir.
+const numericExamples = {
+  "ayni-ortalama-farkli-yayilim": [2, "[data-result]", "1,4142 dk"], // 10,11,12,13,14: varyans 2
+  "sonlu-evren-duzeltmesi": [8, "[data-result]", "0 puan"], // Evrenin tamamı gözlendi.
+  "sayisal-gostergenin-kuantalama-araligi": [3, "[data-result]", "0,0289 mm"], // 0,1/√12
+  "es-yukselti-cizgilerinden-arazi-kesiti": [0, "[data-result]", "40 %"], // 40 m / 100 m
+  "havza-hidrograflari": [4, "[data-reading]", "Hızlı havza 0 m³/s · Yavaş havza 0,556 m³/s"],
+  "sefer-araligi-ve-bekleme": [2, "[data-reading]", "Eşit aralıklı hat 5 dk · Kısa ve uzun aralıklı hat 6,25 dk"],
+  "yuk-sure-egrisi": [2, "[data-reading]", "Basamaklı yük 108 kWh · Sabit yük 84 kWh"],
+  "sacak-geometrisi-ve-golge": [2, "[data-reading]", "Yarım metre saçak 0,5 m · Bir metre saçak 1 m"],
+  "lorenz-egrisi-ve-gini": [5, ".compare-panel:last-child dl > div:nth-child(2) dd", "40"], // 15 + 25
+  "ekonomik-siparis-miktari": [120, ".compare-panel:last-child dl > div:nth-child(3) dd", "240"], // 120 + 120
+  "metin-zemin-karsitligi": [119, ".compare-panel:last-child output", "Beyaz zemin ve gri 119 için oran 4,478:1. Normal metin eşiği sağlanmaz."],
+  "donen-kolyelerde-sayma": [4, ".compare-panel:last-child output", "Sabit kalan dizilişlerin ortalaması 6. Yansımalar birleştirilmedi."] // (16+2+4+2)/4
+};
+
+async function checkIndependentExample(lab, slug) {
+  const example = numericExamples[slug];
+  if (example) {
+    const [value, selector, expected] = example;
+    const control = lab.locator('input[type="range"]');
+    await control.evaluate((input, x) => {
+      input.value = String(x);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
+    assert.equal((await lab.locator(selector).textContent()).trim(), expected, "Elle doğrulanan model sonucu");
+    return;
+  }
+  const evidence = lab.locator("[data-belge]");
+  if (slug === "nusha-farklari-ve-elestirel-aygit") {
+    assert.deepEqual(await evidence.locator("blockquote").allTextContents(),
+      ["Akşam çeşmenin başında onu gördüm.", "Akşam çeşmenin başında onu duydum."]);
+  } else if (slug === "arsiv-fonu-ve-koken") {
+    const witnesses = await evidence.locator("blockquote").allTextContents();
+    assert.match(witnesses[0], /Gelen 18/);
+    assert.match(witnesses[1], /Giden 5/);
+  } else if (slug === "negatif-alan-ve-siluet") {
+    const gaps = await evidence.locator("svg").evaluateAll(figures => figures.map(svg => {
+      const [left, right] = svg.querySelectorAll("rect");
+      return right.x.baseVal.value - left.x.baseVal.value - left.width.baseVal.value;
+    }));
+    assert.deepEqual(gaps, [20, 80], "İki siluet arasındaki gerçek açıklık");
+  } else if (slug === "icrada-vurgu-ve-aksan") {
+    const accents = await evidence.locator("[data-listen]").evaluateAll(buttons => buttons.map(button => {
+      const volume = JSON.parse(button.dataset.listen).map(note => note[3]);
+      return volume.indexOf(Math.max(...volume)) + 1;
+    }));
+    assert.deepEqual(accents, [1, 3], "İki icrada en güçlü sesin sırası");
+  }
+}
+
+const local = values.base ? null : await serve();
+const base = (values.base || local.address).replace(/\/?$/, "/");
+const browser = await chromium.launch().catch(error => { local?.close(); throw error; });
+const pending = widths.flatMap(width => lessons.map(slug => ({ slug, width })));
+const failures = [], questions = new Map();
+async function checkLesson(page, { slug, width }) {
+  const round = rounds.findIndex(r => r.lessons.includes(slug)) + 1;
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(new URL("index.html", base).href, { waitUntil: "domcontentloaded" });
+  const card = page.locator('#menuBody a.menu-card[href="' + slug + '.html"]');
+  await card.waitFor();
+  assert.equal(await card.count(), 1, "Katalog kartı tek olmalı");
+  const title = await card.locator(".menu-card-copy > span").first().textContent();
+  await page.getByRole("searchbox", { name: "Ders, kavram, atölye veya oyun ara" }).fill(title);
+  assert.equal(await page.locator(".search-grid").locator('a[href="' + slug + '.html"]').count(), 1, "Ders başlığı aramasında sonuç eksik");
+  await Promise.all([page.waitForURL(new URL(slug + ".html", base).href), card.press("Enter")]);
+  assert.equal(await page.locator("body").getAttribute("data-page"), slug, "Katalog yanlış sayfaya ulaştı");
+  assert.equal((await page.locator("main h1").first().innerText()).trim(), title.trim(), "Kart ve ders başlığı uyuşmuyor");
+  const lab = page.locator(round <= 4 ? ".olcum-bench" : round <= 8 ? ".cevre-lab" : round <= 12 ? ".insan-lab" : "#karsilastirma");
+  await lab.waitFor();
+  const question = page.locator(".digest-exp-question > p:nth-of-type(2)").first();
+  await question.waitFor({ state: "attached" });
+  const rendered = (await question.textContent()).trim();
+  const expected = await page.evaluate(slug => {
+    const markup = window.ACELYA_DIGEST[slug].lab.experiments[0].predict;
+    return new DOMParser().parseFromString(markup, "text/html").body.textContent.trim();
+  }, slug);
+  assert(rendered && rendered === expected, "Derse özgü tahmin sorusu eksik");
+  assert(!questions.has(rendered) || questions.get(rendered) === slug, "İlk tahmin sorusu farklı derslerde aynı");
+  questions.set(rendered, slug);
+  await checkModel(lab, round);
+  await checkIndependentExample(lab, slug);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), "Sayfada yatay taşma var");
+}
+async function worker() {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const origin = new URL(base).origin;
+  await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  const page = await context.newPage();
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  try {
+    while (pending.length) {
+      const task = pending.shift();
+      errors.length = 0;
+      try {
+        await checkLesson(page, task);
+        assert.deepEqual(errors, [], "Tarayıcı sayfa hatası");
+      } catch (err) {
+        const message = task.slug + " (" + task.width + " px) " + err.message;
+        failures.push(message);
+        console.error(message);
+      }
+    }
+  } finally { await context.close(); }
+}
+try {
+  await Promise.all(Array.from({ length: Math.min(jobs, pending.length) }, worker));
+  assert.equal(failures.length, 0, failures.length + " sayfa ve genişlik eşleşmesi başarısız");
+  console.log(lessons.length + " yeni ders × " + widths.join(" ve ") + " px: katalog, tahmin, klavye, sonuç ve taşma denetimleri geçti.");
+} finally {
+  await browser.close();
+  local?.close();
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Dört kısa işi iki istasyona yerleştirmek hangi çevrim sürelerinde mümkün olur?">
+  <title>Sabit İş Sırasında İstasyon Dengeleme</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="montaj-hatti-dengeleme">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Sabit İş Sırasında İstasyon Dengeleme</h1><p>Dört kısa işi iki istasyona yerleştirmek hangi çevrim sürelerinde mümkün olur?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">İzin verilen çevrim süresi</h2>
+      <p>Bir onarım kiti sırasıyla 3, 2, 4 ve 1 dakikalık dört işlemden geçiyor. İşler bölünemiyor ve sıra değişmiyor. Her istasyona sıradaki işi sığdığı sürece ekle. Sığmayan iş bir sonraki istasyonun ilk görevi oluyor.</p>
+      <div class="compare-input"><label for="ayar">İzin verilen çevrim süresi</label><input type="range" name="ayar" id="ayar" min="4" max="10" step="1" value="5"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>İstasyon başına iş dakikası · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="İstasyon başına iş dakikası"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="İstasyon başına iş dakikası"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Çevrim süresi bir istasyona ürün başına ayrılan süredir. Bu örnekte toplam on dakikalık iş yükü aynı kalırken istasyon sayısı ve kullanılmayan süre, ardışık işlerin kutulara nasıl sığdığıyla değişir.</p><p>Sabit sıra ve pozitif sürelerle en uzun sığan ön eki almak bu basit düzen için en az istasyon sayısını verir. Serbest öncelik ağı, farklı makineler veya görev bölme olanağı bulunduğunda aynı yöntemin en iyi sonucu vereceği varsayılamaz.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"dakika"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const jobs = [3, 2, 4, 1],
+          times = [0];
+        for (const t of jobs) {
+          if (times.at(-1) + t > x) times.push(0);
+          times[times.length - 1] += t;
+        }
+        return {
+          labels: times.map((_, i) => "İstasyon " + (i + 1)),
+          values: times,
+          answer:
+            times.length +
+            " istasyon, ürün başına toplam boş süre " +
+            (times.length * x - 10) +
+            " dakika. Hat verimi %" +
+            f(1000 / (times.length * x)) +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

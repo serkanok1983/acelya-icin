@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sekizinci ürünün üretim süresi neden üçüncü ürünün süresinden sabit bir miktar çıkarılarak bulunamaz?">
+  <title>Tekil Ürün Süresinde Öğrenme Eğrisi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="birim-ogrenme-egrisi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Tekil Ürün Süresinde Öğrenme Eğrisi</h1><p>Sekizinci ürünün üretim süresi neden üçüncü ürünün süresinden sabit bir miktar çıkarılarak bulunamaz?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Her iki katına çıkışta kalan süre</h2>
+      <p>Bir atölye ilk örneği hazırlamak için 100 saat harcıyor. Üretim sırası 1’den 2’ye, 2’den 4’e ve 4’ten 8’e çıktığında tek ürünün yapım süresi aynı oranda küçülüyor. Önce hangi ürünün süresini ölçtüğünü belirle.</p>
+      <div class="compare-input"><label for="ayar">Her iki katına çıkışta kalan süre</label><input type="range" name="ayar" id="ayar" min="60" max="100" step="5" value="80"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Tek ürün için saat · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Tek ürün için saat"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Tek ürün için saat"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Birim öğrenme eğrisindeki yüzde, üretim sırası iki katına çıktığında yeni birimin süresinin ne kadarının kaldığını söyler. Yüzde 80 eğrisinde her ikiye katlamada önceki sürenin beşte biri kazanılır.</p><p>Tekil ürün eğrisi ile birikimli ortalama eğri aynı başlık altında kullanılabilir ancak sayıları farklıdır. Bu örnek yalnız seçili sıradaki ürünün süresini verir. Değişen ekip veya tasarım, geçmişten kestirilen oranın ileride sürmesini engelleyebilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"%"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const units = [1, 2, 4, 8],
+          hours = units.map((n, i) => 100 * (x / 100) ** i);
+        return {
+          labels: units.map((n) => n + ". ürün"),
+          values: hours,
+          answer: "Sekizinci ürün " + f(hours[3]) + " saat sürer. İlk ürün 100 saat.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

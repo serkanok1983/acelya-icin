@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kök Bölgesinin Su Deposu · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı yağmur kuru ve nemli iki tarlada köklerin eriştiği suyu eşit miktarda mı artırır? Başlangıç suyu ile yağışın toplamı depo kapasitesine eriştiğinde kök bölgesinde tutulabilen miktar sınıra ulaşır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="kok-bolgesi-su-deposu">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Kök Bölgesinin Su Deposu</h1><p>Aynı yağmur kuru ve nemli iki tarlada köklerin eriştiği suyu eşit miktarda mı artırır?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm" data-unit="mm" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Depoda kalan ve taşan</h2>
+      <p>Bir tarla parçasının kök bölgesinde kullanılabilir su kapasitesi 60 mm olsun. Yağıştan önce bir parselde 15 mm, diğerinde 45 mm su var. Kısa bir yağmur sırasında yüzey akışını ve buharlaşmayı ihmal et.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Yağış yüksekliği (mm)</label></legend>
+          <output for="girdi">30 mm</output>
+          <input aria-label="Yağış yüksekliği" id="girdi" type="range" min="0" max="6" value="3" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Yağış yüksekliği (mm) boyunca mm cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Başlangıçta kuru parsel</span><span>Başlangıçta nemli parsel</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Başlangıçta kuru parsel için 45 mm, Başlangıçta nemli parsel için 60 mm okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Kök Bölgesinin Su Deposu · mm</caption>
+            <thead><tr><th scope="col">Yağış yüksekliği (mm)</th><th scope="col">Başlangıçta kuru parsel</th><th scope="col">Başlangıçta nemli parsel</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="15.0" data-b="45.0"><th scope="row">0</th><td>15</td><td>45</td></tr>
+              <tr data-x="10" data-a="25.0" data-b="55.0"><th scope="row">10</th><td>25</td><td>55</td></tr>
+              <tr data-x="20" data-a="35.0" data-b="60"><th scope="row">20</th><td>35</td><td>60</td></tr>
+              <tr data-x="30" data-a="45.0" data-b="60"><th scope="row">30</th><td>45</td><td>60</td></tr>
+              <tr data-x="40" data-a="55.0" data-b="60"><th scope="row">40</th><td>55</td><td>60</td></tr>
+              <tr data-x="50" data-a="60" data-b="60"><th scope="row">50</th><td>60</td><td>60</td></tr>
+              <tr data-x="60" data-a="60" data-b="60"><th scope="row">60</th><td>60</td><td>60</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Başlangıç suyu ile yağışın toplamı depo kapasitesine eriştiğinde kök bölgesinde tutulabilen miktar sınıra ulaşır. Fazla su aşağıdaki katmana geçer.</p><p>Son depolama = küçük olan değer: 60 mm veya başlangıç depolaması + yağış.</p><p>Tek bölmeli model derine sızmanın anında gerçekleştiğini varsayar. Toprağın gözenek dağılımı, kökün gelişme evresi ve yağış şiddeti aynı toplam yağmurda bile gerçek su profilini değiştirebilir.</p></section>
+  </main>
+</body>
+</html>

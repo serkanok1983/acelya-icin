@@ -45,6 +45,9 @@ jobs:
       - name: Atölyelerde kayıt, karşılaştırma ve düzenleme
         run: npm run test:atolyeler
 
+      - name: 16 turdaki yeni derslerin araması ve klavyeyle kullanımı
+        run: npm run test:genisleme
+
       - name: Kavram aramasından etkinliğe geçiş
         run: npm run test:arama
 

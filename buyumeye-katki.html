@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir atölye yüzde on büyürken iki atölyenin toplam üretimi neden yalnız yüzde dört artar?">
+  <title>Toplam Büyümede Alt Grupların Katkısı</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="buyumeye-katki">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Toplam Büyümede Alt Grupların Katkısı</h1><p>Bir atölye yüzde on büyürken iki atölyenin toplam üretimi neden yalnız yüzde dört artar?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Birinci atölyenin üretim değişimi</h2>
+      <p>İki atölye aynı tür parçadan başlangıçta 60 ve 40 adet üretir. İkinci atölyenin üretimi yüzde beş azalırken birincinin değişimini sen seçersin. Böylece toplam değişimi hem parça sayısından hem başlangıç payıyla ağırlıklandırılmış oranlardan okuyabilirsin.</p>
+      <div class="compare-input"><label for="ayar">Birinci atölyenin üretim değişimi</label><input type="range" name="ayar" id="ayar" min="-10" max="20" step="5" value="10"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Toplam değişime katkı (yüzde puan) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Toplam değişime katkı (yüzde puan)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Toplam değişime katkı (yüzde puan)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Bir grubun katkısı, başlangıçtaki toplam içindeki payı ile kendi değişim oranının çarpımıdır. Karşılaştırılabilir fiziksel birimler kullanıldığında katkılar toplam büyüme oranını verir.</p><p>Derste iki atölyenin ürettiği parçalar aynı tanıma ve kaliteye sahiptir. Zincirlenmiş ulusal hesap serilerini aynı basit toplama kuralıyla bir araya getirmek geçerli olmayabilir. Miktarla değer arasındaki farkı belirtmek gerekir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"%"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const east = (60 * x) / 100,
+          west = (40 * -5) / 100;
+        return {
+          labels: ["Birinci atölye", "İkinci atölye", "Toplam"],
+          values: [east, west, east + west],
+          answer: "Başlangıçta 100 parçadan yeni toplam " + f(100 + east + west) + " parçaya geçilir.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

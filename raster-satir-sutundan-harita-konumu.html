@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?">
+  <title>Raster Satır ve Sütunundan Harita Konumu</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="raster-satir-sutundan-harita-konumu">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Raster Satır ve Sütunundan Harita Konumu</h1><p>Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="affine">
+      <h2 id="inceleme-baslik">Afin dönüşüm nasıl okunur?</h2>
+      <p>Görüntünün sol üst köşesi (500 m doğu, 900 m kuzey) konumunda. Bir sütun ilerlemek doğuya 2, kuzeye 0,2 m götürüyor. Bir satır inmek doğuya 0,5, güneye 2 m götürüyor. Satırı 20&#x27;de sabit tutup sütunu seç.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Sütun numarası</label>
+          <output for="ayar" data-setting>20</output>
+          <input id="ayar" type="range" min="0" max="8" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Piksel köşesinin doğu koordinatı</strong><output class="olcum-readout" for="ayar" data-result>550 m</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Yer değiştirme (m) · Doğu koordinatına katkı. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Doğu koordinatına katkı</th><th scope="col">Yer değiştirme (m)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "affine", "values": [0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0], "unit": "", "resultUnit": "m", "initial": 4, "yunit": "m", "referenceLabel": "Başlangıç ayarında 20"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Sütun c ve satır r için doğu koordinatı 500 + 2c + 0,5r, kuzey koordinatı 900 + 0,2c − 2r olur. Çizim doğu bileşenine iki dizinin ayrı katkısını gösterir. Bu toplamın üzerine başlangıç koordinatını da ekle.</p><p>Başlangıç, sol üst pikselin köşesidir ve dizinler sıfırdan başlar. Aynı pikselin merkezine gitmek için her iki dizine yarım eklenir. Harita birimine doğrudan yarım metre eklemek eğik veya farklı boyutlu piksellerde aynı sonucu vermez.</p></section>
+  </main>
+</body>
+</html>

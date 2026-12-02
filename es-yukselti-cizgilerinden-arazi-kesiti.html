@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir haritada izlediğin düz hat boyunca yolun nerede dikleştiğini kesitte nasıl görürsün?">
+  <title>Eş Yükselti Çizgilerinden Arazi Kesiti</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="es-yukselti-cizgilerinden-arazi-kesiti">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Eş Yükselti Çizgilerinden Arazi Kesiti</h1><p>Bir haritada izlediğin düz hat boyunca yolun nerede dikleştiğini kesitte nasıl görürsün?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="profile">
+      <h2 id="inceleme-baslik">Eş yükselti çizgisi nasıl okunur?</h2>
+      <p>Bir sırtın üzerinden batıdan doğuya geçen A–B hattını izliyorsun. Hat sırasıyla 100, 120, 140, 120 ve 100 metrelik eş yükseltilere değiyor. Çarpan 1 iken ardışık kesişimler arasında 100 metre bulunuyor. Yatay uzaklık çarpanıyla sırtın genişliğini değiştir.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Yatay uzaklık çarpanı</label>
+          <output for="ayar" data-setting>1 kat</output>
+          <input id="ayar" type="range" min="0" max="5" step="1" value="2">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Çıkışın ortalama eğimi</strong><output class="olcum-readout" for="ayar" data-result>20 %</output></p>
+          <p data-comparison></p>
+          <figure class="olcum-plot"><svg data-plan viewBox="0 0 490 150" role="img" aria-label="İç içe üç eş yükselti eğrisini batıdan doğuya kesen A–B hattı"></svg><figcaption>Kuşbakışı plan. A–B hattı 100 ve 120 m eğrilerini ikişer kez keser, 140 m eğrisine bir kez değer.</figcaption></figure>
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Yükseklik (m) · Başlangıçtan uzaklık. Yatay koordinat uzaklığı, dikey koordinat yüksekliği gösterir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Başlangıçtan uzaklık</th><th scope="col">Yükseklik (m)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "profile", "values": [0.5, 0.75, 1.0, 1.25, 1.5, 2.0], "unit": "kat", "resultUnit": "%", "initial": 2, "yunit": "m", "referenceLabel": "Başlangıç ayarında 1 kat"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Hattın her kesişimine A&#x27;dan uzaklığını ve çizginin kotunu yaz. Kesitte yatay eksene uzaklığı, düşey eksene kotu yerleştir. A&#x27;dan en yüksek kesişime çıkış 40 metredir; bu yükselmeyi yatay gidişe bölüp yüzle çarp.</p><p>Kesişimler arasında çizilen doğrular bir ara değer tercihidir. İki çizgi arasında saklı küçük tümsekleri göstermez. Kesit yalnızca A–B doğrultusunu anlatır. Aynı sırtı başka doğrultuda kesmek farklı bir profil verir.</p></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Durak Aralığı ve Yürüme Payı · Açelya’nın Yeri</title>
+  <meta name="description" content="Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="durak-araligi-ve-erisim-suresi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Durak Aralığı ve Yürüme Payı</h1><p>Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="dk" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Yürüyüş ile duruşları ayır</h2>
+      <p>Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun. Yaya en yakın durağa dakikada 75 metre yürür. Altı kilometrelik araç yolculuğunda her duruş, hızlanma ve yavaşlama dahil 24 saniye ekler.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Duraklar arası uzaklık (m)</label></legend>
+          <output for="girdi">400 m</output>
+          <input aria-label="Duraklar arası uzaklık" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Duraklar arası uzaklık (m) boyunca dk cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Ortalama erişim yürüyüşü</span><span>Altı kilometrede duruş kaybı</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Ortalama erişim yürüyüşü için 1,333 dk, Altı kilometrede duruş kaybı için 6 dk okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Durak Aralığı ve Yürüme Payı · dk</caption>
+            <thead><tr><th scope="col">Duraklar arası uzaklık (m)</th><th scope="col">Ortalama erişim yürüyüşü</th><th scope="col">Altı kilometrede duruş kaybı</th></tr></thead>
+            <tbody>
+              <tr data-x="200" data-a="0.6666667" data-b="12.0"><th scope="row">200</th><td>0,667</td><td>12</td></tr>
+              <tr data-x="300" data-a="1.0" data-b="8.0"><th scope="row">300</th><td>1</td><td>8</td></tr>
+              <tr data-x="400" data-a="1.3333333" data-b="6.0"><th scope="row">400</th><td>1,333</td><td>6</td></tr>
+              <tr data-x="500" data-a="1.6666667" data-b="4.8"><th scope="row">500</th><td>1,667</td><td>4,8</td></tr>
+              <tr data-x="600" data-a="2.0" data-b="4.0"><th scope="row">600</th><td>2</td><td>4</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir. Araçtaki duruş kaybı ise sabit hat uzunluğu için durak aralığına ters orantılıdır.</p><p>Erişim süresi = s / (4 × 75). Altı kilometrede duruş kaybı = (6000 / s) × 0,4 dakika.</p><p>Bu iki süre seyahatin farklı parçalarıdır. Trafik, yolcunun varış yönü, eğim ve yürüme güçlüğü değişirse sonuçlar da değişir. Hat başındaki duruş kaybı sayılmaz.</p></section>
+  </main>
+</body>
+</html>

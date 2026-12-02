@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Dört kişinin toplam geliri aynı kalırken eşitliğe yaklaştığımızı eğrinin neresinde görebiliriz?">
+  <title>Lorenz Eğrisi ve Gini Katsayısı</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="lorenz-egrisi-ve-gini">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Lorenz Eğrisi ve Gini Katsayısı</h1><p>Dört kişinin toplam geliri aynı kalırken eşitliğe yaklaştığımızı eğrinin neresinde görebiliriz?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">En yüksek gelirden en düşüğe aktarım</h2>
+      <p>Bir kooperatifin dört üyesi bir dönemde 10, 25, 25 ve 40 pay alıyor. Muhasebeci toplamı değiştirmeden en yüksek paydan en düşüğe aktarım yapıyor. Yalnız ortalamayı gösteren bir raporda her iki düzenlemede de kişi başına 25 pay görünür.</p>
+      <div class="compare-input"><label for="ayar">En yüksek gelirden en düşüğe aktarım</label><input type="range" name="ayar" id="ayar" min="0" max="15" step="1" value="0"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Birikimli gelir payı (%) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>Yatay eksen nüfus payı, düşey eksen gelir payı (%)</small><dl aria-label="Birikimli gelir payı (%)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>Yatay eksen nüfus payı, düşey eksen gelir payı (%)</small><dl aria-label="Birikimli gelir payı (%)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Lorenz eğrisinde yatay eksen en düşük gelirden başlayarak kapsanan nüfus yüzdesini, düşey eksen o insanların toplu gelir payını gösterir. Köşegen tam eşitliği temsil eder.</p><p>Eğrinin iki ucu her aktarımda yerinde kalır. Başlangıçta kimse, sonda herkes hesaba katılmıştır. İki ayrı toplumun eğrileri kesişirse tek bir Gini değeri, hangi gelir diliminde fark doğduğunu açıklamaya yetmez.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim","curve":true}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const incomes = [10 + x, 25, 25, 40 - x].sort((a, b) => a - b);
+        let sum = 0;
+        const cumulative = incomes.map((value) => (sum += value));
+        const gini = incomes.reduce((s, v, i) => s + (2 * (i + 1) - 5) * v, 0) / 400;
+        return {
+          labels: ["Nüfusun %25’i", "Nüfusun %50’si", "Nüfusun %75’i", "Nüfusun tamamı"],
+          values: cumulative,
+          answer: "Gini katsayısı " + f(gini) + ". Toplam gelir 100 birim.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

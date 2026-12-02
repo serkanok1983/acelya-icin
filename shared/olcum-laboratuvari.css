@@ -1,0 +1,9 @@
+.olcum-plot {margin:1rem 0; color:var(--text); background:var(--bg-input); border-radius:8px; padding:.75rem;}
+.olcum-plot svg {display:block;max-width:100%;width:100%;height:auto;font:16px system-ui;fill:currentColor;}
+.olcum-plot figcaption {font-size:.91rem;line-height:1.5;margin:.4rem 0 0;}
+.olcum-readout {display:block;font-variant-numeric:tabular-nums;font-size:clamp(1.35rem,4vw,2.15rem);font-weight:650;line-height:1.18}
+.olcum-bench {min-width:0;}
+.olcum-bench table {width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;}
+.olcum-bench th,.olcum-bench td {text-align:left;padding:.28rem .45rem;border-bottom:1px solid var(--border);}
+.olcum-bench th {font-weight:600;} .olcum-bench summary {min-height:42px;cursor:pointer}
+.olcum-bench :is(button,input,summary):focus-visible {outline:2px solid var(--accent);outline-offset:3px;}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?">
+  <title>Kafes Noktalarından Alan: Pick Teoremi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="pick-teoremi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Kafes Noktalarından Alan: Pick Teoremi</h1><p>Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Dikdörtgenin eni</h2>
+      <p>Yüksekliği iki birim olan bir dikdörtgen çiz. Bütün köşeler ızgara kesişimlerinde bulunuyor. Eni birer birim artırırken sınırda ve içte kalan kesişimleri say. Her köşe iki kenara ait görünse de sınır listesine yalnız bir kez girer.</p>
+      <div class="compare-input"><label for="ayar">Dikdörtgenin eni</label><input type="range" name="ayar" id="ayar" min="1" max="10" step="1" value="3"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Nokta katkısı ve alan · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>İç noktalar büyük, sınır noktaları küçük işaretlendi</small><dl aria-label="Nokta katkısı ve alan"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>İç noktalar büyük, sınır noktaları küçük işaretlendi</small><dl aria-label="Nokta katkısı ve alan"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Pick teoremi birim kareli kafeste basit bir kafes çokgeni için alanı I + B/2 − 1 olarak verir. I yalnız iç noktaları, B sınırdaki farklı kafes noktalarını sayar. Bu dikdörtgende I = x − 1 ve B = 2x + 4 olur.</p><p>Deneyde kenarlar eksenlere paralel olduğundan sayım kolaydır. Teorem eğik kenarlı basit kafes çokgenlerinde de geçerlidir. Köşesi kafes dışına çıkan veya kendini kesen şekle aynı formülü doğrudan uygulamak için bu koşullar sağlanmaz.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"","diagram":"kafes"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const inside = x - 1,
+          bound = 2 * x + 4,
+          area = inside + bound / 2 - 1;
+        return {
+          labels: ["İç nokta I", "Sınırın yarısı B/2", "Bir çıkarılınca alan"],
+          values: [inside, bound / 2, area],
+          answer:
+            "Yüksekliği 2, eni " + x + " birim olan kafes dikdörtgeninin alanı " + area + " birimkare.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

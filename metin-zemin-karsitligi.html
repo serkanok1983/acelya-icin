@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Birbirine çok yakın iki gri metinden hangisinin erişilebilirlik eşiğini geçtiğini yuvarlamadan belirleyebilir misin?">
+  <title>Beyaz Zeminde Gri Metnin Karşıtlığı</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="metin-zemin-karsitligi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Beyaz Zeminde Gri Metnin Karşıtlığı</h1><p>Birbirine çok yakın iki gri metinden hangisinin erişilebilirlik eşiğini geçtiğini yuvarlamadan belirleyebilir misin?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Metnin gri kodu</h2>
+      <p>Bir afişte beyaz zemin üzerine yazılacak normal boydaki gri metnin tonunu seçiyorsun. Üç renk kanalı aynı değerde. Metin kodunu açtıkça metin zemine yaklaşır ve ölçülebilen karşıtlık düşer.</p>
+      <div class="compare-input"><label for="ayar">Metnin gri kodu</label><input type="range" name="ayar" id="ayar" min="0" max="255" step="1" value="119"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Karşıtlık oranı (bire göre) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>Beyaz zeminde seçtiğin gri kodu</small><dl aria-label="Karşıtlık oranı (bire göre)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>Beyaz zeminde seçtiğin gri kodu</small><dl aria-label="Karşıtlık oranı (bire göre)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Önce sRGB kodu doğrusal bağıl ışıklılığa çevrilir. Açık rengin ışıklılığına 0,05 eklenerek koyu rengin aynı biçimde düzeltilmiş değerine bölünür. Normal metin için WCAG AA alt sınırı 4,5’e 1’dir.</p><p>Bu hesap tek renkli opak yazı ve düz beyaz zemin içindir. Yazı biçimi, gerçek punto ve dokulu bir arka plan ayrı inceleme gerektirir. Eşiğe uygunluk kararı oran yuvarlanmadan verilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"gri kodu","diagram":"metin"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const s = x / 255,
+          L = s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4,
+          ratio = 1.05 / (L + 0.05);
+        return {
+          labels: ["Ölçülen oran", "Normal metin AA eşiği", "Büyük metin AA eşiği"],
+          values: [ratio, 4.5, 3],
+          answer:
+            "Beyaz zemin ve gri " +
+            x +
+            " için oran " +
+            f(ratio, 3) +
+            ":1. Normal metin eşiği " +
+            (ratio >= 4.5 ? "sağlanır." : "sağlanmaz."),
+        };
+      });
+    }
+  </script>
+</body>
+</html>

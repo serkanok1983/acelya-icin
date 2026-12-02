@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?">
+  <title>Genlik Nicemlemesi ve Hata</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="genlik-nicemleme">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Genlik Nicemlemesi ve Hata</h1><p>Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Kesir biti sayısı</h2>
+      <p>Bir ses örnekleyicisinden gelen 0,13, 0,38, 0,63 ve 0,88 voltluk dört okumayı kayda geçireceksin. Ölçüm zamanları sabit. Yalnızca her okumanın hangi sayısal düzeye yazıldığı değişiyor.</p>
+      <div class="compare-input"><label for="ayar">Kesir biti sayısı</label><input type="range" name="ayar" id="ayar" min="2" max="7" step="1" value="2"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Nicemlenmiş genlik (volt) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Nicemlenmiş genlik (volt)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Nicemlenmiş genlik (volt)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Her ek kesir biti ızgara aralığını yarıya indirir. Okuma en yakın ızgara noktasına yuvarlanır. Mutlak hata, ilk genlikle kaydedilen genlik arasındaki farkın büyüklüğüdür.</p><p>Model sıfır ve bir volt uçlarını kapsayan bir kesir ızgarası kullanır. Buradaki bit sayısı kesir kısmına ayrılmıştır. Zaman örnekleme hızı ve taşma bu deneyin dışında tutulur.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"bit"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const step = 1 / 2 ** x,
+          signal = [0.13, 0.38, 0.63, 0.88],
+          levels = signal.map((y) => Math.round(y / step) * step);
+        return {
+          labels: signal.map((v) => "Giriş " + f(v)),
+          values: levels,
+          answer:
+            "Izgara aralığı " +
+            f(step, 4) +
+            " V. Dört örneğin en büyük mutlak hatası " +
+            f(Math.max(...signal.map((v, i) => Math.abs(v - levels[i]))), 4) +
+            " V.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

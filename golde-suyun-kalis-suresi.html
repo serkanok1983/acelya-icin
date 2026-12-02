@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gölde Suyun Kalış Süresi · Açelya’nın Yeri</title>
+  <meta name="description" content="Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu? İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="golde-suyun-kalis-suresi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Gölde Suyun Kalış Süresi</h1><p>Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="gün" data-unit="%" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Bir ve iki zaman ölçeği</h2>
+      <p>Hacmi sabit tutulan iki göle her gün aynı miktarda su giriyor ve çıkıyor. Birinin hidrolik kalış süresi 5, diğerinin 10 gün. Başlangıç suyunu görünmez bir etiket taşıyormuş gibi izle ve verilen günün sonunda hangi payın kaldığını hesapla.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Başlangıçtan geçen gün (gün)</label></legend>
+          <output for="girdi">10 gün</output>
+          <input aria-label="Başlangıçtan geçen gün" id="girdi" type="range" min="0" max="10" value="5" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Başlangıçtan geçen gün (gün) boyunca % cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Kalış süresi 5 gün</span><span>Kalış süresi 10 gün</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Kalış süresi 5 gün için 13,534 %, Kalış süresi 10 gün için 36,788 % okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Gölde Suyun Kalış Süresi · %</caption>
+            <thead><tr><th scope="col">Başlangıçtan geçen gün (gün)</th><th scope="col">Kalış süresi 5 gün</th><th scope="col">Kalış süresi 10 gün</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="100.0" data-b="100.0"><th scope="row">0</th><td>100</td><td>100</td></tr>
+              <tr data-x="2" data-a="67.0320046" data-b="81.8730753"><th scope="row">2</th><td>67,032</td><td>81,873</td></tr>
+              <tr data-x="4" data-a="44.9328964" data-b="67.0320046"><th scope="row">4</th><td>44,933</td><td>67,032</td></tr>
+              <tr data-x="6" data-a="30.1194212" data-b="54.8811636"><th scope="row">6</th><td>30,119</td><td>54,881</td></tr>
+              <tr data-x="8" data-a="20.1896518" data-b="44.9328964"><th scope="row">8</th><td>20,19</td><td>44,933</td></tr>
+              <tr data-x="10" data-a="13.5335283" data-b="36.7879441"><th scope="row">10</th><td>13,534</td><td>36,788</td></tr>
+              <tr data-x="12" data-a="9.0717953" data-b="30.1194212"><th scope="row">12</th><td>9,072</td><td>30,119</td></tr>
+              <tr data-x="14" data-a="6.0810063" data-b="24.6596964"><th scope="row">14</th><td>6,081</td><td>24,66</td></tr>
+              <tr data-x="16" data-a="4.0762204" data-b="20.1896518"><th scope="row">16</th><td>4,076</td><td>20,19</td></tr>
+              <tr data-x="18" data-a="2.7323722" data-b="16.5298888"><th scope="row">18</th><td>2,732</td><td>16,53</td></tr>
+              <tr data-x="20" data-a="1.8315639" data-b="13.5335283"><th scope="row">20</th><td>1,832</td><td>13,534</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder. Başlangıç suyunun kalan oranı doğrusal değil, zamanla üstel biçimde azalır.</p><p>τ = V / Q. t gün sonra başlangıç suyunun kalan yüzdesi = 100 exp(−t/τ).</p><p>Rüzgârın yol açtığı tabakalaşma ve girişten çıkışa kısa yollar tek bir karışım hacmi varsayımını bozabilir. Hacim bölü debi bir zaman ölçeği verir, her damlanın çıkış gününü vermez.</p></section>
+  </main>
+</body>
+</html>

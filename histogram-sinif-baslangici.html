@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.">
+  <title>Histogramda Sınıf Başlangıcı</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="histogram-sinif-baslangici">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Histogramda Sınıf Başlangıcı</h1><p>Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="bins">
+      <h2 id="inceleme-baslik">Sınıf genişliği nasıl okunur?</h2>
+      <p>Bir atölyede ölçülen uzunluklar 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19 birim. Duvara asılan özet çizim için beş birim genişlikte üç kutu ayrılmış. Cetvelin sıfırını değil, kutuların sol sınırlarını kaydırıyorsun. Ham ölçülere dokunulmuyor.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">İlk sınıfın alt sınırı</label>
+          <output for="ayar" data-setting>8 birim</output>
+          <input id="ayar" type="range" min="0" max="5" step="1" value="3">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>En dolu sınıftaki kayıt</strong><output class="olcum-readout" for="ayar" data-result>4 adet</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Kayıt sayısı · Sınıf aralığı. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Sınıf aralığı</th><th scope="col">Kayıt sayısı</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "bins", "values": [5.0, 6.0, 7.0, 8.0, 9.0, 10.0], "unit": "birim", "resultUnit": "adet", "initial": 3, "yunit": "", "referenceLabel": "Başlangıç ayarında 8 birim"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her sınıf sol ucunu içerir, sağ ucunu sonraki sınıfa bırakır. Sol sınırı 10 seçince 15 değeri ikinci kutuya girer. Sınırı bir birim sola kaydırınca çizgilerin üzerinden geçen gözlemler sınıf değiştirir. Her durumda üç sayımın toplamını onla karşılaştır.</p><p>Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir. Eşit olmayan genişliklerle yoğunluk histogramı kurarsan alanları kullanman gerekir. Bir tepeyi veri kaynağındaki ayrı bir grubun kanıtı saymadan önce farklı sınırlarla yeniden çiz.</p></section>
+  </main>
+</body>
+</html>
