@@ -113,11 +113,11 @@ window.ACELYA_DIGEST["uslup-istatistigi-ve-yazar-tanima"] = {
       "Oranlar (sözcük başına): upon için λ<sub>H</sub> = 168,5/53 558 = 3,146·10⁻³, λ<sub>M</sub> = 7,5/38 764 = 0,193·10⁻³; on için λ<sub>H</sub> = 3,314·10⁻³, λ<sub>M</sub> = 7,623·10⁻³; whilst için λ<sub>H</sub> = 0,5/53 558 = 0,0093·10⁻³, λ<sub>M</sub> = 12,5/38 764 = 0,322·10⁻³.",
       "upon (x = 0): ilk terim sıfırdır; kalan −n(λ<sub>M</sub> − λ<sub>H</sub>) = −1646 · (−2,953·10⁻³) = +4,86. ln 10 = 2,303'e bölünce +2,11. Hamilton'ın 1646 sözcükte yaklaşık 5 kez “upon” yazması beklenirdi; hiç olmaması Madison lehine kanıttır.",
       "on (x = 16): 16 · ln(7,623/3,314) = 16 · 0,833 = 13,33; −1646 · (4,309·10⁻³) = −7,09; toplam 6,24, bölü 2,303 = +2,71. whilst (x = 1): ln(34,5) = 3,54; −1646 · 0,313·10⁻³ = −0,52; toplam 3,03, bölü 2,303 = +1,31.",
-      "Üç sözcüğün katkısı +6,13; sayfanın yedi sözcüklük toplamı +6,88'dir (there +0,35, while ve enough +0,22'şer, by −0,05). Önsel bahis 1 : 1000, log ölçekte −3: sonsal log bahis 6,88 − 3 = 3,88, yani 10<sup>3,88</sup> ≈ 7596 : 1.",
+      "Üç sözcüğün katkısı +6,13 log₁₀ birimidir. Madison için 1’e 1.000 önsel, bu ölçekte −3 demektir. Üç sözcükten sonra sonsal bahis 10³·¹³ ≈ 1.350’ye 1 olur. Yedi sözcük kullanıldığında katkı +6,88’e, aynı önselle sonsal bahis de yaklaşık 7.596’ya 1’e çıkar.",
       "Sayfada dene: 02 sekmesinde No. 49'u seç, Kanıt sütununda +2,11, +1,31 ve +2,71'i bul; kaydırıcıyı 1 : 1000'e çekince sonsal bahis 7596 : 1, Madison olasılığı > 99,95 % gösterilir. Sonra No. 25'e geç ve aynı modelin bilinen bir Hamilton yazısını +2,28 ile yanlış tarafa attığını gör.",
     ],
     result:
-      "Üç sözcük tek başına +6,13 log₁₀ birimi, yani bir milyona bir mertebesinde kanıt verir; 1000'e bir karşıt önsel bile sonucu çevirmez. Ama Poisson modelinin bağımsızlık varsayımı bu sayıyı şişirir; güvenilirliği bilinen yazılardaki 44 / 45 başarı ve No. 25'teki aşırı güvenle birlikte okunmalıdır.",
+      "Üç sözcük Madison lehine toplam +6,13 log₁₀ birimi verir. Hamilton lehine 1.000’e 1 önseli çıkarınca Madison lehine yaklaşık 1.350’ye 1 kalır. Ekrandaki yaklaşık 7.596’ya 1 ise yedi sözcüğün hepsiyle hesaplanır. No. 25’teki yanlış sınıflama, büyük bir oranın bile yazarlığı kesinleştirmediğini gösterir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["uslup-istatistigi-ve-yazar-tanima"] = {
     { title: "Wikipedia · The Federalist Papers", url: "https://en.wikipedia.org/wiki/The_Federalist_Papers", note: "Yayın tarihleri, Hamilton ve Madison'ın listeleri, tartışmalı on iki yazı, Adair 1944 ve Mosteller–Wallace (İngilizce)." },
     { title: "Wikipedia · Stylometry", url: "https://en.wikipedia.org/wiki/Stylometry", note: "Lutosławski'den Morton'a yöntemin tarihi, 1901 “'em” örneği, karşıt stilometri ve mahremiyet sorunu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

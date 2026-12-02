@@ -76,7 +76,7 @@ window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
       "Beğenmeme ile diğer üyelerin somut bir zarara uğraması iddiasını ayır.",
       "Varsa zararın kaynağını ve daha dar bir çözümün mümkün olup olmadığını sor."
     ],
-    "result": "Müdahale önerisi, salt beğeninin ötesinde bir gerekçe göstermek zorunda kalır."
+    "result": "Çoğunluğun sergiyi beğenmemesi, zevklerin farklı olduğunu gösterir. Mill’in zarar ilkesiyle müdahaleyi savunmak isteyenler, serginin başka bir kişiye nasıl bir zarar verdiğini ayrıca açıklamalıdır. Oyların çoğalması bu eksik gerekçeyi tek başına sağlamaz."
   },
   "misconceptions": [
     {
@@ -186,5 +186,5 @@ window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
       "note": "Zarar ilkesi, özgürlük ve faydacılık."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
       "Uzun sürede e<sup>−λ<sub>B</sub>t</sup> söner: N<sub>B</sub>/N<sub>A</sub> → λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>), yani A<sub>B</sub>/A<sub>A</sub> → λ<sub>B</sub>/(λ<sub>B</sub> − λ<sub>A</sub>) = 0.11539/0.10487 ≈ 1.100. Gerçek dallanmada N<sub>B</sub> her an f katına iner; t<sub>max</sub> değişmez, oran 0.876 × 1.100 ≈ 0.964 olur. Oranın %99'una t = ln 100/(λ<sub>B</sub> − λ<sub>A</sub>) ≈ 43.9 h'te varılır.",
     ],
     result:
-      "Tc-99m sağımdan 22.84 saat sonra tepe yapar (2500 Mo-99 için yaklaşık 179 çekirdek) ve 24. saatte hâlâ tepe değerinin %99.9'undadır: günde bir sağım bu yüzden neredeyse en dolu anı yakalar. Tepede iki aktivite eşittir (f = 1); birkaç Tc-99m yarı ömrü sonra Tc-99m annesinin 66 saatlik yarı ömrüyle azalır ve aktivitesi Mo-99'unkinin 1.100 katında (gerçek dallanmayla 0.964 katında) kilitlenir: geçici denge.",
+      "Modelde yavru çekirdek sayısı önce artar, sonra azalır. Eğrinin tepesinde eğim sıfırdır. Bu anda üretim ve bozunma hızları eşittir, iki çekirdek türünün sayılarının eşit olması gerekmez. Simülasyondaki tek koşunun tam sayılı çıktısı ile sürekli kuramsal eğriyi bu ayrımı koruyarak oku.",
   },
   misconceptions: [
     {
@@ -226,5 +226,5 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
     { title: "Wikipedia · Bateman equation", url: "https://en.wikipedia.org/wiki/Bateman_equation", note: "Zincir denklemleri, Bateman'ın 1910 genel çözümü ve yarı ömürler birbirine yakınken neden sayısal yöntemlere başvurulduğu (İngilizce)." },
     { title: "NobelPrize.org · Willard F. Libby, Kimya 1960", url: "https://www.nobelprize.org/prizes/chemistry/1960/libby/facts/", note: "Radyokarbon tarihlemesine verilen ödülün gerekçesi ve yöntemin kısa özeti (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

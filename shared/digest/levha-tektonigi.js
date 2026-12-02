@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["levha-tektonigi"] = {
   tagline:
     "Okyanus tabanı, levhaların ne hızla ve hangi yöne gittiğini yazan bir kayıt bandıdır. Yaşından, derinliğinden, manyetik şeritlerinden ve volkan zincirlerinden hızı kendin ölç.",
   hook:
-    "Hawaii'deki Kīlauea bugün püskürüyor; zincirin öbür ucundaki Meiji deniz dağı ise 85 milyon yıllık ve zincir boyunca yaklaşık 5900 km uzakta. Aradaki her ada, levhanın bir sıcak noktanın üstünden geçerken bıraktığı bir ayak izidir. Bir metre bile yürümeden, yalnızca kayaların yaşına ve yerine bakarak bu hızı nasıl ölçebiliriz?",
+    "Hawaii’deki genç volkanlardan kuzeybatıdaki daha yaşlı deniz dağlarına doğru ilerleyen bir harita düşün. İki noktadaki kayacın yaşı ve aralarındaki uzaklık, levhanın geçmişteki ortalama hızı konusunda ne söyler? Bu çıkarımda, volkanları besleyen sıcak noktanın hareketi için hangi varsayımı yaptığını da belirt.",
   bigIdea:
     "Okyanus tabanı sırtta doğar ve sabit hızla uzaklaşır; bu yüzden <strong>yaş, uzaklığın hıza bölümüdür</strong>: yaş–uzaklık eğimi, manyetik şeritlerin genişliği ve volkan zincirinin yaş sırası aynı sayıyı, levhanın hızını verir.",
   story: [
@@ -58,7 +58,7 @@ window.ACELYA_DIGEST["levha-tektonigi"] = {
       "<a href='#iki-karot-atolyesi'>Sırttan aynı uzaklık, aynı yaş mı?</a> İki bazalt karotunun yaşını karşılaştırmadan önce tahminini kaydet. Sonra sondaj noktalarını manyetik şeritlerde bul ve aynı deneyi eşit hızda yayılan iki kanatla tekrarla. Laboratuvarın dört sekmesi var ve her biri bir ölçümü, modele senin verdiğin gerçek değerle karşılaştırır. <strong>01 · Yayılma hızı ve deniz tabanı yaşı</strong> bir sırtı örnekler; yaş–uzaklık uydurmasından <strong>Ölçülen u</strong>'yu, derinlik–yaş uydurmasından c'yi bulur ve ters yöndeki uydurmayı da gösterir. <strong>02 · Manyetik şeritler</strong> gemi izi boyunca bir anomali profili üretir; <strong>Deneme hızı</strong> kaydırıcısıyla modeli germeye çalışırsın, ilinti taraması iki kanat için ve kanat kanat en iyi hızı bulur. <strong>03 · Sıcak nokta zinciri</strong> ya kendi levhanı sürer ya da Hawaii–İmparator zincirinin kaynaklı yaşlarını kullanır. <strong>04 · İzostazi</strong> dört model içerir: Airy, Pratt, sıvıda yüzen blok ve buz yükünden geri sekme. Örneklem ve gürültü tohumludur: aynı ayarlar her zaman aynı sayıları verir. R tuşu etkin sekmeyi sıfırlar.",
     experiments: [
       {
-        title: "Hangi yöne uydurmalı?",
+        title: "Yaş mı, uzaklık mı dikey eksende olmalı?",
         predict: "Yaşları 1.5 milyon yıllık bir hatayla ölçersen, yaşı uzaklığa karşı mı, uzaklığı yaşa karşı mı uydurmak daha doğru bir hız verir? Yanlış yöntem hızı büyütür mü, küçültür mü?",
         do: "Sekme 01'de <strong>Sekmeyi sıfırla</strong>'ya bas. <strong>Yaş tayini hatası σ_t</strong> = 1.50 Ma, <strong>En yaşlı örnek t_max</strong> = 10 Ma ve <strong>Örnek sayısı N</strong> = 60 yap. Sonra σ_t'yi 0'a indir.",
         observe: "Hatalıyken <strong>Ölçülen u</strong> 14.42 ± 3.11 mm/yıl (+15.35 %) gösterir; kurulan 12.5 mm/yıl %95 aralığın içindedir. <strong>Ters uydurma</strong> ise 8.62 mm/yıl (−31.06 %) verir. Durum satırı ters uydurmanın kurulan hızdan %31.1 düşük olduğunu, kuramın beklediği küçülmenin yaklaşık %30.2 olduğunu yazar ve 2 örneğin eksi çıkan yaşının sıfıra kırpıldığını söyler. σ_t = 0'da iki yöntem de 12.50 mm/yıl (0.00 %) verir.",
@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["levha-tektonigi"] = {
       "Sayfada dene: sekme 01'de varsayılan ayarlar tam bu durumdur. <strong>Pencerenin ucu</strong> kartı 250 km her kanatta, <strong>Kuram c</strong> kartı 397.0 m/√Ma, <strong>t_max'ta yarı uzay − plaka modeli</strong> kartı 203 m gösterir. Gürültülü örneklemden uydurulan c ise 429.7 ± 48.2'dir: kurulan değer aralığın içindedir.",
     ],
     result:
-      "u = 12.5 mm/yıl (tam 25 mm/yıl); c ≈ 397 m/√Ma; 20 Ma'da taban yarı uzay modeliyle yaklaşık 4275 m, plaka modeliyle 4073 m derinliktedir. Fark yüzde beş kadardır ve yaş büyüdükçe hızla açılır.",
+      "Sırttan tek yönde 250 km uzaklığa 20 milyon yılda ulaşmak, ortalama 12,5 mm/yıl yarı yayılma hızı verir. İki levha simetrik ayrılıyorsa karşılıklı iki nokta arasındaki uzaklık 25 mm/yıl artar. Bir haritada mesafeyi sırt ekseninden mi, öteki levhadaki eş yaşlı kayadan mı ölçtüğünü ayrıca belirt.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["levha-tektonigi"] = {
     { title: "Wikipedia · Hawaii hotspot", url: "https://en.wikipedia.org/wiki/Hawaii_hotspot", note: "Wilson'ın 1963 modeli, 47 Ma'daki büküm ve deniz dağı sondajlarından sıcak noktanın kayması (İngilizce)." },
     { title: "Wikipedia · Isostasy", url: "https://en.wikipedia.org/wiki/Isostasy", note: "Airy ve Pratt'ın 1855 modelleri, kök oranları ve buz sonrası geri sekme (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
   ],
   "worked": {
     "title": "Geniş kadraj",
-    "prompt": "Oyuncu kadrajın soluna yakın, kapı sağda. İkisi ve aralarındaki boşluk aynı planda görünür. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Oyuncu kadrajın solunda, kapı sağda. İkisi ve aralarındaki boşluk aynı planda görünüyor. Oyuncunun yüzüne yaklaşılırsa hangi ayrıntı belirginleşir, oyuncu ile kapı hakkında hangi bilgi kadrajın dışında kalabilir?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "Geniş kadrajı kabaca çiz. Oyuncuyu sola, kapıyı sağa yerleştir. Aynı çizimde yalnızca yüzü içine alan küçük bir çerçeve çizince oyuncunun kapıya uzaklığını hâlâ gösterebiliyor musun?",
       "Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir.",
       "Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir."
     ],
-    "result": "Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur."
+    "result": "Geniş planda oyuncuyu, kapıyı ve aradaki boşluğu birlikte görürüz. Oyuncu ilerlerse ne kadar yol alacağını kestirebiliriz. Yüzüne yaklaşan bir plan mimiklerini daha okunur kılabilir, fakat kapının kadraj dışında kalması mesafeyi değerlendirmemizi güçleştirir."
   },
   "misconceptions": [
     {
@@ -202,5 +202,5 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
       "note": "Klasik anlatıda amaç, nedensellik ve mekân sürekliliğine ilişkin yazarın açıklaması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

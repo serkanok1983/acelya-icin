@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["psikopatoloji-ve-psikoterapi-ekolleri"] = {
       "Ortalama farkını 9 − 6 = 3 puan hesapla.",
       "Farkı ortak standart sapmaya böl."
     ],
-    "result": "3 ÷ 5 = 0,6 standart sapma."
+    "result": "Gruplar arasındaki ilerleme farkı 9 − 6 = 3 puandır. Bu farkı ortak standart sapma olan 5 puana böldüğümüzde 0,6 elde ederiz. Böylece sonuç, ölçekteki puan biriminden çıkıp gruplardaki değişkenliğe göre okunabilir."
   },
   "misconceptions": [
     {
@@ -187,5 +187,5 @@ window.ACELYA_DIGEST["psikopatoloji-ve-psikoterapi-ekolleri"] = {
       "note": "112’nin acil durumlar için resmî çağrı numarası olduğu kaynak."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

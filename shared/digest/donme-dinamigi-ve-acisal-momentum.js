@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["donme-dinamigi-ve-acisal-momentum"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Ötelemede kütle yeterken dönmede kütlenin eksene uzaklığı da belirleyicidir. Eğik düzlemde kaymadan yuvarlanma yarışını, dış tork sıfırken L korunumunu ve eş eksenli disk kenetlenmesindeki enerji kaybını üç laboratuvarda ölçün.",
+    "Aynı kütle bir diskin ortasında veya çemberinin kenarında toplanabilir. Bu farkın yuvarlanma hızına etkisini ölç. Ardından birbirine kenetlenen disklerin açısal momentumunu ve kinetik enerjisini karşılaştır.",
   hook:
-    "Aynı kütle ve yarıçapa sahip içi dolu silindir ile ince halka 30° eğimli dört metrelik bir düzlemin tepesinden aynı anda bırakıldığında hangisi alt uca önce varır? Çoğu öğrenci ağır görüneni ya da daha fazla kütlesi olanı seçer; oysa deneyde ikisi de 2 kg taşır ve gerçek savaş kütlenin eksene ne kadar uzak dağıldığı, yani eylemsizlik momenti katsayısı c = I/(mR²) üzerinden yürür.",
+    "İnce bir halka ile içi dolu bir silindirin her biri 2 kg ve ikisinin yarıçapı aynı. 30° eğimli dört metrelik düzlemden kaymadan yuvarlandıklarında hangisi önce varır? Kütlelerin eşitliği soruyu çözmez. Halka ile silindirde kütlenin dönme eksenine göre nerede bulunduğunu düşün.",
   bigIdea:
     "Dönme dinamiğinde <strong>I</strong> ve <strong>L = Iω</strong> ötelemenin <em>m</em> ve <em>v</em> karşılığıdır; dış tork sıfırsa <strong>L</strong> korunur ama <strong>K = L²/(2I)</strong> iç mekanik işle değişebilir. Kaymadan yuvarlanmada <em>a = g sin θ/(1 + c)</em> ve <em>m</em> ile <em>R</em> sadeleşir; esnek olmayan kenetlenmede ise <em>L</em> korunurken ısıya giden enerji <em>½ μ<sub>red</sub>(ω₁ − ω₂)²</em> kadardır.",
   story: [
@@ -58,7 +58,7 @@ window.ACELYA_DIGEST["donme-dinamigi-ve-acisal-momentum"] = {
         title: "Aynı kütlede hangi şekil önce varır?",
         predict:
           "Eğik düzlemde iki kilogramlık küre ile ince halka aynı yarıçapla bırakılırsa hangisi alt uca önce varır? Kütle ve yarıçapı iki katına çıkarmak varış süresini değiştirir mi?",
-        do: "<strong>Eğik düzlemde kaymadan yuvarlanma yarışı</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas. Önce cisimi <em>İnce halka</em> seçip <strong>Yarışı oynat</strong>; ardından <em>İçi dolu küre</em> ile tekrarla. Son olarak kütle ve yarıçap kaydırıcılarını iki katına çıkarıp küre yarışını yeniden çalıştır.",
+        do: "<strong>Eğik düzlemde kaymadan yuvarlanma yarışı</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas. Önce cismi <em>İnce halka</em> seçip <strong>Yarışı oynat</strong>; ardından <em>İçi dolu küre</em> ile tekrarla. Son olarak kütle ve yarıçap kaydırıcılarını iki katına çıkarıp küre yarışını yeniden çalıştır.",
         observe:
           "Varsayılan eğimde küre a ≈ 2,40 m/s², t ≈ 1,83 s, v ≈ 4,38 m/s ve μ<sub>s,min</sub> ≈ 0,104 okur; enerji payı yaklaşık % 71 öteleme / % 29 dönme. Halka a ≈ 1,96 m/s², t ≈ 2,02 s ile küreden sonra varır. Kütle 4 kg ve R = 0,30 m yapıldığında kürenin a ve t değerleri aynı kalır; yalnızca toplam kinetik enerji iki katına çıkar.",
         explain:
@@ -115,7 +115,7 @@ window.ACELYA_DIGEST["donme-dinamigi-ve-acisal-momentum"] = {
       "Sayfada dene: atölyede silindir ve halkayı seç; ölçülen süreler 1,56 s ve 1,81 s, toplam enerji kartları 39,24 J göstermelidir. Yuvarlanma laboratuvarında cisim türlerini değiştirerek aynı a değerlerini doğrula.",
     ],
     result:
-      "Silindir 0,25 s önce alt uca 5,11 m/s ile varır; halka 4,43 m/s ile gelir. İkisi de 39,24 J toplam kinetik enerji taşır; fark yalnızca öteleme ile dönme arasındaki paylaşımdadır.",
+      "Silindir 5,11 m/s, halka 4,43 m/s ile alt uca varır. İkisi de 39,24 J enerji kazanmıştır. Halka kütlesinin daha büyük bir bölümünü eksenden uzakta taşır. Kaymadan yuvarlanırken enerjisinin daha büyük bölümü dönmeye ayrıldığı için silindirden 0,25 s sonra varır.",
   },
   misconceptions: [
     {
@@ -272,5 +272,5 @@ window.ACELYA_DIGEST["donme-dinamigi-ve-acisal-momentum"] = {
       note: "Eylemsizlik momentinin tanımı ve katı cisimlerde dönme enerjisi (İngilizce, açık erişim).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
       "Ulaşımı görevi mümkün kılan koşul olarak incele.",
       "Öğretme işini değer verilen katkı olarak ayrı düşün."
     ],
-    "result": "Bir koşulun düzelmesi ve anlamın başka bir yolla sürmesi ayrı olasılıklardır."
+    "result": "Son otobüsün saati Elif’in atölyeye ulaşmasını sınırlar. Öğretmeye verdiği değer ise saat değişince ortadan kalkmayabilir. Aynı işi daha erken bir oturumda yapmayı isteyip istemediğini sormak, ulaşım koşuluyla etkinliğe yüklediği anlamı ayırmaya yardım eder."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
       "note": "Özgün kitap kaydı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["kimyasal-denge-ve-gibbs-enerjisi"] = {
       "Sayfada dene: 02. sekmede <strong>N₂O₄, 25 °C</strong> düğmesi ξ = 0.189165 ve x(NO₂) = 0.318 gösterir; <strong>Toplam basınç P</strong> kaydırıcısını 10 bar yapınca dip 0.0608'e kayar. Ek G verisiyle (K = 0.3123) aynı hesap α = 0.269 verirdi.",
     ],
     result:
-      "25 °C ve 1 bar'da N₂O₄'ün yaklaşık yüzde 19'u ayrışır (x(NO₂) = 0.318); 10 bar'da bu oran yüzde 6'ya iner. Tablo verisindeki küçük bir fark ise ayrışmayı yüzde 27'ye çıkarabilir.",
+      "25 °C’de basıncı 1 bardan 10 bara çıkarınca N₂O₄’ün ayrışan payı yaklaşık %19’dan %6’ya iner. Ayrışmada bir gaz molekülünden iki gaz molekülü oluşur. Bu nedenle yüksek basınçta karışımda daha az tanecikli tarafın payı artar. Sıcaklığı sabit tuttuğun sürece denge sabiti aynı kalabilir ve denge bileşimi yine de değişebilir.",
   },
   misconceptions: [
     {
@@ -223,5 +223,5 @@ window.ACELYA_DIGEST["kimyasal-denge-ve-gibbs-enerjisi"] = {
     { title: "Wikipedia · Law of mass action", url: "https://en.wikipedia.org/wiki/Law_of_mass_action", note: "Tarihçe: Berthollet'nin Mısır'daki natron gözlemi, Guldberg ve Waage'ın 1864, 1867 ve 1879 yayınları, van 't Hoff'un 1877'deki bağımsız sonucu (İngilizce)." },
     { title: "Wikipedia · Haber process", url: "https://en.wikipedia.org/wiki/Haber_process", note: "Haber ile Le Rossignol'ün 1909 düzeneği, Bosch, Oppau 1913, geçiş başına dönüşüm, üretim miktarı ve Smil'in azot tahmini (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

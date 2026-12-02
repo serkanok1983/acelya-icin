@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["nukleer-fizik"] = {
       "Kilogram başına: yakıt 5.0302 u = 8.353×10⁻²⁷ kg, Q = 17.589 MeV = 2.818×10⁻¹² J. Oran 3.374×10¹⁴ J/kg; metanın 5.552×10⁷ J/kg'ının 6.08×10⁶ katı. JET'in ürettiği 69.26 MJ, bu değerle 0.205 mg yakıta karşılık gelir.",
     ],
     result:
-      "Q = 17.589 MeV; nötron yaklaşık beşte dördünü (14.028 MeV), α beşte birini (3.561 MeV) taşır. Ders kitaplarındaki '14.1 MeV', kütle oranını 4/5 alıp yuvarlamaktan gelir (17.59 × 4/5 = 14.07 MeV); plazmada çekirdeklerin ısıl hareketi de nötron enerjisini biraz yayar ve kaydırır. Sayfa durgun çekirdekler için kesin değeri gösterir.",
+      "Bu örnekte enerji bilançosu ile momentum bilançosu farklı soruları yanıtlar. Kütle farkı ürünlerin toplam kinetik enerjisini verir. Başlangıçta toplam momentum ihmal edilebildiğinde ürünler zıt yönlerde eşit büyüklükte momentum taşır. Aynı momentumu taşıyan daha hafif parçacığın kinetik enerjisi daha büyüktür.",
   },
   misconceptions: [
     {
@@ -225,5 +225,5 @@ window.ACELYA_DIGEST["nukleer-fizik"] = {
     { title: "Wikipedia · Semi-empirical mass formula", url: "https://en.wikipedia.org/wiki/Semi-empirical_mass_formula", note: "Bethe–Weizsäcker formülünün terimleri, türetilişi ve sayfanın kullandığı Rohlf (1994) katsayılarını da içeren katsayı tablosu (İngilizce)." },
     { title: "NobelPrize.org · Maria Goeppert Mayer, Fizik 1963", url: "https://www.nobelprize.org/prizes/physics/1963/mayer/facts/", note: "Kabuk modeline verilen ödülün gerekçesi ve Goeppert Mayer'in kısa yaşam öyküsü (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

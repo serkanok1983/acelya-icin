@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["oyun-kurami"] = {
       "Sayfada dene: 02. sekmede Penaltı'yı seç. Simpleks, kayıtsızlık ve grafik yöntemi kartları 0,7909 gösterir, x* = (0,3636; 0,6364), y* = (0,4545; 0,5455); Düzgün karışımın güvence düzeyi 0,7500'dür.",
     ],
     result:
-      "Atıcı zayıf köşesi olan sola yalnız %36 oranında vurur, gol olasılığı 0,7909 olur; kaleci sola %45 atlar. Karışımın kendi kazancı en büyüklemekle değil, rakibi kayıtsız bırakmakla belirlendiğine dikkat et.",
+      "Atıcı sola 4/11, kaleci sola 5/11 olasılıkla yönelirse gol olasılığı yaklaşık %79,1 olur. Atıcı yarı yarıya vursaydı kaleci hep sola atlayarak bu oranı %75’e indirebilirdi. Yüz denemede beklenen yaklaşık dört gollük fark, alışkanlık hâline gelen bir yön seçiminin bedelini gösterir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["oyun-kurami"] = {
     { title: "Wikipedia · Minimax theorem", url: "https://en.wikipedia.org/wiki/Minimax_theorem", note: "von Neumann'ın 1928 makalesi (Mathematische Annalen 100) ve oyun kuramının başlangıcı sayılması (İngilizce)." },
     { title: "Wikipedia · Fictitious play", url: "https://en.wikipedia.org/wiki/Fictitious_play", note: "Brown'un 1951 önerisi, Robinson'ın sıfır toplamlı oyunlarda yakınsama kanıtı ve Shapley'nin döngü örneği (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

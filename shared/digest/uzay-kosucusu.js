@@ -130,7 +130,7 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
       "Hız 5'te örtüşme 92/5 ≈ 19 adım sürer: pay 2–3 adım, 43 milisaniye; insan tepki süresinin çok altında. Hız 15'te örtüşme 6–7 adım: pay 14–15 adım, 0.25 saniye.",
     ],
     result:
-      "Hız 10'da yaklaşık 12 adımlık (0.2 s) bir basış aralığı vardır; hız 5'te 3 adım (43 ms), hız 15'te 15 adım (0.25 s). Havada kalış süresi hızdan bağımsız olduğu için yavaş dünya, büyük asteroidi tek zıplama için daha dar bir hedefe çevirir; oyunun başında ikinci zıplama süs değil, zorunluluktur.",
+      "Modelde hız 10 piksel/adımken tuşa basmak için yaklaşık 12 adım, yani 0,2 saniyelik bir aralık vardır. Hız 5’te yaklaşık 2–3, hız 15’te 14–15 adım kalır. Engel aynı genişlikte olduğundan dünya yavaşladıkça gemiyle yatay örtüşmesi daha uzun sürer. Dikey hareketin yeterince yüksekte kaldığı süre ise değişmez.",
   },
   misconceptions: [
     {
@@ -205,5 +205,5 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
     { title: "OpenStax · University Physics Vol. 1, 4.3 Projectile Motion", url: "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion", note: "Atış hareketi, bileşenlerin bağımsızlığı ve uçuş süresi formülleri (İngilizce, açık ders kitabı)." },
     { title: "MDN · Anatomy of a video game", url: "https://developer.mozilla.org/en-US/docs/Games/Anatomy", note: "Oyun döngüsü, requestAnimationFrame ve sabit zaman adımı; bu sayfadaki döngünün genel açıklaması (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

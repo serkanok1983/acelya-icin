@@ -82,7 +82,7 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
       "Montesquieu kartından itirazın kimce incelendiği sorusunu çıkar.",
       "Ortak bir kural ile denetlenebilir uygulamanın aynı tasarım içinde mümkün olup olmadığını incele."
     ],
-    "result": "Düzenin koordine edilmesi ile keyfî kararın sınırlandırılması için ayrı gerekçeler belirlenir."
+    "result": "Kurulun ortak kurallar koyması, kasabadakilerin başkalarının nasıl davranacağını öngörmesine yardım edebilir. Ama dağıtım kararına itiraz eden kişi yine aynı kurulun önüne çıkıyorsa kararın bağımsızca incelenmesi ayrı bir sorun olarak kalır. İki soru kurum tasarımının farklı yönlerine bakar."
   },
   "misconceptions": [
     {
@@ -197,5 +197,5 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
       "note": "Özgürlük ve yetkilerin dengelenmesi."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["serbest-dusme"] = {
       "Çarpma hızı: v = v<sub>t</sub>·√(1 − e<sup>−2·g·h/v<sub>t</sub>²</sup>) = 8.557 × √(1 − 3.2×10⁻⁴) = 8.555 m/s; limit hızın yalnızca 0.02 % altında. Enerji: m·g·h = 0.7946 J, yerdeki kinetik enerji ½·m·v² = 0.0988 J. Aradaki 0.6958 J havaya gitmiştir.",
     ],
     result:
-      "v<sub>t</sub> = 8.557 m/s, τ = 0.8725 s, T = 4.111 s, çarpma hızı 8.555 m/s; başlangıçtaki potansiyel enerjinin 87.6 %'i dirençte harcanır. Sayfa aynı değerleri sayısal çözümden ölçer: 4.111 s, 8.555 m/s ve 695.8 mJ. Sayfa enerjiyi bir de F·v gücünü zaman boyunca toplayarak bulur; iki yolun uyuşması çözümün sınanmasıdır.",
+      "Pinpon topu 30 m’yi 4,111 s’de alır ve 8,555 m/s ile yere ulaşır. Bu hız, 8,557 m/s’lik sınır hıza çok yakındır. Son bölümde hızın neredeyse sabit kalması, yerçekiminin ortadan kalktığı anlamına gelmez. Aşağı çeken ağırlıkla yukarı yönlü sürükleme kuvveti birbirini yaklaşık dengeler.",
   },
   misconceptions: [
     {
@@ -278,5 +278,5 @@ window.ACELYA_DIGEST["serbest-dusme"] = {
       note: "Pisa hikâyesinin kaynağı Viviani, Stevin'in 1586 Delft deneyi ve Philoponos: efsane ile kanıtın ayrımı.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["cizge-teorisi"] = {
       "Sayfa da aynı sayıyı verir: τ (Kirchhoff) 21 ve tek tek sayım 21. Her ağaç 3 kenarlıdır, yani 7 kenardan her ağacın dışında 7 − 3 = 4 kenar kalır. Bu sayı, E − V + 1 = 7 − 4 + 1, çizgenin bağımsız döngü sayısıdır: dışarıda kalan her kenar ağaca eklenince tam bir döngü kapatır.",
     ],
     result:
-      "τ = 21. Determinant 'kaç ağaç?' sorusunu bir hesaba çevirir; 4 düğümde elle doğrulanabilir, 9 düğümlü tam çizgede ise 30 milyonu aşkın kenar seçimini denemek yerine tek bir 8 × 8 determinant 4 782 969 verir.",
+      "21 kapsayan ağaç sayılır. Dört düğümlü her ağaç tam üç kenar içerir. Elle sayarken aynı iki kıyı arasındaki paralel köprüleri ayrı seçenekler olarak işaretle. Köprüleri tek çizgiye indirgersen farklı bir çizgenin ağaçlarını sayarsın. Dokuz düğümlü tam çizgede aynı determinant yöntemi 4.782.969 ağaç verir.",
   },
   misconceptions: [
     {
@@ -212,5 +212,5 @@ window.ACELYA_DIGEST["cizge-teorisi"] = {
     { title: "Wikipedia · Planar graph", url: "https://en.wikipedia.org/wiki/Planar_graph", note: "Euler formülü, E ≤ 3V − 6 ve E ≤ 2V − 4, Kuratowski ve Wagner teoremleri, dört renk teoremiyle bağı (İngilizce)." },
     { title: "Wikipedia · Erdős–Rényi model", url: "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93R%C3%A9nyi_model", note: "G(n, p) ve G(n, M) modelleri, Gilbert 1959, ln n / n bağlılık eşiği ve dev bileşen (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

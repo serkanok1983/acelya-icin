@@ -76,7 +76,7 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
       "Duyurunun kime ulaştığını ve toplantıya kimlerin gelebildiğini kaydet.",
       "Kimlerin konuştuğunu ve hangi gerekçelerin yanıtlandığını ayrı incele."
     ],
-    "result": "Erişim, görüş bildirme ve gerekçenin yanıtlanması ayrı katılım göstergeleri verir."
+    "result": "Açık kapı, salonu bulabilen birinin içeri girebildiğini gösterir. Katılımı değerlendirmek için duyurunun ulaştığı çevreleri ve tutanaktaki itirazların hangilerine gerekçeli yanıt verildiğini de incelemek gerekir. Davet listesiyle konuşma tutanağı farklı soruları yanıtlar."
   },
   "misconceptions": [
     {
@@ -181,5 +181,5 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
       "note": "Kamusallık, iletişimsel eylem ve tartışmanın ölçütleri."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

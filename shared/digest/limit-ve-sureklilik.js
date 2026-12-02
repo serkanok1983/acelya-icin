@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["limit-ve-sureklilik"] = {
       "En büyük geçerli δ'yı bul: x > 0 için |x² − 4| < 0,1 ⟺ √3,9 < x < √4,1, yani 1,974842 < x < 2,024846. 2'ye uzaklıklar 0,025158 ve 0,0248457; küçüğü bağlar: δ* = √4,1 − 2 ≈ 0,0248457. Sayfada 02 sekmesinde x², a = 2 seçili ve ε = 0,1 iken <strong>En büyük geçerli δ</strong> kartı δ* = 0,0248457, <strong>Ders kitabı δ'sı</strong> kartı δ = 0,02 · geçerli gösterir.",
     ],
     result:
-      "δ = min(1, ε/5) her ε için çalışır; ε = 0,1'de 0,02 verir. En büyük geçerli δ 0,0248457'dir ve ondan küçük her δ da işe yarar. İspatın amacı en büyük δ'yı bulmak değil, ε'a bağlı geçerli bir δ yazmaktır.",
+      "ε = 0,1 için δ = 0,02 seçimi ispatı tamamlar. Örneğin |x − 2| = 0,019 ise |x + 2| &lt; 5 olduğu için |x² − 4| &lt; 0,095 bulunur. Daha sıkı hesap en büyük δ’yı yaklaşık 0,0248457 verir. Limit tanımını sağlamak için her ε’ye bir geçerli aralık bulmak yeterlidir.",
   },
   misconceptions: [
     {
@@ -239,5 +239,5 @@ window.ACELYA_DIGEST["limit-ve-sureklilik"] = {
       note: "Berkeley'nin 1734'te sonsuz küçükler ve Newton'un akışlar hesabına yönelttiği eleştiri.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

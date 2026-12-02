@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["integral"] = {
       "Sayfada doğrula: 03 sekmesi, Deney türü 'Kinematik: ivmeden hıza ve konuma', Gözlem anı t = 8 s. Kartlar v(t) = −4 m/s, yer değiştirme 8 m, alınan yol 21.333333 m, dönüş anı 5.3333 s yazar. t'yi 4 s'ye çekersen ikisi de 12 m olur ve dönüş kartı 'yok' der: hız işaret değiştirmeden yol ile yer değiştirme ayrışmaz.",
     ],
     result:
-      "8. saniyede araba −4 m/s hızla geri gelmektedir; başlangıcın 8 m ilerisindedir ama 64/3 ≈ 21.33 m yol almıştır. Ortalama hızı (yer değiştirme/süre) 1 m/s, ortalama sürati (yol/süre) yaklaşık 2.67 m/s'dir. Aradaki 13.33 m'lik fark, dönüşten sonra geri gidilen 6.67 m'den gelir: bu parça yola eklenir, yer değiştirmeden ise düşülür.",
+      "8 saniye sonunda hız −4 m/s, yer değiştirme +8 m, alınan yol ise 64/3 ≈ 21,33 m’dir. Geri gidilen mesafeyi bu iki sayıdan bulabilirsin. (21,33 − 8)/2 ≈ 6,67 m. Geri dönüşte bu mesafe yola eklenir, yer değiştirmeden çıkar. Sekiz saniyeye bölünce ortalama sürat yaklaşık 2,67 m/s, ortalama hız +1 m/s olur.",
   },
   misconceptions: [
     {
@@ -282,5 +282,5 @@ window.ACELYA_DIGEST["integral"] = {
       note: "Kazınıp dua kitabına dönüştürülen el yazmasının öyküsü: 1229, İstanbul'da 1906, 1998 açık artırması.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
       "Rezonans ve sayfada deneme: f₀ = 1/(2π√(0.100 H × 10.0×10⁻⁶ F)) = 1/(2π × 1.00×10⁻³ s) = 159.2 Hz; Q = √(L/C)/R = 100 Ω / 10.0 Ω = 10.0, Δf = f₀/Q = 15.92 Hz, τ = 2L/R = 20.0 ms. Sayfada Devre RLC, R = 10 Ω, L = 100 mH, C = 10 µF, Frekans f okuması tam 100.0 Hz ve Gösterim hızı 16× seç: kararlı durumda tablo yukarıdaki değerleri gösterir (V<sub>R</sub> satırı 730.2 mV). Rezonansa git'e basınca f = 159.2 Hz, I<sub>rms</sub> = 707.1 mA, V<sub>C</sub> = 70.71 V ve büyütme 10.0× olur.",
     ],
     result:
-      "|Z| = 96.84 Ω, φ = −84.07° (akım ileride), I<sub>rms</sub> = 73.02 mA, V<sub>C</sub> = 11.62 V, P = 53.32 mW; f₀ = 159.2 Hz, Q = 10.0, τ = 20.0 ms. Rezonansa çıkınca akım yaklaşık on katına (9.7 kat), kondansatör gerilimi kaynağın tam on katına (70.71 V) çıkar.",
+      "100 Hz’de akım 73,02 mA, kaynakla arasındaki faz farkının büyüklüğü 84,07°’dir. Akım kaynaktaki gerilimden ileride gider. Kondansatördeki 11,62 V etkin gerilim kaynak gerilimini aşabilir. Bobin ve kondansatörün gerilimleri zıt fazlı olduğu için devreyi denetlerken gerilimleri fazlarıyla birlikte toplamak gerekir. Rezonans 159,2 Hz’de oluşur.",
   },
   misconceptions: [
     {
@@ -291,5 +291,5 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
       note: "Edison, Westinghouse, Tesla ve Brown; Great Barrington, elektrikli sandalye, 1892 birleşmesi, Chicago fuarı ve Niagara, kaynaklarıyla (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
       "İki lambanın birlikte yandığı anlar hem 84'ün hem 60'ın katıdır; ilki EKOK'tur. EBOB × EKOK = a × b eşitliğinden EKOK = 84 × 60 ÷ 12 = 5040 ÷ 12 = 420 s. Çarpanlarla: 2² × 3 × 5 × 7 = 420.",
       "420 s = 420 ÷ 60 = 7 dakika. Bu arada birinci lamba 420 ÷ 84 = 5 kez, ikincisi 420 ÷ 60 = 7 kez yanar. EKOK'un çarpım (5040 s) olmadığına dikkat: çarpım da ortak bir kattır ama en küçüğü değildir.",
     ],
-    result: "(a) Kenarı 12 cm olan 35 fayans; (b) 420 s = 7 dakika sonra. Sayfada 02 sekmesindeki \"84 ve 60\" hazır çifti aynı sonuçları gösterir: EBOB 12, EKOK 420, \"12 × 420 = 5040 ve 84 × 60 = 5040 ✓\" ve 7 × 5 = 35 kare.",
+    result: "84 × 60 cm tezgâha bir sırada 7, öteki yönde 5 fayans sığar. Böylece 12 cm kenarlı 35 fayans alanın tamamını kaplar. Lambalar için 420 saniyeyi iki aralığa böl. Bu sürede biri 5, öteki 7 tam yanış aralığı geçirir. Birinde ortak böleni, ötekinde ortak katı aramanın nedeni budur.",
   },
   misconceptions: [
     {
@@ -173,5 +173,5 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
     { title: "Wikipedia: Simon Stevin", url: "https://en.wikipedia.org/wiki/Simon_Stevin", note: "1585 tarihli De Thiende, el-Uklîdisî'nin 952'deki öncülüğü ve ondalık noktasının Pitiscus'a atfedilmesi." },
     { title: "Wikipedia: Percent sign", url: "https://en.wikipedia.org/wiki/Percent_sign", note: "Yüzde işaretinin per cento kısaltmasından ve halkalı \"pc\" yazımından evrilmesi." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

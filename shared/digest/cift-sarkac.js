@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["cift-sarkac"] = {
       "Karşılaştır: tek bir 1 metrelik sarkacın periyodu 2π√(L/g) = 2.0061 s'dir. 1. mod, eşdeğer uzunluğu L/(2 − √2) = 1.707 m olan bir sarkaç gibi yavaş; 2. mod, 0.293 m'lik bir sarkaç gibi hızlıdır. Sayfa 2.6226–2.6229 s ve 1.0912 s ölçer: kuramdan yüzde 0.07 ve yüzde 0.5 uzun, çünkü 5° ve 3° tam anlamıyla “küçük” değildir ve sin θ ≈ θ yaklaşımının bedeli genliğin karesiyle büyür.",
     ],
     result:
-      "Ω₁ = 2.397 rad/s (T₁ = 2.621 s, θ₂ = +√2·θ₁) ve Ω₂ = 5.787 rad/s (T₂ = 1.086 s, θ₂ = −√2·θ₁). Tek sarkacın 2.006 s'lik periyodu iki modun arasında kalır: birlikte salınan kollar daha uzun, zıt salınan kollar daha kısa bir sarkaç gibi davranır. Periyotların oranı T₁/T₂ = 1 + √2 = 2.414 irrasyonel olduğundan, iki modun karışımı olan genel bir küçük hareket hiçbir zaman tam olarak tekrarlanmaz.",
+      "Kollar aynı yöne salındığında periyot 2,621 s, zıt yönlere salındığında 1,086 s’dir. Tek sarkacın 2,006 s’lik periyodu ikisinin arasında kalır. Kipleri gözle ayırt etmek için alt kolun düşeyle yaptığı açıya bak. Bu küçük açı örneğinde büyüklüğü üst kolunkinin √2 katıdır ve iki kipte işareti değişir.",
   },
   misconceptions: [
     {
@@ -270,5 +270,5 @@ window.ACELYA_DIGEST["cift-sarkac"] = {
       note: "June Barrow-Green'in kitabının özeti: 1889 Kral Oscar ödülü, Phragmén'le birlikte bulunan hata, ödül parasından pahalıya gelen geri çekme ve 1890'daki düzeltilmiş çalışma (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

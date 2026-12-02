@@ -77,13 +77,13 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   ],
   "worked": {
     "title": "Aristoteles · Eylem ve tanıma",
-    "prompt": "[Mühür kırılır.] Bekçi: Bu mühür senindi. Giden kişi: Kapıyı kapatan benmişim. [Anahtar elinden düşer.] Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "[Mühür kırılır.] Bekçi: Bu mühür senindi. Giden kişi: Kapıyı kapatan benmişim. [Anahtar elinden düşer.] Kişi neyi hangi anda öğreniyor? Öne sürdüğün anı bir replik ve bir hareketle destekle.",
     "steps": [
       "Atölyede ‘Aristoteles · Eylem ve tanıma’ seçeneğini aç ve vurguyu belirle.",
       "Kırılan mühür ile kimin kapıyı kapattığının öğrenilmesi arasında sahnede izlenebilen bir neden vardır. Anahtarın düşmesi yeni bilginin bedensel sonucudur.",
       "Her şaşırma tanıma değildir. Bilginin olay örgüsünü ve kişinin ilişkilerini nasıl değiştirdiğine bak."
     ],
-    "result": "Poetika’da olay örgüsü eylemlerin neden ve sonuç ilişkisini taşır. Tanıma, bilgisizlikten bilgiye geçiştir. Bu geçiş önceki eylemlerin anlamını değiştirebilir."
+    "result": "“Kapıyı kapatan benmişim” sözü, kişinin mühürdeki izi kendi eylemiyle ilişkilendirdiği andır. Ardından düşen anahtar bu fark edişi sahnede görünür kılar. Anahtar tek başına görülseydi düşmesinin nedenini bilemezdik."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
       "note": "Yayınevi, epik tiyatroya ilişkin birincil metinler."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

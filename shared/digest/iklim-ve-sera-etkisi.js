@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
       "λ = 0,81 K/(W/m²) ile ΔT = λΔF = 3,004 K; Radyatif zorlama sekmesinin varsayılan Denge yanıtı kartı +3,004 K gösterir. Bu model çerçevesinde λ/λ<sub>P</sub> = 3,05 kazancı, 1/(1 − f) ile f ≈ 0,67'lik toplam bir geri beslemeye karşılık gelir.",
     ],
     result:
-      "Soğurulan 240,2 W/m², T* = 255,12 K, τ ≈ 1,76 yıl; ikiye katlamada ΔF = 3,708 W/m², geri beslemesiz yaklaşık 1 K, λ = 0,81 ile 3,0 K. Son sayı bir model sonucudur; AR6'nın 2,5–4 °C “olası” aralığı ise gözlemleri, süreç bilgisini ve tam modelleri birlikte değerlendirir.",
+      "Dünya’nın ortalama soğurduğu akı yaklaşık 240,2 W/m², buna karşılık gelen etkin sıcaklık 255,12 K’dir. Modelde karbondioksitin iki katına çıkması 3,708 W/m² zorlama verir. Aynı zorlama geri beslemelerle yaklaşık 3,0 K, yalnız ışınımsal yanıt hesaba katıldığında yaklaşık 1 K ısınma verir. Bunlar iki farklı model seçiminin denge sonuçlarıdır.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
     { title: "Wikipedia · Radiative forcing", url: "https://en.wikipedia.org/wiki/Radiative_forcing", note: "ΔF = 5,35 ln(C/C₀) (Myhre vd. 1998), ikiye katlamada 3,71 W/m², 1750 için 278 ppm (İngilizce)." },
     { title: "Wikipedia · Climate sensitivity", url: "https://en.wikipedia.org/wiki/Climate_sensitivity", note: "IPCC AR6 (2021): ECS için en iyi tahmin 3 °C, yüksek güvenle 2,5–4 °C aralığında; TCR tanımı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

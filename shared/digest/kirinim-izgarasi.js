@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["kirinim-izgarasi"] = {
       "Ölçeği değerlendir: birinci mertebedeki 0.022° ölçeğin yalnız iki adımıdır, ikinci mertebedeki 0.058° ise altı adım. Sayfada dene: Na çifti, m = 1 düğmesine bas ve W'yi 1.65 mm'den 1.64 mm'ye indir; Rayleigh kartı 990 çizgide 'çözülür', 984 çizgide 'çözülmez' der.",
     ],
     result:
-      "Birinci mertebede en az 987 çizgi (W ≥ 1.645 mm), ikincide 494 çizgi (W ≥ 0.823 mm); çizgiler birinci mertebede 0.022°, ikincide 0.058° ayrıktır. 0.01°'lik ölçek için asıl sınır ızgara değil okumadır: çifti ikinci mertebede ölç.",
+      "Sodyum çiftini ideal ızgarada ayırmak için birinci mertebede en az 987, ikinci mertebede 494 çizginin aydınlanması gerekir. İkinci mertebede çizgilerin açısal aralığı da 0,022°’den 0,058°’ye çıkar. Aydınlatılan çizgi sayısını ve açıyı okuduğun ölçeğin çözünürlüğünü iki ayrı sınır olarak karşılaştır.",
   },
   misconceptions: [
     {
@@ -240,5 +240,5 @@ window.ACELYA_DIGEST["kirinim-izgarasi"] = {
       note: "Tarihçe (Rittenhouse, Fraunhofer, Nobert, Rowland), ızgara türleri, CD ve DVD örnekleri ve ince zar girişimiyle farkı (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -54,6 +54,9 @@ jobs:
       - name: Kişisel öğrenme defteri ve eski kayıtlar
         run: npm run test:defter
 
+      - name: Deney tahminleri, şekiller ve çözüm adımları
+        run: npm run test:deney
+
       - name: Sözlükte klavye odağı ve yollarda gezinme
         run: npm run test:yollar
 

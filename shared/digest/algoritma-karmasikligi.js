@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["algoritma-karmasikligi"] = {
   tagline:
     "Bin kat hızlı bir bilgisayar, 2ⁿ adımlık bir aramaya yalnızca on öğe ekler. Büyüme sınıfları, P ve NP, indirgeme ve kanıtlı yaklaşık çözümler: hangi problemin ölçeklendiğini sayarak gör.",
   hook:
-    "Saniyede bir milyar işlem yapan bir bilgisayar bir yıl boyunca hiç durmadan çalışsın: 2ⁿ adayın hepsini deneyen bir arama en çok n = 54'e ulaşır. Bin kat hızlısını alırsan sınır 64 olur; bin kat para, on öğe. Peki bir cevabı kontrol etmek birkaç adım sürerken onu bulmak neden bu kadar pahalı görünüyor ve gerçekten pahalı olmak zorunda mı?",
+    "Bir bilgisayar saniyede bir milyar olasılığı denesin. Her öğenin iki olası durumu varsa bütün seçenekleri bir yılda tarayabileceğin öğe sayısı yaklaşık 54’tür. Bilgisayarı bin kat hızlandırınca bu sayı neden yalnız ona yakın artar?",
   bigIdea:
     "Bir algoritmanın kaderini makinenin hızı değil, girdi büyüdükçe adım sayısının <strong>büyüme biçimi</strong> belirler; çözümü hızla doğrulanabilen her problemin hızla çözülüp çözülemeyeceği ise (<strong>P = NP?</strong>) bugün hâlâ bilinmiyor.",
   story: [
@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["algoritma-karmasikligi"] = {
       "Sayfada dene: 01 · Büyüme sınıfları sekmesindeki tanık bölümünde T(n) ve g(n) varsayılan çifttir. Alt sabit c₁ = 3, üst sabit c₂ = 4 iken üst n₀ 35, alt n₀ 1, oran n = 10⁶'da 3,00002, limit ‘alt 3 · üst 3’, karar Θ. Üst sabiti 3 yapınca üst n₀ ‘Yok’ olur; 3,01 yazınca 2 025.",
     ],
     result:
-      "c₁ = 3 (n₀ = 1) ve c₂ = 4 (n₀ = 35) tanıkları T ∈ Θ(n²) olduğunu kanıtlar. Üst sabit limite (3) yaklaştıkça n₀ yaklaşık 20/ε ile büyür; limitin kendisi ise üst sabit olamaz.",
+      "n = 34 için T(n) = 4.648, üst sınır 4n² = 4.624 çıkar. n = 35 için sıralama tersine döner ve bundan sonra üst sınır sağlanır. Alt sınır 3n² ise her pozitif tam sayıda geçerlidir. İki eşitsizliğin birlikte geçerli olduğu ilk n böylece 35 olur.",
   },
   misconceptions: [
     {
@@ -195,5 +195,5 @@ window.ACELYA_DIGEST["algoritma-karmasikligi"] = {
     { title: "Wikipedia · Karp's 21 NP-complete problems", url: "https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems", note: "Karp'ın 1972 makalesindeki 21 problem ve SAT'tan başlayan indirgemeler (İngilizce)." },
     { title: "MIT OpenCourseWare · 18.404J Theory of Computation", url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/", note: "Michael Sipser'in hesaplanabilirlik ve karmaşıklık kuramı dersi: zaman ölçüleri, tamlık, hiyerarşi teoremleri (İngilizce, video ve notlar)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["sinir-hucresi-ve-aksiyon-potansiyeli"] = {
       "Kürede hacim/alan = r/3 = 3,33 × 10⁻⁴ cm. Birim alan başına içerideki K⁺: 140 × 10⁻⁶ mol/cm³ × 3,33 × 10⁻⁴ cm = 4,67 × 10⁻⁸ mol/cm². Kesir: 9,23 × 10⁻¹³ / 4,67 × 10⁻⁸ = 1,98 × 10⁻⁵, yani %0,0020; sayfanın son oyuncak kartındaki değer.",
     ],
     result:
-      "V = −65,3 mV, eğim 18,6 mV / on kat (Nernst eğiminin yaklaşık %30'u), gereken K⁺ kesri yaklaşık yüz binde iki. Kesir 3C|V|/(rF[K]ᵢ) ile verildiğinden hücre on kat büyürse on kat küçülür.",
+      "Modelde dinlenim gerilimi −65,3 mV’tur. Dış potasyum derişimi on kat değiştiğinde yaklaşık 18,6 mV’lik fark görülür. Zar potasyumla birlikte başka iyonları da geçirdiği için tek iyonlu denklemin eğimi burada doğrudan kullanılamaz. İşaretin anlamını okurken referansın hücre dışı olduğunu da belirt.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["sinir-hucresi-ve-aksiyon-potansiyeli"] = {
     { title: "Wikipedia · Saltatory conduction", url: "https://en.wikipedia.org/wiki/Saltatory_conduction", note: "Lillie'nin 1925 demir tel modeli, Tasaki 1939 ve Huxley ile Stämpfli 1949 doğrulamaları (İngilizce)." },
     { title: "Wikipedia · Chronaxie", url: "https://en.wikipedia.org/wiki/Chronaxie", note: "Reobaz ve kronaksinin tanımı; Lapicque 1907 ve 1909, Weiss 1901 (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

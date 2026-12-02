@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
       "Sayfada dene: Prizma ve dispersiyon sekmesinde Sıfırla'ya bas; tablonun 'Aynı yöntem, δ<sub>min</sub> 1′ duyarlıkla okunursa' satırı 38° 39′ → 1.51684 gösterir. F düğmesiyle (486.1 nm) 39° 08′ → 1.52232, C düğmesiyle (656.3 nm) 38° 26′ → 1.51437 okursun. Abbe sayısı satırı ise yuvarlamasız hesapla 64.17 verir.",
     ],
     result:
-      "n<sub>d</sub> = 1.5168 ± 0.0001, giriş açısı 49.3°; V<sub>d</sub> ≈ 65 ± 1.6 (katalog 64.17). n<sub>F</sub> − n<sub>C</sub> farkı n − 1'den V<sub>d</sub> ≈ 64 kat küçük olduğu için aynı açı hatası onu göreli olarak yüz kattan fazla sarsar: indisi açı dakikası duyarlığıyla ölçebilirsin, Abbe sayısını katalog duyarlığında ölçmek içinse birkaç açı saniyesi gerekir.",
+      "Camın d çizgisindeki kırılma indisi 1,5168 ± 0,0001, Abbe sayısı yaklaşık 65 ± 1,6 bulunur. İndisteki küçük belirsizlik aynı hassasiyetle bir Abbe sayısı vermez. İki yakın indisi çıkarınca paydadaki küçük farkın göreli belirsizliği büyür.",
   },
   misconceptions: [
     {
@@ -240,5 +240,5 @@ window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
       note: "Tarihçe (Ptolemaios, İbn Sehl 984, Harriot 1602, Snellius 1621, Descartes 1637, Vossius 1662, Huygens 1678) ve yasanın Fermat ilkesinden, Maxwell denklemlerinden türetilişi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

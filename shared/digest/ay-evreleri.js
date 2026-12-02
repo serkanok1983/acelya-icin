@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
   worked: {
     title: "Tam mı, halkalı mı? Gölge konisinin boyu",
     prompt:
-      "Yeni ayda Güneş, Ay ve Dünya merkezleri bir doğrudadır. R<sub>G</sub> = 695.700 km, R<sub>A</sub> = 1.737,4 km, R<sub>D</sub> = 6.371 km, D = 149,6 milyon km alalım. Ay ortalama uzaklıkta (d = 384.400 km) iken tam gölgesi Dünya yüzeyine ulaşır mı? Tam tutulma için Ay en çok ne kadar uzakta olabilir?",
+      "Merkezî bir Güneş tutulmasını modellemek için bu yeniayda Güneş, Ay ve Dünya merkezlerinin aynı doğru üzerinde olduğunu varsay. R<sub>G</sub> = 695.700 km, R<sub>A</sub> = 1.737,4 km, R<sub>D</sub> = 6.371 km, D = 149,6 milyon km alalım. Ay ortalama uzaklıkta (d = 384.400 km) iken tam gölgesi Dünya yüzeyine ulaşır mı? Tam tutulma için Ay en çok ne kadar uzakta olabilir?",
     steps: [
       "Tam gölge, Güneş'in ve Ay'ın kenarlarına aynı yandan değen iki teğetin kesiştiği yerde biter. Benzer üçgenler: L/R<sub>A</sub> = (L + D − d)/R<sub>G</sub>, buradan L = (D − d)·R<sub>A</sub>/(R<sub>G</sub> − R<sub>A</sub>).",
       "Sayılar: D − d = 149.215.600 km, R<sub>G</sub> − R<sub>A</sub> = 693.962,6 km, oran R<sub>A</sub>/(R<sub>G</sub> − R<sub>A</sub>) ≈ 0,0025036. L ≈ 149.215.600 km × 0,0025036 ≈ 373.575 km.",
@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
       "Sayfada dene: 04 · Tutulmalar'da Kesit Güneş tutulması iken Dünya–Ay merkez uzaklığını 379.900 km yap: tam; 380.000 km: halkalı. “Ay yerberide” düğmesi yaklaşık 155 km'lik tam gölge izi verir.",
     ],
     result:
-      "Ortalama uzaklıkta tam gölge 373.575 km uzunluktadır ve yüzeye 4.454 km yetişmez; tutulma halkalıdır. Tam tutulma için Ay'ın, Güneş 149,6 milyon km'deyken, 379.957 km'den yakın olması gerekir. Yerberi ile yeröte arasındaki 42.200 km'lik oynama bu yüzden tutulmanın türünü belirler.",
+      "Merkezlerin aynı doğrultuda olduğu bu örnekte, ortalama uzaklıktaki Ay’ın tam gölgesi Dünya yüzeyinden yaklaşık 4.454 km önce biter. Merkez çizgisindeki gözlemci halkalı tutulma görür. Diğer uzaklıklar aynıyken Ay yaklaşık 379.957 km’den yakınsa tam gölge yüzeye ulaşabilir. Ay yörüngesinin eğikliği yüzünden çoğu yeniayda gölge Dünya’yı ıskalar.",
   },
   misconceptions: [
     {
@@ -163,7 +163,7 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
     { term: "Sonlandırıcı (terminatör)", definition: "Bir gök cisminin gündüz ve gece yarılarını ayıran çizgi; Ay'da yandan bakıldığı için yarım elips gibi görünür." },
     { term: "Sinodik ay (kavuşum ayı)", definition: "Aynı evrenin art arda iki kez görülmesi arasında geçen süre; ortalama 29,53 gün." },
     { term: "Yıldızıl ay", definition: "Ay'ın uzak yıldızlara göre Dünya çevresindeki bir turu; 27,32 gün." },
-    { term: "Düğüm", definition: "Ay yörüngesinin Dünya'nın yörünge düzlemini (ekliptiği) kestiği iki noktadan biri; tutulmalar yalnız kavuşum bir düğümün yakınına düştüğünde olur." },
+    { term: "Düğüm", definition: "Ay yörüngesinin Dünya'nın yörünge düzlemini (ekliptiği) kestiği iki noktadan biri; tutulmalar yalnız yeniay ya da dolunay bir düğümün yakınına düştüğünde gerçekleşebilir." },
     { term: "Tam gölge ve yarı gölge", definition: "Tam gölgede (umbra) Güneş diskinin tamamı, yarı gölgede (penumbra) bir bölümü örtülür; tam gölge ucunun ötesinde halkalı tutulma görülür." },
     { term: "Dik açıklık (deklinasyon)", definition: "Bir gök cisminin gök ekvatorundan kuzeye ya da güneye açısı; Güneş için öğlende tam tepeden geldiği enlem." },
     { term: "Gündönümü ve ekinoks", definition: "Güneş'in gök ekvatorunun en kuzeyine ya da en güneyine ulaştığı an (gündönümü; dönencelerin dışında öğle Güneş'i o gün yılın en yüksek ya da en alçak konumundadır) ve Güneş'in gök ekvatorunu geçtiği, gece ile gündüzün yaklaşık eşitlendiği an (ekinoks)." },
@@ -221,10 +221,11 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
     { href: "takvimler-ve-zaman-olcumu.html", title: "Takvimler ve Zaman Ölçümü: Jülyen, Gregoryen, Hicrî, Rumî ve Tarih Çevirme", why: "Ay evrelerinden takvime: kavuşum ayı ile yılın uyuşmazlığı, Metonik döngü, Jülyen ve Gregoryen kurallar, Hicrî ve Rumî takvimler arasında tarih çevirme." },
   ],
   sources: [
+    { title: "NASA Science · Why Do Eclipses Happen?", url: "https://science.nasa.gov/eclipses/geometry/", note: "Yörünge eğikliğinin yeniayda gölgenin Dünya’yı neden çoğu kez ıskalamasına yol açtığını ve tam tutulma ile halkalı tutulmanın geometrisini gösterir." },
     { title: "NASA Science · Tidal Locking", url: "https://science.nasa.gov/moon/tidal-locking/", note: "Ay neden hep aynı yüzünü gösterir, kilitlenme nasıl oluştu, Ay neden uzaklaşıyor (NASA hızı yuvarlak olarak yılda 4 cm verir)." },
     { title: "Wikipedia · Lunar Laser Ranging experiments", url: "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiments", note: "Apollo ve Lunokhod yansıtıcıları, yaklaşık 2,5 saniyelik gidiş-dönüş ve yılda 3,8 cm'lik uzaklaşma." },
     { title: "Wikipedia · On the Sizes and Distances (Aristarchus)", url: "https://en.wikipedia.org/wiki/On_the_Sizes_and_Distances_(Aristarchus)", note: "Aristarhus'un yarım ay yöntemi, 87° varsayımı ve 18–20 kat sonucu." },
     { title: "NASA NSSDCA · Moon Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html", note: "Laboratuvarın Ay sabitleri: yarıçap 1.737,4 km, yarı büyük eksen 384.400 km, yerberi 363.300 km, yeröte 405.500 km, ekliptiğe eğiklik 5,145°." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

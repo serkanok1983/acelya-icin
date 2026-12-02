@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["kimya-muhendisligi"] = {
       "Paralel akım: ε = [1 − e<sup>−NTU(1 + C_r)</sup>]/(1 + C<sub>r</sub>) = (1 − e<sup>−3.2</sup>)/1.6 = 0.9592/1.6 = 0.5995, Q = 188.85 kW. Sayfada dene: 03 sekmesinde T<sub>s,g</sub> = 120 °C, T<sub>c,g</sub> = 15 °C, C<sub>s</sub> = 3.0, C<sub>c</sub> = 5.0, U = 600, A = 10.0 seç. Kartlar ε = 0.7539 (kuram 0.7539), 40.84 °C, 62.50 °C, ΔT<sub>lm</sub> = 39.58 K gösterir; “Paralel akımda olsaydı ε” kartı 0.5995 yazar.",
     ],
     result:
-      "Karşı akımda Q = 237.49 kW, çıkışlar 40.84 °C ve 62.50 °C, ΔT<sub>lm</sub> = 39.58 K. Paralel akımda aynı 10 m² yalnız 188.85 kW aktarır; yön değiştirmek, tek metrekare eklemeden ısıyı % 26 artırır.",
+      "Karşı akımda aktarılan ısı gücü 237,49 kW, iki çıkış sıcaklığı 40,84 °C ve 62,50 °C’dir. Uçlar arasındaki logaritmik ortalama sıcaklık farkı 39,58 K olur. Aynı alanla paralel akımdaki 188,85 kW’ı çıkarırsan fark 48,64 kW’tır. Yaklaşık %26’lık artış, akış yönü değiştirilince sıcaklık farkının yüzey boyunca farklı dağılmasından gelir.",
   },
   misconceptions: [
     {
@@ -238,5 +238,5 @@ window.ACELYA_DIGEST["kimya-muhendisligi"] = {
       note: "Alkali müfettişliği, Manchester'daki on iki ders (bu madde 1888 tarihini verir), Society of Chemical Industry ve el kitabının 1904 baskısı (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

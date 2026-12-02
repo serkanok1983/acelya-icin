@@ -78,7 +78,7 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
       "Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar.",
       "Su bırakma meydanın gündelik uygulaması olabilir. Yadırgatma, olayın insanlar için garip olmasını gerektirmez, okumanın nasıl düzenlendiğini açıklar."
     ],
-    "result": "Şklovski’nin alışılanı yadırgatma düşüncesiyle bakınca, saatin altındaki su gündelik zaman ölçümünü tuhaflaştıran bir yazınsal tertiptir."
+    "result": "Meydandaki saat ve “geç kalmayacak” anonsu, zamanı herkes için aynı biçimde ölçüyor. Altına her sabah bırakılan su tası bu alışılmış ilişkiyi kesintiye uğratıyor. Tası çıkarınca açılış sıradan bir hizmet duyurusu gibi okunabiliyor."
   },
   "misconceptions": [
     {
@@ -199,5 +199,5 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
       "note": "Gündelik kültürel biçimlerin işaret olarak okunmasına birincil kaynak."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

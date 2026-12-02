@@ -6,24 +6,24 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
   level: "Lise–Lisans",
   minutes: 32,
   tagline:
-    "Zaman imzası vuruş sayısını ve vuruş notasını yazar; tempo vuruşların ne kadar sürdüğünü verir. Aksak 9/8 ile poliritmin birlikte vuruşları toplama, bölen ve en küçük ortak katla aynı sorudur.",
+    "Aynı tempoda dört dörtlükle altı sekizliği say. Vurguları taşıyarak dokuz sekizlik bir ölçünün nasıl değiştiğini duy. İki ritim katmanının yeniden buluştuğu anı çizelgede bul.",
   hook:
-    "Bir orkestra şefi kolunu indirdiğinde herkes aynı saniyede başlamaz; önce bir vuruş süresini, sonra o süre içindeki vurguları paylaşırlar. Peki 4/4 yazılı bir parçada tempo 96 iken bir ölçü tam kaç saniye sürer, Türk müziğindeki 9/8'de üçlü grup neden bazen aksak bazen düz sayılır ve 3'e 2 karşı nabız ne zaman yeniden birlikte vurur?",
+    "Altı sekizliği önce altı eşit heceyle, sonra “bir-ki-üç, bir-ki-üç” diye say. Notanın süresi aynı kalırken hangi vuruşları daha güçlü duydun? Şimdi dokuz sekizliği 3 + 3 + 3 ve 2 + 2 + 2 + 3 olarak karşılaştır.",
   bigIdea:
-    "Ritim burada <strong>zamanın bölünmesi</strong> olarak modellenir: her vuruş eşit süre taşır, ölçü bu vuruşları sayar, aksan grupları aynı toplam uzunluk içinde farklı vurgu döngüleri kurar. İki periyodik nabız aynı anda yeniden vurduğunda bu, aritmetikteki <strong>en küçük ortak kat</strong> ile aynı sorudur.",
+    "Bir ölçünün toplam süresini, içindeki nota değerleri ve metronomun hangi nota için ayarlandığı belirler. Altı sekizliği 3 + 3 olarak gruplarsan eşit iki ana vuruş duyabilirsin. Dokuz sekizliği 2 + 2 + 2 + 3 olarak vurguladığında ise son grup daha uzun sürer. İki ritim katmanının ne zaman yeniden buluştuğunu ortak alt bölümleri sayarak bulursun.",
   story: [
-    "Batı notasında zaman imzası çoğu zaman 17. yüzyıl sonrası yaygınlaşan çift sayılı biçimlerle okunur; pay kaç vuruş, payda hangi notanın bir vuruşu taşıdığını gösterir. Erken çok sesli müzikte ölçü çizgisi vuruşları görünür kılmak için yazılmaya başlandı; tempo ise uzun süre sözlü ya da hareketle verildi. 19. yüzyılda Maelzel tipi metronom, dakikada dörtlük vuruş sayısını (BPM) ölçülebilir bir sayıya bağladı; Beethoven'ın metronom işaretleri hâlâ tartışılır, çünkü çalgı ve salon koşulları bugünkünden farklıydı. Bu sayfa metronom gösterimini kabul eder ama yalnızca eşit vuruşlu, noktalama ve bağsız bir öğretim modeli kurar.",
+    "Ölçü işareti ile metronom işaretini birlikte oku. 6/8 her ölçünün altı sekizlik nota kadar sürdüğünü söyler. Vurgular üçüncü sekizlikten sonra yeniden başlıyorsa bu altı adımı iki ana vuruş olarak duyarız. Metronomun yanındaki nota şekli ise dakikada kaç tane dörtlük ya da noktalı dörtlük sayılacağını belirtir. Buradaki tempo denetiminin birimi dörtlüktür.",
     "Türk ve Balkan müziğinde 9/8 çok kullanılır; notada tek imza yazılır, vurgunun sekizliklere nasıl gruplandığı icraya ve türe bağlıdır. Gruplar toplamda dokuz sekizlik ettiği sürece aynı ölçü süresi içinde farklı aksan döngüleri mümkündür: 2+2+2+3, 3+2+2+2, 2+3+2+2 veya eşit üçlüler 3+3+3. Buradaki öğretim ayrımı şudur: en az bir üçlü grup varsa ve düzen 3+3+3 değilse etiket <strong>aksak</strong>; yalnızca 3+3+3 ise <strong>düz 9/8</strong> denir. Bu sınıflandırma notasyonu tekilleştirir, kulak algısının bütün nüansını taşımaz.",
-    "Poliritm, aynı zaman çerçevesinde iki farklı bölünme periyodunun üst üste işlenmesidir. Afrika ve Latin geleneklerinde el davulları ve dans adımlarında 3'e 2, 4'e 3 gibi katmanlar sık duyulur; Batı yazımında çoğu zaman iki ayrı çizgiyle gösterilir. Matematiksel olarak her nabız vuruş numaralarında belirli aralıklarla tekrar eder; iki nabızın aynı anda vurduğu anlar, her iki periyot da bu numarayı böldüğünde oluşur. Bu tekrar uzunluğu en küçük ortak kattır; Euclid algoritması ebobsuz paydalar için de aynı sonucu verir.",
+    "Bir elin eşit altı adım boyunca üç kez, öteki elin iki kez vurduğunu düşün. Üçlü katman 0, 2 ve 4. adımlarda, ikili katman 0 ve 3. adımlarda vurur. İkisi de 6. adımda yeni döngüye birlikte girer. Eller aynı döngüyü farklı sayıda vuruşa bölmüştür.",
     "Film ve pop müziğinde ölçü duygusu kesimlere ve döngülere de taşınır; ama temel soru hep aynıdır: bir döngü kaç saniye ve alt birimler nasıl paylaşılır. Bu sayfa melodi ve telifli örnek kullanmaz; yalnız süre ve vurgu mantığını kutu çizimleri, sayılar ve isteğe bağlı kısa tık sesleriyle gösterir.",
   ],
   core: [
     {
-      heading: "Payda notası vuruşu belirler",
+      heading: "Yazılan alt birim ile duyulan ana vuruş",
       body:
-        "Tempo etiketi BPM, bu sayfada dakikada kaç dörtlük vuruş aktığını gösterir. Bir vuruşun süresi ise paydada yazan nota değerine göre ölçeklenir: payda 4 iken her vuruş bir dörtlük kadar taşınır; payda 8 olunca aynı BPM'de sekizlik vuruş yarı süre taşır. Ölçü süresi pay ile vuruş süresinin çarpımıdır. Model her vuruşu eşit uzunlukta sayar; noktalı nota, triol veya swing bu hesaba girmez.",
-      formula: "t<sub>vuruş</sub> = (60 / BPM) · (4 / payda) s ; t<sub>ölçü</sub> = pay · t<sub>vuruş</sub>",
-      formulaNote: "6/8 gibi bileşik ölçülerde yorum yönteme göre değişir; burada pay kadar sekizlik vuruş sayılır.",
+        "Payda nota değerini, pay da ölçünün bu değerden kaç tane içerdiğini verir. Dörtlük = 120 temposunda bir dörtlük yarım saniye, bir sekizlik çeyrek saniyedir. 6/8 altı sekizlikten oluşur. Yaygın 3 + 3 gruplamasında her ana vuruş üç sekizlik, yani 0,75 saniye sürer. Ölçü aynı kaldığı hâlde alt bölümle ana vuruş farklı süreler taşır.",
+      formula: "t<sub>birim</sub> = (60 / BPM) · (4 / payda), t<sub>ölçü</sub> = pay · t<sub>birim</sub>",
+      formulaNote: "BPM burada bir dakikadaki dörtlük nota sayısıdır. t saniye cinsinden süreyi gösterir.",
     },
     {
       heading: "9/8'de grup, vurguyu tanımlar",
@@ -40,28 +40,28 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
       formulaNote: "Örnek: a=3, b=2 → LCM=6; vuruş 0 ve 6 birlikte; arada yalnızca tek nabızlar çalar.",
     },
     {
-      heading: "Ebobsuz paydalar ve EBOB",
+      heading: "Ortak bölen buluşma aralığını nasıl değiştirir?",
       body:
-        "LCM(a,b) = |a·b| / EBOB(a,b). 3 ve 2 aralarında asaldır; ortak bölen yalnız 1'dir, bu yüzden LCM doğrudan 6 olur. 4 ve 6 için EBOB 2'dir; LCM 12'dir. Poliritmi tuvalinde turuncu işaretler bu ortak vuruşları gösterir. İki nabız aynı çarpanı paylaştıkça döngü uzar; kulak için gerilim uzar, çözülme daha seyrek gelir.",
+        "İki periyodun en küçük ortak katı EKOK(a,b) = |a·b| / EBOB(a,b) bağıntısıyla bulunur. Örneğin 4 ve 5 adımlık iki nabız her 20 adımda buluşur. İkinci periyodu 6 adıma çıkarınca 4 ile 6’nın ortak böleni 2 olduğu için buluşma 12. adıma gelir. Tek bir nabzın yavaşlaması iki elin mutlaka daha geç buluşacağı anlamına gelmez.",
       formula: "LCM(a,b) = (a · b) / EBOB(a,b)",
       formulaNote: "Sayfa çekirdeği gcd ve lcm fonksiyonlarıyla aynı tanımı kullanır; negatif veya sıfır girilmez.",
     },
   ],
   lab: {
     intro:
-      "<a href='#aksak-grup-atolyesi'>9/8 aksak grup atölyesinde</a> 3+2+2+2 vurgusu için etiket tahminini kaydedip modele karşılaştırabilirsin. Laboratuvar üç sekmedir: <strong>01 · Ölçü ve tempo</strong>, <strong>02 · 9/8 ve aksak</strong> ve <strong>03 · Poliritmi</strong>. Her sekmede tuval ve kartlar sessizce okunur; poliritmide isteğe bağlı <strong>Dinlet (tıklama)</strong> kısa sinüs tıkları çalar, üstteki <strong>Sesi durdur</strong> veya Esc sesi keser. <strong>Sıfırla</strong> düğmeleri ölçü ve poliritmi sekmelerini varsayılana döndürür; klavyede R tuşu açık sekmede de sıfırlar.",
+      "<a href='#aksak-grup-atolyesi'>9/8 aksak grup atölyesinde</a> 3+2+2+2 vurgusu için etiket tahminini kaydedip modelin verdiği sınıflamayla karşılaştırabilirsin. Laboratuvar üç sekmedir: <strong>01 · Ölçü ve tempo</strong>, <strong>02 · 9/8 ve aksak</strong> ve <strong>03 · Poliritmi</strong>. Her sekmede tuval ve kartlar sessizce okunur; poliritmide isteğe bağlı <strong>Dinlet (tıklama)</strong> kısa sinüs tıkları çalar, üstteki <strong>Sesi durdur</strong> veya Esc sesi keser. <strong>Sıfırla</strong> düğmeleri ölçü ve poliritmi sekmelerini varsayılana döndürür; klavyede R tuşu açık sekmede de sıfırlar.",
     experiments: [
       {
         title: "Varsayılan 4/4'te süreler",
-        predict: "Vuruş sayısı 4, vuruş notası 4 (dörtlük), tempo 96 iken ölçü süresi ve tek vuruş süresi kaç saniye olmalı?",
-        do: "Ölçü sekmesinde denetimleri sıfırlamadan bırak veya <strong>Sıfırla</strong>ya bas. <strong>Ölçü süresi</strong>, <strong>Vuruş süresi</strong> ve <strong>Zaman imzası</strong> kartlarını oku.",
-        observe: "Zaman imzası 4/4 görünür. Ölçü süresi yaklaşık 2,50 s, vuruş süresi yaklaşık 0,63 s yazılır; tuvalede dört eşit kutu çizilir, birinci vuruş vurgulu renkte.",
+        predict: "Dakikada 96 dörtlük sayıyorsan 4/4’lük bir ölçüyü kaç saniyede tamamlarsın? Her kutuya düşen süreyi de tahmin et.",
+        do: "Ölçü sekmesinde denetimleri sıfırlamadan bırak veya <strong>Sıfırla</strong>ya bas. <strong>Ölçü süresi</strong>, <strong>Birim nota süresi</strong> ve <strong>Ölçü işareti</strong> kartlarını oku.",
+        observe: "Zaman imzası 4/4 görünür. Ölçü süresi yaklaşık 2,50 s, vuruş süresi yaklaşık 0,63 s yazılır; tuvalde dört eşit kutu çizilir, birinci vuruş vurgulu renkte.",
         explain: "t<sub>vuruş</sub> = (60/96)·(4/4) = 0,625 s → ekranda 0,63 s; t<sub>ölçü</sub> = 4·0,625 = 2,50 s. BPM dörtlük başına olduğu için payda 4 iken ölçek çarpanı 1'dir.",
       },
       {
-        title: "Payda 8 olunca vuruş kısalır",
-        predict: "Aynı 96 BPM'de vuruş notasını 8 (sekizlik) yaparsan tek vuruş süresi yarıya iner mi? 4 vuruşluk ölçü toplam süresi ne olur?",
-        do: "Ölçü sekmesinde <strong>Vuruş notası (payda)</strong> menüsünden 8'i seç. Payı 4 bırak; kartları yeniden oku.",
+        title: "Payda 8 olunca kutunun süresi nasıl değişir?",
+        predict: "Dörtlük = 96 ve pay 4 olarak kalsın. Paydayı 4’ten 8’e getirirsen tek kutunun süresi ve ölçünün toplam süresi nasıl değişir?",
+        do: "Ölçü sekmesinde <strong>Nota değeri (payda)</strong> menüsünden 8'i seç. Payı 4 bırak; kartları yeniden oku.",
         observe: "Vuruş süresi yaklaşık 0,31 s olur; ölçü süresi yaklaşık 1,25 s. Zaman imzası 4/8 görünür; kutu sayısı değişmez, kutular aynı genişlikte kalır çünkü tuvale pay kadar vuruş çizilir.",
         explain: "Payda iki katına çıkınca (4→8) çarpan 4/payda yarıya iner: vuruş 0,625 s'den 0,3125 s'ye düşer. Ölçü hâlâ dört vuruş taşır ama her vuruş sekizlik değerinde sayıldığı için toplam ölçü süresi yarılanır.",
       },
@@ -101,21 +101,21 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
   worked: {
     title: "4/4 ve 6/8: aynı BPM, farklı ölçü süresi",
     prompt:
-      "Tempo 120 BPM iken önce 4/4, sonra 6/8 ölçüsünün bir ölçü süresini ve tek vuruş süresini hesapla. Payda değişince aynı BPM neden farklı vuruş uzunluğu üretir? Sonuçları sayfadaki formülle doğrula.",
+      "Metronomun dörtlük notaya dakikada 120 vuruş verdiğini düşün. 4/4’lük ve 6/8’lik birer ölçü kaç saniye sürer? 6/8’i sayarken sekizlik alt bölümlerin süresiyle üç sekizlikten oluşan ana vuruşun süresini ayır.",
     steps: [
       "4/4 için payda 4: t<sub>vuruş</sub> = (60/120)·(4/4) = 0,50 s. Pay 4 olduğundan t<sub>ölçü</sub> = 4·0,50 = 2,00 s.",
-      "6/8 için payda 8: t<sub>vuruş</sub> = (60/120)·(4/8) = 0,25 s. Pay 6 olduğundan t<sub>ölçü</sub> = 6·0,25 = 1,50 s.",
-      "Aynı BPM'de payda iki katına çıkınca sekizlik vuruş yarı süreye iner; pay artınca ölçüde daha çok vuruş taşınır ama her vuruş kısa olduğu için toplam ölçü 2,00 s'den 1,50 s'ye düşer.",
-      "Sayfada dene: Ölçü sekmesinde tempo 120, pay 4, payda 4 iken ölçü 2,00 s gösterilir. Payı 6, paydayı 8 yap: vuruş 0,25 s, ölçü 1,50 s olmalıdır.",
+      "6/8 için payda 8: t<sub>sekizlik</sub> = (60/120)·(4/8) = 0,25 s. Pay 6 olduğundan t<sub>ölçü</sub> = 6·0,25 = 1,50 s.",
+      "Metronomun referansı dörtlük olarak kalır. 6/8’i yaygın 3 + 3 gruplamasıyla sayarsan her ana vuruş üç sekizlik, yani 0,75 s sürer. İki ana vuruş da altı sekizlik de aynı ölçü süresini verir.",
+      "Sayfada dene: Ölçü sekmesinde tempo 120, pay 4, payda 4 iken ölçü 2,00 s gösterilir. Payı 6, paydayı 8 yap: sekizlik 0,25 s, ölçü 1,50 s olmalıdır.",
     ],
     result:
-      "120 BPM'de 4/4 ölçüsü 2,00 s, 6/8 ölçüsü 1,50 s sürer; payda 8 olduğunda vuruş süresi dörtlük vuruşun yarısı kadar kısalır.",
+      "Dörtlük nota dakikada 120 kez vuruluyorsa dörtlük 0,50 s, sekizlik 0,25 s sürer. 4/4 ölçüsünde dört dörtlük 2 s, 6/8 ölçüsünde altı sekizlik 1,50 s eder. Ancak bir müzisyen “120” ile noktalı dörtlüğü kastediyorsa 6/8’in iki ana vuruşu toplam 1 s sürer. Bu yüzden tempo sayısının yanında nota birimini de okumak gerekir.",
   },
   misconceptions: [
     {
       myth: "BPM her zaman sekizlik veya her zaman dörtlük demektir.",
       truth:
-        "Bu sayfada BPM açıkça dörtlük başına dakikadaki vuruş sayısıdır; vuruş süresi paydayla ölçeklenir. Payda 8 seçildiğinde aynı BPM'de her vuruş yarı uzunlukta sayılır. Karışıklık, metronomun kadranını ile notanın paydasını birbirine karıştırmaktan gelir.",
+        "Atölyede metronom işareti dörtlük notaya bağlıdır. Payda 8 olduğunda kutularda dörtlüğün yarısı kadar süren sekizlikler görülür. Ana vuruşun süresi bu alt bölümlerin nasıl gruplandığına bağlıdır.",
     },
     {
       myth: "9/8 yazıldıysa parça zaten aksaktır.",
@@ -129,18 +129,18 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
     },
   ],
   glossary: [
-    { term: "Zaman imzası", definition: "Paydaki vuruş sayısı ve vuruşu taşıyan nota değerini gösteren ölçü yazısı; örneğin 4/4 dört dörtlük vuruş." },
-    { term: "BPM", definition: "Dakikadaki vuruş sayısı; bu sayfada dörtlük vuruş başına tanımlı metronom gösterimi." },
-    { term: "Vuruş", definition: "Ölçü içinde eşit süreli birim; modelde her vuruş aynı uzunlukta sayılır." },
+    { term: "Zaman imzası", definition: "Bir ölçünün hangi nota değeriyle ve kaç birimle yazıldığını gösterir. 6/8 altı sekizlik süre içerir ve iki ana vuruşta sayılabilir." },
+    { term: "BPM", definition: "Dakikadaki vuruş sayısı. Tempo işaretinin yanındaki nota, sayılan vuruşun süresini belirtir. Atölyede bu nota dörtlüktür." },
+    { term: "Vuruş", definition: "Müzikte düzenli olarak hissedilen zaman adımı. Bileşik ölçüde bir ana vuruş birden çok alt bölüm içerebilir." },
     { term: "Aksak 9/8", definition: "Dokuz sekizlik toplamında en az bir 3'lü grup olan ve 3+3+3 düzeni olmayan gruplama." },
     { term: "Düz 9/8", definition: "3+3+3 eşit gruplarıyla okunan dokuz sekizlik; bu sayfada aksak sayılmaz." },
     { term: "Poliritmi", definition: "Aynı vuruş ızgarasında farklı periyotlarla tekrarlanan iki nabız katmanı." },
-    { term: "En küçük ortak kat (LCM)", definition: "İki sayıyı birden bölen en küçük pozitif tam sayı; poliritmide birlikte vuruş periyodu." },
+    { term: "En küçük ortak kat (LCM)", definition: "İki sayının da tam katı olan en küçük pozitif tam sayı. Örneğin 4 ve 6 için bu sayı 12’dir." },
   ],
   bridge: {
     heading: "Üniversiteye köprü",
     body: [
-      "Ölçü hesabı <strong>müzik kuramı</strong> ve <strong>akustik</strong> derslerinde tempo işaretleri, bileşik ölçü ve hemiolia ile derinleşir; buradaki eşit vuruş modeli giriş seviyesidir. <strong>Sayılar kuramı</strong> ve <strong>ayan aritmetiği</strong> derslerinde LCM ve EBOB, periyodik olayların kesişimini tanımlar; poliritm tuvali bu kavramın somut bir zaman çizelgesidir. <strong>Etno-müzikoloji</strong> ve Türk halk müziği araştırmalarında 9/8 gruplamaları bölge ve usle göre listelenir; sayfadaki etiket öğretim amaçlıdır, tek otorite değildir.",
+      "Ölçü hesabı <strong>müzik kuramı</strong> ve <strong>akustik</strong> derslerinde tempo işaretleri, bileşik ölçü ve hemiolia ile derinleşir; buradaki eşit vuruş modeli giriş seviyesidir. <strong>Sayılar kuramı</strong> ve <strong>modüler aritmetik</strong> derslerinde LCM ve EBOB, periyodik olayların kesişimini tanımlar; poliritm tuvali bu kavramın somut bir zaman çizelgesidir. <strong>Etno-müzikoloji</strong> ve Türk halk müziği araştırmalarında 9/8 gruplamaları bölge ve usle göre listelenir; sayfadaki etiket öğretim amaçlıdır, tek otorite değildir.",
       "<strong>Film ve medya</strong> bölümlerinde montaj ritmi ve müzik döngüsü birlikte okunur; kesim süreleri de bir tür ölçü gibi modellenebilir. <strong>Bilgisayar müziği</strong> ve <strong>ses programlama</strong> derslerinde BPM doğrudan örnekleme saatine çevrilir: vuruş süresi saniyeden örnek sayısına ölçeklenir; Web Audio ile tıklama zamanlaması aynı matematiği kullanır.",
     ],
     topics: ["Müzik kuramında tempo ve ölçü", "Modüler aritmetik ve periyot", "Türk müziğinde 9/8 yorumları", "Film montajı ve ritim", "Zamanlamada örnek saati"],
@@ -172,11 +172,11 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
     { href: "sinemada-ses-ve-film-muzigi.html", title: "Sinemada Ses ve Film Müziği", why: "Görüntü kesim ritmi ile müzik ölçüsünün sahne yapısında nasıl kilitlendiğini incele." },
   ],
   sources: [
-    { title: "Wikipedia · Time signature", url: "https://en.wikipedia.org/wiki/Time_signature", note: "Zaman imzası, pay-paya anlamı ve yaygın ölçü türleri (İngilizce)." },
+    { title: "Wikipedia · Time signature", url: "https://en.wikipedia.org/wiki/Time_signature", note: "Zaman imzası, pay ve paydanın anlamı ve yaygın ölçü türleri (İngilizce)." },
     { title: "Wikipedia · Polyrhythm", url: "https://en.wikipedia.org/wiki/Polyrhythm", note: "Poliritm tanımı, 3:2 örneği ve kültürel bağlam özeti (İngilizce)." },
     { title: "Britannica · Metre (music)", url: "https://www.britannica.com/art/meter-music", note: "Ölçü ve vurgu kavramlarının genel müzik kuramı çerçevesi (İngilizce)." },
     { title: "Met Museum · Metronome koleksiyonu", url: "https://www.metmuseum.org/art/collection/search?q=metronome", note: "Tarihsel metronom örnekleri ve tempo ölçümünün çalgı kültürüyle ilişkisi (İngilizce)." },
-    { title: "Project Gutenberg · W. S. B. Mathews, How to Understand Music (1880)", url: "https://www.gutenberg.org/ebooks/4939", note: "19. yüzyıl öğretim dilinde ölçü ve tempo anlatımı; kamu malı metin (İngilizce)." },
+    { title: "W. S. B. Mathews · How to Understand Music (1881)", url: "https://archive.org/details/howtounderstandm00math", note: "19. yüzyıl öğretim dilinde ölçü ve tempo anlatımı; kamu malı metin (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

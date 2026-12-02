@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["derleyici-ve-yorumlayicilar"] = {
   level: "Lise–Lisans",
   minutes: 45,
   tagline: "Küçük bir dilde yazdığın program gözünün önünde tokenlara, ağaca, ara koda ve bytecode'a dönüşür; dört ayrı yürütücü aynı sonucu bulup bulmadığını komut komut sayarak gösterir.",
-  hook: "1952'de Grace Hopper, bilgisayarın kendi programını yazmasını sağlayan bir yazılım yaptı ve adına 'compiler' dedi. Kendi anlatımına göre kimse ona elini sürmedi: bilgisayarlar yalnızca aritmetik yapabilirdi, program yazamazdı. Bugün telefonundaki her uygulama o fikrin torunu. Peki <code>x = a + b * 3</code> yazdığında makine çarpmayı toplamadan önce yapacağını nereden biliyor?",
+  hook: "Bir hesap makinesine <code>2 + 4 * 3</code> yazdığında sonuç 14 çıkar. Makine soldaki toplamayı neden önce yapmadı? Derleyici metni işlemler arasındaki bağı gösteren bir ağaca dönüştürür. Bir dalın nereye bağlandığının sonucu nasıl değiştirdiğini çizimde izle.",
   bigIdea: "Program bir metindir; derleyici o metni önce <strong>tokenlara</strong>, sonra bir <strong>ağaca</strong>, sonra makine komutlarına çevirir ve bu çeviriyi bir kez yapar. Yorumlayıcı aynı yolu her çalıştırmada baştan yürür; JIT ise ikisini birleştirir: önce yorumla, sık çalışan kısmı derle.",
   story: [
     "1950'lerin başında programlamak, işlemcinin her komutunu sayı olarak elle yazmak demekti. Grace Hopper 1952'de UNIVAC için <strong>A-0</strong> adını verdiği sistemi yaptı: hazır alt programları bir araya toplayıp (İngilizce <em>compile</em>, 'derlemek') çalışır bir program üreten bir yazılım. Bugünkü anlamda derleyiciden çok bir yükleyici-bağlayıcıydı ama adı kaldı. Asıl kırılma 1954–1957 arasında IBM'de yaşandı: John Backus'ın ekibi, matematik formüllerine benzeyen bir dili, <strong>FORTRAN</strong>'ı, IBM 704 için makine koduna çeviren derleyiciyi Nisan 1957'de teslim etti. Daha dar kapsamlı öncüleri vardı (Manchester'da Alick Glennie'nin 1952 tarihli Autocode'u gibi), ama genellikle ilk eksiksiz ve ilk iyileştirme yapan derleyici sayılan odur. Dönemin programcıları alaycıydı; makinenin ürettiği kodun elle yazılmış koddan yavaş olacağına kesin gözüyle bakılıyordu. Backus ekibinin asıl emeği bu yüzden çeviriye değil, <em>iyileştirmeye</em> gitti: Backus'ın kendi anlatımına göre derleyici, programın hangi bölümünün ne sıklıkta çalışacağını kestirmek için akışın rastgele sayılarla bir benzetimini bile yapıyor, az sayıdaki indis yazmacını buna göre paylaştırıyordu. Çıkan kod, deneyimli programcıların elle yazdığıyla yarışıyordu; FORTRAN'ın tutmasının nedeni buydu.",
@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["derleyici-ve-yorumlayicilar"] = {
       "<strong>Yürütülen komut.</strong> Döngü k kez dönerse koşul k + 1 kez sınanır: 4 + 4(k + 1) + 9k + 3 = 13k + 11. Öklid adımları 1071 mod 462 = 147, 462 mod 147 = 21, 147 mod 21 = 0; yani k = 3 ve toplam 13 · 3 + 11 = 50 komut, çıktı 21. 04 sekmesi '50 · 50 komut' yazar; notundaki döküm 23 yaprak + 7 işleç + 11 atama + 1 print + 4 sınama + 3 atlama + 1 bitiş = 50.",
       "<strong>Yığın.</strong> Her ifade en çok iki işlenenlidir ve sağ çocuk yapraktır: ikili düğüm için gereken yer en çok(sol, 1 + sağ) = en çok(1, 2) = 2 gözdür. Atama ve print tepeyi geri aldığı için deyimler arasında yığın boşalır; ölçülen ve üst sınır '2 · 2' çıkar."
     ],
-    result: "20 düğüm, 20 komut, 47 bayt, 50 yürütülen komut, 2 yığın gözü. Ölçekleme de formülden okunur: aynı programı ardışık iki Fibonacci sayısıyla, a = 89 ve b = 55 ile çalıştırırsan Öklid algoritması 9 adım atar ve makine 13 · 9 + 11 = 128 komut yürütür; kodun uzunluğu yine 20 komuttur. Kodun boyutu programın metnine, yürütülen komut sayısı ise girdiye bağlıdır. Bu sayılar sayfanın öğretim makinesi içindir; gerçek bir işlemcide ya da başka bir sanal makinede komut kümesi ve bayt düzeni farklı olur."
+    result: "Derleyici burada 20 ağaç düğümünden 20 komutluk, 47 baytlık bir program üretir. Aynı komuta döngüde yeniden gelindiği için yürütme sayacı 50’yi gösterir. Yığın en çok iki göz kullanır. Girdiyi 89 ve 55 yapınca program yine 47 bayttır, yürütülen komut sayısı ise 128’e çıkar. Dosyanın boyutunu ve çalışmanın uzunluğunu iki ayrı sayaçta izle."
   },
   misconceptions: [
     {
@@ -251,5 +251,5 @@ window.ACELYA_DIGEST["derleyici-ve-yorumlayicilar"] = {
       note: "Türkçe terimler ve genel bakış; sayfadaki İngilizce terimlerin karşılıkları için."
     }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

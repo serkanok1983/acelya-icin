@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
       "Aynı sabit eşleme P'ye uygulanırsa yol ters yönde izlenir ve G döner. Bunun bütün harfler için nedeni F²=P⁻¹U²P=I'dır; yalnız bir başarılı örneğe dayanmıyoruz.",
       "Mesaj ve yol sekmesinde Mesajı sıfırla, yalnız sağ Pencere'yi Z yap: başlangıç AAZ. Giriş metni G olduğunda önce AAZ→AAA adımı, ardından G→P olur. Başlangıç AAA seçmek farklı, AAB elektrik durumu kullanır.",
     ],
-    result: "Sabit AAA durumunda G↔P. Aynı elektrik deneyi gerçek tuş işleminde AAZ başlangıcından yapılır; adımı atlamak ile başlangıcı bir önceki duruma almak farklı uygulamalardır.",
+    result: "Rotorlar sabitken G girişi P’yi, P girişi G’yi yakar. Gidiş ve dönüşü aynı kablolama durumunda karşılaştırmak bu eşleşmeyi görünür kılar. Mesaj sekmesindeyse tuş vuruşu önce rotoru ilerletir. Bu yüzden sabit AAA durumuyla aynı eşlemeyi görmek için başlangıç penceresini AAZ seçmek gerekir.",
   },
   misconceptions: [
     { myth: "Enigma'da çözmek için rotorları geriye çevirmek gerekir.", truth: "Aynı ayar ve başlangıç kurulur, şifreli A–Z harfleri aynı ileri adım kuralıyla işlenir. Her karşılaşılan sabit eşleme kendi tersidir; mekanik adımı ters yürütmek gerekmez." },
@@ -134,5 +134,5 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
     { title: "Tony Sale · A detailed working through", url: "https://www.codesandciphers.org.uk/enigma/example1.htm", note: "Sabit AAA elektrik durumunda G↔P, ara kablo yolu ve 13 çift. Son teknik not gerçek ilk tuş için AAZ başlangıcını ayırır." },
     { title: "Science Museum · Breaking Enigma", url: "https://blog.sciencemuseum.org.uk/breaking-enigma-a-story-of-european-co-operation/", note: "Elizabeth Bruton'ın müze araştırması: Polonya, Fransa ve Britanya katkıları, Temmuz 1939 paylaşımı; tek kişilik başarı anlatısından ayrılır." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

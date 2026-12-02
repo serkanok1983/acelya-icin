@@ -72,13 +72,13 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   ],
   "worked": {
     "title": "Wertheimer · Yakınlık",
-    "prompt": "● ●    ● ●    ● ●\nAralık dizisi: 1, 4, 1, 4, 1 Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "● ●    ● ●    ● ●\nAralıklar soldan sağa 1, 4, 1, 4, 1 birim. Altı noktayı nasıl grupluyorsun? Hepsini aynı uzaklığa getirince hangi görsel ipucunu kaybedersin?",
     "steps": [
       "Atölyede ‘Wertheimer · Yakınlık’ seçeneğini aç ve vurguyu belirle.",
       "Altı işareti koruyup aralıkları eşitle. Gruplama değişirse aralık bilgisinin katkısını sınamış olursun. Bu gösterimde iç boşluk bir, çiftler arası dört birimdir.",
       "Dizilimden mutlaka üç grup algılanacağı sonucu çıkmaz. Bakış yönü, görev ve daha önce verilen örnekler raporu değiştirebilir."
     ],
-    "result": "Birbirine yakın aynı biçimli işaretler çiftler halinde gruplanabilir. Altı işaret ayrı ayrı dururken, aralığın düzeni yeni bir birlik algısı verir."
+    "result": "Aralıklar 1, 4, 1, 4, 1 olduğunda her dar aralık iki noktayı birbirine bağlar ve üç çift seçilir. Altı noktayı yerinde sayıp aralıkları eşitlediğinde çiftleri ayıran ipucu kaybolur. Değişen, nokta sayısı değil noktalar arasındaki uzaklık düzenidir."
   },
   "misconceptions": [
     {
@@ -185,5 +185,5 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
       "note": "Algısal örgütlenme programına birincil metin."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

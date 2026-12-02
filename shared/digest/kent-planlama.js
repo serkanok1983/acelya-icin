@@ -68,13 +68,13 @@ window.ACELYA_DIGEST["kent-planlama"] = {
   ],
   "worked": {
     "title": "Eşikte nüfusu topla",
-    "prompt": "Köprü var ve eşik 11 dakika. Batı 600, Doğu 400 kişi. Bu eşikte kaç kişi okula erişir?",
+    "prompt": "Batı mahallesinde 600, doğu mahallesinde 400 kişi yaşıyor. Köprü açıkken okula en çok 11 dakikada yürüyebilen nüfusun payı nedir? Eşiği bir dakika kısaltınca hangi mahalle hesabın dışında kalır?",
     "steps": [
       "Batı–Meydan 6 ve Meydan–Okul 5 dakika. Toplam 11 dakika.",
       "Doğu köprüyle doğrudan 5 dakikada ulaşır.",
       "Her iki süre de 11 veya altında. 600 + 400 = 1000."
     ],
-    "result": "Okula erişen nüfus 1000 kişi, yani % 100."
+    "result": "Batı’daki 600 kişi 11 dakikalık yoldan, doğudaki 400 kişi köprü üzerinden 5 dakikada okula ulaşır. Eşik “en çok 11 dakika” olduğunda iki mahalle de sayılır ve erişim %100’dür. Eşiği 10 dakikaya çekersen köprü yerinde kalsa bile yalnız doğu mahallesi sayılır. Yeni oran 400/1.000 = %40’tır."
   },
   "misconceptions": [
     {
@@ -174,5 +174,5 @@ window.ACELYA_DIGEST["kent-planlama"] = {
       "note": "Planlama ölçeği, kamusal katılım ve kapsayıcılık."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

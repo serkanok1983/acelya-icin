@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["ideal-gaz"] = {
       "Çarpışma sıklığı ν = ⟨v⟩/λ = 475 m/s ÷ 6.7 × 10⁻⁸ m ≈ 7.1 × 10⁹ s⁻¹; çarpışmalar arası süre τ ≈ 0.14 ns = 140 ps. Bir saniyede molekül 475 m yol alır ama yedi milyar kez yön değiştirir; rastgele yürüyüşte net uzaklık yalnızca √N·λ ≈ 8.4 × 10⁴ × 67 nm ≈ 6 mm mertebesindedir. Uzaklık zamanın karekökü ile büyüdüğü için bu yürüyüşle 5 metrelik bir odayı geçmek günler sürerdi.",
     ],
     result:
-      "Bir litrede 2.5 × 10²² molekül var; her biri ortalama 67 nm (180 çap) yolda bir, saniyede yedi milyar kez çarpışır. Sayfanın varsayılan düz gazında ise molekül yalnızca 18 çap (λ ≈ 6.1 nm) gidip çarpışır, havadakinin onda biri; ideal yasadan %3'lük sapma bu kalabalıktan gelir. Buys Ballot'un sorusunun son kısmı da çözülür: zikzaklar kokuyu gerçekten yavaşlatır, ama onu odada dakikalar içinde taşıyan havanın kendi akımlarıdır.",
+      "Oda koşullarında bir litre havada yaklaşık 2,5 × 10²² molekül vardır. Ortalama serbest yol 67 nm, yaklaşık 180 molekül çapıdır. Ekrandaki iki boyutlu gazda aynı karşılaştırma yaklaşık 18 çap verir. Yoğunluğu yorumlamak için ekrandaki uzaklıkları doğrudan havadakilere eşitlemek yerine her uzaklığı kendi parçacık çapına böl.",
   },
   misconceptions: [
     {
@@ -200,5 +200,5 @@ window.ACELYA_DIGEST["ideal-gaz"] = {
     { title: "PhET · Gazların Özellikleri", url: "https://phet.colorado.edu/tr/simulations/gas-properties", note: "Basıncı atmosfer biriminde gösteren, hız histogramlı bir başka gaz simülasyonu; ölçümlerini bu sayfanın düz gazıyla karşılaştır." },
     { title: "HyperPhysics · Kinetic Temperature", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Kinetic/kintem.html", note: "Kinetik sıcaklık, rms hız ve Maxwell hız dağılımı için kısa formüller ve bir hız hesaplayıcı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

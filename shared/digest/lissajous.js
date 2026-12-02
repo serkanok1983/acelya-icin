@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["lissajous"] = {
       "Yaklaşık kayma 3 rad/s · 2.08×10⁻⁵ · 200 s = 0.01248 rad'dır. Durum satırı tam hesabı 0.0125 rad yazar. Hücre kenarı 2/64 = 0.03125 m olduğundan yol yaklaşık 0.40 hücre kayar. Kaplama 16.46 %'ye çıkar (+1.42 puan). RK4'te kayma 3.2×10⁻⁶ rad olur ve kaplama 15.04 %'te kalır.",
     ],
     result:
-      "Varsayılan eğri 6.283185 s'de kapanır: 90°'de 6, 4 ve 7; 45°'de 3, 2 ve 1. Aynı 3:2 yaylarda da kurulur, tam yörünge %15.04'te durur. h = 0.01 s'lik Verlet 200 s'de oranı 1.500031'e kaydırır, fazı 0.0125 rad yürütür ve kaplamayı %16.46'ya çıkarır.",
+      "Periyot her iki fazda 2π ≈ 6,283 saniyedir. 90° fazda 6 dikey ve 4 yatay değme ile 7 kesişme görülür. 45° fazda aynı sayaçlar 3, 2 ve 1 olur. Sayısal yay modelinde h = 0,01 s ile 200 saniye sonunda faz 0,0125 radyan kayar. Izgarada boyanan payın %15,04’ten %16,46’ya çıkması bu küçük kaymanın zamanla birikmesini görünür kılar.",
   },
   misconceptions: [
     {
@@ -222,5 +222,5 @@ window.ACELYA_DIGEST["lissajous"] = {
       note: "İki kanallı Lissajous karşılaştırması: bilinen bir frekansa karşı oran ve faz okumak (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

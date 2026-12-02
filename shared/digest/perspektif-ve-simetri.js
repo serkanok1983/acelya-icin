@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
       "Sayfada dene: 01 · Kaçış noktaları sekmesinde <strong>Kutunun yatay dönüşü</strong>'nü kaydırıcının en yakın değeri 34°'ye getir. K1 x = 1,483 ve K2 x = −0,675 okunur (d birimiyle); 30 cm ile çarpınca 44,5 cm ve 20,2 cm, çarpım −1,0000 d². Üç noktalı'da eğim 20° için çarpım −1,1325 d².",
     ],
     result:
-      "Göz resimden 30 cm uzakta, dolap yaklaşık 33,7° dönmüş; karo köşegenleri asıl noktanın 6 cm sağında ve 150 cm solunda birleşir. İki kaçış noktası ve yatay bir ufuk, bakış uzaklığını tek başına belirler.",
+      "Dik kenarların kaçış noktaları asıl noktanın iki yanında 45 cm ve 20 cm uzaklıktadır. Yatay bakış varsayımında göz uzaklığı bu ikisinin geometrik ortalaması olan 30 cm’dir. Yaklaşık 33,7° dönüşle karoların köşegenleri 6 cm sağda ve 150 cm solda birleşir. Bu hesabı başka bir resme taşımadan önce kenarların dikliğini ve asıl noktanın yerini bilmek gerekir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
     { title: "Wikipedia · Wallpaper group", url: "https://en.wikipedia.org/wiki/Wallpaper_group", note: "17 grubun kristalografik ve orbifold adları, kristalografik kısıtlama, Fedorov (1891) ve Pólya (1924); her grup için örnek desenler (İngilizce)." },
     { title: "Wikipedia · Islamic geometric patterns", url: "https://en.wikipedia.org/wiki/Islamic_geometric_patterns", note: "Desenlerin tarihi, Hankin'in değen çokgenleri, girih karoları ve Lu–Steinhardt önerisi, Elhamra sayımları üzerine not (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

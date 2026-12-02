@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["enzim-kinetigi"] = {
       "(e) [E]₀ = 10 µM'de ε = 10/600 ≈ 0.0167, MM formülü 2.500 µM/s. Toplam QSSA: b = [E]₀ + K<sub>M</sub> + [S]₀ = 610 µM, [ES] = 2·10·300/(610 + √(610² − 4·10·300)) ≈ 4.958 µM, v ≈ 2.479 µM/s. Sayfa 2.468 µM/s ölçer: MM'den −1.27 %, toplam QSSA'dan −0.44 %; durum \"Sınırda\".",
     ],
     result:
-      "k<sub>cat</sub>/K<sub>M</sub> ≈ 1.67×10³ M⁻¹s⁻¹; V<sub>max</sub> = 0.50 µM/s, v₀ = 0.25 µM/s; ε ≈ 1.7×10⁻³, τ ≈ 0.167 s; yarılanma ≈ 11.93 min. Enzimi on katına çıkarmak hızı on katına çıkarır, ama formülün hatasını da yaklaşık on kat büyütür: hata ε ile ölçeklenir.",
+      "Örnekte en yüksek hız 0,50 µM/s, başlangıç hızı 0,25 µM/s’dir. İkincisinin ilkinin yarısı olması, verilen koşullarda substrat derişiminin K<sub>M</sub>’ye eşit olmasıyla uyumludur. Hızın birimi derişim/zamandır. Grafikte tek bir noktadaki ürün miktarını okumak yerine başlangıçtaki eğime bakmak gerekir.",
   },
   misconceptions: [
     {
@@ -280,5 +280,5 @@ window.ACELYA_DIGEST["enzim-kinetigi"] = {
       note: "Menten'in eğitimi, Berlin yılları, Pittsburgh'daki kariyeri ve histokimyaya katkıları.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

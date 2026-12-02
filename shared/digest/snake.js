@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["snake"] = {
   tagline:
     "1976'da bir oyun salonunda doğdu, yirmi yıl sonra yüz milyonlarca cebe girdi. Kuyruğunu kovalayan yılanın altında 1600 köşeli bir çizge, bir kuyruk veri yapısı ve her kareden tam bir kez geçen bir tur var.",
   hook:
-    "Bu sayfadaki yılan, skor 40'a ulaşana kadar ölemez: ne kadar beceriksizce oynarsan oyna, dört karelik bir yılanın kendine çarpması geometrik olarak imkânsızdır. Öbür uçta, hiç düşünmeden uygulanan tek bir rota 1600 karenin tamamını doldurur. İkisinin arasında kalan her şey stratejidir.",
+    "Yem başının bir kare solunda ama sen tahtanın sol kenarındasın. Bu oyunda kenardan çıkınca karşı taraftan girersin. Yeme ulaşmak için tahtayı boydan boya geçmek mi, öbür kenardan dönmek mi daha kısa? Yılan uzadıkça kendi gövdesi bu cevabı nasıl değiştirebilir?",
   bigIdea:
     "Yılan, 1600 köşeli bir <strong>çizge</strong>de yürüyen bir <strong>kuyruk</strong>tur: baş her adımda komşu bir kareye girer, kuyruğun ucu bir kare boşaltır; oyunun bütün zorluğu bu yürüyüşün kendi son L adımıyla kesişmemesini sağlamaktır.",
   story: [
@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["snake"] = {
       "(c) 10 yem × 20 adım = 200 adım. Kodun 120 ms'lik adımıyla 200 × 0.12 = 24 s; 60 Hz'lik ekranda adım 133 ms'ye yuvarlandığı için 200 × 0.133 ≈ 27 s.",
     ],
     result:
-      "Yem ortalama 20 kare ötededir (standart sapma yaklaşık 8 kare); duvarlı tahtada 26.7 olurdu. En kısa yoldan giden oyuncu ilk 100 puanı yarım dakikanın altında toplar. Aynı işi Hamilton turu yaklaşık 8000 adımda, 60 Hz'lik ekranda 18 dakikada yapar.",
+      "Yemin yalnız başın karesine düşemediği sade modelde sarmal tahtadaki ortalama uzaklık 20 × 1.600/1.599 ≈ 20,01 adımdır. Duvarlı tahtada yaklaşık 26,7 adım gerekir. On yem için 200 adımlık kestirim, her hedefe en kısa yolun açık olduğunu varsayar. Oyunda yem gövdeye de düşmez ve gövde bazı yolları kapatabilir. Bir koşunun kronometresi bu yüzden hesapla bire bir aynı çıkmayabilir.",
   },
   misconceptions: [
     {
@@ -217,5 +217,5 @@ window.ACELYA_DIGEST["snake"] = {
     { title: "NIST · Dictionary of Algorithms and Data Structures: queue", url: "https://xlinux.nist.gov/dads/HTML/queue.html", note: "İlk giren ilk çıkar yapısının kısa ve kesin tanımı." },
     { title: "MathWorld · Hamiltonian Cycle", url: "https://mathworld.wolfram.com/HamiltonianCycle.html", note: "Hamilton döngüsünün tanımı, bilinen sonuçlar ve problemin zorluğu üzerine kaynakça." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

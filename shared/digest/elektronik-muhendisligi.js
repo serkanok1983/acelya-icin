@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["elektronik-muhendisligi"] = {
       "Diyodun yükünü gör, sonra köprüye geç: bir periyotta yüke giden 9.071 mA × 20 ms ≈ 181 µC'luk yük, kondansatöre yalnızca kısa dolma aralığında girebilir; sayfa diyot tepe akımını 320.0 mA, ortalama yük akımının 35.28 katı ölçer. <strong>Devre</strong> menüsünden <strong>Tam dalga (köprü, dört diyot)</strong> seçilirse kondansatör periyotta iki kez dolar (m = 2) ama akım yolunda iki diyot vardır: V<sub>tepe</sub> ≈ 10.0 − 1.4 = 8.600 V, ΔV ≈ 8.600 mA / (2 × 50 Hz × 470 µF) = 183.0 mV. Sayfa 155.4 mV ölçer; diyot tepe akımı 139.6 mA'e iner.",
     ],
     result:
-      "470 µF yeterlidir: el formülü 395.7 mV, benzetim 361.0 mV verir. Köprü dalgalanmayı yarıdan fazla azaltır (155.4 mV) ama çıkıştan bir diyot düşümü daha götürür. Diyot tepe akımındaki 320.0 mA gerçek bir devre için üst sınırdır: sayfanın kaynağı iç dirençsizdir, gerçek bir transformatörün sargı direnci ve kaçak endüktansı bu darbeyi yayar ve alçaltır.",
+      "Bu modelde 470 µF ile yarım dalga doğrultucunun dalgalanması yaklaşık hesapta 395,7 mV, benzetimde 361,0 mV olur. İkisi de 400 mV hedefinin altındadır. Köprü düzeninde kondansatör her yarım periyotta yeniden dolduğu için dalgalanma 155,4 mV’a iner. Sayfada okunan tepe akımı, modeldeki ideal gerilim kaynağına ve diyot varsayımına bağlıdır.",
   },
   misconceptions: [
     {
@@ -207,5 +207,5 @@ window.ACELYA_DIGEST["elektronik-muhendisligi"] = {
     { title: "Wikipedia · Operational amplifier", url: "https://en.wikipedia.org/wiki/Operational_amplifier", note: "Altın kurallar, eviren/evirmeyen devreler, sonlu kazanç ve bant genişliği, 741'in tarihi ve gerçek op-amp sınırları (İngilizce)." },
     { title: "MIT OpenCourseWare · 6.002 Circuits and Electronics", url: "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/", note: "Lisans düzeyinde devre ve elektronik dersi: doğrusal olmayan elemanlar, yükselteçler ve küçük sinyal modeli, birinci ve ikinci dereceden devreler, frekans bölgesi; video dersler ve problem setleri (İngilizce; dersin transistörü MOSFET'tir)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

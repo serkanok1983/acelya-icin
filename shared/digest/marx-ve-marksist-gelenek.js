@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["marx-ve-marksist-gelenek"] = {
       "Toplam günü 4 + 4 = 8 saat hesapla.",
       "4 ÷ 4 ile 4 ÷ 8 oranlarını ayrı ayrı yüzdeye çevir."
     ],
-    "result": "Artı-değer oranı yüzde 100, gün içindeki pay yüzde 50 olur."
+    "result": "Dört saat artı emeği dört saat gerekli emeğe bölersen oran %100’dür. Aynı dört saati sekiz saatlik iş gününe bölersen %50 bulursun. Pay aynı kalırken paydanın değişmesi, iki oranın neden çelişmediğini açıklar."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["marx-ve-marksist-gelenek"] = {
       "note": "Hapishane Defterleri ve hegemonya."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["programlamaya-giris"] = {
       "Sıra ters verilirse, <code>ebob(105, 252)</code> için ilk tur 105 % 252 = 105 hesaplar ve yalnız iki sayının yerini değiştirir: a = 252, b = 105. Sonra aynı üç tur gelir. Fazladan bir tur 4 adım daha demektir: program 19 adımda biter ve yine 21 yazar.",
     ],
     result:
-      "ebob(252, 105) = 21 (252 = 21 · 12, 105 = 21 · 5); program 15 adımda biter, ters sırayla çağrılınca bir tur fazla dönerek 19 adımda.",
+      "Kalanlar sırayla 42, 21 ve 0 olur. Son sıfırdan önceki değer 21, hem 252’yi hem 105’i böler. Girdilerin yerlerini değiştirirsen ilk kalan 105 olur ve özgün başlangıç çiftine bir tur sonra dönersin. Bu yüzden sonuç değişmez, yürütülen adım sayısı artar.",
   },
   misconceptions: [
     {
@@ -250,5 +250,5 @@ window.ACELYA_DIGEST["programlamaya-giris"] = {
       note: "Bir eksik ve çit direği hataları; erken bir anlatımın Vitruvius'un <em>De Architectura</em>'sında (III. kitap) bulunduğu.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

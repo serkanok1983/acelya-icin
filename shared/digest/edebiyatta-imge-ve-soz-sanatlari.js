@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
   ],
   "worked": {
     "title": "İmge ve benzetme",
-    "prompt": "Tuz, camın üzerinde ince bir kabuk gibi çatladı. Fenerin kolunda su birikmişti. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Tuz, camın üzerinde ince bir kabuk gibi çatladı. Fenerin kolunda su birikmişti. İlk cümleden “kabuk gibi” sözünü çıkar ve iki sürümü sesli oku. Hangi duyusal ayrıntı değişiyor?",
     "steps": [
       "Atölyede ‘İmge ve benzetme’ seçeneğini aç ve vurguyu belirle.",
       "Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır.",
       "Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir."
     ],
-    "result": "Duyusal imge görme ve dokunma alanını açar. ‘Gibi’ benzerliğin açıkça kurulmasına yardım eder."
+    "result": "“Kabuk gibi” sözü tuzun camda yalnızca beyaz göründüğünü söylemez. “Çatladı” fiiliyle birleşince parmak altında kırılabilecek ince bir yüzey düşündürür. Benzetmeyi kaldırınca çatlama kalır, o kırılgan yüzeyi kuran bağlantı zayıflar."
   },
   "misconceptions": [
     {
@@ -189,5 +189,5 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
       "note": "Söz ve bağlam arasındaki gerilim."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

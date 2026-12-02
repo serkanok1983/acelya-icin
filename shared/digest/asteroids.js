@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["asteroids"] = {
       "Konum: üst kenardan çıkış için merkezin kenarı 15 px aşması gerekir, yani 285 + 15 = 300 px yol. İtişin son karesinde gemi 305 px ile tam bu eşiği geçer ve alt kenarın 15 px altına (y = 585) alınır. Oradan 419 px kayarak y ≈ 585 − 419 = 166'ya tırmanır.",
     ],
     result:
-      "Bırakma hızı 300 px/s; itişte 305 px, kayarak 419 px, toplam 724 px (sürekli modelde 300 + 429 = 729 px). Gemi bir kez üst kenardan çıkıp alttan girer ve ekranın üst üçte birinde, y ≈ 166 dolayında durur. Kaymanın yarısı ilk saniyede biter.",
+      "Tuş bırakıldığında hız 300 px/s olur. Kare kare hesapta itiş sırasında 305, kayarken yaklaşık 419 piksel yol alınır. Sürekli modelde aynı iki mesafe 300 ve yaklaşık 429 pikseldir. Ekran üst kenardan alt kenara sardığı için geminin son y koordinatı yaklaşık 166’dır. Katettiği yaklaşık 724 pikseli doğrudan bir ekran koordinatı olarak okuyamazsın.",
   },
   misconceptions: [
     {
@@ -203,5 +203,5 @@ window.ACELYA_DIGEST["asteroids"] = {
     { title: "Wikipedia · Torus", url: "https://en.wikipedia.org/wiki/Torus", note: "Karenin kenarlarını yapıştırarak kurulan düz torus ve topolojisi (İngilizce)." },
     { title: "NASA Science · Asteroid Facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/", note: "Gerçek asteroitler: ana kuşak, boyutlar ve toplam kütlenin Ay'ınkinden az oluşu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

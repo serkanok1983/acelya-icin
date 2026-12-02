@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["taylor-serisi"] = {
   tagline:
     "Bir fonksiyonun tek noktadaki türevleri, onu o noktanın çevresinde taklit eden bir polinom kurar. Ne kadar uzağa kadar? Hatayı Lagrange kalanı, menzili karmaşık düzlemdeki tekillikler belirler.",
   hook:
-    "x = 1.2'de 1/(1 + x²) yaklaşık 0.41'dir; aynı fonksiyonun 0'daki türevlerinden kurulan seriyi 60. dereceye kadar toplarsan yaklaşık 33 255 bulursun ve terim ekledikçe sonuç daha da kaçar. Fonksiyon gerçel eksenin hiçbir yerinde kopmaz, köşe yapmaz, sonsuz kez türevlenebilir. Seriyi durduran duvar karmaşık düzlemde, ±i noktalarında duruyor.",
+    "x = 1,2 için 1/(1 + x²) yaklaşık 0,41 eder. Oysa aynı fonksiyonun sıfır çevresindeki Taylor serisini 60. dereceye kadar toplarsan yaklaşık 33 bin bulursun. Eğri düzgün görünmesine rağmen daha fazla terim eklemek burada yaklaşımı neden bozuyor?",
   bigIdea:
     "Taylor polinomu bir fonksiyonu tek noktadaki türevlerinden kurar, <em>P<sub>n</sub>(x) = Σ f<sup>(k)</sup>(a)(x − a)<sup>k</sup>/k!</em>; hatasını Lagrange kalanı sınırlar, sonsuz serinin menzilini ise karmaşık düzlemdeki en yakın tekillik belirler.",
   story: [
@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["taylor-serisi"] = {
       "(c) e<sup>10</sup>: M = e<sup>10</sup> alınırsa bağıl sınır 10<sup>n+1</sup>/(n + 1)! olur ve 10<sup>−6</sup>'nın altına ilk n = 36'da iner (37 terim). Sayfanın <strong>eˣ, x = 10</strong> hazır ayarı n = 28 (29 terim) ölçer. Önce yavaş bir başlangıç vardır: terimler k = 9 ve 10'da 2755.7'ye kadar büyür, sonra faktöriyel kazanır. Sınır güvenlidir ama karamsardır: M'yi aralığın en kötü ucundan, x = 10'dan alır.",
     ],
     result:
-      "Lagrange kalanı e için n = 9 (on terim) der ve sayfa aynısını ölçer; e<sup>10</sup> için 36 der, gerçek ihtiyaç 28'dir. Kalan sınırı yanıltmaz, ama ne kadar sıkı olduğu M'nin ne kadar iyi seçildiğine bağlıdır.",
+      "e hesabında derece 9, yani on terim, milyonda bir mutlak hata hedefi için yeterlidir. e¹⁰ hesabında hedef bu kez bağıl hatadır. Lagrange sınırı derece 36’yı garanti ederken gerçek hatayı hesaplayınca derece 28 yeter. Sınır hesabındaki türev üst değeri bütün aralıkta geçerlidir. Gerçek hatanın o uç değere ulaşması gerekmez.",
   },
   misconceptions: [
     {
@@ -218,5 +218,5 @@ window.ACELYA_DIGEST["taylor-serisi"] = {
     { title: "Wikipedia · Madhava series", url: "https://en.wikipedia.org/wiki/Madhava_series", note: "Kerala okulunun sinüs, kosinüs ve arctan serileri; Sankara Variar şerhindeki dizeler, sinüs tarifinin beş sabiti ve √12'li π serisi (İngilizce)." },
     { title: "3Blue1Brown · Taylor series", url: "https://www.3blue1brown.com/lessons/taylor-series", note: "Türevleri tek tek eşleştirerek polinom kurmanın görsel anlatımı (İngilizce video ve metin)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

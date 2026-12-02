@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["robotik-ve-kinematik"] = {
       "Sayfada dene: 03 · Jacobian ve tekillik sekmesinde θ₁ = −4°, θ₂ = 77° yap (açılar tam derece adımlıdır), F<sub>x</sub> 0, F<sub>y</sub> −10 kalsın. Tork kartı (−12,022; −2,047) N·m, det J 0,6821 m² gösterir; θ₁ = 57°, θ₂ = −77°'de (−12,024; −6,578) N·m. Küçük farklar yuvarlanmış açılardan gelir.",
     ],
     result:
-      "Çözümler (−4,02°; 77,21°) ve (57,15°; −77,21°); |det J| = 0,6826 m². Omuz torku iki dalda da −12,0 N·m, dirsek torku ise dirsek aşağıda ≈ −2,0, dirsek yukarıda ≈ −6,6 N·m. Ters kinematiğin iki çözümü arasındaki seçim, motor yükü gibi fiziksel ölçütlerle yapılır.",
+      "İki eklem çözümü (−4,02°; 77,21°) ve (57,15°; −77,21°) olup her ikisinde |det J| ≈ 0,6826 m²’dir. Aynı uç noktasına aynı düşey kuvvet uygulandığından omuz ile kuvvet doğrusu arası 1,20 m kalır. Omuz torku bu yüzden her iki çözümde −12,0 N·m olur. Dirsek yer değiştirdiği için onun torku yaklaşık −2,0 veya −6,6 N·m çıkar.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["robotik-ve-kinematik"] = {
     { title: "Wikipedia · Unimate", url: "https://en.wikipedia.org/wiki/Unimate", note: "Devol'un “Programmed Article Transfer” patenti, Engelberger ve Unimation, 1961'de General Motors'ta ilk kurulum, ağırlık ve serbestlik derecesi (İngilizce)." },
     { title: "Wikipedia · R.U.R.", url: "https://en.wikipedia.org/wiki/R.U.R.", note: "Čapek'in 1920 oyunu, “robot” sözcüğünün kökeni ve Josef Čapek'in payı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

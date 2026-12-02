@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["pascal-ucgeni"] = {
       "X = I₁ + … + I₈ yaz: E[X] = 8·(1/2) = 4; bağımsızlıktan Var(X) = 8·(1/2)·(1/2) = 2. Standart sapma √2 ≈ 1,414 başarıdır; bunlar fiziksel birimi olmayan sayımlardır.",
       "Laboratuvarda Binom deneyi sekmesinde n = 8, p = 0,50 iken k'yı sırasıyla 6, 7, 8 yap. Seçilen P(X = k) yüzdelerini topla; ekrandaki dört ondalık basamağa yuvarlama dışında aynı sonucu elde edersin.",
     ],
-    result: "Çalışma olasılığı 37/256 ≈ %14,45; ortalama başarı sayısı 4, varyans 2'dir. Eşik olasılığı birden fazla sütunun toplamıdır; ortalama tek başına bu olasılığı vermez.",
+    result: "Sekiz bağımsız denemede başarı olasılığı yarımsa en az altı başarı, 6, 7 veya 8 başarının toplamıdır. Pascal satırında bu sütunlar 28, 8 ve 1 verir. 37/256 ≈ %14,45 sonucu buradan gelir. Beklenen başarı sayısının 4 olması, sekiz denemede mutlaka 4 başarının görüleceği anlamına gelmez.",
   },
   misconceptions: [
     { myth: "C(8, 3), üç kişinin hangi sırayla seçildiğini de sayar.", truth: "Kombinasyon sırayı saymaz. Sıra önemli olsaydı 8·7·6 = 336 düzen olurdu; her ekip 3! = 6 kez sayıldığı için 336/6 = 56 farklı ekip vardır." },
@@ -136,5 +136,5 @@ window.ACELYA_DIGEST["pascal-ucgeni"] = {
     { title: "Romeo Meštrović · Lucas teoremi üzerine araştırma derlemesi", url: "https://arxiv.org/abs/1409.3820", note: "1878 tarihli sonuç, asal taban basamakları ve modüler binom katsayıları; teknik ileri okuma." },
     { title: "Wolfram MathWorld · Pascal's Triangle", url: "https://mathworld.wolfram.com/PascalsTriangle.html", note: "Tarihsel adlandırmalar ve Pascal'ın 1665'te yayımlanan eseri; üçgen üzerine ek özdeşlikler." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

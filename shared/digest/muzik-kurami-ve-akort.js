@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
       "Sayfada dene: Makam perdeleri sekmesinde <strong>AEU</strong> düğmesi segahı 384,4 sente koyar; <strong>AEU segahı (Pisagor 8192:6561)</strong> kartı 384,36 sent, <strong>12 eşit akortun Si'si ile fark</strong> kartı −15,64 sent gösterir.",
     ],
     result:
-      "Segah 8192:6561 ≈ 384,36 senttir (≈ 17 Holder koması): saf 5:4'ten bir şizma (1,95 sent) dar, 12 eşit Si'den 15,64 sent pes; rast 196 Hz iken yaklaşık 244,72 Hz.",
+      "İki aralığın frekans oranlarını çarpmak 8192/6561 verir. Aynı birikim sent cinsinden 384,36’dır. Rast 196 Hz alındığında Segâh yaklaşık 244,72 Hz, eşit aralıklı sistemdeki Si yaklaşık 246,94 Hz olur. Yaklaşık 2,2 Hz fark bu başlangıç frekansına aittir, 15,64 sentlik aralık farkı ise aktarımda korunur.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
     { title: "Wikipedia · 53 equal temperament", url: "https://en.wikipedia.org/wiki/53_equal_temperament", note: "Jing Fang, Mercator, Holder ve Newton; 53 bölmede beşli ve üçlü hataları; Holder koması (İngilizce)." },
     { title: "Wikipedia · Turkish makam", url: "https://en.wikipedia.org/wiki/Turkish_makam", note: "Oktavın 53 komaya bölünmesi, 9 komalık tam ton, kullanılan 24 perde ve aralık adları (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["mantik-ve-argumantasyon"] = {
       "Sağlama: 2. sekmede Öncül 1–3 kutularına p → q, q → r, ¬r, Sonuç kutusuna ¬p yaz. 8 satırdan yalnız birinde (8. satır, p = q = r = Y) öncüllerin hepsi doğrudur, orada ¬p de doğrudur: <strong>1 / 8</strong>, karşı model yok, <strong>Geçerli</strong>.",
     ],
     result:
-      "Sekiz satırlık kanıt ile sekiz satırlık tablo aynı yargıya varır; tamlık teoremi bunun tesadüf olmadığını söyler. Argüman geçerlidir; sağlam olup olmadığı, ışığın gerçekten yanmadığına ve koşulların gerçekten tuttuğuna bağlıdır.",
+      "Işık yanmamışsa, ikinci koşula göre bekçi uyanmış olamaz. Bekçi uyanmamışsa birinci koşula göre alarm çalmış olamaz. Tabloda da üç öncülün doğru ve sonucun yanlış olduğu satır bulunmaz. Gerçek nöbet hakkında aynı sonuca varmak, iki koşulun o gece gerçekten geçerli olduğunu bilmeyi gerektirir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["mantik-ve-argumantasyon"] = {
     { title: "Stanford Encyclopedia of Philosophy · Fallacies", url: "https://plato.stanford.edu/entries/fallacies/", note: "Sofistik Çürütmeler'deki on üç tür, Locke'un ad hominem'i, Hamblin'in 1970 eleştirisi ve pragma-diyalektik yaklaşım (İngilizce)." },
     { title: "Stanford Encyclopedia of Philosophy · Liar Paradox", url: "https://plato.stanford.edu/entries/liar-paradox/", note: "Tarski'nin dil hiyerarşisi, Kripke'nin 1975 kısmi doğruluk yüklemi, Priest'in diyaleteizmi ve intikam sorunu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

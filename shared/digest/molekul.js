@@ -92,7 +92,7 @@ window.ACELYA_DIGEST["molekul"] = {
       "T₀ = 2π√(μ/k) ≈ 7,58605 × 10⁻¹⁵ s = 7,58605 fs. Tek bir atomun kütlesini μ yerine kullanmak süreyi yanlışlıkla √2 kat büyütürdü.",
       "q = 0,25 için T = T₀/√(1 − q) = 7,58605/√0,75 ≈ 8,75962 fs. Toplam enerji ayrılmış atomlara göre E = Dₑ(q − 1) = −3,5625 eV'dir."
     ],
-    result: "Küçük titreşim periyodu 7,586 fs; seçilen bağlı yörüngede periyot 8,760 fs. Yaklaşık %15,47'lik artış, aynı kuyunun harmonik yaklaşımdan sapmasıdır."
+    result: "Küçük titreşim periyodu 7,586 fs iken seçilen daha geniş hareketin periyodu 8,760 fs olur. Kuyunun çekme tarafı, atomlar uzaklaştıkça parabol kadar dik yükselmez. Parçacık bu tarafta daha uzun zaman geçirdiği için periyot yaklaşık %15,5 uzar. Eğrinin yalnız en alt kısmını kullandığında bu fark küçülür."
   },
   misconceptions: [
     { myth: "Bağı kırınca bağda depolanmış enerji açığa çıkar.", truth: "Kararlı, bağlı durumdaki bir molekülü ayrılmış atomlara dönüştürmek enerji gerektirir; tersine bağ oluştuğunda bu enerji farkı çevreye aktarılır. Bir tepkimenin toplam enerji bilançosu, kırılan ve oluşan bütün bağlarla birlikte diğer etkileri de içerir." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["molekul"] = {
     { title: "MIT OpenCourseWare · Morse potansiyeli sorusu", url: "https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_final_ind.pdf", note: "Potansiyel minimumu, eğrilik ve küçük titreşim frekansı arasındaki bağı kuran açık ders problemi." },
     { title: "Nobel Prize · Modern kimyanın gelişimi", url: "https://www.nobelprize.org/prizes/themes/the-nobel-prize-in-chemistry-the-development-of-modern-chemistry/", note: "Pauling'in kimyasal bağ araştırmaları ve 1954 Nobel Kimya Ödülü için tarihsel dayanak." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["alman-idealizmi"] = {
       "Üyeye verilen statüyü ve o üyenin kendi yargısını belirtme olanağını ayır.",
       "Kulübün onayı ile üyenin bağımsızca karşılık verebildiği durumu karşılaştır."
     ],
-    "result": "Statü tanınma sağlayabilir. Karşılıklılık için iki tarafın yargı ve eylem konumu da tartışılır."
+    "result": "Kulüp yeni üyeye bir statü verirken onun karşılık verme yolunu kapatıyor. Bir üye karara gerekçesiyle itiraz ettiğinde kulüp bu itirazı değerlendirmek zorunda mı? Bu sorunun yanıtı, resmî üyelikle karşılıklı tanınma arasındaki farkı açığa çıkarır."
   },
   "misconceptions": [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["alman-idealizmi"] = {
       "note": "Fenomenoloji, diyalektik ve tanınma."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

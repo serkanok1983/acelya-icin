@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
       "IC=42/132=7/22≈0,318182. Şifreli metinde aynı adetler D, Q, E, V harflerine taşındığından aynı oran çıkar; sayım tablosu bunu doğrular.",
       "Anahtarın belirlenmesi A↔D bilgisinden geldi. IC bütün 26 kaydırmada aynı olduğundan yalnız IC'ye bakarak k 3 seçilemez.",
     ],
-    result: "k=3; düz metin ANANAS BANANA; IC=7/22. Anahtarı açığa çıkaran bilinen eşleme, korunmuş oran ise ayrı bir bilgidir.",
+    result: "A’nın D’ye karşılık gelmesi üç harflik kaymayı belirler. Örnekte çözülen iki sözcük ANANAS ve BANANA’dır. İki ayrı konumu seçince harflerin aynı olma oranı 7/22’dir. Alfabeyi birlikte kaydırınca eşit harfler hâlâ birbirine eşit kalır. Bu yüzden aynı oranı bulmak tek başına hangi kaymanın kullanıldığını söylemez.",
   },
   misconceptions: [
     { myth: "Uzun mesaj daha çok olası Sezar anahtarı demektir.", truth: "Anahtar sayısı mesaj uzunluğuna değil seçilen alfabenin m boyuna bağlıdır. Uzunluk, adayları ayırt etmeye yarayan dilsel ipuçlarını artırabilir; 26 veya 29 kaydırma sınırını değiştirmez." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
     { title: "TÜBİTAK BİLGEM · Bilbul 2023 soruları", url: "https://en.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/teknofest-2023-bilgem-bilbul-sorular.pdf", note: "PDF s.8, Gün 2 Soru 1: Türkçe 29 harfin mod 29 indisleri; doğru/yanlış sorularındaki diğer önermeler kaynak bilgi diye aktarılmadı." },
     { title: "MDN · String.prototype.normalize", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize", note: "NFC ve kanonik Unicode eşdeğerliği; normalleştirme ile kayıplı harf sadeleştirme farklı işlemlerdir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

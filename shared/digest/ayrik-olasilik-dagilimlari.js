@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
   tagline:
     "Sabit p ile n denemede kaç başarı (binom); birim sürede ortalama λ olay (Poisson); ilk başarıya kadar bekleme (geometrik). Üç model aynı sayfada formül, grafik ve sayım karşılaştırmasıyla yan yana.",
   hook:
-    "Adil bir madeni parayı 10 kez atıyorsun. Tam 7 yazı gelmesi %50'den çok uzak görünür; yoksa bu kadar nadir mi? İçgüdü çoğu zaman 0,02 ile 0,50 arasında gidip gelir. C(10, 7)/2¹⁰ hesabı ise 120/1024 ≈ 0,1172 der; yani 0,12 civarı, 0,02 değil. Aynı soru Poisson'da birim zamandaki olay sayısı, geometrikte ilk başarıya kadar kaç deneme gerektiği olarak tekrar eder.",
+    "Adil bir parayı on kez attığında tam yedi kez yazı gelmesi mi, en az yedi kez yazı gelmesi mi daha olası? İlk soruda yalnız yedi yazılı dizileri sayarsın. İkincide sekiz, dokuz ve on yazılı dizileri de hesaba katarsın. Aradaki farkı grafikte hangi çubuklar gösterir?",
   bigIdea:
     "Bağımsız denemelerde sabit başarı olasılığı <var>p</var> varsa başarı sayısı <strong>binom</strong> dağılımına uyar; <var>n</var> büyük ve <var>p</var> küçükken aynı ortalama <strong>Poisson</strong> sınırına gelir; ilk başarıya kadar bekleme ise <strong>geometrik</strong> dağılımdır ve belleksizdir.",
   story: [
@@ -37,7 +37,7 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
     {
       heading: "Poisson sınırı: λ ve nadir olay oranı",
       body:
-        "Birim sürede (veya birim alanda) ortalama λ olay bekleniyorsa ve olaylar birbirinden bağımsız, oran sabitse olay sayısı Poisson dağılımına yaklaşır. Yoğunluk e<sup>−λ</sup> λᵏ/k!; ortalama ve varyans ikisi de λ'dir. Poisson, «nadir» demek değildir: λ = 3 saatte üç olay ortalaması demek, olasılık k = 3'te 0,2240 (%22,40)'dır. Binom karşılaştırması B(100, λ/100) ile yapılır; λ = 3, k = 3'te 0,2275 (%22,75) olur, fark kartta yazar. λ kaydırıcısı büyüdükçe çubuklar genelde daha yakınlaşır ama sınır her λ için kusursuz değildir; n = 100 öğretim sabitidir.",
+        "Birim sürede (veya birim alanda) ortalama λ olay bekleniyorsa ve olaylar birbirinden bağımsız, oran sabitse olay sayısı Poisson dağılımına yaklaşır. k olayın olasılığı e<sup>−λ</sup> λᵏ/k!; ortalama ve varyans ikisi de λ'dir. Poisson, «nadir» demek değildir: λ = 3 saatte üç olay ortalaması demek, olasılık k = 3'te 0,2240 (%22,40)'dır. Binom karşılaştırması B(100, λ/100) ile yapılır; λ = 3, k = 3'te 0,2275 (%22,75) olur, fark kartta yazar. Limitte λ sabit tutulur ve n büyütülür. Sayfanın karşılaştırmasında n = 100 sabittir. λ’yı büyütmek bu limit işleminden farklıdır.",
       formula: "P(X = k) = e<sup>−λ</sup> λᵏ/k!  ·  lim<sub>n→∞</sub> B(n, λ/n, k) = Poisson(λ, k)",
       formulaNote:
         "Bağımsızlık ve sabit λ şarttır. Aşırı yoğun trafik veya ardışık arızalar modeli bozar.",
@@ -106,7 +106,7 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
     {
       title: "Beklemenin ortalaması 1/p",
       body:
-        "Geometrik beklenen değer 1/p: p = 0,25 iken ortalama dört deneme, p = 0,01 iken ortalama yüz deneme. Bu, Monte Carlo'da «kabul edilene kadar dene» döngüsünün beklenen maliyetidir. Varyans (1−p)/p² olduğundan beklenen değer büyüdükçe dalgalanma da büyür; uzun kuyruk, az sayıda şanslı denemede çok erken başarı görmenin mümkün olduğu anlamına gelir.",
+        "Geometrik beklenen değer 1/p: p = 0,25 iken ortalama dört deneme, p = 0,01 iken ortalama yüz deneme. Bu, Monte Carlo'da «kabul edilene kadar dene» döngüsünün beklenen maliyetidir. Varyans (1−p)/p² olduğundan beklenen değer büyüdükçe dalgalanma da büyür; uzun sağ kuyruk, kimi koşularda ilk başarı için ortalamadan çok daha uzun beklenebileceğini gösterir.",
     },
     {
       title: "Büyük n'de ikiz dağılım",
@@ -117,15 +117,15 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
   worked: {
     title: "Kalite kontrol: binom, Poisson ve bekleme",
     prompt:
-      "Bir üretim hattında her parçanın bağımsız ve p = 0,02 olasılıkla kusurlu olduğu varsayılıyor. Günde n = 200 parça üretiliyor. (a) Tam 5 kusurlu parça olasılığı nedir? (b) En fazla 5 kusurlu parça olasılığı? (c) Hatayı tespit etmek için tesadüfi örneklemden kusursuz parça çıkana kadar ortalama kaç parça incelenir (geometrik, p = 0,98 «kusursuz»)? Sayfadaki modellerle karşılaştır. (Olasılıklar birimsiz; sayılar sayfa çekirdeği ile uyumlu hesaplanır.)",
+      "Bir fabrikada her parça diğerlerinden bağımsız olarak %2 olasılıkla kusurlu çıkıyor. 200 parçada tam beş kusurlu görme olasılığı ile en fazla beş kusurlu görme olasılığını hesapla. İlk kusursuz parçayı bulmak için ortalama kaç parça incelemek gerekir? Poisson sekmesinde λ = 4 ve k = 5 seçerek ilk hesabına bir yaklaşım bul.",
     steps: [
-      "Binom modeli: n = 200, p = 0,02. Ortalama kusur E[X] = np = 4; varyans 3,92'dır.",
-      "(a) P(X = 5) = C(200, 5)(0,02)⁵(0,98)¹⁹⁵. Değer küçüktür ama sıfır değildir; Poisson yaklaşımı λ = 4 ile P(X = 5) = e⁻⁴·4⁵/120 ≈ 0,156 yönünde tutarlıdır (binom tam değer biraz daha küçüktür).",
-      "(b) P(X ≤ 5) binom kümülatif toplamdır; n büyük olduğundan normal yaklaşım da düşünülebilir, ama bu sayfa ayrık binom cdf'sini doğrudan toplar.",
-      "(c) İlk kusursuz parça geometrik: p<sub>ok</sub> = 0,98 ise E[deneme] = 1/0,98 ≈ 1,02 parça; beklenen inceleme sayısı çok kısadır çünkü kusur nadir, kusursuzluk yaygındır.",
+      "X, 200 parçadaki kusurlu parça sayısı olsun. Bağımsız ve eşit olasılıklı denemelerde E[X] = 200 × 0,02 = 4, varyans ise 200 × 0,02 × 0,98 = 3,92 olur.",
+      "Tam beş kusurlu için P(X = 5) = C(200, 5) × (0,02)⁵ × (0,98)¹⁹⁵ ≈ 0,157879. Poisson yaklaşımı e⁻⁴ × 4⁵/5! ≈ 0,156293 verir. Yaklaşım bu örnekte tam binom olasılığından yaklaşık 0,16 yüzde puan daha düşüktür.",
+      "En fazla beş kusurlu için 0, 1, 2, 3, 4 ve 5 kusurlu olasılıklarını topla. Bu altı binom teriminin toplamı yaklaşık 0,786722 olur. Poisson sekmesindeki kesikli çubuk 100 denemelik ayrı bir karşılaştırmadır.",
+      "İlk kusursuzda durulan incelemede her denemenin başarı olasılığı 0,98’dir. Geometrik dağılım ilk başarıyı da sayar. Ortalama deneme sayısı 1/0,98 ≈ 1,0204’tür.",
     ],
     result:
-      "Günlük 200 parçada ortalama dört kusur binom–Poisson dünyasıdır; tam 5 kusur olasılığı λ ≈ 4 Poisson ölçeğinde %15 civarında düşünülebilir. Kusursuz parça arayışı ise geometrik: p = 0,98 ile ortalama bekleyiş 1,02 denemedir. Modellerin ortak varsayımı bağımsızlıktır; ardışık kusurlar aynı vardiyada birikiyorsa ne binom ne Poisson yeterlidir.",
+      "Tam beş kusurlu parça olasılığı %15,79, beş veya daha az kusurlu parça olasılığı %78,67’dir. İlki grafikte tek çubuğun, ikincisi sıfırdan beşe kadar altı çubuğun toplamıdır. İlk kusursuz parçayı görmek için ortalama 1,02 parça incelenir. Burada aranan olay değiştiği için başarı olasılığı da 0,02’den 0,98’e değişir.",
   },
   misconceptions: [
     {
@@ -219,7 +219,7 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
     { title: "OpenStax · Introductory Statistics 2e", url: "https://openstax.org/details/books/introductory-statistics-2e", note: "Binom, Poisson ve geometrik dağılım bölümleri; açık ders kitabı (İngilizce)." },
     { title: "MIT OCW 18.05 · Discrete Random Variables", url: "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class04-prep-a_pdf/", note: "4a ders notunda olasılık kütle fonksiyonu, binom ve geometrik dağılımlar örneklerle kuruluyor (İngilizce)." },
     { title: "Wikipedia · Poisson dağılımı", url: "https://en.wikipedia.org/wiki/Poisson_distribution", note: "Tanım, binom limiti ve uygulama alanları (İngilizce)." },
-    { title: "Khan Academy · İstatistik ve olasılık", url: "https://www.khanacademy.org/math/statistics-probability", note: "Binom ve Poisson girişleri; bağımsız deneme sezgisi (İngilizce arayüz)." },
+    { title: "NIST/SEMATECH · Binomial Distribution", url: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm", note: "Tam k başarının olasılığını veren formül ile k’ya kadar olan olasılıkların toplamı. Kalite kontrol örneğindeki iki hesabı karşılaştırabilirsin (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

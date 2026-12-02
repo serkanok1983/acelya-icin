@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["spektroskopi-beer-lambert"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Bir çözeltinin içinden geçen ışığı saymak, içinde ne kadar madde olduğunu söyler. Beer–Lambert yasasını foton foton ölç, kalibrasyonla bilinmeyeni bul, renkten ve IR tepelerinden molekülü tanı.",
+    "Bir boya çözeltisine giren ve ondan çıkan ışığı karşılaştır. Aynı dalga boyunda ve aynı yol uzunluğunda derişim artınca geçen ışığın payı ile absorbans nasıl değişir?",
   hook:
-    "Bir küvetin içine yüz bin foton gönderiyorsun; her biri ya karşıya varıyor ya da yolda bir moleküle takılıp kayboluyor. Hiçbir foton ötekinden haberdar değil, yine de sayılar her seferinde aynı üstel yasaya uyuyor. Peki derişimi iki katına çıkarınca geçen ışık neden yarıya değil, karesine iner?",
+    "Bir çözelti gelen ışığın yarısını geçiriyor. Aynı çözeltiden bir katmanı daha arkasına koyduğunda kalan yarının yine yarısı geçerse başlangıçtaki ışığın dörtte biri dışarı çıkar. Aynı küvette derişimi iki katına çıkarmak hangi koşullarda buna denk gelir? Geçen ışık payını ve absorbansı yan yana oku.",
   bigIdea:
     "Her ince katman kendisine ulaşan ışığın <strong>aynı kesrini</strong> soğurduğu için ışık derinlikle üstel azalır; logaritması olan <em>absorbans A = εlc</em> bu yüzden derişimle ve ışık yoluyla doğru orantılıdır, ve bu doğrusallığın nerede bozulduğunu bilmek ölçümün kendisi kadar önemlidir.",
   story: [
@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["spektroskopi-beer-lambert"] = {
       "Sınama: 01 sekmesinde Foton sayısı N'yi 10 000'e düşür; σ<sub>A</sub> √10 ≈ 3,2 kat büyür (0,0017'den 0,0054'e, sayfa ± 0,005 gösterir), çünkü sayım hatası 1/√N ile ölçeklenir.",
     ],
     result:
-      "A = 0,403 ± 0,002, c = 0,2017 mmol/L (sayım belirsizliği ≈ 0,0009 mmol/L). Okuma gürültüsü 0,005 absorbans olan bir alet bu boyayı yaklaşık 7,5 µmol/L'ye kadar 'görebilir', güvenle sayısallaştırmak için ise LOQ = 25 µmol/L'nin üstünde olmak gerekir.",
+      "Absorbans 0,403 ± 0,002 ve boya derişimi yaklaşık 0,2017 mmol/L bulunur. Yalnız foton sayımından gelen derişim belirsizliği yaklaşık 0,0009 mmol/L’dir. Bir boyanın varlığına işaret eden zayıf bir sinyal, miktarını aynı güvenle belirlemeye yetmeyebilir. Bu nedenle örnekte saptama eşiği 7,5 µmol/L, miktar belirleme eşiği 25 µmol/L’dir.",
   },
   misconceptions: [
     {
@@ -210,5 +210,5 @@ window.ACELYA_DIGEST["spektroskopi-beer-lambert"] = {
     { title: "Wikipedia · DU spectrophotometer", url: "https://en.wikipedia.org/wiki/DU_spectrophotometer", note: "1941'de çıkan ilk yaygın UV–Vis spektrofotometresi, A vitamini analizi ve üretim sayıları (İngilizce)." },
     { title: "Wikipedia · Infrared", url: "https://en.wikipedia.org/wiki/Infrared", note: "Herschel'in 1800'de kızılötesini bulması ve Coblentz'in 1905–1908 IR tayfları (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

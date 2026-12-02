@@ -103,7 +103,7 @@ window.ACELYA_DIGEST["elektrik-muhendisligi"] = {
       "Üçgen bağlı bataryada her kondansatör hat gerilimini görür ve ω·C·V<sub>L</sub>² kadar reaktif güç verir; ω = 2π × 50 Hz = 314.2 rad/s. C = Q<sub>C</sub>/(3·ω·V<sub>L</sub>²) = 5393 var / (3 × 314.2 rad/s × (400 V)²) = 35.76 µF.",
       "Yeni görünür güç S₂ = P/cos φ₂ = 12.80 kW / 0.95 = 13.47 kVA, yeni hat akımı I₂ = S₂/(√3·V<sub>L</sub>) = 19.45 A. Azalma 1 − 0.80/0.95 = 15.8 %. Hat kaybı I² ile gittiği için (0.80/0.95)² = 0.709: kayıp yaklaşık yüzde 29 azalır.",
     ],
-    result: "I = 23.09 A, P = 12.80 kW, Q = 9.600 kvar, S = 16.00 kVA; Q<sub>C</sub> = 5.393 kvar, faz başına 35.76 µF, yeni akım 19.45 A. Sayfada ‘Bataryayı hedefe ayarla’ değeri kaydırıcının 0.1 kvar adımına, 5.4 kvar'a yuvarlar; bu yüzden kartlarda 35.81 µF ve 19.44 A görürsün.",
+    result: "Hat akımı 23,09 A, etkin güç 12,80 kW, reaktif güç 9,60 kvar ve görünür güç 16,00 kVA’dır. Bu dört sayının tutarlılığını 12,8/16 = 0,80 oranıyla denetle. Hedef güç katsayısında yükün etkin gücü aynı kalır. Hesaplanan 5,393 kvar için faz başına 35,76 µF ve 19,45 A bulunur. Kaydırıcı değeri 5,4 kvar’a yuvarladığında akım 19,44 A görünür.",
   },
   misconceptions: [
     {
@@ -173,5 +173,5 @@ window.ACELYA_DIGEST["elektrik-muhendisligi"] = {
     { title: "Wikipedia · International Electrotechnical Exhibition (1891)", url: "https://en.wikipedia.org/wiki/International_Electrotechnical_Exhibition", note: "Lauffen–Frankfurt iletimi: 175 km, 40 Hz, yüzde 75 ortalama verim, tel ve ziyaretçi sayıları. Bu madde ilk işletme gerilimini 8 kV verir; Dolivo-Dobrovolski maddesi 15 kV yazar." },
     { title: "Wikipedia · War of the currents", url: "https://en.wikipedia.org/wiki/War_of_the_currents", note: "Great Barrington (1886), Brown'un gösterileri (1888), Kemmler (1890) ve 1892'deki General Electric birleşmesinin tarihleri." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

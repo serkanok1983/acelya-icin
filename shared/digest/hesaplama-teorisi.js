@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["hesaplama-teorisi"] = {
       "Üssü hesapla. 561/153 = 3,667 ve log 3,667 / log 2 = 1,874; 2.145/561 = 3,824 ve log 3,824 / log 2 = 1,935. Genel oran T(2n)/T(n) = 2(2n + 1)/(n + 2)'dir; n büyüdükçe 4'e, üs de 2'ye yaklaşır.",
     ],
     result:
-      "T(n) = (n + 1)(n + 2)/2 adım: T(32) = 561, T(64) = 2.145; büyüme üsleri 1,874 ve 1,935, sınır değeri 2. Sayfa aynı sayıları ölçer ve her satırda 'Fark' 0 adımdır. Sonuç bu geçiş tablosuna aittir: başka bir tablo ya da ikinci bir bant, aynı dili farklı adım sayısıyla tanır.",
+      "Bu makinenin adım sayısı (n + 1)(n + 2)/2’dir. 32 simgede 561, 64 simgede 2.145 adım sayılır. Uzunluğu ikiye katlamak bu örnekte süreyi 3,82 katına çıkarır. Yalnızca iki uzunluğa bakarak üssün tam 2 olduğuna karar verilemez. Karesel büyümeyi veren kanıt, geçişlerden çıkarılan formülün n² terimidir.",
   },
   misconceptions: [
     {
@@ -215,5 +215,5 @@ window.ACELYA_DIGEST["hesaplama-teorisi"] = {
     { title: "MIT OCW · 18.404J Theory of Computation (Sipser, Güz 2020)", url: "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/", note: "Üniversite dersinin tamamı: video dersler, ders notları ve problem setleri; Turing makineleri, köşegen yöntemi, indirgeme, zaman ve bellek karmaşıklığı." },
     { title: "Wikipedia · Busy beaver", url: "https://en.wikipedia.org/wiki/Busy_beaver", note: "Meşgul kunduz fonksiyonu: S(n) ve Σ(n) değerleri, şampiyon tablolar, 1989 makinesi ve 2 Temmuz 2024'te duyurulan ispat (11 Kasım 2026'da açıldı)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

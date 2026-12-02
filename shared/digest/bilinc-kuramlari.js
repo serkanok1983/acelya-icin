@@ -111,7 +111,7 @@ window.ACELYA_DIGEST["bilinc-kuramlari"] = {
       "Sayfada denetle: model kutusu varsayılanda “Görmedim”de doğruluk kuram %66,3 · benzetim %65,9 (182 / 276) gösterir. Benzetim 1000 denemelik tohumlu bir örnektir, bu yüzden kuramdan biraz sapar.",
     ],
     result:
-      "Doğruluk %87,7, “görmedim” payı %24,8, “görmedim” denemelerinde doğruluk %66,3. Modelde bilinçdışı bir yol olmadığı halde oran şansın 16 puan üstündedir; fark yalnız ölçütün yerinden doğar.",
+      "Modelde genel doğruluk %87,7’dir. Denemelerin %24,8’inde “görmedim” yanıtı verilir, bu denemelerde yön %66,3 oranında doğru seçilir. Kişi yönü kanıtın işaretinden, “gördüm” yanıtını ise büyüklüğünden çıkarır. Böylece tek bir kanaldan iki farklı karar doğabilir.",
   },
   misconceptions: [
     {
@@ -200,5 +200,5 @@ window.ACELYA_DIGEST["bilinc-kuramlari"] = {
     { title: "Wikipedia · Integrated information theory", url: "https://en.wikipedia.org/wiki/Integrated_information_theory", note: "Tononi 2004, IIT 4.0, Aaronson ve açılma argümanı; Cogitate zaman çizelgesi, 2023 açık mektubu, yanıtlar ve 60 kişilik anket (İngilizce)." },
     { title: "Cogitate Consortium (2025) · Adversarial testing of GNWT and IIT, Nature 642:133–142", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12137136/", note: "Tam metin: 256 katılımcı, uyaranlar, önceden kaydedilen öngörüler ve iki kuram için sonuçlar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

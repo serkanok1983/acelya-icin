@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["klasik-girisim"] = {
       "Uzak alanı denetle: N<sub>F</sub> = a²/(λL) = (5.0 × 10⁻⁵ m)² / (6.33 × 10⁻⁷ m × 1.50 m) = 2.63 × 10⁻³ ≪ 1; Fraunhofer formülleri geçerlidir. Sayfada λ = 633 nm, a = 50 µm, d = 250 µm seç ve imleçleri ±13.29 mm'ye koy: iki imleç de I/I₀ = 0.000 okur, |B − A| = 26.58 mm; kartlar 9, m = ±5, ±10, … ve 2.63 × 10⁻³ gösterir.",
     ],
     result:
-      "λ = 633 nm; merkez zarfta 9 aydınlık saçak (m = −4 … +4), m = ±5, ±10, … eksik; I₁ ≈ 0.875·I₀ (imleci tepeye, 3.75 mm'ye koyarsan sayfa 0.877 okur, çünkü tepe 1.35 % içeri kaymıştır); N<sub>F</sub> ≈ 2.6 × 10⁻³, uzak alan geçerli. Aralığı parlak tepelerden ölçseydin 3.747 mm ve λ ≈ 624 nm bulurdun: karanlık saçaklar daha dürüst bir cetveldir.",
+      "Saçak konumlarından bulunan dalga boyu yaklaşık 633 nm’dir. Ortadaki kırınım zarfında dokuz aydınlık saçak sayılır. Beşinci girişim mertebesinin yeri tek yarığın karanlık noktasına denk gelir. Grafikte o konumun boş kalması, girişim örüntüsü ile zarfın aynı anda etkili olduğunun gözlenebilir izidir.",
   },
   misconceptions: [
     {
@@ -240,5 +240,5 @@ window.ACELYA_DIGEST["klasik-girisim"] = {
       note: "1803 kart deneyi, 1807 ders kitabındaki iki yarık tarifi ve Edinburgh Review eleştirileri; Young'ın özgün metinlerinden alıntılarla (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

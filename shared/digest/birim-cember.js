@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["birim-cember"] = {
       "Sayfada denetle: Hesap makinesi sekmesinde Adım sayısı n'yi 3'e getir. Adım tablosu k = 0, 1, 2 satırlarında + − + yönlerini, kalan z için −15.0000°, 11.5651°, −2.4712°'yi (−2.471192°'nin dört ondalığı; 11.5651 − 14.0362 = −2.4711) ve x, y için 0.613572 / 0.613572, 0.920358 / 0.306786, 0.843661 / 0.536875'i gösterir; sonuç tablosunda hata 4.31×10⁻², kalan açı −2.471192°, sınır ≤ 14.036243°. Bir adım daha'ya basınca hata 8.12×10⁻²'ye çıkar: dördüncü adım 7.125° dönmek zorundadır.",
     ],
     result:
-      "Üç adımda (x, y) = (0.843661, 0.536875), kalan açı −2.4712°, hata 0.0431 = 2|sin(z/2)|: yaklaşık 4.5 doğru bit. Hesap hiçbir çarpma içermedi; K₃ bir kez hesaplanıp saklanan bir sabittir.",
+      "Üç dönüşten sonra (x, y) ≈ (0,843661; 0,536875) ve kalan açı −2,4712° olur. Eksi açı, hedefi biraz geçtiğini gösterir. İki birim vektörün uçları arasındaki uzaklık 2|sin(z/2)| ≈ 0,0431’dir. Açı hatası dereceyle, uçlar arasındaki hata ise birim çemberin uzunluk ölçeğiyle ölçülür.",
   },
   misconceptions: [
     {
@@ -258,5 +258,5 @@ window.ACELYA_DIGEST["birim-cember"] = {
       note: "Tanım, analizdeki rolü ve tarihçe: sözcüğün 1873'te basılması, SI'daki 1960 ve 1995 kararları (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

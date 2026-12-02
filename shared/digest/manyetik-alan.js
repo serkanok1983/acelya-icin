@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Bir halkayı çokgen parçalarla topla, Ampère yolunu yıldıza çevir, iki telin çekimini ölç, bobinden mıknatıs geçir: alanın akımdan doğduğunu, değişen akının da yeniden akım doğurduğunu sayılarla sına.",
+    "Akım taşıyan bir telin yakınında pusula yön değiştirir. Bir bobinin yakınında hareket eden mıknatıs ise uçlar arasında gerilim oluşturabilir. Devreyi kapatınca ne olacağını akım ve manyetik akı grafikleriyle sına.",
   hook: "1820'de Kopenhag'da bir pusula iğnesi, hemen üstündeki tele akım verildiği anda kuzeyi bıraktı ve tele dik dönmeye çalıştı; akım kesilince yeniden kuzeyi gösterdi. Yakında ne bir mıknatıs vardı ne de iğneye dokunan bir el; yalnızca pile bağlı bir metal tel. Ardından ters soru geldi ve yanıtı on bir yıl bekletti: bir mıknatıs, bir telde akım doğurabilir mi?",
   bigIdea:
     "Manyetik alanın kaynağı akımdır: her tel parçasının katkısı toplanarak alan bulunur (Biot–Savart), kapalı bir yol boyunca alanın toplamı yalnızca o yolun sardığı akımı bilir (Ampère), bir devreden geçen akı değişince de devrede <em>ε = −N·dΦ/dt</em> kadar gerilim doğar (Faraday–Lenz).",
@@ -58,7 +58,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
       "Sayfada dört sekme var: <strong>01 · Akımın alanı</strong> (düz tel, tek halka, Helmholtz çifti, sonlu solenoid), <strong>02 · Ampère yasası</strong> (düzleme dik üç tel ve biçimini seçtiğin kapalı bir yol; teller tuvalde sürüklenebilir), <strong>03 · Paralel teller</strong> ve <strong>04 · İndüksiyon</strong> (bobinden geçen mıknatıs, düzgün alanda dönen bobin, raylarda kayan çubuk). Her kartta sayfanın sayısal olarak ölçtüğü değer, kapalı formülün verdiği değer ve aradaki fark yan yana durur; fark (ölçülen − kuram)/|kuram| olarak, \"+0.20 %\" biçiminde yazılır. Her sekmenin kendi <strong>Sıfırla</strong> düğmesi var; <strong>R</strong> tuşu açık sekmeyi sıfırlar. 04'te <strong>Başlat</strong>, <strong>Sona atla</strong> ve <strong>Oynatma hızı</strong> menüsü vardır, <strong>Boşluk</strong> tuşu başlatıp duraklatır; bir ayarı değiştirmek deneyi baştan kurar. Model sınırları sayfada yazılıdır: ince teller, sabit akımlar, boşluk, demir çekirdek yok; indüksiyonda öz-indüktans yok, mıknatıs sabit hızla itilir.",
     experiments: [
       {
-        title: "Halkayı çokgenle yaklaşmak",
+        title: "Bir tel halkayı çokgenle temsil etmek",
         predict:
           "8 kenarlı bir \"halka\", merkezde gerçek halkadan daha güçlü mü daha zayıf mı alan verir? Kenar sayısını iki katına çıkarınca hata yarıya mı, dörtte birine mi iner?",
         do: "01 · Akımın alanı sekmesinde Sıfırla'ya bas (Tek halka, I = 10 A, R = 0.10 m, z = 0). Parça sayısı menüsünü sırayla 8, 16, 32, 64 ve 1024 yap; her seferinde ölçülen B'yi, farkı ve \"Merkezde ölçülen / μ₀I/(2R)\" kartını yaz. Son olarak 1024 parçada Ölçüm noktası z kaydırıcısını 0.100 m'ye getir.",
@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
       "Sayfayla karşılaştır: Sona atla'dan sonra zaman sabiti kartı 1.6000 s (kuram 1.6000 s), limit hız kartı 10τ sonundaki hızı 15.6899 m/s olarak, kuramı 15.6906 m/s olarak yazar; aradaki fark v<sub>∞</sub>·e⁻¹⁰ kadardır. Bu sürede çubuk yaklaşık 226 m düşer: model sonsuz uzun ve sürtünmesiz raylar varsayar.",
     ],
     result:
-      "v<sub>∞</sub> = mgR/(B²L²) ≈ 15.69 m/s, τ = mR/(B²L²) = 1.6 s, limit hızda dirençte ≈ 15.39 W. Alan iki katına çıkarsa her ikisi de dörtte birine iner (B = 1 T'de sayfa 3.9227 m/s ve 0.4000 s yazar). Gerçek bir devrede öz-indüktans, akımın ε/R'ye ulaşması için ayrıca L/R kadar bir gecikme ekler.",
+      "Çubuğun sınır hızı yaklaşık 15,69 m/s, bu hıza yaklaşmanın zaman sabiti 1,6 s’dir. Sınır hızda sürat sabit kalsa da her saniye yaklaşık 15,39 J çekim potansiyel enerjisi azalır. Dirençteki ısı üretimi bu azalmayı karşılar. Böylece hareketi kuvvetlerin dengesi dışında enerjiden de denetleyebilirsin.",
   },
   misconceptions: [
     {
@@ -287,5 +287,5 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
       note: "Manyetik akı ve N sarımlı bobinde ε = −N dΦ/dt; Lenz yasası ve hareketsel emk sonraki kısımlarda (13.2, 13.3) işlenir (İngilizce, açık ders kitabı).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

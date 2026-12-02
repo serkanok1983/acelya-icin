@@ -9,6 +9,10 @@ gözle, açıkla.
 
 Serkan ❤️ Açelya
 
+## 341 derslik inceleme sürümü
+
+Keşif Defteri’ndeki 1.296 deney ve yorum sorusunda tahminini yazabilir, gözlemi açabilir ve ilk yanıtını kişisel defterinde yeniden bulabilirsin. 341 çözümlü örneği adım adım inceleyebilir veya çözümün tamamını açabilirsin. Kentte yolculuk süreleri, anahtarın el değiştirdiği üç film planı, ritim ve sarkaç için dört etkileşimli şekil var. [İncelenecek örnekler ve 500 derse genişleme planı](docs/341den-500e.md)
+
 ## İlk sürüm
 
 Katalogda 341 ders, 100 kayıtlı yanıt atölyesi ve 12 disiplinler arası soru yolu
@@ -262,6 +266,8 @@ npm run test:atolyeler # ortak atölyelerde kayıt, karşılaştırma ve yeniden
 npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
 npm run test:soru-yolu # soru yollarında kayıt, yorum geliştirme ve ilerleme
 npm run test:defter    # ilk yanıt, kanıt, eski kayıtlar, son yorum ve yeniden açma
+npm run test:deney     # deney tahminleri, deftere dönüş, çözüm adımları ve etkileşimli şekiller
+npm run check:kaynak   # OpenStax bölüm adreslerini yayınevinin güncel içindekiler dizininde ara
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

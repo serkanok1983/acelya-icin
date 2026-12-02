@@ -6,11 +6,11 @@ window.ACELYA_DIGEST["basinc"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Durgun bir akışkanda basınç yalnızca derinliğe bağlıdır; kabın biçimi de içindeki sıvının miktarı da bunu değiştirmez. Aynı kural Torricelli'nin cıva tüpünü, hidrolik krikoyu ve Everest'teki ince havayı açıklar.",
+    "Aynı sıvıyı iki farklı kaba koy. Serbest yüzeyde basınç aynıysa eşit derinlikte göstergeler aynı değeri okur. Peki tabana uygulanan kuvvet her zaman suyun ağırlığına eşit midir?",
   hook:
-    "Avucuna şu an yaklaşık bin newtonluk bir kuvvetle hava bastırıyor: 100 kilogramlık bir kütlenin ağırlığı kadar. Elin ezilmiyor, çünkü aynı basınç elinin sırtını öbür yönden itiyor, dokulardaki sıvı da içeriden neredeyse aynı basınçla karşılık veriyor. On metre suyun altında bu yük neredeyse ikiye katlanır; su ister ince bir boruda dursun ister koca bir gölde, fark etmez. Basınç neden yalnızca derinliği sayar?",
+    "On metre derinlikteki basıncı bir boruda ve bir gölde ölçtüğünü düşün. Su yüzeyi her ikisinde de açık havaya değiyorsa göstergeler neden aynı değeri verir? Bu karşılaştırmada derinliğin yanında suyun yoğunluğunu ve yüzey basıncını da sabit tutuyorsun.",
   bigIdea:
-    "Durgun bir akışkanda basınç yalnızca derinlikle değişir, <em>dP/dz = −ρg</em>: kabın biçimi taban basıncını değiştirmez, kapalı bir akışkanın bir noktasına eklenen basınç her noktasına aynen iletilir ve barometredeki sıvı sütunu, üstündeki hava okyanusunun ağırlığını tartar.",
+    "Durgun sıvıda aşağı inerken üstündeki sıvının ağırlığı nedeniyle basınç artar. Yoğunluk ve yerçekimi sabitse yüzeyden h kadar aşağıdaki artış <em>ρgh</em> olur. Aynı derinlikte kapların biçimi değişse de bu artış aynı kalır.",
   story: [
     "1638'de yayımlanan <em>İki Yeni Bilim</em>'de Galileo, Sagredo'ya bir sarnıç tulumbasını anlattırır: su belli bir düzeyin altına inince tulumba çalışmayı bırakmış. Çağrılan usta tulumbada kusur olmadığını, emerek çalışan hiçbir makinenin suyu on sekiz braccio'dan (yaklaşık 10.5 m) bir kıl payı bile yukarı kaldıramayacağını söylemiş. Galileo sayıyı kabul etti ama nedeni yanlış yorumladı: su sütununun, fazla uzatılan bir halat gibi kendi ağırlığıyla koptuğunu düşündü. Galileo'nun son aylarında yanında çalışan ve ölümünden sonra yerine atanan Evangelista Torricelli soruyu tersine çevirdi: suyu borunun içine çeken bir şey yoksa, onu dışarıdan iten bir şey vardır. 1643'te onun tasarladığı deneyde bir ucu kapalı, cıvayla dolu bir cam tüp cıva çanağına ters çevrildi. Cıva yaklaşık 76 cm'de durdu; tepesinde, bugün Torricelli boşluğu denen, neredeyse kusursuz bir boşluk kaldı. Cıva sudan 13.6 kat yoğun olduğundan sütun, tulumbanın on metresinden tam o kadar kısaydı. Torricelli, 11 Haziran 1644'te matematikçi Michelangelo Ricci'ye yazdığı mektupta fikri tek cümleye sığdırdı: 'Bir hava okyanusunun dibine batmış yaşıyoruz.'",
     "Paris'te genç Blaise Pascal bu fikri sınamanın yolunu düşündü: hava gerçekten bir okyanussa, bir dağın tepesinde insanın üstünde daha az hava kalır ve cıva sütunu kısalmalıdır. Deneyi Auvergne'de yaşayan eniştesi Florin Périer üstlendi. 19 Eylül 1648 sabahı saat sekizde Périer, Clermont'taki Minimler manastırının bahçesinde iki tüpte cıvayı yaklaşık 71.2 cm ölçtü. Tüplerden birini yerinde bırakıp gün boyu gözlemesi için rahiplerden Peder Chastin'e emanet etti; öbürüyle beş tanık eşliğinde, kendi tahminine göre manastırdan 500 <em>toise</em> (yaklaşık 975 m) yüksekteki Puy de Dôme'un tepesine çıktı. Orada cıva yaklaşık 62.7 cm'de durdu: 8.5 cm, yüzde 12'ye yakın bir düşüş. Ölçümü zirvede beş kez daha, rüzgârda, yağmurda, sisin içinde ve küçük şapelin çatısı altında yineledi; sonuç değişmedi. İnerken aradaki Lafon de l'Arbre'de cıva 67.7 cm'de durdu: ara yükseklik, ara değer. Aşağıdaki tüp ise, hava gün boyu açık, yağmurlu, sisli ve rüzgârlı arasında değiştiği hâlde kıpırdamamıştı: deneyin bir denetim tüpü vardı. Pascal haberi alınca Paris'teki 24–25 <em>toise</em>'lık (yaklaşık 48 m) Saint-Jacques kulesinin dibinde ve tepesinde denedi, 4.5 mm'den fazla fark buldu. Sonucu yayımlarken bir uygulamasını da yazdı: iki yerden hangisinin daha yüksekte olduğunu, birbirlerinden ne kadar uzak olurlarsa olsunlar, artık barometre söyleyebilirdi.",
@@ -70,7 +70,7 @@ window.ACELYA_DIGEST["basinc"] = {
         observe:
           "5.00 m'de sonda 150.3 kPa (1.483 atm) gösterir; yatay sürükleyince sayı kıpırdamaz. 10.00 m'de 199.2 kPa = 1.966 atm, gösterge basıncı 97.9 kPa. Dört kapta da taban kuvveti 307.6 kN'dur. Ağırlık W silindirde 307.6 kN, konide 1.105 MN, şişede 113.0 kN, eğik tüpte 307.6 kN; F<sub>taban</sub>/W 1.000, 0.278, 2.723 ve 1.000. Duvarların düşey kuvveti 0.0 N, +797.4 kN, −194.6 kN ve 0.0 N; F<sub>taban</sub> + F<sub>duvar</sub> − W satırı hep 0.0 N.",
         explain:
-          "Basınç yalnızca derinliğe bağlıdır: tabanda ρgH = 97.9 kPa her kapta aynıdır, taban alanı da ortak olduğundan taban kuvveti de. Farkı duvarlar kapatır. Koninin yatık duvarı, tam üstündeki 'sarkan' suyun ağırlığını (797.4 kN) yukarı iterek taşır; şişenin omzu suyu 194.6 kN ile aşağı bastırır, bu yüzden taban ağırlığın 2.7 katını görür. Eğik tüpte sarkan ve karşı duvarların kuvvetleri birbirini götürür; eksen boyunca uzanan 10.64 m'lik sütun değil, 10 m'lik düşey derinlik sayılır.",
+          "Aynı su ve aynı yüzey basıncıyla, tabanda ρgH = 97,9 kPa her kapta aynıdır. Taban alanları da eşit olduğu için taban kuvvetleri eşittir. Farkı duvarlar kapatır. Koninin yatık duvarı, tam üstündeki 'sarkan' suyun ağırlığını (797.4 kN) yukarı iterek taşır; şişenin omzu suyu 194.6 kN ile aşağı bastırır, bu yüzden taban ağırlığın 2.7 katını görür. Eğik tüpte sarkan ve karşı duvarların kuvvetleri birbirini götürür; eksen boyunca uzanan 10.64 m'lik sütun değil, 10 m'lik düşey derinlik sayılır.",
       },
       {
         title: "Bilinmeyen yağı tartmadan tart",
@@ -133,13 +133,13 @@ window.ACELYA_DIGEST["basinc"] = {
       "Denetle: F<sub>taban</sub> + F<sub>duvar,z</sub> = 307.6 kN + 797.4 kN = 1105.0 kN = W. Üstelik (π/3) × 77.778 m³ = 81.449 m³ = V − πR²H: yatık duvar, tam üstünde duran 'sarkan' suyun ağırlığını taşır; taban yalnızca kendi üstündeki 10 m'lik silindirin ağırlığını görür. Sayfada Kap biçimi = Yukarı genişleyen koni seç: tablonun Sayısal ve Formül sütunları +797.4 kN, oran kartı 0.278 gösterir.",
     ],
     result:
-      "Taban basıncı 97.9 kPa ve taban kuvveti 307.6 kN kabın biçiminden bağımsızdır; suyun ağırlığı 1.105 MN'dur ve farkı, 797.4 kN'u, yatık duvar taşır. Aynı integral dar boyunlu şişede eksi çıkar: omuz suyu 194.6 kN ile aşağı bastırır. Genel kural: eğri bir yüzeye etkiyen hidrostatik kuvvetin düşey bileşeni, o yüzeyle serbest yüzey düzeyi arasındaki gerçek ya da hayalî sıvının ağırlığıdır.",
+      "Kabın dibindeki su 97,9 kPa gösterge basıncı oluşturur. Bunun tabana uyguladığı 307,6 kN, suyun 1.105 kN’luk ağırlığının yalnızca bir kısmıdır. Yukarı doğru genişleyen duvarın suya uyguladığı kuvvetin düşey bileşeni kalan 797,4 kN’u taşır. Dar boyunlu kapta bu bileşenin yönü tersine döner.",
   },
   misconceptions: [
     {
       myth: "Geniş bir kap ya da uzun bir göl tabana daha büyük basınç yapar; büyük bir gölü tutan baraj, küçük bir gölünkinden daha güçlü olmalıdır.",
       truth:
-        "Basınç yalnızca derinliğe bağlıdır. 10 m derinlikte gösterge basıncı, su ister dar bir boruda ister kilometrelerce uzanan bir gölde dursun, 97.9 kPa'dır. Suyu 10 m derinliğe kadar tutan iki baraj, arkalarındaki göl ne kadar uzun olursa olsun, metre genişlik başına aynı yatay kuvveti görür: ½ρgH² = 489.5 kN. Gölün uzunluğu değil derinliği önemlidir. Barajlar dibe doğru kalınlaşır, çünkü basınç derinlikle doğrusal büyür. Sayfada koniyle silindiri karşılaştır: su 3.6 kat fazla, taban basıncı aynı.",
+        "Aynı yoğunluktaki suyun 10 m derinlikte oluşturduğu gösterge basıncı, su ister dar bir boruda ister kilometrelerce uzanan bir gölde dursun, 97.9 kPa'dır. Suyu 10 m derinliğe kadar tutan iki baraj, arkalarındaki göl ne kadar uzun olursa olsun, metre genişlik başına aynı yatay kuvveti görür: ½ρgH² = 489.5 kN. Gölün uzunluğu değil derinliği önemlidir. Barajlar dibe doğru kalınlaşır, çünkü basınç derinlikle doğrusal büyür. Sayfada koniyle silindiri karşılaştır: su 3.6 kat fazla, taban basıncı aynı.",
     },
     {
       myth: "Basınç yalnızca aşağı doğru etkir; derindeki bir cisme yalnızca üstündeki su bastırır.",
@@ -161,7 +161,7 @@ window.ACELYA_DIGEST["basinc"] = {
     { term: "Basınç (P)", definition: "Bir yüzeye dik etkiyen kuvvetin alana oranı, P = F⊥/A; skaler bir niceliktir, SI birimi pascaldır (1 Pa = 1 N/m²)." },
     { term: "Mutlak ve gösterge basıncı", definition: "Mutlak basınç boşluğa göre ölçülür; gösterge basıncı, P − P₀, atmosfer basıncının üstündeki kısımdır. Sıvıda h derinlikte gösterge basıncı ρgh'dir." },
     { term: "Pascal ilkesi", definition: "Kapalı, durgun ve sıkıştırılamaz bir akışkanın bir noktasındaki basınç değişiminin akışkanın her noktasına ve kabın duvarlarına azalmadan iletilmesi." },
-    { term: "Hidrostatik paradoks", definition: "Taban basıncının ve taban kuvvetinin kaptaki sıvının miktarına ve kabın biçimine değil, yalnızca derinliğe ve taban alanına bağlı olması; farkı duvar kuvvetleri kapatır." },
+    { term: "Hidrostatik paradoks", definition: "Aynı sıvı, derinlik ve yüzey basıncında taban basıncı kap biçiminden bağımsızdır. Taban alanları da eşitse taban kuvvetleri eşittir. Sıvı ağırlıklarındaki farkı duvar kuvvetlerinin düşey bileşenleri karşılar." },
     { term: "Manometre", definition: "Bir basınç farkını sıvı sütunlarının yükseklik farkından okuyan alet; U-tüpü en basit biçimidir." },
     { term: "Barometre", definition: "Atmosfer basıncını ölçen alet; Torricelli barometresinde ters çevrilmiş tüpteki sıvı sütununu hava basıncı taşır, h = P/(ρg)." },
     { term: "Ölçek yüksekliği (H)", definition: "İzotermal bir atmosferde basıncın e ≈ 2.718 kat azaldığı yükseklik, H = RT/(Mg); 15 °C'de yaklaşık 8.4 km." },
@@ -196,7 +196,7 @@ window.ACELYA_DIGEST["basinc"] = {
       ],
       answer: 1,
       explanation:
-        "Taban basıncı ρgH ve taban kuvveti ρgH·A yalnızca derinliğe ve taban alanına bağlıdır: sayfada üç kapta da 307.6 kN. Terazi ise kabın üzerine binen toplam kuvveti, yani suyun ağırlığını okur: 307.6 kN, 1.105 MN ve 113.0 kN. Aradaki farkı duvarlar taşır; konide yatık duvar suyu yukarı iter, şişede omuz aşağı bastırır ve bu kuvvetler kabın malzemesinden geçip teraziye ulaşır.",
+        "Kaplardaki su için yoğunluk, derinlik ve taban alanı aynıdır. Suyun oluşturduğu gösterge basıncı ρgH, tabana uyguladığı kuvvet ρgH·A’dır. Bu yüzden üç kapta da 307,6 kN ölçülür. Terazi ise kabın üzerine binen toplam kuvveti, yani suyun ağırlığını okur: 307.6 kN, 1.105 MN ve 113.0 kN. Aradaki farkı duvarlar taşır; konide yatık duvar suyu yukarı iter, şişede omuz aşağı bastırır ve bu kuvvetler kabın malzemesinden geçip teraziye ulaşır.",
     },
     {
       question:
@@ -264,5 +264,5 @@ window.ACELYA_DIGEST["basinc"] = {
       note: "J Appl Physiol 54(5):1188–1194. Zirvede ölçülen 253.0 mmHg, standart atmosferle karşılaştırma, enlem ve mevsim etkisi (İngilizce özet).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

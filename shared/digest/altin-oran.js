@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["altin-oran"] = {
       "İlk çeyrek tur: bir çeyrek tur içeride yarıçap, dolayısıyla kalan yol φ kat küçüktür: 1,568749/φ = 0,969540 birim. Aradaki fark ilk çeyrek turun uzunluğudur: 1,568749 − 0,969540 = 0,599209 birim, yani toplamın 1 − 1/φ = 1/φ² ≈ %38,2'si. Sonraki çeyrek turlar 1/φ oranlı bir geometrik dizi oluşturur ve toplamları kalan %61,8'i verir.",
     ],
     result:
-      "ψ = 72,9676° ve kutba kalan yol 1,568749 birimdir: sonsuz sayıda tur, yarıçapın yalnızca 3,41 katı uzunlukta bir yola sığar. Sayfa aynı uzunluğu 0,25° aralıklı noktaları birleştirerek 1,568748 birim ölçer (fark −%0,000079); ölçüm noktasını 3'e götürünce kuram satırı 0,969540 olur.",
+      "Yarıçap 0,459506 birimken eğri boyunca kutba kalan yol 1,568749 birimdir. Yarıçap ile teğet arasındaki açı 72,9676° olarak sabit kalır. İçeri doğru bir çeyrek turdan sonra yolun 1/φ kadarı kalır. İlk çeyrek tur bu nedenle toplamın yaklaşık %38,2’sini götürür. Eşit açılı dönüşlerde eşit uzunluklar yürünmez.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["altin-oran"] = {
     { title: "Wikipedia · Phyllotaxis", url: "https://en.wikipedia.org/wiki/Phyllotaxis", note: "Yaprak ve tohum diziliminin mekanizması: Hofmeister kuralı, oksin ve Douady–Couder'in kendiliğinden örgütlenme çalışması (İngilizce)." },
     { title: "Nobel Prize · 2011 Kimya Ödülü basın duyurusu", url: "https://www.nobelprize.org/prizes/chemistry/2011/press-release/", note: "Dan Shechtman ve yarı kristallerin keşfi; 8 Nisan 1982 gözlemi ve altın oranla bağlantısı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

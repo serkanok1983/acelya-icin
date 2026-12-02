@@ -166,7 +166,7 @@ if(process.argv.includes('--browser')){
     await has('cnCount','24 kitap');await check('cn12',true);await has('cnCount','35 kitap');for(const id of['cnSam','cnKings','cnChron','cnEzra'])await check(id,true);await has('cnCount','39 kitap');await has('cnStatus','içerik farkı');eq(await page.locator('#cnRows tr').count(),5);
     await click('metinReset');await has('cpComp','MS 610–632');await has('cnCount','24 kitap');eq(await page.locator('#rcYear').inputValue(),'600');await noflow('metin');
     /* 4. sekme */
-    await click('tab-yapi');await has('drShift','10,9 gün');await has('drCycle','33,6 yıl');await range('drY','34');await has('drShift','369,8 gün');await has('drNote','34 yılda');
+    await click('tab-yapi');await has('drShift','10,9 gün');await has('drCycle','33,6 hicrî yıl (32,6 güneş yılı)');await range('drY','34');await has('drShift','369,8 gün');await has('drNote','34 hicrî yılda');
     await click('fsCheck');await has('fsStatus','Önce');for(const f of K.FESTS)await sel('fs-'+f.id,f.cal);await click('fsCheck');await has('fsStatus','8 gözlemin 8');await has('fsStatus','bütün mevsimleri');
     await sel('fs-ramazan','gunes');await click('fsCheck');await has('fsStatus','8 gözlemin 7');await has('fw-ramazan','Ay takvimi');
     for(const s of K.RITE_STEPS)await sel('rt-'+s.id,s.ans);await click('rtCheck');await has('rtStatus','6 adımın 6');

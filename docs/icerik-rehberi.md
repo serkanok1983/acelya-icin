@@ -126,6 +126,8 @@ Yalnızca aşağıdaki alan adlarıyla başlayan bağlantılar kabul edilir
 bölüm sayfası) yalnızca bölüm numarası ve başlığından eminsen kullanılır;
 emin değilsen kitabın ana sayfasını ver.
 
+OpenStax bölüm atıflarını yayınevinin güncel içindekiler diziniyle karşılaştırmak için `npm run check:kaynak` çalıştır. Deney bağlantısı varsayılan olarak başlıktan üretilir. Yayımlanmış bir başlığı değiştirirken deney nesnesinin `id` alanına eski `deney-…` bağlantı kimliğini yaz. Böylece eski tahminler ve defterden dönüş bağlantıları aynı deneye ulaşır.
+
 - https://openstax.org/ · https://ocw.mit.edu/ · https://tubes.mit.edu/ · https://phet.colorado.edu/
 - https://math.bu.edu/ · https://dummit.cos.northeastern.edu/ (üniversite ders notları)
 - https://engineeringstatics.org/ · https://engcourses-uofa.ca/ (açık statik ders kitabı ve University of Alberta mühendislik dersleri)

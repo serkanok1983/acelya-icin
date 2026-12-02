@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
       "Topla: 1/30 + 7/60 + 1/8 + 1/24 = 19/60 s ≈ 0,316667 s. Toplam süre 13/10 s olduğundan ortalama kare (19/60)/(13/10) = 19/78 ≈ 0,243590 olur.",
       "Karekök al: RMS<sub>zarf</sub> = √(19/78) ≈ 0,493548. Zarfı sıfırla ile noktaları kontrol et. Çevrimdışı zarf ölçümü birim sabit kaynak kullandığından bu eğriyi üretir; sayfadaki hata kartı ise bütün zarf örneklerinin formüle en büyük mutlak farkını ölçer, bu integralin hatasını değil.",
     ],
-    result: "Kareli kazancın zaman integrali 19/60 s; 1,3 saniye üzerindeki boyutsuz zarf RMS'si yaklaşık 0,493548. Bu değere joule, watt veya dB SPL etiketi koymak için burada bulunmayan bir fiziksel kalibrasyon gerekir.",
+    result: "Zarfın karesinin zaman integrali 19/60 s’dir. Bunu sesin toplam süresine bölüp karekök alırsan yaklaşık 0,494 bulursun. Son değer boyutsuzdur. Ekrandaki kazanç eğrisi aynı kaldığı hâlde hoparlörün ses ayarı değiştirilebildiği için bu sayı tek başına odadaki ses basıncını vermez.",
   },
   misconceptions: [
     { myth: "Sustain, sesin kaç saniye tutulacağını belirler.", truth: "S, kazanç düzeyidir. Süreyi Tuşun bırakılma zamanı belirler; kapı erken kapanırsa zarf S'ye hiç ulaşmayabilir. Varsayılanda S = 0,5, sürdürme aşamasının süresi ise 0,8 − 0,3 = 0,5 saniyedir; sayıların eşitliği yalnız bu ayara özgüdür." },
@@ -136,5 +136,5 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
     { title: "UNSW Physics · Note names, MIDI numbers and frequencies", url: "https://newt.phys.unsw.edu.au/jw/notes.html", note: "Oktav, on iki eşit yarım ses, La4 = 440 Hz ve MIDI frekans bağıntısı; üniversite akustik kaynağı." },
     { title: "Bob Moog Foundation · Patching Sound", url: "https://moogfoundation.org/moogseum-explores-modular-synthesis-with-new-patching-sound-exhibit/", note: "Moogseum'un kendi sergisi: modüller, 1964–1970 erken sistemleri ve 1968 tarihli özgün aygıt. Tarih bölümünün müze kaydı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

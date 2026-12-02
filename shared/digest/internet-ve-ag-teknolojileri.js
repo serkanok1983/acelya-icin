@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["internet-ve-ag-teknolojileri"] = {
       "Sayfada doğrula: <strong>02 · Güvenilir aktarım</strong> sekmesinin altındaki Tıkanıklık denetimi bölümünde varsayılan ayarlarla kartlar 30,00 MSS, 30,00 MSS, %0,0, 3,50 Mb/s, “21,0 tur · 2,1 s” ve “9 kayıp / 200 tur” gösterir. <strong>Kaybın başladığı pencere W_max</strong> kaydırıcısını 80'e çek: 60,00 MSS, 7,01 Mb/s, “41,0 tur · 4,1 s”.",
     ],
     result:
-      "Ortalama pencere 30 MSS, hız yaklaşık 3,50 Mb/s, kayıplar arası 2,1 s, kayıp başına 630 segment. Toplamsal artış ve çarpımsal azalış, hızı kayıp oranının kareköküyle ters orantılı kılar; model kaybı yalnızca pencere W<sub>max</sub>'a değdiğinde ürettiği için bu, gerçek TCP'nin değil onun en yalın iskeletinin hesabıdır.",
+      "Bu ağ modelinde ortalama pencere 30 MSS, aktarım hızı yaklaşık 3,50 Mb/s’dir. İki kayıp işareti arasındaki 2,1 saniyede 630 segment gönderilir. Grafiğin yüksekliği bir anda yolda olabilen veriyi, pencerenin tur tur toplanması o aralıkta gönderileni anlatır. Gerçek bir ağda gecikme ve kayıp düzeni değişince bu periyodik şekil de değişir.",
   },
   misconceptions: [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["internet-ve-ag-teknolojileri"] = {
     { title: "MDN · HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP", note: "Tarayıcının en üst katmanda konuştuğu dil: istek, cevap, başlıklar; 'Evolution of HTTP' rehberi HTTP/0.9'dan HTTP/3'e sürümleri anlatır." },
     { title: "Vikipedi · İnternet", url: "https://tr.wikipedia.org/wiki/%C4%B0nternet", note: "Genel tarihçe, Türkiye'nin 12 Nisan 1993'teki ilk bağlantısı ve temel kavramların Türkçe karşılıkları." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

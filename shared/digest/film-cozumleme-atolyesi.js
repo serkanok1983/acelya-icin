@@ -74,7 +74,7 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
       "Figürün baktığı yönü önce gözlem, seyirciye yöneliş olarak anlamlandırmayı sonra yorum diye yaz.",
       "Katalogdaki planın başta da gösterilebildiği bilgisini, video kopyasındaki sona yerleşimden ayır."
     ],
-    "result": "Ölçek değişir, orman görünmez ve figür objektife döner. Bu ayrıntılar, planın seyirciye yönelen bağımsız bir görüntü olarak okunmasına destek verir."
+    "result": "Yakın planda orman kadrajdan çıkar, figür doğrudan objektife döner. Bir önceki mekânı izleyeceğimiz yerde bakışın hedefi olan seyirciyi fark ederiz. Planın öyküden ayrılıp gösteriye dönüştüğü yorumu, ölçek ve bakış yönündeki bu iki değişime dayanır."
   },
   "misconceptions": [
     {
@@ -205,5 +205,5 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
       "note": "Filmin korunması ve kopyasının serüveni."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

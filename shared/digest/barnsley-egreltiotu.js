@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["barnsley-egreltiotu"] = {
       "Olasılık ve yoğunluk sekmesini sıfırla. Eşit ağırlık, N = 10.000 ve tohum 2026 için örnek ortalaması yaklaşık (0,034615066; 1,399660964)'tür. Teoriye uzaklığı √[(0,034615066 − mₓ)² + (1,399660964 − mᵧ)²] ≈ 0,044546798; kartta 0,0445 görünür.",
       "Noktalar, alanın her yerinden eşit olasılıkla seçilmedi. Hesaplanan merkez ziyaret dağılımına aittir. Sonlu N ve başlangıç geçişi yüzünden örnek merkezinin teoriyle tam çakışması gerekmez; tek fark sayısı bir güven aralığı da değildir.",
     ],
-    result: "Durağan ortalama (0,0279; 1,4437); bu koşudaki örnek ortalaması (0,0346; 1,3997). Bütün koordinatlar ve aralarındaki Öklid farkı boyutsuzdur. Aynı küme, farklı olasılıklarla farklı ziyaret merkezlerine sahip olabilir.",
+    result: "Eşit olasılıklı dört kuralın durağan ortalaması (0,0279; 1,4437). Tohum 2026 ile 10.000 noktada ölçülen ortalama (0,0346; 1,3997) olur. Özellikle y koordinatındaki yaklaşık 0,044 birimlik farkı görebilirsin. Kuralların seçilme sıklığı noktaların nerede yoğunlaştığını etkiler.",
   },
   misconceptions: [
     { myth: "Alanı küçülen her afin harita kontraksiyondur.", truth: "diag(2; 0,2) alanı 0,4 ile çarpar ama yatay uzaklıkları ikiye katlar. Öklid uzaklığında kontraksiyonu en büyük tekil değerin 1'den küçük olmasıyla denetleriz." },
@@ -134,5 +134,5 @@ window.ACELYA_DIGEST["barnsley-egreltiotu"] = {
     { title: "Cleve Moler · Numerical Computing with MATLAB · Fractal Fern", url: "https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/moler/intro.pdf", note: "Yazarın MathWorks yayını, §1.3: Barnsley örneği, dört matris ve klasik olasılıklar. Kaynağın kural sırası farklıdır; burada sap f₁ olarak numaralandırılır." },
     { title: "John E. Hutchinson · Fractals and Self Similarity", url: "https://maths-people.anu.edu.au/~john/Assets/Research%20Papers/fractals_self-similarity.pdf", note: "1981 tarihli özgün makalenin yazar tarafından yeniden dizilmiş sürümü; §3–4 kontraktif sistemlerin değişmez kümeleri ve ölçüleri. Benzerlik boyutu sonuçlarının ek koşulları §5'te ayrı ele alınır." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

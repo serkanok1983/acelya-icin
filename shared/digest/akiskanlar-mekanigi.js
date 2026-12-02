@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["akiskanlar-mekanigi"] = {
       "Sayfada dene: Venturi borusu sekmesinin varsayılan ayarları bu problemdir. Tablo Δh = 79.3 cm (kuram 79.32 cm) ve Δh'den debi 2.000 L/s (−0.01 %) gösterir; kartlarda basınç düşüşü 7.767 kPa, boğaz basıncı 108.6 kPa ve Reynolds 50 736 okunur. Debiyi 3.00 L/s yapınca boğaz piyezometresi boşalır ve tablo Δh için 'okunamaz' yazar.",
     ],
     result:
-      "Q ≈ 2.00 L/s; v₁ ≈ 1.02 m/s, v₂ ≈ 4.07 m/s; P₁ − P₂ ≈ 7.77 kPa ve boğazda P₂ ≈ 108.6 kPa (mutlak). Q ∝ √Δh olduğundan Δh'deki bağıl okuma hatası debiye yarı büyüklükte geçer. Yoğunluk sonuçta yer almaz: aynı Δh deniz suyunda da 2.00 L/s demektir.",
+      "Geniş kesitte 1,02 m/s olan hız, boğazda 4,07 m/s’ye çıkar. İki kesitte de saniyede yaklaşık 2,00 litre su geçer. Boğazda mutlak basınç 108,6 kPa’dır. Girişten boğaza 7,77 kPa’lık düşüş, suyun hız kazanmasına karşılık gelir. Aynı sıvıyla dolu iki açık piyezometre kullanıldığında yoğunluk, yükseklik farkından debiye geçerken sadeleşir.",
   },
   misconceptions: [
     {
@@ -259,5 +259,5 @@ window.ACELYA_DIGEST["akiskanlar-mekanigi"] = {
       note: "Boşalma süresi formülü, debi katsayısı ve vena contracta, jet menzili, su saati problemi ve Torricelli'nin 1644'teki özgün akıl yürütmesi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

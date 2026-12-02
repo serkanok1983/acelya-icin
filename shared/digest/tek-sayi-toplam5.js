@@ -94,7 +94,7 @@ window.ACELYA_DIGEST["tek-sayi-toplam5"] = {
       "Dışarıdaki katkı 3 − 83/32 = 13/32 = 0,40625. Tam ortalamaya oranı (13/32)/3 = 13/96 ≈ 0,1354167, yani %13,54167. Bu oran dışarıdaki olasılık 1/32 = %3,125 ile aynı değildir.",
       "C<sub>N</sub>/E[Y] = A<sub>N</sub>/G olduğundan katkının bağıl eksiği R<sub>N</sub>/G'dir. Kaç terim yeter? sekmesini sıfırla; r = 0,50, q = 2 ve sınır 2000 seç. N = 9'da oran 0,013671875 > 0,01; N = 10'da 0,007486979 &lt; 0,01. İlk uygun N = 10'dur. Olasılık sekmesinde N = 10 yapınca katkı 2,977539, tam ortalama yine 3 olur.",
     ],
-    result: "İlk beş olayın katkısı 2,59375, kendi aralarındaki ortalaması yaklaşık 2,677419'dur; tam ortalama 3'tür. Katkının bağıl eksiğini %1'in altına indirmek için ilk 10 olay tutulmalıdır.",
+    result: "İlk beş sonucun tam ortalamaya katkısı 2,59375’tir. Yalnız bu beş sonuçtan birinin gerçekleştiğini biliyorsan kalan olasılıkları yeniden ölçeklersin ve koşullu ortalama yaklaşık 2,67742 olur. Bütün olası sonuçlarla ortalama 3’tür. Kesilen kuyruğun tam ortalamadaki payını %1’in altına ilk on sonucu alarak indirebilirsin.",
   },
   misconceptions: [
     { myth: "r &lt; 1 ise her terim bir öncekinden küçüktür.", truth: "Küçülen rᵏ⁻¹ ağırlığı ile büyüyen 2k − 1 katsayısı birlikte değerlendirilir. r = 0,80'de ilk beş terim artar; altıncıdan itibaren azalır. Yakınsama, baştan sona azalan terim gerektirmez." },
@@ -137,5 +137,5 @@ window.ACELYA_DIGEST["tek-sayi-toplam5"] = {
     { title: "OpenStax Calculus Volume 2 · §6.2 Properties of Power Series", url: "https://openstax.org/books/calculus-volume-2/pages/6-2-properties-of-power-series", note: "Yakınsama aralığının içinde terim terim türev ve bilinen serilerden yeni katsayılar üretme." },
     { title: "OpenStax Statistics · §4.4 Geometric Distribution", url: "https://openstax.org/books/statistics/pages/4-4-geometric-distribution-optional", note: "İlk başarıya kadar bağımsız denemeler; 1'den başlayan geometrik değişkenin ortalaması ve varyansı. Laboratuvardaki r, kaynaktaki başarısızlık olasılığı q'dur." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

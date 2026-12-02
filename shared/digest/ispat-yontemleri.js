@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
   level: "Lise",
   minutes: 45,
   tagline: "Doğrudan ispat, karşıt ters, çelişki, durumlara ayırma, varlık ve tümevarım: her yöntemi bir hesap tezgâhında sayılarla izleyin, karışık adımlardan ispat kurun, hatalı ispatın kopuk halkasını bulun.",
-  hook: "n² + n + 41 ifadesine 0, 1, 2 … verin: 41, 43, 47, 53 … tam kırk kez üst üste asal sayı çıkar. Kırk birinci denemede, n = 40'ta, sonuç 1681 = 41 · 41 olur. Kırk başarı bir yasa değildi. Peki sonsuz sayıda durumun hepsinde doğru olduğunu nasıl bilebiliriz?",
+  hook: "n² + n + 41 ifadesini önce n = 0, 1, 2 için hesapla. 41, 43 ve 47’nin üçü de asal. İlk kırk değerin tamamının asal çıkması sana nasıl bir tahmin yaptırır? n = 40’ta 41 × 41 elde edince o tahmini yeniden değerlendir.",
   bigIdea: "Örnekler bir iddiayı ancak çürütebilir, kanıtlayamaz; ispat ise tanımlardan ve önceden kanıtlanmış sonuçlardan, her satırı bir gerekçeye dayanan bir zincirle sonsuz sayıda durumu birden kapsar.",
   story: [
     "Bilinen en eski ve hâlâ okullarda anlatılan ispatlardan biri Öklid'in <em>Elemanlar</em>'ında, IX. kitabın 20. önermesindedir: asallar, önerilen herhangi bir asal topluluğundan daha çoktur. Öklid sonsuzluktan söz etmez; elinize verilen her sonlu asal listesinin dışında bir asal bulunduğunu gösterir. Bugün kitapların çoğu bu ispatı çelişki biçiminde anlatır, ama Öklid'in kendi akıl yürütmesi doğrudandır: listedeki asalları çarpar, 1 ekler ve bu sayının bir asal böleninin listede olamayacağını gösterir. Sayfadaki \"Öklid'in sayısı\" tezgâhı bu yapıyı her k için kurar.",
@@ -52,7 +52,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
       {
         title: "Kırk başarı, bir yenilgi",
         predict: "n² + n + 41 ifadesi n = 0'dan başlayarak kaç kez üst üste asal verir? Sonsuza kadar mı, yoksa bir yerde bozulur mu? Bozulursa hangi n'de olabileceğini tahmin edin.",
-        do: "02 · Yöntemler sekmesinde \"Karşı örnek ve iddiayı sına\" bölümüne inin. \"Hazır iddia\" menüsünde \"n² + n + 41 her n ≥ 0 için asaldır\" zaten seçili; \"Karşı örnek ara\" düğmesine basın. Sonra \"n² − n + 41 her n ≥ 1 için asaldır\"ı seçip yeniden arayın.",
+        do: "02 · Yöntemler sekmesinde “Karşı örnek ve iddiayı sına” bölümünü aç. n² + n + 41 iddiası seçiliyken “Karşı örnek ara”ya bas. Ardından n² − n + 41 iddiasını seç. İki karşı örneğin n değerleriyle bu değerlerde elde edilen sayıları ayrı karşılaştır.",
         observe: "İddia 0 ≤ n ≤ 1000 aralığı için kurulur, ama arama ilk karşı örnekte durur: \"Denenen n\" 41, \"Karşı örnek\" n = 40, durum satırı \"1681 = 41 · 41\" der ve önceki 40 başarılı denemenin bunu değiştirmediğini ekler. Euler'in biçimi n² − n + 41 ise n = 41'de 1681 ile bozulur.",
         explain: "Tek bir karşı örnek tümel iddiayı çürütür. Bozulmanın yeri tesadüf değildir: n = 40 için n² + n + 41 = 40² + 40 + 41 = 40 · 41 + 41 = 41². Genel olarak n² + n + p, n = p − 1'de (p − 1)² + (p − 1) + p = p² verir; yani hiçbir p için ifade sonsuza kadar asal kalamaz.",
       },
@@ -103,7 +103,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
       "Sayılarla: k = 6 için 6/7 + 1/56 = 48/56 + 1/56 = 49/56 = 7/8, yani (k + 1)/(k + 2). 06 · Alıştırma sekmesinin 4. düzeyi (\"Eksik adımı tamamla\") bu adımı farklı k'larla sorar ve 7/8 gibi kesir yanıtlarını kabul eder.",
       "Doğrudan yol: 1/(i(i + 1)) = 1/i − 1/(i + 1) olduğundan toplam (1 − 1/2) + (1/2 − 1/3) + … + (1/n − 1/(n + 1)) olur; aradaki terimler birbirini götürür ve geriye 1 − 1/(n + 1) = n/(n + 1) kalır. Tümevarım formülü doğrular, teleskop ise formülün nereden geldiğini gösterir.",
     ],
-    result: "1/(1 · 2) + … + 1/(n(n + 1)) = n/(n + 1); toplam hep 1'in altında kalır ve n büyüdükçe 1'e yaklaşır.",
+    result: "İlk n terimin toplamı n/(n + 1)’dir. Sonucu 1 − 1/(n + 1) biçiminde yazınca sınıra ne kadar kaldığı da görülür. Örneğin n = 9 için toplam 9/10, eksik kalan miktar 1/10’dur. Her sonlu n’de bu fark pozitiftir ve n büyüdükçe sıfıra yaklaşır.",
   },
   misconceptions: [
     {
@@ -174,5 +174,5 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
     { title: "Heegner number (Wikipedia)", url: "https://en.wikipedia.org/wiki/Heegner_number", note: "Rabinowitsch 1913: n² + n + p'nin asallığı ile sınıf sayısı 1 arasındaki bağ; Heegner 1952, Baker ve Stark 1966. Euler 1732 ve 641 için sayfanın kaynakçasındaki Fermat number maddesine bakın." },
     { title: "Goldbach's conjecture (Wikipedia)", url: "https://en.wikipedia.org/wiki/Goldbach%27s_conjecture", note: "7 Haziran 1742 mektubu, Euler'in yanıtı, Pipping 1938 ve 4 × 10¹⁸'e kadar bilgisayar doğrulaması." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

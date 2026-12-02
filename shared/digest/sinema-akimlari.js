@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
   ],
   "worked": {
     "title": "Sovyet montajı",
-    "prompt": "Yakın plan · Son vagonun tekeri hızlanır. Yakın plan · Gişedeki kaşe hızla iner. Genel plan · Kapının önündeki kuyruk kıpırdamaz. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Son vagonun tekeri hızlanır. Gişedeki kaşe hızla iner. Genel planda kapının önündeki kuyruk kıpırdamaz. İlk iki hareketle kuyruğu karşılaştır. Kuyruk ilerleseydi aynı kesmelerden nasıl başka bir anlam çıkardı?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "Üç görüntünün her biri için bir fiil yaz. Vagonun tekeri hızlanırken ve kaşe inerken kapı önünde sırasını bekleyen biri yer değiştirebiliyor mu?",
       "Teker, kaşe ve kuyruk ayrı görüntülerdir. Hızlı iki hareketin ardından hareketsiz bir topluluk gelir.",
       "Sovyet montajcıları tek bir görüşü paylaşmaz. Eisenstein, Pudovkin ve Vertov’un plan ilişkilerini farklı amaçlarla kurduğunu akılda tut."
     ],
-    "result": "Eisenstein’ın montaj anlayışı, planlar arasındaki çatışmanın bir düşünce doğurabileceğini vurgular. Burada makine ve işlem hızına rağmen insanın bekletilmesi okunabilir."
+    "result": "İki yakın planda tekerlek ve kaşe hızlanır. Genel planda ise kuyruk yerinde durur. Bu üç planın art arda gelmesi, işlerin hızlanmasının yolcunun daha çabuk ilerlediği anlamına gelmeyebileceğini düşündürür. Kuyruğun hareket ettiği bir son plan aynı yorumu zayıflatırdı."
   },
   "misconceptions": [
     {
@@ -204,5 +204,5 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
       "note": "Edwin S. Porter’ın 1903 tarihli filminin arşiv kaydı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
       "Tersi bul: y = −2√(1 − x) + 3 ⇒ √(1 − x) = (3 − y)/2 ⇒ x = 1 − (3 − y)²/4, y ≤ 3. Örnek: y = 3 − √5 ≈ 0.7639 için x = 1 − 5/4 = −0.25. 03 sekmesinde ters bölümünün f(x) kutusuna -2sqrt(1-x)+3 yazıp tek monoton aralığı seçersen sayfa f⁻¹(0.7639)'u ikiye bölmeyle −0.25 bulur.",
     ],
     result:
-      "Tanım kümesi x ≤ 1, görüntü kümesi y ≤ 3, başlangıç (1, 3), y-kesişimi (0, 1), sıfır x = −1.25, ters x = 1 − (3 − y)²/4. Sayfada tablo Sıfır satırını (−1.25, 0), y-kesişimini (0, 1) olarak ölçülen ve tahmin edilen iki sütunda aynı gösterir; kopma kartı '1 tanım sınırı' der, durum satırı sıfırların 'f'nin 1.5 yüksekliğini kestiği noktalardan' geldiğini yazar. Tepe + çukur kartı '0 / 0 (+1 uç noktada)' gösterir: başlangıç noktası (1, 3) yerel tepe sayılmaz, çünkü yerel uç değer noktanın iki yanında tanımlı bir aralık ister; yine de g'nin en büyük değeri oradadır ve görüntü kümesinin üst ucu 3'ü verir.",
+      "g’nin tanım kümesi x ≤ 1, görüntü kümesi y ≤ 3’tür. Uç nokta (1; 3), eksen kesişimleri (0; 1) ile (−1,25; 0) olur. Ters bağıntı x = 1 − (3 − y)²/4 yalnız y ≤ 3 için geçerlidir. Örneğin y = 5’i bu ifadeye koymak x = 0 verir, fakat g(0) = 1’dir. Kare alma sırasında y’nin alabileceği değerleri korumak gerekir. Sayfanın tepe sayacı iç noktaları sayar, en büyük değer ise uçta alınır.",
   },
   misconceptions: [
     {
@@ -281,5 +281,5 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
       note: "Rasyonellerde 1, irrasyonellerde 0 olan ve hiçbir noktada sürekli olmayan fonksiyon.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

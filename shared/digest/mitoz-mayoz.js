@@ -6,8 +6,8 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Vücudunda her gün milyarlarca hücre mitozla bölünüp kendini kopyalar; yalnız eşey hücrelerini yapan hücreler mayozla sayıyı yarıya indirir ve genleri karıştırır. Aynı makine, iki zıt amaç.",
-  hook: "Kardeşinle aynı anne babadan geliyorsun ama aynı kişi değilsin. Oysa vücudundaki trilyonlarca hücrenin hepsi tek bir döllenmiş yumurtanın torunları; her bölünmede 46 kromozomun her biri neredeyse hatasız biçimde ikiye paylaştırıldı. Aynı hücre makinesi nasıl olur da bir yerde birebir kopya, başka bir yerde bir daha asla tekrarlanmayacak bir karışım üretir?",
+    "Mitozda kardeş kromatitler iki hücreye dağılır. Mayozun ilk bölünmesinde ise homolog kromozomlar ayrılır. Dört kromozomlu bir modelde ikisini renk ve sayıyla karşılaştır.",
+  hook: "Dört kromozomlu bir hücrenin DNA’sı kopyalandığında DNA miktarı iki katına çıkar. Peki kromozom sayısı da iki katına mı çıkar? Aynı renkli kardeş kromatitleri ve anne-babadan gelen homolog çiftleri izleyerek mitoz ile mayozun hangi adımda farklılaştığını bul.",
   bigIdea:
     "<strong>Mitoz</strong> kopyalanmış her kromozomun iki kardeş kromatitini iki hücreye paylaştırarak sayıyı korur (2n → 2n); <strong>mayoz</strong> ise tek bir kopyalamanın ardından iki bölünme yapar, önce homolog eşleri sonra kardeş kromatitleri ayırır ve sayıyı yarıya indirirken genleri karıştırır (2n → n).",
   story: [
@@ -60,7 +60,7 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
       {
         title: "Anafazda kromozom sayısı yarıya mı iner?",
         predict:
-          "2n = 4 olan hücre Metafazdan Anafaza geçiyor. Hücre başına kromozom sayısı ve DNA miktarı ne olur: yarıya mı iner, aynı mı kalır, artar mı?",
+          "2n = 4 olan hücre mitozda metafazdan anafaza geçiyor. Hücre başına kromozom sayısı ve DNA miktarı ne olur: yarıya mı iner, aynı mı kalır, artar mı?",
         do: "<strong>01 · Mitoz</strong> sekmesinde 2n = 4 ile <strong>Sonraki evre</strong>'ye basarak Metafaza, sonra Anafaza gel (ya da <strong>Zaman</strong>'ı 9.00 s ve 11.30 s yap). Ardından Sitokinezde (17.40 s) dur. Sonra 2n'yi 8 yapıp aynı üç anı yinele.",
         observe:
           "Metafazda kartlar <strong>4.00C</strong>, 4 kromozom, 8 kromatit der. Anafazda kromozom kartı <strong>8</strong> olur (\"kural: 8 · fark 0\"), DNA <strong>4.00C</strong>'de kalır, kromatit yine 8'dir. Telofazda da tek hücre (\"1 hücre, 2 çekirdek\") 8 kromozom taşır. Sitokinezde \"2 hücre · değerler her biri için\": 2.00C, 4 kromozom, <strong>Yavrular ana hücreyle aynı mı?</strong> kartı \"Evet\". 2n = 8 ile anafazda 16 kromozom görürsün.",
@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
       "Zigot: n + 1 gamet normal bir gametle birleşirse 2n + 1 = 5 kromozomlu, o kromozomdan üç kopyalı (trizomik) bir zigot oluşur; n − 1 gamet 2n − 1 = 3 kromozomlu, monozomik bir zigot verir. Kart bunu \"trizomi 15.6 % · monozomi 15.6 %\" diye yazar: diğer gamet normal olduğu sürece zigot oranı gamet oranına eşittir.",
     ],
     result:
-      "Mayoz I hatası: 15 / 15 / 70 %; Mayoz II hatası: 7.5 / 7.5 / 85 %. Aynı hata olasılığında Mayoz I hatası iki kat fazla anormal gamet verir, çünkü homologlar birlikte kalınca sonraki bölünme bunu düzeltemez. Ölçülen 15.55 %, kuramdan 0.8 standart hata uzakta: tamamen örnekleme gürültüsü. İnsandaki gerçek ayrılmama sıklıkları ve sonuçları bu modelin konusu değildir; sayfa yalnız OpenStax'ın niteliksel bulgularını aktarır: canlı doğumlarda en sık görülen trizomi 21. kromozomunkidir ve sıklığı anne yaşıyla artar.",
+      "Aynı hata olasılığında, birinci bölünmedeki ayrılmama modelde gametlerin %30’unu, ikinci bölünmedeki ayrılmama %15’ini etkiler. Farkı dört son hücreyi tek tek izleyerek sınayabilirsin. İlk hata iki yavru hücreyi de etkilerken ikinci hata örnekte yalnız bir yavru hücrede oluşur.",
   },
   misconceptions: [
     {
@@ -281,5 +281,5 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
       note: "İnsandaki 46 kromozomun sayılışı: 22 Aralık 1955, Lund ve 1956 tarihli Hereditas makalesi.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

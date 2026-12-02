@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["tek-sayi-toplam4"] = {
       "n=25'te h=0,08, orta toplam 2,665600; hata −0,00106667, hedefi aşar. n=26'da h≈0,07692308, orta toplam 2,665680; hata −0,00098619, hedefi sağlar. Ekrandaki integral her ikisinde 2,666667'ye yuvarlanır.",
       "Sayfada İntegrali sıfırla, f(x)=x² seç, L=2 ve Orta nokta'yı koru; Alt aralık sayısı'nı önce 25, sonra 26 yap. Seçili toplam − integral kartını oku. Hesaptaki en küçüklük gerekçesi, 1/n²'nin pozitif n'de azalmasıdır; yalnız iki kartın görünüşü değildir.",
     ],
-    result: "En küçük n=26. Kuramsal orta nokta hatasının büyüklüğü 1/1014≈0,000986193'tür. Bu, seçilen x² modelinin kesim hatasıdır; bütün bilgisayar yuvarlama hataları için bir sertifika değildir.",
+    result: "Orta nokta toplamında en küçük uygun dilim sayısı 26’dır. n = 25 iken mutlak hata 2/(3 × 25²) ≈ 0,001067 ile hedefi aşar. n = 26 için 1/1.014 ≈ 0,000986 olur. Hata n ile düzenli azaldığından bu iki komşu değeri sınamak en küçüklük kararını verir.",
   },
   misconceptions: [
     { myth: "Karelerin artışı 2n−1'dir; ileri fark kartında da bu çıkmalı.", truth: "2n−1, n−1'den n'ye gelen geri farktır. n'den n+1'e giden ileri fark 2n+1'dir. Aynı tek sayıları toplamak için geri farkta k=1…n, ileri farkta k=0…n−1 kullanılır." },
@@ -160,5 +160,5 @@ window.ACELYA_DIGEST["tek-sayi-toplam4"] = {
     { title: "OpenStax · Algebra and Trigonometry 2e, §13.4 Series and Their Notations", url: "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-4-series-and-their-notations", note: "Sigma gösterimi ve aritmetik toplam formülünün terimleri ters sırada eşleyerek türetilmesi." },
     { title: "OpenStax · Calculus 1, §5.2 The Definite Integral", url: "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral", note: "Riemann toplamının limiti, [0,2]'de x² örneği ve düzensiz bölüntüde en büyük aralığın küçülmesi gereği. Orta nokta hata formülü burada doğrudan toplamdan türetildi." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

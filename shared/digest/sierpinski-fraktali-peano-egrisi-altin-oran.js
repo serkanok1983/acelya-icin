@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["sierpinski-fraktali-peano-egrisi-altin-oran"] = {
       "En küçük adımı bulmak için önceki adımı da denetle: e₉ = 89/55−φ ≈ +0,00014782943 hedefi aşar. n ≥ 1 sonrasında mutlak hata sıkı azaldığından daha erken bir adım da yetmez; n = 0 hatası da yaklaşık 0,618'dir.",
       "Oranı sıfırla ile r₀ = 1'e dön; hedef 0,0001 iken İlk uygun adıma git'e bas. n = 10 çıkar. Gösterilen oran 1,617977528090 ve işaretli hata yaklaşık −0,00005646066'dır. Gerçek hata üst sınırdan küçüktür; üst sınırın hataya eşit olması gerekmez.",
     ],
-    result: "Altıncı adımda kalan yaklaşık −0,00591716, yaklaşım hatası yaklaşık −0,00264937'dir. Mutlak hata 0,0001 hedefini ilk n = 10 sağlar; bir denklemi neredeyse sağlamak ile köke ne kadar yakın olmak ayrı hesaplarla değerlendirilir.",
+    result: "Altıncı adımda 21/13 için denklem kalanı yaklaşık −0,005917, φ’den fark ise yaklaşık −0,002649’dur. Kalanı bulmak için oranı denklemde yerine koyar, gerçek hatayı bulmak için orandan φ’yi çıkarırsın. Mutlak hata ilk kez onuncu adımda 0,0001’in altına iner. Bu iki sütunun değerleri aynı yöntemle hesaplanmadığı için birbirine eşit olmalarını beklememelisin.",
   },
   misconceptions: [
     { myth: "Sierpiński üçgeninin alanı sıfırsa sonunda üçgen de yok olur.", truth: "Her sonlu dolu yaklaşımın alanı pozitiftir. Limitte alan sıfır olsa da küme boştur denemez; üç dış kenarın bütün noktaları korunur. Dış çevreyle bütün küçük üçgenlerin kenar toplamı da aynı nicelik değildir." },
@@ -159,5 +159,5 @@ window.ACELYA_DIGEST["sierpinski-fraktali-peano-egrisi-altin-oran"] = {
     { title: "Giuseppe Peano · Sur une courbe, qui remplit toute une aire plane", url: "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/peano.pdf", note: "1890 tarihli özgün makale, Mathematische Annalen 36, s.157–160; Edinburgh Üniversitesi arşiv kopyası. Sürekli alan dolduran haritanın üçlü basamak yapımı." },
     { title: "MIT 18.06 · Fibonacci", url: "https://www.mit.edu/~18.06/Spring17/Fibonacci.pdf", note: "2017 ders notları: Fibonacci yinelemesinin 2×2 matrisle gösterimi, özdeğerler ve ardışık terim oranlarının altın orana yakınsaması. Bu sayfanın indisleri F₁ = F₂ = 1 ile ayrıca tanımlıdır." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

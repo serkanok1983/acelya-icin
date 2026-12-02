@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["cok-degiskenli-kalkulus"] = {
       "Geometrik sağlama: en büyük noktada ∇f = (1, 2) ile ∇g = (0.894, 1.789) aynı yönü gösterir, sayfadaki açı kartı 0.0000° okur; en küçükte 180.0000°. Kaba arama (4 000 nokta ve altın oran) aynı değeri hiç türev almadan bulur.",
     ],
     result:
-      "En büyük √(5c), en küçük −√(5c); c = 1'de ±2.236067977 ve λ = ±1.118034. c'yi 0.2 artırmak (c = 1.2) en büyük değeri yaklaşık λ·0.2 ≈ 0.224 artırmalı: gerçek değer 2.449489743, artış 0.213. Fark, Opt(c)'nin içbükey olmasından gelen ikinci mertebe terimdir; λ'nın iki uçtaki ortalamasını kullanmak (1.118 ile c = 1.2'deki 1.021'in ortalaması × 0.2 ≈ 0.214) farkın neredeyse tamamını kapatır.",
+      "c pozitifken en büyük değer √(5c), en küçük değer −√(5c) olur. c = 1’de uç değerler yaklaşık ±2,236, bunlara ait çarpanlar ±1,118’dir. Üst değerdeki çarpan c’deki küçük değişime duyarlılığı ölçer. c’yi 1’den 1,2’ye çıkarmak için teğet hesabı 0,224 artış öngörür. Gerçek artış 0,213’tür, çünkü eğim bu aralık boyunca azalır.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["cok-degiskenli-kalkulus"] = {
     { title: "Wikipedia · Gaussian integral", url: "https://en.wikipedia.org/wiki/Gaussian_integral", note: "Kutupsal koordinatlarla kanıt ve tarihçe: de Moivre 1733, Gauss 1809, Laplace ve Poisson (İngilizce)." },
     { title: "Wikipedia · Lagrange multiplier", url: "https://en.wikipedia.org/wiki/Lagrange_multiplier", note: "Yöntemin geometrisi ve çarpanın en iyi değerin kısıta göre değişim hızı, yani gölge fiyat olarak yorumu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

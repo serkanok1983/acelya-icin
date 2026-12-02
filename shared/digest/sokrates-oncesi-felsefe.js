@@ -78,7 +78,7 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
       "Yeni bileşim herhangi bir öğenin yoktan geldiğini söylemez.",
       "Bu ayrımın hangi tür değişmeyi geriye bıraktığını yaz."
     ],
-    "result": "Görünen değişim korunabilir. Kalıcı öğeler kullanılarak yoktan oluşa başvurmayan bir açıklama denenir."
+    "result": "Odunun yerinde kül ve duman görürüz. Gözlenen biçimlerin değişmesiyle, var olmayan bir şeyin yoktan ortaya çıktığı savı aynı şey değildir. Kalıcı öğelerin farklı birleştiğini öne süren biri gözlemi kabul edebilir ve ikinci savı yine de reddedebilir."
   },
   "misconceptions": [
     {
@@ -178,5 +178,5 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
       "note": "Şiirin bölümleri ve oluş tartışmasının alternatif yorumları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

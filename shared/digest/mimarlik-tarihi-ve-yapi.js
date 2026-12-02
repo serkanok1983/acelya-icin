@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
       "Çekme halkası: dışa doğru düzgün yayılı H itkisini tutan halkanın kuvveti T = H · r = 156,5 kN/m × 15,32 m ≈ 2398 kN ≈ 0,300 q a². Sayfada \"Basık kubbe (50°)\" hazırı itkiyi 0,391, halkayı 0,300, ağırlığı 2,244 gösterir.",
     ],
     result:
-      "Yarım küre itkisizdir ama tabanında 400 kN/m (0,40 MPa) çember çekmesi taşır. 50°'lik basık kubbe çekmeden kurtulur; bedeli tabanda 156,5 kN/m'lik yatay itki ve onu tutacak yaklaşık 2400 kN'luk bir çekme halkasıdır. Zincirler, kasnaklar ve payandalar bu kuvvet içindir.",
+      "Küresel zar modelinde yarım kürenin tabanında yatay itki sıfırdır, çemberdeki çekme kuvveti ise metre başına 400 kN’dur. Kubbe 50°’de kesilince çember basınçta kalır ama tabanda metre başına 156,5 kN yatay itki belirir. Bunu karşılayacak halkanın toplam çekme kuvveti yaklaşık 2.400 kN’dur. Metre başına kuvvetle halka kuvveti bu yüzden farklı birim taşır.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
     { title: "Wikipedia · Catenary", url: "https://en.wikipedia.org/wiki/Catenary", note: "Hooke'un 1671 duyurusu, 1675 anagramı ve 1705'te vasisinin yayımladığı çözüm; Gregory'nin 1697 incelemesi; Poleni'nin kemeri asılı zincirle Aziz Petrus kubbesine bağlayan 1748 çizimi (İngilizce)." },
     { title: "Wikipedia · Golden ratio", url: "https://en.wikipedia.org/wiki/Golden_ratio", note: "Zeising, Fechner, Pacioli'ye ilişkin 1799 yanlışı, Modulor ve tartışmalı gözlemler: Parthenon ve Büyük Piramit iddialarının değerlendirmesi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

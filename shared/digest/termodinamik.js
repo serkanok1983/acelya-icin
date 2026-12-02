@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["termodinamik"] = {
       "Karşılaştır: en sıcak nokta 833.55 K, en soğuk 300 K; Carnot sınırı 1 − 300/833.55 = 0.6401. Otto bunun altında kalır, çünkü ısıyı 689 K ile 834 K arasında alır, 363 K ile 300 K arasında verir. Isı girerken ΔS = nC<sub>v</sub> ln(T₃/T₂) = 3.952 J/K'dir; ortalama alış sıcaklığı 3000/3.952 ≈ 759.1 K, ortalama veriş sıcaklığı 1305.8/3.952 ≈ 330.4 K ve 1 − 330.4/759.1 = 0.5647. Otto, bu iki ortalama arasında çalışan bir Carnot makinesi kadar verimlidir.",
     ],
     result:
-      "η ≈ yüzde 56.5: her çevrimde 1694 J iş, 1306 J atık ısı. Sayfada Gaz türü = İki atomlu, Çevrim = Otto (r = 8.0, yanma ısısı 3000 J, emme sıcaklığı 300 K) seçip <em>Çevrimi kur</em>'a bas: tablo bu dört satırı, çevrim göstergeleri 56.47 % verim ve 64.01 % Carnot sınırı gösterir. Verim yanma ısısına değil yalnızca r ve γ'ya bağlıdır; Q<sub>in</sub>'i iki katına çıkarmak net işi iki katına çıkarır, verimi değiştirmez. Gerçek benzinli motorlar sürtünme, silindir duvarlarına ısı kaybı, sonlu hızda yanma ve yüksek sıcaklıkta düşen γ yüzünden bu idealin epey altında çalışır.",
+      "Bu ideal Otto çevriminde alınan 3.000 J ısının yaklaşık 1.694 J’ü net işe dönüşür, 1.306 J’ü çevreye verilir. İkisini topladığında başlangıçtaki ısı girdisini bulursun. Gaz bir çevrim sonunda başlangıç durumuna döndüğü için iç enerjisindeki net değişim sıfırdır.",
   },
   misconceptions: [
     {
@@ -292,5 +292,5 @@ window.ACELYA_DIGEST["termodinamik"] = {
       note: "Carnot verimi için kısa bir hesaplayıcı; entropi ve Clausius eşitsizliğiyle bağlantısı, formül odaklı.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

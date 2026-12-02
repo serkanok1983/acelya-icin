@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["salgin-modelleri-sir"] = {
       "Sayfada dene: 01 sekmesinde β'yı 0,20 yap ve Sona atla. Kartlar zirve 15 348 kişi (15,35 %) 90,72 günde, son büyüklük 79,685 % (I₀ → 0 sınırı 79,681 %), r +0,1000 /gün ve ikiye katlanma 6,93 gün gösterir; durum satırı aşmayı 29,68 % olarak yazar. 03 sekmesinin varsayılanı (R₀ = 2, I₀ = 1) sönmeyi 49,2 % ± 2,2 ölçer.",
     ],
     result:
-      "R₀ = 2 iken nüfusun % 15,3'ü aynı anda, toplamda % 79,7'si enfekte olur; eşik % 50 olduğu hâlde salgın onu yaklaşık 30 puan aşar. Tek bir tohum ise yarı yarıya hiç salgın başlatamaz.",
+      "Bu model koşusunda aynı anda hasta olanların en yüksek payı yaklaşık %15,3’tür. Tüm dönem boyunca en az bir kez enfekte olanların payı ise yaklaşık %79,7’ye ulaşır. Birincisini eğrinin tepesinde, ikincisini izlem sonundaki birikimli sayımda okursun. İkisini ayırmak, bir salgın grafiğinin hangi soruyu yanıtladığını anlamaya yardım eder.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["salgin-modelleri-sir"] = {
     { title: "M. E. J. Newman · The spread of epidemic disease on networks (arXiv)", url: "https://arxiv.org/abs/cond-mat/0205009", note: "Phys. Rev. E 66, 016128 (2002): ağ üzerinde SIR modelinin bağ süzülmesi olarak kesin çözümü; 4. sekmedeki ağ kuramı." },
     { title: "R. Pastor-Satorras, A. Vespignani · Epidemic spreading in scale-free networks (arXiv)", url: "https://arxiv.org/abs/cond-mat/0010317", note: "Phys. Rev. Lett. 86, 3200 (2001): ölçeksiz ağlarda salgın eşiğinin ortadan kalkması." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

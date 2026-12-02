@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["momentum-itme-ve-carpismalar"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Hava yastığı darbeyi küçültmez, yalnız zamana yayar. Kuvvet–zaman alanını ölç, arabaları ve diskleri çarpıştır, roketi yakıtını geriye atarak hızlandır: momentum hep korunur, enerji her zaman korunmaz.",
+    "Aynı cismi aynı hızdan durdururken süre uzarsa ortalama kuvvet küçülür. Kuvvet–zaman grafiğinin alanından itmeyi bul. Çarpışan arabalarda toplam momentum ile kinetik enerjiyi ayrı ayrı izle.",
   hook:
-    "5 kilogramlık bir baş saatte 50 kilometreyle sert bir yüzeye çarpıp 5 milisaniyede durursa, kuvvet yarım sinüs biçiminde yükselip inse bile tepesi yaklaşık 22 000 newtona varır. Aynı baş bir hava yastığında 60 milisaniyede durursa tepe kuvvet 1800 newtona iner. Oysa iki durumda da baştan alınan momentum kuruşu kuruşuna aynıdır. Fark nereden geliyor?",
+    "Bir cismin hızını sıfıra indiren iki duruş düşün. İlki 5, ikincisi 60 milisaniye sürüyor. Başlangıç hızları aynıysa momentum değişimleri de aynıdır. Kuvvet–zaman eğrilerini çizerken aynı alanı daha uzun bir süreye yayman gerekir. Bu, ortalama kuvveti nasıl değiştirir?",
   bigIdea:
     "Kuvvetin zamana göre integrali momentum değişimine eşittir, <em>∫F dt = Δp</em>; yalıtılmış bir sistemde iç kuvvetler bu toplamı değiştiremez, bu yüzden çarpışmada momentum korunur, kinetik enerjiyi ise yalnız esneklik katsayısı e belirler.",
   story: [
@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["momentum-itme-ve-carpismalar"] = {
       "Temas: sıkışma evresi bir çeyrek salınımdır, (π/2)√(μ/k) = 1,5708·√(0,667/5000) = 18,14 ms. Boşalma, sertlik k/e² = 4k olduğu için bunun e katı sürer: 9,07 ms. Toplam (π/2)√(μ/k)(1 + e) = 27,21 ms. En büyük sıkışma δ_max = (u₁ − u₂)√(μ/k) = 4,0·0,01155 = 46,2 mm; kalıcı ezik δ_max(1 − e²) = 34,6 mm.",
     ],
     result:
-      "v₁ = +1,000 m/s, v₂ = +3,000 m/s, kayıp 4,000 J, temas 27,21 ms, δ_max 46,2 mm. Sayfa aynı değerleri 'ölçülen · kuram' biçiminde gösterir: '+1,000 · +1,000 m/s', '4,000 · 4,000 J', '27,21 · 27,21 ms', F–δ döngüsünün alanı 4,000 J.",
+      "Çarpışmadan sonra arabalar aynı yönde 1 ve 3 m/s ile gider. Toplam momentum yine 2 × 1 + 1 × 3 = 5 kg·m/s’dir. Hareket enerjisi ise 9,5 J’den 5,5 J’ye iner. Kuvvet–sıkışma grafiğinde kapalı eğrinin alanı olan 4 J, bu iki enerji arasındaki farkı verir.",
   },
   misconceptions: [
     {
@@ -214,5 +214,5 @@ window.ACELYA_DIGEST["momentum-itme-ve-carpismalar"] = {
     { title: "Wikipedia · Momentum", url: "https://en.wikipedia.org/wiki/Momentum", note: "Tarihçe: Descartes'ın 1644 hareket miktarı ve farkları, Huygens'in çarpışma yasaları (1652–1656, 1668, 1669), Newton'un 1687 tanımı, Leibniz'in itirazı (İngilizce)." },
     { title: "Wikipedia · Tsiolkovsky rocket equation", url: "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation", note: "Denklemin türetilişi ve tarihçesi: Moore (1810, 1813), Tsiolkovsky (1903), Goddard ve Oberth (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

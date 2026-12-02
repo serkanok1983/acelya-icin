@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["kaldirma-kuvveti"] = {
       "Sayfada küçük ölçekte dene: Cisim Buz (0 °C), Sıvı Deniz suyu, H = 10 cm seç; Kuram sütunu 0.6000 s gösterir, yani 2π√(0.08946 m / 9.81 m/s²). Silindirde BM = D²/(16h₀) olduğundan sınır D > √(8h₀(H − h₀)) ≈ 8.7 cm'dir: D = 8.5 cm'de GM uyarısı belirir, 9.0 cm'de kaybolur.",
     ],
     result:
-      "Tepesi 30 m görünen bu buz kütlesi yaklaşık 285 m kalınlığındadır ve 255 m'si su altındadır. Eklenmiş kütle ihmal edilince yaklaşık 32 saniyelik bir periyotla dalıp çıkar; gerçekte çevresindeki suyu da sürüklediği için daha yavaş salınır. Dik durabilmesi için eni en az yaklaşık 214 m, yani kalınlığının dörtte üçü olmalıdır. Eriyerek daralan ya da buzul cephesinden ince bir dilim olarak kopan buz kütleleri bu yüzden devrilebilir. Gerçek buzul buzu içindeki hava kabarcıkları yüzünden biraz daha hafif olabilir; o zaman su üstündeki pay da biraz büyür.",
+      "Modelde 30 metrelik görünür bölüm, yaklaşık 285 m toplam kalınlığa ve 255 m batmış bölüme karşılık gelir. Oranı 255/285 ≈ 0,895 olarak denetleyebilirsin. Hacmin aynı kesri yer değiştiren deniz suyunu belirler. Yaklaşık 32 saniyelik düşey salınım hesabı, buzla birlikte ivmelenen suyu hesaba katmaz.",
   },
   misconceptions: [
     {
@@ -265,5 +265,5 @@ window.ACELYA_DIGEST["kaldirma-kuvveti"] = {
       note: "Yüzen Cisimler Üzerine'nin tek Yunanca kopyasını saklayan el yazmasının öyküsü: 1229'daki dua kitabı, Heiberg'in 1906 incelemesi ve modern görüntüleme (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

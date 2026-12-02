@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["veritabanlari"] = {
       "Her zaman bu kadar temiz bitmez. «Hazır şema»dan «Adres: 3NF ama BCNF değil; bağımlılık kaybı kaçınılmaz» seçeneğini aç: Sehir, Sokak → PostaKodu ve PostaKodu → Sehir. Aday anahtarlar {Sehir, Sokak} ve {Sokak, PostaKodu}; bütün nitelikler asal olduğundan ilişki 3NF'dir, ama PostaKodu üst anahtar olmadığından BCNF değildir. BCNF ayrışımı (Sehir, PostaKodu) ve (Sokak, PostaKodu) kayıpsızdır, yine de Sehir, Sokak → PostaKodu artık hiçbir parçada tek başına denetlenemez.",
     ],
     result:
-      "{OgrNo}⁺ = {OgrNo, Ad, Bolum}; tek aday anahtar {OgrNo, Ders}; ilişki 1NF'de kalır (2NF'yi OgrNo → Ad bozar); (OgrNo, Ad, Bolum) ve (OgrNo, Ders, Not) ayrışımı BCNF'dir, kayıpsızdır ve iki bağımlılığı da korur: sayfadaki «BCNF ayrışımı» kartı «2 ilişki» ve altında «kayıpsız · bağımlılıklar korunuyor» yazar. Adres şemasında aynı kart «kayıpsız · 1 bağımlılık korunmuyor» der; 3NF sentezi ilişkiyi tek parça bırakarak ikisini birden sağlar. BCNF ile bağımlılık koruma arasında seçim yapmak gereken klasik durum budur.",
+      "Öğrenci numarası tek başına ad ve bölümü belirler. Notu bulmak için ders de gerekir, bu yüzden tek aday anahtar (OgrNo, Ders) çiftidir. Öğrenci bilgileri ile ders notlarını ayırınca iki tablo BCNF’yi sağlar. Ortak OgrNo öğrenci tablosunu belirlediği için birleştirme kayıpsızdır. İki bağımlılık kendi tablolarında sınanabildiği için onları denetlemek üzere birleştirme yapmak gerekmez.",
   },
   misconceptions: [
     {
@@ -207,5 +207,5 @@ window.ACELYA_DIGEST["veritabanlari"] = {
     { title: "SQLite · Datatypes In SQLite", url: "https://www.sqlite.org/datatype3.html", note: "Bölüm 4.1 ve 6: NULL her değerden küçük sayılır ve sıralamada en başa gelir; bölüm 7: varsayılan BINARY karşılaştırması metni bayt sırasıyla dizer (İngilizce)." },
     { title: "MIT OpenCourseWare · 6.830 Database Systems (Güz 2010)", url: "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/", note: "Madden, Morris ve Stonebraker'ın lisans ve lisansüstü dersi: ders notları, alanın özgün makalelerinden okuma listesi, ödevler ve çözümlü sınavlar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

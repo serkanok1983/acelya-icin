@@ -82,7 +82,7 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
       "İlk bölüm amaç ve zamanı kurar. Engel yeni karar gerektirir. Son bölüm kararın sonucunu gösterir.",
       "Üç perde her filmin yapısı veya dakika cetveli değildir. Bölümü, yeni bir amaç veya bilgiyle başlayan eylem değişimi üzerinden ayır."
     ],
-    "result": "Üç perde bazı anlatılardaki büyük eylem geçişlerini görmeye yarar. Sürümde teslimin kime ve hangi koşulla yapıldığı değiştiği için sonuç yerini bulur."
+    "result": "İlk amaç zarfı vapura yetiştirmektir. Kapının kapanması bu yolu keser. Son eylemde kurye zarfı bekleyen yolcuya verir ve görevin nasıl değiştiğini açıklar. Böylece sonuçta yalnız engelin aşılıp aşılmadığını değil, teslimin kime yapıldığını da yeniden düşünürüz."
   },
   "misconceptions": [
     {
@@ -194,5 +194,5 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
       "note": "Klasik anlatıda amaç, nedensellik ve mekân sürekliliğine ilişkin yazarın açıklaması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

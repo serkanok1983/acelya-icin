@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["tarihsel-veri-ve-haritalar"] = {
       "Duyarlılığı tart: ikinci dönemde göreli risk 587,6 / 115,7 = 5,1, basılmış sayılarla 537 / 115 = 4,7 olur. Snow “yaklaşık beş kat” der; iki değer de bu yargıyı destekler. Sayfada <strong>Oranları yeniden hesapla</strong> düğmesiyle aynı tabloyu görebilirsin.",
     ],
     result:
-      "İlk yedi haftada lağım karışmış su içen evlerde ölüm oranı yaklaşık 8,4 kat yüksektir. İki basılmış değer (59 ve 537) sayılarla uyuşmaz ve 1855 baskısının taranmış kopyasında da aynen böyle basılıdır, yani hata dijital metinde değildir. 537'de oran yanlıştır; 59'da hatanın ölüm sayısında mı, ev sayısında mı, oranda mı olduğunu bu kaynaktan bilemeyiz. Snow'un vardığı sonuç her iki durumda da ayakta kalır.",
+      "İlk yedi haftada Southwark and Vauxhall’ın su verdiği evlerde 10.000 ev başına 315,4, Lambeth’in evlerinde 37,5 ölüm kaydedildi. Oran yaklaşık 8,4 kattır. Payda ev sayısı olduğundan bu sayılar tek tek su içen kişilerin riskini ölçmez. Basılı 59 ve 537 değerleri yeniden hesapla uyuşmasa da iki şirket arasındaki farkın yönü değişmez.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["tarihsel-veri-ve-haritalar"] = {
     { title: "Wikipedia · 1854 Broad Street cholera outbreak", url: "https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak", note: "Salgının seyri, Henry Whitehead ve ilk vaka, Sağlık Kurulu'nun miazma yargısı, William Farr ve Voronoi yaklaşımı (İngilizce)." },
     { title: "Wikipedia · Estimates of historical world population", url: "https://en.wikipedia.org/wiki/Estimates_of_historical_world_population", note: "Sayfadaki on tahmin dizisinin kaynak tablosu, tahmin yöntemleri ve eski dönem tahminlerinin belirsizliği üzerine notlar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

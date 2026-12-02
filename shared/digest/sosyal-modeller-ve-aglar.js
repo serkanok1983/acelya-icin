@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
       "Tohum 1: çekilen kalabalıkta eşiği 0 olan tam 1 kişi var (beklenen 1,94 yerine), sonraki en düşük eşik σ = 12,1'de 1,78, σ = 12,3'te 1,40. İkisi de 1'den büyük; birinci adımdan sonra kimse katılmaz ve çığ r = 1'de durur.",
     ],
     result:
-      "Sürekli modelde σ = 12,1 dengesi 4,55 ≈ 4,6 kişi, σ = 12,3 dengesi 100 kişidir; sıçrama σc ≈ 12,22'de olur. Sonlu bir kalabalıkta aynı geçiş, sonucu tek tek eşiklerin rastlantısal dizilişine bırakan bulanık bir bölgeye dönüşür.",
+      "Sürekli model σ = 12,1 için yaklaşık 4,55’e, 12,3 için yaklaşık 100’e yaklaşır. İlk sayının kesirli olması onun sürekli bir model dengesi olmasındandır. Gerçek bir yüz kişilik dizide ise sonraki katılımı, sıradaki kişinin eşiğinin o andaki katılımcı sayısını aşıp aşmaması belirler.",
   },
   misconceptions: [
     {
@@ -206,5 +206,5 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
     { title: "Broido ve Clauset · Scale-free networks are rare (arXiv)", url: "https://arxiv.org/abs/1801.03400", note: "Yaklaşık 1000 ağ veri kümesinde güç yasası sınaması: %4 en güçlü, %52 en zayıf kanıt; Nature Communications 10, 1017 (2019) (İngilizce)." },
     { title: "Wikipedia · Dunbar's number", url: "https://en.wikipedia.org/wiki/Dunbar%27s_number", note: "Dunbar 1992 tahmini (148, 100–230), Lindenfors, Wartel ve Lind 2021 yeniden hesaplaması ve Dunbar'ın yanıtı; tartışmalı ifadeler sayfada işaretli (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

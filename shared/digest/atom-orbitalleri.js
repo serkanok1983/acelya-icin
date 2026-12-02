@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["atom-orbitalleri"] = {
       "Ölçümle karşılaştır: NIST, Hα'yı havada 656,279 ± 0,003 nm verir. Havanın kırılma indisi bu dalga boyunda yaklaşık 1,000276'dır, 656,470 nm / 1,000276 ≈ 656,288 nm; sayfa da '656,470 nm / 656,288 nm' yazar. NIST'in 656,279 nm'si ince yapı bileşenlerinin ayrılamayan karışımıdır; kalan +0,009 nm, Bohr formülünün içermediği bu ince yapıdan gelir.",
     ],
     result:
-      "λ∞ = 656,112 nm, λ<sub>H</sub> = 656,470 nm (vakum), λ<sub>D</sub> = 656,291 nm; izotop kayması ≈ 0,18 nm. Çekirdeğin sonlu kütlesi ölçümün yüz katı büyüklüğünde bir etkidir; ince yapı ise birkaç pikometrelik bir etki.",
+      "Hidrojen için bulunan 656,470 nm ile döteryum için bulunan 656,291 nm arasındaki fark yaklaşık 0,18 nm’dir. İki atomda da elektron aynı ana enerji düzeyleri arasında geçer. Fark, çekirdek kütlesinin değişmesinden kaynaklanır. Hesabı ölçümle karşılaştırırken her iki dalga boyunun da vakum için verildiğine dikkat et.",
   },
   misconceptions: [
     {
@@ -289,5 +289,5 @@ window.ACELYA_DIGEST["atom-orbitalleri"] = {
       note: "Gerçel orbitallerin biçimleri, s-p-d-f adlarının spektroskopi kökeni ve Mulliken'in 'orbital' terimi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

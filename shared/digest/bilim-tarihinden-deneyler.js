@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
       "Sayfada dene: Cavendish sekmesinde \"Büyük küreler A konumuna\" düğmesine bas, en az üç uç nokta kaydolana kadar bekle (\"Zaman hızı\" × 120 işi hızlandırır), sonra \"B konumuna\" geç. Ölçülen periyot 7,50 dk çıkar; G ve yoğunluk ise tıklama anına ve okuma gürültüsüne göre yüzde birkaç oynar. Örneğin bir koşuda 6,74 × 10⁻¹¹ m³ kg⁻¹ s⁻² ve 5,450 g/cm³ okunur.",
     ],
     result:
-      "Model terazisi 1,17 × 10⁻³ rad (0,067°) döner; çubuk ucu bir milimetre kadar, ölçek bölmesinin dört katı kadar oynar. Cavendish'in 5,448'i bugünkü birimlerle G ≈ 6,74 × 10⁻¹¹ m³ kg⁻¹ s⁻² demektir. Ama Cavendish'in kendisi bu sayıyı hiç yazmadı.",
+      "Modelde çubuk yaklaşık 0,067° döner. Uçtaki yaklaşık 1,07 mm kayma, 0,254 mm’lik dört ölçek bölmesinden biraz büyüktür. Cavendish’in bildirdiği 5,448 değeri Dünya’nın göreli yoğunluğudur. G ≈ 6,74 × 10⁻¹¹ m³ kg⁻¹ s⁻² ise bu ölçümün bugünkü birimlerle yeniden ifadesidir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
     { title: "Wikipedia · Cavendish experiment", url: "https://en.wikipedia.org/wiki/Cavendish_experiment", note: "Michell'in aleti, 1797–98 ölçümleri, düzeneğin ölçüleri, 5,448 ± 0,033 ve Baily'nin 1821'de bulduğu hata, G'nin sonradan çıkarılması (İngilizce)." },
     { title: "Wikipedia · Rømer's determination of the speed of light", url: "https://en.wikipedia.org/wiki/R%C3%B8mer%27s_determination_of_the_speed_of_light", note: "1676 duyurusu ve öngörüsü, 22 dakika, Huygens'in 1690 örneği, Cassini'nin itirazı ve Bradley'nin sapınçlık ölçümü (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

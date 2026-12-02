@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["ucak-muhendisligi-ve-aerodinamik"] = {
       "Süzülüş: küçük süzülüş açısında yatay yol ≈ h·(L/D) = 2000 m × 12,51 = 25,0 km. Sayfanın adım adım uçuşu 25,21 km bulur. Fark kinetik enerjidedir: sabit C<sub>L</sub>'de uçak alçaldıkça 41,9'dan 38,0 m/s'ye yavaşlar; (41,9² − 38,0²)/(2 × 9,80665) ≈ 16 m'lik ek ‘yükseklik’ 12,51 ile çarpılınca 0,2 km eder.",
     ],
     result:
-      "V<sub>s</sub> ≈ 29,7 m/s; (L/D)<sub>maks</sub> = 12,51, C<sub>L</sub> = 0,750 ve V<sub>md</sub> = 42,0 m/s'de; orada sürükleme 862 N, güç 36,2 kW; 2000 m'den süzülüş yaklaşık 25 km. Sayfa aynı sayıları verir. Dikkat et: en uzağa götüren hız tutunma kaybı hızının 1,41 katıdır; motoru duran pilot burnu ne çok kaldırmalı ne çok bastırmalıdır. Model parabolik kutup eğrisidir; C<sub>D0</sub> ve e'nin hızla değişmediğini, havanın durgun olduğunu varsayar.",
+      "Model uçağında tutunma kaybı hızı yaklaşık 29,7 m/s, en büyük kaldırma/sürükleme oranı 12,51 ve bu orandaki hız yaklaşık 42,0 m/s’dir. Bu noktada sürükleme 862 N, gereken güç yaklaşık 36,2 kW olur. Oranın geometrik anlamını 2.000 m × 12,51 ≈ 25 km ile okuyabilirsin. Bu ideal süzülüş mesafesi, modelin durgun hava ve sabit kutup eğrisi varsayımlarına bağlıdır.",
   },
   misconceptions: [
     {
@@ -217,5 +217,5 @@ window.ACELYA_DIGEST["ucak-muhendisligi-ve-aerodinamik"] = {
     { title: "Wikipedia · Wright brothers", url: "https://en.wikipedia.org/wiki/Wright_brothers", note: "1901 rüzgâr tüneli, Smeaton katsayısı, 1902 planörü ve 17 Aralık 1903 uçuşlarının belgeli anlatımı." },
     { title: "Wikipedia · Range (aeronautics)", url: "https://en.wikipedia.org/wiki/Range_(aeronautics)", note: "Breguet menzil denkleminin jet ve pervaneli uçaklar için türetimi." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

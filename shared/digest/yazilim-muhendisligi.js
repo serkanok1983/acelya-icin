@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
       "Sayfada sına: varsayılan ayarda kartlar PERT 35,33 ve 4,01; 'PERT + normal yaklaşım %74,7' yazar. 20.000 koşuluk Monte Carlo ölçümü %73,9, 31 gün için %16,3, %80 güvenli süre için 38,9 gün verir; ölçülen σ 4,27 gündür. Farkın kaynağı benzetim değil, σ = (b − a)/6 kuralının ve normal eğrinin yaklaşık oluşudur.",
     ],
     result:
-      "Beklenen süre 35,33 gün, standart sapma 4,01 gün; 38 günde bitme olasılığı yaklaşık %75 (ölçülen %73,9), 31 günde bitme olasılığı yaklaşık %14 (ölçülen %16,3). Tek sayı söylemen gerekiyorsa en olası süreyi değil, bir güven düzeyini söyle: %80 için yaklaşık 39 gün.",
+      "Bağımsız görevler için beklenen toplam süre 35,33 gün, standart sapma 4,01 gündür. Yaklaşık modele göre 38 günde bitme olasılığı %75, 31 günde bitme olasılığı %14’tür. Benzetimde yaklaşık %73,9 ve %16,3 gözlenir. En olası görev sürelerini toplamak, projenin o tarihte bitme olasılığını vermez.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
     { title: "Vikipedi · Git (yazılım)", url: "https://tr.wikipedia.org/wiki/Git_(yazılım)", note: "Git'in 2005'te BitKeeper'ın yerine doğuşu ve dağıtık sürüm kontrolünün tasarım hedefleri (Türkçe)." },
     { title: "Wikipedia · Little's law", url: "https://en.wikipedia.org/wiki/Little%27s_law", note: "L = λW bağıntısı, dağılımdan bağımsız oluşu ve sonlu gözlem penceresi çekincesi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

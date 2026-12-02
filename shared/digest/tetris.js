@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["tetris"] = {
   tagline:
     "Yedi parça, on sütun, yirmi satır. Moskova'da bir araştırmacının boş vakit oyununun arkasında polyomino sayımı, dönme matrisleri, hafızasız bir zar ve bilgisayar biliminin en ünlü açık sorusu duruyor.",
   hook:
-    "Dört kareyi kenar kenara yapıştırarak kaç farklı şekil yapabilirsin? Cevap, soruyu nasıl sorduğuna göre 5, 7 ya da 19'dur; Tetris ortadakini seçmiştir. Daha tuhafı şu: bu sayfadaki oyunu ne kadar iyi oynarsan oyna, sonunda kaybedeceğin matematiksel olarak kanıtlanmıştır.",
+    "Dört kareyi kenarlarından birleştirdiğinde kaç farklı parça yapabilirsin? Döndürülmüş bir L’yi aynı parça sayarsan ve aynadaki görüntüsünü ayrı tutarsan yedi şekil bulursun. Oyunda göreceğin parçalar bu kuralla seçilir. Peki bir parçanın bir süredir gelmemesi sıradaki çekilişi etkiler mi?",
   bigIdea:
     "Tetris, sonlu bir ızgarada yedi <strong>tetromino</strong>yla oynanan bir geometri ve olasılık problemidir: parçayı döndürmek bir matris çarpımıdır, sıradaki parça bir zar atışıdır ve en iyi yerleşimi bulmak, bilinen bütün algoritmaları zorlayan türden bir sorudur.",
   story: [
@@ -61,7 +61,7 @@ window.ACELYA_DIGEST["tetris"] = {
         title: "Hiç dokunmazsan: en kötü oyuncu",
         predict:
           "Yeni Oyun'a bas ve ellerini çek. Parçalar hep aynı yerde belirip üst üste yığılacak. Oyun kaç parçada biter: 5 mi, 10 mu, 20 mi? İlk parçanın yere inmesi kaç saniye sürer?",
-        do: "Kronometreyi Yeni Oyun'a bastığın anda başlat. İlk parçanın yere oturduğu (Sonraki kutusunun değiştiği) anı ve 'Oyun Bitti' yazısının çıktığı anı not et; kaç parça yerleştiğini say. Deneyi birkaç kez tekrarla.",
+        do: "Yeni oyun başlattığında kronometreyi aç ve parçalara dokunma. Sonraki kutusu ilk kez değiştiğinde geçen süreyi yaz. Oyun bittiğinde süreyi ve yerleşen parça sayısını kaydet. Birkaç turda değişen parça dizisinin bu iki ölçüyü nasıl etkilediğini karşılaştır.",
         observe:
           "İlk parça yatay I ise yaklaşık 12, başka bir parçaysa yaklaşık 11.4 saniyede oturur. Yığın 4.–7. sütunlarda yükselir. On denemenin kabaca üçü 10, beşi 11, kalanı 12–13 parçada biter; ortalama süre 67 saniye dolayındadır. Skor 0 kalır.",
         explain:
@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["tetris"] = {
       "(d) Torbada en kötü durum: I bir torbanın ilk, sonraki torbanın son parçasıdır. Araya 6 + 6 = 12 parça girer; 13. parça kesinlikle I'dır.",
     ],
     result:
-      "6 parçalık payla I'nın yetişme olasılığı yalnızca yüzde 60'tır; ortalama bekleme 7, yüzde 90 güven için gereken pay 15 parçadır. Torba aynı beklemeyi 13 parçayla sınırlar. Hafızasız zarla dörtlü kovalamak, beş denemenin ikisinde kaybedilen bir bahistir.",
+      "Altı parça içinde en az bir I görme olasılığı yaklaşık %60,34’tür. İlk I’ya kadar sayılan parça sayısı ortalama 7, ortanca 5’tir. %90 eşiğini 15 parça geçer. Burada aynı sonuç art arda gelebilir. Yedi parçalık torba modelinde ise ardışık iki I arasına en çok 12 başka parça girer, 13. çekilişte I gelmiş olur.",
   },
   misconceptions: [
     {
@@ -222,5 +222,5 @@ window.ACELYA_DIGEST["tetris"] = {
     { title: "MathWorld · Tetromino", url: "https://mathworld.wolfram.com/Tetromino.html", note: "Serbest, tek yüzlü ve sabit tetromino sayıları ile döşeme sonuçları." },
     { title: "MathWorld · Polyomino", url: "https://mathworld.wolfram.com/Polyomino.html", note: "n kareli polyominoların sayım tabloları ve Golomb'un çalışmalarına kaynakça." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

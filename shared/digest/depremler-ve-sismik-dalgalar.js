@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
       "Kayma iki katına çıkarsa moment de iki katına çıkar: ΔM_w = (2/3) log₁₀ 2 ≈ 0,20. Sayfada dene: 03 sekmesi varsayılanken Ortalama kayma D kaydırıcısını 3,02 m'ye getir; M_w 7,16 olur. Kayma modülünü 60 GPa yapmak da aynı sonucu verir, çünkü M₀ yalnız μ·A·D çarpımına bakar."
     ],
     result:
-      "M₀ ≈ 3,44 × 10¹⁹ N·m, M_w ≈ 6,96 (9,05 sabitiyle 6,99), E ≈ 1,72 × 10¹⁵ J. Kaymayı iki katına çıkarmak büyüklüğü yalnız 0,20 artırır; bir tam birim için momentin 31,6 kat büyümesi gerekir."
+      "Bu fay için sismik moment yaklaşık 3,44 × 10¹⁹ N·m, moment büyüklüğü yaklaşık 7’dir. Fay alanı ve kayacın kayma modülü aynıyken kaymayı iki katına çıkarmak momenti de iki katına çıkarır. Büyüklük ölçeği logaritmik olduğundan sayı yalnızca yaklaşık 0,20 artar. Bu hesap tek başına belirli bir binadaki sarsıntıyı vermez."
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
     { title: "Wikipedia · Inge Lehmann", url: "https://en.wikipedia.org/wiki/Inge_Lehmann", note: "1936 tarihli \"P′\" makalesi ve 1929 Murchison depremi kayıtlarından iç çekirdek önerisi (İngilizce)." },
     { title: "USGS · M 7,6 – Kocaeli (Derince yakını), 17 Ağustos 1999", url: "https://earthquake.usgs.gov/earthquakes/eventpage/usp0009d4z", note: "USGS olay sayfası (M 7,6 mwc, 17 Ağustos 1999 00:01 UTC). Tablodaki öbür depremler de USGS kataloğuyla aynı: 1960 Şili 9,5; 1964 Alaska 9,2; 2004 Sumatra 9,1; 2011 Tōhoku 9,1; 6 Şubat 2023 Pazarcık 7,8 ve Elbistan 7,5 (İngilizce)." }
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

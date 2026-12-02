@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["vektorler"] = {
       "Geometrik denetim: bu rotada yere göre hız (3.2, 2.4) m/s, suya göre hız (−1.8, 2.4) m/s'dir. Skaler çarpımları −5.76 + 5.76 = 0: en iyi rotada tekne, suya göre hızını yere göre hızına dik tutar. Yere göre hızın büyüklüğü √(3.2² + 2.4²) = 4.00 m/s. Sayfada 03 sekmesinde u = 5.0, v = 3.0 yapıp “En az sürüklenme rotası” ve “Sonuca atla”ya basarsan 41.67 s, 133.33 m ve 4.00 m/s'yi okursun; θ = 20° için 140.97 m, θ = 60° için 160.13 m çıkar, ikisi de daha kötüdür.",
     ],
     result:
-      "En kısa süre θ = 0'da 33.33 s'dir ve 166.67 m sürüklenmeye mal olur. En az sürüklenme sin θ = v/u = 0.6, yani θ = 36.87° ile 133.33 m'dir ve geçiş 41.67 s sürer. Aradaki 33 metrelik kazancın bedeli 8 saniyeden biraz fazladır: hangi rotanın “en iyi” olduğu neyi en aza indirmek istediğine bağlıdır.",
+      "Tam karşıya yönelmek geçiş süresini 33,33 saniyeye indirir ve tekne 166,67 m sürüklenir. Akıntıya karşı 36,87° yönelince sürüklenme 133,33 m’ye iner, süre 41,67 saniyeye çıkar. Bu iki rotayı haritada karşılaştır. Birincisinde karşı kıyıya dik hız bileşeni en büyüktür, ikincisinde ise kıyı boyunca biriken yer değiştirme en küçüktür.",
   },
   misconceptions: [
     {
@@ -299,5 +299,5 @@ window.ACELYA_DIGEST["vektorler"] = {
       note: "Tarihçe bölümü: Bellavitis, Hamilton, Grassmann, Gibbs ve Wilson; sözcüğün kökeni (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

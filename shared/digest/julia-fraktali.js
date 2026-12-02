@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["julia-fraktali"] = {
       "Üstte Re(c) = −0,5, Im(c) = 0 yazıp Kuralı uygula'ya bas; N = 160 seç. İlk sekmede Re(z₀) = −0,36 ve Im(z₀) = 0 ile Noktayı seç ve Yörüngeyi aç. İlk adımlar −0,36 → −0,3704 → −0,36280384 → −0,3683733737…; 160. adımı ekran −0,366025 olarak yuvarlar. Negatif çarpan, gerçek eksende küçük hataların işaret değiştirerek küçülmesini açıklar.",
       "Aynı c ile başlangıcı 1,37 yap. Hesaplanan yol 1,37 → 1,3769 → 1,39585361 → 1,44840730 → 1,59788371 → 2,05323235 olur: n = 5'te R = 2 aşılır; Uzaklık kutusu 2,05323235 gösterir. Bu seçili başlangıcın kaçışı, yalnız yerel iticilikten otomatik çıkarılmadı; yörünge ve eşik ayrıca hesaplandı.",
     ],
-    result: "w₋ çekici, w₊ iticidir; ikisi de tam kendi değerinden başlatıldığında sabit kalır. Çekicilik yakın noktaların davranışıdır. Hesap boyutsuzdur; |λ| = 1 çıksaydı bu birinci derece test tek başına karar vermeyecekti.",
+    result: "w₋ ve w₊ başlangıçta tam kendi değerlerine konduğunda ikisi de yerinde kalır. Aradaki fark, yakınlarına bıraktığın bir noktanın ilk küçük sapmasında görülür. Sapma yaklaşık |λ| ile çarpılır. w₋ çevresinde küçülür, w₊ çevresinde büyür. |λ| = 1 çıkarsa sonraki terimlerin etkisini incelemek gerekir.",
   },
   misconceptions: [
     { myth: "Kaçmayan renkle boyalı bütün alan Julia kümesidir.", truth: "Kaçış resmi sonlu N'de elenmeyen başlangıçları gösterir. Gerçek sınırlı başlangıçlar K'yi, onların sınırı J'yi oluşturur. c = 0'da K kapalı disk, J çemberdir; sonlu renk örneklemesi ikisini kendiliğinden ayırmaz." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["julia-fraktali"] = {
     { title: "Evan Dummit · Introduction to Complex Dynamics", url: "https://dummit.cos.northeastern.edu/teaching_su23_3543/dynamics_5_introduction_to_complex_dynamics_v2.00.pdf", note: "Northeastern University ders notları: sabit nokta çarpanları, disk/çember ve doğru parçası örnekleri, genel kaçış eşiği ve kritik yörünge teoremi." },
     { title: "Robert L. Devaney · Role of the Critical Orbit", url: "https://math.bu.edu/DYSYS/FRACGEOM2/node2.html", note: "Boston University; ikinci derece ailede kritik yörünge, bağlantılılık ve Cantor ayrımı. Bu kaynak J_c simgesini dolu küme için kullanır; burada dolu küme K_c, sınırı J_c ile gösterilir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

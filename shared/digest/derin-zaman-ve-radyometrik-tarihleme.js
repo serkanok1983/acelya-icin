@@ -115,7 +115,7 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
       "Sayfada dene: 03'te <strong>En iyi doğruya götür</strong> eğimi 0,0216'ya yuvarlar; senin doğrunun yaşı bu yuvarlamayla birkaç milyon yıl yukarı kayar. Bu, son basamağın bile yaşta görünür olduğunu gösterir.",
     ],
     result:
-      "Granit yaklaşık 1501 Ma yaşındadır, başlangıç oranı 0,7038'dir. Yarı ömür seçimi yaşı yaklaşık %0,9 oynatır; izokron ise başlangıç oranını kendisi bulduğu için az Rb'li minerallerin yüzlerce milyon yıllık hatasından kurtulur.",
+      "Yedi mineralin doğrusundan yaklaşık 1.501 milyon yıl ve başlangıç stronsiyum oranı 0,7038 çıkar. Başlangıç oranı doğrunun dikey ekseni kestiği yerden, yaş ise eğimden gelir. Mineraller başlangıçta aynı oranı paylaşmadıysa ya da sonradan sistem madde alışverişi yaptıysa bu iki sayıyı aynı şekilde yorumlayamazsın.",
   },
   misconceptions: [
     {
@@ -189,5 +189,5 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
     { title: "Wikipedia · Isochron dating", url: "https://en.wikipedia.org/wiki/Isochron_dating", note: "İzokron denklemi; başlangıçtaki ürün miktarı için varsayım gerekmemesi; kapalı sistem ve ortak başlangıç bileşimi koşulları (İngilizce)." },
     { title: "Wikipedia · Signor–Lipps effect", url: "https://en.wikipedia.org/wiki/Signor%E2%80%93Lipps_effect", note: "Signor ve Lipps 1982; son fosilin gerçek yok oluşu göstermemesi, sölakant örneği ve ters yöndeki Jaanusson etkisi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

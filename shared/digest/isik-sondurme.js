@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["isik-sondurme"] = {
       "Denetle. Basılan düğmeler dört köşe ve orta: 5 basış. Köşe ışığı 1 kez, kenar ışığı 2 köşe + 1 orta = 3 kez, orta ışık 1 kez çevrilir: hepsi tek, hepsi söner. Çözüm tek olduğundan daha kısası yoktur.",
     ],
     result:
-      "Dört köşe ve orta: beş basış. Aynı beş düğme, 3×3'te hangi desenle başlarsan başla dokuz ışığın hepsini tersine çevirir; sayfada 3×3 seçip deneyebilirsin: yanıklar söner, sönükler yanar.",
+      "Dört köşeye ve merkeze birer kez basınca dokuz ışığın her biri tek sayıda durum değiştirir. Örneğin üst kenarın ortası iki üst köşeden ve merkezden etkilenir. Üç kez değişen o ışık sonunda ters durumdadır. Basış sırasını değiştirirsen her hücrenin etkilenme sayısı aynı kalır.",
   },
   misconceptions: [
     {
@@ -207,5 +207,5 @@ window.ACELYA_DIGEST["isik-sondurme"] = {
     { title: "Wikipedia · Merlin (console)", url: "https://en.wikipedia.org/wiki/Merlin_(console)", note: "Parker Brothers'ın 1978 tarihli el oyuncağı, tasarımcıları ve içindeki Magic Square oyunu (İngilizce)." },
     { title: "MIT OpenCourseWare · 18.06 Linear Algebra", url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/", note: "Gilbert Strang'in dersi: Gauss elemesi, rank, dört temel altuzay; bu defterdeki kavramların gerçek sayılardaki anlatımı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

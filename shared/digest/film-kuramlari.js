@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
   ],
   "worked": {
     "title": "Eisenstein · Biçim ve montaj",
-    "prompt": "Bir tren görevlisi bilet gişesinin dışındaki kapıya dönüp bakar. Saatin yakın planı. Yelkovan yerinde duruyor gibi görünür. Geniş plan. Sıradaki yolcuların bir bölümü bekler, bir bölümü kapıdan çıkar. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Tren görevlisi kapıya bakar. Saatin yakın planında yelkovan durmuş gibidir. Ardından geniş planda kimi yolcular bekler, kimileri çıkar. Son planı çıkarsan bekleyiş hakkında hangi yoruma dayanak bulmak güçleşirdi?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "Geniş planı şimdilik çıkar. Görevlinin kapıya bakışı ve durmuş gibi görünen yelkovan, perondaki yolcuların hangisinin beklemeyi sürdürdüğünü gösteriyor mu?",
       "Saatin durağanlığıyla insanların farklı hızlarda hareketi ayrı planlara dağıtılmış. Bir görüntü yanındaki görüntüye göre başka bir iş üstlenir.",
       "Yalnızca planlar arası bir fark bulmak yeterli değildir. Karşıtlığın zaman, toplumsal bekleyiş veya ritim hakkında neyi mümkün kıldığını açıkla."
     ],
-    "result": "Montaj bir karşılaşma olarak okunabilir. Ortak zamanı ölçen saat ile beklemenin farklı deneyimleri arasındaki karşıtlık, tek bir planın gösterdiğinden daha geniş bir düşünce kurar."
+    "result": "Saatin yelkovanı durmuş gibi görünürken yolcular aynı anda farklı kararlar alır. Saatin ardından geniş plana geçilmesi, ortak saat ile bekleyişin kişiden kişiye değişen anlamını yan yana getirir. Yalnız saati görseydik bu farkı kuracak yolcu eylemlerini bilemezdik."
   },
   "misconceptions": [
     {
@@ -212,5 +212,5 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
       "note": "Olay dünyası, olay örgüsü yapısı ve anlatma bilgisi üzerine yazarın makalesi."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

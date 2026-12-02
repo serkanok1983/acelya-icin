@@ -72,13 +72,13 @@ window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
   ],
   "worked": {
     "title": "Gregory Bateson · İletişim ve geri besleme",
-    "prompt": "Hatırlatma → yanıt gecikmesi → yeni hatırlatma. Toplantı saati yaklaşıyor. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Hatırlatma → yanıt gecikmesi → yeni hatırlatma. Toplantı saati yaklaşıyor. Mesajların karşılıklı etkisiyle zaman baskısının etkisini ayırmak için hangi iki zaman aralığına bakardın?",
     "steps": [
       "Atölyede ‘Gregory Bateson · İletişim ve geri besleme’ seçeneğini aç ve vurguyu belirle.",
       "Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir.",
       "Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz."
     ],
-    "result": "İletişim yaklaşımı bir eylemin sonraki mesaja nasıl koşul sağladığını inceler. Artan hatırlatma ile uzayan gecikme birlikte yinelenen bir döngü oluşturabilir."
+    "result": "İlk hatırlatmayı, yanıtın süresini ve ikinci hatırlatmayı ayrı kaydet. Toplantı yaklaşırken hem hatırlatma sayısı hem gecikme değişebilir. Benzer bir döngünün toplantıya daha çok zaman varken de görülmesi, iletişim örüntüsü yorumunu güçlendirir."
   },
   "misconceptions": [
     {
@@ -186,5 +186,5 @@ window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
       "note": "İletişim ve etkileşimin tarihsel birincil kaynağı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

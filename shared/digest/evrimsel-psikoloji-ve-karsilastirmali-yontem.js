@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["evrimsel-psikoloji-ve-karsilastirmali-yontem"] = {
   ],
   "worked": {
     "title": "Tinbergen · Mekanizma",
-    "prompt": "Sürünün bir üyesi kısa ses çıkardı. Ötekiler aynı anda başını kaldırdı. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Sürünün bir üyesi kısa bir ses çıkardı, ötekiler başlarını kaldırdı. Sesin davranışı başlatmış olabileceğini hangi sıra düşündürüyor? İkisini de başka bir olayın tetiklediği açıklamasını sınamak için hangi anları karşılaştırırdın?",
     "steps": [
       "Atölyede ‘Tinbergen · Mekanizma’ seçeneğini aç ve vurguyu belirle.",
       "Sesi ve aynı şiddette farklı bir sesi ayrı sunmayı düşün. Işık, başka kuş hareketleri ve tehlike görünürlüğü sabitse sesin rolü sınanabilir.",
       "Ses ile baş kaldırmanın art arda olması tek başına nedensellik göstermez. İkisi aynı üçüncü olaya yanıt olabilir."
     ],
-    "result": "Mekanizma yakın anda davranışı başlatan algısal, fizyolojik veya çevresel süreci araştırır. Burada kısa ses aday bir tetikleyicidir."
+    "result": "Ses, başların kalkmasından hemen önce gelir. Bu sıra kısa sesi olası tetikleyiciler arasına koyar. Aynı anda sürünün yanından başka bir şey geçtiyse iki davranışı da o başlatmış olabilir. Ses duyulan ve duyulmayan benzer anların kaydı bu açıklamaları ayırmaya yardım eder."
   },
   "misconceptions": [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["evrimsel-psikoloji-ve-karsilastirmali-yontem"] = {
       "note": "Yazarların yaklaşımı tanıttığı metin."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

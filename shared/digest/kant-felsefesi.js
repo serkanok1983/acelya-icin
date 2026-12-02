@@ -73,7 +73,7 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
       "Her kişinin aynı koşulda ilkeye göre hareket ettiğini düşün.",
       "İlkenin güvenilir söze ihtiyacı olup olmadığını sor."
     ],
-    "result": "İlke, dayandığı söz pratiğini zayıflatıyorsa evrenselleştirme sınamasında bir sorun belirir."
+    "result": "Maksim “Bir şeye ihtiyacım olunca geri vermeyi düşünmesem de iade sözü verebilirim” olsun. Herkes bu ilkeyi bilse ve uygulasa, sözü duyanın iade beklemesi için hangi neden kalırdı? Verilen söz güven uyandırmayınca eylem, yararlanmak istediği uygulamayı kendi eliyle işlemez kılar."
   },
   "misconceptions": [
     {
@@ -183,5 +183,5 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
       "note": "Kamu malı İngilizce çeviri. II. kısım."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

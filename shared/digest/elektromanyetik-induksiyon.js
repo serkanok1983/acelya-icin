@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["elektromanyetik-induksiyon"] = {
       "Sayfada dene: İlk bölümde h = 0,3 m, B = 1 T, v = 4 m/s, R = 2 Ω seçip x'i 0,15 m → 0,45 m → 0,75 m yap; kartlarda sırasıyla −1,20 V / 0,180 N (180 mN), 0,090 Wb (90 mWb) / 0 V ve +1,20 V / 0,180 N (180 mN) görürsün. İkinci bölümde B = 1 T, L = 0,3 m, v = 4 m/s, R = 2 Ω seçince P<sub>mek</sub> = I²R = 0,720 W (720 mW) okunur.",
     ],
     result:
-      "Girişte ve çıkışta |ℰ| = 1,20 V, |I| = 0,60 A, fren kuvveti 0,180 N (180 mN) ve anlık güç 0,720 W (720 mW); tam içeride Φ<sub>B</sub> = 0,090 Wb sabit kalırken akım ve kuvvet sıfırdır; tüm geçişin enerji faturası 0,108 J (108 mJ) olup tamamı dirençte ısıya dönüşür.",
+      "Çerçeve alan bölgesine girerken ve bölgeden çıkarken akımın büyüklüğü 0,60 A’dır. İki aralıkta akım yön değiştirir. Dirençte açığa çıkan güçse her ikisinde de 0,720 W’tır. Çerçeve tümüyle içerideyken akı 0,090 Wb değerinde sabit kalır. Burada akımın sıfır olması, akının değerinden çok değişiminin belirleyici olduğunu gösterir.",
   },
   misconceptions: [
     {
@@ -282,5 +282,5 @@ window.ACELYA_DIGEST["elektromanyetik-induksiyon"] = {
       note: "Faraday'ın Ağustos 1831 demir halka deneyi, Joseph Henry'nin 1830–1832 çalışmaları, Emil Lenz'in 1834 kuralı ve Maxwell–Faraday denkleminin türetilişi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

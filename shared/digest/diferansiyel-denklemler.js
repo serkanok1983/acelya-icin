@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
       "Sayfada aynı dersi gör: sekme 01'de Zamana bağlı: y′ = −2ty seç, Euler'de h = 1 ile −1.500000, h = 0.5 ile 0.000000, h = 0.1 ile 0.018035 çıkar; kesin değer 0.027473'tür.",
     ],
     result:
-      "T(10) ≈ 46.96 °C. Euler 5, 2.5 ve 1.25 dakikalık adımlarla 41.6, 44.58 ve 45.83 °C verir; hata her yarılamada yaklaşık yarıya iner (gözlenen mertebe 1.17 → 1.07 → 1). 12.5 dakikadan uzun adımda sayısal kahve oda sıcaklığının altına iner, 25 dakikadan uzun adımda yöntem kararsızdır: kahve “kaynar”.",
+      "On dakika sonra kesin sıcaklık 46,96 °C’dir. Euler yöntemi 5, 2,5 ve 1,25 dakikalık adımlarda sırasıyla 41,60, 44,58 ve 45,83 °C verir. Kritik durum h = 25 dakikadır. Bu adımda oda sıcaklığından fark her seferinde işaret değiştirir ve büyüklüğünü korur. Daha uzun adımlarda fark büyür. Bu salınım sayısal yönteme aittir, gerçek kahve oda sıcaklığına yaklaşır.",
   },
   misconceptions: [
     {
@@ -169,7 +169,7 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
       question: "y′ = −50y denklemini açık Euler ile çözüyorsun. Sayısal çözümün büyümemesi için adım en çok ne olabilir?",
       options: ["h = 0.5", "h = 0.04", "h = 0.02", "Her h çalışır, çünkü kesin çözüm söner"],
       answer: 1,
-      explanation: "Euler çarpanı 1 + hλ = 1 − 50h; |1 − 50h| ≤ 1 için h ≤ 2/50 = 0.04. h &gt; 0.02 iken çarpan negatiftir ve çözüm işaret değiştirerek söner; h &gt; 0.04'te ise büyür. Kesin çözümün sönmesi yöntemi kurtarmaz.",
+      explanation: "Euler çarpanı 1 + hλ = 1 − 50h; |1 − 50h| ≤ 1 için h ≤ 2/50 = 0.04. 0,02 &lt; h &lt; 0,04 iken çözüm işaret değiştirerek söner. h = 0,04’te büyüklüğü sabit kalır. h &gt; 0,04 için büyür. Kesin çözümün sönmesi yöntemi kurtarmaz.",
     },
     {
       question: "Doğrusal olmayan bir sistemin bir dengesinde Jacobian'ın izi 0, determinantı 2'dir. Ne söyleyebilirsin?",
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
     { title: "Wikipedia · Lotka–Volterra equations", url: "https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations", note: "Lotka ve Volterra'nın modeli, D'Ancona'nın Adriyatik verisi, korunan nicelik ve iç dengenin merkez olması (İngilizce)." },
     { title: "MacTutor · Henri Poincaré", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Poincare/", note: "II. Oscar yarışması, Phragmén'in bulduğu hata ve 1890'daki düzeltilmiş sürüm (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

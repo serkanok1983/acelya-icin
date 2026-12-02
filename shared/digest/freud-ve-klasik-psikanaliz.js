@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["freud-ve-klasik-psikanaliz"] = {
       "Saat bilgisinin değişmesini ve davranıştaki zamanlamayı ayrı yaz.",
       "İkinci haftada ulaşım, çalışma ve prova koşullarının değişip değişmediğini kontrol et."
     ],
-    "result": "Takvim açıklaması güçlenebilir. Aynı anda başka koşullar değiştiyse bunlar hâlâ olası açıklamalardır."
+    "result": "Başlangıç saati değiştikten sonra gecikmenin kaybolması takvim açıklamasıyla uyumludur. Değişiklikten önceki ve sonraki geliş saatlerini karşılaştırmak gerekir. Örneğin ulaşım düzeni de aynı hafta değiştiyse iki etkiyi bu kayıttan ayıramayız."
   },
   "misconceptions": [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["freud-ve-klasik-psikanaliz"] = {
       "note": "Bilinçdışı ve yapısal modelin tarihsel bağlamı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

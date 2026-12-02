@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["demografi-ve-nufus"] = {
       "Sınır durumu: ölüm yoksa l = 1 ve yenileme TDH'si = 1 / 0,4880 = 2,05. Cinsiyet oranı 120 olsaydı 220 / 100 = 2,20 olurdu. Böylece \"2,1\" sayısının iki bileşeni ayrılır: 2,05'i doğumdaki cinsiyet oranı, kalan 0,05'i doğurma yaşına dek ölen kızlar getirir.",
     ],
     result:
-      "Türkiye 2023'te GRR 0,795, NRR yaklaşık 0,77 ve yenileme düzeyi yaklaşık 2,1; 1950 ölümlülüğüyle aynı hesap 3,07 verir. TDH 1,629 olduğundan her kuşak, göç olmadan, kendinin yaklaşık dörtte üçü kadar bir kız kuşağı bırakır.",
+      "2023 oranlarıyla kadın başına 0,795 kız doğumu, yaşa göre sağkalım da katılınca yaklaşık 0,77 kızlık net yenilenme elde edilir. Aynı doğum dağılımına 1950 ölümlülüğü uygulanınca yenileme eşiği 2,11’den 3,07’ye yükselir. Bu bir dönem karşılaştırmasıdır. Bugün doğan kuşağın gelecekte kaç çocuğu olacağını öngörmez.",
   },
   misconceptions: [
     {
@@ -195,5 +195,5 @@ window.ACELYA_DIGEST["demografi-ve-nufus"] = {
     { title: "Our World in Data · Nüfus ve demografi gezgini", url: "https://ourworldindata.org/explorers/population-and-demography", note: "WPP 2024 göstergelerini ülke ve yıla göre gösteren gezgin: yaş gruplarına göre nüfus, doğurganlık, yaşam beklentisi, bağımlılık oranları (İngilizce)." },
     { title: "Wikipedia · Demographic transition", url: "https://en.wikipedia.org/wiki/Demographic_transition", note: "Thompson (sayfa 1930 der; American Journal of Sociology'deki “Population” makalesi Mayıs 1929 tarihlidir), Landry, Notestein (1940'lar–1950'ler), Fransa istisnası, Caldwell'in eleştirisi ve ikinci demografik geçiş (Lesthaeghe ve van de Kaa, 1986) (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

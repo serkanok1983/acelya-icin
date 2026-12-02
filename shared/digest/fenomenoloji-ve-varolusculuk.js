@@ -81,7 +81,7 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
       "Zaman ve ulaşım gibi koşulları ayrı sütuna yaz.",
       "Aynı hakkın ne zaman uygulanabilir olduğunu açıkla."
     ],
-    "result": "Biçimsel eşitlik ve fiilî hareket alanı ayrı ölçütlerle incelenebilir."
+    "result": "İki üyeye aynı yazılı izin verilmiştir. Biri gün boyu çalışıyorsa atölyenin açık olduğu saatle boş zamanının kesişip kesişmediğine bakmak gerekir. Saatler hiç kesişmiyorsa kâğıttaki aynı izin iki kişiye fiilen farklı hareket alanları açar."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
       "note": "Uyumsuzluk, eserler ve varoluşçuluğa mesafesi."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

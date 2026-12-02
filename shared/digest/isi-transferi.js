@@ -34,7 +34,7 @@ window.ACELYA_DIGEST["isi-transferi"] = {
       {
         "title": "Yalıtımın sıcaklık farkındaki payı",
         "predict": "Yalıtım eklenince iç yüzeyin sıcaklığı havaya yaklaşır mı?",
-        "do": "Duvar panelinde Yalıtım kalınlığı değerini 0 cm, sonra 6 cm yapın. Dış taşınım katsayısı 20 W/(m²·K) kalsın.",
+        "do": "Duvar panelinde dış taşınım katsayısını 20 W/(m²·K) olarak bırak. Yalıtım kalınlığını önce 0 cm, sonra 6 cm yap. Her iki durumda aynı iki ortam arasındaki ısı akısını ve sıcaklık profilini karşılaştır.",
         "observe": "Isı akısı 47,06'dan 10,39 W/m²'ye düşer. İç yüzey 14,12'den 18,70 °C dolayına çıkar.",
         "explain": "Akı azalınca iç taşınım tabakasındaki q/h düşüşü de azalır. Yalıtım sıcaklık farkının büyük kısmını taşır."
       },
@@ -70,13 +70,13 @@ window.ACELYA_DIGEST["isi-transferi"] = {
   ],
   "worked": {
     "title": "Birim alandan geçen ısı",
-    "prompt": "20 K farkta, 6 cm yalıtımla ve dış yüzeyde h = 20 W/(m²·K) iken akıyı hesaplayın.",
+    "prompt": "İki ortam arasında 20 K sıcaklık farkı var. 20 cm kalınlığındaki duvarın ısı iletkenliği 0,80, dışındaki 6 cm yalıtımınki 0,04 W/(m·K). İç ve dış taşınım katsayıları sırasıyla 8 ve 20 W/(m²·K). Bir metrekare duvardan geçen ısı gücünü bul. Sıcaklık farkının ne kadarı yalıtımda görülür?",
     "steps": [
       "Gövde direnci 0,20/0,80 = 0,25. Yalıtım direnci 0,06/0,04 = 1,50.",
       "İç ve dış yüzey dirençleri 1/8 = 0,125 ve 1/20 = 0,05 m²·K/W.",
       "20 K farkı toplam 1,925 m²·K/W dirence bölün."
     ],
-    "result": "q ≈ 10,39 W/m²."
+    "result": "20 K sıcaklık farkında her metrekareden yaklaşık 10,39 W ısı geçer. Direncin 1,50/1,925 ≈ %78’i yalıtım katmanındadır. Bu nedenle 20 K’lik sıcaklık düşüşünün yaklaşık 15,6 K’lik kısmı o katmanda görülür. Sıcaklık profiline bakarken en büyük düşüşü bu aralıkta ara."
   },
   "misconceptions": [
     {
@@ -176,5 +176,5 @@ window.ACELYA_DIGEST["isi-transferi"] = {
       "note": "Seri ve paralel ısıl dirençler."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

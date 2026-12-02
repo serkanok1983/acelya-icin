@@ -115,7 +115,7 @@ window.ACELYA_DIGEST["karar-ve-bilissel-yanliliklar"] = {
       "Sayfada doğrula: 04 · Beklenti kuramı sekmesinde varsayılan değerlerle tablonun Problem 3 satırı 898,1 · 1147,8 ve “B · uyuyor”, Problem 4 satırı 385,5 · 333,7 ve “C · uyuyor” gösterir. “Ağırlıksız: γ = δ = 1” ile Problem 3 A'ya döner ve uymaz.",
     ],
     result:
-      "Model Problem 3'te kesin 3000'i, Problem 4'te %20'lik 4000'i seçer: yayımlanmış çoğunluk kalıbının (%80 ve %65) aynısı. Bu kaymayı değer fonksiyonu değil, olasılık ağırlığının kesinlik yakınındaki dik sıçraması üretir; beklenen fayda doğrusal ağırlıkla buna izin vermez.",
+      "Model, ilk çiftte kesin 3.000’i, ikinci çiftte %20 olasılıkla 4.000’i seçer. İlk çiftteki iki kazanma olasılığını dörtte bire indirmek, sonuç tutarlarını değiştirmediği hâlde seçimi tersine çevirmiştir. Buradaki sayısal açıklama, kesin kazancın ağırlığının dörtte bire doğrusal biçimde inmeyişidir.",
   },
   misconceptions: [
     {
@@ -189,5 +189,5 @@ window.ACELYA_DIGEST["karar-ve-bilissel-yanliliklar"] = {
     { title: "Wikipedia · Prospect theory", url: "https://en.wikipedia.org/wiki/Prospect_theory", note: "1979 kuramı, birikimli beklenti kuramına (1992) geçiş ve birinci derece baskınlık sorunu (İngilizce)." },
     { title: "Wikipedia · Replication crisis", url: "https://en.wikipedia.org/wiki/Replication_crisis", note: "2015 Tekrarlanabilirlik Projesi (97 çalışmanın %36'sı, etkiler ortalama yarıya iner) ve çok laboratuvarlı tekrar projeleri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

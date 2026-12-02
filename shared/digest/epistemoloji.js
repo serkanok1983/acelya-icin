@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["epistemoloji"] = {
       "Sayfada dene: 04 sekmesinde <strong>Küçük dünya: 20 nesne</strong>'yi seç, <strong>+ Siyah kuzgun</strong> ve <strong>+ Beyaz ayakkabı</strong>'ya bas. İki sonsal 0,6207 ve 0,0793, toplam çarpan (log₁₀) +0,214, eşdeğer ayakkabı sayısı 4,66 görünür. Varsayılan bir milyon nesneli dünyaya dönünce aynı sayı 9950 olur.",
     ],
     result:
-      "Bir siyah kuzgun ve bir beyaz ayakkabıdan sonra P(H) 0,50'den 0,6207'ye, 0,05'ten 0,0793'e çıkar; küçük dünyada bir kuzgun yaklaşık 4,66 ayakkabıya bedeldir. Ayakkabının değeri, kuzgun olmayan şeylerin sayısı arttıkça erir; paradoksun Bayesçi çözümü bu ölçeklemedir.",
+      "Bu iki küçük dünyada aynı gözlemler, %50 önseli yaklaşık %62,07’ye, %5 önseli %7,93’e taşır. Siyah kuzgunun kanıt ağırlığı yaklaşık 4,66 beyaz ayakkabınınkine eşittir. Bu eşdeğerlik evrensel bir sayı değildir. Ayakkabının iki dünyada ne kadar sık görüldüğü değişince oran da değişir.",
   },
   misconceptions: [
     {
@@ -199,5 +199,5 @@ window.ACELYA_DIGEST["epistemoloji"] = {
     { title: "Wikipedia · Raven paradox", url: "https://en.wikipedia.org/wiki/Raven_paradox", note: "Hempel'in paradoksu, Nicod ölçütü, Good'un 1960 Bayesçi yanıtı ve 1967 karşı örneği “The White Shoe is a Red Herring” (İngilizce)." },
     { title: "Internet Encyclopedia of Philosophy · Gettier Problems", url: "https://iep.utm.edu/gettier/", note: "Yanlış çekirdek kanıt (Lehrer 1965) ve Feldman'ın itirazı, bozulamazlık (Lehrer ve Paxson 1969), nedensel kuram, sahte ambarlar, sezgilerin kültürler arası değişkenliği (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["tibbi-goruntuleme-fizigi"] = {
       "Sayfada doğrula: 03 · Ultrason sekmesinde \"Katman dizisi\" menüsünden \"Kalın yağ\"ı seç (5 MHz, 2 dalga): tablo 4,00 cm · 55,94 µs · 4,31 cm · +3,1 mm · −39,4 dB ve 5,00 cm · 68,60 µs · 5,28 cm · +2,8 mm satırlarını verir.",
     ],
     result:
-      "Yankı 55,94 µs sonra gelir ve 4,31 cm'de gösterilir (gerçek 4,00 cm, +3,1 mm); düzeyi −39,4 dB'dir (yansımadan −19,4, yoldan −20,0 dB). Kas–karaciğer sınırı 5,00 cm yerine 5,28 cm'de görünür.",
+      "Yankı 55,94 µs sonra geri gelir. Cihaz, varsaydığı ses hızıyla sınırı 4,31 cm’de gösterir. Modelde gerçek derinlik 4,00 cm’dir. Bu 3,1 mm’lik fark, dokunun yer değiştirmesinden kaynaklanmaz. Aynı gidiş-dönüş süresinin farklı bir yayılma hızıyla uzaklığa çevrilmesinden doğar.",
   },
   misconceptions: [
     {
@@ -269,5 +269,5 @@ window.ACELYA_DIGEST["tibbi-goruntuleme-fizigi"] = {
       note: "Erişkin için tipik etkin dozlar (göğüs filmi 0,1, göğüs BT'si 6,1, karın-pelvis BT'si 7,7, PET/BT 22,7 mSv) ve ABD'de yılda yaklaşık 3 mSv doğal ışınım; son gözden geçirme 15 Nisan 2025.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

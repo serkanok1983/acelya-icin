@@ -23,6 +23,7 @@ const ONLY = (() => { const i = args.indexOf("--only"); return i >= 0 ? args[i +
 
 const errors = [];
 const warnings = [];
+let openstaxSections = 0;
 const err = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
@@ -276,6 +277,9 @@ for (const slug of pages) {
   else {
     if (d.lab.intro) checkHtml(w("lab.intro"), d.lab.intro);
     d.lab.experiments.forEach((e, i) => ["title", "predict", "do", "observe", "explain"].forEach((k) => checkText(w(`lab.experiments[${i}].${k}`), e[k], k === "title" ? 4 : 30, k === "title" ? 90 : 600)));
+    d.lab.experiments.forEach((e, i) => {
+      if (e.id !== undefined && !/^deney-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id)) err(w(`lab.experiments[${i}].id`) + ": geçersiz deney bağlantısı");
+    });
   }
   if (checkArray(w("wow"), d.wow, 3, 3)) d.wow.forEach((x, i) => { checkText(w(`wow[${i}].title`), x.title, 4, 80); checkText(w(`wow[${i}].body`), x.body, 80, 700); });
   if (!d.worked || !checkArray(w("worked.steps"), d.worked?.steps, 2, 6)) err(`${w("worked")}: eksik`);
@@ -318,7 +322,10 @@ for (const slug of pages) {
     d.sources.forEach((src, i) => {
       checkText(w(`sources[${i}].title`), src.title, 4, 140);
       if (!SOURCE_PREFIXES.some((pre) => String(src.url || "").startsWith(pre))) err(`${w(`sources[${i}].url`)}: izinli alan adlarından değil: ${src.url}`);
-      if (/openstax\.org\/books\//.test(src.url || "")) warn(`${w(`sources[${i}].url`)}: derin OpenStax bağlantısı; bölüm adını doğrula`);
+      if (/openstax\.org\/books\//.test(src.url || "")) {
+        if (/^https:\/\/openstax\.org\/books\/[\w-]+\/pages\/[\w-]+\/?(?:[#?].*)?$/.test(src.url)) openstaxSections++;
+        else warn(`${w(`sources[${i}].url`)}: OpenStax bölüm adresinin biçimini doğrula`);
+      }
     });
   }
   if (!d.revision) warn(`${w("revision")}: yok`);
@@ -332,6 +339,7 @@ if (missingDigests.length && !ONLY) {
 /* ── Rapor ── */
 if (!QUIET) {
   console.log(`Sayfa: ${pages.length} · Defter: ${digestCount} · Uyarı: ${warnings.length} · Hata: ${errors.length}`);
+  if (openstaxSections) console.log(`${openstaxSections} OpenStax bölüm atfı · yayınevi diziniyle çevrimiçi karşılaştırmak için npm run check:kaynak`);
   for (const w of warnings) console.log(`  ⚠ ${w}`);
 }
 for (const e of errors) console.log(`  ✗ ${e}`);

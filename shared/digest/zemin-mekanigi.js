@@ -35,7 +35,7 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
       {
         "title": "İnceleme noktası suyun altında",
         "predict": "Su seviyesi yüzeye çıkarsa 6 m'deki etkin gerilme artar mı?",
-        "do": "İncelenen derinlik 6 m iken Su seviyesinin derinliği değerini 2 m'den 0 m'ye çekin.",
+        "do": "İnceleme noktasını 6 m derinlikte tut. Su tablasını 2 m derinlikten yüzeye getir. İki durumda da önce gözenek suyu basıncını oku, sonra toplam gerilmeden çıkararak etkin gerilmeyi kontrol et.",
         "observe": "Etkin gerilme 76,76 kPa'dan 61,14 kPa'ya düşer. Toplam gerilme 116'dan 120 kPa'ya çıkar.",
         "explain": "Doygun ağırlıktaki küçük artıştan daha büyük bir boşluk suyu basıncı artışı var."
       },
@@ -77,7 +77,7 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
       "Alt 4 m, 4 × 20 = 80 kPa ekler. Toplam 116 kPa.",
       "Basınç başı 4 m. Suyun 9,81 kN/m³ ağırlığıyla u = 39,24 kPa."
     ],
-    "result": "Etkin gerilme 116 − 39,24 = 76,76 kPa."
+    "result": "6 m derinlikte toplam düşey gerilme 116 kPa’dır. İncelenen nokta su tablasının 4 m altında olduğundan gözenek suyu basıncı 39,24 kPa çıkar. Tanelerin iskeletine aktarılan etkin gerilme 76,76 kPa’dır. Bu iki katkıyı topladığında yeniden toplam gerilmeyi bulmalısın."
   },
   "misconceptions": [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
       "note": "Yerinde toplam ve etkin gerilmeler, bölüm 11."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

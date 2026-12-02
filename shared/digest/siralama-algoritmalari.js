@@ -42,7 +42,7 @@ window.ACELYA_DIGEST["siralama-algoritmalari"] = {
       "Her takas ana diziye iki kayıt yazar: W=2I=56. Sona git sonucundaki 28 ve 56 bu seçilmiş sayım sözleşmesini doğrular.",
       "n=16 için I=C=16×15/2=120 ve W=240. Oran 120/28=30/7≈4,286. Genel oran C(2n)/C(n)=2(2n−1)/(n−1), n büyüdükçe 4'e yaklaşır."
     ],
-    result: "Sekiz kayıt 28 karşılaştırma ve 56 yazma; on altı kayıt 120 karşılaştırma ve 240 yazma gerektirir. Kesin toplam ile karesel büyüme aynı bilgiyi farklı ölçeklerde anlatır."
+    result: "Sekiz kayıt ters sıralandığında 28 karşılaştırma ve 56 dizi yazması gerekir. Her komşu takası iki yazma demektir. On altı kayıtta sayaçlar 120 ve 240’tır. Sorulan oran her iki sayaç için 120/28 ≈ 4,286’dır. Tam dört çıkmamasını n(n − 1)/2 formülündeki doğrusal terim açıklar."
   },
   misconceptions: [
     { myth: "Doğru sıralanmış bir sonuç mutlaka kararlıdır.", truth: "Anahtarlar sıralı olsa bile eşit anahtarların kimlik sırası değişebilir. 1C,2B,2A doğru sıralıdır; 2A,2B,1C girdisinin kararlı sonucu değildir." },
@@ -78,5 +78,5 @@ window.ACELYA_DIGEST["siralama-algoritmalari"] = {
     { title: "NIST DADS · Selection sort", url: "https://xlinux.nist.gov/dads/HTML/selectionSort.html", note: "Takaslı seçmelinin kararsızlığı; yerleştirmeli sürümle farkı." },
     { title: "MIT OCW 6.006 · Insertion sort, merge sort (2011)", url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/mit6_006f11_lec03/", note: "Kayıt permütasyonu, komşu takaslı eklemeli, ters girdi ve karşılaştırma/taşıma ayrımı." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

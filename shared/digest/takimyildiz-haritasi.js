@@ -127,7 +127,7 @@ window.ACELYA_DIGEST["takimyildiz-haritasi"] = {
       "Sınama: ufkun üstünde 2 × 6 sa 23 dk 56 s = 12 sa 47 dk 52 s; yıldız ekvatorun kuzeyinde olduğu için yarım günden uzun. En büyük yükseklik 90° − |39.93° − 7.41°| = 57.477°, alt geçiş |39.93° + 7.41°| − 90° = −42.663°. Sayfa aynı doğuşu 2 dakikalık taramayla bulur; fark 0.00 s.",
     ],
     result:
-      "h = 41.32°, A = 120.80° (DGD). Betelgeuse 18:17:57'de doğar, 00:41:53'te 57.48° ile en yükseğe çıkar, 07:05:49'da batar; ufkun üstünde 12 sa 47 dk 52 s kalır. Gerçek gökyüzünde kırılma doğuşu birkaç dakika öne, batışı birkaç dakika sonraya iter; 2026 için presesyon konumu yaklaşık 0.36° kaydırır.",
+      "Bu tarih ve Ankara enlemi için model Betelgeuse’u ufkun üzerinde yaklaşık 12 saat 48 dakika tutar. En büyük yüksekliği yaklaşık 57,48°’dir. Yerel bir tepe doğu ufkunu kapatıyorsa yıldızı geometrik doğuş saatinden sonra görmen mümkündür. Hesaplanan ufuk ile gözlem yerindeki gerçek ufku ayırmak bu farkı açıklar.",
   },
   misconceptions: [
     {
@@ -289,5 +289,5 @@ window.ACELYA_DIGEST["takimyildiz-haritasi"] = {
       note: "Semerkant gözlemevi, 1437 tarihli Zîc-i Sultânî ve Ali Kuşçu.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

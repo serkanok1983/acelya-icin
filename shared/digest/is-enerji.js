@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["is-enerji"] = {
       "Sayfada dene: θ'yı 11°'ye getirip Sonuca atla; v = 12.834 m/s okunur (12° de aynı sonucu verir). θ = 0°'da 12.679 m/s, 60°'de 9.767 m/s. Biraz yukarı çekmek kuvvetin iş yapan bileşeninden kaybettirir ama sürtünme işinden daha fazlasını kurtarır.",
     ],
     result:
-      "Varsayılan çekişte blok rayın sonuna 12.408 m/s ile varır; aynı kuvvetle en iyi açı tanθ = μ koşulundan yaklaşık 11.3°'dir ve hızı 12.834 m/s'ye çıkarır. Sürtünmesiz düğmesiyle 30°'de 13.161 m/s olurdu: aradaki fark, sürtünmenin ısıya çevirdiği 19.24 J'dür.",
+      "30°’lik çekişte blok 12,408 m/s’ye ulaşır. Aynı kuvvet yaklaşık 11,3° ile uygulandığında hız 12,834 m/s olur. Yukarı yönlü bileşen sürtünmeyi azaltır, ama açı büyüdükçe öne doğru çeken bileşen de küçülür. İki etkinin dengelendiği açıyı hız eğrisinin tepesinde bulursun.",
   },
   misconceptions: [
     {
@@ -276,5 +276,5 @@ window.ACELYA_DIGEST["is-enerji"] = {
       note: "Rumford, Mayer, Joule ve Helmholtz: ısının işe eşdeğerliğinin tarihi ve öncelik tartışması (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

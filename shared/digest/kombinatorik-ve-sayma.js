@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["kombinatorik-ve-sayma"] = {
       "Sayfada dene: 03 sekmesinde <strong>2, 3, 5, 7 ve 1 000</strong> düğmesine bas. Birleşim ve kaba kuvvet sayımı 772, hiçbir kümede olmayan 228 gösterir; tablo 15 terimi listeler: birikimli toplam tekliler bitince 1 175'e çıkar, ikililerden sonra 697'ye iner, üçlülerle 776'ya, dörtlüyle 772'ye oturur. Her düzeyin sonundaki ara toplam sırayla bir üst ve bir alt sınırdır (Bonferroni eşitsizlikleri).",
     ],
     result:
-      "1 … 1 000 içinde 2, 3, 5 ve 7'ye bölünmeyen 228 sayı vardır; içerme–dışlamanın 15 terimi bunu tam verir, oranların çarpımı ise 228,57 diye kestirir.",
+      "1 ile 1.000 arasında 2, 3, 5 ve 7’nin hiçbirine bölünmeyen 228 sayı vardır. Örneğin 30 hem 2, hem 3, hem 5 listesinde görünür. İçerme–dışlama bu tekrarları hesaba kattığı için tam sayı verir. Oranları çarparak bulunan 228,57 ise son sayıdaki eksik periyodu dikkate almayan bir kestirimdir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["kombinatorik-ve-sayma"] = {
     { title: "Wikipedia · Birthday problem", url: "https://en.wikipedia.org/wiki/Birthday_problem", note: "Tam olasılık (23 kişide 0,5073), yaklaşımlar, kendi doğum gününüz için 253 kişi, doğum günü saldırısı; Davenport ve von Mises atfı (İngilizce)." },
     { title: "Wikipedia · Pigeonhole principle", url: "https://en.wikipedia.org/wiki/Pigeonhole_principle", note: "Genelleştirilmiş ilke ⌈N/k⌉, örnekler; Leurechon'un 1622 saç örneği ve Dirichlet'nin 1834 Schubfachprinzip'i (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

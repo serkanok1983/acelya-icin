@@ -137,7 +137,7 @@ window.ACELYA_DIGEST["turev"] = {
       "En küçük toplam: E(h*) ≈ 3.5·10<sup>−11</sup> + 6.9·10<sup>−11</sup> ≈ 1.0·10<sup>−10</sup>. Sayfada h = 10<sup>−5</sup>'te ölçülen hata 5.86·10<sup>−11</sup>'dir, tahminin altında; gerçek kırıntılar kısmen birbirini götürür. İleri farkta aynı hesap h* = 2√ε ≈ 3·10<sup>−8</sup> ve en küçük toplam ≈ 8·10<sup>−8</sup> verir; sayfanın 10<sup>−8</sup>'deki ölçümü 6.60·10<sup>−9</sup>'dur.",
     ],
     result:
-      "Merkezi farkın hatası h² ile küçülür; en iyi adımı ∛ε mertebesindedir (yaklaşık 10<sup>−5</sup>) ve on civarı doğru basamak verir. İleri fark en iyi hâlinde, √ε mertebesindeki bir adımla (yaklaşık 10<sup>−8</sup>), sekiz civarı basamakta kalır. Aynı hesap, gürültülü bir ölçümden hız çıkaran her mühendisin hesabıdır: ε'un yerine ölçüm belirsizliği gelir ve en iyi adım hemen büyür.",
+      "Merkezi farkta kesme hatası h² ile azalır. Ancak eˣ’in çok yakın iki değerini birbirinden çıkarınca yuvarlama hatasının etkisi büyür. x = 1 örneğinde bu iki etki yaklaşık h = 10⁻⁵ düzeyinde dengelenir ve mutlak hata yaklaşık 10⁻¹⁰ olur. Bir sonraki daha küçük h daha büyük hata verirse gözlemini yalnız Taylor kalanıyla açıklayamazsın.",
   },
   misconceptions: [
     {
@@ -226,5 +226,5 @@ window.ACELYA_DIGEST["turev"] = {
     { title: "3Blue1Brown · The paradox of the derivative", url: "https://www.3blue1brown.com/lessons/derivatives", note: "Anlık hızın paradoksu ve türevin kesenden teğete görsel anlatımı (İngilizce video ve metin)." },
     { title: "Wikipedia · Leibniz–Newton calculus controversy", url: "https://en.wikipedia.org/wiki/Leibniz%E2%80%93Newton_calculus_controversy", note: "Öncelik kavgasının belgeleri: 1684 makalesi, 1712 komitesi ve Newton'un yazdığı rapor." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

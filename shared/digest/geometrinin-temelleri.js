@@ -131,7 +131,7 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
       "Hata: H(α) = 60·tan α. 39° için 48,6 m, 41° için 52,2 m. Türevle: dH/dα = 60 / cos²α = 60 / 0,5868 ≈ 102,2 m/radyan; 1° = π/180 radyan olduğundan bir derece ≈ 1,78 m, yani yüksekliğin yaklaşık %3,5'i.",
     ],
     result:
-      "H ≈ 50,3 m; açıdaki 1° hata yüksekliği yaklaşık ±1,8 m kaydırır. Sayfada 04 · Dik üçgende oranlar sekmesinde güneşi 40°, 39° ve 41°'ye getirerek 50,3 m, 48,6 m ve 52,2 m değerlerini görebilirsin.",
+      "Güneşin yüksekliği 40° alındığında kule yaklaşık 50,3 m çıkar. Aynı gölgede açı 39° okunursa 48,6 m, 41° okunursa 52,2 m bulunur. Yaklaşık ±1,8 m belirsizlik, açıyı bir derece farklı okumanın etkisidir. Gölge uzunluğundaki bir ölçüm hatası bu aralığa henüz katılmadı.",
   },
   misconceptions: [
     {
@@ -217,5 +217,5 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
     { title: "Cavalieri's principle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cavalieri%27s_principle", note: "Cavalieri'nin 1635 kitabı, Zu Chongzhi ve Zu Gengzhi, yarım küre = silindir − koni kesit karşılaştırması." },
     { title: "On the Sphere and Cylinder (Wikipedia)", url: "https://en.wikipedia.org/wiki/On_the_Sphere_and_Cylinder", note: "MÖ 225 dolayı; küre/silindir hacim oranı 2/3, yüzey 4πr², mezar taşı ve Cicero'nun mezarı bulması." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

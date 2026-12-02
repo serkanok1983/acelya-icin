@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["lorenz-cekici2"] = {
       "Doğrusal z' = −βz denklemine RK4 uygula. Bir adımın çarpanı R(q) = 1 + q + q²/2 + q³/6 + q⁴/24, q = −βh = −1/75'tir. 200 adım sonunda 10R(−1/75)²⁰⁰ ≈ 0,694834512721; hata yaklaşık 4,935 × 10⁻¹⁰ olur.",
       "h'yi yarılayınca Euler hatası yaklaşık 0,006176281231'e, RK4 hatası 3,067 × 10⁻¹¹'e iner. Bunlar tam referansa uzaklıklardır; ekrandaki d₁/d₂ kartları ise h, h/2, h/4 çözümlerinin birbirine uzaklıklarından ayrı hesaplanır.",
     ],
-    result: "Aynı 200 adımda Euler hatası yaklaşık 0,01235, RK4 hatası 4,935 × 10⁻¹⁰'dur. Bu özel, düzgün üstel çözüm sayısal yöntemi sınar; genel Lorenz hareketinin uzun zaman doğruluğunu garanti etmez.",
+    result: "200 adım sonra son z değerinin hatası Euler’de yaklaşık 0,01235, dördüncü dereceden Runge–Kutta’da 4,935 × 10⁻¹⁰ olur. Bu başlangıçta x ve y hep sıfır kaldığından z için kesin üstel çözümü biliyoruz. Böylece iki yöntemi, sonucu önceden bilinen bir hareket üzerinde sınayabiliyoruz.",
   },
   misconceptions: [
     { myth: "Kelebek resmi uzayda uçan bir parçacığın yoludur.", truth: "Eksenler durum değişkenleridir: akış ve sıcaklık alanının kiplerini temsil eder. Hepsi boyutsuzdur. Kamera yalnız bu faz uzayı verisinin çizimini değiştirir." },
@@ -158,5 +158,5 @@ window.ACELYA_DIGEST["lorenz-cekici2"] = {
     { title: "MIT · Russ Tedrake, Underactuated Robotics: Poincaré Maps", url: "https://underactuated.mit.edu/simple_legs.html", note: "Enine kesit, dönüş süresi ve haritası; kesit boyutu ile periyodik hareketin kararlılığı arasındaki bağlantı. Bu sayfanın x koordinatlarını tek başına kullanmak için ek bir indirgeme gerekçesi gerekir." },
     { title: "Cleve Moler · Numerical Computing with MATLAB, Ordinary Differential Equations", url: "https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/moler/odes.pdf", note: "§7.4: Euler, klasik dört aşamalı RK4 ve adım yarılama; klasik RK4 tek başına bir hata kestirimi üretmez. Lorenz modeli ve sayısal çözüm örnekleri de bulunur." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

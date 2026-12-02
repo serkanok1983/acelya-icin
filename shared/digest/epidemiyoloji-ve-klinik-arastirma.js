@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
       "NNT = 1/0,075 = 13,33 → yukarı yuvarlanır: 14. Aralığı RF uçlarının tersidir: 1/0,1365 ≈ 7,3 ile 1/0,0135 ≈ 74,0.",
     ],
     result:
-      "RR = 0,500 (%95 GA 0,278 – 0,900), RF = −7,5 puan (−13,6 – −1,4), NNT = 14 (7,3 – 74,0). RR aralığı 1'i, RF aralığı 0'ı dışarıda bıraktığı için veri etkisizlikle bağdaşmıyor; ama aralığın genişliği, 200'er kişilik bir denemenin etkinin büyüklüğünü kabaca bildiğini gösteriyor. Sayfadaki kartlar aynı sayıları verir.",
+      "Aynı izlem süresinde olay oranı karşılaştırma grubunda 200’de 30, diğer grupta 200’de 15’tir. Göreli risk 0,50, mutlak fark 7,5 yüzde puanıdır. Bu örnekte 100 kişi başına yaklaşık 7–8 daha az olay demektir. Güven aralığı etkinin büyüklüğündeki belirsizliği gösterir. Başka bir toplulukta başlangıç riski değişirse aynı göreli fark farklı bir mutlak farka karşılık gelebilir.",
   },
   misconceptions: [
     {
@@ -250,5 +250,5 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
       note: "İnsan katılımcılarla yapılan tıbbi araştırmalarda aydınlatılmış onam, etik kurul incelemesi ve risk ile yararın değerlendirilmesi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

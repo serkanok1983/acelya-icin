@@ -104,7 +104,7 @@ window.ACELYA_DIGEST["populasyon-genetigi"] = {
       "Etkin büyüklük harmonik ortalamadır: Nₑ = 400 / (395/200 + 5/5) = 400 / 2,975 ≈ 134,5 birey; sayım ortalaması ise (395·200 + 5·5)/400 ≈ 197,6.",
       "Denetim: sabit Nₑ = 134,5 ile (1 − 1/269)<sup>400</sup> ≈ 0,225 bulunur; 0,220'ye yakındır ama aynı değildir, çünkü harmonik ortalama kaybı birinci mertebede doğru verir. Sayfa tohum 1 ile 0,209 ölçüyor (kuramdan −%5,1).",
     ],
-    result: "H(400)/H₀ ≈ 0,220 ve Nₑ ≈ 134,5 birey: beş kötü kuşak, sayım ortalamasının yaklaşık üçte birini etkin büyüklükten siler.",
+    result: "400 kuşaktan sonra başlangıçtaki heterozigotluğun yaklaşık %22’si kalır. Etkin büyüklük yaklaşık 134,5 bireydir, oysa sayımların aritmetik ortalaması yaklaşık 197,6’dır. Darboğaz sırasında kaybolan bir alel, yalnızca sonraki nüfus sayısı arttığı için geri gelmez. Kısa süren daralmanın uzun süreli iz bırakmasının nedeni budur.",
   },
   misconceptions: [
     {
@@ -175,5 +175,5 @@ window.ACELYA_DIGEST["populasyon-genetigi"] = {
     { title: "Wikipedia: Anthony C. Allison", url: "https://en.wikipedia.org/wiki/Anthony_C._Allison", note: "Kenya 1949 gözlemi ve 1954 yayınları: orak hücre özelliği ve sıtmaya karşı direnç." },
     { title: "NHGRI Talking Glossary: Race", url: "https://www.genome.gov/genetics-glossary/Race", note: "Irk bir toplumsal yapı olarak; kendi beyanına dayalı gruplar içindeki çeşitlilik gruplar arasındakinden fazla." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

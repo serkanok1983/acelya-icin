@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["yari-iletkenler-ve-bant-yapisi"] = {
       "Diyot: V = (kT/q)·ln(1 + I/I_s) = 0,02585 V × ln(10⁻³ A / 4,84 × 10⁻¹⁴ A) = 0,02585 V × 23,75 = 0,6140 V. On kat akım için ΔV = 0,02585 V × ln 10 = 59,53 mV.",
     ],
     result:
-      "V_bi = 0,7812 V, W ≈ 333 nm (yaklaşım) ve 322 nm (Poisson), V_F(1 mA) = 0,6140 V, 59,53 mV/on kat: sayfanın varsayılan kartlarıyla aynı. Basamak 0,78 V olsa da diyot 0,61 V'ta 1 mA geçirir; çünkü akım basamağın tamamen kalkmasını değil, üstel kuyruğun yeterince büyümesini bekler.",
+      "Eklemdeki iç potansiyel farkı yaklaşık 0,78 V, 1 mA’lik ileri akımda uçlar arasında okunan gerilim yaklaşık 0,61 V’tur. İlki denge hâlindeki yük ayrımına, ikincisi bir akım değerine karşılık gelir. Gerilim–akım eğrisinde 1 mA işaretini başka bir yere kaydırırsan okunan gerilim de değişir.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["yari-iletkenler-ve-bant-yapisi"] = {
     { title: "Computer History Museum · The Silicon Engine: Timeline", url: "https://www.computerhistory.org/siliconengine/timeline/", note: "Faraday 1833, Braun 1874, Ohl'un 1940 p–n eklemi, 1947 nokta temaslı transistör, Kilby 1958 ve Noyce 1959 kayıtları (İngilizce)." },
     { title: "Wikipedia · Semiconductor", url: "https://en.wikipedia.org/wiki/Semiconductor", note: "Bant kuramı, katkılama ve tarihçe: Bloch 1928, Wilson 1931 ve erken gözlemler (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

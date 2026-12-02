@@ -70,13 +70,13 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
   ],
   "worked": {
     "title": "Yıl sonu akışlarını indirge",
-    "prompt": "Bugün 1000 PB gider, yıl 1'de 300, yıl 2'de 400, yıl 3'te 600 PB gelir. Yıllık iskonto % 10.",
+    "prompt": "Bugün 1.000 para birimi ödeyen bir proje yıl sonlarında sırasıyla 300, 400 ve 600 birim getiriyor. Yıllık iskonto oranı %10. Her geliri bugüne taşıdığında toplam ne kadar? Üçüncü yılın 600 birimini neden ilk yılın geliriyle aynı katsayıya bölmüyorsun?",
     "steps": [
       "300/1,1 ≈ 272,73 PB.",
       "400/1,1² ≈ 330,58 PB.",
       "600/1,1³ ≈ 450,79 PB. Yuvarlamadan önce üç tutarı toplayıp 1000'i çıkarın."
     ],
-    "result": "NBD ≈ 54,09 PB."
+    "result": "Gelecekte alınacak üç tutarın bugünkü değeri birlikte yaklaşık 1.054,09 para birimidir. Başlangıçtaki 1.000 birimi çıkarınca net bugünkü değer 54,09 kalır. Üç geliri doğrudan toplamak, üçüncü yıldaki 600 birimle bugünkü paraya aynı ağırlığı vermek olurdu."
   },
   "misconceptions": [
     {
@@ -176,5 +176,5 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
       "note": "Nakit akışlarını iskonto etme."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

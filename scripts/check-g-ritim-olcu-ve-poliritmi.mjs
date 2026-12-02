@@ -142,6 +142,12 @@ if (process.argv.includes("--browser")) {
       await has("olcuSig", "4/4");
       await has("olcuBeat", "0,63");
       await drawn("olcu");
+      await range("olcuN", 6);
+      await sel("olcuUnit", 8);
+      await range("olcuBpm", 120);
+      await has("olcuBeat", "0,25");
+      await has("olcuBar", "1,50");
+      await has("olcuStatus", "iki ana vuruşun her biri 0,750 saniyedir");
       await page.click("#tab-aksak"); await settle();
       await sel("aksakPreset", "3+3+3");
       await has("aksakClass", "Düz");

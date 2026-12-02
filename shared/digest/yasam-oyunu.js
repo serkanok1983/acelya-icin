@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["yasam-oyunu"] = {
       "Süre: Hızlı kipte bir nesil 60 ms. 1600 × 0.060 s = 96 s. Normal kipte (120 ms) 192 s, Yavaş kipte (240 ms) 384 s. Bu sürede planör ızgarayı dikey yönde 8, yatay yönde 5 kez dolanır.",
     ],
     result:
-      "Bir adımda iki hücre ölür, iki hücre doğar, üçü kalır; dört adımda desen çaprazda bir hücre ilerler. 80 × 50'lik simitte planör 1600 nesilde, Hızlı kipte 96 saniyede başladığı hücrelere döner.",
+      "İlk nesilde iki hücre ölür, iki hücre doğar ve üçü yaşamayı sürdürür. Denetlemek için toplamın yine beş olduğuna bakmak yetmez, bu beş hücrenin konumlarını da karşılaştır. Dört nesildeki bir satır ve bir sütun kayma 80 × 50 sarmal tahtada ancak 400 kez tekrarlanınca başlangıç konumuna döner. Bu da 1.600 nesil, hızlı kipte 96 saniyedir.",
   },
   misconceptions: [
     {
@@ -213,5 +213,5 @@ window.ACELYA_DIGEST["yasam-oyunu"] = {
     { title: "Stanford Encyclopedia of Philosophy · Cellular Automata", url: "https://plato.stanford.edu/entries/cellular-automata/", note: "Von Neumann ve Ulam'dan Conway ve Wolfram'a hücresel otomatlar; evrensellik, karar verilemezlik ve beliriş tartışması (İngilizce)." },
     { title: "MacTutor · John Horton Conway", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Conway/", note: "Conway'in yaşamı ve Yaşam Oyunu'nun matematiğinin geri kalanı içindeki yeri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

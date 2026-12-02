@@ -81,7 +81,7 @@ window.ACELYA_DIGEST["orta-cag-ve-islam-felsefesi"] = {
       "Aynı koşulun başka türlü sonuç veremeyeceği iddiasını ayrı yaz.",
       "İkinci iddianın hangi ek öncüle dayanacağını sor."
     ],
-    "result": "Gözlenen düzen, zorunlu bağlantı iddiasına tek başına ulaşmaz."
+    "result": "Kayıt “Denediğimiz koşullarda pamuk her seferinde yandı” yargısını destekler. “Ateşle temas eden pamuk başka türlü davranamaz” sözü ise gözlemlenmemiş durumları da kapsar. Tartışma, bir düzeni saptadıktan sonra bu zorunluluk iddiasına hangi gerekçeyle geçebileceğimiz üzerinedir."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["orta-cag-ve-islam-felsefesi"] = {
       "note": "Burhan ve dinî yorum."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

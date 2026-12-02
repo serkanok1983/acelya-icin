@@ -810,7 +810,7 @@ window.ACELYA_CATALOG = {
   },
   "basinc": {
     "title": "Basınç: Derinlik, Pascal ve Hava Okyanusu",
-    "tagline": "Durgun bir akışkanda basınç yalnızca derinliğe bağlıdır; kabın biçimi de içindeki sıvının miktarı da bunu değiştirmez. Aynı kural Torricelli'nin cıva tüpünü, hidrolik krikoyu ve Everest'teki ince havayı açıklar.",
+    "tagline": "Aynı sıvıyı iki farklı kaba koy. Serbest yüzeyde basınç aynıysa eşit derinlikte göstergeler aynı değeri okur. Peki tabana uygulanan kuvvet her zaman suyun ağırlığına eşit midir?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1111,7 +1111,7 @@ window.ACELYA_CATALOG = {
   },
   "bilimsel-yontem-olcme-ve-belirsizlik": {
     "title": "Ölçme ve Belirsizlik: Bir Sayının Ne Kadarı Bilgi?",
-    "tagline": "Her ölçüm üç şey taşır: sayı, birim ve belirsizlik. Bir ölçeği oku, belirsizliği formülden ve Monte Carlo ile geçir, sistematik hatayı kalibrasyonla yakala, modelini artıklara sorgulat.",
+    "tagline": "Cetvelin en küçük bölmesi hangi farkı seçebileceğini gösterir. Aynı uzunluğu birçok kez ölçtüğünde hangi hata küçülür, hangi sapma kalır? Ölçümleri ve kalibrasyon sonuçlarını karşılaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1224,7 +1224,7 @@ window.ACELYA_CATALOG = {
   },
   "biyomekanik-ve-eklem-kaldiraci": {
     "title": "Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet",
-    "tagline": "Dirsekte biceps neden eldeki birkaç kilogramı tutmak için yüzlerce newton çeker? Üç kaldıraç sınıfını ve durgun ön kolun eklem tepkisini aynı Στ = 0 denklemiyle ölç: bu bir öğretim modelidir, tanı veya tedavi değildir.",
+    "tagline": "Elde tutulan 2 kg’lık yük yaklaşık 20 N ağırlığındadır. Yatay ön kolu dengede tutan kas nasıl bundan kat kat büyük bir kuvvet uygulayabilir? Dirseğe göre kuvvetleri ve moment kollarını karşılaştır.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -1439,7 +1439,7 @@ window.ACELYA_CATALOG = {
   },
   "cozeltiler-ve-koligatif-ozellikler": {
     "title": "Çözeltiler: Tanecik Saymanın Gücü",
-    "tagline": "Suya bir şey çözündüğünde buhar basıncı düşer, donma noktası iner, zarın iki yanında basınç doğar. Seyreltik çözeltide dördü de çözünenin ne olduğuna değil, kaç tane olduğuna bakar.",
+    "tagline": "Seyreltik bir çözeltinin donma noktasındaki düşüş neye bağlıdır? Aynı miktar çözücüdeki tanecik sayısını buhar basıncı, kaynama noktası ve osmotik basınç ölçümleriyle ilişkilendir.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1746,7 +1746,7 @@ window.ACELYA_CATALOG = {
   },
   "donme-dinamigi-ve-acisal-momentum": {
     "title": "Dönme Dinamiği ve Açısal Momentum: Yuvarlanma ve Korunum",
-    "tagline": "Ötelemede kütle yeterken dönmede kütlenin eksene uzaklığı da belirleyicidir. Eğik düzlemde kaymadan yuvarlanma yarışını, dış tork sıfırken L korunumunu ve eş eksenli disk kenetlenmesindeki enerji kaybını üç laboratuvarda ölçün.",
+    "tagline": "Aynı kütle bir diskin ortasında veya çemberinin kenarında toplanabilir. Bu farkın yuvarlanma hızına etkisini ölç. Ardından birbirine kenetlenen disklerin açısal momentumunu ve kinetik enerjisini karşılaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2186,7 +2186,7 @@ window.ACELYA_CATALOG = {
   },
   "entropi-ve-istatistiksel-fizik": {
     "title": "Entropi: Sayarak Anlaşılan Yasa",
-    "tagline": "Kırık bardak neden kendiliğinden birleşmez? Bunu yasaklayan bir kuvvet yok; yalnızca sayım var. Mikro durumları say, sıcaklığı bir türev olarak bul, Ising örgüsünde faz geçişini ölç.",
+    "tagline": "Bir kutudaki gazın her iki yarıya yayılması için kaç farklı düzen vardır? Tanecikleri sayarak küçük bir sistemde sık görülen düzeni, büyük bir sistemde ise entropinin neyi ölçtüğünü araştır.",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 45,
@@ -2656,8 +2656,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "fotoelektrik": {
-    "title": "Fotoelektrik Olay: Işığın Bozuk Parası",
-    "tagline": "Metalden kaçmanın bir bedeli var ve ışık onu tek tek fotonlarla öder. Birkaç renk, bir gerilim kaynağı ve bir doğruyla Planck sabitini ölç: Einstein'ı haklı çıkaran, ama ölçeni ikna edemeyen deney.",
+    "title": "Fotoelektrik Olay: Akım ve Durdurma Gerilimi",
+    "tagline": "Bir metale aynı renkte daha parlak ışık gönderdiğinde akım mı değişir, elektronların en büyük enerjisi mi? Rengi ve şiddeti ayrı ayrı değiştirerek durdurma gerilimlerini karşılaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4255,7 +4255,7 @@ window.ACELYA_CATALOG = {
   },
   "kuantum-dalga": {
     "title": "Kuantum Kuyuları: Düzeyler, Vurular ve Tünelleme",
-    "tagline": "Bir elektronu nanometrelik kuyulara kapat: enerji basamaklara bölünür, tek basamakta hiçbir şey kıpırdamaz, iki basamak karışınca olasılık çalkalanır ve elektron ince bir duvarın ardındaki kuyuya tünelleyerek geçer.",
+    "tagline": "Bir kutudaki elektron tek bir enerji düzeyindeyken konumunun olasılık dağılımı sabit kalır. İki enerji düzeyi üst üste geldiğinde dağılımın zamanla nasıl değiştiğini izle.",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 45,
@@ -4764,7 +4764,7 @@ window.ACELYA_CATALOG = {
   },
   "manyetik-alan": {
     "title": "Manyetik Alan: Akımdan Alana, Alandan Akıma",
-    "tagline": "Bir halkayı çokgen parçalarla topla, Ampère yolunu yıldıza çevir, iki telin çekimini ölç, bobinden mıknatıs geçir: alanın akımdan doğduğunu, değişen akının da yeniden akım doğurduğunu sayılarla sına.",
+    "tagline": "Akım taşıyan bir telin yakınında pusula yön değiştirir. Bir bobinin yakınında hareket eden mıknatıs ise uçlar arasında gerilim oluşturabilir. Devreyi kapatınca ne olacağını akım ve manyetik akı grafikleriyle sına.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5059,7 +5059,7 @@ window.ACELYA_CATALOG = {
   },
   "mitoz-mayoz": {
     "title": "Mitoz ve Mayoz: Kopyalamak ve Karıştırmak",
-    "tagline": "Vücudunda her gün milyarlarca hücre mitozla bölünüp kendini kopyalar; yalnız eşey hücrelerini yapan hücreler mayozla sayıyı yarıya indirir ve genleri karıştırır. Aynı makine, iki zıt amaç.",
+    "tagline": "Mitozda kardeş kromatitler iki hücreye dağılır. Mayozun ilk bölünmesinde ise homolog kromozomlar ayrılır. Dört kromozomlu bir modelde ikisini renk ve sayıyla karşılaştır.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5142,7 +5142,7 @@ window.ACELYA_CATALOG = {
   },
   "momentum-itme-ve-carpismalar": {
     "title": "Momentum ve İtme: Kuvvetin Zamandaki İzi",
-    "tagline": "Hava yastığı darbeyi küçültmez, yalnız zamana yayar. Kuvvet–zaman alanını ölç, arabaları ve diskleri çarpıştır, roketi yakıtını geriye atarak hızlandır: momentum hep korunur, enerji her zaman korunmaz.",
+    "tagline": "Aynı cismi aynı hızdan durdururken süre uzarsa ortalama kuvvet küçülür. Kuvvet–zaman grafiğinin alanından itmeyi bul. Çarpışan arabalarda toplam momentum ile kinetik enerjiyi ayrı ayrı izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5279,7 +5279,7 @@ window.ACELYA_CATALOG = {
   },
   "nufus-ekolojisi": {
     "title": "Nüfus Ekolojisi: Büyüme, Kaos ve Yaş Yapısı",
-    "tagline": "On bireyle başlayan bir nüfus önce yaklaşık her 1,4 günde ikiye katlanır, sonra frene basar. Aynı basit kural kuşak kuşak işletilince kaos, bir matrisle yazılınca yaş piramidi doğar.",
+    "tagline": "On bireyle başlayan bir nüfus kaynaklar sınırlıyken taşıma kapasitesine nasıl yaklaşır? Sürekli büyüme eğrisini, birey sayısının her kuşakta bir kez güncellendiği modelle karşılaştır.",
     "field": "Biyoloji",
     "level": "Lisans",
     "minutes": 40,
@@ -6143,7 +6143,7 @@ window.ACELYA_CATALOG = {
   },
   "ritim-olcu-ve-poliritmi": {
     "title": "Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü",
-    "tagline": "Zaman imzası vuruş sayısını ve vuruş notasını yazar; tempo vuruşların ne kadar sürdüğünü verir. Aksak 9/8 ile poliritmin birlikte vuruşları toplama, bölen ve en küçük ortak katla aynı sorudur.",
+    "tagline": "Aynı tempoda dört dörtlükle altı sekizliği say. Vurguları taşıyarak dokuz sekizlik bir ölçünün nasıl değiştiğini duy. İki ritim katmanının yeniden buluştuğu anı çizelgede bul.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -6281,7 +6281,7 @@ window.ACELYA_CATALOG = {
   },
   "sarkac": {
     "title": "Sarkaç: Zamanı Ölçen Salınım",
-    "tagline": "Bir ipin ucundaki küçük bir ağırlık, üç yüzyıl boyunca insanlığın en hassas saatiydi. Nedeni salınımın matematiğinde gizli: periyot kütleye değil, ipin boyuna bakar.",
+    "tagline": "Aynı ipte daha ağır bir top mu, aynı topla daha uzun bir ip mi salınımı yavaşlatır? Periyodu ölçüp sarkacın küçük açı modelinin nerede işe yaradığını sınayabilirsin.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6834,7 +6834,7 @@ window.ACELYA_CATALOG = {
   },
   "spektroskopi-beer-lambert": {
     "title": "Spektroskopi ve Beer–Lambert: Işığın Soğurulmasıyla Ölçmek",
-    "tagline": "Bir çözeltinin içinden geçen ışığı saymak, içinde ne kadar madde olduğunu söyler. Beer–Lambert yasasını foton foton ölç, kalibrasyonla bilinmeyeni bul, renkten ve IR tepelerinden molekülü tanı.",
+    "tagline": "Bir boya çözeltisine giren ve ondan çıkan ışığı karşılaştır. Aynı dalga boyunda ve aynı yol uzunluğunda derişim artınca geçen ışığın payı ile absorbans nasıl değişir?",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,

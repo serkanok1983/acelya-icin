@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
       "Ters problem: v = cΔf/(2f₀ cos θ). Açı cihaza 55° girilirse v = (0.25 m/s)/cos 55° ≈ 0.44 m/s (%13 düşük), 65° girilirse ≈ 0.59 m/s (%18 yüksek) çıkar. Aynı 5°'lik hata, gerçek açı 30° olsaydı yalnızca %4–6 hata verirdi: cos θ, 90°'ye yaklaştıkça hızla küçülür.",
     ],
     result:
-      "Yankı yaklaşık 1.62 kHz yukarı kayar (5.00 MHz → 5.0016 MHz). Yansımada Doppler etkisi iki kez işler; kayma 2v cos θ/c ile orantılıdır ve hız tahmini açıya, özellikle büyük açılarda, çok duyarlıdır.",
+      "Hesaplanan yankı 5,0016 MHz dolayındadır. 5,00 MHz’lik kaynaktan farkı, yaklaşık 1,62 kHz’dir. Ölçüm, hızın ses demeti doğrultusundaki bileşenini verir. Demet akışa dik olursa akış sürerken bile bu modelde frekans kayması sıfıra iner.",
   },
   misconceptions: [
     {
@@ -255,5 +255,5 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
       note: "Radyal hız yöntemi, Güneş'in Jüpiter yüzünden 12 m/s, Dünya yüzünden 0.09 m/s yalpası ve 51 Pegasi b'nin keşfi.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

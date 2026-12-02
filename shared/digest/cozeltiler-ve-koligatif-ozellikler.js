@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["cozeltiler-ve-koligatif-ozellikler"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Suya bir şey çözündüğünde buhar basıncı düşer, donma noktası iner, zarın iki yanında basınç doğar. Seyreltik çözeltide dördü de çözünenin ne olduğuna değil, kaç tane olduğuna bakar.",
+    "Seyreltik bir çözeltinin donma noktasındaki düşüş neye bağlıdır? Aynı miktar çözücüdeki tanecik sayısını buhar basıncı, kaynama noktası ve osmotik basınç ölçümleriyle ilişkilendir.",
   hook:
-    "Bir bardak suya bir kaşık şeker ya da aynı sayıda molekül içeren, iyonlaşmayan başka bir madde at: donma noktası aynı miktarda iner. Molekülün kimliği, kütlesi, rengi önemsizdir; sayılan yalnız tanecik sayısıdır. Bir hemoglobin molekülü bir sakaroz molekülünden yaklaşık 180 kat ağırdır, ama çözeltide ikisi de tek bir oy taşır.",
+    "Eşit miktarda su içeren iki bardaktan birine şeker, ötekine suda iyonlaşmayan başka bir madde çöz. Her ikisinde de aynı sayıda molekül varsa ideal, seyreltik çözeltide donma noktaları yaklaşık aynı miktarda düşer. İki bardağa eşit kütlede madde koyduğunda da molekül sayılarının eşit olmasını bekler misin?",
   bigIdea:
     "Seyreltik bir çözeltide buhar basıncı düşmesi, donma noktası düşmesi, kaynama noktası yükselmesi ve osmotik basınç aynı kökten gelir: çözünen, çözücünün <strong>kimyasal potansiyelini</strong> karışma entropisiyle düşürür ve etkinin büyüklüğü yalnız <strong>tanecik sayısına</strong> bağlıdır.",
   story: [
@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["cozeltiler-ve-koligatif-ozellikler"] = {
       "Sayfada dene: 4. sekmede <strong>Hemoglobin örneği</strong> (62 kg/mol, 20 g/L, 22 °C) kuram ΔT<sub>f</sub> = 6,02 × 10⁻⁴ K, Π = 791,6 Pa ve 81,0 mm su gösterir; kriyoskopi 'ölçülemez', osmometri 62 306 ± 173 g/mol verir.",
     ],
     result:
-      "M ≈ 6,2 × 10⁴ g/mol. Aynı çözeltide osmotik sütun yaklaşık 8 cm iken donma düşmesi yalnız 0,0006 K'dir; sinyal/belirsizlik oranı osmometride yaklaşık 270 kat daha büyüktür. Okuma belirsizlikleri aynı kaldıkça bu oran molar kütleden bağımsızdır, çünkü iki etki de 1/M ile küçülür.",
+      "Osmotik basınçtan hemoglobinin molar kütlesi yaklaşık 62.000 g/mol çıkar. Aynı çözeltinin donma noktası yalnız 0,0006 K değişirken osmotik düzende yaklaşık 8 cm’lik yükseklik farkı oluşur. İki yöntemi karşılaştırmak için santimetreyi kelvine bölme. Her bir okumayı kendi ölçüm belirsizliğine bölerek hangi sinyalin daha iyi ayırt edildiğini bul.",
   },
   misconceptions: [
     {
@@ -213,5 +213,5 @@ window.ACELYA_DIGEST["cozeltiler-ve-koligatif-ozellikler"] = {
     { title: "Wikipedia · Jacobus Henricus van 't Hoff", url: "https://en.wikipedia.org/wiki/Jacobus_Henricus_van_%27t_Hoff", note: "Seyreltik çözelti–gaz benzetmesi (1886) ve 1901 Nobel Kimya Ödülü (İngilizce)." },
     { title: "Wikipedia · Reverse osmosis", url: "https://en.wikipedia.org/wiki/Reverse_osmosis", note: "Nollet'nin 1748 gözlemi, Loeb ve Sourirajan'ın zarı, deniz suyunun yaklaşık 27 bar'lık osmotik basıncı ve işletme basınçları (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   ],
   "worked": {
     "title": "Düz ve yuvarlak",
-    "prompt": "Bekçi her geldiğinde ‘Kural kuraldır’ derdi. Defne sözü tekrarladı. Sonra anahtarı arkadaşının paltosuna koydu. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Bekçi her gelişinde “Kural kuraldır” derdi. Defne de aynı sözü söyledi. Sonra anahtarı arkadaşının paltosuna koydu. Defne’nin sözünü tek başına okusan nasıl bir özellik çıkarırdın? Son hareket bu ilk yargını nasıl etkiliyor?",
     "steps": [
       "Atölyede ‘Düz ve yuvarlak’ seçeneğini aç ve vurguyu belirle.",
       "Bekçinin tekrarı onu bir nitelikle tanıtır. Defne’nin sözü ile eyleminin farklı yönlere gitmesi, geçmiş davranışlarıyla sınanabilecek bir karmaşıklık kurar.",
       "Tek bir beklenmedik hareket yuvarlaklığı göstermez. Kararın önceki ve sonraki seçimlerle nasıl birleştiği önemlidir."
     ],
-    "result": "Forster’ın düz karakteri çoğunlukla tek bir nitelik etrafında kurulur. Yuvarlak kişi, daha önceki davranışlarıyla ilişkilendirilebilen türden bir sürpriz yapabilir."
+    "result": "Bekçi sözünü hep aynı biçimde tekrarlar. Defne aynı sözü söylerken anahtarı arkadaşının paltosuna koyar. Sözü ile eylemi arasındaki gerilim bir yorum kapısı açar. Defne’nin bunu neden yaptığını anlamak için sonraki seçimlerine de bakmak gerekir."
   },
   "misconceptions": [
     {
@@ -185,5 +185,5 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
       "note": "Campbell’ın karşılaştırmalı mit okuma modelinin tanımı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["hanoi-kuleleri"] = {
       "En büyük disk 2<sup>63</sup>'üncü hamlede, tam yarı yolda oynar: yaklaşık 292 milyar yıl sonra. O ana kadar yapılan her şey, altmış üç diskli kuleyi yoldan çekmekten ibarettir.",
     ],
     result:
-      "64 disk saniyede bir hamleyle yaklaşık 585 milyar yıl, evrenin yaşının 42 katı sürer. Evrenin yaşı ancak 58 diske yeter; kalan altı disk süreyi 2⁶ = 64 katına çıkarır.",
+      "n disk için gereken hamle sayısı 2ⁿ − 1’dir. En büyük diski hareket ettirmeden önce üstündeki yığını kaldırır, sonra o yığını yeniden taşırsın. 64 diskte saniyede bir hamleyle yaklaşık 585 milyar yıl gerekir. Son altı diskin neden bu kadar fark yarattığını 58 diskli yığının kaç kez yeniden taşındığını düşünerek açıklayabilirsin.",
   },
   misconceptions: [
     {
@@ -207,5 +207,5 @@ window.ACELYA_DIGEST["hanoi-kuleleri"] = {
     { title: "MacTutor · Édouard Lucas", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lucas/", note: "Lucas'nın yaşamı: Lucas sayıları, 2¹²⁷ − 1'in asallığı, Saint-Louis Lisesi ve 1891'deki ölümü (İngilizce)." },
     { title: "Wikipedia · Gray code", url: "https://en.wikipedia.org/wiki/Gray_code", note: "Tek bit değiştirerek sayma düzeni, kuruluşu ve Hanoi Kuleleri'yle bağlantısı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

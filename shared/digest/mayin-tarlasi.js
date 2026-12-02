@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["mayin-tarlasi"] = {
       "İpucuyla karşılaştır. Kod her sayıya ayrı bakar: c için 1'ler 1 − 1/3 = % 67, 2 ise 1 − 2/3 = % 33 der; satır en küçüğünü, % 33'ü gösterir. b ve d için de en çok % 33, a ve e için en çok % 67 yazar (bu karelere yandaki başka sayılar da değebilir). Gerçek değerler c için % 100, b ve d için % 0, a ve e için % 100'dür. b ve d'yi bayraklarsan 1'lerin kalanı sıfıra iner ve ipucu a, c, e için % 100'e döner.",
     ],
     result:
-      "Mayınlar 1'lerin tam üstünde, b ve d'dedir; a, c ve e güvenlidir. İpucunun % 33 dediği c karesi kesin güvenli, yine % 33 dediği b ve d kesin mayındır: üç denklemi birlikte çözmek, üç ayrı tahminin göremediğini görür.",
+      "Oyunun bu 1–2–1 düzeninde b ve d işaretlenir, a, c ve e açılabilir. Yalnız tek bir numaralı hücrenin çevresine bakınca c ile b benzer görünür. Ortadaki 2’nin iki işaret gerektirmesi ve komşu 1’lerin her birinin yalnız bir işarete izin vermesi birlikte kullanıldığında bu eşitlik bozulur.",
   },
   misconceptions: [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["mayin-tarlasi"] = {
     { title: "Wikipedia · P versus NP problem", url: "https://en.wikipedia.org/wiki/P_versus_NP_problem", note: "NP-tamlığın ne dediği, Cook–Levin teoremi ve Clay Enstitüsü'nün ödülü (İngilizce)." },
     { title: "Wikipedia · Flood fill", url: "https://en.wikipedia.org/wiki/Flood_fill", note: "0'a tıklayınca bölgeyi açan algoritmanın özyinelemeli ve kuyruklu sürümleri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

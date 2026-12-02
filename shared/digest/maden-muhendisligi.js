@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["maden-muhendisligi"] = {
       "Oku: her 27,1 ton cevherden 1 ton konsantre çıkıyor, tenör 25,0 kat yükseliyor. Şimdi Artık tenörü t kaydırıcısını 0,16'ya getir: verim %84,54'e düşer, kayıp 1,546 t/h'e çıkar. Artık, kütlenin %96'sıdır; tenöründeki 0,08 puanlık 'küçük' fark metalin yaklaşık sekiz puanını taşır.",
     ],
     result:
-      "C = 36,9 t/h, T = 963,1 t/h, R = %92,30, konsantrasyon oranı 27,1 : 1, artıkla kayıp 0,770 t/h. Üç tahlil ve iki korunum denklemi, tartısız bir tesisin bütün akışlarını verir; yeter ki artık beslemeden fakir olsun (t &lt; f). Değilse ayırma olmamıştır ve sayfa 'Tanımsız' yazar.",
+      "Saatte 1.000 ton besleme 36,9 ton konsantreye ve 963,1 ton artığa ayrılır. Beslemedeki 10 ton bakırın yaklaşık 9,23 tonu konsantreye, 0,77 tonu artığa geçer. Akışları önce toplam malzeme, sonra yalnız bakır için ayrı toplayarak iki dengeyi sınayabilirsin. Bu örnekte konsantrasyon oranı 27,1 iken bakır kazanımı %92,3’tür.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["maden-muhendisligi"] = {
     { title: "Wikipedia · Mill (grinding)", url: "https://en.wikipedia.org/wiki/Mill_(grinding)", note: "Rittinger, Kick ve Bond yasaları; bilyalı değirmen gücü için kullanılan 10·W_i katsayılı Bond bağıntısı ve birimleri: metrik ya da kısa ton başına kWh, boyutlar mikrometre (İngilizce)." },
     { title: "Wikipedia · Firedamp", url: "https://en.wikipedia.org/wiki/Firedamp", note: "Grizunun %4–16 arasında patlayıcı olduğu bilgisi, 1812 Felling faciası ve Davy lambası (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

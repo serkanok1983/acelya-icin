@@ -16,7 +16,7 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   "core": [
     {
       "heading": "Stanislavski · Verili koşul ve eylem",
-      "body": "Replik sonrası oyuncu çıkmaz ve zarfı görünür tutar. Durma ve nesneyi koruma, karşısındaki kişiden bir sonuç beklediğini düşündürür. Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir."
+      "body": "Zarfı göstermek partnerin dikkatini ona çekebilir. Zarfı saklamak, aynı sözün bir şeyi gizlemek için söylendiği yorumuna alan açar. İki amaç da provada sınanacak birer öneridir. Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir."
     },
     {
       "heading": "Strasberg · Method geleneği",
@@ -41,7 +41,7 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
         "title": "Stanislavski · Verili koşul ve eylem",
         "predict": "Oyuncu replikten sonra zarfı görünür tutup beklerse, karşısındakinden ne istediğini hangi eylemden çıkarırsın?",
         "do": "Atölyede ‘Stanislavski · Verili koşul ve eylem’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Replik sonrası oyuncu çıkmaz ve zarfı görünür tutar. Durma ve nesneyi koruma, karşısındaki kişiden bir sonuç beklediğini düşündürür.",
+        "observe": "Zarfı göstermek partnerin dikkatini ona çekebilir. Zarfı saklamak, aynı sözün bir şeyi gizlemek için söylendiği yorumuna alan açar. İki amaç da provada sınanacak birer öneridir.",
         "explain": "Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir. Sistem farklı dönemlerde gelişmiştir. Yöntemi yalnız bir duyguyu çağırma veya cümleyi doğal söyleme kuralına indirgeme."
       },
       {
@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   ],
   "worked": {
     "title": "Stanislavski · Verili koşul ve eylem",
-    "prompt": "Oyuncu zarfı tutarak kapıdaki partnerine yaklaşır. ‘Ben beklerim,’ derken zarfı partnerinin görüş alanında bırakır. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Oyuncu kapıdaki partnerine yaklaşırken “Ben beklerim” diyor ve elindeki zarfı görünür tutuyor. Aynı sözü bir de zarfı saklayarak söylemesini iste. Bu iki prova hangi amaç yorumunu karşılaştırmana yardım eder?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
-      "Replik sonrası oyuncu çıkmaz ve zarfı görünür tutar. Durma ve nesneyi koruma, karşısındaki kişiden bir sonuç beklediğini düşündürür.",
+      "İki provada da “Ben beklerim” sözünü ve kapıya yaklaşmayı koru. Birinde zarfı partnerin görebileceği biçimde tut, ötekinde sakla. Seyirci olarak hangi eylemi gözlediğini, amaç hakkında hangi çıkarımı yaptığını ayır.",
+      "Zarfı göstermek partnerin dikkatini ona çekebilir. Zarfı saklamak, aynı sözün bir şeyi gizlemek için söylendiği yorumuna alan açar. İki amaç da provada sınanacak birer öneridir.",
       "Sistem farklı dönemlerde gelişmiştir. Yöntemi yalnız bir duyguyu çağırma veya cümleyi doğal söyleme kuralına indirgeme."
     ],
-    "result": "Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir."
+    "result": "Oyuncu “Ben beklerim” derken zarfı partnerinin görebileceği yerde tutuyor. Zarfı göstermeyi bir ikna girişimi olarak oynarsa partnerinin bakışı yeni bir prova ipucu olur. Aynı sözü zarfı saklayarak söylemek, önerilen eylemin sahnedeki etkisini karşılaştırmaya yarar."
   },
   "misconceptions": [
     {
@@ -195,5 +195,5 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
       "note": "İmgelem ve oyunculuk eğitimi üzerine kurum açıklaması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

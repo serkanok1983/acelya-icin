@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
       "12 ÷ 20 = 0,60, 7 ÷ 20 = 0,35.",
       "Yüzdeleri çıkar: 60 − 35."
     ],
-    "result": "25 yüzde puan. Bir sonraki adım, koşulların nasıl atandığını incelemektir."
+    "result": "Seçim verilen grupta 12/20 = %60, görev verilen grupta 7/20 = %35 çalışmayı sürdürdü. Aradaki beş kişi, eşit büyüklükteki gruplarda 25 yüzde puanlık fark demektir. Farkı seçme hakkına bağlamak için katılımcıların gruplara nasıl dağıldığını da bilmek gerekir."
   },
   "misconceptions": [
     {
@@ -187,5 +187,5 @@ window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
       "note": "Cannon–Bard dâhil tarihsel kuramların karşılaştırması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["hilbert-egrisi"] = {
       "ℓ₇ = 16.383 × 0,078125 cm = 1.279,921875 cm ≈ 12,799 m. Sonlu yolun alanı hâlâ sıfırdır; 1 mm'lik yakınlık garantisi bütün noktaların yol üzerinde olduğunu söylemez.",
       "Sonlu yol ve limit sekmesinde L = 10 cm, n = 7 seç: Hesaplanan / formüldeki yol kartı 1.279,922 / 1.279,922 cm, uzaklık üst sınırı 0,05524 cm gösterir. Ekrandaki yuvarlama, n = 7 sonucunu değiştirmez."
     ],
-    result: "n = 7, 16.384 hücre ve yaklaşık 12,799 m yol. Her noktaya uzaklık üst sınırı yaklaşık 0,5524 mm'dir; bu, alan doldurma değil yakınlık garantisidir."
+    result: "Yedinci düzeyde 16.384 hücre merkezi birbirine bağlanır, yol yaklaşık 12,799 m’dir. Bir hücrenin merkezinden en uzak noktası köşesidir. Merkezlerin hepsine uğramak bu yüzden her noktanın en çok 0,5524 mm yakınına gelmeyi garanti eder. Bu sonlu çizginin her noktadan geçtiği anlamına gelmez."
   },
   misconceptions: [
     { myth: "Her hücreye uğradıysa kareyi doldurmuştur.", truth: "Hücre merkezi tek noktadır; hücrenin bütün noktaları değildir. Sonlu çizim merkezleri ve aralarındaki parçaları içerir. Karenin her noktasını örten nesne uygun sürekli limittir." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["hilbert-egrisi"] = {
     { title: "MIT · Yufei Zhao, Probabilistic Methods in Combinatorics", url: "https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec_full.pdf", note: "§9.6, basılı s. 165–166: alan dolduran eğrinin tanımı, Peano ve Hilbert tarihçesi; Teorem 9.6.7 ve kanıt taslağı Hilbert eğrisinin 1/2 üslü Hölder sürekliliğini verir. İleri okuma." },
     { title: "Reissmann, Meyer ve Jahre · Energy and Locality Effects", url: "https://arxiv.org/abs/1606.06133", note: "Hilbert ve Morton sıralarını matris çarpımında inceleyen araştırma: geometrik yerellik kazancı ile indeks hesaplama maliyetinin ayrı etkileri." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

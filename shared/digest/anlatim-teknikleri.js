@@ -77,13 +77,13 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
   ],
   "worked": {
     "title": "Üçüncü kişi ve iç odaklanma",
-    "prompt": "Defne masaya baktı. Anahtar görünmüyordu. Yusuf’un neden beklediğini anlayamadı. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Defne masaya baktı. Anahtar görünmüyordu. Yusuf’un neden beklediğini anlayamadı. Son cümlede kimin zihnine erişebiliyoruz? Yusuf’un nedenini anlatıcı da bilseydi cümle nasıl değişirdi?",
     "steps": [
       "Atölyede ‘Üçüncü kişi ve iç odaklanma’ seçeneğini aç ve vurguyu belirle.",
       "Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor.",
       "Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et."
     ],
-    "result": "Anlatıcı üçüncü kişiyle konuşurken bilginin dağılımı Defne’nin görüş alanına odaklanır. Okur Yusuf’un zihnine doğrudan erişemez."
+    "result": "“Anlayamadı” sözüyle Defne’nin bilgisinin sınırına ulaşırız. Yusuf’un beklediğini görürüz, neden beklediğini tahmin ederiz. Üçüncü kişiyle anlatılan bu sahnede okurun bilgi alanını Defne belirler."
   },
   "misconceptions": [
     {
@@ -186,5 +186,5 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
       "note": "Okurun olay ve bilgi sırasını kurması üzerine açık ders."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

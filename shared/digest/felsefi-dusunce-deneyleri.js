@@ -114,7 +114,7 @@ window.ACELYA_DIGEST["felsefi-dusunce-deneyleri"] = {
       "ρ büyüdükçe KE en küçük paya iner (A 40, B 45, D 30, C 20) ve seçim maximin'in seçimiyle, B ile aynı kalır. A'yı hiçbir ρ seçmez: B'nin en yoksul kesimi bile A'dakinden iyi durumdadır.",
     ],
     result:
-      "ρ < 1,17 iken C, 1,17 < ρ < 1,64 iken D, ρ > 1,64 iken B seçilir. Harsanyi'nin ortalaması ile Rawls'un maximin'i bu ailenin iki ucudur; aradaki her değer bir başka risk tutumunu temsil eder. Hangi ucun peçenin ardında akılcı olduğu ise hesapla değil, argümanla tartışılır.",
+      "Verilen kesim paylarında riskten kaçınma katsayısı yaklaşık 1,17’ye kadar C’yi, 1,17 ile 1,64 arasında D’yi, 1,64’ün üstünde B’yi öne çıkarır. Geçiş noktalarında iki seçenek eşdeğerdir. Herkesin payı değişmeden seçim değişebildiğine göre sıralamayı yalnız dağılım değil, onu değerlendirmek için seçilen ölçüt de belirler.",
   },
   misconceptions: [
     {
@@ -198,5 +198,5 @@ window.ACELYA_DIGEST["felsefi-dusunce-deneyleri"] = {
     { title: "Stanford Encyclopedia of Philosophy · The Chinese Room Argument", url: "https://plato.stanford.edu/entries/chinese-room/", note: "Searle 1980, öncüller (Leibniz'in değirmeni, Turing, Block, Dneprov), dört temel yanıt ve dil modelleri tartışması (İngilizce)." },
     { title: "Stanford Encyclopedia of Philosophy · Original Position", url: "https://plato.stanford.edu/entries/original-position/", note: "Cehalet peçesi, maximin'in üç koşulu, Harsanyi'nin eşit olasılık argümanı ve Rawls'un yanıtı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

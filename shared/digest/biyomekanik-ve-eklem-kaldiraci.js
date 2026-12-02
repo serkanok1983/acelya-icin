@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["biyomekanik-ve-eklem-kaldiraci"] = {
   level: "Lise–Lisans",
   minutes: 32,
   tagline:
-    "Dirsekte biceps neden eldeki birkaç kilogramı tutmak için yüzlerce newton çeker? Üç kaldıraç sınıfını ve durgun ön kolun eklem tepkisini aynı Στ = 0 denklemiyle ölç: bu bir öğretim modelidir, tanı veya tedavi değildir.",
+    "Elde tutulan 2 kg’lık yük yaklaşık 20 N ağırlığındadır. Yatay ön kolu dengede tutan kas nasıl bundan kat kat büyük bir kuvvet uygulayabilir? Dirseğe göre kuvvetleri ve moment kollarını karşılaştır.",
   hook:
-    "Yatay ön kolunda 2 kg tutarken bicepsin yaklaşık 170 newton çektiğini duysan, ilk düşünce \"yirmi newtonluk ağırlık, yirmi newtonluk kas\" olur. Ölçüler öğretim için seçilmiş olsa da moment denklemi mesafelerin oranına bakar: kas dirseğe 4 cm, yük 35 cm uzaktaysa mekanik üstünlük 0,11'in altına iner ve kas, yükün yaklaşık dokuz katı kuvvet üretmek zorunda kalır.",
+    "Modelde kasın moment kolu 4 cm, eldeki yükünki 35 cm. Kolun kendi ağırlığını şimdilik hesaba katma. Elde 2 kg’lık yük varken kasın kuvvetini 20 N almak dirseği dengede tutar mı? İki momenti hesapla. Moment kollarının oranı 4/35 ≈ 0,114’tür.",
   bigIdea:
     "Durgun ön kolde <strong>Στ = 0</strong>: biceps moment kolu kısa olduğu için <strong>F<sub>m</sub></strong> yükten çok büyük çıkar. Dayanak–yük–çaba sırası sınıfı verir; dirsek <strong>üçüncü sınıftır</strong>, MA = d<sub>m</sub>/d<sub>yük</sub> &lt; 1. İki boyutlu statik öğretim modelidir; tıbbi tavsiye veya tanı aracı değildir.",
   story: [
@@ -60,7 +60,7 @@ window.ACELYA_DIGEST["biyomekanik-ve-eklem-kaldiraci"] = {
       {
         title: "Yirmi newton mu, yüz yetmiş newton mu?",
         predict:
-          "θ = 90°, d<sub>m</sub> = 4 cm, d<sub>yük</sub> = 35 cm, m = 2 kg ve kol ağırlığı yokken biceps kuvveti yirmi newtona mı, yüz yetmiş newton bandına mı daha yakındır?",
+          "θ = 90°, d<sub>m</sub> = 4 cm, d<sub>yük</sub> = 35 cm, m = 2 kg ve kol ağırlığı yokken kas kuvveti 20 N’a mı, 170 N’a mı daha yakındır?",
         do:
           "<a href='#dirsek-kuvvet-atolyesi'>Dirsek kuvvet atölyesinde</a> seçeneklerden birini işaretle, moment denklemini kısaca yaz ve kaydet. Ardından <em>Dirsek deneyinde aynı ölçüleri aç</em> düğmesiyle #dirsek paneline geç.",
         observe:
@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["biyomekanik-ve-eklem-kaldiraci"] = {
       "Oran denetimi: F_m / (m g) ≈ 227,93 / 19,62 ≈ 11,6; kol payı olmadan ≈ 8,75. MA ≈ 0,114 olduğundan 1/MA ≈ 8,77, yük payıyla uyumludur.",
     ],
     result:
-      "Kol ağırlığı dahil varsayılan dirsekte F_m ≈ 227,93 N, mg = 19,62 N, MA ≈ 0,114. Yalnızca 2 kg eldeyken F_m ≈ 171,68 N; kas kuvveti asla yalnızca mg kadar değildir.",
+      "Kolun kendi ağırlığı hesaba katılınca kas kuvveti 227,93 N, yalnız eldeki yük hesaba katılınca 171,68 N olur. Aradaki yaklaşık 56,25 N, kol ağırlığının 2,25 N·m’lik momentini 4 cm’lik kas moment koluyla dengelemek için gerekir. Kuvvetleri karşılaştırırken her birinin dirseğe olan dik uzaklığını da belirt.",
   },
   misconceptions: [
     {
@@ -255,5 +255,5 @@ window.ACELYA_DIGEST["biyomekanik-ve-eklem-kaldiraci"] = {
       note: "Hill'in kas ısısı ve mekaniği çalışmalarına giriş (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

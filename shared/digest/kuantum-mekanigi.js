@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["kuantum-mekanigi"] = {
       "Sayfada doğrula: <strong>de Broglie dalga boyu</strong> sekmesinde Jönsson 1961 kartları λ = 5.355 pm, göreli olmayan 5.485 pm (+2.42 %), v/c = 0.4127, Δy = 937.2 nm, θ₁ = 2.68 µrad ve görünürlük 0.960 yazar; M'yi 1× yapınca durum satırı en az 24.2 kat büyütme ister. İlk sekmenin Dedektör penceresi kartı ±7.50 µm ve 16 saçak aralığı gösterir.",
     ],
     result:
-      "λ = 5.355 pm (göreli olmayan formül 5.485 pm, % 2.42 fazla), v ≈ 0.41c; Δy = 937 nm, θ₁ = 2.68 µrad, merkez zarfta 7 saçak; 10 µm'lik dedektör için en az 24 kat büyütme. Aynı yarıklardan 633 nm'lik kırmızı ışık geçseydi küçük açı formülü saçak aralığını 11 cm verirdi; elektronun dalga boyu bunun yüz binde biri mertebesinde olduğu için saçaklar mikrometrenin altına iner.",
+      "Elektronun göreli dalga boyu 5,355 pm, komşu saçakların arası yaklaşık 937 nm’dir. Bunlar farklı uzunluklardır. Ekrandaki desen, yarık aralığı ve ekrana uzaklıkla büyür. Tek isabet bir konum kaydı verir. Saçak aralığını ölçebilmek için birçok isabetin oluşturduğu dağılımı okumak gerekir.",
   },
   misconceptions: [
     {
@@ -226,5 +226,5 @@ window.ACELYA_DIGEST["kuantum-mekanigi"] = {
     { title: "NobelPrize.org · 1937 Nobel Fizik Ödülü", url: "https://www.nobelprize.org/prizes/physics/1937/summary/", note: "Davisson ve G. P. Thomson: elektronların kristallerde kırınımının deneysel keşfi; Nobel konuşmaları ve biyografiler (İngilizce)." },
     { title: "Wikipedia · Double-slit experiment", url: "https://en.wikipedia.org/wiki/Double-slit_experiment", note: "Taylor 1909'dan Merli–Missiroli–Pozzi'ye, 2019'daki 2000 atomlu moleküllerden 2026'daki sodyum nanoparçacıklarına deneyin tarihi; yol bilgisi, silgi ve yorumlar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

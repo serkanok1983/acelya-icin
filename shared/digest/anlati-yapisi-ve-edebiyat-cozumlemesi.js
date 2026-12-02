@@ -115,7 +115,7 @@ window.ACELYA_DIGEST["anlati-yapisi-ve-edebiyat-cozumlemesi"] = {
       "Sayfada dene: Anahtarı göster'e basınca kutu \"0 / 65\", doğru yerde duran parça \"12 / 12\" olur; geriye dönüş \"6 parça (6 dış)\", ileriye dönüş \"1 parça (1 dış)\" gösterir.",
     ],
     result:
-      "Anlatım sırası olay sırasından 24 ters çift uzaktır; bu en çok 65 olabilirdi. Bu uzaklığın yarısından fazlası tek bir hatırlamaya (yara, 10 çift) ve tek bir kehanete (5 çift) bağlıdır; yara–kehanet çifti iki sayımda da geçtiği için ikisinin payı birlikte 14 çifttir.",
+      "En az 24 komşu değişimi gerekir. En çok 65 çift ters düşebilir, çünkü iki parça aynı olay sırasını taşır. Yara anısı 10, kehanet 5 ters çifte girer. Birbirleriyle oluşturdukları çifti bir kez sayınca bu iki parçanın birlikte 14 çifti açıkladığını görürüz.",
   },
   misconceptions: [
     {
@@ -197,5 +197,5 @@ window.ACELYA_DIGEST["anlati-yapisi-ve-edebiyat-cozumlemesi"] = {
     { title: "Wikipedia · Gérard Genette", url: "https://en.wikipedia.org/wiki/G%C3%A9rard_Genette", note: "Sıra, süre, sıklık, kip (odaklanma) ve ses; Narrative Discourse çevirisi (1980) ve sonraki yapıtlar. Odaklanma tartışması için Focalisation maddesi (İngilizce)." },
     { title: "Wikipedia · Unreliable narrator", url: "https://en.wikipedia.org/wiki/Unreliable_narrator", note: "Booth 1961, Rabinowitz 1977, Yacobi, Nünning 1997–1998 ve Olson 2003: güvenilmez anlatıcı ölçütleri üzerine tartışma (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -66,7 +66,7 @@ window.ACELYA_DIGEST["programlama-paradigmalari"] = {
         title: "Çift sayılar kaça patlar?",
         predict:
           "Görev «Çift sayıların karelerinin toplamı». Varsayılan listede (3, 8, 5, 2, 7, 4) atama 17, fonksiyon uygulaması 15, karşılaştırma 13 çıkıyor. Altı sayının hepsi tek olsa bu üç sayıdan hangileri düşer? Hepsi çift olsa hangisi daha hızlı artar: atama mı, uygulama mı? Hangisi hiç kıpırdamaz?",
-        do: "«01 · Durum mu, dönüşüm mü» sekmesinde üç kartı oku. «Hepsi tek» düğmesine, ardından «Hepsi çift» düğmesine bas ve her seferinde kartları ve «İki yorumlayıcının sonucu» satırını kaydet. Sonra «Sekmeyi sıfırla» de ve «Adım» düğmesiyle yavaşça ilerle: solda değişken tablosunu, sağda yeniden yazılan ifadeyi ve «Ara listeler» satırını izle.",
+        do: "“01 · Durum mu, dönüşüm mü” sekmesinde önce “Hepsi tek”, sonra “Hepsi çift”i seç. İki yorumlayıcının ürettiği sonuçları ve ara listeleri karşılaştır. “Sekmeyi sıfırla”dan sonra “Adım” ile ilerle. Solda değişen hücreyi, sağda onun karşılığı olan ifadeyi bul.",
         observe:
           "Hepsi tek (7, 1, 9, 3, 5, 11): atama ölçülen 14 · kuram 14 · fark 0, uygulama 9 · 9 · 0, karşılaştırma 13, «Eşit: 0». Hepsi çift (2, 6, 4, 10, 8, 12): atama 20, uygulama 21, karşılaştırma yine 13, «Eşit: 364». Varsayılan listede buyurgan sürüm 31, fonksiyonel sürüm 15 adımda biter; ara listeler [8, 2, 4] ve [64, 4, 16] olur, son ifade tek bir sayıdır: 84.",
         explain:
@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["programlama-paradigmalari"] = {
       "Not alma. Tablo varken fib(n), fib(n − 1)'i gerçekten hesaplatır, fib(n − 2)'yi ise tabloda hazır bulur: M(n) = M(n − 1) + 2, M(1) = 1, dolayısıyla M(n) = 2n − 1 (n ≥ 2). n = 6 için 11, n = 18 için 35 çağrı; tablodan dönen çağrılar da sayılır. Derinlik yine n'dir.",
     ],
     result:
-      "Ç(n) = 2·F(n + 1) − 1. Sayfa aynısını gösterir: fib(6) için ölçülen 25 · kuram 25 · fark 0, fib(18) için 8361; not almayla 11 ve 35 çağrı; derinlik 6 ve 18. fib(18) = 2584 değerine 8361 çağrıyla da 35 çağrıyla da varılır: yaklaşık 239 kat fark, aynı tanımı değiştirmeden, yalnızca hesaplananı hatırlayarak.",
+      "fib(6) için 25, fib(18) için 8.361 çağrı yapılır. Sonuçlar kaydedilip yeniden kullanıldığında sayılar 11 ve 35’e iner. Her iki uygulamada da fib(18) = 2.584 ve bu örnekte en büyük yığın derinliği 18’dir. Hesaplanan değeri bir kez saklamak aynı alt ağacın tekrar hesaplanmasını önler, ilk derin inişi ise kısaltmaz.",
   },
   misconceptions: [
     {
@@ -217,5 +217,5 @@ window.ACELYA_DIGEST["programlama-paradigmalari"] = {
     { title: "Python belgeleri · Functional Programming HOWTO", url: "https://docs.python.org/3/howto/functional.html", note: "Çok paradigmalı bir dilde fonksiyonel tarz: saf fonksiyon, yineleyiciler ve tembel çalışan üreteçler, map/filter." },
     { title: "Wikipedia · SLD resolution", url: "https://en.wikipedia.org/wiki/SLD_resolution", note: "Üçüncü sekmedeki motorun kuralı: Horn tümceleri üzerinde çözümleme, arama ağacı ve Prolog'un derinlik öncelikli stratejisi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

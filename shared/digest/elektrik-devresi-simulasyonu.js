@@ -135,7 +135,7 @@ window.ACELYA_DIGEST["elektrik-devresi-simulasyonu"] = {
       "<strong>Sayfada dene.</strong> Hazır deney menüsünden “Köprü dengesi: 100, 200, 150, 300 Ω” seçeneğini seç, İç direnç r kaydırıcısını 0.00 Ω'a, R₄ kaydırıcısını bir adım sola, 270 Ω'a çek. Ölçülen I<sub>g</sub> ve Thevenin kutuları 1.086 mA, formül notu V<sub>th</sub> = 286 mV ve R<sub>th</sub> = 163 Ω, düğüm notu B = 7.93 V ve D = 7.82 V gösterir.",
     ],
     result:
-      "I<sub>g</sub> ≈ 1.09 mA, B'den D'ye. R₄'teki yüzde 10'luk sapma, 12 V'luk köprüde 0.29 V'luk bir dengesizlik gerilimi doğurur. İç direnci 0.50 Ω'a geri getirirsen sayfa 1.083 mA gösterir: köprünün yaklaşık 175 Ω'luk eşdeğer direnci yanında 0.5 Ω küçük kaldığı için sonuç yalnızca binde üç değişir.",
+      "Köprünün iki orta düğümü aynı potansiyelde olsaydı ölçü aletinden akım geçmezdi. Dirençteki %10’luk sapma, açık devrede yaklaşık 0,29 V fark oluşturur. Ölçü aleti bağlanınca akım B’den D’ye yaklaşık 1,09 mA’dır. Pilin 0,50 Ω iç direnci hesaba katıldığında bu değer yaklaşık 1,083 mA olur.",
   },
   misconceptions: [
     {
@@ -266,5 +266,5 @@ window.ACELYA_DIGEST["elektrik-devresi-simulasyonu"] = {
       note: "Tarihçe: Ohm'un termoçiftli deneyi ve x = a/(b + ℓ) bağıntısı, Cavendish'in 1781 deneyleri, kitabın karşılanışı, Drude modeli ve yasanın geçerlilik sınırları (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

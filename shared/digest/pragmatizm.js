@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["pragmatizm"] = {
       "Her tanım için ayrı bir ölçme kuralı koy.",
       "Aynı günde ve aynı alanda toplam su ile dağılımdaki farkı ayrı kaydet."
     ],
-    "result": "İddialar farklı sonuçları gerektirdiği için bir araç iki karşılaştırmada farklı sıralanabilir."
+    "result": "Aynı büyüklükteki iki alan için harcanan toplam suyu ve her bölmeye düşen su miktarını ayrı kaydet. Bir araç daha az su harcayıp son bölmeyi kuru bırakabilir. Böyle bir sonuç “en iyi” diyen iki ekibin aslında farklı başarı ölçütleri kullandığını gösterir."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["pragmatizm"] = {
       "note": "Peirce, James ve Dewey’nin konularının karşılaştırması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

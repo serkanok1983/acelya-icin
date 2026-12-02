@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
       "Haberlerin hangi gözleme veya tanıklığa dayandığını yaz.",
       "İkisi de eşit güçte kaldığında kesin hükmü ertele ve liman kaydını kontrol etmeyi öner."
     ],
-    "result": "Kesin yargı askıda kalır. Geçici araştırma ve günlük hareket sürebilir."
+    "result": "İki tanık geminin günü hakkında anlaşamıyorsa Pyrrhoncu kişi kesin bir hükmü erteleyebilir. Bu tutum limana bakmaya ya da yeni bir haber geldiğinde ona göre hareket etmeye engel olmaz. “Henüz karar veremiyorum” demekle “gemi gelmeyecek” demek farklı iddialardır."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
       "note": "Seçim alanı ve sonraki Stoa."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

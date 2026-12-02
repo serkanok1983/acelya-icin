@@ -112,11 +112,11 @@ window.ACELYA_DIGEST["sozdizimi-ve-dilbilgisi"] = {
       "Kökü bul: oku- (eylem). Kalanı soyut biçimlerle oku: -(y)Abil (yeterlik), -(y)AcAk (gelecek ortacı), -lAr (çoğul), -(I)mIz (1. çoğul kişi iyeliği), -DAn (ayrılma). Bölme: oku-yabil-ecek-ler-imiz-den, yani 5 sınır, 6 parça.",
       "Açıklama satırını yaz: oku-ABIL-FUT.PTCP-PL-1PL.POSS-ABL. -ecek tek parçada iki anlam taşıdığı için anlamlar noktayla ayrılır (kural 4); 1PL'de kişi ile sayı arasına nokta konmaz (kural 5). ABIL Leipzig listesinde yoktur; kural 3 listenin genişletilmesine izin verir.",
       "Greenberg 28'i sına: türler sırasıyla kök, sınırda, sınırda, çekim, çekim, çekim. Bütün çekim ekleri sonda toplanmış; yapım sayılabilecek her ek kök ile çekimin arasındadır, yani evrensel karşılanır.",
-      "Arama uzayını hesapla: sözcük 22 harftir, harfler arasında 21 aralık vardır ve her aralık ya sınırdır ya değildir. Olası bölme sayısı 2<sup>21</sup> = 2 097 152'dir; bunlardan yalnız biri doğrudur.",
+      "Sözcükte 22 harf vardır. Aralarındaki 21 yere tek tek sınır koymayı ya da koymamayı seçersek 2²¹ = 2.097.152 farklı bölme çıkar. Alıştırma bunlar arasından, kullandığı dilbilgisel çözümlemedeki beş sınırı arar.",
       "Sayfada dene: Biçimbirimler sekmesinde “okuyabileceklerimizden”i seç ve Çözümü göster'e bas. Sayaç “5 / 5 · 0 · 0” ve Leipzig satırı “oku-ABIL-FUT.PTCP-PL-1PL.POSS-ABL” gösterir.",
     ],
     result:
-      "Sözcük 6 biçimbirimdir: oku-ABIL-FUT.PTCP-PL-1PL.POSS-ABL (okuyabileceklerimizden: okuyabileceğimiz şeylerden). İki milyonu aşan olası bölmenin tek doğrusunu bulmak için ezber değil, eklerin kurallı sırası yeter.",
+      "Dersin çözümlemesinde sözcük altı parçaya ayrılır: oku-yabil-ecek-ler-imiz-den. Son üç parça çoğulu, birinci çoğul kişi iyeliğini ve ayrılma hâlini gösterir. 21 harf aralığı 2.097.152 olası sınır dizisi verir. Bunları elemek için yalnız harflere bakmak yetmez, her parçanın görevini ve eklerin sırasını açıklamak gerekir.",
   },
   misconceptions: [
     {
@@ -205,5 +205,5 @@ window.ACELYA_DIGEST["sozdizimi-ve-dilbilgisi"] = {
     { title: "Stanford Encyclopedia of Philosophy · Philosophy of Linguistics", url: "https://plato.stanford.edu/entries/linguistics/", note: "Dışsalcı, ortaya çıkışçı ve özcü (üretici) eğilimler, dilbilgisellik yargıları ve Bresnan'ın derlem çalışmaları (İngilizce)." },
     { title: "Wikipedia · Greenberg's linguistic universals", url: "https://en.wikipedia.org/wiki/Greenberg%27s_linguistic_universals", note: "Greenberg'in 1963 makalesindeki 45 evrenselin listesi; 1, 4 ve 28. evrenseller (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

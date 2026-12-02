@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
       "Sayfada doğrula: Kök yeri sekmesinde Routh 6,00000 ve 1,41421 rad/s; Bode sekmesinde ω<sub>c</sub> 0,44575 rad/s, PM 53,411°, GM 6,00000 (15,56 dB), kritik gecikme 2,0913 s okunur.",
     ],
     result:
-      "K<sub>u</sub> = 6, ω = √2 ≈ 1,414 rad/s; K = 1'de GM = 6 (15,56 dB), PM ≈ 53,41°, kritik gecikme ≈ 2,09 s. Kazanç payı bol olsa bile iki saniyelik bir ölü zaman bu çevrimi salınımın eşiğine getirir.",
+      "Sınır kazancı 6, sınırdaki açısal frekans √2 ≈ 1,414 rad/s’dir. K = 1 için kazanç payı 6 kat, faz payı 53,41° ve kritik gecikme yaklaşık 2,09 saniyedir. Gecikme kazancın genliğini değiştirmeden fazı geriye kaydırabilir. Bu yüzden yalnız kazanç payını okumak burada salınım eşiğini belirlemeye yetmez.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
     { title: "Wikipedia · Ziegler–Nichols method", url: "https://en.wikipedia.org/wiki/Ziegler%E2%80%93Nichols_method", note: "Ziegler ve Nichols'ın 1942 tablosu, çeyrek sönüm hedefi ve yöntemin sert ayar ile aşma eğilimi (İngilizce)." },
     { title: "MacTutor · Edward John Routh", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Routh/", note: "Routh'un Maxwell ile 1854 sınavı, Adams Ödülü'nü kazanan kararlılık incelemesi ve hocalığı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

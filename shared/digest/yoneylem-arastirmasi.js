@@ -126,7 +126,7 @@ window.ACELYA_DIGEST["yoneylem-arastirmasi"] = {
       "Geçerlilik aralığı. Son tablonun s₂ sütunu (−1/3, 1/3, 1/2), b₂ bir birim artınca x, s₁ ve y'nin ne kadar değiştiğini verir: x = 2 − Δ/3, s₁ = 2 + Δ/3, y = 6 + Δ/2. Üçü de eksiye düşmemeli: Δ ≤ 6 ve Δ ≥ −6. Yani 6 ≤ b₂ ≤ 18 saat aralığında taban aynı kalır ve Z* = 36 + 1.5·(b₂ − 12) bin lira olur. Denetim: b₂ = 13 için 37.5; sayfa da 1. sekmede aynı değeri, (1.6667, 6.5) köşesinde gösterir.",
     ],
     result:
-      "Optimum (x, y) = (2, 6), Z* = 36 bin lira/hafta. Gölge fiyatlar 0, 1.5 ve 1 bin lira/saat; ikil amaç da 36. K2'nin 1.5'lik fiyatı b₂ = 6 ile 18 saat arasında geçerlidir; uçlarda köşe dejenere olur ve fiyat değişir.",
+      "Haftada x = 2 ve y = 6 üretmek 36 bin TL verir. Gölge fiyatlar saat başına sırasıyla 0, 1,5 ve 1 bin TL’dir. İlk kaynağın iki saati boş kaldığından ona bir saat daha eklemek burada amacı artırmaz. İkinci kaynağın fiyatı b₂ = 6 ile 18 arasında geçerlidir. Bu aralığın dışına taşan bir değişim için optimum köşeyi yeniden bulmak gerekir.",
   },
   misconceptions: [
     {
@@ -228,5 +228,5 @@ window.ACELYA_DIGEST["yoneylem-arastirmasi"] = {
       note: "PERT'in 1958'de Polaris programı için duyurulması; beklenen süre, (b − a)/6 kuralı ve bolluk tanımları.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

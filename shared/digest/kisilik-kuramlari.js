@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["kisilik-kuramlari"] = {
       "A = 2 × (0,40 − 0,40) = 0.",
       "C = 2 × 0,40 − 0,40 = 0,40 ve E = 1 − 0,40 = 0,60."
     ],
-    "result": "Bu sentetik veride model A’yı 0 tahmin eder. Sonuç örneklem ve model koşullarına bağlıdır."
+    "result": "İki korelasyonun farkı sıfır olduğu için sade ACE modeli bu örnekte A = 0 verir. Benzerliğin 0,40’ı ortak çevre terimine, kalan 0,60 ortak olmayan etkiler ve ölçüm hatasını içeren terime gider. Buradan tek bir kişinin özelliklerinin nasıl oluştuğu okunamaz."
   },
   "misconceptions": [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["kisilik-kuramlari"] = {
       "note": "Sosyal bilişsel ve öğrenme odaklı kişilik yaklaşımları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

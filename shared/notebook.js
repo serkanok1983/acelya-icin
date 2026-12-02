@@ -174,10 +174,27 @@
       if (saved) workshops.push(workshopEntry(slug, info, saved));
     }
     const paths = routes.yollar.filter(route => route.question).map(routeEntry).filter(Boolean);
+    const experiments = window.AcelyaExperimentNotes.list().filter(item => Object.hasOwn(catalog, item.slug))
+      .sort((a, b) => catalog[a.slug].title.localeCompare(catalog[b.slug].title, "tr") || a.note.title.localeCompare(b.note.title, "tr"));
+    if (experiments.length) {
+      sections.append(node("h2", "Deney tahminlerim"));
+      for (const { slug, id, note } of experiments) {
+        const card = record(slug + "-" + id, catalog[slug].title + " · " + note.title);
+        const columns = node("div", undefined, "notebook-columns");
+        const answers = [{ label: "Deney sorusu", text: note.prompt }, { label: "İlk tahminim", text: note.first }];
+        if (note.answer !== note.first) answers.push({ label: "Düzenlediğim tahmin", text: note.answer });
+        columns.append(panel("Tahminim", answers), panel("Dersin karşılaştırması", [
+          { label: "Gözlem", text: note.observation }, { label: "Açıklama", text: note.explanation },
+        ]));
+        card.append(columns, link("Deneye dön", slug + ".html#" + id));
+        sections.append(card);
+      }
+    }
     if (paths.length) sections.append(node("h2", "Yollardaki yorumlarım"), ...paths);
     if (workshops.length) sections.append(node("h2", "Atölye kayıtlarım"), ...workshops);
-    status.textContent = paths.length + workshops.length ? workshops.length + " atölye kaydı · " + paths.length + " soru yolu" :
-      "Defterin henüz boş. Bir atölyede tahminini veya yorumunu kaydettiğinde burada görebilirsin.";
+    const counts = [[experiments.length, "deney tahmini"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
+    status.textContent = counts.filter(([count]) => count).map(([count, unit]) => count + " " + unit).join(" · ") ||
+      "Defterin henüz boş. Bir deneyde veya atölyede tahminini kaydettiğinde burada görebilirsin.";
     try { void localStorage.length; } catch { status.textContent = "Bu tarayıcıda yerel kayıtlara erişilemiyor."; }
     entries.replaceChildren(sections);
     for (const id of open) { const el = document.getElementById(id); if (el) el.open = true; }
@@ -195,5 +212,14 @@
   openLinkedRecord();
   window.addEventListener("hashchange", openLinkedRecord);
   window.addEventListener("storage", e => { if (!e.key || e.key.startsWith("acelya-")) render(); });
-  window.addEventListener("pageshow", e => { if (e.persisted) render(); });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) render();
+    // İlk gezinmede tarayıcının kendi fragment işlemi odağı body'ye geri alabilir.
+    requestAnimationFrame(() => {
+      const card = document.getElementById(location.hash.slice(1));
+      if (card?.matches(".notebook-entry[open]") && [document.body, card].includes(document.activeElement)) {
+        card.querySelector("summary").focus({ preventScroll: true });
+      }
+    });
+  });
 })();

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["algi-psikolojisi"] = {
       "Doğruluk: c = 0'da 0,75·0,735 + 0,25·(1 − 0,265) = 0,735; c*'da 0,75·0,933 + 0,25·(1 − 0,597) ≈ 0,801. Sayfada sınamak için benzetimde d′ 1,3, sinyal olasılığı %75 seçip <strong>Doğruluğu en çoklayan ölçüt</strong>'e bas: ölçüt c* = ln(1/3)/1,3 ≈ −0,85'e yuvarlanır.",
     ],
     result:
-      "d′ ≈ 1,26, c = 0,00, AUC ≈ %81. Sinyal sık olsaydı ölçütü −0,87'ye çekmek, yanlış alarmları %26'dan %60'a çıkarmasına rağmen doğruluğu %73,5'ten %80,1'e yükseltirdi; duyarlılık hiç değişmeden.",
+      "Bu blokta d′ yaklaşık 1,26, ölçüt 0 ve eğri altındaki alan yaklaşık %81’dir. Sinyal olasılığı %75’e çıktığında ölçütü −0,87’ye çekmek daha çok “var” yanıtı üretir. Yanlış alarmlar artsa da sinyal denemeleri daha sık olduğundan genel doğruluk %73,5’ten %80,1’e çıkar. Değişen, sinyali ayırt etme gücü değil karar eşiğidir.",
   },
   misconceptions: [
     {
@@ -212,5 +212,5 @@ window.ACELYA_DIGEST["algi-psikolojisi"] = {
     { title: "Wikipedia · Detection theory", url: "https://en.wikipedia.org/wiki/Detection_theory", note: "Radar kökenleri, Peterson–Birdsall–Fox, Tanner–Swets–Green ve Green–Swets 1966; duyarlılık, ölçüt ve ROC (İngilizce)." },
     { title: "Wikipedia · Hick's law", url: "https://en.wikipedia.org/wiki/Hick%27s_law", note: "Hick (1952) ve Hyman (1953) deneyleri, TS = b·log₂(n + 1) biçimi ve yasanın istisnaları (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

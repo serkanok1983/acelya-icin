@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["regresyon-ve-korelasyon"] = {
       "Küme IV'te özetler neredeyse aynıdır ve aralık da [0,2334; 0,7664] çıkar. Ama on noktanın x'i 8, tek noktanınki 19'dur: o noktanın kaldıracı h = 1/11 + 100/110 = 1. Doğru o noktadan geçmek zorundadır ve eğim tek bir ölçüme dayanır; aralığın varsaydığı 'birçok bağımsız nokta' yoktur.",
     ],
     result:
-      "b = 0,5001, a = 3,0001, SE(b) = 0,1179, 95 % aralık [0,2334; 0,7668]. Formül her iki kümede aynı sayıyı verir; hangisine güvenileceğini grafik ve kaldıraç söyler.",
+      "Anscombe’un I. kümesinde eğim 0,5001, kesişim 3,0001 ve eğimin standart hatası 0,1179’dur. %95 güven aralığı [0,2334; 0,7668] çıkar. IV. kümede neredeyse bütün noktalar aynı x değerindedir. Sağdaki tek noktayı kapatarak grafiği düşün. Kalan noktalar eğim hakkında çok az bilgi verir. Aynı katsayıları görmek bu iki veri düzenine aynı yorumu yapmaya yetmez.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["regresyon-ve-korelasyon"] = {
     { title: "Wikipedia · Theil–Sen estimator", url: "https://en.wikipedia.org/wiki/Theil%E2%80%93Sen_estimator", note: "Theil 1950 ve Sen 1968, çift eğimlerinin ortancası ve 29,3 %'lük kırılma noktası (İngilizce)." },
     { title: "Wikipedia · Simpson's paradox", url: "https://en.wikipedia.org/wiki/Simpson%27s_paradox", note: "Pearson 1899, Yule 1903, Simpson 1951 ve adı koyan Blyth 1972; grupların birleşince tersine dönen ilişkisi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

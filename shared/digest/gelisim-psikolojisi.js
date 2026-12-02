@@ -73,7 +73,7 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
       "Kesitsel son − ilk fark 72 − 92 = −20 puan.",
       "Geriye −20 − (−8) = −12 puan kalır."
     ],
-    "result": "İki kuşak aralığı için toplam −12 puanlık başlangıç bileşeni."
+    "result": "Yaşlı kuşağın puanı genç kuşağınkinden 20 puan düşüktür. Model bu farkın 8 puanını yaş terimine, kalan 12 puanını kuşak terimine bağlar. İki grubun aynı gün ölçülmesi, tek bir kişinin yirmi yılda kaç puan değişeceğini doğrudan göstermez."
   },
   "misconceptions": [
     {
@@ -186,5 +186,5 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
       "note": "Kesitsel ve boylamsal düzen."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

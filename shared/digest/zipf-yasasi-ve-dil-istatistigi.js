@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
       "Bu aralık merdivenin tek bir düz basamağını ve bir sonrakinin başını kapsar; bu yüzden ölçülen üs (0,823) kuramsal eğimden küçük çıkar. Kuramsal eğim merdivenin zarfının eğimidir, kısa bir aralıktaki uydurma ise basamağın düzlüğünü görür. Ortalama sözcük uzunluğu 1/q = 5 harf olmalıdır; sayfa 4,97 ölçer.",
     ],
     result:
-      "Eşit harfli maymunun kuramsal üssü α = 1 − ln(1 − q)/ln k; k = 26, q = 0,20 için 1,068. Bir sayıda Zipf'e çok benzer, ama eğrisi basamaklıdır ve hapaks oranı gerçek metinden çok yüksektir. Harf sayısı azaldıkça (k küçüldükçe) üs büyür.",
+      "26 harf ve %20 boşluk olasılığıyla kuramsal üs yaklaşık 1,068’dir. 15.000 sözcükte belirli bir tek harfli sözcükten ortalama 115 tane beklenir. Aynı uzunluktakilerin aynı olasılığı taşıması eğride basamaklar oluşturur. Gerçek bir metne yakın bir eğim bulmak, sözcüklerin aynı yolla üretildiğini göstermez.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
     { title: "Wikipedia · Zipf's law", url: "https://en.wikipedia.org/wiki/Zipf%27s_law", note: "Estoup 1916, Condon 1928, Auerbach 1913, Zipf'in kitapları, Miller ve Li'nin rastgele metin argümanı, Brown derleminde \"the\" (İngilizce)." },
     { title: "Wikipedia · Heaps' law", url: "https://en.wikipedia.org/wiki/Heaps%27_law", note: "Herdan 1960 ve Heaps 1978, İngilizce derlemlerde tipik K ve β değerleri, Zipf yasasıyla asimptotik ilişki (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

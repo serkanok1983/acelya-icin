@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
       "Sayfada dene: 03 sekmesinde <strong>Sürtünmeli eğimli viraj</strong> düğmesine, sonra <strong>Sürat taraması (0 → 60 m/s)</strong> düğmesine bas ve 12 s bekle. Tarama, gereken |f|/N'nin −μ, 0 ve +μ düzeylerini kestiği süratleri ölçer: 5.32, 13.36 ve 19.12 m/s, üçü de kuramla 0.00 % farkla. μ'yu 0'a çekip yeniden tararsan üç sürat 13.36 m/s'de birleşir: sürtünmesiz yolda yalnız tek bir sürat tutunur.",
     ],
     result:
-      "Araba 5.32 m/s ile 19.12 m/s arasında kaymadan döner; 13.36 m/s'de sürtünmeye hiç gerek kalmaz. Eğim hem üst sınırı yükseltir (düz yolda aynı μ ile √(μgr) = 12.13 m/s olurdu) hem de bir alt sınır doğurur.",
+      "Bu modelde kaymadan dönüş aralığı 5,32–19,12 m/s’dir. 13,36 m/s’de yolun tepki kuvvetinin yatay bileşeni merkeze doğru gereken ivmeyi tek başına sağlar. Bu hızın altında araç eğim boyunca aşağı kaymaya, üstünde yukarı kaymaya eğilimlidir. İki sınır için sürtünme okunun ters yönlere bakması böyle açıklanır.",
   },
   misconceptions: [
     {
@@ -288,5 +288,5 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
       note: "Ödülün gerekçesi: dispers sistemler üzerine çalışmalar; Svedberg'in yaşamı ve ultrasantrifüj çalışmaları.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

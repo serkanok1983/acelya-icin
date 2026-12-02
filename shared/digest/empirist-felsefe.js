@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["empirist-felsefe"] = {
       "Geçmiş 100 durumu gözlem listesine yaz.",
       "Yeni durumun aynı koşulları sürdüreceği varsayımını ayrı ekle."
     ],
-    "result": "Sonucun gücü, gözlemlerin yanı sıra iki durumun ilgili bakımlardan benzer kalmasına bağlıdır."
+    "result": "İlk yüz açılış çekmecenin geçmişte nasıl davrandığını gösterir. “Yarın da açılacak” diyebilmek için ray, yük ve benzeri koşulların ilgili bakımlardan süreceğini varsayarız. Bu gece ray değişirse geçmiş kayıtların hiçbiri yanlışlanmadan yarınki beklenti boşa çıkabilir."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["empirist-felsefe"] = {
       "note": "Kamu malı metin. IV ve V. bölümler."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

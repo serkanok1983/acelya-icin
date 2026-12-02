@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["mercek-isinlari"] = {
       "Sayfada dene: Tek mercek sekmesi en fazla |f| = 20 cm'ye izin verdiği için bu camı orada kuramazsın. Mercek yapıcı denklemi sekmesinde Hazır biçim menüsünden Iraksak menisküs'ü (R₁ = +20, R₂ = +10 cm) seç: BK7 camla f = −38.70 cm ve P = −2.58 D, yani bu reçeteye çok yakın bir cam. Gerçek gözlük camları da çoğunlukla böyle menisküs biçimlidir.",
     ],
     result:
-      "Gözlük camı f = −38.5 cm, yani −2.60 D olmalı (kontakt lens −2.50 D). Gözlükle net görme aralığı yaklaşık 15.9 cm'den sonsuza uzanır: cam uzağı kazandırır, ama en yakın okuma uzaklığı 12 cm'den 15.9 cm'ye çıkar.",
+      "Bu ince mercek modelinde camın odak uzaklığı −38,5 cm, gücü −2,60 D’dir. Eksi işareti camın ışınları dağıttığını söyler. Uzak cisimden gelen paralel ışınları geriye doğru uzattığında gözün camsız görebildiği uzak noktada kesişirler. Aynı çizim cam takıldığında yakın noktanın niçin yaklaşık 15,9 cm’ye kaydığını izlemeye yarar.",
   },
   misconceptions: [
     {
@@ -236,5 +236,5 @@ window.ACELYA_DIGEST["mercek-isinlari"] = {
       note: "Abbe'nin 1873'te koyduğu 0.2 mikrometrelik çözme sınırı ve onu dolanan süper çözünürlüklü floresan mikroskopi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

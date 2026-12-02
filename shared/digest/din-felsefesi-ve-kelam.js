@@ -127,7 +127,7 @@ window.ACELYA_DIGEST["din-felsefesi-ve-kelam"] = {
       "Okuma: Draper’ın argümanı çarpanın 1’den küçük olduğuna ve önsel öncülüne, teodise çarpanın büyüklüğüne, kuşkucu teizm çarpanın bilinebilirliğine yönelir; eleştirmenler de aynı kuşkunun gündelik ahlaki yargıları belirsizleştirdiğini söyler. Hesap tartışmayı çözmez, her yanıtın neye dokunduğunu gösterir.",
     ],
     result:
-      "Varsayılan sayılarla %33,3; önsel %80 ile %66,7; teodise sayılarıyla %47,8; kuşkucu teizmin aralığıyla %7,7 – %61,3. Aynı gözlem, olabilirlik oranına ve önsele dair farklı kabullerle çok farklı sonsallar verir.",
+      "Varsayılan iki hipotezli örnekte gözlemden sonra T’ye verilen olasılık %33,3’tür. Önsel %80’e çıkarılırsa %66,7, yalnız P(E | T) 0,55’e çıkarılırsa %47,8 olur. 0,05–0,95 aralığı ise sonucu %7,7–%61,3 arasına taşır. Bu farkları yorumlarken her seferinde hangi varsayımı değiştirdiğini belirtmek gerekir.",
   },
   misconceptions: [
     {
@@ -212,5 +212,5 @@ window.ACELYA_DIGEST["din-felsefesi-ve-kelam"] = {
     { title: "IEP · The Logical Problem of Evil", url: "https://iep.utm.edu/evil-log/", note: "Mackie (1955), Plantinga’nın özgür irade savunması, savunma ile teodise ayrımı ve Mackie’nin 1982’deki kabulü (İngilizce)." },
     { title: "TDV İslâm Ansiklopedisi · Hüsün ve Kubuh", url: "https://islamansiklopedisi.org.tr/husun-ve-kubuh", note: "İyi ve kötünün aklî mi şer‘î mi olduğu konusunda Mutezile, Eş‘ariyye ve Mâtürîdiyye’nin görüşleri (Türkçe)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

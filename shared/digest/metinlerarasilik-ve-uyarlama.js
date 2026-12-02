@@ -77,13 +77,13 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
   ],
   "worked": {
     "title": "Alıntı",
-    "prompt": "Önceki özgün metin: ‘Saat tam dörtte sustu.’ Yeni anlatıcı: Defterde ‘Saat tam dörtte sustu’ yazıyordu. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "İlk anlatıda “Saat tam dörtte sustu” diyen anlatıcıdır. İkinci anlatıda “Defterde ‘Saat tam dörtte sustu’ yazıyordu” denir. İki sürümde saatin sustuğu bilgisini kime dayandırırsın?",
     "steps": [
       "Atölyede ‘Alıntı’ seçeneğini aç ve vurguyu belirle.",
       "Aynı sözcüklerin iki yerde kullanıldığını göster. Cümlenin ilk bağlamıyla defterdeki yeni işlevini karşılaştır.",
       "Sözün eş olması işlevin de eş olduğunu kanıtlamaz. Alıntının kaynağı ve yeni metindeki gerekçesi ayrı sorulardır."
     ],
-    "result": "Önceki söz dizisi yeni yapıtta doğrudan görünür. Tırnak ve defter çerçevesi sözün anlatıcıya mı, bir belgeye mi ait olduğunu değiştirir."
+    "result": "“Saat tam dörtte sustu” cümlesi iki sürümde de aynıdır. İkinci sürümde anlatıcının doğrudan bildirdiği şey defterde o cümlenin yazılı olmasıdır. Saatin gerçekten o anda sustuğuna güvenmek için bu kez defteri yazan kişiye de güvenmek gerekir."
   },
   "misconceptions": [
     {
@@ -203,5 +203,5 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
       "note": "Ortamlar arasında yeni biçim ve okur ilişkileri."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

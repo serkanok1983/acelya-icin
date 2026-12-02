@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["kimyasal-kinetik"] = {
       "Sayfa beş noktaya en küçük kareler uygular: eğim −22290 K, Eₐ = 185.31 ± 2.18 kJ/mol, R² 0.999586. Kitap aynı veriden eğimi grafikle −2.2×10⁴ K okuyup 1.8×10⁵ J/mol verir; sayfa farkı +2.95 % olarak yazar. İki nokta seçmek bilgiyi atar, beş noktalı uyum her ölçümün hatasını ortalar ve bir belirsizlik de verir.",
     ],
     result:
-      "Eₐ ≈ 184 kJ/mol (iki nokta), 185.31 ± 2.18 kJ/mol (beş nokta). Bu büyüklükte bir Eₐ ile on derece kuralı hiç tutmaz: 700 K'de 10 K ısınma k'yı yalnız yaklaşık 1.57 katına çıkarır, aynı Eₐ oda sıcaklığında olsaydı 10 °C k'yı yaklaşık 11 katına çıkarırdı.",
+      "İki sıcaklık ölçümü yaklaşık 184 kJ/mol etkinleşme enerjisi verir. Beş noktaya çizilen doğrunun eğiminden 185,31 ± 2,18 kJ/mol bulunur. İki nokta her zaman bir doğru belirler. Beş noktanın bu doğru çevresindeki dağılımı ise eğimin belirsizliğini ve doğrusal yaklaşımın uygunluğunu incelemeye olanak verir.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["kimyasal-kinetik"] = {
     { title: "PhET · Reaksiyonlar ve Oranlar", url: "https://phet.colorado.edu/tr/simulations/reactions-and-rates", note: "Molekülleri tek tek çarpıştırabildiğin, enerji tepesini görebildiğin bir simülasyon; bu sayfanın sayısal laboratuvarına parçacık resmini ekler." },
     { title: "Vikipedi · Arrhenius eşitliği", url: "https://tr.wikipedia.org/wiki/Arrhenius_e%C5%9Fitli%C4%9Fi", note: "Denklemin iki biçimine (R ve Boltzmann sabitiyle) ve kökenine Türkçe kısa giriş." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

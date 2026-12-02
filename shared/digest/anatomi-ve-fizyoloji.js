@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["anatomi-ve-fizyoloji"] = {
       "“Miyop: uzak nokta 40 cm” ayarını aç (−2,50 D, nesne sonsuzda, gözbebeği 4 mm). Görüntü retinanın önünde, bulanıklık 34,4 yay dakikası. Kontakt lensle “Uzak için düzelt”e bas. −2,50 D ile görüntü net, uzak nokta sonsuz. Gözlükle tekrarla. Hesap −2,50/(1 − 0,0375) ≈ −2,60 D verir. Ayar 0,25 D adımlı olduğundan −2,50 D seçilir. Yuvarlamadan kalan 0,09 D ile uzak nokta 10,28 m, bulanıklık 1,2 yay dakikası.",
     ],
     result:
-      "Uzak noktası 30,0 cm olan göz için gözlük yaklaşık −3,51 D, kontakt lens −3,33 D ister. Mercek gözden uzaklaştıkça aynı düzeltme için eksi güç büyür; bu yüzden aynı gözün gözlük ve lens numaraları farklı olabilir.",
+      "Bu optik örnekte gözün uzak noktası 30 cm’dir. Camın gücü gözden uzakta durduğunda yaklaşık −3,51 D, göz yüzeyinde yaklaşık −3,33 D çıkar. Cisim aynı yerde kalsa bile merceğin oluşturduğu sanal görüntünün uzaklığını merceğin bulunduğu noktadan ölçersin. İki sonucun farkı bu geometriyle ilgilidir.",
   },
   misconceptions: [
     {
@@ -210,5 +210,5 @@ window.ACELYA_DIGEST["anatomi-ve-fizyoloji"] = {
     { title: "Graham ve ark. · ATS/ERS Spirometri Standardı (2019)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6794117/", note: "FVC ölçümünde sonlanma, kabul edilebilirlik ve tekrarlanabilirlik ölçütleri (İngilizce)." },
     { title: "Wikipedia · Spirometer", url: "https://en.wikipedia.org/wiki/Spirometer", note: "Soluk ölçümünün tarihi: Borelli 1681, Kentish 1813, Hutchinson 1846 ve vital kapasite (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

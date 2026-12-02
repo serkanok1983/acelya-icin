@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["makine-muhendisligi"] = {
       "Rejeneratör: egzoz (806,1 K) kompresör çıkışından (628,5 K) sıcak, yani geri kazanılacak ısı var. ε = 0,80 ile T_x = 628,5 + 0,80 × (806,1 − 628,5) = 770,6 K. Yanma odasının vereceği ısı 1,0045 × (1400 − 770,6) = 632,2 kJ/kg'a iner; iş değişmez. η = 266,6/632,2 = 42,17 %. Sayfada Gerçekçi türbin'den sonra ε kaydırıcısını 80 %'e getirince verim kartı bu sayıyı yazar.",
     ],
     result:
-      "T₂ = 628,5 K, T₄ = 806,1 K; net iş 266,6 kJ/kg, geri iş oranı 55,3 %, verim 34,40 %; yüzde 80 etkenlikli rejeneratörle 42,17 %. Kompresörde yüzde 15, türbinde yüzde 12'lik kayıp net işi üçte bir azaltır, çünkü net iş iki büyük sayının farkıdır. Bu bir soğuk hava standardı hesabıdır: gerçekte özgül ısılar sıcaklıkla artar, yanma odasında ve rejeneratörde basınç düşer; gerçek bir türbinin verimi bu sayıdan okunamaz.",
+      "Kompresörün çıkışı 628,5 K, türbinin çıkışı 806,1 K’dir. Net iş 266,6 kJ/kg, geri iş oranı %55,3 ve ısıl verim %34,40 çıkar. Egzoz kompresörden çıkan havadan daha sıcak olduğu için aralarındaki ısı alışverişi dışarıdan verilmesi gereken ısıyı azaltır. Modelde %80 etkenlikte bu geri kazanım verimi %42,17’ye çıkarır.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["makine-muhendisligi"] = {
     { title: "Wikipedia · Fin (extended surface)", url: "https://en.wikipedia.org/wiki/Fin_(extended_surface)", note: "Kanat denklemi, yalıtılmış ve taşınımlı uç için ısı formülleri, kanat verimi ve etkinliği tanımları." },
     { title: "Wikipedia · Lumped-element model", url: "https://en.wikipedia.org/wiki/Lumped-element_model", note: "Toplu kütle (ısıl) modeli, Bi < 0,1 ölçütü ve zaman sabiti." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

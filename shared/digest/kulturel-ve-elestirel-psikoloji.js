@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
   ],
   "worked": {
     "title": "Vygotsky · Aracılık ve yakınsal gelişim",
-    "prompt": "Öğrenci tek başına bir yol çizdi. Bir arkadaşı, aynı işaretlerden birini denemesini önerdi. Öğrenci başka bir yol buldu. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Öğrenci tek başına bir yol çizdi. Arkadaşı aynı işaretlerden birini denemesini önerince başka bir yol buldu. İki denemede aynı kalanla değişeni ayır. Öğrencinin ipucunu sonradan kendisinin kullanabildiğini nasıl araştırırsın?",
     "steps": [
       "Atölyede ‘Vygotsky · Aracılık ve yakınsal gelişim’ seçeneğini aç ve vurguyu belirle.",
       "Aynı kişiyle benzer iki görevde önce bağımsız çözümü, sonra belirli tür yardımın ardından çözümü izle. Yardımın ne kadarının yeni görevde taşındığını gözle.",
       "Yardımla başarı her tür göreve aktarılmaz. Yardımın türü ve görevin nasıl anlaşıldığı ayrı olarak belirtilmelidir."
     ],
-    "result": "Sosyokültürel yaklaşım görevin işaretler ve kişiler aracılığıyla nasıl yürüdüğünü inceler. Tek başına ve destekle gösterilen performans farklı bilgi verebilir."
+    "result": "Arkadaşı yeni bir işaret eklemiyor, öğrencinin zaten gördüğü işaretlerden birini denemesini öneriyor. İkinci yol bu ipucundan sonra ortaya çıkıyor. Öğrencinin aynı işareti başka bir haritada yardımsız kullanıp kullanmadığını gözlemek, sonraki öğrenme hakkında daha güçlü bir dayanak sağlar."
   },
   "misconceptions": [
     {
@@ -195,5 +195,5 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
       "note": "Dil ve sömürgecilik deneyimini ele alan birincil metin."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

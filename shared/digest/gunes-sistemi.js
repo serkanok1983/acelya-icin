@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["gunes-sistemi"] = {
       "Gözlemle karşılaştır: Dünya'nın ölçülen ortalama yüzey sıcaklığı 288 K. Aradaki +32.9 K, modelin bilerek dışarıda bıraktığı doğal sera etkisidir.",
     ],
     result:
-      "S ≈ 1361.2 W/m², T<sub>denge</sub> ≈ 255.1 K ve τ ≈ 3.53 yıl (doğrusal kuram); 4 AU'da 85.1 W/m², 127.6 K ve yaklaşık 28.3 yıl. Gözlenen 288 K ile aradaki yaklaşık 33 K sera etkisinin ölçüsüdür; C bir öğretim değeri olduğundan τ'nun kendisi değil, d<sup>3/2</sup> ile ölçeklenmesi asıl derstir.",
+      "1 AU’da güneş akısı yaklaşık 1.361 W/m² ve etkin sıcaklık 255 K’dir. Uzaklık 4 AU olduğunda akı on altıda bire, etkin sıcaklık yarıya iner. Bir yüzey termometresinin ölçtüğü sıcaklık ile uzaya yayılan güçten çıkarılan etkin sıcaklık farklı büyüklüklerdir. Bu enerji dengesi tek başına bir bölgenin yüzey sıcaklığını vermez.",
   },
   misconceptions: [
     {
@@ -295,5 +295,5 @@ window.ACELYA_DIGEST["gunes-sistemi"] = {
       note: "Güneş bulutsusu, disk oluşumu ve iç bölgenin su buzu için neden fazla sıcak olduğu (İngilizce, açık ders kitabı).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

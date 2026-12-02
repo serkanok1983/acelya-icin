@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
       "Taşı kullanılan malzeme, kemeri düzenleyen biçim olarak belirt.",
       "Yapım işini meydana getiren süreç ve geçişi mümkün kılmayı işlev olarak belirt."
     ],
-    "result": "Malzeme, yapı, meydana gelme ve işlev birbiriyle bağlantılı dört açıklama verir."
+    "result": "Köprünün neyden yapıldığını taşlar, ayakta nasıl durduğunu kemerin biçimi açıklar. Taşları kimin ve hangi işle yerleştirdiği yapım sürecini, köprünün iki kıyı arasında geçiş sağlaması da amacını anlatır. Bir taşı işaret etmek bu dört sorudan yalnız ilkine yanıt verir."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
       "note": "Kamu malı İngilizce çeviri. II ve VI. kitaplar."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

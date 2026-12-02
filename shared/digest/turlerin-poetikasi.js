@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["turlerin-poetikasi"] = {
   ],
   "worked": {
     "title": "Trajedi",
-    "prompt": "Kapı içeriden üç kez vuruldu. Emri veren bendim, dedi görevli. Anahtarı aradı, yoktu. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Kapı içeriden üç kez vuruldu. “Emri veren bendim,” dedi görevli. Anahtarı aradı, yoktu. Görevlinin eski kararını ve şimdi karşılaştığı engeli iki ayrı ifadeden çıkar. Anahtar bulunsaydı sahnenin etkisi nasıl değişirdi?",
     "steps": [
       "Atölyede ‘Trajedi’ seçeneğini aç ve vurguyu belirle.",
       "Kapıyı kapatan emrin sahibinin aynı kişi olarak verilmesi olayların nedensel bağını güçlendirir. Bir duygu etiketinden önce bu sırayı izle.",
       "Trajediler yalnız üzgün sonlardan oluşmaz. Eylemin hangi yükümlülükleri karşı karşıya getirdiğine bak."
     ],
-    "result": "Eylemin sonucu ile kişinin önceki kararı birbirini aydınlatır. Sahne, tanıma ve geri döndürülemez seçim ilişkisini öne çıkarır."
+    "result": "Görevli “Emri veren bendim” dediğinde kapının kapalı olmasını kendi kararına bağlar. Hemen ardından anahtarı arayıp bulamaması, o kararı şimdi geri almak istese bile karşısına çıkan engeli görünür kılar."
   },
   "misconceptions": [
     {
@@ -185,5 +185,5 @@ window.ACELYA_DIGEST["turlerin-poetikasi"] = {
       "note": "Düz ve yuvarlak karakter ayrımı, 1927."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["okyanus-ve-gelgitler"] = {
       "Döngünün süresi M₂ ile S₂'nin vurusudur: 1/(1/12 sa − 1/12.4206 sa) = 354.4 sa ≈ 14.77 gün. 02 sekmesinin varsayılan kaydında ölçülen dönem 14.767 gündür.",
     ],
     result:
-      "Ay'ın gelgit ivmesi ≈ 1.10 × 10⁻⁶ m/s² (g'nin on milyonda biri), denge açıklığı ≈ 0.54 m; Güneş'in payı ≈ 0.46 kat, 0.25 m. Büyük gelgitte ≈ 0.78 m (sayfa tam potansiyelle 0.787 m), küçük gelgitte ≈ 0.29 m; ikisi arasındaki döngü 14.77 gün. Gerçek kıyılarda açıklığın bundan katlarca büyük ya da küçük olması havzanın dinamik tepkisindendir.",
+      "Denge modelinde Ay’ın gelgit açıklığı yaklaşık 0,54 m, Güneş’inki 0,25 m’dir. Aynı doğrultuda etkiler birbirini güçlendirir, dik doğrultularda kısmen dengeler. Yaklaşık 0,78 m ve 0,29 m bu iki durum içindir. Gerçek bir limanın gelgit cetvelini çıkarmak için kıyı biçimini ve havzanın dalgaya verdiği yanıtı da bilmek gerekir.",
   },
   misconceptions: [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["okyanus-ve-gelgitler"] = {
     { title: "Wikipedia · Airy wave theory", url: "https://en.wikipedia.org/wiki/Airy_wave_theory", note: "Airy'nin 1841'de yayımladığı doğru türetiliş, dispersiyon bağıntısı, derin su (h > λ/2) ve sığ su (h < λ/20) sınırları (İngilizce)." },
     { title: "Wikipedia · Green's law", url: "https://en.wikipedia.org/wiki/Green%27s_law", note: "George Green'in 1838 makalesi, h<sup>−1/4</sup> ve b<sup>−1/2</sup> bağımlılığı, enerji akısıyla ilişkisi ve kıyıya çok yakında geçersizliği (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

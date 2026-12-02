@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
       "Makarayı yok sayan a = m·g/(M + m) = 0,4905 N / 0,550 kg = 0,8918 m/s² bekler; gerçek ivme bundan %8,33 küçüktür. Tersine, ölçülen a–F doğrusunun eğiminden kütle hesaplayan biri 0,550 kg yerine 0,600 kg bulur: 0,050/0,550 = %9,09 fazla.",
     ],
     result:
-      "a = 0,8175 m/s²; T₂ = 0,4496 N (asılı kütle tarafı), T₁ = 0,4088 N (araba tarafı); t = 1,3990 s. Sayfa aynı sayıları verir: tam kuram “0,8175 m/s²”, basit kurama göre fark “−8,33 %”, veri serisinde eğimden kütle “0,6000 kg” ve fark “+9,09 %”. Tek bir ipin iki ucunda iki ayrı gerilim olması bir çelişki değildir; dönen makaranın da bir eylemsizliği vardır ve onu ivmelendirmek için net tork gerekir.",
+      "Araba ve asılı kütle 0,8175 m/s² ivmeyle hareket eder. İpin iki yanındaki gerilmeler 0,4496 N ve 0,4088 N’dur. Aradaki 0,0408 N farkı makaranın yarıçapıyla çarptığında makarayı hızlandıran net torku bulursun. İki gerilmeyi eşit almak bu dönmeyi açıklayamazdı.",
   },
   misconceptions: [
     {
@@ -287,5 +287,5 @@ window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
       note: "Üç yasanın Türkçe özeti ve tarihçe.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -73,7 +73,7 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
       "İkinci blok uyumsuz süresi 600 + 90 − 40 = 650 ms.",
       "650’den 580’i çıkar."
     ],
-    "result": "Gözlenen fark 70 ms olur. Dengeli sırada aynı model 110 ms verir."
+    "result": "İlk ölçülen uyumlu koşul 580 ms sürer. İkinci koşulda pratik 40 ms kazandırdığından görünen fark 70 ms’ye iner. Koşulların sırasını katılımcılar arasında dengeleyince modeldeki asıl karşılaştırma olan 110 ms yeniden görünür."
   },
   "misconceptions": [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
       "note": "Ellis’in erken yaklaşımından bir makale."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

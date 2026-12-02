@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
       "<strong>Yerleşme ve sayfa.</strong> Zarf yaklaşık e<sup>−αt</sup> olduğundan %2'ye ln 50/α ≈ 3.9 ms'de iner; yaygın kestirim 4/(ζω₀) = 4.000 ms'dir. Tam çözümde V<sub>C</sub> bandı son kez 3.838 ms'de terk eder, çünkü salınım zarfa her an değmez. RLC sekmesinin açılış ayarı (Az sönümlü: ζ = 0.1) tam bu devredir: tablo aşmayı 72.92 %, t<sub>p</sub>'yi 315.7 µs, T<sub>d</sub>'yi 631.5 µs, δ'yı 0.6315, ζ'yı 0.1000 ve %2 yerleşmeyi 3.838 ms ölçer; Zarf kestirimi kartı 4.000 ms yazar.",
     ],
     result:
-      "ω₀ = 10 000 rad/s, ζ = 0.10, T<sub>d</sub> = 631.5 µs, t<sub>p</sub> = 315.7 µs, aşma %72.92 (tepe 17.29 V), δ = 0.6315; %2 yerleşme kestirimi 4.0 ms, tam değeri 3.838 ms. Direnci on katına, 200 Ω'a çıkarmak aşmayı yok eder ve yerleşmeyi 583.4 µs'ye indirir.",
+      "10 V’luk basamakta kondansatör ilk tepesine 315,7 µs’de, 17,29 V’ta ulaşır. Fazladan 7,29 V, son değere göre %72,9 aşmadır. Bu tepeye ulaşıldığı an ile gerilimin kalıcı olarak %2’lik banda girdiği 3,838 ms’yi grafikte ayrı işaretle. İki süre devrenin farklı özelliklerini ölçer.",
   },
   misconceptions: [
     {
@@ -259,5 +259,5 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
       note: "Camenzind'in 1971 tasarımı, üçte bir ve üçte iki eşikleri, tek darbe süresi t = ln 3·RC ve salınım kipinde ln 2 formülleri (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

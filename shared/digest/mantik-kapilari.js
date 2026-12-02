@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["mantik-kapilari"] = {
       "Ağırlıkları topla: S₀ + 2S₁ + 4S₂ + 8S₃ + 16C₄ = 0 + 0 + 0 + 0 + 16 = 16. Alt dört bit 0000, beş bitlik tam sonuç 10000₂'dir; 9 + 6 + 1 = 16 doğrulanır.",
       "Sayfada 4 bit · taşımalı toplama seçip 9 + 6 + 1 düğmesine bas. Her basamağı seçerek P = 1, G = 0, H = 1 değerlerini gör. İlk taşıma C₀ kutusunu kapatırsan bütün S bitleri 1 olur: sonuç 01111₂ = 15, son taşıma 0."
     ],
-    result: "Tek bir ilk taşıma, dört sonuç bitini ve son taşıma bitini değiştirir. Devre 16'yı hesaplar; yalnız dört bit saklanırsa görülen 0, 16'nın mod 16 karşılığıdır."
+    result: "Dört sonuç biti 0000, son elde biti 1’dir. İkisini birlikte okuduğunda ikilik 10000, yani 16 elde edilir. Yalnız dört bitlik alanı okuyunca görülen 0 aynı işlemin 16’ya bölümünden kalandır. Çıktıdaki beşinci ışık tam burada iki yorumu ayırır."
   },
   misconceptions: [
     {
@@ -172,5 +172,5 @@ window.ACELYA_DIGEST["mantik-kapilari"] = {
     { title: "Stanford Encyclopedia of Philosophy · George Boole", url: "https://plato.stanford.edu/entries/boole/", note: "Boole'un 1854 tarihli kitabı, sınıflar cebri ve modern notasyonla tarihsel sistem arasındaki farklar." },
     { title: "Shannon · A Symbolic Analysis of Relay and Switching Circuits (1938)", url: "https://tubes.mit.edu/6S917/_static/2025/resources/shannon38.pdf", note: "Özgün makalenin Collected Papers içindeki yeniden basımı; MIT ders arşivindeki PDF. İkili toplayıcı örneği basılı 494–495. sayfalarda (PDF'nin 24–25. sayfaları)." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

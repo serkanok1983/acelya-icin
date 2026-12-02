@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["optimizasyon-ve-gradyan-inisi"] = {
   tagline:
     "Yokuş aşağı adım atmak en eski arama yöntemidir; ama adım biraz uzarsa iniş patlar, vadi daralırsa sürünür. Dışbükeylik, κ, momentum ve köşedeki optimumun matematiği.",
   hook:
-    "Gözün bağlı, sisli bir dağdasın ve en alçak noktayı arıyorsun; tek bildiğin ayağının altındaki eğim. Eğimin tersine bir adım at, tekrarla: gradyan inişi budur. Şaşırtıcı olan şu: sayfadaki vadide adım boyunu 2'den 2,05'e çıkarmak, yerinde sayan bir salınımı patlamaya çevirir; altmış adım sonra f, 10,6 yerine 3688 olur. Peki eşiği kim koyar, ve bir topa momentum vermek yolu neden sekiz ila on kat kısaltır?",
+    "Bir vadinin yamacında yükseklik en hızlı hangi yönde artar? Bu yönü ve artış hızını veren vektöre gradyan denir. Ters yöne küçük bir adım atarsan aşağı inebilirsin. Aynı yönde gereğinden büyük adımlar atınca neden iki yamaç arasında gidip gelmeye başlarsın?",
   bigIdea:
     "Gradyan inişinin kaderini yüzeyin eğrilikleri belirler: en dik eğrilik L adımın üst sınırını (η &lt; 2/L), en yatık eğrilik m ise hızı koyar; aralarındaki oran <strong>κ = L/m</strong> ne kadar büyükse iniş o kadar yavaştır ve momentum bu bedeli κ'dan √κ'ya indirir.",
   story: [
@@ -113,10 +113,10 @@ window.ACELYA_DIGEST["optimizasyon-ve-gradyan-inisi"] = {
       "Her özyöndeki bileşen her adımda (1 − ηλ) ile çarpılır. Iraksamamak için |1 − η·λ_max| ≤ 1, yani η ≤ 2/λ_max = 2 gerekir; η = 2'de dik bileşen yalnız işaret değiştirir, sönmez. Sayfada 'η = 2/λ_max' ölçülen oranı 1,00000 gösterir.",
       "η = 1,5: çarpanlar |1 − 0,15| = 0,85 ve |1 − 1,5| = 0,50. Oran büyük olandır, ρ = 0,85. Gereken adım k ≈ ln 10⁶ / ln(1/ρ) = 13,816 / 0,1625 ≈ 85,0. Sayfa varsayılanda '80 · 85,0' gösterir. Ölçülen değer küçük, çünkü kestirim bütün hatanın yavaş yönde olduğunu varsayar; oysa x₀ = (−4; 3) için yavaş bileşen başta ‖x₀‖'ın yalnız 0,39'udur ve bu, ln(1/0,39)/0,1625 ≈ 6 adım kazandırır.",
       "En iyi η iki çarpanı eşitler: 1 − 0,1η = −(1 − η) ⇒ η* = 2/(0,1 + 1) = 1,818. Oran ρ* = (κ − 1)/(κ + 1) = 9/11 = 0,81818; adım ≈ 13,816 / ln(11/9) = 13,816 / 0,2007 ≈ 68,9. 'η = en iyi' düğmesi '69 · 68,9' verir.",
-      "Ağır top: √κ = 3,162, ρ = (√κ − 1)/(√κ + 1) = 2,162/4,162 = 0,5195; adım ≈ 13,816 / ln(1/0,5195) = 13,816 / 0,6549 ≈ 21,1. 03 · Momentum ve yöntemler sekmesinde κ kaydırıcısını 1'e çekince tablo '26 · 21,1' gösterir; ölçülen değer büyük, çünkü çakışan kökler hataya k çarpanı ekler.",
+      "Ağır top: √κ = 3,162, ρ = (√κ − 1)/(√κ + 1) = 2,162/4,162 = 0,5195; adım ≈ 13,816 / ln(1/0,5195) = 13,816 / 0,6549 ≈ 21,1. 03 · Momentum ve yöntemler sekmesinde log₁₀ κ kaydırıcısını 1’e getirince tablo '26 · 21,1' gösterir; ölçülen değer büyük, çünkü çakışan kökler hataya k çarpanı ekler.",
     ],
     result:
-      "η ≤ 2 güvenli sınır; η = 1,5 ile ρ = 0,85 ve yaklaşık 85 adım, en iyi η = 1,818 ile ρ = 0,818 ve yaklaşık 69 adım, ağır topla ρ = 0,52 ve yaklaşık 21 adım (ölçülen 26). Momentumun kazancı κ = 10'da yaklaşık üç kattır (ölçülen 69/26 ≈ 2,7); κ = 1000'de kuramda otuz kata yaklaşır, sayfada ölçülen 23 kattır.",
+      "İki özyöndeki hataların da sönmesi için 0 &lt; η &lt; 2 gerekir. Tam η = 2’de en dik yöndeki hata işaret değiştirir ve küçülmez. η = 1,5 için en yavaş çarpan 0,85’tir. En iyi sabit adım 1,818 bu çarpanı yaklaşık 0,818’e indirir. Başlangıç hatasının milyonda birine inmek için gereken adım sayısı kestirimleri sırasıyla 85 ve 69 adımdır. Ağır top yönteminde asimptotik kestirim 21, sayım ise 26 adımdır.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["optimizasyon-ve-gradyan-inisi"] = {
     { title: "Wikipedia · Linear programming", url: "https://en.wikipedia.org/wiki/Linear_programming", note: "Kantorovich, Dantzig ve simpleks, von Neumann ve dualite, Khachiyan, Karmarkar ve 70 kişilik atama örneği (İngilizce)." },
     { title: "Wikipedia · Karmarkar's algorithm", url: "https://en.wikipedia.org/wiki/Karmarkar%27s_algorithm", note: "İç nokta yöntemi, ABD patenti 4 744 028 ve çevresindeki tartışma (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

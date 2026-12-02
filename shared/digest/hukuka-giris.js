@@ -120,7 +120,7 @@ window.ACELYA_DIGEST["hukuka-giris"] = {
   worked: {
     title: "Kurgusal olay: adli tatile düşen istinaf süresi",
     prompt:
-      "Kurgusal olay: Bir asliye hukuk mahkemesinin kararı 13 Temmuz 2027 Salı günü davalıya tebliğ ediliyor. İstinaf süresi iki haftadır (HMK m. 345). Dava adli tatile tabi ise sürenin son günü hangisidir? Aynı tebliğ bir işçinin iş sözleşmesinden doğan davasında olsaydı ne değişirdi? (Yalnız öğretim içindir; gerçek bir süreyi bu hesapla belirleme.)",
+      "Kurgusal iki dosyada da asliye hukuk mahkemesinin kararı 13 Temmuz 2027 Salı günü tebliğ ediliyor. Her ikisinde istinaf süresi iki hafta (HMK m. 345). Birinci dosya adli tatile tabi, ikincisi işçinin iş sözleşmesinden doğan davası. Önce normalde iki haftanın hangi gün dolduğunu bul. Sonra hangi dosya için adli tatilin sonucu değiştirdiğini ilgili maddeyle açıkla. Hesabı yalnız verilen öğretim koşullarıyla yap.",
     steps: [
       "Süre tebliğle işlemeye başlar (HMK m. 91); hafta olarak belirlenen süre, son haftada başladığı güne karşılık gelen günde biter (m. 92): 13 Temmuz 2027 Salı + 2 hafta = 27 Temmuz 2027 Salı.",
       "Adli tatil 20 Temmuz'da başlar ve 31 Ağustos'ta biter (HMK m. 102). 27 Temmuz bu aralığa düşüyor; adli tatile tabi dava ve işlerde, HMK'nın koyduğu bir sürenin bitişi tatile rastlarsa süre, ayrıca karar gerekmeden adli tatilin bittiği günden itibaren bir hafta uzamış sayılır (m. 104): 31 Ağustos + 1 hafta = 7 Eylül 2027 Salı.",
@@ -223,5 +223,5 @@ window.ACELYA_DIGEST["hukuka-giris"] = {
     { title: "Hart–Fuller debate (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hart%E2%80%93Fuller_debate", note: "Harvard Law Review 71/4 (1958): Hart s. 593–629, Fuller s. 630–672; çekirdek ve yarı gölge." },
     { title: "Corpus Juris Civilis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Corpus_Juris_Civilis", note: "529–534 derlemesi, dört parçası, 1583 Gothofredus baskısı, 1070 dolayında Kuzey İtalya'da yeniden ele geçmesi, Bologna'da Pepo ve Irnerius." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

@@ -103,7 +103,7 @@ window.ACELYA_DIGEST["etik-ve-ahlak-felsefesi"] = {
       "En yüksek 130 olduğundan varsayılan kazanan B’dir; eşitlik olsaydı sayfa birden çok harfi işaretlerdi.",
     ],
     result:
-      "Sonuççu öncül bu tabloda yalnızca toplamı karşılaştırır. B’nin kazanması, genç grubun −4’ünün yaşlı grubun +5’ini tam karşılamamasına rağmen net pozitif kalmasından gelir. Dağılım adaleti, hak veya zayıf grubun korunması ayrı kuramların işidir; sayfa bunları hesaba katmaz.",
+      "B seçeneğinde 50 kişinin beşer birimlik kazancı 250, diğer 30 kişinin dörder birimlik kaybı 120 eder. Aradaki 130 birim, C’nin 60 biriminden yüksektir. B’nin toplamda birinci çıkması, bu kararda kaybeden 30 kişinin kaybını ortadan kaldırmaz.",
   },
   misconceptions: [
     {
@@ -188,5 +188,5 @@ window.ACELYA_DIGEST["etik-ve-ahlak-felsefesi"] = {
     { title: "Internet Encyclopedia of Philosophy · Consequentialism", url: "https://iep.utm.edu/consequen/", note: "Sonuççuluğa giriş ve utilitarizm özeti (İngilizce)." },
     { title: "Encyclopaedia Britannica · Ethics (philosophy)", url: "https://www.britannica.com/topic/ethics-philosophy", note: "Ahlak felsefesine genel bakış (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

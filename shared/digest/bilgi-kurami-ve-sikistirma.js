@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["bilgi-kurami-ve-sikistirma"] = {
   tagline:
     "Bir mesaj kaç bite sığar, gürültülü bir hat saniyede kaç bit taşır? Shannon'ın iki sınırı, ZIP dosyasından cep telefonuna kadar her dijital iletişimin görünmez tavanıdır.",
   hook:
-    "Hileli bir paranın her atışı kâğıda bir bitle yazılır, ama içinde yarım bit bile bilgi yoktur. Rastgele baytlarla dolu dosyaları ise hiçbir program ortalamada küçültemez; çoğu denerken büyütür. Aradaki farkı ölçen tek bir sayı var ve bu sayı, gürültülü bir hattan ne kadar hızla güvenle konuşabileceğini de söylüyor.",
+    "İki para düşün. Biri eşit olasılıkla yazı ya da tura geliyor, öteki on atışın ortalama dokuzunda yazı geliyor. Her sonucu tek bitle yazabilirsin. Peki hangi paranın uzun atış dizisini daha kısa bir kayda sığdırabilirsin? Entropi, bir sonraki sonucu öğrenince ortalama ne kadar belirsizliğin giderildiğini ölçer.",
   bigIdea:
     "Bilgi, şaşkınlığın ortalamasıdır: <strong>entropi H</strong> bir kaynağın sembol başına kaç bitle yazılabileceğinin alt sınırı, <strong>kapasite C</strong> ise gürültülü bir kanaldan hatasız aktarılabilecek en yüksek hızdır; ikisinin de altına inilebilir, üstüne çıkılamaz.",
   story: [
@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["bilgi-kurami-ve-sikistirma"] = {
       "Bir mesaj: sayfanın tohumlu 40 sembollük mesajı Huffman'la 86 bit (2,150 bit/sembol) tutar; bilgi içeriği −log₂ P = 81,88 bit, aritmetik kod 82 bit. İki çözücü de mesajı geri bulur.",
     ],
     result:
-      "H = 2,1219 bit, L = 2,2000 bit/sembol, verim 96,5 %. Bloklamayla 2,1253'e, aritmetik kodla mesaj başına −log₂ P'nin 2 bit yakınına inilir; ama hiçbir kayıpsız kod ortalamada 2,1219'un altına inemez.",
+      "Entropi sembol başına 2,1219 bit, bu Huffman kodunun ortalama uzunluğu 2,2000 bittir. Aradaki 0,0781 bit tek sembole kesirli uzunluk verilememesinden doğar. Birlikte kodlanan bloklarda ortalama 2,1253 bit/sembole iner. Verim H/L ≈ %96,5’tir. Tek bir iletinin uzunluğuyla kaynağın uzun dönem ortalamasını ayrı değerlendir.",
   },
   misconceptions: [
     {
@@ -207,5 +207,5 @@ window.ACELYA_DIGEST["bilgi-kurami-ve-sikistirma"] = {
     { title: "Wikipedia · LZ77 and LZ78", url: "https://en.wikipedia.org/wiki/LZ77_and_LZ78", note: "Ziv ve Lempel'in 1977 ve 1978 makaleleri, sözlük yöntemlerinin işleyişi ve DEFLATE ile ilişkisi (İngilizce)." },
     { title: "Wikipedia · Hamming code", url: "https://en.wikipedia.org/wiki/Hamming_code", note: "Hamming(7,4), parite denetimleri ve sendrom; Bell Model V'deki hafta sonu işlerinden 1950 yayınına uzanan tarihçe (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

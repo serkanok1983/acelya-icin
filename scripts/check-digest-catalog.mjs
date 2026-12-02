@@ -90,15 +90,40 @@ if (args.includes("--browser") || args.includes("--base")) {
             .filter(id => !document.getElementById(decodeURIComponent(id)));
           const sections = [...el.querySelectorAll("section.digest-section")];
           const unnamed = sections.filter(section => !document.getElementById(section.getAttribute("aria-labelledby"))?.textContent.trim());
+          const experiments = [...el.querySelectorAll(".digest-exp")];
+          const brokenExperiments = experiments.filter(card => {
+            const input = card.querySelector(".digest-prediction textarea");
+            const evidence = card.querySelector(".digest-evidence");
+            if (!input?.required || !input.labels?.length || !evidence || evidence.open) return true;
+            evidence.open = true;
+            const fits = card.scrollWidth <= card.clientWidth + 1;
+            evidence.open = false;
+            return !fits || !evidence.querySelector('[data-step="observe"] + dd')?.textContent.trim()
+              || !evidence.querySelector('[data-step="explain"] + dd')?.textContent.trim();
+          }).map(card => card.id);
+          const worked = el.querySelector(".digest-worked");
+          const steps = [...worked.querySelectorAll(".digest-steps li")];
+          const next = worked.querySelector("[data-next-step]");
+          const result = worked.querySelector(".digest-result");
+          const reached = [steps.every(li => li.hidden) && result.hidden];
+          for (let i = 0; i < steps.length; i++) {
+            next.click();
+            reached.push(steps.filter(li => !li.hidden).length === i + 1 && result.hidden === (i + 1 < steps.length));
+          }
+          worked.querySelector("[data-all-steps]").click();
           return {
             glossary: [...el.querySelectorAll(".digest-glossary dt")].map(dt => dt.id),
-            broken, unnamed: unnamed.length,
+            broken, unnamed: unnamed.length, brokenExperiments, activityIds: experiments.map(card => card.id),
+            completeSolution: reached.every(Boolean) && steps.every(li => li.hidden) && result.hidden,
             sources: [...el.querySelectorAll(".digest-sources a")].map(link => link.getAttribute("href")),
           };
         });
         assert.deepEqual(report.glossary, ids, "Sözlük hedefleri katedilen sırada bulunur");
         assert.deepEqual(report.broken, [], "Defterdeki bölüm ve deney bağlantıları hedefe ulaşır");
         assert.equal(report.unnamed, 0, "Defter bölümlerinin erişilebilir adı var");
+        assert.deepEqual(report.brokenExperiments, [], "Deneylerde etiketli yanıt, gözlem ve açıklama dar ekranda okunur");
+        assert.equal(new Set(report.activityIds).size, digests[slug].lab.experiments.length, "Her deneyin ayrı kayıt ve bağlantı hedefi var");
+        assert.ok(report.completeSolution, "Çözüm adım adım açılıp başa alınıyor");
         assert.deepEqual(report.sources, Array.from(digests[slug].sources, s => s.url), "Görünen kaynak bağlantıları");
         await page.locator("#appDigestBtn").press("Enter");
         assert.equal(await page.locator(":focus").getAttribute("id"), "kesif-defteri-baslik", "Defter kısayolu odağı başlığa taşır");
@@ -111,5 +136,6 @@ if (args.includes("--browser") || args.includes("--base")) {
   try { await Promise.all(Array.from({ length: 3 }, inspect)); }
   finally { await browser.close(); }
   assert.deepEqual(errors, [], "Katalogdan deftere geçiş");
-  console.log(totals.lessons + " dersin ilk sözlük terimine doğrudan giriş ve defter kısayolu, " + verifiedLinks + " kavram hedefi PASS.");
+  console.log(totals.lessons + " derste sözlük odağı, defter kısayolu ve adım adım çözüm; " +
+    verifiedLinks + " kavram hedefi, " + totals.experiments + " deney formu ve gözlem alanı PASS.");
 }

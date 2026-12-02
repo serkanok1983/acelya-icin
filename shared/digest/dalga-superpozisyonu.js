@@ -127,7 +127,7 @@ window.ACELYA_DIGEST["dalga-superpozisyonu"] = {
       "Güç akışı: her dalganın taşıdığı güç genliğinin karesiyle orantılıdır. Geri gelen dalga ileri gidenin (1,5/3,0)² = 0,25'ini, yani gücün dörtte birini geri taşır; net akış ileri yönde ve ileri dalganın gücünün 75 %'idir. Genlikler eşit olsaydı net akış sıfır olur, DDO sonsuza giderdi: tam duran dalga.",
     ],
     result:
-      "(a) A = √19 ≈ 4,359 cm, 1. dalganın 23,4° önünde; şiddet oranı 1,462. (b) Genlik 1,5 cm ile 4,5 cm arasında değişir, en küçük genlik noktaları λ/2 = 1,5 m arayla dizilir, DDO = 3,000 ve gücün 75 %'i net olarak ileri akar. Tersinden okunursa: bir hat üzerinde DDO ölçmek, geri dönen dalganın genlik oranını (DDO − 1)/(DDO + 1) = 0,5 olarak verir.",
+      "İlk durumda bileşke genlik 4,359 cm ve ilk dalgaya göre faz farkı 23,4°’dir. İkinci durumda en büyük genliği en küçük genliğe böldüğünde 4,5/1,5 = 3 bulursun. En küçük genlik sıfıra inmiyor. Geri dönen dalga, gelen dalgayı bu noktalarda bütünüyle söndürecek kadar büyük değildir.",
   },
   misconceptions: [
     {
@@ -285,5 +285,5 @@ window.ACELYA_DIGEST["dalga-superpozisyonu"] = {
       note: "Bir boyutlu dalga denklemi, d'Alembert'in genel çözümü ve 1747 tarihli gergin tel makalesine atıf.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

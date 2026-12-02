@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["mekatronik-muhendisligi"] = {
       "Hız ileri beslemesi u'ya (K + R·b/K)·ω<sub>ref</sub> ekler; K ile çarpılınca tam (K² + R·b)·ω<sub>ref</sub> olur ve sabit hız hatası sıfırlanır (sayfa 0.0447° ölçer). İvme evresinde ise eylemsizlik için gereken tork karşılanmaz: J·R·α = K·K<sub>p</sub>·e, e = 1.0·10⁻⁴·600/0.40 = 0.15 rad ≈ 8.59°. Sayfa 8.46° ölçer. İvme ileri beslemesi (J·R/K)·α<sub>ref</sub> bu terimi de önceden verir; 'Hız + ivme ileri beslemesi' hazırında hareket boyunca en büyük hata 0.328°'ye iner.",
     ],
     result:
-      "ω<sub>n</sub> ≈ 63.25 rad/s, ζ ≈ 0.674, aşım ≈ 5.71 %, tepe zamanı ≈ 67.2 ms; sabit hızda izleme hatası ≈ 21.7°, hız ileri beslemesiyle ivme evresinde ≈ 8.59°. Geri besleme hatayı ancak hata varken düzeltir; modeli bilinen kısmı önceden veren ileri besleme en büyük hatayı 26.2°'den 0.328°'ye indirir.",
+      "Basamak yanıtında yaklaşık %5,71 aşım ve 67,2 ms’de ilk tepe görülür. Sabit hız evresinde konum hatası yaklaşık 21,7°’dir. Hız ileri beslemesi sabit hızdaki farkı azaltır, ancak ivmelenirken eylemsizlik için gereken tork henüz karşılanmaz. Modelin o evre için verdiği hata yaklaşık 8,59°’dir. İki değeri grafiğin aynı zaman aralığından okumamaya dikkat et.",
   },
   misconceptions: [
     {
@@ -284,5 +284,5 @@ window.ACELYA_DIGEST["mekatronik-muhendisligi"] = {
       note: "Örneklenmiş sinyalde frekansların katlanması, Nyquist sınırı ve örneklemeden önce alçak geçiren süzgeç gereği (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

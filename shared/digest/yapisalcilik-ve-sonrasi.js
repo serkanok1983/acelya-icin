@@ -81,7 +81,7 @@ window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
       "Konuşma hakkının uygulamada kimlere verildiğini görmek için kayıtları ayrı incele.",
       "Eşitlik iddiasıyla uygulama arasındaki olası gerilimi metne dayanarak açıkla."
     ],
-    "result": "Gösterge ilişkisi, kurumun tarihsel uygulaması ve metin gerilimi ayrı inceleme düzeyleri olur."
+    "result": "“Katılımcı” herkese verilen addır. Kimin söz alabildiğini ancak oturumların uygulamasından öğreniriz. Yönetmelik metniyle konuşma sırasını gösteren kayıt yan yana geldiğinde aynı adın farklı yetkilerle nasıl bağdaştığı tartışılabilir."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
       "note": "Guattari’yle Bin Yayla ve rizom kavramı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

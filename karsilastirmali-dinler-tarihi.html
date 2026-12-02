@@ -169,7 +169,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="dn-status" id="fsStatus" role="status" style="margin-top:10px"></p>
 </div>
 <aside class="dn-panel"><h3>Ay takviminde bir bayram ne kadar kayar?</h3>
-<div class="dn-field"><label for="drY">Geçen Gregoryen yıl <output id="drYOut" for="drY"></output></label><input id="drY" type="range" min="1" max="40" step="1" value="1"></div>
+<div class="dn-field"><label for="drY">Geçen hicrî yıl <output id="drYOut" for="drY"></output></label><input id="drY" type="range" min="1" max="40" step="1" value="1"></div>
 <div class="dn-stats"><div class="dn-stat is-key"><small>Bayram ne kadar erkene kayar</small><strong id="drShift"></strong></div><div class="dn-stat"><small>Mevsimleri dolaşma süresi</small><strong id="drCycle"></strong></div></div>
 <p class="dn-small" id="drNote"></p>
 </aside></div>
@@ -662,8 +662,8 @@ function checkFs(){const a={};let miss=0;for(const f of D.FESTS){a[f.id]=$('fs-'
 function checkRt(){const a={};let miss=0;for(const s of D.RITE_STEPS){a[s.id]=$('rt-'+s.id).value;if(!a[s.id])miss++;}if(miss){setStatus('rtStatus',`Önce bütün adımları bir evreye yerleştir (${miss} kaldı).`,'is-warm');return;}
   const r=D.checkRite(a),lab=Object.fromEntries(D.PHASES);for(const s of D.RITE_STEPS){const w=$('rw-'+s.id);w.hidden=false;w.innerHTML=`<span class="${r.per[s.id]?'ok':'no'}">${r.per[s.id]?'Uyuşuyor':'Sayfanın önerisi: '+lab[s.ans]}.</span>`;}
   setStatus('rtStatus',`${r.total} adımın ${r.correct}'i sayfanın önerisiyle uyuşuyor. Aynı üç evre çok farklı törenlerde bulunur; van Gennep’in şeması bir karşılaştırma aracıdır, törenlerin anlamını tek başına açıklamaz.`,r.correct===r.total?null:'is-warm');}
-function updateDr(){const n=+$('drY').value;$('drYOut').textContent=`${n} yıl`;const s=D.lunarDrift(n);$('drShift').textContent=`${fmt(s,1)} gün`;$('drCycle').textContent=`${fmt(D.CYCLE,1)} yıl`;
-  $('drNote').textContent=`12 sinodik ay ${fmt(D.LUNAR_YEAR,2)} gün; tropik yıl ${fmt(D.TROP,4)} gün. Fark yılda ${fmt(D.DRIFT,2)} gün: ay takvimine bağlı bir bayram her yıl o kadar erkene gelir`+(s>=D.TROP?`; ${n} yılda bir kez bütün mevsimleri dolaşmış olur.`:'.')+' Gerçek tarih hilalin görülmesine ya da hesaba göre bir gün oynayabilir (Takvimler sayfası, 3. sekme).';}
+function updateDr(){const n=+$('drY').value;$('drYOut').textContent=`${n} yıl`;const s=D.lunarDrift(n);$('drShift').textContent=`${fmt(s,1)} gün`;$('drCycle').textContent=`${fmt(D.CYCLE,1)} hicrî yıl (${fmt(D.CYCLE * D.LUNAR_YEAR / D.TROP,1)} güneş yılı)`;
+  $('drNote').textContent=`12 sinodik ay ${fmt(D.LUNAR_YEAR,2)} gün; tropik yıl ${fmt(D.TROP,4)} gün. Ardışık iki bayram arasındaki kayma ortalama ${fmt(D.DRIFT,2)} gündür`+(s>=D.TROP?`; ${n} hicrî yılda bir tam mevsim döngüsü tamamlanmıştır.`:'.')+' Gerçek tarih hilalin görülmesine ya da hesaba göre bir gün oynayabilir (Takvimler sayfası, 3. sekme).';}
 function resetYapi(){for(const f of D.FESTS){$('fs-'+f.id).value='';$('fw-'+f.id).hidden=true;}for(const s of D.RITE_STEPS){$('rt-'+s.id).value='';$('rw-'+s.id).hidden=true;}$('drY').value=1;setStatus('fsStatus','Sekiz gözlem için takvim türünü seç, sonra “Denetle”ye bas.');setStatus('rtStatus','Altı adımı yerleştir, sonra “Denetle”ye bas.');updateDr();}
 
 /* ───────── 5. Sayılar ───────── */

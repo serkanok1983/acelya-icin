@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["fibo+pascal"] = {
       "Z′₈(t) = 7 + 30t + 30t² + 4t³; Z′₈(2) = 219. Dolayısıyla E[K] = 2 × 219/171 = 438/171 = 146/57 ≈ 2,561404 domino/döşeme.",
       "Doğrudan kontrol: ağırlıklı toplam 0×1 + 1×14 + 2×60 + 3×80 + 4×16 = 438. Sayfanın durum satırında 438/171 kesri, kartta 2,561404 görülür. Tek bir döşemede kesirli domino bulunmaz; kesir, bu eş olasılıklı kümenin ortalamasıdır."
     ],
-    result: "P(K = 3) = 80/171 ≈ %46,7836; E[K] = 146/57 ≈ 2,561404 domino/döşeme. Tam sayılar ve kesirler kesin, ondalık gösterimler yuvarlanmıştır."
+    result: "Sekiz hücreyi tam üç dominoyla kaplayan 80 renkli döşeme vardır. Bütün 171 renkli döşeme eş olasılıklı olduğundan olasılık 80/171 ≈ %46,78’dir. Ortalama 146/57 ≈ 2,56 dominodur. Tek bir döşemede kesirli domino bulamazsın. Kesir, bütün döşemelerdeki domino sayılarının ortalamasından gelir."
   },
   misconceptions: [
     { myth: "Pascal üçgeninin n'inci satırını toplarsam Fibonacci sayısını bulurum.", truth: "n'inci satırın toplamı 2ⁿ'dir. Fibonacci bağlantısı r+j=n olan sığ köşegende, C(n−k,k) terimleriyle kurulur ve Fₙ₊₁ verir." },
@@ -143,5 +143,5 @@ window.ACELYA_DIGEST["fibo+pascal"] = {
     { title: "Harvey Mudd · Domino and Square Tilings", url: "https://math.hmc.edu/funfacts/domino-and-square-tilings/", note: "Francis Su ve çalışma arkadaşlarının üniversite kaynağı; ilk kare veya dominoya göre ayırarak Fibonacci yinelemesini kurma." },
     { title: "MIT 6.042J · Generating Functions", url: "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/840900ac0e6c7e44abeed795b655ab47_ln11.pdf", note: "2005 ders notları: biçimsel seriler ve Fibonacci üreteç fonksiyonu. Renk değişkenli ifade, bu sayfanın açık sayma kuralından türetilir." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

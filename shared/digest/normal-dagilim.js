@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["normal-dagilim"] = {
       "(c) σ bilinmiyorsa z* yerine 9 serbestlik dereceli Student t'nin t* = 2.262 değeri kullanılır: h = 2.262 × 10 mL/√10 = 7.15 mL, aralık [495.8 mL, 510.2 mL]. Aynı aralığı 1.96 ile kursaydın gerçek kapsama %95 değil yaklaşık %91.8 olurdu; sayfada s kutusu işaretliyken n = 10 için kuramsal kapsama kartı 91.84 % yazar.",
     ],
     result:
-      "%95'lik güven aralığı [496.8, 509.2] mL'dir: bu aralığı üreten yöntem uzun vadede 20 seferden 19'unda μ'yü yakalar. Yarı genişliği 6.2 mL'den 2 mL'ye, yani kabaca üçte birine indirmek, şişe sayısını 10'dan 97'ye, yaklaşık on katına çıkarmayı gerektirir: standart hatanın √n bedeli. σ tahmin ediliyorsa aralık t* = 2.262 ile 503.0 ± 7.2 mL'ye genişler.",
+      "σ = 10 mL bilindiğinde hacmin ortalaması için %95 güven aralığı [496,8; 509,2] mL’dir. Yarı genişliği en çok 2 mL yapmak için en az 97 şişe gerekir. Aynı 10 mL değeri yalnız on şişeden tahmin edilmişse belirsizlik artar ve t aralığı [495,8; 510,2] mL olur. Her iki aralık da üretimin ortalama hacmini kestirir.",
   },
   misconceptions: [
     {
@@ -232,5 +232,5 @@ window.ACELYA_DIGEST["normal-dagilim"] = {
     { title: "Wikipedia · Student's t-distribution", url: "https://en.wikipedia.org/wiki/Student%27s_t-distribution", note: "Gosset'in 1908 makalesi ve takma adı, Fisher'ın katkısı, serbestlik derecesi ve t ile kurulan güven aralıkları (İngilizce)." },
     { title: "OpenStax · Introductory Statistics 2e", url: "https://openstax.org/details/books/introductory-statistics-2e", note: "Normal dağılım, merkezi limit teoremi ve güven aralıkları bölümleri; çözümlü örnekler ve alıştırmalarla (İngilizce, açık ders kitabı)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

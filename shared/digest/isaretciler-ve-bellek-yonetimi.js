@@ -138,7 +138,7 @@ window.ACELYA_DIGEST["isaretciler-ve-bellek-yonetimi"] = {
       "Onluğa çevir: 0x3FF80000 = 0x40000000 − 0x00080000 = 2<sup>30</sup> − 2<sup>19</sup> = 1073741824 − 524288 = 1073217536.",
     ],
     result:
-      "p = 0x1024'tür ve model orada 1073217536 gösterir: 1,5 sayısının üst dört baytı, int diye okunmuş hâli. 'Okunan baytlar' kutusu 00 00 F8 3F yazar. Bu sonuç modele aittir: gerçek C'de a + 5 adresini hesaplamak bile tanımsız davranıştır, derleyici a ile d'yi başka yerlere koyabilir ve okumanın ne vereceği konusunda hiçbir söz yoktur. Örneğin öğrettiği şudur: bellekte tür yoktur, yalnızca baytlar vardır; türü işaretçi getirir.",
+      "Öğretim ekranında aynı dört bayt küçük uçlu sıralamayla bir tamsayı olarak gösterildiğinde 1.073.217.536 okunur. Komşu alandaki kayan noktalı değerin 1,5 olması iki farklı yorumun aynı belleği kullandığını gösterir. Güvenli bir programda bir diziye erişmeden önce indisin dizinin uzunluğundan küçük olduğunu denetlersin. Modelin çizdiği komşuluk gerçek C programında geçerli bir dizi erişimi sağlamaz.",
   },
   misconceptions: [
     {
@@ -261,5 +261,5 @@ window.ACELYA_DIGEST["isaretciler-ve-bellek-yonetimi"] = {
         "İşaretçiler ve dinamik bellek ayırmayı ders notları, ödevler ve laboratuvarlarla işleyen kısa bir C dersi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };
