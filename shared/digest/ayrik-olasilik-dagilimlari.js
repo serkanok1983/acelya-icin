@@ -217,7 +217,7 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
   ],
   sources: [
     { title: "OpenStax · Introductory Statistics 2e", url: "https://openstax.org/details/books/introductory-statistics-2e", note: "Binom, Poisson ve geometrik dağılım bölümleri; açık ders kitabı (İngilizce)." },
-    { title: "MIT OCW · Olasılık ve istatistik", url: "https://ocw.mit.edu/", note: "18.05 ve benzeri kesikli dağılım dersleri; açık ders notları (İngilizce)." },
+    { title: "MIT OCW 18.05 · Discrete Random Variables", url: "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class04-prep-a_pdf/", note: "4a ders notunda olasılık kütle fonksiyonu, binom ve geometrik dağılımlar örneklerle kuruluyor (İngilizce)." },
     { title: "Wikipedia · Poisson dağılımı", url: "https://en.wikipedia.org/wiki/Poisson_distribution", note: "Tanım, binom limiti ve uygulama alanları (İngilizce)." },
     { title: "Khan Academy · İstatistik ve olasılık", url: "https://www.khanacademy.org/math/statistics-probability", note: "Binom ve Poisson girişleri; bağımsız deneme sezgisi (İngilizce arayüz)." },
   ],

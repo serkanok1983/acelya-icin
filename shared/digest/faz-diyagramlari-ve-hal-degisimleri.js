@@ -276,9 +276,9 @@ window.ACELYA_DIGEST["faz-diyagramlari-ve-hal-degisimleri"] = {
       note: "H₂O, CO₂ ve etanol için üçlü nokta, kritik nokta, doygunluk buhar basıncı, öz ısı ve hâl değişimi entalpisi referans verileri (İngilizce).",
     },
     {
-      title: "IUPAC Gold Book · Faz Kuralı, Üçlü Nokta ve Kritik Nokta Tanımları",
-      url: "https://goldbook.iupac.org/",
-      note: "Gibbs faz kuralı, üçlü nokta, kritik nokta, süblimleşme ve süperkritik akışkan kavramlarının uluslararası standart tanımları (İngilizce).",
+      title: "IUPAC Gold Book · Phase rule",
+      url: "https://goldbook.iupac.org/terms/view/P04533",
+      note: "Dengedeki bir sistemde bileşen sayısı, faz sayısı ve serbestlik dereceleri arasındaki ilişkiyi tanımlar (İngilizce).",
     },
     {
       title: "Wikipedia · Phase diagram",

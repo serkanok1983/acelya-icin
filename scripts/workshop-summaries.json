@@ -23,6 +23,14 @@
       "Görsel bağlam"
     ]
   },
+  "algoritma-karmasikligi": {
+    "summary": "20n ve n² adımlık iki yöntem arasında küçük ve büyük bir girdi için seçim yap, kararın değiştiği eşiği bul.",
+    "concepts": [
+      "İşlem sayısı",
+      "Büyüme sınıfı",
+      "Kesişim"
+    ]
+  },
   "anlambilim-ve-edimbilim": {
     "summary": "Kayıt öncesinde söylenen “Kapı açık” sözünü yorumla, sahnenin iki olası devamında hangi ipuçlarının yorumunu desteklediğini bul.",
     "concepts": [
@@ -39,6 +47,14 @@
       "Tanıma"
     ]
   },
+  "anlatim-teknikleri": {
+    "summary": "Defne’nin kayıp anahtar sahnesindeki sorunun sesini yorumla, anlatıcının yeni cümlesiyle kişinin bildiği ve sezdiği ayrıntıları ayır.",
+    "concepts": [
+      "Odaklanma",
+      "Serbest dolaylı anlatım",
+      "Anlatıcı"
+    ]
+  },
   "antropoloji-kuramlari": {
     "summary": "Ortak sofrada bir ekmeğin neden ayrıldığını yorumla, saha notundaki ilk izlenimini katılanların sözleri ve eski bir defterle sına.",
     "concepts": [
@@ -53,6 +69,14 @@
       "Stratigrafi",
       "Harris matrisi",
       "Göreli tarihleme"
+    ]
+  },
+  "aruz-ve-hece-olcusu": {
+    "summary": "Sekiz heceli iki özgün dizeye durak koy, 4 + 4 bölünmesinin hangi dizede sözcük sınırına geldiğini heceleyerek denetle.",
+    "concepts": [
+      "Hece ölçüsü",
+      "Durak",
+      "Sözcük sınırı"
     ]
   },
   "asit-baz-titrasyonu": {
@@ -165,6 +189,14 @@
       "P dalgası",
       "S dalgası",
       "Kayma modülü"
+    ]
+  },
+  "derin-zaman-ve-radyometrik-tarihleme": {
+    "summary": "Aynı tabakadaki iki mineralin ana ve ürün izotoplarını sayarak yaşlarını çıkar, ürün kaybının aynı ölçüme yol açıp açamayacağını sına.",
+    "concepts": [
+      "Yarı ömür",
+      "Kapalı sistem",
+      "Görünen yaş"
     ]
   },
   "derleyici-ve-yorumlayicilar": {
@@ -311,6 +343,22 @@
       "Kâr"
     ]
   },
+  "ispat-yontemleri": {
+    "summary": "Bir formülün ilk kırk girdide asal vermesini iki yeni girdiyle sına, tek karşı örneğin evrensel iddia için ne değiştirdiğini yaz.",
+    "concepts": [
+      "Karşı örnek",
+      "Evrensel önerme",
+      "Asal sayı"
+    ]
+  },
+  "kaldirma-kuvveti": {
+    "summary": "Birer litrelik iki küpün su içindeki kuvvetlerini ve serbest kaldıklarındaki hareketlerini tahmin et, yer değiştiren suyla karşılaştır.",
+    "concepts": [
+      "Arşimet ilkesi",
+      "Yoğunluk",
+      "Batan hacim"
+    ]
+  },
   "kalite-kontrol-ve-istatistiksel-surec-kontrolu": {
     "summary": "Oyun pullarının çaplarını iki siparişin kabul sınırlarıyla karşılaştır ve süreç kontrol sınırlarını aşan pulları say.",
     "concepts": [
@@ -349,6 +397,14 @@
       "Tek yarık",
       "Rayleigh ölçütü",
       "Abbe çözünürlüğü"
+    ]
+  },
+  "klasik-iktisat": {
+    "summary": "İki üreticinin farklı çalışma sürelerinden kumaşın fırsat maliyetini çıkar, önerilen takasın her birine kazandırdığı zamanı karşılaştır.",
+    "concepts": [
+      "Fırsat maliyeti",
+      "Karşılaştırmalı üstünlük",
+      "Değişim oranı"
     ]
   },
   "koch-kar-tanesi": {
@@ -479,6 +535,14 @@
       "Sent"
     ]
   },
+  "nufus-ekolojisi": {
+    "summary": "200 ve 500 bireylik iki topluluğu toplam ve birey başına büyüme hızına göre sırala; iki sonucun birimlerini karşılaştır.",
+    "concepts": [
+      "Lojistik büyüme",
+      "Taşıma kapasitesi",
+      "Birey başına büyüme"
+    ]
+  },
   "okyanus-ve-gelgitler": {
     "summary": "Hangi limanda yüksek suyun daha sık görüleceğini tahmin et ve iki limanın üç günlük gelgit kayıtlarındaki tepeleri say.",
     "concepts": [
@@ -583,6 +647,14 @@
       "Vurgu"
     ]
   },
+  "sinemada-kurgu-ve-zaman": {
+    "summary": "Kayıp anahtarın üç planını iki gösterim sırasıyla izle, boş kutu göründüğünde seyircinin ne bilebileceğini karşılaştır.",
+    "concepts": [
+      "Geri dönüş",
+      "Gösterim sırası",
+      "Olay zamanı"
+    ]
+  },
   "siralama-yarisi": {
     "summary": "Kabarcık sıralamasının hangi dizide daha çok karşılaştırma yapacağını tahmin et ve iki çalıştırmanın sayaçlarını karşılaştır.",
     "concepts": [
@@ -647,6 +719,14 @@
       "Kuvvetler ayrılığı"
     ]
   },
+  "tork-denge": {
+    "summary": "Terazide sağ yükün yerini on santimetre değiştir, iki bırakılıştaki dönüş tahminini karşıt torkların hesabıyla karşılaştır.",
+    "concepts": [
+      "Tork",
+      "Kuvvet kolu",
+      "Dönme dengesi"
+    ]
+  },
   "turkcenin-ses-yapisi": {
     "summary": "Burun ve oyun sözcüklerine belirtme eki geldiğinde hece sayılarını tahmin et ve eklenmiş biçimlerini heceleyerek karşılaştır.",
     "concepts": [
@@ -677,6 +757,14 @@
       "Stilometri",
       "Yazar tanıma",
       "Burrows Delta"
+    ]
+  },
+  "veri-ve-ornekleme": {
+    "summary": "Bir ulaşım anketinde merkez ve çeper yolculuklarını ağırlıklandır, yalnız merkezde daha çok kişiye ulaşmanın etkisini kentin 120 kaydıyla karşılaştır.",
+    "concepts": [
+      "Örnekleme çerçevesi",
+      "Ağırlıklı ortalama",
+      "Kapsama yanlılığı"
     ]
   },
   "veritabanlari": {

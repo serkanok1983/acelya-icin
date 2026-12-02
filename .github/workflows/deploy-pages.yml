@@ -51,6 +51,18 @@ jobs:
       - name: Soru yollarında kayıt, yorum geliştirme ve gezinme
         run: npm run test:soru-yolu
 
+      - name: Kişisel öğrenme defteri ve eski kayıtlar
+        run: npm run test:defter
+
+      - name: Sözlükte klavye odağı ve yollarda gezinme
+        run: npm run test:yollar
+
+      - name: Çevrimdışı defter ve meydan görselleri
+        run: node scripts/check-pwa.mjs
+
+      - name: Ders içeriği ve sözlük hedefleri
+        run: node scripts/check-digest-catalog.mjs
+
   package:
     name: Yayın paketini hazırla
     needs: check

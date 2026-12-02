@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="anlatim-teknikleri">
   <main class="app-content lesson philosophy-history">
@@ -84,6 +85,25 @@
         <li><a href="https://oyc.yale.edu/english/engl-300/lecture-4">Yale, Configurative Reading</a> · Okurun olay ve bilgi sırasını kurması üzerine açık ders.</li>
       </ul>
     </section>
+
+  <section class="workshop-response" id="anahtar-anlaticisi" data-lesson-workshop data-case-workshop aria-labelledby="anahtar-anlaticisi-baslik">
+    <h2 id="anahtar-anlaticisi-baslik">Anahtarı kimin aldığını bu cümlelerden bilebilir miyiz?</h2>
+    <p>Bu ders için yazılmış sahnede Defne masaya bakıyor. Anahtar görünmüyor. Yusuf kapıda bekliyor. Son cümle şöyle: “Elbette Yusuf yine erkenden gelmişti. Bu kadar acele niye?”</p>
+    <form>
+      <label for="anahtar-anlaticisi-yorum">Son soruda kimin sesini duyuyorsun? Bu ses, Yusuf’un anahtarı aldığına inanman için yeterli mi?</label>
+      <textarea id="anahtar-anlaticisi-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+      <label for="anahtar-anlaticisi-gerekce">Yorumunu destekleyen bir sözcüğü alıntıla. Yusuf’un ne yaptığını daha kesin anlamak için metinde ne arardın?</label>
+      <textarea id="anahtar-anlaticisi-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+    </form>
+    <template data-case-evidence>
+      <p data-label="Ses için bir okuma">“Elbette”, “yine” ve son soru, Defne’nin sabırsızlığını üçüncü kişi anlatımına taşıyor olabilir. Serbest dolaylı anlatımda karakterin değerlendirmesi böyle duyulabilir. Sadece bir soru işareti sesin kimliğini kesinleştirmez.</p>
+      <p data-label="Yeni cümleyle sınama">Aynı sahneye “Yusuf’un neden beklediğini anlayamadı” cümlesini ekle. Defne’nin bilmediği açıkça söylenir. Erken gelmekle anahtarı almak ayrı iddialardır. Anahtarı kimin aldığına ilişkin bir eylem veya tanıklık hâlâ gerekir. Anlatıcının ironisini duyuyorsan bunun için de bir ifade gösterebilirsin.</p>
+    </template>
+    <div data-after-comparison hidden>
+      <a href="#atolye" data-case-source>Okuma atölyesinde anlatım tekniğini değiştir</a>
+    </div>
+  </section>
   </main>
   <script type="application/json" id="reading-options">
     {
@@ -121,5 +141,8 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

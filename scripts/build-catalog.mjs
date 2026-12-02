@@ -32,7 +32,21 @@ function readWorkshop(slug) {
   if (!Array.isArray(concepts) || !concepts.length || concepts.some(term => typeof term !== "string" || !term.trim())) {
     throw new Error(slug + ": atölyede ele alınan kavramlar eksik");
   }
-  return { anchor, title, summary, concepts };
+  // Defter eski kayıtları, atölye sayfasını yeniden açmadan okunabilir sözlerle gösterir.
+  const fields = {};
+  for (const match of contents.matchAll(/<(input|textarea|select)\b([^>]*\bdata-answer-label=[^>]*)>/gi)) {
+    const [, tag, attrs] = match;
+    const name = attrs.match(/\bname=["']([^"']+)["']/)?.[1];
+    const label = attrs.match(/\bdata-answer-label="([^"]+)"/)?.[1];
+    if (!name || !label) continue;
+    fields[name] = { label: text(label) };
+    if (tag.toLowerCase() === "select") {
+      const options = contents.slice(match.index + match[0].length).split(/<\/select>/i)[0];
+      fields[name].options = Object.fromEntries([...options.matchAll(/<option\b[^>]*\bvalue=["']([^"']+)["'][^>]*>([\s\S]*?)<\/option>/gi)]
+        .map(([, value, copy]) => [value, text(copy)]));
+    }
+  }
+  return { anchor, title, summary, concepts, fields };
 }
 
 const catalog = {};

@@ -168,7 +168,10 @@
     });
   });
 
-  function showComparison(note) {
+  function showComparison(note, restored = false) {
+    window.AcelyaNotebookRecords.remember("film-cozumleme-atolyesi",
+      prompts.map(p => ({ label: p.title, text: note[p.field] })),
+      prompts.map(p => ({ label: p.title, text: p.sample })), restored);
     const rows = prompts.map(({ field, title, sample }) => {
       const row = document.createElement("section");
       const heading = document.createElement("h4");
@@ -225,7 +228,7 @@
     const note = JSON.parse(localStorage.getItem(storageKey));
     if (prompts.every(({ field }) => typeof note?.[field] === "string" && note[field].trim() && note[field].length <= notes.elements.namedItem(field).maxLength)) {
       for (const { field } of prompts) notes.elements.namedItem(field).value = note[field];
-      showComparison(note);
+      showComparison(note, true);
       savedStatus.textContent = "Bu tarayıcıda saklanan notun açık.";
     }
   } catch {

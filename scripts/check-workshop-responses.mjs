@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
+const published = readdirSync(root).filter(file => file.endsWith(".html") &&
+  /<section\b[^>]*\bdata-lesson-workshop\b/i.test(readFileSync(resolve(root, file), "utf8")))
+  .map(file => file.slice(0, -5)).sort();
+const indexed = JSON.parse(readFileSync(new URL("./workshop-summaries.json", import.meta.url), "utf8"));
+assert.deepEqual(published, Object.keys(indexed).sort(), "Her atölye için bir kavram araması girdisi bulunmalı");
+assert.ok(published.length >= 100, "En az 100 ayrı derste kayıtlı yanıt atölyesi olmalı");
 const baseArg = process.argv.indexOf("--base");
 const base = new URL(baseArg === -1 ? "http://atolye.test/" : process.argv[baseArg + 1]);
 if (!base.pathname.endsWith("/")) base.pathname += "/";
@@ -505,6 +512,24 @@ const workshops = [
   },
 ];
 
+// Her örnekte okurun ilk yanıtı ile karşılaştıracağı somut kanıtı ayrıca doğrula.
+for (const [page, id, prediction, reason, evidence] of [
+  ["veri-ve-ornekleme", "durak-anketi", "Görüşmeleri çepere de taşırım.", "Yolcuların %30’u çeperde.", [/19,4 dakika/, /5,4 dakika/, /28 merkez, 12 çeper/]],
+  ["algoritma-karmasikligi", "iki-algoritma", "10 kayıtta B, 100 kayıtta A.", "n² daha hızlı büyür.", [/A 200, B 100/, /A 2.000, B 10.000/, /400 adım/]],
+  ["tork-denge", "iki-yuk", "Önce durur, sonra sağ taraf iner.", "Sağın kuvvet kolu büyüyor.", [/11,772 N·m/, /14,715 N·m/, /2,943 N·m saat yönünde/]],
+  ["kaldirma-kuvveti", "iki-kup", "K yükselir.", "Tam batarken hacimleri eşit.", [/ikisine de 9,81 N/, /0,60 litre/, /%60’ı su içindedir/]],
+  ["derin-zaman-ve-radyometrik-tarihleme", "iki-mineral", "A daha yaşlı görünüyor.", "Kapalı kalmışsa ana ve ürün toplamı başlangıcı verir.", [/200 milyon yıl/, /100 milyon yıl/, /60 ürünün 40’ı/]],
+  ["nufus-ekolojisi", "iki-populasyon", "Toplamda B, birey başına A.", "Her grubu kendi nüfusuna bölerim.", [/80 birey\/gün/, /125 birey\/gün/, /0,40\/gün/, /0,25\/gün/]],
+  ["anlatim-teknikleri", "anahtar-anlaticisi", "Defne’nin kuşkusunu duyuyorum.", "“Yine” bir değerlendirme içeriyor.", [/serbest dolaylı anlatım/i, /neden beklediğini anlayamadı/, /bir eylem veya tanıklık/]],
+  ["aruz-ve-hece-olcusu", "dizenin-duragi", "İlk dizeyi dört ve dört okudum.", "Durak bir sözcüğün ortasına düştü mü diye baktım.", [/1 \+ 3 \/ 1 \+ 3/, /“penceremi”nin içinde/, /2 \+ 6 veya 6 \+ 2/]],
+  ["sinemada-kurgu-ve-zaman", "iki-plan-sirasi", "B’de önce anahtarın nereye gittiğini merak ederim.", "Boş kutu ilk plan.", [/görevlinin anahtarı cebine koyduğu plan/, /B’de boş kutu ilk plandır/, /olay saatleri aynıdır/]],
+  ["klasik-iktisat", "iki-dokumaci", "A kumaşı verir.", "B kumaş yapmak için bir tahıldan vazgeçiyor.", [/2\/4 = 0,5 tahıl/, /6\/6 = 1 tahıl/, /1 ve 1,5 saattir/]],
+  ["ispat-yontemleri", "asal-siniri", "Kırkta formül bileşik verir.", "41’in karesi bileşiktir.", [/1.681 = 41 × 41/, /1.763 = 41 × 43/, /Tek bir karşı örnek/]],
+]) {
+  workshops.push({ page, id, evidence, answers: { yorum: prediction, gerekce: reason },
+    invalid: { yorum: prediction, gerekce: "  " }, revision: { gerekce: reason + " İkinci kanıtı da hesaba kattım." } });
+}
+
 async function setAnswers(form, answers) {
   const displayed = [];
   for (const [name, value] of Object.entries(answers)) {
@@ -558,6 +583,13 @@ async function checkWorkshop(page, item) {
   assert.deepEqual(await reader.allTextContents(), displayed);
   assert.deepEqual(await saved(), item.answers);
   for (const match of item.evidence) assert.match(await comparison.innerText(), match);
+  if (await trial.getAttribute("data-case-workshop") !== null) {
+    const link = trial.locator("[data-case-source]");
+    const target = page.locator(await link.getAttribute("href"));
+    await link.click();
+    assert.ok(await target.isVisible(), item.page + " · ilgili ders bölümü görünür");
+    if (await target.getAttribute("role") === "tab") assert.equal(await target.getAttribute("aria-selected"), "true");
+  }
   assert.ok(await trial.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "Atölyede yatay taşma");
   await page.reload();
   await comparison.waitFor();

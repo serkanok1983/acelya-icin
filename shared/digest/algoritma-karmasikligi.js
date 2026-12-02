@@ -56,7 +56,7 @@ window.ACELYA_DIGEST["algoritma-karmasikligi"] = {
   ],
   lab: {
     intro:
-      "Laboratuvar saniye ölçmez; aday, toplama, literal değerlendirmesi ve dinamik programlama geçişi gibi soyut adımları sayar. Dört sekmesi var: <strong>01 · Büyüme sınıfları</strong> iki maliyeti yarıştırır, bütçe tablosunu ve O, Ω, Θ tanıklarını gösterir; <strong>02 · P ve NP</strong> alt küme toplamı ve 3-SAT'ta bulmayı doğrulamayla karşılaştırır; <strong>03 · İndirgeme</strong> bir 3-SAT formülünü çizgeye çevirir; <strong>04 · Yaklaşık çözümler</strong> gezgin satıcıda kesin turu sezgisel turla, köşe örtüsünde eşleşme yöntemini en küçük örtüyle ölçer. Bütün örnekler tohumludur; aynı tohum aynı örneği verir. Her sekmenin ‘Sekmeyi sıfırla’ düğmesi var; R tuşu da etkin sekmeyi sıfırlar.",
+      "<a href='#iki-algoritma'>Küçük girdide önde olan yöntem önde kalır mı?</a> Laboratuvar saniye ölçmez; aday, toplama, literal değerlendirmesi ve dinamik programlama geçişi gibi soyut adımları sayar. Dört sekmesi var: <strong>01 · Büyüme sınıfları</strong> iki maliyeti yarıştırır, bütçe tablosunu ve O, Ω, Θ tanıklarını gösterir; <strong>02 · P ve NP</strong> alt küme toplamı ve 3-SAT'ta bulmayı doğrulamayla karşılaştırır; <strong>03 · İndirgeme</strong> bir 3-SAT formülünü çizgeye çevirir; <strong>04 · Yaklaşık çözümler</strong> gezgin satıcıda kesin turu sezgisel turla, köşe örtüsünde eşleşme yöntemini en küçük örtüyle ölçer. Bütün örnekler tohumludur; aynı tohum aynı örneği verir. Her sekmenin ‘Sekmeyi sıfırla’ düğmesi var; R tuşu da etkin sekmeyi sıfırlar.",
     experiments: [
       {
         title: "Sabit mi, sınıf mı?",

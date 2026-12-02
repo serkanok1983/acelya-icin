@@ -70,6 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .ne-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="nufus-ekolojisi">
 <main class="app-content">
@@ -275,6 +276,25 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li>Wikipedia, "Allee effect": W. C. Allee'nin 1930'lardaki çalışmaları; güçlü ve zayıf Allee etkisi; dN/dt = −rN(1 − N/A)(1 − N/K) biçimi (bu sayfadaki biçimle aynıdır).</li>
 <li>Wikipedia, "Maximum sustainable yield": lojistik büyümede verimin K/2'de en büyük olması ve H = rK/4; M. B. Schaefer'in 1954 artık üretim modeli; MSY dengesinin kararsızlığı ve bir yönetim hedefi olarak eleştirileri.</li>
 </ul></details>
+
+<section class="workshop-response" id="iki-populasyon" data-lesson-workshop data-case-workshop aria-labelledby="iki-populasyon-baslik">
+  <h2 id="iki-populasyon-baslik">Hangi topluluk daha hızlı büyüyor?</h2>
+  <p>İki kurgusal popülasyon için lojistik modelin koşulları aynı. Taşıma kapasitesi K = 1.000 birey, iç büyüme hızı r = 0,5/gün. Bugün A’da 200, B’de 500 birey var. Anlık toplam artış rN(1 − N/K) ile hesaplanıyor.</p>
+  <form>
+    <label for="iki-populasyon-yorum">Şu anda hangisinin toplam artışı daha büyük? Büyümeyi birey başına ifade edersen sıralama nasıl olur?</label>
+    <textarea id="iki-populasyon-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+    <label for="iki-populasyon-gerekce">İki büyüklüğü ayrı birimlerle yaz. Paydana ne koyduğunu ve sonucun hangi zamana ait olduğunu belirt.</label>
+    <textarea id="iki-populasyon-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+  </form>
+  <template data-case-evidence>
+    <p data-label="Toplam anlık artış">A’da 0,5 × 200 × 0,8 = 80 birey/gün. B’de 0,5 × 500 × 0,5 = 125 birey/gün. O anda toplama daha çok birey ekleyen B’dir.</p>
+    <p data-label="Birey başına artış">A’da 80/200 = 0,40/gün, B’de 125/500 = 0,25/gün. Bu ölçüyle A öndedir. Büyüme hızı N ile değiştiğinden 80 ve 125, ertesi gün sayılacak kesin artışlar değildir. Model kaynak sınırını sabit kabul eder.</p>
+  </template>
+  <div data-after-comparison hidden>
+    <a href="#tab-growth" data-case-source>Nüfus ve büyüme hızı eğrilerini karşılaştır</a>
+  </div>
+</section>
 </main>
 <script>
 (() => {
@@ -1330,5 +1350,8 @@ setTab('growth');
 requestAnimationFrame(loop);
 })();
 </script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

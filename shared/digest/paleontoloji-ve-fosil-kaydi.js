@@ -221,8 +221,8 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
   sources: [
     {
       title: "Stratigraphy.org · ICS zaman çizelgesi",
-      url: "https://stratigraphy.org/",
-      note: "Uluslararası jeolojik zaman çizelgesi ve GSSP düzlemlerine giriş (İngilizce).",
+      url: "https://stratigraphy.org/chart/",
+      note: "Çizelgede jeolojik katların sınırlarını, sayısal yaşlarını ve sınır için seçilmiş tip kesit işaretlerini inceleyebilirsin (İngilizce).",
     },
     {
       title: "USGS · Jeolojik zaman ve tarihleme",

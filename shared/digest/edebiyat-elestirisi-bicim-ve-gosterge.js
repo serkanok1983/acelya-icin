@@ -35,21 +35,21 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
     "experiments": [
       {
         "title": "Rus biçimciliği",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Eski saatin altındaki su tasını okumadan geçebilir miydin? Hangi iki nesnenin yan yana gelişi seni duraksatır?",
         "do": "Atölyede ‘Rus biçimciliği’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar.",
         "explain": "Şklovski’nin alışılanı yadırgatma düşüncesiyle bakınca, saatin altındaki su gündelik zaman ölçümünü tuhaflaştıran bir yazınsal tertiptir. Su bırakma meydanın gündelik uygulaması olabilir. Yadırgatma, olayın insanlar için garip olmasını gerektirmez, okumanın nasıl düzenlendiğini açıklar."
       },
       {
         "title": "Yeni Eleştiri",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "‘Kimse’ sözcüğünü içeren açılış vaadiyle ‘her sabah’ tekrarlanan davranış arasında nasıl bir gerilim bekliyorsun?",
         "do": "Atölyede ‘Yeni Eleştiri’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Herkesi kapsayan ‘kimse’ ile her sabah tekrarlanan tek yerel davranışı karşılaştır. Olayın anlamı, ölçüm vaadi ile eski zaman alışkanlığının ilişkisine dayanır.",
         "explain": "Yakın okuma, kesin duyurunun su ritüelinin belirsiz anlamıyla kurduğu gerilime bakar. Eserin kendi içindeki ironi ve bağları izler. Yazarın mektubuna başvurmak başka bir soru açabilir. Bu okuma önce metin içindeki bağları sınar."
       },
       {
         "title": "Yapısalcılık · Saussure",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Eski saat kaldırılıp yerine yenisi konduğunda meydandaki hangi karşıtlığın anlam kazanacağını düşünüyorsun?",
         "do": "Atölyede ‘Yapısalcılık · Saussure’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Eski saat, yeni saatle karşıtlık içinde işaretlenir. Her iki saat de zamanla ilgili olsa da anlatıda farklı düzen ve değerleri çağırır.",
         "explain": "Saat, metindeki yeni/eski ve resmî/gündelik ayrımlarında bir konum kazanır. Yapısalcı okuma tek ayrıntıdan onun içinde anlam kazandığı ilişki ağına geçer. Saussure’ün dil göstergesi kuramı bir roman çözümlemesinin tümünü vermez. Geçişi yapmak için metinde tekrarlanan ilişkileri göstermek gerekir."
@@ -72,9 +72,9 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   ],
   "worked": {
     "title": "Rus biçimciliği",
-    "prompt": "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak. Saatin altında duran su tasını metinden çıkarsan meydanın açılışı sana nasıl görünürdü?",
     "steps": [
-      "Atölyede ‘Rus biçimciliği’ seçeneğini aç ve vurguyu belirle.",
+      "Açılışı önce su tasının geçtiği cümleyle, sonra o cümleyi atlayarak oku.",
       "Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar.",
       "Su bırakma meydanın gündelik uygulaması olabilir. Yadırgatma, olayın insanlar için garip olmasını gerektirmez, okumanın nasıl düzenlendiğini açıklar."
     ],

@@ -55,6 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 [hidden]{display:none!important}
 @media(max-width:760px){.ak-grid,.ak-bottom{grid-template-columns:1fr}.ak-panel{padding:16px}.ak-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.ak-stat strong{font-size:.98rem}body.app-page canvas.ak-canvas{aspect-ratio:1.15}body.app-page canvas.ak-canvas.ak-sq{aspect-ratio:1}.ak-table{font-size:.76rem}.ak-table td,.ak-table th{padding:8px 7px}}
 </style>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="algoritma-karmasikligi">
 <main class="app-content">
@@ -248,6 +249,25 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <li><a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem">Travelling salesman problem</a>: Christofides–Serdyukov 1976, en yakın komşunun Θ(log n) oranı.</li>
 <li><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT 18.404J · Theory of Computation</a>: P, NP ve polinom indirgeme üzerine ders.</li>
 </ul></details>
+
+<section class="workshop-response" id="iki-algoritma" data-lesson-workshop data-case-workshop aria-labelledby="iki-algoritma-baslik">
+  <h2 id="iki-algoritma-baslik">Küçük girdide önde olan yöntem önde kalır mı?</h2>
+  <p>İki yöntem aynı cevabı üretiyor. Bu işlem sayma modelinde A, n kayıt için tam 20n adım. B, n² adım kullanıyor. Her adımın maliyetini eşit kabul et. Önce 10, sonra 100 kayıt işlenecek.</p>
+  <form>
+    <label for="iki-algoritma-yorum">Her bir girdi boyutunda hangi yöntemi seçersin? Eşitlik beklediğin pozitif kayıt sayısını da tahmin et.</label>
+    <textarea id="iki-algoritma-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+    <label for="iki-algoritma-gerekce">İki kararı savunmak için kullandığın işlem sayılarını yaz. Bu karşılaştırmayı gerçek çalışma süresine taşırken hangi varsayımı kontrol ederdin?</label>
+    <textarea id="iki-algoritma-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+  </form>
+  <template data-case-evidence>
+    <p data-label="10 ve 100 kayıtta maliyet">10 kayıtta A 200, B 100 adım kullanır. 100 kayıtta A 2.000, B 10.000 adım kullanır. Girdi on katına çıktığında birinci sayım on, ikinci sayım yüz katına çıkar.</p>
+    <p data-label="Seçimin değiştiği eşik">Pozitif n için 20n = n² eşitliği n = 20’de sağlanır. Burada ikisi de 400 adımdır. Gerçek süreyle karar vermek için iki yöntemde bir adımın ne kadar sürdüğünü ve bellek erişimlerinin maliyetini de ölçmek gerekir.</p>
+  </template>
+  <div data-after-comparison hidden>
+    <a href="#tab-growth" data-case-source>Büyüme sınıfları grafiğinde iki maliyeti dene</a>
+  </div>
+</section>
 </main>
 <script>
 (()=>{'use strict';
@@ -599,5 +619,8 @@ new MutationObserver(()=>renders[active]()).observe(document.documentElement,{at
 Object.values(defaults).forEach(v=>Object.entries(v).forEach(([id,x])=>{const e=$(id);if(e.type==='checkbox')e.checked=x;else e.value=x;}));clampNp();outputs();renderGrowth();
 })();
 </script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

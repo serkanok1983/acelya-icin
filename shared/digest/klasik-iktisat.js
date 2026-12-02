@@ -31,6 +31,7 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#iki-dokumaci'>Kumaşı hızlı dokuyan neden her işi kendi yapmasın?</a>",
     "experiments": [
       {
         "title": "İki maliyeti hesapla",

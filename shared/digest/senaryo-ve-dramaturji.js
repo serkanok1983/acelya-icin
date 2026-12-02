@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
     "experiments": [
       {
         "title": "Üç perde · Kuruluş, gelişme, çözülme",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kurye engelle karşılaştığında hangi karar hikâyeyi değiştirebilir? Kararın sonucunu son sahnede nasıl tanırdın?",
         "do": "Atölyede ‘Üç perde · Kuruluş, gelişme, çözülme’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "İlk bölüm amaç ve zamanı kurar. Engel yeni karar gerektirir. Son bölüm kararın sonucunu gösterir.",
         "explain": "Üç perde bazı anlatılardaki büyük eylem geçişlerini görmeye yarar. Sürümde teslimin kime ve hangi koşulla yapıldığı değiştiği için sonuç yerini bulur. Üç perde her filmin yapısı veya dakika cetveli değildir. Bölümü, yeni bir amaç veya bilgiyle başlayan eylem değişimi üzerinden ayır."
       },
       {
         "title": "Epizodik ve açık uçlu yapı",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kurye yol boyunca farklı kişilerle karşılaşır ama teslimi görmezsen son görüntüde hangi sorunun açık kalmasını beklersin?",
         "do": "Atölyede ‘Epizodik ve açık uçlu yapı’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Karşılaşmaların her biri ayrı bir yanıt verir. Son görüntü teslimin tamamlanması yerine önceki anlatıları bir arada bırakır.",
         "explain": "Epizodik yapı kuryenin amacından çok mekânın farklı kullanımlarını ve kişilerin dünyasını gösterebilir. Tematik bir tekrar, bölümleri birlikte tutar. Açık son, olaylar arasında bağ bulunmadığı anlamına gelmez. Soru, zarf veya mekânın her bölümde nasıl değiştiğini takip et."
       },
       {
         "title": "Döngüsel yapı",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Başta duyulan anons son sahnede yinelenirse bunun bir dönüşüm olduğunu kuryenin hangi tepkisinden anlayabilirsin?",
         "do": "Atölyede ‘Döngüsel yapı’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Mekânla ses geri gelir. Kuryenin anonsa tepkisi ve seyircinin zarfa dair bilgisi değişmiştir.",
         "explain": "Döngü biçimi tekrar edilen bir görüntüye yeni anlam verir. Seyirci benzer başlangıç ve kapanış arasında bilgi ve tutum farkı kurar. Sadece ilk görüntüyü kopyalamak dönüşümü sağlamaz. Tekrarın hangi yeni bağlamla okunduğunu göster."
@@ -76,9 +76,9 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
   ],
   "worked": {
     "title": "Üç perde · Kuruluş, gelişme, çözülme",
-    "prompt": "Başlangıç · Kurye zarfı son vapura yetiştirmeyi üstlenir. Gelişme · İskele kapısı kapanır. Görevli geri dönmesini ister. Çözülme · Kurye zarfı bekleyen yolcuya teslim eder ve görev değişikliğini açıklar. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Başlangıç · Kurye zarfı son vapura yetiştirmeyi üstlenir. Gelişme · İskele kapısı kapanır. Görevli geri dönmesini ister. Çözülme · Kurye zarfı bekleyen yolcuya teslim eder ve görev değişikliğini açıklar. İskele kapısının kapanması kuryeyi hangi yeni karara zorluyor? Son eylemi ilk göreviyle karşılaştır.",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "Kuryenin ilk görevi zarfı son vapura yetiştirmek. Kapı kapandığında görevlinin önerdiği eylemle kuryenin sonunda yaptığı eylemi yan yana yaz.",
       "İlk bölüm amaç ve zamanı kurar. Engel yeni karar gerektirir. Son bölüm kararın sonucunu gösterir.",
       "Üç perde her filmin yapısı veya dakika cetveli değildir. Bölümü, yeni bir amaç veya bilgiyle başlayan eylem değişimi üzerinden ayır."
     ],

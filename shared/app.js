@@ -2,6 +2,48 @@
  * Açelya — ortak kabuk: yıldızlar, ana sayfa, sesler ve keşif defterleri
  */
 
+// İlk karşılaştırma, sonraki düzenlemelerden bağımsız olarak bu cihazda korunur.
+window.AcelyaNotebookRecords = (() => {
+  const key = slug => "acelya-defter-karsilastirma-v1:" + slug;
+  function read(slug) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key(slug)));
+      const rows = value => Array.isArray(value) && value.every(row => typeof row?.label === "string" && typeof row.text === "string");
+      return [data?.first, data?.current].every(entry => rows(entry?.own) && rows(entry.evidence)) ? data : null;
+    } catch { return null; }
+  }
+  function remember(slug, own, evidence, restored = false, trialPhase) {
+    const current = { own, evidence };
+    try {
+      const prior = read(slug);
+      // Sarkaçta aynı denemenin iki periyodu, tahmin kaydedildikten sonra ölçülür.
+      const olderTabRestarted = restored && trialPhase && prior?.current &&
+        (JSON.stringify(prior.current.own) !== JSON.stringify(own) || evidence.length < prior.current.evidence.length);
+      const repeatedTrial = prior?.repeatedTrial || (prior?.first && trialPhase === "start") || olderTabRestarted;
+      const first = trialPhase && !repeatedTrial ? current : prior?.first || current;
+      const record = { first, restored: prior?.restored ?? restored, current };
+      if (repeatedTrial) record.repeatedTrial = true;
+      const serialized = JSON.stringify(record);
+      if (serialized !== JSON.stringify(prior)) localStorage.setItem(key(slug), serialized);
+    } catch { /* Atölye karşılaştırması depolama doluyken de kullanılabilir. */ }
+  }
+  const prediction = new Intl.NumberFormat("tr-TR", { useGrouping: false, maximumSignificantDigits: 14 });
+  const measured = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  function pendulumReading(trial) {
+    const own = [{ label: "Periyot oranı tahminin", text: prediction.format(trial.guess) + " kat" }];
+    const evidence = [];
+    if (Number.isFinite(trial.short) && trial.short > 0) {
+      evidence.push({ label: "0,50 m sarkacın periyodu", text: measured.format(trial.short) + " s" });
+      if (Number.isFinite(trial.long) && trial.long > 0) {
+        evidence.push({ label: "2,00 m sarkacın periyodu", text: measured.format(trial.long) + " s" });
+        evidence.push({ label: "Ölçülen oran", text: measured.format(trial.long / trial.short) + " kat" });
+      }
+    }
+    return { own, evidence };
+  }
+  return Object.freeze({ read, remember, pendulumReading });
+})();
+
 // Öğrenme yolları ile Keşif Defteri aynı ders ilerlemesini kullanır.
 (function initLessonProgress() {
   const KEY = "acelya-ders-ilerleme-v2";
@@ -736,12 +778,12 @@ window.AcelyaTouch = (function () {
           section.querySelector("h2").after(overview);
           const previousStage = route.stages[position - 1];
           if (stage.revision) window.AcelyaWorkshopResponse.mountRouteRevision(section, route, position);
-          else if (previousStage?.recall) addPreviousResponse(overview, previousStage, catalog);
+          if (previousStage?.recall) addPreviousResponse(overview, previousStage, catalog);
           const bridge = document.createElement("p");
           bridge.className = "question-route-bridge";
           bridge.textContent = stage.bridge;
           nav.append(bridge);
-          section.querySelector("[data-after-comparison]").append(nav);
+          section.querySelector("[data-route-after]").append(nav);
         } else {
           nav.append(overview);
         }
@@ -756,6 +798,14 @@ window.AcelyaTouch = (function () {
         updateNext(neighbors[1]);
         if (route.question) {
           if (!neighbors[1]) {
+            const section = document.getElementById(catalog[pageId].workshop.anchor);
+            const box = window.AcelyaWorkshopResponse.mountTransfer(section, route);
+            const tryCase = document.createElement("a");
+            tryCase.className = "app-btn-ghost";
+            tryCase.href = "#" + box.id;
+            tryCase.textContent = "Yeni örnekte dene";
+            tryCase.addEventListener("click", () => { box.open = true; });
+            nav.append(tryCase);
             const finish = document.createElement("a");
             finish.href = routeLink.getAttribute("href");
             finish.className = "app-btn-ghost";
@@ -772,7 +822,7 @@ window.AcelyaTouch = (function () {
   }
 
   function initLessonNavigation() {
-    const skip = ["bilgi", "404", "ogrenme-yollari", "onsart"];
+    const skip = ["bilgi", "404", "ogrenme-yollari", "onsart", "defterim"];
     if (skip.includes(pageId) || GAME_IDS.has(pageId)) return;
     const holder = document.querySelector("main, .app-content") || document.body;
     const routeId = new URLSearchParams(location.search).get("yol");
@@ -897,7 +947,7 @@ window.AcelyaTouch = (function () {
     initStars();
     initTopbar();
     initLessonNavigation();
-    loadDigest();
+    if (pageId !== "defterim") loadDigest();
     if (GAME_IDS.has(pageId)) loadGameKit();
   }
 

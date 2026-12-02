@@ -8,7 +8,7 @@
  */
 
 // --- generated:version ---
-const VERSION = "acelya-a0dcd1c1a8";
+const VERSION = "acelya-3f244d667d";
 // --- end:version ---
 
 // --- generated:core ---
@@ -17,6 +17,9 @@ const CORE = [
   "404.html",
   "ogrenme-yollari.html",
   "onsart.html",
+  "defterim.html",
+  "shared/notebook.js",
+  "shared/notebook.css",
   "shared/app.js",
   "shared/catalog.js",
   "shared/digest.css",

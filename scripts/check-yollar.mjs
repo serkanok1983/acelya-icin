@@ -195,7 +195,12 @@ if (process.argv.includes("--browser")) {
       eq(await termCard.count(), 0, `${width}: sözlük sonuçlarında kategori filtresi`);
       await pickCategory("all");
       await termCard.press("Enter");
-      await page.waitForFunction(() => document.activeElement?.matches(".digest-glossary dt") && document.activeElement.textContent === "Sıçramalı kesme");
+      await page.waitForFunction(() => {
+        const term = document.activeElement;
+        if (document.readyState !== "complete" || !term?.matches(".digest-glossary dt") || term.textContent !== "Sıçramalı kesme") return false;
+        const bounds = term.getBoundingClientRect();
+        return bounds.top >= 0 && bounds.bottom <= innerHeight;
+      });
       ok(await page.locator(".digest-glossary dt:focus").evaluate((term) => {
         const { top, bottom } = term.getBoundingClientRect();
         return top >= 0 && bottom <= innerHeight && term.nextElementSibling.textContent.length > 0;
@@ -420,7 +425,13 @@ if (process.argv.includes("--browser")) {
       eq(await lessonNav.getByRole("link", { name: /^Sıradaki ders/ }).getAttribute("href"),
         "kombinatorik-ve-sayma.html?yol=olasilik-istatistik", `${width}: sıradaki önşart basamağı`);
       await lessonNav.getByRole("link", { name: "Atölye", exact: true }).press("Enter");
-      eq(await page.evaluate(() => document.activeElement.id), "ornekleme-baslik", `${width}: atölye bölümünün başlığına odaklanır`);
+      eq(await page.evaluate(() => document.activeElement.id), "durak-anketi-baslik", `${width}: kayıt atölyesinin başlığına odaklanır`);
+      const survey = page.locator("#durak-anketi");
+      await survey.locator('[name="yorum"]').fill("İki bölgeyi de örneklerim.");
+      await survey.locator('[name="gerekce"]').fill("Bölge nüfuslarına göre ağırlık veririm.");
+      await survey.locator('[type="submit"]').press("Enter");
+      await survey.locator('a[data-case-source]').press("Enter");
+      eq(new URL(page.url()).hash, "#ornekleme", `${width}: yanıttan örnekleme deneyine geçilir`);
       const method = page.getByLabel("Örnekleme yöntemi");
       eq(await page.locator("#evren-ort").textContent(), "19,4 dk", `${width}: ağırlıklı evren ortalaması`);
       await method.selectOption("kolayda");

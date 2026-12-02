@@ -35,21 +35,21 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
     "experiments": [
       {
         "title": "Wertheimer · Yakınlık",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Altı eş işaret arasındaki boşlukları eşitlersen gördüğün kümeler nasıl değişir? Önce beklediğin gruplamayı çiz.",
         "do": "Atölyede ‘Wertheimer · Yakınlık’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Altı işareti koruyup aralıkları eşitle. Gruplama değişirse aralık bilgisinin katkısını sınamış olursun. Bu gösterimde iç boşluk bir, çiftler arası dört birimdir.",
         "explain": "Birbirine yakın aynı biçimli işaretler çiftler halinde gruplanabilir. Altı işaret ayrı ayrı dururken, aralığın düzeni yeni bir birlik algısı verir. Dizilimden mutlaka üç grup algılanacağı sonucu çıkmaz. Bakış yönü, görev ve daha önce verilen örnekler raporu değiştirebilir."
       },
       {
         "title": "Wertheimer · Benzerlik ve çatışma",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Yakın duran işaretlerin dolguları farklıysa onları aralığa mı dolguya mı göre gruplarsın? Kararını hangi değişiklikle sınarsın?",
         "do": "Atölyede ‘Wertheimer · Benzerlik ve çatışma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Parçaları eşit aralığa getirip dolgu durumunu koru. Ardından dolguyu da eşitle. İki karşılaştırma yakınlık ve benzerliğin katkısını ayrı çıkarır.",
         "explain": "Yakınlık üç çift, benzerlik aynı dolgudaki işaretler için başka bir gruplama önerir. Birden fazla örgütlenme ipucu yarışır. Her ipucu için her koşula geçerli bir üstünlük sırası yoktur. Aralık, görsel karşıtlık ve görev karşılaştırılabilir olmalıdır."
       },
       {
         "title": "Edgar Rubin · Şekil ve zemin",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Vazoyla yüzlerin paylaştığı çizgiyi izlerken dikkatini açık bölgeden koyu bölgeye kaydırırsan çizgi hangi şekle ait görünür?",
         "do": "Atölyede ‘Edgar Rubin · Şekil ve zemin’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Alttaki çizimde önce koyu renkli yüzlerden birini, sonra açık renkli vazoyu izlemeyi dene. ‘Ne değişti?’ sorusu çizimin özellikleri ve algılanan düzeni ayırır.",
         "explain": "Paylaşılan bir kontur, şekil olarak seçilen tarafa ait görünürken öteki alan arka plan gibi deneyimlenebilir. Rubin’in ikili çizimleri bu değişimi araştırmak için tarihsel bir örnektir. Alttaki çizim aynı ilkeyi kullanan özgün bir örnektir. İki yorumdan hangisinin görüldüğü, bakışa ve dikkat edilen bölgeye göre değişebilir."

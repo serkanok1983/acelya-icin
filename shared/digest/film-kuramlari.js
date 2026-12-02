@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
     "experiments": [
       {
         "title": "Eisenstein · Biçim ve montaj",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Duran bir saatin görüntüsüyle farklı hızlarda yürüyen insanları art arda koyarsan hangi zaman duygusu oluşur?",
         "do": "Atölyede ‘Eisenstein · Biçim ve montaj’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Saatin durağanlığıyla insanların farklı hızlarda hareketi ayrı planlara dağıtılmış. Bir görüntü yanındaki görüntüye göre başka bir iş üstlenir.",
         "explain": "Montaj bir karşılaşma olarak okunabilir. Ortak zamanı ölçen saat ile beklemenin farklı deneyimleri arasındaki karşıtlık, tek bir planın gösterdiğinden daha geniş bir düşünce kurar. Yalnızca planlar arası bir fark bulmak yeterli değildir. Karşıtlığın zaman, toplumsal bekleyiş veya ritim hakkında neyi mümkün kıldığını açıkla."
       },
       {
         "title": "Arnheim · Görüntünün biçimi",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Saatin yakın planı açılıp geniş kadraja geçildiğinde bekleyenler hakkında hangi yeni bilgiyi edinmeyi beklersin?",
         "do": "Atölyede ‘Arnheim · Görüntünün biçimi’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Kırpılmış yakın plan saatin çevresini göstermez. Geniş plan insanların yerini ve hareketini yeniden görmemize izin verir.",
         "explain": "Arnheim için görüntünün dünyayla biçimsel farkları sanatın malzemesidir. Kadraj kırpması, saati sıradan bir nesneden dikkat yönelten bir parçaya dönüştürebilir. Gerçekliğe benzememe tek başına estetik değer ölçütü değildir. Kesmenin ve ölçeğin bu sahnedeki somut etkisini karşılaştır."
       },
       {
         "title": "Bazin · Mekânsal süreklilik",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kapıda kalanlarla çıkıp gidenler aynı planda görünürse bakışını önce nereye yöneltirsin? Seçimin neyi değiştirir?",
         "do": "Atölyede ‘Bazin · Mekânsal süreklilik’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Son plan, ön ve arka bölgelerde olan eylemleri bir arada gösteriyor. Seyirci kapıda bekleyenlerle çıkıp gidenlere aynı görüntü içinde bakabiliyor.",
         "explain": "Bazin bazı filmlerde alan derinliğinin ve kesintisiz süren bakışın seyirciye birden çok ilişkiyi değerlendirme alanı açtığını savunur. Her uzun planın aynı açıklığı taşıdığı söylenemez. Kadraj ve ışık bir alanı öne çıkarabilir. Buradaki yakın plan da seyirci bilgisine katkıda bulunur."

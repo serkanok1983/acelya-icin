@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
     "experiments": [
       {
         "title": "Öykü dünyasına ait ses",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kapının vurulduğunu duyduğunda bu sesi karakterin de duyduğunu hangi hareketinden çıkarırsın?",
         "do": "Atölyede ‘Öykü dünyasına ait ses’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Vurma sesi, elin hareketi ve karakterin başını çevirmesiyle aynı olay dünyasına bağlanır.",
         "explain": "Diegetik veya öykü içi seste kaynak, filmdeki olay dünyasının parçası olarak kurulur. Ses sonradan kaydedilse bile anlatı içinde bu işlevi görebilir. Kaynağın görülmesi zorunlu değildir. Sesin nereden geldiğini karakterin tepkisi, mekânın akustiği ve önceki planlar düşündürebilir."
       },
       {
         "title": "Öykü dışı müzik",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Sahneye üç nota eklendiğinde müziğin karakterlerce duyulduğu fikrini hangi görüntü veya tepki desteklerdi?",
         "do": "Atölyede ‘Öykü dışı müzik’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Üç nota sahnedeki bir cihaz, çalgıcı veya duyulan kaynakla ilişkilendirilmez.",
         "explain": "Diegetik olmayan müzik seyircinin zaman duygusunu, beklentisini ya da sahneler arası bağı etkileyebilir. Burada kaynağı olay dünyasının dışında düşünülür. Karakter tepkisi tek ölçüt değildir. Sonraki planda çalan bir radyo görünürse notaların anlamı ve sınıflandırması değişebilir."
       },
       {
         "title": "Kadraj dışı kaynak",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Sesin kaynağı henüz kadraja girmediyse çerçevenin dışında ne olduğunu düşünürsün? Tahminini hangi görüntüyle sınarsın?",
         "do": "Atölyede ‘Kadraj dışı kaynak’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Ses ilk anda görüntüde yeri belli olmayan bir eylemi düşündürür. Kaynak daha sonra kadraja girer.",
         "explain": "Öykü içi ses kadraj dışında da olabilir. Ses, görünür sahnenin dışında bir mekân ve eylem olduğunu seyirciye haber verir. Aynı vuruş sesi farklı nesnelere ait olabilir. Kaynağı sesle birlikte bakış ve bağlamdan çıkar, sonraki planla sınamaya açık tut."

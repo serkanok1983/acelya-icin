@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["turlerin-poetikasi"] = {
     "experiments": [
       {
         "title": "Trajedi",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Kapının kapanmasını emreden kişi sonradan bunun sonucuyla karşılaşırsa, önceki kararını hangi anda yeniden yorumlarsın?",
         "do": "Atölyede ‘Trajedi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Kapıyı kapatan emrin sahibinin aynı kişi olarak verilmesi olayların nedensel bağını güçlendirir. Bir duygu etiketinden önce bu sırayı izle.",
         "explain": "Eylemin sonucu ile kişinin önceki kararı birbirini aydınlatır. Sahne, tanıma ve geri döndürülemez seçim ilişkisini öne çıkarır. Trajediler yalnız üzgün sonlardan oluşmaz. Eylemin hangi yükümlülükleri karşı karşıya getirdiğine bak."
       },
       {
         "title": "Komedi",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Kapıcı dışarıda kalmak için izin istiyor ama form içeride. Kurala uymaya çalıştığında nasıl bir durum ortaya çıkacağını düşünüyorsun?",
         "do": "Atölyede ‘Komedi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Formun yalnız içeriden alınabilmesi dilek ile yapının çalışması arasında bir tutarsızlık kurar. Cümlenin sonu dönüş anını hazırlar.",
         "explain": "Bir kural kendine uygulanınca çıkmaza girer. Komedi, davranışın toplumsal yapısını bu abartı veya beklenmedik eşleşme ile görünür kılabilir. Komedi her zaman hafif bir konu işlemez. Eleştirel etki, kime ve hangi kurala gülündüğüne bağlıdır."
       },
       {
         "title": "Roman",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Kardeşlerin kapıdaki sesi üç yıl sonra farklı hatırladığını düşün. Sıradaki bölümü hangi kardeşin anısıyla başlatırdın, neden?",
         "do": "Atölyede ‘Roman’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Üç yıl ve farklı hatırlayanlar yeni anlatı kolları açar. Bir sonraki bölüm bu kollardan birini başka bir eve taşıyabilir. Aynı olayın farklı kişilerce hatırlanması, tek bir tanıklığa sığmayan bir yapı oluşturur.",
         "explain": "Roman uzun süreler, birden çok kişi ve olay çizgisini birbirine bağlayabilir. Aynı olay, belleğin farklı dönemlerinde yeniden anlam kazanır. Uzunluk ipucu verir. Çok kısa romanlar ve geniş zaman kullanan öyküler de vardır."

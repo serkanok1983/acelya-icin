@@ -46,21 +46,21 @@ window.ACELYA_DIGEST["siir-cozumleme"] = {
       },
       {
         "title": "İmge · Duyusal iz",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Kıyıyı dilinde kalan bir tatla anlatan dizede hangi iki duyumun yan yana geleceğini düşünüyorsun?",
         "do": "Atölyede ‘İmge · Duyusal iz’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "İlk dize tat duyusunu mekâna açar. İkinci dize rüzgârın hareketini canlı bir eylemle betimler. İki dizeye de bir beden imgesi girer.",
         "explain": "Dilin üstündeki tat, bir kıyının genişliği ve rüzgâr hareketi aynı iki dizede buluşur. Okuma duyumlar arasındaki bağı izler. Tuzun belirli bir duyguyu gösterdiğini söylemek için şiirin başka ayrıntılarına ihtiyaç var. Önce duyusal bağları açıkla."
       },
       {
         "title": "Ses yinelemesi · Aliterasyon ve asonans",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Bir dizedeki s seslerini daha az içeren eş anlamlı sözcükler seçersen, yüksek sesle okurken hangi değişikliği duyarsın?",
         "do": "Atölyede ‘Ses yinelemesi · Aliterasyon ve asonans’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Dizeyi ‘Duman saçak altına çekildi’ diye değiştir. Yakın anlam korunabilir, s seslerinin kümelenmesi ve dize ritmi değişir.",
         "explain": "İlk dizede s ünsüzünün, ikinci dizede a ünlüsünün yinelemesi işitilebilir bir örüntü kurar. Bu iki ses örgüsü farklı türdedir. Bir sesin her zaman aynı duyguyu yarattığı söylenemez. Burada yinelemeyi kelime anlamı ve okuma hızıyla birlikte değerlendir."
       },
       {
         "title": "Hece ve durak",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "‘Kıyıda taş, avucumda’ dizesini iki solukta okusan nerede durursun? İki parçanın hece sayısını tahmin et.",
         "do": "Atölyede ‘Hece ve durak’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "İki dizedeki ünlüleri saymaya başla ve sözcük sınırlarından sonra durmayı dene. Virgülün yeri önerilen durağı destekler.",
         "explain": "Kı-yı-da taş dört, a-vu-cum-da dört hecedir. Rüz-gâr e-ser dört, a-ğır a-ğır dört hecedir. Her dize sekiz hece ve 4+4 durakla okunabilir. Aynı hece sayısı aynı ritim değildir. Uzanma, sözcük vurgusu ve okurun nefesi okuma hızını değiştirir."

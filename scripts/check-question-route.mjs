@@ -290,6 +290,25 @@ async function checkRoute(browser, width, height) {
     assert.equal(await panel.count(), 0);
     assert.equal(await map.locator(".question-route-context").count(), 0);
 
+    // İlk yolda eski üç atölye yanıtının üstüne yeni yol yorumları yazılabilir.
+    // Önce eski kaydın aktarımını, sonra yeni yol yorumunun ona önceliğini doğrula.
+    await page.goto(absolute(stopHref(stops[1])));
+    await activate(map.locator("[data-route-seed]"));
+    assert.equal(await map.locator("[data-route-revision] textarea").inputValue(), revisedRecord);
+    let previousNote = stops[0].text.yorum;
+    for (const stop of stops) {
+      await page.goto(absolute(stopHref(stop)));
+      const editor = page.locator("[data-route-revision]");
+      await activate(editor.locator("[data-route-seed]"));
+      assert.equal(await editor.locator("textarea").inputValue(), previousNote);
+      previousNote += " Bu durakta kanıtımı yeniden inceledim.";
+      await editor.locator("textarea").fill(previousNote);
+      await activate(editor.locator('[type="submit"]'));
+    }
+    await page.goto(absolute(guide));
+    await card.locator("details.yol-saved").last().locator("summary").click();
+    assert.equal(await card.locator(".yol-saved blockquote").last().innerText(), previousNote);
+
     if (!touch) {
       await disableStorage(page);
       await page.goto(absolute(stopHref(stops[0])));
@@ -299,7 +318,7 @@ async function checkRoute(browser, width, height) {
       for (const [field, value] of Object.entries(stops[0].text)) await form.locator('[name="' + field + '"]').fill(value);
       await activate(form.locator('[type="submit"]'));
       await first.locator(".workshop-comparison").waitFor();
-      assert.match(await first.getByRole("status").innerText(), /izin vermiyor/);
+      assert.match(await first.locator(":scope > .workshop-storage").innerText(), /izin vermiyor/);
       await first.getByRole("navigation", { name: "Soru yolu", exact: true }).locator('a[href="' + stopHref(stops[1]) + '"]').waitFor();
       await page.goto(absolute(guide));
       assert.equal(await start.getAttribute("href"), stopHref(stops[0]));
@@ -462,8 +481,109 @@ async function checkRevisionRoute(browser, route, width, height) {
   }
 }
 
+async function checkAllPaths(browser, width, height) {
+  const touch = width === 360;
+  const context = await createContext(browser, width, height);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    await page.goto(absolute("ogrenme-yollari.html"));
+    const paths = await page.evaluate(() => window.ACELYA_YOLLAR.yollar.filter(route => route.question));
+    const catalogFields = await page.evaluate(() => Object.fromEntries(
+      Object.entries(window.ACELYA_CATALOG).map(([slug, lesson]) => [slug, lesson.field])
+    ));
+    const known = new Set([id, votingRoute.id, repetitionRoute.id, bottleneckRoute.id, perceptionRoute.id]);
+    assert.equal(paths.length, 12);
+    assert.equal(new Set(paths.map(path => path.transfer.title)).size, 12);
+    for (const path of paths) {
+      assert.ok(new Set(path.stages.map(stage => catalogFields[stage.items[0]])).size >= 2,
+        path.title + " · en az iki katalog alanı");
+      const overview = absolute("ogrenme-yollari.html#" + path.id);
+      await page.goto(overview);
+      const card = page.locator("details#" + path.id + "[open]");
+      const links = await card.locator("a.yol-link").evaluateAll(nodes => nodes.map(a => a.href));
+      assert.equal(links.length, 3);
+      if (!known.has(path.id)) {
+        let last = "";
+        for (const [i, stop] of path.stages.entries()) {
+          await page.goto(links[i]);
+          const activity = page.locator("[data-lesson-workshop]");
+          const workshop = activity.locator("form[data-ready]");
+          for (const name of stop.answerFields) {
+            const input = workshop.locator('[name="' + name + '"]');
+            const tag = await input.evaluate(el => el.tagName);
+            if (tag === "SELECT") await input.selectOption({ index: 1 });
+            else await input.fill(tag === "TEXTAREA" ? "İlk gözlemimi bu kayda dayandırıyorum." : "3");
+          }
+          await activateControl(workshop.locator('[type="submit"]'), touch);
+          await activity.locator(".workshop-comparison").waitFor();
+          const revision = activity.locator("form[data-route-revision]");
+          await activateControl(revision.locator("[data-route-seed]"), touch);
+          const textarea = revision.locator("textarea");
+          assert.equal(await textarea.inputValue(), last || "İlk gözlemimi bu kayda dayandırıyorum.");
+          last = "Yeni karşılaştırmam · " + stop.title;
+          await textarea.fill(last);
+          await activateControl(revision.locator('[type="submit"]'), touch);
+          assert.equal(await page.evaluate(({ id, slug }) => window.AcelyaWorkshopResponse.readRouteRevision(id, slug),
+            { id: path.id, slug: stop.items[0] }), last);
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), stop.title + " yatay genişlik");
+        }
+        await page.goto(overview);
+        await card.locator(".yol-next--done").waitFor();
+        assert.equal(await card.locator(".is-done").count(), 3);
+      }
+      const caseLink = card.getByRole("link", { name: "Yeni örnek · " + path.transfer.title, exact: true });
+      await activateControl(caseLink, touch);
+      const box = page.locator("#yol-sonu-ornegi[open]");
+      const form = box.locator("form[data-route-transfer]");
+      const feedback = box.locator(".transfer-feedback");
+      await form.waitFor();
+      assert.ok(!(await feedback.isVisible()), "Kayıttan önce karşılaştırma gizli");
+      if (path.transfer.images) {
+        for (const img of await box.locator("img").all()) {
+          await img.scrollIntoViewIfNeeded();
+          await img.evaluate(el => el.decode());
+          assert.ok((await img.getAttribute("alt")).length > 20);
+        }
+      }
+      const comment = "Benim yorumum · " + path.transfer.title;
+      const evidence = "İlk yorumumu bu örnekteki iki kayda dayanarak sınarım.";
+      await form.locator('[name="yorum"]').fill(comment);
+      await activateControl(form.locator('[type="submit"]'), touch);
+      assert.ok(!(await feedback.isVisible()), "Kanıt alanı boşken sonuç açılmaz");
+      await form.locator('[name="kanit"]').fill(evidence);
+      await activateControl(form.locator('[type="submit"]'), touch);
+      await feedback.waitFor();
+      assert.equal(await feedback.locator("p").innerText(), path.transfer.feedback);
+      await page.reload();
+      await feedback.waitFor();
+      assert.equal(await form.locator('[name="yorum"]').inputValue(), comment);
+      assert.equal(await form.locator('[name="kanit"]').inputValue(), evidence);
+      if (path.id === id) {
+        const changed = evidence + " İki çekimin saatlerini de isterim.";
+        await form.locator('[name="kanit"]').fill(changed);
+        assert.ok(!(await feedback.isVisible()), "Düzenlenen yanıta kayıttan sonra dönülür");
+        await activateControl(form.locator('[type="submit"]'), touch);
+        await page.reload();
+        await feedback.waitFor();
+        assert.equal(await form.locator('[name="kanit"]').inputValue(), changed);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path.title + " son örnek genişliği");
+      await page.goto(overview);
+      await card.locator(".yol-case-saved").waitFor();
+    }
+    assert.deepEqual(errors, []);
+    console.log(width + " px · 12 yol sonu örneği, 7 yeni yolda 21 durak, kanıt, kayıt ve rehbere dönüş PASS");
+  } finally {
+    await context.close();
+  }
+}
+
 const browser = await chromium.launch();
 try {
+  await checkAllPaths(browser, 360, 740);
+  await checkAllPaths(browser, 1280, 800);
   await checkRoute(browser, 360, 740);
   await checkRoute(browser, 1280, 800);
   for (const route of [votingRoute, repetitionRoute, bottleneckRoute, perceptionRoute]) {

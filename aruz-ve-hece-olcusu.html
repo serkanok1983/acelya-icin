@@ -25,7 +25,8 @@
 .ar-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.ar-sources summary{cursor:pointer;color:var(--accent);min-height:32px}.ar-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ar-grid,.ar-bottom,.ar-debate{grid-template-columns:1fr}.ar-panel{padding:15px}.ar-tabs button{font-size:.78rem;padding:12px 6px;min-width:40%}.ar-stat strong{font-size:.98rem}.ar-table{font-size:.78rem}.ar-cell{min-width:34px;padding:7px 4px}.ar-chips button{min-width:48px}}
-</style></head><body class="app-page" data-page="aruz-ve-hece-olcusu"><main class="app-content"><h1>Aruz ve Hece Ölçüsü</h1><p class="hint">Türk şiiri iki ayrı ölçüyle yazıldı: hecelerin sayısına bakan hece ölçüsü ve hecelerin ağırlığına bakan aruz. Bir dizeyi kendin işaretle, kalıba yerleştir, ödünlerin (imâle, zihaf, med, vasl) nereye düştüğünü gör; sonra halk şiirinin hecelerini say ve durağı koy.</p>
+</style><link rel="stylesheet" href="shared/workshop-response.css">
+</head><body class="app-page" data-page="aruz-ve-hece-olcusu"><main class="app-content"><h1>Aruz ve Hece Ölçüsü</h1><p class="hint">Türk şiiri iki ayrı ölçüyle yazıldı: hecelerin sayısına bakan hece ölçüsü ve hecelerin ağırlığına bakan aruz. Bir dizeyi kendin işaretle, kalıba yerleştir, ödünlerin (imâle, zihaf, med, vasl) nereye düştüğünü gör; sonra halk şiirinin hecelerini say ve durağı koy.</p>
 <div class="ar-tabs" role="tablist" aria-label="Aruz ve hece ölçüsü bölümleri"><button type="button" class="app-btn-ghost" id="tab-weight" role="tab" aria-controls="panel-weight" aria-selected="true" tabindex="0">01 · Hece ağırlığı</button><button type="button" class="app-btn-ghost" id="tab-aruz" role="tab" aria-controls="panel-aruz" aria-selected="false" tabindex="-1">02 · Aruz taktîi</button><button type="button" class="app-btn-ghost" id="tab-hece" role="tab" aria-controls="panel-hece" aria-selected="false" tabindex="-1">03 · Hece ve durak</button><button type="button" class="app-btn-ghost" id="tab-compare" role="tab" aria-controls="panel-compare" aria-selected="false" tabindex="-1">04 · İki ölçü yan yana</button></div>
 
 <section id="panel-weight" role="tabpanel" aria-labelledby="tab-weight"><div class="ar-grid"><div>
@@ -81,7 +82,26 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li><a href="https://tr.wikipedia.org/wiki/Aruz_ölçüsü">Vikipedi · Aruz ölçüsü</a> — açık/kapalı hece, uzun ünlü, vasl, imâle, med, zihaf, “devrân” notu, kalıplar ve Bâkî’nin “Meddâh olalı” taktîi.</li>
 <li><a href="https://tr.wikipedia.org/wiki/Hece_ölçüsü">Vikipedi · Hece ölçüsü</a>, <a href="https://tr.wikipedia.org/wiki/Koşma_(edebiyat)">Koşma</a>, <a href="https://tr.wikipedia.org/wiki/Mâni_(edebiyat)">Mâni</a> — durak kalıpları, biçimler ve uyak düzenleri.</li>
 <li><a href="https://www.turkedebiyati.org/?p=11539">turkedebiyati.org · Nef’î, “Tûtî-i mu’cize-gûyem” şerhi</a> — vezin, “tî” hecesinde zihaf, “lâf/sâf” meddi.</li>
-<li><a href="https://tr.wikisource.org/">Vikikaynak (tr.wikisource.org)</a> — şiir metinleri ve vezin notları: Fuzûlî, Nedîm, Bâkî, Ahmed Paşa, Nef’î, Namık Kemal, Yunus Emre, Muhyiddin Abdal (S. N. Ergun, Bektaşi Şairleri ve Nefesleri), Karacaoğlan (Halk Edebiyatı Antolojisi, 1938), Mehmet Emin Yurdakul (Türk Sazı).</li></ul></details></main><script>
+<li><a href="https://tr.wikisource.org/">Vikikaynak (tr.wikisource.org)</a> — şiir metinleri ve vezin notları: Fuzûlî, Nedîm, Bâkî, Ahmed Paşa, Nef’î, Namık Kemal, Yunus Emre, Muhyiddin Abdal (S. N. Ergun, Bektaşi Şairleri ve Nefesleri), Karacaoğlan (Halk Edebiyatı Antolojisi, 1938), Mehmet Emin Yurdakul (Türk Sazı).</li></ul></details>
+<section class="workshop-response" id="dizenin-duragi" data-lesson-workshop data-case-workshop aria-labelledby="dizenin-duragi-baslik">
+  <h2 id="dizenin-duragi-baslik">Sekiz heceli iki dize aynı yerde durur mu?</h2>
+  <p>Bu etkinlik için iki dize yazıldı. İlk dize “Gün doğarken su uyandı”, ikinci dize “Rüzgâr penceremi açtı”. Önce ikisini sesli oku. Dört hecede bir nefes almayı dene.</p>
+  <form>
+    <label for="dizenin-duragi-yorum">Hangi dizeyi bir sözcüğü bölmeden 4 + 4 biçiminde okuyabildin? İki dizede seçtiğin durakları birer eğik çizgiyle göster.</label>
+    <textarea id="dizenin-duragi-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+    <label for="dizenin-duragi-gerekce">Durak yerini seçerken sözcük sınırı ve hece sayısı sana hangi bilgileri verdi?</label>
+    <textarea id="dizenin-duragi-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+  </form>
+  <template data-case-evidence>
+    <p data-label="Birinci dizede sınır">“Gün doğarken / su uyandı” okumasında hece sayıları 1 + 3 / 1 + 3’tür. İki tarafta dörder hece vardır. Dördüncü hecenin sonunda sözcük de biter.</p>
+    <p data-label="İkinci dizede sınır">“Rüzgâr / penceremi / açtı” sözlerinin hece sayıları 2, 4 ve 2’dir. Dördüncü hece “penceremi”nin içinde kalır. Dize sekiz hecelidir. Sözcükleri koruyan 2 + 6 veya 6 + 2 bölünmelerini de sesli okuyup vurguyu karşılaştırabilirsin.</p>
+  </template>
+  <div data-after-comparison hidden>
+    <a href="#tab-hece" data-case-source>Dörtlüklerdeki sözcük sınırlarına durak koy</a>
+  </div>
+</section>
+</main><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 /* Aruz ve hece çekirdeği. Hece: ilk heceden sonra her hece tek ünsüzle başlar; ' (ayın/hemze) ünsüz sayılır.
@@ -290,4 +310,7 @@ const tabs=['weight','aruz','hece','compare'];function tab(name){active=name;tab
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)RESET[active]();});
 wReset();aReset();hReset();cRender();
-})();</script></body></html>
+})();</script>
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
+</body></html>

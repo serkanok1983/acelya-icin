@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
     "experiments": [
       {
         "title": "Iser · Okur tepkisi",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Yeni saat takıldıktan sonraki sabah su tasına ne olduğunu düşünüyorsun? Metinde açık bırakılan bir ayrıntı seç.",
         "do": "Atölyede ‘Iser · Okur tepkisi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir.",
         "explain": "Iser’in boşluk kavramıyla okur, açıklanmayan eylemle açılış arasında geçici bir bağlantı kurabilir. Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
       },
       {
         "title": "Jauss · Beklenti ufku",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Saatin açılış duyurusunu belediye bülteninde ve bir hiciv dergisinde okusan aynı söze hangi iki anlamı verirdin?",
         "do": "Atölyede ‘Jauss · Beklenti ufku’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Bir belediye bülteni okuru duyuruyu başarı haberi gibi alabilir. Bir hiciv dergisinde benzer bir mutlak vaat ters anlamıyla okunabilir.",
         "explain": "Jauss’un beklenti ufku, farklı okur topluluklarının bir açılış öyküsünden ne bekleyebileceğini tarihsel olarak sormamıza yardım eder. Alımlama tarihi için gerçek yayımlanma yeri, eleştiriler ve okur kayıtları gerekir. Bu iki okur varsayımsaldır."
       },
       {
         "title": "Psikanalitik okuma",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Su bırakma eyleminin her sabah tekrarlanması sende hangi yorumu uyandırıyor? Bu yorumu değiştirebilecek bir ipucu öner.",
         "do": "Atölyede ‘Psikanalitik okuma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Gündelik ritüel ile yeni saatin getirdiği vaat karşı karşıya gelir. Tekrarın kimin anlatısına ait olduğunu metnin başka bölümlerinden kontrol et.",
         "explain": "Tekrar ve söylenmeyen gerekçe, metnin arzu, kayıp veya kaygıyı nasıl örgütlediğini sormaya açılır. Kurmaca bir ritüel gerçek bir kişinin ruhsal durumuna kanıt oluşturmaz. Yorumu simgeler ve anlatı örgüsü sınırlar."
@@ -76,9 +76,9 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
   ],
   "worked": {
     "title": "Iser · Okur tepkisi",
-    "prompt": "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak. Yeni saatin altında ertesi sabah bir tas su görmeyi bekler misin? Metindeki hangi sözcük beklentini oluşturuyor?",
     "steps": [
-      "Atölyede ‘Iser · Okur tepkisi’ seçeneğini aç ve vurguyu belirle.",
+      "“Her sabah” sözü eski bir alışkanlığı kuruyor. Açılış gününden sonraki sabahın anlatılıp anlatılmadığına bak.",
       "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir.",
       "Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
     ],

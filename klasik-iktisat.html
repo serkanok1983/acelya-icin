@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="klasik-iktisat">
   <main class="app-content lesson philosophy-history">
@@ -121,6 +122,25 @@
         <li><a href="https://www.gutenberg.org/ebooks/30107">John Stuart Mill, Siyasal İktisadın İlkeleri</a></li>
       </ul>
     </section>
+
+  <section class="workshop-response" id="iki-dokumaci" data-lesson-workshop data-case-workshop aria-labelledby="iki-dokumaci-baslik">
+    <h2 id="iki-dokumaci-baslik">Kumaşı hızlı dokuyan neden her işi kendi yapmasın?</h2>
+    <p>Dersin iki üreticili modelinde A, bir kumaşı 2, bir tahılı 4 saatte üretiyor. B, bir kumaşı da bir tahılı da 6 saatte üretiyor. İki taraf bir kumaşı 0,75 birim tahılla değiştirmeyi düşünüyor. Emek zamanı bölünebilir ve taşıma maliyeti sıfır.</p>
+    <form>
+      <label for="iki-dokumaci-yorum">Bu fiyatta kumaşı kim verir, tahılı kim verir? Her iki üreticinin de zaman kazanıp kazanmayacağını tahmin et.</label>
+      <textarea id="iki-dokumaci-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+      <label for="iki-dokumaci-gerekce">Her üretici için bir kumaş yaparken kaç birim tahıldan vazgeçildiğini hesaplayıp kararında kullan.</label>
+      <textarea id="iki-dokumaci-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+    </form>
+    <template data-case-evidence>
+      <p data-label="Vazgeçilen tahıl">A’da bir kumaşın fırsat maliyeti 2/4 = 0,5 tahıl. B’de 6/6 = 1 tahıldır. A her iki malda da daha az saat harcar. Buna rağmen kumaşı A’nın, tahılı B’nin üretmesi bu örnekte karşılıklı kazanç sağlar.</p>
+      <p data-label="Değişim hesabı">A, 2 saatte dokuduğu kumaşla normalde 3 saatini alacak 0,75 tahılı alır. B, 4,5 saatte yetiştirdiği tahılla 6 saatlik kumaş alır. Zaman kazançları sırasıyla 1 ve 1,5 saattir. Fiyat tam 0,5 ya da 1 tahıl olursa üreticilerden birinin kazancı sıfıra iner.</p>
+    </template>
+    <div data-after-comparison hidden>
+      <a href="#firsat-maliyeti" data-case-source>İki üreticinin saatlerini modelde değiştir</a>
+    </div>
+  </section>
   </main>
   <script src="shared/lesson-lab.js"></script>
   <script>
@@ -198,5 +218,8 @@
       },
     });
   </script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

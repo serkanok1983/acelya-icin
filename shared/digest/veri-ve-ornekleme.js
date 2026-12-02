@@ -37,7 +37,7 @@ window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
     },
   ],
   lab: {
-    intro: "Örnekleme yöntemini ve büyüklüğünü değiştir. Yeni çekilişin merkez ile çeper bileşimini ve dağılım tablosunu karşılaştır.",
+    intro: "<a href='#durak-anketi'>Duraktaki anket bütün kenti temsil eder mi?</a> Örnekleme yöntemini ve büyüklüğünü değiştir. Yeni çekilişin merkez ile çeper bileşimini ve dağılım tablosunu karşılaştır.",
     experiments: [
       {
         title: "Daha çok kişiye sor, aynı bölgeye bağlı kal",

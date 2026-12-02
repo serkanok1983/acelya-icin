@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
     "experiments": [
       {
         "title": "İmge ve benzetme",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Tuzlu camı anlatırken kabuk benzetmesini çıkarırsan okurun gözünde ya da parmak uçlarında hangi ayrıntı kaybolur?",
         "do": "Atölyede ‘İmge ve benzetme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır.",
         "explain": "Duyusal imge görme ve dokunma alanını açar. ‘Gibi’ benzerliğin açıkça kurulmasına yardım eder. Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir."
       },
       {
         "title": "Sembol",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Dönüşü beklerken her seferinde görülen ışık bir gün yanmazsa o ışığa yüklediğin anlam nasıl değişir?",
         "do": "Atölyede ‘Sembol’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "İlk cümle ışık ile dönüşü tekrar eden bir ritüelde birleştirir. İkinci cümle aynı örüntünün bozulmasıyla yeni bir duygu veya davranış gösterir.",
         "explain": "Sembol, metnin içindeki yineleme ile kendi somut varlığının ötesinde bir anlam yüklenebilir. Işık burada karşılamayla bağ kurar. Bir fenerin her metinde aynı sembol değerini taşıdığı varsayımı zayıftır. Sembolik okuma tekrar ve bağlamdan güç alır."
       },
       {
         "title": "Alegori ve kişileştirme",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Fener, Kayalık ve Sis’i birer kişi gibi okursan bu yorumun ikinci bir sahnede de işlemesini nasıl sınarsın?",
         "do": "Atölyede ‘Alegori ve kişileştirme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Fenerin konuşma, Kayalık’ın engel veya Sis’in kapalılık olarak nasıl sürdüğünü ayrı ayrı takip et. Bir harita ancak başka sahnelerde de çalıştığında güçlenir.",
         "explain": "Kişileştirme insana ait bir eylemi rüzgâra verir. Alegorik okuma ise bütün sahnede temsil ilişkilerinin sürdürülebilmesini gerektirir. Alegorinin her ayrıntısının tek bir karşılığı olacağı varsayımı metni gereksiz yere daraltabilir."

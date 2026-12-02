@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
     "experiments": [
       {
         "title": "Sovyet montajı",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Dönen tekeri ve inen kaşeyi gösterdikten sonra bekleyen kuyruğa kesersen bu sıralama nasıl bir karşıtlık yaratır?",
         "do": "Atölyede ‘Sovyet montajı’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Teker, kaşe ve kuyruk ayrı görüntülerdir. Hızlı iki hareketin ardından hareketsiz bir topluluk gelir.",
         "explain": "Eisenstein’ın montaj anlayışı, planlar arasındaki çatışmanın bir düşünce doğurabileceğini vurgular. Burada makine ve işlem hızına rağmen insanın bekletilmesi okunabilir. Sovyet montajcıları tek bir görüşü paylaşmaz. Eisenstein, Pudovkin ve Vertov’un plan ilişkilerini farklı amaçlarla kurduğunu akılda tut."
       },
       {
         "title": "Alman dışavurumculuğu",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Eğik set çizgileriyle yoğun bir gölge aynı kişiyi çevrelediğinde mekânın o kişiye etkisini nasıl okursun?",
         "do": "Atölyede ‘Alman dışavurumculuğu’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Set çizgileri, yoğun gölge ve oyuncunun gövdesi aynı yöne baskı yapar. Düzenin yapaylığı kadrajda görünür.",
         "explain": "Caligari çevresinde anılan dışavurumcu tasarımda, mekânın çarpıtılması bir bakışın ya da yaşantının gerilimini taşıyabilir. Eğik açı tek başına bir tarihsel akımı belirlemez. Set, oyunculuk, ışık ve görsel tekrar birlikte okunur."
       },
       {
         "title": "Klasik Hollywood",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Karakter kadrajın dışına bakınca sonraki planda ne görmeyi beklersin? Beklentini ilk mekân görüntüsüyle ilişkilendir.",
         "do": "Atölyede ‘Klasik Hollywood’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Önce mekân, sonra bakış ve bakılan nesne verilir. Planlar bir eylem çizgisinde birbirini izler.",
         "explain": "Amaç odaklı eylem ve süreklilik düzeni, seyircinin nerede olduğunu ve karakterin ne yapmaya çalıştığını kolayca kurmasını sağlar. Klasik Hollywood bir üretim ve anlatım sistemi olarak ele alınabilir. Sistem içinde farklı türler, stüdyolar ve istisnalar bulunur."

@@ -81,6 +81,8 @@
         <a class="yol-next" hidden><span class="yol-next-copy"><span></span><strong></strong></span><span class="yol-next-arrow" aria-hidden="true">→</span></a>
         <p class="yol-next yol-next--done" hidden>Bütün duraklarda yanıtın kayıtlı.</p>
         <ol class="yol-list" aria-label="Yolun durakları">${stops}</ol>
+        <p><a class="yol-chip" href="${esc(DATA.lessonHref(track.stages.at(-1).items[0], track).split("#")[0])}#yol-sonu-ornegi">Yeni örnek · ${esc(track.transfer.title)}</a>
+          <span class="yol-case-saved" hidden>Bu örneğe yanıtın kayıtlı.</span></p>
       </div>
     </details>`;
   }
@@ -94,9 +96,9 @@
       track.stages.forEach((stage, i) => {
         const slug = stage.items[0];
         const response = window.AcelyaWorkshopResponse;
-        const saved = stage.revision
-          ? response.readRouteRevision(track.id, slug)
-          : response.readSaved(slug, CATALOG[slug].workshop.anchor, stage.answerFields);
+        const revision = response.readRouteRevision(track.id, slug);
+        const legacy = track.workshopProgress && response.readSaved(slug, CATALOG[slug].workshop.anchor, stage.answerFields);
+        const saved = revision || legacy?.[stage.recall?.field || stage.answerFields.at(-1)];
         if (saved) count++;
         else if (!nextStage) nextStage = stage;
         items[i].classList.toggle("is-done", Boolean(saved));
@@ -104,7 +106,8 @@
         record.hidden = !saved;
         if (stage.revision) record.querySelector("blockquote").textContent = saved || "";
       });
-      const unit = track.stages.every(stage => stage.revision) ? "yol yorumu" : "yanıt";
+      card.querySelector(".yol-case-saved").hidden = !window.AcelyaWorkshopResponse.readTransfer(track.id);
+      const unit = track.workshopProgress ? "yanıt" : "yol yorumu";
       card.querySelector(".yol-stats").textContent = `${items.length} durak · ${count} kayıtlı ${unit}`;
       const next = card.querySelector("a.yol-next");
       next.hidden = !nextStage;

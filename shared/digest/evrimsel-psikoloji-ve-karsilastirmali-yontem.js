@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["evrimsel-psikoloji-ve-karsilastirmali-yontem"] = {
     "experiments": [
       {
         "title": "Tinbergen · Mekanizma",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Bir kuşun başını kaldırmasına alarm sesinin yol açtığını sınamak için o sesi hangi başka sesle karşılaştırırdın?",
         "do": "Atölyede ‘Tinbergen · Mekanizma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Sesi ve aynı şiddette farklı bir sesi ayrı sunmayı düşün. Işık, başka kuş hareketleri ve tehlike görünürlüğü sabitse sesin rolü sınanabilir.",
         "explain": "Mekanizma yakın anda davranışı başlatan algısal, fizyolojik veya çevresel süreci araştırır. Burada kısa ses aday bir tetikleyicidir. Ses ile baş kaldırmanın art arda olması tek başına nedensellik göstermez. İkisi aynı üçüncü olaya yanıt olabilir."
       },
       {
         "title": "Tinbergen · Bireysel gelişim",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Genç kuşların seslere tepkisinde yaşla önceki deneyimin etkilerini ayırmak için hangi iki grubu karşılaştırırsın?",
         "do": "Atölyede ‘Tinbergen · Bireysel gelişim’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Benzer yaşta farklı ses deneyimi olan koşulları ve aynı koşulda zamanla değişimi karşılaştır. Gözlem, yetişkin taklidi ile yalnız yaşla değişimi ayırmaya yardım eder.",
         "explain": "Gelişim sorusu, yaş, deneyim ve olgunlaşmayla örüntünün nasıl ortaya çıktığını inceler. Tek bir yaştaki karşılaştırmadan bu zaman çizgisi çıkmaz. Farklı yaş grupları farklı yerlerdeyse yaş ve bağlam karışabilir. Tasarım bunu ayırmadan tek bir büyüme açıklaması seçilemez."
       },
       {
         "title": "Tinbergen · İşlev",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Bir uyarıya tepki vermenin kuşa yarar sağladığı fikrini sınamak için tehlike geçince hangi sonucu kaydederdin?",
         "do": "Atölyede ‘Tinbergen · İşlev’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Benzer yırtıcı ve alan koşullarında tepkili ve tepkisiz olayların sonuçlarını izlemek gerekir. Uygun karşılaştırma olmadan yarar büyüklüğü çıkmaz.",
         "explain": "İşlev sorusu davranışın hayatta kalma veya üreme açısından sonuçlarıyla ilgilenir. Toplanma güncel koşullarda bir koruma olasılığına işaret edebilir. Bugünkü yarar, özelliğin aynı yarar için evrimleştiğini kanıtlamaz. Bu iddia için tarihsel ve karşılaştırmalı destek gerekir."

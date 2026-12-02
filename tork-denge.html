@@ -127,6 +127,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="tork-denge">
 
@@ -410,6 +411,25 @@
       </div>
     </div>
   </div>
+
+<section class="workshop-response" id="iki-yuk" data-lesson-workshop data-case-workshop aria-labelledby="iki-yuk-baslik">
+  <h2 id="iki-yuk-baslik">Sağdaki yükü on santimetre kaydırırsan ne olur?</h2>
+  <p>Yatay bir terazi çubuğunun ağırlık merkezi desteğin tam üstünde. Sol tarafta 2 kg, destekten 0,60 m uzakta duruyor. Sağ tarafta 3 kg, destekten 0,40 m uzakta. İkinci denemede yalnız sağ yükü 0,50 m’ye kaydırıyorsun. Her iki durumda da çubuğu yatayken serbest bırakıyorsun. g = 9,81 m/s² al.</p>
+  <form>
+    <label for="iki-yuk-yorum">Çubuk ilk ve ikinci denemelerde hangi yöne dönmeye başlar, yoksa dengede mi kalır?</label>
+    <textarea id="iki-yuk-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+    <label for="iki-yuk-gerekce">Kararında kütleleri ve desteğe uzaklıkları nasıl kullandın? İki tarafın torkunu karşılaştır.</label>
+    <textarea id="iki-yuk-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+  </form>
+  <template data-case-evidence>
+    <p data-label="İlk bırakılış">Solun tork büyüklüğü 2 × 9,81 × 0,60 = 11,772 N·m. Sağda 3 × 9,81 × 0,40 aynı değeri verir. Torklar ters yönlüdür. Yatay ve durgun bırakıldığında net tork sıfırdır.</p>
+    <p data-label="Yük kaydırılınca">Sağ tork 3 × 9,81 × 0,50 = 14,715 N·m olur. Çubuğun kendi ağırlığı desteğe göre tork oluşturmaz. Net 2,943 N·m saat yönündedir. Sağ taraf aşağı gitmeye başlar. Bu hesap ilk andaki yatay konuma aittir.</p>
+  </template>
+  <div data-after-comparison hidden>
+    <a href="#tab-lever" data-case-source>Kaldıraçta yüklerin yerini değiştir</a>
+  </div>
+</section>
 </div>
 
 <script>
@@ -2018,5 +2038,8 @@
   requestAnimationFrame(frame);
 })();
 </script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

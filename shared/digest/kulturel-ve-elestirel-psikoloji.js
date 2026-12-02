@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
     "experiments": [
       {
         "title": "Vygotsky · Aracılık ve yakınsal gelişim",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Bir kişinin ipucuyla çözdüğü görevi sonra tek başına yapabileceğini sınamak için sırada nasıl bir görev verirsin?",
         "do": "Atölyede ‘Vygotsky · Aracılık ve yakınsal gelişim’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Aynı kişiyle benzer iki görevde önce bağımsız çözümü, sonra belirli tür yardımın ardından çözümü izle. Yardımın ne kadarının yeni görevde taşındığını gözle.",
         "explain": "Sosyokültürel yaklaşım görevin işaretler ve kişiler aracılığıyla nasıl yürüdüğünü inceler. Tek başına ve destekle gösterilen performans farklı bilgi verebilir. Yardımla başarı her tür göreve aktarılmaz. Yardımın türü ve görevin nasıl anlaşıldığı ayrı olarak belirtilmelidir."
       },
       {
         "title": "Luria · Görev anlamı ve karşılaştırma",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Kâğıt üstündeki iki yolu karşılaştıran kişi mevsimi bilmek istiyor. Suyun yıl boyunca aynı düzeyde kaldığını varsayarsa yanıtı nasıl değişebilir?",
         "do": "Atölyede ‘Luria · Görev anlamı ve karşılaştırma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Sorunun nasıl anlaşıldığını kendi sözleriyle tekrar ettir. Ardından mevsimin sabit olduğu soyut ve gündelik iki koşulda benzer mantıksal ilişkiyi kullan.",
         "explain": "Bir çıkarım görevi araştırmacı için varsayımsal, katılımcı için gündelik doğrulama sorusu olabilir. Luria’nın tarihsel çalışmaları görev, okullaşma ve pratikler arasındaki ilişkileri tartışmaya açtı. Luria’nın tarihsel kategorileri ve saha koşulları eleştirel okunmalıdır. Bir görev farkını bir topluluğun genel kapasitesi gibi yorumlama."
       },
       {
         "title": "Cole · Araç, pratik ve aktarım",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Tanıdık rotayı bilen biri yeni bir çizelgeye geçtiğinde nerede zorlanabilir? Yol bilgisiyle çizelge kullanımını nasıl ayırırsın?",
         "do": "Atölyede ‘Cole · Araç, pratik ve aktarım’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Çizelgeyi iki kişiye de tanıtıp geçişleri eşitle. İkisini hem tanıdık hem yeni rota için gözle. Hata örüntüsü kullanılan kaynakla değişebilir.",
         "explain": "Kültürel psikoloji bilişsel etkinlikleri araç, iş birliği ve kurum içindeki pratiklerle birlikte araştırır. Aynı amaca farklı araçlarla varılabilir. Farklı yöntemler her görevde aynı doğruluk ve hızı vermez. Kullanılan ölçütün hangi pratiği avantajlı kıldığını açıkla."

@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["edebiyat-akimlari"] = {
     "experiments": [
       {
         "title": "Klasisizm",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Gişe memuru görev yerinde kalmakla trene binmek arasında kalsa, sahnede hangi eylem kararını belli eder?",
         "do": "Atölyede ‘Klasisizm’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Konuşmadaki görev sözcüğü ile tamamlanan tek eylem bir arada okunur. Racine’in Phèdre’i dramatik biçim ve tutku çatışması için tarihsel bir karşılaştırma sunar.",
         "explain": "Sahne ölçülü dil ve kamusal görevle kişisel istek arasındaki çatışma etrafında kurulur. Bütün klasik eserler aynı sahne birliğini izlemez. Üç birlik tartışması tarihsel bağlam gerektirir."
       },
       {
         "title": "Romantizm",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Yolcunun gözündeki dağ onun duygu durumuyla birlikte değişse hangi betimleme bunu görünür kılar?",
         "do": "Atölyede ‘Romantizm’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Dağın içte açılması betimlemeden çok öznel bir imgedir. Hugo’nun Cromwell önsözü, türlerin katı ayrımına itirazı tarihsel olarak belirginleştirir.",
         "explain": "Doğa ve iç deneyim birbirine yansır. Bireysel istek, alışılmış düzenin sınırını aşmaya yönelir. Dağ imgesi tek başına bir metni romantik yapmaz. Karakter, doğa, tarih ve anlatım alışkanlıklarını birlikte izle."
       },
       {
         "title": "Realizm",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Gişe memurunun alabileceği bilet sınıfını hangi gündelik ayrıntı açıklayabilir? Geliri hakkındaki çıkarımını neye dayandırırsın?",
         "do": "Atölyede ‘Realizm’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Ücret ile bilet sınıfı arasındaki bağlantı somut bir ayrıntıdan çıkar. Balzac’ın İnsanlık Komedyası, bu tür toplumsal bağlantıları geniş bir karakter ağıyla kurar.",
         "explain": "Saat, ücret ve bilet sınıfı gündelik kararın toplumsal koşullarla ilişkisini görünür kılar. Ayrıntıların seçimi anlatıcının bakışını taşır. Kurmaca bir metinde ayrıntıların sayısı tarihsel belge değeri sağlamaz."

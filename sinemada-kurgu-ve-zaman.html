@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="sinemada-kurgu-ve-zaman">
   <main class="app-content lesson cinema-lesson">
@@ -17,7 +18,7 @@
       <p>Kronolojik ve paralel kurguyu, geri dönüşü, elipsi, yinelemeyi ve süreyi aynı olayın alternatif plan sıraları üzerinde karşılaştır.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">Kurgu sıraları</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
@@ -87,6 +88,25 @@
         <li><a href="https://www.loc.gov/item/00694220/">Library of Congress, The Great Train Robbery</a> · Edwin S. Porter’ın 1903 tarihli filminin arşiv kaydı.</li>
       </ul>
     </section>
+
+  <section class="workshop-response" id="iki-plan-sirasi" data-lesson-workshop data-case-workshop aria-labelledby="iki-plan-sirasi-baslik">
+    <h2 id="iki-plan-sirasi-baslik">Anahtarı seyirci ne zaman bulur?</h2>
+    <p>Ders için yazılmış üç plan var. 17.40’ta bakıcı anahtarı masaya bırakıyor. 18.00’de görevli anahtarı cebine koyuyor. 18.20’de yolcu boş kutuyu görüyor. A kurgusu planları saat sırasıyla gösteriyor. B kurgusunda önce boş kutuyu, sonra 17.40 ve 18.00 planlarını izliyorsun.</p>
+    <form>
+      <label for="iki-plan-sirasi-yorum">Boş kutu ekrana geldiği anda A ve B seyircilerinin elinde hangi bilgiler var? Her biri o anda hangi soruyu sorabilir?</label>
+      <textarea id="iki-plan-sirasi-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+      <label for="iki-plan-sirasi-gerekce">Bir planı seçip gösterim sırasındaki yerinin yorumunu nasıl etkilediğini açıkla.</label>
+      <textarea id="iki-plan-sirasi-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+    </form>
+    <template data-case-evidence>
+      <p data-label="Boş kutunun göründüğü an">A’da görevlinin anahtarı cebine koyduğu plan çoktan gösterilmiştir. Seyirci yolcunun bunu ne zaman öğreneceğini merak edebilir. B’de boş kutu ilk plandır. Seyircinin henüz anahtarın nereye gittiğini gösteren bir görüntüsü yoktur.</p>
+      <p data-label="Üç plan tamamlanınca">B’nin son iki planı önceki bir zamanı gösterir. Bu sırada seyirci boş kutuya bir açıklama bulur. İki kurguda da olay saatleri aynıdır. Gerilim veya merak yorumu, ilgili anda hangi planın görülmüş olduğunu gösterebildiğinde savunulabilir.</p>
+    </template>
+    <div data-after-comparison hidden>
+      <a href="#atolye" data-case-source>Zaman çizgilerinde diğer kurgu sıralarını aç</a>
+    </div>
+  </section>
   </main>
   <script type="application/json" id="cinema-options">
     {
@@ -164,5 +184,8 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/cinema-lab.js"></script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

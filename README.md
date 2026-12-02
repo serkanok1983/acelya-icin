@@ -9,6 +9,20 @@ gözle, açıkla.
 
 Serkan ❤️ Açelya
 
+## İlk sürüm
+
+Katalogda 341 ders, 100 kayıtlı yanıt atölyesi ve 12 disiplinler arası soru yolu
+var. Bir yolda üç atölyeyi izleyebilir, ardından yeni bir vakada hangi kanıtı
+arayacağını kendi sözlerinle yazabilirsin. [Soru yolları](ogrenme-yollari.html#soruyla-baslayan-yollar)
+
+Kişisel öğrenme defteri ilk yanıtını, atölyenin sunduğu karşılaştırmayı ve
+sonradan yazdığın yorumu bu tarayıcıda birlikte saklar. Eski kayıtlar da
+görünür. Önceki sürümlerde üzerine yazılmış bir yanıt için eldeki en eski
+kayıt gösterilir. [Defterim](defterim.html)
+
+Katalogdaki içerik incelemesinin kapsamı, düzeltilen örnekler ve gönüllü okur
+oturumu için görevler sürüm değerlendirmesinde yer alır. [Sürüm değerlendirmesi](docs/surum-degerlendirmesi.md)
+
 ## Sayfa anatomisi
 
 Her konu sayfası iki katmandan oluşur:
@@ -244,9 +258,10 @@ npm run smoke        # her sayfayı Chromium'da açar; JS hatası ve defter gör
 node scripts/smoke.mjs --only sarkac --digest --tabs --width 390
 npm run test:a7      # A7'nin beş laboratuvarında sayısal sonuçlar ve etkileşimler
 npm run test:sarkac  # Sarkaç tahmini, iki periyot ölçümü ve yerel kaydın geri yüklenmesi
-npm run test:atolyeler # yetmiş iki atölyede kayıt, karşılaştırma ve yeniden açma
+npm run test:atolyeler # ortak atölyelerde kayıt, karşılaştırma ve yeniden açma
 npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
 npm run test:soru-yolu # soru yollarında kayıt, yorum geliştirme ve ilerleme
+npm run test:defter    # ilk yanıt, kanıt, eski kayıtlar, son yorum ve yeniden açma
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

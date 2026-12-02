@@ -11,7 +11,7 @@ const shell = readFileSync(resolve(root, "sw.js"), "utf8")
   .split("// --- generated:core ---")[1].split("// --- end:core ---")[0]
   .match(/"[^"]+"/g).map((entry) => JSON.parse(entry));
 const contentTypes = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
-  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
 
 const baseOption = process.argv.indexOf("--base");
 const requests = [];
@@ -97,6 +97,12 @@ try {
   const missing = await page.goto(url(untouched));
   assert.equal(missing.status(), 503, "ziyaret edilmemiş ders için çevrimdışı ekran");
   assert(await page.getByRole("link", { name: "Ana sayfa" }).isVisible(), "çevrimdışı ekrandan kataloğa dönüş");
+  await page.goto(url("defterim.html"));
+  await page.getByText(/Defterin henüz boş/).waitFor();
+  await page.evaluate(() => localStorage.setItem("acelya-sarkac-tahmin-v1", JSON.stringify({guess: 2, short: 1.42, long: 2.84})));
+  await page.reload();
+  await page.locator("#kayit-sarkac summary").click();
+  await page.getByText("2,840 s", { exact: true }).waitFor();
   if (server) {
     await page.goto(url("legacy-lesson.html"));
     assert(await page.getByRole("heading", { name: "Önceki ders" }).isVisible(), "önceki kurulumdan ders çevrimdışı açılır");
@@ -112,6 +118,17 @@ try {
   await page.goto(url(firstLesson));
   assert(await page.getByRole("heading", { name: "Veri ve Örnekleme", exact: true }).isVisible(), "yoldan açılmış ders doğrudan da çevrimdışı açılır");
   await page.locator("#kesif-defteri").waitFor();
+  const square = url("metinlerarasilik-ve-uyarlama.html?yol=bir-goruntu-neyi-kanitlar#yol-sonu-ornegi");
+  await context.setOffline(false);
+  await page.goto(square);
+  await page.locator("#yol-sonu-ornegi[open]").waitFor();
+  await waitForCache(page, [url("media/yollar/meydan-a.webp"), url("media/yollar/meydan-b.webp")]);
+  await context.setOffline(true);
+  await page.reload();
+  await page.waitForFunction(() => {
+    const photos = document.querySelectorAll("#yol-sonu-ornegi[open] img");
+    return photos.length === 2 && [...photos].every(photo => photo.complete && photo.naturalWidth > 0);
+  });
   await context.close();
 
   const direct = await browser.newContext({ serviceWorkers: "allow" });

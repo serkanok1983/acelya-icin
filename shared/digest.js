@@ -521,11 +521,23 @@
       term.nextElementSibling.append(button);
     }
     term.focus({ preventScroll: true });
-    const align = () => {
-      if (document.activeElement === term) term.scrollIntoView({ block: "center", behavior: "instant" });
-    };
+    const align = () => term.scrollIntoView({ block: "center", behavior: "instant" });
     align();
-    document.querySelector('link[href="shared/digest.css"]')?.addEventListener("load", align, { once: true });
+    // Yazı tipi yüklenemediğinde de defterin satırları yeniden kırılabilir.
+    const observer = new ResizeObserver(() => {
+      const { top, bottom } = term.getBoundingClientRect();
+      if (document.activeElement === term && (top < 0 || bottom > innerHeight)) align();
+    });
+    observer.observe(document.body);
+    const listening = new AbortController();
+    const stop = () => {
+      observer.disconnect();
+      listening.abort();
+    };
+    term.addEventListener("blur", stop, { signal: listening.signal });
+    for (const event of ["pointerdown", "wheel", "keydown"]) {
+      window.addEventListener(event, stop, { capture: true, passive: true, signal: listening.signal });
+    }
   }
 
   function mount(d) {

@@ -24,9 +24,11 @@ const shared = list("shared", /\.(js|css)$/).filter((f) => !/firebase-config\.ex
 const digests = existsSync(join(ROOT, "shared/digest")) ? list("shared/digest", /\.js$/) : [];
 const media = ["hit.m4a", "explode.m4a", "laser.m4a", "thrust.m4a", "music-low.m4a", "music-high.m4a", "favicon-32.png", "favicon.svg", "apple-touch-icon.png", "manifest.json"].filter((f) => existsSync(join(ROOT, f)));
 
-const all = [...pages, ...shared, ...digests, ...media];
+const caseImages = list("media/yollar", /\.webp$/);
+const all = [...pages, ...shared, ...digests, ...media, ...caseImages];
 const core = [
-  "index.html", "404.html", "ogrenme-yollari.html", "onsart.html",
+  "index.html", "404.html", "ogrenme-yollari.html", "onsart.html", "defterim.html",
+  "shared/notebook.js", "shared/notebook.css",
   "shared/app.js", "shared/catalog.js", "shared/digest.css", "shared/digest.js",
   "shared/icons.js", "shared/theme.css", "shared/workshop-response.js", "shared/yollar-view.js", "shared/yollar.css", "shared/yollar.js",
   "manifest.json", "favicon.svg", "favicon-32.png", "apple-touch-icon.png",
