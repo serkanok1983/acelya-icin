@@ -73,13 +73,14 @@ function inspectLesson(host) {
     rail = shadow.querySelector(".time");
   const chapters = [...shadow.querySelectorAll(".chapters button")],
     options = [...shadow.querySelectorAll(".scenarios input")];
-  const result = { problems: [], options: options.length };
+  const result = { problems: [], options: options.length, forecasts: 0 };
   const require = (cond, detail) => {
     if (!cond) result.problems.push(detail);
   };
   require(options.length >= 2, "İki koşul arasında seçim yapılamıyor");
   require(shadow.querySelector('.rate select')?.options.length === 6, "Oynatma hızı seçenekleri eksik");
   const panel = shadow.querySelector(".comparison");
+  require(panel, "Koşula özgü sonuç paneli eksik");
   if (panel) {
     panel.querySelector("summary").click();
     require(panel.open, "Sonuç karşılaştırması açılmadı");
@@ -162,6 +163,64 @@ function inspectLesson(host) {
     require(sequence().every((hash, i) => hash === first[i]), "İlk koşula dönüldüğünde çizim yeniden üretilemedi");
     panel.querySelector("summary").click();
   } else if (options.length) options[0].click();
+  // İlk olarak çizimleri defter boşken denetledik. Şimdi aynı dersin koşullarında
+  // tahminler birbirine karışmadan normal form ve zaman cetveliyle ilerlemeli.
+  const form = shadow.querySelector(".forecast");
+  const review = shadow.querySelector(".forecast-review");
+  require(form && review, "Tahmin formu veya sonuç karşılaştırması eksik");
+  if (!form || !review || !panel) return result;
+  const input = form.querySelector("textarea");
+  const submit = form.querySelector("button[type=submit]");
+  const rows = [...panel.querySelectorAll("dl > div")];
+  const slug = document.body.dataset.page;
+  const trials = [];
+  function resultAfterCaption() {
+    const description = canvas.getAttribute("aria-label");
+    const caption = shadow.querySelector(".caption p").textContent;
+    // Bazı son adımların anlatımı zaten sonuçla aynı cümledir. Yalnız anlatımdan
+    // sonra ayrıca eklenen koşul sonucunun zamanını denetle.
+    const index = description.indexOf(caption);
+    require(index >= 0, "Erişilebilir açıklamada adım anlatımı eksik");
+    return description.slice(index + caption.length);
+  }
+  for (const [i, radio] of options.entries()) {
+    radio.click();
+    const name = radio.parentElement.textContent.trim();
+    const outcome = rows[i]?.querySelector("dd")?.textContent;
+    const answer = slug + " · " + name + " için <tahmin " + (i + 1) + ">";
+    require(input.value === "" && review.hidden, name + " · diğer koşulun tahmini göründü");
+    require(input.labels[0]?.textContent.includes(name), name + " · girişin etiketi seçili koşulu belirtmeli");
+    input.value = answer;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    submit.click();
+    require(rail.value === "0", name + " · kayıt yeni izlemeyi başlatmadı");
+    require(!form.querySelector("a").hidden, name + " · kaydedilen tahminin defter bağlantısı eksik");
+    seek(999);
+    require(review.hidden && panel.hidden && !review.querySelector(".observed").textContent,
+      name + " · son kareden önce karşılaştırma açıldı");
+    require(!resultAfterCaption().includes(outcome), name + " · son kareden önce sonuç seslendirildi");
+    seek(1000);
+    require(canvas.getAttribute("aria-label").includes(outcome), name + " · son karede erişilebilir sonuç eksik");
+    require(!review.hidden && review.querySelector(".own").textContent === answer,
+      name + " · karşılaştırmada okurun tahmini kayboldu");
+    require(outcome && review.querySelector(".observed").textContent === outcome,
+      name + " · animasyonda seçili koşulun sonucu gösterilmedi");
+    require(!panel.hidden, name + " · sonuç tamamlandıktan sonra koşul karşılaştırması açılmadı");
+    for (const el of [form, review])
+      require(el.scrollWidth <= el.clientWidth + 2, name + " · tahmin veya sonuç yatay taşıyor");
+    seek(999);
+    require(!resultAfterCaption().includes(outcome), name + " · geri sarılan karede sonuç seslendirildi");
+    trials.push({ answer, outcome });
+    result.forecasts++;
+  }
+  for (const [i, radio] of options.entries()) {
+    radio.click();
+    require(input.value === trials[i].answer && !review.hidden &&
+      review.querySelector(".own").textContent === trials[i].answer &&
+      review.querySelector(".observed").textContent === trials[i].outcome,
+      "Önceki koşulun kayıtlı tahmini ve sonucu yeniden açılmadı");
+  }
+  options[0].click();
   return result;
 }
 
@@ -276,6 +335,88 @@ async function checkPlaybackRates(browser, url) {
   }
 }
 
+// Okurun klavyeyle izlediği yol. Zaman cetvelini kullanmadan oynatmayı
+// başlatıp rAF saatini ilerletmek, sonucun oynatım bitince yazıldığını sınar.
+async function checkForecastNotebook(browser, url) {
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  try {
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await page.goto(url);
+    const host = page.locator("acelya-sahne[data-ready=true]");
+    const form = host.locator(".forecast");
+    const input = form.getByRole("textbox");
+    const save = form.getByRole("button");
+    const review = host.locator(".forecast-review");
+    const radio = host.locator(".scenarios input");
+    const last = host.locator(".chapters button").last();
+    const initial = "Birinci koşul için ilk tahminim <A>.";
+    const revised = "Animasyonu yeniden izlerken sınayacağım ikinci tahmin.";
+    const other = "Öteki koşul için farklı bir beklentim var.";
+    const expected = await host.locator(".comparison dd").allTextContents();
+    assert(expected.length >= 2);
+    await input.fill("   ");
+    await save.press("Enter");
+    assert(!(await input.evaluate(el => el.validity.valid)));
+    assert(await form.getByRole("link", { includeHidden: true }).isHidden());
+    await input.fill(initial);
+    await save.press("Enter");
+    assert(await review.isHidden());
+    await host.locator(".rate select").selectOption("2");
+    await host.locator("canvas").evaluate(el => el.scrollIntoView({ block: "center" }));
+    await page.clock.runFor(80);
+    await host.locator(".play").evaluate(el => el.click());
+    await page.clock.runFor(512);
+    const progress = Number(await host.locator(".time").inputValue());
+    assert(progress > 0 && progress < 1000);
+    assert(await review.isHidden(), "Oynatma sırasında sonuç erken göründü");
+    await page.clock.runFor(10000);
+    assert.equal(await host.locator(".time").inputValue(), "1000");
+    assert(await review.isVisible());
+    assert.equal(await review.locator(".own").textContent(), initial);
+    assert.equal(await review.locator(".observed").textContent(), expected[0]);
+    await input.fill(revised);
+    await save.press("Enter");
+    assert(await review.isHidden(), "Güncellenen tahmin önceki sonucu devraldı");
+    await page.reload();
+    assert.equal(await input.inputValue(), revised, "Bekleyen tahmin yeniden açılmadı");
+    assert(await review.isHidden(), "Sayfayı yenilemek gözlemi tamamladı");
+    await last.press("Enter");
+    await radio.nth(1).press("Space");
+    assert.equal(await input.inputValue(), "");
+    await page.clock.runFor(48);
+    await input.fill(other);
+    await save.press("Enter");
+    await last.press("Enter");
+    await page.reload();
+    assert(await radio.nth(1).isChecked(), "Yenileme en son kaydedilen koşulu açmalı");
+    assert.equal(await review.locator(".own").textContent(), other);
+    await form.getByRole("link").press("Enter");
+    const cards = page.locator(".notebook-entry");
+    const current = page.locator(".notebook-entry[open]");
+    await current.waitFor();
+    assert.equal(await cards.count(), 2, "Tek dersteki koşullar ayrı defter kayıtları olmalı");
+    assert.equal(await current.getByText(other, { exact: true }).count(), 1);
+    assert.equal(await current.getByText(expected[1], { exact: true }).count(), 1);
+    const first = cards.filter({ has: page.getByText(initial, { exact: true }) });
+    await first.locator("summary").press("Enter");
+    assert(await first.getByText(initial, { exact: true }).isVisible(), "İlk tahminin geçmişi kayboldu");
+    assert(await first.getByText(revised, { exact: true }).isVisible());
+    assert(await first.getByText(expected[0], { exact: true }).isVisible());
+    // En yeni kayıt ikinci koşuldadır. İlk kaydın bağlantısı kendi koşulunu açmalı.
+    await first.getByRole("link", { name: "Seçtiğim koşulla animasyonu aç" }).press("Enter");
+    await input.waitFor();
+    assert(await radio.nth(0).isChecked());
+    assert.equal(await input.inputValue(), revised);
+    assert(await review.isVisible());
+    assert.equal(await review.locator(".observed").textContent(), expected[0]);
+    await radio.nth(1).press("Space");
+    assert.equal(await review.locator(".own").textContent(), other);
+  } finally {
+    await page.close();
+  }
+}
+
 const targets = [
   { name: "telefon", width: 390, height: 844, mobile: true },
   { name: "masaüstü", width: 1280, height: 900, mobile: false },
@@ -289,7 +430,8 @@ let server,
   base,
   index = 0,
   completed = 0,
-  choices = 0;
+  choices = 0,
+  forecastTrials = 0;
 try {
   if (opts.base) {
     base = new URL(opts.base);
@@ -300,7 +442,9 @@ try {
     base = new URL("http://127.0.0.1:" + server.address().port + "/");
   }
   browser = await chromium.launch();
-  await checkPlaybackRates(browser, new URL(slugs[0] + ".html", base).href);
+  const sampleUrl = new URL(slugs[0] + ".html", base).href;
+  await checkPlaybackRates(browser, sampleUrl);
+  await checkForecastNotebook(browser, sampleUrl);
   async function worker() {
     // İki genişlik farklı gerçek tarayıcı bağlamlarında çalışır. Ortak bağlam
     // her derste yeni bir gezinme yaparken yerel yazıtiplerini önbellekte tutar.
@@ -364,6 +508,7 @@ try {
           if (sample) await checkPlayerControls(page, host);
           assert.deepEqual(errors, [], "Ders sayfasında tarayıcı hatası: " + errors.join(" / "));
           if (profile.mobile && audit.options) choices++;
+          forecastTrials += audit.forecasts;
         } catch (e) {
           failures.push(profile.name + " · " + slug + " · " + e.message);
           console.error(failures.at(-1));
@@ -385,7 +530,7 @@ try {
       queue.length +
       " telefon/masaüstü görünümü · " +
       choices +
-      " koşul seçilebilen sahne · tüm çizim ve denetimler geçti.",
+      " koşul seçilebilen sahne · " + forecastTrials + " tahmin/sonuç karşılaştırması geçti.",
   );
 } finally {
   await browser?.close();

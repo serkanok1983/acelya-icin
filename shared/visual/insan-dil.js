@@ -41,7 +41,7 @@
     c.textBaseline = "alphabetic";
     c.fillText(s, x, y);
   }
-  function add(slug, title, lead, steps, paint, options) {
+  function add(slug, title, lead, steps, paint, options, results) {
     scenes[slug] = {
       title,
       lead,
@@ -51,7 +51,7 @@
         paint(g, t);
       },
     };
-    if (options) scenes[slug].choices = { label: "Okuma", options };
+    if (options) scenes[slug].choices = { label: "Okuma", options, results };
   }
   function caption(g, s) {
     g.text(400, 380, s, 18, g.colors.paper, "center");
@@ -309,6 +309,10 @@
       );
     },
     ["Dolu satır", "Dağılmış ziyaretler"],
+    [
+      "İkinci hemşirenin satırında dört mühür var. Aynı kişi dört hastanın hepsini ziyaret etmiş.",
+      "Her hastanın sütununda bir mühür var. Ziyaretler üç hemşireye dağıldığı için hiçbir satır baştan sona dolmuyor.",
+    ],
   );
   add(
     "anlati-yapisi-ve-edebiyat-cozumlemesi",
@@ -394,6 +398,10 @@
       caption(g, g.choice ? "Yusuf bekleyişinin nedenini biliyor." : "Defne bekleyişin nedenini bilmiyor.");
     },
     ["Defne’nin bilgisi", "Yusuf’un bilgisi"],
+    [
+      "Halka Defne’yi çevreliyor. Yusuf’un bekleyişini görüyoruz, fakat neden beklediği Defne için açık kalıyor.",
+      "Halka Yusuf’a geçiyor. Aynı odada bu kez bekleyişin nedenini bilen kişinin bakışına erişiyoruz.",
+    ],
   );
   add(
     "aruz-ve-hece-olcusu",
@@ -424,6 +432,10 @@
       );
     },
     ["Hece sayısı", "Açık ve kapalı"],
+    [
+      "Dize boyunca sekiz eş büyüklükte taş beliriyor. Her taş bir heceyi sayıyor.",
+      "“Can”, “dan”, “san” ve “dır” büyük, öteki dört hece küçük taşla gösteriliyor. Sekiz hecenin yapısı iki ayrı gruba ayrılıyor.",
+    ],
   );
   add(
     "dram-ve-tiyatro",
@@ -601,6 +613,10 @@
       caption(g, g.choice ? "İkinci okurun varsayımı" : "İlk okurun varsayımı");
     },
     ["Soldan gelen el", "Sağdan gelen el"],
+    [
+      "El soldan geliyor. Tası kimin bıraktığına ilişkin bu olası okuma, su dolu tasın görüntüsüyle uyuşuyor.",
+      "El sağdan geliyor. Tas yine aynı yerde ve içinde su var. Bu iki gözlem, eli hangi kişinin uzattığını belirlemeye yetmiyor.",
+    ],
   );
   add(
     "edebiyatta-imge-ve-soz-sanatlari",
@@ -808,6 +824,10 @@
       caption(g, g.choice ? "Anlatıcı defterden aktarıyor." : "Anlatıcı olayı doğrudan bildiriyor.");
     },
     ["Anlatıcının sözü", "Defterdeki kayıt"],
+    [
+      "Saat dörtte duruyor. Olayı okura doğrudan anlatıcı bildiriyor.",
+      "Saat yine dörtte duruyor. Bu sürümde bilginin kaynağı anlatıcının aktardığı defter kaydı.",
+    ],
   );
   add(
     "siir-cozumleme",
@@ -837,6 +857,10 @@
       caption(g, g.choice ? "“Camı sarsan rüzgâr”" : "“Camı yalayan rüzgâr”");
     },
     ["Yalayan", "Sarsan"],
+    [
+      "Rüzgâr çizgileri cam boyunca akıyor. Cam yerinde kalıyor. “Yalayan” sözü, ilk dizedeki “dilimde” ile duyusal bir bağ kuruyor.",
+      "Cam sağa sola titriyor. “Sarsan” sözü darbeyi öne çıkarıyor ve “dilimde” ile kurulan yalama çağrışımı zayıflıyor.",
+    ],
   );
   add(
     "turlerin-poetikasi",

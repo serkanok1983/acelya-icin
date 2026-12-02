@@ -3,6 +3,10 @@
   const scores = {
     "ezgisel-cevrim": {
       options: ["Yukarı yürüyüş", "Aşağı çevrim"],
+      results: [
+        "Tuşlar re, mi, sol sırasıyla yukarı ilerliyor. İlk aralık iki, ikinci aralık üç yarım ses.",
+        "Tuşlar re, do, la sırasıyla aşağı ilerliyor. İlk aralık yine iki, ikincisi üç yarım ses. Başlangıç aynı kalırken adımların yönü tersine dönüyor.",
+      ],
       performances: [
         [
           [0.0, 62, 0.32, 0.7],
@@ -18,6 +22,10 @@
     },
     "gurlesme-ve-dinamik-yay": {
       options: ["Gürleşen çizgi", "Sönen çizgi"],
+      results: [
+        "Aynı mi tuşunun üstündeki halka dört basış boyunca genişliyor. En güçlü basış sonda.",
+        "Halka ilk mi’de en geniş, son mi’de en küçük. Vuruşların başlangıçları ve perdeleri aynı kalıyor.",
+      ],
       performances: [
         [
           [0.0, 64, 0.32, 0.24],
@@ -35,6 +43,10 @@
     },
     "icrada-vurgu-ve-aksan": {
       options: ["İlk sese vurgu", "Üçüncü sese vurgu"],
+      results: [
+        "En geniş halka ilk do basışında açılıyor. Dört basışın başlangıç aralıkları eşit.",
+        "En geniş halka üçüncü do basışına kayıyor. Aynı tuşa aynı aralıklarla basılırken vurgunun yeri değişiyor.",
+      ],
       performances: [
         [
           [0.0, 60, 0.28, 1],
@@ -52,6 +64,10 @@
     },
     "kanonda-giris-araligi": {
       options: ["Bir vuruş sonra", "İki vuruş sonra"],
+      results: [
+        "Üst do, alttaki re ile birlikte başlıyor. İki ses ikinci ve üçüncü vuruşlarda üst üste geliyor.",
+        "Üst do, alttaki mi ile birlikte başlıyor. İki ses yalnız üçüncü vuruşta üst üste geliyor.",
+      ],
       performances: [
         [
           [0.0, 60, 0.4, 0.6],
@@ -73,6 +89,10 @@
     },
     "legato-ve-staccato": {
       options: ["Bağlı icra", "Kesik icra"],
+      results: [
+        "Her nota 0,4 saniye sürüyor. Zaman şeridinde bir sesin bitişi sonrakinin başlangıcına değiyor.",
+        "Her nota 0,16 saniyede bitiyor. Bir sonraki başlangıca kadar 0,24 saniyelik boşluk kalıyor.",
+      ],
       performances: [
         [
           [0.0, 60, 0.4, 0.7],
@@ -90,6 +110,10 @@
     },
     "motifte-geriye-okuma": {
       options: ["İleri sıra", "Geriye okuma"],
+      results: [
+        "Dört eş aralıklı basış re, fa, mi, la sırasını izliyor. Motif re ile açılıp la ile bitiyor.",
+        "Aynı dört tuş la, mi, fa, re sırasıyla yanıyor. Son ses başa geçerken vuruş aralıkları korunuyor.",
+      ],
       performances: [
         [
           [0.0, 62, 0.32, 0.7],
@@ -107,6 +131,10 @@
     },
     "motifte-zamansal-genisleme": {
       options: ["Kısa biçim", "Genişletilmiş biçim"],
+      results: [
+        "Do ve re 0,25’er, fa 0,5 saniye sürüyor. Üç ses bir saniyeyi dolduruyor.",
+        "Do ve re 0,5’er, fa 1 saniye sürüyor. Motif iki saniyeyi doldururken fa yine do’nun iki katı uzunlukta.",
+      ],
       performances: [
         [
           [0, 60, 0.25, 0.7],
@@ -122,6 +150,10 @@
     },
     "ostinato-ve-degisen-ezgi": {
       options: ["Yalnız bas kalıbı", "Bas ve üst ezgi"],
+      results: [
+        "Pes do ile sol üç kez sırayla aydınlanıyor. Bas çizgisi aynı iki sesi yineliyor.",
+        "Pes do–sol kalıbı sürerken üstte do, si ve la sırasıyla beliriyor. Üst ses değişse de alttaki tekrarın aralığı korunuyor.",
+      ],
       performances: [
         [
           [0.0, 48, 0.29, 0.55],
@@ -146,6 +178,10 @@
     },
     "pedal-sesi-ve-armoni": {
       options: ["Tek pes do", "Hareketli bas"],
+      results: [
+        "Pes do üç akor boyunca 1,2 saniye tutuluyor. Üstteki ses çifti değiştiğinde klavyenin altındaki aynı tuş hâlâ etkin.",
+        "Üstte aynı çiftler ilerlerken alttaki tuş her akorda değişiyor. Pes çizgi do, re, mi sırasını izliyor.",
+      ],
       performances: [
         [
           [0.0, 60, 0.4, 0.45],
@@ -171,6 +207,10 @@
     },
     "sus-isareti-ve-fraz": {
       options: ["Sonda sus", "Mi öncesinde sus"],
+      results: [
+        "Do, re ve mi ilk üç vuruşu dolduruyor. Dördüncü vuruşta hiçbir tuş yanmıyor.",
+        "Do ve re’den sonra üçüncü vuruş boş kalıyor. Mi dördüncü vuruşta başlayınca sessizlik son sesin önüne geçmiş oluyor.",
+      ],
       performances: [
         [
           [0, 60, 0.35, 0.7],
@@ -568,7 +608,7 @@
     scenes[slug] = {
       title,
       lead: leads[index],
-      choices: { label: "İcra", options: sc.options },
+      choices: { label: "İcra", options: sc.options, results: sc.results },
       steps: [
         { title: a, text: aa },
         { title: b, text: bb },
@@ -600,7 +640,14 @@
         text: "On iki saf beşli yedi oktavı yaklaşık 23,46 sent aşar. Eşit aralıklı düzende on iki beşli tam kapanır.",
       },
     ],
-    choices: { label: "Beşli", options: ["Saf · 3/2", "Eşit düzen · 700 sent"] },
+    choices: {
+      label: "Beşli",
+      options: ["Saf · 3/2", "Eşit düzen · 700 sent"],
+      results: [
+        "On ikinci saf beşlinin ucu başlangıç işaretini biraz geçiyor. Yedi oktava göre kalan fark yaklaşık 23,46 sent.",
+        "On iki kez 700 sent ilerlemek tam 8.400 sent, yani yedi oktav eder. Son çizgi halkadaki başlangıç noktasına dönüyor.",
+      ],
+    },
     draw(g, t) {
       const cents = g.choice ? 700 : 1200 * Math.log2(1.5),
         q = 12 * t,

@@ -429,7 +429,14 @@
       label(g, 640, 321, fmt(flow) + " m³", teal, 26);
       label(g, 277, 332, "Kaplama %" + fmt(cover * 100), paper, 22);
     },
-    { label: "Açık zemin", options: ["Sıkışmış toprak", "Bitkili zemin"] },
+    {
+      label: "Açık zemin",
+      options: ["Sıkışmış toprak", "Bitkili zemin"],
+      results: [
+        "Meydanın yarısı kaplandığında 20 m³ yağışın 13 m³’ü kolektöre ulaşır.",
+        "Kaplama yine alanın yarısını örter. Açık yarı bitkili olduğunda kolektörde 11 m³ birikir.",
+      ],
+    },
   );
   add(
     "cati-sarnici-ve-tasma",
@@ -689,7 +696,14 @@
       label(g, 518, 350, "Akış " + fmt(out), teal, 18);
       label(g, 643, 316, "Δ " + fmt(inflow - out - vap) + " mm", paper, 20);
     },
-    { label: "Aylık buharlaşma ve terleme", options: ["35 mm", "55 mm"] },
+    {
+      label: "Aylık buharlaşma ve terleme",
+      options: ["35 mm", "55 mm"],
+      results: [
+        "70 mm yağıştan 25 mm akış ve 35 mm buharlaşma-terleme çıkınca depolanan su 10 mm artar.",
+        "25 mm akış ile 55 mm buharlaşma-terleme toplamda yağışı 10 mm aşar. Havza deposu 10 mm azalır.",
+      ],
+    },
   );
   add(
     "darcy-yuku-ve-egim",
@@ -738,7 +752,14 @@
         22,
       );
     },
-    { label: "Katmanın iletkenliği", options: ["1 m/gün", "4 m/gün"] },
+    {
+      label: "Katmanın iletkenliği",
+      options: ["1 m/gün", "4 m/gün"],
+      results: [
+        "Borular arasındaki yük farkı 10 metreye ulaşınca su sağa akar. Debi 1 m³/gündür.",
+        "Aynı yük farkında su yine sağa akar. İletkenlik dört katına çıktığı için debi 4 m³/güne ulaşır.",
+      ],
+    },
   );
   add(
     "bitki-katsayisi-ve-su-talebi",
@@ -929,7 +950,14 @@
       label(g, 400, 313, "Saat " + fmt(minute) + " dk", paper, 26);
       label(g, 400, 350, "Kalkış " + dep + ". dakikada", teal, 20);
     },
-    { label: "İkinci hattın tarifesi", options: ["0, 12, 24…", "6, 18, 30…"] },
+    {
+      label: "İkinci hattın tarifesi",
+      options: ["0, 12, 24…", "6, 18, 30…"],
+      results: [
+        "Yolcu ikinci perona 5. dakikada varır. 12. dakikadaki kalkışa kadar 7 dakika bekler.",
+        "Yolcu yine 5. dakikada perondadır. Araç 6. dakikada kalktığı için bekleme 1 dakikaya iner.",
+      ],
+    },
   );
   add(
     "durak-araligi-ve-erisim-suresi",
@@ -1043,7 +1071,14 @@
       label(g, 400, 345, passed + " / 24 yolcu bindi", paper, 24);
       label(g, 400, 377, fmt(sec) + " sn", muted, 18);
     },
-    { label: "Binişe açık kapı", options: ["Bir kapı", "İki kapı"] },
+    {
+      label: "Binişe açık kapı",
+      options: ["Bir kapı", "İki kapı"],
+      results: [
+        "Tek sıradaki 24 yolcunun binişi 48 saniye sürer. Kapı işlemleriyle birlikte otobüs 52 saniye durur.",
+        "İkişer yolcu aynı anda binebilir. İki sıra 24 saniyede biter ve toplam duruş 28 saniye olur.",
+      ],
+    },
   );
   add(
     "bisiklet-erisim-izi",
@@ -1212,7 +1247,14 @@
       g.line(X(hour), 224, X(hour), 298, paper, 2);
       label(g, 400, 349, "Kullanım ve gölge · saat " + fmt(hour), paper, 21);
     },
-    { label: "Meydan kullanımı", options: ["Sabah 10–12", "Öğleden sonra 13–15"] },
+    {
+      label: "Meydan kullanımı",
+      options: ["Sabah 10–12", "Öğleden sonra 13–15"],
+      results: [
+        "Koltukların dolu olduğu zaman ile gölge 11–12 arasında örtüşür. On koltuk birer saat gölgede kullanılır.",
+        "Koltuklar 13’te dolarken gölge süresi sona erer. Kullanım boyunca gölgede geçirilen yer-saat sıfırdır.",
+      ],
+    },
   );
   add(
     "emsal-ve-taban-oturumu",
@@ -2066,7 +2108,14 @@
         24,
       );
     },
-    { label: "Saçak derinliği", options: ["0,5 metre", "1 metre"] },
+    {
+      label: "Saçak derinliği",
+      options: ["0,5 metre", "1 metre"],
+      results: [
+        "Güneş 45° yükselince gölge ucu duvarda 0,5 metre aşağıya düşer. İki metrelik pencerenin dörtte biri gölgede kalır.",
+        "Güneş 45° yükselince gölgenin duvardaki uzunluğu 1 metredir. Pencerenin yarısı gölgede kalır.",
+      ],
+    },
   );
   add(
     "hacimde-yankilanma-suresi",
@@ -2121,7 +2170,14 @@
         label(g, x + w / 2, 334, "T₆₀ ≈ " + fmt(rt) + " s", teal, 24);
       }
     },
-    { label: "Eşdeğer soğurma alanı", options: ["30 m²", "60 m²"] },
+    {
+      label: "Eşdeğer soğurma alanı",
+      options: ["30 m²", "60 m²"],
+      results: [
+        "150 m³ salonda yankılanma süresi yaklaşık 0,81 saniye, 300 m³ salonda 1,61 saniyedir. Büyük salondaki izler daha geç söner.",
+        "Soğurma alanı iki katına çıkınca iki salonda da süre yarıya iner. 150 m³ için yaklaşık 0,40 saniye, 300 m³ için 0,81 saniye okunur.",
+      ],
+    },
   );
   add(
     "gunisigi-carpani",
@@ -2461,7 +2517,14 @@
       label(g, 645, 295, "Geri kazanım", teal);
       label(g, 400, 361, "Son çıkış " + r * 50 + " kg / 1.000 kg", paper, 22);
     },
-    { label: "Ayırma verimi", options: ["%90", "%60"] },
+    {
+      label: "Ayırma verimi",
+      options: ["%90", "%60"],
+      results: [
+        "Ayırmaya gelen on balyadan dokuzu son çıkışa ulaşır. Başlangıçtaki 1.000 kg ambalajın 450 kg’ı geri kazanılır.",
+        "Ayırmaya yine on balya girer, altısı geri kazanılır. Son çıkışta 300 kg, yani başlangıç kütlesinin %30’u vardır.",
+      ],
+    },
   );
   add(
     "karbon-geri-odeme-suresi",

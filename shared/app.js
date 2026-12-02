@@ -50,15 +50,21 @@ window.AcelyaExperimentNotes = (() => {
   const anchor = title => "deney-" + title.toLocaleLowerCase("tr").normalize("NFKD")
     .replace(/\p{M}+/gu, "").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const key = (slug, id) => prefix + slug + ":" + id;
-  function read(slug, id) {
+  function read(slug, id, requireAccess = false) {
+    let raw;
+    try { raw = localStorage.getItem(key(slug, id)); }
+    catch (error) { if (requireAccess) throw error; return null; }
     try {
-      const note = JSON.parse(localStorage.getItem(key(slug, id)));
-      if (note && ["title", "prompt", "first", "answer", "observation", "explanation"].every(k => typeof note[k] === "string")) return note;
+      const note = JSON.parse(raw);
+      if (!note || !["title", "prompt", "first", "answer", "observation", "explanation"].every(k => typeof note[k] === "string")) return null;
+      if (id.startsWith("gorsel-") && (typeof note.condition !== "string" || !note.condition.trim() ||
+          !Number.isFinite(note.savedAt) || typeof note.trial !== "string" || !note.answer.trim())) return null;
+      return note;
     } catch { /* Depolama kapalıyken deney sayfada kullanılabilir. */ }
     return null;
   }
   function save(slug, id, note) {
-    const record = { ...note, first: read(slug, id)?.first ?? note.answer };
+    const record = { ...note, first: read(slug, id)?.first ?? note.first ?? note.answer };
     localStorage.setItem(key(slug, id), JSON.stringify(record));
     return record;
   }
@@ -70,7 +76,7 @@ window.AcelyaExperimentNotes = (() => {
         if (!item?.startsWith(prefix)) continue;
         const [slug, id] = item.slice(prefix.length).split(":");
         const note = read(slug, id);
-        if (note && /^deney-[a-z0-9-]+$/.test(id)) notes.push({ slug, id, note });
+        if (note && /^(deney|gorsel)-[a-z0-9-]+$/.test(id)) notes.push({ slug, id, note });
       }
     } catch { /* Kişisel defter depolama durumunu ayrıca bildirir. */ }
     return notes;

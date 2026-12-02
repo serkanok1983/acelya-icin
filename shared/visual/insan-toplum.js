@@ -9,7 +9,7 @@
     deep = "#1c3440",
     paper = "#f1e5ce",
     charcoal = "#32434b";
-  function scene(slug, title, lead, chapters, paint, options) {
+  function scene(slug, title, lead, chapters, paint, options, results) {
     scenes[slug] = {
       title,
       lead,
@@ -18,7 +18,7 @@
         paint(g, t);
       },
     };
-    if (options) scenes[slug].choices = { label: "Karşılaştır", options };
+    if (options) scenes[slug].choices = { label: "Karşılaştır", options, results };
   }
   function cap(g, s) {
     g.text(400, 373, s, 20, paper, "center");
@@ -392,6 +392,10 @@
       cap(g, "Üstten görünüş  •  açı büyütülmüştür");
     },
     ["Birinci konum", "Ters konum"],
+    [
+      "Üstten bakıldığında sol uç yukarı, sağ uç aşağı kayıyor. İki büyük kürenin çekimi çubuğu saat yönünde buruyor.",
+      "Büyük küreler karşı tarafa alındığında sol uç aşağı, sağ uç yukarı kayıyor. Çubuğun dönüş yönü tersine dönüyor.",
+    ],
   );
 
   scene(
@@ -626,6 +630,10 @@
       cap(g, "Duyuru alanı toplantıya gerçek erişimi değiştirir.");
     },
     ["Tek çevreye duyuru", "İki çevreye duyuru"],
+    [
+      "Duyuru tek çevreye ulaşınca iki sıranın ilk üçer koltuğu doluyor. Toplam altı kişi geliyor.",
+      "İki çevreye de duyurulunca iki sıranın yedişer koltuğu doluyor. Örnekteki katılımcı sayısı 14’e çıkıyor.",
+    ],
   );
   scene(
     "hukuka-giris",
@@ -1092,6 +1100,10 @@
       );
     },
     ["Kaleci sola", "Kaleci sağa"],
+    [
+      "Atıcı ve kaleci sola yöneliyor. Bu eşleşme için öğretim tablosunda gol olasılığı 0,60.",
+      "Atıcı sola vururken kaleci sağa gidiyor. Çizimde seçilen eşleşmenin gol olasılığı 0,95’e çıkıyor.",
+    ],
   );
   scene(
     "roma-hukuku",
@@ -1387,6 +1399,10 @@
       cap(g, g.choice ? "Üç belgede üç ayrı masa" : "Üç belge aynı masada");
     },
     ["Tek kurul", "Ayrı görevler"],
+    [
+      "Kural, dağıtım ve itiraz belgeleri ortadaki tek masada birleşiyor. Örnekte itirazı inceleyen kurul aynı zamanda ilk kararın sahibi.",
+      "Üç belge üç ayrı masada duruyor. İtirazı inceleme görevi, kural koyma ve dağıtım görevlerinden ayrı gösteriliyor.",
+    ],
   );
   scene(
     "uluslararasi-iliskiler",

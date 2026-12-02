@@ -164,7 +164,14 @@
       p.text(389, 285, "Boşalma bölgesi", 19, sun);
       p.text(400, 349, p.choice ? "Ters kutup • genişleyen bölge" : "İleri kutup • daralan bölge", 22);
     },
-    { label: "Kutuplama", options: ["İleri", "Ters"] },
+    {
+      label: "Kutuplama",
+      options: ["İleri", "Ters"],
+      results: [
+        "İleri kutuplama arttıkça birleşme bölgesindeki iki sınır birbirine yaklaşır. Taşıyıcıların az olduğu şerit daralır.",
+        "Ters kutuplamada sınırlar birbirinden uzaklaşır. Birleşme çevresindeki boşalma bölgesi genişler.",
+      ],
+    },
   );
   add(
     "kalite-kontrol-ve-istatistiksel-surec-kontrolu",
@@ -577,7 +584,14 @@
       p.dot(X, Y, 10, red);
       p.text(400, 352, "Taban–hedef aralığı / kol boyu   " + fmt((X - A) / L, 2), 20);
     },
-    { label: "Dirsek konumu", options: ["Üst çözüm", "Alt çözüm"] },
+    {
+      label: "Dirsek konumu",
+      options: ["Üst çözüm", "Alt çözüm"],
+      results: [
+        "Dirsek üst kesişimi izler. Hedef uzaklaştıkça dirsek aşağı inip tam uzamada taban ile hedef arasındaki doğruya oturur.",
+        "Dirsek alt kesişimden yukarı çıkar. Hedef iki kol boyu uzağa eriştiğinde iki çözüm aynı düz kolda buluşur.",
+      ],
+    },
   );
   add(
     "sinyal-isleme-ve-modulasyon",
@@ -661,7 +675,14 @@
       p.text(400, 114, "Geçen talep   " + fmt(used, 0) + " birim", 21);
       p.text(400, 337, "Parti " + batch + "     ·     Ortalama stok " + batch / 2, 22);
     },
-    { label: "Sipariş partisi", options: ["16 birim", "8 birim"] },
+    {
+      label: "Sipariş partisi",
+      options: ["16 birim", "8 birim"],
+      results: [
+        "Her teslimatta stok 16’ya çıkar, ardından sabit hızla tükenir. Bir çevrim boyunca ortalama stok 8 birimdir.",
+        "Stok 8’er birimle daha sık yenilenir. Testere dişlerinin yüksekliği ve çevrim ortalaması yarıya iner, ortalama stok 4 birim olur.",
+      ],
+    },
   );
   add(
     "yazilim-muhendisligi",

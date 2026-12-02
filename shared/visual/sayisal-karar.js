@@ -59,7 +59,14 @@
       );
       if (!g.choice && t > 0.79) ink(g, 400, 318, "A için 30, B için 50 birim", 19, C.dim);
     },
-    ["Sakin günde A’nın getirisi", "80 birim", "50 birim"],
+    {
+      label: "Sakin günde A’nın getirisi",
+      options: ["80 birim", "50 birim"],
+      results: [
+        "A’nın en büyük fırsat kaybı 30, B’ninki 50 birimdir. En büyük kaybı küçük tutan seçim A olur.",
+        "A’nın en büyük fırsat kaybı 30 birimde kalır. B’ninki 20’ye indiği için minimaks pişmanlık ölçütü B’yi seçer.",
+      ],
+    },
   );
   define(
     book,
@@ -99,7 +106,14 @@
       });
       note(g, "L’nin sağ üstü daha yavaş ve daha pahalı", m >= 6 ? "M baskılanır" : "Üçü de sınırda");
     },
-    ["M’nin teslim süresi", "5 gün", "7 gün"],
+    {
+      label: "M’nin teslim süresi",
+      options: ["5 gün", "7 gün"],
+      results: [
+        "M beş günde, 6 birim maliyetle biter. K daha hızlı ama daha pahalı, L daha ucuz ama daha yavaştır. Üçü de Pareto sınırında kalır.",
+        "M yedi günde, 6 birim maliyetle biter. L hem bir gün daha erken hem bir birim daha ucuza bitirdiği için M sınırdan çıkar.",
+      ],
+    },
   );
   define(
     book,
@@ -179,7 +193,14 @@
       ink(g, 94, 206, F(day, 1) + ". gün", 22);
       note(g, "Kurulum iki kolu da bekler", "Bitiş · " + (end + 2) + ". gün");
     },
-    ["B işinin süresi", "3 gün", "7 gün"],
+    {
+      label: "B işinin süresi",
+      options: ["3 gün", "7 gün"],
+      results: [
+        "A ve B altı günde biter. Bu kol C’yi iki gün bekler. Kurulum sekizinci gün başlayıp onuncu gün biter.",
+        "A ve B on günde biter. Bu kez sekizinci günde biten C onları iki gün bekler. Son kurulumla toplam süre 12 gündür.",
+      ],
+    },
   );
   define(
     book,
@@ -228,7 +249,14 @@
       });
       note(g, "İş sırası korunuyor", groups.length + " tezgâh · " + (groups.length * cycle - 10) + " dk boş");
     },
-    ["Bir tezgâhın çevrimi", "5 dakika", "4 dakika"],
+    {
+      label: "Bir tezgâhın çevrimi",
+      options: ["5 dakika", "4 dakika"],
+      results: [
+        "3 ve 2 dakikalık işler ilk tezgâhı, 4 ve 1 dakikalık işler ikinciyi doldurur. İki tezgâhta da boş süre kalmaz.",
+        "İş sırası korununca dört işlem ayrı tezgâhlara gider. Dört tezgâhın çevrim başına toplam 16 dakikasının 6 dakikası boş kalır.",
+      ],
+    },
   );
   define(
     book,
@@ -274,7 +302,14 @@
       ink(g, 522, 326, "Bir yıllık teslimat düzeni", 18);
       note(g, "Sipariş · " + n * 12 + " / yıl", "Elde tutma · " + q + " / yıl");
     },
-    ["Teslimat başına", "120 birim", "240 birim"],
+    {
+      label: "Teslimat başına",
+      options: ["120 birim", "240 birim"],
+      results: [
+        "Yılda 10 teslimat yapılır, ortalama stok 60 birimdir. Sipariş gideri ile elde tutma gideri yılda 120’şer birimde buluşur.",
+        "Yılda 5 teslimat yapılır, ortalama stok 120 birime çıkar. Yıllık sipariş gideri 60, elde tutma gideri 240 birim olur.",
+      ],
+    },
   );
   define(
     book,
@@ -309,7 +344,14 @@
       });
       note(g, "Üretim adedi · 1 → 2 → 4 → 8", "Korunan pay · %" + Math.round(rate * 100));
     },
-    ["Öğrenme oranı", "%80", "%90"],
+    {
+      label: "Öğrenme oranı",
+      options: ["%80", "%90"],
+      results: [
+        "Birinci birim 100 saat sürer. Üretim sayısı ikiye katlandıkça ilgili birimin süresi 80, 64 ve son olarak 51,2 saate iner.",
+        "İkinci birim 90, dördüncü 81 saat sürer. Sekizinci birimin şeridi 72,9 saatte biter.",
+      ],
+    },
   );
   define(
     book,
@@ -352,7 +394,14 @@
         "Yaklaşık " + F((365 * avg) / 600, 1) + " gün",
       );
     },
-    ["Dönem sonu stoku", "40 birim", "100 birim"],
+    {
+      label: "Dönem sonu stoku",
+      options: ["40 birim", "100 birim"],
+      results: [
+        "60 ve 40 birimin ortalaması 50’dir. 600 birimlik yıllık satış maliyeti bu ortalama stoğun 12 katına karşılık gelir.",
+        "60 ve 100 birimin ortalaması 80’dir. Aynı satış maliyetiyle stok yılda 600/80 = 7,5 kez döner.",
+      ],
+    },
   );
   define(
     book,
@@ -401,7 +450,14 @@
       });
       note(g, "Kritik katılımlar · A " + sw[0] + " / B " + sw[1] + " / C " + sw[2], "Karar eşiği · " + q);
     },
-    ["Karar için gereken oy", "5 oy", "6 oy"],
+    {
+      label: "Karar için gereken oy",
+      options: ["5 oy", "6 oy"],
+      results: [
+        "Beş oy gerektiğinde A, B ve C ayrı ayrı ikişer topluluğu kaybeden taraftan kazanan tarafa geçirir. Üçünün güç payı eşittir.",
+        "Altı oy gerektiğinde A üç toplulukta, B ve C birer toplulukta sonucu değiştirir. Beş kritik katılımın üçü A’ya aittir.",
+      ],
+    },
   );
   define(
     book,
@@ -442,7 +498,14 @@
       });
       note(g, "Altın parça ek koltuğu tamamlar", n + " koltuk");
     },
-    ["Toplam koltuk", "5", "8"],
+    {
+      label: "Toplam koltuk",
+      options: ["5", "8"],
+      results: [
+        "Tam kotalar A’ya 2, B’ye 1, C’ye 1 koltuk verir. Son koltuğu 0,65 kalanla B alır. Dağılım 2, 2, 1 olur.",
+        "Tam kotalar 3, 2 ve 1 koltuktur. Kalan iki koltuğu 0,68’er kalanla A ve C alır. Son dağılım 4, 2, 2 olur.",
+      ],
+    },
   );
   define(
     book,
@@ -489,7 +552,14 @@
       });
       note(g, "Tamamlanma günü − teslim günü", "Sıra · " + order.map((j) => "ABC"[j[0]]).join(" → "));
     },
-    ["B’nin teslim günü", "4. gün", "9. gün"],
+    {
+      label: "B’nin teslim günü",
+      options: ["4. gün", "9. gün"],
+      results: [
+        "Teslim tarihine göre sıra B → A → C olur. İşler 2, 6 ve 9. günlerde tamamlanır. Yalnız C bir gün gecikir.",
+        "Sıra A → C → B olur. İşler 4, 7 ve 9. günlerde tamamlanır. B tam teslim gününde biter ve hiçbir iş gecikmez.",
+      ],
+    },
   );
   window.AcelyaScenes.register(book);
 })();

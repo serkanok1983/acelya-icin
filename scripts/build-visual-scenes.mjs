@@ -34,10 +34,8 @@ const window = {
         assert(Array.isArray(choices.options) && choices.options.length >= 2 &&
           choices.options.every(validText) && new Set(choices.options).size === choices.options.length,
           slug + " · en az iki ayrı koşul gerekli");
-        if (choices.results) {
-          assert(choices.results.length === choices.options.length && choices.results.every(validText) &&
+        assert(Array.isArray(choices.results) && choices.results.length === choices.options.length && choices.results.every(validText) &&
             new Set(choices.results).size === choices.results.length, slug + " · karşılaştırma sonuçları eksik");
-        }
         if (choices.captions) {
           assert(choices.captions.length === choices.options.length && choices.captions.every(row =>
             row == null || (Array.isArray(row) && row.length <= scene.steps.length &&

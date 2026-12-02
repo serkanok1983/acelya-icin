@@ -2,9 +2,9 @@
 (() => {
   "use strict";
   const scenes = {};
-  function scene(slug, title, lead, chapters, draw, options) {
+  function scene(slug, title, lead, chapters, draw, options, results) {
     scenes[slug] = { title, lead, steps: chapters.map(([title, text]) => ({ title, text })), draw };
-    if (options) scenes[slug].choices = { label: "Prova", options };
+    if (options) scenes[slug].choices = { label: "Prova", options, results };
   }
   function actor(g, x, y, s, c, facing = 1, reach = 0) {
     const ctx = g.ctx;
@@ -215,6 +215,10 @@
       film(g, "Kare başına 40°  ·  Çubuklar arası 45°");
     },
     ["Özdeş çubuklar", "Bir çubuğu boya"],
+    [
+      "Tekerlek iki kare arasında 40° ilerlerken bir sonraki çubuk, öncekinin 5° gerisinde beliriyor. Özdeş çubuklar dönüşü ters yöndeymiş gibi gösterebiliyor.",
+      "Renkli çubuğu iki kare arasında yeniden tanımak mümkün. Aynı çubuğu izlediğinde 40° ileri gittiği görülüyor.",
+    ],
   );
   scene(
     "belgesel-ve-deneysel-sinema",
@@ -240,6 +244,10 @@
       film(g, g.choice ? "Dar kadraj • kayıt anı" : "Geniş kadraj • kayıt anı");
     },
     ["Geniş kadraj", "Dar kadraj"],
+    [
+      "İskele geniş planda görünüyor. Bu karede sayılabilen kişiler, çekim anında görünen yolcuları temsil ediyor.",
+      "Kenarlar kapandığında bazı yolcular kadraj dışında kalıyor. İskeledeki kişi sayısı aynı kalsa da görüntüden yapılan sayım azalıyor.",
+    ],
   );
   scene(
     "film-kuramlari",
@@ -419,6 +427,10 @@
       film(g, ["Peronda kuyruk", "Vagon tekeri", "Gişede kaşe", "Yine aynı kuyruk"][i]);
     },
     ["Tek uzun plan", "Kesilmiş sıra"],
+    [
+      "Plan boyunca aynı altı yolcu sırada duruyor. Bekleyiş süresini kesinti olmadan izliyorsun.",
+      "Tekerlek ve kaşe planlarından sonra yine aynı altı yolcu görünüyor. Kesme ritmi hızlansa da kuyruk ilerlemiyor.",
+    ],
   );
   scene(
     "sinemada-kurgu-ve-zaman",
@@ -457,6 +469,10 @@
       );
     },
     ["Olay sırası", "Boş kutuyla başla"],
+    [
+      "Önce anahtarın bırakıldığını, sonra alındığını görüyorsun. 18.20’deki boş kutunun nedeni en son kareye gelmeden biliniyor.",
+      "İlk karede kutu boş. Ardından 17.40 ve 18.00 görüntüleri, başlangıçta görülen boşluğun nasıl oluştuğunu açıklıyor.",
+    ],
   );
   scene(
     "sinemada-mizansen",
@@ -493,6 +509,10 @@
       film(g, "Sabit kamera  •  iki ışık düzeni");
     },
     ["Yüze ışık", "Kapıya ışık"],
+    [
+      "Işık soldaki oyuncunun yüzünde toplanıyor. İzleyicinin dikkatini çekebilecek en aydınlık ayrıntı yüz oluyor.",
+      "Oyuncu yerinde dururken aydınlık bölge sağdaki kapı eşiğine geçiyor. Aynı yerleşim bu kez kapıya dikkat çekiyor.",
+    ],
   );
   scene(
     "sinemada-oyunculuk-yontemleri",
@@ -517,6 +537,10 @@
       film(g, "“Ben beklerim.”");
     },
     ["Zarfı göster", "Zarfı sakla"],
+    [
+      "Oyuncu “Ben beklerim” derken kolunu öne uzatıyor. Zarf karşısındaki kişinin görüşüne giriyor.",
+      "Aynı söz söylenirken zarf geri çekilip gövdenin arkasında kalıyor. Yorumunu değiştirebilecek ipucu oyuncunun jesti.",
+    ],
   );
   scene(
     "sinemada-ses-ve-film-muzigi",

@@ -72,6 +72,161 @@
       },
     };
   }
+  function predictionPanel(article, scene, rewind) {
+    const notes = window.AcelyaExperimentNotes;
+    const slug = document.body.dataset.page;
+    const { options, results, label } = scene.choices;
+    const form = article.querySelector(".forecast");
+    const input = form.querySelector("textarea");
+    const prompt = form.querySelector("label");
+    const status = form.querySelector('[role="status"]');
+    const save = form.querySelector("button");
+    const notebook = form.querySelector("a");
+    const review = article.querySelector(".forecast-review");
+    const comparison = article.querySelector(".comparison");
+    const states = options.map((condition) => {
+      // Kayıt adı şıkların sırasına bağlı değildir ve belge bağlantılarında güvenle kullanılır.
+      const id = "gorsel-" + Array.from(condition, (char) => char.codePointAt(0).toString(36)).join("-");
+      const note = notes.read(slug, id);
+      return { id, note, persisted: Boolean(note), draft: null };
+    });
+    const requested = options.indexOf(new URL(location.href).searchParams.get("kosul"));
+    const lastSaved = states.reduce(
+      (best, entry, index) => ((entry.note?.savedAt || 0) > (states[best].note?.savedAt || 0) ? index : best),
+      0,
+    );
+    let selected = requested < 0 ? lastSaved : requested;
+
+    function show(message) {
+      const { id, note, persisted, draft } = states[selected];
+      prompt.textContent = "“" + options[selected] + "” koşulunda ne görmeyi bekliyorsun?";
+      input.value = draft ?? note?.answer ?? "";
+      input.setCustomValidity("");
+      save.textContent = note ? "Tahminimi güncelle" : "Tahminimi kaydet";
+      notebook.hidden = !persisted;
+      notebook.href = "defterim.html#" + slug + "-" + id;
+      status.textContent =
+        message ??
+        (note
+          ? note.observation
+            ? "Sonucu tahmininle karşılaştırabilirsin."
+            : "Tahminin hazır. Animasyonu oynat veya adımlarla son kareye ilerle."
+          : "");
+      review.hidden = !note?.observation;
+      review.querySelector(".own").textContent = note?.observation ? note.answer : "";
+      review.querySelector(".observed").textContent = note?.observation || "";
+      review.querySelector("h3").textContent = "Tahminim ve sonuç · " + options[selected];
+      if (comparison) {
+        comparison.hidden = Boolean(note && !note.observation);
+        if (comparison.hidden) comparison.open = false;
+      }
+    }
+
+    function persist(entry, note) {
+      try {
+        entry.note = notes.save(slug, entry.id, note);
+        entry.persisted = true;
+      } catch {
+        entry.note = note;
+        entry.persisted = false;
+      }
+    }
+
+    input.addEventListener("input", () => {
+      states[selected].draft = input.value;
+      input.setCustomValidity("");
+      status.textContent = "";
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answer = input.value.trim();
+      if (!answer) {
+        input.setCustomValidity("Tahminini yaz.");
+        input.reportValidity();
+        return;
+      }
+      const entry = states[selected];
+      const savedAt = Date.now();
+      persist(entry, {
+        title: scene.title,
+        prompt: label,
+        condition: options[selected],
+        first: entry.note?.first || answer,
+        answer,
+        observation: "",
+        explanation: "",
+        savedAt,
+        trial: savedAt.toString(36) + "-" + Math.random().toString(36).slice(2),
+      });
+      entry.draft = null;
+      rewind();
+      show(
+        entry.persisted
+          ? "Tahminin defterine kaydedildi. Animasyonu oynat veya son adıma geç."
+          : "Tarayıcı kayda izin vermedi. Tahminini bu sayfada animasyonla karşılaştırabilirsin.",
+      );
+    });
+
+    function refresh(entry, index) {
+      let current;
+      try {
+        current = notes.read(slug, entry.id, true);
+      } catch {
+        return;
+      }
+      if (!current && !entry.persisted) return;
+      if (current?.trial === entry.note?.trial && current?.observation === entry.note?.observation) return;
+      const differentTrial = current?.trial !== entry.note?.trial;
+      entry.note = current;
+      entry.persisted = Boolean(current);
+      if (index === selected) {
+        if (differentTrial) rewind();
+        show();
+      }
+    }
+    window.addEventListener("storage", (event) => {
+      if (!event.key || event.key.startsWith("acelya-deney-tahmini-v1:" + slug + ":gorsel-"))
+        states.forEach(refresh);
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) states.forEach(refresh);
+    });
+
+    show();
+    return {
+      initial: selected,
+      initialPosition: states[selected].note?.observation ? 1 : 0,
+      select(index) {
+        selected = index;
+        const note = states[index].note;
+        if (note && !note.observation) rewind();
+        show();
+      },
+      finish() {
+        const entry = states[selected];
+        if (!entry.note || entry.note.observation || !results?.[selected]) return;
+        // Başka bir sekmede yeni deneme açıldıysa eski oynatım onun sonucunu yazamaz.
+        if (entry.persisted) {
+          try {
+            if (notes.read(slug, entry.id, true)?.trial !== entry.note.trial) {
+              refresh(entry, selected);
+              return;
+            }
+          } catch {
+            /* Depolama sonradan kapatılsa da eldeki tahmin karşılaştırılabilir. */
+          }
+        }
+        const observed = { ...entry.note, observation: results[selected] };
+        persist(entry, observed);
+        show(
+          entry.persisted
+            ? "Animasyon tamamlandı. Tahminin ve sonuç aşağıda, ayrıca defterinde."
+            : "Tahminin ve sonuç aşağıda. Tarayıcı bu karşılaştırmayı kalıcı olarak saklayamadı.",
+        );
+      },
+    };
+  }
+
   function mount(scene) {
     if (document.getElementById("gorsel-anlatim")) return;
     const host = document.createElement("acelya-sahne");
@@ -97,13 +252,20 @@
     const article = document.createElement("div");
     article.className = "exhibit";
     article.innerHTML = `<div class="heading"><span class="medium">Görsel anlatım</span><h2></h2><p></p></div>
+      <div class="scenarios"></div>
+      <form class="forecast"><label for="forecast-answer"></label>
+      <textarea id="forecast-answer" rows="2" required></textarea>
+      <div class="forecast-actions"><button type="submit">Tahminimi kaydet</button><a hidden>Defterimde aç</a></div>
+      <p role="status"></p></form>
       <div class="jacket"><div class="window"><div class="frame"><canvas role="img"></canvas></div></div>
       <div class="transport"><button type="button" class="play"><span class="symbol" aria-hidden="true"></span><span class="verb"></span></button>
       <input type="range" class="time" min="0" max="1000" step="1" value="0" aria-label="Anlatımın ilerleyişi">
       <label class="rate">Hız <select aria-label="Oynatma hızı"></select></label>
       <button class="zoom" type="button" aria-pressed="false">Büyüt</button></div></div>
-      <div class="scenarios"></div><div class="chapters" role="group" aria-label="Anlatım adımları"></div>
-      <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div>`;
+      <div class="chapters" role="group" aria-label="Anlatım adımları"></div>
+      <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div>
+      <section class="forecast-review" aria-labelledby="forecast-heading" hidden><h3 id="forecast-heading"></h3>
+      <dl><div><dt>Tahminim</dt><dd class="own"></dd></div><div><dt>Animasyondaki sonuç</dt><dd class="observed"></dd></div></dl></section>`;
     shadow.append(article);
     const find = (s) => article.querySelector(s);
     find("h2").textContent = scene.title;
@@ -121,9 +283,8 @@
       playing = false,
       frame = 0,
       last = 0,
-      chapter = -1,
-      visible = false,
-      hasStarted = false;
+      chapter = -1;
+    let prediction;
     const speed = find(".rate select");
     let rate = preferredRate();
     for (const value of rates) {
@@ -145,7 +306,6 @@
       btn.type = "button";
       btn.textContent = s.title;
       btn.addEventListener("click", () => {
-        hasStarted = true;
         stop();
         seek(i === scene.steps.length - 1 ? 1 : (i + 0.45) / scene.steps.length);
         state();
@@ -167,6 +327,7 @@
         radio.checked = i === 0;
         radio.addEventListener("change", () => {
           g.choice = i;
+          prediction?.select(i);
           updateCaption();
           if (resultList)
             [...resultList.children].forEach((row, j) => {
@@ -197,9 +358,27 @@
           resultList.append(row);
         });
         details.append(summary, resultList);
-        find(".scenarios").append(details);
+        article.append(details);
       }
     }
+    // Çevrimdışı bir derste önceki sürümün çizim paketi hâlâ saklı olabilir.
+    if (scene.choices?.results) {
+      prediction = predictionPanel(article, scene, () => {
+        stop();
+        seek(0);
+        state();
+      });
+      g.choice = prediction.initial;
+      const radios = find(".scenarios").querySelectorAll("input");
+      radios[g.choice].checked = true;
+      if (g.choice !== 0) {
+        const rows = article.querySelectorAll(".comparison dl > div");
+        rows.forEach((row, index) => {
+          row.classList.toggle("selected", index === g.choice);
+          row.setAttribute("aria-current", String(index === g.choice));
+        });
+      }
+    } else find(".forecast").hidden = true;
     function paint() {
       const width = surface.getBoundingClientRect().width;
       if (!width) return;
@@ -225,13 +404,14 @@
       const text = scene.choices?.captions?.[g.choice]?.[chapter] || step.text;
       find(".caption p").textContent = text;
       const condition = scene.choices?.options[g.choice];
-      const outcome = chapter === scene.steps.length - 1 && scene.choices?.results?.[g.choice];
+      const outcome = position === 1 && scene.choices?.results?.[g.choice];
       surface.setAttribute(
         "aria-label",
         [scene.title, condition, step.title, text, outcome].filter(Boolean).join(". "),
       );
     }
     function seek(value) {
+      const wasAtEnd = position === 1;
       position = clamp(value);
       rail.value = Math.round(position * 1000);
       const index = Math.min(scene.steps.length - 1, Math.floor(position * scene.steps.length));
@@ -239,10 +419,11 @@
         chapter = index;
         stepButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
         updateCaption();
-      }
+      } else if (wasAtEnd !== (position === 1)) updateCaption();
       rail.setAttribute("aria-valuetext", scene.steps[index].title + " · %" + Math.round(position * 100));
       rail.style.setProperty("--progress", position * 100 + "%");
       paint();
+      if (position === 1) prediction?.finish();
     }
     function state() {
       const label = playing ? "Duraklat" : position >= 1 ? "Yeniden oynat" : "Oynat";
@@ -274,7 +455,6 @@
     function start() {
       if (playing) return;
       if (position >= 1) seek(0);
-      hasStarted = true;
       playing = true;
       last = 0;
       state();
@@ -282,7 +462,6 @@
     }
     play.addEventListener("click", () => (playing ? stop() : start()));
     rail.addEventListener("input", () => {
-      hasStarted = true;
       stop();
       seek(Number(rail.value) / 1000);
       state();
@@ -299,6 +478,10 @@
       paint();
     });
     // Oyunların belge düzeyindeki kısayolları, oynatıcı odaktayken çalışmamalı.
+    // Yazarken dersin oyun kısayolları harfleri ve boşlukları tüketmesin.
+    for (const kind of ["keydown", "keypress", "keyup"]) {
+      find("textarea").addEventListener(kind, (event) => event.stopPropagation());
+    }
     shadow.addEventListener("keydown", (e) => {
       if ([" ", "Enter", "Home", "End", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
         e.stopPropagation();
@@ -310,11 +493,7 @@
     new ResizeObserver(paint).observe(surface);
     new IntersectionObserver(
       ([entry]) => {
-        visible = entry.isIntersecting;
-        if (!visible) stop();
-        else if (!hasStarted && !reduce.matches && !document.hidden) {
-          start();
-        }
+        if (!entry.isIntersecting) stop();
       },
       { threshold: 0.18 },
     ).observe(surface);
@@ -325,7 +504,7 @@
       if (reduce.matches) stop();
     });
     style.addEventListener("load", paint);
-    seek(0);
+    seek(prediction?.initialPosition || 0);
     state();
     host.dataset.ready = "true";
     if (location.hash === "#gorsel-anlatim")

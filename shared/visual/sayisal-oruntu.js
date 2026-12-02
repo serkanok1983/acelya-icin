@@ -98,7 +98,14 @@
       ink(g, 574, 279, "z ≈ " + F(val, 3), 21);
       note(g, "Sol · c düzlemi      Sağ · yörünge", "c = " + F(c));
     },
-    ["Parametre", "−1", "0,5"],
+    {
+      label: "Parametre",
+      options: ["−1", "0,5"],
+      results: [
+        "Sıfırın karesine −1 eklenince −1, sonraki adımda yeniden 0 elde edilir. İşaret iki nokta arasında döner ve yörünge sınırlı kalır.",
+        "Sıfırdan başlayan işaret beşinci adımda yaklaşık 3,153’e gelir. Kaçış eşiği olan 2’yi aşması bu parametrenin Mandelbrot kümesinin dışında kaldığını gösterir.",
+      ],
+    },
   );
   define(
     book,
@@ -134,7 +141,14 @@
       ink(g, 574, 285, "z ≈ " + F(val, 2), 22);
       note(g, "Parametre c = −1", "Başlangıç · " + F(z));
     },
-    ["İlk nokta", "0", "1,8"],
+    {
+      label: "İlk nokta",
+      options: ["0", "1,8"],
+      results: [
+        "Sıfırdan başlayan işaret −1’e geçer ve sonraki adımda sıfıra döner. İki noktalı yörünge sınırlıdır.",
+        "1,8’den başlayan işaret ilk adımda 2,24’e, ikincide yaklaşık 4,018’e ulaşır. Başlangıç noktası dolu Julia kümesinin dışındadır.",
+      ],
+    },
   );
   function koch(p) {
     let out = [];
@@ -275,7 +289,14 @@
       ink(g, 625, 181, n + " × " + n, 26, C.sun);
       note(g, "Bir yürüyüş, dört bağlı kopya", p.length + " hücre");
     },
-    ["Izgara", "8 × 8", "32 × 32"],
+    {
+      label: "Izgara",
+      options: ["8 × 8", "32 × 32"],
+      results: [
+        "İz dört bölgeyi birbirine bağlar. Son karede 8 × 8 ızgaranın 64 hücre merkezinden birer kez geçmiştir.",
+        "Aynı karede 32 × 32 ızgaranın 1.024 hücre merkezi ziyaret edilir. Sıklaşan yol, bölgelerin arasında yine komşu hücrelerden geçer.",
+      ],
+    },
   );
   const fernSets = new Map();
   let drawnFern,
@@ -723,7 +744,14 @@
       token(g, ...p, C.white, 6);
       note(g, "Yatay ve düşey konumun kesişimi", "Frekans oranı · " + a + " / " + b);
     },
-    ["Frekanslar", "2 ve 3", "3 ve 4"],
+    {
+      label: "Frekanslar",
+      options: ["2 ve 3", "3 ve 4"],
+      results: [
+        "Yatay işaret iki, düşey işaret üç tam salınım yapar. İkisi birlikte başlangıca döndüğünde çizgi kapanır.",
+        "Yatay işaret üç, düşey işaret dört tam salınım yapar. Ortak sürenin sonunda daha çok kıvrım taşıyan kapalı bir iz oluşur.",
+      ],
+    },
   );
   window.AcelyaScenes.register(book);
 })();

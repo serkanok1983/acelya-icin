@@ -459,7 +459,14 @@
       p.text(660, 294, "Okul", 18);
       p.text(400, 351, p.choice ? "Yakın geçit • 524 adım birimi" : "Kuzey geçidi • 860 adım birimi", 22);
     },
-    { label: "Yaya bağlantısı", options: ["Mevcut köprü", "Yakın köprü açık"] },
+    {
+      label: "Yaya bağlantısı",
+      options: ["Mevcut köprü", "Yakın köprü açık"],
+      results: [
+        "Yaya kuzey geçidine çıkıp karşı kıyıda güneye iner. Okula kadar toplam 860 adım birimi yürür.",
+        "Yakın köprü açılınca yaya okula doğrudan ulaşır. Rota 524 adım birimine iner ve 336 birim kısalır.",
+      ],
+    },
   );
   add(
     "levha-tektonigi",
@@ -757,7 +764,14 @@
       }
       p.text(400, 342, "Yıldız ışığındaki kayıp  %" + fmt((100 * area) / (Math.PI * R * R), 2), 22);
     },
-    { label: "Gezegen / yıldız yarıçapı", options: ["0,1", "0,2"] },
+    {
+      label: "Gezegen / yıldız yarıçapı",
+      options: ["0,1", "0,2"],
+      results: [
+        "Gezegen yıldız diskinin içindeyken ışığın %1’i kesilir. Geçiş tamamlanınca parlaklık başlangıç düzeyine döner.",
+        "Yarıçap oranı iki katına çıkınca örtülen alan dört katına çıkar. Işık eğrisindeki çukurun derinliği %4 olur.",
+      ],
+    },
   );
   add(
     "takimyildiz-haritasi",
