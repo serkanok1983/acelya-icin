@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import vm from "node:vm";
+import { catalogAsset } from "./lib/catalog-asset.mjs";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname);
 const CHECK = process.argv.includes("--check");
@@ -85,14 +86,25 @@ const body = `/**
 window.ACELYA_CATALOG = ${JSON.stringify(catalog, null, 2)};
 `;
 
-const current = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
-if (current === body) {
-  console.log(`catalog.js güncel (${Object.keys(catalog).length} kayıt)`);
-  process.exit(0);
+const asset = catalogAsset(body);
+const outputs = new Map([[OUT, body]]);
+for (const file of ["index.html", "defterim.html", "onsart.html", "ogrenme-yollari.html", "shared/app.js"]) {
+  const path = join(ROOT, file);
+  const source = readFileSync(path, "utf8");
+  const reference = /"shared\/catalog\.js(?:\?v=[a-f0-9]+)?"/g;
+  if (!source.match(reference)) throw new Error(file + ": katalog bağlantısı bulunamadı");
+  outputs.set(path, source.replace(reference, JSON.stringify(asset)));
 }
-if (CHECK) {
-  console.log("catalog.js güncel değil; node scripts/build-catalog.mjs çalıştır");
-  process.exit(1);
+
+let changed = false;
+for (const [path, contents] of outputs) {
+  if (existsSync(path) && readFileSync(path, "utf8") === contents) continue;
+  changed = true;
+  if (CHECK) {
+    console.error(path + " güncel değil. node scripts/build-catalog.mjs çalıştır.");
+    process.exitCode = 1;
+  } else {
+    writeFileSync(path, contents);
+  }
 }
-writeFileSync(OUT, body);
-console.log(`catalog.js yazıldı (${Object.keys(catalog).length} kayıt)`);
+if (!process.exitCode) console.log(`Katalog ve bağlantıları ${changed ? "güncellendi" : "güncel"} (${Object.keys(catalog).length} kayıt).`);

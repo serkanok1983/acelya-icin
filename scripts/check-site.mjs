@@ -336,7 +336,7 @@ for (const p of pages) {
 /* ── Service worker listesi ── */
 if (existsSync(join(ROOT, "sw.js"))) {
   const sw = readFileSync(join(ROOT, "sw.js"), "utf8");
-  for (const m of sw.matchAll(/"([a-z0-9+\/._-]+\.(?:html|js|css|m4a|png|svg|json))"/gi)) {
+  for (const m of sw.matchAll(/"([a-z0-9+\/._-]+\.(?:html|js|css|m4a|png|svg|json))(?:\?v=[a-f0-9]+)?"/gi)) {
     if (!existsSync(join(ROOT, m[1]))) err(`sw.js: listede olmayan dosya ${m[1]}`);
   }
 }

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { chromium } from "playwright";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -16,6 +17,7 @@ const contentTypes = { ".html": "text/html; charset=utf-8", ".js": "text/javascr
 const baseOption = process.argv.indexOf("--base");
 const requests = [];
 const prefix = "/atlas/";
+const previousCache = "acelya:" + prefix + ":previous-static";
 let server;
 let base;
 if (baseOption !== -1) {
@@ -26,6 +28,19 @@ if (baseOption !== -1) {
     requests.push(pathname);
     if (pathname === prefix + "fixture.html") {
       res.writeHead(200, { "content-type": "text/html" }).end("<title>Önbellek hazırlığı</title>");
+      return;
+    }
+    if (pathname === prefix + "previous-worker.js") {
+      // Önceki ana sayfa ağı, çekirdek katalog ise eskiden saklanmış tam URL'yi kullanıyordu.
+      res.writeHead(200, { "content-type": "text/javascript" }).end(`
+        self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+        self.addEventListener("fetch", event => {
+          if (new URL(event.request.url).pathname.endsWith("/shared/catalog.js")) {
+            event.respondWith(caches.match(event.request, { cacheName: ${JSON.stringify(previousCache)} })
+              .then(hit => hit || fetch(event.request)));
+          }
+        });
+      `);
       return;
     }
     if (!pathname.startsWith(prefix)) { res.writeHead(404).end(); return; }
@@ -47,6 +62,68 @@ const waitForCache = (page, urls) => page.waitForFunction(async (paths) => {
   const matches = await Promise.all(paths.map((path) => caches.match(path)));
   return matches.every(Boolean);
 }, urls);
+
+async function checkCatalogUpgrade(browser) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(readFileSync(resolve(root, "shared/catalog.js"), "utf8"), sandbox);
+  const catalog = sandbox.window.ACELYA_CATALOG;
+  const rounds = JSON.parse(readFileSync(resolve(root, "scripts/expansion-rounds.json"), "utf8"));
+  const additions = new Set(rounds.flatMap(round => round.lessons));
+  const previous = Object.fromEntries(Object.entries(catalog).filter(([slug]) => !additions.has(slug)));
+  const context = await browser.newContext({ serviceWorkers: "allow" });
+  try {
+    const page = await context.newPage();
+    await page.goto(url("fixture.html"));
+    await page.evaluate(async ({ data, cacheName }) => {
+      const cache = await caches.open(cacheName);
+      await cache.put("shared/catalog.js", new Response("window.ACELYA_CATALOG = " + JSON.stringify(data), {
+        headers: { "Content-Type": "text/javascript" }
+      }));
+      await navigator.serviceWorker.register("previous-worker.js");
+      await navigator.serviceWorker.ready;
+    }, { data: previous, cacheName: previousCache });
+    await waitForController(page);
+    await page.addScriptTag({ url: url("shared/catalog.js") });
+    assert.equal(await page.evaluate(() => Object.keys(window.ACELYA_CATALOG).length), Object.keys(previous).length);
+    assert.equal(await page.evaluate(() => !!window.ACELYA_CATALOG["ayni-ortalama-farkli-yayilim"]), false);
+
+    for (const offline of [false, true]) {
+      if (offline) {
+        await page.waitForFunction(worker => navigator.serviceWorker.controller?.scriptURL === worker, url("sw.js"));
+        await context.setOffline(true);
+      }
+      await page.goto(url("index.html"));
+      const cards = page.locator('#menuBody .menu-card[href$=".html"]');
+      await cards.first().waitFor();
+      const rendered = await cards.evaluateAll(links => links.map(a => {
+        const read = selector => {
+          const span = a.querySelector(selector);
+          return span?.checkVisibility() ? span.innerText : "";
+        };
+        return [a.getAttribute("href").slice(0, -5), read(".menu-card-teaser"), read(".menu-card-meta")];
+      }));
+      assert.equal(rendered.length, Object.keys(catalog).length, "Ana sayfada bütün dersler gösterilmeli");
+      assert.equal(new Set(rendered.map(([slug]) => slug)).size, rendered.length, "Her dersin tek kartı olmalı");
+      for (const [slug, teaser, meta] of rendered) {
+        const info = catalog[slug];
+        assert.equal(teaser, info.tagline, slug + " · kart açıklaması");
+        assert(meta.includes(info.level) && meta.includes("~" + info.minutes + " dk"), slug + " · düzey ve süre");
+      }
+      await page.getByRole("searchbox").fill("Evren varyansı");
+      await page.locator('a[href="ayni-ortalama-farkli-yayilim.html#kavram-Evren-varyans%C4%B1"]').waitFor();
+      await page.getByRole("searchbox").press("Escape");
+    }
+    // Güncellemeyi görmeden açılan bir ders, düz katalog adresini çevrimdışıyken de isteyebilir.
+    await page.evaluate(() => { delete window.ACELYA_CATALOG; });
+    await page.addScriptTag({ url: url("shared/catalog.js") });
+    assert.equal(await page.evaluate(() => Object.keys(window.ACELYA_CATALOG).length), Object.keys(catalog).length,
+      "Eski istemci güncel kataloğu düz adresten çevrimdışı da yükleyebilmeli");
+    console.log(Object.keys(previous).length + " derslik önbellekten " + Object.keys(catalog).length
+      + " karta geçiş: açıklama, düzey, süre, sözlük araması ve çevrimdışı açılış PASS.");
+  } finally {
+    await context.close();
+  }
+}
 
 let browser;
 try {
@@ -151,6 +228,7 @@ try {
   await lesson.locator("#kesif-defteri").waitFor();
   assert(await lesson.getByLabel("Film", { exact: true }).isVisible(), "ilk doğrudan ziyaretin atölyesi çevrimdışı açılır");
   await direct.close();
+  if (server) await checkCatalogUpgrade(browser);
   console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, defter ve atölye kaynakları.");
 } finally {
   await browser?.close();

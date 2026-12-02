@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
+import { catalogAsset } from "./lib/catalog-asset.mjs";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname);
 const CHECK = process.argv.includes("--check");
@@ -29,7 +30,7 @@ const all = [...pages, ...shared, ...digests, ...media, ...caseImages];
 const core = [
   "index.html", "404.html", "ogrenme-yollari.html", "onsart.html", "defterim.html",
   "shared/notebook.js", "shared/notebook.css",
-  "shared/app.js", "shared/catalog.js", "shared/digest.css", "shared/digest.js",
+  "shared/app.js", catalogAsset(readFileSync(join(ROOT, "shared/catalog.js"))), "shared/digest.css", "shared/digest.js",
   "shared/icons.js", "shared/theme.css", "shared/workshop-response.js", "shared/yollar-view.js", "shared/yollar.css", "shared/yollar.js",
   "manifest.json", "favicon.svg", "favicon-32.png", "apple-touch-icon.png",
 ];

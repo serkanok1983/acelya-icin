@@ -8,7 +8,7 @@
  */
 
 // --- generated:version ---
-const VERSION = "acelya-9613b24fce";
+const VERSION = "acelya-ac9978a8c3";
 // --- end:version ---
 
 // --- generated:core ---
@@ -21,7 +21,7 @@ const CORE = [
   "shared/notebook.js",
   "shared/notebook.css",
   "shared/app.js",
-  "shared/catalog.js",
+  "shared/catalog.js?v=93bf1431d6e1ea8c",
   "shared/digest.css",
   "shared/digest.js",
   "shared/icons.js",
@@ -43,6 +43,7 @@ const STATIC_CACHE = CACHE_PREFIX + VERSION + "-static";
 const VISITED_CACHE = CACHE_PREFIX + "visited";
 const RUNTIME_CACHE = CACHE_PREFIX + "runtime";
 const CORE_URLS = new Set(CORE.map((file) => new URL(file, SCOPE).href));
+const CATALOG = new URL(CORE.find(file => file.startsWith("shared/catalog.js?")), SCOPE);
 const HOME = new URL("index.html", SCOPE).href;
 const DIGEST_CSS = new URL("shared/digest.css", SCOPE).pathname;
 const CDN_HOSTS = new Set(["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "www.gstatic.com", "fonts.gstatic.com", "unpkg.com"]);
@@ -83,7 +84,7 @@ async function findLegacyCache() {
 
 async function cachedResponse(request, cacheName, navigation = false) {
   const url = new URL(request.url);
-  const options = { ignoreSearch: inScope(url) };
+  const options = { ignoreSearch: inScope(url) && !(url.pathname === CATALOG.pathname && url.search) };
   const current = await caches.match(request, { cacheName, ...options });
   if (current) return current;
 
@@ -124,8 +125,7 @@ async function networkFirst(event, cacheName, { navigation = false, stylesheet =
   return new Response("", { status: 503, headers: stylesheet ? { "Content-Type": "text/css; charset=utf-8" } : {} });
 }
 
-async function cacheFirst(event, cacheName) {
-  const { request } = event;
+async function cacheFirst(event, cacheName, request = event.request) {
   const cached = await caches.match(request, { cacheName });
   if (cached) return cached;
   try {
@@ -143,12 +143,15 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (inScope(url)) {
-    const isCore = CORE_URLS.has(url.origin + url.pathname);
+    const isCore = CORE_URLS.has(url.href) || CORE_URLS.has(url.origin + url.pathname);
     const navigation = request.mode === "navigate" || request.headers.get("Accept")?.includes("text/html");
     if (navigation) {
       event.respondWith(networkFirst(event, isCore ? STATIC_CACHE : VISITED_CACHE, { navigation: true }));
     } else if (url.pathname === DIGEST_CSS) {
       event.respondWith(networkFirst(event, STATIC_CACHE, { stylesheet: true }));
+    } else if (url.pathname === CATALOG.pathname && !url.search) {
+      // Daha önce açılmış derslerin sürümsüz isteğini etkin kabuğun kataloğuna bağla.
+      event.respondWith(cacheFirst(event, STATIC_CACHE, new Request(CATALOG)));
     } else if (isCore) {
       event.respondWith(cacheFirst(event, STATIC_CACHE));
     } else {
