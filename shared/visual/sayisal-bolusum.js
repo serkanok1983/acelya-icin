@@ -97,7 +97,7 @@
       ],
     ],
     (g, t) => {
-      const av = 40 + 40 * prog(t),
+      const av = 40 + (g.choice ? 60 : 40) * prog(t),
         vs = [av, 80, 120, 160];
       vs.forEach((v, i) => {
         const x = 100 + 155 * i;
@@ -122,7 +122,27 @@
       });
       dash(g, 40, 178, 708, 178, C.white);
       ink(g, 749, 184, "100", 20, C.white);
-      note(g, "Eşik altında 2 hane", "Ortalama açık  %" + F((120 - av) / 4, 1));
+      note(
+        g,
+        "Eşik altında " + vs.filter((v) => v < 100).length + " hane",
+        "Ortalama açık  %" + F((120 - av) / 4, 1),
+      );
+    },
+    {
+      label: "A hanesine gelir desteği",
+      options: ["40 birim", "60 birim"],
+      results: [
+        "A’nın geliri 80 olur. Eşiğin altında iki hane kalır ve dört hanenin ortalama göreli açığı %10’a iner.",
+        "A’nın geliri tam 100’e ulaşır. Açığı kalan tek hane B’dir. Ortalama göreli açık %5 olur.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          null,
+          "A tam 100’e ulaşınca sınırın altında yalnız B kalır. B’nin 20 birimlik açığı dört haneye yayıldığında ortalama göreli açık %5 olur.",
+        ],
+      ],
     },
   );
   add(
@@ -144,6 +164,7 @@
       ],
     ],
     (g, t) => {
+      const weight = g.choice ? 0.5 : 0.3;
       const q = prog(t) * 2,
         n = (q > 0.08 ? 1 : 0) + (q > 1.08 ? 1 : 0);
       g.ctx.save();
@@ -154,11 +175,11 @@
       [
         [164, 108, 1],
         [357, 108, 0.5],
-        [168, 278, 0.3],
-        [355, 278, 0.3],
+        [168, 278, weight],
+        [355, 278, weight],
       ].forEach(([x, y, weight], i) => {
         if (i < 2 || i < 2 + n) {
-          const sc = i < 2 ? 1.8 : Math.min(1.4, (q - (i - 2)) * 3);
+          const sc = i < 2 ? 1.8 : Math.min(g.choice ? 1.8 : 1.4, (q - (i - 2)) * 3);
           person(g, x, y, i < 2 ? C.sky : C.ice, sc);
           ink(g, x, y + 43, F(weight), 19);
         }
@@ -167,8 +188,24 @@
       ink(g, 588, 113, "Kişi başına", 22, C.dim);
       ink(g, 588, 163, F(4200 / (2 + n), 0), 39, C.sky);
       ink(g, 588, 229, "Eşdeğer gelir", 22, C.dim);
-      ink(g, 588, 279, F(4200 / (1.5 + 0.3 * n), 0), 39, C.ice);
-      note(g, "Hane geliri sabit", n + " çocuk");
+      ink(g, 588, 279, F(4200 / (1.5 + weight * n), 0), 39, C.ice);
+      note(g, "Hane geliri sabit", n + " yeni üye");
+    },
+    {
+      label: "Sofraya katılan iki kişinin yaşı",
+      options: ["14 yaşından küçük", "14 yaş ve üzeri"],
+      results: [
+        "İki yetişkin ve iki küçük çocuk 2,1 tüketim birimidir. 4.200 birim gelir, kişi başına 1.050 ve eşdeğer kişi başına 2.000 eder.",
+        "14 yaş ve üzerindeki iki yeni üye için katsayı 0,5’tir. Aynı dört kişi bu kez 2,5 tüketim birimi eder ve eşdeğer gelir 1.680’e iner.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "Bu iki üyenin her biri 14 yaş veya üzerindedir. Kişi sayısı birer, tüketim birimi 0,5’er artar.",
+          "Kişi sayısı dört, tüketim birimi 2,5 olur. 4.200 / 2,5 = 1.680.",
+        ],
+      ],
     },
   );
   add(
@@ -193,7 +230,7 @@
       const price = 2 + 2 * prog(t);
       [
         [185, 10],
-        [585, 5],
+        [585, g.choice ? 15 : 5],
       ].forEach(([x, num], j) => {
         g.path(
           [
@@ -218,12 +255,34 @@
           g,
           x,
           319,
-          "Endeks  " + F(j ? (100 * (5 * price + 60)) / 70 : (100 * (10 * price + 40)) / 60, 1),
+          "Endeks  " +
+            F(
+              j
+                ? (100 * (num * price + (20 - num) * 4)) / (num * 2 + (20 - num) * 4)
+                : (100 * (10 * price + 40)) / 60,
+              1,
+            ),
           22,
           C.sun,
         );
       });
       note(g, "İlk ürünün fiyatı  " + F(price, 1), "Baz dönem = 100");
+    },
+    {
+      label: "Güncel sepette ilk üründen kaç tane var?",
+      options: ["5 birim", "15 birim"],
+      results: [
+        "İlk ürün pahalılaştığında baz sepet endeksi 133,3 olur. Güncel sepette bu üründen beş tane olduğu için Paasche endeksi yalnızca 114,3’e çıkar.",
+        "Güncel sepetin 15 birimi pahalılaşan üründür. Paasche endeksi 160’a ulaşır ve baz sepetin 133,3 değerini aşar.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "Sağ sepette birinci üründen on beş, ikinciden beş tane var. İlk ürünün fiyatı bu sepeti baz sepetten daha çok etkiler.",
+          "Güncel sepet eski fiyatlarla 50, yeni fiyatlarla 80 tutar. 80 / 50 × 100 = 160.",
+        ],
+      ],
     },
   );
   add(
@@ -247,7 +306,7 @@
     (g, t) => {
       const u = prog(t);
       for (let i = 0; i < 100; i++) {
-        const drop = i >= 98;
+        const drop = i >= (g.choice ? 92 : 98);
         let x = 74 + (i % 20) * 32,
           y = 93 + Math.floor(i / 20) * 37;
         if (drop) {
@@ -260,7 +319,23 @@
         let x = 74 + i * 32;
         g.rect(L(x + 180, x, u), L(322, 279, u), 23, 23, C.ice);
       }
-      note(g, "60 × %10 = +6", "40 × (−%5) = −2");
+      note(g, "60 × %10 = +6", g.choice ? "40 × (−%20) = −8" : "40 × (−%5) = −2");
+    },
+    {
+      label: "İkinci atölyedeki üretim kaybı",
+      options: ["%5", "%20"],
+      results: [
+        "İkinci atölyeden iki parça eksilirken birinci atölye altı parça ekler. Toplam üretim 104 olur.",
+        "İkinci atölyeden sekiz parça eksilir. Birinci atölye altı parça eklese de toplam üretim 98’e düşer.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "İkinci atölyenin kırk parçasından sekizi ayrılır. Birinci atölyede yine altı parça eklenir.",
+          "Başlangıçtaki yüz parçadan iki parça eksildi. Alt grupların katkıları +6 ve −8 yüzde puandır.",
+        ],
+      ],
     },
   );
   add(
@@ -283,7 +358,8 @@
     ],
     (g, t) => {
       const ex = 90 + 60 * prog(t),
-        r = ex / 120;
+        imports = g.choice ? 150 : 120,
+        r = ex / imports;
       function crate(x, y, w, h, col) {
         g.rect(x, y, w, h, "#37372e", col, 3);
         g.line(x + 5, y + 5, x + w - 5, y + h - 5, col, 3);
@@ -292,7 +368,7 @@
       crate(91, 132, 139, 100, C.sun);
       ink(g, 160, 108, "İhracat", 25);
       arrow(g, 258, 184, 394, 184, C.dim, 4);
-      ink(g, 330, 156, F(ex, 0) + " / 120", 19);
+      ink(g, 330, 156, F(ex, 0) + " / " + imports, 19);
       g.ctx.save();
       g.ctx.beginPath();
       g.ctx.rect(421, 122, 144 * r, 132);
@@ -302,34 +378,77 @@
       g.ctx.restore();
       dash(g, 565, 100, 565, 270, C.dim);
       ink(g, 559, 302, "Baz dönemdeki karşılık", 18, C.dim);
-      note(g, "İthalat fiyat endeksi 120", "Dış ticaret haddi  " + F(100 * r, 1));
+      note(g, "İthalat fiyat endeksi " + imports, "Dış ticaret haddi  " + F(100 * r, 1));
+    },
+    {
+      label: "İthalat fiyat endeksi",
+      options: ["120", "150"],
+      results: [
+        "İhracat endeksi 150 olduğunda bir sandığın ithalat karşılığı baz dönemin 1,25 katına çıkar.",
+        "Her iki fiyat endeksi de 150 olunca ihracatın ithalat karşılığı baz dönemdeki düzeye döner.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "İthalat fiyat endeksi bu kez 150. İhracat fiyatı aynı yolu izlerken sandığın ithalat karşılığını izle.",
+          "150 / 150 = 1. Çizimdeki sandık, baz dönem işaretiyle tam örtüşür.",
+        ],
+      ],
     },
   );
   add(
     "isgucune-katilim",
-    "Bir kişi iş aramaya başladığında",
-    "Yüz kişilik toplulukta iş bulmadan iş aramaya başlayanların rengini değiştir. Üç oranın payı ve paydası aynı şekilde davranmıyor.",
+    "On kişi işgücüne katılırsa",
+    "Yüz kişilik toplulukta işgücü dışından katılanların rengini değiştir. Üç oranın payı ve paydası aynı şekilde davranmıyor.",
     [
       [
         "Üç durumu ayır",
         "60 çalışan, 10 iş arayan ve işgücü dışında 30 kişi var. İşgücü ilk iki grubun toplamıdır.",
       ],
-      ["Aramaya başla", "On kişi işgücü dışından iş arayan gruba geçiyor. Çalışanların sayısı aynı kalıyor."],
+      [
+        "Katılanları izle",
+        "On kişi işgücü dışından iş arayan gruba geçiyor. Çalışanların sayısı aynı kalıyor.",
+      ],
       [
         "Paydaları değiştir",
-        "Katılım 70’ten %80’e çıkar. İşsizlik oranı yeni durumda 20 / 80 = %25’tir. İstihdam oranı yine %60’tır.",
+        "Katılım %70’ten %80’e çıkar. İşsizlik oranı yeni durumda 20 / 80 = %25’tir. İstihdam oranı yine %60’tır.",
       ],
     ],
     (g, t) => {
       const n = Math.round(10 * prog(t));
+      const workers = 60 + (g.choice ? n : 0),
+        seeking = 70 + n - workers;
       for (let i = 0; i < 100; i++) {
         const x = 58 + (i % 20) * 35,
           y = 106 + Math.floor(i / 20) * 38;
-        person(g, x, y, i < 60 ? C.ice : i < 70 + n ? C.sun : "#536773", 0.85);
+        person(
+          g,
+          x,
+          y,
+          i < 60 || (g.choice && i >= 70 && i < 70 + n) ? C.ice : i < 70 + n ? C.sun : "#536773",
+          0.85,
+        );
       }
-      ink(g, 197, 55, "Çalışan 60", 23, C.ice);
-      ink(g, 518, 55, "İş arayan " + (10 + n), 23, C.sun);
-      note(g, "İşgücü  " + (70 + n) + " / 100", "İşsizlik  %" + F((100 * (10 + n)) / (70 + n), 1));
+      ink(g, 197, 55, "Çalışan " + workers, 23, C.ice);
+      ink(g, 518, 55, "İş arayan " + seeking, 23, C.sun);
+      note(g, "İşgücü  " + (70 + n) + " / 100", "İşsizlik  %" + F((100 * seeking) / (70 + n), 1));
+    },
+    {
+      label: "İşgücüne katılan on kişi",
+      options: ["İş aramaya başlıyor", "İşte çalışmaya başlıyor"],
+      results: [
+        "İşgücü 80 kişiye çıkar. İş arayan 20 kişi olduğundan işsizlik oranı %25, istihdam oranı %60 olur.",
+        "Yeni gelenlerin hepsi çalışır. İşgücü yine 80 kişi olur ama iş arayan 10 kişi kalır. İşsizlik %12,5, istihdam %70 olur.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "İşgücü dışında kalan on kişi doğrudan çalışan gruba geçiyor. İş arayan on kişinin durumunu izle.",
+          "Katılım yine %80 olur. Çalışan 70 kişiye çıkarken iş arayan 10 kişinin işgücü içindeki payı %12,5’e iner.",
+        ],
+      ],
     },
   );
   add(
@@ -351,11 +470,12 @@
       ],
     ],
     (g, t) => {
-      const vals = [80, 20, 5, 1.25];
+      const share = g.choice ? 0.5 : 0.25;
+      const vals = Array.from({ length: 4 }, (_, i) => 80 * share ** i);
       for (let i = 0; i < 4; i++) {
         const x = 102 + i * 192,
           y = 160 + (i % 2) * 66,
-          r = 52 / Math.pow(1.3, i);
+          r = 14 + 38 * Math.sqrt(vals[i] / 80);
         node(g, x, y, r, F(vals[i]), [C.ice, C.sun, C.sky, C.red][i]);
         if (i < 3) {
           const X = x + 192,
@@ -365,7 +485,23 @@
           token(g, L(x + r + 5, X - r + 2, u), L(y, Y, u), C.sun, 6);
         }
       }
-      note(g, "Her ok  × ¼", "80 + 20 + 5 + 1,25 + …");
+      note(g, g.choice ? "Her ok  × ½" : "Her ok  × ¼", vals.map((v) => F(v)).join(" + ") + " + …");
+    },
+    {
+      label: "Üretimdeki ara girdi katsayısı",
+      options: ["Dörtte bir", "Yarı"],
+      results: [
+        "Nihai talep 80’dir. Atölye üretimin dörtte birini kendisi kullanırsa toplam üretim 80 / 0,75 ≈ 106,67 olur.",
+        "Her yeni tur öncekinin yarısı kadardır. 80 + 40 + 20 + 10 + … toplamı 160’tır. Bunun 80’i iç kullanıma gider.",
+      ],
+      captions: [
+        null,
+        [
+          "Dışarı teslim edilecek ürün sayısı yine 80. Bu kez üretilen her iki birim için bir birim ara girdi gerekiyor.",
+          "Turkuaz 80’den sonra 40, 20 ve 10 gelir. Dairelerdeki değerleri ikinci koşulla karşılaştır.",
+          "Toplam gereksinim 80 / (1 − 0,5) = 160 birimdir.",
+        ],
+      ],
     },
   );
   add(
@@ -388,8 +524,8 @@
     ],
     (g, t) => {
       [
-        [110, [60, 20], ["A", "B"]],
-        [240, [40, 40], ["B", "A"]],
+        [110, [60, g.choice ? 40 : 20], ["A", "B"]],
+        [240, [40, g.choice ? 60 : 40], ["B", "A"]],
       ].forEach(([y, arr, names], j) => {
         ink(g, 42, y + 27, names.join("→"), 22, C.white, "left");
         let x = 160;
@@ -401,7 +537,27 @@
           x += v * 6;
         });
       });
-      note(g, "Ortak depo 80 birim", "A  50   ·   B  30");
+      note(
+        g,
+        g.choice ? "Ortak depo 100 birim" : "Ortak depo 80 birim",
+        g.choice ? "A  60   ·   B  40" : "A  50   ·   B  30",
+      );
+    },
+    {
+      label: "İki üye için ortak depo maliyeti",
+      options: ["80 birim", "100 birim"],
+      results: [
+        "Birlikte çalışmanın 20 birimlik tasarrufu eşit paylaşılır. A 50, B 30 öder.",
+        "Ortak maliyet tek başlarına ödeyecekleri 60 + 40’a eşittir. Sıra hiçbir üyenin ek maliyetini değiştirmez. A 60, B 40 öder.",
+      ],
+      captions: [
+        null,
+        [
+          "A önce geldiğinde 60 öder. B katılınca 100’e erişmek için 40 daha gerekir.",
+          "B önce gelirse 40 getirir. A’nın katılımıyla 60 daha eklenir.",
+          "İki sıra da aynı maliyet dağılımını verir. A 60, B 40 birim öder.",
+        ],
+      ],
     },
   );
   add(
@@ -423,7 +579,7 @@
       ],
     ],
     (g, t) => {
-      const x = 10 * prog(t),
+      const x = (g.choice ? 20 : 10) * prog(t),
         v = [25 + x, 25 - x, 25, 25];
       v.forEach((n, i) => {
         const col = [C.ice, C.sun, C.sky, C.red][i],
@@ -445,6 +601,22 @@
             0,
           ),
       );
+    },
+    {
+      label: "B’den A’ya geçen pazar payı",
+      options: ["10 yüzde puan", "20 yüzde puan"],
+      results: [
+        "Paylar %35, %15, %25, %25 olur. Kareler toplamı 2.500’den 2.700’e çıkar.",
+        "Paylar %45, %5, %25, %25 olur. Kareler toplamı 3.300’e çıkar. Aktarım iki katına çıktığında endeksteki artış dört katına çıkar.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "B’den A’ya yirmi yüzde puan geçer. A’nın kenarı 45’e çıkar, B’ninki 5’e iner.",
+          "Büyük karedeki ek alan küçük karedeki kaybı 800 birim aşar. Endeks 3.300 olur.",
+        ],
+      ],
     },
   );
   window.AcelyaScenes.register(book);

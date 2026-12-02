@@ -41,7 +41,7 @@
       ],
     ],
     (p, t) => {
-      const k = (1 - Math.cos(tau * t)) / 2;
+      const k = ((1 - Math.cos(tau * t)) / 2) * (p.choice ? 0.35 : 1);
       for (const s of [-1, 1]) {
         const x = 400 + s * 72;
         p.ellipse(x, 183 + 13 * k, 44 + 7 * k, 86 + 17 * k, water, sky, 3, s * 0.17);
@@ -55,11 +55,19 @@
       p.arrow(459, t < 0.5 ? 60 : 105, 459, t < 0.5 ? 106 : 60, sun);
       p.text(400, 355, t < 0.5 ? "Soluk alma • diyafram alçalır" : "Soluk verme • diyafram yükselir", 21);
     },
+    {
+      label: "Diyaframın hareket genliği",
+      options: ["Geniş hareket", "Sınırlı hareket"],
+      results: [
+        "Kubbe daha çok alçalınca göğüs kesitinde daha büyük hacim değişimi görülür.",
+        "Aynı süre içinde daha az alçalan diyafram, çizimde daha küçük bir genişleme oluşturur.",
+      ],
+    },
   );
   add(
     "bagisiklik-ve-mikrobiyoloji",
     "Bellekte kalan hücreler",
-    "İki karşılaşmanın arasındaki dönemde aynı özgüllükteki hücre grubunun nasıl değişebildiğini izle.",
+    "Bir karşılaşmadan sonra aynı özgüllükteki hücre grubunu izle. İkinci bir karşılaşma olursa grubun izi nasıl değişir?",
     [
       [
         "İlk karşılaşmayı işaretle",
@@ -70,7 +78,7 @@
         "Grup önce büyür, ardından küçülür. Bu aşamada az sayıda uzun ömürlü bellek hücresi kalabilir.",
       ],
       [
-        "İkinci karşılaşmayı oku",
+        "Son kaydı oku",
         "Aynı işaret tekrar görüldüğünde bellekte kalan hücreler daha hızlı bir ikincil yanıta katkı verir.",
       ],
     ],
@@ -81,8 +89,8 @@
         [0.25, 12],
         [0.51, 3],
         [0.63, 3],
-        [0.84, 29],
-        [1, 22],
+        [0.84, p.choice ? 3 : 29],
+        [1, p.choice ? 3 : 22],
       ];
       const size = (u) => {
         let j = stops.findIndex((q) => q[0] >= u);
@@ -121,7 +129,7 @@
       p.line(428, 246, 428, 87, dim, 2);
       for (const [v, name] of [
         [0, "I"],
-        [0.63, "II"],
+        [0.63, p.choice ? "—" : "II"],
       ]) {
         p.dash(X(v), 90, X(v), 251, dim);
         p.text(X(v) + 4, 272, name, 18, sun);
@@ -129,28 +137,46 @@
       p.trace((u) => [X(u), Y(size(u))], 0, t, sea, 3, 100);
       p.dot(X(t), Y(size(t)), 6, sun);
       p.text(568, 67, "Grubun zaman içindeki izi", 17);
-      p.text(591, 297, "I ve II • karşılaşma anları", 16, faint);
+      p.text(591, 297, p.choice ? "I • tek karşılaşma" : "I ve II • karşılaşma anları", 16, faint);
       p.text(
         400,
         349,
         t < 0.51
           ? "İlk karşılaşma ve yanıt"
           : t < 0.64
-            ? "İki karşılaşma arasında bellek hücreleri kalır"
-            : "İkinci karşılaşmada yanıt daha hızlı büyür",
+            ? "İlk yanıtın ardından bellek hücreleri kalır"
+            : p.choice
+              ? "Bellek grubu sürer"
+              : "İkinci karşılaşmada yanıt daha hızlı büyür",
         20,
         sun,
       );
     },
+    {
+      label: "İkinci gözlem döneminde aynı işaretle karşılaşma",
+      options: ["Yeniden karşılaşma var", "Yeniden karşılaşma yok"],
+      results: [
+        "İkinci karşılaşmada şemadaki hücre grubu yeniden büyür.",
+        "Yeni karşılaşma olmayınca ikinci tepe oluşmaz. Bellek hücreleri zaman izinde kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "İlk karşılaşma iki gözlemde de aynıdır. Sayılar şematik hücre işaretleridir.",
+          "Birinci tepeyi izleyen azalmada uzun ömürlü grup kalır.",
+          "Yeni karşılaşma olmayınca ikinci tepe oluşmaz. Bellek hücreleri zaman izinde kalır.",
+        ],
+      ],
+    },
   );
   add(
     "biyomekanik-ve-eklem-kaldiraci",
-    "Kasın çekiş çizgisini uzat",
+    "Dirsekten yükün doğrultusuna",
     "Önkolun yataya göre açısını değiştir ve dirseğe göre yükün dik moment kolunu ölç.",
     [
       [
         "Dönme noktasını işaretle",
-        "Dirsek eklemi sabit dönme noktasıdır. Elde tutulan yükün ağırlığı her konumda düşey aşağı etkir.",
+        "Dirsek eklemi sabit dönme noktasıdır. Önkola etkiyen yükün ağırlığı her konumda düşey aşağı etkir.",
       ],
       [
         "Dik uzaklığı çiz",
@@ -163,16 +189,27 @@
     ],
     (p, t) => {
       const a = 1.36 * t;
-      const X = 256 + 215 * Math.cos(a),
-        Y = 276 - 215 * Math.sin(a);
+      const handX = 256 + 215 * Math.cos(a),
+        handY = 276 - 215 * Math.sin(a);
+      const arm = p.choice ? 0.5 : 1,
+        X = mix(256, handX, arm),
+        Y = mix(276, handY, arm);
       p.line(186, 102, 256, 276, stone, 21);
-      p.line(256, 276, X, Y, sky, 18);
+      p.line(256, 276, handX, handY, sky, 18);
       p.dot(256, 276, 15, sun);
       p.box(X - 14, Y - 12, 28, 24, red);
       p.dash(X, Y, X, 305, faint);
       p.arrow(X + 6, Y + 2, X + 6, Y + 72, red, 4);
       p.dash(256, 311, X, 311, sun);
-      p.text(400, 357, "Yük momenti / yatay konumdaki moment = " + fmt(Math.cos(a), 2), 20);
+      p.text(400, 357, "Elde yatay referansa göre moment · " + fmt(arm * Math.cos(a), 2), 20);
+    },
+    {
+      label: "Yükün önkoldaki yeri",
+      options: ["Elde", "Dirseğe yarı uzaklıkta"],
+      results: [
+        "Eldeki yükün moment kolu, yatay konumda en uzundur.",
+        "Aynı ağırlık dirseğe yarı uzaklıkta tutulduğunda her açıda yük momenti yarıya iner.",
+      ],
     },
   );
   add(
@@ -194,7 +231,9 @@
       ],
     ],
     (p, t) => {
-      const perm = [0, 1, 2, 5, 6, 9, 10, 14, 3, 4, 7, 8, 11, 12, 13, 15],
+      const perm = p.choice
+          ? [0, 3, 4, 7, 8, 11, 12, 15, 1, 2, 5, 6, 9, 10, 13, 14]
+          : [0, 1, 2, 5, 6, 9, 10, 14, 3, 4, 7, 8, 11, 12, 13, 15],
         k = smooth(t);
       for (const i of seq(16)) {
         const ord = perm.indexOf(i),
@@ -217,6 +256,22 @@
       p.labelPair(207, 307, "A grubu", "8 kişi", sea);
       p.labelPair(590, 307, "B grubu", "8 kişi", sky);
     },
+    {
+      label: "Katılımcıları gruplara ayır",
+      options: ["Bir basit rastgele atama", "Özelliğe göre dengeli atama"],
+      results: [
+        "İlk atamada A’da beş üçgen ve üç daire, B’de üç üçgen ve beş daire bulunur.",
+        "Örnekte başlangıç özelliğine göre dengeleme yapılınca her grupta dört üçgen ve dört daire vardır.",
+      ],
+      captions: [
+        null,
+        [
+          "İki başlangıç özelliğini üçgen ve daire olarak ayır.",
+          "Her özelliğin kendi içinden yarısı A grubuna, yarısı B grubuna yerleşir.",
+          "Örnekte başlangıç özelliğine göre dengeleme yapılınca her grupta dört üçgen ve dört daire vardır.",
+        ],
+      ],
+    },
   );
   add(
     "farmakokinetik",
@@ -237,7 +292,7 @@
       ],
     ],
     (p, t) => {
-      const left = 32 * 2 ** (-3 * t);
+      const left = (p.choice ? 16 : 32) * 2 ** (-3 * t);
       p.tank(188, 73, 242, 217, left / 32);
       seq(3).forEach((i) => {
         const n = 16 / 2 ** i,
@@ -246,6 +301,22 @@
         p.text(512, y, n + " birim", 17, sky, "left");
       });
       p.text(400, 345, fmt(3 * t, 1) + " yarı ömür     ·     " + fmt(left, 1) + " birim kalır", 23);
+    },
+    {
+      label: "Modelde başlangıçtaki işaret miktarı",
+      options: ["32 birim", "16 birim"],
+      results: [
+        "Üç yarı ömür sonra 32 birimlik işaretin 4 birimi kalır.",
+        "Aynı yarılanma kuralı 16 birimlik işareti 2 birime indirir. Başlangıç miktarı yarılansa da kalan oran sekizde birdir.",
+      ],
+      captions: [
+        null,
+        [
+          "Kapta başlangıçta 16 birimlik kuramsal iz var.",
+          "Her eşit süre, o anda kalanın yarısını götürür.",
+          "Aynı yarılanma kuralı 16 birimlik işareti 2 birime indirir. Başlangıç miktarı yarılansa da kalan oran sekizde birdir.",
+        ],
+      ],
     },
   );
   add(
@@ -267,22 +338,32 @@
       ],
     ],
     (p, t) => {
-      const x = 150 + 490 * (1 - Math.abs(2 * t - 1));
-      p.box(154, 97, 488, 157, water);
-      p.box(641, 97, 66, 157, stone);
+      const span = p.choice ? 245 : 490,
+        u = Math.min(1, (t * 490) / span),
+        x = 150 + span * (1 - Math.abs(2 * u - 1));
+      p.box(154, 97, span - 2, 157, water);
+      p.box(151 + span, 97, 66, 157, stone);
       p.box(113, 122, 34, 104, sky, faint, 12);
-      p.line(641, 95, 641, 256, red, 4);
-      p.dash(151, 175, 641, 175, faint);
+      p.line(151 + span, 95, 151 + span, 256, red, 4);
+      p.dash(151, 175, 151 + span, 175, faint);
       p.trace(
         (f) => [x + 22 * f - 11, 175 + 18 * Math.sin(Math.PI * f) * wave(2 * f)],
         0,
         1,
-        t < 0.5 ? sun : sea,
+        u < 0.5 ? sun : sea,
         4,
         30,
       );
-      p.text(400, 299, t < 0.5 ? "Gidiş" : "Dönüş", 22, t < 0.5 ? sun : sea);
+      p.text(400, 299, u < 0.5 ? "Gidiş" : u >= 1 ? "Yankı ulaştı" : "Dönüş", 22, u < 0.5 ? sun : sea);
       p.text(400, 343, "d = c Δt / 2", 25);
+    },
+    {
+      label: "Yansıtıcı yüzeyin uzaklığı",
+      options: ["Uzak yüzey", "Yarı uzaklık"],
+      results: [
+        "Darbe aynı yolu gidişte ve dönüşte kat eder.",
+        "Yüzey yarı uzaklığa gelince yankı aynı hızla süren saatte başlangıç süresinin yarısında geri döner.",
+      ],
     },
   );
   publish();

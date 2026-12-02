@@ -203,7 +203,7 @@
       ],
       [
         "Oranı büyüt",
-        "Büyütülmüş cetvel 4,5’e çok yakın bir aralığı gösteriyor. İşaret iki mürekkep arasındaki geçişi izliyor.",
+        "Altın çizgi 4,5 eşiğini gösteriyor. Her örneğin altındaki şerit hangi oranın eşiği geçtiğini gösterir. İşaret iki mürekkep arasındaki geçişi izliyor.",
       ],
       [
         "Eşiği denetle",
@@ -213,17 +213,35 @@
     (g, t) => {
       const ratio = (v) => 1.05 / (((v / 255 + 0.055) / 1.055) ** 2.4 + 0.05),
         r = ratio(L(118, 119, t)),
-        X = (v) => 130 + (v - 4.42) * 4400;
+        threshold = g.choice ? 3 : 4.5,
+        X = (v) => 118 + (v - 2.85) * 315;
       [118, 119].forEach((v, i) => {
         g.rect(72 + i * 350, 58, 309, 108, "#fff");
-        ink(g, 226 + i * 350, 124, "Bir harf", 34, "rgb(" + v + "," + v + "," + v + ")");
+        ink(g, 226 + i * 350, 124, "Bir harf", g.choice ? 48 : 28, "rgb(" + v + "," + v + "," + v + ")");
+        g.rect(72 + i * 350, 163, 309, 5, ratio(v) >= threshold ? C.ice : C.red);
         ink(g, 226 + i * 350, 197, "Gri " + v + " · " + F(ratio(v), 3) + " ∶ 1", 19);
       });
       g.line(113, 270, 699, 270, C.dim, 2);
-      g.line(X(4.5), 245, X(4.5), 302, C.sun, 3);
+      g.line(X(threshold), 245, X(threshold), 302, C.sun, 3);
       token(g, X(r), 270, C.ice, 11);
-      ink(g, X(4.5), 321, "4,5 eşiği", 18, C.sun);
-      note(g, "Beyaz zemin · normal boyutta metin", F(r, 3) + " ∶ 1");
+      ink(g, X(threshold), 321, F(threshold, 1) + " eşiği", 18, C.sun);
+      note(g, g.choice ? "Büyük metin · AA" : "Normal metin · AA", F(r, 3) + " ∶ 1");
+    },
+    {
+      label: "Değerlendirilen yazı",
+      options: ["Normal metin", "Büyük metin"],
+      results: [
+        "4,5 ∶ 1 eşiğinde gri 118 geçer, gri 119 sınırın hemen altında kalır.",
+        "3 ∶ 1 eşiğinde iki gri de geçer. Metin boyutu renklerin ölçülen oranını değiştirmez.",
+      ],
+      captions: [
+        null,
+        [
+          "Aynı renk çifti bu kez büyük metin için değerlendirilir. Altın eşik 3 ∶ 1’e iner.",
+          "Cetvelde oran işareti yerini korur. İki mürekkebin de eşiğin sağında kaldığını izle.",
+          "Gri 118 ve 119 büyük metin eşiğini aşar. Yazının boyutu uygunluk kararını değiştirir.",
+        ],
+      ],
     },
   );
   define(
@@ -265,7 +283,7 @@
     book,
     "huffman-onek-agaci",
     "En seyrek iki harf nerede buluşur?",
-    "On iki harflik iletide A altı, B üç, C iki, D bir kez geçiyor. En hafif iki dalı her adımda birbirine bağla.",
+    "On iki harflik iletide dört farklı harf var. Harflerin kaç kez geldiğini seç. En hafif iki dalı her adımda birbirine bağla.",
     [
       [
         "İki yaprağı birleştir",
@@ -281,24 +299,46 @@
       ],
     ],
     (g, t) => {
-      const p = [
-          [118, 279],
-          [320, 279],
-          [529, 279],
-          [693, 279],
-          [607, 201],
-          [446, 128],
-          [264, 54],
-        ],
-        labels = ["A·6", "B·3", "C·2", "D·1", "3", "6", "12"];
-      [
-        [2, 4],
-        [3, 4],
-        [1, 5],
-        [4, 5],
-        [0, 6],
-        [5, 6],
-      ].forEach(([a, b], i) => {
+      const p = g.choice
+          ? [
+              [118, 279],
+              [320, 279],
+              [529, 279],
+              [693, 279],
+              [219, 165],
+              [611, 165],
+              [415, 55],
+            ]
+          : [
+              [118, 279],
+              [320, 279],
+              [529, 279],
+              [693, 279],
+              [607, 201],
+              [446, 128],
+              [264, 54],
+            ],
+        labels = g.choice
+          ? ["A·3", "B·3", "C·3", "D·3", "6", "6", "12"]
+          : ["A·6", "B·3", "C·2", "D·1", "3", "6", "12"];
+      (g.choice
+        ? [
+            [0, 4],
+            [1, 4],
+            [2, 5],
+            [3, 5],
+            [4, 6],
+            [5, 6],
+          ]
+        : [
+            [2, 4],
+            [3, 4],
+            [1, 5],
+            [4, 5],
+            [0, 6],
+            [5, 6],
+          ]
+      ).forEach(([a, b], i) => {
         const k = part(t, Math.floor(i / 2) * 0.26, 0.32 + Math.floor(i / 2) * 0.26);
         const [x, y] = p[a],
           [X, Y] = p[b];
@@ -309,7 +349,27 @@
         if (i < 4 || t > (i - 4) * 0.26 + 0.12)
           node(g, x, y, i < 4 ? 29 : 21, labels[i], i < 4 ? cols[i] : C.white);
       });
-      note(g, "Ağırlıklar · 6 + 3 + 2 + 1", "6 × 1 + 3 × 2 + 3 × 3 = 21");
+      note(
+        g,
+        g.choice ? "Ağırlıklar · 3 + 3 + 3 + 3" : "Ağırlıklar · 6 + 3 + 2 + 1",
+        g.choice ? "12 × 2 = 24 bit" : "6 × 1 + 3 × 2 + 3 × 3 = 21",
+      );
+    },
+    {
+      label: "Harflerin sıklığı",
+      options: ["6, 3, 2, 1", "Her harften üç"],
+      results: [
+        "En sık harf bir bitlik dalda kalır. Dalların ağırlıklı toplamı 21 bittir.",
+        "Dört eşit ağırlık ikişer bitlik dallar verir. On iki harf 24 bit tutar.",
+      ],
+      captions: [
+        null,
+        [
+          "Bütün yapraklar üç ağırlığında. İlk eşleşmede A ile B altı ağırlıklı bir dal olur.",
+          "C ve D de birleşince kökün iki yanında altışar ağırlıklı iki dal oluşur.",
+          "Dört yaprak da kökten iki ayrım uzaktadır. Her harf iki bit gerektirir.",
+        ],
+      ],
     },
   );
   define(

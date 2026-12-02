@@ -175,12 +175,17 @@
       ],
     ],
     (g, t) => {
-      let p = [
-          [401, 67],
-          [526, 283],
-          [276, 283],
-          [401, 67],
-        ],
+      let p = g.choice
+          ? [
+              [183, 255],
+              [610, 255],
+            ]
+          : [
+              [401, 67],
+              [526, 283],
+              [276, 283],
+              [401, 67],
+            ],
         step = Math.min(3, Math.floor(t * 3.999)),
         u = t === 1 ? 1 : t * 4 - step;
       for (let i = 0; i < step; i++) p = koch(p);
@@ -195,6 +200,22 @@
       }
       curve(g, next, C.ice, step < 2 ? 3 : 1.8);
       note(g, "Yeni üçgenler bir önceki sınıra eklenir", "Tam katman · " + (step + (u >= 1 ? 1 : 0)));
+    },
+    {
+      label: "Başlangıç sınırı",
+      options: ["Kapalı üçgen", "Açık doğru parçası"],
+      results: [
+        "Üç kenarın her biri dört kez dörde ayrılınca kapalı sınırda 768 küçük kenar oluşur.",
+        "Tek doğru parçasından aynı kural 256 küçük kenar üretir. İki uç açık kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Tek bir doğru parçasını üçe böl. Bu kez iki uç birbirine bağlı değildir.",
+          null,
+          "Her turda uzunluk yine 4/3 katına çıkar. Dördüncü turda 256 kenar uçları açık bir yol oluşturur.",
+        ],
+      ],
     },
   );
   function hilbert(n, d) {
@@ -256,7 +277,8 @@
     },
     ["Izgara", "8 × 8", "32 × 32"],
   );
-  let fern,
+  const fernSets = new Map();
+  let drawnFern,
     fernCanvas,
     fernCount = 0;
   function drawFern(g, points, count, colors) {
@@ -266,7 +288,8 @@
       fernCanvas.height = 570;
     }
     const context = fernCanvas.getContext("2d");
-    if (count < fernCount) {
+    if (points !== drawnFern || count < fernCount) {
+      drawnFern = points;
       context.clearRect(0, 0, fernCanvas.width, fernCanvas.height);
       fernCount = 0;
     }
@@ -278,12 +301,12 @@
     fernCount = count;
     g.ctx.drawImage(fernCanvas, 217, 43, 290, 285);
   }
-  function leaves() {
-    if (fern) return fern;
+  function leaves(alternate) {
+    if (fernSets.has(alternate)) return fernSets.get(alternate);
     let x = 0,
       y = 0,
       seed = 43882;
-    fern = [];
+    const fern = [];
     for (let k = 0; k < 13500; k++) {
       seed = (1664525 * seed + 1013904223) >>> 0;
       const r = seed / 4294967296;
@@ -292,11 +315,11 @@
         X = 0;
         Y = 0.16 * y;
         id = 0;
-      } else if (r < 0.86) {
+      } else if (r < (alternate ? 0.7 : 0.86)) {
         X = 0.85 * x + 0.04 * y;
         Y = -0.04 * x + 0.85 * y + 1.6;
         id = 1;
-      } else if (r < 0.93) {
+      } else if (r < (alternate ? 0.85 : 0.93)) {
         X = 0.2 * x - 0.26 * y;
         Y = 0.23 * x + 0.22 * y + 1.6;
         id = 2;
@@ -309,6 +332,7 @@
       y = Y;
       if (k > 20) fern.push([x, y, id]);
     }
+    fernSets.set(alternate, fern);
     return fern;
   }
   define(
@@ -331,15 +355,36 @@
       ],
     ],
     (g, t) => {
-      const pts = leaves(),
+      const pts = leaves(g.choice),
         N = Math.floor(160 + t * (pts.length - 160)),
         col = [C.sun, C.ice, C.sky, C.red];
       drawFern(g, pts, N, col);
-      ["Sap · %1", "Üst kopya · %85", "Sol kopya · %7", "Sağ kopya · %7"].forEach((s, i) => {
+      [
+        "Sap · %1",
+        g.choice ? "Üst kopya · %69" : "Üst kopya · %85",
+        g.choice ? "Sol kopya · %15" : "Sol kopya · %7",
+        g.choice ? "Sağ kopya · %15" : "Sağ kopya · %7",
+      ].forEach((s, i) => {
         g.circle(548, 92 + i * 56, 6, col[i]);
         ink(g, 566, 98 + i * 56, s, 18, C.white, "left");
       });
       note(g, "Aynı başlangıç ve seçim dizisiyle yeniden oynar", F(N, 0) + " iz");
+    },
+    {
+      label: "Yan kopyaların seçilme sıklığı",
+      options: ["Her biri %7", "Her biri %15"],
+      results: [
+        "Yan kopyalar toplam %14 olasılıkla seçilir. Noktalar daha çok üst kopyalarda birikir.",
+        "Yan kopyaların toplam olasılığı %30 olur. Aynı dönüşümlerle yan dallarda daha sık iz görürsün.",
+      ],
+      captions: [
+        null,
+        [
+          "Sapın olasılığı %1. Üst kopya bu kez sıçramaların %69’unu alır.",
+          "Sol ve sağ kopyalar ayrı ayrı %15 olasılıkla seçilir. Mavi ve kırmızı izlerin sıklığını karşılaştır.",
+          null,
+        ],
+      ],
     },
   );
   function lorenz() {
@@ -383,18 +428,26 @@
     (g, t) => {
       const p = trajectory(),
         n = Math.floor(t * (p.length - 1)),
-        proj = ([x, y, z]) => [400 + 11.5 * x, 321 - 5.4 * z];
+        proj = ([x, y, z]) => [400 + (g.choice ? -1 : 1) * 11.5 * x, 321 - 5.4 * z];
       curve(g, p.filter((_, i) => i % 4 === 0).map(proj), C.grid, 1);
       curve(g, p.slice(Math.max(0, n - 350), n + 1).map(proj), C.ice, 3);
       token(g, ...proj(p[n]), C.sun, 8);
       note(g, "Lorenz akışı · x ve z izdüşümü", "z ≈ " + F(p[n][2], 1));
+    },
+    {
+      label: "Başlangıç koordinatları",
+      options: ["(0,2; 0,4; 0,6)", "(−0,2; −0,4; 0,6)"],
+      results: [
+        "Pozitif x ve y ile başlayan iz, xz izdüşümünde bir kanada kıvrılır. Zamanı durdurup işaretin yüksekliğine bak.",
+        "x ve y’nin işaretlerini birlikte değiştirince aynı andaki iz aynalanır. z ve işaretin yüksekliği korunur.",
+      ],
     },
   );
   define(
     book,
     "lorenz-cekici2",
     "Kesit levhasına düşen geçiş izleri",
-    "Bir levhayı z = 27 düzlemine yerleştir. Yörünge bu düzlemi aşağıdan yukarı geçtiğinde levhada bir nokta bırak.",
+    "Bir levhayı z = 27 düzlemine yerleştir. Yörünge bu düzlemi seçtiğin yönde geçtiğinde levhada bir nokta bırak.",
     [
       [
         "Levhayı yerleştir",
@@ -425,13 +478,29 @@
       for (let i = 1; i <= n; i++) {
         const a = p[i - 1],
           b = p[i];
-        if (a[2] < 27 && b[2] >= 27) {
+        if (g.choice ? a[2] > 27 && b[2] <= 27 : a[2] < 27 && b[2] >= 27) {
           const u = (27 - a[2]) / (b[2] - a[2]);
           token(g, 588 + 5.8 * L(a[0], b[0], u), 182 - 3.6 * L(a[1], b[1], u), C.sky, 3.5);
           count++;
         }
       }
-      note(g, "Sol · xz      Sağ · kesitte xy", count + " yukarı geçiş");
+      note(g, "Sol · xz      Sağ · kesitte xy", count + (g.choice ? " aşağı geçiş" : " yukarı geçiş"));
+    },
+    {
+      label: "Kesitte kaydedilen yön",
+      options: ["Yukarı geçiş", "Aşağı geçiş"],
+      results: [
+        "Levha yalnızca z büyürken kesişen noktaları kaydeder.",
+        "Levha bu kez z azalırken kesişen noktaları toplar. Sağdaki işaretlerin yerleri değişirken soldaki yörünge aynıdır.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "Yalnız z değeri küçülürken geçilen noktaları kaydet. Sağ panel her geçişin x ve y konumunu gösterir.",
+          null,
+        ],
+      ],
     },
   );
   define(
@@ -455,10 +524,10 @@
     ],
     (g, t) => {
       const k = Math.floor(t * 8),
-        x = k % 2 ? 118 : 309;
-      dash(g, 118, 186, 309, 186);
+        x = !g.choice && k % 2 ? 118 : 309;
+      if (!g.choice) dash(g, 118, 186, 309, 186);
       [118, 309].forEach((a, i) => {
-        node(g, a, 186, 22, i ? "0" : "−1");
+        if (!g.choice || i) node(g, a, 186, 22, i ? "0" : "−1");
       });
       g.circle(x, 186, 33, null, C.sun, 3);
       const p = trajectory(),
@@ -468,6 +537,22 @@
           .map(([x, y, z]) => [586 + x * 6.2, 293 - z * 4.5]);
       trace(g, pts, t);
       note(g, "Sol · yineleme " + k, "Sağ · sürekli akış");
+    },
+    {
+      label: "Sol paneldeki ayrık kural",
+      options: ["z² − 1", "z²"],
+      results: [
+        "Sıfırdan başlayan işaret −1 ile 0 arasında iki adımda bir geri döner.",
+        "Sıfırın karesi sıfırdır. Sayaç ilerlerken işaret aynı noktada kalır. Sağdaki akış iki deneyde de aynıdır.",
+      ],
+      captions: [
+        null,
+        [
+          "Solda z ↦ z² seçildi. Sıfır kendisine gönderildiği için her adımda aynı nokta işaretlenir.",
+          null,
+          "Sol panelde her adımda tekrar hesap yapılır. Sabit noktada sonucun değişmemesini sağdaki sürekli hareketle karşılaştır.",
+        ],
+      ],
     },
   );
   define(
@@ -487,8 +572,9 @@
       ],
     ],
     (g, t) => {
-      const depth = Math.min(5, Math.floor(t * 5.999)),
-        u = t === 1 ? 1 : t * 6 - depth;
+      const generations = g.choice ? 3 : 6,
+        depth = Math.min(generations - 1, Math.floor(t * generations)),
+        u = t === 1 ? 1 : t * generations - depth;
       function shape(x, y, s, n) {
         const h = (s * Math.sqrt(3)) / 2;
         if (n === 0) {
@@ -525,6 +611,14 @@
       shape(230, 316, 311, depth);
       note(g, "Her turda üç kopya, her biri yarı boyda", "Tam tur · " + (depth + (u >= 1 ? 1 : 0)));
     },
+    {
+      label: "Tamamlanan tur sayısı",
+      options: ["Altı tur", "Üç tur"],
+      results: [
+        "Altıncı turda 729 üçgen kalır. Birlikte başlangıç alanının 729/4096’sını kaplarlar.",
+        "Üçüncü turda 27 üçgen başlangıç alanının 27/64’ünü kaplar.",
+      ],
+    },
   );
   function subdivide(tris) {
     const phi = (1 + Math.sqrt(5)) / 2,
@@ -546,7 +640,7 @@
     book,
     "penrose-dosemesi",
     "Üçgenleri altın kesimden böl",
-    "On ince Robinson üçgeninden oluşan bir çarkı böl. İki farklı üçgen türünün kenarları aynı oranla işaretlenince parçalar boşluksuz birleşir.",
+    "Bir Robinson üçgenini ya da bu üçgenlerden kurulmuş çarkı böl. İki farklı üçgen türünün kenarları aynı oranla işaretlenince parçalar boşluksuz birleşir.",
     [
       [
         "Çarkı kur",
@@ -563,12 +657,15 @@
     ],
     (g, t) => {
       let tris = [];
-      for (let i = 0; i < 10; i++) {
-        const pt = (v) => [400 + 152 * Math.cos((v * pi) / 5), 192 + 149 * Math.sin((v * pi) / 5)];
+      for (let i = 0; i < (g.choice ? 1 : 10); i++) {
+        const pt = (v) => [
+          (g.choice ? 190 : 400) + (g.choice ? 385 : 149) * Math.cos((v * pi) / 5),
+          192 + (g.choice ? 385 : 149) * Math.sin((v * pi) / 5),
+        ];
         let a = pt(i - 0.5),
           b = pt(i + 0.5);
         if (i % 2 === 0) [a, b] = [b, a];
-        tris.push([0, [400, 192], a, b]);
+        tris.push([0, [g.choice ? 190 : 400, 192], a, b]);
       }
       const depth = Math.min(4, Math.floor(t * 4.999)),
         u = t === 1 ? 1 : t * 5 - depth;
@@ -580,7 +677,19 @@
         g.path([a, b, c], C.night, 1, ty ? "#298e88" : "#dca95b", true),
       );
       g.ctx.restore();
-      note(g, "İki prototip · ince ve geniş", "Altbölüm kuşağı · " + depth);
+      note(g, "İki prototip · ince ve geniş", "Altbölüm kuşağı · " + (depth + (u === 1 ? 1 : 0)));
+    },
+    {
+      label: "İlk döşeme",
+      options: ["On dilimli çark", "Tek ince üçgen"],
+      results: [
+        "Beş bölünmeden sonra çarkta 340 ince, 550 geniş üçgen vardır.",
+        "Tek ince üçgenden aynı beş bölünmeyle 34 ince, 55 geniş üçgen çıkar.",
+      ],
+      captions: [
+        null,
+        ["Çarkın bir dilimini büyüteçle incele. Başlangıçta tek bir ince üçgen var.", null, null],
+      ],
     },
   );
   define(

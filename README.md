@@ -15,7 +15,7 @@ Katalogda 18 alanda 500 ders bulunuyor. Her dersin kendi adresi, etkileşimli ö
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)
 
-500 dersin her birinde konuyu üç adımda canlandıran bir görsel anlatım var. Çizimi durdurabilir, başa sarabilir ve belirli bir adıma geçebilirsin. [Görsel anlatım turları ve örnek dersler](docs/gorsel-anlatim.md)
+500 dersin her birinde konuyu üç adımda canlandıran bir görsel anlatım var. Her derste bir koşulu değiştirip aynı andaki iki sonucu karşılaştırabilirsin. Oynatmayı 0,5× ile 2× arasında ayarlayabilir, durdurabilir veya belirli bir adıma geçebilirsin. [Görsel anlatım turları ve örnek dersler](docs/gorsel-anlatim.md)
 
 ## 341 derslik ilk inceleme
 

@@ -185,7 +185,70 @@
       "İyelikli biçime ayrılma eki geldiğinde arada n duyulur. Sonuç “ağaçlığından”dır.",
     ],
   ];
-  lex.forEach(([slug, title, lead, parts, result, ...s]) =>
+  const inflections = {
+    "sozdizimi-ve-dilbilgisi": {
+      parts: ["oku", "yabil", "ecek", "ler", "imiz"],
+      result: "okuyabileceklerimiz",
+      choices: {
+        label: "Son ek",
+        options: ["Ayrılma ekiyle", "Ayrılma eki olmadan"],
+        results: [
+          "Son ek bütünü bir grup içinden seçilebilenlere bağlar.",
+          "Son ek çıkınca “okuyabileceklerimiz” kalır. Artık grup içinden ayrılma anlamı yoktur.",
+        ],
+        captions: [
+          null,
+          [
+            "Oku kökü eylemi gösterir.",
+            "Yeterlik ve gelecek anlamı korunur. Çoğul ve iyelik ekleri bu eylemi adlaştıran yapıya katılır.",
+            "Son ek çıkınca “okuyabileceklerimiz” kalır. Artık grup içinden ayrılma anlamı yoktur.",
+          ],
+        ],
+      },
+    },
+    "turkce-dilbilgisinin-temelleri": {
+      parts: ["kitap", "lık", "lar", "ımız", "a"],
+      result: "kitaplıklarımıza",
+      choices: {
+        label: "Yer veya yön",
+        options: ["Bulunma eki", "Yönelme eki"],
+        results: [
+          "“Kitaplıklarımızda” varlığın bulunduğu yeri gösterir.",
+          "Son parça -a olunca “kitaplıklarımıza” yönelmeyi, -da ile biten biçim ise bulunmayı anlatır.",
+        ],
+        captions: [
+          null,
+          [
+            "Kitap köküne yeniden bak.",
+            "Kitaplık adı, çoğul ve iyelik ekleri bu iki biçimde ortaktır.",
+            "Son parça -a olunca “kitaplıklarımıza” yönelmeyi, -da ile biten biçim ise bulunmayı anlatır.",
+          ],
+        ],
+      },
+    },
+    "turkcenin-ses-yapisi": {
+      parts: ["ağaç", "lık", "tan"],
+      result: "ağaçlıktan",
+      choices: {
+        label: "İyelikten önceki yapı",
+        options: ["İyelik eki var", "İyelik eki yok"],
+        results: [
+          "İyelik ünlüsünden önce k, ğ’ye döner. Ayrılma ekinden önce n duyulur.",
+          "“Ağaçlıktan” biçiminde -tan gelir. İyelikli biçimdeki ğ ve aradaki n bu dizide yoktur.",
+        ],
+        captions: [
+          null,
+          [
+            "Ağaç kökü ve -lık eki “ağaçlık” biçimini kurar.",
+            "İyelik ünlüsü gelmeyince k korunur. Ayrılma eki bu kez doğrudan sert ünsüzlü gövdeye eklenir.",
+            "“Ağaçlıktan” biçiminde -tan gelir. İyelikli biçimdeki ğ ve aradaki n bu dizide yoktur.",
+          ],
+        ],
+      },
+    },
+  };
+  lex.forEach(([slug, title, lead, parts, result, ...s]) => {
+    const alternative = inflections[slug];
     add(
       slug,
       title,
@@ -196,11 +259,12 @@
         [s[4], s[5]],
       ],
       (g, t) => {
-        plates(g, t, parts, result);
+        plates(g, t, g.choice ? alternative.parts : parts, g.choice ? alternative.result : result);
         caption(g, "Okuma yönü  →");
       },
-    ),
-  );
+    );
+    scenes[slug].choices = alternative.choices;
+  });
   add(
     "anlambilim-ve-edimbilim",
     "Aynı ziyaretler, iki kapsam",
@@ -262,7 +326,7 @@
       ],
     ],
     (g, t) => {
-      let order = [7, 7, 2, 3, 4, 5, 11, 6, 8, 9, 1, 10],
+      let order = g.choice ? [1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11] : [7, 7, 2, 3, 4, 5, 11, 6, 8, 9, 1, 10],
         k = Math.min(11, Math.floor(t * 12));
       for (let i = 0; i < 12; i++) {
         let x = 77 + i * 58;
@@ -278,6 +342,22 @@
       caption(g, "Yukarıda anlatım sırası  •  aşağıda olay zamanı");
     },
   );
+  scenes["anlati-yapisi-ve-edebiyat-cozumlemesi"].choices = {
+    label: "Anlatım düzeni",
+    options: ["Geri dönüşlerle", "Olay sırasına göre"],
+    results: [
+      "Yedinci zamana iki parça bağlanır. 11’den 6’ya geçiş belirgin bir geri dönüştür.",
+      "Olaylar değişmeden anlatım kronolojik olur. Geri dönüş kaybolur, yedinci olayın iki kez anlatılması korunur.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı on iki parçayı olay zamanına göre sırala.",
+        "Yedinci olay yine iki parçaya ayrılmıştır. Bağlantılar ilerlerken geriye sıçramaz.",
+        "Olaylar değişmeden anlatım kronolojik olur. Geri dönüş kaybolur, yedinci olayın iki kez anlatılması korunur.",
+      ],
+    ],
+  };
   add(
     "anlatim-teknikleri",
     "Bakış açısının sınırı",
@@ -370,13 +450,35 @@
         g.circle(0, 0, 32, null, "#d3a684", 2);
         ctx.restore();
       }
-      key(g, 515, 141 + 94 * g.phase(t, 0.58, 0.95), 1.6);
+      key(g, 515, 141 + (g.choice ? 0 : 94) * g.phase(t, 0.58, 0.95), 1.6);
       caption(
         g,
-        t < 0.47 ? "[Mühür kırılır.]" : t < 0.72 ? "“Bu mühür senindi.”" : "[Anahtar elinden düşer.]",
+        t < 0.47
+          ? "[Mühür kırılır.]"
+          : t < 0.72
+            ? "“Bu mühür senindi.”"
+            : g.choice
+              ? "[Anahtarı tutmayı sürdürür.]"
+              : "[Anahtar elinden düşer.]",
       );
     },
   );
+  scenes["dram-ve-tiyatro"].choices = {
+    label: "Son sahne yönergesi",
+    options: ["Anahtar düşer", "Anahtar elde kalır"],
+    results: [
+      "Düşen anahtar, bekçinin sözüne gözlenebilir bir bedensel tepki ekler.",
+      "Anahtar düşmeyince tanıma yorumunun bedensel dayanağı kaybolur. Mühür ve söz hâlâ yorumlanabilir.",
+    ],
+    captions: [
+      null,
+      [
+        "Mühür yine ikiye ayrılır.",
+        "Bekçi yine aynı sözü söyler. Anahtarı tuttuğu yüksekliği izle.",
+        "Anahtar düşmeyince tanıma yorumunun bedensel dayanağı kaybolur. Mühür ve söz hâlâ yorumlanabilir.",
+      ],
+    ],
+  };
   add(
     "edebiyat-akimlari",
     "Memurun iki yönü",
@@ -404,10 +506,29 @@
       }
       ctx.restore();
       g.line(54, 182, 746, 182, ink, 3);
-      key(g, 534 - 261 * t, 245, 1.15);
-      caption(g, "Tren sağa giderken anahtar meydana dönüyor.");
+      key(g, g.choice ? 230 + 261 * t : 534 - 261 * t, 245, 1.15);
+      caption(
+        g,
+        g.choice ? "Anahtar trenin gittiği yönde ilerliyor." : "Tren sağa giderken anahtar meydana dönüyor.",
+      );
     },
   );
+  scenes["edebiyat-akimlari"].choices = {
+    label: "Memurun kararı",
+    options: ["Anahtarı meydana götür", "Anahtarla trene bin"],
+    results: [
+      "Tren uzaklaşırken anahtar ters yönde ilerler. Memurun davranışı meydanda kalma sözüyle uyumludur.",
+      "Memurun trene binmesiyle söz ve eylem arasında gerilim doğar. Sözün içtenliği ve koşullar yeni yorumlara açılır.",
+    ],
+    captions: [
+      null,
+      [
+        "Tren yine perondan ayrılır. Memurun görev hakkında söylediği söz değişmez.",
+        "Anahtarı taşıyan el bu kez trenle aynı yöne gider.",
+        "Memurun trene binmesiyle söz ve eylem arasında gerilim doğar. Sözün içtenliği ve koşullar yeni yorumlara açılır.",
+      ],
+    ],
+  };
   function square(g, t) {
     clock(g, 226, 145, 51, t * 0.6);
     bowl(g, 526, 225);
@@ -426,12 +547,36 @@
       ],
     ],
     (g, t) => {
-      square(g, t);
-      let x = 226 + 300 * g.phase(t, 0.2, 0.9);
+      if (!g.choice) square(g, t);
+      else {
+        clock(g, 226, 145, 51, t * 0.6);
+        g.line(90, 258, 702, 258, honey, 2);
+        g.ctx.save();
+        g.ctx.globalAlpha = 1 - g.phase(t, 0.15, 0.62);
+        bowl(g, 526 + 90 * g.phase(t, 0.15, 0.62), 225);
+        g.ctx.restore();
+      }
+      let x = 226 + (g.choice ? 0 : 300) * g.phase(t, 0.2, 0.9);
       g.line(x - 36, 282, x + 36, 282, red, 3);
-      caption(g, "Kadran ve kap  •  aynı meydanda iki işaret");
+      caption(g, g.choice ? "Tası olmayan meydanda saat" : "Kadran ve kap  •  aynı meydanda iki işaret");
     },
   );
+  scenes["edebiyat-elestirisi-bicim-ve-gosterge"].choices = {
+    label: "Meydandaki su tası",
+    options: ["Tas bırakılıyor", "Tas kaldırılıyor"],
+    results: [
+      "Saat ve su tası, kamusal zaman ile yinelenen bakım eylemini aynı meydanda okumaya imkân verir.",
+      "Tası kaldırınca bakıma ilişkin nesnel ipucu kaybolur. Saat hâlâ kamusal zaman yorumuna dayanak verir.",
+    ],
+    captions: [
+      null,
+      [
+        "Meydanın kadranı görünüyor.",
+        "Tası bu kez çerçeveden çıkar. Taş zeminde geriye ne kaldığını izle.",
+        "Tası kaldırınca bakıma ilişkin nesnel ipucu kaybolur. Saat hâlâ kamusal zaman yorumuna dayanak verir.",
+      ],
+    ],
+  };
   add(
     "edebiyat-elestirisi-okur-ve-toplum",
     "Tası bırakan görünmüyor",
@@ -478,20 +623,45 @@
           x = 554 + r * Math.cos(a),
           y = 185 + r * Math.sin(a);
         let p = g.phase(t, i * 0.035, 0.53 + i * 0.035);
-        g.path(
-          [
-            [x - 13 * p, y + 7 * p],
-            [x, y],
-            [x + 8 * p, y - 11 * p],
-            [x + 17 * p, y - 7 * p],
-          ],
-          "#f5e7d0",
-          2.5,
-        );
+        if (g.choice) {
+          g.circle(x, y, Math.max(0.1, 7 * p), "#c6dcd8", sea, 1.2);
+          g.circle(x - 2, y - 2, Math.max(0.1, 2 * p), "#fff4db");
+        } else
+          g.path(
+            [
+              [x - 13 * p, y + 7 * p],
+              [x, y],
+              [x + 8 * p, y - 11 * p],
+              [x + 17 * p, y - 7 * p],
+            ],
+            "#f5e7d0",
+            2.5,
+          );
       }
-      caption(g, "“Tuz, camın üzerinde ince bir kabuk gibi çatladı.”");
+      caption(
+        g,
+        g.choice
+          ? "“Camda inci gibi damlalar dizildi.”"
+          : "“Tuz, camın üzerinde ince bir kabuk gibi çatladı.”",
+      );
     },
   );
+  scenes["edebiyatta-imge-ve-soz-sanatlari"].choices = {
+    label: "Benzetmeye dayanak olan doku",
+    options: ["Kırılgan tuz kabuğu", "Camda inci gibi damlalar"],
+    results: [
+      "Çatlakların köşeli çizgileri “kabuk gibi” sözünü destekler.",
+      "“Camda inci gibi damlalar dizildi” sözü parlaklık ve yuvarlaklığı öne çıkarır. Kabuk imgesinin kırılganlığı bu kez dayanak bulmaz.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı fenerin camına bak. Deniz kıyısı ve cam yerinde kalıyor.",
+        "Bu betimlemede camdaki küçük damlalar yuvarlak ışık izleri taşıyor.",
+        "“Camda inci gibi damlalar dizildi” sözü parlaklık ve yuvarlaklığı öne çıkarır. Kabuk imgesinin kırılganlığı bu kez dayanak bulmaz.",
+      ],
+    ],
+  };
   add(
     "etimoloji-ve-dil-aileleri",
     "Tek sözcükten ses dizisine",
@@ -515,16 +685,34 @@
         ["father", "pater"],
         ["fish", "piscis"],
         ["foot", "ped-"],
-      ].forEach(([a, b], i) => {
-        let y = 123 + i * 70;
-        serif(g, 255, y, a, 33);
-        serif(g, 550, y, b, 33);
-        let p = g.phase(t, i * 0.19, 0.48 + i * 0.19);
-        g.line(321, y - 8, 321 + 153 * p, y - 8, red, 3);
-      });
+      ]
+        .slice(0, g.choice ? 1 : 3)
+        .forEach(([a, b], i) => {
+          let y = 123 + i * 70;
+          serif(g, 255, y, a, 33);
+          serif(g, 550, y, b, 33);
+          let p = g.phase(t, i * 0.19, 0.48 + i * 0.19);
+          g.line(321, y - 8, 321 + 153 * p, y - 8, red, 3);
+        });
       caption(g, "İngilizce f  ↔  Latince p");
     },
   );
+  scenes["etimoloji-ve-dil-aileleri"].choices = {
+    label: "Karşılaştırılan sözcük çiftleri",
+    options: ["Üç çift", "Yalnız father ve pater"],
+    results: [
+      "Üç ayrı çiftte kelime başındaki f ile p denk düşer. Bu tekrar düzenli ses denkliği için dayanak sağlar.",
+      "Bir çift aday bir denklik önerir. Düzenlilik, anlamca ilişkili başka sözcüklerde de benzer konumları karşılaştırmayı gerektirir.",
+    ],
+    captions: [
+      null,
+      [
+        "İngilizce father ile Latince pater sözcüklerinin başlarına bak.",
+        "Tek bağlantı görünür. Benzerliğin başka sözcüklerde yinelenip yinelenmediğini henüz göremezsin.",
+        "Bir çift aday bir denklik önerir. Düzenlilik, anlamca ilişkili başka sözcüklerde de benzer konumları karşılaştırmayı gerektirir.",
+      ],
+    ],
+  };
   add(
     "karakter-ve-karakter-psikolojisi",
     "Söz ile cebin arasındaki mesafe",
@@ -559,7 +747,12 @@
         "#79918c",
         true,
       );
-      key(g, 358 + 151 * p, 161 + 52 * p, 0.85);
+      key(
+        g,
+        358 + 151 * (g.choice ? 0.8 * Math.sin(Math.PI * p) : p),
+        161 + 52 * (g.choice ? 0.8 * Math.sin(Math.PI * p) : p),
+        0.85,
+      );
       g.path(
         [
           [493, 213],
@@ -575,6 +768,22 @@
       caption(g, "Söylenen söz ve yapılan iş ayrı kanıtlar sunar.");
     },
   );
+  scenes["karakter-ve-karakter-psikolojisi"].choices = {
+    label: "Anahtara ne oluyor?",
+    options: ["Arkadaşının cebine giriyor", "Geri çekiliyor"],
+    results: [
+      "Arkadaşının cebine giren anahtar, kuralı savunan söz ile yardım eylemi arasında gerilim oluşturur.",
+      "Anahtarın geri çekilmesiyle arkadaşına teslim edildiği yorumu desteğini yitirir. Vazgeçme nedeni hâlâ açık bir sorudur.",
+    ],
+    captions: [
+      null,
+      [
+        "Defne aynı sözü tekrarlar.",
+        "Anahtar cebe yaklaşır, ardından geri çekilir. Cebin ağzı ile anahtar arasındaki mesafeyi izle.",
+        "Anahtarın geri çekilmesiyle arkadaşına teslim edildiği yorumu desteğini yitirir. Vazgeçme nedeni hâlâ açık bir sorudur.",
+      ],
+    ],
+  };
   add(
     "metinlerarasilik-ve-uyarlama",
     "Saatin sustuğunu kim söylüyor?",
@@ -648,10 +857,27 @@
       let p = Math.sin(Math.PI * ((t * 3) % 1));
       g.circle(246, 174, 12 + 25 * p, null, red, 2);
       g.rect(502, 185, 88, 81, null, "#a69276", 2);
-      serif(g, 547, 143, "Anahtar?", 27);
-      caption(g, "Üç vuruş  •  eski emir  •  boş cep");
+      if (g.choice) key(g, 526, 220, 1.05);
+      serif(g, 547, 143, g.choice ? "Anahtar burada" : "Anahtar?", 27);
+      caption(g, g.choice ? "Üç vuruş  •  eski emir  •  dolu cep" : "Üç vuruş  •  eski emir  •  boş cep");
     },
   );
+  scenes["turlerin-poetikasi"].choices = {
+    label: "Görevlinin cebi",
+    options: ["Cep boş", "Anahtar cebinde"],
+    results: [
+      "Anahtarın kayıp olması, kapıdaki üç vuruşa ve eski emre yeni bir engel ekler.",
+      "Anahtarın varlığı kayıp nesne bilmecesini ortadan kaldırır. Görevlinin kapıyı açmayı seçip seçmeyeceği öne çıkar.",
+    ],
+    captions: [
+      null,
+      [
+        "Kapının arkasından aynı üç vuruş gelir.",
+        "Görevlinin eski emre ilişkin sözü değişmez. Bu kez ceketin cebinde anahtar görünür.",
+        "Anahtarın varlığı kayıp nesne bilmecesini ortadan kaldırır. Görevlinin kapıyı açmayı seçip seçmeyeceği öne çıkar.",
+      ],
+    ],
+  };
   add(
     "akademik-yazma-ve-kaynak-kullanimi",
     "Alıntının sınır çizgisi",
@@ -665,15 +891,35 @@
       ],
     ],
     (g, t) => {
-      serif(g, 400, 146, "tek başına, gece gündüz", 38);
+      if (g.choice) {
+        serif(g, 292, 146, "tek başına,", 37, "#a08f75");
+        serif(g, 511, 146, "gece gündüz", 37);
+      } else serif(g, 400, 146, "tek başına, gece gündüz", 38);
       let p = g.phase(t, 0.12, 0.7);
-      serif(g, 170 + 20 * p, 141, "“", 54, red);
+      serif(g, (g.choice ? 374 : 170) + 20 * p, 141, "“", 54, red);
       serif(g, 633 - 20 * p, 141, "”", 54, red);
-      g.line(208, 164, 208 + 385 * p, 164, red, 2);
-      serif(g, 400, 237, "Yalnız çalışan bir usta.", 27, sea);
+      const left = g.choice ? 408 : 208;
+      g.line(left, 164, left + (593 - left) * p, 164, red, 2);
+      serif(g, 400, 237, g.choice ? "Gece gündüz çalışan bir usta." : "Yalnız çalışan bir usta.", 27, sea);
       caption(g, "Üstte kaynak sözleri  •  altta okurun yorumu");
     },
   );
+  scenes["akademik-yazma-ve-kaynak-kullanimi"].choices = {
+    label: "Aktarılan bölüm",
+    options: ["İfadenin tamamı", "Yalnız zaman ifadesi"],
+    results: [
+      "“Tek başına, gece gündüz” hem yalnız çalışma hem de süre yorumuna metinden dayanak sağlar.",
+      "Dar alıntı çalışma süresi yorumuna dayanak verir. Tek başına çalışan bir usta sonucuna varmak için dışarıda kalan sözleri de göstermek gerekir.",
+    ],
+    captions: [
+      null,
+      [
+        "Kaynakta yer alan söz dizisi aynı. Alıntının sınırlarını özellikle zaman belirten iki sözcüğe daralt.",
+        "Tırnaklar yalnız “gece gündüz” sözünü çevreler. Yalnızlık bildiren kelimeler alıntının dışında kalır.",
+        "Dar alıntı çalışma süresi yorumuna dayanak verir. Tek başına çalışan bir usta sonucuna varmak için dışarıda kalan sözleri de göstermek gerekir.",
+      ],
+    ],
+  };
   add(
     "uslup-istatistigi-ve-yazar-tanima",
     "Bir denemede üç küçük sözcük",
@@ -694,15 +940,48 @@
       ].forEach(([w, n], i) => {
         let y = 112 + i * 73;
         serif(g, 159, y, w, 27);
-        g.text(689, y, n, 22, ink, "center");
-        for (let j = 0; j < n; j++) {
+        const f = (n * 1000) / 1646;
+        g.text(
+          689,
+          y,
+          g.choice ? f.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) : n,
+          22,
+          ink,
+          "center",
+        );
+        if (g.choice) {
+          g.rect(230, y - 20, 26 * f * g.phase(t, 0.07, 0.85), 19, sea);
+          for (let k = 0; k <= 10; k++) g.line(230 + k * 26, y + 1, 230 + k * 26, y + 8, ink, 1);
+        }
+        for (let j = 0; !g.choice && j < n; j++) {
           let p = g.phase(t, j * 0.032, 0.42 + j * 0.032);
           g.rect(230 + j * 26, y - 23, 19, 28 * p, sea);
         }
       });
-      caption(g, "Her taş bir kullanım  •  metin uzunluğu 1.646 sözcük");
+      caption(
+        g,
+        g.choice
+          ? "Bir bölme  •  bin sözcükte bir kullanım"
+          : "Her taş bir kullanım  •  metin uzunluğu 1.646 sözcük",
+      );
     },
   );
+  scenes["uslup-istatistigi-ve-yazar-tanima"].choices = {
+    label: "Sayımın birimi",
+    options: ["Metindeki kullanım", "Bin sözcük başına"],
+    results: [
+      "1.646 sözcüklük metinde upon 0, whilst 1, on 16 kez geçer.",
+      "Bin sözcük başına sıklıklar yaklaşık 0, 0,61 ve 9,72 olur. Bu ölçek farklı uzunluktaki metinleri karşılaştırmaya elverişlidir.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı metin ve aynı sayımlar kullanılıyor. Karşılaştırma birimini bin sözcüğe değiştir.",
+        "Her ham sayıyı 1.646’ya bölüp 1.000 ile çarp. Şerit boyunca her tam bölüm binde bir kullanımdır.",
+        "Bin sözcük başına sıklıklar yaklaşık 0, 0,61 ve 9,72 olur. Bu ölçek farklı uzunluktaki metinleri karşılaştırmaya elverişlidir.",
+      ],
+    ],
+  };
   add(
     "zipf-yasasi-ve-dil-istatistigi",
     "Küçük bir metnin sıklık sırası",
@@ -716,9 +995,11 @@
       ],
     ],
     (g, t) => {
-      let words = ["kuş", "uçar", "kuş", "konar", "kuş", "susar"],
-        rank = [0, 1, 0, 2, 0, 3],
-        stack = [0, 0, 1, 0, 2, 0];
+      let words = g.choice
+          ? ["kuş", "uçar", "çocuk", "konar", "kuş", "çocuk"]
+          : ["kuş", "uçar", "kuş", "konar", "kuş", "susar"],
+        rank = g.choice ? [0, 2, 1, 3, 0, 1] : [0, 1, 0, 2, 0, 3],
+        stack = g.choice ? [0, 0, 0, 0, 1, 1] : [0, 0, 1, 0, 2, 0];
       words.forEach((w, i) => {
         let p = g.phase(t, i * 0.065, 0.56 + i * 0.065);
         let x = (96 + i * 120) * (1 - p) + (164 + rank[i] * 153) * p,
@@ -729,5 +1010,21 @@
       caption(g, "Altı kullanım  •  dört farklı sözcük");
     },
   );
+  scenes["zipf-yasasi-ve-dil-istatistigi"].choices = {
+    label: "Altı sözcüklük örnek",
+    options: ["Kuş üç kez", "Kuş ve çocuk ikişer kez"],
+    results: [
+      "En sık sözcük üç, diğer üç sözcük birer kez kullanılır.",
+      "Birinciliği kuş ile çocuk paylaşır. Aynı metin uzunluğu ve aynı farklı sözcük sayısı iki farklı sıklık sırası üretebilir.",
+    ],
+    captions: [
+      null,
+      [
+        "“Kuş uçar, çocuk konar, kuş, çocuk.” Altı sözcük taşını izle.",
+        "Aynı sözcükler üst üste geldiğinde iki yığında ikişer, diğer iki yığında birer taş birikir.",
+        "Birinciliği kuş ile çocuk paylaşır. Aynı metin uzunluğu ve aynı farklı sözcük sayısı iki farklı sıklık sırası üretebilir.",
+      ],
+    ],
+  };
   window.AcelyaScenes.register(scenes);
 })();

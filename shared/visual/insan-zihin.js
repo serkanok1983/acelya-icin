@@ -178,19 +178,20 @@
         let y = 131 + i * 110;
         g.line(235, y, 565, y, light, 4);
         let dir = i ? -1 : 1;
-        for (let [x, d] of [
-          [235, dir],
-          [565, -dir],
-        ])
-          g.path(
-            [
-              [x + 36 * d, y - 29],
-              [x, y],
-              [x + 36 * d, y + 29],
-            ],
-            i ? red : teal,
-            4,
-          );
+        if (!g.choice)
+          for (let [x, d] of [
+            [235, dir],
+            [565, -dir],
+          ])
+            g.path(
+              [
+                [x + 36 * d, y - 29],
+                [x, y],
+                [x + 36 * d, y + 29],
+              ],
+              i ? red : teal,
+              4,
+            );
       }
       let y = 299 - 42 * g.phase(t, 0.14, 0.86);
       rail(g, 235, y, 330, 15);
@@ -199,6 +200,22 @@
       cap(g, "İki gövde aynı iki düşey iz arasındadır.");
     },
   );
+  scenes["algi-psikolojisi"].choices = {
+    label: "Çizgi uçları",
+    options: ["Ters yönlü kanatlar", "Kanatsız uçlar"],
+    results: [
+      "Zıt kanatlara rağmen iki gövde 330 çizim birimi uzunluğundadır.",
+      "Kanatsız görünümde de iki çizgi eşit uzunluktadır. İki görünüm arasında kendi uzunluk yargını karşılaştır.",
+    ],
+    captions: [
+      null,
+      [
+        "Uçlardaki kanatları kaldır, çizgilerin başlangıç ve bitiş noktalarını koru.",
+        "Cetvel iki gövdenin altına ilerliyor. İşaretler yine aynı uçlara düşüyor.",
+        "Kanatsız görünümde de iki çizgi eşit uzunluktadır. İki görünüm arasında kendi uzunluk yargını karşılaştır.",
+      ],
+    ],
+  };
   add(
     "bellek-ve-ogrenme",
     "Bir heceyi iki farklı aralıkta çağır",
@@ -251,26 +268,43 @@
           12,
         );
       } else if (t < 0.71) {
-        for (let i = 0; i < 21; i++) {
-          const x = 218 + ((i * 53) % 351),
-            y = 88 + ((i * 39) % 173);
-          g.path(
-            [
-              [x, y],
-              [x + 13, y + 22],
-              [x - 4, y + 26],
-            ],
-            i % 2 ? dark : "#967d68",
-            4,
-          );
-        }
+        if (!g.choice)
+          for (let i = 0; i < 21; i++) {
+            const x = 218 + ((i * 53) % 351),
+              y = 88 + ((i * 39) % 173);
+            g.path(
+              [
+                [x, y],
+                [x + 13, y + 22],
+                [x - 4, y + 26],
+              ],
+              i % 2 ? dark : "#967d68",
+              4,
+            );
+          }
       } else {
         eye(g, 400, 177, 1.3);
         label(g, 400, 248, "Hangi yön?", 25, dark);
       }
-      cap(g, t < 0.33 ? "Ok" : t < 0.71 ? "Görsel maske" : "Yön bildirimi");
+      cap(g, t < 0.33 ? "Ok" : t < 0.71 ? (g.choice ? "Boş ekran" : "Görsel maske") : "Yön bildirimi");
     },
   );
+  scenes["bilinc-kuramlari"].choices = {
+    label: "Oktan sonra",
+    options: ["Çizgi maskesi", "Boş ekran"],
+    results: [
+      "Desenli maskede okun arkasından yeni çizgiler gelir.",
+      "Bildirim sorusu iki denemede aynıdır. Maske kaldırıldığında yönü nasıl algıladığını karşılaştır.",
+    ],
+    captions: [
+      null,
+      [
+        "Sağa dönük ok aynı süreyle gösterilir.",
+        "Bu denemede okun ardından desen yerine aynı zemin rengi kalır.",
+        "Bildirim sorusu iki denemede aynıdır. Maske kaldırıldığında yönü nasıl algıladığını karşılaştır.",
+      ],
+    ],
+  };
   add(
     "bilissel-psikoloji-ve-terapi",
     "Yazıyı mı okuyorsun, rengini mi?",
@@ -310,12 +344,40 @@
     (g, t) => {
       g.rect(415, 94, 144, 178, "#66554b", gold, 3);
       g.circle(536, 196, 5, gold);
+      if (g.choice) {
+        const k = g.phase(t, 0.4, 0.77);
+        g.rect(419, 98, 134 * k, 169, dark);
+        g.circle(483, 213, 14 * k, gold);
+      }
       g.circle(247, 145, 39, t < 0.66 ? gold : "#5b6871", light, 2);
       g.rect(193, 209, 109, 42, "#354952", blue, 2);
-      label(g, 248, 238, (0.6 - 0.15 * g.phase(t, 0.5, 1)).toFixed(2).replace(".", ","), 24);
-      cap(g, "İpucu var  •  bu turda ödül yok");
+      label(
+        g,
+        248,
+        238,
+        (0.6 + (g.choice ? 0.1 : -0.15) * g.phase(t, 0.5, 1)).toFixed(2).replace(".", ","),
+        24,
+      );
+      if (g.choice) cap(g, "İpucu var  •  ödül geldi");
+      else cap(g, "İpucu var  •  bu turda ödül yok");
     },
   );
+  scenes["davraniscilik-ve-ogrenme-kuramlari"].choices = {
+    label: "Bu denemenin sonucu",
+    options: ["Ödül yok", "Ödül var"],
+    results: [
+      "Ödülsüz denemede beklenti 0,60’tan 0,45’e iner.",
+      "0,25 öğrenme katsayısıyla beklenti 0,60 + 0,25 × 0,40 = 0,70 olur.",
+    ],
+    captions: [
+      null,
+      [
+        "Başlangıç beklentisi yine 0,60.",
+        "Bu kez kapı açılır ve sonuç 1 olur. Tahmin hatası 1 − 0,60 = 0,40’tır.",
+        "0,25 öğrenme katsayısıyla beklenti 0,60 + 0,25 × 0,40 = 0,70 olur.",
+      ],
+    ],
+  };
   add(
     "ego-psikolojisi-ve-nesne-iliskileri",
     "Oyundan yaklaşmaya ve geri",
@@ -332,12 +394,30 @@
       floor(g);
       person(g, 562, 245, red, 1.6);
       let q = t < 0.4 ? g.phase(t, 0, 0.4) : 1 - g.phase(t, 0.47, 0.94);
+      if (g.choice && t >= 0.4) q = 1;
       person(g, 267 + 224 * q, 243, teal, 0.91);
       block(g, 185, 230, 25, gold);
       block(g, 215, 226, 29, blue);
-      cap(g, "Bakım veren döndü  →  yaklaşma  →  bloklarla oyun");
+      if (g.choice) cap(g, "Bakım veren döndü → yaklaşma → yanında kalma");
+      else cap(g, "Bakım veren döndü  →  yaklaşma  →  bloklarla oyun");
     },
   );
+  scenes["ego-psikolojisi-ve-nesne-iliskileri"].choices = {
+    label: "Gözlem kaydı",
+    options: ["Oyuna geri döndü", "Yanında kaldı"],
+    results: [
+      "Yaklaşmanın ardından çocuk blokların yanına geri döner.",
+      "Gözlenen iki dizide yaklaşmayı izleyen davranış değişmiştir. Bu kayıtlar yalnız başına çocuğun gerekçesini açıklamaz.",
+    ],
+    captions: [
+      null,
+      [
+        "Bakım veren odaya girdiğinde çocuk yine yaklaşır.",
+        "Aynı süre izlenen ikinci kayıtta çocuk bakım verenin yanında kalır.",
+        "Gözlenen iki dizide yaklaşmayı izleyen davranış değişmiştir. Bu kayıtlar yalnız başına çocuğun gerekçesini açıklamaz.",
+      ],
+    ],
+  };
   add(
     "evrimsel-psikoloji-ve-karsilastirmali-yontem",
     "Sürü hangi anda başını kaldırıyor?",
@@ -354,6 +434,19 @@
       ],
     ],
     (g, t) => {
+      if (g.choice)
+        g.path(
+          [
+            [73 + 510 * t, 95],
+            [132 + 510 * t, 116],
+            [164 + 510 * t, 95],
+            [137 + 510 * t, 133],
+          ],
+          null,
+          0,
+          "#8c9ba2",
+          true,
+        );
       for (let i = 0; i < 6; i++) {
         let x = 130 + i * 105;
         g.line(x - 45, 245, x + 44, 245, "#697d75", 2);
@@ -361,15 +454,37 @@
           g,
           x,
           226,
-          i ? g.phase(t, 0.33 + i * 0.03, 0.66 + i * 0.02) : g.phase(t, 0.05, 0.34),
+          g.choice
+            ? g.phase(t, 0.1 + i * 0.012, 0.34 + i * 0.012)
+            : i
+              ? g.phase(t, 0.33 + i * 0.03, 0.66 + i * 0.02)
+              : g.phase(t, 0.05, 0.34),
           i ? teal : red,
         );
       }
       let q = g.phase(t, 0.16, 0.63);
-      for (let i = 0; i < 3; i++) if (t < 0.7) g.circle(165, 187, 8 + i * 6 + q * 14, null, gold, 1.4);
+      for (let i = 0; i < 3; i++)
+        if (g.choice ? t > 0.55 && t < 0.85 : t < 0.7)
+          g.circle(165, 187, 8 + i * 6 + q * 14, null, gold, 1.4);
       cap(g, "Ses kaydı ile baş hareketini aynı zaman ekseninde tut.");
     },
   );
+  scenes["evrimsel-psikoloji-ve-karsilastirmali-yontem"].choices = {
+    label: "Kayıttaki hareket sırası",
+    options: ["Önce kuş sesi", "Önce ortak gölge"],
+    results: [
+      "Başların sesten sonra kalkması sesin olası bir ipucu olduğunu düşündürür.",
+      "Bu sıra, duyulan sesin bütün baş hareketlerini başlattığı yorumuyla uyuşmaz.",
+    ],
+    captions: [
+      null,
+      [
+        "Yeni kayıtta sürünün üzerinden bir gölge geçiyor.",
+        "Kuşların başları ilk kuşun sesinden önce yükselmeye başlıyor.",
+        "Bu sıra, duyulan sesin bütün baş hareketlerini başlattığı yorumuyla uyuşmaz.",
+      ],
+    ],
+  };
   add(
     "freud-ve-klasik-psikanaliz",
     "Prova saati kayınca hangi iz değişir?",
@@ -387,7 +502,7 @@
         let y = 125 + i * 65;
         label(g, 160, y + 5, i + 1 + ". prova");
         rail(g, 267, y, 350, 7);
-        let start = i === 2 ? 472 : 411;
+        let start = i === 2 && !g.choice ? 472 : 411;
         g.line(start, y - 15, start, y + 15, red, 4);
         let x = 285 + 181 * g.phase(t, i * 0.15, 0.58 + i * 0.15);
         g.circle(x, y, 8, teal);
@@ -395,6 +510,22 @@
       cap(g, "Düşey çizgi prova başlangıcı  •  nokta oyuncunun varışı");
     },
   );
+  scenes["freud-ve-klasik-psikanaliz"].choices = {
+    label: "Üçüncü prova",
+    options: ["Geç başlıyor", "Eski saatte başlıyor"],
+    results: [
+      "Başlangıç ileri alındığında varış üçüncü provaya yetişir.",
+      "Sabit varış saati bu koşulda üç provada da geç kalmaya yol açar.",
+    ],
+    captions: [
+      null,
+      [
+        "Varış kayıtlarını aynı bırak.",
+        "Üçüncü provanın başlangıcı ilk iki provayla aynı çizgiye taşınır.",
+        "Sabit varış saati bu koşulda üç provada da geç kalmaya yol açar.",
+      ],
+    ],
+  };
   add(
     "gelisim-psikolojisi",
     "Yaş farkını kuşak farkından ayır",
@@ -415,12 +546,28 @@
         let x = 205 + i * 315;
         person(g, x, 199, i ? red : teal, 1.55);
         rail(g, x - 76, 249, 152, 10);
-        g.circle(x - 55 + 84 * t, 249, 8, i ? red : teal);
-        label(g, x, 293, (i ? 72 - 8 * t : 92 - 8 * t).toFixed(0) + " puan");
+        g.circle(x - 55 + (g.choice ? 42 : 84) * t, 249, 8, i ? red : teal);
+        label(g, x, 293, ((i ? 72 : 92) - (g.choice ? 4 : 8) * t).toFixed(0) + " puan");
       }
       cap(g, "Aynı iki kuşağı modelde yirmi yıl ilerlet.");
     },
   );
+  scenes["gelisim-psikolojisi"].choices = {
+    label: "Modeldeki yıllık yaş etkisi",
+    options: ["−0,4 puan", "−0,2 puan"],
+    results: [
+      "Yirmi yıldaki −8 puan yaş etkisi varsayılırsa 20 puanlık kesit farkının 12 puanı kuşak terimine kalır.",
+      "Gözlenen 20 puanlık kesit farkının bu modelde 4 puanı yaşa, 16 puanı kuşağa bağlanır.",
+    ],
+    captions: [
+      null,
+      [
+        "İki kuşağın başlangıç puanları yine 92 ve 72.",
+        "Yirmi yıl boyunca yılda −0,2 puanlık yaş etkisi varsay. Puanlar 88 ve 68 olur.",
+        "Gözlenen 20 puanlık kesit farkının bu modelde 4 puanı yaşa, 16 puanı kuşağa bağlanır.",
+      ],
+    ],
+  };
   add(
     "gestalt-psikolojisi-ve-algi",
     "Altı nokta ne zaman üç çift olur?",
@@ -434,7 +581,7 @@
       ],
     ],
     (g, t) => {
-      let a = [0, 1, 5, 6, 10, 11];
+      let a = g.choice ? [0, 1, 2, 9, 10, 11] : [0, 1, 5, 6, 10, 11];
       a.forEach((n, i) => {
         const x = 138 + 524 * (((1 - t) * i) / 5 + (t * n) / 11);
         g.circle(x, 180, 18, light);
@@ -444,6 +591,22 @@
       cap(g, "Aralık değişiyor  •  altı nokta aynı kalıyor");
     },
   );
+  scenes["gestalt-psikolojisi-ve-algi"].choices = {
+    label: "Son nokta düzeni",
+    options: ["Üç çift", "İki üçlü"],
+    results: [
+      "Kısa aralıkların ikilileri yakınlaştırması üç çift görünümünü güçlendirir.",
+      "Altı nokta iki üçlü küme hâlinde görülebilir. Öğe sayısı aynı, yakınlık düzeni farklıdır.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı altı nokta eşit aralıklarla başlıyor.",
+        "Ortadaki aralık açılırken iki uçta üçer nokta birbirine yaklaşıyor.",
+        "Altı nokta iki üçlü küme hâlinde görülebilir. Öğe sayısı aynı, yakınlık düzeni farklıdır.",
+      ],
+    ],
+  };
   add(
     "humanistik-ve-varoluscu-psikoloji",
     "Atölyeden sonra son otobüs",
@@ -486,10 +649,32 @@
       person(g, 607, 247, red, 1.5);
       let d = g.phase(t, 0.05, 0.5);
       folded(g, 227 + 333 * d, 170 - 24 * Math.sin(d * Math.PI), 0.9);
-      for (let j = 0; j < 3; j++) g.circle(375 + j * 20, 253, 3 + j * Math.max(0, t - 0.5) * 2, "#8b9b9f");
-      cap(g, "“Sonra konuşuruz.”  •  Ardından sessizlik");
+      if (g.choice && t > 0.5) {
+        let k = g.phase(t, 0.5, 0.95);
+        folded(g, 572 - 335 * k, 217, 0.85);
+        label(g, 420, 284, "Saat üçte?");
+      } else
+        for (let j = 0; j < 3; j++) g.circle(375 + j * 20, 253, 3 + j * Math.max(0, t - 0.5) * 2, "#8b9b9f");
+      if (g.choice) cap(g, "Öneriye zaman bildiren yanıt");
+      else cap(g, "“Sonra konuşuruz.”  •  Ardından sessizlik");
     },
   );
+  scenes["iliskisel-psikanaliz-ve-zihinsellestirme"].choices = {
+    label: "Arda’nın karşılığı",
+    options: ["Sessiz kalıyor", "Saat öneriyor"],
+    results: [
+      "Sessizliğin niyetini yalnızca susulan süreden anlayamayız.",
+      "Saat önerisi, geri dönme niyetine ilişkin ek bir davranışsal kanıt sunar.",
+    ],
+    captions: [
+      null,
+      [
+        "Derya yine daha sonra konuşmayı önerir.",
+        "İkinci kişi bu kez bir saat yazar ve karşılık gönderir.",
+        "Saat önerisi, geri dönme niyetine ilişkin ek bir davranışsal kanıt sunar.",
+      ],
+    ],
+  };
   add(
     "karar-ve-bilissel-yanliliklar",
     "Kesin sonuç ne zaman kaybolur?",
@@ -612,14 +797,31 @@
         2,
       );
       g.rect(184, 216, 41, 22, light);
-      g.text(204, 231, "Üye", 13, dark, "center");
+      g.text(204, 231, g.choice ? "Konuk" : "Üye", 13, dark, "center");
       g.rect(459, 187, 139, 76, "#99725a", gold, 3);
       g.line(480, 196, 576, 196, dark, 5);
       let d = g.phase(t, 0.15, 0.88);
-      folded(g, 253 + 272 * d, 173 + 22 * d - 30 * Math.sin(d * Math.PI), 0.64);
-      cap(g, "Üyelik kartı  •  öneri kutusu");
+      folded(g, 253 + (g.choice ? 112 : 272) * d, 173 + 22 * d - 30 * Math.sin(d * Math.PI), 0.64);
+      if (g.choice) cap(g, "Konuk kartı  •  fiş kutu dışında kaldı");
+      else cap(g, "Üyelik kartı  •  öneri kutusu");
     },
   );
+  scenes["lacan-fromm-ve-horney"].choices = {
+    label: "Kulüp kartı",
+    options: ["Üye", "Ziyaretçi"],
+    results: [
+      "Üye kartıyla öneri kutusuna fiş bırakılabilir.",
+      "Unvan değiştiğinde aynı öneri, kurumun kuralı yüzünden kutuya ulaşamıyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Kartta bu kez “Ziyaretçi” yazıyor.",
+        "Kulübün yalnızca üyelere açık kutusu fişi kabul etmiyor.",
+        "Unvan değiştiğinde aynı öneri, kurumun kuralı yüzünden kutuya ulaşamıyor.",
+      ],
+    ],
+  };
   add(
     "motivasyon-ve-duygu-kuramlari",
     "Göreve devam edenler",
@@ -633,7 +835,7 @@
       ],
     ],
     (g, t) => {
-      [12, 7].forEach((n, i) => {
+      [12, g.choice ? 12 : 7].forEach((n, i) => {
         let x = 97 + i * 371;
         for (let j = 0; j < 20; j++) {
           let d = g.phase(t, 0.13 + j * 0.016, 0.59 + j * 0.016);
@@ -650,6 +852,22 @@
       cap(g, "Renkli kişiler görevi sürdürenlerdir.");
     },
   );
+  scenes["motivasyon-ve-duygu-kuramlari"].choices = {
+    label: "İkinci grubun gözlenen kaydı",
+    options: ["7 kişi sürdürdü", "12 kişi sürdürdü"],
+    results: [
+      "Seçme hakkı verilen grubun devam oranı bu örnekte 25 yüzde puan daha yüksektir.",
+      "İki grupta da 12/20 = %60 devam var. Bu örnekte oran farkı sıfırdır.",
+    ],
+    captions: [
+      null,
+      [
+        "İki grubun da yirmi üyesi var.",
+        "İkinci kayıt, görevi atanmış grupta on iki kişinin devam ettiğini gösteriyor.",
+        "İki grupta da 12/20 = %60 devam var. Bu örnekte oran farkı sıfırdır.",
+      ],
+    ],
+  };
   add(
     "psikanalizden-ayrilanlar",
     "Tek rol mü, ortak sahne mi?",
@@ -665,9 +883,9 @@
     (g, t) => {
       g.rect(85, 230, 630, 49, "#79594c");
       for (let k = 0; k < 6; k++) g.line(89 + k * 114, 234, 99 + k * 114, 278, "#95745e", 2);
-      person(g, 195 + 129 * t, 229, teal, 1.32);
-      person(g, 455 - 24 * t, 229, red, 1.25);
-      person(g, 574 - 65 * t, 229, blue, 1.25);
+      person(g, 195 + (g.choice ? 202 : 129) * t, 229, teal, 1.32);
+      person(g, 455 + (g.choice ? 73 : -24) * t, 229, red, 1.25);
+      person(g, 574 + (g.choice ? 76 : -65) * t, 229, blue, 1.25);
       g.path(
         [
           [80, 48],
@@ -696,9 +914,26 @@
         "#915c53",
         true,
       );
-      cap(g, "Liste okundu  →  ortak prova önerildi");
+      if (g.choice) cap(g, "Liste okundu → tek kişilik prova");
+      else cap(g, "Liste okundu  →  ortak prova önerildi");
     },
   );
+  scenes["psikanalizden-ayrilanlar"].choices = {
+    label: "Grubun önerisi",
+    options: ["Ortak prova", "Tek kişilik prova"],
+    results: [
+      "Ortak sahne önerisinde oyuncular birbirlerine yaklaşır.",
+      "Tek başına provada oyuncunun kendi seçimlerini, ortak provada roller arası eşgüdümü izlemek mümkündür.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı rol listesi okunur.",
+        "İkinci örnekte oyuncu tek kişilik bir sahneyi deniyor, öteki oyuncular kenarda izliyor.",
+        "Tek başına provada oyuncunun kendi seçimlerini, ortak provada roller arası eşgüdümü izlemek mümkündür.",
+      ],
+    ],
+  };
   add(
     "psikiyatri-tarihi-ve-tani-sistemleri",
     "İki değerlendirici aynı kaydı nasıl kodluyor?",
@@ -718,10 +953,12 @@
         [0, 0],
         [0, 1],
       ];
+      if (g.choice) pairs = pairs.map(([a]) => [a, a]);
       pairs.forEach((pair, i) => {
         let x = 96 + i * 161;
         g.rect(x, 107, 129, 144, "#dbc9aa", gold, 2);
         g.text(x + 65, 138, "Fiş " + (i + 1), 19, dark, "center");
+        if (t > 0.65 && pair[0] === pair[1]) g.rect(x + 8, 145, 113, 93, null, teal, 3);
         pair.forEach((v, k) => {
           let d = g.phase(t, i * 0.06 + k * 0.14, 0.46 + i * 0.06 + k * 0.14);
           if (d)
@@ -738,6 +975,22 @@
       cap(g, "Dört temsili fiş  •  iki bağımsız kodlama");
     },
   );
+  scenes["psikiyatri-tarihi-ve-tani-sistemleri"].choices = {
+    label: "İkinci kodlama dizisi",
+    options: ["İki uyuşma", "Dört uyuşma"],
+    results: [
+      "Dört temsili kaydın ikisi aynı biçimde kodlanmıştır.",
+      "Dört fişte dört uyuşma vardır. Tam uyum, kodların doğru bir dış ölçütü yakaladığını tek başına göstermez.",
+    ],
+    captions: [
+      null,
+      [
+        "A’nın dört fişteki kodları sabit.",
+        "B’nin ikinci kodlama dizisindeki işaretlerini A’nın işaretleriyle karşılaştır.",
+        "Dört fişte dört uyuşma vardır. Tam uyum, kodların doğru bir dış ölçütü yakaladığını tek başına göstermez.",
+      ],
+    ],
+  };
   add(
     "psikoloji-ekolleri-dizini",
     "İki kişinin konuşmasına üçüncü kişi katılınca",
@@ -756,13 +1009,30 @@
         c = [404, 129];
       g.line(...a, ...b, teal, 4);
       let d = g.phase(t, 0.16, 0.85);
-      [a, b].forEach((pt) =>
+      (g.choice ? [a] : [a, b]).forEach((pt) =>
         g.line(pt[0], pt[1], pt[0] + (c[0] - pt[0]) * d, pt[1] + (c[1] - pt[1]) * d, red, 3),
       );
       [a, b, c].forEach(([x, y], i) => person(g, x, y, i === 2 ? red : teal, 1.22));
-      cap(g, "İki kişilik etkileşim  →  üç ilişkili konum");
+      if (g.choice) cap(g, "Üç kişi  •  iki bağlantı");
+      else cap(g, "İki kişilik etkileşim  →  üç ilişkili konum");
     },
   );
+  scenes["psikoloji-ekolleri-dizini"].choices = {
+    label: "Üçüncü kişinin bağlantısı",
+    options: ["İkisiyle de konuşuyor", "Yalnız biriyle konuşuyor"],
+    results: [
+      "Üç kişi arasında üç ayrı konuşma bağlantısı görünür.",
+      "Üç kişi yine oradadır ama gözlem kaydında iki ayrı bağlantı vardır.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk iki kişi arasındaki konuşma sürüyor.",
+        "Üçüncü kişi bu sefer yalnız ilk kişiye başvuruyor.",
+        "Üç kişi yine oradadır ama gözlem kaydında iki ayrı bağlantı vardır.",
+      ],
+    ],
+  };
   add(
     "psikoloji-ekolleri-ve-tarihi",
     "Ezginin taşınan biçimi",
@@ -816,11 +1086,27 @@
             16,
           );
       }
-      let x = x0 + w * 1.506 * t;
+      let x = x0 + w * (g.choice ? -1 : 1.506) * t;
       g.line(x, 94, x, 269, gold, 3);
       cap(g, "Üstte ham puan  •  altta T puanı");
     },
   );
+  scenes["psikometri-ve-olcme"].choices = {
+    label: "Aynı gruptaki ham puan",
+    options: ["39 puan", "24,14 puan"],
+    results: [
+      "39, ortalamanın yaklaşık 1,51 standart sapma üstündedir. T puanı yaklaşık 65,1’dir.",
+      "Bir standart sapma aşağıdaki ham puan z = −1 ve T = 40 anlamına gelir.",
+    ],
+    captions: [
+      null,
+      [
+        "Ortalama 30,07, standart sapma 5,93 olarak kalır.",
+        "24,14 ile ortalama arasındaki fark −5,93’tür. İşaret bu kez sola ilerler.",
+        "Bir standart sapma aşağıdaki ham puan z = −1 ve T = 40 anlamına gelir.",
+      ],
+    ],
+  };
   add(
     "psikopatoloji-ve-psikoterapi-ekolleri",
     "İki grubun ilerlemesini aynı birimle ölç",
@@ -837,14 +1123,31 @@
       for (let i = 0; i < 2; i++) {
         let y = 144 + i * 90;
         rail(g, 200, y, 410, 10);
-        let x = 200 + 41 * (i ? 6 : 9) * t;
+        let x = 200 + 41 * (i ? (g.choice ? 8 : 6) : 9) * t;
         g.circle(x, y, 12, i ? red : teal);
         label(g, 135, y + 6, i ? "Grup B" : "Grup A");
-        label(g, 664, y + 6, i ? "+6" : "+9", 22);
+        label(g, 664, y + 6, i ? (g.choice ? "+8" : "+6") : "+9", 22);
       }
-      cap(g, "Ortak cetvel  •  grup farkı üç puan");
+      if (g.choice) cap(g, "Ortak cetvel  •  grup farkı bir puan");
+      else cap(g, "Ortak cetvel  •  grup farkı üç puan");
     },
   );
+  scenes["psikopatoloji-ve-psikoterapi-ekolleri"].choices = {
+    label: "B grubunun ortalama ilerlemesi",
+    options: ["6 puan", "8 puan"],
+    results: [
+      "A ve B arasındaki 3 puanlık fark, ortak standart sapmanın 0,60 katıdır.",
+      "Ortak standart sapma 5 puanken standartlaştırılmış fark 1/5 = 0,20 olur.",
+    ],
+    captions: [
+      null,
+      [
+        "A grubu dokuz puan ilerler.",
+        "B grubunun gözlenen ortalamasını sekiz puana getir. İki işaret arasında bir puan kalır.",
+        "Ortak standart sapma 5 puanken standartlaştırılmış fark 1/5 = 0,20 olur.",
+      ],
+    ],
+  };
   add(
     "sistemik-psikoloji-ve-aile-yaklasimlari",
     "Hatırlatma yeniden neden geliyor?",
@@ -864,10 +1167,27 @@
       let d = g.phase(t, 0.05, 0.43),
         e = g.phase(t, 0.54, 0.94);
       folded(g, 210 + 360 * d, 187, 0.78);
-      if (t > 0.54) folded(g, 210 + 360 * e, 222, 0.78);
-      cap(g, "Hatırlatma   •   sessizlik   •   yeni hatırlatma");
+      if (t > 0.54) folded(g, g.choice ? 570 - 360 * e : 210 + 360 * e, 222, 0.78);
+      if (g.choice) cap(g, "Hatırlatma → alındı bildirimi");
+      else cap(g, "Hatırlatma   •   sessizlik   •   yeni hatırlatma");
     },
   );
+  scenes["sistemik-psikoloji-ve-aile-yaklasimlari"].choices = {
+    label: "İlk mesaja yanıt",
+    options: ["Yanıt yok", "Alındı bildirimi"],
+    results: [
+      "Yanıt gelmeyen gözlemde ikinci bir hatırlatma gönderilir.",
+      "İkinci zarf ters yönde gelir. Böylece yanıt ve yeni hatırlatma farklı olaylar olarak kodlanır.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk hatırlatma aynı zamanda gönderilir.",
+        "Bu ek kayıtta sağdaki kişi ilk hatırlatmayı aldığını bildirir.",
+        "İkinci zarf ters yönde gelir. Böylece yanıt ve yeni hatırlatma farklı olaylar olarak kodlanır.",
+      ],
+    ],
+  };
   add(
     "sosyal-psikoloji",
     "Toplamın içindeki görev dağılımı",

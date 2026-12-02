@@ -171,11 +171,39 @@
         sheet(g, x, 100, 178, 166, ["Teklif", "Oylama", "Sonraki işlem"][i]);
         for (let j = 0; j < 4; j++) g.line(x + 21, 164 + j * 14, x + 143, 164 + j * 14, "#cbb997", 1.5);
         let d = g.phase(t, i * 0.24, 0.35 + i * 0.24);
-        if (d) g.text(x + 88, 228, ["210 imza", "385 kabul", "Kayıt ara"][i], 19, clay, "center");
+        if (g.choice && i === 2 && d) {
+          g.circle(x + 88, 184, 18 * d, null, clay, 3);
+          g.circle(x + 88, 184, 12 * d, null, clay, 1.5);
+        }
+        if (d)
+          g.text(
+            x + 88,
+            228,
+            ["210 imza", "385 kabul", g.choice ? "Yayımlandı" : "Kayıt ara"][i],
+            19,
+            clay,
+            "center",
+          );
       }
       cap(g, "Kurgusal dosyada üç ayrı kayıt");
     },
   );
+  scenes["anayasa-hukuku-ve-temel-haklar"].choices = {
+    label: "Dosyadaki son belge",
+    options: ["Son kayıt eksik", "Yayımlanma kaydı var"],
+    results: [
+      "İmzalar ve oylar görülebiliyor. Dosya sonraki işlemi doğrulamıyor.",
+      "Üçüncü kâğıtta yayımlanma kaydı bulunduğundan bu işlem de belgeyle izlenebiliyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Teklif kâğıdındaki 210 imzayı bul.",
+        "Oylama tutanağında 385 kabul oyu var. Bu sayı aynı dosyanın ikinci işlemine ait.",
+        "Üçüncü kâğıtta yayımlanma kaydı bulunduğundan bu işlem de belgeyle izlenebiliyor.",
+      ],
+    ],
+  };
   scene(
     "antropoloji-kuramlari",
     "Avluda el değiştiren kap",
@@ -217,7 +245,7 @@
       );
       person(g, 280, 284, sea, 1.6);
       person(g, 528, 284, clay, 1.6);
-      let a = 0.5 - 0.5 * Math.cos(t * 3 * Math.PI);
+      let a = g.choice ? g.phase(t, 0, 0.55) : 0.5 - 0.5 * Math.cos(t * 3 * Math.PI);
       let x = 314 + 178 * a,
         y = 227 - 18 * Math.sin(a * Math.PI);
       g.path(
@@ -235,6 +263,22 @@
       cap(g, "Avlu • el değiştirme • yerel açıklama");
     },
   );
+  scenes["antropoloji-kuramlari"].choices = {
+    label: "Gözlenen hareket",
+    options: ["Kap gidip geliyor", "Kap karşıda kalıyor"],
+    results: [
+      "Gözlem süresinde kap birden çok kez el değiştiriyor.",
+      "Tek yönlü aktarım hediye yorumuyla bağdaşır. Bunu doğrulamak için katılımcıların açıklaması gerekir.",
+    ],
+    captions: [
+      null,
+      [
+        "Kap soldaki kişiden sağdakine geçer.",
+        "Gözlem bitene kadar ikinci kişi kabı tutar. Deftere geri dönüş yazılamaz.",
+        "Tek yönlü aktarım hediye yorumuyla bağdaşır. Bunu doğrulamak için katılımcıların açıklaması gerekir.",
+      ],
+    ],
+  };
   scene(
     "arkeoloji-ve-tarihleme",
     "Bir kömür hangi katmana ait?",
@@ -263,7 +307,22 @@
         pts.push([742, 315]);
         g.path(pts, null, 0, ["#92765c", "#b19673", "#99846e", "#6d685c"][j], true);
       }
-      let x = 391,
+      if (g.choice)
+        g.path(
+          [
+            [455, 102],
+            [569, 104],
+            [547, 191],
+            [521, 246],
+            [487, 254],
+            [472, 217],
+          ],
+          sand,
+          3,
+          "#55483b",
+          true,
+        );
+      let x = g.choice ? 505 : 391,
         y = 207;
       g.path(
         [
@@ -284,6 +343,22 @@
       cap(g, "Dolgu • ocak • kömür örneği");
     },
   );
+  scenes["arkeoloji-ve-tarihleme"].choices = {
+    label: "Örneğin bağlamı",
+    options: ["Kesintisiz tabaka", "Sonradan açılmış çukur"],
+    results: [
+      "Kesintisiz tabaka, örnek ile çevresindeki dolgu arasında ilişki kurmaya dayanak sağlar.",
+      "Sonraki çukur eski katmanları kestiği için kömürün yaşı çevredeki tabakayı doğrudan tarihlemez.",
+    ],
+    captions: [
+      null,
+      [
+        "Katmanların sağındaki çukur sınırlarını bul. Eski dolguların üstünden geçiyorlar.",
+        "Kömür parçası kesilmiş tabakanın içinde görünen çukur dolgusundan alınıyor.",
+        "Sonraki çukur eski katmanları kestiği için kömürün yaşı çevredeki tabakayı doğrudan tarihlemez.",
+      ],
+    ],
+  };
   scene(
     "bilim-tarihinden-deneyler",
     "Cavendish terazisinin küçük dönüşü",
@@ -355,12 +430,29 @@
         2,
       );
       slip(g, 180 + 402 * a, 197 - 78 * Math.sin(a * Math.PI));
-      if (t > 0.53) slip(g, 584 - 398 * b, 233 + 34 * Math.sin(b * Math.PI));
+      if (t > 0.53)
+        slip(g, 584 - (g.choice ? 0 : 398 * b), 233 + (g.choice ? 0 : 34 * Math.sin(b * Math.PI)));
       word(g, 153, 292, "A");
       word(g, 647, 292, "B");
-      cap(g, t < 0.5 ? "Önerinin yolculuğu" : "Kabulün ayrı yolculuğu");
+      cap(g, t < 0.5 ? "Önerinin yolculuğu" : g.choice ? "Cevap B’de bekliyor" : "Kabulün ayrı yolculuğu");
     },
   );
+  scenes["borclar-ve-sozlesme-hukuku"].choices = {
+    label: "Dördüncü gün",
+    options: ["Kabul gönderildi", "Kabul henüz gönderilmedi"],
+    results: [
+      "İlk mektuba ek olarak B’den A’ya giden bir kabul zarfı izlenebiliyor.",
+      "Dosyada önerinin ulaşma kaydı var. Bekletilen cevap için gönderme zamanı gösterilemiyor.",
+    ],
+    captions: [
+      null,
+      [
+        "A önerisini ikinci gün yollar.",
+        "Öneri üçüncü gün B’ye varır. B’nin cevap zarfı hâlâ masadadır.",
+        "Dosyada önerinin ulaşma kaydı var. Bekletilen cevap için gönderme zamanı gösterilemiyor.",
+      ],
+    ],
+  };
   scene(
     "ceza-hukukunun-genel-ilkeleri",
     "Göl kaydında olgu ve yorum",
@@ -377,7 +469,7 @@
       g.rect(61, 101, 680, 195, "#345b67");
       waves(g, t, 226);
       for (let i = 0; i < 9; i++) g.line(411, 107 + i * 20, 411, 116 + i * 20, p, 2);
-      let x = 160 + 453 * t;
+      let x = 160 + (g.choice ? 169 * g.phase(t, 0, 0.67) : 453 * t);
       g.path(
         [
           [x - 38, 206],
@@ -395,6 +487,22 @@
       cap(g, "Kurgusal göl sınırı  •  teknenin yönü");
     },
   );
+  scenes["ceza-hukukunun-genel-ilkeleri"].choices = {
+    label: "Teknenin rotası",
+    options: ["Sınırı geçiyor", "Sınıra varmadan duruyor"],
+    results: [
+      "Kayıt, teknenin kurgusal sınırı geçtiğini gösterir. Kişinin niyeti için ayrı kanıt gerekir.",
+      "Bu kayıtta sınırın geçildiği görülmüyor. Sınıra yaklaşma görüntüsü kişinin niyetini de açıklamıyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Kameranın gördüğü kesikli çizgi sınırı temsil ediyor.",
+        "Teknenin pruvasıyla çizgi arasındaki su aralığını izle. Tekne çizgiye ulaşmadan duruyor.",
+        "Bu kayıtta sınırın geçildiği görülmüyor. Sınıra yaklaşma görüntüsü kişinin niyetini de açıklamıyor.",
+      ],
+    ],
+  };
   scene(
     "demografi-ve-nufus",
     "Doğan kuşak zamanla nasıl ilerler?",
@@ -415,15 +523,34 @@
         word(g, 98, y + 6, ages[j]);
       }
       let q = 3 * t;
-      for (let j = 0; j < 11; j++) person(g, 185 + j * 43, 278 - q * 55, sea, 0.65);
+      for (let j = 0; j < 11; j++) {
+        const exit = g.choice && j >= 9 ? g.phase(t, 0.31, 0.53) : 0;
+        if (exit < 1) person(g, 185 + j * 43 + exit * 135, 278 - q * 55, exit ? clay : sea, 0.65);
+      }
       word(g, 407, 87, "Aynı doğum kuşağı", 19);
       cap(g, "Solda yaş  •  her figür aynı kuşaktan bir kişi");
     },
   );
+  scenes["demografi-ve-nufus"].choices = {
+    label: "İzlenen bölgeden göç",
+    options: ["Göç yok", "İki kişi göç ediyor"],
+    results: [
+      "Otuz yıl sonra bölgede aynı kuşaktan on bir kişi sayılır.",
+      "Otuz yaş basamağında bölgede dokuz kişi gözlenir. Göç eden iki kişi de aynı doğum kuşağına aittir.",
+    ],
+    captions: [
+      null,
+      [
+        "Bölgedeki on bir kişi aynı doğum kuşağından.",
+        "On yaş basamağında sağdaki iki kişi bölge dışına çıkar. Çıkışı izlerken yaş çizgisine de bak.",
+        "Otuz yaş basamağında bölgede dokuz kişi gözlenir. Göç eden iki kişi de aynı doğum kuşağına aittir.",
+      ],
+    ],
+  };
   scene(
     "finans-matematigi",
     "Aynı tarihe taşınan üç ödeme",
-    "Kurgusal projedeki ödemeleri yüzde 10 iskonto varsayımıyla aynı tarihte karşılaştır.",
+    "Kurgusal projedeki ödemeleri seçtiğin iskonto oranıyla aynı tarihe taşı.",
     [
       ["Gelecek", "Birinci, ikinci ve üçüncü yıl sonunda 300, 400 ve 600 birim ödeme var."],
       [
@@ -442,14 +569,37 @@
           y = 125 + i * 58;
         g.line(146, y, x, y, "#56757d", 2);
         let q = g.phase(t, i * 0.11, 0.58 + i * 0.11);
+        const value = n / (g.choice ? 1 : 1.1) ** ((i + 1) * q);
+        g.rect(153, y + 12, value * 0.3, 6, i === 1 ? clay : sea);
         coin(g, x - (x - 153) * q, y, 16);
         word(g, x, 102 + i * 58, n + "");
       });
       g.line(145, 74, 145, 295, sea, 3);
       word(g, 145, 322, "Bugün");
-      cap(g, "300 / 1,10    •    400 / 1,10²    •    600 / 1,10³");
+      cap(
+        g,
+        g.choice
+          ? "300 / 1   •   400 / 1   •   600 / 1"
+          : "300 / 1,10    •    400 / 1,10²    •    600 / 1,10³",
+      );
     },
   );
+  scenes["finans-matematigi"].choices = {
+    label: "Yıllık iskonto oranı",
+    options: ["%10", "%0"],
+    results: [
+      "Yüzde 10 iskonto ile üç ödemenin bugünkü değerleri toplamı yaklaşık 1.054,09 birimdir.",
+      "İskonto sıfırsa bugünkü değer 300 + 400 + 600 = 1.300 birimdir.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı üç gelecek ödeme için iskonto oranını sıfıra indir.",
+        "Her dönem için bölen 1 olur. Bugüne taşınan üç şeridin boyu korunur.",
+        "İskonto sıfırsa bugünkü değer 300 + 400 + 600 = 1.300 birimdir.",
+      ],
+    ],
+  };
   scene(
     "frankfurt-okulu-ve-habermas",
     "Açık salonun boş koltukları",
@@ -498,12 +648,30 @@
         if (d > 31) continue;
         let x = 208 + (i % 7) * 63,
           y = 156 + Math.floor(i / 7) * 35;
-        if ([13, 20, 27].includes(d) && t >= (d - 13) / 21) g.circle(x, y - 6, 14, null, clay, 2);
+        const start = g.choice ? 14 : 13;
+        if ([start, start + 7, start + 14].includes(d) && t >= (d - start) / 21)
+          g.circle(x, y - 6, 14, null, clay, 2);
         g.text(x, y, d, 18, charcoal, "center");
       }
-      cap(g, "13 → 20 → 27 Temmuz  •  aynı haftanın günü");
+      cap(g, g.choice ? "14 → 21 → 28 Temmuz  •  çarşamba" : "13 → 20 → 27 Temmuz  •  salı");
     },
   );
+  scenes["hukuka-giris"].choices = {
+    label: "Tebliğ tarihi",
+    options: ["13 Temmuz", "14 Temmuz"],
+    results: [
+      "13 Temmuz’dan başlayan birer haftalık aralıklar 20 ve 27 Temmuz’a denk gelir.",
+      "Başlangıcı bir gün ötelemek üç işareti de bir gün kaydırır. Takvim sayımı tek başına hukuki süreyi belirlemez.",
+    ],
+    captions: [
+      null,
+      [
+        "Öğretim dosyasındaki tebliğ bu kez 14 Temmuz Çarşamba günü yapılıyor.",
+        "Aynı sütunda yedişer günlük adımlarla 21 ve 28 Temmuz’a ilerle.",
+        "Başlangıcı bir gün ötelemek üç işareti de bir gün kaydırır. Takvim sayımı tek başına hukuki süreyi belirlemez.",
+      ],
+    ],
+  };
   scene(
     "ibn-haldun-ve-tarih-felsefesi",
     "Limandan hazineye iki iz",
@@ -525,11 +693,32 @@
       sheet(g, 438, 85, 237, 194, "Gümrük defteri");
       for (let i = 0; i < 4; i++) {
         g.line(457, 145 + i * 25, 652, 145 + i * 25, "#baa991", 1);
-        if (t * 5 > i) g.text(471, 140 + i * 25, i + 1 + ". kayıt", 15, charcoal);
+        if (t * 5 > i) {
+          const exempt = g.choice && i >= 2;
+          if (exempt) g.circle(627, 134 + i * 25, 9, null, clay, 2);
+          else g.rect(620, 127 + i * 25, 12, 12, sea);
+          g.text(471, 140 + i * 25, exempt ? "Muafiyet" : "Tahsilat", 15, charcoal);
+        }
       }
       cap(g, "İskele kaydı  ↔  tahsilat kaydı");
     },
   );
+  scenes["ibn-haldun-ve-tarih-felsefesi"].choices = {
+    label: "Gümrük defterindeki durum",
+    options: ["Dört tahsilat", "İki tahsilat, iki muafiyet"],
+    results: [
+      "Dört satırın her birinde tahsilat izi var.",
+      "Dört girişin ikisi muaf tutuldu. Bu dosyada daha az tahsilat, daha az giriş olduğu anlamına gelmiyor.",
+    ],
+    captions: [
+      null,
+      [
+        "İskele hareketi iki defterde de aynı kalıyor.",
+        "Son iki satırda tahsilat işareti yerine muafiyet damgası beliriyor.",
+        "Dört girişin ikisi muaf tutuldu. Bu dosyada daha az tahsilat, daha az giriş olduğu anlamına gelmiyor.",
+      ],
+    ],
+  };
   scene(
     "isletme-bilimi-ve-yonetim",
     "Bir ürün, iki talep durumu",
@@ -568,15 +757,31 @@
             [637, y],
           ],
           "#6c8c8d",
-          3,
+          12 * (i ? (g.choice ? 0.8 : 0.6) : g.choice ? 0.2 : 0.4),
         );
         word(g, 585, y - 19, i ? "−150" : " +300", 24);
         let d = g.phase(t, i * 0.14, 0.7 + i * 0.14);
         g.circle(242 + 220 * d, 195 + (y - 195) * d, 9, i ? clay : sea);
       }
-      cap(g, "Talep yüksek %40  •  talep düşük %60");
+      cap(g, g.choice ? "Talep yüksek %20  •  talep düşük %80" : "Talep yüksek %40  •  talep düşük %60");
     },
   );
+  scenes["isletme-bilimi-ve-yonetim"].choices = {
+    label: "Yüksek talep olasılığı",
+    options: ["%40", "%20"],
+    results: [
+      "Olasılıklarla ağırlıklandırılmış ortalama sonuç +30 birimdir.",
+      "0,20 × 300 − 0,80 × 150 = −60 birim. Bir dönemin gerçekleşen sonucu yine +300 veya −150 olur.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı ürün ve aynı iki sonuç için yalnız talep olasılıklarını değiştir.",
+        "Kazanç kolu yüzde 20, kayıp kolu yüzde 80 ağırlık taşıyor. Çizgi kalınlıklarını karşılaştır.",
+        "0,20 × 300 − 0,80 × 150 = −60 birim. Bir dönemin gerçekleşen sonucu yine +300 veya −150 olur.",
+      ],
+    ],
+  };
   scene(
     "klasik-iktisat",
     "Kumaşın bedeli kaç çuval tahıl?",
@@ -599,17 +804,34 @@
         g.line(x + 69, 91, x + 69, 233, sand, 7);
         for (let j = 0; j < 11; j++) g.line(x - 56 + j * 11, 100, x - 56 + j * 11, 216, "#ab9980", 1.5);
         for (let j = 0; j < 15; j++) {
-          if (j / 15 <= t) g.line(x - 60, 217 - j * 6, x + 60, 217 - j * 6, j % 2 ? sea : clay, 5);
+          if (j / 15 <= (t * 6) / (i ? (g.choice ? 4 : 6) : 2))
+            g.line(x - 60, 217 - j * 6, x + 60, 217 - j * 6, j % 2 ? sea : clay, 5);
         }
-        word(g, x, 278, i ? "B • 6 saat" : "A • 2 saat", 21);
+        word(g, x, 278, i ? (g.choice ? "B • 4 saat" : "B • 6 saat") : "A • 2 saat", 21);
       }
       cap(g, "Bir kumaş için ayrılan çalışma süresi");
     },
   );
+  scenes["klasik-iktisat"].choices = {
+    label: "B’de bir kumaşın süresi",
+    options: ["6 saat", "4 saat"],
+    results: [
+      "B bir kumaş için bir tahıldan vazgeçer. A’nın karşılığı yarım tahıldır.",
+      "B’de kumaşın fırsat maliyeti 4/6 = 2/3 tahıla iner. İki tarafın da kazançlı olduğu değişim aralığı yarım ile üçte iki arasına daralır.",
+    ],
+    captions: [
+      null,
+      [
+        "A hâlâ iki saatte bir kumaş, dört saatte bir tahıl üretiyor.",
+        "B kumaşı dört saatte bitiriyor. Bir tahılın üretimi ise yine altı saat sürüyor.",
+        "B’de kumaşın fırsat maliyeti 4/6 = 2/3 tahıla iner. İki tarafın da kazançlı olduğu değişim aralığı yarım ile üçte iki arasına daralır.",
+      ],
+    ],
+  };
   scene(
     "makro-ekonomi-ve-para-politikalari",
     "Aynı para kaç kez el değiştirir?",
-    "Sabit bir para stokunu dört varsayımsal işlem sırasında izle.",
+    "Sabit bir para stokunu varsayımsal işlemler sırasında izle.",
     [
       ["Stok", "Örnekte dolaşımdaki para miktarı 200 birimdir."],
       [
@@ -628,17 +850,33 @@
         [542, 260],
         [259, 260],
       ];
-      g.path([...pts, pts[0]], "#54737b", 3);
+      g.path(g.choice ? pts.slice(0, 3) : [...pts, pts[0]], "#54737b", 3);
       pts.forEach(([x, y], i) => person(g, x, y, i % 2 ? sea : clay));
-      let u = t === 1 ? 3.9999 : t * 4,
+      let u = (g.choice ? 2 : 4) * Math.min(t, 0.999999),
         k = Math.floor(u),
         d = u - k,
         a = pts[k],
         b = pts[(k + 1) % 4];
       coin(g, a[0] + (b[0] - a[0]) * d, a[1] + (b[1] - a[1]) * d - 14, 18);
-      cap(g, "M = 200   ×   V = 4   =   800");
+      cap(g, g.choice ? "M = 200   ×   V = 2   =   400" : "M = 200   ×   V = 4   =   800");
     },
   );
+  scenes["makro-ekonomi-ve-para-politikalari"].choices = {
+    label: "Yıllık el değiştirme sayısı",
+    options: ["Dört devir", "İki devir"],
+    results: [
+      "200 birim dört kez el değiştirince işlemlerin nominal toplamı 800 birime ulaşır.",
+      "200 × 2 = 400 birim işlem gerçekleşir. Dolaşımdaki 200 birimlik stok aynı kalır.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk kişideki 200 birimi takip et.",
+        "Aynı para bu defa yalnız iki kişiye aktarılır. İkinci durakta yıllık çevrim sona erer.",
+        "200 × 2 = 400 birim işlem gerçekleşir. Dolaşımdaki 200 birimlik stok aynı kalır.",
+      ],
+    ],
+  };
   scene(
     "marx-ve-marksist-gelenek",
     "Sekiz saatlik iş gününü dokumak",
@@ -655,11 +893,32 @@
       for (let i = 0; i < 21; i++) g.line(158 + i * 24, 91, 158 + i * 24, 277, "#947f6c", 2);
       for (let j = 0; j < 8; j++) {
         let d = g.phase(t, j * 0.09, 0.31 + j * 0.09);
-        g.line(149, 260 - j * 20, 149 + 502 * d, 260 - j * 20, j < 4 ? sea : clay, 11);
+        g.line(149, 260 - j * 20, 149 + 502 * d, 260 - j * 20, j < (g.choice ? 6 : 4) ? sea : clay, 11);
       }
-      cap(g, "Dört saat gerekli emek  +  dört saat artı emek");
+      cap(
+        g,
+        g.choice
+          ? "Altı saat gerekli emek  +  iki saat artı emek"
+          : "Dört saat gerekli emek  +  dört saat artı emek",
+      );
     },
   );
+  scenes["marx-ve-marksist-gelenek"].choices = {
+    label: "Gerekli emek zamanı",
+    options: ["4 saat", "6 saat"],
+    results: [
+      "Gerekli ve artı emek dörder saattir. Artı emeğin gerekli emeğe oranı %100’dür.",
+      "Artı emeğin gerekli emeğe oranı 2/6, yaklaşık %33’tür. İş günündeki payı ise 2/8 = %25’tir.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı sekiz saatlik günün ilk altı sırası gerekli emeğe ayrılır.",
+        "Kalan iki sırayı farklı renkleriyle say.",
+        "Artı emeğin gerekli emeğe oranı 2/6, yaklaşık %33’tür. İş günündeki payı ise 2/8 = %25’tir.",
+      ],
+    ],
+  };
   scene(
     "mikro-ekonomi-ve-uretim-faktorleri",
     "Tezgâh önce hazırlanır",
@@ -674,9 +933,10 @@
     ],
     (g, t) => {
       let l = 4 + Math.min(5, Math.floor(t * 6));
-      for (let i = 0; i < 9; i++) person(g, 113 + i * 71, 187, i < 4 ? sand : i < l ? sea : "#455a64", 0.9);
+      for (let i = 0; i < 9; i++)
+        person(g, 113 + i * 71, 187, i < (g.choice ? 2 : 4) ? sand : i < l ? sea : "#455a64", 0.9);
       shelf(g, 118, 254, 553);
-      let q = 4 * Math.sqrt(l - 4);
+      let q = 4 * Math.sqrt(l - (g.choice ? 2 : 4));
       for (let j = 0; j < Math.floor(q); j++) g.rect(145 + j * 43, 225, 36, 28, sea, p, 1);
       cap(
         g,
@@ -688,6 +948,22 @@
       );
     },
   );
+  scenes["mikro-ekonomi-ve-uretim-faktorleri"].choices = {
+    label: "Hazırlık için gereken işçi",
+    options: ["Dört kişi", "İki kişi"],
+    results: [
+      "Dokuz işçinin beşi doğrudan üretime katılır. Modelin çıktısı 4√5 ≈ 8,94 birimdir.",
+      "Dokuz kişiyle üretime yedi kişi katılır. Çıktı 4√7 ≈ 10,58 birime yükselir.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk iki kişi tezgâhı hazırlar. Dört işçinin bulunduğu ilk karede üretime iki kişi kalır.",
+        "Modelde kullanılan emek L − 2 olur. Sabit makine sayısı için üretim 4√(L − 2) ile hesaplanır.",
+        "Dokuz kişiyle üretime yedi kişi katılır. Çıktı 4√7 ≈ 10,58 birime yükselir.",
+      ],
+    ],
+  };
   scene(
     "modern-siyaset-kurami",
     "En az pay ile toplam pay",
@@ -707,6 +983,7 @@
         [5, 30],
       ].forEach(([a, b], i) => {
         let x = 146 + i * 232;
+        if (i === (g.choice ? 2 : 1)) g.rect(x - 14, 145, 124, 123, null, p, 3);
         for (let k = 0; k < 2; k++) {
           let n = k ? b : a;
           for (let j = 0; j < n; j++)
@@ -718,6 +995,22 @@
       cap(g, "İki renk aynı düzende iki ayrı kişiyi gösterir.");
     },
   );
+  scenes["modern-siyaset-kurami"].choices = {
+    label: "Düzenin seçim ölçütü",
+    options: ["En düşük payı yükselt", "Toplam payı yükselt"],
+    results: [
+      "En düşük bireysel payın en büyük olduğu (10, 20) düzeni seçilir.",
+      "Toplamı en yüksek olan (5, 30) seçilir. Bu düzende en düşük pay 5’e iner.",
+    ],
+    captions: [
+      null,
+      [
+        "Her renkteki noktalar bir kişinin payını gösterir.",
+        "Toplamları karşılaştır. 16, 30 ve 35 birimli üç düzen var.",
+        "Toplamı en yüksek olan (5, 30) seçilir. Bu düzende en düşük pay 5’e iner.",
+      ],
+    ],
+  };
   scene(
     "neoklasik-iktisat-keynes-ve-karsitlari",
     "Bir harcamanın sonraki turu",
@@ -734,15 +1027,41 @@
       for (let i = 0; i < 5; i++) {
         let x = 130 + i * 135;
         person(g, x, 245, i % 2 ? clay : sea, 1.25);
-        word(g, x, 292, (20 * 0.6 ** i).toLocaleString("tr-TR", { maximumFractionDigits: 2 }));
+        word(
+          g,
+          x,
+          292,
+          (20 * (g.choice ? 0.4 : 0.6) ** i).toLocaleString("tr-TR", { maximumFractionDigits: 2 }),
+        );
         if (i < 4) {
           let d = g.phase(t, i * 0.18, 0.35 + i * 0.18);
-          coin(g, x + 36 + 72 * d, 183 - 23 * Math.sin(d * Math.PI), 16 - i * 2);
+          coin(
+            g,
+            x + 36 + 72 * d,
+            183 - 23 * Math.sin(d * Math.PI),
+            Math.max(3, 20 * Math.sqrt((g.choice ? 0.4 : 0.6) ** (i + 1))),
+          );
         }
       }
-      cap(g, "Her geçişte bir önceki turun %60’ı");
+      cap(g, g.choice ? "Her geçişte bir önceki turun %40’ı" : "Her geçişte bir önceki turun %60’ı");
     },
   );
+  scenes["neoklasik-iktisat-keynes-ve-karsitlari"].choices = {
+    label: "Sonraki tura aktarılan pay",
+    options: ["%60", "%40"],
+    results: [
+      "Sonsuz harcama dizisinin toplamı 20 / (1 − 0,60) = 50 birimdir.",
+      "İlk harcama dahil sonsuz dizinin toplamı 20 / (1 − 0,40) ≈ 33,33 birimdir.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk harcama iki koşulda da 20 birimdir.",
+        "Her alıcı gelirin yüzde 40’ını harcar. Sonraki üç tutar 8, 3,2 ve 1,28 birimdir.",
+        "İlk harcama dahil sonsuz dizinin toplamı 20 / (1 − 0,40) ≈ 33,33 birimdir.",
+      ],
+    ],
+  };
   scene(
     "oyun-kurami",
     "Kaleci hangi köşeyi kapattı?",
@@ -789,6 +1108,8 @@
     (g, t) => {
       for (let i = 0; i < 5; i++)
         coin(g, 186 + 214 * g.phase(t, i * 0.045, 0.56 + i * 0.045), 138 + i * 20, 10);
+      g.ctx.save();
+      g.ctx.translate(g.choice ? -240 * g.phase(t, 0.46, 0.96) : 0, 0);
       g.path(
         [
           [487, 222],
@@ -812,10 +1133,30 @@
         true,
       );
       g.line(492, 171, 469, 199, sand, 4);
+      g.ctx.restore();
       shelf(g, 420, 245, 211);
-      cap(g, "Bedel el değiştirdi  •  at henüz teslim edilmedi");
+      cap(
+        g,
+        g.choice ? "Bedel satıcıya, at alıcıya gider" : "Bedel el değiştirdi  •  at henüz teslim edilmedi",
+      );
     },
   );
+  scenes["roma-hukuku"].choices = {
+    label: "Atın teslimi",
+    options: ["At satıcıda kaldı", "At alıcıya götürüldü"],
+    results: [
+      "Ödeme görülse de at satıcının yanında kalır.",
+      "Ödeme ve teslim farklı hareketlerle gözlenir. İki edimin gerçekleştiğini söylemek için iki ayrı dayanak vardır.",
+    ],
+    captions: [
+      null,
+      [
+        "Bedel yine 2.000 sestertiustur. Paranın nereye gittiğini izle.",
+        "Bu defa ödeme sonrasında at karşı tarafa götürülür.",
+        "Ödeme ve teslim farklı hareketlerle gözlenir. İki edimin gerçekleştiğini söylemek için iki ayrı dayanak vardır.",
+      ],
+    ],
+  };
   scene(
     "sosyal-modeller-ve-aglar",
     "Komşular ayağa kalkınca",
@@ -831,14 +1172,35 @@
     (g, t) => {
       for (let i = 0; i < 10; i++) {
         let x = 90 + i * 69,
-          a = g.phase(t, i * 0.07, 0.24 + i * 0.07);
+          a = g.choice && i >= 5 ? 0 : g.phase(t, i * 0.07, 0.24 + i * 0.07);
         seat(g, x, 244);
         person(g, x, 236 - 41 * a, a > 0.5 ? sea : "#748087", 0.9);
-        if (i < 9) g.line(x + 15, 185, x + 50, 185, "#526b73", 2);
+        if (i < 9 && !(g.choice && i === 4)) g.line(x + 15, 185, x + 50, 185, "#526b73", 2);
       }
-      cap(g, "Her kişi hemen solundaki komşuya bakıyor.");
+      cap(
+        g,
+        g.choice
+          ? "Beşinci koltuktan altıncıya işaret geçmiyor."
+          : "Her kişi hemen solundaki komşuya bakıyor.",
+      );
     },
   );
+  scenes["sosyal-modeller-ve-aglar"].choices = {
+    label: "Beşinci ve altıncı koltuk",
+    options: ["Bağ açık", "Bağ kopuk"],
+    results: [
+      "Tek başlangıçtan on kişinin tamamına ulaşılır.",
+      "İlk beş kişi ayaktadır. Tek bağlantının kopması sonraki beş kişiye ulaşmayı engeller.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk koltuktaki kişi yine ayağa kalkar.",
+        "Beşinci koltuğa kadar komşuyu görme kuralı işler. Sonraki iki koltuk arasında bağlantı yoktur.",
+        "İlk beş kişi ayaktadır. Tek bağlantının kopması sonraki beş kişiye ulaşmayı engeller.",
+      ],
+    ],
+  };
   scene(
     "sosyolojinin-kuruculari",
     "Erken gelen üyelerin üç izi",
@@ -858,14 +1220,30 @@
       disk(g, 179, 167, 57, 0.83 + 0.08 * t);
       let xs = [354, 454, 553, 643];
       xs.forEach((x, i) => {
-        let d = g.phase(t, i * 0.12, 0.5 + i * 0.12);
+        let d = g.phase(t, (g.choice ? i : i % 2) * 0.12, 0.5 + (g.choice ? i : i % 2) * 0.12);
         person(g, x, 255 - 24 * d, i % 2 ? clay : sea, 1.1);
       });
-      g.line(354, 144, 553, 144, p, 2);
-      g.line(454, 157, 643, 157, p, 2);
+      if (!g.choice) g.line(354, 144, 553, 144, p, 2);
+      if (!g.choice) g.line(454, 157, 643, 157, p, 2);
       cap(g, "Saat kaydı  •  kişisel gerekçe  •  birlikte geliş");
     },
   );
+  scenes["sosyolojinin-kuruculari"].choices = {
+    label: "Toplantıya geliş biçimi",
+    options: ["İkili eşleşmeler", "Tek tek geliş"],
+    results: [
+      "İki çiftin birlikte gelişini gösteren bağlantılar gözleniyor.",
+      "Bireysel saat kayıtları korunur. Bu toplantıdan birlikte gelindiği veya bunun gerekçesi çıkarılamaz.",
+    ],
+    captions: [
+      null,
+      [
+        "Saat kaydı yine dört kişiyi gösteriyor.",
+        "Üyeler bu kez ayrı zamanlarda tek tek geliyor. Aralarında birlikte geliş bağı çizilmiyor.",
+        "Bireysel saat kayıtları korunur. Bu toplantıdan birlikte gelindiği veya bunun gerekçesi çıkarılamaz.",
+      ],
+    ],
+  };
   scene(
     "takvimler-ve-zaman-olcumu",
     "Aynı güne üç tarih etiketi",
@@ -879,11 +1257,17 @@
       ["Ayır", "İki Aralık tarihinin gün numarası farklı olsa da aynı olay günü temsil edilir."],
     ],
     (g, t) => {
-      let labels = ["26 Kânunuevvel", "26 Aralık", "13 Aralık"],
+      let labels = g.choice
+          ? ["27 Kânunuevvel", "27 Aralık", "14 Aralık"]
+          : ["26 Kânunuevvel", "26 Aralık", "13 Aralık"],
         years = ["1341", "1925", "1925"];
       for (let i = 0; i < 3; i++) {
         let x = 69 + i * 235,
           y = 106 + 12 * (1 - g.phase(t, i * 0.19, 0.49 + i * 0.19));
+        if (g.choice) {
+          g.rect(x + 9, y + 10, 195, 146, "#ad916c", sand, 1);
+          g.rect(x + 4, y + 5, 195, 146, "#d7bd95");
+        }
         sheet(g, x, y, 195, 146, ["Rumî", "Gregoryen", "Jülyen"][i]);
         g.text(x + 98, y + 82, labels[i], i ? 23 : 18, charcoal, "center");
         g.text(x + 98, y + 115, years[i], 21, clay, "center");
@@ -891,6 +1275,22 @@
       cap(g, "Üç tarihlendirme  •  tek olay günü");
     },
   );
+  scenes["takvimler-ve-zaman-olcumu"].choices = {
+    label: "Gösterilen gün",
+    options: ["Belgenin tarihi", "Ertesi gün"],
+    results: [
+      "Belgenin günü Gregoryen 26 Aralık ve Jülyen 13 Aralık 1925’e karşılık gelir.",
+      "Üç yaprak da birer gün ilerler. Gregoryen ve Jülyen etiketleri arasındaki on üç günlük fark korunur.",
+    ],
+    captions: [
+      null,
+      [
+        "Belgenin tarihinden bir gün sonrasına geç. Yeni gün, örnek takvim yapraklarında gösterilir.",
+        "Rumî yaprak 27 Kânunuevvel, Gregoryen 27 Aralık, Jülyen 14 Aralık yazar.",
+        "Üç yaprak da birer gün ilerler. Gregoryen ve Jülyen etiketleri arasındaki on üç günlük fark korunur.",
+      ],
+    ],
+  };
   scene(
     "tarihsel-veri-ve-haritalar",
     "Aynı sokakta iki su hattı",
@@ -916,7 +1316,7 @@
       }
       for (let i = 0; i < 9; i++) {
         let x = 124 + i * 69,
-          j = [0, 1, 1, 0, 1, 0, 0, 1, 0][i],
+          j = g.choice ? 1 : [0, 1, 1, 0, 1, 0, 0, 1, 0][i],
           y = 183 + (i % 2) * 25;
         g.path(
           [
@@ -940,9 +1340,25 @@
           3,
         );
       }
-      cap(g, "Ev adresi ile su şirketi kaydını eşleştir.");
+      cap(g, g.choice ? "Ev tabanına en yakın hat" : "Ev adresi ile su şirketi kaydını eşleştir.");
     },
   );
+  scenes["tarihsel-veri-ve-haritalar"].choices = {
+    label: "Evi hatta bağlama yöntemi",
+    options: ["Abonelik kaydı", "En yakın hatta ata"],
+    results: [
+      "Abonelik kaydında dört ev alt hatta, beş ev üst hatta bağlıdır.",
+      "Yakınlığa göre dokuz ev alt hatta sayılır. Abonelik kaydı üst hatta bağlı beş ev gösterdiğinden bu beş atama hatalıdır.",
+    ],
+    captions: [
+      null,
+      [
+        "Evler ve borular yerinde kalsın. Her evin tabanından borulara uzaklığı karşılaştır.",
+        "Ev tabanları iki hattın orta çizgisinin altında yer aldığı için en yakın hat kuralı bütün evleri alt hatta atar.",
+        "Yakınlığa göre dokuz ev alt hatta sayılır. Abonelik kaydı üst hatta bağlı beş ev gösterdiğinden bu beş atama hatalıdır.",
+      ],
+    ],
+  };
   scene(
     "toplum-sozlesmesi-ve-siyaset-felsefesi",
     "Kurulun üç ayrı işi",
@@ -987,26 +1403,43 @@
     (g, t) => {
       const u = 4 * t,
         mean = 2 + 0.75 * Math.exp(-0.5 * u),
-        half = 2.25 * Math.exp(-1.5 * u);
+        half = 2.25 * Math.exp(-(g.choice ? 0.5 : 1.5) * u);
       [mean + half, mean - half].forEach((v, i) => {
         let x = 245 + i * 313;
         g.rect(x - 49, 85, 98, 192, null, p, 3);
         g.rect(x - 44, 272 - 35 * v, 88, 35 * v, i ? clay : sea);
         word(g, x, 313, (i ? "y = " : "x = ") + v.toFixed(2).replace(".", ","));
       });
-      g.path(
-        [
-          [295, 225],
-          [384, 225],
-          [414, 201],
-          [507, 201],
-        ],
-        "#71878a",
-        5,
-      );
+      if (!g.choice)
+        g.path(
+          [
+            [295, 225],
+            [384, 225],
+            [414, 201],
+            [507, 201],
+          ],
+          "#71878a",
+          5,
+        );
       cap(g, "Modeldeki iki soyut düzey");
     },
   );
+  scenes["uluslararasi-iliskiler"].choices = {
+    label: "İki düzeyin bağlantısı",
+    options: ["Karşılıklı etkileşim", "Bağlantı kapalı"],
+    results: [
+      "Bağlı modelde başlangıç farkı zamanla 4,5 × e^(−1,5t) biçiminde azalır.",
+      "Fark 4,5 × e^(−0,5t) ile daha yavaş kapanır. Hedef değeri paylaşmak karşılıklı etkileşim olduğu anlamına gelmez.",
+    ],
+    captions: [
+      null,
+      [
+        "İki düzey yine 5 ve 0,5’ten başlar.",
+        "Bağlantı kesilince her düzey yalnızca kendi değeri ile ortak hedef 2 arasındaki farka tepki verir.",
+        "Fark 4,5 × e^(−0,5t) ile daha yavaş kapanır. Hedef değeri paylaşmak karşılıklı etkileşim olduğu anlamına gelmez.",
+      ],
+    ],
+  };
   scene(
     "yirminci-yuzyil-sosyal-kurami",
     "Konuşma sırası ile konuşma süresi",
@@ -1023,7 +1456,7 @@
       ],
     ],
     (g, t) => {
-      let durations = [1, 3, 2, 4],
+      let durations = g.choice ? [2, 3, 3, 2] : [1, 3, 2, 4],
         elapsed = t * 10,
         start = 0;
       durations.forEach((n, i) => {
@@ -1038,5 +1471,21 @@
       cap(g, "Dört söz sırası  •  on dakika");
     },
   );
+  scenes["yirminci-yuzyil-sosyal-kurami"].choices = {
+    label: "Dört kişiye ayrılan süreler",
+    options: ["1, 3, 2, 4 dakika", "2, 3, 3, 2 dakika"],
+    results: [
+      "Toplam on dakikada en uzun ve en kısa konuşmaların farkı üç dakikadır.",
+      "Sıra sayısı ve toplam süre aynı kalır. En uzun ile en kısa konuşma arasındaki fark bir dakikaya düşer.",
+    ],
+    captions: [
+      null,
+      [
+        "Her öğrenci bir kez söz alır. On dakika yeniden paylaştırılır.",
+        "Süre taşlarını say. İki kişi üçer, iki kişi ikişer dakika konuşur.",
+        "Sıra sayısı ve toplam süre aynı kalır. En uzun ile en kısa konuşma arasındaki fark bir dakikaya düşer.",
+      ],
+    ],
+  };
   window.AcelyaScenes.register(scenes);
 })();

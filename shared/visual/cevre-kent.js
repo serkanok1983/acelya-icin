@@ -265,11 +265,31 @@
             [x + 156, 304],
           ];
           g.path(pts, edge, 1.6);
-          const u = part(t, (i % 5) * 0.025, k ? 0.58 + 0.041 * i : 0.35 + 0.025 * i);
+          const delay = g.choice && i >= 5 ? 0.16 : 0;
+          const start = (i % 5) * 0.025 + delay;
+          const arrival = (k ? 0.54 + 0.032 * i : 0.35 + 0.025 * i) + delay;
+          const u = part(t, start, arrival);
+          if (t < start) continue;
           if (u < 1) droplet(g, ...polylinePoint(pts, u), k ? blue : teal, 4.5);
           else dot(g, x + 89 + (i % 5) * 24, 333 + Math.floor(i / 5) * 16, 5, k ? blue : teal);
         }
       }
+    },
+    {
+      label: "Etkin yağışın zamanlaması",
+      options: ["Tek sağanak", "İki sağanak"],
+      results: [
+        "On damla aynı yağışta yola çıkar. Hızlı havzada çıkışa varışlar birbirine daha yakındır.",
+        "Yağış ikiye bölünür. Son beş damlanın gecikmesi çıkışları zamana yayar. Her havzadan yine 10.000 m³ geçer.",
+      ],
+      captions: [
+        [],
+        [
+          "Her havza iki kez 5 mm etkin yağış alır. Her damla 1.000 m³ suyu temsil eder.",
+          "İkinci sağanakta başlayan beş damla aynı akış yollarını daha geç izler.",
+          "Hızlı havzada iki ayrı varış grubu görülür. Her iki havzada da on damla çıkışa ulaşır.",
+        ],
+      ],
     },
   );
   add(
@@ -282,7 +302,7 @@
         "İki parselin 60 mm kullanılabilir kapasitesi vardır. Biri 15, diğeri 45 mm ile başlar.",
       ],
       [
-        "30 mm yağmur ekle",
+        "Yağışı ekle",
         "Yağış boyunca her iki depoya aynı miktar gelir. Nemli parsel 15 mm eklendiğinde kapasitesine ulaşır.",
       ],
       [
@@ -291,13 +311,13 @@
       ],
     ],
     (g, t) => {
-      const rain = 30 * ease(t);
+      const rain = (g.choice ? 15 : 30) * ease(t);
       for (let i = 0; i < 2; i++) {
         const x = 89 + i * 370,
           old = i ? 45 : 15,
           fill = Math.min(60, old + rain);
         cloud(g, x + 90, 64);
-        for (let j = 0; j < 6; j++)
+        for (let j = 0; j < (g.choice ? 3 : 6); j++)
           if (t < 0.96) droplet(g, x + 22 + j * 27, 84 + ((j * 0.17 + t * 2) % 1) * 45, blue, 3.7);
         tank(g, x, 157, 186, 113, fill / 60, "#32656a");
         for (let n = 0; n < 3; n++) {
@@ -328,6 +348,22 @@
         label(g, x + 94, 341, "Depoda " + fmt(fill) + " mm", paper);
         label(g, x + 94, 371, "Derine " + fmt(overflow) + " mm", muted, 17);
       }
+    },
+    {
+      label: "Yağış yüksekliği",
+      options: ["30 mm", "15 mm"],
+      results: [
+        "Başlangıçta 15 mm içeren depo 45 mm’ye çıkar. 45 mm içeren depo dolar ve 15 mm su derine geçer.",
+        "İki depoda 30 ve 60 mm su kalır. İkincisi tam dolarken derine sızıntı başlamaz.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Yağış 15 mm ekler. Başlangıçta nemli toprak dolma sınırına kadar gelir.",
+          "Kök bölgesinde 30 ve 60 mm su tutulur. Bu olayda iki sütunun altında da damla görülmez.",
+        ],
+      ],
     },
   );
   add(
@@ -414,7 +450,7 @@
       ],
     ],
     (g, t) => {
-      const rain = 20 * ease(t);
+      const rain = (g.choice ? 10 : 20) * ease(t);
       for (let i = 0; i < 2; i++) {
         const x = 56 + i * 382,
           vol = rain * 80 + (i ? 1200 : 0),
@@ -441,7 +477,7 @@
           5,
         );
         tank(g, x + 168, 153, 101, 115, Math.min(1, vol / 2000));
-        for (let j = 0; j < 6; j++)
+        for (let j = 0; j < (g.choice ? 3 : 6); j++)
           if (t < 0.96) droplet(g, x + 18 + j * 21, 50 + ((t * 110 + j * 11) % 41), blue, 3);
         g.path(
           [
@@ -458,6 +494,22 @@
         label(g, x + 151, 350, fmt(over) + " L taşma", i ? gold : muted, 18);
       }
     },
+    {
+      label: "Çatıya düşen yağış",
+      options: ["20 mm", "10 mm"],
+      results: [
+        "Çatıdan 1.600 L gelir. Başlangıçta 1.200 L içeren sarnıçtan 800 L taşar.",
+        "Çatıdan 800 L gelir. Boş sarnıç 800 L tutar, öteki tam 2.000 L’ye ulaşır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Çatının her milimetrede topladığı 80 L su, 10 mm yağışta 800 L eder.",
+          "Sağdaki sarnıç tam dolar. İki sarnıcın taşma borusu da kuru kalır.",
+        ],
+      ],
+    },
   );
   add(
     "golde-suyun-kalis-suresi",
@@ -473,7 +525,7 @@
         "Her çıkışta etiketli ve etiketsiz su birlikte ayrılır. Kısa kalış süreli gölde etiket daha hızlı seyrelir.",
       ],
       [
-        "Onuncu günü karşılaştır",
+        "Son gündeki payı karşılaştır",
         "Tam karışımda kalan pay e üzeri eksi zaman / kalış süresidir. On günde sırasıyla yaklaşık yüzde 13,5 ve 36,8 kalır.",
       ],
     ],
@@ -481,7 +533,7 @@
       for (let j = 0; j < 2; j++) {
         const x = 215 + 370 * j,
           tau = j ? 10 : 5,
-          rem = Math.exp((-10 * t) / tau);
+          rem = Math.exp((-(g.choice ? 5 : 10) * t) / tau);
         label(g, x, 54, "Kalış süresi " + tau + " gün", paper);
         ell(g, x, 201, 123, 78, "#233e55", blue);
         for (let i = 0; i < 104; i++) {
@@ -500,13 +552,29 @@
         label(g, x, 336, "%" + fmt(rem * 100) + " ilk su", teal, 22);
       }
     },
+    {
+      label: "İzleme süresi",
+      options: ["10 gün", "5 gün"],
+      results: [
+        "On gün sonra ilk suyun kısa kalış süreli gölde yaklaşık %13,5’i, ötekinde %36,8’i kalır.",
+        "Beş gün sonra ilk suyun kısa kalış süreli gölde yaklaşık %36,8’i, ötekinde %60,7’si kalır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Beş günlük gözlem boyunca ilk suyun payını turkuaz noktalardan oku.",
+          "Beş gün, soldaki gölün bir kalış süresi, sağdakinin yarım kalış süresidir.",
+        ],
+      ],
+    },
   );
   add(
     "karin-su-esdegeri",
     "Eşit yükseklikte iki kar sütununu erit",
     "Aynı kar kalınlığı farklı miktarda su barındırabilir. Kristaller arasındaki boşlukla altta toplanan suyun yüksekliğini eşleştir.",
     [
-      ["Yirmi santimetre kar ölç", "İki alan da 1 m². Seyrek karın yoğunluğu 100, sıkı karınki 300 kg/m³."],
+      ["Kar sütunlarını ölç", "İki alan da 1 m². Seyrek karın yoğunluğu 100, sıkı karınki 300 kg/m³."],
       [
         "Kristalleri erit",
         "Kar tabakaları eridikçe kütleleri su olarak altta kalır. Aynı anda eriyen eş hacim sıkı tarafta üç kat su verir.",
@@ -517,11 +585,12 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t),
+        depth = g.choice ? 0.5 : 1;
       for (let j = 0; j < 2; j++) {
         const x = 127 + j * 355,
-          h = 150 * (1 - u),
-          wh = (j ? 45 : 15) * u;
+          h = 150 * depth * (1 - u),
+          wh = (j ? 45 : 15) * depth * u;
         box(g, x, 95, 180, 162, ink, muted);
         if (wh > 0) g.rect(x + 2, 255 - wh, 176, wh, water);
         if (h > 0) {
@@ -540,8 +609,24 @@
           g.ctx.restore();
         }
         label(g, x + 90, 304, j ? "Sıkı kar" : "Seyrek kar", paper);
-        label(g, x + 90, 346, fmt((j ? 60 : 20) * u) + " mm su", teal, 24);
+        label(g, x + 90, 346, fmt((j ? 60 : 20) * depth * u) + " mm su", teal, 24);
       }
+    },
+    {
+      label: "Başlangıçtaki kar kalınlığı",
+      options: ["20 cm", "10 cm"],
+      results: [
+        "Seyrek kardan 20 mm, sıkı kardan 60 mm su çıkar.",
+        "Kar tabakası yarıya inince aynı yoğunluklarda 10 ve 30 mm su çıkar.",
+      ],
+      captions: [
+        [],
+        [
+          "İki sütunun kalınlığı 10 cm, yoğunlukları 100 ve 300 kg/m³.",
+          null,
+          "Sıkı kar üç kat su verir. Toplanan su yükseklikleri 10 ve 30 mm’dir.",
+        ],
+      ],
     },
   );
   add(
@@ -674,7 +759,7 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t) * (g.choice ? 0.6 : 1);
       sun(g, 400, 68, 18);
       for (let j = 0; j < 2; j++) {
         const x = 68 + j * 380;
@@ -692,18 +777,34 @@
         label(g, x + 126, 367, fmt((j ? 5.5 : 2.5) * u) + " mm/gün", j ? teal : gold);
       }
     },
+    {
+      label: "Referans su tüketimi",
+      options: ["5 mm/gün", "3 mm/gün"],
+      results: [
+        "Katsayıları 0,5 ve 1,1 olan örtüler için günlük gereksinim 2,5 ve 5,5 mm olur.",
+        "Aynı örtülerde referans değer 3 mm/güne inince gereksinim 1,5 ve 3,3 mm’ye düşer.",
+      ],
+      captions: [
+        [],
+        [
+          "Referans evapotranspirasyon bu gün için 3 mm’dir. İki örtü aynı havayı paylaşır.",
+          null,
+          "Gereksinim, 3 mm ile örtü katsayısının çarpımıdır. Okların uzunluğu 1,5 ve 3,3 mm/günü gösterir.",
+        ],
+      ],
+    },
   );
   add(
     "akiferde-ozgul-verim",
     "Aynı düşüşte farklı hacim boşalır",
-    "Serbest su tablasının bir metre alçalmasını kesitte izle. Seviye aynı miktarda inse de yerçekimiyle ayrılan su zemine bağlıdır.",
+    "Serbest su tablasının alçalmasını kesitte izle. Seviye aynı miktarda inse de yerçekimiyle ayrılan su zemine bağlıdır.",
     [
       [
         "Aynı alanı karşılaştır",
         "Her iki akifer 1.000 m² alan kaplar. İşaretli başlangıç çizgileri aynı kottadır.",
       ],
       [
-        "Tablayı bir metre düşür",
+        "Su tablasını düşür",
         "Taralı hacim, su tablasının geçtiği bölgedir. Bu hacmin yalnız bir bölümü yerçekimiyle boşalan suya dönüşür.",
       ],
       [
@@ -712,7 +813,7 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t) * (g.choice ? 0.5 : 1);
       for (let j = 0; j < 2; j++) {
         const x = 72 + 379 * j,
           yy = 138 + 65 * u;
@@ -726,6 +827,22 @@
         label(g, x + 135, 318, "Özgül verim " + (j ? "0,25" : "0,10"), muted, 19);
         label(g, x + 135, 358, fmt(u * (j ? 250 : 100)) + " m³", teal, 26);
       }
+    },
+    {
+      label: "Su tablasındaki düşüş",
+      options: ["1 m", "0,5 m"],
+      results: [
+        "1.000 m² alanda bir metrelik düşüş, iki zeminden 100 ve 250 m³ su verir.",
+        "Yarım metrelik düşüşte boşalan su 50 ve 125 m³ olur. İki hacmin oranı yine 2,5’tir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Su tablasını yarım metre aşağı indir. Etkilenen zemin hacmi 500 m³ olur.",
+          "500 m³ zeminin özgül verimle çarpımı solda 50, sağda 125 m³ su verir.",
+        ],
+      ],
     },
   );
   add(
@@ -747,14 +864,14 @@
       const x = (m) => 113 + 29 * m;
       for (let j = 0; j < 2; j++) {
         const y = 112 + 150 * j,
-          middle = j ? 5 : 10,
+          middle = j ? (g.choice ? 8 : 5) : 10,
           stops = [0, middle, 20],
           minute = 20 * t;
         label(
           g,
           400,
           y - 52,
-          j ? "5 ve 15 dakikalık aralıklar" : "10 ve 10 dakikalık aralıklar",
+          j ? middle + " ve " + (20 - middle) + " dakikalık aralıklar" : "10 ve 10 dakikalık aralıklar",
           j ? gold : teal,
           20,
         );
@@ -765,6 +882,22 @@
         person(g, x(minute), y + 29, paper, 0.72);
         label(g, 400, y + 72, "Bu anda gelen yolcu " + fmt(next - minute) + " dk bekler", muted, 17);
       }
+    },
+    {
+      label: "Düzensiz hatta sefer aralıkları",
+      options: ["5 ve 15 dk", "8 ve 12 dk"],
+      results: [
+        "Rastgele gelen yolcu düzenli hatta ortalama 5, düzensiz hatta 6,25 dakika bekler.",
+        "Aralıklar yaklaşınca düzensiz hattın ortalama beklemesi 5,2 dakikaya iner. Düzenli hattınki 5 dakikadır.",
+      ],
+      captions: [
+        [],
+        [
+          "Yirmi dakikada üst hatta iki eşit aralık, alt hatta 8 ve 12 dakikalık aralıklar vardır.",
+          null,
+          "Alt hatta ortalama bekleme (8² + 12²) / 40 = 5,2 dakikadır. Uzun aralığa rastlama olasılığı daha yüksektir.",
+        ],
+      ],
     },
   );
   add(
@@ -814,7 +947,7 @@
       ],
     ],
     (g, t) => {
-      const s = 300 + 300 * ease(t),
+      const s = 300 + (g.choice ? 150 : 300) * ease(t),
         px = 650 / 1800,
         stops = [];
       for (let z = 0; z <= 2400; z += s) stops.push(z);
@@ -854,6 +987,22 @@
       bus(g, 91 + 505 * t, 241, 60, gold);
       label(g, 400, 310, "Durak aralığı " + fmt(s) + " m", paper, 22);
       label(g, 400, 352, "Ortalama yürüyüş " + fmt(s / 300) + " dk", teal, 22);
+    },
+    {
+      label: "Son durak aralığı",
+      options: ["600 m", "450 m"],
+      results: [
+        "600 m aralık ortalama 150 m, yani 2 dakika yürüyüş gerektirir.",
+        "450 m aralıkta ortalama 112,5 m yürünür. Dakikada 75 metreyle bu yol 1,5 dakika sürer.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Durak aralığı 300 metreden 450 metreye açılır. Evlerin en yakın durağa giden yolları yeniden çizilir.",
+          "450 metrelik aralıkta ortalama yürüyüş, aralığın dörtte biri olan 112,5 metredir.",
+        ],
+      ],
     },
   );
   add(
@@ -918,7 +1067,7 @@
       for (let j = 0; j < 2; j++) {
         const cx = 211 + 377 * j,
           cy = 183,
-          rr = 125 * (j ? 0.75 : 1) * t;
+          rr = 125 * (g.choice ? 0.5 : 1) * (j ? 0.75 : 1) * t;
         box(g, cx - 151, 51, 302, 260, ink, edge);
         for (let i = -3; i <= 3; i++) {
           g.line(cx - 145, cy + i * 32, cx + 145, cy + i * 32, edge, 1);
@@ -941,8 +1090,24 @@
         dot(g, cx, cy, 5, paper);
         arrow(g, cx, cy, cx + rr, cy, j ? gold : teal);
         label(g, cx, 346, "Katsayı " + (j ? "1,6" : "1,2"), muted, 18);
-        label(g, cx, 375, fmt((2000 * t) / (j ? 1.6 : 1.2)) + " m", paper, 22);
+        label(g, cx, 375, fmt(((g.choice ? 1000 : 2000) * t) / (j ? 1.6 : 1.2)) + " m", paper, 22);
       }
+    },
+    {
+      label: "Sürüş süresi",
+      options: ["10 dakika", "5 dakika"],
+      results: [
+        "2.000 metrelik sürüş bütçesiyle eşdeğer yarıçaplar yaklaşık 1.667 ve 1.250 m olur.",
+        "1.000 metrelik sürüş bütçesiyle eşdeğer yarıçaplar yaklaşık 833 ve 625 m olur.",
+      ],
+      captions: [
+        [],
+        [
+          "Dakikada 200 metre hızla beş dakikada ağ üzerinde 1.000 metre yol alınır.",
+          null,
+          "Yarıçaplar sırasıyla yaklaşık 833 ve 625 metredir. İki erişim halkası da yarıya küçülür.",
+        ],
+      ],
     },
   );
   add(
@@ -964,7 +1129,7 @@
       ],
     ],
     (g, t) => {
-      const x = 287 + 243 * ease(t);
+      const x = 287 + (g.choice ? 45 : 243) * ease(t);
       box(g, 80, 77, 650, 217, "#344953", muted);
       for (let i = 1; i < 13; i++) g.line(80 + 50 * i, 80, 80 + 50 * i, 292, edge, 1);
       box(g, 287, 78, 79, 43, earth, gold);
@@ -976,6 +1141,22 @@
       arrow(g, mx, 229, mx, top, teal);
       arrow(g, mx, top, mx, 229, teal);
       label(g, 400, 353, "En dar geçiş " + (overlap ? "2" : "2,8") + " m", teal, 25);
+    },
+    {
+      label: "Panonun son konumu",
+      options: ["Ağacın ilerisinde", "Ağaçla kısmen karşılıklı"],
+      results: [
+        "Pano ağaç hizasını geçince iki engelin enleri ayrı kesitlere düşer. En dar geçiş 2,8 m olur.",
+        "Pano ile ağaç bazı kesitlerde karşılıklı kalır. En dar geçiş 2 m’dir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Panoyu biraz ileri kaydır. İki engelin kaldırım boyunca kapladığı aralıklar hâlâ kesişiyor.",
+          "İkisinin karşılıklı durduğu kesitte kalan açıklık 2 metredir.",
+        ],
+      ],
     },
   );
   add(
@@ -1047,12 +1228,12 @@
         "İki kattan altı kata geçerken aynı toplam alanı her yeni kat sayısına eşit paylaştır. Zemindeki kare taban küçülür.",
       ],
       [
-        "Altı katın izini ölç",
+        "Binanın taban izini ölç",
         "Son durumda tabanlar 200 ve 300 m² kaplar. Kat alanlarının toplamı her binada başlangıçtaki değerini korur.",
       ],
     ],
     (g, t) => {
-      const n = 2 + Math.min(4, Math.floor(5 * t));
+      const n = 2 + Math.min(g.choice ? 2 : 4, Math.floor((g.choice ? 3 : 5) * t));
       for (let j = 0; j < 2; j++) {
         const x = 77 + j * 385,
           area = (j ? 1800 : 1200) / n,
@@ -1066,6 +1247,22 @@
         label(g, x + 116, 326, n + " kat · " + fmt(area) + " m² taban", j ? gold : teal, 20);
         label(g, x + 116, 358, "Toplam " + (j ? "1.800" : "1.200") + " m²", muted, 18);
       }
+    },
+    {
+      label: "Bina yüksekliği",
+      options: ["6 kat", "4 kat"],
+      results: [
+        "6 katta 1.200 ve 1.800 m² toplam alan için tabanlar sırasıyla 200 ve 300 m² olur.",
+        "4 katta aynı toplam alanlar için 300 ve 450 m² taban gerekir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Her yeni kat, aynı toplam alanı daha küçük bir tabana dağıtır.",
+          "Dört eş kat için taban alanları 1.200 / 4 = 300 ve 1.800 / 4 = 450 m² olur.",
+        ],
+      ],
     },
   );
   add(
@@ -1084,7 +1281,7 @@
       ],
     ],
     (g, t) => {
-      const x = 236 + 234 * ease(t),
+      const x = 236 + (g.choice ? 78 : 234) * ease(t),
         y1 = 121,
         y2 = 277;
       box(g, 70, 133, 654, 133, stone, edge);
@@ -1103,7 +1300,23 @@
         4,
       );
       person(g, 236, 116, gold, 0.84);
-      label(g, 400, 365, "Yürünen yol " + fmt(20 + 60 * ease(t)) + " m", teal, 24);
+      label(g, 400, 365, "Yürünen yol " + fmt(20 + (g.choice ? 20 : 60) * ease(t)) + " m", teal, 24);
+    },
+    {
+      label: "Geçidin hedef hizasına uzaklığı",
+      options: ["30 m", "10 m"],
+      results: [
+        "Doğrudan 20 m olan yol, iki yandaki 30’ar metreyle 80 m’ye çıkar.",
+        "Geçit yalnız 10 m ötede olunca iki kaldırım boyunca toplam 20 m eklenir. Yaya 40 m yürür.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Geçit hedefin hizasından 10 metre uzaklaşır. Yeşil iz, gidilip dönülen iki kaldırım parçasını gösterir.",
+          "10 m gidiş, 20 m karşıya geçiş ve 10 m dönüş toplam 40 metredir.",
+        ],
+      ],
     },
   );
   add(
@@ -1125,7 +1338,8 @@
       ],
     ],
     (g, t) => {
-      const d = 6 * t,
+      const aboard = g.choice ? 20 : 10,
+        d = 6 * t,
         X = (v) => 96 + v * 101;
       g.line(X(0), 182, X(6), 182, edge, 8);
       for (const s of [0, 2, 6]) {
@@ -1135,20 +1349,36 @@
       bus(g, X(d) - 39, 171, 77, teal);
       for (let j = 0; j < 30; j++) {
         const x =
-            j < 10
+            j < aboard
               ? X(d) - 35 + (j % 5) * 15
               : d < 2
                 ? X(d) - 35 + (j % 5) * 15
-                : X(2) - 46 + ((j - 10) % 10) * 10,
+                : X(2) - 46 + ((j - aboard) % 10) * 10,
           y =
-            j < 10
+            j < aboard
               ? 104 - Math.floor(j / 5) * 13
               : d < 2
                 ? 92 - Math.floor(j / 5) * 12
-                : 262 + Math.floor((j - 10) / 10) * 13;
-        dot(g, x, y, 3.4, j < 10 ? teal : gold);
+                : 262 + Math.floor((j - aboard) / 10) * 13;
+        dot(g, x, y, 3.4, j < aboard ? teal : gold);
       }
-      label(g, 400, 347, fmt(30 * Math.min(2, d) + 10 * Math.max(0, d - 2)) + " yolcu-km", paper, 27);
+      label(g, 400, 347, fmt(30 * Math.min(2, d) + aboard * Math.max(0, d - 2)) + " yolcu-km", paper, 27);
+    },
+    {
+      label: "İkinci bölümde kalan yolcu",
+      options: ["10 kişi", "20 kişi"],
+      results: [
+        "30 kişi ilk 2 km’yi, 10 kişi sonraki 4 km’yi gider. Toplam 100 yolcu-km olur.",
+        "İkinci bölümde 20 kişi kalınca 60 yolcu-km’ye 80 daha eklenir. Yolculuk sayısı yine 30’dur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "İkinci kilometrede on yolcu iner, yirmi yolcu otobüste kalır.",
+          "İlk kesimde 30 × 2, ikincide 20 × 4 yolcu-km üretilir. Toplam 140 yolcu-km’dir.",
+        ],
+      ],
     },
   );
   add(
@@ -1170,31 +1400,56 @@
       ],
     ],
     (g, t) => {
-      const vals = [12, 6, 2, 2, 6, 12, 2, 6, 2, 12, 6, 2, 2, 6, 12, 2, 6, 2, 12, 6, 2, 12, 6, 2],
+      const vals = [12, 6, 2, 2, 6, 12, 2, 6, 2, 12, 6, 2, 2, 6, 12, 2, 6, 2, 12, 6, 2, 12, 6, 2].map((v) =>
+          g.choice && v === 12 ? 10 : v,
+        ),
         order = vals.map((v, i) => ({ v, i })).sort((q, r) => r.v - q.v || q.i - r.i),
         u = ease(part(t, 0.12, 0.83));
       vals.forEach((v, i) => {
         const pos = order.findIndex((q) => q.i === i),
           x = 66 + mix(i, pos, u) * 28,
           y = 276 - v * 13 - Math.sin(Math.PI * u) * (i % 4) * 7;
-        box(g, x, y, 24, v * 13, v === 12 ? gold : v === 6 ? teal : blue);
+        box(g, x, y, 24, v * 13, v > 6 ? gold : v === 6 ? teal : blue);
         for (let j = 2; j < v; j += 2) g.line(x + 2, y + j * 13, x + 22, y + j * 13, edge, 1);
       });
       label(g, 400, 60, "24 saatlik atölye günü", paper, 24);
-      label(g, 400, 341, "6 saat × 12 kW    +    8 saat × 6 kW    +    10 saat × 2 kW", muted, 20);
+      label(
+        g,
+        400,
+        341,
+        "6 saat × " + (g.choice ? 10 : 12) + " kW    +    8 saat × 6 kW    +    10 saat × 2 kW",
+        muted,
+        20,
+      );
+    },
+    {
+      label: "En yüksek saatlik yük",
+      options: ["12 kW", "10 kW"],
+      results: [
+        "Altı yoğun saatin katkısı 72 kWh, günün toplamı 140 kWh’dir.",
+        "Altı yoğun saatin yükü 10 kW’a inince katkısı 60 kWh olur. Günlük toplam 128 kWh’ye iner.",
+      ],
+      captions: [
+        [],
+        [
+          "Yükün en yüksek olduğu altı saatte 10 kW çekilir. Diğer saatlerin yükü sabittir.",
+          null,
+          "Altı saat 10, sekiz saat 6 ve on saat 2 kW tüketimle toplam 128 kWh bulunur.",
+        ],
+      ],
     },
   );
   add(
     "kapasite-faktoru-ve-tam-yuk-saati",
     "Bir günü tam güçlü saatlere katla",
-    "Aynı kurulu gücü taşıyan iki üniteyi sekiz saat açık tut. Üretilen enerjinin kaç tam güçlü saate eşdeğer olduğunu hücrelerden oku.",
+    "Aynı kurulu gücü taşıyan iki ünitenin çalışma süresini seç. Üretilen enerjinin kaç tam güçlü saate eşdeğer olduğunu hücrelerden oku.",
     [
       [
         "İki megavatlık saati kur",
         "Her büyük çerçeve bir saatte en çok 2 MWh enerji alır. Gün 24 çerçevedir.",
       ],
       [
-        "Sekiz saati doldur",
+        "Çalışılan saatleri doldur",
         "Üst ünite çalışırken 2, alttaki 1 MW verir. Yarım güçlü ünitenin her çerçevesi yarı doludur.",
       ],
       [
@@ -1203,7 +1458,7 @@
       ],
     ],
     (g, t) => {
-      const h = 8 * ease(t);
+      const h = (g.choice ? 12 : 8) * ease(t);
       for (let j = 0; j < 2; j++) {
         const y = 86 + j * 135;
         label(g, 400, y - 20, j ? "1 MW ile çalışan" : "2 MW ile çalışan", j ? gold : teal);
@@ -1222,6 +1477,22 @@
           19,
         );
       }
+    },
+    {
+      label: "Günlük çalışma süresi",
+      options: ["8 saat", "12 saat"],
+      results: [
+        "2 MW ve 1 MW ile çalışan iki tesis 16 ve 8 MWh üretir. Tam yük saatleri 8 ve 4’tür.",
+        "İki tesis 12 saat çalışınca 24 ve 12 MWh üretir. İkisinin de kurulu gücü 2 MW olduğundan tam yük saatleri 12 ve 6’dır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Günün ilk on iki saatinde üstteki tesis tam, alttaki yarım güçte çalışır.",
+          "Tam yük saatleri on iki ve altıdır. 24 saatlik kapasite faktörleri %50 ve %25 olur.",
+        ],
+      ],
     },
   );
   add(
@@ -1243,7 +1514,7 @@
       ],
     ],
     (g, t) => {
-      const used = 8 * ease(t);
+      const used = (g.choice ? 4 : 8) * ease(t);
       sun(g, 153, 83, 19);
       shape(
         g,
@@ -1279,6 +1550,18 @@
       label(g, 256, 337, "Evde " + fmt(used) + " kWh", teal);
       label(g, 569, 337, "Dışarı " + fmt(12 - used) + " kWh", gold);
     },
+    {
+      label: "Gündüze aktarılan tüketim",
+      options: ["8 kWh", "4 kWh"],
+      results: [
+        "12 kWh üretimin 8’i evde kullanılır. Gündüz şebekeye 4 kWh verilir.",
+        "Gündüz 4 kWh kullanılır, 8 kWh şebekeye verilir. Günlük talep aynı kaldığından gece 8 kWh alınır.",
+      ],
+      captions: [
+        [],
+        [null, null, "Gündüze kayan 4 kWh yerinde tüketilir. Sarı kalan sekiz birim gündüz şebekeye gider."],
+      ],
+    },
   );
   add(
     "fotovoltaikte-sicaklik-katsayisi",
@@ -1299,7 +1582,7 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t) * (g.choice ? 0.4 : 1);
       for (let j = 0; j < 2; j++) {
         const x = 86 + 383 * j;
         for (let row = 0; row < 4; row++)
@@ -1328,6 +1611,22 @@
         label(g, x + 110, 363, j ? "−%0,3 / °C" : "−%0,4 / °C", muted, 18);
       }
     },
+    {
+      label: "Son hücre sıcaklığı",
+      options: ["50 °C", "35 °C"],
+      results: [
+        "25 °C artış iki panelin gücünü 400 W’tan 360 ve 370 W’a düşürür.",
+        "10 °C artışla güçler 384 ve 388 W olur. Katsayısı daha küçük panel 4 W daha fazla verir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Hücreleri 25 °C’den 35 °C’ye ısıt. Işınım aynı kalır.",
+          "400 W başlangıç gücünde her derece solda 1,6 W, sağda 1,2 W götürür.",
+        ],
+      ],
+    },
   );
   add(
     "ruzgar-hizinin-dagilimi",
@@ -1348,20 +1647,20 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t) * (g.choice ? 0.5 : 1);
       for (let j = 0; j < 2; j++) {
         const x = 60 + j * 381,
           v = 6 + (j ? 2 : -2) * u,
           cx = x + 189,
           cy = 176;
         for (let i = 0; i < 22; i++) {
-          const xx = x + ((i * 37 + t * 160 * (j ? 1.3 : 0.75)) % 285),
+          const xx = x + ((i * 37 + t * 26 * v) % 285),
             yy = 99 + ((i * 19) % 137);
           g.line(xx, yy, xx + v * 1.6, yy, edge, 2);
         }
         g.line(cx, cy, cx, 279, muted, 5);
         for (let i = 0; i < 3; i++) {
-          const ph = (i * 2 * Math.PI) / 3 + t * (j ? 6 : 4);
+          const ph = (i * 2 * Math.PI) / 3 + t * v;
           shape(
             g,
             [
@@ -1377,6 +1676,22 @@
         label(g, cx, 321, fmt(v) + " m/s", paper, 23);
         label(g, cx, 355, fmt(0.6 * v ** 3) + " W/m²", j ? gold : teal);
       }
+    },
+    {
+      label: "Eş süreli rüzgâr hızları",
+      options: ["4 ve 8 m/s", "5 ve 7 m/s"],
+      results: [
+        "Ortalama hız 6 m/s, ortalama güç yoğunluğu 172,8 W/m²’dir.",
+        "Ortalama hız yine 6 m/s’dir. Hızlar birbirine yaklaşınca ortalama güç yoğunluğu 140,4 W/m²’ye iner.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Bir zaman diliminde hız 5 m/s’ye iner, diğerinde 7 m/s’ye çıkar. İkisi eşit sürer.",
+          "Güç yoğunlukları 75 ve 205,8 W/m²’dir. İkisinin ortalaması 140,4 W/m² eder.",
+        ],
+      ],
     },
   );
   add(
@@ -1398,7 +1713,7 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t),
+      const u = ease(t) * (g.choice ? 0.5 : 1),
         x = 145 + 490 * u;
       for (let j = 0; j < 2; j++) {
         const y = 132 + j * 134;
@@ -1424,6 +1739,22 @@
       }
       label(g, 400, 44, "Hat uzunluğu " + fmt(100 * u) + " m", gold, 23);
     },
+    {
+      label: "Boru hattı uzunluğu",
+      options: ["100 m", "50 m"],
+      results: [
+        "100 metrede iki borunun günlük kayıpları 43,2 ve 24 kWh olur.",
+        "Hattı 50 metreye kısaltınca aynı yalıtım ve sıcaklık farkıyla günlük kayıplar 21,6 ve 12 kWh’ye iner.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Hatları 50 metreye kadar uzat. Sıcaklık farkı ve metre başına kayıp sabit kalır.",
+          "Yarım uzunluktaki hatlarda günlük kayıplar da yarıya iner.",
+        ],
+      ],
+    },
   );
   add(
     "isi-pompasinda-mevsimsel-performans",
@@ -1439,12 +1770,12 @@
         "Soğuk döneme geçen her ısı dilimi daha çok elektrik ister. Alttaki işaretler gereken elektrik payını gösterir.",
       ],
       [
-        "Yarı yarıya böl",
+        "Mevsimlik oranı hesapla",
         "600 kWh ılık ve 600 kWh soğuk ısı için toplam elektrik 150 + 300 = 450 kWh. Mevsimlik oran 1.200 / 450, yaklaşık 2,67’dir.",
       ],
     ],
     (g, t) => {
-      const share = 0.5 * ease(t),
+      const share = (g.choice ? 0.25 : 0.5) * ease(t),
         mild = 1200 * (1 - share),
         cold = 1200 * share;
       for (let j = 0; j < 2; j++) {
@@ -1474,6 +1805,22 @@
       }
       label(g, 400, 376, "Mevsimlik oran " + fmt(1200 / (mild / 4 + cold / 2)), paper, 24);
     },
+    {
+      label: "Soğuk dönemin ısı payı",
+      options: ["%50", "%25"],
+      results: [
+        "Isı iki döneme eşit bölününce 1.200 kWh ısı için 450 kWh elektrik gerekir. Mevsimlik oran yaklaşık 2,67’dir.",
+        "Soğuk dönemde 300, ılık dönemde 900 kWh ısı gerekir. Elektrik tüketimi 375 kWh, mevsimlik oran 3,2 olur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "1.200 kWh ısının dörtte birini soğuk, dörtte üçünü ılık döneme ayır.",
+          "Ilık dönemin 225 kWh ve soğuk dönemin 150 kWh elektrik tüketimi birlikte 375 kWh eder.",
+        ],
+      ],
+    },
   );
   add(
     "panel-duzleminde-isik-acisi",
@@ -1489,12 +1836,12 @@
         "Açı normal ile ışın arasından ölçülür. Altın parantez panelin ışına dik izdüşümünü taşır.",
       ],
       [
-        "60 derecede oku",
+        "Son açıdaki ışınımı oku",
         "Kosinüs 0,5 olduğundan doğrudan bileşen 400 W/m² kalır. Örnekteki 100 W/m² sabit yayılı katkı eklenirse toplam 500 W/m² olur.",
       ],
     ],
     (g, t) => {
-      const angle = (Math.PI / 3) * ease(t),
+      const angle = (Math.PI / (g.choice ? 6 : 3)) * ease(t),
         cx = 478,
         cy = 185,
         ux = Math.sin(angle),
@@ -1513,6 +1860,22 @@
       dot(g, cx, cy, 6, paper);
       label(g, 400, 321, "Normal ile ışın " + fmt((angle * 180) / Math.PI) + "°", muted, 19);
       label(g, 400, 362, fmt(800 * uy) + " W/m² doğrudan ışınım", gold, 24);
+    },
+    {
+      label: "Panel normaliyle ışın arasındaki açı",
+      options: ["60°", "30°"],
+      results: [
+        "60° eğimde panelin ışına sunduğu izdüşüm yarıya iner. Doğrudan ışınım 400 W/m²’dir.",
+        "30° eğimde izdüşüm ilk alanın yaklaşık %86,6’sıdır. Panel yaklaşık 693 W/m² doğrudan ışınım alır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Paneli, normali ışınla 30° yapana kadar döndür.",
+          "Gelen 800 W/m², cos 30° ile çarpılınca yaklaşık 693 W/m² olur.",
+        ],
+      ],
     },
   );
   add(
@@ -1534,7 +1897,7 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t),
+      const u = ease(t) * (g.choice ? 0.5 : 1),
         y = 236 - 142 * u;
       shape(
         g,
@@ -1576,10 +1939,26 @@
       label(g, 406, 60, "Düşü " + fmt(100 * u) + " m", paper, 24);
       label(g, 400, 350, fmt(272.5 * u) + " kWh depoda   ·   " + fmt(218 * u) + " kWh elektrik", teal, 21);
     },
+    {
+      label: "Rezervuarlar arası düşü",
+      options: ["100 m", "50 m"],
+      results: [
+        "100 m düşüde depolanan enerji 272,5 kWh, elde edilen elektrik 218 kWh’dir.",
+        "50 m düşüde depolanan enerji 136,25 kWh’ye iner. %80 dönüşüm verimiyle 109 kWh elektrik çıkar.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Üst rezervuarı 50 metre yükselt. Su hacmi aynı kalır.",
+          "Düşü yarıya indiği için depolanan enerji de elde edilen elektrik de yarıya iner.",
+        ],
+      ],
+    },
   );
   add(
     "bekleme-gucu-ve-yillik-tuketim",
-    "Küçük bekleme ışığının bir yıllık izi",
+    "Küçük bekleme ışığının takvimdeki izi",
     "İki aygıtın önündeki ışık aynı görünebilir. Bekleme gücünü gün gün bir sayaçta biriktirip farkını gör.",
     [
       [
@@ -1591,12 +1970,12 @@
         "Her takvim noktası bir günü temsil eder. Sabit güç ve süre ile sayaçlar gün sayısına orantılı büyür.",
       ],
       [
-        "Yılı kapat",
+        "Dönem tüketimini oku",
         "365 gün sonunda bir aygıt 29,2 kWh, diğeri 3,65 kWh kullanır. Birincinin bekleme enerjisi sekiz kat büyüktür.",
       ],
     ],
     (g, t) => {
-      const days = Math.round(365 * t);
+      const days = Math.round((g.choice ? 180 : 365) * t);
       for (let j = 0; j < 2; j++) {
         const x = 73 + j * 380;
         box(g, x + 18, 74, 222, 70, ink, muted);
@@ -1614,6 +1993,22 @@
         label(g, x + 130, 355, j ? "0,5 W bekleme" : "4 W bekleme", muted, 17);
       }
       label(g, 400, 43, days + ". gün", paper, 21);
+    },
+    {
+      label: "Beklemenin sürdüğü gün sayısı",
+      options: ["365 gün", "180 gün"],
+      results: [
+        "Günde 20 saat beklemede bir yılda 4 W cihaz 29,2 kWh, 0,5 W cihaz 3,65 kWh harcar.",
+        "180 günde aynı cihazlar 14,4 ve 1,8 kWh harcar. Noktaların her biri bir günün katkısıdır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Takvimde 180 günü doldur. Her gün iki cihaz da 20 saat beklemede kalır.",
+          "180 günlük bekleme süreleri iki cihaz için de 3.600 saattir. Güçle çarpınca 14,4 ve 1,8 kWh bulunur.",
+        ],
+      ],
     },
   );
   add(
@@ -1747,7 +2142,7 @@
       ],
     ],
     (g, t) => {
-      const light = 2000 + 8000 * ease(t);
+      const light = 2000 + (g.choice ? 3000 : 8000) * ease(t);
       cloud(g, 140, 94, 1.4);
       box(g, 283, 77, 416, 188, ink, muted);
       g.rect(277, 105, 16, 92, blue);
@@ -1759,7 +2154,7 @@
           [676, 251],
           [291, 192],
         ],
-        "rgba(179,202,163," + (0.06 + 0.19 * t) + ")",
+        "rgba(179,202,163," + (0.025 + (0.225 * light) / 10000) + ")",
         null,
       );
       for (let j = 0; j < 3; j++) {
@@ -1772,6 +2167,22 @@
         label(g, x, 316, ["Dış sensör", "Pencere yanı", "İç masa"][j], muted, 18);
         label(g, x, 356, fmt(light * [1, 0.04, 0.015][j]) + " lx", j ? teal : gold, 23);
       }
+    },
+    {
+      label: "Açık alandaki son aydınlık",
+      options: ["10.000 lx", "5.000 lx"],
+      results: [
+        "Dışarıda 10.000 lx varken pencere yanı 400, iç masa 150 lx alır.",
+        "Dış aydınlık 5.000 lx iken pencere yanı 200, iç masa 75 lx alır. İki noktanın günışığı çarpanları yine %4 ve %1,5’tir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Dış sensör 5.000 lx’e çıkınca içteki ışık demeti de güçlenir.",
+          "Penceredeki 200 lx ve iç masadaki 75 lx, aynı dış aydınlığa bölündüğünde sabit çarpanlarını verir.",
+        ],
+      ],
     },
   );
   add(
@@ -1788,12 +2199,12 @@
         "Yüzey alanı hesabına eklenen terim çizgisel katsayı × uzunluk × sıcaklık farkıdır.",
       ],
       [
-        "On metreyi karşılaştır",
+        "İki birleşimi karşılaştır",
         "10 m uzunlukta katsayısı 0,20 olan detay 40 W, katsayısı 0,05 olan detay 10 W ekler. Toplamlar 160 ve 130 W olur.",
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t) * (g.choice ? 0.5 : 1);
       for (let j = 0; j < 2; j++) {
         const x = 96 + 371 * j;
         iso(g, x, 250, 46, 171, 142, "#7a8580", stone, edge);
@@ -1809,6 +2220,22 @@
         label(g, x + 110, 351, "Toplam " + fmt(120 + (j ? 10 : 40) * u) + " W", paper, 23);
       }
     },
+    {
+      label: "Döşeme birleşiminin uzunluğu",
+      options: ["10 m", "5 m"],
+      results: [
+        "İki birleşimin ek kayıpları 40 ve 10 W’tır. 120 W yüzey kaybıyla toplamlar 160 ve 130 W olur.",
+        "5 m uzunlukta ek kayıplar 20 ve 5 W’a düşer. Toplam kayıplar 140 ve 125 W olur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          null,
+          "5 metrelik çizgi, 20 K sıcaklık farkında iki detay için sırasıyla 20 ve 5 W ek kayıp oluşturur.",
+        ],
+      ],
+    },
   );
   add(
     "catida-gunes-sogurmasi",
@@ -1816,7 +2243,7 @@
     "Geçirimsiz iki çatı yüzeyine eşit ışınım gönder. Işın paketlerini geri dönen ve çatı tarafından soğurulan paylara ayır.",
     [
       [
-        "Sekiz eş paketi gönder",
+        "Eş enerji paketlerini gönder",
         "İki çatının alanı bir metrekaredir. Işık geçirmedikleri için gelen enerji yansıyan ve soğurulan paylara ayrılır.",
       ],
       [
@@ -1842,10 +2269,10 @@
           j ? "#b4b7a4" : "#555c58",
           muted,
         );
-        for (let i = 0; i < 8; i++) {
-          const xx = x + 29 + 25 * i,
+        for (let i = 0; i < (g.choice ? 4 : 8); i++) {
+          const xx = x + 29 + (g.choice ? 50 : 25) * i,
             hit = t >= 0.48,
-            reflect = i < (j ? 6 : 2);
+            reflect = i < (j ? 3 : 1) * (g.choice ? 1 : 2);
           const xx2 = hit ? xx + 23 * part(t, 0.48, 1) : xx - 35 * (1 - part(t, 0, 0.48)),
             yy = hit
               ? reflect
@@ -1856,8 +2283,24 @@
           if (hit && reflect) g.line(xx, 189, xx2, yy, gold, 1.5);
         }
         label(g, x + 119, 277, "Yansıtıcılık " + (j ? "0,75" : "0,25"), muted, 18);
-        label(g, x + 119, 331, (j ? 200 : 600) + " W soğurma", j ? teal : rose, 22);
+        label(g, x + 119, 331, (j ? 200 : 600) * (g.choice ? 0.5 : 1) + " W soğurma", j ? teal : rose, 22);
       }
+    },
+    {
+      label: "Çatıya ulaşan güç",
+      options: ["800 W", "400 W"],
+      results: [
+        "800 W ışınımın koyu çatıda 600, açık çatıda 200 W’ı soğurulur.",
+        "400 W ışınımda koyu çatı 300, açık çatı 100 W soğurur. Gelen dört enerji paketinin her biri 100 W’ı gösterir.",
+      ],
+      captions: [
+        [],
+        [
+          "İki çatıya eşit olarak 400 W güç gelir. Her sarı nokta 100 W’ı temsil eder.",
+          "Koyu çatıda bir, açık çatıda üç paket yansır.",
+          "Kalan güç koyu çatıda 300 W, açık çatıda 100 W olarak soğurulur.",
+        ],
+      ],
     },
   );
   add(
@@ -1885,9 +2328,9 @@
           s = 3.1,
           w = (j ? 18 : 24) * s,
           h = (j ? 24 : 18) * s,
-          n = j ? 8 : 9,
+          n = j ? 8 : g.choice ? 6 : 9,
           cols = j ? 4 : 3;
-        box(g, x, y, 72 * s, 60 * s, "#796246", gold);
+        box(g, x, y, 72 * s, (g.choice ? 48 : 60) * s, "#796246", gold);
         for (let i = 0; i < n; i++) {
           const u = part(t, i / (n + 2), (i + 2) / (n + 2));
           if (!u) continue;
@@ -1896,8 +2339,24 @@
           box(g, xx + 2, yy + 2, w - 4, (h - 4) * u, j ? "#39605f" : "#446875", j ? teal : blue);
         }
         label(g, x + 112, 336, (j ? "Düşey" : "Yatay") + " · " + n + " parça", paper, 20);
-        label(g, x + 112, 368, "Fire %" + (j ? 20 : 10), gold, 19);
+        label(g, x + 112, 368, "Fire %" + (g.choice ? (j ? 0 : 25) : j ? 20 : 10), gold, 19);
       }
+    },
+    {
+      label: "Levhanın ölçüsü",
+      options: ["72 × 60 cm", "72 × 48 cm"],
+      results: [
+        "Yatay dizilimde dokuz parça ve %10 fire, düşey dizilimde sekiz parça ve %20 fire kalır.",
+        "Daha kısa levhada yatay altı parça ve %25 fire çıkar. Düşey sekiz parça levhayı tam kaplar.",
+      ],
+      captions: [
+        [],
+        [
+          "72 × 48 cm levhaya 24 × 18 cm parçaları yerleştir. Kesim kalınlığı sıfırdır.",
+          "Yatay dizilim 3 × 2, düşey dizilim 4 × 2 parça alır.",
+          "Düşey parçaların iki sırası levhayı eksiksiz kaplar. Yatay düzende 12 cm genişlikte bir şerit kalır.",
+        ],
+      ],
     },
   );
   add(
@@ -1914,12 +2373,12 @@
         "Her turda mevcut kap sayısına yüzde 90 veya yüzde 70 iade olasılığı uygulanır. Izgara beklenen miktarın görsel karşılığıdır.",
       ],
       [
-        "Üçüncü turu oku",
+        "Son turu oku",
         "Beklenen sayılar 100 × 0,9³ = 72,9 ve 100 × 0,7³ = 34,3 olur. Tek bir gerçek tur dizisi tam sayılı ve farklı bir sonuç verebilir.",
       ],
     ],
     (g, t) => {
-      const n = Math.min(3, Math.floor(3.99 * t));
+      const n = Math.min(g.choice ? 5 : 3, Math.floor((g.choice ? 5.99 : 3.99) * t));
       for (let j = 0; j < 2; j++) {
         const x = 89 + 380 * j,
           v = 100 * Math.pow(j ? 0.7 : 0.9, n);
@@ -1946,6 +2405,22 @@
         label(g, x + 107, 301, n + ". tur sonu", muted, 18);
         label(g, x + 107, 345, "Beklenen " + fmt(v) + " kap", j ? gold : teal, 22);
       }
+    },
+    {
+      label: "İade turu sayısı",
+      options: ["3 tur", "5 tur"],
+      results: [
+        "100 kabın üç tur sonraki beklenen sayısı %90 dönüşte 72,9, %70 dönüşte 34,3’tür.",
+        "Beş tur sonunda beklenen sayılar yaklaşık 59 ve 17 olur. Bir turdaki kayıp sonraki tura katılan kap sayısını da azaltır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Beş tur boyunca her turun dönüş oranını bir önceki turda kalan kaplara uygula.",
+          "100 × 0,9⁵ yaklaşık 59, 100 × 0,7⁵ yaklaşık 17 kap verir. Bunlar çok sayıda denemenin beklenen değerleridir.",
+        ],
+      ],
     },
   );
   add(
@@ -2011,7 +2486,7 @@
         S = 0.4;
       for (let j = 0; j < 2; j++) {
         const x = 192 + 284 * j,
-          base = j ? 120 : 0,
+          base = j ? (g.choice ? 60 : 120) : 0,
           inc = j ? 70 : 100;
         let y = 283;
         if (base) {
@@ -2028,6 +2503,22 @@
         label(g, x + 62, 360, fmt(base + inc * years) + " kg CO₂e", j ? teal : paper, 23);
       }
       label(g, 400, 47, fmt(years) + " yıl", gold, 23);
+    },
+    {
+      label: "İyileştirmenin başlangıç salımı",
+      options: ["120 kg CO₂e", "60 kg CO₂e"],
+      results: [
+        "Yılda 30 kg CO₂e tasarrufla 120 kg başlangıç salımı dört yılda karşılanır.",
+        "60 kg başlangıç salımı iki yılda karşılanır. Beşinci yılın sonunda iyileştirme 410 kg, mevcut düzen 500 kg CO₂e’ye ulaşır.",
+      ],
+      captions: [
+        [],
+        [
+          "İyileştirmenin başlangıcında 60 kg CO₂e eklenir. Mevcut düzende bu katman yoktur.",
+          null,
+          "İki sütun ikinci yılda 200 kg CO₂e’de buluşur. Sonrasında yıllık tasarruf birikir.",
+        ],
+      ],
     },
   );
   add(
@@ -2049,7 +2540,7 @@
       ],
     ],
     (g, t) => {
-      const w = 12 + 36 * ease(t);
+      const w = 12 + (g.choice ? 12 : 36) * ease(t);
       for (let j = 0; j < 2; j++) {
         const x = 140,
           y = 125 + j * 126,
@@ -2074,6 +2565,22 @@
         label(g, 400, y + 57, d + " px uzaklık   ·   " + fmt(Math.log2(1 + d / w)) + " bit", muted, 18);
       }
       label(g, 400, 45, "Hedef genişliği " + fmt(w) + " px", paper, 23);
+    },
+    {
+      label: "Son hedef genişliği",
+      options: ["48 px", "24 px"],
+      results: [
+        "48 px genişlikte 96 ve 192 px uzaktaki hedeflerin güçlük indisleri yaklaşık 1,58 ve 2,32 bittir.",
+        "24 px genişlikte indisler yaklaşık 2,32 ve 3,17 bite çıkar. Uzaktaki hedefte aynı genişlik daha yüksek bir güçlük verir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Her iki hedefi 12 pikselden 24 piksele genişlet. Uzaklıkları sabit tut.",
+          "Yakın hedefin indisi log₂(5), uzak hedefinki log₂(9) bittir.",
+        ],
+      ],
     },
   );
   window.AcelyaScenes.register(scenes);

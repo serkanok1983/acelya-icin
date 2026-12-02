@@ -624,15 +624,31 @@
     },
   };
   scenes["ritim-olcu-ve-poliritmi"] = {
-    title: "Aynı çevrimde ikiye karşı üç",
-    lead: "İki halka aynı anda başlayıp aynı anda biter. İç halkanın iki, dış halkanın üç vurgusu vardır.",
+    choices: {
+      label: "Dış halkanın vuruş sayısı",
+      options: ["Üç vuruş", "Dört vuruş"],
+      results: [
+        "2’ye karşı 3’te ortak vurgu çevrimin yalnız başlangıcındadır.",
+        "2’ye karşı 4’te başlangıç ve yarım çevrim ortak vurgudur. İç halkanın her vuruşu dış halkada da işaretlenen bir ana denk gelir.",
+      ],
+      captions: [
+        null,
+        [
+          "İki halka aynı anda yola çıkar. İç ikiliyi sabit tut, dış halkaya dört vuruş yerleştir.",
+          "Çevrimi dört eş aralığa ayır. Dış halka hepsinde, iç halka sıfır ve ikide vurur.",
+          "İki işaret başlangıçta ve yarım turda kendi vurgularına aynı anda ulaşır. Çevrim bitince düzen yeniden başlar.",
+        ],
+      ],
+    },
+    title: "İki vuruşa karşı kaç vurgu?",
+    lead: "İki halka aynı anda başlayıp aynı anda biter. İç halkanın iki vuruşunu dış halkanın vurgularıyla karşılaştır.",
     steps: [
       {
         title: "Ortak başlangıç",
         text: "İki işaret tepe noktasında üst üste gelir. Çevrimin süresini sabit tut.",
       },
       {
-        title: "Altıda birleri izle",
+        title: "Aralıkları izle",
         text: "Üçlü dizi altı eş parçanın sıfır, iki ve dördünde; ikili dizi sıfır ve üçünde vurur.",
       },
       {
@@ -642,7 +658,7 @@
     ],
     draw(g, t) {
       for (const [n, r, col] of [
-        [3, 139, g.colors.gold],
+        [g.choice ? 4 : 3, 139, g.colors.gold],
         [2, 82, g.colors.teal],
       ]) {
         g.circle(400, 190, r, null, col, 2);
@@ -654,7 +670,7 @@
         const a = t * 2 * Math.PI - Math.PI / 2;
         g.circle(400 + r * Math.cos(a), 190 + r * Math.sin(a), 7, g.colors.paper);
       }
-      g.text(400, 375, "2 : 3", 24, g.colors.paper, "center");
+      g.text(400, 375, g.choice ? "2 : 4" : "2 : 3", 24, g.colors.paper, "center");
     },
   };
   window.AcelyaScenes.register(scenes);

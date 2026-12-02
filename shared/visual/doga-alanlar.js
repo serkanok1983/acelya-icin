@@ -60,7 +60,7 @@
   add(
     "elektrik-devresi-simulasyonu",
     "Bir düğümde yük say",
-    "Aynı gerilime bağlı bir ve iki birim dirençli iki koldaki yük akışını say.",
+    "Aynı gerilime bağlı iki kolun dirençlerini karşılaştır. Yüklerin her koldan geçişini say.",
     [
       [
         "Düğümü bul",
@@ -78,7 +78,7 @@
     (p, t) => {
       for (const [y, n, label, col] of [
         [132, 8, "R", sea],
-        [261, 4, "2R", sky],
+        [261, p.choice ? 8 : 4, p.choice ? "R" : "2R", sky],
       ]) {
         p.path(
           [
@@ -111,6 +111,22 @@
       p.dot(616, 195, 7, sun);
       p.text(400, 327, "Giren akım = üst kol + alt kol", 22, sun);
     },
+    {
+      label: "Alt kolun direnci",
+      options: ["2R", "R"],
+      results: [
+        "Aynı uç geriliminde üst kol altın iki katı akım taşır.",
+        "Dirençler eşitlenince iki kol eşit akım taşır. Her koldaki yük işaretlerinin sayısını karşılaştır.",
+      ],
+      captions: [
+        null,
+        [
+          "Paralel kollar aynı iki düğüme bağlıdır.",
+          "Alt koldaki direnç R olduğunda aynı sürede geçen yük işaretlerini say.",
+          "Dirençler eşitlenince iki kol eşit akım taşır. Her koldaki yük işaretlerinin sayısını karşılaştır.",
+        ],
+      ],
+    },
   );
   add(
     "elektromanyetik-induksiyon",
@@ -132,11 +148,11 @@
         b = Math.PI * phase(t, 0.65, 1),
         progress = (1 - Math.cos(a)) / 2 - (1 - Math.cos(b)) / 2;
       const x = 114 + 177 * progress,
-        emf = Math.sin(a) - Math.sin(b);
-      p.box(x, 163, 104, 54, sky);
-      p.box(x + 52, 163, 52, 54, red);
-      p.text(x + 25, 189, "S", 24, deep);
-      p.text(x + 78, 189, "N", 24, deep);
+        emf = (p.choice ? -1 : 1) * (Math.sin(a) - Math.sin(b));
+      p.box(x, 163, 104, 54, p.choice ? red : sky);
+      p.box(x + 52, 163, 52, 54, p.choice ? sky : red);
+      p.text(x + 25, 189, p.choice ? "N" : "S", 24, deep);
+      p.text(x + 78, 189, p.choice ? "S" : "N", 24, deep);
       for (let i = 0; i < 5; i++) {
         p.ellipse(439 + i * 5, 191, 17, 62, null, i % 2 ? sun : sea, 3);
       }
@@ -155,6 +171,14 @@
       p.text(622, 239, "0", 17, faint);
       p.text(395, 343, t < 0.35 ? "Yaklaşıyor" : t < 0.65 ? "Duruyor" : "Uzaklaşıyor", 24, white);
     },
+    {
+      label: "Halkaya yaklaştırılan kutup",
+      options: ["Kuzey", "Güney"],
+      results: [
+        "Kuzey ucu yaklaşırken gösterge bir yana, uzaklaşırken öte yana sapar.",
+        "Mıknatısı ters çevirmek aynı harekette akı değişiminin işaretini tersine çevirir. Bekleme sırasında gösterge yine sıfırdadır.",
+      ],
+    },
   );
   add(
     "elektronik-devre",
@@ -172,7 +196,7 @@
       ],
     ],
     (p, t) => {
-      const q = 1 - Math.exp(-4 * t);
+      const q = 1 - Math.exp(-(p.choice ? 2 : 4) * t);
       p.path(
         [
           [193, 196],
@@ -183,6 +207,7 @@
         3,
       );
       resistor(p, 327, 113, 470);
+      p.text(397, 72, p.choice ? "2R" : "R", 20, sky);
       p.path(
         [
           [470, 113],
@@ -210,8 +235,24 @@
         charge(p, 523 + i * 16, 161, 6, 1);
         charge(p, 523 + i * 16, 241, 6, -1);
       }
-      p.arrow(211, 91, 214 + 89 * (1 - q), 91, sun, 3);
+      p.arrow(211, 91, 214 + (p.choice ? 44.5 : 89) * (1 - q), 91, sun, 3);
       p.text(369, 331, "Levha gerilimi  %" + fmt(100 * q, 0), 23, sea);
+    },
+    {
+      label: "Kondansatörü besleyen direnç",
+      options: ["R", "2R"],
+      captions: [
+        null,
+        [
+          "Aynı kaynağa bağlanan yüksüz kondansatör bu kez iki kat direnç üzerinden yüklenir.",
+          "Anlık yük miktarını ilk koşulla aynı süre içinde karşılaştır.",
+          "Direnç iki katına çıkınca zaman sabiti de iki katına çıkar. Aynı süre sonunda gerilim yaklaşık %86’ya ulaşır.",
+        ],
+      ],
+      results: [
+        "Bu sürede levhalar son gerilimin yaklaşık %98’ine ulaşır.",
+        "Direnç iki katına çıkınca zaman sabiti de iki katına çıkar. Aynı süre sonunda gerilim yaklaşık %86’ya ulaşır.",
+      ],
     },
   );
   add(
@@ -363,19 +404,28 @@
       ],
     ],
     (p, t) => {
-      const q = 0.16 + 0.84 * t;
+      const rate = p.choice ? 0.5 : 1,
+        q = 0.16 + 0.84 * rate * t;
       p.line(71, 193, 307, 193, faint, 5);
       p.line(497, 193, 732, 193, faint, 5);
       p.box(305, 91, 9, 208, red);
       p.box(488, 91, 9, 208, sky);
       for (let i = 0; i < 6; i++) {
-        p.dot(90 + ((i / 6 + t) % 1) * 210, 193, 5, sun);
+        p.dot(90 + ((i / 6 + rate * t) % 1) * 210, 193, 5, sun);
         p.arrow(324, 115 + 31 * i, 325 + 145 * q, 115 + 31 * i, sea, 2.5);
       }
       p.ellipse(238, 193, 19, 63, null, sun, 3);
       p.ellipse(405, 193, 19, 82, null, sky, 2);
       p.text(231, 337, "Telde akım", 20, sun);
       p.text(535, 337, "Aralıkta değişen alan", 20, sky);
+    },
+    {
+      label: "Levhaların yüklenme hızı",
+      options: ["Tam akım", "Yarı akım"],
+      results: [
+        "Telden geçen sabit akım aralıktaki alanı seçilen sürede başlangıçtan tam ölçeğe çıkarır.",
+        "Aynı başlangıçta akım yarıya inerse elektrik alanındaki artış da aynı süre için yarıya iner.",
+      ],
     },
   );
   add(
@@ -398,8 +448,8 @@
         p.box(139, y - 24, 529, 49, water);
         p.line(139, y + 24, 668, y + 24, dim, 3);
       }
-      const lift = phase(t, 0.23, 0.51),
-        shift = phase(t, 0.6, 0.91);
+      const lift = p.choice ? 0 : phase(t, 0.23, 0.51),
+        shift = p.choice ? 0 : phase(t, 0.6, 0.91);
       for (let i = 0; i < 7; i++) {
         let x = 191 + 69 * i,
           y = 272;
@@ -407,13 +457,29 @@
         if (i === 2) x += 69 * shift;
         p.dot(x, y, 11, sea);
       }
-      p.dot(398, 272, 12, null, sun);
+      if (!p.choice && lift > 0) p.dot(398, 272, 12, null, sun);
       if (t < 0.36) {
         const x = 260 + 132 * phase(t, 0, 0.35);
-        p.trace((u) => [x + u * 29, 211 + 6 * Math.sin(tau * 2 * u)], 0, 1, sun, 3);
+        p.trace((u) => [x + u * 29, 211 + 6 * Math.sin(tau * (p.choice ? 1 : 2) * u)], 0, 1, sun, 3);
       }
       p.text(408, 67, "İletim bandı", 19, sky);
       p.text(408, 334, "Değerlik bandı", 19, faint);
+    },
+    {
+      label: "Gelen ışık paketinin enerjisi",
+      options: ["Bant aralığına yeterli", "Aralığın altında"],
+      results: [
+        "İdeal modelde yeterli enerjiyle bir elektron iletim bandına çıkar, alt bantta boşluk kalır.",
+        "Bant aralığının altındaki paket bu geçişi başlatmaz. Alt sıra dolu, üst sıra boş kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Alt bant dolu, üst bant boş olarak başlar.",
+          "Paketin enerjisi bant aralığından küçüktür. Çizimde başka soğurma yolları yoktur.",
+          "Bant aralığının altındaki paket bu geçişi başlatmaz. Alt sıra dolu, üst sıra boş kalır.",
+        ],
+      ],
     },
   );
   publish();

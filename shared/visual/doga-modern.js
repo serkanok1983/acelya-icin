@@ -5,8 +5,8 @@
   const { add, publish } = book();
   add(
     "entropi-ve-istatistiksel-fizik",
-    "Dört tanecik için on altı oda",
-    "Dört seçilebilir taneciği iki bölmeye paylaştır. Aynı sayım sonucuna kaç farklı ayrıntılı düzenin yol açtığını gör.",
+    "Aynı sayım kaç düzenden çıkar?",
+    "Ayırt edilebilir tanecikleri iki bölmeye paylaştır. Aynı sayım sonucuna kaç farklı ayrıntılı düzenin yol açtığını gör.",
     [
       [
         "Bir düzen seç",
@@ -22,23 +22,42 @@
       ],
     ],
     (p, t) => {
-      const mask = Math.min(15, Math.floor(16 * t)),
+      const N = p.choice ? 3 : 4,
+        total = 2 ** N,
+        mask = Math.min(total - 1, Math.floor(total * t)),
         counts = [0, 0, 0, 0, 0];
       for (let m = 0; m <= mask; m++) counts[m.toString(2).replace(/0/g, "").length]++;
       p.box(85, 106, 329, 174, deep, faint);
       p.dash(250, 112, 250, 278);
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < N; i++) {
         const side = (mask >> i) & 1,
           x = (side ? 290 : 125) + (i % 2) * 58,
           y = 151 + Math.floor(i / 2) * 74;
         p.dot(x, y, 18, [sun, sea, red, sky][i]);
         p.text(x, y, "ABCD"[i], 16, deep);
       }
-      for (let k = 0; k < 5; k++) {
+      for (let k = 0; k <= N; k++) {
         p.text(495 + 46 * k, 290, k, 19, white);
-        for (let i = 0; i < counts[k]; i++) p.dot(495 + 46 * k, 262 - i * 23, 8, k === 2 ? sun : sea);
+        for (let i = 0; i < counts[k]; i++)
+          p.dot(495 + 46 * k, 262 - i * 23, 8, k === 2 || (p.choice && k === 1) ? sun : sea);
       }
       p.text(589, 329, "Sağdaki tanecik sayısı", 18, faint);
+    },
+    {
+      label: "Ayrı ayrı izlenen tanecikler",
+      options: ["Dört", "Üç"],
+      results: [
+        "Dört ayırt edilebilir tanecik için 16 yerleşim vardır. İkişer tanecikli bölüşüm altı yerleşimde çıkar.",
+        "Üç tanecikte sekiz yerleşim vardır. Sağda bir veya iki tanecik olması üçer yerleşimle eşit çokluktadır.",
+      ],
+      captions: [
+        null,
+        [
+          "Üç ayırt edilebilir taneciğin her biri kutunun soluna veya sağına geçebilir.",
+          "Sekiz yerleşimi sırayla aç. Her birini sağdaki tanecik sayısına göre yığına ekle.",
+          "Üç tanecikte sekiz yerleşim vardır. Sağda bir veya iki tanecik olması üçer yerleşimle eşit çokluktadır.",
+        ],
+      ],
     },
   );
   add(
@@ -83,11 +102,11 @@
   add(
     "gorelilik-uzayzaman",
     "Hareketli bir ışık saati",
-    "İki aynalı saat sağa giderken bir ışık darbesinin izini zeminden takip et.",
+    "Hareketli saatin iki aynası arasında gidip gelen ışığı farklı gözlemcilerin bakışından izle.",
     [
       ["İki ayna kur", "Saatin kendi çerçevesinde ışık iki paralel ayna arasında dik gidip gelir."],
       [
-        "Dışarıdan izle",
+        "Işık izini çiz",
         "Yerdeki gözlemci aynı darbeyi eğik bir yol üzerinde görür. Aynalar, ışık yol alırken sağa kaymıştır.",
       ],
       [
@@ -96,17 +115,34 @@
       ],
     ],
     (p, t) => {
-      const dx = 355 * t,
+      const drift = p.choice ? 0 : 355,
+        dx = drift * t,
         x = 163 + dx,
         u = t * 2,
         y = 273 - 153 * (1 - Math.abs(u - 1));
       p.line(x - 41, 114, x + 41, 114, sky, 6);
       p.line(x - 41, 278, x + 41, 278, sky, 6);
       p.dash(x, 121, x, 270, dim);
-      p.trace((v) => [163 + 355 * v, 273 - 153 * (1 - Math.abs(2 * v - 1))], 0, t, sun, 3);
+      p.trace((v) => [163 + drift * v, 273 - 153 * (1 - Math.abs(2 * v - 1))], 0, t, sun, 3);
       p.glow(x, y, 9, sun);
       p.arrow(143, 326, 612, 326, faint, 2);
-      p.text(622, 79, "Zemin çerçevesi", 19, faint);
+      p.text(622, 79, p.choice ? "Saat çerçevesi" : "Zemin çerçevesi", 19, faint);
+    },
+    {
+      label: "Saati izleyen gözlemci",
+      options: ["Zeminde duran", "Saatle birlikte giden"],
+      results: [
+        "Zeminden bakıldığında aynalar hareket eder ve ışığın izi iki eğik parçadır.",
+        "Saatle giden gözlemci aynaları durgun görür. Işık aynı iki yansıma arasında düşey bir yol izler. İki sahne tam bir atımı gösterir.",
+      ],
+      captions: [
+        null,
+        [
+          "Gözlemci saatle birlikte hareket ettiğinde aynalar aynı yatay konumda kalır.",
+          "Işık saatin dinlenim çerçevesinde dikey olarak gider ve geri döner.",
+          "Saatle giden gözlemci aynaları durgun görür. Işık aynı iki yansıma arasında düşey bir yol izler. İki sahne tam bir atımı gösterir.",
+        ],
+      ],
     },
   );
   add(
@@ -128,7 +164,7 @@
       ],
     ],
     (p, t) => {
-      const width = 430 * (1 - 0.5 * t),
+      const width = 430 * (1 - (p.choice ? 0.25 : 0.5) * t),
         x = 160,
         y = 105,
         h = 165,
@@ -138,7 +174,15 @@
       p.line(x + width + 10, y + h / 2, 701, y + h / 2, faint, 8);
       for (let i = 0; i < 27; i++) {
         const px =
-            x + 9 + (width - 18) * fold(i * 0.619 + 2.4 * Math.log(1 / (1 - 0.5 * t)) * (1 + (i % 3) / 3)),
+            x +
+            9 +
+            (width - 18) *
+              fold(
+                i * 0.619 +
+                  (p.choice ? 4.8 : 2.4) *
+                    Math.log(1 / (1 - (p.choice ? 0.25 : 0.5) * t)) *
+                    (1 + (i % 3) / 3),
+              ),
           py = y + 9 + (h - 18) * fold(i * 0.371 + t * (1.25 + (i % 4) * 0.19));
         p.dot(px, py, 4, i % 6 ? sea : sun);
         if (px > x + width - 16) p.dot(x + width - 3, py, 5, sun);
@@ -146,10 +190,29 @@
       p.text(
         394,
         330,
-        "V / V₀ = " + fmt(1 - 0.5 * t, 2) + "      p / p₀ = " + fmt(1 / (1 - 0.5 * t), 2),
+        "V / V₀ = " +
+          fmt(1 - (p.choice ? 0.25 : 0.5) * t, 2) +
+          "      p / p₀ = " +
+          fmt(1 / (1 - (p.choice ? 0.25 : 0.5) * t), 2),
         23,
         white,
       );
+    },
+    {
+      label: "İzotermal sıkıştırma sonundaki hacim",
+      options: ["İlk hacmin yarısı", "İlk hacmin dörtte üçü"],
+      results: [
+        "Sıcaklık ve tanecik sayısı sabitken hacim yarıya düştüğünde basınç iki kat olur.",
+        "Hacim ilk değerin dörtte üçünde kalınca son basınç başlangıcın 4/3 katıdır.",
+      ],
+      captions: [
+        null,
+        [
+          "Her iki kaptaki başlangıç hacmi, sıcaklık ve tanecik sayısı aynıdır.",
+          "Piston başlangıç hacminin dörtte birini süpürür. Duvara ulaşan tanecik izlerini takip et.",
+          "Hacim ilk değerin dörtte üçünde kalınca son basınç başlangıcın 4/3 katıdır.",
+        ],
+      ],
     },
   );
   add(
@@ -168,7 +231,7 @@
       ],
     ],
     (p, t) => {
-      const T = 3400 + 3400 * t,
+      const T = 3400 + (p.choice ? 1700 : 3400) * t,
         peak = 2897772 / T,
         xx = (l) => 123 + (l - 290) * 0.66,
         B = (l) => l ** -5 / Math.expm1(14387769 / (l * T)),
@@ -184,11 +247,27 @@
       p.labelPair(590, 103, fmt(T, 0) + " K", "Tepe " + fmt(peak, 0) + " nm", sun);
       p.text(401, 331, "Dalga boyu  →", 21, faint);
     },
+    {
+      label: "Son sıcaklık",
+      options: ["6.800 K", "5.100 K"],
+      results: [
+        "6.800 K için tepe dalga boyu yaklaşık 426 nm olur.",
+        "5.100 K’de tepe yaklaşık 568 nm’dedir. Daha düşük son sıcaklık tepeyi daha uzun dalga boyunda bırakır.",
+      ],
+      captions: [
+        null,
+        [
+          "Başlangıç sıcaklığı iki koşulda da 3.400 K’dir. Eğri kendi tepesine göre ölçeklenir.",
+          "Isınma 5.100 K’de durur. Dalga boyu ekseninde tepe işaretinin yerini izle.",
+          "5.100 K’de tepe yaklaşık 568 nm’dedir. Daha düşük son sıcaklık tepeyi daha uzun dalga boyunda bırakır.",
+        ],
+      ],
+    },
   );
   add(
     "kepler-yasalari",
     "Eşit sürelerde taranan dilimler",
-    "Gezegenin elips üzerinde Güneş'e yaklaşırken hızlanmasını, aynı süreyle çizilmiş alan dilimlerini karşılaştırarak gör.",
+    "Gezegenin yörüngesinde eşit süreyle taranan iki alan dilimini karşılaştır. Yörünge biçimi yayların uzunluğunu nasıl değiştirir?",
     [
       ["Odağı yerleştir", "Güneş elipsin odağındadır. Çizilen yarıçap gezegenin bulunduğu noktaya uzanır."],
       [
@@ -201,7 +280,7 @@
       ],
     ],
     (p, t) => {
-      const e = 0.5,
+      const e = p.choice ? 0 : 0.5,
         a = 226,
         b = a * Math.sqrt(1 - e * e) * 0.58,
         cx = 400,
@@ -226,6 +305,22 @@
       p.dot(...pt(t), 9, sea, white);
       p.text(397, 340, "İki dilimin süresi de periyodun %11’i", 20, white);
     },
+    {
+      label: "Yörünge biçimi",
+      options: ["Dışmerkezlik 0,5", "Dairesel yörünge"],
+      results: [
+        "Elipste yıldıza yakın yay daha uzundur. Eş süredeki iki dilimin alanı yine aynıdır.",
+        "Dairesel yörüngede yıldız merkezde kalır. Eş süredeki alanlar, açılar ve yay uzunlukları eşit olur.",
+      ],
+      captions: [
+        null,
+        [
+          "Yörünge izdüşümü çizimde basık görülür. Daire koşulunda yıldız yolun merkezindedir.",
+          "Eş süre tutulan iki yayı karşılaştır. Yıldıza uzaklık bu yörüngede sabittir.",
+          "Dairesel yörüngede yıldız merkezde kalır. Eş süredeki alanlar, açılar ve yay uzunlukları eşit olur.",
+        ],
+      ],
+    },
   );
   add(
     "kuantum-dalga",
@@ -243,7 +338,8 @@
       ],
     ],
     (p, t) => {
-      const sig = 40 * Math.sqrt(1 + (2.4 * t) ** 2),
+      const s0 = p.choice ? 80 : 40,
+        sig = s0 * Math.sqrt(1 + (2.4 * t * (40 / s0) ** 2) ** 2),
         mu = 259 + 170 * t,
         gauss = (x) => (40 / sig) * Math.exp(-0.5 * ((x - mu) / sig) ** 2);
       for (let j = 0; j < 184; j++) {
@@ -255,6 +351,22 @@
       p.path([[80, 299], ...pts, [720, 299]], null, 0, water);
       p.path(pts, sea, 3);
       p.text(400, 336, "Konum olasılık yoğunluğu", 21, sea);
+    },
+    {
+      label: "Başlangıç paketinin genişliği",
+      options: ["Dar paket", "İki kat geniş paket"],
+      captions: [
+        null,
+        [
+          "İkinci paket iki kat geniş başlar. Toplam olasılığı korumak için yoğunluk tepesi daha alçaktır.",
+          "İki başlangıç genişliğini aynı süre ilerleterek tepedeki düşüş ve tabandaki genişlemeyi karşılaştır.",
+          "Başlangıç genişliği iki katına çıkınca göreli yayılma daha yavaştır. Aynı olasılık daha geniş alana dağıldığı için ilk tepe daha alçaktır.",
+        ],
+      ],
+      results: [
+        "Başlangıçta dar olan serbest Gauss paketi daha hızlı yayılır.",
+        "Başlangıç genişliği iki katına çıkınca göreli yayılma daha yavaştır. Aynı olasılık daha geniş alana dağıldığı için ilk tepe daha alçaktır.",
+      ],
     },
   );
   add(
@@ -299,8 +411,8 @@
   );
   add(
     "lazer-ve-uyarilmis-salim",
-    "Bir ışık paketi aynı fazda eş bulur",
-    "Uyarılmış tek bir atomun yanından enerji düzeylerine uygun bir ışık paketi geçsin.",
+    "Bir ışık paketi ne zaman eş bulur?",
+    "Uyarılmış tek bir atomun yanından enerjisini seçtiğin bir ışık paketi geçsin.",
     [
       [
         "Üst düzeyi doldur",
@@ -308,19 +420,19 @@
       ],
       ["Paket geçsin", "Uygun frekanstaki gelen alan, atomun alt düzeye geçişini uyarabilir."],
       [
-        "İki paketi karşılaştır",
+        "Çıkıştaki paketleri say",
         "İdealize edilmiş olayda ek ışık, gelen alanla aynı moda katılır. Artan ışık enerjisi atomun kaybettiği enerjiye karşılık gelir.",
       ],
     ],
     (p, t) => {
-      const level = phase(t, 0.48, 0.62),
+      const level = p.choice ? 0 : phase(t, 0.48, 0.62),
         x = 110 + 572 * t;
       p.line(327, 90, 455, 90, sky, 3);
       p.line(327, 192, 455, 192, sea, 3);
       p.glow(391, 90 + 102 * level, 10, sun);
       const pulse = (X, Y, col) =>
         p.trace(
-          (u) => [X + 54 * u, Y + 11 * Math.sin(tau * 3 * u) * Math.sin(Math.PI * u)],
+          (u) => [X + 54 * u, Y + 11 * Math.sin(tau * (p.choice ? 2 : 3) * u) * Math.sin(Math.PI * u)],
           0,
           1,
           col,
@@ -328,14 +440,40 @@
           48,
         );
       pulse(x, 249, sky);
-      if (t > 0.53) pulse(x, 281, sea);
-      p.text(390, 335, t < 0.5 ? "Gelen alan ve uyarılmış atom" : "Aynı yönde, aynı fazda katkı", 22, white);
+      if (!p.choice && t > 0.53) pulse(x, 281, sea);
+      p.text(
+        390,
+        335,
+        t < 0.5
+          ? "Gelen alan ve uyarılmış atom"
+          : p.choice
+            ? "Tek paket · üst düzey korunur"
+            : "Aynı yönde, aynı fazda katkı",
+        22,
+        white,
+      );
+    },
+    {
+      label: "Gelen paketin enerji uyumu",
+      options: ["Geçişe uyumlu", "Geçişten uzakta"],
+      results: [
+        "İdeal iki düzeyli şemada uyumlu paket uyarılmış atomun alt düzeye inmesine eşlik eder.",
+        "Geçişten uzaktaki paket bu ideal örnekte uyarılmış salım doğurmaz. Atom üst düzeyde ve tek paket yolda kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Atom iki koşulda da üst enerji düzeyindedir.",
+          "Gelen paketin enerjisi bu ideal geçişin aralığından uzaktadır.",
+          "Geçişten uzaktaki paket bu ideal örnekte uyarılmış salım doğurmaz. Atom üst düzeyde ve tek paket yolda kalır.",
+        ],
+      ],
     },
   );
   add(
     "nukleer-fizik",
     "Proton sayısı aynı, kütle sayısı farklı",
-    "İki karbon çekirdeğini karşılaştır. Atom numarasını bulmak için yalnız protonları, kütle sayısını bulmak için bütün nükleonları say.",
+    "Seçtiğin elementin iki çekirdeğini karşılaştır. Atom numarasını bulmak için yalnız protonları, kütle sayısını bulmak için bütün nükleonları say.",
     [
       [
         "Protonları seç",
@@ -351,22 +489,40 @@
       ],
     ],
     (p, t) => {
+      const protons = p.choice ? 8 : 6;
       for (const [cx, n] of [
-        [246, 6],
-        [552, 7],
+        [246, p.choice ? 8 : 6],
+        [552, p.choice ? 10 : 7],
       ]) {
-        for (let i = 0; i < 6 + n; i++) {
+        p.ellipse(cx, 184, 75, 75, null, dim, 1);
+        for (let i = 0; i < protons + n; i++) {
           const a = i * 2.39996,
             r = 13 * Math.sqrt(i),
-            z = i < 6 ? phase(t, 0, 0.27) : phase(t, 0.28, 0.84);
+            z = i < protons ? phase(t, 0, 0.27) : phase(t, 0.28, 0.84);
           if (!z) continue;
           const x = cx + (r + 53 * (1 - z)) * Math.cos(a),
             y = 184 + (r + 53 * (1 - z)) * Math.sin(a);
-          p.dot(x, y, 14 * z, i < 6 ? red : sky, deep, 1);
+          p.dot(x, y, 14 * z, i < protons ? red : sky, deep, 1);
         }
-        p.text(cx, 290, "Karbon-" + (6 + n), 24, white);
-        p.text(cx, 320, "6 proton  ·  " + n + " nötron", 18, faint);
+        p.text(cx, 290, (p.choice ? "Oksijen-" : "Karbon-") + (protons + n), 24, white);
+        p.text(cx, 320, protons + " proton · " + n + " nötron", 18, faint);
       }
+    },
+    {
+      label: "İzotop çiftinin elementi",
+      options: ["Karbon", "Oksijen"],
+      results: [
+        "Altışar proton ve sırasıyla altı, yedi nötron karbon-12 ile karbon-13’ü verir.",
+        "Sekizer proton ve sırasıyla sekiz, on nötron oksijen-16 ile oksijen-18’i verir. Bir elementin izotoplarında proton sayısı sabittir.",
+      ],
+      captions: [
+        null,
+        [
+          "İki çekirdeğe de sekiz proton yerleştir. Elementi bu sayı belirler.",
+          "Bir çekirdeğe sekiz, diğerine on nötron ekle.",
+          "Sekizer proton ve sırasıyla sekiz, on nötron oksijen-16 ile oksijen-18’i verir. Bir elementin izotoplarında proton sayısı sabittir.",
+        ],
+      ],
     },
   );
   add(
@@ -383,12 +539,12 @@
         "Üstel modelde büyük topluluğun ortalama yarısı kalır. Çizim beklenen sayıyı en yakın tam noktaya yuvarlar.",
       ],
       [
-        "Bir kez daha yarıla",
+        "Son sayımı yap",
         "İkinci yarı ömürden sonra başlangıç sayısının dörtte biri kalır. Her aralıkta aynı sayıyı çıkarmak bu davranışı vermez.",
       ],
     ],
     (p, t) => {
-      const left = Math.round(112 * 2 ** (-2 * t));
+      const left = Math.round(112 * 2 ** (-(p.choice ? 1 : 2) * t));
       for (let i = 0; i < 112; i++) {
         const rank = (i * 43) % 112,
           x = 112 + 36 * (i % 14),
@@ -396,7 +552,23 @@
         p.dot(x, y, rank < left ? 7.3 : 5.4, rank < left ? sea : dim);
       }
       p.labelPair(690, 170, left + "", "kalan", sun);
-      p.text(400, 331, "Geçen süre  " + fmt(2 * t, 2) + " yarı ömür", 22, white);
+      p.text(400, 331, "Geçen süre  " + fmt((p.choice ? 1 : 2) * t, 2) + " yarı ömür", 22, white);
+    },
+    {
+      label: "Aynı gözlem süresindeki yarılanma",
+      options: ["İki yarı ömür", "Bir yarı ömür"],
+      results: [
+        "112 işaretin iki yarı ömür sonunda beklenen kalan sayısı 28’dir.",
+        "Yarı ömrü iki kat uzun örnekte aynı süre yalnız bir yarı ömürdür. Beklenen kalan sayı 56 olur.",
+      ],
+      captions: [
+        null,
+        [
+          "İki koşulda da 112 çekirdeği temsil eden işaret bulunur.",
+          "Aynı duvar saati boyunca daha uzun yarı ömür seçilince dönüşenlerin beklenen payı azalır.",
+          "Yarı ömrü iki kat uzun örnekte aynı süre yalnız bir yarı ömürdür. Beklenen kalan sayı 56 olur.",
+        ],
+      ],
     },
   );
   add(
@@ -432,11 +604,20 @@
       p.arrow(336, top + 7, 336, top - 32, sun);
       p.line(447, 296, 695, 296, faint);
       p.line(447, 296, 447, 84, faint);
-      p.box(479, 166, 177 * t, 127, water);
-      p.line(479, 166, 479 + 177 * t, 166, sun, 4);
-      p.dot(479 + 177 * t, 166, 6, sun);
+      const barY = p.choice ? 229.5 : 166;
+      p.box(479, barY, 177 * t, 293 - barY, water);
+      p.line(479, barY, 479 + 177 * t, barY, sun, 4);
+      p.dot(479 + 177 * t, barY, 6, sun);
       p.text(668, 325, "Hacim", 18, faint);
       p.text(471, 86, "Basınç", 18, faint);
+    },
+    {
+      label: "Genişleme boyunca sabit dış basınç",
+      options: ["Yüksek basınç", "Yarı basınç"],
+      results: [
+        "Aynı hacim artışında daha yüksek sabit basınç daha büyük iş alanı verir.",
+        "Basınç yarıya indiğinde aynı hacim artışının süpürdüğü alan ve dışarı verilen iş yarıya iner.",
+      ],
     },
   );
   add(

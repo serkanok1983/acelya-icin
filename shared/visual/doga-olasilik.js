@@ -25,8 +25,8 @@
   const { add, publish } = book();
   add(
     "ayrik-olasilik-dagilimlari",
-    "On altı sonucu beş kutuya topla",
-    "Dört adil para atışının bütün sonuçlarını yazı sayısına göre yeniden yerleştir.",
+    "Atış sonuçlarını kutulara topla",
+    "Adil para atışlarının bütün sonuçlarını yazı sayısına göre yeniden yerleştir.",
     [
       [
         "Olası dizileri gör",
@@ -42,10 +42,11 @@
       ],
     ],
     (p, t) => {
+      const tosses = p.choice ? 3 : 4;
       const filled = [0, 0, 0, 0, 0],
         k = smooth(t);
-      for (const i of seq(16)) {
-        const bits = seq(4).map((j) => (i >> j) & 1),
+      for (const i of seq(2 ** tosses)) {
+        const bits = seq(tosses).map((j) => (i >> j) & 1),
           n = bits.reduce((a, b) => a + b),
           slot = filled[n]++,
           x = mix(139 + (i % 4) * 163, 112 + n * 141, k),
@@ -53,8 +54,24 @@
         p.box(x - 32, y - 9, 64, 18, deep, dim, 6);
         bits.forEach((b, j) => p.dot(x - 22 + j * 15, y, 4.6, b ? sun : sky));
       }
-      for (const i of seq(5)) p.text(112 + 141 * i, 311, i + " yazı", 17);
-      p.text(400, 359, "1  :  4  :  6  :  4  :  1", 22, sun);
+      for (const i of seq(tosses + 1)) p.text(112 + 141 * i, 311, i + " yazı", 17);
+      p.text(400, 359, p.choice ? "1 : 3 : 3 : 1" : "1 : 4 : 6 : 4 : 1", 22, sun);
+    },
+    {
+      label: "Adil para atışlarının sayısı",
+      options: ["Dört atış", "Üç atış"],
+      results: [
+        "On altı eş olasılıklı dizilişin altısı iki yazı içerir. Beş sütuna 1, 4, 6, 4, 1 diziliş düşer.",
+        "Üç atışın sekiz dizilişi dört sütunda 1, 3, 3, 1 olarak toplanır. Bir ve iki yazı eşit olasılığa sahiptir.",
+      ],
+      captions: [
+        null,
+        [
+          "Sekiz kartın her birinde üç atışın sıralı sonucu yer alır.",
+          "Yazı sayısı aynı olan dizilişler aynı sütunda toplanır.",
+          "Üç atışın sekiz dizilişi dört sütunda 1, 3, 3, 1 olarak toplanır. Bir ve iki yazı eşit olasılığa sahiptir.",
+        ],
+      ],
     },
   );
   add(
@@ -133,6 +150,7 @@
       ],
     ],
     (p, t) => {
+      const critical = p.choice ? 2.576 : 1.96;
       const z = [0.45, -1.05, 1.39, -0.4, 2.16, 0.72, -1.55, -0.21, 0.22, 1.06],
         x = (u) => 390 + 70 * u;
       p.dash(x(0), 49, x(0), 301, sun);
@@ -142,11 +160,11 @@
         const k = phase(t, i * 0.084, i * 0.084 + 0.19);
         if (!k) return;
         n++;
-        if (Math.abs(v) <= 1.96) cover++;
+        if (Math.abs(v) <= critical) cover++;
         const y = 66 + i * 24,
-          col = Math.abs(v) <= 1.96 ? sea : red,
-          L = x(v - 1.96 * k),
-          R = x(v + 1.96 * k);
+          col = Math.abs(v) <= critical ? sea : red,
+          L = x(v - critical * k),
+          R = x(v + critical * k);
         p.line(L, y, R, y, col, 3);
         p.line(L, y - 5, L, y + 5, col, 2);
         p.line(R, y - 5, R, y + 5, col, 2);
@@ -160,6 +178,22 @@
           : "Sarı çizgi • modelin gerçek ortalaması",
         21,
       );
+    },
+    {
+      label: "Aralığın güven düzeyi",
+      options: ["%95", "%99"],
+      results: [
+        "Gösterilen on örnekten dokuzunda ±1,96 standart hatalık tamamlanmış aralık gerçek ortalamayı kapsar.",
+        "Aynı merkezler çevresinde ±2,576 standart hatalık daha geniş aralıklar kurulur. Bu on örneğin tamamı gerçek ortalamayı kapsar.",
+      ],
+      captions: [
+        null,
+        [
+          "Her noktanın yatay konumu aynı örnek ortalamasını gösterir.",
+          "Güven düzeyi arttığında her merkezden iki yana uzanan çizgiler büyür.",
+          "Aynı merkezler çevresinde ±2,576 standart hatalık daha geniş aralıklar kurulur. Bu on örneğin tamamı gerçek ortalamayı kapsar.",
+        ],
+      ],
     },
   );
   const normalQuantiles = seq(121).map((i) => {
@@ -201,7 +235,7 @@
     (p, t) => {
       const k = smooth(t),
         mean = mix(375, 420, k),
-        unit = mix(88, 65, k);
+        unit = mix(p.choice ? 130 : 88, 65, k);
       const bins = new Map();
       for (const i of seq(121)) {
         const z = normalQuantiles[i],
@@ -215,15 +249,40 @@
       for (const z of [-1, 0, 1]) {
         const x = mean + unit * z;
         p.dash(x, 107, x, 273, z ? sun : faint);
-        p.text(x, 292, k < 0.5 ? 50 + 5 * z + " mm" : String(z), 18);
+        p.text(x, 292, k < 0.5 ? 50 + (p.choice ? 8 : 5) * z + " mm" : String(z), 18);
       }
-      p.text(400, 351, k < 0.5 ? "Ölçü birimi • milimetre" : "Standart puan  z = (x − 50) / 5", 22);
+      p.text(
+        400,
+        351,
+        k < 0.5
+          ? "Ölçü birimi • milimetre"
+          : p.choice
+            ? "Standart puan z = (x − 50) / 8"
+            : "Standart puan z = (x − 50) / 5",
+        22,
+      );
+    },
+    {
+      label: "Ölçümlerin standart sapması",
+      options: ["5 mm", "8 mm"],
+      results: [
+        "45 ile 55 mm arasındaki turkuaz noktalar standartlaştırıldığında −1 ile +1 arasına düşer.",
+        "Fiziksel dağılım genişler ve turkuaz aralık 42–58 mm olur. Kendi standart sapmasıyla bölünce yine −1 ile +1 arasına yerleşir.",
+      ],
+      captions: [
+        null,
+        [
+          "Merkez 50 mm’dir. Bir standart sapmalık uzaklık bu kez 8 mm’dir.",
+          "42 ile 58 mm arasındaki noktaların standartlaştırma boyunca rengini izle.",
+          "Fiziksel dağılım genişler ve turkuaz aralık 42–58 mm olur. Kendi standart sapmasıyla bölünce yine −1 ile +1 arasına yerleşir.",
+        ],
+      ],
     },
   );
   add(
     "rastgele-yuruyus",
-    "İki adım geri dönmeye yeter mi?",
-    "Aynı noktadan başlayan dört adımlık bütün eş olasılıklı yürüyüşleri bir zaman şeridine yerleştir.",
+    "Kaç yol başlangıca döner?",
+    "Aynı noktadan başlayan aynı sayıda adımdan oluşan eş olasılıklı yürüyüşleri bir zaman şeridine yerleştir.",
     [
       [
         "Bir adım at",
@@ -239,11 +298,12 @@
       ],
     ],
     (p, t) => {
+      const steps = p.choice ? 3 : 4;
       const xy = (pos, step) => [400 + 72 * pos, 61 + 57 * step];
       let counts = new Map([[0, 1]]);
-      for (const i of seq(4)) {
+      for (const i of seq(steps)) {
         const next = new Map(),
-          k = phase(4 * t, i, i + 1);
+          k = phase(steps * t, i, i + 1);
         for (const [s, n] of counts)
           for (const d of [-1, 1]) {
             next.set(s + d, (next.get(s + d) || 0) + n);
@@ -251,14 +311,31 @@
             const a = xy(s, i),
               b = xy(s + d, i + 1);
             p.line(...a, mix(a[0], b[0], k), mix(a[1], b[1], k), d > 0 ? sea : sky, 1.5 + n);
-            if (i === Math.min(3, Math.floor(4 * t))) p.dot(mix(a[0], b[0], k), mix(a[1], b[1], k), 4, sun);
+            if (i === Math.min(steps - 1, Math.floor(steps * t)))
+              p.dot(mix(a[0], b[0], k), mix(a[1], b[1], k), 4, sun);
           }
         counts = next;
       }
       p.dash(400, 62, 400, 301, dim);
       p.dot(400, 61, 7, sun);
-      if (t > 0.93) p.dot(400, 289, 9, sun);
-      p.text(400, 348, "Dört adım sonunda dönüş  6 / 16", 22);
+      if (!p.choice && t > 0.93) p.dot(400, 289, 9, sun);
+      p.text(400, 348, p.choice ? "Üç adım sonunda dönüş 0 / 8" : "Dört adım sonunda dönüş 6 / 16", 22);
+    },
+    {
+      label: "Gözlem ufku",
+      options: ["Dört adım", "Üç adım"],
+      results: [
+        "Dört adımın on altı eş olasılıklı yolundan altısı başlangıç sütununa döner.",
+        "Üç adım sonunda olası konumlar −3, −1, +1 ve +3’tür. Sekiz yolun hiçbiri sıfıra dönmez.",
+      ],
+      captions: [
+        null,
+        [
+          "Orijinden başlayan okur her adımda bir sütun sağa veya sola gider.",
+          "Üç karar noktasından sonra bütün yollar tek sayılı bir konumda biter.",
+          "Üç adım sonunda olası konumlar −3, −1, +1 ve +3’tür. Sekiz yolun hiçbiri sıfıra dönmez.",
+        ],
+      ],
     },
   );
   add(
@@ -281,7 +358,7 @@
     ],
     (p, t) => {
       const xs = [0, 1, 2, 3, 4, 5],
-        ys = [1, 1.1, 2.6, 2.2, 3.8, 3.6],
+        ys = [1, 1.1, 2.6, 2.2, 3.8, p.choice ? 0.6 : 3.6],
         mx = 2.5,
         my = ys.reduce((a, b) => a + b) / 6,
         m = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / 17.5,
@@ -308,6 +385,22 @@
       });
       p.line(X(-0.3), Y(my + beta * (-0.3 - mx)), X(5.5), Y(my + beta * (5.5 - mx)), sun, 3);
       p.text(400, 347, "Artık kareleri toplamı   " + fmt(rss, 2), 22);
+    },
+    {
+      label: "Son gözlemin yüksekliği",
+      options: ["Gözlenen değer 3,6", "Gözlenen değer 0,6"],
+      results: [
+        "Son nokta yükselen örüntüyü izler. En küçük kareler doğrusunun eğimi yaklaşık 0,59’dur.",
+        "Yalnızca son noktayı aşağı çekince doğrunun eğimi yaklaşık 0,16’ya iner. En sağdaki artık karesi büyür.",
+      ],
+      captions: [
+        null,
+        [
+          "İlk beş noktayı sabit bırakıp son gözlemi aşağı taşı.",
+          "Doğrunun eğimini bütün noktaların artık kareleri birlikte belirler.",
+          "Yalnızca son noktayı aşağı çekince doğrunun eğimi yaklaşık 0,16’ya iner. En sağdaki artık karesi büyür.",
+        ],
+      ],
     },
   );
   add(
@@ -362,7 +455,7 @@
   add(
     "kombinatorik-ve-sayma",
     "Bir tokalaşmayı iki kez mi saydın?",
-    "Altı kişinin her çifti arasına tek bir bağ çek. Bir kişinin kendi kendisiyle veya aynı çiftle yeniden eşleşmesini önle.",
+    "Bir gruptaki her kişi çifti arasına tek bir bağ çek. Bir kişinin kendi kendisiyle veya aynı çiftle yeniden eşleşmesini önle.",
     [
       ["İlk kişiyi seç", "A kişisi başka beş kişiyle eşleşebilir. İlk beş bağ A'nın çevresinde görünür."],
       [
@@ -375,14 +468,16 @@
       ],
     ],
     (p, t) => {
-      const nodes = seq(6).map((i) => [
-        400 + 158 * Math.cos((tau * i) / 6 - 0.5),
-        181 + 106 * Math.sin((tau * i) / 6 - 0.5),
+      const people = p.choice ? 5 : 6,
+        pairs = (people * (people - 1)) / 2;
+      const nodes = seq(people).map((i) => [
+        400 + 158 * Math.cos((tau * i) / people - 0.5),
+        181 + 106 * Math.sin((tau * i) / people - 0.5),
       ]);
       let count = 0;
-      for (const i of seq(6))
-        for (let j = i + 1; j < 6; j++) {
-          const k = phase(15 * t, count, count + 1);
+      for (const i of seq(people))
+        for (let j = i + 1; j < people; j++) {
+          const k = phase(pairs * t, count, count + 1);
           if (k) {
             const a = nodes[i],
               b = nodes[j];
@@ -394,7 +489,23 @@
         p.dot(x, y, 14, deep, white);
         p.text(x, y, String.fromCharCode(65 + i), 15);
       });
-      p.text(400, 345, "Tamamlanan çiftler  " + Math.floor(15 * t) + " / 15", 23);
+      p.text(400, 345, "Tamamlanan çiftler  " + Math.floor(pairs * t) + " / " + pairs, 23);
+    },
+    {
+      label: "Kümedeki kişi sayısı",
+      options: ["Altı kişi", "Beş kişi"],
+      results: [
+        "Altı kişiden sırasız 15 çift seçilir. Her kenar daha önce karşılaşmamış bir çifti birleştirir.",
+        "Bir kişiyi çıkarınca ona bağlı beş kenar da kaybolur. Beş kişi arasında 10 ayrı çift kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Beş harf beş kişiyi çevre üzerinde gösterir.",
+          "Her kişiden daha ilerideki harflere birer kenar çiz.",
+          "Bir kişiyi çıkarınca ona bağlı beş kenar da kaybolur. Beş kişi arasında 10 ayrı çift kalır.",
+        ],
+      ],
     },
   );
   add(
@@ -416,6 +527,7 @@
       ],
     ],
     (p, t) => {
+      const rights = p.choice ? 1 : 2;
       const xy = (step, r) => [400 + 55 * (2 * r - step), 66 + 55 * step];
       for (const j of seq(5))
         for (const i of seq(j + 1)) {
@@ -426,10 +538,10 @@
           }
           p.dot(...a, 4, faint);
         }
-      const masks = seq(16).filter((n) => seq(4).reduce((s, i) => s + ((n >> i) & 1), 0) === 2);
+      const masks = seq(16).filter((n) => seq(4).reduce((s, i) => s + ((n >> i) & 1), 0) === rights);
       masks.forEach((mask, j) => {
         let r = 0;
-        const k = phase(6 * t, j, j + 1);
+        const k = phase(masks.length * t, j, j + 1);
         if (!k) return;
         for (const step of seq(4)) {
           const a = xy(step, r),
@@ -447,17 +559,33 @@
             );
         }
       });
-      p.dot(...xy(4, 2), 10, sun);
-      p.text(400, 350, "Hedefe tamamlanan yol  " + Math.floor(6 * t) + " / 6", 23);
+      p.dot(...xy(4, rights), 10, sun);
+      p.text(400, 350, "Hedefe tamamlanan yol  " + Math.floor(masks.length * t) + " / " + masks.length, 23);
+    },
+    {
+      label: "Dört kararda sağa dönüş",
+      options: ["İki kez", "Bir kez"],
+      results: [
+        "İki sağ dönüşün sırası altı farklı biçimde seçilir. Altı yol dördüncü sıranın orta düğümüne ulaşır.",
+        "Dört karar içinde tek sağ dönüşün yeri dört farklı biçimde seçilir. Dört yol ortanın solundaki hedefte buluşur.",
+      ],
+      captions: [
+        null,
+        [
+          "Sarı hedef dördüncü sırada, tam bir sağ dönüş uzaklıktadır.",
+          "Mavi ve turkuaz yollar sağa dönme kararını farklı bir basamakta verir.",
+          "Dört karar içinde tek sağ dönüşün yeri dört farklı biçimde seçilir. Dört yol ortanın solundaki hedefte buluşur.",
+        ],
+      ],
     },
   );
   add(
     "cizge-teorisi",
-    "Kalemi kaldırmadan beş köprüyü geç",
-    "Dört adayı bağlayan beş köprünün her birini bir kez kullanan yolu elinle ilerlet.",
+    "Kalemi kaldırmadan köprüleri geç",
+    "Dört adayı bağlayan açık köprülerin her birini bir kez kullanan yolu izle.",
     [
       [
-        "Tek dereceli adaları bul",
+        "Adaların derecesini say",
         "A ve C adalarında üçer köprü ucu, B ve D adalarında ikişer uç var. Bağlı çizgede tam iki düğüm tek derecelidir.",
       ],
       [
@@ -483,7 +611,8 @@
           [3, 0],
           [0, 2],
         ],
-        k = t * 5;
+        k = t * (p.choice ? 4 : 5);
+      if (p.choice) edges.pop();
       p.box(66, 49, 669, 253, water, null, 22);
       edges.forEach(([i, j], r) => {
         const a = pts[i],
@@ -496,12 +625,28 @@
         p.ellipse(x, y, 29, 18, deep, sea, 2);
         p.text(x, y, ["A", "B", "C", "D"][i], 17);
       });
-      const idx = Math.min(4, Math.floor(k)),
+      const idx = Math.min(edges.length - 1, Math.floor(k)),
         a = pts[edges[idx][0]],
         b = pts[edges[idx][1]],
         f = k - idx;
       p.dot(mix(a[0], b[0], f), mix(a[1], b[1], f) - 8, 6, red);
-      p.text(400, 348, "Geçilen köprü  " + Math.floor(k) + " / 5", 22);
+      p.text(400, 348, "Geçilen köprü  " + Math.floor(k) + " / " + edges.length, 22);
+    },
+    {
+      label: "A ile C arasındaki köprü",
+      options: ["Köprü açık", "Köprü kapalı"],
+      results: [
+        "Beş köprü birer kez geçilir. İki tek dereceli düğüm olduğu için yol A’da başlayıp C’de biter.",
+        "Köşegen çıkarılınca her düğümün derecesi ikidir. Dört köprüyü birer kez geçen tur A’da kapanır.",
+      ],
+      captions: [
+        null,
+        [
+          "A ve C arasında doğrudan geçiş bulunmadığı için dört kıyı bir halka oluşturur.",
+          "A’dan dış kenarları sırayla geçerek ilerle.",
+          "Köşegen çıkarılınca her düğümün derecesi ikidir. Dört köprüyü birer kez geçen tur A’da kapanır.",
+        ],
+      ],
     },
   );
   publish();

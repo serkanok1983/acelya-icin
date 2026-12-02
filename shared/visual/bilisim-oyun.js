@@ -52,15 +52,16 @@
       ],
     ],
     (g, t) => {
-      const x = 115 + 505 * t,
-        y = 282 - 165 * t,
+      const rise = g.choice ? 80 : 165,
+        x = 115 + 505 * t,
+        y = 282 - rise * t,
         wall = 391,
         real = x <= wall ? x : 2 * wall - x,
-        hitY = 282 - ((wall - 115) * 165) / 505;
+        hitY = 282 - ((wall - 115) * rise) / 505;
       rect(g, 71, 66, 320, 245, ink, edge);
       rect(g, wall, 66, 324, 245, "#192e3b", edge);
       g.ctx.setLineDash([5, 7]);
-      g.line(115, 282, 620, 117, edge, 2);
+      g.line(115, 282, 620, 282 - rise, edge, 2);
       g.ctx.setLineDash([]);
       g.line(wall, 68, wall, 307, amber, 4);
       g.path(
@@ -84,6 +85,14 @@
       dot(g, real, y, 8, mint);
       caption(g, 398, 359, "Sahanın sağ kenarı bir simetri ekseni", faint);
     },
+    {
+      label: "Başlangıçtaki düşey hız",
+      options: ["Daha dik atış", "Daha yatık atış"],
+      results: [
+        "Daha dik atış sağ duvara daha yukarıda çarpar. Aynalanan iz tek doğru üzerinde kalır.",
+        "Yatay hız aynı kalırken düşey hız azalır. Top duvara daha aşağıda aynı anda ulaşır ve daha yatık bir açıyla seker.",
+      ],
+    },
   );
   add(
     "asteroids",
@@ -105,13 +114,13 @@
     ],
     (g, t) => {
       const left = 106,
-        right = 626,
+        right = g.choice ? 506 : 626,
         w = right - left,
         yy = 203 - 80 * t,
         raw = 182 + 650 * t;
       rect(g, left, 76, w, 214, ink, edge);
       for (let i = 0; i < 39; i++)
-        dot(g, left + 10 + ((i * 103) % 495), 86 + ((i * 47) % 190), i % 6 === 0 ? 1.9 : 1, edge);
+        dot(g, left + 10 + ((i * 103) % (w - 25)), 86 + ((i * 47) % 190), i % 6 === 0 ? 1.9 : 1, edge);
       for (const x of [left, right]) {
         g.line(x, 82, x, 285, blue, 3);
         for (let y = 109; y < 280; y += 43) g.line(x - 4, y, x + 4, y, blue, 2);
@@ -136,6 +145,22 @@
       arrow(g, x + 19, yy - 2, x + 58, yy - 7, amber);
       caption(g, 400, 350, "Sağ kenar ↔ sol kenar", faint);
     },
+    {
+      label: "Oyun alanının genişliği",
+      options: ["520 birim", "400 birim"],
+      results: [
+        "520 birim genişlikte araç sağ kenarı bir kez geçer. Son yatay konumu sol kenardan 206 birim uzaktadır.",
+        "Aynı hareket daha dar alanda kenara daha erken ulaşır. Son yatay konum sol kenardan 326 birimdir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          null,
+          "Sol kenara göre katlanmamış son konum 726 birimdir. 400 çıkarıldığında alanın içinde 326 birim kalır.",
+        ],
+      ],
+    },
   );
   add(
     "snake",
@@ -144,7 +169,7 @@
     [
       ["Kuyruğu sıraya diz", "Baş sağa bakıyor, en soldaki hücre kuyruk. Her adım öne yeni bir baş ekler."],
       [
-        "Yeme ulaş",
+        "Yol ile yemi karşılaştır",
         "İlk adımda kuyruk silinir. İkinci adımda baş yemin hücresine girer ve eski kuyruk o tur korunur.",
       ],
       [
@@ -172,14 +197,30 @@
       lattice(g, x, y, 5, 10, s);
       for (let i = 0; i < n; i++) {
         positions.unshift(moves[i]);
-        if (i !== 1) positions.pop();
+        if (g.choice || i !== 1) positions.pop();
       }
-      if (n < 2) gem(g, x + 6.5 * s, y + 3.5 * s, 11, amber);
+      if (g.choice || n < 2) gem(g, x + 6.5 * s, y + (g.choice ? 4.5 : 3.5) * s, 11, amber);
       positions.forEach(([cx, cy], i) => {
         rect(g, x + cx * s + 4, y + cy * s + 4, s - 8, s - 8, i === 0 ? mint : board, mint);
         if (i === 0) dot(g, x + (cx + 0.65) * s, y + (cy + 0.4) * s, 3, ink);
       });
       caption(g, 400, 369, "Uzunluk " + positions.length + " hücre", mint, 23);
+    },
+    {
+      label: "Yemin konumu",
+      options: ["İkinci adımda yolun üstünde", "Yolun bir hücre altında"],
+      results: [
+        "Baş ikinci adımda yemi alınca kuyruk yerinde kalır. Dört hücrelik gövde beşe çıkar.",
+        "Yem izlenen yolun dışında kalır. Her adımda bir baş eklenir, bir kuyruk çıkar ve uzunluk dört kalır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Baş yemin bir hücre üstünden geçer. Yeni baş eklenirken eski kuyruk hücresi boşalır.",
+          "Dördüncü adımda gövde yine dört hücredir ve yem tahtadadır.",
+        ],
+      ],
     },
   );
   add(
@@ -235,7 +276,7 @@
     "Dört komşu taşı sola sür. Eş taşlar çiftler hâlinde birleşir ve bir hamlede yeni oluşan taş ikinci kez birleşemez.",
     [
       [
-        "Dört ikiliyi gör",
+        "Başlangıç satırını oku",
         "Başlangıç satırı 2, 2, 2, 2. Bu sahnede yeni rastgele taş eklenmeden yalnız kaydırma kuralı uygulanır.",
       ],
       [
@@ -248,28 +289,47 @@
       ],
     ],
     (g, t) => {
-      const x = 151,
+      const values = g.choice ? [2, 2, 4, 8] : [2, 2, 2, 2],
+        x = 151,
         s = 124,
         first = smooth(phase(t, 0.03, 0.47)),
         next = smooth(phase(t, 0.49, 0.91));
       for (let i = 0; i < 4; i++) rect(g, x + i * s, 134, 111, 111, ink, edge);
       for (let i = 0; i < 4; i++) {
-        if (i % 2 === 1 && first === 1) continue;
-        const k = i % 2 === 1 ? i - first : i,
+        const donor = i === 1 || (!g.choice && i === 3);
+        if (donor && first === 1) continue;
+        const merged = first === 1 && (i === 0 || (!g.choice && i === 2));
+        const k = donor ? i - first : i,
           xx = x + (k - (i >= 2 ? next : 0)) * s + 5;
-        card(g, xx, 139, 101, 101, first === 1 ? 4 : 2, i < 2 ? mint : amber);
+        card(g, xx, 139, 101, 101, merged ? values[i] * 2 : values[i], i < 2 ? mint : amber);
       }
-      caption(g, 400, 80, "Taş değerlerinin toplamı 8", faint, 20);
-      caption(g, 400, 332, "Hamle skoru " + (first === 1 ? 8 : 0), mint, 23);
+      caption(g, 400, 80, "Taş değerlerinin toplamı " + (g.choice ? 16 : 8), faint, 20);
+      caption(g, 400, 332, "Hamle skoru " + (first === 1 ? (g.choice ? 4 : 8) : 0), mint, 23);
+    },
+    {
+      label: "Başlangıç satırı",
+      options: ["2 · 2 · 2 · 2", "2 · 2 · 4 · 8"],
+      results: [
+        "İki ayrı çift birleşir. Son satır 4, 4, boş, boş ve hamle skoru 8 olur.",
+        "Yalnız ilk iki taş birleşir. Yeni 4 aynı hamlede yanındaki 4 ile birleşemez. Son satır 4, 4, 8, boş ve skor 4’tür.",
+      ],
+      captions: [
+        [],
+        [
+          "Başlangıç satırında iki ikili, bir dörtlü ve bir sekizli vardır.",
+          "İlk iki taş 4’e dönüşür, sağdaki iki taş boşalan yeri doldurur.",
+          "Taşların toplamı 16’dır. Yalnız bir çift birleştiği için hamle skoru 4’tür.",
+        ],
+      ],
     },
   );
   add(
     "yasam-oyunu",
-    "Üç hücre nasıl çeyrek tur döner?",
-    "Bir yanıp sönen örüntünün komşularını say. Üç hücrelik sabit bir çizginin yerine bir sonraki kuşakta dik bir çizgi geçer.",
+    "Bir örüntü ne zaman değişir?",
+    "Kareli alanda bir örüntü seç. Canlı komşuları sayarak bir sonraki kuşakta hangi hücrelerin kalacağını tahmin et.",
     [
       [
-        "Yatay üçlüden başla",
+        "İlk kuşağı kur",
         "Yaşayan hücreler aynı satırda yan yana. Her hücrenin sekiz komşusu aynı eski tahtadan okunur.",
       ],
       [
@@ -286,17 +346,23 @@
         y = 40,
         s = 45,
         n = t < 0.43 ? 0 : t < 0.83 ? 1 : 2;
+      const cells = g.choice
+        ? [
+            [2, 2],
+            [2, 3],
+            [3, 2],
+            [3, 3],
+          ]
+        : [-1, 0, 1].map((k) => (n % 2 ? [3 + k, 3] : [3, 3 + k]));
       lattice(g, x, y, 7, 7, s);
       for (let row = 1; row < 6; row++)
         for (let col = 1; col < 6; col++) {
-          const active = n % 2 ? col === 3 && Math.abs(row - 3) <= 1 : row === 3 && Math.abs(col - 3) <= 1,
+          const active = cells.some(([r, c]) => r === row && c === col),
             xx = x + col * s,
             yy = y + row * s;
           if (active) rect(g, xx + 3, yy + 3, s - 6, s - 6, mint, mint);
           let neighbors = 0;
-          for (let k = -1; k <= 1; k++) {
-            const rr = n % 2 ? 3 + k : 3,
-              cc = n % 2 ? 3 : 3 + k;
+          for (const [rr, cc] of cells) {
             if (Math.max(Math.abs(rr - row), Math.abs(cc - col)) === 1) neighbors++;
           }
           if (neighbors && t % 0.4 > 0.12)
@@ -304,11 +370,27 @@
         }
       caption(g, 400, 385, n + ". kuşak", paper, 20);
     },
+    {
+      label: "İlk canlı hücreler",
+      options: ["Üçlü çizgi", "Dörtlü kare"],
+      results: [
+        "Üçlü çizginin iki ucu ölürken iki yeni hücre doğar. İkinci kuşakta başlangıç çizgisi geri gelir.",
+        "Karenin her canlı hücresi üç komşu görür. Dışarıdaki hiçbir hücre üç komşuya ulaşmaz ve kare her kuşakta aynı kalır.",
+      ],
+      captions: [
+        [],
+        [
+          "Canlı dört kareyi ikiye iki bir blok olarak yerleştir.",
+          "Her canlı hücrenin tam üç canlı komşusu vardır. Komşu boş hücrelerin ise en çok iki canlı komşusu vardır.",
+          "Birinci ve ikinci kuşakta aynı dört hücre canlıdır.",
+        ],
+      ],
+    },
   );
   add(
     "tetris",
     "Dört kareyi bir boşluğa çevir",
-    "L biçimli dört kareyi çeyrek tur döndür. Dönüşten sonra alttaki oyukla örtüşen parça bir satırı tamamlar.",
+    "L biçimli dört kareyi çeyrek tur döndür. Dönüşten sonra alttaki oyukla parçanın tabanını karşılaştır.",
     [
       [
         "Gövdeyi tanı",
@@ -332,7 +414,7 @@
         ang = ((-1 + u) * Math.PI) / 2,
         cx = x + 4.5 * s,
         cy = y + (3.5 + 2 * drop) * s,
-        cleared = t > 0.97;
+        cleared = !g.choice && t > 0.97;
       lattice(g, x, y, 7, 10, s);
       const offsets = [
         [0, -1],
@@ -341,7 +423,8 @@
         [1, 1],
       ];
       for (let k = 0; k < 10; k++)
-        if (k !== 4 && k !== 5 && !cleared) rect(g, x + k * s + 2, y + 6 * s + 2, s - 4, s - 4, board, blue);
+        if (k !== 4 && k !== 5 && !(g.choice && k === 6) && !cleared)
+          rect(g, x + k * s + 2, y + 6 * s + 2, s - 4, s - 4, board, blue);
       g.ctx.save();
       g.ctx.translate(cx, cy);
       g.ctx.rotate(ang);
@@ -350,7 +433,27 @@
         rect(g, (dx - 0.5) * s + 2, (dy - 0.5 + (cleared ? 1 : 0)) * s + 2, s - 4, s - 4, amber, paper);
       }
       g.ctx.restore();
-      caption(g, 400, 376, cleared ? "Tamamlanan satır kaldırıldı" : "Dönüş, ardından düşüş", faint, 20);
+      caption(
+        g,
+        400,
+        376,
+        cleared
+          ? "Tamamlanan satır kaldırıldı"
+          : g.choice && t > 0.97
+            ? "Bir boşluk kaldı"
+            : "Dönüş, ardından düşüş",
+        faint,
+        20,
+      );
+    },
+    {
+      label: "Alt sıradaki açık hücreler",
+      options: ["İki boşluk", "Üç boşluk"],
+      results: [
+        "L parçasının tabanı iki açıklığı kapatır. On hücre dolunca alt sıra silinir.",
+        "L parçası iki hücreyi kapatır, üçüncü açıklık kalır. Satır silinmez ve dört kare tahtada durur.",
+      ],
+      captions: [[], [null, null, "Üç hücrelik açıklığın ikisi kapanır. Sırada bir boş hücre hâlâ görünür."]],
     },
   );
   add(
@@ -375,7 +478,8 @@
       const cx = 400,
         cy = 193,
         r = 122,
-        A = -Math.PI / 2 + 2 * Math.PI * t;
+        direction = g.choice ? -1 : 1,
+        A = -Math.PI / 2 + direction * 2 * Math.PI * t;
       for (let i = 0; i < 66; i++)
         dot(g, 63 + ((i * 129) % 680), 28 + ((i * 79) % 325), i % 6 === 0 ? 1.8 : 0.9, edge);
       dot(g, cx, cy, 40, board, blue);
@@ -393,10 +497,18 @@
       halo(g, cx, cy, r, edge);
       const xx = cx + r * Math.cos(A),
         yy = cy + r * Math.sin(A);
-      arrow(g, xx, yy, xx - 57 * Math.sin(A), yy + 57 * Math.cos(A), mint);
+      arrow(g, xx, yy, xx - direction * 57 * Math.sin(A), yy + direction * 57 * Math.cos(A), mint);
       arrow(g, xx, yy, xx - 43 * Math.cos(A), yy - 43 * Math.sin(A), coral);
       gem(g, xx, yy, 9, amber);
       caption(g, 400, 376, "Hız teğet boyunca  ·  ivme merkeze doğru", faint, 19);
+    },
+    {
+      label: "Yörüngedeki hareket yönü",
+      options: ["Saat yönünde", "Saat yönünün tersine"],
+      results: [
+        "Üst noktadaki hız sağa bakar. Merkezcil ivme sürekli merkeze yönelir.",
+        "Üst noktadaki hız sola bakar. Aynı noktada hız oku ters dönerken ivme oku yine merkeze bakar.",
+      ],
     },
   );
   add(
@@ -413,13 +525,14 @@
         "Sağdaki kart dairenin alanını söyler. İlk turda görülen formülün yerini zihninde işaretle.",
       ],
       [
-        "Eşi doğrula",
+        "Kart çiftini denetle",
         "Soldaki formül ve sağdaki daire alanı aynı ilişkiyi anlatır. Bir kez görülen konum bir sonraki denemede kanıta dönüşür.",
       ],
     ],
     (g, t) => {
       const v = ["A = πr²", "Çevre", "C = 2πr", "Küp hacmi", "V = a³", "Daire alanı"],
-        targets = t < 0.32 ? [0, 1] : t < 0.55 ? [] : t < 0.76 ? [5] : [0, 5];
+        targets =
+          t < 0.32 ? [0, 1] : t < 0.55 ? [] : t < 0.76 ? [5] : g.choice ? (t < 0.93 ? [2, 5] : []) : [0, 5];
       for (let i = 0; i < 6; i++) {
         const x = 138 + (i % 3) * 181,
           y = 77 + Math.floor(i / 3) * 113,
@@ -437,10 +550,30 @@
             ? "Kartlar yeniden kapalı"
             : t < 0.76
               ? "Alan kartı bulundu"
-              : "Eşleşme doğrulandı",
+              : g.choice
+                ? t < 0.93
+                  ? "Çevre formülü alan kartıyla eşleşmedi"
+                  : "İki kart yeniden kapandı"
+                : "Eşleşme doğrulandı",
         paper,
         20,
       );
+    },
+    {
+      label: "Hatırlanan kartın konumu",
+      options: ["Sol üstü hatırla", "Sağ üstü dene"],
+      results: [
+        "Daire alanı açıldığında sol üstteki A = πr² hatırlanır. İkinci denemede eş bulunur.",
+        "Sağ üst kart C = 2πr bağıntısını taşır. Daire alanıyla eşleşmez ve iki kart yeniden kapanır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          null,
+          "Daire alanının yanına sağ üstteki çevre formülü açılır. Nicelikler farklı olduğu için çift kapatılır.",
+        ],
+      ],
     },
   );
   add(
@@ -473,11 +606,11 @@
           y + 6,
           s - 10,
           s - 12,
-          t > 0.76 && i === 2 ? "Açık" : "ABC"[i],
-          i === 2 && t > 0.76 ? mint : blue,
+          t > 0.76 && i === 2 ? (g.choice ? "İşaretli" : "Açık") : "ABC"[i],
+          i === 2 && t > 0.76 ? (g.choice ? amber : mint) : blue,
         );
       for (let i = 0; i < 3; i++) {
-        if (i < 2) caption(g, x + (i + 0.5) * s, y + 1.63 * s, "1", amber, 35);
+        if (i < 2) caption(g, x + (i + 0.5) * s, y + 1.63 * s, g.choice && i === 1 ? "2" : "1", amber, 35);
         else caption(g, x + (i + 0.5) * s, y + 1.59 * s, "açık", faint, 17);
       }
       const a = x + s * 0.5,
@@ -485,16 +618,39 @@
       for (let i = 0; i < 2; i++) g.line(a, y + 1.36 * s, x + (i + 0.5) * s, y + 0.9 * s, amber, 2);
       if (t > 0.36)
         for (let i = 0; i < 3; i++) g.line(b, y + 1.36 * s, x + (i + 0.5) * s, y + 0.9 * s, mint, 2);
-      caption(g, 400, 350, t > 0.76 ? "C = (A + B + C) − (A + B) = 0" : "A + B = 1", paper, 22);
+      caption(
+        g,
+        400,
+        350,
+        t > 0.76 ? "C = (A + B + C) − (A + B) = " + (g.choice ? 1 : 0) : "A + B = 1",
+        paper,
+        22,
+      );
+    },
+    {
+      label: "İkinci ipucundaki işaret sayısı",
+      options: ["Bir işaret", "İki işaret"],
+      results: [
+        "A ile B’de toplam bir işaret, A, B, C’de de bir işaret varsa C boştur.",
+        "A ile B’nin toplamı birken A, B, C’nin toplamı iki olursa fark tam birdir. C mutlaka işaretlidir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Sol ipucu A + B = 1, orta ipucu A + B + C = 2 diyor.",
+          "İki eşitlik çıkarılınca C = 1 kalır. A ile B’nin hangisinde işaret bulunduğu hâlâ bilinmiyor.",
+        ],
+      ],
     },
   );
   add(
     "hanoi-kuleleri",
-    "Üç diskin yedi hamlesi",
-    "En büyük diski hedefe götürmek için üstteki iki diski geçici direğe topla. Her hamlede tek bir disk taşınır.",
+    "Kuleyi en az kaç hamlede taşırsın?",
+    "En büyük diski sağ direğe götürmek için üstündeki diskleri önce ortadaki direğe taşı. Her hamlede tek bir disk taşınır.",
     [
       [
-        "İki diske yer aç",
+        "Büyük diske yer aç",
         "Küçüğü hedefe, ortancayı geçici direğe, küçüğü onun üstüne taşı. Büyük disk artık serbesttir.",
       ],
       [
@@ -507,18 +663,24 @@
       ],
     ],
     (g, t) => {
-      const moves = [
-          [0, 2],
-          [0, 1],
-          [2, 1],
-          [0, 2],
-          [1, 0],
-          [1, 2],
-          [0, 2],
-        ],
-        k = Math.min(6, Math.floor(t * 7)),
-        u = t * 7 - k,
-        pegs = [[3, 2, 1], [], []],
+      const moves = g.choice
+          ? [
+              [0, 1],
+              [0, 2],
+              [1, 2],
+            ]
+          : [
+              [0, 2],
+              [0, 1],
+              [2, 1],
+              [0, 2],
+              [1, 0],
+              [1, 2],
+              [0, 2],
+            ],
+        k = Math.min(moves.length - 1, Math.floor(t * moves.length)),
+        u = t * moves.length - k,
+        pegs = [g.choice ? [2, 1] : [3, 2, 1], [], []],
         px = [180, 399, 619],
         col = [null, amber, mint, blue],
         draw = (n, x, y) => card(g, x - 20 - n * 13, y, 40 + 26 * n, 19, null, col[n]);
@@ -542,7 +704,23 @@
           [px[d], to],
         ];
       draw(n, ...point(pts, u));
-      caption(g, 400, 345, (t === 1 ? 7 : k + 1) + ". hamle", paper, 23);
+      caption(g, 400, 345, k + 1 + ". hamle", paper, 23);
+    },
+    {
+      label: "Başlangıçtaki disk sayısı",
+      options: ["3 disk", "2 disk"],
+      results: [
+        "Üç disk en az yedi hamlede taşınır. En büyük diske yol açmak üç hamle alır.",
+        "İki disk üç hamlede taşınır. Küçüğü önce ortadaki direğe, büyüğü sağa, sonra küçüğü büyüğün üstüne koy.",
+      ],
+      captions: [
+        [],
+        [
+          "Küçük diski sol direkten orta direğe taşı. Büyük diskin üstü açılır.",
+          "Büyük diski doğrudan sağ direğe geçir.",
+          "Küçük diski orta direkten sağa taşı. İki disk üç hamlede hedefe ulaştı.",
+        ],
+      ],
     },
   );
   add(
@@ -564,7 +742,7 @@
       ],
     ],
     (g, t) => {
-      const X = (u) => 97 + 604 * u,
+      const X = (u) => 97 + (g.choice ? 302 : 604) * u,
         Y = (u) => 270 - 163 * 4 * u * (1 - u);
       g.line(65, 289, 738, 289, edge, 4);
       for (let i = 0; i < 21; i++) g.line(72 + i * 32, 290, 64 + i * 32, 300, edge, 1);
@@ -575,6 +753,14 @@
       dot(g, xx + 5, yy - 5, 2, paper);
       if (Math.abs(t - 0.5) > 0.04) arrow(g, xx + 19, yy, xx + 19, yy + 62 * (2 * t - 1), amber, 6);
       caption(g, 400, 351, "Eş zaman aralıklarındaki konum izleri", faint, 20);
+    },
+    {
+      label: "Yatay çıkış hızı",
+      options: ["Tam hız", "Yarım hız"],
+      results: [
+        "Eş süreli noktalar yatayda eşit aralıklarla sıralanır. Koşucu tam yatay mesafeyi alır.",
+        "Düşey ilk hız ve yerçekimi aynı kalır. Koşucu aynı yüksekliğe çıkıp aynı sürede inerken yatayda yarı mesafe gider.",
+      ],
     },
   );
   add(
@@ -587,7 +773,7 @@
         "Tahtada bütün lambalar sönük. A düğmesinin artı biçimli komşuluğu ilk hamlede yanar.",
       ],
       [
-        "Komşu düğmeye bas",
+        "İkinci hamleyi yap",
         "B’nin artısı ilk desenle iki hücrede kesişir. İkinci kez çevrilen bu iki lambaya dikkat et.",
       ],
       [
@@ -605,21 +791,43 @@
       for (let j = 0; j < 5; j++)
         for (let i = 0; i < 5; i++) {
           const a = l && Math.abs(j - 2) + Math.abs(i - 2) <= 1,
-            b = r && Math.abs(j - 2) + Math.abs(i - 3) <= 1,
+            b = r && Math.abs(j - 2) + Math.abs(i - (g.choice ? 2 : 3)) <= 1,
             xx = x + (i + 0.5) * s,
             yy = y + (j + 0.5) * s;
           dot(g, xx, yy, 14, a !== b ? (a ? mint : amber) : ink, a && b ? coral : edge);
-          if (j === 2 && (i === 2 || i === 3))
-            caption(g, xx, yy + 5, i === 2 ? "A" : "B", a !== b ? ink : paper, 13);
+          if (j === 2 && (i === 2 || (!g.choice && i === 3)))
+            caption(g, xx, yy + 5, g.choice ? "A×2" : i === 2 ? "A" : "B", a !== b ? ink : paper, 13);
         }
       caption(
         g,
         400,
         377,
-        r ? "6 yanık · 2 kesişim sönük" : l ? "İlk anahtarın beş lambası" : "İlk hamleden önce",
+        r
+          ? g.choice
+            ? "0 yanık · 5 kesişim sönük"
+            : "6 yanık · 2 kesişim sönük"
+          : l
+            ? "İlk anahtarın beş lambası"
+            : "İlk hamleden önce",
         paper,
         19,
       );
+    },
+    {
+      label: "İkinci basışın yeri",
+      options: ["Yan düğme", "Aynı düğme"],
+      results: [
+        "İki komşu düğmenin beşer hücrelik etkisi iki yerde örtüşür. Altı lamba açık kalır.",
+        "Aynı düğmeye iki kez basınca ilk beş lambanın hepsi yeniden söner. Tahta başlangıç durumuna döner.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Aynı düğmeye yeniden bas. Her iki basışta da aynı beş lamba durum değiştirir.",
+          "Beş lamba ikişer kez yön değiştirir. Açık lamba kalmaz.",
+        ],
+      ],
     },
   );
   window.AcelyaScenes.register(scenes);

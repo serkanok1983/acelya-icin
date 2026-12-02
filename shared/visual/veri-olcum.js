@@ -16,8 +16,14 @@
   const ease = (v) => v * v * (3 - 2 * v);
   const mix = (v, w, u) => v + (w - v) * u;
   const format = (n) => Number(n.toFixed(2)).toLocaleString("tr-TR");
-  function add(id, title, lead, steps, draw) {
-    scenes[id] = { title, lead, steps: steps.map(([title, text]) => ({ title, text })), draw };
+  function add(id, title, lead, steps, draw, choices) {
+    scenes[id] = {
+      title,
+      lead,
+      steps: steps.map(([title, text]) => ({ title, text })),
+      draw,
+      ...(choices ? { choices } : {}),
+    };
   }
   function ellipse(g, x, y, rx, ry, fill, stroke, angle = 0) {
     const k = g.ctx;
@@ -149,7 +155,7 @@
       caption(g, 400, 37, "Hatlardaki yolculuk süreleri", p, 24);
       for (let i = 0; i < 5; i++) {
         const y = 90 + i * 48,
-          x = X(12 + (i - 2) * 2 * u);
+          x = X(12 + (i - 2) * (g.choice ? 1 : 2) * u);
         g.line(80, y + 4, 714, y + 4, grid, 2);
         g.line(X(12), y + 4, x, y + 4, i < 2 ? blue : b, 4);
         bus(g, x, y, i === 2 ? a : i < 2 ? blue : b);
@@ -160,6 +166,22 @@
       g.ctx.setLineDash([]);
       ruler(g, X(8), 316, X(16) - X(8), 8, "8 dk", "16 dk");
       caption(g, X(12), 359, "12 dk", a, 20);
+    },
+    {
+      label: "Komşu hatlar arasındaki son fark",
+      options: ["2 dakika", "1 dakika"],
+      results: [
+        "Süreler 8–16 dakikaya yayılır. En erken ve en geç hat arasındaki fark 8 dakikadır.",
+        "Süreler 10–14 dakikaya yayılır. Açıklık 4 dakikaya iner, ortalama yine 12 dakikadır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Dıştaki iki hat ikişer, içtekiler birer dakika yer değiştirir.",
+          "Son süreler 10, 11, 12, 13 ve 14 dakikadır. Beşinin toplamı yine 60 dakikadır.",
+        ],
+      ],
     },
   );
   add(
@@ -180,7 +202,7 @@
     (g, t) => {
       const values = [2, 4, 4, 7, 9, 10],
         x = (v) => 83 + v * 59,
-        cut = 11 * t;
+        cut = (g.choice ? 4 : 10) * t;
       g.line(80, 192, 730, 192, grid, 3);
       ruler(g, x(0), 237, 590, 10, "0", "10");
       values.forEach((v, i) => {
@@ -192,6 +214,18 @@
       g.line(door, 78, door, 232, b, 4);
       caption(g, Math.min(680, Math.max(130, door)), 61, "Eşik " + format(cut), b, 20);
       caption(g, 400, 370, values.filter((v) => v <= cut).length + " / 6 kayıt", p, 24);
+    },
+    {
+      label: "Kapının duracağı eşik",
+      options: ["10 birim", "4 birim"],
+      results: [
+        "10 veya altında altı ölçüm vardır. Birikimli pay 1 olur.",
+        "4 veya altında üç ölçüm vardır. İki eşit kayıt birlikte girer ve birikimli pay 1/2 olur.",
+      ],
+      captions: [
+        [],
+        [null, null, "Kapı 4’te durdu. İki tane 4 ve bir tane 2 dahil olunca altı ölçümün üçü sayıldı."],
+      ],
     },
   );
   add(
@@ -208,7 +242,7 @@
     ],
     (g, t) => {
       const data = [10, 11, 11, 12, 14, 15, 15, 17, 18, 19],
-        start = 8 + 2 * ease(t),
+        start = 8 + (g.choice ? 1 : 2) * ease(t),
         X = (v) => 55 + (v - 8) * 40,
         cols = [a, b, blue];
       for (let i = 0; i < 3; i++) {
@@ -223,6 +257,22 @@
         const y = v === data[i - 1] ? 160 : 207;
         token(g, X(v), y, v, cols[Math.floor((v - start) / 5)], 16);
       });
+    },
+    {
+      label: "İlk bölmenin son konumu",
+      options: ["10’da başla", "9’da başla"],
+      results: [
+        "[10, 15) aralığı 5 kayıt, [15, 20) aralığı 5 kayıt taşır.",
+        "[9, 14) aralığına 4, [14, 19) aralığına 5, [19, 24) aralığına 1 kayıt düşer.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Sınıf genişliğini beşte tutarak duvarları 8’den 9’a kaydır.",
+          "14 ikinci bölmenin, 19 üçüncü bölmenin sol sınırına düşer.",
+        ],
+      ],
     },
   );
   add(
@@ -246,7 +296,7 @@
     (g, t) => {
       const X = (v) => 60 + v * 26;
       const u = part(t, 0.24, 0.69),
-        far = 16 + 9 * ease(part(t, 0.5, 0.94));
+        far = 16 + (g.choice ? 6 : 9) * ease(part(t, 0.5, 0.94));
       ruler(g, X(0), 244, 650, 25, "0", "25");
       box(g, X(5.5), 154, 7 * 26, 57, pale, a);
       g.line(X(9), 142, X(9), 222, p, 4);
@@ -256,6 +306,18 @@
       caption(g, X(23), 68, "Çit 23", b);
       token(g, X(far), 222, format(far), far > 23 ? c : blue, 21);
       caption(g, X(9), 326, "Çeyrekler açıklığı 7", a, 21);
+    },
+    {
+      label: "En büyük kaydın gideceği yer",
+      options: ["25 birim", "22 birim"],
+      results: [
+        "25, üst çit 23’ü geçer ve incelemeye değer bir kayıt olarak işaretlenir.",
+        "22 üst çitin içinde kalır. Çeyrekler ve 23 birimlik çit aynı yerde durur.",
+      ],
+      captions: [
+        [],
+        [null, null, "En büyük değer 22’de durur. Çitin bu yanında kalınca uyarı rengi yanmaz."],
+      ],
     },
   );
   add(
@@ -271,7 +333,7 @@
       ],
     ],
     (g, t) => {
-      const far = 12 + 6 * ease(part(t, 0.12, 0.74)),
+      const far = 12 + (g.choice ? 2 : 6) * ease(part(t, 0.12, 0.74)),
         vals = [7, 8, 9, 10, far],
         X = (v) => 75 + v * 27;
       vals.forEach((v, i) => {
@@ -283,6 +345,22 @@
       const dev = [0, 1, 1, 2, far - 9];
       dev.forEach((v, i) => token(g, 226 + i * 86, 326, format(v), i === 2 ? b : i === 4 ? c : muted, 23));
       caption(g, 400, 380, "Ortanca uzaklık 1 mm", b);
+    },
+    {
+      label: "Uçtaki parçanın son boyu",
+      options: ["18 mm", "14 mm"],
+      results: [
+        "18 mm’lik parça ortancadan 9 mm uzaktadır. Sıralı mutlak sapmaların ortancası 1 mm’dir.",
+        "14 mm’lik parçanın uzaklığı 5 mm’ye iner. Beş uzaklığın ortasındaki değer yine 1 mm’dir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Son parça 12’den 14 mm’ye uzar, ortanca hâlâ 9 mm’dir.",
+          "Sıralı uzaklıklar 0, 1, 1, 2 ve 5 mm’dir. Ortadaki uzaklık 1 mm’dir.",
+        ],
+      ],
     },
   );
   add(
@@ -304,7 +382,7 @@
       ],
     ],
     (g, t) => {
-      const high = 14 + 10 * ease(part(t, 0.1, 0.64)),
+      const high = 14 + (g.choice ? 2 : 10) * ease(part(t, 0.1, 0.64)),
         drop = ease(part(t, 0.63, 0.94)),
         X = (v) => 62 + (v - 3) * 30,
         vals = [4, 5, 6, 7, 8, 9, 10, 11, 12, high];
@@ -318,6 +396,22 @@
       arrow(g, X(8.5), 94, X(8.5), 166, a);
       caption(g, 430, 75, "İçteki sekiz taşın merkezi 8,5", a);
       caption(g, 395, 344, "On kaydın ortalaması " + format(all), b);
+    },
+    {
+      label: "Son taşın değeri",
+      options: ["24 birim", "16 birim"],
+      results: [
+        "On taşın ortalaması 9,6, uçlar kaldırılınca 8,5 olur.",
+        "Son taş 16 olunca bütün taşların ortalaması 8,8 olur. Aynı iki uç kaldırılınca içteki sekizin ortalaması 8,5 kalır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Son taş 16’ya ilerler. Bütün taşların merkezi önceki koşuldakinden daha az kayar.",
+          "4 ve 16 ayrılır. Kalan sekiz taşın toplamı 68’dir.",
+        ],
+      ],
     },
   );
   add(
@@ -336,8 +430,9 @@
       ],
     ],
     (g, t) => {
-      const minute = t * 90,
-        x = minute < 60 ? 110 + (minute / 60) * 550 : 660 - ((minute - 60) / 30) * 550;
+      const back = g.choice ? 20 : 30,
+        minute = t * (60 + back),
+        x = minute < 60 ? 110 + (minute / 60) * 550 : 660 - ((minute - 60) / back) * 550;
       for (const y of [150, 231]) {
         g.line(105, y, 664, y, grid, 10);
         g.ctx.setLineDash([14, 12]);
@@ -345,15 +440,31 @@
         g.ctx.setLineDash([]);
       }
       g.text(107, 107, "Gidiş · 12 km/sa", 21, a);
-      g.text(460, 283, "Dönüş · 24 km/sa", 21, b);
+      g.text(460, 283, "Dönüş · " + (g.choice ? 36 : 24) + " km/sa", 21, b);
       bus(g, x, minute < 60 ? 145 : 226, minute < 60 ? a : b, 76);
       caption(g, 398, 347, "Geçen süre " + Math.round(minute) + " dakika", p, 25);
+    },
+    {
+      label: "12 kilometrelik dönüşün hızı",
+      options: ["24 km/sa", "36 km/sa"],
+      results: [
+        "Dönüş 30 dakika sürer. 24 km / 1,5 saat = 16 km/sa.",
+        "Dönüş 20 dakika sürer. Bütün yol 80 dakikada tamamlandığından ortalama 18 km/sa olur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Gidiş hâlâ 60 dakika sürer. Dönüşte 12 km, saatte 36 km hızla 20 dakikada alınır.",
+          "Toplam 24 km’yi toplam 80 dakikaya böl. Ortalama hız 18 km/sa olur.",
+        ],
+      ],
     },
   );
   add(
     "bilesik-buyume-ve-geometrik-ortalama",
     "Yüz parçalık mozaik",
-    "Aynı yüzdeyi farklı büyüklükteki tabanlara uygula. İkinci dönemin sonuçları ilk dönemin üstüne kurulur.",
+    "Her dönemin yüzdesini o dönemin başlangıç değerine uygula. İkinci dönemin sonuçları ilk dönemin üstüne kurulur.",
     [
       ["Yüz taşı diz", "Her kare başlangıç miktarının bir birimidir. On sıranın her birinde on taş vardır."],
       [
@@ -361,12 +472,13 @@
         "Yüz taşın yüzde 25’i olan 25 taşı yanına getir. İkinci dönemin tabanı 125 taşa çıkar.",
       ],
       [
-        "Beşte birini al",
+        "İkinci dönemin azalışını uygula",
         "125 taşın yüzde 20’si 25 taştır. Yüz taşa dönüşte iki dönemlik eşdeğer sabit değişim yüzde sıfırdır.",
       ],
     ],
     (g, t) => {
-      const n = 100 + Math.round(25 * part(t, 0.05, 0.48)) - Math.round(25 * part(t, 0.55, 0.95));
+      const n =
+        100 + Math.round(25 * part(t, 0.05, 0.48)) - Math.round((g.choice ? 50 : 25) * part(t, 0.55, 0.95));
       for (let i = 0; i < 125; i++) {
         const col = i % 25,
           row = Math.floor(i / 25),
@@ -375,7 +487,30 @@
         box(g, x, y, 22, 25, i < n ? (i >= 100 ? b : pale) : dark, i < n ? (i >= 100 ? b : a) : grid);
       }
       caption(g, 400, 310, n + " birim", p, 32);
-      caption(g, 400, 355, t < 0.5 ? "100 × 1,25" : "125 × 0,80", t < 0.5 ? a : b, 21);
+      caption(
+        g,
+        400,
+        355,
+        t < 0.5 ? "100 × 1,25" : g.choice ? "125 × 0,60" : "125 × 0,80",
+        t < 0.5 ? a : b,
+        21,
+      );
+    },
+    {
+      label: "İkinci dönemin küçülme oranı",
+      options: ["%20", "%40"],
+      results: [
+        "100 birim 125’e çıkar, ardından 100’e döner. Dönemlik geometrik ortalama değişim %0’dır.",
+        "125’ten 50 birim eksilir ve 75 kalır. Dönemlik eşdeğer çarpan √0,75 ≈ 0,866’dır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          null,
+          "İkinci dönemde 125 birimin %40’ı çıkar. 75 kalan birimi 100 başlangıç birimiyle karşılaştır.",
+        ],
+      ],
     },
   );
   add(
@@ -395,9 +530,10 @@
     ],
     (g, t) => {
       const X = (v) => 84 + (v - 45) * 13,
-        marker = X(70);
+        score = g.choice ? 80 : 70,
+        marker = X(score);
       g.line(marker, 72, marker, 305, b, 3);
-      caption(g, marker, 55, "70 puan", b, 24);
+      caption(g, marker, 55, score + " puan", b, 24);
       [
         [60, 10, 140, a, "Grup A"],
         [70, 5, 255, blue, "Grup B"],
@@ -413,6 +549,22 @@
         }
         g.text(41, y + offset - 24, name, 19, p);
       });
+    },
+    {
+      label: "İki cetvele tutulan puan",
+      options: ["70 puan", "80 puan"],
+      results: [
+        "70 puan A’da ortalamanın bir standart sapma üstünde, B’de ortalamadadır.",
+        "80 puan A’da iki, B’de iki standart sapma yukarıdadır. İki cetvel bu ham puanda buluşur.",
+      ],
+      captions: [
+        [],
+        [
+          "Her cetvelin sıfırı o grubun ortalamasıdır. 80 puanı seçtin.",
+          "A’nın 10 puanlık adımlarını say. 60’tan 80’e iki adım var.",
+          "B’de 70’ten 80’e çıkmak için iki tane 5 puanlık adım gerekir.",
+        ],
+      ],
     },
   );
   add(
@@ -434,7 +586,7 @@
       ],
     ],
     (g, t) => {
-      const easyA = Math.round(80 - 60 * ease(part(t, 0.17, 0.86)));
+      const easyA = Math.round(80 - (g.choice ? 20 : 60) * ease(part(t, 0.17, 0.86)));
       [
         [easyA, 180, "A ekibi", 0.9, 0.4],
         [80, 518, "B ekibi", 0.8, 0.3],
@@ -444,6 +596,22 @@
         caption(g, x + 54, 289, n + " kolay · " + (100 - n) + " zor", muted, 19);
         caption(g, x + 54, 335, "%" + format(n * r + (100 - n) * q) + " başarı", p, 24);
       });
+    },
+    {
+      label: "A ekibinin son iş bileşimi",
+      options: ["20 kolay iş", "60 kolay iş"],
+      results: [
+        "A iki iş türünde de B’den başarılıdır. Fakat A’nın toplam başarısı %50, B’ninki %70’tir.",
+        "A’nın 60 kolay ve 40 zor işteki beklenen başarısı %70 olur. B’nin farklı iş bileşimi de aynı toplamı verir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "A’nın kolay iş sayısını 80’den 60’a indir. Tür içindeki başarı oranları korunur.",
+          "A’nın toplamı 54 + 16, B’ninki 64 + 6 başarılı iştir. Eşit toplamlar aynı iş bileşimini göstermez.",
+        ],
+      ],
     },
   );
   add(
@@ -460,12 +628,12 @@
         "Açılan çekmeceye ikinci kez sıra gelmez. Örnek büyüdükçe geride kalan bilinmeyen bölüm daralır.",
       ],
       [
-        "Son dosyayı aç",
+        "Seçilen son dosyayı aç",
         "Yüzüncü çekmece de açıldığında örnek evrenin tamamıdır. Örnekleme hatası sıfıra iner. Çekmecelerdeki kayıtların ölçüm hatası yine bulunabilir.",
       ],
     ],
     (g, t) => {
-      const n = 1 + Math.floor(t * 99),
+      const n = 1 + Math.floor(t * (g.choice ? 24 : 99)),
         s = (10 / Math.sqrt(n)) * Math.sqrt((100 - n) / 99);
       for (let i = 0; i < 100; i++) {
         const x = 68 + (i % 10) * 26,
@@ -476,6 +644,22 @@
       }
       dial(g, 552, 174, 103, 1 - s / 10, format(s), "Düzeltilmiş standart hata");
       caption(g, 198, 367, n + " / 100 çekmece", p);
+    },
+    {
+      label: "Açılacak çekmece sayısı",
+      options: ["100 çekmece", "25 çekmece"],
+      results: [
+        "Evrenin tamamı açıldığında örneklemeden kaynaklanan standart hata sıfır olur.",
+        "25 çekmecede düzeltilmiş standart hata 10/√25 × √(75/99) ≈ 1,74 birimdir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Yalnızca örnekleme planındaki 25 çekmeceyi aç.",
+          "Geriye 75 kapalı çekmece kalır. Bu yüzden sonlu evren düzeltmesi hatayı küçültür ama sıfıra indirmez.",
+        ],
+      ],
     },
   );
   add(
@@ -497,7 +681,7 @@
       ],
     ],
     (g, t) => {
-      const u = ease(t);
+      const u = ease(t) * (g.choice ? 0.5 : 1);
       for (let i = 0; i < 20; i++) {
         const x = 73 + (i % 5) * 108,
           y = 68 + Math.floor(i / 5) * 70;
@@ -522,6 +706,22 @@
       caption(g, 665, 204, format(100 / (1 + 4 * u)), b, 30);
       caption(g, 664, 245, "etkin gözlem", muted, 19);
     },
+    {
+      label: "Aynı hanedeki son benzerlik",
+      options: ["Tam benzerlik", "Orta benzerlik"],
+      results: [
+        "Küme içi korelasyon 1 olduğunda aynı hanenin beş kaydı tek bağımsız gözlem kadar bilgi taşır. Etkin büyüklük 20’dir.",
+        "Korelasyon 0,5 olduğunda tasarım etkisi 1 + 4 × 0,5 = 3 olur. 100 kayıt yaklaşık 33,33 bağımsız gözleme karşılık gelir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Hane içindeki çizgiler bir miktar benzeşir. Son korelasyon 0,5’tir.",
+          "Beşer kişilik 20 hanede tasarım etkisi 3, etkin büyüklük 100/3’tür.",
+        ],
+      ],
+    },
   );
   add(
     "yanitlamama-ve-grup-agirliklari",
@@ -542,7 +742,7 @@
       ],
     ],
     (g, t) => {
-      const n = 40 - Math.round(30 * ease(t));
+      const n = 40 - Math.round((g.choice ? 15 : 30) * ease(t));
       [
         [140, 40, "10 dk", a],
         [465, n, "20 dk", b],
@@ -574,6 +774,22 @@
         22,
       );
     },
+    {
+      label: "İkinci mahalleden dönen zarf",
+      options: ["10 zarf", "25 zarf"],
+      results: [
+        "40 ve 10 yanıtın ham ortalaması 12 dakikadır. Mahalleleri eşit ağırlıklandırınca 15 dakika bulunur.",
+        "40 ve 25 yanıtın ham ortalaması yaklaşık 13,85 dakikadır. Eşit mahalle ağırlıklarıyla sonuç yine 15 dakikadır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "İkinci mahalleden bu kez 25 zarf dönüyor. Mahalle içindeki ortalama değişmiyor.",
+          "(40 × 10 + 25 × 20) / 65 yaklaşık 13,85 dakikadır. Mahallelere eşit ağırlık verince 15 dakika çıkar.",
+        ],
+      ],
+    },
   );
   add(
     "dahil-olma-olasiligi-ve-toplam",
@@ -592,7 +808,7 @@
     ],
     (g, t) => {
       const u = ease(t),
-        prob = 0.5 - 0.25 * u;
+        prob = 0.5 - (g.choice ? 0 : 0.25) * u;
       [
         [140, 4, 0.5, a],
         [385, 6, 0.5, blue],
@@ -603,13 +819,37 @@
           const alpha = clamp(count - j);
           g.ctx.save();
           g.ctx.globalAlpha = alpha;
-          box(g, x - 51 + j * 13, 122 - j * 14, 100, 107, dark, col);
+          box(
+            g,
+            x - 51 + j * 13 * ease(part(t, 0, 0.5)),
+            122 - j * 14 * ease(part(t, 0, 0.5)),
+            100,
+            107,
+            dark,
+            col,
+          );
           g.ctx.restore();
         }
         caption(g, x, 181, String(val), col, 38);
         caption(g, x, 271, "p = " + format(pr), muted, 20);
         caption(g, x, 322, "Katkı " + format(val / pr), p, 22);
       });
+    },
+    {
+      label: "8 birimlik kaydın son seçilme olasılığı",
+      options: ["1/4", "1/2"],
+      results: [
+        "Üç kayıt 8 + 12 + 32 = 52 birimlik toplam tahmini verir.",
+        "Üçüncü kayıt da yarı olasılıkla seçildiğinde katkısı 16 olur. Toplam tahmini 36 birime iner.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Üç kaydın her biri 1/2 olasılıkla seçiliyor. Temsil ettikleri ikişer katmanı ayır.",
+          "8, 12 ve 16 birimlik katkıları toplayınca tahmin 36 birim olur.",
+        ],
+      ],
     },
   );
   add(
@@ -622,7 +862,7 @@
         "10, 15, 20 ve 25 değerleri aynı kişilerin 12, 17, 22 ve 27 değerlerine bağlanır. Her fark +2’dir.",
       ],
       [
-        "İkinci sırayı kaydır",
+        "İkinci sıranın eşleşmesini seç",
         "Sağdaki etiketleri döndür. Birinci kayıt ikincinin sonucuna, son kayıt birincinin sonucuna bağlanır.",
       ],
       [
@@ -636,8 +876,8 @@
         ys = [83, 153, 223, 293];
       [10, 15, 20, 25].forEach((v, i) => {
         const y = ys[i],
-          ey = mix(y, ys[(i + 1) % 4], u);
-        g.line(212, y, 574, ey, cols[i], 3);
+          ey = mix(y, ys[g.choice ? i : (i + 1) % 4], u);
+        g.line(212, y, mix(212, 574, ease(part(t, 0, 0.38))), ey, cols[i], 3);
         token(g, 182, y, v, cols[i], 22);
         token(g, 605, y, v + 2, cols[i], 22);
       });
@@ -645,11 +885,27 @@
       caption(g, 605, 38, "Sonra", p);
       caption(g, 400, 362, "Sütun ortalamalarının farkı +2", muted, 21);
     },
+    {
+      label: "Sonra ölçümleri nasıl bağlansın?",
+      options: ["Bir satır kaydır", "Kimliğe göre eşleştir"],
+      results: [
+        "Kaydırılan ipler bireysel farkları +7, +7, +7 ve −13 gösterir. Bunların ortalaması +2’dir.",
+        "Aynı kişiye ait kayıtlar bağlanınca dört bireysel farkın her biri +2 olur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Harf kimliklerini değiştirmeden her ipi sağa uzat.",
+          "Her kişi için sonra eksi önce 2’dir. Sütun ortalamalarının farkı da 2’dir.",
+        ],
+      ],
+    },
   );
   add(
     "bootstrap-ortalamalarinin-tam-dagilimi",
     "Üç çekiliş, yirmi yedi yol",
-    "0, 3 ve 6 yazılı üç taşın her birini çekip yerine koy. Farklı çekiliş dizilerinin aynı ortalamaya nasıl ulaştığını bir yol ağında izle.",
+    "Üç taş arasından birini çek, değerini kaydet ve yerine koy. Farklı çekiliş dizilerinin aynı ortalamaya nasıl ulaştığını bir yol ağında izle.",
     [
       [
         "İlk ayrımı yap",
@@ -690,22 +946,45 @@
         g.line(
           xs[3],
           y(i, 27),
-          mix(xs[3], xs[4], u),
+          mix(xs[3], xs[4] + (g.choice ? (22 * (sum - 3)) / 3 : 0), u),
           mix(y(i, 27), y(sum, 7), u),
           sum === 3 ? b : grid,
           sum === 3 ? 2 : 1,
         );
       }
       for (let j = 0; j < 7; j++) {
-        token(g, xs[4], y(j, 7), j, j === 3 ? b : muted, 14);
+        token(
+          g,
+          xs[4] + (g.choice ? (22 * (j - 3)) / 3 : 0),
+          y(j, 7),
+          j * (g.choice ? 2 : 1),
+          j === 3 ? b : muted,
+          14,
+        );
       }
       caption(g, 683, 382, "Ortalama", p, 19);
+    },
+    {
+      label: "Üç taşın üzerindeki sayılar",
+      options: ["0, 3, 6", "0, 6, 12"],
+      results: [
+        "Üç çekilişin 27 yolu 0’dan 6’ya kadar yedi ayrı ortalama üretir.",
+        "Taş değerleri iki katına çıkınca aynı 27 yolun ortalamaları 0, 2, 4, 6, 8, 10 ve 12 olur.",
+      ],
+      captions: [
+        [],
+        [
+          "Üç taş artık 0, 6 ve 12 değerlerini taşıyor.",
+          "Yerine koyarak üç kez çekmek yine 27 sıralı yol verir.",
+          "Yol sayıları aynı, fakat mümkün ortalamaların her biri ikiye katlandı.",
+        ],
+      ],
     },
   );
   add(
     "permutasyonla-tam-etiket-sinamasi",
     "İki kırmızı etiketi dağıt",
-    "1, 2, 3 ve 4 değerleri sabit. Hangi ikisinin A grubuna ait olduğunu değiştirerek mümkün altı ayrımı birer birer incele.",
+    "Dört ölçümün değerlerini seç. Hangi ikisinin A grubuna ait olduğunu değiştirerek mümkün altı ayrımı birer birer incele.",
     [
       [
         "Gözlenen ayrımı tut",
@@ -721,6 +1000,7 @@
       ],
     ],
     (g, t) => {
+      const values = [1, 2, 3, g.choice ? 6 : 4];
       const pairs = [
           [0, 1],
           [0, 2],
@@ -735,18 +1015,40 @@
           y = 85 + Math.floor(i / 3) * 127,
           active = i === Math.min(5, Math.floor(cut));
         box(g, x - 15, y - 29, 202, 96, active ? pale : dark, active ? b : grid);
-        [1, 2, 3, 4].forEach((n, j) => token(g, x + 12 + j * 45, y + 3, n, pair.includes(j) ? c : blue, 15));
-        const diff = pair[0] + pair[1] - 3;
+        values.forEach((n, j) => token(g, x + 12 + j * 45, y + 3, n, pair.includes(j) ? c : blue, 15));
+        const diff = values[pair[0]] + values[pair[1]] - values.reduce((s, v) => s + v, 0) / 2;
+        const center = x + 85,
+          radius = 24;
+        g.line(center - 3 * radius, y + 28, center + 3 * radius, y + 28, grid, 1.5);
+        g.line(center, y + 23, center, y + 33, muted, 1.5);
+        g.line(center, y + 28, center + diff * radius, y + 28, diff < 0 ? c : blue, 4);
+        circle(g, center + diff * radius, y + 28, 3.5, p);
         caption(
           g,
           x + 85,
           y + 52,
           "Fark " + (diff > 0 ? "+" : "") + diff,
-          Math.abs(diff) === 2 ? b : muted,
+          Math.abs(diff) === (g.choice ? 3 : 2) ? b : muted,
           19,
         );
       });
       caption(g, 400, 350, "Olası etiket düzenleri  ·  6", p);
+    },
+    {
+      label: "Dördüncü ölçüm",
+      options: ["4 birim", "6 birim"],
+      results: [
+        "1, 2, 3 ve 4 ile iki grubun en büyük mutlak ortalama farkı 2 birimdir.",
+        "4 yerine 6 yazıldığında aynı altı atamada en büyük mutlak fark 3 birime çıkar.",
+      ],
+      captions: [
+        [],
+        [
+          "Ölçümler 1, 2, 3 ve 6. Bunların ikisine kırmızı etiket ver.",
+          "Dört kayıttan ikisini seçmenin altı ayrı yolu var.",
+          "1 ile 2 aynı gruptayken karşı grubun ortalaması 4,5, mutlak fark 3 olur.",
+        ],
+      ],
     },
   );
   add(
@@ -765,7 +1067,7 @@
       ],
     ],
     (g, t) => {
-      const vals = [4, 6, 8, 12],
+      const vals = [4, 6, 8, g.choice ? 18 : 12],
         index = Math.min(3, Math.floor(4 * t)),
         ratio = part(t, index / 4, (index + 1) / 4),
         rise = Math.min(1, ratio * 6);
@@ -784,9 +1086,29 @@
           22,
         );
       });
-      caption(g, 398, 205, "Kalan üç kayıt", p);
-      caption(g, 398, 246, format((30 - vals[index]) / 3), b, 35);
+      const total = vals.reduce((sum, v) => sum + v, 0);
+      const meanX = (v) => 316 + ((total - v) / 3 - 5) * 27;
+      g.line(316, 265, 478, 265, grid, 2);
+      vals.forEach((v, i) => circle(g, meanX(v), 265, i === index ? 6 : 3, i === index ? b : muted));
+      caption(g, 398, 205, "Kalanların ortalaması", p);
+      caption(g, 398, 246, format((total - vals[index]) / 3), b, 35);
       caption(g, 400, 373, "Bu turda ayrılan kayıt " + vals[index], muted, 20);
+    },
+    {
+      label: "Dördüncü iskemledeki kayıt",
+      options: ["12 birim", "18 birim"],
+      results: [
+        "12 dışarıdayken kalanların ortalaması 6’dır. Dört dışlama ortalaması 6 ile 8,67 arasında değişir.",
+        "18 dışarıdayken kalanların ortalaması yine 6’dır. 4 dışarıdayken ortalama 10,67’ye çıkar ve dışlama ortalamaları daha geniş bir aralığa yayılır.",
+      ],
+      captions: [
+        [],
+        [
+          "Son kayıt 18 olduğundan dördünün toplamı 36’dır.",
+          "Her turda masadan tek bir değer ayrılır. Kalan üç değerin ortalamasını merkezde oku.",
+          "18’i dışarıda bırakmak ortalamayı 6’ya, 4’ü dışarıda bırakmak yaklaşık 10,67’ye götürür.",
+        ],
+      ],
     },
   );
   add(
@@ -805,20 +1127,38 @@
       ],
     ],
     (g, t) => {
-      const extras = Math.floor(part(t, 0.38, 0.92) * 20);
+      const unknown = g.choice ? 10 : 20,
+        known = 100 - unknown,
+        extras = Math.floor(part(t, 0.38, 0.92) * unknown);
       for (let i = 0; i < 100; i++) {
         const x = 75 + (i % 10) * 25,
           y = 56 + Math.floor(i / 10) * 27;
-        const fill = i < 36 ? a : i < 80 ? grid : i - 80 < extras ? b : dark;
-        box(g, x, y, 19, 19, fill, i >= 80 ? b : grid);
-        if (i >= 80 && i - 80 >= extras) g.line(x + 3, y + 16, x + 16, y + 3, muted, 1);
+        const fill = i < 36 ? a : i < known ? grid : i - known < extras ? b : dark;
+        box(g, x, y, 19, 19, fill, i >= known ? b : grid);
+        if (i >= known && i - known >= extras) g.line(x + 3, y + 16, x + 16, y + 3, muted, 1);
       }
       const X = (v) => 425 + v * 4;
       g.line(X(0), 229, X(60), 229, grid, 3);
-      g.line(X(36), 229, X(56), 229, b, 6);
+      g.line(X(36), 229, X(36 + unknown), 229, b, 6);
       token(g, X(36 + extras), 190, 36 + extras, b, 23);
-      caption(g, 565, 277, "%36 ≤ evet payı ≤ %56", p, 22);
+      caption(g, 565, 277, "%36 ≤ evet payı ≤ %" + (36 + unknown), p, 22);
       caption(g, 195, 364, "100 zarf", muted);
+    },
+    {
+      label: "Sonuçsuz kalan zarf sayısı",
+      options: ["20 zarf", "10 zarf"],
+      results: [
+        "36 kesin evet ve 20 bilinmeyenle evet payı %36–56 aralığındadır.",
+        "36 kesin evet ve 10 bilinmeyenle aralık %36–46’ya iner. On ek hayır yanıtı üst sınırı düşürdü.",
+      ],
+      captions: [
+        [],
+        [
+          "100 zarfın 36’sı evet, 54’ü hayır, 10’u kapalı.",
+          "On kapalı zarfın evet çıkabileceklerini sırayla say.",
+          "En az 36, en çok 46 evet olabilir.",
+        ],
+      ],
     },
   );
   add(
@@ -841,7 +1181,7 @@
       for (let i = 0; i < 5; i++) {
         const x = 300 + i * 45,
           y = 75 + i * 52,
-          xx = x + 45 * (i - 2) * u;
+          xx = x + 45 * (i - 2 + g.choice) * u;
         g.line(105, y, 680, y, grid, 2);
         circle(g, x, y, 10, a);
         g.line(x, y, xx, y, b, 3);
@@ -858,15 +1198,31 @@
           true,
         );
         g.text(53, y + 7, String.fromCharCode(65 + i), 18, p);
-        g.text(707, y + 6, format((i - 2) * u), 18, b);
+        g.text(707, y + 6, format((i - 2 + g.choice) * u), 18, b);
       }
-      caption(g, 400, 359, "Ortalama yöntem farkı  0", p, 25);
+      caption(g, 400, 359, "Ortalama yöntem farkı  " + format(g.choice * u), p, 25);
+    },
+    {
+      label: "İkinci cetvelin sıfırı",
+      options: ["Hizalı", "Bir birim ötelenmiş"],
+      results: [
+        "Farklar −2 ile +2 arasındadır. Ortalama fark sıfırdır.",
+        "İkinci cetvelin bütün işaretleri bir birim sağa gider. Farklar −1 ile +3 arasında, ortalama fark +1’dir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Satırlarda ikinci işaretin birinciye göre uzaklığını oku. Her farka aynı ofset eklenir.",
+          "−1, 0, 1, 2 ve 3 değerlerinin ortalaması +1’dir.",
+        ],
+      ],
     },
   );
   add(
     "sayisal-gostergenin-kuantalama-araligi",
     "Bir rakamın kapladığı aralık",
-    "Analog konum sürer, sayı belirli eşiklerde sıçrar. Göstergedeki son basamağın çevresindeki görünmez aralığı ortaya çıkar.",
+    "Konum sürekli değişirken dijital gösterge belirli eşiklerde sıçrar. Göstergedeki son basamağın çevresindeki görünmez aralığı ortaya çıkar.",
     [
       [
         "Sürekli konumu izle",
@@ -884,13 +1240,30 @@
     (g, t) => {
       const X = (v) => 85 + (v - 10) * 620,
         raw = 10.1 + 0.8 * t,
-        read = Math.round(raw * 2) / 2;
-      box(g, X(10.25), 198, 310, 48, pale, a);
+        step = g.choice ? 0.2 : 0.5,
+        read = Math.round(raw / step) * step;
+      box(g, X(g.choice ? 10.5 : 10.25), 198, 620 * step, 48, pale, a);
       ruler(g, 85, 246, 620, 20, "10", "11");
       arrow(g, X(raw), 132, X(raw), 222, b, 12);
       box(g, 265, 38, 270, 75, dark, grid);
       caption(g, 400, 88, format(read), a, 40);
-      caption(g, 400, 344, "İmleç " + format(raw) + "  ·  Gösterge adımı 0,5", p, 23);
+      caption(g, 400, 344, "İmleç " + format(raw) + "  ·  Gösterge adımı " + format(step), p, 23);
+    },
+    {
+      label: "Gösterge çözünürlüğü",
+      options: ["0,5 birim", "0,2 birim"],
+      results: [
+        "Gösterge 10,5 okuduğunda en yakın adıma yuvarlanan değer 10,25 ile 10,75 arasındadır.",
+        "0,2 adımda 10,6 okumasının kutusu 10,5 ile 10,7 arasındadır. Kutunun genişliği küçülür.",
+      ],
+      captions: [
+        [],
+        [
+          "0,2 birimlik adımı seçtin. İmleç hâlâ kesintisiz ilerler.",
+          "Gösterge 10,6’da iken imlecin gidebildiği vurgulu aralığı incele.",
+          "Aynı yuvarlama kuralında hücre genişliği 0,2, yarı genişlik 0,1 birimdir.",
+        ],
+      ],
     },
   );
   add(
@@ -909,7 +1282,8 @@
       ["Duyarlılığa böl", "52’yi 1,04’e bölünce 50 °C bulunur. Bu iki düzeltmenin sırası önemlidir."],
     ],
     (g, t) => {
-      const value = 54 - 2 * ease(part(t, 0.24, 0.49)) - 2 * ease(part(t, 0.55, 0.89));
+      const corrected = g.choice ? 40 : 50;
+      const value = 54 - 2 * ease(part(t, 0.24, 0.49)) - (52 - corrected) * ease(part(t, 0.55, 0.89));
       dial(
         g,
         218,
@@ -922,7 +1296,7 @@
       [
         [450, 90, "54", "Ham"],
         [525, 175, "52", "−2"],
-        [604, 258, "50 °C", "÷1,04"],
+        [604, 258, corrected + " °C", g.choice ? "÷1,30" : "÷1,04"],
       ].forEach(([x, y, v, s], i) => {
         const active = t >= i * 0.29;
         box(g, x, y, 110, 51, active ? pale : dark, active ? a : grid);
@@ -930,6 +1304,22 @@
         g.text(x - 51, y + 30, s, 17, muted);
         if (i < 2) arrow(g, x + 96, y + 55, x + 112, y + 77, muted);
       });
+    },
+    {
+      label: "Kalibrasyon doğrusunun eğimi",
+      options: ["1,04", "1,30"],
+      results: [
+        "54’ten 2 çıkarıp 1,04’e bölünce gerçek sıcaklık 50 °C bulunur.",
+        "Aynı 54 birimlik gösterge için (54 − 2)/1,30 = 40 °C bulunur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Önce sabit ofseti gider. Ara okuma her iki durumda da 52’dir.",
+          "Eğimin 1,30 olması aynı gösterge değişiminin daha küçük bir sıcaklık artışına karşılık geldiğini gösterir.",
+        ],
+      ],
     },
   );
   add(
@@ -951,21 +1341,39 @@
       ],
     ],
     (g, t) => {
+      const endY = g.choice ? 292 : 117,
+        sign = g.choice ? -1 : 1;
       const u = ease(part(t, 0.04, 0.85)),
         x = 128 + 525 * u,
-        y = 244 - 127 * u;
-      g.line(128, 244, 653, 117, muted, 4);
+        y = mix(244, endY, u);
+      g.line(128, 244, 653, endY, muted, 4);
       [
         [128, 244, "+1"],
-        [653, 117, "+3"],
+        [653, endY, g.choice ? "−1" : "+3"],
       ].forEach(([xx, yy, v]) => {
         circle(g, xx, yy, 11, b);
         caption(g, xx, yy - 28, v, b);
       });
       g.line(x, 280, x, y, a, 3);
-      token(g, x, y, format(1 + 2 * u), a, 25);
+      token(g, x, y, format(1 + sign * 2 * u), a, 25);
       ruler(g, 128, 280, 525, 10, "0 dk", "100 dk");
-      caption(g, 401, 364, "50 − " + format(1 + 2 * u) + " = " + format(49 - 2 * u), p, 24);
+      caption(g, 401, 364, "50 − " + format(1 + sign * 2 * u) + " = " + format(49 - sign * 2 * u), p, 24);
+    },
+    {
+      label: "Son referansta eklenen hata",
+      options: ["+3 birim", "−1 birim"],
+      results: [
+        "Hata +1’den +3’e çıkar. Son ham 50 okuması 47’ye düzeltilir.",
+        "Hata +1’den −1’e iner ve işareti değişir. Son ham 50 okuması 51’e düzeltilir.",
+      ],
+      captions: [
+        [],
+        [
+          "İlk noktada hata +1, 100. dakikadaki referansta −1.",
+          "Doğrusal sürüklenme varsayımıyla 50. dakikada hata sıfırdan geçer.",
+          "Son anda negatif hatayı çıkarmak ham okumayı bir birim artırır.",
+        ],
+      ],
     },
   );
   add(
@@ -1027,14 +1435,14 @@
   add(
     "ortak-hatanin-farka-etkisi",
     "Kaydırılan iki sıfır",
-    "İki parçanın işaretini aynı cetvel kaymasıyla ötele. Aralarındaki açıklık ile işaretlerin toplamı farklı tepki verir.",
+    "Bir cetvel kaymasını iki parçaya birden veya yalnız birine uygula. Aralarındaki açıklık ile işaretlerin toplamı farklı tepki verir.",
     [
       [
         "İki okumayı yerleştir",
         "Cetvelde örnek bir çift 4 ve 7 birim gösteriyor. İki işaret arasında üç birim var.",
       ],
       [
-        "Bir ortak kayma ver",
+        "Kaymayı uygula",
         "Sıfır hatası her iki okumaya artı iki ekler. İki işaret birlikte, birbirine paralel kayar.",
       ],
       [
@@ -1045,18 +1453,36 @@
     (g, t) => {
       const u = ease(t),
         X = (n) => 74 + n * 60,
-        l = X(4 + 2 * u),
+        leftValue = 4 + (g.choice ? 0 : 2 * u),
+        rightValue = 7 + 2 * u,
+        l = X(leftValue),
         r = X(7 + 2 * u);
       ruler(g, 74, 221, 660, 22, "0", "11");
       g.line(l, 112, r, 112, b, 3);
       g.line(l, 100, l, 127, b, 3);
       g.line(r, 100, r, 127, b, 3);
-      caption(g, (l + r) / 2, 91, "3 birim", b);
+      caption(g, (l + r) / 2, 91, format(rightValue - leftValue) + " birim", b);
       arrow(g, l, 141, l, 214, a, 12);
       arrow(g, r, 141, r, 214, blue, 12);
-      caption(g, l, 293, format(4 + 2 * u), a);
+      caption(g, l, 293, format(leftValue), a);
       caption(g, r, 293, format(7 + 2 * u), blue);
-      caption(g, 400, 352, "Toplam " + format(11 + 4 * u), p);
+      caption(g, 400, 352, "Toplam " + format(leftValue + rightValue), p);
+    },
+    {
+      label: "Sıfır kaymasının uygulandığı cetvel",
+      options: ["Her ikisi", "Yalnız ikinci"],
+      results: [
+        "İki uç +2 kayınca ölçülen fark 3 kalır, toplam 15 olur.",
+        "Birinci uç 4’te kalıp ikinci uç 9’a gidince ölçülen fark 5, toplam 13 olur.",
+      ],
+      captions: [
+        [],
+        [
+          "İlk cetvel 4 birimi göstermeyi sürdürüyor.",
+          "Yalnız ikinci cetvelin sıfırı kayınca iki işaret arasındaki açıklık da büyür.",
+          "Son durumda 9 − 4 = 5 ve 9 + 4 = 13 olur.",
+        ],
+      ],
     },
   );
   add(
@@ -1073,7 +1499,7 @@
     ],
     (g, t) => {
       const load = t < 0.5 ? 200 * t : 150 - 100 * t,
-        gap = (load * (100 - load)) / 1000,
+        gap = (load * (100 - load)) / (g.choice ? 500 : 1000),
         v1 = load - gap / 2,
         v2 = load + gap / 2;
       dial(g, 198, 185, 113, v1 / 100, format(v1), "Artan yük kolu");
@@ -1083,10 +1509,26 @@
       circle(g, 217 + (load / 100) * 366, y, 10, b);
       caption(g, 400, 369, "Aynı yük " + format(load) + "  ·  fark " + format(gap), p);
     },
+    {
+      label: "Örnek aygıtın histerezis aralığı",
+      options: ["Dar", "İki kat geniş"],
+      results: [
+        "50 birimlik aynı yükte iki kolun okumaları arasında 2,5 birim vardır.",
+        "Aynı 50 birimlik yükte kol farkı 5 birime çıkar. Ölçümün hangi yönden geldiği daha belirginleşir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "İki ibre de aynı fiziksel yükü görüyor. Gidiş ve dönüş farkını bu kez iki katına çıkar.",
+          "50 birimde artan yük kolu 47,5, azalan yük kolu 52,5 gösterir.",
+        ],
+      ],
+    },
   );
   add(
     "cok-cevrimde-sure-olcumu",
-    "On salınımda tek başlatma",
+    "Birden çok salınımı tek seferde zamanla",
     "Zamanlayıcının başındaki ve sonundaki belirsizlik bir ölçüm aralığına aittir. Aynı aralığı kaç tam salınıma böldüğünü izle.",
     [
       [
@@ -1103,7 +1545,8 @@
       ],
     ],
     (g, t) => {
-      const cycles = t * 10,
+      const limit = g.choice ? 5 : 10,
+        cycles = t * limit,
         n = Math.floor(cycles + 0.00001),
         angle = 0.54 * Math.cos(cycles * Math.PI * 2),
         x = 245 + 135 * Math.sin(angle),
@@ -1113,14 +1556,31 @@
       circle(g, x, y, 20, b);
       circle(g, 245, 65, 5, p);
       dial(g, 550, 149, 80, t, String(n), "Tam çevrim");
-      for (let i = 0; i < 10; i++) box(g, 152 + i * 50, 287, 38, 24, i < n ? a : dark, i < n ? a : grid);
+      for (let i = 0; i < limit; i++)
+        box(g, 400 - (limit * 50) / 2 + i * 50, 287, 38, 24, i < n ? a : dark, i < n ? a : grid);
       caption(g, 400, 361, n ? "0,2 / " + n + " = " + format(0.2 / n) + " s" : "Zamanlayıcı hazır", p, 23);
+    },
+    {
+      label: "Bir zamanlamaya sığan salınım",
+      options: ["10 çevrim", "5 çevrim"],
+      results: [
+        "Toplam sürenin 0,2 saniyelik hata sınırı on tam çevrime bölününce çevrim başına 0,02 s olur.",
+        "Aynı toplam hata beş çevrime bölünürse çevrim başına 0,04 s olur.",
+      ],
+      captions: [
+        [],
+        [
+          "İlk geçişte saati başlatıp beş tam salınım bekle.",
+          "Alt kutular birer tam çevrimle dolar.",
+          "Başlatma ve durdurmanın toplam 0,2 s hatası beşe bölünür.",
+        ],
+      ],
     },
   );
   add(
     "terazi-kollarini-degistirme",
     "Kütleyi karşı kefeye taşı",
-    "Aynı nesneyi eşit olmayan iki kolun iki yanında tart. Dengeleyen kütlelerin hangi yönde değiştiğini gör.",
+    "Aynı nesneyi terazinin iki yanında sırayla tart. Dengeleyen kütlelerin hangi yönde değiştiğini gör.",
     [
       ["İlk dengeyi kur", "Kolların oranı 1,2 ise 100 gramlık nesneyi bir yanda 120 gram dengeler."],
       [
@@ -1136,7 +1596,7 @@
       const u = ease(part(t, 0.27, 0.7)),
         lx = 174,
         rx = 587,
-        base = 397,
+        base = g.choice ? (lx + rx) / 2 : lx + ((rx - lx) * 1.2) / 2.2,
         yy = 126;
       g.path(
         [
@@ -1168,15 +1628,31 @@
       if (u < 0.18 || u > 0.82) {
         const w = u < 0.18 ? rx : lx;
         box(g, w - 26, 197, 52, 24, blue, blue);
-        caption(g, w, 271, u < 0.18 ? "120 g" : "83,33… g", blue);
+        caption(g, w, 271, g.choice ? "100 g" : u < 0.18 ? "120 g" : "83,33… g", blue);
       }
-      caption(g, base, 361, "Nesne 100 g   ·   kol oranı 1,2", p, 23);
+      caption(g, base, 361, "Nesne 100 g   ·   kol oranı " + (g.choice ? "1" : "1,2"), p, 23);
+    },
+    {
+      label: "Sol kolun sağ kola oranı",
+      options: ["1,2", "1"],
+      results: [
+        "Eşit olmayan kollarda karşı tartılar 120 ve yaklaşık 83,33 gramdır.",
+        "Eşit kollarda iki yerleşimde de nesneyi 100 gram dengeler.",
+      ],
+      captions: [
+        [],
+        [
+          "Eşit kollu terazinin desteği tam ortadadır.",
+          "Nesne karşı kefeye geçerken kuvvet kolu uzunluğu değişmez.",
+          "Her iki tartı da doğrudan aynı kütleyi, 100 gramı verir.",
+        ],
+      ],
     },
   );
   add(
     "frekans-sayacinda-zaman-penceresi",
     "Darbeleri kesen pencere",
-    "Sabit aralıkla gelen darbelerin üzerine açılır bir ölçüm penceresi yerleştir. Pencere genişledikçe tek darbenin Hertz karşılığı küçülür.",
+    "Sabit aralıkla gelen darbelerin üzerine açılır bir ölçüm penceresi yerleştir. Pencere genişledikçe tek darbenin hertz karşılığı küçülür.",
     [
       [
         "Darbelere bak",
@@ -1184,12 +1660,12 @@
       ],
       ["Pencereyi uzat", "Bir saniyelik aralıkta başlangıç evresine göre 12 veya 13 darbe sayılabilir."],
       [
-        "Beş saniyeyi topla",
+        "Son pencereyi oku",
         "Beş saniyede tam 62 çevrim vardır. Bir sayaç adımının karşılığı 1/5 = 0,2 Hz olur.",
       ],
     ],
     (g, t) => {
-      const sec = 1 + 4 * ease(t),
+      const sec = 1 + (g.choice ? 1 : 4) * ease(t),
         X = (n) => 73 + n * 128,
         w = 128 * sec;
       box(g, 73, 115, w, 138, pale, a);
@@ -1202,11 +1678,27 @@
       caption(g, 395, 72, "Açık süre " + format(sec) + " s", p);
       caption(g, 403, 329, "Bir darbenin karşılığı " + format(1 / sec) + " Hz", b, 24);
     },
+    {
+      label: "Pencerenin azami açık kalma süresi",
+      options: ["5 saniye", "2 saniye"],
+      results: [
+        "5 saniyelik pencerede bir ek darbe 0,2 Hz’ye karşılık gelir.",
+        "2 saniyede bir darbenin karşılığı 0,5 Hz olur. Kısa sayım daha kaba bir frekans adımı üretir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Pencerenin sağ kenarını 2. saniyeye kadar aç.",
+          "Son süreye göre frekans adımı 1/2 = 0,5 Hz’dir.",
+        ],
+      ],
+    },
   );
   add(
     "toplama-oncesi-yuvarlama",
     "Beş küçük artığın yolculuğu",
-    "Her 1,24 birimlik levhanın sağındaki ince şeridi izle. Şeritler kesimden önce mi, beş levha birleştirildikten sonra mı atılıyor?",
+    "Eş uzunluktaki levhaların sağındaki ince şeritleri izle. Şeritler kesimden önce mi, beş levha birleştirildikten sonra mı atılıyor?",
     [
       [
         "Beş ölçümü diz",
@@ -1219,17 +1711,34 @@
       ],
     ],
     (g, t) => {
-      const u = ease(part(t, 0.18, 0.84));
+      const u = ease(part(t, 0.18, 0.84)),
+        tail = g.choice ? 3.5 : 7;
       for (let i = 0; i < 5; i++) {
         const x = 75 + i * 132;
         box(g, x, 100, 112, 64, pale, a);
-        box(g, x + 112, 100 - 48 * u, 7, 64, b, b);
-        box(g, mix(x, 75 + 119 * i, u), 227, 112, 64, pale, a);
-        box(g, mix(x, 75 + 119 * i, u) + 112, 227, 7, 64, b, b);
+        box(g, x + 112, 100 - 48 * u, tail, 64, b, b);
+        box(g, mix(x, 75 + (112 + tail) * i, u), 227, 112, 64, pale, a);
+        box(g, mix(x, 75 + (112 + tail) * i, u) + 112, 227, tail, 64, b, b);
       }
       g.text(75, 65, "Her ölçüm ayrı", 20, p);
       g.text(75, 210, "Ölçümler birlikte", 20, p);
-      caption(g, 395, 353, "5 × 0,04 = 0,20 birim", b);
+      caption(g, 395, 353, g.choice ? "5 × 0,02 = 0,10 birim" : "5 × 0,04 = 0,20 birim", b);
+    },
+    {
+      label: "Bir levhanın ölçülen uzunluğu",
+      options: ["1,24 birim", "1,22 birim"],
+      results: [
+        "Beş ayrı yuvarlama 6,0 verir. Tam toplamın sonda yuvarlanması 6,2 verir.",
+        "Beş ayrı yuvarlama yine 6,0 verir. Tam toplam 6,10 olduğu için sonda yuvarlama 6,1 verir.",
+      ],
+      captions: [
+        [],
+        [
+          "Her 1,22 birimlik levhanın 0,02 birimlik sarı artığını bul.",
+          "Tek tek onda bire yuvarlayınca beş levhanın da görünen boyu 1,2 olur.",
+          "Tam uzunluklar birleştirilince küçük artıklar 0,1 birim eder.",
+        ],
+      ],
     },
   );
   add(
@@ -1252,7 +1761,8 @@
     ],
     (g, t) => {
       const x = 100 + 600 * t,
-        ys = [311, 280, 249, 280, 311];
+        heights = [0, 1, 2, 1, 0].map((i) => 100 + i * (g.choice ? 10 : 20)),
+        ys = heights.map((h) => 311 - (h - 100) * 1.55);
       for (let i = 0; i < 3; i++)
         ellipse(
           g,
@@ -1274,7 +1784,7 @@
         if (show) {
           g.line(px, 130, px, ys[i], grid, 1);
           circle(g, px, ys[i], 7, a);
-          caption(g, px, ys[i] - 15, String([100, 120, 140, 120, 100][i]), p, 18);
+          caption(g, px, ys[i] - 15, String(heights[i]), p, 18);
         }
       }
       const n = Math.min(3, Math.floor(t * 4)),
@@ -1282,6 +1792,22 @@
       g.path([...path.slice(0, n + 1), [x, mix(ys[n], ys[n + 1], u)]], a, 4);
       circle(g, x, 119, 8, b);
       caption(g, 400, 367, "Batıdan doğuya 400 m", muted, 20);
+    },
+    {
+      label: "Ardışık eğriler arasındaki yükselti",
+      options: ["20 metre", "10 metre"],
+      results: [
+        "100 metrelik başlangıçtan 140 metrelik tepeye 40 metre çıkılır.",
+        "Aynı konumlardaki eğri aralığı 10 metre ise tepe 120 metre olur. Başlangıca göre yükseliş 20 metredir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "400 metrelik hat aynı kontur çizgilerini bu kez onar metre yükselerek keser.",
+          "Profilin ölçülen değerleri 100, 110, 120, 110 ve 100 metredir.",
+        ],
+      ],
     },
   );
   add(
@@ -1298,12 +1824,12 @@
         "Elli metre yükselince eğim yüzde 50 olur. Yarım dik açıya varmak için daha fazla yükselmek gerekir.",
       ],
       [
-        "İkizkenar üçgeni gör",
+        "Yükselişten açıyı bul",
         "Yükseliş de 100 metreye ulaştığında dik kenarlar eşittir. Yüzde 100 eğimin açısı 45 derecedir.",
       ],
     ],
     (g, t) => {
-      const u = ease(t),
+      const u = ease(t) * (g.choice ? 0.5 : 1),
         origin = [176, 292],
         x = 421,
         y = 292 - 245 * u;
@@ -1322,11 +1848,27 @@
       caption(g, 594, 251, format((180 / Math.PI) * Math.atan(u)) + "°", a, 34);
       caption(g, 594, 291, "yatayla açı", muted, 18);
     },
+    {
+      label: "100 m yatayda son yükselme",
+      options: ["100 metre", "50 metre"],
+      results: [
+        "100 m yükselme ve 100 m yatay için eğim %100, açı 45° olur.",
+        "50 m yükselme ve 100 m yatay için eğim %50, açı yaklaşık 26,57° olur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Rampanın ucunu 100 m yatayda 50 m yükselt.",
+          "Açıyı bulmak için 0,5 oranının arktanjantını al.",
+        ],
+      ],
+    },
   );
   add(
     "baski-boyutunda-cizgi-olcek",
     "Harita kâğıdıyla birlikte büyüyen ölçü",
-    "Bir baskıyı büyütürken yolu ve ölçek çubuğunu birlikte taşı. Kâğıt üzerindeki santimetreler değişse de sahadaki mesafe sabit kalır.",
+    "Bir baskıyı büyütürken ölçek çubuğunu haritayla birlikte veya ayrı boyutlandır. Kâğıt üzerindeki santimetreler değişse de sahadaki mesafe sabit kalır.",
     [
       [
         "Kâğıdın iki izini bul",
@@ -1334,12 +1876,12 @@
       ],
       ["Kopyayı büyüt", "Yol ve çubuk aynı katsayıyla uzar. Çubuğu yol boyunca zihninde yerleştir."],
       [
-        "Oranı koru",
+        "Ölçeği denetle",
         "Başlangıçtaki 7 cm yol, 4 cm çubuğun 1,75 katıdır. Her büyütmede yol 3,5 kilometredir.",
       ],
     ],
     (g, t) => {
-      const scale = 0.72 + 0.46 * ease(t),
+      const scale = 1 + 0.18 * ease(t),
         X = (n) => 395 + n * scale,
         Y = (n) => 191 + n * scale;
       box(g, X(-249), Y(-125), 498 * scale, 249 * scale, "#25444a", muted);
@@ -1364,10 +1906,27 @@
       ].map(([xx, yy]) => [X(xx), Y(yy)]);
       g.path(pts, b, 5);
       pts.forEach(([x, y]) => circle(g, x, y, 4, b));
-      g.line(X(-175), Y(77), X(25), Y(77), p, 5);
-      for (let i = 0; i <= 4; i++) g.line(X(-175 + 50 * i), Y(68), X(-175 + 50 * i), Y(85), p, 2);
-      caption(g, X(-75), Y(109), "2 km", p, 19);
-      caption(g, 400, 367, "Güzergâh 3,5 km", b, 25);
+      const scaleX = g.choice ? (n) => 395 + n : X;
+      g.line(scaleX(-175), Y(77), scaleX(25), Y(77), p, 5);
+      for (let i = 0; i <= 4; i++) g.line(scaleX(-175 + 50 * i), Y(68), scaleX(-175 + 50 * i), Y(85), p, 2);
+      caption(g, scaleX(-75), Y(109), "2 km", p, 19);
+      caption(g, 400, 367, "Ölçekten okunan " + format(3.5 * (g.choice ? scale : 1)) + " km", b, 25);
+    },
+    {
+      label: "Çizgi ölçeği baskıda nasıl basılsın?",
+      options: ["Haritayla birlikte", "Ayrı, eski boyda"],
+      results: [
+        "Harita ve çizgi ölçek birlikte değişir. Güzergâh her baskıda 3,5 km okunur.",
+        "Ölçek eski boyda kalırken harita %18 büyüseydi okunan uzunluk 4,13 km olurdu. Gerçek güzergâh hâlâ 3,5 km’dir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Harita büyürken iki kilometrelik işareti eski fiziksel boyunda tut.",
+          "Artık aynı uzunluk için yanlış bir ölçek kullanılıyor. Okunan değerin neden arttığını izle.",
+        ],
+      ],
     },
   );
   add(
@@ -1438,12 +1997,12 @@
         "Eğim bu örnekte sabittir. Suyun her 10 metre yükselişi kıyıyı yatayda 50 metre doğuya taşır.",
       ],
       [
-        "Orta kotu bul",
+        "Seçtiğin kotu bul",
         "Çizgi 100 metreye ulaştığında kesişme batıdan 100 metre uzaktadır. Bu çıkarım iki ölçüm arasındaki doğrusal değişime dayanır.",
       ],
     ],
     (g, t) => {
-      const u = 0.5 * ease(t),
+      const u = (g.choice ? 0.75 : 0.5) * ease(t),
         x = 132 + 520 * u,
         y = 284 - 190 * u;
       g.path(
@@ -1482,6 +2041,22 @@
       caption(g, 399, 45, "Su kotu " + format(80 + 40 * u) + " m", blue, 24);
       caption(g, 500, 357, "Batıdan " + format(200 * u) + " m", a, 22);
     },
+    {
+      label: "Su yüzeyinin son kotu",
+      options: ["100 m", "110 m"],
+      results: [
+        "100 m kotu, 80 ile 120 m arasındaki doğrusal yamacın tam ortasında, batıdan 100 m ötede bulunur.",
+        "110 m kotu, toplam 40 m yükselmenin dörtte üçünü kapsar. Suyun yamaçla buluştuğu nokta batıdan 150 m uzaktadır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Su çizgisini 80’den 110 metreye yükselt.",
+          "Yükseklik farkının 30/40’ı, doğrusal modelde yatay yolun da dörtte üçüdür.",
+        ],
+      ],
+    },
   );
   add(
     "raster-hucrelerinde-kiyi-siniri",
@@ -1490,7 +2065,7 @@
     [
       ["Dört hücreyi tanı", "Karelerin her kenarı 10 metredir. Üst sıradaki kıyı her ara konumu alabilir."],
       [
-        "Yarı çizgisini geç",
+        "Seçilen eşiği geç",
         "Alt sıradaki bir kare, gerçek su alanı kendi alanının en az yarısına ulaştığında su sınıfına geçer.",
       ],
       [
@@ -1501,20 +2076,37 @@
     (g, t) => {
       const left = 186,
         w = 103,
+        threshold = g.choice ? 0.75 : 0.5,
         wet = 4 * ease(t);
       caption(g, 400, 44, "Sürekli kıyı", p);
-      caption(g, 400, 231, "Hücre çoğunluğu", p);
+      caption(g, 400, 231, g.choice ? "En az %75 su" : "En az %50 su", p);
       for (let i = 0; i < 4; i++) {
         const f = clamp(wet - i),
           x = left + i * w;
         box(g, x, 66, w, 98, "#504b40", muted);
         if (f > 0) g.rect(x, 66, f * w, 98, "#3c7997");
-        g.line(x + w / 2, 71, x + w / 2, 158, grid, 1);
-        box(g, x, 252, w, 78, f >= 0.5 ? "#3c7997" : "#504b40", muted);
-        caption(g, x + w / 2, 298, f >= 0.5 ? "su" : "kara", p, 18);
+        g.line(x + w * threshold, 71, x + w * threshold, 158, grid, 1);
+        box(g, x, 252, w, 78, f >= threshold ? "#3c7997" : "#504b40", muted);
+        caption(g, x + w / 2, 298, f >= threshold ? "su" : "kara", p, 18);
       }
       g.line(left + w * wet, 54, left + w * wet, 179, a, 4);
-      caption(g, 400, 373, Math.min(4, Math.floor(wet + 0.5)) * 100 + " m² su sınıfında", a, 24);
+      caption(g, 400, 373, Math.min(4, Math.floor(wet + 1 - threshold)) * 100 + " m² su sınıfında", a, 24);
+    },
+    {
+      label: "Bir hücrenin su sayılma payı",
+      options: ["En az yarısı", "En az dörtte üçü"],
+      results: [
+        "Su çizgisi bir hücrenin yarısına gelince alttaki sınıf hemen suya geçer.",
+        "Dörtte üç eşiği geçişi geciktirir. Yarıdan fazla su içeren bir hücre bu kuralla hâlâ kara sayılabilir.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Su çizgisini bir hücrenin yarısından öteye geçir. Sınıfı değiştirmek için bu kez %75 gerekir.",
+          "Hareketin sonunda bütün hücreler bütünüyle su doludur. Ara karelerdeki sınıf geçişlerini karşılaştır.",
+        ],
+      ],
     },
   );
   add(
@@ -1536,20 +2128,41 @@
       ],
     ],
     (g, t) => {
-      const x0 = 197,
+      const skew = g.choice ? 0 : 20,
+        x0 = 197,
         y0 = 275,
         rows = ease(part(t, 0, 0.46)),
         cols = ease(part(t, 0.48, 0.95));
-      for (let j = 0; j <= 5; j++) g.line(x0 + 20 * j, y0 - 31 * j, x0 + 200 + 20 * j, y0 - 31 * j, grid, 2);
-      for (let i = 0; i <= 5; i++) g.line(x0 + 40 * i, y0, x0 + 40 * i + 100, y0 - 155, grid, 2);
+      for (let j = 0; j <= 20; j++) {
+        const rowX = x0 + (skew * j) / 4,
+          rowY = y0 - (155 * j) / 20;
+        g.line(rowX, rowY, rowX + 200, rowY, grid, 1.5);
+      }
+      for (let i = 0; i <= 10; i++) g.line(x0 + 20 * i, y0, x0 + 20 * i + skew * 5, y0 - 155, grid, 1.5);
       g.line(x0, 71, x0, 312, muted, 1);
-      arrow(g, x0, y0, x0 + 100 * rows, y0 - 155 * rows, b);
-      if (cols > 0) arrow(g, x0 + 100, y0 - 155, x0 + 100 + 200 * cols, y0 - 155, a);
-      const xx = x0 + 100 * rows + 200 * cols,
+      arrow(g, x0, y0, x0 + skew * 5 * rows, y0 - 155 * rows, b);
+      if (cols > 0) arrow(g, x0 + skew * 5, y0 - 155, x0 + skew * 5 + 200 * cols, y0 - 155, a);
+      const xx = x0 + skew * 5 * rows + 200 * cols,
         yy = y0 - 155 * rows;
       circle(g, xx, yy, 8, p);
       g.line(xx, yy + 10, xx, 306, muted, 1);
-      caption(g, 400, 354, "Doğu koordinatı " + format(500 + 10 * rows + 20 * cols) + " m", p, 25);
+      caption(g, 400, 354, "Doğu koordinatı " + format(500 + (skew / 2) * rows + 20 * cols) + " m", p, 25);
+    },
+    {
+      label: "Satır yönündeki doğu bileşeni",
+      options: ["Satır başına +0,5 m", "Satır başına 0 m"],
+      results: [
+        "Yirmi satır 10 m, on sütun 20 m doğu farkı verir. Son koordinat 530 m’dir.",
+        "Satırlar tam kuzeye giderse yirmi satır doğu konumunu değiştirmez. On sütunla son koordinat 520 m olur.",
+      ],
+      captions: [
+        [],
+        [
+          "Satır oku tam kuzeye çevrildi. Gözlem başlangıçta doğu koordinatı 500 m olan düğümde.",
+          "Satırlarda ilerlerken doğu konumu sabit kalır.",
+          "On sütunda 20 m doğuya gidilir ve son koordinat 520 m olur.",
+        ],
+      ],
     },
   );
   add(
@@ -1572,7 +2185,8 @@
     ],
     (g, t) => {
       const u = ease(t),
-        phi = (Math.PI / 3) * u,
+        latitude = g.choice ? 45 : 60,
+        phi = ((Math.PI * latitude) / 180) * u,
         cx = 212,
         cy = 184,
         r = 111,
@@ -1591,13 +2205,29 @@
       const yy = cy - r * Math.sin(phi);
       g.line(cx - r * Math.cos(phi), yy, cx + r * Math.cos(phi), yy, b, 2);
       circle(g, cx, yy, 7, b);
-      caption(g, cx, 345, format(u * 60) + "° kuzey", b, 22);
+      caption(g, cx, 345, format(u * latitude) + "° kuzey", b, 22);
       arrow(g, 361, 184, 435, 184, muted);
       circle(g, 573, 184, 51 * k, "#24484d", a);
       circle(g, 573, 184, 51, null, muted);
       g.line(573, 184, 573 + 51 * k, 184, b, 3);
       circle(g, 573, 184, 4, p);
       caption(g, 573, 345, format(k * k) + " kat alan", a, 24);
+    },
+    {
+      label: "Mührün ulaşacağı enlem",
+      options: ["60° kuzey", "45° kuzey"],
+      results: [
+        "60° kuzeyde yerel uzunluk ölçeği 2, küçük dairenin haritadaki alan katsayısı 4’tür.",
+        "45° kuzeyde uzunluk ölçeği √2 olduğundan alan iki kat görünür.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Mührü 45. kuzey paraleline taşı.",
+          "Bu enlemde 1/cos²45° = 2 olur. Küçük bir yüzey parçasının gerçek alanı değişmez.",
+        ],
+      ],
     },
   );
   add(
@@ -1622,7 +2252,7 @@
         [260, 72],
         [345, 176],
         [253, 279],
-        [157, 233],
+        [157, g.choice ? 241 : 233],
       ];
       g.path(pts, grid, 3);
       const f = 5 * part(t, 0, 0.74),
@@ -1636,7 +2266,7 @@
       circle(g, 569, 193, 119, dark, muted);
       const z = ease(part(t, 0.55, 1)),
         x = 530 + 60 * z,
-        y = 242 - 80 * z;
+        y = 242 - (g.choice ? 0 : 80) * z;
       g.line(530, 242, x, 242, b, 3);
       g.line(x, 242, x, y, blue, 3);
       g.line(530, 242, x, y, a, 4);
@@ -1644,9 +2274,25 @@
       circle(g, x, y, 6, a);
       if (z > 0.65) {
         caption(g, 557, 268, "3 m", b, 17);
-        caption(g, 623, 212, "4 m", blue, 17);
+        caption(g, 623, 212, g.choice ? "0 m" : "4 m", blue, 17);
       }
-      caption(g, 574, 348, "Açıklık " + format(5 * z) + " m", a, 22);
+      caption(g, 574, 348, "Açıklık " + format((g.choice ? 3 : 5) * z) + " m", a, 22);
+    },
+    {
+      label: "Son noktada ölçülen kuzey farkı",
+      options: ["4 metre", "0 metre"],
+      results: [
+        "3 m doğu ve 4 m kuzey farkı birlikte 5 m açıklık verir.",
+        "Kuzey farkı sıfıra düşünce yalnız 3 m doğu açıklığı kalır.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Son kazığın başlangıçla kuzey koordinatı aynıdır. Büyüteçteki mavi düşey çizgi kapanır.",
+          "Kalan açıklığı yalnız doğu bileşeni belirler.",
+        ],
+      ],
     },
   );
   add(
@@ -1665,7 +2311,7 @@
       ],
     ],
     (g, t) => {
-      const k = 1 + 3 * ease(t),
+      const k = 1 + (g.choice ? 1 : 3) * ease(t),
         x = [91, 241, 350, 475, 588, 698],
         h = [0, 15, 10, 25, 20, 39],
         base = 279,
@@ -1691,6 +2337,22 @@
         a,
         22,
       );
+    },
+    {
+      label: "Çizimin son düşey büyütmesi",
+      options: ["4 kat", "2 kat"],
+      results: [
+        "%10’luk ilk yamaç dört kat düşey abartıyla yaklaşık 21,8° görünür.",
+        "İki kat düşey abartıda açı yaklaşık 11,31° görünür. Arazideki gerçek eğim yine %10’dur.",
+      ],
+      captions: [
+        [],
+        [
+          null,
+          "Yatay mesafeyi sabit bırakıp kot farklarını iki katına çıkar.",
+          "Çizimde ilk yamacın eğim oranı 0,2’dir. Bu, arazideki eğimin iki katıdır.",
+        ],
+      ],
     },
   );
   window.AcelyaScenes.register(scenes);
