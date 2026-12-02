@@ -17,7 +17,10 @@ body.app-page canvas.go-canvas{display:block;width:100%;height:auto;border:0;bor
 .go-sources{margin-top:22px;font-size:.85rem;line-height:1.9}.go-sources summary{cursor:pointer;color:var(--accent)}.go-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.go-grid{grid-template-columns:1fr}.go-panel{padding:16px}.go-tabs button{font-size:.76rem;padding:12px 6px}.go-stat strong{font-size:.98rem}.go-a22{aspect-ratio:1.5}.go-a16{aspect-ratio:1.15}.go-a20{aspect-ratio:1.35}.go-a13{aspect-ratio:1.05}.go-table{font-size:.74rem}.go-table td,.go-table th{padding:8px 7px}}
-</style></head><body class="app-page" data-page="altin-oran"><main class="app-content"><h1>Altın Oran: φ Sayısı, Sarmallar ve Yaprak Dizilimi</h1><p class="hint">Kesim noktasını sürükle, sürekli kesirleri karşılaştır, sarmalın büyüme katsayısını ve tohumların açısını değiştir. Her kartta ölçülen değer kuramın yanında durur: φ nerede gerçekten var, nerede yalnızca söyleniyor?</p>
+</style><script defer src="shared/visual/player.js"></script>
+<script defer src="shared/visual/sayisal-cizim.js"></script>
+<script defer src="shared/visual/sayisal-geometri.js"></script>
+</head><body class="app-page" data-page="altin-oran"><main class="app-content"><h1>Altın Oran: φ Sayısı, Sarmallar ve Yaprak Dizilimi</h1><p class="hint">Kesim noktasını sürükle, sürekli kesirleri karşılaştır, sarmalın büyüme katsayısını ve tohumların açısını değiştir. Her kartta ölçülen değer kuramın yanında durur: φ nerede gerçekten var, nerede yalnızca söyleniyor?</p>
 <div class="go-tabs" role="tablist" aria-label="Altın oran deneyleri"><button type="button" class="app-btn-ghost" id="tab-phi" role="tab" aria-controls="panel-phi" aria-selected="true" tabindex="0">01 · φ ve en irrasyonel sayı</button><button type="button" class="app-btn-ghost" id="tab-spiral" role="tab" aria-controls="panel-spiral" aria-selected="false" tabindex="-1">02 · Sarmallar</button><button type="button" class="app-btn-ghost" id="tab-leaf" role="tab" aria-controls="panel-leaf" aria-selected="false" tabindex="-1">03 · Yaprak dizilimi</button></div>
 
 <section id="panel-phi" role="tabpanel" aria-labelledby="tab-phi">

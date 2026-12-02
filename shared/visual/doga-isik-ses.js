@@ -1,0 +1,555 @@
+(() => {
+  "use strict";
+  const {
+    book,
+    tau,
+    mix,
+    phase,
+    clip,
+    wave,
+    seq,
+    fmt,
+    sea,
+    sun,
+    red,
+    sky,
+    pink,
+    white,
+    faint,
+    dim,
+    deep,
+    water,
+  } = window.DogaCizim;
+  const { add, publish } = book();
+  const sinc = (x) => (Math.abs(x) < 1e-5 ? 1 : Math.sin(x) / x);
+  function grating(p, x, holes) {
+    p.line(x, 57, x, 333, faint, 8);
+    for (const y of holes) {
+      p.line(x, y - 3, x, y + 3, deep, 10);
+      p.dot(x, y, 3, sun);
+    }
+  }
+  function fronts(p, x, y, t, spacing = 46, rmax = 330) {
+    p.c.save();
+    p.c.beginPath();
+    p.c.rect(x, 50, 740 - x, 280);
+    p.c.clip();
+    for (let r = (t * spacing) % spacing; r < rmax; r += spacing)
+      p.arc(x, y, r, -Math.PI / 2, Math.PI / 2, sky, 1.8);
+    p.c.restore();
+  }
+  add(
+    "dalga-superpozisyonu",
+    "İki atma birbirinin içinden geçer",
+    "Bir ipin iki ucundan gönderilen atmaların örtüştükleri anda ne bıraktığını karşılaştır.",
+    [
+      [
+        "İki atma yola çıkar",
+        "Turkuaz bileşen sağa, sarı bileşen sola gider. Alt sırada ipin net düşey konumu görülür.",
+      ],
+      [
+        "Örtüşme",
+        "İki yer değiştirme her noktada işaretleriyle toplanır. İkinci atmanın yönünü değiştirmek net tepeyi çukura karşı koyar.",
+      ],
+      ["Ayrılma", "Doğrusal ip modelinde iki atma örtüşmeden sonra ilk biçimleriyle yollarını sürdürür."],
+    ],
+    (p, t) => {
+      const sign = p.choice ? -1 : 1,
+        A = (x) => Math.exp(-((x - 160 - 480 * t) ** 2) / 1700),
+        B = (x) => sign * Math.exp(-((x - 640 + 480 * t) ** 2) / 1700);
+      for (const [y, col, fun] of [
+        [99, sea, A],
+        [192, sun, B],
+        [304, white, (x) => A(x) + B(x)],
+      ]) {
+        p.dash(90, y, 720, y);
+        p.trace((x) => [x, y - 36 * fun(x)], 84, 726, col, 4, 150);
+      }
+      p.text(55, 99, "A", 20, sea);
+      p.text(55, 192, "B", 20, sun);
+      p.text(53, 304, "A+B", 18, white);
+    },
+    { label: "İkinci atma", options: ["Tepe", "Çukur"] },
+  );
+  add(
+    "doppler-etkisi",
+    "Ses halkalarının arası kapanır",
+    "Sabit aralıklarla ses çıkaran hareketli bir kaynak çiz. Yayılmış bir halkanın merkezi, o sesin çıktığı yerde kalır.",
+    [
+      [
+        "Bir iz bırak",
+        "Her salım anında yeni bir cephe çizilir. Bütün cepheler ortama göre aynı hızla genişler.",
+      ],
+      [
+        "Kaynağı yürüt",
+        "Kaynak sağa ilerleyince sonraki halkanın merkezi biraz sağa kayar. Öndeki cepheler sıklaşır.",
+      ],
+      [
+        "Gözlemciyi yerleştir",
+        "Öndeki dinleyiciye daha sık, arkadakine daha seyrek cephe ulaşır. Kaynağın kendi ritmi değişmez.",
+      ],
+    ],
+    (p, t) => {
+      const time = 3 + 6 * t,
+        speed = p.choice ? 0 : 25,
+        cx = (n) => 214 + speed * n;
+      p.c.save();
+      p.c.beginPath();
+      p.c.rect(48, 57, 704, 268);
+      p.c.clip();
+      for (let j = 0; j <= Math.floor(time); j++) {
+        p.dot(cx(j), 195, (time - j) * 38, null, sky, 2);
+        p.dot(cx(j), 195, 2, faint);
+      }
+      p.c.restore();
+      p.glow(cx(time), 195, 12, sun);
+      p.text(124, 343, "Arka", 21, sky);
+      p.text(680, 343, "Ön", 21, sea);
+    },
+    { label: "Kaynağın hareketi", options: ["Sağa doğru", "Durgun"] },
+  );
+  add(
+    "duran-dalgalar",
+    "Kıpırdamayan düğümler",
+    "Aynı genlikte ve ters yönlerde ilerleyen iki dalga sabit uçlu telde bir titreşim deseni kurar.",
+    [
+      [
+        "Uçları sabitle",
+        "İpin uçlarında yer değiştirme sıfır olmak zorundadır. İçeride kaç yarım dalga sığdığını izle.",
+      ],
+      [
+        "Karnı büyüt",
+        "Karın noktalarında genlik en büyüktür. Komşu karınlar birbirine ters yönde hareket eder.",
+      ],
+      [
+        "Düğümü takip et",
+        "Tel bütünüyle düz görünürken de düğümlerin konumları aynıdır. Bir üst moda geçildiğinde iç düğüm sayısı artar.",
+      ],
+    ],
+    (p, t) => {
+      const n = p.choice ? 3 : 2,
+        L = 584,
+        x0 = 108;
+      for (const sign of [-1, 1])
+        p.trace((u) => [x0 + L * u, 188 + sign * 73 * Math.sin(n * Math.PI * u)], 0, 1, dim, 2);
+      p.trace(
+        (u) => [x0 + L * u, 188 + 73 * Math.sin(n * Math.PI * u) * Math.cos(tau * t * 1.4)],
+        0,
+        1,
+        sea,
+        5,
+        140,
+      );
+      for (let i = 0; i <= n; i++) {
+        const x = x0 + (L * i) / n;
+        p.dot(x, 188, 6, sun);
+        p.dash(x, 202, x, 250);
+      }
+      p.text(400, 310, n + " yarım dalga  ·  " + (n - 1) + " iç düğüm", 24, sun);
+    },
+    { label: "Telin modu", options: ["İkinci", "Üçüncü"] },
+  );
+  add(
+    "elektromanyetik-dalgalar-ve-polarizasyon",
+    "Bir tel ızgarada izdüşüm",
+    "Dalgayı önden gör. Elektrik alan okunun seçili geçiş eksenine düşen bileşeni geçirgenliği belirler.",
+    [
+      [
+        "Alan yönünü sabitle",
+        "Girişte elektrik alan tek bir doğrultuda salınır. Uzun turkuaz ok tepe genliğini gösterir.",
+      ],
+      [
+        "Ekseni çevir",
+        "Kısa sarı ok geçirgen eksen boyunca kalan izdüşümdür. Doksan derecede izdüşüm sıfıra iner.",
+      ],
+      [
+        "Işığı karşılaştır",
+        "İdeal kutuplayıcıdan geçen şiddet genliğin karesiyle değişir. Kırk beş derecede giriş şiddetinin yarısı geçer.",
+      ],
+    ],
+    (p, t) => {
+      const a = (t * Math.PI) / 2,
+        cx = 278,
+        cy = 205,
+        L = 112,
+        X = cx + L * Math.cos(a) ** 2,
+        Y = cy - L * Math.cos(a) * Math.sin(a);
+      p.dot(cx, cy, 132, deep, dim);
+      p.line(
+        cx - 132 * Math.cos(a),
+        cy + 132 * Math.sin(a),
+        cx + 132 * Math.cos(a),
+        cy - 132 * Math.sin(a),
+        faint,
+        3,
+      );
+      p.arrow(cx, cy, cx + L, cy, sea, 4);
+      p.dash(cx + L, cy, X, Y);
+      p.arrow(cx, cy, X, Y, sun, 6);
+      p.dot(576, 190, 49, deep, dim);
+      p.glow(576, 190, 41 * Math.abs(Math.cos(a)), sun);
+      p.labelPair(575, 286, "%" + fmt(100 * Math.cos(a) ** 2, 0), "Geçen şiddet", sun);
+    },
+  );
+  add(
+    "fourier-ses",
+    "Dönen okların ucundan ses çiz",
+    "Harmonikler temel frekansın tam katlarında döner. Düşey bileşenleri toplandığında tek bir ses biçimi elde edilir.",
+    [
+      ["İlk çember", "Birinci okun düşey izdüşümü saf sinüs verir. Bir çevrimde bir tam tur atar."],
+      [
+        "Tek harmonikleri ekle",
+        "Üçüncü ve beşinci harmonikler daha küçük yarıçapla daha hızlı döner. Her okun başlangıcı öncekinin ucudur.",
+      ],
+      [
+        "Ucu kâğıda taşı",
+        "Sonucun düşey konumu sağdaki eğriyi çizer. Daha çok tek harmonik, kare dalganın düz bölgelerini belirginleştirir.",
+      ],
+    ],
+    (p, t) => {
+      const ns = p.choice ? [1] : [1, 3, 5],
+        phi = tau * t,
+        cy = 192;
+      let x = 180,
+        y = cy;
+      for (const [i, n] of ns.entries()) {
+        const r = 70 / n;
+        p.dot(x, y, r, null, dim);
+        const X = x + r * Math.cos(n * phi),
+          Y = y - r * Math.sin(n * phi);
+        p.arrow(x, y, X, Y, [sea, sun, red][i], 3, 7);
+        x = X;
+        y = Y;
+      }
+      p.dot(x, y, 6, white);
+      p.dash(x, y, 357, y);
+      p.trace(
+        (u) => [357 + 346 * u, cy - ns.reduce((s, n) => s + (70 / n) * Math.sin(n * (phi - tau * u)), 0)],
+        0,
+        1,
+        sky,
+        3,
+        150,
+      );
+      p.dot(357, y, 5, white);
+      p.text(180, 321, "Dönen bileşenler", 20, faint);
+      p.text(534, 321, "Toplamın izi", 20, sky);
+    },
+    { label: "Harmonikler", options: ["1 + 3 + 5", "Yalnız temel ses"] },
+  );
+  add(
+    "ses-sentezleyici",
+    "Zarf aynı notayı başka söylettirir",
+    "Aynı perdede bir sesin başlangıcını, sürmesini ve sönmesini zaman içinde aç.",
+    [
+      [
+        "Tuşa dokun",
+        "Genlik sıfırdan yükselir. Hızlı ve yavaş başlangıç aynı perdeye farklı bir atak verir.",
+      ],
+      ["Sesi tut", "Taşıyıcı aynı sıklıkta salınır. Dıştaki zarf onun ulaşabileceği genliği sınırlar."],
+      [
+        "Tuşu bırak",
+        "Genlik sıfıra doğru iner. Dalgaların birbirine uzaklığı sabit kalırken duyulabilir büyüklük küçülür.",
+      ],
+    ],
+    (p, t) => {
+      const attack = p.choice ? 0.32 : 0.08,
+        env = (u) =>
+          u < attack
+            ? u / attack
+            : u < 0.48
+              ? 1 - (0.4 * (u - attack)) / (0.48 - attack)
+              : u < 0.7
+                ? 0.6
+                : 0.6 * (1 - (u - 0.7) / 0.3);
+      const xx = (u) => 87 + 633 * u;
+      for (const s of [-1, 1]) p.trace((u) => [xx(u), 198 + s * 84 * env(u)], 0, 1, dim, 2);
+      p.trace((u) => [xx(u), 198 - 84 * env(u) * wave(16 * u)], 0, t, sea, 3, Math.ceil(450 * t) + 1);
+      p.line(xx(t), 85, xx(t), 306, sun, 2);
+      p.text(126, 335, "Atak", 20, sun);
+      p.text(450, 335, "Sürdürme", 20, sea);
+      p.text(663, 335, "Sönme", 20, faint);
+    },
+    { label: "Başlangıç", options: ["Keskin", "Yumuşak"] },
+  );
+  add(
+    "klasik-girisim",
+    "İki kaynaktan bir ışık izi",
+    "Bir ekran noktasına iki yarıktan gelen dalgaların yol farkını izle. Işığın güçlü ve zayıf bölgeleri yer değiştirir.",
+    [
+      [
+        "Ortadaki nokta",
+        "Eş fazlı iki kaynağın ekran ortasına yolları eşittir. İki dalga orada birlikte güçlenir.",
+      ],
+      [
+        "Ekranı tara",
+        "Noktayı sağdaki ekran boyunca kaydır. Yollar arasındaki fark her adımda yeniden hesaplanır.",
+      ],
+      [
+        "Saçakları oku",
+        "Yol farkı tam dalga boyu olduğunda parlak, yarım dalga boyunun tek katında karanlık saçak oluşur.",
+      ],
+    ],
+    (p, t) => {
+      const x = 169,
+        ys = [151, 232],
+        X = 662,
+        Y = 196 - 116 * Math.sin(Math.PI * t * 1.5),
+        lambda = 17;
+      const I = (y) =>
+        Math.cos((Math.PI * (Math.hypot(X - x, y - ys[0]) - Math.hypot(X - x, y - ys[1]))) / lambda) ** 2;
+      grating(p, x, ys);
+      for (const y of ys) {
+        fronts(p, x, y, 2 * t, 45, 210);
+        p.line(x, y, X, Y, y === ys[0] ? sea : sun, 2);
+      }
+      for (let y = 54; y < 332; y += 2) {
+        const k = I(y);
+        p.box(
+          X + 8,
+          y,
+          26,
+          2,
+          `rgb(${35 + Math.round(208 * k)} ${51 + Math.round(157 * k)} ${58 + Math.round(43 * k)})`,
+          null,
+          0,
+        );
+      }
+      p.dot(X, Y, 7, white);
+      p.text(417, 353, "Bağıl şiddet  " + fmt(I(Y), 2), 22, sun);
+    },
+  );
+  add(
+    "kirinim-izgarasi",
+    "Çok sayıda yarık bir yön seçer",
+    "Ardışık yarıklardan bir gözlem yönüne giden ışığın fazlarını, uç uca eklenen küçük oklarla izle.",
+    [
+      [
+        "Diziyi tanı",
+        "Yarıklar eşit aralıklıdır. Uzak alanda komşu yarıklardan gelen ışınların yol farkı aynıdır.",
+      ],
+      [
+        "Fazları ekle",
+        "Sağdaki zincirde her ok bir yarığın katkısıdır. Eğik yönde komşu oklar arasında sabit bir açı oluşur.",
+      ],
+      [
+        "Ana maksimumu bul",
+        "Oklar yeniden aynı yönde olduğunda toplam uzundur. Kapalı bir çokgen yaptıklarında katkılar birbirini söndürür.",
+      ],
+    ],
+    (p, t) => {
+      const N = p.choice ? 3 : 6,
+        delta = tau * t;
+      grating(
+        p,
+        174,
+        seq(N).map((i) => 104 + (183 * i) / (N - 1)),
+      );
+      for (let i = 0; i < N; i++) {
+        const y = 104 + (183 * i) / (N - 1);
+        p.arrow(180, y, 330, y - 65 * t, sky, 2, 7);
+      }
+      let x = 452,
+        y = 212;
+      const X = x,
+        Y = y;
+      for (let i = 0; i < N; i++) {
+        const a = i * delta,
+          x2 = x + 34 * Math.cos(a),
+          y2 = y - 34 * Math.sin(a);
+        p.arrow(x, y, x2, y2, i % 2 ? sea : sun, 3, 7);
+        x = x2;
+        y = y2;
+      }
+      p.dash(X, Y + 9, x, y + 9, white);
+      p.text(523, 303, "Faz farkı " + fmt(360 * t, 0) + "°", 21, white);
+    },
+    { label: "Yarık sayısı", options: ["Altı", "Üç"] },
+  );
+  add(
+    "kirinim-ve-cozunurluk",
+    "İki yıldız bir açıklıktan geçer",
+    "İki noktasal kaynağın açısal uzaklığı sabit. Teleskobun açıklığı değiştikçe ışık lekelerinin ayrılmasına bak.",
+    [
+      [
+        "İki kaynağı ayır",
+        "Soldaki iki nokta gökteki kaynakları temsil eder. Sağda her birinin görüntüsü sonlu genişliktedir.",
+      ],
+      ["Açıklığı büyüt", "Gösterimde açıklık büyüdükçe kırınım lekeleri daralır. İki merkez sabit kalır."],
+      [
+        "Ortadaki çukuru gör",
+        "Çakışan iki parlaklığın arasındaki çukur belirginleşir. Şema ideal noktaları ve tek boyutta bir kesiti kullanır.",
+      ],
+    ],
+    (p, t) => {
+      const w = 44 - 28 * t;
+      p.glow(99, 163, 8, sun);
+      p.glow(99, 225, 8, sky);
+      p.line(205, 74, 205, 181 - 41 * t, faint, 7);
+      p.line(205, 211 + 41 * t, 205, 318, faint, 7);
+      p.arrow(235, 197, 307, 197, faint);
+      for (const [x, col] of [
+        [486, sun],
+        [555, sky],
+      ]) {
+        p.c.save();
+        p.c.globalCompositeOperation = "screen";
+        for (let i = 8; i > 0; i--)
+          p.dot(
+            x,
+            149,
+            i * w * 0.19,
+            col +
+              Math.round(30 + 110 * (1 - i / 8))
+                .toString(16)
+                .padStart(2, "0"),
+          );
+        p.c.restore();
+      }
+      p.trace(
+        (x) => [x, 309 - 65 * (sinc((x - 486) / w) ** 2 + sinc((x - 555) / w) ** 2)],
+        340,
+        705,
+        sea,
+        3,
+        180,
+      );
+      p.text(527, 343, "Birleşik şiddet kesiti", 19, faint);
+    },
+  );
+  add(
+    "mercek-isinlari",
+    "Işınların yeniden buluştuğu yer",
+    "İnce yakınsak merceğin önündeki cismi odak dışından yaklaştır. İki özel ışının kesiştiği yer görüntüyü verir.",
+    [
+      [
+        "Paralel ışını kur",
+        "Cismin ucundan ana eksene paralel giden ışın, mercekten sonra sağ odağa yönelir.",
+      ],
+      [
+        "Merkez ışınını ekle",
+        "Optik merkezden geçen ışın ince mercek yaklaşımında yoluna doğrultu değiştirmeden devam eder.",
+      ],
+      [
+        "Görüntüyü taşı",
+        "Cisim odak ile iki odak uzaklığı arasına geldiğinde sağdaki gerçek görüntü ters ve büyüktür.",
+      ],
+    ],
+    (p, t) => {
+      const cx = 373,
+        cy = 192,
+        f = 91,
+        u = 237 - 91 * t,
+        v = (f * u) / (u - f),
+        x = cx - u,
+        X = cx + v,
+        h = 53,
+        H = (h * v) / u;
+      p.line(53, cy, 747, cy, dim);
+      p.ellipse(cx, cy, 13, 107, "#28536b", sky);
+      for (const d of [-f, f]) {
+        p.dot(cx + d, cy, 4, sun);
+        p.text(cx + d, cy + 25, "F", 17, sun);
+      }
+      p.arrow(x, cy, x, cy - h, sea, 5);
+      p.line(x, cy - h, cx, cy - h, sea, 2);
+      p.line(cx, cy - h, X, cy + H, sea, 2);
+      p.line(x, cy - h, X, cy + H, sun, 2);
+      p.arrow(X, cy, X, cy + H, red, 5);
+      p.text(x, 321, "Cisim", 21, sea);
+      p.text(X, 321, "Görüntü", 21, red);
+    },
+  );
+  add(
+    "optik-yansima-kirilma",
+    "Suya geçen ışığın yönü",
+    "Havadan suya gelen bir ışınla birlikte ilerle. Hem geliş hem kırılma açısını yüzeyin normalinden ölç.",
+    [
+      ["Bir normal çiz", "Kesikli doğru yüzeye diktir. Geliş açısı ışın ile bu doğru arasındadır."],
+      [
+        "Sınırda yollar ayrılır",
+        "Bir bölüm yansır. Suya geçen ışın daha yavaş yayıldığı için normale yaklaşır.",
+      ],
+      [
+        "Açıları karşılaştır",
+        "Geliş açısını artırdığında kırılma açısı da büyür. Suyun kırılma indisi daha büyük olduğu sürece kırılma açısı daha küçüktür.",
+      ],
+    ],
+    (p, t) => {
+      const cx = 395,
+        cy = 192,
+        a = 0.19 + 0.89 * t,
+        b = Math.asin(Math.sin(a) / 1.33),
+        r = 145;
+      p.box(57, cy, 686, 138, water, null, 0);
+      p.line(57, cy, 743, cy, sea, 3);
+      p.dash(cx, 48, cx, 331, white);
+      p.arrow(cx - r * Math.sin(a), cy - r * Math.cos(a), cx, cy, sun, 4);
+      p.arrow(cx, cy, cx + r * Math.sin(a), cy - r * Math.cos(a), faint, 2);
+      p.arrow(cx, cy, cx + r * Math.sin(b), cy + r * Math.cos(b), sky, 4);
+      p.text(131, 110, "Hava", 23, sun);
+      p.text(130, 270, "Su", 23, sky);
+      p.text(590, 285, fmt((b * 360) / tau, 0) + "°", 22, white);
+    },
+  );
+  add(
+    "renk-teorisi",
+    "Işıklar üst üste düşerken",
+    "Ekrana kırmızı, yeşil ve mavi üç ışık gönder. Renklerin toplandığı bölgeler kaynaklara yaklaşırken büyür.",
+    [
+      ["Üç ayrı demet", "Koyu ekrandaki her kaynak yalnız bir renk kanalı taşır."],
+      [
+        "İkişerli kesişim",
+        "Kırmızı ve yeşil kanallar birlikte sarı, yeşil ve mavi birlikte camgöbeği, kırmızı ve mavi birlikte macenta oluşturur.",
+      ],
+      [
+        "Beyaz merkez",
+        "Üç kanal eşit ve tam etkin olduğunda ortak bölge beyaza yaklaşır. Bu sahne ışığın toplamsal renk modelidir.",
+      ],
+    ],
+    (p, t) => {
+      const d = 129 - 93 * t;
+      p.c.save();
+      p.c.globalCompositeOperation = "lighter";
+      for (const [i, col] of ["#f00000", "#00e700", "#0000ff"].entries()) {
+        const a = (tau * i) / 3 - Math.PI / 2;
+        p.dot(400 + d * Math.cos(a), 203 + d * Math.sin(a), 83, col);
+      }
+      p.c.restore();
+      p.text(400, 351, "RGB ışık karışımı", 21, faint);
+    },
+  );
+  add(
+    "sicim-teorisi",
+    "Bir boyut uzaktan kaybolur",
+    "Silindirin çevresinde dolanan izi uzaktan ve yakından karşılaştır. Bu geometrik benzetme ek boyut fikrini örnekler.",
+    [
+      [
+        "Silindiri izle",
+        "Bir nokta tüp boyunca ilerlerken çevresinde de dolaşabilir. Bu iki hareket farklı yönlerdedir.",
+      ],
+      ["Ölçeği küçült", "Tüpün çevresi görüntü ölçeğine göre küçülür. Dolanan yol eksene yakın görünür."],
+      [
+        "Modelin sınırı",
+        "İnce tüp büyük ölçekte çizgi gibi algılanır. Bu çizim doğada ek boyut bulunduğuna ilişkin bir gözlem değildir.",
+      ],
+    ],
+    (p, t) => {
+      const r = 76 - 69 * t;
+      for (const s of [-1, 1]) p.line(132, 196 + s * r, 662, 196 + s * r, dim, 3);
+      p.ellipse(132, 196, r * 0.35, r, deep, sky);
+      p.ellipse(662, 196, r * 0.35, r, null, sky);
+      p.trace(
+        (u) => [132 + 530 * u + Math.cos(tau * 5 * u) * r * 0.35, 196 + r * Math.sin(tau * 5 * u)],
+        0,
+        1,
+        sea,
+        3,
+        240,
+      );
+      p.dot(132 + 530 * t + Math.cos(tau * 5 * t) * r * 0.35, 196 + r * Math.sin(tau * 5 * t), 7, sun);
+      p.text(401, 318, "Tüp boyunca yol  ·  Çevresinde dolanma", 21, faint);
+    },
+  );
+  publish();
+})();

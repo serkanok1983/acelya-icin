@@ -530,6 +530,7 @@ window.AcelyaTouch = (function () {
       <a class="app-home" href="index.html" aria-label="Ana sayfaya dön">← <span class="app-home-label">Ana sayfa</span></a>
       <span class="app-topbar-title">${title}</span>
       <div class="app-topbar-actions">
+        ${isGame && document.getElementById("gorsel-anlatim") ? '<a class="app-scene-link" href="#gorsel-anlatim">Görsel anlatım</a>' : ""}
         ${isGame ? '<button type="button" class="app-btn-icon" id="appPauseBtn" title="Oyunu duraklat (P)" aria-label="Oyunu duraklat">⏯️</button>' : ""}
         ${isGame ? '<button type="button" class="app-btn-icon" id="appSoundBtn" title="Oyun sesini kapat" aria-label="Oyun sesini kapat">🔊</button>' : ""}
         <button type="button" class="app-btn-theme" id="appThemeBtn" title="Tema değiştir" aria-label="Temayı değiştir">${themeIcon}</button>
@@ -911,6 +912,8 @@ window.AcelyaTouch = (function () {
       }
     }
 
+    const scene = document.getElementById("gorsel-anlatim");
+    if (scene) makeLink("Görsel anlatım").href = "#gorsel-anlatim";
     const digestLink = makeLink("Keşif Defteri");
     digestLink.href = "#kesif-defteri";
     digestLink.hidden = true;
@@ -928,7 +931,7 @@ window.AcelyaTouch = (function () {
         nextLink.setAttribute("aria-label", `${nextLink.textContent} · ${next.title}`);
         nextLink.title = next.title;
       }
-      nav.hidden = !workshop && digestLink.hidden && nextLink.hidden;
+      nav.hidden = !workshop && !scene && digestLink.hidden && nextLink.hidden;
     }
     refresh();
 

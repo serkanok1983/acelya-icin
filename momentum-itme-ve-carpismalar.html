@@ -15,7 +15,10 @@ body.app-page canvas.mo-canvas{display:block;width:100%;height:auto;aspect-ratio
 .mo-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.mo-sources summary{cursor:pointer;color:var(--accent)}.mo-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}kbd{border:1px solid var(--border);border-radius:4px;padding:0 5px;font:inherit;font-size:.8rem}
 @media(max-width:760px){.mo-grid,.mo-bottom{grid-template-columns:1fr}.mo-panel{padding:16px}.mo-tabs button{font-size:.76rem;padding:12px 6px}.mo-stat strong{font-size:.9rem}body.app-page canvas.mo-canvas{aspect-ratio:1.3}body.app-page canvas.mo-chart{aspect-ratio:1.6}}
-</style></head>
+</style><script defer src="shared/visual/player.js"></script>
+<script defer src="shared/visual/doga-cizim.js"></script>
+<script defer src="shared/visual/doga-mekanik.js"></script>
+</head>
 <body class="app-page" data-page="momentum-itme-ve-carpismalar"><main class="app-content"><h1>Momentum, İtme ve Çarpışmalar: Kuvvetin Zamandaki İzi</h1><p class="hint">Bir çarpışmayı ağır çekimde izle, kuvvet–zaman eğrisinin altındaki alanı ölç; arabaları ve diskleri çarpıştırıp neyin korunduğunu, neyin kaybolduğunu say; bir roketi yakıtını geriye fırlatarak hızlandır. Her deneyde simülasyondan ölçülen değer, kuramın verdiği değerin yanında durur.</p>
 <div class="mo-tabs" role="tablist" aria-label="Momentum deneyleri"><button type="button" class="app-btn-ghost" id="tab-pulse" role="tab" aria-controls="panel-pulse" aria-selected="true" tabindex="0">01 · İtme ve momentum (F–t alanı)</button><button type="button" class="app-btn-ghost" id="tab-c1d" role="tab" aria-controls="panel-c1d" aria-selected="false" tabindex="-1">02 · 1-B çarpışmalar</button><button type="button" class="app-btn-ghost" id="tab-c2d" role="tab" aria-controls="panel-c2d" aria-selected="false" tabindex="-1">03 · 2-B çarpışma ve kütle merkezi</button><button type="button" class="app-btn-ghost" id="tab-rocket" role="tab" aria-controls="panel-rocket" aria-selected="false" tabindex="-1">04 · Roket denklemi</button></div>
 

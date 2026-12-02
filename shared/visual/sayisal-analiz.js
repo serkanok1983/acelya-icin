@@ -1,0 +1,488 @@
+// Türev, integral ve yaklaşımı birbirinden farklı geometrik deneylerle oku.
+(() => {
+  const { C, U, part, clamp, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
+    window.AcelyaSayisal;
+  const b = {},
+    pi = Math.PI;
+  define(
+    b,
+    "cok-degiskenli-kalkulus",
+    "Bir tepenin en dik çıkışını pusulayla ara",
+    "Eşyükselti haritasında bir gözlemci duruyor. Dönen okun ucundaki küçük adım en çok hangi yönde yükseklik kazandıracak?",
+    [
+      [
+        "Halkaları oku",
+        "Her elips aynı yükseklikteki noktaları birleştirir. Gözlemci tepenin merkezinin sağında, yatay eksen üzerinde duruyor.",
+      ],
+      [
+        "Yönü tara",
+        "Gözlemcinin yerini koruyup birim yön okunu döndür. Sağdaki gösterge seçilen yöndeki anlık yükseklik artışını verir.",
+      ],
+      [
+        "En diki bul",
+        "En hızlı yükseliş yerel eşyükselti çizgisine diktir. Bu örnekte sola bakar. Çizgiye teğet yönde ilk andaki yükseklik değişimi sıfırdır.",
+      ],
+    ],
+    (g, t) => {
+      const cx = 294,
+        cy = 187,
+        px = cx + 83,
+        a = U * t;
+      for (let i = 1; i <= 6; i++) {
+        g.ctx.beginPath();
+        g.ctx.ellipse(cx, cy, 29 * i, 19 * i, 0, 0, U);
+        g.ctx.strokeStyle = i === 3 ? C.ice : C.grid;
+        g.ctx.lineWidth = i === 3 ? 2.5 : 1.5;
+        g.ctx.stroke();
+      }
+      token(g, cx, cy, C.sun, 5);
+      token(g, px, cy, C.white, 6);
+      arrow(g, px, cy, px + 62 * Math.cos(a), cy - 62 * Math.sin(a), C.sun, 4);
+      g.line(509, 192, 725, 192, C.grid, 2);
+      const v = -Math.cos(a);
+      arrow(g, 616, 192, 616 + 89 * v, 192, v < 0 ? C.red : C.ice, 5);
+      ink(g, 616, 244, "Eğim / en dik eğim", 16, C.dim);
+      ink(g, 616, 158, F(v, 2), 26);
+      note(g, "Yön açısı · " + F(t * 360, 0) + "°", "Eşyükseltiye dik yönü ara");
+    },
+  );
+  define(
+    b,
+    "diferansiyel-denklemler",
+    "Bir yön alanında yolu küçük adımlarla ör",
+    "Yamaçtaki her işaret bir sonraki anın eğimini veriyor. Kalem, y′ = y kuralını kısa doğru parçalarıyla izliyor.",
+    [
+      [
+        "Alanı incele",
+        "Aynı yükseklikteki çizgilerin eğimi aynı. y büyüdükçe kısa çizgiler dikleşir. Başlangıç noktası (0, 1).",
+      ],
+      [
+        "Yerel oku izle",
+        "Euler adımında son noktadaki eğim bütün küçük aralıkta sabit alınır. Sonra yeni konumda eğim yeniden okunur.",
+      ],
+      [
+        "Adımı yarıya indir",
+        "Altın eğri gerçek çözüm eˣ. Aynı aralığı daha sık bölünce kırık çizginin sağ ucu eğriye yaklaşır.",
+      ],
+    ],
+    (g, t) => {
+      const n = g.choice ? 8 : 4,
+        X = (x) => 98 + x * 559,
+        Y = (y) => 321 - y * 90;
+      for (let i = 0; i <= 12; i++)
+        for (let j = 1; j <= 7; j++) {
+          const x = i / 12,
+            y = j * 0.4,
+            slope = (90 * y) / 559,
+            dx = 12 / Math.sqrt(1 + slope * slope);
+          g.line(X(x) - dx, Y(y) + dx * slope, X(x) + dx, Y(y) - dx * slope, C.grid, 1);
+        }
+      pathFn(g, (u) => [X(u), Y(Math.exp(u))], 0, 1, C.sun, 3);
+      const p = [[X(0), Y(1)]];
+      let y = 1;
+      for (let i = 0; i < n; i++) {
+        const k = clamp(t * n - i);
+        if (k === 0) break;
+        const next = y * (1 + 1 / n);
+        p.push([X((i + k) / n), Y(L(y, next, k))]);
+        token(g, ...p.at(-1), C.ice, 4);
+        y = next;
+      }
+      g.path(p, C.ice, 3);
+      note(g, "y′ = y    y(0) = 1", "Adım · 1/" + n);
+    },
+    ["[0, 1] aralığı", "4 adım", "8 adım"],
+  );
+  define(
+    b,
+    "fonksiyon-grafigi",
+    "Aynı tepede hangi girdi duruyor?",
+    "Bir parabolün üzerine işaretli bir etiket yapıştır. f(x−a) yazıldığında etiketin neden sağa taşındığını girdileri okuyarak gör.",
+    [
+      [
+        "Bir girdiyi seç",
+        "f(x) = x² üzerinde 1 girdisi, 1 yüksekliğine çıkar. Başlangıç eğrisi ince iz halinde kalacak.",
+      ],
+      [
+        "Girdiyi geri al",
+        "Yeni makine içine x − a değerini gönderir. Aynı çıktıyı bulmak için dışarıdaki girişin 1 + a olması gerekir.",
+      ],
+      [
+        "Şekli birlikte taşı",
+        "Tepe, işaretli nokta ve diğer bütün noktalar aynı yatay uzaklığı gider. Yükseklikleri korunur.",
+      ],
+    ],
+    (g, t) => {
+      const a = (g.choice ? -2 : 2) * t,
+        X = (v) => 390 + 76 * v,
+        Y = (v) => 279 - 33 * v,
+        point = (v) => [X(v + a), Y(v * v)];
+      axis(g, 73, 279, 661, 221);
+      pathFn(g, (v) => [X(v), Y(v * v)], -2.55, 2.55, C.grid, 2);
+      pathFn(g, point, -2.55, 2.55, C.ice, 3);
+      arrow(g, X(1), Y(1), X(1 + a), Y(1), C.sun, 3);
+      token(g, ...point(1), C.sun, 8);
+      dash(g, ...point(1), X(1 + a), 279);
+      ink(g, X(1 + a), 309, F(1 + a), 18);
+      note(g, "Seçilen noktanın yüksekliği · 1", "Kayma · " + F(a));
+    },
+    ["Son kayma", "Sağa 2", "Sola 2"],
+  );
+  define(
+    b,
+    "integral",
+    "Yol şeridini hızdan örmek",
+    "Bir araç ilk iki saniyede düzenli hızlanıyor. Üstte her anda aldığı yol, altta hız eğrisinin taranan alanıyla aynı hızda büyür.",
+    [
+      ["Başlangıcı yerleştir", "Araç dururken hız sıfırdır. Bu örnekte t saniyedeki hız 2t metre/saniye."],
+      [
+        "Dilimleri biriktir",
+        "Zaman ilerledikçe hız grafiğinin altında yeni bir ince dilim açılır. Bir dilimin alanı yaklaşık hız çarpı kısa zaman aralığıdır.",
+      ],
+      [
+        "Yolu ölç",
+        "İki saniyelik alan, tabanı 2 ve yüksekliği 4 olan bir üçgendir. Dört metrelik yolun nereden geldiğini cetvel üzerinde bul.",
+      ],
+    ],
+    (g, t) => {
+      const time = t * 2,
+        d = time * time;
+      g.line(105, 102, 683, 102, C.grid, 3);
+      for (let i = 0; i < 5; i++) {
+        const x = 105 + 142 * i;
+        g.line(x, 94, x, 110, C.dim, 2);
+        ink(g, x, 134, i + " m", 16, C.dim);
+      }
+      const x = 105 + 142 * d;
+      g.rect(x - 15, 72, 30, 17, C.sun);
+      g.circle(x - 9, 91, 4, C.white);
+      g.circle(x + 9, 91, 4, C.white);
+      const x0 = 139,
+        y0 = 300,
+        X = x0 + time * 238,
+        Y = y0 - time * 55;
+      axis(g, x0, y0, 506, 126);
+      g.line(x0, y0, x0 + 476, 190, C.dim, 2);
+      g.path(
+        [
+          [x0, y0],
+          [X, Y],
+          [X, y0],
+        ],
+        C.ice,
+        2,
+        "#74dccc55",
+        true,
+      );
+      ink(g, 652, 285, "t", 19);
+      ink(g, 116, 181, "v", 19);
+      note(g, "Zaman · " + F(time, 2) + " s", "Yol · " + F(d, 2) + " m");
+    },
+  );
+  define(
+    b,
+    "limit-ve-sureklilik",
+    "Bir aralığı daraltınca delik kaybolur mu?",
+    "Bir fonksiyon 2’nin yakınında x + 1 gibi davranıyor. Tam 2’deki değeri başkadır. Limitin neden yine 3 olduğunu bantlarla izle.",
+    [
+      [
+        "Deliği gör",
+        "Doğrunun (2, 3) noktasındaki boş halka, bu değerin kullanılmadığını gösterir. Altın nokta f(2) = 1’i işaretler.",
+      ],
+      [
+        "Girdi bandını seç",
+        "2 çevresindeki girdiler, 3 çevresindeki çıktı bandına düşüyor. İki bandın genişliği birlikte daralır.",
+      ],
+      [
+        "Merkezi dışarıda tut",
+        "x tam 2 olmadığı sürece |f(x)−3| = |x−2|. İstenen çıktı toleransı ne kadar küçükse aynı büyüklükte girdi toleransı yeterlidir.",
+      ],
+    ],
+    (g, t) => {
+      const X = (v) => 105 + 131 * v,
+        Y = (v) => 318 - 53 * v,
+        d = L(1.2, 0.12, t);
+      g.rect(X(2 - d), 62, 262 * d, 253, "#75ded02b");
+      g.rect(89, Y(3 + d), 561, 106 * d, "#ffc46d28");
+      axis(g, 105, 318, 553, 259);
+      g.line(X(0), Y(1), X(4), Y(5), C.ice, 3);
+      g.circle(X(2), Y(3), 8, C.night, C.ice, 3);
+      token(g, X(2), Y(1), C.sun, 7);
+      ink(g, X(2) + 22, Y(1) + 7, "f(2) = 1", 17, C.sun, "left");
+      note(g, "Merkez dışındaki yakın değerler", "ε = δ = " + F(d, 2));
+    },
+  );
+  define(
+    b,
+    "optimizasyon-ve-gradyan-inisi",
+    "Bir vadide adım fazla uzun olursa",
+    "Bir boncuğu f(x) = x² çanağına bırak. Her yeni durak o andaki eğime göre belirlenir. Aynı başlangıçtan iki adım büyüklüğünü sınayabilirsin.",
+    [
+      ["Eğimi oku", "Başlangıç x = 2’de sağ yamacın eğimi pozitiftir. İniş yönü sola gider."],
+      [
+        "Yeni durağa geç",
+        "x değerinden adım büyüklüğü ile 2x’in çarpımını çıkar. Büyük adım vadi tabanını aşabilir.",
+      ],
+      [
+        "Uçları karşılaştır",
+        "0,2 seçilince her durak merkeze yaklaşır. 0,9’da da yaklaşma vardır ama işaret değişir ve boncuk iki yamaç arasında salınır.",
+      ],
+    ],
+    (g, t) => {
+      const alpha = g.choice ? 0.9 : 0.2,
+        P = (x) => [392 + 113 * x, 292 - 47 * x * x];
+      pathFn(g, P, -2.2, 2.2, C.grid, 3);
+      const vals = Array.from({ length: 9 }, (_, i) => 2 * (1 - 2 * alpha) ** i),
+        u = t * 8,
+        j = Math.min(7, Math.floor(u));
+      for (let i = 0; i <= j; i++) {
+        const f = clamp(u - i),
+          a = P(vals[i]),
+          b = P(vals[i + 1]);
+        g.line(...a, L(a[0], b[0], f), L(a[1], b[1], f), C.ice, 2);
+        token(g, ...a, C.sky, 4);
+      }
+      token(g, ...P(L(vals[j], vals[j + 1], u - j)), C.sun, 8);
+      ink(g, 392, 323, "x = 0", 18, C.dim);
+      note(g, "xₙ₊₁ = (1 − 2α)xₙ", "Adım · " + F(alpha));
+    },
+    ["Adım büyüklüğü α", "0,2", "0,9"],
+  );
+  define(
+    b,
+    "pi-yaklasimi",
+    "Bir çemberi iki çokgen arasında sıkıştır",
+    "Bir kasnak etrafına iki düzgün çokgen yerleştir. Birinin kenarları içeride kalır, ötekinin kenarları çembere dışarıdan dokunur.",
+    [
+      [
+        "İki sınırı kur",
+        "İçteki yay kirişten uzun, dıştaki teğet yolu yaydan uzundur. Çokgen çevreleri çemberin çevresini iki yandan sınırlar.",
+      ],
+      [
+        "Kenarları ikiye böl",
+        "Yeni çokgen daha çok doğru parçası kullanır. Turkuaz iç sınır yaya doğru genişlerken altın dış sınır daralır.",
+      ],
+      [
+        "Aralığı oku",
+        "Yarıçapı bir olan çemberde yarım çevre π’dir. İç ve dış çokgenlerin yarım çevreleri ekrandaki sayısal aralığı verir.",
+      ],
+    ],
+    (g, t) => {
+      const n = 6 * 2 ** Math.min(4, Math.floor(t * 4.999)),
+        r = 123,
+        x = 288,
+        y = 193;
+      g.circle(x, y, r, null, C.white, 2);
+      for (const [off, R, color] of [
+        [0, r, C.ice],
+        [0.5, r / Math.cos(pi / n), C.sun],
+      ]) {
+        const pts = Array.from({ length: n }, (_, i) => [
+          x + R * Math.cos((U * (i + off)) / n),
+          y + R * Math.sin((U * (i + off)) / n),
+        ]);
+        g.path(pts, color, 2, null, true);
+      }
+      ink(g, 592, 136, F(n * Math.sin(pi / n), 6), 25, C.ice);
+      ink(g, 592, 188, "<  π  <", 23);
+      ink(g, 592, 240, F(n * Math.tan(pi / n), 6), 25, C.sun);
+      note(g, "Yarıçap · 1", "Her çokgende " + n + " kenar");
+    },
+  );
+  define(
+    b,
+    "riemann-toplamlari",
+    "Merdiven hangi tarafta alan bırakıyor?",
+    "Sürekli yükselen x² eğrisinin altına basamaklar döşe. Her basamağın yüksekliğini sol veya sağ uçtan seçebilirsin.",
+    [
+      [
+        "Aralığı böl",
+        "0 ile 1 arasını eşit parçalara ayır. Dikey bir dilimde çok sayıda yükseklik var ama bir dikdörtgene yalnız birini verebilirsin.",
+      ],
+      [
+        "Ucu seç",
+        "Sol uç kullanıldığında büyüyen eğrinin altında boşluk kalır. Sağ uç kullanıldığında bazı parçalar eğrinin dışına taşar.",
+      ],
+      [
+        "Basamağı incelt",
+        "Daha çok dar dikdörtgen kullanınca toplam alan 1/3’e yaklaşır. Uç seçimini değiştir ve hatanın işaretini kontrol et.",
+      ],
+    ],
+    (g, t) => {
+      const n = 2 + Math.floor(t * 22),
+        X = (v) => 128 + 528 * v,
+        Y = (v) => 303 - 230 * v;
+      axis(g, 128, 303, 553, 251);
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const u = (i + g.choice) / n,
+          val = u * u;
+        sum += val / n;
+        g.rect(X(i / n), Y(val), 528 / n, 230 * val, "#68c6b642", C.ice, 1.2);
+      }
+      pathFn(g, (u) => [X(u), Y(u * u)], 0, 1, C.sun, 3);
+      note(g, n + " dikdörtgen · toplam " + F(sum, 4), "Gerçek alan · 1/3");
+    },
+    ["Örnekleme noktası", "Sol uç", "Sağ uç"],
+  );
+  define(
+    b,
+    "sayisal-analiz",
+    "İşaret değişimini bir mandala sıkıştır",
+    "x² − 2’nin sıfırı 1 ile 2 arasında. Bir ortanokta deneyi, güvenli aralığın hangi yarısının kalacağını belirler.",
+    [
+      [
+        "Uçları karşılaştır",
+        "Cetvelin bir ucunda fonksiyon negatif, diğer uçta pozitif. Fonksiyon sürekli olduğu için arada en az bir kök vardır.",
+      ],
+      [
+        "Ortadan kes",
+        "Ortadaki değerin işareti hangi ucunkiyle aynıysa o ucu ortaya taşı. Kökün iki farklı işaret arasında kalması sürer.",
+      ],
+      [
+        "Belirsizliği ölç",
+        "Her kesimden sonra aralığın genişliği yarıya iner. Kökün değerini bilmeden hesap hatasına üst sınır koyabilirsin.",
+      ],
+    ],
+    (g, t) => {
+      const n = Math.min(7, Math.floor(t * 7.999)),
+        X = (v) => 91 + 605 * (v - 1);
+      let a = 1,
+        b = 2;
+      for (let i = 0; i <= n; i++) {
+        const mid = (a + b) / 2,
+          y = 75 + 30 * i;
+        g.line(X(a), y, X(b), y, i === n ? C.ice : C.grid, i === n ? 5 : 2);
+        g.circle(X(mid), y, 4, mid * mid < 2 ? C.sky : C.sun);
+        if (i < n) {
+          if (mid * mid < 2) a = mid;
+          else b = mid;
+        }
+      }
+      dash(g, X(Math.SQRT2), 55, X(Math.SQRT2), 308, C.dim);
+      ink(g, 622, 287, "√2 ≈ 1,4142", 19);
+      note(g, "Aralık · [" + F(a, 5) + ", " + F(b, 5) + "]", "Genişlik · 1/" + 2 ** n);
+    },
+  );
+  define(
+    b,
+    "taylor-serisi",
+    "Yerel dokunuştan sinüs eğrisine",
+    "Merkezde aynı eğime sahip bir doğruyla başla. Üçüncü ve beşinci dereceden düzeltmeler onu sinüse hangi bölgede yaklaştırıyor?",
+    [
+      [
+        "Teğeti kur",
+        "Sıfır civarında sinüsün değeri ve eğimi x doğrusu ile uyuşur. Merkezden uzaklaşınca iki çizgi ayrılır.",
+      ],
+      [
+        "Kübik terimi ekle",
+        "−x³/6 katkısı, sağ tarafta büyüyen doğruyu aşağı doğru büker. Aynı hareket sol tarafta ters işaretle görülür.",
+      ],
+      [
+        "Beşinci dereceye geç",
+        "x⁵/120 terimi yaklaşımı yeniden düzeltir. Uzak noktada kapanan dikey fark, bu örnekte hatanın azaldığını gösterir.",
+      ],
+    ],
+    (g, t) => {
+      const X = (x) => 398 + 97 * x,
+        Y = (y) => 186 - 62 * y,
+        p = (x) => x - (part(t, 0.06, 0.47) * x ** 3) / 6 + (part(t, 0.48, 0.91) * x ** 5) / 120;
+      g.ctx.save();
+      g.ctx.beginPath();
+      g.ctx.rect(92, 46, 618, 262);
+      g.ctx.clip();
+      g.line(91, Y(0), 710, Y(0), C.grid, 2);
+      g.line(X(0), 48, X(0), 306, C.grid, 2);
+      pathFn(g, (x) => [X(x), Y(Math.sin(x))], -3, 3, C.sun, 3);
+      pathFn(g, (x) => [X(x), Y(p(x))], -3, 3, C.ice, 3);
+      g.line(X(2), Y(p(2)), X(2), Y(Math.sin(2)), C.red, 4);
+      g.ctx.restore();
+      note(
+        g,
+        "Altın · sinüs      Turkuaz · yaklaşım",
+        "x = 2’de hata · " + F(Math.abs(p(2) - Math.sin(2)), 4),
+      );
+    },
+  );
+  define(
+    b,
+    "turev",
+    "İki iz arasındaki eğim tek anda neye yaklaşır?",
+    "Bir hareketlinin konumu t² metre. İki fotoğrafın zamanlarını birbirine yaklaştırarak ilk fotoğraftaki hızı bul.",
+    [
+      [
+        "Aralığı işaretle",
+        "Birinci fotoğraf 1. saniyede, ikincisi h saniye sonra. Altın üçgenin tabanı geçen zamanı gösteriyor.",
+      ],
+      [
+        "Keseni döndür",
+        "Sağdaki fotoğraf sola geldikçe iki noktayı birleştiren doğrunun eğimi değişir. Konum farkı bölü zaman farkı ortalama hızdır.",
+      ],
+      [
+        "Teğeti oku",
+        "Ortalama hız (2h + h²)/h = 2 + h. Aralık sıfıra yaklaşınca eğim 2’ye gider. Bölme işlemi her karede pozitif bir aralıkla yapılır.",
+      ],
+    ],
+    (g, t) => {
+      const h = L(0.98, 0.015, t),
+        X = (u) => 134 + 224 * u,
+        Y = (v) => 306 - 55 * v,
+        A = [X(1), Y(1)],
+        B = [X(1 + h), Y((1 + h) ** 2)];
+      axis(g, 134, 306, 540, 256);
+      pathFn(g, (u) => [X(u), Y(u * u)], 0, 2.09, C.ice, 3);
+      dash(g, ...A, B[0], A[1], C.sun);
+      dash(g, B[0], A[1], ...B, C.sun);
+      pathFn(g, (u) => [X(u), Y(1 + (2 + h) * (u - 1))], 0.62, 1.99, C.sun, 2);
+      token(g, ...A, C.ice, 7);
+      token(g, ...B, C.red, 6);
+      note(g, "Zaman aralığı h = " + F(h, 3) + " s", "Ortalama hız · " + F(2 + h, 3) + " m/s");
+    },
+  );
+  define(
+    b,
+    "us-ve-logaritma",
+    "Bir kâğıt katında kaç katman var?",
+    "Bir kâğıt şeridini ortadan katla. Kesitten görünen katman sayısı her katlamada ikiye çıkıyor. İşlemi iki yönde oku.",
+    [
+      [
+        "Bir kat yap",
+        "Şeridin sağ yarısı sol yarının üzerine kapanıyor. Bir kesitte üst üste iki kâğıt katmanı bulunur.",
+      ],
+      [
+        "Katmanı ikiye katla",
+        "Bir sonraki katlama bütün katmanları birlikte taşır. Katlama sayısına bir eklemek katman sayısını ikiyle çarpar.",
+      ],
+      [
+        "Tersten sor",
+        "Beş katlamada 32 katman elde edilir. Ters soru ‘32 katman için kaç katlama?’ biçimindedir. log₂32 bu katlama sayısıdır.",
+      ],
+    ],
+    (g, t) => {
+      const k = Math.min(4, Math.floor(t * 5)),
+        u = t === 1 ? 1 : t * 5 - k,
+        n = 2 ** k,
+        w = 170,
+        dy = Math.min(8, 107 / (2 * n)),
+        x = 212,
+        y = 273;
+      for (let i = 0; i < n; i++) {
+        const yy = y - i * dy;
+        g.line(x, yy, x + w, yy, i % 2 ? C.sky : C.ice, Math.min(4, dy * 0.7));
+        const a = pi * u;
+        g.line(
+          x + w,
+          yy,
+          x + w + w * Math.cos(a),
+          yy - w * 0.55 * Math.sin(a) - dy * n * u,
+          C.sun,
+          Math.min(4, dy * 0.7),
+        );
+      }
+      ink(g, 627, 163, "2" + ["⁰", "¹", "²", "³", "⁴", "⁵"][k + (u >= 1 ? 1 : 0)], 33, C.ice);
+      ink(g, 627, 210, n * (u >= 1 ? 2 : 1) + " katman", 22);
+      note(g, "Kesit kalınlığı görünmesi için büyütüldü", "2⁵ = 32    log₂32 = 5");
+    },
+  );
+  window.AcelyaScenes.register(b);
+})();

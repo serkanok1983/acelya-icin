@@ -1,0 +1,439 @@
+// Bit, örnek, ışık ve pikselin fiziksel yerleşimleri.
+(() => {
+  const { C, part, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
+    window.AcelyaSayisal;
+  const book = {},
+    cols = [C.ice, C.sun, C.sky, C.red];
+  define(
+    book,
+    "unicode-yazibirimi",
+    "Ekranda tek işaret, bellekte kaç parça?",
+    "Büyütecin altındaki karakteri önce yazı olarak gör, sonra onu oluşturan Unicode kod noktalarını ve UTF-16 birimlerini ayır.",
+    [
+      [
+        "İşareti gör",
+        "Bir okur iki örneğin her birini tek bir yazıbirim kümesi olarak algılar. Alttaki şerit aynı kümenin bellekteki karşılığıdır.",
+      ],
+      [
+        "Birleşimi çöz",
+        "Aksanlı e, harfle onu izleyen birleştirici aksandan oluşur. Bilgisayar başındaki kadın emojisini görünmez bir birleştirici bir araya getirir.",
+      ],
+      [
+        "Birimleri say",
+        "Temel çokdilli düzlemin dışındaki bir kod noktası UTF-16’da iki birim tutar. Küme, kod noktası ve kod birimi sayılarını ayrı ayrı oku.",
+      ],
+    ],
+    (g, t) => {
+      const emoji = g.choice === 1,
+        pieces = emoji ? ["👩", "ZWJ", "💻"] : ["e", "◌́"],
+        codes = emoji ? ["1F469", "200D", "1F4BB"] : ["0065", "0301"],
+        units = emoji ? [2, 1, 2] : [1, 1],
+        whole = emoji ? "👩‍💻" : "é";
+      ink(g, 400, 83, whole, 57);
+      pieces.forEach((v, i) => {
+        const dest = 400 + (i - (pieces.length - 1) / 2) * 207,
+          k = part(t, 0.05, 0.55),
+          x = L(400, dest, k);
+        g.line(400, 95, x, 151, C.grid, 2);
+        tile(g, x - 64, 151, 128, 58, t < 0.08 ? "" : v);
+        if (t > 0.24) ink(g, x, 239, "U+" + codes[i], 21, cols[i]);
+        for (let j = 0; j < units[i]; j++) {
+          const xx = x + (j - (units[i] - 1) / 2) * 67;
+          const a = part(t, 0.46, 0.9);
+          g.line(x, 248, L(x, xx, a), 248 + 33 * a, C.grid, 2);
+          if (a > 0) tile(g, xx - 28, 280, 56, 30, "16 bit", cols[i], C.night);
+        }
+      });
+      note(
+        g,
+        "1 yazıbirim kümesi",
+        pieces.length + " kod noktası · " + units.reduce((a, b) => a + b) + " birim",
+      );
+    },
+    ["Yazıbirim", "e + aksan", "Kadın yazılımcı"],
+  );
+  define(
+    book,
+    "base64-bloklari",
+    "Üç sekizliyi dört altılıya katlamak",
+    "Aynı bit şeridini bu kez altışarlı oku. Şeridin sonunda hangi sıfırların yalnızca grubu tamamladığını izle.",
+    [
+      [
+        "Baytları diz",
+        "Üst sırada her harf sekiz bit tutuyor. Harflerden oluşan girişin bitleri soldan sağa sıralanır.",
+      ],
+      [
+        "Sınırı kaydır",
+        "Aynı bitler altışarlı bölmelere akıyor. Sonda kalan kısmi altılı sıfırla tamamlanıyor.",
+      ],
+      [
+        "Alfabeyi oku",
+        "Her altılı Base64 alfabesinde bir işarete dönüşür. Çıktıdaki eşittir işaretleri son dörtlüdeki dolguyu belirtir.",
+      ],
+    ],
+    (g, t) => {
+      const word = g.choice ? "M" : "Man",
+        bits = [...word].map((v) => v.charCodeAt(0).toString(2).padStart(8, "0")).join(""),
+        result = g.choice ? "TQ==" : "TWFu",
+        w = 25;
+      [...word].forEach((v, i) => {
+        ink(g, 179 + i * 207, 64, v + " · 8 bit", 20, cols[i]);
+        g.rect(78 + i * 207, 80, 200, 53, null, cols[i], 2);
+      });
+      const count = Math.ceil(bits.length / 6) * 6;
+      for (let i = 0; i < count; i++) {
+        const j = Math.floor(i / 6),
+          from = 90 + Math.floor(i / 8) * 207 + (i % 8) * w,
+          to = 72 + j * 172 + (i % 6) * w,
+          k = part(t, 0.1, 0.7);
+        if (i >= bits.length && k < 0.35) continue;
+        ink(
+          g,
+          L(from, to, k),
+          L(116, 208, k),
+          bits[i] || "0",
+          19,
+          i >= bits.length ? C.red : cols[Math.floor(i / 8)],
+        );
+      }
+      for (let j = 0; j < 4; j++) {
+        g.rect(58 + j * 172, 171, 155, 55, null, C.grid, 2);
+        if (t > 0.45)
+          tile(
+            g,
+            105 + j * 172,
+            252,
+            60,
+            47,
+            result[j],
+            result[j] === "=" ? C.tile : C.ice,
+            result[j] === "=" ? C.dim : C.night,
+          );
+      }
+      note(g, word.length + " bayt · " + bits.length + " veri biti", "Çıktı · " + result);
+    },
+    ["Giriş", "Man", "M"],
+  );
+  define(
+    book,
+    "genlik-nicemleme",
+    "Dört gerilim örneğini basamaklara oturt",
+    "Ölçer yalnızca belirli aralıkları ayırt ediyor. Her örneğin en yakın seviyeye gidişini ve geride bıraktığı farkı gör.",
+    [
+      [
+        "Örnekle",
+        "Dört anlık gerilim ölçümü farklı yüksekliklerde duruyor. İnce halkalar ölçülen ilk değerleri saklıyor.",
+      ],
+      [
+        "Seviyeye oturt",
+        "Dolu noktalar en yakın ızgara çizgisine gidiyor. Halkayla aralarında kalan kısa çizgi nicemleme hatasıdır.",
+      ],
+      [
+        "Izgarayı sıklaştır",
+        "Adım küçüldüğünde kullanılabilir seviyeler sıklaşır. Bu dört örnekte mutlak hatanın nasıl değiştiğini karşılaştır.",
+      ],
+    ],
+    (g, t) => {
+      const step = g.choice ? 1 / 8 : 1 / 4,
+        Y = (v) => 286 - 216 * v,
+        samples = [0.13, 0.38, 0.63, 0.88];
+      for (let i = 0; i <= 1 / step; i++) {
+        const y = Y(i * step);
+        g.line(109, y, 700, y, C.grid, 1);
+        ink(g, 90, y + 5, F(i * step, 3), 15, C.dim, "right");
+      }
+      const p = [];
+      samples.forEach((d, i) => {
+        const x = 166 + i * 158,
+          q = Math.round(d / step) * step,
+          y = Y(L(d, q, part(t, 0.15, 0.75)));
+        p.push([x, y]);
+        g.circle(x, Y(d), 9, null, C.sun, 2);
+        g.line(x, Y(d), x, y, C.red, 5);
+        token(g, x, y, C.ice, 7);
+        ink(g, x, 322, F(d) + " V", 18);
+      });
+      g.path(p, C.ice, 2);
+      note(g, "Halka ölçümü, dolu nokta saklananı gösterir", "Adım · " + F(step, 3) + " V");
+    },
+    ["Izgara adımı", "1/4 V", "1/8 V"],
+  );
+  define(
+    book,
+    "dogrusal-isik-karisimi",
+    "Siyahla beyazın ortasında hangi gri var?",
+    "Yan yana iki pencerede aynı karışımı yap. Birinde ekran kodlarını, diğerinde ışık miktarlarını ortala.",
+    [
+      [
+        "Uçları gör",
+        "İki pencere de siyahtan başlıyor. Sağdaki beyaz kaynak her ikisine aynı payda katılacak.",
+      ],
+      [
+        "Işığı karıştır",
+        "Üst pencere sRGB kodlarını doğrusal olarak topluyor. Alt pencere ışık miktarını topluyor ve sonucu tekrar sRGB’ye kodluyor.",
+      ],
+      [
+        "Ortayı karşılaştır",
+        "Yarı yarıya karışımın üst kodu 128, alt kodu yaklaşık 188. Gri örneklerin parlaklığı farkı doğrudan görmeyi sağlar.",
+      ],
+    ],
+    (g, t) => {
+      const share = (g.choice ? 0.25 : 0.5) * t,
+        enc = (x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
+      [share, enc(share)].forEach((v, i) => {
+        const val = Math.round(255 * v),
+          y = 66 + i * 114;
+        ink(g, 165, y + 45, i ? "Doğrusal ışık" : "sRGB kodu", 21, C.white, "right");
+        g.rect(192, y, 375, 85, "rgb(" + val + "," + val + "," + val + ")", C.dim, 2);
+        ink(g, 653, y + 50, val, 31, i ? C.sun : C.ice);
+      });
+      note(g, "Beyazın karışımdaki payı", "%" + F(share * 100, 1));
+    },
+    ["Hedef beyaz payı", "%50", "%25"],
+  );
+  define(
+    book,
+    "metin-zemin-karsitligi",
+    "Bir gri basamağı eşiği geçirebilir mi?",
+    "Beyaz bir kâğıtta gri mürekkeple yazılmış aynı cümleyi karşılaştır. Bir kod basamağı küçük görünse de oran sınırı aşabilir.",
+    [
+      [
+        "Metni oku",
+        "Beyaz zeminde iki farklı griyle yazılmış sözcükleri büyütülmüş olarak görüyorsun. Cetvel, aynı renklerin normal boyuttaki metinde 4,5 ∶ 1 eşiğine ulaşıp ulaşmadığını gösterir.",
+      ],
+      [
+        "Oranı büyüt",
+        "Büyütülmüş cetvel 4,5’e çok yakın bir aralığı gösteriyor. İşaret iki mürekkep arasındaki geçişi izliyor.",
+      ],
+      [
+        "Eşiği denetle",
+        "Beyazla gri 118’in oranı 4,5’in biraz üstünde, gri 119’unki altındadır. Kararı yuvarlamadan önce hesaplanan oranla ver.",
+      ],
+    ],
+    (g, t) => {
+      const ratio = (v) => 1.05 / (((v / 255 + 0.055) / 1.055) ** 2.4 + 0.05),
+        r = ratio(L(118, 119, t)),
+        X = (v) => 130 + (v - 4.42) * 4400;
+      [118, 119].forEach((v, i) => {
+        g.rect(72 + i * 350, 58, 309, 108, "#fff");
+        ink(g, 226 + i * 350, 124, "Bir harf", 34, "rgb(" + v + "," + v + "," + v + ")");
+        ink(g, 226 + i * 350, 197, "Gri " + v + " · " + F(ratio(v), 3) + " ∶ 1", 19);
+      });
+      g.line(113, 270, 699, 270, C.dim, 2);
+      g.line(X(4.5), 245, X(4.5), 302, C.sun, 3);
+      token(g, X(r), 270, C.ice, 11);
+      ink(g, X(4.5), 321, "4,5 eşiği", 18, C.sun);
+      note(g, "Beyaz zemin · normal boyutta metin", F(r, 3) + " ∶ 1");
+    },
+  );
+  define(
+    book,
+    "kosu-uzunlugu-kodlamasi",
+    "Bir nakış şeridini kaç çift anlatır?",
+    "Boncuk şeridinin uzunluğu sabit. Art arda gelen aynı renkleri bir işaret ve tekrar sayısıyla paketle.",
+    [
+      ["Şeridi oku", "On iki boncuğun her biri ham gösterimde bir bayt tutuyor. Şeridi soldan sağa izle."],
+      [
+        "Aynıların peşinden git",
+        "Renk değiştiği anda bir koşu biter. Altta her biten koşu için sembolü ve uzunluğunu taşıyan bir kutu oluşur.",
+      ],
+      [
+        "Paketleri tart",
+        "Dörderli üç koşu altı bayta sığar. Renklerin sırayla değiştiği ikinci şeritte ise on iki çift gerekir.",
+      ],
+    ],
+    (g, t) => {
+      const s = g.choice ? "ABABABABABAB" : "AAAABBBBAAAA",
+        n = Math.round(t * 12),
+        runs = s.slice(0, n).match(/(.)\1*/g) || [];
+      [...s].forEach((v, i) => {
+        const x = 70 + i * 59;
+        token(g, x, 107, v === "A" ? C.ice : C.sun, 21);
+        ink(g, x, 114, v, 18, C.night);
+        if (i < n) g.line(x - 17, 144, x + 17, 144, C.red, 3);
+      });
+      runs.forEach((r, i) => {
+        const x = 44 + (i % 6) * 120,
+          y = 187 + Math.floor(i / 6) * 61;
+        tile(g, x, y, 94, 49, r[0] + " × " + r.length, r[0] === "A" ? C.ice : C.sun, C.night);
+      });
+      note(g, n + " boncuk okundu", runs.length + " çift · " + 2 * runs.length + " bayt");
+    },
+    ["Boncuk düzeni", "Dörderli koşular", "Sırayla iki renk"],
+  );
+  define(
+    book,
+    "huffman-onek-agaci",
+    "En seyrek iki harf nerede buluşur?",
+    "On iki harflik iletide A altı, B üç, C iki, D bir kez geçiyor. En hafif iki dalı her adımda birbirine bağla.",
+    [
+      [
+        "İki yaprağı birleştir",
+        "C ve D’nin ağırlıkları 2 ve 1. Birleşince üç ağırlıklı yeni bir düğüm ortaya çıkar.",
+      ],
+      [
+        "Kökü büyüt",
+        "Yeni düğüm B ile birleşir. Altı ağırlıklı bu dal ve A’nın dalı son birleşimde on iki ağırlıklı kökü oluşturur.",
+      ],
+      [
+        "Yolu bit olarak oku",
+        "Her ayrımda bir bit seçilir. A bir, B iki, C ve D üçer bit gerektirir. Sıklıklarla çarpınca ileti 21 bit tutar.",
+      ],
+    ],
+    (g, t) => {
+      const p = [
+          [118, 279],
+          [320, 279],
+          [529, 279],
+          [693, 279],
+          [607, 201],
+          [446, 128],
+          [264, 54],
+        ],
+        labels = ["A·6", "B·3", "C·2", "D·1", "3", "6", "12"];
+      [
+        [2, 4],
+        [3, 4],
+        [1, 5],
+        [4, 5],
+        [0, 6],
+        [5, 6],
+      ].forEach(([a, b], i) => {
+        const k = part(t, Math.floor(i / 2) * 0.26, 0.32 + Math.floor(i / 2) * 0.26);
+        const [x, y] = p[a],
+          [X, Y] = p[b];
+        g.line(x, y, L(x, X, k), L(y, Y, k), cols[Math.floor(i / 2)], 3);
+        if (k > 0.85) ink(g, (x + X) / 2 + 13, (y + Y) / 2, i % 2, 16, C.sun);
+      });
+      p.forEach(([x, y], i) => {
+        if (i < 4 || t > (i - 4) * 0.26 + 0.12)
+          node(g, x, y, i < 4 ? 29 : 21, labels[i], i < 4 ? cols[i] : C.white);
+      });
+      note(g, "Ağırlıklar · 6 + 3 + 2 + 1", "6 × 1 + 3 × 2 + 3 × 3 = 21");
+    },
+  );
+  define(
+    book,
+    "ikinin-tumleyeni",
+    "Bir bit sekiz birimi hangi yöne taşır?",
+    "Dört anahtar aynı bit dizisini oluşturur. En soldaki anahtarın ağırlığını değiştir ve sayı doğrusundaki iki okumayı izle.",
+    [
+      [
+        "Bitleri aç",
+        "Her dolu anahtar bir basamak ağırlığını etkinleştirir. Sağdaki üç ağırlık iki yorumda da 4, 2 ve 1’dir.",
+      ],
+      [
+        "Yönü değiştir",
+        "En soldaki bit işaretsiz okumada +8, ikinin tümleyeninde −8 taşır. Nokta iki okuma arasında on altı birim yer değiştirir.",
+      ],
+      [
+        "Sonucu oku",
+        "1101 dizisi işaretsiz olarak 13, ikinin tümleyeninde −3’tür. 1000 dizisini seçerek dört bitin alt sınırını bul.",
+      ],
+    ],
+    (g, t) => {
+      const word = g.choice ? "1000" : "1101",
+        v = parseInt(word, 2),
+        x = (n) => 318 + n * 27;
+      [...word].forEach((b, i) => {
+        tile(g, 164 + i * 120, 64, 90, 63, b, b === "1" ? cols[i] : C.tile, b === "1" ? C.night : C.dim);
+        ink(g, 209 + i * 120, 161, i === 0 ? (t < 0.5 ? "+8" : "−8") : [0, 4, 2, 1][i], 22, cols[i]);
+      });
+      g.line(x(-8), 253, x(15), 253, C.dim, 2);
+      for (let j = -8; j <= 15; j++) {
+        g.line(x(j), 247, x(j), 259, C.grid, 1);
+        if (j % 4 === 0 || j === 15) ink(g, x(j), 290, j, 17, C.dim);
+      }
+      token(g, x(L(v, v - 16, part(t, 0.26, 0.78))), 253, C.sun, 12);
+      note(g, "İşaretsiz · " + v, "İkinin tümleyeni · " + (v - 16));
+    },
+    ["Bit dizisi", "1101", "1000"],
+  );
+  define(
+    book,
+    "ikili-sabit-nokta",
+    "0,3 hangi çentiğe düşer?",
+    "Birim uzunluğu iki eşit parçaya, sonra yeniden ikiye böl. Noktanın en yakın ikili kesre uzaklığı temsil hatasını verir.",
+    [
+      [
+        "Hedefi sabitle",
+        "Altın çizgi hedef olan 0,3’ü işaretler. Uzaklıkları görebilmek için cetvelin yalnızca ilk yarısı büyütülmüştür.",
+      ],
+      [
+        "İkili ızgarayı kur",
+        "Üç kesir biti birimi sekize, dört bit on altıya böler. Yalnızca çentikler tam olarak saklanabilir.",
+      ],
+      [
+        "Yakına yuvarla",
+        "Üç bitte 2/8, dört bitte 5/16 seçilir. Seçilen çentik ile hedef arasındaki kırmızı aralık mutlak hatadır.",
+      ],
+    ],
+    (g, t) => {
+      const f = g.choice ? 16 : 8,
+        q = Math.round(0.3 * f) / f,
+        X = (v) => 78 + 1280 * v;
+      g.line(78, 220, 718, 220, C.dim, 3);
+      for (let i = 0; i <= f / 2; i++) {
+        const x = X(i / f);
+        g.line(x, 201, x, 239, C.ice, 3);
+        ink(g, x, 268, i + "/" + f, 17);
+      }
+      const x = X(L(0.3, q, part(t, 0.27, 0.76)));
+      dash(g, X(0.3), 92, X(0.3), 219, C.sun);
+      ink(g, X(0.3), 77, "0,3", 29, C.sun);
+      g.line(X(0.3), 157, x, 157, C.red, 6);
+      token(g, x, 177, C.ice, 9);
+      note(g, "Saklanan tam sayı · " + Math.round(0.3 * f), "Hata · " + F(Math.abs(0.3 - q), 4));
+    },
+    ["Kesir alanı", "3 bit", "4 bit"],
+  );
+  define(
+    book,
+    "goruntu-satir-hizasi",
+    "Kırmızı, yeşil, mavi ve boş kalan bayt",
+    "Bir piksel üç bayt tutuyor. Satırların dört baytın katı olan adreslerden başlaması için bellekte bırakılan aralığı gör.",
+    [
+      [
+        "Pikselleri çöz",
+        "Bir pikselin üç renk kanalı sırayla açılıyor. Her renk karesi bir baytlık konum tutuyor.",
+      ],
+      [
+        "Sınırı bul",
+        "Dört baytlık grupların sınırları kesikli çizgilerle gösteriliyor. Satır sonu bu sınıra denk gelmeyebilir.",
+      ],
+      [
+        "Sonraki satıra geç",
+        "Noktalı kutular dolgu baytlarıdır. İkinci satır dolgu bittikten sonra başlar. Piksel genişliğini değiştirerek farkı say.",
+      ],
+    ],
+    (g, t) => {
+      const width = g.choice ? 4 : 3,
+        raw = 3 * width,
+        stride = 4 * Math.ceil(raw / 4),
+        k = part(t, 0.05, 0.85);
+      for (let r = 0; r < 2; r++) {
+        const y = 88 + r * 132;
+        ink(g, 45, y - 22, r + 1 + ". satır", 19, C.white, "left");
+        for (let i = 0; i < stride; i++) {
+          const xx = 53 + i * 57;
+          if (i % 4 === 0) dash(g, xx - 5, y - 11, xx - 5, y + 56);
+          const x = L(57 + Math.floor(i / 3) * 169, xx, k),
+            fill = [C.red, C.ice, C.sky][i % 3];
+          tile(
+            g,
+            x,
+            y + (i % 3) * 12 * (1 - k),
+            53,
+            43,
+            i < raw ? ["R", "G", "B"][i % 3] : "·",
+            i < raw ? fill : C.tile,
+            i < raw ? C.night : C.dim,
+          );
+        }
+      }
+      note(g, raw + " renk baytı + " + (stride - raw) + " dolgu", "Satır aralığı · " + stride + " bayt");
+    },
+    ["Satırın eni", "3 piksel", "4 piksel"],
+  );
+  window.AcelyaScenes.register(book);
+})();

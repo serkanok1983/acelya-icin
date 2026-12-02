@@ -6,7 +6,10 @@
 .race-samples div{padding:10px 14px;border-inline-start:3px solid var(--accent);background:var(--bg-input)}
 .race-samples dt{font-size:.82rem;font-weight:600;color:var(--text-muted)}
 .race-samples dd{margin:4px 0 0;font:500 .97rem/1.7 ui-monospace,monospace}
-</style><script src="shared/workshop-response.js"></script><script src="shared/app.js"></script></head><body class="app-page" data-page="siralama-yarisi"><div class="app-content"><h1>Sıralama Yarışı: Aynı Girdi, Farklı İş</h1><p class="hint">Artan bir dizi bütün algoritmalar için iyi haber mi? Aynı girdiyi üç yola ver; sonucu, yapılan işi ve n büyüyünce değişen ölçeği karşılaştır.</p><div class="lab-lead"><p>Bu yarışta kronometre yok. Ortak iş bütçesi ilerlerken her algoritmanın gerçekten ürettiği durum gösterilir. Seçilen basit model: <strong>1 anahtar karşılaştırması + 1 dizi yazması = 2 iş birimi</strong>. Bu ağırlıklar CPU süresi veya evrensel hız sıralaması değildir.</p><span class="lab-mark">C + W + B</span></div>
+</style><script src="shared/workshop-response.js"></script><script src="shared/app.js"></script><script defer src="shared/visual/player.js"></script>
+<script defer src="shared/visual/bilisim-cizim.js"></script>
+<script defer src="shared/visual/bilisim-islem.js"></script>
+</head><body class="app-page" data-page="siralama-yarisi"><div class="app-content"><h1>Sıralama Yarışı: Aynı Girdi, Farklı İş</h1><p class="hint">Artan bir dizi bütün algoritmalar için iyi haber mi? Aynı girdiyi üç yola ver; sonucu, yapılan işi ve n büyüyünce değişen ölçeği karşılaştır.</p><div class="lab-lead"><p>Bu yarışta kronometre yok. Ortak iş bütçesi ilerlerken her algoritmanın gerçekten ürettiği durum gösterilir. Seçilen basit model: <strong>1 anahtar karşılaştırması + 1 dizi yazması = 2 iş birimi</strong>. Bu ağırlıklar CPU süresi veya evrensel hız sıralaması değildir.</p><span class="lab-mark">C + W + B</span></div>
 <section id="kabarcik-tahmini" class="workshop-response" data-lesson-workshop aria-labelledby="kabarcik-baslik">
   <h2 id="kabarcik-baslik">Hangi dizi daha çok karşılaştırma gerektirir?</h2>
   <p>Kabarcık sıralaması her turda soldan sağa ilerler. Yan yana iki sayı ters sıradaysa yerlerini değiştirir. Bir tur boyunca hiç takas yapmazsa durur.</p>

@@ -31,6 +31,7 @@ jobs:
 
       - name: Katalog ve service worker listesi güncel mi
         run: |
+          node scripts/build-visual-scenes.mjs --check
           node scripts/build-catalog.mjs --check
           node scripts/build-sw.mjs --check
 
@@ -41,6 +42,9 @@ jobs:
 
       - name: Her sayfayı tarayıcıda aç (JS hatası, defter görünürlüğü)
         run: node scripts/smoke.mjs --digest --jobs 4
+
+      - name: Her dersin görsel anlatımı, zaman denetimi ve mobil yerleşimi
+        run: npm run test:visual
 
       - name: Atölyelerde kayıt, karşılaştırma ve düzenleme
         run: npm run test:atolyeler

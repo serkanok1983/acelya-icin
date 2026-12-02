@@ -1,0 +1,279 @@
+// Dersin kendi laboratuvarından bağımsız, ileri ve geri okunabilen bir çizim.
+(() => {
+  "use strict";
+  const root = new URL(".", document.currentScript.src);
+  const colors = Object.freeze({
+    paper: "#f7edda",
+    ink: "#101e29",
+    muted: "#a6bac2",
+    teal: "#65dfce",
+    gold: "#ffc46d",
+    coral: "#f28c79",
+    blue: "#82b6ed",
+  });
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  function graphics(ctx) {
+    function finish(fill, stroke, width) {
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+    }
+    return {
+      ctx,
+      colors,
+      choice: 0,
+      phase: (t, a, b) => clamp((t - a) / (b - a)),
+      line(x1, y1, x2, y2, stroke = colors.paper, width = 2) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        finish(null, stroke, width);
+      },
+      circle(x, y, r, fill, stroke, width = 2) {
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(0, r), 0, 2 * Math.PI);
+        finish(fill, stroke, width);
+      },
+      rect(x, y, w, h, fill, stroke, width = 2) {
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        finish(fill, stroke, width);
+      },
+      text(x, y, value, size = 20, color = colors.paper, align = "left") {
+        ctx.font = "550 " + size + "px system-ui, sans-serif";
+        ctx.textAlign = align;
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = color;
+        ctx.fillText(String(value), x, y);
+      },
+      path(points, stroke, width = 2, fill, closed = false) {
+        if (!points.length) return;
+        ctx.beginPath();
+        ctx.moveTo(...points[0]);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(...points[i]);
+        if (closed) ctx.closePath();
+        finish(fill, stroke, width);
+      },
+    };
+  }
+  function mount(scene) {
+    if (document.getElementById("gorsel-anlatim")) return;
+    const host = document.createElement("acelya-sahne");
+    host.id = "gorsel-anlatim";
+    host.setAttribute("role", "region");
+    host.setAttribute("aria-label", scene.title);
+    host.style.cssText =
+      "display:block;box-sizing:border-box;clear:both;width:100%;max-width:960px;min-width:0;margin:1.4rem auto;scroll-margin-top:4.8rem;";
+    const shadow = host.attachShadow({ mode: "open" });
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = new URL("player.css", root);
+    const main = document.querySelector("main") || document.querySelector(".app-content");
+    const simple = document.querySelector(
+      ".olcum-bench,.cevre-lab,.insan-lab,#karsilastirma.compare-lab,main.compare-lab #karsilastirma",
+    );
+    if (simple) simple.before(host);
+    else if (main?.querySelector(":scope > .lesson-intro"))
+      main.querySelector(":scope > .lesson-intro").after(host);
+    else if (main) main.append(host);
+    else document.body.append(host);
+    shadow.append(style);
+    const article = document.createElement("div");
+    article.className = "exhibit";
+    article.innerHTML = `<div class="heading"><span class="medium">Görsel anlatım</span><h2></h2><p></p></div>
+      <div class="jacket"><div class="window"><div class="frame"><canvas role="img"></canvas></div></div>
+      <div class="transport"><button type="button" class="play"><span class="symbol" aria-hidden="true"></span><span class="verb"></span></button>
+      <input type="range" class="time" min="0" max="1000" step="1" value="0" aria-label="Anlatımın ilerleyişi">
+      <button class="zoom" type="button" aria-pressed="false">Büyüt</button></div></div>
+      <div class="scenarios"></div><div class="chapters" role="group" aria-label="Anlatım adımları"></div>
+      <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div>`;
+    shadow.append(article);
+    const find = (s) => article.querySelector(s);
+    find("h2").textContent = scene.title;
+    const introduction = find(".heading p");
+    if (scene.steps.some((s) => s.text === scene.lead)) introduction.remove();
+    else introduction.textContent = scene.lead;
+    const surface = find("canvas"),
+      ctx = surface.getContext("2d"),
+      g = graphics(ctx);
+    const rail = find(".time"),
+      play = find(".play"),
+      zoom = find(".zoom"),
+      view = find(".window");
+    let position = 0,
+      playing = false,
+      frame = 0,
+      last = 0,
+      chapter = -1,
+      visible = false,
+      hasStarted = false;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const length = scene.duration || 18000;
+    const stepButtons = scene.steps.map((s, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = s.title;
+      btn.addEventListener("click", () => {
+        hasStarted = true;
+        stop();
+        seek(i === scene.steps.length - 1 ? 1 : (i + 0.45) / scene.steps.length);
+        state();
+      });
+      find(".chapters").append(btn);
+      return btn;
+    });
+    if (scene.choices) {
+      const field = document.createElement("fieldset"),
+        legend = document.createElement("legend");
+      legend.textContent = scene.choices.label;
+      field.append(legend);
+      scene.choices.options.forEach((name, i) => {
+        const label = document.createElement("label"),
+          radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "kosul";
+        radio.checked = i === 0;
+        radio.addEventListener("change", () => {
+          g.choice = i;
+          paint();
+        });
+        label.append(radio, document.createTextNode(name));
+        field.append(label);
+      });
+      find(".scenarios").append(field);
+    }
+    function paint() {
+      const width = surface.getBoundingClientRect().width;
+      if (!width) return;
+      const pixels = Math.min(devicePixelRatio || 1, 2) * width;
+      const w = Math.max(2, Math.round(pixels / 2) * 2);
+      if (surface.width !== w || surface.height !== w / 2) {
+        surface.width = w;
+        surface.height = w / 2;
+      }
+      ctx.setTransform(w / 800, 0, 0, w / 800, 0, 0);
+      ctx.clearRect(0, 0, 800, 400);
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      try {
+        scene.draw(g, position);
+      } finally {
+        ctx.restore();
+      }
+    }
+    function seek(value) {
+      position = clamp(value);
+      rail.value = Math.round(position * 1000);
+      const index = Math.min(scene.steps.length - 1, Math.floor(position * scene.steps.length));
+      if (chapter !== index) {
+        chapter = index;
+        stepButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
+        const s = scene.steps[index];
+        find(".caption p").textContent = s.text;
+        surface.setAttribute("aria-label", scene.title + ". " + s.title + ". " + s.text);
+      }
+      rail.setAttribute("aria-valuetext", scene.steps[index].title + " · %" + Math.round(position * 100));
+      rail.style.setProperty("--progress", position * 100 + "%");
+      paint();
+    }
+    function state() {
+      const label = playing ? "Duraklat" : position >= 1 ? "Yeniden oynat" : "Oynat";
+      find(".verb").textContent = label;
+      play.setAttribute("aria-label", label);
+      play.dataset.playing = String(playing);
+    }
+    function stop() {
+      playing = false;
+      cancelAnimationFrame(frame);
+      last = 0;
+      state();
+    }
+    function tick(now) {
+      if (!playing) return;
+      if (last && now - last < 32) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      const elapsed = last ? Math.min(100, now - last) : 0;
+      last = now;
+      seek(position + elapsed / length);
+      if (position >= 1) {
+        stop();
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (playing) return;
+      if (position >= 1) seek(0);
+      hasStarted = true;
+      playing = true;
+      last = 0;
+      state();
+      frame = requestAnimationFrame(tick);
+    }
+    play.addEventListener("click", () => (playing ? stop() : start()));
+    rail.addEventListener("input", () => {
+      hasStarted = true;
+      stop();
+      seek(Number(rail.value) / 1000);
+      state();
+    });
+    zoom.addEventListener("click", () => {
+      const expanded = zoom.getAttribute("aria-pressed") !== "true";
+      zoom.setAttribute("aria-pressed", String(expanded));
+      zoom.textContent = expanded ? "Sığdır" : "Büyüt";
+      view.classList.toggle("zoomed", expanded);
+      view.tabIndex = expanded ? 0 : -1;
+      if (expanded) {
+        view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+      }
+      paint();
+    });
+    // Oyunların belge düzeyindeki kısayolları, oynatıcı odaktayken çalışmamalı.
+    shadow.addEventListener("keydown", (e) => {
+      if ([" ", "Enter", "Home", "End", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+        e.stopPropagation();
+    });
+    shadow.addEventListener("keyup", (e) => {
+      if ([" ", "Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+        e.stopPropagation();
+    });
+    new ResizeObserver(paint).observe(surface);
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible) stop();
+        else if (!hasStarted && !reduce.matches && !document.hidden) {
+          start();
+        }
+      },
+      { threshold: 0.18 },
+    ).observe(surface);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+    });
+    reduce.addEventListener("change", () => {
+      if (reduce.matches) stop();
+    });
+    style.addEventListener("load", paint);
+    seek(0);
+    state();
+    host.dataset.ready = "true";
+    if (location.hash === "#gorsel-anlatim")
+      requestAnimationFrame(() => host.scrollIntoView({ block: "start" }));
+  }
+  window.AcelyaScenes = Object.freeze({
+    register(scenes) {
+      const scene = scenes[document.body.dataset.page];
+      if (scene) mount(scene);
+    },
+  });
+})();

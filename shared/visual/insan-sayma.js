@@ -1,0 +1,356 @@
+// Yedi farklı sayma ve ispat sahnesi; her çizimde renk bir matematiksel ayrımı taşır.
+(() => {
+  "use strict";
+  const scenes = {},
+    ink = "#172b37",
+    muted = "#9fb9bd",
+    paper = "#f1e3be",
+    jade = "#76d6bc",
+    gold = "#f8c06f",
+    clay = "#eb937e",
+    blue = "#8fbde7",
+    violet = "#b4a0d1";
+  const palette = [jade, gold, clay, blue, violet, "#c5d788", "#7fc5cf"];
+  function add(slug, title, lead, chapters, draw, choices) {
+    scenes[slug] = { title, lead, steps: chapters.map(([title, text]) => ({ title, text })), draw };
+    if (choices) scenes[slug].choices = { label: "Örneği değiştir", options: choices };
+  }
+  const center = (g, x, y, str, size = 20, color = paper) => g.text(x, y, str, size, color, "center");
+  function formula(g, text) {
+    center(g, 400, 372, text, 24);
+  }
+  function tilings(n, sofar = [], arr = []) {
+    if (n === 0) arr.push(sofar);
+    if (n >= 1) tilings(n - 1, [...sofar, 1], arr);
+    if (n >= 2) tilings(n - 2, [...sofar, 2], arr);
+    return arr;
+  }
+  function choose(n, k) {
+    let a = 1;
+    for (let i = 1; i <= k; i++) a = (a * (n - i + 1)) / i;
+    return a;
+  }
+  add(
+    "fibo+pascal",
+    "Sekiz döşemenin sığ köşegeni",
+    "Beş birimlik şeridi kare ve domino taşlarıyla her olası biçimde döşe. Aynı örnekler Pascal üçgeninde nerede duruyor?",
+    [
+      ["Döşe", "Bir kare bir, bir domino iki hücre kaplar. Beş hücreyi tam örten sekiz farklı sıra vardır."],
+      [
+        "Grupla",
+        "Sıfır domino ile 1, bir domino ile 4, iki domino ile 3 sıra oluşur. İki domino varsa yalnız üç taşın yerini seçersin.",
+      ],
+      [
+        "Köşegeni izle",
+        "İşaretli hücreler C(5,0), C(4,1) ve C(3,2)’dir. Farklı satırlardaki bu sayılar 1 + 4 + 3 = 8 verir.",
+      ],
+    ],
+    (g, t) => {
+      let sets = tilings(5).sort((a, b) => b.length - a.length),
+        active = Math.min(2, Math.floor(t * 3)),
+        pts = [];
+      sets.forEach((tiles, j) => {
+        let pos = 0,
+          k = 5 - tiles.length;
+        tiles.forEach((w) => {
+          let x = 77 + pos * 35,
+            y = 74 + j * 29;
+          g.rect(x, y, w * 35 - 3, 20, w === 1 ? "#7ca9a6" : gold, k === active ? paper : ink, 1.4);
+          if (w === 2) g.circle(x + w * 17.5, y + 10, 2, ink);
+          pos += w;
+        });
+      });
+      center(g, 164, 47, "Beş hücrelik şerit", 18);
+      for (let n = 0; n <= 5; n++)
+        for (let k = 0; k <= n; k++) {
+          let x = 544 + (k - n / 2) * 43,
+            y = 61 + n * 45,
+            is = n + k === 5;
+          g.circle(x, y, 16, is ? palette[k] : "#273f4a");
+          center(g, x, y + 6, choose(n, k), 16, is ? ink : muted);
+          if (is) pts.push([x, y]);
+        }
+      g.path(pts, gold, 1.3);
+      const a = pts[2 - active];
+      g.circle(a[0], a[1], 21, null, paper, 2);
+      formula(g, "F₆ = 1 + 4 + 3 = 8");
+    },
+  );
+  add(
+    "fibo",
+    "Kareler büyürken alan nereye gider?",
+    "Her yeni karenin kenarı önceki dikdörtgenin uzun kenarına tam oturur. Yedi kareyi bir arada gör.",
+    [
+      ["Başla", "Yan yana gelen iki birim kare 1 × 2 dikdörtgenini oluşturur."],
+      ["Ekle", "Bir sonraki kareyi uzun kenara ekle. Yeni uzun kenar önceki iki kenarın toplamıdır."],
+      [
+        "Alan eşitliği",
+        "Yedi karenin alanları toplamı son dikdörtgenin alanına eşittir. Uçtan uca aynı çizime bakarak 13 × 21 = 273 bulursun.",
+      ],
+    ],
+    (g, t) => {
+      const data = [
+          [0, 0, 1],
+          [1, 0, 1],
+          [0, 1, 2],
+          [-3, 0, 3],
+          [-3, -5, 5],
+          [2, -5, 8],
+          [-3, 3, 13],
+        ],
+        scale = 19;
+      let count = Math.min(7, 2 + Math.floor(t * 5.999));
+      data.forEach(([x, y, s], i) => {
+        let xx = 69 + (y + 5) * scale,
+          yy = 66 + (10 - x - s) * scale;
+        g.rect(
+          xx,
+          yy,
+          s * scale,
+          s * scale,
+          i < count ? palette[i] : "#1f3540",
+          i < count ? ink : "#40525a",
+          2,
+        );
+        if (i < count && s > 1)
+          center(g, xx + (s * scale) / 2, yy + (s * scale) / 2 + 7, s, s > 3 ? 27 : 17, ink);
+      });
+      let sum = data.slice(0, count).reduce((n, v) => n + v[2] ** 2, 0);
+      center(g, 608, 125, "Eklenen kare", 20, muted);
+      center(g, 608, 179, data[count - 1][2] + " × " + data[count - 1][2], 36, palette[count - 1]);
+      center(g, 608, 246, "Alan toplamı", 20, muted);
+      center(g, 608, 289, sum, 34, paper);
+      formula(g, "1² + 1² + 2² + 3² + 5² + 8² + 13² = 273");
+    },
+  );
+  add(
+    "tek-sayi-toplam3",
+    "Bir kareyi dışarıdan büyüt",
+    "Yeni L katmanını eski karenin altına ve sağına yerleştir. Ortak köşe kaç kez sayılıyor?",
+    [
+      ["Kare", "İç kısım (n − 1) × (n − 1) birim hücreden oluşur."],
+      ["İki kol", "Sağ kol n − 1 hücre taşır. Alt sıradaki n hücrenin içinde sağ alt köşe zaten vardır."],
+      [
+        "Tamamla",
+        "Eklenen hücre sayısı n + (n − 1) = 2n − 1’dir. Eski karenin alanını buna ekleyince n² elde edilir.",
+      ],
+    ],
+    (g, t) => {
+      let n = g.choice ? 8 : 5,
+        s = Math.min(43, 213 / n),
+        x0 = 145,
+        y0 = 70;
+      let right = g.phase(t, 0.08, 0.56),
+        bottom = g.phase(t, 0.36, 0.95);
+      for (let y = 0; y < n; y++)
+        for (let x = 0; x < n; x++) {
+          let onRight = x === n - 1 && y < n - 1,
+            onBottom = y === n - 1;
+          let dx = onRight ? 86 * (1 - right) : 0,
+            dy = onBottom ? 49 * (1 - bottom) : 0;
+          g.rect(
+            x0 + x * s + dx,
+            y0 + y * s + dy,
+            s - 2,
+            s - 2,
+            onRight ? gold : onBottom ? clay : "#477d7e",
+          );
+        }
+      center(g, 584, 124, "Eski kare", 20, muted);
+      center(g, 584, 162, n - 1 + " × " + (n - 1) + " = " + (n - 1) ** 2, 28);
+      center(g, 584, 221, "Dış katman", 20, muted);
+      center(g, 584, 266, n - 1 + " + " + n + " = " + (2 * n - 1), 28, gold);
+      formula(g, (n - 1) ** 2 + " + " + (2 * n - 1) + " = " + n ** 2);
+    },
+    ["5 × 5", "8 × 8"],
+  );
+  add(
+    "tek-sayi-toplam4",
+    "Ortak noktada iki farklı fark",
+    "Kare sayıların merdivenindeki aynı basamaktan bir ileriye, sonra bir geriye bak.",
+    [
+      ["Ortak nokta", "Merdivenin üçüncü basamağı 3² = 9 düzeyindedir."],
+      ["İleri fark", "İleriye bakınca bir sonraki kare ile fark 4² − 3² = 7 olur."],
+      [
+        "Geri fark",
+        "Geriye bakınca 3² − 2² = 5 elde edilir. Aynı noktadaki iki fark, art arda gelen iki ayrı aralığı ölçer.",
+      ],
+    ],
+    (g, t) => {
+      let levels = [1, 4, 9, 16, 25],
+        y = (v) => 299 - v * 8.05;
+      let pts = [[91, y(1)]];
+      levels.forEach((v, i) => {
+        let x = 104 + i * 126;
+        if (i) {
+          pts.push([x, y(levels[i - 1])], [x, y(v)]);
+        }
+        g.line(72, y(v), 709, y(v), "#304754", 1);
+        center(g, 55, y(v) + 5, v, 15, muted);
+        center(g, x + 44, 325, i + 1 + "²", 17, muted);
+      });
+      pts.push([708, y(25)]);
+      g.path(pts, blue, 4);
+      let a = g.choice ? 4 : 9,
+        b = g.choice ? 9 : 16,
+        xx = g.choice ? 356 : 482,
+        yy = y(a) + (y(b) - y(a)) * t;
+      g.line(xx + 19, y(a), xx + 19, yy, gold, 5);
+      g.circle(xx + 19, yy, 7, gold);
+      center(g, xx + 54, (y(a) + y(b)) / 2 + 7, b - a, 22, gold);
+      formula(g, g.choice ? "∇f(3) = f(3) − f(2) = 9 − 4 = 5" : "Δf(3) = f(4) − f(3) = 16 − 9 = 7");
+    },
+    ["İleri fark", "Geri fark"],
+  );
+  add(
+    "tek-sayi-toplam5",
+    "Tek sayı büyür, birim pay küçülür",
+    "Her satırda hücre sayısı iki artıyor. Her hücrenin alanı bir önceki satırdaki alanın r katı.",
+    [
+      ["Sayı", "Satırlarda 1, 3, 5, 7 ve 9 eş hücre var. Aynı satırdaki hücrelerin alanları eşittir."],
+      [
+        "Ağırlık",
+        "k’ncı satırdaki her hücrenin alanı rᵏ⁻¹ olur. Bu yüzden o satırın katkısı (2k − 1)rᵏ⁻¹’dir.",
+      ],
+      [
+        "Kuyruk",
+        "Beş satırın toplamı sonlu bir kısmi toplamdır. Sonsuza dek aynı kuralı sürdürünce toplam (1 + r)/(1 − r)² olur.",
+      ],
+    ],
+    (g, t) => {
+      const r = g.choice ? 0.25 : 0.5,
+        count = Math.min(5, 1 + Math.floor(t * 4.999)),
+        total = (1 + r) / (1 - r) ** 2;
+      let partial = 0;
+      for (let i = 0; i < 5; i++) {
+        let w = 44 * Math.sqrt(r ** i),
+          n = 2 * i + 1,
+          y = 60 + i * 54;
+        center(g, 80, y + 26, n + " ×", 17, muted);
+        for (let j = 0; j < n; j++)
+          g.rect(124 + j * 47, y + (44 - w) / 2, w, w, i < count ? palette[i] : "#3a535d");
+        if (i < count) partial += n * r ** i;
+      }
+      center(g, 635, 124, "Kısmi toplam", 19, muted);
+      center(g, 635, 164, partial.toLocaleString("tr-TR", { maximumFractionDigits: 3 }), 29);
+      center(g, 635, 220, "Sonsuz toplam", 19, muted);
+      center(g, 635, 260, total.toLocaleString("tr-TR", { maximumFractionDigits: 3 }), 29, gold);
+      formula(g, "r = " + r.toLocaleString("tr-TR") + "     •     " + count + " satır toplandı");
+    },
+    ["r = 1/2", "r = 1/4"],
+  );
+  add(
+    "ispat-yontemleri",
+    "Tek kenarın karesinden artan hücre",
+    "“n² çiftse n çifttir” önermesinin karşıt tersini bir döşemeyle kur.",
+    [
+      ["Tek kenar", "Tek sayı n = 2k + 1 olsun. Bir n × n kare kur ve sağ alt hücreyi ayır."],
+      [
+        "Çiftle",
+        "Son sütun dışında her satırın uzunluğu çifttir. Son sütunun köşe dışındaki 2k hücresini de dikey çiftle.",
+      ],
+      [
+        "Karşıt ters",
+        "Yalnız bir hücre artar. Her tek n için n² tek olduğundan, n² çiftse n’nin tek olamayacağı kanıtlanır.",
+      ],
+    ],
+    (g, t) => {
+      let n = g.choice ? 7 : 5,
+        s = 32,
+        ox = 240 - n * s * 0.5,
+        oy = 178 - n * s * 0.5;
+      for (let y = 0; y < n; y++)
+        for (let x = 0; x < n; x++) g.rect(ox + x * s, oy + y * s, s - 1, s - 1, "#435d67", ink, 1);
+      let pair = 0,
+        max = (n * n - 1) / 2;
+      for (let y = 0; y < n; y++)
+        for (let x = 0; x < n - 1; x += 2) {
+          let d = g.phase(t, (pair / max) * 0.55, 0.38 + (pair / max) * 0.55);
+          if (d) g.rect(ox + x * s + 2, oy + y * s + 2, (2 * s - 5) * d, s - 5, palette[y % 3]);
+          pair++;
+        }
+      for (let y = 0; y < n - 1; y += 2) {
+        let d = g.phase(t, (pair / max) * 0.55, 0.38 + (pair / max) * 0.55);
+        if (d) g.rect(ox + (n - 1) * s + 2, oy + y * s + 2, s - 5, (2 * s - 5) * d, blue);
+        pair++;
+      }
+      g.rect(ox + (n - 1) * s + 3, oy + (n - 1) * s + 3, s - 7, s - 7, clay);
+      center(g, 580, 143, n + " × " + n, 35);
+      center(g, 580, 203, max + " çift", 26, jade);
+      center(g, 580, 251, "+ 1 tek hücre", 24, clay);
+      formula(g, "(2k + 1)² = 2(2k² + 2k) + 1");
+    },
+    ["5 × 5", "7 × 7"],
+  );
+  add(
+    "collatz",
+    "İki sayı ne zaman aynı yola girer?",
+    "Altı ve on üçten başlayan dizilerin kalan adımlarını karşılaştır. İki yol hangi sayıdan sonra birleşiyor?",
+    [
+      [
+        "İki başlangıç",
+        "Çift sayı yarıya iner, tek sayı için 3n + 1 alınır. İki başlangıca da aynı kural uygulanır.",
+      ],
+      ["Kesişme", "6 → 3 → 10 ve 13 → 40 → 20 → 10. İki dizi ilk kez 10 sayısında birleşir."],
+      [
+        "Ortak kuyruk",
+        "Bir sonraki sayı yalnız mevcut sayıya bağlıdır. Bundan sonra 5, 16, 8, 4, 2, 1 dizisi ortaktır. Bu gözlem iki başlangıç içindir.",
+      ],
+    ],
+    (g, t) => {
+      let upper = [
+          [85, 111, 6],
+          [179, 110, 3],
+        ],
+        lower = [
+          [62, 260, 13],
+          [141, 260, 40],
+          [212, 242, 20],
+        ],
+        common = [
+          [289, 178, 10],
+          [361, 178, 5],
+          [430, 178, 16],
+          [500, 178, 8],
+          [568, 178, 4],
+          [637, 178, 2],
+          [706, 178, 1],
+        ];
+      for (const [row, col] of [
+        [upper, gold],
+        [lower, blue],
+      ])
+        g.path(
+          [...row, common[0]].map((v) => v.slice(0, 2)),
+          col,
+          3,
+        );
+      g.path(
+        common.map((v) => v.slice(0, 2)),
+        jade,
+        3,
+      );
+      for (const [row, col] of [
+        [upper, gold],
+        [lower, blue],
+        [common, jade],
+      ])
+        row.forEach(([x, y, n]) => {
+          g.circle(x, y, 20, ink, col, 2);
+          center(g, x, y + 6, n, 17, col);
+        });
+      [upper, lower].forEach((row, j) => {
+        let list = [...row, ...common],
+          k0 = list.length - 1,
+          u = t * k0 * (1 - 1e-9),
+          k = Math.floor(u),
+          p = u - k,
+          a = list[k],
+          b = list[k + 1];
+        g.circle(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p + (j ? 5 : -5), 5, j ? blue : gold);
+      });
+      formula(g, "Aynı sayı  →  aynı devam");
+    },
+  );
+  window.AcelyaScenes.register(scenes);
+})();

@@ -190,11 +190,16 @@ try {
   const statsDigest = url("shared/digest/veri-ve-ornekleme.js");
   await page.goto(routeLesson);
   await page.locator("#kesif-defteri").waitFor();
-  await waitForCache(page, [routeLesson, statsDigest, url("shared/worked-figures.js")]);
+  const visualPacks = await page.locator('script[src*="shared/visual/"]').evaluateAll(scripts => scripts.map(s => s.src));
+  assert(visualPacks.length >= 2, "Dersin oynatıcısı ve görsel anlatım paketi");
+  await waitForCache(page, [routeLesson, statsDigest, url("shared/worked-figures.js"), ...visualPacks, url("shared/visual/player.css")]);
   await context.setOffline(true);
   await page.goto(url(firstLesson));
   assert(await page.getByRole("heading", { name: "Veri ve Örnekleme", exact: true }).isVisible(), "yoldan açılmış ders doğrudan da çevrimdışı açılır");
   await page.locator("#kesif-defteri").waitFor();
+  const scene = page.locator("#gorsel-anlatim");
+  await scene.locator(".chapters button").last().click();
+  assert.equal(await scene.locator(".time").inputValue(), "1000", "Çevrimdışı anlatımın son karesi");
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
   await estimate.getByRole("textbox").fill("Çevrimdışı tahminim");
