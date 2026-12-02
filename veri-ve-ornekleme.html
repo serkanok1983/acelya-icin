@@ -22,6 +22,7 @@
     .stat-values { color: var(--text-muted); font-variant-numeric: tabular-nums; }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="veri-ve-ornekleme">
   <main class="app-content lesson">
@@ -142,6 +143,25 @@
         <li><a href="https://online.stat.psu.edu/stat200/Lesson01">Penn State · Collecting Data</a></li>
       </ul>
     </section>
+
+  <section class="workshop-response" id="durak-anketi" data-lesson-workshop data-case-workshop aria-labelledby="durak-anketi-baslik">
+    <h2 id="durak-anketi-baslik">Duraktaki anket bütün kenti temsil eder mi?</h2>
+    <p>Kurgusal kentteki 120 yolcunun 84’ü merkezde, 36’sı çeperde oturuyor. Merkezdeki yolculuklar ortalama 14, çeperdekiler 32 dakika sürüyor. Belediye ilk gün yalnız merkez durağında görüşüyor. Ertesi gün aynı durakta daha çok kişiye ulaşabiliyor.</p>
+    <form>
+      <label for="durak-anketi-yorum">Yalnız merkezde yapılan görüşmelerin sayısını artırmak kent ortalamasını bulmaya yeter mi? İki bölgeyi içeren bir tahmin yaz.</label>
+      <textarea id="durak-anketi-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+      <label for="durak-anketi-gerekce">Kent ortalamasını hesaplarken 14 ve 32 dakikaya hangi ağırlıkları verdin? Bir sonraki görüşmeleri nerede yapardın?</label>
+      <textarea id="durak-anketi-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+      <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+    </form>
+    <template data-case-evidence>
+      <p data-label="Kentteki 120 kayıt">84 × 14 + 36 × 32 = 2.328 yolcu-dakika. Kişi başına 2.328 / 120 = 19,4 dakika düşüyor. İki bölgenin ortalamasını eşit ağırlıkla almak 23 dakika verir. Çeper o hesapta nüfus içindeki payından daha fazla temsil edilir.</p>
+      <p data-label="Merkezde kalan görüşmeler">Merkezdeki 84 kişinin tümüne ulaşsan bile o grubun ortalaması 14 dakikadır. Kent ortalamasıyla arada 5,4 dakika kalır. Kırk kişilik orantılı bir örneklemde 28 merkez, 12 çeper yolcusu seçebilirsin. Seçtiğin kişiler değişince örneklem ortalaması da değişebilir.</p>
+    </template>
+    <div data-after-comparison hidden>
+      <a href="#ornekleme" data-case-source>Aynı kentten üç yöntemle örneklem çek</a>
+    </div>
+  </section>
   </main>
   <script>
     (() => {
@@ -255,5 +275,8 @@
       renderSummary();
     })();
   </script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

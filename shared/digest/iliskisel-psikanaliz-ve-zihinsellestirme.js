@@ -35,21 +35,21 @@ window.ACELYA_DIGEST["iliskisel-psikanaliz-ve-zihinsellestirme"] = {
     "experiments": [
       {
         "title": "Harry Stack Sullivan · Kişilerarası örüntü",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Bir buluşmadaki sessizliğin tekrarlanan bir kişilerarası örüntü olup olmadığını sınamak için sonraki buluşmada hangi sırayı kaydedersin?",
         "do": "Atölyede ‘Harry Stack Sullivan · Kişilerarası örüntü’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Birden çok buluşmayı kişiler ve durumlar değişirken karşılaştır. İlk sözden sonra kimin hangi ilişki koşulunda beklediğini anlamak için sırayı kaydet.",
         "explain": "Sullivan’ın kişilerarası yaklaşımı, davranışın ilişkideki beklenti ve kaygı deneyimiyle birlikte nasıl geliştiğini inceler. Tek bir birey özelliği varsaymadan sıralı bir örüntü tarif edilebilir. Bir tek mesaj kalıcı bir kişilerarası örüntü göstermez. Dış koşullar, unutma veya plan değişikliği benzer bir sıra yaratabilir."
       },
       {
         "title": "Stephen Mitchell · İlişkisel alan",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Derya’nın geri çekilmesiyle Arda’nın sessizliği için iki farklı başlangıç sırası mümkün mü? Anlatılarını ayrı dinlersen ne ararsın?",
         "do": "Atölyede ‘Stephen Mitchell · İlişkisel alan’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "İki kişinin kendi anlatımını karşılaştır. Derya’nın geri çekilmesi ile Arda’nın sessizliği hangi sırada birbirini takip ediyor? Başka bir buluşmada aynı sıra oluşuyor mu?",
         "explain": "İlişkisel psikanalizde beklentiler ve eylemler iki kişinin birlikte oluşturduğu alanda anlam kazanır. Yardım olarak görülen bir hareket başka bir taraf için kapanma gibi anlaşılabilir. Karşılıklı etki her durumda eşit güç veya sorumluluk anlamına gelmez. Bağlam ve karar hakkı ayrıca gösterilmelidir."
       },
       {
         "title": "Jessica Benjamin · Karşılıklı tanınma",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "İki kişi ötekinin niyetini tahmin etmek yerine kendi amacını dile getirirse konuşmada artık neyi doğrudan gözleyebilirsin?",
         "do": "Atölyede ‘Jessica Benjamin · Karşılıklı tanınma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "İlk örnekte iki kişi ötekinin niyetine ilişkin kendi çıkarımına dayanıyordu. Burada iki ayrı amaç konuşmada ayrıca ifade edilir ve gözlenebilir veri haline gelir.",
         "explain": "Benjamin, ötekinin kendine ait bir bakışı ve öznelliği olduğunu tanımanın ilişki içinde nasıl mümkün olduğunu sorar. İki tarafın amacı aynı olmak zorunda kalmaz. Bir kişinin görüşünü ifade etmesi tek başına karşılıklı tanınmanın oluştuğunu göstermez. Ötekinin bunu nasıl karşıladığına da bakılır."

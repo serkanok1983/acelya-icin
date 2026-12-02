@@ -35,21 +35,21 @@ window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
     "experiments": [
       {
         "title": "Gregory Bateson · İletişim ve geri besleme",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Hatırlatma mesajıyla geciken yanıt arasında bir döngü gördüğünde, başka bir günde hangi sıra bu yorumunu zayıflatır?",
         "do": "Atölyede ‘Gregory Bateson · İletişim ve geri besleme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir.",
         "explain": "İletişim yaklaşımı bir eylemin sonraki mesaja nasıl koşul sağladığını inceler. Artan hatırlatma ile uzayan gecikme birlikte yinelenen bir döngü oluşturabilir. Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz."
       },
       {
         "title": "Murray Bowen · Üçgen ve farklılaşma",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "İki kişi arasındaki yazışmaya üçüncü biri girdiğinde akışın nasıl değiştiğini hangi iki olayla karşılaştırırsın?",
         "do": "Atölyede ‘Murray Bowen · Üçgen ve farklılaşma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "İlk iki kişinin birbirine ve üçüncü kişiye yazdığı mesajların ne zaman geldiğini karşılaştır. Üçüncü kişinin devreye girmediği bir olay benzer bir gecikme yaratıyor mu?",
         "explain": "Bowen’ın yaklaşımında üçgen iki kişinin ilişkisine üçüncü bir kişinin nasıl katıldığını sorar. Farklılaşma ise bağ sürerken kişinin kendi duruşunu korumasını inceleyen kuramsal bir kavramdır. Üç kişilik her konuşma aynı tür üçgeni oluşturmaz. Kuramsal bir desen için sıralama ve ilişki bağlamı gösterilmelidir."
       },
       {
         "title": "Salvador Minuchin · Yapı ve sınırlar",
-        "predict": "Örneği görmeden önce bu yaklaşımın hangi gözleme ağırlık vereceğini yaz.",
+        "predict": "Bir aile takvimine yazabilmekle toplantı saatini değiştirebilmek aynı yetkiyi mi gösterir? Neye bakarak karar verirsin?",
         "do": "Atölyede ‘Salvador Minuchin · Yapı ve sınırlar’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Takvime yazma hakkı, toplantıda söz alma ve saat değişikliğini onaylama ayrı gözlemlerdir. İzinler ve fiilen yapılanları bir sonraki toplantıda karşılaştır.",
         "explain": "Yapısal yaklaşımın alt sistem, sınır ve yetki kavramları, hangi kararların kimler arasında ve hangi kuralla alındığını incelemeye yarar. Her aile aynı karar biçimini gerektirmez. Bir düzen kültür, koşul ve değişen işlevleri içinde değerlendirilir."

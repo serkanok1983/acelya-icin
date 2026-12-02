@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
     "experiments": [
       {
         "title": "Düz ve yuvarlak",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Defne’nin sözüyle anahtarı tutan eli farklı şeyler anlatırsa, onu bekçiden ayıran hangi özelliği araştırırsın?",
         "do": "Atölyede ‘Düz ve yuvarlak’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Bekçinin tekrarı onu bir nitelikle tanıtır. Defne’nin sözü ile eyleminin farklı yönlere gitmesi, geçmiş davranışlarıyla sınanabilecek bir karmaşıklık kurar.",
         "explain": "Forster’ın düz karakteri çoğunlukla tek bir nitelik etrafında kurulur. Yuvarlak kişi, daha önceki davranışlarıyla ilişkilendirilebilen türden bir sürpriz yapabilir. Tek bir beklenmedik hareket yuvarlaklığı göstermez. Kararın önceki ve sonraki seçimlerle nasıl birleştiği önemlidir."
       },
       {
         "title": "Karakter arkı",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Defne daha önce sahiplendiği anahtarı bu kez bırakırsa, arkadaşının hangi tepkisi değişimin sonucunu gösterebilir?",
         "do": "Atölyede ‘Karakter arkı’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Eskiden anahtarı sahiplenen kişinin bu defa onu bırakması karşılaştırılabilir iki eylem sağlar. Ardından arkadaşının davranışı değişimin sonucunu gösterir.",
         "explain": "Ark, bir hikâye boyunca kararların veya değerlerin nasıl değiştiğini izlemenin bir yoludur. Başlangıç ve son arasında bir fark gösterir. Aradaki olaylar olmadan bir değer değişimini kesinleştiremeyiz. Defne yalnızca o gün yorgun veya aceleci de olabilir."
       },
       {
         "title": "Motivasyon ve iç çatışma",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Verilmiş bir söz ile anahtarı teslim etme kararı çatışıyorsa, Defne’nin gerekçesini anlamak için hangi bilgiyi ararsın?",
         "do": "Atölyede ‘Motivasyon ve iç çatışma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Açıklama, sözün açıkça anılması ve ardından anahtarın verilmesiyle desteklenir. Sözün içeriğinin bir sonraki sahnede öğrenilmesi yorumu değiştirir.",
         "explain": "Bir eylemin ardında bağdaşmayan iki amaç olabilir. Verilmiş sözü tutmak ve arkadaşının yanında olmak aynı anda istenebilir. Bir karakterin dürtülerini gerçek bir kişinin klinik değerlendirmesi gibi ele alma. Yorumun ölçütü metinde kurulan ilişkilerdir."

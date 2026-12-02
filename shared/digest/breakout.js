@@ -10,7 +10,7 @@ window.ACELYA_DIGEST["breakout"] = {
   hook:
     "Kaliforniya, 1970'lerin ortası. Gündüzleri Hewlett-Packard'da çalışan genç bir mühendis, dört gece üst üste Atari'de sabahlayıp bir oyunun devresini kuruyor; arkadaşı Steve Jobs teslim tarihini dört gün diye söz vermiş. Ekranda bir top, bir raket ve bir tuğla duvarı var. Peki top, tuğlaya alttan mı yandan mı çarptığını nereden biliyor?",
   bigIdea:
-    "Breakout'ta her çarpışma tek bir işlemdir: hız vektörünün yüzeye dik bileşenini ters çevirmek. Duvar ve tuğla bunu <strong>yansıma yasası</strong>yla yapar; raket ise yasayı bilerek çiğner ve topun yönünü, çarpma noktası üzerinden senin eline verir.",
+    "Top duvara ya da tuğlaya çarptığında hızının yüzeye dik bileşeni yön değiştirir. Raketten ayrılırken gideceği yönü topun raketin neresine çarptığı belirler. Bu yüzden aynı açıyla gelen iki topu farklı yönlere gönderebilirsin.",
   story: [
     "Pong 1972'de iki kişiyi karşı karşıya getirmişti; rakibin yoksa oyun da yoktu. Atari'nin kurucusu Nolan Bushnell aynı topu ve raketi tek kişinin oynayabileceği bir oyuna çevirmek istedi ve Steve Bristow'la birlikte fikri buldu: rakibin yerine bir duvar koy, top duvardan parça koparsın. Fikir tümüyle yeni değildi; Ramtek'in 1974 tarihli Clean Sweep'i benzer bir şey denemişti. Asıl sorun maliyetti. O yılların oyunlarında işlemci yoktu; her şey mantık çipleriyle kuruluyordu ve bir Atari oyunu 150–170 çip tutuyordu. Bushnell prototip işini şirketin genç teknisyeni Steve Jobs'a verdi: 750 dolar, ayrıca tasarım 50 çipin altına indiği her çip için 100 dolar prim. Jobs dört günde teslim edeceğini söyledi.",
     "Jobs işi arkadaşı Steve Wozniak'a götürdü. Wozniak gündüz Hewlett-Packard'daki işine gidiyor, gece Atari'de çalışıyordu; dört gecenin sonunda devre hazırdı. Çizimi 42 çip kullanıyordu, teslim edilen deneme kartında 44 çip vardı. Atari bu tasarımı üretmedi: kart o kadar sıkıştırılmıştı ki şirketin alışılmış montaj ve test yöntemlerine uymuyordu. Fabrikadan çıkan sürümde 100 dolayında çip vardı; Wozniak yine de oyunun kendi tasarımıyla birebir aynı oynandığını söyler. Hikâyenin para kısmı Wozniak'ın anlatımına ve sonradan yazılanlara dayanır: Wozniak 350 dolar aldığını, toplamın 700 dolar olduğunu sandığını anlatır; sonradan yazılanlara göre ise Atari 5000 dolarlık bir prim ödemiş, Jobs bunu ondan gizlemiştir.",
@@ -139,7 +139,7 @@ window.ACELYA_DIGEST["breakout"] = {
     {
       myth: "Top hızlandıkça tuğlaların içinden geçmeye başlar.",
       truth:
-        "Bu oyunda hayır. Tünelleme, bir adımdaki sıçramanın yakalama penceresini aşmasıyla olur. Top en çok 7.13 piksel/adım hıza ulaşır; tuğlanın penceresi 36, raketinki 26 pikseldir. İki tuğlanın birden kırılıp topun yoluna devam ettiğini görürsen sebep hız değil, kodun adım başına tek tuğla işlemesidir.",
+        "Bu oyunda hayır. Tünelleme, bir adımdaki sıçramanın yakalama penceresini aşmasıyla olur. Top en çok 7.13 piksel/adım hıza ulaşır; tuğlanın penceresi 36, raketinki 26 pikseldir. Top iki sıraya birden değebilir. Oyun her adımda tek tuğlayı kaldırır. İki ardışık adımda dikey hız iki kez yön değiştirirse iki tuğla kaybolur ve top ilk yönünde ilerler.",
     },
     {
       myth: "Tuğlaya çarpan top her zaman geri, aşağı doğru döner.",

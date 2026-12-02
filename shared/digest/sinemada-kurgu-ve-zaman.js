@@ -36,24 +36,25 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#iki-plan-sirasi'>Anahtarı seyirci ne zaman bulur?</a>",
     "experiments": [
       {
         "title": "Kronolojik anlatı",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Anahtarın bırakıldığı anı yolcunun gelişinden önce görürsen seyirci olarak yolcudan fazla ne bilirsin?",
         "do": "Atölyede ‘Kronolojik anlatı’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Olaylar gerçekleşme sırasıyla gösterilir. Seyirci anahtarın yerini yolcudan önce bilir.",
         "explain": "Kronolojik dizim, bir hareketin sonrakine nasıl koşul sağladığını izlemeyi kolaylaştırır. Yolcunun bilmediği bir şeyi bilmek de gerilim üretebilir. Kronolojik olmak anlatının eksiksiz olduğu anlamına gelmez. Geçen yirmi dakikanın önemli bölümleri atlanabilir."
       },
       {
         "title": "Paralel kurgu",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "İki ayrı eylem arasında gidip gelen kesmeler onların aynı anda gerçekleştiğini düşündürse bunu hangi ayrıntıyla sınarsın?",
         "do": "Atölyede ‘Paralel kurgu’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "İki eylem çizgisi aralarında gidip gelen kesmelerle sunulur. Bu alıştırmada saat yazıları eşzamanlılığı açık eder.",
         "explain": "Bir çizginin sonucu diğerine bağlanıyorsa seyirci karşılaşma veya gecikme bekler. Paralel bağ bazen zamansal değil, karşılaştırmalı ve tematik olabilir. Yalnız art arda kesilmiş iki farklı yer, aynı anda geçtiklerini ispatlamaz. Saat, ortak ses veya eylem gibi bağlayıcı kanıt bul."
       },
       {
         "title": "Elips ve boşluk",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kesmeden sonra yolcu kutuyu boş bulursa anahtara ne olduğunu tahmin edersin? Bu çıkarımı sınamak için hangi eksik anı görmek isterdin?",
         "do": "Atölyede ‘Elips ve boşluk’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Aradaki zaman ve anahtarın taşınması gösterilmez. Son durumdan bir şeyin değiştiğini çıkarırız.",
         "explain": "Elips olay zamanını kısaltır ya da bir nedeni daha sonra öğrenilecek biçimde bırakır. Aynı atlama bu iki işlevi birlikte taşıyabilir. Asıl olayın atlandığını anlamak için öncesi ve sonrasında yeterli iz gerekir. Hangi bilginin saklı kaldığını açıkça belirt."

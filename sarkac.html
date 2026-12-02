@@ -114,6 +114,7 @@
       </div>
     </form>
     <p class="note" id="trialStorage">Son tahminin ve ölçümlerin bu tarayıcıda saklanır.</p>
+    <a id="trialNotebook" href="defterim.html#kayit-sarkac" hidden>Defterimde aç</a>
     <p id="trialStatus" role="status"></p>
     <dl id="trialResults" hidden>
       <div><dt>Tahminin</dt><dd id="trialPrediction">—</dd></div>
@@ -243,7 +244,6 @@
   const trialButton = document.getElementById("trialSubmit");
   const trialStatus = document.getElementById("trialStatus");
   const trialNumber = new Intl.NumberFormat("tr-TR", { useGrouping: false, maximumSignificantDigits: 14 });
-  const periodNumber = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   let trial = null;
   let measuring = false;
 
@@ -265,9 +265,16 @@
     return null;
   }
 
-  function saveTrial() {
+  function rememberTrial(restored, trialPhase) {
+    if (!trial) return;
+    const { own, evidence } = window.AcelyaNotebookRecords.pendulumReading(trial);
+    window.AcelyaNotebookRecords.remember("sarkac", own, evidence, restored, trialPhase);
+  }
+
+  function saveTrial(trialPhase = "progress") {
     try {
       localStorage.setItem(trialKey, JSON.stringify(trial));
+      rememberTrial(false, trialPhase);
     } catch {
       storageUnavailable();
     }
@@ -275,6 +282,7 @@
 
   function showTrial() {
     document.getElementById("trialResults").hidden = !trial;
+    document.getElementById("trialNotebook").hidden = !trial;
     document.getElementById("trialTheory").hidden = !trial?.long;
     trialInput.readOnly = measuring;
     trialButton.textContent = measuring ? "Ölçümü durdur" : "Tahminimi kaydet ve ölç";
@@ -282,16 +290,17 @@
       trialStatus.textContent = "";
       return;
     }
-    document.getElementById("trialPrediction").textContent = trialNumber.format(trial.guess) + " kat";
-    document.getElementById("trialShort").textContent = trial.short ? periodNumber.format(trial.short) + " s" : "—";
-    document.getElementById("trialLong").textContent = trial.long ? periodNumber.format(trial.long) + " s" : "—";
-    const ratio = trial.long ? periodNumber.format(trial.long / trial.short) : null;
-    document.getElementById("trialRatio").textContent = ratio ? ratio + " kat" : "—";
+    const { own, evidence } = window.AcelyaNotebookRecords.pendulumReading(trial);
+    document.getElementById("trialPrediction").textContent = own[0].text;
+    document.getElementById("trialShort").textContent = evidence[0]?.text || "—";
+    document.getElementById("trialLong").textContent = evidence[1]?.text || "—";
+    const ratio = evidence[2]?.text;
+    document.getElementById("trialRatio").textContent = ratio || "—";
     if (measuring) {
       const length = trial.short ? "2,00" : "0,50";
       trialStatus.textContent = state.running ? length + " m için denge geçişleri ölçülüyor…" : "Simülasyon duraklatıldı. Ölçüm için simülasyona devam et.";
     } else if (ratio) {
-      trialStatus.textContent = "Tahminin " + trialNumber.format(trial.guess) + " kattı. Ölçülen oran yaklaşık " + ratio + " kat.";
+      trialStatus.textContent = "Tahminin " + trialNumber.format(trial.guess) + " kattı. Ölçülen oran yaklaşık " + ratio + ".";
       trialButton.textContent = "Tahminimi kaydet ve yeniden ölç";
     } else {
       trialStatus.textContent = "Ölçüm yarıda kaldı. Aynı tahminle kaldığın uzunluktan devam edebilirsin.";
@@ -301,6 +310,7 @@
   function restoreTrial() {
     measuring = false;
     trial = readTrial();
+    rememberTrial(true, "progress");
     trialInput.value = trial ? trialNumber.format(trial.guess) : "";
     showTrial();
   }
@@ -335,8 +345,9 @@
       trialInput.reportValidity();
       return;
     }
-    if (trial?.guess !== guess || trial.long) trial = { guess, short: null, long: null };
-    saveTrial();
+    const newTrial = trial?.guess !== guess || Boolean(trial.long);
+    if (newTrial) trial = { guess, short: null, long: null };
+    saveTrial(newTrial ? "start" : "progress");
     measuring = true;
     measureTrialLength();
   });

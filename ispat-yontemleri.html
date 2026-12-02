@@ -58,7 +58,8 @@ body.app-page canvas.ip-canvas{display:block;width:100%;height:auto;aspect-ratio
 .ip-next{margin-top:30px;border:1px solid var(--border);border-radius:13px;padding:16px;background:var(--bg-panel)}.ip-next h2{font-size:1.12rem;margin:0 0 8px}.ip-next p{font-size:.87rem;line-height:1.8;margin:0 0 8px}.ip-next ul{margin:0 0 8px;padding-left:1.2em;font-size:.87rem;line-height:1.9}.ip-next a{color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ip-grid>aside.ip-first{order:-1}.ip-intro,.ip-grid,.ip-cards{grid-template-columns:1fr}.ip-panel{padding:14px}.ip-method{padding:13px}.ip-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}body.app-page canvas.ip-canvas{aspect-ratio:1.7}.ip-two{grid-template-columns:1fr 1fr}}
-</style></head><body class="app-page" data-page="ispat-yontemleri"><main class="app-content"><h1>İspat Yöntemleri</h1><p class="hint">Bir örnekte doğru olan her zaman doğru mudur? İspat, bir iddianın sonsuz sayıda durumun hepsinde neden doğru olduğunu birkaç satırda gösterir. Yöntemleri tek tek dene, karışık adımlardan bir ispat kur, hatalı ispatın kusurlu satırını bul ve iddiaları sayılarla sına.</p>
+</style><link rel="stylesheet" href="shared/workshop-response.css">
+</head><body class="app-page" data-page="ispat-yontemleri"><main class="app-content"><h1>İspat Yöntemleri</h1><p class="hint">Bir örnekte doğru olan her zaman doğru mudur? İspat, bir iddianın sonsuz sayıda durumun hepsinde neden doğru olduğunu birkaç satırda gösterir. Yöntemleri tek tek dene, karışık adımlardan bir ispat kur, hatalı ispatın kusurlu satırını bul ve iddiaları sayılarla sına.</p>
 
 <section class="ip-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>Örnek kanıt değildir</h2><p>n² + n + 41 ifadesi n = 0, 1, …, 39 için hep asal sayı verir; n = 40'ta 1681 = 41 · 41 olur. Kırk başarılı deneme, kırk birincinin sonucunu söylemez. İspat ise sonsuz sayıda n'yi aynı anda kapsar.</p></article><article><h2>İspat bir zincirdir</h2><p>Her satır, tanımlardan, kabul edilmiş aksiyomlardan, daha önce kanıtlanmış sonuçlardan ya da önceki satırlardan geçerli bir kuralla çıkar. Tek bir kopuk halka bütün zinciri geçersiz kılar; sonuç doğru olsa bile.</p></article><article><h2>Önce mantık</h2><p>Bu sayfa “ve, veya, ise, değil” bağlaçlarını ve doğruluk tablolarını bildiğini varsayar; onlar <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasında. Burada aynı kuralları matematiksel ispat yazmak için kullanıyoruz.</p></article></section>
 
@@ -266,6 +267,25 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p>Açılan kaynaklar: <a href="https://en.wikipedia.org/wiki/Euclid%27s_theorem" rel="noopener">Wikipedia, Euclid's theorem</a> (Elemanlar IX.20; Öklid'in ispatının çelişki değil doğrudan olduğu) · <a href="https://en.wikipedia.org/wiki/Fermat_number" rel="noopener">Wikipedia, Fermat number</a> (Euler 1732: F₅ = 641 · 6 700 417) · <a href="https://en.wikipedia.org/wiki/Lucky_numbers_of_Euler" rel="noopener">Wikipedia, Lucky numbers of Euler</a> (k² − k + 41, k = 1 … 40; altı şanslı sayı) · <a href="https://en.wikipedia.org/wiki/Heegner_number" rel="noopener">Wikipedia, Heegner number</a> (Rabinowitsch 1913; Heegner 1952, Baker ve Stark 1966) · <a href="https://en.wikipedia.org/wiki/All_horses_are_the_same_color" rel="noopener">Wikipedia, All horses are the same color</a> (Pólya 1954, Cohen 1961) · <a href="https://en.wikipedia.org/wiki/Goldbach%27s_conjecture" rel="noopener">Wikipedia, Goldbach's conjecture</a> (1742 mektuplaşması; 4 × 10¹⁸'e kadar doğrulama, Oliveira e Silva, 2014) · <a href="https://en.wikipedia.org/wiki/Gelfond%E2%80%93Schneider_theorem" rel="noopener">Wikipedia, Gelfond–Schneider theorem</a> (1934).</p>
 <p>Hesap notları: sayfadaki bütün karşı örnekler ve çarpanlar sayfanın kendi çekirdeğinde hesaplanır (BigInt tam sayı aritmetiği; 10⁷'ye kadar Eratosthenes eleği; üstünde ilk 13 asal tabanlı Miller–Rabin sınaması, 3 317 044 064 679 887 385 961 981'den küçük sayılar için kesin sonuç verir; sınır Sorenson ve Webster'ın 2015'teki hesabıdır, bkz. <a href="https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test" rel="noopener">Wikipedia, Miller–Rabin primality test</a>). 991n² + 1 için verilen karşı örnek, x² − 991y² = 1 Pell denkleminin √991'in zincir kesrinden bulunan en küçük çözümüdür; sayfa onu açılışta yeniden hesaplar ve eşitliği doğrular. Hatalı ispat örnekleri ve alıştırmalar bu sayfa için yazılmıştır.</p>
 <p>Sayılar Türkçe yazılır: ondalık ayırıcı virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı ince boşluk. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
+
+<section class="workshop-response" id="asal-siniri" data-lesson-workshop data-case-workshop aria-labelledby="asal-siniri-baslik">
+  <h2 id="asal-siniri-baslik">Kırk asal sayıdan sonra hangi deneme belirleyici?</h2>
+  <p>n² + n + 41 ifadesi n = 0’dan 39’a kadar asal sonuç veriyor. Bir okur, “Bunu her doğal sayı için kullanabilirim” diyor. Formülü n = 40 ve n = 41 için sınamayı düşün.</p>
+  <form>
+    <label for="asal-siniri-yorum">Bu iki girdide hangi sonuçları beklersin? Birinde bile bileşik sayı bulursan okurun iddiası hakkında ne söyleyebilirsin?</label>
+    <textarea id="asal-siniri-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+    <label for="asal-siniri-gerekce">Kullandığın çarpanı yaz. İki yeni sayının da asal çıktığı bir durumda aynı mantıkla hangi sonuca varabilirdin?</label>
+    <textarea id="asal-siniri-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+  </form>
+  <template data-case-evidence>
+    <p data-label="Sınırdaki iki değer">n = 40 için 40² + 40 + 41 = 1.681 = 41 × 41. n = 41 için 41² + 41 + 41 = 1.763 = 41 × 43. İkisi de 1 ve kendisi dışında bir çarpan taşır.</p>
+    <p data-label="İddiaya dönüş">Tek bir karşı örnek “her doğal sayı” iddiasını çürütür. Kırk başarılı deneme başlangıç aralığı hakkında kanıttır. İki yeni deneme de asal çıksaydı yalnızca sınanan aralık genişlerdi. Tüm doğal sayıları kapsayan bir gerekçe yine gerekirdi.</p>
+  </template>
+  <div data-after-comparison hidden>
+    <a href="#tab-yontem" data-case-source>Karşı örnekle çürütme deneylerini aç</a>
+  </div>
+</section>
 </main><script>
 /* KERNEL-BEGIN */
 /* İspat yöntemleri çekirdeği: saf işlevler ve veri; DOM'a dokunmaz. Büyük sayılar BigInt; bütün rastgelelik tohumlu. */
@@ -845,4 +865,7 @@ $('clList').innerHTML=quizList(K.CLASSIFY,'cl',()=>K.KINDS,c=>c.ans,c=>c.text);$
 buildCt();buildFlawed();resetDil();resetYontem();resetTum();resetKur();resetHata();resetPr();
 new ResizeObserver(()=>{if(active==='tumevarim')drawDomino();}).observe($('dCanvas'));new MutationObserver(()=>drawDomino()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
-</script></body></html>
+</script>
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
+</body></html>

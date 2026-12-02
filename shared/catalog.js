@@ -27,7 +27,20 @@ window.ACELYA_CATALOG = {
         "Birincil kaynak",
         "Nedensellik",
         "Araştırma özeti"
-      ]
+      ],
+      "fields": {
+        "kapsam": {
+          "label": "İddianın kapsamı",
+          "options": {
+            "risk": "Yolculuk başına kaza riski yarıya indi.",
+            "kayit": "İki caddede de kaza sayısı yarıya indi.",
+            "etki": "Ana caddedeki azalmanın tek nedeni yeni yol."
+          }
+        },
+        "cumle": {
+          "label": "Özet cümlen"
+        }
+      }
     }
   },
   "akiskanlar-mekanigi": {
@@ -54,7 +67,21 @@ window.ACELYA_CATALOG = {
         "Bernoulli denklemi",
         "Statik basınç",
         "Venturi borusu"
-      ]
+      ],
+      "fields": {
+        "degisim": {
+          "label": "Tahminin",
+          "options": {
+            "ikisi-artar": "Basınç farkı da seviye farkı da artar.",
+            "basinc-artar": "Basınç farkı artar, seviye farkı aynı kalır.",
+            "ikisi-ayni": "Her iki fark da aynı kalır.",
+            "seviye-azalir": "Basınç farkı aynı kalır, seviye farkı azalır."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "algi-psikolojisi": {
@@ -81,7 +108,21 @@ window.ACELYA_CATALOG = {
         "Ebbinghaus yanılsaması",
         "Büyüklük algısı",
         "Görsel bağlam"
-      ]
+      ],
+      "fields": {
+        "izlenim": {
+          "label": "İlk izlenimin",
+          "options": {
+            "sol": "Soldaki daha büyük göründü.",
+            "sag": "Sağdaki daha büyük göründü.",
+            "ayni": "İkisi aynı büyüklükte göründü.",
+            "belirsiz": "Karar veremedim."
+          }
+        },
+        "gerekce": {
+          "label": "Gözlemin ve gerekçen"
+        }
+      }
     }
   },
   "algoritma-karmasikligi": {
@@ -99,7 +140,25 @@ window.ACELYA_CATALOG = {
       "NP-tam",
       "Sözde polinom",
       "Yaklaşıklık oranı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-algoritma",
+      "title": "Küçük girdide önde olan yöntem önde kalır mı?",
+      "summary": "20n ve n² adımlık iki yöntem arasında küçük ve büyük bir girdi için seçim yap, kararın değiştiği eşiği bul.",
+      "concepts": [
+        "İşlem sayısı",
+        "Büyüme sınıfı",
+        "Kesişim"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "algoritmalar": {
     "title": "Algoritmalar: Adımları Sayma Sanatı",
@@ -238,7 +297,20 @@ window.ACELYA_CATALOG = {
         "Sezdirim",
         "Edimsöz",
         "Bağlam"
-      ]
+      ],
+      "fields": {
+        "okuma": {
+          "label": "İlk yorumun",
+          "options": {
+            "rica": "Ekin kapıyı kapatmamı istiyor.",
+            "gozlem": "Ekin kaydın nasıl alındığını belirtiyor.",
+            "baska": "Başka türlü okudum ya da iki yorum arasında kaldım."
+          }
+        },
+        "dayanak": {
+          "label": "Dayandığın ipucu"
+        }
+      }
     }
   },
   "anlati-yapisi-ve-edebiyat-cozumlemesi": {
@@ -265,7 +337,20 @@ window.ACELYA_CATALOG = {
         "Anakroni",
         "Geriye dönüş",
         "Tanıma"
-      ]
+      ],
+      "fields": {
+        "etki": {
+          "label": "İlk okuman",
+          "options": {
+            "bekleyis": "Dadının şimdi ne yapacağını merak ediyorum.",
+            "tanima": "Dadının tanıdığı izin Odysseus’un geçmişindeki yerini düşünüyorum.",
+            "baska": "Bende başka bir etki uyandırıyor."
+          }
+        },
+        "gerekce": {
+          "label": "Sahnedeki dayanağın"
+        }
+      }
     }
   },
   "anlatim-teknikleri": {
@@ -280,7 +365,25 @@ window.ACELYA_CATALOG = {
       "Serbest dolaylı anlatım",
       "Geri dönüş",
       "Elips"
-    ]
+    ],
+    "workshop": {
+      "anchor": "anahtar-anlaticisi",
+      "title": "Anahtarı kimin aldığını bu cümlelerden bilebilir miyiz?",
+      "summary": "Defne’nin kayıp anahtar sahnesindeki sorunun sesini yorumla, anlatıcının yeni cümlesiyle kişinin bildiği ve sezdiği ayrıntıları ayır.",
+      "concepts": [
+        "Odaklanma",
+        "Serbest dolaylı anlatım",
+        "Anlatıcı"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "antropoloji-kuramlari": {
     "title": "Antropoloji Kuramları ve Etnografik Yöntem",
@@ -303,7 +406,20 @@ window.ACELYA_CATALOG = {
         "Etnografi",
         "Katılımlı gözlem",
         "Saha notu"
-      ]
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yorumun ve dayanağın"
+        },
+        "kayit": {
+          "label": "İlk bakacağın kayıt",
+          "options": {
+            "anlati": "Sofraya katılan iki kişinin sözleri",
+            "gozlem": "Sonraki üç cumartesinin gözlemleri",
+            "defter": "Fırının eski toplantı defteri"
+          }
+        }
+      }
     }
   },
   "aristoteles-felsefesi": {
@@ -361,7 +477,20 @@ window.ACELYA_CATALOG = {
         "Stratigrafi",
         "Harris matrisi",
         "Göreli tarihleme"
-      ]
+      ],
+      "fields": {
+        "sira": {
+          "label": "Önerdiğin sıra",
+          "options": {
+            "duvar": "Önce duvar örüldü.",
+            "dolgu": "Önce çukur doldu.",
+            "acik": "Her iki sıra da mümkün."
+          }
+        },
+        "dayanak": {
+          "label": "Kesitteki dayanağın"
+        }
+      }
     }
   },
   "aruz-ve-hece-olcusu": {
@@ -379,7 +508,25 @@ window.ACELYA_CATALOG = {
       "Zihaf",
       "Med ve vasl",
       "Durak"
-    ]
+    ],
+    "workshop": {
+      "anchor": "dizenin-duragi",
+      "title": "Sekiz heceli iki dize aynı yerde durur mu?",
+      "summary": "Sekiz heceli iki özgün dizeye durak koy, 4 + 4 bölünmesinin hangi dizede sözcük sınırına geldiğini heceleyerek denetle.",
+      "concepts": [
+        "Hece ölçüsü",
+        "Durak",
+        "Sözcük sınırı"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "asal-rsa": {
     "title": "Asal Sayılar ve RSA: Elekten Şifreye",
@@ -422,7 +569,20 @@ window.ACELYA_CATALOG = {
         "Eşdeğerlik noktası",
         "Titrasyon",
         "pH"
-      ]
+      ],
+      "fields": {
+        "hacim": {
+          "label": "Baz hacmi tahminin",
+          "options": {
+            "hcl": "HCl içeren erlene daha çok",
+            "asetik": "Asetik asit içeren erlene daha çok",
+            "esit": "İkisine de aynı hacimde"
+          }
+        },
+        "ph": {
+          "label": "Asetik asit için pH tahminin"
+        }
+      }
     }
   },
   "asteroids": {
@@ -483,7 +643,21 @@ window.ACELYA_CATALOG = {
         "Çiğ noktası",
         "Yükselme yoğuşma düzeyi",
         "Nem"
-      ]
+      ],
+      "fields": {
+        "gun": {
+          "label": "Bulut tahminin",
+          "options": {
+            "a": "Yalnız A günü",
+            "b": "Yalnız B günü",
+            "ikisi": "İki gün de",
+            "hicbiri": "İki günde de bulut oluşmaz"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "atom-orbitalleri": {
@@ -544,7 +718,21 @@ window.ACELYA_CATALOG = {
         "İlk dördün",
         "Son dördün",
         "Ufuk"
-      ]
+      ],
+      "fields": {
+        "evre": {
+          "label": "Gözlem tahminin",
+          "options": {
+            "ilk": "Yalnız ilk dördün günü",
+            "son": "Yalnız son dördün günü",
+            "ikisi": "Her iki gün de",
+            "hicbiri": "İki günde de Ay ufkun altında olur"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "ayrik-olasilik-dagilimlari": {
@@ -570,7 +758,20 @@ window.ACELYA_CATALOG = {
         "Binom dağılımı",
         "Poisson limiti",
         "Geometrik bellek"
-      ]
+      ],
+      "fields": {
+        "yakin": {
+          "label": "Yakınlık tahminin",
+          "options": {
+            "oniki": "0,12 civarı",
+            "sifiriki": "0,02 civarı",
+            "bes": "0,50 civarı"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "bagisiklik-ve-mikrobiyoloji": {
@@ -680,7 +881,15 @@ window.ACELYA_CATALOG = {
         "Kanıt",
         "Kadraj",
         "Düşünümsellik"
-      ]
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk planı nasıl okudun?"
+        },
+        "kayit": {
+          "label": "Aradığın ek kanıt"
+        }
+      }
     }
   },
   "bellek-ve-ogrenme": {
@@ -707,7 +916,25 @@ window.ACELYA_CATALOG = {
         "Yeniden öğrenme",
         "Tasarruf yöntemi",
         "Unutma eğrisi"
-      ]
+      ],
+      "fields": {
+        "ebbinghaus": {
+          "label": "Ebbinghaus için tahminin",
+          "options": {
+            "azalir": "Tasarruf azalır",
+            "ayni": "Aynı kalır",
+            "artar": "Tasarruf artar"
+          }
+        },
+        "mack": {
+          "label": "Mack için tahminin",
+          "options": {
+            "azalir": "Tasarruf azalır",
+            "ayni": "Aynı kalır",
+            "artar": "Tasarruf artar"
+          }
+        }
+      }
     }
   },
   "besin-agi": {
@@ -734,7 +961,20 @@ window.ACELYA_CATALOG = {
         "Besin ağı",
         "Besin zinciri",
         "Erişilebilirlik"
-      ]
+      ],
+      "fields": {
+        "yol": {
+          "label": "Tahminin",
+          "options": {
+            "fare": "Tarla faresi çıkarılan ağda",
+            "cekirge": "Çekirge çıkarılan ağda",
+            "esit": "İkisinde de eşit sayıda yol kalır"
+          }
+        },
+        "gerekce": {
+          "label": "İzlediğin yol"
+        }
+      }
     }
   },
   "bicimsel-diller-ve-otomata-teorisi": {
@@ -778,7 +1018,20 @@ window.ACELYA_CATALOG = {
         "LZ77",
         "Kayıpsız sıkıştırma",
         "Artıklık"
-      ]
+      ],
+      "fields": {
+        "ileti": {
+          "label": "Boy tahminin",
+          "options": {
+            "ilk": "Birinci ileti",
+            "ikinci": "İkinci ileti",
+            "esit": "İkisi de eşit"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "bilgisayar-sistemleri-ve-mimarisi": {
@@ -805,7 +1058,21 @@ window.ACELYA_CATALOG = {
         "Önbellek",
         "Önbellek ıskası",
         "Cache miss"
-      ]
+      ],
+      "fields": {
+        "onbellek": {
+          "label": "İkinci tarama tahminin",
+          "options": {
+            "kucuk": "Yalnız 128 baytlık önbellekle",
+            "buyuk": "Yalnız 256 baytlık önbellekle",
+            "ikisi": "İkisiyle de",
+            "hicbiri": "Hiçbiriyle"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "bilim-felsefesi": {
@@ -866,7 +1133,28 @@ window.ACELYA_CATALOG = {
         "Sistematik hata",
         "Kalibrasyon",
         "Ortalamanın standart hatası"
-      ]
+      ],
+      "fields": {
+        "tekrar": {
+          "label": "Yüz okuma için tahminin",
+          "options": {
+            "sifir": "Sıfıra yakın bir sapma beklerim.",
+            "onda": "Yaklaşık +0,08 mm beklerim.",
+            "kayma": "Yaklaşık +0,80 mm beklerim."
+          }
+        },
+        "kalibrasyon": {
+          "label": "Kalibrasyon için tahminin",
+          "options": {
+            "tam": "Tam olarak sıfıra iner.",
+            "azalir": "Küçülmesini beklerim. Bir miktar sapma kalabilir.",
+            "ayni": "Yaklaşık +0,80 mm kalır."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "bilinc-kuramlari": {
@@ -957,7 +1245,19 @@ window.ACELYA_CATALOG = {
         "Moment kolu",
         "Üçüncü sınıf kaldıraç",
         "Eklem tepkisi"
-      ]
+      ],
+      "fields": {
+        "mc": {
+          "label": "Kuvvet tahminin",
+          "options": {
+            "20": "Yaklaşık 20 N",
+            "170": "Yaklaşık 170 N"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "borclar-ve-sozlesme-hukuku": {
@@ -1086,7 +1386,21 @@ window.ACELYA_CATALOG = {
         "Çizge boyama",
         "Kromatik sayı",
         "Çizelgeleme"
-      ]
+      ],
+      "fields": {
+        "saatler": {
+          "label": "Saat tahminin",
+          "options": {
+            "2-2": "İlk hafta 2, ikinci hafta 2",
+            "2-3": "İlk hafta 2, ikinci hafta 3",
+            "3-2": "İlk hafta 3, ikinci hafta 2",
+            "3-3": "İlk hafta 3, ikinci hafta 3"
+          }
+        },
+        "gerekce": {
+          "label": "Kurmak istediğin program"
+        }
+      }
     }
   },
   "cok-degiskenli-kalkulus": {
@@ -1212,7 +1526,21 @@ window.ACELYA_CATALOG = {
         "Nüfus ivmesi",
         "Yenilenme düzeyi",
         "Yaş yapısı"
-      ]
+      ],
+      "fields": {
+        "buyuyen": {
+          "label": "Tahminin",
+          "options": {
+            "nijerya": "Yalnız Nijerya",
+            "japonya": "Yalnız Japonya",
+            "ikisi": "İkisi de",
+            "hicbiri": "Hiçbiri"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "denklem-denklestirme": {
@@ -1256,7 +1584,20 @@ window.ACELYA_CATALOG = {
         "P dalgası",
         "S dalgası",
         "Kayma modülü"
-      ]
+      ],
+      "fields": {
+        "varis": {
+          "label": "S tepeleri için tahminin",
+          "options": {
+            "b-erken": "B’de daha erken.",
+            "ayni": "İkisinde de aynı anda.",
+            "b-gec": "B’de daha geç."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "derin-zaman-ve-radyometrik-tarihleme": {
@@ -1274,7 +1615,25 @@ window.ACELYA_CATALOG = {
       "MSWD",
       "Konkordiya",
       "Signor–Lipps etkisi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-mineral",
+      "title": "Aynı tabakadaki iki mineral iki ayrı yaş mı veriyor?",
+      "summary": "Aynı tabakadaki iki mineralin ana ve ürün izotoplarını sayarak yaşlarını çıkar, ürün kaybının aynı ölçüme yol açıp açamayacağını sına.",
+      "concepts": [
+        "Yarı ömür",
+        "Kapalı sistem",
+        "Görünen yaş"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "derleyici-ve-yorumlayicilar": {
     "title": "Derleyici ve Yorumlayıcı: Kodun Makineye Yolculuğu",
@@ -1300,7 +1659,21 @@ window.ACELYA_CATALOG = {
         "Sabit katlama",
         "Bytecode",
         "Derleyici optimizasyonu"
-      ]
+      ],
+      "fields": {
+        "carpma": {
+          "label": "Çarpma komutuna ilişkin tahminin",
+          "options": {
+            "rakam": "Yalnız A fişinde",
+            "degisken": "Yalnız B fişinde",
+            "ikisi": "İki fişte de",
+            "hicbiri": "Hiçbirinde"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "diferansiyel-denklemler": {
@@ -1394,7 +1767,28 @@ window.ACELYA_CATALOG = {
         "Kaymadan yuvarlanma",
         "Eylemsizlik momenti",
         "Enerji paylaşımı"
-      ]
+      ],
+      "fields": {
+        "varis": {
+          "label": "Alt uca ilk varan cisim",
+          "options": {
+            "silindir": "İçi dolu silindir daha önce varır",
+            "halka": "İnce halka daha önce varır",
+            "esit": "Kütle ve yarıçap eşit olduğu için aynı anda varırlar"
+          }
+        },
+        "enerji": {
+          "label": "Alt uçta toplam kinetik enerji",
+          "options": {
+            "silindir": "Silindirin toplam kinetik enerjisi daha büyüktür",
+            "halka": "Halkanın toplam kinetik enerjisi daha büyüktür",
+            "esit": "İkisinin toplam kinetik enerjisi eşittir"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "doppler-etkisi": {
@@ -1435,7 +1829,19 @@ window.ACELYA_CATALOG = {
         "Sahne dışı ses",
         "Alt metin",
         "Sahneleme"
-      ]
+      ],
+      "fields": {
+        "sira": {
+          "label": "Sahneleme kararın",
+          "options": {
+            "ses": "Deniz konuşmadan önce",
+            "replik": "Deniz konuştuktan sonra"
+          }
+        },
+        "yorum": {
+          "label": "Yönetmen notun"
+        }
+      }
     }
   },
   "duran-dalgalar": {
@@ -1564,7 +1970,21 @@ window.ACELYA_CATALOG = {
         "Paralel devre",
         "İç direnç",
         "Elektrik gücü"
-      ]
+      ],
+      "fields": {
+        "degisim": {
+          "label": "Tahminin",
+          "options": {
+            "artar": "Pil akımı artar, ilk lamba daha parlak yanar.",
+            "ayni": "Pil akımı artar, ilk lamba aynı parlaklıkta kalır.",
+            "azalir": "Pil akımı artar, ilk lamba daha sönük yanar.",
+            "ikisi-azalir": "Pil akımı azalır, ilk lamba daha sönük yanar."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "elektrik-muhendisligi": {
@@ -1658,7 +2078,28 @@ window.ACELYA_CATALOG = {
         "Manyetik akı",
         "Faraday–Lenz",
         "Isınma gücü"
-      ]
+      ],
+      "fields": {
+        "iceride": {
+          "label": "Çerçeve tamamen alanın içindeyken akım",
+          "options": {
+            "sifir": "Akım sıfır olur",
+            "en-buyuk": "Akı en büyük olduğu için akım da en büyük olur",
+            "sabit-ters": "Girişteki akımın tersi yönde sabit akar"
+          }
+        },
+        "guc": {
+          "label": "Çekme hızı iki katına çıkınca ısınma gücü",
+          "options": {
+            "iki": "2 katına çıkar",
+            "dort": "4 katına çıkar",
+            "ayni": "Değişmez"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "elektronik-devre": {
@@ -1818,7 +2259,20 @@ window.ACELYA_CATALOG = {
         "Tanıklık",
         "Gerekçe",
         "Kaynak bağımsızlığı"
-      ]
+      ],
+      "fields": {
+        "yargi": {
+          "label": "İlk yargın",
+          "options": {
+            "bilir": "Ada dersin yerini biliyor.",
+            "yetmez": "Bu iki mesaj bilgi için yetersiz.",
+            "askida": "Yargımı şimdilik askıya alıyorum."
+          }
+        },
+        "olcut": {
+          "label": "Bilgi için ölçütün"
+        }
+      }
     }
   },
   "etik-ve-ahlak-felsefesi": {
@@ -1844,7 +2298,26 @@ window.ACELYA_CATALOG = {
         "Sonuççuluk",
         "Ödev etiği",
         "Erdem"
-      ]
+      ],
+      "fields": {
+        "makas": {
+          "label": "Makas yanıtın",
+          "options": {
+            "evet": "Evet, çekerim",
+            "hayir": "Hayır, çekmem"
+          }
+        },
+        "kopru": {
+          "label": "Köprü yanıtın",
+          "options": {
+            "evet": "Evet, iterim",
+            "hayir": "Hayır, itmem"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "etimoloji-ve-dil-aileleri": {
@@ -1871,7 +2344,20 @@ window.ACELYA_CATALOG = {
         "Ön türeme",
         "Ödünçleme",
         "Ses değişimi"
-      ]
+      ],
+      "fields": {
+        "unlu": {
+          "label": "İlk yorumun",
+          "options": {
+            "kaynak": "Her iki sözcüğün kaynak dildeki biçiminde de i vardı.",
+            "ekleme": "İki sözcüğün de Türkçedeki biçimine baştan i eklendi.",
+            "biri": "Birinde i zaten vardı, öbürüne Türkçede eklendi."
+          }
+        },
+        "gerekce": {
+          "label": "Kaynak biçimlerde aradığın iz"
+        }
+      }
     }
   },
   "evrimsel-psikoloji-ve-karsilastirmali-yontem": {
@@ -1928,7 +2414,28 @@ window.ACELYA_CATALOG = {
         "Gizli ısı",
         "Erime platosu",
         "Kaynama platosu"
-      ]
+      ],
+      "fields": {
+        "sure": {
+          "label": "Tamamen erime ile tamamen kaynama süreleri",
+          "options": {
+            "yakin": "İki hâl değişimi yaklaşık aynı süre sürer",
+            "kaynama-uzun": "Kaynama platosu erime platosunun 6 kattan fazlası kadar sürer",
+            "erime-uzun": "Katı örgüyü kırmak zor olduğu için erime daha uzun sürer"
+          }
+        },
+        "co2": {
+          "label": "1 atm basınçta katı CO₂ ısıtılırsa",
+          "options": {
+            "eri": "Önce sıvı CO₂’ye erir, sonra kaynar",
+            "sublim": "Üçlü nokta 1 atm’nin üstünde olduğu için doğrudan gaza geçer",
+            "kritik": "Doğrudan süperkritik akışkana geçer"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "felsefenin-dogasi": {
@@ -1954,7 +2461,20 @@ window.ACELYA_CATALOG = {
         "Soru türleri",
         "Argüman anatomisi",
         "Bilme ızgarası"
-      ]
+      ],
+      "fields": {
+        "soru": {
+          "label": "Seçtiğin soru",
+          "options": {
+            "a": "A · Bu alaşımın oda sıcaklığındaki çekme dayanımı kaç megapaskaldır?",
+            "b": "B · Bir eylem ne zaman yalnızca sonucu iyi diye doğru sayılır; niyetin rolü nedir?",
+            "c": "C · Son altı ayda şehirde ölçülen ortalama pM2,5 değeri nedir?"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "felsefi-dusunce-deneyleri": {
@@ -2044,7 +2564,8 @@ window.ACELYA_CATALOG = {
         "Film çözümleme",
         "Görsel motif",
         "Sahne"
-      ]
+      ],
+      "fields": {}
     }
   },
   "film-kuramlari": {
@@ -2083,7 +2604,21 @@ window.ACELYA_CATALOG = {
         "Bileşik faiz",
         "Nominal faiz",
         "Bileştirme sıklığı"
-      ]
+      ],
+      "fields": {
+        "plan": {
+          "label": "Bütçe tahminin",
+          "options": {
+            "a": "Yalnız A planında",
+            "b": "Yalnız B planında",
+            "ikisi": "İki planda da",
+            "hicbiri": "Hiçbirinde"
+          }
+        },
+        "gerekce": {
+          "label": "Hesabın ve gerekçen"
+        }
+      }
     }
   },
   "fonksiyon-grafigi": {
@@ -2161,7 +2696,21 @@ window.ACELYA_CATALOG = {
         "Fotosentez",
         "Solunum",
         "Kompansasyon noktası"
-      ]
+      ],
+      "fields": {
+        "sicaklik": {
+          "label": "Net CO₂ alımı tahminin",
+          "options": {
+            "serin": "Yalnız 25 °C’de",
+            "sicak": "Yalnız 35 °C’de",
+            "ikisi": "İki sıcaklıkta da",
+            "hicbiri": "İkisinde de net alım olmaz"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "fourier-ses": {
@@ -2188,7 +2737,12 @@ window.ACELYA_CATALOG = {
         "Örnekleme hızı",
         "Katlanma (aliasing)",
         "Nyquist frekansı"
-      ]
+      ],
+      "fields": {
+        "frequency": {
+          "label": "Tahminin (Hz)"
+        }
+      }
     }
   },
   "frankfurt-okulu-ve-habermas": {
@@ -2308,7 +2862,20 @@ window.ACELYA_CATALOG = {
         "Heterozigot",
         "Koşullu olasılık",
         "Punnett karesi"
-      ]
+      ],
+      "fields": {
+        "pay": {
+          "label": "Olasılık tahminin",
+          "options": {
+            "yarim": "1/2",
+            "ucte-iki": "2/3",
+            "dortte-uc": "3/4"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "geometrinin-temelleri": {
@@ -2400,7 +2967,20 @@ window.ACELYA_CATALOG = {
         "Üçler kuralı",
         "Chiaroscuro",
         "Bakış hattı"
-      ]
+      ],
+      "fields": {
+        "secim": {
+          "label": "Denge müdahalen",
+          "options": {
+            "move": "Ana konuyu sola kaydır",
+            "counter": "Solda ikincil ağırlık (karşı denge) ekle",
+            "crop": "Sağdan kırp; kadrajı daralt"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "grup-teorisi": {
@@ -2820,7 +3400,28 @@ window.ACELYA_CATALOG = {
         "CPU zamanlama",
         "Zaman dilimi",
         "Bağlam değiştirme"
-      ]
+      ],
+      "fields": {
+        "ilk": {
+          "label": "P3’ün ilk çalışma anı",
+          "options": {
+            "erken": "Daha erken",
+            "ayni": "Aynı anda",
+            "gec": "Daha geç"
+          }
+        },
+        "bitis": {
+          "label": "Üç işin bitiş anı",
+          "options": {
+            "erken": "Daha erken",
+            "ayni": "Aynı anda",
+            "gec": "Daha geç"
+          }
+        },
+        "gerekce": {
+          "label": "Zaman hesabın"
+        }
+      }
     }
   },
   "isletme-bilimi-ve-yonetim": {
@@ -2847,7 +3448,21 @@ window.ACELYA_CATALOG = {
         "Tahakkuk",
         "Nakit akışı",
         "Kâr"
-      ]
+      ],
+      "fields": {
+        "gun": {
+          "label": "Gün tahminin",
+          "options": {
+            "cuma": "İkisi de cuma günü artar.",
+            "pazartesi": "İkisi de pazartesi günü artar.",
+            "ayri": "Kâr cuma, kasadaki para pazartesi artar.",
+            "ters": "Kasadaki para cuma, kâr pazartesi artar."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "ispat-yontemleri": {
@@ -2865,7 +3480,25 @@ window.ACELYA_CATALOG = {
       "Tümevarım",
       "Yardımcı teorem (lemma)",
       "San (konjektür)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "asal-siniri",
+      "title": "Kırk asal sayıdan sonra hangi deneme belirleyici?",
+      "summary": "Bir formülün ilk kırk girdide asal vermesini iki yeni girdiyle sına, tek karşı örneğin evrensel iddia için ne değiştirdiğini yaz.",
+      "concepts": [
+        "Karşı örnek",
+        "Evrensel önerme",
+        "Asal sayı"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "julia-fraktali": {
     "title": "Julia: Aynı Kural, Ayrı Kaderler",
@@ -2899,7 +3532,25 @@ window.ACELYA_CATALOG = {
       "Kaldırma merkezi (B)",
       "Metasantr (M)",
       "Metasantr yüksekliği (GM)"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-kup",
+      "title": "Aynı hacimdeki iki küp suya bırakılınca ne değişir?",
+      "summary": "Birer litrelik iki küpün su içindeki kuvvetlerini ve serbest kaldıklarındaki hareketlerini tahmin et, yer değiştiren suyla karşılaştır.",
+      "concepts": [
+        "Arşimet ilkesi",
+        "Yoğunluk",
+        "Batan hacim"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "kalite-kontrol-ve-istatistiksel-surec-kontrolu": {
     "title": "Süreç Sinyali ve Ürün Şartnamesi",
@@ -2922,7 +3573,20 @@ window.ACELYA_CATALOG = {
         "Şartname",
         "Kontrol limiti",
         "Özel neden"
-      ]
+      ],
+      "fields": {
+        "sinyal": {
+          "label": "Kontrol sinyali tahminin",
+          "options": {}
+        },
+        "disarida": {
+          "label": "Şartname dışı pul tahminin",
+          "options": {}
+        },
+        "gerekce": {
+          "label": "Ölçüme dayanan gerekçen"
+        }
+      }
     }
   },
   "kalp-dolasim": {
@@ -3027,7 +3691,21 @@ window.ACELYA_CATALOG = {
         "Rezervuar",
         "Kalma süresi",
         "Hava payı"
-      ]
+      ],
+      "fields": {
+        "tau": {
+          "label": "Kalma süresi tahminin",
+          "options": {
+            "4": "Yaklaşık 4 yıl",
+            "40": "Yaklaşık 40 yıl",
+            "400": "Yaklaşık 400 yıl",
+            "4000": "Yaklaşık 4 000 yıl"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "karmasik-sayilar": {
@@ -3071,7 +3749,20 @@ window.ACELYA_CATALOG = {
         "Radyokarbon tarihleme",
         "Paleografi",
         "Parşömen"
-      ]
+      ],
+      "fields": {
+        "etiket": {
+          "label": "Etiket seçimin",
+          "options": {
+            "yazi": "Tarih aralığı, kâtibin bu satırları ne zaman yazdığını gösterir.",
+            "deri": "Tarih aralığı, parşömenin yapıldığı hayvan derisine aittir.",
+            "metin": "Tarih aralığı, bu surelerin ilk kez ne zaman yazıya geçirildiğini gösterir."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kent-planlama": {
@@ -3095,7 +3786,15 @@ window.ACELYA_CATALOG = {
         "Erişilebilirlik",
         "Süre eşiği",
         "Yaya ağı"
-      ]
+      ],
+      "fields": {
+        "oniki": {
+          "label": "12 dakika için tahminin (kişi)"
+        },
+        "onsekiz": {
+          "label": "18 dakika için tahminin (kişi)"
+        }
+      }
     }
   },
   "kepler-yasalari": {
@@ -3206,7 +3905,21 @@ window.ACELYA_CATALOG = {
         "Tek yarık",
         "Rayleigh ölçütü",
         "Abbe çözünürlüğü"
-      ]
+      ],
+      "fields": {
+        "minimum": {
+          "label": "İlk minimum açısal tahminin",
+          "options": {
+            "buyuk": "sinθ = 0,11 ve θ ≈ 110 mrad",
+            "dogru": "sinθ = 0,011 ve θ ≈ 11 mrad",
+            "kucuk": "sinθ = 0,0011 ve θ ≈ 1,1 mrad",
+            "orta": "sinθ = 0,055 ve θ ≈ 55 mrad"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kisilik-kuramlari": {
@@ -3252,7 +3965,25 @@ window.ACELYA_CATALOG = {
       "Mutlak üstünlük",
       "Karşılaştırmalı üstünlük",
       "Bölüşüm"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-dokumaci",
+      "title": "Kumaşı hızlı dokuyan neden her işi kendi yapmasın?",
+      "summary": "İki üreticinin farklı çalışma sürelerinden kumaşın fırsat maliyetini çıkar, önerilen takasın her birine kazandırdığı zamanı karşılaştır.",
+      "concepts": [
+        "Fırsat maliyeti",
+        "Karşılaştırmalı üstünlük",
+        "Değişim oranı"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "koch-kar-tanesi": {
     "title": "Koch Kar Tanesi: Alan ve Sınır",
@@ -3278,7 +4009,21 @@ window.ACELYA_CATALOG = {
         "Kıyı çizgisi paradoksu",
         "Ölçüm ölçeği",
         "Fraktal"
-      ]
+      ],
+      "fields": {
+        "kiyi": {
+          "label": "Ölçüm tahminin",
+          "options": {
+            "ikisi": "Her iki kıyının da.",
+            "a": "Yalnız A kıyısının.",
+            "b": "Yalnız B kıyısının.",
+            "hicbiri": "İki ölçüm de 16 cm kalır."
+          }
+        },
+        "gerekce": {
+          "label": "Çizimden çıkardığın gerekçe"
+        }
+      }
     }
   },
   "kombinatorik-ve-sayma": {
@@ -3305,7 +4050,15 @@ window.ACELYA_CATALOG = {
         "Permütasyon",
         "Sabit nokta",
         "Düzensizlik"
-      ]
+      ],
+      "fields": {
+        "iki": {
+          "label": "Tam iki kişi için tahminin"
+        },
+        "uc": {
+          "label": "Tam üç kişi için tahminin"
+        }
+      }
     }
   },
   "konik-kesitler": {
@@ -3349,7 +4102,21 @@ window.ACELYA_CATALOG = {
         "Geri besleme",
         "PI denetim",
         "Kalıcı durum hatası"
-      ]
+      ],
+      "fields": {
+        "ayar": {
+          "label": "Ayar tahminin",
+          "options": {
+            "p": "Yalnız P ayarında",
+            "pi": "Yalnız PI ayarında",
+            "ikisi": "İki ayarda da",
+            "hicbiri": "İkisinde de hedefin altında kalır."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kozmoloji-ve-evrenin-genislemesi": {
@@ -3375,7 +4142,28 @@ window.ACELYA_CATALOG = {
         "Kırmızıya kayma",
         "Hα çizgisi",
         "CMB sıcaklığı"
-      ]
+      ],
+      "fields": {
+        "cizgi": {
+          "label": "656,28 nm hidrojen çizgisinin gözlenen yeri",
+          "options": {
+            "sabit": "696,28 nm — her çizgi 40 nm kayar",
+            "oransal": "721,91 nm — her çizgi %10 oranında kayar",
+            "ters": "616,28 nm — uzun dalga boyları maviye kayar"
+          }
+        },
+        "sicaklik": {
+          "label": "z = 0,10 iken kozmik arka plan sıcaklığı",
+          "options": {
+            "ayni": "2,73 K olarak aynı kalır",
+            "yuksek": "3,00 K ile bugünkünden %10 daha sıcaktır",
+            "dusuk": "2,48 K ile bugünkünden daha soğuktur"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kristal-yapilar": {
@@ -3402,7 +4190,21 @@ window.ACELYA_CATALOG = {
         "Komşu kabuğu",
         "Koordinasyon sayısı",
         "Sıkı istif"
-      ]
+      ],
+      "fields": {
+        "kabuk": {
+          "label": "Kabuk tahminin",
+          "options": {
+            "ilk": "Birinci kabukta",
+            "ikinci": "İkinci kabukta",
+            "ucuncu": "Üçüncü kabukta",
+            "ayni": "İlk üç kabukta sayılar aynıdır"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kromatografi-ve-ayirma-yontemleri": {
@@ -3428,7 +4230,27 @@ window.ACELYA_CATALOG = {
         "Çözünürlük",
         "Plaka sayısı",
         "Kolon boyu"
-      ]
+      ],
+      "fields": {
+        "boy": {
+          "label": "Kolon uzunluğu ve plaka sayısı 2 katına çıkınca R_s",
+          "options": {
+            "iki": "R_s = 2,00 olur ve tam ayrım sağlanır",
+            "kok-iki": "R_s ≈ 1,41 olur, 1,50 eşiğinin altında kalır",
+            "ayni": "R_s değişmez, yalnız süre uzar"
+          }
+        },
+        "alfa": {
+          "label": "Seçicilik α = 1,00 olan iki enantiyomerde kolonu 4 kat uzatmak",
+          "options": {
+            "ayrilir": "Yeterince uzun kolonda iki pik ayrılır",
+            "sifir": "Çözünürlük 0 kalır, pikler üst üste çıkar"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kuantum-dalga": {
@@ -3472,7 +4294,21 @@ window.ACELYA_CATALOG = {
         "Hadamard kapısı",
         "Kuantum ölçümü",
         "Girişim"
-      ]
+      ],
+      "fields": {
+        "devre": {
+          "label": "Devre tahminin",
+          "options": {
+            "ikisi": "Her iki devrede de",
+            "a": "Yalnız A devresinde",
+            "b": "Yalnız B devresinde",
+            "hicbiri": "İkisinde de son ölçüm hep 0 verir."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "kuantum-mekanigi": {
@@ -3544,7 +4380,20 @@ window.ACELYA_CATALOG = {
         "Geliş hızı",
         "Hizmet hızı",
         "Bekleme süresi"
-      ]
+      ],
+      "fields": {
+        "sube": {
+          "label": "Şube tahminin",
+          "options": {
+            "kavak": "Kavak’ta daha kısa olur.",
+            "cinar": "Çınar’da daha kısa olur.",
+            "esit": "İki şubede de aynı olur."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "lacan-fromm-ve-horney": {
@@ -3602,7 +4451,20 @@ window.ACELYA_CATALOG = {
         "Okyanus ortası sırt",
         "Yarı yayılma hızı",
         "Deniz tabanı yayılması"
-      ]
+      ],
+      "fields": {
+        "yas": {
+          "label": "Yaş tahminin",
+          "options": {
+            "sol": "Sol karot daha yaşlı",
+            "sag": "Sağ karot daha yaşlı",
+            "esit": "İkisi aynı yaşta"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "limit-ve-sureklilik": {
@@ -3884,7 +4746,20 @@ window.ACELYA_CATALOG = {
         "Gerektirme",
         "Karşı model",
         "Niceleyici"
-      ]
+      ],
+      "fields": {
+        "sonuc": {
+          "label": "İlk yorumun",
+          "options": {
+            "zorunlu": "Üçünün de okuduğu bir kitap mutlaka vardır.",
+            "olabilir": "Üçünün de okuduğu bir kitap olabilir. Listeleri görmem gerekir.",
+            "olanaksiz": "Üçünün de okuduğu bir kitap olması olanaksızdır."
+          }
+        },
+        "gerekce": {
+          "label": "Senin okuma listelerin"
+        }
+      }
     }
   },
   "manyetik-alan": {
@@ -4010,7 +4885,21 @@ window.ACELYA_CATALOG = {
         "Odak uzaklığı",
         "Gerçek görüntü",
         "İnce mercek"
-      ]
+      ],
+      "fields": {
+        "konum": {
+          "label": "Konum tahminin",
+          "options": {
+            "ilk": "Yalnız 15 cm işaretinde",
+            "ikinci": "Yalnız 30 cm işaretinde",
+            "ikisi": "İki işarette de",
+            "hicbiri": "İki işarette de netleşmez"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "metalurji-ve-malzeme-muhendisligi": {
@@ -4037,7 +4926,21 @@ window.ACELYA_CATALOG = {
         "Akma dayanımı",
         "Plastik deformasyon",
         "Tane boyutu"
-      ]
+      ],
+      "fields": {
+        "serit": {
+          "label": "Şerit tahminin",
+          "options": {
+            "a": "Yalnız A şeridi",
+            "b": "Yalnız B şeridi",
+            "ikisi": "Her iki şerit",
+            "hicbiri": "Hiçbiri"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "metinlerarasilik-ve-uyarlama": {
@@ -4062,7 +4965,21 @@ window.ACELYA_CATALOG = {
         "Uyarlama",
         "İç ses",
         "Görsel anlatım"
-      ]
+      ],
+      "fields": {
+        "yorum": {
+          "label": "Sahneye ilişkin yorumun",
+          "options": {
+            "donus": "Beklediği kişinin dönmüş olabileceğini düşünüyor.",
+            "saklama": "Mektubu saklarken görülmekten çekiniyor.",
+            "acik": "İki olasılık da akla geliyor.",
+            "baska": "Aklıma başka bir neden geliyor."
+          }
+        },
+        "gerekce": {
+          "label": "İki taslaktan dayanağın"
+        }
+      }
     }
   },
   "mikro-ekonomi-ve-uretim-faktorleri": {
@@ -4089,7 +5006,15 @@ window.ACELYA_CATALOG = {
         "Vergi yansıması",
         "Talebin fiyat esnekliği",
         "Piyasa dengesi"
-      ]
+      ],
+      "fields": {
+        "a": {
+          "label": "A pazarı için tahminin (TL)"
+        },
+        "b": {
+          "label": "B pazarı için tahminin (TL)"
+        }
+      }
     }
   },
   "mimarlik-tarihi-ve-yapi": {
@@ -4116,7 +5041,20 @@ window.ACELYA_CATALOG = {
         "Modül",
         "Sütun aralığı",
         "Vitruvius"
-      ]
+      ],
+      "fields": {
+        "yukseklik": {
+          "label": "Yükseklik tahminin",
+          "options": {
+            "uzar": "Sütun uzar",
+            "ayni": "Aynı yükseklikte kalır",
+            "kisalir": "Sütun kısalır"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "mitoz-mayoz": {
@@ -4274,7 +5212,21 @@ window.ACELYA_CATALOG = {
         "Transpozisyon",
         "Tam beşli",
         "Sent"
-      ]
+      ],
+      "fields": {
+        "klavye": {
+          "label": "Tahminin",
+          "options": {
+            "ikisi": "Her ikisinde de",
+            "et": "Yalnız 12 eşit akortta",
+            "just": "Yalnız Do üzerine saf akortta",
+            "hicbiri": "Hiçbirinde"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "neoklasik-iktisat-keynes-ve-karsitlari": {
@@ -4340,7 +5292,25 @@ window.ACELYA_CATALOG = {
       "Leslie matrisi",
       "Kararlı yaş dağılımı",
       "Rekabetçi dışlama"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-populasyon",
+      "title": "Hangi topluluk daha hızlı büyüyor?",
+      "summary": "200 ve 500 bireylik iki topluluğu toplam ve birey başına büyüme hızına göre sırala; iki sonucun birimlerini karşılaştır.",
+      "concepts": [
+        "Lojistik büyüme",
+        "Taşıma kapasitesi",
+        "Birey başına büyüme"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "nukleer-fizik": {
     "title": "Bağlanma Enerjisi: Çekirdeğin Eksik Kütlesi",
@@ -4383,7 +5353,20 @@ window.ACELYA_CATALOG = {
         "Gelgit bileşeni",
         "Yüksek su",
         "Gelgit periyodu"
-      ]
+      ],
+      "fields": {
+        "liman": {
+          "label": "Yüksek su tahminin",
+          "options": {
+            "eastport": "Eastport’ta daha çok",
+            "biloxi": "Biloxi’de daha çok",
+            "esit": "İkisinde de eşit sayıda"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "on-dokuzuncu-yuzyil-felsefesi": {
@@ -4488,7 +5471,30 @@ window.ACELYA_CATALOG = {
         "Geçiş derinliği",
         "Radyal hız",
         "Yaşanabilir kuşak"
-      ]
+      ],
+      "fields": {
+        "dunya": {
+          "label": "Dünya ölçeği geçiş derinliği",
+          "options": {
+            "8": "Yaklaşık 8 ppm",
+            "84": "Yaklaşık 84 ppm",
+            "840": "Yaklaşık 840 ppm",
+            "8400": "Yaklaşık 8 400 ppm"
+          }
+        },
+        "jupiter": {
+          "label": "Jüpiter ölçeği geçiş derinliği",
+          "options": {
+            "1": "Yaklaşık %1 / ~10 000 ppm",
+            "10": "Yaklaşık %10",
+            "50": "Yaklaşık %50",
+            "0.01": "Yaklaşık %0,01"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "otomotiv-muhendisligi": {
@@ -4566,7 +5572,21 @@ window.ACELYA_CATALOG = {
         "Nash dengesi",
         "En iyi yanıt",
         "Kazanç matrisi"
-      ]
+      ],
+      "fields": {
+        "denge": {
+          "label": "Denge tahminin",
+          "options": {
+            "hep-yayin": "Her iki yöntemde de iki kütüphane yayımlar.",
+            "sablon": "Elle girişte ikisi de bekler, şablonla ikisi de yayımlar.",
+            "hep-bekle": "Her iki yöntemde de iki kütüphane bekler.",
+            "bir-liste": "Her iki yöntemde de yalnız bir kütüphane yayımlar."
+          }
+        },
+        "gerekce": {
+          "label": "Puan hesabın ve gerekçen"
+        }
+      }
     }
   },
   "paleontoloji-ve-fosil-kaydi": {
@@ -4592,7 +5612,20 @@ window.ACELYA_CATALOG = {
         "Fosil örnekleme",
         "Signor–Lipps",
         "Kitlesel yok oluş"
-      ]
+      ],
+      "fields": {
+        "secim": {
+          "label": "Tahminin",
+          "options": {
+            "yaygın": "Yaygın tür",
+            "nadir": "Nadir tür",
+            "esit": "İkisinde de ortalama gecikme aynı"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçeniz"
+        }
+      }
     }
   },
   "pascal-ucgeni": {
@@ -4670,7 +5703,19 @@ window.ACELYA_CATALOG = {
         "Anamorfoz",
         "Merkezî izdüşüm",
         "Bakış noktası"
-      ]
+      ],
+      "fields": {
+        "yer": {
+          "label": "Seçtiğin bakış noktası",
+          "options": {
+            "egik": "A · Sağ yandan, 30°",
+            "karsi": "B · Tam karşıdan, 90°"
+          }
+        },
+        "ipucu": {
+          "label": "Çizimdeki ipucun"
+        }
+      }
     }
   },
   "ph-indikator": {
@@ -4920,7 +5965,20 @@ window.ACELYA_CATALOG = {
         "Madde tepki kuramı",
         "Ayırt edicilik",
         "Madde bilgi fonksiyonu"
-      ]
+      ],
+      "fields": {
+        "madde": {
+          "label": "Seçimin",
+          "options": {
+            "ilk": "Birinci soruyu seçerdim.",
+            "ikinci": "İkinci soruyu seçerdim.",
+            "esit": "İkisi de bu çevrede eşit ölçüde ayırt eder."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "psikopatoloji-ve-psikoterapi-ekolleri": {
@@ -5009,7 +6067,21 @@ window.ACELYA_CATALOG = {
         "Kaldıraç",
         "Regresyon eğimi",
         "Anscombe dörtlüsü"
-      ]
+      ],
+      "fields": {
+        "kume": {
+          "label": "Eğim için tahminin",
+          "options": {
+            "iii": "Yalnız III. kümede",
+            "iv": "Yalnız IV. kümede",
+            "ikisi": "İki kümede de",
+            "hicbiri": "Hiçbirinde"
+          }
+        },
+        "dayanak": {
+          "label": "Grafikten çıkardığın gerekçe"
+        }
+      }
     }
   },
   "renk-teorisi": {
@@ -5036,7 +6108,20 @@ window.ACELYA_CATALOG = {
         "Bağıl luminans",
         "sRGB",
         "Gri tonlama"
-      ]
+      ],
+      "fields": {
+        "cift": {
+          "label": "Hat çifti tahminin",
+          "options": {
+            "ab": "A ve B · Kırmızı ve yeşil",
+            "ac": "A ve C · Kırmızı ve mavi",
+            "bc": "B ve C · Yeşil ve mavi"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "riemann-toplamlari": {
@@ -5079,7 +6164,20 @@ window.ACELYA_CATALOG = {
         "Ölçü süresi",
         "Aksak",
         "Poliritmi"
-      ]
+      ],
+      "fields": {
+        "etiket": {
+          "label": "Etiket seçimin",
+          "options": {
+            "duz": "Düz 9/8 (3+3+3)",
+            "aksak": "Aksak 9/8",
+            "dortdort": "4/4’e aktarılmış ölçü"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "robotik-ve-kinematik": {
@@ -5106,7 +6204,21 @@ window.ACELYA_CATALOG = {
         "Ters kinematik",
         "Çalışma alanı",
         "Erişilebilirlik"
-      ]
+      ],
+      "fields": {
+        "cizgi": {
+          "label": "Çizgi tahminin",
+          "options": {
+            "a": "Yalnız A çizgisini",
+            "b": "Yalnız B çizgisini",
+            "ikisi": "İki çizgiyi de",
+            "hicbiri": "Hiçbirini"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "roma-hukuku": {
@@ -5133,7 +6245,21 @@ window.ACELYA_CATALOG = {
         "Mutuum",
         "Commodatum",
         "Tüketim ödüncü"
-      ]
+      ],
+      "fields": {
+        "iade": {
+          "label": "İadeye ilişkin yorumun",
+          "options": {
+            "pazar": "Yalnız pazarda harcama anlaşmasında",
+            "gosterim": "Yalnız konuklara gösterme anlaşmasında",
+            "ikisi": "Her ikisinde de",
+            "hicbiri": "Hiçbirinde"
+          }
+        },
+        "gerekce": {
+          "label": "Dayanağın"
+        }
+      }
     }
   },
   "salgin-modelleri-sir": {
@@ -5177,7 +6303,8 @@ window.ACELYA_CATALOG = {
         "Periyot",
         "İp uzunluğu",
         "Basit harmonik hareket"
-      ]
+      ],
+      "fields": {}
     }
   },
   "sayisal-analiz": {
@@ -5336,7 +6463,15 @@ window.ACELYA_CATALOG = {
         "Dize taşması",
         "Durak",
         "Vurgu"
-      ]
+      ],
+      "fields": {
+        "dayanak": {
+          "label": "Seçtiğin sözcükler"
+        },
+        "yorum": {
+          "label": "Senin yorumun"
+        }
+      }
     }
   },
   "sinema-akimlari": {
@@ -5384,7 +6519,25 @@ window.ACELYA_CATALOG = {
       "Geri dönüş",
       "Elips",
       "Yineleme"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-plan-sirasi",
+      "title": "Anahtarı seyirci ne zaman bulur?",
+      "summary": "Kayıp anahtarın üç planını iki gösterim sırasıyla izle, boş kutu göründüğünde seyircinin ne bilebileceğini karşılaştır.",
+      "concepts": [
+        "Geri dönüş",
+        "Gösterim sırası",
+        "Olay zamanı"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "sinemada-mizansen": {
     "title": "Sinemada Mizansen",
@@ -5505,7 +6658,17 @@ window.ACELYA_CATALOG = {
         "Kabarcık sıralaması",
         "Karşılaştırma sayısı",
         "Erken durma"
-      ]
+      ],
+      "fields": {
+        "dizi": {
+          "label": "Tahminin",
+          "options": {
+            "a": "A dizisinde daha çok",
+            "b": "B dizisinde daha çok",
+            "esit": "İkisinde eşit"
+          }
+        }
+      }
     }
   },
   "sistemik-psikoloji-ve-aile-yaklasimlari": {
@@ -5591,7 +6754,28 @@ window.ACELYA_CATALOG = {
         "Uyma",
         "Normatif etki",
         "Çoğunluk"
-      ]
+      ],
+      "fields": {
+        "gorunurluk": {
+          "label": "İlk görev için tahminin",
+          "options": {
+            "acik": "Yanıtını sesli söyleyenlerde",
+            "gizli": "Yanıtını gizlice işaretleyenlerde",
+            "esit": "İki koşulda da aynı sayıda"
+          }
+        },
+        "fark": {
+          "label": "İki oran arasındaki fark için tahminin",
+          "options": {
+            "buyur": "Fark büyür",
+            "ayni": "Fark aynı kalır",
+            "daralir": "Fark küçülür"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "sosyolojinin-kuruculari": {
@@ -5615,7 +6799,20 @@ window.ACELYA_CATALOG = {
         "Üçlü ilişki",
         "Arabuluculuk",
         "Koalisyon"
-      ]
+      ],
+      "fields": {
+        "rol": {
+          "label": "İlk yorumun",
+          "options": {
+            "araci": "İki toplantıda da Ela ile Can’ı uzlaştırmış olabilir.",
+            "oy": "İkisinde de Can’ın önerisine çoğunluk sağlamış olabilir.",
+            "acik": "Karar aynı olsa da rolü haftadan haftaya değişmiş olabilir."
+          }
+        },
+        "dayanak": {
+          "label": "Aradığın kanıt"
+        }
+      }
     }
   },
   "sozdizimi-ve-dilbilgisi": {
@@ -5659,7 +6856,21 @@ window.ACELYA_CATALOG = {
         "Absorbans",
         "Beer-Lambert yasası",
         "Ölçüm belirsizliği"
-      ]
+      ],
+      "fields": {
+        "cift": {
+          "label": "Filtre tahminin",
+          "options": {
+            "a": "A kartıyla iki boya da daha az saçılır.",
+            "b": "B kartıyla iki boya da daha az saçılır.",
+            "esit": "İki kart aynı saçılmayı verir.",
+            "farkli": "Sarı için bir kart, mavi için diğeri daha az saçılma verir."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "statik": {
@@ -5720,7 +6931,20 @@ window.ACELYA_CATALOG = {
         "Jülyen takvimi",
         "Gregoryen takvimi",
         "Jülyen gün numarası"
-      ]
+      ],
+      "fields": {
+        "once": {
+          "label": "Sıralaman",
+          "options": {
+            "londra": "Önce Londra’daki yükleme",
+            "paris": "Önce Paris’teki yükleme",
+            "ayni": "İki yükleme aynı gün"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "tarihsel-veri-ve-haritalar": {
@@ -5747,7 +6971,26 @@ window.ACELYA_CATALOG = {
         "Mekânsal yoğunluk",
         "Alan",
         "Tarihsel harita"
-      ]
+      ],
+      "fields": {
+        "sayi": {
+          "label": "Toplam kayıt tahminin",
+          "options": {
+            "ic": "İç diskte",
+            "dis": "Dış halkada"
+          }
+        },
+        "yogunluk": {
+          "label": "Yoğunluk tahminin",
+          "options": {
+            "ic": "İç diskte",
+            "dis": "Dış halkada"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "tasarim-desenleri": {
@@ -5859,7 +7102,20 @@ window.ACELYA_CATALOG = {
         "Carnot çevrimi",
         "Isıl verim",
         "Net iş"
-      ]
+      ],
+      "fields": {
+        "makine": {
+          "label": "İş tahminin",
+          "options": {
+            "a": "A daha çok iş üretir.",
+            "b": "B daha çok iş üretir.",
+            "esit": "İkisi eşit iş üretir."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "termokimya-ve-hess-yasasi": {
@@ -5934,7 +7190,20 @@ window.ACELYA_CATALOG = {
         "Genel irade",
         "Meşruiyet",
         "Kuvvetler ayrılığı"
-      ]
+      ],
+      "fields": {
+        "olcut": {
+          "label": "Önce bakacağın kayıt",
+          "options": {
+            "kapsam": "Kararın hangi bahçelere nasıl uygulandığını gösteren eki",
+            "denetim": "Bir yurttaşın itirazını kimin, nasıl incelediğini gösteren tutanağı",
+            "birlikte": "Karar ekini ve itiraz tutanağını birlikte"
+          }
+        },
+        "gerekce": {
+          "label": "Yorumun ve aradığın kanıt"
+        }
+      }
     }
   },
   "tork-denge": {
@@ -5952,7 +7221,25 @@ window.ACELYA_CATALOG = {
       "Paralel eksen teoremi",
       "Statik sürtünme katsayısı (μs)",
       "Tesir (etki) çizgisi"
-    ]
+    ],
+    "workshop": {
+      "anchor": "iki-yuk",
+      "title": "Sağdaki yükü on santimetre kaydırırsan ne olur?",
+      "summary": "Terazide sağ yükün yerini on santimetre değiştir, iki bırakılıştaki dönüş tahminini karşıt torkların hesabıyla karşılaştır.",
+      "concepts": [
+        "Tork",
+        "Kuvvet kolu",
+        "Dönme dengesi"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "turev": {
     "title": "Türev: Anlık Değişimi Yakalamak",
@@ -6012,7 +7299,21 @@ window.ACELYA_CATALOG = {
         "Ünlü düşmesi",
         "Hece",
         "Belirtme eki"
-      ]
+      ],
+      "fields": {
+        "kalan": {
+          "label": "İki hecede kalacağını düşündüğün sözcük",
+          "options": {
+            "ikisi": "İkisi de",
+            "burun": "Yalnız burun",
+            "oyun": "Yalnız oyun",
+            "hicbiri": "Hiçbiri"
+          }
+        },
+        "gerekce": {
+          "label": "Heceleyişin ve gerekçen"
+        }
+      }
     }
   },
   "turlerin-poetikasi": {
@@ -6070,7 +7371,21 @@ window.ACELYA_CATALOG = {
         "Oylama gücü",
         "Kota",
         "Kazanan koalisyon"
-      ]
+      ],
+      "fields": {
+        "esik": {
+          "label": "Tahmin ettiğin eşik",
+          "options": {
+            "bes": "Yalnızca 5 oy gereken kuralda",
+            "yedi": "Yalnızca 7 oy gereken kuralda",
+            "ikisi": "Her iki kuralda da",
+            "hicbiri": "İki kuralda da C sonucu değiştiremez"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "uretim-planlama-ve-endustri-muhendisligi": {
@@ -6097,7 +7412,15 @@ window.ACELYA_CATALOG = {
         "Darboğaz",
         "Çevrim süresi",
         "Üretim hızı"
-      ]
+      ],
+      "fields": {
+        "kesim": {
+          "label": "Kesimi hızlandırınca tahminin (iş/saat)"
+        },
+        "montaj": {
+          "label": "Montajı hızlandırınca tahminin (iş/saat)"
+        }
+      }
     }
   },
   "us-ve-logaritma": {
@@ -6141,7 +7464,21 @@ window.ACELYA_CATALOG = {
         "Stilometri",
         "Yazar tanıma",
         "Burrows Delta"
-      ]
+      ],
+      "fields": {
+        "yazar": {
+          "label": "İlk yorumun",
+          "options": {
+            "OS": "Ömer Seyfettin",
+            "AH": "Ahmet Haşim",
+            "ZP": "Ziya Paşa",
+            "X": "Yazar bu üç adayın dışında olabilir."
+          }
+        },
+        "gerekce": {
+          "label": "Metindeki dayanağın"
+        }
+      }
     }
   },
   "uzay-kosucusu": {
@@ -6192,7 +7529,25 @@ window.ACELYA_CATALOG = {
       "Ortanca",
       "Göreli frekans",
       "Örnekleme yanlılığı"
-    ]
+    ],
+    "workshop": {
+      "anchor": "durak-anketi",
+      "title": "Duraktaki anket bütün kenti temsil eder mi?",
+      "summary": "Bir ulaşım anketinde merkez ve çeper yolculuklarını ağırlıklandır, yalnız merkezde daha çok kişiye ulaşmanın etkisini kentin 120 kaydıyla karşılaştır.",
+      "concepts": [
+        "Örnekleme çerçevesi",
+        "Ağırlıklı ortalama",
+        "Kapsama yanlılığı"
+      ],
+      "fields": {
+        "yorum": {
+          "label": "İlk yanıtın"
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
+    }
   },
   "veri-yapilari": {
     "title": "Veri Yapıları: Doğru Rafı Seçmek",
@@ -6235,7 +7590,15 @@ window.ACELYA_CATALOG = {
         "LEFT JOIN",
         "COUNT",
         "NULL"
-      ]
+      ],
+      "fields": {
+        "satir": {
+          "label": "COUNT(*) için tahminin"
+        },
+        "kayit": {
+          "label": "COUNT(o.id) için tahminin"
+        }
+      }
     }
   },
   "yapi-fizigi": {
@@ -6259,7 +7622,20 @@ window.ACELYA_CATALOG = {
         "Ses azaltımı",
         "Ses yalıtımı",
         "Desibel"
-      ]
+      ],
+      "fields": {
+        "kapama": {
+          "label": "Kapama tahminin",
+          "options": {
+            "ilk": "İlk açıklığı kapatınca",
+            "ikinci": "İkinci açıklığı kapatınca",
+            "esit": "İki kapamada da artış eşit olur."
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "yapisalcilik-ve-sonrasi": {
@@ -6368,7 +7744,20 @@ window.ACELYA_CATALOG = {
         "Enerji depolama",
         "Kapasite",
         "Enerji açığı"
-      ]
+      ],
+      "fields": {
+        "depo": {
+          "label": "Depo tahminin",
+          "options": {
+            "ikisi": "Her iki depo da yeter",
+            "buyuk": "Yalnız 650 MWh’lik depo yeter",
+            "hicbiri": "İki depo da yetersiz kalır"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "yildiz-yasam-dongusu": {
@@ -6458,7 +7847,28 @@ window.ACELYA_CATALOG = {
         "Konsolidasyon",
         "Drenaj yolu",
         "Oturma"
-      ]
+      ],
+      "fields": {
+        "gun": {
+          "label": "60. gün tahminin",
+          "options": {
+            "tek": "Suyun yalnız üst yüzden çıktığı tabaka",
+            "cift": "Suyun iki yüzden çıktığı tabaka",
+            "esit": "İki tabakada da oturma eşit olur"
+          }
+        },
+        "son": {
+          "label": "Uzun vade tahminin",
+          "options": {
+            "tek": "Suyun yalnız üst yüzden çıktığı tabaka",
+            "cift": "Suyun iki yüzden çıktığı tabaka",
+            "esit": "İki tabakada da oturma eşit olur"
+          }
+        },
+        "gerekce": {
+          "label": "Gerekçen"
+        }
+      }
     }
   },
   "zipf-yasasi-ve-dil-istatistigi": {

@@ -36,24 +36,25 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
     }
   ],
   "lab": {
+    "intro": "<a href='#anahtar-anlaticisi'>Anahtarı kimin aldığını bu cümlelerden bilebilir miyiz?</a>",
     "experiments": [
       {
         "title": "Üçüncü kişi ve iç odaklanma",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Defne masada anahtarını ararken Yusuf bekliyor. Sahneyi Defne’nin görüş alanından okursan Yusuf’un neden beklediği hakkında ne bilebilirsin?",
         "do": "Atölyede ‘Üçüncü kişi ve iç odaklanma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor.",
         "explain": "Anlatıcı üçüncü kişiyle konuşurken bilginin dağılımı Defne’nin görüş alanına odaklanır. Okur Yusuf’un zihnine doğrudan erişemez. Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et."
       },
       {
         "title": "İç monolog",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Defne’nin aklından geçen sözleri sesli söylediği bir replikten ayırmak için cümlede hangi ipucunu ararsın?",
         "do": "Atölyede ‘İç monolog’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Birinci kişiye ve şimdiki ana yakın ifade ile ‘diye düşündü’ çerçevesini birlikte izle. Cümleler sözlü olarak söylenmez.",
         "explain": "İç monolog, düşünceyi kişiye ait sözcüklerle doğrudan verir. Fark edilmeyen bir olay, karakterin kendine sorduğu soru olarak görünür. Her iç monolog kesintili veya düzensiz değildir. Burada düşünceler tam cümlelerle bir çözüm sırası izler."
       },
       {
         "title": "Bilinç akışı",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Soğuk bir cama dokunan anlatıcının düşüncesi başka bir zamana sıçrasa bu geçişi hangi duyum başlatabilir?",
         "do": "Atölyede ‘Bilinç akışı’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Soğuk ile pencere camı önce bir duyum bağı kurar. Sonra yağmur ve anı girer. Tam cümlelerin azalması geçişleri hızlandırır.",
         "explain": "Deneyimin akışı duyumlar, anılar ve şimdiki gözlemler arasında çağrışımlarla ilerler. Zihin bir olay hakkında tek çizgide konuşmaz. Bilinç akışı çeşitli biçimler alabilir. Parçalı noktalama tek başına bu etkiyi kurmaz."

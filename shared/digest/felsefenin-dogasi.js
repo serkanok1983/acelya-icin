@@ -188,10 +188,10 @@ window.ACELYA_DIGEST["felsefenin-dogasi"] = {
     { href: "bilinc-kuramlari.html", title: "Bilinç: Zor Sorun, Maskeleme, Dikkat Kırpması, Kuramlar ve Cogitate", why: "Zihin ve bilinç kavramları; bilme türlerinden sonra zihnin doğasına giden komşu yol." },
   ],
   sources: [
-    { title: "Stanford Encyclopedia of Philosophy · Philosophy (giriş)", url: "https://plato.stanford.edu/", note: "Disiplinin kapsamı, alt alanlar ve felsefi yönteme genel giriş (İngilizce)." },
+    { title: "Stanford Encyclopedia of Philosophy · Analysis", url: "https://plato.stanford.edu/entries/analysis/", note: "Felsefi çözümlemenin farklı geleneklerde nasıl kullanıldığını örnekleriyle anlatır (İngilizce)." },
     { title: "Stanford Encyclopedia of Philosophy · Epistemology", url: "https://plato.stanford.edu/entries/epistemology/", note: "Bilgi, gerekçe, a priori / a posteriori ve bilgi kaynakları tartışması (İngilizce)." },
     { title: "Stanford Encyclopedia of Philosophy · Immanuel Kant", url: "https://plato.stanford.edu/entries/kant/", note: "Analitik–sentetik ve a priori–a posteriori öğretim ayrımı; sentetik a priori tartışması (İngilizce)." },
-    { title: "Internet Encyclopedia of Philosophy (ana sayfa)", url: "https://iep.utm.edu/", note: "Ansiklopedinin giriş sayfası; alan ve tarihçe maddelerine kapı (İngilizce). Sayfadaki literat/ bağlantısı kalkmış olabilir; burada erişilebilir giriş kullanılır." },
+    { title: "Internet Encyclopedia of Philosophy · Metaphilosophy", url: "https://iep.utm.edu/con-meta/", note: "Felsefenin amacı ve yöntemi üzerine analitik, pragmatist ve kıta felsefesi geleneklerinin yanıtlarını karşılaştırır (İngilizce)." },
     { title: "Encyclopaedia Britannica · Philosophy", url: "https://www.britannica.com/topic/philosophy", note: "Felsefenin tanımı, tarihsel gelişim ve disiplin sınırları (İngilizce)." },
   ],
   revision: "Kasım 2026",

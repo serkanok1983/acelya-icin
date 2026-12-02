@@ -40,21 +40,21 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
     "experiments": [
       {
         "title": "Alıntı",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Saat hakkındaki aynı cümleyi başka birinin defterine taşırsan sözcükler korunurken cümlenin gördüğü iş nasıl değişebilir?",
         "do": "Atölyede ‘Alıntı’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Aynı sözcüklerin iki yerde kullanıldığını göster. Cümlenin ilk bağlamıyla defterdeki yeni işlevini karşılaştır.",
         "explain": "Önceki söz dizisi yeni yapıtta doğrudan görünür. Tırnak ve defter çerçevesi sözün anlatıcıya mı, bir belgeye mi ait olduğunu değiştirir. Sözün eş olması işlevin de eş olduğunu kanıtlamaz. Alıntının kaynağı ve yeni metindeki gerekçesi ayrı sorulardır."
       },
       {
         "title": "Gönderme",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Saatle ilgili önceki cümleyi tekrarlamadan o sahneyi anımsatmak istesen hangi iki ayrıntıyı yeni metne taşırsın?",
         "do": "Atölyede ‘Gönderme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Dört ve sessizlik ilk örnekle bağlantı kurar. Yeni anlatının başka ayrıntılarında saatin aynı öneme sahip olup olmadığını kontrol et.",
         "explain": "Aynı sözcük dizisini yinelemeden eski saati ve susuşu çağırır. Okur önceki metni biliyorsa ayrıntılar arasında ek bir ilişki kurabilir. Benzerlik, göndermenin tek başına kanıtı değildir. Seyrek bir ilişki, birden çok ortak ayrıntı ve açıklanabilir bağlam aranabilir."
       },
       {
         "title": "Parodi",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Saatin susuşunu memurların tuttuğu bir tutanağa geçirirsen sahnenin hangi alışkanlığı gülünç görünebilir?",
         "do": "Atölyede ‘Parodi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Önceki cümle korunur. Tutanak ve memurlar, susuşu değiştirmekten çok ona verilen resmî ağırlığı büyütür.",
         "explain": "Parodi, tanınabilir bir biçim veya sözü değiştirerek onun bir alışkanlığını görünür kılar. Burada ciddi haber tonu bürokratik aşırılığa döner. Parodi mutlaka kaynakla alay etmek zorunda değildir. Değiştirilen biçime ve şakanın hedefine ayrı ayrı bak."

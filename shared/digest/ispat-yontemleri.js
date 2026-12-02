@@ -47,7 +47,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
     },
   ],
   lab: {
-    intro: "Sayfa altı sekmeden oluşur: <strong>01 · Önerme ve niceleyici</strong> (cümle türleri, koşullu önermenin dörtlü tablosu, değilleme soruları), <strong>02 · Yöntemler</strong> (doğrudan, karşıt ters, çelişki, durumlara ayırma, varlık; her birinin yanında sayılarla izlenen bir tezgâh ve en sonda \"Karşı örnek ve iddiayı sına\" kum havuzu), <strong>03 · Tümevarım</strong> (domino modeli, toplam formülü, çarpan ağacı), <strong>04 · İspatı kur</strong> (karışık adımları sıralayıp gerekçe seçme), <strong>05 · Hatayı bul</strong> (dokuz hatalı ispat, yedi sık hata) ve <strong>06 · Alıştırma</strong> (dört düzeyli, tohumlu soru üreteci, ipucu ve adım adım çözüm). Bütün tam sayı hesapları kesin yapılır; yanıtlarınız hiçbir yere kaydedilmez ya da gönderilmez.",
+    intro: "<a href='#asal-siniri'>Kırk asal sayıdan sonra hangi deneme belirleyici?</a> Sayfa altı sekmeden oluşur: <strong>01 · Önerme ve niceleyici</strong> (cümle türleri, koşullu önermenin dörtlü tablosu, değilleme soruları), <strong>02 · Yöntemler</strong> (doğrudan, karşıt ters, çelişki, durumlara ayırma, varlık; her birinin yanında sayılarla izlenen bir tezgâh ve en sonda \"Karşı örnek ve iddiayı sına\" kum havuzu), <strong>03 · Tümevarım</strong> (domino modeli, toplam formülü, çarpan ağacı), <strong>04 · İspatı kur</strong> (karışık adımları sıralayıp gerekçe seçme), <strong>05 · Hatayı bul</strong> (dokuz hatalı ispat, yedi sık hata) ve <strong>06 · Alıştırma</strong> (dört düzeyli, tohumlu soru üreteci, ipucu ve adım adım çözüm). Bütün tam sayı hesapları kesin yapılır; yanıtlarınız hiçbir yere kaydedilmez ya da gönderilmez.",
     experiments: [
       {
         title: "Kırk başarı, bir yenilgi",

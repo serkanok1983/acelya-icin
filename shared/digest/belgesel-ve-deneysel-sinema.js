@@ -40,21 +40,21 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
     "experiments": [
       {
         "title": "Açıklayıcı belgesel",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Bir iskeledeki kalabalık hangi iddiayı destekler? Yolcu sayısının arttığını sınamak için ayrıca hangi kaydı istersin?",
         "do": "Atölyede ‘Açıklayıcı belgesel’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar.",
         "explain": "Açıklayıcı kip, görüntü ve sesi tarihsel bir savın çevresinde düzenleyebilir. Kanıt, kaydın neyi ölçtüğü ve çekimle hangi tarihte eşleştirildiğine göre değer kazanır. Tek bir kalabalık planı yıllık yolcu artışını göstermez. Vakit, ölçüm birimi ve başka bir karşılaştırma kaynağı gerekebilir."
       },
       {
         "title": "Gözlemci belgesel",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "İskeledeki vardiya değişimini kesmeden izlerken görevliler arasındaki ilişkiye dair neyi gözleyebilir, neyi ancak tahmin edebilirsin?",
         "do": "Atölyede ‘Gözlemci belgesel’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Uzun çekimde davranışlar ve ortam sesi birlikte izlenir. Bir karakterin eylemini anlatan dış ses yoktur.",
         "explain": "Gözlemci kip bekleme, etkileşim ve eylemin kendi süresini öne çıkarabilir. Kadrajın yeri ve çekimin ne zaman başladığı gördüklerimizi sınırlar. Kamera ortamda bir konuma sahiptir ve davranışı etkileyebilir. Kesintisiz bir parça, günün tümünü veya görünmeyen nedenleri açıklamaz."
       },
       {
         "title": "Katılımcı belgesel",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Filmcinin sorusunu da duyarsan tanığın yanıtını hangi açıdan yeniden değerlendirirsin?",
         "do": "Atölyede ‘Katılımcı belgesel’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Sorunun soruluşu sahnede işitilir, cevap belli bir etkileşimin içinde verilir. Belge ile tanıklık ayrıca karşılaşır.",
         "explain": "Katılımcı kip, filmcinin olay ve kişilerle etkileşimini görünür kılar. Söylenenlerin hangi koşulda, hangi konumdan verildiği açıklamaya katılır. Tek tanıklık bütün kişilerin deneyimini göstermez. Rıza, güç ve konuşanın bağlamı, kaydın nasıl kullanıldığına ilişkin ayrı sorular açar."
@@ -77,9 +77,9 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
   ],
   "worked": {
     "title": "Açıklayıcı belgesel",
-    "prompt": "Geniş plan · İskeleye çok kişi gelir. Ekran yazısı · Bir yılın geçiş sayısı kayıt defterinden alınır. Dış ses · Belirtilen yıllar arasındaki farkı yorumlar. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Geniş plan · İskeleye çok kişi gelir. Ekran yazısı · Bir yılın geçiş sayısı kayıt defterinden alınır. Dış ses · Belirtilen yıllar arasındaki farkı yorumlar. İskelede yolcu sayısının geçen yıla göre arttığını sınamak için defterden hangi iki bilgiyi isterdin?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "Kadraj yalnız çekim anında orada bulunanları gösterir. Defterden iki yılın aynı aylarına ait geçiş sayılarını iste ve iki kayıtta da neyin sayıldığını belirle.",
       "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar.",
       "Tek bir kalabalık planı yıllık yolcu artışını göstermez. Vakit, ölçüm birimi ve başka bir karşılaştırma kaynağı gerekebilir."
     ],

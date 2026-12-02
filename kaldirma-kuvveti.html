@@ -114,6 +114,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/workshop-response.css">
 </head>
 <body class="app-page" data-page="kaldirma-kuvveti">
 
@@ -306,6 +307,25 @@
       </div>
     </div>
   </div>
+
+<section class="workshop-response" id="iki-kup" data-lesson-workshop data-case-workshop aria-labelledby="iki-kup-baslik">
+  <h2 id="iki-kup-baslik">Aynı hacimdeki iki küp suya bırakılınca ne değişir?</h2>
+  <p>Kapalı, rijit iki küpün dış hacmi birer litre. K küpü 0,60 kg, M küpü 1,60 kg. Tatlı suyun yoğunluğu 1 kg/L. Önce ikisini de tamamen suyun içinde, tabana değmeden tutuyorsun. Sonra ikisini de durgun sudayken serbest bırakıyorsun. g = 9,81 m/s² al.</p>
+  <form>
+    <label for="iki-kup-yorum">Ellerini çekmeden önce hangi küpe daha büyük kaldırma kuvveti etki eder? Bıraktığında hangi küp yükselir?</label>
+    <textarea id="iki-kup-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
+    <label for="iki-kup-gerekce">Taşan suyun kütlesiyle her küpün kütlesini ayrı ayrı kullanarak tahminini gerekçelendir.</label>
+    <textarea id="iki-kup-gerekce" name="gerekce" rows="3" maxlength="1200" data-answer-label="Gerekçen" required></textarea>
+    <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve karşılaştır</button>
+  </form>
+  <template data-case-evidence>
+    <p data-label="Tam batmış iki küp">Her küp 1 litre, yani 1 kg suyun yerini alır. Bu anda ikisine de 9,81 N kaldırma kuvveti etki eder. Ağırlıkları ise K için yaklaşık 5,89 N, M için 15,70 N’dur.</p>
+    <p data-label="Serbest bırakma ve denge">K yukarı, M aşağı ivmelenir. K yüzerek dengeye geldiğinde 0,60 litre suyun yerini alır. Hacminin %60’ı su içindedir. M’nin hareketine ilişkin ilk tahmin, kap tabanına değmeden önceki serbest harekete aittir.</p>
+  </template>
+  <div data-after-comparison hidden>
+    <a href="#tab-serbest" data-case-source>Serbest bırakma deneyinde yoğunluğu değiştir</a>
+  </div>
+</section>
 </div>
 
 <script>
@@ -1879,5 +1899,8 @@
   requestAnimationFrame(frame);
 })();
 </script>
+
+<script src="shared/workshop-response.js"></script>
+<script src="shared/workshop-case.js"></script>
 </body>
 </html>

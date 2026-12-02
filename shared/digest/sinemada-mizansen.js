@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
     "experiments": [
       {
         "title": "Geniş kadraj",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kapı ve oyuncu aynı geniş planda görünürse oyuncunun bir sonraki hareketi hakkında hangi uzaklığı tahmin edebilirsin?",
         "do": "Atölyede ‘Geniş kadraj’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir.",
         "explain": "Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur. Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir."
       },
       {
         "title": "Yakın kadraj",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Kamera oyuncuya yaklaşırken kapı kadrajda daha az yer tutarsa yüzündeki tepkiyi ve kapıya uzaklığını okuman nasıl değişir?",
         "do": "Atölyede ‘Yakın kadraj’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Oyuncu büyür, çevre daralır. Yaklaşmada kapıya göre mesafeyi tahmin etmek daha zor olur.",
         "explain": "Yakın plan bir tepki veya jesti öne çıkarabilir. Önceki geniş planla bağlantısı kurulduğunda tek başına görünmeyen kapı akılda kalabilir. Yakın plan her zaman içtenlik belirtmez. Kimin baktığı, mercek ve kesme bağlamı yakınlığın işlevini değiştirir."
       },
       {
         "title": "Yan ışık ve gölge",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Işığı yandan verdiğinde kapının kenarıyla oyuncunun yüzü arasındaki hangi ayrıntı bakışını önce çekebilir?",
         "do": "Atölyede ‘Yan ışık ve gölge’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Işıklı ve koyu bölgeler kadraj içinde ayrı alanlar oluşturur. Kapının çizgisi ve oyuncunun görünürlüğü aynı ölçüde etkilenmez.",
         "explain": "Yönlü ışık konturu belirginleştirir veya bir bölgeyi gizleyebilir. Seyirci duruşa veya saklı kalan yüz bilgisine daha çok dikkat edebilir. Işığı duyguyla eşleştiren evrensel bir sözlük bulunmaz. Aynı gölge bir filmde korunma, başka bir filmde gizlenme olarak okunabilir."

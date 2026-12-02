@@ -39,21 +39,21 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
     "experiments": [
       {
         "title": "Stanislavski · Verili koşul ve eylem",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Oyuncu replikten sonra zarfı görünür tutup beklerse, karşısındakinden ne istediğini hangi eylemden çıkarırsın?",
         "do": "Atölyede ‘Stanislavski · Verili koşul ve eylem’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Replik sonrası oyuncu çıkmaz ve zarfı görünür tutar. Durma ve nesneyi koruma, karşısındaki kişiden bir sonuç beklediğini düşündürür.",
         "explain": "Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir. Sistem farklı dönemlerde gelişmiştir. Yöntemi yalnız bir duyguyu çağırma veya cümleyi doğal söyleme kuralına indirgeme."
       },
       {
         "title": "Strasberg · Method geleneği",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Bir el hareketiyle kısa bir duraklamayı gördüğünde oyuncunun hazırlığı hakkında hangi soruyu yalnız görüntüyle yanıtlayabilirsin?",
         "do": "Atölyede ‘Strasberg · Method geleneği’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Görüntüde küçük bir el hareketi ve durak gözlenir. Oyuncunun o anda hangi deneyimi düşündüğü plandan saptanamaz.",
         "explain": "Strasberg’in çalışmalarında dikkat, duyusal çalışma ve bazı alıştırmalarda duygusal bellek yer alır. Bunlar kişinin verili koşullarda yaşantıyı hazırlamasına dönük prova yollarıdır. Aynı görünür oyun farklı hazırlıklarla üretilebilir. Bir sahneden oyuncunun hangi okulda çalıştığı veya kişisel geçmişi hakkında sonuç çıkarma."
       },
       {
         "title": "Stella Adler · İmgelem ve koşullar",
-        "predict": "Örneği açmadan önce bu tercihin seyircinin dikkatini veya bilgisini nasıl değiştireceğini tahmin et.",
+        "predict": "Oyuncu konuşmadan önce iskeleye bakarsa, orada bekleyen birinin varlığı söylediği sözün muhatabını nasıl değiştirebilir?",
         "do": "Atölyede ‘Stella Adler · İmgelem ve koşullar’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
         "observe": "Oyuncunun bakışı partnerden iskeleye geçer. Sözden önce başka bir kişinin varlığı ve bekleyişi sahneye girer.",
         "explain": "Adler çevresindeki çalışmada imgelem, metnin dünyası ve eylemin koşulları önemlidir. Oyuncu sahne dünyası hakkında ayrıntı kurup eylemin kapsamını değiştirebilir. İmgelem ile duygusal çalışma farklı vurgular olsa da okullar tek seferde tek teknik kullanmaz. Açıklamada prova kararı ile görüntü kanıtını ayır."

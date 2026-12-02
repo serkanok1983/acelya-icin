@@ -40,21 +40,21 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
     "experiments": [
       {
         "title": "Aristoteles · Eylem ve tanıma",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Kırık mührü gören kişinin kapıyı kimin kapattığını öğrendiğini hangi hareketinden anlayabilirsin?",
         "do": "Atölyede ‘Aristoteles · Eylem ve tanıma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Kırılan mühür ile kimin kapıyı kapattığının öğrenilmesi arasında sahnede izlenebilen bir neden vardır. Anahtarın düşmesi yeni bilginin bedensel sonucudur.",
         "explain": "Poetika’da olay örgüsü eylemlerin neden ve sonuç ilişkisini taşır. Tanıma, bilgisizlikten bilgiye geçiştir. Bu geçiş önceki eylemlerin anlamını değiştirebilir. Her şaşırma tanıma değildir. Bilginin olay örgüsünü ve kişinin ilişkilerini nasıl değiştirdiğine bak."
       },
       {
         "title": "Shakespeare · Kamusal söz ve yalnız ses",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Bekçi sahneden çıkınca konuşan kişinin sorusu artık kime yöneliyor olabilir? Bir sahne hareketi öner.",
         "do": "Atölyede ‘Shakespeare · Kamusal söz ve yalnız ses’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Bekçinin çıkışı ve seyirciye dönme, yanıtı sahne içindeki konuşma arkadaşından ayırır. Soru, tek bir düşünceyi ilan etmek yerine kararsızlığı uzatır.",
         "explain": "Yalnız konuşma, kararın geçici veya çatışmalı yanını seyirciye açabilir. Hamlet, oyun içinde oyun gibi başka yollarla da kimin ne bildiğini düzenler. Yalnız konuşma her zaman karakterin kendine tamamen saydam olduğunu göstermez. Sözün tonunu ve önceki eylemleri karşılaştır."
       },
       {
         "title": "Ibsen · Nesne ve toplumsal çatışma",
-        "predict": "Seçimi açmadan önce bu okumanın öne çıkarabileceği iki metin ayrıntısı düşün.",
+        "predict": "Senetle evin anahtarını aynı masaya koyan bir sahne, kişinin vereceği karara nasıl bir anlam yükleyebilir?",
         "do": "Atölyede ‘Ibsen · Nesne ve toplumsal çatışma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
         "observe": "Senet ile anahtar aynı masada görüldüğünde sözleşme ile evdeki hareket alanı birlikte düşünülür. Kapının sesi kararı fiziksel olarak tamamlar.",
         "explain": "A Doll’s House’ta evin içindeki nesneler bir ilişkinin dışında işleyen borç, yetki ve toplumsal beklentilerle çatışabilir. Kapı eylemi evin düzenini görünür kılar. Bu sahne Ibsen’den alıntı değildir. Kapanan kapıyı tek başına tarihsel cinsiyet ve hukuk koşulları hakkında kanıt olarak kullanma."
