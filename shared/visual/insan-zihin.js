@@ -1,0 +1,914 @@
+// Davranışın gözlenen sırası, uyaran ve ölçüm: her vaka bir öğretim örneği.
+(() => {
+  "use strict";
+  const scenes = {},
+    light = "#f2dcbc",
+    blue = "#82b6ed",
+    teal = "#69bcaf",
+    red = "#df8c73",
+    gold = "#f0b866",
+    dark = "#20333e";
+  function add(slug, title, lead, steps, paint, options) {
+    scenes[slug] = {
+      title,
+      lead,
+      steps: steps.map(([title, text]) => ({ title, text })),
+      draw(g, t) {
+        paint(g, t);
+      },
+    };
+    if (options) scenes[slug].choices = { label: "Deneme", options };
+  }
+  function cap(g, s) {
+    g.text(400, 370, s, 20, light, "center");
+  }
+  function label(g, x, y, s, size = 19, c = light) {
+    g.text(x, y, s, size, c, "center");
+  }
+  function person(g, x, y, c = teal, s = 1) {
+    g.circle(x, y - 43 * s, 12 * s, "#e5b898");
+    g.path(
+      [
+        [x - 18 * s, y],
+        [x - 16 * s, y - 24 * s],
+        [x, y - 30 * s],
+        [x + 15 * s, y - 24 * s],
+        [x + 18 * s, y],
+      ],
+      null,
+      0,
+      c,
+      true,
+    );
+  }
+  function floor(g) {
+    g.rect(65, 243, 670, 60, "#35474e");
+    for (let k = 0; k < 9; k++) g.line(74 + k * 77, 249, 54 + k * 86, 302, "#4c6064", 1);
+  }
+  function clock(g, x, y, r, ang) {
+    g.circle(x, y, r, light, gold, 3);
+    for (let j = 0; j < 12; j++) {
+      let a = (j * Math.PI) / 6;
+      g.line(
+        x + (r - 5) * Math.sin(a),
+        y - (r - 5) * Math.cos(a),
+        x + (r - 2) * Math.sin(a),
+        y - (r - 2) * Math.cos(a),
+        dark,
+        1.4,
+      );
+    }
+    g.line(x, y, x + (r - 8) * Math.sin(ang), y - (r - 8) * Math.cos(ang), dark, 3);
+  }
+  function folded(g, x, y, s = 1) {
+    g.rect(x - 23 * s, y - 13 * s, 46 * s, 26 * s, light, gold, 1);
+    g.path(
+      [
+        [x - 23 * s, y - 13 * s],
+        [x, y + 4 * s],
+        [x + 23 * s, y - 13 * s],
+      ],
+      "#997955",
+      2,
+    );
+  }
+  function block(g, x, y, size, c) {
+    g.rect(x, y, size, size, c);
+    g.path(
+      [
+        [x, y],
+        [x + size * 0.22, y - size * 0.18],
+        [x + size * 1.22, y - size * 0.18],
+        [x + size, y],
+      ],
+      null,
+      0,
+      light,
+      true,
+    );
+    g.path(
+      [
+        [x + size, y],
+        [x + size * 1.22, y - size * 0.18],
+        [x + size * 1.22, y + size * 0.82],
+        [x + size, y + size],
+      ],
+      null,
+      0,
+      "#87978e",
+      true,
+    );
+  }
+  function rail(g, x, y, w, count) {
+    g.line(x, y, x + w, y, light, 2);
+    for (let i = 0; i <= count; i++) g.line(x + (w * i) / count, y - 5, x + (w * i) / count, y + 5, light, 1);
+  }
+  function staircase(g) {
+    for (let i = 0; i < 7; i++) {
+      g.rect(136 + i * 75, 265 - i * 23, 75, 9, "#728887");
+    }
+  }
+  function grid(g, x, y, n, picked, progress, mark = teal) {
+    for (let i = 0; i < n; i++) {
+      let xx = x + (i % 10) * 20,
+        yy = y - Math.floor(i / 10) * 22;
+      g.circle(xx, yy, 6, i < picked && i < picked * progress ? mark : "#455c66");
+    }
+  }
+  function eye(g, x, y, s, color = teal) {
+    const c = g.ctx;
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+    c.beginPath();
+    c.moveTo(-40, 0);
+    c.quadraticCurveTo(0, -35, 40, 0);
+    c.quadraticCurveTo(0, 35, -40, 0);
+    c.fillStyle = light;
+    c.fill();
+    g.circle(0, 0, 13, color);
+    g.circle(0, 0, 6, dark);
+    c.restore();
+  }
+  function sprig(g, x, y, lift, c) {
+    g.line(x - 9, y + 6, x - 12, y + 17, gold, 1.7);
+    g.line(x + 2, y + 7, x + 1, y + 17, gold, 1.7);
+    g.path(
+      [
+        [x - 30, y - 10],
+        [x - 10, y - 15],
+        [x + 10, y - 8],
+        [x + 12, y + 1],
+        [x - 5, y + 7],
+        [x - 17, y + 3],
+      ],
+      null,
+      0,
+      c,
+      true,
+    );
+    g.line(x + 8, y - 3, x + 18, y + 4 - 23 * lift, c, 6);
+    g.circle(x + 19, y + 4 - 23 * lift, 6, c);
+    g.path(
+      [
+        [x + 22, y + 1 - 23 * lift],
+        [x + 36, y + 7 - 23 * lift],
+        [x + 22, y + 7 - 23 * lift],
+      ],
+      null,
+      0,
+      gold,
+      true,
+    );
+  }
+  add(
+    "algi-psikolojisi",
+    "Cetvel gelince çizgiler ne söylüyor?",
+    "İki çizginin uçlarındaki kanatlar değişirken ana gövdelerin uzunluğunu karşılaştır.",
+    [
+      ["Bak", "İki ana çizgi yataydır. Uçlarındaki kanatlar ters yönlere açılır."],
+      ["Ölç", "Cetvel kaydıkça iki çizginin de aynı başlangıç ve bitiş izine denk geldiğini gör."],
+      [
+        "Ayır",
+        "Uç biçimi uzunluk yargısını etkileyebilir. Kendi algın ile cetvelin gösterdiği uzunluğu ayrı kaydet.",
+      ],
+    ],
+    (g, t) => {
+      for (let i = 0; i < 2; i++) {
+        let y = 131 + i * 110;
+        g.line(235, y, 565, y, light, 4);
+        let dir = i ? -1 : 1;
+        for (let [x, d] of [
+          [235, dir],
+          [565, -dir],
+        ])
+          g.path(
+            [
+              [x + 36 * d, y - 29],
+              [x, y],
+              [x + 36 * d, y + 29],
+            ],
+            i ? red : teal,
+            4,
+          );
+      }
+      let y = 299 - 42 * g.phase(t, 0.14, 0.86);
+      rail(g, 235, y, 330, 15);
+      g.line(235, 107, 235, y, "#687e84", 1);
+      g.line(565, 107, 565, y, "#687e84", 1);
+      cap(g, "İki gövde aynı iki düşey iz arasındadır.");
+    },
+  );
+  add(
+    "bellek-ve-ogrenme",
+    "Bir heceyi iki farklı aralıkta çağır",
+    "Kurgusal “ZEK” hecesini gösterip kapa. Tekrar anında geçen aralık nasıl değişiyor?",
+    [
+      ["Göster", "İlk kartta aynı heceyi görürsün. Kapandığında hece ekrandan kalkar."],
+      ["Ara", "Kısa ve uzun aralıklı sürümler aynı kartı farklı bekleme süresinden sonra açar."],
+      [
+        "Ölç",
+        "Yeniden görünmeden önce hatırlamak ile açık kartı tanımak farklı görevlerdir. Animasyon senin bellek puanını ölçmez.",
+      ],
+    ],
+    (g, t) => {
+      let end = g.choice ? 0.83 : 0.53;
+      let opened = t < 0.22 || t > end;
+      let w = opened ? 220 : 216;
+      g.rect(400 - w / 2, 101, w, 143, opened ? light : "#52707c", gold, 3);
+      if (opened) label(g, 400, 193, "ZEK", 49, dark);
+      else for (let i = 0; i < 7; i++) g.line(308 + i * 24, 117, 338 + i * 24, 225, "#6d8890", 2);
+      rail(g, 183, 290, 434, 8);
+      g.circle(183 + 434 * t, 290, 8, red);
+      cap(g, "İlk gösterim   →   hatırlama aralığı   →   tekrar");
+    },
+    ["Kısa ara", "Uzun ara"],
+  );
+  add(
+    "bilinc-kuramlari",
+    "Önce ok, ardından maske",
+    "Çok kısa sunumun sırasını inceleyebilmen için model zamanı yavaşlatılmıştır.",
+    [
+      ["Uyaran", "İlk olarak sağa dönük bir ok görünür."],
+      [
+        "Maske",
+        "Sonraki çizgi deseni okun yerini kaplar. İki başlangıç arasındaki süre ile okun ekranda kalış süresi farklıdır.",
+      ],
+      ["Rapor", "“Sağa mı sola mı?” sorusu ile “açıkça gördün mü?” sorusu iki farklı yanıt ölçüsüdür."],
+    ],
+    (g, t) => {
+      g.rect(208, 78, 384, 216, "#e4d9bd", gold, 2);
+      if (t < 0.33) {
+        g.path(
+          [
+            [310, 185],
+            [462, 185],
+            [424, 148],
+            [462, 185],
+            [424, 222],
+          ],
+          dark,
+          12,
+        );
+      } else if (t < 0.71) {
+        for (let i = 0; i < 21; i++) {
+          const x = 218 + ((i * 53) % 351),
+            y = 88 + ((i * 39) % 173);
+          g.path(
+            [
+              [x, y],
+              [x + 13, y + 22],
+              [x - 4, y + 26],
+            ],
+            i % 2 ? dark : "#967d68",
+            4,
+          );
+        }
+      } else {
+        eye(g, 400, 177, 1.3);
+        label(g, 400, 248, "Hangi yön?", 25, dark);
+      }
+      cap(g, t < 0.33 ? "Ok" : t < 0.71 ? "Görsel maske" : "Yön bildirimi");
+    },
+  );
+  add(
+    "bilissel-psikoloji-ve-terapi",
+    "Yazıyı mı okuyorsun, rengini mi?",
+    "Mürekkebin rengini sesli söyle. Aynı sözcük iki renkte de karşına çıkabilir.",
+    [
+      ["Görev", "Yanıt verirken sözcüğün anlamına değil, görünen mürekkebe bak."],
+      ["Uyum", "MAVİ sözcüğü mavi mürekkeple sunulursa iki ipucu aynı yanıta yönelir."],
+      [
+        "Çatışma",
+        "Turuncu mürekkep sözcüğün anlamından farklı bir yanıt gerektirir. Kişisel bir deneme tek başına genel bir etki ölçümü değildir.",
+      ],
+    ],
+    (g, t) => {
+      g.rect(137, 78, 526, 217, "#172a37", "#4d6670", 2);
+      let x = 400;
+      g.text(x, 203, "MAVİ", 74, g.choice ? "#ffad64" : blue, "center");
+      let d = g.phase(t, 0.2, 0.9);
+      g.line(255, 239, 255 + 290 * d, 239, g.choice ? "#ffad64" : blue, 4);
+      cap(
+        g,
+        g.choice
+          ? "Sözcük ve mürekkep farklı yanıtları çağırıyor."
+          : "Sözcük ve mürekkep aynı yanıtı çağırıyor.",
+      );
+    },
+    ["Uyumlu", "Uyumsuz"],
+  );
+  add(
+    "davraniscilik-ve-ogrenme-kuramlari",
+    "Işık yanıyor, kapı açılmıyor",
+    "Alışılmış bir ipucunun ardından ödül gelmeyince modelin beklentisi nasıl değişir?",
+    [
+      ["İpucu", "Önceki denemelerin ardından ışık ödül beklentisini 0,60’a taşımıştır."],
+      ["Sonuç", "Bu turda ödül yoktur. Gerçek sonuç ile beklenti arasındaki fark 0 − 0,60’tır."],
+      ["Güncelle", "Öğrenme katsayısı 0,25 ise yeni beklenti 0,60 + 0,25 × (−0,60) = 0,45 olur."],
+    ],
+    (g, t) => {
+      g.rect(415, 94, 144, 178, "#66554b", gold, 3);
+      g.circle(536, 196, 5, gold);
+      g.circle(247, 145, 39, t < 0.66 ? gold : "#5b6871", light, 2);
+      g.rect(193, 209, 109, 42, "#354952", blue, 2);
+      label(g, 248, 238, (0.6 - 0.15 * g.phase(t, 0.5, 1)).toFixed(2).replace(".", ","), 24);
+      cap(g, "İpucu var  •  bu turda ödül yok");
+    },
+  );
+  add(
+    "ego-psikolojisi-ve-nesne-iliskileri",
+    "Oyundan yaklaşmaya ve geri",
+    "Bir çocuk ile bakım verenin hareket sırasını gözlemci gibi kaydet.",
+    [
+      ["Dönüş", "Bakım veren odaya döner. Gözlemciye bir başlangıç anı verir."],
+      ["Yaklaşma", "Öğretim vakasında çocuk beş saniye sonra bakım verene yaklaşır."],
+      [
+        "Oyun",
+        "Yirmi saniye sonra bloklarla yeniden oynadığı ayrıca kaydedilir. Bu iki gözlem tek başına tanı veya içsel neden belirlemez.",
+      ],
+    ],
+    (g, t) => {
+      floor(g);
+      person(g, 562, 245, red, 1.6);
+      let q = t < 0.4 ? g.phase(t, 0, 0.4) : 1 - g.phase(t, 0.47, 0.94);
+      person(g, 267 + 224 * q, 243, teal, 0.91);
+      block(g, 185, 230, 25, gold);
+      block(g, 215, 226, 29, blue);
+      cap(g, "Bakım veren döndü  →  yaklaşma  →  bloklarla oyun");
+    },
+  );
+  add(
+    "evrimsel-psikoloji-ve-karsilastirmali-yontem",
+    "Sürü hangi anda başını kaldırıyor?",
+    "Kısa bir ses ile ardından görülen hareketi sıra içinde ayır.",
+    [
+      ["Önce", "İlk kuş kısa bir ses çıkarır. Öteki kuşların başları bunun öncesinde aşağıdadır."],
+      [
+        "Sonra",
+        "Başların yükselmesi sesin ardından gözlenir. Sıra, sesin bir ipucu olabileceğini düşündürür.",
+      ],
+      [
+        "Alternatif",
+        "Hem sesi hem hareketi bir dış uyaran başlatmış olabilir. İki olayın zaman sırası tek başına nedensellik kurmaz.",
+      ],
+    ],
+    (g, t) => {
+      for (let i = 0; i < 6; i++) {
+        let x = 130 + i * 105;
+        g.line(x - 45, 245, x + 44, 245, "#697d75", 2);
+        sprig(
+          g,
+          x,
+          226,
+          i ? g.phase(t, 0.33 + i * 0.03, 0.66 + i * 0.02) : g.phase(t, 0.05, 0.34),
+          i ? teal : red,
+        );
+      }
+      let q = g.phase(t, 0.16, 0.63);
+      for (let i = 0; i < 3; i++) if (t < 0.7) g.circle(165, 187, 8 + i * 6 + q * 14, null, gold, 1.4);
+      cap(g, "Ses kaydı ile baş hareketini aynı zaman ekseninde tut.");
+    },
+  );
+  add(
+    "freud-ve-klasik-psikanaliz",
+    "Prova saati kayınca hangi iz değişir?",
+    "Bir oyuncunun gecikmesini haftalık prova çizelgesinde takip et.",
+    [
+      ["Tekrar", "İlk iki provada varış işareti başlangıç işaretinin sağında kalır."],
+      ["Değişiklik", "Üçüncü provanın başlangıcı daha geçe alınır. Varış saati aynı kalır."],
+      [
+        "Yorum",
+        "Gecikmenin bu koşulda ortadan kalkması saat uyuşmazlığı açıklamasını güçlendirir. Tek çizelge bilinçdışı bir gerekçeyi doğrudan göstermez.",
+      ],
+    ],
+    (g, t) => {
+      for (let i = 0; i < 3; i++) {
+        let y = 125 + i * 65;
+        label(g, 160, y + 5, i + 1 + ". prova");
+        rail(g, 267, y, 350, 7);
+        let start = i === 2 ? 472 : 411;
+        g.line(start, y - 15, start, y + 15, red, 4);
+        let x = 285 + 181 * g.phase(t, i * 0.15, 0.58 + i * 0.15);
+        g.circle(x, y, 8, teal);
+      }
+      cap(g, "Düşey çizgi prova başlangıcı  •  nokta oyuncunun varışı");
+    },
+  );
+  add(
+    "gelisim-psikolojisi",
+    "Yaş farkını kuşak farkından ayır",
+    "Tek tarihte karşılaştırılan iki kuşağın aynı kişileri yıllar sonra izlemekten farkını gör.",
+    [
+      ["Kesit", "İlk tarihte genç kuşağın puanı 92, yaşlı kuşağın puanı 72’dir. Arada 20 puan vardır."],
+      [
+        "Aynı kuşak",
+        "Modelde yılda −0,4 puanlık yaş etkisi varsayılıyor. Yirmi yıl bu koşulda −8 puana karşılık gelir.",
+      ],
+      [
+        "Ayrıştır",
+        "20 puanlık kesit farkının kalan 12 puanı bu basit modelde kuşak terimine düşer. Bu ayrım model varsayımlarına bağlıdır.",
+      ],
+    ],
+    (g, t) => {
+      for (let i = 0; i < 2; i++) {
+        let x = 205 + i * 315;
+        person(g, x, 199, i ? red : teal, 1.55);
+        rail(g, x - 76, 249, 152, 10);
+        g.circle(x - 55 + 84 * t, 249, 8, i ? red : teal);
+        label(g, x, 293, (i ? 72 - 8 * t : 92 - 8 * t).toFixed(0) + " puan");
+      }
+      cap(g, "Aynı iki kuşağı modelde yirmi yıl ilerlet.");
+    },
+  );
+  add(
+    "gestalt-psikolojisi-ve-algi",
+    "Altı nokta ne zaman üç çift olur?",
+    "Uçlar ve nokta sayısı sabit. Yalnız komşu aralıklarını değiştir.",
+    [
+      ["Eşit aralık", "Başlangıçta bütün komşu aralıkları aynıdır."],
+      ["Yaklaştır", "Alternatif düzenindeki 1, 4, 1, 4, 1 aralık oranı üç çifti öne çıkarır."],
+      [
+        "Geri dön",
+        "Sürgüyü geriye al. Yakınlık ipucu kaybolurken nokta sayısının ve sırasının korunduğunu denetle.",
+      ],
+    ],
+    (g, t) => {
+      let a = [0, 1, 5, 6, 10, 11];
+      a.forEach((n, i) => {
+        const x = 138 + 524 * (((1 - t) * i) / 5 + (t * n) / 11);
+        g.circle(x, 180, 18, light);
+        g.line(x, 231, x, 242, teal, 2);
+      });
+      rail(g, 138, 237, 524, 11);
+      cap(g, "Aralık değişiyor  •  altı nokta aynı kalıyor");
+    },
+  );
+  add(
+    "humanistik-ve-varoluscu-psikoloji",
+    "Atölyeden sonra son otobüs",
+    "Elif’in öğretme isteğiyle ulaşım koşulunu aynı akşamın iki ayrı izi olarak izle.",
+    [
+      [
+        "Değer",
+        "Elif için atölyede ders vermek anlamlıdır. Bu, okunan vakadaki kişinin bildirdiği bir değerdir.",
+      ],
+      ["Koşul", "Atölye bittiğinde son otobüs gitmişse pratik erişim güçlüğü doğar."],
+      ["Karşılaştır", "Otobüs saatini ileri alınca aynı değer korunurken fiilî seçenek değişir."],
+    ],
+    (g, t) => {
+      g.rect(117, 125, 121, 118, "#5a777a", light, 2);
+      g.rect(161, 169, 39, 74, dark);
+      person(g, 251 + 158 * t, 250, teal, 1.15);
+      let d = g.choice ? g.phase(t, 0.74, 1) : g.phase(t, 0.16, 0.6);
+      let x = 493 + 158 * d;
+      g.rect(x, 182, 86, 53, gold);
+      for (let i = 0; i < 3; i++) g.rect(x + 7 + i * 24, 190, 17, 17, dark);
+      [17, 68].forEach((k) => g.circle(x + k, 236, 8, dark, light, 1));
+      cap(g, g.choice ? "Geç sefer var." : "Son sefer atölye dağılmadan hareket ediyor.");
+    },
+    ["Erken son sefer", "Geç son sefer"],
+  );
+  add(
+    "iliskisel-psikanaliz-ve-zihinsellestirme",
+    "İki kişinin beklediği yanıt",
+    "Derya’nın kısa sözünün ardından nelerin duyulduğunu ve nelerin çıkarım olarak kaldığını izle.",
+    [
+      ["Söz", "Derya “Sonra konuşuruz” der. Bu, gözlemcinin kaydedebildiği ifadedir."],
+      ["Aralık", "Arda yanıt vermez. Sessizliğin süresi gözlenebilir, gerekçesi henüz bilinmez."],
+      [
+        "Beklenti",
+        "İki kişinin de ötekinin dönüşünü beklediği bilgisi onların bildirimlerini gerektirir. Davranış ve içsel yorum ayrı kaydedilir.",
+      ],
+    ],
+    (g, t) => {
+      person(g, 192, 247, teal, 1.5);
+      person(g, 607, 247, red, 1.5);
+      let d = g.phase(t, 0.05, 0.5);
+      folded(g, 227 + 333 * d, 170 - 24 * Math.sin(d * Math.PI), 0.9);
+      for (let j = 0; j < 3; j++) g.circle(375 + j * 20, 253, 3 + j * Math.max(0, t - 0.5) * 2, "#8b9b9f");
+      cap(g, "“Sonra konuşuruz.”  •  Ardından sessizlik");
+    },
+  );
+  add(
+    "karar-ve-bilissel-yanliliklar",
+    "Kesin sonuç ne zaman kaybolur?",
+    "İki çark çiftinde ödül ve kazanma olasılığını karşılaştır.",
+    [
+      ["İlk çift", "İlk seçenekte %80 olasılıkla 4.000, ikincide kesin 3.000 vardır."],
+      ["Ölçek", "İki olasılığı da dörtte bire indirince %20 ile 4.000 ve %25 ile 3.000 elde edilir."],
+      [
+        "Tercih",
+        "İkinci çiftte kesin seçenek ortadan kalkar. İki tercihini karşılaştırmak kesinlik etkisini tartışmaya açar.",
+      ],
+    ],
+    (g, t) => {
+      let pr = g.choice ? [0.2, 0.25] : [0.8, 1];
+      pr.forEach((q, i) => {
+        let x = 238 + i * 322,
+          c = g.ctx;
+        g.circle(x, 174, 73, "#3d545f", light, 2);
+        c.beginPath();
+        c.moveTo(x, 174);
+        c.arc(x, 174, 70, -Math.PI / 2, -Math.PI / 2 + q * Math.PI * 2);
+        c.closePath();
+        c.fillStyle = i ? teal : red;
+        c.fill();
+        let a = -Math.PI / 2 + t * 5;
+        g.line(x, 174, x + 50 * Math.cos(a), 174 + 50 * Math.sin(a), light, 3);
+        label(g, x, 283, "%" + Math.round(q * 100) + " × " + (i ? "3.000" : "4.000"));
+      });
+      cap(g, "Renkli dilim kazanma olasılığını gösterir.");
+    },
+    ["İlk olasılıklar", "Dörtte bir olasılık"],
+  );
+  add(
+    "kisilik-kuramlari",
+    "Aynı kişi, iki sunum ortamı",
+    "Aynı öğrenciyi tanıdığı ve yeni katıldığı bir grupta gözle.",
+    [
+      ["Sınıf", "Öğrenci tanıdığı sınıfta söze katılır."],
+      ["Yeni grup", "Öyküde aynı öğrenci yabancı grupta daha az konuşur."],
+      [
+        "Çıkarım",
+        "İki bağlamdaki farkı ölçmeden kişiliği tek bir sessizlik anıyla açıklamak zordur. Ortamın etkisini araştırmak için tekrar gözlem gerekir.",
+      ],
+    ],
+    (g, t) => {
+      floor(g);
+      person(g, 197, 245, teal, 1.6);
+      for (let i = 0; i < 4; i++) person(g, 405 + i * 69, 249, i % 2 ? red : blue, 0.92);
+      for (let i = 0; i < (g.choice ? 1 : 4); i++) {
+        let p = g.phase(t, i * 0.12, 0.48 + i * 0.12);
+        g.line(239, 144 + i * 13, 239 + (66 - i * 8) * p, 144 + i * 13, teal, 3);
+      }
+      cap(g, g.choice ? "Yeni grup • kısa söz alma" : "Tanıdık sınıf • daha uzun katılım");
+    },
+    ["Tanıdık sınıf", "Yeni grup"],
+  );
+  add(
+    "kulturel-ve-elestirel-psikoloji",
+    "Aynı işaretle yeni bir yol",
+    "Bir arkadaşın önerdiği köşe işareti aynı ızgarada başka bir yol açıyor.",
+    [
+      ["Yalnız deneme", "Öğrencinin izlediği ilk yol ortadaki engelde kesilir."],
+      ["İpucu", "Arkadaşı üst köşedeki işareti kullanmayı önerir. Izgara ve hedef değişmemiştir."],
+      ["Yeni çözüm", "Değişen şey öğrencinin toplumsal olarak paylaşılan bir işareti kullanabilmesidir."],
+    ],
+    (g, t) => {
+      for (let i = 0; i < 6; i++) g.line(200 + i * 80, 80, 200 + i * 80, 284, "#3d5864", 2);
+      for (let j = 0; j < 4; j++) g.line(200, 87 + j * 65, 600, 87 + j * 65, "#3d5864", 2);
+      g.rect(363, 143, 55, 77, "#987864");
+      let pts = g.choice
+        ? [
+            [200, 217],
+            [280, 217],
+            [280, 87],
+            [520, 87],
+            [520, 217],
+            [600, 217],
+          ]
+        : [
+            [200, 217],
+            [280, 217],
+            [362, 217],
+          ];
+      let u = t === 1 ? pts.length - 1.00001 : t * (pts.length - 1),
+        i = Math.floor(u),
+        f = u - i,
+        a = pts[i],
+        b = pts[i + 1];
+      g.path([...pts.slice(0, i + 1), [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]], teal, 5);
+      g.circle(600, 217, 11, null, gold, 3);
+      if (g.choice) g.circle(280, 87, 8, gold);
+      cap(g, "Aynı ızgara  •  aynı hedef");
+    },
+    ["İlk deneme", "Arkadaşın işareti"],
+  );
+  add(
+    "lacan-fromm-ve-horney",
+    "Karttaki unvan ve kulübün kuralı",
+    "Mina’nın ilk kez öneri vermesini üyelik kartının iki ayrı işleviyle oku.",
+    [
+      [
+        "Ad",
+        "Kartın üzerinde “Üye” yazısı yer alır. Başka üyeler için de kullanılan bir unvan bu kez Mina’ya bağlanır.",
+      ],
+      ["Yetki", "Kurgusal kulüpte öneri kutusu yalnız üyelerin fişini kabul eder."],
+      [
+        "Soru",
+        "Unvanın Mina için ne ifade ettiği ile kurumun katılım koşullarını nasıl kurduğu ayrı sorulardır.",
+      ],
+    ],
+    (g, t) => {
+      person(g, 200, 258, teal, 1.5);
+      g.path(
+        [
+          [192, 198],
+          [204, 217],
+          [212, 198],
+        ],
+        gold,
+        2,
+      );
+      g.rect(184, 216, 41, 22, light);
+      g.text(204, 231, "Üye", 13, dark, "center");
+      g.rect(459, 187, 139, 76, "#99725a", gold, 3);
+      g.line(480, 196, 576, 196, dark, 5);
+      let d = g.phase(t, 0.15, 0.88);
+      folded(g, 253 + 272 * d, 173 + 22 * d - 30 * Math.sin(d * Math.PI), 0.64);
+      cap(g, "Üyelik kartı  •  öneri kutusu");
+    },
+  );
+  add(
+    "motivasyon-ve-duygu-kuramlari",
+    "Göreve devam edenler",
+    "İki yirmişer kişilik öğretim grubunda kalanları tek tek say.",
+    [
+      ["Başlangıç", "Her grupta yirmi katılımcı var. Bir grubun görev seçmesine izin veriliyor."],
+      ["Devam", "Seçim grubunda 12 kişi, görevi atanmış grupta 7 kişi çalışmayı sürdürüyor."],
+      [
+        "Fark",
+        "%60 ile %35 arasındaki fark 25 yüzde puanıdır. Bu tek örnek kişinin neden devam ettiğini açıklamaz.",
+      ],
+    ],
+    (g, t) => {
+      [12, 7].forEach((n, i) => {
+        let x = 97 + i * 371;
+        for (let j = 0; j < 20; j++) {
+          let d = g.phase(t, 0.13 + j * 0.016, 0.59 + j * 0.016);
+          person(
+            g,
+            x + (j % 5) * 54 + (j >= n ? 15 * d : 0),
+            147 + Math.floor(j / 5) * 42,
+            j < n ? teal : "#53636c",
+            0.57,
+          );
+        }
+        label(g, x + 108, 303, i ? "Görev atandı" : "Seçme hakkı");
+      });
+      cap(g, "Renkli kişiler görevi sürdürenlerdir.");
+    },
+  );
+  add(
+    "psikanalizden-ayrilanlar",
+    "Tek rol mü, ortak sahne mi?",
+    "Deniz’in provalardaki konumunu sahne yerleşimiyle birlikte oku.",
+    [
+      ["Duyuru", "Rol listesi okunur; Deniz sahne eşiğinde durur."],
+      ["Öneri", "Grup tek başına rol seçme yerine ortak bir sahne kurmayı önerir."],
+      [
+        "Soru",
+        "Aidiyet ve ortak görev hakkındaki soru ile özgün seçim ve yaratma hakkındaki soru aynı olaydan farklı kanıtlar ister.",
+      ],
+    ],
+    (g, t) => {
+      g.rect(85, 230, 630, 49, "#79594c");
+      for (let k = 0; k < 6; k++) g.line(89 + k * 114, 234, 99 + k * 114, 278, "#95745e", 2);
+      person(g, 195 + 129 * t, 229, teal, 1.32);
+      person(g, 455 - 24 * t, 229, red, 1.25);
+      person(g, 574 - 65 * t, 229, blue, 1.25);
+      g.path(
+        [
+          [80, 48],
+          [207, 48],
+          [164, 107],
+          [127, 118],
+          [101, 183],
+          [80, 165],
+        ],
+        null,
+        0,
+        "#915c53",
+        true,
+      );
+      g.path(
+        [
+          [720, 48],
+          [593, 48],
+          [636, 107],
+          [674, 118],
+          [699, 183],
+          [720, 165],
+        ],
+        null,
+        0,
+        "#915c53",
+        true,
+      );
+      cap(g, "Liste okundu  →  ortak prova önerildi");
+    },
+  );
+  add(
+    "psikiyatri-tarihi-ve-tani-sistemleri",
+    "İki değerlendirici aynı kaydı nasıl kodluyor?",
+    "Kurgusal fişlerde iki işaretin eşleştiği ve ayrıldığı yerleri izle.",
+    [
+      ["Fiş", "İki değerlendirici her kayda birbirinden bağımsız “var” veya “yok” kodu verir."],
+      ["Uyum", "İkisi de aynı işareti seçtiğinde uyum vardır. Farklı işaretlenen fişler ayrıca sayılır."],
+      [
+        "Sınır",
+        "Yüksek uyum etiketin gerçeği doğru belirlediğini tek başına göstermez. Güvenirlik ve geçerlik ayrı sorulardır.",
+      ],
+    ],
+    (g, t) => {
+      let pairs = [
+        [1, 1],
+        [1, 0],
+        [0, 0],
+        [0, 1],
+      ];
+      pairs.forEach((pair, i) => {
+        let x = 96 + i * 161;
+        g.rect(x, 107, 129, 144, "#dbc9aa", gold, 2);
+        g.text(x + 65, 138, "Fiş " + (i + 1), 19, dark, "center");
+        pair.forEach((v, k) => {
+          let d = g.phase(t, i * 0.06 + k * 0.14, 0.46 + i * 0.06 + k * 0.14);
+          if (d)
+            g.text(
+              x + 64,
+              178 + k * 44,
+              (k ? "B  " : "A  ") + (v ? "var" : "yok"),
+              20,
+              v ? "#884c3f" : "#375c5a",
+              "center",
+            );
+        });
+      });
+      cap(g, "Dört temsili fiş  •  iki bağımsız kodlama");
+    },
+  );
+  add(
+    "psikoloji-ekolleri-dizini",
+    "İki kişinin konuşmasına üçüncü kişi katılınca",
+    "Bowen’ın üçgen kavramını ararken bir görüşme kaydında izlenecek değişikliği seç.",
+    [
+      ["İki kişi", "Önce iki kişinin arasındaki konuşma bağlantısı izlenir."],
+      ["Üçüncü kişi", "Üçüncü bir kişinin katılmasıyla iki yeni bağlantı gözlenebilir hâle gelir."],
+      [
+        "Kayıt",
+        "Kuram adını bir açıklama yerine koymak yerine, kimin kime ne zaman başvurduğunu karşılaştır.",
+      ],
+    ],
+    (g, t) => {
+      const a = [243, 265],
+        b = [565, 265],
+        c = [404, 129];
+      g.line(...a, ...b, teal, 4);
+      let d = g.phase(t, 0.16, 0.85);
+      [a, b].forEach((pt) =>
+        g.line(pt[0], pt[1], pt[0] + (c[0] - pt[0]) * d, pt[1] + (c[1] - pt[1]) * d, red, 3),
+      );
+      [a, b, c].forEach(([x, y], i) => person(g, x, y, i === 2 ? red : teal, 1.22));
+      cap(g, "İki kişilik etkileşim  →  üç ilişkili konum");
+    },
+  );
+  add(
+    "psikoloji-ekolleri-ve-tarihi",
+    "Ezginin taşınan biçimi",
+    "Üç notanın her biri iki yarım ses yükselirse aralarındaki uzaklıklara ne olur?",
+    [
+      ["Dizi", "İlk sıra do, mi ve sol olarak belirir."],
+      ["Taşı", "Bütün notaları aynı miktarda yükseltince re, fa diyez ve la elde edilir."],
+      [
+        "Kontrol",
+        "Bir tek orta notayı değiştirirsen iki aralık da değişir. Bu kontrol, mutlak ses yüksekliği ile aralık örüntüsünü ayırır.",
+      ],
+    ],
+    (g, t) => {
+      let a = [0, 4, 7],
+        b = g.choice ? [0, 5, 7] : [2, 6, 9];
+      for (let i = 0; i < 10; i++) g.line(178, 262 - i * 17, 622, 262 - i * 17, "#3c505e", 1);
+      let pts = a.map((n, i) => [225 + i * 175, 259 - 17 * (n + (b[i] - n) * t)]);
+      g.path(pts, teal, 3);
+      pts.forEach(([x, y], i) => {
+        g.circle(x, y, 11, gold);
+        g.line(x + 10, y, x + 10, y - 37, gold, 3);
+      });
+      cap(g, g.choice ? "Yalnız orta ses bir yarım ses yükseliyor." : "Her ses iki yarım ses yükseliyor.");
+    },
+    ["Ezginin tamamı", "Yalnız orta nota"],
+  );
+  add(
+    "psikometri-ve-olcme",
+    "Bir puanın iki cetveli",
+    "Ham puan cetveli ile standart puan cetvelini ortak bir işarette hizala.",
+    [
+      ["Norm", "Benzetilmiş grubun ortalaması 30,07 ve standart sapması 5,93’tür."],
+      ["Uzaklık", "39 puan ortalamadan 8,93 puan yukarıdadır. Bu yaklaşık 1,51 standart sapmadır."],
+      [
+        "Dönüşüm",
+        "T = 50 + 10z ile T puanı yaklaşık 65,1 olur. Ölçümün kendisi aynı, kullandığın ölçek farklıdır.",
+      ],
+    ],
+    (g, t) => {
+      const x0 = 400,
+        w = 135;
+      for (let i = 0; i < 2; i++) {
+        let y = 128 + i * 115;
+        rail(g, 130, y, 540, 4);
+        for (let j = -2; j <= 2; j++)
+          label(
+            g,
+            x0 + w * j,
+            y + 34,
+            i ? String(50 + j * 10) : (30.07 + j * 5.93).toFixed(2).replace(".", ","),
+            16,
+          );
+      }
+      let x = x0 + w * 1.506 * t;
+      g.line(x, 94, x, 269, gold, 3);
+      cap(g, "Üstte ham puan  •  altta T puanı");
+    },
+  );
+  add(
+    "psikopatoloji-ve-psikoterapi-ekolleri",
+    "İki grubun ilerlemesini aynı birimle ölç",
+    "Kurgusal araştırmada başlangıca göre ortalama değişimi gruplar arasında karşılaştır.",
+    [
+      ["Birinci grup", "Birinci grubun ortalama ilerlemesi 9 puandır."],
+      ["Karşılaştırma", "İkinci grubun ilerlemesi 6 puandır. İki grup arasındaki fark 3 puandır."],
+      [
+        "Ölçek",
+        "Ortak standart sapma 5 puan olduğunda standartlaştırılmış fark 3 / 5 = 0,60’tır. Bu bir grup istatistiğidir.",
+      ],
+    ],
+    (g, t) => {
+      for (let i = 0; i < 2; i++) {
+        let y = 144 + i * 90;
+        rail(g, 200, y, 410, 10);
+        let x = 200 + 41 * (i ? 6 : 9) * t;
+        g.circle(x, y, 12, i ? red : teal);
+        label(g, 135, y + 6, i ? "Grup B" : "Grup A");
+        label(g, 664, y + 6, i ? "+6" : "+9", 22);
+      }
+      cap(g, "Ortak cetvel  •  grup farkı üç puan");
+    },
+  );
+  add(
+    "sistemik-psikoloji-ve-aile-yaklasimlari",
+    "Hatırlatma yeniden neden geliyor?",
+    "İki mesajın arasına toplantı saatini de koy. Aynı diziye hangi açıklamalar uyuyor?",
+    [
+      ["İlk mesaj", "Bir kişi hatırlatma yollar, yanıt gelmez."],
+      ["İkinci mesaj", "Başka bir hatırlatma daha gelir. Mesajların yerini ve aralığını gözleyebilirsin."],
+      [
+        "Ortak etken",
+        "Toplantının yaklaşması da yeni mesajı tetiklemiş olabilir. Zaman baskısı farklıyken yazışmayı yeniden gözlemek iki açıklamayı sınamaya yardım eder.",
+      ],
+    ],
+    (g, t) => {
+      clock(g, 400, 119, 39, Math.PI * (1 + t));
+      person(g, 167, 252, teal, 1.3);
+      person(g, 627, 252, red, 1.3);
+      let d = g.phase(t, 0.05, 0.43),
+        e = g.phase(t, 0.54, 0.94);
+      folded(g, 210 + 360 * d, 187, 0.78);
+      if (t > 0.54) folded(g, 210 + 360 * e, 222, 0.78);
+      cap(g, "Hatırlatma   •   sessizlik   •   yeni hatırlatma");
+    },
+  );
+  add(
+    "sosyal-psikoloji",
+    "Toplamın içindeki görev dağılımı",
+    "A ve B gruplarının kolay ve zor görevlerdeki başarılarını ayrı bölmelere yerleştir.",
+    [
+      [
+        "Kolay görev",
+        "A grubu kolay görevde 72/80, B grubu 19/20 başarı gösterir. Kolay görevlerin büyük kısmı A’dadır.",
+      ],
+      ["Zor görev", "A grubunda 4/20, B grubunda 24/80 başarı vardır. Zor görevlerin büyük kısmı B’dedir."],
+      [
+        "Toplam",
+        "A için toplam 76/100 ve B için 43/100 olur. B her görev türünde daha başarılıyken toplamda görev bileşimi yönü tersine çevirir.",
+      ],
+    ],
+    (g, t) => {
+      const sets = g.choice
+        ? [
+            [100, 76],
+            [100, 43],
+          ]
+        : t < 0.5
+          ? [
+              [80, 72],
+              [20, 19],
+            ]
+          : [
+              [20, 4],
+              [80, 24],
+            ];
+      sets.forEach(([n, k], i) => {
+        let x = 126 + i * 365;
+        for (let j = 0; j < n; j++)
+          g.circle(x + (j % 10) * 20, 93 + Math.floor(j / 10) * 18, 5.5, j < k ? teal : "#526574");
+        label(g, x + 88, 301, (i ? "B  " : "A  ") + k + " / " + n);
+      });
+      let z = 140 + 510 * t;
+      g.line(z, 320, z + 14, 320, gold, 3);
+      cap(g, g.choice ? "Toplam sonuç" : t < 0.5 ? "Kolay görevler" : "Zor görevler");
+    },
+    ["Görevleri ayır", "Toplamı birleştir"],
+  );
+  window.AcelyaScenes.register(scenes);
+})();

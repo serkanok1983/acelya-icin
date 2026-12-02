@@ -1,0 +1,599 @@
+/* Yapılar, makineler, taşınım ve malzeme modelleri. */
+(() => {
+  "use strict";
+  const {
+    book,
+    tau,
+    mix,
+    phase,
+    smooth,
+    wave,
+    seq,
+    fmt,
+    sea,
+    sun,
+    red,
+    sky,
+    white,
+    faint,
+    dim,
+    deep,
+    water,
+    stone,
+  } = window.DogaCizim;
+  const { add, publish } = book();
+  add(
+    "celik-yapilar",
+    "I profilinde eğilme izleri",
+    "Sabit moment altında I profilinin boyuna liflerinde uzama ve kısalmanın yerini takip et.",
+    [
+      [
+        "Tarafsız ekseni bul",
+        "Kesitin ortasındaki kesikli çizgi, bu simetrik kirişte tarafsız ekseni gösterir. Boyuna şekil değiştirme burada sıfırdır.",
+      ],
+      [
+        "Lifleri bük",
+        "Saf eğilme modelinde içte kalan lifler kısalır, dıştaki lifler uzar. Dik kesit çizgileri birbirine göre döner.",
+      ],
+      [
+        "Başlıkları karşılaştır",
+        "I profilinin başlıkları tarafsız eksenden uzaktadır. Kesit alanını burada toplamak eğilme rijitliğine büyük katkı yapar.",
+      ],
+    ],
+    (p, t) => {
+      const k = 0.85 * t,
+        pts = (u, h) => {
+          const a = (u - 0.5) * k,
+            x = 400 + (k > 1e-5 ? (Math.sin(a) * 493) / k : 493 * (u - 0.5)),
+            y = 204 + (k > 1e-5 ? (493 * (1 - Math.cos(a))) / k : 0);
+          return [x - h * Math.sin(a), y + h * Math.cos(a)];
+        };
+      for (const h of [-41, -32, 0, 32, 41])
+        p.trace((u) => pts(u, h), 0, 1, h > 0 ? sky : h < 0 ? red : faint, h ? 5 : 1);
+      for (const i of seq(13)) p.line(...pts(i / 12, -41), ...pts(i / 12, 41), dim, 2);
+      p.text(400, 111, "Dış lif • uzama", 20, red);
+      p.text(400, 287, "İç lif • kısalma", 20, sky);
+      p.text(400, 347, "Tarafsız eksene uzaklık arttıkça |ε| artar", 20);
+    },
+  );
+  add(
+    "gemi-makineleri-isletme-muhendisligi",
+    "Yatınca kaldırma merkezi nereye kayar?",
+    "Yüzen dikdörtgen bir gövdeyi küçük bir açıyla yatır. Su altında kalan kesitin merkezini alan hesabıyla bul.",
+    [
+      [
+        "Dik duran gövdeyi oku",
+        "Sarı nokta sabit ağırlık merkezi, mavi nokta su altında kalan alanın merkezidir. Başlangıçta iki kuvvet aynı düşey doğrultudadır.",
+      ],
+      [
+        "Su kesitini değiştir",
+        "Gövde hafifçe yatınca bir borda daha çok batar. Mavi nokta, su altındaki çokgenin gerçek alan merkezine taşınır.",
+      ],
+      [
+        "Kuvvet çiftini gör",
+        "Bu örnekte kaldırma ile ağırlığın düşey doğrultuları ayrılır. Oluşan moment gövdeyi dik konuma döndürme eğilimindedir.",
+      ],
+    ],
+    (p, t) => {
+      const a = 0.27 * t,
+        c = Math.cos(a),
+        s = Math.sin(a),
+        cx = 398,
+        cy = 195,
+        proj = (x, y) => [cx + x * c - y * s, cy + x * s + y * c];
+      const hull = [
+        [-127, -57],
+        [127, -57],
+        [127, 57],
+        [-127, 57],
+      ].map((q) => proj(...q));
+      let poly = [];
+      for (let i = 0; i < 4; i++) {
+        const A = hull[i],
+          B = hull[(i + 1) % 4];
+        if (A[1] >= cy) poly.push(A);
+        if (A[1] > cy !== B[1] > cy) {
+          const f = (cy - A[1]) / (B[1] - A[1]);
+          poly.push([mix(A[0], B[0], f), cy]);
+        }
+      }
+      let sum = 0,
+        X = 0,
+        Y = 0;
+      for (let i = 0; i < poly.length; i++) {
+        const A = poly[i],
+          B = poly[(i + 1) % poly.length],
+          v = A[0] * B[1] - B[0] * A[1];
+        sum += v;
+        X += (A[0] + B[0]) * v;
+        Y += (A[1] + B[1]) * v;
+      }
+      X /= 3 * sum;
+      Y /= 3 * sum;
+      p.box(61, cy, 678, 97, water);
+      p.path([...hull, hull[0]], faint, 3);
+      p.path(poly, sky, 2, "#327380");
+      p.line(60, cy, 740, cy, sea, 2);
+      p.arrow(cx, cy - 11, cx, cy + 75, sun, 4);
+      p.arrow(X, Y, X, Y - 93, sky, 4);
+      p.dot(cx, cy - 11, 7, sun);
+      p.dot(X, Y, 7, sky);
+      p.text(400, 348, "Yatış  " + fmt((a * 180) / Math.PI) + "°", 22);
+    },
+  );
+  add(
+    "hidrolik-sistemler",
+    "Aynı hacim iki pistonu ne kadar iter?",
+    "Birbirine bağlı ve farklı alanlı iki pistonun süpürdüğü hacimleri karşılaştır.",
+    [
+      [
+        "Alanları seç",
+        "Sağ silindirin kesit alanı solunkinin iki katıdır. Çizim, kesit genişlikleriyle bu oranı simgeler.",
+      ],
+      [
+        "Hacmi aktar",
+        "Küçük pistonu aşağı ittiğinde kapalı sıvı sağ pistonu yukarı taşır. Kaçak ve sıkışabilirlik ihmal edilir.",
+      ],
+      [
+        "İki mesafeyi ölç",
+        "Sağdaki alan iki kat olduğundan sağ piston soldakinin yarısı kadar yol alır. Her iki tarafta da A × Δx aynı hacimdir.",
+      ],
+    ],
+    (p, t) => {
+      const L = 133 + 84 * t,
+        R = 213 - 42 * t;
+      p.tank(164, 82, 110, 201, (283 - L) / 201);
+      p.tank(477, 82, 217, 201, (283 - R) / 201);
+      p.path(
+        [
+          [220, 279],
+          [220, 298],
+          [585, 298],
+          [585, 279],
+        ],
+        sky,
+        10,
+      );
+      p.box(166, L - 9, 106, 11, stone, faint);
+      p.box(479, R - 9, 213, 11, stone, faint);
+      p.box(212, 66, 13, L - 68, faint);
+      p.box(580, 69, 13, R - 70, faint);
+      p.dash(117, 133, 281, 133, sun);
+      p.dash(470, 213, 717, 213, sun);
+      p.text(400, 350, "Sol  " + fmt(8 * t) + " cm       Sağ  " + fmt(4 * t) + " cm", 22);
+    },
+  );
+  add(
+    "isi-transferi",
+    "Duvarın içinde sıcaklık nerede düşer?",
+    "Aynı kalınlıkta iki katmanda eşit ısı akışını koru. Sıcaklık düşüşlerini katman dirençlerine göre yerleştir.",
+    [
+      [
+        "Yüzeyleri sabitle",
+        "İç yüz 30 °C, dış yüz 10 °C. Tek boyutlu kararlı iletimde her katmandan aynı ısı akısı geçer.",
+      ],
+      [
+        "İlk katmanı geç",
+        "İlk katmanın ısıl direnci ikincinin üç katıdır. Toplam 20 °C düşüşün 15 °C kadarı ilk katmandadır.",
+      ],
+      [
+        "Ara yüzü kontrol et",
+        "Temas direncinin ihmal edildiği ara yüzde sıcaklık 15 °C'dir. Son beş derecelik düşüş ikinci katmanda gerçekleşir.",
+      ],
+    ],
+    (p, t) => {
+      const a = 145,
+        b = 400,
+        c = 655,
+        left = t <= 0.5,
+        y = t <= 0.5 ? mix(101, 219, t * 2) : mix(219, 259, 2 * t - 1),
+        x = mix(a, c, t);
+      p.box(a, 73, b - a, 205, "#60473d", null, 0);
+      p.box(b, 73, c - b, 205, water, null, 0);
+      for (const i of seq(16)) p.line(a + i * 16, 81, a + i * 16 + 9, 100, stone, 2);
+      p.path(
+        [
+          [a, 101],
+          [b, 219],
+          [c, 259],
+        ],
+        white,
+        3,
+      );
+      p.dot(x, y, 11, sun);
+      p.text(273, 300, "Direnç 3R", 19, red);
+      p.text(529, 300, "Direnç R", 19, sky);
+      p.text(400, 350, "İzlenen konumda  " + fmt(left ? 30 - 30 * t : 15 - 10 * (t - 0.5)) + " °C", 22);
+    },
+  );
+  add(
+    "kimya-muhendisligi",
+    "Tam karışan tankta bir renk izi",
+    "Karıştırılmış boya çözeltisinin yerine aynı debide renksiz su girsin. İçeride kalan ilk boyayı takip et.",
+    [
+      [
+        "Dolu tankla başla",
+        "Tank sürekli ve tam karışmış kabul edilir. Giriş ve çıkış debileri eşittir, bu yüzden sıvı seviyesi sabittir.",
+      ],
+      [
+        "İzi yıka",
+        "Temiz su girerken çıkıştaki boya derişimi o andaki tank derişimine eşittir. İlk anda daha çok, ileride daha az boya çıkar.",
+      ],
+      [
+        "Bir kalış süresini oku",
+        "V/Q kadar süre geçince başlangıç boyasının yaklaşık yüzde 37'si kalır. Bir tank hacmi su geçmesi tüm boyayı götürmez.",
+      ],
+    ],
+    (p, t) => {
+      p.tank(228, 87, 344, 185, 0.81);
+      p.arrow(90, 125, 223, 125, sky, 6);
+      p.arrow(573, 233, 710, 233, sea, 6);
+      const u = 2 * t,
+        count = Math.round(90 * Math.exp(-u));
+      seq(count).forEach((i) => {
+        const x = 251 + ((i * 67 + 18 * Math.sin(t * tau + i)) % 291),
+          y = 145 + ((i * 41 + 9 * Math.cos(t * tau + i)) % 112);
+        p.dot(x, y, 3.6, sun);
+      });
+      p.line(400, 65, 400, 194, faint, 4);
+      p.line(400 - 34 * Math.cos(9 * t), 194, 400 + 34 * Math.cos(9 * t), 194, white, 6);
+      p.text(400, 345, "t / (V/Q) = " + fmt(u, 2) + "      Kalan boya ≈ %" + fmt(100 * Math.exp(-u), 0), 21);
+    },
+  );
+  add(
+    "maden-muhendisligi",
+    "Kayanın ortalamasını kimin görme şansı var?",
+    "Bir cevher kesitini iki farklı örnekleme çizgisiyle tara. Örnek değerini kesit ortalamasıyla karşılaştır.",
+    [
+      [
+        "Kesiti tanı",
+        "Sarı noktalar mineral içeren örnek hücrelerdir. Bir köşede yoğunlaşmaları bu yapay kesiti heterojen kılar.",
+      ],
+      [
+        "Örnek hattını tara",
+        "Yalnız üst sırayı alan bir hatla bütün genişlik ve yükseklikten geçen çapraz hattı karşılaştır.",
+      ],
+      [
+        "Örnekleme etkisini gör",
+        "Aynı kesitten gelen iki hat farklı oranlar verir. Temsil gücü maden miktarı kadar örneklerin yer seçimine de bağlıdır.",
+      ],
+    ],
+    (p, t) => {
+      let total = 0,
+        chosen = 0,
+        n = 0;
+      for (const j of seq(7))
+        for (const i of seq(15)) {
+          const ore = (i * 7 + j * 13) % 19 < (j < 2 && i > 6 ? 14 : 3);
+          if (ore) total++;
+          const pick = j === (p.choice ? Math.round((6 * i) / 14) : 1) && i <= Math.floor(14 * t);
+          if (pick) {
+            n++;
+            if (ore) chosen++;
+          }
+          const x = 108 + i * 41,
+            y = 79 + j * 31;
+          p.box(x - 15, y - 10, 30, 20, pick ? water : stone, pick ? white : null, 2);
+          if (ore) p.dot(x, y, 5, sun);
+        }
+      p.text(400, 332, "Hat  " + chosen + " / " + n + "       Tüm kesit  " + total + " / 105", 22);
+    },
+    { label: "Örnekleme hattı", options: ["Üst sıra", "Çapraz hat"] },
+  );
+  add(
+    "makine-muhendisligi",
+    "Titreşim yalıtımında taban ve makine",
+    "Hareketli bir tabana bağlı makinenin iki uyarım frekansındaki kararlı hareketlerini karşılaştır.",
+    [
+      [
+        "Tabanı işaretle",
+        "Mavi kızak sinüzoidal olarak hareket eder. Kütle kızağa yay ve sönüm elemanıyla bağlıdır.",
+      ],
+      [
+        "Yavaş uyarımı izle",
+        "Uyarım doğal frekansın altında olduğunda kütle tabanın hareketini büyük ölçüde izler.",
+      ],
+      [
+        "Hızlı durumu karşılaştır",
+        "Yeterince yüksek frekansta kütlenin hareket genliği tabanınkinden küçük olabilir. Hesap doğrusal ve kararlı tek serbestlik dereceli modele dayanır.",
+      ],
+    ],
+    (p, t) => {
+      const r = p.choice ? 3 : 0.45,
+        z = 0.18,
+        A = 32,
+        theta = tau * t * (p.choice ? 3 : 1),
+        h = Math.sqrt((1 + (2 * z * r) ** 2) / ((1 - r * r) ** 2 + (2 * z * r) ** 2)),
+        lag = Math.atan2(2 * z * r, 1 - r * r) - Math.atan(2 * z * r),
+        base = 267 + A * Math.sin(theta),
+        mass = 150 + A * h * Math.sin(theta - lag);
+      p.box(206, base, 390, 14, water, sky);
+      p.box(316, mass - 28, 172, 46, stone, faint);
+      p.spring(349, mass + 18, 349, base, 8, 12, sea);
+      p.line(449, mass + 18, 449, base - 26, sun, 4);
+      p.box(438, base - 35, 22, 28, deep, sun);
+      p.line(449, base - 7, 449, base, sun, 4);
+      p.text(400, 345, "Kütle / taban genliği  " + fmt(h, 2), 23);
+    },
+    { label: "Uyarım frekansı", options: ["Doğal frekansın 0,45 katı", "Doğal frekansın 3 katı"] },
+  );
+  add(
+    "metalurji-ve-malzeme-muhendisligi",
+    "Bir tane sınırı nasıl görülür?",
+    "Dört çekirdeğin çevresinde büyüyen kristal bölgelerini kesitte izle. Birbirlerine değdikleri yerde sınır oluşsun.",
+    [
+      [
+        "Çekirdekleri ayırt et",
+        "Dört farklı konumda kristalleşme başlar. İç taramanın yönü her tanenin kristal yönelimini simgeler.",
+      ],
+      [
+        "Cepheleri büyüt",
+        "Şemada bütün çekirdekler aynı anda ve her yönde eş hızla büyür. Bir nokta önce kendisine en yakın çekirdeğe katılır.",
+      ],
+      [
+        "Sınırları oku",
+        "Cepheler buluştuklarında birleşme çizgileri tane sınırlarını oluşturur. Eş büyüme varsayımında sınırlar komşu çekirdeklere eşit uzaklıktadır.",
+      ],
+    ],
+    (p, t) => {
+      const seeds = [
+          [212, 148, sky],
+          [364, 212, sea],
+          [515, 128, sun],
+          [618, 227, red],
+        ],
+        r = 12 + 174 * t;
+      for (const j of seq(21))
+        for (const i of seq(52)) {
+          const x = 94 + i * 12,
+            y = 74 + j * 10;
+          let best = 0,
+            d = Infinity;
+          seeds.forEach(([X, Y], k) => {
+            const dist = Math.hypot(x - X, y - Y);
+            if (dist < d) {
+              d = dist;
+              best = k;
+            }
+          });
+          if (d < r) {
+            const a = best * 0.71;
+            p.line(
+              x - 4 * Math.cos(a),
+              y - 4 * Math.sin(a),
+              x + 4 * Math.cos(a),
+              y + 4 * Math.sin(a),
+              seeds[best][2],
+              2,
+            );
+          }
+        }
+      seeds.forEach(([x, y, c]) => p.dot(x, y, 5, c));
+      p.text(400, 345, "Aynı tarama yönüne sahip bölge • bir tane", 21);
+    },
+  );
+  add(
+    "mukavemet",
+    "Aynı çubuğu çeyrek tur döndür",
+    "Dikdörtgen kesitli bir cetveli iki yönde eğ. Kesit alanı değişmeden rijitliğin nasıl değiştiğini gör.",
+    [
+      ["Kesiti ölç", "Kesitin kenarları 1 ve 2 birim. Aynı malzeme, açıklık ve uç yükü kullanılıyor."],
+      [
+        "Uç yükünü artır",
+        "Küçük sehimli ankastre kirişte uç yer değiştirmesi 1/I ile orantılıdır. Çizimde yük yavaşça büyür.",
+      ],
+      [
+        "Kesiti çevir",
+        "Eğilme yüksekliği yarıya indiğinde atalet momenti bu kesitte dörtte bire iner. Sonuçta yatık cetvel dört kat fazla sehim yapar.",
+      ],
+    ],
+    (p, t) => {
+      const d = (p.choice ? 85 : 21.25) * t;
+      p.box(119, 96, 23, 163, stone, faint);
+      p.dash(142, 163, 638, 163, dim);
+      p.trace((u) => [142 + 492 * u, 163 + (d * u * u * (3 - u)) / 2], 0, 1, sea, p.choice ? 8 : 14);
+      p.arrow(634, 91 + d, 634, 154 + d, red, 4);
+      p.box(666, 172, p.choice ? 62 : 31, p.choice ? 31 : 62, water, sky, 1);
+      p.text(400, 343, "Bağıl uç sehimi  " + fmt((p.choice ? 4 : 1) * t, 2), 22);
+    },
+    { label: "Kesit yönü", options: ["Dik", "Yatık"] },
+  );
+  add(
+    "otomotiv-muhendisligi",
+    "Krank açısı ile piston konumu",
+    "Dönen krankı, uzunluğu sabit biyeli ve düz bir eksende giden pistonu aynı anda izle.",
+    [
+      [
+        "Merkezleri belirt",
+        "Sarı nokta krank milinin merkezi, mercan nokta krank pimidir. Piston yatay kılavuzda ilerler.",
+      ],
+      [
+        "Çubuğu takip et",
+        "Biyelin eğimi dönüş boyunca değişir. İki uç arasındaki uzaklığın değişmemesi pistonun konumunu belirler.",
+      ],
+      [
+        "Ölü noktaları karşılaştır",
+        "Piston en uç konumlarında anlık olarak durur. Krank dönmeye devam ettiğinde piston ters yönde ilerler.",
+      ],
+    ],
+    (p, t) => {
+      const a = tau * t,
+        r = 59,
+        L = 222,
+        cx = 290,
+        cy = 185,
+        x = cx + r * Math.cos(a),
+        y = cy + r * Math.sin(a),
+        X = x + Math.sqrt(L * L - (r * Math.sin(a)) ** 2);
+      p.wheel(cx, cy, r, a, sky, 4);
+      p.dot(cx, cy, 6, sun);
+      p.line(cx, cy, x, y, sun, 8);
+      p.line(x, y, X, cy, sea, 10);
+      p.dot(x, y, 8, red);
+      p.box(X - 19, cy - 31, 39, 62, stone, faint);
+      p.line(420, cy - 39, 650, cy - 39, faint, 3);
+      p.line(420, cy + 39, 650, cy + 39, faint, 3);
+      p.text(400, 343, "Krank açısı  " + fmt(360 * t, 0) + "°", 23);
+    },
+  );
+  add(
+    "statik",
+    "Yürüyen yük köprüyü nasıl paylaşır?",
+    "Bir yükü basit kiriş boyunca taşı. Mesnet kuvvetlerini eşzamanlı oklarla ölç.",
+    [
+      [
+        "Yükü sol uca getir",
+        "Model kirişin kendi ağırlığını ihmal eder. Tek düşey yük iki uçtaki mesnetlerce dengelenir.",
+      ],
+      [
+        "Ortada dengeyi gör",
+        "Yük açıklığın yarısında iken iki tepki eşittir. Sağ tepkinin payı yükün soldan göreli uzaklığıdır.",
+      ],
+      [
+        "Sağa ilerle",
+        "Sağ tepki büyürken sol tepki küçülür. Toplamları bütün konumlarda aynı düşey yüke eşittir.",
+      ],
+    ],
+    (p, t) => {
+      const x = 150 + 500 * t;
+      p.line(150, 199, 650, 199, sky, 12);
+      [150, 650].forEach((X) =>
+        p.path(
+          [
+            [X, 208],
+            [X - 17, 229],
+            [X + 17, 229],
+          ],
+          faint,
+          2,
+          stone,
+        ),
+      );
+      p.arrow(x, 78, x, 182, red, 6);
+      p.arrow(150, 243 + 64 * (1 - t), 150, 243, sea, 4);
+      p.arrow(650, 243 + 64 * t, 650, 243, sea, 4);
+      p.text(400, 350, "Sol %" + fmt(100 * (1 - t), 0) + "         Sağ %" + fmt(100 * t, 0), 23);
+    },
+  );
+  add(
+    "ucak-muhendisligi-ve-aerodinamik",
+    "Kanat gerisindeki akımın yönü",
+    "Basitleştirilmiş bir kanat kesiti çevresinde hava izlerinin geliş ve çıkış doğrultularını karşılaştır.",
+    [
+      [
+        "Giriş doğrultusunu işaretle",
+        "Uzak soldaki akım çizgileri yataya yakındır. Kanat kesiti sabit referans görevi görür.",
+      ],
+      [
+        "İzi kanadın yanında tut",
+        "Hava izleri kanat çevresinde yön değiştirir. Üstten ve alttan geçen iki iz için eşit geçiş süresi varsayılmaz.",
+      ],
+      [
+        "Çıkışın düşey bileşenini gör",
+        "Gerideki net aşağı yönlü momentum değişimine, kanat üzerinde yukarı yönlü bir kuvvet eşlik eder. Çizim akışın nitel bir kesitidir.",
+      ],
+    ],
+    (p, t) => {
+      const profile = (u) => Math.max(0, (u - 0.56) / 0.44) ** 1.35;
+      for (const i of seq(7)) {
+        const y = 99 + i * 26,
+          dist = Math.abs(3 - i),
+          bend = i < 3 ? -1 : 1;
+        const path = (u) => [
+          69 + 662 * u,
+          y + 43 * profile(u) + bend * (26 / (1 + dist * 0.5)) * Math.exp(-((u - 0.49) ** 2) / 0.023),
+        ];
+        p.trace(path, 0, 1, dim, 2);
+        p.dot(...path((t + i * 0.067) % 1), 4.8, sea);
+      }
+      p.path(
+        [
+          [277, 184],
+          [315, 163],
+          [368, 158],
+          [421, 167],
+          [507, 187],
+          [394, 181],
+          [326, 190],
+        ],
+        sky,
+        2,
+        stone,
+      );
+      p.arrow(393, 146, 393, 78, sun, 4);
+      p.text(400, 352, "Havanın düşey momentumu ↓       Kanattaki kuvvet ↑", 19);
+    },
+  );
+  add(
+    "yapi-fizigi",
+    "Küçük açıklığın büyük ses payı",
+    "Bir bölmede duvar ile açıklığı iki paralel ses geçiş yolu olarak izle.",
+    [
+      [
+        "Kapalı duvarı gör",
+        "Örnek duvar gelen ses enerjisinin binde birini geçirir. İnce çizgiler gelen enerji dilimlerini temsil eder.",
+      ],
+      [
+        "Bir açıklık ekle",
+        "Tam geçirgen sayılan yarık toplam alanın yüzde birine ulaşır. Enerjinin bu payı engele uğramadan geçer.",
+      ],
+      [
+        "İki yolu topla",
+        "Son durumda toplam iletim 0,99 × 0,001 + 0,01 × 1 ≈ 0,011 olur. Küçük alanın etkisi alan ağırlıklı enerji bütçesinde görünür.",
+      ],
+    ],
+    (p, t) => {
+      const gap = 26 * t;
+      p.box(388, 71, 31, 113 - gap / 2, stone, faint, 0);
+      p.box(388, 184 + gap / 2, 31, 110 - gap / 2, stone, faint, 0);
+      for (const i of seq(6)) p.arc(127, 183, 26 + 38 * i + 9 * t, -0.65, 0.65, sky, 2);
+      if (gap > 0.5)
+        for (const i of seq(6)) p.arc(418, 184, 16 + 30 * i + 8 * t, -0.59, 0.59, sea, 0.8 + 2 * t);
+      p.text(
+        400,
+        322,
+        "Açıklık %" +
+          fmt(t, 1) +
+          "     ·     Geçen enerji %" +
+          fmt(100 * ((1 - t * 0.01) * 0.001 + t * 0.01), 2),
+        20,
+      );
+      p.text(400, 353, "Yarık görünürlük için büyütülmüştür.", 16, faint);
+    },
+  );
+  add(
+    "zemin-mekanigi",
+    "Drenaj yolu hangi mesafeyi kısaltır?",
+    "Doygun kil tabakasının ortasındaki suyun açık bir drenaj yüzüne ulaşabileceği yolu karşılaştır.",
+    [
+      [
+        "Sınırları belirle",
+        "Kilin altı geçirimsiz ise su yalnız üst yüzeye doğru drene olabilir. En uzun drenaj yolu tabaka kalınlığıdır.",
+      ],
+      [
+        "İkinci yüzü aç",
+        "Alt yüz de drenaja açıldığında en uzak noktalar tabakanın ortasında kalır. En uzun yol yarıya iner.",
+      ],
+      [
+        "Zaman ölçeğini oku",
+        "Bir boyutlu konsolidasyon modelinde aynı konsolidasyon derecesine ulaşma süresi drenaj yolu karesiyle orantılıdır. İki yüzlü durumda süre dörtte bire iner.",
+      ],
+    ],
+    (p, t) => {
+      p.box(148, 102, 505, 151, "#624f4d", faint);
+      p.box(147, 90, 507, 12, sky);
+      p.box(147, 253, 507, 13, p.choice ? sky : stone);
+      for (const i of seq(20)) {
+        const x = 170 + (i % 10) * 50,
+          y = 133 + Math.floor(i / 10) * 75,
+          dest = p.choice && y > 177 ? 255 : 96,
+          Y = mix(y, dest, t);
+        p.line(x, y, x, Y, water, 3);
+        p.dot(x, Y, 5, sky);
+      }
+      p.text(400, 329, p.choice ? "İki açık yüz • en uzun yol H/2" : "Bir açık yüz • en uzun yol H", 23);
+    },
+    { label: "Drenaj sınırı", options: ["Yalnız üst yüz", "İki yüz"] },
+  );
+  publish();
+})();

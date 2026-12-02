@@ -28,7 +28,10 @@ body.app-page canvas.db-graph{display:block;width:100%;height:auto;aspect-ratio:
 .db-ok{color:#2e9e5b;font-weight:600}.db-no{color:#d9534f;font-weight:600}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.db-grid,.db-bottom,.db-tables{grid-template-columns:1fr}.db-panel{padding:15px}.db-tabs button{font-size:.76rem;padding:12px 6px}.db-stat strong{font-size:1rem}.db-table{font-size:.76rem}.db-table td,.db-table th{padding:7px 8px}}
-</style></head><body class="app-page" data-page="veritabanlari"><main class="app-content"><h1>Veritabanları: İlişkisel Model, Sorgular ve İndeksler</h1><p class="hint">Bir sorgu yaz ve motorun kaç satıra dokunduğunu say; sonra aynı sorguyu indeksle çalıştır. Ağaç kaç düzeyse arama o kadar düğüm okur: bunu ikinci sekmede kendin kur.</p>
+</style><script defer src="shared/visual/player.js"></script>
+<script defer src="shared/visual/bilisim-cizim.js"></script>
+<script defer src="shared/visual/bilisim-islem.js"></script>
+</head><body class="app-page" data-page="veritabanlari"><main class="app-content"><h1>Veritabanları: İlişkisel Model, Sorgular ve İndeksler</h1><p class="hint">Bir sorgu yaz ve motorun kaç satıra dokunduğunu say; sonra aynı sorguyu indeksle çalıştır. Ağaç kaç düzeyse arama o kadar düğüm okur: bunu ikinci sekmede kendin kur.</p>
 <div class="db-tabs" role="tablist" aria-label="Veritabanı deneyleri"><button type="button" class="app-btn-ghost" id="tab-sql" role="tab" aria-controls="panel-sql" aria-selected="true" tabindex="0">01 · SQL çalışma alanı</button><button type="button" class="app-btn-ghost" id="tab-btree" role="tab" aria-controls="panel-btree" aria-selected="false" tabindex="-1">02 · B+ağacı indeksi</button><button type="button" class="app-btn-ghost" id="tab-norm" role="tab" aria-controls="panel-norm" aria-selected="false" tabindex="-1">03 · Normalizasyon ve işlemler</button></div>
 
 <section id="panel-sql" role="tabpanel" aria-labelledby="tab-sql">

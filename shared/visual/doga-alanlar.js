@@ -1,0 +1,420 @@
+(() => {
+  "use strict";
+  const { book, tau, mix, phase, seq, fmt, sea, sun, red, sky, pink, white, faint, dim, deep, water } =
+    window.DogaCizim;
+  const { add, publish } = book();
+  function charge(p, x, y, r, s) {
+    p.dot(x, y, r, s > 0 ? red : sky);
+    p.line(x - r * 0.5, y, x + r * 0.5, y, deep, 3);
+    if (s > 0) p.line(x, y - r * 0.5, x, y + r * 0.5, deep, 3);
+  }
+  function resistor(p, x, y, X) {
+    p.path(
+      [
+        [x, y],
+        ...seq(13).map((i) => [
+          x + 13 + ((X - x - 26) * i) / 12,
+          y + (i === 0 || i === 12 ? 0 : i % 2 ? -10 : 10),
+        ]),
+        [X, y],
+      ],
+      sun,
+      3,
+    );
+  }
+  add(
+    "alternatif-akim",
+    "Dönen kolun düşey gölgesi",
+    "Sabit hızla dönen bir okun düşey izdüşümü sinüs dalgası çizer. Direnç ve ideal bobin için akımın fazını karşılaştır.",
+    [
+      [
+        "Gerilimi döndür",
+        "Sarı okun düşey izdüşümünü sağdaki iz üzerinde takip et. Bir tur bir elektriksel periyottur.",
+      ],
+      [
+        "Akımı karşılaştır",
+        "Saf dirençte akım gerilimle aynı fazdadır. İdeal bobinde akım gerilimden çeyrek periyot geride kalır.",
+      ],
+      [
+        "Tepe ile sıfırı eşleştir",
+        "Bobin seçiliyken gerilim tepeye geldiğinde akım sıfırdan geçer. İzler genlikleri ayrı ayrı bire ölçeklenerek çizilmiştir.",
+      ],
+    ],
+    (p, t) => {
+      const a = tau * t,
+        delay = p.choice ? 0 : Math.PI / 2;
+      p.dot(193, 189, 81, null, dim, 3);
+      p.dash(94, 189, 303, 189);
+      for (const [d, r, col] of [
+        [0, 81, sun],
+        [delay, 61, sea],
+      ]) {
+        p.arrow(193, 189, 193 + r * Math.cos(a - d), 189 - r * Math.sin(a - d), col, 4);
+        p.trace((u) => [353 + 345 * u, 190 - 66 * Math.sin(tau * u - d)], 0, t, col, 3);
+        p.dot(353 + 345 * t, 190 - 66 * Math.sin(a - d), 5, col);
+      }
+      p.text(405, 319, p.choice ? "Direnç · Faz farkı 0°" : "Bobin · Akım 90° geride", 23, white);
+    },
+    { label: "Devre elemanı", options: ["İdeal bobin", "Direnç"] },
+  );
+  add(
+    "elektrik-devresi-simulasyonu",
+    "Bir düğümde yük say",
+    "Aynı gerilime bağlı bir ve iki birim dirençli iki koldaki yük akışını say.",
+    [
+      [
+        "Düğümü bul",
+        "Sol düğüme gelen toplam akım iki kola ayrılır. Noktalar eşit yük paketlerini simgeler.",
+      ],
+      [
+        "İki kolu izle",
+        "Kolların uçları arasında aynı gerilim vardır. R dirençli koldan 2R dirençli kola göre iki kat yük geçer.",
+      ],
+      [
+        "Çıkışta birleştir",
+        "Düğümde kalıcı yük birikmediği için sağdan ayrılan akım iki koldaki akımların toplamına eşittir.",
+      ],
+    ],
+    (p, t) => {
+      for (const [y, n, label, col] of [
+        [132, 8, "R", sea],
+        [261, 4, "2R", sky],
+      ]) {
+        p.path(
+          [
+            [188, 195],
+            [188, y],
+            [286, y],
+          ],
+          faint,
+          3,
+        );
+        resistor(p, 286, y, 478);
+        p.path(
+          [
+            [478, y],
+            [616, y],
+            [616, 195],
+          ],
+          faint,
+          3,
+        );
+        p.text(389, y - 29, label, 22, col);
+        for (let j = 0; j < n; j++) {
+          const u = (j / n + t * 0.74) % 1;
+          p.dot(190 + 424 * u, y, 4, col);
+        }
+      }
+      p.line(73, 195, 187, 195, white, 3);
+      p.line(616, 195, 733, 195, white, 3);
+      p.dot(188, 195, 7, sun);
+      p.dot(616, 195, 7, sun);
+      p.text(400, 327, "Giren akım = üst kol + alt kol", 22, sun);
+    },
+  );
+  add(
+    "elektromanyetik-induksiyon",
+    "Halka değişimi fark eder",
+    "Bir mıknatısı sabit halkaya yaklaştır, beklet ve uzaklaştır. İndüklenen akımın yönünü karşılaştır.",
+    [
+      ["Yaklaştır", "Halkadan geçen manyetik akı artarken galvanometre bir yöne sapar."],
+      [
+        "Beklet",
+        "Mıknatıs yakın ve alan güçlü olsa bile göreli hareket durunca akı sabit kalır, ibre sıfıra döner.",
+      ],
+      [
+        "Geri çek",
+        "Akı azaldığında sapma tersine döner. İşaret, dışarıdan bakılan aynı halka yönüne göre verilmiştir.",
+      ],
+    ],
+    (p, t) => {
+      const a = Math.PI * phase(t, 0, 0.35),
+        b = Math.PI * phase(t, 0.65, 1),
+        progress = (1 - Math.cos(a)) / 2 - (1 - Math.cos(b)) / 2;
+      const x = 114 + 177 * progress,
+        emf = Math.sin(a) - Math.sin(b);
+      p.box(x, 163, 104, 54, sky);
+      p.box(x + 52, 163, 52, 54, red);
+      p.text(x + 25, 189, "S", 24, deep);
+      p.text(x + 78, 189, "N", 24, deep);
+      for (let i = 0; i < 5; i++) {
+        p.ellipse(439 + i * 5, 191, 17, 62, null, i % 2 ? sun : sea, 3);
+      }
+      p.path(
+        [
+          [450, 251],
+          [450, 289],
+          [619, 289],
+          [619, 232],
+        ],
+        faint,
+        2,
+      );
+      p.arc(620, 204, 59, Math.PI, tau, faint, 3);
+      p.line(620, 204, 620 + 44 * Math.sin(emf * 0.9), 204 - 44 * Math.cos(emf * 0.9), sun, 4);
+      p.text(622, 239, "0", 17, faint);
+      p.text(395, 343, t < 0.35 ? "Yaklaşıyor" : t < 0.65 ? "Duruyor" : "Uzaklaşıyor", 24, white);
+    },
+  );
+  add(
+    "elektronik-devre",
+    "Kondansatörde yük birikir",
+    "Sabit gerilim kaynağına bir direnç üzerinden bağlanan iki levhada karşılıklı yüklerin büyümesini izle.",
+    [
+      [
+        "Anahtarı kapat",
+        "Başlangıçta yüksüz levhaların potansiyel farkı sıfırdır. Akım en büyük değerindedir.",
+      ],
+      ["Levhaları doldur", "Yük birikince kondansatörün gerilimi artar ve direnç üzerindeki gerilim düşer."],
+      [
+        "Sınıra yaklaş",
+        "Dört zaman sabiti sonunda kondansatör gerilimi son değerinin yaklaşık yüzde 98’ine ulaşır.",
+      ],
+    ],
+    (p, t) => {
+      const q = 1 - Math.exp(-4 * t);
+      p.path(
+        [
+          [193, 196],
+          [193, 113],
+          [327, 113],
+        ],
+        faint,
+        3,
+      );
+      resistor(p, 327, 113, 470);
+      p.path(
+        [
+          [470, 113],
+          [572, 113],
+          [572, 174],
+        ],
+        faint,
+        3,
+      );
+      p.path(
+        [
+          [572, 228],
+          [572, 284],
+          [193, 284],
+          [193, 218],
+        ],
+        faint,
+        3,
+      );
+      p.line(165, 196, 221, 196, red, 5);
+      p.line(178, 216, 208, 216, sky, 5);
+      p.line(518, 177, 626, 177, red, 5);
+      p.line(518, 225, 626, 225, sky, 5);
+      for (let i = 0; i < Math.round(7 * q); i++) {
+        charge(p, 523 + i * 16, 161, 6, 1);
+        charge(p, 523 + i * 16, 241, 6, -1);
+      }
+      p.arrow(211, 91, 214 + 89 * (1 - q), 91, sun, 3);
+      p.text(369, 331, "Levha gerilimi  %" + fmt(100 * q, 0), 23, sea);
+    },
+  );
+  add(
+    "elektrostatik",
+    "İki yük arasında pusula yerine deneme yükü",
+    "Bir pozitif deneme yükünü iki sabit yükün çevresinde gezdir. İki katkının vektörel toplamını gör.",
+    [
+      ["Kaynakları yerleştir", "Pozitif kaynak alanı dışarı, negatif kaynak alanı kendine doğru yöneltir."],
+      [
+        "Noktayı taşı",
+        "Deneme noktası çember üzerinde dolaşır. Her kaynağın katkısının yönü ve büyüklüğü ayrı hesaplanır.",
+      ],
+      [
+        "Alanı topla",
+        "Beyaz ok iki katkının vektörel toplamıdır. Eş işaretli durumda orta noktada alanlar birbirini götürür.",
+      ],
+    ],
+    (p, t) => {
+      const a = tau * t,
+        x = 393 + 205 * Math.cos(a),
+        y = 193 + 107 * Math.sin(a),
+        vec = (X, s) => {
+          const dx = x - X,
+            dy = y - 193,
+            r = Math.hypot(dx, dy);
+          return [(s * 320000 * dx) / r ** 3, (s * 320000 * dy) / r ** 3];
+        };
+      charge(p, 285, 193, 21, 1);
+      charge(p, 507, 193, 21, p.choice ? 1 : -1);
+      p.ellipse(393, 193, 205, 107, null, dim);
+      const A = vec(285, 1),
+        B = vec(507, p.choice ? 1 : -1);
+      for (const [k, col] of [
+        [A, red],
+        [B, sky],
+        [[A[0] + B[0], A[1] + B[1]], white],
+      ])
+        p.arrow(x, y, x + k[0], y + k[1], col, col === white ? 4 : 2);
+      p.dot(x, y, 6, sun);
+      p.text(400, 345, "Deneme noktasındaki toplam alan", 21, white);
+    },
+    { label: "Kaynak yükleri", options: ["Zıt işaretli", "Aynı işaretli"] },
+  );
+  add(
+    "manyetik-alan",
+    "Bir telin çevresinde pusula gezdir",
+    "Kesitten görülen akım taşıyan düz telin etrafına bir pusula yerleştir. İbre alan çizgisine teğet döner.",
+    [
+      ["Akım yönünü seç", "Ortada nokta sayfadan dışarı, çarpı sayfanın içine doğru akımı belirtir."],
+      ["Pusulayı gezdir", "Düz telin etrafındaki dairesel alan çizgisinde ibre yarıçapa dik durur."],
+      ["Yönü ters çevir", "Akımı ters çevirdiğinde her konumdaki pusula ibresi tersine yönelir."],
+    ],
+    (p, t) => {
+      const cx = 400,
+        cy = 193,
+        a = tau * t,
+        s = p.choice ? 1 : -1;
+      for (const r of [44, 81, 118]) p.dot(cx, cy, r, null, dim, 2);
+      p.dot(cx, cy, 20, water, sky, 3);
+      if (p.choice) {
+        p.line(cx - 7, cy - 7, cx + 7, cy + 7, white, 2);
+        p.line(cx - 7, cy + 7, cx + 7, cy - 7, white, 2);
+      } else p.dot(cx, cy, 5, white);
+      const x = cx + 118 * Math.cos(a),
+        y = cy + 118 * Math.sin(a),
+        dx = -s * Math.sin(a),
+        dy = s * Math.cos(a);
+      p.dot(x, y, 29, deep, faint);
+      p.path(
+        [
+          [x + 24 * dx, y + 24 * dy],
+          [x - 6 * dy, y + 6 * dx],
+          [x + 6 * dy, y - 6 * dx],
+        ],
+        null,
+        0,
+        red,
+      );
+      p.path(
+        [
+          [x - 24 * dx, y - 24 * dy],
+          [x - 6 * dy, y + 6 * dx],
+          [x + 6 * dy, y - 6 * dx],
+        ],
+        null,
+        0,
+        white,
+      );
+      p.text(400, 351, "Sağ el kuralı", 22, sky);
+    },
+    { label: "Akım", options: ["Sayfadan dışarı", "Sayfanın içine"] },
+  );
+  add(
+    "lorentz-kuvveti",
+    "Dönen hız, değişmeyen sürat",
+    "Bir yük düzgün manyetik alana alana dik hızla giriyor. Kuvvetin her noktada hıza dik durduğunu izle.",
+    [
+      [
+        "Alanı oku",
+        "Çarpılar sayfa içine yönelen düzgün manyetik alanı gösterir. Hız başlangıçta sağa doğrudur.",
+      ],
+      [
+        "Yörüngeyi bük",
+        "Manyetik kuvvet hıza dik olduğundan parçacığın süratini değiştirmez, yörüngeyi büker.",
+      ],
+      [
+        "Yükü değiştir",
+        "Aynı kütle, yük büyüklüğü ve süratte işaret değişince çemberin dönme yönü tersine döner.",
+      ],
+    ],
+    (p, t) => {
+      for (let i = 0; i < 10; i++)
+        for (let j = 0; j < 5; j++) {
+          const x = 124 + i * 61,
+            y = 68 + j * 62;
+          p.line(x - 3, y - 3, x + 3, y + 3, dim);
+          p.line(x - 3, y + 3, x + 3, y - 3, dim);
+        }
+      const s = p.choice ? 1 : -1,
+        cy = 196,
+        r = 91,
+        pt = (u) => [394 + r * Math.sin(tau * u), cy - s * r * Math.cos(tau * u)];
+      p.trace(pt, 0, t, sea, 4);
+      const [x, y] = pt(t),
+        a = tau * t;
+      p.arrow(x, y, x + 57 * Math.cos(a), y + s * 57 * Math.sin(a), sun, 3);
+      p.arrow(x, y, x - 43 * Math.sin(a), y + s * 43 * Math.cos(a), red, 3);
+      charge(p, x, y, 9, p.choice ? -1 : 1);
+      p.text(404, 349, "Sarı hız  ·  mercan manyetik kuvvet", 20, faint);
+    },
+    { label: "Yük işareti", options: ["Pozitif", "Negatif"] },
+  );
+  add(
+    "maxwell-denklemleri-ve-alanlar",
+    "Levhalar arasında süreklilik",
+    "Bir kondansatör yüklenirken teldeki iletim akımıyla levhalar arasındaki değişen elektrik alanı birlikte izle.",
+    [
+      [
+        "Yük taşınır",
+        "Soldaki tel üzerinden levhaya eşit yük paketleri gelir. Sağ levhada eşit büyüklükte karşı işaretli yük birikir.",
+      ],
+      [
+        "Alan büyür",
+        "Levhalar arasından iletken yük geçmez. Artan yük, levhalar arasındaki elektrik alanı güçlendirir.",
+      ],
+      [
+        "İki yüzey seç",
+        "Telden geçen iletim akımı ile aralıktaki değişen elektrik akısı, aynı çevrenin manyetik dolaşım hesabında birbirini tamamlar.",
+      ],
+    ],
+    (p, t) => {
+      const q = 0.16 + 0.84 * t;
+      p.line(71, 193, 307, 193, faint, 5);
+      p.line(497, 193, 732, 193, faint, 5);
+      p.box(305, 91, 9, 208, red);
+      p.box(488, 91, 9, 208, sky);
+      for (let i = 0; i < 6; i++) {
+        p.dot(90 + ((i / 6 + t) % 1) * 210, 193, 5, sun);
+        p.arrow(324, 115 + 31 * i, 325 + 145 * q, 115 + 31 * i, sea, 2.5);
+      }
+      p.ellipse(238, 193, 19, 63, null, sun, 3);
+      p.ellipse(405, 193, 19, 82, null, sky, 2);
+      p.text(231, 337, "Telde akım", 20, sun);
+      p.text(535, 337, "Aralıkta değişen alan", 20, sky);
+    },
+  );
+  add(
+    "yari-iletkenler-ve-bant-yapisi",
+    "Enerji aralığını aşan taşıyıcı",
+    "Bir kristaldeki dolu ve boş enerji durumlarını yan yana gör. Yeterli enerji alan elektron üst banda geçince aşağıda boşluk bırakır.",
+    [
+      [
+        "Dolu durumları say",
+        "Alt şeritler değerlik bandındaki durumları temsil eder. Örnekte üst bandın durumları başlangıçta boştur.",
+      ],
+      [
+        "Enerji ver",
+        "Enerji aralığına denk bir paket elektronun üst banda geçmesini sağlar. Bu çizim uzaydaki bir sıçrama değil enerji değişimidir.",
+      ],
+      ["Boşluğu izle", "Komşu bir elektron boş durumu doldurduğunda boşluk diğer yöne taşınmış görünür."],
+    ],
+    (p, t) => {
+      for (const y of [119, 272]) {
+        p.box(139, y - 24, 529, 49, water);
+        p.line(139, y + 24, 668, y + 24, dim, 3);
+      }
+      const lift = phase(t, 0.23, 0.51),
+        shift = phase(t, 0.6, 0.91);
+      for (let i = 0; i < 7; i++) {
+        let x = 191 + 69 * i,
+          y = 272;
+        if (i === 3) y -= 153 * lift;
+        if (i === 2) x += 69 * shift;
+        p.dot(x, y, 11, sea);
+      }
+      p.dot(398, 272, 12, null, sun);
+      if (t < 0.36) {
+        const x = 260 + 132 * phase(t, 0, 0.35);
+        p.trace((u) => [x + u * 29, 211 + 6 * Math.sin(tau * 2 * u)], 0, 1, sun, 3);
+      }
+      p.text(408, 67, "İletim bandı", 19, sky);
+      p.text(408, 334, "Değerlik bandı", 19, faint);
+    },
+  );
+  publish();
+})();

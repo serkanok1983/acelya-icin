@@ -227,6 +227,8 @@ body.app-page .app-lesson-nav a { color: var(--text); }
   white-space: nowrap;
 }
 
+.app-scene-link { display: inline-flex; align-items: center; padding-inline: 5px; min-height: 44px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+
 .app-topbar-actions {
   display: flex;
   gap: 6px;
