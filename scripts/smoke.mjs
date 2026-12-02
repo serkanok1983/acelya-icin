@@ -90,6 +90,8 @@ const browser = await chromium.launch(
     : {},
 );
 const context = await browser.newContext({
+  // Her sayfanın güncel dosyalarını doğrudan dene. Kurulum, önbellek ve çevrimdışı gezinme check-pwa.mjs içinde sınanır.
+  serviceWorkers: "block",
   viewport: { width: Number(opt("--width", "1280")), height: 860 },
   locale: "tr-TR",
   ignoreHTTPSErrors: Boolean(PROXY),
