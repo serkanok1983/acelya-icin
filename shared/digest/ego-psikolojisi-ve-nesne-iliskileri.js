@@ -67,12 +67,12 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
   ],
   "worked": {
     "title": "İki kayıt düzeyi",
-    "prompt": "Bakım veren döndükten beş saniye sonra çocuk yaklaşır ve yirmi saniye sonra tekrar bloklarla oynar.",
+    "prompt": "Bakım veren döndükten 5 saniye sonra çocuk ona yaklaşıyor. Gözlemci ayrıca “20 saniye sonra yeniden bloklarla oynadı” yazmış. İki davranışı karşılaştırabilmek için hangi başlangıç anlarını kaydetmek gerekir?",
     "steps": [
       "Yaklaşma süresini ve oyuna dönüşü ayrı kaydet.",
       "Kuramsal yorumu, aynı koşulda yapılmış başka gözlemlerle karşılaştır."
     ],
-    "result": "İki zaman ölçüsü elde edilir. Tek kayıt, bakım ilişkisinin genel niteliğini belirlemez."
+    "result": "Yaklaşma için 5 saniye kaydettik. Oyuna dönüşü kaydederken 20 saniyenin hangi andan sayıldığını da yazmak gerekir. Çocuğun iki davranışını bu koşullarda tarif edebiliriz. İlişkiye dair daha genel bir yorum için benzer koşullarda tekrarlanan gözlemler gerekir."
   },
   "misconceptions": [
     {
@@ -187,5 +187,5 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
       "note": "Kendilik psikolojisi ve yansıtma."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

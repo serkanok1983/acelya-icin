@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
     "Akademik yazının üç sözü vardır: ne savunduğunu söylersin (<strong>tez</strong>), neden inandığını gösterirsin (<strong>gerekçe ve kanıt</strong>), okurun denetleyebilmesi için her ödünç bilginin ve her ödünç cümlenin izini bırakırsın (<strong>atıf</strong> ve <strong>tırnak</strong>); biçim kuralları bu sözlerin araçlarıdır.",
   story: [
     "Başkasının sözünü kendininmiş gibi sunmanın adı, Roma'dan gelen bir benzetmedir. Latince <em>plagiarius</em> “adam kaçıran” demekti; birinci yüzyılda şair Martialis, bir başka şairin dizelerini “kaçırdığından” yakınırken sözcüğü ilk kez yazınsal hırsızlık için kullandı. İngilizceye <em>plagiary</em> biçimiyle 1601'de oyun yazarı Ben Jonson soktu; <em>plagiarism</em> sözcüğü 1620 dolaylarında girdi. Türkçedeki <strong>intihal</strong> de aynı suçlamayı taşır: eser ya da sözü kendine mal etmek.",
-    "Atıfın kuralları ise çok daha yenidir ve basımevlerinden doğdu. Chicago Üniversitesi Yayınevi 1906'da kendi dizgicileri için bir kurallar derlemesi yayımladı: <em>Manual of Style</em>. Bu kitap büyüdü, yüzyıl boyunca baskıdan baskıya geçti ve 2024'te 18. baskısına ulaştı. Amerikan Psikoloji Derneği'nin (APA) bir kurulu 1929'da <em>Psychological Bulletin</em>'de yedi sayfalık bir yazar kılavuzu yayımladı; ilk <em>Publication Manual</em> 1952'de aynı derginin eki olarak çıktı. Bugün kullanılan 7. baskı Ekim 2019'da yayımlandı.",
+    "Bugün kullandığımız atıf biçimlerinin bazıları yayınevlerinin kendi çalışanları için hazırladığı kılavuzlardan gelişti. Chicago Üniversitesi Yayınevi 1906'da kendi dizgicileri için bir kurallar derlemesi yayımladı: <em>Manual of Style</em>. Bu kitap büyüdü, yüzyıl boyunca baskıdan baskıya geçti ve 2024'te 18. baskısına ulaştı. Amerikan Psikoloji Derneği'nin (APA) bir kurulu 1929'da <em>Psychological Bulletin</em>'de yedi sayfalık bir yazar kılavuzu yayımladı; ilk <em>Publication Manual</em> 1952'de aynı derginin eki olarak çıktı. Bugün kullanılan 7. baskı Ekim 2019'da yayımlandı.",
     "Atıflar bir süre sonra kendi başına bir veri oldu. Eugene Garfield 15 Temmuz 1955'te <em>Science</em> dergisindeki makalesinde, bir çalışmayı ona atıf yapan sonraki çalışmalarla bağlayan bir dizin önerdi; bu fikir 1964'te Science Citation Index olarak yayımlandı. Böylece atıf, okura “git, bak” demenin yanı sıra bilim insanlarının birbirini nasıl izlediğini gösteren bir ağa dönüştü.",
     "Türkiye'de geliştirilen <strong>İSNAD</strong> atıf sisteminin hikâyesi kısa ve belgeli: Sivas Cumhuriyet Üniversitesi'nde bir ilahiyat atıf dizini projesi kapsamında 24 Ekim 2017'de çalışmaya başlandı, 1. edisyon 12 Mart 2018'de, 2. edisyon Aralık 2019'da yayımlandı. Sistemin kendi sitesine göre Haziran 2026 itibarıyla 186 hakemli dergi ve 64 üniversite enstitüsü İSNAD kullanıyor. Hem dipnotlu hem metin içi biçimi vardır; sayfanın atıf biçimlendiricisindeki İSNAD kalıpları bu kılavuzun resmî örnekleriyle birebir sınanmıştır.",
   ],
@@ -21,7 +21,7 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
     {
       heading: "Tez: itiraz edilebilir bir yanıt",
       body:
-        "Bir deneme, ödev ya da makale, uzunluğu ne olursa olsun aynı iskelete dayanır: bir <strong>soru</strong>, ona verilen tek cümlelik yanıt olan <strong>tez</strong>, her biri kendi paragrafını hak eden <strong>gerekçeler</strong> ve onları destekleyen <strong>kanıt</strong>, makul bir okurun en güçlü itirazı (<strong>karşı görüş</strong>), itirazın tezi neden devirmediğini gösteren <strong>yanıt</strong> ve tezi sınırlarıyla yeniden söyleyen <strong>sonuç</strong>. İyi bir tez belirli, sınırlı ve tartışılabilir olmalıdır. “Türkiye'de pek çok lise var” bir olgudur, tartışılacak bir şey bırakmaz; “Bu yazıda kaynak göstermeyi anlatacağım” bir duyurudur; “Teknoloji hayatımızı etkiler” o kadar geniştir ki çürütülemez. Bir cümlenin tez olup olmadığını sınamanın kestirme yolu şudur: Aklı başında biri buna “hayır” diyebilir mi?",
+        "Bir deneme, ödev ya da makale, uzunluğu ne olursa olsun aynı iskelete dayanır: bir <strong>soru</strong>, ona verilen tek cümlelik yanıt olan <strong>tez</strong>, her biri kendi paragrafını hak eden <strong>gerekçeler</strong> ve onları destekleyen <strong>kanıt</strong>, makul bir okurun en güçlü itirazı (<strong>karşı görüş</strong>), itirazın tezi neden devirmediğini gösteren <strong>yanıt</strong> ve tezi sınırlarıyla yeniden söyleyen <strong>sonuç</strong>. İyi bir tez belirli, sınırlı ve tartışılabilir olmalıdır. “Türkiye'de pek çok lise var” bir olgudur, tartışılacak bir şey bırakmaz; “Bu yazıda kaynak göstermeyi anlatacağım” bir duyurudur; “Teknoloji hayatımızı etkiler” o kadar geniştir ki çürütülemez. Tezini sınamak için şu soruyu sor: Hangi örnek veya kanıt, makul bir okurun bu iddiaya itiraz etmesini sağlayabilir?",
     },
     {
       heading: "Kaynak türü bir ilişkidir",
@@ -111,7 +111,7 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
       "Sağla: 03 sekmesinde Diyet seçiliyken cümleyi metin kutusuna yaz: %80, %33, %0, 2 sözcük. “İlk beş harf” seçeneğine geçince “çalışırdı” ile “çalışan” aynı köke düşer, içerik %90 olur. Düzeltme: kaynağı kapatıp kendi cümleni kur, sonuna (Ömer Seyfettin, 1918) ekle.",
     ],
     result:
-      "Üçlü örtüşme sıfır olsa bile kaynağın sözcükleri ve ikilileri kümelenmişse ölçüt yamalı yazımdan şüphelenir; asıl eksik ise atıftır. Unutma: bu sayı bir sezgi aracıdır, anlamın doğru aktarılıp aktarılmadığını yalnız okur yargılar.",
+      "Öğrencinin sekiz üçlü dizisinden hiçbiri kaynakta yok. Buna karşılık on içerik sözcüğünden sekizi ve dokuz ikiliden üçü ortak. Araç bu kümelenmeyi işaretler. Okur ayrıca cümlenin Koca Ali hakkında kaynaktan ne aldığını ve bu bilginin nereden geldiğini gösterip göstermediğini incelemeli.",
   },
   misconceptions: [
     {
@@ -186,5 +186,5 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
     { title: "Wikipedia · Science Citation Index Expanded", url: "https://en.wikipedia.org/wiki/Science_Citation_Index_Expanded", note: "Eugene Garfield'in 15 Temmuz 1955 tarihli Science makalesi ve dizinin 1964'te Science Citation Index adıyla yayımlanması (İngilizce)." },
     { title: "Wikipedia · Plagiarism", url: "https://en.wikipedia.org/wiki/Plagiarism", note: "Latince plagiarius sözcüğü, Martialis'in yakınması, Ben Jonson'ın 1601'de sözcüğü İngilizceye sokması (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

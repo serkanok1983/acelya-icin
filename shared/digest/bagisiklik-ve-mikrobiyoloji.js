@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["bagisiklik-ve-mikrobiyoloji"] = {
       "Teğet yöntemi: gecikme, uydurulan doğrunun başlangıç düzeyi ln N₀ = ln 1000 = 6,908’i kestiği andır. λ = (6,908 − 4,743) / 1,4066 saat⁻¹ ≈ 1,54 saat.",
       "Modelin gerçek değerleri 30,0 dk ve 1,50 saattir. −%1,4’lük farkın iki kaynağı var: gürültüsüz model noktaları aynı pencerede 30,3 dk verir (+%1,1), çünkü 3. saatte gecikme evresi tam bitmemiştir ve eğri henüz tam dik değildir; geri kalan −%2,6 ölçüm gürültüsündendir. “Ölçüm gürültüsü σ” sürgüsünü 0’a çekerek ilk kaynağı yalnız görebilirsin.",
     ],
-    result: "t<sub>d</sub> ≈ 29,6 dk, pencerede yaklaşık 10,1 kuşak, gecikme λ ≈ 1,54 saat.",
+    result: "Seçilen zaman aralığındaki veriler yaklaşık 29,6 dakikalık bir ikilenme süresi verir. Bu bir eğimin özetidir. Başta ve sonda sayılan iki değer aynı olsa bile aradaki ölçümler farklı eğriler izleyebilir. Düz bir çizginin verileri nerede iyi anlattığını görmek için ara noktalara da bak.",
   },
   misconceptions: [
     {
@@ -258,5 +258,5 @@ window.ACELYA_DIGEST["bagisiklik-ve-mikrobiyoloji"] = {
       note: "Bir vakadan 18’e kadar ikincil enfeksiyon, 2000–2024’te önlenen yaklaşık 59 milyon ölüm, 2024 ölümleri ve 2025 aşılama kapsamı.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["yay-kutle"] = {
       "(d) Gücün yarıya indiği iki frekans arasındaki fark Δω = b/m = 0.3162/0.50 = 0.632 rad/s, yani ω₀/Q = 6.325/10. Sayfada doğrula: 02 sekmesinin varsayılanı (b) şıkkındaki değerleri, 03 sekmesinde Rezonans: ω = ω₀ ile Kalıcı duruma atla (c) şıkkını, Frekansı tara (d) şıkkını verir.",
     ],
     result:
-      "ω₀ = 6.325 rad/s, ζ = 0.05, Q = 10; T<sub>d</sub> = 0.9947 s, δ = 0.3146, tur başına enerji kaybı 0.4669; rezonansta A = 0.2500 m ve P = 0.3953 W; Δω = 0.632 rad/s. Q üç ayrı yerde karşına çıktı: sönmenin hızında, rezonanstaki büyütmede ve tepenin darlığında. Birini ölçersen öbür ikisini bilirsin.",
+      "Sönümlü periyot yaklaşık 0,995 s, kalite çarpanı 10’dur. Ardışık genliklerin oranını ölçerek sönümü, frekans taramasıyla da tepenin genişliğini bulursun. Enerji genliğin karesiyle orantılıdır. Bu yüzden bir turdaki yaklaşık %46,7 enerji kaybını aynı büyüklükte bir genlik kaybı olarak okumamak gerekir.",
   },
   misconceptions: [
     {
@@ -286,5 +286,5 @@ window.ACELYA_DIGEST["yay-kutle"] = {
       note: "Yasanın tarihi: Hooke'un 1660 iddiası, 1676'da yayımlanan ceiiinosssttuv anagramı ve 1678'deki çözümü 'ut tensio, sic vis' (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

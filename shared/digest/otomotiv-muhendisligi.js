@@ -142,7 +142,7 @@ window.ACELYA_DIGEST["otomotiv-muhendisligi"] = {
       "Virajda fren: a_y = v²/r = (22,22 m/s)²/100 m = 4,94 m/s²; gereken sürtünme a_y/g = 0,503. Sürtünme çemberinin yarıçapı μg = 6,87 m/s² olduğundan frene kalan pay √(6,87² − 4,94²) = 4,77 m/s²'dir. 3,0 m/s² fren yapılırsa bileşke √(3,0² + 4,94²) = 5,78 m/s², çemberin %84,1'i kullanılır.",
     ],
     result:
-      "Toplam durma mesafesi 83,96 m'dir (27,78 m tepki + 56,18 m fren). %70 ön paylı sabit dağılımda önce arka aks, z = 0,656'da kilitlenir; kilitlenmeden durmak fren yolunu yaklaşık 59,9 m'ye uzatır. 80 km/h ile alınan 100 m'lik virajda lastiklerin frene ayırabildiği pay 6,87 değil 4,77 m/s²'dir. Sayfada <strong>Fren ve virajı sıfırla</strong>'ya basıp kartlardaki 83,96 m, 'Arka aks · z = 0,656', %93,7, %72,8 ve %84,1 değerleriyle karşılaştır; 59,9 m ek bir el hesabıdır, sayfada yazmaz.",
+      "Düz yol modelinde 1 saniyelik tepki süresi araca 27,78 m, ideal frenleme ise 56,18 m yol ekler. Toplam 83,96 m’dir. Sabit %70 ön fren payında önce arka aks sınırına ulaşır. Aynı modelde 80 km/sa hızla 100 m yarıçaplı virajda yanal ivme de lastiğin sürtünme kapasitesini kullanır. Frenlemeye kalan boyuna ivme bu yüzden 4,77 m/s²’ye iner.",
   },
   misconceptions: [
     {
@@ -216,5 +216,5 @@ window.ACELYA_DIGEST["otomotiv-muhendisligi"] = {
     { title: "OpenStax · University Physics Vol. 1, 6.3 Centripetal Force", url: "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force", note: "Düz virajda μ = v²/(rg), sürtünmesiz yatışlı virajda tan θ = v²/(rg); Örnek 6.16 (100 m, 31,0° için 24,3 m/s) sayfadaki 'OpenStax örneği' düğmesiyle kurulur." },
     { title: "Wikipedia · Bertha Benz", url: "https://en.wikipedia.org/wiki/Bertha_Benz", note: "1888 Mannheim–Pforzheim yolculuğu: eczaneden alınan yakıt, yolda yapılan onarımlar ve otomobilin ilk reklamı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

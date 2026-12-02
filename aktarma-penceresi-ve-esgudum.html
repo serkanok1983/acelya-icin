@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aktarma Durağında İki Tarife · Açelya’nın Yeri</title>
+  <meta name="description" content="İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="aktarma-penceresi-ve-esgudum">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Aktarma Durağında İki Tarife</h1><p>İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="dk" data-unit="dk" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">İki peron arasındaki zaman</h2>
+      <p>Bir besleme hattı yolcusunu terminalde indiriyor. Yolcunun diğer perona yürümesi iki dakika. İkinci hattın araçları on iki dakikada bir kalkıyor. İlk tarifede sıfırıncı, ikinci tarifede altıncı dakika kalkış dakikası.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">İlk aracın geliş dakikası (dk)</label></legend>
+          <output for="girdi">6 dk</output>
+          <input aria-label="İlk aracın geliş dakikası" id="girdi" type="range" min="0" max="6" value="3" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>İlk aracın geliş dakikası (dk) boyunca dk cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Sıfırıncı dakikadan başlayan</span><span>Altıncı dakikadan başlayan</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Sıfırıncı dakikadan başlayan için 4 dk, Altıncı dakikadan başlayan için 10 dk okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Aktarma Durağında İki Tarife · dk</caption>
+            <thead><tr><th scope="col">İlk aracın geliş dakikası (dk)</th><th scope="col">Sıfırıncı dakikadan başlayan</th><th scope="col">Altıncı dakikadan başlayan</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="10.0" data-b="4.0"><th scope="row">0</th><td>10</td><td>4</td></tr>
+              <tr data-x="2" data-a="8.0" data-b="2.0"><th scope="row">2</th><td>8</td><td>2</td></tr>
+              <tr data-x="4" data-a="6.0" data-b="0.0"><th scope="row">4</th><td>6</td><td>0</td></tr>
+              <tr data-x="6" data-a="4.0" data-b="10.0"><th scope="row">6</th><td>4</td><td>10</td></tr>
+              <tr data-x="8" data-a="2.0" data-b="8.0"><th scope="row">8</th><td>2</td><td>8</td></tr>
+              <tr data-x="10" data-a="0.0" data-b="6.0"><th scope="row">10</th><td>0</td><td>6</td></tr>
+              <tr data-x="12" data-a="10.0" data-b="4.0"><th scope="row">12</th><td>10</td><td>4</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır. Tarifenin kaydırılması bir geliş saatini iyileştirirken başka bir geliş saatini kötüleştirebilir.</p><p>Bekleme = (kalkış fazı − geliş dakikası − 2) sayısının 12 ile bölümünden kalan en küçük negatif olmayan sayıdır.</p><p>Tam kalkış anında perona ulaşan yolcunun binebildiği kabul edilir. Araç gecikmesi ve zorunlu bağlantı payı modele girmez. Grafik işaretleri yalnız belirtilen geliş dakikalarını karşılaştırır.</p></section>
+  </main>
+</body>
+</html>

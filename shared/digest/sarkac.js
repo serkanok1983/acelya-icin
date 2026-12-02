@@ -6,30 +6,30 @@ window.ACELYA_DIGEST["sarkac"] = {
   level: "Lise–Lisans",
   minutes: 25,
   tagline:
-    "Bir ipin ucundaki küçük bir ağırlık, üç yüzyıl boyunca insanlığın en hassas saatiydi. Nedeni salınımın matematiğinde gizli: periyot kütleye değil, ipin boyuna bakar.",
+    "Aynı ipte daha ağır bir top mu, aynı topla daha uzun bir ip mi salınımı yavaşlatır? Periyodu ölçüp sarkacın küçük açı modelinin nerede işe yaradığını sınayabilirsin.",
   hook:
-    "Anlatılana göre Galileo, Pisa Katedrali'nde sallanan bir kandili nabzıyla saydığında garip bir şey fark etti: salınım küçüldükçe küçülüyor ama bir gidiş-dönüşün süresi değişmiyordu. Peki ağırlık neden hiç fark etmez de ipin boyu her şeyi değiştirir?",
+    "Bir salıncağı sağdan bıraktığını düşün. Karşı uca ilk vardığında saati durdurursan neyi ölçmüş olursun? Bir tam turu tanımladıktan sonra ipin boyunu, ağırlığı ve bırakma açısını ayrı ayrı değiştirebilirsin.",
   bigIdea:
-    "Küçük açılarda sarkaç bir <strong>basit harmonik salınıcıdır</strong>: periyodu yalnızca ipin uzunluğuna ve yerçekimine bağlıdır, <em>T = 2π√(L/g)</em>; kütle ve (küçük kaldıkça) genlik denklemde yoktur.",
+    "Küçük bir açıdan bırakılan ideal sarkacın tam tur süresi yaklaşık <em>T = 2π√(L/g)</em> olur. İpin boyu uzadıkça tur uzar. Aynı boy ve yerçekiminde topun kütlesi bu süreyi değiştirmez.",
   story: [
     "İlk biyografi yazarı Vincenzo Viviani'nin anlattığına göre, 1580'lerin başında genç bir tıp öğrencisi olan Galileo, Pisa Katedrali'nde sallanan bir kandili nabzıyla zamanladı. Hikâyenin ne kadarı efsane bilinmez; ama Galileo'nun sarkaç deneyleri gerçektir (en eski yazılı kaydı 1602 tarihli bir mektubudur): salınımın genliği azalsa bile süresi neredeyse aynı kalıyordu. Bu özelliğe <strong>eşzamanlılık</strong> (izokronizm) denir ve zamanı ölçmek için aranan şeydi: kendi kendine tekrar eden, dış koşullardan pek etkilenmeyen bir tik-tak.",
     "1656'da Christiaan Huygens bu fikri bir makineye dönüştürdü. İlk sarkaçlı saatler, günde çeyrek saat kadar şaşan eski saatlerin hatasını günde on beş saniye civarına indirdi. Huygens daha ileri gitti: 1673'te yayımladığı <em>Horologium Oscillatorium</em>'da büyük açılarda eşzamanlılığın bozulduğunu kanıtladı ve topun bir <em>sikloit</em> eğrisi üzerinde salındığı, her genlikte tam eşzamanlı bir sarkaç tasarladı. Bir ip ve bir ağırlık, bilimin ilk hassas ölçüm aletlerinden birine dönüşmüştü.",
-    "Sarkaç yalnızca saat değildir; aynı zamanda bir <strong>yerçekimi ölçeridir</strong>. Periyot g'ye bağlı olduğu için, aynı sarkaç dünyanın farklı yerlerinde farklı hızda tıklar. 1672'de Fransız Guyanası'ndaki Cayenne'de gözlem yapan Jean Richer, Paris'te ayarlı sarkaçlı saatinin günde iki dakikadan fazla geri kaldığını gördü. Newton bu veriden Dünya'nın kutuplarda basık olduğunu çıkardı. Bugün aynı denklem bir çocuk salıncağını, gemi yalpalamasını, kristaldeki atom titreşimlerini ve bir elektrik devresindeki salınımı anlatıyor.",
+    "Sarkaç yalnızca saat değildir; aynı zamanda bir <strong>yerçekimi ölçeridir</strong>. Periyot g'ye bağlı olduğu için, aynı sarkaç dünyanın farklı yerlerinde farklı hızda tıklar. 1672'de Fransız Guyanası'ndaki Cayenne'de gözlem yapan Jean Richer, Paris'te ayarlı sarkaçlı saatinin günde iki dakikadan fazla geri kaldığını gördü. Bu fark, yerçekiminin enlemle değiştiğinin gözlemsel ipuçlarından biriydi. Sarkaç ile yaydaki küçük titreşimlerin denklemleri benzer biçimdedir. Birinde geri döndüren etkiyi yerçekimi, diğerinde yayın esnekliği sağlar.",
   ],
   core: [
     {
       heading: "Geri çağıran kuvvet",
       body:
-        "Topu dengeden uzaklaştırdığında yerçekimi onu doğrudan aşağı çeker, ama ip gerilimi hareketi bir çember yayına hapseder. İşe yarayan kısım, yerçekiminin yay boyunca bileşenidir: <em>mg·sin θ</em>. Bu bileşen her zaman denge noktasına doğru işaret eder; bu yüzden top asla bir tarafta kalmaz, hep geri döner.",
+        "Topu dengeden uzaklaştırdığında yerçekimi onu doğrudan aşağı çeker, ama ip gerilimi hareketi bir çember yayına hapseder. İşe yarayan kısım, yerçekiminin yay boyunca bileşenidir: <em>mg·sin θ</em>. Top yana çekilip bırakıldığında bu bileşen onu denge noktasına doğru hızlandırır. Top denge noktasında da hareketlidir ve o noktayı geçer.",
       formula: "F<sub>teğet</sub> = −mg·sin θ",
       formulaNote: "Eksi işareti kuvvetin daima açıyı küçültme yönünde olduğunu söyler.",
     },
     {
       heading: "Küçük açı yaklaşımı ve periyot",
       body:
-        "Radyan cinsinden küçük açılar için sin θ ≈ θ'dır: 10° için fark yaklaşık binde beştir. Teğet doğrultuda Newton'un ikinci yasası mL·θ'' = −mg·sin θ verir; yaklaşımla bu θ'' = −(g/L)·θ olur. Bu, yay-kütle sisteminin x'' = −(k/m)·x denklemiyle aynı biçimdir: çözüm θ₀·cos(√(g/L)·t) sinüs dalgasıdır ve bir tam salınım 2π/√(g/L) sürer. Periyot formülünde kütle sadeleşir; çünkü yerçekimi ağır cismi daha çok çeker ama ağır cisim de o kadar zor ivmelenir. Serbest düşmede tüylerin ve taşın aynı anda yere varmasıyla aynı sebep.",
+        "Radyan cinsinden küçük açılar için sin θ ≈ θ'dır: 10° için fark yaklaşık binde beştir. Teğet doğrultuda Newton'un ikinci yasası mL·θ'' = −mg·sin θ verir; yaklaşımla bu θ'' = −(g/L)·θ olur. Bu, yay-kütle sisteminin x'' = −(k/m)·x denklemiyle aynı biçimdir: çözüm θ₀·cos(√(g/L)·t) sinüs dalgasıdır ve bir tam salınım 2π/√(g/L) sürer. Periyot formülünde kütle sadeleşir; çünkü yerçekimi ağır cismi daha çok çeker ama ağır cisim de o kadar zor ivmelenir. Hava direncinin ihmal edildiği serbest düşmede de kütle aynı şekilde sadeleşir.",
       formula: "T = 2π√(L/g)",
-      formulaNote: "Uzunluğu dört katına çıkarırsan periyot iki katına çıkar; kütleyi değiştirmek hiçbir şeyi değiştirmez.",
+      formulaNote: "Aynı küçük açı ve yerçekiminde uzunluğu dört katına çıkarmak periyodu ikiye katlar. Kütleyi değiştirmek periyodu korur, fakat topun mekanik enerjisi değişir.",
     },
     {
       heading: "Enerjinin iki yüzü",
@@ -94,7 +94,7 @@ window.ACELYA_DIGEST["sarkac"] = {
     {
       title: "Günde iki buçuk dakika, basık bir gezegen",
       body:
-        "Richer'nin Cayenne'de geri kalan saati, ekvatora yakın yerlerde yerçekiminin biraz daha zayıf olduğunu söylüyordu. Newton bunu, dönen Dünya'nın ekvatorda şiştiği ve kutuplarda basıldığı şeklinde yorumladı. Küçük bir saat hatası, gezegenin biçimini açığa çıkardı.",
+        "Richer'nin Cayenne'de geri kalan saati, ekvatora yakın yerlerde yerçekiminin biraz daha zayıf olduğunu söylüyordu. Bir yerde salınımı ölçmek yerel yerçekimini verir. Gezegenin biçimine ilişkin çıkarım yapmak için farklı enlemlerdeki ölçümleri ve Dünya’nın dönüşünü birlikte değerlendirmek gerekir.",
     },
   ],
   worked: {
@@ -109,7 +109,7 @@ window.ACELYA_DIGEST["sarkac"] = {
       "Sayfada dene: kaydırıcı 0.05 m'lik adımlarla ilerlediği için L = 0.25 m ve θ₀ = 5° seç. Formül T₀ kutusu 1.003 s, ölçülen periyot 1.004 s gösterir (Fark +0.05 %); 20°'de ise 1.011 s'ye çıkar.",
     ],
     result:
-      "Bir metrelik sarkaç küçük açıda 2.006 s'de, 20°'den bırakılınca 2.021 s'de; 25 santimetrelik sarkaç 1.0 s'de salınır. Periyodu yarıya indirmek için uzunluğu dörtte bire indirmek gerekir.",
+      "Bir metrelik sarkacın küçük açı periyodu 2,006 s’dir. Aynı sarkaç 20°’den bırakıldığında turu yaklaşık 2,021 s sürer. Süreyi denge noktasından başlatıyorsan topun oradan aynı yönde yeniden geçmesini bekle. Ters yöndeki ilk geçiş yalnızca yarım turdur. Aynı küçük açıda uzunluğu 25 cm’ye indirmek tam turun süresini yarıya indirir.",
   },
   misconceptions: [
     {
@@ -183,5 +183,5 @@ window.ACELYA_DIGEST["sarkac"] = {
     { title: "HyperPhysics · Large Amplitude Pendulum", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/pendl.html", note: "Büyük açıda periyodun elips integrali ve serisi; açıyı girip küçük açı formülüyle karşılaştıran bir hesaplayıcı (İngilizce)." },
     { title: "Wikipedia · Pendulum", url: "https://en.wikipedia.org/wiki/Pendulum", note: "Tarihçe bölümü: Viviani'nin anlattığı kandil, Galileo'nun 1602 mektubu, Huygens'in 1656 saati ve 1673 kitabı, Richer'in Cayenne ölçümü, Foucault 1851 ve saniye sarkacı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

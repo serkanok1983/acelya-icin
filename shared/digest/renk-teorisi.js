@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["renk-teorisi"] = {
       "Üç kanal da 0,0031308'den büyük olduğundan ters transfer E=1,055c^(1/2,4)−0,055 kullanılır. E≈(0,797738;0,665185;0,484529). Bu kodları lineer T ile karıştırma.",
       "255 ile çarpıp en yakın tamsayıya yuvarla: (203,170,124). Onaltılık gösterim CB AA 7C, yani #CBAA7C olur. Sayfadaki tablo ve kartla karşılaştır; Y kartı yuvarlamadan önceki hesabı gösterir.",
     ],
-    result: "Lineer çıkış (0,60;0,40;0,20), bağıl luminans 0,42808, 8 bit gösterim #CBAA7C. Filtrenin ışık bütçesiyle ekrana gönderilen kodlar farklı sayılardır.",
+    result: "Filtrelerden geçen doğrusal kırmızı, yeşil ve mavi payları 0,60, 0,40 ve 0,20’dir. Bağıl luminans 0,42808 olur. Renk ekrana #CBAA7C olarak yazılır. Buradaki CB, AA ve 7C değerleri kodlanmış kanal basamaklarıdır. Filtrelerin geçirdiği ışığı karşılaştırırken doğrusal payları kullan.",
   },
   misconceptions: [
     { myth: "RGB kanalı 128 ise beyazın yarısı kadar ışık vardır.", truth: "128 bir kod değeridir. 128/255≈0,502 kodu lineerleştirilince yaklaşık 0,216 olur. Tam E=0,5 kodunun lineer değeri ise yaklaşık 0,214'tür. Işığın yarısı c=0,5 için kod yaklaşık 188'dir." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["renk-teorisi"] = {
     { title: "W3C · CSS Color Module Level 4", url: "https://www.w3.org/TR/css-color-4/", note: "HSL, sRGB ve lineer sRGB tanımları ile dönüşüm örnekleri. İncelenen sürüm 3 Kasım 2026 Candidate Recommendation Draft; çalışma taslağı statüsündedir." },
     { title: "W3C · WCAG 2.2, Relative luminance", url: "https://www.w3.org/TR/WCAG22/#dfn-relative-luminance", note: "Bu sayfadaki sRGB lineerleştirme eşiği ve 0,2126/0,7152/0,0722 bağıl luminans katsayıları." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

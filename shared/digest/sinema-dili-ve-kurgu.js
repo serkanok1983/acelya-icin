@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
       "Sayfada dene: 02 sekmesi varsayılanda <strong>Netlik alanı</strong> \"3,60 m – 4,50 m\", altında \"derinlik 0,90 m; hiperfokal 35,76 m\", ağaç için \"0,178 mm\" gösterir. <strong>Diyafram</strong>ı f/8 yap: 3,04 m – 5,85 m (derinlik 2,81 m), ağaç 0,062 mm. N 2,86 kat büyüdü, derinlik 3,1 kat; aradaki fark, s'nin H = 12,55 m'ye artık o kadar küçük olmamasıdır.",
     ],
     result:
-      "f/2,8'de netlik 3,60–4,50 m arasıdır (yaklaşık 0,90 m) ve 15 m gerideki ağaç 0,178 mm'lik bir daireyle, yani belirgin biçimde bulanık görünür. Diyaframı kısmak netliği derinleştirir; Bazin'in sevdiği derin netlik, kısık diyafram ve kısa odaklı mercek ister.",
+      "4,0 m’ye odaklanan 50 mm mercekte kabul edilen netlik aralığı 3,60–4,50 m’dir. Kameraya 19 m uzaklıktaki ağacın bulanıklık dairesi 0,178 mm, yani seçilen 0,025 mm eşiğinin yaklaşık yedi katıdır. f/8’e geçildiğinde daire 0,062 mm’ye küçülse de bu örnekte ağaç hâlâ eşiğin dışındadır.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
     { title: "5846 sayılı Fikir ve Sanat Eserleri Kanunu (mevzuat.gov.tr)", url: "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.5846.pdf", note: "8. madde: sinema eserinde yönetmen, özgün müzik bestecisi, senaryo ve diyalog yazarı birlikte eser sahibidir; 26. madde: süre ölümü izleyen yılın ilk günü başlar; 27. madde: 70 yıl, birden çok sahipte son sağ kalandan." },
     { title: "Vikipedi · Ayastefanos'taki Rus Abidesinin Yıkılışı", url: "https://tr.wikipedia.org/wiki/Ayastefanos'taki_Rus_Abidesinin_Yıkılışı", note: "1914 filminin çekimi ve gösterimi, kayıp oluşuna ilişkin birbirini tutmayan tanıklıklar, Burçak Evren'in dört olasılığı, Odabaşı 2018 ve öteki \"ilk film\" adayları." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

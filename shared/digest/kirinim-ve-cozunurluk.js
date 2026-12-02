@@ -34,7 +34,7 @@ window.ACELYA_DIGEST["kirinim-ve-cozunurluk"] = {
     {
       heading: "Dairesel açıklık ve Rayleigh ölçütü",
       body:
-        "Gözbebeği veya dairesel ayna Fraunhofer düzeninde <strong>I ∝ [2J₁(z)/z]²</strong> profiline sahiptir; z = πD sinθ/λ, D açıklık çapıdır. Merkez disk dışındaki enerji zayıf halkalara gider; birinci kırınım minimumi yaklaşık <strong>θ<sub>min</sub> = 1,22 λ/D</strong> açısındadır. İki özdeş nokta kaynağının açısal aralığı α, Rayleigh tanımına göre çözülmüş kabul edilirken α ≥ θ<sub>min</sub> olmalıdır. Sayfada D = 20 mm, λ = 550 nm için θ<sub>min</sub> ≈ 6,92 yay saniyesi, α = 10″ seçildiğinde durum «Çözülmüş» ve oran α/θ<sub>min</sub> ≈ 1,45 çıkar. Açıklığı iki katına çıkarmak θ<sub>min</sub>'i yarıya indirir; kırmızıya kayan λ ise θ<sub>min</sub>'i büyütür ve çözünürlük kötüleşir.",
+        "Gözbebeği veya dairesel ayna Fraunhofer düzeninde <strong>I ∝ [2J₁(z)/z]²</strong> profiline sahiptir; z = πD sinθ/λ, D açıklık çapıdır. Merkez disk dışındaki enerji zayıf halkalara gider; ilk karanlık halkanın açısı yaklaşık <strong>θ<sub>min</sub> = 1,22 λ/D</strong> açısındadır. İki özdeş nokta kaynağının açısal aralığı α, Rayleigh tanımına göre çözülmüş kabul edilirken α ≥ θ<sub>min</sub> olmalıdır. Sayfada D = 20 mm, λ = 550 nm için θ<sub>min</sub> ≈ 6,92 yay saniyesi, α = 10″ seçildiğinde durum «Çözülmüş» ve oran α/θ<sub>min</sub> ≈ 1,45 çıkar. Açıklığı iki katına çıkarmak θ<sub>min</sub>'i yarıya indirir; kırmızıya kayan λ ise θ<sub>min</sub>'i büyütür ve çözünürlük kötüleşir.",
       formula: "θ<sub>min</sub> = 1,22 λ/D  ·  çözülmüş: α ≥ θ<sub>min</sub>",
       formulaNote: "İki eş parlaklıklı nokta kaynağı varsayımı; kesit yalnız θ düzleminde gösterilir.",
     },
@@ -117,9 +117,9 @@ window.ACELYA_DIGEST["kirinim-ve-cozunurluk"] = {
     },
   ],
   worked: {
-    title: "Tek yarıkta ilk minimumi hesaplamak",
+    title: "Tek yarıkta ilk karanlık çizgiyi bulmak",
     prompt:
-      "Monokromatik ışık (λ = 550 nm) genişliği a = 50 µm olan tek yarıktan geçiyor; Fraunhofer düzeninde ekran L = 1,5 m uzakta. (a) İlk minimum için sinθ ve θ (mrad) değerlerini bul. (b) İlk minimumin tek taraftaki konumu y ve merkez lob genişliği 2y kaç milimetre? (c) Aynı λ ile yarık iki katına (100 µm) çıkarsa y nasıl değişir?",
+      "Monokromatik ışık (λ = 550 nm) genişliği a = 50 µm olan tek yarıktan geçiyor; Fraunhofer düzeninde ekran L = 1,5 m uzakta. (a) İlk minimum için sinθ ve θ (mrad) değerlerini bul. (b) İlk karanlık çizginin merkezden uzaklığı y ve merkez lob genişliği 2y kaç milimetre? (c) Aynı λ ile yarık iki katına (100 µm) çıkarsa y nasıl değişir?",
     steps: [
       "İlk minimum: a sinθ = λ, sinθ = λ/a = (550 × 10⁻⁹ m)/(50 × 10⁻⁶ m) = 1,1 × 10⁻² = 0,011. Küçük açıda θ ≈ sinθ = 0,011 rad = 11 mrad.",
       "Konum: y = L tanθ ≈ Lθ = 1,5 m × 0,011 = 0,0165 m = 16,5 mm (tek taraf). Merkez lob 2y = 33,0 mm.",
@@ -127,7 +127,7 @@ window.ACELYA_DIGEST["kirinim-ve-cozunurluk"] = {
       "Sayfada λ = 550 nm, a = 50 µm, L = 1,5 m seçildiğinde kartlar sinθ = 0,011, θ = 11 mrad, y = 16,5 mm ve 2y = 33 mm okur; atölye geri bildirimi aynı sayıları verir.",
     ],
     result:
-      "sinθ = 0,011, θ ≈ 11 mrad, y = 16,5 mm, 2y = 33 mm. a iki katına çıkınca y ve 2y yarıya iner. Bu sonuç çift yarık saçak aralığından bağımsızdır; yalnızca tek açıklık kırınımına aittir.",
+      "Ekranın merkezinden ilk karanlık noktaya uzaklık 16,5 mm’dir. Ortadaki aydınlık şerit iki karanlık nokta arasında uzandığı için genişliği 33 mm olur. Yarık genişliği iki katına çıkarıldığında bu küçük açılı düzende uzaklık yaklaşık 8,25 mm’ye, şerit genişliği 16,5 mm’ye iner.",
   },
   misconceptions: [
     {
@@ -244,5 +244,5 @@ window.ACELYA_DIGEST["kirinim-ve-cozunurluk"] = {
       note: "Dalga optiği ve kırınım notları; Fraunhofer düzeni (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

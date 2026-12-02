@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["kristal-yapilar"] = {
       "Sayfada dene: X-ışını kırınımı sekmesi tam bu örnekle açılır. İndisleme adayları kartı 'P: a = 2.0269 Å, Z = 0.71 · I: a = 2.8665 Å, Z = 2.00' yazar, uydurulan a 2.86650 Å'dur. Dalga boyunu Mo Kα₁ yapınca 28 çizgi belirir; oranlarda 7 görünür ve basit kübik elenir, çünkü h² + k² + l² = 7 olamaz.",
     ],
     result:
-      "Desen, a = 2.8665 Å olan BCC örgüye ve hücre başına 2 atoma uyar: metal α-demirdir. Cu Kα₁ deseninin sin²θ oranları tek başına basit kübiği eleyemez; yoğunluk ya da daha kısa dalga boyunun gösterdiği 7 oranı eler.",
+      "Ölçülen ilk üç tepe için sin²θ oranları 1, 2 ve 3’tür. Aynı oranlar basit kübik ve hacim merkezli kübik örgülerden gelebilir. Yoğunluk bilgisiyle birlikte değerlendirdiğinde hücre başına iki atom ve 2,8665 Å kenar uzunluğu elde edersin. Demir örneğinde örgü yorumunu güçlendiren kanıt budur.",
   },
   misconceptions: [
     {
@@ -202,5 +202,5 @@ window.ACELYA_DIGEST["kristal-yapilar"] = {
     { title: "Wikipedia · X-ray crystallography", url: "https://en.wikipedia.org/wiki/X-ray_crystallography", note: "Tarihçe: Haüy 1784, Miller 1839, Ewald ile Laue'nin 1912 sohbeti, Friedrich ve Knipping'in bakır sülfat deneyi, Braggların 1913 makaleleri ve 1915 Nobel'i (İngilizce)." },
     { title: "Nobel Prize · Chemistry 2011, popular information", url: "https://www.nobelprize.org/prizes/chemistry/2011/popular-information/", note: "Shechtman'ın 8 Nisan 1982 gözlemi, on katlı simetri, karşılaştığı direnç ve Kristalografi Birliği'nin 1992'deki yeni kristal tanımı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

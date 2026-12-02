@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
       "Kesit alanı A = π(0.127 mm)² = 0.0507 mm² = 5.07×10⁻⁸ m². Stres σ = T/A = 72.13 N / 5.07×10⁻⁸ m² ≈ 1.42 GPa; yoğunluk μ/A ≈ 7.8×10³ kg/m³, yani çelik. v = √(T/μ) = √(σ/ρ) olduğundan aynı boyda aynı notayı çalan iki düz çelik tel, kalınlıkları ne olursa olsun aynı strese gerilmelidir.",
     ],
     result:
-      "T ≈ 72.1 N (yaklaşık 7.35 kg'lık ağırlık) teli 329.63 Hz'e getirir; sayfanın 72.06 N'u 329.47 Hz verir (−0.05 %). %1'lik gerilme hatası 1.65 Hz'lik, saniyede 1.65 vuruluk bir sapmadır. Telin içindeki stres yaklaşık 1.4 GPa'dır.",
+      "Teli 329,63 Hz’e akort etmek için hesaplanan germe kuvveti yaklaşık 72,1 N’dur. Germe kuvvetindeki %1’lik fark frekansı yaklaşık %0,5 değiştirir. Başka bir tel 329,63 Hz’i koruyorsa iki ses arasında saniyede yaklaşık 1,65 vuru duyulmasının nedeni bu küçük farktır.",
   },
   misconceptions: [
     {
@@ -269,5 +269,5 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
       note: "Müzik sesleri, Fourier serisi, tını ve uyum; Fourier katsayılarının bulunuşu ve enerji teoremi.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

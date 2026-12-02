@@ -114,10 +114,10 @@ window.ACELYA_DIGEST["arkeoloji-ve-tarihleme"] = {
       "Belirsizliği türevle yay: |dt/dF| = 8033 / F, yani σ<sub>t</sub> = 8033 × 0,003 / 0,700 ≈ 34,4 yıl. Sonuç 2865 ± 34 ¹⁴C BP. Oran yarıya inseydi yaş tam bir yarı ömür (5568) olurdu; burada 2865 / 5568 = 0,51 yarı ömür geçmiş.",
       "5730 yıllık yarı ömürle: t' = −(5730 / ln 2) × 0,3567 ≈ 2949 yıl, yani yaklaşık 83 yıl, %2,91 daha yaşlı. Bu fark her yaşta aynı orandadır (5730 / 5568 ≈ 1,0291); geleneksel yaşlar bu yüzden kolayca çevrilebilir, ama ikisi de henüz takvim yılı değildir.",
       "Sayfada dene: Radyokarbon sekmesinde <strong>Kalan ¹⁴C oranı</strong>'nı %70,0, <strong>Ölçüm belirsizliği</strong>'ni 0,3'te bırak; kutular 2865 ± 34 ¹⁴C BP, 2949 yıl ve 83 yıl (%2,91) gösterir. <strong>Bu yaşı aşağıda kalibre et</strong> düğmesi ölçümü 5 yıla yuvarlayıp 2865 ± 35 olarak kalibrasyona aktarır.",
-      "Kalibrasyonu oku: %95,4 düzeyinde baskın aralık 3075–2870 kal. BP (MÖ 1126–921), olasılığı %92,5; kalan iki küçük aralık birlikte %3'e yakındır. Ortanca takvim yaşı 2985 kal. BP (MÖ 1036): radyokarbon yaşından 120 yıl daha eski.",
+      "Kalibrasyon tek bir kesintisiz tarih aralığı vermiyor. %95,4 olasılık içeren aralıklar kümesinde en büyük parça 3075–2870 kalibre BP (MÖ 1126–921) ve bu parçanın olasılığı %92,5. İki küçük parçanın payı birlikte yaklaşık %2,9. Ortanca 2985 kalibre BP (MÖ 1036) çıkıyor.",
     ],
     result:
-      "Kömür 2865 ± 34 ¹⁴C BP verir; takvimde bu, %95,4 güvenle büyük olasılıkla MÖ 1126–921 arasıdır. İki şeyi akılda tut: sonuç bir aralıktır, tek yıl değil; ve kömür ağacın öldüğü yılı tarihler, ocağın yakıldığı yılı değil. Yaşlı bir ağacın iç halkaları ocağı olduğundan eski gösterebilir.",
+      "Kömürün geleneksel yaşı 2865 ± 34 radyokarbon yılıdır. Kalibrasyonda %95,4’lük kümenin en büyük aralığı MÖ 1126–921’dir ve olasılığın %92,5’ini taşır. Ölçülen karbon, odun halkası büyürken bağlanmıştır. İç halka, ağaç kesilmeden ve odun ocağa atılmadan çok önce oluşmuş olabilir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["arkeoloji-ve-tarihleme"] = {
     { title: "Wikipedia · Harris matrix", url: "https://en.wikipedia.org/wiki/Harris_matrix", note: "Matrisin 1973'te Winchester'da doğuşu ve arkeolojik stratigrafinin yasaları (İngilizce)." },
     { title: "Wikipedia · Seriation (archaeology)", url: "https://en.wikipedia.org/wiki/Seriation_(archaeology)", note: "Petrie'nin Diospolis Parva şeritleri, bağlamsal ve sıklık seriasyonu, tek tepe varsayımı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

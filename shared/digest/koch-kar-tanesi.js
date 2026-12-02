@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["koch-kar-tanesi"] = {
       "n = 8'i bağıntılara yerleştir: A₈ ≈ 56,0864 cm²; L₈ = 27 cm·(4/3)⁸ ≈ 269,6955 cm; N₈ = 3·4⁸ = 196.608. Eksik alan yaklaşık 0,03204 cm², limit alanına oranı yaklaşık %0,05709146'dır.",
       "Limite yaklaş sekmesinde %0,1 hedefini seçip Hedef adımına git'e bas: n = 8 çıkar. Bu sekme boyutsuz oranlar verir; çevre oranı 9,988721'i başlangıç çevresi 27 cm ile çarparak yaklaşık 269,6955 cm sonucunu elde edersin. n = 7'deki %0,12845578 hedefi aşar.",
     ],
-    result: "Sekiz adım alan için istenen binde birlik sınırı sağlar. Alan yaklaşık 56,0864 cm², çevre yaklaşık 269,6955 cm'dir; daha küçük alan hatası istemek sonlu bir çevre limitine yaklaşmak değildir.",
+    result: "Sekiz adımda alan yaklaşık 56,0864 cm², çevre 269,6955 cm olur. Alanın limitine göre hata binde birden küçüktür. Bir sonraki adımda eski her kenarın yerine onun üçte biri uzunlukta dört kenar gelir. Çevre yine 4/3 ile çarpılırken eklenen alan küçülür. Aynı çizimin bu iki ölçüsü farklı biçimde yakınsar.",
   },
   misconceptions: [
     {
@@ -171,5 +171,5 @@ window.ACELYA_DIGEST["koch-kar-tanesi"] = {
     { title: "Erin Pearse · An Introduction to Dimension Theory and Fractal Geometry", url: "https://pi.math.cornell.edu/~erin/docs/dimension.pdf", note: "Cornell'deki ders notları; özellikle §4, Koch eğrisinin dört kopyası ve log 4/log 3 boyutu. Uzunluk ölçeğinin üssüyle parça sayısının üssünü ayırır." },
     { title: "MacTutor · Helge von Koch", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Koch/", note: "St Andrews Üniversitesi: O'Connor ve Robertson'ın biyografisi; 1904 tarihli eğri, geometrik yapım ve 1906'daki teğet incelemesi." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

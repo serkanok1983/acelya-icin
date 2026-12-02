@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["kalp-dolasim"] = {
       "Anlamı: aort kapağı bir atımda yaklaşık 0.61 s kapalı kalır (izovolümik gevşeme, dolum ve izovolümik kasılma). Bu sürede basınç yalnız e<sup>−0.61/1.989</sup> ≈ 0.74 katına iner: kapanışta yaklaşık 109 mmHg olan basınç bir sonraki açılışta 80.1 mmHg'dir. Kalp dursa basınç τ ≈ 2 s'de başlangıçtakinin e⁻¹ ≈ %37'sine, 5τ ≈ 10 s'de yüzde birin altına inerdi.",
     ],
     result:
-      "R<sub>toplam</sub> ≈ 1.22 mmHg·s/mL, C ≈ 1.70 mL/mmHg, τ = RC ≈ 2.0 s. Diyastolik iniş kompliyansı doğru verir; SV/PP oranı onu %5 büyük kestirir ve atardamarlar sertleştikçe (τ kısaldıkça) hata büyür: C yarıya inince %33.",
+      "Bu benzetimde toplam direnç yaklaşık 1,22 mmHg·s/mL, damarların hacim değişimine uyumu yaklaşık 1,70 mL/mmHg’dır. Çarpımları yaklaşık 2 saniyelik bir zaman verir. Basınç eğrisinde bu süre, kapak kapandıktan sonra basınç farkının başlangıç değerinin yaklaşık %37’sine ineceği zamanı anlatır. Hesap, örnekteki tek bölmeli modele aittir.",
   },
   misconceptions: [
     {
@@ -265,5 +265,5 @@ window.ACELYA_DIGEST["kalp-dolasim"] = {
       note: "Yasanın sarkomer düzeyindeki açıklaması (en uygun boy yaklaşık 2.2 µm, kalsiyuma duyarlılık), Frank'in 1895 ve Starling'in köpek deneyleri, Coats ve Bowditch'in 1869 kaydı ve Sonnenblick'in elektron mikroskobu çalışması (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

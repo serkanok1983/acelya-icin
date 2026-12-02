@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
   ],
   "worked": {
     "title": "Öykü dünyasına ait ses",
-    "prompt": "Kapının yakın planı. El tokmağa iki kez vurur. Orta plan. İçerideki karakter başını çevirir. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "Yakın planda bir el kapı tokmağına iki kez vuruyor. Orta planda içerideki kişi başını çeviriyor. Sesin öykü dünyasına ait olduğu yorumunu hangi iki ipucuna dayandırırsın?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "Tokmağa iki vuruşu dinlediğini düşün. Önce sesle aynı anda gördüğün el hareketini, sonra sesin ulaştığını düşündüren baş hareketini betimle. Bu iki ipucu aynı soruyu mu yanıtlıyor?",
       "Vurma sesi, elin hareketi ve karakterin başını çevirmesiyle aynı olay dünyasına bağlanır.",
       "Kaynağın görülmesi zorunlu değildir. Sesin nereden geldiğini karakterin tepkisi, mekânın akustiği ve önceki planlar düşündürebilir."
     ],
-    "result": "Diegetik veya öykü içi seste kaynak, filmdeki olay dünyasının parçası olarak kurulur. Ses sonradan kaydedilse bile anlatı içinde bu işlevi görebilir."
+    "result": "Tokmağa vuran eli görür, ardından içerideki kişinin başını çevirdiğini izleriz. Sesin kapıya bağlanması ve karakterin ona tepki vermesi, sesi öykü dünyasına yerleştirir. Tokmak sesinin çekimde mi yoksa sonradan mı kaydedildiği ayrı bir yapım sorusudur."
   },
   "misconceptions": [
     {
@@ -206,5 +206,5 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
       "note": "Olay dünyası, olay örgüsü yapısı ve anlatma bilgisi üzerine yazarın makalesi."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

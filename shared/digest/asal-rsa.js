@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["asal-rsa"] = {
       "Sayfada dene: RSA sekmesinde Ders kitabı örneği'ne bas. Adımlar n = 3233, φ = 3120, d = 2753, c = 2790 (4 kare + 1 çarpma) ve çözülen 65'i (11 kare + 4 çarpma) yazar. d kartının alt satırı λ ile d' = 413'tür; Vikipedi bu üssü kullanır ve 2753 ≡ 413 (mod 780) olduğundan ikisi de 65'i verir. 17 ve 3120 (RSA'da d) düğmesi aynı bölmeleri ve s = −367'yi gösterir. e = 65537 seçersen de d = 2753 ve c = 2790 çıkar, çünkü 65537 = 21·3120 + 17; şifreleme 17 çarpmaya çıkar.",
     ],
     result:
-      "n = 3233, φ(n) = 3120, d = 2753; m = 65 → c = 2790 (5 modüler çarpma) → 2790<sup>2753</sup> mod 3233 = 65 (15 modüler çarpma). Saf yöntemle çözme 2752 çarpma isterdi.",
+      "İki asalın çarpımı 3.233, φ(n) = 3.120’dir. Açık üs 17 ile gizli üs 2.753’ün ilişkisini 17 × 2.753 = 46.801 = 15 × 3.120 + 1 eşitliğinden okuyabilirsin. Bu örnekte 65 sayısı 2.790’a dönüşür ve geri elde edilir. Kullanılan üs alma yönteminde iki yönde sırasıyla 5 ve 15 modüler çarpma gerekir.",
   },
   misconceptions: [
     {
@@ -219,5 +219,5 @@ window.ACELYA_DIGEST["asal-rsa"] = {
     { title: "Wikipedia · Miller–Rabin primality test", url: "https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test", note: "Güçlü yalancılar, dörtte bir sınırı, Carmichael sayıları ve belirli taban kümeleriyle kesin sınama (İngilizce)." },
     { title: "Wikipedia · RSA (cryptosystem)", url: "https://en.wikipedia.org/wiki/RSA_(cryptosystem)", note: "OAEP, PSS ve bilinen saldırılar. Örnek p = 61, q = 53, e = 17, m = 65, c = 2790 kullanır; gizli üssü λ(n) üzerinden d = 413'tür. Sayfa φ(n) üzerinden d = 2753 alır, ikisi de çözer (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

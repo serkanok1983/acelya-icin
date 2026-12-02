@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["elektrostatik"] = {
       "Birleştir: V(r) = [kQ/(2R)]·[3 − (r/R)²]. r/R = 0,5 için V = (kQ/R)·11/8 ≈ 49,4315 V. Bu formül iç bölgeye aittir; dışarıda kQ/r kullanılır.",
       "Sayfada Q = 4, R = 1, r/R = 0,5 ve düzgün hacim seç. Tablo Eᵣ = 17,9751 N/C, V = 49,4315 V verir; analitik akı kartı 56,4705'tir. Varsayılan 16×32 ağın 56,5613 sonucu aynı integralin sonlu yüzey toplamıdır; analitik sonucun yerine geçmez.",
     ],
-    result: "Yarı yarıçapta yükün 1/8'i içerilir; Eᵣ ≈ 17,9751 N/C, V ≈ 49,4315 V ve Φ ≈ 56,4705 N·m²/C. Potansiyel hesabında hem dış bölgeden yüzeye hem yüzeyden iç noktaya kadar olan katkı vardır.",
+    result: "Yarı yarıçaptaki küresel yüzey toplam yükün sekizde birini çevreler. Akı 56,47 N·m²/C, alan 17,98 N/C ve potansiyel 49,43 V’tur. Yüzeye etki eden alanı yalnız içerideki yükle bulabilirsin. Potansiyeli sonsuzda sıfır seçtiğinde ise dıştaki küresel kabuklar da sonuca katkı yapar.",
   },
   misconceptions: [
     { myth: "Potansiyel sıfırsa elektrik kuvveti de sıfırdır.", truth: "Kuvvet F = qₜE ve E = −∇V ile belirlenir. Tek bir noktadaki V değeri türev değildir. Dipolün orta noktası V = 0, E ≠ 0 karşı örneğini doğrudan verir." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["elektrostatik"] = {
     { title: "Feynman Lectures II · Electrostatic Analogs", url: "https://www.feynmanlectures.caltech.edu/II_12.html", note: "§12–3 küçük eğimli zar ile potansiyelin matematiksel benzerliği; §12–4 ve (12.23)–(12.25) düzgün kürenin iç ve dış potansiyeli. Caltech özgün ders metni." },
     { title: "NIST · CODATA 2022 temel sabitler tablosu", url: "https://physics.nist.gov/cuu/Constants/Table/allascii.txt", note: "Vacuum electric permittivity satırı: ε₀ = 8,8541878188 × 10⁻¹² F/m, standart belirsizlik 1,4 × 10⁻²¹ F/m. Sayfanın sabiti bu merkez değerdir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

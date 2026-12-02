@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
       "(c) 1050 °C'de aynı hesap D = 3,30 × 10⁻¹¹ m²/s verir: 100 °C'lik artış D'yi 3,0 katına çıkarmıştır. Aynı derinlik için D·t sabit kalmalıdır: t = 21,5 / 3,0 ≈ 7,2 sa.",
     ],
     result:
-      "8 saatte 0,915 mm; 1,5 mm için 21,5 saat; 1050 °C'de aynı iş yaklaşık 7,2 saat. Sayfada denetle: 03 · Difüzyon, B bölümünde varsayılan ayarla çizelgenin kuram sütunu 0,9154 mm yazar; Süre t = 21,5 sa için 1,5007 mm, Fırın sıcaklığı 1050 °C ve t = 8,0 sa için 1,5866 mm. Süre karekökle, sıcaklık üstel çalışır; fırıncı bu yüzden önce sıcaklığa uzanır. Gerçekte D karbon içeriğiyle de değişir ve yüksek sıcaklık taneleri irileştirir; bu hesap ilk kestirimdir.",
+      "Karbon derişiminin %0,40 olduğu derinlik 950 °C modelinde 8 saatte yaklaşık 0,915 mm’dir. Aynı sıcaklıkta 1,5 mm için yaklaşık 21,5 saat gerekir. Süreyi ikiye katlamak derinliği yalnız √2 ile çarpar. 1.050 °C hesabında 1,5 mm’ye yaklaşık 7,2 saatte ulaşılır. Bu karşılaştırmada sıcaklık difüzyon katsayısını değiştirir.",
   },
   misconceptions: [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
     { title: "Wikipedia · Necking (engineering)", url: "https://en.wikipedia.org/wiki/Necking_(engineering)", note: "Boyun verme ve Considère'in 1885'te yayımladığı ölçüt: gerçek eğrinin eğimi gerçek gerilmeye indiğinde yük artık artmaz (İngilizce)." },
     { title: "Vikipedi · Çelik", url: "https://tr.wikipedia.org/wiki/%C3%87elik", note: "Çeliğin tanımı, karbon oranına göre sınıfları ve üretim tarihçesi (Türkçe)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

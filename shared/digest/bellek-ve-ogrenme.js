@@ -115,7 +115,7 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
       "Toplu tekrarda boşluk 0'dır: R(0) = 1, ama S = 1 + 2·0 = 1 gün kalır ve sınavda yine 1/6 ≈ %16,7 (Toplu tekrar kutusu). Modelin en iyi boşluğu kutusu 8,1 gün ve %30,2 gösterir; Boşluğu en iyiye ayarla düğmesi kaydırıcıyı en yakın yarım güne, 8 güne getirir ve kutu yine %30,2 olur. Eğri tepe çevresinde düzdür: 7 ile 8,1 gün arasındaki fark puanın onda birinden azdır (%30,14 ile %30,17).",
     ],
     result:
-      "Model, 7 günlük boşlukla %30,1, toplu tekrarla %16,7 öngörür: aynı iki oturumla neredeyse iki kat. Bu bir öğretim modelidir ve hiçbir veriye uydurulmamıştır; doğrulanan şey sayı değil, en iyi boşluğun sınav gecikmesiyle büyüdüğü ama oranının küçüldüğü yöndür.",
+      "35 gün sonraki sınav için model, araya yedi gün konduğunda %30,1, aynı gün tekrarda %16,7 hatırlama öngörüyor. Fark 13,4 yüzde puan. Bu sayılar verilen parametrelerle hesaplandı. Gerçek bir öğrenci grubunda aynı farkın çıkıp çıkmayacağını görmek için iki çalışma düzenini aynı gecikmeyle sınamak gerekir.",
   },
   misconceptions: [
     {
@@ -189,5 +189,5 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
     { title: "OpenStax · Psychology 2e, 8.3 Problems with Memory", url: "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory", note: "Loftus ve Palmer (1974) deneyi ve fiillere göre hız kestirimleri; bölüm 8.1 Atkinson–Shiffrin modelini anlatır (İngilizce, açık ders kitabı)." },
     { title: "PubMed · Cepeda ve ark. (2008), Spacing effects in learning: a temporal ridgeline of optimal retention", url: "https://pubmed.ncbi.nlm.nih.gov/19076480/", note: "1350'den fazla katılımcı, 3,5 aya kadar boşluk, bir yıla kadar sınav gecikmesi; en iyi boşluğun gecikmeye oranı %20–40'tan %5–10'a (İngilizce özet)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

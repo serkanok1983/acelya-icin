@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Güneş Hücresinde Sıcaklık Katsayısı · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı ışınımı alan eş güçte iki modül sıcak bir öğleden sonra neden farklı güç verir? Sıcaklık katsayısı referans güç üzerinden uygulanır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="fotovoltaikte-sicaklik-katsayisi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Güneş Hücresinde Sıcaklık Katsayısı</h1><p>Aynı ışınımı alan eş güçte iki modül sıcak bir öğleden sonra neden farklı güç verir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="°C" data-unit="W" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">On derecelik ısınma</h2>
+      <p>Aynı ışınımda 25 °C hücre sıcaklığında 400 W veren iki örnek modül var. Güç sıcaklık katsayıları derece başına sırasıyla −%0,4 ve −%0,3. Hücre sıcaklığını değiştirerek doğru akım güçlerini karşılaştır.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Hücre sıcaklığı (°C)</label></legend>
+          <output for="girdi">35 °C</output>
+          <input aria-label="Hücre sıcaklığı" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Hücre sıcaklığı (°C) boyunca W cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Katsayı −%0,4/°C</span><span>Katsayı −%0,3/°C</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Katsayı −%0,4/°C için 384 W, Katsayı −%0,3/°C için 388 W okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Güneş Hücresinde Sıcaklık Katsayısı · W</caption>
+            <thead><tr><th scope="col">Hücre sıcaklığı (°C)</th><th scope="col">Katsayı −%0,4/°C</th><th scope="col">Katsayı −%0,3/°C</th></tr></thead>
+            <tbody>
+              <tr data-x="15" data-a="416.0" data-b="412.0"><th scope="row">15</th><td>416</td><td>412</td></tr>
+              <tr data-x="25" data-a="400.0" data-b="400.0"><th scope="row">25</th><td>400</td><td>400</td></tr>
+              <tr data-x="35" data-a="384.0" data-b="388.0"><th scope="row">35</th><td>384</td><td>388</td></tr>
+              <tr data-x="45" data-a="368.0" data-b="376.0"><th scope="row">45</th><td>368</td><td>376</td></tr>
+              <tr data-x="55" data-a="352.0" data-b="364.0"><th scope="row">55</th><td>352</td><td>364</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Sıcaklık katsayısı referans güç üzerinden uygulanır. Negatif katsayılı modüllerde referanstan sıcak koşulda güç azalır, soğuk koşulda artar.</p><p>Güç = 400 × [1 + γ × (hücre sıcaklığı − 25)] W. γ değerleri −0,004 ve −0,003 /°C alınır.</p><p>Işınım sabit ve referans düzeyindedir. Hücre sıcaklığı ortam sıcaklığıyla eşit sayılmaz. Seçilen aralıkta doğrusal yaklaşım kullanılır, dönüştürücü sınırı modele girmez.</p></section>
+  </main>
+</body>
+</html>

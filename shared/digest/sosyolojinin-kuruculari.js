@@ -82,7 +82,7 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
       "Erken gelenlerin kendi gerekçelerini ayrı sorularla topla.",
       "Küçük gruplardaki eşlik ve arabuluculuk ilişkilerini gözle."
     ],
-    "result": "Kural, öznel anlam ve etkileşim biçimi, aynı davranışın farklı özelliklerini aydınlatır."
+    "result": "Erken gelmeyene nasıl tepki verildiği kulübün kuralını, erken gelenlerin kendi açıklamaları eyleme verdikleri anlamı, kapıda kimin kimi karşıladığı ise etkileşimin biçimini aydınlatır. Tek bir saat kaydı, bu üç inceleme için aynı kanıtı sağlamaz."
   },
   "misconceptions": [
     {
@@ -197,5 +197,5 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
       "note": "Cambridge baskısı. Cemaat ve cemiyet karşılaştırması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

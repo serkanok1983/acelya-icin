@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Seksen birim nihai talebi karşılamak için neden seksenden fazla üretim gerekebilir?">
+  <title>Girdi–Çıktı Modelinde Brüt Üretim</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="girdi-cikti-gereksinimi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Girdi–Çıktı Modelinde Brüt Üretim</h1><p>Seksen birim nihai talebi karşılamak için neden seksenden fazla üretim gerekebilir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Üretimin ara girdiye giden payı</h2>
+      <p>Bir kâğıt atölyesinde üretilen ruloların bir bölümü, aynı dönemin üretiminde ara mal olarak kullanılıyor. Dışarıya teslim edilmesi gereken miktar 80 rulodur. Atölye hem müşterinin rulolarını hem üretimde yeniden kullanılan miktarı karşılamak zorunda.</p>
+      <div class="compare-input"><label for="ayar">Üretimin ara girdiye giden payı</label><input type="range" name="ayar" id="ayar" min="0" max="80" step="5" value="20"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Ürün birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Ürün birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Ürün birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Tek sektörlü açık modelde brüt üretim X, nihai talep F ve ara kullanım katsayısı a için X = aX + F yazılır. Sabit bir katsayı ve a’nın birden küçük olması çözümün sonlu ve pozitif kalmasını sağlar.</p><p>Bu bir muhasebe ve senaryo modelidir. Dönem içinde stok birikmediği, fire ve kapasite sınırı olmadığı varsayılır. Bir fabrikanın gerçek verimliliğini belirlemek için teslimat, ara girdi ve stokları ayrı ayrı ölçmek gerekir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"%"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const gross = 80 / (1 - x / 100);
+        return {
+          labels: ["Nihai talep", "Ara kullanım", "Brüt üretim"],
+          values: [80, gross - 80, gross],
+          answer:
+            "Üretim çarpanı " +
+            f(1 / (1 - x / 100)) +
+            ". Ara girdi aynı ürünün iç kullanımına ayrılır.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

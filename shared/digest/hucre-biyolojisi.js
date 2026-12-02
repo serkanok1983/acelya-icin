@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
       "Sayfada sına: Dış ortamın osmolaritesi kaydırıcısını 136'ya getirip Sonuca atla'ya bas: kuram kartı 151,1 fL (150 fL'yi aşar) der ve ölçülen kart \"patladı, t = 15,71 τ\" gösterir. 137'de kuram 150,3 fL'dir ve hücre 21,31 τ'da patlar; 138'de ise hem kuram hem ölçülen kart 149,5 fL der, hücre patlamaz. Eşiğe yaklaştıkça patlama gecikir, çünkü hacim dengeye yaklaştıkça şişme yavaşlar.",
     ],
     result:
-      "Model, alyuvarın yaklaşık 137 mOsm/L'nin, yani kabaca %0,40 NaCl'nin altında patlayacağını öngörür. Gerçek çözeltide iyonlar tam bağımsız davranmadığı için etkin osmolarite biraz daha düşüktür; eşik bu yüzden bir öğretim tahminidir, klinik bir değer değildir.",
+      "Modelde dış ortam seyreldikçe su alyuvara girer ve hacim büyür. Yaklaşık 137 mOsm/L, seçilen hücrenin yüzey alanı ve dayanabileceği hacimle hesaplanan eşiktir. Grafikte bu noktayı, hücrenin artık küre biçiminde erişebildiği en büyük hacimle karşılaştır. Gerçek hücrelerin boyutları ve zar özellikleri farklılık gösterir.",
   },
   misconceptions: [
     {
@@ -253,5 +253,5 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
       note: "Mereschkowski 1905, Margulis 1967; halkasal DNA, 70S ribozom ve ikiye bölünme kanıtları; genlerin çekirdeğe göçü; kamçı önerisinin kabul görmemesi.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

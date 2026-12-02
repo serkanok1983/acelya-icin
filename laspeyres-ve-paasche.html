@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aynı iki fiyat artışını izleyen iki endeks neden ayrı değerler verir?">
+  <title>Fiyat Endekslerinde İki Sepet</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="laspeyres-ve-paasche">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Fiyat Endekslerinde İki Sepet</h1><p>Aynı iki fiyat artışını izleyen iki endeks neden ayrı değerler verir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Birinci ürünün güncel fiyatı</h2>
+      <p>Bir dükkânda ilk dönemde iki ürünün fiyatları 2 ve 4 birimdir. Eski sepet her üründen on tane, güncel sepet ilkinden beş ve ikinciden on beş tane içerir. İkinci ürünün fiyatı sabitken birincinin yeni fiyatı iki sepeti farklı etkiler.</p>
+      <div class="compare-input"><label for="ayar">Birinci ürünün güncel fiyatı</label><input type="range" name="ayar" id="ayar" min="2" max="8" step="1" value="4"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Endeks (baz = 100) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Endeks (baz = 100)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Endeks (baz = 100)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Laspeyres eski miktarları, Paasche güncel miktarları kullanır. Her endekste aynı sepet önce eski, sonra yeni fiyatla değerlenir. Böylece her oranın kendi içindeki miktar bileşimi sabittir.</p><p>İki dönemli bu oyuncak ekonomide ürünlerin niteliği sabit tutulur. Yeni ürünlerin piyasaya girişi, tüketicinin yarar düzeyi ve resmî zincirleme işlemleri ayrıca ele alınmalıdır. Bir fiyat endeksi tek başına refah ölçüsü değildir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const old = 2 * 10 + 4 * 10,
+          today = x * 10 + 4 * 10,
+          repeat = x * 5 + 4 * 15,
+          counter = 2 * 5 + 4 * 15;
+        return {
+          labels: ["Laspeyres", "Paasche"],
+          values: [(100 * today) / old, (100 * repeat) / counter],
+          answer:
+            "Eski sepetin bugünkü maliyeti " + f(today) + ", güncel sepetinki " + f(repeat) + " birim.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

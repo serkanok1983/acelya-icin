@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["periyodik-tablo"] = {
       "Neden bu kadar fark? Bir elektron gidince geride kalan dördü birbirini daha az perdeler ve çekirdeğe daha sıkı bağlanır (1.95'ten 2.125'e çıkan Z<sub>etkin</sub>/n). Bu gevşeme enerjisi iyonlaşmanın bedelini büyük ölçüde geri öder. Tek elektron formülü onu görmez; toplam enerji farkı görür.",
     ],
     result:
-      "Tek elektron modeli 51.74 eV (+256.0 %), toplam enerji farkı 12.93 eV (−11.1 %) verir; ölçülen 14.534 eV'tur. 03 sekmesinde seriyi 2. periyot yapınca ortalama |hata| 247.8 %'ten 11.9 %'e iner. İkisi de aynı kaba katsayılardan çıkar; ders, iyonlaşma enerjisinin tek bir orbitalin değil, iki ayrı atomun enerji farkı olduğudur.",
+      "Azot için tek elektron hesabı 51,74 eV, atomla iyon arasındaki toplam enerji farkı ise 12,93 eV verir. Ölçülen 14,534 eV ile karşılaştırınca ikinci kestirimin de yaklaşık %11 düşük kaldığını görürsün. Bir elektron ayrıldığında geri kalan elektronların enerjileri de değişir. İki hesabın farklı sonuç vermesinin fiziksel nedeni budur.",
   },
   misconceptions: [
     {
@@ -223,5 +223,5 @@ window.ACELYA_DIGEST["periyodik-tablo"] = {
     { title: "OpenStax · University Physics Vol. 3, 8.5 Atomic Spectra and X-rays", url: "https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays", note: "Kα çizgisi, Moseley yasası ve (Z − 1) perdelemesi; lisans fiziği düzeyinde (İngilizce, açık ders kitabı)." },
     { title: "NIST ASD · Ground Levels and Ionization Energies", url: "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html", note: "Sayfadaki iyonlaşma enerjilerinin ve temel hâl elektron dizilimlerinin kaynağı; değerler belirsizlikleriyle birlikte (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

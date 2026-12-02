@@ -126,7 +126,7 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
       "Son stoklar: A = 870 + 22,5 = 892,5 GtC; O = 900 + 13,75 = 913,75 GtC; B = 2 500 + 13,75 = 2 513,75 GtC (tabloda yuvarlanmış).",
     ],
     result:
-      "On yılda 22,5 GtC atmosferde kalır, okyanus ve kara yaklaşık 13,8'er GtC alır; toplam 50 GtC emisyonla uyumludur. Bu bir senaryo hesabıdır, gelecekteki gerçek dağılım veya politika taahhüdü değildir.",
+      "On yılda salınan 50 GtC’nin 22,5 GtC’si atmosferde kalır. Model kalan 27,5 GtC’yi kara ve okyanus arasında eşit paylaştırır. Birer ondalıkla 13,8 ve 13,8 yazıldığında toplam 50,1 görünür. Fark yeni bir karbon kaynağına değil, iki sayının ayrı ayrı yuvarlanmasına karşılık gelir.",
   },
   misconceptions: [
     {
@@ -193,5 +193,5 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
     { title: "NASA Earth Observatory · Carbon Cycle", url: "https://earthobservatory.nasa.gov/features/CarbonCycle", note: "Küresel karbon akılarının öğretim diyagramı ve havuzlar (İngilizce)." },
     { title: "NASA Science · Earth Observatory", url: "https://science.nasa.gov/earth/earth-observatory/", note: "Dünya sistemi gözlemi ve karbon döngüsü bağlamı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

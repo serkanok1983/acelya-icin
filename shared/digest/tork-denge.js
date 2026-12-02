@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["tork-denge"] = {
       "Sayfada denetle: Merdiven sekmesinde Hazır düzen '4'e 1 kuralı: 75°, en üst basamak'. Kartlar 882.9 N, 216.9 N, 353.2 N, 0.246 ve +136.3 N gösterir; sınır tablosunda θ<sub>min</sub> 66.425°, d* = 1.6914 çıkar ve durum satırı kişinin en üst basamağa kadar güvenle çıkabileceğini söyler.",
     ],
     result:
-      "Kuralın açısında en üst basamak bile yalnızca μ<sub>s</sub> ≈ 0.25 ister; 0.40'lık zemin rahatça yeter ve kayma ancak 66.4°'nin altında başlar. Kuralın tam açısında (75.5°, tan θ = √15) gereken katsayı 0.237'ye iner. Merdivenin boyu sonuçta hiç görünmez. Model ihtiyatlıdır: duvarın sürtünme katsayısı μ<sub>w</sub> ise, kayma eşiğinde iki temas birlikte kaydığından tan θ<sub>min</sub>, μ<sub>w</sub>(1 − (m/2 + Md)/(m + M)) kadar küçülür. Kişi tepedeyken bu parantez küçüktür: μ<sub>w</sub> = 0.5 bile sınırı yalnızca 66.4°'den 66.0°'ye indirir.",
+      "75°’de hesaplanan gerekli sürtünme yaklaşık 217 N, model zemininin sağlayabildiği üst sınır yaklaşık 353 N’dur. Bu iki sayıyı eşitlemek, kaymanın modelde başlayacağı 66,4° sınırını verir. Sınır yalnızca durağan, rijit merdiven ve seçilen yüzey katsayısı içindir. Bu ideal hesabı gerçek bir merdivenin güvenlik değerlendirmesi olarak kullanamazsın.",
   },
   misconceptions: [
     {
@@ -259,5 +259,5 @@ window.ACELYA_DIGEST["tork-denge"] = {
       note: "Kulenin sığ temeli, 1990'daki kapanış, 870 tonluk kurşun karşı ağırlık, toprak çekme ve 45 santimetrelik düzeltme (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

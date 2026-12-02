@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kolları tam eşit olmayan terazide kefeleri değiştirmek tek bir tartımdaki yanlılığı nasıl açığa çıkarır?">
+  <title>Terazide Kefeleri Değiştirmek</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="terazi-kollarini-degistirme">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Terazide Kefeleri Değiştirmek</h1><p>Kolları tam eşit olmayan terazide kefeleri değiştirmek tek bir tartımdaki yanlılığı nasıl açığa çıkarır?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="balance">
+      <h2 id="inceleme-baslik">Denge momenti nasıl okunur?</h2>
+      <p>Eğitim düzeneğindeki nesnenin kütlesi 100 g. Terazinin iki kolu arasındaki oranı değiştirebiliyorsun. Nesneyi bir kefeye koyup diğer kefeyi bilinen kütlelerle dengele. Sonra nesneyi öbür tarafa al ve dengeyi yeniden kur.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Kol uzunluğu oranı</label>
+          <output for="ayar" data-setting>1</output>
+          <input id="ayar" type="range" min="0" max="4" step="1" value="2">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Yer değiştirerek bulunan kütle</strong><output class="olcum-readout" for="ayar" data-result>100 g</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Dengeleyen kütle (g) · Nesnenin konumu. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Nesnenin konumu</th><th scope="col">Dengeleyen kütle (g)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "balance", "values": [0.8, 0.9, 1.0, 1.1, 1.25], "unit": "", "resultUnit": "g", "initial": 2, "yunit": "g", "referenceLabel": "Başlangıç ayarında 1"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Denge torklarının eşitliğinden ilk dengeleyen kütle mk, ters yöndeki ise m/k çıkar. İkisini çarptığında kol oranı sadeleşir. Pozitif karekök, nesnenin kütlesini verir. Tek tartımı bu iki yönlü sonuçla karşılaştır.</p><p>Kol oranının iki tartım boyunca değişmediği, boş terazinin dengelendiği ve sürtünmenin ihmal edildiği varsayılır. Kefede yer değiştiren ek ağırlık veya sıfır kayması aynı çarpımsal simetriye uymayabilir.</p></section>
+  </main>
+</body>
+</html>

@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["faz-diyagramlari-ve-hal-degisimleri"] = {
       "Sayfada doğrula: Clausius–Clapeyron bölümünde Su seçiliyken Ortam dış basıncı P sürgüsünü 170 kPa, Buhar basıncı için sıcaklık T sürgüsünü 90 °C yap; kartlar tam olarak 115,34 °C, 388,49 K, +15,34 K, 70,64 kPa (0,7 atm) ve 5,51 kPa/K değerlerini gösterir.",
     ],
     result:
-      "90 °C'de buhar basıncı 70,64 kPa (0,7 atm) olduğu için su henüz kaynamaz; 170 kPa düdüklü tencerede kaynama 115,34 °C'de (388,49 K) başlar ve buhar basıncı eğimi deniz seviyesindeki 3,56 kPa/K değerinden 5,51 kPa/K değerine dikleşir.",
+      "90 °C’de suyun buhar basıncı 70,64 kPa’dır. 170 kPa mutlak basınç altındaki suyun kaynaması için buhar basıncının da 170 kPa’a ulaşması gerekir. Modelde bu eşleşme yaklaşık 115,34 °C’de görülür. Grafiği okurken karşılaştırılan iki basıncın da mutlak basınç olmasına dikkat et.",
   },
   misconceptions: [
     {
@@ -286,5 +286,5 @@ window.ACELYA_DIGEST["faz-diyagramlari-ve-hal-degisimleri"] = {
       note: "Tek bileşenli P–T faz diyagramları, Clapeyron ve Clausius–Clapeyron eğimleri, suyun yoğunluk anomalisi ve yüksek basınç buz polimorfları (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

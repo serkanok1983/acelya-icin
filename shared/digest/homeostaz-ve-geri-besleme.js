@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["homeostaz-ve-geri-besleme"] = {
       "Sayfada dene: Etkileyiciler kapalı düğmesine bas. Newton soğuma süresi 5,852 sa, 12. saatteki değer 29,98 °C olur. Üç etkileyici yeniden açılınca denge 36,66 °C'ye çıkar.",
     ],
     result:
-      "Edilgin denge 28,94 °C, zaman sabiti yaklaşık 5,85 saat, 12. saatte 29,98 °C. Kütleyi iki katına çıkarmak dengeyi değiştirmez, yalnız soğumayı iki kat yavaşlatır.",
+      "Bu edilgin ısı modelinde uzun süreli denge 28,94 °C, 12. saatteki sıcaklık ise yaklaşık 29,98 °C’dir. Eğri hâlâ dengeye yaklaşmaktadır. Diğer büyüklükleri sabit tutup kütleyi artırdığında aynı sıcaklık değişimi için daha fazla enerji gerekir. Dengenin yeri korunur, ona varış yavaşlar. Etkin düzenleme yapan bir bedende ek ısı akışları bulunur.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["homeostaz-ve-geri-besleme"] = {
     { title: "Wikipedia · Homeostasis", url: "https://en.wikipedia.org/wiki/Homeostasis", note: "Claude Bernard'ın iç ortamın düzenlenmesini 1849'da tarif etmesi ve Walter Cannon'un 1926'da terimi önermesi; ayar noktasının enfeksiyonda yeniden ayarlanması (İngilizce)." },
     { title: "R. N. Bergman · Origins and History of the Minimal Model of Glucose Regulation (Frontiers in Endocrinology, 2021)", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7917251/", note: "Modelin kurucusunun anlatımı: Bergman, Ider, Bowden ve Cobelli'nin 1979 makalesi, sık örneklemeli damar içi glukoz testi, S<sub>I</sub> = p₃/p₂ ve glukoz etkinliğinin tanımı (İngilizce, açık erişim)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

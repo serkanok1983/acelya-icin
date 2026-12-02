@@ -83,7 +83,7 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
       "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar.",
       "Tek bir kalabalık planı yıllık yolcu artışını göstermez. Vakit, ölçüm birimi ve başka bir karşılaştırma kaynağı gerekebilir."
     ],
-    "result": "Açıklayıcı kip, görüntü ve sesi tarihsel bir savın çevresinde düzenleyebilir. Kanıt, kaydın neyi ölçtüğü ve çekimle hangi tarihte eşleştirildiğine göre değer kazanır."
+    "result": "Defterden iki yılın aynı dönemlerine ait geçiş sayılarını ve her ikisinde “geçiş”in nasıl sayıldığını isteriz. Tek bir yoğun çekim anı bu karşılaştırmanın yerini tutmaz. Kayıtlar aynı koşulları kapsıyorsa dış sesin artış iddiası sınanabilir."
   },
   "misconceptions": [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
       "note": "Soyut biçimin zaman içindeki değişimine ilişkin koleksiyon kaydı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

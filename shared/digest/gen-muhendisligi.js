@@ -106,7 +106,7 @@ window.ACELYA_DIGEST["gen-muhendisligi"] = {
       "Başlangıç kopya sayısı: N₀ = 1,0 × 10³ / 48,9 ≈ 20,4 kopya, yani yaklaşık 2 × 10¹ kopya.",
       "Denetim: sayfada <em>Başlangıç kopya sayısı</em> kaydırıcısını yarım basamak adımlarla gezdir. 1,0 × 10² kopyada C<sub>q</sub> = 21,52. döngü çıkar; 20 kopya bunun beşte biri olduğu için C<sub>q</sub>'nun yaklaşık log₁₀5 · 3,587 ≈ 2,5 döngü daha geç, yani 24 dolayında olmasını bekleriz. Tutuyor.",
     ],
-    result: "Verim %90,0 ve bilinmeyen örnek yaklaşık 20 kopyayla başlamıştır: altı döngülük bir gecikme, elli kata yakın bir miktar farkı demektir. Birim “kopya”dır; eğim ancak standart eğri üstel evrede ölçüldüyse anlamlıdır.",
+    result: "Verilen eğriyle elde edilen yaklaşık 20 kopya, örnekteki başlangıç miktarına ilişkin bir tahmindir. Böyle bir sayı, örneğin sağlıklı olup olmadığını ya da sayılan DNA’nın biyolojik işlevini tek başına göstermez. Sayısal bulguyu yorumlarken ölçülen büyüklüğü ve ondan çıkarılabilecek iddiayı ayrı yaz.",
   },
   misconceptions: [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["gen-muhendisligi"] = {
     { title: "Jinek M. ve ark., Science 2012 · A programmable dual RNA-guided DNA endonuclease", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6286148/", note: "Kesimin PAM'dan üç baz çifti önce kör uçla olması, NGG uzlaşı dizisi, hedefe bağlanan 20 nükleotitlik bölüm ve tek zincirli kimerik RNA." },
     { title: "Dünya Sağlık Örgütü · Human genome editing: recommendations (12 Temmuz 2021)", url: "https://www.who.int/publications/i/item/9789240030381", note: "Aralık 2018'de kurulan uzman komitesinin dokuz başlıktaki önerileri ve kayıt sistemi önerisi." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

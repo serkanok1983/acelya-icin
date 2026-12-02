@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
   level: "Lise",
   minutes: 30,
   tagline: "Veri türlerini tanı, aynı evrenden farklı yöntemlerle örneklem çek ve dağılımı histogram, ortalama ve ortancayla özetle.",
-  hook: "Otobüs durağında 80 kişiye ulaşabiliyorsun. Hepsi merkezden geliyor. Bu sayı, bütün kentin ulaşım süresini tahmin etmeye yeter mi?",
+  hook: "Merkezdeki bir durakta 80 yolcuyla konuştun. Aynı durakta 800 kişiyle konuşursan kentteki yolculuk süresini daha iyi tahmin eder misin? Yanıtını vermeden önce çeperde oturan birinin örneklemine nasıl girebileceğini düşün.",
   bigIdea: "Örneklemin kimi kapsadığını ve kullandığın özetin dağılımın hangi özelliğini gösterdiğini birlikte düşün.",
   story: [
     "Kurgusal bir kent, ulaşım süresini ölçmek için önce merkezdeki duraklara anketör gönderiyor. Merkezde daha kısa yolculuklar var. İlk ölçüm merkezdeki yolcular için işe yarayabilir. Kentin bütünü hakkında aynı güvenle konuşmak için çeperdeki yolcuların da ölçüme girme şansı olmalı.",
@@ -82,7 +82,7 @@ window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
       "Çeperdeki toplam süre 36 × 32 = 1152 dakika.",
       "Toplam süreyi 120 yolculuğa böl. (1176 + 1152) / 120 = 19,4 dakika.",
     ],
-    result: "Aynı hesabı grup paylarıyla da yapabilirsin. 0,70 × 14 + 0,30 × 32 = 19,4 dakika.",
+    result: "Kent ortalaması 0,70 × 14 + 0,30 × 32 = 19,4 dakikadır. İki grup ortalamasına eşit ağırlık versen 23 dakika bulurdun. Bu sonuç, yolculukların yarısının çeperde olduğunu varsayar. Oysa sayımda 120 yolculuğun yalnızca 36’sı çeperdedir.",
   },
   misconceptions: [
     { myth: "Büyük örneklem temsil gücünü garanti eder.", truth: "Örneklem büyüklüğü değişkenliği azaltabilir. Çeper örnekleme listesinde yoksa kişi sayısını artırmak eksik kapsamı gidermez." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
     { title: "OpenStax · Introductory Statistics 2e", url: "https://openstax.org/details/books/introductory-statistics-2e", note: "Bölüm 1.2–1.3 veri türleri, örnekleme ve frekans. Bölüm 2.2 ve 2.5 histogram ile merkez ölçüleri." },
     { title: "NIST/SEMATECH · Histogram", url: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda33e.htm", note: "Eşit genişlikli aralıklar, göreli frekans ve dağılım biçiminin yorumlanması." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

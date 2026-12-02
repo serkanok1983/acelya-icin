@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["genetik-caprazlama"] = {
       "Belirsizliği tart: 19 olaylık bir sayım Poisson dalgalanmasıyla yaklaşık ±√19 ≈ ±4.4 oynar, yani SE(c) ≈ 0.879/√19 ≈ 0.20. Ölçülen I = 0.12 bu yüzden benzetimin gerçek değeri I = 0 ile uyumludur; sayfanın Çakışma katsayısı kartı da aynı yaklaşık SE'yi, 0.202'yi yazar. Bu kaba SE biraz büyüktür: çift krossing-overlar <span class=hat>r</span>₁ ile <span class=hat>r</span>₂'nin içinde de sayıldığı için hataları kısmen birbirini götürür.",
     ],
     result:
-      "Sıra A–B–C; A–B 10.1 cM, B–C 21.4 cM, haritada A–C 31.5 cM, oysa doğrudan ölçülen A–C rekombinasyonu 0.277. c = 0.88 ± 0.20 ve I = 0.12: 1000 yavruluk bu örneklem girişimi ne kanıtlar ne dışlar.",
+      "Haritadaki sıra A–B–C, iki komşu uzaklık 10,1 ve 21,4 cM’dir. Bu uzaklıklar toplanarak A–C için 31,5 cM bulunur. Yalnız uç işaretlere bakıldığındaysa gözlenen rekombinasyon oranı %27,7’dir. Arada iki değiş tokuş olursa uçların başlangıç düzeni korunabildiği için iki sayı farklıdır.",
   },
   misconceptions: [
     {
@@ -209,5 +209,5 @@ window.ACELYA_DIGEST["genetik-caprazlama"] = {
     { title: "Wikipedia · Genetic linkage", url: "https://en.wikipedia.org/wiki/Genetic_linkage", note: "Bateson, Saunders ve Punnett'in kokulu bezelyesi, çekim ve itme evreleri, harita uzaklığı ve LOD skoru (İngilizce)." },
     { title: "Wikipedia · Haemophilia in European royalty", url: "https://en.wikipedia.org/wiki/Haemophilia_in_European_royalty", note: "Kraliçe Victoria'nın soyağacı, taşıyıcı kızlar ve 2009'da Romanov kalıntılarında bulunan hemofili B mutasyonu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

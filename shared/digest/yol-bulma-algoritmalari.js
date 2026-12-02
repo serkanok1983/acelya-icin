@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["yol-bulma-algoritmalari"] = {
       "(4;1)→(3;1) yönünde bir adım, satır 3 üzerinde sağa on adım, sonra (4;11)'e bir adım git. Bu 12 hücre girişi de normal zemindedir; toplam 12×1=12. Alt sınıra ulaşan bir yol bulundu.",
       "A* başlangıçta g=0 ve h=10 kullanır; bu değer gerçek kalan maliyet 12'yi aşmaz. Sayfada Sonucu göster deyip koordinat listesini ve 12 maliyet kartını bu yapıcı kanıtla karşılaştır.",
     ],
-    result: "12 hem bütün yollar için alt sınır hem de kurduğumuz bir yolun maliyetidir; bu yüzden optimum tam 12'dir. BFS'nin 46'sı yanlış bir toplama değil, farklı bir amacı küçültmenin sonucudur.",
+    result: "Çapraz adımın olmadığı bu haritada doğrudan giden yol 10 kenarda hedefe ulaşır fakat pahalı hücreleri kullanır. Üst veya alt satıra bir adım çıkıp hedef sütununda geri dönmek iki kenar ekler ve maliyeti 12’ye indirir. Daha düşük maliyetli bir yol olamayacağına dair alt sınır da 12 olduğundan bu dolambaç optimumdur.",
   },
   misconceptions: [
     { myth: "BFS bütün haritalarda en ucuz yolu bulur.", truth: "BFS en az kenarlı yolu bulur. Kenar bedelleri eşitse bu en az maliyet demektir; 1/5 haritasında aynı çıkarım geçmez." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["yol-bulma-algoritmalari"] = {
     { title: "UC Berkeley CS188 · Uninformed Search", url: "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html", note: "BFS/FIFO ve en az adım; uniform-cost aramanın maliyet önceliği ve negatif kenar sınırı." },
     { title: "UC Berkeley CS188 · Informed Search", url: "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html", note: "g+h, sezgi ve alt sınırlar. Bu uygulamanın yeniden açmadan çalışma koşulu olan Manhattan tutarlılığı metinde ayrıca türetilir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

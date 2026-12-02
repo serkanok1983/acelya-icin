@@ -80,7 +80,7 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
       "Konuşma dilinde aşinalık ve önceki deneyim gibi kaynakları kaydet.",
       "Söz alma kuralının her hafta nasıl uygulandığını ve hangi istisnaların tekrar ettiğini incele."
     ],
-    "result": "Kültürel kaynakların tanınması ile uygulamanın tekrarı birbirine bağlanabilir ve ayrı kanıtlarla araştırılır."
+    "result": "Önce aynı söz hakkını alan öğrencilerin hangi konuşma tarzlarının öğretmen tarafından tanındığını kaydet. Ardından söz sırasının haftalar içinde nasıl tekrarlandığını izle. Böylece kültürel aşinalığın etkisini ve sınıfın bir kuralı her oturumda nasıl yeniden ürettiğini ayrı kayıtlarla tartışabilirsin."
   },
   "misconceptions": [
     {
@@ -199,5 +199,5 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
       "note": "Yapılaşma teorisinin kitap tanımı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

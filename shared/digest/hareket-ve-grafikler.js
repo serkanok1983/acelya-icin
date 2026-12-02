@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["hareket-ve-grafikler"] = {
       "Sayfada dene: 03 sekmesinde f = 6 Hz seç (kaydırıcı tam sayı adımlı). Kuram kutuları gürültü için 0,00849, kesme için 0,00632 m/s verir; toplam RMS hata 0,0109 m/s ölçülür. 20 Hz'de toplam 0,0285 m/s, yani neredeyse üç kat kötüdür. σ'yı 4 mm yaparsan en iyi f, 4<sup>−1/3</sup> ≈ 0,63 katına, 3,9 Hz'e iner.",
     ],
     result:
-      "Δt* = (σ/K)<sup>1/3</sup> ≈ 0,164 s, yani f* ≈ 6,1 Hz; toplam RMS hız hatası yaklaşık 0,011 m/s. Daha sık örneklemek gürültüyü, daha seyrek örneklemek eğriliği kaçırmayı büyütür; en iyi nokta σ'nın küp köküyle kayar.",
+      "Bu salınım ve konum gürültüsü için en küçük toplam RMS hız hatası yaklaşık 0,011 m/s, örnekler arası süre yaklaşık 0,164 s’dir. Birbirine çok yakın iki konumun farkını alırsan küçük ölçüm hatasını kısa bir süreye bölersin. Örnekleri fazla uzaklaştırırsan bu kez aradaki eğriliği kaçırırsın.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["hareket-ve-grafikler"] = {
     { title: "MacTutor · Nicole Oresme", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Oresme/", note: "Oresme'nin yaşamı, <em>De configurationibus</em>'taki grafikler, Merton teoreminin ilk ispatı ve Clagett'in serbest düşme iddialarına itirazı (İngilizce)." },
     { title: "Wikipedia · Savitzky–Golay filter", url: "https://en.wikipedia.org/wiki/Savitzky%E2%80%93Golay_filter", note: "Yerel polinom uydurmayla düzeltme ve türev; 1964 makalesi, katsayı tabloları ve 1972 düzeltmesi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

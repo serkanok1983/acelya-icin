@@ -142,7 +142,7 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
       "Denetim: en uygun hızda yardımcı pay hava payının iki katı olmalı. Ilımanda hava payı 0,3675 × 8,491²/0,90 = 29,4 N, yardımcı pay 58,9 N; kışın 97,2 N ve 194,4 N. İkisi de tutuyor. Ölçekleme de tutuyor: güç 6 katına çıktı, hız ∛6 = 1,817 katına: 30,57 × 1,817 = 55,55 km/sa.",
     ],
     result:
-      "En uzun menzil hızı ılımanda 30,57 km/sa (79,0 Wh/km, 759 km), kışın 55,55 km/sa (135,5 Wh/km, 443 km); sayfanın taraması aynı hızları bulur. Kışın 90 km/sa hızda menzil 378 km'dir: yavaşlamanın getirisi ılımandaki 458 → 759 km'den 378 → 443 km'ye iner. Isıtma açıkken oyalanmak pahalıdır; hesap yalnız yardımcı gücü sayar, soğuğun bataryaya ve lastiğe etkisini saymaz.",
+      "Modelde en uzun menzil ılıman havada 30,57 km/sa hızla 759 km, ısıtma açıkken 55,55 km/sa hızla 443 km’dir. Kilometre başına tüketimler sırasıyla 79,0 ve 135,5 Wh olur. Daha düşük hızda hava direnci azalır, fakat aynı kilometreyi almak daha uzun sürdüğü için ısıtıcıya daha çok enerji gider. Hesapta kış koşullarını temsil eden değişken ısıtıcının çektiği güçtür.",
   },
   misconceptions: [
     {
@@ -216,5 +216,5 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
     { title: "Wikipedia · Energy density", url: "https://en.wikipedia.org/wiki/Energy_density", note: "Benzin (tabloda yaklaşık 46 MJ/kg; defterdeki 43–44 MJ/kg alt ısıl değer için yaygın kullanılan aralıktır) ile pillerin özgül enerjilerini aynı tabloda karşılaştırır (İngilizce)." },
     { title: "Wikipedia · Lithium-ion battery", url: "https://en.wikipedia.org/wiki/Lithium-ion_battery", note: "Hücre kimyası, icadın kronolojisi (Whittingham, Goodenough, Yoshino, Sony 1991), özgül enerji aralığı ve sabit akım–sabit gerilim şarjı; kaynaklı ayrıntılı madde (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["gen-ifadesi-ve-molekuler-biyoloji"] = {
       "γ<sub>p</sub> = 0.040 /dk: p* = 250 protein'e iner, t<sub>½</sub> ≈ (0.693 + 0.223)/0.040 ≈ 22.9 dk (tam değer 22.8 dk), Fano = 1 + 2.0/0.24 = 9.33. Sayfada 02 sekmesini varsayılanda bırak, sonra γ<sub>p</sub> kaydırıcısını 0.040'a getir: kartlar 250 protein, \"22.8 dk · 22.8 dk\" ve kuram 9.333 der; Gillespie tohum 1'de 8.44 ± 0.65 ölçer (1.4 standart hata, istatistik dalgalanması).",
     ],
     result:
-      "m* = 5.00 mRNA, p* = 500 protein, protein yarı yükselmesi 39.9 dk, Fano 10.09. Hızlı bölünme proteini yarıya indirir ve yanıtı yaklaşık 1.75 kat hızlandırır (39.9 dk yerine 22.8 dk); Fano'yu ise pek değiştirmez (10.09 yerine 9.33).",
+      "Modelin denge ortalamaları hücre başına 5 mRNA ve 500 protein molekülüdür. Ortalama, her hücrede tam bu sayıların bulunacağını söylemez. Aynı ortalamaya sahip iki topluluk hücreden hücreye değişkenlik bakımından ayrılabilir. Bu nedenle sonuçtaki dağılım ile zaman içindeki ortalama eğrisini ayrı oku.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["gen-ifadesi-ve-molekuler-biyoloji"] = {
     { title: "Wikipedia · Synthetic biological circuit", url: "https://en.wikipedia.org/wiki/Synthetic_biological_circuit", note: "2000 yılında Nature'da yayımlanan genetik anahtar ve repressilatör; sentetik gen devrelerinin genel çerçevesi (İngilizce)." },
     { title: "Wikipedia · Repressilator", url: "https://en.wikipedia.org/wiki/Repressilator", note: "Elowitz ve Leibler'in devresi, salınımların hücreler arasında faz kaydırması ve 2016'daki daha düzenli sürüm (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

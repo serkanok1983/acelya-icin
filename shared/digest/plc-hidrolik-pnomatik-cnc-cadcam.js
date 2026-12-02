@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["plc-hidrolik-pnomatik-cnc-cadcam"] = {
       "T = 250 ms: 3 s = 12 tarama, 1 s = 4 tarama; yine tam katlar. Periyot = 7.000 ms + 2 × 250 ms = 7,5 s, fark %+7,14. Bağıl hata 2T/ΣPT'dir: tarama süresi 2,5 katına çıkınca hata da 2,5 katına çıkar.",
     ],
     result:
-      "Gecikme T = 150 ms'de 2.100 ms, T = 70 ms'de 2.030 ms; trafik ışığının periyodu T = 100 ms'de 7,2 s, T = 250 ms'de 7,5 s. Sayfada doğrula: 01 sekmesinde programı seç, önce <strong>Tarama süresi T</strong>'yi ayarla (kaydırıcı programı baştan yükler), sonra S1'i ya da ÇALIŞ'ı aç ve <strong>Çalıştır</strong>'a bas. Kartlar 'T1 (TON): 2.100 ms' ve '2.000 ms · +100 ms (%+5)' yazar. Trafik ışığında en az iki tam çevrim (15 s kadar) bekle: kart önce 'KIRMIZI: 7,1 s (1. periyot, açılıştan)' gösterir, çünkü açılışta T1 beklemeden başlar ve ilk çevrim bir tarama kısa çıkar; ikinci çevrimden sonra 'KIRMIZI: 7,2 s (2. periyot)' ve '7 s · +2 tarama (%+2,86)' okunur. Sonuç, sayfadaki tek görevli ve sabit taramalı modele aittir; gerçek bir PLC'de zamanlayıcının saati taramadan bağımsız akar, çıkışın ancak bir taramada görülmesi ise değişmez.",
+      "İki saniyelik zamanlayıcı 150 ms taramada 2.100 ms, 70 ms taramada 2.030 ms gösterir. İkisinde de ilk kez 2.000 ms’yi geçen tarama okunur. Trafik ışığında ilk çevrimle düzenli tekrarları ayır. 100 ms taramada düzenli çevrim 7,2 s, 250 ms taramada 7,5 s’dir. Gecikmenin büyüklüğü hem tarama aralığına hem programın durum geçişlerine bağlıdır.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["plc-hidrolik-pnomatik-cnc-cadcam"] = {
     { title: "Wikipedia · G-code", url: "https://en.wikipedia.org/wiki/G-code", note: "G-kodunun RS-274 adıyla 1963'te standartlaşması ve ISO 6983; gerçek kontrolcüler arasında ayrıntıların değiştiği notuyla." },
     { title: "Wikipedia · Sketchpad", url: "https://en.wikipedia.org/wiki/Sketchpad", note: "Sutherland'ın 1963 tezi, TX-2 bilgisayarı, kısıt tabanlı çizim ve 1988 Turing Ödülü." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

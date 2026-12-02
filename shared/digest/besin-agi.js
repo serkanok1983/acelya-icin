@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["besin-agi"] = {
       "Ters soruda P₀ = P₃/(ε₀ε₁ε₂) = 60/0,003 = 20.000 kJ m⁻² yıl⁻¹. Verimler sabit tutulduğu için hedefi büyütmenin burada yalnız kaynak ölçeğini büyüttüğünü gör.",
       "Bu değerleri Enerjiyi hesapla sekmesinde deneyebilirsin: P₀ için 12.000 ve 20.000; verimler %20, %15, %10. Son üretimler 36 ve 60 çıkar. Bu enerji hızlarından doğrudan hayvan sayısı veya mevcut biyokütle hesaplanmaz.",
     ],
-    result: "Verilen koşullarda bir hektarda bir yıllık üçüncül tüketici üretimi 360 MJ'dür. P₃ = 60 kJ m⁻² yıl⁻¹ hedefi için aynı modelde P₀ = 20.000 kJ m⁻² yıl⁻¹ gerekir.",
+    result: "Bir hektardaki üçüncül tüketicilerin bir yıllık üretimi yaklaşık 360 MJ’dür. Bir hektarı 10.000 m²’ye böldüğünde bunun metrekare başına 36 kJ olduğunu görürsün. Bu bir yıl boyunca yeni biyokütleye aktarılan enerjidir. Ağdaki hayvanların belirli bir anda taşıdığı enerji ise ayrı bir ölçümdür.",
   },
   misconceptions: [
     { myth: "Besin ağındaki ok, avcıdan avına gider.", truth: "Bu sayfanın okları besin kaynağından onu tüketene gider. Kurbağa → Yılan, yılanın kurbağayı yediğini anlatır. Başka bir diyagramı okurken önce ok geleneğini kontrol et." },
@@ -160,5 +160,5 @@ window.ACELYA_DIGEST["besin-agi"] = {
     { title: "OpenStax Biology 2e · Biogeochemical Cycles", url: "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles", note: "Enerjinin yönlü akışı ile elementlerin biyolojik ve jeolojik yollarla döngüsü arasındaki ayrım." },
     { title: "R. E. Cook · Raymond Lindeman and the Trophic-Dynamic Concept in Ecology (1977)", url: "https://pubmed.ncbi.nlm.nih.gov/17741875/", note: "Science 198:22–26; Lindeman'ın makalesinin ilk reddi ve Hutchinson'ın katkısı üzerine tarihsel araştırmanın PubMed kaydı. Özgün Lindeman makalesi: Ecology 23:399–417 (1942), DOI 10.2307/1930126." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

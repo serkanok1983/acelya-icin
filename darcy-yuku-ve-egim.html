@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darcy Akışında Hidrolik Eğim · Açelya’nın Yeri</title>
+  <meta name="description" content="İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir? Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="darcy-yuku-ve-egim">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Darcy Akışında Hidrolik Eğim</h1><p>İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m³/gün" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Aynı eğimde iki tabaka</h2>
+      <p>Yüz metre aralıklı iki gözlem noktasındaki hidrolik yük farkını değiştir. Akışa dik kesit 10 m², iki zemin için hidrolik iletkenlik sırasıyla 1 ve 4 m/gün. Kesit boyunca tamamen suya doygun bir katman düşün.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Hidrolik yük farkı (m)</label></legend>
+          <output for="girdi">5 m</output>
+          <input aria-label="Hidrolik yük farkı" id="girdi" type="range" min="0" max="10" value="5" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Hidrolik yük farkı (m) boyunca m³/gün cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>K = 1 m/gün</span><span>K = 4 m/gün</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">K = 1 m/gün için 0,5 m³/gün, K = 4 m/gün için 2 m³/gün okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Darcy Akışında Hidrolik Eğim · m³/gün</caption>
+            <thead><tr><th scope="col">Hidrolik yük farkı (m)</th><th scope="col">K = 1 m/gün</th><th scope="col">K = 4 m/gün</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="0.0"><th scope="row">0</th><td>0</td><td>0</td></tr>
+              <tr data-x="1" data-a="0.1" data-b="0.4"><th scope="row">1</th><td>0,1</td><td>0,4</td></tr>
+              <tr data-x="2" data-a="0.2" data-b="0.8"><th scope="row">2</th><td>0,2</td><td>0,8</td></tr>
+              <tr data-x="3" data-a="0.3" data-b="1.2"><th scope="row">3</th><td>0,3</td><td>1,2</td></tr>
+              <tr data-x="4" data-a="0.4" data-b="1.6"><th scope="row">4</th><td>0,4</td><td>1,6</td></tr>
+              <tr data-x="5" data-a="0.5" data-b="2.0"><th scope="row">5</th><td>0,5</td><td>2</td></tr>
+              <tr data-x="6" data-a="0.6" data-b="2.4"><th scope="row">6</th><td>0,6</td><td>2,4</td></tr>
+              <tr data-x="7" data-a="0.7" data-b="2.8"><th scope="row">7</th><td>0,7</td><td>2,8</td></tr>
+              <tr data-x="8" data-a="0.8" data-b="3.2"><th scope="row">8</th><td>0,8</td><td>3,2</td></tr>
+              <tr data-x="9" data-a="0.9" data-b="3.6"><th scope="row">9</th><td>0,9</td><td>3,6</td></tr>
+              <tr data-x="10" data-a="1.0" data-b="4.0"><th scope="row">10</th><td>1</td><td>4</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır. Aynı yük farkı daha uzun bir yolda daha küçük eğim oluşturur.</p><p>Q = K × A × Δh/L. Bu grafikte yüksek yükten alçak yüke giden debinin büyüklüğü verilir.</p><p>Homojen ve doygun tek tabakada kararlı akış kabul ediliyor. Kuyu yakınındaki üç boyutlu akım veya çatlaklı kaya için bu tek kesitli örnek arazi debisini doğrudan vermez.</p></section>
+  </main>
+</body>
+</html>

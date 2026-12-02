@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["elektromanyetik-dalgalar-ve-polarizasyon"] = {
       "Sayfada dene: 03 sekmesinin varsayılan durumu tam bu problemdir; kartlar rs = −0,3098, rp = +0,0960, Rs / Rp = 9,60 % / 0,92 % ve polarizasyon derecesi 82,5 % gösterir.",
     ],
     result:
-      "45°'de cam ışığın yalnız % 5'ini yansıtır, ama yansıyan gücün % 91'i s bileşenidir (9,60/10,52) ve polarizasyon derecesi % 82,5'tir; 56,6°'de derece % 100'e çıkar. Parlamayı polarize süzgeçle kesmenin işe yaraması bu yüzdendir.",
+      "45°’de gelen toplam ışığın yaklaşık %5’i yansır. Yansıyan ışığı kendi içinde saydığında ise gücün yaklaşık %91’i s bileşenindedir. Bu iki yüzdenin paydaları farklıdır. Brewster açısında (56,6°) p bileşeninin yansıması sıfıra iner, dolayısıyla yansıyan ışık bütünüyle s doğrultusunda kutuplanır.",
   },
   misconceptions: [
     {
@@ -198,5 +198,5 @@ window.ACELYA_DIGEST["elektromanyetik-dalgalar-ve-polarizasyon"] = {
     { title: "Wikipedia · Fresnel equations", url: "https://en.wikipedia.org/wiki/Fresnel_equations", note: "s ve p yansıma ve geçirme katsayılarının sınır koşullarından türetilişi, işaret uzlaşmaları, tam iç yansıma ve Fresnel'in 1821 ile Ocak 1823 çalışmaları (İngilizce)." },
     { title: "Wikipedia · Optical rotation", url: "https://en.wikipedia.org/wiki/Optical_rotation", note: "Arago'nun 1811 kuvars ve Biot'nun sıvı gözlemleri, özgül dönme ve şeker polarimetrisi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

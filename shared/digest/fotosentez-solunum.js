@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["fotosentez-solunum"] = {
       "NADH → ½O₂ için ΔE = 0.82 − (−0.32) = 1.14 V ve |ΔG| = 2F·ΔE = 2 × 96485 × 1.14 = 220.0 kJ/mol. ATP'ye geçen: 2.5 × 57 = 142.5 kJ/mol; oranı 142.5 / 220.0 = 64.8 %.",
     ],
     result:
-      "Δp = −211.5 mV, bir mol proton 20.41 kJ taşır, ATP başına en az 2.79 proton gerekir ve 4 proton yeter. P/O 2.5 ve 1.5 ile glikoz başına 32 ATP çıkar; bir NADH'nin elektron enerjisinin 64.8 %'i ATP'ye geçer. 04 sekmesinde Δψ'yi −150 mV, ΔpH'yi 1.00 yaparsan hesap kutusu −211.5 mV, 20.41 kJ/mol, 2.79 ve 64.8 % gösterir. Bu hesap hücre koşulundaki ATP değerini (57 kJ/mol) kullanır; standart −30.5 kJ/mol ile oran çok daha düşük çıkardı.",
+      "Bu enerji hesabında bir mol protonun elektrokimyasal geçişi yaklaşık 20,41 kJ sağlar. Seçilen aktarım oranlarıyla glikoz başına 32 ATP bulunur. Bu değer bütün hücreler için sabit bir sayı değildir. Elektron taşıyıcılarının ve zar boyunca taşınmanın hesaba nasıl katıldığı, aynı glikoz için kurulan enerji bilançosunu değiştirebilir.",
   },
   misconceptions: [
     {
@@ -282,5 +282,5 @@ window.ACELYA_DIGEST["fotosentez-solunum"] = {
       note: "Aşama aşama verim tablosu (30 ya da 32 ATP), eski 3 ve 2 ile yeni 2.5 ve 1.5 P/O değerleri, mekikler, ATP başına 3.67 (omurgalı) ve 4.33 (maya) proton, −2880 kJ/mol. Sayfa bu bölümler için doğruluk uyarısı taşır.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -108,7 +108,7 @@ window.ACELYA_DIGEST["roma-hukuku"] = {
   worked: {
     title: "Teslim edilmeyen at: bir formula davası",
     prompt:
-      "Klasik dönemde Aulus Agerius, Numerius Negidius'tan 2.000 sestertiusa bir at satın alır ve parayı öder; at teslim edilmez. Davayı Roma usulüyle adım adım çöz: hangi hukuk, hangi formula, hangi karar? Sonra aynı olayı bugünkü Türk hukukuyla karşılaştır.",
+      "Klasik Roma’da Aulus Agerius atı satın alıp 2.000 sestertiusu ödüyor, Numerius Negidius atı teslim etmiyor. Alıcının istediği ile formula usulünde yargıcın hükmedebileceği şeyi ayrı yaz. Formuladaki hangi koşul alıcının çıkarının değerlendirilmesini gerektirir? Son olarak dersteki çağdaş satış örneğiyle karşılaştır.",
     steps: [
       "Tarafları adlandır. Aulus Agerius ve Numerius Negidius, Gaius'un formula örneklerindeki takma adlardır: biri agere (dava etmek), öbürü negare (inkâr etmek) fiilinden türer; bizim 'A ile B' dememiz gibi.",
       "Hukuku belirle. Satış (emptio venditio) yalnızca rızayla kurulur; yazılı belge ya da tören gerekmez. Ius gentium kökenlidir ve bir 'iyi niyet' davasıyla (actio empti) korunur: yargıç, tarafların dürüstlük gereği birbirine ne borçlu olduğunu soracaktır.",
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["roma-hukuku"] = {
     { title: "Wikipedia · Corpus Juris Civilis", url: "https://en.wikipedia.org/wiki/Corpus_Juris_Civilis", note: "Codex, Digesta, Institutiones ve Novellae; Tribonianus'un kurulları ve Bologna'daki yeniden keşif (İngilizce)." },
     { title: "Wikipedia · Institutes (Gaius)", url: "https://en.wikipedia.org/wiki/Institutes_of_Gaius", note: "Verona palimpsestinin bulunuşu, kişiler-eşyalar-davalar planı ve bu planın Fransız Medeni Kanunu'na etkisi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

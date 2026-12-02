@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bir Watt Beklemenin Yıllık Karşılığı · Açelya’nın Yeri</title>
+  <meta name="description" content="Bekleme modundaki küçük bir güç farkı yıl sonunda ne kadar enerjiye dönüşür? Enerji, gücün süreyle birikimidir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="bekleme-gucu-ve-yillik-tuketim">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Bir Watt Beklemenin Yıllık Karşılığı</h1><p>Bekleme modundaki küçük bir güç farkı yıl sonunda ne kadar enerjiye dönüşür?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="kWh/yıl" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">On iki saatlik düşük yük</h2>
+      <p>İki aygıt aynı işlevi görüyor, bekleme modunda biri 4 W, diğeri 0,5 W çekiyor. Her gün seçtiğin süre boyunca bu modda kalıyorlar. Yalnız bekleme tüketimini 365 gün boyunca topla.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Günlük bekleme süresi (saat)</label></legend>
+          <output for="girdi">12 saat</output>
+          <input aria-label="Günlük bekleme süresi" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Günlük bekleme süresi (saat) boyunca kWh/yıl cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>4 watt bekleme</span><span>0,5 watt bekleme</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">4 watt bekleme için 17,52 kWh/yıl, 0,5 watt bekleme için 2,19 kWh/yıl okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Bir Watt Beklemenin Yıllık Karşılığı · kWh/yıl</caption>
+            <thead><tr><th scope="col">Günlük bekleme süresi (saat)</th><th scope="col">4 watt bekleme</th><th scope="col">0,5 watt bekleme</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="0.0"><th scope="row">0</th><td>0</td><td>0</td></tr>
+              <tr data-x="6" data-a="8.76" data-b="1.095"><th scope="row">6</th><td>8,76</td><td>1,095</td></tr>
+              <tr data-x="12" data-a="17.52" data-b="2.19"><th scope="row">12</th><td>17,52</td><td>2,19</td></tr>
+              <tr data-x="18" data-a="26.28" data-b="3.285"><th scope="row">18</th><td>26,28</td><td>3,285</td></tr>
+              <tr data-x="24" data-a="35.04" data-b="4.38"><th scope="row">24</th><td>35,04</td><td>4,38</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Enerji, gücün süreyle birikimidir. Watt ile kilovatsaat arasındaki dönüşüm yapıldığında düşük ama uzun süren bir yük görünür hale gelir.</p><p>Yıllık bekleme tüketimi (kWh) = bekleme gücü (W) × günlük saat × 365 / 1000.</p><p>Her gün aynı bekleme süresi ve sabit çekiş varsayılır. Etkin çalışma ve tamamen kapalı kalma tüketimleri bu karşılaştırmaya dahil edilmez.</p></section>
+  </main>
+</body>
+</html>

@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
       "Haritada uₙ = 1,1^(2ⁿ). İlk değerler 1,1; 1,21; 1,4641; 2,14358881. İlk |u| > 2 adımı n = 3'tür. u₀ > 1 olduğundan modelde büyüme sürer; c = 0'ın kritik 0 yörüngesi ise sabit kalır.",
       "t* sürekli Lorenz zamanı, n = 3 ayrık harita adımıdır. Bunları eşit fiziksel süreler gibi karşılaştırma. Ortak 2 sayısı, birinde yalnız seçtiğimiz uzaklık; diğerinde |c| ≤ 2 için kanıtlı kaçış yarıçapıdır.",
     ],
-    result: "Lorenz eksen çözümü t ≈ 0,41198'de 2 uzaklığına ulaşır ve küçülür. Haritanın deneme yörüngesi n = 3'te 2'yi aşar ve büyür. Eşik sayısı değil, denklemin yapısı sonucu belirler.",
+    result: "Lorenz ekseninde uzaklık 6’dan başlayıp t ≈ 0,41198’de 2’ye düşer. Kareleme haritasında 1,1 ile başlayan değer ise üçüncü adımda 2’yi yukarı doğru geçer. Birinci grafikte yatay eksen sürekli zaman, ötekinde tam sayı adımlarıdır. Eşiğin aynı sayı olması iki grafikteki hareketi eşdeğer yapmaz.",
   },
   misconceptions: [
     { myth: "Mandelbrot içindeki bir c için bütün başlangıçlar sınırlı kalır.", truth: "Üyelik kritik başlangıç 0 hakkındadır. c = 0 için 0 sabitken 2, 4, 16,… dizisi kaçar. Sabit c altında sınırlı kalan başlangıçların kümesi, dolu Julia kümesi olarak ayrı incelenir." },
@@ -136,5 +136,5 @@ window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
     { title: "Edward N. Lorenz — Deterministic Nonperiodic Flow (1963)", url: "https://courses.seas.harvard.edu/climate/eli/Courses/EPS281r/Sources/Chaos-and-weather-prediction/3-Lorenz-1963-highlighted.pdf", note: "Özgün makalenin Harvard ders kopyası; s.135, denklemler 25–27 ve orijinde doğrusallaştırma 32. Eksen çözümü bu denklemlerden türetilir." },
     { title: "MIT OCW — Algorithms to Solve Differential Equations", url: "https://ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/52e98a5e6a9335b3553c29a36bd2a3e7_lab7_8_ode.pdf", note: "Slayt 8–12: Euler'in Taylor yaklaşımı ve Runge–Kutta adımları. Buradaki sayılar laboratuvarın kendi hesaplarından gelir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

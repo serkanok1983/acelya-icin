@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapasite Faktörü ve Tam Yük Saati · Açelya’nın Yeri</title>
+  <meta name="description" content="Bir santral günün kaç saatinde çalıştıysa kapasite faktörü o paya mı eşittir? Kapasite faktörü, üretilen enerjinin bütün dönem boyunca anma gücünde üretilebilecek enerjiye oranıdır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="kapasite-faktoru-ve-tam-yuk-saati">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Kapasite Faktörü ve Tam Yük Saati</h1><p>Bir santral günün kaç saatinde çalıştıysa kapasite faktörü o paya mı eşittir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="%" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Yarım günlük iki işletme</h2>
+      <p>Kurulu gücü 2 MW olan iki üretim birimini bir gün izle. İkisini de seçtiğin sayıda saat açık tut. Birincisi çalıştığı saatlerde tam güç, ikincisi bir megavat veriyor. Kalan saatlerde ikisi de üretmiyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Çalışılan süre (saat)</label></legend>
+          <output for="girdi">12 saat</output>
+          <input aria-label="Çalışılan süre" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Çalışılan süre (saat) boyunca % cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Tam güçte çalışan</span><span>Yarım güçte çalışan</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Tam güçte çalışan için 50 %, Yarım güçte çalışan için 25 % okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Kapasite Faktörü ve Tam Yük Saati · %</caption>
+            <thead><tr><th scope="col">Çalışılan süre (saat)</th><th scope="col">Tam güçte çalışan</th><th scope="col">Yarım güçte çalışan</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="0.0"><th scope="row">0</th><td>0</td><td>0</td></tr>
+              <tr data-x="6" data-a="25.0" data-b="12.5"><th scope="row">6</th><td>25</td><td>12,5</td></tr>
+              <tr data-x="12" data-a="50.0" data-b="25.0"><th scope="row">12</th><td>50</td><td>25</td></tr>
+              <tr data-x="18" data-a="75.0" data-b="37.5"><th scope="row">18</th><td>75</td><td>37,5</td></tr>
+              <tr data-x="24" data-a="100.0" data-b="50.0"><th scope="row">24</th><td>100</td><td>50</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Kapasite faktörü, üretilen enerjinin bütün dönem boyunca anma gücünde üretilebilecek enerjiye oranıdır. Çalışma süresi ve o süredeki güç birlikte değerlendirilir.</p><p>Kapasite faktörü (%) = üretim (MWh) / (2 MW × 24 saat) × 100. Üretim için işletmedeki güç ile çalışma saatini çarp.</p><p>Kurulu güç ve çıkış sabit kabul edilir. Bu oran arıza nedenini, kaynağın yeterliliğini veya maliyeti tek başına açıklamaz. Referans dönem tam yirmi dört saattir.</p></section>
+  </main>
+</body>
+</html>

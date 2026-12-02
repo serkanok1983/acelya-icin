@@ -117,16 +117,16 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
   worked: {
     title: "Bir ufukta fosil bulma ve K–Ar kalan kesri",
     prompt:
-      "Tür başına bolluk N = 200, korunma olasılığı p = 0,02. (a) Beklenen bulgu E ve en az bir fosil olasılığı P(≥1) nedir? (b) Alt kül 252 Ma, üst kül 248 Ma; fosil göreli konumu f = 0,45 ise bracket yaşı nedir? (c) Potasyum örneği 252 Ma ise öğretim K–Ar modelinde kalan <sup>40</sup>K kesri nedir (T<sub>½</sub> = 1 248 Ma)?",
+      "Tür başına bolluk N = 200, korunma olasılığı p = 0,02. (a) Beklenen bulgu E ve en az bir fosil olasılığı P(≥1) nedir? (b) Alt kül 252 Ma, üst kül 248 Ma; fosil genç kül düzeyinden eskiye doğru aralığın %45’inde. Sabit birikim hızı varsayarsan yaşı kaç çıkar? (c) Potasyum örneği 252 Ma ise öğretim K–Ar modelinde kalan <sup>40</sup>K kesri nedir (T<sub>½</sub> = 1 248 Ma)?",
     steps: [
       "E = N·p = 200 × 0,02 = 4,00 fosil / ufuk (bağımsız Bernoulli; sayfa aynı değeri okur).",
       "P(≥1) = 1 − (1 − 0,02)<sup>200</sup> = 1 − 0,98<sup>200</sup> ≈ 0,9824 → % 98,2 (bir ondalıkla ekranla uyumlu).",
-      "Bracket yaş: T<sub>genç</sub> + f(T<sub>eski</sub> − T<sub>genç</sub>) = 248 + 0,45 × (252 − 248) = 248 + 1,8 = 249,8 Ma.",
+      "Sabit hızla birikim varsayımında ara yaş T<sub>genç</sub> + f(T<sub>eski</sub> − T<sub>genç</sub>) = 248 + 0,45 × (252 − 248) = 248 + 1,8 = 249,8 Ma.",
       "λ = ln 2 / 1 248 Ma ≈ 5,552×10<sup>−4</sup> /Ma; kalan kesir = e<sup>−λ·252</sup> ≈ 0,8694 → % 86,94 (sayfa yüzde biçiminde aynı okumayı verir).",
       "Laboratuvarda doğrula: örnekleme ve tarihleme bölümlerini açılış değerlerinde bırak; E, P(≥1), yaş 249,8 Ma ve kalan <sup>40</sup>K kartlarını kuram satırlarıyla karşılaştır.",
     ],
     result:
-      "E = 4,00; P(≥1) ≈ % 98,2; bracket yaş 249,8 Ma (248 – 252 Ma aralığında); 252 Ma'da kalan <sup>40</sup>K ≈ % 86,94.",
+      "200 bireye ilişkin model ortalama dört fosil verir. En az bir iz bulma olasılığı yaklaşık %98,2’dir. İki kül düzeyi fosilin yaşını 248 ile 252 milyon yıl arasına yerleştirir. 249,8 milyon yıl, bu aralıkta tabakaların sabit hızla biriktiği varsayımından gelir. Alttaki 252 milyon yıllık düzey için modelde başlangıçtaki potasyum-40’ın yaklaşık %86,94’ü kalır.",
   },
   misconceptions: [
     {
@@ -163,7 +163,7 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
     topics: [
       "Paleobiyoloji ve örnekleme",
       "Biostratigrafi ve GSSP",
-      "Jeokronoloji ve bracket yaş",
+      "Jeokronoloji ve yaş aralığı",
       "Signor–Lipps düzeltmeleri",
       "Kitlesel yok oluş jeolojisi",
     ],
@@ -182,7 +182,7 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
         "(1 − p)^N üstel küçülür; p sabitken N büyüdükçe en az bir bulgu olasılığı hızla 1'e yaklaşır. E = N·p doğrusal artar ama 'hiç bulamama' riski üstel düşer; bu yüzden nadir türler (küçük N) kayıtta çok daha savunmasızdır.",
     },
     {
-      question: "252 Ma ve 248 Ma kül arasında f = 0,45 olan bir fosilin bracket yaşı kaç Ma'dır?",
+      question: "Kül düzeyleri 252 ve 248 milyon yıllık. Sabit birikim hızı varsayılırsa genç düzeyden eskiye doğru aralığın %45’inde yer alan fosil için hangi yaş kestirilir?",
       options: ["250,0 Ma", "249,8 Ma", "251,0 Ma", "248,5 Ma"],
       answer: 1,
       explanation:
@@ -225,9 +225,9 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
       note: "Çizelgede jeolojik katların sınırlarını, sayısal yaşlarını ve sınır için seçilmiş tip kesit işaretlerini inceleyebilirsin (İngilizce).",
     },
     {
-      title: "USGS · Jeolojik zaman ve tarihleme",
-      url: "https://pubs.usgs.gov/gip/geotime/",
-      note: "Göreli sıralama ile radyometrik yaşların birlikte okunması; tortul–magmatik birim ayrımı (İngilizce).",
+      title: "USGS · Kül tabakalarıyla yaş aralığı belirleme",
+      url: "https://pubs.usgs.gov/gip/geotime/chart.html",
+      note: "Kesitte, radyometrik yaşı ölçülen kül yatağı ile yalnızca ondan daha yaşlı ya da genç olduğu söylenebilen tortul tabakaları ayırt edebilirsin.",
     },
     {
       title: "USGS · Radyometrik tarihleme özeti",
@@ -240,5 +240,5 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
       note: "1982 makalesi; son görünüş gecikmesi ve kitlesel yok oluş yorumu (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

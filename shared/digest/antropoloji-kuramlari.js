@@ -78,7 +78,7 @@ window.ACELYA_DIGEST["antropoloji-kuramlari"] = {
       "Aynı gün nesneyi veren ve alan kişilerin açıklamalarını ayrı kaydet.",
       "Araştırmacı yorumunu katılanların sözlerinden ayrı yaz."
     ],
-    "result": "Bir kayıt pratiğin nasıl oluştuğunu, diğeri bugün hangi anlamlarla sürdüğünü incelemeye yardım eder."
+    "result": "Eski avlu kayıtları verme hareketinin ne zaman ve hangi koşullarda ortaya çıktığını sınamaya yarar. Bugün veren ve alan kişilerin sözleri ise aynı hareketin onlara göre ne anlama geldiğini gösterebilir. Üç tekrar bize sıklık hakkında ipucu verir, bu iki sorudan hiçbirini tek başına çözmez."
   },
   "misconceptions": [
     {
@@ -188,5 +188,5 @@ window.ACELYA_DIGEST["antropoloji-kuramlari"] = {
       "note": "Yorumlayıcı etnografinin tarihsel örneği."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -113,7 +113,7 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
       "Sıcaklığı Celsius'a çevir: 254,6 K − 273,15 ≈ −18,6 °C. Kopparapu öğretim bandında a = 1 AU (L = 1) içeride kalır; S/S<sub>⊕</sub> = L/a² = 1."
     ],
     result:
-      "Dünya ölçeği merkezi geçiş: δ ≈ % 0,0084 (83,9 ppm). Aynı gezegenin 365 günlük dairesel yörüngesi yıldızda K ≈ 0,089 m/s salınım üretir. 1 AU'da A = 0,3 ile T<sub>eq</sub> ≈ 254,6 K (−18,6 °C); öğretim yaşanabilir kuşağı içindedir."
+      "Bu geçişte yıldızın parlaklığı yaklaşık milyonda 84 azalır. Yıldızın radyal hızındaki değişimin genliği yaklaşık 0,089 m/s’dir. İki ölçüm farklı özelliklere duyarlıdır. İlki yarıçap oranını, ikincisi yörünge bilgisiyle birlikte kütleyi sınırlar. 255 K’lik denge sıcaklığından gezegenin atmosferini veya yaşama ev sahipliği yapıp yapmadığını çıkaramazsın."
   },
   misconceptions: [
     {
@@ -262,5 +262,5 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
       note: "Mayor, Queloz ve Peebles; 51 Pegasi b keşfinin bağlamı (İngilizce)."
     }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

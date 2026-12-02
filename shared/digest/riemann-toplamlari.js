@@ -137,7 +137,7 @@ window.ACELYA_DIGEST["riemann-toplamlari"] = {
       "Maliyeti karşılaştır: yamuk 379 dilimle 380 fonksiyon değeri, Simpson 10 dilimle 11 değer ister; yaklaşık 35 kat az. Aynı sayıya Richardson'la da varılır: <strong>Hata ve yakınsama hızı</strong>'nda n kutusuna 5 yazınca Richardson kartı (4T<sub>10</sub> − T<sub>5</sub>)/3 = 1.71828278192 gösterir, yanındaki S<sub>10</sub> kartı da aynı sayıyı.",
     ],
     result:
-      "Hata sınırı 476 yamuk dilimi der, gerçekte 379 yeter; Simpson aynı doğruluğu 10 dilimle verir. Sınır en kötü durumu, öncü terim tipik durumu ölçer; aradaki fark, f″'nün aralık boyunca ne kadar değiştiğinden gelir.",
+      "Hata üst sınırı 476 yamuk dilimi önerir, doğrudan hesap bu integralde 379 dilimin yeterli olduğunu gösterir. Simpson kuralıyla 10 dilim yeter. Yöntemlerin maliyetini fonksiyonun hesaplandığı nokta sayısıyla karşılaştır. Eşit bölmeli bu örnekte 379 dilim için 380, 10 dilim için 11 nokta gerekir.",
   },
   misconceptions: [
     {
@@ -226,5 +226,5 @@ window.ACELYA_DIGEST["riemann-toplamlari"] = {
     { title: "Wikipedia · Monte Carlo integration", url: "https://en.wikipedia.org/wiki/Monte_Carlo_integration", note: "Ortalama değer tahmini, σ/√N hata, önem örneklemesi ve tabakalı örnekleme (İngilizce)." },
     { title: "Wikipedia · Buffon's needle problem", url: "https://en.wikipedia.org/wiki/Buffon%27s_needle_problem", note: "Buffon'un 1733'te sorup 1777'de yayımladığı iğne problemi ve Lazzarini'nin 1901 'deneyinin' çözümlemesi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

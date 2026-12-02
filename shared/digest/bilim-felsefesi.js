@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["bilim-felsefesi"] = {
       "Tersini sor: Taban oranı 0,50'ye dönüp P(başarılı | yanlış)'ı 0,50'ye çıkar. Oran 1,9'a düşer, sonuç 0,655 olur: başarı ancak yanlış kuramlarda nadirse güçlü bir kanıttır.",
     ],
     result:
-      "Aynı 19 kat olabilirlik oranıyla sonuç 0,950'den 0,161'e iner: mucize argümanının olasılıkçı okuması, aday kuramların ne kadarının doğru olduğunu bilmeden tamamlanamaz. Howson, Lipton, Magnus ve Callender'ın taban oranı itirazı budur; Worrall ise bu okumanın argümanın biçimini yanlış yakaladığını savunur. Model iki değerli \"doğru / başarılı\" ayrımıyla sadeleştirilmiştir; bu sayıların anlamlı olup olmadığı da tartışmanın parçasıdır.",
+      "Başarı, yaklaşık doğru bir kuram altında 19 kat daha olasıdır. Yine de başarılı bir adayın yaklaşık doğru olma olasılığı başlangıç payı %50 iken %95, %10 iken yaklaşık %68, %1 iken yaklaşık %16 olur. Bu üç sonuç birlikte okunduğunda, gözlenen başarının yanı sıra adayları hangi havuzdan seçtiğimizin de çıkarımı belirlediği görülür.",
   },
   misconceptions: [
     {
@@ -215,5 +215,5 @@ window.ACELYA_DIGEST["bilim-felsefesi"] = {
     { title: "Stanford Encyclopedia of Philosophy · Thomas Kuhn", url: "https://plato.stanford.edu/entries/thomas-kuhn/", note: "Olağan bilim, disiplin matrisi ve örnekler, üç tür ölçüşemezlik, 1977'deki beş değer (İngilizce)." },
     { title: "Stanford Encyclopedia of Philosophy · Scientific Realism", url: "https://plato.stanford.edu/entries/scientific-realism/", note: "Putnam'ın mucize argümanı, Laudan'ın kötümser tümevarımı, yapısal gerçekçilik, varlık gerçekçiliği ve kurucu görgücülük (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

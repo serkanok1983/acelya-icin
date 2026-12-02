@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir sayaç 7'den 8'e geçerken dört işaret birden değişiyor. Aynı sayıları tek bitlik geçişlerle sıralayabilir misin?">
+  <title>Gray Kodunda Komşu Sayaç Durumları</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="gray-kodu">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Gray Kodunda Komşu Sayaç Durumları</h1><p>Bir sayaç 7'den 8'e geçerken dört işaret birden değişiyor. Aynı sayıları tek bitlik geçişlerle sıralayabilir misin?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Geçişten önceki sayaç değeri</h2>
+      <p>Dört kanallı bir döner konum okuyucusu art arda gelen konumları dört bitlik etiketlerle gösteriyor. İlk kodlama olağan ikili sayı sistemi. İkinci kodlama yansıtmalı ikili Gray kodu. Bir konumdan sonrakine geçtiğinde etiketin kaç yerinin değiştiğini karşılaştır.</p>
+      <div class="compare-input"><label for="ayar">Geçişten önceki sayaç değeri</label><input type="range" name="ayar" id="ayar" min="0" max="14" step="1" value="7"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Değişen bit sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Değişen bit sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Değişen bit sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>n sayısının Gray etiketi g(n) = n XOR (n sağa bir bit kaydırılmış) olur. İki etiketi yan yana yazıp farklı konumları say. Komşu Gray etiketleri bir konumda ayrılır; sıradan ikili sayımda elde aktarımı birden çok biti çevirebilir.</p><p>Bir bitlik komşuluk yalnız bu sıralamadaki ardışık konumlar için güvence verir. Okuyucu birden çok konumu atlarsa birden çok bit değişebilir. Gray etiketi olağan ikili değer gibi yorumlanırsa konum numarası karıştırılabilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const bits = (n) => n.toString(2).padStart(4, "0"),
+          gray = (n) => n ^ (n >> 1);
+        const changed = (a, b) =>
+          bits(a ^ b)
+            .split("")
+            .filter((v) => v === "1").length;
+        return {
+          labels: ["İkili sayaçta değişen bit", "Gray kodunda değişen bit"],
+          values: [changed(x, x + 1), changed(gray(x), gray(x + 1))],
+          answer:
+            "Sayaç " +
+            bits(x) +
+            " → " +
+            bits(x + 1) +
+            ". Gray " +
+            bits(gray(x)) +
+            " → " +
+            bits(gray(x + 1)) +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

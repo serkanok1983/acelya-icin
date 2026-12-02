@@ -9,9 +9,19 @@ gözle, açıkla.
 
 Serkan ❤️ Açelya
 
-## İlk sürüm
+## 500 derslik sürüm
 
-Katalogda 341 ders, 100 kayıtlı yanıt atölyesi ve 12 disiplinler arası soru yolu
+Katalogda 18 alanda 500 ders bulunuyor. Her dersin kendi adresi, etkileşimli örneği ve Keşif Defteri var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
+
+159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)
+
+## 341 derslik ilk inceleme
+
+Keşif Defteri’ndeki 1.296 deney ve yorum sorusunda tahminini yazabilir, gözlemi açabilir ve ilk yanıtını kişisel defterinde yeniden bulabilirsin. 341 çözümlü örneği adım adım inceleyebilir veya çözümün tamamını açabilirsin. Kentte yolculuk süreleri, anahtarın el değiştirdiği üç film planı, ritim ve sarkaç için dört etkileşimli şekil var. [İncelenecek örnekler ve 500 derse genişleme planı](docs/341den-500e.md)
+
+## Atölyeler ve öğrenme yolları
+
+Katalogda 100 özel yanıt atölyesi ve 12 disiplinler arası soru yolu
 var. Bir yolda üç atölyeyi izleyebilir, ardından yeni bir vakada hangi kanıtı
 arayacağını kendi sözlerinle yazabilirsin. [Soru yolları](ogrenme-yollari.html#soruyla-baslayan-yollar)
 
@@ -262,6 +272,8 @@ npm run test:atolyeler # ortak atölyelerde kayıt, karşılaştırma ve yeniden
 npm run test:arama   # kavram aramasından atölyeye geçiş ve klavyeyle gezinme
 npm run test:soru-yolu # soru yollarında kayıt, yorum geliştirme ve ilerleme
 npm run test:defter    # ilk yanıt, kanıt, eski kayıtlar, son yorum ve yeniden açma
+npm run test:deney     # deney tahminleri, deftere dönüş, çözüm adımları ve etkileşimli şekiller
+npm run check:kaynak   # OpenStax bölüm adreslerini yayınevinin güncel içindekiler dizininde ara
 npm run test:fractals # dört fraktalın hesap çekirdekleri ve sınır durumları
 npm run test:b2      # Penrose, Barnsley ve üç limit deneyinin matematiksel denetimi
 npm run test:b3      # Lorenz/harita-akış ve Fibonacci/Pascal: bağımsız sayısal ve geometrik denetim

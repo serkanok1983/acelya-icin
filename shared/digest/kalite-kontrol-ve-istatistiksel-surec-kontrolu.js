@@ -76,7 +76,7 @@ window.ACELYA_DIGEST["kalite-kontrol-ve-istatistiksel-surec-kontrolu"] = {
       "Tahmini σ = 0,1/1,128 ≈ 0,0887 mm.",
       "Ortalama 10 mm. Her iki limit için üç σ, yaklaşık 0,266 mm."
     ],
-    "result": "Örnek limitler yaklaşık 9,734 ve 10,266 mm. Üç nokta gerçek bir başlangıç çalışması için yetersiz."
+    "result": "Merkez 10,000 mm, üç standart sapmalık örnek kontrol sınırları yaklaşık 9,734 ve 10,266 mm’dir. Bu sınırlar seçilen üç ölçüm arasındaki hareketten hesaplandı. Parçanın çizimdeki izin verilen ölçülerini öğrenmek için ayrıca tasarım toleransını bilmen gerekir. Üç nokta kararlı bir süreç hakkında güçlü bir başlangıç tahmini sağlamaz."
   },
   "misconceptions": [
     {
@@ -176,5 +176,5 @@ window.ACELYA_DIGEST["kalite-kontrol-ve-istatistiksel-surec-kontrolu"] = {
       "note": "Şartname ve Cpk karşılaştırması."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

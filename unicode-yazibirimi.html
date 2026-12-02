@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir metin alanında tek bir işaret seçtiğin hâlde program neden iki ya da beş birim sayabilir?">
+  <title>Bir Harfi Kaç Birimde Sayarız?</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="unicode-yazibirimi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Bir Harfi Kaç Birimde Sayarız?</h1><p>Bir metin alanında tek bir işaret seçtiğin hâlde program neden iki ya da beş birim sayabilir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Ekranda görünen işaret</h2>
+      <p>Bir müze, ziyaretçinin adını yazdığı yaka kartına uzunluk sınırı koyacak. Bir klavye aksanlı harfi tek kod noktasıyla, öteki harf ve birleşen aksanla gönderiyor. İki ziyaretçi de ekranda aynı harfi görüyor.</p>
+      <div class="compare-input"><label for="ayar">Ekranda görünen işaret</label><select id="ayar" name="ayar"><option value="0" selected>a</option><option value="1">é · tek kod noktası</option><option value="2">e + birleşen aksan</option><option value="3">👩‍💻 · birleşik emoji</option></select> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Sayılan birim · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Sayılan birim"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Sayılan birim"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>UTF-16 bazı kod noktalarını iki kod birimiyle temsil eder. Bir yazıbirim kümesi ise kullanıcıya tek işaret gibi görünen bir diziyi bir araya getirir. Kesme ve imleç hareketi için hangi birimin sayıldığı önemlidir.</p><p>Yazıbirim sınırları Unicode’un bölümleme kurallarına göre bulunur. Ekrandaki tipografik görünüm yazı tipine bağlıdır. Bir kümenin piksel genişliğini, UTF-16 uzunluğundan ya da kod noktası sayısından çıkaramazsın.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"","options":["a","é · tek kod noktası","e + birleşen aksan","👩‍💻 · birleşik emoji"]}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const words = ["a", "é", "e\u0301", "👩‍💻"],
+          word = words[x],
+          counts = [
+            word.length,
+            [...word].length,
+            [...new Intl.Segmenter("tr", { granularity: "grapheme" }).segment(word)].length,
+          ];
+        return {
+          labels: ["UTF-16 kod birimi", "Unicode kod noktası", "Yazıbirim kümesi"],
+          values: counts,
+          answer:
+            "İşaret " +
+            word +
+            " · " +
+            [...word]
+              .map((v) => "U+" + v.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"))
+              .join(" ") +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

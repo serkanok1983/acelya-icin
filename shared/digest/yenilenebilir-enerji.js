@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["yenilenebilir-enerji"] = {
       "Güç eğrisini Weibull yoğunluğuyla tümlemek kapasite faktörünü yüzde 38,6 verir; yıllık üretim 0,386 · 2,5 MW · 8760 sa ≈ 8,46 GWh. Sayfa örneklerden \"38,1 % · 38,6 % · −1,45 %\" ve yıllık üretim için \"8,33 GWh\" gösterir.",
     ],
     result:
-      "8 m/s'de rotordan 2,46 MW geçer, bunun en çok 1,46 MW'ı alınabilir; anma hızı 10,49 m/s'dir. 7 m/s ortalamalı Rayleigh rüzgârında kapasite faktörü yaklaşık yüzde 38,6 ve yıllık üretim yaklaşık 8,5 GWh olur; ortalama hızın küpüyle hesap gücü neredeyse yarı yarıya küçük gösterirdi.",
+      "8 m/s rüzgârda rotor alanından geçen güç 2,46 MW’tır. İdeal Betz sınırı yaklaşık 1,46 MW verir. Yılda 8,5 GWh üretim ise örnekteki rüzgâr dağılımına ve türbinin güç eğrisine dayanır. Denetim için 8,5 GWh’yi 2,5 MW × 8.760 saat ile karşılaştır. Oran yaklaşık %39’dur.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["yenilenebilir-enerji"] = {
     { title: "Wikipedia · Shockley–Queisser limit", url: "https://en.wikipedia.org/wiki/Shockley%E2%80%93Queisser_limit", note: "Tek eklemli hücrenin verim tavanı: Mart 1961 makalesinin 1,1 eV'ta yaklaşık yüzde 30'u, AM 1,5 tayfıyla 1,34 eV'ta yüzde 33,16 ve silisyum için yaklaşık yüzde 32 (İngilizce)." },
     { title: "Wikipedia · Water turbine", url: "https://en.wikipedia.org/wiki/Water_turbine", note: "Francis (1849), Pelton (1879) ve Kaplan (1913 dolayı) türbinlerinin tarihi ve tipik düşü aralıkları: Kaplan 2–70 m, Francis 10–300 m, Pelton 80–1600 m (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

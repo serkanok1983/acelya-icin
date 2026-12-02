@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["tasarim-desenleri"] = {
       "Fark N·M − (N + M) = (N − 1)(M − 1) − 1 olarak yazılabilir. Bridge'in kazandırması için (N − 1)(M − 1) > 1 gerekir. M = 1 ise fark −1'dir: tek platformda Bridge bir sınıf fazla ister (N = 8 için 8'e karşı 9). N = M = 2'de iki sayı eşittir (4 ve 4). Kazanç ancak iki eksen birlikte büyüyünce açılır: N = M = 8'de 64'e karşı 16.",
     ],
     result:
-      "Kalıtım 30, Bridge 11, Abstract Factory 35 somut sınıf ister; yeni platform sırasıyla 6, 1 ve 7 sınıf ekler. Bridge yalnız (N − 1)(M − 1) > 1 iken ve her bileşen ortak ilkel işlemlerle çizilebiliyorsa kazandırır; Abstract Factory sınıf sayısını değil, platform kararının verildiği yer sayısını azaltır (6 → 1). Ortak arayüzler bu sayımların dışındadır.",
+      "Altı bileşen ve beş platformda kalıtım 30, Bridge 11, Abstract Factory 35 somut sınıf gerektirir. Altıncı platform sırasıyla 6, 1 ve 7 sınıf ekler. Bridge’in 1 sınıfla yetinmesi, aynı çizim işlemlerini bütün bileşenlerin paylaşabilmesine bağlıdır. Yeni platform her bileşen için farklı bir işlem gerektirirse sınıf sayısından okunan bu avantajı ayrıca sınamak gerekir.",
   },
   misconceptions: [
     {
@@ -212,5 +212,5 @@ window.ACELYA_DIGEST["tasarim-desenleri"] = {
     { title: "Wikipedia · WikiWikiWeb", url: "https://en.wikipedia.org/wiki/WikiWikiWeb", note: "İlk wiki'nin Portland Pattern Repository için 1995'te kuruluşu." },
     { title: "MDN · EventTarget.addEventListener()", url: "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener", note: "Observer fikrinin tarayıcıdaki biçimi: dinleyici ekleme, once seçeneğiyle tek seferlik dinleyici, olay sırasında eklenen dinleyicinin davranışı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

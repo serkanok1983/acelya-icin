@@ -78,7 +78,7 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
       "B’de 6 ÷ 6 = 1 tahıl maliyeti olduğunu hesapla.",
       "İki oranın arasında, örneğin 0,75 tahıl seç."
     ],
-    "result": "A kendi maliyetinden daha çok tahıl alır. B bir kumaş için kendi üretiminde harcayacağından az tahıl verir."
+    "result": "A bir kumaş yapacağı iki saatte yarım birim tahıl, B ise bir birim tahıl üretirdi. Bir kumaş karşılığında ¾ birim tahıl iki sınırın arasındadır. A kumaşı vererek kendi maliyetinin üzerinde tahıl alır. B de kumaşı kendisi üretirken vazgeçeceğinden daha az tahıl verir."
   },
   "misconceptions": [
     {
@@ -188,5 +188,5 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
       "note": "Üretim ve bölüşüm ayrımı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

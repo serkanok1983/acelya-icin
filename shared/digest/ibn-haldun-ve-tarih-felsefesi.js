@@ -81,7 +81,7 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
       "Aynı dönem için gelir serisini ve gelirle birlikte hareket eden alternatif etkenleri belirle.",
       "Mümkünse baskıyı yaşayıp koalisyonu değişmeyen başka bir limanla karşılaştır."
     ],
-    "result": "Bağların değişmesi ile ekonomik baskı ayrı destekler gerektirir. Olay sırası tek başına kesin neden vermez."
+    "result": "Vergi gelirinin düşmeye başladığı tarihle koalisyondaki değişiklikleri aynı çizelgeye koy. Benzer gelir kaybı yaşayan fakat koalisyonu değişmeyen bir liman bulabilirsen, ekonomik baskının tek başına yeterli bir açıklama olup olmadığını da sınarsın. Olayların sırası, tek başına aralarındaki nedeni göstermez."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
       "note": "Oxford University Press baskısının bibliyografik kaydı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

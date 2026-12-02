@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Her zorluk düzeyinde A ekibinin başarı oranı daha yüksek. Bütün işler aynı sepete konunca B nasıl öne geçebilir?">
+  <title>Simpson Paradoksu ve Grup Bileşimi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="simpson-paradoksu-ve-grup-bilesimi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Simpson Paradoksu ve Grup Bileşimi</h1><p>Her zorluk düzeyinde A ekibinin başarı oranı daha yüksek. Bütün işler aynı sepete konunca B nasıl öne geçebilir?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="simpson">
+      <h2 id="inceleme-baslik">Koşullu oran nasıl okunur?</h2>
+      <p>Kurgusal bir tamir kaydında A kolay işlerin %90’ını, zorların %40’ını bitiriyor. B için aynı oranlar %80 ve %30. B’ye gelen işlerin %80’i kolay. A’nın kolay iş payını değiştirirken dört başarı oranını sabit tut. Çizelgedeki sayıları gerçek bir çalışma sonucu olarak yorumlama.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">A ekibinde kolay işlerin payı</label>
+          <output for="ayar" data-setting>60 %</output>
+          <input id="ayar" type="range" min="0" max="5" step="1" value="3">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Birleşik oran farkı A eksi B</strong><output class="olcum-readout" for="ayar" data-result>0 yüzde puanı</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Başarı oranı (%) · Ekip ve iş düzeyi. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Ekip ve iş düzeyi</th><th scope="col">Başarı oranı (%)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "simpson", "values": [0.0, 20.0, 40.0, 60.0, 80.0, 100.0], "unit": "%", "resultUnit": "yüzde puanı", "initial": 3, "yunit": "%", "referenceLabel": "Başlangıç ayarında 60 %"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her ekibin ortalama başarısını kendi kolay ve zor iş paylarıyla ağırlıklandır. B için 0,8 × 80 + 0,2 × 30 = 70 elde edilir. A’nın içinde kolay işlerin payı azalınca zor grubun daha düşük oranı birleşik sayıda daha fazla ağırlık kazanır.</p><p>Zorluk sınıfı gözlenmeyen başka özellikleri gizleyebilir. Grup oranlarından ekiplere görev dağıtmanın nedensel etkisi tek başına hesaplanamaz. Karşılaştırmayı hangi karar için yaptığını belirt ve ortak ağırlıklar altında sonuçların nasıl değiştiğini denetle.</p></section>
+  </main>
+</body>
+</html>

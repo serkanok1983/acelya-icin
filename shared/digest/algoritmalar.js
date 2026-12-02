@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["algoritmalar"] = {
   tagline:
     "Aynı 32 sayıyı bir yöntem 496, bir başkası 123 karşılaştırmayla sıralar. Bu laboratuvar saniye ölçmez, işlem sayar ve her sayacın yanına kuramın o girdi için söylediği değeri koyar.",
   hook:
-    "1959'da Moskova'da 25 yaşındaki bir İngiliz öğrenci, makine çevirisi için sözcükleri hızla sıralamak zorundaydı. Bulduğu numara altmış küsur yıl sonra hâlâ pek çok dilin hazır sıralama işlevinin çekirdeğinde duruyor. Peki aynı 32 sayıyı sıralamak neden bir yöntemle 496, ötekiyle 123 karşılaştırma ister; ve bir milyar sayı içinde aranan 30 bakışta nasıl bulunur?",
+    "Aynı 32 sayıyı iki ayrı yöntemle sırala. Birinde 496 karşılaştırma sayarken ötekinde çok daha azını görebilirsin. Bir karşılaştırma iki sayının hangi sırada duracağını söylüyorsa yöntemlerden biri bu bilgiyi nasıl daha iyi kullanıyor?",
   bigIdea:
     "Bir algoritmanın kalitesi tek bir girdideki hızı değil, girdi büyüdükçe <strong>işlem sayısının nasıl büyüdüğüdür</strong>: log n, n, n log n, n² ve 2ⁿ arasındaki fark, bilgisayarın hızından çok daha önemlidir.",
   story: [
@@ -122,7 +122,7 @@ window.ACELYA_DIGEST["algoritmalar"] = {
     },
   ],
   worked: {
-    title: "32 eleman, hızlı sıralama: en kötü, beklenen ve olabilecek en iyi",
+    title: "32 anahtarı sıralarken üç farklı karşılaştırma sayısı",
     prompt:
       "Birbirinden farklı 32 anahtar, parçanın son elemanını pivot seçen hızlı sıralamayla sıralanıyor; her bölme, parçadaki öteki elemanları pivotla birer kez karşılaştırır. (a) Girdi zaten sıralıysa kaç karşılaştırma yapılır? (b) Girdi rastgele bir permütasyonsa beklenen karşılaştırma sayısı kaçtır? (c) Karşılaştırarak sıralayan herhangi bir yöntemin en kötü durumu en az kaç karşılaştırmadır? (d) n = 64 olunca bu üç sayı kaç katına çıkar?",
     steps: [
@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["algoritmalar"] = {
       "(d) n = 64: en kötü durum 64·63/2 = 2 016 (4,06 kat); beklenen 2·65·H₆₄ − 256 ≈ 360,71 (2,58 kat); alt sınır ⌈log₂ 64!⌉ = 296 (2,51 kat). Eleman sayısı n kaydırıcısını 64'e çekip üçünü de sayfada görebilirsin: sıralı girdide 2 016 | 2 016, rastgele girdide beklenen 360,71, alt sınır kartında 296.",
     ],
     result:
-      "Sıralı girdide 496, rastgele girdide beklenen 139,86, hiçbir yöntemin en kötü durumda inemeyeceği taban 118 karşılaştırma. n iki katına çıkınca en kötü durum dört katına, beklenen değer ve alt sınır yalnız iki buçuk katına çıkar: n² ile n log n arasındaki fark budur.",
+      "32 anahtarda sıralı girdi 496 karşılaştırma gerektirir. Rastgele sıralı girdilerde ortalama 139,86’dır. 118 ise bir karar ağacının 32! farklı sıralamayı ayırabilmesi için gereken en küçük derinliğe ilişkin alt sınırdır. 64 anahtarda bu üç sayı sırasıyla 2.016, 360,71 ve 296 olur. Tek çalıştırmada sayaç tam sayı gösterir, kesirli değer birçok olası girdinin ortalamasıdır.",
   },
   misconceptions: [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["algoritmalar"] = {
     { title: "Vikipedi · Algoritma", url: "https://tr.wikipedia.org/wiki/Algoritma", note: "Terimin kökeni (el-Harezmî), tarihçe ve temel sınıflandırma, Türkçe." },
     { title: "Wikipedia · Quicksort", url: "https://en.wikipedia.org/wiki/Quicksort", note: "Hoare'nin 1959–1961 öyküsü, Lomuto ve Hoare bölmeleri, en kötü ve ortalama durum analizi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

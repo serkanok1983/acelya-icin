@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["makine-ogrenmesi-derin-ogrenme-llm"] = {
   tagline:
     "Tahmin et, hatayı ölç, her sayıyı eğimin tersine azıcık kaydır. Sayfadaki 17 parametreli ağ da, 2020'de 175 milyar parametreli GPT-3 de böyle eğitildi. Üç sekmede bu adımı kendin atıp kuramla karşılaştırıyorsun.",
   hook:
-    "1958'de New York Times, ABD Donanması'nın, yeni makinesinin 'yürüyeceğini, konuşacağını, göreceğini, yazacağını, kendini çoğaltacağını ve varlığının bilincinde olacağını' umduğunu yazdı. 1960'ta gösterilen makine, 400 fotoselle baktığı 20×20'lik görüntüde iki şekli ayırt etmeyi öğreniyordu; o kadar. Aynı fikrin torunu bugün bu cümleyi senin dilinde yazabiliyor. Değişen fikir değil; sayı, veri ve bir türev hilesi.",
+    "Bir nokta bulutuna doğru çiziyorsun. Eğimi biraz değiştirince noktaların bir kısmına yaklaşıp ötekilerden uzaklaşıyorsun. Hatanın hangi yönde azaldığını ölçerek doğruyu adım adım düzeltebilir misin? Modelin bu sayfada ilk öğrendiği şey iki sayıdır.",
   bigIdea:
     "Bir sinir ağı öğrenmez, <strong>ayarlanır</strong>: tahmin ile hedef arasındaki kaybın her ağırlığa göre türevi hesaplanır ve her ağırlık o eğimin tersine küçük bir adım atar, <em>w ← w − η·∂L/∂w</em>. Bu adımı yeterince çok tekrarlarsan ağ veriye uyar; akıllanıp akıllanmadığı ayrı bir sorudur.",
   story: [
@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["makine-ogrenmesi-derin-ogrenme-llm"] = {
       "Varış noktası: gradyanı sıfırlayan çift normal denklemin çözümüdür. w* = (⟨xy⟩ − ⟨x⟩⟨y⟩) / (⟨x²⟩ − ⟨x⟩²) = (4,3124 − 2,5069) / (2,8842 − 1,3598) = 1,8055 / 1,5244 = 1,1844 ve b* = ⟨y⟩ − w*⟨x⟩ = 2,1498 − 1,3811 = 0,7687. Çizelgenin 'normal denklem ↔ 3.000 adımlık iniş' satırlarında iki sütun da bu sayıları gösterir.",
     ],
     result:
-      "İlk adım (0,068; 2,547); kararlılık eşiği η = 0,2906; binde bire inmek için η = 0,1'de 75, η = 0,25'te 28 adım; varış noktası w = 1,1844, b = 0,7687. Sayfada Tek adım düğmesi, durum satırı ve kuram–ölçüm çizelgesi bu sonuçların her birini ayrı ayrı doğrular. Dört ortalama, 2 × 2'lik bir matris ve bir karekök: bütün inişin kaderi bu kadarının içindedir.",
+      "İlk güncellemede (w; b) yaklaşık (0,068; 2,547), en küçük hatalı doğrunun katsayıları ise (1,1844; 0,7687) olur. Aynı veride η = 0,1 ile uzaklığın binde bire inmesi 75 adım, η = 0,25 ile 28 adım sürer. Öğrenme hızını artırmak bu aralıkta işe yarar. Kararlılık eşiği yaklaşık 0,2906 olduğundan bu gözlemi sınırsızca sürdüremezsin.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["makine-ogrenmesi-derin-ogrenme-llm"] = {
     { title: "MIT OpenCourseWare · 6.036 Introduction to Machine Learning (Fall 2020)", url: "https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/", note: "Denetimli öğrenmeden sinir ağlarına ve pekiştirmeli öğrenmeye uzanan bir lisans dersi (İngilizce)." },
     { title: "Nobel Prize · 2024 Fizik Ödülü özeti", url: "https://www.nobelprize.org/prizes/physics/2024/summary/", note: "Hopfield ve Hinton: yapay sinir ağlarıyla makine öğrenmesinin temelleri; resmi gerekçe ve popüler açıklama (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

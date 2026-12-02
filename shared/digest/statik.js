@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["statik"] = {
       "Düşey denge: Aᵧ+Bᵧ−16−4=0 kN. Aᵧ=20−58/3=2/3 kN≈0,667 kN; yatay dış yük olmadığından Aₓ=0.",
       "Yerine koy: 2/3+58/3−16−4=0 kN; (58/3)×4−160/3−24=0 kN·m. İki düşey tepki de pozitif, dolayısıyla yalnız yukarı temas koşuluyla çelişmez. Bu kontrol gerilme veya sehim hesabı değildir.",
     ],
-    result: "W=16 kN, x_c=10/3 m; Aᵧ=2/3 kN ve Bᵧ=58/3 kN. Sağdaki yükler A tepkisini küçültür; toplam 20 kN yükü mesnetler eşit paylaşmaz.",
+    result: "Yayılı yükün bileşkesi 16 kN ve etkime noktası A’dan 10/3 m uzaktadır. Noktasal yükle birlikte toplam 20 kN olur. Tepkiler A’da 2/3 kN, B’de 58/3 kN’dur. Bileşkeyi yük aralığının tam ortasına koymak toplam kuvveti yine doğru verir, fakat momenti bozar. Büyüyen yayılı yükün merkezi ağır tarafa kayar.",
   },
   misconceptions: [
     { myth: "Toplam kuvveti aynı tutarsam mesnet tepkileri değişmez.", truth: "Etki noktası ve moment de korunmalıdır. Sayfadaki 12 kN düzgün ve üçgen yükler sırasıyla (6; 6) ve (4; 8) kN tepki verir; kuvvet eşitliği tek başına yeterli değildir." },
@@ -151,5 +151,5 @@ window.ACELYA_DIGEST["statik"] = {
     { title: "Engineering Statics · 5.6 Stability and Determinacy", url: "https://engineeringstatics.org/Chapter_05-stability-and-determinacy.html", note: "Mesnet tepkilerinin yönü, geometrik yeterlilik ve statik belirsizlik; sayı denetiminden sonra geometriyi incelemek gerekir." },
     { title: "MIT OCW · Gilbert Strang, Dört Temel Altuzay", url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/", note: "Sütun ve sıfır uzayları, çözülebilirlik. Sayfa 2010 ders arşivindedir; video kayıtlarının 1999 sonbaharında yapıldığını açıkça belirtir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

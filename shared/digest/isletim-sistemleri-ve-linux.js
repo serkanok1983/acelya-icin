@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["isletim-sistemleri-ve-linux"] = {
       "SRTF işlemciyi P1 → P2 → P4 → P1 → P3 diye 4 kez el değiştirtir (FCFS 3 kez). Her değişim 1 birim tutarsa son bitiş 26 + 4 = 30 birime uzar; 30 birimin 4'ü, yani 13,3 %'ü hiçbir sürecin işine yaramaz. Parçalar 1'er birim kaydıkça bitişler 20, 6, 30 ve 12 olur; beklemeler 12, 1, 19, 4, ortalama 36 / 4 = 9,00 birim. Aynı maliyetle FCFS 10,25 birim verir: bu kümede SRTF yine öndedir, ama farkı 2,25'ten 1,25 birime inmiştir.",
     ],
     result:
-      "Maliyetsiz: FCFS ortalama bekleme 8,75, dönüş 15,25, yanıt 8,75 birim; SRTF 6,50, 13,00 ve 4,25 birim. Maliyet 1 birimken SRTF 9,00, FCFS 10,25 birim bekletir. Sayfada sınamak için Ders kitabı dörtlüsü'nü seç, Algoritma'yı SRTF yap, 'Süreç başına ölçümler' tablosundaki bitiş ve bekleme sütunlarını adımlarınla karşılaştır; sonra Bağlam değiştirme maliyeti'ni 1 yap.",
+      "Bağlam değişiminin maliyeti sıfırken ortalama bekleme ilk gelene önce hizmette 8,75, en kısa kalan süre önceliğinde 6,50 birimdir. İkinci yöntemde ortalama ilk yanıt 4,25, tamamlanma süresi 13,00 birimdir. Geçişe bir birim maliyet eklenince beklemeler 10,25 ve 9,00 olur. Zaman çizelgesinde işlem yapılmadan geçen geçiş aralıklarını da sayarsan kazancın neden azaldığını görebilirsin.",
   },
   misconceptions: [
     {
@@ -202,5 +202,5 @@ window.ACELYA_DIGEST["isletim-sistemleri-ve-linux"] = {
     { title: "Wikipedia · Deadlock (computer science)", url: "https://en.wikipedia.org/wiki/Deadlock_(computer_science)", note: "Coffman'ın dört koşulu, önleme ve kaçınma yolları, Banker algoritması (İngilizce)." },
     { title: "MIT OCW · 6.828 Operating System Engineering", url: "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/", note: "İleri düzey: öğrencilerin C ile küçük bir işletim sistemi yazdığı açık ders; ders notları ve laboratuvarlar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

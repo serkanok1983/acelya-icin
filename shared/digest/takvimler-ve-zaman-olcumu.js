@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["takvimler-ve-zaman-olcumu"] = {
       "Sayfada dene: Tarih çevirici sekmesi bu hazırla açılır ve 26 Aralık 1925 · 13 Aralık 1925 · 2 424 511 · Cumartesi · 10 Cemaziyelahir 1344 · 26 Kânunuevvel 1341 · +13 gün gösterir. Sonraki gün düğmesine altı kez bas: 1 Ocak 1926 Cuma, JGN 2 424 517, Rumî okuması \"Kullanımdan kalktı (1926)\".",
     ],
     result:
-      "Kanunun günü JGN 2 424 511, 26 Aralık 1925 Cumartesi'dir (Jülyen 13 Aralık 1925). Belgedeki Hicrî tarih 9 Cemaziyelahir, tablo 10 Cemaziyelahir der; altı gün sonra Rumî yıl sayısı yerini 1926'ya bırakır.",
+      "Rumî 26 Kânunuevvel 1341, Gregoryen 26 Aralık 1925 Cumartesi ve Jülyen 13 Aralık 1925 aynı güne karşılık gelir. Üçünü Jülyen gün numarası 2.424.511 üzerinden karşılaştırabilirsin. Belgedeki 9 Cemaziyelahir ile hesap tablosundaki 10 Cemaziyelahir arasındaki bir günlük farkı raporlarken hangi tarihi belgeden, hangisini dönüşümden aldığını belirt.",
   },
   misconceptions: [
     {
@@ -197,5 +197,5 @@ window.ACELYA_DIGEST["takvimler-ve-zaman-olcumu"] = {
     { title: "Wikipedia · Julian day", url: "https://en.wikipedia.org/wiki/Julian_day", note: "Scaliger'in 1583'teki 7980 yıllık dönemi, adının kökeni, JGN 0'ın Jülyen ve Gregoryen karşılıkları ve dönüşüm formülleri (İngilizce)." },
     { title: "TBMM · 698 sayılı Takvimde tarih mebdeinin tebdili hakkında kanun", url: "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc004/kanuntbmmc004/kanuntbmmc00400698.pdf", note: "Kanunun taranmış metni: beş madde, altındaki Rumî ve Hicrî tarih, Resmî Ceride 2 Ocak 1926, sayı 260." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

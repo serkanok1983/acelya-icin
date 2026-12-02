@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.">
+  <title>Sonlu Evren Düzeltmesi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="sonlu-evren-duzeltmesi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Sonlu Evren Düzeltmesi</h1><p>Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="fpc">
+      <h2 id="inceleme-baslik">Sonlu evren nasıl okunur?</h2>
+      <p>Bir arşivde 100 dosyanın puanlarının evren standart sapması 10. Alt kümeleri eşit olasılıkla seçen bir denetçi okuduğu dosyayı ikinci kez çekemiyor. Diğer çizim her çekişte dosyayı geri koyan bir düzeni gösteriyor. Burada puanların kayıt hatası ayrı tutuluyor.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">İncelenen dosya sayısı</label>
+          <output for="ayar" data-setting>25 dosya</output>
+          <input id="ayar" type="range" min="0" max="8" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Yerine koymadan standart hata</strong><output class="olcum-readout" for="ayar" data-result>1,7408 puan</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Standart hata (puan) · Seçim düzeni. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Seçim düzeni</th><th scope="col">Standart hata (puan)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "fpc", "values": [1.0, 5.0, 10.0, 20.0, 25.0, 50.0, 75.0, 90.0, 100.0], "unit": "dosya", "resultUnit": "puan", "initial": 4, "yunit": "puan", "referenceLabel": "Başlangıç ayarında 25 dosya"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Önce yerine koyarak seçim için 10 / √n hesapla. Yerine koymadan çekişte bu değeri √((100 − n) / 99) ile çarp. Paydada 99 görünmesi, verilen 10 puanlık standart sapmanın yüz dosyanın tamamı üzerinde N paydasıyla tanımlanmasına bağlıdır.</p><p>Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez.</p></section>
+  </main>
+</body>
+</html>

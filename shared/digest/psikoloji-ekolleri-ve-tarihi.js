@@ -73,7 +73,7 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
       "Diğer sürümde ilk iki nota arasındaki aralığı değiştir.",
       "Her iki koşulda aynı dinleyiciye ezgiyi tanıyıp tanımadığını sor."
     ],
-    "result": "Tanıma, aralıklar korunduğunda daha yüksekse örüntünün katkısıyla uyumlu bir bulgu elde edilir."
+    "result": "İlk diziyi ve iki yarım ses yukarı taşınmış diziyi, aralıklarından biri değiştirilmiş üçüncü bir diziyle karşılaştır. Süreyi ve çalgı sesini sabit tut. Okur ilk iki dizide aynı ezgiyi daha sık tanıyorsa sesler arasındaki ilişkinin tanımaya katkısı için bir dayanağın olur."
   },
   "misconceptions": [
     {
@@ -201,5 +201,5 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
       "note": "Davranışçılığın program metni."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

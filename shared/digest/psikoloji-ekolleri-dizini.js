@@ -74,7 +74,7 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
       "Sistemik Psikoloji ve Aile Yaklaşımları bağlantısını aç.",
       "Seçilen örnekte üçüncü kişiye atılan mesajın sırasını izle."
     ],
-    "result": "Üçgen kavramı, üçüncü bir kişinin ilişkide ne zaman ve hangi işlevle yer aldığını sormaya imkân verir."
+    "result": "“Bowen” ve “üçgen” sözcükleri seni Sistemik Psikoloji ve Aile Yaklaşımları dersine götürür. Üçüncü kişiye kimin, hangi mesajdan sonra başvurduğunu işaretle. Üç kişinin adını saymakla üçüncü kişinin iletişimi nasıl değiştirdiğini göstermek farklı kayıtlardır."
   },
   "misconceptions": [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
       "note": "Farklı geleneklerin birincil metinleri."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

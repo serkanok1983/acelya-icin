@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
       "Kitabın başka bir yerde olmasının çelişki çıkarıp çıkarmadığını düşün.",
       "Kitabın masaya bırakılma nedenini ayrıca saptamaya çalış."
     ],
-    "result": "Gerekçe olayı açıklayabilir. Olguyu mantıksal zorunluluğa dönüştürmez."
+    "result": "“Kitabı biraz önce buraya bıraktım” sözü kitabın masada oluşunu açıklayabilir. Aynı kitabı rafa koymuş olmayı düşünmek ise bir çelişki doğurmaz. Bu ayrım, bir olgunun gerekçesini bulmakla karşıtının mantıksal olarak imkânsız olduğunu göstermek arasındadır."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
       "note": "Kamu malı İngilizce çeviri. IV. bölüm."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

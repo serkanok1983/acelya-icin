@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["termokimya-ve-hess-yasasi"] = {
       "Karşılaştır: Ek G'de sıvı metanolün oluşum entalpisi −239,2 kJ/mol'dür, ΔcH° = −393,51 + 2(−285,83) − (−239,2) = −725,97 kJ/mol. Ölçüm +0,06 % farklıdır (0,47 kJ/mol). Δn·RT düzeltmesi (1,239 kJ/mol) bu farkın iki buçuk katından büyüktür: atlanıp ΔU doğrudan ΔH sayılsaydı sonuç −725,20 olur, kaynaktan 0,77 kJ/mol ve ters yönde ayrılırdı.",
     ],
     result:
-      "ΔcU ≈ −725,2 kJ/mol, ΔcH° ≈ −726,4 kJ/mol (kaynak −725,97). Bomba sabit hacimde ΔU ölçer; ΔH'ye geçmek için gaz mollerindeki değişim kadar RT eklenir. Sayfada Süreç menüsünden “Metanol (sıvı) yanması”nı seçip son iki kartı oku.",
+      "Sabit hacimli kalorimetrede ölçülen iç enerji değişimi mol başına yaklaşık −725,2 kJ’dür. Gaz miktarındaki değişimi dikkate alınca entalpi değişimi yaklaşık −726,4 kJ/mol olur. İşaretler, tepkimenin enerji verdiğini gösterir. Kalorimetrenin sıcaklığı yükselirken tepkime için enerji değişiminin negatif olması bu enerji alışverişiyle uyumludur.",
   },
   misconceptions: [
     {
@@ -190,5 +190,5 @@ window.ACELYA_DIGEST["termokimya-ve-hess-yasasi"] = {
     { title: "Wikipedia · Calorimeter", url: "https://en.wikipedia.org/wiki/Calorimeter", note: "Black'in 1761'deki gizli ısı fikri, Lavoisier ve Laplace'ın 1782–83 buz kalorimetresi, kahve fincanı ve benzoik asitle kalibre edilen bomba kalorimetresi (İngilizce)." },
     { title: "NIST Chemistry WebBook", url: "https://webbook.nist.gov/chemistry/", note: "Sayfanın Kirchhoff ve alev hesaplarında kullandığı Shomate ısı sığası katsayıları ve oluşum entalpileri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

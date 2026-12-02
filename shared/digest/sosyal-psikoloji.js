@@ -74,7 +74,7 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
       "B'de 19 + 24 = 43 yardım, 20 + 80 = 100 fırsat.",
       "% 76 − % 43 = 33 yüzde puan."
     ],
-    "result": "Toplamda A 33 yüzde puan önde. Kolay ve zor fırsatlar tek tek ele alındığında B önde."
+    "result": "A’nın toplamı 76/100, B’ninki 43/100’dür. Oysa kolay koşulda B %95’e karşı %90, zor koşulda %30’a karşı %20 ile öndedir. A’nın 100 denemesinin 80’i kolayken B’nin yalnızca 20’si kolaydır. Toplam sıralamayı bu farklı ağırlıklar tersine çevirir."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
       "note": "Rastgele atama ve deney koşulları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

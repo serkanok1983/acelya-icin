@@ -114,7 +114,7 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
       "Yoğunluk artışlarını hesapla ve atölyeden doğrula: ışınım u / u₀ = 1,10⁴ = 1,4641 ≈ 1,46 kat, madde ρ_m / ρ_m0 = 1,10³ = 1,331 ≈ 1,33 kat. Tahmin atölyesindeki iki karşılaştırma düğmesi doğrudan bu d = 428,3 Mpc ve z = 0,10 okumalarını açar."
     ],
     result:
-      "z = 0,10 gökadasında a ≈ 0,9091, Hα = 721,91 nm (+65,63 nm), H₀ = 70 km/(s·Mpc) için uzaklık yaklaşık 428,3 Mpc; ışığın salındığı dönemde ise arka plan sıcaklığı 2,998 K, Wien tepesi 0,967 mm (966,6 µm) ve yoğunluk artışı 1,46 kat · 1,33 kattır."
+      "z = 0,10 iken dalga boylarının hepsi 1,10 katına çıkar. Hα için fark 65,63 nm, daha kısa dalga boylu Ca II K için 39,34 nm’dir. İki çizgide ortak olan mutlak kayma değil, kaymanın başlangıç dalga boyuna oranıdır. Yaklaşık 428 Mpc’lik uzaklık doğrusal Hubble bağıntısına ve seçilen H₀ değerine dayanır."
   },
   misconceptions: [
     {
@@ -263,5 +263,5 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
       note: "James Peebles'ın fiziksel kozmoloji kuramı, arka plan ışıması akustik izleri ve düz gökada dönme eğrileriyle soğuk karanlık madde kanıtları (İngilizce)."
     }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

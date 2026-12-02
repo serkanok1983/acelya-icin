@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
       "%90 eşiği: j. dozdan sonraki kesir 1 − r<sup>j</sup> ≥ 0,9 ⇒ j ≥ ln 0,1/ln 0,4353 = 2,77, yani 3. doz (kesir 0,9175; bu doz t = 12 sa'te, 2,4 t½'de verilir). Sayfanın 03. sekmesinde varsayılan ayarlarla bu sayıların hepsi okuma kartlarında ve tabloda görülür.",
     ],
     result:
-      "k = 0,1386 1/sa, CL = 6,931 L/sa, R = 1,771; C<sub>ss,max</sub> = 10,62 mg/L, C<sub>ss,min</sub> = 4,625 mg/L, C<sub>ss,ort</sub> = 7,213 mg/L; tepe 3. dozda kararlı tepenin %90'ını geçer (0,9175).",
+      "Kurgusal ilacın tek bölmeli modelinde kararlı ortalama derişim 7,213 mg/L, tepe yaklaşık 10,62 mg/L ve dip yaklaşık 4,625 mg/L’dir. Ortalamanın tepe ile dip arasında kaldığını denetle. Eğri iki uç arasında doğrusal ilerlemediği için zaman ortalamasını bu iki sayının aritmetik ortalamasına eşitleyemezsin.",
   },
   misconceptions: [
     {
@@ -272,5 +272,5 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
       note: "Michaelis ile Menten'in 1913'te invertaz üzerine önerdiği hız denklemi.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

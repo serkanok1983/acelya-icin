@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["organik-kimya-ve-izomeri"] = {
       "Tersini sor: p = 0,99 için K = 99, ΔG = RT·ln 99 = 2,478 × 4,595 ≈ 11,4 kJ/mol. Sayfada 04 · Cis–trans ve konformasyon sekmesinde Metil ve cis-1-tert-bütil-4-metil düğmeleriyle ilk iki sonucu oku: 7,6 kJ/mol, 95,55 %, K 21,5; 15,2 kJ/mol, 99,78 %, K 461,6.",
     ],
     result:
-      "Metilsiklohekzan 298 K'de 95,55 % ekvatoryal (K ≈ 21,5); cis-1-tert-bütil-4-metilsiklohekzan 99,78 % tert-bütil ekvatoryal (K ≈ 461,6). 99 % baskınlık için yaklaşık 11,4 kJ/mol yeter.",
+      "298 K’de metilsiklohekzan moleküllerinin yaklaşık %95,55’i ekvatoryal konumdadır. Yaklaşık 100 moleküllük bir topluluğu düşünürsen ortalama 95–96’sını bu konumda beklersin. Tek bir molekül aynı konumda kilitli kalmaz. Verilen yüzde, dengedeki topluluğun dağılımını anlatır.",
   },
   misconceptions: [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["organik-kimya-ve-izomeri"] = {
     { title: "Wikipedia · Cahn–Ingold–Prelog priority rules", url: "https://en.wikipedia.org/wiki/Cahn%E2%80%93Ingold%E2%80%93Prelog_priority_rules", note: "Öncelik kuralları, kopya atomlar, R/S ve E/Z; 1966 \"Specification of Molecular Chirality\" makalesi (İngilizce)." },
     { title: "Wikipedia · Wöhler synthesis", url: "https://en.wikipedia.org/wiki/W%C3%B6hler_synthesis", note: "1828 üre sentezi, kullanılan tepkimeler ve canlılık kuramının \"yıkılışı\" efsanesine yönelik tarihçi eleştirileri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

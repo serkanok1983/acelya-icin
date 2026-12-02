@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geçirimsiz Yüzeyin Akış Payı · Açelya’nın Yeri</title>
+  <meta name="description" content="Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="gecirimsiz-yuzey-ve-akis">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Geçirimsiz Yüzeyin Akış Payı</h1><p>Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="%" data-unit="m³" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">İki yarım alan</h2>
+      <p>Bin metrekarelik bir meydanda 20 mm yağış, toplam 20 m³ su demektir. Kaplı kesimde yağışın 0,9’u çıkışa ulaşıyor. Açık kesimin sıkışmış olduğu ilk durumda katsayı 0,4, bitkili olduğu ikinci durumda 0,2 alınsın.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Kaplı alan oranı (%)</label></legend>
+          <output for="girdi">50 %</output>
+          <input aria-label="Kaplı alan oranı" id="girdi" type="range" min="0" max="10" value="5" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Kaplı alan oranı (%) boyunca m³ cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Açık kesim sıkışmış</span><span>Açık kesim bitkili</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Açık kesim sıkışmış için 13 m³, Açık kesim bitkili için 11 m³ okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Geçirimsiz Yüzeyin Akış Payı · m³</caption>
+            <thead><tr><th scope="col">Kaplı alan oranı (%)</th><th scope="col">Açık kesim sıkışmış</th><th scope="col">Açık kesim bitkili</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="8.0" data-b="4.0"><th scope="row">0</th><td>8</td><td>4</td></tr>
+              <tr data-x="10" data-a="9.0" data-b="5.4"><th scope="row">10</th><td>9</td><td>5,4</td></tr>
+              <tr data-x="20" data-a="10.0" data-b="6.8"><th scope="row">20</th><td>10</td><td>6,8</td></tr>
+              <tr data-x="30" data-a="11.0" data-b="8.2"><th scope="row">30</th><td>11</td><td>8,2</td></tr>
+              <tr data-x="40" data-a="12.0" data-b="9.6"><th scope="row">40</th><td>12</td><td>9,6</td></tr>
+              <tr data-x="50" data-a="13.0" data-b="11.0"><th scope="row">50</th><td>13</td><td>11</td></tr>
+              <tr data-x="60" data-a="14.0" data-b="12.4"><th scope="row">60</th><td>14</td><td>12,4</td></tr>
+              <tr data-x="70" data-a="15.0" data-b="13.8"><th scope="row">70</th><td>15</td><td>13,8</td></tr>
+              <tr data-x="80" data-a="16.0" data-b="15.2"><th scope="row">80</th><td>16</td><td>15,2</td></tr>
+              <tr data-x="90" data-a="17.0" data-b="16.6"><th scope="row">90</th><td>17</td><td>16,6</td></tr>
+              <tr data-x="100" data-a="18.0" data-b="18.0"><th scope="row">100</th><td>18</td><td>18</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar. Açık toprağın da akışa katkısı olabilir.</p><p>V = 20 m³ × [0,9 f + Cₐ(1−f)]. f kaplı alanın toplam alandaki kesridir.</p><p>Katsayılar örnek olay için seçilmiştir. Eğim, toprak nemi ve kaplı kesimlerin su yoluna bağlanma biçimi başka bir olayda değişir. Hesap yalnız hacmi verir, doruk debisini vermez.</p></section>
+  </main>
+</body>
+</html>

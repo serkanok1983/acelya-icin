@@ -77,13 +77,13 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
   ],
   "worked": {
     "title": "Kronolojik anlatı",
-    "prompt": "17.40 · Bakıcı anahtarı masaya bıraktı. 18.00 · Kapı görevlisi anahtarı cebine koydu. 18.20 · Yolcu kutunun boş olduğunu görür. Örneği hangi ayrıntıya dayanarak yorumlayabilirsin?",
+    "prompt": "17.40’ta bakıcı anahtarı masaya bırakıyor. 18.00’de kapı görevlisi anahtarı cebine koyuyor. Yolcu 18.20’de kutunun boş olduğunu görüyor. Sahneleri bu sırayla izleyen seyirci yolcudan önce ne biliyor?",
     "steps": [
-      "İlk ve son planın seyirciye hangi bilgileri verdiğini ayrı ayrı belirle.",
+      "18.00’de görüntüyü durdurduğunu düşün. Anahtarı en son kimin elinde gördün? Yolcu 18.20’de boş kutuya baktığında senin gördüğün bu hareketten haberi var mı?",
       "Olaylar gerçekleşme sırasıyla gösterilir. Seyirci anahtarın yerini yolcudan önce bilir.",
       "Kronolojik olmak anlatının eksiksiz olduğu anlamına gelmez. Geçen yirmi dakikanın önemli bölümleri atlanabilir."
     ],
-    "result": "Kronolojik dizim, bir hareketin sonrakine nasıl koşul sağladığını izlemeyi kolaylaştırır. Yolcunun bilmediği bir şeyi bilmek de gerilim üretebilir."
+    "result": "17.40’ta bakıcının anahtarı bıraktığını, 18.00’de görevlinin aldığını görürüz. Bu yüzden yolcu 18.20’de boş kutuyu bulduğunda onun henüz öğrenmediği bir olayı biz biliyoruz. Aynı sahneyi boş kutuyla başlatmak, bu önbilgiyi bir soruya dönüştürürdü."
   },
   "misconceptions": [
     {
@@ -203,5 +203,5 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
       "note": "Edwin S. Porter’ın 1903 tarihli filminin arşiv kaydı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
       "Ödül yoksa adımın hedefi sıfırdır.",
       "Fark −0,6 olur. Bunun dörtte birini önceki beklentiye ekle."
     ],
-    "result": "0,6 − 0,15 = 0,45."
+    "result": "Ödül gelmeyince tahmin hatası 0 − 0,6 = −0,6 olur. Model bunun dörtte birini eski beklentiye ekler. Yeni beklenti 0,45’tir. Tek bir ödülsüz denemeden sonra beklentinin neden sıfırlanmadığını öğrenme katsayısı açıklar."
   },
   "misconceptions": [
     {
@@ -195,5 +195,5 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
       "note": "Gözlemsel öğrenmenin tarihsel deney tasarımı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

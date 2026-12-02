@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.">
+  <title>Bir Şehirde Üç Ayrı Uzaklık</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="sehir-uzaklik-metrikleri">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Bir Şehirde Üç Ayrı Uzaklık</h1><p>Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Hedefin doğu koordinatı</h2>
+      <p>Düzlemde başlangıcı (0, 0), hedefi (x, 3) işaretle. Bir kurye yalnız dik sokaklardan yürüyebiliyor, bir kuş doğrudan uçuyor, bir oyun taşı ise bir adımda iki koordinatı birden birer birim değiştirebiliyor. Her model kendi yol maliyetini sayıyor.</p>
+      <div class="compare-input"><label for="ayar">Hedefin doğu koordinatı</label><input type="range" name="ayar" id="ayar" min="0" max="8" step="1" value="4"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Uzaklık (birim) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Uzaklık (birim)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Uzaklık (birim)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Manhattan uzaklığı bileşen büyüklüklerinin toplamı, Öklid uzaklığı kareler toplamının karekökü, Çebişev uzaklığı bileşen büyüklüklerinin en büyüğüdür. Sonuncuda çapraz adımın maliyeti yatay adımla aynıdır.</p><p>Gerçek şehirde çıkmaz sokaklar, engeller ve hız farkları bulunabilir. Buradaki bağıntılar boş ve düzenli bir düzlem varsayar. Çapraz geçişe izin vermek tek başına maliyeti tanımlamaz; çaprazın bir adım mı yoksa √2 birim mi sayıldığı da gerekir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        return {
+          labels: ["Manhattan", "Öklid", "Çebişev"],
+          values: [x + 3, Math.hypot(x, 3), Math.max(x, 3)],
+          answer: "Başlangıç (0, 0), hedef (" + x + ", 3). Yatay fark " + x + ", düşey fark 3 birim.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

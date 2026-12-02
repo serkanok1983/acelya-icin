@@ -121,10 +121,10 @@ window.ACELYA_DIGEST["gorsel-sanatlar-ve-kompozisyon"] = {
       "Merkez (320; 240). dₘ = √(128² + 18,2²) ≈ 129,3 px.",
       "Kavşaklar (213,3; 160), (426,7; 160), (213,3; 320), (426,7; 320). En küçük mesafe (426,7; 160)'a: d₃ ≈ √(21,3² + 61,8²) ≈ 65,3 px.",
       "1/dₘ ≈ 0,00773, 1/d₃ ≈ 0,01531. Denge = 0,01531/(0,00773 + 0,01531) ≈ 0,664.",
-      "Sayfada 01 · Üçler kuralı sekmesinde varsayılanı aç: denge skoru, merkeze uzaklık ve en yakın üçler noktası kartları aynı üç değeri göstermelidir.",
+      "Üçler kuralı sekmesinde varsayılan yerleşimi aç. Ağırlık merkeziyle sağ üst kesişim arasındaki mesafeyi önce gözünle kestir, sonra 65,3 piksellik okumayla karşılaştır. Bu uzaklık 129,3 piksellik merkez uzaklığından küçük olduğu için modelin puanı 0,5’in üstündedir.",
     ],
     result:
-      "Centroid (448; 222) px civarında; denge skoru (öğretim) ≈ 0,664. Sağa ağırlıklı yerleşim kavşağa göre merkeze göre daha uzak değildir, ama skor 1'den uzaktır.",
+      "Ağırlık merkezi yaklaşık (448,0; 221,8) pikseldir. En yakın üçler kesişimine 65,3, çerçevenin merkezine 129,3 piksel uzaklıktadır. Dolayısıyla yerleşim sağ üst kesişime daha yakındır. 0,664 puanı bu iki uzaklığın modeldeki karşılaştırmasıdır. Resmin estetik niteliğini tek sayıyla belirlemez.",
   },
   misconceptions: [
     {
@@ -193,5 +193,5 @@ window.ACELYA_DIGEST["gorsel-sanatlar-ve-kompozisyon"] = {
     { title: "Wikipedia · Chiaroscuro", url: "https://en.wikipedia.org/wiki/Chiaroscuro", note: "Işık–gölge geleneğinin genel tarih özeti (İngilizce)." },
     { title: "Project Gutenberg · Ruskin, The Elements of Drawing", url: "https://www.gutenberg.org/ebooks/16500", note: "1857 çizim öğretimi metni; açık erişim, alıntı yapılmadan bağlantı verilir." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

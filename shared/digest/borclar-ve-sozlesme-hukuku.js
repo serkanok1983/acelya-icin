@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["borclar-ve-sozlesme-hukuku"] = {
   worked: {
     title: "Kurgusal olay: yolda kalan kabul ve uygun süre",
     prompt:
-      "Kurgusal olay: A, B'ye süresiz bir satış önerisini 2. gün 10.00'da 1 günlük mektupla gönderiyor. B, 4. gün 08.00'da kabulünü yazıyor; mektup gecikiyor ve 3 günde ulaşıyor. A bir bildirim göndermiyor. Uygun düşünme süresi 24 saat kabul edilirse sözleşme kurulur mu; kurulursa ne zaman kurulur ve hangi andan hüküm doğurur? Sonuç hangi düşünme süresinin altında değişir?",
+      "A bir satış önerisini 2. gün 10.00’da yolluyor. Mektup 3. gün 10.00’da B’ye ulaşıyor. B, kabulünü 4. gün 08.00’da gönderiyor. Bir günlük olağan yolculuk yerine mektup üç günde ulaşıyor. A gecikme bildirimi yapmıyor. Modelde düşünme süresi 24 saatse üç anı çizelgeye koy: kabulün gönderilmesi, olağan koşullarda varması ve gerçekten varması. Sözleşmenin kuruluşu ile hüküm anı bunlardan hangisine bağlı? Hangi düşünme süresinin altında sonuç değişir?",
     steps: [
       "Öneri 2. gün 10.00 + 1 gün = 3. gün 10.00'da ulaşır. Süre konmamış, taraflar hazır değil: m. 5/1 uygulanır. Bağlılık sonu = 3. gün 10.00 + 24 saat düşünme + 1 gün yol = 5. gün 10.00.",
       "Kabul 4. gün 08.00 + 3 gün = 7. gün 08.00'da ulaşır, bağlılık sonundan sonra. Ama zamanında gönderilmiş midir? Önerinin iletim süresiyle yolda olsaydı 5. gün 08.00'da ulaşacaktı; bu, 5. gün 10.00'dan önce. Kabul zamanında gönderilmiş ve geç ulaşmıştır.",
@@ -223,5 +223,5 @@ window.ACELYA_DIGEST["borclar-ve-sozlesme-hukuku"] = {
     { title: "Invitation to treat (Wikipedia)", url: "https://en.wikipedia.org/wiki/Invitation_to_treat", note: "Pharmaceutical Society v Boots (1953) ve Fisher v Bell (1961): İngiliz hukukunda sergilenen mal öneriye davettir." },
     { title: "Efficient breach (Wikipedia)", url: "https://en.wikipedia.org/wiki/Efficient_breach", note: "Birmingham (1970, Rutgers Law Review), Goetz ve Scott (1977, Columbia Law Review), Posner, Fried'in eleştirisi, dava giderleri itirazı. Eksik sözleşmeler için: Incomplete contracts (Grossman–Hart 1986, Hart–Moore 1990, 2016 Nobel)." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["collatz"] = {
       "5 için 16 = 16·1: 5 → 16 → 8 → 4 → 2 → 1, beş adım. Toplam 2 + 2 + 3 + 4 + 5 = 16; tekten teke sıçrama sayısı ise yalnız 5'tir.",
       "Pozitif tam sayı n₀ kutusuna 7 yaz, Dönüşüm sınırı 500 veya daha büyükken Hesapla'ya bas. Toplam 16 adım, ilk iniş 11 adım, tepe 52 (j = 5) okumalarını doğrula. Bu adım sayıları boyutsuz işlem sayılarıdır; Oynat düğmesinin hızıyla değişmez.",
     ],
-    result: "7'nin standart toplam durma süresi 16, ilk iniş süresi 11'dir. Tekten teke beş sıçrama aynı yolu daha kısa yazmanın yoludur; farklı bir standart adım sayısı değildir.",
+    result: "7’den 1’e varmak 16 standart adım sürer. Yol ilk kez 11. adımda başlangıç değerinin altına, 5’e iner. Tek sayıları yan yana yazarken aradaki her ikiye bölmeyi de kendi adımıyla sayarsan aynı iki sonucu bulursun. Bu hesap 7 ile başlayan yolu gösterir. Başka her başlangıcın 1’e varacağı sonucu bu örnekten çıkmaz.",
   },
   misconceptions: [
     { myth: "Çift sayılar küçüldüğüne göre yörünge sonunda mutlaka küçülür.", truth: "Tek adımları büyütür; hangi çiftlik dizisinin ortaya çıkacağı önemlidir. 27, önce 9232'ye yükselir. Bazı adımların azaltıcı olması, bütün yörüngenin 1'e varacağına tek başına gerekçe olmaz." },
@@ -136,5 +136,5 @@ window.ACELYA_DIGEST["collatz"] = {
     { title: "Terence Tao · Collatz yörüngeleri üzerine kısmi sonuç", url: "https://arxiv.org/abs/1909.03562", note: "2019'da sunulan, logaritmik yoğunluk bakımından neredeyse bütün başlangıçlar hakkındaki teorem. 1'e varış veya tüm başlangıçlar için kanıt değildir." },
     { title: "MDN · BigInt", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt", note: "Büyük tam sayı aritmetiği ve Number türüne dönüşümde kesinlik kaybı; laboratuvarın sayı gösteriminin dayanağı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

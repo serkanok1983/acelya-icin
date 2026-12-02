@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["atmosfer-ve-hava"] = {
       "Sayfada dene: Basınç ve yükseklik sekmesi varsayılanda (z = 5 km, T = 288 K) tam bu sayıları gösterir: katmanlı 540,2 hPa, izotermal 559,9 hPa (+3,7 %), kaynama 82,9 °C ve izotermal basınçla 83,8 °C (+0,93 K).",
     ],
     result:
-      "5 km'de basınç deniz düzeyinin %53'ü kadardır (540,2 hPa) ve su 82,9 °C'de kaynar. Makarna bu sıcaklıkta daha geç pişer; düdüklü tencere basıncı yükselterek kaynama noktasını geri getirir.",
+      "Standart atmosferde 5 km yükseklikte basınç yaklaşık 540 hPa’dır. Su bu basınca yaklaşık 82,9 °C’de ulaşan buhar basıncıyla kaynar. Kaynama ölçümü bulunduğun andaki dış basıncı yansıtır. Aynı yükseklikte iki günün hava koşulları farklıysa kaynama sıcaklıkları da biraz farklı olabilir.",
   },
   misconceptions: [
     {
@@ -201,5 +201,5 @@ window.ACELYA_DIGEST["atmosfer-ve-hava"] = {
     { title: "Wikipedia · Coriolis force", url: "https://en.wikipedia.org/wiki/Coriolis_force", note: "Coriolis'in 1835 makalesi, Ferrel'in 1856 dolaşım modeli, Buys Ballot kuralı ve lavabo efsanesi: Shapiro ve Trefethen deneyleri (İngilizce)." },
     { title: "NWS Rapid City · The Black Hills Remarkable Temperature Change of January 22, 1943", url: "https://www.weather.gov/unr/1943-01-22", note: "ABD Ulusal Hava Servisi: Spearfish'teki iki dakikalık 27 derecelik sıçrama ve Black Hills yamaçlarında gidip gelen Arktik cephe (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levha Yerleşiminde Kesim Firesi · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı dikdörtgen parçayı doksan derece çevirmek levhadan alınan parça sayısını ne zaman değiştirir? Kenar ölçüleri tam parça sayısına aşağı yuvarlanır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="levha-kesiminde-fire">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Levha Yerleşiminde Kesim Firesi</h1><p>Aynı dikdörtgen parçayı doksan derece çevirmek levhadan alınan parça sayısını ne zaman değiştirir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="cm" data-unit="parça" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Aynı alanda farklı yerleşim</h2>
+      <p>Yüksekliği 60 cm olan bir levhadan 24 × 18 cm dikdörtgenler kesilecek. Levhanın enini seç. Bir düzende bütün parçaların uzun kenarı yatay, öbüründe düşey. Her düzen kendi içinde paralel satırlardan oluşuyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Levha eni (cm)</label></legend>
+          <output for="girdi">72 cm</output>
+          <input aria-label="Levha eni" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Levha eni (cm) boyunca parça cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Uzun kenar yatay</span><span>Uzun kenar düşey</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Uzun kenar yatay için 9 parça, Uzun kenar düşey için 8 parça okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Levha Yerleşiminde Kesim Firesi · parça</caption>
+            <thead><tr><th scope="col">Levha eni (cm)</th><th scope="col">Uzun kenar yatay</th><th scope="col">Uzun kenar düşey</th></tr></thead>
+            <tbody>
+              <tr data-x="48" data-a="6" data-b="4"><th scope="row">48</th><td>6</td><td>4</td></tr>
+              <tr data-x="60" data-a="6" data-b="6"><th scope="row">60</th><td>6</td><td>6</td></tr>
+              <tr data-x="72" data-a="9" data-b="8"><th scope="row">72</th><td>9</td><td>8</td></tr>
+              <tr data-x="84" data-a="9" data-b="8"><th scope="row">84</th><td>9</td><td>8</td></tr>
+              <tr data-x="96" data-a="12" data-b="10"><th scope="row">96</th><td>12</td><td>10</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Kenar ölçüleri tam parça sayısına aşağı yuvarlanır. İki yön için satır ve sütun sayılarını ayrı çarpmak, yalnız alan bölmesinin sakladığı kenar artıklarını açığa çıkarır.</p><p>Uzun kenar yatayken sayı = ⌊en/24⌋ × ⌊60/18⌋. Düşeyken sayı = ⌊en/18⌋ × ⌊60/24⌋.</p><p>Testere izi ve kusurlar sıfır kabul edilir. Yalnız iki tek yönlü dizilim denenir. Karışık yönlü bir yerleşimin veya farklı kesim planının daha iyi olması mümkündür.</p></section>
+  </main>
+</body>
+</html>

@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
   "level": "Lise–Lisans",
   "minutes": 23,
   "tagline": "Bir cephede alanı, bir ışık kaynağında uzaklığı ve bir bölmede açıklığı değiştirip fiziksel konforu modelleyin.",
-  "hook": "İnce bir pencere, kalın bir duvar ve küçük bir kapı aralığı. Binanın içindeki deneyimimizi bazen en büyük alan, bazen en küçük açıklık belirler.",
+  "hook": "Bir odada pencereyi küçültünce ısı kaybı nasıl değişir? Önce pencerenin ve duvarın birer metrekaresinden geçen ısıyı karşılaştır. Sonra aynı odayı ışık ve ses açısından incele. Bir yüzeyin kapladığı alan her üç soruya da tek başına cevap verir mi?",
   "bigIdea": "Isı, ışık ve ses farklı yollar izler. Her yolun katkısını fiziksel büyüklüğüne uygun ölçmek gerekir.",
   "story": [
     "Bir binanın kabuğu, iç ortamı dışarıdan ayırır. Pencere görüş ve ışık sağlar, aynı zamanda bir ısı yolu açar. Isı kaybını hesaplarken duvar ve pencere alanlarını ayrı ayrı değerlendirmek, aynı toplam alanda farklı cephelerin neden farklı davrandığını gösterir.",
@@ -35,7 +35,7 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
       {
         "title": "Açıklığın alanı",
         "predict": "Aynı cephede daha fazla pencere varsa öğretim modelinde kayıp artar mı?",
-        "do": "Duvarın U değeri 0,35 iken Pencere alanı'nı 0'dan 5 m²'ye çıkarın.",
+        "do": "Duvarın U değerini 0,35 W/(m²·K) olarak bırak. Pencere alanını önce 0 m², sonra 5 m² yap. Her iki durumda pencere ve duvarın güçlerini ayrı oku. Toplam cephe alanı aynı kalırken hangi pay değişti?",
         "observe": "Toplam ısı kaybı 140 W'tan 245 W'a çıkar. Pencerenin payı 140 W.",
         "explain": "Pencere yeni alan eklemiyor. Birim alan başına daha çok kaybeden yol, eski alanın bir kısmını alıyor."
       },
@@ -71,13 +71,13 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
   ],
   "worked": {
     "title": "Pencerenin ve duvarın katkısı",
-    "prompt": "20 m² cephede 5 m² pencere var. ΔT = 20 K, U değerleri pencere için 1,40 ve duvar için 0,35.",
+    "prompt": "İçerisi dışarıdan 20 K daha sıcak. 20 m² cephenin 5 m²’si pencere. Isıl geçirgenlik pencere için 1,40, duvar için 0,35 W/(m²·K). Her iki yüzeyin ısı kaybını hesapla. Cephenin dörtte birini kaplayan pencere toplam kaybın ne kadarına yol açıyor?",
     "steps": [
       "15 m² duvar × 0,35 × 20 K = 105 W.",
       "5 m² pencere × 1,40 × 20 K = 140 W.",
       "İki yol aynı sıcaklık farkında çalışır. Güçler eklenir."
     ],
-    "result": "Toplam 245 W."
+    "result": "Pencere 5 × 1,40 × 20 = 140 W, duvar ise 15 × 0,35 × 20 = 105 W geçirir. Toplam 245 W’tır. Pencere cephenin yalnız dörtte birini kapladığı hâlde ısı geçişinin yaklaşık %57’si oradan olur. Bunun nedeni bir metrekare pencerenin aynı sıcaklık farkında bir metrekare duvarın dört katı güç geçirmesidir."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
       "note": "Logaritmik güç ve şiddet ölçeği."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

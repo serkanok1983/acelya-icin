@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birleşimlerde Çizgisel Isı Köprüsü · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="birlesimlerde-isil-kopru">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Birleşimlerde Çizgisel Isı Köprüsü</h1><p>Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="W" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Yirmi metrelik kenar detayı</h2>
+      <p>İki çizimde de yüzeylerden hesaplanan temel ısı kaybı 120 W. İç ve dış ortam arasında 20 K sıcaklık farkı var. Kenar birleşimlerinin çizgisel ek katsayısı bir detayda 0,20 W/(m·K), diğerinde 0,05 W/(m·K).</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Birleşim uzunluğu (m)</label></legend>
+          <output for="girdi">20 m</output>
+          <input aria-label="Birleşim uzunluğu" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Birleşim uzunluğu (m) boyunca W cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Katsayı 0,20 W/(m·K)</span><span>Katsayı 0,05 W/(m·K)</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Katsayı 0,20 W/(m·K) için 200 W, Katsayı 0,05 W/(m·K) için 140 W okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Birleşimlerde Çizgisel Isı Köprüsü · W</caption>
+            <thead><tr><th scope="col">Birleşim uzunluğu (m)</th><th scope="col">Katsayı 0,20 W/(m·K)</th><th scope="col">Katsayı 0,05 W/(m·K)</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="120.0" data-b="120.0"><th scope="row">0</th><td>120</td><td>120</td></tr>
+              <tr data-x="10" data-a="160.0" data-b="130.0"><th scope="row">10</th><td>160</td><td>130</td></tr>
+              <tr data-x="20" data-a="200.0" data-b="140.0"><th scope="row">20</th><td>200</td><td>140</td></tr>
+              <tr data-x="30" data-a="240.0" data-b="150.0"><th scope="row">30</th><td>240</td><td>150</td></tr>
+              <tr data-x="40" data-a="280.0" data-b="160.0"><th scope="row">40</th><td>280</td><td>160</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar. Aynı alan ve sıcaklık farkı toplam kaybı tek başına belirlemez.</p><p>Toplam kayıp gücü = 120 W + ψ × birleşim uzunluğu × 20 K. ψ çizgisel ek ısı geçiş katsayısıdır.</p><p>Referans yüzey ölçüleri iki detay için aynıdır. Noktasal köprüler, hava kaçışı ve yüzey sıcaklığı dikkate alınmadı. Katsayılar örnek bir karşılaştırma içindir.</p></section>
+  </main>
+</body>
+</html>

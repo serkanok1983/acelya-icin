@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["etimoloji-ve-dil-aileleri"] = {
       "Sayfada dene: 01 sekmesinde varsayılan değerlerle “En az m benzer çift bulma olasılığı” kutusu 0,564 (%56,4) gösterir; m'yi 12'ye çıkarınca 0,0043 (%0,4) olur ve durum satırı önce alıntıların ayıklanması, sonra denkliğin aranması gerektiğini söyler.",
     ],
     result:
-      "P(X ≥ 5) ≈ 0,564: beş benzer çift olağandır. Bu modelde rastlantıyı ancak 12 ve üzeri benzerlik zorlar; yine de sonuç akrabalık değil, yalnız “incelemeye değer” demektir, çünkü alıntılar ve eşit olmayan ses sıklıkları rastlantı payını büyütür.",
+      "Eşit olasılıklı 20 başlangıç ünsüzü varsayımıyla, 100 anlam çiftinde en az beş eşleşme olasılığı %56,4’tür. Bu örnekte %1 eşiğinin altına ilk kez 12 eşleşmede inilir. Akrabalığı araştırırken hangi ses karşılıklarının başka sözcüklerde de düzenli biçimde tekrarlandığını ayrıca incelemek gerekir.",
   },
   misconceptions: [
     {
@@ -210,5 +210,5 @@ window.ACELYA_DIGEST["etimoloji-ve-dil-aileleri"] = {
     { title: "Wikipedia · Altaic languages", url: "https://en.wikipedia.org/wiki/Altaic_languages", note: "Strahlenberg 1730'dan Ramstedt, Clauson, Doerfer, Starostin ve Robbeets 2021'e Altay ve Transavrasya önerileri ile bugünkü görüş dağılımı (İngilizce)." },
     { title: "Wikipedia · Sun Language Theory", url: "https://en.wikipedia.org/wiki/Sun_Language_Theory", note: "Güneş Dil Teorisi'nin 1935–1936'da gelişimi, 1936 kurultayı ve yabancı bilginlerin itirazı, alıntılara etkisi, 1938 sonrası gerilemesi; Lewis'in kitabından aktarımlar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

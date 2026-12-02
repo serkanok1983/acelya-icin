@@ -127,7 +127,7 @@ window.ACELYA_DIGEST["asit-baz-titrasyonu"] = {
       "Karşılaştır: 0.100 M asetik asitte aynı noktada h = 1.8 × 10⁻⁵ M, [Na⁺] = 0.033 M; ihmal binde birin altındadır ve HH ile tam çözüm aynı pH'ı verir. Kısayolun ölçütü: h ≪ [Na⁺].",
     ],
     result:
-      "pH = 3.73; HH 3.19 der, 0.54 birim aşağıda. Sekme 02'de Seyreltik HF (0.001 M) hazırı ve Sonuna kadar ekle ile aynı sayıyı okursun: yarı yolda '3.73 (V = 12.50 mL)', tablodaki pKₐ farkı +0.54.",
+      "Bu seyreltik HF çözeltisinde yarı eşdeğerlik hacmi 12,50 mL’dir. Yük ve kütle dengesi pH’ı 3,73 verir. Doğrudan pKₐ değerini kullanmak 3,19 sonucunu doğurur. Yarı hacim, başlangıçtaki asidin yarısına karşılık gelen miktarda baz eklediğini söyler. Çözeltide kalan iki türün derişimlerinin tam eşit olduğunu tek başına göstermez.",
   },
   misconceptions: [
     {
@@ -284,5 +284,5 @@ window.ACELYA_DIGEST["asit-baz-titrasyonu"] = {
       note: "İngilizce; Sørensen'in 1909 gösterimi ve 1924 düzeltmesi, 'p' harfinin tartışmalı anlamı, Beckman'ın 1934 elektronik pH ölçeri.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

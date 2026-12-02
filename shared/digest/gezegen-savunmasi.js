@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
       "Ekranda 1 τ bir saniyede aktığı için oyun, Dünya ölçeğinde gerçeğin yaklaşık 800 katı hızla oynar: 97 dakikalık tur 7.2 saniyede biter.",
     ],
     result:
-      "Dünya ölçeğinde 1 τ ≈ 805.5 s ve 1 R/τ ≈ 7.91 km/s. Sayfadaki namlu 637 km yükseklikte bir fırlatma noktasıdır: dairesel hız 7.54 km/s, periyot 97.3 dakika, kaçış hızı 10.67 km/s. Aynı formül Sputnik'in 96.2 dakikalık turunu 0.1 dakika farkla verir.",
+      "Zaman birimi τ Dünya ölçeğinde yaklaşık 805,5 saniye, uzunluk birimi R ise 6.371 kilometredir. Ekranda geçen 7,2 model zaman birimi bu nedenle yaklaşık 97 Dünya dakikasına karşılık gelir. Periyodu gözlemle karşılaştırırken önce iki sürenin de aynı birimde yazıldığını kontrol et.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
     { title: "NASA · DART Mission Impact Changed Asteroid's Motion in Space", url: "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/", note: "11 Ekim 2022 tarihli duyuru: 11 saat 55 dakikadan 11 saat 23 dakikaya, ±2 dakika; 73 saniyelik başarı eşiği (İngilizce)." },
     { title: "Wikipedia · Newton's cannonball", url: "https://en.wikipedia.org/wiki/Newton%27s_cannonball", note: "Düşünce deneyinin 1728 tarihli kaynağı, özgün çizim ve Voyager Altın Plağı'ndaki yeri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

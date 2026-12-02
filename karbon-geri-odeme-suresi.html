@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bir İyileştirmenin Karbon Geri Ödeme Süresi · Açelya’nın Yeri</title>
+  <meta name="description" content="İyileştirme başta ek salıma yol açıyorsa birikimli iklim etkisi ne zaman düşer? Geri ödeme anında başlangıçtaki ek salım, işletmede o güne kadar biriken tasarrufa eşit olur.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="karbon-geri-odeme-suresi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Bir İyileştirmenin Karbon Geri Ödeme Süresi</h1><p>İyileştirme başta ek salıma yol açıyorsa birikimli iklim etkisi ne zaman düşer?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="yıl" data-unit="kg CO₂e" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Kesişmedeki iki hesap</h2>
+      <p>İki bina seçeneği aynı hizmeti veriyor. Mevcut düzende yıllık işletme salımı 100 kg CO₂e. Ek iyileştirme başlangıçta 120 kg CO₂e gerektiriyor ama işletme salımını yılda 70 kg CO₂e düzeyine indiriyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">İşletmede geçen süre (yıl)</label></legend>
+          <output for="girdi">4 yıl</output>
+          <input aria-label="İşletmede geçen süre" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>İşletmede geçen süre (yıl) boyunca kg CO₂e cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Mevcut düzen</span><span>Başlangıçta iyileştirme</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Mevcut düzen için 400 kg CO₂e, Başlangıçta iyileştirme için 400 kg CO₂e okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Bir İyileştirmenin Karbon Geri Ödeme Süresi · kg CO₂e</caption>
+            <thead><tr><th scope="col">İşletmede geçen süre (yıl)</th><th scope="col">Mevcut düzen</th><th scope="col">Başlangıçta iyileştirme</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="120.0"><th scope="row">0</th><td>0</td><td>120</td></tr>
+              <tr data-x="2" data-a="200.0" data-b="260.0"><th scope="row">2</th><td>200</td><td>260</td></tr>
+              <tr data-x="4" data-a="400.0" data-b="400.0"><th scope="row">4</th><td>400</td><td>400</td></tr>
+              <tr data-x="6" data-a="600.0" data-b="540.0"><th scope="row">6</th><td>600</td><td>540</td></tr>
+              <tr data-x="8" data-a="800.0" data-b="680.0"><th scope="row">8</th><td>800</td><td>680</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Geri ödeme anında başlangıçtaki ek salım, işletmede o güne kadar biriken tasarrufa eşit olur. Eşitlikten sonraki yorum seçilen inceleme süresine bağlıdır.</p><p>Mevcut birikim = 100 × yıl. İyileştirme birikimi = 120 + 70 × yıl. Eşitlik yılı = 120 / (100 − 70).</p><p>Bu örnekte yıllık salımlar sabit, ortak geçmiş salımlar dışarıda ve bakım etkileri eşittir. Gerçek şebeke bileşimi, malzeme ömrü ve değişen kullanım geri ödeme anını kaydırabilir.</p></section>
+  </main>
+</body>
+</html>

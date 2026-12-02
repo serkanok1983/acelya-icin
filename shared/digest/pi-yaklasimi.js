@@ -135,7 +135,7 @@ window.ACELYA_DIGEST["pi-yaklasimi"] = {
       "Bedelleri yan yana koy: isabet yöntemi 4·10⁷ nokta ister ve yine de yirmi koşudan birinde hedefi ıskalar; Leibniz 2000 terimle hedefi garanti eder; Arşimet'in zinciri beş, Snell–Huygens iki ikilemeyle hedefi geçer; Machin üç adımda (+2.84·10⁻⁵), Chudnovsky tek terimde (13.2 basamak) çok öteye gider.",
     ],
     result:
-      "Üç ondalık için isabet yöntemi yaklaşık 4.1·10⁷ nokta (%95 güvenle; ortalama değer yöntemiyle 1.2·10⁷), Leibniz 2000 terim, Arşimet'in zinciri 192 kenar, Snell–Huygens 24 kenar ister. Yakınsama hızı kaba kuvvetten çok daha önemlidir.",
+      "Aynı hata hedefinde isabet yöntemi yaklaşık 41 milyon, ortalama değer yöntemi yaklaşık 12 milyon rastgele nokta gerektirir. Bu sayılar %95’lik istatistiksel kestirimlerdir. Çokgen hesabında Arşimet yöntemiyle 192, Snell–Huygens ile 24 kenar yeter. Rastgele yöntemde tohumu değiştirmek sonucu değiştirir, aynı çokgenin çevresini yeniden hesaplamak ise aynı yaklaşımı verir.",
   },
   misconceptions: [
     {
@@ -229,5 +229,5 @@ window.ACELYA_DIGEST["pi-yaklasimi"] = {
     { title: "NASA JPL · How Many Decimals of Pi Do We Really Need?", url: "https://www.jpl.nasa.gov/edu/news/2016/3/16/how-many-decimals-of-pi-do-we-really-need/", note: "JPL'in seyrüseferde kullandığı 15 ondalık ve evren ölçeğinde bile 37 ondalığın yettiğini gösteren hesaplar (İngilizce)." },
     { title: "Wikipedia · Indiana pi bill", url: "https://en.wikipedia.org/wiki/Indiana_pi_bill", note: "1897'deki 246 sayılı tasarının öyküsü, C. A. Waldo'nun rolü ve metnin ima ettiği değerler (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

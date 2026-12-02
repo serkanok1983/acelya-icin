@@ -94,7 +94,7 @@ window.ACELYA_DIGEST["uretim-planlama-ve-endustri-muhendisligi"] = {
       "Günlük talep d = 7200/365 ≈ 19.73 adet/gün; tedarik süresindeki ortalama talep d·L ≈ 98.63 adet. Poisson talepte varyans ortalamaya eşittir: standart sapma √98.63 ≈ 9.93 adet. %95 için z = 1.645; emniyet payı 1.645 × 9.93 ≈ 16.34 adet.",
       "Sipariş noktası R = ⌈98.63 + 16.34⌉ = ⌈114.97⌉ = 115 adet; emniyet stoku 115 − 98.63 ≈ 16.4 adet, yıllık tutma bedeli yaklaşık 16.4 × 9 ≈ 147 ₺. Sayfa aynı ayarda R = 115 adet, kesin Poisson olasılığı %4.75 ve (Q = 500, Tohum = 1 için) ölçülen %4.78 ± 0.39 gösterir.",
     ],
-    result: "Q* = 400 adet, TC* = 3600 ₺/yıl; 500'lük koli +2.50 % (90 ₺/yıl) tutar; %95 çevrim hizmet düzeyi için R = 115 adet. Koli kısıtına boyun eğmek ucuz, emniyet stoku ise parti maliyetinin yanında küçük bir sigorta primidir. Model sabit talep hızı ve sabit tedarik süresi varsayar; mevsimsel talepte bu hesap yalnız bir başlangıçtır.",
+    result: "400 adetlik siparişte yıllık sipariş ve çevrim stoku maliyetlerinin toplamı 3.600 TL’dir. 500’er adet almak bu maliyeti yılda 90 TL, yani %2,5 artırır. 115 adetlik sipariş noktası ayrı bir soruya yanıt verir. O değer, teslimat beklenirken elde kaç adet kaldığında yeni sipariş açılacağını belirtir.",
   },
   misconceptions: [
     { myth: "Boş duran makine israftır; iyi fabrika her tezgâhı yüzde 100'e yakın çalıştırır.", truth: "Değişkenlik varken doluluk 1'e yaklaştıkça kuyruk 1/(1 − ρ) ile büyür. Sayfadaki hatta darboğazı %80'den %98 doluluğa çıkarmak, 23 dakikalık işin çevrim süresini 69.6 dakikadan 357.0 dakikaya taşır. Biraz boş kapasite, kısa ve öngörülebilir teslim süresinin fiyatıdır." },
@@ -152,5 +152,5 @@ window.ACELYA_DIGEST["uretim-planlama-ve-endustri-muhendisligi"] = {
     { title: "NIST/SEMATECH e-Handbook · 6.3.2.1 Shewhart X-bar and R and S Control Charts", url: "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm", note: "A₂, D₃, D₄ sabitlerinin tablosu (n = 2–10) ve A₂ = 3/(d₂√n) bağıntısı; sayfadaki tablo bununla aynıdır." },
     { title: "Wikipedia · Little's law", url: "https://en.wikipedia.org/wiki/Little%27s_law", note: "Bağıntının tarihi (Morse 1958, Little 1961 ve sonraki kısa kanıtlar) ve dağılımdan bağımsızlığı." },
       ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

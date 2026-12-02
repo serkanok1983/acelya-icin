@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Her pikseli üç bayt olan bir resimde bir sonraki satırın adresi neden her zaman üç çarpı genişlik kadar ilerlemez?">
+  <title>Bir Piksel Satırında Hizalama ve Dolgu</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="goruntu-satir-hizasi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Bir Piksel Satırında Hizalama ve Dolgu</h1><p>Her pikseli üç bayt olan bir resimde bir sonraki satırın adresi neden her zaman üç çarpı genişlik kadar ilerlemez?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Görüntü eni (piksel)</h2>
+      <p>Bir çizim aracının sıkıştırılmamış 24 bitlik DIB görüntüsünü okuyorsun. Her piksel üç renk baytı taşıyor. Bu biçimde her satırın bellek uzunluğu dördün katına tamamlandığı için satır sonunda ek baytlar olabilir.</p>
+      <div class="compare-input"><label for="ayar">Görüntü eni (piksel)</label><input type="range" name="ayar" id="ayar" min="1" max="16" step="1" value="3"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Satır başına bayt · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Satır başına bayt"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Satır başına bayt"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Önce genişliği üçle çarparak gerçek piksel verisini bul. Bu sayının kendisine eşit veya kendisinden büyük en küçük dördün katını seç. İki değer arasındaki fark yalnız satır hizalamasına ayrılmıştır.</p><p>Burada tek bir sıkıştırılmamış DIB düzeni incelenir. Dosya başlığı ve renk yönetimi verileri dahil değildir. Farklı görüntü biçimleri ile video yüzeylerinin satır adımları farklı kurallarla belirlenebilir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"piksel"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const raw = 3 * x,
+          stride = 4 * Math.ceil(raw / 4);
+        return {
+          labels: ["Piksel verisi", "Satır sonu dolgusu", "Bellekte satır"],
+          values: [raw, stride - raw, stride],
+          answer: "24 bit RGB satırı " + stride + " bayt yer tutar. On satır " + 10 * stride + " bayt.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

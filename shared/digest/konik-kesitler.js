@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["konik-kesitler"] = {
       "Sayfada dene: <strong>Odak ve doğrultman</strong> sekmesinin yörünge tablosu, çizilen eğrinin 3600 noktasından Halley için q = 0.5860 AU, Q = 35.08 AU ve (Q − q)/(Q + q) = 0.96714 bulur. Sağdaki büyütülmüş panelde Halley'in günberi yayı Dünya'nın yörüngesinin içine girer; sayfa iki yörüngeyi aynı düzlemde çizer, gerçekte Halley'in yörünge düzlemi ekliptiğe yaklaşık 162° eğiktir, yani kuyruklu yıldız gezegenlere ters yönde dolanır.",
     ],
     result:
-      "q ≈ 0.586 AU, Q ≈ 35.08 AU, ℓ ≈ 1.153 AU, b ≈ 4.53 AU; Güneş'e uzaklık günberiden ±80.9° ötede 1 AU'dur. Aynı denklem, e = 0.0167 koyunca neredeyse çember olan Dünya yörüngesini verir.",
+      "Modelde Halley’in Güneş’e uzaklığı yaklaşık 0,586 ile 35,08 astronomik birim arasında değişir. Yarı odak kirişi 1,153, küçük yarı eksen 4,53 astronomik birimdir. Günberi doğrultusundan yaklaşık +80,9° ve −80,9° sapınca uzaklık 1 astronomik birim olur. Aynı Güneş uzaklığına ulaşmak, Dünya’yla aynı anda aynı noktada bulunmayı gerektirmez.",
   },
   misconceptions: [
     {
@@ -223,5 +223,5 @@ window.ACELYA_DIGEST["konik-kesitler"] = {
     { title: "Wikipedia · Dandelin spheres", url: "https://en.wikipedia.org/wiki/Dandelin_spheres", note: "İki kürenin kesitin odaklarına değdiğini ve PF₁ + PF₂'nin neden sabit olduğunu gösteren kanıt, çizimleriyle; 1822 tarihi (İngilizce)." },
     { title: "Wikipedia · Halley's Comet", url: "https://en.wikipedia.org/wiki/Halley%27s_Comet", note: "Halley'in 1705 tahmini, 25 Aralık 1758 gözlemi, Jüpiter ve Satürn'ün 618 günlük gecikmesi, yörünge öğeleri ve ters yönlü yörünge (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?">
+  <title>Ortak Maliyeti Shapley Değeriyle Paylaşmak</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="shapley-ile-maliyet-paylasimi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Ortak Maliyeti Shapley Değeriyle Paylaşmak</h1><p>İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Birlikte kurulum maliyeti</h2>
+      <p>A kütüphanesi tek başına 60, B tek başına 40 birime depo kurabiliyor. Ortak deponun maliyetini seç. Bir kurum ilk katılırsa kendi başına kurulum maliyetini, ikinci katılırsa ortak maliyete eklediği farkı getirir.</p>
+      <div class="compare-input"><label for="ayar">Birlikte kurulum maliyeti</label><input type="range" name="ayar" id="ayar" min="60" max="100" step="5" value="80"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Maliyet birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Maliyet birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Maliyet birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>İki katılımcı için Shapley payı, iki olası giriş sırasındaki marjinal maliyetlerin aritmetik ortalamasıdır. Her sırada ek maliyetler ortak toplamı verdiğinden ortalama paylar da hiçbir kalem açıkta bırakmaz.</p><p>Burada boş koalisyonun maliyeti sıfır ve iki katılım sırası eşit ağırlıklıdır. Paylaşım kuralı kullanım yoğunluğunu, katılımcıların bütçesini veya tarafların gerçekte hangi anlaşmayı kabul edeceğini tek başına belirlemez.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const a = (60 + x - 40) / 2,
+          b = (40 + x - 60) / 2;
+        return {
+          labels: ["A’nın maliyet payı", "B’nin maliyet payı"],
+          values: [a, b],
+          answer: "A ve B toplam " + f(a + b) + " birimi karşılıyor. Ayrı çalışma maliyeti 100 birim.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["atislar"] = {
       "Hava direnci: A = π(0.12 m)²/4 = 0.01131 m², v<sub>t</sub> = √(2 · 7.26 · 9.81/(1.204 · 0.45 · 0.01131)) = 152.5 m/s. Fırlatmada F<sub>d</sub>/mg = (13.5/152.5)² = 0.0078: fren ağırlığın yüzde birinden küçüktür. Sayfanın RK4 hesabı hava dirençli menzili 20.18 m bulur, yani yalnız 11 cm (0.56 %) kısa.",
     ],
     result:
-      "Gülle 1.91 s uçar ve 20.30 m'ye düşer. En iyi açı 45° değil 42.21°'dir ve yalnız 18 cm kazandırır; 38°'de bırakış hızını 0.07 m/s (yüzde 0.5) artırmak aynı kazancı verir. Atıcıların 42°'den de yatık bırakması bu yüzden bir hata değildir: insan kolu yatık doğrultuda daha hızlı itebilir.",
+      "Bu spor modelinde gülle 1,91 saniyede yere iner ve yatayda 20,30 m ilerler. Atış açısını 38°’den 42,21°’ye çıkarmak, aynı bırakış hızında yalnızca 18 cm kazandırır. Bu küçük farkı yorumlarken elin bırakış yüksekliğini ve her açıda aynı hızın varsayıldığını hesaba kat.",
   },
   misconceptions: [
     {
@@ -259,5 +259,5 @@ window.ACELYA_DIGEST["atislar"] = {
       note: "Apollo 14'te Ay'daki golf vuruşları ve 2021 film analizinin bulduğu yaklaşık 22 m ile 37 m.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -76,13 +76,13 @@ window.ACELYA_DIGEST["edebiyat-akimlari"] = {
   ],
   "worked": {
     "title": "Klasisizm",
-    "prompt": "Görevim burada kalmak, dedi gişe memuru. Tren kalktı. Meydana dönüp anahtarı amirine verdi. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "“Görevim burada kalmak,” dedi gişe memuru. Tren kalktı. Memur meydana dönüp anahtarı amirine verdi. Görev ile gitme isteği arasındaki çatışmayı hangi eylem görünür kılıyor?",
     "steps": [
       "Atölyede ‘Klasisizm’ seçeneğini aç ve vurguyu belirle.",
       "Konuşmadaki görev sözcüğü ile tamamlanan tek eylem bir arada okunur. Racine’in Phèdre’i dramatik biçim ve tutku çatışması için tarihsel bir karşılaştırma sunar.",
       "Bütün klasik eserler aynı sahne birliğini izlemez. Üç birlik tartışması tarihsel bağlam gerektirir."
     ],
-    "result": "Sahne ölçülü dil ve kamusal görevle kişisel istek arasındaki çatışma etrafında kurulur."
+    "result": "Memur tren kalkıncaya kadar gişede kalır. Anahtarı amirine vermesi, görevini nasıl sona erdirdiğini gösterir. Bu iki hareket görev ile gitme isteği arasındaki gerilimi okumaya yeter. Tek başına bir anahtarın varlığı, sahnenin edebî akımını belirlemez."
   },
   "misconceptions": [
     {
@@ -203,5 +203,5 @@ window.ACELYA_DIGEST["edebiyat-akimlari"] = {
       "note": "Dönem ve akımları birlikte okumak için öğretim kaynağı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

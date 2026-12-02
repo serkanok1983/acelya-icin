@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
       "Sayfada dene: \"N = 256\" hazırı θ = 3,58° (0,0625 rad), k<sub>en iyi</sub> = 12, P = 0,999947 ve klasik benzetimde 127,22 ± 1,18 sorgu gösterir; \"N = 256, gürültü 0,02\" hazırında beklenen 0,7855, 1000 atışta ölçülen 0,8020 ± 0,0130 (+1,27 σ).",
     ],
     result:
-      "θ = 3,58°, k<sub>en iyi</sub> = 12, P = 0,999947; klasik ortalama 128,5 sorgu. Yineleme başına yüzde 2 gürültü, başarıyı 0,7855'e indirir: uzun devrelerde hatalar birikir, hata düzeltme bu yüzden gereklidir.",
+      "256 aday ve tek işaretli öğe için 12 yineleme, ideal modelde yaklaşık 0,999947 başarı olasılığı verir. Klasik sıralı aramada ortalama 128,5 sorgu gerekir. Her yinelemeye sayfanın %2 gürültü modelini ekleyince başarı olasılığı 0,7855’e düşer. Bin ölçümde beklenen yaklaşık 786 isabet ile tek bir benzetimin saydığı isabetler arasında rastgele fark oluşabilir.",
   },
   misconceptions: [
     {
@@ -193,5 +193,5 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
     { title: "Wikipedia · CHSH inequality", url: "https://en.wikipedia.org/wiki/CHSH_inequality", note: "Clauser, Horne, Shimony ve Holt 1969; klasik sınır 2 ve Tsirelson sınırı 2√2 (İngilizce)." },
     { title: "Wikipedia · Bell test", url: "https://en.wikipedia.org/wiki/Bell_test", note: "Freedman ve Clauser 1972, Aspect'in 1982 Orsay deneyleri, 2015'teki açık kapısız testler ve 2022 Nobel Fizik Ödülü (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

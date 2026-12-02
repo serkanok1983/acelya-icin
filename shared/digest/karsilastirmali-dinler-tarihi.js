@@ -108,13 +108,13 @@ window.ACELYA_DIGEST["karsilastirmali-dinler-tarihi"] = {
       "Ramazan orucu Hicrî ay takvimine bağlıdır. Sinodik ay 29,530588861 gün, tropik yıl 365,2421897 gündür. Ay takvimine bağlı bir bayram güneş yılına göre her yıl kaç gün erkene gelir ve bütün mevsimleri kaç yılda bir dolaşır? Sonucu Karşılaştırmalı yapılar sekmesindeki kayma aracıyla doğrula.",
     steps: [
       "On iki ayın uzunluğunu bul: 12 × 29,530588861 gün = 354,367 gün. Ay yılı güneş yılından kısadır.",
-      "Farkı al: 365,2421897 − 354,3671 = 10,875 gün/yıl. Bayram her Gregoryen yılda yaklaşık 10,9 gün erkene kayar.",
-      "Bir tam tur için kaymanın bir güneş yılına ulaşması gerekir: 365,2422 gün ÷ 10,8751 gün/yıl ≈ 33,585 yıl, yani yaklaşık 33,6 yıl.",
-      "Sayfada dene: Geçen Gregoryen yıl kaydırıcısını 33'e getir; kayma 358,9 gün, henüz tam tur değil. 34'te 369,8 gün olur ve not “bütün mevsimleri dolaşmış olur” der. Mevsimleri dolaşma süresi kutusu 33,6 yıl gösterir.",
+      "Farkı al: 365,2421897 − 354,3671 = 10,875 gün/yıl. Ardışık iki bayramı güneş takviminde karşılaştırdığında tarih ortalama 10,9 gün erkene gelir.",
+      "Bayram her yeni hicrî yılda güneş takviminde ortalama 10,875 gün geriye kayar. Bir tropik yıl kadar kayma 365,2422 / 10,8751 ≈ 33,59 hicrî yıl ister. Geçen günleri güneş yılıyla sayarsan 33,59 × 354,367 / 365,242 ≈ 32,59 yıl bulursun.",
+      "“Geçen hicrî yıl” kaydırıcısını 33’e getir. 358,9 günlük kayma bir güneş yılından kısadır. Kaydırıcı 34’teyken kayma 369,8 gün olur ve ilk tam döngü aşılır. Süre kutusunda aynı döngüyü hem hicrî hem güneş yılıyla okuyabilirsin.",
       "Karşılaştır: Pesah ve Paskalya ay-güneş takvimine bağlıdır; takvim araya artık ay eklediği için bu bayramlar yalnız yaklaşık bir ay içinde oynar ve hep ilkbaharda kalır.",
     ],
     result:
-      "Kayma yılda 10,875 gündür; ay takvimine bağlı bir bayram yaklaşık 33,6 yılda bütün mevsimleri dolaşır. Gerçek başlangıç günü hilalin görülmesine ya da hesaba göre bir gün oynayabilir.",
+      "On iki sinodik ay yaklaşık 354,37 gündür. Güneş yılından yaklaşık 10,88 gün kısa olduğu için bir bayram Gregoryen takvimde her yıl genellikle daha erken bir tarihe gelir. Tam bir mevsim döngüsü yaklaşık 33,6 hicrî yıl, yani 32,6 güneş yılı sürer. Hilal gözleminin yöntemi tek tek yılların başlangıcını etkileyebilir.",
   },
   misconceptions: [
     {
@@ -199,5 +199,5 @@ window.ACELYA_DIGEST["karsilastirmali-dinler-tarihi"] = {
     { title: "Wikipedia · Birmingham Quran manuscript", url: "https://en.wikipedia.org/wiki/Birmingham_Quran_manuscript", note: "Yaprakların tanınması, 2015 radyokarbon ölçümü (568–645, yüzde 95,4) ve ölçümün yazım tarihi için ne söylediği (İngilizce)." },
     { title: "Pew Research Center · How the Global Religious Landscape Changed From 2010 to 2020", url: "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/", note: "9 Haziran 2025 raporu: 201 ülke ve bölge, 2700'ü aşkın kaynak, 2010 ve 2020 tahminleri, Çin'in ölçümündeki değişiklik (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

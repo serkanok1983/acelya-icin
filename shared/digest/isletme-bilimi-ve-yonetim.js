@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["isletme-bilimi-ve-yonetim"] = {
       "Bilginin değeri: test bilgisinin beklenen değeri 84 − 30 = 54 TL. Talebi önceden kesin bilen biri yüksekse sürer, düşükse vazgeçerdi: 0,40 × 300 + 0,60 × 0 = 120 TL; kusursuz bilginin beklenen değeri 120 − 30 = 90 TL.",
     ],
     result:
-      "Beklenen parasal değere göre ilk adım test pazarıdır (64 TL). Test 54 TL'ye kadar bu ölçüte göre yapılmaya değer; tam 54 TL'de test ile doğrudan sürme eşitlenir (ikisi de 30 TL), kusursuz bir test bile 90 TL'den fazla etmez. Sonuç, olasılıkların ve kazançların doğru bilindiği ve karar verenin yalnız ortalamaya baktığı varsayımına bağlıdır.",
+      "Modelde doğrudan piyasaya çıkmanın beklenen getirisi 30 TL’dir. Testin sağladığı bilgiyle, bedel ödenmeden önce bu değer 84 TL olur. Dolayısıyla test için eşik 54 TL’dir. Verilen 20 TL bedelle geriye 64 TL kalır. Bu ortalama, tek bir ürünün ne kadar getireceğini garanti etmez.",
   },
   misconceptions: [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["isletme-bilimi-ve-yonetim"] = {
     { title: "Wikipedia · Internal rate of return", url: "https://en.wikipedia.org/wiki/Internal_rate_of_return", note: "İç verim oranının tanımı, birden çok kök durumu ve NBD ile sıralama çatışması." },
     { title: "Wikipedia · Hawthorne effect", url: "https://en.wikipedia.org/wiki/Hawthorne_effect", note: "1924–1932 çalışmaları, Mayo'nun yorumu, terimin 1950'lerde ortaya çıkışı ve Levitt–List (2011) yeniden incelemesi: anlatı ve kanıt yan yana." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

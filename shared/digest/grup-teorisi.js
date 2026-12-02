@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["grup-teorisi"] = {
       "Euler: ebob(2, 15) = 1 olduğundan 2⁸ ≡ 1 (mod 15); doğrudan 256 = 17 · 15 + 1. Aslında 2⁴ ≡ 1 zaten, çünkü ord(2) = 4 ve 4 | 8. Sayfada: φ kartı '8 · formül 8', 'ord(2) = 4', '4 | 8 (bölüm 2)', '2⁸ mod 15 = 1', ilkel kökler 'Yok', 'λ = 4 < φ(n) = 8', yapı 'ℤ₂ × ℤ₄'. İzomorfizma menüsünde 'ℤ₁₅* ve ℤ₂ × ℤ₄' seçilince 'ℤ₁₅* ≅ ℤ₂ × ℤ₄' ve '64 çiftin hepsinde' korunan bir eşleme çıkar.",
     ],
     result:
-      "ℤ₁₅* = {1, 2, 4, 7, 8, 11, 13, 14}, φ(15) = 8. Mertebeler 1 (1 eleman), 2 (3 eleman), 4 (4 eleman); en büyük mertebe λ = 4 < 8, ilkel kök yoktur ve ℤ₁₅* ≅ ℤ₂ × ℤ₄. 2⁸ ≡ 1 (mod 15).",
+      "15 ile aralarında asal sekiz kalanın oluşturduğu grupta en büyük eleman mertebesi 4’tür. Örneğin 2’nin kuvvetlerini izle. Modülo 15’te 2, 4, 8 ve 1 görülür, sonra dizi başa döner. Dördüncü adımda kapanan bu döngü öteki dört kalanı gezemez. Bütün mertebelerin sayımı hiçbir elemanın sekiz kalanı birden dolaşmadığını gösterir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["grup-teorisi"] = {
     { title: "Wikipedia · 15 puzzle", url: "https://en.wikipedia.org/wiki/15_puzzle", note: "Chapman'ın bulmacası, Johnson ve Story'nin 1879 parite kanıtı, Loyd'un iddiaları ve en kısa çözüm uzunlukları (İngilizce)." },
     { title: "Vikipedi · Évariste Galois", url: "https://tr.wikipedia.org/wiki/%C3%89variste_Galois", note: "Galois'nın yaşamı, düello ve el yazmalarının kaderi (Türkçe)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

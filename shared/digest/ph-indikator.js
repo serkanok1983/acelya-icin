@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["ph-indikator"] = {
       "Yaklaşımı sına ve sayfada dene: −log c = 8.000, fark +1.024 pH. −log c ancak c, √K<sub>w</sub> ≈ 10⁻⁷ mol/L'nin çok üstündeyse geçerlidir; Asit ve baz çözeltileri sekmesinde HCl seçilince tablo bu aralığı c ≥ 10<sup>−6.34</sup> (≈ 4.6·10⁻⁷ mol/L) diye yazar. pH ölçeği ve su sekmesinde Sıfırla'dan sonra HCl derişimi zaten 1e-8'dir: Ölçülen pH 6.976, Saf yaklaşım 8.000, Fark +1.024, sudan gelen pay 90.5 %. 37 °C düğmesine basınca pH 6.796 olur: nötr nokta (6.81) kayınca çözelti de kayar.",
     ],
     result:
-      "pH = 6.976: çözelti nötrün (6.997) yalnızca 0.02 birim altında, hafifçe asidiktir. Çok seyreltik asitte pH'ı suyun kendi iyonlaşması belirler; −log c'nin söylediği 8.00 fiziksel olarak imkânsızdır, çünkü asit eklenen su bazik olamaz.",
+      "25 °C’de bu çok seyreltik HCl çözeltisinin pH’ı yaklaşık 6,976, modelde saf suyunki 6,997’dir. Asidin etkisi, aynı sıcaklıktaki saf suya göre yaklaşık 0,02 pH birimidir. Su da H⁺ sağladığı için eklenen asidin derişimini tek başına toplam H⁺ derişimi olarak kullanmak bu örnekte yönü bile yanlış gösterir.",
   },
   misconceptions: [
     {
@@ -261,5 +261,5 @@ window.ACELYA_DIGEST["ph-indikator"] = {
       note: "Fenolftaleinin dört biçimi, pK değerleri 9.05, 9.50 ve 12, kuvvetli bazda solma, Baeyer'in 1871 sentezi ve müshil tarihi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

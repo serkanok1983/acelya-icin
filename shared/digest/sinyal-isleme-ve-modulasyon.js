@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
       "Ölçekle: FM radyoda en büyük sapma tipik olarak ±75 kHz'dir. En yüksek ses frekansı 15 kHz alınırsa β = 5 olur ve Carson bandı 2(75 + 15) kHz = 180 kHz çıkar. Sayfada \"FM, β = 5\" ile Carson ve yüzde 98 bandı ikisi de 1200 Hz = 12·fₘ'dir; aynı oran 15 kHz'e taşınınca 180 kHz verir.",
     ],
     result:
-      "Δf = 240,5 Hz, Carson bandı 681 Hz; gücün yüzde 98'i ise ±3 yan bantta, 600 Hz içinde toplanır. Carson kuralı bu β'da biraz cömerttir; β = 5'te tam tutar.",
+      "Frekans sapması 240,5 Hz, Carson kestirimi 681 Hz’dir. Bessel katsayılarıyla bulunan güç toplamı, taşıyıcının iki yanında üçüncü yan banda kadar gidildiğinde %98 eşiğini aşar. 100 Hz aralıkla dizilen bu bantların iki uç arası 600 Hz’dir. Aynı eşiğe yakın sonuç vermeleri iki bant tanımını özdeş yapmaz.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
     { title: "Wikipedia · Frequency modulation", url: "https://en.wikipedia.org/wiki/Frequency_modulation", note: "Bessel yan bantları, β ≈ 2,405'te taşıyıcı sıfırı, Carson kuralı ve Carson'ın 1922 makalesi (İngilizce)." },
     { title: "Wikipedia · AM broadcasting", url: "https://en.wikipedia.org/wiki/AM_broadcasting", note: "Fessenden'in 1900 ve 1906 iletimleri, yalnız 1932 tarihli bir mektuba dayanan Noel yayını ve ITU bölgelerine göre orta dalga bandı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

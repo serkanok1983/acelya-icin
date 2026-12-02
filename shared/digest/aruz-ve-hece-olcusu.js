@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["aruz-ve-hece-olcusu"] = {
       "Puanı topla: 2 imâle × 1 = 2. Sayfanın 02 sekmesi varsayılan durumda tam bunu gösterir: 16 / 16, Ödün puanı 2, “2 imâle, 0 zihaf, 0 med, 0 vasl”. Hece ölçüsüyle aynı mısra 16 hecedir; 16 heceli bir durak kalıbı sayfanın tablosunda yoktur.",
     ],
     result:
-      "Mısra hezec bahrinin mefâ'îlün ×4 kalıbına iki imâleyle oturur; ikisi de Türkçe sözcük ve ekte (be-ni, usandır-dı). Aynı kalıbı taşıyan Nedîm'in “Serâpâ” mısraı ise 15 hecedir: aruzda hece sayısı değil, ağırlıkların dizilişi ölçüdür.",
+      "Hece hesabında mısra 16 hecedir. Aruz hesabında “beni”nin ikinci hecesi ile “usandırdı”nın son hecesini uzun okuyunca dört mefâ‘îlün kalıbı tamamlanır. İki imâlenin toplam bedeli modelde 2 puandır. Nedîm’in 15 hecelik örneğiyle aynı kalıbı paylaşması, hece sayısıyla ağırlık dizisinin farklı şeyleri ölçtüğünü gösterir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["aruz-ve-hece-olcusu"] = {
     { title: "Vikipedi · Aruz ölçüsü", url: "https://tr.wikipedia.org/wiki/Aruz_ölçüsü", note: "Açık ve kapalı hece, imâle, med, zihaf ve vasl örnekleri. Atölyedeki Bâkî beytinin “Meddâh olalı” taktîi 12. kalıp altında." },
     { title: "Wikipedia · Al-Khalil ibn Ahmad al-Farahidi", url: "https://en.wikipedia.org/wiki/Al-Khalil_ibn_Ahmad_al-Farahidi", note: "Halîl b. Ahmed'in yaşamı, Kitâbü'l-Ayn ve aruzu geliştirmesine ilişkin örs rivayeti (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

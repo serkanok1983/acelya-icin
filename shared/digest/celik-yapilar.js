@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
       "Sayfada sına: Kolon ve yanal bağ sekmesini sıfırla, Kolon boyu L'yi 3,25 m yap: λ_y = 95,25 ve N_Ey/A = 217,569 MPa. L = 3 m'de λ_y = 87,923 olur, gerilme 255,341 MPa'ya çıkar ve tablo elastik sınır dışında notunu ekler. Eşik, iki kaydırıcı adımının arasındadır.",
       "Ortada bağ (n_y = 2): etkin boy L/2 olduğundan eşik boy iki katına, yaklaşık 6,06 m'ye çıkar. Sayfada L = 6,25 m'de 235,323 MPa, L = 6 m'de yine 255,341 MPa okunur. x ekseni için r_x = 123,586 mm ve eşik boy ≈ 10,98 m'dir; kaydırıcı 8 m'de bittiğinden x yönünün Euler değeri bu sayfada hep biçimsel kalır."
     ],
-    result: "λ_s ≈ 88,9; bağsız kolonda L_s ≈ 3,03 m, ortadan bağlı kolonda ≈ 6,06 m. Bağ eklemek Euler sayısını büyütür, ama aynı anda kolonu Euler modelinin geçerli olmadığı küt bölgeye doğru iter; eşiğin altında gereken şey elastik olmayan burkulma modelidir, daha büyük bir Euler sayısı değil."
+    result: "Narinlik eşiği yaklaşık 88,9’dur. Zayıf eksende eşik boy bağsız kolonda 3,03 m, ortadan bağlı kolonda 6,06 m olur. Ortadaki bağ aynı toplam boydaki serbest burkulma uzunluğunu yarıya indirir. Bu yüzden Euler hesabının verdiği gerilme dört katına çıkar. Bu değer akma gerilmesini aşınca elastik varsayımı yeniden değerlendirmek gerekir."
   },
   misconceptions: [
     { myth: "Kesit alanları aynıysa eğilmeleri de aynıdır.", truth: "Eğilme rijitliğinde EI, en büyük elastik gerilmede W = I/c gerekir. Alanın eksene göre dağılımı ve eksen seçimi önemlidir; tek başına A yeterli değildir." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
     { title: "SCI / BCSA · Simple connections", url: "https://steelconstruction.info/topics/design/simple-connections/", note: "Birleşimde yük yolunun belirlenmesi, standart detaylandırma ve eksantriklikler. İdeal eşit bulon paylaşımının gerçek birleşim denetimlerinin yalnız küçük bir parçası olduğunu gösteren bağlam." },
     { title: "Wikipedia · Euler's critical load", url: "https://en.wikipedia.org/wiki/Euler%27s_critical_load", note: "Formülün Euler tarafından 1744'te türetildiği bilgisi ve etkin boy kavramı." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

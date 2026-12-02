@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["karmasik-sayilar"] = {
       "Sayfada denetle: Konu menüsünden n'inci kökleri seç, |c| kutusuna 8, arg c kutusuna 90 yaz (Re c kutusuna 0, Im c kutusuna 8 yazmak da aynı c'yi verir), Kök derecesi n kaydırıcısını 3'e getir. w₀ kartı 1.7321 + 1i ve 'arg w₀ = arg c / n = 30.00°', |c|<sup>1/n</sup> kartı 2.000000 gösterir; Bütün kökler kartı üçünü de yazar: w₀ = 1.7321 + 1i · w₁ = −1.7321 + 1i · w₂ = 0 − 2i; tabloda kenar uzunluğu 3.464102, iç açı 60.0000°, köklerin çarpımı 0 + 8i'dir.",
     ],
     result:
-      "z³ = 8i'nin kökleri √3 + i, −√3 + i ve −2i'dir (≈ 1.7321 + i, −1.7321 + i, −2i): yarıçapı 2 olan çemberde 30°'den başlayıp 120° arayla dizilen bir eşkenar üçgen. Toplamları 0, çarpımları 8i; sayfadaki |Σ wₖ| yalnızca 10⁻¹⁶ düzeyinde bir yuvarlama gösterir.",
+      "√3 + i, −√3 + i ve −2i köklerinin üçü de başlangıç noktasından 2 birim uzaktadır. Her birini bir sonrakine götüren 120° dönüş, küpünü aldığında 360°’lik dönüşe karşılık gelir. Bu yüzden üç sonuç da 8i olur. Köklerin toplamının sıfır olması eşkenar üçgenin merkezinin başlangıç noktasıyla çakıştığını da gösterir.",
   },
   misconceptions: [
     {
@@ -252,5 +252,5 @@ window.ACELYA_DIGEST["karmasik-sayilar"] = {
       note: "Türkçe genel bakış: cebirsel ve kutupsal biçim, eşlenik, De Moivre formülü ve n'inci kökler.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

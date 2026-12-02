@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["kuantum-dalga"] = {
   level: "Lisans",
   minutes: 45,
   tagline:
-    "Bir elektronu nanometrelik kuyulara kapat: enerji basamaklara bölünür, tek basamakta hiçbir şey kıpırdamaz, iki basamak karışınca olasılık çalkalanır ve elektron ince bir duvarın ardındaki kuyuya tünelleyerek geçer.",
+    "Bir kutudaki elektron tek bir enerji düzeyindeyken konumunun olasılık dağılımı sabit kalır. İki enerji düzeyi üst üste geldiğinde dağılımın zamanla nasıl değiştiğini izle.",
   hook:
-    "Bir elektronu bir nanometrelik kutuya kapat, en alt basamağa indir: ne kadar beklesen de olasılık bulutu kıpırdamaz. Üst basamaktan biraz kat: bulut 3.666 femtosaniyede bir, kutunun bir yanından öbürüne çalkalanır. İki kutu arasına elektron enerjisinin beş katı yükseklikte ince bir duvar ör: elektron yine öbür yana geçer. Duvarı 0.3 nm kalınlaştır, geçiş dört kat uzar. Hareketi ne başlatır, duvardan ne geçer?",
+    "Bir nanometrelik kutuda tek enerji düzeyini seç. Elektronu nerede bulabileceğini gösteren eğri zamanla değişiyor mu? En düşük iki düzeyi birlikte seçtiğinde olasılık dağılımı yaklaşık 3,666 femtosaniyede bir başlangıç biçimine döner. Bu eğriyi her seferinde aynı yolu izleyen küçük bir parçacık gibi okumak hangi gözlemi açıklamakta zorlanır?",
   bigIdea:
     "Bir parçacığın bütün bilgisi <strong>dalga fonksiyonundadır</strong>: sınır koşulları enerjiyi özdeğerlerle sınırlar, tek bir özdurumda |ψ|² zamanla değişmez, iki özdurum karışınca |ψ|² <em>h/ΔE</em> periyoduyla çalkalanır ve engelin içinde üstel sönen kuyruk, tünelleme süresini engel genişliğine üstel biçimde bağlar.",
   story: [
@@ -137,7 +137,7 @@ window.ACELYA_DIGEST["kuantum-dalga"] = {
       "Genlik: eşit karışımda ⟨x⟩(t) = L/2 + x₁₂·cos(2πt/T), x₁₂ = (2/L)∫₀ᴸ x·sin(πx/L)·sin(2πx/L)dx. sin a·sin b = ½[cos(a − b) − cos(a + b)] ve ∫₀ᴸ x·cos(kπx/L)dx = (L/kπ)²[(−1)ᵏ − 1] ile x₁₂ = (1/L)[−2L²/π² + 2L²/(9π²)] = −16L/(9π²) = −0.180 nm. Ağırlık merkezi 0.320 nm'den, sol yarıdan başlar; T/2 = 1.833 fs sonra 0.680 nm'de, sağ yarıdadır.",
     ],
     result:
-      "E₁ = 6.02×10⁻²⁰ J = 0.376 eV, E₂ = 1.504 eV; 2 → 1 fotonu 1099 nm (yakın kızılötesi); vuru periyodu 3.666 fs, fotonun periyoduyla aynı; ⟨x⟩ genliği 0.180 nm. Sayfanın açılış ayarı tam bu problemdir: Enerji Eₙ kartı 0.376030 eV, ⟨x⟩ periyodu (ölçülen) 3.666 fs, genlik 0.180 nm yazar.",
+      "Kutuda ilk iki enerji 0,376 eV ve 1,504 eV’tur. Farkları 1,128 eV olduğundan geçişe karşılık gelen foton yaklaşık 1.099 nm dalga boyundadır. İki durumu birlikte hazırladığında ortalama konumun 3,666 fs’lik salınımını da aynı enerji farkı belirler. Tek bir enerji durumunda olasılık dağılımı zamanla yer değiştirmez.",
   },
   misconceptions: [
     {
@@ -239,5 +239,5 @@ window.ACELYA_DIGEST["kuantum-dalga"] = {
     { title: "The Feynman Lectures on Physics · Vol. III, Ch. 9: The Ammonia Maser", url: "https://www.feynmanlectures.caltech.edu/III_09.html", note: "Amonyağı iki durumlu bir sistem olarak kurar: 10⁻⁴ eV'luk yarılma, 24 000 MHz'lik geçiş ve maserin ilkesi; çift kuyunun φ₁ ± φ₂ fiziğinin matris dilindeki hâli (İngilizce, ücretsiz)." },
     { title: "NobelPrize.org · 2023 Nobel Kimya Ödülü, basın bülteni", url: "https://www.nobelprize.org/prizes/chemistry/2023/press-release/", note: "Kuantum noktaları: boyuta bağlı renk, Yekimov, Brus ve Bawendi'nin katkıları ve uygulamalar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["bicimsel-diller-ve-otomata-teorisi"] = {
   tagline:
     "Dört daire bir dizgiyi yargılar, bir yığın parantez sayar. Makineni kur; NFA'yı DFA'ya çevir, düzenli ifadeyi otomata dönüştür, ayrıştırma ağaçlarını say ve her iddiayı bütün kısa dizgilerde sına.",
   hook:
-    "Sayfadaki dört daireli makineye 0101 ver: KABUL der. 01 ver: RET. Oysa bu makinenin defteri yok; okuduğu hiçbir simgeyi saklamıyor, yalnızca hangi dairede durduğunu biliyor. Dört daire tam olarak neyi hatırlayabilir? Uzunluğu 8'i geçmeyen 511 dizgiden kaçını kabul eder ve bunu tek bir dizgi bile denemeden nasıl hesaplarsın?",
+    "Dört daireli şemaya 0101 yazınca makine kabul ediyor, 01 yazınca reddediyor. Her daire makinenin bulunabileceği bir durumu gösterir. Makine bütün diziyi saklamadan, yalnız son ulaştığı duruma bakarak bu iki girdiyi nasıl ayırt ediyor?",
   bigIdea:
     "Bir dil bir <strong>dizgi kümesidir</strong>; onu tanıyan makinenin gücü, belleğinin biçimiyle belirlenir: sonlu durum → düzenli diller, yığın → bağlamdan bağımsız diller, bant → hesaplanabilen her şey. Chomsky hiyerarşisi bu belleklerin merdivenidir.",
   story: [
@@ -140,7 +140,7 @@ window.ACELYA_DIGEST["bicimsel-diller-ve-otomata-teorisi"] = {
       "Sayfada doğrula: hazır makineyi seç, n = 8'de Sayım 175, Matris 175, fark 0; not '511 dizginin %34,2 kadarı'. Sonra 03 · Düzenli ifadeler sekmesinde ifade kutusuna <code>(0|1(01*0)*1)*</code> yaz: aynı dilin ifadesidir. Sınama kutusunda harfli eski bir dizgi kaldıysa karar kartı '—' gösterir ve durum satırı alfabeyi hatırlatır; Sınama dizgisine 1001 yazınca 'NFA: KABUL · RegExp: KABUL' olur. NFA kartı '20 · 2 × 10 = 20', DFA kartı '7 · 3'; L = 8'de '511 dizgi · 511 uyuşma', dilde yine 175 dizgi.",
     ],
     result:
-      "Üç durum, altı ok, daha azı olmaz; 511 dizgiden 175'i kabul edilir (%34,2) ve bu sayı üç ayrı yoldan çıkar: elle yineleme, sayfanın kaba kuvvet sayımı ve düzenli ifadenin NFA'sı. Sonlu otomatın sırrı budur: hatırlaman gereken şeyin sonlu olduğu her soru ona sığar. Aynı yöntem her m için m durumlu bir 'm'ye bölünür mü' makinesi verir: r′ = (2r + b) mod m.",
+      "Kalan 0, 1 veya 2 olabilir. Aynı kalana ulaşan iki dizginin sonuna aynı bit eklendiğinde yeni kalan yine aynıdır. Üç durum böylece bütün geçmişin işini görür. Uzunluğu en çok sekiz olan 511 dizginin 175’i kabul edilir. Bu sayımda boş dizgi de vardır ve baştaki sıfırlar farklı dizgiler oluşturur.",
   },
   misconceptions: [
     {
@@ -242,5 +242,5 @@ window.ACELYA_DIGEST["bicimsel-diller-ve-otomata-teorisi"] = {
     { title: "Stanford Encyclopedia of Philosophy · Turing Machines", url: "https://plato.stanford.edu/entries/turing-machine/", note: "Turing'in 1936 makalesi, evrensel makine, durma problemi ve Church–Turing tezinin tarihsel ve kavramsal anlatımı." },
     { title: "MDN · Regular expressions (JavaScript)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions", note: "Üçüncü sekmenin karşılaştırma için kullandığı motorun belgeleri: gruplar, yineleme işaretleri ve sayfanın bilerek dışarıda bıraktığı geri başvurular." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -106,18 +106,17 @@ window.ACELYA_DIGEST["denklem-denklestirme"] = {
     },
   ],
   worked: {
-    title: "Permanganat ve hidroklorik asitten klor gazı",
+    title: "Alüminyum oksitte atom sayısı ve kütle",
     prompt:
-      "KMnO₄ derişik HCl ile klor gazı verir: KMnO₄ + HCl → KCl + MnCl₂ + Cl₂ + H₂O. Denklemi yarı tepkime yöntemiyle denkleştir, bileşim matrisiyle denetle ve 15.80 g KMnO₄ ile 36.50 g HCl'den 0 °C ve 1 bar'da kaç litre Cl₂ çıkacağını bul. Atom ağırlıkları (g/mol): K 39.098, Mn 54.938, O 15.999, H 1.008, Cl 35.45.",
+      "Alüminyum oksit oluşumunu Al + O₂ → Al₂O₃ ile gösteriyoruz. En küçük pozitif tam sayı katsayılarını bul. Al için yaklaşık 27 g/mol ve O için 16 g/mol kullanarak iki taraftaki kütleyi bağımsız olarak denetle.",
     steps: [
-      "Basamakları yaz: KMnO₄'te Mn +7 (K +1, dört O toplam −8), MnCl₂'de +2; her Mn 5 e⁻ alır. HCl'de Cl −1, Cl₂'de 0; her Cl 1 e⁻ verir. K, H ve O'nun basamağı değişmez.",
-      "Yarı tepkimeler (asidik ortam): MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O ve 2Cl⁻ → Cl₂ + 2e⁻. Elektronları eşitlemek için EKOK(5, 2) = 10: birinciyi 2, ikinciyi 5 ile çarp ve topla: 2MnO₄⁻ + 16H⁺ + 10Cl⁻ → 2Mn²⁺ + 5Cl₂ + 8H₂O.",
-      "Seyirci iyonları geri koy: 2 KCl ve 2 MnCl₂ için 2 + 4 = 6 Cl⁻ daha gerekir; H⁺ ile Cl⁻ birlikte 16 HCl olarak gelir: 2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂ + 8H₂O. 16 Cl'nin yalnız 10'u yükseltgenir; HCl hem indirgen hem asittir.",
-      "Matrisle denetle: 5 element × 6 madde, rank 5, çözüm uzayı 1 boyutlu; denk biçim ölçek dışında tektir. Sayfanın 15 adımlık eliminasyonu x₁ = (1/4)·x₆, x₂ = 2·x₆, x₃ = x₄ = (1/4)·x₆, x₅ = (5/8)·x₆ verir; x₆ = 8 seçilince v = (2, 16, 2, 2, 5, 8) ve A·v = 0.",
-      "Kütleden hacme: M(KMnO₄) = 158.032, M(HCl) = 36.458 g/mol. n(KMnO₄) = 0.09998 mol, n/ν = 0.04999; n(HCl) = 1.001 mol, n/ν = 0.06257. KMnO₄ sınırlayıcı, ξ = 0.04999 mol. Cl₂ = 5ξ = 0.24995 mol (sayfa 0.2499 yazar): 0.24995 mol × 70.90 g/mol = 17.72 g ve V = 0.24995 mol × 22.711 L/mol = 5.677 L. Harcanan HCl 16ξ = 0.7998 mol (29.16 g), artan 36.50 − 29.16 = 7.340 g.",
+      "x Al + y O₂ → z Al₂O₃ yaz. Alüminyum satırı x = 2z, oksijen satırı 2y = 3z koşulunu verir. Formüllerdeki alt sayılar maddeyi tanımlar ve bu işlemde değişmez.",
+      "z = 1 seçimi oksijen katsayısını 1,5 yapar. Bütün katsayıları ikiyle çarpınca en küçük pozitif tam sayı çözümü olan (4, 3, 2) elde edilir.",
+      "4 mol Al yaklaşık 108 g’dır. 3 mol O₂ ise 3 × 32 = 96 g’dır. Ürün tarafında bir mol Al₂O₃ yaklaşık 102 g olduğundan 2 mol ürün 204 g eder.",
+      "Sekmelerdeki denklem girişine Al + O2 -> Al2O3 ifadesini gir. Atom sayımında her iki tarafın oksijen toplamını ve katsayılar ikiye katlandığında korunan oranı incele.",
     ],
     result:
-      "2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂ + 8H₂O; 10 elektron aktarılır. 15.80 g KMnO₄ ve 36.50 g HCl'den 17.72 g klor çıkar: 0 °C ve 1 bar'da 5.677 L (0 °C ve 1 atm'de 5.602 L, 25 °C ve 1 bar'da 6.196 L); 7.340 g HCl artar, 52.30 g girer ve 52.30 g çıkar. Sayfada 'KMnO₄ + HCl: klor gazı'nı seçip aynı sayıları üç sekmede de okuyabilirsin.",
+      "4 Al + 3 O₂ → 2 Al₂O₃ eşitliğinin iki yanında da dört alüminyum ve altı oksijen atomu vardır. Yaklaşık molar kütlelerle 108 g alüminyum ve 96 g oksijen, 204 g alüminyum okside karşılık gelir. Atom sayımıyla kütle hesabı aynı katsayıları iki yoldan denetler.",
   },
   misconceptions: [
     {
@@ -191,5 +190,5 @@ window.ACELYA_DIGEST["denklem-denklestirme"] = {
     { title: "L. R. Thorne · An Innovative Approach to Balancing Chemical-Reaction Equations (arXiv)", url: "https://arxiv.org/abs/1110.4321", note: "Chem. Educator 15, 304–308 (2010) makalesinin arşiv sürümü: katsayıları bileşim matrisinin sıfır uzayından bulmanın hesap makinesiyle bile yapılabilen bir yolu (İngilizce)." },
     { title: "Wikipedia · Stoichiometry", url: "https://en.wikipedia.org/wiki/Stoichiometry", note: "Terimin kökeni (Richter, 1792), sınırlayıcı giren ve yüzde verim, tepkime ilerlemesi ve stokiyometrik matris (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

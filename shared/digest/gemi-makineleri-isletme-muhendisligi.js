@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["gemi-makineleri-isletme-muhendisligi"] = {
       "Güç: iki zamanlı motorda her devirde bir iş stroku vardır. n = 90 d/dk = 1,5 d/s olduğundan P = W·z·n = 622,3 kJ·6·1,5 s⁻¹ ≈ 5.600 kW = 5,60 MW. Ortalama piston hızı 2·S·n = 2·2,4 m·1,5 s⁻¹ = 7,20 m/s.",
     ],
     result:
-      "Sayfa aynı değerleri gösterir: verim %64,456, net iş 622,3 kJ, ortalama indike basınç 9,17 bar, indike güç 5,60 MW. Bunlar hava standardı çevrimin üst sınırlarıdır; ısı kaybı, sürtünme ve gerçek yanma hesaba girince hepsi düşer. γ kaydırıcısını 1,30'a çekmek bile verimi %54,037'ye indirir.",
+      "İdeal çevrimde ısıl verim %64,456, bir silindirin net işi 622,3 kJ ve ortalama indike basınç 9,17 bardır. İki zamanlı modelde her silindir her turda bir çevrim yapar. Altı silindir ve dakikada 90 turla saniyede 9 silindir çevrimi elde edilir. 622,3 kJ × 9/s ≈ 5,60 MW hesabı indike gücü bağımsız olarak doğrular.",
   },
   misconceptions: [
     {
@@ -204,5 +204,5 @@ window.ACELYA_DIGEST["gemi-makineleri-isletme-muhendisligi"] = {
     { title: "Wikipedia · Metacentric height", url: "https://en.wikipedia.org/wiki/Metacentric_height", note: "BM = I/V, KM = KB + BM, küçük açıda GZ = GM·sin φ; serbest yüzey etkisi ve sert–yumuşak gemi ayrımı (İngilizce)." },
     { title: "Wikipedia · Slow steaming", url: "https://en.wikipedia.org/wiki/Slow_steaming", note: "Yavaş seyrin 2007'den sonra yayılması ve Wärtsilä'nın 27 → 18 knot için %59 yakıt tasarrufu hesabı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

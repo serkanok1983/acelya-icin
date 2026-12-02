@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
       "Adlerci mercekte görevin ortak amacına ve işbirliğine odaklan.",
       "Rankçı mercekte Deniz’in seçme ve eski rolü bırakma deneyimine dair anlatısını kaydet."
     ],
-    "result": "Aynı yeni koşul, birinde toplumsal işbirliği ve diğerinde irade ile ayrılma bakımından okunabilir."
+    "result": "Adlerci bir okuma, Deniz’in ortak sahnede hangi işi üstlendiğini ve bunun ekibe ne kattığını sorar. Rankçı bir okuma, aynı değişikliği Deniz’in eski rolünden ayrılma ve yeni bir seçim yapma deneyimi üzerinden araştırır. Birincisi için prova kaydı, ikincisi için Deniz’in kendi anlatısı yol gösterir."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
       "note": "Karakter Analizi ve Reich’ın diğer çalışmaları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

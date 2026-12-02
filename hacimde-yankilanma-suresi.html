@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bir Odanın Yankılanma Süresi · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı miktarda soğurucu yüzey eklemek küçük ve büyük salonda aynı yankılanma süresini sağlar mı? Sabine yaklaşımında yankılanma süresi hacimle doğru, toplam eşdeğer soğurma alanıyla ters orantılıdır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="hacimde-yankilanma-suresi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Bir Odanın Yankılanma Süresi</h1><p>Aynı miktarda soğurucu yüzey eklemek küçük ve büyük salonda aynı yankılanma süresini sağlar mı?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m²" data-unit="s" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Soğurmayı ikiye katlamak</h2>
+      <p>Bir salonun hacmi 150 m³, diğerininki 300 m³. Başlangıçta ikisinin toplam eşdeğer soğurma alanı 30 m². Aynı frekans bandında iki salona da aynı miktarda ek eşdeğer soğurma kazandır ve sönme sürelerini karşılaştır.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Ek eşdeğer soğurma alanı (m²)</label></legend>
+          <output for="girdi">30 m²</output>
+          <input aria-label="Ek eşdeğer soğurma alanı" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Ek eşdeğer soğurma alanı (m²) boyunca s cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>150 m³ salon</span><span>300 m³ salon</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">150 m³ salon için 0,403 s, 300 m³ salon için 0,805 s okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Bir Odanın Yankılanma Süresi · s</caption>
+            <thead><tr><th scope="col">Ek eşdeğer soğurma alanı (m²)</th><th scope="col">150 m³ salon</th><th scope="col">300 m³ salon</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.805" data-b="1.61"><th scope="row">0</th><td>0,805</td><td>1,61</td></tr>
+              <tr data-x="15" data-a="0.5366667" data-b="1.0733333"><th scope="row">15</th><td>0,537</td><td>1,073</td></tr>
+              <tr data-x="30" data-a="0.4025" data-b="0.805"><th scope="row">30</th><td>0,403</td><td>0,805</td></tr>
+              <tr data-x="45" data-a="0.322" data-b="0.644"><th scope="row">45</th><td>0,322</td><td>0,644</td></tr>
+              <tr data-x="60" data-a="0.2683333" data-b="0.5366667"><th scope="row">60</th><td>0,268</td><td>0,537</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Sabine yaklaşımında yankılanma süresi hacimle doğru, toplam eşdeğer soğurma alanıyla ters orantılıdır. Hacim büyürken soğurma aynı kalırsa sönme uzar.</p><p>T₆₀ ≈ 0,161 × V / (30 + ek soğurma). V metreküp, toplam eşdeğer soğurma metrekare girilince sonuç saniyedir.</p><p>Bu yaklaşık bağıntı dağınık ses alanı ve görece düşük ortalama soğurma varsayar. Eşdeğer soğurma alanı, kaplanan geometrik yüzey alanından farklı olabilir.</p></section>
+  </main>
+</body>
+</html>

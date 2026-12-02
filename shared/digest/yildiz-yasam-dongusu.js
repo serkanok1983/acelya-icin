@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["yildiz-yasam-dongusu"] = {
       "Başka bir kütleye ölçekle: t ∝ fM/L. 3.3 M☉ ve Tablo 18.3'teki L = 55 L☉ ile t ≈ 10.36 milyar yıl × 3.3/55 ≈ 621 milyon yıl. Tablo 22.1 aynı tür için 500 milyon yıl der; sayfa ise a = 3.9 üs yasasının verdiği 105.2 L☉ ile 325 milyon yıl bulur. Ömür, L'nin nereden alındığına göre neredeyse iki kat değişir.",
     ],
     result:
-      "Güneş saniyede yaklaşık 6.08×10¹¹ kg hidrojen yakar ve bunun 4.26×10⁹ kg'ını ışığa çevirir; kütlesinin % 10'unu yakması 10.4 milyar yıl sürer. Sonuç f'ye doğrusal bağlıdır ve ışıtmanın sabit kaldığını varsayar: bu bir mertebe tahminidir, kesin bir ömür değil.",
+      "Modelde saniyede yaklaşık 6,08 × 10¹¹ kg hidrojen dönüşüme katılır. Bunun yaklaşık 4,26 × 10⁹ kg’lık kütle karşılığı enerji olarak açığa çıkar. İki sayı arasındaki büyük fark, yakıtın kütlesinin çoğunun ürünlerde kalmasından kaynaklanır. Yakıtın kullanılabilir payını %10 ve ışıtmayı sabit alan hesap yaklaşık 10,4 milyar yıl verir.",
   },
   misconceptions: [
     {
@@ -287,5 +287,5 @@ window.ACELYA_DIGEST["yildiz-yasam-dongusu"] = {
       note: "Kütleye göre evrim yolları ve son aşamalar için Türkçe başlangıç noktası.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

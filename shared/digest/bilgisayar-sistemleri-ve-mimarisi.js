@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["bilgisayar-sistemleri-ve-mimarisi"] = {
   tagline:
     "Bir komut bitlerle başlar, saat çevrimleriyle biter. İkiye tümleyen ve kayan nokta, beş aşamalı boru hattı, önbellek ve Amdahl yasası: dört deneyde sayfanın saydığını kuramın söylediğiyle karşılaştır.",
   hook:
-    "5 GHz'de çalışan bir işlemcide tek bir saat çevrimi 0,2 nanosaniye sürer; ışık bu sürede ancak 6 santimetre yol alır. Bu kadar dar bir aralıkta toplama yapabilen makine, 0,1 ile 0,2'yi toplayınca neden 0,3 bulamaz? Ve saati yüzde 50 hızlanan bir işlemci nasıl olur da ancak yüzde 25 hızlı çıkar?",
+    "5 GHz’lik işlemcide bir saat çevrimi 0,2 nanosaniye sürer. Bir komut birkaç çevrim isteyebilir. Aynı programı çalıştıran iki işlemciden birinin saati %50 daha hızlıysa programın süresi de aynı oranda kısalır mı?",
   bigIdea:
     "Bir bilgisayar, komutları da veri gibi bellekte saklayan ve onları <strong>getir–çöz–çalıştır</strong> döngüsüyle işleyen bir makinedir; hızını saatin tik sayısı tek başına değil, kaç komut gerektiği, her komutun kaç çevrim tuttuğu ve belleğin ne kadar beklettiği birlikte belirler.",
   story: [
@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["bilgisayar-sistemleri-ve-mimarisi"] = {
       "(c) Ek çevrim 4 ise CPI = 4,1 + 0,40 × 4 = 5,7. Başa baş koşulu 5,7 / f<sub>B</sub> = 4,1 / 2 GHz, yani f<sub>B</sub> = 2 × 5,7 / 4,1 = 2,78 GHz. Sayfada sına: «B'de yükleme ve dallanmaya ek çevrim» 4 iken 3 GHz'de B yüzde 7,9 daha hızlıdır; 2,5 GHz'de kuramsal süresi 22,8 s'ye çıkar ve durum satırı «yüzde 11,2 daha uzun sürüyor, yani daha yavaş» der.",
     ],
     result:
-      "CPI<sub>A</sub> = 4,1 ve T<sub>A</sub> = 20,5 s; CPI<sub>B</sub> = 4,9 ve T<sub>B</sub> = 16,33 s; B 1,255 kat hızlıdır. Sayfa aynı durumu 100 000 komutluk rastgele bir akışın çevrimlerini sayarak ölçer: A'nın CPI'si 4,0982, süreler 20,491 s ve 16,31 s, oran 1,256. Kuramdan −0,044 %'lik fark örnekleme hatasıdır; tohumu değiştirince o da değişir. Ek çevrim 4 olduğunda başa baş saati 2,78 GHz'dir: GHz tek başına hız değildir.",
+      "A tasarımı komut başına 4,1 çevrimle 20,5 saniye, B ise 4,9 çevrimle 16,33 saniye sürer. B’nin saati %50 daha hızlı olsa da aynı program ancak 1,255 kat hızlanır. Yükleme ve dallanma toplam komutların %40’ıdır. Bu iki sınıfa dörder çevrim eklenirse B’nin A ile başa baş gelmesi için yaklaşık 2,78 GHz gerekir.",
   },
   misconceptions: [
     {
@@ -208,5 +208,5 @@ window.ACELYA_DIGEST["bilgisayar-sistemleri-ve-mimarisi"] = {
     { title: "Wikipedia · IEEE 754", url: "https://en.wikipedia.org/wiki/IEEE_754", note: "İkili biçimler, duyarlıkları (24 ve 53 anlamlı bit), üs aralıkları ve varsayılan 'en yakına, eşitlikte çifte' yuvarlama kuralı (İngilizce)." },
     { title: "MIT OCW · 6.004 Computation Structures", url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/", note: "Sayısal devrelerden boru hatlı bir işlemciye ve önbellek sıradüzenine uzanan açık lisans dersi; konu videoları ve çalışma kâğıtları (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

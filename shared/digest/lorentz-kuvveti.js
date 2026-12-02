@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["lorentz-kuvveti"] = {
       "Sayfada dene: Senaryo Hız seçici, Parçacık Elektron, Hız v 2.00×10⁷ m/s, |B| 1.00 mT, E 20.0 kV/m seç; durum satırı “sapmadan geçer” der. Sonra Senaryo'yu Serbest (yalnız B) yap: değerler korunur ve tablo Yarıçap r 11.37 cm, Kinetik enerji 1.137 keV gösterir.",
     ],
     result:
-      "v = 2.00×10⁷ m/s ve e/m ≈ 1.76×10¹¹ C/kg (bugünkü değer 1.7588×10¹¹ C/kg); elektron protondan 1836 kat hafiftir. Göreli düzeltme binde 2 olduğundan klasik Lorentz kuvveti burada rahatça yeterlidir.",
+      "Dengelenmiş alanlardan geçen demetin sürati 2,00 × 10⁷ m/s, eğrisinden çıkarılan yük/kütle oranının büyüklüğü yaklaşık 1,76 × 10¹¹ C/kg’dır. Eğrilik yönü yükün işaretini de gösterir. Yalnız bu ölçümlerle elektronun yükünü ve kütlesini ayrı ayrı belirleyemezsin.",
   },
   misconceptions: [
     {
@@ -260,5 +260,5 @@ window.ACELYA_DIGEST["lorentz-kuvveti"] = {
       note: "Yasanın tarihi: Thomson'ın 1881'deki yarım çarpanı, Heaviside'ın düzeltmesi ve Lorentz'in 1895'teki tam türetmesi; potansiyellerle ve görelilikte yazılışı (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

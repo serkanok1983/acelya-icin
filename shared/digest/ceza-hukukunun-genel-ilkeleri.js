@@ -123,7 +123,7 @@ window.ACELYA_DIGEST["ceza-hukukunun-genel-ilkeleri"] = {
   worked: {
     title: "Kurgusal olay: göldeki yat ve değişen kanun",
     prompt:
-      "Kurgusal olay. Kurgusal bir kanun, korunan bir göl alanında “motorlu tekne kullanmayı” suç sayıyor ve ağır sınırlı hapis öngörüyor. A, motoru çalışır hâldeki yatıyla bilerek göle girer. Kıyıdaki yüzücülere çarpabileceğini düşünür, ama hızını düşürüp önde bir gözcü durdurarak bunun olmayacağına güvenir; kimse yaralanmaz. Hüküm verilmeden önce yürürlüğe giren yeni bir kanun aynı fiil için yalnız adli para cezası öngörür. Basamakları sırayla uygula.",
+      "Kurgusal bir kanun gölde motorlu tekne kullanmayı suç sayıyor. A göle motorunu çalıştırarak bilerek giriyor. Yüzücülere çarpma ihtimalini düşünüp hızını azaltıyor, gözcü koyuyor ve çarpmayacağına güveniyor. Kimse yaralanmıyor. Hükümden önce yeni kanun bu fiile hapis yerine yalnız adli para cezası öngörüyor. Kanunun tarif ettiği fiili ve A’nın bu fiile ilişkin iradesini belirle. Olası yaralanma hakkındaki düşüncesini ayrı değerlendir. Kurgusal olaya hangi kanun uygulanır?",
     steps: [
       "<strong>Hareket ve kanuni tanım.</strong> Yatı sürmek iradi bir davranıştır. Motorlu bir yat “motorlu tekne” sözcüğünün olağan anlamı içindedir: bu kıyas değil yorumdur (sayfadaki “Yorum mu, kıyas mı?” sorularından ilki). Fiil tanıma uyar.",
       "<strong>Kast.</strong> Kusur biçimi, suçun tanımındaki unsura göre sorulur: A motorlu tekneyle göle girmeyi bilerek ve isteyerek yaptı. Failin zihni aracında 1. soruya “Evet, istedi” denince sonuç “Kast”, “TCK m. 21/1” olur.",
@@ -228,5 +228,5 @@ window.ACELYA_DIGEST["ceza-hukukunun-genel-ilkeleri"] = {
     { title: "Nulla poena sine lege (Vikipedi)", url: "https://en.wikipedia.org/wiki/Nulla_poena_sine_lege", note: "Feuerbach ve 1813 Bavyera Ceza Kanunu; praevia, scripta, certa, stricta; AİHS m. 7." },
     { title: "Türk Ceza Kanunu (1926) (Vikipedi)", url: "https://tr.wikipedia.org/wiki/T%C3%BCrk_Ceza_Kanunu_(1926)", note: "765 sayılı Kanun: kabul 1 Mart 1926, 1889 İtalyan Zanardelli Kanunu esas alındı; ilga 1 Haziran 2005." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

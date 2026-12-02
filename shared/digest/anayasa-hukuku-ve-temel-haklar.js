@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["anayasa-hukuku-ve-temel-haklar"] = {
   worked: {
     title: "Kurgusal olay: iadeden sonra 402 oy ve yarı yarıya bir halkoylaması",
     prompt:
-      "Kurgusal olay: Bir anayasa değişikliği teklifi 210 imzayla veriliyor. Son oylamada 385 kabul oyu alıyor. Cumhurbaşkanı kanunu Meclise geri gönderiyor; Meclis aynen 402 oyla kabul ediyor. Cumhurbaşkanı halkoyuna sunuyor ve geçerli oyların tam %50'si “evet” çıkıyor. Değişiklik yürürlüğe girer mi? Her adımda maddeyi göster. (Öğretim içindir.)",
+      "Kurgusal anayasa değişikliği teklifini dört aşamada izle. Teklif 210 imzayla veriliyor, ilk oylamada 385 kabul oyu alıyor. Cumhurbaşkanının iadesinden sonra aynı metin 402 oyla kabul edilip halkoyuna sunuluyor. Geçerli oyların tam %50’si “evet”. Bu son oran hangi eşiği karşılıyor? Sonucu ve geçtiğin aşamaları metindeki ilgili maddeyle açıkla.",
     steps: [
       "Teklif eşiği: üye tamsayısı 600 (m. 75), üçte biri 600/3 = 200 imza. 210 ≥ 200, teklif geçerli (m. 175/1).",
       "Kabul eşiği: 600 × 3/5 = 360. 385 ≥ 360, ilk kabul sağlandı. Ama 385 < 400 (üçte iki), yani iade olmasaydı halkoylaması zorunlu olurdu (m. 175/4).",
@@ -217,5 +217,5 @@ window.ACELYA_DIGEST["anayasa-hukuku-ve-temel-haklar"] = {
     { title: "Magna Carta (Wikipedia)", url: "https://en.wikipedia.org/wiki/Magna_Carta", note: "15 Haziran 1215, Runnymede; Papa'nın geçersiz ilanı; 1216, 1217, 1225 yeniden çıkarılışları; yürürlükteki üç hüküm." },
     { title: "1982 Anayasası (Vikipedi)", url: "https://tr.wikipedia.org/wiki/1982_Anayasas%C4%B1", note: "18 Ekim 1982 kabul, 7 Kasım 1982 halkoylaması, 9 Kasım 1982 Resmî Gazete; “21 kez değiştirildi” sayımı. Osmanlı ve 1921–1961 tarihleri için aynı ansiklopedinin Sened-i İttifak, Kanûn-ı Esâsî, 1921, 1924 ve 1961 Anayasası maddeleri açıldı." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

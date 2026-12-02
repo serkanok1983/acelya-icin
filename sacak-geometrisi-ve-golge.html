@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saçağın Cepheye Düşürdüğü Gölge · Açelya’nın Yeri</title>
+  <meta name="description" content="Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="sacak-geometrisi-ve-golge">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Saçağın Cepheye Düşürdüğü Gölge</h1><p>Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="°" data-unit="m" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Pencere üstündeki dik üçgen</h2>
+      <p>Düşey bir pencerenin yüksekliği iki metre. Üst kenarında dışarı uzanan yatay saçağın derinliği bir tasarımda 0,5 m, diğerinde 1 m. Güneş ışınları cephenin karşısından geliyor. Güneşin ufukla yaptığı açıyı değiştir.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Güneşin ufuktan yüksekliği (°)</label></legend>
+          <output for="girdi">45 °</output>
+          <input aria-label="Güneşin ufuktan yüksekliği" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Güneşin ufuktan yüksekliği (°) boyunca m cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Yarım metre saçak</span><span>Bir metre saçak</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Yarım metre saçak için 0,5 m, Bir metre saçak için 1 m okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Saçağın Cepheye Düşürdüğü Gölge · m</caption>
+            <thead><tr><th scope="col">Güneşin ufuktan yüksekliği (°)</th><th scope="col">Yarım metre saçak</th><th scope="col">Bir metre saçak</th></tr></thead>
+            <tbody>
+              <tr data-x="15" data-a="0.1339746" data-b="0.2679492"><th scope="row">15</th><td>0,134</td><td>0,268</td></tr>
+              <tr data-x="30" data-a="0.2886751" data-b="0.5773503"><th scope="row">30</th><td>0,289</td><td>0,577</td></tr>
+              <tr data-x="45" data-a="0.5" data-b="1.0"><th scope="row">45</th><td>0,5</td><td>1</td></tr>
+              <tr data-x="60" data-a="0.8660254" data-b="1.7320508"><th scope="row">60</th><td>0,866</td><td>1,732</td></tr>
+              <tr data-x="75" data-a="1.8660254" data-b="2"><th scope="row">75</th><td>1,866</td><td>2</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır. Pencere üzerinde sayılacak gölge pencerenin alt kenarında sona erer.</p><p>Gölgeli pencere yüksekliği = en küçük(2 m, saçak derinliği × tan(güneş yüksekliği)).</p><p>Güneş ışınlarının yatay izdüşümünün cepheye dik olduğu tek bir kesit ele alınır. Yandan gelen güneş, çevre gölgesi ve yayılı ışık modele girmez.</p></section>
+  </main>
+</body>
+</html>

@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
       "B/A = 210/130 = 21/13 ≈ 1,615384615. Mutlak fark |φ − 21/13| ≈ 0,002649373'tür ve boyutsuzdur. Buradaki oran, iki tek üçgenin tam φ olan alan oranı değildir.",
       "Yamayı kur sekmesinde Bölünme sayısı n'yi 4 yap. Çizilen A/B kartında 130/210, eş kenarda yaklaşık 0,145898 birim, fark kartında 0,002649373 görürsün. Panelin altındaki toplam alanla hesabını karşılaştır."
     ],
-    "result": "340 küçük üçgen, aynı 2,938926261 birim²'lik ongeni doldurur. Sayı oranı φ'ye yaklaşmaktadır; dördüncü adımda tam eşit değildir."
+    "result": "Dördüncü bölmede 340 üçgen aynı ongeni kaplar. Toplam alan yaklaşık 2,93893 birim² kalır. Yeni kenarlar eklenmesi alan yaratmaz, her adımda eski bir parçayı daha küçük parçalara böler. Üçgen sayılarını karşılaştırırken toplam alanı sabit bir kontrol olarak kullanabilirsin. Türlerin sayı oranı bu sonlu adımda φ’ye yalnızca yaklaşır."
   },
   "misconceptions": [
     {
@@ -245,5 +245,5 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
       "note": "İsveç Kraliyet Bilimler Akademisinin açıklaması: Shechtman'ın 1982 gözlemi, 2011 ödülü ve Penrose modelleriyle kuazikristaller arasındaki bağlantı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

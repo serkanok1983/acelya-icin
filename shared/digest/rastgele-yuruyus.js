@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["rastgele-yuruyus"] = {
       "Sayfada dene: Tek boyut sekmesinde <strong>Rulet: p = 18/37</strong> düğmesine (k = 10, L = 20) ve <strong>Hemen tamamla</strong>'ya bas. Tohum 1900 ile kartlar 652/1000 = 0.652 (kuram 0.632, +1.31 SE) ve ortalama süre 94.9 tur (kuram 97.7, −1.18 SE) yazar; durum satırı adil oyunda iflasın 0.500, sürenin 100 tur olacağını ekler.",
     ],
     result:
-      "Kazanma olasılığı 1/2'den yalnızca 1/74 ≈ 1.35 puan düşüktür ve yatırılan her lira başına beklenen kayıp q − p = 1/37 ≈ 2.7 kuruştur; bu küçük fark iflas olasılığını %50'den %63'e çıkarır, oyunun süresini ise neredeyse değiştirmez (100 yerine yaklaşık 98 tur). Hedef uzaklaştıkça avantajın etkisi katlanır: aynı masada 50 lirayla oturup 100 liraya ulaşmak isteyenin iflas olasılığı %93.7'dir. Sayfada <strong>Rulet: p = 18/37</strong> düğmesinden sonra önce <strong>Üst engel L</strong> kutusuna 100, ardından <strong>Başlangıç konumu k</strong> kutusuna 50 yazıp <strong>Hemen tamamla</strong>'ya bas: tohum 1900 ile 1000 oyuncudan 952'si iflas eder (kuram 0.937, +1.93 SE, uyumlu).",
+      "k = 10 ve hedef 20 iken iflas olasılığı adil yürüyüşte %50, bu modelde yaklaşık %63,2’dir. Beklenen oyun süresi ise 100 turdan yaklaşık 97,7 tura iner. Ortalama sürenin neredeyse değişmemesi sonucun aynı sıklıkta geldiğini göstermez. Tohum 1900 ile 1.000 denemenin 652’sinin iflasla bitmesi, kuramsal olasılık ile deney sıklığını karşılaştırmaya yarar.",
   },
   misconceptions: [
     {
@@ -227,5 +227,5 @@ window.ACELYA_DIGEST["rastgele-yuruyus"] = {
     { title: "Wikipedia · Gambler's ruin", url: "https://en.wikipedia.org/wiki/Gambler%27s_ruin", note: "İflas olasılığının fark denklemiyle çözümü, Pascal'ın 1656 mektubu ve Huygens'in 1657 kitabındaki üç zarlı problem (İngilizce)." },
     { title: "MathWorld · Pólya's Random Walk Constants", url: "https://mathworld.wolfram.com/PolyasRandomWalkConstants.html", note: "Pólya'nın 1921 teoremi, 3B dönme olasılığı 0.340537 ve Watson'ın 1939 integrali; 4 ile 8 boyut arası değerler (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -106,7 +106,7 @@ window.ACELYA_DIGEST["biyoinformatik-ve-dizi-hizalama"] = {
       "Hata: sayım binomdur, Var(p) = p(1 − p)/L. d'nin p'ye göre türevi 1/(1 − 4p/3) olduğundan (delta yöntemi) SE(d) ≈ √(p(1 − p)/L) / (1 − 4p/3) = √(0,236·0,764/1000) / 0,68533 ≈ 0,0134 / 0,68533 ≈ 0,020.",
       "Gerçek değer 0,300, kestirimden 0,017 uzakta, yani bir standart hatanın içinde. Düzeltmesiz p ise 0,064 aşağıdadır, üç standart hatadan fazla. p büyüdükçe 1 − 4p/3 sıfıra yaklaşır ve hata hızla büyür: doyma budur.",
     ],
-    result: "d ≈ 0,283 ± 0,020 (konum başına değişim); yaklaşık 47 değişim gözden saklı. Düzeltme kestirimi gerçek 0,300'e yaklaştırır, ama bedeli daha büyük belirsizliktir.",
+    result: "Bin konumun 236’sında iki harf birbirinden farklıdır. Bu, doğrudan sayılabilen gözlemdir. Aynı yerde birden çok değişim olabileceğini hesaba katan model ise konum başına yaklaşık 0,283 ± 0,020 değişim verir. Aradaki yaklaşık 47 değişim modelin tahminidir. Tek tek hangi konumlarda gerçekleştiği bu karşılaştırmadan okunamaz.",
   },
   misconceptions: [
     {
@@ -177,5 +177,5 @@ window.ACELYA_DIGEST["biyoinformatik-ve-dizi-hizalama"] = {
     { title: "PubMed: Altschul ve ark. 1990, Basic local alignment search tool", url: "https://pubmed.ncbi.nlm.nih.gov/2231712/", note: "J Mol Biol, 5 Ekim 1990, NCBI: BLAST ve yerel hizalama puanlarının istatistiği." },
     { title: "PubMed: Saitou ve Nei 1987, The neighbor-joining method", url: "https://pubmed.ncbi.nlm.nih.gov/3447015/", note: "Mol Biol Evol, Temmuz 1987: komşu birleştirme ve UPGMA dahil beş yöntemle benzetim karşılaştırması." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

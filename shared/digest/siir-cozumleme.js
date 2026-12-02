@@ -83,13 +83,13 @@ window.ACELYA_DIGEST["siir-cozumleme"] = {
   ],
   "worked": {
     "title": "İmge · Duyusal iz",
-    "prompt": "Dilimde bir tuz kıyısı\nCamı yalayan rüzgâr Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Dilimde bir tuz kıyısı\nCamı yalayan rüzgâr\nİlk dizedeki hangi duyum ikinci dizedeki fiille yeniden canlanıyor? Rüzgâr için “yalayan” yerine “sarsan” denseydi iki dize arasındaki bağ nasıl değişirdi?",
     "steps": [
       "Atölyede ‘İmge · Duyusal iz’ seçeneğini aç ve vurguyu belirle.",
       "İlk dize tat duyusunu mekâna açar. İkinci dize rüzgârın hareketini canlı bir eylemle betimler. İki dizeye de bir beden imgesi girer.",
       "Tuzun belirli bir duyguyu gösterdiğini söylemek için şiirin başka ayrıntılarına ihtiyaç var. Önce duyusal bağları açıkla."
     ],
-    "result": "Dilin üstündeki tat, bir kıyının genişliği ve rüzgâr hareketi aynı iki dizede buluşur. Okuma duyumlar arasındaki bağı izler."
+    "result": "“Dilimde” ve “tuz” tadı çağırırken “kıyı” bu duyumu bir mekâna yayar. İkinci dizede cama değen rüzgâr için kullanılan “yalayan” sözü ilk dizedeki dili yeniden hatırlatır. İki dizeyi birbirine bağlayan, tat ile dokunuş arasındaki bu geçiştir."
   },
   "misconceptions": [
     {
@@ -209,5 +209,5 @@ window.ACELYA_DIGEST["siir-cozumleme"] = {
       "note": "Akım kavramı ve temel okul adları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["breakout"] = {
       "Klavyede raketin sol kenarı 50'nin katlarında durur. 685'i kapsayan iki konum vardır: 600–700 (350'den 5 basış) ve 650–750 (6 basış). İlkinde merkez 650, sapma +35 piksel, yeni açı 42° sağa; ikincisinde merkez 700, sapma −15 piksel, açı 18° sola.",
     ],
     result:
-      "Top 24°'yle çıkar, 0.95 saniyede altıncı sütunun alt tuğlasını kırar ve 1.92 saniyede x ≈ 685'e iner. Kestirme hesap da aynı yeri gösterir: 420 + 2 × 293.5 × tan 24° ≈ 681; aradaki 4 piksel, ayrık adımların yuvarlamasıdır.",
+      "Raketin merkezinin 20 piksel sağından çıkan topun açısı 24° olur. Top yaklaşık 0,95 saniyede altıncı sütunun en alttaki tuğlasını kırar ve başlangıçtan 1,92 saniye sonra raket hizasına x ≈ 685’te döner. Sürekli çizilen doğrular x ≈ 681 verir. Oyunda çarpışmalar yalnız güncelleme anlarında sınandığı için iki konum birkaç piksel ayrılır.",
   },
   misconceptions: [
     {
@@ -217,5 +217,5 @@ window.ACELYA_DIGEST["breakout"] = {
     { title: "MDN · 2D Breakout game using pure JavaScript", url: "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_Breakout_game_pure_JavaScript", note: "Bu sayfadakine çok benzeyen bir oyunu sıfırdan yazdıran adım adım öğretici." },
     { title: "arXiv · Playing Atari with Deep Reinforcement Learning (2013)", url: "https://arxiv.org/abs/1312.5602", note: "Breakout dahil yedi Atari oyununu piksellerden öğrenen DeepMind makalesi; köprü bölümündeki çalışma." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

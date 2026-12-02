@@ -81,7 +81,7 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
       "Geometrik toplamın çarpanı 1 ÷ (1 − 0,6) = 2,5’tir.",
       "İlk 20 birimi 2,5 ile çarp."
     ],
-    "result": "Toplam 50 birim. Sonucun arkasında modelin sabit fiyat ve sızıntı varsayımları bulunur."
+    "result": "İlk 20 birimin 12’si yeniden harcanır, onun da 7,2’si yeni gelire dönüşür. Dizi 20/(1 − 0,60) = 50 birime yaklaşır. Her turda aynı oranın yeniden harcanması ve fiyatların sabit kalması sonucun hesap koşullarıdır."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
       "note": "İşlemler ve işleyen kurallar."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

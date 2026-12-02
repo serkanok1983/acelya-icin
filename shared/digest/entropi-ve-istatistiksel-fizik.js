@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["entropi-ve-istatistiksel-fizik"] = {
   level: "Lisans",
   minutes: 45,
   tagline:
-    "Kırık bardak neden kendiliğinden birleşmez? Bunu yasaklayan bir kuvvet yok; yalnızca sayım var. Mikro durumları say, sıcaklığı bir türev olarak bul, Ising örgüsünde faz geçişini ölç.",
+    "Bir kutudaki gazın her iki yarıya yayılması için kaç farklı düzen vardır? Tanecikleri sayarak küçük bir sistemde sık görülen düzeni, büyük bir sistemde ise entropinin neyi ölçtüğünü araştır.",
   hook:
     "Yüz parçacıklık bir gazı kutunun sol yarısına topla ve bölmeyi kaldır. Hareket yasalarının hiçbiri parçacıkların geri dönmesini yasaklamaz; hızları ters çevirirsen gerçekten dönerler. Ama kendi hâllerine bırakırsan bunu bekleme: hepsinin aynı anda solda olma olasılığı 2⁻¹⁰⁰, yani yaklaşık 7,9 × 10⁻³¹. Zamanın yönünü veren şey bir yasak mı, yoksa bir sayım mı?",
   bigIdea:
@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["entropi-ve-istatistiksel-fizik"] = {
       "Aynı düzeltme 1 mol için ½ ln(πN/2) + ½ ≈ 28'dir; N ln 2 ≈ 4,17 × 10²³ yanında göreli payı 7 × 10⁻²³ mertebesindedir. Makroskobik sistemde Stirling sonucu fiilen kesindir.",
     ],
     result:
-      "ΔS = R ln 2 ≈ 5,76 J/K ve mikro durum sayısı 10<sup>1,81 × 10²³</sup> katına çıkar. 100 parçacıkta makro durum sayımı N ln 2'den yüzde 4,4 kadar aşağıda kalır; 1 molde bu sapma ölçülemeyecek kadar küçüktür.",
+      "Bir mol ideal gaz hacmin iki katına yayılınca entropisi 5,76 J/K artar. Her parçacığın erişebildiği hacmin ikiye katlanması, parçacıkların tümü için olası düzenlerin sayısını 2 üzeri Avogadro sayısı kadar katlar. Yalıtılmış kaptaki bu artışı açıklamak için dışarıdan ısı girişi gerekmez.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["entropi-ve-istatistiksel-fizik"] = {
     { title: "Wikipedia · Ising model", url: "https://en.wikipedia.org/wiki/Ising_model", note: "Lenz ve Ising, Peierls 1936, Onsager 1944 çözümü ve Yang'ın mıknatıslanma kanıtı (İngilizce)." },
     { title: "Wikipedia · Ehrenfest model", url: "https://en.wikipedia.org/wiki/Ehrenfest_model", note: "1907 kavanoz modeli, H-teoremine itirazlar, Kac ve ortalama dönüş süresi 2ᴺ (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

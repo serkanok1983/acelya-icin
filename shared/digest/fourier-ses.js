@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["fourier-ses"] = {
       "N = 256 için T = 32 ms ve Δf = 31,25 Hz. Kutu koordinatı 32,8; gerçek en büyük kutu k = 33'tür. f₃₃ = 1.031,25 Hz ve genlik yaklaşık 0,933996. Frekans farkı +6,25 Hz; bağıl büyüklüğü yaklaşık %0,610'dur.",
       "Örneklemeyi sıfırla; 1.025 Hz: kutu dışı düğmesine basıp N'yi 256 seç. Kart ve tablodaki sonuçları karşılaştır. Genlik 1 yerine 0,933996: hedeflenen kutu aralığı sağlandı, fakat kaynak tam bir kutuya oturmadı.",
     ],
-    result: "Matematiksel alt sınır 200 örnek; sayfadaki seçim 256 örnektir. Kutu aralığı 31,25 Hz olur. Bu koşul frekans kestiriminin kesin hata sınırı değildir; verilen deneyde en büyük kutunun kaynakla farkı 6,25 Hz'dir.",
+    result: "8.000 Hz örnekleme hızında 200 örnek, kutu aralığını 40 Hz yapar. Menüde koşulu sağlayan en küçük değer 256 örnektir ve aralık 31,25 Hz’e iner. Bu deneyde en yüksek kutunun merkezi kaynaktan 6,25 Hz uzaktadır. Kutu genişliği ile tek bir tepenin ölçüm hatasını grafikte ayrı ayrı gösterebilirsin.",
   },
   misconceptions: [
     { myth: "Herhangi bir periyodik sinyal, sonlu sayıda sinüsün toplamıdır.", truth: "Sayfadaki beşli toplam özel bir modeldir. Genel Fourier serileri sonsuz olabilir; yakınsamanın türü ve koşulları önemlidir. Uygun parçalı düzgün bir sinyalin sıçrama noktasında seri, iki tek taraflı sınırın ortalamasına yakınsar; keyfî bir noktaya atanmış değeri mutlaka vermez." },
@@ -135,5 +135,5 @@ window.ACELYA_DIGEST["fourier-ses"] = {
     { title: "W3C · Web Audio API, AnalyserNode", url: "https://www.w3.org/TR/2021/REC-webaudio-20210617/#fft-windowing-and-smoothing-over-time", note: "Canlı analizörün Blackman penceresi, Fourier normalizasyonu ve 20 log₁₀ dönüşümünü tanımlayan teknik standart; §1.8.6." },
     { title: "University of St Andrews · Joseph Fourier", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Fourier/", note: "O'Connor ve Robertson'un üniversite tarihçesi: 1807 ısı çalışması, yönteme itirazlar ve 1822 kitabı. Kişisel anekdotlar yerine burada doğrulanan çalışma tarihleri kullanıldı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

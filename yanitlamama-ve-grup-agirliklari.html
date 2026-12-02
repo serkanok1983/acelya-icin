@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?">
+  <title>Yanıtlamama ve Grup Ağırlıkları</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="yanitlamama-ve-grup-agirliklari">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Yanıtlamama ve Grup Ağırlıkları</h1><p>Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="nonresponse">
+      <h2 id="inceleme-baslik">Yanıtlama eğilimi nasıl okunur?</h2>
+      <p>Bir kursun sabah ve akşam oturumunda eşit sayıda katılımcı vardır. Hazırlık süresi sabah yanıtlarında ortalama 10, akşam yanıtlarında ortalama 20 dakikadır. Sabah grubundan 40 yanıt alınmıştır. Akşamdan gelen yanıtları artırıp azaltırken bu iki grup ortalamasını sabit tutuyorsun.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Akşam grubundan yanıt</label>
+          <output for="ayar" data-setting>25 kişi</output>
+          <input id="ayar" type="range" min="0" max="7" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Ham eksi grup ağırlıklı ortalama</strong><output class="olcum-readout" for="ayar" data-result>-1,1538 dk</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Ortalama (dk) · Özetleme biçimi. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Özetleme biçimi</th><th scope="col">Ortalama (dk)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "nonresponse", "values": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0], "unit": "kişi", "resultUnit": "dk", "initial": 4, "yunit": "dk", "referenceLabel": "Başlangıç ayarında 25 kişi"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Ham ortalama her cevap veren kişiye eşit ağırlık verir. Grup ağırlıklı ortalama ise sabah ve akşamın bilinen yarı yarıya paylarını kullanır. Örneğin az temsil edilen akşam grubunda bir kişi, topluluk içindeki daha büyük bir pay adına konuşur.</p><p>Grup ağırlığı gözlenen bileşim farkına müdahale eder. Akşam grubunda hızlı hazırlananlar daha sık cevap verdiyse gözlenmeyen bu fark sürer. Geri arama veya bağımsız bir kayıt olmadan grupların içindeki yanıtlamama etkisini ölçtüğünü iddia edemezsin.</p></section>
+  </main>
+</body>
+</html>

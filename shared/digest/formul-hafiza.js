@@ -117,16 +117,17 @@ window.ACELYA_DIGEST["formul-hafiza"] = {
   worked: {
     title: "Hafızasız oyuncu neden tam 64 hamle yapar?",
     prompt:
-      "Bir oyuncu her hamlede kapalı kartlardan rastgele iki tanesini açıyor ve gördüğünü hiç hatırlamıyor. Sekiz çiftli bu oyunu ortalama kaç hamlede bitirir? Sonucu kusursuz hafızalı oyuncunun 12.39 hamlesiyle ve sayfanın puan kuralıyla (10 000 − 50 × hamle) karşılaştır.",
+      "Bir oyuncu her hamlede kapalı kartlardan rastgele iki tanesini açıyor ve gördüğünü hiç hatırlamıyor. Sekiz çiftli bu oyunu ortalama kaç hamlede bitirir? Sonucu kusursuz hafızalı oyuncunun 12.39 hamlesiyle ve sayfanın puan kuralıyla karşılaştır. Her hamlede 50 puan düşülür, sonuç en az sıfırdır.",
     steps: [
       "Masada k çift, yani 2k kapalı kart kalmış olsun. Rastgele iki kart seçmenin C(2k, 2) = 2k·(2k − 1)/2 = k·(2k − 1) yolu vardır. Bunların tam k tanesi bir eştir. İsabet olasılığı p = k / [k·(2k − 1)] = 1/(2k − 1).",
       "Oyuncu hatırlamadığı için her deneme bağımsızdır; ilk isabete kadar geçen deneme sayısı geometrik dağılır ve beklenen değeri 1/p = 2k − 1'dir. Sekiz çift varken 15, yedi çift varken 13 hamle beklenir.",
       "Beklenen değerler toplanır: 15 + 13 + 11 + 9 + 7 + 5 + 3 + 1. Bu, ilk sekiz tek sayının toplamıdır ve 8² = 64 eder. Genel olarak n çift için 1 + 3 + … + (2n − 1) = n².",
       "Karşılaştır: 64 / 12.39 ≈ 5.2. Kusursuz hafıza hamle sayısını beşte birine indirir. Kart sayısı büyüdükçe fark açılır: hafızasız oyuncu n² ile, hafızalı oyuncu 1.61·n ile büyür. Elli iki kartlık bir destede (26 çift) 676'ya karşı yaklaşık 41 hamle.",
-      "Puan: hafızasız oyuncu ortalama 10 000 − 50 × 64 = 6800, kusursuz hafızalı oyuncu 10 000 − 50 × 12.39 ≈ 9380 puan alır. Ulaşılabilecek en yüksek puan 8 hamleyle 9600'dür.",
+      "Puan 10.000’den başlar ve her hamlede 50 azalır. Alt sınır sıfırdır. 64 hamlede 6.800 puan, 200 veya daha fazla hamlede sıfır puan alınır. Kusursuz bellekli modelde sekiz çift oynamak 200 hamleye ulaşmadığından ortalama puan yaklaşık 9.380’dir.",
+      "Belleksiz modeli puana çevirirken her hamlede k çift kalan oyunların 1/(2k − 1) payını k − 1 çifte aktar, kalan payı k çiftte tut. Sekiz çiftle başla. İlk 199 hamlede yeni biten oyunların payını o hamlenin puanıyla çarpıp topla. Sonraki hamleler sıfır puan getirdiği için bu toplam beklenen puanı verir.",
     ],
     result:
-      "Hafızasız oyuncu ortalama 64 hamle (6800 puan), kusursuz hafızalı oyuncu 12.39 hamle (yaklaşık 9380 puan) yapar. Fark, tek sayıların toplamı ile doğrusal bir büyüme arasındaki farktır: n² ile 1.61·n.",
+      "Rastgele ve belleksiz seçimde sekiz çifti toplamak ortalama 64 hamle sürer. Kusursuz bellekli karşılaştırma modelinde ortalama 12,39 hamledir. Sekiz hamlede bitiren oyuncu 9.600 puan alır. Oyunun puanı sıfırda durduğu için 64 hamleyi puan formülüne koyarak bulduğun 6.800, ortalama hamle sayısına ait puandır. Her bitiş süresini kendi olasılığıyla ağırlıklandırınca beklenen puan yaklaşık 6.800,15 çıkar. Küçük fark, 200 hamleyi aşan oyunlarda puanın sıfırda kalmasından gelir.",
   },
   misconceptions: [
     {
@@ -200,5 +201,5 @@ window.ACELYA_DIGEST["formul-hafiza"] = {
     { title: "HyperPhysics · Fundamental Forces", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Forces/funfor.html", note: "Elektromanyetik kuvvet ile kütle çekiminin göreli büyüklükleri ve ters kare biçimleri (İngilizce)." },
     { title: "Wikipedia · Testing effect", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Geri çağırma alıştırmasının öğrenmeye etkisi ve Roediger–Karpicke deneyleri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

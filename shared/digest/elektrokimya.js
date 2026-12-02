@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["elektrokimya"] = {
       "Enerji: gerilim sabit kalsaydı W = q·E° = 19297 C × 1.0988 V = 21.20 kJ olurdu. Oysa E derişimle değişir; W = ∫ E dq integralinde Nernst terimi, c = 1.00 M ve V = 0.100 L için 2 ln 2 · RT · cV = 1.386 × 8.314 J/(mol·K) × 298.15 K × 0.100 mol = 0.34 kJ eksiltir. W = 21.20 − 0.34 = 20.86 kJ; ortalama gerilim 20860 J / 19297 C = 1.081 V.",
     ],
     result:
-      "(a) E ≈ 1.040 V, ΔG = −200.6 kJ/mol, I = 10.4 mA. (b) En çok 19297 C = 5360 mAh yük ve 20.86 kJ enerji, yaklaşık iki günde; 3.46 g çinko artar. Sayfada sağla: 01'de Sağ kap [Cu²⁺] = 0.0100 M iken kartlar +1.040 V, −200.6 kJ/mol ve 10.4 mA gösterir; 04'ün açılış ayarında 'Sonuna kadar hesapla' 19297 C, 20.86 kJ, ortalama 1.081 V ve 2 gün 1 sa verir. İç direnç hesaba girmediği için bunlar üst sınırdır.",
+      "Bu pilde başlangıç gerilimi yaklaşık 1,040 V ve yükten geçen akım yaklaşık 10,4 mA’dır. Toplam aktarılabilir yük yaklaşık 19.297 C’dir. Coulomb bir yük birimidir. Bunu 3,6’ya böldüğünde yaklaşık 5.360 mAh elde edersin. Pilin gerilimi ile kapasitesi, aynı pil için iki ayrı soruyu yanıtlar.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["elektrokimya"] = {
     { title: "OpenStax · Chemistry 2e, Appendix L: Standard Electrode (Half-Cell) Potentials", url: "https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials", note: "Sayfadaki tablonun kaynağı: Cu²⁺/Cu +0.337 V, Zn²⁺/Zn −0.7618 V, Ag⁺/Ag +0.7996 V; lityum için −3.04 V." },
     { title: "Wikipedia · Daniell cell", url: "https://en.wikipedia.org/wiki/Daniell_cell", note: "1836 tasarımı, öküz yemek borusundan gözenekli kaba geçiş ve telgraf ağlarındaki kullanımı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

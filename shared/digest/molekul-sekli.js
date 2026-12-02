@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["molekul-sekli"] = {
       "Bonus ölçek: N–H bağı yaklaşık 1,01 Å alınırsa azot, üç hidrojenin düzleminin 1,01 Å × 0,3765 ≈ 0,38 Å üstündedir. Kaydırıcıyı 120°'ye çekersen bu yükseklik ve net ok birlikte sıfıra iner: sayfa 0,0000 yazar.",
     ],
     result:
-      "|Σ| = 3|Δχ|√((1 + 2 cos θ)/3); θ = 106,7°'de 0,9488 Pauling birimi. Model NH₃'ün H₂O'dan daha az kutuplu olduğunu doğru söyler, ama oranı 0,795 yerine 0,625 verir: bağ dipolü toplaması niteliksel bir araçtır.",
+      "Üç N–H bağının dipol oklarını topladığında eksen dışındaki bileşenler çiftler hâlinde dengelenir. Eksen boyunca kalan bileşenler aynı yöndedir. 106,7°’de modelin verdiği 0,9488 değeri elektronegatiflik farkına dayalı göreli bir ölçüdür. Bunu doğrudan debye cinsinden ölçülmüş dipol momentiyle eşitleyemezsin.",
   },
   misconceptions: [
     {
@@ -288,5 +288,5 @@ window.ACELYA_DIGEST["molekul-sekli"] = {
       note: "1874 sonbaharındaki Felemenkçe broşür, 1875'teki La chimie dans l'espace, Kolbe'nin eleştirisi ve 1901 Nobel Kimya Ödülü.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

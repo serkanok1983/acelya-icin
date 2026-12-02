@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["av-avci-lotka-volterra"] = {
       "Sayfayla karşılaştır: Orta genlik ön ayarında ölçülen 10.0445 yıl, T₀'dan +1.106 %, düzeltmeli değerden yalnız +0.003 % farklıdır. Gecikme 2.1447 yıl = 0.2135·T'dir: genlik artık küçük olmadığı için çeyrek periyottan kısadır.",
     ],
     result:
-      "Denge (40, 10) bin, özdeğerler ±0.6325i /yıl, küçük salınım periyodu 9.93 yıl. (60, 10) bin'den başlayan döngü, genliği yüzünden %1.1 daha yavaş döner, 10.04 yıl; H'de birinci mertebe düzeltme bu ölçümü %0.003 farkla tutturur.",
+      "Denge, 40 bin av ve 10 bin avcıya karşılık gelir. Küçük salınımlar yaklaşık 9,93 yılda, 60 bin avla başlayan daha geniş döngü yaklaşık 10,04 yılda tamamlanır. Aynı iki denge değerini bilmek, her salınımın aynı sürede tamamlanacağını göstermez. Periyodu ölçerken iki ardışık av tepesini karşılaştır.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["av-avci-lotka-volterra"] = {
     { title: "Wikipedia · Competitive Lotka–Volterra equations", url: "https://en.wikipedia.org/wiki/Competitive_Lotka%E2%80%93Volterra_equations", note: "İki türlü rekabet modeli, sıfır çizgileri ve olası sonuçlar (İngilizce)." },
     { title: "OpenStax · Biology 2e, 45.6 Community Ecology", url: "https://openstax.org/books/biology-2e/pages/45-6-community-ecology", note: "Açık lisans biyoloji kitabının topluluk ekolojisi bölümü: vaşak–kar tavşanı döngüsü ve iki Paramecium türüyle rekabetçi dışlama ilkesi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

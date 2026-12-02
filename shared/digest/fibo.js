@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["fibo"] = {
       "Bir çember yayını açıyla parametreleyince hızın büyüklüğü Rᵢ = sFᵢ olur. Bu yüzden Lᵢ = ∫₀<sup>π/2</sup> Rᵢ dθ = πsFᵢ/2. θ radyandır; integral cm verir. Yayın döşemedeki yönü veya merkezi uzunluğunu değiştirmez.",
       "Fᵢ = Fᵢ₊₂ − Fᵢ₊₁ eşitliğini toplamak ∑ᵢ₌₁⁷Fᵢ = F₉ − F₂ = 34 − 1 = 33 verir. Toplam L = (πs/2) × 33 = 8,25π cm ≈ 25,9181 cm. Sayfada n = 7, s = 0,50 cm seçince alan, çevre ve yay kartları bu üç sonucu verir."
     ],
-    result: "A = 68,25 cm²; P = 34 cm; L = 8,25π cm ≈ 25,9181 cm. Alan ve çevre bu ayarlarda tam sonlu ondalıklıdır; yay uzunluğunun ondalık yazımı yaklaşık değerdir."
+    result: "Yedi karenin toplam alanı 68,25 cm², dış dikdörtgenin çevresi 34 cm, çeyrek yayların toplamı 8,25π cm’dir. Birim kenarı 0,50 cm’den 1 cm’ye çıkarırsan yay ve çevre iki katına, alan dört katına çıkar. Bu ölçek denemesi alanı uzunlukla karıştırıp karıştırmadığını gösterir."
   },
   misconceptions: [
     { myth: "Fibonacci karelerine çizilen yaylar tam bir altın spiraldir.", truth: "Çeyrek çemberlerin eğriliği parça parça sabittir ve farklı yarıçaplı birleşimlerde sıçrar. Altın logaritmik spiralin eğriliği sürekli değişir. Ardışık Fibonacci oranlarının φ'ye yaklaşması, sonlu çember yaylarını bu eğriyle özdeş yapmaz." },
@@ -145,5 +145,5 @@ window.ACELYA_DIGEST["fibo"] = {
     { title: "MIT 18.06 · Fibonacci", url: "https://www.mit.edu/~18.06/Spring17/Fibonacci.pdf", note: "Tam sayı hesabı, matris yinelemesi, iki özdeğer ve altın orana yakınsama; bu defterde indisler F₀ = 0, F₁ = 1 olarak sabittir." },
     { title: "MacTutor · Leonardo Pisano Fibonacci", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/", note: "St Andrews Üniversitesi matematik tarihi arşivi; Liber abaci'nin 1202 tarihi ve kitaptaki ideal tavşan problemi." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

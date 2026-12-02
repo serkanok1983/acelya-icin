@@ -92,7 +92,7 @@ window.ACELYA_DIGEST["basit-makineler"] = {
       "Yükün kazandığı enerji W_yararlı = mgh = (784,8 N)(1,5 m) = 1.177,2 J. Giriş işi W_giriş = Fs = (163,5 N)(9 m) = 1.471,5 J.",
       "Kayıp 1.471,5 − 1.177,2 = 294,3 J. Denetim: 1.177,2/1.471,5 = 0,8. Palanga sekmesini sıfırlayıp m = 80 kg, n = 6, h = 1,5 m ve η = 0,8 seçerek bu bütçeyi tabloda doğrula."
     ],
-    result: "Seçenekler içinde 6 kol gerekir: F = 163,5 N, s = 9 m, W_giriş = 1.471,5 J ve kayıp 294,3 J. Bu sonuç sabit hız, uzamaz ip ve seçilen toplam verim koşulları içindir."
+    result: "Altı destek koluyla çekme kuvveti 163,5 N olur ve 200 N sınırının altında kalır. Bedeli, yük 1,5 m yükselirken 9 m ip çekmektir. Giriş işi 1.471,5 J’dür. Bunun 1.177,2 J’ü yükün çekim potansiyel enerjisine dönüşür. Aradaki 294,3 J, yüzde 80 verimle tutarlıdır."
   },
   misconceptions: [
     { myth: "Kuvvet kazancı 4 ise dört kat enerji kazanırım.", truth: "İdeal makinede kuvvet dörtte bire inerken giriş yolu dört katına çıkar. Sabit yük ve yükselmede yararlı iş mgh değişmez; kayıplar varsa giriş işi bundan büyüktür." },
@@ -149,5 +149,5 @@ window.ACELYA_DIGEST["basit-makineler"] = {
     { title: "OpenStax College Physics 2e · 9.5 Simple Machines", url: "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines", note: "Mekanik kazanç tanımı ve tork dengesinden kuvvet oranı; iş ve enerji bağlantısı." },
     { title: "Vitruvius · On Architecture, Book X", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/10%2A.html", note: "Özgün antik eserin İngilizce çevirisi, University of Chicago LacusCurtius arşivi. X.2: makaralı kaldırma düzenekleri; X.3: doğrusal ve dairesel hareket ilişkisi." }
   ],
-  revision: "Kasım 2026"
+  revision: "Aralık 2026"
 };

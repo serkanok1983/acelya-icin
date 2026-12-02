@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kotalar kesirli, sandalyeler tam sayılı olduğunda temsil toplamını nasıl korursun?">
+  <title>Tam Sayılı Temsilde En Büyük Kalan</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="en-buyuk-kalan-yontemi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Tam Sayılı Temsilde En Büyük Kalan</h1><p>Kotalar kesirli, sandalyeler tam sayılı olduğunda temsil toplamını nasıl korursun?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Dağıtılacak sandalye sayısı</h2>
+      <p>Üç bölgenin nüfus payları yüzde 46, 33 ve 21. Kurul için seçtiğin sandalye sayısını önce bu paylarla çarp. Sonucun tam kısmı verildikten sonra boş sandalyelerin hangi bölgeye gitmesi gerektiğine kalan kesirler karar verir.</p>
+      <div class="compare-input"><label for="ayar">Dağıtılacak sandalye sayısı</label><input type="range" name="ayar" id="ayar" min="4" max="20" step="1" value="10"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Temsilci sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Temsilci sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Temsilci sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Hamilton yönteminde her bölge önce kotasının aşağı yuvarlanmış kısmını alır. Artan sandalyeler kesirli kısımları büyükten küçüğe izler. Bu örnekte tam eşit kalan olursa harf sırası önceden belirlenmiş bağ çözme kuralıdır.</p><p>Bir dağılımın kotaların alt ve üst tam sayıları içinde kalması her temsil amacı için en iyi olduğu anlamına gelmez. Sandalye sayısı veya bölge nüfusları değiştiğinde aynı yöntem yeniden uygulanır. Buradaki örnek bir seçim mevzuatını temsil etmez.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"sandalye"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const shares = [46, 33, 21],
+          quotas = shares.map((v) => (v * x) / 100),
+          seats = quotas.map(Math.floor);
+        const order = seats
+          .map((_, i) => i)
+          .sort((a, b) => quotas[b] - seats[b] - (quotas[a] - seats[a]) || a - b);
+        for (let i = 0, rest = x - seats.reduce((a, b) => a + b); i < rest; i++) seats[order[i]]++;
+        return {
+          labels: ["A · %46", "B · %33", "C · %21"],
+          values: seats,
+          answer:
+            "Kesirli kotalar " +
+            quotas.map((v) => f(v)).join(" / ") +
+            ". Dağıtılan temsilci sayısı " +
+            x +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

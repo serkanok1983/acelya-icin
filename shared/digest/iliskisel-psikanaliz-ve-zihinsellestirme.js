@@ -72,13 +72,13 @@ window.ACELYA_DIGEST["iliskisel-psikanaliz-ve-zihinsellestirme"] = {
   ],
   "worked": {
     "title": "Harry Stack Sullivan · Kişilerarası örüntü",
-    "prompt": "Derya ‘Sonra konuşuruz’ dedi. Arda cevap vermedi. Ertesi gün ikisi de diğerinin dönüşünü bekledi. Bu örnekte yorum için hangi ayrıntıyı kullanabilirsin?",
+    "prompt": "Derya “Sonra konuşuruz” dedi. Arda cevap vermedi. Ertesi gün ikisi de diğerinin dönüşünü bekledi. Gözlemci bu sıradan neyi yazabilir? Taraflardan birine niyet atfetmeden öğrenmek için ne sorabilirsin?",
     "steps": [
       "Atölyede ‘Harry Stack Sullivan · Kişilerarası örüntü’ seçeneğini aç ve vurguyu belirle.",
       "Birden çok buluşmayı kişiler ve durumlar değişirken karşılaştır. İlk sözden sonra kimin hangi ilişki koşulunda beklediğini anlamak için sırayı kaydet.",
       "Bir tek mesaj kalıcı bir kişilerarası örüntü göstermez. Dış koşullar, unutma veya plan değişikliği benzer bir sıra yaratabilir."
     ],
-    "result": "Sullivan’ın kişilerarası yaklaşımı, davranışın ilişkideki beklenti ve kaygı deneyimiyle birlikte nasıl geliştiğini inceler. Tek bir birey özelliği varsaymadan sıralı bir örüntü tarif edilebilir."
+    "result": "Derya konuşmayı erteliyor, Arda susuyor ve ertesi gün ikisi de karşısındakinden haber bekliyor. Bu sırayı ikisinin davranışından kurabiliriz. Arda’nın sustuğu anda ne düşündüğünü bilmiyoruz. İkisinin o sözü nasıl duyduğunu ayrı ayrı sormak farklı beklentileri görünür kılabilir."
   },
   "misconceptions": [
     {
@@ -186,5 +186,5 @@ window.ACELYA_DIGEST["iliskisel-psikanaliz-ve-zihinsellestirme"] = {
       "note": "Zihinselleştirme kuramı, 2002."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

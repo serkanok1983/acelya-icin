@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["sicim-teorisi"] = {
       "Ölçekleme: B sabitken ρ ∝ E. Enerji oranı 1,22·10¹⁹ GeV / 1,36·10⁴ GeV ≈ 8,97·10¹⁴ olduğundan ρ ≈ 2835 m × 8,97·10¹⁴ ≈ 2,54·10¹⁸ m. Bir ışık yılı 9,461·10¹⁵ m'dir: ρ ≈ 269 ışık yılı, 2πρ ≈ 1690 ışık yılı. Kaydırıcının en üst değeri olan 20,0 T bile çevreyi ancak 676 ışık yılına indirir.",
     ],
     result:
-      "Planck enerjisinde çarpıştıran bir halkanın yalnızca bükme çevresi yaklaşık 1690 ışık yılı olurdu; en yakın yıldız 4,2 ışık yılı uzaktadır. Sayfadaki <strong>Planck enerjisi</strong> düğmesi aynı sayıları verir. Hesap iyimser bir boyut analizidir: hızlanan protonların ışımayla kaybettiği enerji hesaba katılmadı ve Planck ölçeğinde bildiğimiz fizik güvenilir değildir. Sicim ölçeği gerçekten Planck ölçeğine yakınsa kuram doğrudan değil, ancak dolaylı izlerle sınanabilir.",
+      "Varsayımsal halkanın yalnız bükme bölümü için çıkan çevre yaklaşık 1.690 ışık yılıdır. Bu hesap bir uzunluk ölçeğini karşılaştırmaya yarar. Halkanın kurulabilirliği veya sicimlerin varlığı hakkında deneysel kanıt sunmaz. Buradaki çıkarımın sınırı, kullandığın bağıntının yalnız yörünge eğriliğini vermesidir.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["sicim-teorisi"] = {
     { title: "Maldacena (1997) · The Large N Limit of Superconformal Field Theories and Supergravity", url: "https://arxiv.org/abs/hep-th/9711200", note: "AdS/CFT sanısının ortaya atıldığı makale (27 Kasım 1997); özeti neyin öne sürüldüğünü görmek için okunabilir." },
     { title: "Strominger & Vafa (1996) · Microscopic Origin of the Bekenstein-Hawking Entropy", url: "https://arxiv.org/abs/hep-th/9601029", note: "Beş boyutlu uç kara deliklerin entropisinin durum sayımıyla elde edildiği makale; defterdeki kara delik entropisi hesabının birincil kaynağı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["bayes-olasilik"] = {
       "Sayfada doğrula: 03 sekmesi varsayılan durumda bu veriyi zaten üretir. Kartlar “sonsal Beta(16; 6)”, ortalama 0,727, %95 inanılır aralık [0,528; 0,887] (eksik beta fonksiyonunun tersinden; elle değil sayısal çözülür), 100.000 örnekli bağımsız denetim [0,529; 0,887], MAP 0,750, standart sapma 0,093, Wilson [0,531; 0,888], Wald [0,560; 0,940] yazar.",
     ],
     result:
-      "Sonsal Beta(16; 6), ortalama 0,727, MAP 0,750, sd 0,093. Wilson [0,531; 0,888] ile inanılır aralık [0,528; 0,887] neredeyse aynı yerdedir, Wald [0,560; 0,940] ise fazla yukarı taşar. Sayılar yakın olsa da cümleler farklıdır: inanılır aralık “bu önselle p %95 olasılıkla 0,528 ile 0,887 arasında” der; güven aralığı “bu yöntem, deney tekrarlansa aralıkların %95'inde gerçek p'yi yakalar” der ve tek bir aralık için olasılık iddia etmez.",
+      "15 tura ve 5 yazı, Beta(1; 1) önselini Beta(16; 6) sonsalına dönüştürür. Tura olasılığının sonsal ortalaması 0,727, tepe noktası 0,750, standart sapması 0,093’tür. Wilson aralığı [0,531; 0,888], Bayesçi aralık [0,528; 0,887], Wald aralığı [0,560; 0,940] çıkar. Bayesçi aralık veriyi ve önseli sabit tutar. Wilson yönteminin kapsaması ise yeni atışlarla tekrar tekrar aralık kurulduğunda değerlendirilir.",
   },
   misconceptions: [
     {
@@ -275,5 +275,5 @@ window.ACELYA_DIGEST["bayes-olasilik"] = {
       note: "Savcı yanılgısının gerçek bedeli: “73 milyonda bir” iddiası, Royal Statistical Society açıklaması ve 2003'teki tahliye.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

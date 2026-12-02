@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["kumeler-bagintilar-ve-fonksiyonlar"] = {
       "Sağlama: örten bir fonksiyonda üç değerden biri iki kez alınır. Hangi iki elemanın birlikte gideceği C(4, 2) = 6, bu üç grubun üç değere dağılışı 3! = 6 yoldur: 6·6 = 36. Sayfa 81 fonksiyonu tek tek sınayıp aynı sonucu verir.",
     ],
     result:
-      "81 fonksiyon, 0 bire bir, 36 örten; genel formül Σⱼ (−1)ʲ C(n, j)(n − j)ᵐ = 3⁴ − 3·2⁴ + 3·1⁴ − 0 = 36.",
+      "Dört öğeyi üç öğeye göndermenin 3⁴ = 81 yolu vardır. Bire bir bir eşleme mümkün değildir. Örten eşlemelerde hedeflerden tam biri iki kez, öteki ikisi birer kez kullanılır. İki kez kullanılacak hedefi 3, ona giden kaynak çiftini 6, kalan iki kaynağın yerleşimini 2 yolla seçersin. 3 × 6 × 2 = 36 ile içerme–dışlama hesabını ayrıca doğrulayabilirsin.",
   },
   misconceptions: [
     {
@@ -262,5 +262,5 @@ window.ACELYA_DIGEST["kumeler-bagintilar-ve-fonksiyonlar"] = {
       note: "Cantor 1878, Hilbert'in 1900 listesinin ilk problemi, Gödel 1940 ve Cohen 1963 bağımsızlık sonuçları.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

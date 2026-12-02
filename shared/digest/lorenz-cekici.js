@@ -135,7 +135,7 @@ window.ACELYA_DIGEST["lorenz-cekici"] = {
       "Sayfada dene: haritanın sekmesindeki kartlar “−13.8546; +0.0940 ± 10.1945i” ve “−22.8277; +11.8277; −2.6667” gösterir. Çekici sekmesinde ρ = 28 iken Başlangıç noktası'nı C₊'nın yanı yap: x(t) grafiğinde kesikli +x<sub>C</sub> çizgisi çevresindeki salınımın yaklaşık 0.6 birim zamanlık turlarla yavaş yavaş büyüdüğünü ve t ≈ 40'ta ilk kanat değişimini görürsün.",
     ],
     result:
-        "C± = (±8.485, ±8.485, 27); özdeğerler −13.855 ve 0.094 ± 10.195i, yani C± dışa doğru sarmal çizdiren kararsız noktalardır. ρ = 28, ρ<sub>H</sub> ≈ 24.74'ün üstünde olduğundan üç denge noktası da kararsızdır: çevrelerindeki bütün küçük sapmaları geri çekmezler. Tam dengede başlayan çözüm yine dengede kalır; kararlı manifold üzerindeki özel çözümler de dengeye yaklaşabilir. Bu yerel hesap tek başına kaosun kanıtı değildir.",
+        "ρ = 28’de iki sıfır dışı denge (8,485; 8,485; 27) ve (−8,485; −8,485; 27) olur. Karmaşık özdeğer çiftinin gerçek kısmı +0,094’tür. Tipik küçük sapmalar dönerek büyür, −13,855 özdeğerinin yönündeki sapmalar ise yerel doğrusal hesapta söner. Tam dengeye konulan nokta hareket etmez. Kaos hakkında karar vermek için bu yerel tablonun ötesinde bilgi gerekir.",
   },
   misconceptions: [
     {
@@ -270,5 +270,5 @@ window.ACELYA_DIGEST["lorenz-cekici"] = {
       note: "Denklemlerin konveksiyondan türetilişi, x, y, z'nin fiziksel anlamı, C±'nın kararlılık koşulu, Grassberger–Procaccia boyutları ve Tucker'ın kanıtına kısa bir not (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

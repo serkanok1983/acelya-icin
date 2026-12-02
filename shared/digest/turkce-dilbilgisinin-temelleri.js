@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
       "Sayım: 1 yapım, 4 çekim, 0 fiilimsi. Sözcük çekimli bir fiildir; tek başına bir cümlenin yüklemi olabilir ve öznesi kişi ekinden anlaşılır (biz).",
     ],
     result:
-      "gör (kök) + -üş (yapım: işteş çatı) + -me (çekim: olumsuzluk) + y (kaynaştırma) + -ecek (çekim: gelecek zaman) + -miş (çekim: ek-fiil, rivayet) + -iz (çekim: 1. çoğul kişi). Sayfadaki sayaç “1 / 4 / 0”, tür “çekimli fiil”, çalışan kurallar “ünlü uyumu, kaynaştırma ünsüzü” gösterir.",
+      "Önce “gör” ile “görüş”ü karşılaştır. -üş eyleme karşılıklılık katar. Ardından olumsuzluk (-me), gelecek zaman (-ecek), rivayet (-miş) ve kişi (-iz) gelir. Aradaki y iki ünlüyü birbirine bağlar. Modelin sayaçtaki bir yapım ve dört çekim eki bu ayrıma dayanır.",
   },
   misconceptions: [
     {
@@ -253,5 +253,5 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
       note: "1937 baskısı, Agop Dilaçar'ın 1971 önsözü ve Atatürk'e atfedilen geometri terimleri.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

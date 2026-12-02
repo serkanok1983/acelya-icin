@@ -76,7 +76,7 @@ window.ACELYA_DIGEST["platon-felsefesi"] = {
       "Bir sokağı kurgusal olarak kapat ve yeni dönüş seçeneği ekle.",
       "Her iki rehberin hangi ilişkilere dayanarak alternatif güzergâhı açıklayabildiğine bak."
     ],
-    "result": "Tek başarının ötesinde hangi kişinin gerekçeye sahip olduğunu sınamak için değişen bir durum kullanılmış olur."
+    "result": "Yolun bir kısmının kapandığını söyle ve iki rehberden de alternatif bir güzergâhı neden seçtiklerini açıklamalarını iste. İlkinde ikisi de doğru adrese varmıştı. Yeni durum, doğru bir tahminle yolu açıklayabilen birinin bilgisi arasındaki farkı araştırmaya imkân verir."
   },
   "misconceptions": [
     {
@@ -181,5 +181,5 @@ window.ACELYA_DIGEST["platon-felsefesi"] = {
       "note": "Formlar ve bilginin nesnesine ilişkin yorumlar."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["hukuk-felsefesi"] = {
       "Toplam fayda: faydacı 3√57,14 + √14,29 = 10√7 ≈ 26,46; Rawls 3√50 + √25 ≈ 26,21. Faydacı dağılım toplamda daha yüksektir, ama en düşük yetenek 14,3'e karşı 25,0 ile Rawls'ta daha yüksektir.",
     ],
     result:
-      "Faydacı: 17,1 / 27,1 / 18,6 / 37,1; Rawls: 10,0 / 20,0 / 40,0 / 30,0 birim. Sayfada 04 sekmesi açılışta tam bu sayıları ve “Toplam fayda: faydacı / Rawls” kutusunda 26,46 / 26,21'i gösterir. Hangi ölçütün doğru olduğu hesabın değil, kuramın sorusudur.",
+      "Faydacı ölçüt, 100 birimi Ada, Bora, Cem ve Deniz’e sırasıyla yaklaşık 17,1 / 27,1 / 18,6 / 37,1 olarak ekler. En düşük kaynağı yükseltme ölçütünde ek paylar 10 / 20 / 40 / 30’dur. Cem’in son kaynağı ilkinde yaklaşık 28,6, ikincisinde 50 birim olur. Toplam fayda ise ters yönde sıralanır (26,46 ve 26,21).",
   },
   misconceptions: [
     {
@@ -240,5 +240,5 @@ window.ACELYA_DIGEST["hukuk-felsefesi"] = {
     { title: "Wikipedia: Riggs v. Palmer", url: "https://en.wikipedia.org/wiki/Riggs_v._Palmer", note: "New York Temyiz Mahkemesi, 8 Ekim 1889, 115 N.Y. 506, 5–2; Dworkin'in kullanımı." },
     { title: "Stanford Encyclopedia of Philosophy: Civil Disobedience", url: "https://plato.stanford.edu/entries/civil-disobedience/", note: "Rawls'un tanımı, vicdani ret ve devrimci eylem ayrımı, Thoreau (1849, 1866), eleştirmenler." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -123,7 +123,7 @@ window.ACELYA_DIGEST["matris-donusumleri"] = {
       "Yineleme: Aᵏx₀ = 2ᵏ[c₁v₁ + c₂(−1/2)ᵏv₂]. v₂ payı ve onunla birlikte yön değişimi dₖ her adımda yarıya iner. 0.96·(1/2)ⁿ &lt; 10⁻¹⁰ için n &gt; log₂(0.96·10¹⁰) ≈ 33.2; ilk adımı da sayınca yaklaşık 35 adım. 10 basamak doğruluk, özdeğer oranı 1/2 iken adım başına log₁₀2 ≈ 0.30 basamak demektir.",
     ],
     result:
-      "λ = 2 ve −1; öz doğrultular 26.57° ve 135°; A¹⁰ = [683 682; 341 342]. Sayfa tabloda 26.56° / 26.57° ve 135.00° / 135.00° gösterir; Yakınsayana dek ile 36 adımda durur, durum satırındaki tahmin ≈ 35 adım, ölçülen oran 0.500, kuram 0.500, λ₁ tahmini 2.000.",
+      "Özdeğerler 2 ve −1, öz doğrultular yaklaşık 26,57° ve 135°’dir. A¹⁰ matrisinin satırları (683; 682) ve (341; 342) olur. −1 özdeğerinin bileşeni her adımda yön değiştirirken 2 özdeğerininki her adımda iki kat büyür. Başlangıçta iki bileşen de varsa küçük bileşenin göreli ağırlığının yarıya indiğini çizimde izleyebilirsin.",
   },
   misconceptions: [
     {
@@ -281,5 +281,5 @@ window.ACELYA_DIGEST["matris-donusumleri"] = {
       note: "Türkçe genel bakış ve tarihçe: Çin'deki dizilimlerden Cayley'nin 1858 çalışmasına.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaya Geçidinin Konumu ve Dolambaç · Açelya’nın Yeri</title>
+  <meta name="description" content="Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir? Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="yaya-gecidinde-dolambac">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Yaya Geçidinin Konumu ve Dolambaç</h1><p>Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Geçide gidip hizaya dönmek</h2>
+      <p>Bir sokağın karşılıklı iki kapısı birbirine tam bakıyor. Kaldırımlar arası geçiş 20 metre. Yerinde bir geçit ile aynı sokakta yana kaydırılmış bir geçidin sunduğu iki yasal güzergâhı karşılaştır.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Geçidin yana kayması (m)</label></legend>
+          <output for="girdi">50 m</output>
+          <input aria-label="Geçidin yana kayması" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Geçidin yana kayması (m) boyunca m cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Kapı hizasında geçit</span><span>Kaydırılmış geçit</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 120 m okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Yaya Geçidinin Konumu ve Dolambaç · m</caption>
+            <thead><tr><th scope="col">Geçidin yana kayması (m)</th><th scope="col">Kapı hizasında geçit</th><th scope="col">Kaydırılmış geçit</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="20" data-b="20.0"><th scope="row">0</th><td>20</td><td>20</td></tr>
+              <tr data-x="25" data-a="20" data-b="70.0"><th scope="row">25</th><td>20</td><td>70</td></tr>
+              <tr data-x="50" data-a="20" data-b="120.0"><th scope="row">50</th><td>20</td><td>120</td></tr>
+              <tr data-x="75" data-a="20" data-b="170.0"><th scope="row">75</th><td>20</td><td>170</td></tr>
+              <tr data-x="100" data-a="20" data-b="220.0"><th scope="row">100</th><td>20</td><td>220</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür. Yana kayma mesafesi bu yüzden iki kez eklenir.</p><p>Yerindeki geçitte yol = 20 m. Kaymış geçitte yol = x + 20 + x = 20 + 2x metre.</p><p>Sokak düz, kaldırımlar paralel ve süreklidir. Sinyal beklemesi, rampa, başka bağlantı ve güvenlik koşulları bu mesafe hesabının dışındadır.</p></section>
+  </main>
+</body>
+</html>

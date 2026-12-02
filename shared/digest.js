@@ -145,23 +145,44 @@
   function renderLab(d) {
     const exps = d.lab?.experiments || [];
     if (!exps.length) return "";
-    const cards = exps
-      .map(
-        (e) => `
-        <article class="digest-card digest-exp">
+    const cards = exps.map(e => {
+      const id = e.id || window.AcelyaExperimentNotes.anchor(e.title);
+      return `
+        <article class="digest-card digest-exp" id="${esc(id)}" tabindex="-1">
           <h4>${sanitize(e.title)}</h4>
-          <dl>
-            <dt data-step="predict">Tahmin</dt><dd>${sanitize(e.predict)}</dd>
-            <dt data-step="do">Dene</dt><dd>${sanitize(e.do)}</dd>
-            <dt data-step="observe">Gözle</dt><dd>${sanitize(e.observe)}</dd>
-            <dt data-step="explain">Açıkla</dt><dd>${sanitize(e.explain)}</dd>
-          </dl>
-        </article>`,
-      )
-      .join("");
+          <div class="digest-exp-layout">
+            <div class="digest-exp-question">
+              <p class="digest-phase">Tahmin et</p>
+              <p>${sanitize(e.predict)}</p>
+              <details class="digest-prediction">
+                <summary>Tahminimi yaz</summary>
+                <form>
+                  <label for="${esc(id)}-yanit">Tahminin veya yorumun</label>
+                  <textarea id="${esc(id)}-yanit" required maxlength="1600" rows="3"></textarea>
+                  <button type="submit" class="digest-btn">Kaydet ve karşılaştır</button>
+                  <p class="digest-note-status" role="status"></p>
+                </form>
+              </details>
+            </div>
+            <div class="digest-exp-activity">
+              <p class="digest-phase">Dene</p>
+              <p>${sanitize(e.do)}</p>
+              <details class="digest-evidence">
+                <summary>Gözlemi ve açıklamayı aç</summary>
+                <blockquote class="digest-own-answer" hidden></blockquote>
+                <dl>
+                  <dt data-step="observe">Gözlem</dt><dd>${sanitize(e.observe)}</dd>
+                  <dt data-step="explain">Açıklama</dt><dd>${sanitize(e.explain)}</dd>
+                </dl>
+                <a class="digest-note-link" hidden>Defterimde aç</a>
+              </details>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
     return `
       <section class="digest-section" id="defter-laboratuvar" aria-labelledby="defter-laboratuvar-baslik" tabindex="-1">
-        ${sectionHead("defter-laboratuvar", "03", "Simülasyonda dene", "Tahmin → Dene → Gözle → Açıkla")}
+        ${sectionHead("defter-laboratuvar", "03", "Tahmin et ve dene")}
         ${d.lab.intro ? `<p class="digest-lab-intro">${sanitize(d.lab.intro)}</p>` : ""}
         <div class="digest-lab">${cards}</div>
       </section>`;
@@ -186,8 +207,16 @@
       <section class="digest-section digest-worked" id="defter-ornek" aria-labelledby="defter-ornek-baslik" tabindex="-1">
         ${sectionHead("defter-ornek", "05", "Çözümlü örnek", w.title || "")}
         <p class="digest-prompt">${sanitize(w.prompt)}</p>
-        <ol class="digest-steps">${w.steps.map((s) => `<li>${sanitize(s)}</li>`).join("")}</ol>
-        ${w.result ? `<p class="digest-result"><strong>Sonuç.</strong> ${sanitize(w.result)}</p>` : ""}
+        <div class="digest-solution-progress">
+          <progress max="${w.steps.length}" value="0" aria-label="Açılan çözüm adımları"></progress>
+          <span role="status">0 / ${w.steps.length} adım</span>
+        </div>
+        <ol class="digest-steps" id="ornek-cozum-adimlari">${w.steps.map(s => `<li hidden tabindex="-1">${sanitize(s)}</li>`).join("")}</ol>
+        ${w.result ? `<p class="digest-result" hidden><strong>Sonuç.</strong> ${sanitize(w.result)}</p>` : ""}
+        <div class="digest-solution-actions">
+          <button type="button" class="digest-btn" data-next-step aria-controls="ornek-cozum-adimlari">İlk adımı aç</button>
+          <button type="button" class="digest-btn" data-all-steps aria-controls="ornek-cozum-adimlari">Tüm çözümü aç</button>
+        </div>
       </section>`;
   }
 
@@ -204,7 +233,7 @@
       .join("");
     return `
       <section class="digest-section" id="defter-yanilgilar" aria-labelledby="defter-yanilgilar-baslik" tabindex="-1">
-        ${sectionHead("defter-yanilgilar", "06", "Yaygın yanılgılar", "Herkes bir kez düşer")}
+        ${sectionHead("defter-yanilgilar", "06", "Yaygın yanılgılar")}
         <div class="digest-myths">${cards}</div>
       </section>`;
   }
@@ -403,6 +432,87 @@
   }
 
   /* ── Etkileşimler ── */
+  function bindExperiments(root, d) {
+    const notes = window.AcelyaExperimentNotes;
+    const slug = d.slug || pageId;
+    root.querySelectorAll(".digest-exp").forEach((card, index) => {
+      const exp = d.lab.experiments[index];
+      const form = card.querySelector("form");
+      const input = form.querySelector("textarea");
+      const status = form.querySelector('[role="status"]');
+      const editor = card.querySelector(".digest-prediction");
+      const evidence = card.querySelector(".digest-evidence");
+      const own = evidence.querySelector("blockquote");
+      const link = evidence.querySelector("a.digest-note-link");
+      link.href = "defterim.html#" + slug + "-" + card.id;
+      let last = "";
+      function display(text, persisted) {
+        own.textContent = text;
+        own.hidden = !text;
+        link.hidden = !persisted;
+        editor.querySelector("summary").textContent = text ? "Tahminimi düzenle" : "Tahminimi yaz";
+      }
+      function refresh() {
+        const note = notes.read(slug, card.id);
+        if (input.value === last) input.value = note?.answer || "";
+        last = note?.answer || "";
+        display(last, Boolean(note));
+      }
+      refresh();
+      window.addEventListener("storage", event => {
+        if (!event.key || event.key.startsWith("acelya-deney-tahmini-v1:")) refresh();
+      });
+      window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+      input.addEventListener("input", () => { input.setCustomValidity(""); status.textContent = ""; });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const answer = input.value.trim();
+        if (!answer) {
+          input.setCustomValidity("Tahminini veya yorumunu yaz.");
+          input.reportValidity();
+          return;
+        }
+        const note = { title: textOf(exp.title), prompt: textOf(exp.predict), answer,
+          observation: textOf(exp.observe), explanation: textOf(exp.explain) };
+        let persisted = false;
+        try {
+          notes.save(slug, card.id, note);
+          persisted = true;
+          status.textContent = "Tahminin bu tarayıcıdaki defterine kaydedildi.";
+        } catch { status.textContent = "Tarayıcı kayda izin vermedi. Tahminini bu sayfada karşılaştırabilirsin."; }
+        last = input.value = answer;
+        display(answer, persisted);
+        evidence.open = true;
+        evidence.querySelector("summary").focus();
+      });
+    });
+  }
+
+  function bindWorked(root) {
+    const worked = root.querySelector(".digest-worked");
+    if (!worked) return;
+    const steps = [...worked.querySelectorAll(".digest-steps li")];
+    const next = worked.querySelector("[data-next-step]");
+    const all = worked.querySelector("[data-all-steps]");
+    const meter = worked.querySelector("progress");
+    function reveal(count) {
+      const previous = meter.value;
+      steps.forEach((step, i) => { step.hidden = i >= count; });
+      meter.value = count;
+      worked.querySelector('[role="status"]').textContent = count + " / " + steps.length + " adım";
+      const complete = count === steps.length;
+      const result = worked.querySelector(".digest-result");
+      if (result) result.hidden = !complete;
+      next.hidden = complete;
+      next.textContent = count ? "Sonraki adımı aç" : "İlk adımı aç";
+      all.textContent = complete ? "Çözümü başa al" : "Tüm çözümü aç";
+      if (count > previous) steps[previous].focus();
+      else next.focus();
+    }
+    next.addEventListener("click", () => reveal(meter.value + 1));
+    all.addEventListener("click", () => reveal(meter.value === steps.length ? 0 : steps.length));
+  }
+
   function bindDone(root, slug) {
     const btn = root.querySelector("#digestDoneBtn");
     const progress = window.AcelyaLessonProgress;
@@ -503,16 +613,17 @@
     document.head.appendChild(meta);
   }
 
-  function focusLinkedTerm() {
-    // Defter asenkron eklendiği için ilk sayfa yükünde tarayıcı hedefi henüz bulamamış olabilir.
-    if (!location.hash.startsWith("#kavram-")) return;
+  function focusLinkedTarget() {
+    // Defter sonradan eklenir. Dış bağlantıdaki hedef ilk HTML'de henüz görünmez.
+    if (!/^#(?:kavram-|deney-|defter-)/.test(location.hash)) return;
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
     const term = document.getElementById(id);
-    if (!term?.matches(".digest-glossary dt")) return;
+    if (!term?.matches(".digest-glossary dt, .digest-exp, .digest-section")) return;
+    const isTerm = term.matches(".digest-glossary dt");
     const workshop = document.querySelector(".app-workshop-target");
     const workshopLink = workshop && document.querySelector(`.app-lesson-nav a[href="#${CSS.escape(workshop.id)}"]`);
-    if (workshopLink) {
+    if (isTerm && workshopLink) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "digest-btn digest-glossary-jump";
@@ -521,12 +632,12 @@
       term.nextElementSibling.append(button);
     }
     term.focus({ preventScroll: true });
-    const align = () => term.scrollIntoView({ block: "center", behavior: "instant" });
+    const align = () => term.scrollIntoView({ block: isTerm ? "center" : "start", behavior: "instant" });
     align();
     // Yazı tipi yüklenemediğinde de defterin satırları yeniden kırılabilir.
     const observer = new ResizeObserver(() => {
       const { top, bottom } = term.getBoundingClientRect();
-      if (document.activeElement === term && (top < 0 || bottom > innerHeight)) align();
+      if (document.activeElement === term && (top < 0 || (isTerm ? bottom > innerHeight : top >= innerHeight))) align();
     });
     observer.observe(document.body);
     const listening = new AbortController();
@@ -550,13 +661,15 @@
     document.body.appendChild(section);
     document.body.classList.add("digest-ready");
     document.documentElement.classList.add("digest-ready");
+    bindExperiments(section, d);
+    bindWorked(section);
     bindDone(section, d.slug || pageId);
     bindListen(section, d);
     bindQuiz(section, d.slug || pageId);
     addTopbarButton(section);
     ensureMeta(d);
     window.dispatchEvent(new CustomEvent("acelya-digest-ready", { detail: { slug: d.slug || pageId, next: d.next?.[0] } }));
-    focusLinkedTerm();
+    focusLinkedTarget();
   }
 
   function loadCss() {

@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["pisagor"] = {
       "tan(E/2) = tan²(α/2). α/2 = 0.078481 rad, tan(α/2) = 0.078642, karesi 0.0061846. E = 2 arctan(0.0061846) = 0.012369 rad. Kart toplamı 180.708692° yazar, fazlalık etiketini 0.7087° diye yuvarlar. Napier: tan A = 1/cos α = 1.01245, A = 45.354346°. İki dar açı ile 90° toplanınca yine 180.708692° çıkar. Alan E·R² = 502 053.86 km²; kart 502 054 km² diye yuvarlar. Düz alan ab/2 = 500 000 km²'dir.",
     ],
     result:
-      "Küresel hipotenüs 1411.29754 km'dir, düz değerden 2.9160 km kısa. Tek terimli açılım 9.56 m fazla kalır, iki terim o farkı kartın basamaklarında kapatır. Açılar toplamı 180.708692°, alan 502 054 km²'dir.",
+      "Küresel modelde hipotenüs yaklaşık 1.411,29754 km’dir. Düzlem hesabı aynı iki 1.000 km’lik kenar için yaklaşık 1.414,21356 km verir. Yaklaşık 2,916 km’lik ayrım, kenarların küre yüzeyindeki yaylar olarak ölçülmesinden gelir. Kenar uzunlukları yarıçapa göre küçüldükçe düzlem yaklaşımı iyileşir.",
   },
   misconceptions: [
     {
@@ -242,5 +242,5 @@ window.ACELYA_DIGEST["pisagor"] = {
       note: "Küresel kosinüs kuralı, dik üçgen bağıntıları ve açı fazlalığı (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

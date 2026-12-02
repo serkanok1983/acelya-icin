@@ -52,7 +52,7 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
       {
         title: "Kare almak toplamaya dağılmaz",
         predict: "(5 + 3)² ile 5² + 3² aynı sayı mı? Farkları ne kadar olmalı?",
-        do: "01 sekmesinde \"Özdeşlikler: resimle ispat\" bölümüne in. Özdeşlik menüsünde (a + b)² = a² + 2ab + b² seçili iken a = 5, b = 3 yap. Sonra a = 2, b = 1 dene. En son menüden a² − b² = (a + b)(a − b)'yi seç, a = 7, b = 3 yap ve \"Parçayı taşı\" kaydırıcısını %100'e getir.",
+        do: "“01 · İfade ve özdeşlik” sekmesindeki “Özdeşlikler: resimle ispat” bölümünde (a + b)² özdeşliğini seç. a = 5 ve b = 3 için iki ab dikdörtgeninin alanlarını bul. a = 2 ve b = 1 ile yinele. Sonra a² − b² özdeşliğinde a = 7, b = 3 yap. “Parçayı taşı”yı %100’e getirip şeklin ve alanın nasıl değiştiğini karşılaştır.",
         observe: "a = 5, b = 3: sol taraf 64, sağ taraf \"25 + 30 + 9 = 64\", sık yapılan yanlış 34 ve altında \"eksik 2ab = 30\". Resimde büyük karenin içinde iki tane ab dikdörtgeni görünür. a = 2, b = 1 iken 9 ve 5, eksik 2ab = 4. a² − b² resminde sol \"49 − 9 = 40\", sağ \"10·4 = 40\"; L biçimli parça kesilip yan çevrilince kenarları a + b = 10 ve a − b = 4 olan dikdörtgen olur.",
         explain: "(a + b)² = (a + b)(a + b) dağılmayla dört çarpım verir: a², ab, ba, b². a² + b² ortadaki iki dikdörtgeni unutur, fark her zaman 2ab'dir. Sayılarla denemek yalnız örnektir; resim a ve b ne olursa olsun geçerli bir akıl yürütmedir, çünkü bir alanı parçalara bölmek ya da parçaları kesip taşımak alanı değiştirmez.",
       },
@@ -103,7 +103,7 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
       "Denetle: x² + 7x − 60 = 0 için Δ = 7² − 4·1·(−60) = 289, √Δ = 17, x = (−7 ± 17)/2, kökler −12 ve 5. Sayfa da aynı adımları ve \"Kökler: −12 ve 5\" satırını gösterir.",
       "Anlamlı mı: uzunluk negatif olamaz, −12 atılır. En 5 cm, boy 12 cm; 5·12 = 60 cm². Denklemin iki çözümü var, problemin tek.",
     ],
-    result: "En 5 cm, boy 12 cm. Tam kareye tamamlama ile kök formülü aynı sonucu verir, çünkü kök formülü bu tamamlamanın genel hâlidir.",
+    result: "Denklemin iki kökü 5 ve −12’dir. Uzunluk pozitif olduğu için en 5 cm, boy 12 cm seçilir. Her iki koşulu da denetleyebilirsin. 12 − 5 = 7 cm boy farkını, 12 × 5 = 60 cm² ise alanı verir. Yalnız alanı kontrol etmek, örneğin 6 × 10 dikdörtgenini de yanlışlıkla kabul ederdi.",
   },
   misconceptions: [
     {
@@ -173,5 +173,5 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
     { title: "MacTutor: François Viète", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Viete/", note: "1591 tarihli <em>In artem analyticam isagoge</em>; bilinmeyenler için ünlüler, bilinenler için ünsüzler." },
     { title: "Wikipedia: La Géométrie", url: "https://en.wikipedia.org/wiki/La_G%C3%A9om%C3%A9trie", note: "1637, <em>Yöntem Üzerine Konuşma</em>'nın eki; x, y, z bilinmeyen, a, b, c sabit; üs gösterimi ve kareler için aa yazımı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

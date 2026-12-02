@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["lazer-ve-uyarilmis-salim"] = {
       "Sayfada dene: 03 sekmesinde Soğurulan pompa gücü'nü 10,0 W yap. Ölçülen çıkış 6,85 W, ölçülen salınım frekansı 279 kHz, eşiğe varış 23,7 µs; kararlı N yine 9,160 × 10¹⁴, eşik pompası 979 mW.",
     ],
     result:
-      "τ<sub>c</sub> = 13,0 ns, N<sub>eş</sub> = 9,160 × 10¹⁴, P<sub>eş</sub> = 0,979 W, 10 W'ta 6,85 W çıkış ve 279 kHz durulma salınımı. Pompayı 5 W'tan 10 W'a çıkarmak frekansı √(9,21/4,11) ≈ 1,50 kat artırır (186 kHz'den 279 kHz'e).",
+      "Bu ideal rezonatör hesabı foton ömrünü 13,0 ns, eşik pompa gücünü yaklaşık 0,979 W verir. Foton ömrü tek bir niceliğin azalma süresidir. Pompa değişince çıkışta görülen salınımın periyodu ise ışık alanı ile uyarılmış atom sayısının birlikte nasıl değiştiğini anlatır. Bu iki zamanı grafikte ayrı oku.",
   },
   misconceptions: [
     {
@@ -197,5 +197,5 @@ window.ACELYA_DIGEST["lazer-ve-uyarilmis-salim"] = {
     { title: "Wikipedia · Maser", url: "https://en.wikipedia.org/wiki/Maser", note: "1953 Columbia amonyak maseri ve yaklaşık 24 GHz frekansı, Basov ile Prokhorov'un 1952 sunumu ve 1954 yayını (İngilizce)." },
     { title: "Wikipedia · Nd:YAG laser", url: "https://en.wikipedia.org/wiki/Nd:YAG_laser", note: "1064 nm geçişi, 230 µs floresans ömrü ve Geusic ile çalışma arkadaşlarının 1964 Bell Laboratuvarları gösterimi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

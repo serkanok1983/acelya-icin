@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kar Örtüsünün Su Eşdeğeri · Açelya’nın Yeri</title>
+  <meta name="description" content="Karda ölçülen yirmi santimetre kalınlık, eridiğinde kaç milimetre suya dönüşür? Aynı kalınlıktaki sıkı kar daha fazla kütle taşır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="karin-su-esdegeri">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Kar Örtüsünün Su Eşdeğeri</h1><p>Karda ölçülen yirmi santimetre kalınlık, eridiğinde kaç milimetre suya dönüşür?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="cm" data-unit="mm" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Eş kalınlıkta iki örtü</h2>
+      <p>Düz, bir metrekarelik iki ölçüm alanında kar kalınlığını bir cetvelle okuyorsun. Bir alanda karın ortalama yoğunluğu 100 kg/m³, diğerinde 300 kg/m³. Kar bütünüyle eritiliyor ve suyun hiçbir yere kaçmadığı kabul ediliyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Kar örtüsü kalınlığı (cm)</label></legend>
+          <output for="girdi">20 cm</output>
+          <input aria-label="Kar örtüsü kalınlığı" id="girdi" type="range" min="0" max="8" value="4" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Kar örtüsü kalınlığı (cm) boyunca mm cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Yoğunluk 100 kg/m³</span><span>Yoğunluk 300 kg/m³</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Yoğunluk 100 kg/m³ için 20 mm, Yoğunluk 300 kg/m³ için 60 mm okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Kar Örtüsünün Su Eşdeğeri · mm</caption>
+            <thead><tr><th scope="col">Kar örtüsü kalınlığı (cm)</th><th scope="col">Yoğunluk 100 kg/m³</th><th scope="col">Yoğunluk 300 kg/m³</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="0.0"><th scope="row">0</th><td>0</td><td>0</td></tr>
+              <tr data-x="5" data-a="5.0" data-b="15.0"><th scope="row">5</th><td>5</td><td>15</td></tr>
+              <tr data-x="10" data-a="10.0" data-b="30.0"><th scope="row">10</th><td>10</td><td>30</td></tr>
+              <tr data-x="15" data-a="15.0" data-b="45.0"><th scope="row">15</th><td>15</td><td>45</td></tr>
+              <tr data-x="20" data-a="20.0" data-b="60.0"><th scope="row">20</th><td>20</td><td>60</td></tr>
+              <tr data-x="25" data-a="25.0" data-b="75.0"><th scope="row">25</th><td>25</td><td>75</td></tr>
+              <tr data-x="30" data-a="30.0" data-b="90.0"><th scope="row">30</th><td>30</td><td>90</td></tr>
+              <tr data-x="35" data-a="35.0" data-b="105.0"><th scope="row">35</th><td>35</td><td>105</td></tr>
+              <tr data-x="40" data-a="40.0" data-b="120.0"><th scope="row">40</th><td>40</td><td>120</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Aynı kalınlıktaki sıkı kar daha fazla kütle taşır. Su eşdeğeri, karın kütlesini aynı alana yayılmış sıvı su tabakasının kalınlığıyla ifade eder.</p><p>Su eşdeğeri (mm) = kar kalınlığı (cm) × 10 × kar yoğunluğu / 1.000.</p><p>Örtü içinde buz katmanları ve farklı yoğunluktaki tabakalar olabilir. Tek yoğunluk ancak hacim ağırlıklı ortalamayı temsil ediyorsa tüm kar sütununa uygulanabilir.</p></section>
+  </main>
+</body>
+</html>

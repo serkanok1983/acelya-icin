@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["veri-yapilari"] = {
       "Ölçeği büyüt: bir milyon eklemede katlama 2 000 000'dan az kopya yapar. Sabit artışta j = 124 999 olur ve toplam 8 × 124 999 × 125 000 ÷ 2 ≈ 6,25 × 10¹⁰ kopyaya varır. Sayfanın kaydırıcısı 4096'da biter; bu son adım formülün uzatılmasıdır, bir ölçüm değildir.",
     ],
     result:
-      "İkiye katlamada 1000 ekleme 1023 ek kopya (ekleme başına 1,023), sekizer büyümede 62 000 ek kopya (ekleme başına 62) ister. Katlamalı büyümede eklemenin <strong>amortize</strong> maliyeti sabittir, sabit artışta n ile doğru orantılı büyür. Bedel bellektir: katlanan dizi büyümenin hemen ardından yarı yarıya boştur. Model yalnızca kopyaları sayar; bellek ayırmanın kendi süresi ve önbellek etkileri hesapta yoktur.",
+      "1.000 eklemede kapasiteyi ikiye katlayan dizi 1.023, sekizer büyüyen dizi 62.000 eski eleman kopyalar. Son eklenen öğelerin ilk kez yazılması iki sayaca da dahil değildir. Ekleme başına ortalama sırasıyla 1,023 ve 62 kopyadır. Seyrek ama büyük kopyalamaların tek bir işlemi pahalı kılabilmesi, uzun dizideki ortalama maliyetin sabit kalmasıyla uyumludur.",
   },
   misconceptions: [
     {
@@ -216,5 +216,5 @@ window.ACELYA_DIGEST["veri-yapilari"] = {
     { title: "Python belgeleri · heapq modülü", url: "https://docs.python.org/3/library/heapq.html", note: "Sayfadaki min-heap'in aynısı: dizi gösterimi, 2i+1 / 2i+2 kuralı ve heapsort örneği." },
     { title: "Wikipedia · Hash table", url: "https://en.wikipedia.org/wiki/Hash_table", note: "Luhn'un 1953 yazışması, yük faktörü, zincirleme ve açık adresleme; tarihçe ve karmaşıklık tablosu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

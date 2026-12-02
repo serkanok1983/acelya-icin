@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["bilimsel-yontem-olcme-ve-belirsizlik"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Her ölçüm üç şey taşır: sayı, birim ve belirsizlik. Bir ölçeği oku, belirsizliği formülden ve Monte Carlo ile geçir, sistematik hatayı kalibrasyonla yakala, modelini artıklara sorgulat.",
+    "Cetvelin en küçük bölmesi hangi farkı seçebileceğini gösterir. Aynı uzunluğu birçok kez ölçtüğünde hangi hata küçülür, hangi sapma kalır? Ölçümleri ve kalibrasyon sonuçlarını karşılaştır.",
   hook:
-    "Milimetre bölmeli bir cetvelle okunan 400 uzunluğun hiçbiri yarım milimetreden fazla yanılmaz; yine de \"belirsizlik ± 0,5 mm\" demek yanlış olur. Doğru sayı 0,29 mm'dir. On bin ölçümün ortalaması ise gerçek değerden 0,63 mm uzakta durmaya devam edebilir. Bu iki şaşırtıcı sayının nedeni aynı soruda: belirsizlik tam olarak neyi ölçer?",
+    "Bir cetveli en yakın milimetreye okuyorsun. Başka hata yoksa yalnız yuvarlamadan gelen fark en fazla 0,5 mm olur. Bu aralıkta her değeri eşit olası sayarsan standart belirsizlik yaklaşık 0,29 mm çıkar. İlki en büyük sapmayı, ikincisi dağılımın standart sapmasını anlatır. Cetvelin sıfırı kaymışsa ölçümü tekrarlamak hangisini çözebilir?",
   bigIdea:
     "Standart belirsizlik hatanın aşamayacağı bir sınır değil, <strong>standart sapma olarak ifade edilmiş</strong> belirsizliktir: nereden geldiği (A ya da B türü) bellidir, formüllerden kurallı biçimde geçer ve yalnız rastgele kısım ortalamayla küçülür; sistematik kısım ancak bir referansla karşılaştırarak bulunur.",
   story: [
@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["bilimsel-yontem-olcme-ve-belirsizlik"] = {
       "Payları eşitlemek için 2u_T/T = 0,0020 olmalı: u_T = 0,0010 × 2,006 s ≈ 0,0020 s. 02. sekmede T'nin u'sunu 0,002 yap: bütçe yaklaşık yarı yarıya bölünür ve u_c 0,028 m/s² civarına iner.",
     ],
     result:
-      "g = (9,811 ± 0,053) m/s², k = 2 ile ± 0,11 m/s². Belirsizliğin % 86'sı periyottan gelir; L'yi daha iyi ölçmek neredeyse hiçbir şey kazandırmaz, zamanlamayı iyileştirmek ise u_c'yi yaklaşık yarıya indirir.",
+      "Standart belirsizlikle sonuç g = (9,811 ± 0,053) m/s²’dir. Kapsama çarpanı 2 alınırsa genişletilmiş belirsizlik 0,11 m/s² olur. Zamanlama terimi toplam varyansın yaklaşık %86’sını oluşturur. İyileştirme kararını verirken bu payı kullan. İki belirsizlik aralığı aynı ölçümden, iki ayrı kapsama seçiminden gelir.",
   },
   misconceptions: [
     {
@@ -201,5 +201,5 @@ window.ACELYA_DIGEST["bilimsel-yontem-olcme-ve-belirsizlik"] = {
     { title: "BIPM · JCGM yayınları (GUM ve Ek 1)", url: "https://www.bipm.org/en/committees/jc/jcgm/publications", note: "JCGM 100:2008 (GUM) ve Monte Carlo ile dağılım yayan JCGM 101:2008, PDF olarak. GUM'un önsözü CIPM 1977, INC-1 (1980) ve CIPM onayının (1981, 1986) tarihçesini, 2.3 bölümü burada kullanılan terimlerin tanımlarını, 7.2.6 iki anlamlı basamak uzlaşmasını verir (İngilizce)." },
     { title: "Wikipedia · Least squares", url: "https://en.wikipedia.org/wiki/Least_squares", note: "Tarihçe: Legendre 1805, Gauss 1809 ve öncelik tartışması, Ceres'in yeniden bulunması (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

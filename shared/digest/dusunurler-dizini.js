@@ -80,7 +80,7 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
       "Hume kartındaki derse geç. Gözlenen olaylar ile gelecek iddiasını ayır.",
       "İtirazı aç ve yöntemin hangi başarısına başvurulduğunu incele."
     ],
-    "result": "Dizin ilgili ders ve argümanı gösterir. Savı taşıyan gerekçe dersin içinde incelenir."
+    "result": "Dizindeki Hume kartı bizi düzenli gözlemlerden gelecek hakkında nasıl sonuç çıkardığımız sorusuna götürür. Kartın dönem etiketi aramayı daraltır. Felsefi gerekçeyi sınamak için derste geçmiş tekrarların hangi ek varsayımla yarına taşındığını belirlemek gerekir."
   },
   "misconceptions": [
     {
@@ -185,5 +185,5 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
       "note": "İbn Sînâ’nın farklı adlandırmaları ve kavramları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

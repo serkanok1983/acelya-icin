@@ -113,7 +113,7 @@ window.ACELYA_DIGEST["psikiyatri-tarihi-ve-tani-sistemleri"] = {
       "Adlandır: Landis–Koch'ta 0,646 “önemli ölçüde”, Fleiss'ta “orta–iyi”, DSM-5 aralıklarında “çok iyi”. Sayfada dene: 02'de hücrelere 12, 6, 4, 78 yaz ve “κ'yı yorumlama ölçeği” menüsünü değiştir; durum satırı ayrıca yaygınlık dengesizliğinin 0,66 olduğunu not eder.",
     ],
     result:
-      "κ ≈ 0,646 (en büyük κ ≈ 0,929). Aynı sayı üç ölçekte üç farklı adla anılır: ölçek bir uzlaşımdır, ölçümün parçası değildir.",
+      "Değerlendiriciler 100 vakanın 90’ında uzlaşmıştır. Kategori sıklıkları hesaba katılınca κ yaklaşık 0,646, bu sıklıklarla ulaşılabilecek üst sınır yaklaşık 0,929 çıkar. Aynı κ için farklı sözel etiketler kullanılabilir. Uzlaşmanın yüksekliği, iki değerlendiricinin gerçek durumu doğru tanıdığını tek başına göstermez.",
   },
   misconceptions: [
     {
@@ -187,5 +187,5 @@ window.ACELYA_DIGEST["psikiyatri-tarihi-ve-tani-sistemleri"] = {
     { title: "Wikipedia · Rosenhan experiment", url: "https://en.wikipedia.org/wiki/Rosenhan_experiment", note: "Çalışmanın iddiaları, izleme çalışması, Spitzer ve Kety itirazları, Cahalan (2019) ve sonraki tartışma (İngilizce)." },
     { title: "TDV İslâm Ansiklopedisi · Bîmâristan", url: "https://islamansiklopedisi.org.tr/bimaristan", note: "İslam dünyasında hastanelerin tarihi; İbn Tolun hastanesi (872) ve Edirne II. Bayezid Dârüşşifâsı (1484–1488)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

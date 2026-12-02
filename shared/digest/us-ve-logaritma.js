@@ -131,7 +131,7 @@ window.ACELYA_DIGEST["us-ve-logaritma"] = {
       "Sürekli eklemede A = P·e<sup>rt</sup> = 10 000·e<sup>1,2</sup> ≈ 33 201,17 TL. Fark 33 201,17 − 33 003,87 = 197,30 TL'dir; sıklaştırmanın etkisi bir sınıra dayanır.",
     ],
     result:
-      "A ≈ 33 003,87 TL; katlanma süresi ≈ 5,81 yıl; sürekli faiz yalnız ≈ 197,30 TL ekler. Bunu 02 sekmesindeki “Faiz” bölümünde (10 000 TL, %12, 10 yıl, aylık; sonra “Sürekli (e ile)”) kendin görebilirsin.",
+      "Aylık bileşik faizle 10 yıl sonunda yaklaşık 33.003,87 TL, sürekli bileşikte bunun yaklaşık 197,30 TL fazlası elde edilir. Aylık modelde sürekli zamanla yazılan ikiye katlanma eşiği 5,81 yıldır. Faiz yalnız ay sonunda hesaba ekleniyorsa bakiyenin ilk kez iki katı aşmasını 70. ay sonunda görürsün.",
   },
   misconceptions: [
     {
@@ -213,5 +213,5 @@ window.ACELYA_DIGEST["us-ve-logaritma"] = {
     { title: "Wikipedia: Moment magnitude scale", url: "https://en.wikipedia.org/wiki/Moment_magnitude_scale", note: "Hanks ve Kanamori'nin 1979 tanımı; bir birimde yaklaşık 32, iki birimde 1000 kat enerji." },
     { title: "OpenStax: College Algebra 2e", url: "https://openstax.org/details/books/college-algebra-2e", note: "Üniversite öncesi cebir için açık lisanslı ders kitabı; konuyu alıştırmalarla tekrar etmek isteyene genel başvuru." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

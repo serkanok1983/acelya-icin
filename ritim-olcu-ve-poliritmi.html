@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü</title>
-<meta name="description" content="Ölçüde payda notası vuruşu belirler: bir ölçünün süresini, vuruş süresini ve 9/8 aksak gruplarını hesapla; poliritmide iki nabızın birlikte vurduğu döngüyü LCM ile bul. Sessiz de okunur; tıklama ile kısa tık sesi.">
+<meta name="description" content="4/4 ile 6/8’in süresini hesapla, 9/8’de vurguları yer değiştirerek ölçüyü dinle. İki ritmin yeniden buluştuğu anı çizelgede bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
+  <script defer src="shared/worked-figures.js"></script>
 <style>
 .ro-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
 .ro-tabs button{flex:1 1 140px;padding:13px 8px;font:inherit;font-size:.86rem;min-height:44px}
@@ -58,7 +59,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="ritim-olcu-ve-poliritmi">
 <main class="app-content">
 <h1>Ritim, Ölçü ve Döngü</h1>
-<p class="hint">Zaman imzası (4/4, 9/8…) bir ölçüde kaç vuruş olduğunu ve hangi notanın vuruşu taşıdığını yazar; tempo (BPM) o vuruşun ne kadar sürdüğünü verir. Bu sayfada bir ölçünün süresini hesaplar, 9/8’in farklı aksak gruplarını karşılaştırır ve iki ayrı nabız döngüsünün ne zaman üst üste geldiğini poliritmiyle okursun. Her şey sessiz de anlaşılır; dinletmek için düğmeye basman yeterli.</p>
+<p class="hint">Altı sekizliği önce tek tek, sonra üçer üçer say. Aynı süreyi iki ana vuruş olarak duyabilir misin? Ölçü süresini hesapla, 9/8’in vurgularını değiştir ve iki ayrı ritmin hangi adımda birlikte vurduğunu izle.</p>
 
 <div class="ro-neighbors" aria-label="Komşu sayfalar">
 <a href="muzik-kurami-ve-akort.html">Müzik Kuramı ve Akort</a> ·
@@ -81,24 +82,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <section id="olcu" role="tabpanel" aria-labelledby="tab-olcu">
 <div class="ro-grid"><div>
-<div class="ro-plate"><h2>Bir ölçü: vuruş kutuları</h2>
-<canvas class="ro-canvas" id="olcuCanvas" role="img" aria-label="Seçilen ölçüde bir ölçülük vuruş kutuları; her kutu bir vuruşu temsil eder"></canvas>
-<p class="ro-caption">Her kutu bir vuruş. Birinci vuruş vurgulu çizilir. Pay (üst sayı) ölçüdeki vuruş sayısı; payda hangi notanın bir vuruşu taşıdığını belirler (bu sayfada payda = vuruş notası).</p></div>
+<div class="ro-plate"><h2>Bir ölçünün alt bölümleri</h2>
+<canvas class="ro-canvas" id="olcuCanvas" role="img" aria-label="Ölçüdeki eşit nota birimleri ve grup başlangıçları"></canvas>
+<p class="ro-caption">Her kutu paydada yazan nota kadar sürer. 6/8 seçildiğinde çizimler üçer sekizlikten iki grubu gösterir.</p></div>
 <div class="ro-stats" aria-live="polite">
 <div class="ro-stat is-key"><small>Ölçü süresi</small><strong id="olcuBar">—</strong></div>
-<div class="ro-stat"><small>Vuruş süresi</small><strong id="olcuBeat">—</strong></div>
-<div class="ro-stat"><small>Zaman imzası</small><strong id="olcuSig">—</strong></div>
+<div class="ro-stat"><small>Birim nota süresi</small><strong id="olcuBeat">—</strong></div>
+<div class="ro-stat"><small>Ölçü işareti</small><strong id="olcuSig">—</strong></div>
 </div>
 <p class="ro-status" id="olcuStatus" role="status"></p>
 </div>
 <aside class="ro-panel"><h2>Ölçü kurmak</h2>
-<div class="ro-field"><label for="olcuN">Vuruş sayısı (pay) <output id="olcuNOut">4</output></label><input type="range" id="olcuN" min="2" max="12" step="1" value="4"></div>
-<div class="ro-field"><label for="olcuUnit">Vuruş notası (payda)</label>
+<div class="ro-field"><label for="olcuN">Birim sayısı (pay) <output id="olcuNOut">4</output></label><input type="range" id="olcuN" min="2" max="12" step="1" value="4"></div>
+<div class="ro-field"><label for="olcuUnit">Nota değeri (payda)</label>
 <select id="olcuUnit"><option value="2">2 (yarım nota)</option><option value="4" selected>4 (dörtlük)</option><option value="8">8 (sekizlik)</option><option value="16">16 (onaltılık)</option></select></div>
-<div class="ro-field"><label for="olcuBpm">Tempo (BPM) <output id="olcuBpmOut">96</output></label><input type="range" id="olcuBpm" min="40" max="200" step="1" value="96"></div>
+<div class="ro-field"><label for="olcuBpm">Dakikadaki dörtlük sayısı <output id="olcuBpmOut">96</output></label><input type="range" id="olcuBpm" min="40" max="200" step="1" value="96"></div>
 <div class="ro-row"><button type="button" class="app-btn-ghost" id="olcuReset">Sıfırla</button></div>
-<div class="ro-formula">BPM: dörtlük başına dakikadaki vuruş sayısı (metronom gösterimi).<br>Vuruş süresi = (60 / BPM) · (4 / payda) s<br>Ölçü süresi = pay · vuruş süresi</div>
-<p class="ro-note ro-limit">Basit ölçü modeli: her vuruş eşit; noktalı, bağ ve aksan dışarıda. 6/8 gibi bileşik ölçülerde yorum farklı olabilir; burada pay kadar sekizlik vuruş sayılır.</p>
+<div class="ro-formula">Dörtlük süresi = 60 / BPM saniye<br>Birim nota süresi = dörtlük süresi × (4 / payda)<br>Ölçü süresi = pay × birim nota süresi</div>
+<p class="ro-note ro-limit">6/8’i üçer üçer sayarken iki ana vuruş duyarsın. Her ana vuruş noktalı dörtlük, her kutu bir sekizliktir.</p>
 </aside></div>
 </section>
 
@@ -182,7 +183,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="https://en.wikipedia.org/wiki/Polyrhythm">Wikipedia · Polyrhythm</a></li>
 <li><a href="https://www.britannica.com/art/meter-music">Britannica · Metre (music)</a></li>
 <li><a href="https://www.metmuseum.org/art/collection/search?q=metronome">Met Museum · metronome</a></li>
-<li><a href="https://www.gutenberg.org/ebooks/4939">Project Gutenberg · W. S. B. Mathews, How to Understand Music (1880)</a></li>
+<li><a href="https://archive.org/details/howtounderstandm00math">W. S. B. Mathews · How to Understand Music (1881)</a></li>
 </ul>
 </details>
 </main>
@@ -333,23 +334,26 @@ function drawOlcu() {
   put("olcuBar", `${fmt(bar, 2)} s`);
   put("olcuBeat", `${fmt(beat, 2)} s`);
   put("olcuSig", `${n}/${unit}`);
+  const compoundDuple = n === 6 && unit === 8;
   const pad = 14, boxH = h - 2 * pad;
   const gap = 4;
   const boxW = (w - 2 * pad - gap * (n - 1)) / n;
   for (let i = 0; i < n; i++) {
     const x = pad + i * (boxW + gap);
-    g.fillStyle = i === 0 ? pal.accent : pal.input;
+    const groupStart = i === 0 || (compoundDuple && i === 3);
+    g.fillStyle = groupStart ? pal.accent : pal.input;
     g.strokeStyle = pal.border;
     g.lineWidth = 1;
     g.beginPath();
     g.roundRect(x, pad, boxW, boxH, 6);
     g.fill(); g.stroke();
-    g.fillStyle = i === 0 ? "#fff" : pal.text;
+    g.fillStyle = groupStart ? "#fff" : pal.text;
     g.font = "600 13px system-ui,sans-serif";
     g.textAlign = "center";
-    g.fillText(String(i + 1), x + boxW / 2, pad + boxH / 2 + 5);
+    g.fillText(compoundDuple ? String(i % 3 + 1) : String(i + 1), x + boxW / 2, pad + boxH / 2 + 5);
   }
-  $("olcuStatus").textContent = `${n}/${unit} ölçüsünde payda ${unit} = bir vuruş bir ${unit === 2 ? "yarım" : unit === 4 ? "dörtlük" : unit === 8 ? "sekizlik" : "onaltılık"} nota. Tempo ${bpm} iken bir ölçü ${fmt(bar, 3)} saniye sürer.`;
+  $("olcuStatus").textContent = `${n}/${unit} ölçüsünde payda ${unit} = bir kutu bir ${unit === 2 ? "yarım" : unit === 4 ? "dörtlük" : unit === 8 ? "sekizlik" : "onaltılık"} nota. Dörtlük = ${bpm} iken bir ölçü ${fmt(bar, 3)} saniye sürer.` +
+    (compoundDuple ? ` Üçer sekizlikten oluşan iki ana vuruşun her biri ${fmt(3 * beat, 3)} saniyedir.` : "");
 }
 
 function drawAksak() {

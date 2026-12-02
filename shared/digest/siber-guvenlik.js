@@ -122,18 +122,17 @@ window.ACELYA_DIGEST["siber-guvenlik"] = {
     },
   ],
   worked: {
-    title: "Kâğıt üstünde oyuncak RSA: anahtar, şifre ve bir zaaf",
+    title: "Bir dosyanın kopyasını ve kaynağını nasıl doğrularsın?",
     prompt:
-      "p = 61, q = 53 ve açık üs e = 17 veriliyor (03 sekmesinin varsayılan RSA anahtarı). Gizli üs d'yi genişletilmiş Öklid algoritmasıyla bul, m = 65 sayısını şifrele ve şifreli sayıyı 2¹⁷ ile çarpan birinin, anahtarı bilmeden açık metne ne yaptığını göster.",
+      "Bir okul ders notunu herkese açık yayımlıyor. Bir öğrenci dosyayı arkadaşından aldı. İki ayrı sorusu var. Dosya okulun yayımladığıyla aynı mı? Dosyanın gerçekten okuldan geldiğini nasıl bilebilir? Özet, imza ve şifrelemenin bu sorulardaki görevlerini ayır.",
     steps: [
-      "Modül ve Euler fonksiyonu: n = p·q = 61·53 = 3233; φ(n) = (p − 1)(q − 1) = 60·52 = 3120. Açık anahtar (n, e) = (3233, 17) çiftidir. e ile φ(n) aralarında asal olmalıdır: 17 asaldır ve 3120'yi bölmez, koşul sağlanır.",
-      "Gizli üs, e·d ≡ 1 (mod φ(n)) eşitliğini sağlayan d'dir. Öklid: 3120 = 183·17 + 9; 17 = 1·9 + 8; 9 = 1·8 + 1. Geriye doğru: 1 = 9 − 8 = 9 − (17 − 9) = 2·9 − 17 = 2·(3120 − 183·17) − 17 = 2·3120 − 367·17. Demek ki 17·(−367) ≡ 1; eksi sayıya 3120 eklenir: d = 3120 − 367 = 2753. Sınama: 17·2753 = 46 801 = 15·3120 + 1.",
-      "Neden geri açılır: e·d = 1 + 15·φ(n). Euler teoremine göre m ile n aralarında asalsa m<sup>φ(n)</sup> ≡ 1 (mod n); o hâlde (m<sup>e</sup>)<sup>d</sup> = m·(m<sup>φ(n)</sup>)<sup>15</sup> ≡ m. d'yi bulmak için φ(n)'yi, onun için de p ile q'yu bilmek gerekir; gizlilik n'yi çarpanlarına ayırmanın zorluğuna yaslanır.",
-      "Şifreleme: c = 65¹⁷ mod 3233. 17 = 16 + 1 olduğundan dört kare ve bir çarpma yeter: 65² = 4225 ≡ 992; 992² = 984 064 ≡ 1232; 1232² = 1 517 824 ≡ 1547; 1547² = 2 393 209 ≡ 789; 789·65 = 51 285 ≡ 2790. Sayfadaki şifreli c kartı 2790, geri açılan değer kartı 65 gösterir.",
-      "Zaaf: saldırgan c′ = 2¹⁷·c mod n hesaplar. 2¹⁷ = 131 072 ≡ 1752; 1752·2790 = 4 888 080 ≡ 3017 (mod 3233). Alıcı 3017'yi gizli üsle açınca (2¹⁷·65¹⁷)<sup>d</sup> = (2·65)<sup>17·d</sup> ≡ 130 bulur. Açık metin, anahtar hiç bilinmeden ikiyle çarpılmıştır; sayfanın son iki kartı aynı 130'u gösterir.",
+      "Dosya herkese açık olduğundan okuyucunun ihtiyacı içerik bütünlüğü ve kaynağın doğrulanmasıdır. Önce bu iki iddiayı ayrı yaz.",
+      "Sayfanın özet sekmesinde aynı metni iki kez kullanırsan aynı özet hesaplanır. Bir biti değiştirince çıktının nasıl farklılaştığını gözle. Öğrencinin elinde okulun güvenilir bir kanaldan duyurduğu özet varsa kendi kopyasının özetiyle karşılaştırabilir.",
+      "Bir dosya ve özeti aynı doğrulanmamış iletiden geliyorsa eşleşme, gönderenin kimliğini tek başına göstermez. Okulun imzasını doğrulamak için öğrenci, okula ait olduğunu önceden doğruladığı açık anahtarı kullanır.",
+      "İmza doğrulanırsa öğrenci içeriği bu anahtarla ilişkilendirebilir ve değişiklikleri denetleyebilir. Notun başkaları tarafından okunabilmesi bu denetimin amacına uygundur.",
     ],
     result:
-      "d = 2753, c = 2790 ve 2¹⁷·c açılınca 130 = 2·65. İşlem doğrudur ama tek başına güvenli değildir: dolgusuz, 'ders kitabı' RSA belirlenimcidir (aynı m hep aynı c'yi verir) ve çarpımsaldır. Gerçek sistemler iletiyi şifrelemeden önce rastgele dolguyla sarar (şifrelemede OAEP, imzada PSS). Buradaki n dört basamaklıdır ve elle çarpanlarına ayrılır; gerçek modüller en az 2048 bittir.",
+      "Güvenilen bir özet, dosyanın eldeki kopyasını karşılaştırmaya yarar. Doğrulanmış bir açık anahtarla sınanan imza, kaynağı ve içeriği birlikte denetleyebilir. Erişimi sınırlamak istendiğinde ayrıca gizlilik sağlayan bir yöntem gerekir.",
   },
   misconceptions: [
     {
@@ -234,5 +233,5 @@ window.ACELYA_DIGEST["siber-guvenlik"] = {
     { title: "MDN · SubtleCrypto.digest()", url: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest", note: "Tarayıcının yerleşik SHA-256 işlevi. Sayfa özeti kendi yazdığı kodla hesaplar; aynı iletiyi bu API'ye verip sonucu karşılaştırarak kendi deneylerine başlayabilirsin." },
     { title: "NIST · Cryptography", url: "https://www.nist.gov/cryptography", note: "AES, SHA-2 ve kuantum sonrası standartları yayımlayan kurumun giriş sayfası; standartların güncel durumu için (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tarihsel Adreste Değişen Sokak Adları</title>
+  <meta name="description" content="Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/insan-karsilastirma.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/insan-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="tarihi-adres-ve-sokak-adi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Tarihsel Adreste Değişen Sokak Adları</h1><p>İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?</p></header>
+    <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
+      <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
+      <p>Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. Sokak adları değişebilir, kapı numaraları yenilenebilir ve aynı ad birden fazla mahallede bulunabilir. Yalnız ada dayanan bir eşleme dükkânı haritada ansızın başka yere taşınmış gibi gösterebilir.</p>
+      <p class="lesson-limit">Ekrandaki arşiv kayıtları yöntemi denemek için yazılmış kurmaca belgelerdir.</p>
+      <fieldset class="insan-secim"><legend>Görünüm</legend><label><input type="radio" name="gorunum" value="0"> Eski adres defteri</label><label><input type="radio" name="gorunum" value="1"> Ad değişimi kararı</label><label><input type="radio" name="gorunum" value="ikisi" checked> Yan yana</label></fieldset>
+      <div class="insan-alan"><article data-belge><h3>Eski adres defteri</h3><blockquote>Çam Mahallesi
+Değirmen Sokağı 6
+Kemer Han yanı</blockquote><details><summary>Okuma notu</summary><p>Mahalle ve han, sokak adından ve kapı numarasından bağımsız konum ipuçları verir.</p><p>Eski kaydı aynen saklamak eşleme işleminin geri izlenmesini sağlar. “Han yanı” tek başına hangi cephe veya parselin kastedildiğini belirlemez.</p></details></article>
+<article data-belge><h3>Ad değişimi kararı</h3><blockquote>“Çam Mahallesi&#x27;ndeki Değirmen Sokağı bundan böyle Pınar Sokağıdır.”</blockquote><details><summary>Okuma notu</summary><p>Karar aynı mahalle için iki sokak adını doğrudan ilişkilendirir. Kapıların da aynı numarada kaldığı söylenmiyor.</p><p>Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir.</p></details></article></div>
+      <details><summary>Yorumun sınırı</summary><p>Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır.</p></details>
+    </section>
+  </main>
+</body>
+</html>

@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["maxwell-denklemleri-ve-alanlar"] = {
       "Sayfada dene: 02. sekmede Ampère–Maxwell deneyinin varsayılanında yol plakaların 5 cm üstündedir ve yolda B = 4.000 µT okunur; S₂ kabı 0.2500 A yer değiştirme akımı (bulduğumuz sayı) ile plakanın 0.7500 A'lik payını toplar. <strong>Yol plakaların arasında</strong>'ya basınca (z₀ = 0) Biot–Savart toplamı 0.250321 A ve yolda B = 1.001 µT verir: kuramdan farkı +0.128 %, kaynağı parçalanmış akım şeritleri.",
     ],
     result:
-      "dE/dt ≈ 3.6×10¹² V/(m·s), J_d ≈ 31.8 A/m², 5 cm'lik çemberden 0.25 A yer değiştirme akımı geçer ve aralıkta o çember üzerinde B ≈ 1.0 µT olur. Değişen E, kesilen akımın yerini tam tutar.",
+      "Levhalar arasındaki akı değişimi, 5 cm yarıçaplı çember için 0,25 A yer değiştirme akımına ve yaklaşık 1,0 µT manyetik alana karşılık gelir. Çemberin yarıçapı levhanınkinin yarısıdır. Düzgün alan varsayımıyla çevrelediği alan, dolayısıyla toplam akının payı dörtte birdir.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["maxwell-denklemleri-ve-alanlar"] = {
     { title: "Wikipedia · Heinrich Hertz", url: "https://en.wikipedia.org/wiki/Heinrich_Hertz", note: "1886–1889 Karlsruhe deneyleri: kıvılcım aralıklı dipol, halka alıcı, yaklaşık 50 MHz, çinko levhayla duran dalgalar ve kutuplanma (İngilizce)." },
     { title: "NIST CODATA · vacuum magnetic permeability μ₀", url: "https://physics.nist.gov/cgi-bin/cuu/Value?mu0", note: "μ₀ = 1.25663706127(20)×10⁻⁶ N/A², 2022 önerilen değeri; ε₀ aynı sitenin ayrı sayfasında: 8.8541878188(14)×10⁻¹² F/m." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

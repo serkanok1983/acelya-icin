@@ -1,0 +1,26 @@
+.compare-lab { max-width: 57rem; margin: 0 auto; padding: 1rem clamp(.9rem, 3vw, 2rem) 2rem; line-height: 1.65; }
+.compare-lab h1 { text-align: start; margin-bottom: .35rem; }
+.compare-lab h2 { margin-top: 1.5rem; }
+.compare-lab p { max-width: 70ch; }
+.compare-input { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-block: 1.3rem; }
+.compare-input label { font-weight: 650; }
+.compare-input :is(input,select,button) { min-height: 44px; max-width: 100%; font: inherit; accent-color: var(--accent); }
+.compare-input select { color: var(--text); background: var(--bg-card); padding: .35rem; }
+.compare-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+.compare-panel { border: 1px solid var(--border-hover); border-top: 3px solid var(--accent); padding: .8rem 1rem; min-width: 0; background: var(--bg-card); }
+.compare-panel + .compare-panel { border-top-color: var(--accent-warm); }
+.compare-panel h3 { margin: 0; font-size: 1rem; }
+.compare-panel p { margin: .3rem 0; }
+.compare-panel output { display: block; font-weight: 650; min-height: 1.8rem; overflow-wrap:anywhere; }
+.compare-panel dl { margin-bottom: .3rem; }
+.compare-line { margin-bottom: .45rem; }
+.compare-line dt { font-size: .9rem; }
+.compare-line dd { margin: 0; display: grid; grid-template-columns: minmax(1rem,1fr) minmax(3ch,auto); gap: .6rem; align-items: center; font-variant-numeric: tabular-nums; }
+.compare-track { display:block; position: relative; height: .6rem; background: var(--bg-elevated,var(--border)); }
+.compare-track i,.compare-track b { display:block; position:absolute; height:100%; }
+.compare-track i { background: var(--accent); }
+.compare-panel + .compare-panel i { background: var(--accent-warm); }
+.compare-track b { width:1px; background:var(--text-muted); }
+.compare-panel canvas {width:100%; height:140px; display:block;}
+.compare-lab :is(input,button,a,select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media(max-width:640px){.compare-panels {grid-template-columns:minmax(0,1fr);} }

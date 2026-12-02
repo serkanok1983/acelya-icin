@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
       "Oran hesabı: 03'te çok heceli p/ç/t/k/g kartı 51 / 79 · %64,6 gösterir; t satırı 9 / 31. t'lileri çıkarınca (51 − 9) / (79 − 31) = 42 / 48 = 0,875, yani %87,5. Bu sayıyı sayfa göstermez, tablodan biz hesapladık; aynı uyarıyla: liste istisnaları göstermek için seçildi.",
     ],
     result:
-      "ağaç + -lIk + -(s)I + -DAn = ağaçlığından (a-ğaç-lı-ğın-dan; V · CVC · CV · CVC · CVC). Bu listede çok heceli adların yumuşama kuralı p, ç, k, g için %87,5 tutarken t'de %29'a düşer: kuralın zayıf halkası t'dir.",
+      "Son biçim “ağaçlığından”dır. “Ağaçlık” ile “ağaçlığı”nı yan yana okuyunca değişen ünsüzün kökteki ç değil, -lık ekinin sonundaki k olduğu görülür. Tabloda çok heceli t sonluları çıkarınca yumuşayanların oranı 42/48’e (%87,5) yükselir. Bu oran, seçilmiş sözcük listesine aittir.",
   },
   misconceptions: [
     {
@@ -201,5 +201,5 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
     { title: "Wikipedia · Turkish phonology", url: "https://en.wikipedia.org/wiki/Turkish_phonology", note: "Sekiz ünlünün üç özellikle tablosu, sözcük sonunda tonlu ünsüz bulunmaması, ince ek alan alıntılar (saate, role) ve uyuma girmeyen -iyor, -ken, -ki (İngilizce)." },
     { title: "Wikipedia · Turkish alphabet", url: "https://en.wikipedia.org/wiki/Turkish_alphabet", note: "1 Kasım 1928 tarihli 1353 sayılı kanun, 29 harf ve sekiz ünlü harfi, ı ile i'nin ayrı harfler olması (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

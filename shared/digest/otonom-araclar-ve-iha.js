@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["otonom-araclar-ve-iha"] = {
       "Sayfada sına (01 · Denetim): Sıfırla; K<sub>p</sub> = 16.0, K<sub>d</sub> = 3.8, τ = 0.00 s, Δz = 0.5 m, F = 4.0 N. Kartlar ζ = 0.500, aşım 16.30 %, tepe 0.907 s, rüzgârda kalıcı hata 0.250 m yazar. τ'yu 0.05 s yapınca aşım 22.74 %'ye çıkar ve 'kararlı K<sub>p</sub> aralığı 0.00 – 80.80 N/m' okunur. Adım neden 0.5 m? İlk anda istenen fazladan itki K<sub>p</sub>·Δz = 8 N'dur; eldeki pay 9.81 N. τ'yu yeniden 0.00 s yapıp Δz'yi 1.0 m'ye çıkarırsan 16 N istenir, motor kısa süre doyar ve aşım formülden ayrılır: 16.07 %.",
     ],
     result:
-      "K<sub>d</sub> = 3.8 N·s/m; aşım 16.30 %, ilk tepe 0.907 s; 4 N'luk rüzgârda kalıcı hata 0.250 m; τ = 0.05 s için kararlılık sınırı K<sub>p</sub> < 80.80 N/m. Sayfa dört sayıyı da ölçerek doğrular; gecikme eklendiğinde aşımın 22.74 %'ye çıkması, ikinci derece formülünün bir yaklaşım olduğunu gösterir.",
+      "Benzetimde hedefteki ani değişimden sonra yükseklik önce hedefi yaklaşık %16,3 aşar, ardından salınım küçülür. Grafiğe 10. saniyede eklenen sabit bozucu etki ise yaklaşık 0,25 m kalıcı fark bırakır. Bu iki sayı farklı olayları ölçer. İlki geçici bir tepe, ikincisi geçiş tamamlandıktan sonra kalan yükseklik farkıdır.",
   },
   misconceptions: [
     {
@@ -220,5 +220,5 @@ window.ACELYA_DIGEST["otonom-araclar-ve-iha"] = {
     { title: "Wikipedia · Routh–Hurwitz stability criterion", url: "https://en.wikipedia.org/wiki/Routh%E2%80%93Hurwitz_stability_criterion", note: "Üçüncü ve dördüncü derece çok terimliler için kökleri bulmadan kararlılık koşulları (İngilizce)." },
     { title: "Wikipedia · DARPA Grand Challenge (2005)", url: "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge_(2005)", note: "Stanley'nin kazandığı yarışın parkuru, süreleri ve bitiren beş araç (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -1,12 +1,12 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fotoelektrik"] = {
   slug: "fotoelektrik",
-  title: "Fotoelektrik Olay: Işığın Bozuk Parası",
+  title: "Fotoelektrik Olay: Akım ve Durdurma Gerilimi",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Metalden kaçmanın bir bedeli var ve ışık onu tek tek fotonlarla öder. Birkaç renk, bir gerilim kaynağı ve bir doğruyla Planck sabitini ölç: Einstein'ı haklı çıkaran, ama ölçeni ikna edemeyen deney.",
+    "Bir metale aynı renkte daha parlak ışık gönderdiğinde akım mı değişir, elektronların en büyük enerjisi mi? Rengi ve şiddeti ayrı ayrı değiştirerek durdurma gerilimlerini karşılaştır.",
   hook:
     "1902'de Philipp Lenard bir ark lambasının şiddetini kat kat değiştirdi: ışık güçlendikçe metalden fırlayan elektronlar çoğaldı, ama en hızlıları bile hızlanmadı. Işığı mora ve morötesine kaydırdığında ise hızlandılar. Daha güçlü bir dalga daha sert vurmaz mıydı; elektronlar neden 'ne kadar ışık' diye değil de 'hangi renk' diye soruyordu?",
   bigIdea:
@@ -59,7 +59,7 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
       "Sayfa, Millikan'ın yöntemini bir vakum fototüpünde canlandırır. <strong>Katot metali</strong> menüsünde altı metal (Cs, K, Na, Ca, Zn, Pt), <strong>Dalga boyu λ</strong> kaydırıcısında 120–700 nm, <strong>Hazır çizgi (cıva lambası)</strong> menüsünde yedi Hg çizgisi, ayrıca <strong>Işık şiddeti</strong> (0–100 %) ve <strong>Gerilim V = V<sub>anot</sub> − V<sub>katot</sub></strong> (−5 ile +5 V arası, 0.01 V adım) vardır. <strong>Otomatik tarama</strong> gerilimi +5 V'tan aşağı indirip akımın ilk sıfırlandığı adımı bulur; <strong>V₀ ölçülen</strong>, akımın son aktığı ve ilk kesildiği adımın ortasıdır (± 0.005 V). <strong>Ölçümü kaydet</strong> noktayı V₀–f (Millikan) grafiğine ekler, gerekirse taramayı kendisi yapar; grafiğin altındaki kutular seçili metal için ölçülen h'yi, SI değerinden farkını, kesişimden φ'yi ve f₀'ı yazar. <strong>Temizle</strong> yalnız kayıtlı noktaları siler; <strong>Sıfırla</strong> I–V eğrilerini siler ve gerilimi sıfıra alır, kayıtlı noktalar kalır. Model idealdir: ampermetre gürültüsüz, sıcaklık sıfır, temas potansiyeli yok; iş fonksiyonları yaklaşık tablo değerleridir.",
     experiments: [
       {
-        title: "Eşik: parlaklık para etmez",
+        title: "Eşiğin altında parlaklık artarsa ne olur?",
         predict:
           "Sodyum katoda cıva lambasının sarı ve yeşil çizgilerini %100 şiddetle, üstelik anot +5 V ile elektronları çekerken gönderirsen ampermetre ne gösterir? Mavi çizgiyi %1 şiddete kısarsan akım olur mu?",
         do:
@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
       "En hızlı elektron: ½m<sub>e</sub>v² = eV₀ ⇒ v = √(2eV₀/m<sub>e</sub>) = √(2 × 1.6022×10⁻¹⁹ C × 2.525 V / 9.109×10⁻³¹ kg) ≈ 9.42×10⁵ m/s. Bu, ışık hızının binde 3'ü kadardır; göreli düzeltme gerekmez.",
     ],
     result:
-      "h = (6.614 ± 0.015)×10⁻³⁴ J·s, φ ≈ 2.35 eV, λ₀ ≈ 526 nm, v<sub>max</sub> ≈ 9.4×10⁵ m/s. Sayfada Temizle'ye basıp yalnız bu iki çizgiyi kaydedersen uydurma da aynısını yazar: h = 6.614×10⁻³⁴ J·s (−0.19 %), belirsizlik ± 0.22 %, φ = 2.353 eV, f₀ = 5.700×10¹⁴ Hz.",
+      "İki çizginin durdurma geriliminden h ≈ 6,614 × 10⁻³⁴ J·s, iş fonksiyonu yaklaşık 2,35 eV ve eşik dalga boyu yaklaşık 526 nm bulunur. İki noktadan geçen doğru iki ölçümü de tam karşılar. Doğrusallığı veriye karşı sınamak için başka bir frekansta bağımsız bir gerilim ölçümü gerekir.",
   },
   misconceptions: [
     {
@@ -233,5 +233,5 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
     { title: "NobelPrize.org · Robert A. Millikan, Nobel konuşması (1924)", url: "https://www.nobelprize.org/prizes/physics/1923/millikan/lecture/", note: "'The Electron and the Light-Quant from the Experimental Point of View': e ve h ölçümleri Millikan'ın kendi anlatımıyla (İngilizce, PDF)." },
     { title: "Wikipedia · Work function", url: "https://en.wikipedia.org/wiki/Work_function", note: "İş fonksiyonunun yüzeye ve kristal yüzüne bağlılığı, element tablosu ve geciktirici modda neden toplayıcı elektrodun φ'sinin ölçüldüğü (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Payda büyürken bir kesrin karekök ikiye hangi yönden ve ne hızla yaklaştığını nasıl ölçersin?">
+  <title>Sürekli Kesirle Karekök İkiye Yaklaşmak</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="surekli-kesir-yakinsaklari">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Sürekli Kesirle Karekök İkiye Yaklaşmak</h1><p>Payda büyürken bir kesrin karekök ikiye hangi yönden ve ne hızla yaklaştığını nasıl ölçersin?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Yaklaşım sıra numarası</h2>
+      <p>Kare döşemede kenarın köşegene oranını ters çevirerek köşegen/kenar = √2 elde edersin. Bu irrasyonel uzunluğu tam sayı oranıyla işaretlemek istiyorsun. İlk oran 1/1. Her adım bir önceki pay ve paydadan yeni bir yaklaşım kuruyor.</p>
+      <div class="compare-input"><label for="ayar">Yaklaşım sıra numarası</label><input type="range" name="ayar" id="ayar" min="0" max="7" step="1" value="2"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Mutlak yaklaşım hatası · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Mutlak yaklaşım hatası"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Mutlak yaklaşım hatası"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Bir p/q yaklaşımından sonra yeni pay p + 2q, yeni payda p + q olur. Bu kural √2 = [1; 2, 2, …] sürekli kesrinin yakınsaklarını üretir. Çizimde her sütun o kesrin √2'den mutlak uzaklığını gösterir.</p><p>Mutlak hata hangi taraftan yaklaşıldığını gizler. Yönü bulmak için p² ile 2q²'yi karşılaştır: birincisi küçükse kesir √2'nin altındadır. Ondalık çıktının sıfıra yuvarlanması kesrin tam olarak √2 olduğu anlamına gelmez.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        let p = 1,
+          q = 1;
+        const errors = [],
+          names = [];
+        for (let k = 0; k <= x; k++) {
+          errors.push(Math.abs(p / q - Math.SQRT2));
+          names.push(p + "/" + q);
+          [p, q] = [p + 2 * q, p + q];
+        }
+        return {
+          labels: names,
+          values: errors,
+          answer: "Son yaklaşım " + names.at(-1) + ". Mutlak hata " + f(errors.at(-1), 7) + ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

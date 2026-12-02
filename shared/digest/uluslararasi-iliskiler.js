@@ -108,7 +108,7 @@ window.ACELYA_DIGEST["uluslararasi-iliskiler"] = {
   worked: {
     title: "Richardson modelinde denge, özdeğerler ve yarılanma süresi",
     prompt:
-      "İkinci sekmenin varsayılan durumunu kâğıt üzerinde çöz: dx/dt = 0,5y − x + 1, dy/dt = 0,5x − y + 1; başlangıç x₀ = 5, y₀ = 0,5. Silah düzeyleri ve zaman soyut birimlerdedir. Dengeyi, özdeğerleri, sapmaların yarılanma süresini ve y(t)'nin dengeyi hangi anda aştığını bul; sonuçları sayfanın tablosu ve zaman grafiğiyle karşılaştır.",
+      "Zaman grafiğinde x ve y iki soyut düzeyi göstersin. Model dx/dt = 0,5y − x + 1 ve dy/dt = 0,5x − y + 1, başlangıç değerleri x = 5 ve y = 0,5 olsun. Önce iki türevi de sıfır yapan noktayı bul. Sonra sapmaların iki farklı hızda küçülmesini kullanarak y eğrisinin dengeyi ilk ne zaman geçtiğini, yavaş bileşenin yarılanma süresini ve grafikteki küçük tepeyi açıkla. Sonucu sayfadaki sayısal eğriyle karşılaştır.",
     steps: [
       "Denge: iki türevi sıfıra eşitle. x = 0,5y + 1 ve y = 0,5x + 1. Denklemler simetrik olduğundan x* = y*; x* = 0,5x* + 1'den x* = y* = 2 birim. Genel formülle sağlama: (g·n + a·h)/(m·n − a·b) = (1 + 0,5)/(1 − 0,25) = 2. Tablodaki değer: 2,0000.",
       "Sapmaları tanımla: u = x − 2, v = y − 2. Sabit terimler düşer: du/dt = −u + 0,5v, dv/dt = 0,5u − v. Katsayı matrisinin karakteristik denklemi (λ + 1)² − 0,25 = 0; kökleri λ₁ = −0,5 ve λ₂ = −1,5 (birim: 1/zaman). İkisi de negatif: denge kararlıdır; m·n = 1,0000 > a·b = 0,2500.",
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["uluslararasi-iliskiler"] = {
     { title: "Wikipedia · Voting in the Council of the European Union", url: "https://en.wikipedia.org/wiki/Voting_in_the_Council_of_the_European_Union", note: "1958–1973 dönemi ağırlıkları (4, 4, 4, 2, 2, 1), 12 oyluk eşik ve 'en az dört üye' koşulu (İngilizce)." },
     { title: "Wikipedia · Lewis Fry Richardson", url: "https://en.wikipedia.org/wiki/Lewis_Fry_Richardson", note: "Richardson'ın yaşamı, sayısal hava tahmini ve silahlanma modelinin sözel yapısı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

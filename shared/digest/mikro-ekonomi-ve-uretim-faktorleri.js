@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["mikro-ekonomi-ve-uretim-faktorleri"] = {
       "P = 30 TL. 30 = 2,5·Q ⇒ Q = 12 birim. Hasılat 360 TL, TC = 240 + 180 = 420 TL, zarar 60 TL. Firma durursa hazırlık ekibini de ödemez ama 160 TL kirayı öder. 60 &lt; 160 olduğundan üretmek daha az zarardır: 30 TL, kapanma fiyatının (20 TL) üstünde ve başabaş fiyatının (34,64 TL) altındadır.",
     ],
     result:
-      "Kapanma fiyatı 20 TL (Q = 8 birim), başabaş fiyatı 34,64 TL (Q ≈ 13,856 birim). 40 TL'de 16 birim ve 80 TL kâr; 30 TL'de 12 birim ve 60 TL zarar, yine de durmanın 160 TL'lik zararından iyidir. Sayfada 'Firmayı sıfırla' ve 'Zararına üretim: P = 30' düğmeleriyle aynı sayıları 'Sayısal ölçüm' sütununda görürsün. Firmanın kısa dönem arz eğrisi de ortaya çıktı: fiyat 20 TL'nin üstündeyken Q = P/2,5, altındayken 0.",
+      "Kapanma eşiği 20 TL, başabaş fiyatı yaklaşık 34,64 TL’dir. Fiyat 40 TL olduğunda 16 birim üretim 80 TL kâr getirir. 30 TL’de 12 birim üretim 60 TL zarar getirir. Üretim durursa 160 TL kira yine ödeneceğinden o fiyatta üretmek zararı 100 TL azaltır. Tam 20 TL’de ise sekiz birim üretmekle durmak aynı zararı verir.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["mikro-ekonomi-ve-uretim-faktorleri"] = {
     { title: "Wikipedia · Endowment effect", url: "https://en.wikipedia.org/wiki/Endowment_effect", note: "Thaler'in 1980'de adlandırdığı sahiplik etkisi, Kahneman, Knetsch ve Thaler'in 1990 kupa deneyi ve Plott ile Zeiler'in eleştirisi." },
     { title: "Wikipedia · Prisoner's dilemma", url: "https://en.wikipedia.org/wiki/Prisoner%27s_dilemma", note: "Flood ile Dresher'ın 1950'de RAND'de tasarladığı oyun, Tucker'ın hapis cezalı anlatımı ve tekrarlanan oyun stratejileri; maddedeki ceza yılları defterdeki tablodan farklıdır, mantık aynıdır." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -118,7 +118,7 @@ window.ACELYA_DIGEST["anlambilim-ve-edimbilim"] = {
       "Sayfada dene: sekmedeki sayım satırı “4096 dünyanın 721 tanesinde yüzey okuma, 2401 tanesinde ters okuma doğru” der ve 1680 ile 0'ı verir. <strong>Her hastaya bir başkası</strong> hazırı bu 1680 dünyadan biridir: yüzey okuma “Yanlış”, ters okuma “Doğru”.",
     ],
     result:
-      "Yüzey okuma 721, ters okuma 2401 dünyada doğrudur; ters okumanın doğru olduğu dünyaların yalnız yaklaşık 0,30'unda yüzey okuma da doğrudur. Gerektirme tek yönlüdür: ∃∀ ⊨ ∀∃, ama tersi geçerli değildir.",
+      "Bir hemşirenin dört hastayı da gördüğü 721 düzenin tamamında her hasta ziyaret edilmiş olur. Buna karşılık her hastaya bir ziyaret düşen 2.401 düzenin 1.680’inde bütün hastaları gören tek bir hemşire yoktur. Her hastanın kendi ziyaretçisi olabilir.",
   },
   misconceptions: [
     {
@@ -203,5 +203,5 @@ window.ACELYA_DIGEST["anlambilim-ve-edimbilim"] = {
     { title: "Wikipedia · Principle of compositionality", url: "https://en.wikipedia.org/wiki/Principle_of_compositionality", note: "Birleşimsellik ilkesi, Frege'nin bağlam ilkesi ve ilkenin ilk açık formülasyonu olarak Carnap (1947) (İngilizce)." },
     { title: "Wikipedia · Prototype theory", url: "https://en.wikipedia.org/wiki/Prototype_theory", note: "Rosch'un 1975 mobilya çalışması, Wittgenstein'ın aile benzerliği ve örnekçe kuramına yöneltilen eleştiriler (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

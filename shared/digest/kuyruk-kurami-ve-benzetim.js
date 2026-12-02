@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["kuyruk-kurami-ve-benzetim"] = {
   "level": "Lise–Lisans",
   "minutes": 24,
   "tagline": "Tek hizmet noktasında beklemeyi olay benzetimiyle ölçün. Kapasiteye yaklaşınca durağan kuramın ne söylediğini karşılaştırın.",
-  "hook": "Bir vezne saatte 18 kişiyle ilgilenebiliyorsa ve ortalama 12 kişi geliyorsa ne kadar beklersiniz? Bazı dakikalarda kimse gelmez, bazılarında üç kişi art arda gelebilir.",
+  "hook": "Bir vezne saatte ortalama 18 kişiye hizmet verebiliyor. Saatte ortalama 12 kişi geliyorsa neden yine de sıra oluşur? İki müşterinin peş peşe geldiği anla, veznenin bir süre boş kaldığı anı aynı zaman çizelgesinde düşün.",
   "bigIdea": "Ortalama kapasitenin talebi aşması beklemeyi yok etmez. Talep kapasiteye yaklaşınca bekleme hızla büyür.",
   "story": [
     "Kuyruk, kıt bir hizmetin zaman içinde paylaşılmasıdır. Bir sunucu boşken gelen iş hemen başlar. Aynı sunucu meşgulse yeni iş önceki işlerin bitmesini bekler. Akışların ortalamaları aynı görünse bile sürelerin dağılımı bu beklemeyi değiştirebilir.",
@@ -34,7 +34,7 @@ window.ACELYA_DIGEST["kuyruk-kurami-ve-benzetim"] = {
       {
         "title": "Başlangıçtaki kuram",
         "predict": "12 kişi/saat gelişte kuyrukta bekleme 10 dakika mı olur?",
-        "do": "Geliş hızı 12 ve Hizmet hızı 18 olsun. Kuramsal kuyruk beklemesi ile Kuramsal sistemde kalış kutularını okuyun.",
+        "do": "Geliş hızını saatte 12, hizmet hızını saatte 18 kişi olarak ayarla. Kuramsal kuyruk beklemesi ile sistemde kalış süresini yan yana yaz. İki süreyi çıkararak ortalama hizmet süresini bul.",
         "observe": "Bekleme 6,67 dk. Hizmet dahil kalış 10 dk. Aradaki fark yaklaşık 3,33 dk.",
         "explain": "10 dakikanın içine ortalama hizmet süresi de girer. Kuyruk yalnız hizmet öncesi süreyi sayar."
       },
@@ -70,13 +70,13 @@ window.ACELYA_DIGEST["kuyruk-kurami-ve-benzetim"] = {
   ],
   "worked": {
     "title": "Kuyrukta ortalama kaç kişi?",
-    "prompt": "λ = 12 ve μ = 18 kişi/saat olan M/M/1 için ortalama kuyruk uzunluğunu bulun.",
+    "prompt": "Tek görevlinin hizmet verdiği bir masaya saatte ortalama 12 kişi geliyor. Görevli kesintisiz çalıştığında saatte ortalama 18 kişiye hizmet verebiliyor. M/M/1 varsayımlarıyla ortalama kaç kişi sırada bekler? Hizmet alan kişiyi de sayıma katınca ne değişir?",
     "steps": [
       "Sistemde kalış 1/(18 − 12) saat = 10 dk.",
       "Hizmet 1/18 saat. Kuyrukta bekleme 1/6 − 1/18 = 1/9 saat.",
       "Little yasasıyla 12 kişi/saat ile 1/9 saati çarpın."
     ],
-    "result": "Ortalama 4/3 ≈ 1,33 kişi kuyruktadır."
+    "result": "Sunucunun doluluk oranı 12/18 = 2/3’tür. Bekleyenlerin uzun dönem ortalaması 4/3 kişidir. Hizmet alanı da sayarsan ortalama 4/3 + 2/3 = 2 kişiye çıkar. Kuyruk uzunluğu grafiğinde 1,33 görmek, herhangi bir anda kesirli kişi bulunduğu anlamına gelmez."
   },
   "misconceptions": [
     {
@@ -176,5 +176,5 @@ window.ACELYA_DIGEST["kuyruk-kurami-ve-benzetim"] = {
       "note": "Olay türleri, Little yasası ve model varsayımları."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

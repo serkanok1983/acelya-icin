@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["mantik-devresi"] = {
       "XOR'lar τ gecikseydi (k = 1): C₈ = (16 + 1)τ = 17τ = 170 ns, S₇ = (16 − 2 + 2)τ = 16τ = 160 ns; kritik yol elde çıkışıdır, T = 170 ns ve f ≤ 5,88 MHz. Dört bitte, k = 2 ile: dalgalı yapı max(10, 10)τ = 10τ = 100 ns, elde öngörülü yapı (2k + 2)τ = 6τ = 60 ns; XOR ile P (2τ), iki kapı düzeyinde elde (2τ), XOR ile toplam (2τ).",
     ],
     result:
-      "k = 2 için 8 bitlik dalgalı toplayıcı 18τ = 180 ns'de oturur ve tek başına en çok yaklaşık 5,56 MHz'lik bir saate yetişir; k = 1 için 17τ = 170 ns. Sayfada sına: 4. sekmede Bit sayısı N = 8, XOR kapısının gecikmesi '2 τ' seçildiğinde yerleşme, en kötü durum ve formül kutularının üçü de <code>18 τ = 180 ns</code> yazar (en kötü durum '(örneklem)' etiketiyle), fark <code>0 τ</code>'dur; N = 4'e inip yapıyı 'Elde öngörülü (4 bit)' yaptığında <code>6 τ = 60 ns</code> görürsün. Gecikme N ile doğrusal büyüdüğü için 64 bitlik bir dalgalı toplayıcı k = 1 ile 129τ ister; gerçek işlemciler bu yüzden eldeyi önceden hesaplayan, gecikmesi log N ile büyüyen yapılar kullanır.",
+      "Sekiz bitte k = 2 durumunda yerleşme süresi 18τ = 180 ns, k = 1 durumunda 17τ = 170 ns’dir. 180 nanosaniyenin tersi yaklaşık 5,56 MHz verir. Bu yalnız toplayıcının gecikmesinden türetilen üst sınırdır. Bir yazmacın kurulum süresi hesaba eklenirse gerekli saat periyodu uzar. Dört bitlik elde öngörülü öğretim devresi 6τ’da yerleşir.",
   },
   misconceptions: [
     {
@@ -205,5 +205,5 @@ window.ACELYA_DIGEST["mantik-devresi"] = {
     { title: "Wikipedia · Apollo Guidance Computer", url: "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer", note: "NOR kapılarından kurulu Ay bilgisayarı: çip sayısı, bellek ve ağırlık verileri." },
     { title: "MIT OpenCourseWare · 6.004 Computation Structures", url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/", note: "Kapılardan işlemciye uzanan lisans dersi; ders notları ve videolar açık (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

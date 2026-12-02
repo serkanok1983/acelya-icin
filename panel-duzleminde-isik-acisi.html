@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Düzleminde Işığın Geliş Açısı · Açelya’nın Yeri</title>
+  <meta name="description" content="Işın ile yüzey normali arasındaki açı büyürken panelin aldığı doğrudan ışık nasıl değişir? Bir yüzeyin ışınlara sunduğu izdüşüm geliş açısının kosinüsüyle azalır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="panel-duzleminde-isik-acisi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Panel Düzleminde Işığın Geliş Açısı</h1><p>Işın ile yüzey normali arasındaki açı büyürken panelin aldığı doğrudan ışık nasıl değişir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="°" data-unit="W/m²" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Yüzeyin izdüşümü</h2>
+      <p>Doğrudan ışın doğrultusuna dik ölçülen ışınım 800 W/m². Paneli çevirirken düzleme düşen doğrudan bileşeni izle. İkinci seride aynı doğrudan ışığa örnek olarak sabit 100 W/m² yayılı katkı ekleniyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Işın ile normal arasındaki açı (°)</label></legend>
+          <output for="girdi">45 °</output>
+          <input aria-label="Işın ile normal arasındaki açı" id="girdi" type="range" min="0" max="6" value="3" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Işın ile normal arasındaki açı (°) boyunca W/m² cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Yalnız doğrudan</span><span>Doğrudan ve örnek yayılı</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Yalnız doğrudan için 565,685 W/m², Doğrudan ve örnek yayılı için 665,685 W/m² okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Panel Düzleminde Işığın Geliş Açısı · W/m²</caption>
+            <thead><tr><th scope="col">Işın ile normal arasındaki açı (°)</th><th scope="col">Yalnız doğrudan</th><th scope="col">Doğrudan ve örnek yayılı</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="800.0" data-b="900.0"><th scope="row">0</th><td>800</td><td>900</td></tr>
+              <tr data-x="15" data-a="772.740661" data-b="872.740661"><th scope="row">15</th><td>772,741</td><td>872,741</td></tr>
+              <tr data-x="30" data-a="692.820323" data-b="792.820323"><th scope="row">30</th><td>692,82</td><td>792,82</td></tr>
+              <tr data-x="45" data-a="565.6854249" data-b="665.6854249"><th scope="row">45</th><td>565,685</td><td>665,685</td></tr>
+              <tr data-x="60" data-a="400.0" data-b="500.0"><th scope="row">60</th><td>400</td><td>500</td></tr>
+              <tr data-x="75" data-a="207.0552361" data-b="307.0552361"><th scope="row">75</th><td>207,055</td><td>307,055</td></tr>
+              <tr data-x="90" data-a="0.0" data-b="100.0"><th scope="row">90</th><td>0</td><td>100</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Bir yüzeyin ışınlara sunduğu izdüşüm geliş açısının kosinüsüyle azalır. Gökyüzünden farklı yönlerde gelen yayılı bileşen doğrudan bileşenle aynı açı kuralına indirgenemez.</p><p>Doğrudan düzlem ışınımı = 800 × cos(θ). İkinci seride buna 100 W/m² eklenir. Açı yüzey normalinden ölçülür.</p><p>Yayılı katkının sabitliği bu alıştırmanın varsayımıdır. Gerçekte panelin eğimi, gökyüzü dağılımı, yer yansıması ve optik kayıplar miktarı değiştirebilir.</p></section>
+  </main>
+</body>
+</html>

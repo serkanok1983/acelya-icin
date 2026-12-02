@@ -101,7 +101,7 @@ window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
       "İki hedef bölge ayrıdır ve birlikte 10 × 4 dikdörtgenin tamamıdır. Her bölgede ters dönüşüm bulunduğundan eşleme hem birebirdir hem örtendir. Böylece 49 − 9 = 40 = 10 × 4 yalnız eşit alanlar değil, aynı hücrelerin iki düzenidir.",
       "Hücre sayısını fiziksel alana çevir: bir hücre a² = 4 cm²; toplam alan 40 × 4 = 160 cm². Dikdörtgenin kenarları 10a = 20 cm ve 4a = 8 cm; çarpımları yine 160 cm²'dir. Ekran a = 1 birim ölçeğini kullanır ve 40 hücre gösterir.",
     ],
-    result: "(7; 3) hedefi B parçasındaki (6; 2) kaynağına aittir. Ters dönüşümler 40 hücrenin eksiksiz, tek kullanımlı eşlemesini kanıtlar; 2 cm hücre kenarında alan 160 cm² olur.",
+    result: "Hedefteki (7; 3) hücresi, B parçasındaki (6; 2) hücresinden gelir. Her hücrenin bir kez taşındığı ters eşlemeyle denetlenir. Kenar 2 cm ise bir hücrenin alanı 4 cm²’dir. 40 hücre toplam 160 cm² yapar. Aynı alanı dikdörtgenin 20 cm ve 8 cm olan iki kenarını çarparak da bulabilirsin.",
   },
   misconceptions: [
     { myth: "16 kareyi denediysem eşitliği bütün doğal sayılar için kanıtladım.", truth: "Sonlu sayıda doğru örnek genel iddiayı tek başına kanıtlamaz. Her k için geçerli hücre ayrımı veya başlangıçla birlikte tümevarım adımı gerekir. Sayım − formül = 0, seçtiğin örneğin kontrolüdür." },
@@ -142,5 +142,5 @@ window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
     { title: "Stanford CS103 · Keith Schwarz · Mathematical Foundations of Computing", url: "https://theory.stanford.edu/~trevisan/cs103-14/keith.pdf", note: "2013 güz dönemi notları; basılı sayfa 86–90'da tek sayı toplamı, geometrik düzenlemeler ve L katmanı. Bijeksiyonlar Bölüm 6'da geliştirilir." },
     { title: "Python 3.14 belgeleri · math.isqrt", url: "https://docs.python.org/3.14/library/math.html#math.isqrt", note: "Tam sayı karekökünü karesi bütçeyi aşmayan en büyük tam sayı olarak tanımlar. Sayfanın hesabı Python kullanmaz; JavaScript BigInt ve aralık daraltma ile bağımsız uygulanmıştır." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -138,7 +138,7 @@ window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
       "Dünya'nın kendi tayfı: λ<sub>max</sub> = 2.898×10⁻³ m·K ÷ 255.1 K ≈ 11.36 µm, ısıl kızılötesi. Gözlenen ortalama 288 K'dir; aradaki 32.9 K sera etkisidir. Gezegen sıcaklığı sekmesi aynısını yazar: S = 1.361 kW/m², T<sub>eq</sub> = 255.1 K, λ<sub>max</sub> = 11.36 µm, sera farkı +32.9 K.",
     ],
     result:
-      "Güneş'in yüzeyi yaklaşık 5770 K, tepesi 502 nm; atmosfersiz Dünya 255 K'de (−18 °C) dengeye gelir ve 11.4 µm'de tepe yapar. Dünya'nın sıcaklığı için Güneş'in sıcaklığı ile gökteki boyu yeter; uzaklığı ve yarıçapı ayrı ayrı bilmek gerekmez. NASA'nın bilgi sayfasında yazan 254.0 K eski albedo 0.306 ile hesaplanmıştır: 0.012'lik albedo farkı 1.1 K eder.",
+      "Güneş tayfının dalga boyuna göre tepesi yaklaşık 502 nm’de, Dünya’nın bu enerji bütçesine karşılık gelen tepesi 11,4 µm’dedir. Biri görünür ışık, öteki kızılötesidir. Dünya için bulunan 255 K, seçilen yansıtıcılıkla uzaya yayılan güce karşılık gelen etkin sıcaklıktır. Yüzeye konan bir termometrenin ne göstereceğini tek başına belirlemez.",
   },
   misconceptions: [
     {
@@ -238,5 +238,5 @@ window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
     { title: "Wikipedia · Stefan–Boltzmann law", url: "https://en.wikipedia.org/wiki/Stefan%E2%80%93Boltzmann_law", note: "Tyndall'ın platin tel ölçümleri ve Wüllner'in notu, Stefan'ın 1879 makalesi ve Güneş sıcaklığı hesabı, Boltzmann'ın 1884 türetmesi (İngilizce)." },
     { title: "NASA NSSDCA · Earth Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html", note: "Dünya'nın Bond albedosu 0.294, güneş ışınımı 1361 W/m² ve ortalama sıcaklık 288 K; aynı sayfadaki 254.0 K'lik kara cisim sıcaklığı eski albedo 0.306 ile hesaplanmıştır (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

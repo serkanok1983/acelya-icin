@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?">
+  <title>Dönen İki Renkli Kolyeleri Saymak</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="donen-kolyelerde-sayma">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Dönen İki Renkli Kolyeleri Saymak</h1><p>Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Kolye üzerindeki boncuk sayısı</h2>
+      <p>Bir tasarımcı iki renkte boncuk seçiyor. Her n boncuklu diziyi masada döndürebiliyor. Döndürülerek çakışan çizimler aynı kolyeyi gösteriyor. Kolyeyi ters çevirmeyi bu deneyde ayrı bir işlem sayıyoruz. Sürgü boncuk sayısını belirliyor.</p>
+      <div class="compare-input"><label for="ayar">Kolye üzerindeki boncuk sayısı</label><input type="range" name="ayar" id="ayar" min="2" max="8" step="1" value="4"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Dönüşte sabit kalan diziliş sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Dönüşte sabit kalan diziliş sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Dönüşte sabit kalan diziliş sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Her r adımlık dönüşte kendi üstüne gelen etiketli dizileri say. Dönüş konumları OBEB(n, r) gruba ayırır; aynı gruptaki boncukların rengi eşit olmalıdır. Böylece o dönüş için 2 üzeri OBEB(n, r) diziliş sabit kalır. Sayıların ortalaması farklı kolye sayısıdır.</p><p>Bütün ham dizileri n'ye bölmek, her dizinin n farklı dönmüş görüntüsü olduğunu varsayar. Tek renkli kolye her dönüşte sabittir, düzenli yinelenen bazı desenlerin de az sayıda farklı görüntüsü vardır. Ayna görüntülerini birleştirmek istersen simetri kümesine yansımaları eklemelisin.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        function gcd(a, b) {
+          return b ? gcd(b, a % b) : a;
+        }
+        const fixed = Array.from({ length: x }, (_, r) => 2 ** gcd(x, r));
+        return {
+          labels: fixed.map((v, i) => i + " adım dönüş"),
+          values: fixed,
+          answer:
+            "Sabit kalan dizilişlerin ortalaması " +
+            fixed.reduce((a, b) => a + b) / x +
+            ". Yansımalar birleştirilmedi.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

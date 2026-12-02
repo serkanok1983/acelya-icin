@@ -72,7 +72,7 @@ window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
       "Lacan merceğinde üyelik adının konuşma yetkisini nasıl işaretlediğini sor.",
       "Fromm merceğinde bu düzenin üyeler arasında hangi davranışlara teşvik verdiğini sor."
     ],
-    "result": "Bir soru dil içindeki konuma, diğeri kurumun paylaşılan tutumlarla ilişkisine yönelir."
+    "result": "Lacan üzerinden “Üye sözcüğü Mina’nın önerisini hangi anda yetkili bir söz hâline getiriyor?” diye sorabiliriz. Fromm üzerinden ise üyelerin bu kurala uymak için zamanla hangi tutumları paylaştığını araştırırız. İlk soru için kullanılan sözlere, ikincisi için tekrarlanan davranışlara bakılır."
   },
   "misconceptions": [
     {
@@ -182,5 +182,5 @@ window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
       "note": "Horney’nin kitabının dönem değerlendirmesi."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

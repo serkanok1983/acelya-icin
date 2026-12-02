@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Geç kalan en kötü işi korumak için süreleri mi, teslim tarihlerini mi sıralamalısın?">
+  <title>Tek Makinede En Erken Teslim Tarihi</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="en-erken-teslim-tarihi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Tek Makinede En Erken Teslim Tarihi</h1><p>Geç kalan en kötü işi korumak için süreleri mi, teslim tarihlerini mi sıralamalısın?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">B işinin teslim günü</h2>
+      <p>Tek bir makine başta hazır üç işi ara vermeden yapıyor. A dört gün sürüyor ve yedinci gün, C üç gün sürüyor ve sekizinci gün teslim edilmeli. B iki gün sürüyor. B’nin teslim tarihini değiştirerek işlerin bitişini kronolojik sırayla izle.</p>
+      <div class="compare-input"><label for="ayar">B işinin teslim günü</label><input type="range" name="ayar" id="ayar" min="2" max="12" step="1" value="5"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Teslim sapması (gün) · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Teslim sapması (gün)"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Teslim sapması (gün)"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>En erken teslim tarihi kuralı işleri artan teslim tarihine göre dizer. Tek makinede bütün işler başlangıçta hazırken en büyük teslim sapmasını en küçük yapar. Sapma tamamlanma günü eksi teslim günüdür, erkenden biten işler için negatif olabilir.</p><p>Bu kural ortalama bekleme süresini veya geç iş sayısını en aza indirme garantisi vermez. İşlerin farklı günlerde gelmesi, farklı makineler veya öncelik zorunluluğu problemin koşullarını değiştirir. Eşit vadede burada harf sırası kullanılır.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"gün"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const jobs = [
+          ["A", 4, 7],
+          ["B", 2, x],
+          ["C", 3, 8],
+        ].sort((a, b) => a[2] - b[2] || a[0].localeCompare(b[0]));
+        let time = 0;
+        const late = jobs.map(([, duration, due]) => (time += duration) - due);
+        return {
+          labels: jobs.map((j) => j[0]),
+          values: late,
+          answer:
+            "İş sırası " +
+            jobs.map((j) => j[0]).join(" → ") +
+            ". En büyük teslim sapması " +
+            Math.max(...late) +
+            " gün.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

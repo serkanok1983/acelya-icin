@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitki Katsayısıyla Su Talebi · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="bitki-katsayisi-ve-su-talebi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Bitki Katsayısıyla Su Talebi</h1><p>Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm/gün" data-unit="mm/gün" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Dört milimetrenin karşılığı</h2>
+      <p>İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık. İlk büyüme evresi için örnek bitki katsayısı 0,5, sık örtü için 1,1 kullanılıyor. Meteorolojik referans değeri değiştirerek günlük talebi oku.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Referans buharlaşma-terleme (mm/gün)</label></legend>
+          <output for="girdi">4 mm/gün</output>
+          <input aria-label="Referans buharlaşma-terleme" id="girdi" type="range" min="0" max="6" value="3" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Referans buharlaşma-terleme (mm/gün) boyunca mm/gün cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Başlangıç evresi</span><span>Sık örtü</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Başlangıç evresi için 2 mm/gün, Sık örtü için 4,4 mm/gün okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Bitki Katsayısıyla Su Talebi · mm/gün</caption>
+            <thead><tr><th scope="col">Referans buharlaşma-terleme (mm/gün)</th><th scope="col">Başlangıç evresi</th><th scope="col">Sık örtü</th></tr></thead>
+            <tbody>
+              <tr data-x="1" data-a="0.5" data-b="1.1"><th scope="row">1</th><td>0,5</td><td>1,1</td></tr>
+              <tr data-x="2" data-a="1.0" data-b="2.2"><th scope="row">2</th><td>1</td><td>2,2</td></tr>
+              <tr data-x="3" data-a="1.5" data-b="3.3"><th scope="row">3</th><td>1,5</td><td>3,3</td></tr>
+              <tr data-x="4" data-a="2.0" data-b="4.4"><th scope="row">4</th><td>2</td><td>4,4</td></tr>
+              <tr data-x="5" data-a="2.5" data-b="5.5"><th scope="row">5</th><td>2,5</td><td>5,5</td></tr>
+              <tr data-x="6" data-a="3.0" data-b="6.6"><th scope="row">6</th><td>3</td><td>6,6</td></tr>
+              <tr data-x="7" data-a="3.5" data-b="7.7"><th scope="row">7</th><td>3,5</td><td>7,7</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar. Sonuç alan başına günlük su kalınlığıdır.</p><p>Standart koşullarda ETc = Kc × ETo. 1 mm günlük talep bir metrekarede 1 L/gün suya karşılık gelir.</p><p>Ürün hastalığı, su stresi ve tuzluluk hesaba katılmıyor. Buradaki katsayılar iki hayalî durumdur. Gerçek sulama ihtiyacı için yağış, toprak suyu ve uygulama kayıpları da gerekir.</p></section>
+  </main>
+</body>
+</html>

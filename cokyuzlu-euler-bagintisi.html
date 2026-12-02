@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?">
+  <title>Prizmalarda Euler Bağıntısı</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="cokyuzlu-euler-bagintisi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Prizmalarda Euler Bağıntısı</h1><p>Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Tabanın kenar sayısı</h2>
+      <p>Kâğıttan bir prizmanın iki eş tabanı ve bu tabanları bağlayan yan yüzleri var. Taban çokgeninin kenar sayısını değiştirince modele yeni köşeler, kenarlar ve yüzler ekleniyor. Üç sayıyı ayrı renklerle işaretleyip sayımın hangi birleşimi koruduğunu bul.</p>
+      <div class="compare-input"><label for="ayar">Tabanın kenar sayısı</label><input type="range" name="ayar" id="ayar" min="3" max="10" step="1" value="4"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Köşe, kenar ve yüz sayıları · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Köşe, kenar ve yüz sayıları"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Köşe, kenar ve yüz sayıları"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Taban n kenarlıysa iki tabanda toplam 2n köşe ve 2n kenar vardır. Karşılıklı köşeleri bağlayan n kenar daha eklenir. Yan yüzlerin sayısı n, tabanların sayısı ikidir. Böylece V − E + F = 2n − 3n + n + 2 olur.</p><p>Bu sayım deliksiz, kapalı prizma yüzeyi içindir. Bir tabanı sökerek açık bir kutu elde edersen yüzler ve yüzeyin topolojisi değişir. Euler bağıntısındaki ikiyi, her çizgi ve yüz koleksiyonunda bulunacak evrensel bir sayı olarak kullanma.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        return {
+          labels: ["Köşe V", "Kenar E", "Yüz F"],
+          values: [2 * x, 3 * x, x + 2],
+          answer: x + " kenarlı tabana sahip prizmada V − E + F = " + (2 * x - 3 * x + x + 2) + ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

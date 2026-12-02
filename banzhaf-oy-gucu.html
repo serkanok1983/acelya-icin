@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?">
+  <title>Ağırlıklı Oylamada Banzhaf Gücü</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="banzhaf-oy-gucu">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Ağırlıklı Oylamada Banzhaf Gücü</h1><p>Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Kabul için gereken oy</h2>
+      <p>Bir kurulda A dört, B üç ve C iki oy taşıyor. Karar için sabit bir kabul eşiği var. Bir üyenin gücünü okumak için onun katılmadığı her koalisyonu düşün. Katılınca kaybeden bir koalisyon kazanıyorsa o katılım kritiktir.</p>
+      <div class="compare-input"><label for="ayar">Kabul için gereken oy</label><input type="range" name="ayar" id="ayar" min="4" max="9" step="1" value="5"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Kritik katılım sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Kritik katılım sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Kritik katılım sayısı"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Banzhaf sayımı her üye için bu kritik geçişleri toplar. Normalize pay, üyenin kritik geçiş sayısını bütün üyelerin kritik geçiş toplamına böler. Oy miktarı aynı kalsa da gereken eşik değişince güç dağılımı değişebilir.</p><p>Bu çalışma kurulun biçimsel kurallarını inceler. Kimlerin fiilen işbirliği yaptığına, toplantıya katılmadığına veya birbirinin önerisini izlediğine ilişkin veri kullanılmaz. Sayımdaki eşit durum ağırlığı gerçek siyasi tahmin değildir.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"oy"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const weights = [4, 3, 2],
+          swings = [0, 0, 0];
+        for (let mask = 0; mask < 8; mask++) {
+          const total = weights.reduce((s, v, i) => s + ((mask >> i) & 1) * v, 0);
+          weights.forEach((v, i) => {
+            if (!(mask & (1 << i)) && total < x && total + v >= x) swings[i]++;
+          });
+        }
+        return {
+          labels: ["A · 4 oy", "B · 3 oy", "C · 2 oy"],
+          values: swings,
+          answer:
+            "Toplam kritik katılım " +
+            swings.reduce((a, b) => a + b) +
+            ". A’nın normalize güç payı %" +
+            f((100 * swings[0]) / swings.reduce((a, b) => a + b), 1) +
+            ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

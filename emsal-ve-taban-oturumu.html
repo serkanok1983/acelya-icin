@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emsal, Kat Sayısı ve Taban Oturumu · Açelya’nın Yeri</title>
+  <meta name="description" content="Parselin emsali sabitken kat sayısı zeminde kaplanan alanı nasıl değiştirir? Emsal, sayılan toplam kat alanının parsel alanına oranıdır.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="emsal-ve-taban-oturumu">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Emsal, Kat Sayısı ve Taban Oturumu</h1><p>Parselin emsali sabitken kat sayısı zeminde kaplanan alanı nasıl değiştirir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="kat" data-unit="m²" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Kat alanını zemine bölüştür</h2>
+      <p>Bin metrekarelik iki parsel düşün. Birinde sayılan toplam kat alanı 1.200 m², öbüründe 1.800 m². Her binada katların alanı birbirine eşit. Kat sayısını değiştirerek aynı toplam alanın zemine nasıl dağıldığını incele.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Eş alanlı kat sayısı (kat)</label></legend>
+          <output for="girdi">4 kat</output>
+          <input aria-label="Eş alanlı kat sayısı" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Eş alanlı kat sayısı (kat) boyunca m² cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Emsal 1,2</span><span>Emsal 1,8</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Emsal 1,2 için 300 m², Emsal 1,8 için 450 m² okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Emsal, Kat Sayısı ve Taban Oturumu · m²</caption>
+            <thead><tr><th scope="col">Eş alanlı kat sayısı (kat)</th><th scope="col">Emsal 1,2</th><th scope="col">Emsal 1,8</th></tr></thead>
+            <tbody>
+              <tr data-x="2" data-a="600.0" data-b="900.0"><th scope="row">2</th><td>600</td><td>900</td></tr>
+              <tr data-x="3" data-a="400.0" data-b="600.0"><th scope="row">3</th><td>400</td><td>600</td></tr>
+              <tr data-x="4" data-a="300.0" data-b="450.0"><th scope="row">4</th><td>300</td><td>450</td></tr>
+              <tr data-x="5" data-a="240.0" data-b="360.0"><th scope="row">5</th><td>240</td><td>360</td></tr>
+              <tr data-x="6" data-a="200.0" data-b="300.0"><th scope="row">6</th><td>200</td><td>300</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Emsal, sayılan toplam kat alanının parsel alanına oranıdır. Kat alanları eşitse binanın zemindeki oturumu toplam kat alanının kat sayısına bölünmesiyle bulunur.</p><p>Toplam kat alanı = emsal × parsel alanı. Eş katlı modelde taban alanı = toplam kat alanı / kat sayısı.</p><p>Sayılan alan tanımı yere ve düzenlemeye göre değişir. Buradaki sayılar tasarım alıştırmasıdır. Çekme mesafesi, avlu, otopark ve kat yükseklikleri modele dahil edilmez.</p></section>
+  </main>
+</body>
+</html>

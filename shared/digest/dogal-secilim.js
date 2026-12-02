@@ -134,7 +134,7 @@ window.ACELYA_DIGEST["dogal-secilim"] = {
       "N = 200: 4Ns = 8,00, payda 1 − e<sup>−8</sup> = 0,99966, u = 0,019801/0,99966 = 0,01981 ≈ 2s. Sayfada N = 200 seçersen tam zincir 0,01971 gösterir; Kimura yine yalnız %0,5 yukarıdadır. Nötr düzey ise 1/400 = 0,0025'e düşer. Popülasyon dört kat büyüyünce nötr bir alelin şansı dört kat azalır, yararlı alelinki neredeyse aynı kalır (0,02290'dan 0,01981'e): avantajın göreli değeri u/(1/2N) 2,3'ten 7,9'a çıkar.",
     ],
     result:
-      "Nötr 0,0100; Kimura 0,02290 (tam zincir 0,02279); N = 200'de 0,01981. %1 avantajlı yeni mutasyonların yaklaşık %98'i kaybolur; popülasyon büyüdükçe kayıp oranı 1 − 2s'ye, yani yine %98'e yaklaşır. Seçilimin gücü N ile değil, 4Ns ile, yani avantajın şansa göre büyüklüğüyle ölçülür.",
+      "Bu 50 bireylik modelde yeni bir alelin sabitlenme olasılığı nötr durumda %1, küçük seçilim avantajıyla yaklaşık %2,3’tür. Avantaj olasılığı yükseltir, ama tek bir soyun sonucunu belirlemez. Sabitlenme olasılığını değerlendirirken bir koşuda görülen sonuçla birçok bağımsız koşuda görülen sıklığı ayır.",
   },
   misconceptions: [
     {
@@ -221,5 +221,5 @@ window.ACELYA_DIGEST["dogal-secilim"] = {
     { title: "Wikipedia · Fixation (population genetics)", url: "https://en.wikipedia.org/wiki/Fixation_(population_genetics)", note: "Nötr alelin sabitlenme olasılığı, yeni mutasyon için 1/2N ve Kimura'nın difüzyon sonucu (İngilizce)." },
     { title: "Wikipedia · Peppered moth evolution", url: "https://en.wikipedia.org/wiki/Peppered_moth_evolution", note: "Edleston'dan Kettlewell'e, eleştirilerden Majerus deneyine ve 2016'da bulunan mutasyona ayrıntılı tarihçe (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

@@ -6,9 +6,9 @@ window.ACELYA_DIGEST["nufus-ekolojisi"] = {
   level: "Lisans",
   minutes: 40,
   tagline:
-    "On bireyle başlayan bir nüfus önce yaklaşık her 1,4 günde ikiye katlanır, sonra frene basar. Aynı basit kural kuşak kuşak işletilince kaos, bir matrisle yazılınca yaş piramidi doğar.",
+    "On bireyle başlayan bir nüfus kaynaklar sınırlıyken taşıma kapasitesine nasıl yaklaşır? Sürekli büyüme eğrisini, birey sayısının her kuşakta bir kez güncellendiği modelle karşılaştır.",
   hook:
-    "Bir şişeye on hücre koyarsın; üç hafta sonra şişe dolmuştur ve sayı bir daha neredeyse hiç değişmez. Ama aynı büyüme kuralını günlük değil yıllık kuşaklarla işletirsen nüfus bir yıl patlar, ertesi yıl çöker ve birkaç kuşak sonrası artık öngörülemez. Bu kadar basit bir denklem nasıl bu kadar farklı davranabilir?",
+    "Bir göldeki balık sayısını zaman boyunca izliyorsun. Bir model nüfusu sürekli, öteki her üreme dönemi sonunda güncelliyor. Sürekli lojistik modelde sayı taşıma kapasitesine doğru düzgün biçimde yaklaşabilir. Kesikli modelde parametreleri değiştirince iki değer arasında gidip gelebilir. Bu farkı takvimin birimini değiştirmek açıklayabilir mi?",
   bigIdea:
     "Bir nüfusun geleceğini kişi başı büyüme hızının nüfusla nasıl değiştiği belirler: sürekli zamanda bu fren dengeli bir S eğrisi verir, kuşaklar arası gecikme aşırı düzeltmeye ve kaosa yol açar, yaş yapısı ise büyüme hızını bir matrisin baskın özdeğerine dönüştürür.",
   story: [
@@ -132,7 +132,7 @@ window.ACELYA_DIGEST["nufus-ekolojisi"] = {
       "Sayfada dene: 04 sekmesinde Hasat'ı seç; varsayılanda N₊ \"723,61 (kararlı)\", N₋ \"276,39 (kararsız eşik)\" görünür. \"Kotayı %10 aş\" düğmesi H = 138 koyar ve çöküş süresini \"31,23 gün · 31,23\" olarak, ölçülen ve kuram yan yana verir.",
     ],
     result:
-      "En büyük sürdürülebilir verim 125 birey/gündür ve N = 500'de elde edilir. H = 100'de nüfus 723,61'de dengelenir, 276,39 kararsız eşiktir. Kota 138'e çıkınca denge kalmaz ve tam kapasiteden başlayan stok bile yaklaşık 31,2 günde tükenir.",
+      "Günlük kota 100 olduğunda yaklaşık 276 ve 724 bireyde doğal artış kotaya eşittir. Bu iki eşitlik aynı kararlılığı göstermez. Alt eşiğin biraz altında başlayan nüfus azalır, üst dengenin biraz altında başlayan nüfus ise ona doğru büyür. 125 birey/gün, yalnızca bu sabit parametreli modelin en yüksek üretimidir.",
   },
   misconceptions: [
     {
@@ -218,5 +218,5 @@ window.ACELYA_DIGEST["nufus-ekolojisi"] = {
     { title: "Wikipedia · Leslie matrix", url: "https://en.wikipedia.org/wiki/Leslie_matrix", note: "Leslie 1945 (Biometrika 33, 183–212), baskın özdeğer, kararlı yaş dağılımı ve Euler–Lotka bağlantısı (İngilizce)." },
     { title: "Wikipedia · Competitive exclusion principle", url: "https://en.wikipedia.org/wiki/Competitive_exclusion_principle", note: "Gause'un 1934 Paramecium deneyleri, Grinnell 1904 ve Hutchinson'ın 1961 plankton paradoksu (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

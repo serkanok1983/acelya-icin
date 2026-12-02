@@ -133,7 +133,7 @@ window.ACELYA_DIGEST["lineer-cebir-ve-ozdegerler"] = {
       "Sayfada dene: QR adım sayısı kutusu 51 · 5 gösterir; ölçülen oranlar 0.5858 ve 0.2929. İki adımlık fark başlangıçtandır: ilk adımlarda a₂₁ 1, 0.748, 0.559, 0.372 diye, yani 0.5858'den daha yavaş küçülür; oran ancak sonra kuramsal değerine oturur.",
     ],
     result:
-      "p(λ) = (λ − 2)(λ² − 4λ + 2); özdeğerler 2 + √2, 2, 2 − √2; özvektörler (1, √2, 1), (1, 0, −1), (1, −√2, 1), birbirine dik. Kaydırmasız QR kabaca 49 adım ister, sayfa 51 sayar; Wilkinson kaydırması 5 adımda biter.",
+      "Özdeğerler 2 + √2, 2 ve 2 − √2’dir. Toplamları 6 matrisin izine, çarpımları 4 determinantına eşittir. Karşılık gelen (1; √2; 1), (1; 0; −1) ve (1; −√2; 1) vektörlerinin ikili iç çarpımları sıfırdır. Aynı durma eşiğine kaydırmasız QR 51, Wilkinson kaydırmalı QR 5 adımda ulaşır. Kaydırma aynı özdeğerlere daha az adımda ulaşmayı sağlar.",
   },
   misconceptions: [
     {
@@ -219,5 +219,5 @@ window.ACELYA_DIGEST["lineer-cebir-ve-ozdegerler"] = {
     { title: "Wikipedia · Eigenvalues and eigenvectors", url: "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors", note: "Euler, Lagrange, Cauchy ve Hilbert'in 1904'teki \"eigen\"i; von Mises'in kuvvet yöntemi ve Francis ile Kublanovskaya'nın QR algoritması (İngilizce)." },
     { title: "Wikipedia · Singular value decomposition", url: "https://en.wikipedia.org/wiki/Singular_value_decomposition", note: "Tarihçe: Beltrami 1873, Jordan 1874, Sylvester 1889, Schmidt 1907, Eckart ve Young 1936; Kogbetliantz ve Hestenes'in Jacobi yöntemleri, Golub–Kahan 1965, Golub–Reinsch 1970; Eckart–Young teoremi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

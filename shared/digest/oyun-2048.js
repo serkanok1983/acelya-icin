@@ -119,22 +119,22 @@ window.ACELYA_DIGEST["oyun-2048"] = {
   worked: {
     title: "2048'e giden yolun hesabı",
     prompt:
-      "Sayfadaki kurallarla (yeni taş 0.9 olasılıkla 2, 0.1 olasılıkla 4; her birleşme oluşan taş kadar puan) ilk 2048 taşını kurduğun anda yaklaşık kaç hamle yapmış ve kaç puan toplamış olursun?",
+      "Yeni taş %90 olasılıkla 2, %10 olasılıkla 4 olur. Birleşme, oluşan taş kadar puan getirir. Tek bir 2048 taşının puana katkısını hangi koşulda tam hesaplayabilirsin? Geçerli hamle başına gelen ortalama değerden kaç hamlelik bir ölçek bulursun?",
     steps: [
       "Puan bağıntısını kur. Yalnız 2'lerden yapılan 2<sup>k</sup> taşı için P(k) = 2·P(k−1) + 2<sup>k</sup>, P(1) = 0. Sırayla: P(2) = 4, P(3) = 16, P(4) = 48, P(5) = 128. Örüntü P(k) = (k − 1)·2<sup>k</sup>; denetle: 2·(k − 2)·2<sup>k−1</sup> + 2<sup>k</sup> = (k − 1)·2<sup>k</sup>.",
       "2048 = 2<sup>11</sup> için P(11) = 10 × 2048 = 20 480 puan. Bu, hiç 4 doğmadığı varsayımıyla taşın tek başına getirdiği puandır.",
       "Hamle sayısını toplamdan bul. Tahtada 2048 varsa toplam en az 2048'dir. Beklenen toplam 4.4 + 2.2·m olduğundan 4.4 + 2.2·m = 2048 eşitliği m ≈ 929 hamle verir. Kesin bir alt sınır da var: her taş 4 doğsa bile en az (2048 − 8)/4 = 510 hamle gerekir.",
       "4'lerin düzeltmesini ekle. 929 hamlede 931 taş doğar; onda biri, yaklaşık 93'ü 4'tür. Her biri 4 puan eksiltir: 93 × 4 ≈ 372 puan. Yalnız 2048 taşının payı 20 480 − 372 ≈ 20 100 puana iner.",
-      "Gerçeğe yaklaştır. 2048 kurulduğu anda tahta boş değildir; yanında tipik olarak birkaç yüzlük küçük taş durur. Onlar hem hamle sayısını hem skoru biraz yukarı çeker: toplamdaki her fazladan 100, yaklaşık 45 hamle demektir.",
+      "Örneği değiştir. Tahtada 2048 taşının yanında toplam değeri 100 olan başka taşlar bulunsun. Beklenen artışla yapılan aynı kestirim yaklaşık 100/2,2 ≈ 45 hamle büyür. Tahtanın son durumunu bilmeden ilk 2048’in oluşacağı hamleyi kesin söyleyemezsin.",
     ],
     result:
-      "İlk 2048 taşı tipik olarak 930–1000 hamlenin ve 20 000 puanın biraz üzerinde bir skorun sonunda gelir. Skor göstergesi 20 000'e yaklaşmadan 2048'i görmeyi bekleme; geçtiyse ve hâlâ yoksa puanların küçük taşlara dağılmış demektir.",
+      "Yalnız 2 değerli taşlardan üretilen tek bir 2048 taşı 20.480 birleşme puanı getirir. Doğrudan gelen her 4 taşı bu taşın soy ağacında bir 2 + 2 birleşmesini atlar ve katkıyı 4 puan azaltır. Tahtaya hamle başına ortalama 2,2 birim eklendiğinden toplamın 2.048’e çıkması için yaklaşık 929 geçerli hamlelik bir ölçek buluruz. Tahtadaki toplamın 2.048 olması tek bir 2048 taşı kurulduğunu göstermez.",
   },
   misconceptions: [
     {
       myth: "Skor, tahtadaki taşların toplamıdır.",
       truth:
-        "Toplam hamle başına ortalama 2.2 artar ve birleşmelerden etkilenmez; skor ise yalnız birleşmelerle büyür. Tek bir 2<sup>k</sup> taşının toplama katkısı 2<sup>k</sup>, skora katkısı (k − 1)·2<sup>k</sup>'dir: 2048 taşı toplamda 2048, skorda 20 480 eder. Skor kabaca toplam × (log₂ toplam − 1) kadar büyür; toplam doğrusal ilerlerken skor ondan hızlı koşar.",
+        "Toplam hamle başına ortalama 2.2 artar ve birleşmelerden etkilenmez; skor ise yalnız birleşmelerle büyür. Tek bir 2<sup>k</sup> taşının toplama katkısı 2<sup>k</sup> olur. Yalnız 2’lerden kurulduğunda puana katkısı (k − 1)·2<sup>k</sup> olur. 2048 taşında bu 20.480 eder. Doğrudan doğan her 4, o taşın birleşme puanını 4 azaltır. Skor kabaca toplam × (log₂ toplam − 1) kadar büyür; toplam doğrusal ilerlerken skor ondan hızlı koşar.",
     },
     {
       myth: "Yeni gelen taş her zaman 2'dir.",
@@ -202,5 +202,5 @@ window.ACELYA_DIGEST["oyun-2048"] = {
     { title: "arXiv · Mehta, 2048 is (PSPACE) Hard, but Sometimes Easy (2014)", url: "https://arxiv.org/abs/1408.6315", note: "n×n tahtada verilen bir konumdan hedef konuma ulaşma problemi için PSPACE-tamlık kanıtı; hamle dizisi önceden belliyse hızlı bir algoritma (İngilizce)." },
     { title: "UC Berkeley · CS 188 Introduction to Artificial Intelligence", url: "https://inst.eecs.berkeley.edu/~cs188/", note: "Expectimax, Markov karar süreçleri ve Bellman denklemi için açık ders notları ve videolar (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

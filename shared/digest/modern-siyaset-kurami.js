@@ -89,7 +89,7 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
       "Toplamları 16, 30 ve 35 olarak karşılaştır.",
       "Sonucun nasıl oluştuğunu da sorarsan hangi kaydın eksik kaldığını belirle."
     ],
-    "result": "Örnek fark ilkesi ölçütünde ikinci düzeni öne çıkarır. En yüksek toplam üçüncü düzendedir. Hak sahipliği için edinim ve devir kaydı gerekir."
+    "result": "İkinci düzenin en düşük payı 10, üçüncünün 5’tir. Buna karşılık ikinci düzende toplam 30, üçüncüde 35 çıkar. En az pay alanın durumuna mı yoksa toplama mı baktığımız sıralamayı değiştirir. Kaynakların meşru aktarılıp aktarılmadığını değerlendirmek için bu sayıların yanına edinim ve devir geçmişi gerekir."
   },
   "misconceptions": [
     {
@@ -213,5 +213,5 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
       "note": "Bakım, tahakküm ve politik temsil."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

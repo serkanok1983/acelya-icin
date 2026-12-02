@@ -102,7 +102,7 @@ window.ACELYA_DIGEST["hidrolik-sistemler"] = {
       "Hidrolik kalemler: yük Fv = 913,973 W; kısma (ps − pc)Qvalf = 837,539 W; relief ps·Qrelief = 1.762,349 W; dönüş pᵦAₒv = 86,140 W. Toplam 3.600 W = ps·Qp: pompanın akışa verdiği gücün tamamı.",
       "Pompa kalemleri: Qₜ = 30 L/dak = 5×10⁻⁴ m³/s. Pşaft = ps·Qₜ/ηₘ = 4.000 W/0,85 = 4.705,882 W. Kaçak ps(Qₜ − Qp) = 400 W; mekanik kayıp 4.705,882 − 4.000 = 705,882 W. Sağlama: 913,973 + 837,539 + 1.762,349 + 86,140 + 400 + 705,882 = 4.705,883 W; son basamaktaki fark yuvarlamadır."
     ],
-    "result": "Hız 45,6986 mm/s, relief debisi 13,2176 L/dak. Şaftın 4,706 kW'ının yalnız 0,914 kW'ı (%19,4) yüke ulaşır; kalan %80,6 kısma, relief, dönüş ve pompa kayıplarında ısıya dönüşür."
+    "result": "Silindir 45,70 mm/s hızla ilerlerken basınç sınırlama kolundan dakikada 13,22 litre geçer. Şaft gücünün 4,706 kW’ından 0,914 kW’ı yüke ulaşır. İkisini çıkarırsan kayıp kanallarında toplam yaklaşık 3,792 kW bulursun. Bu farkı yalnız kısma elemanına yazmak, dönüş hattı ve pompa kayıplarını gözden kaçırır."
   },
   "misconceptions": [
     {
@@ -250,5 +250,5 @@ window.ACELYA_DIGEST["hidrolik-sistemler"] = {
       "note": "Joseph Bramah'ın 1795 patenti ve presin Pascal ilkesine dayanan çalışma biçimi."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

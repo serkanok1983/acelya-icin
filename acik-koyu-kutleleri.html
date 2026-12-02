@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Açık ve koyu kütleleri saymak</title>
+  <meta name="description" content="Bir kitap kapağı için sekiz eş karodan asimetrik bir işaret tasarlanıyor. Dört açık ve dört koyu kareyi yeniden dizerken alan oranını koruyup açık-koyu sınırını ne kadar değiştirebilirsin?">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/insan-karsilastirma.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/insan-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="acik-koyu-kutleleri">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Açık ve koyu kütleleri saymak</h1><p>Dört açık ve dört koyu kareyi yeniden dizerken alan oranını koruyup açık-koyu sınırını ne kadar değiştirebilirsin?</p></header>
+    <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
+      <h2 id="atolye-baslik">İki çizimi karşılaştır</h2>
+      <p>Bir kitap kapağı için sekiz eş karodan asimetrik bir işaret tasarlanıyor. Tasarımcıya verilen koyu mürekkep miktarı sabit. Bu yüzden karoların dördü koyu kalacak. İki yerleşimde yalnız içte, açık bir karoyu koyu komşusundan ayıran tam kenarları say.</p>
+      <p class="lesson-limit">Çizimler bu ders için üretildi. Her çizimin altında yazılı betimi bulunur.</p>
+      <fieldset class="insan-secim"><legend>Görünüm</legend><label><input type="radio" name="gorunum" value="0"> Damalı yerleşim</label><label><input type="radio" name="gorunum" value="1"> İki bitişik kütle</label><label><input type="radio" name="gorunum" value="ikisi" checked> Yan yana</label></fieldset>
+      <div class="insan-alan"><article data-belge><h3>Damalı yerleşim</h3><svg viewBox="0 0 300 140" role="img" aria-label="İki sıra, dört sütun. Üst sıra koyu-açık-koyu-açık, alt sıra bunun tersi."><rect x="54" y="22" width="48" height="48" fill="#203e5c" /><rect x="102" y="22" width="48" height="48" fill="#e7dbc2" /><rect x="150" y="22" width="48" height="48" fill="#203e5c" /><rect x="198" y="22" width="48" height="48" fill="#e7dbc2" /><rect x="54" y="70" width="48" height="48" fill="#e7dbc2" /><rect x="102" y="70" width="48" height="48" fill="#203e5c" /><rect x="150" y="70" width="48" height="48" fill="#e7dbc2" /><rect x="198" y="70" width="48" height="48" fill="#203e5c" /></svg><blockquote>İki sıra, dört sütun. Üst sıra koyu-açık-koyu-açık, alt sıra bunun tersi.</blockquote><details><summary>Okuma notu</summary><p>Damalı yerleşimde içteki altı yatay komşuluk ile dört dikey komşuluğun tamamı zıt tonları buluşturur.</p><p>Her iç sınırda ton değiştiği için on birim kenar açık ve koyu kütleler arasında kalır.</p></details></article>
+<article data-belge><h3>İki bitişik kütle</h3><svg viewBox="0 0 300 140" role="img" aria-label="İki sıra, dört sütun. Her sırada soldaki iki kare koyu, sağdaki iki kare açık."><rect x="54" y="22" width="48" height="48" fill="#203e5c" /><rect x="102" y="22" width="48" height="48" fill="#203e5c" /><rect x="150" y="22" width="48" height="48" fill="#e7dbc2" /><rect x="198" y="22" width="48" height="48" fill="#e7dbc2" /><rect x="54" y="70" width="48" height="48" fill="#203e5c" /><rect x="102" y="70" width="48" height="48" fill="#203e5c" /><rect x="150" y="70" width="48" height="48" fill="#e7dbc2" /><rect x="198" y="70" width="48" height="48" fill="#e7dbc2" /></svg><blockquote>İki sıra, dört sütun. Her sırada soldaki iki kare koyu, sağdaki iki kare açık.</blockquote><details><summary>Okuma notu</summary><p>Gruplanmış yerleşimde yalnız orta sütun sınırındaki iki birim kenar zıt tonları ayırır.</p><p>Dört koyu karo yan yana tek kütleye dönüşür. Koyu alan oranı iki yerleşimde de sekizde dörttür.</p></details></article></div>
+      <details><summary>Yorumun sınırı</summary><p>Bu sayı yalnız eş uzunluktaki yatay ve dikey iç kenarları kapsar. Köşeden değen karoları, dış çerçeveyi ve izleyicinin dikkatini nereye yönelttiğini aynı hesaba katmadık.</p></details>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İki Havzanın Hidrografı · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı hacimde yağmur suyu iki dereye ulaşırken neden birinin debisi daha erken doruğa çıkar? Hidrograf bir kesitten geçen debinin zamanla değişimini gösterir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="havza-hidrograflari">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>İki Havzanın Hidrografı</h1><p>Aynı hacimde yağmur suyu iki dereye ulaşırken neden birinin debisi daha erken doruğa çıkar?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="m³/s" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Dördüncü saatte iki çıkış</h2>
+      <p>Birer kilometrekarelik iki havzanın her birinde 10 mm etkin yağış akışa katılıyor. Birincide su hızla toplanıyor. İkincide izlediği yollar zamana yayılıyor. Çıkış kesitindeki debiyi yağışın başladığı andan itibaren izle.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Yağış başlangıcından geçen süre (saat)</label></legend>
+          <output for="girdi">4 saat</output>
+          <input aria-label="Yağış başlangıcından geçen süre" id="girdi" type="range" min="0" max="8" value="4" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Yağış başlangıcından geçen süre (saat) boyunca m³/s cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Hızlı havza</span><span>Yavaş havza</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Hızlı havza için 0 m³/s, Yavaş havza için 0,556 m³/s okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>İki Havzanın Hidrografı · m³/s</caption>
+            <thead><tr><th scope="col">Yağış başlangıcından geçen süre (saat)</th><th scope="col">Hızlı havza</th><th scope="col">Yavaş havza</th></tr></thead>
+            <tbody>
+              <tr data-x="0" data-a="0.0" data-b="0.0"><th scope="row">0</th><td>0</td><td>0</td></tr>
+              <tr data-x="1" data-a="1.3888889" data-b="0.2314815"><th scope="row">1</th><td>1,389</td><td>0,231</td></tr>
+              <tr data-x="2" data-a="0.9259259" data-b="0.462963"><th scope="row">2</th><td>0,926</td><td>0,463</td></tr>
+              <tr data-x="3" data-a="0.462963" data-b="0.6944444"><th scope="row">3</th><td>0,463</td><td>0,694</td></tr>
+              <tr data-x="4" data-a="0.0" data-b="0.5555556"><th scope="row">4</th><td>0</td><td>0,556</td></tr>
+              <tr data-x="5" data-a="0.0" data-b="0.4166667"><th scope="row">5</th><td>0</td><td>0,417</td></tr>
+              <tr data-x="6" data-a="0.0" data-b="0.2777778"><th scope="row">6</th><td>0</td><td>0,278</td></tr>
+              <tr data-x="7" data-a="0.0" data-b="0.1388889"><th scope="row">7</th><td>0</td><td>0,139</td></tr>
+              <tr data-x="8" data-a="0.0" data-b="0.0"><th scope="row">8</th><td>0</td><td>0</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Hidrograf bir kesitten geçen debinin zamanla değişimini gösterir. Eğrinin altındaki alan su hacmini, en yüksek noktanın konumu ise tepe zamanını verir.</p><p>Hacim = taban süresi × tepe debisi / 2. Hızlı havza 4 saatte, yavaş havza 8 saatte boşalır. Tepeler sırasıyla 1. ve 3. saattedir.</p><p>Eğriler gözlemden alınmış taşkın kayıtları değil, alanları eşit iki üçgendir. Taban akımı sıfır alınır. Bir dere için taşkın tahmini yapabilmek üzere yağışın dağılımı ve gerçek debi ölçümleri gerekir.</p></section>
+  </main>
+</body>
+</html>

@@ -103,7 +103,7 @@ window.ACELYA_DIGEST["mol-ve-stokiyometri"] = {
       "Gaz hacmi: V = n × V<sub>m</sub> = 0,2250 mol × 22,711 L/mol = 5,110 L. Eski STP'nin 22,414 L/mol'üyle 5,043 L çıkardı: koşulu yazmak bu yüzden önemlidir.",
       "Yüzde verim = gerçek ÷ kuramsal × 100 = 8,42 g ÷ 9,903 g × 100 = %85,0. Kalan CO₂ aktarmada kaybolmuş, ya da yanma eksik kalıp (örneğin CO'ya) yan ürün vermiş olabilir.",
     ],
-    result: "(a) O₂; (b) 9,903 g CO₂ ve 5,405 g H₂O, 1,09 g propan artar; (c) 5,110 L; (d) %85,0. Sayfada 04 sekmesinde \"Propanın yanması\"nın varsayılan kütleleri tam bu sorudur: tablo O₂'yi sınırlayıcı, artanı \"1,09 g C₃H₈\", kuramsal verimi 9,903 g gösterir; \"Tartılan ürün\" kutusuna 8,42 yazınca %85,0 okunur. 05 sekmesinde CO₂ için 9,9 g girilince IUPAC STP'de 5,109 L çıkar (kütle 0,1 g'a yuvarlandığı için son basamak farklı).",
+    result: "Bu miktarlarda oksijen önce tükenir ve yaklaşık 1,09 g propan artar. Kütle hesabını ürün ve artan maddeyle kapatabilirsin. 9,903 g karbondioksit, 5,405 g su ve 1,09 g artan propan birlikte, yuvarlama farkıyla, başlangıçtaki 16,4 g’ı verir. Tartılan 8,42 g karbondioksit kuramsal ürünün yaklaşık %85’idir.",
   },
   misconceptions: [
     {
@@ -173,5 +173,5 @@ window.ACELYA_DIGEST["mol-ve-stokiyometri"] = {
     { title: "Wikipedia · Avogadro constant", url: "https://en.wikipedia.org/wiki/Avogadro_constant", note: "Avogadro'nun 1811 varsayımı, Cannizzaro ve Karlsruhe (1860), Loschmidt (1865), Perrin'in 1909'da verdiği ad ve 2019'daki tam değer." },
     { title: "CIAAW · Atomic weight of chlorine", url: "https://www.ciaaw.org/chlorine.htm", note: "Klorun standart atom ağırlığı aralığı [35,446; 35,457] (2009'dan beri), 1961 değeri ve izotop bollukları." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

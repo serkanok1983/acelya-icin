@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["psikometri-ve-olcme"] = {
       "O zaman SÖH 10·√0,10 ≈ 3,16 puana iner. <strong>Madde sayısı k</strong>'yi 25 yap: α 0,901 · 0,900, SÖH 3,15, %95 bant 58,8 – 71,2 olur.",
     ],
     result:
-      "z = 1,51, T ≈ 65; SÖH 4,62 ile %95 bant 56,0 – 74,0, gerçek puan kestirimi 61,8. Güvenirliği 0,90'a çıkarmak testi 2,44 kat uzatmayı ister; bant ancak üçte bir kadar daralır. Tek bir puan, bir aralığın ortasıdır.",
+      "39 ham puan, bu norm grubunda ortalamanın yaklaşık 1,51 standart sapma üstündedir. T puanı yaklaşık 65, ölçümün standart hatası 4,62 ve yaklaşık %95 bandı 56–74’tür. Ortalamaya doğru düzeltilmiş kestirim 61,8’dir. Güvenirliği 0,90’a çıkarmak için eşdeğer maddeler varsayımıyla testin yaklaşık 2,44 katına uzaması gerekir.",
   },
   misconceptions: [
     {
@@ -200,5 +200,5 @@ window.ACELYA_DIGEST["psikometri-ve-olcme"] = {
     { title: "Wikipedia · Flynn effect", url: "https://en.wikipedia.org/wiki/Flynn_effect", note: "Terimin Herrnstein ve Murray 1994'e ait olması, Flynn'in Read D. Tuddenham'ı (1948) anması, Hollandalı askerlik adaylarının 1952–1982 kazancı, Norveç'te tersine dönüş (İngilizce)." },
     { title: "OpenStax · Psychology 2e, 7.5 Measures of Intelligence", url: "https://openstax.org/books/psychology-2e/pages/7-5-measures-of-intelligence", note: "Binet, Terman 1916, Wechsler 1939, standartlaştırma ve normlar, ortalama 100 ss 15, Flynn etkisi, öjeni ve Buck v. Bell (İngilizce, açık ders kitabı)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

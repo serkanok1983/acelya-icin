@@ -81,7 +81,7 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
       "Birden fazla anahtar olduğu için teklik koşulunu yeniden denetle.",
       "Paslı bir anahtar bulunması ile tek paslı anahtara ilişkin savı ayır."
     ],
-    "result": "Varlık sağlanır, teklik sağlanmaz. Bu yüzden Russell’ın birleşik koşulu karşılanmaz."
+    "result": "Odada bir anahtarın bulunması varlık koşulunu sağlar. Kapıyı iki anahtarın açması ise “tek anahtar” koşulunu bozar. Paslı anahtarı göstermek cümleyi kurtarmaz, çünkü Russell’ın çözümlemesinde üç koşulun birlikte sağlanması gerekir."
   },
   "misconceptions": [
     {
@@ -196,5 +196,5 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
       "note": "İki Dogma ve doğrulama bütüncülüğü."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

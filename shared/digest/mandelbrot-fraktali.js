@@ -93,7 +93,7 @@ window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
       "İlk adımlar 0 → −1,5 → 0,75 → −0,9375 → −0,62109375'tir. İleri geri sıçramaları sınırlılığa engel değildir; kanıt tek bir limite yaklaşmalarını gerektirmedi.",
       "Gerçek eksendeki sınır sekmesinde Gerçek parametre c'yi −1,5000 yap. Kuramsal karar M içinde, diskriminant 7,0000, α = 1,822876 olur. 1000 adımlık hesapta kaçış görülmemesi kanıtla uyumludur; kanıtın yerine geçmez.",
     ],
-    result: "c = −1,5, Mandelbrot kümesindedir: sıfırın bütün yörüngesi [−1,8228756555…, 1,8228756555…] içinde kalır. Sonuç boyutsuz bir aralık kanıtıdır; dönem veya yakınsama iddiası içermez.",
+    result: "β ≈ 1,82288 alındığında 0, [−β; β] aralığındadır. z bu aralıktaysa z² − 1,5 değerinin en küçüğü −1,5, en büyüğü β² − 1,5 = β olur. Böylece bir sonraki adım da aralıkta kalır. Bu gerekçe her adıma uygulanabildiği için c = −1,5’in Mandelbrot kümesinde olduğu sonlu sayıda noktayı çizmekten daha güçlü bir dayanağa kavuşur.",
   },
   misconceptions: [
     { myth: "Koyu renk, noktanın kümede olduğunu kesin gösterir.", truth: "Genel durumda yalnız N adımda kaçış görülmediğini gösterir. c = 0,2501 için N = 100 yetmez, kaçış 312'de gelir. Tam üyelik bazı özel noktalarda cebirle veya gerçek eksende koruyan aralıkla ayrıca kanıtlanabilir." },
@@ -136,5 +136,5 @@ window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
     { title: "Gaston Julia · 1918 tarihli özgün makale", url: "https://www.numdam.org/item/JMPA_1918_8_1__47_0/", note: "Rasyonel fonksiyonların iterasyonu üzerine Mémoire; tarihsel birincil kaynak, Fransızca." },
     { title: "Mitsuhiro Shishikura · Mandelbrot sınırının boyutu", url: "https://arxiv.org/abs/math/9201282", note: "Sınırın Hausdorff boyutunun 2 olduğu teorem; 1991 ön baskısı, 1998 Annals of Mathematics yayınıyla karıştırılmamalı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

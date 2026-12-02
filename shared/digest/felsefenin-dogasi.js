@@ -107,7 +107,7 @@ window.ACELYA_DIGEST["felsefenin-dogasi"] = {
       "Sayfada doğrula: yağmur örneğini seç, yapıyı kur, Geçersiz de, karşı model kutusunu aç; metin sayfadaki counter ile aynı senaryoyu verir.",
     ],
     result:
-      "Bu örnek geçerliliğin “doğru öncül + doğru sonuç bugün” ile karıştırılmaması gerektiğini gösterir: günlük dilde ikna edici görünen kalıp, mantıkta geçersiz olabilir.",
+      "Sokakları sabah belediye arazözü ıslatmış olabilir. Bu durumda yağmur yağdığında sokakların ıslanacağı ve sokakların şu an ıslak olduğu birlikte doğru kalır, “yağmur yağdı” sonucu ise yanlıştır. Tek bir böyle örnek geçerliliği çürütür. Geçersiz bir çıkarım sağlam olamaz.",
   },
   misconceptions: [
     {
@@ -194,5 +194,5 @@ window.ACELYA_DIGEST["felsefenin-dogasi"] = {
     { title: "Internet Encyclopedia of Philosophy · Metaphilosophy", url: "https://iep.utm.edu/con-meta/", note: "Felsefenin amacı ve yöntemi üzerine analitik, pragmatist ve kıta felsefesi geleneklerinin yanıtlarını karşılaştırır (İngilizce)." },
     { title: "Encyclopaedia Britannica · Philosophy", url: "https://www.britannica.com/topic/philosophy", note: "Felsefenin tanımı, tarihsel gelişim ve disiplin sınırları (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

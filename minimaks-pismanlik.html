@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Hangi günün geleceği bilinmiyorsa, sonradan en fazla ne kadar fırsat kaçırmış olabileceğini nasıl sınırlarsın?">
+  <title>Belirsizlikte En Küçük Azami Pişmanlık</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="minimaks-pismanlik">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Belirsizlikte En Küçük Azami Pişmanlık</h1><p>Hangi günün geleceği bilinmiyorsa, sonradan en fazla ne kadar fırsat kaçırmış olabileceğini nasıl sınırlarsın?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">A’nın sakin günde getirisi</h2>
+      <p>Bir açık hava etkinliği iki düzen arasından seçim yapıyor. Kalabalık günde A düzeni 40, B düzeni 70 birim getiriyor. Sakin günde B’nin getirisi 30 iken A’nın değerini sen belirliyorsun. Hava durumuna olasılık atanmamıştır.</p>
+      <div class="compare-input"><label for="ayar">A’nın sakin günde getirisi</label><input type="range" name="ayar" id="ayar" min="10" max="90" step="5" value="30"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Vazgeçilen getiri birimi · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Vazgeçilen getiri birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Vazgeçilen getiri birimi"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Her durumda o sütunun en iyi getirisini bul. Bir düzenin pişmanlığı, en iyi değerle o düzenin getirisi arasındaki farktır. İki düzenin en kötü pişmanlıkları karşılaştırılır ve küçük olan seçilir.</p><p>Pişmanlık sonradan öğrenilen koşula göre vazgeçilen getiridir. Bu karar kuralı günlerin görülme sıklığını kullanmadığı için beklenen getiriyi ençoklama ile aynı kararı vermek zorunda değildir. Getiri yerine maliyet verilirse iyi yön de tersine döner.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"birim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const a = Math.max(0, 70 - 40, 30 - x),
+          b = Math.max(0, 40 - 70, x - 30);
+        return {
+          labels: ["A’nın en yüksek pişmanlığı", "B’nin en yüksek pişmanlığı"],
+          values: [a, b],
+          answer:
+            a === b
+              ? "İki seçeneğin en yüksek pişmanlığı eşit."
+              : (a < b ? "A" : "B") + " daha düşük en yüksek pişmanlığa sahip.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

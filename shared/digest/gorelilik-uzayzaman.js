@@ -129,7 +129,7 @@ window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
       "Değişmez aralıkla üçüncü kez: zirveden geçiş ile deniz düzeyine varış olaylarının arasında Dünya çerçevesinde cΔt = h/β ≈ 1909.5 m ve Δx = 1900 m vardır. s² = (1909.5 m)² − (1900 m)² ≈ (190.7 m)², dolayısıyla müonun özzamanı Δτ = s/c ≈ 190.7 m / (3.00 × 10⁸ m/s) ≈ 0.64 µs.",
     ],
     result:
-      "Zaman genişlemesi olmasaydı saatte yaklaşık 31, özel göreliliğe göre yaklaşık 420 müon. Frisch ile Smith gerçekte saatte yaklaşık 410 müon saydı ve ortalama zaman genişlemesi çarpanını 8.8 ± 0.8 buldu. Fark, modelin sabit hız varsayımından gelir: müonlar havada enerji yitirip yavaşlar ve γ zirvedeki 10 dolayından deniz düzeyinde 7 dolayına iner. Sonuç yine açıktır: deniz düzeyine ulaşan müonların büyük çoğunluğu, saatleri yavaş işlediği için oradadır.",
+      "Zirvedeki 563 müon/saat sayımıyla kurulan model deniz düzeyinde klasik süre hesabıyla yaklaşık 31, zaman genişlemesiyle yaklaşık 420 müon/saat öngörür. Ölçülen yaklaşık 410 müon/saat ikinci hesaba yakındır. Modelin hızın değişmediğini varsayması ve sayımların belirsizliği, 420 ile 410 arasındaki farkı yorumlarken önem taşır.",
   },
   misconceptions: [
     {
@@ -252,5 +252,5 @@ window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
       note: "Rossi–Hall ve Frisch–Smith müon ölçümleri, CERN depolama halkası (1977) ve ivmenin zaman genişlemesini etkilemediğini gösteren deneyler, kaynakçasıyla (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

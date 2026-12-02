@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bir tabloyu sıralarken yalnız son ölçüm sütununu kaydırdın. Grup ortalaması aynı kaldıysa her kişinin değişimi de aynı mıdır?">
+  <title>Eşleştirilmiş Farklarda Kayıt Kimliği</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="eslestirilmis-farklar-ve-kimlik">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Eşleştirilmiş Farklarda Kayıt Kimliği</h1><p>Bir tabloyu sıralarken yalnız son ölçüm sütununu kaydırdın. Grup ortalaması aynı kaldıysa her kişinin değişimi de aynı mıdır?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="pairing">
+      <h2 id="inceleme-baslik">Eşli gözlem nasıl okunur?</h2>
+      <p>Dört kişinin ilk puanları 10, 15, 20 ve 25. İkinci oturumdaki puanlar aynı kişi sırasında 12, 17, 22 ve 27. Sürgü ikinci sütunu çevrimsel olarak kaydırıyor. Bu yapay hatada hiçbir sayının kendisi değişmiyor. Kimlik bağının neyi koruduğunu izleyebilirsin.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Son kayıtları kaydırma</label>
+          <output for="ayar" data-setting>2 satır</output>
+          <input id="ayar" type="range" min="0" max="3" step="1" value="2">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Bireysel farkların açıklığı</strong><output class="olcum-readout" for="ayar" data-result>20 puan</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Son eksi ilk (puan) · Kişi sırası. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Kişi sırası</th><th scope="col">Son eksi ilk (puan)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "pairing", "values": [0.0, 1.0, 2.0, 3.0], "unit": "satır", "resultUnit": "puan", "initial": 2, "yunit": "puan", "referenceLabel": "Başlangıç ayarında 2 satır"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her satırda son puandan ilk puanı çıkar. Farkların toplamı ikinci sütun toplamı eksi birinci sütun toplamıdır. Bu toplam sıra değişiminden etkilenmez. Farkların dağılımı ise kimin kiminle eşlendiğine duyarlıdır. Grafikteki negatif değerler yanlış eşlemeye işaret edebilir.</p><p>Güvenilir bir eşli tasarımda kimlikler ve ölçüm zamanları birlikte doğrulanır. Küçük bir ortalama farkı tek tek herkesin benzer değiştiğini ispatlamaz. Eşli farkların belirsizliği de iki ayrı grubun marjinal standart sapmalarından doğrudan çıkarılamaz.</p></section>
+  </main>
+</body>
+</html>

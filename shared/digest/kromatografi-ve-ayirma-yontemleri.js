@@ -125,7 +125,7 @@ window.ACELYA_DIGEST["kromatografi-ve-ayirma-yontemleri"] = {
       "Hedef kolon ve doğrulama: R_s = 1,50 için √N_hedef / 40 = 1,50 / (10/11) = 1,65 ⇒ √N_hedef = 66 ⇒ N_hedef = 4356 plaka, L_hedef = 4356 × 0,024 cm = 104,5 cm ve t_R2 = (4356 / 1600) × 8,448 dk = 23,00 dk bulunur. Purnell bölümünün varsayılan ekranındaki 4356 plaka (23,00 dk) okuması tam bu değerdir.",
     ],
     result:
-      "38,4 cm kolonda (N = 1600) Purnell R_s = 0,91 (tam iki-pik 0,95) ve analiz süresi 8,45 dk'dır; yalnız kolonu uzatarak R_s = 1,50'ye ulaşmak tam N = 4356 plaka (104,5 cm kolon) ve 23,00 dk elüsyon süresi gerektirir.",
+      "38,4 cm’lik kolonda iki tepe için yaklaşık bağıntı 0,91, iki tepenin ayrı genişlikleriyle yapılan hesap 0,95 çözünürlük verir. Aynı koşullarda yalnız kolon boyunu değiştirerek 1,50 hedefine yaklaşmak 104,5 cm ve yaklaşık 23 dakika gerektirir. Sürenin neden uzadığını değerlendirirken tepe merkezlerinin aralığını tepe genişlikleriyle birlikte oku.",
   },
   misconceptions: [
     {
@@ -277,5 +277,5 @@ window.ACELYA_DIGEST["kromatografi-ve-ayirma-yontemleri"] = {
       note: "Tsvet'in CaCO₃ kolon deneyleri, normal/ters faz ilkeleri, düzlemsel ve kolon kromatografisi yöntemlerinin genel özeti (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

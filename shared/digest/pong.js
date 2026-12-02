@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["pong"] = {
       "Ortadan vuruşla karşılaştır: θ = 0°, v<sub>x</sub> = 4.00; 764 / 4.00 = 191 adım ≈ 3.2 saniye, sıfır sekme.",
     ],
     result:
-      "Uç vuruş karşıya 6.4 saniyede, üç dört sekmeyle varır; ortadan vuruş 3.2 saniyede dümdüz gider. Aynı hız, iki kat süre: fark yalnızca cos 60° = 0.5'tir.",
+      "Uçtan vuruşta topun yatay hız bileşeni 4 × cos 60° = 2 piksel/adımdır. Ortadan vuruşta yatay bileşen 4 olur. Karşı kenara yatay uzaklık aynı kaldığından süre yaklaşık 3,2 saniyeden 6,4 saniyeye çıkar. Üst ve alt duvardaki sekmeler dikey bileşenin işaretini değiştirir, yatay ilerlemeyi durdurmaz.",
   },
   misconceptions: [
     {
@@ -202,5 +202,5 @@ window.ACELYA_DIGEST["pong"] = {
     { title: "MDN · 2D Breakout game using pure JavaScript", url: "https://developer.mozilla.org/en-US/docs/Games/Tutorials/2D_Breakout_game_pure_JavaScript", note: "Bu sayfadakine çok benzeyen bir top-raket oyununu sıfırdan yazdıran adım adım öğretici." },
     { title: "arXiv · Playing Atari with Deep Reinforcement Learning (2013)", url: "https://arxiv.org/abs/1312.5602", note: "Pong dahil yedi Atari oyununu piksellerden öğrenen DeepMind makalesi; köprü bölümündeki çalışma." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

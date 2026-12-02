@@ -138,7 +138,7 @@ window.ACELYA_DIGEST["makro-ekonomi-ve-para-politikalari"] = {
       "Kısa yolun kaynağı logaritmadır: ln M + ln V = ln P + ln Y kesindir, ln(1 + x) ≈ x ise yalnızca küçük x için iyidir. Sarsıntıyı +%100 yaparsan fark göze batar: V kapanışında −%50,0000 (kısa yol −%100,0000), paylaşımda +%41,4214 (kısa yol +%50,0000).",
     ],
     result:
-      "Aynı %10'luk para artışı fiyatı %10 da artırabilir, %4,88 de, hiç de artırmayabilir. Dört kapanışın dördünde de özdeşlik sağlanır: MV = PY hangisinin gerçekleştiğini söylemez. Okulların tartışması, hangi büyüklüğün hangi koşulda ve ne kadar sürede uyum yaptığı üzerinedir.",
+      "MV = PY dört farklı uyumu da kabul eder. Örneğin yalnız fiyat düzeyi değişirse 1’den 1,10’a çıkar. Fiyatla üretim aynı oranda artarsa ikisini de yaklaşık 1,0488 ile çarpmak gerekir, çünkü 1,0488² yaklaşık 1,10 eder. Hangi uyumun gerçekleştiğini öğrenmek için özdeşliğin ötesinde davranış varsayımları gerekir.",
   },
   misconceptions: [
     {
@@ -213,5 +213,5 @@ window.ACELYA_DIGEST["makro-ekonomi-ve-para-politikalari"] = {
     { title: "Wikipedia · Hyperinflation", url: "https://en.wikipedia.org/wiki/Hyperinflation", note: "Cagan'ın aylık yüzde 50 ölçütü, Almanya 1923 ve Macaristan 1946 (İngilizce)." },
     { title: "Wikipedia · Solow–Swan model", url: "https://en.wikipedia.org/wiki/Solow%E2%80%93Swan_model", note: "Modelin 1956'da Solow ve Swan tarafından bağımsız kurulması, durağan durum ve altın kural tasarruf oranı (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

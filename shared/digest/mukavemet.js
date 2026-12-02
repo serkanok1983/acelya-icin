@@ -94,7 +94,7 @@ window.ACELYA_DIGEST["mukavemet"] = {
       "δ=5(2.000 N/m)(3 m)⁴/[384(200×10⁹ N/m²)(4,1666667×10⁻⁶ m⁴)]=0,00253125 m=2,53125 mm. Birimler (N·m³)/(N·m²)=m olarak kapanır.",
       "n=40 sayısal sonuç≈2,528719 mm; göreli fark −%0,1. n=80 seçilirse≈2,530617 mm ve −%0,025. Gerilme 200 MPa altında; L/h=30 ve δ/L=%0,084375. Sayfanın eğitim uyarıları aşılmaz; bu üç kontrol gerçek yapıya tasarım onayı vermez.",
     ],
-    result: "Tepkiler 3'er kN, Mmaks=2,25 kN·m, |σ|maks=27 MPa, δ=2,53125 mm. Denge, gerilme ve sehim ayrı hesap adımlarıdır; sayısal yakınsama yalnız seçilen modeli çözme hatasını azaltır.",
+    result: "İki mesnet düşey yükü 3’er kN paylaşır. En büyük eğilme momenti 2,25 kN·m, en büyük gerilme büyüklüğü 27 MPa, ortadaki sehim ise 2,53125 mm’dir. Bölme sayısı 40’tan 80’e çıktığında sayısal sehimin bağıl hatası yaklaşık %0,10’dan %0,025’e düşer. Bu değişiklik kirişin denge tepkilerini değiştirmez.",
   },
   misconceptions: [
     { myth: "Young modülü yüksek olan malzeme her koşulda daha dayanıklıdır.", truth: "E, doğrusal gerilme–birim uzama eğimidir. Akma, kopma, yorulma ve kırılma için ayrı özellikler gerekir. Sayfadaki 70 ve 200 GPa seçenekleri bu dayanım verilerini içermez." },
@@ -152,5 +152,5 @@ window.ACELYA_DIGEST["mukavemet"] = {
     { title: "MIT · David Roylance, Beam Displacements (30 Kasım 2000)", url: "https://www.mit.edu/course/3/3.11/www/modules/bdisp.pdf", note: "Üç noktalı eğme, modülü sehimden bulma, eğrilik integrasyonu ve enerji yöntemleri. İşaretler burada sayfanın aşağı-pozitif v tanımına uyarlandı." },
     { title: "MIT 2.082 · Buckling, 2003 ders arşivi", url: "https://ocw.mit.edu/courses/2-082-ship-structural-analysis-design-13-122-spring-2003/737b352ff63d7f434bc26dbde30f8775_notes_27_buckling.pdf", note: "Düzgün yükte sehim, mafsallı kolonun özdeğer türetimi, uç koşulları ve başlangıç kusurları; buradaki sonuçlar yönetmelik kapasitesi olarak kullanılmadı." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

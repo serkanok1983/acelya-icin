@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bisikletle Erişim ve Yol Ağı · Açelya’nın Yeri</title>
+  <meta name="description" content="Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="bisiklet-erisim-izi">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Bisikletle Erişim ve Yol Ağı</h1><p>Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="dk" data-unit="km" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Üç kilometrenin haritadaki karşılığı</h2>
+      <p>İki mahallede bisikletli dakikada 200 metre ilerliyor. Birinci ağda en kısa kullanılabilir yol kuş uçuşu uzaklığın 1,2 katı. İkinci ağda nehir geçişleri nedeniyle bu katsayı 1,6 oluyor.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Sürüş için ayrılan süre (dk)</label></legend>
+          <output for="girdi">15 dk</output>
+          <input aria-label="Sürüş için ayrılan süre" id="girdi" type="range" min="0" max="4" value="2" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Sürüş için ayrılan süre (dk) boyunca km cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>Katsayısı 1,2 olan ağ</span><span>Katsayısı 1,6 olan ağ</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">Katsayısı 1,2 olan ağ için 2,5 km, Katsayısı 1,6 olan ağ için 1,875 km okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Bisikletle Erişim ve Yol Ağı · km</caption>
+            <thead><tr><th scope="col">Sürüş için ayrılan süre (dk)</th><th scope="col">Katsayısı 1,2 olan ağ</th><th scope="col">Katsayısı 1,6 olan ağ</th></tr></thead>
+            <tbody>
+              <tr data-x="5" data-a="0.8333333" data-b="0.625"><th scope="row">5</th><td>0,833</td><td>0,625</td></tr>
+              <tr data-x="10" data-a="1.6666667" data-b="1.25"><th scope="row">10</th><td>1,667</td><td>1,25</td></tr>
+              <tr data-x="15" data-a="2.5" data-b="1.875"><th scope="row">15</th><td>2,5</td><td>1,875</td></tr>
+              <tr data-x="20" data-a="3.3333333" data-b="2.5"><th scope="row">20</th><td>3,333</td><td>2,5</td></tr>
+              <tr data-x="25" data-a="4.1666667" data-b="3.125"><th scope="row">25</th><td>4,167</td><td>3,125</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir. Bu mesafeyi dolambaç katsayısına bölmek iki nokta arasındaki doğrusal uzaklığı verir.</p><p>Kuş uçuşu erişim uzaklığı = 0,2 km/dk × sürüş süresi / dolambaç katsayısı.</p><p>Katsayı, yön ve varış noktasına göre değişebilir. Dairesel bir erişim alanı çıkarılmıyor. Yokuş, trafik ve bisiklet park süresi modele katılmadı.</p></section>
+  </main>
+</body>
+</html>

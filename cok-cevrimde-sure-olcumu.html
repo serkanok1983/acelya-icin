@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?">
+  <title>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/olcum-laboratuvari.css">
+  <script src="shared/app.js"></script>
+  <script defer src="shared/olcum-modelleri.js"></script>
+  <script defer src="shared/olcum-laboratuvari.js"></script>
+</head>
+<body class="app-page" data-page="cok-cevrimde-sure-olcumu">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</h1><p>Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?</p></header>
+    <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="timing">
+      <h2 id="inceleme-baslik">Çevrim nasıl okunur?</h2>
+      <p>Bir döner disk üzerindeki nokta her turda aynı çizgiden geçiyor. Kronometreyi ilk geçişte başlatıp n tam tur sonra durduruyorsun. Başlatma ve durdurmanın birlikte toplam süreye getirdiği hata sınırını bu örnekte 0,2 saniye kabul ediyoruz.</p>
+      <div class="lesson-workbench">
+        <div class="lesson-controls">
+          <label for="ayar">Sayılan tam çevrim</label>
+          <output for="ayar" data-setting>8</output>
+          <input id="ayar" type="range" min="0" max="7" step="1" value="4">
+          <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
+        </div>
+        <div class="lesson-output">
+          <p><strong>Çevrim başına süre hata sınırı</strong><output class="olcum-readout" for="ayar" data-result>0,025 s</output></p>
+          <p data-comparison></p>
+
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Hata sınırı (s) · Süre değerlendirmesi. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Süre değerlendirmesi</th><th scope="col">Hata sınırı (s)</th></tr></thead><tbody></tbody></table></details>
+        </div>
+      </div>
+      <script type="application/json">{"model": "timing", "values": [1.0, 2.0, 4.0, 5.0, 8.0, 10.0, 15.0, 20.0], "unit": "", "resultUnit": "s", "initial": 4, "yunit": "s", "referenceLabel": "Başlangıç ayarında 8"}</script>
+    </section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Toplam süreyi tur sayısına böldüğünde ortalama tur süresini bulursun. Toplam süre hatasının mutlak değeri en fazla 0,2 s ise bu ortalamadaki payı en fazla 0,2/n s olur. Göstergede bu sınırın tur sayısıyla değişimini oku.</p><p>Buradaki 0,2 s bütün zaman aralığının hata sınırıdır. İki düğme basışı için ayrı ayrı verilen sınırlar doğrudan bunun yerine konamaz. Tur sayısını yanlış saymak veya diskin yavaşlaması başka bir sorundur.</p></section>
+  </main>
+</body>
+</html>

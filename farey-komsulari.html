@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?">
+  <title>Farey Komşuları ve Aradaki İlk Kesir</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="farey-komsulari">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Farey Komşuları ve Aradaki İlk Kesir</h1><p>İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Sağ kesrin payı</h2>
+      <p>Bir cetvelin sol işareti 1/2, sağ işareti x/(2x − 1). İki işaret yaklaştıkça araya ilk hangi paydalı işaretin sığacağını araştırıyorsun. Sağdaki sayının payını seç ve üç değerin sırasını karşılaştır.</p>
+      <div class="compare-input"><label for="ayar">Sağ kesrin payı</label><input type="range" name="ayar" id="ayar" min="2" max="7" step="1" value="3"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Kesrin değeri · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Kesrin değeri"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Kesrin değeri"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Pozitif paydalı a/b ile c/d için payları ve paydaları ayrı toplayarak (a + c)/(b + d) elde edilir. bc − ad = 1 ise aralarında bulunan her indirgenmiş kesrin paydası en az b + d olur.</p><p>Arada sonsuz sayıda kesir vardır. Komşuluk, paydalara bir üst sınır koyduğunda anlam kazanır. Burada b + d − 1 sınırına kadar iki uç komşudur. Sınır b + d'ye çıkarılınca yeni kesir araya girer.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":""}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const a = 1,
+          b = 2,
+          c = x,
+          d = 2 * x - 1;
+        return {
+          labels: ["Sol kesir 1/2", "Ara kesir", "Sağ kesir " + c + "/" + d],
+          values: [a / b, (a + c) / (b + d), c / d],
+          answer:
+            "Ara kesir " + (a + c) + "/" + (b + d) + ". Çapraz çarpım farkı " + (b * c - a * d) + ".",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

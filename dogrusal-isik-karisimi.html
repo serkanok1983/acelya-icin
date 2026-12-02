@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?">
+  <title>Griyi Işıkta ve sRGB Kodunda Karıştırmak</title>
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/karsilastirma-lab.css">
+  <script src="shared/app.js"></script>
+</head>
+<body class="app-page" data-page="dogrusal-isik-karisimi">
+  <main class="app-content compare-lab">
+    <header class="lesson-intro"><h1>Griyi Işıkta ve sRGB Kodunda Karıştırmak</h1><p>Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?</p></header>
+    <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
+      <h2 id="deney-basligi">Beyazın payı (%)</h2>
+      <p>Bir tasarımcı geçiş şeridinin ortasını hesaplıyor. Bir yöntemde uçların sayısal sRGB kodlarını karıştırıyor. Diğerinde uçları önce ışık yoğunluğuna dönüştürüyor, karışımı yapıp yeniden ekrana uygun kodla gösteriyor.</p>
+      <div class="compare-input"><label for="ayar">Beyazın payı (%)</label><input type="range" name="ayar" id="ayar" min="0" max="100" step="1" value="0"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <span role="status" data-status></span>
+      <p>Ekrana yazılan gri kodu · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>Solda sRGB kod ortalaması, sağda doğrusal ışık karışımı</small><dl aria-label="Ekrana yazılan gri kodu"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><canvas aria-hidden="true"></canvas><small>Solda sRGB kod ortalaması, sağda doğrusal ışık karışımı</small><dl aria-label="Ekrana yazılan gri kodu"></dl></article></div>
+      <details><summary>Hesap ve varsayımlar</summary><p>Doğrusal ışıkta beyazın yarısı ışık yoğunluğunun yarısıdır. sRGB aktarım eğrisi doğrusal olmadığı için bu yoğunluğun kodu, siyahla beyazın sayısal kod ortalamasından daha büyüktür.</p><p>Model akromatik siyah ve beyaz uçları, ideal sRGB aktarımını ve sekiz bitlik çıkışı kullanır. Ekran parlaklığı, ortam aydınlığı ve gözün algısal eşit aralıkları ayrı sorulardır.</p></details>
+      <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
+    </section>
+  </main>
+  <script id="deney-verisi" type="application/json">{"unit":"%","diagram":"karisim"}</script>
+  <script src="shared/karsilastirma-lab.js"></script>
+  <script>
+    {
+      const f = window.AcelyaKarsilastirma.format;
+      window.AcelyaKarsilastirma.mount((x) => {
+        const t = x / 100,
+          encoded = t <= 0.0031308 ? 12.92 * t : 1.055 * t ** (1 / 2.4) - 0.055;
+        return {
+          labels: ["sRGB kodunda ortalama", "Doğrusal ışıkta ortalama"],
+          values: [Math.round(255 * t), Math.round(255 * encoded)],
+          answer: "Beyazın payı %" + x + ". Her iki değer de ekrana yazılacak 8 bitlik gri koddur.",
+        };
+      });
+    }
+  </script>
+</body>
+</html>

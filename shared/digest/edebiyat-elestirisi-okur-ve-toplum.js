@@ -82,7 +82,7 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
       "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir.",
       "Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
     ],
-    "result": "Iser’in boşluk kavramıyla okur, açıklanmayan eylemle açılış arasında geçici bir bağlantı kurabilir."
+    "result": "“Her sabah” sözü ertesi gün de su bırakılacağı beklentisini doğurur. “Eski saatin altına” ifadesi ise bu alışkanlığın yeni saatle sürüp sürmeyeceğini açık bırakır. İki ayrı devam tasarlayan okur da kendi beklentisini bu sözlerden biriyle temellendirebilir."
   },
   "misconceptions": [
     {
@@ -203,5 +203,5 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
       "note": "Tarihsel beklenti ufku ve alımlama kuramı."
     }
   ],
-  "revision": "Kasım 2026"
+  "revision": "Aralık 2026"
 };

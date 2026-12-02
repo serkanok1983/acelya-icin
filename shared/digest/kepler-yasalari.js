@@ -128,7 +128,7 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
       "Sayfada dene: ilk sekmede <strong>Eğik fırlatma</strong> düğmesine bas. Tablo günberiyi 0,5886, günöteyi 1,9114, a'yı 1,2500, e'yi 0,5292, periyodu 1,3975 yıl ve günberi hızını 48,01 km/s olarak verir. Sonra yalnız <strong>Fırlatma açısı</strong>nı 90°'ye çek: a ve T değişmez, e 0,2000'e iner, yol 1,0000 ile 1,5000 AU arasında gidip gelir.",
     ],
     result:
-      "a = 1,2500 AU, T = 1,3975 yıl, e = 0,5292, r<sub>p</sub> = 0,5886 AU, r<sub>a</sub> = 1,9114 AU, v<sub>p</sub> ≈ 48,01 km/s. Hızın büyüklüğü enerjiyi, dolayısıyla a ile T'yi belirler; açı yalnız açısal momentumu, yani elipsin biçimini değiştirir.",
+      "Güneş’e en yakın uzaklık 0,5886 AU, en uzak uzaklık 1,9114 AU’dur. Ortalamaları 1,2500 AU eder ve elipsin büyük yarı eksenini bağımsız olarak verir. Buradan dönem 1,3975 yıldır. Aynı noktadan aynı süratle farklı yöne başlayan iki bağlı yörünge bu dönemi paylaşabilir, oysa en yakın geçiş uzaklıkları değişebilir.",
   },
   misconceptions: [
     {
@@ -278,5 +278,5 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
       note: "Yasaların tarihçesi (1609, 1619, 1621, 1687) ve iki cisim için M + m düzeltmesi (İngilizce).",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

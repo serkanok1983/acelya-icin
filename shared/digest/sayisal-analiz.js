@@ -60,7 +60,7 @@ window.ACELYA_DIGEST["sayisal-analiz"] = {
       {
         title: "Newton'u şaşırtmak: döngü ve çift kök",
         predict: "Newton her başlangıçtan köke gider mi? Çift kökte yine her adımda basamak sayısını ikiye katlar mı?",
-        do: "Kök bulma sekmesinde Hazır problem menüsünden \"x³ − 2x + 2: Newton döngüsü\"nü seç ve karşılaştırma tablosuyla yineleme tablosuna bak. Sonra \"x³ − 3x + 2: çift kök\"ü seç.",
+        do: "Kök bulma sekmesinde “x³ − 2x + 2: Newton döngüsü” örneğini seç. Yineleme tablosunda aynı x değerinin hangi satırlarda tekrarlandığını bul. Sonra “x³ − 3x + 2: çift kök” örneğinde x değerlerinin nasıl değiştiğini karşılaştır.",
         observe: "İlkinde Newton \"döngü (dönem 2)\" der, dizi 0, 1, 0, 1 diye gider; aynı problemde ikiye bölme ve kiriş −1,7692923542386314 kökünü bulur. Çift kökte ikiye bölme hiç başlayamaz (f(a), f(b) aynı işaretli), Newton 30 adım sürer: oran 0,507 · kuram 0,500, ölçülen p ≈ 1. Kirişin oranı 0,627 · 0,618 (1/φ) olur, yuvarlama bandı 1,19 × 10⁻⁷'ye çıkar.",
         explain: "0'daki ve 1'deki teğetler ekseni birbirinin başlangıç noktasında keser; yerel bir yakınsama kuramı bunu yasaklamaz, çünkü 0 kökten uzaktır. Çift kökte f′(r) = 0 olur ve Newton adımı g′(r) = 1/2 olan doğrusal bir yinelemeye dönüşür. f kök çevresinde (x − 1)² gibi yassı olduğundan yuvarlama gürültüsü kökü yalnız √ε ≈ 10⁻⁸ duyarlıkla belirler.",
       },
@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["sayisal-analiz"] = {
       "Bedel karşılaştırması: Newton her adımda f ve f′'yü, toplam 12 değer hesapladı; ikiye bölme 51 fonksiyon değeri harcadı. Beşinci Newton adımı zaten tam √2'ye (1,4142135623730951) iner; sonrası yuvarlama bandının (3,22 × 10⁻¹³) içindedir ve mertebe ölçümüne katılmaz.",
     ],
     result:
-      "Newton 1'den başlayıp 4 adımda 1,6 × 10⁻¹² hataya, 6 adımda makine duyarlığına iner; sabit C ≈ 1/(2√2) = 0,354. İkiye bölme aynı iş için yaklaşık 50 adım ister. Karesel yakınsama \"biraz daha hızlı\" değil, bambaşka bir ölçektir.",
+      "Newton yöntemi x₀ = 1’den dört adımda yaklaşık 1,6 × 10⁻¹² mutlak hataya iner. Hata küçülünce bir sonraki hatanın öncekinin karesine oranı yaklaşık 0,354 olur. İkiye bölmede ise her adımda elde tutulan aralığın genişliği yarıya iner. Newton’da başlangıç değeri ve türev önemliyken, ikiye bölmede kökü çevreleyen aralığı izleyebilirsin.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["sayisal-analiz"] = {
     { title: "Wikipedia · Gaussian quadrature", url: "https://en.wikipedia.org/wiki/Gaussian_quadrature", note: "Gauss'un 1815 tarihli Methodus nova'sı, Jacobi 1826; Legendre kökleri, ağırlıklar ve 2n − 1 kesinlik derecesi (İngilizce)." },
     { title: "Wikipedia · MIM-104 Patriot", url: "https://en.wikipedia.org/wiki/MIM-104_Patriot", note: "Dhahran olayı (25 Şubat 1991): 100 saatlik çalışma, 24 bitlik yazmaçta kesme, üçte bir saniyelik kayma ve GAO raporu IMTEC-92-26 (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

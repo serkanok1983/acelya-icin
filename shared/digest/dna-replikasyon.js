@@ -124,7 +124,7 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
       "Sayfada sına: 02 sekmesinde L'yi en büyük değere, 20000 nt'ye getir (ℓ = 1000, v = 1000): Okazaki parçası \"20\", primer \"21\", çatal \"20.00 s\" ve geciken iplik 21.01 s'de biter; bir çatalın kromozomdaki işi bunun 2.3×10⁶ / 20000 = 115 katıdır. 04 sekmesinde E. coli seçiliyken E \"0.00460 hata / kopya\", Poisson e<sup>−E</sup> \"99.5 %\"; onarımı kapatınca \"0.460\" ve \"63.1 %\" (ölçülen \"62.4 %\").",
     ],
     result:
-      "Yaklaşık 38 dakika, 4600 Okazaki parçası ve 4602 primer; kopya başına 0.0046 hata, yani kopyaların 99.5 %'i hatasız. Onarım olmasaydı bu pay 63 %'e düşerdi.",
+      "Bu ideal örnekte kopyalanma yaklaşık 38 dakika sürer. Kopya başına beklenen hata sayısının 0,0046 olması, tek bir kopyada kesirli hata oluştuğu anlamına gelmez. Aynı koşullar altında çok sayıda kopya düşünülürse ortalama böyle bir değer alabilir. Bir kopyadaki gerçek hata sayısı tam sayıdır.",
   },
   misconceptions: [
     {
@@ -291,5 +291,5 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
       note: "Türkçe terimler, enzimler ve prokaryot–ökaryot farkları için başlangıç noktası.",
     },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

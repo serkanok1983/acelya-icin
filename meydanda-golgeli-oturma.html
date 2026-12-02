@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr" class="app-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meydanda Gölge ve Koltuk-Saat · Açelya’nın Yeri</title>
+  <meta name="description" content="İki saat gölge yapan bir örtü, meydanı kullananlara kaç saatlik gölgeli oturma sunar? Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür.">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+  <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
+  <script defer src="shared/app.js"></script>
+  <script defer src="shared/cevre-karsilastirma.js"></script>
+</head>
+<body class="app-page" data-page="meydanda-golgeli-oturma">
+  <main class="app-content lesson">
+    <header class="lesson-intro"><h1>Meydanda Gölge ve Koltuk-Saat</h1><p>İki saat gölge yapan bir örtü, meydanı kullananlara kaç saatlik gölgeli oturma sunar?</p></header>
+    <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="koltuk·saat" aria-labelledby="karsilastirma-baslik">
+      <h2 id="karsilastirma-baslik">Öğle sınırında çakışma</h2>
+      <p>On oturma yeri sabah 10–12 arasında dolu olan bir meydanı, aynı yerlerin 13–15 arasında dolu olduğu başka bir meydanla karşılaştır. Örtü iki saat boyunca on yerin tamamını gölgeliyor. Gölgenin başlangıcını kaydır.</p>
+      <div class="cevre-panel">
+        <fieldset><legend><label for="girdi">Gölgenin başlangıç saati (saat)</label></legend>
+          <output for="girdi">12 saat</output>
+          <input aria-label="Gölgenin başlangıç saati" id="girdi" type="range" min="0" max="6" value="3" step="1">
+        </fieldset>
+        <figure>
+          <figcaption>Gölgenin başlangıç saati (saat) boyunca koltuk·saat cinsinden karşılaştırma</figcaption>
+          <p class="cevre-key"><span>10–12 kullanımı</span><span>13–15 kullanımı</span></p>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p data-reading aria-live="polite">10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 10 koltuk·saat okunur.</p>
+        <details><summary>Değer tablosu</summary>
+          <table><caption>Meydanda Gölge ve Koltuk-Saat · koltuk·saat</caption>
+            <thead><tr><th scope="col">Gölgenin başlangıç saati (saat)</th><th scope="col">10–12 kullanımı</th><th scope="col">13–15 kullanımı</th></tr></thead>
+            <tbody>
+              <tr data-x="9" data-a="10.0" data-b="0"><th scope="row">9</th><td>10</td><td>0</td></tr>
+              <tr data-x="10" data-a="20.0" data-b="0"><th scope="row">10</th><td>20</td><td>0</td></tr>
+              <tr data-x="11" data-a="10.0" data-b="0"><th scope="row">11</th><td>10</td><td>0</td></tr>
+              <tr data-x="12" data-a="0" data-b="10.0"><th scope="row">12</th><td>0</td><td>10</td></tr>
+              <tr data-x="13" data-a="0" data-b="20.0"><th scope="row">13</th><td>0</td><td>20</td></tr>
+              <tr data-x="14" data-a="0" data-b="10.0"><th scope="row">14</th><td>0</td><td>10</td></tr>
+              <tr data-x="15" data-a="0" data-b="0"><th scope="row">15</th><td>0</td><td>0</td></tr>
+            </tbody></table>
+        </details>
+      </div>
+    </section>
+    <section><h2>Hesabın dayanağı</h2><p>Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür. Koltuk-saat hem süreyi hem o anda kullanılan yer sayısını hesaba katar.</p><p>Gölgeli koltuk-saat = 10 × en büyük(0, en erken bitiş − en geç başlangıç). Her iki aralığın ortak kısmını kullan.</p><p>Gölge sınırının bir anda bütün yerleri örttüğü varsayılır. Isıl konfor, rüzgâr ve yansıma ayrıca ölçülür. Burada yalnız süre çakışması incelenir.</p></section>
+  </main>
+</body>
+</html>

@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["hipotez-testi-ve-guven-araligi"] = {
       "Sayfada dene: 03 · p-değeri ve hata türleri sekmesi varsayılanda tam bu örneklemi gösterir (53,127 · 9,059, t = 1,544, kritik ±2,093, p = 0,1391). 04 · Güç ve örneklem büyüklüğü sekmesinde varsayılan güç %56,45'tir; \"n'yi gerekene ayarla\" n'yi 34'e çeker.",
     ],
     result:
-      "t = 1,544, p = 0,1391: H₀ α = 0,05'te reddedilmez ve %95'lik aralık [48,887; 57,367] 50'yi içerir. Bu, μ = 50 olduğunu göstermez: aynı tasarım 5 birimlik gerçek bir farkı ancak %56 olasılıkla yakalar; %80 güç için 34 ölçüm gerekir.",
+      "t = 1,544 ve p = 0,1391 olduğundan %5 anlamlılık düzeyinde H₀ reddedilmez. Aynı iki yönlü sınamanın %95 güven aralığı [48,887; 57,367] hem 50’yi hem 55’i içerir. Bu veri iki ortalama arasında kesin ayrım yapmaya yetmez. Modelde gerçek fark 5 birimse 20 ölçümlü sınamanın gücü yaklaşık %56’dır. %80 güce ulaşmak için 34 ölçüm gerekir.",
   },
   misconceptions: [
     {
@@ -192,5 +192,5 @@ window.ACELYA_DIGEST["hipotez-testi-ve-guven-araligi"] = {
     { title: "MacTutor · William Sealy Gosset", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/", note: "St Andrews matematik tarihi arşivi: 1899'da Guinness, 1906–07'de Pearson'ın laboratuvarı, \"Student\" adı ve dağılımı rastgele örneklemlerle sınaması (İngilizce)." },
     { title: "Wikipedia · Central limit theorem", url: "https://en.wikipedia.org/wiki/Central_limit_theorem", note: "De Moivre 1733, Laplace 1812 ve Pólya'nın 1920'de koyduğu ad; teoremin koşulları ve türleri (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };

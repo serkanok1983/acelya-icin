@@ -117,7 +117,7 @@ window.ACELYA_DIGEST["makine-dili-assembly-c"] = {
       "Sonuç: yazmaçlar 8 bit olduğundan her çarpım 256'ya göre kalanıyla saklanır. 10! = 3.628.800 sayısının içinde 2<sup>8</sup> çarpanı vardır (10, 8, 6, 4 ve 2'den toplam sekiz tane 2 gelir), yani 10! mod 256 = 0; sıfır bir kez oluştu mu sonraki bütün çarpımlar da sıfırdır. 103! mod 256 = 0.",
     ],
     result:
-      "En büyük n = 103: en büyük derinlik 207 bayt (kuramla fark 0), 207 CALL, 28.230 komut, sonuç '0 (beklenen 0, 103! mod 256)'. Üçüncü sekmede n = 103 ve <strong>Sonuna kadar</strong> ile aynı sayıları okursun; n = 104'te makine 521 komuttan sonra yığın taşmasıyla durur. Sonucun doğru çıktığı son değer ise çok daha erkendedir: 5! = 120 sığar, 6! = 720 sığmaz.",
+      "Bu öğretim makinesinde n = 103 için hesap 28.230 komut sürer. Saniyede 500 komutla bu yaklaşık 56,46 saniyedir. Sonuç hücresi yalnız sekiz bit tuttuğu için 103! sayısının 256’ya bölümünden kalan 0 görünür. Yığın kapasitesiyle bir sayının sonuç hücresine tam olarak sığması ayrı sınırlardır. Örneğin 6! daha bu sınırdan önce 255’i aşar.",
   },
   misconceptions: [
     {
@@ -191,5 +191,5 @@ window.ACELYA_DIGEST["makine-dili-assembly-c"] = {
     { title: "Vikipedi · C (programlama dili)", url: "https://tr.wikipedia.org/wiki/C_(programlama_dili)", note: "Ritchie, B'den C'ye geçiş, UNIX ve standartlaşma tarihçesi." },
     { title: "MIT OCW · 6.004 Computation Structures", url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/", note: "Komut kodlamadan yığına, çağrı düzeninden boru hattına uzanan açık lisans dersi (İngilizce)." },
   ],
-  revision: "Kasım 2026",
+  revision: "Aralık 2026",
 };
