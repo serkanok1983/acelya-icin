@@ -127,7 +127,14 @@
       if (p.choice) p.dash(400, 42, 400, 342, faint);
       p.text(400, 357, p.choice ? "2p • düğüm düzleminin kesiti" : "1s • açısal simetri", 22);
     },
-    { label: "Orbital", options: ["1s", "2p"] },
+    {
+      label: "Orbital",
+      options: ["1s", "2p"],
+      results: [
+        "Noktalar çekirdeğin çevresinde bütün yönlere yayılan bir bulut oluşturur. Kesitte tercih edilen bir doğrultu görülmez.",
+        "Noktalar iki ayrı lobda yoğunlaşır. Loblar arasında düğüm düzleminin boş kalan kesiti belirir.",
+      ],
+    },
   );
   add(
     "cozeltiler-ve-koligatif-ozellikler",
@@ -699,7 +706,14 @@
       p.text(400, 304, "Bağ açısı  " + (p.choice ? "104,5°" : "180°"), 25, white);
       p.text(400, 342, "Sarı yayın taradığı açı  " + fmt((a * t * 180) / Math.PI) + "°", 19, sun);
     },
-    { label: "Molekül", options: ["Karbondioksit", "Su"] },
+    {
+      label: "Molekül",
+      options: ["Karbondioksit", "Su"],
+      results: [
+        "İki oksijen merkezdeki karbonun karşılıklı iki yanında durur. Yay yarım tur tarar ve bağ açısı 180° olur.",
+        "Hidrojenlere uzanan iki bağ bükük bir şekil oluşturur. Oksijendeki iç açıyı gösteren yay yaklaşık 104,5°’de durur.",
+      ],
+    },
   );
   add(
     "molekul",

@@ -129,7 +129,14 @@
       }
       p.text(400, 344, "Uyarı alanlarda kusur   " + tp + " / " + n + "  ≈  %" + fmt((100 * tp) / n, 1), 21);
     },
-    { label: "Başlangıçtaki kusurlu oranı", options: ["%10", "%30"] },
+    {
+      label: "Başlangıçtaki kusurlu oranı",
+      options: ["%10", "%30"],
+      results: [
+        "100 düğmenin 17’si uyarı alır. Çerçeve içindeki 8 kusurlu düğme, uyarı alanların yaklaşık %47,1’ini oluşturur.",
+        "Bu partide 31 düğme uyarı alır. Bunların 24’ü kusurludur ve uyarı alanlardaki kusur payı yaklaşık %77,4’e çıkar.",
+      ],
+    },
   );
   add(
     "hipotez-testi-ve-guven-araligi",
@@ -450,7 +457,14 @@
         }
       p.text(400, 330, "Örnek  " + fmt(sum / n) + " °C      Gölün tamamı  " + fmt(pop / 40) + " °C", 21);
     },
-    { label: "Ölçüm yolu", options: ["Sığ kıyı", "Göl boyunca"] },
+    {
+      label: "Ölçüm yolu",
+      options: ["Sığ kıyı", "Göl boyunca"],
+      results: [
+        "On kıyı ölçümünün ortalaması 22,3 °C’dir. Ölçümler sıcak sırada toplandığı için örnek, göl ortalaması olan 19,4 °C’nin üzerinde kalır.",
+        "On ölçüm dört sıraya yayılınca ortalama 19,8 °C olur. Bu örnek gölün 19,4 °C’lik ortalamasına daha yakındır.",
+      ],
+    },
   );
   add(
     "kombinatorik-ve-sayma",

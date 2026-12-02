@@ -7,7 +7,7 @@
     brass = "#dfad68",
     stone = "#79999b",
     black = "#20323b";
-  function add(slug, title, lead, steps, paint, options) {
+  function add(slug, title, lead, steps, paint, options, results) {
     scenes[slug] = {
       title,
       lead,
@@ -18,7 +18,7 @@
         paint(g, t);
       },
     };
-    if (options) scenes[slug].choices = { label: "Sınama", options };
+    if (options) scenes[slug].choices = { label: "Sınama", options, results };
   }
   function cap(g, s) {
     g.text(400, 365, s, 20, g.colors.paper, "center");
@@ -289,6 +289,10 @@
       cap(g, "Söz nesnesini hangi üye tutabiliyor?");
     },
     ["Yalnız kurul", "İki yönlü söz"],
+    [
+      "Söz nesnesi kurulun yakınında kalıyor. Yeni üyenin yanına kadar ulaşmıyor.",
+      "Söz nesnesi kuruldan yeni üyeye kadar gidiyor ve geri dönüyor. Çizimde iki taraf da söz alabiliyor.",
+    ],
   );
   add(
     "bilim-felsefesi",
@@ -429,6 +433,10 @@
       cap(g, g.choice ? "Son denemede raya giren takoz" : "Serbest rayda aynı çekiş");
     },
     ["Serbest ray", "Yeni engel"],
+    [
+      "Çekmece tekrarlanan çekişlerde aynı mesafeyi kat ediyor. Son açılış önceki izlerle uyuşuyor.",
+      "Son denemede raya bir takoz giriyor. Çekmece yine çekiliyor ama önceki denemelerdeki kadar açılamıyor.",
+    ],
   );
   add(
     "epistemoloji",
@@ -453,6 +461,10 @@
       cap(g, g.choice ? "Önce beyaz bir nesne seçildi." : "Önce bir kuzgun seçildi.");
     },
     ["Kuzgunu izle", "Ayakkabıyı izle"],
+    [
+      "İşaret kuzgunun üzerine geliyor. Seçilen kuşun siyah oluşu, “Bütün kuzgunlar siyahtır” iddiasıyla uyumlu bir örnek veriyor.",
+      "İşaret beyaz ayakkabıya geliyor. Siyah olmayan bu nesnenin kuzgun olmayışı, aynı iddianın karşıt tersiyle uyuşuyor.",
+    ],
   );
   add(
     "etik-ve-ahlak-felsefesi",
@@ -554,6 +566,10 @@
       cap(g, g.choice ? "Sulama açık  •  taşlar ıslak" : "Yağmur var  •  taşlar ıslak");
     },
     ["Yağmur", "Sulama borusu"],
+    [
+      "Damlalar gökten iniyor ve taşlar ıslanıyor. Suyun nereden geldiği bu görüntüde seçilebiliyor.",
+      "Taşlar yine ıslak. Bu kez su borudan geliyor. Taşların son görünümü tek başına yağmur yağdığını göstermiyor.",
+    ],
   );
   add(
     "felsefi-dusunce-deneyleri",
@@ -584,6 +600,10 @@
       cap(g, "Beş kesimin payı");
     },
     ["A düzeni", "B düzeni"],
+    [
+      "Perde açılınca beş kesimin her birinde 40 görülüyor. En düşük pay da 40.",
+      "Beş pay 45, 50, 60, 75 ve 100 olarak açılıyor. En düşük pay 45’e çıkıyor ve paylar arasında fark oluşuyor.",
+    ],
   );
   add(
     "fenomenoloji-ve-varolusculuk",
@@ -747,6 +767,10 @@
       cap(g, g.choice ? "Kural herkesçe biliniyor." : "İade sözüne güveniliyor.");
     },
     ["Tek söz", "Genelleştirilmiş kural"],
+    [
+      "İade sözüne güvenilen bu örnekte kitap karşı tarafa ulaşıyor. Verilen söz ödünç almayı mümkün kılıyor.",
+      "Gerçeğe aykırı iade sözünün herkesçe bilindiği örnekte kitap ilk sahibinin yanında kalıyor. Söz, ödüncü sağlayacak güveni yaratmıyor.",
+    ],
   );
   add(
     "mantik-ve-argumantasyon",
@@ -956,6 +980,10 @@
       cap(g, "Başlangıçtan aynı adrese iki güzergâh");
     },
     ["İlk güzergâh", "Kestirme kapalı"],
+    [
+      "İşaret açık kestirmeden geçerek adrese varıyor. Bu tek varış, rehberin yolu nasıl bildiğini açıklamıyor.",
+      "Kestirmedeki engel görünürken işaret üst sokaktan dolaşıp aynı adrese varıyor. Hedef sabit, izlenen yol değişiyor.",
+    ],
   );
   add(
     "pragmatizm",
@@ -989,6 +1017,10 @@
       cap(g, g.choice ? "Toplam 8 birim" : "Toplam 12 birim");
     },
     ["Eşit dağıtım", "Az su"],
+    [
+      "Dört kabın her birinde üç birim var. Eşit dağılım için toplam 12 birim harcanıyor.",
+      "Kaplarda sırasıyla 1, 2, 2 ve 3 birim var. Toplam harcama sekize düşerken en dolu ve en boş kap arasında iki birim fark oluşuyor.",
+    ],
   );
   add(
     "rasyonalist-felsefe",
@@ -1018,6 +1050,10 @@
       cap(g, g.choice ? "İlk durumdan raf örneğine geçiş" : "Kitap masada  •  raf olası başka bir yer");
     },
     ["Masa", "Raf"],
+    [
+      "Kitap masada kalıyor. Görünen yerleşim, kitapla rafın başka türlü düzenlenemeyeceğini göstermiyor.",
+      "Kitap rafa taşınıyor. Çizim, başlangıçta doğru olan “Kitap masadadır” önermesinin başka bir durumda yanlış olabileceğini gösteriyor.",
+    ],
   );
   add(
     "sokrates-oncesi-felsefe",

@@ -14,6 +14,10 @@
       "Açık şerit büyürken iki koyu parçanın yüzeyi korunuyor.",
       "Boşluğu ölç",
       "Aralık 20 birimden 80'e çıkar. Bir kez de yalnız ortadaki açık şekli izle.",
+      [
+        "İki lacivert parça aynı büyüklükte kalıyor. Altlarındaki ölçüye göre aralarındaki açık şerit 20 birimden 80 birime genişliyor.",
+        "Çapraz tarama yalnız iki parçanın arasında kalan yeri dolduruyor. Genişleyen bölgenin enini 80 birim olarak okuyabilirsin.",
+      ],
     ],
     [
       "ortusme-ve-derinlik",
@@ -24,6 +28,10 @@
       "Buluşmada sarı kenarın bir bölümü dairenin altında kaybolur.",
       "Sırayı değiştir",
       "Sarı levha üstten geçtiğinde bu kez dairenin yayı kesilir. Önde olma ipucunu kesilen sınır verir.",
+      [
+        "Sonunda sarı levhanın kenarı kesintisiz görünüyor. Dairenin yayının bir bölümü levhanın arkasında kalıyor.",
+        "İnce çember dairenin örtülen yayını da izliyor. Kılavuzu takip edince sarı levhanın hangi sınırı kestiği görülüyor.",
+      ],
     ],
     [
       "tarama-cizgileri-ve-ton",
@@ -34,6 +42,10 @@
       "Çizgi merkezleri arasındaki uzaklığı 12 birimden 6 birime indir.",
       "Kâğıdın payını oku",
       "Aynı yüzeye daha çok mürekkep düştü. Uzakta koyulaşan ton, kalan açık aralıklardan doğuyor.",
+      [
+        "Sabit genişlikte daha çok çizgi yan yana geliyor. Aralarında daha az kâğıt kaldığı için taranan yüzey koyulaşıyor.",
+        "Alttaki ölçü işareti ilk iki çizginin merkezlerini birleştiriyor. İşaret yarı uzunluğa inerken çizgilerin kalınlığı korunuyor.",
+      ],
     ],
     [
       "baski-kalibinda-ters-goruntu",
@@ -44,6 +56,10 @@
       "Kalıp dikey eksen çevresinde döner. Kenardan baktığında eni bir çizgiye iner.",
       "Baskıyı kaldır",
       "Sivri uç bu kez soldadır. Kâğıttaki iz, kalıbın temas yüzünün ayna görüntüsüdür.",
+      [
+        "Kalıp yan dönerken ince bir çizgiye daralıyor. Yeniden açıldığında sağa bakan ok sola bakıyor.",
+        "Dikey çizgi yerinde kalıyor. Kalıp o çizginin çevresinde çevrilince ok ucu eksenin karşı tarafına geçiyor.",
+      ],
     ],
     [
       "iki-renkli-baskida-hizalama",
@@ -54,6 +70,10 @@
       "Şekil ile iki kayıt artısı aynı miktarda sağa gidiyor.",
       "Saçağı incele",
       "Kırmızı ve mavi konturların arası büyüdü. İki artı da aynı yönde kaydığı için öteleme açıklaması güçlenir.",
+      [
+        "Kırmızı üçgenle iki kırmızı artı birlikte sağa kayıyor. Üçgenin kenarında mavi kontur açıkta kalıyor.",
+        "Soldaki kayıt artılarının altındaki ölçü çizgisi uzuyor. İki artının yatay ayrımı, konturlar arasındaki kaymanın yönünü gösteriyor.",
+      ],
     ],
     [
       "doseme-motifi-ve-oteleme",
@@ -64,6 +84,10 @@
       "Merkezler sabit aralıklarla kalır. Her ikinci üçgen ters döner.",
       "İlk eşleşmeyi bul",
       "Sırayla sağa ve sola bakan dizide hem konum hem yön iki adım sonra eski durumuna gelir.",
+      [
+        "Son dizide üçgenler sırayla sağa ve sola bakıyor. Bir üçgen aynı yöne bakan komşusuyla iki adım sonra eşleşiyor.",
+        "Üçgenlerin altındaki noktalar eşit aralıklarla duruyor. Son durumda aynı yönü yeniden bulmak için iki nokta aralığı geçmek gerekiyor.",
+      ],
     ],
     [
       "goruntude-kirpma-ve-kadraj",
@@ -74,6 +98,10 @@
       "Bakış bankın üzerinde yoğunlaşırken sağ sınır sola doğru kayıyor.",
       "Dışarıda kalanı bul",
       "Banka yaklaşılması tabelanın yerinden söküldüğünü göstermez. Karede görülebilen alan değişmiştir.",
+      [
+        "Bank büyüyerek görünür kalıyor. Tabela sağ sınırdan dışarı çıktığında yeni kareden tabelanın konumunu okuyamıyoruz.",
+        "Artı, bankın yakınındaki sabit bakış merkezini gösteriyor. Kadraj buraya daraldıkça sağdaki tabela görünür alanın dışında kalıyor.",
+      ],
     ],
     [
       "saydam-boya-katmanlari",
@@ -84,6 +112,10 @@
       "Örtücülük yüzde 58 iken alttaki renk ortak alana katkı yapar.",
       "Tabaka sırasını çevir",
       "Aynı iki renk ters sırayla uygulandığında ortak bölgede üstteki boyanın payı artar.",
+      [
+        "Mavi sarının üstündeyken ve sarı mavinin üstüne geldiğinde kesişimde iki farklı ton görülüyor. Boyaların kapladığı ortak alan aynı.",
+        "İnce çerçeve tam kesişim alanını ayırıyor. Çerçevenin içindeki ton üstteki renge yaklaşırken dışındaki tek katlı bölgeler aynı kalıyor.",
+      ],
     ],
     [
       "kesik-kontur-ve-tamamlama",
@@ -94,6 +126,10 @@
       "Eksik bölüm uzarken kalan üç kenar aynı konumda kalır.",
       "Görülen ile tamamlanan",
       "Göz iki ucu birleştirebilir. İnce kılavuz, gerçekten çizilmiş parçanın nerede bittiğini gösterir.",
+      [
+        "Sağ kenardaki iki renkli uç arasındaki boşluk büyüyor. Öteki üç kenar yerinde kalıyor.",
+        "İki uç arasındaki ince kesikli çizgi, gözün tamamlayabileceği yolu işaretliyor. Gerçek kontur, renkli uçlarda bitiyor.",
+      ],
     ],
     [
       "acik-koyu-kutleleri",
@@ -104,6 +140,10 @@
       "Koyu karelerin sayısını sabit tutarak hepsini soldaki iki sütuna yerleştir.",
       "Kütleyi oku",
       "Alan aynı kaldı, komşuluk değişti. Soldaki koyu kütle tek parça gibi okunabilir.",
+      [
+        "Dört koyu karo soldaki iki sütunda toplanıp tek koyu bölge oluşturuyor. Koyu alanın toplamı başlangıçtakiyle aynı.",
+        "Numaraları izleyince 1, 3, 6 ve 8’in solda birleştiği görülüyor. Tek kütle gibi görünen bölüm hâlâ dört ayrı karodan oluşuyor.",
+      ],
     ],
     [
       "gorsel-sanatlar-ve-kompozisyon",
@@ -114,6 +154,10 @@
       "Denge noktası iki öğeyi birleştiren doğru üzerinde ağır olana daha yakındır.",
       "Çerçeveyle karşılaştır",
       "Kavşaklar üçler çizgilerini gösterir. Ağırlıklı merkezin çerçeve merkezinden farklı yerde olabileceğini izle.",
+      [
+        "Kare sağa giderken iki biçimi birleştiren doğru üzerindeki denge işareti de sağa kayıyor. İşaret, ağırlığı üç birim olan kareye daha yakın.",
+        "Üçler çizgileri yerinde kalıyor. Ağırlıklı merkezi gösteren artı ise kareyle birlikte hareket ediyor ve çerçevenin sağ yarısında duruyor.",
+      ],
     ],
     [
       "mimarlik-tarihi-ve-yapi",
@@ -124,6 +168,10 @@
       "Çekme altında sarkan zincir biçiminin tersini taş kemerin ekseni olarak düşün.",
       "Yük yolunu takip et",
       "Kemerin iki ayağı yükü mesnetlere iletir. Bu kesit tek başına üç boyutlu kubbenin çember kuvvetini vermez.",
+      [
+        "Sarkmış zincirin orta noktası iki sabit uç arasından yukarı dönüyor. Başlangıçta en altta olan nokta kemerin tepesini oluşturuyor.",
+        "Yatay kılavuz iki mesnedi birleştiriyor. Orta nokta önce bu çizginin altında, sonra aynı uzaklıkta üstünde görülüyor.",
+      ],
     ],
     [
       "perspektif-ve-simetri",
@@ -134,6 +182,10 @@
       "Uzak traverslerin görüntü aralığı küçülür. Ray izleri ortak kaçış noktasına yönelir.",
       "Ufku denetle",
       "Kılavuzları uzattığında aynı doğrultudaki iki izin nerede buluştuğunu görebilirsin.",
+      [
+        "Uzağa doğru traverslerin hem boyu hem aralığı küçülüyor. Rayların iki izi ufukta birbirine yaklaşıyor.",
+        "Ufuktaki artı iki ray izinin yöneldiği ortak kaçış noktasını işaretliyor. Yakındaki traversler görüntüde daha geniş aralıklarla kalıyor.",
+      ],
     ],
   ];
   function bench(g, x, y, k) {
@@ -181,7 +233,7 @@
     "Uzağa giden raylar ve eş aralıklı traversler aynı zeminde. Görüntüde hangi aralıkların küçüldüğünü karşılaştır.",
   ];
   const scenes = {};
-  rows.forEach(([slug, title, a, aa, b, bb, c, cc], i) => {
+  rows.forEach(([slug, title, a, aa, b, bb, c, cc, results], i) => {
     scenes[slug] = {
       title,
       lead: introductions[i],
@@ -190,7 +242,7 @@
         { title: b, text: bb },
         { title: c, text: cc },
       ],
-      choices: { label: "Çizim katmanı", options: ["Yalnız çizim", "Kılavuzları göster"] },
+      choices: { label: "Çizim katmanı", options: ["Yalnız çizim", "Kılavuzları göster"], results },
       draw(g, t) {
         const ctx = g.ctx,
           p = g.phase(t, 0.12, 0.88),

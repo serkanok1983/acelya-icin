@@ -41,7 +41,14 @@
       ink(g, 550, 310, "Kalan · " + F(1 / (r - 1), 3), 19, C.sun);
       note(g, "Her iki oran da uzun kenar / kısa kenar", g.choice ? "Oranlar ayrıldı" : "Oranlar eşleşti");
     },
-    ["Başlangıç oranı", "Altın oran", "1,8"],
+    {
+      label: "Başlangıç oranı",
+      options: ["Altın oran", "1,8"],
+      results: [
+        "Kare çıkarılıp kalan dikdörtgen döndürüldüğünde uzun kenarın kısa kenara oranı yine yaklaşık 1,618’dir. İki dikdörtgen benzerdir.",
+        "Kare çıkarıldığında geriye kenarları 1 ve 0,8 olan dikdörtgen kalır. Döndürülmüş parçanın oranı 1,25’tir. Başlangıçtaki 1,8 oranı korunmaz.",
+      ],
+    },
   );
   define(
     b,
@@ -571,7 +578,14 @@
       g.rect(154 + 484 * q, 310, 484 * (1 - q), 13, C.red);
       note(g, "Kalem hareket ederken ip gergin kalır", "Toplam · 360 mm");
     },
-    ["Merkezden çiviye", "125 mm", "52 mm"],
+    {
+      label: "Merkezden çiviye",
+      options: ["125 mm", "52 mm"],
+      results: [
+        "Kalem elipsin sağ ucuna döndüğünde sol çiviye uzaklığı 305 mm, sağ çiviye uzaklığı 55 mm’dir. İpin iki kolu birlikte 360 mm eder.",
+        "Çiviler merkeze yaklaşınca elips yuvarlaklaşır. Kalemin sağ uçtaki uzaklıkları 232 ve 128 mm olur. Toplam yine 360 mm’dir.",
+      ],
+    },
   );
   define(
     b,
@@ -614,7 +628,14 @@
         g.choice ? "C’nin iki adresi var" : "Üç kitabın da tek adresi var",
       );
     },
-    ["Kitap C", "Tek raf", "İki ayrı raf"],
+    {
+      label: "Kitap C",
+      options: ["Tek raf", "İki ayrı raf"],
+      results: [
+        "A ve B birinci rafa, C ikinci rafa bağlanır. Her kitabın tek adresi olduğundan bu eşleme bir fonksiyondur.",
+        "C’den hem birinci hem ikinci rafa ok gider. Aynı girdinin iki çıktısı olduğu için bu bağıntı bir fonksiyon değildir.",
+      ],
+    },
   );
   define(
     b,
@@ -705,7 +726,14 @@
       arrow(g, ...P(0, 0), ...P(0, 1), C.ice, 4);
       note(g, "(x, y) → (x + ky, y)", "k = " + F(k) + "    det = 1");
     },
-    ["Kayma", "Sağa", "Sola"],
+    {
+      label: "Kayma",
+      options: ["Sağa", "Sola"],
+      results: [
+        "Birim karenin alt kenarı yerinde durur. Üst kenarı bir birim sağa kayınca alanı yine bir birimkare olan bir paralelkenar oluşur.",
+        "Üst kenar bir birim sola kayar, alt kenar yerinde kalır. Eğimin yönü değişse de paralelkenarın alanı bir birimkaredir.",
+      ],
+    },
   );
   define(
     b,
@@ -830,7 +858,14 @@
       token(g, x + dx, y + dy, C.white, 7);
       note(g, "Suya göre hareket + akıntının hareketi", "Kıyıya göre yer değiştirme");
     },
-    ["Akıntı yönü", "Sağa", "Sola"],
+    {
+      label: "Akıntı yönü",
+      options: ["Sağa", "Sola"],
+      results: [
+        "Altın akıntı oku sağa uzanır. İki okun toplamını gösteren kırmızı ok, salın karşı kıyıya geçerken ne kadar sağa sürüklendiğini gösterir.",
+        "Altın akıntı oku sola uzanır. Karşı kıyıya doğru ilerleyiş aynı kalırken sal bu kez başlangıç noktasının soluna sürüklenir.",
+      ],
+    },
   );
   window.AcelyaScenes.register(b);
 })();

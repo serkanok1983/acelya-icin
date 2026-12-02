@@ -97,7 +97,14 @@
       p.labelPair(202, 306, high ? "Eşik üstü" : "Eşik altı", "Gelen fotonlar", col);
       p.text(581, 306, high ? "Elektron ayrılıyor" : "Elektron çıkışı yok", 20, white);
     },
-    { label: "Frekans", options: ["Eşik üstü", "Eşik altı"] },
+    {
+      label: "Frekans",
+      options: ["Eşik üstü", "Eşik altı"],
+      results: [
+        "Işık paketi yüzeye ulaştığında enerjisi eşiği aşar. Çizimde bir elektron yüzeyden ayrılır.",
+        "Paketler yüzeye gelir, elektron yüzeyde kalır. Bu modelde tek bir fotonun enerjisi kopma eşiğinin altındadır.",
+      ],
+    },
   );
   add(
     "gorelilik-uzayzaman",
@@ -407,7 +414,14 @@
       }
       p.text(400, 335, m + " ölçüm  ·  n = " + n, 22, white);
     },
-    { label: "Durağan durum", options: ["İkinci", "Temel"] },
+    {
+      label: "Durağan durum",
+      options: ["İkinci", "Temel"],
+      results: [
+        "180 konum ölçümünün izleri iki bölgede yoğunlaşır. Kuyunun ortasındaki düğümde olasılık yoğunluğu sıfıra iner.",
+        "İzler kuyunun ortasında yoğunlaşır. Olasılık eğrisinin tek tepesi merkezde, sıfırları iki duvardadır.",
+      ],
+    },
   );
   add(
     "lazer-ve-uyarilmis-salim",
@@ -667,7 +681,14 @@
       p.dot(x, y, 9, white);
       p.text(395, 350, "Hız " + v + " kat  ·  Taşınan güç " + v ** 3 + " kat", 22, sun);
     },
-    { label: "Rüzgâr hızı", options: ["Referans", "İki katı"] },
+    {
+      label: "Rüzgâr hızı",
+      options: ["Referans", "İki katı"],
+      results: [
+        "Referans hızında hava paketlerinin rotordan taşıdığı güç de referans değerinde, 1 kat görünür.",
+        "Hız iki katına çıktığında aynı sürede geçen hava kütlesi iki, birim kütlenin kinetik enerjisi dört katına çıkar. Taşınan güç sekiz kat olur.",
+      ],
+    },
   );
   publish();
 })();

@@ -105,7 +105,14 @@
       g.path(p, C.ice, 3);
       note(g, "y′ = y    y(0) = 1", "Adım · 1/" + n);
     },
-    ["[0, 1] aralığı", "4 adım", "8 adım"],
+    {
+      label: "[0, 1] aralığı",
+      options: ["4 adım", "8 adım"],
+      results: [
+        "Dört eşit adımda kırık çizginin ucu x = 1’de yaklaşık 2,441’e gelir. Altın çözüm eğrisinin altında kalır.",
+        "Sekiz eşit adımda uç yaklaşık 2,566’ya çıkar. Altın eğrinin x = 1’deki yaklaşık 2,718 değerine daha yakındır.",
+      ],
+    },
   );
   define(
     b,
@@ -140,7 +147,14 @@
       ink(g, X(1 + a), 309, F(1 + a), 18);
       note(g, "Seçilen noktanın yüksekliği · 1", "Kayma · " + F(a));
     },
-    ["Son kayma", "Sağa 2", "Sola 2"],
+    {
+      label: "Son kayma",
+      options: ["Sağa 2", "Sola 2"],
+      results: [
+        "İşaretli nokta (1, 1)’den (3, 1)’e gider. Parabolün tepesi de iki birim sağa kayar.",
+        "İşaretli nokta (1, 1)’den (−1, 1)’e gider. Parabolün tepesi iki birim sola kayarken noktanın yüksekliği korunur.",
+      ],
+    },
   );
   define(
     b,
@@ -290,7 +304,14 @@
       ink(g, 392, 323, "x = 0", 18, C.dim);
       note(g, "xₙ₊₁ = (1 − 2α)xₙ", "Adım · " + F(alpha));
     },
-    ["Adım büyüklüğü α", "0,2", "0,9"],
+    {
+      label: "Adım büyüklüğü α",
+      options: ["0,2", "0,9"],
+      results: [
+        "Nokta ilk adımda 2’den 1,2’ye gelir. Sonraki her adımda sıfıra olan uzaklığının %60’ı kalır ve nokta sağ yamaçta kalır.",
+        "İlk adım 2’den −1,6’ya geçer. Nokta her adımda karşı yamaca çıkar. Sıfıra uzaklığı önceki uzaklığın %80’ine iner.",
+      ],
+    },
   );
   define(
     b,
@@ -375,7 +396,14 @@
       pathFn(g, (u) => [X(u), Y(u * u)], 0, 1, C.sun, 3);
       note(g, n + " dikdörtgen · toplam " + F(sum, 4), "Gerçek alan · 1/3");
     },
-    ["Örnekleme noktası", "Sol uç", "Sağ uç"],
+    {
+      label: "Örnekleme noktası",
+      options: ["Sol uç", "Sağ uç"],
+      results: [
+        "Sol uçtan alınan yükseklikler artan eğrinin altında kalır. Son karede 24 dikdörtgenin alanı yaklaşık 0,3128’dir.",
+        "Sağ uçtan alınan yükseklikler eğriyi aşar. Son karede toplam yaklaşık 0,3545’tir ve gerçek alan olan 1/3’ün üzerindedir.",
+      ],
+    },
   );
   define(
     b,

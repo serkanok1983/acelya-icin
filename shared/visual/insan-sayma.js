@@ -11,9 +11,9 @@
     blue = "#8fbde7",
     violet = "#b4a0d1";
   const palette = [jade, gold, clay, blue, violet, "#c5d788", "#7fc5cf"];
-  function add(slug, title, lead, chapters, draw, choices) {
+  function add(slug, title, lead, chapters, draw, choices, results) {
     scenes[slug] = { title, lead, steps: chapters.map(([title, text]) => ({ title, text })), draw };
-    if (choices) scenes[slug].choices = { label: "Örneği değiştir", options: choices };
+    if (choices) scenes[slug].choices = { label: "Örneği değiştir", options: choices, results };
   }
   const center = (g, x, y, str, size = 20, color = paper) => g.text(x, y, str, size, color, "center");
   function formula(g, text) {
@@ -196,6 +196,10 @@
       formula(g, (n - 1) ** 2 + " + " + (2 * n - 1) + " = " + n ** 2);
     },
     ["5 × 5", "8 × 8"],
+    [
+      "4 × 4 karenin kenarına 4 + 5 = 9 hücre ekleniyor. Eski 16 hücreyle birlikte 25 hücrelik kare tamamlanıyor.",
+      "7 × 7 karenin kenarına 7 + 8 = 15 hücre ekleniyor. 49 + 15 = 64 hücre yeni kareyi dolduruyor.",
+    ],
   );
   add(
     "tek-sayi-toplam4",
@@ -234,6 +238,10 @@
       formula(g, g.choice ? "∇f(3) = f(3) − f(2) = 9 − 4 = 5" : "Δf(3) = f(4) − f(3) = 16 − 9 = 7");
     },
     ["İleri fark", "Geri fark"],
+    [
+      "Altın çizgi 9 düzeyinden 16’ya uzanıyor. İleri fark 16 − 9 = 7.",
+      "Altın çizgi 4 ile 9 düzeylerini bağlıyor. Aynı üçüncü basamakta geri fark 9 − 4 = 5.",
+    ],
   );
   add(
     "tek-sayi-toplam5",
@@ -271,6 +279,10 @@
       formula(g, "r = " + r.toLocaleString("tr-TR") + "     •     " + count + " satır toplandı");
     },
     ["r = 1/2", "r = 1/4"],
+    [
+      "Her yeni satırdaki tek hücrenin alanı yarıya iniyor. Beş satırın toplamı 5,1875. Aynı kuralla sonsuz toplam 6 olur.",
+      "Hücre alanı her satırda dörtte bire iniyor. Beş satırın toplamı yaklaşık 2,207. Satırlar eklendikçe toplam 20/9’a yaklaşır.",
+    ],
   );
   add(
     "ispat-yontemleri",
@@ -314,6 +326,10 @@
       formula(g, "(2k + 1)² = 2(2k² + 2k) + 1");
     },
     ["5 × 5", "7 × 7"],
+    [
+      "25 hücreden 24’ü 12 çift oluşturuyor. Sağ alt köşedeki tek hücre eşleşmeden kalıyor.",
+      "49 hücreden 48’i 24 çift oluşturuyor. Karenin kenarı uzasa da sağ alt köşede yine bir hücre artıyor.",
+    ],
   );
   add(
     "collatz",

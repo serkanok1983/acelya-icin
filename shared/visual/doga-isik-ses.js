@@ -70,7 +70,14 @@
       p.text(55, 192, "B", 20, sun);
       p.text(53, 304, "A+B", 18, white);
     },
-    { label: "İkinci atma", options: ["Tepe", "Çukur"] },
+    {
+      label: "İkinci atma",
+      options: ["Tepe", "Çukur"],
+      results: [
+        "Atmalar ortada üst üste geldiğinde net tepe tek atmanın iki katına çıkar. Ardından iki atma ayrılır.",
+        "Tepe ile eş büyüklükteki çukur ortada buluştuğunda net iz anlık olarak düzleşir. Atmalar sonra yollarına devam eder.",
+      ],
+    },
   );
   add(
     "doppler-etkisi",
@@ -107,7 +114,14 @@
       p.text(124, 343, "Arka", 21, sky);
       p.text(680, 343, "Ön", 21, sea);
     },
-    { label: "Kaynağın hareketi", options: ["Sağa doğru", "Durgun"] },
+    {
+      label: "Kaynağın hareketi",
+      options: ["Sağa doğru", "Durgun"],
+      results: [
+        "Halkaların merkezleri sağa kayar. Kaynağın önündeki dalga cepheleri sıklaşır, arkasındakiler seyrekleşir.",
+        "Halkalar aynı merkezden genişler. Ardışık cephelerin aralığı sağda ve solda aynıdır.",
+      ],
+    },
   );
   add(
     "duran-dalgalar",
@@ -148,7 +162,14 @@
       }
       p.text(400, 310, n + " yarım dalga  ·  " + (n - 1) + " iç düğüm", 24, sun);
     },
-    { label: "Telin modu", options: ["İkinci", "Üçüncü"] },
+    {
+      label: "Telin modu",
+      options: ["İkinci", "Üçüncü"],
+      results: [
+        "Tele iki yarım dalga sığar. Ortada bir iç düğüm vardır ve iki karın zıt yönlerde salınır.",
+        "Üç yarım dalga oluşur. Sabit uçlar arasında iki iç düğüm ve üç karın görülür.",
+      ],
+    },
   );
   add(
     "elektromanyetik-dalgalar-ve-polarizasyon",
@@ -252,7 +273,14 @@
       p.text(180, 321, "Dönen bileşenler", 20, faint);
       p.text(534, 321, "Toplamın izi", 20, sky);
     },
-    { label: "Harmonikler", options: ["1 + 3 + 5", "Yalnız temel ses"] },
+    {
+      label: "Harmonikler",
+      options: ["1 + 3 + 5", "Yalnız temel ses"],
+      results: [
+        "Üç ok art arda döner. Üçüncü ve beşinci harmonikler eklenince toplam izde kare dalganın yatay bölümleri belirginleşir.",
+        "Tek ok bir tur döndükçe çizdiği iz düzgün bir sinüs olur. Her dönemde bir tepe ve bir çukur vardır.",
+      ],
+    },
   );
   add(
     "ses-sentezleyici",
@@ -287,7 +315,14 @@
       p.text(450, 335, "Sürdürme", 20, sea);
       p.text(663, 335, "Sönme", 20, faint);
     },
-    { label: "Başlangıç", options: ["Keskin", "Yumuşak"] },
+    {
+      label: "Başlangıç",
+      options: ["Keskin", "Yumuşak"],
+      results: [
+        "Genlik zarfı kısa bir yükselişle tepeye varır. Taşıyıcının salınımları baştan itibaren hızla büyür.",
+        "Zarf daha yavaş genişler. Taşıyıcı aynı frekansta salınırken tepe genliğine ulaşması dört kat uzun sürer.",
+      ],
+    },
   );
   add(
     "klasik-girisim",
@@ -389,7 +424,14 @@
       p.dash(X, Y + 9, x, y + 9, white);
       p.text(523, 303, "Faz farkı " + fmt(360 * t, 0) + "°", 21, white);
     },
-    { label: "Yarık sayısı", options: ["Altı", "Üç"] },
+    {
+      label: "Yarık sayısı",
+      options: ["Altı", "Üç"],
+      results: [
+        "Faz farkı ilk kez 60° olduğunda altı eş ok kapalı bir altıgen oluşturur. Bir tam devirde yan yana dizilip altı ok boyu uzanırlar.",
+        "Üç ok ilk kez 120° faz farkında kapalı bir üçgen oluşturur. 360°’de aynı yöne dönüp üç ok boyu uzanırlar.",
+      ],
+    },
   );
   add(
     "kirinim-ve-cozunurluk",

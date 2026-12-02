@@ -55,7 +55,14 @@
       }
       p.text(405, 319, p.choice ? "Direnç · Faz farkı 0°" : "Bobin · Akım 90° geride", 23, white);
     },
-    { label: "Devre elemanı", options: ["İdeal bobin", "Direnç"] },
+    {
+      label: "Devre elemanı",
+      options: ["İdeal bobin", "Direnç"],
+      results: [
+        "Gerilim tepedeyken akım sıfırdan geçer. Akımın tepesi geriliminkinden çeyrek periyot sonra gelir.",
+        "Sıfır geçişleri ve tepeler aynı anlara düşer. Bire ölçeklenmiş iki iz üst üste gelir.",
+      ],
+    },
   );
   add(
     "elektrik-devresi-simulasyonu",
@@ -294,7 +301,14 @@
       p.dot(x, y, 6, sun);
       p.text(400, 345, "Deneme noktasındaki toplam alan", 21, white);
     },
-    { label: "Kaynak yükleri", options: ["Zıt işaretli", "Aynı işaretli"] },
+    {
+      label: "Kaynak yükleri",
+      options: ["Zıt işaretli", "Aynı işaretli"],
+      results: [
+        "Deneme noktası sağ uçtayken beyaz toplam alan oku sola, yakındaki negatif yüke doğru bakar.",
+        "Sağ uçta iki pozitif yükün alanları da sağa yönelir. Beyaz toplam alan oku yüklerden uzaklaşır.",
+      ],
+    },
   );
   add(
     "manyetik-alan",
@@ -343,7 +357,14 @@
       );
       p.text(400, 351, "Sağ el kuralı", 22, sky);
     },
-    { label: "Akım", options: ["Sayfadan dışarı", "Sayfanın içine"] },
+    {
+      label: "Akım",
+      options: ["Sayfadan dışarı", "Sayfanın içine"],
+      results: [
+        "Telin sağındayken pusulanın kırmızı ucu yukarı bakar. Çember boyunca alan saat yönünün tersine dolanır.",
+        "Telin sağında kırmızı uç aşağı bakar. Alanın yönü çember boyunca saat yönündedir.",
+      ],
+    },
   );
   add(
     "lorentz-kuvveti",
@@ -383,7 +404,14 @@
       charge(p, x, y, 9, p.choice ? -1 : 1);
       p.text(404, 349, "Sarı hız  ·  mercan manyetik kuvvet", 20, faint);
     },
-    { label: "Yük işareti", options: ["Pozitif", "Negatif"] },
+    {
+      label: "Yük işareti",
+      options: ["Pozitif", "Negatif"],
+      results: [
+        "Başlangıçtaki hız sağa, kuvvet yukarı yönelir. Pozitif yükün izi yukarı kıvrılıp bir çember çizer.",
+        "Aynı sağa dönük hızda kuvvet aşağı yönelir. Negatif yük, yarıçapı aynı olan çemberi ters yönde dolaşır.",
+      ],
+    },
   );
   add(
     "maxwell-denklemleri-ve-alanlar",

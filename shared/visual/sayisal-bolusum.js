@@ -76,7 +76,14 @@
       ink(g, 445, 53, "Gelir payı (%)", 18, C.dim, "left");
       note(g, "Toplam 100 pul", "Aktarılan  " + sent);
     },
-    ["En yüksek gelirden en düşüğe", "5 pul", "15 pul"],
+    {
+      label: "En yüksek gelirden en düşüğe",
+      options: ["5 pul", "15 pul"],
+      results: [
+        "Aktarım sonunda paylar 15, 25, 25 ve 35 puldur. Alt yarının payı %35’ten %40’a çıkar ve eğrinin orta noktası köşegene yaklaşır.",
+        "Her kişide 25 pul kalır. Alt yarı toplam gelirin %50’sini alır ve Lorenz eğrisi eşitlik köşegeniyle çakışır.",
+      ],
+    },
   );
   add(
     "yoksulluk-acigi",

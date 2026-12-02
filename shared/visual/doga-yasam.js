@@ -418,7 +418,14 @@
         22,
       );
     },
-    { label: "Substrat bolluğu", options: ["Az", "Bol"] },
+    {
+      label: "Substrat bolluğu",
+      options: ["Az", "Bol"],
+      results: [
+        "Dört bağlanma cebinden bazıları iki çevrim arasında boş kalır. Sarı parçacık gelene kadar o cepten ürün çıkmaz.",
+        "Sarı parçacıklar ceplere daha sık ulaşır ve boş bekleme kısalır. Dört cebin her biri yeni parçacığı ancak önceki çevrim tamamlanınca alır.",
+      ],
+    },
   );
   add(
     "fotosentez-solunum",
@@ -842,7 +849,14 @@
       );
       p.text(400, 332, p.choice ? "Mayoz I • homologlar ayrılır" : "Mitoz • kardeş kromatitler ayrılır", 22);
     },
-    { label: "Bölünme", options: ["Mitoz", "Mayoz I"] },
+    {
+      label: "Bölünme",
+      options: ["Mitoz", "Mayoz I"],
+      results: [
+        "Her renkten kardeş kromatitler ayrı kutuplara çekilir. İki kutbun her birine iki renkten de birer kromatit gider.",
+        "Homologlar ayrı kutuplara çekilir. Her kutupta tek renk görülür ve aynı renkteki iki kardeş kromatit birlikte kalır.",
+      ],
+    },
   );
   add(
     "nufus-ekolojisi",

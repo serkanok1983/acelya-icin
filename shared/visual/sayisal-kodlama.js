@@ -50,7 +50,14 @@
         pieces.length + " kod noktası · " + units.reduce((a, b) => a + b) + " birim",
       );
     },
-    ["Yazıbirim", "e + aksan", "Kadın yazılımcı"],
+    {
+      label: "Yazıbirim",
+      options: ["e + aksan", "Kadın yazılımcı"],
+      results: [
+        "e ve birleştirici aksan birlikte tek bir yazıbirim kümesi oluşturur. İki kod noktasının her biri UTF-16’da birer birim kaplar.",
+        "Kadın ve bilgisayar simgeleri görünmez bir bağlayıcıyla birleşir. Tek yazıbirim kümesinde üç kod noktası ve beş UTF-16 birimi sayılır.",
+      ],
+    },
   );
   define(
     book,
@@ -112,7 +119,14 @@
       }
       note(g, word.length + " bayt · " + bits.length + " veri biti", "Çıktı · " + result);
     },
-    ["Giriş", "Man", "M"],
+    {
+      label: "Giriş",
+      options: ["Man", "M"],
+      results: [
+        "Man sözcüğünün 24 biti dört altılı gruba ayrılır. Dört çıktı işareti TWFu olur ve dolgu gerekmez.",
+        "M harfinin sekiz biti için iki altılı grup gerekir. İkinci gruba dört sıfır eklenir. Çıktı iki dolgu işaretiyle TQ== olur.",
+      ],
+    },
   );
   define(
     book,
@@ -156,7 +170,14 @@
       g.path(p, C.ice, 2);
       note(g, "Halka ölçümü, dolu nokta saklananı gösterir", "Adım · " + F(step, 3) + " V");
     },
-    ["Izgara adımı", "1/4 V", "1/8 V"],
+    {
+      label: "Izgara adımı",
+      options: ["1/4 V", "1/8 V"],
+      results: [
+        "Dört ölçüm sırasıyla 0,25, 0,50, 0,75 ve 1 volta yuvarlanır. Saklanan her değer halkayla gösterilen ölçümün 0,12 V üzerindedir.",
+        "Dolu noktalar 0,125, 0,375, 0,625 ve 0,875 voltta durur. Her nokta kendi ölçüm halkasının 0,005 V altında kalır.",
+      ],
+    },
   );
   define(
     book,
@@ -189,7 +210,14 @@
       });
       note(g, "Beyazın karışımdaki payı", "%" + F(share * 100, 1));
     },
-    ["Hedef beyaz payı", "%50", "%25"],
+    {
+      label: "Hedef beyaz payı",
+      options: ["%50", "%25"],
+      results: [
+        "Siyah ve beyazın sRGB kodlarını yarı yarıya karıştırınca 128 elde edilir. Işık miktarlarını karıştırıp yeniden kodlayınca 188 çıkar ve alt şerit daha açık görünür.",
+        "Dörtte bir beyaz için doğrudan kod karışımı 64 verir. Aynı payı doğrusal ışıkta karıştırınca sRGB kodu 137 olur.",
+      ],
+    },
   );
   define(
     book,
@@ -277,7 +305,14 @@
       });
       note(g, n + " boncuk okundu", runs.length + " çift · " + 2 * runs.length + " bayt");
     },
-    ["Boncuk düzeni", "Dörderli koşular", "Sırayla iki renk"],
+    {
+      label: "Boncuk düzeni",
+      options: ["Dörderli koşular", "Sırayla iki renk"],
+      results: [
+        "On iki boncuk üç koşuda toplanır. A × 4, B × 4 ve A × 4 kayıtları bu gösterimde toplam 6 bayt tutar.",
+        "Renk her boncukta değiştiği için 12 ayrı koşu oluşur. Her kayıt iki bayt olduğundan toplam 24 bayt gerekir.",
+      ],
+    },
   );
   define(
     book,
@@ -407,7 +442,14 @@
       token(g, x(L(v, v - 16, part(t, 0.26, 0.78))), 253, C.sun, 12);
       note(g, "İşaretsiz · " + v, "İkinin tümleyeni · " + (v - 16));
     },
-    ["Bit dizisi", "1101", "1000"],
+    {
+      label: "Bit dizisi",
+      options: ["1101", "1000"],
+      results: [
+        "1101 işaretsiz okunduğunda 13 eder. Soldaki bitin ağırlığı −8 olarak okununca değer −8 + 4 + 1 = −3 olur.",
+        "1000 işaretsiz okunduğunda 8 eder. Dört bitlik ikinin tümleyeninde yalnız soldaki bit katkı yapar ve işaret −8’e gider.",
+      ],
+    },
   );
   define(
     book,
@@ -445,7 +487,14 @@
       token(g, x, 177, C.ice, 9);
       note(g, "Saklanan tam sayı · " + Math.round(0.3 * f), "Hata · " + F(Math.abs(0.3 - q), 4));
     },
-    ["Kesir alanı", "3 bit", "4 bit"],
+    {
+      label: "Kesir alanı",
+      options: ["3 bit", "4 bit"],
+      results: [
+        "0,3’e en yakın sekizde birlik değer 2/8 = 0,25’tir. İşaret sola kayar ve mutlak hata 0,05 olur.",
+        "0,3’e en yakın on altıda birlik değer 5/16 = 0,3125’tir. İşaret sağa kayar ve mutlak hata 0,0125’e iner.",
+      ],
+    },
   );
   define(
     book,
@@ -493,7 +542,14 @@
       }
       note(g, raw + " renk baytı + " + (stride - raw) + " dolgu", "Satır aralığı · " + stride + " bayt");
     },
-    ["Satırın eni", "3 piksel", "4 piksel"],
+    {
+      label: "Satırın eni",
+      options: ["3 piksel", "4 piksel"],
+      results: [
+        "Üç piksel 9 renk baytı tutar. Satırı dördün katına tamamlayan üç dolgu baytıyla sonraki satır 12 bayt ötede başlar.",
+        "Dört pikselin renkleri 12 baytı doldurur. Dolgu gerekmez ve sonraki satır yine 12 bayt ötede başlar.",
+      ],
+    },
   );
   window.AcelyaScenes.register(book);
 })();

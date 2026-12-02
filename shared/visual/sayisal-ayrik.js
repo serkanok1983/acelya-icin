@@ -166,7 +166,14 @@
         w - 1 + " + " + (w + 2) + " − 1 = " + 2 * w,
       );
     },
-    ["Dikdörtgenin eni", "4 birim", "6 birim"],
+    {
+      label: "Dikdörtgenin eni",
+      options: ["4 birim", "6 birim"],
+      results: [
+        "Dikdörtgende 3 iç nokta ve 12 sınır noktası var. Pick bağıntısı 3 + 12/2 − 1 = 8 birimkare verir.",
+        "Dikdörtgende 5 iç nokta ve 16 sınır noktası var. Alan 5 + 16/2 − 1 = 12 birimkare olur.",
+      ],
+    },
   );
   define(
     book,
@@ -220,7 +227,14 @@
         2 * n + " − " + 3 * n + " + " + (n + 2) + " = 2",
       );
     },
-    ["Taban", "Üçgen", "Beşgen"],
+    {
+      label: "Taban",
+      options: ["Üçgen", "Beşgen"],
+      results: [
+        "Üçgen prizmanın 6 köşesi, 9 ayrıtı ve 5 yüzü var. Sayım 6 − 9 + 5 = 2 verir.",
+        "Beşgen prizmada 10 köşe, 15 ayrıt ve 7 yüz sayılır. Üç sayı da değişir ama 10 − 15 + 7 yine 2 eder.",
+      ],
+    },
   );
   define(
     book,
@@ -262,7 +276,14 @@
       });
       note(g, "Sokak · " + (dx + 3) + "    Düz · " + F(Math.hypot(dx, 3)), "Çapraz adım · " + dx);
     },
-    ["Hedef", "(3, 3)", "(5, 3)"],
+    {
+      label: "Hedef",
+      options: ["(3, 3)", "(5, 3)"],
+      results: [
+        "Izgarada üç sağa, üç yukarı adım toplam 6 birimdir. Düz uzaklık √18, yaklaşık 4,24 birimdir. Çapraz geçişe izin verilince üç adım yeter.",
+        "Sokaklardan hedefe 8 birimde ulaşırsın. Düz uzaklık √34, yaklaşık 5,83 birimdir. Üç çapraz ve iki yatay adım ise toplam beş adım sürer.",
+      ],
+    },
   );
   define(
     book,
@@ -372,7 +393,14 @@
       ink(g, 566, 254, step === 1 ? "2 renk seçimi" : "2 × 2 renk seçimi", 20);
       note(g, "Yansımalar ayrı tutuluyor", "(16 + 2 + 4 + 2) / 4 = 6");
     },
-    ["Dönüş", "Bir adım", "İki adım"],
+    {
+      label: "Dönüş",
+      options: ["Bir adım", "İki adım"],
+      results: [
+        "Çeyrek dönüş dört konumu tek döngüye bağlar. Renklerin yerinde kalması için dördünün de aynı renk olması gerekir. İki boyama bunu sağlar.",
+        "Yarım dönüş karşılıklı konumları ikişer ikişer değiştirir. Her çift bağımsız renk seçebildiği için dört boyama yerinde kalır.",
+      ],
+    },
   );
   define(
     book,
@@ -411,7 +439,14 @@
       });
       note(g, "Konum · " + a + " → " + (a + 1), "Altın halka · değişen bit");
     },
-    ["İki konum", "7 ve 8", "3 ve 4"],
+    {
+      label: "İki konum",
+      options: ["7 ve 8", "3 ve 4"],
+      results: [
+        "İkili sayaçta 0111’den 1000’e geçerken dört bit birden değişir. Gray satırında 0100’den 1100’e geçişte yalnızca ilk bit değişir.",
+        "İkili sayaçta 0011’den 0100’e geçerken üç bit değişir. Gray satırında 0010’dan 0110’a geçişte yalnızca ikinci bit değişir.",
+      ],
+    },
   );
   define(
     book,
@@ -452,7 +487,14 @@
       ink(g, 627, 193, g.choice ? "A, B, C" : "B, C, D", 25, g.choice ? C.sun : C.sky);
       note(g, "A’nın üç altın komşusu · B, C, D", "Üç bağı izle");
     },
-    ["B ile C arasındaki bağ", "Mavi", "Altın"],
+    {
+      label: "B ile C arasındaki bağ",
+      options: ["Mavi", "Altın"],
+      results: [
+        "B ile C arasındaki mavi bağ, B–D ve C–D bağlarıyla birleşir. Kalın çizgiler mavi BCD üçgenini gösterir.",
+        "B ile C arasındaki altın bağ, A’nın bu iki noktaya giden altın bağlarını tamamlar. Bu kez ABC üçgeni vurgulanır.",
+      ],
+    },
   );
   window.AcelyaScenes.register(book);
 })();

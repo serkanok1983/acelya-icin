@@ -1431,6 +1431,10 @@
   scenes["ibre-ve-cetvelde-paralaks"].choices = {
     label: "Bakış yönü",
     options: ["Sağdan bak", "Soldan bak"],
+    results: [
+      "Göz sağa kaydığında bakış çizgisi cetveli gerçek ibre konumunun solunda keser. Göz tam üste dönünce kayma sıfırlanır.",
+      "Göz soldayken cetveldeki kesişim ibrenin sağında görünür. Göz yeniden dik baktığında ibre ile okunan çentik çakışır.",
+    ],
   };
   add(
     "ortak-hatanin-farka-etkisi",
@@ -1982,6 +1986,10 @@
   scenes["koordinat-farkindan-semt-acisi"].choices = {
     label: "Hedefin yönü",
     options: ["Doğuya taşı", "Batıya taşı"],
+    results: [
+      "100 metre kuzeye ve 100 metre doğuya uzanan hedef kuzeydoğudadır. Kuzeyden saat yönünde ölçülen açı 45° olur.",
+      "Kuzey bileşeni aynı kalırken 100 metre batıya kayan hedef kuzeybatıdadır. Saat yönünde çizilen uzun yay 315°’yi gösterir.",
+    ],
   };
   add(
     "iki-kot-arasinda-es-yukselti-yeri",

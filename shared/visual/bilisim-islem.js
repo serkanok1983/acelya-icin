@@ -147,7 +147,14 @@
         caption(g, 671, y + 59, k ? "elde" : "toplam", faint, 17);
       }
     },
-    { label: "İkinci giriş", options: ["1", "0"] },
+    {
+      label: "İkinci giriş",
+      options: ["1", "0"],
+      results: [
+        "İki giriş de 1 olunca XOR çıkışında toplam 0, AND çıkışında elde 1 yanar. İkilik sonuç 10’dur.",
+        "Girişler 1 ve 0 olunca yalnız toplam ucu yanar. Toplam 1, elde 0’dır.",
+      ],
+    },
   );
   add(
     "bilgisayar-sistemleri-ve-mimarisi",
@@ -305,7 +312,14 @@
       caption(g, xx, 82, "p", mint, 22);
       caption(g, 400, 280, "Öğe " + (n + 1) + "     ·     Adres " + (100 + n * w), paper, 24);
     },
-    { label: "Bir öğenin genişliği", options: ["2 bayt", "4 bayt"] },
+    {
+      label: "Bir öğenin genişliği",
+      options: ["2 bayt", "4 bayt"],
+      results: [
+        "Ok 100’den 102’ye, ardından 104’e geçer. Üçüncü öğenin ilk baytı 104 adresindedir.",
+        "Ok her seferinde dört kutu ilerler. İlk öğe 100’de, ikinci 104’te, üçüncü 108’de başlar.",
+      ],
+    },
   );
   add(
     "isletim-sistemleri-ve-linux",
@@ -791,7 +805,14 @@
         22,
       );
     },
-    { label: "Optimizasyon ölçüsü", options: ["En az adım", "En düşük maliyet"] },
+    {
+      label: "Optimizasyon ölçüsü",
+      options: ["En az adım", "En düşük maliyet"],
+      results: [
+        "Seçilen yol hedefe iki adımda varır. Bu iki kenarın maliyetleri toplamı 10’dur.",
+        "Seçilen yol üç adımdan oluşur. Üç kenarın maliyetleri toplamı 3’tür.",
+      ],
+    },
   );
   add(
     "algoritma-karmasikligi",
@@ -962,7 +983,14 @@
       gem(g, xx, yy, 8, amber);
       caption(g, 400, 331, "Okunan önek " + (input.slice(0, k + (u === 1 ? 1 : 0)) || "∅"), faint, 21);
     },
-    { label: "Girdi dizgisi", options: ["1011", "1010"] },
+    {
+      label: "Girdi dizgisi",
+      options: ["1011", "1010"],
+      results: [
+        "Son 1 okununca işaret Ç’den T’ye geçer. Dizide üç tane 1 vardır.",
+        "Son 0 okununca işaret Ç’de kalır. Dizideki iki tane 1 çift sayılmıştır.",
+      ],
+    },
   );
   add(
     "hesaplama-teorisi",
@@ -1494,7 +1522,14 @@
         22,
       );
     },
-    { label: "Rotor konumu", options: ["Birinci konum", "İkinci konum"] },
+    {
+      label: "Rotor konumu",
+      options: ["Birinci konum", "İkinci konum"],
+      results: [
+        "Dört temaslı modelde A’dan çıkan iz, yansıtıcıdan döndüğünde C ucuna ulaşır.",
+        "Rotor bir konum kayınca aynı A girişinin dönüş yolu B ucunda biter.",
+      ],
+    },
   );
   add(
     "siber-guvenlik",
@@ -1616,7 +1651,14 @@
       caption(g, 108, 230, "|0⟩", paper, 21);
       caption(g, 400, 354, z ? "H → Z → H" : "H → H", paper, 24);
     },
-    { label: "İki Hadamard arasına ekle", options: ["Doğrudan geç", "Z kapısı"] },
+    {
+      label: "İki Hadamard arasına ekle",
+      options: ["Doğrudan geç", "Z kapısı"],
+      results: [
+        "İkinci Hadamard’dan sonra iki katkı |0⟩ çıkışında toplanır, |1⟩ çıkışında birbirini söndürür. Ölçüm 0 verir.",
+        "Z kapısı alt yolun işaretini çevirir. Son kapıda |0⟩ çıkışı söner, |1⟩ çıkışındaki genlik 1 olur. Ölçüm 1 verir.",
+      ],
+    },
   );
   window.AcelyaScenes.register(scenes);
 })();

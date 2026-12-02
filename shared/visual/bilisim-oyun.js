@@ -268,7 +268,14 @@
         21,
       );
     },
-    { label: "Temas yüzü", options: ["Üst yüz", "Sol yüz"] },
+    {
+      label: "Temas yüzü",
+      options: ["Üst yüz", "Sol yüz"],
+      results: [
+        "Top üst yüze değince düşey hız bileşeni tersine döner. Yatay hareket aynı yönde sürer.",
+        "Top sol yüze değince yatay hız bileşeni tersine döner. Düşey hareket aynı yönde sürer.",
+      ],
+    },
   );
   add(
     "oyun-2048",

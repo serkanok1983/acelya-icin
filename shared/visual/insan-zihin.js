@@ -8,7 +8,7 @@
     red = "#df8c73",
     gold = "#f0b866",
     dark = "#20333e";
-  function add(slug, title, lead, steps, paint, options) {
+  function add(slug, title, lead, steps, paint, options, results) {
     scenes[slug] = {
       title,
       lead,
@@ -17,7 +17,7 @@
         paint(g, t);
       },
     };
-    if (options) scenes[slug].choices = { label: "Deneme", options };
+    if (options) scenes[slug].choices = { label: "Deneme", options, results };
   }
   function cap(g, s) {
     g.text(400, 370, s, 20, light, "center");
@@ -240,6 +240,10 @@
       cap(g, "İlk gösterim   →   hatırlama aralığı   →   tekrar");
     },
     ["Kısa ara", "Uzun ara"],
+    [
+      "“ZEK” kartı kısa bir beklemenin ardından yeniden açılıyor. Heceyi kendi kendine çağırabileceğin aralık kısa sürüyor.",
+      "Aynı “ZEK” kartı daha uzun süre kapalı kalıyor. Hece tekrar görünmeden önce hatırlamayı denemek için daha çok zaman geçiyor.",
+    ],
   );
   add(
     "bilinc-kuramlari",
@@ -331,6 +335,10 @@
       );
     },
     ["Uyumlu", "Uyumsuz"],
+    [
+      "“MAVİ” mavi mürekkeple yazılıyor. Sözcüğü okumak ve mürekkebin rengini söylemek aynı yanıtı veriyor.",
+      "“MAVİ” turuncu mürekkeple yazılıyor. Renk sorusunun yanıtı turuncu, okunan sözcük ise mavi.",
+    ],
   );
   add(
     "davraniscilik-ve-ogrenme-kuramlari",
@@ -631,6 +639,10 @@
       cap(g, g.choice ? "Geç sefer var." : "Son sefer atölye dağılmadan hareket ediyor.");
     },
     ["Erken son sefer", "Geç son sefer"],
+    [
+      "Son otobüs atölye dağılmadan hareket ediyor. Elif dersin sonuna kadar kalırsa bu sefere yetişemiyor.",
+      "Otobüs atölye dağıldıktan sonra kalkıyor. Elif’in atölyede kalmasıyla son sefere yetişmesi bu çizelgede bağdaşıyor.",
+    ],
   );
   add(
     "iliskisel-psikanaliz-ve-zihinsellestirme",
@@ -706,6 +718,10 @@
       cap(g, "Renkli dilim kazanma olasılığını gösterir.");
     },
     ["İlk olasılıklar", "Dörtte bir olasılık"],
+    [
+      "4.000 için dairenin %80’i renkli. 3.000 için dairenin tamamı renkli olduğundan ikinci seçenek kesin kazanç veriyor.",
+      "4.000 için %20, 3.000 için %25 renkli alan kalıyor. İki olasılık da dörtte bire ölçeklenince kesin seçenek ortadan kalkıyor.",
+    ],
   );
   add(
     "kisilik-kuramlari",
@@ -730,6 +746,10 @@
       cap(g, g.choice ? "Yeni grup • kısa söz alma" : "Tanıdık sınıf • daha uzun katılım");
     },
     ["Tanıdık sınıf", "Yeni grup"],
+    [
+      "Tanıdık sınıfta öğrencinin yanında dört konuşma işareti beliriyor. Öykü bu ortamda daha uzun söz aldığını gösteriyor.",
+      "Yeni grupta aynı öğrencinin yanında tek konuşma işareti var. Söz alma süresi bağlamla birlikte değişiyor.",
+    ],
   );
   add(
     "kulturel-ve-elestirel-psikoloji",
@@ -769,6 +789,10 @@
       cap(g, "Aynı ızgara  •  aynı hedef");
     },
     ["İlk deneme", "Arkadaşın işareti"],
+    [
+      "Öğrencinin ilk izi ızgaranın ortasındaki engelde son buluyor. Bu yol hedefe varmıyor.",
+      "Üstteki işaret eklenince iz engelin çevresinden dolaşıp hedefe ulaşıyor. Izgara ve varış noktası aynı.",
+    ],
   );
   add(
     "lacan-fromm-ve-horney",
@@ -1058,6 +1082,10 @@
       cap(g, g.choice ? "Yalnız orta ses bir yarım ses yükseliyor." : "Her ses iki yarım ses yükseliyor.");
     },
     ["Ezginin tamamı", "Yalnız orta nota"],
+    [
+      "Do–mi–sol, re–fa diyez–la dizisine taşınıyor. Komşu sesler arasındaki dört ve üç yarım seslik aralıklar korunuyor.",
+      "Yalnız orta nota bir yarım ses yükselince dizi do–fa–sol oluyor. Aralıklar beş ve iki yarım sese dönüşüyor.",
+    ],
   );
   add(
     "psikometri-ve-olcme",
@@ -1229,6 +1257,10 @@
       cap(g, g.choice ? "Toplam sonuç" : t < 0.5 ? "Kolay görevler" : "Zor görevler");
     },
     ["Görevleri ayır", "Toplamı birleştir"],
+    [
+      "Kolay görevde B’nin %95’i A’nın %90’ını geçiyor. Zor görevde de B’nin %30’u A’nın %20’sini geçiyor.",
+      "Görevler birleştirilince A 100’de 76, B 100’de 43 başarıya ulaşıyor. A’nın kolay görevlerde daha çok gözlemi olması toplamdaki sıralamayı tersine çeviriyor.",
+    ],
   );
   window.AcelyaScenes.register(scenes);
 })();

@@ -364,7 +364,14 @@
         }
       p.text(400, 332, "Hat  " + chosen + " / " + n + "       Tüm kesit  " + total + " / 105", 22);
     },
-    { label: "Örnekleme hattı", options: ["Üst sıra", "Çapraz hat"] },
+    {
+      label: "Örnekleme hattı",
+      options: ["Üst sıra", "Çapraz hat"],
+      results: [
+        "Üst hattan alınan 15 hücrenin 7’si mineral içerir. Bu oran, kesitin tamamındaki 26/105 payından yüksektir.",
+        "Çapraz hat 15 hücrenin 3’ünde minerale rastlar. Bu örnekte 3/15, bütün kesitin 26/105 payının altında kalır.",
+      ],
+    },
   );
   add(
     "makine-muhendisligi",
@@ -401,7 +408,14 @@
       p.line(449, base - 7, 449, base, sun, 4);
       p.text(400, 345, "Kütle / taban genliği  " + fmt(h, 2), 23);
     },
-    { label: "Uyarım frekansı", options: ["Doğal frekansın 0,45 katı", "Doğal frekansın 3 katı"] },
+    {
+      label: "Uyarım frekansı",
+      options: ["Doğal frekansın 0,45 katı", "Doğal frekansın 3 katı"],
+      results: [
+        "Kütle kızağın salınımını izler. Kütlenin hareket genliği tabanınkinin yaklaşık 1,24 katıdır.",
+        "Kızak hızlı salınırken kütlenin hareketi küçülür. Genliği taban genliğinin yaklaşık 0,18 katında kalır.",
+      ],
+    },
   );
   add(
     "metalurji-ve-malzeme-muhendisligi",
@@ -502,7 +516,14 @@
       p.box(666, 172, p.choice ? 62 : 31, p.choice ? 31 : 62, water, sky, 1);
       p.text(400, 343, "Bağıl uç sehimi  " + fmt((p.choice ? 4 : 1) * t, 2), 22);
     },
-    { label: "Kesit yönü", options: ["Dik", "Yatık"] },
+    {
+      label: "Kesit yönü",
+      options: ["Dik", "Yatık"],
+      results: [
+        "Kesitin uzun kenarı düşey durduğunda cetvelin ucu daha az aşağı iner. Son yükte bağıl sehim 1’dir.",
+        "Cetvel yatık kullanıldığında aynı yük altında uç daha aşağı iner. Eğilme yüksekliğinin yarıya inmesi bağıl sehimi 4’e çıkarır.",
+      ],
+    },
   );
   add(
     "otomotiv-muhendisligi",
@@ -772,7 +793,14 @@
       }
       p.text(400, 329, p.choice ? "İki açık yüz • en uzun yol H/2" : "Bir açık yüz • en uzun yol H", 23);
     },
-    { label: "Drenaj sınırı", options: ["Yalnız üst yüz", "İki yüz"] },
+    {
+      label: "Drenaj sınırı",
+      options: ["Yalnız üst yüz", "İki yüz"],
+      results: [
+        "En aşağıdaki suyun çıkış yüzüne kadar kat edeceği yol bütün tabaka kalınlığıdır. En uzun drenaj yolu H olur.",
+        "Su iki yüzden de çıkabilir. En uzun yol ortadan en yakın yüze H/2, aynı konsolidasyon derecesine ulaşma süresi tek yüzlü modelin dörtte biridir.",
+      ],
+    },
   );
   publish();
 })();
