@@ -24,8 +24,8 @@
   const { add, publish } = book();
   add(
     "elektrik-muhendisligi",
-    "Üç değişken güçten sabit toplam",
-    "Dengeli üç fazın her birinden gelen anlık gücü bir çemberin üç ayrı parçası olarak birleştir.",
+    "Faz güçleri nasıl toplanır?",
+    "Bağlı fazlardan gelen anlık güçleri çemberin ayrı dilimleri olarak birleştir.",
     [
       [
         "Bir fazı izle",
@@ -41,17 +41,36 @@
       ],
     ],
     (p, t) => {
-      let a = -Math.PI / 2;
-      [sea, sun, red].forEach((c, i) => {
+      let a = -Math.PI / 2,
+        total = 0;
+      p.arc(341, 184, 94, 0, tau, dim, 27);
+      (p.choice ? [sea, sun] : [sea, sun, red]).forEach((c, i) => {
         const val = Math.sin(tau * (t + i / 3)) ** 2,
           span = (val * tau) / 1.5;
         p.arc(341, 184, 94, a, a + span, c, 27);
         a += span;
+        total += val;
         p.dot(546, 122 + i * 52, 8, c);
         p.text(566, 122 + i * 52, "Faz " + (i + 1) + "   " + fmt(val, 2), 19, white, "left");
       });
-      p.text(341, 186, "Σ = 1,50", 24);
+      p.text(341, 186, "Σ = " + fmt(total, 2), 24);
       p.text(400, 342, "Eşit tepe gücüne göre bağıl katkılar", 21);
+    },
+    {
+      label: "Devreye bağlı dirençli fazlar",
+      options: ["Üç faz", "İki faz"],
+      results: [
+        "120° kaymış üç eşit fazın anlık güçleri toplamı, tek fazın tepe gücünün 1,5 katında sabit kalır.",
+        "Üçüncü faz çıkarıldığında halka artık dolu kalmaz. İki fazın anlık toplam gücü referansın 0,5 ile 1,5 katı arasında değişir.",
+      ],
+      captions: [
+        null,
+        [
+          "Kadranın tam çevresi tek faz tepe gücünün 1,5 katını gösterir. İki renk iki etkin fazı temsil eder.",
+          "Aralarında 120° kayma olan iki fazın anlık güçleri birbirlerinin bütün değişimini karşılayamaz.",
+          "Üçüncü faz çıkarıldığında halka artık dolu kalmaz. İki fazın anlık toplam gücü referansın 0,5 ile 1,5 katı arasında değişir.",
+        ],
+      ],
     },
   );
   add(
@@ -73,9 +92,10 @@
       ],
     ],
     (p, t) => {
+      const efficiency = p.choice ? 0.4 : 0.7;
       const x = 144 + 469 * (2 * t - t * t),
         remaining = (1 - t) ** 2,
-        returned = 0.7 * (1 - remaining);
+        returned = efficiency * (1 - remaining);
       p.line(70, 203, 738, 203, dim, 3);
       p.cart(x, 193, 89, sea, 26 * (2 * t - t * t));
       p.box(228, 261, 276, 37, deep, sky, 8);
@@ -85,9 +105,28 @@
       p.text(
         400,
         347,
-        "Bataryaya dönen  " + fmt(100 * returned, 0) + "       Kayıp  " + fmt(30 * (1 - remaining), 0),
+        "Bataryaya dönen  " +
+          fmt(100 * returned, 0) +
+          "       Kayıp  " +
+          fmt(100 * (1 - efficiency) * (1 - remaining), 0),
         20,
       );
+    },
+    {
+      label: "Fren enerjisinin geri kazanım oranı",
+      options: ["%70", "%40"],
+      results: [
+        "Başlangıçtaki 100 birimin 70’i bataryaya döner, kalan 30 birim kayıp olarak ayrılır.",
+        "Aynı hız değişimiyle araç yine durur. Bataryaya 40 birim dönerken 60 birim geri kazanılamaz.",
+      ],
+      captions: [
+        null,
+        [
+          "İlk hareket enerjisini yine 100 birim al. Sabit geri kazanım oranı bu kez %40’tır.",
+          "Aynı hızdaki araç aynı hareket enerjisine sahiptir. Batarya çubuğu daha yavaş dolar.",
+          "Aynı hız değişimiyle araç yine durur. Bataryaya 40 birim dönerken 60 birim geri kazanılamaz.",
+        ],
+      ],
     },
   );
   add(
@@ -146,7 +185,7 @@
       ],
     ],
     (p, t) => {
-      const d = [-2, 3, -3, 2, -1, 4, 6, 7, 5, 6],
+      const d = [-2, 3, -3, 2, -1, ...(p.choice ? [-2, 3, -1, 2, -3] : [4, 6, 7, 5, 6])],
         n = Math.min(9, Math.floor(t * 10));
       p.box(65, 176, 669, 54, stone, null, 21);
       for (const i of seq(10)) {
@@ -160,6 +199,22 @@
       p.dash(75, 154, 724, 154, faint);
       p.text(400, 74, "Ölçülen parça   " + (n + 1) + " / 10", 21);
       p.text(400, 326, "Hedeften sapma   " + (d[n] > 0 ? "+" : "") + d[n] + " µm", 22);
+    },
+    {
+      label: "Son beş parçanın üretim dizisi",
+      options: ["Hedefin üzerinde kümelenme", "Hedef çevresinde değişim"],
+      results: [
+        "Son beş parçanın beşi de hedefin üzerinde kalır. Bu sıra, sınır içinde bile olası bir merkez kaymasını araştırmaya değer kılar.",
+        "Son beş sapma −2, +3, −1, +2 ve −3 µm’dir. Hedefin aynı tarafında süren önceki kümelenme kaybolur.",
+      ],
+      captions: [
+        null,
+        [
+          "İlk beş ölçüm ve sarı hedef çizgisi her iki seçenekte aynıdır.",
+          "Son beş parçanın üst kenarlarını sırayla hedefin iki yanında bul.",
+          "Son beş sapma −2, +3, −1, +2 ve −3 µm’dir. Hedefin aynı tarafında süren önceki kümelenme kaybolur.",
+        ],
+      ],
     },
   );
   add(
@@ -179,7 +234,7 @@
     ],
     (p, t) => {
       const u = 9 * t,
-        z = 0.26,
+        z = p.choice ? 0.7 : 0.26,
         b = Math.sqrt(1 - z * z),
         ys = [
           1 - Math.exp(-z * u) * (Math.cos(b * u) + (z / b) * Math.sin(b * u)),
@@ -201,8 +256,30 @@
         );
         p.arrow(x, y, x + 73 * Math.cos(angle), y + 73 * Math.sin(angle), i ? sea : red, 4);
         p.dot(x, y, 7, white);
-        p.labelPair(x, 270, i ? "Kritik sönüm" : "Düşük sönüm", "Çıkış  " + fmt(val, 2), i ? sea : red);
+        p.labelPair(
+          x,
+          270,
+          i ? "Kritik sönüm" : p.choice ? "Sönüm oranı 0,70" : "Sönüm oranı 0,26",
+          "Çıkış  " + fmt(val, 2),
+          i ? sea : red,
+        );
       });
+    },
+    {
+      label: "Sol kadranın sönüm oranı",
+      options: ["0,26", "0,70"],
+      results: [
+        "Düşük sönümlü sol kadran hedefi yaklaşık %43 aşar. Kritik sönümlü sağ kadran aşağıdan yaklaşır.",
+        "Sönüm 0,70 olunca soldaki ilk aşım yaklaşık %5’e iner. Sağdaki kritik sönümlü gösterge karşılaştırma için aynı kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Aynı hedef ve doğal frekansta yalnızca sol kadranın sönümü artar.",
+          "Sol ibrenin sarı hedefin ötesine hangi uzaklıkta geçtiğini izle.",
+          "Sönüm 0,70 olunca soldaki ilk aşım yaklaşık %5’e iner. Sağdaki kritik sönümlü gösterge karşılaştırma için aynı kalır.",
+        ],
+      ],
     },
   );
   add(
@@ -225,7 +302,7 @@
     ],
     (p, t) => {
       const arr = [0, 1, 2, 5, 5.5, 13],
-        dur = [3, 2, 2, 3, 2, 2],
+        dur = p.choice ? [1, 1, 1, 1, 1, 1] : [3, 2, 2, 3, 2, 2],
         sim = 15 * t;
       let prev = 0;
       const records = arr.map((a, i) => {
@@ -259,6 +336,22 @@
       });
       p.text(400, 326, "Zaman  " + fmt(sim) + "       Bekleyen  " + queue, 22);
     },
+    {
+      label: "Gişedeki işlem süresi",
+      options: ["Kayıtlı işlem süreleri", "Her işlem bir zaman birimi"],
+      results: [
+        "Beşinci kişi 5,5’te gelir, hizmeti 10’da başlar. Tek gişede 4,5 zaman birimi bekler.",
+        "Herkesin işlemi bir birim sürünce beşinci kişi 5,5’te gelip 6’da hizmete başlar. Beklemesi 0,5 birime iner.",
+      ],
+      captions: [
+        null,
+        [
+          "Aynı altı kişi aynı anlarda gelir. Bu kez bütün işlemler bir zaman birimi sürer.",
+          "Beşinci kişi geldiğinde gişede dördüncü kişinin işlemi henüz bitmemiştir.",
+          "Herkesin işlemi bir birim sürünce beşinci kişi 5,5’te gelip 6’da hizmete başlar. Beklemesi 0,5 birime iner.",
+        ],
+      ],
+    },
   );
   add(
     "mekatronik-muhendisligi",
@@ -279,12 +372,13 @@
       ],
     ],
     (p, t) => {
+      const marks = p.choice ? 24 : 12;
       const a = tau * t,
         x = 326,
         y = 185;
       p.dot(x, y, 102, stone, sky, 3);
-      for (const i of seq(12)) {
-        const q = a + (tau * i) / 12;
+      for (const i of seq(marks)) {
+        const q = a + (tau * i) / marks;
         p.line(
           x + 69 * Math.cos(q),
           y + 69 * Math.sin(q),
@@ -305,8 +399,24 @@
         sun,
       );
       p.dot(x, y, 9, sun);
-      p.labelPair(585, 163, Math.floor(12 * t + 1e-8) + " sayım", fmt(t * 360, 0) + "° gerçek açı", sun);
-      p.text(400, 345, "Açısal adım = 360° / 12", 23);
+      p.labelPair(585, 163, Math.floor(marks * t + 1e-8) + " sayım", fmt(t * 360, 0) + "° gerçek açı", sun);
+      p.text(400, 345, "Açısal adım = 360° / " + marks, 23);
+    },
+    {
+      label: "Kodlayıcı diskindeki çizgi sayısı",
+      options: ["12 çizgi", "24 çizgi"],
+      results: [
+        "Tur başına on iki sayımda iki kenar arasındaki açı 30° olur.",
+        "Çizgi sayısı iki katına çıkınca bir turda 24 kenar sayılır. Ara konumu sınırlayan açısal adım 15°’ye iner.",
+      ],
+      captions: [
+        null,
+        [
+          "Disk üzerinde eş aralıklı yirmi dört çizgi bulunur.",
+          "Sabit sarı algılayıcının yanından geçen kenarları biriktir.",
+          "Çizgi sayısı iki katına çıkınca bir turda 24 kenar sayılır. Ara konumu sınırlayan açısal adım 15°’ye iner.",
+        ],
+      ],
     },
   );
   add(
@@ -330,9 +440,10 @@
     (p, t) => {
       const event = 0.58,
         x = 106 + 551 * t,
-        age = t < event ? t : t - event,
-        w = (t < event ? 16 : 12) + age * 103,
-        shift = t < event ? 26 * t : -4 + 14 * (t - event);
+        corrected = !p.choice && t >= event,
+        age = corrected ? t - event : t,
+        w = (corrected ? 12 : 16) + age * 103,
+        shift = corrected ? -4 + 14 * (t - event) : 26 * t;
       p.box(62, 133, 680, 99, deep, dim, 12);
       p.line(87, 211, 720, 211, faint, 3);
       const marker = 106 + 551 * event;
@@ -346,15 +457,32 @@
         2,
         sun,
       );
+      if (p.choice) p.box(marker - 14, 213, 28, 20, stone);
       p.cart(x, 199, 57, sky, 14 * t);
       p.line(x + shift - w, 263, x + shift + w, 263, sea, 6);
       p.dot(x + shift, 263, 8, white);
       p.text(
         400,
         335,
-        t < event ? "Teker sayımından konum kestiriliyor" : "Yer işareti okundu • kestirim düzeltildi",
+        !corrected ? "Teker sayımından konum kestiriliyor" : "Yer işareti okundu • kestirim düzeltildi",
         20,
       );
+    },
+    {
+      label: "Zemindeki konum işaretinin okunması",
+      options: ["İşaret okunuyor", "İşaret örtülü"],
+      results: [
+        "Araç bilinen işareti okuduğunda konum kestirimi düzelir ve turkuaz belirsizlik aralığı daralır.",
+        "İşaretin üstünden ölçüm almadan geçince aralık daralmaz. Model teker sayımından gelen belirsizliği biriktirmeye devam eder.",
+      ],
+      captions: [
+        null,
+        [
+          "Teker sayımından yararlanan araç, konumu bilinen ama örtülü işarete yaklaşır.",
+          "Gri örtü nedeniyle yeni bir yer ölçümü gelmez. Turkuaz aralığı izlemeyi sürdür.",
+          "İşaretin üstünden ölçüm almadan geçince aralık daralmaz. Model teker sayımından gelen belirsizliği biriktirmeye devam eder.",
+        ],
+      ],
     },
   );
   add(
@@ -378,15 +506,32 @@
     (p, t) => {
       const x = 110 + 580 * t,
         on = (u) => Math.abs(110 + 580 * u - 400) <= 44;
-      const read = Math.floor(10 * t) / 10;
+      const n = p.choice ? 5 : 10,
+        read = Math.floor(n * t) / n;
       p.box(75, 210, 653, 35, stone, faint, 14);
       p.box(x - 44, 172, 88, 35, sea, null, 6);
       p.box(385, 78, 30, 26, sky);
       p.line(400, 105, 400, 211, on(t) ? sun : dim, 4);
-      for (const i of seq(11)) {
-        p.dot(105 + i * 59, 286, 6, i / 10 <= t ? (on(i / 10) ? sun : sky) : dim);
+      for (const i of seq(n + 1)) {
+        p.dot(105 + i * (590 / n), 286, 6, i / n <= t ? (on(i / n) ? sun : sky) : dim);
       }
       p.text(400, 346, "Son örnek  " + (on(read) ? "parça var" : "alan boş"), 22);
+    },
+    {
+      label: "Bir geçiş boyunca örnekleme aralıkları",
+      options: ["On aralık", "Beş aralık"],
+      results: [
+        "On eş aralıkla tarandığında orta andaki okuma parçanın ışık perdesinden geçtiğini kaydeder.",
+        "Beş eş aralıkla taramada parça iki okuma arasında girip çıkar. Işık perdesi gerçek geçişi görse de kaydedilen tüm örnekler boş kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Bandın ve parçanın hızı aynıdır. Alt sıradaki altı nokta beş aralığa ayrılmış okuma anlarıdır.",
+          "Canlı sensör çizgisi yanarken alt sıraya yeni bir okuma düşüp düşmediğini izle.",
+          "Beş eş aralıkla taramada parça iki okuma arasında girip çıkar. Işık perdesi gerçek geçişi görse de kaydedilen tüm örnekler boş kalır.",
+        ],
+      ],
     },
   );
   add(
@@ -453,16 +598,36 @@
       ],
     ],
     (p, t) => {
+      const samples = p.choice ? 24 : 12;
       const X = (u) => 84 + 632 * u,
         Y = (v) => 184 - 63 * v;
       p.line(74, 184, 732, 184, dim);
       p.trace((u) => [X(u), Y(wave(3 * u))], 0, 1, sky, 3, 130);
       p.trace((u) => [X(u), Y(-wave(9 * u))], 0, t, red, 2.5, 180);
-      for (const i of seq(13)) {
-        const u = i / 12;
-        if (u <= t) p.dot(X(u), Y(wave(3 * u)), 5, sun);
+      for (const i of seq(samples + 1)) {
+        const u = i / samples;
+        if (u <= t) {
+          p.dot(X(u), Y(wave(3 * u)), 5, sun);
+          if (p.choice) p.ellipse(X(u), Y(-wave(9 * u)), 7, 7, null, red, 2);
+        }
       }
-      p.text(400, 335, "1 Hz ve 3 Hz   ·   örnekleme 4 Hz", 22);
+      p.text(400, 335, "1 Hz ve 3 Hz · örnekleme " + (p.choice ? 8 : 4) + " Hz", 22);
+    },
+    {
+      label: "Örnekleme hızı",
+      options: ["4 Hz", "8 Hz"],
+      results: [
+        "Saniyede dört örnekte 1 Hz sinüs ile ters fazlı 3 Hz sinüs aynı değerleri verir. Noktalar çakışır.",
+        "Saniyede sekiz örnek alındığında ara anlarda iki sinyalin değerleri ayrılır. Mercan halkalar ile sarı noktalar artık bütün ölçümlerde çakışmaz.",
+      ],
+      captions: [
+        null,
+        [
+          "Üç saniyelik pencerede 1 ve 3 Hz sinyaller sabit kalsın. Örnek sayısı iki katına çıkar.",
+          "Sarı noktalar yavaş, mercan halkalar hızlı dalganın örneklerini gösterir.",
+          "Saniyede sekiz örnek alındığında ara anlarda iki sinyalin değerleri ayrılır. Mercan halkalar ile sarı noktalar artık bütün ölçümlerde çakışmaz.",
+        ],
+      ],
     },
   );
   add(
@@ -501,7 +666,7 @@
   add(
     "yazilim-muhendisligi",
     "Bir değişiklik kaç parçaya ulaşır?",
-    "Müze bilet uygulamasındaki bir veri biçimi değişikliğinin doğrudan bağımlılıklar boyunca izini sür.",
+    "Müze bilet uygulamasında değişen parçayı seç ve onu kullanan modüllerin izini sür.",
     [
       [
         "Kaynağı işaretle",
@@ -537,13 +702,32 @@
           [X, Y] = nodes[j],
           k = i ? phase(t, 0.48, 1) : phase(t, 0, 0.49);
         p.line(x, y, X, Y, dim, 2);
-        p.line(x, y, mix(x, X, k), mix(y, Y, k), sea, 4);
+        if (!p.choice || i === 1) {
+          const u = p.choice ? smooth(t) : k;
+          p.line(x, y, mix(x, X, u), mix(y, Y, u), sea, 4);
+        }
       });
       nodes.forEach(([x, y, n], i) => {
-        p.box(x - 50, y - 17, 100, 34, deep, i === 0 ? sun : sky, 12);
+        p.box(x - 50, y - 17, 100, 34, deep, i === (p.choice ? 1 : 0) ? sun : sky, 12);
         p.text(x, y, n, 16);
       });
       p.text(400, 351, "Olası etki alanı • bağımlılık yönü boyunca", 19);
+    },
+    {
+      label: "Değiştirilen modül",
+      options: ["Ortak bilet biçimi", "Kayıt modülü"],
+      results: [
+        "Ortak biçimin iki doğrudan kullanıcısı vardır. Zinciri izleyince beş modül olası etki alanına girer.",
+        "Yalnız kayıt modülü değiştiğinde bu şemada gün sonu ve kasa ona bağlıdır. Okuma ve giriş kolları bu değişiklikten doğrudan veya dolaylı etkilenmez.",
+      ],
+      captions: [
+        null,
+        [
+          "Altın çerçeve bu kez kayıt modülünü gösterir. Gri çizgiler bütün bağımlılıkları korur.",
+          "Kayıttan çıkan turkuaz çizgiler gün sonu ve kasa modüllerine ulaşır.",
+          "Yalnız kayıt modülü değiştiğinde bu şemada gün sonu ve kasa ona bağlıdır. Okuma ve giriş kolları bu değişiklikten doğrudan veya dolaylı etkilenmez.",
+        ],
+      ],
     },
   );
   add(
@@ -565,9 +749,13 @@
       ],
     ],
     (p, t) => {
+      const cx = p.choice ? 3 : 2,
+        cy = p.choice ? 2 : 3,
+        bestX = p.choice ? 4 : 2,
+        bestY = p.choice ? 1 : 3;
       const X = (x) => 219 + 70 * x,
         Y = (y) => 288 - 58 * y,
-        v = 13 * t,
+        v = (p.choice ? 14 : 13) * t,
         pts = [
           [0, 0],
           [4, 0],
@@ -578,12 +766,28 @@
       p.path(pts, sea, 3, water);
       p.line(X(0), Y(0), X(5.4), Y(0), faint);
       p.line(X(0), Y(0), X(0), Y(3.9), faint);
-      const a = Math.max(0, (v - 3 * 3.7) / 2),
-        b = Math.min(5.25, v / 2);
-      p.line(X(a), Y((v - 2 * a) / 3), X(b), Y((v - 2 * b) / 3), sun, 4);
-      p.dot(X(2), Y(3), 7, red);
-      p.text(X(2) + 6, Y(3) - 23, "(2, 3)", 18);
-      p.text(400, 348, "2x + 3y = " + fmt(v, 2), 22);
+      const a = Math.max(0, (v - cy * 3.7) / cx),
+        b = Math.min(5.25, v / cx);
+      p.line(X(a), Y((v - cx * a) / cy), X(b), Y((v - cx * b) / cy), sun, 4);
+      p.dot(X(bestX), Y(bestY), 7, red);
+      p.text(X(bestX) + 6, Y(bestY) - 23, p.choice ? "(4, 1)" : "(2, 3)", 18);
+      p.text(400, 348, (p.choice ? "3x + 2y = " : "2x + 3y = ") + fmt(v, 2), 22);
+    },
+    {
+      label: "Amaç fonksiyonundaki ağırlıklar",
+      options: ["2x + 3y", "3x + 2y"],
+      results: [
+        "Uygun bölgeye son temas (2, 3) köşesindedir. 2x + 3y burada en büyük değer olan 13’e ulaşır.",
+        "x’in ağırlığını artırınca son temas (4, 1) köşesine geçer. Aynı uygun bölgede 3x + 2y en çok 14 olur.",
+      ],
+      captions: [
+        null,
+        [
+          "Çokgen aynı kalır. x’in katsayısını 3, y’ninkini 2 yap.",
+          "Sarı doğru üzerindeki noktaların 3x + 2y değeri aynıdır. Artan değerle son temas köşesini izle.",
+          "x’in ağırlığını artırınca son temas (4, 1) köşesine geçer. Aynı uygun bölgede 3x + 2y en çok 14 olur.",
+        ],
+      ],
     },
   );
   publish();

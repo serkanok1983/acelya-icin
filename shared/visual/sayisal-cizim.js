@@ -83,7 +83,10 @@
   }
   function define(book, slug, title, lead, steps, draw, choices) {
     book[slug] = { title, lead, steps: steps.map(([title, text]) => ({ title, text })), draw };
-    if (choices) book[slug].choices = { label: choices[0], options: choices.slice(1) };
+    if (choices)
+      book[slug].choices = Array.isArray(choices)
+        ? { label: choices[0], options: choices.slice(1) }
+        : choices;
   }
   window.AcelyaSayisal = {
     C,

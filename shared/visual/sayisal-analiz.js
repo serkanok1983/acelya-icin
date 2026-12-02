@@ -26,7 +26,8 @@
     (g, t) => {
       const cx = 294,
         cy = 187,
-        px = cx + 83,
+        px = g.choice ? cx : cx + 87,
+        py = g.choice ? cy - 57 : cy,
         a = U * t;
       for (let i = 1; i <= 6; i++) {
         g.ctx.beginPath();
@@ -36,14 +37,27 @@
         g.ctx.stroke();
       }
       token(g, cx, cy, C.sun, 5);
-      token(g, px, cy, C.white, 6);
-      arrow(g, px, cy, px + 62 * Math.cos(a), cy - 62 * Math.sin(a), C.sun, 4);
+      token(g, px, py, C.white, 6);
+      arrow(g, px, py, px + 62 * Math.cos(a), py - 62 * Math.sin(a), C.sun, 4);
       g.line(509, 192, 725, 192, C.grid, 2);
-      const v = -Math.cos(a);
+      const v = g.choice ? -Math.sin(a) : -Math.cos(a);
       arrow(g, 616, 192, 616 + 89 * v, 192, v < 0 ? C.red : C.ice, 5);
       ink(g, 616, 244, "Eğim / en dik eğim", 16, C.dim);
       ink(g, 616, 158, F(v, 2), 26);
       note(g, "Yön açısı · " + F(t * 360, 0) + "°", "Eşyükseltiye dik yönü ara");
+    },
+    {
+      label: "Gözlemcinin konumu",
+      options: ["Doğu yamacı", "Kuzey yamacı"],
+      results: ["En dik çıkış batıya, 180° yönüne bakar.", "En dik çıkış güneye, 270° yönüne bakar."],
+      captions: [
+        null,
+        [
+          "Gözlemci bu kez aynı eşyükselti halkasının kuzey ucunda. Halkanın bu noktadaki teğetini gözünle izle.",
+          null,
+          "Çıkış oku merkez yönünde güneye bakar. Doğu ve batı doğrultusunda anlık yükseklik değişimi sıfırdır.",
+        ],
+      ],
     },
   );
   define(
@@ -146,7 +160,8 @@
     ],
     (g, t) => {
       const time = t * 2,
-        d = time * time;
+        acceleration = g.choice ? 1 : 2,
+        d = (acceleration * time ** 2) / 2;
       g.line(105, 102, 683, 102, C.grid, 3);
       for (let i = 0; i < 5; i++) {
         const x = 105 + 142 * i;
@@ -160,9 +175,9 @@
       const x0 = 139,
         y0 = 300,
         X = x0 + time * 238,
-        Y = y0 - time * 55;
+        Y = y0 - time * 27.5 * acceleration;
       axis(g, x0, y0, 506, 126);
-      g.line(x0, y0, x0 + 476, 190, C.dim, 2);
+      g.line(x0, y0, x0 + 476, y0 - 55 * acceleration, C.dim, 2);
       g.path(
         [
           [x0, y0],
@@ -178,12 +193,28 @@
       ink(g, 116, 181, "v", 19);
       note(g, "Zaman · " + F(time, 2) + " s", "Yol · " + F(d, 2) + " m");
     },
+    {
+      label: "Sabit ivme",
+      options: ["2 m/s²", "1 m/s²"],
+      results: [
+        "İki saniyede hız 4 m/s olur. Hız grafiğindeki üçgenin alanı ve aracın aldığı yol 4 metredir.",
+        "İki saniyede hız 2 m/s olur. Aynı tabanda yükseklik yarıya indiği için yol 2 metredir.",
+      ],
+      captions: [
+        null,
+        [
+          "Araç duruştan başlar. Hızı her saniyede 1 m/s artar.",
+          null,
+          "İki saniyede üçgenin tabanı 2 saniye, yüksekliği 2 m/s olur. Alanı 2 metreye karşılık gelir.",
+        ],
+      ],
+    },
   );
   define(
     b,
     "limit-ve-sureklilik",
     "Bir aralığı daraltınca delik kaybolur mu?",
-    "Bir fonksiyon 2’nin yakınında x + 1 gibi davranıyor. Tam 2’deki değeri başkadır. Limitin neden yine 3 olduğunu bantlarla izle.",
+    "Bir fonksiyon 2’nin yakınında x + 1 gibi davranıyor. Tam 2’deki değerini sen seç. Limitin neden yine 3 olduğunu bantlarla izle.",
     [
       [
         "Deliği gör",
@@ -201,15 +232,28 @@
     (g, t) => {
       const X = (v) => 105 + 131 * v,
         Y = (v) => 318 - 53 * v,
+        center = g.choice ? 3 : 1,
         d = L(1.2, 0.12, t);
       g.rect(X(2 - d), 62, 262 * d, 253, "#75ded02b");
       g.rect(89, Y(3 + d), 561, 106 * d, "#ffc46d28");
       axis(g, 105, 318, 553, 259);
       g.line(X(0), Y(1), X(4), Y(5), C.ice, 3);
       g.circle(X(2), Y(3), 8, C.night, C.ice, 3);
-      token(g, X(2), Y(1), C.sun, 7);
-      ink(g, X(2) + 22, Y(1) + 7, "f(2) = 1", 17, C.sun, "left");
+      token(g, X(2), Y(center), C.sun, 7);
+      ink(g, X(2) + 22, Y(center) + 23, "f(2) = " + center, 17, C.sun, "left");
       note(g, "Merkez dışındaki yakın değerler", "ε = δ = " + F(d, 2));
+    },
+    {
+      label: "Merkezdeki fonksiyon değeri",
+      options: ["f(2) = 1", "f(2) = 3"],
+      results: [
+        "Limit 3 iken f(2) = 1. Altın nokta doğrunun altında kalır ve fonksiyon burada süreksizdir.",
+        "Limit ve f(2) birlikte 3 olur. İşaretli nokta deliği doldurur ve fonksiyon burada süreklidir.",
+      ],
+      captions: [
+        null,
+        ["Altın nokta (2, 3) üzerinde duruyor. Merkezdeki değeri çevresindeki doğru tamamlar.", null, null],
+      ],
     },
   );
   define(
@@ -268,8 +312,8 @@
       ],
     ],
     (g, t) => {
-      const n = 6 * 2 ** Math.min(4, Math.floor(t * 4.999)),
-        r = 123,
+      const n = (g.choice ? 3 : 6) * 2 ** Math.min(4, Math.floor(t * 4.999)),
+        r = 90,
         x = 288,
         y = 193;
       g.circle(x, y, r, null, C.white, 2);
@@ -287,6 +331,14 @@
       ink(g, 592, 188, "<  π  <", 23);
       ink(g, 592, 240, F(n * Math.tan(pi / n), 6), 25, C.sun);
       note(g, "Yarıçap · 1", "Her çokgende " + n + " kenar");
+    },
+    {
+      label: "Başlangıç çokgeni",
+      options: ["Altıgen", "Üçgen"],
+      results: [
+        "Dört kez ikiye katlayınca 96 kenara ulaşırsın. Alt ve üst sınır arasındaki fark yaklaşık 0,00168 olur.",
+        "Dört kez ikiye katlayınca 48 kenara ulaşırsın. Sınırların arasındaki fark yaklaşık 0,00674 olur.",
+      ],
     },
   );
   define(
@@ -329,7 +381,7 @@
     b,
     "sayisal-analiz",
     "İşaret değişimini bir mandala sıkıştır",
-    "x² − 2’nin sıfırı 1 ile 2 arasında. Bir ortanokta deneyi, güvenli aralığın hangi yarısının kalacağını belirler.",
+    "Seçtiğin denklemin pozitif kökü 1 ile 2 arasında. Orta noktadaki işaret, güvenli aralığın hangi yarısının kalacağını belirler.",
     [
       [
         "Uçları karşılaştır",
@@ -345,7 +397,8 @@
       ],
     ],
     (g, t) => {
-      const n = Math.min(7, Math.floor(t * 7.999)),
+      const target = g.choice ? 3 : 2,
+        n = Math.min(7, Math.floor(t * 7.999)),
         X = (v) => 91 + 605 * (v - 1);
       let a = 1,
         b = 2;
@@ -353,15 +406,23 @@
         const mid = (a + b) / 2,
           y = 75 + 30 * i;
         g.line(X(a), y, X(b), y, i === n ? C.ice : C.grid, i === n ? 5 : 2);
-        g.circle(X(mid), y, 4, mid * mid < 2 ? C.sky : C.sun);
+        g.circle(X(mid), y, 4, mid * mid < target ? C.sky : C.sun);
         if (i < n) {
-          if (mid * mid < 2) a = mid;
+          if (mid * mid < target) a = mid;
           else b = mid;
         }
       }
-      dash(g, X(Math.SQRT2), 55, X(Math.SQRT2), 308, C.dim);
-      ink(g, 622, 287, "√2 ≈ 1,4142", 19);
+      dash(g, X(Math.sqrt(target)), 55, X(Math.sqrt(target)), 308, C.dim);
+      ink(g, 622, 287, "√" + target + " ≈ " + F(Math.sqrt(target), 4), 19);
       note(g, "Aralık · [" + F(a, 5) + ", " + F(b, 5) + "]", "Genişlik · 1/" + 2 ** n);
+    },
+    {
+      label: "Kökü aranan denklem",
+      options: ["x² = 2", "x² = 3"],
+      results: [
+        "Yedi kesim √2’yi [1,4140625, 1,421875] aralığında bırakır.",
+        "Yedi kesim √3’ü [1,7265625, 1,734375] aralığında bırakır. İki aralığın genişliği eşittir.",
+      ],
     },
   );
   define(
@@ -384,7 +445,8 @@
       ],
     ],
     (g, t) => {
-      const X = (x) => 398 + 97 * x,
+      const probe = g.choice ? 1 : 2,
+        X = (x) => 398 + 97 * x,
         Y = (y) => 186 - 62 * y,
         p = (x) => x - (part(t, 0.06, 0.47) * x ** 3) / 6 + (part(t, 0.48, 0.91) * x ** 5) / 120;
       g.ctx.save();
@@ -395,13 +457,23 @@
       g.line(X(0), 48, X(0), 306, C.grid, 2);
       pathFn(g, (x) => [X(x), Y(Math.sin(x))], -3, 3, C.sun, 3);
       pathFn(g, (x) => [X(x), Y(p(x))], -3, 3, C.ice, 3);
-      g.line(X(2), Y(p(2)), X(2), Y(Math.sin(2)), C.red, 4);
+      dash(g, X(probe), Y(0), X(probe), Y(p(probe)), C.dim);
+      g.line(X(probe), Y(p(probe)), X(probe), Y(Math.sin(probe)), C.red, 5);
+      token(g, X(probe), Y(p(probe)), C.ice, 5);
       g.ctx.restore();
       note(
         g,
         "Altın · sinüs      Turkuaz · yaklaşım",
-        "x = 2’de hata · " + F(Math.abs(p(2) - Math.sin(2)), 4),
+        "x = " + probe + " · hata " + F(Math.abs(p(probe) - Math.sin(probe)), 5),
       );
+    },
+    {
+      label: "Hatayı ölçtüğün nokta",
+      options: ["x = 2", "x = 1"],
+      results: [
+        "Beşinci derecede x = 2 için mutlak hata yaklaşık 0,02404.",
+        "Aynı polinomun merkeze daha yakın x = 1 noktasındaki mutlak hatası yaklaşık 0,00020.",
+      ],
     },
   );
   define(
@@ -424,26 +496,50 @@
       ],
     ],
     (g, t) => {
-      const h = L(0.98, 0.015, t),
+      const start = g.choice ? 0.5 : 1,
+        h = L(0.98, 0.015, t),
         X = (u) => 134 + 224 * u,
         Y = (v) => 306 - 55 * v,
-        A = [X(1), Y(1)],
-        B = [X(1 + h), Y((1 + h) ** 2)];
+        A = [X(start), Y(start ** 2)],
+        B = [X(start + h), Y((start + h) ** 2)];
       axis(g, 134, 306, 540, 256);
       pathFn(g, (u) => [X(u), Y(u * u)], 0, 2.09, C.ice, 3);
       dash(g, ...A, B[0], A[1], C.sun);
       dash(g, B[0], A[1], ...B, C.sun);
-      pathFn(g, (u) => [X(u), Y(1 + (2 + h) * (u - 1))], 0.62, 1.99, C.sun, 2);
+      pathFn(
+        g,
+        (u) => [X(u), Y(start ** 2 + (2 * start + h) * (u - start))],
+        start - 0.38,
+        start + 0.99,
+        C.sun,
+        2,
+      );
       token(g, ...A, C.ice, 7);
       token(g, ...B, C.red, 6);
-      note(g, "Zaman aralığı h = " + F(h, 3) + " s", "Ortalama hız · " + F(2 + h, 3) + " m/s");
+      note(g, "Zaman aralığı h = " + F(h, 3) + " s", "Ortalama hız · " + F(2 * start + h, 3) + " m/s");
+    },
+    {
+      label: "İlk fotoğrafın zamanı",
+      options: ["1 saniye", "0,5 saniye"],
+      results: [
+        "1. saniyede kesenin eğimi 2 + h olur. Ortalama hız, anlık hız olan 2 m/s’ye yaklaşır.",
+        "Yarım saniyede kesenin eğimi 1 + h olur. Ortalama hız, anlık hız olan 1 m/s’ye yaklaşır.",
+      ],
+      captions: [
+        null,
+        [
+          "İlk fotoğraf yarım saniyede çekilir. Boncuk o anda başlangıçtan çeyrek metre uzaktadır.",
+          null,
+          "Konum farkı h + h² olur. h’ye bölünce ortalama hız 1 + h çıkar. Yakın iki fotoğraf anlık hızı 1 m/s’ye yaklaştırır.",
+        ],
+      ],
     },
   );
   define(
     b,
     "us-ve-logaritma",
     "Bir kâğıt katında kaç katman var?",
-    "Bir kâğıt şeridini ortadan katla. Kesitten görünen katman sayısı her katlamada ikiye çıkıyor. İşlemi iki yönde oku.",
+    "Kâğıt şeritlerini üst üste koyup ortadan katla. Kesitten görünen katman sayısı her katlamada ikiye çıkıyor. İşlemi iki yönde oku.",
     [
       [
         "Bir kat yap",
@@ -461,7 +557,7 @@
     (g, t) => {
       const k = Math.min(4, Math.floor(t * 5)),
         u = t === 1 ? 1 : t * 5 - k,
-        n = 2 ** k,
+        n = (g.choice ? 2 : 1) * 2 ** k,
         w = 170,
         dy = Math.min(8, 107 / (2 * n)),
         x = 212,
@@ -479,9 +575,36 @@
           Math.min(4, dy * 0.7),
         );
       }
-      ink(g, 627, 163, "2" + ["⁰", "¹", "²", "³", "⁴", "⁵"][k + (u >= 1 ? 1 : 0)], 33, C.ice);
+      ink(
+        g,
+        627,
+        163,
+        (g.choice ? "2 × 2" : "2") + ["⁰", "¹", "²", "³", "⁴", "⁵"][k + (u >= 1 ? 1 : 0)],
+        33,
+        C.ice,
+      );
       ink(g, 627, 210, n * (u >= 1 ? 2 : 1) + " katman", 22);
-      note(g, "Kesit kalınlığı görünmesi için büyütüldü", "2⁵ = 32    log₂32 = 5");
+      note(
+        g,
+        "Kesit kalınlığı görünmesi için büyütüldü",
+        g.choice ? "64 / 2 = 32    log₂32 = 5" : "2⁵ = 32    log₂32 = 5",
+      );
+    },
+    {
+      label: "Başlangıçtaki kâğıt sayısı",
+      options: ["Bir yaprak", "İki yaprak üst üste"],
+      results: [
+        "Bir yaprağı beş kez katladığında kesitte 32 katman vardır.",
+        "İki yaprağı birlikte beş kez katladığında 64 katman vardır. İki başlangıçta da katman sayısı 32 katına çıkar.",
+      ],
+      captions: [
+        null,
+        [
+          "İki yaprağı birlikte katlayınca kesitte dört katman görülür.",
+          null,
+          "Beş katlamada iki yaprak 64 katmana ulaşır. Başlangıca oranı 64/2 = 32 olduğundan katlama sayısı log₂32 = 5 olur.",
+        ],
+      ],
     },
   );
   window.AcelyaScenes.register(b);

@@ -198,6 +198,13 @@ try {
   assert(await page.getByRole("heading", { name: "Veri ve Örnekleme", exact: true }).isVisible(), "yoldan açılmış ders doğrudan da çevrimdışı açılır");
   await page.locator("#kesif-defteri").waitFor();
   const scene = page.locator("#gorsel-anlatim");
+  const speed = scene.getByRole("combobox", { name: "Oynatma hızı" });
+  await speed.selectOption("0.75");
+  await page.reload();
+  assert.equal(await speed.inputValue(), "0.75", "Çevrimdışı oynatma hızı saklanır");
+  const alternative = scene.locator(".scenarios input").nth(1);
+  await alternative.check();
+  assert(await alternative.isChecked(), "Çevrimdışı alternatif koşul seçilebilir");
   await scene.locator(".chapters button").last().click();
   assert.equal(await scene.locator(".time").inputValue(), "1000", "Çevrimdışı anlatımın son karesi");
   const estimate = page.locator(".digest-exp").first();

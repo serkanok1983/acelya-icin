@@ -41,19 +41,35 @@
       ],
     ],
     (p, t) => {
-      const k = 0.85 * t,
+      const k = (p.choice ? -0.85 : 0.85) * t,
         pts = (u, h) => {
           const a = (u - 0.5) * k,
-            x = 400 + (k > 1e-5 ? (Math.sin(a) * 493) / k : 493 * (u - 0.5)),
-            y = 204 + (k > 1e-5 ? (493 * (1 - Math.cos(a))) / k : 0);
+            x = 400 + (Math.abs(k) > 1e-5 ? (Math.sin(a) * 493) / k : 493 * (u - 0.5)),
+            y = 204 + (Math.abs(k) > 1e-5 ? (493 * (1 - Math.cos(a))) / k : 0);
           return [x - h * Math.sin(a), y + h * Math.cos(a)];
         };
       for (const h of [-41, -32, 0, 32, 41])
-        p.trace((u) => pts(u, h), 0, 1, h > 0 ? sky : h < 0 ? red : faint, h ? 5 : 1);
+        p.trace((u) => pts(u, h), 0, 1, h === 0 ? faint : h > 0 !== Boolean(p.choice) ? sky : red, h ? 5 : 1);
       for (const i of seq(13)) p.line(...pts(i / 12, -41), ...pts(i / 12, 41), dim, 2);
-      p.text(400, 111, "Dış lif • uzama", 20, red);
-      p.text(400, 287, "İç lif • kısalma", 20, sky);
+      p.text(400, 111, p.choice ? "İç lif • kısalma" : "Dış lif • uzama", 20, p.choice ? sky : red);
+      p.text(400, 287, p.choice ? "Dış lif • uzama" : "İç lif • kısalma", 20, p.choice ? red : sky);
       p.text(400, 347, "Tarafsız eksene uzaklık arttıkça |ε| artar", 20);
+    },
+    {
+      label: "Eğilmenin yönü",
+      options: ["Bir yönde eğ", "Ters yönde eğ"],
+      results: [
+        "Üstteki dış lifler uzar, alttaki iç lifler kısalır. Ortadaki tarafsız eksen kendi uzunluğunu korur.",
+        "Eğrilik tersine dönünce üst lifler kısalır, alt lifler uzar. Simetrik kesitte ortadaki lif yine uzunluğunu korur.",
+      ],
+      captions: [
+        null,
+        [
+          "Kirişin orta çizgisine göre üstteki ve alttaki lifleri ayır.",
+          "Eğrilik tersine dönerken üst lif içte, alt lif dışta kalır.",
+          "Eğrilik tersine dönünce üst lifler kısalır, alt lifler uzar. Simetrik kesitte ortadaki lif yine uzunluğunu korur.",
+        ],
+      ],
     },
   );
   add(
@@ -75,7 +91,7 @@
       ],
     ],
     (p, t) => {
-      const a = 0.27 * t,
+      const a = (p.choice ? -0.27 : 0.27) * t,
         c = Math.cos(a),
         s = Math.sin(a),
         cx = 398,
@@ -120,11 +136,27 @@
       p.dot(X, Y, 7, sky);
       p.text(400, 348, "Yatış  " + fmt((a * 180) / Math.PI) + "°", 22);
     },
+    {
+      label: "Gövdenin yatış yönü",
+      options: ["Sancağa", "İskeleye"],
+      results: [
+        "Sağ borda batarken mavi kaldırma doğrultusu sağa kayar. Bu örnekte doğrultular dik konuma döndürücü bir moment oluşturur.",
+        "Sol borda batarken su altı kesitinin merkezi sola kayar. Döndürücü moment ilk seçenektekinin ters yönündedir.",
+      ],
+      captions: [
+        null,
+        [
+          "Simetrik gövde dik durumdayken kuvvet doğrultuları çakışır.",
+          "Bu kez su altında genişleyen kesit soldadır. Mavi kuvvetin doğrultusu da sola kayar.",
+          "Sol borda batarken su altı kesitinin merkezi sola kayar. Döndürücü moment ilk seçenektekinin ters yönündedir.",
+        ],
+      ],
+    },
   );
   add(
     "hidrolik-sistemler",
     "Aynı hacim iki pistonu ne kadar iter?",
-    "Birbirine bağlı ve farklı alanlı iki pistonun süpürdüğü hacimleri karşılaştır.",
+    "Birbirine bağlı iki pistonun süpürdüğü hacimleri karşılaştır.",
     [
       [
         "Alanları seç",
@@ -141,9 +173,9 @@
     ],
     (p, t) => {
       const L = 133 + 84 * t,
-        R = 213 - 42 * t;
+        R = 213 - (p.choice ? 84 : 42) * t;
       p.tank(164, 82, 110, 201, (283 - L) / 201);
-      p.tank(477, 82, 217, 201, (283 - R) / 201);
+      p.tank(p.choice ? 531 : 477, 82, p.choice ? 110 : 217, 201, (283 - R) / 201);
       p.path(
         [
           [220, 279],
@@ -155,12 +187,28 @@
         10,
       );
       p.box(166, L - 9, 106, 11, stone, faint);
-      p.box(479, R - 9, 213, 11, stone, faint);
+      p.box(p.choice ? 533 : 479, R - 9, p.choice ? 106 : 213, 11, stone, faint);
       p.box(212, 66, 13, L - 68, faint);
       p.box(580, 69, 13, R - 70, faint);
       p.dash(117, 133, 281, 133, sun);
       p.dash(470, 213, 717, 213, sun);
-      p.text(400, 350, "Sol  " + fmt(8 * t) + " cm       Sağ  " + fmt(4 * t) + " cm", 22);
+      p.text(400, 350, "Sol  " + fmt(8 * t) + " cm       Sağ  " + fmt((p.choice ? 8 : 4) * t) + " cm", 22);
+    },
+    {
+      label: "Sağ pistonun kesit alanı",
+      options: ["Sol alanın iki katı", "Sol alanla eşit"],
+      results: [
+        "Sol piston 8 cm aşağı inerken sağ piston 4 cm yükselir. İki kesitte taşınan sıvı hacmi eşittir.",
+        "Eşit kesitlerde sol pistonun 8 cm aşağı hareketi, sağda aynı büyüklükte 8 cm yükselme oluşturur.",
+      ],
+      captions: [
+        null,
+        [
+          "İki dik silindirin kesit alanları eşit seçilmiştir.",
+          "Sol piston kapalı sıvıyı iterken sağdaki yüzey aynı hızla yükselir.",
+          "Eşit kesitlerde sol pistonun 8 cm aşağı hareketi, sağda aynı büyüklükte 8 cm yükselme oluşturur.",
+        ],
+      ],
     },
   );
   add(
@@ -182,11 +230,12 @@
       ],
     ],
     (p, t) => {
+      const middle = p.choice ? 180 : 219;
       const a = 145,
         b = 400,
         c = 655,
         left = t <= 0.5,
-        y = t <= 0.5 ? mix(101, 219, t * 2) : mix(219, 259, 2 * t - 1),
+        y = t <= 0.5 ? mix(101, middle, t * 2) : mix(middle, 259, 2 * t - 1),
         x = mix(a, c, t);
       p.box(a, 73, b - a, 205, "#60473d", null, 0);
       p.box(b, 73, c - b, 205, water, null, 0);
@@ -194,16 +243,37 @@
       p.path(
         [
           [a, 101],
-          [b, 219],
+          [b, middle],
           [c, 259],
         ],
         white,
         3,
       );
       p.dot(x, y, 11, sun);
-      p.text(273, 300, "Direnç 3R", 19, red);
+      p.text(273, 300, p.choice ? "Direnç R" : "Direnç 3R", 19, red);
       p.text(529, 300, "Direnç R", 19, sky);
-      p.text(400, 350, "İzlenen konumda  " + fmt(left ? 30 - 30 * t : 15 - 10 * (t - 0.5)) + " °C", 22);
+      p.text(
+        400,
+        350,
+        "İzlenen konumda  " + fmt(p.choice ? 30 - 20 * t : left ? 30 - 30 * t : 15 - 10 * (t - 0.5)) + " °C",
+        22,
+      );
+    },
+    {
+      label: "İlk katmanın ısıl direnci",
+      options: ["3R", "R"],
+      results: [
+        "Toplam 20 °C düşüş ilk katmanda 15, ikincide 5 °C olarak paylaşılır. Ara yüz 15 °C’dir.",
+        "İki katmanın direnci eşit olunca her biri 10 °C düşüş taşır. Ara yüz sıcaklığı 20 °C’ye yükselir.",
+      ],
+      captions: [
+        null,
+        [
+          "Yüzeyler 30 °C ve 10 °C’de kalır. Artık her iki katmanın ısıl direnci R’dir.",
+          "Her katmanda 10 °C düşen sıcaklık çizgisi ara yüzde aynı eğimle sürer.",
+          "İki katmanın direnci eşit olunca her biri 10 °C düşüş taşır. Ara yüz sıcaklığı 20 °C’ye yükselir.",
+        ],
+      ],
     },
   );
   add(
@@ -226,9 +296,9 @@
     ],
     (p, t) => {
       p.tank(228, 87, 344, 185, 0.81);
-      p.arrow(90, 125, 223, 125, sky, 6);
-      p.arrow(573, 233, 710, 233, sea, 6);
-      const u = 2 * t,
+      p.arrow(90, 125, 223, 125, sky, p.choice ? 10 : 6);
+      p.arrow(573, 233, 710, 233, sea, p.choice ? 10 : 6);
+      const u = (p.choice ? 4 : 2) * t,
         count = Math.round(90 * Math.exp(-u));
       seq(count).forEach((i) => {
         const x = 251 + ((i * 67 + 18 * Math.sin(t * tau + i)) % 291),
@@ -238,6 +308,22 @@
       p.line(400, 65, 400, 194, faint, 4);
       p.line(400 - 34 * Math.cos(9 * t), 194, 400 + 34 * Math.cos(9 * t), 194, white, 6);
       p.text(400, 345, "t / (V/Q) = " + fmt(u, 2) + "      Kalan boya ≈ %" + fmt(100 * Math.exp(-u), 0), 21);
+    },
+    {
+      label: "Sabit hacimde giriş ve çıkış debisi",
+      options: ["Q", "2Q"],
+      results: [
+        "Gösterilen sürede iki tank hacmi temiz su geçer. Başlangıç boyasının yaklaşık %14’ü tankta kalır.",
+        "Süre aynıyken iki kat debiyle dört tank hacmi su geçer. Başlangıç boyasının yaklaşık %2’si kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Tank hacmi ve başlangıçtaki boya sayısı aynıdır. Giriş ve çıkış debileri birlikte iki katına çıkar.",
+          "Aynı gözlem süresinde daha fazla temiz su geçtiği için boya daha çabuk azalır.",
+          "Süre aynıyken iki kat debiyle dört tank hacmi su geçer. Başlangıç boyasının yaklaşık %2’si kalır.",
+        ],
+      ],
     },
   );
   add(
@@ -320,7 +406,7 @@
   add(
     "metalurji-ve-malzeme-muhendisligi",
     "Bir tane sınırı nasıl görülür?",
-    "Dört çekirdeğin çevresinde büyüyen kristal bölgelerini kesitte izle. Birbirlerine değdikleri yerde sınır oluşsun.",
+    "Seçtiğin çekirdeklerin çevresinde büyüyen kristal bölgelerini kesitte izle. Birbirlerine değdikleri yerde sınır oluşsun.",
     [
       [
         "Çekirdekleri ayırt et",
@@ -343,6 +429,10 @@
           [618, 227, red],
         ],
         r = 12 + 174 * t;
+      if (p.choice) {
+        seeds.splice(1, 1);
+        seeds.pop();
+      }
       for (const j of seq(21))
         for (const i of seq(52)) {
           const x = 94 + i * 12,
@@ -370,6 +460,22 @@
         }
       seeds.forEach(([x, y, c]) => p.dot(x, y, 5, c));
       p.text(400, 345, "Aynı tarama yönüne sahip bölge • bir tane", 21);
+    },
+    {
+      label: "Başlangıçtaki çekirdek sayısı",
+      options: ["Dört çekirdek", "İki çekirdek"],
+      results: [
+        "Dört çekirdeğin eş hızlı cepheleri karşılaşınca farklı yönelimlere sahip dört tane seçilir.",
+        "İki çekirdekten büyüyen bölgeler iki tane oluşturur. Temas çizgisi iki merkeze eşit uzaklıktaki noktaları izler.",
+      ],
+      captions: [
+        null,
+        [
+          "Aynı yüzeyde bu kez yalnız iki renkli konum kristalleşme merkezidir.",
+          "İki cephe eş hızla genişlerken karşılaştıkları yerde ortak bir sınır belirir.",
+          "İki çekirdekten büyüyen bölgeler iki tane oluşturur. Temas çizgisi iki merkeze eşit uzaklıktaki noktaları izler.",
+        ],
+      ],
     },
   );
   add(
@@ -418,7 +524,7 @@
     ],
     (p, t) => {
       const a = tau * t,
-        r = 59,
+        r = p.choice ? 36 : 59,
         L = 222,
         cx = 290,
         cy = 185,
@@ -435,6 +541,22 @@
       p.line(420, cy + 39, 650, cy + 39, faint, 3);
       p.text(400, 343, "Krank açısı  " + fmt(360 * t, 0) + "°", 23);
     },
+    {
+      label: "Krank yarıçapı",
+      options: ["59 çizim birimi", "36 çizim birimi"],
+      results: [
+        "Pistonun iki uç konumu arasındaki strok, krank yarıçapının iki katı olan 118 çizim birimidir.",
+        "Krank küçülünce pim daha dar bir çember çizer. Biyel uzunluğu aynı kalsa da piston stroku 72 çizim birimine iner.",
+      ],
+      captions: [
+        null,
+        [
+          "Daha küçük çember üzerindeki mercan pim aynı uzunluktaki biyeli sürer.",
+          "Pimin ve pistonun iki uç konumu birbirine yaklaşır.",
+          "Krank küçülünce pim daha dar bir çember çizer. Biyel uzunluğu aynı kalsa da piston stroku 72 çizim birimine iner.",
+        ],
+      ],
+    },
   );
   add(
     "statik",
@@ -446,16 +568,17 @@
         "Model kirişin kendi ağırlığını ihmal eder. Tek düşey yük iki uçtaki mesnetlerce dengelenir.",
       ],
       [
-        "Ortada dengeyi gör",
+        "Yükü ortayla karşılaştır",
         "Yük açıklığın yarısında iken iki tepki eşittir. Sağ tepkinin payı yükün soldan göreli uzaklığıdır.",
       ],
       [
-        "Sağa ilerle",
+        "Son konumu oku",
         "Sağ tepki büyürken sol tepki küçülür. Toplamları bütün konumlarda aynı düşey yüke eşittir.",
       ],
     ],
     (p, t) => {
-      const x = 150 + 500 * t;
+      const fraction = p.choice ? t / 2 : t,
+        x = 150 + 500 * fraction;
       p.line(150, 199, 650, 199, sky, 12);
       [150, 650].forEach((X) =>
         p.path(
@@ -470,9 +593,30 @@
         ),
       );
       p.arrow(x, 78, x, 182, red, 6);
-      p.arrow(150, 243 + 64 * (1 - t), 150, 243, sea, 4);
-      p.arrow(650, 243 + 64 * t, 650, 243, sea, 4);
-      p.text(400, 350, "Sol %" + fmt(100 * (1 - t), 0) + "         Sağ %" + fmt(100 * t, 0), 23);
+      p.arrow(150, 243 + 64 * (1 - fraction), 150, 243, sea, 4);
+      p.arrow(650, 243 + 64 * fraction, 650, 243, sea, 4);
+      p.text(
+        400,
+        350,
+        "Sol %" + fmt(100 * (1 - fraction), 0) + "         Sağ %" + fmt(100 * fraction, 0),
+        23,
+      );
+    },
+    {
+      label: "Yükün izlediği yol",
+      options: ["Sol uçtan sağ uca", "Sol uçtan ortaya"],
+      results: [
+        "Yük sağ mesnete vardığında sağ tepki yükün tamamını taşır. Sol tepki sıfıra düşer.",
+        "Yük yalnızca ortaya kadar gelir. Son durumda iki mesnet tepkiyi yarı yarıya paylaşır.",
+      ],
+      captions: [
+        null,
+        [
+          "Tek yük sol uçta başlar ve kirişin ortasına doğru ilerler.",
+          "Yük ortaya yaklaşırken sol tepkinin payı azalırken sağ tepkinin payı aynı miktarda artar.",
+          "Yük yalnızca ortaya kadar gelir. Son durumda iki mesnet tepkiyi yarı yarıya paylaşır.",
+        ],
+      ],
     },
   );
   add(
@@ -501,7 +645,9 @@
           bend = i < 3 ? -1 : 1;
         const path = (u) => [
           69 + 662 * u,
-          y + 43 * profile(u) + bend * (26 / (1 + dist * 0.5)) * Math.exp(-((u - 0.49) ** 2) / 0.023),
+          y +
+            (p.choice ? 16 : 43) * profile(u) +
+            bend * (26 / (1 + dist * 0.5)) * Math.exp(-((u - 0.49) ** 2) / 0.023),
         ];
         p.trace(path, 0, 1, dim, 2);
         p.dot(...path((t + i * 0.067) % 1), 4.8, sea);
@@ -520,8 +666,24 @@
         2,
         stone,
       );
-      p.arrow(393, 146, 393, 78, sun, 4);
+      p.arrow(393, 146, 393, p.choice ? 121 : 78, sun, 4);
       p.text(400, 352, "Havanın düşey momentumu ↓       Kanattaki kuvvet ↑", 19);
+    },
+    {
+      label: "Akımın kanat gerisindeki sapması",
+      options: ["Belirgin aşağı sapma", "Daha küçük aşağı sapma"],
+      results: [
+        "Çıkıştaki aşağı yönlü hız bileşeni belirgindir. Havanın aşağı momentum değişimine kanatta yukarı yönlü kuvvet eşlik eder.",
+        "Aynı kütlesel debi ve giriş koşulunda daha küçük aşağı momentum değişimine daha kısa bir yukarı kuvvet oku karşılık gelir.",
+      ],
+      captions: [
+        null,
+        [
+          "Yatay akıştaki işaretleri aynı kanat çevresinde izle.",
+          "Bu örneğin çıkış çizgileri yataya daha yakın kalır. Kaldırma oku da daha kısa çizilir.",
+          "Aynı kütlesel debi ve giriş koşulunda daha küçük aşağı momentum değişimine daha kısa bir yukarı kuvvet oku karşılık gelir.",
+        ],
+      ],
     },
   );
   add(
@@ -543,22 +705,39 @@
       ],
     ],
     (p, t) => {
-      const gap = 26 * t;
+      const percent = (p.choice ? 0.25 : 1) * t,
+        gap = 26 * percent;
       p.box(388, 71, 31, 113 - gap / 2, stone, faint, 0);
       p.box(388, 184 + gap / 2, 31, 110 - gap / 2, stone, faint, 0);
       for (const i of seq(6)) p.arc(127, 183, 26 + 38 * i + 9 * t, -0.65, 0.65, sky, 2);
       if (gap > 0.5)
-        for (const i of seq(6)) p.arc(418, 184, 16 + 30 * i + 8 * t, -0.59, 0.59, sea, 0.8 + 2 * t);
+        for (const i of seq(6)) p.arc(418, 184, 16 + 30 * i + 8 * t, -0.59, 0.59, sea, 0.8 + 2 * percent);
       p.text(
         400,
         322,
         "Açıklık %" +
-          fmt(t, 1) +
+          fmt(percent, 2) +
           "     ·     Geçen enerji %" +
-          fmt(100 * ((1 - t * 0.01) * 0.001 + t * 0.01), 2),
+          fmt(100 * ((1 - percent * 0.01) * 0.001 + percent * 0.01), 2),
         20,
       );
       p.text(400, 353, "Yarık görünürlük için büyütülmüştür.", 16, faint);
+    },
+    {
+      label: "Açılan yarığın son alan payı",
+      options: ["%1", "%0,25"],
+      results: [
+        "Tam geçirgen yarık duvar alanının %1’ini kaplayınca toplam enerji iletimi yaklaşık %1,10 olur.",
+        "Yarık alanı %0,25 ile sınırlanınca toplam enerji iletimi yaklaşık %0,35 olur. Kapalı duvarın da küçük bir iletimi vardır.",
+      ],
+      captions: [
+        null,
+        [
+          "Gelen ses enerjisi ve kapalı duvarın binde birlik iletimi değişmez.",
+          "Bu kez tam geçirgen açıklık duvar alanının en çok %0,25’ine ulaşır.",
+          "Yarık alanı %0,25 ile sınırlanınca toplam enerji iletimi yaklaşık %0,35 olur. Kapalı duvarın da küçük bir iletimi vardır.",
+        ],
+      ],
     },
   );
   add(

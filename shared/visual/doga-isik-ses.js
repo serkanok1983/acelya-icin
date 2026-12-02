@@ -19,6 +19,7 @@
     dim,
     deep,
     water,
+    stone,
   } = window.DogaCizim;
   const { add, publish } = book();
   const sinc = (x) => (Math.abs(x) < 1e-5 ? 1 : Math.sin(x) / x);
@@ -168,7 +169,7 @@
       ],
     ],
     (p, t) => {
-      const a = (t * Math.PI) / 2,
+      const a = (t * Math.PI) / (p.choice ? 4 : 2),
         cx = 278,
         cy = 205,
         L = 112,
@@ -189,6 +190,22 @@
       p.dot(576, 190, 49, deep, dim);
       p.glow(576, 190, 41 * Math.abs(Math.cos(a)), sun);
       p.labelPair(575, 286, "%" + fmt(100 * Math.cos(a) ** 2, 0), "Geçen şiddet", sun);
+    },
+    {
+      label: "Çözümleyicinin son açısı",
+      options: ["90°", "45°"],
+      results: [
+        "Dik eksene gelindiğinde ideal çözümleyiciden geçen şiddet sıfıra iner.",
+        "Çözümleyici 45° konumunda durunca alan izdüşümü başlangıcın 1/√2’si, şiddet yarısıdır.",
+      ],
+      captions: [
+        null,
+        [
+          "Gelen elektrik alan yatay doğrultudadır.",
+          "Çözümleyiciyi başlangıçtan 45°’ye kadar döndür. Turuncu ok alan izdüşümünü verir.",
+          "Çözümleyici 45° konumunda durunca alan izdüşümü başlangıcın 1/√2’si, şiddet yarısıdır.",
+        ],
+      ],
     },
   );
   add(
@@ -292,7 +309,7 @@
     ],
     (p, t) => {
       const x = 169,
-        ys = [151, 232],
+        ys = p.choice ? [171, 213] : [151, 232],
         X = 662,
         Y = 196 - 116 * Math.sin(Math.PI * t * 1.5),
         lambda = 17;
@@ -317,6 +334,14 @@
       }
       p.dot(X, Y, 7, white);
       p.text(417, 353, "Bağıl şiddet  " + fmt(I(Y), 2), 22, sun);
+    },
+    {
+      label: "Kaynakların birbirine uzaklığı",
+      options: ["81 çizim birimi", "Daha yakın, 42 birim"],
+      results: [
+        "Daha ayrık kaynakların aydınlık saçakları ekranda daha sık tekrarlanır.",
+        "Kaynaklar yaklaşınca aynı ekran uzaklığında ardışık aydınlık saçakların arası büyür.",
+      ],
     },
   );
   add(
@@ -384,13 +409,13 @@
     (p, t) => {
       const w = 44 - 28 * t;
       p.glow(99, 163, 8, sun);
-      p.glow(99, 225, 8, sky);
+      p.glow(99, p.choice ? 190 : 225, 8, sky);
       p.line(205, 74, 205, 181 - 41 * t, faint, 7);
       p.line(205, 211 + 41 * t, 205, 318, faint, 7);
       p.arrow(235, 197, 307, 197, faint);
       for (const [x, col] of [
         [486, sun],
-        [555, sky],
+        [p.choice ? 516 : 555, sky],
       ]) {
         p.c.save();
         p.c.globalCompositeOperation = "screen";
@@ -407,7 +432,7 @@
         p.c.restore();
       }
       p.trace(
-        (x) => [x, 309 - 65 * (sinc((x - 486) / w) ** 2 + sinc((x - 555) / w) ** 2)],
+        (x) => [x, 309 - 65 * (sinc((x - 486) / w) ** 2 + sinc((x - (p.choice ? 516 : 555)) / w) ** 2)],
         340,
         705,
         sea,
@@ -415,6 +440,22 @@
         180,
       );
       p.text(527, 343, "Birleşik şiddet kesiti", 19, faint);
+    },
+    {
+      label: "İki kaynağın açısal ayrımı",
+      options: ["Daha geniş", "Daha yakın"],
+      captions: [
+        null,
+        [
+          "İki yıldızın açısal aralığı bu kez daha küçüktür.",
+          "Aynı açıklığı büyütürken sağdaki toplam parlaklıkta bir çukurun ortaya çıkıp çıkmadığını izle.",
+          "Yaklaştırılmış iki kaynakta aynı açıklık daha fazla örtüşme verir. İki tepenin ayrılması daha büyük açıklık gerektirir.",
+        ],
+      ],
+      results: [
+        "Açıklık büyüdükçe geniş aralıklı kaynakların iki görüntüsü daha erken ayrışır.",
+        "Yaklaştırılmış iki kaynakta aynı açıklık daha fazla örtüşme verir. İki tepenin ayrılması daha büyük açıklık gerektirir.",
+      ],
     },
   );
   add(
@@ -438,7 +479,7 @@
     (p, t) => {
       const cx = 373,
         cy = 192,
-        f = 91,
+        f = p.choice ? 65 : 91,
         u = 237 - 91 * t,
         v = (f * u) / (u - f),
         x = cx - u,
@@ -459,51 +500,64 @@
       p.text(x, 321, "Cisim", 21, sea);
       p.text(X, 321, "Görüntü", 21, red);
     },
+    {
+      label: "Toplayıcı merceğin odağı",
+      options: ["91 çizim birimi", "65 çizim birimi"],
+      results: [
+        "Daha uzun odaklı bu mercekte görüntü aynı cisim konumunda daha uzakta ve daha büyük oluşur.",
+        "Kısa odaklı mercekte ışınlar daha erken buluşur. Aynı cisim konumunda ters görüntünün boyu küçülür.",
+      ],
+    },
   );
   add(
     "optik-yansima-kirilma",
-    "Suya geçen ışığın yönü",
-    "Havadan suya gelen bir ışınla birlikte ilerle. Hem geliş hem kırılma açısını yüzeyin normalinden ölç.",
+    "Saydam ortama geçen ışığın yönü",
+    "Havadan saydam bir ortama gelen ışınla birlikte ilerle. Hem geliş hem kırılma açısını yüzeyin normalinden ölç.",
     [
       ["Bir normal çiz", "Kesikli doğru yüzeye diktir. Geliş açısı ışın ile bu doğru arasındadır."],
-      [
-        "Sınırda yollar ayrılır",
-        "Bir bölüm yansır. Suya geçen ışın daha yavaş yayıldığı için normale yaklaşır.",
-      ],
+      ["Sınırda yollar ayrılır", "Bir bölüm yansır. İndisi daha yüksek ortama geçen ışın normale yaklaşır."],
       [
         "Açıları karşılaştır",
-        "Geliş açısını artırdığında kırılma açısı da büyür. Suyun kırılma indisi daha büyük olduğu sürece kırılma açısı daha küçüktür.",
+        "Geliş açısını artırdığında kırılma açısı da büyür. Alt ortamın kırılma indisi daha büyük olduğu sürece kırılma açısı daha küçüktür.",
       ],
     ],
     (p, t) => {
       const cx = 395,
         cy = 192,
         a = 0.19 + 0.89 * t,
-        b = Math.asin(Math.sin(a) / 1.33),
+        b = Math.asin(Math.sin(a) / (p.choice ? 1.5 : 1.33)),
         r = 145;
-      p.box(57, cy, 686, 138, water, null, 0);
+      p.box(57, cy, 686, 138, p.choice ? stone : water, null, 0);
       p.line(57, cy, 743, cy, sea, 3);
       p.dash(cx, 48, cx, 331, white);
       p.arrow(cx - r * Math.sin(a), cy - r * Math.cos(a), cx, cy, sun, 4);
       p.arrow(cx, cy, cx + r * Math.sin(a), cy - r * Math.cos(a), faint, 2);
       p.arrow(cx, cy, cx + r * Math.sin(b), cy + r * Math.cos(b), sky, 4);
       p.text(131, 110, "Hava", 23, sun);
-      p.text(130, 270, "Su", 23, sky);
+      p.text(130, 270, p.choice ? "Cam" : "Su", 23, sky);
       p.text(590, 285, fmt((b * 360) / tau, 0) + "°", 22, white);
+    },
+    {
+      label: "Alt saydam ortamın kırılma indisi",
+      options: ["Su, 1,33", "Cam modeli, 1,50"],
+      results: [
+        "Havadan suya giren ışın normale yaklaşır.",
+        "İndisi 1,50 olan cam modelinde aynı geliş açısında kırılma açısı sudakinden daha küçüktür.",
+      ],
     },
   );
   add(
     "renk-teorisi",
     "Işıklar üst üste düşerken",
-    "Ekrana kırmızı, yeşil ve mavi üç ışık gönder. Renklerin toplandığı bölgeler kaynaklara yaklaşırken büyür.",
+    "Ekranda seçtiğin renklerdeki ışıkları çakıştır. Renklerin toplandığı bölgeler kaynaklara yaklaşırken büyür.",
     [
-      ["Üç ayrı demet", "Koyu ekrandaki her kaynak yalnız bir renk kanalı taşır."],
+      ["Ayrı demetler", "Koyu ekrandaki her kaynak yalnız bir renk kanalı taşır."],
       [
         "İkişerli kesişim",
         "Kırmızı ve yeşil kanallar birlikte sarı, yeşil ve mavi birlikte camgöbeği, kırmızı ve mavi birlikte macenta oluşturur.",
       ],
       [
-        "Beyaz merkez",
+        "Merkezin rengini bul",
         "Üç kanal eşit ve tam etkin olduğunda ortak bölge beyaza yaklaşır. Bu sahne ışığın toplamsal renk modelidir.",
       ],
     ],
@@ -513,10 +567,27 @@
       p.c.globalCompositeOperation = "lighter";
       for (const [i, col] of ["#f00000", "#00e700", "#0000ff"].entries()) {
         const a = (tau * i) / 3 - Math.PI / 2;
+        if (p.choice && i === 2) continue;
         p.dot(400 + d * Math.cos(a), 203 + d * Math.sin(a), 83, col);
       }
       p.c.restore();
-      p.text(400, 351, "RGB ışık karışımı", 21, faint);
+      p.text(400, 351, p.choice ? "Kırmızı + yeşil" : "RGB ışık karışımı", 21, faint);
+    },
+    {
+      label: "Etkin ışıklar",
+      options: ["Kırmızı, yeşil, mavi", "Kırmızı ve yeşil"],
+      results: [
+        "Üç ışığın ortak aydınlattığı bölge beyaza yaklaşır.",
+        "Mavi kaynak kapalıyken kırmızı ve yeşilin çakıştığı yerde sarı oluşur.",
+      ],
+      captions: [
+        null,
+        [
+          "İki etkin kaynağın başlangıç lekelerini bul. Üçüncü kaynak kapalıdır.",
+          "Işık lekeleri yaklaşırken kırmızıyla yeşilin kesişim alanını izle.",
+          "Mavi kaynak kapalıyken kırmızı ve yeşilin çakıştığı yerde sarı oluşur.",
+        ],
+      ],
     },
   );
   add(
@@ -540,15 +611,31 @@
       p.ellipse(132, 196, r * 0.35, r, deep, sky);
       p.ellipse(662, 196, r * 0.35, r, null, sky);
       p.trace(
-        (u) => [132 + 530 * u + Math.cos(tau * 5 * u) * r * 0.35, 196 + r * Math.sin(tau * 5 * u)],
+        (u) => [
+          132 + 530 * u + Math.cos(tau * (p.choice ? 1 : 5) * u) * r * 0.35,
+          196 + r * Math.sin(tau * (p.choice ? 1 : 5) * u),
+        ],
         0,
         1,
         sea,
         3,
         240,
       );
-      p.dot(132 + 530 * t + Math.cos(tau * 5 * t) * r * 0.35, 196 + r * Math.sin(tau * 5 * t), 7, sun);
+      p.dot(
+        132 + 530 * t + Math.cos(tau * (p.choice ? 1 : 5) * t) * r * 0.35,
+        196 + r * Math.sin(tau * (p.choice ? 1 : 5) * t),
+        7,
+        sun,
+      );
       p.text(401, 318, "Tüp boyunca yol  ·  Çevresinde dolanma", 21, faint);
+    },
+    {
+      label: "Tüp çevresindeki dolanım",
+      options: ["Beş tam tur", "Bir tam tur"],
+      results: [
+        "Aynı uçlar arasındaki yol tüp çevresine beş kez dolanır.",
+        "Bir tur seçildiğinde yol aynı iki ucu bağlar ama çevreyi yalnız bir kez dolaşır. Tüp daraldıkça bu ayrım uzaktan güç görülür.",
+      ],
     },
   );
   publish();

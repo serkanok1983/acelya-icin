@@ -12,6 +12,16 @@
     blue: "#82b6ed",
   });
   const clamp = (v) => Math.max(0, Math.min(1, v));
+  const rates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  const rateKey = "acelya-gorsel-oynatma-hizi";
+  function preferredRate() {
+    try {
+      const saved = Number(localStorage.getItem(rateKey));
+      return rates.includes(saved) ? saved : 1;
+    } catch {
+      return 1;
+    }
+  }
   function graphics(ctx) {
     function finish(fill, stroke, width) {
       if (fill) {
@@ -90,6 +100,7 @@
       <div class="jacket"><div class="window"><div class="frame"><canvas role="img"></canvas></div></div>
       <div class="transport"><button type="button" class="play"><span class="symbol" aria-hidden="true"></span><span class="verb"></span></button>
       <input type="range" class="time" min="0" max="1000" step="1" value="0" aria-label="Anlatımın ilerleyişi">
+      <label class="rate">Hız <select aria-label="Oynatma hızı"></select></label>
       <button class="zoom" type="button" aria-pressed="false">Büyüt</button></div></div>
       <div class="scenarios"></div><div class="chapters" role="group" aria-label="Anlatım adımları"></div>
       <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div>`;
@@ -113,6 +124,20 @@
       chapter = -1,
       visible = false,
       hasStarted = false;
+    const speed = find(".rate select");
+    let rate = preferredRate();
+    for (const value of rates) {
+      speed.add(new Option(value.toLocaleString("tr-TR") + "×", String(value)));
+    }
+    speed.value = String(rate);
+    speed.addEventListener("change", () => {
+      rate = Number(speed.value);
+      try {
+        localStorage.setItem(rateKey, speed.value);
+      } catch {
+        /* Bu derste tercih kullanılmaya devam eder. */
+      }
+    });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const length = scene.duration || 18000;
     const stepButtons = scene.steps.map((s, i) => {
@@ -133,6 +158,7 @@
         legend = document.createElement("legend");
       legend.textContent = scene.choices.label;
       field.append(legend);
+      let resultList;
       scene.choices.options.forEach((name, i) => {
         const label = document.createElement("label"),
           radio = document.createElement("input");
@@ -141,12 +167,38 @@
         radio.checked = i === 0;
         radio.addEventListener("change", () => {
           g.choice = i;
+          updateCaption();
+          if (resultList)
+            [...resultList.children].forEach((row, j) => {
+              row.classList.toggle("selected", j === i);
+              row.setAttribute("aria-current", String(j === i));
+            });
           paint();
         });
         label.append(radio, document.createTextNode(name));
         field.append(label);
       });
       find(".scenarios").append(field);
+      if (scene.choices.results) {
+        const details = document.createElement("details");
+        details.className = "comparison";
+        const summary = document.createElement("summary");
+        summary.textContent = "Sonuçları karşılaştır";
+        resultList = document.createElement("dl");
+        scene.choices.options.forEach((name, i) => {
+          const row = document.createElement("div");
+          const term = document.createElement("dt");
+          const result = document.createElement("dd");
+          term.textContent = name;
+          result.textContent = scene.choices.results[i];
+          row.classList.toggle("selected", i === 0);
+          row.setAttribute("aria-current", String(i === 0));
+          row.append(term, result);
+          resultList.append(row);
+        });
+        details.append(summary, resultList);
+        find(".scenarios").append(details);
+      }
     }
     function paint() {
       const width = surface.getBoundingClientRect().width;
@@ -168,6 +220,17 @@
         ctx.restore();
       }
     }
+    function updateCaption() {
+      const step = scene.steps[chapter];
+      const text = scene.choices?.captions?.[g.choice]?.[chapter] || step.text;
+      find(".caption p").textContent = text;
+      const condition = scene.choices?.options[g.choice];
+      const outcome = chapter === scene.steps.length - 1 && scene.choices?.results?.[g.choice];
+      surface.setAttribute(
+        "aria-label",
+        [scene.title, condition, step.title, text, outcome].filter(Boolean).join(". "),
+      );
+    }
     function seek(value) {
       position = clamp(value);
       rail.value = Math.round(position * 1000);
@@ -175,9 +238,7 @@
       if (chapter !== index) {
         chapter = index;
         stepButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
-        const s = scene.steps[index];
-        find(".caption p").textContent = s.text;
-        surface.setAttribute("aria-label", scene.title + ". " + s.title + ". " + s.text);
+        updateCaption();
       }
       rail.setAttribute("aria-valuetext", scene.steps[index].title + " · %" + Math.round(position * 100));
       rail.style.setProperty("--progress", position * 100 + "%");
@@ -203,7 +264,7 @@
       }
       const elapsed = last ? Math.min(100, now - last) : 0;
       last = now;
-      seek(position + elapsed / length);
+      seek(position + (elapsed * rate) / length);
       if (position >= 1) {
         stop();
         return;

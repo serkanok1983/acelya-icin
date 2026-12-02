@@ -191,10 +191,27 @@
       door(g, 572, 269, 113);
       let p = g.phase(t, 0.1, 0.85);
       drawKey(g, 169 + 182 * p, 142, 1.15, clay);
-      drawKey(g, 182 + 180 * p, 222, 1.05, brass);
-      cap(g, "İki anahtar  •  tek kapı");
+      if (!g.choice) drawKey(g, 182 + 180 * p, 222, 1.05, brass);
+      if (g.choice) label(g, 399, 260, "Tek anahtar");
+      else cap(g, "İki anahtar  •  tek kapı");
     },
   );
+  scenes["analitik-felsefe"].choices = {
+    label: "Kilidi açan anahtarlar",
+    options: ["İki anahtar", "Yalnız paslı anahtar"],
+    results: [
+      "İki anahtar da kilidi açtığında “tek” koşulu bozulur.",
+      "Kapıyı yalnız paslı anahtar açıyorsa varlık, biriciklik ve paslı olma koşulları birlikte sağlanır.",
+    ],
+    captions: [
+      null,
+      [
+        "Paslı anahtar kapıya ilerler.",
+        "İkinci anahtar bu kilidin anahtarları arasında yer almaz.",
+        "Kapıyı yalnız paslı anahtar açıyorsa varlık, biriciklik ve paslı olma koşulları birlikte sağlanır.",
+      ],
+    ],
+  };
   add(
     "aristoteles-felsefesi",
     "Bir kemer için dört niçin",
@@ -213,14 +230,43 @@
         let a = Math.PI + (i * Math.PI) / 13,
           b = a + Math.PI / 13,
           p = g.phase(t, i * 0.031, 0.27 + i * 0.031);
+        if (g.choice) {
+          g.rect(
+            107 + (i % 5) * 32,
+            227 - Math.floor(i / 5) * 19 - 51 * (1 - p),
+            29,
+            18,
+            i === 6 ? brass : stone,
+            black,
+            2,
+          );
+          continue;
+        }
         const xy = (z, r) => [400 + r * Math.cos(z), 253 + r * Math.sin(z) - 58 * (1 - p)];
         g.path([xy(a, 105), xy(a, 145), xy(b, 145), xy(b, 105)], black, 2, i === 6 ? brass : stone, true);
       }
-      g.line(180, 109, 620, 109, ivory, 4);
-      person(g, 170 + 462 * g.phase(t, 0.45, 0.98), 106, clay, 0.6);
-      cap(g, "Taş  •  kemer  •  usta  •  geçiş");
+      if (!g.choice) g.line(180, 109, 620, 109, ivory, 4);
+      person(g, 170 + (g.choice ? 22 : 462) * g.phase(t, 0.45, 0.98), 106, clay, 0.6);
+      if (g.choice) cap(g, "Aynı taşlar kıyıda kaldı.");
+      else cap(g, "Taş  •  kemer  •  usta  •  geçiş");
     },
   );
+  scenes["aristoteles-felsefesi"].choices = {
+    label: "Taşların yerleşimi",
+    options: ["Kemer örülüyor", "Kıyıda istifleniyor"],
+    results: [
+      "Kemer biçiminde birleşen taşlar geçişe elverişli bir yapı oluşturur.",
+      "Malzemenin aynı kalması köprünün biçimini ve geçiş işlevini korumaya yetmiyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Her iki düzende de aynı on üç taş var.",
+        "Taşları kıyıda üst üste koyunca suyun üzerinden geçen yay oluşmuyor.",
+        "Malzemenin aynı kalması köprünün biçimini ve geçiş işlevini korumaya yetmiyor.",
+      ],
+    ],
+  };
   add(
     "alman-idealizmi",
     "Karşılıklı söz hakkı",
@@ -282,9 +328,31 @@
       );
       g.circle(xa, y - 163 * e, 7, brass);
       g.circle(xa, y + 5, 6, g.colors.teal);
+      const measuredX = g.choice ? 310 : 660;
+      const measuredY = g.choice ? 198 : 120;
+      if (t > 0.22) {
+        g.circle(measuredX, measuredY, 12 + 4 * (1 - t), null, ivory, 3);
+        label(g, measuredX, measuredY - 22, "Ölçüm");
+      }
       cap(g, "Aynı gözlem dizisi  →  ayrılan öngörüler");
     },
   );
+  scenes["bilim-felsefesi"].choices = {
+    label: "Yeni ölçümün yeri",
+    options: ["Ayrılan iz üzerinde", "Ortak iz üzerinde"],
+    results: [
+      "Son geçitte yapılan ölçüm yükselen ve yatay öngörüleri ayırt edebilir.",
+      "Erken geçitteki ölçüm iki adayla da uyumludur. Aynı ölçüm hassasiyeti, başka geçitte daha ayırt edici olabilir.",
+    ],
+    captions: [
+      null,
+      [
+        "İlk üç geçitte iki aday aynı sonucu öngörür.",
+        "Beyaz ölçüm halkasını öngörülerin çakıştığı erken geçide yerleştir.",
+        "Erken geçitteki ölçüm iki adayla da uyumludur. Aynı ölçüm hassasiyeti, başka geçitte daha ayırt edici olabilir.",
+      ],
+    ],
+  };
   add(
     "dusunurler-dizini",
     "Nedensellik sorusuna iki iz",
@@ -304,12 +372,28 @@
         g.text(x + 84, 135 + i * 8, ["Nedensellik", "Hume", "Çarpışma"][i], 20, black, "center");
       }
       let p = g.phase(t, 0, 0.52),
-        q = g.phase(t, 0.52, 1);
+        q = g.choice ? g.phase(t, 0.08, 0.56) : g.phase(t, 0.52, 1);
       g.circle(154 + 200 * p, 242, 20, ivory);
       g.circle(394 + 193 * q, 242, 20, clay);
       cap(g, "Konu → düşünür → örnek");
     },
   );
+  scenes["dusunurler-dizini"].choices = {
+    label: "İkinci topun hareketi",
+    options: ["Temastan sonra", "Temastan önce"],
+    results: [
+      "İkinci topun temastan sonra hareket etmesi çarpışma yorumuyla uyumludur.",
+      "Bu kayıtta ilk hareketi çarpışmaya bağlamak olayların sırasıyla uyuşmaz.",
+    ],
+    captions: [
+      null,
+      [
+        "İki topun hareket başlangıçlarını izle.",
+        "İkinci top, birinci top ona ulaşmadan hareketlenir. Aralarında boşluk kalır.",
+        "Bu kayıtta ilk hareketi çarpışmaya bağlamak olayların sırasıyla uyuşmaz.",
+      ],
+    ],
+  };
   add(
     "empirist-felsefe",
     "Çekmece yarın da açılır mı?",
@@ -381,8 +465,8 @@
     ],
     (g, t) => {
       beam(g, 400, 141);
-      const left = 141 + 17 * t,
-        right = 141 - 17 * t;
+      const left = 141 + (g.choice ? -7 : 17) * t,
+        right = 141 - (g.choice ? -7 : 17) * t;
       g.line(225, left, 575, right, brass, 5);
       for (const [x, y] of [
         [225, left],
@@ -411,12 +495,29 @@
         );
       }
       tags(g, 150, left + 69, Math.round(25 * t), g.colors.teal);
-      tags(g, 500, right + 69, Math.round(12 * t), clay);
+      tags(g, 500, right + 69, Math.round((g.choice ? 27 : 12) * t), clay);
       label(g, 221, 281, "+250");
-      label(g, 571, 281, "−120");
-      cap(g, "Her pul 10 birim  •  net +130");
+      label(g, 571, 281, g.choice ? "−270" : "−120");
+      if (g.choice) cap(g, "Her pul 10 birim  •  net −20");
+      else cap(g, "Her pul 10 birim  •  net +130");
     },
   );
+  scenes["etik-ve-ahlak-felsefesi"].choices = {
+    label: "Kayıp yaşayan 30 kişinin kaybı",
+    options: ["Kişi başı 4 birim", "Kişi başı 9 birim"],
+    results: [
+      "250 birim kazançtan 120 birim kayıp çıkarılınca toplam +130’dur.",
+      "Yeni dağılımda 250 − 270 = −20 olur. Aynı sayıda kişi kazanıp kaybetse bile toplamın işareti değişebilir.",
+    ],
+    captions: [
+      null,
+      [
+        "Kazanç tarafı iki koşulda da 250 birimdir.",
+        "Diğer kefeye 30 × 9 = 270 birim kayıp yüklenir.",
+        "Yeni dağılımda 250 − 270 = −20 olur. Aynı sayıda kişi kazanıp kaybetse bile toplamın işareti değişebilir.",
+      ],
+    ],
+  };
   add(
     "felsefenin-dogasi",
     "Islak sokağın iki nedeni",
@@ -498,13 +599,30 @@
     ],
     (g, t) => {
       door(g, 399, 263, 85);
-      person(g, 171 + 33 * t, 255, clay, 1.3);
-      person(g, 626 - 145 * t, 255, stone, 1.3);
+      person(g, 171 + (g.choice ? 181 : 33) * t, 255, clay, 1.3);
+      person(g, 626 - (g.choice ? 18 : 145) * t, 255, stone, 1.3);
       hour(g, 171, 137, Math.PI * 0.7);
       hour(g, 625, 137, Math.PI * 1.2);
-      cap(g, "Çalışma saati  •  açık atölye  •  serbest saat");
+      if (g.choice) label(g, 399, 119, "Akşam açık");
+      else cap(g, "Çalışma saati  •  açık atölye  •  serbest saat");
     },
   );
+  scenes["fenomenoloji-ve-varolusculuk"].choices = {
+    label: "Atölyenin açık olduğu saat",
+    options: ["Gündüz", "Akşam vardiyasından sonra"],
+    results: [
+      "Gündüz açık atölyeye çalışma saati çakışan üye ulaşamıyor.",
+      "Saat değişikliği erişim imkânını üyeler arasında değiştirir. Davetiye ikisinde de aynıdır.",
+    ],
+    captions: [
+      null,
+      [
+        "İki üyenin vardiyaları farklı. Kapının akşam açıldığını varsay.",
+        "Gündüz çalışan üye vardiya bittiğinde açık kapıya yürür. Akşam çalışan üye işine yetişir.",
+        "Saat değişikliği erişim imkânını üyeler arasında değiştirir. Davetiye ikisinde de aynıdır.",
+      ],
+    ],
+  };
   add(
     "helenistik-felsefe",
     "Ufukta bir yelken",
@@ -520,6 +638,11 @@
     (g, t) => {
       wave(g, t);
       ship(g, 254 + 164 * t, 231);
+      if (g.choice) {
+        const x = 254 + 164 * t;
+        for (let j = 0; j < 2; j++) g.circle(x - 12 + j * 22, 238, 4 + 3 * t, null, ivory, 2);
+        label(g, 400, 97, "Kayıt işareti   ○ ○");
+      }
       g.line(620, 110, 620, 267, ivory, 3);
       g.path(
         [
@@ -535,6 +658,22 @@
       cap(g, "Görünen yelken  •  beklenen geminin kimliği?");
     },
   );
+  scenes["helenistik-felsefe"].choices = {
+    label: "Gövde üzerindeki ayırt edici iz",
+    options: ["Yalnız yelken", "Kayıttaki çift halka"],
+    results: [
+      "Yalnızca yelken görülünce beklenen geminin kimliği açık kalır.",
+      "Kayıtla eşleşen işaret geminin kimliği için ek kanıttır. Aynı işareti başka gemilerin taşıyıp taşımadığı da önemlidir.",
+    ],
+    captions: [
+      null,
+      [
+        "Kayıtta beklenen geminin gövdesinde iki halka bulunduğu yazılı.",
+        "Gemi yaklaştıkça bordadaki iki halka görünür hâle gelir.",
+        "Kayıtla eşleşen işaret geminin kimliği için ek kanıttır. Aynı işareti başka gemilerin taşıyıp taşımadığı da önemlidir.",
+      ],
+    ],
+  };
   add(
     "hukuk-felsefesi",
     "Eşit pul, farklı dönüşüm",
@@ -555,7 +694,7 @@
         let x = 230 + i * 340;
         person(g, x, 159, i ? clay : stone, 1.3);
         for (let j = 0; j < 4; j++) g.circle(x - 39 + j * 25, 192, 9, brass);
-        let n = i ? 2 : 4;
+        let n = i && !g.choice ? 2 : 4;
         for (let j = 0; j < n; j++)
           g.rect(
             x - 52 + j * 29,
@@ -567,9 +706,26 @@
             1,
           );
       }
-      cap(g, "Dört pul → dört geçiş      Dört pul → iki geçiş");
+      if (g.choice) cap(g, "Her iki kişi için dört geçiş");
+      else cap(g, "Dört pul → dört geçiş      Dört pul → iki geçiş");
     },
   );
+  scenes["hukuk-felsefesi"].choices = {
+    label: "İkinci kişinin geçiş bedeli",
+    options: ["İki pul", "Bir pul"],
+    results: [
+      "Dörder pul ilk kişiye dört, ikinciye iki geçiş sağlar.",
+      "Bedeller eşitlenince aynı dört pul her iki kişi için dört geçiş sağlar.",
+    ],
+    captions: [
+      null,
+      [
+        "Her ikisinin de dört pulu var.",
+        "İkinci kişinin de bir pula geçebildiğini varsay. Geçiş fişlerini tek tek say.",
+        "Bedeller eşitlenince aynı dört pul her iki kişi için dört geçiş sağlar.",
+      ],
+    ],
+  };
   add(
     "kant-felsefesi",
     "Sözün dayandığı güven",
@@ -615,7 +771,7 @@
         true,
       );
       person(g, 399, 221, stone, 1.5);
-      g.circle(642, 175, 30, null, ivory, 3);
+      g.circle(642, 175, 30, g.choice ? brass : null, ivory, 3);
       g.rect(629, 205, 26, 13, stone);
       [227, 474].forEach((x) =>
         g.path(
@@ -630,11 +786,28 @@
           2,
         ),
       );
-      let x = 642 - 483 * t;
+      let x = 642 - (g.choice ? 35 : 483) * t;
       g.circle(x, 251, 8, clay);
+      if (g.choice) label(g, 531, 272, "Başka bir neden?");
       cap(g, "Alarm  →  bekçi  →  ışık");
     },
   );
+  scenes["mantik-ve-argumantasyon"].choices = {
+    label: "Son gözlem",
+    options: ["Işık sönük", "Işık yanıyor"],
+    results: [
+      "Sönük ışıktan iki koşullu öncül yoluyla alarmın çalmadığı çıkar.",
+      "Yalnız yanan ışıktan alarmın çaldığı çıkarılamaz. Geriye giden çıkarım zinciri ilk adımda durur.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı iki öncül geçerli olsun.",
+        "Işık yandığında başka olası nedenleri dışlayabiliyor musun?",
+        "Yalnız yanan ışıktan alarmın çaldığı çıkarılamaz. Geriye giden çıkarım zinciri ilk adımda durur.",
+      ],
+    ],
+  };
   add(
     "on-dokuzuncu-yuzyil-felsefesi",
     "Sergi kapısında itiraz",
@@ -648,6 +821,10 @@
       ],
     ],
     (g, t) => {
+      if (g.choice) {
+        door(g, 400, 253, 234);
+        label(g, 400, 106, "Çıkış");
+      }
       g.rect(310, 98, 180, 126, "#9e765b", brass, 5);
       g.path(
         [
@@ -664,10 +841,27 @@
       );
       g.circle(450, 126, 13, ivory);
       for (let i = 0; i < 5; i++) person(g, 190 + i * 101, 291 - (i % 2) * 4, i % 2 ? clay : stone, 1);
-      g.line(137, 245, 137 + 520 * t, 245, brass, 2);
-      cap(g, "Seyircinin beğenisi  •  başkasına zarar iddiası");
+      g.line(137, 245, 137 + (g.choice ? 182 : 520) * t, 245, brass, 2);
+      if (g.choice) cap(g, "Ortak geçitte yerleştirme");
+      else cap(g, "Seyircinin beğenisi  •  başkasına zarar iddiası");
     },
   );
+  scenes["on-dokuzuncu-yuzyil-felsefesi"].choices = {
+    label: "Sergi hakkındaki itiraz",
+    options: ["Eseri beğenmediler", "Çıkış kapandı"],
+    results: [
+      "Beğenmeyen üyelerin kaydı tek başına başkasına verilen bir zararı göstermez.",
+      "Geçişin engellenmesi beğeni dışında gözlenebilir ayrı bir itiraz gerekçesidir.",
+    ],
+    captions: [
+      null,
+      [
+        "Tablo ortak geçidin önüne konulmuş olsun.",
+        "Seyircilerin yönelmesi gereken çıkış yolu resim tarafından kapatılmış.",
+        "Geçişin engellenmesi beğeni dışında gözlenebilir ayrı bir itiraz gerekçesidir.",
+      ],
+    ],
+  };
   add(
     "orta-cag-ve-islam-felsefesi",
     "Pamuk ve ateş örneği",
@@ -684,7 +878,12 @@
       let p = g.phase(t, 0.1, 0.75);
       for (let i = 0; i < 8; i++) {
         let a = i * 2.4;
-        g.circle(244 + 164 * p + 17 * Math.cos(a), 165 + 12 * Math.sin(a), 17, t > 0.72 ? "#6e645b" : ivory);
+        g.circle(
+          244 + (g.choice ? 12 : 164) * p + 17 * Math.cos(a),
+          165 + 12 * Math.sin(a),
+          17,
+          t > 0.72 && !g.choice ? "#6e645b" : ivory,
+        );
       }
       for (let j = 0; j < 3; j++)
         g.path(
@@ -701,6 +900,22 @@
       cap(g, "Kaydedilen olay  →  yorumlanan bağ");
     },
   );
+  scenes["orta-cag-ve-islam-felsefesi"].choices = {
+    label: "İki olay arasındaki uzaklık",
+    options: ["Pamuk yaklaşıyor", "Arada mesafe kalıyor"],
+    results: [
+      "Temaslı düşünce örneğinde pamuğun kararması kayda girer.",
+      "İkinci kayıtta kararma gözlenmedi. Karşılaştırma, gözlenen olay sırası ile zorunluluk savının ayrı olduğunu gösterir.",
+    ],
+    captions: [
+      null,
+      [
+        "Bu temsilde pamuk ilk yerinde kalıyor.",
+        "Ateş görünürken pamuk onun yanına taşınmıyor. Son görünümde rengini kontrol et.",
+        "İkinci kayıtta kararma gözlenmedi. Karşılaştırma, gözlenen olay sırası ile zorunluluk savının ayrı olduğunu gösterir.",
+      ],
+    ],
+  };
   function streets(g) {
     for (let y of [133, 206, 267]) g.line(110, y, 686, y, "#536e76", 9);
     for (let x of [180, 350, 535, 652]) g.line(x, 102, x, 282, "#536e76", 9);
@@ -818,14 +1033,35 @@
     ],
     (g, t) => {
       g.rect(246, 224, 263 * (1 - 0.8 * t), 29, "#926249", ivory);
-      for (let i = 0; i < 21; i++) {
-        let p = g.phase(t, i * 0.018, 0.5 + i * 0.018);
-        g.circle(279 + i * 9, 260 - p * (i % 4) * 2, 1 + 4 * p, stone);
-        if (p) g.circle(288 + i * 8 + 14 * Math.sin(i), 219 - p * (48 + i * 3), 2 + 5 * p, "#879193");
-      }
-      cap(g, "Tek parça  →  dağılmış izler");
+      if (g.choice) {
+        g.rect(234, 212, 286, 48, null, brass, 3);
+        label(g, 386, 161, "Gözlenen alan");
+      } else
+        for (let i = 0; i < 21; i++) {
+          let p = g.phase(t, i * 0.018, 0.5 + i * 0.018);
+          g.circle(279 + i * 9, 260 - p * (i % 4) * 2, 1 + 4 * p, stone);
+          if (p) g.circle(288 + i * 8 + 14 * Math.sin(i), 219 - p * (48 + i * 3), 2 + 5 * p, "#879193");
+        }
+      if (g.choice) cap(g, "Yalnız gövdenin bulunduğu alan gözleniyor.");
+      else cap(g, "Tek parça  →  dağılmış izler");
     },
   );
+  scenes["sokrates-oncesi-felsefe"].choices = {
+    label: "Gözlem alanı",
+    options: ["Gövde ve çevresi", "Yalnız gövde"],
+    results: [
+      "Geniş alanda ilk gövdenin çevresindeki dağılmış izler de görülür.",
+      "Dar alanda bir iz görememek, izlerin çevrede de bulunmadığını kanıtlamaz.",
+    ],
+    captions: [
+      null,
+      [
+        "Dar gözlem alanını odun gövdesinin çevresine yerleştir.",
+        "Gövde küçülürken çevreye dağılan izler bu alanın dışında kalıyor.",
+        "Dar alanda bir iz görememek, izlerin çevrede de bulunmadığını kanıtlamaz.",
+      ],
+    ],
+  };
   add(
     "yapisalcilik-ve-sonrasi",
     "Katılımcı adı kime mikrofon verir?",
@@ -845,12 +1081,29 @@
         label(g, x, 285, "Katılımcı");
         chair(g, x + 47, 222);
       }
-      let x = 204 + 194 * g.phase(t, 0.25, 0.8);
+      let x = 204 + (g.choice ? 388 : 194) * g.phase(t, 0.25, 0.8);
       g.line(x, 146, x, 182, brass, 4);
       g.circle(x, 143, 9, brass);
-      cap(g, "Aynı ad  •  sınırlı söz sırası");
+      if (g.choice) cap(g, "Aynı ad  •  üç kişiye söz");
+      else cap(g, "Aynı ad  •  sınırlı söz sırası");
     },
   );
+  scenes["yapisalcilik-ve-sonrasi"].choices = {
+    label: "Mikrofon sırası",
+    options: ["İki kişiye veriliyor", "Üç kişi de konuşuyor"],
+    results: [
+      "Üçü de katılımcı sayıldığı hâlde mikrofon yalnız iki kişiye ulaşır.",
+      "Yönetmelikteki adlar sabitken söz sırasındaki yeni kural fiilî katılımı değiştiriyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Üç üyeye de aynı ad ve birer sandalye verilir.",
+        "Yeni kural mikrofonu üçüncü üyeye de geçiriyor.",
+        "Yönetmelikteki adlar sabitken söz sırasındaki yeni kural fiilî katılımı değiştiriyor.",
+      ],
+    ],
+  };
   add(
     "din-felsefesi-ve-kelam",
     "Tek kanıt iki varsayımı nasıl etkiler?",
@@ -869,7 +1122,7 @@
     (g, t) => {
       const choose = g.phase(t, 0.15, 0.57),
         merge = g.phase(t, 0.54, 0.96);
-      [2, 6].forEach((n, i) => {
+      [2, g.choice ? 2 : 6].forEach((n, i) => {
         let x = 218 + i * 359;
         g.rect(x - 103, 117, 206, 119, null, stone, 3);
         for (let k = 0; k < 10; k++) {
@@ -889,9 +1142,32 @@
         }
         label(g, x, 96, i ? "İkinci varsayım" : "Birinci varsayım");
       });
-      cap(g, merge > 0.5 ? "E koşulunda kalan sekiz taş: 2 ve 6" : "E ile uyumlu taşları kutularında bul.");
+      cap(
+        g,
+        merge > 0.5 && g.choice
+          ? "E koşulunda dört taş: 2 ve 2"
+          : merge > 0.5
+            ? "E koşulunda kalan sekiz taş: 2 ve 6"
+            : "E ile uyumlu taşları kutularında bul.",
+      );
     },
   );
+  scenes["din-felsefesi-ve-kelam"].choices = {
+    label: "Gözleme uyan ikinci kutudaki taş",
+    options: ["10 taşın 6’sı", "10 taşın 2’si"],
+    results: [
+      "Eşit öncül ağırlıkla sekiz uyumlu taşın altısı ikinci kutudan gelir.",
+      "Eşit başlangıçta kalan dört taşın ikisi her kutudan gelir. Bu gözlem artık iki varsayımı ayırmaz.",
+    ],
+    captions: [
+      null,
+      [
+        "İki varsayıma yine eşit başlangıç ağırlığı ver.",
+        "İkinci kutudaki uyumlu taş sayısını ikiye indir. Birinci kutuda da iki uyumlu taş var.",
+        "Eşit başlangıçta kalan dört taşın ikisi her kutudan gelir. Bu gözlem artık iki varsayımı ayırmaz.",
+      ],
+    ],
+  };
   add(
     "karsilastirmali-dinler-tarihi",
     "Ay ayı mevsim çizgisinde kayar",
@@ -910,10 +1186,35 @@
         g.circle(402 + 103 * Math.cos(a), 180 + 103 * Math.sin(a), 4, stone);
       }
       ring(g, 402, 180, 85, t, brass);
-      ring(g, 402, 180, 64, (t * 354.367) / 365.242, g.colors.teal);
+      ring(
+        g,
+        402,
+        180,
+        64,
+        t * (g.choice ? 1 - (3 * (365.242 - 354.367)) / 365.242 : 354.367 / 365.242),
+        g.colors.teal,
+      );
+      if (g.choice) label(g, 625, 179, "3 yıllık kayma");
       g.circle(402, 180, 23, ivory);
-      cap(g, "Güneş yılı 365,24 gün  •  on iki ay ayı 354,37 gün");
+      if (g.choice) cap(g, "Üç yılda biriken fark tek çemberde");
+      else cap(g, "Güneş yılı 365,24 gün  •  on iki ay ayı 354,37 gün");
     },
   );
+  scenes["karsilastirmali-dinler-tarihi"].choices = {
+    label: "Karşılaştırma dönemi",
+    options: ["Bir yıl", "Üç yıl"],
+    results: [
+      "On iki ay ayı bir güneş yılından yaklaşık 10,88 gün kısa sürer.",
+      "Üç ay yılı sonunda birikmiş fark yaklaşık 32,63 gündür. Uygulamadaki ay başlangıçları ayrı kayda bağlıdır.",
+    ],
+    captions: [
+      null,
+      [
+        "Aynı başlangıç tarihinden üç güneş ve üç ay yılı say.",
+        "Her on iki aylık devirde güneş yılı ile yaklaşık 10,88 günlük bir fark birikiyor.",
+        "Üç ay yılı sonunda birikmiş fark yaklaşık 32,63 gündür. Uygulamadaki ay başlangıçları ayrı kayda bağlıdır.",
+      ],
+    ],
+  };
   window.AcelyaScenes.register(scenes);
 })();

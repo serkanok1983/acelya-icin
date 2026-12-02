@@ -244,7 +244,7 @@
   scene(
     "film-kuramlari",
     "Bakışın arkasına hangi plan gelir?",
-    "Görevli kapıya bakıyor. Saat ve peron planlarını seyircinin bildikleri açısından oku.",
+    "Görevli kapıya bakıyor. Ardından gelen planı değiştirerek bakışın nasıl anlam kazandığını incele.",
     [
       ["Bakış", "İlk planda görevlinin bakış yönünü görebilirsin. Beklemesinin nedeni henüz açık değildir."],
       ["Nesne", "İkinci plan saati gösterir. İki planı bağlamak, seyircinin yaptığı bir çıkarımdır."],
@@ -264,11 +264,38 @@
         if (!i) {
           door(g, 470, 74, 108, 204);
           actor(g, 287, 296, 2.3, g.colors.teal, 1, 0.4 * t);
+        } else if (g.choice) {
+          g.rect(310, 76, 177, 77, "#996947", "#d1ad75", 4);
+          g.rect(292, 193, 207, 22, "#b07c52", "#e3be89", 3);
+          for (const x of [309, 472]) g.line(x, 151, x, 296, "#ae835c", 10);
         } else clock(g, 400, 178, 106);
       }
-      film(g, ["Görevlinin bakışı", "Saatin yakın planı", "Peronda kalanlar ve gidenler"][i]);
+      film(
+        g,
+        [
+          "Görevlinin bakışı",
+          g.choice ? "Boş sandalyenin yakın planı" : "Saatin yakın planı",
+          "Peronda kalanlar ve gidenler",
+        ][i],
+      );
     },
   );
+  scenes["film-kuramlari"].choices = {
+    label: "Bakışı izleyen plan",
+    options: ["Saat", "Boş sandalye"],
+    results: [
+      "Bakıştan sonra gelen saat, görevlinin zamanı kolladığı yorumuna dayanak verir.",
+      "Aynı bakış şimdi beklenen bir kişiyi düşündürüyor. Peron görüntüsü, kimin beklendiğini doğrulamıyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Görevli kapıya doğru bakıyor. İlk planda bir bekleme nedeni görünmüyor.",
+        "Bakışı izleyen yakın planda boş bir sandalye var. Sandalyeye kim oturabilirdi?",
+        "Aynı bakış şimdi beklenen bir kişiyi düşündürüyor. Peron görüntüsü, kimin beklendiğini doğrulamıyor.",
+      ],
+    ],
+  };
   scene(
     "film-cozumleme-atolyesi",
     "Aynadaki ikinci kişi",
@@ -292,7 +319,7 @@
       room(g);
       g.rect(408, 48, 222, 236, "#75939e", "#bb925e", 9);
       actor(g, 352, 307, 2.05, g.colors.coral, 1, g.phase(t, 0.32, 0.9));
-      actor(g, 470, 307, 2.05, "#ac8276", -1, g.phase(t, 0.32, 0.9));
+      actor(g, 470, 307, 2.05, "#ac8276", -1, g.phase(t, g.choice ? 0.69 : 0.32, g.choice ? 1 : 0.9));
       g.path(
         [
           [418, 136],
@@ -302,9 +329,25 @@
         2,
       );
       ctx.restore();
-      film(g, "Aynı jest • iki görünüm");
+      film(g, g.choice ? "İki görünüm • geciken jest" : "Aynı jest • iki görünüm");
     },
   );
+  scenes["film-cozumleme-atolyesi"].choices = {
+    label: "İki elin hareketi",
+    options: ["Eşzamanlı", "İkincisi gecikiyor"],
+    results: [
+      "Çerçeve ve eşzamanlı ters yönlü jest, sıradan ayna yorumunu destekler.",
+      "İkinci el gecikince sıradan yansıma yorumu zayıflar. Kurgu veya ayrı oyuncu gibi açıklamalar için ek görüntü gerekir.",
+    ],
+    captions: [
+      null,
+      [
+        "Kadrajda aynı yüzün iki görünümü var.",
+        "Çerçeve belirirken soldaki el kaldırılıyor. Sağdaki eli hareket boyunca izle.",
+        "İkinci el gecikince sıradan yansıma yorumu zayıflar. Kurgu veya ayrı oyuncu gibi açıklamalar için ek görüntü gerekir.",
+      ],
+    ],
+  };
   scene(
     "senaryo-ve-dramaturji",
     "Zarfın değişen rotası",
@@ -320,14 +363,35 @@
         b = g.phase(t, 0.47, 0.7),
         c = g.phase(t, 0.7, 1);
       let x = 95 + 268 * a;
-      actor(g, x, 292, 1.1, g.colors.teal, 1, 0.4 + c * 0.6);
-      actor(g, 454, 292, 1.02, g.colors.coral, -1, c);
+      actor(g, x, 292, 1.1, g.colors.teal, 1, g.choice ? 0.4 - 0.3 * c : 0.4 + 0.6 * c);
+      actor(g, 454, 292, 1.02, g.colors.coral, -1, g.choice ? 0 : c);
       g.line(410, 292, 410, 157, "#5a4235", 8);
       g.line(410, 158, 410 + 94 * b, 158 + 90 * (1 - b), "#e9c697", 7);
-      envelope(g, x + 18 + c * 45, 252 - 8 * Math.sin(c * Math.PI), 30);
-      film(g, "Kurye  →  iskele kapısı  →  yolcu");
+      envelope(
+        g,
+        x + 18 + c * (g.choice ? -15 : 45),
+        252 - (g.choice ? 21 * c : 8 * Math.sin(c * Math.PI)),
+        30,
+      );
+      film(g, g.choice ? "Zarf kuryede kalıyor" : "Kurye  →  iskele kapısı  →  yolcu");
     },
   );
+  scenes["senaryo-ve-dramaturji"].choices = {
+    label: "Kurye kapıda ne yapıyor?",
+    options: ["Zarfı uzatıyor", "Zarfı geri çekiyor"],
+    results: [
+      "Kurye zarfı kapının ötesindeki yolcuya uzatır. Yolcu artık olası bir aracıdır.",
+      "Kurye zarfı göğsüne geri çekince yolcu aracılık edemez. Teslim hedefi aynı kalır, eylemin devamı değişir.",
+    ],
+    captions: [
+      null,
+      [
+        "Kurye zarfla iskeleye gelir.",
+        "Kapı kuryenin önünde kapanır. Yolcu öbür taraftadır.",
+        "Kurye zarfı göğsüne geri çekince yolcu aracılık edemez. Teslim hedefi aynı kalır, eylemin devamı değişir.",
+      ],
+    ],
+  };
   scene(
     "sinema-akimlari",
     "Bekleyişin ritmi",
@@ -471,12 +535,14 @@
       door(g, 474, 52, 157, 227);
       const hit = Math.max(...[0.26, 0.53].map((a) => Math.exp(-Math.pow((t - a) / 0.061, 2))));
       g.line(358, 182, 468 + 69 * hit, 176, "#d5a386", 13);
-      actor(g, 219, 287, 1.5, g.colors.teal, t > 0.58 ? 1 : -1);
+      actor(g, 219, 287, 1.5, g.colors.teal, t > (g.choice ? 0.82 : 0.58) ? 1 : -1);
       g.rect(61, 302, 678, 30, "#1d2b36");
       let points = [];
       for (let n = 0; n <= 160; n++) {
         let v = n / 160;
-        let e = Math.max(...[0.26, 0.53].map((a) => Math.exp(-Math.pow((v - a) / 0.029, 2))));
+        let e = Math.max(
+          ...[0.26, g.choice ? 0.77 : 0.53].map((a) => Math.exp(-Math.pow((v - a) / 0.029, 2))),
+        );
         points.push([65 + 668 * v, 317 - 14 * e * Math.sin(v * 570)]);
       }
       g.path(points, g.colors.gold, 2);
@@ -484,5 +550,21 @@
       film(g, "Resim ve ses için ortak zaman çizgisi");
     },
   );
+  scenes["sinemada-ses-ve-film-muzigi"].choices = {
+    label: "İkinci sesin yeri",
+    options: ["Vuruşla eşzamanlı", "Vuruştan sonra"],
+    results: [
+      "Görünür iki vuruş ses çizgisindeki iki tepeyle aynı anda gerçekleşir.",
+      "İkinci sesin gecikmesi el ile ses arasındaki bağı zayıflatır. Dinleyicinin yönelmesi de geciken sesi izler.",
+    ],
+    captions: [
+      null,
+      [
+        "Kapıdaki elin hareketi iki koşulda da aynı kalır.",
+        "Birinci iz vuruşla çakışır. İkinci tepe el geri çekildikten sonra gelir.",
+        "İkinci sesin gecikmesi el ile ses arasındaki bağı zayıflatır. Dinleyicinin yönelmesi de geciken sesi izler.",
+      ],
+    ],
+  };
   window.AcelyaScenes.register(scenes);
 })();

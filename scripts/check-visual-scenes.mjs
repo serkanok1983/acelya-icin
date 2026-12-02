@@ -77,6 +77,17 @@ function inspectLesson(host) {
   const require = (cond, detail) => {
     if (!cond) result.problems.push(detail);
   };
+  require(options.length >= 2, "İki koşul arasında seçim yapılamıyor");
+  require(shadow.querySelector('.rate select')?.options.length === 6, "Oynatma hızı seçenekleri eksik");
+  const panel = shadow.querySelector(".comparison");
+  if (panel) {
+    panel.querySelector("summary").click();
+    require(panel.open, "Sonuç karşılaştırması açılmadı");
+    const rows = [...panel.querySelectorAll("dl > div")];
+    require(rows.length === options.length && rows.every((row, i) =>
+      row.querySelector("dt").textContent === options[i].parentElement.textContent &&
+      row.querySelector("dd").textContent.trim()), "Her koşul için adıyla eşleşen sonuç gerekli");
+  }
   const width = canvas.getBoundingClientRect().width;
   require(width >= 120, "Görsel alan 120 px altında");
   require(Math.abs(canvas.getBoundingClientRect().height * 2 - width) <= 2, "Tuval 2:1 oranını kaybetti");
@@ -135,13 +146,22 @@ function inspectLesson(host) {
   const first = sequence();
   require(new Set(first).size >= 3, "Altı örnekte üç farklı çizim karesi bulunamadı");
   for (const radio of options.slice(1)) {
+    const before = rail.value;
     radio.click();
+    require(rail.value === before, "Koşul seçimi zaman imlecini sıfırladı");
+    require(canvas.getAttribute("aria-label").includes(radio.parentElement.textContent), "Tuval açıklamasında seçili koşul yok");
+    if (panel) require(panel.querySelector(".selected dt")?.textContent === radio.parentElement.textContent,
+      "Sonuç karşılaştırmasında seçili koşul güncellenmedi");
     require(radio.checked, "Alternatif koşul seçilemedi");
     const next = sequence();
     require(next.some((hash, i) => hash !== first[i]), "Alternatif koşul görsel sonucu değiştirmedi: " +
       radio.parentElement.textContent.trim());
   }
-  if (options.length) options[0].click();
+  if (panel) {
+    options[0].click();
+    require(sequence().every((hash, i) => hash === first[i]), "İlk koşula dönüldüğünde çizim yeniden üretilemedi");
+    panel.querySelector("summary").click();
+  } else if (options.length) options[0].click();
   return result;
 }
 
@@ -180,6 +200,82 @@ async function checkPlayerControls(page, host) {
   assert.equal(await zoom.getAttribute("aria-pressed"), "false");
 }
 
+// Tarayıcı saatini denetleyerek aynı süre boyunca gerçek oynatıcının
+// hangi kareye vardığını ölç. Test makinesinin çizim hızından bağımsızdır.
+async function checkPlaybackRates(browser, url) {
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  try {
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await page.goto(url);
+    const host = page.locator("acelya-sahne[data-ready=true]");
+    await host.waitFor({ state: "attached" });
+    await host.evaluate(el => el.scrollIntoView());
+    await page.clock.runFor(80);
+    const rate = host.getByRole("combobox", { name: "Oynatma hızı" });
+    const initial = await rate.inputValue();
+    assert.equal(initial, "1", "Yeni tarayıcıda varsayılan hız");
+    const rail = host.locator(".time");
+    const play = host.locator(".play");
+    const jump = value => rail.evaluate((el, n) => {
+      el.value = n;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
+    const clickPlay = () => play.evaluate(el => el.click());
+    const moves = [];
+    for (const value of ["0.5", "1", "2"]) {
+      await jump(200);
+      await rate.selectOption(value);
+      await clickPlay();
+      await page.clock.runFor(1024);
+      moves.push(Number(await rail.inputValue()) - 200);
+      await clickPlay();
+    }
+    assert(moves[0] > 0 && Math.abs(moves[1] - 2 * moves[0]) <= 2 &&
+      Math.abs(moves[2] - 2 * moves[1]) <= 2, "Hız zamanla orantılı ilerlemeli: " + moves);
+    const paused = await rail.inputValue();
+    await rate.selectOption("0.75");
+    await page.clock.runFor(240);
+    assert.equal(await rail.inputValue(), paused, "Duraklatılmış anlatım hız değişince ilerledi");
+    await clickPlay();
+    await page.clock.runFor(256);
+    const running = await rail.inputValue();
+    await rate.selectOption("1.5");
+    assert.equal(await play.getAttribute("data-playing"), "true");
+    assert.equal(await rail.inputValue(), running, "Hız değişince oynatım konumu kayboldu");
+    await page.clock.runFor(256);
+    assert(Number(await rail.inputValue()) > Number(running));
+    await jump(998);
+    await clickPlay();
+    await page.clock.runFor(512);
+    assert.equal(await rail.inputValue(), "1000");
+    assert.equal(await play.getAttribute("data-playing"), "false");
+    await clickPlay();
+    await page.clock.runFor(256);
+    assert(Number(await rail.inputValue()) < 100, "Yeniden oynatma başlangıca dönmedi");
+    await page.reload();
+    assert.equal(await rate.inputValue(), "1.5", "Tercih yeniden açılışta kayboldu");
+    await page.evaluate(() => localStorage.setItem("acelya-gorsel-oynatma-hizi", "99"));
+    await page.reload();
+    assert.equal(await rate.inputValue(), "1", "Geçersiz kayıtta varsayılan hız kullanılmalı");
+    await page.addInitScript(() => {
+      for (const method of ["getItem", "setItem"]) {
+        const original = Storage.prototype[method];
+        Storage.prototype[method] = function(key, ...values) {
+          if (key === "acelya-gorsel-oynatma-hizi") throw new DOMException("Depolama kapalı", "SecurityError");
+          return original.call(this, key, ...values);
+        };
+      }
+    });
+    await page.reload();
+    assert.equal(await rate.inputValue(), "1");
+    await rate.selectOption("1.25");
+    assert.equal(await rate.inputValue(), "1.25", "Kayıt engellendiğinde hız seçimi çalışmalı");
+  } finally {
+    await page.close();
+  }
+}
+
 const targets = [
   { name: "telefon", width: 390, height: 844, mobile: true },
   { name: "masaüstü", width: 1280, height: 900, mobile: false },
@@ -204,6 +300,7 @@ try {
     base = new URL("http://127.0.0.1:" + server.address().port + "/");
   }
   browser = await chromium.launch();
+  await checkPlaybackRates(browser, new URL(slugs[0] + ".html", base).href);
   async function worker() {
     // İki genişlik farklı gerçek tarayıcı bağlamlarında çalışır. Ortak bağlam
     // her derste yeni bir gezinme yaparken yerel yazıtiplerini önbellekte tutar.

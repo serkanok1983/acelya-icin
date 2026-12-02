@@ -11,13 +11,24 @@ Her ders için önce okurun gözle izleyebileceği bir değişim seçildi. Bir s
 
 ## Ders içinde kullanım
 
-**Görsel anlatım** bağlantısı doğrudan çizime gider. Okur oynatmayı durdurabilir, zaman cetvelini geri sarabilir ve üç adımdan birini seçebilir. 500 derste toplam 1.500 anlatım adımı bulunur. 145 derste koşul değiştirilebilir. Okur örneğin çivileri birbirine yaklaştırdığında kalem aynı anda yeni elipsin üstündeki yerine geçer. **Büyüt** düğmesi küçük ekranlarda çizimin içinde yatay gezinmeyi sağlar. Sisteminde hareketi azaltmayı seçen okur çizimi kendisi başlatır. Adımların Türkçe açıklaması, ekran okuyucuyla da erişilebilen metindir.
+**Görsel anlatım** bağlantısı doğrudan çizime gider. Okur oynatmayı durdurabilir, zaman cetvelini geri sarabilir ve üç adımdan birini seçebilir. 500 derste toplam 1.500 anlatım adımı bulunur. 500 dersin her birinde koşul değiştirilebilir. Okur örneğin çivileri birbirine yaklaştırdığında kalem aynı anda yeni elipsin üstündeki yerine geçer. Son eklenen 355 karşılaştırmada **Sonuçları karşılaştır** iki seçeneğin sonucunu yan yana açıklar. **Hız** menüsü 0,5×, 0,75×, 1×, 1,25×, 1,5× ve 2× sunar. Seçim zaman cetvelinin konumunu korur ve tarayıcı izin verdiğinde sonraki derste de kullanılır. **Büyüt** düğmesi küçük ekranlarda çizimin içinde yatay gezinmeyi sağlar. Sisteminde hareketi azaltmayı seçen okur çizimi kendisi başlatır. Adımların Türkçe açıklaması, ekran okuyucuyla da erişilebilen metindir.
 
 Sayfa kendi çizim paketini yükler. Önceden ziyaret edilen bir dersin çizimi ve denetimleri, sayfa dosyaları tarayıcıda saklandığında çevrimdışı da çalışır. [Sarnıç](../cati-sarnici-ve-tasma.html#gorsel-anlatim) · [Elips](../konik-kesitler.html#gorsel-anlatim) · [Nüsha farkları](../nusha-farklari-ve-elestirel-aygit.html#gorsel-anlatim) · [Base64](../base64-bloklari.html#gorsel-anlatim)
+
+## Koşul karşılaştırmaları
+
+Tek örnek gösteren 355 sahnede önce okurun sonuca yalnızca yazıdan ulaşabildiği örnekleri ele aldık. Koşulu değiştirince çizim aynı zaman konumunda yeniden hesaplanır. Fark bazen büyüklükte, bazen bir belgenin okunabilen kısmında, bazen de hareket boyunca korunan bir özellikte görülür.
+
+| Alan | Yeni karşılaştırma | Okurun izlediği fark |
+| --- | ---: | --- |
+| Ölçüm, çevre, bilişim ve oyun | 101 | Histogramda sınıf sınırı kayarken gözlemler aynı kalır. |
+| Dil, sanat, düşünce ve toplum | 97 | Aynı soru ikinci bir kanıtla sınanır. Bilinç kuramları dersindeki deneyde uyaranı bir maske veya boş ekran izler. |
+| Doğa bilimleri ve mühendislik | 119 | Eşit hacim farklı biçimde bölündüğünde açığa çıkan yüzey değişir. |
+| Matematik ve ekonomi | 38 | Aynı hız grafiği cetvelinde ivmeyi yarıya indirmek iki saniyede alınan yolu dört metreden iki metreye düşürür. |
 
 ## Denetim
 
 - `npm run build:visual` her katalog kaydını bir çizim paketi ve kendi sayfasıyla eşleştirir. `node scripts/build-visual-scenes.mjs --check` eksik, yinelenmiş veya bağlanmamış bir ders varsa bildirir.
-- `npm run test:visual` derslerin gerçek adreslerinde çizimin farklı zamanlarda değiştiğini, bölüm geçişlerini ve önceki kareye dönüşü telefon ile masaüstünde sınar. Örnek derslerde ayrıca klavye kullanımı, büyütme ve hareketi azaltma tercihi kontrol edilir.
+- `npm run test:visual` derslerin gerçek adreslerinde çizimin farklı zamanlarda değiştiğini, bölüm geçişlerini ve önceki kareye dönüşü telefon ile masaüstünde sınar. Aynı süreyi 0,5×, 1× ve 2× hızlarda oynatarak ilerlemeyi ölçer. Örnek derslerde ayrıca klavye kullanımı, büyütme, hız tercihinin saklanması ve hareketi azaltma tercihi kontrol edilir.
 - `node scripts/check-pwa.mjs` bir dersi ilk ziyaretten sonra ağ bağlantısını keserek yeniden açar ve çizimin son adımına geçer.
 - `npm run test:genisleme` son eklenen 159 dersin katalog kartlarını ve tahmin, gözlem, klavye ve sonuç akışlarını iki ekran genişliğinde sınar.

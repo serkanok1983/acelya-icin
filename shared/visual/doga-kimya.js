@@ -46,19 +46,36 @@
       ],
     ],
     (p, t) => {
+      const acid = p.choice ? 5 : 8;
       const dose = 10 * t;
       p.tank(85, 90, 610, 212, 0.8);
       for (const i of seq(10)) {
         const x = 135 + i * 56,
           a = phase(dose, i, i + 1);
-        if (i < 8) {
+        if (i < acid) {
           if (a < 1) bead(p, x, 232, 17, red, "+");
           else p.molecule(x, 233, -Math.PI / 2, 0.78);
         }
-        if ((a > 0 && a < 1) || (i >= 8 && a >= 1)) bead(p, x, mix(75, 226, a), 15, sky, "−");
+        if ((a > 0 && a < 1) || (i >= acid && a >= 1)) bead(p, x, mix(75, 226, a), 15, sky, "−");
       }
       p.text(391, 48, "Asit havuzu + damlatılan baz", 24);
       p.text(390, 342, "Eklenen baz   " + fmt(dose) + " eşdeğer", 22, sun);
+    },
+    {
+      label: "Başlangıçtaki asit miktarı",
+      options: ["8 eşdeğer", "5 eşdeğer"],
+      results: [
+        "Sekiz damla asidin tamamını nötrler. Onuncu damladan sonra iki baz eşdeğeri kalır.",
+        "Beşinci damlada eşdeğerliğe ulaşılır. Son beş baz eşdeğeri kapta mavi simgelerle kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Beş asit eşdeğerinin her birini bir mercan halka gösterir.",
+          "Damlayan baz ilk beş halkayı sırayla nötrler.",
+          "Beşinci damlada eşdeğerliğe ulaşılır. Son beş baz eşdeğeri kapta mavi simgelerle kalır.",
+        ],
+      ],
     },
   );
   // Ekvator kesitinde alan elemanı r dr dθ: 1s için r·exp(−2r/a), 2pₓ için r³·exp(−r/a)·cos²θ.
@@ -145,16 +162,39 @@
           } else {
             p.dot(x + 12 - spread * 0.6, y + spread * 0.25, 12, sun);
             p.dot(x + 25 + spread * 0.55, y - spread * 0.4, 12, red);
+            if (p.choice) p.dot(x + 22 + spread * 0.39, y + 15 + spread * 0.28, 10, red);
           }
         }
-        p.text(X + 152, 335, j ? "1:1 tuz • 8 iyon" : "Moleküler • 4 tanecik", 20, j ? red : sun);
+        p.text(
+          X + 152,
+          335,
+          j ? (p.choice ? "1:2 tuz • 12 iyon" : "1:1 tuz • 8 iyon") : "Moleküler • 4 tanecik",
+          20,
+          j ? red : sun,
+        );
       });
+    },
+    {
+      label: "Tuzun iyon oranı",
+      options: ["1:1 tuz", "1:2 tuz"],
+      results: [
+        "İdeal ve tam ayrışmada dört formül birimi sekiz iyon verir. Moleküler çözeltide dört tanecik kalır.",
+        "Dört formül birimi sekiz anyon ve dört katyon verir. Aynı çözücü miktarında on iki iyonun koligatif etkisi daha büyüktür.",
+      ],
+      captions: [
+        null,
+        [
+          "Her kapta dört çözünmüş molekül veya dört tuz formül birimiyle başla.",
+          "Sağdaki her birimden bir sarı ve iki mercan iyon ayrılır.",
+          "Dört formül birimi sekiz anyon ve dört katyon verir. Aynı çözücü miktarında on iki iyonun koligatif etkisi daha büyüktür.",
+        ],
+      ],
     },
   );
   add(
     "denklem-denklestirme",
     "Atomların yerini değiştir",
-    "Dört hidrojenle iki oksijenin izini sür. Ürün oluşurken hangi sayımın aynı kaldığını gör.",
+    "Hidrojen ve oksijen atomlarının izini sür. Ürün oluşurken hangi sayımın aynı kaldığını gör.",
     [
       ["Girenleri say", "İki H₂ ve bir O₂ molekülü, toplam dört H ve iki O atomu getirir."],
       [
@@ -200,8 +240,30 @@
             ];
       for (const [a, b] of bonds) p.line(...pts[a], ...pts[b], dim, 7);
       pts.forEach((q, i) => bead(p, ...q, i < 4 ? 14 : 21, i < 4 ? white : red, i < 4 ? "H" : "O"));
-      p.text(410, 65, "2 H₂ + O₂  →  2 H₂O", 29, sun);
-      p.text(400, 339, "H  × 4                      O  × 2", 21);
+      if (p.choice) {
+        const x = mix(244, 481, k);
+        p.line(x, 269, x + 35, 269, dim, 7);
+        bead(p, x, 269, 14, white, "H");
+        bead(p, x + 35, 269, 14, white, "H");
+      }
+      p.text(410, 65, p.choice ? "3 H₂ + O₂ → 2 H₂O + H₂" : "2 H₂ + O₂ → 2 H₂O", 29, sun);
+      p.text(400, 339, p.choice ? "H × 6     O × 2" : "H × 4     O × 2", 21);
+    },
+    {
+      label: "Başlangıçtaki hidrojen",
+      options: ["2 H₂", "3 H₂"],
+      results: [
+        "İki hidrojen molekülü ile bir oksijen molekülünden iki su molekülü oluşur.",
+        "Üçüncü hidrojen molekülü için oksijen kalmaz. İki suyun yanında bir H₂ molekülü artar.",
+      ],
+      captions: [
+        null,
+        [
+          "Altı hidrojen atomunu üç çift, iki oksijen atomunu bir çift olarak say.",
+          "Her oksijen atomu bir su molekülüne katılırken bir hidrojen çifti eşleşmeden kalır.",
+          "Üçüncü hidrojen molekülü için oksijen kalmaz. İki suyun yanında bir H₂ molekülü artar.",
+        ],
+      ],
     },
   );
   add(
@@ -257,21 +319,49 @@
         deep,
         8,
       );
-      for (const i of seq(5)) {
-        p.dot(158 + 485 * ((t + i / 5) % 1), 66, 6, sun);
+      for (const i of seq(8)) {
+        const side = i % 2,
+          x = 93 + side * 416 + Math.floor(i / 2) * 49,
+          y = 255 + 12 * Math.sin(i * 2 + tau * t);
+        p.dot(x + 4 * Math.cos(i * 3 + tau * t), y, 4, side ? red : sky);
       }
-      p.arrow(394, 140, 321, 140, red);
-      p.arrow(405, 140, 478, 140, sea);
+      if (p.choice) {
+        p.box(367, 48, 67, 27, deep);
+        p.line(368, 66, 416, 44, sun, 4);
+        p.dot(368, 66, 5, sun);
+        p.dot(432, 66, 5, sun);
+      } else
+        for (const i of seq(5)) {
+          p.dot(158 + 485 * ((t + i / 5) % 1), 66, 6, sun);
+        }
+      if (!p.choice) p.arrow(394, 140, 321, 140, red);
+      if (!p.choice) p.arrow(405, 140, 478, 140, sea);
       p.text(345, 110, "−", 24, red);
       p.text(465, 110, "+", 24, sea);
-      p.labelPair(190, 335, "Çinko", "yükseltgenme", sky);
-      p.labelPair(609, 335, "Bakır", "indirgenme", red);
+      p.labelPair(190, 335, "Çinko", p.choice ? "açık devre" : "yükseltgenme", sky);
+      p.labelPair(609, 335, "Bakır", p.choice ? "açık devre" : "indirgenme", red);
+    },
+    {
+      label: "Dış devredeki anahtar",
+      options: ["Kapalı", "Açık"],
+      results: [
+        "Kapalı tel elektronlara yol sağlar. Tuz köprüsünde iyon taşınması hücredeki yük dengesini korur.",
+        "Açık anahtar elektronların geçişini keser. Kararlı devre akımı ve buna eşlik eden net iyon akışı durur.",
+      ],
+      captions: [
+        null,
+        [
+          "Telin tepesindeki anahtar açıktır. Elektrotların arasında bir iletken boşluğu görürsün.",
+          "Tuz köprüsü yerinde dursa bile dış devrede elektron geçişi sürdürülemez.",
+          "Açık anahtar elektronların geçişini keser. Kararlı devre akımı ve buna eşlik eden net iyon akışı durur.",
+        ],
+      ],
     },
   );
   add(
     "faz-diyagramlari-ve-hal-degisimleri",
-    "Eriyen kristalin içinde",
-    "Erime süresince katı bölgenin sınırı çekilirken verilen enerji nereye gider?",
+    "Katı ile sıvının sınırında",
+    "Isı aktarımının yönünü seç. Aynı basınçta katı ile sıvının sınırı hangi yöne ilerler?",
     [
       [
         "Kafesi tanı",
@@ -293,13 +383,36 @@
         for (const i of seq(13)) {
           let x = 113 + i * 46,
             y = 114 + j * 42;
-          const a = phase(front, x - 29, x + 25);
+          const advance = phase(front, x - 29, x + 25);
+          const a = p.choice ? 1 - advance : advance;
           x += (3 + 13 * a) * Math.sin(t * 12 + i * 2.24 + j * 1.7);
           y += (3 + 14 * a) * Math.cos(t * 10 + i * 3.16 + j * 1.1);
           p.dot(x, y, 9, a > 0.5 ? sky : sea);
         }
       p.dash(front, 72, front, 274, sun);
-      p.text(400, 337, "Sabit basınç  ·  erime sıcaklığı", 23, sun);
+      p.text(
+        400,
+        337,
+        p.choice ? "Sabit basınç · donma sıcaklığı" : "Sabit basınç · erime sıcaklığı",
+        23,
+        sun,
+      );
+    },
+    {
+      label: "Isı aktarımının yönü",
+      options: ["Sisteme ısı ver", "Sistemden ısı çek"],
+      results: [
+        "Faz sınırı ilerledikçe düzenli katının yerini daha hareketli sıvı alır.",
+        "Sınırın gerisinde hareket daralır ve tanecikler örgü noktalarına toplanır. Donarken çevreye ısı verilir.",
+      ],
+      captions: [
+        null,
+        [
+          "Başlangıçta hareketli sıvı tanecikleri kabı doldurur.",
+          "Isı çekildiğinde sarı sınırın arkasındaki tanecikler düzenli konumlar çevresinde titreşir.",
+          "Sınırın gerisinde hareket daralır ve tanecikler örgü noktalarına toplanır. Donarken çevreye ısı verilir.",
+        ],
+      ],
     },
   );
   add(
@@ -312,7 +425,7 @@
         "Modelde sekiz A ve sekiz B vardır. Sol ve sağ odalar iki kimyasal durumu temsil eder.",
       ],
       [
-        "İki geçişi takip et",
+        "Karşılıklı geçişleri takip et",
         "Bir A sağa geçerken bir B sola ilerler. Bu eşlenmiş olaylar, uzun sürede eşit ortalama akıları görünür kılar.",
       ],
       [
@@ -328,10 +441,30 @@
         for (const i of seq(7)) p.dot(X + 47 + (i % 3) * 76, 130 + Math.floor(i / 3) * 55, 11, j ? red : sea);
       });
       const x = mix(260, 540, k);
+      if (p.choice) {
+        p.dot(x, 124 - 40 * Math.sin(k * Math.PI), 13, sea, white);
+        p.dot(800 - x, 260 + 30 * Math.sin(k * Math.PI), 13, red, white);
+      }
       p.dot(x, 158 - 63 * Math.sin(k * Math.PI), 16, sea, white);
       p.dot(800 - x, 237 + 42 * Math.sin(k * Math.PI), 16, red, white);
       p.text(201, 338, "A ⇌ B", 26, sea);
       p.text(597, 338, "İki yönde eşit ortalama akı", 19, red);
+    },
+    {
+      label: "Bir zaman aralığındaki karşılıklı geçişler",
+      options: ["Birer geçiş", "İkişer geçiş"],
+      results: [
+        "Her yönde bir tanecik geçer. A ve B kaplarındaki toplam sayılar başlangıç değerine döner.",
+        "Aynı aralıkta her yönde iki tanecik geçer. İki akı birlikte arttığı için son sayılar yine başlangıçtaki gibidir.",
+      ],
+      captions: [
+        null,
+        [
+          "İki yöndeki geçişleri ayrı renklerden izle. Her kabın içinde duranlar geçişe katılmayanları gösterir.",
+          "İki turkuaz işaret sağa giderken iki mercan işaret sola gider.",
+          "Aynı aralıkta her yönde iki tanecik geçer. İki akı birlikte arttığı için son sayılar yine başlangıçtaki gibidir.",
+        ],
+      ],
     },
   );
   add(
@@ -356,18 +489,34 @@
       const point = (u, h) => [91 + 620 * u, 239 + 44 * u - h * Math.sin(Math.PI * u) ** 2];
       [135, 68].forEach((h, i) => {
         p.trace((u) => point(u, h), 0, 1, i ? sea : sky, 4);
-        p.dot(...point(t, h), 11, i ? sea : sky, white);
+        p.dot(...point(p.choice ? 1 - t : t, h), 11, i ? sea : sky, white);
       });
-      p.dash(90, 239, 710, 239);
+      p.dash(90, p.choice ? 283 : 239, 710, p.choice ? 283 : 239);
       p.text(210, 71, "Katalizsiz", 20, sky);
       p.text(560, 128, "Katalizli", 20, sea);
-      p.text(402, 344, "Tepkime koordinatı →", 20);
+      p.text(402, 344, p.choice ? "← Geri tepkime" : "Tepkime koordinatı →", 20);
+    },
+    {
+      label: "Tepkimenin yönü",
+      options: ["İleri", "Geri"],
+      results: [
+        "Ürünler daha düşük enerjidedir. Katalizli yol aynı uçlara daha düşük bir tepe üzerinden ulaşır.",
+        "Geri yönde parçacık düşük enerjili ürünlerden başlar. Aynı tepeye tırmanmak için gereken enerji daha büyüktür.",
+      ],
+      captions: [
+        null,
+        [
+          "Sağdaki iki işaret daha düşük enerjili uçta birlikte başlar.",
+          "Sola ilerlerken iki yolun tepelerini aynı başlangıç düzeyiyle karşılaştır.",
+          "Geri yönde parçacık düşük enerjili ürünlerden başlar. Aynı tepeye tırmanmak için gereken enerji daha büyüktür.",
+        ],
+      ],
     },
   );
   add(
     "kristal-yapilar",
-    "Bir köşedeki atom kime ait?",
-    "Sekiz komşu küpün kesiştiği köşeyi uzayda döndür. Hücre başına düşen payı say.",
+    "Bir atomun hücredeki payı",
+    "Örgüyü uzayda döndür. Seçili konumun birim hücreye ne kadar katkı yaptığını say.",
     [
       [
         "Bir örgü noktası seç",
@@ -394,8 +543,32 @@
           p.line(...project(i, -1, j), ...project(i, 1, j), dim, 2);
           p.line(...project(i, j, -1), ...project(i, j, 1), sea, 2);
         }
-      p.glow(400, 181, 17, sun);
-      p.text(400, 348, "8 köşe × ⅛ pay = 1", 24);
+      if (p.choice) {
+        for (const i of [0, 1])
+          for (const j of [0, 1]) {
+            p.line(...project(0, i, j), ...project(1, i, j), sun, 2);
+            p.line(...project(i, 0, j), ...project(i, 1, j), sun, 2);
+            p.line(...project(i, j, 0), ...project(i, j, 1), sun, 2);
+          }
+        p.glow(...project(0.5, 0.5, 0.5), 17, sun);
+      } else p.glow(400, 181, 17, sun);
+      p.text(400, 348, p.choice ? "1 merkez + 8 × ⅛ = 2" : "8 köşe × ⅛ pay = 1", 24);
+    },
+    {
+      label: "Vurgulanan örgü konumu",
+      options: ["Sekiz hücrenin ortak köşesi", "Hücrenin gövde merkezi"],
+      results: [
+        "Sekiz komşu hücre aynı köşeyi paylaşır. Bir hücrenin sekiz köşe payı toplam bir örgü noktası eder.",
+        "Sarı çerçevenin gövde merkezindeki atom bütünüyle o hücreye aittir. Köşe paylarıyla birlikte hacim merkezli küpte toplam iki atom bulunur.",
+      ],
+      captions: [
+        null,
+        [
+          "Sarı kenarlar tek bir birim hücreyi seçer. Ortadaki atomu çevresindeki sekiz köşeden ayır.",
+          "Hücre dönerken sarı atom daima seçili küpün içinde kalır.",
+          "Sarı çerçevenin gövde merkezindeki atom bütünüyle o hücreye aittir. Köşe paylarıyla birlikte hacim merkezli küpte toplam iki atom bulunur.",
+        ],
+      ],
     },
   );
   add(
@@ -422,14 +595,30 @@
       p.dash(221, 286, 575, 286, stone);
       p.line(221, 286 - h, 575, 286 - h, water, 3);
       [
-        [0.23, pink],
-        [0.48, red],
-        [0.75, "#b78715"],
+        [p.choice ? 0.4 : 0.23, pink],
+        [p.choice ? 0.47 : 0.48, red],
+        [p.choice ? 0.82 : 0.75, "#b78715"],
       ].forEach(([f, c]) => {
         p.ellipse(395, 286 - h * f, 24 + 8 * t, 7 + 2 * t, c);
       });
       p.text(598, 286 - h, "cephe", 16, sky, "left");
       p.text(400, 350, "Rf = lekenin yolu / cephenin yolu", 22);
+    },
+    {
+      label: "Hareketli fazın bileşimi",
+      options: ["Çözücü A", "Çözücü B"],
+      results: [
+        "Bu örnek çözücüde üç lekenin Rf değerleri 0,23, 0,48 ve 0,75 olur.",
+        "Örnek ikinci çözücüde lekeler 0,40, 0,47 ve 0,82 oranlarında ilerler. İlk iki lekeyi ayırmak güçleşir.",
+      ],
+      captions: [
+        null,
+        [
+          "Örnek aynı başlangıç çizgisinde durur. Bu kez çözücünün bileşimi değişmiştir.",
+          "Pembe ve mercan lekelerin cepheye göre hareketleri birbirine yaklaşır.",
+          "Örnek ikinci çözücüde lekeler 0,40, 0,47 ve 0,82 oranlarında ilerler. İlk iki lekeyi ayırmak güçleşir.",
+        ],
+      ],
     },
   );
   add(
@@ -457,9 +646,25 @@
           p.dot(mix(start[0], end[0], k), mix(start[1], end[1], k), j === 2 ? 15 : 10, j === 2 ? sun : sea);
         }
       }
-      p.dot(339, 214, 15, sun);
+      if (!p.choice) p.dot(339, 214, 15, sun);
       p.text(400, 57, "2 A + B → A₂B", 29);
-      p.text(400, 341, "8 A   ·   5 B   →   4 A₂B + 1 B", 22, sun);
+      p.text(400, 341, p.choice ? "8 A · 4 B → 4 A₂B" : "8 A · 5 B → 4 A₂B + 1 B", 22, sun);
+    },
+    {
+      label: "Başlangıçtaki B miktarı",
+      options: ["5 B", "4 B"],
+      results: [
+        "Sekiz A taneciği dört B taneciğini bağlar. Dört ürün oluşurken bir B artar.",
+        "Dört B ile sekiz A tam oranında birleşir. Yine dört ürün oluşur ve iki reaktiften de artan olmaz.",
+      ],
+      captions: [
+        null,
+        [
+          "Sekiz turkuaz A ve dört sarı B taneciğini say.",
+          "Her sarı taneciğe iki turkuaz tanecik eşlik eder.",
+          "Dört B ile sekiz A tam oranında birleşir. Yine dört ürün oluşur ve iki reaktiften de artan olmaz.",
+        ],
+      ],
     },
   );
   add(
@@ -515,7 +720,7 @@
       ],
     ],
     (p, t) => {
-      const q = 0.72 + 0.23 * Math.cos(tau * t),
+      const q = 0.72 + (p.choice ? 0.075 : 0.23) * Math.cos(tau * t),
         pot = (x) => 288 - 54 * (1 - Math.exp(-3.2 * (x - 0.72))) ** 2,
         xx = (x) => 150 + 350 * x;
       p.trace((x) => [xx(x), pot(x)], 0.39, 1.55, sky, 4);
@@ -525,18 +730,34 @@
       p.dot(400 + 90 * q, 99, 23, red);
       p.text(400, 348, "Çekirdekler arası uzaklık →", 20);
     },
+    {
+      label: "Modeldeki bağ titreşimi",
+      options: ["Geniş salınım", "Dar salınım"],
+      results: [
+        "Çekirdekler denge uzaklığının iki yanında geniş bir aralığı tarar. Özellikle kısa uzaklıkta potansiyel hızla yükselir.",
+        "Aynı potansiyel çukurundaki küçük genlik, çekirdek uzaklıklarını denge değerinin yakınında tutar.",
+      ],
+      captions: [
+        null,
+        [
+          "Sarı işaret potansiyel çukurunun dibine yakın bir konumdan başlar.",
+          "Çekirdek aralığı küçük miktarda değişirken işaret çukurun yalnızca dar bir bölümünü tarar.",
+          "Aynı potansiyel çukurundaki küçük genlik, çekirdek uzaklıklarını denge değerinin yakınında tutar.",
+        ],
+      ],
+    },
   );
   add(
     "organik-kimya-ve-izomeri",
-    "Dört karbonu yeniden bağla",
-    "Dört karbon atomundan hangi iki farklı bağlantı ağını kurabilirsin?",
+    "Dört karbon, hangi iskelet?",
+    "Dört karbon atomunun çizimi değişirken hangi durumda başka bir bağlantı ağı oluşur?",
     [
       [
         "Zinciri izle",
         "Bütanın karbon iskeleti dört düğümlü bir zincirdir. Hidrojenler her karbonun dört bağını tamamlar.",
       ],
       [
-        "Bağı değiştir",
+        "Son bağı takip et",
         "Uçtaki karbon başka bir karbona bağlanınca dallanmış bir iskelet elde edilir. Geçiş iki çizimi karşılaştırır.",
       ],
       [
@@ -556,22 +777,38 @@
           [237, 255],
           [401, 182],
           [564, 254],
-          [401, 67],
+          [p.choice ? 625 : 401, p.choice ? 125 : 67],
         ],
         v = a.map((q, i) => q.map((n, j) => mix(n, b[i][j], k)));
       [
         [0, 1],
         [1, 2],
-        [k > 0.5 ? 1 : 2, 3],
+        [!p.choice && k > 0.5 ? 1 : 2, 3],
       ].forEach(([i, j]) => p.line(...v[i], ...v[j], faint, 7));
       v.forEach((q) => bead(p, ...q, 23, sea, "C"));
-      p.text(400, 343, k > 0.5 ? "Dallanmış iskelet • C₄H₁₀" : "Düz zincir • C₄H₁₀", 24);
+      p.text(400, 343, !p.choice && k > 0.5 ? "Dallanmış iskelet • C₄H₁₀" : "Düz zincir • C₄H₁₀", 24);
+    },
+    {
+      label: "Son çizimdeki komşuluk",
+      options: ["Bir bağı yeniden bağla", "Zinciri yalnızca bük"],
+      results: [
+        "Dördüncü karbon ortadaki karbona bağlanır. Molekül formülü korunurken bağ komşuluğu değişir.",
+        "Dört karbonun konumları değişse de her biri eski komşusuna bağlı kalır. Bükülmüş çizim aynı düz zincirli izomeri gösterir.",
+      ],
+      captions: [
+        null,
+        [
+          "Karbonları zincir boyunca birden dörde kadar izle.",
+          "Bağ çizgileri esnerken dördüncü karbon üçüncünün komşusu olarak kalır.",
+          "Dört karbonun konumları değişse de her biri eski komşusuna bağlı kalır. Bükülmüş çizim aynı düz zincirli izomeri gösterir.",
+        ],
+      ],
     },
   );
   add(
     "periyodik-tablo",
     "Aynı sırada bir elektron daha",
-    "Üçüncü periyottaki üç komşu elementi yan yana kur. Değişen katmanı gözle ayırt et.",
+    "Seçtiğin periyottaki üç komşu elementi yan yana kur. Değişen katmanı gözle ayırt et.",
     [
       ["İçteki sayıyı tut", "Sodyum, magnezyum ve alüminyumda ilk iki katmanda toplam on elektron bulunur."],
       [
@@ -587,17 +824,40 @@
       [1, 2, 3].forEach((n, j) => {
         const x = 145 + 255 * j,
           y = 182;
-        [2, 8, n].forEach((cnt, l) => {
-          const r = [26, 48, 77 + 10 * t][l];
+        (p.choice ? [2, n] : [2, 8, n]).forEach((cnt, l) => {
+          const outer = l === (p.choice ? 1 : 2);
+          const r = outer ? (p.choice ? 49 : 77) + 10 * t : [26, 48][l];
           p.ellipse(x, y, r, r, null, dim);
           seq(cnt).forEach((i) => {
             const a = (tau * i) / cnt + t * 0.75 + l * 0.4;
-            p.dot(x + r * Math.cos(a), y + r * Math.sin(a), l === 2 ? 7 : 4, l === 2 ? sun : sky);
+            p.dot(x + r * Math.cos(a), y + r * Math.sin(a), outer ? 7 : 4, outer ? sun : sky);
           });
         });
         p.dot(x, y, 12, red);
-        p.labelPair(x, 318, ["Na", "Mg", "Al"][j], "2 · 8 · " + n, sun);
+        p.labelPair(
+          x,
+          318,
+          (p.choice ? ["Li", "Be", "B"] : ["Na", "Mg", "Al"])[j],
+          (p.choice ? "2 · " : "2 · 8 · ") + n,
+          sun,
+        );
       });
+    },
+    {
+      label: "İzlenen dönem",
+      options: ["Üçüncü dönem", "İkinci dönem"],
+      results: [
+        "Sodyum, magnezyum ve alüminyumun üçüncü katmanında sırasıyla bir, iki ve üç değerlik elektronu yer alır.",
+        "Lityum, berilyum ve borun ikinci katmanındaki elektron sayısı yine birden üçe çıkar. Aynı gruptaki ana grup elementlerinin değerlik düzeni benzer.",
+      ],
+      captions: [
+        null,
+        [
+          "Lityum, berilyum ve bor modellerinde ikişer elektron katmanı bulunur.",
+          "En dış katmandaki sarı işaretlerin sayısı komşu elementlerde birer artar.",
+          "Lityum, berilyum ve borun ikinci katmanındaki elektron sayısı yine birden üçe çıkar. Aynı gruptaki ana grup elementlerinin değerlik düzeni benzer.",
+        ],
+      ],
     },
   );
   add(
@@ -619,7 +879,8 @@
       ],
     ],
     (p, t) => {
-      const delta = 4 * t - 2,
+      const acidity = 5 + 4 * t,
+        delta = acidity - (p.choice ? 8 : 7),
         ratio = 10 ** delta,
         f = ratio / (1 + ratio),
         n = Math.round(60 * f);
@@ -633,12 +894,33 @@
           order < n ? sky : red,
         );
       });
-      p.text(400, 340, "pH − pKa = " + fmt(delta) + "     ·     Baz biçimi ≈ %" + fmt(100 * f, 0), 22);
+      p.text(
+        400,
+        340,
+        "pH " + fmt(acidity) + " · pH − pKa = " + fmt(delta) + "     ·     Baz biçimi ≈ %" + fmt(100 * f, 0),
+        22,
+      );
+    },
+    {
+      label: "Göstergenin pKa değeri",
+      options: ["pKa = 7", "pKa = 8"],
+      results: [
+        "pH 7’de iki biçimin oranı birdir. pH 9’da baz biçimi yaklaşık %99’a çıkar.",
+        "Aynı pH taramasında eşit karışım pH 8’de görülür. pH 9’da baz biçiminin payı yaklaşık %91’dir.",
+      ],
+      captions: [
+        null,
+        [
+          "pH 5’te başla. İkinci göstergenin pKa değeri 8 olduğu için asit biçimi baskındır.",
+          "pH yükseldikçe baz biçimi çoğalır. Sarma çubuğunun dörtte üçünde iki biçim eşitlenir.",
+          "Aynı pH taramasında eşit karışım pH 8’de görülür. pH 9’da baz biçiminin payı yaklaşık %91’dir.",
+        ],
+      ],
     },
   );
   add(
     "spektroskopi-beer-lambert",
-    "Işığın yarısını iki kez almak",
+    "Işık tabakalardan geçerken",
     "Eş kalınlıktaki her tabaka, kendisine ulaşan ışığın aynı kesrini geçirirse çıkışta kaç demet kalır?",
     [
       [
@@ -655,15 +937,31 @@
       ],
     ],
     (p, t) => {
-      [254, 408, 562].forEach((x) => p.box(x, 69, 43, 236, "#275767", sky));
+      (p.choice ? [254, 408] : [254, 408, 562]).forEach((x) => p.box(x, 69, 43, 236, "#275767", sky));
       for (const i of seq(8)) {
-        const end = i % 2 ? 275 : i % 4 ? 429 : i % 8 ? 583 : 736;
+        const end = i % 2 ? 275 : i % 4 ? 429 : !p.choice && i % 8 ? 583 : 736;
         const x = Math.min(end, 70 + 666 * t),
           y = 94 + i * 27;
         p.line(66, y, x, y, i === 0 ? sun : sea, 3);
         p.dot(x, y, 5, i === 0 ? sun : sea);
       }
-      p.text(399, 347, "8     →     4     →     2     →     1", 26, sun);
+      p.text(399, 347, p.choice ? "8 → 4 → 2" : "8 → 4 → 2 → 1", 26, sun);
+    },
+    {
+      label: "Işık yolundaki özdeş tabaka sayısı",
+      options: ["Üç tabaka", "İki tabaka"],
+      results: [
+        "Her tabaka ışığın yarısını geçirir. Sekiz eşdeğer ışından üçüncü tabakayı geçen bir ışın kalır.",
+        "Aynı maddeden iki tabaka sekiz ışını ikiye düşürür. Çıkan ışık bu modelde üç tabakalı örneğin iki katıdır.",
+      ],
+      captions: [
+        null,
+        [
+          "Sekiz eşdeğer ışın iki özdeş soğurucu tabakaya yönelir.",
+          "İlkinden dört ışın geçer, ikincisi bunlardan ikisini tutar.",
+          "Aynı maddeden iki tabaka sekiz ışını ikiye düşürür. Çıkan ışık bu modelde üç tabakalı örneğin iki katıdır.",
+        ],
+      ],
     },
   );
   add(
@@ -685,12 +983,13 @@
       ],
     ],
     (p, t) => {
-      const h = (u) => (u < 0.5 ? mix(192, 115, 2 * u) : mix(115, 320, 2 * u - 1)),
+      const via = p.choice ? 230.4 : 115;
+      const h = (u) => (u < 0.5 ? mix(192, via, 2 * u) : mix(via, 320, 2 * u - 1)),
         x = (u) => 100 + 600 * u;
       p.path(
         [
           [100, 192],
-          [400, 115],
+          [400, via],
           [700, 320],
         ],
         sky,
@@ -699,10 +998,26 @@
       p.line(100, 192, 700, 320, sun, 4);
       p.dot(x(t), h(t), 10, sky, white);
       p.dot(x(t), mix(192, 320, t), 10, sun, white);
-      p.text(272, 115, "+30", 22, sky);
-      p.text(595, 175, "−80", 22, sky);
+      p.text(272, p.choice ? 192 : 115, p.choice ? "−15" : "+30", 22, sky);
+      p.text(595, p.choice ? 251 : 175, p.choice ? "−35" : "−80", 22, sky);
       p.text(302, 267, "−50", 22, sun);
       p.text(400, 365, "ΔH  ·  kJ/mol", 20);
+    },
+    {
+      label: "Ara durumun entalpisi",
+      options: ["Başlangıcın 30 kJ/mol üstü", "Başlangıcın 15 kJ/mol altı"],
+      results: [
+        "Dolaylı yolun +30 ve −80 kJ/mol basamakları toplam −50 kJ/mol verir.",
+        "Ara duruma giderken 15, oradan ürüne giderken 35 kJ/mol açığa çıkar. Toplam değişim yine −50 kJ/mol olur.",
+      ],
+      captions: [
+        null,
+        [
+          "Başlangıç ve ürün düzeyleri sabit kalırken mavi yolun ara durağını aşağıya al.",
+          "İlk basamak 15, ikinci basamak 35 kJ/mol düşer.",
+          "Ara duruma giderken 15, oradan ürüne giderken 35 kJ/mol açığa çıkar. Toplam değişim yine −50 kJ/mol olur.",
+        ],
+      ],
     },
   );
   publish();

@@ -8,7 +8,7 @@
     book,
     "farey-komsulari",
     "Aradaki ilk kesir nerede belirir?",
-    "1/2 ve 2/3 arasını büyüt. Küçük paydalı kesirlerin hangileri bu dar aralığa girebiliyor?",
+    "Komşu iki kesrin arasını büyüt. Küçük paydalı kesirlerin hangileri bu dar aralığa girebiliyor?",
     [
       ["Aralığı aç", "Sol ve sağ komşu sabit. Her sırada yalnızca o paydanın çentikleri yer alır."],
       [
@@ -21,9 +21,9 @@
       ],
     ],
     (g, t) => {
-      const X = (v) => 80 + 1400 * (v - 0.36),
-        a = X(0.5),
-        b = X(2 / 3);
+      const X = (v) => 80 + 1220 * (v - 0.22),
+        a = X(g.choice ? 1 / 3 : 0.5),
+        b = X(g.choice ? 0.5 : 2 / 3);
       g.rect(a, 55, b - a, 260, "#75ded024");
       for (let d = 2; d <= 5; d++) {
         const y = 83 + (d - 2) * 65,
@@ -33,20 +33,40 @@
         for (let n = 1; n < d; n++) {
           const x = X(n / d);
           if (x < 83 || x > 714 || k === 0) continue;
-          g.line(x, y - 9 * k, x, y + 9 * k, n === 3 && d === 5 ? C.sun : C.ice, 4);
+          g.line(x, y - 9 * k, x, y + 9 * k, n === (g.choice ? 2 : 3) && d === 5 ? C.sun : C.ice, 4);
           ink(g, x, y + 30, n + "/" + d, 17);
         }
       }
       dash(g, a, 45, a, 315, C.ice);
       dash(g, b, 45, b, 315, C.ice);
-      note(g, "Komşuluk · 2 × 2 − 1 × 3 = 1", "(1 + 2)/(2 + 3) = 3/5");
+      note(
+        g,
+        g.choice ? "Komşuluk · 3 × 1 − 2 × 1 = 1" : "Komşuluk · 2 × 2 − 1 × 3 = 1",
+        g.choice ? "(1 + 1)/(3 + 2) = 2/5" : "(1 + 2)/(2 + 3) = 3/5",
+      );
+    },
+    {
+      label: "Komşu kesirler",
+      options: ["1/2 ve 2/3", "1/3 ve 1/2"],
+      results: [
+        "İki uç arasına ilk giren çentik 3/5 olur.",
+        "Aynı beşinci satırda bu kez 2/5 girer. İki aralıkta da uçların paydaları toplamı 5’tir.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          null,
+          "Sol uç 1/3, sağ uç 1/2. Uçların paylarını ve paydalarını ayrı ayrı toplayınca 2/5 elde edilir.",
+        ],
+      ],
     },
   );
   define(
     book,
     "surekli-kesir-yakinsaklari",
     "Karekök ikiyi iki yandan sıkıştırmak",
-    "Bir karenin köşegenini birim kenarla ölç. Kesirler köşegenden sırayla kısa ve uzun düşüyor.",
+    "Bir karenin köşegenini birim kenarla ölç. Her ölçüde kesrin köşegenin hangi tarafına düştüğünü izle.",
     [
       ["Bir kareyi kes", "Birim karenin köşegeni √2 birimdir. Ölçü çubuğunu döndürüp yatay cetvele aç."],
       [
@@ -59,12 +79,19 @@
       ],
     ],
     (g, t) => {
-      const ratios = [
-          [1, 1],
-          [3, 2],
-          [7, 5],
-          [17, 12],
-        ],
+      const ratios = g.choice
+          ? [
+              [1, 1],
+              [14, 10],
+              [141, 100],
+              [1414, 1000],
+            ]
+          : [
+              [1, 1],
+              [3, 2],
+              [7, 5],
+              [17, 12],
+            ],
         i = Math.min(3, Math.floor(t * 4)),
         [p, q] = ratios[i],
         err = p / q - Math.SQRT2;
@@ -82,6 +109,22 @@
       token(g, end, 181, C.ice, 8);
       ink(g, end, 273, p + "/" + q, 23, C.ice);
       note(g, "Merceğin ölçeği her adımda büyür", "Fark · " + F(err, 6));
+    },
+    {
+      label: "Yaklaşım yöntemi",
+      options: ["Sürekli kesir", "Ondalık basamakları kes"],
+      results: [
+        "17/12 hedefi yaklaşık 0,002453 aşar. Önceki iki yakınsak köşegenin ayrı taraflarındadır.",
+        "1414/1000 hedefin yaklaşık 0,000214 altında kalır. Kesilmiş ondalıklar hep aşağıdan yaklaşır.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "1, 1,4 ve 1,41 uzunluklarının her biri köşegenden kısadır. Her basamak kesilmiş ölçüyü biraz daha uzatır.",
+          "1,414 ile √2 arasındaki farkı büyüt. Bu ölçünün paydası 1000, sürekli kesirdeki son ölçünün paydası 12.",
+        ],
+      ],
     },
   );
   define(
@@ -241,7 +284,7 @@
       ],
     ],
     (g, t) => {
-      const w = "00010111",
+      const w = g.choice ? "00010110" : "00010111",
         ext = w + w,
         idx = Math.min(7, Math.floor(t * 8)),
         x = 253,
@@ -268,7 +311,27 @@
           seen ? C.night : C.dim,
         );
       }
-      note(g, "Halkadaki pencere · " + ext.slice(idx, idx + 3), idx + 1 + " / 8 başlangıç");
+      note(
+        g,
+        "Halkadaki pencere · " + ext.slice(idx, idx + 3),
+        new Set(Array.from({ length: idx + 1 }, (_, j) => ext.slice(j, j + 3))).size + " / 8 farklı üçlü",
+      );
+    },
+    {
+      label: "Halkanın son boncuğu",
+      options: ["1 ile kapat", "0 ile kapat"],
+      results: [
+        "Sekiz başlangıç sekiz ayrı üçlü verir.",
+        "000 üçlüsü iki kez görülür, 111 hiç görülmez. Sekiz başlangıçtan yedi farklı üçlü çıkar.",
+      ],
+      captions: [
+        null,
+        [
+          "00010110 dizisini çembere yerleştir. Son boncuğu değiştirince başa sarılan pencereleri de izle.",
+          null,
+          "Pencere son boncuktan başa sardığında 000 yeniden görülür. 111 kutusu boş kalır.",
+        ],
+      ],
     },
   );
   define(

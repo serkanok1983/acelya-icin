@@ -32,8 +32,8 @@
   }
   add(
     "fibo+pascal",
-    "Sekiz döşemenin sığ köşegeni",
-    "Beş birimlik şeridi kare ve domino taşlarıyla her olası biçimde döşe. Aynı örnekler Pascal üçgeninde nerede duruyor?",
+    "Döşemelerin sığ köşegeni",
+    "Seçtiğin şeridi kare ve domino taşlarıyla her olası biçimde döşe. Aynı örnekler Pascal üçgeninde nerede duruyor?",
     [
       ["Döşe", "Bir kare bir, bir domino iki hücre kaplar. Beş hücreyi tam örten sekiz farklı sıra vardır."],
       [
@@ -46,12 +46,13 @@
       ],
     ],
     (g, t) => {
-      let sets = tilings(5).sort((a, b) => b.length - a.length),
+      const length = g.choice ? 4 : 5;
+      let sets = tilings(length).sort((a, b) => b.length - a.length),
         active = Math.min(2, Math.floor(t * 3)),
         pts = [];
       sets.forEach((tiles, j) => {
         let pos = 0,
-          k = 5 - tiles.length;
+          k = length - tiles.length;
         tiles.forEach((w) => {
           let x = 77 + pos * 35,
             y = 74 + j * 29;
@@ -60,12 +61,12 @@
           pos += w;
         });
       });
-      center(g, 164, 47, "Beş hücrelik şerit", 18);
+      center(g, 164, 47, g.choice ? "Dört hücrelik şerit" : "Beş hücrelik şerit", 18);
       for (let n = 0; n <= 5; n++)
         for (let k = 0; k <= n; k++) {
           let x = 544 + (k - n / 2) * 43,
             y = 61 + n * 45,
-            is = n + k === 5;
+            is = n + k === length;
           g.circle(x, y, 16, is ? palette[k] : "#273f4a");
           center(g, x, y + 6, choose(n, k), 16, is ? ink : muted);
           if (is) pts.push([x, y]);
@@ -73,13 +74,29 @@
       g.path(pts, gold, 1.3);
       const a = pts[2 - active];
       g.circle(a[0], a[1], 21, null, paper, 2);
-      formula(g, "F₆ = 1 + 4 + 3 = 8");
+      formula(g, g.choice ? "F₅ = 1 + 3 + 1 = 5" : "F₆ = 1 + 4 + 3 = 8");
     },
   );
+  scenes["fibo+pascal"].choices = {
+    label: "Şeridin uzunluğu",
+    options: ["Beş hücre", "Dört hücre"],
+    results: [
+      "Beş hücrenin sekiz döşemesi Pascal üçgeninde 1 + 4 + 3 biçiminde gruplanır.",
+      "Komşu sığ köşegende C(4,0) + C(3,1) + C(2,2) = 1 + 3 + 1 = 5 elde edilir.",
+    ],
+    captions: [
+      null,
+      [
+        "Dört hücreyi tekli kare ve ikili dominolarla boşluksuz ört.",
+        "Hiç domino yoksa bir, bir domino varsa üç, iki domino varsa bir sıra bulunur.",
+        "Komşu sığ köşegende C(4,0) + C(3,1) + C(2,2) = 1 + 3 + 1 = 5 elde edilir.",
+      ],
+    ],
+  };
   add(
     "fibo",
     "Kareler büyürken alan nereye gider?",
-    "Her yeni karenin kenarı önceki dikdörtgenin uzun kenarına tam oturur. Yedi kareyi bir arada gör.",
+    "Her yeni karenin kenarı önceki dikdörtgenin uzun kenarına tam oturur. Son kareyi değiştirip alanı karşılaştır.",
     [
       ["Başla", "Yan yana gelen iki birim kare 1 × 2 dikdörtgenini oluşturur."],
       ["Ekle", "Bir sonraki kareyi uzun kenara ekle. Yeni uzun kenar önceki iki kenarın toplamıdır."],
@@ -99,8 +116,8 @@
           [-3, 3, 13],
         ],
         scale = 19;
-      let count = Math.min(7, 2 + Math.floor(t * 5.999));
-      data.forEach(([x, y, s], i) => {
+      let count = Math.min(g.choice ? 6 : 7, 2 + Math.floor(t * (g.choice ? 4.999 : 5.999)));
+      data.slice(0, g.choice ? 6 : 7).forEach(([x, y, s], i) => {
         let xx = 69 + (y + 5) * scale,
           yy = 66 + (10 - x - s) * scale;
         g.rect(
@@ -120,9 +137,25 @@
       center(g, 608, 179, data[count - 1][2] + " × " + data[count - 1][2], 36, palette[count - 1]);
       center(g, 608, 246, "Alan toplamı", 20, muted);
       center(g, 608, 289, sum, 34, paper);
-      formula(g, "1² + 1² + 2² + 3² + 5² + 8² + 13² = 273");
+      formula(g, g.choice ? "1² + 1² + 2² + 3² + 5² + 8² = 104" : "1² + 1² + 2² + 3² + 5² + 8² + 13² = 273");
     },
   );
+  scenes["fibo"].choices = {
+    label: "Son eklenen kare",
+    options: ["13 × 13", "8 × 8"],
+    results: [
+      "Yedi karenin toplam alanı 13 × 21 = 273 birimkaredir.",
+      "Altı karenin alanları toplamı 1 + 1 + 4 + 9 + 25 + 64 = 104’tür. Dikdörtgenin 8 × 13 alanı aynı sayıyı verir.",
+    ],
+    captions: [
+      null,
+      [
+        "İki birim kareyi yine yan yana koy.",
+        "Kenarı sekiz olan kareyi ekleyince dur. Dikdörtgenin kenarlarını kare parçalarıyla karşılaştır.",
+        "Altı karenin alanları toplamı 1 + 1 + 4 + 9 + 25 + 64 = 104’tür. Dikdörtgenin 8 × 13 alanı aynı sayıyı verir.",
+      ],
+    ],
+  };
   add(
     "tek-sayi-toplam3",
     "Bir kareyi dışarıdan büyüt",
@@ -302,11 +335,13 @@
           [85, 111, 6],
           [179, 110, 3],
         ],
-        lower = [
-          [62, 260, 13],
-          [141, 260, 40],
-          [212, 242, 20],
-        ],
+        lower = g.choice
+          ? [[172, 243, 20]]
+          : [
+              [62, 260, 13],
+              [141, 260, 40],
+              [212, 242, 20],
+            ],
         common = [
           [289, 178, 10],
           [361, 178, 5],
@@ -352,5 +387,21 @@
       formula(g, "Aynı sayı  →  aynı devam");
     },
   );
+  scenes["collatz"].choices = {
+    label: "İkinci dizinin başlangıcı",
+    options: ["13", "20"],
+    results: [
+      "13 başlangıcı 40 ve 20 üzerinden üç adımda 10’a ulaşır.",
+      "Yollar yine 10’da birleşir. İkinci başlangıçtan ortak noktaya gelmek bu kez üç adım yerine bir adım sürer.",
+    ],
+    captions: [
+      null,
+      [
+        "Birinci başlangıç 6 olarak kalır. İkinci başlangıcı 20’ye getir.",
+        "20 çift olduğu için tek adımda 10’a iner. Üst yol 6’dan 3’e, ardından 10’a ilerler.",
+        "Yollar yine 10’da birleşir. İkinci başlangıçtan ortak noktaya gelmek bu kez üç adım yerine bir adım sürer.",
+      ],
+    ],
+  };
   window.AcelyaScenes.register(scenes);
 })();

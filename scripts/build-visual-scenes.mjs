@@ -28,6 +28,21 @@ const window = {
             typeof scene.draw === "function",
           slug + " · eksik görsel anlatım",
         );
+        const { choices } = scene;
+        const validText = (value) => typeof value === "string" && value.trim().length > 0;
+        assert(validText(choices?.label), slug + " · koşul başlığı eksik");
+        assert(Array.isArray(choices.options) && choices.options.length >= 2 &&
+          choices.options.every(validText) && new Set(choices.options).size === choices.options.length,
+          slug + " · en az iki ayrı koşul gerekli");
+        if (choices.results) {
+          assert(choices.results.length === choices.options.length && choices.results.every(validText) &&
+            new Set(choices.results).size === choices.results.length, slug + " · karşılaştırma sonuçları eksik");
+        }
+        if (choices.captions) {
+          assert(choices.captions.length === choices.options.length && choices.captions.every(row =>
+            row == null || (Array.isArray(row) && row.length <= scene.steps.length &&
+              row.every(text => text == null || validText(text)))), slug + " · koşulun adım anlatımı eksik");
+        }
         owners.set(slug, pack);
       }
     },

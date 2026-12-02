@@ -104,6 +104,8 @@ button:hover {
 }
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
 .window:focus-visible {
   outline: 3px solid #ffd089;
   outline-offset: -3px;
@@ -136,6 +138,58 @@ input:focus-visible,
   margin: 0;
   accent-color: var(--teal);
   cursor: pointer;
+}
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  color: var(--mist);
+}
+.rate select {
+  color: var(--paper);
+  background: #1b323e;
+  border: 1px solid #58717b;
+  border-radius: 5px;
+  min-height: 44px;
+  padding-inline: 0.35em;
+  font: inherit;
+  cursor: pointer;
+}
+.comparison {
+  margin: 0 clamp(16px, 4.4vw, 42px);
+}
+.comparison summary {
+  width: fit-content;
+  min-height: 44px;
+  align-content: center;
+  color: var(--teal);
+  font:
+    600 14px/1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.comparison dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  margin: 0 0 0.6em;
+}
+.comparison dl > div {
+  padding: 0.65em 0.85em;
+  border-inline-start: 3px solid #55707a;
+  background: #172c36;
+}
+.comparison dl > .selected {
+  border-color: var(--teal);
+}
+.comparison dt {
+  font-weight: 650;
+  color: var(--paper);
+}
+.comparison dd {
+  margin: 0.2em 0 0;
+  color: #cbdcd9;
+  line-height: 1.5;
 }
 .zoom {
   color: #b8d6d5;
@@ -204,6 +258,20 @@ input:focus-visible,
   accent-color: var(--teal);
 }
 @media (max-width: 540px) {
+  .transport {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0 12px;
+  }
+  .time {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+  .play {
+    justify-self: start;
+  }
+
   .chapters {
     gap: 2px;
   }

@@ -47,7 +47,7 @@
     b,
     "aritmetik-ve-sayilar",
     "Aynı karo iki şeridi de döşer mi?",
-    "Uzunlukları 18 ve 12 birim olan iki şeridi kesmeden döşemek istiyorsun. Kalan parça en büyük ortak ölçüyü ele verir.",
+    "Biri 18 birim uzunluğunda olan iki şeridi kesmeden döşemek istiyorsun. Kalan parça en büyük ortak ölçüyü ele verir.",
     [
       [
         "Uzunlukları hizala",
@@ -64,17 +64,47 @@
     ],
     (g, t) => {
       const x = 104,
-        s = 31;
-      [18, 12].forEach((n, j) => {
+        s = 31,
+        shorter = g.choice ? 15 : 12,
+        unit = 18 - shorter;
+      [18, shorter].forEach((n, j) => {
         const y = 90 + j * 113;
         g.rect(x, y, s * n, 54, j ? "#38676b" : "#314e63", C.white, 2);
         for (let i = 1; i < n; i++)
-          g.line(x + i * s, y, x + i * s, y + (i % 6 ? 9 : 54), i % 6 ? C.dim : C.sun, 1.5);
+          g.line(x + i * s, y, x + i * s, y + (i % unit ? 9 : 54), i % unit ? C.dim : C.sun, 1.5);
         ink(g, x + s * n + 15, y + 34, n, 19, C.white, "left");
       });
       const p = part(t, 0.14, 0.8);
-      g.rect(L(x + 12 * s, x, p), L(90, 203, p) - 40 * Math.sin(pi * p), s * 6, 54, "#e6b461b0", C.sun, 2);
-      note(g, "18 − 12 = 6", "18 = 3 × 6    12 = 2 × 6");
+      g.rect(
+        L(x + shorter * s, x, p),
+        L(90, 203, p) - 40 * Math.sin(pi * p),
+        s * unit,
+        54,
+        "#e6b461b0",
+        C.sun,
+        2,
+      );
+      note(
+        g,
+        "18 − " + shorter + " = " + unit,
+        g.choice ? "18 = 6 × 3    15 = 5 × 3" : "18 = 3 × 6    12 = 2 × 6",
+      );
+    },
+    {
+      label: "Alt şeridin uzunluğu",
+      options: ["12 birim", "15 birim"],
+      results: [
+        "18 ve 12 birimlik şeritleri aynı büyüklükteki en uzun altılık parçalar döşer.",
+        "18 ve 15 birimlik şeritlerde kalan uç 3 birimdir. Üst şeride altı, alt şeride beş kez sığar.",
+      ],
+      captions: [
+        null,
+        [
+          "Uzun şeridin altına 15 birimi hizala. Açıkta kaç çentik kaldı?",
+          "Üç birimlik ucu alt şeride taşı. Beş parça onu tam kaplar.",
+          "Her ortak bölen üç birimlik farkı da böler. Üç iki şeridi de döşediği için en büyük ortak bölen 3’tür.",
+        ],
+      ],
     },
   );
   define(
@@ -97,9 +127,9 @@
       ],
     ],
     (g, t) => {
-      const primes = [2, 3, 5],
+      const primes = g.choice ? [2, 3] : [2, 3, 5],
         colors = [C.ice, C.sun, C.sky],
-        threshold = t * 3;
+        threshold = t * primes.length;
       for (let n = 2; n <= 30; n++) {
         const x = 70 + ((n - 2) % 10) * 68,
           y = 90 + Math.floor((n - 2) / 10) * 77;
@@ -114,7 +144,23 @@
         if (primes.includes(n) && threshold >= primes.indexOf(n))
           g.circle(x, y - 7, 23, null, colors[primes.indexOf(n)], 2);
       }
-      note(g, "Alt çizgi · bir asalın katı", "Kalan 10 asal");
+      note(g, "Alt çizgi · bir asalın katı", g.choice ? "Son tarama · 3" : "Son tarama · 5");
+    },
+    {
+      label: "Eleğin son adımı",
+      options: ["5’in katlarına kadar", "3’ün katlarında dur"],
+      results: [
+        "30’a kadar 10 sayı işaretsiz kalır. Hepsi asaldır.",
+        "11 sayı işaretsiz kalır. İçlerinde 5 × 5 = 25 de vardır.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "9’dan itibaren üçün katlarını işle. Beşin katlarına geçmeden eleği durdur.",
+          "25 hiçbir çizgi almadı. Bir sayının kısaltılmış elekten geçmesi, asallığını kanıtlamaya yetmez.",
+        ],
+      ],
     },
   );
   define(
@@ -140,7 +186,7 @@
       const x = 295,
         y = 185,
         r = 116,
-        a = t * U,
+        a = (g.choice ? -1 : 1) * t * U,
         p = [x + r * Math.cos(a), y - r * Math.sin(a)];
       g.circle(x, y, r, null, C.grid, 3);
       g.line(x - r - 16, y, x + r + 16, y, C.dim, 1);
@@ -153,7 +199,19 @@
       token(g, ...p, C.white, 6);
       ink(g, 593, 149, "cos θ = " + F(Math.cos(a)), 24, C.ice);
       ink(g, 593, 215, "sin θ = " + F(Math.sin(a)), 24, C.sun);
-      note(g, "Birim yarıçap", "θ = " + F(t * 360, 0) + "°");
+      note(g, "Birim yarıçap", "θ = " + F((a * 180) / pi, 0) + "°");
+    },
+    {
+      label: "Dönme yönü",
+      options: ["Saat yönünün tersi", "Saat yönü"],
+      results: [
+        "İlk çeyrek turda düşey izdüşüm +1’e çıkar.",
+        "İlk çeyrek turda düşey izdüşüm −1’e iner. İki yönde de yatay izdüşüm aynıdır.",
+      ],
+      captions: [
+        null,
+        ["Saat yönünde dönünce açılar negatif ölçülür. Çemberin yarıçapı yine birdir.", null, null],
+      ],
     },
   );
   define(
@@ -207,7 +265,8 @@
         true,
       );
       g.line(115, 244, 689, 244, C.dim, 5);
-      const lift = part(t, 0.13, 0.48),
+      const coins = g.choice ? 6 : 8,
+        lift = part(t, 0.13, 0.48),
         lift2 = part(t, 0.51, 0.88);
       [212, 587].forEach((x) => g.line(x - 122, 220, x + 122, 220, C.sky, 5));
       bag(157, 214);
@@ -216,7 +275,7 @@
       bag(223, 214 - 76 * lift);
       bag(519, 214 - 76 * lift);
       g.ctx.restore();
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < coins; i++) {
         const x = 564 + (i % 4) * 23,
           y = 206 - 23 * Math.floor(i / 4);
         g.ctx.save();
@@ -225,7 +284,23 @@
         if (i < 3) token(g, 269 + i * 16, 206 - 65 * lift2, C.ice, 7);
         g.ctx.restore();
       }
-      note(g, "2x + 3 = x + 8", t > 0.8 ? "x = 5" : "İki kefe dengede");
+      note(g, "2x + 3 = x + " + coins, t > 0.8 ? "x = " + (coins - 3) : "İki kefe dengede");
+    },
+    {
+      label: "Sağ kefedeki pul sayısı",
+      options: ["8 pul", "6 pul"],
+      results: [
+        "İki kefeden birer kese ve üçer pul alındığında sağda beş pul kalır. Bir kese beş pul ağırlığındadır.",
+        "Aynı işlemlerden sonra sağda üç pul kalır. Bir kese üç pul ağırlığındadır.",
+      ],
+      captions: [
+        null,
+        [
+          "Sol kefede iki kese ve üç pul, sağ kefede bir kese ve altı pul var.",
+          null,
+          "Sol kefede bir kese, sağ kefede üç pul kalır. Eşitlik x = 3 biçiminde okunur.",
+        ],
+      ],
     },
   );
   define(
@@ -250,8 +325,8 @@
     (g, t) => {
       const x = 164,
         y = 259,
-        w = 362,
-        h = 160,
+        w = 360,
+        h = g.choice ? 120 : 180,
         d = 82,
         k = part(t, 0.15, 0.88);
       g.path(
@@ -278,15 +353,23 @@
         true,
       );
       dash(g, x + d, y - h, x + d, y, C.white);
-      ink(g, x + w / 2 + 50, 294, "taban", 19);
-      note(g, "Taşınan parça · dik üçgen", "Alan = taban × yükseklik");
+      ink(g, x + w / 2 + 50, 294, "taban · 6", 19);
+      note(g, "Taşınan parça · dik üçgen", g.choice ? "6 × 2 = 12 birimkare" : "6 × 3 = 18 birimkare");
+    },
+    {
+      label: "Tabana dik yükseklik",
+      options: ["3 birim", "2 birim"],
+      results: [
+        "Taban 6 ve yükseklik 3 birimken parçalar 18 birimkarelik dikdörtgeni doldurur.",
+        "Aynı 6 birimlik tabanda yükseklik 2 olunca taşınan parçalar 12 birimkareyi doldurur.",
+      ],
     },
   );
   define(
     b,
     "grup-teorisi",
     "Aynı iki hareketin sırası önemli mi?",
-    "Köşelerine dört ayrı renk takılmış iki kareyi yan yana koy. İkisine de bir çeyrek dönüş ve bir ayna yansıması uygula.",
+    "Köşelerine dört ayrı renk takılmış iki kareyi yan yana koy. İkisine de bir dönüş ve bir ayna yansıması uygula.",
     [
       ["Köşeleri işaretle", "Kareler ilk anda aynı. Bir rengin yerini aklında tutarak iki işlemi takip et."],
       [
@@ -311,7 +394,7 @@
           [65, 65],
           [-65, 65],
         ].map(([a, b]) => {
-          const angle = (pi / 2) * (i ? u : v),
+          const angle = (g.choice ? pi : pi / 2) * (i ? u : v),
             m = Math.cos(pi * (i ? v : u));
           if (i) a *= m;
           let X = a * Math.cos(angle) - b * Math.sin(angle),
@@ -326,14 +409,30 @@
         });
         ink(g, x, 305, i ? "Yansıt → döndür" : "Döndür → yansıt", 20);
       });
-      note(g, "Düşey ayna · saat yönünde çeyrek tur", "Köşe 1’i izle");
+      note(g, g.choice ? "Düşey ayna · yarım tur" : "Düşey ayna · çeyrek tur", "Köşe 1’i izle");
+    },
+    {
+      label: "Aynaya eşlik eden dönüş",
+      options: ["Çeyrek tur", "Yarım tur"],
+      results: [
+        "Çeyrek dönüş ve yansıma farklı sırada uygulanınca birinci köşe iki farklı yerde biter.",
+        "Yarım dönüş ve yansıma her iki sırada da aynı köşeleri çakıştırır.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "Solda önce yarım dönüş, sonra yansıma uygulanıyor. Sağda bu iki işlemin sırası değişiyor.",
+          "İşaretli dört köşeyi ikişer ikişer eşleştir. Yarım dönüş, bu yansımayla sırayı değiştirince aynı sonucu verir.",
+        ],
+      ],
     },
   );
   define(
     b,
     "karmasik-sayilar",
-    "Bir ok i ile çarpılırsa",
-    "Karmaşık sayıyı düzlemde ucundan tut. Her i çarpımında yönün nasıl değiştiğini, çemberin yarıçapının nasıl korunduğunu izle.",
+    "Bir çarpım bir oku nasıl döndürür?",
+    "Karmaşık sayıyı düzlemde ucundan tut. Her çarpımda yönün nasıl değiştiğini, çemberin yarıçapının nasıl korunduğunu izle.",
     [
       [
         "Oku yerleştir",
@@ -352,7 +451,7 @@
       const x = 333,
         y = 187,
         r = 52,
-        a = U * t;
+        a = (g.choice ? -1 : 1) * U * t;
       g.line(120, y, 552, y, C.grid, 2);
       g.line(x, 45, x, 320, C.grid, 2);
       g.circle(x, y, r * Math.sqrt(5), null, C.grid, 1.5);
@@ -361,10 +460,29 @@
       g.line(x, y, x + 2 * r, y - r, C.dim, 2);
       arrow(g, x, y, x + X * r, y - Y * r, C.ice, 4);
       token(g, x + X * r, y - Y * r, C.sun, 7);
-      ["2 + i", "−1 + 2i", "−2 − i", "1 − 2i", "2 + i"].forEach((s, j) => {
+      (g.choice
+        ? ["2 + i", "1 − 2i", "−2 − i", "−1 + 2i", "2 + i"]
+        : ["2 + i", "−1 + 2i", "−2 − i", "1 − 2i", "2 + i"]
+      ).forEach((s, j) => {
         if (j === Math.min(4, Math.floor(t * 4))) ink(g, 636, 187, s, 25, C.sun);
       });
       note(g, "Aynı çember üzerinde dört çarpım", "|z| = √5");
+    },
+    {
+      label: "Çarpan",
+      options: ["i", "−i"],
+      results: [
+        "İlk çarpım 2 + i’yi −1 + 2i’ye taşır. Ok saat yönünün tersine döner.",
+        "İlk çarpım 2 + i’yi 1 − 2i’ye taşır. Ok saat yönünde döner. İki çarpan da uzunluğu korur.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "−i ile çarpınca (x, y) çifti (y, −x) olur. İlk çeyrek dönüşün ucu 1 − 2i’dir.",
+          "(−i)² = −1 olduğu için iki dönüşte nokta tam karşıya geçer. Dört dönüşte başa gelir.",
+        ],
+      ],
     },
   );
   define(
@@ -502,7 +620,7 @@
     b,
     "lineer-cebir-ve-ozdegerler",
     "Gerilmiş bir yüzeyde dönmeyen oklar",
-    "Esnek bir yüzeyi yatay yönde iki katına kadar çek. Üç okun hangileri ilk doğrultusunda kalıyor?",
+    "Esnek bir yüzeyi seçtiğin eksenlerde iki katına kadar çek. Üç okun hangileri ilk doğrultusunda kalıyor?",
     [
       [
         "Okları sabitle",
@@ -519,12 +637,13 @@
     ],
     (g, t) => {
       const x = 315,
-        y = 205,
-        s = 51,
-        k = 1 + t;
+        y = 177,
+        s = 35,
+        k = 1 + t,
+        vertical = g.choice ? k : 1;
       for (let i = -2; i <= 2; i++) {
-        g.line(x + i * s * k, y - 121, x + i * s * k, y + 121, C.grid, 1);
-        g.line(x - 2 * s * k, y + i * s, x + 2 * s * k, y + i * s, C.grid, 1);
+        g.line(x + i * s * k, y - 2 * s * vertical, x + i * s * k, y + 2 * s * vertical, C.grid, 1);
+        g.line(x - 2 * s * k, y + i * s * vertical, x + 2 * s * k, y + i * s * vertical, C.grid, 1);
       }
       [
         [1.8, 0, C.ice],
@@ -532,11 +651,27 @@
         [1.2, 1.25, C.red],
       ].forEach(([a, b, c]) => {
         dash(g, x, y, x + s * a, y - s * b, C.dim);
-        arrow(g, x, y, x + s * a * k, y - s * b, c, 4);
+        arrow(g, x, y, x + s * a * k, y - s * b * vertical, c, 4);
       });
       ink(g, 634, 155, "x ↦ " + F(k, 1) + "x", 22, C.ice);
-      ink(g, 634, 207, "y ↦ y", 22, C.sun);
-      note(g, "Çapraz yön nasıl değişiyor?", "A = köşegen(2, 1)");
+      ink(g, 634, 207, "y ↦ " + F(vertical, 1) + "y", 22, C.sun);
+      note(g, "Çapraz yön nasıl değişiyor?", g.choice ? "A = köşegen(2, 2)" : "A = köşegen(2, 1)");
+    },
+    {
+      label: "Gerilen eksenler",
+      options: ["Yalnız yatay", "İki eksen birlikte"],
+      results: [
+        "Yatay ve düşey doğrultular korunur. Çapraz ok yataya yaklaşır.",
+        "İki eksen de aynı oranda uzayınca her ok ilk doğrultusunu korur. Her sıfırdan farklı vektör özvektördür.",
+      ],
+      captions: [
+        null,
+        [
+          null,
+          "Yatay ve düşey bileşenler aynı çarpanla büyür. Çapraz oku başlangıç iziyle karşılaştır.",
+          "Her doğrultu korunur. Son durumda her sıfırdan farklı vektörün özdeğeri 2’dir.",
+        ],
+      ],
     },
   );
   define(
@@ -602,11 +737,12 @@
           [7, 7],
           [0, 7],
         ],
+        shortLeg = g.choice ? 2 : 3,
         knots = [
-          [3, 0],
-          [7, 3],
-          [4, 7],
-          [0, 4],
+          [shortLeg, 0],
+          [7, shortLeg],
+          [7 - shortLeg, 7],
+          [0, 7 - shortLeg],
         ];
       g.rect(x, y, 7 * s, 7 * s, null, C.dim, 2);
       g.path(
@@ -632,7 +768,27 @@
         );
       });
       ink(g, 378, 194, "c²", 31, C.sun);
-      note(g, "Dört üçgenin her biri · 3 × 4 / 2", "49 − 24 = 25");
+      note(
+        g,
+        g.choice ? "Her üçgen · 2 × 5 / 2" : "Her üçgen · 3 × 4 / 2",
+        g.choice ? "49 − 20 = 29" : "49 − 24 = 25",
+      );
+    },
+    {
+      label: "Üçgenin dik kenarları",
+      options: ["3 ve 4", "2 ve 5"],
+      results: [
+        "Dört üçgen toplam 24 birimkare kaplar. İç karenin alanı 49 − 24 = 25 olur.",
+        "Dört üçgen toplam 20 birimkare kaplar. İç karenin alanı 49 − 20 = 29 olur.",
+      ],
+      captions: [
+        null,
+        [
+          "Her üçgenin kenarları 2 ve 5 birim. Dış çerçevenin kenarı yine 7 birimdir.",
+          null,
+          "Her üçgen 5 birimkare kaplar. Dıştaki 49 birimkareden dört kez 5 çıkınca içeride 29 birimkare kalır.",
+        ],
+      ],
     },
   );
   define(
