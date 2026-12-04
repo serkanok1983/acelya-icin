@@ -424,7 +424,7 @@ try {
     // Defter, tek koşul değiştiğinde yazılan ara yorumu da kendi kayıt sırasında gösterir.
     const left = integral.getByRole("combobox", { name: "Soldaki tur" });
     const right = integral.getByRole("combobox", { name: "Sağdaki tur" });
-    const columns = integral.locator(".round-columns > .round-column");
+    const columns = integral.locator(".round-picker .round-columns > .round-column");
     const assertOrder = async () => {
       assert.deepEqual(await roundList.evaluateAll(cards => cards.map(card => card.id)), historyIds.map(id => "integral-" + id));
       const summaries = await roundList.locator("summary").allTextContents();
@@ -441,10 +441,9 @@ try {
       [["İki durumda da alanın süreyle artmasını bekliyorum.", observed, thirdReflections[0]],
         ["Daha küçük ivmede aynı sürede daha az yol bekliyorum.", alternativeResult, thirdReflections[1]]],
     ];
-    const assertPair = async (leftIndex, rightIndex) => {
-      assert.deepEqual([await left.inputValue(), await right.inputValue()], [historyIds[leftIndex], historyIds[rightIndex]]);
+    const assertRoundColumns = async (visibleColumns, leftIndex, rightIndex) => {
       for (const [side, index] of [leftIndex, rightIndex].entries()) {
-        const column = columns.nth(side);
+        const column = visibleColumns.nth(side);
         assert.equal(await column.getAttribute("data-round-id"), historyIds[index]);
         assert.deepEqual(await column.locator(":scope > dl dd").allTextContents(), roundComments[index]);
         for (const [option, condition] of conditionNames.entries()) {
@@ -452,6 +451,10 @@ try {
           assert.deepEqual(await trial.locator("dd").allTextContents(), roundTrials[index][option], (index + 1) + ". tur · " + condition);
         }
       }
+    };
+    const assertPair = async (leftIndex, rightIndex) => {
+      assert.deepEqual([await left.inputValue(), await right.inputValue()], [historyIds[leftIndex], historyIds[rightIndex]]);
+      await assertRoundColumns(columns, leftIndex, rightIndex);
     };
     await assertOrder();
     await assertPair(2, 3);
@@ -540,6 +543,100 @@ try {
     await right.selectOption(historyIds[3]);
     await assertPair(0, 3);
     assert.equal(await otherCards.count(), 2);
+
+    // Kaydedilen bağımsız not, iki turun yorum ve deney görüntülerini birlikte taşır.
+    const pairForm = integralPicker.locator(".pair-note-form");
+    const pairChange = pairForm.getByRole("textbox", { name: "Bu iki tur arasında fikrin nasıl değişti?" });
+    const pairSupport = pairForm.getByRole("textbox", { name: "Bu yorumunu hangi gözleme dayandırıyorsun?" });
+    const pairSave = pairForm.getByRole("button");
+    const openPair = pairForm.getByRole("link", { name: "Kayıtlı notumu aç" });
+    const records = integral.locator(".pair-notes .pair-record");
+    const writePair = async ([change, support]) => {
+      await pairChange.fill(change);
+      await pairSupport.fill(support);
+      if (await pairSave.isEnabled()) await pairSave.click();
+    };
+    await right.selectOption(historyIds[2]);
+    const note13 = ["Yüksekliğin etkisini süreyi sabit tutarak ayırdım.", "İki denemede tabanlar eşit kaldı."];
+    for (const invalid of [["  ", note13[1]], [note13[0], "  "]]) {
+      await writePair(invalid);
+      assert.equal(await records.count(), 0, "Değişim ve dayanak birlikte yazılmalı");
+    }
+    const first13 = ["Üçgenlerin yüksekliklerini iki izleyişte de karşılaştırdım.", note13[1]];
+    await writePair(first13);
+    await openPair.waitFor();
+    const link13 = await openPair.getAttribute("href");
+    await left.selectOption(historyIds[2]);
+    await assertPair(2, 0);
+    assert.deepEqual([await pairChange.inputValue(), await pairSupport.inputValue()], first13);
+    await writePair(note13);
+    await records.locator("summary").filter({ hasText: note13[0] }).waitFor();
+    assert.equal(await openPair.getAttribute("href"), link13);
+    assert.equal(await records.count(), 1, "Ters sırada güncelleme aynı çift için ikinci not açtı");
+    await left.selectOption(historyIds[0]);
+    await right.selectOption(historyIds[3]);
+    assert.deepEqual([await pairChange.inputValue(), await pairSupport.inputValue()], ["", ""]);
+    await writePair(["Karar verirken son hızı ve alanı birlikte okudum.", "Dördüncü turda taranan bölgeye baktım."]);
+    await openPair.waitFor();
+    const link14 = await openPair.getAttribute("href");
+    assert.notEqual(link14, link13);
+    assert.equal(await records.count(), 2);
+    const peer = await context.newPage();
+    await peer.goto(url(roundThreeHref));
+    const peerPicker = peer.locator('.lesson-history[data-lesson="integral"] .round-picker');
+    await peerPicker.getByRole("combobox", { name: "Soldaki tur" }).selectOption(historyIds[0]);
+    await peerPicker.getByRole("combobox", { name: "Sağdaki tur" }).selectOption(historyIds[3]);
+    const peerRecord = peer.locator(new URL(link14, book.url()).hash);
+    await peerRecord.locator("summary").click();
+    const peerChange = peerPicker.locator('.pair-note-form textarea[name="change"]');
+    const unsaved = "Bu sekmede henüz kaydetmediğim alan yorumu.";
+    await peerChange.fill(unsaved);
+    const note14 = ["Kararımı son hızdan bütün eğrinin altındaki alana taşıdım.", "Dördüncü turda taralı kareleri saydım."];
+    await writePair(note14);
+    await peerRecord.locator(".pair-reading").getByText(note14[0], { exact: true }).waitFor();
+    assert.equal(await peerChange.inputValue(), unsaved, "Başka sekmeden güncelleme çift notumun taslağını sildi");
+    await peerPicker.getByRole("button", { name: "Karşılaştırma notumu güncelle" }).click();
+    await peerPicker.getByRole("button", { name: "Taslağı bırakıp güncel kaydı yükle" }).click();
+    assert.equal(await peerChange.inputValue(), note14[0], "Eski taslak güncel kaydın üzerine yazıldı");
+    assert.equal(await records.count(), 2, "Düzenleme aynı çift için fazladan bir kayıt üretti");
+    await peer.close();
+    await openPair.click();
+    await book.reload();
+    const archive = href => book.locator(new URL(href, book.url()).hash);
+    const assertArchive = async (href, expected, start, end) => {
+      const record = archive(href);
+      const reading = record.locator(".pair-reading");
+      await reading.waitFor();
+      assert.deepEqual(await reading.locator("dd").allTextContents(), expected);
+      await assertRoundColumns(record.locator(".round-columns > .round-column"), start, end);
+    };
+    await assertArchive(link14, note14, 0, 3);
+    await book.setViewportSize({ width: comparisonWidth, height: 800 });
+    assert(await book.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Kayıtlı karşılaştırma ekranı taştı");
+    await book.setViewportSize({ width, height: 800 });
+    const editedLast = ["Karşılaştırmayı eğrilerin altında kalan kare sayısıyla yaptım.", "Dördüncü turdaki iki taralı bölgeyi yeniden saydım."];
+    const editedLastReflection = "Yeniden bakınca sınırdaki yarım kareleri de saydım.";
+    await conditions.nth(1).check();
+    await observation(page).getByRole("textbox").fill(editedLastReflection);
+    await observation(page).getByRole("button").click();
+    await saveComment(...editedLast);
+    await roundList.nth(3).locator("summary").filter({ hasText: editedLast[0] }).waitFor();
+    await assertArchive(link14, note14, 0, 3);
+    await archive(link14).getByRole("button", { name: "Bu notu düzenle" }).click();
+    await assertPair(0, 3);
+    await integralPicker.getByRole("button", { name: "Turların güncel hâlini gör" }).click();
+    assert.deepEqual(await columns.nth(1).locator(":scope > dl dd").allTextContents(), editedLast);
+    await columns.nth(1).getByText(editedLastReflection, { exact: true }).waitFor();
+    await integralPicker.getByRole("button", { name: "Notumun dayandığı turlara dön" }).click();
+    await assertPair(0, 3);
+    assert.deepEqual([await pairChange.inputValue(), await pairSupport.inputValue()], note14);
+    await book.goto(url("defterim.html"));
+    await book.reload();
+    await archive(link13).locator("summary").click();
+    await assertArchive(link13, note13, 0, 2);
+    await book.goto(url(roundThreeHref));
+    await assertSides(lastHistory, revisedRoundTwo, roundThree);
+    assert.equal(await changeField(lastHistory).inputValue(), thirdChange, "Keyfi çift notu önceden kaydedilmiş değişim notunun yerini aldı");
     await forecast(second).getByRole("button").click();
     await comparison(page).waitFor({ state: "hidden" });
     await second.close();
@@ -570,6 +667,6 @@ try {
     await page.getByText("Bu tarayıcıda yerel kayıtlara erişilemiyor.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, değişim notu, dört yorum arasından iki tur seçimi, koşul gözlemleri, ders ayrımı, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
+    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, değişim notu, dört yorum arasından iki tur seçimi, koşul gözlemleri, ders ayrımı, seçili çift notları ve özgün gözlemler, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
   }
 } finally { await browser.close(); }

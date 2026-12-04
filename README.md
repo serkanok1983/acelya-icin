@@ -31,6 +31,8 @@ Kişisel öğrenme defteri ilk yanıtını, atölyenin sunduğu karşılaştırm
 sonradan yazdığın yorumu bu tarayıcıda birlikte saklar. Eski kayıtlar da
 görünür. Her dersteki karşılaştırma yorumlarını tur sırasıyla okuyabilir,
 istediğin iki turu seçip sonuçlarını ve dayandığın gözlemleri yan yana görebilirsin.
+Fikrinin nasıl değiştiğini ve hangi gözlemin etkili olduğunu yazdığında,
+notunu seçtiğin iki turun o sıradaki kayıtlarıyla birlikte yeniden açabilirsin.
 Önceki sürümlerde üzerine yazılmış bir yanıt için eldeki en eski
 kayıt gösterilir. [Defterim](defterim.html)
 

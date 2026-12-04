@@ -378,6 +378,18 @@ try {
   for (const [index, texts] of [[conclusion, evidence, shoreReflection, reflection], [thirdConclusion, thirdEvidence, ...thirdReflections]].entries()) {
     for (const text of texts) assert((await columns.nth(index).textContent()).includes(text));
   }
+  const pairForm = pick.locator(".pair-note-form");
+  const changeInThinking = "İlk turda kaç ölçüm yapıldığına bakıyordum. Üçüncü turda noktaların göle nasıl dağıldığına baktım.";
+  const supportingObservation = "Her iki ölçümde on nokta vardı. Gölün ortasını da örnekleyince ortalama 19,8 °C oldu.";
+  await pairForm.getByLabel("Bu iki tur arasında fikrin nasıl değişti?").fill(changeInThinking);
+  await pairForm.getByLabel("Bu yorumunu hangi gözleme dayandırıyorsun?").fill(supportingObservation);
+  await pairForm.locator('[type="submit"]').click();
+  await pick.getByRole("link", { name: "Kayıtlı notumu aç" }).click();
+  await page.reload();
+  const archivedPair = page.locator(".pair-record[open]");
+  for (const text of [changeInThinking, supportingObservation, conclusion, evidence, thirdConclusion, thirdEvidence, shoreReflection, ...thirdReflections]) {
+    await archivedPair.getByText(text, { exact: true }).waitFor();
+  }
   await page.goto(url(firstLesson));
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
@@ -415,7 +427,7 @@ try {
   await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret açıldı. Defterde değişim notu ile birinci ve üçüncü turun kendi gözlemleri doğrulandı.");
+  console.log("PWA PASS · çevrimdışı katalog ve dersler açıldı. Birinci ve üçüncü tur için yazılan not, dayanağı ve özgün gözlemleriyle yeniden açıldı.");
 } finally {
   await browser?.close();
   server?.close();
