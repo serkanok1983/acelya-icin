@@ -16,6 +16,7 @@ Her ders için önce okurun gözle izleyebileceği bir değişim seçildi. Bir s
 1. Bir koşul seç, ne görmeyi beklediğini yaz ve **Tahminimi kaydet** düğmesine bas. Animasyon ilk karede seni bekler.
 2. Animasyonu oynat. Son karede tahminin ve seçtiğin koşulun sonucu yan yana görünür. Son kareye zaman cetveliyle veya son adım düğmesiyle de ulaşabilirsin.
 3. Çizimde hangi ayrıntının tahminini desteklediğini veya değiştirdiğini yazıp gözlemini kaydet. Örneğin elips dersinde çiviler arasındaki uzaklık değişirken ipin toplam uzunluğuna ne olduğunu anlatabilirsin.
+4. Gözlem alanının altındaki düğmeyle diğer koşula geç, tahminini kaydet ve son kareye ilerle. **İki denemem yan yana** bölümünde her koşulun kendi sütunu vardır. Tahminlerini, animasyondaki sonuçları ve kaydettiğin gözlemleri satır satır karşılaştırabilirsin. Gözlemini sonradan eklersen ilgili hücre güncellenir.
 
 **Defterimde aç** bağlantısıyla seçtiğin koşulu, ilk tahminini, varsa düzenlediğin tahmini, animasyonun sonucunu ve kendi gözlemini birlikte okuyabilirsin. Diğer koşulu da denediğinde onun kaydı ayrı tutulur. **Sonuçları karşılaştır** iki koşulun sonuçlarını birlikte açar.
 

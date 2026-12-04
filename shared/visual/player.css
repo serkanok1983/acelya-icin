@@ -6,6 +6,7 @@
   box-sizing: border-box;
 }
 .exhibit {
+  container-type: inline-size;
   --paper: #f7edda;
   --mist: #b6c8ca;
   --teal: #65dfce;
@@ -384,8 +385,86 @@ summary:focus-visible,
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.next-condition {
+  margin-top: 0.5rem;
+  padding: 0.55rem 0;
+  color: var(--teal);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.trial-comparison {
+  margin: 1.4rem clamp(12px, 4.4vw, 42px) 1rem;
+}
+.trial-comparison h3 {
+  margin: 0 0 0.65rem;
+  font: 500 clamp(22px, 3vw, 29px)/1.2 Georgia, serif;
+}
+.trial-comparison table {
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 0;
+  text-align: start;
+}
+.trial-comparison th,
+.trial-comparison td {
+  padding: 0.65rem clamp(8px, 2vw, 18px);
+  vertical-align: top;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.trial-comparison .corner {
+  width: 19%;
+}
+.trial-comparison thead th {
+  color: var(--teal);
+  border-top: 3px solid currentColor;
+  background: #1b333d;
+}
+.trial-comparison thead th:nth-child(2) {
+  color: #ffc46d;
+  background: #30312d;
+}
+.trial-comparison tbody th {
+  color: var(--mist);
+  font: 600 0.88rem/1.45 system-ui, sans-serif;
+  text-align: start;
+}
+.trial-comparison tbody td {
+  white-space: pre-wrap;
+  background: #152b34;
+}
+.trial-comparison tbody td:nth-child(2) {
+  background: #222c30;
+}
+.trial-comparison tbody :is(th, td) {
+  border-bottom: 1px solid #39515a;
+}
+.trial-comparison .unwritten {
+  color: var(--mist);
+  font-style: italic;
+}
+@container (max-width: 36rem) {
+  .trial-comparison table,
+  .trial-comparison thead,
+  .trial-comparison tbody {
+    display: block;
+  }
+  .trial-comparison tr {
+    display: grid;
+    grid-template-columns: repeat(var(--trial-count, 2), minmax(0, 1fr));
+  }
+  .trial-comparison .corner {
+    display: none;
+  }
+  .trial-comparison tbody th {
+    grid-column: 1 / -1;
+    padding: 0.7rem 0 0.3rem;
+    border: 0;
+  }
+}
 @media print {
-  :is(.forecast, .reflection-form) {
+  :is(.forecast, .reflection-form, .next-condition) {
     display: none;
   }
 }

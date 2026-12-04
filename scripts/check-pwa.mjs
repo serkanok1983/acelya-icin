@@ -20,10 +20,12 @@ const prefix = "/atlas/";
 const previousCache = "acelya:" + prefix + ":previous-static";
 let server;
 let base;
+let originOffline = false;
 if (baseOption !== -1) {
   base = new URL(process.argv[baseOption + 1]);
 } else {
   server = createServer((req, res) => {
+    if (originOffline) { req.destroy(); return; }
     const pathname = new URL(req.url, "http://localhost").pathname;
     requests.push(pathname);
     if (pathname === prefix + "fixture.html") {
@@ -57,6 +59,11 @@ if (baseOption !== -1) {
   base = new URL("http://127.0.0.1:" + server.address().port + prefix);
 }
 const url = (file) => new URL(file, base).href;
+async function setOffline(context, offline) {
+  // İşçi ayrı süreçte kalsa bile çevrimdışı denemede yerel sunucudan veri gelemesin.
+  originOffline = offline;
+  await context.setOffline(offline);
+}
 const waitForController = (page) => page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
 const waitForCache = (page, urls) => page.waitForFunction(async (paths) => {
   const matches = await Promise.all(paths.map((path) => caches.match(path)));
@@ -90,7 +97,7 @@ async function checkCatalogUpgrade(browser) {
     for (const offline of [false, true]) {
       if (offline) {
         await page.waitForFunction(worker => navigator.serviceWorker.controller?.scriptURL === worker, url("sw.js"));
-        await context.setOffline(true);
+        await setOffline(context, true);
       }
       await page.goto(url("index.html"));
       const cards = page.locator('#menuBody .menu-card[href$=".html"]');
@@ -154,7 +161,7 @@ try {
   }
   console.log("Temiz kurulum: " + keys.length + " dosya, dersler ziyaretle yüklenir.");
 
-  await context.setOffline(true);
+  await setOffline(context, true);
   const home = await page.goto(url(""));
   assert.equal(home.status(), 200, "kök URL çevrimdışı kabuktan açılır");
   await page.getByRole("searchbox").fill("sıçramalı kesme");
@@ -184,7 +191,7 @@ try {
     await page.goto(url("legacy-lesson.html"));
     assert(await page.getByRole("heading", { name: "Önceki ders" }).isVisible(), "önceki kurulumdan ders çevrimdışı açılır");
   }
-  await context.setOffline(false);
+  await setOffline(context, false);
 
   const routeLesson = url(firstLesson + "?yol=olasilik-istatistik");
   const statsDigest = url("shared/digest/veri-ve-ornekleme.js");
@@ -193,7 +200,7 @@ try {
   const visualPacks = await page.locator('script[src*="shared/visual/"]').evaluateAll(scripts => scripts.map(s => s.src));
   assert(visualPacks.length >= 2, "Dersin oynatıcısı ve görsel anlatım paketi");
   await waitForCache(page, [routeLesson, statsDigest, url("shared/worked-figures.js"), ...visualPacks, url("shared/visual/player.css")]);
-  await context.setOffline(true);
+  await setOffline(context, true);
   await page.goto(url(firstLesson));
   assert(await page.getByRole("heading", { name: "Veri ve Örnekleme", exact: true }).isVisible(), "yoldan açılmış ders doğrudan da çevrimdışı açılır");
   await page.locator("#kesif-defteri").waitFor();
@@ -234,6 +241,23 @@ try {
   assert(await alternative.isChecked(), "Defterden çevrimdışı dönüş aynı koşulu açar");
   assert.equal(await scene.locator(".forecast-review .own").innerText(), visualAnswer);
   assert.equal(await reflectionInput.inputValue(), reflection, "Defterden dönünce okurun kendi gözlemi açılır");
+  await scene.locator(".scenarios input").first().check();
+  const shoreGuess = "Kıyıdan alınan örneklerin daha sıcak olmasını bekliyorum.";
+  const shoreReflection = "Ölçüm noktaları yalnızca kıyıda toplandı.";
+  await scene.locator(".forecast textarea").fill(shoreGuess);
+  await scene.locator(".forecast button").click();
+  const comparison = scene.locator(".trial-comparison");
+  assert(await comparison.isHidden(), "İkinci denemenin sonucu görülene kadar tablo kapalı");
+  await scene.locator(".chapters button").last().click();
+  const shoreResult = await scene.locator(".forecast-review .observed").innerText();
+  await reflectionInput.fill(shoreReflection);
+  await reflectionForm.getByRole("button").click();
+  await page.reload();
+  await comparison.getByRole("table").waitFor();
+  const rows = comparison.locator("tbody tr");
+  assert.deepEqual(await rows.nth(0).locator("td").allTextContents(), [shoreGuess, visualAnswer]);
+  assert.deepEqual(await rows.nth(1).locator("td").allTextContents(), [shoreResult, result]);
+  assert.deepEqual(await rows.nth(2).locator("td").allTextContents(), [shoreReflection, reflection]);
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
   await estimate.getByRole("textbox").fill("Çevrimdışı tahminim");
@@ -243,16 +267,17 @@ try {
   await page.goto(url(firstLesson + "#ornek-gorseli"));
   await page.locator("#ornek-gorseli[open] output").getByText(/19,4 dakika/).waitFor();
   const square = url("metinlerarasilik-ve-uyarlama.html?yol=bir-goruntu-neyi-kanitlar#yol-sonu-ornegi");
-  await context.setOffline(false);
+  await setOffline(context, false);
   await page.goto(square);
   await page.locator("#yol-sonu-ornegi[open]").waitFor();
   await waitForCache(page, [url("media/yollar/meydan-a.webp"), url("media/yollar/meydan-b.webp")]);
-  await context.setOffline(true);
+  await setOffline(context, true);
   await page.reload();
   await page.waitForFunction(() => {
     const photos = document.querySelectorAll("#yol-sonu-ornegi[open] img");
     return photos.length === 2 && [...photos].every(photo => photo.complete && photo.naturalWidth > 0);
   });
+  await setOffline(context, false);
   await context.close();
 
   const direct = await browser.newContext({ serviceWorkers: "allow" });
@@ -261,14 +286,15 @@ try {
   await lesson.goto(film);
   await waitForController(lesson);
   await waitForCache(lesson, [film, url("shared/cinema-archive.js"), url("shared/cinema.css"), url("shared/digest/film-cozumleme-atolyesi.js")]);
-  await direct.setOffline(true);
+  await setOffline(direct, true);
   await lesson.reload();
   await lesson.getByRole("heading", { name: "Film Çözümleme Atölyesi", exact: true, level: 1 }).waitFor();
   await lesson.locator("#kesif-defteri").waitFor();
   assert(await lesson.getByLabel("Film", { exact: true }).isVisible(), "ilk doğrudan ziyaretin atölyesi çevrimdışı açılır");
+  await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, kişisel gözlemin kaydı ve defterden koşula dönüş.");
+  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, defterden koşula dönüş ve iki denemenin yan yana karşılaştırması.");
 } finally {
   await browser?.close();
   server?.close();

@@ -167,8 +167,10 @@ function inspectLesson(host) {
   // tahminler birbirine karışmadan normal form ve zaman cetveliyle ilerlemeli.
   const form = shadow.querySelector(".forecast");
   const review = shadow.querySelector(".forecast-review");
+  const comparison = shadow.querySelector(".trial-comparison");
   require(form && review, "Tahmin formu veya sonuç karşılaştırması eksik");
-  if (!form || !review || !panel) return result;
+  require(comparison?.hidden, "Boş defterde iki denemenin karşılaştırması kapalı olmalı");
+  if (!form || !review || !panel || !comparison) return result;
   const input = form.querySelector("textarea");
   const submit = form.querySelector("button[type=submit]");
   const reflectionForm = review.querySelector(".reflection-form");
@@ -192,6 +194,10 @@ function inspectLesson(host) {
     radio.click();
     const name = radio.parentElement.textContent.trim();
     const outcome = rows[i]?.querySelector("dd")?.textContent;
+    if (i > 0) {
+      require(rail.value === "0", name + " · tamamlanan denemeden yeni koşula geçiş ilk kareyi açmalı");
+      require(!resultAfterCaption().includes(outcome), name + " · yeni koşul seçilir seçilmez sonuç seslendirildi");
+    }
     const answer = slug + " · " + name + " için <tahmin " + (i + 1) + ">";
     const reflection = name + " için son karede gördüğüm ayrıntı <" + (i + 1) + ">.";
     require(input.value === "" && review.hidden, name + " · diğer koşulun tahmini göründü");
@@ -204,6 +210,7 @@ function inspectLesson(host) {
     seek(999);
     require(review.hidden && panel.hidden && !review.querySelector(".observed").textContent,
       name + " · son kareden önce karşılaştırma açıldı");
+    if (i < 2) require(comparison.hidden, name + " · iki deneme tamamlanmadan kişisel karşılaştırma açıldı");
     require(!resultAfterCaption().includes(outcome), name + " · son kareden önce sonuç seslendirildi");
     seek(1000);
     require(canvas.getAttribute("aria-label").includes(outcome), name + " · son karede erişilebilir sonuç eksik");
@@ -212,6 +219,14 @@ function inspectLesson(host) {
     require(outcome && review.querySelector(".observed").textContent === outcome,
       name + " · animasyonda seçili koşulun sonucu gösterilmedi");
     require(!panel.hidden, name + " · sonuç tamamlandıktan sonra koşul karşılaştırması açılmadı");
+    if (i === 0) require(comparison.hidden, "Tek denemenin sonucuyla iki koşullu karşılaştırma açıldı");
+    if (i === 1) {
+      require(comparison.getBoundingClientRect().height > 0, "İki sonuç hazırken kişisel karşılaştırma açılmadı");
+      const cells = comparison.querySelectorAll("tbody tr:last-child td");
+      require(cells[0]?.textContent.trim() === trials[0].reflection &&
+        cells[1]?.textContent.trim() === "Henüz gözlem yazmadın.",
+        "İkinci gözlem yazılmadan önce birinci gözlem ve boş gözlem durumu birlikte gösterilmeli");
+    }
     require(reflectionInput.value === "" && reflectionInput.labels[0]?.textContent.trim(),
       name + " · gözlem alanı boş ve etiketlenmiş olmalı");
     reflectionInput.value = reflection;
@@ -228,6 +243,28 @@ function inspectLesson(host) {
     require(!resultAfterCaption().includes(outcome), name + " · geri sarılan karede sonuç seslendirildi");
     trials.push({ answer, outcome, reflection });
     result.forecasts++;
+  }
+  const heading = shadow.getElementById(comparison.getAttribute("aria-labelledby"));
+  const expectedHeading = trials.length === 2 ? "İki denemem yan yana" : "Denemelerim yan yana";
+  require(heading?.textContent.trim() === expectedHeading, "Kişisel karşılaştırmanın erişilebilir başlığı eksik");
+  const conditionHeaders = [...comparison.querySelectorAll("thead th[scope=col]")].slice(-options.length);
+  require(options.every((radio, i) => conditionHeaders[i]?.textContent.trim() === radio.parentElement.textContent.trim()),
+    "Karşılaştırma sütunları koşulların adlarını ve sırasını korumalı");
+  const tableRows = [...comparison.querySelectorAll("table tbody tr")];
+  require(tableRows.length === 3, "Koşul karşılaştırmasında üç satır bulunmalı");
+  const labels = ["Tahminim", "Animasyondaki sonuç", "Kendi gözlemim"];
+  const values = ["answer", "outcome", "reflection"];
+  for (const [i, row] of tableRows.entries()) {
+    require(row.querySelector("th[scope=row]")?.textContent.trim() === labels[i], "Karşılaştırma satırının başlığı eksik");
+    const cells = [...row.querySelectorAll("td")];
+    require(cells.length === trials.length && cells.every((cell, j) =>
+      cell.textContent.trim() === trials[j][values[i]]), labels[i] + " · içerik kendi koşulunun sütununda görünmeli");
+    const bounds = cells.map(cell => cell.getBoundingClientRect());
+    require(bounds.every(box => box.width > 0 && box.height > 0 &&
+      box.left >= hostBox.left - 1 && box.right <= hostBox.right + 1), labels[i] + " · karşılaştırma ekrana sığmalı");
+    require(bounds.slice(1).every((box, j) => box.left >= bounds[j].right - 1 &&
+      Math.abs(box.top - bounds[j].top) <= 1), labels[i] + " · iki koşul yan yana okunmalı");
+    require(cells.every(cell => cell.scrollWidth <= cell.clientWidth + 2), labels[i] + " · hücre metni kendi sütununu aşıyor");
   }
   for (const [i, radio] of options.entries()) {
     radio.click();
@@ -365,6 +402,10 @@ async function checkForecastNotebook(browser, url) {
     const input = form.getByRole("textbox");
     const save = form.getByRole("button");
     const review = host.locator(".forecast-review");
+    const comparison = host.locator(".trial-comparison");
+    const compared = row => comparison.getByRole("row").filter({
+      has: page.getByRole("rowheader", { name: row, exact: true }),
+    }).getByRole("cell").allTextContents();
     const reflectionForm = review.locator(".reflection-form");
     const reflectionInput = reflectionForm.getByRole("textbox");
     const saveReflection = reflectionForm.getByRole("button");
@@ -376,8 +417,8 @@ async function checkForecastNotebook(browser, url) {
     const firstEvidence = "İlk denemede işaretin yerini başlangıçla karşılaştırdım.";
     const revisedEvidence = "İkinci izleyişte son karedeki ayrıntıya dikkat ettim.";
     const otherEvidence = "Diğer koşulda farklı bir ayrıntı gördüm <B>.";
-    const expected = await host.locator(".comparison dd").allTextContents();
-    assert(expected.length >= 2);
+    const expected = (await host.locator(".comparison dd").allTextContents()).slice(0, 2);
+    assert.equal(expected.length, 2);
     await input.fill("   ");
     await save.press("Enter");
     assert(!(await input.evaluate(el => el.validity.valid)));
@@ -415,19 +456,35 @@ async function checkForecastNotebook(browser, url) {
     assert.equal(await reflectionInput.inputValue(), "", "Yeni tahmin önceki denemenin gözlemini devraldı");
     await reflectionInput.fill(revisedEvidence);
     await saveReflection.press("Enter");
-    await radio.nth(1).press("Space");
+    const nextCondition = review.locator(".next-condition");
+    assert(await nextCondition.isVisible(), "İlk denemeden sonra öteki koşulu deneme düğmesi görünmeli");
+    await nextCondition.press("Enter");
+    assert(await radio.nth(1).isChecked(), "Diğer koşulu deneme düğmesi bekleyen koşulu seçmeli");
+    assert(await radio.nth(1).evaluate(el => el.getRootNode().activeElement === el),
+      "Diğer koşulu deneme düğmesi odağı seçilen koşula taşımalı");
+    assert.equal(await host.locator(".time").inputValue(), "0", "Kısayol yeni koşulu ilk karede açmalı");
+    const caption = await host.locator(".caption p").textContent();
+    const description = await host.locator("canvas").getAttribute("aria-label");
+    assert(description.includes(caption) && !description.slice(description.indexOf(caption) + caption.length).includes(expected[1]),
+      "Kısayol kullanıldığında yeni koşulun sonucu ilk karede seslendirilmemeli");
     assert.equal(await input.inputValue(), "");
     await page.clock.runFor(48);
     await input.fill(other);
     await save.press("Enter");
     await last.press("Enter");
     assert.equal(await reflectionInput.inputValue(), "", "İkinci koşulun gözlem alanı ayrı olmalı");
+    if (await radio.count() === 2)
+      assert(await nextCondition.isHidden(), "İki deneme tamamlanınca geçiş düğmesi kapanmalı");
     await reflectionInput.fill(otherEvidence);
     await saveReflection.press("Enter");
     await page.reload();
     assert(await radio.nth(1).isChecked(), "Yenileme en son kaydedilen koşulu açmalı");
     assert.equal(await review.locator(".own").textContent(), other);
     assert.equal(await reflectionInput.inputValue(), otherEvidence);
+    assert(await comparison.isVisible(), "İki tamamlanmış koşulun karşılaştırması yenilemeden sonra görünmeli");
+    assert.deepEqual(await compared("Tahminim"), [revised, other]);
+    assert.deepEqual(await compared("Animasyondaki sonuç"), expected);
+    assert.deepEqual(await compared("Kendi gözlemim"), [revisedEvidence, otherEvidence]);
     await form.getByRole("link").press("Enter");
     const cards = page.locator(".notebook-entry");
     const current = page.locator(".notebook-entry[open]");
@@ -460,11 +517,24 @@ async function checkForecastNotebook(browser, url) {
     assert.equal(await review.locator(".own").textContent(), other);
     assert.equal(await reflectionInput.inputValue(), otherEvidence);
     await radio.nth(0).press("Space");
-    await reflectionInput.fill("İlk koşula dönüp son karedeki ayrıntıyı yeniden inceledim.");
+    const editedEvidence = "İlk koşula dönüp son karedeki ayrıntıyı yeniden inceledim.";
+    await reflectionInput.fill(editedEvidence);
+    assert.deepEqual(await compared("Kendi gözlemim"), [revisedEvidence, otherEvidence], "Taslak gözlem kayıtlı karşılaştırmayı değiştirdi");
     await saveReflection.press("Enter");
+    assert.deepEqual(await compared("Kendi gözlemim"), [editedEvidence, otherEvidence]);
     await page.goto(url);
     assert(await radio.nth(0).isChecked(), "Doğrudan ders adresi en son gözlemin kaydedildiği koşulu açmalı");
-    assert.equal(await reflectionInput.inputValue(), "İlk koşula dönüp son karedeki ayrıntıyı yeniden inceledim.");
+    assert.equal(await reflectionInput.inputValue(), editedEvidence);
+    const finalPrediction = "Yeni denemede iki koşul arasında farklı bir ayrıntı bekliyorum.";
+    await input.fill(finalPrediction);
+    await save.press("Enter");
+    assert(await comparison.isHidden(), "Yenilenen tahmin tamamlanmadan önceki sonuçla yan yana gösterildi");
+    await page.reload();
+    assert(await comparison.isHidden(), "Yeniden açılışta bekleyen tahmin tamamlanmış göründü");
+    await last.press("Enter");
+    assert.deepEqual(await compared("Tahminim"), [finalPrediction, other]);
+    assert.deepEqual(await compared("Animasyondaki sonuç"), expected);
+    assert.deepEqual(await compared("Kendi gözlemim"), ["Henüz gözlem yazmadın.", otherEvidence]);
   } finally {
     await page.close();
   }
@@ -583,7 +653,8 @@ try {
       queue.length +
       " telefon/masaüstü görünümü · " +
       choices +
-      " koşul seçilebilen sahne · " + forecastTrials + " tahmin, sonuç ve kişisel gözlem kaydı doğrulandı.",
+      " koşul seçilebilen sahne · " + forecastTrials + " tahmin, sonuç ve kişisel gözlem kaydı · " +
+      completed + " yan yana karşılaştırma doğrulandı.",
   );
 } finally {
   await browser?.close();
