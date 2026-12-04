@@ -160,6 +160,27 @@
     card.append(link("Yolun duraklarını aç", "ogrenme-yollari.html#" + route.id));
     return card;
   }
+  function comparisonEntry({ slug, id, note }) {
+    const characters = Array.from(note.conclusion.trim().replace(/\s+/g, " "));
+    const preview = characters.length > 80 ? characters.slice(0, 80).join("") + "…" : characters.join("");
+    const card = record(slug + "-" + id, catalog[slug].title + " · " + preview);
+    card.classList.add("notebook-comparison");
+    card.append(panel("Karşılaştırma yorumum", [
+      { label: "Vardığım sonuç", text: note.conclusion },
+      { label: "Dayandığım gözlem", text: note.evidence },
+    ]));
+    const columns = node("div", undefined, "notebook-columns");
+    for (const trial of note.trials) {
+      const rows = [
+        { label: "Tahminim", text: trial.answer },
+        { label: "Animasyondaki sonuç", text: trial.observation },
+      ];
+      if (trial.reflection?.trim()) rows.push({ label: "Kendi gözlemim", text: trial.reflection });
+      columns.append(panel(trial.condition, rows));
+    }
+    card.append(columns, link("Dersin görsel anlatımına dön", slug + ".html#gorsel-anlatim"));
+    return card;
+  }
   function render() {
     const active = document.activeElement;
     const focusedId = active?.id;
@@ -178,6 +199,12 @@
       .sort((a, b) => catalog[a.slug].title.localeCompare(catalog[b.slug].title, "tr") || a.note.title.localeCompare(b.note.title, "tr"));
     const experiments = predictions.filter(item => !item.id.startsWith("gorsel-"));
     const scenes = predictions.filter(item => item.id.startsWith("gorsel-"));
+    const comparisons = (window.AcelyaComparisonNotes?.list() || []).filter(item => Object.hasOwn(catalog, item.slug))
+      .sort((a, b) => b.note.savedAt - a.note.savedAt);
+    if (comparisons.length) {
+      sections.append(node("h2", "Karşılaştırma yorumlarım"));
+      for (const comparison of comparisons) sections.append(comparisonEntry(comparison));
+    }
     if (scenes.length) {
       sections.append(node("h2", "Görsel anlatım tahminlerim"));
       for (const { slug, id, note } of scenes) {
@@ -223,7 +250,7 @@
     }
     if (paths.length) sections.append(node("h2", "Yollardaki yorumlarım"), ...paths);
     if (workshops.length) sections.append(node("h2", "Atölye kayıtlarım"), ...workshops);
-    const counts = [[scenes.length, "görsel anlatım tahmini"], [experiments.length, "deney tahmini"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
+    const counts = [[comparisons.length, "karşılaştırma yorumu"], [scenes.length, "görsel anlatım tahmini"], [experiments.length, "deney tahmini"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
     status.textContent = counts.filter(([count]) => count).map(([count, unit]) => count + " " + unit).join(" · ") ||
       "Defterin henüz boş. Bir deneyde veya atölyede tahminini kaydettiğinde burada görebilirsin.";
     try { void localStorage.length; } catch { status.textContent = "Bu tarayıcıda yerel kayıtlara erişilemiyor."; }

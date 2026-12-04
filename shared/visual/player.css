@@ -301,11 +301,11 @@ summary:focus-visible,
 .forecast {
   margin: 6px clamp(16px, 4.4vw, 42px) 18px;
 }
-:is(.forecast, .reflection-form) label,
-:is(.forecast, .reflection-form) textarea {
+:is(.forecast, .reflection-form, .comparison-comment) label,
+:is(.forecast, .reflection-form, .comparison-comment) textarea {
   display: block;
 }
-:is(.forecast, .reflection-form) textarea {
+:is(.forecast, .reflection-form, .comparison-comment) textarea {
   width: min(100%, 66ch);
   min-height: 3.4rem;
   margin: 0.4rem 0;
@@ -323,29 +323,29 @@ summary:focus-visible,
   align-items: center;
   gap: 0.25rem 1rem;
 }
-:is(.forecast, .reflection-form) button {
+:is(.forecast, .reflection-form, .comparison-comment) button {
   background: var(--teal);
   color: #10252a;
   border-radius: 5px;
   padding: 0.55rem 0.85rem;
 }
-:is(.forecast, .reflection-form) button:hover {
+:is(.forecast, .reflection-form, .comparison-comment) button:hover {
   background: #95ebdd;
 }
-:is(.forecast, .reflection-form) a {
+:is(.forecast, .reflection-form, .comparison-comment) a {
   color: var(--teal);
   padding-block: 0.5rem;
 }
-:is(.forecast, .reflection-form) [role="status"] {
+:is(.forecast, .reflection-form, .comparison-comment) [role="status"] {
   color: var(--mist);
   font-size: 0.9rem;
   margin: 0.4rem 0 0;
 }
-:is(.forecast, .reflection-form) [role="status"]:empty {
+:is(.forecast, .reflection-form, .comparison-comment) [role="status"]:empty {
   margin: 0;
 }
-:is(.forecast, .reflection-form) textarea:focus-visible,
-:is(.forecast, .reflection-form) a:focus-visible {
+:is(.forecast, .reflection-form, .comparison-comment) textarea:focus-visible,
+:is(.forecast, .reflection-form, .comparison-comment) a:focus-visible {
   outline: 3px solid #ffd089;
   outline-offset: 2px;
 }
@@ -444,6 +444,26 @@ summary:focus-visible,
   color: var(--mist);
   font-style: italic;
 }
+.comparison-comment {
+  margin-block: 1.2rem 0.4rem;
+}
+.comment-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26ch), 1fr));
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.35rem;
+}
+.comment-fields > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.comparison-comment textarea {
+  width: 100%;
+  field-sizing: content;
+  min-height: 5.5rem;
+  max-height: 20rem;
+}
 @container (max-width: 36rem) {
   .trial-comparison table,
   .trial-comparison thead,
@@ -464,7 +484,7 @@ summary:focus-visible,
   }
 }
 @media print {
-  :is(.forecast, .reflection-form, .next-condition) {
+  :is(.forecast, .reflection-form, .comparison-comment, .next-condition) {
     display: none;
   }
 }

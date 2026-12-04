@@ -88,6 +88,56 @@ window.AcelyaExperimentNotes = (() => {
   return Object.freeze({ anchor, read, save, list });
 })();
 
+// Yorum, yazılırken karşılaştırılan iki denemeyi aynı kayıtta saklar.
+window.AcelyaComparisonNotes = (() => {
+  const prefix = "acelya-deneme-yorumu-v1:";
+  const key = (slug, pairId) => prefix + slug + ":" + pairId;
+  const hasText = value => typeof value === "string" && Boolean(value.trim());
+  const validSlug = slug => typeof slug === "string" && /^[a-z0-9+-]+$/.test(slug);
+  function id(trials) {
+    if (!Array.isArray(trials) || trials.length !== 2 ||
+        ![trials[0], trials[1]].every(t => hasText(t?.trial) && hasText(t.condition)) ||
+        trials[0].condition === trials[1].condition) return "";
+    const encode = value => Array.from(value, char => char.codePointAt(0).toString(36)).join("-");
+    const pair = trials.map(t => encode(t.condition) + "_" + encode(t.trial));
+    return "karsilastirma-" + pair.sort().join("__");
+  }
+  function recordId(note) {
+    const pairId = id(note?.trials);
+    if (!pairId || ![note.title, note.conclusion, note.evidence].every(hasText) ||
+        !Number.isFinite(note.savedAt) || !note.trials.every(t => hasText(t.answer) && hasText(t.observation) &&
+          (t.reflection === undefined || typeof t.reflection === "string"))) return null;
+    return pairId;
+  }
+  function read(slug, pairId) {
+    try {
+      const note = JSON.parse(localStorage.getItem(key(slug, pairId)));
+      return pairId && recordId(note) === pairId ? note : null;
+    } catch { return null; }
+  }
+  function save(slug, note) {
+    const pairId = recordId(note);
+    if (!pairId || !validSlug(slug)) throw new Error("Karşılaştırma kaydı eksik.");
+    localStorage.setItem(key(slug, pairId), JSON.stringify(note));
+    return note;
+  }
+  function list() {
+    const result = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const item = localStorage.key(i);
+        if (!item?.startsWith(prefix)) continue;
+        const [slug, pairId] = item.slice(prefix.length).split(":");
+        if (!validSlug(slug) || !pairId || item !== key(slug, pairId)) continue;
+        const note = read(slug, pairId);
+        if (note) result.push({ slug, id: pairId, note });
+      }
+    } catch { /* Tarayıcı yerel kayıtları engelleyebilir. */ }
+    return result;
+  }
+  return Object.freeze({ id, key, read, save, list });
+})();
+
 // Öğrenme yolları ile Keşif Defteri aynı ders ilerlemesini kullanır.
 (function initLessonProgress() {
   const KEY = "acelya-ders-ilerleme-v2";
