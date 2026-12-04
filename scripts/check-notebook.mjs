@@ -696,9 +696,9 @@ try {
     const versionRight = versionView.getByRole("combobox", { name: "Sağdaki sürüm" });
     const versionColumns = versionView.locator(".revision-columns > .revision-column");
     await versionLeft.waitFor();
-    const assertVersions = async (a, b) => {
+    const assertVersions = async (a, b, columns = versionColumns) => {
       for (const [side, index] of [a, b].entries()) {
-        const selected = versionColumns.nth(side);
+        const selected = columns.nth(side);
         await selected.getByRole("heading", { name: (index + 1) + ". sürüm", exact: true }).waitFor();
         assert.equal(await selected.getAttribute("data-saved-at"), String(versions[index].savedAt));
         assert.deepEqual(await selected.locator("dd").allTextContents(), expectedVersions[index]);
@@ -710,9 +710,72 @@ try {
     await versionRight.selectOption(String(versions[2].savedAt));
     await assertVersions(0, 2);
     await assertSideBySide(versionColumns);
+    const explanation = versionView.locator(".explanation-form");
+    const change = explanation.getByRole("textbox", { name: "Bu iki not sürümü arasında fikrin nasıl değişti?" });
+    const observationText = explanation.getByRole("textbox", { name: "Hangi gözlem bu değişimde etkili oldu?" });
+    const explanationLink = explanation.getByRole("link", { name: "Kayıtlı açıklamamı aç" });
+    const explanations = archive(link13).locator(".revision-explanations .explanation-record");
+    const explain = async ([idea, observation]) => {
+      await change.fill(idea);
+      await observationText.fill(observation);
+      const save = explanation.getByRole("button", { name: /^Sürüm açıklamamı/ });
+      if (await save.isEnabled()) await save.click();
+    };
+    const why13 = ["Yüksekliği tek başına okumaktan vazgeçip aynı süredeki iki alanı karşılaştırdım.", "İkinci çizgi aynı tabanın üstünde daha alçakta bitti."];
+    for (const invalid of [["  ", why13[1]], [why13[0], "  "]]) {
+      await explain(invalid);
+      assert.equal(await explanations.count(), 0, "Açıklama ve etkili gözlem birlikte kaydedilmeli");
+    }
+    const firstExplanation = ["Çizgilerin yüksekliklerini birlikte okumaya başladım.", why13[1]];
+    await explain(firstExplanation);
+    await explanationLink.waitFor();
+    const why13Href = await explanationLink.getAttribute("href");
     await versionLeft.selectOption(String(versions[2].savedAt));
     await assertVersions(2, 0);
+    assert.deepEqual([await change.inputValue(), await observationText.inputValue()], firstExplanation);
+    await explain(why13);
+    await explanations.locator(":scope > summary").filter({ hasText: why13[0].slice(0, 32) }).waitFor();
+    assert.equal(await explanationLink.getAttribute("href"), why13Href, "Ters seçim aynı açıklamayı açmalı");
+    assert.equal(await explanations.count(), 1);
+    await versionLeft.selectOption(String(versions[1].savedAt));
+    await versionRight.selectOption(String(versions[3].savedAt));
+    assert.deepEqual([await change.inputValue(), await observationText.inputValue()], ["", ""]);
+    const why24 = ["Süreyi sabit tutmanın neden önemli olduğunu alan hesabıyla açıklayabiliyorum.", "Aynı uzunluktaki tabanların üstünde taralı karelerin sayıları farklıydı."];
+    await explain(why24);
+    await explanationLink.waitFor();
+    const why24Href = await explanationLink.getAttribute("href");
+    assert.notEqual(why24Href, why13Href);
+    assert.equal(await explanations.count(), 2);
+    const assertExplanation = async (href, expected, a, b) => {
+      const record = archive(href);
+      const reading = record.locator(":scope > .explanation-reading");
+      await reading.waitFor();
+      assert.deepEqual(await reading.locator("dd").allTextContents(), expected);
+      await assertVersions(a, b, record.locator(":scope > .revision-columns > .revision-column"));
+    };
+    await explanationLink.click();
+    await assertExplanation(why24Href, why24, 1, 3);
     await assertArchive(link13, latest13, 0, 2);
+    // Sonradan beşinci bir not sürümü yazılsa da arşiv eski açıklamanın iki özgün sürümünü açar.
+    await archive(link13).getByRole("button", { name: "Bu notu düzenle", exact: true }).click();
+    const fifth = ["Aradaki farkı taban ve yükseklik ölçüleriyle yeniden hesapladım.", "Eşit tabanlarda oranı yükseklikler verdi."];
+    await writePair(fifth);
+    await archive(link13).locator(":scope > .pair-reading").getByText(fifth[0], { exact: true }).waitFor();
+    assert.equal((await revisionsOf(2)).length, 5);
+    await book.goto(url("defterim.html"));
+    await book.reload();
+    await archive(link13).locator(":scope > summary").click();
+    await archive(why13Href).locator(":scope > summary").click();
+    await assertExplanation(why13Href, why13, 0, 2);
+    await book.goto(new URL(why13Href, book.url()).href);
+    await book.reload();
+    await assertExplanation(why13Href, why13, 0, 2);
+    await assertSideBySide(archive(why13Href).locator(":scope > .revision-columns > .revision-column"));
+    assert.equal(await explanations.count(), 2);
+    await archive(why13Href).getByRole("button", { name: "Bu açıklamayı düzenle" }).click();
+    await assertVersions(0, 2);
+    assert.deepEqual([await change.inputValue(), await observationText.inputValue()], why13,
+      "Beşinci sürüm eklendikten sonra düzenleyici özgün sürüm çiftini ve açıklamasını açmalı");
     await book.goto(url(roundThreeHref));
     await assertSides(lastHistory, revisedRoundTwo, roundThree);
     assert.equal(await changeField(lastHistory).inputValue(), thirdChange, "Keyfi çift notu önceden kaydedilmiş değişim notunun yerini aldı");
@@ -746,6 +809,6 @@ try {
     await page.getByText("Bu tarayıcıda yerel kayıtlara erişilemiyor.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, değişim notu, dört yorum arasından iki tur seçimi, koşul gözlemleri, ders ayrımı, seçili çift notları ve özgün gözlemler, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
+    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, değişim notu, tur ve sürüm seçimi, iki sürüme bağlı açıklamalar, özgün gözlemler, ders ayrımı, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
   }
 } finally { await browser.close(); }

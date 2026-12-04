@@ -94,13 +94,18 @@
 .revision-picker > summary { box-sizing: border-box; min-height: 44px; padding-block: .6rem; font-weight: 600; cursor: pointer; }
 .revision-column h5 { margin: 0 0 .5rem; font-size: 1rem; }
 .pair-record > .round-columns { margin-block: .75rem; }
-.pair-note-form { max-width: 68ch; margin-block: 1rem; }
-.pair-note-form label { display: block; margin-top: .75rem; font-weight: 600; }
-.pair-note-form textarea { field-sizing: content; max-height: 20rem; font-size: max(1rem, 16px); }
-.pair-note-form :is(button, a), .pair-edit { display: inline-flex; align-items: center; min-height: 44px; }
-.pair-note-form [aria-disabled="true"] { opacity: .7; }
+:is(.pair-note-form, .explanation-form) { max-width: 68ch; margin-block: 1rem; }
+:is(.pair-note-form, .explanation-form) label { display: block; margin-top: .75rem; font-weight: 600; }
+:is(.pair-note-form, .explanation-form) textarea { field-sizing: content; max-height: 20rem; font-size: max(1rem, 16px); }
+:is(.pair-note-form, .explanation-form) :is(button, a), .pair-edit, .explanation-edit { display: inline-flex; align-items: center; min-height: 44px; }
+:is(.pair-note-form, .explanation-form) [aria-disabled="true"] { opacity: .7; }
 .pair-status { margin: .35rem 0; color: var(--text-muted); }
 .pair-status:empty { margin: 0; }
 .round-version:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-bottom: .75rem; }
 .round-version p { margin: 0; color: var(--text-muted); }
 .round-version button { min-height: 44px; }
+.revision-explanations { margin-block: 1rem; }
+.revision-explanations > h5 { margin: 0; font-size: 1rem; }
+.explanation-record > summary { box-sizing: border-box; min-height: 44px; }
+.explanation-reading { padding: .5rem .75rem; background: var(--bg-card); }
+.explanation-record > .revision-columns { margin-block: .65rem; }

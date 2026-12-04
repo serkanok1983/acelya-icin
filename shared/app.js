@@ -276,6 +276,14 @@ window.AcelyaComparisonNotes = (() => {
     } catch { /* Defter yerel depolamanın kullanılabilirliğini ayrıca gösterir. */ }
     return pairs;
   }
+  function checkExpected(existing, expected) {
+    if (expected === undefined) return;
+    if (["slug", "pairId", "id", "savedAt", "text", "evidence"].some(k => existing?.[k] !== expected?.[k])) {
+      const error = new Error("Bu kayıt başka bir sekmede değişti.");
+      error.name = "PairConflictError";
+      throw error;
+    }
+  }
   async function savePair(slug, rounds, text, evidence, expected) {
     if (!validSlug(slug) || !validRounds(rounds) || !hasText(text) || !hasText(evidence)) {
       throw new Error("İki tur, değişim notu ve dayandığın gözlem gerekli.");
@@ -285,11 +293,7 @@ window.AcelyaComparisonNotes = (() => {
     const storageKey = pairPrefix + slug + ":" + pair;
     function write() {
       const existing = readStoredPair(slug, pair);
-      if (expected !== undefined && ["slug", "id", "savedAt", "text", "evidence"].some(k => existing?.[k] !== expected?.[k])) {
-        const error = new Error("Bu not başka bir sekmede değişti.");
-        error.name = "PairConflictError";
-        throw error;
-      }
+      checkExpected(existing, expected);
       if (!existing && !rounds.every(round => read(slug, round.id))) throw new Error("Seçilen turlara erişilemiyor.");
       const content = { text: text.trim(), evidence: evidence.trim() };
       if (existing && sameContent(existing, content)) return existing;
@@ -313,8 +317,78 @@ window.AcelyaComparisonNotes = (() => {
     }
     return withPairLock(storageKey, write);
   }
+  function explanationPrefix(slug, pair) {
+    if (!validSlug(slug) || typeof pair !== "string") return "";
+    const [left, right] = pair.split("--");
+    return pair && pair === pairId(left, right) ? "acelya-surum-aciklamasi-v1:" + slug + ":" + pair + ":" : "";
+  }
+  function versionTimes(left, right) {
+    const times = [left, right].map(t => typeof t === "string" && t.trim() ? Number(t) : t);
+    return times.every(Number.isFinite) && times[0] !== times[1] ? times.sort((a, b) => a - b) : null;
+  }
+  function storedExplanation(slug, pair, id, key) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return null;
+    const record = JSON.parse(raw);
+    const versions = record?.versions;
+    if (record?.slug !== slug || record.pairId !== pair || record.id !== id ||
+        !hasText(record.text) || !hasText(record.evidence) || !Number.isFinite(record.savedAt) ||
+        !Array.isArray(versions) || versions.length !== 2 || !versions.every(v =>
+          Number.isSafeInteger(v?.number) && v.number > 0 && Number.isFinite(v.savedAt) && hasText(v.text) && hasText(v.evidence)) ||
+        versions[0].number >= versions[1].number || versions[0].savedAt >= versions[1].savedAt ||
+        versions.map(v => v.savedAt).join("--") !== id) throw new Error("Sürüm açıklaması okunamadı.");
+    return record;
+  }
+  function readRevisionExplanation(slug, pair, left, right) {
+    const prefix = explanationPrefix(slug, pair);
+    const id = versionTimes(left, right)?.join("--");
+    try { return prefix && id ? storedExplanation(slug, pair, id, prefix + id) : null; } catch { return null; }
+  }
+  function listRevisionExplanations(slug, pair) {
+    const prefix = explanationPrefix(slug, pair);
+    const records = [];
+    if (!prefix) return records;
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith(prefix)) continue;
+        try {
+          const record = storedExplanation(slug, pair, key.slice(prefix.length), key);
+          if (record) records.push(record);
+        } catch { /* Diğer sürüm çiftlerinin açıklamaları yine açılabilir. */ }
+      }
+    } catch { /* Tarayıcı bu deftere erişimi engelleyebilir. */ }
+    return records.sort((a, b) => b.savedAt - a.savedAt || a.id.localeCompare(b.id));
+  }
+  async function saveRevisionExplanation(slug, pair, left, right, text, evidence, expected) {
+    const prefix = explanationPrefix(slug, pair);
+    const times = versionTimes(left, right);
+    if (!prefix || !times || !hasText(text) || !hasText(evidence)) {
+      throw new Error("İki farklı sürüm seçip açıklamanı ve etkili olan gözlemi yaz.");
+    }
+    const id = times.join("--");
+    const key = prefix + id;
+    // Aynı notun sürümleriyle açıklaması aynı kilidi paylaşır. Sıra numarası yalnızca ilk kayıtta belirlenir.
+    return withPairLock(pairPrefix + slug + ":" + pair, () => {
+      const existing = storedExplanation(slug, pair, id, key);
+      checkExpected(existing, expected);
+      const content = { text: text.trim(), evidence: evidence.trim() };
+      if (existing && sameContent(existing, content)) return existing;
+      let versions = existing?.versions;
+      if (!versions) {
+        const note = readStoredPair(slug, pair);
+        versions = times.map(time => {
+          const index = note?.revisions.findIndex(v => v.savedAt === time) ?? -1;
+          if (index < 0) throw new Error("Seçilen not sürümüne erişilemiyor.");
+          return { ...note.revisions[index], number: index + 1 };
+        });
+      }
+      const record = { slug, pairId: pair, id, versions, ...content, savedAt: Math.max(Date.now(), (existing?.savedAt ?? 0) + 1) };
+      localStorage.setItem(key, JSON.stringify(record));
+      return record;
+    });
+  }
   return Object.freeze({ id, key, read, save, list, compareRounds, previous, changeKey, readChange, saveChange,
-    pairId, readPair, listPairs, savePair });
+    pairId, readPair, listPairs, savePair, readRevisionExplanation, listRevisionExplanations, saveRevisionExplanation });
 })();
 
 // Öğrenme yolları ile Keşif Defteri aynı ders ilerlemesini kullanır.

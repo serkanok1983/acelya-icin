@@ -409,6 +409,21 @@ try {
   for (const [i, fields] of [[changeInThinking, supportingObservation], [revised, revisedEvidence]].entries()) {
     assert.deepEqual(await comparedVersions.nth(i).locator("dd").allTextContents(), fields);
   }
+  const explanation = "Önce ölçüm sayısını yeterli buluyordum. Şimdi örneklerin konumuna da bakıyorum.";
+  const decisiveObservation = "Aynı sayıda noktayı kıyıdan gölün içine dağıtınca ortalama düştü.";
+  const explanationForm = versions.locator(".explanation-form");
+  await explanationForm.getByLabel("Bu iki not sürümü arasında fikrin nasıl değişti?").fill(explanation);
+  await explanationForm.getByLabel("Hangi gözlem bu değişimde etkili oldu?").fill(decisiveObservation);
+  await explanationForm.getByRole("button", { name: "Sürüm açıklamamı kaydet" }).click();
+  await versions.getByRole("link", { name: "Kayıtlı açıklamamı aç" }).click();
+  await page.reload();
+  const savedExplanation = page.locator(".pair-record[open] .explanation-record[open]");
+  await savedExplanation.locator(".explanation-reading").waitFor();
+  assert.deepEqual(await savedExplanation.locator(".explanation-reading dd").allTextContents(), [explanation, decisiveObservation]);
+  const originalVersions = savedExplanation.locator(".revision-column");
+  for (const [i, fields] of [[changeInThinking, supportingObservation], [revised, revisedEvidence]].entries()) {
+    assert.deepEqual(await originalVersions.nth(i).locator("dd").allTextContents(), fields);
+  }
   await page.goto(url(firstLesson));
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
@@ -446,7 +461,7 @@ try {
   await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · Çevrimdışı katalog ve dersler açıldı. İki tura ait notun birinci ve üçüncü sürümleri kendi gözlemleriyle yeniden açıldı.");
+  console.log("PWA PASS · Çevrimdışı kaydedilen açıklama, etkili gözlem ve notun ilk ve üçüncü sürümü defterde birlikte yeniden açıldı.");
 } finally {
   await browser?.close();
   server?.close();
