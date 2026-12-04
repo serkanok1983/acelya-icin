@@ -26,6 +26,19 @@ try {
     await page.getByRole("link", { name: "Defterim", exact: true }).press("Enter");
     await page.getByText(/Defterin henüz boş/).waitFor();
     const book = await context.newPage();
+    await book.addInitScript(() => {
+      const delayed = [];
+      window.addEventListener("storage", event => {
+        if (!window.holdNotebookUpdates) return;
+        delayed.push(event);
+        event.stopImmediatePropagation();
+      }, true);
+      window.hasNotebookUpdate = key => delayed.some(event => event.key === key);
+      window.deliverNotebookUpdates = () => {
+        window.holdNotebookUpdates = false;
+        for (const event of delayed.splice(0)) window.dispatchEvent(new StorageEvent("storage", event));
+      };
+    });
     await book.goto(url("defterim.html"));
     const slug = "epistemoloji";
     const anchor = "taniklik-atolyesi";
@@ -324,27 +337,21 @@ try {
     const roundTwo = ["Alanı belirleyen iki ölçüyü birlikte okumalıyım.", "Süre sabitken son hız değişti."];
     // Arka plandaki defter, yeni tur bağlantısını depolama bildiriminden önce alabilir.
     await book.evaluate(() => {
-      const delayed = [];
-      const hold = event => { delayed.push(event); event.stopImmediatePropagation(); };
-      window.addEventListener("storage", hold, true);
-      const linked = new Promise(resolve => window.addEventListener("hashchange", resolve, { once: true }));
-      window.hasNotebookUpdate = key => delayed.some(event => event.key === key);
-      window.deliverNotebookUpdates = async () => {
-        await linked;
-        window.removeEventListener("storage", hold, true);
-        for (const event of delayed) window.dispatchEvent(new StorageEvent("storage", event));
-      };
+      window.holdNotebookUpdates = true;
+      window.notebookNavigation = new Promise(resolve => window.addEventListener("hashchange", resolve, { once: true }));
     });
     await saveComment(...roundTwo);
     await assertSides(lessonHistory, [revisedFinding, revisedSupport], roundTwo);
     const roundTwoHref = await commentLink.getAttribute("href");
     const bookHistory = historyCard(roundTwoHref);
-    await book.goto(url(roundTwoHref));
-    const roundTwoKey = await book.evaluate(() => window.AcelyaComparisonNotes.key("integral", location.hash.slice("#integral-".length)));
+    const roundTwoHash = new URL(roundTwoHref, lesson).hash;
+    const roundTwoKey = await book.evaluate(hash => window.AcelyaComparisonNotes.key("integral", hash.slice("#integral-".length)), roundTwoHash);
     await book.waitForFunction(key => window.hasNotebookUpdate(key), roundTwoKey);
-    await book.evaluate(() => window.deliverNotebookUpdates());
+    assert.equal(await book.locator(roundTwoHash).count(), 0, "Bağlantı açılmadan önce yeni tur defterde henüz çizilmemeli");
+    await book.goto(url(roundTwoHref));
+    await book.evaluate(async () => { await window.notebookNavigation; window.deliverNotebookUpdates(); });
     await assertSides(bookHistory, [revisedFinding, revisedSupport], roundTwo);
-    const linkedCard = book.locator(new URL(roundTwoHref, lesson).hash);
+    const linkedCard = book.locator(roundTwoHash);
     const linkedSummary = linkedCard.locator("summary");
     await linkedSummary.click();
     const clarified = "Süreyi sabit tutunca farklı hızlar taralı alanı değiştirdi.";
