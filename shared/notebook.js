@@ -7,6 +7,8 @@
   const status = document.getElementById("notebook-summary");
   const noteKey = slug => "acelya-defter-yorum-v1:" + slug;
   const drafts = new Map();
+  const roundSelections = new Map();
+  const roundPanels = new Map();
 
   function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -160,12 +162,18 @@
     card.append(link("Yolun duraklarını aç", "ogrenme-yollari.html#" + route.id));
     return card;
   }
-  function comparisonEntry(current, lessonEntries) {
+  function trialRows(trial, showEmpty = false) {
+    const rows = [
+      { label: "Tahminim", text: trial.answer },
+      { label: "Animasyondaki sonuç", text: trial.observation },
+    ];
+    if (trial.reflection?.trim() || showEmpty) {
+      rows.push({ label: "Kendi gözlemim", text: trial.reflection?.trim() ? trial.reflection : "Bu denemede kişisel gözlem kaydedilmedi." });
+    }
+    return rows;
+  }
+  function comparisonBody(card, current, lessonEntries) {
     const { slug, id, note } = current;
-    const characters = Array.from(note.conclusion.trim().replace(/\s+/g, " "));
-    const preview = characters.length > 80 ? characters.slice(0, 80).join("") + "…" : characters.join("");
-    const card = record(slug + "-" + id, catalog[slug].title + " · " + preview);
-    card.classList.add("notebook-comparison");
     const store = window.AcelyaComparisonNotes;
     const change = store.readChange?.(slug, id);
     const previous = change
@@ -180,25 +188,142 @@
       ]));
     }
     const columns = node("div", undefined, "notebook-columns");
-    for (const trial of note.trials) {
-      const rows = [
-        { label: "Tahminim", text: trial.answer },
-        { label: "Animasyondaki sonuç", text: trial.observation },
-      ];
-      if (trial.reflection?.trim()) rows.push({ label: "Kendi gözlemim", text: trial.reflection });
-      columns.append(panel(trial.condition, rows));
-    }
+    for (const trial of note.trials) columns.append(panel(trial.condition, trialRows(trial)));
     card.append(columns, link("Dersin görsel anlatımına dön", slug + ".html#gorsel-anlatim"));
+  }
+  function comparisonEntry(current, lessonEntries, number, open) {
+    const characters = Array.from(current.note.conclusion.trim().replace(/\s+/g, " "));
+    const preview = characters.length > 80 ? characters.slice(0, 80).join("") + "…" : characters.join("");
+    const card = record(current.slug + "-" + current.id, number + ". tur · " + preview);
+    card.classList.add("notebook-comparison");
+    // Açık kartın düzenleme alanı odağı geri yüklemeden önce hazır olmalı.
+    if (open.has(card.id)) {
+      comparisonBody(card, current, lessonEntries);
+      card.open = true;
+    } else {
+      const fill = () => {
+        if (!card.open) return;
+        card.removeEventListener("toggle", fill);
+        comparisonBody(card, current, lessonEntries);
+      };
+      card.addEventListener("toggle", fill);
+    }
     return card;
+  }
+  function roundColumn(entry, number) {
+    const column = node("section", undefined, "round-column");
+    column.dataset.roundId = entry.id;
+    const comment = node("dl");
+    comment.append(node("dt", "Vardığım sonuç"), node("dd", entry.note.conclusion),
+      node("dt", "Dayandığım gözlem"), node("dd", entry.note.evidence));
+    column.append(node("h5", number + ". tur"), comment);
+    for (const trial of entry.note.trials) {
+      const section = node("section", undefined, "round-trial");
+      section.dataset.condition = trial.condition;
+      const list = node("dl");
+      for (const row of trialRows(trial, true)) list.append(node("dt", row.label), node("dd", row.text));
+      section.append(node("h6", trial.condition), list);
+      column.append(section);
+    }
+    return column;
+  }
+  function roundPickerBody(slug, rounds) {
+    const controls = node("div", undefined, "round-controls");
+    const columns = node("div", undefined, "round-columns");
+    const announcement = node("p", undefined, "visually-hidden");
+    announcement.setAttribute("role", "status");
+    columns.id = "tur-sutunlari-" + slug;
+    const byId = new Map(rounds.map((entry, index) => [entry.id, { entry, number: index + 1 }]));
+    const saved = roundSelections.get(slug);
+    const latest = rounds.slice(-2).map(entry => entry.id);
+    const pair = saved?.map(id => byId.has(id) ? id : null) || latest.slice();
+    if (!pair[0]) pair[0] = latest.find(id => id !== pair[1]);
+    if (!pair[1]) pair[1] = latest[1] === pair[0] ? latest[0] : latest[1];
+    if (saved) roundSelections.set(slug, pair.slice());
+    const selects = [];
+    const refresh = () => {
+      columns.replaceChildren(...pair.map((id, index) => {
+        selects[index].value = id;
+        const { entry, number } = byId.get(id);
+        return roundColumn(entry, number);
+      }));
+    };
+    for (const [index, title] of ["Soldaki tur", "Sağdaki tur"].entries()) {
+      const label = node("label", title);
+      const select = node("select");
+      select.name = index ? "right" : "left";
+      select.id = "tur-" + select.name + "-" + slug;
+      label.htmlFor = select.id;
+      select.setAttribute("aria-controls", columns.id);
+      for (const [id, { number }] of byId) {
+        const option = node("option", number + ". tur");
+        option.value = id;
+        select.append(option);
+      }
+      select.addEventListener("change", () => {
+        const other = 1 - index;
+        if (select.value === pair[other]) pair[other] = pair[index];
+        pair[index] = select.value;
+        roundSelections.set(slug, pair.slice());
+        refresh();
+        announcement.textContent = "Solda " + byId.get(pair[0]).number + ". tur, sağda " + byId.get(pair[1]).number + ". tur gösteriliyor.";
+      });
+      selects.push(select);
+      label.append(select);
+      controls.append(label);
+    }
+    refresh();
+    const body = document.createDocumentFragment();
+    body.append(controls, announcement, columns);
+    return body;
+  }
+  function roundPicker(slug, rounds, expanded) {
+    const picker = node("details", undefined, "round-picker");
+    picker.dataset.lesson = slug;
+    const summary = node("summary");
+    summary.id = "turlari-karsilastir-" + slug;
+    summary.append(node("h4", "İki turu karşılaştır"));
+    picker.append(summary);
+    const fill = () => {
+      if (picker.open && picker.childElementCount === 1) picker.append(roundPickerBody(slug, rounds));
+    };
+    picker.open = expanded;
+    fill();
+    picker.addEventListener("toggle", fill);
+    return picker;
+  }
+  function lessonHistory(slug, rounds, open, defaultLesson) {
+    const store = window.AcelyaComparisonNotes;
+    // Eski uygulama dosyasını tutan çevrimdışı sekmelerde de defter kullanılabilir.
+    rounds.sort(store.compareRounds || ((a, b) =>
+      (a.note.createdAt ?? a.note.savedAt) - (b.note.createdAt ?? b.note.savedAt) || a.id.localeCompare(b.id)));
+    const section = node("section", undefined, "lesson-history");
+    section.dataset.lesson = slug;
+    const heading = node("h3", catalog[slug].title);
+    heading.id = "tur-gecmisi-" + slug;
+    section.setAttribute("aria-labelledby", heading.id);
+    const list = node("ol", undefined, "round-list");
+    list.setAttribute("aria-label", heading.textContent + " tur geçmişi");
+    list.setAttribute("role", "list");
+    rounds.forEach((entry, index) => {
+      const item = node("li");
+      item.append(comparisonEntry(entry, rounds, index + 1, open));
+      list.append(item);
+    });
+    section.append(heading, list);
+    if (rounds.length > 1) section.append(roundPicker(slug, rounds, roundPanels.get(slug) ?? (slug === defaultLesson)));
+    else section.append(node("p", "İkinci turu kaydettiğinde iki yorumunu burada karşılaştırabilirsin.", "round-hint"));
+    return section;
   }
   function render() {
     const active = document.activeElement;
     const focusedId = active?.id;
     const focusedCard = active?.closest("details")?.id;
     const selection = active instanceof HTMLTextAreaElement ? [active.selectionStart, active.selectionEnd] : null;
-    const activeTop = active?.closest(".comment-history") ? active.getBoundingClientRect().top : null;
+    const activeTop = active?.closest(".comment-history, .round-picker") ? active.getBoundingClientRect().top : null;
     const textScroll = active?.scrollTop;
-    const open = new Set([...entries.querySelectorAll("details[open]")].map(d => d.id));
+    const open = new Set([...entries.querySelectorAll(".notebook-entry[open]")].map(d => d.id));
+    for (const picker of entries.querySelectorAll(".round-picker")) roundPanels.set(picker.dataset.lesson, picker.open);
     const sections = document.createDocumentFragment();
     const workshops = [];
     for (const [slug, info] of Object.entries(catalog)) {
@@ -220,7 +345,15 @@
         if (!lessons.has(comparison.slug)) lessons.set(comparison.slug, []);
         lessons.get(comparison.slug).push(comparison);
       }
-      for (const comparison of comparisons) sections.append(comparisonEntry(comparison, lessons.get(comparison.slug)));
+      const comparable = [...lessons.keys()].filter(slug => lessons.get(slug).length > 1);
+      let defaultLesson;
+      if (!comparable.some(slug => roundPanels.has(slug))) {
+        const hash = location.hash.slice(1);
+        const matches = item => hash === item.slug + "-" + item.id;
+        const linked = hash && (comparisons.find(matches) || predictions.find(matches))?.slug;
+        defaultLesson = comparable.find(slug => slug === linked || hash === "kayit-" + slug) || comparable[0];
+      }
+      for (const [slug, rounds] of lessons) sections.append(lessonHistory(slug, rounds, open, defaultLesson));
     }
     if (scenes.length) {
       sections.append(node("h2", "Görsel anlatım tahminlerim"));

@@ -29,7 +29,9 @@ arayacağını kendi sözlerinle yazabilirsin. [Soru yolları](ogrenme-yollari.h
 
 Kişisel öğrenme defteri ilk yanıtını, atölyenin sunduğu karşılaştırmayı ve
 sonradan yazdığın yorumu bu tarayıcıda birlikte saklar. Eski kayıtlar da
-görünür. Önceki sürümlerde üzerine yazılmış bir yanıt için eldeki en eski
+görünür. Her dersteki karşılaştırma yorumlarını tur sırasıyla okuyabilir,
+istediğin iki turu seçip sonuçlarını ve dayandığın gözlemleri yan yana görebilirsin.
+Önceki sürümlerde üzerine yazılmış bir yanıt için eldeki en eski
 kayıt gösterilir. [Defterim](defterim.html)
 
 Katalogdaki içerik incelemesinin kapsamı, düzeltilen örnekler ve gönüllü okur
