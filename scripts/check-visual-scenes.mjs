@@ -281,25 +281,80 @@ function inspectLesson(host) {
   require(conclusion?.labels[0]?.textContent.trim() && evidence?.labels[0]?.textContent.trim(),
     "Karşılaştırma yorumu için etiketli sonuç ve gözlem alanları gerekli");
   if (!conclusion || !evidence) return result;
+  function fill(field, value) {
+    field.value = value;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  }
   for (const [field, value] of [[conclusion, slug + " · iki denemeden çıkardığım sonuç <1>."],
     [evidence, trials[0].reflection + " / " + trials[1].reflection]]) {
     const rect = field.getBoundingClientRect();
     require(rect.width > 0 && rect.left >= hostBox.left - 1 && rect.right <= hostBox.right + 1,
       "Karşılaştırma yorumu alanı ekrana sığmalı");
-    field.value = value;
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+    fill(field, value);
   }
   comment.requestSubmit();
   const link = comment.querySelector("a");
   require(link?.checkVisibility() && link.pathname.endsWith("/defterim.html") && link.hash.startsWith("#" + slug + "-"),
     "Karşılaştırma yorumu kendi defter kaydına açılmalı");
-  const saved = window.AcelyaComparisonNotes?.read(slug, link?.hash.slice(slug.length + 2));
+  const notes = window.AcelyaComparisonNotes;
+  const firstId = link?.hash.slice(slug.length + 2);
+  const saved = notes?.read(slug, firstId);
   require(saved?.trials?.length === trials.length && saved.conclusion === conclusion.value && saved.evidence === evidence.value &&
     trials.every((trial, i) => {
       const snapshot = saved.trials[i];
       return snapshot.condition === trial.condition && snapshot.trial === trial.trial && snapshot.answer === trial.answer &&
         snapshot.observation === trial.outcome && snapshot.reflection === trial.reflection;
     }), "Vardığım sonuç ve dayanağım defterde iki özgün denemenin tamamıyla saklanmalı");
+  const history = () => shadow.querySelector("section.comment-history");
+  require(!history()?.checkVisibility(), "Aynı derste ilk yorum tek başına değişim karşılaştırması oluşturmamalı");
+  if (!saved) return result;
+
+  for (const [i, radio] of options.entries()) {
+    radio.click();
+    fill(input, "İkinci tur · " + trials[i].answer);
+    submit.click();
+    seek(1000);
+    fill(reflectionInput, "Yeniden baktığımda · " + trials[i].reflection);
+    reflectionSubmit.click();
+    result.forecasts++;
+  }
+  require(!history()?.checkVisibility(), "İkinci yorum yazılmadan önce değişim değerlendirmesi açıldı");
+  const newFinding = slug + " · tekrar denediğimde vardığım sonuç <2>.";
+  const newEvidence = reflectionInput.value;
+  fill(conclusion, newFinding);
+  fill(evidence, newEvidence);
+  comment.requestSubmit();
+  const currentId = link.hash.slice(slug.length + 2);
+  const view = history();
+  require(currentId !== firstId && view?.checkVisibility(), "Tekrarlanan iki koşulun yorumları birlikte açılmalı");
+  if (!view) return result;
+  const columns = [...view.querySelectorAll(".history-column")];
+  const expected = [["Önceki yorumum", saved.conclusion, saved.evidence], ["Yeni yorumum", newFinding, newEvidence]];
+  require(columns.length === 2 && columns.every((column, i) => {
+    const [title, result, evidence] = expected[i];
+    const values = [...column.querySelectorAll("dd")].map(cell => cell.textContent);
+    return column.querySelector("h4")?.textContent === title && values[0] === result && values[1] === evidence;
+  }), "Her yorum kendi turunun sonucu ve dayanağıyla görünmeli");
+  const bounds = columns.map(column => column.getBoundingClientRect());
+  require(bounds.length === 2 && bounds[0].width > 0 && bounds[1].width > 0 &&
+    bounds[0].left >= hostBox.left - 1 && bounds[1].left >= bounds[0].right - 1 &&
+    bounds[1].right <= hostBox.right + 1 && Math.abs(bounds[1].top - bounds[0].top) < 2,
+    "Eski ve yeni yorum kendi sütunlarında ekrana sığmalı");
+  const field = view.querySelector('textarea[name="change"]');
+  require(field?.labels[0]?.textContent.trim() === "Bu iki yorum arasında fikrin nasıl değişti?", "Değişim notunun etiketi eksik");
+  if (!field) return result;
+  const changeText = "İkinci turda önceki gerekçemi yeniden değerlendirdim · " + slug;
+  fill(field, changeText);
+  field.form.requestSubmit();
+  const record = notes.readChange(slug, currentId);
+  require(record?.text === changeText && record.previous.id === firstId && record.current.id === currentId &&
+    record.previous.conclusion === saved.conclusion && record.previous.evidence === saved.evidence &&
+    record.current.conclusion === newFinding && record.current.evidence === newEvidence,
+    "Değişim notu her iki özgün yorumu ve dayanağını birlikte saklamalı");
+  require(notes.readChange(slug === "integral" ? "pong" : "integral", currentId) === null,
+    "Bir dersin değişim notu başka derste görünmemeli");
+  const historyLink = [...shadow.querySelectorAll("a")].find(a => a.textContent === "Değişim notumu defterde aç");
+  require(historyLink?.checkVisibility() && historyLink.href === link.href, "Değişim notu yeni yorumun defter kartına gitmeli");
   return result;
 }
 
@@ -679,7 +734,7 @@ try {
       " telefon/masaüstü görünümü · " +
       choices +
       " koşul seçilebilen sahne · " + forecastTrials + " tahmin, sonuç ve kişisel gözlem kaydı · " +
-      completed + " yan yana karşılaştırma ve iki denemeye dayalı defter yorumu doğrulandı.",
+      (2 * completed) + " iki denemeye dayalı defter yorumu · " + completed + " yorum karşılaştırması ve değişim notu doğrulandı.",
   );
 } finally {
   await browser?.close();

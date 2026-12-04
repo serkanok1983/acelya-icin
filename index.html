@@ -37,6 +37,8 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Fraunces:wght@500;600&amp;display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
     <style>
       :root {
@@ -691,6 +693,16 @@
           gap: 0.6rem;
           padding: 0.85rem 1rem;
         }
+      }
+
+      /* Uzun katalog için her kartı ayrı bir bulanık çizim katmanına dönüştürme. */
+      @media (pointer: coarse), (display-mode: standalone), (max-width: 600px) {
+        .menu-shell { animation: none; }
+        .menu-card, .menu-header {
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+        }
+        #starCanvas { display: none; }
       }
 
       @media (max-width: 480px) {
@@ -1545,36 +1557,40 @@
         return { text, weight, words: text ? text.split(" ") : [] };
       }
 
-      const workshopType = searchField("atölye atölyeler etkinlik etkinlikler", 16);
+      let searchIndex;
+      function buildSearchIndex() {
+        const workshopType = searchField("atölye atölyeler etkinlik etkinlikler", 16);
 
-      const searchIndex = MENU.flatMap((cat) => cat.items.flatMap((item) => {
-        const info = catalogInfo(item);
-        const fields = [
-          [item.label, 12], [info?.title, 11],
-          [item.href.replace(/\.html$/, ""), 10], [item.keywords, 8],
-          [item.sub, 5], [cat.title, 4], [info?.field, 4], [info?.tagline, 2],
-        ].map(([value, weight]) => searchField(value, weight));
-        const lesson = { item, cat, title: fields[0].text, fields };
-        const lessonContext = searchField(item.label, 2);
-        const concepts = (info?.glossary || []).map((term) => {
-          const termField = searchField(term, 7);
-          return { item, cat, term, title: termField.text, fields: [termField, lessonContext] };
-        });
-        if (!info?.workshop) return [lesson, ...concepts];
-        const workshop = info.workshop;
-        const title = searchField(workshop.title, 14);
-        const workshopFields = [
-          title, searchField(workshop.summary, 11), searchField(workshop.concepts?.join(" "), 12),
-          workshopType, searchField(item.label, 9),
-        ];
-        return [lesson, { item, cat, workshop, title: title.text, fields: workshopFields }, ...concepts];
-      }));
-      for (const route of window.ACELYA_YOLLAR?.yollar || []) {
-        if (!route.question) continue;
-        const title = searchField(route.title, 14);
-        const fields = [title, searchField("soru yolu öğrenme yolu", 7),
-          searchField(route.stages.map(stage => stage.title).join(" "), 5), searchField(route.summary, 3)];
-        searchIndex.push({ route, title: title.text, fields });
+        const index = MENU.flatMap((cat) => cat.items.flatMap((item) => {
+          const info = catalogInfo(item);
+          const fields = [
+            [item.label, 12], [info?.title, 11],
+            [item.href.replace(/\.html$/, ""), 10], [item.keywords, 8],
+            [item.sub, 5], [cat.title, 4], [info?.field, 4], [info?.tagline, 2],
+          ].map(([value, weight]) => searchField(value, weight));
+          const lesson = { item, cat, title: fields[0].text, fields };
+          const lessonContext = searchField(item.label, 2);
+          const concepts = (info?.glossary || []).map((term) => {
+            const termField = searchField(term, 7);
+            return { item, cat, term, title: termField.text, fields: [termField, lessonContext] };
+          });
+          if (!info?.workshop) return [lesson, ...concepts];
+          const workshop = info.workshop;
+          const title = searchField(workshop.title, 14);
+          const workshopFields = [
+            title, searchField(workshop.summary, 11), searchField(workshop.concepts?.join(" "), 12),
+            workshopType, searchField(item.label, 9),
+          ];
+          return [lesson, { item, cat, workshop, title: title.text, fields: workshopFields }, ...concepts];
+        }));
+        for (const route of window.ACELYA_YOLLAR?.yollar || []) {
+          if (!route.question) continue;
+          const title = searchField(route.title, 14);
+          const fields = [title, searchField("soru yolu öğrenme yolu", 7),
+            searchField(route.stages.map(stage => stage.title).join(" "), 5), searchField(route.summary, 3)];
+          index.push({ route, title: title.text, fields });
+        }
+        return index;
       }
 
       function searchScore(query, terms, entry) {
@@ -1659,6 +1675,7 @@
 
         if (rawQuery) {
           const terms = query ? [...new Set(query.split(" "))].map(searchToken) : [];
+          if (terms.length && !searchIndex) searchIndex = buildSearchIndex();
           const results = terms.length ? searchIndex
             .filter(({ cat }) => !category || cat === category)
             .map((entry) => ({ ...entry, score: searchScore(query, terms, entry) }))
@@ -1804,8 +1821,13 @@
         rememberMenu();
       });
 
+      initMenu();
+
       const starCanvas = document.getElementById("starCanvas");
-      const starCtx = starCanvas.getContext("2d");
+      const staticBackground = window.matchMedia(
+        "(prefers-reduced-motion: reduce), (pointer: coarse), (display-mode: standalone), (max-width: 600px)",
+      );
+      const starCtx = staticBackground.matches ? null : starCanvas.getContext("2d");
       let stars = [];
 
       function syncStars() {
@@ -1846,18 +1868,15 @@
         requestAnimationFrame(animateStars);
       }
 
-      syncStars();
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      );
-      if (!prefersReducedMotion.matches) {
+      if (starCtx) {
+        syncStars();
         initStars();
         animateStars();
+        window.addEventListener("resize", () => {
+          syncStars();
+          initStars();
+        });
       }
-      window.addEventListener("resize", () => {
-        syncStars();
-        if (!prefersReducedMotion.matches) initStars();
-      });
 
       /* —— Tema —— */
       const THEME_KEY = "acelya-theme";
@@ -1892,7 +1911,6 @@
         });
       }
 
-      initMenu();
     </script>
   </body>
 </html>

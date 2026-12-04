@@ -231,6 +231,13 @@ try {
     await comment(page).getByRole("button", { name: "Yorumumu güncelle" }).press("Enter");
     assert.equal(await commentLink.getAttribute("href"), originalHref, "Aynı çiftin güncellemesi yeni kart açmamalı");
     assert.equal(await conclusion(second).inputValue(), conclusionDraft, "Başka sekmedeki kayıt taslağı silmemeli");
+    // İlk karşılaştırmayı, değişim notları eklenmeden önceki kayıt biçiminde aç.
+    await book.evaluate(href => {
+      const id = new URL(href, location.href).hash.slice("#integral-".length);
+      const store = window.AcelyaComparisonNotes;
+      const { title, trials, conclusion, evidence, savedAt } = store.read("integral", id);
+      localStorage.setItem(store.key("integral", id), JSON.stringify({ title, trials, conclusion, evidence, savedAt }));
+    }, originalHref);
     await forecast(second).getByRole("button").click();
     await page.locator("acelya-sahne .forecast-review").waitFor({state: "hidden"});
     assert(await comparison(page).isHidden());
@@ -280,6 +287,94 @@ try {
     await page.goto(lesson);
     assert.equal(await conclusion(page).inputValue(), nextFinding, "Derse dönünce güncel çiftin yorumu açılmalı");
     assert.equal(await evidence(page).inputValue(), latestObservation);
+    const lessonHistory = page.locator("acelya-sahne .comment-history");
+    const changeField = view => view.getByRole("textbox", { name: "Bu iki yorum arasında fikrin nasıl değişti?" });
+    const historyCard = href => {
+      const id = new URL(href, lesson).hash.slice(1);
+      return book.locator('.notebook-entry[open][id="' + id + '"] .comment-history');
+    };
+    const assertSides = async (view, left, right) => {
+      await view.waitFor();
+      assert.deepEqual(await view.locator(".history-column").nth(0).locator("dd").allTextContents(), left);
+      assert.deepEqual(await view.locator(".history-column").nth(1).locator("dd").allTextContents(), right);
+    };
+    const repeat = async (index, answer) => {
+      await conditions.nth(index).check();
+      await forecast(page).getByRole("textbox").fill(answer);
+      await forecast(page).getByRole("button").click();
+      await page.locator("acelya-sahne .chapters button").last().click();
+    };
+    const saveComment = async (finding, support) => {
+      await conclusion(page).fill(finding);
+      await evidence(page).fill(support);
+      await comment(page).getByRole("button").click();
+    };
+    // Ara yorum yalnız ilk koşulu yeniledi. İkinci koşul da yeniden denendiğinde
+    // eski iki denemenin yorumu sol sütunda kalmalı.
+    assert(await lessonHistory.isHidden(), "Tek yenilenmiş koşul ikinci tam tur sayıldı");
+    await book.goto(url(nextHref));
+    assert(await historyCard(nextHref).isHidden());
+    await repeat(1, "İkinci izleyişte de taralı alanın küçülmesini bekliyorum.");
+    const roundTwo = ["Alanı belirleyen iki ölçüyü birlikte okumalıyım.", "Süre sabitken son hız değişti."];
+    await saveComment(...roundTwo);
+    await assertSides(lessonHistory, [revisedFinding, revisedSupport], roundTwo);
+    const roundTwoHref = await commentLink.getAttribute("href");
+    const bookHistory = historyCard(roundTwoHref);
+    await book.goto(url(roundTwoHref));
+    await assertSides(bookHistory, [revisedFinding, revisedSupport], roundTwo);
+    const bookDraft = "Defterde yazdığım taslak.";
+    await changeField(bookHistory).fill(bookDraft);
+    await changeField(lessonHistory).fill("   ");
+    await lessonHistory.getByRole("button").click();
+    assert(await page.getByRole("link", { name: "Değişim notumu defterde aç" }).isHidden());
+    const changed = "İlk turda yüksekliğe, ikinci turda üçgenin hem tabanına hem yüksekliğine baktım.";
+    await changeField(lessonHistory).fill(changed);
+    await lessonHistory.getByRole("button").click();
+    await bookHistory.getByRole("button", { name: "Değişim notumu güncelle" }).waitFor();
+    assert.equal(await changeField(bookHistory).inputValue(), bookDraft, "Diğer sekmeden kaydetmek defter taslağını sildi");
+    const editedChange = "İkinci denememde yüksekliğin etkisini süreyi sabit tutarak ayırdım.";
+    await changeField(bookHistory).fill(editedChange);
+    await bookHistory.getByRole("button").click();
+    await book.reload();
+    assert.equal(await changeField(bookHistory).inputValue(), editedChange);
+    await page.reload();
+    assert.equal(await changeField(lessonHistory).inputValue(), editedChange);
+    const revisedRoundTwo = ["Sabit süre karşılaştırmayı daha açık kılıyor.", "Hız çizgilerinin farklı eğimlerini izledim."];
+    await saveComment(...revisedRoundTwo);
+    await assertSides(lessonHistory, [revisedFinding, revisedSupport], roundTwo);
+    // Üçüncü tur ayrı bir değişim notu açar. İkinci turdaki not özgün metinlerle kalır.
+    await repeat(0, "İki durumda da alanın süreyle artmasını bekliyorum.");
+    await repeat(1, "Daha küçük ivmede aynı sürede daha az yol bekliyorum.");
+    const roundThree = ["Hızın zaman boyunca nasıl değiştiğini de göz önüne alıyorum.", "İki eğrinin altında kalan alanlara baktım."];
+    await saveComment(...roundThree);
+    await assertSides(lessonHistory, revisedRoundTwo, roundThree);
+    assert.equal(await changeField(lessonHistory).inputValue(), "", "Eski değişim notu yeni yorum çiftine taşındı");
+    const thirdChange = "Hıza ilişkin çıkarımımı, aynı süre boyunca taranan alanlarla sınadım.";
+    await changeField(lessonHistory).fill(thirdChange);
+    await lessonHistory.getByRole("button").click();
+    await book.reload();
+    await assertSides(bookHistory, [revisedFinding, revisedSupport], roundTwo);
+    assert.equal(await changeField(bookHistory).inputValue(), editedChange);
+    const roundThreeHref = await commentLink.getAttribute("href");
+    await book.goto(url(roundThreeHref));
+    const lastHistory = historyCard(roundThreeHref);
+    await assertSides(lastHistory, revisedRoundTwo, roundThree);
+    assert.equal(await changeField(lastHistory).inputValue(), thirdChange);
+    // Eski yorumlarda oluşturulma zamanı yoktu. Birinci yorum en son düzenlenmiş
+    // olsa da kaydedilen denemelerin kimlikleri turların sırasını korur.
+    const historyIds = [originalHref, nextHref, roundTwoHref, roundThreeHref]
+      .map(href => new URL(href, lesson).hash.slice("#integral-".length));
+    const legacyPredecessors = await book.evaluate(ids => {
+      const store = window.AcelyaComparisonNotes;
+      const legacy = store.list("integral").map(({ slug, id, note }) => {
+        const { title, trials, conclusion, evidence, savedAt } = note;
+        return { slug, id, note: { title, trials, conclusion, evidence, savedAt } };
+      }).reverse();
+      legacy.find(item => item.id === ids[0]).note.savedAt = Math.max(...legacy.map(item => item.note.savedAt)) + 1;
+      return ids.map(id => store.previous(legacy.find(item => item.id === id), legacy)?.id ?? null);
+    }, historyIds);
+    assert.deepEqual(legacyPredecessors, [null, null, historyIds[0], historyIds[2]],
+      "Eski kayıtlarda bir yorumun düzenlenmesi veya yalnız bir koşulun tekrarı yeni tur sayılmamalı");
     await forecast(second).getByRole("button").click();
     await comparison(page).waitFor({ state: "hidden" });
     await second.close();
@@ -310,6 +405,6 @@ try {
     await page.getByText("Bu tarayıcıda yerel kayıtlara erişilemiyor.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, iki sekmede koşul karşılaştırması, deneme çiftine bağlı defter yorumu, taslaklar, eski kayıtlar ve depolama kesintisi PASS");
+    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, üç turda yorum ve dayanak karşılaştırması, değişim notu, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
   }
 } finally { await browser.close(); }

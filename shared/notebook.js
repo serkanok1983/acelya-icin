@@ -160,15 +160,25 @@
     card.append(link("Yolun duraklarını aç", "ogrenme-yollari.html#" + route.id));
     return card;
   }
-  function comparisonEntry({ slug, id, note }) {
+  function comparisonEntry(current, lessonEntries) {
+    const { slug, id, note } = current;
     const characters = Array.from(note.conclusion.trim().replace(/\s+/g, " "));
     const preview = characters.length > 80 ? characters.slice(0, 80).join("") + "…" : characters.join("");
     const card = record(slug + "-" + id, catalog[slug].title + " · " + preview);
     card.classList.add("notebook-comparison");
-    card.append(panel("Karşılaştırma yorumum", [
-      { label: "Vardığım sonuç", text: note.conclusion },
-      { label: "Dayandığım gözlem", text: note.evidence },
-    ]));
+    const store = window.AcelyaComparisonNotes;
+    const change = store.readChange?.(slug, id);
+    const previous = change
+      ? { slug, id: change.previous.id, note: change.previous }
+      : store.previous?.(current, lessonEntries);
+    const history = previous && window.AcelyaHistoryView?.create(slug, previous, current, change);
+    if (history) card.append(history);
+    if (!history || (change && (change.current.conclusion !== note.conclusion || change.current.evidence !== note.evidence))) {
+      card.append(panel("Karşılaştırma yorumum", [
+        { label: "Vardığım sonuç", text: note.conclusion },
+        { label: "Dayandığım gözlem", text: note.evidence },
+      ]));
+    }
     const columns = node("div", undefined, "notebook-columns");
     for (const trial of note.trials) {
       const rows = [
@@ -186,6 +196,8 @@
     const focusedId = active?.id;
     const focusedCard = active?.closest("details")?.id;
     const selection = active instanceof HTMLTextAreaElement ? [active.selectionStart, active.selectionEnd] : null;
+    const activeTop = active?.closest(".comment-history") ? active.getBoundingClientRect().top : null;
+    const textScroll = active?.scrollTop;
     const open = new Set([...entries.querySelectorAll("details[open]")].map(d => d.id));
     const sections = document.createDocumentFragment();
     const workshops = [];
@@ -203,7 +215,12 @@
       .sort((a, b) => b.note.savedAt - a.note.savedAt);
     if (comparisons.length) {
       sections.append(node("h2", "Karşılaştırma yorumlarım"));
-      for (const comparison of comparisons) sections.append(comparisonEntry(comparison));
+      const lessons = new Map();
+      for (const comparison of comparisons) {
+        if (!lessons.has(comparison.slug)) lessons.set(comparison.slug, []);
+        lessons.get(comparison.slug).push(comparison);
+      }
+      for (const comparison of comparisons) sections.append(comparisonEntry(comparison, lessons.get(comparison.slug)));
     }
     if (scenes.length) {
       sections.append(node("h2", "Görsel anlatım tahminlerim"));
@@ -257,7 +274,16 @@
     entries.replaceChildren(sections);
     for (const id of open) { const el = document.getElementById(id); if (el) el.open = true; }
     const focus = document.getElementById(focusedId) || (active?.tagName === "SUMMARY" && document.getElementById(focusedCard)?.querySelector("summary"));
-    if (focus) { focus.focus({ preventScroll: true }); if (selection) focus.setSelectionRange(...selection); }
+    if (focus) {
+      focus.focus({ preventScroll: true });
+      if (selection) {
+        focus.setSelectionRange(...selection);
+        focus.scrollTop = textScroll;
+      }
+      if (activeTop !== null && activeTop >= 0 && activeTop < innerHeight) {
+        window.scrollBy({ top: focus.getBoundingClientRect().top - activeTop, behavior: "instant" });
+      }
+    }
   }
   function openLinkedRecord() {
     const target = document.getElementById(location.hash.slice(1));

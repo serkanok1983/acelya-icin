@@ -132,9 +132,56 @@ async function checkCatalogUpgrade(browser) {
   }
 }
 
+async function checkMobileLaunch(browser) {
+  const { start_url } = JSON.parse(readFileSync(resolve(root, "manifest.json"), "utf8"));
+  const start = url(start_url);
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3, isMobile: true, hasTouch: true, reducedMotion: "no-preference", serviceWorkers: "block" });
+  const pendingFonts = [];
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.route("https://fonts.googleapis.com/**", route => {
+      if (route.request().frame().url() === start) { pendingFonts.push(route); return; }
+      return route.fulfill({ contentType: "text/css", body: "" });
+    });
+    await page.addInitScript(start => {
+      if (location.href !== start) return;
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+        return type === "2d" ? null : getContext.call(this, type, ...options);
+      };
+    }, start);
+    await page.goto(start, { waitUntil: "commit" });
+    const cards = page.locator('#menuBody .menu-card[href$=".html"]');
+    await cards.first().waitFor();
+    assert.equal(await cards.count(), 500, "Mobil giriş adresinde tüm dersler açılmalı");
+    if (await page.locator('link[rel="stylesheet"][href^="https://fonts.googleapis.com/"]').count())
+      assert(pendingFonts.length, "Katalog hazırken harici yazı tipi isteği hâlâ yanıt beklemeli");
+    assert(await cards.evaluateAll(links => links.every(link => {
+      const style = getComputedStyle(link);
+      return style.backdropFilter === "none" && style.animationName === "none";
+    })), "Mobil katalog kartları filtre ve giriş animasyonu kullanmamalı");
+    assert.equal(await page.locator(".menu-shell").evaluate(el => getComputedStyle(el).animationName), "none");
+    await page.getByRole("searchbox").fill("Nüsha Farkları");
+    const slug = "nusha-farklari-ve-elestirel-aygit";
+    await page.locator('#menuBody a[href="' + slug + '.html"]').tap();
+    await page.getByRole("heading", { name: "Nüsha Farkları ve Eleştirel Aygıt", level: 1 }).waitFor();
+    assert.equal(new URL(page.url()).pathname, new URL(url(slug + ".html")).pathname);
+    assert.deepEqual(errors, [], "Mobil girişte ve ders açılırken JavaScript hatası");
+    console.log("390×844 dokunmatik açılış · yazı tipi beklerken ve 2B tuval kapalıyken 500 ders, arama ve derse geçiş PASS.");
+  } finally {
+    await Promise.allSettled(pendingFonts.map(route => route.abort()));
+    await context.close();
+  }
+}
+
 let browser;
 try {
   browser = await chromium.launch();
+  if (server) await checkMobileLaunch(browser);
   const context = await browser.newContext({ serviceWorkers: "allow" });
   const page = await context.newPage();
   if (server) {
@@ -279,6 +326,30 @@ try {
     for (const text of trial) await condition.getByText(text, { exact: true }).waitFor();
   }
   await page.goto(url(firstLesson));
+  const repeatedGuesses = ["Kıyı ortalaması gölünkinden birkaç derece yüksek çıkacak.", "Gölü tarayınca küçük de olsa bir fark kalacak."];
+  for (const [index, guess] of repeatedGuesses.entries()) {
+    await scene.locator(".scenarios input").nth(index).check();
+    await scene.locator(".forecast textarea").fill(guess);
+    await scene.locator(".forecast button").click();
+    await scene.locator(".chapters button").last().click();
+  }
+  const newConclusion = "Örnekleri göle yayınca ortalama yaklaştı, ama arada küçük bir fark kaldı.";
+  const newEvidence = "Kıyıda fark 2,9 °C idi. Dört sıraya yayılan ölçümlerde fark 0,4 °C oldu.";
+  await comment.locator('[name="conclusion"]').fill(newConclusion);
+  await comment.locator('[name="evidence"]').fill(newEvidence);
+  await comment.getByRole("button", { name: "Yorumumu kaydet" }).click();
+  const history = scene.locator(".comment-history");
+  for (const text of [conclusion, evidence, newConclusion, newEvidence]) await history.getByText(text, { exact: true }).waitFor();
+  const change = "İlkinde örneklerin nereden alındığına baktım. Şimdi göl ortalamasına ne kadar yaklaştığımızı da ölçüyorum.";
+  await history.locator('[name="change"]').fill(change);
+  await history.getByRole("button", { name: "Değişim notumu kaydet" }).click();
+  await scene.getByRole("link", { name: "Değişim notumu defterde aç" }).click();
+  await page.waitForURL("**/defterim.html#*");
+  await page.reload();
+  const savedChange = page.locator(".notebook-entry[open] .comment-history");
+  for (const text of [conclusion, evidence, newConclusion, newEvidence]) await savedChange.getByText(text, { exact: true }).waitFor();
+  assert.equal(await savedChange.locator('[name="change"]').inputValue(), change);
+  await page.goto(url(firstLesson));
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
   await estimate.getByRole("textbox").fill("Çevrimdışı tahminim");
@@ -315,7 +386,7 @@ try {
   await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, iki deneme, sonuç yorumu ve dayanağı defterde birlikte açıldı.");
+  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, yinelenen iki koşulun yorumları, dayanakları ve değişim notu defterde açıldı.");
 } finally {
   await browser?.close();
   server?.close();
