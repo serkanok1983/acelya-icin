@@ -75,8 +75,7 @@ window.AcelyaExperimentNotes = (() => {
   function list() {
     const notes = [];
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const item = localStorage.key(i);
+      for (const item of Object.keys(localStorage)) {
         if (!item?.startsWith(prefix)) continue;
         const [slug, id] = item.slice(prefix.length).split(":");
         const note = read(slug, id);
@@ -128,8 +127,7 @@ window.AcelyaComparisonNotes = (() => {
     const result = [];
     const startsWith = lesson ? key(lesson, "") : prefix;
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const item = localStorage.key(i);
+      for (const item of Object.keys(localStorage)) {
         if (!item?.startsWith(startsWith)) continue;
         const [slug, pairId] = item.slice(prefix.length).split(":");
         if (!validSlug(slug) || !pairId || item !== key(slug, pairId)) continue;
@@ -265,8 +263,8 @@ window.AcelyaComparisonNotes = (() => {
   function listPairs() {
     const pairs = [];
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const item = localStorage.key(i);
+      // Eski not okunurken sürüm anahtarı eklenebilir. Başlangıçtaki anahtarları bir kez dolaş.
+      for (const item of Object.keys(localStorage)) {
         if (!item?.startsWith(pairPrefix)) continue;
         const [slug, pair] = item.slice(pairPrefix.length).split(":");
         if (item !== pairPrefix + slug + ":" + pair) continue;
