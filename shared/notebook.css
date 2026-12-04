@@ -10,6 +10,8 @@
 .notebook-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .notebook-panel { background: var(--bg-card); border-inline-start: 3px solid var(--border-hover); padding: .8rem 1rem; }
 .notebook-panel + .notebook-panel { border-color: var(--accent); }
+.notebook-comparison > .notebook-panel { margin-bottom: .8rem; border-color: var(--accent); }
+.notebook-comparison .notebook-panel h3 { overflow-wrap: anywhere; }
 .notebook dl { margin: 0; }
 .notebook dt { color: var(--text-muted); font-size: .85rem; }
 .notebook dd, .notebook blockquote { margin: .15rem 0 .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }

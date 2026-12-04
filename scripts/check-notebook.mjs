@@ -167,7 +167,11 @@ try {
 
     const observation = tab => tab.locator("acelya-sahne .forecast-review .reflection-form");
     const comparison = tab => tab.locator("acelya-sahne .trial-comparison");
+    const comment = tab => comparison(tab).locator("form.comparison-comment");
+    const conclusion = tab => comment(tab).getByRole("textbox", { name: "İki koşulu karşılaştırınca hangi sonuca vardın?" });
+    const evidence = tab => comment(tab).getByRole("textbox", { name: "Bu sonucu hangi gözleme dayandırıyorsun?" });
     const conditions = page.locator("acelya-sahne .scenarios input");
+    const conditionNames = await conditions.evaluateAll(radios => radios.map(radio => radio.parentElement.textContent.trim()));
     const alternativeGuess = "İvme yarıya inince aynı sürede daha az yol alır.";
     await conditions.nth(1).check();
     await forecast(page).getByRole("textbox").fill(alternativeGuess);
@@ -178,6 +182,25 @@ try {
     assert.deepEqual(await comparison(second).locator("tbody tr").first().locator("td").allTextContents(), [revised, alternativeGuess]);
     const missingReflection = "Henüz gözlem yazmadın.";
     assert.deepEqual(await comparison(second).locator("tbody tr").last().locator("td").allTextContents(), [missingReflection, missingReflection]);
+    const finding = "Aynı sürede daha küçük ivme, daha az yol veriyor.";
+    const support = "İki üçgenin tabanı eşitken yükseklikleri farklıydı.";
+    // İki sonuç izlendiğinde, koşul alanlarında kişisel gözlem olmasa da dayanak yazılabilir.
+    await conclusion(page).fill("   ");
+    await evidence(page).fill(support);
+    await comment(page).getByRole("button", { name: "Yorumumu kaydet" }).press("Enter");
+    assert(await comment(page).getByRole("link", { includeHidden: true }).isHidden());
+    await conclusion(page).fill(finding);
+    await evidence(page).fill("   ");
+    await comment(page).getByRole("button").press("Enter");
+    assert(await comment(page).getByRole("link", { includeHidden: true }).isHidden());
+    await evidence(page).fill(support);
+    await comment(page).getByRole("button").press("Enter");
+    const commentLink = comment(page).getByRole("link", { name: "Yorumumu defterde aç" });
+    const originalHref = await commentLink.getAttribute("href");
+    await comment(second).getByRole("button", { name: "Yorumumu güncelle" }).waitFor();
+    assert.equal(await evidence(second).inputValue(), support);
+    const conclusionDraft = "Bu deneme çifti için henüz kaydetmediğim sonuç.";
+    await conclusion(second).fill(conclusionDraft);
     const alternativeReflection = "Üçgenin tabanı aynı kaldı, yüksekliği yarıya indi.";
     await observation(page).getByRole("textbox").fill(alternativeReflection);
     await observation(page).getByRole("button").click();
@@ -196,6 +219,18 @@ try {
     await currentEvidence.getByText(editedObservation, { exact: true }).waitFor();
     assert.equal(await currentEvidence.getByText(firstObservation, { exact: true }).count(), 0);
     assert.equal(await observation(second).getByRole("textbox").inputValue(), reflectionDraft);
+    const snapshotBeforeUpdate = await book.evaluate(href => {
+      const id = new URL(href, location.href).hash.slice("#integral-".length);
+      return window.AcelyaComparisonNotes.read("integral", id).trials.map(trial => trial.reflection || "");
+    }, originalHref);
+    assert.deepEqual(snapshotBeforeUpdate, ["", ""], "Bağımsız gözlem düzenlemeleri kaydedilmiş yorumun dayanaklarını değiştirmemeli");
+    const revisedFinding = "İvme yarıya inince aynı sürede taranan alan da yarıya indi.";
+    const revisedSupport = "İki grafikte taban aynı kaldı; ikinci hız çizgisinin yüksekliği yarıya indi.";
+    await conclusion(page).fill(revisedFinding);
+    await evidence(page).fill(revisedSupport);
+    await comment(page).getByRole("button", { name: "Yorumumu güncelle" }).press("Enter");
+    assert.equal(await commentLink.getAttribute("href"), originalHref, "Aynı çiftin güncellemesi yeni kart açmamalı");
+    assert.equal(await conclusion(second).inputValue(), conclusionDraft, "Başka sekmedeki kayıt taslağı silmemeli");
     await forecast(second).getByRole("button").click();
     await page.locator("acelya-sahne .forecast-review").waitFor({state: "hidden"});
     assert(await comparison(page).isHidden());
@@ -207,6 +242,8 @@ try {
     await conditions.nth(1).check();
     await second.locator("acelya-sahne .chapters button").last().click();
     await comparison(page).getByRole("cell", { name: draft, exact: true }).waitFor();
+    assert.equal(await conclusion(second).inputValue(), "", "Önceki çiftin taslağı yeni çifte taşınmamalı");
+    assert.equal(await evidence(page).inputValue(), "", "Önceki çiftin dayanağı yeni çifte taşınmamalı");
     assert.deepEqual(await comparison(page).locator("tbody tr").last().locator("td").allTextContents(), [missingReflection, alternativeReflection]);
     assert.equal(await observation(second).getByRole("textbox").inputValue(), "", "Önceki denemenin taslağı yeni sonuca taşındı.");
     const latestObservation = "İvme sabitken hız çizgisi doğrusal yükseldi.";
@@ -217,6 +254,32 @@ try {
     await book.reload();
     assert.deepEqual(await currentEvidence.locator("dd").allTextContents(), [observed, latestObservation]);
     assert.deepEqual(await previousTrial.locator("dd").allTextContents(), [revised, observed, editedObservation]);
+    const nextFinding = "İkinci karşılaştırmamda doğrusal hız artışını da izledim.";
+    await conclusion(page).fill(nextFinding);
+    await evidence(page).fill(latestObservation);
+    await comment(page).getByRole("button").press("Enter");
+    const nextHref = await commentLink.getAttribute("href");
+    assert.notEqual(nextHref, originalHref, "Yeni çift önceki yorumun üzerine yazmamalı");
+    await commentLink.press("Enter");
+    const newCard = page.locator(".notebook-entry:target[open]");
+    await newCard.getByText(nextFinding, { exact: true }).waitFor();
+    await newCard.getByText(draft, { exact: true }).waitFor();
+    await book.goto(url(originalHref));
+    const originalCard = book.locator(".notebook-entry:target[open]");
+    await originalCard.getByText(revisedFinding, { exact: true }).waitFor();
+    await originalCard.getByText(revisedSupport, { exact: true }).waitFor();
+    const alternativeResult = await comparison(second).locator("tbody tr").nth(1).locator("td").nth(1).innerText();
+    const snapshots = [[revised, observed, editedObservation], [alternativeGuess, alternativeResult, alternativeReflection]];
+    for (const [i, name] of conditionNames.entries()) {
+      const group = originalCard.locator("section").filter({ has: book.getByRole("heading", { name, exact: true }) });
+      assert.deepEqual(await group.locator("dd").allTextContents(), snapshots[i], name + " koşulunun kayıtlı denemesi");
+    }
+    assert.equal(await originalCard.getByText(latestObservation, { exact: true }).count(), 0,
+      "Eski yorumun dayandığı denemeler sonradan değişmemeli");
+    assert(await book.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.goto(lesson);
+    assert.equal(await conclusion(page).inputValue(), nextFinding, "Derse dönünce güncel çiftin yorumu açılmalı");
+    assert.equal(await evidence(page).inputValue(), latestObservation);
     await forecast(second).getByRole("button").click();
     await comparison(page).waitFor({ state: "hidden" });
     await second.close();
@@ -236,10 +299,17 @@ try {
     await observation(page).getByRole("button").click();
     await comparison(page).getByRole("cell", { name: alternativeReflection, exact: true }).waitFor();
     assert.deepEqual(await comparison(page).locator("tbody tr").first().locator("td").allTextContents(), ["Kayıt kapalıyken tahminim.", alternativeGuess]);
+    await conclusion(page).fill(finding);
+    await evidence(page).fill(support);
+    await comment(page).getByRole("button").click();
+    assert.equal(await conclusion(page).inputValue(), finding);
+    assert.equal(await evidence(page).inputValue(), support);
+    assert(await comment(page).getByRole("link", { includeHidden: true }).isHidden(),
+      "Depolama kapalıyken yorum kalıcı kayıt gibi gösterilmemeli");
     await page.goto(url("defterim.html"));
     await page.getByText("Bu tarayıcıda yerel kayıtlara erişilemiyor.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, iki sekmede koşul karşılaştırması, taslaklar, eski kayıtlar ve depolama kesintisi PASS");
+    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, iki sekmede koşul karşılaştırması, deneme çiftine bağlı defter yorumu, taslaklar, eski kayıtlar ve depolama kesintisi PASS");
   }
 } finally { await browser.close(); }

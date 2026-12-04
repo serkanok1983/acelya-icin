@@ -17,6 +17,7 @@ Her ders için önce okurun gözle izleyebileceği bir değişim seçildi. Bir s
 2. Animasyonu oynat. Son karede tahminin ve seçtiğin koşulun sonucu yan yana görünür. Son kareye zaman cetveliyle veya son adım düğmesiyle de ulaşabilirsin.
 3. Çizimde hangi ayrıntının tahminini desteklediğini veya değiştirdiğini yazıp gözlemini kaydet. Örneğin elips dersinde çiviler arasındaki uzaklık değişirken ipin toplam uzunluğuna ne olduğunu anlatabilirsin.
 4. Gözlem alanının altındaki düğmeyle diğer koşula geç, tahminini kaydet ve son kareye ilerle. **İki denemem yan yana** bölümünde her koşulun kendi sütunu vardır. Tahminlerini, animasyondaki sonuçları ve kaydettiğin gözlemleri satır satır karşılaştırabilirsin. Gözlemini sonradan eklersen ilgili hücre güncellenir.
+5. Tablonun altında hangi sonuca vardığını yaz. İkinci alana bu sonuca dayanak olan ayrıntıyı ekle ve **Yorumumu kaydet** düğmesine bas. Örneğin Veri ve Örnekleme dersinde örneklerin göle yayılmasının ortalamayı nasıl etkilediğini anlatabilir, dayanak olarak iki koşulda okuduğun sıcaklıkları verebilirsin. **Yorumumu defterde aç** bağlantısı yorumunu ve o sırada karşılaştırdığın iki denemeyi birlikte gösterir. Sonradan yeni bir tahmin yazsan da bu kayıt defterinde kalır.
 
 **Defterimde aç** bağlantısıyla seçtiğin koşulu, ilk tahminini, varsa düzenlediğin tahmini, animasyonun sonucunu ve kendi gözlemini birlikte okuyabilirsin. Diğer koşulu da denediğinde onun kaydı ayrı tutulur. **Sonuçları karşılaştır** iki koşulun sonuçlarını birlikte açar.
 
@@ -39,5 +40,5 @@ Tek örnek gösteren 355 sahnede önce okurun sonuca yalnızca yazıdan ulaşabi
 
 - `npm run build:visual` her katalog kaydını bir çizim paketi ve kendi sayfasıyla eşleştirir. `node scripts/build-visual-scenes.mjs --check` eksik, yinelenmiş veya bağlanmamış bir ders varsa bildirir.
 - `npm run test:visual` derslerin gerçek adreslerinde çizimin farklı zamanlarda değiştiğini, bölüm geçişlerini ve önceki kareye dönüşü telefon ile masaüstünde sınar. Aynı süreyi 0,5×, 1× ve 2× hızlarda oynatarak ilerlemeyi ölçer. Örnek derslerde ayrıca klavye kullanımı, büyütme, hız tercihinin saklanması ve hareketi azaltma tercihi kontrol edilir.
-- `node scripts/check-pwa.mjs` ağ bağlantısını keserek bir derste tahmini ve kişisel gözlemi kaydeder. Sayfa yeniden açıldığında ve defterden derse dönüldüğünde aynı koşulun, tahminin ve gözlemin korunduğunu sınar.
+- `node scripts/check-pwa.mjs` ağ bağlantısını keserek iki koşulda tahmin, gözlem ve karşılaştırma yorumu kaydeder. Defter yeniden açıldığında yorumun, dayanağının ve iki denemenin birlikte okunabildiğini sınar.
 - `npm run test:genisleme` son eklenen 159 dersin katalog kartlarını ve tahmin, gözlem, klavye ve sonuç akışlarını iki ekran genişliğinde sınar.

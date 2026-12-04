@@ -241,7 +241,7 @@ function inspectLesson(host) {
       require(el.scrollWidth <= el.clientWidth + 2, name + " · tahmin veya sonuç yatay taşıyor");
     seek(999);
     require(!resultAfterCaption().includes(outcome), name + " · geri sarılan karede sonuç seslendirildi");
-    trials.push({ answer, outcome, reflection });
+    trials.push({ condition: name, trial: note?.trial, answer, outcome, reflection });
     result.forecasts++;
   }
   const heading = shadow.getElementById(comparison.getAttribute("aria-labelledby"));
@@ -275,6 +275,31 @@ function inspectLesson(host) {
       "Kayıtlı koşulun tahmini, sonucu ve okurun gözlemi birlikte açılmadı");
   }
   options[0].click();
+  const comment = comparison.querySelector("form.comparison-comment");
+  const conclusion = comment?.elements.namedItem("conclusion");
+  const evidence = comment?.elements.namedItem("evidence");
+  require(conclusion?.labels[0]?.textContent.trim() && evidence?.labels[0]?.textContent.trim(),
+    "Karşılaştırma yorumu için etiketli sonuç ve gözlem alanları gerekli");
+  if (!conclusion || !evidence) return result;
+  for (const [field, value] of [[conclusion, slug + " · iki denemeden çıkardığım sonuç <1>."],
+    [evidence, trials[0].reflection + " / " + trials[1].reflection]]) {
+    const rect = field.getBoundingClientRect();
+    require(rect.width > 0 && rect.left >= hostBox.left - 1 && rect.right <= hostBox.right + 1,
+      "Karşılaştırma yorumu alanı ekrana sığmalı");
+    field.value = value;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  comment.requestSubmit();
+  const link = comment.querySelector("a");
+  require(link?.checkVisibility() && link.pathname.endsWith("/defterim.html") && link.hash.startsWith("#" + slug + "-"),
+    "Karşılaştırma yorumu kendi defter kaydına açılmalı");
+  const saved = window.AcelyaComparisonNotes?.read(slug, link?.hash.slice(slug.length + 2));
+  require(saved?.trials?.length === trials.length && saved.conclusion === conclusion.value && saved.evidence === evidence.value &&
+    trials.every((trial, i) => {
+      const snapshot = saved.trials[i];
+      return snapshot.condition === trial.condition && snapshot.trial === trial.trial && snapshot.answer === trial.answer &&
+        snapshot.observation === trial.outcome && snapshot.reflection === trial.reflection;
+    }), "Vardığım sonuç ve dayanağım defterde iki özgün denemenin tamamıyla saklanmalı");
   return result;
 }
 
@@ -654,7 +679,7 @@ try {
       " telefon/masaüstü görünümü · " +
       choices +
       " koşul seçilebilen sahne · " + forecastTrials + " tahmin, sonuç ve kişisel gözlem kaydı · " +
-      completed + " yan yana karşılaştırma doğrulandı.",
+      completed + " yan yana karşılaştırma ve iki denemeye dayalı defter yorumu doğrulandı.",
   );
 } finally {
   await browser?.close();

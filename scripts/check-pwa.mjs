@@ -255,9 +255,30 @@ try {
   await page.reload();
   await comparison.getByRole("table").waitFor();
   const rows = comparison.locator("tbody tr");
+  const conditions = await comparison.locator("thead th[scope=col]").allTextContents();
   assert.deepEqual(await rows.nth(0).locator("td").allTextContents(), [shoreGuess, visualAnswer]);
   assert.deepEqual(await rows.nth(1).locator("td").allTextContents(), [shoreResult, result]);
   assert.deepEqual(await rows.nth(2).locator("td").allTextContents(), [shoreReflection, reflection]);
+  const comment = comparison.locator(".comparison-comment");
+  const conclusion = "Aynı sayıda ölçümü göle yaymak, bu örnekte ortalamayı gölün ortalamasına yaklaştırdı.";
+  const evidence = "Kıyıdaki on ölçümde 22,3 °C buldum. On ölçümü dört sıraya yaydığımda 19,8 °C buldum. Gölün ortalaması 19,4 °C idi.";
+  await comment.locator('[name="conclusion"]').fill(conclusion);
+  await comment.locator('[name="evidence"]').fill(evidence);
+  await comment.getByRole("button", { name: "Yorumumu kaydet" }).click();
+  await page.reload();
+  assert.equal(await comment.locator('[name="conclusion"]').inputValue(), conclusion);
+  assert.equal(await comment.locator('[name="evidence"]').inputValue(), evidence);
+  await comment.getByRole("link", { name: "Yorumumu defterde aç" }).click();
+  await page.waitForURL("**/defterim.html#*");
+  await page.reload();
+  const comparisonRecord = page.locator(".notebook-entry[open]");
+  await comparisonRecord.getByText(conclusion, { exact: true }).waitFor();
+  await comparisonRecord.getByText(evidence, { exact: true }).waitFor();
+  for (const [index, trial] of [[shoreGuess, shoreResult, shoreReflection], [visualAnswer, result, reflection]].entries()) {
+    const condition = comparisonRecord.locator("section").filter({ has: page.getByRole("heading", { name: conditions[index], exact: true }) });
+    for (const text of trial) await condition.getByText(text, { exact: true }).waitFor();
+  }
+  await page.goto(url(firstLesson));
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
   await estimate.getByRole("textbox").fill("Çevrimdışı tahminim");
@@ -294,7 +315,7 @@ try {
   await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, defterden koşula dönüş ve iki denemenin yan yana karşılaştırması.");
+  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, iki deneme, sonuç yorumu ve dayanağı defterde birlikte açıldı.");
 } finally {
   await browser?.close();
   server?.close();

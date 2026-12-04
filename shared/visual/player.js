@@ -110,6 +110,89 @@
     };
   }
 
+  function comparisonComment(form, slug, title, states, refreshTrials) {
+    const store = window.AcelyaComparisonNotes;
+    if (!store) return () => {}; // Önceki çevrimdışı kabuk karşılaştırma kaydını tanımayabilir.
+    const { conclusion, evidence } = form.elements;
+    const button = form.querySelector("button");
+    const link = form.querySelector("a");
+    const message = form.querySelector('[role="status"]');
+    const temporary = new Map();
+    let pair = "", editing = false;
+
+    function trials() {
+      return states.filter(({ note }) => note?.observation).map(({ note }) => ({
+        trial: note.trial, condition: note.condition, answer: note.answer,
+        observation: note.observation, reflection: note.reflection || "",
+      }));
+    }
+
+    function update(reload = false) {
+      const id = store.id(trials());
+      if (id === pair && !reload) return;
+      if (id !== pair) {
+        pair = id;
+        editing = false;
+        message.textContent = "";
+        conclusion.setCustomValidity("");
+        evidence.setCustomValidity("");
+      }
+      form.hidden = !id;
+      const note = id && (temporary.get(id) || store.read(slug, id));
+      if (!editing) {
+        conclusion.value = note?.conclusion || "";
+        evidence.value = note?.evidence || "";
+      }
+      button.textContent = note ? "Yorumumu güncelle" : "Yorumumu kaydet";
+      link.hidden = !note || temporary.has(id);
+      if (!link.hidden) link.href = "defterim.html#" + slug + "-" + id;
+      else link.removeAttribute("href");
+    }
+
+    form.addEventListener("input", ({ target }) => {
+      target.setCustomValidity("");
+      editing = true;
+      message.textContent = "";
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!pair) return;
+      for (const field of [conclusion, evidence]) {
+        if (!field.value.trim()) {
+          field.setCustomValidity(field === conclusion ? "Vardığın sonucu yaz." : "Sonucunu destekleyen gözlemi yaz.");
+          field.reportValidity();
+          return;
+        }
+      }
+      // Sekmeler arası bildirim henüz gelmediyse yazılan yorumu başka kanıta bağlama.
+      const compared = trials();
+      refreshTrials();
+      if (JSON.stringify(compared) !== JSON.stringify(trials())) {
+        message.textContent = "Denemeler değişti. Yorumu kaydetmeden önce karşılaştırmayı yeniden incele.";
+        return;
+      }
+      const note = { title, trials: compared, conclusion: conclusion.value.trim(),
+        evidence: evidence.value.trim(), savedAt: Date.now() };
+      try {
+        store.save(slug, note);
+        temporary.delete(pair);
+        message.textContent = "Yorumun ve dayandığı iki deneme defterine kaydedildi.";
+      } catch {
+        temporary.set(pair, note);
+        message.textContent = "Tarayıcı kalıcı kayda izin vermedi. Yorumun bu sayfada açık.";
+      }
+      editing = false;
+      update(true);
+    });
+    window.addEventListener("storage", (event) => {
+      if (pair && (!event.key || event.key === store.key(slug, pair))) {
+        update(true);
+        message.textContent = editing ? "Defterdeki kayıt değişti. Yazdığın taslak burada açık." : "";
+      }
+    });
+    return update;
+  }
+
   function predictionPanel(article, scene, rewind) {
     const notes = window.AcelyaExperimentNotes;
     const slug = document.body.dataset.page;
@@ -142,9 +225,13 @@
       0,
     );
     let selected = requested < 0 ? lastSaved : requested;
+    const updateComment = comparisonComment(article.querySelector(".comparison-comment"), slug, scene.title, states, () => {
+      states.forEach((entry, index) => { if (entry.persisted) refresh(entry, index); });
+    });
 
     function showTrials() {
       updateTrials(states);
+      updateComment();
       const next = states.findIndex((entry, index) => index !== selected && !entry.note?.observation);
       nextCondition.hidden = !states[selected].note?.observation || next < 0;
       if (!nextCondition.hidden) {
@@ -307,7 +394,10 @@
         states.forEach(refresh);
     });
     window.addEventListener("pageshow", (event) => {
-      if (event.persisted) states.forEach(refresh);
+      if (event.persisted) {
+        states.forEach(refresh);
+        updateComment(true);
+      }
     });
 
     show();
@@ -388,7 +478,15 @@
       <tbody role="rowgroup">
       <tr role="row" data-field="answer"><th scope="row" id="trial-prediction">Tahminim</th></tr>
       <tr role="row" data-field="observation"><th scope="row" id="trial-outcome">Animasyondaki sonuç</th></tr>
-      <tr role="row" data-field="reflection"><th scope="row" id="trial-reflection">Kendi gözlemim</th></tr></tbody></table></section>`;
+      <tr role="row" data-field="reflection"><th scope="row" id="trial-reflection">Kendi gözlemim</th></tr></tbody></table>
+      <form class="comparison-comment" hidden>
+      <div class="comment-fields">
+      <div><label for="comparison-conclusion">İki koşulu karşılaştırınca hangi sonuca vardın?</label>
+      <textarea name="conclusion" id="comparison-conclusion" rows="3" required></textarea></div>
+      <div><label for="comparison-evidence">Bu sonucu hangi gözleme dayandırıyorsun?</label>
+      <textarea name="evidence" id="comparison-evidence" rows="3" required></textarea></div></div>
+      <div class="forecast-actions"><button type="submit">Yorumumu kaydet</button><a hidden>Yorumumu defterde aç</a></div>
+      <p role="status"></p></form></section>`;
     shadow.append(article);
     const find = (s) => article.querySelector(s);
     find("h2").textContent = scene.title;
