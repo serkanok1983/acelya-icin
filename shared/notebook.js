@@ -316,6 +316,9 @@
     return section;
   }
   function render() {
+    // Başka sekmedeki kayıt bildirimi, yorumun bağlantısından sonra ulaşabilir.
+    const targetId = location.hash.slice(1);
+    const waitingForTarget = targetId && !document.getElementById(targetId);
     const active = document.activeElement;
     const focusedId = active?.id;
     const focusedCard = active?.closest("details")?.id;
@@ -417,6 +420,7 @@
         window.scrollBy({ top: focus.getBoundingClientRect().top - activeTop, behavior: "instant" });
       }
     }
+    if (waitingForTarget) openLinkedRecord();
   }
   function openLinkedRecord() {
     const target = document.getElementById(location.hash.slice(1));
@@ -426,7 +430,6 @@
     target.scrollIntoView({ block: "start" });
   }
   render();
-  openLinkedRecord();
   window.addEventListener("hashchange", openLinkedRecord);
   window.addEventListener("storage", e => { if (!e.key || e.key.startsWith("acelya-")) render(); });
   window.addEventListener("pageshow", e => {

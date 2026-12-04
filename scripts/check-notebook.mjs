@@ -322,12 +322,38 @@ try {
     const secondRoundReflection = "Daha dar açıyla yükselen çizgi daha küçük bir alan kapladı.";
     await repeat(1, secondRoundGuess, secondRoundReflection);
     const roundTwo = ["Alanı belirleyen iki ölçüyü birlikte okumalıyım.", "Süre sabitken son hız değişti."];
+    // Arka plandaki defter, yeni tur bağlantısını depolama bildiriminden önce alabilir.
+    await book.evaluate(() => {
+      const delayed = [];
+      const hold = event => { delayed.push(event); event.stopImmediatePropagation(); };
+      window.addEventListener("storage", hold, true);
+      const linked = new Promise(resolve => window.addEventListener("hashchange", resolve, { once: true }));
+      window.hasNotebookUpdate = key => delayed.some(event => event.key === key);
+      window.deliverNotebookUpdates = async () => {
+        await linked;
+        window.removeEventListener("storage", hold, true);
+        for (const event of delayed) window.dispatchEvent(new StorageEvent("storage", event));
+      };
+    });
     await saveComment(...roundTwo);
     await assertSides(lessonHistory, [revisedFinding, revisedSupport], roundTwo);
     const roundTwoHref = await commentLink.getAttribute("href");
     const bookHistory = historyCard(roundTwoHref);
     await book.goto(url(roundTwoHref));
+    const roundTwoKey = await book.evaluate(() => window.AcelyaComparisonNotes.key("integral", location.hash.slice("#integral-".length)));
+    await book.waitForFunction(key => window.hasNotebookUpdate(key), roundTwoKey);
+    await book.evaluate(() => window.deliverNotebookUpdates());
     await assertSides(bookHistory, [revisedFinding, revisedSupport], roundTwo);
+    const linkedCard = book.locator(new URL(roundTwoHref, lesson).hash);
+    const linkedSummary = linkedCard.locator("summary");
+    await linkedSummary.click();
+    const clarified = "Süreyi sabit tutunca farklı hızlar taralı alanı değiştirdi.";
+    await saveComment(clarified, roundTwo[1]);
+    await linkedSummary.filter({ hasText: clarified }).waitFor();
+    assert.equal(await linkedCard.evaluate(card => card.open), false, "Okurun kapattığı kart yeni kayıt bildirimiyle tekrar açıldı");
+    await saveComment(...roundTwo);
+    await linkedSummary.filter({ hasText: roundTwo[0] }).waitFor();
+    await linkedSummary.click();
     const timeline = slug => book.locator('.lesson-history[data-lesson="' + slug + '"]');
     const integral = timeline("integral");
     const roundList = integral.locator("ol.round-list > li > details");
