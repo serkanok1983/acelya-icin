@@ -16,7 +16,7 @@
 .notebook dt { color: var(--text-muted); font-size: .85rem; }
 .notebook dd, .notebook blockquote { margin: .15rem 0 .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .notebook-entry form { max-width: 68ch; margin-block: 1rem; }
-.notebook-entry textarea { display: block; box-sizing: border-box; width: 100%; min-height: 6rem; margin: .4rem 0; padding: .65rem; resize: vertical; font: inherit; color: var(--text); background: var(--bg-input); border: 1px solid var(--border-hover); border-radius: .4rem; }
+.notebook-entry textarea, .pair-note-form textarea { display: block; box-sizing: border-box; width: 100%; min-height: 6rem; margin: .4rem 0; padding: .65rem; resize: vertical; font: inherit; color: var(--text); background: var(--bg-input); border: 1px solid var(--border-hover); border-radius: .4rem; }
 .notebook-entry ol { padding-inline-start: 1.7rem; }
 .notebook-entry li { margin-block: .8rem; }
 .notebook a { color: var(--accent); overflow-wrap: anywhere; }
@@ -84,3 +84,20 @@
   .round-column { display: grid; grid-template-rows: subgrid; grid-row: span 7; }
   .round-column > dl { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
 }
+
+.pair-notes { margin-block: 1.15rem .65rem; }
+.pair-notes > h4 { margin: 0 0 .2rem; font-size: 1rem; }
+.pair-record { border-inline-start: 3px solid var(--accent); padding-inline-start: .75rem; }
+.pair-record > summary { min-height: 44px; box-sizing: border-box; }
+.pair-reading { padding: .5rem .75rem; background: var(--bg-card); }
+.pair-record > .round-columns { margin-block: .75rem; }
+.pair-note-form { max-width: 68ch; margin-block: 1rem; }
+.pair-note-form label { display: block; margin-top: .75rem; font-weight: 600; }
+.pair-note-form textarea { field-sizing: content; max-height: 20rem; font-size: max(1rem, 16px); }
+.pair-note-form :is(button, a), .pair-edit { display: inline-flex; align-items: center; min-height: 44px; }
+.pair-note-form [aria-disabled="true"] { opacity: .7; }
+.pair-status { margin: .35rem 0; color: var(--text-muted); }
+.pair-status:empty { margin: 0; }
+.round-version:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-bottom: .75rem; }
+.round-version p { margin: 0; color: var(--text-muted); }
+.round-version button { min-height: 44px; }

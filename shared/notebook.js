@@ -9,6 +9,10 @@
   const drafts = new Map();
   const roundSelections = new Map();
   const roundPanels = new Map();
+  const pairDrafts = new Map();
+  const pendingPairs = new Set();
+  const showingCurrent = new Set();
+  let lastSavedPair;
 
   function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -227,13 +231,144 @@
     }
     return column;
   }
+  function pairTarget(slug, id) { return "tur-notu-" + slug + "-" + id; }
+  function pairForm(slug, rounds, saved, archive = false) {
+    const store = window.AcelyaComparisonNotes;
+    const id = store.pairId(rounds[0].id, rounds[1].id);
+    const key = pairTarget(slug, id);
+    const draft = pairDrafts.get(key);
+    const expected = draft ? draft.expected : saved;
+    const form = node("form", undefined, "pair-note-form");
+    const prefix = (archive ? "arsiv-" : "secim-") + key;
+    const fields = [
+      ["change", "Bu iki tur arasında fikrin nasıl değişti?", draft?.text ?? saved?.text],
+      ["evidence", "Bu yorumunu hangi gözleme dayandırıyorsun?", draft?.evidence ?? saved?.evidence],
+    ];
+    for (const [name, title, value] of fields) {
+      const label = node("label", title);
+      const input = node("textarea");
+      input.name = name;
+      input.id = prefix + "-" + name;
+      input.required = true;
+      input.rows = 3;
+      input.value = value || "";
+      label.htmlFor = input.id;
+      form.append(label, input);
+    }
+    const submit = node("button", saved ? "Karşılaştırma notumu güncelle" : "Karşılaştırma notumu kaydet", "app-btn-ghost");
+    submit.type = "submit";
+    submit.id = prefix + "-kaydet";
+    const message = node("p", undefined, "pair-status");
+    message.setAttribute("role", "status");
+    form.append(submit, message);
+    if (saved && !archive) {
+      const go = link("Kayıtlı notumu aç", "#" + key);
+      go.id = prefix + "-baglanti";
+      go.addEventListener("click", () => { if (location.hash === go.hash) openLinkedRecord(); });
+      form.append(go);
+    }
+    function conflict() {
+      message.textContent = "Bu not başka bir sekmede değişti. Yazdığın taslak burada duruyor.";
+      if (form.querySelector(".pair-reload")) return;
+      const reload = node("button", "Taslağı bırakıp güncel kaydı yükle", "app-btn-ghost pair-reload");
+      reload.type = "button";
+      reload.addEventListener("click", () => {
+        pairDrafts.delete(key);
+        render();
+        document.getElementById(prefix + "-change")?.focus();
+      });
+      form.append(reload);
+    }
+    if (draft && (draft.problem === "conflict" || expected?.savedAt !== saved?.savedAt || expected?.text !== saved?.text || expected?.evidence !== saved?.evidence)) conflict();
+    else if (draft?.problem === "storage") message.textContent = "Notun kaydedilemedi. Yazdığın metinler bu sayfada duruyor.";
+    else if (lastSavedPair === key) message.textContent = "Notun bu iki turla birlikte kaydedildi.";
+    submit.setAttribute("aria-disabled", String(pendingPairs.has(key)));
+    const remember = () => {
+      const data = { text: form.elements.change.value, evidence: form.elements.evidence.value,
+        rounds: draft?.rounds || rounds, expected };
+      pairDrafts.set(key, data);
+      return data;
+    };
+    form.addEventListener("input", event => {
+      event.target.setCustomValidity("");
+      lastSavedPair = null;
+      if (!form.querySelector(".pair-reload")) message.textContent = "";
+      remember();
+      if (!archive) roundSelections.set(slug, rounds.map(round => round.id));
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (pendingPairs.has(key)) return;
+      const data = remember();
+      for (const input of [form.elements.change, form.elements.evidence]) {
+        if (!input.value.trim()) {
+          input.setCustomValidity("Bu alanı doldur.");
+          input.reportValidity();
+          return;
+        }
+      }
+      let result;
+      pendingPairs.add(key);
+      submit.setAttribute("aria-disabled", "true");
+      try {
+        result = await store.savePair(slug, data.rounds, data.text.trim(), data.evidence.trim(), expected);
+      } catch (error) {
+        const retained = pairDrafts.get(key);
+        if (retained) retained.problem = error.name === "PairConflictError" ? "conflict" : "storage";
+        pendingPairs.delete(key);
+        render();
+        return;
+      }
+      pendingPairs.delete(key);
+      const latest = pairDrafts.get(key);
+      if (latest === data) pairDrafts.delete(key);
+      else if (latest) latest.expected = result;
+      lastSavedPair = key;
+      render();
+    });
+    return form;
+  }
+  function pairRecord(saved, rounds, open) {
+    const { slug, id } = saved;
+    const title = saved.rounds.map(round => round.number + ". tur").join(" ve ");
+    const preview = Array.from(saved.text.trim().replace(/\s+/g, " "));
+    const card = record(pairTarget(slug, id), title + " · " + preview.slice(0, 72).join("") + (preview.length > 72 ? "…" : ""));
+    card.classList.add("pair-record");
+    card.dataset.pairId = id;
+    const fill = () => {
+      if (!card.open || card.childElementCount > 1) return;
+      const reading = node("dl", undefined, "pair-reading");
+      reading.append(node("dt", "Fikrimdeki değişim"), node("dd", saved.text), node("dt", "Dayandığım gözlem"), node("dd", saved.evidence));
+      const columns = node("div", undefined, "round-columns");
+      columns.append(...saved.rounds.map(round => roundColumn(round, round.number)));
+      card.append(reading, columns);
+      if (saved.rounds.every(original => rounds.some(round => round.id === original.id))) {
+        const edit = node("button", "Bu notu düzenle", "app-btn-ghost pair-edit");
+        edit.type = "button";
+        edit.addEventListener("click", () => {
+          showingCurrent.delete(card.id);
+          roundSelections.set(slug, saved.rounds.map(round => round.id));
+          card.closest(".lesson-history").querySelector(".round-picker").open = true;
+          render();
+          document.getElementById("secim-" + card.id + "-change")?.focus();
+        });
+        card.append(edit);
+      } else {
+        card.append(pairForm(slug, saved.rounds, saved, true));
+      }
+    };
+    card.open = open.has(card.id);
+    fill();
+    card.addEventListener("toggle", fill);
+    return card;
+  }
   function roundPickerBody(slug, rounds) {
     const controls = node("div", undefined, "round-controls");
     const columns = node("div", undefined, "round-columns");
     const announcement = node("p", undefined, "visually-hidden");
     announcement.setAttribute("role", "status");
     columns.id = "tur-sutunlari-" + slug;
-    const byId = new Map(rounds.map((entry, index) => [entry.id, { entry, number: index + 1 }]));
+    const byId = new Map(rounds.map((entry, index) => [entry.id, { ...entry, number: index + 1 }]));
     const saved = roundSelections.get(slug);
     const latest = rounds.slice(-2).map(entry => entry.id);
     const pair = saved?.map(id => byId.has(id) ? id : null) || latest.slice();
@@ -241,12 +376,46 @@
     if (!pair[1]) pair[1] = latest[1] === pair[0] ? latest[0] : latest[1];
     if (saved) roundSelections.set(slug, pair.slice());
     const selects = [];
+    const editor = node("div", undefined, "pair-editor");
+    const version = node("div", undefined, "round-version");
+    const context = node("p");
+    const switchVersion = node("button", undefined, "app-btn-ghost");
+    switchVersion.type = "button";
+    switchVersion.id = "tur-surumu-" + slug;
+    switchVersion.setAttribute("aria-controls", columns.id);
+    version.append(context, switchVersion);
     const refresh = () => {
+      const store = window.AcelyaComparisonNotes;
+      const current = pair.map(id => byId.get(id));
+      const saved = store.readPair?.(slug, ...pair);
+      const key = store.pairId && pairTarget(slug, store.pairId(...pair));
+      const draft = pairDrafts.get(key);
+      const sources = draft?.rounds || saved?.rounds || current;
+      const original = pair.map(id => sources.find(round => round.id === id));
+      const differs = original.some((round, i) => {
+        const latest = current[i];
+        return round.number !== latest.number || round.note.conclusion !== latest.note.conclusion ||
+          round.note.evidence !== latest.note.evidence || round.note.trials.some((trial, j) =>
+            ["condition", "answer", "observation", "reflection"].some(field => trial[field] !== latest.note.trials[j][field]));
+      });
+      const live = differs && showingCurrent.has(key);
+      const shown = live ? current : original;
+      version.hidden = !differs;
+      context.textContent = live ? "Turların güncel hâli gösteriliyor." : "Turlar sonradan düzenlendi. Aşağıda notuna dayanak olan hâlleri var.";
+      switchVersion.textContent = live ? "Notumun dayandığı turlara dön" : "Turların güncel hâlini gör";
+      switchVersion.onclick = () => {
+        if (live) showingCurrent.delete(key); else showingCurrent.add(key);
+        refresh();
+      };
       columns.replaceChildren(...pair.map((id, index) => {
         selects[index].value = id;
-        const { entry, number } = byId.get(id);
-        return roundColumn(entry, number);
+        return roundColumn(shown[index], shown[index].number);
       }));
+      editor.replaceChildren();
+      if (!live && store.savePair) {
+        if (saved && !differs) editor.append(node("p", "Bu notla birlikte sakladığın iki tur yukarıda gösteriliyor.", "round-hint"));
+        editor.append(pairForm(slug, shown, saved));
+      }
     };
     for (const [index, title] of ["Soldaki tur", "Sağdaki tur"].entries()) {
       const label = node("label", title);
@@ -274,7 +443,7 @@
     }
     refresh();
     const body = document.createDocumentFragment();
-    body.append(controls, announcement, columns);
+    body.append(controls, announcement, version, columns, editor);
     return body;
   }
   function roundPicker(slug, rounds, expanded) {
@@ -292,7 +461,7 @@
     picker.addEventListener("toggle", fill);
     return picker;
   }
-  function lessonHistory(slug, rounds, open, defaultLesson) {
+  function lessonHistory(slug, rounds, open, defaultLesson, savedPairs) {
     const store = window.AcelyaComparisonNotes;
     // Eski uygulama dosyasını tutan çevrimdışı sekmelerde de defter kullanılabilir.
     rounds.sort(store.compareRounds || ((a, b) =>
@@ -310,9 +479,19 @@
       item.append(comparisonEntry(entry, rounds, index + 1, open));
       list.append(item);
     });
-    section.append(heading, list);
+    section.append(heading);
+    if (rounds.length) section.append(list);
+    if (savedPairs.length) {
+      const archive = node("section", undefined, "pair-notes");
+      const title = node("h4", "Kaydettiğim karşılaştırmalar");
+      title.id = "kayitli-karsilastirmalar-" + slug;
+      archive.setAttribute("aria-labelledby", title.id);
+      archive.append(title);
+      for (const saved of savedPairs) archive.append(pairRecord(saved, rounds, open));
+      section.append(archive);
+    }
     if (rounds.length > 1) section.append(roundPicker(slug, rounds, roundPanels.get(slug) ?? (slug === defaultLesson)));
-    else section.append(node("p", "İkinci turu kaydettiğinde iki yorumunu burada karşılaştırabilirsin.", "round-hint"));
+    else if (rounds.length === 1) section.append(node("p", "İkinci turu kaydettiğinde iki yorumunu burada karşılaştırabilirsin.", "round-hint"));
     return section;
   }
   function render() {
@@ -323,7 +502,7 @@
     const focusedId = active?.id;
     const focusedCard = active?.closest("details")?.id;
     const selection = active instanceof HTMLTextAreaElement ? [active.selectionStart, active.selectionEnd] : null;
-    const activeTop = active?.closest(".comment-history, .round-picker") ? active.getBoundingClientRect().top : null;
+    const activeTop = active?.closest(".comment-history, .round-picker, .pair-record") ? active.getBoundingClientRect().top : null;
     const textScroll = active?.scrollTop;
     const open = new Set([...entries.querySelectorAll(".notebook-entry[open]")].map(d => d.id));
     for (const picker of entries.querySelectorAll(".round-picker")) roundPanels.set(picker.dataset.lesson, picker.open);
@@ -341,22 +520,30 @@
     const scenes = predictions.filter(item => item.id.startsWith("gorsel-"));
     const comparisons = (window.AcelyaComparisonNotes?.list() || []).filter(item => Object.hasOwn(catalog, item.slug))
       .sort((a, b) => b.note.savedAt - a.note.savedAt);
-    if (comparisons.length) {
+    const pairs = (window.AcelyaComparisonNotes?.listPairs?.() || []).filter(item => Object.hasOwn(catalog, item.slug))
+      .sort((a, b) => b.savedAt - a.savedAt);
+    if (comparisons.length || pairs.length) {
       sections.append(node("h2", "Karşılaştırma yorumlarım"));
       const lessons = new Map();
       for (const comparison of comparisons) {
         if (!lessons.has(comparison.slug)) lessons.set(comparison.slug, []);
         lessons.get(comparison.slug).push(comparison);
       }
+      const savedByLesson = new Map();
+      for (const saved of pairs) {
+        if (!lessons.has(saved.slug)) lessons.set(saved.slug, []);
+        if (!savedByLesson.has(saved.slug)) savedByLesson.set(saved.slug, []);
+        savedByLesson.get(saved.slug).push(saved);
+      }
       const comparable = [...lessons.keys()].filter(slug => lessons.get(slug).length > 1);
       let defaultLesson;
       if (!comparable.some(slug => roundPanels.has(slug))) {
         const hash = location.hash.slice(1);
         const matches = item => hash === item.slug + "-" + item.id;
-        const linked = hash && (comparisons.find(matches) || predictions.find(matches))?.slug;
+        const linked = hash && (comparisons.find(matches) || predictions.find(matches) || pairs.find(p => hash === pairTarget(p.slug, p.id)))?.slug;
         defaultLesson = comparable.find(slug => slug === linked || hash === "kayit-" + slug) || comparable[0];
       }
-      for (const [slug, rounds] of lessons) sections.append(lessonHistory(slug, rounds, open, defaultLesson));
+      for (const [slug, rounds] of lessons) sections.append(lessonHistory(slug, rounds, open, defaultLesson, savedByLesson.get(slug) || []));
     }
     if (scenes.length) {
       sections.append(node("h2", "Görsel anlatım tahminlerim"));
@@ -403,7 +590,7 @@
     }
     if (paths.length) sections.append(node("h2", "Yollardaki yorumlarım"), ...paths);
     if (workshops.length) sections.append(node("h2", "Atölye kayıtlarım"), ...workshops);
-    const counts = [[comparisons.length, "karşılaştırma yorumu"], [scenes.length, "görsel anlatım tahmini"], [experiments.length, "deney tahmini"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
+    const counts = [[comparisons.length, "karşılaştırma yorumu"], [pairs.length, "karşılaştırma notu"], [scenes.length, "görsel anlatım tahmini"], [experiments.length, "deney tahmini"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
     status.textContent = counts.filter(([count]) => count).map(([count, unit]) => count + " " + unit).join(" · ") ||
       "Defterin henüz boş. Bir deneyde veya atölyede tahminini kaydettiğinde burada görebilirsin.";
     try { void localStorage.length; } catch { status.textContent = "Bu tarayıcıda yerel kayıtlara erişilemiyor."; }

@@ -187,7 +187,70 @@ window.AcelyaComparisonNotes = (() => {
     localStorage.setItem(changeKey(slug, current.id), JSON.stringify(change));
     return change;
   }
-  return Object.freeze({ id, key, read, save, list, compareRounds, previous, changeKey, readChange, saveChange });
+  const pairPrefix = "acelya-tur-notu-v1:";
+  function pairId(left, right) {
+    // Üretilen tur kimliklerinde ardışık iki tire bulunmaz.
+    const valid = value => typeof value === "string" && /^karsilastirma-[a-z0-9_-]+$/.test(value) && !value.includes("--");
+    if (left === right || !valid(left) || !valid(right)) return "";
+    return [left, right].sort().join("--");
+  }
+  function validRounds(rounds) {
+    return Array.isArray(rounds) && rounds.length === 2 && rounds.every(round =>
+      Number.isSafeInteger(round?.number) && round.number > 0 && round.id === recordId(round.note) && hasText(round.id));
+  }
+  function readStoredPair(slug, pair) {
+    if (!validSlug(slug) || !pair) return null;
+    const raw = localStorage.getItem(pairPrefix + slug + ":" + pair);
+    try {
+      const record = JSON.parse(raw);
+      if (record?.slug === slug && record.id === pair && validRounds(record.rounds) &&
+          pairId(record.rounds[0].id, record.rounds[1].id) === pair && hasText(record.text) &&
+          hasText(record.evidence) && Number.isFinite(record.savedAt)) return record;
+    } catch { /* Okunamayan bir kayıt diğer tur notlarını engellemez. */ }
+    return null;
+  }
+  function readPair(slug, left, right) {
+    try { return readStoredPair(slug, pairId(left, right)); } catch { return null; }
+  }
+  function listPairs() {
+    const pairs = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const item = localStorage.key(i);
+        if (!item?.startsWith(pairPrefix)) continue;
+        const [slug, pair] = item.slice(pairPrefix.length).split(":");
+        if (item !== pairPrefix + slug + ":" + pair) continue;
+        const record = readStoredPair(slug, pair);
+        if (record) pairs.push(record);
+      }
+    } catch { /* Defter yerel depolamanın kullanılabilirliğini ayrıca gösterir. */ }
+    return pairs;
+  }
+  async function savePair(slug, rounds, text, evidence, expected) {
+    if (!validSlug(slug) || !validRounds(rounds) || !hasText(text) || !hasText(evidence)) {
+      throw new Error("İki tur, değişim notu ve dayandığın gözlem gerekli.");
+    }
+    const pair = pairId(rounds[0].id, rounds[1].id);
+    if (!pair) throw new Error("İki farklı tur seç.");
+    const storageKey = pairPrefix + slug + ":" + pair;
+    function write() {
+      const existing = readStoredPair(slug, pair);
+      if (expected !== undefined && ["slug", "id", "savedAt", "text", "evidence"].some(k => existing?.[k] !== expected?.[k])) {
+        const error = new Error("Bu not başka bir sekmede değişti.");
+        error.name = "PairConflictError";
+        throw error;
+      }
+      if (!existing && !rounds.every(round => read(slug, round.id))) throw new Error("Seçilen turlara erişilemiyor.");
+      // Kaydın metni düzenlenirken okurun ilk gördüğü yorumlar ve denemeler korunur.
+      const record = { slug, id: pair, rounds: existing?.rounds || rounds.map(({ id, note, number }) => ({ id, note, number })),
+        text: text.trim(), evidence: evidence.trim(), savedAt: Math.max(Date.now(), (existing?.savedAt ?? 0) + 1) };
+      localStorage.setItem(storageKey, JSON.stringify(record));
+      return record;
+    }
+    return navigator.locks ? navigator.locks.request(storageKey, write) : write();
+  }
+  return Object.freeze({ id, key, read, save, list, compareRounds, previous, changeKey, readChange, saveChange,
+    pairId, readPair, listPairs, savePair });
 })();
 
 // Öğrenme yolları ile Keşif Defteri aynı ders ilerlemesini kullanır.
