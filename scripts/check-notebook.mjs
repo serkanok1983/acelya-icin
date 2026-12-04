@@ -146,14 +146,54 @@ try {
     const otherResult = second.locator("acelya-sahne .forecast-review");
     await otherResult.getByText(revised, { exact: true }).waitFor();
     assert.equal(await forecast(second).getByRole("textbox").inputValue(), draft);
+    const noteHref = await forecast(second).getByRole("link").getAttribute("href");
+    await book.goto(url(noteHref));
+    // Önceki sürümün kaydında okurun gözlemi ve geçmiş deneme alanları bulunmuyordu.
+    await book.evaluate(() => {
+      const key = Object.keys(localStorage).find(key => key.startsWith("acelya-deney-tahmini-v1:integral:gorsel-"));
+      const legacy = JSON.parse(localStorage.getItem(key));
+      delete legacy.reflection;
+      delete legacy.previousReflection;
+      localStorage.setItem(key, JSON.stringify(legacy));
+    });
+    await book.reload();
+    const sceneCard = book.locator(".notebook-entry[open]");
+    const currentEvidence = sceneCard.locator("section").filter({ has: book.getByRole("heading", { name: "Animasyondaki sonuç", exact: true }) });
+    const previousTrial = sceneCard.locator("section").filter({ has: book.getByRole("heading", { name: "Önceki denemem", exact: true }) });
+    const observed = await otherResult.locator(".observed").innerText();
+    await currentEvidence.getByText(observed, { exact: true }).waitFor();
+    assert.equal(await currentEvidence.getByText("Kendi gözlemim", { exact: true }).count(), 0);
+    assert.equal(await previousTrial.count(), 0);
+
+    const observation = tab => tab.locator("acelya-sahne .forecast-review .reflection-form");
+    const firstObservation = "Taralı üçgenin yüksekliği her karede arttı.";
+    const editedObservation = "İki saniyede üçgenin alanı dört metrelik yolu verdi.";
+    const reflectionDraft = "Bu sekmede yazdığım, henüz kaydetmediğim ayrıntı.";
+    await observation(second).getByRole("textbox").fill(reflectionDraft);
+    await observation(page).getByRole("textbox").fill(firstObservation);
+    await observation(page).getByRole("button").click();
+    await currentEvidence.getByText(firstObservation, { exact: true }).waitFor();
+    await observation(page).getByRole("textbox").fill(editedObservation);
+    await observation(page).getByRole("button").click();
+    await currentEvidence.getByText(editedObservation, { exact: true }).waitFor();
+    assert.equal(await currentEvidence.getByText(firstObservation, { exact: true }).count(), 0);
+    assert.equal(await observation(second).getByRole("textbox").inputValue(), reflectionDraft);
     await forecast(second).getByRole("button").click();
     await page.locator("acelya-sahne .forecast-review").waitFor({state: "hidden"});
     assert.equal(await page.locator("acelya-sahne .time").inputValue(), "0");
-    const noteHref = await forecast(second).getByRole("link").getAttribute("href");
-    await book.goto(url(noteHref));
-    await book.locator(".notebook-entry[open]").getByText(saved, { exact: true }).waitFor();
-    await book.locator(".notebook-entry[open]").getByText(draft, { exact: true }).waitFor();
-    assert.equal(await book.locator(".notebook-entry[open]").getByText("Animasyondaki sonuç", { exact: true }).count(), 0);
+    await sceneCard.getByText(saved, { exact: true }).waitFor();
+    await sceneCard.getByText(draft, { exact: true }).waitFor();
+    assert.equal(await currentEvidence.count(), 0);
+    assert.deepEqual(await previousTrial.locator("dd").allTextContents(), [revised, observed, editedObservation]);
+    await second.locator("acelya-sahne .chapters button").last().click();
+    assert.equal(await observation(second).getByRole("textbox").inputValue(), "", "Önceki denemenin taslağı yeni sonuca taşındı.");
+    const latestObservation = "İvme sabitken hız çizgisi doğrusal yükseldi.";
+    await observation(second).getByRole("textbox").fill(latestObservation);
+    await observation(second).getByRole("button").click();
+    await currentEvidence.getByText(latestObservation, { exact: true }).waitFor();
+    await book.reload();
+    assert.deepEqual(await currentEvidence.locator("dd").allTextContents(), [observed, latestObservation]);
+    assert.deepEqual(await previousTrial.locator("dd").allTextContents(), [revised, observed, editedObservation]);
     await second.close();
     await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("depolama kapalı"); } }));
     await page.reload();
@@ -167,6 +207,6 @@ try {
     await page.getByText("Bu tarayıcıda yerel kayıtlara erişilemiyor.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(width + " px · ilk yanıt, kanıt, düzenlenmiş yanıt, yol yorumu, kişisel not, eski kayıtlar ve depolama kesintisi PASS");
+    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, koşula ve denemeye bağlı kişisel gözlem, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
   }
 } finally { await browser.close(); }

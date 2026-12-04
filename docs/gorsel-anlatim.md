@@ -11,7 +11,15 @@ Her ders için önce okurun gözle izleyebileceği bir değişim seçildi. Bir s
 
 ## Ders içinde kullanım
 
-**Görsel anlatım** bağlantısı doğrudan çizime gider. Okur oynatmayı durdurabilir, zaman cetvelini geri sarabilir ve üç adımdan birini seçebilir. 500 derste toplam 1.500 anlatım adımı bulunur. 500 dersin her birinde koşul değiştirilebilir. Okur örneğin çivileri birbirine yaklaştırdığında kalem aynı anda yeni elipsin üstündeki yerine geçer. Her derste okur bir koşul seçip **Tahminimi kaydet** düğmesiyle beklentisini saklayabilir. Animasyon son kareye ulaştığında tahmini ve o koşulun sonucu yan yana açılır. Son kareye zaman cetveli veya son adım düğmesiyle de ulaşılır. Her koşulun tahmini ayrı tutulur. **Defterimde aç** bağlantısı ilk tahmini, varsa düzenlemeyi ve görülmüş sonucu gösterir. **Sonuçları karşılaştır** iki koşulun sonuçlarını birlikte açar. **Hız** menüsü 0,5×, 0,75×, 1×, 1,25×, 1,5× ve 2× sunar. Seçim zaman cetvelinin konumunu korur ve tarayıcı izin verdiğinde sonraki derste de kullanılır. **Büyüt** düğmesi küçük ekranlarda çizimin içinde yatay gezinmeyi sağlar. İlk kare, okur oynatmayı başlatana veya bir adım seçene kadar bekler. Adımların Türkçe açıklaması, ekran okuyucuyla da erişilebilen metindir.
+**Görsel anlatım** bağlantısı doğrudan çizime gider. 500 dersin her birinde üç anlatım adımı ve seçilebilir koşullar bulunur. Örneğin elips dersinde çiviler birbirine yaklaştığında kalem yeni elipsin üzerindeki yerine geçer.
+
+1. Bir koşul seç, ne görmeyi beklediğini yaz ve **Tahminimi kaydet** düğmesine bas. Animasyon ilk karede seni bekler.
+2. Animasyonu oynat. Son karede tahminin ve seçtiğin koşulun sonucu yan yana görünür. Son kareye zaman cetveliyle veya son adım düğmesiyle de ulaşabilirsin.
+3. Çizimde hangi ayrıntının tahminini desteklediğini veya değiştirdiğini yazıp gözlemini kaydet. Örneğin elips dersinde çiviler arasındaki uzaklık değişirken ipin toplam uzunluğuna ne olduğunu anlatabilirsin.
+
+**Defterimde aç** bağlantısıyla seçtiğin koşulu, ilk tahminini, varsa düzenlediğin tahmini, animasyonun sonucunu ve kendi gözlemini birlikte okuyabilirsin. Diğer koşulu da denediğinde onun kaydı ayrı tutulur. **Sonuçları karşılaştır** iki koşulun sonuçlarını birlikte açar.
+
+Oynatmayı durdurabilir, geri sarabilir veya **Hız** menüsünden 0,5×, 0,75×, 1×, 1,25×, 1,5× ve 2× hızlarından birini seçebilirsin. Hız değişince animasyon kaldığı yerden devam eder. Tarayıcı izin verdiğinde tercihin sonraki derste de kullanılır. **Büyüt** düğmesi küçük ekranda çizimin içinde yatay gezinmeyi sağlar. Adımların Türkçe açıklamalarını ekran okuyucuyla da takip edebilirsin.
 
 Sayfa kendi çizim paketini yükler. Önceden ziyaret edilen bir dersin çizimi ve denetimleri, sayfa dosyaları tarayıcıda saklandığında çevrimdışı da çalışır. [Sarnıç](../cati-sarnici-ve-tasma.html#gorsel-anlatim) · [Elips](../konik-kesitler.html#gorsel-anlatim) · [Nüsha farkları](../nusha-farklari-ve-elestirel-aygit.html#gorsel-anlatim) · [Base64](../base64-bloklari.html#gorsel-anlatim)
 
@@ -30,5 +38,5 @@ Tek örnek gösteren 355 sahnede önce okurun sonuca yalnızca yazıdan ulaşabi
 
 - `npm run build:visual` her katalog kaydını bir çizim paketi ve kendi sayfasıyla eşleştirir. `node scripts/build-visual-scenes.mjs --check` eksik, yinelenmiş veya bağlanmamış bir ders varsa bildirir.
 - `npm run test:visual` derslerin gerçek adreslerinde çizimin farklı zamanlarda değiştiğini, bölüm geçişlerini ve önceki kareye dönüşü telefon ile masaüstünde sınar. Aynı süreyi 0,5×, 1× ve 2× hızlarda oynatarak ilerlemeyi ölçer. Örnek derslerde ayrıca klavye kullanımı, büyütme, hız tercihinin saklanması ve hareketi azaltma tercihi kontrol edilir.
-- `node scripts/check-pwa.mjs` bir dersi ilk ziyaretten sonra ağ bağlantısını keserek yeniden açar ve çizimin son adımına geçer.
+- `node scripts/check-pwa.mjs` ağ bağlantısını keserek bir derste tahmini ve kişisel gözlemi kaydeder. Sayfa yeniden açıldığında ve defterden derse dönüldüğünde aynı koşulun, tahminin ve gözlemin korunduğunu sınar.
 - `npm run test:genisleme` son eklenen 159 dersin katalog kartlarını ve tahmin, gözlem, klavye ve sonuç akışlarını iki ekran genişliğinde sınar.

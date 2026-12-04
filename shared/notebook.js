@@ -186,10 +186,24 @@
         const answers = [{ label: note.prompt, text: note.condition }, { label: "İlk tahminim", text: note.first }];
         if (note.answer !== note.first) answers.push({ label: "Düzenlediğim tahmin", text: note.answer });
         columns.append(panel("Tahminim", answers));
-        if (note.observation) columns.append(panel("Animasyondaki sonuç", [{ label: note.condition, text: note.observation }]));
-        else columns.append(node("p", "Animasyonda son kareye ulaştığında sonucu burada görebilirsin."));
+        if (note.observation) {
+          const evidence = [{ label: note.condition, text: note.observation }];
+          if (typeof note.reflection === "string" && note.reflection.trim()) {
+            evidence.push({ label: "Kendi gözlemim", text: note.reflection });
+          }
+          columns.append(panel("Animasyondaki sonuç", evidence));
+        } else columns.append(node("p", "Animasyonda son kareye ulaştığında sonucu burada görebilirsin."));
+        card.append(columns);
+        const previous = note.previousReflection;
+        if (previous && [previous.answer, previous.observation, previous.reflection].every(text => typeof text === "string" && text.trim())) {
+          card.append(panel("Önceki denemem", [
+            { label: "Tahminim", text: previous.answer },
+            { label: "Gördüğüm sonuç", text: previous.observation },
+            { label: "Kendi gözlemim", text: previous.reflection }
+          ]));
+        }
         const href = slug + ".html?kosul=" + encodeURIComponent(note.condition) + "#gorsel-anlatim";
-        card.append(columns, link("Seçtiğim koşulla animasyonu aç", href));
+        card.append(link("Seçtiğim koşulla animasyonu aç", href));
         sections.append(card);
       }
     }

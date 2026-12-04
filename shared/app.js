@@ -59,6 +59,10 @@ window.AcelyaExperimentNotes = (() => {
       if (!note || !["title", "prompt", "first", "answer", "observation", "explanation"].every(k => typeof note[k] === "string")) return null;
       if (id.startsWith("gorsel-") && (typeof note.condition !== "string" || !note.condition.trim() ||
           !Number.isFinite(note.savedAt) || typeof note.trial !== "string" || !note.answer.trim())) return null;
+      if (typeof note.reflection !== "string") delete note.reflection;
+      if (!["answer", "observation", "reflection"].every(k => typeof note.previousReflection?.[k] === "string" && note.previousReflection[k].trim())) {
+        delete note.previousReflection;
+      }
       return note;
     } catch { /* Depolama kapalıyken deney sayfada kullanılabilir. */ }
     return null;

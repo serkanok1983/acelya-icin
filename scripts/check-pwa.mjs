@@ -205,7 +205,7 @@ try {
   const alternative = scene.locator(".scenarios input").nth(1);
   await alternative.check();
   assert(await alternative.isChecked(), "Çevrimdışı alternatif koşul seçilebilir");
-  const visualAnswer = "Son karede iki grubun farklılaşmasını bekliyorum.";
+  const visualAnswer = "Gölü boydan boya tarayınca örnek ortalamasının göl ortalamasına yaklaşmasını bekliyorum.";
   await scene.locator(".forecast textarea").fill(visualAnswer);
   await scene.locator(".forecast button").click();
   assert(await scene.locator(".forecast-review").isHidden(), "Karşılaştırma izleme öncesinde kapalı");
@@ -217,12 +217,23 @@ try {
   assert.equal(await scene.locator(".forecast-review .own").innerText(), visualAnswer);
   const result = await scene.locator(".forecast-review .observed").innerText();
   assert(result.length > 0);
+  const reflection = "Dört sıraya yayılan on ölçümün ortalaması 19,8 °C çıktı. Gölün ortalaması 19,4 °C idi.";
+  const reflectionForm = scene.locator(".forecast-review .reflection-form");
+  const reflectionInput = reflectionForm.getByRole("textbox");
+  await reflectionInput.fill(reflection);
+  await reflectionForm.getByRole("button").click();
+  await page.reload();
+  assert(await alternative.isChecked(), "Çevrimdışı gözlem seçilen ölçüm yolunda kalır");
+  assert.equal(await reflectionInput.inputValue(), reflection, "Gözlem çevrimdışı yenilemede korunur");
   await scene.locator(".forecast a").click();
   const visualRecord = page.locator(".notebook-entry[open]");
+  await visualRecord.getByText(visualAnswer, { exact: true }).waitFor();
   await visualRecord.getByText(result, { exact: true }).waitFor();
+  await visualRecord.getByText(reflection, { exact: true }).waitFor();
   await visualRecord.getByRole("link", { name: "Seçtiğim koşulla animasyonu aç" }).click();
   assert(await alternative.isChecked(), "Defterden çevrimdışı dönüş aynı koşulu açar");
   assert.equal(await scene.locator(".forecast-review .own").innerText(), visualAnswer);
+  assert.equal(await reflectionInput.inputValue(), reflection, "Defterden dönünce okurun kendi gözlemi açılır");
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
   await estimate.getByRole("textbox").fill("Çevrimdışı tahminim");
@@ -257,7 +268,7 @@ try {
   assert(await lesson.getByLabel("Film", { exact: true }).isVisible(), "ilk doğrudan ziyaretin atölyesi çevrimdışı açılır");
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, defter ve atölye kaynakları.");
+  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, kişisel gözlemin kaydı ve defterden koşula dönüş.");
 } finally {
   await browser?.close();
   server?.close();
