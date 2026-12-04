@@ -83,12 +83,17 @@
     const save = form.querySelector("button");
     const notebook = form.querySelector("a");
     const review = article.querySelector(".forecast-review");
+    const reflectionForm = review.querySelector(".reflection-form");
+    const reflectionInput = reflectionForm.querySelector("textarea");
+    const reflectionStatus = reflectionForm.querySelector('[role="status"]');
+    const reflectionSave = reflectionForm.querySelector("button");
+    const reflectionLink = reflectionForm.querySelector("a");
     const comparison = article.querySelector(".comparison");
     const states = options.map((condition) => {
       // Kayıt adı şıkların sırasına bağlı değildir ve belge bağlantılarında güvenle kullanılır.
       const id = "gorsel-" + Array.from(condition, (char) => char.codePointAt(0).toString(36)).join("-");
       const note = notes.read(slug, id);
-      return { id, note, persisted: Boolean(note), draft: null };
+      return { id, note, persisted: Boolean(note), draft: null, reflectionDraft: null };
     });
     const requested = options.indexOf(new URL(location.href).searchParams.get("kosul"));
     const lastSaved = states.reduce(
@@ -100,7 +105,8 @@
     function show(message) {
       const { id, note, persisted, draft } = states[selected];
       prompt.textContent = "“" + options[selected] + "” koşulunda ne görmeyi bekliyorsun?";
-      input.value = draft ?? note?.answer ?? "";
+      const answer = draft ?? note?.answer ?? "";
+      if (input.value !== answer) input.value = answer;
       input.setCustomValidity("");
       save.textContent = note ? "Tahminimi güncelle" : "Tahminimi kaydet";
       notebook.hidden = !persisted;
@@ -116,10 +122,22 @@
       review.querySelector(".own").textContent = note?.observation ? note.answer : "";
       review.querySelector(".observed").textContent = note?.observation || "";
       review.querySelector("h3").textContent = "Tahminim ve sonuç · " + options[selected];
+      const reflection = states[selected].reflectionDraft ?? note?.reflection ?? "";
+      if (reflectionInput.value !== reflection) reflectionInput.value = reflection;
+      reflectionInput.setCustomValidity("");
+      reflectionSave.textContent = note?.reflection ? "Gözlemimi güncelle" : "Gözlemimi kaydet";
+      reflectionLink.href = notebook.href;
+      reflectionLink.hidden = !persisted || !note?.reflection;
+      reflectionStatus.textContent = "";
+
       if (comparison) {
         comparison.hidden = Boolean(note && !note.observation);
         if (comparison.hidden) comparison.open = false;
       }
+    }
+
+    function nextSavedAt() {
+      return Math.max(Date.now(), ...states.map(({ note }) => (note?.savedAt ?? 0) + 1));
     }
 
     function persist(entry, note) {
@@ -146,12 +164,19 @@
         return;
       }
       const entry = states[selected];
-      const savedAt = Date.now();
+      if (entry.persisted) refresh(entry, selected);
+      const prior = entry.note;
+      const previousReflection =
+        prior?.observation && prior.reflection
+          ? { answer: prior.answer, observation: prior.observation, reflection: prior.reflection }
+          : prior?.previousReflection;
+      const savedAt = nextSavedAt();
       persist(entry, {
         title: scene.title,
         prompt: label,
         condition: options[selected],
-        first: entry.note?.first || answer,
+        first: prior?.first || answer,
+        ...(previousReflection ? { previousReflection } : {}),
         answer,
         observation: "",
         explanation: "",
@@ -159,12 +184,42 @@
         trial: savedAt.toString(36) + "-" + Math.random().toString(36).slice(2),
       });
       entry.draft = null;
+      entry.reflectionDraft = null;
       rewind();
       show(
         entry.persisted
           ? "Tahminin defterine kaydedildi. Animasyonu oynat veya son adıma geç."
           : "Tarayıcı kayda izin vermedi. Tahminini bu sayfada animasyonla karşılaştırabilirsin.",
       );
+    });
+
+    reflectionInput.addEventListener("input", () => {
+      states[selected].reflectionDraft = reflectionInput.value;
+      reflectionInput.setCustomValidity("");
+      reflectionStatus.textContent = "";
+    });
+    reflectionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const entry = states[selected];
+      const trial = entry.note?.trial;
+      if (!entry.note?.observation) return;
+      const reflection = reflectionInput.value.trim();
+      if (!reflection) {
+        reflectionInput.setCustomValidity("Animasyonda fark ettiğin ayrıntıyı yaz.");
+        reflectionInput.reportValidity();
+        return;
+      }
+      if (entry.persisted) refresh(entry, selected);
+      if (entry.note?.trial !== trial) {
+        status.textContent = "Bu koşulda başka bir deneme açıldı. Gözlem yazmadan önce yeni sonucu izle.";
+        return;
+      }
+      persist(entry, { ...entry.note, reflection, savedAt: nextSavedAt() });
+      entry.reflectionDraft = null;
+      show();
+      reflectionStatus.textContent = entry.persisted
+        ? "Gözlemin bu koşuldaki tahmininle birlikte defterine kaydedildi."
+        : "Gözlemin bu sayfada. Tarayıcı kalıcı kayda izin vermedi.";
     });
 
     function refresh(entry, index) {
@@ -175,8 +230,14 @@
         return;
       }
       if (!current && !entry.persisted) return;
-      if (current?.trial === entry.note?.trial && current?.observation === entry.note?.observation) return;
+      if (
+        current?.trial === entry.note?.trial &&
+        current?.observation === entry.note?.observation &&
+        current?.reflection === entry.note?.reflection
+      )
+        return;
       const differentTrial = current?.trial !== entry.note?.trial;
+      if (differentTrial) entry.reflectionDraft = null;
       entry.note = current;
       entry.persisted = Boolean(current);
       if (index === selected) {
@@ -205,17 +266,10 @@
       finish() {
         const entry = states[selected];
         if (!entry.note || entry.note.observation || !results?.[selected]) return;
-        // Başka bir sekmede yeni deneme açıldıysa eski oynatım onun sonucunu yazamaz.
-        if (entry.persisted) {
-          try {
-            if (notes.read(slug, entry.id, true)?.trial !== entry.note.trial) {
-              refresh(entry, selected);
-              return;
-            }
-          } catch {
-            /* Depolama sonradan kapatılsa da eldeki tahmin karşılaştırılabilir. */
-          }
-        }
+        // Eski oynatım diğer sekmenin yeni denemesini veya gözlemini değiştirmesin.
+        const trial = entry.note.trial;
+        if (entry.persisted) refresh(entry, selected);
+        if (entry.note?.trial !== trial || entry.note.observation) return;
         const observed = { ...entry.note, observation: results[selected] };
         persist(entry, observed);
         show(
@@ -265,7 +319,11 @@
       <div class="chapters" role="group" aria-label="Anlatım adımları"></div>
       <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div>
       <section class="forecast-review" aria-labelledby="forecast-heading" hidden><h3 id="forecast-heading"></h3>
-      <dl><div><dt>Tahminim</dt><dd class="own"></dd></div><div><dt>Animasyondaki sonuç</dt><dd class="observed"></dd></div></dl></section>`;
+      <dl><div><dt>Tahminim</dt><dd class="own"></dd></div><div><dt>Animasyondaki sonuç</dt><dd class="observed"></dd></div></dl>
+      <form class="reflection-form"><label for="reflection-answer">Hangi ayrıntı tahminini destekledi veya fikrini değiştirdi?</label>
+      <textarea id="reflection-answer" rows="2" required></textarea>
+      <div class="forecast-actions"><button type="submit">Gözlemimi kaydet</button><a hidden>Gözlemimi defterde aç</a></div>
+      <p role="status"></p></form></section>`;
     shadow.append(article);
     const find = (s) => article.querySelector(s);
     find("h2").textContent = scene.title;
@@ -480,7 +538,9 @@
     // Oyunların belge düzeyindeki kısayolları, oynatıcı odaktayken çalışmamalı.
     // Yazarken dersin oyun kısayolları harfleri ve boşlukları tüketmesin.
     for (const kind of ["keydown", "keypress", "keyup"]) {
-      find("textarea").addEventListener(kind, (event) => event.stopPropagation());
+      shadow.addEventListener(kind, (event) => {
+        if (event.target instanceof HTMLTextAreaElement) event.stopPropagation();
+      });
     }
     shadow.addEventListener("keydown", (e) => {
       if ([" ", "Enter", "Home", "End", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
