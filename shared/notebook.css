@@ -26,12 +26,12 @@
 @media (max-width: 620px) { .notebook-columns { grid-template-columns: 1fr; } }
 
 .comment-history { margin-block: 1rem; }
-.history-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(.35rem, 1.8vw, 1rem); }
-.history-column { display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; padding: .65rem clamp(.5rem, 2vw, 1rem); background: var(--bg-card); border-top: 3px solid var(--accent-warm); }
-.history-column + .history-column { border-color: var(--accent); }
-.history-column dl { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-.history-column :is(h4, dd) { overflow-wrap: anywhere; }
-.history-column dd:last-child { margin-bottom: .1rem; }
+.history-columns, .revision-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(.35rem, 1.8vw, 1rem); }
+.history-column, .revision-column { display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; padding: .65rem clamp(.5rem, 2vw, 1rem); background: var(--bg-card); border-top: 3px solid var(--accent-warm); }
+.history-column + .history-column, .revision-column + .revision-column { border-color: var(--accent); }
+.history-column dl, .revision-column dl { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.history-column :is(h4, dd), .revision-column { overflow-wrap: anywhere; }
+.history-column dd:last-child, .revision-column dd:last-child { margin-bottom: .1rem; }
 .change-form textarea { field-sizing: content; min-height: 6rem; max-height: 20rem; }
 .change-form [role="status"] { margin: .4rem 0 0; color: var(--text-muted); }
 .change-form [role="status"]:empty { margin: 0; }
@@ -90,6 +90,9 @@
 .pair-record { border-inline-start: 3px solid var(--accent); padding-inline-start: .75rem; }
 .pair-record > summary { min-height: 44px; box-sizing: border-box; }
 .pair-reading { padding: .5rem .75rem; background: var(--bg-card); }
+.revision-picker { margin-block: .6rem; }
+.revision-picker > summary { box-sizing: border-box; min-height: 44px; padding-block: .6rem; font-weight: 600; cursor: pointer; }
+.revision-column h5 { margin: 0 0 .5rem; font-size: 1rem; }
 .pair-record > .round-columns { margin-block: .75rem; }
 .pair-note-form { max-width: 68ch; margin-block: 1rem; }
 .pair-note-form label { display: block; margin-top: .75rem; font-weight: 600; }
