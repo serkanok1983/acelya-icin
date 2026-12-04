@@ -22,6 +22,7 @@ Her ders için önce okurun gözle izleyebileceği bir değişim seçildi. Bir s
 
 7. Kişisel öğrenme defterinde dersini bul ve ilk turdan başlayarak yorumlarını oku. **İki turu karşılaştır** bölümünde örneğin solda birinci, sağda dördüncü turu seç. Her sütunda o turda vardığın sonucu, dayanağını ve iki denemede kaydettiğin gözlemleri görebilirsin.
 8. Seçtiğin iki tur arasında fikrinin nasıl değiştiğini veya hangi düşünceni koruduğunu yaz. İkinci alana buna dayanak olan gözlemini ekle. Notunu kaydettiğinde dersin **Kaydettiğim karşılaştırmalar** bölümünden iki turun o günkü yorumları ve gözlemleriyle birlikte yeniden açabilirsin.
+9. Aynı notta fikrini veya gözlemini değiştirip kaydet. Defterinde bu notu açıp **Not sürümlerini karşılaştır** seçeneğine dokun. Örneğin solda ilk, sağda üçüncü sürümü seçerek her yorumun altında o gün yazdığın gözlemi okuyabilirsin. Aynı metni ve gözlemi tekrar kaydedersen sürüm sayısı aynı kalır.
 
 **Defterimde aç** bağlantısıyla seçtiğin koşulu, ilk tahminini, varsa düzenlediğin tahmini, animasyonun sonucunu ve kendi gözlemini birlikte okuyabilirsin. Diğer koşulu da denediğinde onun kaydı ayrı tutulur. **Sonuçları karşılaştır** iki koşulun sonuçlarını birlikte açar.
 

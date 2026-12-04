@@ -188,6 +188,7 @@ window.AcelyaComparisonNotes = (() => {
     return change;
   }
   const pairPrefix = "acelya-tur-notu-v1:";
+  const revisionKey = (slug, pair) => "acelya-tur-notu-surumleri-v1:" + slug + ":" + pair;
   function pairId(left, right) {
     // Üretilen tur kimliklerinde ardışık iki tire bulunmaz.
     const valid = value => typeof value === "string" && /^karsilastirma-[a-z0-9_-]+$/.test(value) && !value.includes("--");
@@ -198,16 +199,65 @@ window.AcelyaComparisonNotes = (() => {
     return Array.isArray(rounds) && rounds.length === 2 && rounds.every(round =>
       Number.isSafeInteger(round?.number) && round.number > 0 && round.id === recordId(round.note) && hasText(round.id));
   }
+  function parseRevisions(history) {
+    const revisions = history === null ? [] : JSON.parse(history);
+    if (!Array.isArray(revisions) || !revisions.every((r, i) => hasText(r?.text) && hasText(r.evidence) &&
+        Number.isFinite(r.savedAt) && (!i || r.savedAt > revisions[i - 1].savedAt))) {
+      throw new Error("Not sürümleri okunamadı.");
+    }
+    return revisions;
+  }
+  const sameContent = (a, b) => a?.text === b.text && a?.evidence === b.evidence;
+  const withPairLock = (key, write) => navigator.locks ? navigator.locks.request(key, write) : write();
+  async function rememberLegacy(slug, pair, observed) {
+    const storageKey = pairPrefix + slug + ":" + pair;
+    const historyKey = revisionKey(slug, pair);
+    try {
+      await withPairLock(storageKey, () => {
+        if (!localStorage.getItem(storageKey)) return;
+        const history = parseRevisions(localStorage.getItem(historyKey));
+        let changed = false;
+        for (const { text, evidence, savedAt } of observed) {
+          const pos = history.findIndex(r => r.savedAt >= savedAt);
+          const index = pos < 0 ? history.length : pos;
+          if (history[index]?.savedAt === savedAt || sameContent(history[index - 1], { text, evidence })) continue;
+          history.splice(index, 0, { text, evidence, savedAt });
+          changed = true;
+        }
+        if (changed) localStorage.setItem(historyKey, JSON.stringify(history));
+      });
+    } catch { /* Eski sekmenin kendi kaydı okunabilir kalır. */ }
+  }
+  // Önceki uygulama her düzenlemede tek bir kaydın üzerine yazar.
+  // Açık sekmede gözlenen iki hâli, yeni yazımlarla aynı kilidi kullanarak sakla.
+  window.addEventListener("storage", event => {
+    if (!event.key?.startsWith(pairPrefix) || !event.newValue) return;
+    const [slug, pair] = event.key.slice(pairPrefix.length).split(":");
+    if (!validSlug(slug) || !pair) return;
+    try {
+      const observed = [event.oldValue, event.newValue].map(value => JSON.parse(value)).filter(r =>
+        r?.slug === slug && r.id === pair && hasText(r.text) && hasText(r.evidence) && Number.isFinite(r.savedAt));
+      if (observed.length) void rememberLegacy(slug, pair, observed);
+    } catch { /* Geçersiz bir kayıt diğer notların okunmasını engellemez. */ }
+  });
   function readStoredPair(slug, pair) {
     if (!validSlug(slug) || !pair) return null;
     const raw = localStorage.getItem(pairPrefix + slug + ":" + pair);
-    try {
-      const record = JSON.parse(raw);
-      if (record?.slug === slug && record.id === pair && validRounds(record.rounds) &&
-          pairId(record.rounds[0].id, record.rounds[1].id) === pair && hasText(record.text) &&
-          hasText(record.evidence) && Number.isFinite(record.savedAt)) return record;
-    } catch { /* Okunamayan bir kayıt diğer tur notlarını engellemez. */ }
-    return null;
+    let record;
+    try { record = JSON.parse(raw); } catch { return null; }
+    if (record?.slug !== slug || record.id !== pair || !validRounds(record.rounds) ||
+        pairId(record.rounds[0].id, record.rounds[1].id) !== pair || !hasText(record.text) ||
+        !hasText(record.evidence) || !Number.isFinite(record.savedAt)) return null;
+    const history = localStorage.getItem(revisionKey(slug, pair));
+    const revisions = parseRevisions(history);
+    // Eski bir sekmede yazılmış son notu da eldeki sürümlerin sonuna ekle.
+    const last = revisions.at(-1);
+    const { text, evidence, savedAt } = record;
+    if (!last || (savedAt > last.savedAt && !sameContent(last, record))) {
+      revisions.push({ text, evidence, savedAt });
+      void rememberLegacy(slug, pair, [record]);
+    }
+    return { ...record, ...revisions.at(-1), revisions };
   }
   function readPair(slug, left, right) {
     try { return readStoredPair(slug, pairId(left, right)); } catch { return null; }
@@ -220,8 +270,10 @@ window.AcelyaComparisonNotes = (() => {
         if (!item?.startsWith(pairPrefix)) continue;
         const [slug, pair] = item.slice(pairPrefix.length).split(":");
         if (item !== pairPrefix + slug + ":" + pair) continue;
-        const record = readStoredPair(slug, pair);
-        if (record) pairs.push(record);
+        try {
+          const record = readStoredPair(slug, pair);
+          if (record) pairs.push(record);
+        } catch { /* Okunamayan sürümler diğer tur notlarını etkilemez. */ }
       }
     } catch { /* Defter yerel depolamanın kullanılabilirliğini ayrıca gösterir. */ }
     return pairs;
@@ -241,13 +293,27 @@ window.AcelyaComparisonNotes = (() => {
         throw error;
       }
       if (!existing && !rounds.every(round => read(slug, round.id))) throw new Error("Seçilen turlara erişilemiyor.");
-      // Kaydın metni düzenlenirken okurun ilk gördüğü yorumlar ve denemeler korunur.
+      const content = { text: text.trim(), evidence: evidence.trim() };
+      if (existing && sameContent(existing, content)) return existing;
+      const revision = { ...content, savedAt: Math.max(Date.now(), (existing?.savedAt ?? 0) + 1) };
+      const revisions = [...(existing?.revisions || []), revision];
       const record = { slug, id: pair, rounds: existing?.rounds || rounds.map(({ id, note, number }) => ({ id, note, number })),
-        text: text.trim(), evidence: evidence.trim(), savedAt: Math.max(Date.now(), (existing?.savedAt ?? 0) + 1) };
-      localStorage.setItem(storageKey, JSON.stringify(record));
-      return record;
+        ...revision };
+      // Geçmiş ayrı saklanır, böylece önceki uygulamada açık bir sekme sürümleri silemez.
+      const historyKey = revisionKey(slug, pair);
+      localStorage.setItem(historyKey, JSON.stringify(revisions));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(record));
+      } catch (error) {
+        // Var olan notta turlar zaten kayıtlıdır ve yeni metin sürüm geçmişinden okunur.
+        if (!existing) {
+          localStorage.removeItem(historyKey);
+          throw error;
+        }
+      }
+      return { ...record, revisions };
     }
-    return navigator.locks ? navigator.locks.request(storageKey, write) : write();
+    return withPairLock(storageKey, write);
   }
   return Object.freeze({ id, key, read, save, list, compareRounds, previous, changeKey, readChange, saveChange,
     pairId, readPair, listPairs, savePair });

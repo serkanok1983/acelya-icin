@@ -466,16 +466,20 @@ try {
     await right.selectOption(historyIds[1]);
     await assertPair(2, 1);
     const comparisonWidth = width === 360 ? 320 : width;
-    await book.setViewportSize({ width: comparisonWidth, height: 800 });
-    const rects = await columns.evaluateAll(items => items.map(item => {
-      const { left, top, right, width } = item.getBoundingClientRect();
-      return { left, top, right, width, overflows: item.scrollWidth > item.clientWidth + 1 };
-    }));
-    assert(rects.every(rect => rect.width > 0 && !rect.overflows));
-    assert(rects[0].right <= rects[1].left + 1 && Math.abs(rects[0].top - rects[1].top) < 2,
-      comparisonWidth + " px genişlikte seçilen iki tur yan yana okunmalı");
-    assert(await book.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await book.setViewportSize({ width, height: 800 });
+    const assertSideBySide = async columns => {
+      await book.setViewportSize({ width: comparisonWidth, height: 800 });
+      const rects = await columns.evaluateAll(items => items.map(item => {
+        const { left, top, right, width } = item.getBoundingClientRect();
+        return { left, top, right, width, overflows: item.scrollWidth > item.clientWidth + 1 };
+      }));
+      assert.equal(rects.length, 2);
+      assert(rects.every(rect => rect.width > 0 && !rect.overflows));
+      assert(rects[0].right <= rects[1].left + 1 && Math.abs(rects[0].top - rects[1].top) < 2,
+        comparisonWidth + " px genişlikte karşılaştırmanın iki sütunu yan yana okunmalı");
+      assert(await book.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await book.setViewportSize({ width, height: 800 });
+    };
+    await assertSideBySide(columns);
 
     const otherLesson = "mandelbrot-fraktali";
     const otherTab = await context.newPage();
@@ -566,6 +570,19 @@ try {
     await writePair(first13);
     await openPair.waitFor();
     const link13 = await openPair.getAttribute("href");
+    const archive = href => book.locator(new URL(href, book.url()).hash);
+    // Sürüm dizisi olmayan gerçek eski kaydı yeni defterde yeniden aç.
+    const oldSavedAt = await book.evaluate(([left, right]) => {
+      const suffix = "integral:" + window.AcelyaComparisonNotes.pairId(left, right);
+      localStorage.removeItem("acelya-tur-notu-surumleri-v1:" + suffix);
+      return JSON.parse(localStorage.getItem("acelya-tur-notu-v1:" + suffix)).savedAt;
+    }, [historyIds[0], historyIds[2]]);
+    await book.reload();
+    await archive(link13).locator(":scope > summary").click();
+    await archive(link13).locator(".pair-reading").getByText(first13[0], { exact: true }).waitFor();
+    assert.equal(await archive(link13).locator(".revision-picker").count(), 0);
+    await left.selectOption(historyIds[0]);
+    await right.selectOption(historyIds[2]);
     await left.selectOption(historyIds[2]);
     await assertPair(2, 0);
     assert.deepEqual([await pairChange.inputValue(), await pairSupport.inputValue()], first13);
@@ -573,10 +590,20 @@ try {
     await records.locator("summary").filter({ hasText: note13[0] }).waitFor();
     assert.equal(await openPair.getAttribute("href"), link13);
     assert.equal(await records.count(), 1, "Ters sırada güncelleme aynı çift için ikinci not açtı");
+    const evidenceOnly = [note13[0], "Üçüncü turda ikinci hız çizgisi aynı tabanın üstünde daha alçakta bitti."];
+    const latest13 = ["Taralı alanı belirleyen iki uzunluğu birlikte karşılaştırdım.", "Aynı sürede taban değişmedi, yükseklik azaldı."];
+    const expectedVersions = [first13, note13, evidenceOnly, latest13];
+    await writePair(evidenceOnly);
+    await archive(link13).locator(".pair-reading").getByText(evidenceOnly[1], { exact: true }).waitFor();
+    await writePair(evidenceOnly);
+    await pairForm.getByText("Notun bu iki turla birlikte kaydedildi.", { exact: true }).waitFor();
+    await writePair(latest13);
+    await archive(link13).locator(".pair-reading").getByText(latest13[0], { exact: true }).waitFor();
     await left.selectOption(historyIds[0]);
     await right.selectOption(historyIds[3]);
     assert.deepEqual([await pairChange.inputValue(), await pairSupport.inputValue()], ["", ""]);
-    await writePair(["Karar verirken son hızı ve alanı birlikte okudum.", "Dördüncü turda taranan bölgeye baktım."]);
+    const first14 = ["Karar verirken son hızı ve alanı birlikte okudum.", "Dördüncü turda taranan bölgeye baktım."];
+    await writePair(first14);
     await openPair.waitFor();
     const link14 = await openPair.getAttribute("href");
     assert.notEqual(link14, link13);
@@ -602,7 +629,6 @@ try {
     await peer.close();
     await openPair.click();
     await book.reload();
-    const archive = href => book.locator(new URL(href, book.url()).hash);
     const assertArchive = async (href, expected, start, end) => {
       const record = archive(href);
       const reading = record.locator(".pair-reading");
@@ -611,6 +637,10 @@ try {
       await assertRoundColumns(record.locator(".round-columns > .round-column"), start, end);
     };
     await assertArchive(link14, note14, 0, 3);
+    const revisionsOf = rightIndex => book.evaluate(([a, b]) => window.AcelyaComparisonNotes.readPair("integral", a, b).revisions,
+      [historyIds[0], historyIds[rightIndex]]);
+    assert.deepEqual((await revisionsOf(3)).map(r => [r.text, r.evidence]), [first14, note14],
+      "Diğer tur çifti veya eski sekmedeki taslak bu nota sürüm ekledi");
     await book.setViewportSize({ width: comparisonWidth, height: 800 });
     assert(await book.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Kayıtlı karşılaştırma ekranı taştı");
     await book.setViewportSize({ width, height: 800 });
@@ -632,8 +662,35 @@ try {
     assert.deepEqual([await pairChange.inputValue(), await pairSupport.inputValue()], note14);
     await book.goto(url("defterim.html"));
     await book.reload();
-    await archive(link13).locator("summary").click();
-    await assertArchive(link13, note13, 0, 2);
+    await archive(link13).locator(":scope > summary").click();
+    await assertArchive(link13, latest13, 0, 2);
+    const versions = await revisionsOf(2);
+    assert.deepEqual(versions.map(r => [r.text, r.evidence]), expectedVersions);
+    assert.equal(versions[0].savedAt, oldSavedAt, "Eski kaydın zamanı ilk düzenlemede değişti");
+    assert(versions.every((r, i) => !i || r.savedAt > versions[i - 1].savedAt));
+    const versionView = archive(link13).locator(".revision-picker");
+    await versionView.locator("summary").click();
+    const versionLeft = versionView.getByRole("combobox", { name: "Soldaki sürüm" });
+    const versionRight = versionView.getByRole("combobox", { name: "Sağdaki sürüm" });
+    const versionColumns = versionView.locator(".revision-columns > .revision-column");
+    await versionLeft.waitFor();
+    const assertVersions = async (a, b) => {
+      for (const [side, index] of [a, b].entries()) {
+        const selected = versionColumns.nth(side);
+        await selected.getByRole("heading", { name: (index + 1) + ". sürüm", exact: true }).waitFor();
+        assert.equal(await selected.getAttribute("data-saved-at"), String(versions[index].savedAt));
+        assert.deepEqual(await selected.locator("dd").allTextContents(), expectedVersions[index]);
+      }
+    };
+    assert.deepEqual(await versionLeft.locator("option").allTextContents(), ["1. sürüm", "2. sürüm", "3. sürüm", "4. sürüm"]);
+    await assertVersions(2, 3);
+    await versionLeft.selectOption(String(versions[0].savedAt));
+    await versionRight.selectOption(String(versions[2].savedAt));
+    await assertVersions(0, 2);
+    await assertSideBySide(versionColumns);
+    await versionLeft.selectOption(String(versions[2].savedAt));
+    await assertVersions(2, 0);
+    await assertArchive(link13, latest13, 0, 2);
     await book.goto(url(roundThreeHref));
     await assertSides(lastHistory, revisedRoundTwo, roundThree);
     assert.equal(await changeField(lastHistory).inputValue(), thirdChange, "Keyfi çift notu önceden kaydedilmiş değişim notunun yerini aldı");

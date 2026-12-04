@@ -390,6 +390,25 @@ try {
   for (const text of [changeInThinking, supportingObservation, conclusion, evidence, thirdConclusion, thirdEvidence, shoreReflection, ...thirdReflections]) {
     await archivedPair.getByText(text, { exact: true }).waitFor();
   }
+  await archivedPair.getByRole("button", { name: "Bu notu düzenle" }).click();
+  const revised = "Ölçüm sayısı aynı kalırken örneklerin seçildiği yer ortalamayı değiştirdi.";
+  const revisedEvidence = "Kıyıdan alınan on örneğin ortalaması, göle dağılan on örneğin ortalamasından yüksekti.";
+  for (const [thought, observation] of [[revised, supportingObservation], [revised, revisedEvidence]]) {
+    await pairForm.locator('[name="change"]').fill(thought);
+    await pairForm.locator('[name="evidence"]').fill(observation);
+    await pairForm.locator('[type="submit"]').click();
+    await archivedPair.locator(".pair-reading").getByText(thought, { exact: true }).waitFor();
+    await archivedPair.locator(".pair-reading").getByText(observation, { exact: true }).waitFor();
+  }
+  await page.reload();
+  const versions = archivedPair.locator(".revision-picker");
+  await versions.locator("summary").click();
+  await versions.getByLabel("Soldaki sürüm").selectOption({ index: 0 });
+  await versions.getByLabel("Sağdaki sürüm").selectOption({ index: 2 });
+  const comparedVersions = versions.locator(".revision-column");
+  for (const [i, fields] of [[changeInThinking, supportingObservation], [revised, revisedEvidence]].entries()) {
+    assert.deepEqual(await comparedVersions.nth(i).locator("dd").allTextContents(), fields);
+  }
   await page.goto(url(firstLesson));
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
@@ -427,7 +446,7 @@ try {
   await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog ve dersler açıldı. Birinci ve üçüncü tur için yazılan not, dayanağı ve özgün gözlemleriyle yeniden açıldı.");
+  console.log("PWA PASS · Çevrimdışı katalog ve dersler açıldı. İki tura ait notun birinci ve üçüncü sürümleri kendi gözlemleriyle yeniden açıldı.");
 } finally {
   await browser?.close();
   server?.close();

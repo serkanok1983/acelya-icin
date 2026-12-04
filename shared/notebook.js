@@ -12,6 +12,7 @@
   const pairDrafts = new Map();
   const pendingPairs = new Set();
   const showingCurrent = new Set();
+  const revisionSelections = new Map();
   let lastSavedPair;
 
   function node(tag, text, className) {
@@ -232,6 +233,26 @@
     return column;
   }
   function pairTarget(slug, id) { return "tur-notu-" + slug + "-" + id; }
+  function selectControl(title, name, id, output, options) {
+    const label = node("label", title);
+    const select = node("select");
+    select.id = id;
+    select.name = name;
+    label.htmlFor = id;
+    select.setAttribute("aria-controls", output.id);
+    for (const [value, title] of options) {
+      const option = node("option", title);
+      option.value = value;
+      select.append(option);
+    }
+    label.append(select);
+    return { label, select };
+  }
+  function selectSide(pair, index, value) {
+    const other = 1 - index;
+    if (value === pair[other]) pair[other] = pair[index];
+    pair[index] = value;
+  }
   function pairForm(slug, rounds, saved, archive = false) {
     const store = window.AcelyaComparisonNotes;
     const id = store.pairId(rounds[0].id, rounds[1].id);
@@ -328,6 +349,57 @@
     });
     return form;
   }
+  function revisionPicker(cardId, revisions, open) {
+    const picker = node("details", undefined, "revision-picker");
+    picker.id = "surumler-" + cardId;
+    const summary = node("summary", "Not sürümlerini karşılaştır");
+    summary.id = "ac-" + picker.id;
+    picker.append(summary);
+    const fill = () => {
+      if (!picker.open || picker.childElementCount > 1) return;
+      const byId = new Map(revisions.map((revision, i) => [String(revision.savedAt), { revision, number: i + 1 }]));
+      const options = [...byId].map(([id, { number }]) => [id, number + ". sürüm"]);
+      const last = revisionSelections.get(cardId);
+      const pair = last?.every(id => byId.has(id)) ? last.slice() : options.slice(-2).map(([id]) => id);
+      revisionSelections.set(cardId, pair);
+      const controls = node("div", undefined, "round-controls revision-controls");
+      const columns = node("div", undefined, "revision-columns");
+      columns.id = "sutunlar-" + picker.id;
+      const message = node("span", undefined, "visually-hidden");
+      message.setAttribute("role", "status");
+      const selects = [];
+      const show = () => {
+        columns.replaceChildren(...pair.map((id, index) => {
+          const { revision, number } = byId.get(id);
+          selects[index].value = id;
+          const column = node("section", undefined, "revision-column");
+          column.dataset.savedAt = id;
+          const note = node("dl");
+          note.append(node("dt", "Fikrimdeki değişim"), node("dd", revision.text),
+            node("dt", "Dayandığım gözlem"), node("dd", revision.evidence));
+          column.append(node("h5", number + ". sürüm"), note);
+          return column;
+        }));
+      };
+      for (const [index, title] of ["Soldaki sürüm", "Sağdaki sürüm"].entries()) {
+        const name = index ? "rightRevision" : "leftRevision";
+        const { label, select } = selectControl(title, name, name + "-" + cardId, columns, options);
+        select.addEventListener("change", () => {
+          selectSide(pair, index, select.value);
+          show();
+          message.textContent = "Solda " + byId.get(pair[0]).number + ". sürüm, sağda " + byId.get(pair[1]).number + ". sürüm gösteriliyor.";
+        });
+        selects.push(select);
+        controls.append(label);
+      }
+      show();
+      picker.append(controls, message, columns);
+    };
+    picker.open = open.has(picker.id);
+    fill();
+    picker.addEventListener("toggle", fill);
+    return picker;
+  }
   function pairRecord(saved, rounds, open) {
     const { slug, id } = saved;
     const title = saved.rounds.map(round => round.number + ". tur").join(" ve ");
@@ -341,7 +413,9 @@
       reading.append(node("dt", "Fikrimdeki değişim"), node("dd", saved.text), node("dt", "Dayandığım gözlem"), node("dd", saved.evidence));
       const columns = node("div", undefined, "round-columns");
       columns.append(...saved.rounds.map(round => roundColumn(round, round.number)));
-      card.append(reading, columns);
+      card.append(reading);
+      if (saved.revisions?.length > 1) card.append(revisionPicker(card.id, saved.revisions, open));
+      card.append(columns);
       if (saved.rounds.every(original => rounds.some(round => round.id === original.id))) {
         const edit = node("button", "Bu notu düzenle", "app-btn-ghost pair-edit");
         edit.type = "button";
@@ -417,28 +491,17 @@
         editor.append(pairForm(slug, shown, saved));
       }
     };
+    const options = [...byId].map(([id, { number }]) => [id, number + ". tur"]);
     for (const [index, title] of ["Soldaki tur", "Sağdaki tur"].entries()) {
-      const label = node("label", title);
-      const select = node("select");
-      select.name = index ? "right" : "left";
-      select.id = "tur-" + select.name + "-" + slug;
-      label.htmlFor = select.id;
-      select.setAttribute("aria-controls", columns.id);
-      for (const [id, { number }] of byId) {
-        const option = node("option", number + ". tur");
-        option.value = id;
-        select.append(option);
-      }
+      const name = index ? "right" : "left";
+      const { label, select } = selectControl(title, name, "tur-" + name + "-" + slug, columns, options);
       select.addEventListener("change", () => {
-        const other = 1 - index;
-        if (select.value === pair[other]) pair[other] = pair[index];
-        pair[index] = select.value;
+        selectSide(pair, index, select.value);
         roundSelections.set(slug, pair.slice());
         refresh();
         announcement.textContent = "Solda " + byId.get(pair[0]).number + ". tur, sağda " + byId.get(pair[1]).number + ". tur gösteriliyor.";
       });
       selects.push(select);
-      label.append(select);
       controls.append(label);
     }
     refresh();
@@ -504,7 +567,7 @@
     const selection = active instanceof HTMLTextAreaElement ? [active.selectionStart, active.selectionEnd] : null;
     const activeTop = active?.closest(".comment-history, .round-picker, .pair-record") ? active.getBoundingClientRect().top : null;
     const textScroll = active?.scrollTop;
-    const open = new Set([...entries.querySelectorAll(".notebook-entry[open]")].map(d => d.id));
+    const open = new Set([...entries.querySelectorAll(".notebook-entry[open], .revision-picker[open]")].map(d => d.id));
     for (const picker of entries.querySelectorAll(".round-picker")) roundPanels.set(picker.dataset.lesson, picker.open);
     const sections = document.createDocumentFragment();
     const workshops = [];

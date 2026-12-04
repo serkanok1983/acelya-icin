@@ -33,6 +33,8 @@ görünür. Her dersteki karşılaştırma yorumlarını tur sırasıyla okuyabi
 istediğin iki turu seçip sonuçlarını ve dayandığın gözlemleri yan yana görebilirsin.
 Fikrinin nasıl değiştiğini ve hangi gözlemin etkili olduğunu yazdığında,
 notunu seçtiğin iki turun o sıradaki kayıtlarıyla birlikte yeniden açabilirsin.
+Notunu veya gözlemini güncellediğinde önceki sürüm defterinde kalır.
+**Not sürümlerini karşılaştır** bölümünde istediğin iki sürümü kendi gözlemleriyle yan yana okuyabilirsin.
 Önceki sürümlerde üzerine yazılmış bir yanıt için eldeki en eski
 kayıt gösterilir. [Defterim](defterim.html)
 
