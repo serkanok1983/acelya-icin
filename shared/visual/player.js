@@ -72,6 +72,44 @@
       },
     };
   }
+  function trialComparison(section, options) {
+    const heading = section.querySelector("h3");
+    const headRow = section.querySelector("thead tr");
+    const rows = [...section.querySelectorAll("tbody tr")];
+    const columns = options.map((name, index) => {
+      const header = document.createElement("th");
+      header.scope = "col";
+      header.id = "trial-condition-" + index;
+      header.textContent = name;
+      headRow.append(header);
+      const cells = rows.map((row) => {
+        const cell = row.insertCell();
+        cell.headers = header.id + " " + row.cells[0].id;
+        return cell;
+      });
+      return { header, cells };
+    });
+
+    return function update(states) {
+      const count = states.filter(({ note }) => note?.observation).length;
+      section.hidden = count < 2;
+      heading.textContent = count > 2 ? "Denemelerim yan yana" : "İki denemem yan yana";
+      section.style.setProperty("--trial-count", Math.max(count, 2));
+      columns.forEach(({ header, cells }, index) => {
+        const note = states[index].note;
+        const visible = !section.hidden && Boolean(note?.observation);
+        header.hidden = !visible;
+        cells.forEach((cell, rowIndex) => {
+          const field = rows[rowIndex].dataset.field;
+          const value = visible ? note[field] || "Henüz gözlem yazmadın." : "";
+          cell.hidden = !visible;
+          if (cell.textContent !== value) cell.textContent = value;
+          cell.classList.toggle("unwritten", visible && field === "reflection" && !note.reflection);
+        });
+      });
+    };
+  }
+
   function predictionPanel(article, scene, rewind) {
     const notes = window.AcelyaExperimentNotes;
     const slug = document.body.dataset.page;
@@ -89,6 +127,9 @@
     const reflectionSave = reflectionForm.querySelector("button");
     const reflectionLink = reflectionForm.querySelector("a");
     const comparison = article.querySelector(".comparison");
+    const updateTrials = trialComparison(article.querySelector(".trial-comparison"), options);
+    const nextCondition = review.querySelector(".next-condition");
+    const radios = article.querySelectorAll(".scenarios input");
     const states = options.map((condition) => {
       // Kayıt adı şıkların sırasına bağlı değildir ve belge bağlantılarında güvenle kullanılır.
       const id = "gorsel-" + Array.from(condition, (char) => char.codePointAt(0).toString(36)).join("-");
@@ -101,6 +142,21 @@
       0,
     );
     let selected = requested < 0 ? lastSaved : requested;
+
+    function showTrials() {
+      updateTrials(states);
+      const next = states.findIndex((entry, index) => index !== selected && !entry.note?.observation);
+      nextCondition.hidden = !states[selected].note?.observation || next < 0;
+      if (!nextCondition.hidden) {
+        nextCondition.textContent = "“" + options[next] + "” koşulunu da dene";
+        nextCondition.value = String(next);
+      }
+    }
+    nextCondition.addEventListener("click", () => {
+      const radio = radios[Number(nextCondition.value)];
+      radio.click();
+      radio.focus();
+    });
 
     function show(message) {
       const { id, note, persisted, draft } = states[selected];
@@ -134,6 +190,7 @@
         comparison.hidden = Boolean(note && !note.observation);
         if (comparison.hidden) comparison.open = false;
       }
+      showTrials();
     }
 
     function nextSavedAt() {
@@ -243,7 +300,7 @@
       if (index === selected) {
         if (differentTrial) rewind();
         show();
-      }
+      } else showTrials();
     }
     window.addEventListener("storage", (event) => {
       if (!event.key || event.key.startsWith("acelya-deney-tahmini-v1:" + slug + ":gorsel-"))
@@ -258,9 +315,10 @@
       initial: selected,
       initialPosition: states[selected].note?.observation ? 1 : 0,
       select(index) {
+        const fromCompletedTrial = Boolean(states[selected].note?.observation);
         selected = index;
         const note = states[index].note;
-        if (note && !note.observation) rewind();
+        if (!note?.observation && (note || fromCompletedTrial)) rewind();
         show();
       },
       finish() {
@@ -323,7 +381,14 @@
       <form class="reflection-form"><label for="reflection-answer">Hangi ayrıntı tahminini destekledi veya fikrini değiştirdi?</label>
       <textarea id="reflection-answer" rows="2" required></textarea>
       <div class="forecast-actions"><button type="submit">Gözlemimi kaydet</button><a hidden>Gözlemimi defterde aç</a></div>
-      <p role="status"></p></form></section>`;
+      <p role="status"></p></form><button type="button" class="next-condition" hidden></button></section>
+      <section class="trial-comparison" aria-labelledby="trial-compare-heading" hidden>
+      <h3 id="trial-compare-heading">İki denemem yan yana</h3>
+      <table aria-labelledby="trial-compare-heading" role="table"><thead role="rowgroup"><tr role="row"><td class="corner" aria-hidden="true"></td></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row" data-field="answer"><th scope="row" id="trial-prediction">Tahminim</th></tr>
+      <tr role="row" data-field="observation"><th scope="row" id="trial-outcome">Animasyondaki sonuç</th></tr>
+      <tr role="row" data-field="reflection"><th scope="row" id="trial-reflection">Kendi gözlemim</th></tr></tbody></table></section>`;
     shadow.append(article);
     const find = (s) => article.querySelector(s);
     find("h2").textContent = scene.title;
