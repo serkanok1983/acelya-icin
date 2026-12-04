@@ -578,6 +578,28 @@ try {
       return JSON.parse(localStorage.getItem("acelya-tur-notu-v1:" + suffix)).savedAt;
     }, [historyIds[0], historyIds[2]]);
     await book.reload();
+    // Geçmiş anahtarı eklenirken iki farklı storage.key(i) çağrısı aynı eski anahtarı görebilir.
+    const copies = await book.evaluate(([left, right]) => {
+      const store = window.AcelyaComparisonNotes;
+      const id = store.pairId(left, right);
+      const key = "acelya-tur-notu-v1:integral:" + id;
+      const shifting = [key, key, ...Object.keys(localStorage).filter(other => other !== key)];
+      const original = Storage.prototype.key;
+      const refresh = () => window.dispatchEvent(new StorageEvent("storage", { key: "acelya-tur-notu-surumleri-v1:integral:" + id }));
+      try {
+        Storage.prototype.key = function (index) {
+          return this === localStorage ? shifting[index] ?? null : original.call(this, index);
+        };
+        const listed = store.listPairs().filter(pair => pair.slug === "integral" && pair.id === id);
+        refresh();
+        const cards = document.querySelectorAll('.lesson-history[data-lesson="integral"] .pair-record');
+        return [listed.length, [...cards].filter(card => card.dataset.pairId === id).length];
+      } finally {
+        Storage.prototype.key = original;
+        refresh();
+      }
+    }, [historyIds[0], historyIds[2]]);
+    assert.deepEqual(copies, [1, 1], "Anahtar sırası değişse de aynı karşılaştırma bir kez listelenmeli ve tek kart oluşturmalı");
     await archive(link13).locator(":scope > summary").click();
     await archive(link13).locator(".pair-reading").getByText(first13[0], { exact: true }).waitFor();
     assert.equal(await archive(link13).locator(".revision-picker").count(), 0);
