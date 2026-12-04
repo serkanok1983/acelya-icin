@@ -119,6 +119,50 @@
     const message = form.querySelector('[role="status"]');
     const temporary = new Map();
     let pair = "", editing = false;
+    const history = form.parentElement.querySelector(".history-slot");
+    const historyLink = form.parentElement.querySelector(".history-notebook");
+    const repeatHint = form.parentElement.querySelector(".repeat-hint");
+    let displayedHistory = "";
+    history.addEventListener("acelya-change-saved", () => {
+      historyLink.hidden = false;
+    });
+
+    function updateHistory(note) {
+      if (!store.previous || !window.AcelyaHistoryView) return;
+      const current = { slug, id: pair, note };
+      const change = note && store.readChange?.(slug, pair);
+      let prior = null;
+      if (change) prior = { slug, id: change.previous.id, note: change.previous };
+      else if (note) {
+        const entries = store.list(slug).filter(entry => !temporary.has(entry.id));
+        for (const [id, cached] of temporary) entries.push({ slug, id, note: cached });
+        prior = store.previous(current, entries);
+      }
+      history.hidden = !prior;
+      repeatHint.hidden = !note || Boolean(prior);
+      historyLink.hidden = !change;
+      if (prior) historyLink.href = "defterim.html#" + slug + "-" + pair;
+      else historyLink.removeAttribute("href");
+      if (!prior) {
+        displayedHistory = "";
+        history.replaceChildren();
+        return;
+      }
+      const before = change?.previous || prior.note;
+      const after = change?.current || note;
+      const content = JSON.stringify([prior.id, pair, before.conclusion, before.evidence, after.conclusion, after.evidence, change?.text]);
+      if (content === displayedHistory) return;
+      displayedHistory = content;
+      const focus = form.getRootNode().activeElement;
+      const focused = history.contains(focus) && focus.id;
+      const selection = focused && focus instanceof HTMLTextAreaElement && [focus.selectionStart, focus.selectionEnd];
+      history.replaceChildren(window.AcelyaHistoryView.create(slug, prior, current, change));
+      if (focused) {
+        const restored = form.getRootNode().getElementById(focused);
+        restored?.focus({ preventScroll: true });
+        if (restored && selection) restored.setSelectionRange(...selection);
+      }
+    }
 
     function trials() {
       return states.filter(({ note }) => note?.observation).map(({ note }) => ({
@@ -147,6 +191,7 @@
       link.hidden = !note || temporary.has(id);
       if (!link.hidden) link.href = "defterim.html#" + slug + "-" + id;
       else link.removeAttribute("href");
+      updateHistory(note);
     }
 
     form.addEventListener("input", ({ target }) => {
@@ -185,9 +230,10 @@
       update(true);
     });
     window.addEventListener("storage", (event) => {
-      if (pair && (!event.key || event.key === store.key(slug, pair))) {
+      if (pair && (!event.key || event.key.startsWith(store.key(slug, "")) || event.key === store.changeKey?.(slug, pair))) {
         update(true);
-        message.textContent = editing ? "Defterdeki kayıt değişti. Yazdığın taslak burada açık." : "";
+        if (!event.key || event.key === store.key(slug, pair))
+          message.textContent = editing ? "Defterdeki kayıt değişti. Yazdığın taslak burada açık." : "";
       }
     });
     return update;
@@ -486,7 +532,9 @@
       <div><label for="comparison-evidence">Bu sonucu hangi gözleme dayandırıyorsun?</label>
       <textarea name="evidence" id="comparison-evidence" rows="3" required></textarea></div></div>
       <div class="forecast-actions"><button type="submit">Yorumumu kaydet</button><a hidden>Yorumumu defterde aç</a></div>
-      <p role="status"></p></form></section>`;
+      <p role="status"></p></form>
+      <p class="repeat-hint" hidden>Yorumunun nasıl değiştiğini görmek için iki koşulda da tahminini yeniden kaydet, animasyonları izle ve yeni yorumunu yaz.</p>
+      <div class="history-slot" hidden></div><a class="history-notebook" hidden>Değişim notumu defterde aç</a></section>`;
     shadow.append(article);
     const find = (s) => article.querySelector(s);
     find("h2").textContent = scene.title;

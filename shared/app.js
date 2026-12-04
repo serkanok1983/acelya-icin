@@ -92,6 +92,7 @@ window.AcelyaExperimentNotes = (() => {
 window.AcelyaComparisonNotes = (() => {
   const prefix = "acelya-deneme-yorumu-v1:";
   const key = (slug, pairId) => prefix + slug + ":" + pairId;
+  const changeKey = (slug, pairId) => "acelya-fikir-degisimi-v1:" + slug + ":" + pairId;
   const hasText = value => typeof value === "string" && Boolean(value.trim());
   const validSlug = slug => typeof slug === "string" && /^[a-z0-9+-]+$/.test(slug);
   function id(trials) {
@@ -118,15 +119,18 @@ window.AcelyaComparisonNotes = (() => {
   function save(slug, note) {
     const pairId = recordId(note);
     if (!pairId || !validSlug(slug)) throw new Error("Karşılaştırma kaydı eksik.");
-    localStorage.setItem(key(slug, pairId), JSON.stringify(note));
-    return note;
+    const stored = read(slug, pairId);
+    const record = { ...note, createdAt: roundTime(stored || note) };
+    localStorage.setItem(key(slug, pairId), JSON.stringify(record));
+    return record;
   }
-  function list() {
+  function list(lesson) {
     const result = [];
+    const startsWith = lesson ? key(lesson, "") : prefix;
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const item = localStorage.key(i);
-        if (!item?.startsWith(prefix)) continue;
+        if (!item?.startsWith(startsWith)) continue;
         const [slug, pairId] = item.slice(prefix.length).split(":");
         if (!validSlug(slug) || !pairId || item !== key(slug, pairId)) continue;
         const note = read(slug, pairId);
@@ -135,7 +139,52 @@ window.AcelyaComparisonNotes = (() => {
     } catch { /* Tarayıcı yerel kayıtları engelleyebilir. */ }
     return result;
   }
-  return Object.freeze({ id, key, read, save, list });
+
+  function roundTime(note) {
+    if (Number.isFinite(note.createdAt)) return note.createdAt;
+    // Önceki sürümde savedAt düzenlemeyle değişiyordu. Deneme kimliği başlangıç zamanını taşır.
+    const starts = note.trials.map(t => {
+      const timestamp = /^([0-9a-z]{8,})-[0-9a-z]+$/.exec(t.trial);
+      return timestamp ? parseInt(timestamp[1], 36) : NaN;
+    });
+    return starts.every(Number.isSafeInteger) ? Math.max(...starts) : note.savedAt;
+  }
+  function previous(current, entries) {
+    const conditions = current.note.trials.map(t => t.condition);
+    const sameLesson = entries.filter(entry => entry.slug === current.slug &&
+      conditions.every(condition => entry.note.trials.some(t => t.condition === condition)));
+    sameLesson.sort((a, b) => roundTime(a.note) - roundTime(b.note) || a.id.localeCompare(b.id));
+    let last = null;
+    for (const entry of sameLesson) {
+      // Bir koşulu yenileyip kaydedilen ara yorum tam turun yerini almaz.
+      const repeated = last && entry.note.trials.every(t =>
+        last.note.trials.some(prior => prior.condition === t.condition && prior.trial !== t.trial));
+      if (entry.id === current.id) return repeated ? last : null;
+      if (!last || repeated) last = entry;
+    }
+    return null;
+  }
+  function readChange(slug, pairId) {
+    try {
+      const change = JSON.parse(localStorage.getItem(changeKey(slug, pairId)));
+      if (change?.current?.id !== pairId || change.previous?.id === pairId ||
+          ![change.previous, change.current].every(s => hasText(s?.id) && hasText(s.conclusion) && hasText(s.evidence)) ||
+          !hasText(change.text) || !Number.isFinite(change.savedAt)) return null;
+      return change;
+    } catch { return null; }
+  }
+  function saveChange(slug, prior, current, text) {
+    if (!validSlug(slug) || !hasText(text)) throw new Error("Değişim notu eksik.");
+    const existing = readChange(slug, current.id);
+    const priorId = existing?.previous.id ?? previous(current, list(slug))?.id;
+    if (!priorId || priorId !== prior.id) throw new Error("Karşılaştırılan turlar değişti.");
+    const snapshot = entry => ({ id: entry.id, conclusion: entry.note.conclusion, evidence: entry.note.evidence });
+    const change = { previous: existing?.previous || snapshot(prior), current: existing?.current || snapshot(current),
+      text: text.trim(), savedAt: Date.now() };
+    localStorage.setItem(changeKey(slug, current.id), JSON.stringify(change));
+    return change;
+  }
+  return Object.freeze({ id, key, read, save, list, previous, changeKey, readChange, saveChange });
 })();
 
 // Öğrenme yolları ile Keşif Defteri aynı ders ilerlemesini kullanır.
@@ -1053,4 +1102,74 @@ window.AcelyaTouch = (function () {
   } else {
     init();
   }
+})();
+
+// Aynı iki yorum, dersin içinde ve defterde aynı gözlemlerle açılır.
+window.AcelyaHistoryView = (() => {
+  const drafts = new Map();
+  function create(slug, previous, current, revision) {
+    const draftKey = slug + ":" + (revision?.previous.id || previous.id) + ":" + current.id;
+    const draft = drafts.get(draftKey);
+    // Açık taslak, iki sekmede aynı yorum düzenlense de okurun gördüğü kanıta aittir.
+    const priorEntry = !revision && draft ? draft.previous : previous;
+    const currentEntry = !revision && draft ? draft.current : current;
+    const section = document.createElement("section");
+    section.className = "comment-history";
+    section.setAttribute("aria-label", "İki turdaki yorumlarım");
+    section.innerHTML = `<h3>İki turdaki yorumlarım</h3><div class="history-columns"></div>
+      <form class="change-form"><label>Bu iki yorum arasında fikrin nasıl değişti?</label>
+      <textarea name="change" rows="3" required></textarea>
+      <button type="submit" class="app-btn-ghost"></button><p role="status"></p></form>`;
+    const columns = section.querySelector(".history-columns");
+    for (const [heading, comment] of [
+      ["Önceki yorumum", revision?.previous || priorEntry.note],
+      ["Yeni yorumum", revision?.current || currentEntry.note]
+    ]) {
+      const column = document.createElement("section");
+      column.className = "history-column";
+      column.innerHTML = `<h4></h4><dl><dt>Vardığım sonuç</dt><dd></dd>
+        <dt>Dayandığım gözlem</dt><dd></dd></dl>`;
+      column.querySelector("h4").textContent = heading;
+      const [conclusion, evidence] = column.querySelectorAll("dd");
+      conclusion.textContent = comment.conclusion;
+      evidence.textContent = comment.evidence;
+      columns.append(column);
+    }
+
+    const form = section.querySelector("form");
+    const input = form.elements.change;
+    const button = form.querySelector("button");
+    const message = form.querySelector('[role="status"]');
+    input.id = "degisim-" + slug + "-" + current.id;
+    button.id = input.id + "-kaydet";
+    form.querySelector("label").htmlFor = input.id;
+    input.value = draft?.text ?? revision?.text ?? "";
+    button.textContent = revision ? "Değişim notumu güncelle" : "Değişim notumu kaydet";
+    input.addEventListener("input", () => {
+      drafts.set(draftKey, { text: input.value, previous: priorEntry, current: currentEntry });
+      input.setCustomValidity("");
+      message.textContent = "";
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) {
+        input.setCustomValidity("Fikrinin nasıl değiştiğini ya da aynı kaldığını yaz.");
+        input.reportValidity();
+        return;
+      }
+      try {
+        window.AcelyaComparisonNotes.saveChange(slug, priorEntry, currentEntry, text);
+        drafts.delete(draftKey);
+        input.value = text;
+        button.textContent = "Değişim notumu güncelle";
+        message.textContent = "Değişim notun bu iki yorumla birlikte defterine kaydedildi.";
+        section.dispatchEvent(new CustomEvent("acelya-change-saved", { bubbles: true, composed: true }));
+      } catch {
+        message.textContent = "Notun kaydedilemedi. Yazdığın metin bu sayfada açık.";
+      }
+    });
+    return section;
+  }
+  return Object.freeze({ create });
 })();
