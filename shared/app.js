@@ -149,11 +149,14 @@ window.AcelyaComparisonNotes = (() => {
     });
     return starts.every(Number.isSafeInteger) ? Math.max(...starts) : note.savedAt;
   }
+  function compareRounds(a, b) {
+    return roundTime(a.note) - roundTime(b.note) || a.id.localeCompare(b.id);
+  }
   function previous(current, entries) {
     const conditions = current.note.trials.map(t => t.condition);
     const sameLesson = entries.filter(entry => entry.slug === current.slug &&
       conditions.every(condition => entry.note.trials.some(t => t.condition === condition)));
-    sameLesson.sort((a, b) => roundTime(a.note) - roundTime(b.note) || a.id.localeCompare(b.id));
+    sameLesson.sort(compareRounds);
     let last = null;
     for (const entry of sameLesson) {
       // Bir koşulu yenileyip kaydedilen ara yorum tam turun yerini almaz.
@@ -184,7 +187,7 @@ window.AcelyaComparisonNotes = (() => {
     localStorage.setItem(changeKey(slug, current.id), JSON.stringify(change));
     return change;
   }
-  return Object.freeze({ id, key, read, save, list, previous, changeKey, readChange, saveChange });
+  return Object.freeze({ id, key, read, save, list, compareRounds, previous, changeKey, readChange, saveChange });
 })();
 
 // Öğrenme yolları ile Keşif Defteri aynı ders ilerlemesini kullanır.

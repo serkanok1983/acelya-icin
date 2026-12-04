@@ -349,6 +349,35 @@ try {
   const savedChange = page.locator(".notebook-entry[open] .comment-history");
   for (const text of [conclusion, evidence, newConclusion, newEvidence]) await savedChange.getByText(text, { exact: true }).waitFor();
   assert.equal(await savedChange.locator('[name="change"]').inputValue(), change);
+  // Ağ hâlâ kapalıyken ilk ve üçüncü tur, her birinin kayıtlı gözlemleriyle seçilebilmeli.
+  await page.goto(url(firstLesson));
+  const thirdReflections = ["Noktalar aynı kıyı şeridinde kaldı.", "Noktaların gölün ortasına da dağıldığını gördüm."];
+  for (const [index, guess] of ["Kıyıdaki noktaların daha sıcak kalacağını düşünüyorum.", "Ortadaki noktalar ortalamayı düşürecek."].entries()) {
+    await scene.locator(".scenarios input").nth(index).check();
+    await scene.locator(".forecast textarea").fill(guess);
+    await scene.locator(".forecast button").click();
+    await scene.locator(".chapters button").last().click();
+    await reflectionInput.fill(thirdReflections[index]);
+    await reflectionForm.getByRole("button").click();
+  }
+  const thirdConclusion = "Tahmini değerlendirirken noktaların haritadaki yerine bakacağım.";
+  const thirdEvidence = "Her iki koşulda da on nokta saydım, ama yerleri farklıydı.";
+  await comment.locator('[name="conclusion"]').fill(thirdConclusion);
+  await comment.locator('[name="evidence"]').fill(thirdEvidence);
+  await comment.getByRole("button", { name: "Yorumumu kaydet" }).click();
+  await comment.getByRole("link", { name: "Yorumumu defterde aç" }).click();
+  await page.reload();
+  const lessonArchive = page.locator('.lesson-history[data-lesson="veri-ve-ornekleme"]');
+  const pick = lessonArchive.locator(".round-picker");
+  const left = pick.locator('select[name="left"]');
+  const right = pick.locator('select[name="right"]');
+  assert.equal(await left.locator("option").count(), 3);
+  await left.selectOption({ index: 0 });
+  await right.selectOption({ index: 2 });
+  const columns = lessonArchive.locator(".round-columns > .round-column");
+  for (const [index, texts] of [[conclusion, evidence, shoreReflection, reflection], [thirdConclusion, thirdEvidence, ...thirdReflections]].entries()) {
+    for (const text of texts) assert((await columns.nth(index).textContent()).includes(text));
+  }
   await page.goto(url(firstLesson));
   const estimate = page.locator(".digest-exp").first();
   await estimate.locator(".digest-prediction summary").click();
@@ -386,7 +415,7 @@ try {
   await setOffline(direct, false);
   await direct.close();
   if (server) await checkCatalogUpgrade(browser);
-  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret, yinelenen iki koşulun yorumları, dayanakları ve değişim notu defterde açıldı.");
+  console.log("PWA PASS · çevrimdışı katalog, yol ve doğrudan ilk ziyaret açıldı. Defterde değişim notu ile birinci ve üçüncü turun kendi gözlemleri doğrulandı.");
 } finally {
   await browser?.close();
   server?.close();

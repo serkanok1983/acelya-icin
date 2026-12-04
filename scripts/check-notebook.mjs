@@ -298,23 +298,29 @@ try {
       assert.deepEqual(await view.locator(".history-column").nth(0).locator("dd").allTextContents(), left);
       assert.deepEqual(await view.locator(".history-column").nth(1).locator("dd").allTextContents(), right);
     };
-    const repeat = async (index, answer) => {
-      await conditions.nth(index).check();
-      await forecast(page).getByRole("textbox").fill(answer);
-      await forecast(page).getByRole("button").click();
-      await page.locator("acelya-sahne .chapters button").last().click();
+    const repeat = async (index, answer, reflection, tab = page) => {
+      await tab.locator("acelya-sahne .scenarios input").nth(index).check();
+      await forecast(tab).getByRole("textbox").fill(answer);
+      await forecast(tab).getByRole("button").click();
+      await tab.locator("acelya-sahne .chapters button").last().click();
+      if (reflection) {
+        await observation(tab).getByRole("textbox").fill(reflection);
+        await observation(tab).getByRole("button").click();
+      }
     };
-    const saveComment = async (finding, support) => {
-      await conclusion(page).fill(finding);
-      await evidence(page).fill(support);
-      await comment(page).getByRole("button").click();
+    const saveComment = async (finding, support, tab = page) => {
+      await conclusion(tab).fill(finding);
+      await evidence(tab).fill(support);
+      await comment(tab).getByRole("button").click();
     };
     // Ara yorum yalnız ilk koşulu yeniledi. İkinci koşul da yeniden denendiğinde
     // eski iki denemenin yorumu sol sütunda kalmalı.
     assert(await lessonHistory.isHidden(), "Tek yenilenmiş koşul ikinci tam tur sayıldı");
     await book.goto(url(nextHref));
     assert(await historyCard(nextHref).isHidden());
-    await repeat(1, "İkinci izleyişte de taralı alanın küçülmesini bekliyorum.");
+    const secondRoundGuess = "İkinci izleyişte de taralı alanın küçülmesini bekliyorum.";
+    const secondRoundReflection = "Daha dar açıyla yükselen çizgi daha küçük bir alan kapladı.";
+    await repeat(1, secondRoundGuess, secondRoundReflection);
     const roundTwo = ["Alanı belirleyen iki ölçüyü birlikte okumalıyım.", "Süre sabitken son hız değişti."];
     await saveComment(...roundTwo);
     await assertSides(lessonHistory, [revisedFinding, revisedSupport], roundTwo);
@@ -322,6 +328,11 @@ try {
     const bookHistory = historyCard(roundTwoHref);
     await book.goto(url(roundTwoHref));
     await assertSides(bookHistory, [revisedFinding, revisedSupport], roundTwo);
+    const timeline = slug => book.locator('.lesson-history[data-lesson="' + slug + '"]');
+    const integral = timeline("integral");
+    const roundList = integral.locator("ol.round-list > li > details");
+    assert.deepEqual(await roundList.evaluateAll(cards => cards.map(card => card.id)),
+      [originalHref, nextHref, roundTwoHref].map(href => new URL(href, lesson).hash.slice(1)));
     const bookDraft = "Defterde yazdığım taslak.";
     await changeField(bookHistory).fill(bookDraft);
     await changeField(lessonHistory).fill("   ");
@@ -343,8 +354,9 @@ try {
     await saveComment(...revisedRoundTwo);
     await assertSides(lessonHistory, [revisedFinding, revisedSupport], roundTwo);
     // Üçüncü tur ayrı bir değişim notu açar. İkinci turdaki not özgün metinlerle kalır.
-    await repeat(0, "İki durumda da alanın süreyle artmasını bekliyorum.");
-    await repeat(1, "Daha küçük ivmede aynı sürede daha az yol bekliyorum.");
+    const thirdReflections = ["İlk grafikte taralı bölge karelerin dördünü kapladı.", "İkinci grafikte aynı sürede iki kare tarandı."];
+    await repeat(0, "İki durumda da alanın süreyle artmasını bekliyorum.", thirdReflections[0]);
+    await repeat(1, "Daha küçük ivmede aynı sürede daha az yol bekliyorum.", thirdReflections[1]);
     const roundThree = ["Hızın zaman boyunca nasıl değiştiğini de göz önüne alıyorum.", "İki eğrinin altında kalan alanlara baktım."];
     await saveComment(...roundThree);
     await assertSides(lessonHistory, revisedRoundTwo, roundThree);
@@ -375,6 +387,126 @@ try {
     }, historyIds);
     assert.deepEqual(legacyPredecessors, [null, null, historyIds[0], historyIds[2]],
       "Eski kayıtlarda bir yorumun düzenlenmesi veya yalnız bir koşulun tekrarı yeni tur sayılmamalı");
+
+    // Defter, tek koşul değiştiğinde yazılan ara yorumu da kendi kayıt sırasında gösterir.
+    const left = integral.getByRole("combobox", { name: "Soldaki tur" });
+    const right = integral.getByRole("combobox", { name: "Sağdaki tur" });
+    const columns = integral.locator(".round-columns > .round-column");
+    const assertOrder = async () => {
+      assert.deepEqual(await roundList.evaluateAll(cards => cards.map(card => card.id)), historyIds.map(id => "integral-" + id));
+      const summaries = await roundList.locator("summary").allTextContents();
+      summaries.forEach((text, index) => assert.match(text, new RegExp("^" + (index + 1) + "\\. tur\\b")));
+      for (const picker of [left, right]) {
+        assert.deepEqual(await picker.locator("option").evaluateAll(options => options.map(option => option.value)), historyIds);
+      }
+    };
+    const roundComments = [[revisedFinding, revisedSupport], [nextFinding, latestObservation], revisedRoundTwo, roundThree];
+    const roundTrials = [
+      snapshots,
+      [[draft, observed, latestObservation], [alternativeGuess, alternativeResult, alternativeReflection]],
+      [[draft, observed, latestObservation], [secondRoundGuess, alternativeResult, secondRoundReflection]],
+      [["İki durumda da alanın süreyle artmasını bekliyorum.", observed, thirdReflections[0]],
+        ["Daha küçük ivmede aynı sürede daha az yol bekliyorum.", alternativeResult, thirdReflections[1]]],
+    ];
+    const assertPair = async (leftIndex, rightIndex) => {
+      assert.deepEqual([await left.inputValue(), await right.inputValue()], [historyIds[leftIndex], historyIds[rightIndex]]);
+      for (const [side, index] of [leftIndex, rightIndex].entries()) {
+        const column = columns.nth(side);
+        assert.equal(await column.getAttribute("data-round-id"), historyIds[index]);
+        assert.deepEqual(await column.locator(":scope > dl dd").allTextContents(), roundComments[index]);
+        for (const [option, condition] of conditionNames.entries()) {
+          const trial = column.locator("section.round-trial").filter({ has: book.getByRole("heading", { name: condition, exact: true }) });
+          assert.deepEqual(await trial.locator("dd").allTextContents(), roundTrials[index][option], (index + 1) + ". tur · " + condition);
+        }
+      }
+    };
+    await assertOrder();
+    await assertPair(2, 3);
+    await left.selectOption(historyIds[0]);
+    await right.selectOption(historyIds[2]);
+    await assertPair(0, 2);
+    await left.selectOption(historyIds[2]);
+    await assertPair(2, 0);
+    await right.selectOption(historyIds[1]);
+    await assertPair(2, 1);
+    const comparisonWidth = width === 360 ? 320 : width;
+    await book.setViewportSize({ width: comparisonWidth, height: 800 });
+    const rects = await columns.evaluateAll(items => items.map(item => {
+      const { left, top, right, width } = item.getBoundingClientRect();
+      return { left, top, right, width, overflows: item.scrollWidth > item.clientWidth + 1 };
+    }));
+    assert(rects.every(rect => rect.width > 0 && !rect.overflows));
+    assert(rects[0].right <= rects[1].left + 1 && Math.abs(rects[0].top - rects[1].top) < 2,
+      comparisonWidth + " px genişlikte seçilen iki tur yan yana okunmalı");
+    assert(await book.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await book.setViewportSize({ width, height: 800 });
+
+    const otherLesson = "mandelbrot-fraktali";
+    const otherTab = await context.newPage();
+    await otherTab.goto(url(otherLesson + ".html#gorsel-anlatim"));
+    await repeat(0, "Başlangıç noktasına döneceğini düşünüyorum.", "Yörünge iki nokta arasında gidip geldi.", otherTab);
+    await repeat(1, "Noktaların dışarı çıkacağını düşünüyorum.", "Son noktalar çemberin dışına çıktı.", otherTab);
+    const otherFinding = "Seçtiğim ikinci parametrede yörünge dışarı kaçtı.";
+    const otherSupport = "İkinci dizinin noktaları giderek uzaklaştı.";
+    await saveComment(otherFinding, otherSupport, otherTab);
+    const otherTimeline = timeline(otherLesson);
+    const otherCards = otherTimeline.locator("ol.round-list > li > details");
+    await otherCards.locator("summary").click();
+    await otherCards.getByText(otherFinding, { exact: true }).waitFor();
+    assert.equal(await otherTimeline.getByRole("combobox").count(), 0, "Tek kayıtla iki tur seçimi sunulmamalı");
+    await assertPair(2, 1);
+    await repeat(0, "Yörüngenin iki adımda başa döneceğini düşünüyorum.", "İkinci noktadan sonra sıfırı yeniden gördüm.", otherTab);
+    await repeat(1, "Son adımın çemberin dışına çıkmasını bekliyorum.", "Noktalar çemberi geçtikten sonra hızla uzaklaştı.", otherTab);
+    const otherSecondFinding = "Birinci yörünge yinelenirken ikinci yörünge sınırı geçti.";
+    const otherSecondSupport = "İki çizimde son adımlar farklı yönlere gitti.";
+    await saveComment(otherSecondFinding, otherSecondSupport, otherTab);
+    const otherPicker = otherTimeline.locator("details.round-picker");
+    const otherToggle = otherPicker.locator(":scope > summary");
+    const otherLeft = otherPicker.getByRole("combobox", { name: "Soldaki tur" });
+    const integralPicker = integral.locator("details.round-picker");
+    await otherCards.nth(1).locator("summary").waitFor();
+    assert.equal(await otherPicker.evaluate(panel => panel.open), false, "Başka derse ikinci tur eklenince panel kendiliğinden açıldı");
+    await otherToggle.click();
+    await otherLeft.waitFor();
+    const otherSide = index => otherPicker.locator(".round-column").nth(index).locator(":scope > dl dd");
+    assert.deepEqual(await otherSide(0).allTextContents(), [otherFinding, otherSupport]);
+    assert.deepEqual(await otherSide(1).allTextContents(), [otherSecondFinding, otherSecondSupport]);
+
+    // Genel defter en güncel dersi açar. Doğrudan bir turdan gelince o ders açılır.
+    await book.goto(url("defterim.html"));
+    await book.reload();
+    await otherLeft.waitFor();
+    assert.equal(await integralPicker.evaluate(panel => panel.open), false);
+    await integralPicker.locator(":scope > summary").click();
+    await assertPair(2, 3);
+    await otherToggle.click();
+    const editedOtherFinding = "İkinci dizinin kaçışını çemberi geçtiği adımda ayırt ettim.";
+    await saveComment(editedOtherFinding, otherSecondSupport, otherTab);
+    await otherCards.nth(1).locator("summary").filter({ hasText: editedOtherFinding }).waitFor();
+    assert.equal(await otherPicker.evaluate(panel => panel.open), false, "Başka sekmede düzenleme kapattığım karşılaştırmayı açtı");
+    await assertPair(2, 3);
+    await otherToggle.click();
+    await otherLeft.waitFor();
+    assert.deepEqual(await otherSide(1).allTextContents(), [editedOtherFinding, otherSecondSupport]);
+    await otherTab.close();
+    await book.goto(url(roundThreeHref));
+
+    // İlk turun sonradan düzenlendiği, oluşturulma zamanı içermeyen eski kayıt biçimi.
+    await book.evaluate(id => {
+      const store = window.AcelyaComparisonNotes;
+      const first = store.read("integral", id);
+      delete first.createdAt;
+      first.savedAt = Date.now() + 60_000;
+      localStorage.setItem(store.key("integral", id), JSON.stringify(first));
+    }, historyIds[0]);
+    await book.reload();
+    await left.waitFor();
+    assert.equal(await otherPicker.evaluate(panel => panel.open), false, "Tur bağlantısından açınca diğer ders karşılaştırması kapalı kalmalı");
+    await assertOrder();
+    await left.selectOption(historyIds[0]);
+    await right.selectOption(historyIds[3]);
+    await assertPair(0, 3);
+    assert.equal(await otherCards.count(), 2);
     await forecast(second).getByRole("button").click();
     await comparison(page).waitFor({ state: "hidden" });
     await second.close();
@@ -405,6 +537,6 @@ try {
     await page.getByText("Bu tarayıcıda yerel kayıtlara erişilemiyor.").waitFor();
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, üç turda yorum ve dayanak karşılaştırması, değişim notu, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
+    console.log(width + " px · ilk yanıt, kanıt, yol yorumu, değişim notu, dört yorum arasından iki tur seçimi, koşul gözlemleri, ders ayrımı, iki sekmede taslak, eski kayıtlar ve depolama kesintisi PASS");
   }
 } finally { await browser.close(); }
