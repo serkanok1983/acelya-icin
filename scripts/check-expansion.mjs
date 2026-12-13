@@ -127,6 +127,50 @@ const numericExamples = {
 };
 
 async function checkIndependentExample(lab, slug) {
+  if (["eslestirilmis-farklar-ve-kimlik", "ibre-ve-cetvelde-paralaks", "terazi-kollarini-degistirme"].includes(slug)) {
+    const select = async value => {
+      await lab.locator("input[type=range]").evaluate((input, v) => {
+        const settings = JSON.parse(input.closest("section").querySelector('script[type="application/json"]').textContent);
+        const index = settings.values.indexOf(v);
+        if (index < 0) throw new Error("Deney ayarı bulunamadı");
+        input.value = String(index);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }, value);
+      const svg = lab.locator("[data-plot]");
+      assert(await svg.evaluate(el => [...el.querySelectorAll("text")].every(t => {
+        const { x, y, width, height } = t.getBBox();
+        return x >= -1 && y >= -1 && x + width <= el.viewBox.baseVal.width + 1 && y + height <= el.viewBox.baseVal.height + 1;
+      })), "Çizimdeki sayılar ve birimler görünür olmalı");
+      return lab.locator("tbody td").allTextContents();
+    };
+    if (slug === "eslestirilmis-farklar-ve-kimlik") {
+      assert.deepEqual(await select(1), ["7 puan", "7 puan", "7 puan", "-13 puan"]);
+      assert.match(await lab.locator("[data-comparison]").textContent(), /D ile/);
+      assert.deepEqual(await select(0), Array(4).fill("2 puan"));
+    } else if (slug === "ibre-ve-cetvelde-paralaks") {
+      for (const sign of [-1, 1]) {
+        assert.deepEqual(await select(sign * 45), ["0 mm", sign * 5 + " mm"]);
+        const x = Number(await lab.locator("ellipse").getAttribute("cx"));
+        const hit = Number(await lab.locator("circle").last().getAttribute("cx"));
+        assert.equal(Math.sign(hit - x), sign, "İzdüşüm gözün karşı tarafında kalmalı");
+      }
+    } else {
+      for (const ratio of [0.8, 0.9, 1, 1.1, 1.2, 1.25]) {
+        await select(ratio);
+        const clear = await lab.locator("[data-plot]").evaluate(svg => {
+          const beams = svg.querySelectorAll("line");
+          return [...svg.querySelectorAll("text")].every((label, index) => {
+            const box = label.getBBox();
+            return box.y + box.height < beams[Math.floor(index / 2)].y1.baseVal.value;
+          });
+        });
+        assert(clear, "Kütle etiketleri terazinin kirişlerine değmemeli");
+      }
+      assert.deepEqual(await select(1.2), ["120 g", "83,3333 g"]);
+      assert.equal(await lab.locator("[data-result]").textContent(), "100 g");
+    }
+    return;
+  }
   const example = numericExamples[slug];
   if (example) {
     const [value, selector, expected] = example;
@@ -152,6 +196,13 @@ async function checkIndependentExample(lab, slug) {
       return right.x.baseVal.value - left.x.baseVal.value - left.width.baseVal.value;
     }));
     assert.deepEqual(gaps, [20, 80], "İki siluet arasındaki gerçek açıklık");
+  } else if (slug === "motifte-geriye-okuma") {
+    const melodies = await evidence.locator("[data-listen]").evaluateAll(buttons =>
+      buttons.map(button => JSON.parse(button.dataset.listen).map(note => note[1])));
+    assert.deepEqual(melodies, [[62, 65, 64, 69], [69, 64, 65, 62]]);
+    assert.equal(await evidence.locator("[data-middle]").count(), 2);
+    assert.deepEqual(await evidence.locator("[data-beat]").allTextContents(),
+      ["Re", "Fa", "Mi", "La", "La", "Mi", "Fa", "Re"]);
   } else if (slug === "icrada-vurgu-ve-aksan") {
     const accents = await evidence.locator("[data-listen]").evaluateAll(buttons => buttons.map(button => {
       const volume = JSON.parse(button.dataset.listen).map(note => note[3]);

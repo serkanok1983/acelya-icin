@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
   "slug": "tarihi-adres-ve-sokak-adi",
-  "predict": "Değirmen Sokağı’ndaki dükkânı Pınar Sokağı’nda aramak için nasıl bir kayıt gerekir?",
+  "predict": "Kemer Han’ın avlularını üst üste getirdiğinde iki yolun çizgileri nasıl görünecek? Bu görüntü 6 numaralı kapıyı bulmana yetecek mi?",
   "transfer": {
     "prompt": "Bir fotoğrafta “Çınar Sokak 12” tabelalı evin yanında bir çeşme görüyorsun. Bugün aynı numaranın yanında çeşme yok. Evin yıkıldığına karar vermeden önce hangi izleri ararsın?",
     "answer": "Eski numaralarla yenilerini eşleyen bir kayıt ve dönem haritalarındaki parsel sınırlarını ara. Çeşmenin taşınması ya da kapı numarasının değişmesi de farkı açıklayabilir. Fotoğraftaki adresi özgün hâliyle sakla ki eşlemeyi yeniden denetleyebilesin."
@@ -10,84 +10,85 @@ window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
-  "hook": "İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
-  "bigIdea": "Aynı kapı numarası farklı tarihlerde farklı yapıları gösterebilir. Tarihî bir adresi bugünkü haritayla eşleştirirken sokak adının ve numarasının nasıl değiştiğini araştır. Eşlemeni sınayabilmek için belgedeki özgün adresi de sakla.",
+  "tagline": "İki planda da Pınar Sokağı yazıyor. Haritaları hanın avlusuna göre hizala. Eski dükkânı hangi kapıda ararsın?",
+  "hook": "Eski bir faturayı dükkâna ulaştırman gerekiyor. Adreste Değirmen Sokağı 6 yazıyor. Bugün mahallede Pınar Sokağı 6 var. Zarfı bu kapıya bırakmadan önce iki haritada neyi karşılaştırırsın?",
+  "bigIdea": "Sokağın adını, izlediği yolu ve dükkânın kapı numarasını ayrı ayrı doğrula. İki adın aynı yola verildiğini belgeleyen bir belediye kararı bulsan bile kapı numaralarının değişip değişmediğini ayrıca araştır.",
   "story": [
-    "Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. Sokak adları değişebilir, kapı numaraları yenilenebilir ve aynı ad birden fazla mahallede bulunabilir. Yalnız ada dayanan bir eşleme dükkânı haritada ansızın başka yere taşınmış gibi gösterebilir.",
-    "“Çam Mahallesi / Değirmen Sokağı 6 / Kemer Han yanı” ““Çam Mahallesi'ndeki Değirmen Sokağı bundan böyle Pınar Sokağıdır.”” Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir. Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."
+    "Adres defterinde üç ipucu var. Çam Mahallesi arayacağın bölgeyi daraltıyor. Değirmen Sokağı 6 seni bir kapıya yöneltiyor. “Kemer Han yanı” ise farklı tarihlerde hazırlanmış planları karşılaştırmak için bir komşu yapı veriyor. Hanın yerinde kaldığını varsayarak avluları çakıştır. Kavşaklar da aynı yere geliyor mu?",
+    "İlk planda Pınar adı, hanın önünde kıvrılan yolun yeni adı. İkinci olasılıkta hanın arkasında ayrı bir yol açılıyor. Hayalî planlardaki bu iki durumdan hangisinin belgedeki karara uyduğunu sınamak için cümlenin fiiline bak. Bir yolun adını değiştirmekle yeni bir yol açmak farklı izler bırakır."
   ],
   "core": [
     {
       "heading": "Numarataj",
-      "body": "Yapı girişlerinin idari düzen içinde numaralandırılması. Mahalle ve han, sokak adından ve kapı numarasından bağımsız konum ipuçları verir. Eski kaydı aynen saklamak eşleme işleminin geri izlenmesini sağlar. “Han yanı” tek başına hangi cephe veya parselin kastedildiğini belirlemez."
+      "body": "Bir belediye, aynı sokakta yeni girişler açıldığında kapı numaralarını yeniden düzenleyebilir. Eski 6 numara bugünkü 10 numara olduysa iki kaydı bağlayacak en yararlı belge, eski ve yeni numaraları yan yana veren bir numarataj cetvelidir."
     },
     {
       "heading": "Parsel",
-      "body": "Haritada veya tapu kaydında sınırları tanımlanmış arazi birimi. Karar aynı mahalle için iki sokak adını doğrudan ilişkilendirir. Kapıların da aynı numarada kaldığı söylenmiyor. Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir."
+      "body": "Harita üzerinde sınırları çizilmiş bir arazi parçasını izlemek, kapı numarası değiştiğinde de yer bulmana yardım eder. Fakat aynı parselde eski dükkân yıkılıp yerine başka bir bina yapılmış olabilir. Yapının geçmişi ayrı bir araştırma gerektirir."
     },
     {
       "heading": "Toponim",
-      "body": "Bir yerin veya coğrafi unsurun adlandırılmasında kullanılan özel ad. Kapı numaralarının korunup korunmadığını gösteren kayıt henüz yoktur. Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."
+      "body": "Değirmen ve Pınar birer yer adı, yani toponimdir. Birini diğerine bağlarken karar tarihini de kaydet. Sonradan verilen bir adı eski deftere taşımak, belgenin yazıldığı gün kullanılan adın izini silebilir."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Bu ders için hazırlanan adresi ve belediye kararını yan yana aç. Haritadaki iki olasılıktan hangisinin karardaki ifadeyle uyumlu olduğunu düşün.",
     "experiments": [
       {
         "title": "Eski adres defteri · ilk okuma",
-        "predict": "İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
-        "do": "“Eski adres defteri” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Mahalle ve han, sokak adından ve kapı numarasından bağımsız konum ipuçları verir.",
-        "explain": "Eski kaydı aynen saklamak eşleme işleminin geri izlenmesini sağlar. “Han yanı” tek başına hangi cephe veya parselin kastedildiğini belirlemez."
+        "predict": "Sokak tabelası kaybolursa dükkânı aramaya nereden başlarsın?",
+        "do": "“Eski adres defteri” kaydında sokak adını kapat. Mahalle ve komşu yapıyı ayır.",
+        "observe": "Çam Mahallesi ile Kemer Han bilgisi kalıyor. “Han yanı” ifadesi yapının hangi tarafını arayacağını söylemiyor.",
+        "explain": "Komşu yapı arama alanını daraltır. Hanın çevresinde birden çok kapı bulunabilir."
       },
       {
         "title": "Ad değişimi kararı · karşılaştırma",
-        "predict": "“Ad değişimi kararı” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Mahalle ve han, sokak adından ve kapı numarasından bağımsız konum ipuçları verir.",
-        "do": "“Ad değişimi kararı” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Karar aynı mahalle için iki sokak adını doğrudan ilişkilendirir. Kapıların da aynı numarada kaldığı söylenmiyor.",
-        "explain": "Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir."
+        "predict": "Karardaki hangi ifade iki sokak adını tek yola bağlıyor?",
+        "do": "“Ad değişimi kararı” kaydını oku. “Bundan böyle” sözünün önündeki ve arkasındaki adları karşılaştır.",
+        "observe": "Cümle Değirmen Sokağı’nın Pınar adını alacağını söylüyor. Yeni bir yol açıldığını bildirmiyor.",
+        "explain": "Planları üst üste getirdiğinde iki yolun çakıştığı örnek bu kararla uyumlu. Kararın hangi mahalleye ait olduğunu da kontrol et."
       },
       {
         "title": "Toponim · sınır",
-        "predict": "Değirmen Sokağı’ndaki 6 numaranın yeni adla da 6 kalacağını nasıl sınarsın?",
-        "do": "Ad değişikliği kararında kapı numarası ile Kemer Han hakkında bilgi arayıp iki bilgiyi adres kaydıyla karşılaştır.",
-        "observe": "Karar sokak adını eşler. Hanın yanındaki kapının numarasının korunup korunmadığını yeni tarihli adres kaydı gösterebilir.",
-        "explain": "Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."
+        "predict": "Sokak adı değiştiğinde dükkânın numarasını da yeni adrese aynen geçirir misin?",
+        "do": "Kararda 6 sayısını ara. Eski ve yeni numaraların birlikte görülebileceği bir belge öner.",
+        "observe": "Eski adres kaydında 6 yazıyor. Ad değişimi kararında kapılardan söz edilmiyor.",
+        "explain": "Eski ve yeni numaraları eşleyen bir cetvel ya da dönem planı olmadan yeni kapı numarası belirsiz kalır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Eski adres defteri",
-      "body": "Mahalle ve han, sokak adından ve kapı numarasından bağımsız konum ipuçları verir. Eski kaydı aynen saklamak eşleme işleminin geri izlenmesini sağlar. “Han yanı” tek başına hangi cephe veya parselin kastedildiğini belirlemez."
+      "title": "Tek bir nokta yetmeyebilir",
+      "body": "Bir kâğıdı köşesinden tutup çevirdiğinde o nokta sabit kalır. İki avlu çakışsa bile yönü denetlemek için ikinci bir kavşağa bak."
     },
     {
-      "title": "Ad değişimi kararı",
-      "body": "Karar aynı mahalle için iki sokak adını doğrudan ilişkilendirir. Kapıların da aynı numarada kaldığı söylenmiyor. Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir."
+      "title": "İki yol aynı mahallede",
+      "body": "İki farklı sokakta da 6 numaralı kapı olabilir. Mahalle ve kapı numarası eşleştiğinde bile hanın hangi tarafında kaldığına bak."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."
+      "title": "Adın da bir tarihi var",
+      "body": "Bir kararı tarih sırasına yerleştirirken imza gününü ve yeni adın yürürlüğe girdiği günü ayır. İki tarih arasındaki kayıtlarda eski adla karşılaşabilirsin."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte numarataj",
-    "prompt": "Bir belgede İskele Yolu 8, diğerinde Liman Caddesi 8 yazıyor. Belediye yalnız yolun adının değiştiğini belgeliyor. Ne söyleyebilirsin?",
+    "title": "İskele Yolu’ndaki eski kapı",
+    "prompt": "İskele Yolu’nun adı Liman Caddesi oldu. Bir numarataj cetvelinde “eski 8, yeni 14” yazıyor. Haritanda eski 8 numaralı dükkânın yerini nasıl gösterirsin?",
     "steps": [
-      "Karar iki adın ilgili dönemde aynı yol için kullanıldığını destekler.",
-      "Kapı numaralarının korunup korunmadığını gösteren kayıt henüz yoktur."
+      "Kararın ve cetvelin aynı mahalleye ve aynı yola ait olduğunu doğrula.",
+      "Eski kaydın cetveldeki değişiklikten önce düzenlendiğini kontrol et.",
+      "Eski 8’i aynı satırdaki yeni 14 ile eşleştir."
     ],
-    "result": "Yolu eşleştir ama yapıyı eşlemek için numarataj veya parsel kanıtı iste."
+    "result": "İskele Yolu 8 kaydını korur, yanına Liman Caddesi 14 eşlemesini ve kayıt tarihlerini eklerim. Dükkânı aynı kişinin işlettiğini bu bilgilerle söyleyemem."
   },
   "misconceptions": [
     {
-      "myth": "Aynı kapı numarasını tek başına aynı yapının kanıtı saymak.",
-      "truth": "Eski kaydı aynen saklamak eşleme işleminin geri izlenmesini sağlar. “Han yanı” tek başına hangi cephe veya parselin kastedildiğini belirlemez. Yolu eşleştir ama yapıyı eşlemek için numarataj veya parsel kanıtı iste."
+      "myth": "İki planda 6 yazıyorsa aynı kapıyı buldum.",
+      "truth": "Yolun iki tarihte de aynı numaralandırma düzenini kullandığını gösteren kayda ihtiyaç var."
     },
     {
-      "myth": "Sokak adı değişince bütün yapıların taşındığını söylemek.",
-      "truth": "Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir. Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."
+      "myth": "Yeni bir sokak adı görürsem orada yeni bir yol açılmıştır.",
+      "truth": "Eski yol yeniden adlandırılmış olabilir. Karardaki fiili oku ve kavşakların yerini karşılaştır."
     }
   ],
   "glossary": [
@@ -120,39 +121,39 @@ window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
       "Toponim"
     ],
     "body": [
-      "“Tarihsel Adreste Değişen Sokak Adları” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Bir belgede İskele Yolu 8, diğerinde Liman Caddesi 8 yazıyor. Belediye yalnız yolun adının değiştiğini belgeliyor. Ne söyleyebilirsin? Kapı numaralarının korunup korunmadığını gösteren kayıt henüz yoktur. Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."
+      "İki tarihli haritayı karşılaştırırken seçtiğin ortak noktaları ve her noktanın neden güvenilir olduğunu yaz. Sonra bir noktayı dışarıda bırakıp haritaları yeniden hizala. Dükkânın yeri değişiyorsa bu belirsizliği haritana nasıl yansıtırsın?"
     ]
   },
   "quiz": [
     {
-      "question": "“Eski adres defteri” ile “Ad değişimi kararı” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "İki adın aynı yola ait olduğuna dair en açık kanıt hangisidir?",
       "options": [
-        "Aynı kapı numarasını tek başına aynı yapının kanıtı saymak",
-        "Karar aynı mahalle için iki sokak adını doğrudan ilişkilendirir. Kapıların da aynı numarada kaldığı söylenmiyor.",
-        "Sokak adı değişince bütün yapıların taşındığını söylemek"
+        "İki belgede de 6 yazması",
+        "Değirmen Sokağı’na Pınar adını veren karar",
+        "Aynı mahallede iki dükkân bulunması"
       ],
       "answer": 1,
-      "explanation": "Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir."
+      "explanation": "Ad değişimi kararı eski ve yeni adı aynı yol için kullanır. Kapı numarasına ayrıca bakmak gerekir."
     },
     {
-      "question": "Yapı girişlerinin idari düzen içinde numaralandırılması Bu tanım hangi terime ait?",
+      "question": "Kapı numaraları değiştiğinde eski girişi hangi kayıtla izleyebilirsin?",
       "options": [
-        "Parsel",
-        "Toponim",
-        "Numarataj"
+        "Bir sokak adları listesiyle",
+        "Mahallenin nüfus toplamıyla",
+        "Eski ve yeni numaraları eşleyen cetvelle"
       ],
       "answer": 2,
-      "explanation": "Numarataj bu örnekte şöyle izlenebilir: Mahalle ve han, sokak adından ve kapı numarasından bağımsız konum ipuçları verir."
+      "explanation": "Numarataj cetvelinde aynı giriş için iki dönemin numaralarını yan yana bulabilirsin."
     },
     {
-      "question": "Bir belgede İskele Yolu 8, diğerinde Liman Caddesi 8 yazıyor. Belediye yalnız yolun adının değiştiğini belgeliyor. Ne söyleyebilirsin?",
+      "question": "Han ile kavşaklar çakışıyor ama yeni yol hanın öteki yanından geçiyor. En makul yorum hangisi?",
       "options": [
-        "Yolu eşleştir ama yapıyı eşlemek için numarataj veya parsel kanıtı iste.",
-        "Sokak adı değişince bütün yapıların taşındığını söylemek.",
-        "Aynı kapı numarasını tek başına aynı yapının kanıtı saymak."
+        "Ayrı bir yol açılmış olabilir.",
+        "Bütün binalar taşınmıştır.",
+        "Yeni yol eskisinin aynısıdır."
       ],
       "answer": 0,
-      "explanation": "Karar iki adın ilgili dönemde aynı yol için kullanıldığını destekler. Kapı numaralarının korunup korunmadığını gösteren kayıt henüz yoktur."
+      "explanation": "Hanın iki yanında görülen çizgiler iki farklı güzergâha işaret eder. Karar metniyle bu yorumu sınayabilirsin."
     }
   ],
   "next": [

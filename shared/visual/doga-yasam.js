@@ -338,57 +338,94 @@
   );
   add(
     "dogal-secilim",
-    "Bireyin rengi mi, kuşağın oranı mı?",
-    "İki kalıtsal renk biçiminin başlangıçtan sonraki kuşağa hangi sayılarla taşındığını izle.",
+    "Güvelerin rengi aynı, oranları değişebilir mi?",
+    "Her sütunda bir açık, bir koyu ebeveyn var. Bu modelde yavru, ebeveyninin rengini alıyor. Açık renkli her ebeveynden bir yavru yeni kuşağa katılıyor. Koyu renkli aileler için bir koşul seç.",
     [
       [
-        "Başlangıcı say",
-        "Açık ve koyu renkli sekizer birey var. Her bireyin rengi bu örnek boyunca sabit kalır.",
+        "Önce tahmin et",
+        "Üst sırada sekiz açık, alt sırada sekiz koyu güve var. Koyu güveler başlangıçta topluluğun yarısını oluşturuyor. Seçtiğin koşulda yavrular arasında bu payın ne olacağını tahmin et.",
       ],
       [
-        "Yavru sayılarını ayır",
-        "Örnek çevrede açık renkli bireyler birer, koyu renkli bireyler ikişer yavru bırakıyor. Renk aile içinde aktarılıyor.",
+        "Aileleri izle",
+        "Bir sütun seç. Açık renkli güveden tek çizgi, koyu renkli güveden iki çizgi çıkıyor. Her çizginin sonunda küçük bir güve belirecek.",
       ],
       [
-        "Yeni kuşağı say",
-        "Koyu biçimin payı yarıdan üçte ikiye çıkar. Popülasyondaki değişim, ailelerin yeni kuşağa farklı katkısından doğar.",
+        "Yavruları say",
+        "Son aileyi de bekle. Payı bulmak için küçük koyu güvelerin sayısını tüm küçük güvelerin sayısına böl. Alttaki şeridin ortasındaki çizgi başlangıçtaki payı gösteriyor.",
       ],
     ],
     (p, t) => {
-      [0, 1].forEach((j) => {
-        const col = j ? sky : sun,
-          y = 130 + j * 115;
-        for (const i of seq(8)) {
-          const x = 71 + i * 86;
-          p.dot(x, y, 13, col);
-          for (const n of seq(p.choice ? 1 : j + 1)) {
-            const X = x + 18 + 26 * n,
-              Y = y - 41;
-            p.line(x, y, mix(x, X, t), mix(y, Y, t), dim, 2);
-            p.dot(mix(x, X, t), mix(y, Y, t), 4 + 5 * t, col);
-          }
+      const pair = !p.choice;
+      // Her sütun iki aileyi karşılaştırır. Büyük güveler ebeveyn kuşağında kalır.
+      function moth(x, y, scale, dark, flap) {
+        const ctx = p.c, edge = dark ? "#95d9ee" : "#f8dc9e";
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        for (const k of [-1, 1]) {
+          ctx.save();
+          ctx.scale(k * flap, 1);
+          p.ellipse(12, 7, 12, 8, dark ? "#185174" : "#e2ad6c", edge, 2, 0.55);
+          p.path([[1, -6], [15, -16], [27, -15], [23, -2], [16, 5], [2, 7]],
+            edge, 2, dark ? "#193348" : "#ffe0aa");
+          p.line(3, 0, 22, -12, dark ? "#45718b" : "#c99152", 1.4);
+          p.dot(16, -5, 3, dark ? "#91bfcd" : "#936244");
+          p.line(0, -7, 7, -17, edge, 1.5);
+          ctx.restore();
         }
-      });
-      p.text(
-        400,
-        335,
-        p.choice ? "Açık biçim 8 yavru · Koyu biçim 8 yavru" : "Açık biçim 8 yavru · Koyu biçim 16 yavru",
-        21,
-      );
+        p.ellipse(0, 2, 3.5, 12, deep, edge, 1);
+        p.dot(0, -8, 4, edge);
+        ctx.restore();
+      }
+      const finish = 0.82;
+      const count = Math.min(8, 1 + Math.floor(phase(t, 0, 0.25) * 8));
+      p.text(400, 28, t < 0.28 ? "İki sırada da sekiz ebeveyn" :
+        t < finish ? "Çizgileri izle, küçük güveleri say" : "Yeni kuşakta koyu renklilerin payı", 23);
+      for (const i of seq(8)) {
+        const x = 85 + 90 * i;
+        const a = smooth(phase(t, 0.28 + 0.06 * i, 0.40 + 0.06 * i));
+        const active = t < 0.28 ? i === count - 1 : a > 0 && a < 1;
+        if (active) p.box(x - 39, 56, 78, 232, "#234050");
+        for (const dark of [false, true]) {
+          const y = dark ? 198 : 84;
+          const children = dark && pair ? [-19, 19] : [0];
+          if (a > 0) {
+            for (const offset of children) {
+              const X = x + offset * a, Y = y + 64 * a;
+              p.line(x, y + 8, X, Y, dark ? sky : sun, 2);
+              moth(X, Y, 0.62 * a, dark, 1 - 0.45 * Math.sin(Math.PI * a));
+            }
+          }
+          const flap = 1 - 0.28 * Math.max(0, 1 - Math.abs(t * 32 - i - 0.5));
+          moth(x, y, 1, dark, flap);
+        }
+      }
+      const k = smooth(phase(t, finish, 1));
+      const edge = 400 - (pair ? 110 : 0) * k;
+      p.box(70, 305, edge - 70, 25, "#ffe0aa", null, 2);
+      p.box(edge, 305, 730 - edge, 25, "#367fa4", null, 2);
+      p.line(400, 298, 400, 337, white, 3);
+      if (t < finish) {
+        p.text(235, 362, "8 açık ebeveyn", 22, sun);
+        p.text(565, 362, "8 koyu ebeveyn", 22, sky);
+      } else {
+        p.text(400, 362, pair ? "8 açık, 16 koyu yavru     ·     16 / 24 = 2 / 3" :
+          "8 açık, 8 koyu yavru     ·     8 / 16 = 1 / 2", 23);
+      }
     },
     {
-      label: "Soy başına gerçekleşen yavru sayısı",
+      label: "Ebeveyn başına yavru sayısı",
       options: ["Koyu biçimde iki kat", "İki biçimde eşit"],
       results: [
-        "Sekizer ebeveynden 8 açık ve 16 koyu yavru çıkar. Koyu biçim yavru kuşağında üçte ikiye yükselir.",
-        "Her ebeveyn bir yavru bıraktığında iki biçimin yavru kuşağındaki payı yine yarı yarıyadır.",
+        "Sekiz koyu ebeveynden 16, sekiz açık ebeveynden 8 yavru geldi. Koyu renklilerin payı 8/16’dan 16/24’e, yani yarıdan üçte ikiye çıktı.",
+        "Her ebeveyn bir yavru bıraktı. 16 yavrunun 8’i koyu renkli. Yeni kuşakta da iki biçimin payı eşit.",
       ],
       captions: [
         null,
         [
-          "Başlangıçta her iki biçimden sekizer birey var.",
-          "Bu koşulda her açık ve koyu birey için bir yavru işareti belirir.",
-          "Her ebeveyn bir yavru bıraktığında iki biçimin yavru kuşağındaki payı yine yarı yarıyadır.",
+          "Başlangıçta sekiz açık ve sekiz koyu güve var. İki biçim de aynı sayıda yavru bırakırsa küçük güveler arasında nasıl bir dağılım beklersin?",
+          "İki sırada da her ebeveynden tek çizgi çıkıyor. Bir sütunu baştan sona izleyerek yeni kuşağa hangi renklerden kaç güve katıldığını say.",
+          "Son küçük güve de belirdiğinde koyu renkli yavruların payını hesapla. Bu kez şeridin sınırı ortadaki çizgiden ayrılıyor mu?",
         ],
       ],
     },

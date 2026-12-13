@@ -139,7 +139,9 @@ Görsel testler varsayılan olarak Chromium kullanır. WebKit kuruluysa aynı te
 | [Psikiyatride Tanı: Bir Adın Tarihi ve İstatistiği](https://serkanok1983.github.io/acelya-icin/psikiyatri-tarihi-ve-tani-sistemleri.html#gorsel-anlatim) ✶ | Aynı sonuca varma ile doğru sonuca varmayı ayırdım. Basit uyum oranının sınırını belirttim. | Her fişe iki yönden bağımsız kod geliyor. Fişin altında uyuşma veya ayrışma görünürken toplam da güncelleniyor. | 111 / 111 | 7 / 7 |
 | [Psikoloji Ekolleri Dizini](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-dizini.html#gorsel-anlatim) ✶ | Söz alma sayısını farklı konuşma çiftlerinin sayısından ayırdım. Üçgenin hangi bilgiyi vermediğini sordum. | Baloncuklar sırayla alıcıya gidiyor. Aynı ikili tekrar konuştuğunda kayıtlı bağlantı sayısı değişmiyor. | 83 / 114 | 0 / 0 |
 
-## Sıradaki dersler
+## Dördüncü tur için seçilen dersler
+
+Aşağıdaki 18 dersin her birinde yapılan değişiklikleri [dördüncü tur incelemesinde](ders-incelemesi-4.md) bulabilirsin.
 
 [Başlangıç değerlendirmesinde](ders-incelemesi.md) 8 puan alan 112 ve 9 puan alan 137 ders henüz bireysel düzenleme almadı. İlk gruptaki 18 derste animasyon, 27 derste anlatım, 67 derste dil en düşük puanı almıştı. Bir sonraki turda görsel anlatım puanı düşük olan 18 derse öncelik verebiliriz.
 

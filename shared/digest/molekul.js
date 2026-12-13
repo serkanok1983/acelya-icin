@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["molekul"] = {
-  "predict": "Sarı işaret enerji çukurunun dibinden ne kadar uzaklaşır?",
+  "predict": "Sarı nokta çukurun dibinden geçerken çekirdekler hemen geri mi döner, yoksa aynı yönde ilerlemeyi sürdürür mü?",
   "transfer": {
     "prompt": "İki atomlu bir molekülde atomlardan birini aynı elementin daha ağır bir izotopuyla değiştiriyorsun. Bağın yay sabiti aynı kalırsa küçük titreşimlerin frekansı nasıl değişir?",
     "answer": "Daha ağır izotop, iki atomun birlikte titreşimini belirleyen indirgenmiş kütleyi artırır. Yay sabiti sabitken frekans bu kütlenin kareköküyle ters orantılıdır. Böylece molekül daha düşük frekansta titreşir."
@@ -10,20 +10,20 @@ window.ACELYA_DIGEST["molekul"] = {
   field: "Kimya",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Bir kimyasal bağ, iki top arasındaki çubuktan fazlasıdır: bir enerji kuyusu. Kuyunun biçimini ölç, izotopla titreşimi değiştir ve kutuplu bağların toplamını keşfet.",
-  hook: "İki hidrojen atomu birbirini çekiyorsa neden üst üste çökmez? Birbirinden uzaklaşınca neden hemen ayrılmaz? Cevap, aralarında görünmez bir çubuk olmasında değil; uzaklık değiştikçe toplam enerjinin nasıl değiştiğinde.",
-  bigIdea: "Kimyasal bağı anlamak için <strong>enerjinin uzaklığa bağlılığını</strong>, molekülün kutupluluğunu anlamak için ise <strong>yük dağılımının yönünü ve simetrisini</strong> birlikte düşünmek gerekir.",
+  tagline: "Bağ kuvveti sıfırken çekirdekler neden hâlâ hareket ediyor? Denge noktasını enerji eğrisinde bul, iki titreşimin sürelerini karşılaştır.",
+  hook: "Birbirine doğru gelen iki hidrojen çekirdeği denge uzaklığına ulaştığında durur mu? Enerji eğrisinin en alt noktasında kuvvetin yönü değişir. İki çekirdeğin ne zaman geri döndüğünü bulmak için aralarındaki açıklığı da izle.",
+  bigIdea: "<strong>Enerji eğrisinin eğimi</strong> kuvvetin yönünü verir. Eğrinin dibinde net kuvvet sıfırdır. Oraya hızla gelen çekirdekler bir süre daha yaklaşır. Molekülün kutupluluğunu incelerken bir başka soru sorarız. Bağlardaki yük dağılımları, molekülün biçimi gereği birbirinin etkisini götürüyor mu?",
   story: [
-    "Bir molekül modelindeki çizgi, büyük bir soruyu tek işarette saklar: Bu iki atomu birlikte tutmak neden enerji bakımından elverişli? Kovalent bağdaki elektronlar yalnız bir çekirdeğe ait küçük bilyeler değildir. Elektronların kuantum durumu, iki çekirdekle etkileşimi ve bütün sistemin enerjisi birlikte değerlendirilir. Çekirdekler çok yaklaşınca enerji yeniden yükselir; en elverişli uzaklık, bütün etkilerin oluşturduğu eğrinin minimumundadır.",
+    "Bir molekül çiziminde iki H harfini tek bir çizgi birleştirir. Peki iki çekirdek arasındaki uzaklığı biraz değiştirmek neye mal olur? Bunu öğrenmek için her uzaklıkta elektronların kuantum durumunu ve çekirdekler arasındaki itmenin katkısını hesaba katarız. Elde edilen enerji eğrisinin en alçak noktası, sistem için en elverişli uzaklığı gösterir.",
     "Linus Pauling, bağların doğasını ve karmaşık maddelerin yapılarını açıklayan çalışmalarıyla 1954 Nobel Kimya Ödülü'nü aldı. Bu çalışmaların cazibesi, bir kimyasal formülü üç boyutlu ve ölçülebilir bir yapıya bağlamasındaydı. H₂O yazısı atomları sayar; bağ açısı ve elektron dağılımı ise suyun neden kalıcı bir dipol taşıdığını açıklamaya yardım eder. Formül, hikâyenin başlangıcıdır.",
-    "Bir enerji eğrisini doğrudan görmek zorunda değilsin: titreşim onun şeklini ele verir. Dar ve dik bir kuyudaki hareket hızlıdır; aynı kuyuya daha ağır bir izotop koyunca yavaşlar. Bu laboratuvarda bunu yaklaşık H₂ ve D₂ modelleriyle ölçebilirsin. Ekrandaki hareket klasik bir benzetimdir; gerçek molekülde izinli titreşim enerjileri kuantumludur. Modelin işe yaradığı yerle sınırını aynı deneyde görmek, bilimsel açıklamanın bir parçasıdır."
+    "Titreşim, enerji eğrisinin biçimi hakkında ipucu verir. Kütleleri aynı olan iki sistemden, denge yakınında eğrisi daha dik kıvrılanın küçük titreşimleri daha hızlıdır. Bu kez eğriyi koru, atomları ağırlaştır. Laboratuvarda H₂ ile D₂ modellerini karşılaştırarak bir titreşimin süresini ölçebilirsin. Bu klasik modelde enerjiyi sürekli değiştiriyoruz. Gerçek molekülde ise titreşim enerjisi ancak belirli değerler alır."
   ],
   core: [
     {
-      heading: "Bağ bir enerji minimumudur",
-      body: "İki atom sonsuz uzakta ve ayrı iken etkin potansiyel enerjiyi sıfır seçelim. Bağlı düzenin minimumu bunun altında kalır. Denge uzaklığında eğim sıfırdır: uzaklığı değiştirmeye çalışan net kuvvet yoktur. Ama biraz sağa ya da sola kaydırırsan kuvvet geri döndürür. Yalnız eğimin sıfır olması yetmez; burada pozitif eğrilik kararlı bir minimumu garanti eder. Eğrilik sıfır çıkarsa daha yüksek dereceli terimleri incelemek gerekir. Bu eğri, çekirdek konumları değişirken elektronik durumun etkisini içeren bir modeldir; iki klasik noktasal yükün Coulomb eğrisi değildir.",
+      heading: "Dengeyi geçmek, geri dönmek",
+      body: "Birbirinden çok uzaktaki iki atomun potansiyel enerjisini sıfır seç. Bağın kurulduğu en elverişli uzaklıkta enerji sıfırın altına iner. Çukurun sağında uzaklık arttıkça enerji artar, kuvvet çekirdekleri birbirine doğru iter. Solunda ise uzaklık arttıkça enerji azalır, kuvvet çekirdekleri birbirinden uzaklaştırır. <strong>Denge noktasında</strong> eğim sıfırdır. Salınım sırasında tam burada hız en yüksek değerine ulaşır. <strong>Dönüş noktasında</strong> ise çekirdekler arasındaki uzaklığın değişimi bir an için durur. Potansiyel enerji o anda toplam mekanik enerjiye eşittir.",
       formula: "F(r) = −dU/dr; U′(rₑ) = 0, U″(rₑ) > 0",
-      formulaNote: "r çekirdekler arası uzaklık; pozitif F uzaklığı artıran yöndür. U'nun sıfırını değiştirmek kuvveti değiştirmez."
+      formulaNote: "r iki çekirdek arasındaki uzaklıktır. Pozitif kuvvet r’yi artırır. Denge noktasında eğriliğin pozitif olması, küçük sapmalarda kuvvetin dengeye doğru yöneldiğini gösterir."
     },
     {
       heading: "Kuyunun dibindeki yay",
@@ -56,9 +56,9 @@ window.ACELYA_DIGEST["molekul"] = {
       {
         title: "Minimumun iki yanında kuvvet",
         predict: "Uzaklık denge değerinden küçükse atomlar daha da mı yaklaşır? Büyükse kuvvet hangi yönde olur?",
-        do: "Bağ kuyusu ve titreşim sekmesinde Bağ deneyini sıfırla. Uzaklığı elle incele kaydırıcısını 0,5000 Å'ye getir; ardından Dengeye getir düğmesine bas; son olarak 1,0000 Å'yi seç. İnce ayar için kaydırıcıya odaklanıp ok tuşlarını kullan.",
+        do: "“Bağ kuyusu ve titreşim” bölümünde “Bağ deneyini sıfırla” düğmesine bas. “Uzaklığı elle incele” sürgüsünde önce 0,5000 Å değerini seç. Ardından “Dengeye getir” düğmesine bas. Son olarak 1,0000 Å değerini dene. Her adımda eğime bakarak kuvvetin işaretini tahmin et.",
         observe: "0,5000 Å'de U = −3,051 eV ve F = +28,251 nN; dengede r = 0,7414 Å, U = −4,750 eV, F = 0,000 nN; 1,0000 Å'de U = −4,010 eV ve F = −7,063 nN. Her iki yanda enerji minimumdan daha yüksek, kuvvet ise minimuma yöneliktir.",
-        explain: "Pozitif işaret uzaklığı artırma, negatif işaret azaltma yönünü gösterir. Elle incelemede uzaklık sabit tutulur; bunlar hareket ölçümü değildir. Kuvveti yalnız enerjinin işaretinden çıkaramazsın: üç durumda da U negatifken kuvvetin işareti değişti. Belirleyici olan eğimdir."
+        explain: "Üç ölçümde de enerji negatif. Kuvvet ise sırayla pozitif, sıfır ve negatif. Değişen, enerji eğrisinin eğimidir. Bu adımda uzaklığı elle sabitledin. Çekirdeklerin dengeden geçerken nasıl hareket ettiğini görmek için titreşimi başlat."
       },
       {
         title: "Enerji artınca periyot aynı kalıyor mu?",
@@ -84,13 +84,13 @@ window.ACELYA_DIGEST["molekul"] = {
     ]
   },
   wow: [
-    { title: "Bir ekran saniyesinin karşılığı", body: "Buradaki H₂ modelinin küçük titreşim periyodu yaklaşık 7,586 × 10⁻¹⁵ s; bunun tersi yaklaşık 1,32 × 10¹⁴ Hz'dir. Ekranda bir saniye yalnız 5 fs ilerletir. Gördüğün ağır salınım, moleküler zaman ölçeğinin olağanüstü yavaşlatılmış bir temsilidir; gerçek bir mikroskop kaydı değildir." },
+    { title: "Bir titreşim ekranda kaç saniye sürer?", body: "Laboratuvardaki H₂ modelinde küçük bir titreşim yaklaşık 7,586 femtosaniye sürer. Bir femtosaniye, saniyenin katrilyonda biridir. Laboratuvar saati her ekran saniyesinde 5 femtosaniye ilerlediğine göre bir salınımı yaklaşık 1,52 saniyede izlersin. Başlangıçtaki animasyonda ise iki salınımın karşılaştırılabilmesi için birer çevrim aynı süreye sığdırıldı." },
     { title: "Sıfır hareket enerjisi bile son söz değil", body: "Klasik model atomları kuyunun dibinde durdurabilir. Kuantum harmonik yaklaşımında en düşük titreşim enerjisi kuyu tabanından ½hν yukarıdadır. Bu sayfanın ν değeriyle yaklaşık 0,273 eV çıkar. Böylece kuyu tabanından koparma enerjisi Dₑ ile temel titreşim düzeyinden koparma enerjisi D₀'ın niçin farklı olduğunu sezebilirsin; 0,273 eV burada harmonik bir kestirimdir." },
     { title: "İki elektron çizgileri aşar", body: "O₂'yi galeride iki çizgiyle görürsün. Oysa temel durumunda iki elektron eşleşmemiştir ve oksijen paramanyetiktir. Aynı moleküle ait bağ çizimi ve manyetik davranış, iki ayrı açıklama düzeyi ister: Lewis yapısı yararlıdır ama bütün elektronik yapının resmi değildir." }
   ],
   worked: {
     title: "Bağ eğriliğinden moleküler saate",
-    prompt: "Sayfanın yaklaşık H₂ modelinde Dₑ = 4,75 eV ve a = 1,942 Å⁻¹. Bir atomun kütlesi 1,007825 u. Küçük titreşim periyodunu ve kuyu tabanından %25 enerji için klasik Morse periyodunu bul. 1 eV = 1,602176634 × 10⁻¹⁹ J; 1 u ≈ 1,66053907 × 10⁻²⁷ kg.",
+    prompt: "H₂ modelinde kuyunun derinliği Dₑ = 4,75 eV, Morse parametresi a = 1,942 Å⁻¹ ve her atomun kütlesi 1,007825 u. Önce küçük titreşim periyodunu bul. Ardından enerjiyi kuyu tabanından başlayarak kuyu derinliğinin %25’i kadar yükselt. Klasik Morse periyodu nasıl değişir? Birim dönüşümünde 1 eV = 1,602176634 × 10⁻¹⁹ J ve 1 u ≈ 1,66053907 × 10⁻²⁷ kg al.",
     steps: [
       "Önce SI birimlerine geç: Dₑ ≈ 7,61034 × 10⁻¹⁹ J, a = 1,942 × 10¹⁰ m⁻¹. Aynı atomlar için μ = m/2 ≈ 8,36766 × 10⁻²⁸ kg.",
       "Dengede eğriliği hesapla: k = 2Dₑa² ≈ 574,027 N/m. J/m² = N/m olduğu için birim yay sabitiyle tutarlıdır.",

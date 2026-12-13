@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
-  "predict": "Kısaltmanın açılımını doğrulamak için komşu satırda hangi ayrıntıyı ararsın?",
+  "predict": "Seçtiğin hesapta “kr.” işaretinin açılımını hangi sözcüğe dayanarak önerebilirsin? Bu sözcük yoksa hangi bilgi eksik kalır?",
   "transfer": {
     "prompt": "Bir kütüphane fişinde “c. 2, s. 14” yazıyor. Aynı dizideki bir başka fişte “cilt 3, sayfa 42” ifadesini buldun. İlk fişteki kısaltmaları açmak için ne kazandın?",
     "answer": "Aynı sıradaki sayıların önünde kullanılan açık sözcükler, “cilt” ve “sayfa” okumasını destekler. Bu kanıt o fiş dizisi için güçlüdür. Başka bir defterdeki “c.” için bağlamı yeniden incelemek gerekir."
@@ -10,84 +10,85 @@ window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kısaltılmış bir metin hem kâğıttan hem emekten tasarruf sağlar. Bir teslim kaydındaki “kr.” işaretini hangi komşu kayıt para birimi olarak okumayı destekler?",
-  "hook": "Bir teslim kaydındaki “kr.” işaretini hangi komşu kayıt para birimi olarak okumayı destekler?",
-  "bigIdea": "Baş harfler tek başlarına güçlü kanıt sağlamaz. Sütun başlığı ya da aynı kalemin gün sonu toplamı aranabilir. Başlık ve komşu satırdaki tam biçim “kr.” işaretinin kuruş olarak açılmasını destekler.",
+  "tagline": "Defterdeki “kr.” neyin kısaltması? Elif’in satırını ve sütun başlığını incele. Açılımını hangi sözcüğe dayandırıyorsun?",
+  "hook": "Defterde Hasan’ın karşısında “12 kr.” yazıyor. Alt satırda “8 kr.” görsen birimin adını öğrenmiş olur musun? Şimdi Elif’in satırında aynı iki harfin yerine açık yazılmış bir sözcük bulduğunu düşün. Okumanı nasıl savunursun?",
+  "bigIdea": "Kısaltmayı açarken aynı işi gören sözcükleri karşılaştır. Tutarın sağında bir kez “kuruş” yazılması, “kr.” işaretinin art arda gelmesinden daha fazla bilgi taşır. Özgün işareti ve önerdiğin açılımı ayrı ayrı kaydet.",
   "story": [
-    "Kısaltılmış bir metin hem kâğıttan hem emekten tasarruf sağlar. Yüzyıllar sonra işaretin açılımını seçmek için cümlenin görevini, yanındaki sayıyı ve tam biçimin başka yerlerde kullanılışını birlikte incelemek gerekir. Bir yazıcı aynı kısaltmayı farklı defterlerde farklı amaçla kullanabilir.",
-    "“Kayıt 7 / Hasan 12 kr.” “Ödenen kuruş / Hasan 12 kr. / Elif 8 kuruş” Bu bağlamda kısaltma korunarak açılım ayrıca gösterilebilir. Başka bir defterde aynı harfler için yeniden dayanak aranır. İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez."
+    "Bir defterin tek satırını okurken gözün tanıdık harfleri hemen bir sözcüğe tamamlar. Önce bu alışkanlığı yavaşlat. Hasan’ın adı, 12 sayısı ve “kr.” işareti sayfada gerçekten var. “Kuruş” sözcüğünü ise henüz sen ekledin. Sayfanın hangi ayrıntısı bu eklemeyi başka bir okur için de ikna edici kılabilir?",
+    "Elif’in adını ve 8 sayısını parmağınla kapat. Geriye kalan “kuruş” sözcüğü, Hasan’ın satırındaki “kr.” ile aynı sütuna düşüyor. Üstte “Ödenen kuruş” yazdığını da gördüğünde hem başlık hem satır düzeni aynı okumayı destekliyor. Başka bir yazıcının tuttuğu borç defterine geçtiğinde bu sınamayı baştan yap."
   ],
   "core": [
     {
       "heading": "Kısaltma",
-      "body": "Yazımda bir sözcüğün belli harf veya işaretlerle kısa gösterimi. Hasan’ın adından sonraki 12 miktarı gösterir. Tek satır, hangi birimin sayıldığını açıklamıyor. Baş harfler tek başlarına güçlü kanıt sağlamaz. Sütun başlığı ya da aynı kalemin gün sonu toplamı aranabilir."
+      "body": "Metni kopyalarken noktayı bile koru. “12 kr.” diye aktardığında sonraki okur iki harfi kendisi inceleyebilir. İlk kopyanda doğrudan “12 kuruş” yazarsan hangi harflerin belgede bulunduğunu anlaması güçleşir."
     },
     {
       "heading": "Açılım",
-      "body": "Kısaltılmış biçimde temsil edilen tam sözcük veya sözcükler. Başlık ve komşu satırdaki tam biçim “kr.” işaretinin kuruş olarak açılmasını destekler. Bu bağlamda kısaltma korunarak açılım ayrıca gösterilebilir. Başka bir defterde aynı harfler için yeniden dayanak aranır."
+      "body": "Bir açılım önerisi, başkasının da izleyebileceği bir gerekçe gerektirir. Örneğin notuna “Bu sütunda Elif’in tutarı 8 kuruş olarak verilmiş. Hasan’ın satırındaki kr. işaretini de kuruş diye okuyorum.” yazabilirsin."
     },
     {
       "heading": "Paralel kullanım",
-      "body": "Aynı işaretin karşılaştırılabilecek başka bir bağlamda görülmesi. Vida satırında sözcüğün tam biçimi aynı konumda kullanılır. İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez."
+      "body": "Aynı işaretin başka bir yerde belirmesi yetmeyebilir. Bir tutarın yanında duran sözcükle kişi adının önündeki unvan farklı görevler üstlenir. Önce iki satırın aynı bilgiyi aynı sırayla verip vermediğine bak."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Bu örnek kayıtlar ders için hazırlandı. Önce tek satırı oku. Sonra iki kaydı yan yana getirip sözcüklerin sayıların neresinde durduğuna bak.",
     "experiments": [
       {
         "title": "Belirsiz kayıt · ilk okuma",
-        "predict": "Bir teslim kaydındaki “kr.” işaretini hangi komşu kayıt para birimi olarak okumayı destekler?",
-        "do": "“Belirsiz kayıt” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Hasan’ın adından sonraki 12 miktarı gösterir. Tek satır, hangi birimin sayıldığını açıklamıyor.",
-        "explain": "Baş harfler tek başlarına güçlü kanıt sağlamaz. Sütun başlığı ya da aynı kalemin gün sonu toplamı aranabilir."
+        "predict": "Hasan’ın satırını eksiksiz kopyalasan hangi harfleri ve işaretleri yazarsın?",
+        "do": "“Belirsiz kayıt” görünümünde tutarın sağındaki işareti noktasıyla birlikte aktar. Önerdiğin açılımı ayrı bir satıra yaz.",
+        "observe": "12’den sonra “kr.” yazıyor. Sözcüğün kalan harfleri bu satırda görünmüyor.",
+        "explain": "Sayı bir miktar veriyor. Aklına gelen birim adını sınamak için başlığa veya aynı sütundaki başka bir kayda ihtiyacın var."
       },
       {
         "title": "Sütun başlığıyla · karşılaştırma",
-        "predict": "“Sütun başlığıyla” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Hasan’ın adından sonraki 12 miktarı gösterir. Tek satır, hangi birimin sayıldığını açıklamıyor.",
-        "do": "“Sütun başlığıyla” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Başlık ve komşu satırdaki tam biçim “kr.” işaretinin kuruş olarak açılmasını destekler.",
-        "explain": "Bu bağlamda kısaltma korunarak açılım ayrıca gösterilebilir. Başka bir defterde aynı harfler için yeniden dayanak aranır."
+        "predict": "Birimin tam adını iki ayrı yerde bulabilir misin?",
+        "do": "“Sütun başlığıyla” görünümünde önce başlığı kapatarak Elif’in satırını oku. Sonra başlığı da aç.",
+        "observe": "Elif’in tutarı “8 kuruş” olarak verilmiş. Başlıkta aynı sözcük “Ödenen kuruş” içinde geçiyor.",
+        "explain": "Başlık bütün sütuna bir ad veriyor. Elif’in kaydı bu birimin tutardan sonra nasıl yazıldığını da gösteriyor."
       },
       {
         "title": "Paralel kullanım · sınır",
-        "predict": "Kısaltmayı açmana hangi ayrıntı daha çok yardım eder, Hasan’ın adı mı başlık mı?",
-        "do": "İkinci belgedeki kişi adlarını kapatarak başlıkla tam yazılmış para birimini yeniden oku.",
-        "observe": "Açılım için sütun başlığı ve komşu kayıttaki “kuruş” biçimi, kişinin kimliğinden daha doğrudan dayanak sağlar.",
-        "explain": "İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez."
+        "predict": "Elif’in satırı da “8 kr.” olsaydı elinde hangi dayanak kalırdı?",
+        "do": "İkinci kayıtta son sözcüğü kapat ve yalnız sütun başlığıyla Hasan’ın satırını karşılaştır.",
+        "observe": "Başlıktaki “kuruş” hâlâ okunabiliyor. Bir tutarın yanında açık birim adı görme olanağı kayboluyor.",
+        "explain": "Başlık açılımı desteklemeyi sürdürür. Birim adının aynı görevde açıkça kullanıldığını göstermek için başka bir satır ararsın."
       }
     ]
   },
   "wow": [
     {
-      "title": "Belirsiz kayıt",
-      "body": "Hasan’ın adından sonraki 12 miktarı gösterir. Tek satır, hangi birimin sayıldığını açıklamıyor. Baş harfler tek başlarına güçlü kanıt sağlamaz. Sütun başlığı ya da aynı kalemin gün sonu toplamı aranabilir."
+      "title": "Bir noktayı korumak",
+      "body": "“Kr” ile “kr.” yazımlarını aynı biçime çevirdiğinde belgedeki büyük harf ve nokta ayrımını da silersin. İlk aktarımda bu ayrıntıları kaydet."
     },
     {
-      "title": "Sütun başlığıyla",
-      "body": "Başlık ve komşu satırdaki tam biçim “kr.” işaretinin kuruş olarak açılmasını destekler. Bu bağlamda kısaltma korunarak açılım ayrıca gösterilebilir. Başka bir defterde aynı harfler için yeniden dayanak aranır."
+      "title": "Satırın yeri",
+      "body": "Sayfanın kenarına sonradan düşülmüş bir notta “kuruş” geçebilir. Aynı sözcüğün tutar sütununda görünmesi, Hasan’ın hesabıyla bağını kurmayı kolaylaştırır."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez."
+      "title": "On iki kuruşla ne alınırdı?",
+      "body": "Birim adını çözsen bile satın alma gücünü hesaplamak için aynı yer ve tarihten ürün fiyatlarına ihtiyaç duyarsın."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte kısaltma",
-    "prompt": "“Gelen adet / tahta 6 ad. / vida 8 adet” sütununda ad. kısaltmasına nasıl bir açıklama eklersin?",
+    "title": "Bir malzeme defterinde iki satır",
+    "prompt": "“Gelen adet” başlığının altında “tahta 6 ad.” ve “vida 8 adet” yazıyor. Tahta satırını nasıl yayımlarsın?",
     "steps": [
-      "Sütunun başlığı sayılan nesne miktarına işaret eder.",
-      "Vida satırında sözcüğün tam biçimi aynı konumda kullanılır."
+      "Önce “tahta 6 ad.” satırını aynen aktar.",
+      "İkinci satırda 8’in sağındaki “adet” ile ilk satırda 6’nın sağındaki “ad.” biçimini eşleştir.",
+      "Başlıktaki birimle karşılaştır ve önerini ayrı bir açıklamaya yaz."
     ],
-    "result": "Tahta satırına “adet” açılımını ekle, kısaltmanın özgün biçimini ayrıca göster."
+    "result": "Kaydı “tahta 6 ad.” biçiminde korurum. Vida satırına ve sütun başlığına dayanarak “ad.” işaretini “adet” diye açarım."
   },
   "misconceptions": [
     {
-      "myth": "Satırdaki kişi adını birim adı olarak almak.",
-      "truth": "Baş harfler tek başlarına güçlü kanıt sağlamaz. Sütun başlığı ya da aynı kalemin gün sonu toplamı aranabilir. Tahta satırına “adet” açılımını ekle, kısaltmanın özgün biçimini ayrıca göster."
+      "myth": "Üç kısaltma, üç ayrı açılım kanıtı sağlar.",
+      "truth": "Tekrar, yazıcının tutarlılığını gösterebilir. Harfleri bir sözcüğe tamamlamak için tam yazım veya açıklayıcı bir başlık ara."
     },
     {
-      "myth": "Benzer harfle başlayan her sözcüğü eşit derecede güçlü saymak.",
-      "truth": "Bu bağlamda kısaltma korunarak açılım ayrıca gösterilebilir. Başka bir defterde aynı harfler için yeniden dayanak aranır. İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez."
+      "myth": "Aynı kısaltmayı her defterde aynı biçimde açabilirim.",
+      "truth": "Yazıcı, kayıt türü veya sütunun görevi değişirse yeni bağlamı ayrıca incele."
     }
   ],
   "glossary": [
@@ -120,39 +121,39 @@ window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
       "Paralel kullanım"
     ],
     "body": [
-      "“Yazmada Kısaltma Nasıl Açılır?” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: “Gelen adet / tahta 6 ad. / vida 8 adet” sütununda ad. kısaltmasına nasıl bir açıklama eklersin? Vida satırında sözcüğün tam biçimi aynı konumda kullanılır. İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez."
+      "Bir sayfadaki bütün tutarları, kısaltmaları ve açık birim adlarını ayrı sütunlara geçir. Sonra ilk okumanı zorlayan tek bir satır ara. Başlığı değişen bir bölüm mü buldun, yoksa aynı başlık altında farklı birimlerle mi karşılaştın?"
     ]
   },
   "quiz": [
     {
-      "question": "“Belirsiz kayıt” ile “Sütun başlığıyla” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Elif’in hangi kaydı Hasan’ın “12 kr.” satırını açmak için en güçlü dayanağı verir?",
       "options": [
-        "Satırdaki kişi adını birim adı olarak almak",
-        "Başlık ve komşu satırdaki tam biçim “kr.” işaretinin kuruş olarak açılmasını destekler.",
-        "Benzer harfle başlayan her sözcüğü eşit derecede güçlü saymak"
+        "Aynı sayfada “Elif 8 kr.”",
+        "Aynı tutar sütununda “Elif 8 kuruş”",
+        "Başka bir defterde “Elif 12”"
       ],
       "answer": 1,
-      "explanation": "Bu bağlamda kısaltma korunarak açılım ayrıca gösterilebilir. Başka bir defterde aynı harfler için yeniden dayanak aranır."
+      "explanation": "Aynı görevi üstlenen tam yazım, işareti belirli bir sözcükle eşleştirmeyi sağlar."
     },
     {
-      "question": "Yazımda bir sözcüğün belli harf veya işaretlerle kısa gösterimi Bu tanım hangi terime ait?",
+      "question": "Belgede gerçekten görülen biçimi hangi not korur?",
       "options": [
-        "Açılım",
-        "Paralel kullanım",
-        "Kısaltma"
+        "Hasan’a on iki kuruş ödendi.",
+        "Hasan’ın hesabı kapandı.",
+        "Hasan 12 kr."
       ],
       "answer": 2,
-      "explanation": "Kısaltma bu örnekte şöyle izlenebilir: Hasan’ın adından sonraki 12 miktarı gösterir. Tek satır, hangi birimin sayıldığını açıklamıyor."
+      "explanation": "İlk not bir açılım içerir. İkinci not hesabın kapandığını varsayar. Son not işareti olduğu gibi verir."
     },
     {
-      "question": "“Gelen adet / tahta 6 ad. / vida 8 adet” sütununda ad. kısaltmasına nasıl bir açıklama eklersin?",
+      "question": "Birim çözüldükten sonra da hangi soru için başka kaynağa ihtiyaç var?",
       "options": [
-        "Tahta satırına “adet” açılımını ekle, kısaltmanın özgün biçimini ayrıca göster.",
-        "Benzer harfle başlayan her sözcüğü eşit derecede güçlü saymak.",
-        "Satırdaki kişi adını birim adı olarak almak."
+        "Bu parayla kaç ekmek alınabilirdi?",
+        "Hasan’ın tutarı kaçtır?",
+        "Elif’in satırında hangi birim açıkça yazılıdır?"
       ],
       "answer": 0,
-      "explanation": "Sütunun başlığı sayılan nesne miktarına işaret eder. Vida satırında sözcüğün tam biçimi aynı konumda kullanılır."
+      "explanation": "Tutar ve birim aynı kayıttan okunabilir. Ekmek fiyatını ise bu kayıttan öğrenemiyoruz."
     }
   ],
   "next": [

@@ -46,6 +46,66 @@
   }
   function draw(state, x) {
     svg.replaceChildren();
+    const ink = "currentColor", accent = "var(--accent)";
+    const line = (x1, y1, x2, y2, stroke = ink, width = 2) =>
+      shape("line", {x1, y1, x2, y2, stroke, "stroke-width": width, "stroke-linecap": "round"});
+    const text = (x, y, value, fill = ink) =>
+      shape("text", {x, y, fill, "text-anchor": "middle", "font-weight": 600, "font-size": 19}, value);
+    if (config.model === "pairing") {
+      const keys = "ABCD";
+      text(64, 23, "İlk");
+      text(269, 23, "Son");
+      text(412, 23, "Fark");
+      const y = i => 51 + 36 * i;
+      state.rows.forEach(([, diff], i) => {
+        const j = (i + x) % 4, first = 10 + i * 5;
+        const row = (i + 4 - x) % 4;
+        line(114, y(i) - 6, 214, y(row) - 6, i ? ink : accent, i ? 2 : 5);
+        text(64, y(i), keys[i] + " · " + first, i ? ink : accent);
+        text(269, y(i), keys[j] + " · " + (first + diff), j ? ink : accent);
+        text(412, y(i), (diff > 0 ? "+" : "−") + Math.abs(diff));
+      });
+      return;
+    }
+    if (config.model === "parallax") {
+      const offset = state.result * 12;
+      const eye = 245 - offset, reading = 245 + offset;
+      line(245, 10, 245, 142).setAttribute("stroke-dasharray", "4 5");
+      line(eye, 22, reading, 142, accent, 3);
+      shape("ellipse", { cx:eye, cy:22, rx:19, ry:10, fill:"var(--bg-input)", stroke:ink, "stroke-width":2 });
+      shape("circle", {cx:eye, cy:22, r:6, fill:ink});
+      line(91, 82, 245, 82, ink, 4);
+      text(57, 88, "İbre");
+      for (let j = -15; j <= 15; j++) {
+        const pos = 245 + 12*j;
+        line(pos, 142, pos, j % 5 ? 148 : 153);
+        if (!(j % 5)) text(pos, 174, (j > 0 ? "+" : "") + j);
+      }
+      line(65, 142, 425, 142);
+      text(455, 149, "mm");
+      line(387, 82, 387, 142);
+      for (const v of [82, 142]) line(379, v, 395, v);
+      text(432, 118, "5 mm");
+      shape("circle", {cx:reading, cy:142, r:6, fill:accent, stroke:ink});
+      text(404, 35, x === 0 ? "Dik bakış" : x > 0 ? "Göz solda" : "Göz sağda");
+      return;
+    }
+    if (config.model === "balance") {
+      const pivot = 105 + 280 * x / (1 + x);
+      state.rows.forEach(([, mass], i) => {
+        const h = 32 + 85 * i;
+        line(105, h, 385, h, ink, 3);
+        shape("polygon", {points:[pivot+"," + h,(pivot-19)+","+(h+47),(pivot+19)+","+(h+47)].join(" "),fill:ink});
+        for (const j of [0, 1]) {
+          const cx = j ? 385 : 105;
+          shape("path", {d:"M"+cx+" "+h+"l-36 48h72Z", stroke:ink, fill:"none", "stroke-width":2});
+          if (i === j) shape("circle", {cx,cy:h+36,r:12,fill:accent,stroke:ink});
+          else shape("rect", {x:cx-14,y:h+48-mass*.2,width:28,height:mass*.2,fill:ink});
+          text(j ? 429 : 61, h-12, i === j ? "Taş" : fmt(mass,"g"));
+        }
+      });
+      return;
+    }
     const left = 73, top = 17, width = 390, height = 126;
     if (config.model === "ecdf") {
       const obs = state.rows.map(row => row[1]);
@@ -105,7 +165,12 @@
       row.append(th);row.insertCell().textContent=fmt(value,config.yunit);
     });
     const comparison = root.querySelector("[data-comparison]");
-    if (config.model === "mad" || config.model === "balance" || config.model === "scalebar") {
+    if (config.model === "pairing" || config.model === "parallax") {
+      comparison.setAttribute("role", "status");
+      comparison.textContent = config.model === "pairing"
+        ? "Ortalama fark +2 puan. " + (x ? "A’nın son puanı " + "ABCD"[4-x] + " ile aynı satırda." : "Bütün harfler eşleşti.")
+        : !x ? "Göz, ibre ve sıfır aynı hizada." : x > 0 ? "Göz solda, okuma sıfırın sağında." : "Göz sağda, okuma sıfırın solunda.";
+    } else if (config.model === "mad" || config.model === "balance" || config.model === "scalebar") {
       const readings = config.model === "mad"
         ? "Son parçanın ortancadan uzaklığı " + fmt(state.rows.at(-1)[1],config.yunit)
         : state.rows.map(([label,value]) => label + " " + fmt(value,config.yunit)).join(" · ");

@@ -5,98 +5,99 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Okur tepkisi, alımlama, psikanalitik, Marksist, feminist, postkolonyal ve yapısökümcü okumaları tek sahnede dene.",
-  "hook": "Meydandaki tasın kime ait olduğunu bilmiyorsun. Bu boşluk, okurun kurduğu anlamı ve sahnenin görünmez işlerini nasıl değiştirir?",
-  "predict": "Elin geliş yönü ve tasın konumu, suyu kimin bıraktığını anlamaya yetecek mi?",
+  "tagline": "“Eski saatin altına her sabah bir tas su bırakılırdı.” İki okur bu anı nasıl canlandırıyor? Cümlenin söylemediği ayrıntıyı bul.",
+  "hook": "“Eski saatin altına her sabah bir tas su bırakılırdı.” Bu cümleyi okurken tası bırakan birini gördün mü? Gördüysen o kişiyi tarif et. Sonra cümleye dönüp tarifindeki hangi ayrıntıları kendin eklediğini bul.",
+  "predict": "Son karede tasın hangi yönden geldiğini anlayabilecek misin? Öyküde elin sahibini tanımana yardım eden hangi sözcükler var?",
   "transfer": {
     "prompt": "Bir romanda fabrika sahibinin mektuplarını okuyoruz. İşçinin yazdığı yanıtları ise yalnızca sahibin özetlerinden öğreniyoruz. Okurun doldurduğu boşlukla söz hakkı arasındaki ilişkiyi nasıl kurarsın?",
     "answer": "Okur, eksik mektuplardaki itirazları eldeki ipuçlarından kurar. Hangi sözlerin bize ulaşacağını işverenin seçmesi bu çabayı sınırlar. İşçinin suskun göründüğü bir yerde, özetin neyi dışarıda bırakmış olabileceğini de sormalıyız."
   },
-  "bigIdea": "Eleştiri kuramları hangi sorunun, kanıtın ve bağlamın bir yorumu taşıyabileceği konusunda farklı yollar açar.",
+  "bigIdea": "Okur, öykünün açık bıraktığı yerleri kendi deneyimleriyle doldurur. Yorumunu sınamak için hangi ayrıntıyı metinden aldığını, hangisini kendin eklediğini göster. Sonra bir adım daha at. Anlatı kime söz veriyor, kimin yaptığı işi sessizce geçiyor?",
   "story": [
-    "Iser metnin açık bıraktığı bağlantıların okuma sırasında kurulmasıyla ilgilenir. Jauss, yapıtın okunduğu tarihsel beklenti ufkuna odaklanır. Birinci soruda cümleler arası boşluğu, ikinci soruda belirli bir okur çevresinin elindeki tür, yayın ve eleştiri alışkanlıklarını incelersin.",
-    "Marksist eleştiride emek, mülkiyet ve kültürel üretim arasındaki ilişkiler, feminist eleştiride toplumsal cinsiyet, temsil ve ses gibi sorular açılır. Postkolonyal eleştiri, imparatorluk ve sömürgecilik tarihlerinin temsil biçimleriyle nasıl bağlandığına bakar. Her yaklaşım metin dışı tarihsel kanıtlarla derinleştirilebilir.",
-    "Yapısöküm, metindeki bir ayrımın nasıl kurulduğunu, bir yanında öncelik iddiası varsa bunun nerede kendi koşullarına dayandığını araştırır. Psikanalitik okumada tekrar ve dolaylı anlatım bir yorum açabilir. Hangi yorumun hangi ayrıntıya dayandığını ve nerede ek kanıt gerektiğini açık bırak."
+    "Bir okur sabah erkenden dükkânını açan birini hayal ediyor. Başka biri meydandan okula giden bir çocuğu düşünüyor. İkisi de her sabah tasta su bulunmasını açıklayabilir. Peki bu kişilerden hangisinin meydanda olduğunu biliyoruz? Iser’in boşluk kavramı, okurun cümlede verilmeyen bir bağlantıyı nasıl kurduğuna dikkat çeker.",
+    "Öykünün devamında belediye bir saat asıyor. Hoparlörden “Artık kimse geç kalmayacak” sözü duyuluyor. Bu sözü bir belediye bülteninde okuduğunda bir hizmet vaadi, bir hiciv dergisinde okuduğunda bir abartı olarak duyabilirsin. Jauss’un beklenti ufku kavramıyla bu olasılıkları tarihsel bir soruya dönüştür. O günün okurları ne tür duyurulara alışkındı?",
+    "İki eyleme birden bak. Saati asan kurumun adını biliyoruz. Her sabah su getiren kişinin adını bilmiyoruz. Bu ayrım, hangi emeğin görünür olduğu üzerine konuşmamıza imkân verir. Suyu taşıyanın kimliğini, ücret alıp almadığını ya da bu işi neden yaptığını öğrenmek içinse öyküde başka bir iz aramamız gerekir."
   ],
   "core": [
     {
       "heading": "Iser · Okur tepkisi",
-      "body": "Iser’in boşluk kavramıyla okur, açıklanmayan eylemle açılış arasında geçici bir bağlantı kurabilir. Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir."
+      "body": "“Her sabah” sözünden ertesi günü de zihninde kurabilirsin. Oysa cümlede bir de “eski saatin altına” deniyor. Saat değişince alışkanlık sürer mi? Okurun tamamladığı bağlantıyı sınayacak iki ipucu aynı cümlede duruyor."
     },
     {
       "heading": "Jauss · Beklenti ufku",
-      "body": "Jauss’un beklenti ufku, farklı okur topluluklarının bir açılış öyküsünden ne bekleyebileceğini tarihsel olarak sormamıza yardım eder. Bir belediye bülteni okuru duyuruyu başarı haberi gibi alabilir. Bir hiciv dergisinde benzer bir mutlak vaat ters anlamıyla okunabilir."
+      "body": "Bir açılış haberinde saatin dakikliğine övgü bekleyen okurla bir mizah dergisinde eleştiri bekleyen okur aynı anonsu farklı duyabilir. Bu varsayımı dönemin okur mektuplarıyla karşılaştırırsan alımlama tarihini araştırmaya başlarsın."
     },
     {
       "heading": "Psikanalitik okuma",
-      "body": "Tekrar ve söylenmeyen gerekçe, metnin arzu, kayıp veya kaygıyı nasıl örgütlediğini sormaya açılır. Gündelik ritüel ile yeni saatin getirdiği vaat karşı karşıya gelir. Tekrarın kimin anlatısına ait olduğunu metnin başka bölümlerinden kontrol et."
+      "body": "Tası her sabah aynı yere bırakmak, meydandaki değişime rağmen sürdürülen bir bağlılığı düşündürebilir. Bu okumayı güçlendirmek için anlatıda tekrarlanan başka nesneleri veya kaybolan bir şeyin ardından yinelenen hareketleri ara."
     },
     {
       "heading": "Marksist okuma",
-      "body": "Sahne, zaman disiplinini ve gündelik işin hangi kurumlar eliyle düzenlendiğini araştırmaya izin verir. Saat, açılış ve hoparlör aynı kuruma aittir. Geç kalmanın kimin için ücret veya otorite kaybı yaratacağını metin açık bırakır."
+      "body": "“Geç kalmak” kimin için neye mal olur? Meydandaki saatin işe başlama düzeniyle bağını araştırmak için çalışma saatlerinden, ücretlerden ya da gecikme karşılığında kesilen paralardan söz eden bir bölüm ara."
     },
     {
       "heading": "Feminist okuma",
-      "body": "Resmî duyuruyu kimin yaptığı ve isimsiz bakım işini kimin üstlendiği sorulabilir. Böylece metinde ses verilme biçimi incelenir. Edilgen cümle tası bırakana ad vermez. Hoparlördeki otoriteye ise belediyenin adı iliştirilir. Bu karşıtlık metinde doğrulanabilir."
+      "body": "Belediyenin duyurusunu doğrudan işitiyoruz. Su taşıyanın sesine ise hiç yer verilmemiş. Bakım işini kimin üstlendiğini ve bu işin nasıl anlatıldığını sorabilirsin. Kişinin cinsiyetini tasın varlığından çıkarabilir misin?"
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Iser · Okur tepkisi",
-        "predict": "Yeni saat takıldıktan sonraki sabah su tasına ne olduğunu düşünüyorsun? Metinde açık bırakılan bir ayrıntı seç.",
-        "do": "Atölyede ‘Iser · Okur tepkisi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir.",
-        "explain": "Iser’in boşluk kavramıyla okur, açıklanmayan eylemle açılış arasında geçici bir bağlantı kurabilir. Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
+        "predict": "Ertesi sabah suyun yine orada olacağını düşündüren hangi söz var?",
+        "do": "Atölyede “Iser · Okur tepkisi”ni seç. “Her sabah” sözünü çıkararak cümleyi yeniden oku.",
+        "observe": "“Her sabah” çıkarılınca eylemin ne sıklıkla yapıldığı belirsizleşiyor. “Bırakılırdı” yine geçmişten bir alışkanlığı düşündürüyor.",
+        "explain": "Bir sözcük grubu beklentiyi güçlendirebilir. Saat değiştikten sonra yaşananları öğrenmek için henüz anlatılmamış bir sabaha ihtiyacın var."
       },
       {
         "title": "Jauss · Beklenti ufku",
-        "predict": "Saatin açılış duyurusunu belediye bülteninde ve bir hiciv dergisinde okusan aynı söze hangi iki anlamı verirdin?",
-        "do": "Atölyede ‘Jauss · Beklenti ufku’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Bir belediye bülteni okuru duyuruyu başarı haberi gibi alabilir. Bir hiciv dergisinde benzer bir mutlak vaat ters anlamıyla okunabilir.",
-        "explain": "Jauss’un beklenti ufku, farklı okur topluluklarının bir açılış öyküsünden ne bekleyebileceğini tarihsel olarak sormamıza yardım eder. Alımlama tarihi için gerçek yayımlanma yeri, eleştiriler ve okur kayıtları gerekir. Bu iki okur varsayımsaldır."
+        "predict": "Açılış duyurusunu bir hiciv dergisinde görsen “kimse” sözcüğünü nasıl okurdun?",
+        "do": "“Jauss · Beklenti ufku”nu seç. Aynı sözü bir hizmet haberi, sonra bir alay cümlesi gibi seslendir.",
+        "observe": "İki okuyuşta sözcükler aynı kalıyor. İkinci okuyuşta istisna bırakmayan vaadin abartısı öne çıkabiliyor.",
+        "explain": "Bu iki okuyuş birer olasılık. Dönemin okurlarının ne düşündüğünü öğrenmek için o tarihte yazılmış bir tepki ara."
       },
       {
         "title": "Psikanalitik okuma",
-        "predict": "Su bırakma eyleminin her sabah tekrarlanması sende hangi yorumu uyandırıyor? Bu yorumu değiştirebilecek bir ipucu öner.",
-        "do": "Atölyede ‘Psikanalitik okuma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Gündelik ritüel ile yeni saatin getirdiği vaat karşı karşıya gelir. Tekrarın kimin anlatısına ait olduğunu metnin başka bölümlerinden kontrol et.",
-        "explain": "Tekrar ve söylenmeyen gerekçe, metnin arzu, kayıp veya kaygıyı nasıl örgütlediğini sormaya açılır. Kurmaca bir ritüel gerçek bir kişinin ruhsal durumuna kanıt oluşturmaz. Yorumu simgeler ve anlatı örgüsü sınırlar."
+        "predict": "Her sabah aynı işi yinelemek sence alışkanlık mı, bir kaybı anma biçimi mi?",
+        "do": "“Psikanalitik okuma”yı seç. Öykünün devamına yorumunu destekleyecek tek bir cümle ekle.",
+        "observe": "Cümlede tekrar açıkça görülüyor. Eylemin gerekçesi için senin yazdığın cümleye ihtiyaç duyuluyor.",
+        "explain": "Yazdığın devam, yorumunun hangi koşulda güçleneceğini gösterir. İlk metni aktarırken kendi cümleni ayrı tut."
       }
-    ]
+    ],
+    "intro": "Aynı kısa öyküyü üç kez oku. Her seferinde yeni bir ayrıntıyı izleyerek ilk yorumunun hangi kısmını koruyacağını belirle."
   },
   "wow": [
     {
-      "title": "Iser · Okur tepkisi",
-      "body": "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir. Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
+      "title": "İki yönden aynı yere",
+      "body": "Son görüntüyü bir arkadaşına göster. Elin hangi yönden uzandığını tahmin etmesini iste. Ardından iki ara kareyi de açınca ilk yanıtı nasıl değişiyor?"
     },
     {
-      "title": "Jauss · Beklenti ufku",
-      "body": "Bir belediye bülteni okuru duyuruyu başarı haberi gibi alabilir. Bir hiciv dergisinde benzer bir mutlak vaat ters anlamıyla okunabilir. Alımlama tarihi için gerçek yayımlanma yeri, eleştiriler ve okur kayıtları gerekir. Bu iki okur varsayımsaldır."
+      "title": "Fiili değiştiren okur",
+      "body": "“Su bırakılırdı” yerine “Fırıncı su bırakırdı” yazdığında tek sözcükle bir meslek ekledin. Bu eklemenin ardından meydanı başka türlü hayal ediyor musun?"
     },
     {
-      "title": "Psikanalitik okuma",
-      "body": "Gündelik ritüel ile yeni saatin getirdiği vaat karşı karşıya gelir. Tekrarın kimin anlatısına ait olduğunu metnin başka bölümlerinden kontrol et. Kurmaca bir ritüel gerçek bir kişinin ruhsal durumuna kanıt oluşturmaz. Yorumu simgeler ve anlatı örgüsü sınırlar."
+      "title": "Bir sözcükteki vaat",
+      "body": "“Artık” sözcüğünü çıkar. Geç kalma sorununun eskiden de yaşandığına ilişkin iz ne ölçüde siliniyor? Anonsu eleştirel okumak için bu küçük farktan başlayabilirsin."
     }
   ],
   "worked": {
-    "title": "Iser · Okur tepkisi",
-    "prompt": "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak. Yeni saatin altında ertesi sabah bir tas su görmeyi bekler misin? Metindeki hangi sözcük beklentini oluşturuyor?",
+    "title": "Yeni saatin ilk sabahı",
+    "prompt": "Öyküyü “Ertesi sabah tas yine oradaydı” ve “Ertesi sabah saatin altı boştu” diye iki ayrı biçimde sürdür. Her devamı öykünün hangi sözüne dayandırırsın?",
     "steps": [
-      "“Her sabah” sözü eski bir alışkanlığı kuruyor. Açılış gününden sonraki sabahın anlatılıp anlatılmadığına bak.",
-      "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir.",
-      "Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
+      "“Her sabah” ifadesi tekrar beklentisi yaratıyor. İlk devam bu beklentiyi koruyor.",
+      "“Eski saatin altına” ifadesi alışkanlığı belli bir nesneye ve yere bağlıyor. Yeni saatle birlikte değişim de düşünülebilir.",
+      "Anlatıcı açılış gününden sonraki sabahı anlatmış mı? Öykünün bittiği yeri kontrol et."
     ],
-    "result": "“Her sabah” sözü ertesi gün de su bırakılacağı beklentisini doğurur. “Eski saatin altına” ifadesi ise bu alışkanlığın yeni saatle sürüp sürmeyeceğini açık bırakır. İki ayrı devam tasarlayan okur da kendi beklentisini bu sözlerden biriyle temellendirebilir."
+    "result": "İki devam da bir metin ayrıntısına dayanıyor. İlkinde sürekliliği, ikincisinde eski saatle birlikte bir alışkanlığın da kaybolabileceğini vurguladım. Hangisinin gerçekleştiği açık kalıyor."
   },
   "misconceptions": [
     {
-      "myth": "Her okur yorumu aynı ölçüde dayanıklıdır.",
-      "truth": "Metnin yapısı ve tarihsel kanıt, önerilen bağlantıları sınar."
+      "myth": "Son görüntüden suyu getirenin kim olduğunu bulabilirim.",
+      "truth": "Aynı görüntüye iki farklı hareketle ulaştın. Elin geliş yönünü bilsen bile kimliğini belirlemek için başka ipuçları gerekir."
     },
     {
-      "myth": "Yapısöküm dilediğin anlamı seçmektir.",
-      "truth": "Metindeki karşıtlığın ve bağımlılık ilişkilerinin sözcüklere dayalı olarak gösterilmesini ister."
+      "myth": "Bugünkü tepkim, öykü yayımlandığında nasıl karşılandığını gösterir.",
+      "truth": "Dönemin okurlarının görüşlerini incelemek için eleştiri yazıları, yayımlanmış mektuplar veya günlükler gibi tarihli izleri araştır."
     }
   ],
   "glossary": [
@@ -122,7 +123,7 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
     }
   ],
   "bridge": {
-    "body": "Aynı meydan örneğine biçim ve gösterge dersinden dönebilirsin. Biri karşıtlığın metindeki yerini, diğeri o karşıtlığın bir topluluk, kurum veya okur varsayımı ile ilişkisinin hangi şartlarda kurulabileceğini gösterir.",
+    "body": "Biçim ve gösterge dersine dönüp “eski” ile “yeni” sözcüklerini işaretle. Sonra bu ayrımı meydandaki iki işe taşı. Yeni saatin açılışı duyurulurken suyun getirilmesi nasıl anlatılıyor? İki eylemin hangisinde işi yapanın adını okuyabiliyorsun?",
     "topics": [
       "Göstergebilim",
       "Sosyal kuram",
@@ -131,34 +132,34 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
   },
   "quiz": [
     {
-      "question": "Tasın neden bırakıldığını metin açıklamıyorsa hangi kavram doğrudan sorulur?",
+      "question": "“Tası bir fırıncı getirdi” yorumunda okur hangi ayrıntıyı ekliyor?",
       "options": [
-        "Iser’in boşluğu",
-        "Aruz",
-        "Tür kuralı"
+        "Eylemi yapanın mesleğini",
+        "Suyun bir tas içinde olduğunu",
+        "Eylemin sabah yapıldığını"
       ],
       "answer": 0,
-      "explanation": "Okur bu eksik ilişkiyi metinden hareketle kurmayı dener."
+      "explanation": "Metinde tas ve sabah geçiyor. Suyu getiren kişinin mesleği belirtilmiyor."
     },
     {
-      "question": "Gerçek bir alımlama tarihini sınamak için hangisi gerekir?",
+      "question": "Öykünün ilk yayımlandığı yıl nasıl okunduğunu araştırırken hangi belgeye öncelik verirsin?",
       "options": [
-        "Modern bir okurun tahmini",
-        "Dönemin eleştirileri ve yayın bağlamı",
-        "Meydandaki saatin rengi"
+        "Bugün yazılmış bir devam öyküsüne",
+        "O yıl yayımlanan okur mektuplarına",
+        "Saatin ölçülerini veren bir çizime"
       ],
       "answer": 1,
-      "explanation": "Jauss’un tarihsel ufku için gerçek okur ve yayın izleri gerekir."
+      "explanation": "Tarihli okur mektupları o dönemdeki bazı okurların tepkilerine doğrudan erişim sağlar."
     },
     {
-      "question": "Sömürgecilik yorumuna hangi adım kanıt ekler?",
+      "question": "Hangi karşılaştırma metinde bir işe diğerinden daha fazla görünürlük verildiği yorumunu destekler?",
       "options": [
-        "‘Artık’ kelimesini tek başına ele almak",
-        "Anlatıcının niyetini varsaymak",
-        "Yayın coğrafyasını ve ilgili kurumları belgelemek"
+        "Tas yuvarlaktır, saat de yuvarlaktır.",
+        "İki eylem de aynı meydanda geçer.",
+        "Saati asan kurumun adı verilir, su taşıyan kişinin adı verilmez."
       ],
       "answer": 2,
-      "explanation": "Tarihsel bağlam, sahnenin sömürgesel temsil düzeniyle bağını sınar."
+      "explanation": "İşi yapanın cümlede nasıl anıldığı, yorumun doğrudan sözcüklerle sınanmasını sağlar."
     }
   ],
   "reasoning": [

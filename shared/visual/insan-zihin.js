@@ -218,33 +218,92 @@
   };
   add(
     "bellek-ve-ogrenme",
-    "Bir heceyi iki farklı aralıkta çağır",
-    "Kurgusal “ZEK” hecesini gösterip kapa. Tekrar anında geçen aralık nasıl değişiyor?",
+    "İlk harf ne zaman yardım etti?",
+    "Heceyi oku. Kart kapandığında kendi kendine söylemeyi dene. Gerekirse ilk harfi bekle. Cetveldeki her aralık bir adım. Oynatma hızını değiştirsen de adım sayısı aynı kalır.",
     [
-      ["Göster", "İlk kartta aynı heceyi görürsün. Kapandığında hece ekrandan kalkar."],
-      ["Ara", "Kısa ve uzun aralıklı sürümler aynı kartı farklı bekleme süresinden sonra açar."],
       [
-        "Ölç",
-        "Yeniden görünmeden önce hatırlamak ile açık kartı tanımak farklı görevlerdir. Animasyon senin bellek puanını ölçmez.",
+        "Kartı oku",
+        "Kart kapanırken heceyi aklında tut. Cetveldeki sıfır, kartın kapandığı anı gösteriyor.",
+      ],
+      [
+        "İpucunu bekle",
+        "İlk harfi görmeden heceyi söylemeyi dene. Hatırlarsan o anı cetvelde bul. Kartta önce tek harf, bir adım sonra da tam hece görünecek.",
+      ],
+      [
+        "Yanıtı ayır",
+        "Kart kapandıktan üç adım sonra ilk harfi, dört adım sonra hecenin tamamını gördün. Heceyi kendiliğinden söylemekle görünce tanımayı ayır. Bu deneme bellek puanı vermiyor.",
       ],
     ],
     (g, t) => {
-      let end = g.choice ? 0.83 : 0.53;
-      let opened = t < 0.22 || t > end;
-      let w = opened ? 220 : 216;
-      g.rect(400 - w / 2, 101, w, 143, opened ? light : "#52707c", gold, 3);
-      if (opened) label(g, 400, 193, "ZEK", 49, dark);
-      else for (let i = 0; i < 7; i++) g.line(308 + i * 24, 117, 338 + i * 24, 225, "#6d8890", 2);
-      rail(g, 183, 290, 434, 8);
-      g.circle(183 + 434 * t, 290, 8, red);
-      cap(g, "İlk gösterim   →   hatırlama aralığı   →   tekrar");
+      const cue = g.choice ? 6 : 3;
+      const now = 10 * t - 2;
+      const a = Math.max(0, now);
+      const x = n => 96 + n * 76;
+      const state = now < 0 ? 0 : now < cue ? 1 : now < cue + 1 ? 2 : 3;
+      const cardX = 262;
+      label(g, cardX, 44, ["İlk gösterim", "İpucusuz", "İlk harf", "Yeniden gösterim"][state], 24);
+      const progress = g.phase(t, 0.15, 0.25);
+      const width = state < 2 ? 240 * Math.max(0.018, Math.abs(Math.cos(Math.PI * progress))) : 240;
+      const left = cardX - width / 2;
+      g.rect(left + 6, 81, width, 139, "#0e1b25");
+      g.rect(left, 75, width, 139, state === 1 ? "#365466" : light, gold, 3);
+      if (state === 1) {
+        for (let i = 0; i < 5; i++) {
+          const cx = left + (i + 0.5) * width / 5, dx = width * 0.077;
+          g.path([[cx, 94], [cx + dx, 145], [cx, 196], [cx - dx, 145]], teal, 2, null, true);
+        }
+      } else if (width > 58) {
+        g.ctx.save();
+        g.ctx.translate(cardX, 0);
+        g.ctx.scale(width / 240, 1);
+        for (let k = 0; k < 3; k++) {
+          const cx = -65 + k * 65;
+          if (state === 2 && k > 0) g.line(cx - 18, 167, cx + 18, 167, "#786141", 4);
+          else label(g, cx, 166, "ZEK"[k], 56, dark);
+        }
+        g.ctx.restore();
+      }
+      const cx = 567, cy = 131;
+      g.circle(cx, cy, 78, "#172e3a", "#47636e", 3);
+      const point = n => [cx + 78 * Math.sin(n * Math.PI / 4), cy - 78 * Math.cos(n * Math.PI / 4)];
+      for (let n = 0; n < 8; n++) g.circle(...point(n), 4, n < cue ? light : gold);
+      const elapsed = Math.min(a, cue);
+      if (elapsed > 0) {
+        g.path(Array.from({length: 61}, (_, i) => point(i * elapsed / 60)), teal, 8);
+        g.circle(...point(elapsed), 7, light);
+      }
+      label(g, cx, 131, Math.floor(elapsed) + " adım", 27);
+      label(g, cx, 157, "ipucusuz", 19, teal);
+      const shades = [teal, gold, blue];
+      for (let k = 0; k < 8; k++) {
+        const color = shades[k < cue ? 0 : k === cue ? 1 : 2];
+        g.line(x(k) + 6, 274, x(k + 1) - 6, 274, "#445b69", 9);
+        const amount = g.phase(a, k, k + 1);
+        if (amount > 0) g.line(x(k) + 6, 274, x(k) + 6 + amount * 64, 274, color, 9);
+      }
+      for (let k = 0; k <= 8; k++) label(g, x(k), 313, String(k), 20, k === cue ? gold : light);
+      if (now >= 0) g.circle(x(a), 274, 9, "#fff4d7", dark, 2);
+      if (state >= 2) {
+        label(g, x(cue), 247, "İlk harf", 20, gold);
+        g.line(x(cue), 255, x(cue), 286, gold, 3);
+      }
+      cap(g, ["Kart kapanınca saymaya başla.", "Kart kapalı. Heceyi söyleyebilir misin?",
+        "Şimdi yalnız ilk harfi görüyorsun.", "İlk harf " + cue + ". adımda, tam hece " + (cue + 1) + ". adımda."][state]);
     },
     ["Kısa ara", "Uzun ara"],
     [
-      "“ZEK” kartı kısa bir beklemenin ardından yeniden açılıyor. Heceyi kendi kendine çağırabileceğin aralık kısa sürüyor.",
-      "Aynı “ZEK” kartı daha uzun süre kapalı kalıyor. Hece tekrar görünmeden önce hatırlamayı denemek için daha çok zaman geçiyor.",
+      "İlk harf 3. adımda, tam hece 4. adımda göründü. İpucunun yardımıyla bulduysan bunu kendiliğinden hatırlamadan ayrı kaydet.",
+      "İlk harf 6. adımda, tam hece 7. adımda göründü. İpucusuz aralık iki katına çıktı. Aynı heceyi önceden görmüş olman da yanıtını etkileyebilir.",
     ],
   );
+  scenes["bellek-ve-ogrenme"].choices.captions = [
+    null,
+    [
+      "Bu denemede de kart kapandığı anda sayaç başlıyor. Aynı heceyi daha önce gördüysen bunu gözlemine ekle.",
+      "İlk harf henüz görünmedi. Kartın kapalı kaldığı süreyi cetvelde izle. Heceyi söyleyebiliyorsan kaçıncı adımda olduğunu not et.",
+      "İlk harf bu kez altıncı adımda geliyor. Bir adım sonra hecenin tamamı görünüyor. İki denemede hem bekleyişi hem de heceyle daha önce karşılaşmış olmanın etkisini düşün.",
+    ],
+  ];
   add(
     "bilinc-kuramlari",
     "Önce ok, ardından maske",

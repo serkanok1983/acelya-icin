@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["us-ve-logaritma"] = {
-  "predict": "Beş katlamadan sonra kâğıdın kesitinde kaç katman saymayı beklersin?",
+  "predict": "Seçtiğin sayıda yaprağı birlikte beş kez katlarsan kesitte kaç katman görürsün?",
   "transfer": {
     "prompt": "Bir dosyanın boyutu her işlemde ikiye katlanıyor. 3 MB ile başlarsan 100 MB sınırını aşacağın ilk adımı logaritmayla nasıl bulursun?",
     "answer": "Aradığın sayı, 100/3’ün 2 tabanındaki logaritmasından büyük en küçük tam sayıdır. Beş katlanmada 3 × 32 = 96 MB’a ulaşırsın. Altıncı adımda boyut 192 MB’a çıktığı için sınır ilk kez aşılır."
@@ -11,11 +11,11 @@ window.ACELYA_DIGEST["us-ve-logaritma"] = {
   level: "Lise",
   minutes: 40,
   tagline:
-    "Her adımda aynı miktarı eklemek ile aynı oranla çarpmak arasındaki fark, üstel fonksiyonu ve onun tersi logaritmayı doğurur: faizden depreme, pH'den bilgisayarın sınırlarına.",
+    "Bir kâğıdın kenarında 32 katman saydın. Başta bir yerine iki yaprak olsaydı kâğıdı kaç kez katlaman gerekirdi?",
   hook:
-    "Her adımda 10 ekleyen bir sayı ile her adımda %10 büyüyen bir sayı 100'den yola çıksın. İlk adımda ikisi de 110'dur; 30 adım sonra biri 400'de, öteki 1744,94'te. Aradaki farkı yaratan şey tek bir sözcük: çarpmak.",
+    "Bir arkadaşın katlanmış bir kâğıdın kenarında 32 katman sayıyor. Kâğıdı kaç kez katladığını bulabilir misin? Cevap vermeden önce ona bir soru sorma hakkın var. Başlangıçta masada kaç yaprak olduğunu öğrenmek neyi değiştirir?",
   bigIdea:
-    "Beş tane 2’yi birbiriyle çarparak 32’ye ulaşırsın. Peki 32’yi elde etmek için 2’nin kaçıncı kuvvetini almalısın? <strong>Logaritma</strong> bu sorunun yanıtını verir. Aynı tabanın kuvvetlerini çarparken üsleri topladığın için logaritmalarla çarpma işlemini toplamaya dönüştürebilirsin.",
+    "Her katlamada sağ yarı soldakinin üstüne gelir. Başta a yaprak varsa n katlama sonunda kesitte a × 2<sup>n</sup> katman sayarsın. İşlemi tersine çevirmek için önce son sayıyı başlangıçtaki sayıya böl. <strong>log₂(son sayı / ilk sayı)</strong> kaç defa ikiyle çarptığını verir. Aynı 32 katmana bir yaprakla beş, iki yaprakla dört katlamada ulaşırsın.",
   story: [
     "1614'te İskoç matematikçi John Napier, <em>Mirifici logarithmorum canonis descriptio</em> adlı kitabını yayımladı. Fikri hesapçının işini kökten değiştirdi: uzun çarpma ve bölmeler, tablodan okunan logaritmaların toplanıp çıkarılmasına indirgenebiliyordu. Kitap iki yıl sonra Edward Wright'ın çevirisiyle İngilizceye de geçti.",
     "İngiliz matematikçi Henry Briggs Mart 1615'te bir dostuna yazdığı mektupta Napier'in logaritmalarının kafasını meşgul ettiğini anlatıyordu; aynı yaz Edinburgh'a gidip Napier'le bir ay geçirdi. Briggs 10 tabanını daha önce mektupla önermişti; görüşmede Napier de 10 tabanlı ve log 1 = 0 olan tabloları savundu. Tabloları hazırlamak Briggs'e düştü. Okulda “log” diye yazılan <strong>bayağı logaritma</strong> bu görüşmenin mirasıdır. Elektronik hesap makinelerinden önce uzun hesaplar böyle tablolarla yapılırdı.",
@@ -23,14 +23,14 @@ window.ACELYA_DIGEST["us-ve-logaritma"] = {
   ],
   core: [
     {
-      heading: "Üs: tekrarlı çarpma ve merdiven",
+      heading: "Bir adım geri gidince ne olur?",
       body:
-        "a<sup>n</sup>, a'nın n kez kendisiyle çarpımıdır. Sıfır ve negatif üsler keyfî uzlaşma değildir: üs merdiveninde bir basamak inmek a'ya bölmek demekse, 2<sup>1</sup> = 2'den bir basamak inince 2<sup>0</sup> = 2 ÷ 2 = 1, bir basamak daha inince 2<sup>−1</sup> = 1/2 bulunur. Çarpım kuralı çarpan saymaktır: m tane a ile n tane a'yı yan yana koyunca m + n tane a olur. Bölüm, kuvvetin kuvveti ve (a·b)<sup>n</sup> kuralları da aynı sayımdan gelir.",
-      formula: "a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup> · a<sup>0</sup> = 1 · a<sup>−n</sup> = 1/a<sup>n</sup>",
-      formulaNote: "a ≠ 0. Negatif üs “ters çevir” demektir, sonucu negatif yapmaz: 2<sup>−3</sup> = 1/8 = 0,125.",
+        "2³ = 2 × 2 × 2 = 8. Üs bir azalınca çarpanlardan biri eksilir. Geriye doğru sayarsan 8, 4, 2, 1, 1/2 dizisini görürsün. Sıfırıncı kuvvetin 1 ve eksi birinci kuvvetin 1/2 olması aynı kuralı sürdürür. Genel olarak a sıfırdan farklıysa a⁰ = 1 ve a<sup>−n</sup> = 1/a<sup>n</sup> olur. Bir katlamayı açmak da kesitteki katman sayısını yarıya indirir.",
+      formula: "a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup><br>a<sup>0</sup> = 1<br>a<sup>−n</sup> = 1/a<sup>n</sup>",
+      formulaNote: "a ≠ 0 ve m, n tam sayı olsun. Üs negatifse kuvvetin çarpmaya göre tersini alırsın. Örneğin 2<sup>−3</sup> = 1/8 = 0,125.",
     },
     {
-      heading: "Kesirli üs neden köktür",
+      heading: "Kesirli üs neden köktür?",
       body:
         "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> kuralı kesirli üslerde de geçerli kalsın istiyorsak (a<sup>1/q</sup>)<sup>q</sup> = a<sup>1</sup> = a olmalıdır. Demek ki a<sup>1/q</sup>, q. kuvveti a olan pozitif sayıdır: <strong>q. dereceden kök</strong>. Örneğin 8<sup>1/3</sup> = 2 ve 8<sup>2/3</sup> = 2<sup>2</sup> = 4. Kesirli üslerde taban pozitif alınır: (−8)<sup>1/2</sup> gerçek sayı değildir ve negatif tabanlarda kurallar tutarsız sonuç verebilir. Kökte de toplama kuralı yoktur: √(9 + 16) = 5, ama √9 + √16 = 7.",
       formula: "a<sup>p/q</sup> = (<sup>q</sup>√a)<sup>p</sup> = <sup>q</sup>√(a<sup>p</sup>), a &gt; 0",
@@ -41,26 +41,26 @@ window.ACELYA_DIGEST["us-ve-logaritma"] = {
       body:
         "Doğrusal büyümede her adımda aynı miktar eklenir (P<sub>0</sub> + k·d); üstel büyümede her adımda aynı oranla çarpılır (P<sub>0</sub>·(1 + r)<sup>k</sup>). Üstelin özelliği <strong>ikiye katlanma süresinin</strong> sabit olmasıdır: (1 + r)<sup>t+T</sup> = (1 + r)<sup>t</sup>·(1 + r)<sup>T</sup>, yani nereden başlarsan başla T adım sonra miktar iki katıdır. T'yi (1 + r)<sup>T</sup> = 2 denklemi verir. r küçükken ln(1 + r) ≈ r olduğundan T ≈ 0,693/r; yüzde olarak yazınca akılda kalan <strong>70 kuralı</strong> çıkar. Azalmada (r &lt; 0) aynı hesap yarılanma süresini verir.",
       formula: "T = ln 2 / ln(1 + r) ≈ 70 / (yüzde olarak r)",
-      formulaNote: "%10'da tam değer 7,273 adım, 70 kuralı 7,000 adım (−3,75 %); oran büyüdükçe yaklaşım bozulur.",
+      formulaNote: "Her adımda %10 büyüme için süre yaklaşık 7,27 adımdır. 70 kuralı 7 adım verir. Büyüme oranı yükseldikçe bu kestirimin hatası artar.",
     },
     {
       heading: "Logaritma: üssü soran soru",
       body:
         "log<sub>b</sub> x = y, b<sup>y</sup> = x demektir: “b'nin kaçıncı kuvveti x eder?” Bu yüzden logaritma üstel fonksiyonun tersidir ve grafiği b<sup>x</sup>'in y = x doğrusuna göre aynadaki görüntüsüdür. Tanım gereği x &gt; 0, b &gt; 0 ve b ≠ 1 olmalıdır. Kurallar üs kurallarının çevirisidir: x = b<sup>u</sup>, y = b<sup>v</sup> ise x·y = b<sup>u+v</sup>, dolayısıyla log<sub>b</sub>(xy) = u + v. Logaritmik denklem çözerken bulunan kökler yerine konup denetlenmelidir; tanım kümesi bazılarını eler (<strong>yabancı kök</strong>).",
-      formula: "log<sub>b</sub>(xy) = log<sub>b</sub> x + log<sub>b</sub> y · log<sub>b</sub>(x<sup>k</sup>) = k·log<sub>b</sub> x · log<sub>b</sub> x = ln x / ln b",
+      formula: "log<sub>b</sub>(xy) = log<sub>b</sub> x + log<sub>b</sub> y<br>log<sub>b</sub>(x<sup>k</sup>) = k·log<sub>b</sub> x<br>log<sub>b</sub> x = ln x / ln b",
       formulaNote: "Son eşitlik taban değiştirme formülüdür: hesap makinesinde yalnız ln ya da log varsa her tabana böyle geçilir.",
     },
     {
       heading: "e, ln ve eğimi kendine eşit fonksiyon",
       body:
         "Her b<sup>x</sup> eğrisi (0, 1)'den geçer; oradaki eğim b = 2 için yaklaşık 0,693, b = 3 için 1,099'dur. Eğimin tam 1 olduğu taban <strong>e = 2,718281828…</strong> sayısıdır ve aynı sayı (1 + 1/n)<sup>n</sup>'in sınırıdır. b<sup>x</sup> = e<sup>x·ln b</sup> yazılabildiğinden (0, 1)'deki eğim tam olarak ln b'dir; e<sup>x</sup>'in her noktadaki eğimi de kendi değerine eşittir. Değişim hızı miktarla orantılı olan her süreç (nüfus, radyoaktif bozunma, sürekli faiz; soğumada ortamla sıcaklık farkı) bu yüzden e ile yazılır. Bunun kesin hâli lisansın ilk kalkülüs dersinde türev ve limitle kurulur.",
-      formula: "e = lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup> · (b<sup>x</sup>)′ = ln b · b<sup>x</sup> · A = P·e<sup>rt</sup>",
+      formula: "e = lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup><br>(b<sup>x</sup>)′ = ln b · b<sup>x</sup><br>A = P·e<sup>rt</sup>",
       formulaNote: "e − (1 + 1/n)<sup>n</sup> farkı büyük n için yaklaşık e/(2n)'dir; n = 100'de gerçek fark 0,01347, formül 0,01359.",
     },
   ],
   lab: {
     intro:
-      "Sayfa altı sekmeden oluşur: <strong>01 · Üsler ve kökler</strong> (üs merdiveni, kural denetleyici, kesirli üs, √ sadeleştirme), <strong>02 · Üstel büyüme</strong> (doğrusal ve üstel dizi, 70 kuralı tablosu, bileşik faiz), <strong>03 · e sayısı ve ln</strong>, <strong>04 · Logaritma</strong> (ayna grafiği, çarpıp bölerek logaritma, kurallar, adım adım denklem çözücü), <strong>05 · Logaritmik ölçek</strong> (pH, desibel, deprem; eksen düzeltme) ve <strong>06 · Alıştırma ve hatalar</strong> (üç seviyede numaralı sorular, ipucu ve çözüm, sekiz yaygın hata kartı). Bölümlerin çoğunun kendi sıfırlama düğmesi vardır; cevaplar sayfada kalır, hiçbir yere gönderilmez.",
+      "Önce <strong>Üsler ve kökler</strong> bölümünde 2’nin kuvvetlerini ileri ve geri izle. Sonra <strong>Üstel büyüme</strong> bölümünde aynı miktarı eklemekle aynı oranda büyümeyi karşılaştır. <strong>Logaritma</strong> bölümündeki ayna grafiğinde (5, 32) noktasının karşılığını ara. Eksenler yer değiştirince soru nasıl değişiyor? <strong>e sayısı ve ln</strong>, <strong>Logaritmik ölçek</strong> ve <strong>Alıştırma ve hatalar</strong> bölümlerinde aynı ilişkiyi farklı tabanlarla sınayabilirsin.",
     experiments: [
       {
         title: "Toplamak mı, çarpmak mı?",

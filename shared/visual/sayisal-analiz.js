@@ -632,71 +632,88 @@
   define(
     b,
     "us-ve-logaritma",
-    "Bir kâğıt katında kaç katman var?",
-    "Kâğıt şeritlerini üst üste koyup ortadan katla. Kesitten görünen katman sayısı her katlamada ikiye çıkıyor. İşlemi iki yönde oku.",
+    "Katmanları sayarak katlamaları bul",
+    "Bütün yaprakları birlikte ortadan katla. Solda kesiti, sağda her katlamanın ardından ulaştığın sayıyı izle. Kesit her adımda yeniden büyütülüyor.",
     [
       [
-        "Bir kat yap",
-        "Şeridin sağ yarısı sol yarının üzerine kapanıyor. Bir kesitte üst üste iki kâğıt katmanı bulunur.",
+        "İlk katlama",
+        "Başlangıçta tek yaprak var. Sarı kenarın nasıl döndüğünü izle. Kâğıdın iki yarısı üst üste gelince aynı yapraktan kaç katman görüyorsun?",
       ],
       [
-        "Katmanı ikiye katla",
-        "Bir sonraki katlama bütün katmanları birlikte taşır. Katlama sayısına bir eklemek katman sayısını ikiyle çarpar.",
+        "Bir önceki sayıyı kullan",
+        "Üçüncü katlamanın sonunda 8 katman var. Bir sonraki katlamada sekizinin de sağ yarısı üstüne kapanır. Bu kez kaç katman eklenir?",
       ],
       [
-        "Tersten sor",
-        "Beş katlamada 32 katman elde edilir. Ters soru ‘32 katman için kaç katlama?’ biçimindedir. log₂32 bu katlama sayısıdır.",
+        "Başa doğru say",
+        "Beşinci katlamanın sonunda 32 katmana ulaşacaksın. Her adımda ikiye bölerek ilk satıra dön. 32’den 1’e kaç adımda indin?",
       ],
     ],
     (g, t) => {
-      const k = Math.min(4, Math.floor(t * 5)),
-        u = t === 1 ? 1 : t * 5 - k,
-        n = (g.choice ? 2 : 1) * 2 ** k,
-        w = 170,
-        dy = Math.min(8, 107 / (2 * n)),
-        x = 212,
-        y = 273;
-      for (let i = 0; i < n; i++) {
-        const yy = y - i * dy;
-        g.line(x, yy, x + w, yy, i % 2 ? C.sky : C.ice, Math.min(4, dy * 0.7));
-        const a = pi * u;
-        g.line(
-          x + w,
-          yy,
-          x + w + w * Math.cos(a),
-          yy - w * 0.55 * Math.sin(a) - dy * n * u,
-          C.sun,
-          Math.min(4, dy * 0.7),
-        );
+      const sheets = g.choice + 1;
+      const time = Math.min(5, t * 5.25);
+      const k = Math.min(4, Math.floor(time)), u = time - k;
+      const n = sheets * 2 ** k, count = k + Number(u >= 0.83);
+      const angle = pi * ease(part(u, 0, 0.83));
+      const half = 137 * (1 + ease(part(u, 0.83, 1)));
+      const pivot = 48 + half, base = 329, gap = 3.2;
+      const hinge = base - gap * (n - 0.5);
+      ink(g, 190, 37, sheets === 1 ? "1 yaprak" : "2 yaprak", 25, C.white);
+      g.line(36, 340, 362, 340, C.grid, 2);
+      if (u < 0.83) {
+        // Uç noktanın bundan sonra izleyeceği yayı kesikli çiz.
+        g.ctx.save();
+        g.ctx.setLineDash([5, 6]);
+        pathFn(g, a => [
+          pivot + half * Math.cos(a) + (base - hinge) * Math.sin(a),
+          hinge + (base - hinge) * Math.cos(a) - half * Math.sin(a),
+        ], angle, pi, C.dim, 1.8, 48);
+        g.ctx.restore();
       }
-      ink(
-        g,
-        627,
-        163,
-        (g.choice ? "2 × 2" : "2") + ["⁰", "¹", "²", "³", "⁴", "⁵"][k + (u >= 1 ? 1 : 0)],
-        33,
-        C.ice,
-      );
-      ink(g, 627, 210, n * (u >= 1 ? 2 : 1) + " katman", 22);
-      note(
-        g,
-        "Kesit kalınlığı görünmesi için büyütüldü",
-        g.choice ? "64 / 2 = 32    log₂32 = 5" : "2⁵ = 32    log₂32 = 5",
-      );
+      // Kesitte her katman, üst kenardaki ortak menteşenin çevresinde yarım tur döner.
+      for (let j = 0; j < n; j++) {
+        const dy = base - j * gap - hinge;
+        const x = pivot + dy * Math.sin(angle), y = hinge + dy * Math.cos(angle);
+        g.line(48, hinge + dy, pivot, hinge + dy, C.ice, 2.1);
+        g.line(x, y, x + half * Math.cos(angle), y - half * Math.sin(angle), C.sun, 2.1);
+        if (dy > 0) {
+          const arc = Array.from({ length: 20 }, (_, m) => {
+            const a = angle * m / 19;
+            return [pivot + dy * Math.sin(a), hinge + dy * Math.cos(a)];
+          });
+          g.path(arc, C.dim, 1.4);
+        }
+      }
+      if (u < 0.83) {
+        token(g, pivot, hinge, C.ice, 5);
+        token(g, pivot + half * Math.cos(angle) + (base - hinge) * Math.sin(angle),
+          hinge + (base - hinge) * Math.cos(angle) - half * Math.sin(angle), C.sun, 7);
+      }
+      ink(g, 193, 373, "Kesit  ·  " + (sheets * 2 ** count) + " katman", 23, C.ice);
+      ink(g, 480, 37, "Katlama", 21, C.dim);
+      ink(g, 663, 37, "Katman", 21, C.dim);
+      for (let j = 0; j <= 5; j++) {
+        const y = 73 + j * 44;
+        if (j === count) g.rect(417, y - 25, 345, 36, C.tile);
+        const col = j === count ? C.sun : j > count ? C.dim : C.white;
+        ink(g, 480, y, j, 22, col);
+        if (j <= count) ink(g, 663, y, sheets + " × 2" + "⁰¹²³⁴⁵"[j] + " = " + sheets * 2 ** j, 22, col);
+        else dash(g, 612, y - 6, 713, y - 6);
+      }
+      ink(g, 590, 368, "log₂(" + sheets * 2 ** count + " / " + sheets + ") = " + count, 25, C.sun);
     },
     {
       label: "Başlangıçtaki kâğıt sayısı",
       options: ["Bir yaprak", "İki yaprak üst üste"],
       results: [
-        "Bir yaprağı beş kez katladığında kesitte 32 katman vardır.",
-        "İki yaprağı birlikte beş kez katladığında 64 katman vardır. İki başlangıçta da katman sayısı 32 katına çıkar.",
+        "Bir yaprak beş katlamada 32 katman verir. 32 / 1 = 2⁵ olduğu için katlama sayısı log₂(32) = 5’tir.",
+        "İki yaprak beş katlamada 64 katman verir. 64 / 2 = 2⁵ olduğundan yine beş kez katladın. Dördüncü katlamada tam 32 katman vardı.",
       ],
       captions: [
         null,
         [
-          "İki yaprağı birlikte katlayınca kesitte dört katman görülür.",
-          null,
-          "Beş katlamada iki yaprak 64 katmana ulaşır. Başlangıca oranı 64/2 = 32 olduğundan katlama sayısı log₂32 = 5 olur.",
+          "Başlangıçta üst üste iki yaprak var. İkisinin de sağ yarısı birlikte dönüyor. Sarı kenar kapanınca kesitte kaç katman görüyorsun?",
+          "Üçüncü katlamanın sonunda 16 katman var. Tek yaprakla başlayan denemede bu sayıya kaçıncı katlamada ulaşırsın?",
+          "64 katmandan başlayarak ikiye böl. İlk satırda iki yaprak olduğu için 2’ye geldiğinde dur. Tek yaprakla başlayan denemeye göre adım sayısı değişti mi?",
         ],
       ],
     },

@@ -111,8 +111,8 @@
     "motifte-geriye-okuma": {
       options: ["İleri sıra", "Geriye okuma"],
       results: [
-        "Dört eş aralıklı basış re, fa, mi, la sırasını izliyor. Motif re ile açılıp la ile bitiyor.",
-        "Aynı dört tuş la, mi, fa, re sırasıyla yanıyor. Son ses başa geçerken vuruş aralıkları korunuyor.",
+        "İleri sırada re, fa, mi, la geliyor. Ortadaki iki nota fa’dan mi’ye yarım ses iniyor.",
+        "Geriye okumada sıra la, mi, fa, re oluyor. Ortadaki iki nota mi’den fa’ya yarım ses çıkıyor. Dört notanın da yeri tersine döndü.",
       ],
       performances: [
         [
@@ -318,13 +318,13 @@
     ],
     [
       "motifte-geriye-okuma",
-      "Son sesten başlayan motif",
-      "Gidişi oku",
-      "İlk motifte re, fa, mi ve la aynı zaman aralıklarıyla çalınır.",
-      "Sondan başla",
-      "İkinci icrada la ilk sese, re son sese yerleşir.",
-      "Yönleri ayır",
-      "Geriye okuma seslerin sırasını değiştirir. Klavyedeki dört konum yine aynı kümedir.",
+      "İki orta nota ne söylüyor?",
+      "Dört sesi sırala",
+      "Üst satır çellistin notları, alt satır icra sırası. Her nota aynı sütuna mı indi? Re’den sonraki tuşa dikkat et.",
+      "İkinci ve üçüncü vuruş",
+      "Önce fa, ardından mi geliyor. Bu iki tuş komşu. Klavyede fa’dan mi’ye geçince ses yarım ses pesleşiyor.",
+      "Sırayı denetle",
+      "Üstteki her notayı alt satırda kendi sütununda buldun. Geriye okuma koşuluna geçince ortadaki iki çizginin ne yapmasını beklersin?",
     ],
   ];
   const leads = [
@@ -337,7 +337,7 @@
     "Dört mi notasını dinle. Klavyede basılan tuş ile tuşun üzerinde açılan halkayı karşılaştır.",
     "Üstteki ses çiftleri değişirken en alttaki teli izle. Pes ses yerinde kalınca ne duyuluyor?",
     "Dört vuruşluk bir cümlede bir vuruş sessiz geçiyor. Hangi vuruşta hiçbir tuşun yanmadığına bak.",
-    "Dört notayı önce bir yönde sonra öteki yönde izle. Son nota ilk konuma nasıl geliyor?",
+    "Üstteki dört notayı soldan sağa oku. Altta her vuruşta bir nota yerini bulacak. Sadece iki uç yer değiştirseydi ortadaki çizgiler nasıl görünürdü?",
   ];
   const scenes = {};
   const name = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
@@ -522,37 +522,39 @@
         }
       }
     } else {
-      const seq = sc.performances[0],
-        rev = g.choice;
-      seq.forEach((n, i) => {
-        let x = 153 + i * 160,
-          cur = rev ? 3 - i : i;
-        let ev = list[cur];
-        g.circle(x, 147, 30, time >= ev[0] && time < ev[0] + ev[2] ? gold : dim);
-        word(x, 155, name[n[1] % 12], "#132b35", 23);
-      });
-      if (rev)
-        g.path(
-          [
-            [645, 211],
-            [139, 211],
-            [157, 200],
-          ],
-          teal,
-          3,
-        );
-      else
-        g.path(
-          [
-            [139, 211],
-            [645, 211],
-            [627, 200],
-          ],
-          teal,
-          3,
-        );
-      let pos = rev ? 646 - (496 * time) / limit : 149 + (496 * time) / limit;
-      g.circle(pos, 211, 6, gold);
+      // İki satır da soldan sağa okunur. İzler notanın hangi vuruşa taşındığını gösterir.
+      const col = i => 191 + i * 164;
+      const source = sc.performances[0];
+      const colors = [blue, gold, teal, "#f39b98"];
+      word(82, 81, "Defter", light, 22);
+      word(82, 208, "İcra", light, 22);
+      const beat = time / .4;
+      const now = Math.floor(beat);
+      for (let i = 0; i < 4; i++) {
+        const from = g.choice ? 3 - i : i;
+        const x = col(from), dest = col(i), color = colors[from];
+        const u = g.phase(beat - i, 0, .87);
+        const point = v => [x + (dest - x) * v * v * (3 - 2 * v), 101 + 72 * v];
+        if (u) {
+          const pts = Array.from({ length: 43 }, (_, j) => point(u * j / 42));
+          g.path(pts, "#102631", 9);
+          g.path(pts, color, i === now ? 5 : 3);
+          if (u < 1) {
+            g.circle(...point(u), 12, color + "40");
+            g.circle(...point(u), 6, light);
+          }
+        }
+        g.circle(x, 75, 26, color);
+        word(x, 83, name[source[from][1] % 12], "#122530", 22);
+        if (i === now) g.circle(x, 75, 32, null, light, 2);
+        g.circle(dest, 200, 26, u === 1 ? color : "#152e3d", u === 1 ? color : dim, 2);
+        word(dest, 208, u === 1 ? name[list[i][1] % 12] : String(i+1), u === 1 ? "#122530" : light, 22);
+      }
+      const stop = col(0) - 82 + 164 * beat;
+      g.line(col(0)-82, 241, col(3)+82, 241, dim, 2);
+      g.line(col(0)-82, 241, stop, 241, gold, 4);
+      g.circle(stop, 241, 6, light);
+
     }
   }
   function keyboard(g, list, time) {
@@ -604,7 +606,7 @@
   for (const [index, [slug, title, a, aa, b, bb, c, cc]] of notes.entries()) {
     const sc = scores[slug],
       durations = sc.performances.map((list) => Math.max(...list.map((n) => n[0] + n[2])));
-    const limit = Math.max(...durations, slug === "sus-isareti-ve-fraz" ? 1.6 : 0);
+    const limit = Math.max(...durations, slug === "sus-isareti-ve-fraz" || slug === "motifte-geriye-okuma" ? 1.6 : 0);
     scenes[slug] = {
       title,
       lead: leads[index],
@@ -616,13 +618,24 @@
       ],
       draw(g, t) {
         const list = sc.performances[g.choice || 0];
-        g.text(87, 43, sc.options[g.choice || 0], 23, g.colors.paper);
+        if (slug === "motifte-geriye-okuma") {
+          g.text(400, 29, (g.choice ? "Geriye okuma" : "İleri sıra") + "   ·   " +
+            Math.min(4, 1 + Math.floor(t * 4)) + ". vuruş", 21, light, "center");
+        } else g.text(87, 43, sc.options[g.choice || 0], 23, g.colors.paper);
         const time = Math.min(limit - 0.0001, t * limit);
         notation(g, slug, list, time, limit, sc);
         keyboard(g, list, time);
       },
     };
   }
+  scenes["motifte-geriye-okuma"].choices.captions = [
+    null,
+    [
+      "Üst sıranın en sağındaki la, aşağıda en sola gidiyor. İkinci vuruş için gözünü üstteki üçüncü notaya çevir.",
+      "Mi, fa’dan önce çalınıyor. Ortadaki iki çizginin kesiştiği yere bak. İkinci ve üçüncü notaların nasıl yer değiştirdiğini görebiliyor musun?",
+      "Altta la, mi, fa, re var. Her iki satırda da fa’yı bul. Üstte ikinci, altta üçüncü sırada. İki dizinin ortadaki seslerini aşağıdaki uygulamada ayrı ayrı dinleyebilirsin.",
+    ],
+  ];
   scenes["muzik-kurami-ve-akort"] = {
     title: "On iki beşlinin kapanmayan halkası",
     lead: "Her saf beşli frekansı üç bölü ikiyle çarpar. Son noktayı başlangıçla karşılaştır.",

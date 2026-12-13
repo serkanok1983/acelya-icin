@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
-  "predict": "B’den A’ya pay geçtiğinde dört karenin toplam alanı nasıl değişecek?",
+  "predict": "Seçtiğin aktarımda A’nın kazandığı alan B’nin kaybettiği alanı kaç birim aşacak?",
   "transfer": {
     "prompt": "İki kasabada da en büyük fırın ekmeğin yarısını satıyor. Kalan yarıyı birinde tek fırın, ötekinde eşit paylı beş fırın satıyor. Yoğunlaşma endeksleri aynı çıkar mı?",
     "answer": "İlk kasabada iki tane 50’nin karesini topladığında 5.000 bulursun. İkincide 50’nin karesine beş tane 10’un karesini eklersin ve sonuç 3.000 olur. En büyük fırının payı aynı kalsa da küçük payların dağılımı endeksi değiştirir."
@@ -10,74 +10,77 @@ window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Toplam satış değişmediği hâlde bir pazarın yoğunlaşma endeksi neden yükselir?",
-  "hook": "Toplam satış değişmediği hâlde bir pazarın yoğunlaşma endeksi neden yükselir?",
-  "bigIdea": "Herfindahl–Hirschman endeksi yüzde cinsinden pazar paylarının karelerini toplar. Büyük bir paya eklenen bir puan daha büyük kare farkı yarattığı için eşit dağılımdan uzaklaşma endeksi yükseltir.",
+  "tagline": "Bir yayınevi diğerinden satış kazandığında pazarın toplamı değişmiyor. Peki payları temsil eden karelerin toplam alanı nasıl değişiyor?",
+  "hook": "Dört yayınevi yıl boyunca eşit sayıda kitap satıyor. Ertesi yıl B’nin kaybettiği bütün satışları A kazanıyor. Toplam satış aynı kaldıysa pazarın yoğunlaşma endeksi niçin değişsin? Cevap için iki karenin kenarlarına ve alanlarına ayrı ayrı bak.",
+  "bigIdea": "Bir pazar payını karenin kenarı olarak düşün. Herfindahl–Hirschman endeksi (HHI) bu karelerin alanlarını toplar. İki eşit payın birine x puan ekleyip ötekinden x puan çıkarırsan payların toplamı değişmez. Karelerin toplamı ise <strong>2x²</strong> kadar artar. Aktarımı iki katına çıkarınca endeksteki artış dört katına çıkar.",
   "story": [
-    "Dört yayınevi aynı tanımlı pazarda satışların yüzde yirmi beşer payına sahip. B’nin payından A’ya puan aktarıldığında C ile D’nin satışı değişmiyor. Hangi firmanın büyüdüğünü ve payların kareleri toplamının nasıl değiştiğini birlikte izle.",
-    "Endeksin anlamı pazarın tanımına bağlıdır. Aynı yayınevleri tek tür kitap için ölçüldüğünde ve bütün yayıncılık içinde ölçüldüğünde ayrı paylara sahip olabilir. İndeks tek başına fiyat davranışı veya hukuki sonuç saptamaz."
+    "Bir kasabada geçen yıl satılan 100 ders kitabının her yayınevine 25’i düşmüş. Bu yıl on öğrenci B yerine A’nın kitabını alırsa paylar %35, %15, %25 ve %25 olur. Aynı 100 kitap şimdi daha az dengeli dağılmıştır.",
+    "Karşılaştırmanın geçerli olması için iki yılda da aynı pazarı saymak gerekir. Kasabadaki bütün kitapları hesaba katarsan her yayınevinin satış sayısı ve toplam satış değişebilir. Bu durumda endeksteki farkın ne kadarının okurların tercihinden geldiğini nasıl anlarsın?"
   ],
   "core": [
     {
-      "heading": "Pazar payı",
-      "body": "Bir işletmenin satışlarının tanımlanan pazar toplamına oranı. Herfindahl–Hirschman endeksi yüzde cinsinden pazar paylarının karelerini toplar. Büyük bir paya eklenen bir puan daha büyük kare farkı yarattığı için eşit dağılımdan uzaklaşma endeksi yükseltir."
+      "heading": "Satıştan paya",
+      "body": "Toplam 200 kitaptan 50’sini satan bir yayınevinin payı 50 / 200 = %25’tir. Satış sayıları ikiye katlansa bile paylar değişmeyebilir. Endekse bu payları girersin."
     },
     {
-      "heading": "HHI hesabı",
-      "body": "Yüzde cinsinden payların karelerinin toplamı. Payları 35, 15, 25 ve 25 olarak yaz. Toplamları yine yüzdür. Kareleri 1.225 + 225 + 625 + 625 = 2.700 eder. İlk durumda dört kez 625 toplamı 2.500’dür."
+      "heading": "Farkı karelere ayır",
+      "body": "Başta iki kenarın uzunluğu 25. (25 + x)² = 625 + 50x + x² ve (25 − x)² = 625 − 50x + x². İki satırı toplayınca 50x terimleri birbirini götürür. Geriye başlangıçtaki 1.250’ye ek olarak iki tane x² kalır."
     },
     {
-      "heading": "Yüzde puan",
-      "body": "İki yüzde değerinin aritmetik farkını gösteren birim. B’nin payı sıfıra iner. Üç pozitif payla endeks yeniden hesaplanır. Endeksin anlamı pazarın tanımına bağlıdır. Aynı yayınevleri tek tür kitap için ölçüldüğünde ve bütün yayıncılık içinde ölçüldüğünde ayrı paylara sahip olabilir. İndeks tek başına fiyat davranışı veya hukuki sonuç saptamaz."
+      "heading": "Puan mı, yüzde mi?",
+      "body": "%25’ten %35’e çıkan pay 10 yüzde puan artar. Başlangıç payına göre artışı bulmak için 10’u 25’e bölersin. Aynı değişikliği bu kez %40 artış diye anlatırsın. Hesaba hangi sayının girdiğini birimiyle birlikte yaz."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. B’den A’ya geçen yüzde puan ayarını değiştirince “Pazar payı (%)” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "Önce dört eşit payı sabitle. Sonra B’nin payından A’ya aktardığın her puanın endekse etkisini izle. İlk puanla son puan aynı katkıyı mı yapıyor?",
     "experiments": [
       {
-        "title": "B’den A’ya geçen yüzde puan · 0 puan",
-        "predict": "Hiç aktarım yokken dört eşit payın kareleri kaç eder?",
-        "do": "“B’den A’ya geçen yüzde puan” ayarını 0 puan olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "A = 25 / B = 25 / C = 25 / D = 25. Yüzde payların kareleri toplamı (HHI) 2.500.",
-        "explain": "Her firmanın katkısı 625’tir ve dört eşit katkı 2.500 eder."
+        "id": "deney-b-den-a-ya-gecen-yuzde-puan-0-puan",
+        "title": "Başlangıçta dört eşit pay",
+        "predict": "Dört eşit payın her biri endekse kaç puan ekler?",
+        "do": "Aktarımı 0’a getir. Bir karenin alanını hesapla, sonra sonucu dörtle çarp.",
+        "observe": "Her pay %25. Her kare 625 birim yer kaplar. Alanların toplamı 2.500’dür.",
+        "explain": "Dört yayınevi için en dengeli dağılım bu. Herhangi iki eşit pay arasında yapılacak aktarım, kareler toplamını artırır."
       },
       {
-        "title": "B’den A’ya geçen yüzde puan · 10 puan",
-        "predict": "On puan aktarınca iki kare birbirini neden götürmez?",
-        "do": "“B’den A’ya geçen yüzde puan” ayarını 10 puan olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "A = 35 / B = 15 / C = 25 / D = 25. Yüzde payların kareleri toplamı (HHI) 2.700.",
-        "explain": "Kare alma doğrusal değildir. Bir pay büyürken diğerinin eşit miktarda küçülmesi karelerin toplamını korumaz."
+        "id": "deney-b-den-a-ya-gecen-yuzde-puan-10-puan",
+        "title": "İki alanı karşılaştır",
+        "predict": "B’den A’ya 10 puan geçince endeks kaç puan artar?",
+        "do": "Aktarımı 10’a getir. A ve B’nin yeni alanlarını baştaki 625 ile karşılaştır.",
+        "observe": "A’nın alanı 1.225’e çıkar. B’ninki 225’e iner. Endeks 2.700 olur.",
+        "explain": "Kazanç 600, kayıp 400 birim. Aradaki 200 birim, 2 × 10² hesabıyla da bulunur."
       },
       {
-        "title": "B’den A’ya geçen yüzde puan · 25 puan",
-        "predict": "Bütün 25 puan A’ya geçtiğinde hangi firmalar endekse sıfır katkı yapar?",
-        "do": "“B’den A’ya geçen yüzde puan” ayarını 25 puan olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "A = 50 / B = 0 / C = 25 / D = 25. Yüzde payların kareleri toplamı (HHI) 3.750.",
-        "explain": "B’nin payı sıfıra iner. Üç pozitif payla endeks yeniden hesaplanır."
+        "id": "deney-b-den-a-ya-gecen-yuzde-puan-25-puan",
+        "title": "Bütün pay el değiştirirse",
+        "predict": "B’nin bütün payı A’ya geçtiğinde üç yayınevinin toplam katkısı ne olur?",
+        "do": "Aktarımı 25’e getir. Şimdi hangi karenin kaybolduğuna bak.",
+        "observe": "A’nın payı %50’ye ulaşır. C ile D %25’te kalır. HHI 3.750 olur.",
+        "explain": "A tek başına 2.500 puan getirir. C ve D’nin toplam katkısı 1.250’dir. Başta dört yayınevinin birlikte yaptığı katkıyı şimdi tek başına A yapıyor."
       }
     ]
   },
   "wow": [
     {
-      "title": "Yüzde puan",
-      "body": "Hiç aktarım yokken dört eşit payın kareleri kaç eder? Her firmanın katkısı 625’tir ve dört eşit katkı 2.500 eder. Yüzde payların kareleri toplamı (HHI) 2.500."
+      "title": "Büyükten küçüğe aktar",
+      "body": "Başlangıç payları %40 ve %10 olsaydı büyükten küçüğe 10 puan aktarınca ne olurdu? 1.600 + 100 yerine 900 + 400 elde edersin. Bu kez yoğunlaşma 400 puan düşer."
     },
     {
-      "title": "Pazar tanımı",
-      "body": "On puan aktarınca iki kare birbirini neden götürmez? Kare alma doğrusal değildir. Bir pay büyürken diğerinin eşit miktarda küçülmesi karelerin toplamını korumaz. Yüzde payların kareleri toplamı (HHI) 2.700."
+      "title": "Rastgele iki satış",
+      "body": "Satış listesinden rastgele bir kayıt seç, yerine koy ve yeniden seç. Dört eşit payda iki kaydın aynı yayınevine ait olma olasılığı 4 × 0,25² = 0,25’tir. HHI’yi 10.000’e bölmek aynı olasılığı verir."
     },
     {
-      "title": "Yoğunlaşma",
-      "body": "Bütün 25 puan A’ya geçtiğinde hangi firmalar endekse sıfır katkı yapar? B’nin payı sıfıra iner. Üç pozitif payla endeks yeniden hesaplanır. Yüzde payların kareleri toplamı (HHI) 3.750."
+      "title": "Aynı pay, başka birim",
+      "body": "Tek yayınevli bir pazarda yüzdelik ölçekte 100² = 10.000 elde edersin. Payı 0 ile 1 arasında yazarsan sonuç 1 olur. İki rapordaki endeksleri karşılaştırmadan önce hangi ölçeğin kullanıldığına bak."
     }
   ],
   "worked": {
-    "prompt": "On puan B’den A’ya aktarılırsa yeni endeks başlangıçtan kaç puan yüksek olur?",
+    "prompt": "B, pazarın 10 yüzde puanını A’ya bıraktığında HHI’yi dört kareyi yeniden hesaplamadan bulabilir misin?",
     "steps": [
-      "Payları 35, 15, 25 ve 25 olarak yaz. Toplamları yine yüzdür.",
-      "Kareleri 1.225 + 225 + 625 + 625 = 2.700 eder. İlk durumda dört kez 625 toplamı 2.500’dür."
+      "Başlangıç endeksi 4 × 25² = 2.500. C ve D’nin payı aynı kaldığı için değişikliği A ile B üzerinden hesaplamak yeterli.",
+      "A’nın alanı 35² − 25² = 600 artar. B’nin alanı 25² − 15² = 400 azalır. Net değişim 600 − 400 = 200 puandır."
     ],
-    "result": "Endeks 200 puan yükselir. Satış toplamı sabit kalırken yoğunlaşma değişmiştir."
+    "result": "2.500 + 200 = 2.700. Başlangıçta aktarıma katılan iki pay eşit olduğu için kısa yoldan 2 × 10² = 200 artış da bulabilirsin."
   },
   "misconceptions": [
     {

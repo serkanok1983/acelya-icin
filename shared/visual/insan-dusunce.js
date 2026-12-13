@@ -668,52 +668,100 @@
   };
   add(
     "helenistik-felsefe",
-    "Ufukta bir yelken",
-    "Geminin ne zaman varacağına ilişkin iki haber var. Limandan gerçekten ne görebiliyorsun?",
+    "Yelkeni gördün. Gemiyi tanıdın mı?",
+    "Liman defterine göre beklediğin geminin gövdesinde yan yana iki halka var. Ufukta beliren yelkeni izle. Kayıttaki işareti seçersen hangi soruya bir yanıt bulmuş olursun?",
     [
-      ["Görünüş", "Ufukta bir yelken belirir. Bu, gözlemcinin o anda görebildiği izdir."],
-      ["Yargı", "Yelkenin beklenen gemiye ait olduğu ve bugün varacağı daha ileri iddialardır."],
       [
-        "Askıya al",
-        "Birbiriyle çatışan haberleri tartarken yeterli ayırt edici iz gelene kadar varış konusunda hükmü erteleyebilirsin.",
+        "Görüneni tarif et",
+        "Önce yalnızca görebildiğini söyle. “Bir yelken görünüyor” cümlesinden “Bizim gemimiz geliyor” sonucuna geçerken neyi varsaydın?",
+      ],
+      [
+        "Kayda bak",
+        "Sis gövdeyi örtüyor. Bir işaret seçememen, orada hiçbir işaret bulunmadığını gösterir mi?",
+      ],
+      [
+        "İki iddiayı ayır",
+        "Yelken hâlâ açıkta. Beklediğin geminin kimliği ve bugün yanaşıp yanaşmayacağı konusunda hangi ek bilgilere ihtiyacın var?",
       ],
     ],
     (g, t) => {
-      wave(g, t);
-      ship(g, 254 + 164 * t, 231);
-      if (g.choice) {
-        const x = 254 + 164 * t;
-        for (let j = 0; j < 2; j++) g.circle(x - 12 + j * 22, 238, 4 + 3 * t, null, ivory, 2);
-        label(g, 400, 97, "Kayıt işareti   ○ ○");
+      const c = g.ctx, x = 99 + 203 * t;
+      const y = 202 + 41 * t + 3 * Math.sin(5 * Math.PI * t);
+      const scale = 0.48 + 1.22 * t;
+      const clear = g.choice ? g.phase(t, 0.32, 0.63) : 0;
+      const sun = "#ffce91", ink = "#443830";
+      const rings = (cx, cy, r, line, hue) => {
+        for (const sign of [-1, 1]) g.circle(cx + sign * 1.31 * r, cy, r, null, hue, line);
+      };
+      const sky = c.createLinearGradient(0, 63, 0, 239);
+      sky.addColorStop(0, "#224459");
+      sky.addColorStop(0.75, "#e5946a");
+      sky.addColorStop(1, "#736451");
+      g.rect(40, 63, 445, 258, sky);
+      g.circle(362, 136, 30, sun);
+      g.path([[41, 184], [92, 149], [165, 173], [211, 150], [311, 191], [41, 202]], null, 0, "#664d51", true);
+      g.rect(40, 186, 445, 135, "#154455");
+      for (let k = 0; k < 18; k++) {
+        const w = 18 + k * 2.4 + 8 * Math.sin(13 * t + k * 2);
+        const a = 363 + 15 * Math.cos(16 * t + 3 * k);
+        g.line(a - w / 2, 190 + k * 7, a + w / 2, 190 + k * 7, "#ba946b", 2);
       }
-      g.line(620, 110, 620, 267, ivory, 3);
-      g.path(
-        [
-          [621, 110],
-          [679, 125],
-          [621, 141],
-        ],
-        null,
-        0,
-        clay,
-        true,
-      );
-      cap(g, "Görünen yelken  •  beklenen geminin kimliği?");
+      g.rect(421, 217, 64, 16, clay);
+      for (const k of [428, 474]) g.line(k, 234, k, 285, "#9a7456", 7);
+      g.line(442, 105, 442, 217, ivory, 4);
+      g.path([[444, 105], [482, 117], [444, 130]], null, 0, "#b6533a", true);
+      c.save();
+      c.translate(x, y);
+      c.scale(scale, scale);
+      ship(g, 0, 0);
+      g.path([[4, -60], [35, -6], [4, -6]], null, 0, "#f3c28f", true);
+      g.line(-42, -2, 44, -2, ink, 3);
+      if (g.choice) rings(0, 10, 5, 2.1, "#fdf1cb");
+      c.restore();
+      // Sis geminin gövdesini örter. Görülmeyen bir işaretin yokluğu varsayılmaz.
+      if (clear < 1) {
+        const mist = c.createLinearGradient(0, y - 32 * scale, 0, y + 31 * scale);
+        mist.addColorStop(0, "#92a9ab00");
+        mist.addColorStop(0.43, "#8aa5ac");
+        mist.addColorStop(0.83, "#618391");
+        mist.addColorStop(1, "#61839100");
+        c.save();
+        c.globalAlpha = 1 - clear;
+        g.rect(40, y - 32 * scale, 378, 63 * scale, mist);
+        c.restore();
+      }
+      for (let j = 0; j < 3; j++) {
+        const line = Array.from({ length: 89 }, (_, n) =>
+          [43 + 5 * n, 286 + 12 * j + 3 * Math.sin(n * 0.47 - t * 16 + j * 2)]);
+        g.path(line, j ? "#548291" : "#7db1ba", 2);
+      }
+      g.rect(499, 63, 261, 258, ivory);
+      g.text(629, 101, "Liman kaydı", 22, ink, "center");
+      rings(629, 140, 17, 5, ink);
+      g.line(520, 181, 739, 181, "#a68f72", 2);
+      g.text(629, 217, "Görünen işaret", 22, ink, "center");
+      if (clear > 0.94) {
+        const a = g.phase(t, 0.62, 0.83);
+        rings(x + a * (629 - x), y + 10 * scale + a * (269 - y - 10 * scale), 8 + 9 * a, 4, "#14565c");
+      } else g.text(629, 280, "?", 36, ink, "center");
+      cap(g, t < 0.32 ? "Bir yelken var. Kimin gemisi?" : clear < 0.94 ?
+        "İşaret seçilemiyor. Gemiyi tanıyabilir misin?" :
+        "İşaret uyuyor. Peki gemi bugün yanaşır mı?");
     },
   );
   scenes["helenistik-felsefe"].choices = {
-    label: "Gövde üzerindeki ayırt edici iz",
+    label: "Gemide görebildiğin ayrıntı",
     options: ["Yalnız yelken", "Kayıttaki çift halka"],
     results: [
-      "Yalnızca yelken görülünce beklenen geminin kimliği açık kalır.",
-      "Kayıtla eşleşen işaret geminin kimliği için ek kanıttır. Aynı işareti başka gemilerin taşıyıp taşımadığı da önemlidir.",
+      "Sis gövdeyi örttü. İşaretin yokluğuna da varlığına da karar veremiyorsun. Bir yelken görmek geminin kimliğini belirlemeye yetmedi.",
+      "Gövde işareti kayıtla eşleşti. Bu, geminin kimliğini destekliyor. Aynı işaret başka bir gemide de olabilir. Bugün yanaşacağını ise buradan çıkaramazsın.",
     ],
     captions: [
       null,
       [
-        "Kayıtta beklenen geminin gövdesinde iki halka bulunduğu yazılı.",
-        "Gemi yaklaştıkça bordadaki iki halka görünür hâle gelir.",
-        "Kayıtla eşleşen işaret geminin kimliği için ek kanıttır. Aynı işareti başka gemilerin taşıyıp taşımadığı da önemlidir.",
+        "Liman kaydında çift halka çizili. Ufukta gördüğün yelken, bu işareti taşıyan gemiye mi ait?",
+        "Sis dağılırken gövdeye bak. Bir önceki koşulda veremediğin hangi kararı şimdi yeniden düşünebilirsin?",
+        "Gemideki çift halka ile kaydı karşılaştır. Hangi gemi olduğu konusunda yeni bir ipucun var. Bu ipucu rıhtımın bugün açık olup olmadığını söylüyor mu?",
       ],
     ],
   };
