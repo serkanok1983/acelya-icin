@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["robotik-ve-kinematik"] = {
     "Açılardan uç noktaya gitmek tek satırlık bir hesap; geri dönmek ise iki, bir ya da hiç çözümü olan bir bulmaca. Jacobian bu iki yönü birbirine bağlar ve kolun nerede çaresiz kaldığını söyler.",
   hook:
     "Elini masadaki bardağa uzattığında beynin omuz ve dirsek açılarını hiç hesaplamadan seçer. Robota aynı işi yaptırmak için ise şu soruyu çözmek gerekir: ucun (1,20; 0,60) m'ye gitmesi için eklemler kaç dereceye dönmeli? Cevap çoğu zaman iki tanedir, bazen hiç yoktur. Kol tam gerilmeye yaklaşırken ucu tabana doğru çekmek için eklemlerin giderek daha hızlı dönmesi gerekir; gerildiği anda hiçbir sonlu hız yetmez.",
+  predict: "Hedef uzaklaştıkça seçtiğin dirsek hangi yönde ilerler, diğer çözüme uzaklığı nasıl değişir?",
+  transfer: {
+    prompt: "Düzlemde dönebilen iki parçalı bir robot kolun parçaları 60 ve 40 cm. Hedef tabandan yalnızca 10 cm uzakta. Eklemler serbestçe dönse de kolun ucu hedefe niçin değemez?",
+    answer: "İki parça zıt yönlerde uzandığında kol olabildiğince katlanır. Bu konumda bile uç tabandan 60 − 40 = 20 cm uzaktadır. Erişilebilir alanın ortasında yarıçapı 20 cm olan bir boşluk kalır."
+  },
   bigIdea:
     "Bir robot kolunda <strong>ileri kinematik</strong> (açılardan konuma) her zaman tek bir cevap verir; <strong>ters kinematik</strong> (konumdan açılara) ise birden çok ya da hiç cevap verebilir. İkisini birbirine bağlayan <strong>Jacobian</strong>'ın determinantı det J = L₁L₂ sin θ₂ sıfıra yaklaştıkça kol bazı yönlerde hareket edemez hâle gelir.",
   story: [

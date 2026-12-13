@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["buyumeye-katki"] = {
   "minutes": 25,
   "tagline": "Bir atölye yüzde on büyürken iki atölyenin toplam üretimi neden yalnız yüzde dört artar?",
   "hook": "Bir atölye yüzde on büyürken iki atölyenin toplam üretimi neden yalnız yüzde dört artar?",
+  "predict": "İki atölyenin toplam üretimi yüz parçayı aşacak mı, altında mı kalacak?",
+  "transfer": {
+    "prompt": "Bir matbaa ayda 900 dergi ve 100 kitap basıyor. Dergi adedi sabitken kitap adedi iki katına çıkıyor. Toplam baskı adedi yüzde kaç artar?",
+    "answer": "Başlangıçta kitapların payı yüzde 10’dur. Kitap sayısındaki yüzde 100 artış toplam üretime 10 yüzde puan katkı yapar. Basılan yayın sayısının 1.000’den 1.100’e çıkması da aynı sonucu verir."
+  },
   "bigIdea": "Bir grubun katkısı, başlangıçtaki toplam içindeki payı ile kendi değişim oranının çarpımıdır. Karşılaştırılabilir fiziksel birimler kullanıldığında katkılar toplam büyüme oranını verir.",
   "story": [
     "İki atölye aynı tür parçadan başlangıçta 60 ve 40 adet üretir. İkinci atölyenin üretimi yüzde beş azalırken birincinin değişimini sen seçersin. Böylece toplam değişimi hem parça sayısından hem başlangıç payıyla ağırlıklandırılmış oranlardan okuyabilirsin.",

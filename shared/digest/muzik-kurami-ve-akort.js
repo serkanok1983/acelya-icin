@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
+  "predict": "On ikinci adım bittiğinde işaret başlangıç çizgisinin tam üstünde olacak mı?",
+  "transfer": {
+    "prompt": "Bir çalgıda 220 Hz’den 330 Hz’e çıkınca duyduğun aralığı 440 Hz’den başlatmak istiyorsun. Yine 110 Hz eklemek aynı aralığı verir mi?",
+    "answer": "İlk iki frekansın oranı 330/220 = 3/2’dir. Aynı aralığı korumak için 440’ı bu oranla çarpar ve 660 Hz’e çıkarsın. Yalnızca 110 Hz eklediğinde elde ettiğin 550 Hz başlangıcın 5/4 katıdır."
+  },
   slug: "muzik-kurami-ve-akort",
   title: "Müzik Kuramı ve Akort: Oranlar, Komalar, Perdeler",
   field: "Sanat ve Müzik",

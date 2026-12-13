@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["legato-ve-staccato"] = {
+  "predict": "Re tuşu bırakıldıktan sonra mi başlayana kadar ne kadar sessizlik kalacak?",
+  "transfer": {
+    "prompt": "Metronom dakikada 120 vuruş veriyor. Her vuruşta bir nota çalıp sesi 0,15 saniye sonra kesiyorsun. Notalar arasındaki boşluğu kısaltırken aynı tempoyu nasıl korursun?",
+    "answer": "İki başlangıç arasında yarım saniye, ses bittikten sonra da 0,35 saniye boşluk vardır. Sesi 0,4 saniye sürdürürsen boşluk 0,1 saniyeye iner. Başlangıçları metronomla eş tuttuğun sürece tempo korunur."
+  },
   "slug": "legato-ve-staccato",
   "title": "Legato ve staccato arasında",
   "field": "Sanat ve Müzik",

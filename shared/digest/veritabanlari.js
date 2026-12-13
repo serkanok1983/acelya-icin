@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["veritabanlari"] = {
+  "predict": "Ekin’in kitap kodu hangi ada bağlanır, aynı kitabı kim ödünç alır?",
+  "transfer": {
+    "prompt": "Bir yayınevinin kitap tablosunda her kitabın tek satırı var. Çevirmen tablosuyla birleştirdiğinde bir kitap iki kez görünüyor. Bu her zaman yanlışlıkla yinelenmiş bir kayıt mıdır?",
+    "answer": "Kitapla iki ayrı çevirmen ilişkilendirilmişse her eşleşme sonuçta bir satır oluşturur. Kitap sayısını bulmak için sonuç satırları yerine farklı kitap kimliklerini sayabilirsin. Böylece aynı adlı iki ayrı kitap da birbirine karışmaz."
+  },
   slug: "veritabanlari",
   title: "Veritabanları: Soruyu Sor, Yolu Bilme",
   field: "Bilgisayar Bilimi",

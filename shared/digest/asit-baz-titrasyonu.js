@@ -7,9 +7,14 @@ window.ACELYA_DIGEST["asit-baz-titrasyonu"] = {
   minutes: 40,
   tagline:
     "Büretten damla damla baz ekle, eğriyi kendin kaydet, eşdeğerliği türevin tepesinden ölç. Her noktadaki pH tek bir denklemin tam çözümü; ders kitabı formülleri yanında durur ve nerede yanıldıkları görünür.",
-  hook: "Erlendeki asidin üstüne baz damlatıyorsun. Yirmi mililitre boyunca pH 1.00'den 1.95'e sürünüyor; sonra 0.2 mL, yani dört damla, onu 3.70'ten 10.30'a fırlatıyor. Bir de şu var: 0.001 M HF'de yarı yolda pH, kuralın dediği gibi pKₐ = 3.19 olmalıydı. Sayfa 3.73 diyor. Hangisi yanılıyor?",
+  hook: "Bir asit çözeltisine aynı bazdan eşit hacimde damlalar ekliyorsun. İlk damlalarda pH pek değişmiyor. Sonra yalnızca birkaç damlada göstergenin rengi değişiyor. Bu keskin dönüşü önceden nasıl fark edebilirsin?",
+  predict: "Onuncu damladan sonra kapta kaç baz eşdeğeri kalmasını bekliyorsun?",
+  transfer: {
+    prompt: "İki kapta aynı miktarda tek protonlu kuvvetli asit var. Birine saf su ekleniyor. Aynı derişimdeki bazla eşdeğerliğe ulaşmak için hangi kaba daha çok baz gerekir?",
+    answer: "İki kaba da eşit hacimde baz gerekir. Su eklediğin kapta asit derişimi düşer ama nötrleşecek asidin mol sayısı aynı kalır. Eğriler farklı pH değerlerinden başlayıp aynı baz hacminde eşdeğerliğe ulaşabilir."
+  },
   bigIdea:
-    "Titrasyon bir mol sayımıdır: eşdeğerlik hacmi yalnız stokiyometriye bağlıdır, ama eğrinin biçimi, eşdeğerlikteki pH ve ders kitabı kısayollarının ne kadar tuttuğu, her damlada çözülen tek bir yük denkliğinden çıkar.",
+    "Her damlanın nötrleyebileceği asit miktarını bir birim say. Eklenen bazın tam olarak başlangıçtaki asidi nötrleyebildiği ana <strong>eşdeğerlik noktası</strong> denir. O noktaya ulaşmak için gereken hacmi miktar hesabı verir. Oradaki pH ise asidin ve bazın türüne de bağlıdır.",
   story: [
     "Titrasyon sözcüğü kimyadan önce kuyumculuktan gelir. 16. yüzyıl Fransızcasında <em>tiltre</em> (bugünkü <em>titre</em>), bir sikkedeki ya da takıdaki altın veya gümüşün oranını, yani ayarını anlatırdı. 1791'de François Descroizilles, dereceli bir silindire benzeyen ilk büreti yaptı. Joseph Louis Gay-Lussac yan kollu, daha kullanışlı bir sürüm geliştirdi ve 1824 tarihli bir makalesinde 'büret' ile 'pipet' sözcüklerini ilk kez kullandı; 1828'de de <em>titrer</em> fiilini 'bir örnekteki madde derişimini belirlemek' anlamında kullanan ilk kişi oldu. Karl Friedrich Mohr büreti bugünkü sade biçimine yaklaştırdı ve 1855'te konunun ilk ders kitabını yazdı. Fikir o günden beri değişmedi: derişimi bilinen bir çözeltiyi, bilinmeyenle tam tepkimeye girene kadar damla damla ekle; harcanan hacim aradığın mol sayısını söyler.",
     "Peki asit nedir? 1884'te Uppsala'da genç Svante Arrhenius, tuzların suda çözününce, elektrik akımı olmasa bile, yüklü parçacıklara, yani iyonlara ayrıldığını savunan bir doktora tezi sundu. Hocaları etkilenmedi: tez düşük bir derece olan dördüncü sınıfla değerlendirildi, savunmadan sonra üçüncü sınıfa yükseltildi. Arrhenius tezi Avrupa'daki fizikokimyacılara gönderdi; Wilhelm Ostwald ve Jacobus van 't Hoff çok daha heyecanlandı. Bu fikirden doğan tanım bugün hâlâ ilk öğrenilen asit-baz tanımıdır: asit suda <strong>H⁺</strong>, baz <strong>OH⁻</strong> iyonu verir; nötrleşme bu ikisinin buluşup su olmasıdır. İyon fikri 1903'te ona Nobel Kimya Ödülü'nü getirdi; İsveç'in ilk Nobel ödülüydü.",

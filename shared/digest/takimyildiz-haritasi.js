@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["takimyildiz-haritasi"] = {
   slug: "takimyildiz-haritasi",
+  predict: "Bakış açısı değişince yıldızların birbirlerine göre yatay konumları nasıl değişir?",
+  transfer: {
+    prompt: "Kuzey yarımkürede bir yolculukta kuzey gök kutbunun ufuktan yüksekliği 34 dereceden 41 dereceye çıktı. Yalnız bu gözlemden doğuya mı batıya mı gittiğini çıkarabilir misin?",
+    answer: "Kuzey gök kutbunun yüksekliği bulunduğun yerin enlemini verir. Yedi derece daha kuzeye ulaştığını söyleyebilirsin. Aynı enlemdeki farklı boylamlarda kutup aynı yükseklikte göründüğü için doğu ve batı yönündeki hareketini bu ölçümden bulamazsın."
+  },
   title: "Takımyıldız Haritası: Gökyüzünün Adres Defteri",
   field: "Yer ve Uzay",
   level: "Lise–Lisans",

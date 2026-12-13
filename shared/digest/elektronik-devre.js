@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
     "Anahtar çevrildiği an devre yeni dengesine sıçrayamaz; τ ölçeğinde üstel olarak ya da salınarak varır. Leyden şişesinden defibrilatöre, 555 zamanlayıcısından osiloskoba aynı birkaç denklem.",
   hook:
     "Yüz mikrofaradlık boş bir kondansatörü 10 voltluk bir pille doldur: pil 10 milijul verir, kondansatörde yalnızca 5 milijul kalır. Direnci on kat büyüt ya da on kat küçült; dolum on kat yavaşlar ya da hızlanır, ama kayıp hep tam yarıdır. Eksik yarı nereye gidiyor ve neden direnç ne olursa olsun tam yarı?",
+  predict: "Aynı süre sonunda levhalardaki gerilim son değerinin yaklaşık yüzde kaçına ulaşır?",
+  transfer: {
+    prompt: "Bir zamanlayıcıda başlangıçta boş bir kondansatör direnç üzerinden doluyor. Gerilim kaynağı aynı kalırken direnci iki katına, kapasiteyi yarıya indirirsen kaynak geriliminin yarısına kaç kat sürede ulaşılır?",
+    answer: "Direnç ile kapasitenin çarpımı olan zaman sabiti değişmez. Dolayısıyla gerilimin yarıya ulaşması da eskisi kadar sürer. Aynı anda kondansatörde biriken yük ise kapasite yarıya indiğinden eskisinin yarısıdır."
+  },
   bigIdea:
     "Kondansatörün gerilimi ve bobinin akımı sıçrayamadığı için her anahtarlama bir <strong>geçici rejim</strong> doğurur: birinci mertebe devre yeni dengesine tek bir zaman sabitiyle (<em>τ = RC</em> ya da <em>τ = L/R</em>) üstel olarak varır, ikinci mertebe RLC ise sönüm oranı <em>ζ</em>'ya göre salınarak ya da salınmadan yerleşir.",
   story: [

@@ -196,7 +196,13 @@
       ink(g, 588, 163, F(4200 / (2 + n), 0), 39, C.sky);
       ink(g, 588, 229, "Eşdeğer gelir", 22, C.dim);
       ink(g, 588, 279, F(4200 / (1.5 + weight * n), 0), 39, C.ice);
-      note(g, "Hane geliri sabit", n + " yeni üye");
+      // Her üyenin paylaşım hesabına ne kadar eklendiğini aynı cetvelde göster.
+      [1, 0.5, weight, weight].forEach((v,i) => {
+        const x = 467 + 95 * [0, 1, 1.5, 1.5 + weight][i];
+        const f = i < 2 ? 1 : part(t, (i-2) * 0.45, (i-1) * 0.45);
+        g.rect(x, 299, (95 * v - 2) * f, 13, i < 2 ? C.sky : C.ice);
+      });
+      note(g, "Hane geliri sabit", F(1.5 + n * weight) + " tüketim birimi");
     },
     {
       label: "Sofraya katılan iki kişinin yaşı",
@@ -218,7 +224,7 @@
   add(
     "laspeyres-ve-paasche",
     "Aynı iki fiyat, farklı iki sepet",
-    "Hangi fiyat dönemini seçtiğini sepetin içinden oku. Miktarları sabitlemeden iki dönem arasında fiyat değişimi ölçülemez.",
+    "Bir ürün pahalanınca ondan daha az alabilirsin. Fiyat artışını geçen yıl aldığın miktarlarla ölçersen ne bulursun? Peki ya bu yılın sepetiyle?",
     [
       [
         "Eski sepet",
@@ -348,7 +354,7 @@
   add(
     "dis-ticaret-hadleri",
     "Bir sandığın alım gücü",
-    "Aynı ihracat miktarının ithalat karşılığını baz dönemdeki karşılığıyla karşılaştır. İki fiyat etiketi birbirinden farklı hızlarda değişiyor.",
+    "Bir sandık mal satıp geliriyle yurt dışından ürün alıyorsun. İki fiyat da artarsa sandığın satın alma gücü nasıl değişir?",
     [
       [
         "Ortak başlangıç",

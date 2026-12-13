@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["levha-tektonigi"] = {
+  "predict": "Sırtın iki yanında aynı yaşta olan şeritlerin genişlikleri ve konumları nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir okyanus sırtının batısında ve doğusunda aynı yaşta iki kaya buldun. Batıdaki sırta 90 km, doğudaki 60 km uzakta. Bu fark hangi hız karşılaştırmasını destekler?",
+    "answer": "Kayalar aynı sırt ekseninde oluştuysa ve uzaklıklar yayılma doğrultusunda ölçüldüyse batıdaki kaya aynı sürede 1,5 kat yol almış demektir. Bu oran ortalama uzaklaşma hızlarını karşılaştırır. Bugünkü hızlar farklı olabilir."
+  },
   slug: "levha-tektonigi",
   title: "Levha Tektoniği: Okyanus Tabanının Kayıt Bandı",
   field: "Yer ve Çevre Bilimleri",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ortak-hatanin-farka-etkisi"] = {
+  "predict": "Cetvel kaymasından sonra iki ucun arasındaki fark kaç birim olacak?",
+  "transfer": {
+    "prompt": "Bir termometre sabah ve akşam sıcaklığını gerçekte olduğundan 2 derece yüksek gösteriyor. İki ölçümün farkında ve aritmetik ortalamasında bu hata nasıl görünür?",
+    "answer": "Akşam değerinden sabah değerini çıkarırken iki eşit hata birbirini götürür. Ortalamayı hesaplarken iki ölçüme eklenen toplam 4 dereceyi ikiye bölersin. Bu nedenle hesaplanan ortalama gerçek ortalamadan 2 derece yüksek kalır."
+  },
   "slug": "ortak-hatanin-farka-etkisi",
   "title": "Ortak Hata Fark Ölçümünü Nasıl Etkiler?",
   "field": "Fizik",

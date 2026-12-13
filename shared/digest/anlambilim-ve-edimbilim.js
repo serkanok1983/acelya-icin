@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["anlambilim-ve-edimbilim"] = {
     "“Bazı öğrenciler geçti” hepsinin geçmediğini söyler mi, yoksa yalnız ima mı eder? Anlamın katmanlarını sezgiyle değil, iptal ve olumsuzlama sınamalarıyla, küçük dünyalarda durum sayarak ayırmayı öğren.",
   hook:
     "Arkadaşın “Bazı öğrenciler sınavı geçti” dediğinde hepsinin geçmediğini anlarsın. Ama hemen ardından “hatta hepsi geçti” diye eklese, yalan söylemiş olmaz; yalnız seni şaşırtmış olur. Oysa “ama hiçbiri geçmedi” dese, kendi sözünü çiğner. Aynı cümleden çıkan iki bilgiden biri silinebiliyor, öteki silinemiyor. Neden?",
+  predict: "Çizelgedeki mühürlere bakınca tek bir hemşirenin bütün hastaları ziyaret ettiğini söyleyebilecek misin?",
+  transfer: {
+    prompt: "“Kutulardan birkaçını açtım” diyen biri, “Hatta hepsini açtım” diye ekliyor. İlk cümlede sezdiğin hangi anlamı geri alıyor?",
+    answer: "İlk cümle, bazı kutuların kapalı kaldığını düşündürebilir. Devamı bu sezdirimi geri alır. Hepsini açmış biri birkaçını da açmış olduğundan iki cümle mantıksal olarak birbiriyle bağdaşır."
+  },
   bigIdea:
     "Bir söz birden çok katmanda bilgi taşır: doğruluk koşullarından gelen <strong>gerektirme</strong> iptal edilemez, bağlamdan çıkarılan <strong>sezdirim</strong> iptal edilebilir, <strong>önvarsayım</strong> ise olumsuzlamadan sağ çıkar; bu katmanları birbirinden ayıran, konuşucu yargılarına uygulanan sınamalardır.",
   story: [

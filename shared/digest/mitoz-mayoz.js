@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mitoz-mayoz"] = {
+  "predict": "Bölünmenin bu aşaması bittiğinde her kutupta kaç farklı renk kalır?",
+  "transfer": {
+    "prompt": "Üç homolog kromozom çifti olan bir hücrede DNA bir kez kopyalandı. Mayozun ilk bölünmesi bittiğinde oluşan her hücrede kaç kromozom ve kaç kromatit sayarsın?",
+    "answer": "Homolog çiftlerin üyeleri ayrı hücrelere geçtiği için her hücrede üç kromozom kalır. Kardeş kromatitler hâlâ birlikte durur. Bu nedenle her kromozom iki kromatit taşır ve toplam altı kromatit sayarsın."
+  },
   slug: "mitoz-mayoz",
   title: "Mitoz ve Mayoz: Kopyalamak ve Karıştırmak",
   field: "Biyoloji",

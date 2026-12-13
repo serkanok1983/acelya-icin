@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["okyanus-ve-gelgitler"] = {
+  "predict": "Merkezdeki ivmeyi çıkardığında iki kıyıda kalan oklar hangi yönlere bakar?",
+  "transfer": {
+    "prompt": "Bir kıyı kasabasında iki gelgit bileşeni aynı anda en yüksek düzeyine ulaşıyor. Genlikleri 70 ve 30 cm. Bir süre sonra biri tepedeyken öteki çukurda olursa su düzeyi nasıl değişir?",
+    "answer": "Bileşenler aynı yöndeyken ortalama düzeyin 100 cm üstüne çıkılır. Büyük bileşen tepedeyken küçük bileşen çukura gelirse katkılar ters işaretli olur ve su düzeyi ortalamanın 40 cm üstünde kalır."
+  },
   slug: "okyanus-ve-gelgitler",
   title: "Okyanus ve Gelgitler: Çekim Farkından Tsunamiye",
   field: "Yer ve Çevre Bilimleri",

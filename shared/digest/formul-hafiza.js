@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["formul-hafiza"] = {
   slug: "formul-hafiza",
+  predict: "Açacağın karttaki bağıntı hangi niceliği verir, daire alanıyla eşleşir mi?",
+  transfer: {
+    prompt: "Bir kartta yalnızca “yol = sürat × …” yazısı kalmış. Eksik sözcüğü birimlerden bulabilir misin? Bu eşitliği sürat değişirken nasıl kullanırsın?",
+    answer: "Metreyi saniye başına metreye böldüğünde saniye kalır. Eksik büyüklük süredir. Sürat değişiyorsa toplam yolu bulmak için sürenin tamamına ait ortalama sürati kullanabilir ya da her bölümde alınan yolu ayrı hesaplayıp toplayabilirsin."
+  },
   title: "Formül Hafıza: On Altı Kart, Sekiz Yasa",
   field: "Oyun",
   level: "Lise–Lisans",

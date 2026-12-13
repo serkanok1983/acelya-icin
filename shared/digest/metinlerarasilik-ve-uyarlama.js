@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
+  "predict": "Saatin ne zaman durduğunu öğrenmek için kimin sözüne veya hangi kayda güveneceksin?",
+  "transfer": {
+    "prompt": "Bir öyküde anlatıcı “Mektubu okumaya cesaret edemedi” diyor. Filmde kahraman zarfı çekmeceye bırakıyor ve kamera kapalı çekmecede kalıyor. İzleyici hangi bilgiyi artık kendisi tamamlar?",
+    "answer": "Öyküde anlatıcı, davranışın nedenini doğrudan korkuya bağlıyor. Filmde zarfın kaldırıldığını görürüz, ertelemenin nedenini ise oyuncunun ifadesinden ve önceki sahnelerden çıkarmamız gerekir. Aynı hareket ilgisizlik ya da tereddüt olarak da okunabilir."
+  },
   "slug": "metinlerarasilik-ve-uyarlama",
   "title": "Metinlerarasılık ve Uyarlama",
   "field": "Dil ve Edebiyat",

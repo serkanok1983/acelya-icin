@@ -8,9 +8,14 @@ window.ACELYA_DIGEST["anatomi-ve-fizyoloji"] = {
   tagline:
     "Kolun bir kaldıraç, göğsün bir şırınga, gözün bir mercek düzeneği olduğunu hesapla gör: biseps neden yükün yedi katını çeker, sığ soluk neden boşa gider, yaş neden kitabı uzaklaştırır?",
   hook:
-    "Dirseğin dik açıdayken elinde 4 kiloluk bir top tutuyorsun. Bisepsin o anda yaklaşık 470 newtonla çekiyor: topla ön kolun toplam ağırlığının yedi katından fazla. Doğa neden bu kadar \"kötü\" bir kaldıraç seçmiş? Cevap aynı hesabın öbür yüzünde: kas bir santimetre kısalınca elin neredeyse on santimetre yol alıyor.",
+    "Dirseğini bükerken kasın biraz kısalır, elin geniş bir yay çizer. Soluk alırken de göğsünün altında bir kas kısalır. Bu kez hareket eden bir kemiğin yerine içeri giren havayı fark edersin. Kasın hareketi hava akışına nasıl dönüşür?",
+  predict: "Soluk alırken kubbe ne kadar alçalır, akciğer sınırları nerede en çok genişler?",
+  transfer: {
+    prompt: "Kolunu dirsekten bükerken bileğin geniş bir yay çiziyor. Aynı anda kasın ön kola tutunduğu nokta nasıl çok daha az yol alabilir?",
+    answer: "İki nokta dirsek çevresinde aynı açı kadar döner. Bir yayın uzunluğu, dönme açısı sabitken eksene uzaklıkla orantılıdır. Bileğin dirsekten daha uzakta olması, kasın küçük bir hareketiyle elin geniş bir yol almasını sağlar."
+  },
   bigIdea:
-    "Beden fizik yasalarını aşmaz, onlarla takas yapar: kaslar kuvvetten verip <strong>hız ve hareket açıklığı</strong> kazanır, akciğer basıncı değil <strong>hacmi</strong> değiştirerek hava çeker, göz ise kırıcı gücünü <strong>diyoptri</strong> diliyle ayarlayarak görüntüyü ağ tabakaya düşürür.",
+    "Ön kolda kasın küçük bir hareketi elin daha uzun bir yol almasını sağlar. Soluk alırken <strong>diyafram</strong> kasılır ve göğüs boşluğu genişler. Akciğerlerdeki basıncın düşmesiyle hava içeri girer. Gözde ise merceğin biçimi değişir ve farklı uzaklıklardaki cisimlerin görüntüsü ağ tabakaya odaklanır.",
   story: [
     "Giovanni Alfonso Borelli 31 Aralık 1679'da Roma'da öldüğünde büyük kitabı henüz basılmamıştı. <em>De Motu Animalium</em> (Hayvanların Hareketi Üzerine) birinci cildi birkaç ay sonra, 1680'de; akciğerleri ve kalbi ele alan ikinci cildi 1681'de çıktı. Borelli yürümeyi, koşmayı, yüzmeyi, sıçramayı ve uçmayı mekaniğin diliyle çözümledi ve bugün hâlâ şaşırtan bir sonuca vardı: kas düzeneğinin kaldıraçları kuvveti değil hareketi büyütür; bu yüzden kaslar karşılarındaki dirençten çok daha büyük kuvvetler üretmek zorundadır. Bu yüzden sık sık <strong>biyomekaniğin babası</strong> diye anılır; Amerikan Biyomekanik Derneği'nin en yüksek araştırma ödülü onun adını taşır.",
     "Kasın kendisi ise uzun süre bir kara kutu olarak kaldı. Archibald Vivian Hill, kasta ısı üretimiyle ilgili buluşu için 1922 Nobel Fizyoloji veya Tıp Ödülü'nü, kasta oksijen tüketimi ile laktik asit arasındaki bağı gösteren Otto Meyerhof ile paylaştı. 1938'de, kasılması sürekli uyarılarak (tetanik) korunan kaslar üzerindeki dikkatli deneylerden yola çıkarak bugün adıyla anılan kuvvet–hız bağıntısını yayımladı: kas ne kadar hızlı kısalırsa o kadar az kuvvet üretir. Sayfadaki Hill eğrisi bu denklemin boyutsuz biçimidir.",

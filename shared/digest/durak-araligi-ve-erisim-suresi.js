@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
   "minutes": 25,
   "tagline": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.",
   "hook": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun.",
+  "predict": "Eve en yakın durağa yürümek ortalama kaç dakika sürer?",
+  "transfer": {
+    "prompt": "Bir tramvay hattında durak aralığı 400 metreden 800 metreye çıkıyor. Durakların tam ortasındaki bir okulun kapısı yeni düzenlemede durak önüne gelmiş. Öğrencilerin yürüyüşü uzar mı?",
+    "answer": "Okuldan çıkanların en yakın durağa uzaklığı 200 metreden sıfıra iner. Durak aralığının dörtte biri kuralı, yol boyunca eşit dağılmış yolcuların ortalamasını verir. Tek bir kapıdan çıkan kalabalık için kapının konumu belirleyicidir."
+  },
   "bigIdea": "Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir. Araçtaki duruş kaybı ise sabit hat uzunluğu için durak aralığına ters orantılıdır.",
   "story": [
     "Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun. Yaya en yakın durağa dakikada 75 metre yürür. Altı kilometrelik araç yolculuğunda her duruş, hızlanma ve yavaşlama dahil 24 saniye ekler. En sık durak düzeninde yolcunun hangi zaman bileşeni büyük olur?",

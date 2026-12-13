@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kombinatorik-ve-sayma"] = {
+  "predict": "Son kişi de eklendiğinde çizimde toplam kaç farklı bağ sayarsın?",
+  "transfer": {
+    "prompt": "Bir kitap kulübünde sekiz kişiden ikisi bir metni okuyacak. Önce ikisini eş görevli seçiyorsun, sonra birinin anlatıcı, diğerinin eleştirmen olmasını istiyorsun. Kaç farklı seçim yapabilirsin?",
+    "answer": "Sekiz kişiden 28 farklı ikili seçebilirsin. Her ikilide görevleri iki biçimde dağıtabildiğin için 56 düzen elde edersin. İki kişinin yer değiştirmesi ancak görevler farklıysa yeni bir düzen yaratır."
+  },
   slug: "kombinatorik-ve-sayma",
   title: "Kombinatorik: Listelemeden Saymanın Sanatı",
   field: "Matematik",

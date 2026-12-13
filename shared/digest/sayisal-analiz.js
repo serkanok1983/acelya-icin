@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["sayisal-analiz"] = {
     "Bilgisayar 0,1 + 0,2'yi 0,3 bulmaz; ama hatasının ne kadar olacağını önceden söyleyebilir. Kök bulmadan integrale, yaklaşık hesabın hatasını ölçen ve evcilleştiren matematik.",
   hook:
     "Tarayıcına 0.1 + 0.2 yazarsan 0.30000000000000004 cevabını alırsın. Bir hata mı? Hayır: dünyadaki hemen her bilgisayarın uyduğu bir sözleşmenin, tam olarak öngörülen sonucu. Asıl soru şu: her işlemde biraz yanılan bir makine nasıl olur da bir uzay aracının yörüngesini güvenle hesaplar? Cevap, hatanın ne kadar olacağını işlem yapılmadan önce bilmekte.",
+  predict: "İlk bölmede kök 1,5’in sağında mı kalacak, solunda mı?",
+  transfer: {
+    prompt: "Bir hesap makinesi bütün ara sonuçları üç anlamlı basamağa yuvarlıyor. 1.000’e önce 1 ekleyip sonra 1.000 çıkarınca neden sonuç sıfır olabilir?",
+    answer: "1.001 sayısı üç anlamlı basamakta 1.000’e yuvarlanır. Eklediğin birim bu sırada kaybolduğu için son çıkarma sıfır verir. Önce iki büyük sayının farkını alıp ardından 1 eklersen bu kez doğru sonuca ulaşırsın."
+  },
   bigIdea:
     "Sayısal analiz yanlışsız hesap yapmayı değil, <strong>hatayı ölçmeyi ve sınırlamayı</strong> öğretir: her yöntemin bir yakınsama mertebesi, her makinenin bir yuvarlama birimi vardır ve iyi algoritma bu ikisini dengeleyendir.",
   story: [

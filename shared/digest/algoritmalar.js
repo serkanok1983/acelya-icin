@@ -8,7 +8,12 @@ window.ACELYA_DIGEST["algoritmalar"] = {
   tagline:
     "Aynı 32 sayıyı bir yöntem 496, bir başkası 123 karşılaştırmayla sıralar. Bu laboratuvar saniye ölçmez, işlem sayar ve her sayacın yanına kuramın o girdi için söylediği değeri koyar.",
   hook:
-    "Aynı 32 sayıyı iki ayrı yöntemle sırala. Birinde 496 karşılaştırma sayarken ötekinde çok daha azını görebilirsin. Bir karşılaştırma iki sayının hangi sırada duracağını söylüyorsa yöntemlerden biri bu bilgiyi nasıl daha iyi kullanıyor?",
+    "Kartlar karışıkken aradığın sayıyı bulmak için hepsini tek tek açman gerekebilir. Küçükten büyüğe sıralı olduklarını biliyorsan bir kartı açarak başka kartları da eleyebilirsin. Bu avantaj için başta kartları sıralamaya değer mi?",
+  predict: "Hedefe varana kadar hangi kartları sırayla açman gerekir?",
+  transfer: {
+    prompt: "Alfabetik bir kitaplıkta en sondaki kitap yanlışlıkla en başa konmuş. Kitapları yalnız yan yana duran ikilileri değiştirerek düzelteceksin. 40 kitap için en az kaç değiş tokuş gerekir?",
+    answer: "İlk kitap, diğer 39 kitabın her birinin önünde duruyor. Bir komşu değişimi onu yalnız bir sıra ileri taşıyabilir. Kitabı sağa doğru 39 kez kaydırmak hem gerekli hem yeterlidir."
+  },
   bigIdea:
     "Bir algoritmanın kalitesi tek bir girdideki hızı değil, girdi büyüdükçe <strong>işlem sayısının nasıl büyüdüğüdür</strong>: log n, n, n log n, n² ve 2ⁿ arasındaki fark, bilgisayarın hızından çok daha önemlidir.",
   story: [

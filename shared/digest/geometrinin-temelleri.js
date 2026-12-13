@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["geometrinin-temelleri"] = {
   slug: "geometrinin-temelleri",
+  predict: "Üçgeni öteki uca taşıdığında dikdörtgen kaç birim kareyi örtecek?",
+  transfer: {
+    prompt: "Bir duvar resmini büyütürken her uzunluğu üç katına çıkarıyorsun. Çerçeve şeridini ve boyayı da üçer kat almak yeterli olur mu?",
+    answer: "Çevre üç katına çıktığından şerit için bu oran uygundur. Alan ise hem en hem boy üçe katlandığı için dokuz katına çıkar. Aynı kalınlıkta bir kat boya sürmek için dokuz kat boya gerekir."
+  },
   title: "Geometrinin Temelleri: Beş Kabulden Hacme",
   field: "Matematik",
   level: "Lise",

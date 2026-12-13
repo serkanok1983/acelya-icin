@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hipotez-testi-ve-guven-araligi"] = {
   slug: "hipotez-testi-ve-guven-araligi",
+  predict: "On aralıktan kaç tanesi sarı ortalama çizgisine ulaşır?",
+  transfer: {
+    prompt: "Bir araştırmacı birbirinden bağımsız 20 varsayımı ayrı ayrı yüzde 5 düzeyinde sınıyor. Hepsinin sıfır hipotezi doğruysa en az bir yanlış alarm olasılığı yine yüzde 5 midir?",
+    answer: "Her sınamada yanlış alarm vermeme olasılığı 0,95 ise yirmisinde birden alarm vermeme olasılığı 0,95’in yirminci kuvvetidir. Bu yaklaşık 0,36 eder. En az bir yanlış alarm olasılığı böylece yaklaşık yüzde 64’e çıkar."
+  },
   title: "Hipotez Testi ve Güven Aralığı: Belirsizliği Ölçmek",
   field: "Matematik",
   level: "Lisans",

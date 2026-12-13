@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
+  predict: "Altı sözcük üst üste dizildiğinde en yüksek sütunu kaç sözcük paylaşacak?",
+  transfer: {
+    prompt: "Bir romanın bütün sözcüklerini kâğıtlara yazıp bir torbada karıştırdın. Sözcükleri rastgele sırayla çekip yeni bir metin kurarsan sıra ile sıklık arasındaki eğri ne kadar değişir?",
+    answer: "Her sözcük torbadan yine aynı sayıda çıkar. Sıklığa göre sıralama ve eğri korunur. Oysa sözcüklerin komşulukları ve cümlelerin anlamı bozulur. Bu eğri tek başına bir metnin anlamlı olduğunu gösteremez.",
+  },
   slug: "zipf-yasasi-ve-dil-istatistigi",
   title: "Zipf Yasası: Sözcüklerin Sıklığı, Sırası ve Maymunun Metni",
   field: "Dil ve Edebiyat",

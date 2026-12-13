@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
   "slug": "tarihi-adres-ve-sokak-adi",
+  "predict": "Değirmen Sokağı’ndaki dükkânı Pınar Sokağı’nda aramak için nasıl bir kayıt gerekir?",
+  "transfer": {
+    "prompt": "Bir fotoğrafta “Çınar Sokak 12” tabelalı evin yanında bir çeşme görüyorsun. Bugün aynı numaranın yanında çeşme yok. Evin yıkıldığına karar vermeden önce hangi izleri ararsın?",
+    "answer": "Eski numaralarla yenilerini eşleyen bir kayıt ve dönem haritalarındaki parsel sınırlarını ara. Çeşmenin taşınması ya da kapı numarasının değişmesi de farkı açıklayabilir. Fotoğraftaki adresi özgün hâliyle sakla ki eşlemeyi yeniden denetleyebilesin."
+  },
   "title": "Tarihsel Adreste Değişen Sokak Adları",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
   "hook": "İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
-  "bigIdea": "Eski kaydı aynen saklamak eşleme işleminin geri izlenmesini sağlar. “Han yanı” tek başına hangi cephe veya parselin kastedildiğini belirlemez. Karar aynı mahalle için iki sokak adını doğrudan ilişkilendirir. Kapıların da aynı numarada kaldığı söylenmiyor.",
+  "bigIdea": "Aynı kapı numarası farklı tarihlerde farklı yapıları gösterebilir. Tarihî bir adresi bugünkü haritayla eşleştirirken sokak adının ve numarasının nasıl değiştiğini araştır. Eşlemeni sınayabilmek için belgedeki özgün adresi de sakla.",
   "story": [
     "Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. Sokak adları değişebilir, kapı numaraları yenilenebilir ve aynı ad birden fazla mahallede bulunabilir. Yalnız ada dayanan bir eşleme dükkânı haritada ansızın başka yere taşınmış gibi gösterebilir.",
     "“Çam Mahallesi / Değirmen Sokağı 6 / Kemer Han yanı” ““Çam Mahallesi'ndeki Değirmen Sokağı bundan böyle Pınar Sokağıdır.”” Dükkânın parseli için dönem haritası, komşu yapılar veya numarataj cetveli gerekir. Sokak eşleşmesiyle tekil yapının eşleşmesi farklı çözünürlüktedir. Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır."

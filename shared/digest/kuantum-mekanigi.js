@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kuantum-mekanigi"] = {
+  "predict": "Ölçümler biriktikçe kuyunun ortası mı yoksa yan bölgeleri mi yoğunlaşır?",
+  "transfer": {
+    "prompt": "Aynı çift yarıkta elektronların momentumunu iki katına çıkarıp ekranı da yarıklardan iki kat uzağa taşıyorsun. Merkeze yakın saçakların arasını cetvelle ölçsen ne bulursun?",
+    "answer": "Momentum iki katına çıktığı için de Broglie dalga boyu yarıya iner. Uzak alan ve küçük açı yaklaşımında saçak aralığı, dalga boyuyla ekran uzaklığının çarpımıyla orantılıdır. İki değişim birbirini dengeler."
+  },
   slug: "kuantum-mekanigi",
   title: "Kuantum Çift Yarık: Tek Elektron, İki Yol",
   field: "Fizik",

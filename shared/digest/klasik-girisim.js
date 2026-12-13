@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["klasik-girisim"] = {
+  "predict": "Yarıkların bu aralığında ekrandaki aydınlık saçakların arası nasıl değişir?",
+  "transfer": {
+    "prompt": "Aynı tondaki sesi eş fazda veren iki hoparlöre eşit uzaklıktasın. Birinin ses dalgası yarım dönem gecikirse bulunduğun yerde ne duyarsın?",
+    "answer": "Dalgaların biri tepedeyken öteki çukura ulaşır. İki ses eşit genlikle geliyorsa ideal durumda birbirini söndürür. Odadaki yansımalar ve genlik farkları yüzünden gerçekte bir miktar ses duyabilirsin."
+  },
   slug: "klasik-girisim",
   title: "Young'ın Çift Yarığı: Işığı Cetvelle Ölçmek",
   field: "Fizik",

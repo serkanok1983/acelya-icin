@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
+  "predict": "Sergiden çıkmaya çalışan biri eserin yerinden nasıl etkilenecek?",
+  "transfer": {
+    "prompt": "Bir okulda sessiz kalmak yıllardır “iyi öğrenci” olmanın ölçüsü sayılıyor. Nietzsche’nin soykütük yaklaşımıyla bu ölçüyü araştırmaya hangi soruyla başlardın?",
+    "answer": "Sessizliğin hangi koşullarda erdem sayılmaya başladığını ve bu değerlendirmenin kimlerin işine yaradığını sorabilirsin. Eski ödül kayıtlarıyla öğrenci anlatılarını karşılaştırmak, bu ölçünün zaman içinde nasıl yerleştiğini gösterebilir."
+  },
   "slug": "on-dokuzuncu-yuzyil-felsefesi",
   "title": "19. Yüzyıl: Schopenhauer, Kierkegaard, Nietzsche ve Mill",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Arzu, kişisel bağlılık, değerlerin soykütüğü ve zarar ilkesi aynı kararı nasıl farklı okur? Dört düşünürün sorularını karşılaştır.",
-  "hook": "Bir topluluk, alışılmadık bir hayat seçimini yasaklamayı düşünüyor. Bu seçimin kime zarar verdiği, nasıl değer kazandığı ve onu seçmenin kişiye ne ifade ettiği farklı sorular.",
-  "bigIdea": "19. yüzyılda iyi yaşamın ölçütü, kişinin seçimi ve toplumsal yaptırım farklı düşünürlerde farklı açıklamalara dayanır.",
+  "hook": "Kulüp bir sergi açıyor. İki ziyaretçi tablonun kaldırılmasını istiyor. Biri resimden hoşlanmamış, diğeri tablonun çıkışı kapattığını söylüyor. Bu iki itirazı aynı ölçütle mi tartardın?",
+  "bigIdea": "Bir tercihi değerlendirirken Schopenhauer bizi yönelten arzuyu, Kierkegaard kişinin seçimine nasıl bağlandığını, Nietzsche yargılarımıza yön veren değerlerin nasıl doğduğunu sorar. Mill’in <strong>zarar ilkesi</strong> ise başkasının seçimine hangi gerekçeyle müdahale edebileceğimizi tartışmaya açar.",
   "story": [
     "Schopenhauer İsteme ve Tasarım Olarak Dünya’da (ilk baskı 1818 sonunda çıktı, başlık yılı 1819), dünyayı tasarım olarak bilme ile doymak bilmeyen istemeyi birlikte inceler. Kierkegaard Korku ve Titreme’de (1843) Johannes de silentio takma adıyla eylem, bağlılık ve paylaşılabilir gerekçe arasındaki gerilimi sahneler.",
     "Nietzsche Ahlakın Soykütüğü’nde (1887) bazı ahlaki kavramların hangi koşullarda oluşup işlediğini araştırdı. Mill Hürriyet Üzerine’de (1859) toplumun başkalarına zarar vermeyi önleme gerekçesiyle zor kullanmasını tartıştı. Faydacılık’ta ise sonuçlar ve iyi oluş üzerinden başka bir değerlendirme yürüttü."

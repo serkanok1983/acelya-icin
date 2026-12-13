@@ -8,6 +8,11 @@ window.ACELYA_DIGEST["bagisiklik-ve-mikrobiyoloji"] = {
   tagline:
     "Bir bakteri kültürünün ikilenme süresini veriden ölç, bağışıklık belleğini kapatıp ne kaybettiğini gör, sürü bağışıklığı eşiğini hesapla ve direncin bir şişede nasıl seçildiğini izle.",
   hook: "1840–1846 yıllarında Viyana Genel Hastanesi’nin hekim ve tıp öğrencilerinin çalıştığı kliniğinde bin doğumdan yaklaşık 98’i annenin ölümüyle sonuçlanıyordu; ebelerin kliniğinde 36’sı. Kadınlar iki kliniğe gün aşırı yerleştiriliyordu. 1847’de el yıkama şart oldu; 1848’de iki klinik de binde 13 dolayına indi. Fark neydi ve neden bu kadar az kişi ikna oldu?",
+  predict: "İlk tepe geçtikten sonra hücre grubunun büyüklüğü zamanla nasıl değişir?",
+  transfer: {
+    prompt: "Bir çizimde iki bağışıklık yanıtından ikincisi daha erken başlıyor. Bu farkı bağışıklık belleğine bağlamak için iki karşılaşma hakkında neyi bilmek istersin?",
+    answer: "Önce savunma sisteminin her iki karşılaşmada da tanıdığı ortak bir hedef olup olmadığını sorarım. Bellek hücreleri belirli özellikleri tanır. İki yanıtın zamanlaması tek başına bu özgüllüğü göstermez."
+  },
   bigIdea:
     "Hastalıkların önemli bir kısmını gözle görülmeyen canlılar yapar; beden onlara önce hemen ve genel, sonra yavaş ama özgül ve hatırlayan bir savunmayla karşılık verir; aşı bu hatırlamayı hastalık olmadan kurar, antibiyotik ise yalnız bakteriye vurur ve kullanıldıkça dirençli bakterileri seçer.",
   story: [

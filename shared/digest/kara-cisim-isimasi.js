@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
   slug: "kara-cisim-isimasi",
+  predict: "Seçtiğin sıcaklıkta eğrinin tepesi renk kuşağının hangi bölümüne denk gelir?",
+  transfer: {
+    prompt: "İki yıldızın yüzeylerini kara cisim gibi düşün. Biri ötekinin iki katı mutlak sıcaklıkta ama yarısı kadar yarıçapa sahip. Hangisi toplamda daha fazla güç yayar?",
+    answer: "Sıcak yıldızın birim yüzeyden yaydığı güç 16 katına çıkar. Yarıçap yarıya indiğinde yüzey alanı dörtte bire düşer. Bu iki etkiyi çarptığında sıcak yıldızın toplamda dört kat güç yaydığını bulursun."
+  },
   title: "Kara Cisim Işıması: Kuantumun Doğduğu Eğri",
   field: "Fizik",
   level: "Lise–Lisans",

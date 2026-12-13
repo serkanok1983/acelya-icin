@@ -25,35 +25,67 @@
   add(
     "anatomi-ve-fizyoloji",
     "Soluk alırken hacim nereden gelir?",
-    "Diyaframın aşağı hareketini akciğer kesitindeki genişlemeyle birlikte izle.",
+    "Akciğerlerin altındaki kırmızı kubbe diyaframı gösteriyor. Bir soluk boyunca kubbenin tepesini izle. En aşağı indiği anda hava hangi yönde hareket ediyor?",
     [
       [
         "Kubbenin yerini bul",
-        "Gevşek diyafram göğüs boşluğuna doğru kubbeleşir. Mavi sınırlar akciğerleri şematik olarak gösterir.",
+        "Gevşek diyafram göğüs boşluğuna doğru kubbeleşir. Soluk alırken kasılır ve alçalır. Sağdaki çizgi kubbenin tepesinin hareketini kaydediyor.",
       ],
       [
-        "Hacmi aç",
-        "Diyafram kasılıp alçalırken göğüs boşluğunun hacmi artar. Basınç farkı havayı içeri yöneltir.",
+        "Hava akışını izle",
+        "Göğüs boşluğu genişleyince akciğerler de genişler. İçlerindeki basınç dışarıdaki hava basıncının biraz altına düşer ve hava içeri girer. Basınçlar eşitlenince akış durur.",
       ],
       [
-        "Çıkışı izle",
-        "Diyafram gevşerken kubbe yeniden yükselir. Sakin soluk vermede akciğerlerin elastik geri çekilmesi de önem taşır.",
+        "İnişin izini karşılaştır",
+        "Sakin soluk verirken diyafram gevşer, akciğerler esneklikleri sayesinde küçülür ve hava dışarı çıkar. Sağdaki izin en alt noktasını diğer denemeyle karşılaştır.",
       ],
     ],
     (p, t) => {
-      const k = ((1 - Math.cos(tau * t)) / 2) * (p.choice ? 0.35 : 1);
+      const descent = (u) => ((1 - Math.cos(tau * u)) / 2) * (p.choice ? 0.35 : 1);
+      const k = descent(t);
+      const dome = (x) => 310 + 10 * k - (1 - k) * 57 * Math.cos((Math.PI * (x - 365)) / 354);
+      // Genişleyen akciğerlerin tabanı diyafram eğrisini izler.
       for (const s of [-1, 1]) {
-        const x = 400 + s * 72;
-        p.ellipse(x, 183 + 13 * k, 44 + 7 * k, 86 + 17 * k, water, sky, 3, s * 0.17);
-        p.line(400, 117, x, 152, sky, 9);
-        for (const j of [-1, 0, 1]) p.line(x, 152, x + j * 25, 194 + k * 19, sky, 3);
+        const X = (x) => 365 + s * x * (1 + 0.1 * k);
+        const outline = seq(41).map((i) => {
+          const a = Math.PI * i / 40;
+          const x = X(82 + 61 * Math.cos(a) - 14 * Math.sin(a));
+          return [x, dome(x) - 12 - (187 + 44 * k) * Math.sin(a)];
+        });
+        const base = seq(21).map((i) => {
+          const x = X(21 + 122 * i / 20);
+          return [x, dome(x) - 12];
+        });
+        p.path([...outline, ...base], sky, 3, water);
+        p.line(365, 120, X(72), 163, sky, 11);
+        for (const j of [-1, 0, 1]) {
+          const x = 72 + 32 * j;
+          const y = 205 + k * 35;
+          p.line(X(72), 163, X(x), y, sky, 5);
+          for (const branch of [-1, 1]) {
+            const xx = X(x + branch * 11);
+            p.line(X(x), y, xx, y + 24, sky, 3);
+            p.dot(xx, y + 24, 5 + 2 * k, sea);
+          }
+        }
       }
-      p.line(400, 60, 400, 117, sky, 11);
-      const d = (x) => 290 + 29 * k - (1 - k) * 39 * Math.sin((Math.PI * (x - 237)) / 326);
-      p.trace((x) => [x, d(x)], 237, 563, red, 8);
-      p.dash(250, 288, 550, 288, dim);
-      p.arrow(459, t < 0.5 ? 60 : 105, 459, t < 0.5 ? 106 : 60, sun);
-      p.text(400, 355, t < 0.5 ? "Soluk alma • diyafram alçalır" : "Soluk verme • diyafram yükselir", 21);
+      p.line(365, 43, 365, 120, sky, 20);
+      p.line(365, 43, 365, 120, deep, 12);
+      p.trace((x) => [x, dome(x)], 188, 542, red, 8);
+      p.dot(365, dome(365), 7, white);
+      const flow = Math.sin(tau * t) * (p.choice ? 0.35 : 1);
+      p.text(123, 137, "Hava akışı", 21, sun);
+      p.arrow(123, 206 - 42 * flow, 123, 206 + 42 * flow, sun, 5);
+      if (Math.abs(flow) > 0.01)
+        for (let i = 0; i < 3; i++) p.dot(365, 49 + ((76 * k + 23 * i) % 69), 4, sun);
+      p.text(664, 115, "Kubbenin izi", 20, red);
+      p.dash(573, 159, 756, 159, faint);
+      p.dash(573, 250, 756, 250, dim);
+      const trace = (u) => [573 + 183 * u, 159 + 91 * descent(u)];
+      p.trace(trace, 0, t, red, 4);
+      p.dot(...trace(t), 6, white);
+      p.text(664, 279, "Zaman →", 18, faint);
+      p.text(365, 362, t < 0.5 ? "Soluk alma · diyafram alçalır" : "Soluk verme · diyafram yükselir", 21);
     },
     {
       label: "Diyaframın hareket genliği",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
   "minutes": 35,
   "tagline": "Bir melodiyi başka tondan çalınca onu nasıl tanırız? Aynı gözleme deneysel, işlevsel, Gestalt ve bilişsel sorular sorarak psikoloji ekollerinin nerede ayrıldığını gör.",
   "hook": "Öğle arasında yan masadan tanıdık bir ezgi geliyor. Tek tek notaları adlandıramıyorsun ve ezginin tonu değişmiş. Yine de onu tanıyorsun. Psikolog tam olarak neyi açıklamaya çalışır?",
+  "predict": "Değişimden sonra ilk iki nota arasında kaç yarım seslik uzaklık kalacak?",
+  "transfer": {
+    "prompt": "Bir ekranda eşit aralıklı sekiz nokta görüyorsun. Noktaları ikişer ikişer yaklaştırınca dört çift seçmeye başlıyorsun. Gestalt yaklaşımına göre bu değişimi nasıl sınarsın?",
+    "answer": "Noktaların sayısını, rengini ve büyüklüğünü koruyup yalnız aralarındaki uzaklıkları değiştir. Yakın noktaların birlikte algılandığı varsayımı doğruysa aralıklar belirginleştikçe daha çok izleyici aynı çiftleri bildirecektir. Böylece algılanan grupları noktalar arasındaki ilişkiye bağlayabilirsin."
+  },
   "bigIdea": "Ekoller, aynı gözlem için farklı açıklama birimleri ve farklı sınama yolları seçebilir.",
   "story": [
     "Psikoloji, ölçüm araçları ve araştırma kurumları ortaya çıkmadan önce de felsefenin ve fizyolojinin sorularıyla gelişiyordu. Wilhelm Wundt’un 1879’da Leipzig’de kurduğu laboratuvar, deneysel psikolojinin kurumsallaşmasında bir dönüm noktası oldu. Wundt kontrollü koşullarda deneyimi incelerken, Edward Titchener daha sonra deneyimin yapısına odaklanan ayrı bir program kurdu.",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
+  "predict": "Kurulumdan önce hangi ekip kaç gün beklemek zorunda kalacak?",
+  "transfer": {
+    "prompt": "Bir sergi için afiş baskısı dört, salon hazırlığı altı gün sürüyor. İkisi aynı anda başlıyor. Her iki iş bittikten sonra kurulum bir gün alıyor. Baskıyı bir güne indirmek açılışı öne çeker mi?",
+    "answer": "Salon altıncı günün sonunda hazır olacağı için kurulum yine yedinci gün biter. Baskı kolunun başlangıçta iki günlük boşluğu vardı. Baskıyı hızlandırmak yalnızca bu boşluğu büyütür."
+  },
   "slug": "kritik-yol-ve-bolluk",
   "title": "Proje Ağında Kritik Yol ve Bolluk",
   "field": "Mühendislik",

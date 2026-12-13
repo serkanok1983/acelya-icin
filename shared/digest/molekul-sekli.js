@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["molekul-sekli"] = {
+  "predict": "Merkezdeki atomdan çıkan iki bağ arasındaki yay kaç derecede durur?",
+  "transfer": {
+    "prompt": "Bir modelde merkez atomun çevresinde dört elektron bölgesi var. Üçünde bağlı atom, birinde ortaklanmamış elektron çifti bulunuyor. Modelin fotoğrafında yalnızca atomlar görünürse hangi biçimi beklersin?",
+    "answer": "Dört bölge yaklaşık bir dört yüzlünün köşelerine yönelir. Bir köşede bağlı atom bulunmadığı için görünür üç komşu atom bir üçgen oluşturur. Merkez atom bu üçgenin düzlemi dışında kalır ve üçgen piramit biçimi ortaya çıkar."
+  },
   slug: "molekul-sekli",
   title: "Molekül Şekli: Elektron Çiftlerinin Yer Kavgası",
   field: "Kimya",

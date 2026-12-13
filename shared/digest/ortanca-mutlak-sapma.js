@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ortanca-mutlak-sapma"] = {
+  "predict": "En uzun parçayı değiştirdiğinde ortadaki mutlak sapma da değişecek mi?",
+  "transfer": {
+    "prompt": "Beş teslimat 8, 9, 10, 11 ve 12 dakika sürdü. Bütün teslimatlara beşer dakika eklense ortanca ile ortanca mutlak sapma nasıl değişir?",
+    "answer": "Ortanca 10 dakikadan 15 dakikaya çıkar. Her süre kendi ortancasıyla aynı miktarda kaydığı için mutlak uzaklıklar hâlâ 2, 1, 0, 1 ve 2 dakikadır. Bu uzaklıkların ortancası yine 1 dakikadır."
+  },
   "slug": "ortanca-mutlak-sapma",
   "title": "Ortanca Mutlak Sapma",
   "field": "Matematik",

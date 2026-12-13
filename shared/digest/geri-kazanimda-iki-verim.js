@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   "slug": "geri-kazanimda-iki-verim",
+  "predict": "Ayırma hattından kaç balya çıkar, başlangıç kütlesinin yüzde kaçı geri kazanılır?",
+  "transfer": {
+    "prompt": "Bir tesiste ambalajların yüzde 80’i toplanıyor, toplananların yüzde 75’i geri kazanılıyor. İkinci aşama kusursuz olsa bile tüm ambalajların yüzde 90’ına ulaşabilir misin?",
+    "answer": "Yüz ambalajın 80’i tesise girer ve bunların 60’ı geri kazanılır. İkinci aşamadaki bütün kayıplar giderilirse en çok 80 ambalaja ulaşılır. Yüzde 90 hedefi için ilk aşamanın da değişmesi gerekir."
+  },
   "title": "Geri Kazanımda Toplama ve Ayırma",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

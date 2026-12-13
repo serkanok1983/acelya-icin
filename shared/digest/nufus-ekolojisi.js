@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["nufus-ekolojisi"] = {
+  "predict": "Boş halkalar azaldıkça eşit sürelerde eklenen birey sayısı nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir adada taşıma kapasitesi 100 birey. Sürekli lojistik büyüme modelinde nüfus 20 iken mi, 80 iken mi birim zamanda daha çok birey eklenir?",
+    "answer": "Aynı büyüme katsayısıyla iki durumda da artış hızı eşittir. İlkinde 20 × 0,8, ikincisinde 80 × 0,2 çarpımı belirleyicidir. Küçük nüfusun birey başına daha hızlı büyümesi, birey sayısındaki farkı dengeler."
+  },
   slug: "nufus-ekolojisi",
   title: "Nüfus Ekolojisi: Büyüme, Kaos ve Yaş Yapısı",
   field: "Biyoloji",

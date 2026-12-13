@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
   "slug": "sonlu-evren-duzeltmesi",
+  "predict": "Seçtiğin kadar çekmece açıldığında örneklemeden doğan belirsizlik tamamen kaybolacak mı?",
+  "transfer": {
+    "prompt": "İki kütüphaneden rastgele ellişer farklı kitap seçiyorsun. Bir kütüphanede 60, ötekinde 6.000 kitap var. Sayfa sayılarının yayılımı aynıysa hangi örneklem kendi kütüphanesinin ortalamasını daha hassas tahmin eder?",
+    "answer": "Küçük kütüphanede yalnızca on kitap dışarıda kalır. Örnekleme oranı büyüdükçe yerine koymadan seçimdeki belirsizlik azalır. Sonlu evren düzeltmesi bu yüzden küçük kütüphanede daha belirgin bir fark yaratır."
+  },
   "title": "Sonlu Evren Düzeltmesi",
   "field": "Matematik",
   "level": "Lisans",

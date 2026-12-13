@@ -103,7 +103,8 @@
       g.line(315, 181, 714, 181, C.dim, 2);
       g.line(x, 123, x, 245, C.sun, 3);
       ink(g, x, 101, "√2", 25, C.sun);
-      const scale = [370, 1640, 9200, 47000][i],
+      // Her yeni mercekte büyütmeyi kademeli artır. Aynı kesri yeni ölçekte izle.
+      const scale = [370, 1640, 9200, 47000][i] * L(0.24, 1, part(t * 4 - i, 0, 0.94)),
         end = x + err * scale;
       arrow(g, x, 191, end, 191, C.ice, 4);
       token(g, end, 181, C.ice, 8);
@@ -179,7 +180,7 @@
     book,
     "cokyuzlu-euler-bagintisi",
     "Prizmanın kemiklerini say",
-    "Camdan bir prizmayı döndür. Önce iki ayrı tabanda köşeleri bul, sonra onları birleştiren kenarları ve yüzleri izle.",
+    "Camdan bir prizmayı döndür. Önce iki ayrı tabanda köşeleri bul, sonra tabanları birleştiren ayrıtları ve yan yüzleri izle.",
     [
       [
         "İki halka kur",

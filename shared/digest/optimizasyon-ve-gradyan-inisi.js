@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["optimizasyon-ve-gradyan-inisi"] = {
+  "predict": "Boncuk ikinci adımda ilk konumuyla aynı yamaçta mı kalacak?",
+  "transfer": {
+    "prompt": "Bir algoritma x² değerini küçültmek için her adımda x’ten türevin tamamını çıkarıyor. Başlangıç değeri 3 ise ilk iki adım seni sıfıra yaklaştırır mı?",
+    "answer": "Türev 2x olduğundan ilk adımda 3’ten 6 çıkar ve −3’e gidersin. İkinci adımda 3’e dönersin. Türevin yarısını çıkarsaydın bu özel örnekte tek adımda sıfıra ulaşırdın."
+  },
   slug: "optimizasyon-ve-gradyan-inisi",
   title: "Optimizasyon ve Gradyan İnişi: Vadiden Aşağı Akıllı Adımlar",
   field: "Matematik",

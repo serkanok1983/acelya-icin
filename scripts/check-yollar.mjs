@@ -205,7 +205,7 @@ if (process.argv.includes("--browser")) {
         const { top, bottom } = term.getBoundingClientRect();
         return top >= 0 && bottom <= innerHeight && term.nextElementSibling.textContent.length > 0;
       }), `${width}: eşleşen terim görünümde ve tanımı hemen ardından okunur`);
-      await page.getByRole("button", { name: "Dersin atölyesine git" }).press("Enter");
+      await page.getByRole("button", { name: "Uygulamaya git" }).press("Enter");
       ok(await page.evaluate(() => Boolean(document.activeElement.closest(".app-workshop-target"))),
         `${width}: sözlük maddesinden tek adımda dersin atölyesine erişilir`);
       await page.getByRole("link", { name: "Ana sayfaya dön" }).click();
@@ -321,20 +321,32 @@ if (process.argv.includes("--browser")) {
       }), ["rgb(128, 242, 221)", "rgb(18, 53, 52)"], `${width}: Büyük Fikir gece renkleri`);
       const ratio = await contrast(idea);
       ok(ratio >= 4.5, `${width}: Büyük Fikir kontrastı ${ratio.toFixed(2)}:1`);
-      const digestButton = page.getByRole("button", { name: "Keşif Defteri'ne git" });
-      await digestButton.press("Enter");
+      const menu = page.getByRole("button", { name: "Ders akışı" });
+      const openMenu = async () => {
+        await menu.press("Enter");
+        eq(await menu.getAttribute("aria-expanded"), "true", width + " · ders akışı açıldı");
+      };
+      await openMenu();
+      await menu.press("Escape");
+      eq(await menu.getAttribute("aria-expanded"), "false", width + " · Escape menüyü kapatır");
+      await openMenu();
+      await page.locator("#appDigestBtn").press("Enter");
       eq(await page.evaluate(() => document.activeElement.id), "kesif-defteri-baslik", `${width}: defter başlığına odaklanıyor`);
       await page.keyboard.press("Tab");
       eq(await page.evaluate(() => document.activeElement.id), "digestDoneBtn", `${width}: Tab defterde ilerliyor`);
+      await openMenu();
       const lessonNav = page.getByRole("navigation", { name: "Ders içi gezinme" });
-      await lessonNav.getByRole("link", { name: "Atölye", exact: true }).press("Enter");
+      await lessonNav.getByRole("link", { name: "Uygulama", exact: true }).press("Enter");
       ok(await page.getByRole("tab", { selected: true }).evaluate((el) => el === document.activeElement), `${width}: atölye etkin sekmeye odaklanır`);
-      await lessonNav.getByRole("link", { name: "Keşif Defteri", exact: true }).press("Enter");
+      await openMenu();
+      await lessonNav.getByRole("link", { name: "Konu anlatımı", exact: true }).press("Enter");
       eq(await page.evaluate(() => document.activeElement.id), "kesif-defteri-baslik", `${width}: ortak defter bağlantısı başlığa odaklanır`);
       const worked = page.getByRole("region", { name: "Çözümlü örnek", exact: true });
-      await page.locator(".digest-nav").getByRole("link", { name: "Örnek", exact: true }).press("Enter");
+      await openMenu();
+      await lessonNav.getByRole("link", { name: "Çözümlü örnek", exact: true }).press("Enter");
       ok(await worked.evaluate((section) => section === document.activeElement), `${width}: defter kısayolu adlandırılmış bölümü odaklar`);
       const digestSuggestion = await page.locator("#defter-sonraki .digest-next a").first().getAttribute("href");
+      await openMenu();
       eq(await lessonNav.getByRole("link", { name: /^Sıradaki ders/ }).getAttribute("href"), digestSuggestion, `${width}: bağımsız derste defter önerisi`);
 
       await page.goto(`${base}/onsart.html#temel-fizik`);
@@ -383,8 +395,9 @@ if (process.argv.includes("--browser")) {
       const markDone = page.locator("#digestDoneBtn");
       const activate = (control) => touch ? control.tap() : control.press("Enter");
       await activate(firstFilm);
-      await lessonNav.getByRole("link", { name: "Keşif Defteri", exact: true }).waitFor();
-      await activate(lessonNav.getByRole("link", { name: "Keşif Defteri", exact: true }));
+      await activate(menu);
+      await lessonNav.getByRole("link", { name: "Konu anlatımı", exact: true }).waitFor();
+      await activate(lessonNav.getByRole("link", { name: "Konu anlatımı", exact: true }));
       eq(await markDone.getAttribute("aria-pressed"), "true", `${width}: yolda tamamlanan ders defterde işaretli`);
       await activate(markDone);
       await activate(pathReturn);
@@ -401,6 +414,7 @@ if (process.argv.includes("--browser")) {
       await nextFilm.click();
       await route.waitFor();
       eq(await route.getByRole("link", { name: /Önceki/ }).count(), 0, `${width}: ilk derste önceki yok`);
+      await openMenu();
       await lessonNav.getByRole("link", { name: "Sıradaki ders · Sinemada Mizansen" }).click();
       await page.waitForURL("**/sinemada-mizansen.html?yol=sinema-cozumleme");
       eq(await route.getByRole("link", { name: /Önceki · Sinema Dili ve Kurgu/ }).getAttribute("href"),
@@ -410,6 +424,7 @@ if (process.argv.includes("--browser")) {
       await finalFilm.click();
       await route.getByRole("link", { name: "Sinema ve Film Çözümleme" }).waitFor();
       eq(await route.getByRole("link", { name: /Sıradaki/ }).count(), 0, `${width}: son basamak tamamlanma işareti olmadan açılır`);
+      await openMenu();
       ok(!(await lessonNav.getByRole("link", { name: /^Sıradaki ders/ }).isVisible()), `${width}: son basamakta başka yola gidilmez`);
       await page.goto(`${base}/index.html`);
       await input.fill("film cozumleme atolyesi");
@@ -422,9 +437,10 @@ if (process.argv.includes("--browser")) {
       eq(await firstStats.getAttribute("href"), "veri-ve-ornekleme.html?yol=olasilik-istatistik", `${width}: dizinin ilk basamağı`);
       await firstStats.click();
       await page.getByRole("navigation", { name: "Önşart dizisi", exact: true }).waitFor();
+      await openMenu();
       eq(await lessonNav.getByRole("link", { name: /^Sıradaki ders/ }).getAttribute("href"),
         "kombinatorik-ve-sayma.html?yol=olasilik-istatistik", `${width}: sıradaki önşart basamağı`);
-      await lessonNav.getByRole("link", { name: "Atölye", exact: true }).press("Enter");
+      await lessonNav.getByRole("link", { name: "Uygulama", exact: true }).press("Enter");
       eq(await page.evaluate(() => document.activeElement.id), "durak-anketi-baslik", `${width}: kayıt atölyesinin başlığına odaklanır`);
       const survey = page.locator("#durak-anketi");
       await survey.locator('[name="yorum"]').fill("İki bölgeyi de örneklerim.");

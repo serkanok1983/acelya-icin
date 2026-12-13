@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["havza-su-butcesi"] = {
   "slug": "havza-su-butcesi",
+  "predict": "Akış ve buharlaşma hesaba katılınca havzada depolanan su kaç milimetre değişir?",
+  "transfer": {
+    "prompt": "Bir ayda havzaya 40 mm yağış düşüyor. Buharlaşma ve terlemeyle 30 mm, dereyle 25 mm su çıkıyor. Başka giriş ya da çıkış yoksa fazladan 15 mm nereden gelmiş olabilir?",
+    "answer": "Toplam çıkış 55 mm olduğundan depolama 15 mm azalır. Önceki aylardan kalan toprak nemi veya yer altı suyu bu farkı karşılayabilir. Bütçe, suyun hangi depodan çıktığını tek başına söylemez."
+  },
   "title": "Havzada Su Bütçesi Kapanışı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

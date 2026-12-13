@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isaretlemede-hedef-genisligi"] = {
   "slug": "isaretlemede-hedef-genisligi",
+  "predict": "İki hedef aynı genişliğe ulaştığında hangisinin güçlük indisi daha büyük olur?",
+  "transfer": {
+    "prompt": "Bir ses mikserinde imleci sağa kaydırarak dar bir düğmeye ulaşacaksın. Düğmeyi iki kat yüksek yapmak mı, iki kat geniş yapmak mı hedefe ulaşmayı kolaylaştırır?",
+    "answer": "Fitts modelinde yatay harekette sağa ve sola ne kadar yanılabileceğin önemlidir. Genişliği artırmak bu payı büyütür ve güçlük indisini düşürür. Yüksekliği artırdığında yatay pay aynı kalır."
+  },
   "title": "İşaretlemede Hedef Genişliği ve Fitts Yasası",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

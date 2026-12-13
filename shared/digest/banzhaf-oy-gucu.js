@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
   "minutes": 25,
   "tagline": "Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?",
   "hook": "Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?",
+  "predict": "Karar eşiğini aşmak için A’nın katılımı kaç grupta belirleyici olacak?",
+  "transfer": {
+    "prompt": "Bir kurulda üç üyenin oy ağırlıkları 4, 3 ve 2. Karar için 5 oy gerekiyor. Dört oyu olan üye kararları diğerlerinden daha sık değiştirebilir mi?",
+    "answer": "Hiçbir üye tek başına eşiği geçemez, her ikili ise geçer. Dolayısıyla her üye, öteki iki kişiden tam biri destek verdiğinde sonucu değiştirebilir. Üçünün de ikişer kritik katılımı ve eşit Banzhaf gücü vardır."
+  },
   "bigIdea": "Banzhaf sayımı her üye için bu kritik geçişleri toplar. Normalize pay, üyenin kritik geçiş sayısını bütün üyelerin kritik geçiş toplamına böler. Oy miktarı aynı kalsa da gereken eşik değişince güç dağılımı değişebilir.",
   "story": [
     "Bir kurulda A dört, B üç ve C iki oy taşıyor. Karar için sabit bir kabul eşiği var. Bir üyenin gücünü okumak için onun katılmadığı her koalisyonu düşün. Katılınca kaybeden bir koalisyon kazanıyorsa o katılım kritiktir.",

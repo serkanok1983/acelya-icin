@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
+  "predict": "Fa notasının şeridi ilk do notasının kaç katı uzunlukta olacak?",
+  "transfer": {
+    "prompt": "Bir davul kalıbında üç vuruşun süreleri sırasıyla 1, 2 ve 1 birim. Davulcu her süreye birer birim ekliyor. Duyduğun şey aynı kalıbın orantılı genişlemesi mi?",
+    "answer": "Yeni süreler 2, 3 ve 2 birim olur. Ortadaki vuruş önceden komşularının iki katı sürerken şimdi bir buçuk katı sürer. Oranı koruyarak iki kat genişletmek için 2, 4 ve 2 birim gerekir."
+  },
   "slug": "motifte-zamansal-genisleme",
   "title": "Motifin süresini genişletmek",
   "field": "Sanat ve Müzik",

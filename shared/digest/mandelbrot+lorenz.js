@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
+  "predict": "Sol panelde sıfırdan başlayan işaret üçüncü adımda nerede olacak?",
+  "transfer": {
+    "prompt": "Bir hesapta her adımda sayının karesini alıyorsun. Diğerinde bir cismin değişim hızını kullanarak konumunu yaklaşık hesaplıyorsun. Adım sayısını iki katına çıkarmak iki hesapta da doğruluğu artırır mı?",
+    "answer": "Karesini alma kuralında her ek adım dizinin yeni bir terimini verir. Hareket hesabında ise aynı süreyi daha küçük aralıklara bölebilirsin. Bu ikinci durumda uygun bir yöntemle son konumun sayısal hatasını azaltman mümkündür."
+  },
   slug: "mandelbrot+lorenz",
   title: "Harita ve Akış: Kuraldan Yörüngeye",
   field: "Matematik",

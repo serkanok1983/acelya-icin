@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
+  "predict": "Yüz kaydın verdiği bilgi yaklaşık kaç bağımsız gözleme karşılık gelecek?",
+  "transfer": {
+    "prompt": "Kırk evin ısınma alışkanlıklarını araştırıyorsun. Aynı apartmandaki daireler birbirine çok benziyorsa dört apartmandan onar daire mi, on apartmandan dörder daire mi seçerdin?",
+    "answer": "Diğer koşullar aynıysa on apartmandan dörder daire seçmek daha çok bilgi sağlar. Aynı binadaki ortak ısıtma düzeni, yanıtların bir bölümünü birbirine benzetir. Daha çok binaya ulaşınca farklı ısıtma düzenlerini gözleme şansı artar."
+  },
   "slug": "kume-ici-benzerlik-ve-etkin-buyukluk",
   "title": "Küme İçi Benzerlik ve Etkin Büyüklük",
   "field": "Matematik",

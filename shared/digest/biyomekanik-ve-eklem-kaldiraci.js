@@ -9,8 +9,13 @@ window.ACELYA_DIGEST["biyomekanik-ve-eklem-kaldiraci"] = {
     "Elde tutulan 2 kg’lık yük yaklaşık 20 N ağırlığındadır. Yatay ön kolu dengede tutan kas nasıl bundan kat kat büyük bir kuvvet uygulayabilir? Dirseğe göre kuvvetleri ve moment kollarını karşılaştır.",
   hook:
     "Modelde kasın moment kolu 4 cm, eldeki yükünki 35 cm. Kolun kendi ağırlığını şimdilik hesaba katma. Elde 2 kg’lık yük varken kasın kuvvetini 20 N almak dirseği dengede tutar mı? İki momenti hesapla. Moment kollarının oranı 4/35 ≈ 0,114’tür.",
+  predict: "Ön kol hangi açıdayken sarı çizgi en uzun hâline gelir?",
+  transfer: {
+    prompt: "Ön kolunu yatay tutarken elindeki kitabı dirseğine doğru yaklaştırdığını düşün. Kitabın dirseğe uzaklığı yarıya inerse kasın ürettiği kuvvet de tam yarıya iner mi?",
+    answer: "Kitabın oluşturduğu moment yarıya iner. Ön kolun kendi ağırlığının oluşturduğu moment ise kol aynı konumda kaldığı için değişmez. Kasın moment kolu sabitse bu iki yükü dengeleyen kas kuvveti yarıdan fazla kalır."
+  },
   bigIdea:
-    "Durgun ön kolde <strong>Στ = 0</strong>: biceps moment kolu kısa olduğu için <strong>F<sub>m</sub></strong> yükten çok büyük çıkar. Dayanak–yük–çaba sırası sınıfı verir; dirsek <strong>üçüncü sınıftır</strong>, MA = d<sub>m</sub>/d<sub>yük</sub> &lt; 1. İki boyutlu statik öğretim modelidir; tıbbi tavsiye veya tanı aracı değildir.",
+    "Ön kol dengedeyken <strong>Στ = 0</strong> olur. Pazı kasının moment kolu kısa olduğu için kas kuvveti <strong>F<sub>m</sub></strong> yükü aşar. Kas, dirsek ile yük arasında kuvvet uygular. Bu <strong>üçüncü sınıf</strong> kaldıraçta MA = d<sub>m</sub>/d<sub>yük</sub> &lt; 1 olur. Bu iki boyutlu statik model tıbbi tavsiye veya tanı amacıyla kullanılamaz.",
   story: [
     "Archimedes'in kaldıraç yasası taşını kaldırmayı anlatır; insan hareketini aynı dille okumaya çalışan ilk büyük adım ise 17. yüzyıldaki Giovanni Alfonso Borelli'dir. <em>De Motu Animalium</em> (1680–1681) yürümeyi, sıçramayı ve kas çekimini mekanik momentlere indirger; Borelli'nin çıkardığı sonuç hâlâ şaşırtıcıdır: iskelet–kas düzeninde kaldıraçlar çoğu zaman kuvvetten değil <strong>hareket açıklığından</strong> kazandırır, bu yüzden kaslar taşıdığı yüke göre çok büyük kuvvetler üretmek zorundadır. Bugün biyomekani derslerinin başlangıcı olan bu fikir, sayfanın dirsek modelinde tek satırda görünür: MA &lt; 1.",
     "Kasın ne kadar kuvvet üretebileceği ise ayrı bir öyküdür. Archibald Vivian Hill, kas oksijen tüketimi ile laktik asit arasındaki bağı gösterdiği çalışmalarıyla 1922 Nobel Fizyoloji veya Tıp Ödülü'nü Otto Meyerhof ile paylaştı; 1938'de sürekli uyarılmış kaslarda kuvvet–hız ilişkisini sistemli biçimde yayımladı. Kas ne kadar hızlı kısalırsa o kadar az kuvvet çıkarır. Bu sayfa Hill eğrisini çizmez, ama statik hesap kasın üretebileceği tavanı sormaz: dirsek için bulduğu F<sub>m</sub> yalnızca dengeyi sağlayan <em>gereken</em> çekimdir.",

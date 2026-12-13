@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
+  "predict": "Parça bitene kadar pes do ile sol kaç kez çift oluşturacak?",
+  "transfer": {
+    "prompt": "Bir piyanist sol eliyle sürekli do–sol–la çalıyor. Sağ eli dört notalık bir cümleyi yineliyor. Eller aynı anda başlayıp eşit aralıklarla çalarsa iki kalıp kaç vuruş sonra yeniden birlikte başlar?",
+    "answer": "Sol el üç, sağ el dört vuruşta başa döner. Üç ile dördün en küçük ortak katı 12’dir. On iki vuruş tamamlandığında sol el kalıbı dört, sağ el cümlesi üç kez çalmış olur."
+  },
   "slug": "ostinato-ve-degisen-ezgi",
   "title": "Ostinatonun üzerinde değişen ezgi",
   "field": "Sanat ve Müzik",
@@ -7,7 +12,7 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
   "minutes": 25,
   "tagline": "Küçük bir topluluk provasının ilk tekrarında yalnız bas hattı duyuluyor. Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
   "hook": "Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
-  "bigIdea": "İki notalık sınırı seçtiğinde altı sesin üç tekrardan kurulduğunu hem dinleyerek hem de grafikte izleyebilirsin. Tiz hat do–si–la diye inerken pes do–sol üç kez, önceki anlarda tekrarlanır.",
+  "bigIdea": "Tiz sesler do–si–la diye inerken bası dinle. Pes do–sol kalıbının üç kez tekrarlandığını duyabiliyor musun? Grafikte altı notayı ikişer ikişer gruplayarak seslerin sırasını ve ritmini karşılaştırabilirsin.",
   "story": [
     "Küçük bir topluluk provasının ilk tekrarında yalnız bas hattı duyuluyor. İkinci tekrarda ona daha tiz bir ezgi katılıyor. Kalabalıklaşan sesi tek bir sıra gibi izlemek zor olabilir. İlk dinleyişte yalnız pes sesleri mırıldan, sonraki dinleyişte tiz seslerin yönüne dön.",
     "“Pes do–sol çifti üç kez yinelenir. Altı başlangıç 0,35 saniye aralıklıdır.” “Aynı pes do–sol çiftlerinin üstünde daha uzun tiz do, si ve la duyulur.” Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır. Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz."
@@ -19,7 +24,7 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
     },
     {
       "heading": "Bas hattı",
-      "body": "Çok sesli dokunun pes bölgesinde izlenebilen ses dizisi. Tiz hat do–si–la diye inerken pes do–sol üç kez, önceki anlarda tekrarlanır. Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır."
+      "body": "Çok sesli dokunun pes bölgesinde izlenebilen ses dizisi. Tiz sesler do–si–la diye inerken bas, do–sol kalıbını üç kez yineler. Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır."
     },
     {
       "heading": "Üst ses",

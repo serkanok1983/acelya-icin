@@ -6,7 +6,12 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir kabı açıklamak için kil, biçim, çömlekçi ve kullanım neyi söyler? Aristoteles’in dört nedenini, olanak ve erdem kavramlarıyla birlikte sına.",
-  "hook": "Bir çömlekçi tabağı yanlışlıkla delik açmadan önce yeniden biçimlendiriyor. Kilden bilinen, çömlekçinin yaptığı ve kabın neye yaradığı birbirine indirgenebilir mi?",
+  "hook": "Çömlekçi aynı kilden bir tabak ve bir testi yapıyor. İkisinin de kilden yapılmış olması, birinden su içip ötekinde yemek yemeni açıklamaya yeter mi?",
+  "predict": "Taşlar yerleşince yolcu bir kıyıdan öbürüne kesintisiz yürüyebilecek mi?",
+  "transfer": {
+    "prompt": "Bir çömlekçi aynı çamurdan bir süzgeç ve bir kâse yapıyor. Aristoteles’in dört nedeninden hangileri, kapların neden farklı biçim aldığını açıklamana yardım eder?",
+    "answer": "Malzeme ve biçimi veren usta aynı kalabilir. Süzgecin suyu geçirmesi, kâsenin ise tutması beklenir. Bu iki amaç, birinde delikler açılıp ötekinde kesintisiz bir yüzey bırakılmasını anlaşılır kılar."
+  },
   "bigIdea": "Aristoteles aynı varlık için birden çok açıklama sorar. Değişimde olanak ile gerçekleşmeyi, eylemde ise alışkanlık ile iyi yargıyı ilişkilendirir.",
   "story": [
     "Aristoteles MÖ 4. yüzyılda Platon’un Akademia’sıyla ilişkiliydi. Fizik ve Metafizik’te doğadaki değişimin nasıl açıklanacağını araştırdı. Dört neden, bir olayın zamansal başlangıcını aşan kapsamda kullanılır. Nedenin bir anlamı da bir şeyi o türden yapan biçim veya yapıdır.",

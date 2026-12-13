@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["elektrik-devresi-simulasyonu"] = {
     "Bir pil, birkaç direnç ve tel: hepsi iki korunum yasasına ve tek bir doğrusal denklem sistemine iner. Ohm'un termoçiftinden Wheatstone köprüsüne, en büyük güç aktarımından SPICE'a uzanan bir yol.",
   hook:
     "El fenerinin düğmesine bastığın anda ampul yanar; oysa telin içindeki elektronlar saniyede milimetrenin kesirleri kadar ilerler, pilden ampule varmaları dakikalar sürerdi. Peki ampulü yakan elektronlar nereden geliyor? Ve üç lambayı arka arkaya bağladığında neden ilki akımdan payını alıp ötekilere daha azını bırakmıyor da üçü birden aynı ölçüde sönükleşiyor?",
+  predict: "Aynı sürede üst koldan geçen yük sayısı alt koldakinin kaç katı olur?",
+  transfer: {
+    prompt: "İdeal bir pile paralel bağlı iki özdeş dirençten birini simülasyonda devreden çıkarıyorsun. Öbür dirençten geçen akım iki katına çıkar mı?",
+    answer: "Kalan direncin uçlarındaki gerilim hâlâ pilin gerilimidir. Direnç de değişmediği için o koldaki akım aynı kalır. Pilin verdiği toplam akım ise artık tek kola gittiğinden yarıya iner."
+  },
   bigIdea:
     "Bir devrede akım tükenmez, enerji paylaşılır: düğümlerde yük, kapalı yollarda enerji korunur (<strong>Kirchhoff yasaları</strong>) ve bu iki kural Ohm yasasıyla birleşince her doğrusal direnç ağı tek bir denklem sistemine, <em>G·v = i</em>'ye dönüşür.",
   story: [

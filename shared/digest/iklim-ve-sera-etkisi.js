@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
   slug: "iklim-ve-sera-etkisi",
+  predict: "Yüzeyden çıkan kızılötesi ışın seçilen katmana ulaşınca hangi yönlerde iz görürsün?",
+  transfer: {
+    prompt: "Güneş ışığını aynı oranda soğuran iki model gezegen düşün. Birinin yüzeyinde daha derin bir su katmanı var. Güneş’ten gelen enerji birden artarsa hangisi önce ısınır?",
+    answer: "Diğer koşullar eşitse sığ su katmanının sıcaklığı daha hızlı yükselir. Derin katmanda aynı enerji daha fazla suya dağılır. Isı sığası, yeni denge sıcaklığına ulaşma süresini etkiler."
+  },
   title: "İklim ve Sera Etkisi: Enerji Dengesinden Geri Beslemeye",
   field: "Yer ve Çevre Bilimleri",
   level: "Lise–Lisans",

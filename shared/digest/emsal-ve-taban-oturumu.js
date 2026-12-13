@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["emsal-ve-taban-oturumu"] = {
   "slug": "emsal-ve-taban-oturumu",
+  "predict": "Katlar eşit paylaşıldığında iki binanın tabanı kaçar metrekare kaplar?",
+  "transfer": {
+    "prompt": "Dört katlı bir binanın yerine sekiz katlı bir bina yapılacak. Her binanın kendi katları eşit büyüklükte. Parsel ve toplam kat alanı aynıysa açık alan iki katına çıkar mı?",
+    "answer": "Yeni yapının taban alanı yarıya iner. Örneğin 800 m² parselde 400 m² oturum 200 m²’ye inerse açık alan 400’den 600 m²’ye çıkar. Açık alandaki artış yüzde 50’dir."
+  },
   "title": "Emsal, Kat Sayısı ve Taban Oturumu",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

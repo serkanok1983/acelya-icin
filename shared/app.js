@@ -784,6 +784,15 @@ window.AcelyaTouch = (function () {
   }
 
   function initTheme() {
+    // Ana sayfada olduğu gibi içerik ve deneyler harici font servisini beklemez.
+    if (!document.querySelector('link[rel="stylesheet"][href^="https://fonts.googleapis.com/"]')) {
+      const fonts = document.createElement("link");
+      fonts.rel = "stylesheet";
+      fonts.href = "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap";
+      fonts.media = "print";
+      fonts.onload = () => { fonts.media = "all"; };
+      document.head.append(fonts);
+    }
     const saved = getSavedTheme();
     if (saved === "light") {
       document.documentElement.setAttribute("data-theme", "light");
@@ -843,7 +852,6 @@ window.AcelyaTouch = (function () {
       <a class="app-home" href="index.html" aria-label="Ana sayfaya dön">← <span class="app-home-label">Ana sayfa</span></a>
       <span class="app-topbar-title">${title}</span>
       <div class="app-topbar-actions">
-        ${isGame && document.getElementById("gorsel-anlatim") ? '<a class="app-scene-link" href="#gorsel-anlatim">Görsel anlatım</a>' : ""}
         ${isGame ? '<button type="button" class="app-btn-icon" id="appPauseBtn" title="Oyunu duraklat (P)" aria-label="Oyunu duraklat">⏯️</button>' : ""}
         ${isGame ? '<button type="button" class="app-btn-icon" id="appSoundBtn" title="Oyun sesini kapat" aria-label="Oyun sesini kapat">🔊</button>' : ""}
         <button type="button" class="app-btn-theme" id="appThemeBtn" title="Tema değiştir" aria-label="Temayı değiştir">${themeIcon}</button>
@@ -1171,7 +1179,7 @@ window.AcelyaTouch = (function () {
 
   function initLessonNavigation() {
     const skip = ["bilgi", "404", "ogrenme-yollari", "onsart", "defterim"];
-    if (skip.includes(pageId) || GAME_IDS.has(pageId)) return;
+    if (skip.includes(pageId)) return;
     const holder = document.querySelector("main, .app-content") || document.body;
     const routeId = new URLSearchParams(location.search).get("yol");
     const nav = document.createElement("nav");
@@ -1193,6 +1201,11 @@ window.AcelyaTouch = (function () {
       });
     }
 
+    const scene = document.getElementById("gorsel-anlatim");
+    if (scene) {
+      scene.tabIndex = -1;
+      makeLink("Animasyon").href = "#gorsel-anlatim";
+    }
     const readerWorkshop = holder.querySelector("[data-lesson-workshop]");
     const workshop = readerWorkshop ||
       holder.querySelector("[role='tablist'], .lesson-lab, #atolye") ||
@@ -1200,8 +1213,9 @@ window.AcelyaTouch = (function () {
     if (workshop) {
       if (!workshop.id) workshop.id = "ders-atolye";
       workshop.classList.add("app-workshop-target");
-      const jump = makeLink("Atölye");
+      const jump = makeLink(GAME_IDS.has(pageId) ? "Oyuna dön" : "Uygulama");
       jump.href = "#" + workshop.id;
+      if (GAME_IDS.has(pageId)) nav.prepend(jump);
       function focusWorkshop() {
         const target = workshop.querySelector("[role='tab'][aria-selected='true'], h2, h3") || workshop;
         if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
@@ -1225,9 +1239,8 @@ window.AcelyaTouch = (function () {
       }
     }
 
-    const scene = document.getElementById("gorsel-anlatim");
-    if (scene) makeLink("Görsel anlatım").href = "#gorsel-anlatim";
-    const digestLink = makeLink("Keşif Defteri");
+    const digestLink = makeLink("Konu anlatımı");
+    digestLink.id = "appDigestBtn";
     digestLink.href = "#kesif-defteri";
     digestLink.hidden = true;
     onAnchor(digestLink, () => window.AcelyaDigest?.focus?.());
@@ -1244,19 +1257,49 @@ window.AcelyaTouch = (function () {
         nextLink.setAttribute("aria-label", `${nextLink.textContent} · ${next.title}`);
         nextLink.title = next.title;
       }
-      nav.hidden = !workshop && !scene && digestLink.hidden && nextLink.hidden;
     }
-    refresh();
 
-    const intro = holder.querySelector(":scope > .lesson-intro, :scope > h1");
-    if (intro) {
-      const after = intro.nextElementSibling?.matches("p.hint") ? intro.nextElementSibling : intro;
-      after.after(nav);
-    } else if (holder === document.body) document.querySelector(".app-topbar").after(nav);
-    else holder.prepend(nav);
+    const bar = document.querySelector(".app-topbar");
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "app-btn-ghost app-outline";
+    trigger.textContent = "Ders akışı";
+    nav.id = "ders-akisi";
+    trigger.setAttribute("aria-controls", nav.id);
+    const setOpen = open => {
+      nav.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+    };
+    setOpen(false);
+    trigger.addEventListener("click", () => setOpen(nav.hidden));
+    bar.querySelector(".app-topbar-actions").prepend(trigger, nav);
+    nav.addEventListener("click", e => {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    bar.addEventListener("keydown", e => {
+      if (!nav.hidden && e.key === "Escape") {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+    for (const type of ["focusin", "pointerdown"]) document.addEventListener(type, e => {
+      if (!nav.hidden && !nav.contains(e.target) && !trigger.contains(e.target)) setOpen(false);
+    });
+    makeLink("Defterim").href = "defterim.html";
 
     window.addEventListener("acelya-digest-ready", (event) => {
       digestLink.hidden = false;
+      if (document.getElementById("deney-yeni-ornek")) {
+        const example = makeLink("Yeni örnek");
+        example.href = "#deney-yeni-ornek";
+        digestLink.before(example);
+      }
+      for (const [id, label] of [["defter-ornek", "Çözümlü örnek"], ["defter-sinav", "Kendini sına"], ["defter-sozluk", "Sözlük"]]) {
+        if (!document.getElementById(id)) continue;
+        const link = makeLink(label);
+        link.href = "#" + id;
+        nextLink.before(link);
+      }
       digestNext = event.detail.next;
       refresh();
     }, { once: true });
@@ -1301,8 +1344,10 @@ window.AcelyaTouch = (function () {
     if (GAME_IDS.has(pageId)) loadGameKit();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+  // defer ile yüklenen sayfalarda "interactive" durumunda sıradaki çizim
+  // paketi henüz çalışmamış olabilir. Menü ve açılışı aynı anda kur.
+  if (document.readyState === "loading" || (document.readyState === "interactive" && document.currentScript?.defer)) {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
     init();
   }

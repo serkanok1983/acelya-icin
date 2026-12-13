@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iki-renkli-baskida-hizalama"] = {
   "slug": "iki-renkli-baskida-hizalama",
+  "predict": "Üçgenin iki yanındaki kırmızı artılar mavi eşlerinden aynı yönde mi ayrılacak?",
+  "transfer": {
+    "prompt": "Bir afişte mavi katmanın sol köşesi yerinde, sağ köşesi 2 milimetre yukarıda. Bütün katmanı 2 milimetre aşağı kaydırmak işe yarar mı?",
+    "answer": "Sağ köşe düzelirken soldaki işaret aşağı kaçar. Öteleme her noktayı aynı miktarda taşır. İki uçtaki kayma farklı olduğundan katmanın dönmüş ya da kâğıdın biçim değiştirmiş olabileceğini de araştırırsın."
+  },
   "title": "İki renkli baskıda hizalama",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",

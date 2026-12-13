@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["cozeltiler-ve-koligatif-ozellikler"] = {
     "Seyreltik bir çözeltinin donma noktasındaki düşüş neye bağlıdır? Aynı miktar çözücüdeki tanecik sayısını buhar basıncı, kaynama noktası ve osmotik basınç ölçümleriyle ilişkilendir.",
   hook:
     "Eşit miktarda su içeren iki bardaktan birine şeker, ötekine suda iyonlaşmayan başka bir madde çöz. Her ikisinde de aynı sayıda molekül varsa ideal, seyreltik çözeltide donma noktaları yaklaşık aynı miktarda düşer. İki bardağa eşit kütlede madde koyduğunda da molekül sayılarının eşit olmasını bekler misin?",
+  predict: "Dört formül birimi çözündüğünde sağ kapta kaç bağımsız tanecik sayarsın?",
+  transfer: {
+    prompt: "Aynı kütlede su içeren iki seyreltik çözeltiden birinde bir mol şeker, ötekinde yarım mol tuz var. Tuz iki iyona tam ayrışıyorsa ideal model donma noktalarını nasıl karşılaştırır?",
+    answer: "Şeker çözündüğünde bir mol molekül, yarım mol tuz ise toplam bir mol iyon verir. Çözücü kütleleri de aynı olduğundan ideal modelde donma noktaları eşit miktarda düşer. Gerçek çözeltilerde iyonlar arası etkileşim bu eşitliği bozabilir."
+  },
   bigIdea:
     "Seyreltik bir çözeltide buhar basıncı düşmesi, donma noktası düşmesi, kaynama noktası yükselmesi ve osmotik basınç aynı kökten gelir: çözünen, çözücünün <strong>kimyasal potansiyelini</strong> karışma entropisiyle düşürür ve etkinin büyüklüğü yalnız <strong>tanecik sayısına</strong> bağlıdır.",
   story: [

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["etimoloji-ve-dil-aileleri"] = {
   slug: "etimoloji-ve-dil-aileleri",
+  predict: "Sözcük başındaki f ve p sesleri arasında düzenli bir ilişki kurabilecek misin?",
+  transfer: {
+    prompt: "İki adada konuşulan dillerde “liman” sözcüğü neredeyse aynı. Buna karşılık on iki temel sözcükte bir dilin baştaki p sesine öbüründe düzenli olarak f denk geliyor. Hangi bulguyu önce araştırırsın?",
+    answer: "Tekrarlanan ses denkliği ortak bir geçmişe ilişkin sınanabilir bir örüntü sunar. Başka temel sözcüklerde de aynı denkliği ararım. “Liman” ise deniz ticareti sırasında bir dilden ötekine taşınmış olabilir."
+  },
   title: "Etimoloji ve Dil Aileleri: Benzerlik Değil Düzen",
   field: "Dil ve Edebiyat",
   level: "Lise–Lisans",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["etimoloji-ve-dil-aileleri"] = {
   tagline:
     "İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu benzerlikten değil, sözcükten sözcüğe yinelenen ses denkliklerinden bilir; rastlantının payını da hesaplayabilir.",
   hook:
-    "İngilizce day ile Latince diēs aynı anlamdadır, aynı sesle başlar ve neredeyse aynı söylenir; yine de akraba değildir. Buna karşılık İngilizce hound ile Latince canis birbirine hiç benzemez, ama aynı atadan iner. Benzeyeni yabancı, benzemeyeni kardeş sayan bu yöntem nasıl bu kadar emin olabiliyor?",
+    "İngilizce father ile Latince pater aynı anlama geliyor. Birindeki f sesine ötekinde p denk düşüyor. Bu eşleşmeyi “balık” ve “ayak” sözcükleriyle nasıl sınarsın?",
   bigIdea:
-    "İki dilin akrabalığını tek tek benzer sözcükler değil, temel sözcüklerde <strong>düzenli yinelenen ses denklikleri</strong> kanıtlar; rastlantı ve alıntı ayıklandıktan sonra geriye kalan düzen, ortak bir atanın izidir.",
+    "Aynı anlamdaki sözcüklerin aynı yerlerinde hangi seslerin birbirine denk geldiğini araştır. Birçok sözcükte yinelenen <strong>ses denklikleri</strong> ortak kökene işaret edebilir. Rastlantıyı ve bir dilden ötekine geçen sözcükleri de hesaba katmak gerekir.",
   story: [
     "1786'da William Jones, Sanskritçenin Yunanca ve Latinceyle öyle derin bir benzerlik taşıdığını söyledi ki, ona göre üçünü inceleyen hiçbir dil bilgini bunların ortak bir kaynaktan çıktığına inanmadan edemezdi. Sezgi güçlüydü ama yöntem henüz yoktu. Yöntemi Danimarkalı Rasmus Rask 1818'de kurmaya başladı: Germen sözcükleriyle Yunanca ve Latince karşılıkları arasındaki farkları <strong>düzenli ses değişimleriyle</strong> açıkladı. Jacob Grimm 1822'de <em>Deutsche Grammatik</em>'te kuralı topluca yazdı; bugün onun adıyla anılan yasa, Latince p'nin neden Germence f'ye (pēs – foot), Latince d'nin neden Germence t'ye (decem – ten) denk düştüğünü söyler.",
     "Yasanın istisnaları vardı ve asıl ders onlardan çıktı. Karl Verner 1875'te bulduğu, 1877'de yayımladığı açıklamayla istisnaların çoğunun eski vurgunun yerine bağlı olduğunu gösterdi: Ön Germencede *faðēr (baba) ile *brōþēr (erkek kardeş) arasındaki ünsüz farkı, Sanskritçede pitā ile bhrātā'nın vurgusunun farklı hecede durmasıyla örtüşüyordu. Leipzig'deki genç dilbilimciler (Junggrammatiker) buradan cesur bir ilke çıkardı; Karl Brugmann ile Hermann Osthoff 1878'de “ses yasalarının istisnası yoktur” diye yazdı. Görünen her istisna ya başka bir yasanın, ya alıntının ya da örneksemenin işiydi. Aynı yıllarda August Schleicher dillerin akrabalığını bir ağaçla çizdi (ilk ağaç çizimi 1853), 1861'de <em>Compendium</em>'uyla ana dilin kurulmuş biçimlerini veren ilk dilbilimci oldu ve 1863'te Darwin'in kuramını dilbilimle buluşturan bir açık mektup yazdı.",

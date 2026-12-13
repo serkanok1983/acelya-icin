@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fibo+pascal"] = {
   slug: "fibo+pascal",
+  predict: "Tam iki domino kullanan kaç farklı döşemeyi aynı grupta sayacaksın?",
+  transfer: {
+    prompt: "Beş basamaklı bir merdiveni birer ya da ikişer basamak çıkarak tam sekiz farklı biçimde tırmanabilirsin. Bu yolların kaçında tam iki adımda ikişer basamak çıkarsın?",
+    answer: "İki çift adım dört basamağı kaplar. Kalan tek adımı başa, ortaya veya sona koyabilirsin. Böylece üç adımlık dizide tek adımın yerini seçmek, Pascal üçgenindeki 3’ün hangi yolları saydığını gösterir."
+  },
   title: "Fibonacci ve Pascal: Taşların Saydığı Özdeşlik",
   field: "Matematik",
   level: "Lise–Lisans",

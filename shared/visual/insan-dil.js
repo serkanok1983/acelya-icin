@@ -148,13 +148,13 @@
     [
       "sozdizimi-ve-dilbilgisi",
       "Bir sözcüğün içindeki basamaklar",
-      "Parçalar yerlerine gelirken bir eylemin nasıl bir ad öbeği içinde kullanılabildiğini izle.",
+      "Okuma listesi hazırlıyorsun. “Bu ay okuyabileceklerimiz” ile “bu ay okuyabileceklerimizden biri” arasında hangi ek fark yaratıyor?",
       ["oku", "yabil", "ecek", "ler", "imiz", "den"],
       "okuyabileceklerimizden",
       "Eylem kökü",
       "“Oku” tek başına eylemi adlandırır.",
       "Yeterlik ve zaman",
-      "“Okuyabilecek” biçimi gelecek bir olana işaret eder. Sözcüğün içindeki y sesi iki ünlüyü birbirine bağlar.",
+      "“Okuyabilmek” bir işi yapabilecek durumda olmayı anlatır. “Okuyabilecek” dediğinde bunu geleceğe taşırsın. Aradaki y, iki ünlüyü birbirine bağlar.",
       "Bir grubun içinden",
       "Çoğul, iyelik ve ayrılma parçaları “okuyabileceklerimiz arasından” anlamını kurar.",
     ],
@@ -193,7 +193,7 @@
         label: "Son ek",
         options: ["Ayrılma ekiyle", "Ayrılma eki olmadan"],
         results: [
-          "Son ek bütünü bir grup içinden seçilebilenlere bağlar.",
+          "“Okuyabileceklerimizden biri” derken -den eki listedeki kitaplar arasından birini seçtiğimizi gösteriyor.",
           "Son ek çıkınca “okuyabileceklerimiz” kalır. Artık grup içinden ayrılma anlamı yoktur.",
         ],
         captions: [
@@ -368,8 +368,8 @@
     "Defne masaya bakıyor. Anlatıcının hangi kişinin düşüncesine eriştiğini değiştir.",
     [
       ["Oda", "Masa ve anahtarın yokluğu dışarıdan gözlenebilir."],
-      ["Defne", "“Yusuf’un neden beklediğini anlayamadı” cümlesi ile Defne’nin bilgisine erişiriz."],
-      ["Yusuf", "Yusuf’un gerekçesini de söyleyen bir anlatıcı, okura Defne’nin bilmediği bir şey verir."],
+      ["Bakış açısı", "Halka kimin çevresinde? Anlatıcı o kişinin zihninden geçenleri aktarabilir. Diğerinin davranışını dışarıdan görürüz."],
+      ["Bilgi sınırı", "Defne’nin bakışında bekleyişin nedeni belirsiz kalır. Yusuf’un bakışında ise okur bu gerekçeye ulaşabilir. Odadaki eşyalardan hangisi bu ayrımı tek başına açıklayabilirdi?"],
     ],
     (g, t) => {
       g.rect(286, 211, 223, 14, "#97744f");
@@ -411,7 +411,7 @@
       ["Hecelere ayır", "Be-ni-can-dan-u-san-dır-dı sekiz hecedir."],
       [
         "Ağırlığı gör",
-        "Çizimde açık hece küçük, kapalı hece büyük bir taşla gösterilir. Burada sözlükteki hece yapısını izliyorsun.",
+        "Hece sayısını izlerken her taş eşit büyüklükte. Açık ve kapalı heceleri ayırdığında ünsüzle biten “can” gibi heceler daha büyük bir taşla gösteriliyor.",
       ],
       [
         "Kalıpla karşılaştır",
@@ -680,37 +680,57 @@
   };
   add(
     "etimoloji-ve-dil-aileleri",
-    "Tek sözcükten ses dizisine",
-    "Üç örnekte İngilizce f ile Latince p sesinin aynı konumda karşılaşmasını izle.",
+    "Bir ses denkliğinin izinde",
+    "İngilizce ve Latince sözcükleri anlamlarına göre eşleştir. Karşılıklı sayfalarda hep aynı iki ses mi buluşuyor?",
     [
-      [
-        "Bir çift",
-        "Father ve pater anlamca yakındır. Bir çift sözcük tek başına düzenli ses denkliği kurmaya yetmez.",
-      ],
-      [
-        "Yineleme",
-        "Fish ile piscis ve foot ile ped- aynı başlangıç denkliğine yeni örnekler verir. Ped-, Latince ayak adının çekimde görülen gövdesidir.",
-      ],
-      [
-        "Sınama",
-        "Yeni çiftlerde benzer konumda aynı denklik aranır. Ödünçleme ve tesadüf gibi olasılıklar da açıklamada hesaba katılır.",
-      ],
+      ["İlk ipucu", "İngilizcede father, Latincede pater “baba” demek. Sözcüklerin ilk seslerini karşılaştır. Tek bir eşleşme rastlantı da olabilir."],
+      ["İki yeni örnek", "“Balık” anlamındaki fish ve piscis çiftine bak. Sonra “ayak” anlamındaki foot ile Latince sözcüğün çekimlerinde görülen ped- gövdesini karşılaştır."],
+      ["Yeni bir tahmin", "Üç satırda da baştaki f sesine p denk geliyor. Yeni bir sözcük çiftinde bu örüntüyü arayabilir, sözcüklerin bir dilden ötekine geçmiş olma ihtimalini de araştırabilirsin."],
     ],
     (g, t) => {
-      [
-        ["father", "pater"],
-        ["fish", "piscis"],
-        ["foot", "ped-"],
-      ]
-        .slice(0, g.choice ? 1 : 3)
-        .forEach(([a, b], i) => {
-          let y = 123 + i * 70;
-          serif(g, 255, y, a, 33);
-          serif(g, 550, y, b, 33);
-          let p = g.phase(t, i * 0.19, 0.48 + i * 0.19);
-          g.line(321, y - 8, 321 + 153 * p, y - 8, red, 3);
-        });
-      caption(g, "İngilizce f  ↔  Latince p");
+      const pairs = [["father", "pater", "baba"], ["fish", "piscis", "balık"], ["foot", "ped-", "ayak"]];
+      const single = g.choice === 1;
+      g.text(205, 83, "İngilizce", 22, sea, "center");
+      g.text(595, 83, "Latince", 22, red, "center");
+      pairs.forEach(([a, b, meaning], i) => {
+        const y = 129 + 76 * i;
+        if (single && i) {
+          const wait = g.phase(t, 0.39 + i * 0.14, 0.68 + i * 0.14);
+          g.ctx.save();
+          g.ctx.globalAlpha = wait;
+          for (const x of [205, 595]) {
+            g.line(x - 80 * wait, y + 12, x + 80 * wait, y + 12, "#bca887", 2);
+            serif(g, x, y, "?", 28, honey);
+          }
+          g.ctx.restore();
+          return;
+        }
+        const progress = g.phase(t, i * 0.29, i * 0.29 + (single ? 0.79 : 0.32));
+        const settle = g.phase(progress, 0, 0.54);
+        const trace = g.phase(progress, 0.31, 0.87);
+        const mark = g.phase(progress, 0.6, 1);
+        g.ctx.save();
+        g.ctx.globalAlpha = i ? settle : 1;
+        const left = 155 - 58 * (1 - settle), right = 542 + 66 * (1 - settle);
+        for (const [x, word, color] of [[left, a, sea], [right, b, red]]) {
+          g.rect(x - 25, y - 33, 157, 49, "#fff3d6", "#dbbf90", 1);
+          g.rect(x - 25, y - 33, 43 * mark, 49, color);
+          serif(g, x - 5, y + 2, word[0], 36, mark > 0.7 ? "#fff3d6" : color);
+          serif(g, x + 17, y + 2, word.slice(1), 34, ink, "left");
+        }
+        for (const [x, dir, color] of [[left + 132, 1, sea], [right - 25, -1, red]]) {
+          const tip = x + (400 - x) * trace;
+          g.line(x, y - 8, tip, y - 8, color, 3);
+          g.circle(tip - dir * 3, y - 8, 6, color);
+        }
+        if (mark > 0) {
+          g.ctx.globalAlpha = mark;
+          g.rect(344, y - 26, 112, 37, "#f4e6c8");
+          g.text(400, y, meaning, 23, ink, "center");
+        }
+        g.ctx.restore();
+      });
+      caption(g, single ? "Bir eşleşme  •  Başka örnek arayalım mı?" : "Aynı anlam  •  Sözcüğün ilk sesi");
     },
   );
   scenes["etimoloji-ve-dil-aileleri"].choices = {
@@ -718,14 +738,14 @@
     options: ["Üç çift", "Yalnız father ve pater"],
     results: [
       "Üç ayrı çiftte kelime başındaki f ile p denk düşer. Bu tekrar düzenli ses denkliği için dayanak sağlar.",
-      "Bir çift aday bir denklik önerir. Düzenlilik, anlamca ilişkili başka sözcüklerde de benzer konumları karşılaştırmayı gerektirir.",
+      "Bu çiftte baştaki f sesine p denk geliyor. Eşleşmenin düzenli olup olmadığını anlamak için başka sözcük çiftlerine de bakmak gerekir.",
     ],
     captions: [
       null,
       [
-        "İngilizce father ile Latince pater sözcüklerinin başlarına bak.",
-        "Tek bağlantı görünür. Benzerliğin başka sözcüklerde yinelenip yinelenmediğini henüz göremezsin.",
-        "Bir çift aday bir denklik önerir. Düzenlilik, anlamca ilişkili başka sözcüklerde de benzer konumları karşılaştırmayı gerektirir.",
+        "İngilizce father ile Latince pater “baba” anlamına geliyor. İki sözcüğün hangi sesle başladığına bak.",
+        "Öteki satırları boş bıraktık. Elindeki tek çift, f ile p seslerinin başka sözcüklerde de karşılaşıp karşılaşmadığını söyleyebilir mi?",
+        "Bir olasılık bulduk. Bunu sınamak için iki dilde aynı anlamı taşıyan başka sözcükler seçip yine ilk seslerini karşılaştırabiliriz.",
       ],
     ],
   };
@@ -865,7 +885,7 @@
   add(
     "turlerin-poetikasi",
     "Aynı kapı, farklı beklenti",
-    "Üç vuruşu ve eksik anahtarı gözle. Tür beklentisi ilk sorunu nasıl değiştiriyor?",
+    "Kapıya üç kez vuruluyor. Görevlinin cebine baktığında aklına gelen ilk soru ne olacak?",
     [
       ["Olay", "Kapıya içeriden üç kez vurulur."],
       ["Geçmiş karar", "“Emri veren bendim” sözü görevlinin daha önce aldığı kararı açığa çıkarır."],

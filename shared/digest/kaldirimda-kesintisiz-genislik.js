@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kaldirimda-kesintisiz-genislik"] = {
   "slug": "kaldirimda-kesintisiz-genislik",
+  "predict": "Kaldırımın en dar yeri hangi engelin hizasında kalır, genişliği kaç metredir?",
+  "transfer": {
+    "prompt": "Üç metre genişliğindeki bir geçitte karşılıklı iki tezgâhın her biri bir metre yer kaplıyor. Birini birkaç metre ileri taşırsan en dar kesit nasıl değişir?",
+    "answer": "Tezgâhlar karşı karşıyayken aralarında bir metre kalır. İlerideki tezgâh ötekiyle artık yan yana gelmiyorsa her birinin önünde iki metre açıklık vardır. Başka engel yoksa en dar kesit iki katına çıkar."
+  },
   "title": "Kaldırımın En Dar Kesiti",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

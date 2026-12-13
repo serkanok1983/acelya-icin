@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
   "minutes": 25,
   "tagline": "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
   "hook": "Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
+  "predict": "Çıkış ve varış damgalarına göre mektup kaç gün yolda kalmış olur?",
+  "transfer": {
+    "prompt": "“Yarın yola çıkıyorum” yazan 4 Mayıs tarihli mektubun çıkış damgası 6 Mayıs. Yazarın yolculuğunu iki gün ertelediğini söyleyebilir misin?",
+    "answer": "“Yarın” sözü yazıldığı güne göre 5 Mayıs’a işaret eder ve bir niyeti bildirir. Mektubu bir başkası daha sonra postaya vermiş olabilir. Yolculuğun ne zaman başladığını saptamak için örneğin yazarın yolda tuttuğu günlüğe bakabilirsin."
+  },
   "bigIdea": "İç tarih yazanın verdiği zamandır. Sözü edilen gelecekteki ziyaretin gerçekleştiği ayrıca belgelenmelidir. Posta işlemleri arasındaki fark iki gündür. Yazı tarihinden çıkış damgasına da iki gün vardır.",
   "story": [
     "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Yazar yazmayı bitirmiş olabilir, posta şubesi zarfı daha sonra işleme alabilir ve alıcı açılışı hiç kaydetmeyebilir. Bu anları tek tarihe indirirsen belgenin dolaşımına ait ayrıntıları kaybedersin.",

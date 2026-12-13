@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isik-sondurme"] = {
   slug: "isik-sondurme",
+  predict: "İkinci basışta kaç lamba yeniden söner, kaç lamba açık kalır?",
+  transfer: {
+    prompt: "Bir ışık bulmacasında sırayla mavi, sarı, kırmızı ve mavi düğmelere bastın. Başlangıç düzenine dönüp aynı sonucu iki hamlede nasıl elde edersin?",
+    answer: "Sarı ve kırmızı düğmelere birer kez bas. Mavi düğme etkilediği her lambanın durumunu iki kez tersine çevirdiği için toplam etkisi sıfırdır. Araya başka hamleler girmesi bunu değiştirmez."
+  },
   title: "Işık Söndürme: 1 + 1 = 0 Cebiri",
   field: "Oyun",
   level: "Lise–Lisans",

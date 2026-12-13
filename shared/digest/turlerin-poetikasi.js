@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turlerin-poetikasi"] = {
+  "predict": "Üç vuruştan sonra cebin içini görmek görevli hakkındaki ilk sorunu nasıl değiştirecek?",
+  "transfer": {
+    "prompt": "“Masada iki fincan vardı ama evde yalnızdım.” Bu cümleyi bir polisiyenin ve bir komedinin başında okusan ikinci fincandan nasıl farklı beklentiler çıkarırsın?",
+    "answer": "Polisiyede fincanın kime ait olduğunu ve anlatıcının görmediği bir ziyaretçiyi ele verip vermediğini sorabilirsin. Komedide ise anlatıcının iki kişilik bir buluşmaya yanlış gün hazırlanmış olabileceğini düşünebilirsin. Aynı ayrıntı, türle birlikte başka olasılıkları öne çıkarır."
+  },
   "slug": "turlerin-poetikasi",
   "title": "Türlerin Poetikası",
   "field": "Dil ve Edebiyat",

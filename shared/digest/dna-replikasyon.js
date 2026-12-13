@@ -8,6 +8,11 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
   tagline:
     "Bir dizi yaz, çift sarmalı say; çatalda Okazaki parçalarını, Meselson–Stahl tüplerinde bantları, kopya başına hataları ölç. Hepsinin altında tek bir kural yatar: yeni iplik yalnız 5′→3′ uzar.",
   hook: '25 Nisan 1953\'te Nature dergisinde çıkan kısa bir makalenin sonlarına doğru, neredeyse fısıltıyla söylenmiş bir cümle vardı: "Önerdiğimiz özgül eşleşmenin, genetik malzeme için olası bir kopyalama mekanizmasını hemen akla getirdiği gözümüzden kaçmadı." Bir molekül nasıl olur da kendi kendinin kalıbı olabilir?',
+  predict: "Açılma bittiğinde yeni çiftlerin kaçında başlangıçtaki renkli izi görürsün?",
+  transfer: {
+    prompt: "Bir çizimde başlangıçtaki DNA’nın iki ipliğini maviye, sonradan oluşanları sarıya boyuyorsun. İki kopyalanma turundan sonra dört çift sarmalın kaçında mavi iplik görürsün?",
+    answer: "İlk turda iki mavi iplik ayrı çift sarmallara geçer. İkinci turda da her eski iplik yalnız bir çift sarmalda kalır. Sonuçta iki çift sarmal mavi ve sarı, diğer ikisi tümüyle sarıdır."
+  },
   bigIdea:
     "DNA'nın iki ipliği birbirinin <strong>tamamlayıcısıdır</strong>; sarmal açılınca her eski iplik yeni bir ipliğe kalıp olur ve ortaya çıkan iki molekülün her biri bir eski, bir yeni iplik taşır: <em>yarı korunumlu</em> kopyalama.",
   story: [

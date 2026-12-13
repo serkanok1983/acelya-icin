@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
+  "predict": "Ufka yaklaştıkça traverslerin görünür boyu ve aralarındaki boşluk nasıl değişecek?",
+  "transfer": {
+    "prompt": "Bir sokak fotoğrafında kaldırımın iki paralel kenarı sağda birleşiyor gibi görünüyor. Fotoğrafın sol yarısını kesersen kalan iki kenarın kaçış noktası yer değiştirir mi?",
+    "answer": "Kırpma, çizgilerin yönünü değiştirmez. Kenarları uzattığında yine aynı görüntü noktasında buluştuklarını görürsün. Yalnızca yeni fotoğrafın sol kenarından ölçtüğün uzaklık değişir."
+  },
   slug: "perspektif-ve-simetri",
   title: "Perspektif ve Simetri: Ressamın Geometrisi",
   field: "Sanat ve Müzik",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
   hook:
     "Bir fotoğrafta yere dik duran bir kutunun kenarlarını uzat: iki çizgi demeti ufukta, biri sağda biri solda, iki noktada buluşur. Makine yatay tutulmuşsa, bu iki noktanın asıl noktaya uzaklıklarını çarparsan, kutuyu nasıl çevirirsen çevir, hep aynı sayıyı bulursun: o fotoğrafa bakman gereken uzaklığın karesi. Bir resmin içinde gizli duran bu sayı neden hiç değişmez?",
   bigIdea:
-    "Resim bir izdüşümdür, süsleme bir yinelemedir; ikisi de geometriyi bozan değil koruyan kurallarla çalışır: perspektifte paralel çizgiler aynı noktaya koşar ve <strong>K1·K2 = −d²</strong> olur, düzlemi dolduran bir desende ise döndürmeler yalnızca 2, 3, 4 ya da 6 katlı olabilir ve tam <strong>17 grup</strong> vardır.",
+    "Bir sokak resminde derine uzanan paralel doğruların kaçış noktasını bulmak, bakış yönünü anlamana yardım eder. Bir süslemede ise hangi öteleme, döndürme ve yansımaların deseni yine kendisiyle çakıştırdığını araştırırsın. Düzlemde iki bağımsız yönde tekrarlanan desenler simetrilerine göre <strong>17 gruba</strong> ayrılır.",
   story: [
     "Genel kabule göre Filippo Brunelleschi 1415 ile 1420 arasında Floransa'da perspektifi deneyle sınadı. Antonio Manetti'nin anlattığına (Vasari de onu aktarır) göre bir yapıyı, büyük olasılıkla vaftizhaneyi resmettiği panelde küçük bir delik vardı: izleyici panelin arkasından delikten gerçek binaya bakıyor, araya bir ayna girince resim aynı yere düşüyor ve ikisi karşılaştırılabiliyordu. Panel kayıptır, anlatım da yer yer çelişkilidir; ayrıntıları çekinceyle okumak gerekir. Leon Battista Alberti 1435'te Latince yazdığı <em>De pictura</em>'da yöntemi ressamlar için yazıya döktü, buluşu Brunelleschi'ye bağladı; 1435/36 tarihli İtalyanca sürümü, <em>Della pittura</em>'yı da ona adadı. Resmi bir pencereye benzetmesi bugünkü merkezî izdüşümün ta kendisidir; kareli zemin için öğrettiği işlem sonradan <em>costruzione legittima</em> (meşru yapı) diye anıldı. Alberti yapıyı kanıtlamaz, yalnızca tarif eder; eksik de olsa açıklamalı bir kanıt, Piero della Francesca'nın 1470'lerde yazdığı <em>De prospectiva pingendi</em>'deki iki önermeden derlenebilir.",
     "Sonraki iki yüzyıl tekniği hem ustalaştırdı hem soyutladı. Albrecht Dürer 1525'te <em>Underweysung der Messung</em>'da iki noktalı perspektifi gösterdi. Lyonlu matematikçi Girard Desargues (1591–1661) 1636'da perspektif üzerine kısa bir yazı, 1639'da konikler üzerine <em>Brouillon project</em>'i bastırdı: paralel doğruların sonsuzda bir noktada buluştuğunu varsayan bu bakış onu <strong>projektif geometrinin</strong> kurucularından biri yaptı. Ressamın kaçış noktası, o sonsuzdaki noktanın resimdeki izidir. İngilizcedeki \"vanishing point\" (kaçış noktası) terimi genellikle Brook Taylor'ın 1715 tarihli <em>Linear Perspective</em>'ine bağlanır.",

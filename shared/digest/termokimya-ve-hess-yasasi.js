@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["termokimya-ve-hess-yasasi"] = {
+  "predict": "Mavi yolun ikinci basamağında entalpi kaç kilojul bölü mol değişir?",
+  "transfer": {
+    "prompt": "A’dan B’ye geçişin entalpi değişimi −70 kJ, A’dan C’ye geçişinki −20 kJ olarak verilmiş. Aynı koşullarda C’den B’ye giden basamağı hangi iki işlemi birleştirerek bulursun?",
+    "answer": "Önce A’dan C’ye giden basamağı ters çevirirsin. Böylece C’den A’ya geçiş için +20 kJ elde edersin. Buna A’dan B’ye geçişin −70 kJ değerini eklediğinde ara hâl A elenir ve sonuç −50 kJ olur."
+  },
   slug: "termokimya-ve-hess-yasasi",
   title: "Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak",
   field: "Kimya",

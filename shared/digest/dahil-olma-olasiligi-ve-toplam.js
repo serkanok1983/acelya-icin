@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
   "minutes": 25,
   "tagline": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
   "hook": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+  "predict": "Üçüncü kartın değeri toplam tahminine kaç birim olarak yansıyacak?",
+  "transfer": {
+    "prompt": "Bir sayımda iki dükkânın her birinde 12 bisiklet görüldü. İlkinin örnekleme girme olasılığı yarım, ikincininki dörtte bir. Tahmin edilen toplama hangisi daha çok katkı yapar?",
+    "answer": "İlk dükkânın ağırlığı 2, ikincininki 4 olur. Katkıları sırasıyla 24 ve 48 bisiklettir. İkinci dükkân daha seyrek örneğe girdiği için seçildiğinde aynı gözlem toplam tahmininde iki kat ağırlık taşır."
+  },
   "bigIdea": "Seyrek seçilen birimlerin katkısı ters dahil olma olasılığıyla büyür; tasarıma göre beklenen toplam gerçek toplamı verir.",
   "story": [
     "Seçilmiş üç rafta 4, 6 ve 8 kitap sayılmıştır. İlk iki rafın örnekleme dahil olma olasılığı 0,5’tir. Üçüncü raf için tasarımın verdiği olasılığı değiştirebilirsin. Karşılaştırma aynı gözlenen yanıtların farklı tasarım bilgisiyle ne anlama geldiğini gösterir.",

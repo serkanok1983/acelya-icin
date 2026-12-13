@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
     "P ve S dalgalarının hızı kayacın sertliğinden gelir; aralarındaki gecikme uzaklığı, fayın boyutu büyüklüğü, binlerce depremin sayımı istatistiği verir. Dördünü de ölç ve kuramla karşılaştır.",
   hook:
     "Bir sismograf önce küçük, keskin bir titreme yazar; birkaç saniye sonra daha iri bir sallantı gelir. Aynı kırılmadan çıkan iki dalga neden aynı anda varmaz? Ve aradaki o birkaç saniye, depremin nerede olduğunu nasıl söyleyebilir?",
+  predict: "İlk dalga istasyona ulaştıktan kaç saniye sonra ikinci dalga gelir?",
+  transfer: {
+    prompt: "İki istasyonda aynı depremin P ve S dalgaları arasındaki gecikmeler 4 ve 12 saniye. Dalgalar her iki yolda da aynı sabit hızlarla ilerliyorsa hangi istasyon kaynağa daha uzak?",
+    answer: "P ve S dalgalarının her kilometrede biriktirdiği süre farkı iki yol için de aynıdır. İkinci istasyondaki gecikme üç kat olduğuna göre kaynak uzaklığı da üç kat olur. Gecikme bilgisi tek başına yön vermez."
+  },
   bigIdea:
     "Bir deprem kayaca iki ayrı dalga yollar: hızları kayacın <strong>sıkışmaya ve kaymaya karşı direncinden</strong> gelir; bu yüzden varışları arasındaki gecikme uzaklığı, S dalgasının geçemediği yerler de Yer'in içindeki sıvıyı ele verir.",
   story: [

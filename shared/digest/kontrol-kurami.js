@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kontrol-kurami"] = {
+  "predict": "Sol ibre hedefi ilk geçişinde ne kadar aşar, hangisi daha önce durulur?",
+  "transfer": {
+    "prompt": "Bir seranın sıcaklık ölçeri beş dakika önceki değeri gösteriyor. Isıtıcı, ölçülen sıcaklık hedefin altındayken çalışıyor. Hedefe ulaşıldığı hâlde sıcaklık neden yükselmeyi sürdürebilir?",
+    "answer": "Ölçer eski değeri ilettiği için ısıtıcı bir süre daha çalışır. Gecikmiş bilgiyle verilen düzeltme, sıcaklığı hedefin üstüne taşıyabilir. Soğuma sırasında da benzer bir gecikme yaşanırsa sıcaklık hedef çevresinde salınabilir."
+  },
   slug: "kontrol-kurami",
   title: "Kontrol Kuramı: Kutuplar, Paylar ve PID",
   field: "Mühendislik",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
   hook:
     "Kazancı biraz artırınca denetleyici hedefe daha hızlı koşar; biraz daha artırınca hedefin çevresinde sonsuza dek sallanmaya başlar. Hiçbir parçası bozulmamış bir sistemi tam olarak hangi sayı kararsız yapar, ve iki saniyelik bir gecikme neden onu yıkmaya yeter?",
   bigIdea:
-    "Geri beslemeli bir sistemin bütün davranışı kapalı çevrim <strong>kutuplarının</strong> yerinde saklıdır: sol yarı düzlemde kaldıkça sistem sakinleşir, sanal ekseni geçtikleri an salınım büyür; kazanç ve gecikme yalnızca bu kutupları taşır.",
+    "Bir düzeltmenin ardından sistemin yeniden dengeye gelip gelmeyeceğini <strong>kapalı çevrim kutuplarından</strong> okuyabilirsin. Sürekli zamanlı doğrusal modelde bütün kutuplar sol yarı düzlemdeyse bozulmanın etkisi zamanla söner. Kazanç ya da gecikme değiştiğinde bir kutup sağ yarı düzleme geçerse sistem kararsızlaşır.",
   story: [
     "Dönen iki ağırlıkla hız ayarlamak Watt'tan eskidir: rüzgâr değirmenlerinde değirmen taşlarının arasını böyle ayarlayan düzenekler kullanılıyordu ve fikir çoğu kaynakta 17. yüzyılda Christiaan Huygens'e bağlanır. James Watt <strong>merkezkaç regülatörünü</strong> 1788 dolaylarında buhar makinesine taktı: makine hızlanınca ağırlıklar açılır, buhar vanasını kısar. Ama makineler büyüdükçe regülatör fazla düzeltmeye başladı; vana açılıp kapanarak salındı. 1868'de James Clerk Maxwell, Royal Society bildirilerinde yayımlanan <em>On Governors</em> makalesinde sorunu doğrusal diferansiyel denklemlerle inceledi ve kararlılığın bir polinomun köklerine bağlı olduğunu gösterdi.",
     "Maxwell'in sorusunu genel bir kurala Edward Routh dönüştürdü. İkisi Cambridge'den tanışıktı: 1854'te Routh matematik sınavında birinci (Senior Wrangler), Maxwell ikinci olmuştu. Routh, 1877'de Adams Ödülü'nü alan kararlılık incelemesinde, kökleri hiç bulmadan yalnız katsayılardan kurulan bir tabloyla sağ yarı düzlemde kök olup olmadığını söyleyen yöntemi verdi; Adolf Hurwitz 1895'te aynı soruyu bağımsız olarak çözdü. Bugün <strong>Routh–Hurwitz ölçütü</strong> diye anılan bu yöntem, sayfanın kök yeri sekmesindeki tablodur.",

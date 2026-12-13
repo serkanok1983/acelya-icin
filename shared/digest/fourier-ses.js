@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fourier-ses"] = {
   slug: "fourier-ses",
+  predict: "Okların düşey bileşenlerini topladığında çizilen eğrinin tepe bölgesi nasıl görünür?",
+  transfer: {
+    prompt: "Bir kayıtta 440 ve 442 Hz’lik iki ton var. Aynı örnekleme hızında çeyrek saniye yerine iki saniyelik kayıt almak frekansları ayırt etmeyi neden kolaylaştırır?",
+    answer: "Frekans kutularının aralığı kayıt süresinin tersidir. Çeyrek saniyede 4 Hz olan aralık iki saniyede 0,5 Hz’e iner. Böylece iki tonun arasına daha fazla kutu sığar ama tepelerin seçilebilmesi pencereye ve gürültüye de bağlıdır."
+  },
   title: "Fourier: Bir Sesin İçindeki Sayılar",
   field: "Fizik",
   level: "Lise–Lisans",

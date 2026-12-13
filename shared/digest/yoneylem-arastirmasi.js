@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yoneylem-arastirmasi"] = {
+  "predict": "Sarı doğru çokgenden ayrılmadan hemen önce hangi köşeye dokunur?",
+  "transfer": {
+    "prompt": "Saatte bir defter ya da iki kart üretebiliyorsun. Defter başına katkı 10, kart başına 5 lira. Tek sınır dört saatlik süreyse en iyi üretim planı tek midir?",
+    "answer": "Dört defter de sekiz kart da 40 lira katkı sağlar. İki defter ve dört kart üretirsen aynı sonucu alırsın. İki ürünün saat başına katkısı eşit olduğundan bütün süreyi kullanan her uygun plan en iyidir."
+  },
   slug: "yoneylem-arastirmasi",
   title: "Yöneylem Araştırması: En İyi Karar Hangi Köşede?",
   field: "Mühendislik",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["yoneylem-arastirmasi"] = {
   hook:
     "Bir cam atölyesinin üç tesisi var; haftada 4, 12 ve 18 saat çalışabiliyorlar. Ustabaşı gelip ‘birine bir saat fazla mesai yazabilirim, hangisine yazayım?’ diye soruyor. Cevap tesise göre değişiyor: o bir saat birinde haftada 1500 lira, ötekinde 1000 lira getiriyor, üçüncüsünde tek kuruş getirmiyor. Üstelik bunu öğrenmek için fazladan tek bir cam üretmen gerekmiyor.",
   bigIdea:
-    "Doğrusal bir amacın, doğrusal kısıtlarla çevrili bir bölgedeki en iyi değeri bir <strong>köşede</strong> bulunur; her kısıtın o köşedeki <strong>gölge fiyatı</strong> ise o kaynağın bir birim fazlasının amaca ne kattığını söyler.",
+    "Doğrusal bir amaç fonksiyonunu kapalı ve sınırlı bir çokgen üzerinde en büyük yapan noktalar arasında en az bir <strong>köşe</strong> vardır. Bazen aynı kenar boyunca bütün noktalar eşit derecede iyidir. Bir kaynağın <strong>gölge fiyatı</strong>, geçerli olduğu aralıkta o kaynak arttığında en iyi değerin birim başına ne kadar değiştiğini gösterir.",
   story: [
     "Ağustos 1940'ta fizikçi Patrick Blackett, Britanya'nın uçaksavar komutanı General Frederick Pile'ın bilim danışmanı oldu. Savaşın ilk yıllarında çevresine topladığı, fizikçiden fizyoloğa uzanan karma ekip ‘Blackett'in Sirki’ diye anıldı. İşleri yeni silah icat etmek değildi; eldeki silahın nasıl kullanıldığını sayıyla incelemekti. Aktarılan sonuç çarpıcıdır: Britanya Savaşı'nın başında düşürülen her uçak için 20 000'den fazla uçaksavar mermisi harcanırken 1941'de bu sayı 4 000'e indi. Aynı yaklaşım denizde de işledi: uçaklardan atılan su bombalarının patlama derinliği 100 fitten 25 fite çekilince, dalmış denizaltılara yapılan saldırılarda batırma oranının yüzde 1'den yüzde 7'ye çıktığı aktarılır. Bu işe, 1937'de Bawdsey'deki radar çalışmalarından kalan adla <strong>operational research</strong> dendi; Türkçesi <strong>yöneylem araştırması</strong>. Blackett 1948'de Nobel Fizik Ödülü'nü aldı, ama sis odası çalışmalarıyla; savaş yıllarındaki hesaplarıyla değil.",
     "Kaynak paylaştırmanın matematiği iki ayrı yerde, birbirinden habersiz doğdu. Leonid Kantorovich 1939'da bir kontrplak işletmesinin üretimini en iyileme göreviyle uğraşırken bugün doğrusal programlama dediğimiz sorunu yazdı; çalışması Sovyetler Birliği'nde uzun süre ilgi görmedi. George Dantzig ise savaş yıllarını ABD Hava Kuvvetleri'nin istatistik biriminde geçirmiş, eğitim, ikmal ve konuşlanma planlarının masa başı hesap makineleriyle nasıl hazırlandığını yakından öğrenmişti. Orduda bu planlara ‘program’ denirdi; <strong>doğrusal programlama</strong>daki sözcük buradan gelir, bilgisayar programından değil. Dantzig 1947'de <strong>simpleks yöntemini</strong> buldu. Yöntemini aynı yıl John von Neumann'a anlattığında von Neumann, sorunun oyun kuramında üzerinde çalıştığı bir sorunla eşdeğer olduğunu görüp ikillik kuramını öne sürdü. ‘Doğrusal programlama’ adını ise 1948'de ekonomist Tjalling Koopmans önerdi. 1975 Nobel Ekonomi Ödülü ‘kaynakların en iyi dağıtımı kuramına katkıları’ için Kantorovich ile Koopmans'a verildi; Dantzig'in listede olmaması meslektaşlarının bir bölümünü öfkelendirdi.",

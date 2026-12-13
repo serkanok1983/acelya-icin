@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kepler-yasalari"] = {
+  "predict": "Eşit sürede taranan iki dilimin yay uzunlukları ve alanları nasıl karşılaştırılır?",
+  "transfer": {
+    "prompt": "Aynı yıldızın çevresinde dolanan iki küçük gezegenin yörüngelerinin büyük eksenleri eşit. Biri yıldıza çok daha fazla yaklaşıyor. Hangisi turunu daha erken tamamlar?",
+    "answer": "İkisi de bir turu aynı sürede tamamlar. Kepler’in üçüncü yasasında dönemi belirleyen yarı büyük eksen ikisinde de aynıdır. Daha basık yörüngedeki gezegen, yıldızın yakınında hızlanır ve uzakta yavaşlar."
+  },
   slug: "kepler-yasalari",
   title: "Kepler Yasaları: Sekiz Yay Dakikalık İnat",
   field: "Fizik",

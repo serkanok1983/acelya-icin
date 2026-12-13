@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["havza-hidrograflari"] = {
   "slug": "havza-hidrograflari",
+  "predict": "Her havzada damlaların çıkışa en sık ulaştığı an ne zaman olur?",
+  "transfer": {
+    "prompt": "Bir derede debi bir saat boyunca 6 m³/s, öbüründe üç saat boyunca 2 m³/s. Bu aralıklarda hangi dereden daha çok su geçer?",
+    "answer": "İlk dereden 6 × 3.600 = 21.600 m³, ikinciden 2 × 10.800 = 21.600 m³ su geçer. İlk derenin debisi daha yüksek olsa da ikinci derenin uzun süre akması hacimleri eşitler."
+  },
   "title": "İki Havzanın Hidrografı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

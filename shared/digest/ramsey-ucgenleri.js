@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ramsey-ucgenleri"] = {
   "minutes": 25,
   "tagline": "Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?",
   "hook": "Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?",
+  "predict": "B ile C arasındaki bağ hangi tek renkli üçgeni tamamlayacak?",
+  "transfer": {
+    "prompt": "Beş arkadaşın her ikilisi ya birlikte bir şarkı söylemiş ya da hiç söylememiş. Herkes yalnızca çemberdeki iki komşusuyla söylemişse içindeki üç çiftin de aynı durumda olduğu bir üçlü bulabilir misin?",
+    "answer": "Şarkı söylemiş çiftleri birleştirdiğinde bir beşgen oluşur. Diğer çiftleri birleştirdiğinde de köşegenler boyunca beş adımlık bir çevrim elde edersin. İki çevrim de üçgen içermez, dolayısıyla beş kişiyle böyle bir üçlü garanti edilemez."
+  },
   "bigIdea": "Altı noktadan üçünü seçmenin yirmi yolu vardır. Bir üçlünün üç kenarına bak: üçü kırmızıysa kırmızı sayımına, üçü maviyse mavi sayımına ekle. Karışık renkli üçgenler hiçbir sayacı artırmaz. Aynı üç köşenin farklı sırası yeni üçgen oluşturmaz.",
   "story": [
     "Altı noktayı 0'dan 5'e numaralandırıp bir çember üzerinde işaretle. Komşu noktalar arasındaki altı kenar kırmızı, öteki bağlar mavi başlıyor. Sürgü sırasıyla 0–2, 1–3, 2–4 ve 3–5 bağlarını kırmızıya çeviriyor. Her farklı nokta üçlüsünü yalnız bir kez say.",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hilbert-egrisi"] = {
   slug: "hilbert-egrisi",
+  predict: "Yol başlangıçtan sona kaç hücrenin merkezine uğrayacak, bir hücreye tekrar girecek mi?",
+  transfer: {
+    prompt: "Bir haritanın karelerini Hilbert sırasıyla numaraladın. Yan yana iki numaranın kareleri komşuysa kenar paylaşan her iki karenin numaraları da ardışık mıdır?",
+    answer: "Dört karelik ilk desende yol bir U çizer. Yolun ilk ve son kareleri kenar paylaşır ama numaraları 1 ve 4’tür. Bu küçük örnek, komşuluğun ters yönde her zaman korunmadığını gösterir."
+  },
   title: "Hilbert Eğrisi: Bir Çizgi Kareyi Doldurabilir mi?",
   field: "Matematik",
   level: "Lise–Lisans",

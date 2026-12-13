@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ozel-adlarda-yazim-varyantlari"] = {
+  "predict": "İki siparişi aynı kişiye bağlarken mahalle dışında hangi ayrıntı kararını etkiler?",
+  "transfer": {
+    "prompt": "Bir kitabın kapağında “S. Çelik”, önsözünde “Selma Çelik” yazıyor. Başka bir kitapta da “S. Çelik” imzasını gördün. Dizininde bu üç adı nasıl ilişkilendirirsin?",
+    "answer": "İlk kitaptaki imzaların aynı kişiye ait olduğunu eser içindeki görev ve atıflardan sınarsın. İkinci kitap için tek başına baş harf yeterli olmaz. Her yazımı kaynağıyla saklarsan yeni bir belge geldiğinde eşlemeyi düzeltebilirsin."
+  },
   "slug": "ozel-adlarda-yazim-varyantlari",
   "title": "Özel Adlarda Yazım ve Kimlik Eşleme",
   "field": "Dil ve Edebiyat",

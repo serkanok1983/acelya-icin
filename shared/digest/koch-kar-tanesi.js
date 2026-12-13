@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["koch-kar-tanesi"] = {
+  "predict": "Dört tur sonunda ilk sınırın yerinde kaç küçük doğru parçası olacak?",
+  "transfer": {
+    "prompt": "Bir terzi, kenarları Koch kuralıyla işlenmiş bir örtüye 81 cm şerit ayırmış. Desene iki ayrıntı adımı daha eklerse kenarı dolaşmak için kaç santimetre şerit gerekir?",
+    "answer": "Her adımda bir parçanın yerini, her biri onun üçte biri uzunluğunda dört parça alır. İlk adımda çevre 108 cm’ye, ikincide 144 cm’ye çıkar. Örtünün kapladığı alandaki küçük artış, şerit ihtiyacını gizleyebilir."
+  },
   slug: "koch-kar-tanesi",
   title: "Koch Kar Tanesi: Alan ve Sınır",
   field: "Matematik",

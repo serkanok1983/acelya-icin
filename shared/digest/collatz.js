@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["collatz"] = {
   minutes: 35,
   tagline: "27 sayısı 1'e gitmeden önce 9232'ye yükselir. Kesin tam sayılarla bu yolu izle; durma süresini, karşı örneği ve hesap ile ispat arasındaki farkı ayır.",
   hook: "27'yi al: tekse üç katının bir fazlasını yaz, çiftse ikiye böl. Sonunda 1'e varıyorsun, ama önce 9232'ye tırmanıp 111 adım dolaşıyorsun. Aynı sonun her pozitif tam sayı için geleceğini neden hâlâ söyleyemiyoruz?",
+  predict: "Seçtiğin başlangıçtan kaç adım sonra altıyla başlayan yolun ilk ortak sayısına ulaşacaksın?",
+  transfer: {
+    prompt: "13’ten başlayan Collatz yolunun 1’e ulaştığını biliyorsun. Bütün basamakları yeniden hesaplamadan 26, 52 ve 104 için ne söyleyebilirsin?",
+    answer: "Üçü de çift olduğu için ilk adımları yarıya bölerek izleyebilirsin. 104’ten 52’ye, oradan 26’ya ve sonra 13’e gelirsin. Böylece bu üç yolun da geri kalanını 13 için bildiğin sonuçla tamamlamış olursun."
+  },
   bigIdea: "Collatz varsayımı tek bir kesin kuralın bütün pozitif tam sayılardaki geleceğini sorar; çok sayıda yörünge hesaplamak, sonsuz ailenin tamamı için kanıt vermek değildir.",
   story: [
     "Bu sorunun bir doğum günü varmış gibi tek bir tarih söylemek cazip, fakat tarihsel kayıt daha dağınıktır. Jeffrey Lagarias'ın açıklamalı kaynakçası problemi Lothar Collatz'a bağlar ve en az 1950'lerin başından beri dolaştığını belirtir. Collatz, 1986'da yayımlanan geçmişe dönük anlatısında, 1952'de Hamburg'a geldiğinde soruyu Helmut Hasse'ye anlattığını söyler. Bir matematikçinin bir başkasına aktardığı basit kural, Syracuse problemi ve 3n + 1 problemi gibi farklı adlarla yayıldı. Kolay anlatılması, kolay çözülmesi anlamına gelmedi.",

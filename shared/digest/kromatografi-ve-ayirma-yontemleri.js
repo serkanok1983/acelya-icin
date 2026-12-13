@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kromatografi-ve-ayirma-yontemleri"] = {
+  "predict": "Çözücü ilerlerken hangi iki lekeyi birbirinden ayırmak daha güç olur?",
+  "transfer": {
+    "prompt": "İki boya lekesi bir kâğıt üzerinde aynı yüksekliğe ulaştı. Başka bir çözücüyle yapılan ikinci denemede lekeler ayrıldı. İlk denemeden hangi sonucu çıkarabilirdin?",
+    "answer": "İlk çözücüde boyaların kâğıt ve çözücü arasındaki dağılımları birbirine yakın olabilir. Aynı mesafeyi almaları kimliklerini belirlemeye yetmez. İkinci çözücü, boyalar arasındaki ilk deneyde görünmeyen bir farkı ortaya çıkarır."
+  },
   slug: "kromatografi-ve-ayirma-yontemleri",
   title: "Kromatografi: Tutunma, Seçicilik ve Piklerin Yarışı",
   field: "Kimya",

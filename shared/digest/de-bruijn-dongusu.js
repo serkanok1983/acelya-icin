@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["de-bruijn-dongusu"] = {
   "minutes": 25,
   "tagline": "Yalnız sıfır ve bir kullanarak sekiz olası üçlünün her birini bir halkada tam bir kez gösterebilir misin?",
   "hook": "Yalnız sıfır ve bir kullanarak sekiz olası üçlünün her birini bir halkada tam bir kez gösterebilir misin?",
+  "predict": "Pencere başlangıca döndüğünde toplam kaç farklı üçlü görmüş olacaksın?",
+  "transfer": {
+    "prompt": "Bir bileklikte siyah ve beyaz boncuklar var. Başlangıç boncuğunu değiştirerek saat yönünde okuyabileceğin her olası renk ikilisini tam bir kez görmek istiyorsun. En az kaç boncuk gerekir?",
+    "answer": "Dört farklı sıralı ikili için dört başlangıç konumu gerekir. Siyah, siyah, beyaz, beyaz dizilimi yeterlidir. Son beyazdan ilk siyaha geçerken okuduğun ikili, açık bir dizide gözden kaçacak dördüncü olasılığı tamamlar."
+  },
   "bigIdea": "İki olasılıklı üç konum 2³ = 8 farklı sözcük üretir. Halkada sekiz başlangıç vardır. Her başlangıçtan üç işaret okunduğunda bu sekiz pencerenin hepsi farklıysa halka, iki simgeli ve üçüncü mertebeden bir de Bruijn döngüsüdür.",
   "story": [
     "Bir kâğıt şeride 00010111 yazıp uçlarını yapıştır. Saydam bir pencereden art arda üç işaret görülebiliyor. Pencereyi birer yer kaydırırken okuduğun üçlüleri kaydet. Şeridin sonuna geldiğinde pencere halkanın başındaki işaretleri de görür.",

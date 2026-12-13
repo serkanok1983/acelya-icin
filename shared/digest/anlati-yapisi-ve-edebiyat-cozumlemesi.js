@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["anlati-yapisi-ve-edebiyat-cozumlemesi"] = {
     "Bir öykünün ne anlattığı başka, nasıl anlattığı başka. Aristoteles, Freytag, Propp ve Genette'nin araçlarıyla Oidipus'u, iki masalı, Odysseia'yı ve Poe'nun anlatıcısını kendin çözümle; araçların nerede yetmediğini de gör.",
   hook:
     "Odysseia, Odysseus'un yirmi yıllık serüvenini yirminci yılın son haftalarından başlatır; Truva'nın düşüşünü bir ozanın şarkısından, Kyklops'u kahramanın kendi ağzından, gençlik yarasını yaşlı dadısı yara izini tanıdığı anda öğreniriz. Olayları yaşandıkları sıraya dizmeye kalksan, on iki parçalık bir özetin içinde kaç düğümü çözmen gerekir?",
+  predict: "Aynı olaya giden iki bağlantı mutlaka zamanda geriye dönüş mü gösterecek?",
+  transfer: {
+    prompt: "Bir öykünün ilk cümlesi “Yıllar sonra bu fotoğrafı yırtacaktı” olsun. Ardından fotoğrafın çekildiği öğlene dönüyoruz. Açılış, okurun merakını nasıl yönlendirir?",
+    answer: "Fotoğrafın başına gelecek şeyi daha ilk cümlede öğreniriz. Merak, onu yırtmaya neyin yol açacağına kayar. Öğle sahnesindeki küçük bir bakış bile gelecekteki kopuşa dair ipucu gibi okunabilir."
+  },
   bigIdea:
     "Bir anlatıda olayların kendisi (<strong>fabula</strong>, öykü) ile onların sunuluşu (<strong>syuzhet</strong>, anlatı) ayrı ayrı incelenebilir; Freytag'ın piramidi, Propp'un işlevleri ve Genette'nin sıra, süre, sıklık, odaklanma ve ses kavramları bu ikisi arasındaki ilişkiyi ölçen <em>okuma araçlarıdır</em>, yasalar değil.",
   story: [

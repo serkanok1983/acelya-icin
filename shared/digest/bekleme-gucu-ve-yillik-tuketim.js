@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
   "minutes": 25,
   "tagline": "Bekleme modundaki küçük bir güç farkı yıl sonunda ne kadar enerjiye dönüşür? Enerji, gücün süreyle birikimidir.",
   "hook": "Bekleme modundaki küçük bir güç farkı yıl sonunda ne kadar enerjiye dönüşür? İki aygıt aynı işlevi görüyor, bekleme modunda biri 4 W, diğeri 0,5 W çekiyor.",
+  "predict": "Takvim son güne geldiğinde iki sayaç arasında kaç kilovatsaat fark oluşur?",
+  "transfer": {
+    "prompt": "Bir ekran günde bir saat 40 W güçle çalışıyor, kalan 23 saatte 2 W çekiyor. Günlük tüketimin çoğu hangi sırada gerçekleşiyor?",
+    "answer": "Çalışma sırasında 40 Wh, beklerken 2 × 23 = 46 Wh enerji harcanır. Beklemedeki güç yirmide bir düzeyinde olsa da bekleme süresi yeterince uzun olduğu için günlük toplamda bu pay daha büyüktür."
+  },
   "bigIdea": "Enerji, gücün süreyle birikimidir. Watt ile kilovatsaat arasındaki dönüşüm yapıldığında düşük ama uzun süren bir yük görünür hale gelir.",
   "story": [
     "İki aygıt aynı işlevi görüyor, bekleme modunda biri 4 W, diğeri 0,5 W çekiyor. Her gün seçtiğin süre boyunca bu modda kalıyorlar. Yalnız bekleme tüketimini 365 gün boyunca topla. Bekleme saati sıfırken bu grafikten toplam elektrik tüketimi okunur mu?",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinema-akimlari"] = {
   "slug": "sinema-akimlari",
+  "predict": "Son karede sıranın başındaki yolcu ilk konumundan ne kadar ilerlemiş olacak?",
+  "transfer": {
+    "prompt": "Bir iş görüşmesi sahnesinde koridor giderek daralıyor, kapıların gölgeleri adayın üstüne eğiliyor. Bu görüntüyü dışavurumculukla ilişkilendirirken hangi ayrıntıyı öne çıkarırsın?",
+    "answer": "Mekânın çizgileri adayın sıkışmışlık duygusuna biçim veriyor. Dekor ve ışık aracılığıyla iç dünyayı görünür kılan bu seçim dışavurumcu bir okumayı destekler. Filmi belirli bir akıma yerleştirmek için yapım koşullarını da araştırırsın."
+  },
   "title": "Sinema Akımları",
   "field": "Sinema",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorenz-egrisi-ve-gini"] = {
+  "predict": "Aktarımdan sonra en düşük gelirli iki kişinin toplam payı yüzde kaç olacak?",
+  "transfer": {
+    "prompt": "Bir kasabada herkesin geliri tam iki katına çıktı. En düşük ve en yüksek gelir arasındaki para farkı büyüdü. Lorenz eğrisi ve Gini katsayısı da değişir mi?",
+    "answer": "Her grubun toplam geliri ile kasabanın toplam geliri aynı oranda artar. Dolayısıyla grupların gelir payları korunur. Lorenz eğrisi yerinde kalır ve ondan hesaplanan Gini katsayısı da aynı çıkar."
+  },
   "slug": "lorenz-egrisi-ve-gini",
   "title": "Lorenz Eğrisi ve Gini Katsayısı",
   "field": "Toplum ve Ekonomi",

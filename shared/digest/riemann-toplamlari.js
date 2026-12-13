@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["riemann-toplamlari"] = {
     "Dikdörtgen, yamuk, parabol ve rastgele nokta: aynı alanı dört yolla ölç, hatanın n ile hangi hızda eridiğini log–log grafikte gör, tek boyutta kaybeden Monte Carlo'nun çok boyutta neden kazandığını hesapla.",
   hook:
     "Çeyrek çemberin altındaki alanı, yüksekliği sol uçtan alınan 100 dikdörtgenle ölçüp 4 ile çarparsan π için 3.160 bulursun; yüksekliği dilimin ortasından alırsan 3.14194, ünlü Simpson kuralıyla ise daha kötü bir 3.14113. Rastgele 10 000 noktayla ölçen Monte Carlo 3.146'da kalır, ama on boyutlu bir integralde yarışı o kazanır. En iyi yöntem neden fonksiyona ve boyuta göre değişir?",
+  predict: "Dikdörtgenlerin toplam alanı eğrinin altındaki alandan büyük mü olacak?",
+  transfer: {
+    prompt: "Bir musluktan akan suyun debisi on dakika boyunca dakikada 2 litreden 6 litreye doğrusal artıyor. Her dakikanın başında debiyi ölçüp o dakika boyunca sabit varsayarsan toplamı kaç litre eksik bulursun?",
+    answer: "Debi her dakika 0,4 litre/dakika artar. Grafikteki her dikdörtgenin üstünde alanı 0,2 litre olan bir üçgen kalır. On üçgenin alanı 2 litre eder, dolayısıyla gerçek 40 litre yerine 38 litre hesaplarsın."
+  },
   bigIdea:
     "Belirli integral, dilimler incelirken Riemann toplamlarının yerleştiği sayıdır; sayısal kurallar bu sayıya farklı hızlarla yaklaşır: düzgün bir fonksiyonda hata Δx<sup>p</sup> gibi küçülür (sol ve sağ uçta p = 1, orta nokta ve yamukta 2, Simpson'da 4), pürüz bu mertebeyi düşürür, rastgele örnekleme ise boyuttan bağımsız ama yavaş bir 1/√n hızıyla ilerler.",
   story: [

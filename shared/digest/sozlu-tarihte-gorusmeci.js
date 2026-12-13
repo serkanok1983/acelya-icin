@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
   "slug": "sozlu-tarihte-gorusmeci",
+  "predict": "İkinci görüşmede ilk duyguyu kimin adlandırmasını beklersin, soruda hangi ipucu var?",
+  "transfer": {
+    "prompt": "Eski bir istasyon çalışanına “Son tren giderken peron sessiz miydi?” diye sormayı düşünüyorsun. Tanığın hatırladığı seslere kendi beklentini katmamak için sorunu nasıl değiştirirsin?",
+    "answer": "Önce son tren giderken peronda neler olduğunu anlatmasını iste. Ardından o andan hangi sesleri hatırladığını sorabilirsin. Böylece sessizlik sözcüğünü ilk kimin kullandığını da görüşme kaydından izleyebilirsin."
+  },
   "title": "Sözlü Tarihte Görüşmecinin Sorusu",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "İskelede yapılan eski bir şenliği anlatan iki kısa görüşme kaydını karşılaştır. İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
   "hook": "İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
-  "bigIdea": "Alıntıyı kullanırken sorunun bu sözcüğü içerdiğini belirtmek, anlatıcının kendi seçtiği ayrıntıyla ona sunulan çerçeveyi ayırt etmeyi sağlar. İkinci yanıtta anlatıcı görme ve işitme sırasını kendi sözcükleriyle kurar.",
+  "bigIdea": "Bir sözlü tarih kaydını incelerken soruyu da yanıtla birlikte oku. Tanık bir duyguyu kendiliğinden mi adlandırıyor, yoksa görüşmecinin sunduğu bir sözcüğü mü onaylıyor? Bu ayrım, alıntıya hangi anlamı verebileceğini belirler.",
   "story": [
     "İskelede yapılan eski bir şenliği anlatan iki kısa görüşme kaydını karşılaştır. Konuşan kişi kadar soruyu soranın kullandığı niteleme de alıntının bağlamına girer. Söylenen sözü tek başına çekip çıkarmak bir hatırayı kendiliğinden oluşmuş bir yargı gibi gösterebilir.",
     "““Kalabalık sizi korkuttu mu?” / “Evet, biraz tedirgindim.”” ““İskelede o günü nasıl hatırlıyorsunuz?” / “Önce fenerleri gördüm; sonra gürültü arttı.”” Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz. Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."

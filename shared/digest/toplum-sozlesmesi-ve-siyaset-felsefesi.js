@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
+  "predict": "Dağıtım kararına itiraz edildiğinde belge ilk kararı veren masaya mı dönecek?",
+  "transfer": {
+    "prompt": "Bir ada halkı fırtına sırasında limanın yönetimini tek bir kurula bırakıyor. Fırtına geçince kurulun aynı yetkileri süresiz kullanması gerektiği sonucunu çıkarabilir misin?",
+    "answer": "Kararların hızlanması kurulun o sırada ne işe yaradığını açıklayabilir. Locke’un yaklaşımından bakarsan halkın kurula hangi amaçla ve hangi sınırlar içinde yetki verdiğini de sorarsın. Geçici bir yetkinin süresiz kullanılması ayrıca gerekçe ister."
+  },
   "slug": "toplum-sozlesmesi-ve-siyaset-felsefesi",
   "title": "Toplum Sözleşmesi ve Siyaset Felsefesi",
   "field": "Toplum ve Ekonomi",

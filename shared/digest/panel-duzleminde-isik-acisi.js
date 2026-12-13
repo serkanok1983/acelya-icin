@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
+  "predict": "Panel döndüğünde altın parantezin uzunluğu başlangıçtaki değerin yaklaşık yüzde kaçı olur?",
+  "transfer": {
+    "prompt": "Güneş ışığı bir tavan penceresine dik düşüyor. Işınların yönüyle pencerenin normali arasındaki açıyı 60° yaparsan içeri giren doğrudan ışık nasıl değişir?",
+    "answer": "Işınlara karşıdan bakınca pencerenin görünen alanı yarıya iner çünkü 60°’nin kosinüsü 0,5’tir. Camdaki kayıpları yok sayarsan içeri giren doğrudan ışığın gücü de yarıya iner. Gökyüzünden yayılan ışık için aynı oranı kullanamazsın."
+  },
   "slug": "panel-duzleminde-isik-acisi",
   "title": "Panel Düzleminde Işığın Geliş Açısı",
   "field": "Mühendislik",

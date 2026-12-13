@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
   "minutes": 25,
   "tagline": "İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır.",
   "hook": "İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Bir besleme hattı yolcusunu terminalde indiriyor.",
+  "predict": "Yolcu ikinci perona vardıktan kaç dakika sonra ilk araca binebilir?",
+  "transfer": {
+    "prompt": "Vapurdan 08.04’te iniyorsun. Tramvay durağına yürümek dört dakika sürüyor. Tramvay 08.07 ve 08.17’de kalkıyor. Vapuru iki dakika erkene almak varışına kaç dakika kazandırır?",
+    "answer": "İlk tarifede durağa 08.08’de varır, 08.17 seferine binersin. Yeni tarifede 08.06’da duraktasın ve 08.07 seferine yetişirsin. İki dakikalık kayma sana bir sefer aralığı, yani on dakika kazandırır."
+  },
   "bigIdea": "Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır. Tarifenin kaydırılması bir geliş saatini iyileştirirken başka bir geliş saatini kötüleştirebilir.",
   "story": [
     "Bir besleme hattı yolcusunu terminalde indiriyor. Yolcunun diğer perona yürümesi iki dakika. İkinci hattın araçları on iki dakikada bir kalkıyor. İlk tarifede sıfırıncı, ikinci tarifede altıncı dakika kalkış dakikası. Başlangıçta inen yolcu hangi tarifede daha çabuk devam eder?",

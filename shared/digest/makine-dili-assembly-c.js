@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["makine-dili-assembly-c"] = {
+  "predict": "Toplam hangi yazmaca yazılır, hangi yazmaç eski değerini korur?",
+  "transfer": {
+    "prompt": "Sekiz bitlik bir işlemci 127 ile 1’i topladığında sonuç bitleri 10000000 oluyor. Bu diziyi iki program neden farklı sayılar olarak gösterebilir?",
+    "answer": "İşaretsiz okumada en soldaki bitin değeri 128’dir. İkinin tümleyeni gösteriminde aynı bit −128 ağırlığını taşır. Böylece 128 işaretsiz aralığa sığarken işaretli toplamada taşma olur."
+  },
   slug: "makine-dili-assembly-c",
   title: "Makine Dili, Assembly ve C: Soyutlamanın Üç Katı",
   field: "Bilgisayar Bilimi",

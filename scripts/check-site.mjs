@@ -411,6 +411,9 @@ for (const slug of pages) {
   if (!(Number.isFinite(d.minutes) && d.minutes >= 5 && d.minutes <= 90)) err(`${w("minutes")}: 5–90 arası sayı olmalı`);
   checkText(w("tagline"), d.tagline, 60, 240);
   checkText(w("hook"), d.hook, 60, 420);
+  checkText(w("predict"), d.predict, 20, 220);
+  checkText(w("transfer.prompt"), d.transfer?.prompt, 30, 400);
+  checkText(w("transfer.answer"), d.transfer?.answer, 60, 650);
   checkText(w("bigIdea"), d.bigIdea, 40, 360);
   if (checkArray(w("story"), d.story, 2, 4)) d.story.forEach((p, i) => checkText(w(`story[${i}]`), p, 200, 1400));
   if (checkArray(w("core"), d.core, 3, 5)) {
@@ -426,6 +429,7 @@ for (const slug of pages) {
     if (d.lab.intro) checkHtml(w("lab.intro"), d.lab.intro);
     d.lab.experiments.forEach((e, i) => ["title", "predict", "do", "observe", "explain"].forEach((k) => checkText(w(`lab.experiments[${i}].${k}`), e[k], k === "title" ? 4 : 30, k === "title" ? 90 : 600)));
     d.lab.experiments.forEach((e, i) => {
+      if (e.id === "deney-yeni-ornek") err(w(`lab.experiments[${i}].id`) + ": yeni örnek bağlantısı ayrılmıştır");
       if (e.id !== undefined && !/^deney-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id)) err(w(`lab.experiments[${i}].id`) + ": geçersiz deney bağlantısı");
     });
   }

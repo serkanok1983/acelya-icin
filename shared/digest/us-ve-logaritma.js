@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["us-ve-logaritma"] = {
+  "predict": "Beş katlamadan sonra kâğıdın kesitinde kaç katman saymayı beklersin?",
+  "transfer": {
+    "prompt": "Bir dosyanın boyutu her işlemde ikiye katlanıyor. 3 MB ile başlarsan 100 MB sınırını aşacağın ilk adımı logaritmayla nasıl bulursun?",
+    "answer": "Aradığın sayı, 100/3’ün 2 tabanındaki logaritmasından büyük en küçük tam sayıdır. Beş katlanmada 3 × 32 = 96 MB’a ulaşırsın. Altıncı adımda boyut 192 MB’a çıktığı için sınır ilk kez aşılır."
+  },
   slug: "us-ve-logaritma",
   title: "Üs ve Logaritma: Çarparak Büyümenin Dili",
   field: "Matematik",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["us-ve-logaritma"] = {
   hook:
     "Her adımda 10 ekleyen bir sayı ile her adımda %10 büyüyen bir sayı 100'den yola çıksın. İlk adımda ikisi de 110'dur; 30 adım sonra biri 400'de, öteki 1744,94'te. Aradaki farkı yaratan şey tek bir sözcük: çarpmak.",
   bigIdea:
-    "Üs, tekrarlı çarpmanın kısaltmasıdır ve bütün kuralları çarpanları saymaktan çıkar; <strong>logaritma</strong> da “kaçıncı kuvvet?” sorusunun cevabıdır. Bu yüzden logaritma çarpmayı toplamaya, “kaç katı?” sorusunu “kaç birim fark?” sorusuna çevirir.",
+    "Beş tane 2’yi birbiriyle çarparak 32’ye ulaşırsın. Peki 32’yi elde etmek için 2’nin kaçıncı kuvvetini almalısın? <strong>Logaritma</strong> bu sorunun yanıtını verir. Aynı tabanın kuvvetlerini çarparken üsleri topladığın için logaritmalarla çarpma işlemini toplamaya dönüştürebilirsin.",
   story: [
     "1614'te İskoç matematikçi John Napier, <em>Mirifici logarithmorum canonis descriptio</em> adlı kitabını yayımladı. Fikri hesapçının işini kökten değiştirdi: uzun çarpma ve bölmeler, tablodan okunan logaritmaların toplanıp çıkarılmasına indirgenebiliyordu. Kitap iki yıl sonra Edward Wright'ın çevirisiyle İngilizceye de geçti.",
     "İngiliz matematikçi Henry Briggs Mart 1615'te bir dostuna yazdığı mektupta Napier'in logaritmalarının kafasını meşgul ettiğini anlatıyordu; aynı yaz Edinburgh'a gidip Napier'le bir ay geçirdi. Briggs 10 tabanını daha önce mektupla önermişti; görüşmede Napier de 10 tabanlı ve log 1 = 0 olan tabloları savundu. Tabloları hazırlamak Briggs'e düştü. Okulda “log” diye yazılan <strong>bayağı logaritma</strong> bu görüşmenin mirasıdır. Elektronik hesap makinelerinden önce uzun hesaplar böyle tablolarla yapılırdı.",

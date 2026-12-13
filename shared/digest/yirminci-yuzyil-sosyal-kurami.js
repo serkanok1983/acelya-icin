@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
+  "predict": "En uzun ve en kısa konuşmalar arasında kaç dakika fark olacak?",
+  "transfer": {
+    "prompt": "Bir mahalle kütüphanesi kitap alışverişini kolaylaştırmak için takas günleri düzenliyor. Birkaç ay sonra katılımcılar birbirlerinin çocuklarına ders vermeye başlıyor. Merton’un kavramlarıyla bu iki sonucu nasıl ayırırsın?",
+    "answer": "Kitapların el değiştirmesi etkinliğin amaçlanan ve bilinen açık işlevidir. Ders yardımlaşması başlangıçta amaçlanmamış ve katılımcılarca takas günlerinin bir sonucu olarak fark edilmemişse örtük işlev sayılabilir. Ayrımı yaparken düzenleyenlerin hangi sonuçları beklediğini de araştırırsın."
+  },
   "slug": "yirminci-yuzyil-sosyal-kurami",
   "title": "20. Yüzyıl Sosyal Kuramı",
   "field": "Toplum ve Ekonomi",

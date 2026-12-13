@@ -511,7 +511,8 @@ if (process.argv.includes("--browser")) {
       eq(await lab3Results.nth(0).textContent(), "209,4 km/s", `${width}px Lab 3 sıfırlama`);
 
       // Kayıtlı Tahmin Atölyesi (#tayf-kaymasi-atolyesi) uçtan uca denetimi
-      const navWorkshop = page.getByRole("link", { name: "Atölye", exact: true });
+      await page.getByRole("button", { name: "Ders akışı" }).click();
+      const navWorkshop = page.getByRole("link", { name: "Uygulama", exact: true });
       eq(await navWorkshop.getAttribute("href"), "#tayf-kaymasi-atolyesi", `${width}px ders içi Atölye bağı`);
       await navWorkshop.click();
       ok(

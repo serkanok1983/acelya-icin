@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["surekli-kesir-yakinsaklari"] = {
   "slug": "surekli-kesir-yakinsaklari",
+  "predict": "Ardışık yaklaşımlar köşegenin hep aynı tarafında mı kalacak?",
+  "transfer": {
+    "prompt": "Kenar uzunluğu 12 santimetre olan bir karenin köşegeni için 17 santimetrelik bir şerit kestin. Hesap makinesi kullanmadan şeridin kısa mı uzun mu olduğunu nasıl anlarsın?",
+    "answer": "Köşegen uzunluğunun karesi 12’nin karesinin iki katı, yani 288’dir. Şerit uzunluğunun karesi 289 olduğu için şerit biraz uzun gelir. Demek ki 17/12 kesri de √2’nin biraz üzerindedir."
+  },
   "title": "Sürekli Kesirle Karekök İkiye Yaklaşmak",
   "field": "Matematik",
   "level": "Lise–Lisans",

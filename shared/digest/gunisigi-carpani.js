@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gunisigi-carpani"] = {
   "slug": "gunisigi-carpani",
+  "predict": "Dışarıdaki aydınlık seçilen düzeye geldiğinde masalarda kaçar lüks okunur?",
+  "transfer": {
+    "prompt": "Kapalı bir günde dışarıda 12.000 lüks, masanda 240 lüks ölçtün. Gökyüzündeki parlaklık dağılımı aynı kalırken dışarıdaki değer 8.000 lükse inerse masanda ne beklersin?",
+    "answer": "İlk ölçümde masadaki aydınlığın dış aydınlığa oranı yüzde 2’dir. Aynı oranla 8.000 lüksün yüzde 2’si 160 lüks eder. Birinin perdeyi çekmesi bu tahminin dayandığı koşulu değiştirir."
+  },
   "title": "Günışığı Çarpanı ile İç Mekânı Okumak",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

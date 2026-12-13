@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kalite-kontrol-ve-istatistiksel-surec-kontrolu"] = {
   "slug": "kalite-kontrol-ve-istatistiksel-surec-kontrolu",
+  "predict": "Son beş ölçümden kaçı sarı çizginin üzerinde kalır, bu sıra ne düşündürür?",
+  "transfer": {
+    "prompt": "Bir matbaada son sekiz kitabın sırtı da süreç ortalamasından kalın çıkıyor. Hepsi siparişte istenen aralıkta. Yine de makine ayarına bakar mısın?",
+    "answer": "Ölçülerin art arda ortalamanın aynı tarafında kalması süreçte bir kaymaya işaret edebilir. Sipariş sınırları her bir kitabın kabul edilip edilemeyeceğini gösterir. Üretimde neyin değiştiğini anlamak için ölçümlerin sırasına da bakarsın."
+  },
   "title": "Süreç Sinyali ve Ürün Şartnamesi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

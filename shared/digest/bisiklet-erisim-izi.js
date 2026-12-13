@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
   "minutes": 25,
   "tagline": "Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir.",
   "hook": "Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? İki mahallede bisikletli dakikada 200 metre ilerliyor.",
+  "predict": "Sürüş bitince daha dolambaçlı ağda kuş uçuşu kaç metreye erişilebilir?",
+  "transfer": {
+    "prompt": "Haritada iki kilometre uzaktaki kütüphaneye gitmek için nehir yüzünden üç kilometre pedal çeviriyorsun. Yeni köprüyle yol 2,4 kilometreye iniyor. Saatte 12 kilometre hızla kaç dakika kazanırsın?",
+    "answer": "Eski rotanın dolambaç katsayısı 1,5, yenisininki 1,2 olur. Saatte 12 kilometre, dakikada 200 metre demektir. Yol 600 metre kısaldığı için üç dakika kazanırsın."
+  },
   "bigIdea": "Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir. Bu mesafeyi dolambaç katsayısına bölmek iki nokta arasındaki doğrusal uzaklığı verir.",
   "story": [
     "İki mahallede bisikletli dakikada 200 metre ilerliyor. Birinci ağda en kısa kullanılabilir yol kuş uçuşu uzaklığın 1,2 katı. İkinci ağda nehir geçişleri nedeniyle bu katsayı 1,6 oluyor. Kısa bir sürüşte bile iki mahallede erişim farkı görülür mü?",

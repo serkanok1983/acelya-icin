@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lineer-cebir-ve-ozdegerler"] = {
+  "predict": "Germe bittiğinde çapraz ok ilk doğrultusunu koruyacak mı?",
+  "transfer": {
+    "prompt": "Bir resmin yatay ve düşey koordinatlarını yer değiştiren bir dönüşüm uyguluyorsun. Hangi doğrultudaki oklar aynen kalır, hangileri tersine döner?",
+    "answer": "İki bileşeni eşit olan oklar değişmez, dolayısıyla bu doğrultunun özdeğeri 1’dir. Bileşenleri birbirinin ters işaretlisi olan oklar tersine döner ve özdeğer −1 olur. Dönüşümü iki kez uygularsan bütün oklar başlangıca döner."
+  },
   slug: "lineer-cebir-ve-ozdegerler",
   title: "Lineer Cebir: Eleme, Alt Uzaylar ve Spektrum",
   field: "Matematik",

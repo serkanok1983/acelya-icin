@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
   "minutes": 35,
   "tagline": "Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.",
   "hook": "Aynı kalabalık görüntüsü bir olguya kanıt, bir kişinin bakışı ya da yalnız hareket ve ışık ilişkisi olarak nasıl sunulabilir?",
+  "predict": "İskelede kimse yer değiştirmese de görüntüden sayabildiğin yolcu sayısı azalacak mı?",
+  "transfer": {
+    "prompt": "Bir belgeselde aynı boş meydan çekimi art arda üç kez gösteriliyor. Anlatıcı, meydanın üç sabah üst üste boş kaldığını söylüyor. Bu kurgu hangi soruyu açık bırakır?",
+    "answer": "Tek çekimin tekrarı sessizliği ve bekleyişi hissettirebilir. Üç ayrı sabah hakkındaki iddia içinse çekimlerin hangi günlere ait olduğunu gösterecek kayıtlar gerekir. Tekrarın ritmik etkisiyle kanıtladığı olay sayısını ayırmak burada önem taşır."
+  },
   "bigIdea": "Belgesel, tarihsel dünya hakkında kurulan iddialar ve bu iddiaların dayanaklarıyla, deneysel sinema ise algı ve biçimi yeniden düzenleyen yollarla incelenebilir.",
   "story": [
     "Bill Nichols açıklayıcı, gözlemci, katılımcı, düşünümsel, şiirsel ve performatif kipleri belgeselde öne çıkan farklı ilişkiler olarak inceler. Bir film birkaç kipi bir araya getirebilir. Sınıflandırma, filmin hangi iddiayı nasıl sunduğunu ve filmcinin konumunu sormaya yardım eder.",

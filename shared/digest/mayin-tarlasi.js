@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mayin-tarlasi"] = {
+  "predict": "İki ipucunun toplamlarını karşılaştırdığında C karesinde kaç işaret beklersin?",
+  "transfer": {
+    "prompt": "Bir kare bulmacasında A ve B hücrelerinde toplam bir yıldız var. A, B ve C hücrelerinde de toplam bir yıldız var. Hangi hücreyi kesin olarak boş işaretleyebilirsin?",
+    "answer": "İkinci ipucundaki A ve B, ilk ipucunun gerektirdiği yıldızı zaten içerir. İki toplamı birbirinden çıkarınca C için sıfır kalır. A ile B’den hangisinin yıldız taşıdığını henüz bilemezsin."
+  },
   slug: "mayin-tarlasi",
   title: "Mayın Tarlası: Sayılardan Kesinlik Çıkarmak",
   field: "Oyun",

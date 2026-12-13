@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
+  "predict": "İki nüshadaki fiilleri karşılaştırınca anlatıcının tanıklığı hakkında hangi farkı kayda geçirirsin?",
+  "transfer": {
+    "prompt": "Bir şiirin üç nüshasından ikisinde “gül”, birinde “kül” yazıyor. “Gül” yazan iki nüshadan biri diğerinden kopyalanmışsa kararını yalnızca çoğunluğa dayandırır mısın?",
+    "answer": "Bir kopya, örneğindeki yazım hatasını da devralabilir. Bu yüzden iki “gül” kaydı aynı kaynağa dayanıyorsa kanıtı iki kez saymış olabilirsin. Dizenin anlamını ve nüshaların ilişkisini tartışıp diğer okumayı eleştirel aygıtta gösterirsin."
+  },
   "slug": "nusha-farklari-ve-elestirel-aygit",
   "title": "Nüsha Farkları ve Eleştirel Aygıt",
   "field": "Dil ve Edebiyat",

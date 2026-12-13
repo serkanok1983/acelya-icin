@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["klasik-iktisat"] = {
+  "predict": "Bir kumaşa dörtte üç birim tahıl vermek iki tarafa da kazanç sağlayacak mı?",
+  "transfer": {
+    "prompt": "Bir saatte Ece 6 afiş ya da 3 çizim, Can 4 afiş ya da 1 çizim hazırlıyor. Bir çizim siparişini kime vermek daha az afişten vazgeçmek demek?",
+    "answer": "Ece bir çizim yaparken 2 afişten, Can ise 4 afişten vazgeçer. Çizimi Ece’ye vermek daha az afişe mal olur. Can’ın afişteki karşılaştırmalı üstünlüğü, bir afiş için daha az çizimden vazgeçmesinden gelir."
+  },
   "slug": "klasik-iktisat",
   "title": "Klasik İktisat: Üretim, Ticaret ve Bölüşüm",
   "field": "Toplum ve Ekonomi",

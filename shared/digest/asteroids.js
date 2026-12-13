@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["asteroids"] = {
     "1979'da Atari'nin en çok satan kabini, beş düğmeyle Newton'un birinci yasasını öğretti: gemi baktığı yöne değil, hız vektörünün gösterdiği yöne gider. Bu sayfadaki kodun her satırı o dersin içinde.",
   hook:
     "1979'daki Asteroids kabininde kol yoktu; beş düğme vardı: sol, sağ, itiş, ateş, hiperuzay. İlk kez oynayan hemen herkes aynı şeyi yaşadı: burnu sağa çevirdi, ama gemi yukarı kaymaya devam etti ve bir kayaya çarptı. Bu sayfada sana da olacak. Bir gemi neden baktığı yere gitmez ve bu neden bir hata değil de fiziğin ta kendisidir?",
+  predict: "Araç sağ sınırı geçtikten sonra sol kenardan kaç birim uzakta durur?",
+  transfer: {
+    prompt: "Oyunda aracın sağa doğru kayıyor. Burnunu düz yukarı çevirip kısa süre itiş uyguladığında aracın izleyeceği yol neden hemen dikey olmaz?",
+    answer: "İtiş, mevcut sağa hareketin üzerine yukarı yönlü bir hız bileşeni ekler. Araç bu sırada hem sağa hem yukarı ilerler. Tam dikey hareket için yatay hız bileşeninin de sıfıra inmesi gerekir."
+  },
   bigIdea:
     "Gemi burnunun baktığı yöne değil, <strong>hız vektörünün</strong> gösterdiği yöne gider; itiş o vektöre burun yönünde küçük bir ok ekler ve eklenen ok dönmekle silinmez. Bu sayfada onu yalnızca zayıf bir sürtünme, saniyeler içinde eritir.",
   story: [

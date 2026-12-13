@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["film-kuramlari"] = {
   "slug": "film-kuramlari",
+  "predict": "İkinci plan görevlinin bekleyişini zamanla mı yoksa bir kişiyle mi ilişkilendirecek?",
+  "transfer": {
+    "prompt": "Oyuncu bir mektubu okurken arka planda bir çocuk odadan çıkıyor. Yüz ve kapı arasında kesme yapmak yerine ikisini tek planda tutmak izleyicinin işini nasıl değiştirir?",
+    "answer": "Tek planda izleyici yüz ile kapı arasında bakışını kendisi gezdirebilir. Kesme, ayrıntıları hangi sırayla göreceğini daha doğrudan belirler. Bazin’in mekânsal süreklilik vurgusu ilk seçimin etkisini incelemeye yardım eder."
+  },
   "title": "Film Kuramları",
   "field": "Sinema",
   "level": "Lise–Lisans",

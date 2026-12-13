@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["veri-yapilari"] = {
+  "predict": "B eklenirken dizide hangi harfler kayar, listede hangi bağlantılar değişir?",
+  "transfer": {
+    "prompt": "Bir çizim programında önce bir çember çizdin, sonra içini boyadın, en son boyutunu değiştirdin. İki kez geri alıp bir kez yinelediğinde hangi işlemler kalır? Bunu iki yığınla nasıl izlersin?",
+    "answer": "Önce boyut değişikliğini, ardından boyamayı geri alır ve bu sırayla ikinci yığına koyarsın. İkinci yığının tepesinde artık boyama vardır. Yinele komutuyla boyama geri gelir, çember ilk boyutunda kalır."
+  },
   slug: "veri-yapilari",
   title: "Veri Yapıları: Doğru Rafı Seçmek",
   field: "Bilgisayar Bilimi",

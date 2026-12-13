@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["standart-puan-ve-referans-grubu"] = {
   "slug": "standart-puan-ve-referans-grubu",
+  "predict": "Aynı sınav puanı iki grubun ortalamasından kaçar standart sapma uzakta kalacak?",
+  "transfer": {
+    "prompt": "Bir koşucu 100 metreyi 13 saniyede bitiriyor. Grubun ortalaması 15 saniye, standart sapması bir saniye. Standart puanın eksi çıkması koşucunun yavaş olduğunu mu gösterir?",
+    "answer": "Koşucunun süresi ortalamanın iki standart sapma altındadır, yani standart puanı −2’dir. Bu yarışta kısa süre daha hızlı koşmak demektir. Eksi işaretini yorumlarken ölçtüğün büyüklüğün neyi anlattığını düşün."
+  },
   "title": "Standart Puanın Referans Grubu",
   "field": "Matematik",
   "level": "Lise–Lisans",

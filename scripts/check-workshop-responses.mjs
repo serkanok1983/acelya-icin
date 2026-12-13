@@ -556,7 +556,8 @@ async function checkWorkshop(page, item) {
   const key = "acelya-atolye-v1:" + item.page + ":" + item.id;
   const saved = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
 
-  const nav = page.getByRole("link", { name: "Atölye", exact: true });
+  await page.getByRole("button", { name: "Ders akışı" }).click();
+  const nav = page.getByRole("link", { name: "Uygulama", exact: true });
   await nav.waitFor();
   assert.equal(await nav.getAttribute("href"), hash);
   await nav.click();

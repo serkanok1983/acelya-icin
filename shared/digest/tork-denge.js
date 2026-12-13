@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tork-denge"] = {
+  "predict": "Çubuk yatay kaldığında sağ kolun uzunluğu sol kolunkinin ne kadarı olur?",
+  "transfer": {
+    "prompt": "Düz bir masada duran çerçeveyi döndürmek için üst kenarı sağa, alt kenarı aynı kuvvetle sola itiyorsun. İki kuvvetin toplamı sıfırsa çerçeve neden dönebilir?",
+    "answer": "Kuvvetlerin uygulandığı doğrular birbirinden uzaktır. Merkeze göre ikisi de saat yönünde tork oluşturur. Sürtünmeyi ihmal edersen kütle merkezi yerinde kalırken çerçevenin dönmeye başladığını görürsün."
+  },
   slug: "tork-denge",
   title: "Tork ve Denge: Kaldıraçtan Kayan Merdivene",
   field: "Fizik",

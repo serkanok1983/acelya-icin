@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gurlesme-ve-dinamik-yay"] = {
   "slug": "gurlesme-ve-dinamik-yay",
+  "predict": "Aynı mi tuşunda son halka ilkine göre ne kadar genişleyecek ya da daralacak?",
+  "transfer": {
+    "prompt": "Bir ezgide her nota bir öncekinden daha kısa sürüyor. En son nota da en yüksek perdede. Buradan ezginin giderek gürleştiğini anlayabilir misin?",
+    "answer": "Nota süreleri ve perde yükseklikleri, sesin ne kadar güçlü duyulduğunu tek başına göstermez. Aynı ezgiyi sonuna doğru giderek hafifleterek de çalabilirsin. Bir crescendo duymak için gürlüğün zaman içinde arttığını izlemen gerekir."
+  },
   "title": "Gürleşme ve sönmenin yönü",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",

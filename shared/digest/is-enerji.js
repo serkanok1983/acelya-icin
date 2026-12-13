@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["is-enerji"] = {
   slug: "is-enerji",
+  predict: "Boncuk çukurun dibine vardığında hareket enerjisi şeridin ne kadarını kaplar?",
+  transfer: {
+    prompt: "Bir sahne görevlisi dekoru aynı yüksekliğe önce 12, sonra 8 saniyede sabit hızla çıkarıyor. İkinci kaldırışta iş ve ortalama güç nasıl değişir?",
+    answer: "Aynı ağırlık aynı yüksekliğe çıktığı için yerçekimine karşı yapılan iş eşittir. Ortalama gücü bulmak için işi süreye bölersin. İkinci kaldırışta güç ilkine göre bir buçuk katına çıkar."
+  },
   title: "İş, Enerji ve Güç: Doğanın Muhasebe Defteri",
   field: "Fizik",
   level: "Lise–Lisans",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
   "minutes": 25,
   "tagline": "Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır.",
   "hook": "Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Bir gün boyunca rüzgâr hep 6 m/s essin.",
+  "predict": "Ortalama güç yoğunluğu, rüzgârın sürekli 6 m/s estiği güne göre nasıl değişir?",
+  "transfer": {
+    "prompt": "Rüzgâr üç saat boyunca 4 m/s, ardından bir saat boyunca 8 m/s hızla esiyor. Aynı hava yoğunluğunda hangi bölümde birim alandan daha çok kinetik enerji geçer?",
+    "answer": "Hız ikiye katlanınca güç yoğunluğu sekiz katına çıkar. Yavaş geçen bir saatte taşınan enerjiyi bir birim sayarsan ilk bölümde üç, son bölümde sekiz birim enerji geçer. Kısa süren hızlı rüzgârın payı daha büyüktür."
+  },
   "bigIdea": "Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır. Dolayısıyla ortalama hızın küpü ile hız küplerinin zaman ortalaması genellikle farklıdır.",
   "story": [
     "Bir gün boyunca rüzgâr hep 6 m/s essin. Öbür günde sürenin yarısında bundan seçtiğin kadar yavaş, yarısında aynı miktar hızlı essin. Hava yoğunluğu her iki günde de 1,2 kg/m³. Sapma sıfırken iki gün hangi bakımdan aynılaşır?",

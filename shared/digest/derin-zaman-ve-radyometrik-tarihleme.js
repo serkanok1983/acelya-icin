@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
     "Yer'in 4,5 milyar yıllık tarihini kimse görmedi; yine de onu yüzde bir dolayında bir belirsizlikle biliyoruz. Katmanların sırası ve kayaçlardaki radyoaktif saatler bunu nasıl başarıyor?",
   hook:
     "Bütün Yer tarihini tek bir güne sıkıştır: gece yarısı ilk katılar oluşuyor. Hayvan çeşitliliğinin patladığı Kambriyen ancak akşam 21:10'da başlıyor, dinozorlar 23:39'da siliniyor ve insanın bütün geçmişi son altı saniyeye sığıyor. Bu saati kuran sayılar nereden geliyor?",
+  predict: "İki yarı ömür sonunda kaç ürün atomu sayarsın, kaçı sonradan oluşmuştur?",
+  transfer: {
+    prompt: "Bir kayaçta, sistem kapandığı sırada bulunan ana izotopun sekizde biri kalmış. Başlangıç miktarı iki kat büyük olsaydı aynı orana ulaşmak daha uzun sürer miydi?",
+    answer: "Her yarı ömürde kalan miktar yarıya iner. Yarım, dörtte bir ve sekizde bir oranlarına üç yarı ömürde ulaşılır. Başlangıçtaki atom sayısını iki katına çıkarmak bu oranların takvimini değiştirmez."
+  },
   bigIdea:
     "Kayaçlar iki tür tarih taşır: katmanların birbirine göre <strong>sırası</strong>, hiç tanık olmadığımız olayları dizmemizi sağlar; <strong>radyoaktif saatler</strong> ise bu sırayı yıllara bağlar. İzokron ve konkordiya gibi yöntemler, saatin bozulup bozulmadığını da verinin kendisinden okur.",
   story: [

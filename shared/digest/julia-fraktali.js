@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["julia-fraktali"] = {
   slug: "julia-fraktali",
+  predict: "Seçtiğin ilk noktadan iki adım sonra işaret nerede olacak?",
+  transfer: {
+    prompt: "Julia kümesini çizerken z yerine −z noktasından başlasan bir yörünge kaçarken öbürü sınırlı kalabilir mi?",
+    answer: "İlk adımda her iki başlangıcın da karesini alıp aynı c sayısını eklersin. Bir sayıyla ters işaretlisinin kareleri eşit olduğundan yörüngeler o anda birleşir. Dolu Julia kümesinin merkezî simetrisini bu eşleşmeyle açıklayabilirsin."
+  },
   title: "Julia: Aynı Kural, Ayrı Kaderler",
   field: "Matematik",
   level: "Lise–Lisans",

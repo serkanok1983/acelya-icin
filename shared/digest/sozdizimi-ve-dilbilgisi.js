@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sozdizimi-ve-dilbilgisi"] = {
   slug: "sozdizimi-ve-dilbilgisi",
+  predict: "Okuyabileceklerimiz sözcüğü bu biçimiyle bir grubun içinden seçim bildirir mi?",
+  transfer: {
+    prompt: "“Yaşlı kadın ve adam banka oturdu” cümlesinde adamın da yaşlı olduğu kesin mi? Küçük bir parantezle iki okuma gösterebilir misin?",
+    answer: "“(Yaşlı kadın) ve adam” okumasında sıfat yalnız kadına bağlanır. “Yaşlı (kadın ve adam)” okumasında ise iki kişiyi de niteler. İkisinin de yaşını vurgulamak istersen “Yaşlı kadın ve yaşlı adam” diyebilirsin."
+  },
   title: "Söz Dizimi ve Dil Bilgisi: Sözcüğün ve Cümlenin Mimarisi",
   field: "Dil ve Edebiyat",
   level: "Lise–Lisans",

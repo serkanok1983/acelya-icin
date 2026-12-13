@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ikili-sabit-nokta"] = {
   "slug": "ikili-sabit-nokta",
+  "predict": "Seçtiğin duyarlıkta en yakın işaret 0,3’ün hangi tarafında kalacak?",
+  "transfer": {
+    "prompt": "Bir çizim programı konumları iki kesir bitiyle saklıyor. Bir noktayı 0,1 birim sağa kaydırıp her adımda konumunu yuvarlıyorsun. On adım sonunda nokta nerede?",
+    "answer": "Sıfırdan başlarsan nokta sıfırda kalır. İki kesir bitiyle komşu konumlar arasındaki uzaklık 0,25 birimdir ve 0,1 her seferinde sıfıra yuvarlanır. On kaymayı önce toplayıp sonra yuvarlasaydın bir birim ilerlerdin."
+  },
   "title": "İkili Sabit Noktada Onda Üç",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",

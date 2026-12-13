@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["siirde-satir-ve-dize-siniri"] = {
   "slug": "siirde-satir-ve-dize-siniri",
+  "predict": "Sütun daraldığında ilk dizenin nerede bittiğini hangi ipucundan anlarsın?",
+  "transfer": {
+    "prompt": "Bir şiirin el yazmasında “Geceyi cebime koydum” tek satırda. Basılı kitapta “koydum” altta tek başına duruyor. Şairin bu sözcüğü özellikle vurguladığını söylemeden önce neyi incelersin?",
+    "answer": "Aynı sayfada uzun dizelerin nasıl bölündüğüne ve devam satırlarının nereden başladığına bak. El yazmasıyla baskı arasındaki fark dizginin dar olmasından kaynaklanabilir. Şairin düzelttiği bir prova sayfası da kararını aydınlatabilir."
+  },
   "title": "Şiirde Fiziksel Satır ve Dize Sınırı",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",

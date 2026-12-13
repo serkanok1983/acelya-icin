@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
+  "predict": "B’den A’ya pay geçtiğinde dört karenin toplam alanı nasıl değişecek?",
+  "transfer": {
+    "prompt": "İki kasabada da en büyük fırın ekmeğin yarısını satıyor. Kalan yarıyı birinde tek fırın, ötekinde eşit paylı beş fırın satıyor. Yoğunlaşma endeksleri aynı çıkar mı?",
+    "answer": "İlk kasabada iki tane 50’nin karesini topladığında 5.000 bulursun. İkincide 50’nin karesine beş tane 10’un karesini eklersin ve sonuç 3.000 olur. En büyük fırının payı aynı kalsa da küçük payların dağılımı endeksi değiştirir."
+  },
   "slug": "piyasa-yogunlasmasi",
   "title": "Pazar Payları ve Yoğunlaşma Endeksi",
   "field": "Toplum ve Ekonomi",

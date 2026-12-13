@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
   "minutes": 45,
   "tagline": "Aynı gönderim neden farklı bilgi verir? Bir betimleme, bir dil oyunu ve yanlış çıkan bir tahmin üzerinden analitik felsefenin yöntemlerini karşılaştır.",
   "hook": "‘Sabah yıldızı’ ve ‘akşam yıldızı’ aynı gezegeni gösteriyor. Bu bilgiyi öğrenmek, ‘Venüs Venüs’tür’ demekten niçin daha çok şey söyler?",
+  "predict": "İkinci anahtarı denediğinde kapıyı yalnız paslı anahtarın açtığını söyleyebilecek misin?",
+  "transfer": {
+    "prompt": "Bir okur, romanın yazarıyla gazetede her hafta okuduğu eleştirmenin aynı kişi olduğunu yeni öğreniyor. İki ad da aynı kişiyi gösteriyorsa okur ne öğrendi?",
+    "answer": "Okur bu kişiyi iki ayrı yönüyle tanıyordu. Frege’nin ayrımıyla, adların gönderimi aynı olsa da kişiyi sunuş biçimleri farklıydı. Özdeşlik cümlesi, okurun ayrı tuttuğu iki bilgiyi birbirine bağladı."
+  },
   "bigIdea": "Analitik felsefe dili ve çıkarımı çözümlemenin farklı yollarını geliştirdi. Aynı örnek anlam, mantıksal biçim veya sınama sorusu doğurabilir.",
   "story": [
     "Frege Anlam ve Gönderim Üzerine’de (1892) bir ifadenin nesneyi sunuş biçimi ile gönderdiği nesneyi ayırdı. Russell On Denoting’de (1905) belirli betimlemeleri varlık ve teklik koşullarıyla çözümledi. Bu ayrımlar, gündelik dilde benzer görünen cümlelerin mantıksal biçiminin farklı olabileceğini gösterir.",

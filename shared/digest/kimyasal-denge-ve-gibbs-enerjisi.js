@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kimyasal-denge-ve-gibbs-enerjisi"] = {
+  "predict": "Karşılıklı geçişler tamamlandığında iki kapta kaçar tanecik sayarsın?",
+  "transfer": {
+    "prompt": "Kapalı bir kaptaki A ⇌ B dönüşümü dengede. Sıcaklığı ve hacmi değiştirmeden B’nin bir kısmını alırsan ilk anda hangi yöndeki dönüşüm baskın olur?",
+    "answer": "B azalınca B ile A’nın derişim oranı, değişmeyen denge sabitinin altına düşer. Bir süre A’dan B’ye net dönüşüm olur. Yeni dengede ileri ve geri tepkimelerin hızları yeniden eşitlenir."
+  },
   slug: "kimyasal-denge-ve-gibbs-enerjisi",
   title: "Kimyasal Denge: Q, K ve Gibbs Enerjisi",
   field: "Kimya",

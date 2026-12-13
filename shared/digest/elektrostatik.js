@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["elektrostatik"] = {
   slug: "elektrostatik",
+  predict: "Deneme yükü çemberin sağ ucuna geldiğinde beyaz toplam alan oku nereye bakar?",
+  transfer: {
+    prompt: "Eşit büyüklükte iki pozitif yükün tam ortasına küçük bir pozitif yük koydun. İlk anda kuvvet sıfırsa buradan sonsuza giderken potansiyel enerji değişir mi?",
+    answer: "Ortada iki elektrik alan zıt yönlerde olduğundan birbirini götürür. Potansiyeller ise aynı işaretle toplanır. Kaynak yükler sabitken deneme yükünü sonsuza taşırsan potansiyel enerjisi azalır."
+  },
   title: "Elektrostatik: Alan, Potansiyel ve Akı",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 35,
   tagline: "Sıfır voltluk bir noktada elektrik kuvveti olabilir. Noktasal yüklerden küresel yüzeylere geç; alanı, potansiyeli ve akıyı ayrı ayrı hesapla.",
   hook: "Eşit büyüklükte bir artı ve bir eksi yükün tam ortasına küçük bir artı yük koy. Potansiyel göstergesi sıfırı gösteriyor: küçük yük kuvvetsiz mi kalır? İki kaynak da onu aynı yöne itip çekebilir.",
-  bigIdea: "Elektrik alanı kuvvetin yük başına vektörünü, potansiyel enerji farkının yük başına değerini, kapalı yüzey akısı ise içerilen net yükü anlatır; bu üç nicelik birbirine türev ve integralle bağlanır.",
+  bigIdea: "Elektrik alanı, birim pozitif yük başına düşen kuvveti gösterir. Potansiyel farkı, yük başına düşen potansiyel enerji değişimidir. Kapalı bir yüzeyden geçen net elektrik akısı ise yüzeyin içinde kalan net yükle orantılıdır.",
   story: [
     "Richard Feynman, <em>Fizik Dersleri</em>'nin elektrostatik benzetmeler bölümünde bir lastik zarın biçimiyle elektrik potansiyelini yan yana koyar. Sabit gerilimli zarın küçük eğimleri için yükseklik, iki boyutlu bir potansiyelin matematiğini paylaşabilir. Yüksekliği bilmek ile eğimi bilmek aynı şey değildir: düz ama yüksek bir bölgede eğim sıfır olabilir; seçtiğin sıfır seviyesinden geçen eğik bir yerde ise eğim sıfır değildir.",
     "Bu benzetmenin sınırı da öğreticidir. Sayfadaki düz çizim, üç boyutlu noktasal yük alanının bir kesitidir; iki boyutlu zar problemiyle aynı fiziksel sistem değildir. Burada potansiyel 1/r, alanın büyüklüğü 1/r² ile değişir. Bir resmin iki boyutlu olması, hesaplanan alanın iki boyutlu olduğu anlamına gelmez.",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kok-bolgesi-su-deposu"] = {
+  "predict": "Yağış durduğunda her parselde kaç milimetre su kalır, ne kadarı derine sızar?",
+  "transfer": {
+    "prompt": "En çok 40 mm su tutan kök bölgesinde 30 mm su var. Bitkiler gün içinde 8 mm kullanıyor. 15 mm yağış sabah düşerse mi, akşam düşerse mi gün sonunda daha çok su kalır?",
+    "answer": "Sabah yağarsa 5 mm aşağı sızar ve kullanımın ardından 32 mm kalır. Akşam yağarsa önce 22 mm’ye düşen depoda yağmurun tamamına yer vardır. Son miktar 37 mm olur."
+  },
   "slug": "kok-bolgesi-su-deposu",
   "title": "Kök Bölgesinin Su Deposu",
   "field": "Yer ve Çevre Bilimleri",

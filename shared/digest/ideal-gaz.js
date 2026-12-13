@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ideal-gaz"] = {
   slug: "ideal-gaz",
+  predict: "Piston durduğunda basıncın başlangıç değerinin kaç katına çıkmasını beklersin?",
+  transfer: {
+    prompt: "Aynı sıcaklıktaki iki ideal gazdan birinin molekülleri diğerininkilerden dört kat ağır. İki gazda hızların karelerini alıp ortalamasını bulsan hangi sonuç daha büyük olur?",
+    answer: "Aynı sıcaklıkta molekül başına ortalama öteleme enerjisi eşittir. Bu enerji kütleyle hızın karesinin çarpımına bağlıdır. Bu yüzden hafif moleküllerin hız karelerinin ortalaması ağır moleküllerinkinin dört katıdır."
+  },
   title: "İdeal Gaz: Çarpışma Kaosundan Basit Bir Yasa",
   field: "Fizik",
   level: "Lise–Lisans",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["ideal-gaz"] = {
   tagline:
     "Basınç, birim duvar yüzeyine saniyede yağan momentumdur; sıcaklık, ortalama hareket enerjisinin ölçüsü. Düz bir sert disk gazında PV = nRT'nin iki boyutlu hâlini, Maxwell–Boltzmann dağılımını ve ideallikten sapmayı ölç.",
   hook:
-    "Şu anda elinin üstündeki her santimetrekareye saniyede yaklaşık 3 × 10<sup>23</sup> hava molekülü çarpıyor ve bunların beşte dördünden fazlası sesten hızlı. Tek tek hiçbirini hissetmezsin; toplamları ise o tek santimetrekareye 10 newton, yani bir kilogramlık bir ağırlık kadar bastırır. Bu görünmez dolu nasıl olur da PV = nRT gibi pürüzsüz bir yasaya dönüşür?",
+    "Hava dolu bir silindirin pistonunu yavaşça itiyorsun. Bir yandan gazı sıkıştırırken bir yandan da sıcaklığını sabit tutuyorsun. İçerideki taneciklerin ortalama sürati artmadan duvardaki basınç nasıl artabilir?",
   bigIdea:
-    "Basınç, moleküllerin birim zamanda duvarın birim yüzeyine bıraktığı momentumdur, sıcaklık ise molekül başına ortalama hareket enerjisini ölçer; ikisini yan yana koyunca molekül ağır ya da hafif, gaz üç ya da iki boyutlu olsun, aynı yasa çıkar: <em>P = n·k<sub>B</sub>·T</em>.",
+    "Her çarpışmada tanecik ile duvar arasında momentum aktarılır. Birim yüzeye birim zamanda aktarılan dik momentum <strong>basıncı</strong> belirler. Sıcaklık ve tanecik sayısı sabitken ideal gazın basıncı hacmiyle ters orantılıdır. Hacim küçüldükçe tanecikler duvara daha sık ulaşır.",
   story: [
     "1662'de Robert Boyle, ucu kapalı J biçimli bir cam tüpün kısa kolunda biraz hava hapsetti ve uzun koldan cıva döktü. Cıva yükseldikçe hava sıkıştı; Boyle'un kendi gözlemiyle, yoğunluğu iki katına çıkan hava 'iki kat güçlü bir yay' kazanıyordu. Bugün P·V = sabit diye yazdığımız bu ilişkiyi Richard Towneley ile Henry Power da fark etmişti; bazı tarihçilere göre düzeneği Boyle'un yardımcısı Robert Hooke kurmuştu ve Fransa'da Edme Mariotte aynı yasayı 1670'lerde bağımsız olarak buldu. Ama neden böyleydi? Boyle havayı, bir tutam yünün lifleri gibi üst üste yığılmış, her biri küçük bir yay gibi esneyen duran parçacıklar olarak düşünüyordu. 1738'de Daniel Bernoulli <em>Hydrodynamica</em>'da bambaşka bir resim çizdi: gaz her yöne koşturan sayısız küçük parçacıktır, basınç onların pistona çarpmasıdır, ısınan gazın parçacıkları daha hızlıdır. Boyle yasası bu resimden kendiliğinden çıkıyordu; ama enerjinin korunumu henüz bilinmediği için fikir bir yüzyıldan uzun süre kenarda kaldı.",
     "Fikri yeniden bulanlar da şanssızdı. İskoç John James Waterston, kinetik kuramın temel sonuçlarını doğru türeten makalesini 1845'te Royal Society'ye gönderdi; hakem raporuna 'Makale saçmalıktan başka bir şey değil' yazıldı. Waterston kendine kopya ayırmamıştı; metin arşivde kaldı ve Lord Rayleigh onu ancak Waterston'un ölümünden sonra bulup 1892'de yayımlattı. Kuramı kalıcı kılanlar 1856'da August Krönig ve 1857'de Rudolf Clausius oldu. Clausius, buzun erime sıcaklığında azot molekülleri için saniyede 492 metre hesapladı. Hollandalı meteorolog Buys Ballot hemen itiraz etti: moleküller bu kadar hızlıysa, odanın bir ucunda açılan bir kokunun öbür uca varması neden dakikalar sürüyor? Clausius'un 1858'deki cevabı kurama yeni bir kavram ekledi: <strong>ortalama serbest yol</strong>. Moleküller hızlıdır ama bir sonrakine çarpmadan önce çok kısa bir yol alırlar; yolları zikzaktır ve koku bu zikzaklarla ancak yavaşça yayılır.",

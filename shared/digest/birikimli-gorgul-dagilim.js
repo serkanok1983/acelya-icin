@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["birikimli-gorgul-dagilim"] = {
   "minutes": 25,
   "tagline": "Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
   "hook": "Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+  "predict": "Eşiğe eşit kayıtları da sayınca altı ölçümün kaçını içeri alacaksın?",
+  "transfer": {
+    "prompt": "Bir kütüphanede beş kitabın iade süreleri 2, 3, 3, 3 ve 6 gün. “Üç günden kısa” ile “en çok üç gün” koşullarını sağlayanların oranları neden bu kadar farklı?",
+    "answer": "Üç günden kısa sürede yalnız bir kitap dönmüş, dolayısıyla ilk oran yüzde 20. Tam üçüncü günde dönen üç kitabı da sayınca oran yüzde 80’e çıkıyor. Görgül dağılımdaki basamağın yüksekliği bu üç kitabın payıdır."
+  },
   "bigIdea": "Görgül dağılım, eşiği aşmayan kayıtların payını verir; tekrarlanan değerlerde daha büyük bir basamak oluşur.",
   "story": [
     "Gişede kaydedilen süreler 2, 4, 4, 7, 9 ve 10 dakika. Yönetici ortalamadan önce dört dakika içinde hizmet alanların payını istiyor. Her bekleyiş ayrı bir kayıt. İki kişinin aynı sürede hizmet alması veriyi teke indirmek için gerekçe oluşturmuyor.",

@@ -8,7 +8,7 @@
     b,
     "altin-oran",
     "Kareyi çıkarınca aynı dikdörtgen kalır mı?",
-    "Bir doğramacı bir dikdörtgenden kenarı kısa kenara eşit bir kare kesiyor. Geri kalan parçanın biçimini başlangıçla karşılaştır.",
+    "Bir doğramacı dikdörtgen bir levhadan kesebileceği en büyük kareyi çıkarıyor. Geri kalan parçanın biçimini başlangıçla karşılaştır.",
     [
       [
         "Kısa kenarı taşı",

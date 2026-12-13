@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["base64-bloklari"] = {
   "minutes": 25,
   "tagline": "Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?",
   "hook": "Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?",
+  "predict": "Çıktının sonunda kaç eşittir işareti görmeyi bekliyorsun, neden?",
+  "transfer": {
+    "prompt": "Bir uygulama üç ayrı tek baytlık kaydı standart dolgulu Base64 ile kodluyor. Önce baytları birleştirip sonra kodlasaydı çıktı kaç karakter kısalırdı?",
+    "answer": "Her tek bayt iki veri ve iki dolgu karakteriyle dört yer tutar. Ayrı kayıtlar toplam 12 karakter eder. Üç baytı birlikte kodlayınca tek bir tam blok dört karaktere sığar ve sekiz karakter kazanırsın."
+  },
   "bigIdea": "Üç baytın yirmi dört biti dört tane altı bitlik gruba ayrılır. Her grup bir alfabetik kod simgesi seçer. Tamamlanmayan blokta bir ya da iki eşittir işareti, son grupta kaç bayt kullanıldığını belirtir.",
   "story": [
     "Bir arşivde küçük bir resmin baytları yalnızca metin kabul eden bir alana aktarılıyor. Standart dolgulu Base64 akışı üçer bayt okur. Son bölüm kısa kalırsa veri ile tamamlayıcı işaretleri farklı sayaçlarda izleyebilirsin.",

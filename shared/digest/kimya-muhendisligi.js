@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kimya-muhendisligi"] = {
+  "predict": "Gösterilen sürede tanktan kaç tank hacmi su geçer, boyanın ne kadarı kalır?",
+  "transfer": {
+    "prompt": "Bir meyve suyu hattında dakikada 30 litre sıvı alan bir depodan dakikada 28 litre çıkıyor. Başta 10 litre boş yer varsa doluluk ne zaman sınıra ulaşır?",
+    "answer": "Her dakika giren sıvının 2 litresi depoda kalır. Akış hızları değişmezse 10 litrelik boşluk beş dakikada dolar. Giriş ile çıkış arasındaki küçük fark, zamanla biriken miktarı belirler."
+  },
   slug: "kimya-muhendisligi",
   title: "Kimya Mühendisliği: Hacim, Kademe, Yüzey",
   field: "Mühendislik",

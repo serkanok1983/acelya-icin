@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["ayrik-olasilik-dagilimlari"] = {
     "Sabit p ile n denemede kaç başarı (binom); birim sürede ortalama λ olay (Poisson); ilk başarıya kadar bekleme (geometrik). Üç model aynı sayfada formül, grafik ve sayım karşılaştırmasıyla yan yana.",
   hook:
     "Adil bir parayı on kez attığında tam yedi kez yazı gelmesi mi, en az yedi kez yazı gelmesi mi daha olası? İlk soruda yalnız yedi yazılı dizileri sayarsın. İkincide sekiz, dokuz ve on yazılı dizileri de hesaba katarsın. Aradaki farkı grafikte hangi çubuklar gösterir?",
+  predict: "Sarı noktaları tam iki tane olan kaç şerit aynı sütuna gelir?",
+  transfer: {
+    prompt: "Bir kutudan her çekilişte mavi taş gelme olasılığı dörtte bir. Taşı geri koyup kutuyu karıştırıyorsun. Altı kez başka renk çektikten sonra sıradaki mavinin şansı artar mı?",
+    answer: "Çekilişler bağımsızsa bir sonraki taşın mavi gelme olasılığı yine dörtte birdir. İlk maviye kadar geçen süreyi sayarken önceki altı çekiliş toplam bekleyişe eklenir. Bundan sonra ne kadar bekleyeceğinin dağılımı ise baştakiyle aynıdır."
+  },
   bigIdea:
     "Bağımsız denemelerde sabit başarı olasılığı <var>p</var> varsa başarı sayısı <strong>binom</strong> dağılımına uyar; <var>n</var> büyük ve <var>p</var> küçükken aynı ortalama <strong>Poisson</strong> sınırına gelir; ilk başarıya kadar bekleme ise <strong>geometrik</strong> dağılımdır ve belleksizdir.",
   story: [

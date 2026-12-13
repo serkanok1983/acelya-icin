@@ -8,6 +8,11 @@ window.ACELYA_DIGEST["dalga-superpozisyonu"] = {
   tagline:
     "İki dalga karşılaşınca yalnızca toplanır. Bu tek kural girişimi, duran dalgayı, vuruyu ve dalga paketini doğurur; laboratuvarda dördünü de ölç ve kuramla karşılaştır.",
   hook: "Uçak pistte hızlanırken gürültü önleyici kulaklığının düğmesine basıyorsun ve motorun uğultusu bir anda uzaklaşıyor. Oysa kulaklık susmuş değil; tam tersine, kulağına ses çalıyor. Sesin üstüne ses ekleyince nasıl sessizlik çıkar?",
+  predict: "İki atma tam örtüştüğünde ipin ortasındaki yükseklik ne olur, sonra ne görürsün?",
+  transfer: {
+    prompt: "Bir ip üzerinde 3 cm yüksekliğinde bir tepeyle 2 cm derinliğinde bir çukur karşılaşıyor. En uç noktaları üst üste geldiği anda ip denge çizgisinin neresinde olur?",
+    answer: "Doğrusal dalga modelinde yer değiştirmeleri işaretleriyle toplarsın. O noktada 3 + (−2) = 1 cm yukarı yönlü bir sapma kalır. İki atma karşılaşmanın ardından yollarına devam eder."
+  },
   bigIdea:
     "Aynı yerde buluşan dalgaların yer değiştirmeleri <strong>toplanır</strong>; sonucun büyüyüp büyümeyeceğini genlikler değil <strong>faz farkı</strong> belirler. Faz farkı konuma bağlanınca duran dalga, zamana bağlanınca vuru, pek çok dalga birlikte toplanınca dalga paketi doğar.",
   story: [

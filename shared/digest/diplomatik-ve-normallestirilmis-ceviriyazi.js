@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["diplomatik-ve-normallestirilmis-ceviriyazi"] = {
   "minutes": 25,
   "tagline": "Eski harfli bir belgenin yazım özelliklerini bugünkü bir çevriyazıda gösterdiğini düşün. Bir dizinde kolay arama yapmak için yazımı birleştirirken belgenin hangi özelliğini ayrıca korumalısın?",
   "hook": "Bir dizinde kolay arama yapmak için yazımı birleştirirken belgenin hangi özelliğini ayrıca korumalısın?",
+  "predict": "Yeni aktarımda eski yazımın hangi izlerini hâlâ bulabileceğini düşünüyorsun?",
+  "transfer": {
+    "prompt": "Eski bir mektupta aynı kent adı iki farklı biçimde yazılıyor. Bir araştırmacı bütün mektupları kent adına göre taramak, diğeri yazım değişimini izlemek istiyor. İkisine de nasıl yardımcı olursun?",
+    "answer": "Her adın belgede görünen yazımını ve satır yerini korurum. Ayrıca iki biçimi aynı kent kaydına bağlayan ortak bir arama alanı eklerim. Böylece toplu arama yaparken özgün yazım farkları da izlenebilir."
+  },
   "bigIdea": "Diplomatik aktarımın ne kadar ayrıntıyı koruduğunu yayın ilkeleri belirler. Burada yalnız yazım farklarına odaklanılır. “Mektep” ile “kapısı” bugünkü arama sözcükleriyle eşleşir. Olay ve söz dizimi korunur.",
   "story": [
     "Eski harfli bir belgenin yazım özelliklerini bugünkü bir çevriyazıda gösterdiğini düşün. Dil tarihçisi için belirleyici olan ayrıntı, yer adlarını arayan bir okurun işini yavaşlatabilir. İki yayım katmanı aynı kullanıcının iki ayrı sorusunu yanıtlayabilir.",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["homeostaz-ve-geri-besleme"] = {
   slug: "homeostaz-ve-geri-besleme",
+  predict: "Aynı ısı girişinden sonra mercan düzeyle hedef arasında ne kadar fark kalır?",
+  transfer: {
+    prompt: "Duşta suyun sıcaklığını ayarlarken her çevirmeden hemen sonra musluğu bir daha çeviriyorsun. Su bir sıcak bir soğuk oluyor. Gecikme bu salınımı nasıl açıklayabilir?",
+    answer: "Borudaki suyun çıkışa ulaşması zaman alır. İlk ayarın etkisini henüz hissetmeden ikinci kez aynı yönde düzeltme yaparsan hedefi aşabilirsin. Ters yöndeki düzeltme de aynı gecikmeyle gelince dalgalanma sürebilir."
+  },
   title: "Homeostaz ve Geri Besleme: Dengeyi Tutan Döngüler",
   field: "Biyoloji",
   level: "Lise–Lisans",

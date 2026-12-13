@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["minimaks-pismanlik"] = {
+  "predict": "Her düzenin en büyük kaybına bakarsan hangisini seçeceksin?",
+  "transfer": {
+    "prompt": "Bir şenlikte açık alan seçeneği güneşte 100, yağmurda 20 puan getiriyor. Salon iki durumda da 65 puan getiriyor. En büyük pişmanlığı en aza indiren seçim hangisi?",
+    "answer": "Güneşli günde salonu seçmenin pişmanlığı 35 puandır. Yağmurlu günde açık alanı seçmenin pişmanlığı 45 puana çıkar. En kötü durumda kaçıracağın kazanç salonda daha düşük kaldığı için bu ölçüt salonu seçer."
+  },
   "slug": "minimaks-pismanlik",
   "title": "Belirsizlikte En Küçük Azami Pişmanlık",
   "field": "Mühendislik",

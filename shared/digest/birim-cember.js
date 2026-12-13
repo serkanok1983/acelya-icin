@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["birim-cember"] = {
     "Yarıçapı 1 olan çemberde her açı bir noktadır; kosinüs ve sinüs onun iki gölgesi. İki dönmeyi art arda yapmak toplama formüllerini verir; sinüs de küçük dönmeleri kaydırıp toplayarak hesaplanabilir.",
   hook:
     "Hiçbir dik üçgenin 120°'lik bir açısı olamaz; yine de hesap makinesi sin 120° için tereddütsüz 0.866025… der. Üçgen yetmiyorsa bu sayı nereden geliyor? Cevap, yarıçapı 1 olan bir çemberin üstünde dönen tek bir noktada; bu sayfanın son sekmesindeki algoritma da sinüsü o noktayı küçük adımlarla döndürerek, tek bir çarpma yapmadan bulur.",
+  predict: "İlk çeyrek turun sonunda düşey gölge hangi sayıyı gösterecek?",
+  transfer: {
+    prompt: "Bir dönme dolabın iki kabini, merkezin düşey doğrultusuna göre birbirinin ayna görüntüsü. Birim çemberde bunlardan biri 35° konumundaysa ötekinin açısı ve koordinatları nasıl bulunur?",
+    answer: "Yatay eksenin sağ ucundan saat yönünün tersine ölçtüğünde ikinci açı 180° − 35° = 145° olur. Kabinler aynı yükseklikte olduğundan sinüsleri eşittir. Yatay uzaklıkların yönleri ters olduğu için kosinüslerinin işaretleri farklıdır."
+  },
   bigIdea:
     "Birim çemberde her açı bir noktadır, <em>P = (cos θ, sin θ)</em>: açı o noktaya giden yayın uzunluğudur (radyan), θ kadar dönmek <em>R(θ)</em> matrisiyle çarpmaktır; trigonometrinin özdeşlikleri bu noktanın geometrisinden, toplama formülleri de iki dönmenin art arda yapılmasından çıkar.",
   story: [

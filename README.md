@@ -1,17 +1,18 @@
 # Açelya'nın Yeri — Etkileşimli Ansiklopedi
 
-Liseden üniversite temellerine uzanan, Türkçe, etkileşimli bir
-ansiklopedi. Matematik, fen bilimleri, bilgisayar bilimi ve mühendislikten
-insan ve topluma, dil, felsefe ve sanata uzanan konular; her biri çalışan bir
-simülasyon ya da oyunla, altında da katmanlı bir **Keşif Defteri** ile
-sunulur. Amaç bilgi vermekten öte merak uyandırmak: tahmin et, dene,
-gözle, açıkla.
+Liseden üniversiteye uzanan Türkçe etkileşimli ansiklopedi.
+Matematikten sinemaya her derste bir soruyu araştırabilir,
+koşulları değiştirebilir ve gözlemlerini kendi sözlerinle yazabilirsin.
 
 Serkan ❤️ Açelya
 
 ## 500 derslik sürüm
 
-Katalogda 18 alanda 500 ders bulunuyor. Her dersin kendi adresi, etkileşimli örneği ve Keşif Defteri var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
+Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir tahmin sorusu var. **Sonuçları karşılaştır** bölümünde iki koşulu tek sürgüyle aynı anda ilerletebilirsin. Böylece son kareleri aynı olsa bile aradaki farkı görebilirsin. Bu inceleme defterindeki denemeleri değiştirmez.
+
+[500 dersin dil, anlatım ve animasyon incelemesi](docs/ders-incelemesi.md) ilk değerlendirmeleri, ders bazında düzenlemeleri ve 13.000 örnek kareyle yapılan denetimi içerir.
+
+Katalogda 18 alanda 500 ders bulunuyor. Her derste animasyon, uygulama, konu anlatımı ve o derse özgü yeni bir soru var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)
 
@@ -19,7 +20,7 @@ Katalogda 18 alanda 500 ders bulunuyor. Her dersin kendi adresi, etkileşimli ö
 
 ## 341 derslik ilk inceleme
 
-Keşif Defteri’ndeki 1.296 deney ve yorum sorusunda tahminini yazabilir, gözlemi açabilir ve ilk yanıtını kişisel defterinde yeniden bulabilirsin. 341 çözümlü örneği adım adım inceleyebilir veya çözümün tamamını açabilirsin. Kentte yolculuk süreleri, anahtarın el değiştirdiği üç film planı, ritim ve sarkaç için dört etkileşimli şekil var. [İncelenecek örnekler ve 500 derse genişleme planı](docs/341den-500e.md)
+İlk 341 dersteki 1.296 deney ve yorum sorusunda tahminini yazabilir, gözlemi açabilir ve ilk yanıtını kişisel defterinde yeniden bulabilirsin. 341 çözümlü örneği adım adım inceleyebilir veya çözümün tamamını açabilirsin. Kentte yolculuk süreleri, anahtarın el değiştirdiği üç film planı, ritim ve sarkaç için dört etkileşimli şekil var. [İncelenecek örnekler ve 500 derse genişleme planı](docs/341den-500e.md)
 
 ## Atölyeler ve öğrenme yolları
 
@@ -43,18 +44,17 @@ kayıt gösterilir. [Defterim](defterim.html)
 Katalogdaki içerik incelemesinin kapsamı, düzeltilen örnekler ve gönüllü okur
 oturumu için görevler sürüm değerlendirmesinde yer alır. [Sürüm değerlendirmesi](docs/surum-degerlendirmesi.md)
 
-## Sayfa anatomisi
+## Ders akışı
 
-Her konu sayfası iki katmandan oluşur:
+Üst çubuktaki **Ders akışı** menüsüyle istediğin bölüme geçebilirsin.
 
-1. **Laboratuvar** — sayfanın kendi simülasyonu ya da oyunu (`<slug>.html`).
-2. **Keşif Defteri** — sayfanın altına `shared/digest.js` tarafından
-   `shared/digest/<slug>.js` verisinden üretilen içerik: kanca, büyük fikir,
-   hikâye, kavramlar, simülasyonda yapılacak deneyler, "vay" notları,
-   çözümlü örnek, yanılgılar, sözlük, üniversiteye köprü, geri bildirimli
-   mini sınav, sonraki duraklar ve kaynaklar. Yazım standardı ve şema:
-   [`docs/icerik-rehberi.md`](docs/icerik-rehberi.md); örnek:
-   [`shared/digest/sarkac.js`](shared/digest/sarkac.js).
+1. Koşulu seç, tahminini yaz ve animasyonu izle. Oyun sayfalarında önce oyun açılır.
+2. Uygulamada sonucu kendin sınayabilirsin. Birden çok adımı olan derslerde oklarla ilerle veya adım sayısına dokunup tüm adımları aç.
+3. **Bir de bunu düşün** bölümünde aynı fikri başka bir durumda dene. [Sarkaçlı saat örneğinde](sarkac.html#deney-yeni-ornek) ipin boyu değiştiğinde saatin kaç dakika ilerleyeceğini hesapla. Kaydettiğinde yanıtın ve gerekçe birlikte açılır. İlk ve güncel yanıtını [defterinde](defterim.html) bulabilirsin.
+4. Konu anlatımında kavramları, örnek çözümü ve sık yapılan hataları incele. Sorulara yanıt vererek gerekçelerini sına. İlgili derslere ve kaynaklara sayfanın sonundan ulaşabilirsin.
+
+İçerik düzeni için [yazım rehberine](docs/icerik-rehberi.md) ve
+[örnek ders dosyasına](shared/digest/sarkac.js) bakabilirsin.
 
 Ana sayfada bir kavramı arayarak hem dersteki tanımını hem de ilgili
 etkinlikleri bulabilirsin. Atölye kartında yapacağın deney veya yorum ve onu
@@ -249,7 +249,7 @@ ogrenme-yollari.html    meslek hedefine göre sıralı dersler (veri: shared/yol
 onsart.html             temelden başlayan önşart dizileri
 <slug>.html             konu sayfaları (simülasyon / oyun)
 shared/                 ortak kabuk, katalog, yol verisi, oyun katmanı
-shared/digest/          sayfa başına Keşif Defteri verisi
+shared/digest/          her dersin metni, yeni örneği ve etkinlikleri
 docs/                   içerik rehberi ve sayfa kataloğu
 scripts/                denetim ve bakım betikleri
 sw.js                   service worker (listeleri scripts/build-sw.mjs üretir)

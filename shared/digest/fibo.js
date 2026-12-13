@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fibo"] = {
   slug: "fibo",
+  predict: "Son kareyi eklediğinde oluşan dikdörtgenin uzun kenarı kaç birim olacak?",
+  transfer: {
+    prompt: "Bir Fibonacci döşemesini fotokopide iki kat büyüttün. Çeyrek çemberlerin toplam uzunluğuyla renkli karelerin toplam alanı aynı oranda mı artar?",
+    answer: "Her yayın yarıçapı iki katına çıkınca yay uzunluğu da iki katına çıkar. Karelerin hem eni hem boyu ikiye katlandığı için toplam alan dört katına çıkar. Dolayısıyla uzunlukla alanın oranı korunmaz."
+  },
   title: "Fibonacci: Bir Resimden Üç Ayrı Matematik",
   field: "Matematik",
   level: "Lise–Lisans",

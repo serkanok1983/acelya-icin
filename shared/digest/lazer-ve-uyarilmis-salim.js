@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lazer-ve-uyarilmis-salim"] = {
+  "predict": "Paket atomu geçtikten sonra kaç paket görürsün, atom hangi basamakta kalır?",
+  "transfer": {
+    "prompt": "Bir ışık darbesi rezonatörde her turda enerjisinin yüzde 20’sini kaybediyor. Ortam kalan enerjiyi yüzde 20 artırıyor. Darbe tur sonunda başlangıç enerjisini korur mu?",
+    "answer": "Başlangıçtaki 100 birim enerjiden 80 birim kalır. Bu miktarın yüzde 20’si eklenince 96 birime ulaşırsın. Başlangıç enerjisini korumak için 80 birimin yüzde 25’i kadar kazanç gerekir."
+  },
   slug: "lazer-ve-uyarilmis-salim",
   title: "Lazer ve Uyarılmış Salım: Einstein Katsayılarından Rezonatöre",
   field: "Fizik",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["lazer-ve-uyarilmis-salim"] = {
   tagline:
     "Einstein 1916–1917'de Planck yasasını tutarlı kılmak için ışığa bir terim ekledi: gelen foton, uyarılmış bir atomdan kendi kopyasını koparabiliyordu. Lazer, o terimin kırk yıl sonra bir aynalı kutuda büyütülmesidir.",
   hook:
-    "Bir ampulün ışığı milyarlarca atomun birbirinden habersiz, rastgele yaydığı fotonlardır. Bir lazerinki ise aynı yönde, aynı frekansta, aynı evrede yürüyen bir foton ordusu. Aradaki fark atomlarda değil, onları nasıl kandırdığımızda: atomların yarısından fazlasını üst düzeyde tutmak doğanın sevmediği bir şeydir. Peki bunu nasıl başarıyoruz?",
+    "Yüksek enerji düzeyindeki bir atomun yanından tek bir ışık paketi geçiyor. Bir an sonra aynı yönde ilerleyen iki paket görebilir misin? İkinci paketin enerjisinin nereden gelebileceğini anlamak için atomun bulunduğu basamağı izle.",
   bigIdea:
-    "Işık ile madde üç yolla konuşur: <strong>soğurma</strong>, <strong>kendiliğinden salım</strong> ve <strong>uyarılmış salım</strong>. Uyarılmış salım soğurmayı yenerse ortam ışığı güçlendirir; bunun için <em>nüfus terslenmesi</em> gerekir. Bir rezonatör de tur kazancı tur kaybına eşitlendiği anda bu güçlendiriciyi bir osilatöre, yani lazere çevirir.",
+    "Atomun iki düzeyi arasındaki enerji farkına uygun frekanstaki ışık, atomun alt düzeye geçmesini uyarabilir. Bu sırada açığa çıkan ışık, gelen ışıkla aynı yönde, aynı frekansta ve aynı fazda ilerler. Bu olaya <strong>uyarılmış salım</strong> denir. Lazerin ışığı güçlendirmesi bu sürece dayanır.",
   story: [
     "Hikâye bir kuram sorusuyla başlar. Albert Einstein 1916'daki iki makalesinde ve 1917'de <em>Physikalische Zeitschrift</em>'te yeniden basılan <em>Zur Quantentheorie der Strahlung</em> (Işımanın Kuantum Kuramı Üzerine) ile atomlarla ışınımın dengesini üç süreçle yazdı ve bugün kendi adıyla anılan A ve B katsayılarını tanımladı. Soğurma ve kendiliğinden salım, Bohr'un atomundaki kuantum sıçramalarından tanıdık süreçlerdi; Einstein'ın eklediği üçüncü süreç, gelen ışığın uyarılmış bir atomu kendisiyle aynı türden bir foton salmaya zorlamasıydı. Bu terim olmadan dengedeki ışınım Planck yasasını değil, onun yüksek frekans ucunu, Wien biçimini verir. 1928'de Rudolf Ladenburg uyarılmış salımın ve 'negatif soğurma'nın varlığını deneyle doğruladı; ama fikir bir çeyrek yüzyıl daha bir laboratuvar merakı olarak kaldı.",
     "İlk adım ışıkla değil mikrodalgayla atıldı. Columbia Üniversitesi'nde Charles Townes, James Gordon ve Herbert Zeiger, amonyak molekülleriyle yaklaşık 24 GHz'lik mikrodalgaları güçlendiren ilk <strong>maser</strong>i 1953'te çalıştırdılar; sonucu 1954'te <em>Physical Review</em>'da yayımladılar. Sovyetler Birliği'nde, Lebedev Fizik Enstitüsü'nde Nikolay Basov ile Aleksandr Prokhorov aynı fikre bağımsız olarak ulaşmış, Mayıs 1952'de bir konferansta sunmuş ve Ekim 1954'te yayımlamışlardı. 1955'te terslenmeyi sağlamak için çok düzeyli bir sistemin optik pompalanmasını önerdiler: bu sayfanın 02 sekmesindeki üç ve dört düzey fikrinin kökü. 1964 Nobel Fizik Ödülü'nü Townes, Basov ve Prokhorov 'kuantum elektroniği alanındaki temel çalışmaları için' paylaştı.",

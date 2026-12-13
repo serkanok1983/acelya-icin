@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["platon-felsefesi"] = {
+  "predict": "Rehber hedefe varmak için kestirmeyi mi yoksa üst sokağı mı kullanacak?",
+  "transfer": {
+    "prompt": "Bir arkadaşın adil bir kararı tanımlamak için üç hakem kararı anlatıyor. Platon’un diyaloglarındaki sorgulamayı sürdürmek istesen dördüncü örnek yerine ne sorardın?",
+    "answer": "“Bu üç kararı adil kılan ortak özellik ne?” diye sorabilirsin. Arkadaşın bir ölçüt önerirse daha önce görmediği bir karara birlikte uygulayın. Böylece tanıdık örnekleri saymaktan onları neden aynı kavram altında topladığını açıklamaya geçersin."
+  },
   "slug": "platon-felsefesi",
   "title": "Platon: Formlar, Bilgi ve Adalet",
   "field": "Felsefe ve Mantık",

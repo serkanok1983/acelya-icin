@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   "minutes": 35,
   "tagline": "Rus biçimciliği, Yeni Eleştiri, yapısalcılık ve göstergebilimle bir meydan sahnesinin farklı işleyişlerini karşılaştır.",
   "hook": "Yeni bir saat gerçekten zamanı mı söyler, yoksa meydanda olanların nasıl görülmesi gerektiğini mi duyurur?",
+  "predict": "Saatin yanındaki ayrıntılar eski bir alışkanlığın sürdüğünü düşünmene yetecek mi?",
+  "transfer": {
+    "prompt": "Bir şiirde ilk üç dize “ev” sözcüğüyle biterken son dize “eşik” ile bitiyor. Son sözcüğün etkisini şiirin biçiminden yola çıkarak nasıl açıklarsın?",
+    "answer": "Üç tekrarın ardından her dize sonunda eve dönmeyi beklersin. Son dize bu alışkanlığı tam kapının önünde bozar. “Eşik” sözcüğündeki duraksama duygusunu, önceki dizelerin kurduğu beklentiyle ilişkilendirebilirsin."
+  },
   "bigIdea": "Bir yöntemin neyi kanıt saydığını görmek, yöntemler arasındaki farkı akım adlarından daha açık kılar.",
   "story": [
     "Şklovski’nin 1917 tarihli sanat yazısı, alışkanlığın algıyı nasıl kısalttığına ve sanatın algıyı nasıl uzatabildiğine odaklanır. Yeni Eleştiri içindeki Cleanth Brooks ise şiirde ironi, gerilim ve parçaların bütün içindeki ilişkisini izler. Aynı ayrıntıya baksalar da sordukları sorular ayrıdır.",

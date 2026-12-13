@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
   "slug": "isi-pompasinda-mevsimsel-performans",
+  "predict": "Soğuk günlerde gereken elektrik toplam tüketimin ne kadarını oluşturur?",
+  "transfer": {
+    "prompt": "Bir ısı pompası iki ayda eşit miktarda ısı veriyor. Aylık performans katsayıları 3 ve 6. İki ayı birlikte değerlendirirken neden 4,5 bulmazsın?",
+    "answer": "Her ay 600 kWh ısı verildiğini düşün. İlk ay 200, ikinci ay 100 kWh elektrik tüketilir. Toplam 1.200 kWh ısıyı 300 kWh elektriğe böldüğünde dönem katsayısını 4 bulursun."
+  },
   "title": "Isı Pompasında Mevsimsel Performans",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

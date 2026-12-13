@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["algoritma-karmasikligi"] = {
     "Bin kat hızlı bir bilgisayar, 2ⁿ adımlık bir aramaya yalnızca on öğe ekler. Büyüme sınıfları, P ve NP, indirgeme ve kanıtlı yaklaşık çözümler: hangi problemin ölçeklendiğini sayarak gör.",
   hook:
     "Bir bilgisayar saniyede bir milyar olasılığı denesin. Her öğenin iki olası durumu varsa bütün seçenekleri bir yılda tarayabileceğin öğe sayısı yaklaşık 54’tür. Bilgisayarı bin kat hızlandırınca bu sayı neden yalnız ona yakın artar?",
+  predict: "Son düzeye geçerken kaç yeni dal ve kaç uç oluşur?",
+  transfer: {
+    prompt: "İki fotoğraf arşivi tarayıcısından biri her kareyi bir kez inceliyor. Öteki, her kareyi bütün diğer karelerle eşleştiriyor. Arşiv büyüklüğü iki katına çıktığında ikisinin işi nasıl artar?",
+    answer: "Tek tek inceleme iki kat iş gerektirir. Her çifti bir kez karşılaştıran yöntem ise n kare için n(n − 1)/2 karşılaştırma yapar. Büyük bir arşivde kare sayısını ikiye katlamak bu yükü yaklaşık dört katına çıkarır."
+  },
   bigIdea:
     "Bir algoritmanın kaderini makinenin hızı değil, girdi büyüdükçe adım sayısının <strong>büyüme biçimi</strong> belirler; çözümü hızla doğrulanabilen her problemin hızla çözülüp çözülemeyeceği ise (<strong>P = NP?</strong>) bugün hâlâ bilinmiyor.",
   story: [

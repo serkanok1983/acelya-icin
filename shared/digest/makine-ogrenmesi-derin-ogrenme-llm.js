@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["makine-ogrenmesi-derin-ogrenme-llm"] = {
+  "predict": "İlk adımda ağırlık nereye gelir, üçüncü adımda hedefe ne kadar kalır?",
+  "transfer": {
+    "prompt": "Bir çizim tanıma modeli, aynı öğrencilerin çizdiği yeni şekilleri çok iyi sınıflandırıyor. Başka okullarda da işe yarayıp yaramayacağını hangi sınamayla araştırırsın?",
+    "answer": "Bazı okulların çizimlerini en baştan ayırıp modelin başarısını bu çizimlerde ölçebilirsin. Böylece eğitim sırasında tanıdığı kalem izleri ya da kâğıt türleri yerine yeni koşullarda şekilleri ne ölçüde ayırt edebildiğini sınarsın."
+  },
   slug: "makine-ogrenmesi-derin-ogrenme-llm",
   title: "Makine Öğrenmesi: Hatadan Öğrenen Makineler",
   field: "Bilgisayar Bilimi",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["makine-ogrenmesi-derin-ogrenme-llm"] = {
   hook:
     "Bir nokta bulutuna doğru çiziyorsun. Eğimi biraz değiştirince noktaların bir kısmına yaklaşıp ötekilerden uzaklaşıyorsun. Hatanın hangi yönde azaldığını ölçerek doğruyu adım adım düzeltebilir misin? Modelin bu sayfada ilk öğrendiği şey iki sayıdır.",
   bigIdea:
-    "Bir sinir ağı öğrenmez, <strong>ayarlanır</strong>: tahmin ile hedef arasındaki kaybın her ağırlığa göre türevi hesaplanır ve her ağırlık o eğimin tersine küçük bir adım atar, <em>w ← w − η·∂L/∂w</em>. Bu adımı yeterince çok tekrarlarsan ağ veriye uyar; akıllanıp akıllanmadığı ayrı bir sorudur.",
+    "Bir sinir ağı öğrenirken tahminleriyle hedefler arasındaki hatayı azaltmak için <strong>ağırlıklarını değiştirir</strong>. Gradyan inişinde her ağırlık için <em>w ← w − η·∂L/∂w</em> adımını uygularsın. Ağın öğrendiklerini başka durumlara taşıyıp taşıyamadığını ise eğitimde görmediği örneklerle sınarsın.",
   story: [
     "1943'te nörofizyolog Warren McCulloch ile yirmi yaşındaki mantıkçı Walter Pitts, bir sinir hücresini 'girdileri topla, eşiği aşarsa ateşle' diye özetleyen bir matematiksel nöron önerdi. 1958'de Cornell Havacılık Laboratuvarı'nda psikolog Frank Rosenblatt bu nöronun ağırlıklarını veriden ayarlayan <strong>perceptron</strong>'u tanıttı; donanım olarak kurulan Mark I Perceptron 20×20'lik 400 fotoselden görüntü alıyor, ağırlıkları küçük elektrik motorlarıyla çevrilen potansiyometrelerde tutuyordu. Basın coştu. 1969'da Marvin Minsky ve Seymour Papert <em>Perceptrons</em> kitabında tek katmanlı bu makinenin basit bir mantık işlemini, 'ya biri ya öteki ama ikisi değil' anlamındaki XOR'u bile temsil edemeyeceğini kanıtladı. Kanıt yalnızca tek katmanlı algılayıcılar içindi; çok katmanlı ağlar için böyle bir imkânsızlık göstermiyordu, ama onları eğitecek bir yöntem de ortada yoktu. Kitabın ardından sinir ağlarına ilgi de para da azaldı; bu soğuma çoğu anlatıda ilk 'yapay zekâ kışı'nın parçası sayılır.",
     "Çıkış yolu çok katmandı; ama ara katmanların ağırlıklarını nasıl ayarlayacağını kimse bilmiyordu: hata çıktıda ölçülüyor, suç gizli nöronlara nasıl paylaştırılacaktı? Cevap aslında bir türev kuralıydı. Seppo Linnainmaa 1970'te yüksek lisans tezinde, Paul Werbos 1974'te doktorasında zincir kuralını tersten işleten yöntemi yazmıştı; ama fikir 1986'da David Rumelhart, Geoffrey Hinton ve Ronald Williams'ın <em>Nature</em>'daki dört sayfalık makalesiyle yayıldı. Adı <strong>geri yayılım</strong> oldu. 1989'da Yann LeCun bu yöntemi posta kodlarındaki el yazısı rakamlara uyguladı, 1998'de LeNet-5 ile evrişimli ağın bugün de tanıdık gelen biçimini verdi; 1997'de Sepp Hochreiter ve Jürgen Schmidhuber uzun dizileri hatırlayan LSTM hücresini tasarladı. Yine de 2000'lerde sinir ağları modası geçmiş sayılıyordu; Hinton'ın çevresindeki küçük topluluğu Kanada'nın araştırma kurumu CIFAR'ın bir programı ayakta tutuyordu.",

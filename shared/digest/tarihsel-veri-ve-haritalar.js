@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tarihsel-veri-ve-haritalar"] = {
   slug: "tarihsel-veri-ve-haritalar",
+  predict: "Dokuz evden kaçı yakınındaki alt hat yerine üst hatta bağlanacak?",
+  transfer: {
+    prompt: "Eski bir kent haritasında liman çevresinde 60, iç mahallede 30 dükkân işaretli. Liman çevresinde dükkânların daha sık olduğunu söylemek için hangi bilgi eksik?",
+    answer: "Önce iki bölgenin alanını ve dükkânların aynı ölçütle kayda alınıp alınmadığını öğren. Liman bölgesi üç kat genişse birim alanda daha az dükkân bulunur. Haritadaki işaret sayısıyla mekânsal yoğunluğu böyle ayırabilirsin."
+  },
   title: "Tarihsel Veri ve Haritalar: Sayılarla Tarih Okumak",
   field: "Tarih ve Toplum",
   level: "Lise–Lisans",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   "slug": "gestalt-psikolojisi-ve-algi",
+  "predict": "En geniş boşluklar altı noktayı kaçar noktalı gruplara ayıracak?",
+  "transfer": {
+    "prompt": "Bir sayfada başlık, üstündeki paragrafın son satırına çok yakın, altındaki metne ise uzak duruyor. Okur başlığı neden yanlış bölümle ilişkilendirebilir?",
+    "answer": "Aradaki kısa boşluk başlığı önceki paragrafla bir grup gibi gösterebilir. Başlığın üstündeki boşluğu artırıp altındakini azaltınca yakınlık ipucu yeni bölümü destekler. Aynı sözcüklerle sayfanın algısal düzeni değişir."
+  },
   "title": "Gestalt Psikolojisi ve Algı",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",

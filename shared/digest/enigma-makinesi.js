@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["enigma-makinesi"] = {
   slug: "enigma-makinesi",
+  predict: "A’dan çıkan sinyal yansıtıcıdan döndüğünde hangi harfin ucuna ulaşır?",
+  transfer: {
+    prompt: "Bir müze ziyaretçisi aynı metni aynı ayarlarla iki kez yazdığını söylüyor. İkinci denemede ilk harften başlayarak farklı bir çıktı almış. Hangi ayrıntıyı sormak istersin?",
+    answer: "İlk metnin sonunda hareketli çarkların hangi konumda kaldığını sor. Başlangıç konumuna dönülmediyse ikinci metin farklı bir eşleme dizisinden geçer. Çarkların türü ve sırası tek başına başlangıç durumunu belirlemez."
+  },
   title: "Enigma: Her Harften Önce Değişen Yol",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",

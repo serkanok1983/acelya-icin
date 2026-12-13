@@ -30,6 +30,14 @@ for (const [slug, d] of Object.entries(digests)) {
   assert.deepEqual(terms, Array.from(catalog[slug].glossary), slug + " · aramadaki terimler");
   assert.equal(new Set(terms).size, terms.length, slug + " · terim kimlikleri");
   assert.ok(d.worked.result?.trim(), slug + " · çözümlü örneğin sonucu");
+  assert.ok(d.predict?.endsWith("?") && d.predict !== d.transfer?.prompt, slug + " · sahneye özel tahmin sorusu");
+  remember("predict", d.predict);
+  for (const key of ["prompt", "answer"]) {
+    const value = d.transfer?.[key];
+    assert.ok(typeof value === "string" && value.trim().length > 30, slug + " · yeni örnek " + key);
+    assert.ok(![d.hook, d.worked.prompt, ...d.quiz.map(q => q.question)].map(clean).includes(clean(value)), slug + " · örnek dersten kopyalanmış");
+    remember(key, value);
+  }
   remember("Açılış", d.hook);
   remember("Ana fikir", d.bigIdea);
   remember("Çözümlü örnek sorusu", d.worked.prompt);
@@ -55,6 +63,7 @@ for (const [slug, d] of Object.entries(digests)) {
 }
 console.log(totals, "alan", fields.size, "farklı kaynak adresi", sourceUrls.size);
 for (const [field, texts] of uniqueText) {
+  if (["predict", "prompt", "answer"].includes(field)) assert.equal(new Set(texts).size, files.length, field + " · her ders için özgün metin");
   console.log(field + " · " + texts.length + " kayıtta " + (texts.length - new Set(texts).size) + " tam metin tekrarı");
 }
 
@@ -125,6 +134,7 @@ if (args.includes("--browser") || args.includes("--base")) {
         assert.equal(new Set(report.activityIds).size, digests[slug].lab.experiments.length, "Her deneyin ayrı kayıt ve bağlantı hedefi var");
         assert.ok(report.completeSolution, "Çözüm adım adım açılıp başa alınıyor");
         assert.deepEqual(report.sources, Array.from(digests[slug].sources, s => s.url), "Görünen kaynak bağlantıları");
+        await page.getByRole("button", { name: "Ders akışı" }).press("Enter");
         await page.locator("#appDigestBtn").press("Enter");
         assert.equal(await page.locator(":focus").getAttribute("id"), "kesif-defteri-baslik", "Defter kısayolu odağı başlığa taşır");
         verifiedLinks += ids.length;

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
+  "predict": "Kısaltmanın açılımını doğrulamak için komşu satırda hangi ayrıntıyı ararsın?",
+  "transfer": {
+    "prompt": "Bir kütüphane fişinde “c. 2, s. 14” yazıyor. Aynı dizideki bir başka fişte “cilt 3, sayfa 42” ifadesini buldun. İlk fişteki kısaltmaları açmak için ne kazandın?",
+    "answer": "Aynı sıradaki sayıların önünde kullanılan açık sözcükler, “cilt” ve “sayfa” okumasını destekler. Bu kanıt o fiş dizisi için güçlüdür. Başka bir defterdeki “c.” için bağlamı yeniden incelemek gerekir."
+  },
   "slug": "kisaltmalarin-acilimi",
   "title": "Yazmada Kısaltma Nasıl Açılır?",
   "field": "Dil ve Edebiyat",

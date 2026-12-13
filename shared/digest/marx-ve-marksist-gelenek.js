@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["marx-ve-marksist-gelenek"] = {
+  "predict": "Sekiz dokuma sırasının kaçı artı emek zamanını temsil edecek?",
+  "transfer": {
+    "prompt": "Bir atölyede iş günü sekiz saatten altı saate iniyor. Marx’ın modelinde emek gücünün değerine karşılık gelen gerekli emek süresi üç saat olarak kalırsa artı emek nasıl değişir?",
+    "answer": "Başta sekiz saatin beşi, son durumda altı saatin üçü artı emektir. Artı emeğin gerekli emeğe oranı 5/3’ten 1’e düşer. Burada hesabı belirleyen varsayım, gerekli emek süresinin sabit kalmasıdır."
+  },
   "slug": "marx-ve-marksist-gelenek",
   "title": "Marx ve Marksist Gelenek",
   "field": "Toplum ve Ekonomi",

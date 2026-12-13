@@ -33,7 +33,8 @@ try {
   const guess = page.locator("#trialGuess");
   const readTrial = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
 
-  assert.equal(await page.getByRole("link", { name: "Atölye", exact: true }).getAttribute("href"), "#sarkac-atolyesi");
+  await page.getByRole("button", { name: "Ders akışı" }).click();
+  assert.equal(await page.getByRole("link", { name: "Uygulama", exact: true }).getAttribute("href"), "#sarkac-atolyesi");
   assert.ok(await page.locator("#trialResults").isHidden());
   for (const invalid of ["0", "-2", "1,2,3", "iki"]) {
     await guess.fill(invalid);

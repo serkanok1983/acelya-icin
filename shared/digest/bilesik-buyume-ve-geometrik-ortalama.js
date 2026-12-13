@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bilesik-buyume-ve-geometrik-ortalama"] = {
   "minutes": 25,
   "tagline": "100 puanlık bir endeks önce yüzde 25 yükseliyor. Onu başladığı değere hangi ikinci dönem yüzdesi geri getirir?",
   "hook": "100 puanlık bir endeks önce yüzde 25 yükseliyor. Onu başladığı değere hangi ikinci dönem yüzdesi geri getirir?",
+  "predict": "İki dönem sonunda başlangıçtaki 100 birimin ne kadarı kalacak?",
+  "transfer": {
+    "prompt": "Bir görselin genişliğini önce yüzde 50 artırıp sonra yüzde 50 azaltıyorsun. İki işlem yerine genişliğe tek bir yüzde değişimi uygulasaydın hangi değeri seçerdin?",
+    "answer": "Başlangıç genişliğini 100 piksel alırsan ilk işlemle 150, ikinciyle 75 piksel elde edersin. İki çarpanın çarpımı 1,5 × 0,5 = 0,75 olduğuna göre tek adımda yüzde 25 küçültmek aynı sonucu verir."
+  },
   "bigIdea": "Ardışık yüzdelerde her dönemin tabanı değişir. Eşdeğer sabit oran, değişim çarpanlarının geometrik ortalamasından gelir.",
   "story": [
     "Bir kurul iki dönemlik bir üretim endeksi yayımlıyor. İlk dönemin sonunda 125 puan görülüyor. İkinci yüzdelik değişimin tabanı artık 125. İki dönemi aynı başlangıç tabanına uygulanıyormuş gibi toplamak, kaybın ve kazancın hangi miktar üzerinden hesaplandığını unutturur.",

@@ -1,9 +1,19 @@
-# Keşif Defteri — İçerik Rehberi
+# Ders içeriği rehberi
 
-Bu belge, her konu sayfasının altına eklenen **Keşif Defteri** bölümünün
-yazım standardını ve veri şemasını tanımlar. Yeni bir defter yazarken ya da
-var olanı düzeltirken bu rehbere ve örnek dosyaya (`shared/digest/sarkac.js`)
-uy. Doğrulama: `node scripts/check-site.mjs`.
+Her dersin metni, uygulaması ve animasyonu aynı akışta okunur. Dersin
+başlığı sayfadaki `h1` öğesinden gelir. İlk soruyu tek başına anlaşılacak
+biçimde yaz. Okur, sorunun devamını animasyondan sonra görebilir.
+
+Uygulamadan sonraki **Bir de bunu düşün** bölümü için okurun yeni bir
+durumda akıl yürütmesini gerektiren bir soru yaz. Soruda gerekli veriler
+bulunsun. Yanıt, belirleyici gözlemi veya hesap adımını açıklasın. Birden
+fazla yoruma açık konularda bir yorumu gerekçelendir ve başka bir okumanın
+hangi kanıtla güçlenebileceğini göster. İki alan da düz metindir.
+`deney-yeni-ornek` bağlantısı bu bölümün defter kaydı için ayrılmıştır.
+
+Örnek olarak `shared/digest/sarkac.js` dosyasını inceleyebilirsin.
+İçeriği `node scripts/check-site.mjs --require-digests` ve
+`node scripts/check-digest-catalog.mjs` komutlarıyla doğrula.
 
 ## Kime yazıyoruz?
 
@@ -74,6 +84,11 @@ window.ACELYA_DIGEST["<slug>"] = {
   minutes: 25,                             // okuma + deney süresi
   tagline: "…",                            // 1–2 cümle, ≤ 220 karakter; meta description olarak da kullanılır
   hook: "…",                               // 1–3 cümle; soru, sahne ya da şaşırtıcı olgu
+  predict: "…?",                            // Her iki koşulda da yanıtlanabilir. Sonucu söylemeden izlenecek ayrıntıyı sor.
+  transfer: {
+    prompt: "…",                           // Başka bir bağlamda yeni soru
+    answer: "…",                           // Gerekçeli yanıt ve varsa sınırı
+  },
   bigIdea: "…",                            // tek cümle; aklında tek bir şey kalacaksa bu
   story: ["…", "…", "…"],                  // 2–4 paragraf; tarih, insan, neden önemli
   core: [                                  // 3–5 kavram, katman katman

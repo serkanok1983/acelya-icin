@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
   "minutes": 35,
   "tagline": "Okur tepkisi, alımlama, psikanalitik, Marksist, feminist, postkolonyal ve yapısökümcü okumaları tek sahnede dene.",
   "hook": "Meydandaki tasın kime ait olduğunu bilmiyorsun. Bu boşluk, okurun kurduğu anlamı ve sahnenin görünmez işlerini nasıl değiştirir?",
+  "predict": "Elin geliş yönü ve tasın konumu, suyu kimin bıraktığını anlamaya yetecek mi?",
+  "transfer": {
+    "prompt": "Bir romanda fabrika sahibinin mektuplarını okuyoruz. İşçinin yazdığı yanıtları ise yalnızca sahibin özetlerinden öğreniyoruz. Okurun doldurduğu boşlukla söz hakkı arasındaki ilişkiyi nasıl kurarsın?",
+    "answer": "Okur, eksik mektuplardaki itirazları eldeki ipuçlarından kurar. Hangi sözlerin bize ulaşacağını işverenin seçmesi bu çabayı sınırlar. İşçinin suskun göründüğü bir yerde, özetin neyi dışarıda bırakmış olabileceğini de sormalıyız."
+  },
   "bigIdea": "Eleştiri kuramları hangi sorunun, kanıtın ve bağlamın bir yorumu taşıyabileceği konusunda farklı yollar açar.",
   "story": [
     "Iser metnin açık bıraktığı bağlantıların okuma sırasında kurulmasıyla ilgilenir. Jauss, yapıtın okunduğu tarihsel beklenti ufkuna odaklanır. Birinci soruda cümleler arası boşluğu, ikinci soruda belirli bir okur çevresinin elindeki tür, yayın ve eleştiri alışkanlıklarını incelersin.",

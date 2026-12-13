@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
   "slug": "humanistik-ve-varoluscu-psikoloji",
+  "predict": "Elif dersin sonuna kadar kalırsa otobüse yetişebilecek mi?",
+  "transfer": {
+    "prompt": "Aslı sahneye çıkmayı reddediyor ve “Kendimi en çok dekor yaparken işe yarar hissediyorum” diyor. Bu seçimi yalnızca çekingenlikle açıklarsan neyi kaçırırsın?",
+    "answer": "Aslı kendi deneyiminde neye değer verdiğini söylüyor. Ona dekor yaparken hangi anların anlamlı geldiğini sorabilirsin. Böylece dışarıdan gördüğün davranışın yanında Aslı’nın seçimine yüklediği anlamı da hesaba katarsın."
+  },
   "title": "Hümanistik ve Varoluşçu Psikoloji",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",

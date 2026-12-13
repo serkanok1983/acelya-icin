@@ -492,7 +492,8 @@ if (process.argv.includes("--browser")) {
       const comparison = trial.locator(".workshop-comparison");
       const storageKey = `acelya-atolye-v1:${SLUG}:erime-buharlasma-atolyesi`;
 
-      const navLink = page.getByRole("link", { name: "Atölye", exact: true });
+      await page.getByRole("button", { name: "Ders akışı" }).click();
+      const navLink = page.getByRole("link", { name: "Uygulama", exact: true });
       await navLink.waitFor();
       assert.equal(await navLink.getAttribute("href"), "#erime-buharlasma-atolyesi");
       await navLink.click();

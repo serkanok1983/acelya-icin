@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isi-transferi"] = {
   "slug": "isi-transferi",
+  "predict": "İki katmanın birleştiği yüzeyde sıcaklığın kaç derece olmasını beklersin?",
+  "transfer": {
+    "prompt": "Yan yana iki eş pencereyi örten bir perdeyi katlayıp yalnızca sol pencerenin önüne asıyorsun. Sağdaki pencereden geçen ısı da azalır mı?",
+    "answer": "İç ve dış sıcaklıklar sabitse sağdaki pencerenin ısı kaybı aynı kalır. Pencereler ısının dışarı çıkabildiği iki ayrı yoldur. Toplam kaybı bulmak için her yoldan geçen ısıyı ayrı hesaplayıp toplarsın."
+  },
   "title": "Isının İzlediği Yollar",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Katmanlı bir duvarda sıcaklığın nerede düştüğünü ve sıcak bir levhanın ısıyı nasıl yaydığını inceleyin.",
   "hook": "Bir duvara dokunduğunuzda hissettiğiniz soğukluk ısının yolculuğundan bir ipucudur. Duvarın iki yanında hava varsa, ısı o havadan duvara ve duvardan öbür havaya nasıl geçer?",
-  "bigIdea": "Seri katmanlarda aynı ısı akısı akar. Sıcak bir yüzeyden farklı yollarla ayrılan akılar ise toplanır.",
+  "bigIdea": "Bir duvarın sıcaklığı zamanla değişmiyorsa ve içinde ısı üretilmiyorsa her katmandan birim zamanda aynı miktarda ısı geçer. Duvar ve pencere gibi ayrı yollardan geçen ısı miktarları ise toplanır.",
   "story": [
     "Bir tencerenin metal tabanında enerji madde taşınmadan ilerler. Tabanın üstündeki sıcak su yükselip daha soğuk suyla yer değiştirir. Ocağın sıcak yüzeyi de çevreye ışınım gönderir. Bu üç yol aynı mutfakta birlikte işler.",
     "Duvar çizimini okurken iç hava, iç yüzey ve dış yüzey sıcaklıklarını ayrı düşünün. Bir yüzeyin sıcaklığı ile yanındaki havanın sıcaklığı farklı olabilir. O fark, havanın akışına ve yüzeyle ısı alışverişine bağlı bir sınır koşuludur."

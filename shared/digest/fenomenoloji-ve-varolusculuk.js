@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
   "slug": "fenomenoloji-ve-varolusculuk",
+  "predict": "Atölye açıldığında iki üyenin de boş vakti olacak mı?",
+  "transfer": {
+    "prompt": "Bir koridorda beklerken aynı ayak seslerini önce beklediğin arkadaşına, sonra bir yabancıya ait sanıyorsun. Ses değişmeden deneyimin nasıl değişebilir?",
+    "answer": "İlk anda ses yaklaşan bir buluşmanın habercisidir. İkinci anda duyduğun adımlar, bekleyişinin süreceğini düşündürür. Fenomenolojik betimleme, sesin sana her seferinde hangi anlamla belirdiğine odaklanır."
+  },
   "title": "Fenomenoloji ve Varoluşçuluk",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",

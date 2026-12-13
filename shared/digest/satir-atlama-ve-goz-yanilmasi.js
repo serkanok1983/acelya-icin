@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["satir-atlama-ve-goz-yanilmasi"] = {
   "minutes": 25,
   "tagline": "Bir yol defterinde aynı fiil iki satır sonunda karşına çıkıyor. Bir kopyada eksik olan satırın iki yanında aynı söz varsa nasıl bir aktarım hatası düşünülebilir?",
   "hook": "Bir kopyada eksik olan satırın iki yanında aynı söz varsa nasıl bir aktarım hatası düşünülebilir?",
+  "predict": "Kopyacının gözü seçtiğin satıra döndüğünde hangi yolculuk ayrıntıları yeni nüshaya geçer?",
+  "transfer": {
+    "prompt": "İki kopyadan birinde “Yol bitti. Gün bitti. Ateş söndü.”, diğerinde “Yol bitti. Ateş söndü.” yazıyor. Üçüncü kopyada “Gün bitti” satırını bulursan kısa metindeki eksikliği kesin olarak açıklamış olur musun?",
+    "answer": "Yinelenen “bitti” sözcüğü, kopyacının gözünün bir satırdan ötekine kaymış olabileceğini düşündürür. Fakat iki uzun kopya aynı örnekten türemiş olabilir. Kopyaların akrabalığı ve satır sonlarının yerleri bu açıklamayı sınamana yardım eder."
+  },
   "bigIdea": "Kopyacı ilk bitişten sonra gözünü aynı bitişin ikincisine kaydırırsa aradaki parçayı yazmadan devam edebilir. Han ile kale korunmuş, “Çayı geçtik” cümlesi aradan çıkmıştır.",
   "story": [
     "Bir yol defterinde aynı fiil iki satır sonunda karşına çıkıyor. İkinci kopya birden daha kısa bir yolculuk anlatıyor. Kaybolan olayın sınırlarını gösterip olası kopyalama hareketini kurabilirsin. Kalemin niçin satır atladığı bulgulara dayanan bir varsayım olarak kalır.",

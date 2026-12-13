@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["helenistik-felsefe"] = {
   "slug": "helenistik-felsefe",
+  "predict": "Ufuktaki gemiyi liman kaydındaki gemiyle eşleştirmek için yeterli işaret görecek misin?",
+  "transfer": {
+    "prompt": "Bir yarışmada dereceye girmek istiyorsun. Jüri kararını henüz vermedi. Stoacı bir bakış, yarına kadar neyle ilgileneceğini nasıl değiştirir?",
+    "answer": "Sunumunu gözden geçirmek ve eleştiriye nasıl karşılık vereceğini düşünmek kendi seçimine bağlıdır. Jürinin kararı başka kişilerin yargılarına da dayanır. Stoacı yaklaşım, emeğini yönlendirebildiğin eylemler üzerinde toplamayı önerir."
+  },
   "title": "Helenistik Felsefe: Stoa, Epikür ve Şüphecilik",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",

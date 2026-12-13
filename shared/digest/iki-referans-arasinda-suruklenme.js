@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iki-referans-arasinda-suruklenme"] = {
   "slug": "iki-referans-arasinda-suruklenme",
+  "predict": "Son ölçümde ham değer 50 ise düzeltmeden sonra kaç okuyacaksın?",
+  "transfer": {
+    "prompt": "Saatin öğlen 2 dakika geri, akşam altıda 4 dakika ileri. Sapma düzenli değişiyorsa saat üçte çektiğin fotoğrafın zaman damgası ne gösterir?",
+    "answer": "Altı saatte toplam 6 dakika kazanan saat üç saatte 3 dakika kazanır. Başlangıçta 2 dakika gerideydi, dolayısıyla gerçek saat 15.00 iken fotoğrafta 15.01 yazar."
+  },
   "title": "İki Referans Arasında Sürüklenme",
   "field": "Fizik",
   "level": "Lise–Lisans",

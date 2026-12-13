@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["negatif-alan-ve-siluet"] = {
+  "predict": "Şerit son genişliğine ulaştığında lacivert parçalardan birinin enini aşacak mı?",
+  "transfer": {
+    "prompt": "Bir amblemde iki siyah profil birbirine bakıyor. Tasarımcı yalnızca burun uçlarını birbirine yaklaştırıyor. Arada beliren beyaz vazonun hangi bölümü değişir?",
+    "answer": "İki burun ucunun arasındaki beyaz boşluk daralır. Vazonun kenarını aynı zamanda profillerin iç sınırları oluşturduğundan, bu yükseklikteki daralma vazoya daha ince bir boyun kazandırabilir. Beyaz bölgeyi ayrıca boyamak gerekmez."
+  },
   "slug": "negatif-alan-ve-siluet",
   "title": "Negatif alan ve siluet",
   "field": "Sanat ve Müzik",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
   "slug": "film-cozumleme-atolyesi",
+  "predict": "İlk el kalktığı anda öteki elin hareketi ayna yorumunu destekleyecek mi?",
+  "transfer": {
+    "prompt": "Bir filmde ilk kez sofrada gördüğün boş sandalye, finalde taşınma kamyonuna yükleniyor. “Aile artık beklemekten vazgeçti” yorumunu sınamak için hangi ayrıntıyı ararsın?",
+    "answer": "İlk sahnede sandalyenin önüne bir tabak konup konmadığına bakardım. Finalde kalan eşyalar da kamyona yükleniyorsa taşınma açıklaması güçlenir. Sandalye tek başına kaldırılıyorsa bekleyişin bitmesi yorumu daha güçlü bir dayanak kazanır."
+  },
   "title": "Film Çözümleme Atölyesi",
   "field": "Sinema",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kuantum-hesaplama"] = {
+  "predict": "Son kapıda hangi çıkışa gelen iki katkı birbirini götürür?",
+  "transfer": {
+    "prompt": "Sıfır durumundaki bir kübite art arda iki Hadamard kapısı uyguluyorsun. Araya standart tabanda bir ölçüm koyarsan sondaki sıfır olasılığı değişir mi?",
+    "answer": "Arada ölçüm yoksa ikinci kapı ilkini geri alır ve kesinlikle sıfır okursun. Ara ölçüm kübiti sıfır ya da bir durumuna getirir. İkinci kapı bu durumların her birinden eşit olasılıklı sonuçlar üretir."
+  },
   slug: "kuantum-hesaplama",
   title: "Kuantum Hesaplama: Kübit, Dolanıklık ve Girişim",
   field: "Bilgisayar Bilimi",

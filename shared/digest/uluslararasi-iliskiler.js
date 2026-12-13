@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["uluslararasi-iliskiler"] = {
+  "predict": "İki gösterge arasındaki fark ilk anlarda mı yoksa sona doğru mu daha hızlı kapanacak?",
+  "transfer": {
+    "prompt": "İki kıyı ülkesi, deniz kirliliğini azaltmak için her yıl ortak bir bütçeye katkı yapıyor. Programın bu yıl kesin olarak biteceği haberi işbirliği hesabını nasıl değiştirir?",
+    "answer": "Gelecek yıl karşı taraftan katkı beklemek, bugün sözünü tutmak için bir gerekçe olabilir. Son yılda bu gerekçe ortadan kalkar. Yine de kirliliğin o yıl azalması ya da başka anlaşmaların etkilenmesi işbirliğini değerli kılabilir."
+  },
   slug: "uluslararasi-iliskiler",
   title: "Uluslararası İlişkiler: Polisi Olmayan Dünyanın Modelleri",
   field: "Toplum ve Ekonomi",

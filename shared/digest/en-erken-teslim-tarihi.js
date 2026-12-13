@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["en-erken-teslim-tarihi"] = {
   "slug": "en-erken-teslim-tarihi",
+  "predict": "İşleri teslim gününe göre sıralarsan hangisi gecikecek, yoksa hepsi yetişecek mi?",
+  "transfer": {
+    "prompt": "Bir yazıcıda basılmayı bekleyen iki iş var. Altı dakikalık afişin teslimine yedi, iki dakikalık biletin teslimine sekiz dakika kalmış. Önce kısa işi basmak iyi fikir mi?",
+    "answer": "Bileti önce basarsan afiş sekizinci dakikada biter ve bir dakika gecikir. Afişle başlarsan işler altıncı ve sekizinci dakikalarda tamamlanır. Bu sırada iki teslim tarihini de tutturursun."
+  },
   "title": "Tek Makinede En Erken Teslim Tarihi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

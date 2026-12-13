@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tek-sayi-toplam4"] = {
   slug: "tek-sayi-toplam4",
+  predict: "Altın çizginin iki ucu arasında kaç birim yükseklik farkı göreceksin?",
+  transfer: {
+    prompt: "Bir sahnede ışık şiddetini her saniye ölçüyorsun. Art arda gelen ölçümler arasındaki işaretli farkları toplayınca sıfır çıktı. Işığın hiç değişmediğini söyleyebilir misin?",
+    answer: "Ara ölçümler toplamda bir kez artı, bir kez eksi işaretle yer alıp birbirini götürür. Geriye son ölçümle ilk ölçümün farkı kalır. Işık arada güçlenip zayıflamış ve başlangıç düzeyine dönmüş olabilir."
+  },
   title: "Farklar ve Toplamlar: İki Yönde Hesap",
   field: "Matematik",
   level: "Lise–Lisans",

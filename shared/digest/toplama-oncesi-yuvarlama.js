@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
+  "predict": "Yuvarlamayı en sona bıraktığında beş levhanın toplamı ne kadar değişecek?",
+  "transfer": {
+    "prompt": "Bir koşucunun üç turu da 12,46 saniye sürdü. Her turu saniyenin onda birine yuvarlayarak toplarsan resmî toplamı önce hesaplayıp sonra yuvarlayan hakemle aynı sonucu bulur musun?",
+    "answer": "Tur başına 12,5 saniye yazarsan toplam 37,5 saniye olur. Tam sürelerin toplamı 37,38 saniyedir ve tek seferde yuvarlandığında 37,4 çıkar. Aynı yöndeki üç küçük fark son basamağı değiştirdi."
+  },
   "slug": "toplama-oncesi-yuvarlama",
   "title": "Toplamadan Önce mi Sonra mı Yuvarlamalı?",
   "field": "Fizik",

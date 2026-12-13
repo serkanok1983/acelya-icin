@@ -80,7 +80,7 @@
       "bekledim",
       "duraksadım",
       "Önceki eylemi oku",
-      "İlk kâğıtta bekleme süresi açık bırakılmıştır.",
+      "“Bekledim” sözcüğü anlatıcının kapının önünde bir süre kaldığını söylüyor. Ne kadar beklediğini bilmiyoruz.",
       "Kalemin hareketini izle",
       "Çizgi bekledim fiilini keser. Yeni fiil satırın üstüne girer.",
       "Kararı tart",
@@ -131,9 +131,9 @@
       "Sonra",
       "Sonra",
       "Alt köşeyi tara",
-      "Metnin son satırının altında bağımsız bir Sonra sözcüğü bulunuyor.",
+      "Metnin son satırının altında tek başına “Sonra” yazıyor. Bir sonraki yaprağın ilk sözcüğüne işaret eden bu kayda reddade denir.",
       "Yaprağı çevir",
-      "M yaprağı aynı sözcükle başlar. K yaprağının ilk sözcüğü Derken'dir.",
+      "M yaprağının ilk satırında “Sonra yağmur başladı” yazıyor. İlk sözcüğü soldaki yaprağın altındaki işaretle karşılaştır.",
       "Sırayı denetle",
       "Reddade M yaprağını destekler. Kâğıt yapısı ve devam eden cümle de bu eşleşmeyle karşılaştırılabilir.",
     ],
@@ -150,7 +150,7 @@
       "Dizeyi seslendir",
       "İlk görünümde gölün uyanışı tek baskı satırına sığar.",
       "Sütunu daralt",
-      "Uyandı sözcüğü alta kayar. Dizideki kelimelerin sırası korunur.",
+      "“Uyandı” sözcüğü alta kayıyor. Sözcüklerin sırası değişmiyor.",
       "Sonu işaretle",
       "Satırın basımda kırıldığı yerle şiirin dize sınırı ayrı işaretlenince okuma yeniden kurulabilir.",
     ],
@@ -398,7 +398,7 @@
         true,
       );
     }
-    if (mode === "redaksiyon" && p > 0) g.line(20, h - 36, 20 + 126 * p, h - 40, wine, 3);
+    if (mode === "redaksiyon" && p > 0) g.line(20, 156, 20 + 96 * p, 151, wine, 3);
     c.restore();
   }
   function stamp(g, x, y, r, label, ratio) {

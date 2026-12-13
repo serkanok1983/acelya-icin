@@ -178,7 +178,7 @@ async function checkLesson(page, { slug, width }) {
   assert.equal(await page.locator(".search-grid").locator('a[href="' + slug + '.html"]').count(), 1, "Ders başlığı aramasında sonuç eksik");
   await Promise.all([page.waitForURL(new URL(slug + ".html", base).href), card.press("Enter")]);
   assert.equal(await page.locator("body").getAttribute("data-page"), slug, "Katalog yanlış sayfaya ulaştı");
-  assert.equal((await page.locator("main h1").first().innerText()).trim(), title.trim(), "Kart ve ders başlığı uyuşmuyor");
+  assert.equal((await page.getByRole("heading", { level: 1 }).innerText()).trim(), title.trim(), "Kart ve ders başlığı uyuşmuyor");
   const lab = page.locator(round <= 4 ? ".olcum-bench" : round <= 8 ? ".cevre-lab" : round <= 12 ? ".insan-lab" : "#karsilastirma");
   await lab.waitFor();
   const question = page.locator(".digest-exp-question > p:nth-of-type(2)").first();

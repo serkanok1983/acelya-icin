@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
   slug: "sinyal-isleme-ve-modulasyon",
+  predict: "Sarı noktalarla mercan halkalar hangi ölçüm anlarında aynı yerde görünür?",
+  transfer: {
+    prompt: "Bir lambanın parlaklığı saniyede dokuz kez artıp azalıyor. Parlaklığı en yüksek değerden başlayan bir kosinüs eğrisiyle çiziyorsun. Saniyede 10 ölçüm yapan bir algılayıcı bu değişimi neden saniyede tek bir salınım gibi gösterebilir?",
+    answer: "Her ölçümde dalga bir turun onda dokuzu kadar ilerler. Aynı noktaya ters yönde turun onda biri kadar giderek de ulaşırsın. Kosinüs ters işaretli açılarda aynı değeri verdiğinden iki salınımın örnekleri çakışır."
+  },
   title: "Sinyal İşleme ve Modülasyon: Örnekleme, FFT, AM–FM ve Süzgeçler",
   field: "Mühendislik",
   level: "Lisans",
@@ -8,9 +13,8 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
   tagline:
     "Telefonundaki ses, radyodaki şarkı, kameradaki görüntü: hepsi önce sayılara dönüşür, sonra frekanslarına ayrılır, bir taşıyıcıya bindirilir ve gürültüden süzülür. Bu sayfa o zincirin her halkasını ölçerek gösterir.",
   hook:
-    "Filmlerde hızlanan bir arabanın tekerleği bir an durur, sonra geriye dönmeye başlar. Kamera bozuk değildir; saniyede yalnızca belli sayıda kare çeker ve aradakini göremez. Peki bir dalgayı saniyede kaç kez ölçmek yeter, ve az ölçersen kaybettiğin bilgi nereye gider?",
-  bigIdea:
-    "Bir sinyali <strong>frekanslarının toplamı</strong> olarak görmek her şeyi açar: fₛ hızında örneklenen dalga, en yüksek frekansı <em>fₛ/2</em>'nin altındaysa tam geri kurulur; üstündeyse başka bir frekansa katlanır. Modülasyon tayfı taşıyıcının yanına taşır, süzgeç ise tayftan istediğini seçer.",
+    "Filmlerde hızlanan bir arabanın tekerleği bir an durur, sonra geriye dönmeye başlar. Kamera saniyede belli sayıda kare çeker. İki kare arasında tekerleğin ne kadar döndüğünü nasıl anlarsın? Hareketi doğru izleyebilmek için saniyede kaç ölçüm yapman gerekir?",
+  bigIdea: "Bir sinyali farklı frekanslardaki dalgaların toplamı olarak düşünebilirsin. En yüksek frekansın iki katından daha sık örnek alırsan ideal koşullarda sinyali yeniden kurabilirsin. Daha seyrek ölçümlerde farklı dalgalar aynı örnekleri verebilir.",
   story: [
     "Hikâye ısıyla başlar. Joseph Fourier, katı cisimlerde ısının yayılması üzerine çalışmasını 21 Aralık 1807'de Paris Enstitüsü'ne sundu ve 1822'de <em>Théorie analytique de la chaleur</em> (Isının Analitik Kuramı) adlı kitabını yayımladı. Fikri cesurdu: karmaşık görünen bir eğri, sinüs ve kosinüslerin toplamı olarak yazılabilir. Ondan bile önce, yaklaşık 1805'te, Carl Friedrich Gauss Pallas ve Juno asteroitlerinin yörüngelerini ara değerlemek için bugün FFT dediğimiz hızlı yöntemin bir biçimini kullanmıştı; ama Latince yazdığı bu not ancak ölümünden sonra toplu eserlerinde yayımlandı ve uzun süre bir algoritma olarak fark edilmedi.",
     "Örnekleme kuramının tek bir babası yoktur. Edmund Whittaker'ın 1915 tarihli makalesi bazen ilk sayılır, ama asıl konusu bir ara değerleme formülüydü. Harry Nyquist'in 1928'deki telgraf iletimi makalesi kuramın adını taşır, oysa Nyquist teoremi açıkça yazmamıştır: makalesi bir hattan saniyede kaç bağımsız darbe geçebileceğini bant genişliğine bağlıyordu. Vladimir Kotelnikov 1933'te sonucu bağımsız olarak buldu; Rusça kaynaklarda teorem hâlâ onun adıyla anılır. Claude Shannon ise 1948'deki iletişim kuramı makalesinde ve 1949'da yayımlanan <em>Communication in the Presence of Noise</em> (Gürültü Altında İletişim) makalesinde onu bugünkü biçimiyle yazıp iletişim kuramının temel taşı yaptı.",
@@ -21,7 +25,7 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
     {
       heading: "Örnekleme, sinc ile geri kurma ve örtüşme",
       body:
-        "Sürekli bir x(t) dalgasını her 1/fₛ saniyede bir ölçtüğünde elinde yalnızca x[n] sayıları kalır. Dalganın en yüksek frekansı fₛ/2'nin (Nyquist frekansı) altındaysa bu sayılar dalgayı tümüyle belirler: her örneğe bir sinc darbesi koyup toplamak aradaki her değeri geri verir. Frekans fₛ/2'yi aşınca iş bozulur: cos(2π·17n/20) ile cos(2π·3n/20) örnekleri aynı açılara düşer, çünkü aradaki fark 2π'nin tam katıdır. Örnekler hangi dalgadan geldiğini bilemez; sinc toplamı da en düşük frekanslı adayı, yani 3 Hz'i kurar. Vagon tekerleği aynı olaydır: kamera saniyede 20 kare çekerken 17 tur/s dönen tekerlek kareden kareye 17/20 tur ilerler, göz bunu −3/20 turluk geri adım olarak okur.",
+        "Sürekli bir x(t) dalgasını her 1/fₛ saniyede bir ölçtüğünde elinde yalnızca x[n] sayıları kalır. Dalganın en yüksek frekansı fₛ/2'nin (Nyquist frekansı) altındaysa bu sayılar dalgayı tümüyle belirler: her örneğe bir sinc darbesi koyup toplamak aradaki her değeri geri verir. Örneğin saniyede 20 ölçüm aldığında cos(2π·17n/20) ile cos(2π·3n/20) aynı örnekleri verir. İki açının toplamı 2πn olduğu için kosinüsleri eşittir. Örneklerden yola çıktığında bu iki dalgayı ayıramazsın. Sinc toplamı daha düşük frekanslı olan 3 Hz’lik dalgayı verir. Vagon tekerleği aynı olaydır: kamera saniyede 20 kare çekerken 17 tur/s dönen tekerlek kareden kareye 17/20 tur ilerler, göz bunu −3/20 turluk geri adım olarak okur.",
       formula: "x(t) = Σ x[n]·sinc(fₛt − n), görünen frekans = |f − k·fₛ|, k = yuvarla(f/fₛ)",
       formulaNote: "sinc(u) = sin(πu)/(πu). Sayfada f = 3, fₛ = 20 iken geri kurma hatası 0,003; f = 17'de 1,000 olur: kurulan eğri artık başka bir dalgadır.",
     },

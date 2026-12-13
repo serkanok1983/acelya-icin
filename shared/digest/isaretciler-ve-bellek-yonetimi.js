@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isaretciler-ve-bellek-yonetimi"] = {
   slug: "isaretciler-ve-bellek-yonetimi",
+  predict: "Ok iki öğe ilerleyince hangi adresin üzerinde durur?",
+  transfer: {
+    prompt: "Defterindeki bir sayının adresini iki ayrı karta yazdın. İlk karttaki adrese gidip sayıyı değiştirdin. İkinci kartı izlediğinde hangi değeri bulursun?",
+    answer: "Yeni değeri bulursun. İki kart da defterdeki aynı yeri gösterir. Bellekte de bir işaretçiyi başka bir işaretçiye kopyaladığında ikisi üzerinden aynı değişkene erişebilirsin."
+  },
   title: "İşaretçiler ve Bellek: Adresi Elinde Tutmak",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["isaretciler-ve-bellek-yonetimi"] = {
   tagline:
     "Bir adresi elinde tutmak hem güç hem sorumluluktur. Bayt bayt görünen bir model bellekte işaretçiyi ilerlet, ayırıcının belleği nasıl parçaladığını say, taşmayı ve sarkan işaretçiyi adım adım izle.",
   hook:
-    "2 Kasım 1988 gecesi, o günkü internetin tahminen onda biri birkaç saat içinde işlemez hâle geldi. Saldıran bir ordu değil, bir lisansüstü öğrencisinin yazdığı tek bir programdı; içeri girdiği kapılardan biri, 512 baytlık bir kutuya 536 bayt yazdırmaktan ibaretti. Bu sayfadaki model bellekte sekiz baytlık bir kutunun nasıl taştığını bayt bayt izleyeceksin.",
+    "Bir melodinin üç notasını bellekte yan yana sakladın. İlk nota 100 numaralı kutuda başlıyor. Sonraki notanın adresi neden her zaman 101 olmuyor? Kutuları saymadan önce bir notanın kaç kutu kapladığını bul.",
   bigIdea:
-    "Bir <strong>işaretçi</strong>, değerin kendisini değil değerin bellekteki <em>adresini</em> tutar: <code>p = &amp;x</code> adresi alır, <code>*p</code> o adrese gider. Yığındaki bellek fonksiyonla birlikte kendiliğinden gelir ve gider; öbekten aldığın her baytı ise geri vermek senin sorumluluğundur.",
+    "Bir <strong>işaretçi</strong> bellekteki bir adresi tutar. C dilinde <code>p = &amp;x</code> yazdığında p, x’in adresini alır. <code>*p</code> ile o adresteki değere erişirsin. Bir dizide p’yi bir öğe ilerlettiğinde, adres o öğenin kapladığı bayt sayısı kadar artar.",
   story: [
     "1945'te John von Neumann, EDVAC raporunda belleği numaralı hücrelerden oluşan tek bir sıra olarak tarif etti: her hücrenin bir numarası, yani bir <strong>adresi</strong> vardı. Makine dilinde adreslerle oynamak ilk günden beri mümkündü; ama bir değişkenin içine başka bir değişkenin adresini koymak, yüksek düzeyli dillere sonradan girdi. Kiev'de Kateryna Yuşçenko 1955'te tasarladığı Adres programlama dilinde dolaylı adreslemeyi kullanmıştı; bu çalışma Sovyetler Birliği dışında uzun süre bilinmedi. Buluş çoğunlukla, 1964'te IBM'de PL/I diline 'pointer' adını verdiği değişken türünü ekleyen Harold Lawson'a atfedilir; liste ve ağaç gibi birbirine bağlı yapılar artık dilin içinde kurulabiliyordu. IEEE, Lawson'a 2000 yılında bu katkısı için Computer Pioneer ödülünü verdi. Aynı yıllarda Tony Hoare, ALGOL W dilinde 'hiçbir yeri göstermeyen' özel değeri, <strong>null</strong>'ı tanıttı (1965). Kırk dört yıl sonra, 2009'da bir konferansta bunu 'milyar dolarlık hatam' diye andı.",
     "İşaretçiyi gündelik araca çeviren dil C oldu. Ken Thompson'ın 1969'daki B dilinden yola çıkan Dennis Ritchie, 1972 dolaylarında Bell Laboratuvarları'nda C'yi tasarladı; 1973'te Unix çekirdeğinin büyük bölümü C ile yeniden yazıldı. C'nin tavrı açıktı: makineye yakın kal, programcıya adreslerle aritmetik yapma hakkı ver, çalışma anında onun arkasından denetleme yapma. Bu özgürlüğün iki yüzü vardı. Bir yüzünde, fonksiyon çağrılarının bir <strong>yığın</strong> üzerinde kendiliğinden yer bulması (Edsger Dijkstra 1960'ta özyinelemeli çağrıların yığınla nasıl yürütüleceğini ALGOL 60 için yazmıştı); öbür yüzünde, programcının <code>malloc</code> ile aldığı her bellek parçasını <code>free</code> ile kendisinin geri vermesi gerekliliği. Kernighan ve Ritchie'nin 1978 tarihli kitabı, böyle bir ayırıcının nasıl yazılacağını sekizinci bölümde bizzat gösterir: boş parçaların bağlı listesi, her parçanın başında bir boyut etiketi.",

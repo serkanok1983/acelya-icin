@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
   "minutes": 25,
   "tagline": "Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır.",
   "hook": "Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Düşey bir pencerenin yüksekliği iki metre.",
+  "predict": "Güneş 45 dereceye yükseldiğinde pencerenin ne kadarı gölgede kalır?",
+  "transfer": {
+    "prompt": "Bir pencerenin üst kenarı yatay saçağın 30 cm altında. Cepheye tam karşıdan gelen güneşin yüksekliği 45 derece, saçak derinliği 80 cm. Pencerenin ne kadarı gölgede kalır?",
+    "answer": "45 derecenin tanjantı 1 olduğu için gölge duvarda 80 cm aşağı uzanır. İlk 30 cm pencerenin üstündeki duvara düşer. Pencere yeterince yüksekse camın üstten 50 cm’lik kısmı gölgelenir."
+  },
   "bigIdea": "Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır. Pencere üzerinde sayılacak gölge pencerenin alt kenarında sona erer.",
   "story": [
     "Düşey bir pencerenin yüksekliği iki metre. Üst kenarında dışarı uzanan yatay saçağın derinliği bir tasarımda 0,5 m, diğerinde 1 m. Güneş ışınları cephenin karşısından geliyor. Güneşin ufukla yaptığı açıyı değiştir. Güneş ufka yakınken uzun saçak pencerenin tamamını örter mi?",

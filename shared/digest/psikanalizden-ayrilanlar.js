@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
   "minutes": 35,
   "tagline": "Kurgusal bir tiyatro provası üzerinden Adler’in toplumsal ilgisini, Jung’un simgelerini, Rank’ın ayrılma temasını ve Reich’ın karakter çözümlemesini karşılaştır.",
   "hook": "Sahne sırası duyuruluyor. Deniz yeni bir rol istiyor, ama listeden adı okununca geriye çekiliyor. Bu ayrıntı karşısında dört düşünür nasıl farklı sorular kurardı?",
+  "predict": "Deniz sahneye adım attığında hangi oyuncuların hareketlerini birlikte izlemen gerekecek?",
+  "transfer": {
+    "prompt": "Bir romanda ressam her tablosunun köşesine yarı açık bir kapı çiziyor. Jung’dan esinlenen bir okur bu motife neden hemen “özgürlük” anlamı vermemeli?",
+    "answer": "Kapının ardında kimi sahnede çocukluk evi, kiminde boş bir oda görünebilir. Ressamın kapıyla ilgili çağrışımlarını ve motifin öykü boyunca nasıl dönüştüğünü izlemek, bu imgenin hangi anlamları taşıyabileceğini gösterir."
+  },
   "bigIdea": "Ortak bir tarihsel çevreden gelen düşünürler, davranışı açıklarken toplumsal amaç, simgesel anlam, ayrılma ve yerleşik tutum gibi farklı kavramlar seçti.",
   "story": [
     "Alfred Adler’in bireysel psikolojisi aşağılık duygularını, amaçları ve toplumsal ilginin gelişimini birlikte düşündü. Carl Gustav Jung’un analitik psikolojisi simgelere ve bireyleşmeye ağırlık verdi. Jung’un 1921 tarihli Psikolojik Tipler’i, tarihsel sınıflamalarını anlamak için okunabilir. Bugünkü kişilik ölçümündeki boyutlar ayrı bir araştırma geleneğine dayanır.",

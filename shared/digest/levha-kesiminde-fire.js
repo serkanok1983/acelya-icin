@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
+  "predict": "Hangi yönde daha çok tam parça çıkar, kenarda nasıl bir şerit kalır?",
+  "transfer": {
+    "prompt": "Bir kartondan 5 × 3 cm boyutunda etiketler keseceksin. Kenarları kartona paralel tutarsan 10 × 6 cm ve 12 × 5 cm kartonların ikisinden de dört etiket çıkar mı?",
+    "answer": "İlkinde uzun kenarları yatay tutarak iki sıra, iki sütun yerleştirebilirsin. İkincisinde her etiketi çevirip 3 cm’lik kenarları yan yana dizersen tek sırada dört tane sığar. Kesim payı yoksa ikisinde de artık kalmaz."
+  },
   "slug": "levha-kesiminde-fire",
   "title": "Levha Yerleşiminde Kesim Firesi",
   "field": "Mühendislik",

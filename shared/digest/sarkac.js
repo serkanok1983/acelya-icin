@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["sarkac"] = {
     "Aynı ipte daha ağır bir top mu, aynı topla daha uzun bir ip mi salınımı yavaşlatır? Periyodu ölçüp sarkacın küçük açı modelinin nerede işe yaradığını sınayabilirsin.",
   hook:
     "Bir salıncağı sağdan bıraktığını düşün. Karşı uca ilk vardığında saati durdurursan neyi ölçmüş olursun? Bir tam turu tanımladıktan sonra ipin boyunu, ağırlığı ve bırakma açısını ayrı ayrı değiştirebilirsin.",
+  predict: "Sol sarkaç başladığı yere ilk kez döndüğünde sağdaki kaç salınım tamamlar?",
+  transfer: {
+    prompt: "Sarkaçlı bir saat, küçük salınımlarda doğru zamanı gösteriyor. Aynı yerde sarkacın boyunu yüzde 21 uzatıp saati ayarlamadan çalıştırırsan gerçek 66 dakika sonunda kadranda kaç dakika ilerler?",
+    answer: "Periyot uzunluğun kareköküyle orantılıdır. Boy 1,21 katına çıktığında her salınım 1,1 kat uzun sürer. Aynı sayıda salınımı saymak daha fazla zaman alacağından 66 gerçek dakikada saat yalnızca 60 dakika ilerler."
+  },
   bigIdea:
     "Küçük bir açıdan bırakılan ideal sarkacın tam tur süresi yaklaşık <em>T = 2π√(L/g)</em> olur. İpin boyu uzadıkça tur uzar. Aynı boy ve yerçekiminde topun kütlesi bu süreyi değiştirmez.",
   story: [

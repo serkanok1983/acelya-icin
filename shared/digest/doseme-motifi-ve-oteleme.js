@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["doseme-motifi-ve-oteleme"] = {
   "minutes": 25,
   "tagline": "Bir seramik bordürünün ortasından bakıyorsun. Komşu iki motifin merkezleri aynı uzaklıktayken desenin kendini hangi kaydırmada yinelediğini nasıl bulursun?",
   "hook": "Komşu iki motifin merkezleri aynı uzaklıktayken desenin kendini hangi kaydırmada yinelediğini nasıl bulursun?",
+  "predict": "Üçgenler döndükten sonra ilk üçgenin yönü kaç adım ötede yinelenecek?",
+  "transfer": {
+    "prompt": "Bir bordürde her 3 cm’de bir yaprak var. Renkler sarı ve yeşil diye sırayla değişiyor, yaprak uçlarıysa yukarı, yukarı, aşağı düzenini izliyor. Desen kaç santimetrede bir yinelenir?",
+    "answer": "Renk iki adımda, yön üç adımda başlangıç düzenine döner. İki düzenin birlikte tekrarı için gereken en küçük adım sayısı altıdır. Her adım 3 cm olduğundan bordürü 18 cm kaydırınca hem renkler hem yönler çakışır."
+  },
   "bigIdea": "Üçgenlerin yönleri de eş olduğu için komşu merkez aralığı tüm iç desenin tekrar adımıdır. Yalnızca 40 birim kaydırıldığında merkezler çakışır ama uçlar ters düşer.",
   "story": [
     "Bir seramik bordürünün ortasından bakıyorsun. Ustalar üçgenleri eşit aralıklarla yerleştirmiş. Bir bordürde tüm sivri uçlar aynı yöne bakıyor, diğerinde yön değişiyor. Hayalinde şeffaf bir kopyayı sağa kaydır ve hem merkezleri hem de uçları çakıştır.",

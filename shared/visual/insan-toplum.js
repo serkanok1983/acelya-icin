@@ -167,25 +167,39 @@
     ],
     (g, t) => {
       for (let i = 0; i < 3; i++) {
-        let x = 80 + i * 235;
-        sheet(g, x, 100, 178, 166, ["Teklif", "Oylama", "Sonraki işlem"][i]);
-        for (let j = 0; j < 4; j++) g.line(x + 21, 164 + j * 14, x + 143, 164 + j * 14, "#cbb997", 1.5);
-        let d = g.phase(t, i * 0.24, 0.35 + i * 0.24);
-        if (g.choice && i === 2 && d) {
+        const x = 80 + i * 235;
+        const d = g.phase(3 * t, i, i + 1);
+        const slide = 1 - g.phase(d, 0, 0.6);
+        const y = 100 + 66 * slide * slide;
+        if (i === 2 && !g.choice) {
+          g.rect(x, y, 178, 166, deep, p, 2);
+          word(g, x + 89, y + 36, "Sonraki işlem");
+          const xx = x + 48 + 78 * d;
+          g.circle(xx, y + 75, 20, null, p, 5);
+          g.line(xx + 14, y + 89, xx + 30, y + 104, p, 6);
+          if (d > 0.75) word(g, x + 89, y + 141, "Kayıt eksik");
+          continue;
+        }
+        sheet(g, x, y, 178, 166, ["Teklif", "Oylama", "Sonraki işlem"][i]);
+        for (let j = 0; j < 4; j++) {
+          const w = g.phase(d, 0.15 + j * 0.11, 0.48 + j * 0.11);
+          g.line(x + 21, y + 64 + j * 14, x + 21 + 122 * w, y + 64 + j * 14, "#b09c78", 2.5);
+        }
+        if (g.choice && i === 2 && d > 0.6) {
           g.circle(x + 88, 184, 18 * d, null, clay, 3);
           g.circle(x + 88, 184, 12 * d, null, clay, 1.5);
         }
-        if (d)
+        if (d > 0.82)
           g.text(
             x + 88,
-            228,
-            ["210 imza", "385 kabul", g.choice ? "Yayımlandı" : "Kayıt ara"][i],
+            238,
+            ["210 imza", "385 kabul", "Yayımlandı"][i],
             19,
-            clay,
+            "#863f34",
             "center",
           );
       }
-      cap(g, "Kurgusal dosyada üç ayrı kayıt");
+      cap(g, "Teklif  •  Oylama  •  Yayımlanma");
     },
   );
   scenes["anayasa-hukuku-ve-temel-haklar"].choices = {
@@ -554,16 +568,16 @@
   scene(
     "finans-matematigi",
     "Aynı tarihe taşınan üç ödeme",
-    "Kurgusal projedeki ödemeleri seçtiğin iskonto oranıyla aynı tarihe taşı.",
+    "Bir yıl sonra 300, iki yıl sonra 400, üç yıl sonra 600 birim alacaksın. Ödemeleri bugüne taşıdığında en uzun şerit hangisi olacak?",
     [
-      ["Gelecek", "Birinci, ikinci ve üçüncü yıl sonunda 300, 400 ve 600 birim ödeme var."],
+      ["Gelecek", "Üç para işareti farklı tarihlerdeki ödemeleri gösteriyor. Her işaret bugüne doğru gelirken altındaki şeridi izle."],
       [
         "İskonto",
-        "Her ödemeyi bulunduğu yıl sayısı kadar 1,10’a böl. Daha geç ödeme daha çok iskonto dönemi geçirir.",
+        "Yıllık iskonto yüzde 10 ise her yıl için tutarı 1,10’a bölersin. Üçüncü yılın 600 birimini bugüne getirmek için bu işlemi üç kez yap.",
       ],
       [
         "Bugün",
-        "Bugünkü değerler yaklaşık 272,73, 330,58 ve 450,79’dur. Toplamı başlangıç maliyetiyle aynı tarihte karşılaştırabilirsin.",
+        "Son ödeme bugün yaklaşık 450,79 birim ediyor. Üç tutarı yuvarlamadan toplarsan bugünkü değerleri yaklaşık 1.054,09 birim eder.",
       ],
     ],
     (g, t) => {
@@ -576,7 +590,8 @@
         const value = n / (g.choice ? 1 : 1.1) ** ((i + 1) * q);
         g.rect(153, y + 12, value * 0.3, 6, i === 1 ? clay : sea);
         coin(g, x - (x - 153) * q, y, 16);
-        word(g, x, 102 + i * 58, n + "");
+        word(g, x, 102 + i * 58, (i + 1) + ". yıl  ·  " + n);
+        if (q === 1) word(g, 86, y + 5, value.toFixed(2).replace(".", ","), 20);
       });
       g.line(145, 74, 145, 295, sea, 3);
       word(g, 145, 322, "Bugün");
@@ -598,7 +613,7 @@
     captions: [
       null,
       [
-        "Aynı üç gelecek ödeme için iskonto oranını sıfıra indir.",
+        "Tutarları ve ödeme tarihlerini koru. Bu kez iskonto oranını sıfır seçtik.",
         "Her dönem için bölen 1 olur. Bugüne taşınan üç şeridin boyu korunur.",
         "İskonto sıfırsa bugünkü değer 300 + 400 + 600 = 1.300 birimdir.",
       ],
@@ -637,31 +652,44 @@
   );
   scene(
     "hukuka-giris",
-    "Tebliğ ile sonraki kaydı ayır",
-    "Kurgusal dosyada olay gününü takvimde işaretle. Gün ve hafta sayımlarını ayrı oku.",
+    "Aynı sütunda üç tarih",
+    "Bir dosyada tebliğ tarihiyle birlikte “iki hafta sonra” yazıyor. Takvimde hangi günü bulursun? Peki bu bilgi tek başına neyi gösterir?",
     [
-      ["Belge", "Tebliğ fişinde 13 Temmuz 2027 yazılıdır."],
-      ["Takvim", "Takvimin aynı sütununda salı günleri 13, 20 ve 27 yer alır."],
-      [
-        "Dosya",
-        "Bu çizim takvim aralığını gösterir. Dosyanın tabi olduğu süre, istisna ve işlem türü ayrıca belirlenir.",
-      ],
+      ["Başlangıç", "Takvimde 13 Temmuz Salı gününü bul. Bu örnekte geçen günleri saydığımız için başlangıçta sayaç sıfırda."],
+      ["Bir hafta", "Bir sütun sağa geçmek bir gün, bir satır aşağı inmek yedi gün demek. Sayaç yediyi gösterdiğinde yine salı sütunundasın."],
+      ["İki hafta", "13 Temmuz ile 27 Temmuz arasında on dört gün var. Bu sayımın dosyadaki işlem için ne ifade ettiğini anlamak üzere ilgili kuralı ve istisnalarını da incelemek gerekir."],
     ],
     (g, t) => {
-      sheet(g, 151, 61, 497, 250, "Temmuz 2027");
-      let names = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pa"];
-      names.forEach((s, i) => g.text(208 + i * 63, 126, s, 16, charcoal, "center"));
-      for (let i = 0; i < 28; i++) {
-        let d = 5 + i;
-        if (d > 31) continue;
-        let x = 208 + (i % 7) * 63,
-          y = 156 + Math.floor(i / 7) * 35;
-        const start = g.choice ? 14 : 13;
-        if ([start, start + 7, start + 14].includes(d) && t >= (d - start) / 21)
-          g.circle(x, y - 6, 14, null, clay, 2);
-        g.text(x, y, d, 18, charcoal, "center");
+      const start = g.choice ? 14 : 13;
+      const elapsed = 14 * g.phase(t, 0.08, 0.91);
+      const days = Math.floor(elapsed);
+      const x = day => 100 + ((day + 2) % 7) * 57;
+      const y = day => 127 + Math.floor((day + 2) / 7) * 42;
+      g.rect(53, 28, 462, 303, charcoal);
+      g.rect(48, 23, 462, 303, paper);
+      g.rect(48, 23, 462, 49, "#934937");
+      g.text(279, 56, "Temmuz 2027", 24, paper, "center");
+      g.rect(x(start) - 23, 74, 46, 242, "#ecd5ac");
+      ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pa"].forEach((s, i) =>
+        g.text(100 + i * 57, 99, s, 18, charcoal, "center"));
+      for (let d = 1; d <= 31; d++) {
+        const passed = d >= start && d <= start + days;
+        const milestone = passed && (d - start) % 7 === 0;
+        if (passed) g.circle(x(d), y(d), 19, milestone ? "#255f61" : "#bad4c8");
+        if (d === start + days) g.circle(x(d), y(d), 21, null, "#934937", 3);
+        g.text(x(d), y(d) + 7, d, 21, milestone ? paper : charcoal, "center");
       }
-      cap(g, g.choice ? "14 → 21 → 28 Temmuz  •  çarşamba" : "13 → 20 → 27 Temmuz  •  salı");
+      word(g, 639, 65, "Geçen süre", 22);
+      for (let k = 0; k < 14; k++) {
+        const a = Math.PI * (k / 7 - 0.5);
+        const xx = 639 + 90 * Math.cos(a), yy = 181 + 90 * Math.sin(a);
+        g.circle(xx, yy, 8, k < days ? g.colors.teal : "#415660");
+      }
+      const angle = Math.PI * (elapsed / 7 - 0.5);
+      g.circle(639 + 90 * Math.cos(angle), 181 + 90 * Math.sin(angle), 12, g.colors.gold);
+      word(g, 639, 193, days + " gün", 35);
+      word(g, 639, 316, (start + days) + " Temmuz", 23);
+      cap(g, days < 7 ? "Başlangıçtan ilk haftaya" : days < 14 ? "Bir hafta geçti" : "İki hafta  •  14 gün");
     },
   );
   scenes["hukuka-giris"].choices = {
@@ -674,9 +702,9 @@
     captions: [
       null,
       [
-        "Öğretim dosyasındaki tebliğ bu kez 14 Temmuz Çarşamba günü yapılıyor.",
-        "Aynı sütunda yedişer günlük adımlarla 21 ve 28 Temmuz’a ilerle.",
-        "Başlangıcı bir gün ötelemek üç işareti de bir gün kaydırır. Takvim sayımı tek başına hukuki süreyi belirlemez.",
+        "Tebliğ tarihini bir gün kaydırınca 14 Temmuz Çarşamba gününe geliyoruz. Geçen günleri bu tarihten başlayarak say.",
+        "Yedi adım sonra yine aynı sütundayız. Takvim 21 Temmuz’u gösteriyor. Bir hafta daha ilerleyince hangi sayının üzerine geleceğiz?",
+        "Başlangıç günü değişince iki haftanın sonu da 28 Temmuz’a kaydı. Takvim iki tarih arasındaki mesafeyi gösteriyor. Hukuki sonuç için dosyaya uygulanacak kuralı ayrıca incelemek gerekir.",
       ],
     ],
   };
@@ -1406,14 +1434,14 @@
   );
   scene(
     "uluslararasi-iliskiler",
-    "Bir değişiklik karşı kıyıya ne zaman ulaşır?",
-    "Kurgusal çift yönlü etkileşimde iki soyut düzeyin birbirine nasıl yaklaştığını izle.",
+    "İki kıyı, ortak hedef",
+    "İki ülke, limanlarında gemilerin ortalama bekleme süresini iki saate yaklaştırmaya çalışıyor. Birbirlerinin sürelerini de izlerlerse aradaki fark nasıl kapanır?",
     [
-      ["Başlangıç", "İki gösterge 5 ve 0,5 değerlerinden başlar."],
-      ["Etkileşim", "Modelde her düzeyin değişimi hem kendi değerine hem karşı tarafın değerine bağlıdır."],
+      ["Başlangıç", "Bu kurgusal modelde gemiler bir limanda beş saat, ötekinde yarım saat bekliyor. Kesikli çizgi iki limanın ortak hedefini gösteriyor."],
+      ["Etkileşim", "Her liman hem kendi hedefine hem öteki limanın süresine yaklaşmaya çalışıyor. Başta büyük olan 4,5 saatlik farkı ortadaki sayaçtan izle."],
       [
         "Denge",
-        "Her iki değişim aynı anda sıfır olduğunda x = y = 2 elde edilir. Kurgusal parametreler gerçek bir ülke tahmini vermez.",
+        "İki süre birbirine yaklaştığında hâlâ hedefin biraz üzerinde olabilir. Farkın kapanması ve iki saatte dengeye ulaşılması ayrı koşullar.",
       ],
     ],
     (g, t) => {
@@ -1424,7 +1452,9 @@
         let x = 245 + i * 313;
         g.rect(x - 49, 85, 98, 192, null, p, 3);
         g.rect(x - 44, 272 - 35 * v, 88, 35 * v, i ? clay : sea);
-        word(g, x, 313, (i ? "y = " : "x = ") + v.toFixed(2).replace(".", ","));
+        word(g, x, 59, i ? "B limanı" : "A limanı", 22);
+        word(g, x, 313, v.toFixed(2).replace(".", ",") + " saat", 22);
+        for (let j = 0; j < 7; j++) g.line(x - 53 + j * 16, 202, x - 46 + j * 16, 202, paper, 3);
       });
       if (!g.choice)
         g.path(
@@ -1437,7 +1467,9 @@
           "#71878a",
           5,
         );
-      cap(g, "Modeldeki iki soyut düzey");
+      word(g, 400, 97, "Fark", 21);
+      word(g, 400, 138, (2 * half).toFixed(2).replace(".", ",") + " saat", 26);
+      cap(g, g.choice ? "Bağımsız kararlar  •  Hedef 2 saat" : "Karşılıklı etkileşim  •  Hedef 2 saat");
     },
   );
   scenes["uluslararasi-iliskiler"].choices = {
@@ -1450,9 +1482,9 @@
     captions: [
       null,
       [
-        "İki düzey yine 5 ve 0,5’ten başlar.",
-        "Bağlantı kesilince her düzey yalnızca kendi değeri ile ortak hedef 2 arasındaki farka tepki verir.",
-        "Fark 4,5 × e^(−0,5t) ile daha yavaş kapanır. Hedef değeri paylaşmak karşılıklı etkileşim olduğu anlamına gelmez.",
+        "Gemilerin ortalama bekleme süreleri yine beş saat ve yarım saat. Her limanın hedefi iki saat.",
+        "Her liman yalnızca iki saatlik hedefle kendi bekleme süresi arasındaki farkı izliyor. Ortadaki sayaç ne kadar hızlı değişiyor?",
+        "İki liman da aynı hedefe yöneldiği için aralarındaki fark yine azalıyor. Sürelerinin yakınlaşması, iki yönetimin birbirini izlediğini kanıtlamaya yeter mi?",
       ],
     ],
   };

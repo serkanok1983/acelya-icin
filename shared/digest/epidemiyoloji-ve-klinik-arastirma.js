@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
   slug: "epidemiyoloji-ve-klinik-arastirma",
+  predict: "Gruplar kurulduğunda A ve B’de kaçar üçgen ve daire sayarsın?",
+  transfer: {
+    prompt: "İki kasabada bir olayın sıklığı 1.000 kişide 2’den 1’e ve 100’den 50’ye düşüyor. İkisi için de “risk yarı yarıya azaldı” başlığı yeterli mi?",
+    answer: "Oransal azalma iki kasabada da yüzde 50’dir. Aynı izlem süresinde mutlak farklar ise 1.000 kişide 1 ve 50 olaydır. Başlangıç riskini de yazmak, değişimin boyutunu gösterir."
+  },
   title: "Epidemiyoloji ve Klinik Araştırma: Sayarak Bilmek",
   field: "İnsan Bedeni",
   level: "Lise–Lisans",

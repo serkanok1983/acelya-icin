@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["otomotiv-muhendisligi"] = {
+  "predict": "Krank pimi bir tur atarken pistonun iki uç konumu arasında kaç birim bulunur?",
+  "transfer": {
+    "prompt": "Bir yokuşu aynı motor devrinde iki farklı vitesle çıkabildiğini düşün. Hangi viteste tekerlek daha yavaş dönerken yere daha büyük bir kuvvet uygulayabilir?",
+    "answer": "Düşük viteste motorun aynı sayıda dönüşüne karşılık tekerlek daha az döner. Motor torku aynıysa ve kayıpları ihmal edersen tekerleğe iletilen tork artar. Lastik kaymadığı sürece bu artış yokuşta daha büyük bir çekiş kuvveti sağlar."
+  },
   slug: "otomotiv-muhendisligi",
   title: "Otomotiv Mühendisliği: Pistondan Tekerleğe, Tekerlekten Yola",
   field: "Mühendislik",

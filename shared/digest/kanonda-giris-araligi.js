@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
   "slug": "kanonda-giris-araligi",
+  "predict": "Üstteki do başladığı anda altta hangi nota çalıyor olacak?",
+  "transfer": {
+    "prompt": "Bir koroda üç grup aynı sekiz vuruşluk cümleye ikişer vuruş arayla giriyor. Üç grubu birden kaç vuruş boyunca duyarsın?",
+    "answer": "Üçüncü grup başladığında ilk grup dört vuruşu tamamlamıştır. İlk grubun cümlesi bitene kadar dört vuruş daha geçer. Üç sesin üst üste geldiği bölüm bu dört vuruştur."
+  },
   "title": "Kanonda ikinci ses ne zaman girer?",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",

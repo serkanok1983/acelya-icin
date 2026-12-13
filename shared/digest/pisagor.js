@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pisagor"] = {
+  "predict": "Dört üçgeni yerleştirdiğinde ortadaki karenin alanı kaç birim kare olacak?",
+  "transfer": {
+    "prompt": "Bir bahçede iki patika aynı noktadan çıkıp 6 ve 8 metre sonra bitiyor. Uçları arasındaki düz uzaklık 11 metre ise patikaların başlangıçta yaptığı açı dar mı, dik mi, geniş mi?",
+    "answer": "Patikalar düz ve zemin yataysa dik açı için uçların uzaklığı 10 metre olurdu. İki uzunluğu sabit tutup uçları birbirinden uzaklaştırdığında aradaki açı büyür. 11 metrelik uzaklık, açının 90°’yi aştığını gösterir."
+  },
   slug: "pisagor",
   title: "Pisagor: Kare, Üçlü ve Küre",
   field: "Matematik",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["pisagor"] = {
   hook:
     "Bin kilometrelik iki dik yayı Dünya'nın üstüne koy. Düzlem hipotenüsü 1414.21356 km sayar; küre, aynı iki uç arasında 1411.29754 km ölçer. Aradaki 2.9160 km, karelerin toplandığı yüzeyin eğriliğidir. Açı dik olmaktan çıkınca ya da kenarlar tam sayıya oturunca bu eşitlik bambaşka bir kılığa girer.",
   bigIdea:
-    "Dik üçgende hipotenüsün üzerindeki kare, iki dik kenarın karelerinin toplamıdır, <em>a² + b² = c²</em>; eşitlik açının 90° olduğunun hem sonucu hem karşıt işaretidir, kürede ise yerini açıların toplamındaki fazlalığa bırakır.",
+    "Düzlemde bir üçgenin en uzun kenarı c olsun. Bu kenarın üzerine çizdiğin karenin alanı öteki iki karenin alanları toplamına eşitse karşısındaki açı diktir. Dik açıyı bildiğinde de aynı eşitliği, <em>a² + b² = c²</em> bağıntısını, bilinmeyen kenarı bulmak için kullanabilirsin.",
   story: [
     "Teoremin adı Pisagor'dadır; elimizdeki en eski sayı ondan çok daha eskidir. Columbia Üniversitesi'ndeki Plimpton 322 tableti Eski Babil dönemindendir; yaygın tarihleme MÖ 1800 dolaylarıdır, daha dar bir öneri ise yaklaşık MÖ 1822–1784 aralığıdır. Korunan bir satırın kısa kenarı ile köşegeni ondalıkta 119 ve 169'dur. 120 ayrı bir sütun değildir; 119² + 120² = 14 161 + 14 400 = 28 561 = 169² eşitliğinden tamamlanır. Tabletin ne işe yaradığı da kapalıdır. Bir okuma onu dik üçgen listesi sayar, bir başkası altmışlık tabanda ters sayı çiftleri üreten bir okul tableti. Sayfadaki düğme yalnız m = 12, n = 5 ile üç sayıyı üretir. Çin'de aynı bağıntı <em>Zhoubi Suanjing</em>'de gou, gu ve xian adlarıyla 3, 4 ve 5 olarak geçer. Derlemenin tarihi tartışmalıdır: metin kendisini Zhou dönemine bağlar, bugünkü biçimi ise çoğu araştırmacıya göre Han dönemine aittir. Üçgenleri kaydıran ünlü şekil metnin kendisinde değil, Zhao Shuang'ın üçüncü yüzyıl yorumuyla birlikte anılır; onun Zhao'nun kendi kanıtı mı, daha eski bir fikrin çizimi mi olduğu da kapalıdır.",
     "Yazılı kanıtın duru hâli Öklid'in <em>Elementler</em>'idir, MÖ 300 dolayları. I.47 üç kenarın üzerine birer kare kurar ve dik kenarın karesini hipotenüs karesinin bir dikdörtgenine taşır. Hemen ardından I.48 yönü çevirir: kareler eşitse açı diktir. Üç kareli şekle sonradan gelinin sandalyesi denmiştir; bu ad Öklid'in metninde geçmez. Pisagor'un kendi elinden ise tek satır kalmamıştır. Teoremi ona bağlayan tanıklıklar yüzyıllar sonradır; neyi kendisinin bulduğu, neyi okulunun işlediği bugün ayırt edilemez. Okulun √2 ile imtihanı ayrı bir kapıdır. Karenin köşegeni kenara oranlanamaz: √2 = p/q en sade kesir olsaydı, pay da payda da çift çıkardı, yani tek sayı çifte eşit düşerdi. Aristoteles, ortak ölçü varsayılırsa tek sayının çifte eşit düşeceğini, köşegen için bilinen bir örnek diye anar. Hippasos'un denizde boğulduğu anlatılır; geç kaynaklar bunu kimi düzgün on iki yüzlüye, kimi köşegene bağlar ve birbirleriyle uyuşmaz. Anlatının kendisi efsanedir.",

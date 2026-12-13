@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   "slug": "iki-yontem-arasinda-uyum",
+  "predict": "İki yöntemin ortalama farkı kaç olacak, her nesnede aynı farkı görecek misin?",
+  "transfer": {
+    "prompt": "İki kronometrenin aynı dört yarışta verdiği sürelerin farkları sırayla +3, −3, +3 ve −3 saniye. Bir saniyelik hassasiyet arıyorsan ortalama farka güvenir misin?",
+    "answer": "Artı ve eksi farklar birbirini götürür, ortalama sıfır çıkar. Oysa tek bir yarışta bile iki ölçüm arasındaki fark bir saniyenin altına düşmez. Burada her farkın büyüklüğünü de incelemelisin."
+  },
   "title": "İki Ölçüm Yönteminde Uyum",
   "field": "Matematik",
   "level": "Lisans",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
   "minutes": 35,
   "tagline": "Bakış açısını ve olay zamanını değiştir, iç monolog, bilinç akışı ve serbest dolaylı anlatım arasındaki izleri karşılaştır.",
   "hook": "Anahtarın masaya ne zaman geldiğini biliyorsun. Bu bilgiyi kimin gördüğünü ve okurun onu ne zaman öğrendiğini seçtiğinde anlatı değişir.",
+  "predict": "Bekleyişin nedenini bilecek misin, yoksa yalnızca Yusuf’un beklediğini mi göreceksin?",
+  "transfer": {
+    "prompt": "“Tren kalktı. Şimdi bu ıssız kasabada ne yapacaktı?” cümlelerinde soruyu kimin sorduğunu nasıl anlarsın?",
+    "answer": "Üçüncü kişi anlatımı sürerken “şimdi” ve “ıssız” sözcükleri bizi peronda kalan kişinin anına ve değerlendirmesine yaklaştırır. “Diye düşündü” gibi bir aktarım kalıbı olmadan karakterin sesini duymak, serbest dolaylı anlatımın bir işaretidir."
+  },
   "bigIdea": "Anlatan ses, bilginin sınırı ve sunuş sırası ayrı tercihlerdir. Her biri okurun olay hakkında farklı bir çıkarım kurmasını sağlar.",
   "story": [
     "Anlatıcının birinci veya üçüncü kişi oluşu ve bilginin hangi bakıştan dağıtılması ayrı sorulardır. Birinci kişi yıllar sonra konuşup geçmişteki beninin bilmediği şeyleri söyleyebilir. Üçüncü kişi ise bir karakterin gördükleriyle sıkı biçimde sınırlı kalabilir.",

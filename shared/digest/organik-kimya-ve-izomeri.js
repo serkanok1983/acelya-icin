@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["organik-kimya-ve-izomeri"] = {
+  "predict": "Zincir hareketini tamamladığında hangi karbonlar hâlâ aynı komşulara bağlı olur?",
+  "transfer": {
+    "prompt": "Bir öğrenci dört karbonlu düz zinciri kâğıtta zikzak çiziyor. Arkadaşı kâğıdı çevirince farklı bir yapı izomeri bulduğunu söylüyor. Bağlantılardan bunu nasıl sınarsın?",
+    "answer": "Karbonların komşularını sayarsan düz zincirde uçtakilerin birer, ortadakilerin ikişer karbona bağlandığını görürsün. Kâğıdı çevirmek bu sayıları değiştirmez. Dallanmış izomerde ise bir karbonun üç karbon komşusu vardır."
+  },
   slug: "organik-kimya-ve-izomeri",
   title: "Organik Kimya ve İzomeri: Aynı Formül, Başka Molekül",
   field: "Kimya",

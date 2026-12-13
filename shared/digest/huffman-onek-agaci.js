@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["huffman-onek-agaci"] = {
   "slug": "huffman-onek-agaci",
+  "predict": "En kısa kod kaç bit olacak ve kaç harf bu uzunluğu paylaşacak?",
+  "transfer": {
+    "prompt": "Bir mesajda zil 8, düdük 4, alkış ve gong ikişer kez geçiyor. Huffman ağacında hangi sesi tek bitle kodlayabilirsin?",
+    "answer": "Önce alkışla gongu birleştirerek 4 ağırlığında bir dal kurarsın. Düdükle bu dal birleşince ağırlık 8 olur. Kökün iki dalından biri doğrudan zile ulaştığı için zili tek bitle kodlayabilirsin."
+  },
   "title": "Huffman Ağacında Sıklık ve Kod Uzunluğu",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ph-indikator"] = {
+  "predict": "Hangi pH değerinde iki renkten eşit sayıda nokta görmeyi beklersin?",
+  "transfer": {
+    "prompt": "Bir göstergenin asit ve baz biçimleri pH 6’da eşit miktarda. pH 7’ye çıktığında baz biçiminin payı yaklaşık yarı yarıya mı kalır?",
+    "answer": "Bu basit dengede pH bir birim artınca baz biçiminin asit biçimine oranı on katına çıkar. Böylece her on bir taneciğin yaklaşık onu baz biçimindedir. Gördüğün rengi yorumlarken iki biçimin ışığı ne ölçüde soğurduğunu da hesaba katarsın."
+  },
   slug: "ph-indikator",
   title: "pH ve İndikatörler: Su Dengesi, Logaritma ve Renk",
   field: "Kimya",

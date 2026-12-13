@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
+  "predict": "Ağaçlık gövdesinin son sesi ve ayrılma ekinin ilk sesi nasıl duyulacak?",
+  "transfer": {
+    "prompt": "“Parkta” ve “gölde” sözcüklerinde aynı bulunma eki var. “Köşk” sözcüğüne de bu eki getirirsen ilk örnekten hangi sesi, ikinci örnekten hangi sesi alırsın?",
+    "answer": "Köşk sözcüğünün sonundaki sert k ünsüzü, ekin başında t kullanılmasını gerektirir. Son ünlü ö ince olduğu için ekin ünlüsü e olur. Böylece “köşkte” biçimini elde edersin."
+  },
   slug: "turkcenin-ses-yapisi",
   title: "Türkçenin Ses Yapısı: Kural, Ek ve İstisna",
   field: "Dil ve Edebiyat",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
   hook:
     "Hiç duraksamadan “kitapta” dersin, “kalemde” dersin; “kitabı” dersin ama “atı” dersin, “tadı” dersin. Bu kuralları kimse sana tek tek öğretmedi. Peki aklındaki o görünmez kural kitabı neler yazıyor ve “saatler” gibi sözcüklerde neden sessizce bozuluyor?",
   bigIdea:
-    "Türkçe ekler hazır biçimler değil, değişken seslerden (<strong>arkifonemlerden</strong>) oluşan kalıplardır: önceki ünlünün kalınlığı ve yuvarlaklığı, önceki ünsüzün sertliği eki biçimlendirir; kuralın tutmadığı yerleri ise sözlük bilir.",
+    "“Evde” derken kullandığın ek “ağaçta” sözcüğünde neden farklı duyulur? Türkçede pek çok ekin ünlüsü önceki ünlüye, başındaki ünsüz de kendisinden önceki sese göre değişir. Bu değişken sesleri <strong>arkifonem</strong> denen ortak bir gösterimle yazabilirsin.",
   story: [
     "1 Kasım 1928'de kabul edilen 1353 sayılı kanunla Türkçe, Latin harflerine dayanan 29 harfli bir alfabeye geçti; bu harflerin sekizi ünlüdür. Bir ay sonra, 1 Aralık 1928'den başlayarak gazeteler, tabelalar ve ilanlar yeni harflerle yazılmak zorundaydı. Bugün okulda öğrenilen ünlü uyumu tabloları tam bu sekiz harfle kurulur: a, ı, o, u bir yanda, e, i, ö, ü öbür yanda; ı ile i ayrı harflerdir ve bu ayrım uyumun kalbidir.",
     "Dört yıl sonra, 12 Temmuz 1932'de Atatürk'ün girişimiyle Türk Dili Tetkik Cemiyeti kuruldu. Kurumun adı 1934'te ve 1936'da değişti; 1936'dan beri Türk Dil Kurumu (TDK) adını taşıyor. Sayfadaki kuralların okul dil bilgisindeki tanımları TDK'nin yazım kurallarından, sözcüklerin gerçek biçimleri ise TDK Güncel Türkçe Sözlük'ün madde başlarından gelir: sözlük “kitap, -bı” yazdığında aslında “ek gelince bu sözcük kitabı olur” der. Sayfa bu küçük ekleri 188 ad ve 48 fiil için tek tek okuyup kuralla karşılaştırıyor.",

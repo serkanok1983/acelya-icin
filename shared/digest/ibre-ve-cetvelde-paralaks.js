@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ibre-ve-cetvelde-paralaks"] = {
   "slug": "ibre-ve-cetvelde-paralaks",
+  "predict": "Gözünü yana kaydırınca cetveldeki kesişim ibrenin hangi tarafına düşecek?",
+  "transfer": {
+    "prompt": "Bir duvar saatinin yelkovanı kadrandan biraz uzakta. Yan koltuğa kaydığında ucun gösterdiği dakika çizgisi değişiyor. Saatin tasarımında neyi değiştirirdin?",
+    "answer": "Yelkovanı kadrana yaklaştırırdım. Bakış açısı değiştiğinde gözünden yelkovanın ucuna uzanan doğrunun kadranı kestiği nokta daha az kayar. Böylece farklı koltuklardan yapılan okumalar birbirine yaklaşır."
+  },
   "title": "İbre ile Cetvel Arasında Paralaks",
   "field": "Fizik",
   "level": "Lise–Lisans",

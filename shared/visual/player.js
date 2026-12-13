@@ -291,9 +291,19 @@
       radio.focus();
     });
 
+    function updatePrompt() {
+      const question = window.ACELYA_DIGEST?.[slug]?.predict;
+      prompt.textContent = "“" + options[selected] + "” " +
+        (question ? "· " + question : "koşulunda ne görmeyi bekliyorsun?");
+    }
+    // Çizim paketi ve ders metni birbirinden bağımsız yüklenir. Taslağa dokunma.
+    if (!window.ACELYA_DIGEST?.[slug]) {
+      window.addEventListener("acelya-digest-ready", updatePrompt, { once: true });
+    }
+
     function show(message) {
       const { id, note, persisted, draft } = states[selected];
-      prompt.textContent = "“" + options[selected] + "” koşulunda ne görmeyi bekliyorsun?";
+      updatePrompt();
       const answer = draft ?? note?.answer ?? "";
       if (input.value !== answer) input.value = answer;
       input.setCustomValidity("");
@@ -482,7 +492,7 @@
     host.setAttribute("role", "region");
     host.setAttribute("aria-label", scene.title);
     host.style.cssText =
-      "display:block;box-sizing:border-box;clear:both;width:100%;max-width:960px;min-width:0;margin:1.4rem auto;scroll-margin-top:4.8rem;";
+      "display:block;box-sizing:border-box;clear:both;width:100%;max-width:1140px;min-width:0;margin:1.25rem auto;scroll-margin-top:calc(var(--topbar-h) + 12px);";
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("link");
     style.rel = "stylesheet";
@@ -499,19 +509,19 @@
     shadow.append(style);
     const article = document.createElement("div");
     article.className = "exhibit";
-    article.innerHTML = `<div class="heading"><span class="medium">Görsel anlatım</span><h2></h2><p></p></div>
+    article.innerHTML = `<div class="stage"><div class="heading"><h2></h2><p></p></div>
       <div class="scenarios"></div>
-      <form class="forecast"><label for="forecast-answer"></label>
-      <textarea id="forecast-answer" rows="2" required></textarea>
-      <div class="forecast-actions"><button type="submit">Tahminimi kaydet</button><a hidden>Defterimde aç</a></div>
-      <p role="status"></p></form>
-      <div class="jacket"><div class="window"><div class="frame"><canvas role="img"></canvas></div></div>
+      <div class="film"><div class="jacket"><div class="window"><div class="frame"><canvas role="img"></canvas></div></div>
       <div class="transport"><button type="button" class="play"><span class="symbol" aria-hidden="true"></span><span class="verb"></span></button>
       <input type="range" class="time" min="0" max="1000" step="1" value="0" aria-label="Anlatımın ilerleyişi">
       <label class="rate">Hız <select aria-label="Oynatma hızı"></select></label>
       <button class="zoom" type="button" aria-pressed="false">Büyüt</button></div></div>
       <div class="chapters" role="group" aria-label="Anlatım adımları"></div>
-      <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div>
+      <div class="caption"><span class="marker" aria-hidden="true"></span><p></p></div></div>
+      <form class="forecast"><label for="forecast-answer"></label>
+      <textarea id="forecast-answer" rows="2" required></textarea>
+      <div class="forecast-actions"><button type="submit">Tahminimi kaydet</button><a hidden>Defterimde aç</a></div>
+      <p role="status"></p></form></div>
       <section class="forecast-review" aria-labelledby="forecast-heading" hidden><h3 id="forecast-heading"></h3>
       <dl><div><dt>Tahminim</dt><dd class="own"></dd></div><div><dt>Animasyondaki sonuç</dt><dd class="observed"></dd></div></dl>
       <form class="reflection-form"><label for="reflection-answer">Hangi ayrıntı tahminini destekledi veya fikrini değiştirdi?</label>
@@ -626,8 +636,59 @@
           row.append(term, result);
           resultList.append(row);
         });
-        details.append(summary, resultList);
+        const scrub = document.createElement("label");
+        scrub.className = "compare-time";
+        const caption = document.createElement("span");
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = "100";
+        slider.value = "100";
+        slider.setAttribute("aria-label", "İki koşulu birlikte ilerlet");
+        scrub.append(caption, slider);
+        details.append(summary, scrub, resultList);
         article.append(details);
+        // Karşılaştırmada zaman ana sahneden bağımsızdır. Deftere bir sonuç yazmaz.
+        // Kapalı panellerde iOS için iki ek çizim yüzeyi ayırma.
+        let previews;
+        function compare() {
+          if (!details.open || details.hidden) return;
+          if (!previews) {
+            previews = Array.from(resultList.children, (row, i) => {
+              const canvas = document.createElement("canvas");
+              canvas.setAttribute("role", "img");
+              row.querySelector("dd").prepend(canvas);
+              const tools = graphics(canvas.getContext("2d"));
+              tools.choice = i;
+              return { canvas, tools };
+            });
+          }
+          const at = slider.valueAsNumber / 100;
+          const index = Math.min(scene.steps.length - 1, Math.floor(scene.steps.length * at));
+          const step = scene.steps[index];
+          caption.textContent = "İki koşulu birlikte ilerlet · %" + slider.value;
+          slider.setAttribute("aria-valuetext", step.title + " · %" + slider.value);
+          previews.forEach(({ canvas, tools }, i) => {
+            const text = scene.choices.captions?.[i]?.[index] || step.text;
+            canvas.setAttribute("aria-label", scene.choices.options[i] + " · " + text);
+            drawFrame(canvas, tools, at);
+          });
+        }
+        const resized = new ResizeObserver(compare);
+        slider.addEventListener("input", compare);
+        details.addEventListener("toggle", () => {
+          if (details.open) {
+            compare();
+            resized.observe(resultList);
+          } else {
+            resized.disconnect();
+            previews?.forEach(({ canvas }) => {
+              canvas.width = canvas.height = 0;
+              canvas.remove();
+            });
+            previews = null;
+          }
+        });
       }
     }
     // Çevrimdışı bir derste önceki sürümün çizim paketi hâlâ saklı olabilir.
@@ -649,6 +710,10 @@
       }
     } else find(".forecast").hidden = true;
     function paint() {
+      drawFrame(surface, g, position);
+    }
+    function drawFrame(surface, g, position) {
+      const ctx = g.ctx;
       const width = surface.getBoundingClientRect().width;
       if (!width) return;
       const pixels = Math.min(devicePixelRatio || 1, 2) * width;

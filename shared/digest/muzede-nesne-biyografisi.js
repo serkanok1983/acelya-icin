@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["muzede-nesne-biyografisi"] = {
+  "predict": "Seçtiğin belgeyle tasın geçmişindeki hangi olaya kesin bir yıl verebilirsin?",
+  "transfer": {
+    "prompt": "Bir müzede sergilenen fincanın kulpu 1950 tarihli fotoğrafta sağlam, 1960 tarihli fotoğrafta onarılmış görünüyor. İki fotoğraf aynı fincana aitse onarım için ne söyleyebilirsin?",
+    "answer": "İlk fotoğrafta onarım izinin bulunmadığı doğrulanırsa iki görüntü işlemin tarihini on yıllık bir aralığa indirir. Onarımı kimin yaptığını öğrenmek içinse bir atölye kaydı ya da işleme ilişkin başka bir belge gerekir."
+  },
   "slug": "muzede-nesne-biyografisi",
   "title": "Müze Nesnesinin Yaşam Öyküsü",
   "field": "Tarih ve Toplum",

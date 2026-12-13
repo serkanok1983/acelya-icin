@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["plc-hidrolik-pnomatik-cnc-cadcam"] = {
+  "predict": "Parçanın geçişi sırasında alttaki okuma dizisinde kaç işaret dolu görünür?",
+  "transfer": {
+    "prompt": "Bir sergideki ışık panosu düğmenin durumunu her 100 milisaniyede bir okuyor. İzleyici düğmeye 40 milisaniye basıyor. Pano bu dokunuşu mutlaka fark eder mi?",
+    "answer": "Basış 20. milisaniyede başlayıp 60. milisaniyede biterse iki okuma arasına sığar. Pano her iki okumada da düğmeyi bırakılmış görür. Aynı uzunluktaki bir basış okuma anına denk gelseydi sonuç değişirdi."
+  },
   slug: "plc-hidrolik-pnomatik-cnc-cadcam",
   title: "Otomasyon: Beyin, Kas ve Dijital Köprü",
   field: "Mühendislik",

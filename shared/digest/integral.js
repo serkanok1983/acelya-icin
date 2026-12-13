@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["integral"] = {
   slug: "integral",
+  predict: "İkinci saniyenin sonunda üçgenin alanı kaç metrelik bir yolu gösterecek?",
+  transfer: {
+    prompt: "Bir depoya ilk üç dakika boyunca dakikada 4 litre su giriyor. Sonraki iki dakika dakikada 6 litre su çıkıyor. Akış grafiğinin integrali sıfırsa depoda hiç su kalmamış mıdır?",
+    answer: "Giren 12 litreyle çıkan 12 litre birbirini dengeler. İşaretli alan su miktarındaki net değişimi verir. Depoda başlangıçta 20 litre varsa sonunda da 20 litre kalır."
+  },
   title: "İntegral: Birikimin Hesabı",
   field: "Matematik",
   level: "Lise–Lisans",

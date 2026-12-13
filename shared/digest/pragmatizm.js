@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["pragmatizm"] = {
   "minutes": 35,
   "tagline": "İki düşünce doğruysa uygulamada ne farklı olur? Peirce’ın ölçütünü, James’in doğruluk tartışmasını ve Dewey’nin araştırma anlayışını karşılaştır.",
   "hook": "İki ekip suyu ‘güvenli’ diye niteliyor. Biri görünüşe bakıyor, diğeri belirli bir teste. Sözcük aynı olsa da bu iki iddia hangi uygulamada ayrılır?",
+  "predict": "Sulama bittiğinde en dolu kapla en boş kap arasında kaç birim fark bekliyorsun?",
+  "transfer": {
+    "prompt": "İki kütüphaneci de “Kitabı bulmak kolaylaştı” diyor. Biri katalogda arama süresini, öteki doğru rafa ulaşma süresini kastediyor. Hangi deneme aradaki farkı açığa çıkarır?",
+    "answer": "Okurlara bir kitap adı verip hem katalog kaydını buldukları hem kitabı ellerine aldıkları anı kaydet. Yeni katalog daha hızlı çalışsa bile raf işaretleri karışıksa kitaba ulaşma süresi uzayabilir. Böylece “kolaylık” sözcüğünün iki ayrı kullanımını sınayabilirsin."
+  },
   "bigIdea": "Pragmatizm kavramları deneyimde doğurdukları fark üzerinden açıklığa kavuşturur. Bu yaklaşımın anlam, doğruluk ve araştırma üzerinde farklı kullanımları vardır.",
   "story": [
     "Peirce 1878 tarihli Fikirlerimizi Nasıl Açık Hâle Getirebiliriz? makalesinde bir kavramın anlaşılır içeriğini, onun tasarlanabilir pratik sonuçlarıyla ilişkilendirdi. Bu yöntem iki görüş arasındaki farkın hangi koşullarda ortaya çıkacağını sorar. Kamusal araştırma ve düzeltmeye açıklık Peirce’ta kişisel kanaatin ötesinde önemlidir.",

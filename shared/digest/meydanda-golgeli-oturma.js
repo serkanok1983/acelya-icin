@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["meydanda-golgeli-oturma"] = {
+  "predict": "Gölgeyle oturma saatleri ne kadar örtüşür, toplam kaç koltuk-saat eder?",
+  "transfer": {
+    "prompt": "Meydanda altı bankın her birinde bir kişi var. İlk yarım saatte altı bank, sonraki yarım saatte yalnız iki bank gölgede. Bir saat içinde kaç kişilik gölgeli kullanım sağlanır?",
+    "answer": "İlk yarım saat 6 × 0,5 = 3 kişi-saat, ikinci yarım saat 2 × 0,5 = 1 kişi-saat sağlar. Toplam 4 kişi-saat eder. Yalnız günün en gölgeli anına bakmak bu süreyi fazla gösterir."
+  },
   "slug": "meydanda-golgeli-oturma",
   "title": "Meydanda Gölge ve Koltuk-Saat",
   "field": "Toplum ve Ekonomi",

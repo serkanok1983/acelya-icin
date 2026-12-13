@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["momentum-itme-ve-carpismalar"] = {
+  "predict": "Temastan sonra iki vagonun hızları soldakinin ilk hızına göre nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir top duvara doğru saniyede 4 metre hızla gidiyor. Duvara yapıştığında mı, aynı süratle geri döndüğünde mi momentumundaki değişimin büyüklüğü daha fazladır?",
+    "answer": "Yapışırsa topun son momentumu sıfır olur. Geri dönerse önce başlangıç momentumunu yitirir, sonra ters yönde aynı büyüklükte momentum kazanır. İkinci durumda duvarın topa aktardığı itmenin büyüklüğü iki katına çıkar."
+  },
   slug: "momentum-itme-ve-carpismalar",
   title: "Momentum ve İtme: Kuvvetin Zamandaki İzi",
   field: "Fizik",

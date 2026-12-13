@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["konik-kesitler"] = {
+  "predict": "Kalem en sağa ulaştığında iki çiviye olan uzaklıklarının farkı kaç milimetre olacak?",
+  "transfer": {
+    "prompt": "Bir bahçıvan iki kazığa bağladığı ipi gergin tutup kalemi gezdirerek çiçeklik çiziyor. İpin uzunluğunu koruyup kazıkları birbirine yaklaştırırsa biçim nasıl değişir?",
+    "answer": "Kalemin iki kazığa uzaklıkları toplamı sabit kaldığından büyük eksenin uzunluğu korunur. Odaklar yaklaşırken küçük eksen uzar, elips yuvarlaklaşır. Kazıklar çakıştığında çizgi bir çember olur."
+  },
   slug: "konik-kesitler",
   title: "Konik Kesitler: Bir Koni, Bir Düzlem, Üç Eğri",
   field: "Matematik",

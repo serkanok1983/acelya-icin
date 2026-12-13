@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["uslup-istatistigi-ve-yazar-tanima"] = {
+  "predict": "Bir kez geçen “whilst” seçtiğin ölçekte hangi sayıyla gösterilecek?",
+  "transfer": {
+    "prompt": "İmzasız bir gezi yazısını iki yazardan birine bağlayacaksın. Elinde ilk yazarın gezi yazıları, ikincinin de yalnızca şiirleri var. İlk yazara daha yakın bir sonuç çıkarsa neyi sınamadan karar vermezsin?",
+    "answer": "Modelin gezi yazılarıyla şiirler arasındaki farkı yazarların üslup farkı sanması mümkündür. İki yazardan da benzer uzunlukta gezi yazıları bulup imzasını bildiğin metinlerle yöntemi sınayabilirsin. Böylece türün etkisini azaltırsın."
+  },
   slug: "uslup-istatistigi-ve-yazar-tanima",
   title: "Üslup İstatistiği: Küçük Sözcüklerin Ele Verdiği Yazar",
   field: "Dil ve Edebiyat",

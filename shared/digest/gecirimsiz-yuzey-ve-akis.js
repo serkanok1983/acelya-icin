@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
   "slug": "gecirimsiz-yuzey-ve-akis",
+  "predict": "Açık zeminden ve kaplamadan gelen su kolektörde toplam kaç metreküp olur?",
+  "transfer": {
+    "prompt": "Bir okul 100 m² asfaltı çimle değiştiriyor. 10 mm yağışta akış katsayısı 0,9’dan 0,3’e inerse çıkışa ulaşan su ne kadar azalır?",
+    "answer": "Bu alana yağan su 100 × 0,01 = 1 m³ eder. Önce 0,9 m³, sonra 0,3 m³ su çıkışa ulaşır. Basit alan modeline göre fark 0,6 m³, yani 600 litredir."
+  },
   "title": "Geçirimsiz Yüzeyin Akış Payı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

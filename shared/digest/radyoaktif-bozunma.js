@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
     "Tek bir çekirdeğin ne zaman bozunacağını kimse söyleyemez; milyarlarcasının yarısının ne zaman gideceğini ise şaşmadan söyleriz. Rastlantı, sayı büyüdükçe yasaya dönüşür.",
   hook:
     "İki saattir bozunmadan duran bir F-18 çekirdeğinin önümüzdeki dakikada bozunma olasılığı, az önce oluşmuş bir F-18 çekirdeğininkiyle tıpatıp aynıdır: çekirdekler yaşlanmaz. Hangisinin ne zaman gideceğini kimse bilemez; yine de bir PET merkezi, sabah gelen dozun öğlene ne kadarının kalacağını dakikası dakikasına hesaplar. Tek tek rastlantısal olan bir şey nasıl bu kadar güvenilir bir saate dönüşür?",
+  predict: "Süre dolduğunda başlangıçtaki yüz on iki noktadan kaçının parlak kalmasını beklersin?",
+  transfer: {
+    prompt: "Bir simülasyonda başlangıçta 80 çekirdek var. Bir yarı ömür sonunda 44 çekirdek kaldığını gördün. İkinci yarı ömrün sonunda kaç çekirdek kalmasını beklersin?",
+    answer: "İlk ölçümden sonra hesabı kalan 44 çekirdekle yaparsın. Her birinin bir yarı ömür daha bozunmadan kalma olasılığı yarı olduğundan beklenen sayı 22’dir. Tek bir denemede sonuç bu değerin altında ya da üstünde çıkabilir."
+  },
   bigIdea:
     "Her çekirdek yaşından ve komşularından bağımsız olarak birim zamanda aynı <strong>λ</strong> olasılığıyla bozunur; çok sayıda çekirdekte bu hafızasız rastlantı <em>N(t) = N₀e<sup>−λt</sup></em> yasasını doğurur ve yasadan göreli sapma kabaca 1/√N kadardır.",
   story: [

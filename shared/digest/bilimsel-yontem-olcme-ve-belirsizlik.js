@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["bilimsel-yontem-olcme-ve-belirsizlik"] = {
     "Cetvelin en küçük bölmesi hangi farkı seçebileceğini gösterir. Aynı uzunluğu birçok kez ölçtüğünde hangi hata küçülür, hangi sapma kalır? Ölçümleri ve kalibrasyon sonuçlarını karşılaştır.",
   hook:
     "Bir cetveli en yakın milimetreye okuyorsun. Başka hata yoksa yalnız yuvarlamadan gelen fark en fazla 0,5 mm olur. Bu aralıkta her değeri eşit olası sayarsan standart belirsizlik yaklaşık 0,29 mm çıkar. İlki en büyük sapmayı, ikincisi dağılımın standart sapmasını anlatır. Cetvelin sıfırı kaymışsa ölçümü tekrarlamak hangisini çözebilir?",
+  predict: "Son okumalar referansa ne kadar yakın durur, aralarındaki açıklık nasıl değişir?",
+  transfer: {
+    prompt: "Boş kefede sürekli 3 gram gösteren bir terazide aynı kitabı yüz kez tartıyorsun. Sonuçların ortalaması bu sorunu giderir mi?",
+    answer: "Ortalama almak, bağımsız rastgele dalgalanmaların etkisini azaltabilir. Her tartıma aynı 3 gram ekleniyorsa bu fark ortalamada da kalır. Sıfır noktasını ayrıca kontrol etmek gerekir."
+  },
   bigIdea:
     "Standart belirsizlik hatanın aşamayacağı bir sınır değil, <strong>standart sapma olarak ifade edilmiş</strong> belirsizliktir: nereden geldiği (A ya da B türü) bellidir, formüllerden kurallı biçimde geçer ve yalnız rastgele kısım ortalamayla küçülür; sistematik kısım ancak bir referansla karşılaştırarak bulunur.",
   story: [

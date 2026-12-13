@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["permutasyonla-tam-etiket-sinamasi"] = {
+  "predict": "İki gruba hangi değerleri koyarsan ortalamalar arasındaki fark en büyük olur?",
+  "transfer": {
+    "prompt": "Bir öğretmen iki okuma yöntemini karşılaştırırken hızlı okuyanları baştan aynı gruba almış. Son puanların grup etiketlerini mümkün olan her biçimde değiştirerek yöntemlerin etkisini sınayabilir misin?",
+    "answer": "Başlangıç hızı hem grubu hem de son puanı etkileyebilir. Yöntemlerin hiç etkisi olmasa bile hızlı okuyanların bir grupta toplanmasını beklersin. Bütün etiketlemeleri eş olasılıklı saymak bu seçim kuralını gözden kaçırır."
+  },
   "slug": "permutasyonla-tam-etiket-sinamasi",
   "title": "Permütasyonla Tam Etiket Sınaması",
   "field": "Matematik",

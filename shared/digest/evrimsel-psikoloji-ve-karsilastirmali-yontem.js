@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["evrimsel-psikoloji-ve-karsilastirmali-yontem"] = {
   "slug": "evrimsel-psikoloji-ve-karsilastirmali-yontem",
+  "predict": "İlk kuş sesi duyulduğunda öteki kuşların başları çoktan kalkmış olacak mı?",
+  "transfer": {
+    "prompt": "Bir kuş türünde yavruların yetişkinleri dinleyerek şarkı öğrendiğini gördün. Bu gözlem şarkının eş bulmaya yaradığını gösterir mi?",
+    "answer": "Gözlem, şarkının bireyin yaşamı boyunca nasıl geliştiğini aydınlatır. Eş bulmaya katkısı ayrı bir işlev sorusudur. Onu değerlendirmek için şarkı özellikleriyle eşleşme başarısı arasındaki ilişkiye dair kanıt gerekir."
+  },
   "title": "Evrimsel Psikoloji ve Karşılaştırmalı Yöntem",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",

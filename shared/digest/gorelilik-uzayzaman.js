@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
   slug: "gorelilik-uzayzaman",
+  predict: "Seçtiğin gözlemciye göre ışık ilk aynaya döndüğünde yatayda ne kadar ilerler?",
+  transfer: {
+    prompt: "Bir uzay gemisinde aynı yerde gerçekleşen iki olay arasında geminin saati üç dakika ölçüyor. Gemiyi ışık hızının yüzde 80’iyle giderken gören istasyonun saatlerine göre aradan ne kadar süre geçer?",
+    answer: "Gemideki tek saat iki olayı da kendi yanında kaydettiği için üç dakika öz zamandır. Bu bağıl hızda zaman genişlemesi çarpanı 5/3’tür. İstasyondaki eşzamanlanmış saatler beş dakikalık bir aralık ölçer."
+  },
   title: "Özel Görelilik: Uzay-Zamanın Geometrisi",
   field: "Fizik",
   level: "Lise–Lisans",

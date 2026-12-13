@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pick-teoremi"] = {
+  "predict": "Sınırdaki her noktayı yarım sayarsan toplam alanı tam bulur musun?",
+  "transfer": {
+    "prompt": "Kareli kâğıtta köşeleri (0, 0), (4, 0) ve (0, 3) olan üçgeni çizdin. Yalnız üç köşeyi sınır noktası sayarsan alanı ne kadar eksik bulursun?",
+    "answer": "Yatay kenarda köşeler dışında üç, düşey kenarda iki kafes noktası var. Eğik kenarda başka kafes noktası yok. Pick bağıntısında her sınır noktası yarım birimkare katkı verdiğinden alanı 2,5 birimkare eksik bulursun."
+  },
   "slug": "pick-teoremi",
   "title": "Kafes Noktalarından Alan: Pick Teoremi",
   "field": "Matematik",

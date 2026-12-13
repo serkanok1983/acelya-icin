@@ -369,7 +369,7 @@
   add(
     "lorentz-kuvveti",
     "Dönen hız, değişmeyen sürat",
-    "Bir yük düzgün manyetik alana alana dik hızla giriyor. Kuvvetin her noktada hıza dik durduğunu izle.",
+    "Yüklü bir parçacık, düzgün bir manyetik alana dik doğrultuda giriyor. Yolu kıvrılırken hız ile kuvvet okları arasındaki açıyı izle.",
     [
       [
         "Alanı oku",
@@ -458,40 +458,58 @@
   );
   add(
     "yari-iletkenler-ve-bant-yapisi",
-    "Enerji aralığını aşan taşıyıcı",
-    "Bir kristaldeki dolu ve boş enerji durumlarını yan yana gör. Yeterli enerji alan elektron üst banda geçince aşağıda boşluk bırakır.",
+    "Bir elektronun boşalttığı yer",
+    "Yedi elektron alt bandı dolduruyor. Kristale tek bir ışık paketi gönder. Turkuaz noktaları sayarak paketin soğurulup soğurulmadığını anlayabilir misin?",
     [
       [
-        "Dolu durumları say",
-        "Alt şeritler değerlik bandındaki durumları temsil eder. Örnekte üst bandın durumları başlangıçta boştur.",
+        "Enerji ölçeğini oku",
+        "Yukarı çıktıkça enerji artıyor. Alt sıradaki her turkuaz nokta bir elektronu gösteriyor. İki bant arasındaki aralıkta izinli enerji düzeyi yok.",
       ],
       [
-        "Enerji ver",
-        "Enerji aralığına denk bir paket elektronun üst banda geçmesini sağlar. Bu çizim uzaydaki bir sıçrama değil enerji değişimidir.",
+        "Paketi izle",
+        "Bu paketin enerjisi iki bant arasındaki farka eşit. Paket soğurulduğunda bir elektron iletim bandına geçiyor. Alt sırada sarı halkayla gösterilen boş bir yer kalıyor.",
       ],
-      ["Boşluğu izle", "Komşu bir elektron boş durumu doldurduğunda boşluk diğer yöne taşınmış görünür."],
+      ["Boşluğu izle", "Komşu elektron sağa geçince kendi yerini boşaltıyor. Bu yüzden sarı halkayla izlediğin boşluk sola doğru ilerliyor. İki sırada toplam kaç elektron var?"],
     ],
     (p, t) => {
-      for (const y of [119, 272]) {
-        p.box(139, y - 24, 529, 49, water);
-        p.line(139, y + 24, 668, y + 24, dim, 3);
+      const excited = !p.choice && t >= 0.43;
+      const shift = excited ? phase(t, 0.6, 0.9) : 0;
+      const vacancy = 398 - 69 * shift;
+      p.arrow(87, 297, 87, 65, faint);
+      p.text(87, 40, "Enerji", 19, faint);
+      for (const y of [103, 264]) {
+        p.box(139, y - 26, 520, 52, water, dim);
+        for (let i = 0; i < 7; i++) p.dot(191 + 69 * i, y, 16, deep, dim);
       }
-      const lift = p.choice ? 0 : phase(t, 0.23, 0.51),
-        shift = p.choice ? 0 : phase(t, 0.6, 0.91);
+      p.line(682, 103, 682, 264, sky, 2);
+      for (const y of [103, 264]) p.line(671, y, 693, y, sky, 3);
+      p.text(728, 132, "Aralık", 18, sky);
+      // Geçişi iki izinli durum arasında göster. Yasak aralıkta elektron çizme.
+      if (excited) {
+        p.dash(398, 130, 398, 237, sky);
+        p.arrow(398, 185, 398, 133, sea);
+        p.glow(398, 103, 16, sea);
+        p.dot(vacancy, 264, 15, null, sun, 3);
+        p.arrow(315, 221, 377, 221, sea, 2);
+        p.arrow(410, 326, 342, 326, sun, 2);
+      }
       for (let i = 0; i < 7; i++) {
-        let x = 191 + 69 * i,
-          y = 272;
-        if (i === 3) y -= 153 * lift;
-        if (i === 2) x += 69 * shift;
+        if (i === 3 && excited) continue;
+        const x = 191 + 69 * i + (i === 2 ? 69 * shift : 0);
+        const y = 264 - (i === 2 ? 14 * Math.sin(Math.PI * shift) : 0);
         p.dot(x, y, 11, sea);
       }
-      if (!p.choice && lift > 0) p.dot(398, 272, 12, null, sun);
-      if (t < 0.36) {
-        const x = 260 + 132 * phase(t, 0, 0.35);
-        p.trace((u) => [x + u * 29, 211 + 6 * Math.sin(tau * (p.choice ? 1 : 2) * u)], 0, 1, sun, 3);
+      if (!excited) {
+        const x = t <= 0.43 ? mix(189, 398, t / 0.43) : mix(398, 664, phase(t, 0.43, 1));
+        const waves = p.choice ? 2 : 4;
+        p.trace((u) => [
+          x + (u - 0.5) * 111,
+          185 + 22 * Math.sin(Math.PI * u) * Math.sin(tau * (waves * u - 2 * t)),
+        ], 0, 1, sun, 4);
+        p.arrow(x + 59, 185, x + 82, 185, sun);
       }
-      p.text(408, 67, "İletim bandı", 19, sky);
-      p.text(408, 334, "Değerlik bandı", 19, faint);
+      p.text(400, 44, "İletim bandı  ·  " + (excited ? 1 : 0), 22, sky);
+      p.text(400, 368, "Değerlik bandı  ·  " + (excited ? 6 : 7), 22, white);
     },
     {
       label: "Gelen ışık paketinin enerjisi",
@@ -503,9 +521,9 @@
       captions: [
         null,
         [
-          "Alt bant dolu, üst bant boş olarak başlar.",
-          "Paketin enerjisi bant aralığından küçüktür. Çizimde başka soğurma yolları yoktur.",
-          "Bant aralığının altındaki paket bu geçişi başlatmaz. Alt sıra dolu, üst sıra boş kalır.",
+          "Yukarı çıktıkça enerji artıyor. Alt sırada yedi elektron var. Üst sıraya geçiş için gereken enerjiyi sağdaki aralık gösteriyor.",
+          "Bu paketin enerjisi aralıktan küçük. İki bant arasında elektronun geçebileceği bir ara düzey de yok.",
+          "Bu modelde ışığın soğurulabileceği başka bir yol yok. Paket yoluna devam ederken yedi elektronun da alt sırada kaldığını görüyorsun.",
         ],
       ],
     },

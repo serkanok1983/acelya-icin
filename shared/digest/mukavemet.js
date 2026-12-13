@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mukavemet"] = {
+  "predict": "Cetvelin serbest ucu yük tamamlandığında kaç birim aşağı iner?",
+  "transfer": {
+    "prompt": "Aynı malzemeden ve aynı kesitte iki ince çubuk düşün. Biri diğerinin iki katı uzunlukta. Aynı çekme kuvveti altında hangisi daha fazla uzar?",
+    "answer": "İkisinde de kuvveti aynı kesit alanına böldüğün için gerilmeler eşittir. Doğrusal elastik bölgede birim uzunluk başına uzama da eşittir. Uzun çubukta iki kat uzunluk aynı oranda gerildiği için toplam uzama iki kat olur."
+  },
   slug: "mukavemet",
   title: "Mukavemet: Kuvvetten Şekil Değiştirmeye",
   field: "Mühendislik",

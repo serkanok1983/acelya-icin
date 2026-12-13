@@ -1,15 +1,20 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gen-muhendisligi"] = {
   slug: "gen-muhendisligi",
+  predict: "Seçtiğin yaprakların dış çizgileri hangi bölgelerde birbirinin üzerine gelir?",
+  transfer: {
+    prompt: "Bir arşivci, eksik bir el yazmasının aynı sayfasından yüz kopya buldu. “Artık kitabın tamamını biliyorum” diyebilir mi? Genetik verilerde bunun karşılığı nedir?",
+    answer: "Yüz kopya, o sayfadaki belirsiz bir harfi okumayı kolaylaştırabilir. Eksik sayfalarda ne yazdığını göstermez. Benzer biçimde bir bölgenin defalarca okunması, diğer bölgelerin de temsil edildiği anlamına gelmez."
+  },
   title: "Gen Mühendisliği: Kes, Çoğalt, Oku, Değiştir",
   field: "Biyoloji",
   level: "Lise–Lisans",
   minutes: 50,
   tagline:
     "Gerçek pUC19 plazmitini bilgisayarda kes, PCR'ın eşik döngüsünden başlangıç miktarını geri hesapla, yapay bir kromatogramı oku ve bir dizide Cas9'un kesebileceği yerleri say.",
-  hook: "Bin kopyalık bir DNA parçası, verim %90 iken 35 döngüde kâğıt üzerinde 5,71 × 10¹² kopyaya çıkmalı. Sayfadaki tepkime ise 3,16 × 10¹¹'de duruyor, yani kuramın on sekizde birinde. Laboratuvarlar yine de başlangıç miktarını bu eğriden şaşırtıcı bir kesinlikle okuyor. Nasıl?",
+  hook: "İki bezelye yaprağını yan yana koyduğunda birinin daha uzun olduğunu görüyorsun. İki ayrı bitki grubundan başka yapraklar da seçsen bu fark yine göze çarpar mı? Bir özelliğin kalıtsal olduğunu ileri sürmeden önce örneklerin ne kadar değiştiğine bak.",
   bigIdea:
-    "Gen mühendisliğinin araçları tek bir mantığa dayanır: DNA bir harf dizisidir. Bu yüzden bir enzimin nereden keseceği, PCR'ın kaç kopya yapacağı, bir okumanın ne kadar güvenilir olduğu ve bir kılavuzun nereye gideceği deneyden önce hesaplanabilir.",
+    "Bir yaprağın boyu gibi gözle görülen özelliklerde hem kalıtımın hem çevrenin payı olabilir. Grupları aynı ölçekte karşılaştırırken <strong>her grubun kendi içindeki çeşitliliği</strong> de incele. Gözlediğin farkı belirli bir DNA değişikliğine bağlamak için yaprak görüntüsünün ötesinde kanıt gerekir.",
   story: [
     "1970'te Hamilton Smith, Thomas Kelly ve Kent Wilcox, <em>Haemophilus influenzae</em> bakterisinden ilk II. tip restriksiyon enzimini, HindII'yi ayırıp tanımladı. Bu enzimler DNA'yı rastgele değil, belirli bir harf dizisinden keser. Werner Arber, Daniel Nathans ve Hamilton Smith, restriksiyon enzimlerini bulup moleküler genetiğin sorunlarına uyguladıkları için 1978 Nobel Fizyoloji ya da Tıp Ödülü'nü aldı. Kasım 1973'te Stanley Cohen, Annie Chang, Herbert Boyer ve Robert Helling, <em>PNAS</em>'ta enzimlerle kesilmiş plazmit parçalarını deney tüpünde birleştirdiklerini ve yeni plazmitlerin <em>E. coli</em>'ye aktarılınca iki atanın özelliklerini taşıyarak çoğaldığını bildirdi.",
     "Yöntemin gücü, riskleri üzerine de soru doğurdu. 1974'te bir Ulusal Bilimler Akademisi komitesi, uluslararası bir toplantı yapılana kadar bazı çalışmalara ara verilmesini istedi. Şubat 1975'teki Asilomar Konferansı'nda, Paul Berg ve Maxine Singer'ın da aralarında olduğu yaklaşık 140 kişi gönüllü kurallar benimsedi: riske göre dört kapsama düzeyi ve en tehlikeli sayılan çalışmalara yasak. Birkaç yıl içinde ilk ürün geldi: City of Hope'tan Arthur Riggs ve Keiichi Itakura ile Herbert Boyer'in ekibi insan insülinini sentetik genlerden bakteride ürettirdi (Ocak 1979'da yayımlandı). Ekim 1982'de Humulin, rekombinant DNA ile üretilen ilk protein ilaç olarak onaylandı.",

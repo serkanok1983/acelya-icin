@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pascal-ucgeni"] = {
+  "predict": "Hedef hücreye ulaşan yolların kaçı soldan, kaçı sağdan gelir?",
+  "transfer": {
+    "prompt": "Bir dikdörtgenin sol alt köşesinden sağ üst köşesine gitmek için üç kez sağa, iki kez yukarı adım atman gerekiyor. Yolun son adımına bakarak kaç farklı sıra bulursun?",
+    "answer": "Son adım sağa ise ilk dört adımın ikisi yukarıdır, bu da altı sıra verir. Son adım yukarı ise ilk dört adımda yukarı çıkacağın tek yeri dört şekilde seçersin. Pascal üçgenindeki komşu 6 ile 4 böylece 10’u verir."
+  },
   slug: "pascal-ucgeni",
   title: "Pascal Üçgeni: Saymak, Tartmak, Desen Bulmak",
   field: "Matematik",

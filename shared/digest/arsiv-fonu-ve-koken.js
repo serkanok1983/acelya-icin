@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["arsiv-fonu-ve-koken"] = {
   "minutes": 25,
   "tagline": "Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?",
   "hook": "Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?",
+  "predict": "İki dosyadaki sıra numaraları kaç ayrı kurumun kayıt işlemini gösterir?",
+  "transfer": {
+    "prompt": "Bir tiyatronun turne planını hem tiyatronun yazışmalarında hem bir okulun gelen evrakında buldun. Metinler birebir aynıysa iki nüshayı niçin ayrı tutarsın?",
+    "answer": "Tiyatrodaki nüsha planın hazırlanışını, okuldaki kayıt ise planın o kuruma ulaştığını belgeleyebilir. Dosya içindeki komşu belgeler ve kayıt tarihleri, aynı metnin iki kurumda hangi işlemlere yol açtığını ayrı ayrı izlemeyi sağlar."
+  },
   "bigIdea": "Gelen sıra numarası bu belgenin belediyedeki işleme girişini izlemeye yarar. Dosyanın saklandığı yerden yazarı çıkarmak yanıltır. Suretin dayandığı ileti ile gelen evraktaki ileti aynı olabilir. İki dosyada bulunması iki ayrı taşkın ihbarı anlamına gelmez.",
   "story": [
     "Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Evrakların hepsi aynı konuya değiniyor ama her evrakın üreticisi, muhatabı ve saklanma yolu farklı. Konu bakımından kullanışlı bir seçki yapmak ile üretici kurumun dosya düzenini yeniden kurmak birbirinden farklı araştırma kararlarıdır.",

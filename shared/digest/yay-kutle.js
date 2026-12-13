@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yay-kutle"] = {
+  "predict": "Blok üçüncü kez yön değiştirdiğinde denge çizgisinden ne kadar uzakta olur?",
+  "transfer": {
+    "prompt": "Bir yaya bağlı kütleyi denge noktasından 2 cm çekip bırakıyorsun. Aynı deneyi 4 cm ile tekrarladığında denge noktasından geçiş sürati ve toplam enerji nasıl değişir?",
+    "answer": "İdeal yayda depolanan enerji uzamanın karesiyle arttığı için ikinci denemede dört kat enerji vardır. Sürtünme yoksa denge noktasında bu enerjinin tamamı kinetik enerjiye dönüşür. Kinetik enerji de süratin karesiyle orantılı olduğundan sürat iki katına çıkar."
+  },
   slug: "yay-kutle",
   title: "Yay ve Kütle: Saati Cebe Sığdıran Salınım",
   field: "Fizik",
@@ -9,7 +14,7 @@ window.ACELYA_DIGEST["yay-kutle"] = {
     "Yay geri çağırır, sönüm yavaşlatır, dış kuvvet besler. Tek bir denklem periyodu, üç sönüm rejimini ve rezonans eğrisini verir; üç sekmede hepsini ölç ve kuramla yan yana koy.",
   hook: "Sarkaçlı bir duvar saatini Ay'a götürsen yaklaşık iki buçuk kat yavaş işler. Kolundaki mekanik saati götürsen tik-takı neredeyse hiç değişmez. Fark tek bir parçada saklı: içindeki salınıcıyı yerçekimi değil, saç teli inceliğinde bir yay geri çağırır.",
   bigIdea:
-    "Geri çağıran kuvvet dengeden uzaklıkla doğru orantılıysa (<em>F = −kx</em>) periyodu yalnızca m/k oranı belirler; genlik de yerçekimi de karışmaz. Sönüm ve dış kuvvet eklendiğinde ise tek bir sayı, <em>Q</em>, hem salınımın ne kadar çabuk söndüğünü hem rezonans tepesinin ne kadar keskin olduğunu söyler.",
+    "İdeal bir yayda geri çağıran kuvvet, denge noktasından ne kadar uzaklaşırsan o kadar büyür. Bu yüzden kütleyi daha uzağa çektiğinde daha uzun bir yolu aynı sürede alabilir. Sönümün olmadığı bu modelde salınımın periyodunu kütlenin yay sabitine oranı belirler.",
   story: [
     "1676'da Robert Hooke, yayımladığı bir metne anlamsız görünen bir harf dizisi ekledi: <em>ceiiinosssttuv</em>. Dönemin bilginleri bir buluşun önceliğini, içeriğini ele vermeden güvenceye almak için böyle şifreler yayımlardı. 1678'de <em>De Potentia Restitutiva, or of Spring</em> (Geri Getirme Gücü ya da Yay Üzerine) adlı çalışmasında şifreyi çözdü: harfler, alfabetik sıraya dizilmiş <strong>ut tensio, sic vis</strong> cümlesiydi; 'uzama nasılsa, kuvvet de öyle'. Hooke aynı çalışmada yasayı 1660'tan beri bildiğini yazar; bunu yalnızca kendi beyanından biliyoruz.",
     "Hooke'un aklındaki uygulama saatti. Cep saatlerinde ileri geri dönen çark, yaysız haliyle saati süren ana yayın gücüne çok duyarlıydı; ana yay gevşedikçe saat yavaşlıyordu. Çarka ince, sarmal bir <strong>denge yayı</strong> eklemek onu kendi doğal frekansında salınan bir harmonik salınıcıya dönüştürdü. Buluşun kime ait olduğu bugün de tartışmalıdır: fikir büyük olasılıkla Hooke'tan çıktı, ama 1670'lerin ortasında çalışan ilk denge yaylı saati Christiaan Huygens yaptırdı. Kaba tahminlere göre cep saatlerinin hatası günde birkaç saatten on dakika mertebesine indi; saat bir süs eşyası olmaktan çıkıp gerçek bir ölçüm aletine dönüştü.",

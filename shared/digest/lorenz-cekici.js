@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorenz-cekici"] = {
+  "predict": "Başlangıçta x ve y’nin işaretlerini ters çevirsen iz hangi eksene göre yansır?",
+  "transfer": {
+    "prompt": "Bir Lorenz benzetiminde başlangıçtaki küçük hatalar ortalama her iki saniyede bir iki katına çıkıyor. İlk hata payını sekizde bire indirirsen aynı hata sınırına ulaşmak ne kadar gecikir?",
+    "answer": "Hatanın eski başlangıç düzeyine dönmesi için üç kez ikiye katlanması gerekir. Bu da yaklaşık altı saniye kazandırır. Hesap, hata henüz küçükken aynı ortalama büyüme hızının sürdüğü aralık için geçerlidir."
+  },
   slug: "lorenz-cekici",
   title: "Lorenz Çekicisi: Üç Denklemin Garip Kelebeği",
   field: "Matematik",

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["psikometri-ve-olcme"] = {
     "Bir yeteneği cetvelle ölçemezsin; psikometri onu yanıtların arasındaki ilişkilerden çıkarır. Güvenirlik, geçerlik, faktörler, madde tepki kuramı ve normlar: hepsi benzetilmiş verilerle, elinin altında.",
   hook:
     "1904'te Charles Spearman bir okuldaki 22 öğrencinin Klasikler, Fransızca, İngilizce ve Matematik derecelerini, ses ayırt etme ve müzik ölçümleriyle karşılaştırdı: bütün korelasyonlar pozitifti. Aynı tablo bu sayfada açılıyor; tek faktörlü bir model ondan, Wikipedia'da yayımlanan altı g yükünü üç basamağına kadar yeniden çıkarıyor. Ama o altı sayı neyin ölçüsü?",
+  predict: "Ham puanın karşılığı standart cetvelde ellinin hangi tarafına düşecek?",
+  transfer: {
+    prompt: "Bir müzik kulağı sınavında öğrencilere iki sesi dinletip aralığı nota adlarıyla yazmalarını istiyorsun. Aynı aralığı mırıldanabilen birinin düşük puan alması ne düşündürür?",
+    answer: "Puan, sesleri ayırt etme becerisiyle birlikte nota adlarını bilmeye de bağlı olabilir. Aynı aralığı yeniden duyduğunda tanımasını isteyen ikinci bir görev ekle. İki görevdeki fark, yazılı yanıtın ölçüme kattığı yükü incelemene yardım eder."
+  },
   bigIdea:
     "Psikolojik bir puan tek başına bir gerçek değil, bir <strong>modelin</strong> çıktısıdır: güvenirlik puanın ne kadarının hatadan arınmış olduğunu, geçerlik o puanla yapılan yorumun ne kadar savunulabildiğini söyler; ikisi de bir kez ölçülüp biten sayılar değil, kanıtla kestirilen ve tartışılan niceliklerdir.",
   story: [

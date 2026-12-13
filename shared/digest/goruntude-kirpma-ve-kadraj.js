@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
   "slug": "goruntude-kirpma-ve-kadraj",
+  "predict": "Bank büyüdükçe sağdaki tabelanın konumunu son kareden okuyabilecek misin?",
+  "transfer": {
+    "prompt": "Bir fotoğrafta yarışın bitiş çizgisini geçen tek bir koşucu görüyorsun. Fotoğrafın kenarları kesilmişse “yarışı tek başına tamamladı” başlığını nasıl sınarsın?",
+    "answer": "Önce geniş kadrajı ararım. Kırpılan bölümde aynı anda bitiren başka koşucular bulunabilir. Tam görüntüde de kimse görünmüyorsa yarışın tamamı hakkında konuşmak için başka anlara ait kayıtlar gerekir."
+  },
   "title": "Kırpma ve kadrajın tanıklığı",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mol-ve-stokiyometri"] = {
+  "predict": "Sekiz A taneciğinden kaç ürün oluşur ve kaç B artar?",
+  "transfer": {
+    "prompt": "Bir vitrinde 18 gram suyun ve 44 gram karbondioksitin molekül sayıları eşit diye yazıyor. Bu iddiayı atom sayıları için de kullanabilir misin?",
+    "answer": "Yaklaşık molar kütlelerle iki örnek de birer mol molekül içerir. Hem H₂O hem CO₂ molekülünde üçer atom bulunduğundan toplam atom sayıları da yaklaşık eşittir. Oksijen atomlarını tek başına sayarsan karbondioksitte iki katını bulursun."
+  },
   slug: "mol-ve-stokiyometri",
   title: "Mol ve Stokiyometri: Atomları Tartarak Saymak",
   field: "Kimya",

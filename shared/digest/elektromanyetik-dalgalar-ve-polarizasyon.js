@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["elektromanyetik-dalgalar-ve-polarizasyon"] = {
     "Işık enine bir dalgadır ve elektrik alanının hangi yönde titreştiği ölçülebilir. Alan ucunun elipsinden Malus yasasına, Brewster açısından dalga plakalarına polarizasyonun fiziği.",
   hook:
     "Birbirine dik iki polarizörden hiç ışık geçmez. Araya, ikisine de 45° açıyla üçüncü bir süzgeç koyarsan ışığın sekizde biri geri gelir. Bir süzgeç eklemek nasıl daha çok ışık geçirir? Cevap, ışığın titreştiği yönün bir okla değil bir olasılıkla taşınmasında saklı.",
+  predict: "Sarı okun boyu başlangıcın hangi kesri olur, ışık şiddeti nasıl değişir?",
+  transfer: {
+    prompt: "Birbirine dik iki ideal polarizör hiç ışık geçirmiyor. Aralarına ekseni ikisiyle de 45 derece yapan üçüncü bir polarizör koyunca ilk filtreden çıkan ışığın ne kadarı son filtreden de geçer?",
+    answer: "Ortadaki filtre ışığın yarısını geçirir ve polarizasyon doğrultusunu kendi eksenine taşır. Son filtre de bu yeni doğrultuyla 45 derece yaptığından gelen ışığın yarısını geçirir. İlk filtreden çıkan ışığın dörtte biri kalır."
+  },
   bigIdea:
     "Işıkta elektrik alanı yayılma yönüne diktir; alanın ucu bir düzlemde <strong>doğru, çember ya da elips</strong> çizer. Bu şekil dört Stokes sayısıyla tam olarak tanımlanır ve polarizörler, yüzeyler, kristaller onu öngörülebilir biçimde değiştirir: geçen pay <em>cos²θ</em>, yansıyan pay Fresnel denklemleri, gecikme Jones matrisleriyle hesaplanır.",
   story: [

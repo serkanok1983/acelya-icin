@@ -133,13 +133,13 @@
     ],
     [
       "acik-koyu-kutleleri",
-      "Dört koyu taşı yeniden diz",
-      "Kareleri say",
-      "İkişer sırada dört koyu ve dört açık kare almaşır.",
-      "Taşları taşı",
-      "Koyu karelerin sayısını sabit tutarak hepsini soldaki iki sütuna yerleştir.",
-      "Kütleyi oku",
-      "Alan aynı kaldı, komşuluk değişti. Soldaki koyu kütle tek parça gibi okunabilir.",
+      "Sekiz karoyla iki düzen",
+      "İç kenarları say",
+      "Her karonun kenarı bir birim. İlk dizilişte her komşu çifti farklı tonda. Üstte üç, altta üç, iki sıra arasında dört kenar var.",
+      "Koyuları izle",
+      "Karolar yer değiştirirken koyu olanları gözden kaçırma. Kılavuzları açarsan 1, 3, 6 ve 8 numaralı karoları izleyebilirsin.",
+      "Sınırları karşılaştır",
+      "Son dizilişte koyu karolar yine yüzeyin yarısını kaplıyor. Artık açıkla koyu yalnız ortadaki iki kenarda buluşuyor. Sınır on birimden iki birime indi.",
       [
         "Dört koyu karo soldaki iki sütunda toplanıp tek koyu bölge oluşturuyor. Koyu alanın toplamı başlangıçtakiyle aynı.",
         "Numaraları izleyince 1, 3, 6 ve 8’in solda birleştiği görülüyor. Tek kütle gibi görünen bölüm hâlâ dört ayrı karodan oluşuyor.",
@@ -227,7 +227,7 @@
     "Çerçeveyi banka doğru daralt. Başta görülen tabelaya ilişkin hangi bilgi kadrajla birlikte kayboluyor?",
     "İki saydam boya tabakasını ters sırada uygula. Ortak bölgenin rengi aynı kalıyor mu?",
     "Bir dikdörtgenin kenarında giderek büyüyen aralık var. Gözünün tamamladığı parça hangi iki uç arasında?",
-    "Dört koyu ve dört açık karonun sayısı sabit. Koyuları yan yana alarak tek bir kütle gibi okut.",
+    "Karoların yerini değiştirince koyu alan büyümüş gibi görünebilir. Koyu karoları ve iki ton arasındaki sınırları ayrı ayrı say.",
     "İki biçimin görsel ağırlığını bu çizimde iki ve üç birim kabul et. İkinci biçim kayınca denge noktası nereye gider?",
     "Bir zincirin asılı biçimini iki mesnet arasında tersine çevir. Kemerin hangi özelliğini bu düşünce modeliyle inceleyebilirsin?",
     "Uzağa giden raylar ve eş aralıklı traversler aynı zeminde. Görüntüde hangi aralıkların küçüldüğünü karşılaştır.",
@@ -445,23 +445,28 @@
           }
         }
         if (i === 9) {
-          const end = [0, 2, 1, 3, 6, 4, 7, 5];
+          // İki sırayı sırayla aç. Numaralar geçişte de kendi karolarında kalsın.
+          const end = [0, 2, 1, 3, 7, 5, 6, 4];
+          const spread = g.phase(t, 0.08, 0.18) - g.phase(t, 0.81, 0.91);
+          const side = 70 - 26 * spread;
           for (let j = 0; j < 8; j++) {
-            const a = j % 4,
-              b = Math.floor(j / 4),
-              z = end[j],
-              u = a + ((z % 4) - a) * d,
-              v = b + (Math.floor(z / 4) - b) * d;
-            g.rect(247 + 76 * u, 109 + 76 * v, 71, 71, (a + b) % 2 === 0 ? navy : "#edcb89");
-            if (guide)
-              g.text(
-                281 + 76 * u,
-                151 + 76 * v,
-                String(j + 1),
-                18,
-                (a + b) % 2 === 0 ? ivory : navy,
-                "center",
-              );
+            const row = Math.floor(j / 4), column = j % 4;
+            const shift = end[j] - j, u = t - row * 0.32;
+            const lift = g.phase(u, 0.18, 0.25) - g.phase(u, 0.42, 0.49);
+            const slide = g.phase(u, 0.25, 0.42);
+            const px = 295 + (column + shift * slide) * 70;
+            const py = 148 + row * 70 + (row ? 18 : -18) * spread - Math.sign(shift) * 54 * lift;
+            const black = (row + column) % 2 === 0;
+            g.rect(px - side / 2, py - side / 2, side, side, black ? navy : "#edcb89", ivory, 1);
+            if (guide) g.text(px, py + 7, String(j + 1), 21, black ? ivory : navy, "center");
+          }
+          if (t < 0.08 || t >= 0.91) {
+            const first = t < 0.08;
+            const mark = first ? g.phase(t, 0, 0.07) : g.phase(t, 0.91, 0.98);
+            for (const px of first ? [330, 400, 470] : [400])
+              g.line(px, 113, px, 113 + 140 * mark, rust, 4);
+            if (first) g.line(260, 183, 260 + 280 * mark, 183, rust, 4);
+            g.text(400, 299, first ? "3 + 3 + 4 = 10" : "1 + 1 = 2", 23, navy, "center");
           }
         }
         if (i === 10) {

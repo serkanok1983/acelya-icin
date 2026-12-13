@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["elektromanyetik-induksiyon"] = {
     "Durgun bir mıknatıs telde kıpırtı yaratmaz; gerilimi doğuran yalnızca manyetik akının zamanla değişmesidir. Çerçevede, frenlenen çubukta ve dönen sarımda akıyı, EMK yönünü ve güç bütçesini ölçün.",
   hook:
     "29 Ağustos 1831 günü Londra'da Michael Faraday, yumuşak demir bir halkanın bir yanındaki bakır sargıyı pile bağladığı anda karşı sargıdaki galvanometre iğnesinin sıçradığını, ama pil devrede takılı kalırken iğnenin sıfıra dönüp kıpırdamadan durduğunu gördü. Demir halka güçlü bir mıknatısa dönüşmüşken akım neden kesilir de yalnızca anahtar açılıp kapanırken doğar?",
+  predict: "Mıknatıs yaklaşırken, beklerken ve uzaklaşırken ibre sırasıyla nereye yönelir?",
+  transfer: {
+    prompt: "Bir mıknatısı hızla bir bobine yaklaştırıp tam ortasında durduruyorsun. Gerilim ölçer, mıknatıs durduktan sonra niçin sıfıra döner?",
+    answer: "Mıknatıs yaklaşırken bobinin sarımlarından geçen manyetik akı değişir. Mıknatıs ve bobin hareketsiz kaldığında akı büyük olsa bile artık değişmez. İndüklenen gerilimi belirleyen, akının zamana göre değişim hızıdır."
+  },
   bigIdea:
     "Bir devrede indüklenen elektromotor kuvvet devreden geçen manyetik akının büyüklüğüne değil, zamana göre değişim hızına eşittir (<em>ℰ = −dΦ<sub>B</sub>/dt</em>); başındaki eksi işareti de indüklenen akımın değişime direnip harcanan mekanik işi bire bir elektrik enerjisine çevirdiğini söyler.",
   story: [

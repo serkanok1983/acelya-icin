@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["raster-hucrelerinde-kiyi-siniri"] = {
   "minutes": 25,
   "tagline": "Bir kıyı çizgisi hücrenin ortasından geçiyorsa haritada o hücre kaç metrekare su sayılır?",
   "hook": "Bir kıyı çizgisi hücrenin ortasından geçiyorsa haritada o hücre kaç metrekare su sayılır?",
+  "predict": "Hücrenin yüzde 60’ı suyla kaplandığında haritada hangi sınıf görünecek?",
+  "transfer": {
+    "prompt": "Bir uydu görüntüsünde dört eş hücrenin her biri yüzde 40 suyla kaplı. Yüzde 50 eşiğiyle hazırlanan harita bu bölgeyi tümüyle kara gösteriyor. Hücreler 100’er metrekareyse kaç metrekare su görünmez oldu?",
+    "answer": "Her hücrede suyun kapladığı alan 40 metrekaredir. Dört hücrede toplam 160 metrekare su bulunmasına rağmen hiçbiri tek başına eşiği aşmaz. Örtü oranlarını saklamak bu kaybı görmeni sağlar."
+  },
   "bigIdea": "Bir hücreye tek etiket vermek kısmi örtüyü kaybettirir. Eşikteki tercih, sınıflanmış alanı bir hücre kadar sıçratabilir.",
   "story": [
     "Yan yana dört kare hücrenin her biri 10 × 10 m. Islak alan soldan sağa uzanan, 10 m yüksekliğinde düzgün bir şerit. Şerit sağa doğru ilerledikçe hücre içindeki gerçek su payı değişiyor. Hücreyi en az yarısı ıslaksa bütünüyle su olarak etiketliyoruz.",

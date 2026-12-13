@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
+  "predict": "Gezegen bütünüyle yıldızın önündeyken ölçülen parlaklık yüzde kaç azalır?",
+  "transfer": {
+    "prompt": "İki yıldızın ışığı da bir gezegen geçerken yüzde bir azalıyor. İkinci yıldızın yarıçapı ilkinin iki katıysa gezegenlerin boyları hakkında ne söyleyebilirsin?",
+    "answer": "Yıldızların yüzeyini eşit parlaklıkta düşün ve geçiş sırasında gezegenlerin bütünüyle yıldız diskinin önünde kaldığını varsay. Örtülen alan yüzde birse yarıçap oranı bu sayının karekökü, yani onda birdir. Demek ki ikinci gezegenin çapı ilkinin iki katıdır."
+  },
   slug: "otegezegenler-ve-yasanabilir-bolge",
   title: "Ötegezegenler: Geçiş, Hız ve Yaşanabilir Bölge",
   field: "Yer ve Uzay",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
   hook:
     "1995'te Michel Mayor ve Didier Queloz, 51 Pegasi'de birkaç günlük periyotla onlarca m/s'lik radyal hız salınımı ölçtü; bu, ilk güvenilir sıcak Jüpiter kanıtıydı ve 2019 Nobel Fizik Ödülü'nde anıldı. Kepler ile TESS ise Dünya boyutundaki geçişleri onlarca ppm'de arıyor. Sayfadaki δ, K ve T<sub>eq</sub> laboratuvarları her iki yöntemin ölçeğini rakamlarla gösterir.",
   bigIdea:
-    "Ötegezegenleri bulmanın iki ana sütunu geçiş fotometrisi (opak disk kapanma oranı <strong>δ = (R<sub>p</sub>/R<sub>★</sub>)²</strong>) ve radyal hız (yıldızın salınım genliği <strong>K ∝ M<sub>p</sub> sin i</strong>) yöntemleridir; yörünge mesafesi ile yıldız parlaklığı gezegenin <strong>denge sıcaklığını</strong> belirleyerek yaşanabilir kuşağın kabataslak sınırlarını çizer.",
+    "Bir gezegen yıldızının önünden geçerken ışığın ne kadar azaldığına bakarak gezegenin yıldıza göre boyutunu kestirebilirsin. Yıldızın bize yaklaşıp uzaklaşması ise gezegenin kütlesine ilişkin ipucu verir. Gezegenin aldığı ışık, yüzeyinde sıvı su bulunup bulunamayacağına dair ilk tahmini yapmaya yardım eder.",
   story: [
     "On dokuzuncu yüzyılın sonunda astronomlar Güneş çevresindeki gezegenlerin yörünge mekaniğini neredeyse tamamlamış, ancak yıldızların etrafında dönen başka dünyalar olup olmadığını yalnızca spekülasyonla tartışıyordu. İlk somut arayışlardan biri, yıldızın radyal hızındaki periyodik değişimi ölçmekti: gezegen yıldızı hafifçe çektiğinden ortak kütle merkezi etrafında yıldız da küçük bir yörünge yapar ve bu hareket Doppler kayması olarak spektrum çizgilerine yansır. 1950'lerde Otto Struve, bir gezegen diskini yıldızın önünden geçerken ışık akısının azalacağını öngördü; fakat o dönemdeki detektörler Dünya büyüklüğündeki geçişleri görmek için yeterince hassas değildi. Radyal hız yöntemi de önce yıldızın kendi granülasyonu ve aktivitesinin ürettiği gürültüyle savaşmak zorundaydı.",
         "1995 Ekim'inde Cenevre'deki Haute-Provence Gözlemevi'nde Michel Mayor ve Didier Queloz, 51 Pegasi adlı G-tipi bir yıldızda birkaç günlük periyotla tekrarlayan bir radyal hız salınımı ölçtü; bağımsız grupların takibiyle bu sinyal, Güneş'e benzeyen bir yıldızın çok yakınında sıcak bir Jüpiter sınıfı gezegenin varlığına bağlandı. Keşif, 'sıcak Jüpiter' adı verilen ve klasik oluşum beklentilerini sarsan yeni bir sınıfı açtı. 2019 Nobel Fizik Ödülü üçlü olarak kozmolojik arka plan çalışmalarıyla tanınan James Peebles ile 51 Pegasi b radyal hız keşfinde öne çıkan Mayor ve Queloz'a verildi; ödül özeti Dünya dışı gezegen keşfinin modern astronomideki yerini de anlatır.",

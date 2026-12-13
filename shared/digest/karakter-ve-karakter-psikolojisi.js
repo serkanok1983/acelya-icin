@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   "slug": "karakter-ve-karakter-psikolojisi",
+  "predict": "Anahtarın son konumu Defne’nin sözüyle davranışı arasında nasıl bir ilişki düşündürecek?",
+  "transfer": {
+    "prompt": "Bir anlatıcı “Mektubu çoktan unuttum” dedikten sonra zarfın köşesindeki mürekkep lekesini anlatıyor. Bu ayrıntı anlatıcı hakkındaki yorumunu nasıl değiştirir?",
+    "answer": "Lekenin bellekteki canlılığıyla unutma iddiası arasında bir gerilim var. Anlatıcı mektubun etkisini kendinden bile gizlemeye çalışıyor olabilir. Başka sahnelerde de böyle çelişkiler arayarak yorumunu sınayabilirsin."
+  },
   "title": "Karakter ve Karakter Psikolojisi",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",

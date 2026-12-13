@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["cokyuzlu-euler-bagintisi"] = {
   "minutes": 25,
   "tagline": "Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?",
   "hook": "Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?",
+  "predict": "Köşe sayısından ayrıt sayısını çıkarıp yüz sayısını ekleyince ne kalır?",
+  "transfer": {
+    "prompt": "Bir küpün yüzlerinden birini köşegen boyunca iki üçgene ayırıp köşegeni yeni bir kenar saydın. Euler bağıntısında hangi sayılar değişir?",
+    "answer": "Küpün sekiz köşesi yerinde kalır. Kenar sayısı 12’den 13’e, yüz sayısı altıdan yediye çıkar. Eklenen kenarla eklenen yüz birbirini dengelediğinden 8 − 13 + 7 yine 2 eder."
+  },
   "bigIdea": "Taban n kenarlıysa iki tabanda toplam 2n köşe ve 2n kenar vardır. Karşılıklı köşeleri bağlayan n kenar daha eklenir. Yan yüzlerin sayısı n, tabanların sayısı ikidir. Böylece V − E + F = 2n − 3n + n + 2 olur.",
   "story": [
     "Kâğıttan bir prizmanın iki eş tabanı ve bu tabanları bağlayan yan yüzleri var. Taban çokgeninin kenar sayısını değiştirince modele yeni köşeler, kenarlar ve yüzler ekleniyor. Üç sayıyı ayrı renklerle işaretleyip sayımın hangi birleşimi koruduğunu bul.",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ekonomik-siparis-miktari"] = {
   "minutes": 25,
   "tagline": "Daha seyrek sipariş vermek sipariş giderini düşürürken toplam gideri neden artırabilir?",
   "hook": "Daha seyrek sipariş vermek sipariş giderini düşürürken toplam gideri neden artırabilir?",
+  "predict": "Bir yılda kaç teslimat yapılacak ve ortalama stok kaç birim olacak?",
+  "transfer": {
+    "prompt": "Bir kitapçıda her siparişin sabit işlem gideri dört katına çıktı. Yıllık talep ve kitap başına stokta tutma gideri değişmediyse en ekonomik sipariş miktarı da dört katına çıkar mı?",
+    "answer": "En ekonomik parti büyüklüğü sipariş başına giderin kareköküyle orantılıdır. Bu yüzden bir seferde alınacak kitap sayısı iki katına çıkar. Daha büyük partiler sipariş sayısını azaltırken rafta bekleyen ortalama kitap sayısını artırır."
+  },
   "bigIdea": "Parti Q ise yıldaki sipariş sayısı D/Q, ortalama çevrim stoku Q/2 olur. Bir gider Q arttıkça azalır, öteki doğrusal olarak artar. Toplam giderin en küçük olduğu noktada bu modelde iki bileşen eşitlenir.",
   "story": [
     "Bir kırtasiye yılda 1.200 dosya kullanıyor. Her siparişin işlem bedeli 12 birim, bir dosyayı bir yıl stokta tutmanın bedeli 2 birimdir. Talep sabit hızda gerçekleşiyor ve yeni parti, stok bittiği anda bir defada teslim alınıyor.",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pompajli-depolamada-enerji"] = {
+  "predict": "Suyu alt hazneye bıraktığında depolanmış enerjinin kaç kilovatsaatini elektrik olarak alırsın?",
+  "transfer": {
+    "prompt": "Üstteki gölete iki kat su sığdırıp iki gölet arasındaki yükseklik farkını yarıya indirsen depolanan enerjiyi artırır mısın?",
+    "answer": "Suyun yoğunluğu aynı kaldığında kütle iki katına çıkar. Yerçekimsel enerji kütleyle yükseklik farkının çarpımına bağlı olduğundan iki değişiklik birbirini dengeler. Aynı verimle elektrik üretirsen elde edeceğin enerji de aynı kalır."
+  },
   "slug": "pompajli-depolamada-enerji",
   "title": "İki Hazne Arasında Depolanan Enerji",
   "field": "Mühendislik",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
+  "predict": "Gündüz şebekeye kaç kilovatsaat verilir, gece şebekeden ne kadar alınır?",
+  "transfer": {
+    "prompt": "Bir atölyenin çatısı sabah 3, öğleden sonra 7 kWh üretiyor. Tüketim sırasıyla 6 ve 4 kWh. Depolama yoksa sabahki işlerden 2 kWh’lik kısmı öğleden sonraya almak ne kazandırır?",
+    "answer": "Başta güneşten sabah 3, öğleden sonra 4 kWh kullanırsın. İşleri kaydırınca sabah yine 3, öğleden sonra 6 kWh kullanabilirsin. Bu iki zaman diliminde ihtiyaçla üretimin örtüştüğünü varsayarsan şebekeden aldığın enerji 3’ten 1 kWh’e iner."
+  },
   "slug": "yerinde-elektrik-kullanimi",
   "title": "Güneş Elektriğini Yerinde Kullanmak",
   "field": "Mühendislik",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["sehir-uzaklik-metrikleri"] = {
   "minutes": 25,
   "tagline": "Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.",
   "hook": "Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.",
+  "predict": "Çapraz adıma izin verirsen hedefe en az kaç adımda ulaşırsın?",
+  "transfer": {
+    "prompt": "Kareli bir kentte iki kafe var. Biri bulunduğun yerin 5 sokak doğusunda, öteki 3 sokak doğu ve 3 sokak kuzeyinde. Kuş uçuşu en yakın kafe, sokakları izlediğinde de en yakın mı?",
+    "answer": "Sokak aralıkları eşitse ikinci kafeye kuş uçuşu uzaklık yaklaşık 4,24 birimdir. Yatay ve düşey sokakları izlemen gerektiğindeyse aynı yol 6 birime çıkar. İlk kafeye doğrudan 5 birimde yürüyebildiğin için tercih sırası değişir."
+  },
   "bigIdea": "Manhattan uzaklığı bileşen büyüklüklerinin toplamı, Öklid uzaklığı kareler toplamının karekökü, Çebişev uzaklığı bileşen büyüklüklerinin en büyüğüdür. Sonuncuda çapraz adımın maliyeti yatay adımla aynıdır.",
   "story": [
     "Düzlemde başlangıcı (0, 0), hedefi (x, 3) işaretle. Bir kurye yalnız dik sokaklardan yürüyebiliyor, bir kuş doğrudan uçuyor, bir oyun taşı ise bir adımda iki koordinatı birden birer birim değiştirebiliyor. Her model kendi yol maliyetini sayıyor.",

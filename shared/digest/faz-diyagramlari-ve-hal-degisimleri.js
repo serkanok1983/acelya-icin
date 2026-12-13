@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["faz-diyagramlari-ve-hal-degisimleri"] = {
   slug: "faz-diyagramlari-ve-hal-degisimleri",
+  predict: "Sarı sınır ilerledikçe geride kalan taneciklerin hareket alanı nasıl değişir?",
+  transfer: {
+    prompt: "İki bardakta da 0 °C’de saf su ve buz var. Aynı hızla ısıtıldıklarında birinin sıcaklığı neden daha uzun süre 0 °C’de kalabilir?",
+    answer: "Bardaklardan birinde daha çok buz bulunabilir. Normal basınçta, karışım dengedeyken gelen ısı buzun erimesine gider. Eriyecek buz kütlesi arttıkça bu sıcaklıkta geçen süre de uzar."
+  },
   title: "Faz Diyagramları: Gizli Isıdan Üçlü Noktaya",
   field: "Kimya",
   level: "Lise–Lisans",

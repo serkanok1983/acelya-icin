@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kalp-dolasim"] = {
   slug: "kalp-dolasim",
+  predict: "Basınç atımı sırasında duvar ne kadar genişler, giriş azalınca nasıl hareket eder?",
+  transfer: {
+    prompt: "Aralıklı su veren bir pompanın çıkışına esnek bir hazne bağlıyorsun. Pompa iki itiş arasında dururken borunun ucundan su nasıl akabiliyor?",
+    answer: "İtiş sırasında hazne genişleyip suyun bir bölümünü depolar. Ardından esnek duvarlar geri çekilir ve suyu ileri iter. Dolaşım modelinde aort da bu yolla kalp atımları arasındaki akışın sürmesine katkıda bulunur."
+  },
   title: "Kalp ve Dolaşım: Pompa, Esnek Depo ve Oksijen",
   field: "Biyoloji",
   level: "Lise–Lisans",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["kalp-dolasim"] = {
   tagline:
     "Kasılırken sertleşen bir odacık, her atımın bir kısmını depolayan esnek bir aort ve oksijeni basınca göre bırakan bir molekül. Basınç–hacim döngüsünü, windkessel'i ve Fick ilkesini ölç.",
   hook:
-    "Dakikada 70 kez atan bir kalpte aort kapağı her döngünün üçte birinden azında açıktır: sayfadaki modelde 0.857 saniyenin yalnız 0.248 saniyesinde. Kalan 0.6 saniye boyunca karıncık aorta tek damla kan vermez, ama kan kılcallara akmayı sürdürür. Kalp sustuğu o uzun aralıkta kanı ileri iten nedir?",
+    "Kalbin sol karıncığı her atımda bir süre kanı aorta pompalar. Sonra aort kapağı kapanır. Bu sırada damarın ilerisine kan akışı nasıl sürebilir? Bir atım boyunca damarın ortasına bak. Duvarın en fazla genişlediği anla eski çapına yaklaştığı anı karşılaştır.",
   bigIdea:
-    "Dolaşım üç fiziksel parçanın uyumudur: kasılırken sertleşip gevşerken yumuşayan bir odacık (<strong>zamanla değişen elastans</strong>), atımları depolayıp sürekli akışa çeviren esnek bir aort (<em>τ = RC</em>'li bir <strong>windkessel</strong>) ve oksijeni kısmi basınca göre bağlayıp bırakan <strong>hemoglobin</strong>; üçü de ölçülebilir yasalara uyar: Frank–Starling, Ohm ve Fick.",
+    "Kalp kan pompalarken aortun esnek duvarı gerilir ve damar daha fazla kan alır. Karıncıktan gelen akış kesildiğinde duvar yeniden daralırken kanın ileri doğru akmasına katkıda bulunur. Bu <strong>esnek geri dönüş</strong>, kalbin aralıklı pompalamasına rağmen akışın iki atım arasında sürmesini sağlar.",
   story: [
     "On dört yüzyıl boyunca hekimler Galenos'un öğrettiğine inandı: kan karaciğerde besinden yapılır, toplardamarlarla organlara dağılır ve orada tüketilir. İngiliz hekim William Harvey bu fikri 1628'de Frankfurt'ta yayımlanan <em>De Motu Cordis</em>'te (Kalbin ve Kanın Hareketi Üzerine) bir çarpma işlemiyle yıktı. Sol karıncığın dolunca yaklaşık iki ons kan aldığını, her atımda bunun belki yalnız sekizde birini aorta attığını ve kalbin yarım saatte binden fazla attığını varsaydı. Sayıları bilerek küçük tutmuştu; yine de çarpım bütün vücuttaki kandan fazlaydı. Bu kadar kanı ne yenen besin karşılayabilirdi ne de toplardamarlar alabilirdi: kan tükenmiyor, dönüyor olmalıydı. Kanıtı bir kütle dengesiydi; iki buçuk yüzyıl sonra Fick aynı mantığı oksijene uygulayacaktı. Harvey'nin göremediği tek halka, atardamarı toplardamara bağlayan yoldu: kılcalları, onun ölümünden üç yıl sonra Marcello Malpighi kurbağa akciğerinde mikroskopla gördü ve 1661'de yayımladı.",
     "Kalbin bir pompa olduğu anlaşılınca soru değişti: bu pompa, ne kadar kan geleceğini kimse söylemeden çıkışını nasıl ayarlıyor? Alman fizyolog Otto Frank 1895'te yalıtılmış kurbağa karıncığını farklı hacimlere doldurdu ve kasılmalarını basınç–hacim düzleminde çizdi: daha çok dolan karıncık daha yüksek basınç geliştiriyordu. Londra'da Ernest Starling, köpekte kalbi ve akciğerleri vücut dolaşımı yerine dolumu ve direnci ayarlanabilen yapay bir devreye bağladı ve aynı sonuca bütün bir memeli kalbi için vardı. 1915'te Cambridge'deki Linacre Dersi'nde (basımı 1918) bunu 'kalbin yasası' diye özetledi: dinlenimden kasılmaya geçerken açığa çıkan mekanik enerji, kas liflerinin uzunluğuna bağlıdır. Yasa ikisinin adını taşır, ama bilim tarihçileri ilişkinin ilk kaydını daha eskiye götürür: 1869'dan itibaren Leipzig'de, Carl Ludwig'in enstitüsünde kurbağa kalbiyle çalışan Joseph Coats ile Henry Bowditch'in ölçümlerine. Starling ise yasasını kasılmanın moleküler düzeneğini bilmeden yazmıştı: kayan filament kuramı 1954'te, kalp kasında sarkomer düzeyindeki ilk açıklama 1960'larda geldi.",

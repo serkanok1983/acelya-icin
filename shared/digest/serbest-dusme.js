@@ -8,6 +8,11 @@ window.ACELYA_DIGEST["serbest-dusme"] = {
   tagline:
     "Stroboskop izlerinden Galileo'nun tek sayılarını ve g'yi ölç; havada limit hızın kütleye nasıl bağlandığını gör; Ay'daki tüy ile çekici ve yuvarlanan bilyenin 5/7 çarpanını sına.",
   hook: "Bir çekiçle bir tüyü aynı anda bırak: tüy salınarak geride kalır. 2 Ağustos 1971'de Ay'da bir astronot aynı ikiliyi bıraktı ve ikisi toprağa aynı anda değdi. Düşmenin gerçek hâli hangisi ve hava işin içine girince kütle neden birden önem kazanır?",
+  predict: "Bilye dördüncü aralıkta ilk aralıkta aldığı yolun kaç katını alır?",
+  transfer: {
+    prompt: "Havasız bir ortamda aynı yükseklikten bir bilyeyi serbest bırakırken diğerini yatay fırlatıyorsun. Zemin düz ve yerçekimi sabit. Daha uzun yol alan bilye yere daha geç mi varır?",
+    answer: "İki bilyenin de ilk düşey hızı sıfırdır ve ikisi de aynı düşey ivmeyle hareket eder. Yatay hız yalnızca ikinci bilyenin nereye düşeceğini değiştirir. Bu nedenle ikisi de zemine aynı anda ulaşır."
+  },
   bigIdea:
     "Havasız ortamda her cisim kütlesinden bağımsız olarak aynı <em>g</em> ivmesiyle düşer, çünkü ağırlık kütleyle tam orantılıdır; hava ise hızın karesiyle büyüyen bir fren ekler ve hızı, frenin ağırlığa eşitlendiği bir <strong>limit hızla</strong> sınırlar.",
   story: [

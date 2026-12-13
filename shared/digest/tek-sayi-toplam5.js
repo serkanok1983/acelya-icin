@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tek-sayi-toplam5"] = {
   slug: "tek-sayi-toplam5",
+  predict: "Beşinci satırda daha çok hücre varken toplam alanı dördüncü satırı geçecek mi?",
+  transfer: {
+    prompt: "Bir ışık gösterisinde ardışık parlamaların enerjileri 1, 3/2, 5/4, 7/8 diye sürüyor. Tek sayı her adımda iki artarken payda ikiye katlanıyor. İlk dört parlama toplam enerjinin dörtte üçünü aşıyor mu?",
+    answer: "İlk dört terimin toplamı 37/8’dir. Tek sayıları ağırlıklandıran seride oranı 1/2 aldığında sonsuz toplam 6 çıkar. Dörtte üçü 36/8 olduğundan ilk dört parlama eşiği 1/8 kadar aşar."
+  },
   title: "Tek Sayılar: Sonsuza Kalan Pay",
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
   tagline: "Tek sayıları geometrik ağırlıklarla topla. Sonlu hesabın kalanını ölç, gereken ilk terim sayısını bul; olasılık, ortalamaya katkı ve koşullu ortalamayı ayır.",
   hook: "1 + 3 + 5 + … durmadan büyür. Ama 1 + 3/2 + 5/4 + 7/8 + … toplamı 6'ya yaklaşır. Sonsuz sayıda pozitif terim nasıl sonlu bir toplam verir ve hesabı nerede durdurabilirsin?",
-  bigIdea: "Bir sonsuz seriyi kullanmak, yalnız bir toplam formülü bulmak değil; kesilen kuyruğu ve kullanılan ağırlıkların anlamını da belirlemektir.",
+  bigIdea: "Bir serinin ilk birkaç terimini topladığında geriye ne kadar kaldığını nasıl anlarsın? Tek sayıların giderek küçülen ağırlıklarla çarpıldığı bu örnekte hem kısmi toplamı hem de hesaba katmadığın terimlerin toplamını bulabilirsin.",
   story: [
     "İlk sekiz tek sayı 64 eder; kare katmanlarında bunun nedenini görebilirsin. Şimdi ikinci sayıyı yarıya, üçüncüyü dörtte bire, dördüncüyü sekizde bire indir. Artık birim hücreleri saymıyorsun: her tek sayıya farklı bir ağırlık veriyorsun. Sekiz terim 64 yerine 5,8515625 eder. Yeni toplamın davranışını eski kare formülüyle açıklayamazsın.",
     "Leonhard Euler, 1735 tarihli ve 1740’ta yayımlanan <em>De summis serierum reciprocarum</em> çalışmasının başında daha önce yaklaşık değerlerle yetinmek zorunda kaldığını anlatır. Sonra 1 + 1/4 + 1/9 + … toplamını tam olarak π²/6 ile ilişkilendirir. Buradaki geometrik ağırlıklı tek sayı serisi başka bir örnektir; onun r = 1/2 toplamı 6’dır. İkisinde de yaklaşık sayı ile toplamın matematiksel ifadesini ayırmak gerekir: bir hesap doğru bir tahmin verebilir, ama eşitliğin gerekçesi ayrıca kurulmalıdır.",

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["atmosfer-ve-hava"] = {
     "Havanın kütlesinin yarısı ilk 5,5 km'dedir, yükselen hava her kilometrede yaklaşık 10 derece soğur ve rüzgâr alçak basınca doğru değil, izobarlara paralel eser. Hepsi birkaç denklemden çıkar.",
   hook:
     "Rüzgâr neden yüksek basınçtan alçağa dosdoğru esmez de alçak basıncın çevresinde döner? Dağın bir yamacında yağmur yağarken öbür yamacında neden kuru ve sıcak bir rüzgâr eser? Ve Everest'in üçte ikisine bile varmadan havanın tam yarısı nasıl geride kalır?",
+  predict: "Paket bir kilometre yükseldiğinde sıcaklığı kaç derece olur, hacmi nasıl değişir?",
+  transfer: {
+    prompt: "Sabah bir parkın çimleri ıslak, yanındaki taş yol kuru. Gece yağmur yağmadıysa bu farkı hangi iki sıcaklığı karşılaştırarak araştırırsın?",
+    answer: "Her yüzeyin sıcaklığını hemen üzerindeki havanın çiğ noktasıyla karşılaştır. Çimler gece daha çok soğuyup çiğ noktasının altına inerken taşlar daha sıcak kalmış olabilir. Böylece aynı parkta su buharı yalnız çimlerde yoğuşabilir."
+  },
   bigIdea:
     "Hava durumu, ağırlığını taşıyan, genleşirken soğuyan, doyunca gizli ısı bırakan ve dönen bir gezegenin üstünde akan bir gazın fiziğidir: <strong>hidrostatik denge</strong>, <strong>adyabatik soğuma</strong> ve <strong>Coriolis</strong> üçlüsü bulutların nerede doğacağını ve rüzgârın nereye eseceğini söyler.",
   story: [

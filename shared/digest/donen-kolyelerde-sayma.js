@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
   "minutes": 25,
   "tagline": "Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?",
   "hook": "Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?",
+  "predict": "Dönüş sonunda dört boncuğun kaç farklı boyaması kendisiyle çakışacak?",
+  "transfer": {
+    "prompt": "Altı boncuklu bir bileziğin iki boncuğu mavi, dördü beyaz. Bileziği döndürebiliyor ama ters çeviremiyorsun. Kaç farklı desen yapabilirsin?",
+    "answer": "Mavi boncuklardan birini başlangıç kabul et ve ötekine en kısa yoldan kaç adımda ulaştığını say. Maviler bitişik, aralarında bir beyaz olacak biçimde ya da tam karşılıklı durabilir. Dönüşler bu üç aralığı birbirine dönüştüremez."
+  },
   "bigIdea": "Her r adımlık dönüşte kendi üstüne gelen etiketli dizileri say. Dönüş konumları OBEB(n, r) gruba ayırır; aynı gruptaki boncukların rengi eşit olmalıdır. Böylece o dönüş için 2 üzeri OBEB(n, r) diziliş sabit kalır. Sayıların ortalaması farklı kolye sayısıdır.",
   "story": [
     "Bir tasarımcı iki renkte boncuk seçiyor. Her n boncuklu diziyi masada döndürebiliyor. Döndürülerek çakışan çizimler aynı kolyeyi gösteriyor. Kolyeyi ters çevirmeyi bu deneyde ayrı bir işlem sayıyoruz. Sürgü boncuk sayısını belirliyor.",

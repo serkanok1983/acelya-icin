@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["statik"] = {
   slug: "statik",
+  predict: "Yük durduğunda toplam kuvvetin ne kadarını sağ mesnet karşılar?",
+  transfer: {
+    prompt: "Ortadan asılı hafif bir çubuğun solunda merkeze 30 santimetre uzaklıkta bir boncuk var. Sağda aynı boncuktan iki tane yan yana asarsan dengeyi nerede bulursun?",
+    answer: "İki boncuğun ortak ağırlık merkezini askının 15 santimetre sağına getir. Ağırlık iki katına çıktığı için kol uzunluğunu yarıya indirmek aynı büyüklükte bir moment üretir. Zıt yöndeki momentler birbirini dengeler."
+  },
   title: "Statik: Denge Neyin Cevabıdır?",
   field: "Mühendislik",
   level: "Lise–Lisans",

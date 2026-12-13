@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["darcy-yuku-ve-egim"] = {
   "minutes": 25,
   "tagline": "İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir? Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır.",
   "hook": "İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir? Yüz metre aralıklı iki gözlem noktasındaki hidrolik yük farkını değiştir.",
+  "predict": "Düzey farkı on metreye vardığında su hangi yöne, hangi debiyle akar?",
+  "transfer": {
+    "prompt": "Bir kum tabakasında aynı iki uç arasındaki hidrolik yük farkını iki katına çıkarıyorsun. Aynı zamanda akışa açık kesit alanını yarıya indiriyorsun. Debi değişir mi?",
+    "answer": "Yol uzunluğu değişmediğinden hidrolik eğim iki katına çıkar. Darcy yasasında eğimle kesit alanı çarpıldığı için iki değişim birbirini dengeler. İletkenlik sabit kaldığı sürece aynı sürede aynı hacimde su geçer."
+  },
   "bigIdea": "Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır. Aynı yük farkı daha uzun bir yolda daha küçük eğim oluşturur.",
   "story": [
     "Yüz metre aralıklı iki gözlem noktasındaki hidrolik yük farkını değiştir. Akışa dik kesit 10 m², iki zemin için hidrolik iletkenlik sırasıyla 1 ve 4 m/gün. Kesit boyunca tamamen suya doygun bir katman düşün. İletkenliği yüksek bir tabakada yük farkı sıfırken akış olur mu?",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turev"] = {
+  "predict": "Fotoğraflar birbirine yaklaştıkça kesenin eğimi hangi hıza yaklaşacak?",
+  "transfer": {
+    "prompt": "Düz bir rayda sabit süratle ilerleyen bir oyuncak, işaretli noktadan geçiyor. İşarete olan uzaklığını zamana karşı çizersen geçiş anında grafiğin eğimi nedir?",
+    "answer": "Yaklaşırken uzaklık saniye başına sürat kadar azalır, uzaklaşırken aynı miktarda artar. Soldan ve sağdan gelen eğimler ters işaretlidir. Uzaklık grafiği kesintisiz olsa da köşenin bulunduğu anda tek bir türevi yoktur."
+  },
   slug: "turev",
   title: "Türev: Anlık Değişimi Yakalamak",
   field: "Matematik",

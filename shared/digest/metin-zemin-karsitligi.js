@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["metin-zemin-karsitligi"] = {
+  "predict": "Gri 118 ve gri 119’dan hangileri seçtiğin metin için eşiği geçecek?",
+  "transfer": {
+    "prompt": "Bir afişte yazının bağıl ışıklılığı 0,15, zeminin 0,75. İki rengi yer değiştirirsen karşıtlık oranı 4,5 eşiğini aşar mı?",
+    "answer": "Açık rengin düzeltilmiş değeri 0,80, koyu renginki 0,20 olur. Bunların oranı her iki yerleşimde de 4’tür. Renkleri değiştirmeden yalnızca yazıyla zeminin yerini değiştirmek eşiği karşılamaya yetmez."
+  },
   "slug": "metin-zemin-karsitligi",
   "title": "Beyaz Zeminde Gri Metnin Karşıtlığı",
   "field": "Bilgisayar Bilimi",

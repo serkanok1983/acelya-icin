@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["golde-suyun-kalis-suresi"] = {
   "slug": "golde-suyun-kalis-suresi",
+  "predict": "Süre dolduğunda iki gölde ilk suyun yaklaşık ne kadarı kalır?",
+  "transfer": {
+    "prompt": "İyice karışan bir süs havuzuna her gün temiz su geliyor ve aynı hacimde su çıkıyor. Bir haftada havuzdaki eski suyun yarısı kalmışsa, aynı koşullarda iki haftanın sonunda ne kadarı kalır?",
+    "answer": "İkinci hafta çıkışta hem eski hem yeni su vardır. Başlangıçtaki suyun ilk haftadan kalan yarısı bir kez daha yarıya iner. Böylece iki hafta sonunda ilk suyun dörtte biri havuzdadır."
+  },
   "title": "Gölde Suyun Kalış Süresi",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

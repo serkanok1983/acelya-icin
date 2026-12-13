@@ -144,8 +144,7 @@ async function checkMobileLaunch(browser) {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.route("https://fonts.googleapis.com/**", route => {
-      if (route.request().frame().url() === start) { pendingFonts.push(route); return; }
-      return route.fulfill({ contentType: "text/css", body: "" });
+      pendingFonts.push(route);
     });
     await page.addInitScript(start => {
       if (location.href !== start) return;
@@ -167,9 +166,13 @@ async function checkMobileLaunch(browser) {
     assert.equal(await page.locator(".menu-shell").evaluate(el => getComputedStyle(el).animationName), "none");
     await page.getByRole("searchbox").fill("Nüsha Farkları");
     const slug = "nusha-farklari-ve-elestirel-aygit";
+    const fontCount = pendingFonts.length;
     await page.locator('#menuBody a[href="' + slug + '.html"]').tap();
     await page.getByRole("heading", { name: "Nüsha Farkları ve Eleştirel Aygıt", level: 1 }).waitFor();
     assert.equal(new URL(page.url()).pathname, new URL(url(slug + ".html")).pathname);
+    await page.locator(".lesson-opening acelya-sahne[data-ready=true]").waitFor();
+    await page.locator("#deney-yeni-ornek textarea").waitFor();
+    assert.ok(pendingFonts.length > fontCount, "Ders yazı tipi beklerken animasyon ve yeni soru açılmalı");
     assert.deepEqual(errors, [], "Mobil girişte ve ders açılırken JavaScript hatası");
     console.log("390×844 dokunmatik açılış · yazı tipi beklerken ve 2B tuval kapalıyken 500 ders, arama ve derse geçiş PASS.");
   } finally {

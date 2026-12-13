@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["bilgisayar-sistemleri-ve-mimarisi"] = {
     "Bir komut bitlerle başlar, saat çevrimleriyle biter. İkiye tümleyen ve kayan nokta, beş aşamalı boru hattı, önbellek ve Amdahl yasası: dört deneyde sayfanın saydığını kuramın söylediğiyle karşılaştır.",
   hook:
     "5 GHz’lik işlemcide bir saat çevrimi 0,2 nanosaniye sürer. Bir komut birkaç çevrim isteyebilir. Aynı programı çalıştıran iki işlemciden birinin saati %50 daha hızlıysa programın süresi de aynı oranda kısalır mı?",
+  predict: "Son komut sonucunu kaçıncı çevrimde yazar, ilk komut o sırada nerede olur?",
+  transfer: {
+    prompt: "Bir görüntüyü satır satır saklayan program, pikselleri önce satırlar boyunca, sonra sütunlar boyunca tarıyor. Aynı sayıda piksel okunduğu hâlde ilk tarama neden daha kısa sürebilir?",
+    answer: "Önbelleğe çoğu zaman tek bir pikselle birlikte bellekteki komşuları da gelir. Satır boyunca ilerlerken sıradaki piksel hazır bulunabilir. Sütun boyunca atlayınca getirilen komşuların bir kısmı kullanılmadan önbellekten çıkabilir."
+  },
   bigIdea:
     "Bir bilgisayar, komutları da veri gibi bellekte saklayan ve onları <strong>getir–çöz–çalıştır</strong> döngüsüyle işleyen bir makinedir; hızını saatin tik sayısı tek başına değil, kaç komut gerektiği, her komutun kaç çevrim tuttuğu ve belleğin ne kadar beklettiği birlikte belirler.",
   story: [

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["asal-rsa"] = {
     "İki asalı çarpmak bir an sürer, çarpımdan asalları geri bulmak yıllar. Eratosthenes'in eleğinden Riemann'ın sorusuna, 561'in hilesinden RSA anahtarına uzanan yol bu asimetride saklı.",
   hook:
     "1940'ta G. H. Hardy, sayılar teorisi ile görelilikte henüz kimsenin savaşa yarar bir kullanım bulmadığını ve uzun yıllar bulunmasının pek olası görünmediğini yazdı. Bugün telefonundaki güvenli bağlantıların bir kısmı, iki büyük asalın çarpımını geri bölmenin ne kadar zor olduğuna yaslanıyor. İki asalı çarpmak bir an sürerken, çarpımı yeniden asallarına ayırmak neden evrenin yaşından uzun sürebilir?",
+  predict: "Elek durduğunda 25 işaretlenmiş olacak mı, hangi adım belirleyici?",
+  transfer: {
+    prompt: "Bir öğrenci 121’in asal olup olmadığını sınarken 2, 3, 5 ve 7’ye bölünmediğini görüp duruyor. Hangi sınır ayrıntısını atladı?",
+    answer: "121’in karekökü 11’dir ve tam sınırdaki bu asal da denenmelidir. 121 = 11 × 11 olduğundan iki çarpan da kareköke eşittir. Karekökten küçük bölenleri denemek tam karelerde yetersiz kalabilir."
+  },
   bigIdea:
     "Asallar tam sayıların <strong>atomlarıdır</strong>: tek tek düzensiz, toplu hâlde 1/ln x yoğunluğuyla şaşırtıcı ölçüde düzenli dağılırlar; RSA bu dünyanın bir asimetrisine yaslanır: büyük bir asal bulmak ve iki asalı çarpmak kolaydır, çarpımı yeniden asallarına ayırmak ise bildiğimiz kadarıyla çok zordur.",
   story: [

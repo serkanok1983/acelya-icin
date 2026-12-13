@@ -1,5 +1,6 @@
 // Deneyden kişisel deftere ve şekil üzerindeki dört farklı okumaya gerçek tarayıcıyla git.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -13,15 +14,32 @@ const browser = await chromium.launch();
 try {
   for (const width of [360, 1280]) {
     const context = await browser.newContext({ viewport: { width, height: 820 }, reducedMotion: "reduce", serviceWorkers: "block" });
+    let drawingReady;
     if (index < 0) await context.route("**/*", async route => {
       const url = new URL(route.request().url());
       const file = resolve(root, decodeURIComponent(url.pathname.slice(base.pathname.length)));
       if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !file.startsWith(root + sep)) return route.abort();
-      try { await route.fulfill({ path: file }); } catch { await route.fulfill({ status: 404, body: "" }); }
+      if (file.endsWith("/shared/visual/cevre-kent.js")) await drawingReady;
+      await route.fulfill(existsSync(file) ? { path: file } : { status: 404, body: "" });
     });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", err => errors.push(err.message));
+    // Ortak kabuk ve ders verisinden sonra gelen yavaş bir çizim paketi.
+    if (index < 0) {
+      let release;
+      drawingReady = new Promise(resolve => { release = resolve; });
+      await page.goto(href("panel-duzleminde-isik-acisi.html"), { waitUntil: "commit" });
+      try {
+        await page.waitForFunction(() => Boolean(window.AcelyaHistoryView));
+        assert.equal(await page.locator(".lesson-opening").count(), 0);
+      } finally { release(); }
+      await page.waitForLoadState("load");
+      await page.locator(".lesson-opening #gorsel-anlatim").waitFor();
+      await page.getByRole("button", { name: "Ders akışı" }).click();
+      await page.getByRole("link", { name: "Animasyon", exact: true }).click();
+      assert.equal(new URL(page.url()).hash, "#gorsel-anlatim");
+    }
     await page.goto(href("veri-ve-ornekleme.html#defter-laboratuvar"));
     const card = page.locator(".digest-exp").first();
     const evidence = card.locator(".digest-evidence");
@@ -58,6 +76,28 @@ try {
     await book.locator("#" + id + " .digest-prediction summary").press("Enter");
     assert.equal(await book.locator("#" + id + " textarea").inputValue(), revised);
 
+    const example = page.locator("#deney-yeni-ornek");
+    const exampleInput = example.getByRole("textbox");
+    const saveExample = example.getByRole("button", { name: "Kaydet ve karşılaştır" });
+    await page.getByRole("button", { name: "Ders akışı" }).click();
+    await page.getByRole("link", { name: "Yeni örnek", exact: true }).click();
+    await exampleInput.fill("   ");
+    await saveExample.click();
+    assert.equal(await exampleInput.evaluate(el => el.validity.valid), false);
+    await exampleInput.fill(first);
+    await saveExample.click();
+    await example.getByText(first, { exact: true }).waitFor();
+    await exampleInput.fill(revised);
+    await saveExample.click();
+    const reason = await example.locator("details p").innerText();
+    await example.getByRole("link", { name: "Defterimde aç" }).click();
+    const savedExample = page.locator("#veri-ve-ornekleme-deney-yeni-ornek[open]");
+    for (const text of [first, revised, reason]) await savedExample.getByText(text, { exact: true }).waitFor();
+    await savedExample.getByRole("link", { name: "Örneğe dön" }).click();
+    await example.waitFor();
+    assert.equal(await exampleInput.inputValue(), revised);
+    assert.equal(await example.evaluate(el => el === document.activeElement), true);
+
     for (const [slug, value, text] of [
       ["veri-ve-ornekleme", "50", "23,0 dakika"], ["sarkac", "0.5", "1,419 s"],
       ["sinemada-kurgu-ve-zaman", "kutu", "Boş kutunun nedeni"], ["ritim-olcu-ve-poliritmi", "6", "1,50 saniye"],
@@ -78,6 +118,12 @@ try {
       await worked.getByRole("button", { name: "Çözümü başa al" }).press("Enter");
       assert.ok(await worked.locator(".digest-result").isHidden());
     }
+    await page.goto(href("snake.html#deney-yeni-ornek"));
+    await exampleInput.fill("AB");
+    await exampleInput.press("End");
+    await exampleInput.press("ArrowLeft");
+    await exampleInput.press("Space");
+    assert.equal(await exampleInput.inputValue(), "A B", "Oyun kısayolları yazmayı engellemez");
     await page.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("kapalı"); } }));
     await page.goto(href("siir-cozumleme.html#defter-laboratuvar"));
     const poem = page.locator(".digest-exp").first();
@@ -87,6 +133,10 @@ try {
     await poem.getByText(/Tarayıcı kayda izin vermedi/).waitFor();
     await poem.locator("blockquote").getByText("Sözcük dize sonunda bekliyor.", { exact: true }).waitFor();
     assert.ok(await poem.locator(".digest-note-link").isHidden());
+    await exampleInput.fill(first);
+    await saveExample.click();
+    await example.getByText(/Tarayıcı kayda izin vermedi/).waitFor();
+    assert.ok(await example.locator(".digest-note-link").isHidden());
     assert.deepEqual(errors, []);
     console.log(width + " px · kayıt, eski tahmin, düzenleme, geri dönüş, kapalı depolama, dört etkileşimli şekil ve çözüm adımları PASS");
     await context.close();

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["maxwell-denklemleri-ve-alanlar"] = {
+  "predict": "Süre dolduğunda levhalar arasındaki alan tam ölçeğin ne kadarına ulaşır?",
+  "transfer": {
+    "prompt": "İçinde tek bir noktasal yük olan hayalî bir küreyi, yük içeride kalacak biçimde uzatıp yumurta şekline getiriyorsun. Yüzeyden geçen net elektrik akısı değişir mi?",
+    "answer": "Yüzeyin bazı kısımları yüke yaklaşır, bazıları uzaklaşır. Her parçanın akıya katkısı değişebilir. Gauss yasasına göre kapalı yüzeyin sardığı toplam yük aynı kaldığından katkıların toplamı korunur."
+  },
   slug: "maxwell-denklemleri-ve-alanlar",
   title: "Maxwell Denklemleri: Akı, Dolaşım ve Işık",
   field: "Fizik",

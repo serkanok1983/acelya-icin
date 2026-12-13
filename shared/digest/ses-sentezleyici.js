@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
   minutes: 35,
   tagline: "Frekans notayı, zarf zaman içindeki kazancı, filtre frekansların paylaşımını belirler. Çizdiğin eğriyi gerçek ses işlemesiyle karşılaştır.",
   hook: "Bir notayı yükselmesi bitmeden bırakırsan ne olur: önce tam güce ulaşıp sonra mı söner, yoksa bulunduğu düzeyden mi geri döner? Aynı 440 Hz sinüs, yalnız başlangıcı değiştirilerek ne kadar farklı duyulabilir?",
+  predict: "Ses yükselirken art arda gelen dalgaların aralığı ve yüksekliği nasıl değişir?",
+  transfer: {
+    prompt: "Aynı notayı iki kez çalıyorsun. İlkinde ses tepeye 5 milisaniyede, ikincisinde yarım saniyede ulaşıyor. Frekans ve tepe düzeyi aynıysa dinleyici başlangıçları nasıl ayırt eder?",
+    answer: "İlk ses bir vuruş gibi hızla belirir, ikinci ses ise yavaş yavaş yükselir. Ses zarfının yükselme süresini değiştirmek notanın perdesini korurken bir çalgının nasıl çalındığına ilişkin farklı ipuçları verir."
+  },
   bigIdea: "Bir sesi kurmak, dalga üretmek kadar o dalganın hangi frekanslarını, ne zaman ve ne ölçüde geçireceğini belirlemektir.",
   story: [
     "Bob Moog, 1964–1970 arasında R. A. Moog şirketinde erken modüler sentezleyiciler geliştirdi. Bu sistemlerin düşüncesi sesi işlevlere ayırmaktı: bir bölüm dalga üretir, bir bölüm süzer, bir bölüm kazancı yönetir. Moogseum'un <em>Patching Sound</em> sergisi bu yaklaşımı osilatör, yükselteç, iki zarf üreteci, alçak geçiren filtre ve karıştırıcıyla deneyletir. Serginin arkasında 1968'de üretilmiş gerçek bir Moog sistemi bulunur.",

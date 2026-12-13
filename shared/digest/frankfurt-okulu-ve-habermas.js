@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
   "slug": "frankfurt-okulu-ve-habermas",
+  "predict": "Duyurunun ulaştığı çevreleri düşününce her sırada kaç dolu koltuk bekliyorsun?",
+  "transfer": {
+    "prompt": "Bir müzik uygulaması yüzlerce liste sunuyor. İlk on parçanın sekizi bütün listelerde aynı. Seçeneklerin çeşitliliğini araştırmak için hangi sayıları karşılaştırırsın?",
+    "answer": "Liste sayısının yanında kaç farklı parçanın öne çıktığını ve hangi parçaların tekrarlandığını sayarım. Böylece farklı adlar altında aynı içeriğin dolaşıp dolaşmadığını görebilirim. Dinleyicinin bu tekrarı nasıl yaşadığını anlamak için ayrıca ona sormak gerekir."
+  },
   "title": "Frankfurt Okulu ve Habermas",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

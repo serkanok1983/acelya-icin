@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yaya-gecidinde-dolambac"] = {
+  "predict": "Karşı kapıya ulaştığında iki kaldırımda toplam kaç metre yürümüş olursun?",
+  "transfer": {
+    "prompt": "Sokağın karşısındaki durak, kapının hizasından 40 metre sağda. Geçit kapının tam karşısındayken yürüdüğün yolu, geçidi 15 metre sağa kaydırarak kısaltabilir misin?",
+    "answer": "İlk düzende karşıya geçtikten sonra 40 metre yürürsün. Yeni düzende önce 15 metre, karşıya geçince 25 metre yürürsün. Geçit iki noktanın hizaları arasında kaldığı ve yol genişliği değişmediği sürece toplam yol aynı kalır."
+  },
   "slug": "yaya-gecidinde-dolambac",
   "title": "Yaya Geçidinin Konumu ve Dolambaç",
   "field": "Toplum ve Ekonomi",

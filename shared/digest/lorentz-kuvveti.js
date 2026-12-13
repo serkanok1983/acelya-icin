@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorentz-kuvveti"] = {
+  "predict": "Sağa doğru yola çıkan parçacığın izi ilk anda hangi yöne kıvrılır?",
+  "transfer": {
+    "prompt": "Kütleleri ve süratleri aynı, yükleri eşit büyüklükte ve zıt işaretli iki parçacık düzgün bir manyetik alana aynı yönde dik giriyor. İzlerinden hangisi daha sıkı kıvrılır?",
+    "answer": "İzlerin yarıçapları eşittir, çünkü yarıçapı belirleyen bağıntıda yükün mutlak değeri yer alır. Yükün işareti kuvvetin yönünü ters çevirir. Bu yüzden izler giriş doğrultusunun iki yanına doğru kıvrılır."
+  },
   slug: "lorentz-kuvveti",
   title: "Lorentz Kuvveti: Hıza Aldırmayan Saat",
   field: "Fizik",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["lorentz-kuvveti"] = {
   tagline:
     "Manyetik alan yüklü bir parçacığın süratini değiştiremez, yalnızca yolunu büker. Bu tek kural siklotronu, kütle spektrometresini, kutup ışıklarını ve füzyon plazmasını aynı denklemde buluşturur.",
   hook:
-    "Bir protonu 0.1 teslalık bir manyetik alana saniyede bin kilometre hızla fırlat: yarıçapı 10.4 santimetre olan bir çember çizer ve her turu yaklaşık 656 nanosaniyede tamamlar. İki kat hızlı fırlat: çember iki katına çıkar ama tur süresi kıpırdamaz. 1929'da bir kütüphane akşamında bu inatçı saatin işe yarayacağını gören genç bir fizikçi, ondan zamanının en güçlü hızlandırıcılarını çıkardı.",
+    "Bir proton 0,1 teslalık düzgün bir manyetik alana dik olarak saniyede bin kilometre hızla giriyor. Yarıçapı yaklaşık 10,4 santimetre olan bir çemberi 656 nanosaniyede tamamlıyor. Sürati iki katına çıkardığında çemberin yarıçapı da iki katına çıkıyor. Peki bir tur ne kadar sürer?",
   bigIdea:
-    "Manyetik kuvvet <em>F = q·v×B</em> her an hıza dik olduğu için iş yapmaz ve parçacığın hızının büyüklüğünü değil yalnızca yönünü değiştirir; düzgün bir alanda bunun sonucu, tur süresi hızdan bağımsız bir çemberdir: <em>T = 2πm/(|q|B)</em>.",
+    "Manyetik kuvvet <em>F = q·v×B</em> hıza dik olduğundan parçacığın sürati değişmez. Düzgün manyetik alana dik giren yüklü parçacık, başka bir kuvvet yoksa çember çizer. Klasik modelde tur süresi <em>T = 2πm/(|q|B)</em> olur. Alan boyunca da hareket varsa iz bir sarmala dönüşür.",
   story: [
     "Hareket eden bir yükün hangi kuvveti hissettiğini bulmak sanıldığından zor çıktı. 1881'de 24 yaşındaki J. J. Thomson, Maxwell'in denklemlerinden yola çıkarak manyetik alanda ilerleyen yüklü bir cisme etkiyen kuvveti türetti; vektörel biçimi doğru bulduğu hâlde birkaç hesap hatası ve yerdeğiştirme akımını eksik ele alması yüzünden sonucu yarıya indirdi: F = (q/2)·v×B. Hatayı 1885 ve 1889'da, kendi kendini yetiştirmiş İngiliz fizikçi Oliver Heaviside düzeltti. Hollandalı Hendrik Antoon Lorentz ise 1892–1895 arasında yayımladığı kuramda maddenin içinde küçük yüklü parçacıklar bulunduğunu varsaydı ve her birine etkiyen elektrik ve manyetik kuvveti tek bir yasada birleştirdi: <strong>F = q(E + v×B)</strong>. Varsayım cesurdu, çünkü o yıllarda böyle bir parçacığı henüz kimse görmemişti. Lorentz, manyetik alanda tayf çizgilerinin yarılmasını bu kuramla açıkladığı için 1902 Nobel Fizik Ödülü'nü, yarılmayı gözleyen Pieter Zeeman ile paylaştı.",
     "Parçacığı 1897'de, yarım çarpanı yazan adamın ta kendisi buldu. Thomson, katot ışınlarının elektrik alandaki sapmasını manyetik alandaki sapmasıyla karşılaştırarak kütle/yük oranlarını ölçtü: oran, hidrojen iyonununkinden bin kattan daha küçüktü ve ışın hangi katottan, hangi gazdan çıkarsa çıksın aynıydı. Atomdan küçük ilk parçacık, <strong>elektron</strong>, Lorentz kuvvetinin terazisinde tartılmıştı; Thomson 1906 Nobel Fizik Ödülü'nü aldı. 1912'de asistanı Francis Aston ile neon iyonlarını elektrik ve manyetik alandan geçirdiklerinde fotoğraf plakasında bir değil iki iz belirdi: kütle 20 ve 22'ye karşılık gelen. Kararlı bir elementin izotoplarına dair ilk kanıt buydu; ikinci izin gerçekten başka bir neon olduğunu Aston'un 1919'da kurduğu kütle spektrografı kesinleştirdi. Aston 1922 Nobel Kimya Ödülü'nü aldı ve geliştirdiği aletlerle zamanla 212 doğal izotop tanımladı. Sayfadaki spektrometre ise Arthur Dempster'in 1918'de Chicago'da kurduğu, iyonlara yarım çember çizdiren düzeneğin idealleştirilmiş hâlidir. Dempster 1935'te doğal uranyumun yalnızca binde 7'sini oluşturan uranyum-235'i kendi tasarladığı bir spektrometreyle buldu.",

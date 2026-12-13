@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
     "Bobinde akım gerilimin gerisinde kalır, kondansatörde önüne geçer; doğru frekansta bu iki etki birbirini siler. Aynı zamanlama radyoyu istasyona ayarlar, 10 voltluk bir kaynaktan da 300 voltun üstünde gerilim çıkarır.",
   hook:
     "Tepe değeri 10 volt olan bir kaynağa 1 ohmluk bir direnç, 10 milihenrilik bir bobin ve 10 mikrofaradlık bir kondansatörü seri bağla, frekansı 503 hertze getir: saniyenin onda biri içinde kondansatörün uçlarındaki gerilim ±316 volta tırmanır, kaynağınkinin otuz katından fazlasına. Devrede transformatör de yok, ikinci bir kaynak da. Bu gerilim nereden geliyor?",
+  predict: "Gerilim ilk tepesine geldiğinde akımın izi dalganın neresinde olur?",
+  transfer: {
+    prompt: "Aynı dirençte bir gerilim saniyede 50, diğeri 100 tam salınım yapıyor. İkisinin de etkin değeri 6 V. Aynı sürede hangisi daha çok ısı açığa çıkarır?",
+    answer: "Direncin sabit kaldığı ideal modelde açığa çıkan ısılar eşittir. Ortalama güç, etkin gerilimin karesinin dirence bölümüdür. Salınımların sıklaşması tek başına bu değeri değiştirmez."
+  },
   bigIdea:
     "Alternatif akımda direncin gerilimi akımla aynı anda, bobininki akımdan çeyrek periyot önce, kondansatörünki çeyrek periyot sonra tepe yapar; bu zamanlamalar tek bir karmaşık sayıda, empedansta toplanır, <em>Z = R + j(ωL − 1/(ωC))</em>, ve iki tepkinliğin birbirini sildiği frekansta devre yalnızca direnci görür.",
   story: [

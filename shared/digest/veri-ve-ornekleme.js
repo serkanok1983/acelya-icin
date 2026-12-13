@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
+  "predict": "On ölçümün ortalaması gölün genel ortalamasından hangi yönde ve ne kadar sapar?",
+  "transfer": {
+    "prompt": "Bir okul kantininde öğle yemeği memnuniyetini ölçmek için her gün aynı saatte sıradaki ilk 100 öğrenciye soruyorsun. Bir ay sonunda bütün öğrencilerin görüşünü öğrenmiş olur musun?",
+    "answer": "Kantine hiç gelmeyenler ve geç gelenler yanıtlarda görünmeyebilir. Aynı öğrencilerden her gün yanıt almak da yeni kişilere ulaşmakla aynı bilgiyi sağlamaz. Okul listesinden rastgele seçim yapıp kantini kullanmayanlara da nedenini sorabilirsin."
+  },
   slug: "veri-ve-ornekleme",
   title: "Veri ve Örnekleme: Betimsel İstatistik",
   field: "Matematik",

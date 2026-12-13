@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["regresyon-ve-korelasyon"] = {
     "Bir nokta bulutundan geçen en iyi doğru iki satırlık bir denklemle bulunur. Zor olan, o doğrunun ne zaman yalan söylediğini anlamaktır: artıklar, tek bir uzak nokta ve gizli bir ortak neden.",
   hook:
     "On iki noktalık bir bulutun eğimi 0,52. Buluta tek bir nokta ekliyorsun ve eğim 0,04'e düşüyor. Aynı noktayı aynı x'te yukarı, doğrunun üstüne taşıyınca eğim yine 0,52 oluyor. Bir nokta bir doğruyu nasıl bu kadar kolay devirebilir ve bunu sayıyla nasıl yakalarız?",
+  predict: "Doğru son konumuna gelirken en sağdaki artık karesinin alanı nasıl değişir?",
+  transfer: {
+    prompt: "Bir sensörün tepkisini ölçüyorsun. Giriş değerleri −2, −1, 0, 1, 2 iken cihaz sırasıyla 4, 1, 0, 1, 4 gösteriyor. Doğrusal korelasyon sıfırsa ölçümler ilişkisiz midir?",
+    answer: "Eşit büyüklükteki pozitif ve negatif girişler aynı çıktıyı verdiğinden doğrusal eğilimler birbirini götürür. Yine de her çıktı girişin karesidir. Noktaları çizdiğinde parabolü ve yatay bir doğrunun nerelerde yanıldığını görebilirsin."
+  },
   bigIdea:
     "En küçük kareler doğrusu, dikey artıkların kareleri toplamını en küçük yapan tek doğrudur ve <strong>normal denklemlerle</strong> kesin olarak bulunur. Ama doğrunun ne anlattığına <em>artıklar</em>, <em>kaldıraç</em> ve verinin arkasındaki <em>nedensel yapı</em> karar verir; R² ya da r tek başına karar veremez.",
   story: [

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
+  "predict": "İki grubun devam oranları arasında kaç yüzde puan fark bekliyorsun?",
+  "transfer": {
+    "prompt": "İki öğrenci aynı süre piyano çalıştı. Birinin hedefi sevdiği parçayı çalmak, diğerininki sınavdan yüksek not almak. Çalışma süresine bakarak motivasyonlarını ne ölçüde karşılaştırabilirsin?",
+    "answer": "Süre, o gün gözlenen davranışın bir yönünü gösterir. Çalışmayı ne kadar kendi seçimleri olarak gördüklerini sorabilir, sınav geçtikten sonra hangi parçaları çalmayı sürdürdüklerini izleyebilirsin. Bu bilgiler süreye farklı anlamlar kazandırabilir."
+  },
   "slug": "motivasyon-ve-duygu-kuramlari",
   "title": "Motivasyon ve Duygu Kuramları",
   "field": "Zihin ve Davranış",

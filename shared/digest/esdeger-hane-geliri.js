@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["esdeger-hane-geliri"] = {
   "slug": "esdeger-hane-geliri",
+  "predict": "Yeni gelenler toplam tüketim birimini ne kadar artıracak?",
+  "transfer": {
+    "prompt": "Tek yetişkinli bir hanenin aylık geliri 2.000 birim. Aynı geliri paylaşan bir yetişkin ve bir küçük çocuğun eşdeğer geliri bunun yarısı mı olur?",
+    "answer": "Bu ölçekte küçük çocuk haneye 0,3 tüketim birimi ekler. 2.000’i 1,3’e böldüğünde yaklaşık 1.538 birim bulursun. Ölçek, konut gibi kimi giderlerin birlikte karşılanabildiği varsayımını hesaba katar."
+  },
   "title": "Hane Büyüklüğü ve Eşdeğer Gelir",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

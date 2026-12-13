@@ -1,5 +1,4 @@
 /* Açelya — ortak uzay teması */
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
 
 :root {
   --bg-deep: #06080f;
@@ -114,18 +113,59 @@ body.app-page .app-content {
 .app-route p { flex-basis: 100%; margin: 0; color: var(--text-muted); }
 .app-route > a { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 
-.app-lesson-nav {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
-  margin-block: 0.65rem 1rem; padding: 4px 8px;
-  border-block: 1px solid var(--border); background: var(--bg-card);
+body.app-page .app-topbar .app-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font: 600 .9rem var(--font);
+  margin: 0;
+  padding: 0 10px;
+  width: auto;
+  min-height: 40px;
+  color: var(--text);
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
 }
-body.app-page > .app-lesson-nav { max-width: 900px; margin-inline: auto; }
-.app-lesson-nav a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  padding-inline: 8px; border-radius: 6px; font-size: 0.86rem; font-weight: 600;
+.app-outline::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
-body.app-page .app-lesson-nav a { color: var(--text); }
-.app-lesson-nav a:hover { background: var(--bg-input); }
+.app-outline[aria-expanded="true"]::after { transform: rotate(225deg); }
+body.app-page .app-topbar .app-lesson-nav {
+  box-sizing: border-box;
+  position: absolute;
+  inset: calc(100% + 6px) max(10px, env(safe-area-inset-right, 0px)) auto auto;
+  width: min(280px, 93vw);
+  max-height: calc(96dvh - var(--topbar-h));
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-hover);
+  border-radius: 14px;
+  padding: 8px;
+  margin: 0;
+  box-shadow: 0 14px 50px #050d212e;
+}
+body.app-page .app-lesson-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 6px;
+  font: 500 .96rem var(--font);
+  color: var(--text);
+  text-decoration: none;
+}
+body.app-page .app-lesson-nav a:hover,
+body.app-page .app-lesson-nav a:focus-visible { background: var(--bg-card); }
+body.app-page .app-lesson-nav a:last-child { border-top: 1px solid var(--border); }
+.app-topbar-actions { align-items: center; }
 .app-workshop-target { scroll-margin-top: calc(var(--topbar-h) + 12px); }
 
 #starCanvas.app-stars {
@@ -227,7 +267,6 @@ body.app-page .app-lesson-nav a { color: var(--text); }
   white-space: nowrap;
 }
 
-.app-scene-link { display: inline-flex; align-items: center; padding-inline: 5px; min-height: 44px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
 
 .app-topbar-actions {
   display: flex;

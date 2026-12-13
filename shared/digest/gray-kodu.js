@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gray-kodu"] = {
   "slug": "gray-kodu",
+  "predict": "İki konum arasında geçerken her sayaçta kaç basamak değişecek?",
+  "transfer": {
+    "prompt": "Dairesel bir kadranda sekiz konumu üç bitlik yansıtılmış Gray koduyla etiketliyorsun. Son konumdan ilkine dönerken tek bit değişme kuralı bozulur mu?",
+    "answer": "Son konumun ikili sayısı 111’dir. Bunu bir bit sağa kaymış biçimi 011 ile XOR işlemine sokunca Gray etiketi 100 olur. İlk etiket 000 olduğundan geçişte yalnızca soldaki bit değişir."
+  },
   "title": "Gray Kodunda Komşu Sayaç Durumları",
   "field": "Matematik",
   "level": "Lise–Lisans",

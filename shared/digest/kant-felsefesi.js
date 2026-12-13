@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kant-felsefesi"] = {
   "slug": "kant-felsefesi",
+  "predict": "İade sözü verildiğinde kitabın sahibi kitabı komşusuna teslim edecek mi?",
+  "transfer": {
+    "prompt": "Bir evin önce çatısına sonra kapısına bakıyorsun. Bir de çatıdan düşen yaprağı izlediğini düşün. Kant’a göre bu iki sıradan hangisini tersine çevirebilirsin?",
+    "answer": "Kapıdan başlayıp çatıya bakabilirsin, ev yine aynı evdir. Yaprağın düşüşünde ise aşağıdaki konum yukarıdakini izler. Bir olayı kavrarken algılarını, olayın kendi sırasını belirleyen bir kurala göre bağlarsın."
+  },
   "title": "Kant: Deneyimin Koşulları ve Ödev",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",

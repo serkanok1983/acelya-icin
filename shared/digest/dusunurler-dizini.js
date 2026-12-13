@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
   "minutes": 20,
   "tagline": "Felsefe tarihi, iktisat, sosyal bilimler ve siyaset kuramında düşünürleri ad, kavram veya dönemle ara. İlgili dersin savına doğrudan git.",
   "hook": "İbn Sînâ’yı başka bir kitapta Avicenna adıyla görebilirsin. Bir metni bulmak ve ona yönelen düşünceyi anlamak için iki adı aynı iz üzerinden aramayı dene.",
+  "predict": "İlk top diğerine dokunurken ikinci top çoktan hareket etmiş olacak mı?",
+  "transfer": {
+    "prompt": "Bir dizinde iki düşünürün de “özgürlük” başlığında yer aldığını gördün. Aynı şeyi savunup savunmadıklarını anlamak için metinlerden hangi iki cümleyi ararsın?",
+    "answer": "Her metinden önce özgürlüğün hangi koşulda mümkün olduğunu söyleyen bir cümle seç. Ardından yazarın o koşulu niçin gerekli gördüğünü açıklayan cümleyi bul. Ortak bir başlığın altında birbirleriyle çatışan gerekçeler çıkabilir."
+  },
   "bigIdea": "Dizin bir sorudan ilgili savı bulmaya yardım eder. Bir düşünürü anlamak için metin, gerekçe ve ona yönelen itiraz ayrı ayrı okunabilir.",
   "story": [
     "Bir düşünür farklı alfabe ve yayın geleneklerinde başka adlarla yer alabilir. Dizin yaygın adları aynı kişide toplar. Locke örneğinde bilgi ve siyasi rıza farklı derslerde ele alınır. Adı aradığında iki bağlantıyı da görürsün. Bir kavram yazdığında karta o kavramın işlendiği ders bağlantısı kalır.",

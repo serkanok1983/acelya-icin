@@ -65,6 +65,52 @@ function localServer() {
   });
 }
 
+function inspectFlow(host) {
+  const problems = [];
+  const check = (ok, message) => { if (!ok) problems.push(message); };
+  const section = document.querySelector(".lesson-opening");
+  const example = document.getElementById("deney-yeni-ornek");
+  const menu = document.getElementById("ders-akisi");
+  check(section?.contains(host), "Animasyon ders girişinde değil");
+  check(document.querySelectorAll("h1").length === 1 && document.querySelector("h1")?.checkVisibility(), "Tek görünür ders başlığı");
+  check(document.documentElement.scrollWidth <= innerWidth + 2, "Sayfa yatay taşıyor");
+  check(menu?.hidden, "Akış menüsü açılışta kapalı olmalı");
+  check(menu?.querySelector('a[href="#gorsel-anlatim"]'), "Animasyon bağlantısı eksik");
+  check(menu?.querySelector('a[href="#deney-yeni-ornek"]'), "Örneğe doğrudan bağlantı");
+  for (const a of menu?.querySelectorAll('a[href^="#"]') || []) {
+    check(document.getElementById(a.hash.slice(1)), "Eksik bölüm " + a.hash);
+  }
+  const content = window.ACELYA_DIGEST[document.body.dataset.page].transfer;
+  const field = example?.querySelector("textarea");
+  check(field?.labels[0]?.textContent === content?.prompt, "Örnek sorusu doğru yanıt alanına bağlı");
+  if (field) {
+    const answer = example.querySelector("details");
+    check(!answer.open, "Gerekçe seçimden önce kapalı olmalı");
+    field.value = "Benim yorumum <deneme>";
+    example.querySelector("form").requestSubmit();
+    check(answer.open && answer.querySelector("p").textContent === content.answer &&
+      answer.querySelector("blockquote").textContent === field.value, "Yanıt ve gerekçe birlikte açılmadı");
+    check(!answer.querySelector("a").hidden, "Defter bağlantısı eksik");
+  } else problems.push("Yeni örnek eksik");
+  for (const tabs of document.querySelectorAll('[role="tablist"]')) {
+    const guide = tabs.closest(".lesson-steps");
+    if (!guide) { problems.push("Adım denetimi eksik"); continue; }
+    const active = () => tabs.querySelector('[aria-selected="true"]');
+    const previous = active();
+    const count = guide.querySelector(".step-count");
+    count.click();
+    check(count.getAttribute("aria-expanded") === "true", "Adım listesi açılmadı");
+    count.click();
+    const arrows = guide.querySelectorAll(":scope > button:not(.step-count)");
+    const index = arrows[1].disabled ? 0 : 1;
+    arrows[index].click();
+    check(active() && active() !== previous, "Sonraki veya önceki adım seçilemedi");
+    arrows[1 - index].click();
+    check(active() === previous, "İlk adıma dönülemedi");
+  }
+  return problems;
+}
+
 // Göstergenin gerçek çözünürlüğündeki tüm RGBA piksellerini karşılaştır.
 // Küçülterek örneklemek, tek piksel kalınlığındaki kılavuz çizgilerini atlayabilir.
 function inspectLesson(host) {
@@ -84,6 +130,17 @@ function inspectLesson(host) {
   if (panel) {
     panel.querySelector("summary").click();
     require(panel.open, "Sonuç karşılaştırması açılmadı");
+    const both = panel.querySelector(".compare-time input");
+    const original = rail.value;
+    for (const value of [25, 75, 100]) {
+      both.value = String(value);
+      both.dispatchEvent(new Event("input"));
+      const frames = [...panel.querySelectorAll("canvas")];
+      require(frames.length === options.length && frames.every((el, i) =>
+        el.width > 0 && el.getAttribute("aria-label").includes(options[i].parentElement.textContent.trim())),
+        "Eşzamanlı gösterimde koşul veya kare eksik");
+      require(rail.value === original, "Karşılaştırma ana animasyonun zamanını değiştirdi");
+    }
     const rows = [...panel.querySelectorAll("dl > div")];
     require(rows.length === options.length && rows.every((row, i) =>
       row.querySelector("dt").textContent === options[i].parentElement.textContent &&
@@ -202,6 +259,7 @@ function inspectLesson(host) {
     const reflection = name + " için son karede gördüğüm ayrıntı <" + (i + 1) + ">.";
     require(input.value === "" && review.hidden, name + " · diğer koşulun tahmini göründü");
     require(input.labels[0]?.textContent.includes(name), name + " · girişin etiketi seçili koşulu belirtmeli");
+    require(input.labels[0]?.textContent.includes(window.ACELYA_DIGEST[slug].predict), name + " · derse özgü tahmin sorusu eksik");
     input.value = answer;
     input.dispatchEvent(new Event("input", { bubbles: true }));
     submit.click();
@@ -649,14 +707,14 @@ try {
   await checkPlaybackRates(browser, sampleUrl);
   await checkForecastNotebook(browser, sampleUrl);
   async function worker() {
-    // İki genişlik farklı gerçek tarayıcı bağlamlarında çalışır. Ortak bağlam
-    // her derste yeni bir gezinme yaparken yerel yazıtiplerini önbellekte tutar.
-    const sessions = new Map();
+    // Yüzlerce çizim ve deneme kaydı aynı tarayıcıda birikmesin.
+    // Bir dersin bütün adımları ve kayıt kontrolleri tek oturumda kalır.
+    let page, layout, visits = 0;
     try {
       while (index < queue.length) {
         const { slug, profile, sample } = queue[index++];
-        let page = sessions.get(profile.name);
-        if (!page) {
+        if (!page || layout !== profile.name || visits >= 50) {
+          await page?.context().close();
           const context = await browser.newContext({
             viewport: { width: profile.width, height: profile.height },
             isMobile: profile.mobile,
@@ -666,9 +724,11 @@ try {
             serviceWorkers: "block",
           });
           page = await context.newPage();
-          sessions.set(profile.name, page);
+          layout = profile.name;
+          visits = 0;
           page.setDefaultTimeout(10000);
         }
+        visits++;
         const errors = [];
         const onError = (e) => errors.push(e.message);
         page.on("pageerror", onError);
@@ -706,7 +766,10 @@ try {
               label: slug,
             });
           }
+          await page.locator(".lesson-opening").waitFor();
+          const flow = await host.evaluate(inspectFlow);
           const audit = await host.evaluate(inspectLesson);
+          assert.deepEqual(flow, []);
           assert.deepEqual(audit.problems, []);
           if (sample) await checkPlayerControls(page, host);
           assert.deepEqual(errors, [], "Ders sayfasında tarayıcı hatası: " + errors.join(" / "));
@@ -722,7 +785,7 @@ try {
         }
       }
     } finally {
-      await Promise.all([...sessions.values()].map((p) => p.context().close()));
+      await page?.context().close();
     }
   }
   await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, () => worker()));

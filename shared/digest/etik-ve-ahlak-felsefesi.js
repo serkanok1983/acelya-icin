@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["etik-ve-ahlak-felsefesi"] = {
   slug: "etik-ve-ahlak-felsefesi",
+  predict: "Kaybeden otuz kişinin toplam kaybı kazanan elli kişinin kazancını aşacak mı?",
+  transfer: {
+    prompt: "Bir arkadaşın için ayırdığın son konser biletini, onu çok daha fazla isteyen birine vermen isteniyor. Hangi iki ahlaki soru seni farklı kararlara götürebilir?",
+    answer: "Biletin kime daha çok mutluluk vereceğini sorarsan sonuçları karşılaştırırsın. Verdiğin sözü hangi gerekçeyle bozabileceğini sorarsan sözün doğurduğu yükümlülüğü tartarsın. İlk sorunun yanıtı seni ikinci kişiye, diğeri ise arkadaşına yöneltebilir."
+  },
   title: "Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem",
   field: "Felsefe ve Mantık",
   level: "Lise–Lisans",
@@ -8,9 +13,8 @@ window.ACELYA_DIGEST["etik-ve-ahlak-felsefesi"] = {
   tagline:
     "Belediye planı, kapıdaki katil ve tramvay makası aynı sayfada: toplam fayda, evrensellik sınavı ve altın orta yan yana; hangi kuramın kazandığını ilan etmiyor, sen kaydırıcı ve vakalarla görüyorsun.",
   hook:
-    "Dört aşı planından hangisi en yüksek toplam faydayı verir — azına çok veren mi, çoğunu hafif ezen mi? Kapıda silahlı birine doğruyu söylemek ile yalan söylemek arasında Kant’ın evrensellik sınavı takılır. Makasta evet, köprüde hayır diyenlerin çoğu aynı beş kurtuluşu farklı ahlak diliyle okur. Aristoteles ortayı, Kant azimi, utilitarist tabloyu aynı soruya yanıt arar: ne yapmalıyım?",
-  bigIdea:
-    "Normatif etik, doğru eylemi <strong>sonuçları</strong>, <strong>kurallara ve niyete</strong> ya da <strong>karaktere</strong> göre tanımlayan rekabet eden ailelere ayrılır. Hiçbir aile tek başına bütün vakaları çözmez; hibrit kuramlar ve metaetik tartışmalar açık soruları açık bırakır.",
+    "Bir belediye kararı elli kişinin işini kolaylaştırırken otuz kişinin yükünü artırıyor. Kazançları ve kayıpları aynı birimle ölçebildiğini düşün. Toplamı bilmek kararı adil bulman için yeter mi?",
+  bigIdea: "Bir eylemi değerlendirirken sonucuna, verdiğin söze ya da nasıl biri olmak istediğine bakabilirsin. <strong>Sonuç, ödev ve erdem</strong> aynı olayda farklı ayrıntılara dikkatini çeker. Sayılar kimin ne kazandığını anlatır. Hangi ölçüte neden öncelik vereceğini sen gerekçelendirirsin.",
   story: [
     "Antik Yunan’da etik önce “nasıl iyi yaşanır?” sorusuydu. Aristoteles’in <em>Nikomakhos’a Etik</em>’inde erdem (aretê) alışkanlıkla kazanılan bir ortadır; cesaret korkaklık ile pervasızlık arasında, cömertlik cimrilik ile savurganlık arasında kalır. Eudaimonia — çoğu çeviride mutluluk ya da iyi yaşam — erdemli faaliyette gerçekleşir; kurallar listesi değil, karakter eğitimi ön plandadır. Bu çizgi Hristiyan ahlak felsefesi ve Orta Çağ skolastiğiyle birleşince, ödev ve ilahi buyruk vurgusu güçlendi; ama erdem dili Aristoteles’ten modern karakter etiğine kadar sürekli yeniden okundu.",
     "Aydınlanma ve modern dönemde hesap değişti. İngiliz utilitarizminin standart hikâyesinde Jeremy Bentham (1789) ve John Stuart Mill (1863) eylemin ahlaki değerini etkilenenlerin refahıyla ölçer; Mill bazı hazları ve özgürlüğü kaba toplamın üstüne çıkarır. Kant’ın <em>Ahlak Metafiziğinin Temellendirilmesi</em> (1785) ise ters yöne gider: eylemin değeri niyet ve evrensellenebilir azimle ölçülür; insanı yalnız araç olarak kullanma yasağı ödev etiğinin özeti sayılır. İki okul birbirini doğrudan hedef aldı; günümüzde sonuççuluk (consequentialism), ödev etiği (deontology) ve erdem etiği yan yana ders kitaplarında durur, ama hangisinin üstün olduğu felsefi olarak hâlâ tartışmalıdır.",

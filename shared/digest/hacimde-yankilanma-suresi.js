@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hacimde-yankilanma-suresi"] = {
   "slug": "hacimde-yankilanma-suresi",
+  "predict": "Duvarlardan dönen izler hangi salonda daha geç söner, sürelerin oranı ne olur?",
+  "transfer": {
+    "prompt": "Bir prova salonu, bütün boyutları iki katına çıkarılarak yeniden yapılacak. Aynı yüzey malzemeleri kullanılırsa yankılanma süresi de aynı kalır mı?",
+    "answer": "Hacim sekiz katına, kaplanan yüzey alanı dört katına çıkar. Her yüzeyin soğurma katsayısı korunursa toplam eşdeğer soğurma alanı da dört katına çıkar. Sabine modelinde yankılanma süresi böylece iki katına ulaşır."
+  },
   "title": "Bir Odanın Yankılanma Süresi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["basit-makineler"] = {
   minutes: 30,
   tagline: "Bir yükü daha küçük kuvvetle kaldırmak için neyi artırırsın? Palanga, eğik düzlem, çark–mil ve vidada yol, tork ve enerji hesabını aynı ilkeyle birleştir.",
   hook: "100 kg'lık bir yükü yaklaşık 13 N teğet kuvvetle kaldıran bir vida düşün. Bu sayı bir enerji mucizesi değil: elin metrelerce giderken yük yalnız milimetrelerce ilerler. Küçülen kuvvetin bedelini nerede ödediğini dört mekanizmada bul.",
+  predict: "Serbest uç durduğunda yük kaç birim yükselmiş olacak?",
+  transfer: {
+    prompt: "Bir sahne perdesini ideal bir makaralı düzenekle 2 metre kaldırmak için 6 metre ip çekiyorsun. İpi tutan kişi perde ağırlığının ne kadarını hisseder?",
+    answer: "Perde sabit hızla yükselirken giriş işi, perdenin kazandığı potansiyel enerjiye eşittir. İp üç kat uzun bir yol aldığına göre gereken çekme kuvveti perde ağırlığının üçte biridir."
+  },
   bigIdea: "Bir basit makine, hareketin geometrisini değiştirerek kuvvet ile yolu değiş tokuş eder; kayıplar varsa giriş işi, yükün kazandığı enerjiden büyüktür.",
   story: [
     "Roma dönemi mimarı Vitruvius, <em>Mimarlık Üzerine</em> adlı eserinin X. kitabının ikinci bölümünde yapı taşlarını yükselten düzenekleri anlatır: üst ve alt bloklardan geçirilen ip, bir mile sarılır; kol çevrildikçe taş yükselir. Üçüncü bölümde doğrusal ve dairesel hareketin birlikte çalışmasını tartışır. Bu, makinelerin tek bir kişi tarafından bir anda icat edildiği hikâyesi değil, kullanılan mekanizmaların yazılı bir kaydıdır.",

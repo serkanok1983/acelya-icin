@@ -127,7 +127,9 @@
           );
         else p.dot(x, y, 4.3, sky);
       }
-      p.text(400, 344, "Uyarı alanlarda kusur   " + tp + " / " + n + "  ≈  %" + fmt((100 * tp) / n, 1), 21);
+      p.text(194, 55, t < 0.9 ? "Parti" : "Uyarı almayanlar", 20, faint);
+      if (t < 0.9) p.text(400, 344, "Kusurlu " + bad + "   ·   Sağlam " + (100 - bad), 22);
+      else p.text(400, 344, "Uyarı alanlarda kusur   " + tp + " / " + n + "  ≈  %" + fmt((100 * tp) / n, 1), 21);
     },
     {
       label: "Başlangıçtaki kusurlu oranı",

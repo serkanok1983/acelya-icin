@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["montaj-hatti-dengeleme"] = {
+  "predict": "Sırayı bozmadan dört işlemi en az kaç tezgâha sığdırabilirsin?",
+  "transfer": {
+    "prompt": "Bir paketleme hattında sırasıyla 3, 3 ve 2 dakika süren üç bölünemez iş var. Çevrim süresini 4 dakika seçersen iki istasyon yeter mi?",
+    "answer": "Toplam iş yükü sekiz dakika olduğu için iki istasyon ilk bakışta yeterli görünür. Oysa en kısa iki işin toplamı bile beş dakikadır. Dört dakika sınırına uymak için her işi ayrı bir istasyona vermelisin."
+  },
   "slug": "montaj-hatti-dengeleme",
   "title": "Sabit İş Sırasında İstasyon Dengeleme",
   "field": "Mühendislik",

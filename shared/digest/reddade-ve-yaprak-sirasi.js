@@ -7,7 +7,12 @@ window.ACELYA_DIGEST["reddade-ve-yaprak-sirasi"] = {
   "minutes": 25,
   "tagline": "Bir yazmanın gevşeyen yapraklarını sıralayan görevlinin elinde iki aday var. Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
   "hook": "Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
-  "bigIdea": "Sözcüğü son cümleye eklemek yerine olası devamın ilk sözcüğüyle karşılaştırmak yaprak düzenini sınar. Yalnız M yaprağı bildirilen sözcükle başlar. Bu ölçüte göre M daha güçlü bir devam adayıdır.",
+  "predict": "Seçtiğin yaprağın ilk sözcüğü sayfa altındaki işareti nasıl destekler ya da zayıflatır?",
+  "transfer": {
+    "prompt": "Bir yazmanın sayfa dibinde “İşte” yazıyor. Sonraki yaprak “İşte o gün...” diye başlıyor. Bir okur neden metni “İşte işte o gün” diye aktarmamalı?",
+    "answer": "Dipteki sözcük bir reddade olabilir. Kopyacı, yaprak sırasını göstermek için sonraki sayfanın ilk sözcüğünü metin alanının dışında bir kez daha yazmış olabilir. Öteki sayfaların diplerini karşılaştırarak bu düzenin sürüp sürmediğini sınayabilirsin."
+  },
+  "bigIdea": "Eski yazmalarda sayfanın altına bazen bir sonraki sayfanın ilk sözcüğü yazılır. Bu işarete <strong>reddade</strong> denir. Aday yaprağın ilk sözcüğüyle reddadenin eşleşmesi, yaprak sırasını destekleyen bir ipucudur. Son cümlenin nasıl devam ettiğini de kontrol ederek bu ipucunu sınayabilirsin.",
   "story": [
     "Bir yazmanın gevşeyen yapraklarını sıralayan görevlinin elinde iki aday var. Alt köşede ana cümleye katılmayan tek sözcük görünüyor. Reddade, izleyen sayfanın başlangıcını önceden bildirebilir. Örtüşmenin gücü aynı sözcüğün komşu adaylarda da bulunup bulunmadığına bağlıdır.",
     "“Son satır “Çarşı boşaldı.” / Alt köşe “Sonra”” “Yaprak K “Derken kapı açıldı.” / Yaprak M “Sonra yağmur başladı.”” Reddade bir sıralama kanıtıdır. Sayfa numarası, yaprak yapısı ve cümle akışı gibi başka ipuçlarıyla birlikte değerlendirilir. İki aday da aynı sözcükle başlıyorsa bu tek reddade aralarında seçim yapamaz. Genellikle yinelenen bağlaçlar özel adlardan daha az ayırt edicidir."

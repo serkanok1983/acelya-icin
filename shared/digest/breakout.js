@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["breakout"] = {
     "1976'da Pong'un tek kişilik hâli olarak doğdu; devresini Steve Wozniak dört gecede kurdu. Altında yansıma yasasının vektör hâli, kutu çarpışması ve ayrık zamanın tuzakları var.",
   hook:
     "Kaliforniya, 1970'lerin ortası. Gündüzleri Hewlett-Packard'da çalışan genç bir mühendis, dört gece üst üste Atari'de sabahlayıp bir oyunun devresini kuruyor; arkadaşı Steve Jobs teslim tarihini dört gün diye söz vermiş. Ekranda bir top, bir raket ve bir tuğla duvarı var. Peki top, tuğlaya alttan mı yandan mı çarptığını nereden biliyor?",
+  predict: "Bu yüzeye çarpan topun yatay ve düşey hareketlerinden hangisi yön değiştirir?",
+  transfer: {
+    prompt: "Oyundaki top önce sağdaki dik duvara, sonra tavana çarpıyor. İki çarpışma da köşeden uzakta ve hız kaybı yok. Top ilk hareketine göre hangi yönde yol alır?",
+    answer: "Sağ duvar yatay hız bileşeninin, tavan da düşey bileşenin işaretini değiştirir. İki bileşen de ters döndüğü için top başlangıç yönünün tam tersine gider. İzlediği doğrular paralel olabilir, aynı çizgiden geri dönmesi gerekmez."
+  },
   bigIdea:
     "Top duvara ya da tuğlaya çarptığında hızının yüzeye dik bileşeni yön değiştirir. Raketten ayrılırken gideceği yönü topun raketin neresine çarptığı belirler. Bu yüzden aynı açıyla gelen iki topu farklı yönlere gönderebilirsin.",
   story: [
