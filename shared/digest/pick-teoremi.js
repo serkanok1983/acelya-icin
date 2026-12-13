@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["pick-teoremi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?",
-  "hook": "Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?",
-  "bigIdea": "Pick teoremi birim kareli kafeste basit bir kafes çokgeni için alanı I + B/2 − 1 olarak verir. I yalnız iç noktaları, B sınırdaki farklı kafes noktalarını sayar. Bu dikdörtgende I = x − 1 ve B = 2x + 4 olur.",
+  "hook": "Kareli kâğıtta bir dikdörtgen çiz. Her iç noktaya bir tam, sınırdaki her noktaya yarım kare yazarsan alanı tam bulur musun? Dört köşeye düşen payları ayrı ayrı izle.",
+  "bigIdea": "Pick teoremi, deliksiz ve kendi kendini kesmeyen bir kafes çokgeninin alanını I + B/2 − 1 olarak verir. I iç noktaların, B sınırdaki farklı noktaların sayısıdır. Dikdörtgen örneğinde bir eksiltmenin nedenini dört köşenin paylarını toplayarak görebilirsin.",
   "story": [
     "Yüksekliği iki birim olan bir dikdörtgen çiz. Bütün köşeler ızgara kesişimlerinde bulunuyor. Eni birer birim artırırken sınırda ve içte kalan kesişimleri say. Her köşe iki kenara ait görünse de sınır listesine yalnız bir kez girer.",
     "Deneyde kenarlar eksenlere paralel olduğundan sayım kolaydır. Teorem eğik kenarlı basit kafes çokgenlerinde de geçerlidir. Köşesi kafes dışına çıkan veya kendini kesen şekle aynı formülü doğrudan uygulamak için bu koşullar sağlanmaz."

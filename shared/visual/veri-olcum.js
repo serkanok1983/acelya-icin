@@ -570,32 +570,50 @@
   add(
     "simpson-paradoksu-ve-grup-bilesimi",
     "Hangi ekip daha başarılı?",
-    "A ekibinin başarı oranı hem kolay hem zor işlerde daha yüksek. Peki, A’ya daha çok zor iş düşerse iki ekibin toplam başarı oranları nasıl sıralanır?",
+    "Her ekibe yüz iş geliyor. Turkuaz dilim kolay işleri, altın rengi dilim zor işleri gösteriyor. Başarılı işlerin beklenen sayısını iki dilim için ayrı hesapla.",
     [
       [
-        "İki işi ayrı karşılaştır",
-        "Kolay işlerde A’nın başarı oranı %90, B’nin %80. Zor işlerde oranlar sırasıyla %40 ve %30.",
+        "Başarı oranlarını ayır",
+        "A kolay işlerin %90’ını, zor işlerin %40’ını başarıyla bitiriyor. B’nin oranları sırasıyla %80 ve %30. Önce işlerin dağılımı iki ekipte de aynı.",
       ],
       [
-        "İş karışımını değiştir",
-        "B’nin yüz işinin sekseni kolay kalırken, A’nın kolay iş sayısı seksenden yirmiye iner. Renkler iş türünü gösterir.",
+        "A’nın işlerini değiştir",
+        "A’nın kolay iş sayısı 80’den 20’ye inerken hangi anda iki toplam eşitleniyor? İşaretler aynı hizaya geldiğinde duraklat.",
       ],
       [
-        "Sepetleri birleştir",
-        "A’nın beklenen başarısı 18 + 32 = 50, B’ninki 64 + 6 = 70 olur. Tür içindeki oranlar değişmemiştir.",
+        "Sıralamayı kontrol et",
+        "A’nın kolay işlerden 18, zor işlerden 32 başarı beklemesi toplamda %50 eder. B, 64 ile 6’yı toplayıp %70’e ulaşıyor.",
       ],
     ],
     (g, t) => {
-      const easyA = Math.round(80 - (g.choice ? 20 : 60) * ease(part(t, 0.17, 0.86)));
-      [
-        [easyA, 180, "A ekibi", 0.9, 0.4],
-        [80, 518, "B ekibi", 0.8, 0.3],
-      ].forEach(([n, x, label, r, q]) => {
-        caption(g, x + 58, 54, label, p, 24);
-        sampleGrid(g, x - 30, 88, 100, 10, 18, (i) => (i < n ? a : b), 6.6);
-        caption(g, x + 54, 289, n + " kolay · " + (100 - n) + " zor", muted, 19);
-        caption(g, x + 54, 335, "%" + format(n * r + (100 - n) * q) + " başarı", p, 24);
+      const progress = ease(part(t,0.10,0.93));
+      const easy = 80 - (g.choice ? 20 : 60)*progress;
+      const X = v => 166+5.7*v;
+      const success = n => 40 + n/2;
+      const shared = success(easy);
+      g.line(X(70),67,X(70),312,"#879ba7",1.7);
+      caption(g,X(70),48,"B’nin toplamı  %70",muted,20);
+      [[easy,0.9,0.4],[80,0.8,0.3]].forEach(([n,r,q],i)=>{
+        const y=119+136*i;
+        const k=Math.round(n);
+        const sum=k*r+(100-k)*q;
+        caption(g,87,y,i?"B ekibi":"A ekibi",p,23);
+        caption(g,87,y+38,"%"+format(sum),i?blue:p,26);
+        g.rect(X(0),y-16,570,21,grid);
+        g.rect(X(0),y-16,5.7*n,21,a);
+        g.rect(X(n),y-16,5.7*(100-n),21,b);
+        g.text(X(0),y-26,k+" kolay  ×  %"+Math.round(r*100),19,a,"left");
+        g.text(X(100),y-26,(100-k)+" zor  ×  %"+Math.round(q*100),19,b,"right");
+        g.rect(X(0),y+14,570,24,grid);
+        g.rect(X(0),y+14,5.7*n*r,24,a);
+        g.rect(X(n*r),y+14,5.7*(100-n)*q,24,b);
+        for(let j=0;j<=100;j+=10)g.line(X(j),y-16,X(j),y+5,"#0b2d363d",2);
+        const tip=X(i?70:shared);
+        g.line(tip,y+10,tip,y+44,p,3);
+        circle(g,tip,y+26,6,p);
+        g.text(X(0),y+67,format(k*r)+" + "+format((100-k)*q)+" = "+format(sum),20,p,"left");
       });
+      caption(g,400,370,Math.round(easy)===60?"İki toplam eşit":shared>70?"A önde":"B önde",b,23);
     },
     {
       label: "A ekibinin son iş bileşimi",
@@ -608,42 +626,63 @@
         [],
         [
           null,
-          "A’nın kolay iş sayısını 80’den 60’a indir. Tür içindeki başarı oranları korunur.",
-          "A’nın toplamı 54 + 16, B’ninki 64 + 6 başarılı iştir. Eşit toplamlar aynı iş bileşimini göstermez.",
+          "A’nın kolay iş sayısı 80’den 60’a insin. B’ye yine 80 kolay iş geliyor. İşaretler aynı hizaya geldiğinde iki dilimin uzunluğuna bak.",
+          "A için 54 + 16, B için 64 + 6. İki ekip aynı toplam başarı oranına farklı yollardan ulaşıyor.",
         ],
       ],
     },
   );
   add(
     "sonlu-evren-duzeltmesi",
-    "Son kapalı çekmece",
-    "Yüz çekmeceli bir arşivde her çekmece yalnız bir kez açılabiliyor. Hangi noktada arşivin ortalaması artık örnekten kestirilmiyor?",
+    "Son çekmece açıldığında",
+    "Her çekmecede bir dosya var. Puanların evren standart sapması 10. Bir kez açılan çekmeceyi yeniden seçmeden ilerle. Sağda aynı sayıda seçim için iki yöntemin standart hatasını izle.",
     [
       [
-        "Arşivi kur",
-        "Her hücre evrendeki tek bir çekmeceyi temsil eder. Açılmayan dosyaların değeri henüz bilinmez.",
+        "Bir dosya seç",
+        "Her kare ayrı bir dosya. Yeşil işaret, o dosyanın artık örnekte olduğunu gösteriyor. İlk çekilişte iki yöntem aynı belirsizlikle başlar.",
       ],
       [
-        "Geri koymadan seç",
-        "Açılan çekmeceye ikinci kez sıra gelmez. Örnek büyüdükçe geride kalan bilinmeyen bölüm daralır.",
+        "İki yöntemi izle",
+        "Mavi çizgi aynı kaydın yeniden seçilebildiği yöntemi, turkuaz çizgi ise her çekilişte yeni bir kayıt açmayı gösteriyor. Aradaki farkı son çekilişlere doğru izle.",
       ],
       [
-        "Seçilen son dosyayı aç",
-        "Yüzüncü çekmece de açıldığında örnek evrenin tamamıdır. Örnekleme hatası sıfıra iner. Çekmecelerdeki kayıtların ölçüm hatası yine bulunabilir.",
+        "Standart hataları karşılaştır",
+        "Yüz farklı dosya açıldığında örnekleme hatası sıfıra iner. Dosyayı geri koyarak yüz seçim yaparsan standart hata hâlâ 1 birimdir. Kayıt hataları ayrı bir konudur.",
       ],
     ],
     (g, t) => {
-      const n = 1 + Math.floor(t * (g.choice ? 24 : 99)),
-        s = (10 / Math.sqrt(n)) * Math.sqrt((100 - n) / 99);
-      for (let i = 0; i < 100; i++) {
-        const x = 68 + (i % 10) * 26,
-          y = 46 + Math.floor(i / 10) * 28,
-          opened = (i * 37) % 100 < n;
-        box(g, x, y, 22, 21, opened ? pale : dark, opened ? a : grid);
-        g.line(x + 6, y + 10, x + 16, y + 10, opened ? a : muted, 2);
+      const limit=g.choice?25:100;
+      const cursor=1+(limit-1)*t, n=Math.floor(cursor);
+      const error=(k,replace)=>10/Math.sqrt(k)*(replace?1:Math.sqrt((100-k)/99));
+      for(let i=0;i<100;i++) {
+        const x=53+(i%10)*27, y=47+Math.floor(i/10)*28;
+        const order=(i*37)%100, u=clamp(cursor-order);
+        box(g,x,y,22,20,u?pale:dark,u?a:grid);
+        if(u>0) g.rect(x+2,y+2,18,16*u,a);
+        g.line(x+6,y+10,x+16,y+10,u?dark:muted,2);
       }
-      dial(g, 552, 174, 103, 1 - s / 10, format(s), "Düzeltilmiş standart hata");
-      caption(g, 198, 367, n + " / 100 çekmece", p);
+      const X=k=>402+3.4*(k-1), Y=v=>251-19*v;
+      g.line(402,53,402,251,muted,2);
+      g.line(402,251,X(100),251,muted,2);
+      caption(g,570,37,"Standart hata",p,22);
+      for(const k of [1,25,50,75,100]){
+        g.line(X(k),251,X(k),258,muted,2);
+        caption(g,X(k),279,String(k),muted,17);
+      }
+      for(const v of [0,5,10]) {
+        g.line(402,Y(v),X(100),Y(v),grid,1);
+        caption(g,379,Y(v)+6,String(v),muted,16);
+      }
+      [true,false].forEach((replace,i)=>{
+        const color=replace?blue:a;
+        const points=Array.from({length:n},(_,j)=>[X(j+1),Y(error(j+1,replace))]);
+        g.path(points,color,3);
+        circle(g,X(n),Y(error(n,replace)),i?4:7,color);
+        const y=322+i*36;
+        g.text(384,y,replace?"Geri koyarak":"Geri koymadan",20,color,"left");
+        g.text(741,y,format(error(n,replace)),22,color,"right");
+      });
+      caption(g,187,363,n+" / 100 çekmece",p,22);
     },
     {
       label: "Açılacak çekmece sayısı",
@@ -656,8 +695,8 @@
         [],
         [
           null,
-          "Yalnızca örnekleme planındaki 25 çekmeceyi aç.",
-          "Geriye 75 kapalı çekmece kalır. Bu yüzden sonlu evren düzeltmesi hatayı küçültür ama sıfıra indirmez.",
+          "25. çekmeceye doğru ilerlerken mavi ve turkuaz işaretleri izle. İki işaret arasındaki uzaklık nasıl değişiyor?",
+          "Geri koyarak seçimde standart hata 2 birimdir. Yerine koymadan seçimde 2 × √(75/99) ≈ 1,74 olur.",
         ],
       ],
     },
@@ -725,68 +764,72 @@
   );
   add(
     "yanitlamama-ve-grup-agirliklari",
-    "Eksik dönen zarflar",
-    "İki eşit mahalle aynı sayıda zarf alır. Geri dönen zarfları üst üste yığmak ile mahallelere eşit ağırlık vermek farklı sonuçlar doğurur.",
+    "Kursa kimler, ankete kimler katıldı?",
+    "Hazırlık süresi sabah grubundan gelen yanıtlarda ortalama 10, akşam grubunda 20 dakika. Her iki kursun katılımcı sayısı aynı.",
     [
       [
-        "İki mahalleyi eşle",
-        "Birinci mahallenin ortalama süresi 10, ikincinin 20 dakikadır. Evren iki mahalleye eşit dağılmıştır.",
+        "Yanıtları yan yana koy",
+        "İki gruptan da 40’ar zarf gelirse ham ortalama tam ortadadır. Akşamdan gelen zarf sayısı azalırken her grubun kendi ortalamasını sabit tut.",
       ],
       [
-        "Yanıtları say",
-        "İlk mahalleden 40 yanıt gelir. İkinciden gelen sayı 40’tan 10’a indiğinde kısa süreli grubun ham ortalamadaki payı büyür.",
+        "Yanıt payına bak",
+        "Sabah grubunda 40 yanıt var. Akşam grubunun yanıt sayısı 10’a doğru inerken ham ortalama hangi grubun ortalamasına yaklaşıyor?",
       ],
       [
-        "Ağırlığı düzelt",
-        "Kırk ve on yanıtın ham ortalaması 12 dakikadır. Eşit nüfus paylarıyla hesaplanan iki mahalle ortalaması 15 dakikadır.",
+        "Grup payına dön",
+        "Ham ortalama (40 × 10 + 10 × 20) / 50 = 12 dakikadır. İki gruba eşit pay verince (10 + 20) / 2 = 15 dakika bulursun.",
       ],
     ],
     (g, t) => {
-      const n = 40 - Math.round((g.choice ? 15 : 30) * ease(t));
-      [
-        [140, 40, "10 dk", a],
-        [465, n, "20 dk", b],
-      ].forEach(([x, count, v, col]) => {
-        caption(g, x + 83, 67, "Mahalle ortalaması " + v, col, 19);
-        for (let i = 0; i < 40; i++) {
-          const xx = x + (i % 8) * 23,
-            yy = 105 + Math.floor(i / 8) * 27;
-          box(g, xx, yy, 19, 14, i < count ? col : dark, i < count ? col : grid);
-          if (i < count)
-            g.path(
-              [
-                [xx, yy],
-                [xx + 9, yy + 8],
-                [xx + 19, yy],
-              ],
-              dark,
-              1.3,
-            );
+      const remaining=40-(g.choice?15:30)*ease(part(t,0.06,0.78));
+      const n=Math.round(remaining), mean=k=>(400+20*k)/(40+k);
+      [40,remaining].forEach((count,j)=>{
+        const x=121+j*351,col=j?b:a;
+        caption(g,x+103,46,j?"Akşam  ·  20 dk":"Sabah  ·  10 dk",col,22);
+        for(let i=0;i<40;i++){
+          const X=x+(i%8)*29,Y=65+Math.floor(i/8)*23;
+          const u=clamp(count-i);
+          box(g,X,Y,23,15,dark,grid);
+          if(!u) continue;
+          g.ctx.save();
+          g.ctx.globalAlpha=u;
+          const h=Y-14*(1-u);
+          box(g,X,h,23,15,col,col);
+          g.path([[X,h],[X+11,h+9],[X+23,h]],dark,1.7);
+          g.ctx.restore();
         }
-        caption(g, x + 86, 278, count + " dönen zarf", p, 20);
+        caption(g,x+103,211,Math.round(count)+" yanıt",p,21);
       });
-      caption(
-        g,
-        400,
-        350,
-        "Ham " + format((400 + 20 * n) / (40 + n)) + " dk     •     Eşit paylarla 15 dk",
-        p,
-        22,
-      );
+      const X=m=>131+54*(m-10);
+      const pos=X(mean(remaining));
+      g.line(131,286,671,286,grid,5);
+      for(let j=0;j<=10;j++) g.line(131+j*54,278,131+j*54,294,muted,2);
+      caption(g,91,294,"10",a,22);
+      caption(g,712,294,"20",b,22);
+      g.line(pos,264,pos,286,blue,4);
+      circle(g,pos,286,8,blue);
+      caption(g,pos,251,"Ham  "+format(mean(n))+" dk",blue,21);
+      const equal=ease(part(t,0.78,1));
+      if(equal>0){
+        g.line(pos,313,pos+(X(15)-pos)*equal,313,a,4);
+        circle(g,pos+(X(15)-pos)*equal,313,7,a);
+        if(equal===1)g.line(X(15),313,X(15),286,a,2);
+      }
+      caption(g,400,365,equal===1?"Eşit grup payıyla  15 dk":"Her yanıta aynı ağırlığı ver",p,21);
     },
     {
-      label: "İkinci mahalleden dönen zarf",
+      label: "Akşam grubundan dönen zarf",
       options: ["10 zarf", "25 zarf"],
       results: [
-        "40 ve 10 yanıtın ham ortalaması 12 dakikadır. Mahalleleri eşit ağırlıklandırınca 15 dakika bulunur.",
-        "40 ve 25 yanıtın ham ortalaması yaklaşık 13,85 dakikadır. Eşit mahalle ağırlıklarıyla sonuç yine 15 dakikadır.",
+        "Sabah 40, akşam 10 yanıt olduğunda ham ortalama 12 dakikadır. Eşit grup ağırlıklarıyla 15 dakika bulunur.",
+        "Sabah 40, akşam 25 yanıt olduğunda ham ortalama yaklaşık 13,85 dakikadır. Eşit grup ağırlıklarıyla yine 15 dakika bulunur.",
       ],
       captions: [
         [],
         [
           null,
-          "İkinci mahalleden bu kez 25 zarf dönüyor. Mahalle içindeki ortalama değişmiyor.",
-          "(40 × 10 + 25 × 20) / 65 yaklaşık 13,85 dakikadır. Mahallelere eşit ağırlık verince 15 dakika çıkar.",
+          "Akşam grubunun yanıt sayısı bu kez 25’e doğru iniyor. Ham ortalama 10 dakikaya önceki kadar yaklaşacak mı?",
+          "(40 × 10 + 25 × 20) / 65 yaklaşık 13,85 dakikadır. İki gruba eşit pay verince sonuç yine 15 dakikadır.",
         ],
       ],
     },
@@ -994,69 +1037,77 @@
   add(
     "permutasyonla-tam-etiket-sinamasi",
     "İki kırmızı etiketi dağıt",
-    "Dört ölçümün değerlerini seç. Hangi ikisinin A grubuna ait olduğunu değiştirerek mümkün altı ayrımı birer birer incele.",
+    "Kırmızı kartlar A, mavi kartlar B grubunda. Her dağıtım için A’nın ortalamasından B’ninkini çıkar. Eksi ve artı uçları birlikte izle.",
     [
       [
-        "Gözlenen ayrımı tut",
-        "1 ve 2 ilk grupta, 3 ve 4 ikinci grupta olduğunda ilk ortalama diğerinden iki birim aşağıdadır.",
+        "Gözlenen ayrım",
+        "A’da 1 ile 2, B’de 3 ile 4 var. Ortalamalar 1,5 ile 3,5. İlk fark −2 birim. Bu uzaklığı iki yönde de işaretle.",
       ],
       [
-        "Altı seçimi sırala",
-        "Dört yerden ikisini seçmenin altı yolu vardır. Her değer yerinde kalırken rengi hangi gruba girdiğini gösterir.",
+        "Altı dağıtımı izle",
+        "Sayılar aynı kalırken A grubuna seçilen iki kart değişiyor. Her satırdaki işaretin sıfırdan ne kadar uzaklaştığına bak.",
       ],
       [
-        "İki ucu da say",
-        "Farkın mutlak değeri en az iki olan iki ayrım vardır. Etiketler değiştirilebildiğinde iki yönlü tam sınamanın payı 2/6’dır.",
+        "İki ucu say",
+        "İlk fark −2, son fark +2. Büyüklükleri eşit. Etiketlerin altı dağıtımı da eşit olasılıklıysa iki yönlü sınamada p = 2/6 = 1/3.",
       ],
     ],
     (g, t) => {
-      const values = [1, 2, 3, g.choice ? 6 : 4];
-      const pairs = [
-          [0, 1],
-          [0, 2],
-          [0, 3],
-          [1, 2],
-          [1, 3],
-          [2, 3],
-        ],
-        cut = t * 6;
-      pairs.forEach((pair, i) => {
-        const x = 90 + (i % 3) * 242,
-          y = 85 + Math.floor(i / 3) * 127,
-          active = i === Math.min(5, Math.floor(cut));
-        box(g, x - 15, y - 29, 202, 96, active ? pale : dark, active ? b : grid);
-        values.forEach((n, j) => token(g, x + 12 + j * 45, y + 3, n, pair.includes(j) ? c : blue, 15));
-        const diff = values[pair[0]] + values[pair[1]] - values.reduce((s, v) => s + v, 0) / 2;
-        const center = x + 85,
-          radius = 24;
-        g.line(center - 3 * radius, y + 28, center + 3 * radius, y + 28, grid, 1.5);
-        g.line(center, y + 23, center, y + 33, muted, 1.5);
-        g.line(center, y + 28, center + diff * radius, y + 28, diff < 0 ? c : blue, 4);
-        circle(g, center + diff * radius, y + 28, 3.5, p);
-        caption(
-          g,
-          x + 85,
-          y + 52,
-          "Fark " + (diff > 0 ? "+" : "") + diff,
-          Math.abs(diff) === (g.choice ? 3 : 2) ? b : muted,
-          19,
-        );
+      const vals=[1,2,3,g.choice?6:4], pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+      const total=vals.reduce((sum,v)=>sum+v,0);
+      const diffs=pairs.map(([l,r])=>vals[l]+vals[r]-total/2);
+      const limit=Math.abs(diffs[0]), center=522;
+      caption(g,152,44,"A ve B kartları",p,22);
+      caption(g,518,44,"Ortalamaların farkı",p,22);
+      for(let j=-1;j<=1;j++){
+        const x=center+j*limit*51;
+        g.line(x,73,x,321,j?b:muted,1.4);
+        caption(g,x,66,j===0?"0":(j>0?"+":"−")+limit,j?b:muted,17);
+      }
+      let count=0, extreme=0;
+      pairs.forEach((pair,i)=>{
+        const k=clamp(t*6-i), y=93+i*43;
+        if(k>0&&k<1)g.rect(36,y-20,721,40,pale);
+        vals.forEach((n,j)=>{
+          const col=pair.includes(j)?c:blue;
+          const x=69+j*56;
+          circle(g,x,y,16,k>0?col:dark,grid);
+          caption(g,x,y+6,n,k>0?dark:muted,18);
+        });
+        g.line(center-153,y,center+153,y,grid,1.5);
+        if(k===0)return;
+        const d=diffs[i], goal=center+51*d;
+        const flight=ease(part(k,0,0.54));
+        for(let j=0;j<4;j++){
+          const x=mix(69+j*56,center,flight);
+          if(flight<1)circle(g,x,y+Math.sin(flight*Math.PI)*(pair.includes(j)?-9:9),5,pair.includes(j)?c:blue);
+        }
+        if(flight===1) {
+          const x=mix(center,goal,ease(part(k,0.54,0.94)));
+          g.line(center,y,x,y,Math.abs(d)===limit?b:a,5);
+          circle(g,x,y,6,p);
+        }
+        if(k>=0.94){
+          count++;
+          if(Math.abs(d)===limit)extreme++;
+          caption(g,724,y+6,(d>0?"+":"")+d,Math.abs(d)===limit?b:p,21);
+        }
       });
-      caption(g, 400, 350, "Olası etiket düzenleri  ·  6", p);
+      caption(g,400,367,count===6?"İki uçtaki dağıtımlar  "+extreme+" / 6":"İncelenen dağıtım  "+count+" / 6",b,23);
     },
     {
       label: "Dördüncü ölçüm",
       options: ["4 birim", "6 birim"],
       results: [
-        "1, 2, 3 ve 4 ile iki grubun en büyük mutlak ortalama farkı 2 birimdir.",
-        "4 yerine 6 yazıldığında aynı altı atamada en büyük mutlak fark 3 birime çıkar.",
+        "1, 2, 3 ve 4 için en büyük mutlak fark 2 birim. Altı dağıtımdan ikisi bu kadar uçta.",
+        "Son ölçüm 6 olunca en büyük mutlak fark 3 birim. Altı dağıtımdan ikisi bu kadar uçta.",
       ],
       captions: [
         [],
         [
-          "Ölçümler 1, 2, 3 ve 6. Bunların ikisine kırmızı etiket ver.",
-          "Dört kayıttan ikisini seçmenin altı ayrı yolu var.",
-          "1 ile 2 aynı gruptayken karşı grubun ortalaması 4,5, mutlak fark 3 olur.",
+          "A grubunda 1 ile 2, B grubunda 3 ile 6 var. İlk fark 1,5 − 4,5 = −3.",
+          "Kartların sayısı aynı. Altı dağıtımın her birinde iki grubun ortalamasını yeniden karşılaştır.",
+          "En uç farklar −3 ve +3. Farkın büyüklüğü değişti. İki yönlü sınamada uçlardaki dağıtımların payı yine 2/6.",
         ],
       ],
     },
@@ -1064,45 +1115,55 @@
   add(
     "birini-disarida-birakma-jackknife",
     "Boş kalan iskemle",
-    "Dört kayıttan birini sırayla masadan kaldır. Geriye kalan üç kaydın ortalamasını her seferinde yeniden bul.",
+    "Masada dört tartım var. Kırmızı işaretli tartımı ayır ve diğer üçünün ortalamasını bul. Her turda cetvele bir iz daha düşüyor.",
     [
-      ["Dört kişiyi yerleştir", "4, 6, 8 ve 12 değerleri için bütün grubun ortalaması 7,5’tir."],
       [
-        "Bir iskemleyi boşalt",
-        "Her turda dışarı alınan kayıt geri konur, sonra sıradaki kaldırılır. Üç kaydın ortalaması o seçime özeldir.",
+        "Dört tartım",
+        "4, 6, 8 ve 12 gramın ortalaması 7,5 gram. Cetveldeki dikey çizgi dört tartımın birlikte verdiği ortalamayı gösteriyor.",
       ],
       [
-        "En etkili kaydı bul",
-        "12 dışarı alındığında ortalama 6’ya iner. Dışarıda bırakma sonuçlarındaki saçılma jackknife hesabının girdisidir.",
+        "Bir kaydı ayır",
+        "4’ü çıkarınca 26 / 3 ≈ 8,67 gram kalır. Sonraki turda 4’ü yerine koy, 6’yı çıkar. Her yeni işaretin dikey çizgiye uzaklığını karşılaştır.",
+      ],
+      [
+        "Etkiyi ölç",
+        "12’yi çıkarınca ortalama 6 grama düşer. Çizgiden en uzağa bu işaret düşüyor. Bir kaydın etkili olması yanlış ölçüldüğünü gösterir mi?",
       ],
     ],
     (g, t) => {
-      const vals = [4, 6, 8, g.choice ? 18 : 12],
-        index = Math.min(3, Math.floor(4 * t)),
-        ratio = part(t, index / 4, (index + 1) / 4),
-        rise = Math.min(1, ratio * 6);
-      ellipse(g, 398, 210, 215, 92, pale, a);
-      vals.forEach((v, i) => {
-        const ang = (i * Math.PI) / 2 + 0.22,
-          px = 398 + 214 * Math.cos(ang),
-          py = 208 + 104 * Math.sin(ang);
-        circle(g, px, py, 25, dark, grid);
-        token(
-          g,
-          px + (i === index ? 49 * rise * Math.cos(ang) : 0),
-          py + (i === index ? 39 * rise * Math.sin(ang) : 0),
-          v,
-          i === index ? c : b,
-          22,
-        );
+      const vals=[4,6,8,g.choice?18:12],total=vals.reduce((sum,v)=>sum+v,0);
+      const X=n=>462+(n-6)*48;
+      const turn=Math.min(3,Math.floor(t*4));
+      const average=total/4;
+      ellipse(g,211,184,131,105,pale,a);
+      caption(g,207,43,"Tartımlar  ·  g",p,22);
+      caption(g,579,43,"Kalan üçün ortalaması  ·  g",p,21);
+      g.line(X(average),78,X(average),303,b,2);
+      for(let n=6;n<=11;n++){
+        g.line(X(n),296,X(n),305,muted,2);
+        caption(g,X(n),329,String(n),muted,17);
+      }
+      vals.forEach((v,i)=>{
+        const angle=(i+0.5)*Math.PI/2;
+        const x=211+135*Math.cos(angle),y=184+106*Math.sin(angle);
+        const u=clamp(4*t-i);
+        const lift=ease(part(u,0,0.38))*(i===3?1:1-ease(part(u,0.74,1)));
+        circle(g,x,y,23,dark,muted);
+        token(g,x+lift*50*Math.cos(angle),y+lift*44*Math.sin(angle),v,i===turn?c:b,21);
+        const h=101+i*56;
+        g.line(462,h,702,h,grid,2);
+        caption(g,412,h+6,v+" yok",i===turn?c:muted,17);
+        if(u>0){
+          const mean=(total-v)/3;
+          const pos=mix(X(average),X(mean),ease(part(u,0.17,0.77)));
+          g.line(X(average),h,pos,h,a,5);
+          circle(g,pos,h,7,i===turn?b:a);
+          if(u>=0.77)caption(g,745,h+6,format(mean),p,19);
+        }
       });
-      const total = vals.reduce((sum, v) => sum + v, 0);
-      const meanX = (v) => 316 + ((total - v) / 3 - 5) * 27;
-      g.line(316, 265, 478, 265, grid, 2);
-      vals.forEach((v, i) => circle(g, meanX(v), 265, i === index ? 6 : 3, i === index ? b : muted));
-      caption(g, 398, 205, "Kalanların ortalaması", p);
-      caption(g, 398, 246, format((total - vals[index]) / 3), b, 35);
-      caption(g, 400, 373, "Bu turda ayrılan kayıt " + vals[index], muted, 20);
+      caption(g,211,177,"Kalan üçü",p,19);
+      caption(g,211,213,format((total-vals[turn])/3),a,28);
+      caption(g,400,373,"Dört tartımın ortalaması  "+format(average)+" g",b,21);
     },
     {
       label: "Dördüncü iskemledeki kayıt",
@@ -1114,45 +1175,61 @@
       captions: [
         [],
         [
-          "Son kayıt 18 olduğundan dördünün toplamı 36’dır.",
-          "Her turda masadan tek bir değer ayrılır. Kalan üç değerin ortalamasını merkezde oku.",
-          "18’i dışarıda bırakmak ortalamayı 6’ya, 4’ü dışarıda bırakmak yaklaşık 10,67’ye götürür.",
+          "4, 6, 8 ve 18 gramın ortalaması 9 gram. Dikey çizgi bu kez 9’u gösteriyor.",
+          "Her turda tek bir tartım ayrılıyor. 4’ü dışarıda bıraktığında ortalama 32 / 3 ≈ 10,67 gram oluyor.",
+          "18’i ayırdığında ortalama yine 6 grama iner. İki uç işaretin arası ilk koşula göre daha geniş.",
         ],
       ],
     },
   );
   add(
     "eksik-yanitta-kismi-tanimlama",
-    "Kapalı oyların iki sınırı",
-    "Yüz zarfın 36’sında evet okunmuş. Kapalı zarfların hepsini sırayla hayır veya evet kabul ederek olası aralığın iki ucunu gör.",
+    "Açılmamış zarflar",
+    "Yüz davetlinin yanıtlarını bir araya getir. Çizgili kareler açılmamış zarflar. Sarı işaretler, o zarflardan evet çıkması durumunda nelerin mümkün olacağını gösteriyor.",
     [
       [
-        "Bilinen yanıtları ayır",
-        "Örnekte 36 evet, 44 hayır ve 20 eksik yanıt vardır. Hücreler aynı ağırlıktadır.",
+        "Kesin sayıları bul",
+        "36 kişi evet, 44 kişi hayır demiş. Yirmi zarf kapalı. Zarflar açılmadan bildiğin sayıları cetvelde işaretle.",
       ],
-      ["Alt sınırı kur", "Eksiklerin tamamı hayır olsa bile bilinen 36 evet kalır. En düşük oran %36’dır."],
       [
-        "Üst sınırı kur",
-        "Yirmi kapalı zarfın her biri evet ise toplam 56’ya çıkar. Ek varsayım olmadan iki sınırın arasından tek bir değer seçilemez.",
+        "Alt sınırdan başla",
+        "Kapalı zarfların hepsinden hayır çıkarsa en az 36 kişi gelecek. Şimdi her yeni olası evet için işareti bir adım sağa taşı.",
+      ],
+      [
+        "Üst sınıra ulaş",
+        "Yirmi zarfın tamamından evet çıkarsa 56 kişiye yer gerekir. 36 ile 56 arasındaki her tam sayı mümkün. Bu sayılardan hangisinin daha olası olduğunu henüz bilmiyoruz.",
       ],
     ],
     (g, t) => {
-      const unknown = g.choice ? 10 : 20,
-        known = 100 - unknown,
-        extras = Math.floor(part(t, 0.38, 0.92) * unknown);
-      for (let i = 0; i < 100; i++) {
-        const x = 75 + (i % 10) * 25,
-          y = 56 + Math.floor(i / 10) * 27;
-        const fill = i < 36 ? a : i < known ? grid : i - known < extras ? b : dark;
-        box(g, x, y, 19, 19, fill, i >= known ? b : grid);
-        if (i >= known && i - known >= extras) g.line(x + 3, y + 16, x + 16, y + 3, muted, 1);
+      const unknown=g.choice?10:20, known=100-unknown;
+      const level=g.phase(t,0,0.3)*known;
+      const potential=g.phase(t,0.34,0.96)*unknown;
+      const X=n=>418+(n-30)*11;
+      const current=36+Math.floor(potential);
+      for(let i=0;i<100;i++){
+        const x=54+(i%10)*28,y=46+Math.floor(i/10)*28;
+        const u=clamp(i<known?level-i:potential-(i-known));
+        box(g,x,y,21,20,dark,i>=known?b:grid);
+        if(u>0)g.rect(x,y,21*u,20,i<36?a:i<known?muted:b);
+        if(i>=known)g.path([[x+1,y+2],[x+10,y+11],[x+20,y+2]],u>0.5?dark:b,2);
       }
-      const X = (v) => 425 + v * 4;
-      g.line(X(0), 229, X(60), 229, grid, 3);
-      g.line(X(36), 229, X(36 + unknown), 229, b, 6);
-      token(g, X(36 + extras), 190, 36 + extras, b, 23);
-      caption(g, 565, 277, "%36 ≤ evet payı ≤ %" + (36 + unknown), p, 22);
-      caption(g, 195, 364, "100 zarf", muted);
+      caption(g,192,364,"100 davetli",p,22);
+      caption(g,571,69,"Kesin evet  "+Math.min(36,Math.floor(level)),a,24);
+      caption(g,571,110,"Kesin hayır  "+Math.max(0,Math.floor(level)-36),muted,21);
+      caption(g,571,150,"Kapalı zarf  "+unknown,b,21);
+      g.line(X(30),267,X(60),267,grid,3);
+      for (let n=30;n<=60;n+=5){
+        g.line(X(n),262,X(n),276,muted,2);
+        caption(g,X(n),301,String(n),muted,16);
+      }
+      if(t>=0.3){
+        g.line(X(36),250,X(36),277,a,4);
+        g.line(X(36),267,X(36+potential),267,b,6);
+        for(let n=36;n<=current;n++)circle(g,X(n),267,3,p);
+        g.line(X(current),246,X(current),264,b,3);
+        token(g,X(current),222,current,b,22);
+      }
+      caption(g,573,364,t<0.3?"Kesin yanıtları say":t<0.96?"Olası evetleri ekle":"Evet oranı  %36 – %"+current,p,22);
     },
     {
       label: "Sonuçsuz kalan zarf sayısı",
@@ -1164,9 +1241,9 @@
       captions: [
         [],
         [
-          "100 zarfın 36’sı evet, 54’ü hayır, 10’u kapalı.",
-          "On kapalı zarfın evet çıkabileceklerini sırayla say.",
-          "En az 36, en çok 46 evet olabilir.",
+          "36 evet, 54 hayır var. On zarfın içeriği henüz bilinmiyor.",
+          "Kapalı zarfların hepsinden hayır çıkması alt sınırı yine 36’da tutar. Her olası evet bir kişilik yer daha gerektirir.",
+          "On ek yanıtın hayır olduğunu öğrendik. Alt sınır 36’da kaldı, üst sınır 56’dan 46’ya indi.",
         ],
       ],
     },

@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
   "level": "Lisans",
   "minutes": 25,
   "tagline": "Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
-  "hook": "Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
-  "bigIdea": "Yerine koymadan seçimde incelenmemiş evren küçülür; tam sayımda örnekleme belirsizliği sıfıra iner.",
+  "hook": "Bir arşivde yüz çekmece var. Yüz seçim yaptığın hâlde henüz açmadığın bir çekmece kalabilir mi? Yanıt, aynı çekmeceyi ikinci kez seçip seçemediğine bağlı. Son çekmeceye yaklaştıkça iki seçim yöntemini karşılaştır.",
+  "bigIdea": "Yerine koymadan basit rastgele örneklemede her seçim farklı bir kaydı açar. Bütün kayıtları gördüğünde örneklem ortalaması evren ortalamasına eşit olur. Yerine koyarak seçimde aynı kayıt tekrar gelebilir. Yüz seçim tam sayım anlamına gelmez.",
   "story": [
     "Bir arşivde 100 dosyanın puanlarının evren standart sapması 10. Alt kümeleri eşit olasılıkla seçen bir denetçi okuduğu dosyayı ikinci kez çekemiyor. Diğer çizim her çekişte dosyayı geri koyan bir düzeni gösteriyor. Burada puanların kayıt hatası ayrı tutuluyor.",
     "Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez."

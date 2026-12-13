@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["genlik-nicemleme"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?",
-  "hook": "Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?",
-  "bigIdea": "Her ek kesir biti ızgara aralığını yarıya indirir. Okuma en yakın ızgara noktasına yuvarlanır. Mutlak hata, ilk genlikle kaydedilen genlik arasındaki farkın büyüklüğüdür.",
+  "hook": "Bir ses kaydında ilk ölçüm 0,13 volt. Kayıt cihazı bu değeri tam olarak saklayamıyorsa hangi düzeye yuvarlar? Aralığı yarıya indirdiğinde hatanın büyüklüğü kadar yönünün de değişip değişmediğini dört ayrı ölçümde izle.",
+  "bigIdea": "En yakın düzeye yuvarlama hatası, kaydedilen değer ile ölçüm arasındaki farktır. İşaret hatanın yönünü, mutlak değer büyüklüğünü gösterir. Değer kayıt aralığı içindeyse mutlak hata en fazla adımın yarısı kadardır.",
   "story": [
     "Bir ses örnekleyicisinden gelen 0,13, 0,38, 0,63 ve 0,88 voltluk dört okumayı kayda geçireceksin. Ölçüm zamanları sabit. Yalnızca her okumanın hangi sayısal düzeye yazıldığı değişiyor. İki kesir bitinde 0,13 volt sıfıra mı 0,25’e mi gider?",
     "Model sıfır ve bir volt uçlarını kapsayan bir kesir ızgarası kullanır. Buradaki bit sayısı kesir kısmına ayrılmıştır. Zaman örnekleme hızı ve taşma bu deneyin dışında tutulur. Bir algılayıcının gürültü düzeyi ile ızgara aralığını karşılaştır. Ek kesir bitinin ölçümde hangi aralıkta işe yarayacağını tartışmak için aynı sabit gerilimden çok sayıda okuma iste."

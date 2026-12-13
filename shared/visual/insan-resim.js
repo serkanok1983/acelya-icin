@@ -63,16 +63,16 @@
     ],
     [
       "iki-renkli-baskida-hizalama",
-      "İkinci kalıp yedi birim kayınca",
-      "İlk rengi bas",
-      "Üçgenin iki yanındaki artılar mavi kalıbın konumunu işaretler.",
+      "İki kalıp aynı yere mi basıyor?",
+      "İki rengi üst üste bas",
+      "Üçgenin iki yanındaki artılar kayıt işaretleri. Başta kırmızı mürekkep maviyle tam üst üste geliyor. Maviyi neden göremiyorsun?",
       "Kırmızı kalıbı kaydır",
-      "Şekil ile iki kayıt artısı aynı miktarda sağa gidiyor.",
-      "Saçağı incele",
-      "Kırmızı ve mavi konturların arası büyüdü. İki artı da aynı yönde kaydığı için öteleme açıklaması güçlenir.",
+      "Kırmızı kalıp sağa kayarken üçgenin tepesine bak. Aynı anda iki yandaki kırmızı artılar hangi yönde ilerliyor?",
+      "İki ucu karşılaştır",
+      "Kılavuzları açarak iki yandaki aralıkları karşılaştır. İki kayma da yedi birim. Sence kalıp bir köşesi çevresinde dönseydi aynı sonucu görür müydün?",
       [
         "Kırmızı üçgenle iki kırmızı artı birlikte sağa kayıyor. Üçgenin kenarında mavi kontur açıkta kalıyor.",
-        "Soldaki kayıt artılarının altındaki ölçü çizgisi uzuyor. İki artının yatay ayrımı, konturlar arasındaki kaymanın yönünü gösteriyor.",
+        "İki yandaki kayıt işaretleri de yedi birim sağa kayıyor. Üçgenin tepesinde aynı kayma görülüyor.",
       ],
     ],
     [
@@ -121,11 +121,11 @@
       "kesik-kontur-ve-tamamlama",
       "Bir sınırın eksik bölümü",
       "İki ucu izle",
-      "Dikdörtgenin sağ kenarında iki serbest uç karşı karşıya.",
+      "İki renkli ucun arasında çizgi var mı? Önce kılavuzları kapatıp sağ kenarı gözünle tamamlamayı dene.",
       "Aralığı aç",
-      "Eksik bölüm uzarken kalan üç kenar aynı konumda kalır.",
+      "Yukarıdaki uç yükselirken aşağıdaki uç iniyor. Üst ve alt köşelerin arasındaki uzaklık aynı. Peki iki ucun hizası değişiyor mu?",
       "Görülen ile tamamlanan",
-      "Göz iki ucu birleştirebilir. İnce kılavuz, gerçekten çizilmiş parçanın nerede bittiğini gösterir.",
+      "Başta on iki birim olan açıklık şimdi altmış birim. Kesikli kılavuz yalnız gözünün tamamlayabileceği yolu gösteriyor. Bu yolun tamamını gerçekten çizilmiş gibi gördün mü?",
       [
         "Sağ kenardaki iki renkli uç arasındaki boşluk büyüyor. Öteki üç kenar yerinde kalıyor.",
         "İki uç arasındaki ince kesikli çizgi, gözün tamamlayabileceği yolu işaretliyor. Gerçek kontur, renkli uçlarda bitiyor.",
@@ -335,7 +335,7 @@
         if (i === 4) {
           for (const [dx, color] of [
             [0, "#2680a5"],
-            [14 * d, "#ce4b51"],
+            [42 * d, "#ce4b51"],
           ]) {
             cross(g, 210 + dx, 202, 12, color);
             cross(g, 579 + dx, 202, 12, color);
@@ -351,7 +351,25 @@
               true,
             );
           }
-          if (guide) g.line(210, 275, 210 + 14 * d, 275, navy, 4);
+          // Bir baskı birimi çizimde altı birim. İki kayıt artısını aynı ölçekle ölç.
+          for (const left of [210, 579]) {
+            const right = left + 42 * d;
+            g.circle(left + 21, 202, 53, null, "#ab9872", 2);
+            if (guide) {
+              g.line(left, 221, left, 275, "#2680a5", 2);
+              g.line(right, 221, right, 275, rust, 2);
+              g.line(left, 269, right, 269, navy, 3);
+              for (let j = 0; j <= 7; j++) {
+                const xx = left + 6 * j;
+                g.line(xx, 265, xx, 273, navy, 1.2);
+              }
+              g.text(left + 21, 303, (7 * d).toLocaleString("tr-TR", {maximumFractionDigits: 1}) + " birim", 20, navy, "center");
+            }
+          }
+          if (guide) {
+            g.line(398, 89, 398 + 42 * d, 89, navy, 2);
+            g.circle(398 + 42 * d, 89, 4, rust);
+          }
         }
         if (i === 5) {
           for (let j = 0; j < 6; j++) {
@@ -437,6 +455,12 @@
         }
         if (i === 8) {
           const gap = 18 + 72 * d;
+          const top = 185 - gap / 2, bottom = 185 + gap / 2;
+          // İkinci küçük çizimde uçların başlangıç konumunu dondur.
+          g.path([[232, 176], [232, 96], [147, 96], [147, 273], [232, 273], [232, 194]], navy, 4);
+          g.circle(232, 176, 6, rust);
+          g.circle(232, 194, 6, "#267582");
+          g.text(190, 80, "Başlangıç", 18, navy, "center");
           g.path(
             [
               [505, 185 - gap / 2],
@@ -449,12 +473,18 @@
             navy,
             7,
           );
-          g.circle(505, 185 - gap / 2, 5, rust);
-          g.circle(505, 185 + gap / 2, 5, rust);
+          g.circle(505, top, 9, rust);
+          g.circle(505, bottom, 9, "#267582");
           if (guide) {
             ctx.setLineDash([2, 7]);
-            g.line(505, 185 - gap / 2, 505, 185 + gap / 2, rust, 2);
+            g.line(505, top, 505, bottom, rust, 2);
             ctx.setLineDash([]);
+            g.line(522, top, 594, top, rust, 2);
+            g.line(522, bottom, 594, bottom, sea, 2);
+            g.line(587, top, 587, bottom, navy, 3);
+            g.text(627, 191, (gap / 1.5).toLocaleString("tr-TR", { maximumFractionDigits: 1 }), 21, navy, "center");
+            g.text(627, 214, "birim", 16, navy, "center");
+            g.text(190, 306, "12 birim", 18, navy, "center");
           }
         }
         if (i === 9) {

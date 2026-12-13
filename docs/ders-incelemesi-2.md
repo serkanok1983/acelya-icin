@@ -2,6 +2,8 @@
 
 13 Aralık 2026 · Başlangıç sürümü `6eae6a5` · 18 alan
 
+Bu incelemenin sonunda belirlenen 42 dersin nasıl değiştiğini [üçüncü turda](ders-incelemesi-3.md) görebilirsin.
+
 İlk incelemede ders bazında düzenleme alan 105 dersin ardından, kalan 395 ders arasından [ilk puanı](ders-incelemesi.md) en düşük 111 dersi seçtik. Her dersin girişini yeniden yazdık. İki koşulda da izlenecek ayrıntıyı sahnede görünür hâle getirip adım açıklamalarını kontrol ettik. Aşağıdaki puanlar çalışmanın başında belirlenen önceliği gösteriyor. Bu turda yeni puan vermedik.
 
 Örneğin [Robotik ve Kinematik](https://serkanok1983.github.io/acelya-icin/robotik-ve-kinematik.html#gorsel-anlatim) dersinde dirsek, aynı hedefe iki ayrı yay çizerek ulaşır. Son karede yayın izini görebilirsin. [Felsefenin Doğası](https://serkanok1983.github.io/acelya-icin/felsefenin-dogasi.html#gorsel-anlatim) dersinde ise perde kapandıktan sonra iki durumun aynı görünmesi sorunun parçası. Yalnızca taşlara bakarak suyun nereden geldiğini söyleyebilir misin?

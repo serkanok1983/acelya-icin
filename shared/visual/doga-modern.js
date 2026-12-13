@@ -6,42 +6,60 @@
   add(
     "entropi-ve-istatistiksel-fizik",
     "Aynı sayım kaç düzenden çıkar?",
-    "Ayırt edilebilir tanecikleri iki bölmeye paylaştır. Aynı sayım sonucuna kaç farklı ayrıntılı düzenin yol açtığını gör.",
+    "Bir taneciğin tarafını değiştirerek bütün yerleşimleri sırayla kur. Bu bir sayım yöntemi. Her yeni düzeni sağdaki tanecik sayısına göre işaretle.",
     [
       [
         "Bir düzen seç",
-        "Her harfli tanecik sol ya da sağ bölmede bulunabilir. Dört tanecik için on altı ayrıntılı düzen vardır.",
+        "A, B, C ve D taneciklerinin her biri solda ya da sağda bulunabilir. Dört seçimin sonucunda 2 × 2 × 2 × 2 = 16 yerleşim elde edersin.",
       ],
       [
-        "Aynı sayıya topla",
-        "Sağdaki her işaret o bölüşüme ait bir düzeni sayar. İkiye iki bölüşüm birden çok yoldan oluşur.",
+        "Düzenleri gruplandır",
+        "Sağ bölmedeki harfler değişse bile sayıları aynı kalabilir. Böyle düzenlerin işaretleri aynı sütunda üst üste birikir.",
       ],
       [
         "Olasılığı say",
-        "Eş olasılıklı bu örnekte ikiye iki bölüşümün altı düzeni vardır. Tüm taneciklerin aynı belirli tarafta olması tek düzendir.",
+        "İkişer tanecikli bölüşüme altı düzen, hepsinin solda olduğu bölüşüme bir düzen karşılık gelir. Bütün düzenler eş olasılıklıysa bu iki olasılık 6/16 ve 1/16 olur.",
       ],
     ],
     (p, t) => {
-      const N = p.choice ? 3 : 4,
-        total = 2 ** N,
-        mask = Math.min(total - 1, Math.floor(total * t)),
-        counts = [0, 0, 0, 0, 0];
-      for (let m = 0; m <= mask; m++) counts[m.toString(2).replace(/0/g, "").length]++;
-      p.box(85, 106, 329, 174, deep, faint);
-      p.dash(250, 112, 250, 278);
-      for (let i = 0; i < N; i++) {
-        const side = (mask >> i) & 1,
-          x = (side ? 290 : 125) + (i % 2) * 58,
-          y = 151 + Math.floor(i / 2) * 74;
-        p.dot(x, y, 18, [sun, sea, red, sky][i]);
-        p.text(x, y, "ABCD"[i], 16, deep);
+      const N = p.choice ? 3 : 4, total = 2 ** N;
+      const frame = Math.min(total-1, Math.floor(t * total));
+      const k = t * total - frame;
+      // Gray sırası, bir yerleşimden ötekine sadece tek taneciği geçirir.
+      const gray = n => n ^ (n >> 1);
+      const side = (n, i) => (gray(n) >> i) & 1;
+      const right = n => seq(N).reduce((acc, i) => acc + side(n,i), 0);
+      const counts = seq(N+1).map(() => 0);
+      for (let m=0; m<frame; m++) counts[right(m)]++;
+      const current = right(frame);
+      const color = i => 2 * Math.abs(i - N/2) <= 1 ? sun : sea;
+      const X = i => 608 + 58 * (i-N/2);
+      p.box(50, 91, 338, 202, deep, faint);
+      p.dash(219, 94, 219, 290);
+      p.text(132, 63, "Sol", 22, faint);
+      p.text(304, 63, "Sağ", 22, faint);
+      const q = phase(k, 0, 0.46);
+      for (const i of seq(N)) {
+        const prev = side(Math.max(0,frame - 1),i), next = side(frame,i);
+        const x = 99 + (i%2) * 68 + 169 * mix(prev, next, q);
+        const y = 145 + 91 * Math.floor(i/2);
+        // Aynı sıradaki diğer taneciğin üstünden veya altından geç.
+        const lift = prev !== next ? (i<2 ? -1 : 1) * 36 * Math.sin(Math.PI*q) : 0;
+        p.dot(x, y+lift, 17, [sun, sea, red, sky][i]);
+        p.text(x, y+lift, "ABCD"[i], 18, deep);
       }
-      for (let k = 0; k <= N; k++) {
-        p.text(495 + 46 * k, 290, k, 19, white);
-        for (let i = 0; i < counts[k]; i++)
-          p.dot(495 + 46 * k, 262 - i * 23, 8, k === 2 || (p.choice && k === 1) ? sun : sea);
+      for (let j=0; j<=N; j++) {
+        const x = X(j);
+        p.text(x, 291, j, 21, j===current && q===1 ? white : faint);
+        for (let i=0; i<counts[j]; i++) p.dot(x, 255-i*26, 10, color(j));
+        if (t===1) p.text(x, 65, counts[j]+Number(current===j), 23, color(j));
       }
-      p.text(589, 329, "Sağdaki tanecik sayısı", 18, faint);
+      const u = phase(k, 0.46, 1);
+      if (q===1) {
+        p.dot(mix(390,X(current),u), mix(186,255-counts[current]*26,u)-70*Math.sin(u*Math.PI), 10, color(current), white);
+      }
+      p.text(220, 342, (frame+1) + ". yerleşim   /   " + total, 21);
+      p.text(608, 342, "Sağ bölmedeki tanecik sayısı", 19, faint);
     },
     {
       label: "Ayrı ayrı izlenen tanecikler",

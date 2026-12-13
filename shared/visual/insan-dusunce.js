@@ -475,34 +475,46 @@
   add(
     "etik-ve-ahlak-felsefesi",
     "Terazinin iki kefesinde kimler var?",
-    "Aynı karardan elli kişi kazançlı, otuz kişi zararlı çıkıyor. Bir kişinin kaybını değiştirince terazi nereye eğilecek?",
+    "Aynı karardan elli kişi kazançlı, otuz kişi zararlı çıkıyor. Kişi başına düşen kaybı değiştirince terazi nereye eğilecek?",
     [
-      ["Kazanç", "Elli kişi beşer birim kazanıyor. Bu, toplam 250 birim eder. Bir pul on birimi gösterdiği için sol kefeye kaç pul koyarsın?"],
-      ["Kayıp", "Otuz kişinin her biri dört birim kaybediyor. Toplam kayıp 120 birim. Sağ kefede biriken on iki pulu soldakilerle karşılaştır."],
-      ["Karar", "250 birimden 120 birim çıkınca geriye 130 birim kalıyor. Kayıp yaşayan otuz kişiden biri olsaydın kararını yalnız bu toplama göre verir miydin?"],
+      ["Kazanç", "Elli kişinin her biri beş birim kazanıyor. Kazancı ve kaybı aynı ölçekte tartabildiğimizi varsayalım. Bir pul on birime karşılık geliyorsa sol kefeye kaç pul düşer?"],
+      ["Kayıp", "Otuz kişinin her biri dört birim kaybediyor. Sağ kefeye inen her pulun ağırlığını sol kefedeki bir pul karşılıyor. Hangi kefede daha fazla pul kaldı?"],
+      ["Karar", "Fark on üç pul, yani 130 birim kazanç. Zarar gören otuz kişiden biri olsaydın belediyenin toplamı açıklaması seni ikna eder miydi?"],
     ],
     (g, t) => {
       const loss = g.choice ? 27 : 12;
-      const gainTokens = Math.round(25 * g.phase(t, 0, 0.34));
-      const lossTokens = Math.round(loss * g.phase(t, 0.34, 0.73));
-      const delta = gainTokens - lossTokens;
-      const tilt = 30 * Math.tanh(delta / 11);
+      const gains = 25 * g.phase(t, 0, 0.36);
+      const losses = loss * g.phase(t, 0.36, 0.83);
+      const delta = Math.floor(gains) - Math.floor(losses);
+      const tilt = 32 * Math.tanh((gains - losses) / 11);
       g.path([[400, 141], [370, 243], [430, 243]], null, 0, stone, true);
       g.line(342, 246, 458, 246, brass, 7);
       g.line(225, 141 + tilt, 575, 141 - tilt, brass, 6);
       g.circle(400, 141, 10, black, brass, 4);
-      for (const [x, y, count, color, sign] of [
-        [225, 141 + tilt, gainTokens, g.colors.teal, "+"],
-        [575, 141 - tilt, lossTokens, clay, "−"],
+      for (const [x, y, amount, color, sign] of [
+        [225, 141 + tilt, gains, g.colors.teal, "+"],
+        [575, 141 - tilt, losses, g.colors.coral, "−"],
       ]) {
         g.path([[x - 94, y + 77], [x, y], [x + 94, y + 77]], stone, 2);
         g.path([[x - 96, y + 77], [x - 74, y + 87], [x + 74, y + 87], [x + 96, y + 77]], null, 0, brass, true);
+        const count = Math.floor(amount);
         tags(g, x - 76, y + 68, count, color);
-        g.text(x, 289, sign + 10 * count, 25, color, "center");
+        if (amount > count) {
+          const u = amount - count, X = x - 76 + (count % 10) * 17;
+          const Y = y + 68 - Math.floor(count / 10) * 17;
+          g.line(X, 94, X, Y, "#edd9b933", 2);
+          g.circle(X, 94 + (Y - 94) * u * u, 7, color);
+        }
+        g.text(x, 292, sign + 10 * count, 25, color, "center");
       }
-      label(g, 225, 95, "50 × 5");
-      label(g, 575, 95, g.choice ? "30 × 9" : "30 × 4");
-      cap(g, t < 0.73 ? "Her pul 10 birim" : "Toplam değişim   " + (delta > 0 ? "+" : "−") + Math.abs(delta * 10));
+      g.text(225, 81, "50 × 5", 22, g.colors.teal, "center");
+      g.text(575, 81, g.choice ? "30 × 9" : "30 × 4", 22, g.colors.coral, "center");
+      const focus = g.phase(t, 0.8, 0.99);
+      if (focus) {
+        const center = delta > 0 ? 225 : 575;
+        g.line(center - 45 * focus, 301, center + 45 * focus, 301, brass, 4);
+      }
+      cap(g, t < 0.83 ? "Bir pul  •  10 birim" : "Toplam değişim   " + (delta > 0 ? "+" : "−") + Math.abs(delta * 10));
     },
   );
   scenes["etik-ve-ahlak-felsefesi"].choices = {
@@ -801,46 +813,54 @@
   );
   add(
     "mantik-ve-argumantasyon",
-    "Sönük lambadan alarma dön",
+    "Lamba bize ne söyler?",
     "Alarmdan ışığa giden iki koşullu önermeyi geriye doğru oku.",
     [
-      ["Koşullar", "Alarm çalarsa bekçi uyanır. Bekçi uyanırsa ışık yanar."],
-      ["Gözlem", "Işığın yanmadığı verilidir. İkinci öncül doğruysa bekçinin uyanmadığı sonucu çıkar."],
-      ["Sonuç", "İlk öncülle aynı çıkarımı bir kez daha kur. Alarmın çalmadığı sonucuna ulaşırsın."],
+      ["Koşullar", "İki koşulu doğru kabul et. Alarm çalarsa bekçi uyanır. Bekçi uyanırsa ışık yanar. Okların yönü bu iki öncülü gösteriyor."],
+      ["Gözlem", "Işık sönük. Bekçi uyanmış olsaydı ışığın yanması gerekirdi. Demek ki bekçi uyanmadı."],
+      ["Sonuç", "Bekçi uyanmadıysa alarm da çalmamıştır. Bu iki adımda her koşulun sonucunu yadsıyarak başlangıca döndün."],
     ],
     (g, t) => {
-      g.path(
-        [
-          [121, 204],
-          [132, 154],
-          [168, 151],
-          [184, 205],
-        ],
-        brass,
-        4,
-        null,
-        true,
-      );
-      person(g, 399, 221, stone, 1.5);
-      g.circle(642, 175, 30, g.choice ? brass : null, ivory, 3);
-      g.rect(629, 205, 26, 13, stone);
-      [227, 474].forEach((x) =>
-        g.path(
-          [
-            [x, 189],
-            [x + 85, 189],
-            [x + 71, 181],
-            [x + 85, 189],
-            [x + 71, 197],
-          ],
-          "#708a90",
-          2,
-        ),
-      );
-      let x = 642 - (g.choice ? 35 : 483) * t;
-      g.circle(x, 251, 8, clay);
-      if (g.choice) label(g, 531, 272, "Başka bir neden?");
-      cap(g, "Alarm  →  bekçi  →  ışık");
+      const xs = [152, 400, 648];
+      const status = g.choice ? ["?", "?", "Yanıyor"] : ["Çalmadı", "Uyanmadı", "Sönük"];
+      const labels = ["Alarm", "Bekçi", "Işık"];
+      xs.forEach((x, i) => {
+        g.text(x, 98, labels[i], 21, ivory, "center");
+        g.circle(x, 167, 45, "#132731", stone, 2);
+        if (i === 0) {
+          g.circle(x, 167, 25, null, brass, 3);
+          g.line(x, 167, x + 12, 159, brass, 3);
+          g.line(x, 167, x - 3, 150, brass, 3);
+          for (const side of [-1, 1]) g.line(x + 14 * side, 139, x + 27 * side, 149, brass, 6);
+        } else if (i === 1) person(g, x, 195, stone, 1.25);
+        else {
+          g.circle(x, 161, 22, g.choice ? brass : null, ivory, 3);
+          g.rect(x - 11, 184, 22, 11, stone);
+        }
+        if (i < 2) {
+          const u = g.phase(t, i * 0.15, (i + 1) * 0.15), X = x + 57 + 132 * u;
+          g.line(x + 57, 167, X, 167, g.colors.teal, 3);
+          if (u > 0) g.path([[X - 11, 158], [X, 167], [X - 11, 176]], g.colors.teal, 3);
+        }
+        if (t >= (2 - i) * 0.29 + 0.3) g.text(x, 241, status[i], 20, g.colors.gold, "center");
+      });
+      if (t >= 0.3) {
+        if (!g.choice) {
+          const x = 648 - 496 * g.phase(t, 0.3, 0.88);
+          g.line(x, 274, 648, 274, g.colors.coral, 4);
+          g.path([[x + 14, 266], [x, 274], [x + 14, 282]], g.colors.coral, 4);
+        } else {
+          // Aynı ışık durumunu iki farklı başlangıçla üreten iki olası dünya.
+          const q = g.phase(t, 0.3, 0.93);
+          for (const k of [-1, 1]) {
+            const y = 276 + k * 17;
+            g.line(648, 276, 648 - 290 * q, 276 + k * 17 * q, k === 1 ? g.colors.coral : g.colors.teal, 3);
+            if (q > 0.85) g.text(320, y + 6, k === 1 ? "Alarm çalmadı" : "Alarm çaldı", 18, ivory, "right");
+          }
+        }
+      }
+      cap(g, t < 0.55 ? "Öncüller   •   Alarm  →  bekçi  →  ışık" :
+        g.choice ? "Aynı gözlem iki olasılıkla da uyumlu" : "Gözlemden geriye doğru iki adım");
     },
   );
   scenes["mantik-ve-argumantasyon"].choices = {
@@ -848,14 +868,14 @@
     options: ["Işık sönük", "Işık yanıyor"],
     results: [
       "Sönük ışıktan iki koşullu öncül yoluyla alarmın çalmadığı çıkar.",
-      "Yalnız yanan ışıktan alarmın çaldığı çıkarılamaz. Geriye giden çıkarım zinciri ilk adımda durur.",
+      "Alarm çalsa da çalmasa da ışık yanabilir. Yalnız bu gözlemle alarm hakkında kesin bir sonuca ulaşamazsın.",
     ],
     captions: [
       null,
       [
-        "Aynı iki öncül geçerli olsun.",
-        "Işık yandığında başka olası nedenleri dışlayabiliyor musun?",
-        "Yalnız yanan ışıktan alarmın çaldığı çıkarılamaz. Geriye giden çıkarım zinciri ilk adımda durur.",
+        "Alarm çalarsa bekçi uyanır. Bekçi uyanırsa ışık yanar. Bu iki öncülü doğru kabul et.",
+        "Işık yanıyor. Bekçi alarm çalmadan da uyanıp ışığı yakmış olabilir mi?",
+        "Alarm çalmadan uyanan bir bekçi iki öncülle de tutarlı bir karşı örnektir. Yanan ışık alarmın çaldığını kanıtlamaz.",
       ],
     ],
   };
@@ -1020,31 +1040,40 @@
     "İki sulama ölçütü",
     "“En iyi sulama” iddiasını iki farklı gözlenebilir sonuca çevir.",
     [
-      ["İki deneme", "Dört kap, iki farklı dağıtım düzeninde sulanır."],
-      ["Eşitlik", "İlk düzende her kap üç birim su alır. Dağılım eşittir."],
+      ["İki deneme", "Dört eş kabı aynı süre boyunca doldur. Baştaki soru, suyun kaplara eşit dağılıp dağılmadığı."],
+      ["Eşitlik", "Her kapta üç birim su var. Dört kabın yüzeyini bir çizgiyle birleştirdiğinde çizginin eğimi ne oluyor?"],
       [
         "Tasarruf",
-        "İkinci düzende toplam sekiz birim kullanılır, kaplar farklı pay alır. Hangi sonucun başarı sayıldığı iddianın anlamını değiştirir.",
+        "En dolu ve en boş kap arasındaki fark sıfır. Bu koşulda toplam on iki birim su kullanıldı. Daha az suyla aynı eşitliği koruyup koruyamayacağını nasıl sınarsın?",
       ],
     ],
     (g, t) => {
-      let a = g.choice ? [1, 2, 2, 3] : [3, 3, 3, 3];
-      a.forEach((n, i) => {
-        let x = 161 + 155 * i;
-        g.path(
-          [
-            [x - 40, 143],
-            [x - 34, 264],
-            [x + 34, 264],
-            [x + 40, 143],
-          ],
-          ivory,
-          3,
-        );
-        g.rect(x - 31, 260 - n * 28 * t, 62, n * 28 * t, g.colors.blue);
-        label(g, x, 289, String(n));
+      const units = g.choice ? [1, 2, 2, 3] : [3, 3, 3, 3];
+      const fill = g.phase(t, 0.09, 0.8);
+      const total = units.reduce((sum, n) => sum + n, 0);
+      const xs = [161, 315, 469, 623];
+      g.line(140, 87, 646, 87, stone, 8);
+      units.forEach((n, i) => {
+        const x = xs[i], y = 259 - 30 * n * fill;
+        g.line(x, 87, x, 111, brass, 12);
+        g.path([[x - 42, 143], [x - 42, 263], [x + 42, 263], [x + 42, 143]], ivory, 3);
+        if (fill > 0) {
+          g.rect(x - 39, y, 78, 259 - y, "#4888ab");
+          g.line(x - 38, y, x + 38, y, g.colors.teal, 3);
+        }
+        const front = g.phase(t, 0, 0.09), end = g.phase(t, 0.71, 0.8);
+        if (end < 1) g.line(x, 113 + end * (y - 113), x, 113 + front * (y - 113), g.colors.blue, 3 * n);
+        for (let j = 1; j <= 3; j++) g.line(x - 40, 259 - 30 * j, x - 27, 259 - 30 * j, ivory, 2);
+        if (fill === 1) label(g, x, 292, n + " birim");
       });
-      cap(g, g.choice ? "Toplam 8 birim" : "Toplam 12 birim");
+      const q = g.phase(t, 0.8, 0.99);
+      if (q) {
+        const y = 259 - 30 * units[0];
+        g.line(xs[0], y, xs[0] + 462 * q, y, brass, 3);
+        if (g.choice) g.line(xs[3], y, xs[3], y - 60 * q, brass, 4);
+      }
+      cap(g, fill < 1 ? "Her çentik bir birim" :
+        "Toplam  " + total + " birim     •     Düzey farkı  " + (units[3] - units[0]) + " birim");
     },
     ["Eşit dağıtım", "Az su"],
     [
@@ -1052,6 +1081,11 @@
       "Kaplarda sırasıyla 1, 2, 2 ve 3 birim var. Toplam harcama sekize düşerken en dolu ve en boş kap arasında iki birim fark oluşuyor.",
     ],
   );
+  scenes.pragmatizm.choices.captions = [null, [
+    "Aynı dört kabı bu kez daha az su harcayan düzenekle doldur. Ölçüm süresi yine aynı.",
+    "İlk kapta bir, ortadaki iki kapta ikişer, son kapta üç birim var. En az su alan kaptan yatay bir çizgi çek.",
+    "Sekiz birim su kullandın. Yatay çizgi ile son kaptaki suyun yüzeyi arasında iki birim var. Eşitlik ve tasarruf ölçütleri aynı düzeni seçtiriyor mu?",
+  ]];
   add(
     "rasyonalist-felsefe",
     "Kitap başka yerde olabilir mi?",

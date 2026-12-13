@@ -660,45 +660,72 @@
   define(
     book,
     "penrose-dosemesi",
-    "Üçgenleri altın kesimden böl",
-    "Bir Robinson üçgenini ya da bu üçgenlerden kurulmuş çarkı böl. İki farklı üçgen türünün kenarları aynı oranla işaretlenince parçalar boşluksuz birleşir.",
+    "Bir dilimden bütün çarka",
+    "İnce Robinson üçgenlerini altın, geniş olanları turkuaz renkte izle. Tek bir dilimi bölerek bütün çarkın parçalarını nasıl sayabilirsin?",
     [
       [
-        "Çarkı kur",
-        "Merkezde buluşan on üçgenin yarıçapları eşit. Komşu dilimler birbirinin aynadaki karşılığı olarak yerleştirildi.",
+        "İlk bölmeyi izle",
+        "Çarkın on dilimi aynı ince üçgenden oluşur. Bir kenarı altın orana göre bölen noktayı karşı köşeye birleştir. Bir ince ve bir geniş üçgen elde edersin.",
       ],
       [
-        "Kenarları böl",
-        "İnce ve geniş üçgenlerin bölünme kuralları farklı. Yeni sınırlar eski üçgenlerin içinde beliriyor.",
+        "Geniş üçgeni böl",
+        "Geniş üçgende iki yeni sınır çiziliyor. Bir ince, iki geniş üçgen çıkıyor. Her iki tür de birer ince üçgen verdiğine göre sonraki ince üçgen sayısını nasıl bulursun?",
       ],
       [
-        "Kuşakları say",
-        "İnce üçgen iki, geniş üçgen üç çocuk verir. Döşemeyi yakından izledikçe aynı iki biçim daha küçük ölçekte tekrar görünür.",
+        "Oranı karşılaştır",
+        "Aynı bölmeyi beş kez uygula. Tek dilimin sayılarıyla çarktaki sayıları karşılaştır. Geniş üçgenlerin sayısını ince üçgenlerin sayısına böldüğünde on kat fark neden kayboluyor?",
       ],
     ],
     (g, t) => {
       let tris = [];
+      const cx = g.choice ? 81 : 260, cy = 181, radius = g.choice ? 390 : 146;
       for (let i = 0; i < (g.choice ? 1 : 10); i++) {
-        const pt = (v) => [
-          (g.choice ? 190 : 400) + (g.choice ? 385 : 149) * Math.cos((v * pi) / 5),
-          192 + (g.choice ? 385 : 149) * Math.sin((v * pi) / 5),
-        ];
-        let a = pt(i - 0.5),
-          b = pt(i + 0.5);
+        const pt = v => [cx + radius * Math.cos(v * pi / 5), cy + radius * Math.sin(v * pi / 5)];
+        let a = pt(i - 0.5), b = pt(i + 0.5);
         if (i % 2 === 0) [a, b] = [b, a];
-        tris.push([0, [g.choice ? 190 : 400, 192], a, b]);
+        tris.push([0, [cx, cy], a, b]);
       }
-      const depth = Math.min(4, Math.floor(t * 4.999)),
-        u = t === 1 ? 1 : t * 5 - depth;
+      const depth = Math.floor(5 * t), u = 5 * t - depth;
       for (let i = 0; i < depth; i++) tris = subdivide(tris);
-      tris.forEach(([ty, a, b, c]) => g.path([a, b, c], C.night, 1.5, ty ? "#298e88" : "#dca95b", true));
-      g.ctx.save();
-      g.ctx.globalAlpha = u;
-      subdivide(tris).forEach(([ty, a, b, c]) =>
-        g.path([a, b, c], C.night, 1, ty ? "#298e88" : "#dca95b", true),
-      );
-      g.ctx.restore();
-      note(g, "İki prototip · ince ve geniş", "Altbölüm kuşağı · " + (depth + (u === 1 ? 1 : 0)));
+      const paint = ([type, a, b, c]) =>
+        g.path([a, b, c], C.night, 1.3, type ? "#298e88" : "#dca95b", true);
+      tris.forEach(paint);
+      const thin = tris.filter(([type]) => !type).length, wide = tris.length - thin;
+      if (u > 0) {
+        // Bölme doğrularını yeni üçgenlerin ortak kenarlarından al.
+        const next = subdivide(tris);
+        let index = 0;
+        const cut = (a, b, k) => {
+          if (!k) return;
+          const x = L(a[0], b[0], k), y = L(a[1], b[1], k);
+          g.line(...a, x, y, C.white, 2.8 - 0.36 * depth);
+          if (depth < 3) token(g, x, y, C.white, 4);
+        };
+        for (const [type] of tris) {
+          const [, a, b, c] = next[index];
+          if (type) {
+            cut(c, a, part(u, 0, 0.42));
+            cut(a, next[index + 1][1], part(u, 0.42, 0.84));
+          } else cut(a, b, part(u, 0, 0.84));
+          index += type ? 3 : 2;
+        }
+        g.ctx.save();
+        g.ctx.globalAlpha = part(u, 0.66, 1);
+        next.forEach(paint);
+        g.ctx.restore();
+      }
+      ink(g, 625, 65, "Tamamlanan kuşak  " + depth, 20);
+      const row = (label, n, y, col) => {
+        ink(g, 508, y, label, 22, col, "left");
+        ink(g, 736, y, n, 25, col, "right");
+        g.rect(508, y + 15, 228, 11, C.tile);
+        g.rect(508, y + 15, 228 * n / tris.length, 11, col);
+      };
+      row("İnce", thin, 121, C.sun);
+      row("Geniş", wide, 202, C.ice);
+      ink(g, 621, 281, "Geniş / ince", 21, C.dim);
+      ink(g, 621, 314, F(wide / thin, 4), 27);
+      note(g, "İnce → 1 ince + 1 geniş", "Geniş → 1 ince + 2 geniş");
     },
     {
       label: "İlk döşeme",
@@ -709,7 +736,7 @@
       ],
       captions: [
         null,
-        ["Çarkın bir dilimini büyüteçle incele. Başlangıçta tek bir ince üçgen var.", null, null],
+        ["Çarkın tek dilimine yakından bak. Kenarı altın orana göre bölen noktayı karşı köşeye birleştirince bir ince, bir geniş üçgen çıkar.", null, null],
       ],
     },
   );

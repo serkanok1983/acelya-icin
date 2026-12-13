@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["etik-ve-ahlak-felsefesi"] = {
   tagline:
     "Belediye planı, kapıdaki katil ve tramvay makası aynı sayfada: toplam fayda, evrensellik sınavı ve altın orta yan yana; hangi kuramın kazandığını ilan etmiyor, sen kaydırıcı ve vakalarla görüyorsun.",
   hook:
-    "Bir belediye kararı elli kişinin işini kolaylaştırırken otuz kişinin yükünü artırıyor. Kazançları ve kayıpları aynı birimle ölçebildiğini düşün. Toplamı bilmek kararı adil bulman için yeter mi?",
+    "Belediye bir meydanı yeniden düzenleyecek. Elli kişi bu karardan yarar görürken otuz kişi zarar görecek. Zarar görenlerden biri söz alıp “Bize ne olacağını da tarttınız mı?” diye soruyor. Onun kaybını ne ölçüde hesaba katarsın?",
   bigIdea: "Bir eylemi değerlendirirken sonucuna, verdiğin söze ya da nasıl biri olmak istediğine bakabilirsin. <strong>Sonuç, ödev ve erdem</strong> aynı olayda farklı ayrıntılara dikkatini çeker. Sayılar kimin ne kazandığını anlatır. Hangi ölçüte neden öncelik vereceğini sen gerekçelendirirsin.",
   story: [
     "Antik Yunan’da etik önce “nasıl iyi yaşanır?” sorusuydu. Aristoteles’in <em>Nikomakhos’a Etik</em>’inde erdem (aretê) alışkanlıkla kazanılan bir ortadır; cesaret korkaklık ile pervasızlık arasında, cömertlik cimrilik ile savurganlık arasında kalır. Eudaimonia — çoğu çeviride mutluluk ya da iyi yaşam — erdemli faaliyette gerçekleşir; kurallar listesi değil, karakter eğitimi ön plandadır. Bu çizgi Hristiyan ahlak felsefesi ve Orta Çağ skolastiğiyle birleşince, ödev ve ilahi buyruk vurgusu güçlendi; ama erdem dili Aristoteles’ten modern karakter etiğine kadar sürekli yeniden okundu.",

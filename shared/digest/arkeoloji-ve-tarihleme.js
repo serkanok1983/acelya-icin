@@ -8,14 +8,14 @@ window.ACELYA_DIGEST["arkeoloji-ve-tarihleme"] = {
   tagline:
     "Bir çukurun dolgusu kestiği tabakadan neden gençtir, bir radyokarbon yaşı neden tek bir yıl değil de birkaç aralık verir? Arkeoloji geçmişin önce sırasını, sonra yaşını bulur; yöntemler birbirini denetler.",
   hook:
-    "Bir kazıda 4 numaralı yangın tabakasının altından MS 351'de basılmış bir sikke çıksa, yangın ne zaman olmuştur? 351'de mi, 351'den sonra mı, yoksa hiç de o yıllarda değil mi? Sikke bir tarih değil, bir sınırdır; arkeolojide hemen her tarih böyle bir sınırdan, bir aralıktan ya da bir sıralamadan kurulur.",
+    "Bir kazıda yangın tabakasının altında MS 351’de basılmış bir sikke buldun. Yangını da 351 yılına tarihler misin? Şimdi kesite yakından bak. Sikke o derinliğe sonradan açılan bir çukurla gelmişse elindeki tarih neyi sınırlar?",
   predict: "Kömür örneğini çevreleyen dolgunun sınırları iki yanda da kesintisiz sürecek mi?",
   transfer: {
     prompt: "Bir evin duvarında, daha eski bir yapının yazıtlı taşı kullanılmış. Yazıtta geçen yıl yeni duvarın tarihini verir mi?",
     answer: "Taş, üzerindeki yazı kazındıktan sonra yeniden kullanılmışsa duvarın yapımı bu işlemden sonra gelir. Yazıttaki yılın neyi tarihlendirdiğini de bilmek gerekir. Taş, ilk kullanımıyla ikinci kullanımı arasında yüzyıllarca beklemiş olabilir."
   },
   bigIdea:
-    "Arkeolojide bir tarih tek bir sayı değil, birbirinden bağımsız yöntemlerin <strong>göreli sırasıyla</strong> (stratigrafi, seriasyon) ve <strong>mutlak aralıklarıyla</strong> (radyokarbon, ağaç halkası, sikke) daraltılmış, varsayımlarıyla birlikte okunması gereken bir olasılık penceresidir.",
+    "Bir buluntunun yaşıyla içinde bulunduğu tabakanın yaşı farklı olabilir. Tabaka bozulmamışsa sikkenin basım yılı, o dolgunun en erken ne zaman oluşabileceğine sınır koyar. İki olayı sıralamak için buluntunun oraya nasıl girdiğini de bilmen gerekir.",
   story: [
     "Üst üste gelme ilkesini ilk kez 1669'da Danimarkalı doğa bilgini Nicolas Steno ortaya koydu: bozulmamış bir dizide alttaki katman üsttekinden önce oluşmuştur. Jeolojide bu ilke yeterince sağlamdır; arkeolojide ise bir sorun vardır: insan yalnız biriktirmez, kazar da. Çöp çukuru, mezar, temel hendeği eski tabakaları keser ve derindeki bir dolgu, kestiği her şeyden genç olabilir. Edward C. Harris bu karmaşayı 1973'te İngiltere'de Winchester kazılarında çalışırken bir diyagrama, bugün adını taşıyan <strong>Harris matrisine</strong> dönüştürdü ve onu ilk kez 1975'te <em>World Archaeology</em> dergisinde yayımladı. Arkeolojik stratigrafinin yasaları ile <em>Principles of Archaeological Stratigraphy</em> kitabı 1979'da geldi.",
     "Sıranın öteki kaynağı buluntuların kendisidir. Flinders Petrie 19. yüzyılın sonunda Mısır'da, Diospolis Parva'da mezarlar kazıyordu ve mezarların ne tarihi vardı ne de onları birbirine göre dizecek bir stratigrafi. Petrie her mezarın içeriğini ayrı bir şeride yazdı, şeritleri benzer içerikliler yan yana gelecek biçimde yeniden dizdi ve yöntemini 1899'da yayımladı. Bu, <strong>seriasyonun</strong> doğuşuydu. Türlerin varlığı yerine oranlarına bakan sıklık seriasyonunu ilk kez 1951'de Brainerd ve Robinson ele aldı.",

@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["isgucune-katilim"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?",
-  "hook": "Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?",
-  "bigIdea": "İstihdam oranı çalışanları çalışma çağındaki nüfusa böler. İşsizlik oranı ise işsizleri işgücüne, yani istihdamdakilerle işsizlerin toplamına böler. Katılım oranı üçüncü bir oran olup işgücünü nüfusa bağlar.",
+  "hook": "Bir kasabada 60 kişi çalışıyor, 10 kişi iş arıyor. İşgücüne on kişi daha katılacak. Bu kişilerin hemen işe başlamasıyla iş aramaya başlaması arasında işsizlik oranı bakımından nasıl bir fark beklersin? İki durumda da katılımın nereye ulaştığına bak.",
+  "bigIdea": "Çalışanlarla işsizler birlikte işgücünü oluşturur. İşsizlik oranı, işsizlerin işgücü içindeki payıdır. İstihdam oranını bulurken çalışanları, katılım oranını bulurken işgücünü çalışma çağındaki nüfusa bölersin.",
   "story": [
     "Yüz çalışma çağındaki yetişkinin 60’ı çalışıyor, 10’u işsiz ve iş arıyor. Kalan 30 kişi başlangıçta işgücüne dahil değil. Bu son gruptan bazı kişiler çalışmaya hazır biçimde iş aramaya başladığında çalışan sayısı aynı kalır.",
     "Bu örnek sabit çalışma çağındaki nüfus ve açıkça tanımlanmış üç durum kullanır. Bir anketin referans haftası, işe hazır olma ve aktif arama ölçütleri değişirse sınıflandırma da değişebilir. Çizelge kişilerin neden iş aramadığını açıklamaz."

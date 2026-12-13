@@ -180,36 +180,52 @@
   add(
     "kalite-kontrol-ve-istatistiksel-surec-kontrolu",
     "Ölçüm sırasını koruyunca ne görünür?",
-    "Bir üretim şeridindeki parçaların çaplarını geçiş sırasıyla ölç. Ardışık kaymayı tek tek tolerans ihlalinden ayır.",
+    "Her parçanın üst kenarını sarı çizgiyle karşılaştır. Ölçüm başlığı ilerledikçe aşağıda aynı sırayla oluşan noktaları izle. Hangi noktalar sıfırın üstünde kalıyor?",
     [
       [
         "Referansı işaretle",
-        "Sarı çizgi hedef çapı, soluk çizgiler bu örnekte seçilmiş şartname sınırlarını gösterir. Ölçüler görünürlük için büyütülür.",
+        "Bu çizimde hedef çaptan 8 mikrometreye kadar sapmaya izin veriliyor. Kesikli çizgiler bu iki sınırı gösteriyor. Küçük farkları görebilmen için çap değişimi büyütüldü.",
       ],
       [
         "Sırayı takip et",
-        "İlk beş parça hedef çevresine dağılırken sonraki beş ölçüm hep hedefin üzerinde kalır.",
+        "İlk beş noktada artı ve eksi sapmalar var. Sonraki beş noktayı sırayla izle. Sarı çizginin üstündeki noktaları say.",
       ],
       [
         "Sinyali yorumla",
-        "Bu dizide bütün parçalar şartname içindedir. Yine de zaman sırasındaki örüntü sürecin araştırılmasını gerektiren bir ipucudur.",
+        "Son beş çapın tümü hedefin üzerinde. Hiçbiri şartnameyi aşmıyor. Ölçüm düzenini ve makine ayarını incelemeye değer mi? Daha uzun bir seriden ne öğrenirsin?",
       ],
     ],
     (p, t) => {
-      const d = [-2, 3, -3, 2, -1, ...(p.choice ? [-2, 3, -1, 2, -3] : [4, 6, 7, 5, 6])],
-        n = Math.min(9, Math.floor(t * 10));
-      p.box(65, 176, 669, 54, stone, null, 21);
+      const d = [-2,3,-3,2,-1,...(p.choice ? [-2,3,-1,2,-3] : [4,6,7,5,6])];
+      const X = i => 94 + 68*i;
+      const elapsed = 9*t, n = Math.floor(elapsed), x = X(elapsed);
+      const value = v => (v>0 ? "+" : "−") + Math.abs(v);
+      p.box(60,139,680,19,stone,null,8);
       for (const i of seq(10)) {
-        const x = 92 + i * 67,
-          r = 18 + d[i] * 0.8;
-        p.dot(x, 176 - r, r, i <= n ? (i === n ? sun : sky) : deep, dim, 2);
-        p.dot(x, 176 - r, 5, deep);
+        const r = 20 + d[i];
+        p.dot(X(i),139-r,r,i<=n ? sky : deep,dim,2);
+        p.dot(X(i),139-r,6,deep);
       }
-      p.line(77, 140, 725, 140, sun, 1);
-      p.dash(75, 126, 724, 126, faint);
-      p.dash(75, 154, 724, 154, faint);
-      p.text(400, 74, "Ölçülen parça   " + (n + 1) + " / 10", 21);
-      p.text(400, 326, "Hedeften sapma   " + (d[n] > 0 ? "+" : "") + d[n] + " µm", 22);
+      p.line(60,99,740,99,sun,2);
+      p.dash(60,83,740,83,faint);
+      p.dash(60,115,740,115,faint);
+      p.box(x-19,53,38,12,sea);
+      p.line(x-9,65,x,78,sea,2);
+      p.line(x+9,65,x,78,sea,2);
+      const Y = v => 251 - 6*v;
+      for (const v of [-8,0,8]) {
+        if (v) p.dash(63,Y(v),737,Y(v),faint);
+        else p.line(63,Y(v),737,Y(v),sun,2);
+        p.text(35,Y(v),v ? value(v) : "0",17,faint);
+      }
+      p.line(x,158,x,308,dim,2);
+      for (const i of seq(n+1)) {
+        const color = i<5 ? sky : sea;
+        if (i>0) p.line(X(i-1),Y(d[i-1]),X(i),Y(d[i]),color,3);
+        p.dot(X(i),Y(d[i]),7,color,white);
+      }
+      p.text(400,29,"Şartname  ·  hedef ±8 µm",20,faint);
+      p.text(400,352,(n+1)+". parça   ·   Hedeften sapma  "+value(d[n])+" µm",23,white);
     },
     {
       label: "Son beş parçanın üretim dizisi",

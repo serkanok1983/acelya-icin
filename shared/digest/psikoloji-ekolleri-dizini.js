@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
   "level": "Lise–Lisans",
   "minutes": 20,
   "tagline": "Psikoloji ekolleri arasında düşünür, kavram ve yaklaşım ara. Her sonuçtan bir dersin açıklamasına veya ilgili atölye seçimine geç.",
-  "hook": "Aynı davranışı bir araştırmacı uyaran ve tepkiyle, öteki ilişki veya kültürel pratikle inceler. Farklı sorular hangi derslere açılır?",
+  "hook": "İki arkadaş konuşurken üçüncü biri geliyor. İkisine de mi sesleniyor, hep aynı kişiye mi dönüyor? Bu küçük ayrımı kaydet. Sonra dizinde Bowen’ı ve üçgen kavramını arayarak hangi ek soruları sorabileceğini incele.",
   "predict": "Üçüncü kişi konuşmaya katıldığında üçgenin bütün kenarları tamamlanacak mı?",
   "transfer": {
     "prompt": "Bir öğrenci “Hata yapınca neden hemen arkadaşlarıma bakıyorum?” diye soruyor. Bu soruyu dizinde ararken “pekiştirme” ve “sosyal karşılaştırma” sana hangi iki araştırma yolunu açar?",
     "answer": "Pekiştirme açısından bakarsan arkadaşlardan gelen yanıtın sonraki bakışların sıklığını değiştirip değiştirmediğini araştırırsın. Sosyal karşılaştırma açısından ise öğrencinin kendi başarısını değerlendirirken kimi ölçüt aldığını sorarsın. Gözlenen bakış aynı kalsa da toplayacağın veriler değişir."
   },
-  "bigIdea": "Bir düşünür ve kavram dizini, psikoloji ekolleri arasında karşılaştırılabilir araştırma soruları ve ayrı kanıt yolları bulmayı kolaylaştırır.",
+  "bigIdea": "Aynı olayı farklı psikoloji ekolleri farklı sorularla ele alır. Bir konuşmada kimlerin birbirine seslendiğini kaydedebilirsin. Bu kayıttan ilişkilerin niteliğini anlayabilmek için konuşmanın içeriğine ve bağlamına da bakman gerekir.",
   "story": [
     "Bir düşünürün adını aradığında çalıştığı konuların kısa karşılığını ve ilgili ders bağlantısını bulursun. Yeni atölyelerde bağlantı doğrudan ilgili yaklaşımı seçer. Mevcut sayfalarda karşılaştırma deneyinin veya dersin başına açılır.",
     "Bir kavram farklı derslerde yeniden görünebilir. Zihinselleştirme araştırması zihinsel durumlara ilişkin çıkarımlar, bağlanma araştırması ise koşullar altında gözlenebilir ilişki örüntüleri hakkında soru sorar. Kavramların birbirine yakınlığı yöntemlerini aynı kılmaz.",

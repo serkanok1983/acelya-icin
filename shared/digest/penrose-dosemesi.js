@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
   "level": "Lise–Lisans",
   "minutes": 30,
   "tagline": "İki üçgeni aynı kuralla böl, sayılarının altın orana yaklaşmasını ölç. Sonra aynı dörtgenlerin neden bazen periyodik bir zemin oluşturabildiğini araştır.",
-  "hook": "Bir zemindeki her parçayı tek tek tarif etmeden, yalnız iki şekil ve bir yerleştirme kuralı verebilir misin? Üstelik zemini ne kadar kaydırırsan kaydır, bütün desen kendisiyle yeniden çakışmasın. Penrose döşemesi bu iki isteği bir araya getirir.",
-  "bigIdea": "<strong>Penrose düzenini yalnız parçaların biçimi değil, nasıl birleşmelerine izin verildiği belirler</strong>; altın oran ise bu yapının ölçeğinde ve parça sıklıklarında görünür.",
+  "hook": "Bir döşemenin ortasında on dilimli bir çark var. Her dilimi aynı kuralla tekrar tekrar bölersen üçgenlerin sayısı katlanır. Yalnızca bir dilimi izleyerek bütündeki iki üçgen türünün oranını bulabilir misin? Aynı biçimlerin tekrarlanması bütün desenin de tekrarlandığı anlamına gelir mi?",
+  "bigIdea": "İnce bir üçgen iki, geniş bir üçgen üç parçaya ayrılır. Bu kural yinelendikçe geniş üçgenlerin sayısının ince üçgenlerin sayısına oranı altın orana yaklaşır. Penrose döşemesinin tamamını anlamak için parçaların nasıl birleştiğine de bakmak gerekir.",
   "story": [
     "Mutfak fayansında küçük bir bölgeyi kopyalayıp iki doğrultuda öteleyerek bütün zemini kurabilirsin. Roger Penrose'un 1970'lerde geliştirdiği döşemeler başka bir düzen olanağını gösterdi: parçalar kurallı biçimde birleşir, fakat sonsuz döşemenin tamamını kendisiyle çakıştıran sıfırdan farklı bir öteleme yoktur. Bu, her küçük motifin yalnız bir kez görüldüğü anlamına gelmez. Yerel bir desenin yeniden bulunmasıyla bütün zeminin bir periyodu olması ayrı şeylerdir.",
     "Tanıdık gösterimlerden biri ince ve kalın iki eşkenar dörtgen kullanır. Kenarlara konan eşleme işaretleri, komşu parçaların hangi yönlerde birleşebileceğini belirler. Bu işaretleri yok sayarsan aynı şekillerle sıradan periyodik zeminler de kurabilirsin. Laboratuvarın son deneyi tam bu karşı örneği görünür kılar: iki biçime sahip olmak tek başına aperiyodiklik demek değildir.",

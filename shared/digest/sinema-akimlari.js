@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
   "level": "Lise–Lisans",
   "minutes": 50,
   "tagline": "Sovyet montajından Yeni Dalga’ya, Yeşilçam’dan Dogme 95’e bir sahnenin biçim ve üretim kararlarını dokuz örnek üzerinden karşılaştır.",
-  "hook": "Bir yolcu peronda bekliyor. Bekleyişi sahnenin süresi, kesilen görüntüler, stüdyo dekoru veya elde kamera ile bambaşka biçimlerde kurabiliriz.",
-  "bigIdea": "Sinema akımları, biçim tercihleriyle onları mümkün kılan tarihsel, toplumsal ve üretim koşulları birlikte incelendiğinde anlaşılır.",
+  "hook": "Altı yolcu gişenin önünde bekliyor. Tekerlek dönüyor, kaşe iniyor, sıra yeniden görünüyor. Bir an için işlerin hızlandığını hissettin mi? Şimdi aynı süreyi kesintisiz planda geçir. En öndeki yolcunun ayaklarına bak.",
+  "bigIdea": "Bir filmde ritmi hem kadrajın içindeki hareket hem de planların sırası kurar. Sahnenin hangi akımla ilişkilendirilebileceğini tartışırken biçim tercihini filmin çekildiği dönemin üretim koşullarıyla birlikte değerlendir.",
   "story": [
     "Bir akım, ortak bir bildiri, bir coğrafyanın üretim ağı veya sonradan eleştirmenlerce kurulmuş bir tarihsel kategori olabilir. Sovyet montajı planlar arası ilişkiyi, dışavurumcu tasarım ise ışık ve dekorun anlatısal gücünü belirginleştirir. İki yol bir filmde kesişebilir.",
     "Klasik Hollywood’da amaçlı karakterler ve süreklilik çoğu zaman yön duygusunu korur. İtalyan yeni gerçekçiliğinin kimi örnekleri gündelik toplumsal çevreye daha çok yer açar. Fransız Yeni Dalgası içinde kamera, kesme ve prodüksiyon olanaklarıyla çeşitli denemeler yapılır.",

@@ -36,49 +36,54 @@
   add(
     "mantik-kapilari",
     "Elde hangi basamakta durur?",
-    "Dört bitlik bir sayıya bir ekle. En sağdaki basamakta doğan elde bayrağını durduğu yere kadar izle.",
+    "Üst sırada başlangıç sayısı, alt sırada sonuç var. Altın renkli çizgiyi sağdan sola izle. Hangi basamağın ötesine geçemiyor?",
     [
       [
         "Birler basamağından başla",
-        "0111 ikilik sistemde yedidir. En sağdaki 1’e bir eklendiğinde yerel sonuç 0, sonraki basamağa gidecek elde 1 olur.",
+        "En sağdaki 1’e bir ekle. İkilik düzende 1 + 1 = 10 eder. Sıfırı aşağıya yaz, eldeki biri sola gönder.",
       ],
       [
         "Eldeyi geçir",
-        "Sağdan ikinci ve üçüncü basamakların her birinde aynı 1 + 1 hesabı tekrarlanır. Alt sıradaki sonuç bitleri sırayla yanar.",
+        "Sağdan ikinci ve üçüncü basamaklarda da birer 1 var. Elde her birine ulaştığında o basamağın yeni değeri 0 olur.",
       ],
       [
         "Sonuç bitlerini oku",
-        "En solda eski bit 0’dır. Gelen elde bu biti 1 yapar ve burada sona erer. Dört basamak birlikte 1000, yani sekizdir.",
+        "En soldaki 0 ile gelen 1’in toplamı 1 eder. Buradan sola yeni bir elde çıkmaz. Alttaki dört bit birlikte 1000, yani sekizdir.",
       ],
     ],
     (g, t) => {
-      const v = g.choice ? [0, 1, 0, 1] : [0, 1, 1, 1],
-        output = g.choice ? [0, 1, 1, 0] : [1, 0, 0, 0],
-        n = Math.min(4, Math.floor(4.99 * t));
-      for (let i = 0; i < 4; i++) {
-        const x = 115 + i * 147,
-          done = 3 - i < n;
-        chip(g, x, 114, 100, 65, v[i], blue);
-        card(g, x, 230, 100, 57, done ? output[i] : "·", done ? mint : edge);
-        g.line(x + 50, 181, x + 50, 228, done ? mint : edge, 2);
-        if (i > 0 && (!g.choice || i === 3)) {
-          const s = phase(t, (3 - i) / 5, (4 - i) / 5);
-          signal(
-            g,
-            [
-              [x, 147],
-              [x - 23, 147],
-              [x - 23, 188],
-              [x - 48, 188],
-              [x - 48, 151],
-            ],
-            s,
-            amber,
-          );
+      const bits = g.choice ? [0, 1, 0, 1] : [0, 1, 1, 1];
+      const at = i => 156 + i * 156;
+      const clock = 4 * t;
+      let carry = 1;
+      const sums = [];
+      for (let i = 3; i >= 0; i--) {
+        const x = at(i), step = 3 - i, k = phase(clock, step, step + 1);
+        const value = bits[i] ^ carry, next = bits[i] & carry;
+        sums[i] = value;
+        const color = carry ? mint : blue;
+        const done = k >= 0.68;
+        chip(g, x - 43, 94, 86, 60, bits[i], k > 0 ? color : faint);
+        card(g, x - 43, 238, 86, 56, done ? value : "·", done ? color : edge);
+        g.line(x, 155, x, 235, edge, 2);
+        if (k > 0) {
+          const u = phase(k, 0, 0.68);
+          signal(g, [[x, 155], [x, 155 + u * 80]], 1, color);
+          if (!done) gem(g, x, 155 + u * 80, 9, color);
         }
+        if (next && i > 0 && k > 0.42) {
+          signal(g, [[x - 51, 123], [at(i - 1) + 51, 123]], phase(k, 0.42, 1), amber);
+          if (k >= 0.83) caption(g, x - 78, 102, "1", amber, 20);
+        }
+        carry = next;
       }
-      caption(g, 400, 61, v.join("") + " + 0001", paper, 27);
-      caption(g, 400, 356, "Alt sıra · sonuç bitleri", faint, 19);
+      caption(g, 400, 49, bits.join("") + " + 0001", paper, 27);
+      caption(g, 712, 130, "+1", amber, 23);
+      const current = Math.max(0, 3 - Math.floor(clock));
+      const receiving = current === 3 || bits.slice(current + 1).every(Boolean);
+      const info = !receiving ? "Elde kalmadı  ·  bit korunur" :
+        bits[current] ? "1 + 1 = 10  ·  elde sola geçer" : "0 + 1 = 1  ·  elde burada durur";
+      caption(g, 400, 354, clock >= 3.83 ? "Sonuç   " + sums.join("") : info, paper, 23);
     },
     {
       label: "Bir eklenecek dört bit",
@@ -162,39 +167,62 @@
   add(
     "bilgisayar-sistemleri-ve-mimarisi",
     "Beş istasyonlu komut hattı",
-    "Üç bağımsız komutu beş aşamadan geçir. İlk komut sonuç yazarken diğerlerinin hangi istasyonda bulunduğunu gör.",
+    "Her renk bir komutu gösteriyor. Üç komutun aynı anda hangi sütunları kullandığını izle. Boş kalan bir istasyon sonraki çevrimi nasıl etkiler?",
     [
       [
         "İlk komutu getir",
-        "Komut sırasıyla getirme, çözme, yürütme, bellek ve yazma aşamalarından geçer. Her istasyon bir çevrim tutar.",
+        "K1 önce bellekten getirilir. Ardından komut çözülür, işlem yürütülür, gerekirse belleğe erişilir ve sonuç yazılır. Bu modelde her aşama bir çevrim sürer.",
       ],
       [
-        "Arkadan gelenleri bindir",
-        "İkinci ve üçüncü bağımsız komut birer çevrim arayla başlar. Aynı fiziksel istasyona aynı çevrimde yalnız bir komut girer.",
+        "Üç komutu birlikte izle",
+        "K1 yürütülürken K2 çözülüyor, K3 ise henüz getiriliyor. Farklı istasyonlarda oldukları için üçü de aynı çevrimde çalışabilir.",
       ],
       [
         "Son komutu çıkar",
-        "Dallanma ve duraklama içermeyen modelde üç komut beşer aşamasını yedi çevrimde tamamlar. İlk sonuca ulaşmak beş çevrim alır.",
+        "K1 beşinci çevrimin sonunda biter. K2 ve K3 peşinden birer çevrim arayla çıkar. Üç komutun tamamı için yedi çevrim yeter.",
       ],
     ],
     (g, t) => {
-      const k = Math.min(g.choice ? 7 : 6, Math.floor(t * (g.choice ? 8 : 7))),
-        names = ["Getir", "Çöz", "Yürüt", "Bellek", "Yaz"],
-        cols = [mint, amber, blue];
-      for (let j = 0; j < 5; j++) {
-        const x = 64 + j * 138;
-        chip(g, x, 83, 111, 53, names[j], faint);
-        g.line(x + 56, 140, x + 56, 282, edge, 1);
-      }
-      for (let i = 0; i < 3; i++) {
-        const stage = k - i - (g.choice && i > 0 ? 1 : 0);
-        for (let s = 0; s <= Math.min(4, stage); s++) {
-          const x = 89 + s * 138,
-            y = 159 + i * 43;
-          card(g, x, y, 62, 33, "K" + (i + 1), s === stage ? cols[i] : edge);
+      const names = ["Getir", "Çöz", "Yürüt", "Bellek", "Yaz"];
+      const colors = [mint, amber, blue];
+      const ticks = g.choice ? 8 : 7;
+      const clock = t * ticks;
+      const k = Math.min(ticks - 1, Math.floor(clock));
+      const x = j => 119 + j * 138;
+      for (let j = 0; j < names.length; j++) {
+        const gap = g.choice && k === j + 1;
+        chip(g, x(j) - 55, 42, 110, 47, names[j], gap ? coral : paper);
+        g.line(x(j), 93, x(j), 276, edge, 1);
+        if (gap) {
+          caption(g, x(j), 115, "boş", coral, 19);
+          g.line(x(j) - 48, 92, x(j) - 48 + 96 * (clock - k), 92, coral, 4);
         }
       }
-      caption(g, 400, 348, k + 1 + ". çevrim", paper, 25);
+      for (let i = 0; i < 3; i++) {
+        const start = i + (g.choice && i ? 1 : 0);
+        const z = clock - start;
+        const y = 140 + i * 54;
+        const color = colors[i];
+        if (z < 0 || (i > 0 && z < 0.18)) {
+          caption(g, 37, y + 6, "K" + (i + 1), faint, 19);
+          continue;
+        }
+        for (let s = 0; s < 5; s++) {
+          if (s >= z) break;
+          const k = phase(z, s, s + 1);
+          const end = x(s) - 49 + 98 * k;
+          g.line(x(s) - 49, y + 21, end, y + 21, color, 4);
+          if (k < 1) dot(g, end, y + 21, 5, color);
+          else if (s < 4) dot(g, x(s), y, 4, color);
+        }
+        const col = Math.min(4, Math.floor(z));
+        const fraction = phase(z, col, col + 0.28);
+        const cx = col ? lerp(x(col - 1), x(col), smooth(fraction)) : i ? lerp(37, x(0), phase(z, 0.18, 0.32)) : x(0);
+        card(g, cx - 32, y - 18, 64, 35, "K" + (i + 1), color);
+        if (z >= 5) caption(g, x(4) + 65, y + 7, start + 5 + ".", color, 19);
+      }
+      caption(g, 400, 342, (k + 1) + ". çevrim   ·   " + (g.choice && k > 0 && k <= 5
+        ? names[k - 1] + " aşaması boş" : "Tamamlanan komut  " + [0, 1, 2].filter(i => clock >= i + 5 + (g.choice && i ? 1 : 0)).length), paper, 21);
     },
     {
       label: "Komut getirme düzeni",

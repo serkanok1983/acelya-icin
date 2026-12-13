@@ -222,31 +222,50 @@
   );
   scene(
     "belgesel-ve-deneysel-sinema",
-    "İskelenin dışındaki yolcular",
+    "Kadrajın dışında kim kaldı?",
     "Aynı iskele kaydını iki kadrajla izle. Yıllık yolcu sayısını görüntüden çıkarabilir misin?",
     [
-      ["Tanıklık", "Geniş plan yalnız kaydın yapıldığı anda iskelede bulunan kişileri gösterir."],
+      ["Tanıklık", "Soldan sağa ilerleyen çizgi, aynı fotoğraftaki yolcuları birer kez saymana yardım ediyor. Çizginin geçtiği her başın üstünde bir işaret beliriyor."],
       [
         "Kırpma",
-        "Dar kadraj kalabalığın bir bölümünü dışarıda bırakır. İskeledeki yolcu sayısı bu seçimle değişmez.",
+        "Altın çerçevenin içinde kalan işaretlerle iskeledeki yolcuları karşılaştır. Sayım değiştiyse kim iskeleden ayrıldı?",
       ],
       [
         "İddia",
-        "Yıldan yıla artışı sınamak için iki yılın eşdeğer tarihlerinde ve aynı sayım usulüyle tutulmuş geçiş kayıtları gerekir.",
+        "Bu yıl daha az yolcu geçtiğini söyleyebilir misin? İki yılın aynı yöntemle tutulmuş geçiş kayıtlarını iste.",
       ],
     ],
     (g, t) => {
-      pier(g, t);
-      const w = g.choice ? 174 + 44 * g.phase(t, 0, 0.8) : 8;
-      g.rect(0, 23, w, 319, "rgba(7,16,23,.85)");
-      g.rect(800 - w, 23, w, 319, "rgba(7,16,23,.85)");
-      g.rect(w, 25, 800 - 2 * w, 314, null, g.colors.gold, 2);
-      film(g, g.choice ? "Dar kadraj • kayıt anı" : "Geniş kadraj • kayıt anı");
+      // Her iki denemede de aynı anı dondur. Yalnız kadrajın kapsadığı alan değişir.
+      pier(g, 0, false);
+      const people = Array.from({ length: 10 }, (_, j) => 58 + 76 * j);
+      people.forEach((x, j) => actor(g, x, 291, 0.65 + (j % 3) * 0.15,
+        j % 3 ? g.colors.teal : g.colors.coral, j % 2 ? -1 : 1));
+      const seenTo = 31 + 738 * g.phase(t, 0, 0.57);
+      const k = g.choice ? g.phase(t, 0.55, 0.96) : 0;
+      const edge = 15 + 219 * k * k * (3 - 2 * k);
+      const visible = people.filter(x => x <= seenTo && x >= edge && x <= 800 - edge);
+      for (const x of people) {
+        if (x > seenTo) continue;
+        g.line(x, 181, x, 202, g.colors.gold, 2);
+        g.circle(x, 176, 6, g.colors.gold, "#322e38", 2);
+      }
+      if (t < 0.57) {
+        g.rect(seenTo - 24, 123, 24, 182, "#ffc46d22");
+        g.line(seenTo, 123, seenTo, 305, g.colors.gold, 3);
+      }
+      g.rect(0, 23, edge, 319, "#081219dc");
+      g.rect(800 - edge, 23, edge, 319, "#081219dc");
+      g.rect(edge, 26, 800 - 2 * edge, 312, null, g.colors.gold, 3);
+      g.rect(263, 52, 274, 45, "#142735dc");
+      g.text(400, 82, "Kadrajda sayılan  " + visible.length, 23, g.colors.paper, "center");
+      film(g, t < 0.57 ? "Çekim anı sabit    •    İlk sayım" :
+        (g.choice ? "Dar kadraj" : "Geniş kadraj") + "    •    Aynı iskele, aynı an");
     },
     ["Geniş kadraj", "Dar kadraj"],
     [
-      "İskele geniş planda görünüyor. Bu karede sayılabilen kişiler, çekim anında görünen yolcuları temsil ediyor.",
-      "Kenarlar kapandığında bazı yolcular kadraj dışında kalıyor. İskeledeki kişi sayısı aynı kalsa da görüntüden yapılan sayım azalıyor.",
+      "Geniş kadrajda on yolcu sayılıyor. Bu sayı yalnızca çekim anındaki görüntüye ait.",
+      "Çerçeve iki yandan üçer kişiyi dışarıda bırakıyor. Kadrajda dört kişi kaldı. Oysa on yolcu da aynı yerde duruyor.",
     ],
   );
   scene(
@@ -416,26 +435,62 @@
     "Bekleyişin ritmi",
     "Perondaki kuyruğu önce kesintisiz izle. Sonra teker ve kaşe planlarıyla kes.",
     [
-      ["Bekleyen beden", "Uzun plan kuyruktaki hareketsizliğin süresini seyirciye doğrudan yaşatır."],
-      ["İki kesme", "Teker döner, kaşe iner. Birbiri ardına gelen hareketler hız duygusu yaratır."],
+      ["Bekleyen beden", "Altı yolcu da sağdaki gişeye dönük. Öndeki kişinin ayaklarının altındaki sarı çizgiyi aklında tut."],
+      ["Planların ritmi", "Uzun planda beklerken arka plandaki treni izle. Öteki denemede tekerlek ve kaşe yakın planda görünüyor. Hangi ritim sana daha hızlı geliyor?"],
       [
         "Geri dönüş",
-        "Kuyruk yerinde kalır. Hız duygusu ile insanların ilerleyişi arasındaki fark görünür olur.",
+        "Öndeki yolcunun yerini sarı çizgiyle karşılaştır. Kurgu sana hız duygusu verdiyse bu duyguyu hangi iki hareket yarattı?",
       ],
     ],
     (g, t) => {
       const i = g.choice ? Math.min(3, Math.floor(t * 4)) : 0;
       if (i === 0 || i === 3) {
-        pier(g, t, false);
-        for (let k = 0; k < 6; k++) actor(g, 217 + k * 57, 292, 0.85, k % 2 ? g.colors.coral : g.colors.teal);
-      } else if (i === 1) wheel(g, 400, 184, 125, t * 12);
-      else {
-        const y = 102 + 68 * Math.sin(g.phase(t, 0.5, 0.75) * Math.PI);
-        g.rect(270, 228, 260, 73, g.colors.paper);
-        g.rect(354, y + 47, 92, 15, "#cd926a");
+        // Sabit kamera, hareketli vagon. Gişenin ve kuyruğun koordinatları değişmez.
+        g.rect(0, 23, 800, 319, "#25394c");
+        g.rect(0, 68, 800, 153, "#567782");
+        const travel = 852 * t;
+        for (let j = -8; j < 8; j++) {
+          const x = 123 * j + travel;
+          g.rect(x, 82, 102, 85, "#203847", "#ceb693", 4);
+          g.path([[x + 8, 91], [x + 45, 91], [x + 90, 157], [x + 49, 157]], null, 0, "#405968", true);
+          g.line(x + 51, 84, x + 51, 166, "#bfa587", 3);
+        }
+        g.rect(0, 182, 800, 9, "#d99568");
+        g.rect(0, 245, 800, 97, "#705647");
+        for (let j = 0; j < 8; j++) g.line(94 + j * 102, 245, 40 + j * 122, 344, "#433d41", 2);
+        g.rect(635, 43, 141, 253, "#724b3b", "#bf9878", 4);
+        g.rect(649, 91, 113, 100, "#233041");
+        g.text(706, 74, "GİŞE", 21, g.colors.paper, "center");
+        g.rect(626, 192, 157, 11, "#bf9878");
+        g.line(526, 296, 597, 296, g.colors.gold, 6);
+        for (let j = 0; j < 6; j++)
+          actor(g, 146 + j * 83, 291, 1.22 + (j % 3) * 0.09, j % 2 ? g.colors.coral : g.colors.teal);
+      } else if (i === 1) {
+        g.rect(0, 23, 800, 319, "#25394c");
+        g.rect(0, 290, 800, 18, "#968776");
+        const a = (t - 0.25) * Math.PI * 8;
+        wheel(g, 400, 169, 119, a);
+        const x = 400 + 65 * Math.cos(a), y = 169 + 65 * Math.sin(a);
+        g.line(x, y, 795, 169, "#b87557", 16);
+        g.circle(x, y, 12, "#142735", g.colors.gold, 5);
+      } else {
+        const press = Math.sin(g.phase(t, 0.5, 0.75) * Math.PI);
+        const y = 65 + 94 * press;
+        g.rect(0, 23, 800, 319, "#724b3b");
+        g.rect(221, 221, 358, 85, g.colors.paper);
+        for (let j = 0; j < 9; j++) g.line(291, 225 + 9 * j, 291, 229 + 9 * j, "#87503a", 2);
+        if (t >= 0.625) {
+          g.rect(349, 234, 102, 48, null, "#ac4838", 3);
+          g.text(400, 267, "GEÇTİ", 21, "#ac4838", "center");
+        }
+        g.rect(336, y + 47, 128, 15, "#cd926a");
         g.rect(378, y, 44, 50, "#99755c");
+        g.circle(400, y, 27, "#97684c", "#e2b57c", 3);
       }
       film(g, ["Peronda kuyruk", "Vagon tekeri", "Gişede kaşe", "Yine aynı kuyruk"][i]);
+      if (g.choice) for (const x of [210, 400, 590]) g.line(x, 318, x, 337, g.colors.coral, 4);
+      g.line(20, 328, 780, 328, "#132636", 6);
+      g.line(20, 328, 20 + 760 * t, 328, g.colors.gold, 4);
     },
     ["Tek uzun plan", "Kesilmiş sıra"],
     [
@@ -509,37 +564,48 @@
   ];
   scene(
     "sinemada-mizansen",
-    "Işık boşluğu böler",
+    "Önce yüz mü, kapı mı?",
     "Oyuncu ile kapının yerini koru. Işık ikisinden hangisini ilk bakışta seçtiriyor?",
     [
-      ["Yerleşim", "Oyuncu solda, kapı sağda. Aralarındaki mesafe geniş planda okunur."],
+      ["Yerleşim", "Solda yüzü kapıya dönük bir oyuncu var. Eşiğe olan uzaklığına ve ikisinin arasındaki boşluğa bak."],
       [
         "Işık",
-        "Işık konisi yerde ve duvarda iz bırakır. Koninin içine giren ayrıntının çevresine göre parlaklığı artar.",
+        "Duvardaki ışık çemberi daralırken kenarını izle. Işık durduğunda hangi ayrıntı aydınlıkta kaldı?",
       ],
       [
         "Yorum",
-        "Yüz aydınlandığında bakışı, kapı aydınlandığında eşiği incele. Bu iki vurgu aynı yerleşimi farklı okumaya davet eder.",
+        "Yüzdeki bakışla kapının eşiğini ayrı ayrı düşün. İki çekimde de yerleşim aynı kaldığı hâlde merak ettiğin şey değişti mi?",
       ],
     ],
     (g, t) => {
       room(g);
       door(g, 529, 65, 115, 212);
       actor(g, 230, 288, 1.65, "#a68573");
-      let x = (g.choice ? 578 : 227) + 16 * Math.cos(t * Math.PI);
-      g.path(
-        [
-          [x - 123, 24],
-          [x - 93, 24],
-          [x + 101, 278],
-          [x - 51, 278],
-        ],
-        null,
-        0,
-        "rgba(255,206,138,.31)",
-        true,
-      );
-      film(g, "Sabit kamera  •  iki ışık düzeni");
+      const p = g.phase(t, 0.02, 0.93), u = p * p * (3 - 2 * p);
+      const x = 400 + u * (g.choice ? 180 : -167);
+      const y = 126 + u * (g.choice ? 123 : 40);
+      const radius = 244 - u * (g.choice ? 110 : 143);
+      const shade = g.ctx.createRadialGradient(x, y, 12, x, y, radius);
+      shade.addColorStop(0, "rgba(255,217,163,0.18)");
+      shade.addColorStop(0.58, "rgba(255,210,140,0.08)");
+      shade.addColorStop(0.85, "rgba(255,210,140,0.25)");
+      shade.addColorStop(0.864, "rgba(7,14,27," + (0.26 + u * 0.41) + ")");
+      shade.addColorStop(1, "rgba(7,14,27," + (0.32 + u * 0.46) + ")");
+      g.rect(0, 22, 800, 321, shade);
+      const beam = g.ctx.createLinearGradient(400, 22, x, y);
+      beam.addColorStop(0, "#ffd79608");
+      beam.addColorStop(1, "#ffdf991e");
+      g.path([[373, 21], [427, 21], [x + radius * 0.64, y + 22],
+        [x - radius * 0.64, y + 22]], null, 0, beam, true);
+      if (g.choice) {
+        g.ctx.save();
+        g.ctx.globalAlpha = u;
+        g.line(537, 276, 637, 276, "#fff4ba", 6);
+        g.path([[537, 279], [637, 279], [683, 342], [493, 342]], null, 0, "#ffcd7b73", true);
+        g.ctx.restore();
+      }
+      film(g, t < 0.78 ? "Sabit kamera   •   Işığın yönünü izle" :
+        g.choice ? "Kapı eşiği   •   Kim gelebilir?" : "Oyuncunun yüzü   •   Kimi bekliyor?");
     },
     ["Yüze ışık", "Kapıya ışık"],
     [

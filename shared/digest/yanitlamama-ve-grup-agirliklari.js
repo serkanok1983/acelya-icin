@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yanitlamama-ve-grup-agirliklari"] = {
-  "predict": "Mahalleleri eşit ağırlıkla hesaplarsan süre ham ortalamaya göre hangi yönde değişecek?",
+  "predict": "İki kurs grubunun ortalamasına eşit ağırlık verdiğinde hesaplanan süre bütün yanıtların ham ortalamasına göre artacak mı, azalacak mı?",
   "transfer": {
     "prompt": "Bir tiyatroda seyircilerin dörtte biri öğrenci. Ankete ise öğrenciler ve diğer seyirciler eşit sayıda katılıyor. Grupların ortalama puanları sırasıyla 8 ve 4 ise seyirci dağılımına göre düzeltilmiş ortalama kaçtır?",
     "answer": "Yanıtları doğrudan birleştirince iki grup eşit ağırlık alır ve ortalama 6 çıkar. Seyirci paylarını kullanırsan 8 × 0,25 + 4 × 0,75 = 5 bulursun. Bu düzeltme her grubun içindeki yanıtlamama sorununu tek başına çözmez."
@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["yanitlamama-ve-grup-agirliklari"] = {
   "level": "Lisans",
   "minutes": 25,
   "tagline": "Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?",
-  "hook": "Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?",
-  "bigIdea": "Yanıt sayıları grup büyüklüklerini yansıtmıyorsa ham ortalama ile grup paylarına göre ağırlıklı ortalama ayrışabilir.",
+  "hook": "Sabah ve akşam kurslarına eşit sayıda kişi katılıyor. Sabah grubundan 40 anket döndü. Akşam grubundan daha az yanıt geldiğinde kursun ortalama hazırlık süresini hangi yanıtlar daha çok etkiler?",
+  "bigIdea": "Ham ortalamada her yanıt eşit ağırlık alır. İki grup gerçekte eşit büyüklükteyse grup ortalamalarına eşit ağırlık vermek de mümkündür. Bu düzeltme, aynı grupta yanıt verenlerle vermeyenler arasındaki olası farkı gidermez.",
   "story": [
     "Bir kursun sabah ve akşam oturumunda eşit sayıda katılımcı vardır. Hazırlık süresi sabah yanıtlarında ortalama 10, akşam yanıtlarında ortalama 20 dakikadır. Sabah grubundan 40 yanıt alınmıştır. Akşamdan gelen yanıtları artırıp azaltırken bu iki grup ortalamasını sabit tutuyorsun.",
     "Grup ağırlığı gözlenen bileşim farkına müdahale eder. Akşam grubunda hızlı hazırlananlar daha sık cevap verdiyse gözlenmeyen bu fark sürer. Geri arama veya bağımsız bir kayıt olmadan grupların içindeki yanıtlamama etkisini ölçtüğünü iddia edemezsin."

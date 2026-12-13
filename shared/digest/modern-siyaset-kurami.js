@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
   "level": "Lise–Lisans",
   "minutes": 55,
   "tagline": "Kamusal eylem, özgürlük, hak sahipliği ve bakım nasıl farklı adalet soruları doğurur? Dokuz düşünürün ölçütlerini bir örnek üzerinden sınamayı dene.",
-  "hook": "Bir belediye ortak çalışma ve bakım merkezi kuruyor. Kimlerin konuşabildiği, kimin hangi kaynağa eriştiği ve merkezi yönetme yetkisinin sınırı nasıl değerlendirilebilir?",
-  "bigIdea": "Siyasal kuramlar bir kurumun meşruiyetini, özgürlük koşullarını ve adaletini farklı ölçütlerle gerekçelendirir. Bu ölçütler aynı sorun için ayrı kanıtlar isteyebilir.",
+  "hook": "Bir belediye iki mahalleye çalışma alanı açacak. Bir plan en az hizmet alan mahalleye daha çok yer ayırıyor. Öteki plan toplamda daha çok kişiye yer sağlıyor. Hangi planın daha adil olduğunu söylemek için önce hangi soruyu yanıtlamalısın?",
+  "bigIdea": "Bir dağılımı değerlendirirken toplamı ve en az pay alanın durumunu ayrı ayrı hesaplayabilirsin. Hangi sayının kararı belirleyeceği, savunduğun adalet anlayışına bağlıdır. Bu küçük model, siyasal kuramların dayandığı ölçütlerden yalnızca ikisini karşılaştırır.",
   "story": [
     "Arendt İnsanlık Durumu’nda (1958) çoğulluk içinde konuşma ve birlikte eyleme ağırlık verir. Schmitt Siyasal Kavramı’nın 1932 baskısında siyasal ayrımın dost ve düşman üzerinden belirebileceğini savunur. Bu görüş, Schmitt’in Nazi rejimiyle ilişkisi ve dışlama sorunlarıyla tarihsel bağlamda ele alınır. Berlin’in 1958 tarihli İki Özgürlük Kavramı, dış müdahalenin yokluğu ile kişinin kendi yaşamını yönlendirmesi arasında ayrım yapar.",
     "Rawls Bir Adalet Teorisi’nde (1971) temel özgürlükler, adil fırsat eşitliği ve en az avantajlıların konumunu birlikte ele alır. Nozick Anarşi, Devlet ve Ütopya’da (1974) hak sahipliğinin tarihini tartışır. MacIntyre (1981) pratiklerin içsel iyilerine, Taylor (1992) tanınmaya odaklanır. Okin (1989) aile içi bakım yükünü, Young (1990) ise katılımı sınırlayan kurumsal ilişkileri adalet tartışmasına taşır.",

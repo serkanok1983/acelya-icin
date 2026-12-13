@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["kalite-kontrol-ve-istatistiksel-surec-kontrolu"] = {
   "level": "Lise–Lisans",
   "minutes": 24,
   "tagline": "Bir üretim dizisinde normal değişkenliği, ortalama kaymasını ve şartname dışına çıkmayı ayrı ayrı okuyun.",
-  "hook": "Boyu şartnameye uyan bir parçanın ölçümü neden alarm verebilir? Kontrol grafiği o parçanın kullanılabilirliğinin ötesinde, ölçümü üreten sürecin geçmişine bakar.",
-  "bigIdea": "Kontrol limiti süreçten, şartname sınırı üründen gelir. İkisi iki farklı soruya yanıt verir.",
+  "hook": "Bir üretim hattından çıkan on parça da şartnameye uyuyor. Yine de son beş parçanın çapı hedefin hep aynı tarafında kaldıysa neyi araştırırsın? Önce parçaları tek tek incele, sonra üretim sırasındaki izlerine bak.",
+  "bigIdea": "Şartname sınırı bir parçanın kabul edilip edilmeyeceğini belirler. Kontrol limitleri ise sürecin geçmişteki değişkenliğinden hesaplanır. Art arda gelen ölçümlerin aynı yönde sapması, koşulları incelemek için bir ipucudur. Bu gözlem tek başına ayarın bozulduğunu kanıtlamaz.",
   "story": [
     "Üretim tezgâhı zaman içinde aynı ayarda kalsa bile ölçüler az çok değişir. Ölçüm dizisindeki bir kayma takımın değiştiğini düşündürebilir. Bir kontrol sinyali, nedenin araştırılması için bir işarettir. Sinyalin kaynağını veri tek başına söylemez.",
     "Ürün şartnamesi tasarım gereksiniminden gelir. Çok geniş bir şartnamede tüm parçalar kabul edilebilirken bir ayar kayması görülebilir. Çok dar bir şartnamede ise süreç istikrarlı biçimde çalışıp bazı parçalar şartnameyi aşabilir."

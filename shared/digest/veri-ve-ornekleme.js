@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
-  "predict": "On ölçümün ortalaması gölün genel ortalamasından hangi yönde ve ne kadar sapar?",
+  "predict": "On ölçümün ortalaması gölün genel ortalamasından hangi yönde ve yaklaşık kaç derece sapar?",
   "transfer": {
     "prompt": "Bir okul kantininde öğle yemeği memnuniyetini ölçmek için her gün aynı saatte sıradaki ilk 100 öğrenciye soruyorsun. Bir ay sonunda bütün öğrencilerin görüşünü öğrenmiş olur musun?",
     "answer": "Kantine hiç gelmeyenler ve geç gelenler yanıtlarda görünmeyebilir. Aynı öğrencilerden her gün yanıt almak da yeni kişilere ulaşmakla aynı bilgiyi sağlamaz. Okul listesinden rastgele seçim yapıp kantini kullanmayanlara da nedenini sorabilirsin."
@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
   level: "Lise",
   minutes: 30,
   tagline: "Veri türlerini tanı, aynı evrenden farklı yöntemlerle örneklem çek ve dağılımı histogram, ortalama ve ortancayla özetle.",
-  hook: "Merkezdeki bir durakta 80 yolcuyla konuştun. Aynı durakta 800 kişiyle konuşursan kentteki yolculuk süresini daha iyi tahmin eder misin? Yanıtını vermeden önce çeperde oturan birinin örneklemine nasıl girebileceğini düşün.",
-  bigIdea: "Örneklemin kimi kapsadığını ve kullandığın özetin dağılımın hangi özelliğini gösterdiğini birlikte düşün.",
+  hook: "Bir gölün sıcaklığını ölçmek için on hakkın var. Hepsini kıyıda mı kullanırsın, yoksa gölün içlerine doğru da ilerler misin? Bu seçimle kent merkezindeki tek bir durakta yolculuk sürelerini sormak arasında nasıl bir benzerlik var?",
+  bigIdea: "Bir <strong>örneklem</strong> seçerken ilk soru, kimi ya da nereyi dışarıda bıraktığındır. Sürekli aynı sıcak kıyıda ölçüm yaparsan daha çok ölçüm almak, uzaktaki serin suyun ortalamaya katkısını göstermez.",
   story: [
     "Kurgusal bir kent, ulaşım süresini ölçmek için önce merkezdeki duraklara anketör gönderiyor. Merkezde daha kısa yolculuklar var. İlk ölçüm merkezdeki yolcular için işe yarayabilir. Kentin bütünü hakkında aynı güvenle konuşmak için çeperdeki yolcuların da ölçüme girme şansı olmalı.",
     "Bu atölyede 120 yolculuğun tamamını görebiliyoruz. Bu yüzden örneklem ortalamasını gerçek evren ortalamasıyla karşılaştırmak mümkün. Saha araştırmasında evrenin ortalaması genellikle bilinmez. Araştırmayı okurken önce kimi saymak istediklerine, sonra kayıtlara kimlerin girebildiğine bak.",

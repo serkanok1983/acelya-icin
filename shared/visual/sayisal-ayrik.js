@@ -140,41 +140,67 @@
   define(
     book,
     "pick-teoremi",
-    "Kafesin içini ve kenarını ayrı say",
-    "Birim kareli bir kâğıda çizilmiş dikdörtgenin alanını önce karelerle, sonra yalnızca kafes noktalarıyla ölç.",
+    "Köşeler neden bir eksiltir?",
+    "Dikdörtgenin alanını önce karelerle ölç. Sonra iç ve sınır noktalarını say. İki hesabı eşitlemek için neden bir çıkarman gerektiğini köşelerde ara.",
     [
       [
-        "Kareleri döşe",
-        "Her küçük kare bir birimkare alan kaplıyor. Çerçevenin eni değişse de yüksekliği iki.",
+        "İç noktaları say",
+        "Her küçük karenin alanını dört köşesine eşit dağıt. Bir iç noktada dört çeyrek buluşur. Bu yüzden her iç noktanın payı bir tam karedir.",
       ],
       [
-        "Noktaları ayır",
-        "İç noktalar turkuaz, sınır noktaları altın renkte. Köşeleri sınırda birer kez say.",
+        "Sınırı dolaş",
+        "Kenar üzerindeki bir noktada iki çeyrek buluşur. Altın izi köşelere kadar izle. Dikdörtgenin köşelerinde de iki kare buluşuyor mu?",
       ],
       [
-        "İki hesabı eşleştir",
-        "İç noktaya bir, sınır noktasına yarım ağırlık ver ve bir çıkar. Çıkan sayı döşenen karelerin sayısıdır.",
+        "Fazlayı çıkar",
+        "Dört köşeye de yarımşar pay verirsen her biri için çeyrek fazla sayarsın. Toplamda bir çıkar. Bu açıklama dikdörtgen için geçerli. Pick bağıntısı basit kafes çokgenlerine de uygulanır.",
       ],
     ],
     (g, t) => {
-      const w = g.choice ? 6 : 4,
-        s = 64,
-        x = 400 - (w * s) / 2,
-        y = 108;
-      for (let i = 0; i < w; i++)
-        for (let j = 0; j < 2; j++)
-          g.rect(x + i * s, y + j * s, s, s, (i + 2 * j) / (w + 2) < t ? "#39736d" : "#233c47", C.grid, 2);
-      for (let i = 0; i <= w; i++)
-        for (let j = 0; j <= 2; j++) {
-          const edge = i === 0 || i === w || j === 0 || j === 2;
-          token(g, x + i * s, y + j * s, edge ? C.sun : C.ice, 4 + 4 * part(t, 0.2, 0.64));
+      const w = g.choice ? 6 : 4, s = 67, x = 400 - w * s / 2, y = 89;
+      const point = (i, j) => [x + s * i, y + s * j];
+      const border = [];
+      for (let i = 0; i < w; i++) border.push(point(i, 0));
+      border.push(point(w, 0), point(w, 1));
+      for (let i = w; i > 0; i--) border.push(point(i, 2));
+      border.push(point(0, 2), point(0, 1));
+      const fill = part(t, 0, 0.3) * (w - 1), trace = part(t, 0.3, 0.77) * border.length;
+      for (let i = 0; i < w; i++) {
+        for (let j = 0; j < 2; j++) {
+          g.rect(...point(i, j), s, s, C.tile, C.dim, 1.2);
+          for (const a of [i, i + 1]) {
+            for (const b of [j, j + 1]) {
+              const [u, v] = point(a, b);
+              const edge = border.findIndex(([X, Y]) => X === u && Y === v);
+              const k = edge < 0 ? part(fill, a - 1, a) : part(trace, edge, edge + 1);
+              const size = 31 * k;
+              g.rect(u + (a === i ? 1 : -1 - size), v + (b === j ? 1 : -1 - size),
+                size, size, edge < 0 ? "#34877f" : "#936930");
+            }
+          }
         }
-      ink(g, 400, 289, w + " × 2 = " + 2 * w + " birimkare", 24);
-      note(
-        g,
-        w - 1 + " iç nokta · " + (2 * w + 4) + " sınır noktası",
-        w - 1 + " + " + (w + 2) + " − 1 = " + 2 * w,
-      );
+      }
+      for (let i = 1; i < w; i++) token(g, ...point(i, 1), i <= fill ? C.ice : C.dim, 8);
+      border.forEach(([u, v], i) => {
+        const [X, Y] = border[(i + 1) % border.length];
+        const k = part(trace, i, i + 1);
+        if (k) g.line(u, v, L(u, X, k), L(v, Y, k), C.sun, 4);
+        token(g, u, v, k === 1 ? C.sun : C.dim, 7);
+      });
+      const correction = part(t, 0.77, 0.98) * 4;
+      for (let i = 0; i < 4; i++) {
+        const [u, v] = point(i % 2 ? w : 0, i < 2 ? 0 : 2);
+        const k = part(correction, i, i + 1);
+        if (k) {
+          g.circle(u, v, 15 * k, null, C.red, 3);
+          ink(g, u + (i % 2 ? 54 : -54), v + 7, "¼", 25, C.red);
+        }
+      }
+      ink(g, 400, 47, w + " × 2 birimlik dikdörtgen", 24);
+      ink(g, 247, 283, "İç  " + Math.floor(fill), 23, C.ice);
+      ink(g, 546, 283, "Sınır  " + Math.floor(trace), 23, C.sun);
+      ink(g, 400, 355, correction === 4 ? (w - 1) + " + " + border.length + "/2 − 1 = " + (2 * w) + " birimkare"
+        : t < 0.3 ? "Dört çeyrek bir tam eder." : "Köşeye kaç çeyrek düşer?", 24);
     },
     {
       label: "Dikdörtgenin eni",
@@ -461,41 +487,58 @@
   define(
     book,
     "ramsey-ucgenleri",
-    "Altı kişi arasında kaçışsız üçgen",
-    "Her iki kişi arasına altın veya mavi bir bağ koy. Bir kişiden çıkan beş bağın en az üçü aynı renkte olmak zorunda.",
+    "Beş bağdan bir üçgene",
+    "Altı arkadaşın her ikilisi ya birlikte şarkı söyledi ya da söylemedi. Birinci durumu altın, ikincisini mavi bir çizgiyle göster. Birbirine aynı renkle bağlı üç kişi bulabilir misin?",
     [
       [
-        "Bir kişiyi seç",
-        "Seçilen kişinin üç altın komşusunu bul. Bu üç komşu arasında yalnızca üç bağ incelenir.",
+        "A’dan başla",
+        "A’dan beş bağ çıkıyor. İki rengin her birinden en fazla iki bağ olsaydı toplam dört ederdi. Demek ki en az üç bağ aynı renkte. Burada B, C ve D’ye gidenler altın.",
       ],
       [
-        "Komşulara bak",
-        "Aralarında altın bir bağ varsa seçilen kişiyle altın üçgen oluşur. Böyle bir bağ yoksa kendi aralarındaki üç bağ mavidir.",
+        "Üç komşuyu incele",
+        "B, C ve D arasındaki bağlara bak. B ile D ve C ile D maviyle bağlanıyor. Geriye B ile C arasındaki bağ kaldı. Bu bağın iki ucundan A’ya giden çizgileri hatırla.",
       ],
       [
-        "Üçgeni çıkar",
-        "Koşulu değiştirerek iki olasılığı da gör. Altı kişilik tam ağ hangi iki renkle boyanırsa boyansın bu akıl yürütme çalışır.",
+        "İki yolu da dene",
+        "Üç komşu arasında bir altın bağ varsa uçları A ile altın bir üçgen kurar. Hiç yoksa üç komşu kendi aralarında mavi bir üçgen oluşturur. Renklerin adlarını değiştirsen de akıl yürütme geçerlidir.",
       ],
     ],
     (g, t) => {
       const p = Array.from({ length: 6 }, (_, i) => [
-          346 + 156 * Math.cos(-pi / 2 + (i * U) / 6),
-          187 + 132 * Math.sin(-pi / 2 + (i * U) / 6),
-        ]),
-        tri = g.choice ? [0, 1, 2] : [1, 2, 3];
-      for (let i = 0; i < 6; i++)
-        for (let j = i + 1; j < 6; j++) {
-          const gold =
-              (i === 0 && j <= 3) ||
-              (g.choice && i === 1 && j === 2) ||
-              (i >= 1 && j >= 4 && (i + j) % 2 === 0),
-            selected = tri.includes(i) && tri.includes(j);
-          g.line(...p[i], ...p[j], gold ? C.sun : C.sky, selected ? 1 + 5 * part(t, 0.43, 0.91) : 1.5);
+        282 + 203 * Math.cos(-pi / 2 + i * U / 6),
+        181 + 135 * Math.sin(-pi / 2 + i * U / 6),
+      ]);
+      const tri = g.choice ? [0, 1, 2] : [1, 2, 3], color = g.choice ? C.sun : C.sky;
+      const pairs = [[0, 5], [0, 4], [0, 3], [0, 2], [0, 1], [1, 3], [2, 3], [1, 2]];
+      for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++)
+        g.line(...p[i], ...p[j], C.grid, 1.5);
+      const connect = (i, j, k, col, width) => {
+        if (!k) return;
+        const [x, y] = p[i], [X, Y] = p[j];
+        const u = L(x, X, k), v = L(y, Y, k);
+        g.line(x, y, u, v, col, width);
+        if (k < 1) token(g, u, v, col, 7);
+      };
+      pairs.forEach(([i, j], n) => {
+        const start = n < 5 ? n * 0.062 : 0.35 + (n - 5) * 0.11;
+        const k = part(t, start, start + 0.14);
+        const col = (i === 0 && j <= 3) || (n === 7 && g.choice) ? C.sun : C.sky;
+        connect(i, j, k, col, 3);
+        if (n >= 5) {
+          const y = 134 + (n - 5) * 43;
+          ink(g, 572, y, "ABCD"[i] + "–" + "ABCD"[j], 22);
+          g.line(620, y - 7, 715, y - 7, C.grid, 3);
+          if (k) g.line(620, y - 7, 620 + 95 * k, y - 7, col, 6);
         }
-      for (let i = 0; i < 6; i++) node(g, ...p[i], 17, "ABCDEF"[i], i === 0 ? C.sun : C.white);
-      ink(g, 627, 143, g.choice ? "B–C altın" : "B–C mavi", 19);
-      ink(g, 627, 193, g.choice ? "A, B, C" : "B, C, D", 25, g.choice ? C.sun : C.sky);
-      note(g, "A’nın üç altın komşusu · B, C, D", "Üç bağı izle");
+      });
+      const u = part(t, 0.71, 0.97);
+      if (u === 1) g.path(tri.map(i => p[i]), null, 0, g.choice ? "#ffc46d30" : "#91bdff32", true);
+      tri.forEach((a, n) => connect(a, tri[(n + 1) % 3], part(3 * u, n, n + 1), color, 7));
+      p.forEach(([x, y], i) => node(g, x, y, 19, "ABCDEF"[i],
+        u === 1 && tri.includes(i) ? color : i === 0 ? C.sun : C.white));
+      ink(g, 627, 78, "Komşuların bağları", 21, C.dim);
+      ink(g, 630, 290, u < 1 ? "Hangi üçlü?" : g.choice ? "Altın ABC" : "Mavi BCD", 26, u < 1 ? C.white : color);
+      note(g, "Gri bağlar henüz incelenmedi.", t < 0.35 ? "" : "A’nın altın komşuları  B, C, D");
     },
     {
       label: "B ile C arasındaki bağ",

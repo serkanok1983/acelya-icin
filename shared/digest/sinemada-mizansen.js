@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Özgün bir mekân taslağında kadrajı, ışığı, renkleri, dekoru, kostümü ve oyuncunun konumunu değiştirerek dikkatin nasıl yöneldiğini izle.",
-  "hook": "Oyuncu ve kapı yerinde duruyor olsa bile ışığı, kadrajı veya kostümü değiştirdiğinde seyirci bambaşka bir ayrıntıyı önce görebilir.",
-  "bigIdea": "Mizansen sahneye konan kişiler, ışık, dekor, kostüm ve hareket arasındaki düzeni kurar. Kadraj bu düzenin seyirciye görünme biçimini seçer.",
+  "hook": "Bir odada bir oyuncu, kapalı bir kapı ve aralarında geniş bir boşluk var. Işık yüze düştüğünde kim bekliyor diye sorabilirsin. Aynı ışık kapıya çevrildiğinde sahnede ne olmasını beklersin?",
+  "bigIdea": "Mizansen, mekânı, oyuncunun duruşunu, ışığı ve kostümü bir araya getirerek dikkati yönlendirir. Işığın nerede toplandığını tarif edebilirsin. Bunun sahneye nasıl bir anlam kattığını ise gördüğün ayrıntılara dayanarak yorumlarsın.",
   "story": [
     "Dekor, kostüm, ışık ve oyuncu yerleşimi çekimden önce ve çekim sırasında düzenlenebilir. Kadrajın ölçeği ve bakış konumu bunların ne kadarını seçtiğimizi belirler. Aynı setten çekilen geniş, orta ve yakın planlar, seyirciye mekân hakkında farklı bilgi payları verir.",
     "Işık yönü ve karşıtlık bir yüzeyi başka yüzeylerden ayırabilir. Renk ilişkisi, koyu-açık derecesi veya tekrar edilen bir nesnenin yeriyle birlikte çalışır. Bu örnekteki düz renkli şema dikkatin dağılımını tartıştırır. Mercek, pozlama veya gerçek cilt tonunun fiziksel simülasyonu değildir.",

@@ -1,11 +1,11 @@
-// node scripts/check-visual-scenes.mjs [--slug pong] [--partial] [--base https://.../] [--jobs 3]
+// node scripts/check-visual-scenes.mjs [--slug pong] [--partial] [--base https://.../] [--jobs 3] [--webkit]
 import assert from "node:assert/strict";
 import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 import { assertCanvasDrawn, canvasInk } from "./lib/canvas-check.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -14,6 +14,7 @@ const { values: opts } = parseArgs({
     base: { type: "string" },
     slug: { type: "string", multiple: true },
     partial: { type: "boolean" },
+    webkit: { type: "boolean" },
     jobs: { type: "string", default: "3" },
   },
 });
@@ -449,6 +450,21 @@ async function checkPlayerControls(page, host) {
   );
   await zoom.click();
   assert.equal(await zoom.getAttribute("aria-pressed"), "false");
+  const portrait = page.viewportSize();
+  if (portrait.width >= portrait.height) return;
+  // Duraklatılmış bir sahne de telefon döndüğünde yeni çözünürlükte çizilmeli.
+  const position = await rail.inputValue();
+  for (const size of [{ width: portrait.height, height: portrait.width }, portrait]) {
+    await page.setViewportSize(size);
+    await page.waitForFunction(({ width }) => {
+      const canvas = document.querySelector("#gorsel-anlatim").shadowRoot.querySelector(".frame canvas");
+      const pixels = canvas.getBoundingClientRect().width * Math.min(devicePixelRatio, 2);
+      return innerWidth === width && pixels > 120 &&
+        Math.abs(canvas.width - pixels) <= 1 && canvas.width === 2 * canvas.height;
+    }, size, { timeout: 5000 });
+    assert.equal(await rail.inputValue(), position, "Yön değişince oynatma konumu değişti");
+    assertCanvasDrawn(await canvasInk(host.locator(".frame canvas")), { minInk: 40, minDistinct: 3 });
+  }
 }
 
 // Tarayıcı saatini denetleyerek aynı süre boyunca gerçek oynatıcının
@@ -702,7 +718,7 @@ try {
     await new Promise((ready, reject) => server.once("error", reject).listen(0, "127.0.0.1", ready));
     base = new URL("http://127.0.0.1:" + server.address().port + "/");
   }
-  browser = await chromium.launch();
+  browser = await (opts.webkit ? webkit : chromium).launch();
   const sampleUrl = new URL(slugs[0] + ".html", base).href;
   await checkPlaybackRates(browser, sampleUrl);
   await checkForecastNotebook(browser, sampleUrl);

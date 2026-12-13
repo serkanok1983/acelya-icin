@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["esdeger-hane-geliri"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?",
-  "hook": "Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?",
-  "bigIdea": "Ölçekte ilk yetişkin 1, ikinci yetişkin 0,5, 14 yaşından küçük her çocuk 0,3 birimdir. Eşdeğer gelir hanenin kullanılabilir gelirinin bu ağırlıklar toplamına bölümüdür.",
+  "hook": "İki yetişkinin yaşadığı eve iki kişi daha taşınıyor. Aynı buzdolabını kullanıyor, aynı mutfağı ısıtıyorlar. Gelir değişmezse kişi başına düşen tutar yarıya iner. Peki ortak giderleri de hesaba kattığında yaşam düzeyini nasıl karşılaştırırsın?",
+  "bigIdea": "Değiştirilmiş OECD ölçeğinde ilk yetişkinin ağırlığı 1’dir. Diğer üyelerin her biri için 14 yaşını doldurmuşsa 0,5, daha küçükse 0,3 eklenir. Kullanılabilir hane gelirini bu ağırlıkların toplamına bölünce eşdeğer gelir bulunur.",
   "story": [
     "İki yetişkinin toplam kullanılabilir geliri 4.200 birim. Haneye çocuklar katıldıkça geliri önce kişi sayısına, sonra değiştirilmiş OECD ölçeğinin tüketim birimlerine böl. Bu işlemler aynı geliri iki farklı varsayımla paylaştırır.",
     "Eşdeğer gelir her kişinin cebine giren tutarı ölçmez. Paylaşımın ve ölçek ekonomisinin ortak bir varsayımla karşılaştırılmasına yarar. Çocukların gerçek ihtiyaçları ile konut ve bakım koşulları haneler arasında değişebilir."

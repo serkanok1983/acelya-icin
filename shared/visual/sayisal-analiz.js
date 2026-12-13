@@ -1,6 +1,6 @@
 // Türev, integral ve yaklaşımı birbirinden farklı geometrik deneylerle oku.
 (() => {
-  const { C, U, part, clamp, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
+  const { C, U, part, ease, clamp, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
     window.AcelyaSayisal;
   const b = {},
     pi = Math.PI;
@@ -392,36 +392,60 @@
   define(
     b,
     "riemann-toplamlari",
-    "Merdiven hangi tarafta alan bırakıyor?",
-    "Sürekli yükselen x² eğrisinin altına basamaklar döşe. Her basamağın yüksekliğini sol veya sağ uçtan seçebilirsin.",
+    "Eğriyle basamaklar arasındaki alan",
+    "x² eğrisinin altında kalan alanı basamaklarla ölç. Altın noktalar her yüksekliği nereden aldığını, mercan rengi bölgeler ölçümün nerede yanıldığını gösteriyor.",
     [
       [
-        "Aralığı böl",
-        "0 ile 1 arasını eşit parçalara ayır. Dikey bir dilimde çok sayıda yükseklik var ama bir dikdörtgene yalnız birini verebilirsin.",
+        "Bir yükseklik seç",
+        "0 ile 1 arasını önce üçe böl. Her dilimde eğri boyunca yükseldikçe seçebileceğin yükseklik değişir. Sol uçla sağ uçtan hangisi daha yüksek?",
       ],
       [
-        "Ucu seç",
-        "Sol uç kullanıldığında büyüyen eğrinin altında boşluk kalır. Sağ uç kullanıldığında bazı parçalar eğrinin dışına taşar.",
+        "Araya yeni bir sınır koy",
+        "Dilimleri ikiye bölerken yeni uçlar eğri üzerinde ilerliyor. Sol uçtan ölçersen boşluklar küçülür. Sağ uçtan ölçersen taşan bölgeler daralır.",
       ],
       [
-        "Basamağı incelt",
-        "Daha çok dar dikdörtgen kullanınca toplam alan 1/3’e yaklaşır. Uç seçimini değiştir ve hatanın işaretini kontrol et.",
+        "Farkın işaretini oku",
+        "Her bölme bittiğinde eşit genişlikte 6, 12 ve sonunda 24 dilim elde edersin. Toplamdan gerçek alanı çıkardığında fark hangi yönden sıfıra yaklaşıyor?",
       ],
     ],
     (g, t) => {
-      const n = 2 + Math.floor(t * 22),
-        X = (v) => 128 + 528 * v,
-        Y = (v) => 303 - 230 * v;
-      axis(g, 128, 303, 553, 251);
+      const stage = Math.min(2, Math.floor(t * 3)),
+        n = 3 * 2 ** stage, k = ease(t * 3 - stage),
+        X = v => 90 + 484 * v, Y = v => 294 - 233 * v;
       let sum = 0;
-      for (let i = 0; i < n; i++) {
-        const u = (i + g.choice) / n,
-          val = u * u;
-        sum += val / n;
-        g.rect(X(i / n), Y(val), 528 / n, 230 * val, "#68c6b642", C.ice, 1.2);
+      const points = [];
+      function strip(a, b) {
+        if (b <= a) return;
+        const u = g.choice ? b : a, val = u * u;
+        sum += val * (b - a);
+        g.rect(X(a), Y(val), X(b) - X(a), Y(0) - Y(val), "#68c6b64d", C.ice, 1.2);
+        const gap = [[X(a), Y(val)], [X(b), Y(val)]];
+        for (let j = 8; j >= 0; j--) {
+          const x = L(a, b, j / 8);
+          gap.push([X(x), Y(x * x)]);
+        }
+        g.path(gap, null, 0, "#ff9076b0", true);
+        points.push([X(u), Y(val)]);
       }
-      pathFn(g, (u) => [X(u), Y(u * u)], 0, 1, C.sun, 3);
-      note(g, n + " dikdörtgen · toplam " + F(sum, 4), "Gerçek alan · 1/3");
+      for (let i = 0; i < n; i++) {
+        const a = i / n, b = (i + 1) / n;
+        // Yeni sınır örneklenen uçtan ortaya doğru ilerler.
+        const split = L(g.choice ? b : a, (a + b) / 2, k);
+        strip(a, split);
+        strip(split, b);
+      }
+      axis(g, 90, 294, 510, 253);
+      pathFn(g, u => [X(u), Y(u * u)], 0, 1, C.sun, 3);
+      for (const p of points) token(g, ...p, C.sun, 4);
+      ink(g, 91, 322, "0", 18);
+      ink(g, 574, 322, "1", 18);
+      ink(g, 184, 77, "y = x²", 25, C.sun);
+      ink(g, 208, 120, g.choice ? "Sağ uç" : "Sol uç", 22);
+      ink(g, 684, 128, "Toplam", 20, C.dim);
+      ink(g, 684, 163, F(sum, 4), 27, C.ice);
+      ink(g, 684, 221, "Fark", 20, C.dim);
+      ink(g, 684, 254, (g.choice ? "+" : "−") + F(Math.abs(sum - 1 / 3), 4), 23, C.red);
+      note(g, (k === 1 ? 2 * n : n + " → " + 2 * n) + " dilim", "Gerçek alan  1/3");
     },
     {
       label: "Örnekleme noktası",
@@ -435,48 +459,63 @@
   define(
     b,
     "sayisal-analiz",
-    "İşaret değişimini bir mandala sıkıştır",
-    "Seçtiğin denklemin pozitif kökü 1 ile 2 arasında. Orta noktadaki işaret, güvenli aralığın hangi yarısının kalacağını belirler.",
+    "Kökü hangi yarıda aramalısın?",
+    "Bir ile iki arasında bir sayı tut. Karesinin 2’ye ya da 3’e eşit olması gerekiyor. Her adımda yalnızca bir karşılaştırma yaparak aradığın aralığı daraltabilirsin.",
     [
       [
-        "Uçları karşılaştır",
-        "Cetvelin bir ucunda fonksiyon negatif, diğer uçta pozitif. Fonksiyon sürekli olduğu için arada en az bir kök vardır.",
+        "Ortayı dene",
+        "İlk orta nokta 1,5. Karesi 2,25 eder. Aradığın sayı pozitif olduğundan karesi de kendisiyle birlikte büyür. Hangi yarıyı eleyebilirsin?",
       ],
       [
-        "Ortadan kes",
-        "Ortadaki değerin işareti hangi ucunkiyle aynıysa o ucu ortaya taşı. Kökün iki farklı işaret arasında kalması sürer.",
+        "Yarısını sakla",
+        "Orta noktanın karesi hedeften küçükse sol ucu, büyükse sağ ucu ortaya taşı. Üstte daralan aralık, altta her adımda yeniden büyütülüyor.",
       ],
       [
-        "Belirsizliği ölç",
-        "Her kesimden sonra aralığın genişliği yarıya iner. Kökün değerini bilmeden hesap hatasına üst sınır koyabilirsin.",
+        "Hatayı sınırla",
+        "Yedi kesimden sonra aralık 1/128 genişliğinde. Son iki ucun tam ortasını tahmin olarak seçersen kökten en fazla 1/256 uzakta olabilirsin.",
       ],
     ],
     (g, t) => {
       const target = g.choice ? 3 : 2,
-        n = Math.min(7, Math.floor(t * 7.999)),
-        X = (v) => 91 + 605 * (v - 1);
-      let a = 1,
-        b = 2;
+        n = Math.min(7, Math.floor(7 * t)),
+        X = v => 103 + 594 * (v - 1);
+      let a = 1, b = 2;
       for (let i = 0; i <= n; i++) {
-        const mid = (a + b) / 2,
-          y = 75 + 30 * i;
-        g.line(X(a), y, X(b), y, i === n ? C.ice : C.grid, i === n ? 5 : 2);
-        g.circle(X(mid), y, 4, mid * mid < target ? C.sky : C.sun);
-        if (i < n) {
-          if (mid * mid < target) a = mid;
-          else b = mid;
-        }
+        const mid = (a + b) / 2, left = mid * mid > target, y = 74 + 17 * i;
+        g.line(X(a), y, X(b), y, C.grid, 4);
+        if (i === n) break;
+        g.line(X(left ? a : mid), y, X(left ? mid : b), y, C.ice, 5);
+        token(g, X(mid), y, C.sun, 4);
+        if (left) b = mid;
+        else a = mid;
       }
-      dash(g, X(Math.sqrt(target)), 55, X(Math.sqrt(target)), 308, C.dim);
-      ink(g, 622, 287, "√" + target + " ≈ " + F(Math.sqrt(target), 4), 19);
-      note(g, "Aralık · [" + F(a, 5) + ", " + F(b, 5) + "]", "Genişlik · 1/" + 2 ** n);
+      const mid = (a + b) / 2, left = mid * mid > target;
+      ink(g, 103, 51, "1", 21);
+      ink(g, 697, 51, "2", 21);
+      ink(g, 400, 48, "x² = " + target + "    ·    " + n + " kesim", 24, C.ice);
+      dash(g, X(a), 74 + 17 * n, 103, 263);
+      dash(g, X(b), 74 + 17 * n, 697, 263);
+      g.line(103, 270, 697, 270, C.grid, 7);
+      if (n < 7) {
+        const k = ease(t * 7 - n);
+        const x = left ? L(697, 400, k) : L(103, 400, k);
+        g.line(left ? 103 : x, 270, left ? x : 697, 270, C.ice, 7);
+        token(g, 400, 270, C.sun, 8);
+        arrow(g, left ? 697 : 103, 252, x, 252, C.red, 3);
+        ink(g, 400, 312, F(mid, 7) + "² " + (left ? "> " : "< ") + target, 21, C.sun);
+      } else {
+        g.line(103, 270, 697, 270, C.ice, 7);
+        token(g, 400, 270, C.sun, 8);
+        ink(g, 400, 312, "En büyük hata  1/256", 21, C.sun);
+      }
+      note(g, F(a, 7) + " < √" + target + " < " + F(b, 7), "Genişlik  " + (n ? "1/" + 2 ** n : "1"));
     },
     {
       label: "Kökü aranan denklem",
       options: ["x² = 2", "x² = 3"],
       results: [
-        "Yedi kesim √2’yi [1,4140625, 1,421875] aralığında bırakır.",
-        "Yedi kesim √3’ü [1,7265625, 1,734375] aralığında bırakır. İki aralığın genişliği eşittir.",
+        "Yedi kesim √2’yi 1,4140625 ile 1,421875 arasında bırakır.",
+        "Yedi kesim √3’ü 1,7265625 ile 1,734375 arasında bırakır. İki aralığın genişliği eşittir.",
       ],
     },
   );

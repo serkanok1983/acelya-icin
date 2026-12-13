@@ -320,27 +320,54 @@
   add(
     "bilissel-psikoloji-ve-terapi",
     "Yazıyı mı okuyorsun, rengini mi?",
-    "Mürekkebin rengini sesli söyle. Aynı sözcük iki renkte de karşına çıkabilir.",
+    "Harfler belirince mürekkebin rengini sesli söyle. Sonra ekrandaki iki izi karşılaştır. Biri sözcüğün anlamını, öteki rengini taşıyor.",
     [
-      ["Görev", "Yanıt verirken sözcüğün anlamına değil, görünen mürekkebe bak."],
-      ["Uyum", "MAVİ sözcüğü mavi mürekkeple sunulursa iki ipucu aynı yanıta yönelir."],
       [
-        "Çatışma",
-        "Turuncu mürekkep sözcüğün anlamından farklı bir yanıt gerektirir. Kişisel bir deneme tek başına genel bir etki ölçümü değildir.",
+        "Rengi söyle",
+        "Harfler görünür görünmez mürekkebin rengini söyle. İlk aklına gelen yanıtı hatırla.",
+      ],
+      [
+        "İpuçlarını ayır",
+        "Solda yazı tek renge dönüyor. Sağda harflerden geriye yalnızca mürekkebin rengi kalıyor. Her iki ipucunu da adlandır.",
+      ],
+      [
+        "Yanıtları karşılaştır",
+        "İki yol aynı yanıta mı ulaştı? Öteki koşulu da dene. Bu animasyon yanıt süreni ölçmüyor.",
       ],
     ],
     (g, t) => {
-      g.rect(137, 78, 526, 217, "#172a37", "#4d6670", 2);
-      let x = 400;
-      g.text(x, 203, "MAVİ", 74, g.choice ? "#ffad64" : blue, "center");
-      let d = g.phase(t, 0.2, 0.9);
-      g.line(255, 239, 255 + 290 * d, 239, g.choice ? "#ffad64" : blue, 4);
-      cap(
-        g,
-        g.choice
-          ? "Sözcük ve mürekkep farklı yanıtları çağırıyor."
-          : "Sözcük ve mürekkep aynı yanıtı çağırıyor.",
-      );
+      const color = g.choice ? "#ffad64" : "#8bbcff";
+      const reveal = g.phase(t,0.04,0.23), split = g.phase(t,0.27,0.65);
+      const x = 400 - 180*split, y = 179 - 60*split;
+      const inkX = 400 + 180*split;
+      const line = g.phase(t,0.64,0.9);
+      if (t < 0.27) label(g,400,67,"Mürekkep hangi renk?",24);
+      g.ctx.save();
+      g.ctx.beginPath();
+      g.ctx.rect(x-123, y-74,246*reveal,100);
+      g.ctx.clip();
+      label(g,x,y,"MAVİ",76-22*split,split>0.35?light:color);
+      g.ctx.restore();
+      if (split > 0) {
+        g.rect(inkX-85*split,y-42,170*split,42,color);
+        if (split > 0.6) {
+          label(g,x,52,"Sözcük",21);
+          label(g,inkX,52,"Mürekkep",21);
+        }
+      }
+      if (line > 0) {
+        for (const [u, col] of [[x,light],[inkX,color]]) {
+          const end = u + (400-u)*0.4*line;
+          g.line(u,143,end,143+85*line,col,4);
+          g.circle(end,143+85*line,8,col);
+        }
+      }
+      if (line === 1) {
+        label(g,291,279,"mavi",28,light);
+        label(g,510,279,g.choice ? "turuncu" : "mavi",28,color);
+        label(g,400,278,g.choice?"≠":"=",32,gold);
+      }
+      cap(g,t<0.27?"İlk yanıtını aklında tut":t<0.9?"Okuduğun sözcük ile gördüğün rengi ayır":g.choice?"İki farklı yanıt":"İki ipucu, aynı yanıt");
     },
     ["Uyumlu", "Uyumsuz"],
     [
@@ -1030,42 +1057,55 @@
   add(
     "psikiyatri-tarihi-ve-tani-sistemleri",
     "İki değerlendirici aynı kaydı nasıl kodluyor?",
-    "Kurgusal fişlerde iki işaretin eşleştiği ve ayrıldığı yerleri izle.",
+    "Dört kurgusal fişi yan yana koy. Her fişe iki ayrı değerlendirme geliyor. Önce kodların aynı olup olmadığını kontrol et.",
     [
-      ["Fiş", "İki değerlendirici her kayda birbirinden bağımsız “var” veya “yok” kodu verir."],
-      ["Uyum", "İkisi de aynı işareti seçtiğinde uyum vardır. Farklı işaretlenen fişler ayrıca sayılır."],
       [
-        "Sınır",
-        "Yüksek uyum etiketin gerçeği doğru belirlediğini tek başına göstermez. Güvenirlik ve geçerlik ayrı sorulardır.",
+        "İki ayrı kayıt",
+        "A ve B aynı fiş için birbirinden bağımsız olarak “var” ya da “yok” kodunu seçiyor. Aynı satırdaki işaretleri fişler arasında izleyebilirsin.",
+      ],
+      [
+        "Eşleşmeyi say",
+        "Her iki değerlendiricinin de “yok” dediği fiş de bir uyuşmadır. Her fişteki iki kodu karşılaştır.",
+      ],
+      [
+        "Ne ölçtük?",
+        "Dört fişin ikisinde kodlar aynı. Bu fişlerde hangi kodun gerçeğe uyduğunu belirleyecek bağımsız bir bilgi var mı?",
       ],
     ],
     (g, t) => {
-      let pairs = [
-        [1, 1],
-        [1, 0],
-        [0, 0],
-        [0, 1],
-      ];
-      if (g.choice) pairs = pairs.map(([a]) => [a, a]);
-      pairs.forEach((pair, i) => {
-        let x = 96 + i * 161;
-        g.rect(x, 107, 129, 144, "#dbc9aa", gold, 2);
-        g.text(x + 65, 138, "Fiş " + (i + 1), 19, dark, "center");
-        if (t > 0.65 && pair[0] === pair[1]) g.rect(x + 8, 145, 113, 93, null, teal, 3);
-        pair.forEach((v, k) => {
-          let d = g.phase(t, i * 0.06 + k * 0.14, 0.46 + i * 0.06 + k * 0.14);
-          if (d)
-            g.text(
-              x + 64,
-              178 + k * 44,
-              (k ? "B  " : "A  ") + (v ? "var" : "yok"),
-              20,
-              v ? "#884c3f" : "#375c5a",
-              "center",
-            );
+      const first = [1,1,0,0], second = g.choice ? first : [1,0,0,1];
+      let same=0, read=0;
+      label(g,400,50,"Birbirinden bağımsız iki kayıt",23);
+      first.forEach((v,i) => {
+        const x=102 + 162*i;
+        const start=0.205*i;
+        g.rect(x+5,86,120,167,"#594837");
+        g.rect(x,81,120,167,"#f2dfbf",gold,1.5);
+        g.line(x+12,126,x+108,126,"#bb9169",1.5);
+        label(g,x+60,113,"Fiş "+(i+1),21,dark);
+        [v,second[i]].forEach((bit,k)=>{
+          const u=g.phase(t,start+0.09*k,start+0.144+0.09*k);
+          if(!u) return;
+          const y=150+54*k;
+          const X=x+60+(k?1:-1)*78*(1-u);
+          g.ctx.save();
+          g.ctx.globalAlpha=u;
+          g.rect(X-49,y-14,98,37,bit?"#844438":"#245558");
+          label(g,X,y+12,(k?"B  ":"A  ")+(bit?"var":"yok"),19,light);
+          g.ctx.restore();
         });
+        const match = v===second[i], q=g.phase(t,start+0.24,start+0.36);
+        if(q>0) {
+          g.line(x+60,248,x+60,248+29*q,match?teal:red,3);
+          g.circle(x+60,248+29*q,7,match?teal:red);
+        }
+        if (q===1) {
+          read++;
+          if(match) same++;
+          label(g,x+60,318,match?"Aynı":"Farklı",22,match?teal:red);
+        }
       });
-      cap(g, "Dört temsili fiş  •  iki bağımsız kodlama");
+      cap(g,read ? "Karşılaştırılan fiş  "+read+"     ·     Uyuşma  "+same+"     ·     Ayrışma  "+(read-same) : "Bir fiş için iki kodu da bekle");
     },
   );
   scenes["psikiyatri-tarihi-ve-tani-sistemleri"].choices = {
@@ -1073,13 +1113,13 @@
     options: ["İki uyuşma", "Dört uyuşma"],
     results: [
       "Dört temsili kaydın ikisi aynı biçimde kodlanmıştır.",
-      "Dört fişte dört uyuşma vardır. Tam uyum, kodların doğru bir dış ölçütü yakaladığını tek başına göstermez.",
+      "Dört fişin dördünde de kodlar aynı. Ortak bir hatayı görebilmek için fişlerin dışında hangi bilgiye ihtiyaç var?",
     ],
     captions: [
       null,
       [
-        "A’nın dört fişteki kodları sabit.",
-        "B’nin ikinci kodlama dizisindeki işaretlerini A’nın işaretleriyle karşılaştır.",
+        "A’nın dört fişe verdiği kodlar ilk koşuldakiyle aynı.",
+        "B’nin kodlarını her fişte A’nınkiyle karşılaştır. İki “yok” kodu da bir eşleşme oluşturuyor.",
         "Dört fişte dört uyuşma vardır. Tam uyum, kodların doğru bir dış ölçütü yakaladığını tek başına göstermez.",
       ],
     ],
@@ -1087,27 +1127,49 @@
   add(
     "psikoloji-ekolleri-dizini",
     "İki kişinin konuşmasına üçüncü kişi katılınca",
-    "Bowen’ın üçgen kavramını ararken bir görüşme kaydında izlenecek değişikliği seç.",
+    "Üç kişinin konuşma sırasını izle. Her hareketli baloncuk birinin kime seslendiğini, geride kalan çizgiler de konuşan çiftleri gösteriyor.",
     [
-      ["İki kişi", "Önce iki kişinin arasındaki konuşma bağlantısı izlenir."],
-      ["Üçüncü kişi", "Üçüncü bir kişinin katılmasıyla iki yeni bağlantı gözlenebilir hâle gelir."],
       [
-        "Kayıt",
-        "Üçgen benzetmesini sınamak için konuşma sırasını incele. Kim kime ne zaman başvurdu?",
+        "İlk bağlantı",
+        "A, B’ye bir soru soruyor. B karşılık verdiğinde konuşma yönü değişir ama aynı iki kişi konuşur. Bu yüzden yeni bağlantı eklenmez.",
+      ],
+      [
+        "Yeni konuşmacı",
+        "C önce A’ya sesleniyor. C’nin bir sonraki sözünü kime yönelttiğini izle.",
+      ],
+      [
+        "Üçgeni yorumla",
+        "Üç kenar da tamamlanıyor. Bu şekil kimlerin konuştuğunu gösteriyor. İlişkileri anlamak için kayıtta başka ne arardın?",
       ],
     ],
     (g, t) => {
-      const a = [243, 265],
-        b = [565, 265],
-        c = [404, 129];
-      g.line(...a, ...b, teal, 4);
-      let d = g.phase(t, 0.16, 0.85);
-      (g.choice ? [a] : [a, b]).forEach((pt) =>
-        g.line(pt[0], pt[1], pt[0] + (c[0] - pt[0]) * d, pt[1] + (c[1] - pt[1]) * d, red, 3),
-      );
-      [a, b, c].forEach(([x, y], i) => person(g, x, y, i === 2 ? red : teal, 1.22));
-      if (g.choice) cap(g, "Üç kişi  •  iki bağlantı");
-      else cap(g, "İki kişilik etkileşim  →  üç ilişkili konum");
+      const pts=[[198,262],[602,262],[400,100]];
+      const turns=[[0,1],[1,0],[2,0],[2,g.choice?0:1]];
+      const edges=new Set();
+      let message="";
+      turns.forEach(([from,to],i)=>{
+        const q=g.phase(t,i/4,(i+1)/4);
+        if(!q) return;
+        const [x,y]=pts[from],[X,Y]=pts[to];
+        const color=from===2?red:teal;
+        const u=x+(X-x)*q,v=y+(Y-y)*q;
+        g.line(x,y,u,v,color,4);
+        message="ABC"[from]+" → "+"ABC"[to];
+        if(q===1) edges.add([from,to].sort().join(""));
+        else {
+          const h=v-65*Math.sin(q*Math.PI);
+          g.path([[u-8,h+13],[u-7,h+25],[u+5,h+13]],null,0,light,true);
+          g.rect(u-25,h-13,50,27,light);
+          for(let j=-1;j<=1;j++)g.circle(u+12*j,h,3.5,dark);
+        }
+      });
+      pts.forEach(([x,y],i)=>{
+        if(i===2 && t<0.44)return;
+        const scale=i===2 ? g.phase(t,0.44,0.5) : 1;
+        person(g,x,y,i===2?red:teal,1.13*scale);
+        if(scale===1) label(g,i===2?x+54:x,i===2?y-26:y+34,"ABC"[i],24);
+      });
+      cap(g,(message||"İlk söz A’da")+"      ·      Kurulan bağlantı  "+edges.size);
     },
   );
   scenes["psikoloji-ekolleri-dizini"].choices = {
@@ -1115,13 +1177,13 @@
     options: ["İkisiyle de konuşuyor", "Yalnız biriyle konuşuyor"],
     results: [
       "Üç kişi arasında üç ayrı konuşma bağlantısı görünür.",
-      "Üç kişi yine oradadır ama gözlem kaydında iki ayrı bağlantı vardır.",
+      "C yalnızca A’ya sesleniyor. Konuşan üç kişi var. Kayıttaki farklı konuşma bağlantılarının sayısı ise iki.",
     ],
     captions: [
       null,
       [
-        "İlk iki kişi arasındaki konuşma sürüyor.",
-        "Üçüncü kişi bu sefer yalnız ilk kişiye başvuruyor.",
+        "A ile B’nin konuşması ilk koşuldaki gibi başlıyor.",
+        "C iki kez söz alıyor. İkinci baloncuğun yönünü ilk baloncuğunkiyle karşılaştır.",
         "Üç kişi yine oradadır ama gözlem kaydında iki ayrı bağlantı vardır.",
       ],
     ],

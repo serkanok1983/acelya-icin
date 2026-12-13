@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["iki-renkli-baskida-hizalama"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "İki ayrı renkle aynı üçgen basılacak. Bir baskının renkli kenarındaki çift çizginin desenden mi yoksa hizalama hatasından mı geldiğini nasıl sınarsın?",
-  "hook": "Bir baskının renkli kenarındaki çift çizginin desenden mi yoksa hizalama hatasından mı geldiğini nasıl sınarsın?",
-  "bigIdea": "Kayıt işaretlerinin iki uçta da üst üste gelmesi, bu çizimde iki geçişin aynı yere oturduğunu destekler. Soldaki ve sağdaki işarette kırmızı iz aynı yönde ve aynı uzaklıkta ayrılıyor.",
+  "hook": "Bir afişte üçgenin kenarı biri kırmızı, biri mavi iki çizgiye ayrılıyor. Tasarımcı bunu özellikle yapmış olabilir. İki renk kalıbının gerçekten kayıp kaymadığını anlamak için desenin dışında hangi izlere bakarsın?",
+  "bigIdea": "Matbaacının her iki kalıba koyduğu artılar, renkleri üst üste getirmeye yarayan kayıt işaretleridir. Bir artıdaki kayma tek başına kalıbın nasıl hareket ettiğini söylemez. İki ayrı noktada eşit ve aynı yönlü kaymalar görmen öteleme açıklamasını destekler.",
   "story": [
     "İki ayrı renkle aynı üçgen basılacak. Usta kâğıdın boş kenarına iki küçük artı işareti koyuyor. Deseni beğenip beğenmediğini bir an ertele. Önce soldaki ve sağdaki işaretlere, ardından renkli üçgenin kenarlarına bak. Aynı kaymayı üç yerde de bulabiliyor musun?",
     "“Mavi ve kırmızı katmanların iki artısı aynı merkezde. Üçgen kenarları çakışıyor.” “Kırmızı artılar ve kırmızı üçgen mavilere göre 7 birim sağda.” Desenin kenarı da işaretlerle birlikte kaydığından tek bir yatay öteleme bu örnekteki üç gözlemi birden açıklar. Gerçek bir baskıda kâğıt uzayabilir veya dönebilir. İki işaret aynı ölçüde yatay kaymıyorsa tek ötelemenin yeterli olup olmadığını üçüncü bir işaretle sınamak gerekir."

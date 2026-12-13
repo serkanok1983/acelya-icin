@@ -338,49 +338,59 @@
   );
   add(
     "anlati-yapisi-ve-edebiyat-cozumlemesi",
-    "Olay zamanı ile anlatma zamanı",
-    "Odysseia dersindeki on iki parçanın hangi olay zamanlarına döndüğünü izle.",
+    "Öykünün neresindeyiz?",
+    "Odysseia’nın on iki parçasını okuma sırasından olay zamanına bağla. Aynı zamana gelen iki bağlantıyla kırmızı çizgileri karşılaştır.",
     [
-      ["Anlatma sırası", "Üst sıradaki her düğüm, metinde karşımıza çıkan bir parçadır."],
+      ["Anlatma sırası", "Üst sırayı soldan sağa oku. Her sayı metnin bir parçasını gösteriyor. Hareketli noktanın alt sırada hangi zamana ulaştığına bak."],
       [
         "Olay sırası",
-        "Alt sıradaki sayılar kurmaca dünyanın zamanını gösterir. İki anlatı parçası aynı yedinci zamana bağlanır.",
+        "Telemakhos ve Kalypso parçalarının ikisi de 7’ye bağlanıyor. Farklı olaylar aynı zamanda geçebilir. Bu iki parça arasında zaman geri gitmiyor.",
       ],
       [
         "Geri dönüş",
-        "Sekizinci parçanın altındaki 6, hemen önceki 11’den erkendir. Anlatım ilerlerken olay zamanı geriye döner.",
+        "Yedinci parçada zaman 11, sekizinci parçada 6. Kırmızı bağlantı geriye sıçramayı gösteriyor. Aynı sıçramayı başka nerede görüyorsun?",
       ],
     ],
     (g, t) => {
-      let order = g.choice ? [1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11] : [7, 7, 2, 3, 4, 5, 11, 6, 8, 9, 1, 10],
-        k = Math.min(11, Math.floor(t * 12));
-      for (let i = 0; i < 12; i++) {
-        let x = 77 + i * 58;
-        g.circle(x, 115, 10, i <= k ? red : "#c4af90");
-        g.text(x, 93, i + 1, 16, ink, "center");
-        if (i < 11) {
-          g.circle(83 + i * 63, 268, 10, sea);
-          g.text(83 + i * 63, 302, i + 1, 16, ink, "center");
-        }
-        if (i <= k)
-          g.line(x, 126, 83 + (order[i] - 1) * 63, 254, i === k ? red : "#af9f83", i === k ? 4 : 1.2);
+      const order = g.choice ? [1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11] : [7, 7, 2, 3, 4, 5, 11, 6, 8, 9, 1, 10];
+      const done = Math.floor(t * 12);
+      g.text(208, 72, "Okuma sırası", 20, ink, "center");
+      g.text(576, 72, "Olay zamanı", 20, sea, "center");
+      for (let j = 0; j < 11; j++) {
+        const x = 83 + j * 63;
+        g.circle(x, 262, 10, j === 6 ? honey : sea);
+        g.text(x, 301, j + 1, 19, ink, "center");
       }
-      caption(g, "Yukarıda anlatım sırası  •  aşağıda olay zamanı");
+      let reversals = 0;
+      order.forEach((event, j) => {
+        const x = 77 + j * 58, X = 83 + (event - 1) * 63;
+        const q = g.phase(t * 12 - j, 0, 1);
+        const back = j > 0 && order[j - 1] > event;
+        const color = back ? red : event === 7 ? honey : sea;
+        if (back && j < done) reversals++;
+        g.circle(x, 126, 8, j <= done ? color : "#c4af90");
+        g.text(x, 106, j + 1, 18, ink, "center");
+        if (q === 0) return;
+        const u = x + (X - x) * q, v = 138 + 111 * q;
+        g.line(x, 138, u, v, q < 1 || back || event === 7 ? color : "#9bad9f", back ? 4 : 2.5);
+        if (q < 1) g.circle(u, v, 9, color, "#fff0d3", 2);
+      });
+      caption(g, "İki parça aynı zamanda   •   Geriye sıçrama sayısı  " + reversals);
     },
   );
   scenes["anlati-yapisi-ve-edebiyat-cozumlemesi"].choices = {
     label: "Anlatım düzeni",
     options: ["Geri dönüşlerle", "Olay sırasına göre"],
     results: [
-      "Yedinci zamana iki parça bağlanır. 11’den 6’ya geçiş belirgin bir geri dönüştür.",
-      "Olaylar değişmeden anlatım kronolojik olur. Geri dönüş kaybolur, yedinci olayın iki kez anlatılması korunur.",
+      "7’den 2’ye, 11’den 6’ya ve 9’dan 1’e geçişte zaman geri gidiyor. 7’den 7’ye geçişte ise aynı zamanda kalıyoruz.",
+      "Zaman geriye gitmiyor. Telemakhos ve Kalypso parçaları yine aynı zamana, 7’ye bağlanıyor.",
     ],
     captions: [
       null,
       [
         "Aynı on iki parçayı olay zamanına göre sırala.",
-        "Yedinci olay yine iki parçaya ayrılmıştır. Bağlantılar ilerlerken geriye sıçramaz.",
-        "Olaylar değişmeden anlatım kronolojik olur. Geri dönüş kaybolur, yedinci olayın iki kez anlatılması korunur.",
+        "Telemakhos ile Kalypso parçalarının çizgileri aynı noktada buluşuyor. İki olay aynı zamanda geçiyor.",
+        "Artık her çizgi ya bir öncekiyle aynı zamana ya da daha sonrasına varıyor. Geri dönüş sayısı sıfır.",
       ],
     ],
   };
@@ -650,46 +660,65 @@
   );
   add(
     "edebiyatta-imge-ve-soz-sanatlari",
-    "Camın üzerinde bir kabuk",
-    "Fener camında tuz birikiyor. “Kabuk gibi” sözünün gözünde hangi ayrıntıyı büyüttüğünü incele.",
+    "Bir fener, iki benzetme",
+    "Fenerin camına yakından bak. İki cümlede de aynı nesneyi görüyorsun. Benzetme değiştiğinde gözün nereye gidiyor?",
     [
-      ["Nesne", "Fenerin camı ve deniz tuzu, betimlemenin görülebilen ayrıntılarıdır."],
-      ["Doku", "İnce çizgiler birleşerek kuru, kırılgan bir yüzey oluşturur."],
+      ["Nesne", "Fenerin camından küçük bir bölümü büyüt. Tuz tabakasında birbirinden ayrılmaya başlayan köşelere bak."],
+      ["Doku", "Bir çatlağın nasıl dallandığını izle. Işık boyunca kesintiler mi var, yuvarlak yansımalar mı?"],
       [
         "Benzetme",
-        "“Kabuk gibi” sözü camın üstündeki tuz tabakasının dokusunu başka bir deneyimle ilişkilendirir.",
+        "“Kabuk gibi” sözü sana hangi dokuyu düşündürdü? Aynı sözü parlak bir su damlasını anlatmak için kullansan okurun neyi gözden kaçırırdı?",
       ],
     ],
     (g, t) => {
-      lantern(g, 202, 199, 1.45);
-      g.circle(554, 185, 79, "#a5b8b1", ink, 3);
-      for (let i = 0; i < 13; i++) {
-        let a = i * 2.4,
-          r = 18 + 4 * i,
-          x = 554 + r * Math.cos(a),
-          y = 185 + r * Math.sin(a);
-        let p = g.phase(t, i * 0.035, 0.53 + i * 0.035);
-        if (g.choice) {
-          g.circle(x, y, Math.max(0.1, 7 * p), "#c6dcd8", sea, 1.2);
-          g.circle(x - 2, y - 2, Math.max(0.1, 2 * p), "#fff4db");
-        } else
-          g.path(
-            [
-              [x - 13 * p, y + 7 * p],
-              [x, y],
-              [x + 8 * p, y - 11 * p],
-              [x + 17 * p, y - 7 * p],
-            ],
-            "#f5e7d0",
-            2.5,
-          );
+      lantern(g, 200, 209, 1.6);
+      const zoom = g.phase(t, 0, 0.26);
+      const cx = 202 + 365 * zoom, cy = 202 - 13 * zoom;
+      const r = 32 + 76 * zoom;
+      g.circle(202, 202, 32, null, sea, 2);
+      g.line(202, 170, cx, cy - r, "#678885", 2);
+      g.line(202, 234, cx, cy + r, "#678885", 2);
+      const c = g.ctx;
+      const glass = c.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      glass.addColorStop(0, "#4c777b");
+      glass.addColorStop(0.52, "#99c0b8");
+      glass.addColorStop(1, "#345860");
+      g.circle(cx, cy, r, glass, ink, 4);
+      c.save();
+      c.beginPath();
+      c.arc(cx, cy, r - 2, 0, 2 * Math.PI);
+      c.clip();
+      c.translate(cx, cy);
+      c.scale(r / 108, r / 108);
+      if (g.choice) {
+        for (let i = 0; i < 12; i++) {
+          const a = i * 2.4, len = 26 + i * 6;
+          const p = g.phase(t, 0.17 + 0.037 * i, 0.6 + 0.035 * i);
+          const x = len * Math.cos(a), y = len * Math.sin(a) - 32 * (1 - p);
+          const size = (10 + i % 4 * 2.4) * p;
+          if (!size) continue;
+          g.circle(x, y + 3, size, "#396065");
+          g.circle(x, y, size, "#c9e0d8", "#719695", 2);
+          g.circle(x - size * 0.29, y - size * 0.35, size * 0.32, "#fff9d8");
+        }
+      } else {
+        // Dallar, merkezden büyüyen çatlak kendi köklerine ulaştığında açılır.
+        const points = [[0, 0], [34, -22], [49, -16], [83, -37], [115, -19]];
+        for (let j = 0; j < 5; j++) {
+          c.rotate(2 * Math.PI / 5);
+          const age = g.phase(t, 0.2 + j * 0.055, 0.7 + j * 0.07);
+          for (let k = 0; k < 4; k++) {
+            const q = g.phase(age * 4 - k, 0, 1);
+            if (!q) break;
+            const [x, y] = points[k], [X, Y] = points[k + 1];
+            const u = x + (X - x) * q, v = y + (Y - y) * q;
+            g.line(x, y, u, v, "#fceccb", 4);
+            if (k > 0) g.line(x, y, x + 13 * q, y + (k % 2 ? -30 : 30) * q, "#f9dfb5", 2);
+          }
+        }
       }
-      caption(
-        g,
-        g.choice
-          ? "“Camda inci gibi damlalar dizildi.”"
-          : "“Tuz, camın üzerinde ince bir kabuk gibi çatladı.”",
-      );
+      c.restore();
+      caption(g, g.choice ? "“Camda inci gibi damlalar dizildi.”" : "“Tuz, camın üzerinde ince bir kabuk gibi çatladı.”");
     },
   );
   scenes["edebiyatta-imge-ve-soz-sanatlari"].choices = {
