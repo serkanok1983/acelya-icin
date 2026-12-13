@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["kosu-uzunlugu-kodlamasi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?",
-  "hook": "Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?",
-  "bigIdea": "Aynı simgenin art arda geldiği her parçaya bir koşu denir. Burada her koşuyu bir sayaç ve bir simgeyle yazdığın için çıktı uzunluğu koşu sayısının iki katıdır. Aynı simgeleri farklı sıralarsan sıkıştırma oranı değişebilir.",
+  "hook": "On iki boncuğun renklerini bir arkadaşına bildireceksin. Tek tek yazmak yerine aynı renkten kaç tane geldiğini söylemeyi dene. Bu yöntem hangi dizilişte daha kısa bir mesaj verir? Hangi dizilişte mesajı uzatır?",
+  "bigIdea": "Art arda gelen aynı simgeler bir koşu oluşturur. Burada simge ve sayaç birer bayt tutar. Kaydı kısaltmak için koşu başına ortalama ikiden fazla simge düşmelidir.",
   "story": [
     "Bir dokuma tezgâhının tek satırlık deseninde A ve B simgeleri kullanılıyor. Ham kayıtta her hücre bir bayt. Yeni kayıtta her kesintisiz koşu için bir simge baytı ile bir sayaç baytı ayrılıyor. Tek simgeden oluşan on iki hücre kaç kayıt verir?",
     "Sayaç bir baytta tutuluyor ve bütün örnekler on iki simgeli. Uzun bir koşunun sayaç kapasitesini aşması veya dosyanın bir başlık taşıması gerekirse ek baytlar hesaba katılmalıdır. Bir çizimi satırlar veya sütunlar boyunca tara. Aynı piksellerin tarama yönüne göre neden farklı sayıda koşu oluşturduğunu yatay ve dikey çizgilerden oluşan iki küçük örnekle göster."

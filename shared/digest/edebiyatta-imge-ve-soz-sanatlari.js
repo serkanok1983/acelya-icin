@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "İmgeyi, sembolü, alegoriyi, ironiyi ve retorik yollarını aynı kıyı sahnesinin dilindeki küçük değişikliklerle karşılaştır.",
-  "hook": "Kapalı bir fener hem görülen bir nesne hem de farklı bir fikri taşıyan işaret olabilir. Yorumu değiştiren ayrıntı hangisi?",
+  "hook": "Bir öyküde fenerin camına deniz suyu sıçrıyor. Yazar, “Camda inci gibi damlalar dizildi” diyor. Birkaç saat sonra aynı cama baktığında “ince bir kabuk” sözünü seçiyor. Bu iki benzetmenin izini camın neresinde bulursun?",
   "predict": "Fener camında hangi çizgiler veya ışık izleri seçtiğin benzetmeyi destekleyecek?",
   "transfer": {
     "prompt": "“Babamın sandalyesi, sofrada her akşam biraz daha büyüdü.” Bu cümlenin hemen önüne “Evden ayrılalı bir ay olmuştu” cümlesini koyunca sandalyede ne değişir?",
     "answer": "Ayrılığın üzerinden geçen süre, her akşam yinelenen büyümeyi özlemle ilişkilendirmeyi kolaylaştırır. Kişinin sofrada bıraktığı boşluk, giderek daha çok yer kaplayan bir eşya üzerinden görünür olur. Büyüyen şeyin özlem mi yoksa kaygı mı olduğunu başka ayrıntılar belirler."
   },
-  "bigIdea": "Söz sanatı bulmak ilk adımdır. Okumayı taşıyan soru, ayrıntının metin içinde ne yaptığıdır.",
+  "bigIdea": "Benzetme, bir nesnenin belirli bir özelliğini öne çıkarır. “İnci” yuvarlaklığı ve parıltıyı, “kabuk” kurumuş yüzeyin kırılganlığını çağrıştırabilir. Yorumu sınamak için önce metnin gösterdiği ayrıntıyı bul, sonra o ayrıntıyla benzetme arasında bağ kur.",
   "story": [
     "Bir imgeyi saptamak için önce hangi duyumların çağrıldığını yaz. Benzetmenin iki unsur arasındaki benzerliği nasıl seçtiğine bak. Metafor veya kişileştirme gibi aktarmalar, nesnelerin ilişkilerini yeniden kurabilir. Sanat adlarını tek başına saymak anlam değişimini açıklamaz.",
     "Bir nesne tekrarlandıkça başka nesne, duygu ve olaylarla bağ kurabilir. Bir sembol tek öğede yoğunlaşabilir. Alegorik okuma ise birden fazla öğenin ve eylemin başka bir anlam dizisiyle ilişkisini sürdürmeyi dener. İlk benzerlik, ilişkinin bütün metinde geçerli olduğunu göstermez.",

@@ -154,55 +154,70 @@
   );
   add(
     "esdeger-hane-geliri",
-    "Bir masayı kaç kişi paylaşır?",
-    "Evdeki 4.200 birimi iki farklı paydaya böl. Eşdeğerlik ölçeği her yeni sandalyeye aynı ağırlığı vermez.",
+    "Aynı sofraya iki kişi daha oturursa",
+    "Mutfak, buzdolabı ve ısınma giderleri ortak. Eve iki kişi daha geldiğinde kişi başına geliri ve eşdeğer geliri hesaplarken paydaya ne ekleyeceğini izle.",
     [
       [
-        "Masayı kur",
-        "İki yetişkin için kişi sayısı iki, değiştirilmiş OECD ölçeğinde tüketim birimi 1 + 0,5’tir.",
+        "İki yetişkinle başla",
+        "Hanede 4.200 birim gelir var. Kişi sayısı iki. Değiştirilmiş OECD ölçeğinde ilk yetişkin 1, ikinci yetişkin 0,5 birim sayılıyor. İki paydanın uzunluklarını karşılaştır.",
       ],
       [
-        "Sandalyeleri ekle",
-        "Bu örnekte 14 yaşından küçük her çocuk kişi sayısına bir, bu ölçekte tüketim birimine 0,3 ekler. Ortak kullanılan ev giderleri bu farkın gerekçesidir.",
+        "Yeni üyeleri izle",
+        "Sofraya önce bir çocuk, sonra öteki katılıyor. Her çocuk üstteki şeride bir tam birim ekliyor. İkisi de 14 yaşından küçük olduğu için alttaki şeride her seferinde 0,3 birim ekleniyor.",
       ],
       [
-        "Aynı geliri böl",
-        "İki çocukla kişi başı gelir 4.200 / 4 olur. Eşdeğer gelir ise 4.200 / 2,1 olduğundan 2.000’dir.",
+        "İki paydayı karşılaştır",
+        "Dört kişi için üstte 4.200 / 4 = 1.050, altta 4.200 / 2,1 = 2.000 bulursun. İkinci sayı ortak giderleri hesaba katan bir karşılaştırma ölçüsü. Ailenin eline geçen para değişmedi.",
       ],
     ],
     (g, t) => {
       const weight = g.choice ? 0.5 : 0.3;
-      const q = prog(t) * 2,
-        n = (q > 0.08 ? 1 : 0) + (q > 1.08 ? 1 : 0);
+      const weights = [1, 0.5, weight, weight];
+      const q = part(t, 0.04, 0.94) * 2, members = 2 + Math.floor(q);
+      const units = 1.5 + (members - 2) * weight;
       g.ctx.save();
-      g.ctx.translate(265, 204);
-      g.ctx.scale(1, 0.53);
-      g.circle(0, 0, 134, "#775a42", C.sun, 3);
+      g.ctx.translate(222, 196);
+      g.ctx.scale(1, 0.52);
+      g.circle(0, 0, 141, "#775a42", C.sun, 3);
       g.ctx.restore();
-      [
-        [164, 108, 1],
-        [357, 108, 0.5],
-        [168, 278, weight],
-        [355, 278, weight],
-      ].forEach(([x, y, weight], i) => {
-        if (i < 2 || i < 2 + n) {
-          const sc = i < 2 ? 1.8 : Math.min(g.choice ? 1.8 : 1.4, (q - (i - 2)) * 3);
-          person(g, x, y, i < 2 ? C.sky : C.ice, sc);
-          ink(g, x, y + 43, F(weight), 19);
+      ink(g, 222, 191, "4.200", 30, C.white);
+      ink(g, 222, 221, "Hane geliri", 18, C.dim);
+      const scale = 76, start = 428;
+      const bar = (y, label, total, col) => {
+        ink(g, start, y - 24, label, 21, C.dim, "left");
+        ink(g, 749, y - 24, F(4200 / total, 0), 28, col, "right");
+        g.rect(start, y, 4 * scale, 16, C.tile);
+        for (let i = 0; i <= 4; i++)
+          g.line(start + scale * i, y - 4, start + scale * i, y + 21, C.grid, 2);
+        ink(g, 580, y + 53, "4.200 / " + F(total), 21, C.white);
+      };
+      bar(104, "Kişi başına gelir", members, C.sky);
+      bar(250, "Eşdeğer gelir", units, C.ice);
+      let position = 0;
+      weights.forEach((w, i) => {
+        const k = part(q, i - 2, i - 1);
+        const x = i % 2 ? 317 : 127, y = i < 2 ? 92 : 271;
+        if (i < 2 || k > 0) {
+          const arrive = ease(part(k, 0, 0.58));
+          const from = i % 2 ? 388 : 42;
+          person(g, L(from, x, arrive), y, i < 2 ? C.sky : C.ice, i < 2 || g.choice ? 1.65 : 1.35);
+          if (arrive === 1) ink(g, x, y + 40, F(w), 21, i < 2 ? C.sky : C.ice);
         }
+        // Aynı üyenin iki paydaya eklediği farklı uzunlukları birlikte göster.
+        if (k > 0) {
+          for (const [row, offset, amount, color] of [[104, i, 1, C.sky], [250, position, w, C.ice]]) {
+            const left = start + offset * scale, width = amount * scale - 2;
+            if (k === 1) g.rect(left, row, width, 16, color);
+            else if (k > 0.58) {
+              const u = ease(part(k, 0.58, 1));
+              g.rect(left, row, width * u, 16, color);
+              token(g, left + width * u, row + 8, color, 7);
+            }
+          }
+        }
+        position += w;
       });
-      ink(g, 266, 210, "4.200", 34);
-      ink(g, 588, 113, "Kişi başına", 22, C.dim);
-      ink(g, 588, 163, F(4200 / (2 + n), 0), 39, C.sky);
-      ink(g, 588, 229, "Eşdeğer gelir", 22, C.dim);
-      ink(g, 588, 279, F(4200 / (1.5 + weight * n), 0), 39, C.ice);
-      // Her üyenin paylaşım hesabına ne kadar eklendiğini aynı cetvelde göster.
-      [1, 0.5, weight, weight].forEach((v,i) => {
-        const x = 467 + 95 * [0, 1, 1.5, 1.5 + weight][i];
-        const f = i < 2 ? 1 : part(t, (i-2) * 0.45, (i-1) * 0.45);
-        g.rect(x, 299, (95 * v - 2) * f, 13, i < 2 ? C.sky : C.ice);
-      });
-      note(g, "Hane geliri sabit", F(1.5 + n * weight) + " tüketim birimi");
+      note(g, members + " kişi", F(units) + " tüketim birimi");
     },
     {
       label: "Sofraya katılan iki kişinin yaşı",
@@ -215,7 +230,7 @@
         null,
         [
           null,
-          "Bu iki üyenin her biri 14 yaş veya üzerindedir. Kişi sayısı birer, tüketim birimi 0,5’er artar.",
+          "Bu iki üyenin her biri en az 14 yaşındadır. Her yeni kişi üstteki şeride 1, alttakine 0,5 birim ekler.",
           "Kişi sayısı dört, tüketim birimi 2,5 olur. 4.200 / 2,5 = 1.680.",
         ],
       ],
@@ -412,40 +427,58 @@
   );
   add(
     "isgucune-katilim",
-    "On kişi işgücüne katılırsa",
-    "Yüz kişilik toplulukta işgücü dışından katılanların rengini değiştir. Üç oranın payı ve paydası aynı şekilde davranmıyor.",
+    "İşgücüne katılan on kişi nereye gidiyor?",
+    "Yüz kişi arasında önce çalışanları ve iş arayanları bul. Gri gruptan çıkan on kişi aynı işgücüne iki farklı yoldan katılabilir. Renk değiştirirken hangi grubun büyüdüğünü izle.",
     [
       [
-        "Üç durumu ayır",
-        "60 çalışan, 10 iş arayan ve işgücü dışında 30 kişi var. İşgücü ilk iki grubun toplamıdır.",
+        "Paydayı belirle",
+        "60 kişi çalışıyor. İş arayan ve çalışmaya hazır 10 kişi daha var. İşsizlik oranını hesaplarken bu iki gruptaki toplam 70 kişiyi paydaya yaz.",
       ],
       [
-        "Katılanları izle",
-        "On kişi işgücü dışından iş arayan gruba geçiyor. Çalışanların sayısı aynı kalıyor.",
+        "Geçişi izle",
+        "İşgücü dışında kalan on kişi sırayla iş aramaya başlıyor. Her katılan hem iş arayanların sayısını hem işgücünü bir artırıyor. Peki çalışanların sayısı değişiyor mu?",
       ],
       [
-        "Paydaları değiştir",
-        "Katılım %70’ten %80’e çıkar. İşsizlik oranı yeni durumda 20 / 80 = %25’tir. İstihdam oranı yine %60’tır.",
+        "Oranları ayır",
+        "İşgücüne katılım 80 / 100 = %80. İşsizlik 20 / 80 = %25. Çalışanların tüm nüfus içindeki payı olan istihdam oranı ise hâlâ %60.",
       ],
     ],
     (g, t) => {
-      const n = Math.round(10 * prog(t));
-      const workers = 60 + (g.choice ? n : 0),
-        seeking = 70 + n - workers;
-      for (let i = 0; i < 100; i++) {
-        const x = 58 + (i % 20) * 35,
-          y = 106 + Math.floor(i / 20) * 38;
-        person(
-          g,
-          x,
-          y,
-          i < 60 || (g.choice && i >= 70 && i < 70 + n) ? C.ice : i < 70 + n ? C.sun : "#536773",
-          0.85,
-        );
+      const progress = part(t, 0.04, 0.94) * 10, n = Math.floor(progress);
+      const workers = 60 + (g.choice ? n : 0), seeking = 70 + n - workers;
+      const grey = "#97a7b3", active = g.choice ? C.ice : C.sun;
+      const seat = (col, i) => {
+        const x = [53, 386, 616][col], row = [10, 5, 6][col];
+        return [x + 26 * (i % row), 96 + 27 * Math.floor(i / row)];
+      };
+      [[60, C.ice], [10, C.sun], [30, grey]].forEach(([size, color], group) => {
+        for (let i = 0; i < size; i++) {
+          if (group === 2 && i >= 20) continue;
+          person(g, ...seat(group, i), color, 0.74);
+        }
+      });
+      const target = g.choice ? 0 : 1;
+      for (let i = 0; i < 10; i++) {
+        const u = ease(part(progress, i, i + 1));
+        const [x, y] = seat(2, 20 + i);
+        const [X, Y] = seat(target, (g.choice ? 60 : 10) + i);
+        if (u === 0) person(g, x, y, grey, 0.74);
+        else if (u === 1) person(g, X, Y, active, 0.74);
+        else {
+          g.circle(X, Y - 2, 12, null, active, 2);
+          const xx = L(x, X, u), yy = L(y, Y, u) + (g.choice ? 54 : 73) * Math.sin(Math.PI * u);
+          g.circle(xx, yy - 3, 15, C.night, active, 2);
+          person(g, xx, yy, active, 0.85);
+        }
       }
-      ink(g, 197, 55, "Çalışan " + workers, 23, C.ice);
-      ink(g, 518, 55, "İş arayan " + seeking, 23, C.sun);
-      note(g, "İşgücü  " + (70 + n) + " / 100", "İşsizlik  %" + F((100 * seeking) / (70 + n), 1));
+      ink(g, 170, 48, "Çalışan  " + workers, 22, C.ice);
+      ink(g, 438, 48, "İş arayan  " + seeking, 22, C.sun);
+      ink(g, 665, 48, "İşgücü dışında  " + (30 - n), 19, C.dim);
+      g.line(41, 312, 505, 312, C.sky, 3);
+      for (const x of [41, 505]) g.line(x, 304, x, 312, C.sky, 3);
+      ink(g, 273, 338, "İşgücü  " + (70 + n) + "    ·    Katılım  %" + (70 + n), 19, C.sky);
+      const relation = (1000 * seeking) % (70 + n) ? " ≈ %" : " = %";
+      note(g, "İstihdam  %" + workers, "İşsizlik  " + seeking + " / " + (70 + n) + relation + F(100 * seeking / (70 + n), 1));
     },
     {
       label: "İşgücüne katılan on kişi",

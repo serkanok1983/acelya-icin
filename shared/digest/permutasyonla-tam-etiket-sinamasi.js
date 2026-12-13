@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["permutasyonla-tam-etiket-sinamasi"] = {
-  "predict": "İki gruba hangi değerleri koyarsan ortalamalar arasındaki fark en büyük olur?",
+  "predict": "Son ölçümü seçtiğinde en büyük mutlak ortalama farkı kaç olacak? Altı olası dağıtımdan kaçında bu farkı görmeyi bekliyorsun?",
   "transfer": {
     "prompt": "Bir öğretmen iki okuma yöntemini karşılaştırırken hızlı okuyanları baştan aynı gruba almış. Son puanların grup etiketlerini mümkün olan her biçimde değiştirerek yöntemlerin etkisini sınayabilir misin?",
     "answer": "Başlangıç hızı hem grubu hem de son puanı etkileyebilir. Yöntemlerin hiç etkisi olmasa bile hızlı okuyanların bir grupta toplanmasını beklersin. Bütün etiketlemeleri eş olasılıklı saymak bu seçim kuralını gözden kaçırır."
@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["permutasyonla-tam-etiket-sinamasi"] = {
   "level": "Lisans",
   "minutes": 25,
   "tagline": "Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?",
-  "hook": "Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?",
-  "bigIdea": "Tam permütasyon sınaması, etiketlerin değiştirilebilir olduğu koşulda gözlenen fark kadar uç atamaların payını hesaplar.",
+  "hook": "Dört ölçümün en küçük ikisini aynı gruba koyduğunda ortalamalar birbirinden uzaklaşıyor. Şimdi yalnızca grup etiketlerini değiştir. Kaç farklı dağıtımda en az bu kadar büyük bir fark görürsün?",
+  "bigIdea": "Dört ölçümden ikisine A etiketi vermenin altı yolu vardır. Sıfır varsayımı altında bu yollar eşit olasılıklıysa gözlenen fark kadar uç atamaların payını doğrudan sayabilirsin. İki yönlü sınamada farkın mutlak değerini kullanırsın.",
   "story": [
     "Kartlarda 1, 2, 3 ve değiştirilen son puan yazılı. Gözlenen ilk grupta ilk iki kart var. Sıfır varsayımında dört konum için grup etiketleri yer değiştirebiliyor ve ikişer kişilik altı olası etiketleme aynı ağırlığı taşıyor. İki yönlü karşılaştırmada mutlak fark kullanılıyor.",
     "Etiketlerin gerçekten değiştirilebilir olması deney düzenine veya varsayıma bağlıdır. Aynı kişinin önce ve sonra kaydını gelişigüzel bağımsız etiketler gibi karıştırmak uygun olmayabilir. Altı olasılıklı bu örnekte küçük p değerlerinin çözünürlüğü de sınırlıdır."

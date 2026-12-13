@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
   "level": "Lisans",
   "minutes": 25,
   "tagline": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
-  "hook": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+  "hook": "Terazide art arda dört tartım yaptın. Birini yanlış yazmış olabileceğini düşünüyorsun. Hangi kayıt ortalamayı en çok etkiliyor? Her seferinde yalnızca bir tartımı dışarıda bırakıp sonucu aynı cetvele işle.",
   "predict": "Hangi kaydı dışarıda bıraktığında kalan üçünün ortalaması en düşük olacak?",
   "transfer": {
     "prompt": "Üç sahnenin süreleri 2, 2 ve 8 dakika. Her seferinde birini çıkarıp kalanların ortalamasına bakarsan hangi sahnenin etkisi en belirgin olur?",
     "answer": "Üç sahnenin ortalaması dört dakikadır. Kısa sahnelerden birini çıkarınca ortalama beşe yükselir, uzun sahneyi çıkarınca ikiye düşer. Sekiz dakikalık kaydın etkisinin büyük olması, o kaydın hatalı olduğunu göstermez."
   },
-  "bigIdea": "Her kayıt sırayla çıkarıldığında tahminin nasıl oynadığı, kayıt etkisini ve jackknife standart hatasını görünür kılar.",
+  "bigIdea": "Her tartımı sırayla dışarıda bırakınca dört yeni ortalama elde edersin. Bu ortalamaların ne kadar yayıldığı jackknife standart hatasının hesabına girer. Dört ortalama ortak kayıtlar içerdiği için onları bağımsız deneylerin sonuçları gibi kullanamazsın.",
   "story": [
     "Terazide 4, 6, 8 gram ve değiştirilebilir bir son tartım kaydedildi. Dört alt örneğin her birinde farklı bir tartımı dışarıda bırakıyorsun. Bu değerler birbirinden bağımsız dört yeni deney olamaz çünkü her iki alt örneğin iki kaydı ortaktır.",
     "Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz. Ortanca gibi sıçrayabilen istatistiklerde küçük bir örneğin davranışı farklıdır. Büyük bir kayıt çıkarılınca tahminin değişmesi kaydı silmek için kendi başına gerekçe oluşturmaz."

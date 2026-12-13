@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["maden-muhendisligi"] = {
   tagline:
     "Yüz ton kayanın bir tonu bakırsa hangi blok kazılır, hangi tane yüzdürülür, değirmen ve fan kaç kilovat ister? Üç sekmeli laboratuvarda madenciliğin hesabını kütle dengesi ve parayla kendin yap.",
   hook:
-    "Bir kaya kesitinin yalnız üst sırasından on beş örnek alıyorsun. Yanındaki kişi de on beş örnek seçiyor ama kesiti çapraz geçiyor. Aynı kayadan aynı sayıda örnek aldığınız hâlde biriniz çok daha fazla mineral bulabilir mi?",
+    "Bir kayayı iki ekip inceliyor. İkisi de on beş hücre seçecek. Biri üst sırayı tarıyor, öteki kesiti çapraz geçiyor. Örnek sayıları eşitken ekiplerden biri mineral içeren hücrelerin payını fazla, diğeri eksik tahmin edebilir mi?",
   bigIdea:
     "Cevherin içinde aradığın mineral her yere eşit dağılmayabilir. Birbirine yakın örneklerin çoğu aynı zengin bölgeden gelirse tüm kesitteki payı yüksek tahmin edebilirsin. Örnek sayısıyla birlikte <strong>örneklerin nerelerden alındığını</strong> da kaydetmek bu yüzden önemlidir.",
   story: [

@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir renk sözcüğü tepkiyi niçin geciktirebilir? Sentetik Stroop verisini çöz, sonra Beck ve Ellis’in olayla yorum arasına koyduğu ayrımı incele.",
-  "hook": "MAVİ sözcüğü turuncu renkle yazıldığında yazının rengini söyle. Konuşma, algı ve dikkat aynı anda farklı yanıtlar önerdiğinde fark ölçülebilir mi?",
+  "hook": "Bir arkadaşın sana renkli kalemle bir sözcük yazdı. Mürekkebin rengini hemen söylemeni istiyor. Aklına önce okuduğun sözcük gelirse ne olur? Aynı dört harfi iki farklı renkte dene.",
   "predict": "Mürekkep rengini söylerken ağzından çıkan ilk sözcük ekrandakiyle aynı mı olacak?",
   "transfer": {
     "prompt": "Bir arkadaşın mesajını okudu ama yanıt vermedi. “Bana kızmış” düşüncesini, gözlediğin olaydan nasıl ayırırsın?",
     "answer": "Okundu işareti ve yanıtın henüz gelmemesi kaydedebildiğin iki ayrıntıdır. Kızgınlık, bu ayrıntılara verdiğin olası bir anlamdır. Aynı gözlemin “Şu anda yazacak zamanı yok” yorumuyla da bağdaşması, aradaki farkı gösterir."
   },
-  "bigIdea": "Bir bilişsel süreç deneyde ölçülebilen bir hipotezle, klinik bağlamda ise olay ile ona verilen anlamı ayıran bir kuramla ele alınabilir.",
+  "bigIdea": "Sözcüğü okumakla mürekkebin rengini söylemek iki ayrı görevdir. İki ipucu farklı yanıtlara götürdüğünde rengi söylemek zorlaşabilir. Bunu sınamak için çok sayıda denemede yanıt sürelerini ve hataları karşılaştırmak gerekir.",
   "story": [
     "Bilişsel psikoloji, algı, bellek ve dildeki işlemleri gözlenebilir davranıştan hareketle açıklamaya çalışır. Stroop’un 1935 deneylerinde sözcüğü okumak ile mürekkep rengini adlandırmak ayrı görevlerdi. Uyuşmayan sözcük, renk adlandırmayı yavaşlatabilir. Tepki süresi, farklı zorluktaki görevleri karşılaştırmanın bir yoludur.",
     "Beck, 1960’ların başında klinik anlatılardaki düşünce örüntülerini inceledi. Ellis, akılcı duygucu davranışçı terapinin öncülü olan yaklaşımında olay, inanç ve sonuç ayrımını kullandı. Piaget ve Vygotsky’nin gelişim kuramları ise düşüncenin nasıl değiştiğine yönelir. Bu ayrı araştırma sorusu gelişim psikolojisi dersinde açılır."

@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["eksik-yanitta-kismi-tanimlama"] = {
   "level": "Lisans",
   "minutes": 25,
   "tagline": "Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
-  "hook": "Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
+  "hook": "Yüz kişiye davet gönderdin. Şimdilik 36 kişi geleceğini bildirdi. Birkaç zarf hâlâ kapalı. İçlerini açmadan en az ve en çok kaç sandalye ayırman gerekebileceğini söyleyebilir misin?",
   "predict": "Kapalı zarfların hepsinde evet yazıyorsa toplam evet oranı en fazla kaça çıkar?",
   "transfer": {
     "prompt": "Bir koroda 40 kişiden 18’i cumartesi provasına “evet”, 15’i “hayır” dedi. Kalanlar yanıt vermedi. Karar için tüm koronun yarısından fazlası gerekiyorsa kaç ek “evet” sonucu kesinleştirir?",
     "answer": "Kabul için en az 21 oy gerekir. Şu anda “evet” sayısı 18 ile 25 arasında olabilir. Üç kişi daha kabul ederse kalan dört kişinin yanıtı ne olursa olsun çoğunluk sağlanır."
   },
-  "bigIdea": "Eksiklerin bütün olası ikili cevapları, hiçbir yanıt davranışı varsaymadan toplam orana bir alt ve üst sınır koyar.",
+  "bigIdea": "Kesinleşen evet sayısı alt sınırı verir. Bu sayıya yanıtsız kalanların tamamını eklersen üst sınırı bulursun. Her davetlinin tek oy hakkı olduğunda ve yanıtlar evet ya da hayırla sınırlı kaldığında, bu aralıktaki her tam sayı mümkündür.",
   "story": [
     "Yüz davetlinin 36’sının evet dediği doğrulanmış. Geriye kalanların bir bölümü hayır demiş, bir bölümünün cevabı eksik. Eksik kayıtları değiştirdiğinde bilinen hayır sayısı buna göre ayarlanıyor. Sorunun iki cevabı var ve her kişi tek cevap verebiliyor.",
     "Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır. Örnekleme güven aralığı değildir. Yanıtlayanlarla yanıtlamayanların oranlarının eşit olduğunu kabul edersen sonuç daralır ama yeni bir varsayım eklenmiş olur."

@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["ramsey-ucgenleri"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?",
-  "hook": "Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?",
+  "hook": "Altı arkadaşın içinden öyle üç kişi seç ki ya her ikili daha önce birlikte şarkı söylemiş olsun ya da hiçbir ikili birlikte söylememiş olsun. Yirmi üçlüyü tek tek denemeden böyle bir grup bulabilir misin?",
   "predict": "B ile C arasındaki bağ hangi tek renkli üçgeni tamamlayacak?",
   "transfer": {
     "prompt": "Beş arkadaşın her ikilisi ya birlikte bir şarkı söylemiş ya da hiç söylememiş. Herkes yalnızca çemberdeki iki komşusuyla söylemişse içindeki üç çiftin de aynı durumda olduğu bir üçlü bulabilir misin?",
     "answer": "Şarkı söylemiş çiftleri birleştirdiğinde bir beşgen oluşur. Diğer çiftleri birleştirdiğinde de köşegenler boyunca beş adımlık bir çevrim elde edersin. İki çevrim de üçgen içermez, dolayısıyla beş kişiyle böyle bir üçlü garanti edilemez."
   },
-  "bigIdea": "Altı noktadan üçünü seçmenin yirmi yolu vardır. Bir üçlünün üç kenarına bak: üçü kırmızıysa kırmızı sayımına, üçü maviyse mavi sayımına ekle. Karışık renkli üçgenler hiçbir sayacı artırmaz. Aynı üç köşenin farklı sırası yeni üçgen oluşturmaz.",
+  "bigIdea": "Bir kişiden çıkan beş bağdan en az üçü aynı renktedir. O renkteki üç komşusunu seç. Komşular arasında aynı renkten tek bağ varsa ilk kişiyle bir üçgen tamamlanır. Yoksa komşular öteki renkte bir üçgen kurar. Atölyede altın yerine kırmızı kullanarak kaç üçgen oluştuğunu sayabilirsin.",
   "story": [
     "Altı noktayı 0'dan 5'e numaralandırıp bir çember üzerinde işaretle. Komşu noktalar arasındaki altı kenar kırmızı, öteki bağlar mavi başlıyor. Sürgü sırasıyla 0–2, 1–3, 2–4 ve 3–5 bağlarını kırmızıya çeviriyor. Her farklı nokta üçlüsünü yalnız bir kez say.",
     "Sürgü beş özel boyamayı gösterir. Hepsinde bir üçgen görmek her iki renkli boyama için kanıt olmaz. Genel gerekçe için bir köşeden çıkan beş kenarın en az üçünün aynı renkte olması ve bu üç komşu arasındaki bağların olasılıkları kullanılır."

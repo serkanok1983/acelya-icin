@@ -419,49 +419,51 @@
   add(
     "veri-ve-ornekleme",
     "Gölün neresine kepçe indirdin?",
-    "Bir göldeki sıcak ve serin ölçüm noktalarını tara. Kıyıdan alınan örneği gölü boydan boya geçen örnekle karşılaştır.",
+    "Kırk ölçüm noktasından onuna uğrayacaksın. Her yeni sıcaklık okumasının, o ana kadarki ortalamayı göl ortalamasına yaklaştırıp yaklaştırmadığını izle.",
     [
       [
         "Evreni tanı",
-        "Hayalî gölün yüzeyi kırk eş alanlı hücreye ayrılmış. Sığ kıyı şeridinin suyu iç kesime göre sıcaktır.",
+        "Göl yüzeyini eşit alanlı kırk parçaya ayır. Üst sıradaki sığ kıyı daha sıcak. Gölün tamamını temsil eden ortalamada her parçanın ağırlığı eşit.",
       ],
       [
         "Ölçüm yolunu seç",
-        "Bir yol yalnız sıcak kıyıdan geçer. Diğer yol aynı sayıda ölçümle dört farklı sıraya uğrar.",
+        "Altın çemberin işaretlediği sıcaklıkları topla ve ölçüm sayısına böl. Alttaki işaretin yeri bu ortalamayı gösterir.",
       ],
       [
         "Ortalama farkını oku",
-        "İki örneklem de on noktadan oluşur. Ortalama farkı, seçimin göl içindeki temsilinden kaynaklanır.",
+        "Her iki yolda da on ölçüm var. Dört sırayı gezen örneklem gölün ortalamasına daha yakın. Sığ kıyıdaki on ölçümün yanına aynı kıyıdan on tane daha eklesen fark kapanır mı?",
       ],
     ],
     (p, t) => {
-      let pop = 0,
-        sum = 0,
-        n = 0;
-      const stop = Math.floor(9 * t);
-      for (const j of seq(4))
-        for (const i of seq(10)) {
-          const v = 22 - 1.9 * j + ((i + 2 * j) % 3) * 0.3,
-            picked = i <= stop && j === (p.choice ? i % 4 : 0);
+      const row = i => p.choice ? i%4 : 0;
+      const X = i => 84 + i*70, Y = j => 65 + j*49;
+      const temp = (i,j) => 22 - 1.9*j + ((i+2*j)%3)*0.3;
+      const u = 9*t, stop = Math.floor(u), next = Math.min(9,stop+1);
+      let pop = 0, sum = 0;
+      for (const i of seq(10)) {
+        if (i<=stop) sum += temp(i,row(i));
+        for (const j of seq(4)) {
+          const v = temp(i,j), picked = i<=stop && row(i)===j;
           pop += v;
-          if (picked) {
-            sum += v;
-            n++;
-          }
-          const x = 96 + i * 65,
-            y = 102 + j * 47;
-          p.box(
-            x - 24,
-            y - 16,
-            49,
-            33,
-            ["#946654", "#627675", "#477681", "#395a75"][j],
-            picked ? sun : null,
-            8,
-          );
-          if (picked) p.dot(x, y, 5, sun);
+          p.box(X(i)-30,Y(j)-20,60,40,["#946654","#546F72","#426679","#345171"][j],picked ? sun : null,7);
+          if (picked) p.text(X(i),Y(j),fmt(v),18,white);
         }
-      p.text(400, 330, "Örnek  " + fmt(sum / n) + " °C      Gölün tamamı  " + fmt(pop / 40) + " °C", 21);
+      }
+      const x = mix(X(stop),X(next),u-stop);
+      const y = mix(Y(row(stop)),Y(row(next)),smooth(u-stop));
+      p.dot(x,y,26,null,sun,3);
+      const gauge = v => 80 + 90*(v-16);
+      p.line(80,284,710,284,dim,3);
+      for (let k=16; k<=23; k++) {
+        p.line(gauge(k),278,gauge(k),290,faint,2);
+        p.text(gauge(k),310,k+"°",17,faint);
+      }
+      const ref = gauge(pop/40), avg = gauge(sum/(stop+1));
+      p.line(ref,263,ref,294,white,3);
+      p.line(ref,284,avg,284,sun,4);
+      p.dot(avg,284,7,sun);
+      p.text(210,358,"Örnek  " + fmt(sum/(stop+1)) + " °C",22,sun);
+      p.text(579,358,"Göl  " + fmt(pop/40) + " °C",22,white);
     },
     {
       label: "Ölçüm yolu",
@@ -531,70 +533,78 @@
   add(
     "pascal-ucgeni",
     "Bir hücreye kaç yol var?",
-    "Yalnız sağ alta veya sol alta ilerlenebilen bir üçgende bir hedef seç ve oraya ulaşan yolların hepsini çiz.",
+    "Tepeden başla ve dört adımda sarı hedefe in. Son adımdan hemen önce hangi düğümde bulunduğuna bak. Sağdaki iki gruptan hangisine bir yol daha eklenecek?",
     [
       [
         "Zirveden başla",
-        "Her adımın yalnız iki yönü var. Dört adımda ikinci iç hücreye varmak için iki sağ ve iki sol adım gerekir.",
+        "Tepeyi sıfırıncı sıra say. Dördüncü sıranın ortasına ulaşmak için iki kez sağa, iki kez sola gitmen gerekiyor.",
       ],
       [
         "Son adımı ayır",
-        "Hedefe giriş iki üst komşudan biridir. Altı yolun üçü soldaki, üçü sağdaki komşudan gelir.",
+        "Mavi yollar hedefe sol üstten, turkuaz yollar sağ üstten giriyor. Rengi belirlemek için yalnızca son adıma bak.",
       ],
       [
         "Katsayıyı gör",
-        "Komşuların yol sayılarını toplamak hücrenin değerini verir: 3 + 3 = 6. Pascal kuralı bütün satırlarda aynı yolu izler.",
+        "Soldan üç, sağdan üç yol geliyor. Altı yolun her birini yalnız bir kez saydın. Pascal üçgeninde 3 + 3 = 6 toplamının geometrik anlamı bu.",
       ],
     ],
     (p, t) => {
       const rights = p.choice ? 1 : 2;
-      const xy = (step, r) => [400 + 55 * (2 * r - step), 66 + 55 * step];
-      for (const j of seq(5))
-        for (const i of seq(j + 1)) {
-          const a = xy(j, i);
-          if (j < 4) {
-            p.line(...a, ...xy(j + 1, i), dim, 1);
-            p.line(...a, ...xy(j + 1, i + 1), dim, 1);
+      const xy = (step, r) => [295 + 53*(2*r-step), 63 + 62*step];
+      const masks = seq(16).filter(n => seq(4).reduce((s,i) => s+((n >> i)&1),0) === rights);
+      for (const j of seq(5)) {
+        for (const i of seq(j+1)) {
+          const a = xy(j,i);
+          if (j<4) {
+            p.line(...a,...xy(j+1,i),dim,2);
+            p.line(...a,...xy(j+1,i+1),dim,2);
           }
-          p.dot(...a, 4, faint);
+          p.dot(...a,5,faint);
         }
-      const masks = seq(16).filter((n) => seq(4).reduce((s, i) => s + ((n >> i) & 1), 0) === rights);
-      masks.forEach((mask, j) => {
-        let r = 0;
-        const k = phase(masks.length * t, j, j + 1);
-        if (!k) return;
+      }
+      p.dot(...xy(4,rights),14,null,sun,3);
+      const count = [0,0];
+      const clock = masks.length * t;
+      masks.forEach((mask,j) => {
+        const u = phase(clock,j,j+1);
+        if (!u) return;
+        const side = mask & 8 ? 0 : 1, color = side ? sea : sky;
+        let r=0;
         for (const step of seq(4)) {
-          const a = xy(step, r),
-            f = phase(4 * k, step, step + 1);
-          r += (mask >> step) & 1;
-          const b = xy(step + 1, r);
-          if (f)
-            p.line(
-              a[0] + (j - 2.5) * 1.9,
-              a[1],
-              mix(a[0], b[0], f) + (j - 2.5) * 1.9,
-              mix(a[1], b[1], f),
-              mask & 8 ? sky : sea,
-              2,
-            );
+          const f = phase(u*4,step,step+1);
+          const a = xy(step,r);
+          r += (mask >> step)&1;
+          const b = xy(step+1,r);
+          if (f) {
+            const x = mix(a[0],b[0],f), y = mix(a[1],b[1],f);
+            p.line(...a,x,y,color,u<1 ? 5 : 2);
+            if (u < 1 && 4 * u <= step + 1) p.dot(x, y, 10, sun, white, 2);
+          }
         }
+        if (u===1) count[side]++;
       });
-      p.dot(...xy(4, rights), 10, sun);
-      p.text(400, 350, "Hedefe tamamlanan yol  " + Math.floor(masks.length * t) + " / " + masks.length, 23);
+      // Her rota ayrı bir iz bırakır. Ortak kenarlar üst üste gelse de sayım görünür kalır.
+      count.forEach((n,side) => {
+        const y = 115 + 126*side, color = side ? sea : sky;
+        p.text(646,y-34,(side ? "Sağ üstten  " : "Sol üstten  ") + n,21,color);
+        for (let j=0;j<n;j++) p.dot(585+61*j,y+13,12,color,white);
+      });
+      p.text(400,365,t===1 ? count[0]+" + "+count[1]+" = "+masks.length+" yol" :
+        "Tamamlanan yol  " + Math.floor(clock),23,white);
     },
     {
       label: "Dört kararda sağa dönüş",
       options: ["İki kez", "Bir kez"],
       results: [
         "İki sağ dönüşün sırası altı farklı biçimde seçilir. Altı yol dördüncü sıranın orta düğümüne ulaşır.",
-        "Dört karar içinde tek sağ dönüşün yeri dört farklı biçimde seçilir. Dört yol ortanın solundaki hedefte buluşur.",
+        "Hedefe sol üstten bir, sağ üstten üç yol girer. Tek sağ adımın yerini dört farklı biçimde seçebilirsin.",
       ],
       captions: [
         null,
         [
           "Sarı hedef dördüncü sırada, tam bir sağ dönüş uzaklıktadır.",
-          "Mavi ve turkuaz yollar sağa dönme kararını farklı bir basamakta verir.",
-          "Dört karar içinde tek sağ dönüşün yeri dört farklı biçimde seçilir. Dört yol ortanın solundaki hedefte buluşur.",
+          "Tek sağ adımı sona bırakırsan hedefe sol üstten girersin. Daha önce sağa gidersen son adımın sol alta olur.",
+          "Hedefe sol üstten bir, sağ üstten üç yol girer. Tek sağ adımın yerini dört farklı biçimde seçebilirsin.",
         ],
       ],
     },

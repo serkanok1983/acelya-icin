@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
   "level": "Lise–Lisans",
   "minutes": 50,
   "tagline": "Aynı toplantı nasıl hem yüz yüze etkileşim hem kurum hem iletişim dizisi olabilir? Altı sosyal kuramcının gözlem birimlerini karşılaştır.",
-  "hook": "Bir sınıf toplantısında öğrenciler sırayla söz alıyor. Bazıları konuşma biçimini iyi biliyor, bazı kararlar da sonraki haftalarda uygulanıyor. Hangisi neyi açıklıyor?",
-  "bigIdea": "Toplumsal bir olay roller, sonuçlar, sunum, kaynaklar, yeniden üretilen kurallar ve iletişim üzerinden farklı ölçeklerde incelenebilir.",
+  "hook": "Toplantı tutanağında dört öğrencinin de birer kez konuştuğu yazıyor. Söz hakkının eşit dağıldığını söyleyebilir misin? On dakikalık kaydı açıp en kısa konuşmayla en uzun konuşmayı karşılaştır.",
+  "bigIdea": "Bir konuşmayı söz sırasıyla, bir başkasını süreyle ölçersen aynı toplantıdan farklı sonuçlar çıkarabilirsin. Düzenli bir eşitsizlikten söz edebilmek için başka toplantılara da bakmak, bu düzenin nasıl sürdüğünü anlamak için sözün nasıl verildiğini incelemek gerekir.",
   "story": [
     "Parsons Social System’de (1951) rol ve normları toplumun işleyişiyle ilişkilendirdi. Merton Social Theory and Social Structure’da (1949) amaçlanan sonuçlarla tanınmayan sonuçları ayırdı ve orta ölçekli kuramı savundu. Goffman gündelik karşılaşmaların örgütlenmesini ele aldı. Gündelik Yaşamda Benliğin Sunumu’nun genişletilmiş Amerikan baskısı 1959’da yayımlandı.",
     "Bourdieu Ayrım’da (1979) beğenilerin edinilmesi ile sınıfsal kaynaklar ve tanınma arasındaki ilişkileri araştırdı. Giddens’ın Toplumun Kuruluşu (1984), eylem ile yapıyı birbirini üreten bir ilişki içinde düşünür. Luhmann aynı yıl yayımlanan Sosyal Sistemler’de iletişimin yeni iletişimlere bağlanmasını ve sistemin çevresiyle kurduğu ayrımı ele aldı."

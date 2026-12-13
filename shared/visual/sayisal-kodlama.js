@@ -132,44 +132,64 @@
   define(
     book,
     "genlik-nicemleme",
-    "Dört gerilim örneğini basamaklara oturt",
-    "Ölçer yalnızca belirli aralıkları ayırt ediyor. Her örneğin en yakın seviyeye gidişini ve geride bıraktığı farkı gör.",
+    "Ölçer hangi gerilimi kaydeder?",
+    "Ölçülen değerleri sarı halkalarda tut. Turkuaz noktalar en yakın kayıt düzeyine yerleştikçe sağdaki cetvelde her birinin hatasını karşılaştır.",
     [
       [
-        "Örnekle",
-        "Dört anlık gerilim ölçümü farklı yüksekliklerde duruyor. İnce halkalar ölçülen ilk değerleri saklıyor.",
+        "Dört anı seç",
+        "Dört gerilim örneğini sırayla oku. Her sarı halka iki kayıt düzeyinin arasında duruyor. Noktalar hangisine daha yakın?",
       ],
       [
-        "Seviyeye oturt",
-        "Dolu noktalar en yakın ızgara çizgisine gidiyor. Halkayla aralarında kalan kısa çizgi nicemleme hatasıdır.",
+        "Kaydedileni bul",
+        "Turkuaz nokta en yakın çizgiye gidiyor. Sağdaki cetvelde kaydedilen değerden ölçümü çıkar. Sağa uzayan iz fazla, sola uzayan iz eksik kaydı gösterir.",
       ],
       [
-        "Izgarayı sıklaştır",
-        "Adım küçüldüğünde kullanılabilir seviyeler sıklaşır. Bu dört örnekte mutlak hatanın nasıl değiştiğini karşılaştır.",
+        "İki adımı karşılaştır",
+        "İlk ölçüm 0,13 volt. 0,25 ve 0,125 voltluk iki adımda hangi değerler kaydedildi? Dört ölçümün de kendi koşulunda neden aynı yönde kaydığını incele.",
       ],
     ],
     (g, t) => {
       const step = g.choice ? 1 / 8 : 1 / 4,
-        Y = (v) => 286 - 216 * v,
+        Y = v => 286 - 216 * v,
         samples = [0.13, 0.38, 0.63, 0.88];
       for (let i = 0; i <= 1 / step; i++) {
         const y = Y(i * step);
-        g.line(109, y, 700, y, C.grid, 1);
-        ink(g, 90, y + 5, F(i * step, 3), 15, C.dim, "right");
+        g.line(94, y, 470, y, C.grid, 1.5);
+        ink(g, 80, y + 6, F(i * step, 3), 17, C.dim, "right");
       }
-      const p = [];
+      ink(g, 282, 38, "Ölçüm ve kayıt  (V)", 21);
+      ink(g, 628, 38, "Kayıt − ölçüm  (V)", 21);
+      const pts = [];
       samples.forEach((d, i) => {
-        const x = 166 + i * 158,
-          q = Math.round(d / step) * step,
-          y = Y(L(d, q, part(t, 0.15, 0.75)));
-        p.push([x, y]);
-        g.circle(x, Y(d), 9, null, C.sun, 2);
-        g.line(x, Y(d), x, y, C.red, 5);
-        token(g, x, y, C.ice, 7);
-        ink(g, x, 322, F(d) + " V", 18);
+        const x = 130 + i * 100, q = Math.round(d / step) * step;
+        const k = part(t, 0.21 * i, 0.31 + 0.21 * i);
+        const y = Y(L(d, q, ease(k)));
+        pts.push([x, y]);
+        g.circle(x, Y(d), 10, null, C.sun, 3);
+        g.line(x, Y(d), x, y, C.red, 4);
+        if (k > 0) token(g, x, y, C.ice, 6);
+        ink(g, x, 321, F(d), 19, C.sun);
+        const row = 94 + 65 * i;
+        g.line(524, row, 732, row, C.grid, 2);
+        g.line(628, row - 8, 628, row + 8, C.dim, 2);
+        if (k === 0) return;
+        const trace = part(k, 0, 0.65);
+        const xx = L(x, 520, trace), yy = L(y, row, trace);
+        if (k < 1) {
+          dash(g, x, y, xx, yy, C.ice);
+          token(g, xx, yy, C.ice, 5);
+        }
+        const end = 628 + 820 * (q - d) * part(k, 0.65, 1);
+        if (trace === 1) {
+          g.line(628, row, end, row, C.red, 5);
+          token(g, end, row, C.red, 5);
+        }
+        if (k === 1)
+          ink(g, 628, row - 15, F(q, 3) + " − " + F(d) + " = " + (q < d ? "−" : "+") + F(Math.abs(q - d), 3), 18);
       });
-      g.path(p, C.ice, 2);
-      note(g, "Halka ölçümü, dolu nokta saklananı gösterir", "Adım · " + F(step, 3) + " V");
+      g.path(pts, C.ice, 1.7);
+      note(g, "Adım  " + F(step, 3) + " V", t < 0.94 ? "Hata hangi yönde?" : "Mutlak hata  " +
+        F(Math.abs(pts[0][1] - Y(samples[0])) / 216, 3) + " V");
     },
     {
       label: "Izgara adımı",
@@ -276,35 +296,50 @@
   define(
     book,
     "kosu-uzunlugu-kodlamasi",
-    "Bir nakış şeridini kaç çift anlatır?",
-    "Boncuk şeridinin uzunluğu sabit. Art arda gelen aynı renkleri bir işaret ve tekrar sayısıyla paketle.",
+    "On iki boncuk kaç kayda sığar?",
+    "Bir boncuğun rengini yazmak bir bayt tutuyor. Yan yana gelen aynı renkler için bir kez renk, bir kez tekrar sayısı yazmayı dene.",
     [
-      ["Şeridi oku", "On iki boncuğun her biri ham gösterimde bir bayt tutuyor. Şeridi soldan sağa izle."],
       [
-        "Aynıların peşinden git",
-        "Renk değiştiği anda bir koşu biter. Altta her biten koşu için sembolü ve uzunluğunu taşıyan bir kutu oluşur.",
+        "İlk boncuğu gönder",
+        "Rengin yanına tekrar sayısı için de bir bayt ayır. İlk boncuk tek başına iki bayt tuttu. Bu fazladan bayt ne zaman işe yarar?",
       ],
       [
-        "Paketleri tart",
-        "Dörderli üç koşu altı bayta sığar. Renklerin sırayla değiştiği ikinci şeritte ise on iki çift gerekir.",
+        "Sayacı izle",
+        "Sonraki boncuk aynı renkteyse son kutunun sayısını artır. Rengi değişmişse yeni bir kutu aç. Bir rengi aradan sonra yeniden gördüğünde hangi kutuya gittiğine bak.",
+      ],
+      [
+        "Uzunluğu karşılaştır",
+        "Her kutu iki bayt. Altı kutu ham şeritle aynı büyüklükte olur. Dörderli gruplarda ve her adımda renk değiştiren şeritte bu sınırın hangi tarafındasın?",
       ],
     ],
     (g, t) => {
-      const s = g.choice ? "ABABABABABAB" : "AAAABBBBAAAA",
-        n = Math.round(t * 12),
-        runs = s.slice(0, n).match(/(.)\1*/g) || [];
+      const s = g.choice ? "ABABABABABAB" : "AAAABBBBAAAA";
+      const progress = 12 * t, n = Math.floor(progress), k = progress - n;
+      const runs = s.slice(0, n).match(/(.)\1*/g) || [];
+      const color = v => v === "A" ? C.ice : C.sun;
+      const box = i => [44 + (i % 6) * 120, 173 + Math.floor(i / 6) * 63];
       [...s].forEach((v, i) => {
         const x = 70 + i * 59;
-        token(g, x, 107, v === "A" ? C.ice : C.sun, 21);
-        ink(g, x, 114, v, 18, C.night);
-        if (i < n) g.line(x - 17, 144, x + 17, 144, C.red, 3);
+        token(g, x, 88, color(v), 21);
+        ink(g, x, 95, v, 18, C.night);
+        if (i < n) g.line(x - 17, 125, x + 17, 125, C.dim, 3);
       });
-      runs.forEach((r, i) => {
-        const x = 44 + (i % 6) * 120,
-          y = 187 + Math.floor(i / 6) * 61;
-        tile(g, x, y, 94, 49, r[0] + " × " + r.length, r[0] === "A" ? C.ice : C.sun, C.night);
-      });
-      note(g, n + " boncuk okundu", runs.length + " çift · " + 2 * runs.length + " bayt");
+      runs.forEach((r, i) => tile(g, ...box(i), 100, 48, r[0] + " × " + r.length, color(r[0]), C.night));
+      const next = n === 0 || s[n] !== s[n - 1];
+      if (n < 12) {
+        const x = 70 + n * 59, [X, Y] = box(runs.length - (next ? 0 : 1));
+        g.circle(x, 88, 28, null, C.white, 3);
+        g.rect(X - 4, Y - 4, 108, 56, null, C.white, 2);
+        // Her boncuğu önce iki satır arasındaki geçide, sonra hedef kutusuna indir.
+        const xx = L(x, X + 50, ease(part(k, 0.16, 0.78)));
+        const yy = L(113, 143, part(k, 0, 0.16)) + (Y - 150) * part(k, 0.78, 1);
+        token(g, xx, yy, color(s[n]), 9);
+      }
+      ink(g, 400, 37, n === 12 ? "Şerit tamamlandı" : next ? "Yeni kutu aç" : "Son sayacı artır", 22);
+      g.rect(105, 309, 588, 13, C.tile);
+      g.rect(105, 309, 49 * runs.length, 13, runs.length > 6 ? C.red : C.ice);
+      g.line(399, 300, 399, 332, C.white, 3);
+      note(g, "Beyaz çizgi  ·  12 bayt", runs.length + " kayıt  ·  " + 2 * runs.length + " bayt");
     },
     {
       label: "Boncuk düzeni",

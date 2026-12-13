@@ -348,49 +348,69 @@
   add(
     "yasam-oyunu",
     "Bir örüntü ne zaman değişir?",
-    "Kareli alanda bir örüntü seç. Canlı komşuları sayarak bir sonraki kuşakta hangi hücrelerin kalacağını tahmin et.",
+    "Solda bir kuşağın tamamını, sağda sarı çerçevedeki hücrenin sekiz komşusunu görüyorsun. Kararı vermeden önce turkuaz hücreleri say.",
     [
       [
         "İlk kuşağı kur",
-        "Yaşayan hücreler aynı satırda yan yana. Her hücrenin sekiz komşusu aynı eski tahtadan okunur.",
+        "Üç canlı hücre yan yana. Sarı çerçevenin ortası boş. Çerçevedeki her canlı komşu işaretlendiğinde sağdaki sayının nasıl değiştiğine bak.",
       ],
       [
         "Komşuları say",
-        "Yukarıdaki ve aşağıdaki boş orta hücreler üçer komşuyla doğar. Uçtaki iki canlı yalnız bir komşu gördüğü için söner.",
+        "Boş orta hücrenin üç canlı komşusu var. Karşı taraftaki boş hücre de aynı durumda. İkisi birden doğarken yalnız birer komşusu olan uç hücreler ölür.",
       ],
       [
         "İkinci kuşağı al",
-        "Ortadaki hücre iki komşuyla kalır. Düşey üçlü bir sonraki güncellemede yeniden yataya döner, dönem ikidir.",
+        "Düşey üçlüde aynı kuralı yeniden uygula. İki uç yine söner, iki yan hücre doğar ve yatay çizgi geri gelir. Bu örüntünün dönemi ikidir.",
       ],
     ],
     (g, t) => {
-      const x = 239,
-        y = 40,
-        s = 45,
-        n = t < 0.43 ? 0 : t < 0.83 ? 1 : 2;
-      const cells = g.choice
-        ? [
-            [2, 2],
-            [2, 3],
-            [3, 2],
-            [3, 3],
-          ]
-        : [-1, 0, 1].map((k) => (n % 2 ? [3 + k, 3] : [3, 3 + k]));
+      const n = Math.min(2, Math.floor(t * 2.15));
+      const u = Math.min(1, t * 2.15 - Math.min(n, 1));
+      const cells = g.choice ? [[2, 2], [2, 3], [3, 2], [3, 3]]
+        : [-1, 0, 1].map(k => n % 2 ? [3 + k, 3] : [3, 3 + k]);
+      const active = (r, c) => cells.some(([a, b]) => r === a && c === b);
+      const r = g.choice ? 2 : n % 2 ? 3 : 2, c = g.choice || n % 2 ? 2 : 3;
+      const neighbors = [[-1,-1],[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1]];
+      const count = (row, col) => neighbors.filter(([a,b]) => active(row+a, col+b)).length;
+      const x = 54, y = 35, s = 45;
       lattice(g, x, y, 7, 7, s);
-      for (let row = 1; row < 6; row++)
-        for (let col = 1; col < 6; col++) {
-          const active = cells.some(([r, c]) => r === row && c === col),
-            xx = x + col * s,
-            yy = y + row * s;
-          if (active) rect(g, xx + 3, yy + 3, s - 6, s - 6, mint, mint);
-          let neighbors = 0;
-          for (const [rr, cc] of cells) {
-            if (Math.max(Math.abs(rr - row), Math.abs(cc - col)) === 1) neighbors++;
-          }
-          if (neighbors && t % 0.4 > 0.12)
-            caption(g, xx + s / 2, yy + s / 2 + 6, neighbors, active ? ink : faint, 17);
+      for (let row = 1; row <= 5; row++) {
+        for (let col = 1; col <= 5; col++) {
+          const live = active(row, col), near = count(row, col);
+          const next = near === 3 || (live && near === 2);
+          const X = x + col*s + s/2, Y = y + row*s + s/2;
+          const k = n === 2 ? 0 : smooth(phase(u, 0.78, 1));
+          const size = 37 * lerp(Number(live), Number(next), k);
+          if (size) rect(g, X-size/2, Y-size/2, size, size, mint, mint);
+          if (near && !k) caption(g, X, Y+6, near, live ? ink : faint, 17);
         }
-      caption(g, 400, 385, n + ". kuşak", paper, 20);
+      }
+      caption(g, 211, 381, n + ". kuşak", paper, 20);
+      if (n === 2) {
+        caption(g, 587, 176, g.choice ? "Kare değişmedi" : "Çizgi geri geldi", mint, 26);
+        caption(g, 587, 223, g.choice ? "Dönem  1" : "Dönem  2", paper, 22);
+        return;
+      }
+      rect(g, x+(c-1)*s, y+(r-1)*s, 3*s, 3*s, null, amber);
+      caption(g, 586, 63, "Sekiz komşu", amber, 22);
+      lattice(g, 490, 95, 3, 3, 64);
+      if (active(r,c)) rect(g, 562, 167, 48, 48, mint, mint);
+      dot(g, 586, 191, 9, amber, ink);
+      const q = 8 * phase(u, 0, 0.78);
+      let sum = 0;
+      neighbors.forEach(([dr,dc],i) => {
+        const X = 586+64*dc, Y = 191+64*dr;
+        if (active(r+dr,c+dc)) {
+          rect(g, X-23, Y-23, 46, 46, mint, mint);
+          if (i < q) caption(g, X, Y+8, ++sum, ink, 24);
+        }
+      });
+      if (q < 8) {
+        const [a,b] = point([...neighbors,neighbors[0]], q/8);
+        dot(g, 586+64*b, 191+64*a, 27, null, amber);
+      }
+      caption(g, 586, 331, "Sayılan canlı komşu  " + sum, paper, 22);
+      if (q === 8) caption(g, 586, 367, g.choice ? "Merkez canlı kalır" : "Merkezde hücre doğar", mint, 20);
     },
     {
       label: "İlk canlı hücreler",
@@ -402,7 +422,7 @@
       captions: [
         [],
         [
-          "Canlı dört kareyi ikiye iki bir blok olarak yerleştir.",
+          "İkiye iki bir kare kur. Bu kez sarı çerçevenin ortasındaki hücre canlı. Sayarken onu atla.",
           "Her canlı hücrenin tam üç canlı komşusu vardır. Komşu boş hücrelerin ise en çok iki canlı komşusu vardır.",
           "Birinci ve ikinci kuşakta aynı dört hücre canlıdır.",
         ],
@@ -820,62 +840,71 @@
   add(
     "isik-sondurme",
     "İki hamlenin kesiştiği lamba",
-    "Bir düğmeye basınca onun lambasıyla birlikte dört komşusu da durum değiştirir. İkinci basışta hangi lambalara yeniden dokunmuş olacaksın?",
+    "Her basış, seçtiğin lamba ile onun dört yan komşusunu değiştiriyor. İkinci basışın hangi lambalara tekrar ulaşacağını artı biçimindeki izden takip et.",
     [
       [
         "Başlangıçta ışıkları söndür",
-        "Tahtada bütün lambalar sönük. A düğmesinin artı biçimli komşuluğu ilk hamlede yanar.",
+        "Bütün lambalar sönük. A’ya basınca önce artı biçimindeki alanı belirle. Bu alandaki beş lambanın tümü yanacak.",
       ],
       [
         "İkinci hamleyi yap",
-        "B’nin artısı ilk desenle iki hücrede kesişir. İkinci kez çevrilen bu iki lambaya dikkat et.",
+        "B’nin etkilediği beş lamba arasında daha önce yananları bul. İkinci basışta bunlar sönerken üç yeni lamba yanacak.",
       ],
       [
         "Ortak parçayı çıkar",
-        "İki kez çevrilen lambalar başlangıçtaki sönük durumuna döner. Yalnız bir kez dokunulan altı lamba yanık kalır.",
+        "İki ortak lambayı her iki hamleden de çıkar. İlk hamleden üç, ikinciden üç lamba kalır. Böylece altı lamba yanar.",
       ],
     ],
     (g, t) => {
-      const x = 247,
-        y = 46,
-        s = 60,
-        l = t >= 0.36,
-        r = t >= 0.84;
+      const x = 85, y = 39, s = 60;
+      const second = g.choice ? 2 : 3;
+      const a = smooth(phase(t, 0.18, 0.38));
+      const b = smooth(phase(t, 0.69, 0.91));
       lattice(g, x, y, 5, 5, s);
-      for (const [column, delay, color] of [[2, 0, mint], [g.choice ? 2 : 3, 0.48, amber]]) {
-        const progress = phase(t - delay, 0, 0.36);
-        if (!progress) continue;
-        const cx = x + (column + 0.5) * s, cy = y + 2.5 * s;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          g.line(cx, cy, cx + s * dx * progress, cy + s * dy * progress, color, 3);
+      for (const [col, start, color] of [[2,0,mint],[second,0.47,amber]]) {
+        if (t < start) continue;
+        const cx = x + (col + 0.5)*s, cy = y + 2.5*s;
+        const q = phase(t, start, start + 0.24);
+        for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          signal(g, [[cx,cy],[cx+dx*s,cy+dy*s]], q, color);
         }
       }
-      for (let j = 0; j < 5; j++)
+      for (let j = 0; j < 5; j++) {
         for (let i = 0; i < 5; i++) {
-          const a = l && Math.abs(j - 2) + Math.abs(i - 2) <= 1,
-            b = r && Math.abs(j - 2) + Math.abs(i - (g.choice ? 2 : 3)) <= 1,
-            xx = x + (i + 0.5) * s,
-            yy = y + (j + 0.5) * s;
-          const twice = a && b;
-          const radius = twice ? lerp(18, 14, phase(t, 0.84, 1)) : a || b ? 18 : 14;
-          dot(g, xx, yy, radius, a !== b ? (a ? mint : amber) : ink, twice ? coral : edge);
+          const first = Math.abs(j-2)+Math.abs(i-2) <= 1;
+          const next = Math.abs(j-2)+Math.abs(i-second) <= 1;
+          const xx = x + (i + 0.5)*s, yy = y + (j + 0.5)*s;
+          const light = first ? a * (next ? 1-b : 1) : next ? b : 0;
+          const twice = first && next && b > 0;
+          const color = first ? mint : amber;
+          dot(g, xx, yy, 15, ink, twice ? coral : edge);
+          if (light > 0) dot(g, xx, yy, 21*light, color);
+          if (twice) dot(g, xx, yy, 26 - 9*b, null, coral);
           if (j === 2 && (i === 2 || (!g.choice && i === 3)))
-            caption(g, xx, yy + 5, g.choice ? "A×2" : i === 2 ? "A" : "B", a !== b ? ink : paper, 13);
+            caption(g, xx, yy + 6, i === 2 ? "A" : "B", light > 0.7 ? ink : paper, 17);
         }
-      caption(
-        g,
-        400,
-        377,
-        r
-          ? g.choice
-            ? "0 yanık · 5 kesişim sönük"
-            : "6 yanık · 2 kesişim sönük"
-          : l
-            ? "İlk anahtarın beş lambası"
-            : "İlk hamleden önce",
-        paper,
-        19,
-      );
+      }
+      const cx = 585;
+      caption(g, cx, 75, t < 0.47 ? "İlk basış" : "İkinci basış", paper, 23);
+      const col = t < 0.47 ? 2 : second;
+      const index = phase(t, 0.47, 0.69);
+      const px = x + (2.5 + (col - 2) * index)*s;
+      dot(g, px, y+2.5*s, 27, null, t < 0.47 ? mint : amber);
+      for (let i=0; i<5; i++) {
+        const X = cx-100+50*i;
+        const common = g.choice || i<2;
+        const k = phase(t, 0.50 + 0.05*i, 0.71 + 0.05*i);
+        if (a) dot(g, X, 146, 14*a, mint);
+        if (k) dot(g, X, lerp(241, common ? 146 : 214, k), 13*k, amber);
+        if (k === 1 && common) {
+          dot(g, X, 146, 16, ink, coral);
+          g.line(X-7,139,X+7,153,coral,3);
+          g.line(X-7,153,X+7,139,coral,3);
+        }
+      }
+      caption(g, cx, 291, b === 1 ? (g.choice ? "5 ortak  ·  0 yanık" : "2 ortak  ·  6 yanık")
+        : t < 0.47 ? "A’nın etkisi" : "İki kez değişen söner", paper, 20);
+      caption(g, 400, 378, "Turkuaz  ·  ilk basış       Sarı  ·  ikinci basış", faint, 18);
     },
     {
       label: "İkinci basışın yeri",
@@ -889,7 +918,7 @@
         [
           null,
           "Aynı düğmeye yeniden bas. Her iki basışta da aynı beş lamba durum değiştirir.",
-          "Beş lamba ikişer kez yön değiştirir. Açık lamba kalmaz.",
+          "İki artı tam olarak üst üste gelir. Beş lambanın her birine iki kez dokunduğundan hepsi söner.",
         ],
       ],
     },

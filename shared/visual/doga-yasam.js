@@ -139,64 +139,66 @@
   add(
     "besin-agi",
     "Baykuşa ulaşan enerji",
-    "Bir otlakta başlangıç enerjisinin hangi bölümünün üç aktarımı tamamladığını renkli izlerden oku.",
+    "Her durakta alınan enerjinin yalnızca bir bölümü bu yolun sonraki canlısına geçiyor. Alttaki büyütülmüş şerit her seferinde o anki canlının enerjisinin tamamını gösteriyor.",
     [
       [
         "Üreticiden başla",
-        "Örnekte bitkilerde depolanan 1.000 birim enerjiyle başlıyoruz. Sarı akış bir sonraki düzeye aktarılan paydır.",
+        "Otun depoladığı enerji 1.000 birim. Şeritteki sarı dilim, bunun çekirgeye aktarılacak payını gösteriyor.",
       ],
       [
         "Her geçişin payını al",
-        "Bu öğretim örneğinde her aktarımda enerjinin beşte biri sonraki halkaya gider. Kalanı büyüme, solunum ve diğer yollar arasında paylaşılır.",
+        "Her adımda o anki enerjinin beşte biri aktarılır. Kalanın bir kısmı solunumla ısıya dönüşür, bir kısmı başka canlılara gidebilir.",
       ],
       [
         "Üç halkayı birleştir",
-        "Çekirgeye 200, kurbağaya 40, baykuşa 8 birim ulaşır. Gerçek besin ağlarında aktarım oranları değişir.",
+        "1.000 birim önce 200’e, sonra 40’a, sonunda 8’e iner. Buradaki sabit oran hesap yapmayı kolaylaştırır. Gerçek bir ağın her bağlantısında oran değişebilir.",
       ],
     ],
     (p, t) => {
-      const nodes = [
-          [101, 221],
-          [294, 175],
-          [493, 207],
-          [685, 126],
-        ],
-        names = ["Ot", "Çekirge", "Kurbağa", "Baykuş"],
-        vals = p.choice ? [1000, 100, 10, 1] : [1000, 200, 40, 8];
+      const den = p.choice ? 10 : 5;
+      const names = ["Ot","Çekirge","Kurbağa","Baykuş"];
+      const energy = i => 1000 / den**i;
+      const X = i => 98 + 201*i;
+      const step = Math.min(2,Math.floor(t*3));
+      const k = t*3 - step;
       for (const i of seq(3)) {
-        const [x, y] = nodes[i],
-          [X, Y] = nodes[i + 1];
-        p.line(x, y, X, Y, dim, (p.choice ? [16, 5, 2] : [16, 9, 4])[i]);
-        const k = phase(t, i / 3, (i + 1) / 3);
-        p.line(x, y, mix(x, X, k), mix(y, Y, k), sun, (p.choice ? [16, 5, 2] : [16, 9, 4])[i]);
+        const x = X(i)+39, y = 113, end = X(i+1)-39;
+        const progress = phase(t*3,i,i+1);
+        p.line(x,y,end,y,dim,4);
+        if (progress) p.arrow(x,y,mix(x,end,progress),y,sun,4);
+        if (progress>0 && progress<1) p.dot(mix(x,end,progress),y,8,sun,white);
+        p.text((x+end)/2,80,"× 1/"+den,18,progress ? sun : faint);
       }
-      nodes.forEach(([x, y], i) => {
-        if (i === 0) {
-          for (const d of [-0.63, 0, 0.63]) leaf(p, x + 25 * d, y - 17 * Math.abs(d), 24, sea);
-        } else if (i === 3) {
-          p.ellipse(x, y, 25, 32, stone, sun);
-          for (const s of [-1, 1]) {
-            p.dot(x + 10 * s, y - 8, 8, white);
-            p.dot(x + 10 * s, y - 8, 4, deep);
-          }
-        } else if (i === 1) {
-          p.ellipse(x, y, 23, 9, sea);
-          p.path(
-            [
-              [x + 5, y],
-              [x - 7, y - 19],
-              [x - 22, y + 7],
-            ],
-            sea,
-            4,
-          );
+      for (const i of seq(4)) {
+        const x = X(i), y = 113;
+        if (i===0) {
+          p.line(x,y+25,x,y-26,sea,4);
+          for (const dir of [-1,1]) leaf(p,x+dir*17,y-6,22,sea);
+        } else if (i===1) {
+          p.ellipse(x,y,23,9,sea);
+          p.path([[x+5,y],[x-7,y-19],[x-22,y+7]],sea,4);
+          p.line(x+16,y-6,x+28,y-19,sea);
+          p.dot(x+14,y-3,3,deep);
+        } else if (i===2) {
+          p.ellipse(x,y,25,14,sea);
+          p.dot(x+14,y-12,9,sea);
+          p.dot(x+16,y-14,3,deep);
+          p.path([[x-12,y],[x-24,y+13],[x+5,y+17]],water,4);
         } else {
-          p.ellipse(x, y, 25, 14, sea);
-          p.dot(x + 14, y - 12, 9, sea);
-          p.dot(x + 16, y - 14, 3, deep);
+          p.ellipse(x,y,25,32,stone,sun);
+          for (const side of [-1,1]) {
+            p.dot(x+10*side,y-8,8,white);
+            p.dot(x+10*side,y-8,4,deep);
+          }
+          p.path([[x-4,y+2],[x+4,y+2],[x,y+10]],sun,2,sun);
         }
-        p.labelPair(x, y + 65, names[i], vals[i] + " birim", i === 3 ? sun : sea);
-      });
+        p.labelPair(x,181,names[i],i<=t*3 ? fmt(energy(i),0)+" birim" : "?",i===3 ? sun : sea);
+      }
+      p.text(400,265,names[step]+"   →   "+names[step+1],20,white);
+      const width = 640 / den;
+      for (const j of seq(den)) p.box(80+width*j,289,width-4,24,water,dim,3);
+      p.box(80,289,(width-4)*k,24,sun);
+      p.text(400,356,fmt(energy(step),0)+" ÷ "+den+(k>0.94 ? " = "+energy(step+1) : " = ?"),24,sun);
     },
     {
       label: "Her halkadaki örnek aktarım payı",
@@ -209,7 +211,7 @@
         null,
         [
           "İki koşulda da otun başlangıç hesabı 1.000 enerji birimidir.",
-          "Tüketiciye her aktarımda önceki miktarın onda biri geçer.",
+          "Şeridin her on diliminden yalnızca biri sıradaki canlıya aktarılır. Bir sonraki adımda bu dilim yeni şeridin tamamıdır.",
           "Her halkada onda bir aktarılırsa 1.000 birimden sırasıyla 100, 10 ve 1 birim kalır.",
         ],
       ],

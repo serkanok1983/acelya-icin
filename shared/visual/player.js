@@ -826,7 +826,15 @@
       if ([" ", "Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
         e.stopPropagation();
     });
-    new ResizeObserver(paint).observe(surface);
+    // Giriş yüklenirken tuval yeni yerine taşınır. WebKit'in geçici ölçüleri
+    // tekrar işlemesini önlemek için yerleşimden sonra izlemeye başla.
+    function watchSize() {
+      requestAnimationFrame(() => {
+        new ResizeObserver(() => requestAnimationFrame(paint)).observe(surface);
+      });
+    }
+    if (document.readyState === "complete") watchSize();
+    else window.addEventListener("load", watchSize, { once: true });
     new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) stop();

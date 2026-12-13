@@ -343,41 +343,57 @@
   add(
     "maden-muhendisligi",
     "Kayanın ortalamasını kimin görme şansı var?",
-    "Bir cevher kesitini iki farklı örnekleme çizgisiyle tara. Örnek değerini kesit ortalamasıyla karşılaştır.",
+    "Bu kesitte her kutu aynı büyüklükte bir kaya parçasını temsil ediyor. Hattın uğradığı kutulardan hangileri aşağıdaki örnek sırasına sarı bir iz bırakıyor?",
     [
       [
         "Kesiti tanı",
-        "Sarı noktalar mineral içeren örnek hücrelerdir. Bir köşede yoğunlaşmaları bu yapay kesiti heterojen kılar.",
+        "Sarı nokta, o hücrede aranan mineralin bulunduğunu gösterir. Sağ üstte yoğunlaşan noktaların haritanın geri kalanında ne kadar seyrek olduğuna bak.",
       ],
       [
         "Örnek hattını tara",
-        "Yalnız üst sırayı alan bir hatla bütün genişlik ve yükseklikten geçen çapraz hattı karşılaştır.",
+        "Hareketli çerçeve her sütunda bir hücreden örnek alıyor. Alttaki sırada sarı nokta gördüğünde örneğin haritadaki yerini bul.",
       ],
       [
         "Örnekleme etkisini gör",
-        "Aynı kesitten gelen iki hat farklı oranlar verir. Temsil gücü maden miktarı kadar örneklerin yer seçimine de bağlıdır.",
+        "Bütün kesitte 105 hücrenin 26’sında mineral var. Topladığın 15 örnekte bu payı yüksek mi, düşük mü tahmin ettin? Hücreleri saymak mineralin kütlesini ölçmeye yetmez.",
       ],
     ],
     (p, t) => {
-      let total = 0,
-        chosen = 0,
-        n = 0;
-      for (const j of seq(7))
-        for (const i of seq(15)) {
-          const row = i === 3 && (j === 0 || j === 2) ? 2 - j : j;
-          const ore = (i * 7 + row * 13) % 19 < (row < 2 && i > 6 ? 14 : 3);
-          if (ore) total++;
-          const pick = j === (p.choice ? Math.round((6 * i) / 14) : 0) && i <= Math.floor(14 * t);
-          if (pick) {
-            n++;
-            if (ore) chosen++;
-          }
-          const x = 108 + i * 41,
-            y = 79 + j * 31;
-          p.box(x - 15, y - 10, 30, 20, pick ? water : stone, pick ? white : null, 2);
-          if (ore) p.dot(x, y, 5, sun);
+      const rowAt = i => p.choice ? Math.round(6*i/14) : 0;
+      const hasOre = (i,j) => {
+        const row = i===3 && (j===0 || j===2) ? 2-j : j;
+        return (i*7 + row*13) % 19 < (row<2 && i>6 ? 14 : 3);
+      };
+      const X = i => 86 + 45*i, Y = j => 61 + 30*j;
+      const pos = 15*t, n = Math.floor(pos);
+      let total = 0, chosen = 0;
+      for (const i of seq(15)) {
+        for (const j of seq(7)) {
+          const ore = hasOre(i,j);
+          total += Number(ore);
+          const pick = j === rowAt(i) && i < n;
+          if (pick && ore) chosen++;
+          p.box(X(i)-18, Y(j)-12, 36, 24, pick ? water : stone, pick ? white : null, 3);
+          if (ore) p.dot(X(i),Y(j),6,sun);
         }
-      p.text(400, 332, "Hat  " + chosen + " / " + n + "       Tüm kesit  " + total + " / 105", 22);
+        p.box(X(i)-18,291,36,24,deep,dim,3);
+        if (i<n) {
+          p.box(X(i)-18,291,36,24,water,white,3);
+          if (hasOre(i,rowAt(i))) p.dot(X(i),303,6,sun);
+        }
+      }
+      if (n<15) {
+        const k = smooth(phase(pos-n, 0, 0.68));
+        const x = X(n), y = Y(rowAt(n));
+        const next = Math.min(14,n+1);
+        const motion = phase(pos-n,0.68,1);
+        p.box(mix(x,X(next),motion)-20,mix(y,Y(rowAt(next)),motion)-14,40,28,null,sun);
+        const h = mix(y,303,k);
+        p.box(x-17,h-11,34,22,water,sky);
+        if (hasOre(n,rowAt(n))) p.dot(x,h,6,sun);
+      }
+      p.text(219, 361, n ? "Örnekler  " + chosen + " / " + n : "İlk örneği al", 22, sun);
+      p.text(579, 361, "Tüm kesit  " + total + " / 105", 22);
     },
     {
       label: "Örnekleme hattı",

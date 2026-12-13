@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["kesik-kontur-ve-tamamlama"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir illüstratör çerçeveyi tek çizgide çizmiş, sağ kenarın ortasında kalemi kaldırmış. Bir kenarında açıklık bulunan çerçeveyi hangi izlerden yola çıkarak kapalı bir dikdörtgen gibi okursun?",
-  "hook": "Bir kenarında açıklık bulunan çerçeveyi hangi izlerden yola çıkarak kapalı bir dikdörtgen gibi okursun?",
-  "bigIdea": "Uçların hizası ve yakınlığı, aradaki bölümü aynı dikey çizginin devamı olarak okumaya dayanak verir. Aynı hiza korunurken sağ kenarın daha büyük bir bölümü çizilmeden bırakılmış.",
+  "hook": "Bir çerçevenin sağ kenarında ressam kalemi kaldırmış. Çizgi kâğıtta kesildiği hâlde sen onu zihninde birleştiriyor musun? Açıklık büyürken gözünün iki ucu nasıl izlediğine bak. Çerçeve hangi anda sana açık görünmeye başlıyor?",
+  "bigIdea": "Uçların yakınlığı ve aynı doğrultuda olması, onları bir çizginin parçaları gibi görmeni kolaylaştırabilir. Mürekkebin nerede bittiğini ölçebilirsin. Biçimin sana hangi noktada açık göründüğünü anlamak içinse kendi deneyimini anlatman gerekir.",
   "story": [
     "Bir illüstratör çerçeveyi tek çizgide çizmiş, sağ kenarın ortasında kalemi kaldırmış. İki denemede köşeler ve diğer üç kenar aynı. Öyleyse gördüğün çizgiyle zihninde sürdürdüğün çizgiyi ayrı tarif edebilirsin. Açıklık büyüyünce bu tarifin nasıl değişiyor?",
     "“Sağ kenardaki iki dikey uç arasında 12 birim boşluk var.” “Sağ kenardaki iki dikey uç arasında bu kez 60 birim boşluk var.” Kesintiyi tek çizgi olarak okumak hâlâ mümkün. Bu okumada gözün tamamladığı bölüm ilk denemeden daha uzundur. Çerçeveyi tamamlayan hayalî kenar çizimde ölçülebilir bir mürekkep izi değildir. Bir izleyicinin nerede artık açık biçim gördüğünü yalnızca açıklığın uzunluğundan çıkaramayız."

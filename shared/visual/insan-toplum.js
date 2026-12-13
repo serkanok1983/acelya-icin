@@ -295,66 +295,85 @@
   };
   scene(
     "arkeoloji-ve-tarihleme",
-    "Bir kömür hangi katmana ait?",
-    "Yüzeyden derine inen bir kesitte örneğin yalnız yaşını değil, bağlamını da izle.",
+    "Aynı derinlik, aynı dönem mi?",
+    "Kesitteki kömür parçasını bul. Aynı derinliğe iki farklı yoldan gelebilir. Önce en alttaki tabakanın nasıl oluştuğunu izle.",
     [
       [
-        "Kesit",
-        "Farklı dolguların sınırlarını birbirinden ayır. Bozulmamış bir dizide alttaki katman önce birikmiştir.",
+        "Biriken tabakalar",
+        "Alttaki dolgu önce birikiyor. Her yeni tabakanın dalgalı sınırını soldan sağa izle.",
       ],
       [
-        "Örnek",
-        "Koyu kömür ocağın çevresinden alınır. Örneğin kesitteki yeri ile laboratuvarda ölçülen oran farklı kayıtlardır.",
+        "Kömürün yeri",
+        "Kömür parçası çevresindeki kahverengi tabakayla birlikte örtülüyor. Üst sınırı sağa doğru izlediğinde kesiliyor mu?",
       ],
       [
-        "Yorum",
-        "Ölçüm kömürleşmiş organik malzemenin yaşını kestirir. Tarihi bir yapıyla ilişkilendirmek için katman bağını ayrıca sınamak gerekir.",
+        "Tarihin sınırı",
+        "Kömürün yaşı, tabakanın oluşumunu anlamaya yardım eder. Yine de odunun daha önce başka bir yerde kalmış olabileceğini hesaba kat.",
       ],
     ],
     (g, t) => {
-      for (let j = 0; j < 4; j++) {
-        let pts = [
-          [60, 315],
-          [60, 100 + 51 * j],
-        ];
-        for (let k = 0; k <= 22; k++) pts.push([60 + k * 31, 96 + 50 * j + Math.sin(k * 0.53 + j) * 9]);
-        pts.push([742, 315]);
-        g.path(pts, null, 0, ["#92765c", "#b19673", "#99846e", "#6d685c"][j], true);
+      const x = 307, y = 214;
+      const edge = (u, j) => 93 + 53 * j + Math.sin(u / 37 + j) * 6;
+      const coal = () => g.path([[x-15,y+2],[x-7,y-9],[x+9,y-6],[x+14,y+5],[x-5,y+9]], paper, 2, "#221f20", true);
+      function section() {
+        const colors = ["#826148","#cca174","#926c58","#675c53"];
+        for (let j = 3; j >= 0; j--) {
+          const start = (3 - j) * 0.125;
+          const rise = g.phase(t, start, start + 0.13);
+          if (!rise) continue;
+          const bottom = u => j === 3 ? 316 : edge(u, j + 1);
+          const pts = [];
+          for (let u = 52; u <= 484; u += 6) pts.push([u, bottom(u) * (1 - rise) + rise * edge(u, j)]);
+          for (let u = 484; u >= 52; u -= 6) pts.push([u, bottom(u)]);
+          g.path(pts, "#eed8ab82", 1.2, colors[j], true);
+          for (let k = 0; k < 36; k++) {
+            const u = 60 + ((83 * k + j * 61) % 415);
+            const v = bottom(u) - rise * (bottom(u) - edge(u,j)) * (0.1 + 0.8 * ((k * 23) % 37) / 37);
+            g.line(u,v,u+4+k%7,v,"#472d2345",1.6);
+          }
+        }
+        if (g.choice && t > 0.51) {
+          const depth = g.phase(t, 0.51, 0.69);
+          const refill = g.phase(t, 0.69, 0.87);
+          const boundary = [[235,86],[245,169],[264,250],[286,272],[333,269],[352,235],[382,86]];
+          const ctx = g.ctx;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(205, 82, 200, 200 * depth);
+          ctx.clip();
+          g.path(boundary,p,3,"#142632",false);
+          ctx.beginPath();
+          for (const [u,v] of boundary) ctx.lineTo(u,v);
+          ctx.closePath();
+          ctx.clip();
+          g.rect(225, 275 - 182 * refill, 175, 182 * refill, "#65513e");
+          for (let k = 0; k < 26; k++) {
+            const u = 252 + (k*47)%114, v = 104 + k*6;
+            if (v > 275 - 182 * refill) g.circle(u, v, 2+k%3, sand);
+          }
+          ctx.restore();
+        }
+        if (t >= (g.choice ? 0.76 : 0.24)) coal();
       }
-      if (g.choice)
-        g.path(
-          [
-            [455, 102],
-            [569, 104],
-            [547, 191],
-            [521, 246],
-            [487, 254],
-            [472, 217],
-          ],
-          sand,
-          3,
-          "#55483b",
-          true,
-        );
-      let x = g.choice ? 505 : 391,
-        y = 207;
-      g.path(
-        [
-          [x - 12, y + 4],
-          [x - 6, y - 8],
-          [x + 8, y - 9],
-          [x + 14, y + 4],
-          [x + 1, y + 9],
-        ],
-        paper,
-        1,
-        "#252e34",
-        true,
-      );
-      let a = g.phase(t, 0.1, 0.75);
-      g.line(585, 77, 585 + (x - 585) * a, 77 + (y - 77) * a, paper, 2);
-      g.circle(x, y, 15 + 14 * t, null, p, 2);
-      cap(g, "Dolgu • ocak • kömür örneği");
+      section();
+      const focus = g.phase(t, 0.48, 0.92);
+      g.circle(x,y,42,null,p,2);
+      g.line(x+28,y-32,544,121,p,1.5);
+      g.line(x+36,y+22,544,269,p,1.5);
+      g.ctx.save();
+      g.ctx.beginPath();
+      g.ctx.arc(634,195,107,0,Math.PI*2);
+      g.ctx.clip();
+      g.rect(520,84,230,224,deep);
+      g.ctx.translate(634,195);
+      g.ctx.scale(1.15 + 0.48*focus, 1.15 + 0.48*focus);
+      g.ctx.translate(-x,-y);
+      section();
+      g.ctx.restore();
+      g.circle(634,195,107,null,p,4);
+      word(g,263,57,t < 0.51 ? "Katmanların oluşumu" : g.choice ? "Sonradan açılan çukur" : "Kesintisiz tabakalar",22);
+      word(g,634,57,"Yakın plan",22);
+      cap(g,t < 0.76 ? "Kömürü çevreleyen sınırları izle" : g.choice ? "Kömür çukurun dolgusunda" : "Kömür kesintisiz tabakanın içinde");
     },
   );
   scenes["arkeoloji-ve-tarihleme"].choices = {
@@ -362,13 +381,13 @@
     options: ["Kesintisiz tabaka", "Sonradan açılmış çukur"],
     results: [
       "Kesintisiz tabaka, örnek ile çevresindeki dolgu arasında ilişki kurmaya dayanak sağlar.",
-      "Sonraki çukur eski katmanları kestiği için kömürün yaşı çevredeki tabakayı doğrudan tarihlemez.",
+      "Kömür çukurun dolgusunda kalıyor. Aynı derinlikte yan yana duran iki buluntu farklı zamanlarda gömülmüş olabilir.",
     ],
     captions: [
       null,
       [
-        "Katmanların sağındaki çukur sınırlarını bul. Eski dolguların üstünden geçiyorlar.",
-        "Kömür parçası kesilmiş tabakanın içinde görünen çukur dolgusundan alınıyor.",
+        "Önce dolgunun dört tabakasını izle. Çukur bunlardan sonra açılacak.",
+        "Çukurun kenarı eski tabakaları kesiyor. Kömür, çukur yeniden dolarken kesitte başka bir tabakayla aynı yüksekliğe geliyor.",
         "Sonraki çukur eski katmanları kestiği için kömürün yaşı çevredeki tabakayı doğrudan tarihlemez.",
       ],
     ],
@@ -1054,33 +1073,52 @@
   };
   scene(
     "modern-siyaset-kurami",
-    "En az pay ile toplam pay",
-    "Üç kurgusal düzeni aynı küçük kaynak birimleriyle kur.",
+    "Toplam mı, en küçük pay mı?",
+    "İki mahalle için üç ayrı planda kaç kişilik yer açıldığını karşılaştır. İki renk, aynı planın iki mahalleye ayırdığı yerleri gösteriyor.",
     [
-      ["Birinci düzen", "Kaynak çifti (8, 8) iki kişiye eşit pay verir."],
-      ["İkinci ve üçüncü", "(10, 20) ile (5, 30) çiftlerinde hem toplam hem de en az pay değişir."],
       [
-        "Ölç",
-        "En düşük payı yükseltmek ikinci düzeni, salt toplamı yükseltmek üçüncü düzeni seçer. Diğer koşullar örnekte eşit tutulur.",
+        "Planları oku",
+        "Birinci plan iki mahalleye de sekizer kişilik yer ayırıyor. İkinci ve üçüncü planlarda bu sayılar nasıl ayrışıyor?",
+      ],
+      [
+        "Her satırın küçüğünü bul",
+        "Her planda daha az yer alan mahalleyi izle. İki pay eşitse hangi rengi seçtiğinin önemi yok.",
+      ],
+      [
+        "Üç alt sınırı karşılaştır",
+        "En küçük paylar 8, 10 ve 5. En az yer alan mahalleye en fazla yeri ikinci plan ayırıyor.",
       ],
     ],
     (g, t) => {
-      [
-        [8, 8],
-        [10, 20],
-        [5, 30],
-      ].forEach(([a, b], i) => {
-        let x = 146 + i * 232;
-        if (i === (g.choice ? 2 : 1)) g.rect(x - 14, 145, 124, 123, null, p, 3);
-        for (let k = 0; k < 2; k++) {
-          let n = k ? b : a;
-          for (let j = 0; j < n; j++)
-            if (j / 32 <= t)
-              g.circle(x + k * 66 + (j % 4) * 10, 254 - Math.floor(j / 4) * 12, 4.2, k ? clay : sea);
-        }
-        word(g, x + 44, 289, "(" + a + ", " + b + ")");
+      const plans = [[8,8],[10,20],[5,30]];
+      const scores = plans.map(([a,b]) => g.choice ? a + b : Math.min(a,b));
+      const winner = scores.indexOf(Math.max(...scores));
+      const join = g.phase(t,0.38,0.73), show = g.phase(t,0.75,0.95);
+      word(g,400,48,g.choice ? "İki mahallenin toplamı" : "En az yer alan mahalle",25);
+      plans.forEach(([a,b],i) => {
+        const y = 105 + i * 90;
+        const fill = g.phase(t,i * 0.08,0.22 + i * 0.08);
+        if (i === winner && show) g.rect(48,y-36,show*700,72,"#ffce8012",p,2);
+        word(g,108,y+6, (i+1)+". plan",20);
+        [a,b].forEach((n,k) => {
+          const x = 187 + (k && g.choice ? a * 13 * join : 0);
+          const Y = y + (k ? 14 : -14) * (1 - join);
+          g.ctx.save();
+          if (k && !g.choice) g.ctx.globalAlpha = 1 - 0.93 * join;
+          for (let j=0; j<n; j++) {
+            const w = Math.max(0,Math.min(1,n*fill-j));
+            if (w) g.rect(x + j*13,Y-9,11*w,18,k ? clay : sea);
+          }
+          g.ctx.restore();
+        });
+        if (fill >= 1) word(g,690,y+7,join < 0.5 ? a+" / "+b : String(scores[i]),22);
       });
-      cap(g, "İki renk aynı düzende iki ayrı kişiyi gösterir.");
+      if (show) {
+        const x = 187 + scores[winner]*13;
+        g.line(x,70,x,70+show*259,p,2);
+      }
+      cap(g,t < 0.43 ? "Turkuaz ve kiremit  ·  iki mahalle" : t < 0.9 ? "Hangi satır daha uzun?" :
+        (winner+1)+". plan  ·  "+scores[winner]+" kişilik yer");
     },
   );
   scenes["modern-siyaset-kurami"].choices = {
@@ -1088,13 +1126,13 @@
     options: ["En düşük payı yükselt", "Toplam payı yükselt"],
     results: [
       "En düşük bireysel payın en büyük olduğu (10, 20) düzeni seçilir.",
-      "Toplamı en yüksek olan (5, 30) seçilir. Bu düzende en düşük pay 5’e iner.",
+      "Üçüncü plan 35 kişiye yer sağlıyor. Bu planda mahallelerden birine yalnızca 5 kişilik yer düşüyor.",
     ],
     captions: [
       null,
       [
-        "Her renkteki noktalar bir kişinin payını gösterir.",
-        "Toplamları karşılaştır. 16, 30 ve 35 birimli üç düzen var.",
+        "Her renk bir mahalleyi, her bölüm bir kişilik yeri temsil ediyor.",
+        "Bu kez renkleri uç uca ekle. Toplamlar 16, 30 ve 35. Hangi satır en uzağa uzanıyor?",
         "Toplamı en yüksek olan (5, 30) seçilir. Bu düzende en düşük pay 5’e iner.",
       ],
     ],
@@ -1412,53 +1450,58 @@
   scene(
     "tarihsel-veri-ve-haritalar",
     "Aynı sokakta iki su hattı",
-    "Snow’un su şirketi karşılaştırmasını şematik bir sokak üzerinde oku.",
+    "John Snow’un su şirketlerini karşılaştırırken karşılaştığı soruyu dokuz evlik bir öğretim şemasında dene. Evlerin konumu iki turda da aynı.",
     [
       [
-        "Ev",
-        "Komşu evler farklı şirketlerden su alabilir. Sokak yakınlığı tek başına su kaynağını belirlemez.",
+        "İki hat",
+        "Üstteki turkuaz, alttaki kiremit renkli hat iki farklı şirketi gösteriyor. Her evin tabanı alt hatta daha yakın.",
       ],
       [
-        "Hat",
-        "İki renkle gösterilen abonelik bağlantıları hangi evlerin aynı kaynağa bağlandığını görünür kılar.",
+        "Kayıtları aç",
+        "Çatıdaki işaret abonelik kaydını gösteriyor. Çizginin hangi boruya ulaştığını izle. Birbirine komşu iki ev aynı şirketten mi su alıyor?",
       ],
       [
-        "Payda",
-        "Şirketleri karşılaştırırken ölümleri ve ilgili ev sayılarını birlikte kullan. Çizim öğretim şemasıdır; bir Londra sokağının arşiv haritası değildir.",
+        "Evleri say",
+        "Üst hatta beş, alt hatta dört ev bağlı. Şirket başına bir oran hesaplamak isteseydin her şirket için hangi sayıyı paydada kullanırdın?",
       ],
     ],
     (g, t) => {
-      for (let j = 0; j < 2; j++) {
-        let y = 109 + j * 145;
-        g.line(77, y, 723, y, j ? clay : sea, 6);
-      }
-      for (let i = 0; i < 9; i++) {
-        let x = 124 + i * 69,
-          j = g.choice ? 1 : [0, 1, 1, 0, 1, 0, 0, 1, 0][i],
-          y = 183 + (i % 2) * 25;
-        g.path(
-          [
-            [x - 18, y],
-            [x - 18, y - 24],
-            [x, y - 39],
-            [x + 18, y - 24],
-            [x + 18, y],
-          ],
-          p,
-          2,
-          "#55717a",
-          true,
-        );
-        g.line(
-          x,
-          y + 2,
-          x,
-          y + (109 + 145 * j - y) * g.phase(t, i * 0.04, 0.53 + i * 0.04),
-          j ? clay : sea,
-          3,
-        );
-      }
-      cap(g, g.choice ? "Ev tabanına en yakın hat" : "Ev adresi ile su şirketi kaydını eşleştir.");
+      const registry = [0,1,1,0,1,0,0,1,0], lines = [sea,clay];
+      const counts = [0,0];
+      let mistakes = 0;
+      lines.forEach((color,j) => {
+        const y = 91 + j*172;
+        g.line(53,y,746,y,"#243e4b",14);
+        g.line(53,y,746,y,color,8);
+      });
+      g.ctx.save();
+      g.ctx.setLineDash([6,8]);
+      g.line(54,177,747,177,"#abc2c6aa",1.5);
+      g.ctx.restore();
+      registry.forEach((record,i) => {
+        const x = 102 + 74*i, y = 195 + 18*(i%2);
+        const assigned = g.choice ? 1 : record;
+        const k = g.phase(t,0.085*i,0.26+0.085*i);
+        g.path([[x-21,y],[x-21,y-30],[x,y-48],[x+21,y-30],[x+21,y]],paper,2,deep,true);
+        g.rect(x-5,y-17,10,17, p);
+        if (k>0) {
+          const Y = y + (91 + assigned*172 - y) * k;
+          g.line(x,y,x,Y,lines[assigned],5);
+          g.circle(x,Y,7,paper,lines[assigned],2);
+          g.circle(x-25,y-48,8,lines[record],paper,1.5);
+        }
+        if (k === 1) {
+          counts[assigned]++;
+          if (record !== assigned) {
+            mistakes++;
+            g.line(x+19,y-56,x+33,y-42,p,4);
+            g.line(x+33,y-56,x+19,y-42,p,4);
+          }
+        }
+      });
+      word(g,400,56,"Üst hatta atanan  "+counts[0],23);
+      word(g,400,311,"Alt hatta atanan  "+counts[1],23);
+      cap(g,g.choice ? "Çarpı  ·  kayıtla çelişen atama  "+mistakes : "Çatıdaki nokta abonelik kaydını gösterir");
     },
   );
   scenes["tarihsel-veri-ve-haritalar"].choices = {
@@ -1466,13 +1509,13 @@
     options: ["Abonelik kaydı", "En yakın hatta ata"],
     results: [
       "Abonelik kaydında dört ev alt hatta, beş ev üst hatta bağlıdır.",
-      "Yakınlığa göre dokuz ev alt hatta sayılır. Abonelik kaydı üst hatta bağlı beş ev gösterdiğinden bu beş atama hatalıdır.",
+      "Yakınlığa göre dokuz ev de alt hatta gider. Abonelik kaydıyla karşılaştırınca beşinin yanlış gruba girdiğini görürsün.",
     ],
     captions: [
       null,
       [
-        "Evler ve borular yerinde kalsın. Her evin tabanından borulara uzaklığı karşılaştır.",
-        "Ev tabanları iki hattın orta çizgisinin altında yer aldığı için en yakın hat kuralı bütün evleri alt hatta atar.",
+        "İki hat arasındaki kesikli çizgi tam ortadan geçiyor. Evlerin tabanları bu çizginin hangi yanında?",
+        "Bu kez bağlantıyı tabana en yakın hatta çiz. Çatıdaki işaret hâlâ gerçek aboneliği gösteriyor. Çelişen eşleşmeleri bul.",
         "Yakınlığa göre dokuz ev alt hatta sayılır. Abonelik kaydı üst hatta bağlı beş ev gösterdiğinden bu beş atama hatalıdır.",
       ],
     ],
@@ -1569,32 +1612,47 @@
   scene(
     "yirminci-yuzyil-sosyal-kurami",
     "Konuşma sırası ile konuşma süresi",
-    "Bir sınıf tartışmasında herkes bir kez söz alsa da süreler değişebilir.",
+    "Dört konuşmacıyı aynı zaman çizgisinde izle. Alttaki her aralık bir dakika sürüyor.",
     [
-      ["Sıra", "Dört öğrenci de söz sırasına giriyor."],
       [
-        "Süre",
-        "Kurgusal kayıtta süreler 1, 3, 2 ve 4 dakikadır. Eşit tur sayısı eşit konuşma süresi üretmez.",
+        "Söz sırası",
+        "Birinci konuşmacıdan dördüncüye kadar herkes birer kez söz alıyor. Söz kimdeyse o kişinin çevresindeki halka büyüyor.",
       ],
       [
-        "İnceleme",
-        "Düzenli olarak kimin daha uzun konuştuğu ile bu örüntünün her derste nasıl yeniden üretildiği ayrı araştırma sorularıdır.",
+        "Süreleri birleştir",
+        "Halkadaki her çeyrek tur bir dakika. Alttaki çizgi konuşmacı değiştiğinde de ilerlemeyi sürdürüyor.",
+      ],
+      [
+        "Aralığı ölç",
+        "En kısa konuşma bir, en uzunu dört dakika. Üç dakikalık farkın başka toplantılarda da ortaya çıkıp çıkmadığını nasıl sınarsın?",
       ],
     ],
     (g, t) => {
-      let durations = g.choice ? [2, 3, 3, 2] : [1, 3, 2, 4],
-        elapsed = t * 10,
-        start = 0;
-      durations.forEach((n, i) => {
-        let x = 153 + i * 166;
-        person(g, x, 220, i % 2 ? clay : sea, 1.35);
-        let d = Math.max(0, Math.min(n, elapsed - start));
-        for (let j = 0; j < n; j++) g.circle(x - 22 + j * 15, 262, 5, j < d ? p : "#536772");
-        if (elapsed >= start && elapsed < start + n) g.circle(x, 140, 11, p);
-        start += n;
-        word(g, x, 303, n + " dk");
+      const times = g.choice ? [2,3,3,2] : [1,3,2,4];
+      const colors = ["#8cd8cb","#efa586","#8dbfff","#f2ce85"];
+      const elapsed = 10*t;
+      let start = 0;
+      g.line(68,301,732,301,"#395562",12);
+      times.forEach((n,i) => {
+        const x = 151 + 166*i, color = colors[i];
+        const minutes = Math.max(0, Math.min(n, elapsed-start));
+        word(g,x,56,"ABCD"[i],24);
+        g.circle(x,149,61,deep,"#3a5664",6);
+        const arc = u => [x+61*Math.sin(u*Math.PI/2),149-61*Math.cos(u*Math.PI/2)];
+        for (let k=0;k<4;k++) g.circle(...arc(k),4,paper);
+        if (minutes > 0) {
+          g.path(Array.from({length:51},(_,j)=>arc(j*minutes/50)),color,7);
+          g.circle(...arc(minutes),6,paper);
+          g.line(68+start*66.4,301,68+(start+minutes)*66.4,301,color,12);
+        }
+        person(g,x,179,minutes>0?color:"#536773",1.3);
+        word(g,x,253,minutes===0?"—":minutes===n?n+" dk":"Konuşuyor",21);
+        start+=n;
       });
-      cap(g, "Dört söz sırası  •  on dakika");
+      for(let j=0;j<=10;j++) g.line(68+j*66.4,290,68+j*66.4,312,paper,1.6);
+      g.circle(68+elapsed*66.4,301,8,paper);
+      cap(g,t<1 ? "Geçen süre  "+Math.floor(Math.round(60*elapsed)/60)+" dk "+Math.round(60*elapsed)%60+" sn" :
+        "En uzun ve en kısa konuşma arasındaki fark  "+(Math.max(...times)-Math.min(...times))+" dk");
     },
   );
   scenes["yirminci-yuzyil-sosyal-kurami"].choices = {
@@ -1602,13 +1660,13 @@
     options: ["1, 3, 2, 4 dakika", "2, 3, 3, 2 dakika"],
     results: [
       "Toplam on dakikada en uzun ve en kısa konuşmaların farkı üç dakikadır.",
-      "Sıra sayısı ve toplam süre aynı kalır. En uzun ile en kısa konuşma arasındaki fark bir dakikaya düşer.",
+      "On dakika yine doldu. En uzun konuşmayla en kısa konuşma arasındaki fark bu kez yalnız bir dakika.",
     ],
     captions: [
       null,
       [
-        "Her öğrenci bir kez söz alır. On dakika yeniden paylaştırılır.",
-        "Süre taşlarını say. İki kişi üçer, iki kişi ikişer dakika konuşur.",
+        "Dört öğrenci yine birer kez konuşuyor. Toplam süreyi değiştirmeden konuşma sürelerini yeniden paylaştır.",
+        "İki kişi üçer, iki kişi ikişer dakika konuşuyor. Halkaları ve on dakikalık ortak çizgiyi birlikte izle.",
         "Sıra sayısı ve toplam süre aynı kalır. En uzun ile en kısa konuşma arasındaki fark bir dakikaya düşer.",
       ],
     ],

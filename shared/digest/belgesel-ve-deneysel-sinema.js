@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.",
-  "hook": "Aynı kalabalık görüntüsü bir olguya kanıt, bir kişinin bakışı ya da yalnız hareket ve ışık ilişkisi olarak nasıl sunulabilir?",
+  "hook": "İskeleden bir kare seçiyorsun. Editörün, “Bu yıl yolcu sayısı azaldı” diyor. Kadrajı biraz daraltınca sen de daha az insan sayıyorsun. Peki, azalan ne? Çekim anı sabitken çerçevenin iki kenarını izle.",
   "predict": "İskelede kimse yer değiştirmese de görüntüden sayabildiğin yolcu sayısı azalacak mı?",
   "transfer": {
     "prompt": "Bir belgeselde aynı boş meydan çekimi art arda üç kez gösteriliyor. Anlatıcı, meydanın üç sabah üst üste boş kaldığını söylüyor. Bu kurgu hangi soruyu açık bırakır?",
     "answer": "Tek çekimin tekrarı sessizliği ve bekleyişi hissettirebilir. Üç ayrı sabah hakkındaki iddia içinse çekimlerin hangi günlere ait olduğunu gösterecek kayıtlar gerekir. Tekrarın ritmik etkisiyle kanıtladığı olay sayısını ayırmak burada önem taşır."
   },
-  "bigIdea": "Belgesel, tarihsel dünya hakkında kurulan iddialar ve bu iddiaların dayanaklarıyla, deneysel sinema ise algı ve biçimi yeniden düzenleyen yollarla incelenebilir.",
+  "bigIdea": "Bir belgeselin iddiasını sınamak için önce kameranın kaydettiği anı, sonra kurgu ve kadraj seçimlerini incele. Aynı görüntüde tekrarları, renkleri ve ritmi öne çıkaran deneysel bir film ise bakışını başka bir soruya yöneltebilir.",
   "story": [
     "Bill Nichols açıklayıcı, gözlemci, katılımcı, düşünümsel, şiirsel ve performatif kipleri belgeselde öne çıkan farklı ilişkiler olarak inceler. Bir film birkaç kipi bir araya getirebilir. Sınıflandırma, filmin hangi iddiayı nasıl sunduğunu ve filmcinin konumunu sormaya yardım eder.",
     "Kayıt görüntüsünün yeri ve zamanı, çekim sırasında bulunan kişiler, tanıklığın koşulları ve kurguda yapılan seçimler belgesel yorumunu etkiler. Bir görüntüyü açıklayan söz, görüntünün kendi kaydıyla aynı kanıt değildir. Yeniden canlandırmanın kaynak ve statüsünü belirtmek seyircinin çıkarımı için önemlidir.",

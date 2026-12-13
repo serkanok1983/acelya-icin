@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["pascal-ucgeni"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline: "İki komşunun toplamı nasıl seçimleri sayar, olasılık dağılımına dönüşür ve tek sayılardan bir fraktal çıkarır? Pascal üçgenini kombinasyondan Lucas teoremine kadar izle.",
-  hook: "Sekiz kişiden üç kişilik bir ekip seçmekle sekiz yazı-tura atışını saymak arasında nasıl bir bağ var? Aynı sayı üçgeni ikisini de çözüyor; sonra çift sayıları söndürdüğünde içinden delik delik bir geometrik desen çıkıyor.",
-  bigIdea: "Pascal üçgenindeki C(n, k), n yerden k tanesini seçmenin sayısıdır; aynı seçimler cebirde katsayı, olasılıkta ağırlık, modüler aritmetikte ise desen olur.",
+  hook: "Dört yol ayrımının ikisinde sağa döneceksin. Gideceğin yer belli, peki oraya kaç farklı yoldan ulaşabilirsin? Dönüşleri seçmekle dört atışın hangilerinde yazı geleceğini seçmek aynı sayı üçgeninde buluşuyor.",
+  bigIdea: "Pascal üçgeninde <strong>C(n, k)</strong>, n adımın k tanesinde sağa giderek hedefe varmanın kaç yolu olduğunu gösterir. Son adım yalnız iki komşudan gelebilir. Bu iki komşuya ulaşan yolların sayılarını topladığında hedefin sayısını bulursun.",
   story: [
     "Bir tablonun bir kişinin adıyla anılması, onun tek bir kişinin buluşu olduğu anlamına gelmez. Pascal üçgeni, Blaise Pascal'dan önce de farklı matematik geleneklerinde inceleniyordu. Yang Hui ve Ömer Hayyam bu uzun geçmişin isimleri arasındadır. Pascal'ın üçgen üzerine çalışması ölümünden sonra, 1665'te yayımlandı. Bugün aynı dizilim farklı yerlerde Yang Hui, Hayyam veya Tartaglia üçgeni diye de anılır. Birkaç satırlık toplama tablosu, kültürler arasında taşınabilecek kadar yalın; tekrar tekrar keşfedilecek kadar verimliydi.",
     "Pascal'ın ilgilendiği bağlardan biri olasılıktı: bir sonucun mümkün olması yetmez, o sonuca kaç farklı yoldan gidildiğini de bilmek gerekir. Sekiz atışta dört yazı gelmesi tek bir düzen değildir; yazıların hangi dört konuma yerleştiğine göre 70 farklı düzen vardır. Hiç yazı gelmemesinin ise yalnız bir düzeni bulunur. Üçgen bu çokluğu görünür kılar. Rasgele görünen deneylerin ortasında bir tepenin oluşması, ortadaki sonuçlara daha çok yol çıkmasındandır.",

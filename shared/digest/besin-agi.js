@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["besin-agi"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline: "Bir baykuşun öğününü üreticilere kadar izle. Enerji bütçesini kur; üç aktarımın nasıl çarpıldığını ve bir yolun var olmasının neden hayatta kalma garantisi olmadığını keşfet.",
-  hook: "Ekrandaki çayırdan çekirgeyi çıkarırsan baykuşa giden bütün besin yolları kapanır mı? Fareyi çıkarmak da aynı sonucu mu verir? Birkaç ok, bu soruların bir bölümünü cevaplar; ama baykuşun yarın aç kalıp kalmayacağını söylemek için çok daha fazlası gerekir.",
+  hook: "Otla beslenen bir çekirgeyi kurbağa, kurbağayı da baykuş yiyor. Otun depoladığı bin enerji biriminden kaç tanesi bu yolun sonuna ulaşır? Önce tek yolu izle. Sonra çekirgeyi ağdan çıkarınca baykuşun başka hangi yollardan beslenebileceğini düşün.",
   predict: "Üç aktarım sonunda başlangıçtaki bin enerji biriminden kaçı baykuşa ulaşır?",
   transfer: {
     prompt: "Bir gölde küçük balık hem planktonla hem su böcekleriyle besleniyor. Besin ağından planktonu çıkarınca balığın besin alımının yarıya indiğini söyleyebilir misin?",
     answer: "İki okun varlığı iki besin yolunu gösterir. Her birinden ne kadar enerji aktarıldığını öğrenmeden paylarını bilemeyiz. Üstelik su böcekleri de planktona bağımlıysa kalan yolun taşıdığı enerji de değişebilir."
   },
-  bigIdea: "Besin ağı <strong>kimin kimden beslendiğini</strong> gösterir; ne kadar enerjinin geçtiğini, hangi maddenin döndüğünü ve popülasyonların nasıl değişeceğini anlamak için bu bağlantılara ayrı ölçüler ve modeller eklemek gerekir.",
+  bigIdea: "Besin ağında bir ok, enerjinin hangi canlıdan hangisine gidebildiğini gösterir. Aktarılan enerji miktarını bulmak için her bağlantıdaki aktarım payını da bilmen gerekir. Bir yol boyunca bu payları <strong>çarparsın</strong>.",
   story: [
     "Bir gölü canlı adlarından oluşan bir liste gibi okuyabilirsin: algler, böcekler, balıklar. Raymond Lindeman farklı bir soru sordu: Bu canlı gruplarının üretimini <strong>aynı enerji diliyle</strong> ifade edersek aralarındaki ilişkiyi görebilir miyiz? Minnesota'daki Cedar Bog Lake araştırması, 1942'de <em>Ecology</em> dergisinde yayımlanan <em>The Trophic-Dynamic Aspect of Ecology</em> makalesine temel oldu. Bir balığın büyümesiyle bir bitkinin yeni dokusunu aynı bütçenin farklı yerlerine koymak, ekolojide enerji akışını incelemenin yolunu açtı.",
     "Bu yaklaşım ilk sunulduğunda hemen kabul görmedi. R. E. Cook'un 1977'de yayımladığı incelemeye göre hakemler, model için verileri yetersiz ve kuramsal yazıyı dergi için uygunsuz bulmuştu. G. Evelyn Hutchinson'ın editörle yazışmaları, kuramın değerini savunarak kabul sürecine katkı verdi. Bir modelin değeri, ölçüm gereksinimini ortadan kaldırmaz: ölçümle model birbirini sınar.",
