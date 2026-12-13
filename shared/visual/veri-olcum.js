@@ -907,50 +907,85 @@
   );
   add(
     "eslestirilmis-farklar-ve-kimlik",
-    "Kayıt ipleri karışınca",
-    "Ölçümden önceki ve sonraki kayıtları kimlik ipleri bağlıyor. İkinci diziyi bir sıra kaydırınca ortalama ile bireysel değişimin neden ayrıldığını izle.",
+    "D’nin 13 puanı nereye gitti?",
+    "Her harf bir öğrenciyi gösteriyor. İkinci sınavın listesi bir satır yukarı kayarken A’nın 12 puanını izle. D’nin karşısına gelirse bu puan kime aittir?",
     [
       [
-        "Kimlikleri bağla",
-        "10, 15, 20 ve 25 değerleri aynı kişilerin 12, 17, 22 ve 27 değerlerine bağlanır. Her fark +2’dir.",
+        "A’yı izle",
+        "İlk sınavda A’nın puanı 10, D’ninki 25. İkinci listede A’nın kartı en üstten en alta gidiyor. Harfi ve puanı birlikte takip et.",
       ],
       [
-        "İkinci sıranın eşleşmesini seç",
-        "Sağdaki etiketleri döndür. Birinci kayıt ikincinin sonucuna, son kayıt birincinin sonucuna bağlanır.",
+        "Satırları oku",
+        "İki sütunu aynı satırdan okumayı dene. İlk satırda A ile B yan yana geliyor. En alttaki 12 puanı D’nin 25 puanıyla karşılaştırmak doğru mu?",
       ],
       [
-        "İpleri denetle",
-        "Yeni farklar +7, +7, +7 ve −13. Dört farkın ortalaması yine +2’dir fakat bu farklar artık bireylerin değişimini anlatmaz.",
+        "Ortalamayı denetle",
+        "Üç satırda +7, son satırda −13 buldun. Toplam 8, yani satır başına +2. Sınıf ortalaması doğru çıktığı hâlde tek bir öğrencinin bile puanlarını doğru eşleştirmedin.",
       ],
     ],
     (g, t) => {
-      const u = ease(part(t, 0.22, 0.84)),
-        cols = [a, b, blue, c],
-        ys = [83, 153, 223, 293];
-      [10, 15, 20, 25].forEach((v, i) => {
-        const y = ys[i],
-          ey = mix(y, ys[g.choice ? i : (i + 1) % 4], u);
-        g.line(212, y, mix(212, 574, ease(part(t, 0, 0.38))), ey, cols[i], 3);
-        token(g, 182, y, v, cols[i], 22);
-        token(g, 605, y, v + 2, cols[i], 22);
-      });
-      caption(g, 180, 38, "Önce", p);
-      caption(g, 605, 38, "Sonra", p);
-      caption(g, 400, 362, "Sütun ortalamalarının farkı +2", muted, 21);
+      const ids = "ABCD", colors = [a, b, blue, c];
+      const row = i => 81 + 69 * i;
+      const shifted = ease(part(t, .02, .35)) - (g.choice ? ease(part(t, .38, .68)) : 0);
+      // A önce sütundan çıkar. Diğer üç kart yer değiştirirken sağdaki boşluktan geçer.
+      const slide = part(shifted, .22, .78);
+      const transfer = part(shifted, 0, .22) - part(shifted, .78, 1);
+      const tokenAt = (i, x, y, value) => {
+        const col = colors[i];
+        box(g, x - 60, y - 23, 120, 46, dark, col);
+        g.circle(x - 32, y, 18, col);
+        caption(g, x - 32, y + 8, ids[i], dark, 22);
+        caption(g, x + 21, y + 9, value, p, 25);
+      };
+      caption(g, 105, 33, "İlk sınav", p);
+      caption(g, 391, 33, "Son sınav", p);
+      caption(g, 662, 33, "Son − ilk", p);
+      const points = Array.from(ids, (_, i) => [
+        391 + (i === 0 ? 150 * transfer : 0),
+        mix(row(i), row((i + 3) % 4), slide)
+      ]);
+      for (const [i, [x, y]] of points.entries()) {
+        const col = colors[i], start = row(i);
+        g.ctx.globalAlpha = t < .7 ? .9 : .38;
+        g.ctx.beginPath();
+        g.ctx.moveTo(165, start);
+        g.ctx.bezierCurveTo(235, start, 250, y, x - 61, y);
+        g.ctx.lineWidth = 3;
+        g.ctx.strokeStyle = col;
+        g.ctx.stroke();
+        g.ctx.globalAlpha = 1;
+      }
+      for (let i = 0; i < 4; i++) {
+        const y = row(i), v = 10 + 5 * i;
+        tokenAt(i, 105, y, v);
+        tokenAt(i, ...points[i], v + 2);
+        const u = part(t, (g.choice ? .68 : .39) + i * (g.choice ? .07 : .135), (g.choice ? .77 : .53) + i * (g.choice ? .07 : .135));
+        if (!u) continue;
+        const j = g.choice ? i : (i + 1) % 4, last = 12 + 5 * j;
+        const diff = last - v, col = g.choice ? a : c;
+        g.line(455, y, 455 + 91 * u, y, col, 3);
+        g.circle(455 + 91 * u, y, 5, col);
+        if (u < .65) continue;
+        caption(g, 660, y + 8, last + " − " + v + " = " + (diff < 0 ? "−" + -diff : "+" + diff), col, 23);
+      }
+      g.line(45, 328, 755, 328, grid, 2);
+      caption(g, 400, 371, t < .35 ? "A’nın kartını izle" : t < .98 ?
+        (g.choice ? "Aynı harfleri yan yana getir" : "Aynı satırda iki farklı öğrenci var") :
+        (g.choice ? "(2 + 2 + 2 + 2) / 4 = +2 puan" : "(7 + 7 + 7 − 13) / 4 = +2 puan"), b, 24);
     },
     {
-      label: "Sonra ölçümleri nasıl bağlansın?",
+      label: "İkinci sınavın listesi",
       options: ["Bir satır kaydır", "Kimliğe göre eşleştir"],
       results: [
-        "Kaydırılan ipler bireysel farkları +7, +7, +7 ve −13 gösterir. Bunların ortalaması +2’dir.",
-        "Aynı kişiye ait kayıtlar bağlanınca dört bireysel farkın her biri +2 olur.",
+        "D’nin 25 puanından A’nın 12 puanına geçmek −13 verir. Bu iki ayrı kişinin puanlarıdır. Dört satırın ortalama farkı yine +2’dir.",
+        "A’nın iki puanı 10 ve 12, D’ninkiler 25 ve 27. Harfleri eşleştirince dört öğrencinin de iki puan kazandığını görüyoruz.",
       ],
       captions: [
         [],
         [
           null,
-          "Harf kimliklerini değiştirmeden her ipi sağa uzat.",
-          "Her kişi için sonra eksi önce 2’dir. Sütun ortalamalarının farkı da 2’dir.",
+          "Bu kez ikinci listedeki harfleri ilk listedeki eşlerine geri götür. D’nin 25 puanını hangi kart tamamlıyor?",
+          "Her öğrenci iki puan kazandı. İki listede de aynı dört harf birer kez kullanıldığı için ortalama yine +2. Bu kez dört farkı da birer öğrenciye bağlayabiliyorsun.",
         ],
       ],
     },
@@ -1465,62 +1500,89 @@
   );
   add(
     "ibre-ve-cetvelde-paralaks",
-    "İbrenin arkasındaki işaret",
-    "Bir gözü ölçeğin üzerinde gezdir. Bakış doğrusu ibreden geçerken cetveli hangi çentikte keser?",
+    "Göz sağa giderken okuma nereye gider?",
+    "İbre cetvelin 5 mm üzerinde ve sıfır çizgisinin tam hizasında. Gözü bir yana kaydır. Gözden çıkan çizgiyi ibrenin ucundan geçirip cetvele kadar izle.",
     [
       [
-        "İki düzlemi ayır",
-        "Cetvel ve ibre arasında beş milimetre vardır. Yandan görünüşte bu açıklığı büyüterek çizdik.",
+        "İbreyi sabit tut",
+        "Ortadaki kesikli doğru cetvele dik. İbrenin ucuyla cetvel arasındaki 5 mm’lik açıklığı bul. Göz hareket ederken bu mesafe değişiyor mu?",
       ],
       [
-        "Bakışı eğ",
-        "Göz yana gidince bakış doğrusu ibreden geçip cetvelin başka bir yerine uzanır. Gerçek ibre konumu sabittir.",
+        "Çizgiyi uzat",
+        "Gözden ibrenin ucuna inen çizgi, aynı eğimle cetvele kadar uzanıyor. Yatay kaymanın 5 mm olduğu anı bul. O anda bakış dik doğrultuyla kaç derece yapıyor?",
       ],
       [
-        "Dik bakışı dene",
-        "Göz tam üste geldiğinde izdüşüm kayması sıfır olur. Eğik bakıştaki kaymanın yönü gözün bulunduğu yana bağlıdır.",
+        "İki izi karşılaştır",
+        "Göz tam ortaya döndüğünde okuma sıfır. İki yandaki 45° bakışların izleri ise sıfırın iki tarafında kalıyor. Aralarındaki uzaklık, ibre ile cetvel arasındaki açıklığın iki katı.",
       ],
     ],
     (g, t) => {
-      const sign = g.choice === 1 ? -1 : 1,
-        shift = sign * Math.sin(Math.PI * t) * 140,
-        ex = 400 + shift,
-        eyeY = 64;
-      ruler(g, 112, 260, 576, 40, "", "");
-      g.line(400, 165, 400, 260, muted, 1);
-      ellipse(g, ex, eyeY, 27, 13, p, blue);
-      circle(g, ex, eyeY, 8, dark);
-      const end = 400 - (shift * 95) / (165 - eyeY);
-      g.path(
-        [
-          [ex, eyeY + 5],
-          [400, 165],
-          [end, 260],
-        ],
-        b,
-        3,
-      );
-      g.path(
-        [
-          [381, 151],
-          [419, 151],
-          [400, 170],
-        ],
-        a,
-        2,
-        a,
-        true,
-      );
-      g.line(400, 265, end, 265, c, 6);
-      caption(g, 401, 334, "İbre–cetvel açıklığı 5 mm", p, 22);
+      const sign = g.choice ? -1 : 1;
+      const angle = sign * ease(part(t, 0, .48)) * (1 - ease(part(t, .6, .97))) * Math.PI / 4;
+      const x = 400, y = 177, h = 110;
+      const shift = Math.tan(angle) * h, hit = x - shift;
+      const other = part(t, .67, .99);
+      const dash = (x1, y1, x2, y2, color) => {
+        g.ctx.setLineDash([6, 8]);
+        g.line(x1, y1, x2, y2, color, 2);
+        g.ctx.setLineDash([]);
+      };
+      const sx = sign * h;
+      const eye = (ex, ey, color) => {
+        const k = g.ctx;
+        k.save();
+        k.translate(ex, ey);
+        k.rotate(Math.atan((ex - x) / (y - ey)));
+        ellipse(g, 0, 0, 28, 14, p, color);
+        g.circle(0, 0, 11, color);
+        g.circle(0, 0, 6, dark);
+        g.circle(-3, -3, 2, p);
+        k.restore();
+      };
+      box(g, 136, y + h, 528, 54, "#243e4e", muted);
+      for (let j = -12; j <= 12; j++) {
+        const pos = x + j * 22;
+        g.line(pos, y + h, pos, y + h + (j % 5 ? 9 : 18), j % 5 ? muted : p, 2);
+        if (!(j % 5)) caption(g, pos, y + h + 43, (j < 0 ? "−" : j > 0 ? "+" : "") + Math.abs(j), p, 21);
+      }
+      caption(g, 706, 321, "mm", muted, 20);
+      dash(x, 43, x, y + h, muted);
+      g.line(175, y, 175, y + h, muted, 2);
+      for (const dy of [0, h]) g.line(164, y + dy, 186, y + dy, muted, 2);
+      caption(g, 123, 239, "5 mm", p, 23);
+      g.line(180, y, x - 20, y, a, 5);
+      g.path([[x - 24,y - 10],[x,y],[x - 24,y + 10]], a, 2, a, true);
+      caption(g, 208, 155, "İbre", a, 23);
+      if (t >= .48) {
+        g.line(x + sx, y - h, x - sx, y + h, b, 2.5);
+        g.circle(x - sx, y + h, 7, b);
+        eye(x + sx, y - h, b);
+      }
+      if (other > 0) {
+        dash(x - sx, y - h, x - sx + 2 * sx * other, y - h + 2 * h * other, blue);
+        eye(x - sx, y - h, blue);
+        g.circle(x - sx + 2 * sx * other, y - h + 2 * h * other, 6, blue);
+      }
+      g.line(x + shift, y - h, hit, y + h, t <= .6 ? b : a, 3.5);
+      g.circle(x, y, 6, p);
+      g.circle(hit, y + h, 7, t <= .6 ? b : a);
+      eye(x + shift, y - h, t <= .6 ? b : a);
+      caption(g, 127, 48, g.choice ? "Soldan bakış" : "Sağdan bakış", b, 23);
+      caption(g, 674, 48, "Açı   " + Math.round(Math.abs(angle) * 180 / Math.PI) + "°", p, 23);
+      if (t < .97) {
+        const mm = -shift / 22;
+        caption(g, 400, 378, "Okuma   " + (mm > .005 ? "+" : mm < -.005 ? "−" : "") + format(Math.abs(mm)) + " mm", p, 24);
+      } else {
+        caption(g, 400, 378, "İki okuma arasındaki fark   10 mm", p, 24);
+      }
     },
   );
   scenes["ibre-ve-cetvelde-paralaks"].choices = {
     label: "Bakış yönü",
     options: ["Sağdan bak", "Soldan bak"],
     results: [
-      "Göz sağa kaydığında bakış çizgisi cetveli gerçek ibre konumunun solunda keser. Göz tam üste dönünce kayma sıfırlanır.",
-      "Göz soldayken cetveldeki kesişim ibrenin sağında görünür. Göz yeniden dik baktığında ibre ile okunan çentik çakışır.",
+      "Sağdan 45° ile bakınca okuma −5 mm olur. Soldan bakış +5 mm verir. İbre yerinden oynamadan iki okuma arasında 10 mm fark oluşur.",
+      "Soldan 45° ile bakınca okuma +5 mm olur. Sağdan bakış −5 mm verir. İki iz arasındaki mesafe 10 mm, dik bakıştaki kayma sıfırdır.",
     ],
   };
   add(
@@ -1670,72 +1732,99 @@
   );
   add(
     "terazi-kollarini-degistirme",
-    "Kütleyi karşı kefeye taşı",
-    "Aynı nesneyi terazinin iki yanında sırayla tart. Dengeleyen kütlelerin hangi yönde değiştiğini gör.",
+    "Bir taş, iki tartım",
+    "Turkuaz taşı gözden kaçırma. Soldaki ve sağdaki mesafeleri desteğin ortasından ölç. Altın renkli ağırlıklar, her tartımda taşı dengelemek için gereken kütleyi gösteriyor.",
     [
-      ["İlk dengeyi kur", "Kolların oranı 1,2 ise 100 gramlık nesneyi bir yanda 120 gram dengeler."],
       [
-        "Nesneyi aktar",
-        "Nesne karşı kefeye götürülür. Uzaklıkların oranı ters döndüğü için bu kez yaklaşık 83,33 gram gerekir.",
+        "İlk denge",
+        "Taş desteğe 12 cm, ağırlıklar 10 cm uzakta. Denge için 100 × 12 ile karşı kefedeki kütlenin 10 katı eşit olmalı. Hangi kefede daha fazla kütle var?",
       ],
       [
-        "İki dengeyi birleştir",
-        "120 ile 100/1,2’nin çarpımı 10.000’dir. Karekökü alındığında nesne için 100 gram bulunur.",
+        "Taşı aktar",
+        "Taşın kütlesi sabit. Sağ kefeye geçtiğinde destekle arasındaki uzaklık 10 cm’ye iniyor. Karşı ağırlığı bu kez 12 cm’lik kola koyacaksın.",
+      ],
+      [
+        "İki tartımı birleştir",
+        "İkinci denge için 100 × 10 / 12 gram gerekir. İlk tartımda 12 / 10 ile çarpmıştın. İki tartımın çarpımında oranlar birbirini götürür. Karekökü 100 gramdır.",
       ],
     ],
     (g, t) => {
-      const u = ease(part(t, 0.27, 0.7)),
-        lx = 174,
-        rx = 587,
-        base = g.choice ? (lx + rx) / 2 : lx + ((rx - lx) * 1.2) / 2.2,
-        yy = 126;
-      g.path(
-        [
-          [base - 45, 303],
-          [base, 134],
-          [base + 45, 303],
-        ],
-        muted,
-        2,
-        pale,
-        true,
-      );
-      g.line(lx, yy, rx, yy, b, 6);
-      [lx, rx].forEach((x) => {
-        g.path(
-          [
-            [x, yy],
-            [x - 49, 223],
-            [x + 49, 223],
-            [x, yy],
-          ],
-          muted,
-          2,
-        );
-        g.line(x - 49, 225, x + 49, 225, b, 6);
-      });
-      const obj = mix(lx, rx, u);
-      box(g, obj - 19, 181 - 86 * Math.sin(Math.PI * u), 38, 40, a, a);
-      if (u < 0.18 || u > 0.82) {
-        const w = u < 0.18 ? rx : lx;
-        box(g, w - 26, 197, 52, 24, blue, blue);
-        caption(g, w, 271, g.choice ? "100 g" : u < 0.18 ? "120 g" : "83,33… g", blue);
+      const left = 148, right = 652, arm = g.choice ? 10 : 12;
+      const pivot = left + (right - left) * arm / (arm + 10);
+      const first = 100 * arm / 10, last = 1000 / arm;
+      const move = ease(part(t, .32, .69)), rise = Math.sin(move * Math.PI);
+      const objectX = mix(left, right, move), floor = 256;
+      const faded = ease(part(t, .21, .34)), enter = ease(part(t, .69, .9));
+      const off = Math.max(faded - enter, 0);
+      const brass = (x, mass, v) => {
+        const w = Math.sqrt(mass / 100) * 85;
+        const y = floor - 39;
+        box(g, x - w / 2, y, w, 37, "#b88039", b);
+        g.rect(x - w / 2 + 7, y + 2, 5, 33, b);
+        g.circle(x, y - 11, 10, null, b, 6);
+        caption(g, x, 302, v, b, 24);
+      };
+      const pan = x => {
+        g.path([[x - 77, floor], [x, 149], [x + 77, floor]], muted, 2);
+        g.path([[x - 79, floor],[x + 79, floor],[x + 53, floor+12],[x - 53, floor+12]], muted, 2, "#597580", true);
+        g.circle(x, 149, 8, muted, dark);
+      };
+      g.path([[pivot - 39, 294],[pivot, 149],[pivot + 39, 294]], muted, 2, pale, true);
+      g.line(pivot - 61, 298, pivot + 61, 298, muted, 7);
+      g.line(left,149,right,149,blue,8);
+      g.circle(pivot, 149, 11, dark, blue, 3);
+      pan(left);
+      pan(right);
+      for (const [x1,x2,n] of [[left,pivot,arm],[pivot,right,10]]) {
+        for (let j = 0; j <= n; j++) {
+          const x = mix(x1,x2,j/n);
+          g.line(x,130,x,j===0 || j===n ? 144 : 136, muted,2);
+        }
+        if (!rise || move === 1) caption(g, (x1+x2)/2, 114, n + " cm", p, 22);
       }
-      caption(g, base, 361, "Nesne 100 g   ·   kol oranı " + (g.choice ? "1" : "1,2"), p, 23);
+      // Aktarım sırasında kiriş kilitli, iki tartımda da yatay.
+      if (move > 0 && move < 1) {
+        g.ctx.setLineDash([4, 9]);
+        g.path(Array.from({length:51},(_,i)=>[mix(left,right,i/50),floor-23-180*Math.sin(i*Math.PI/50)]),a,2);
+        g.ctx.setLineDash([]);
+      }
+      const mass = t < .5 ? first : last;
+      const counterX = t < .5 ? right + 86 * faded : left - 86 * (1-enter);
+      const text = g.choice ? "100 g" : t < .5 ? "120 g" : "83⅓ g";
+      if (off < 1) {
+        g.ctx.globalAlpha = 1 - off;
+        brass(counterX, mass, text);
+        g.ctx.globalAlpha = 1;
+      }
+      const rockY = floor - 23 - 180 * rise;
+      g.path([[-38,20],[-43,-6],[-19,-31],[19,-26],[43,-4],[34,20]].map(([dx,dy])=>[objectX+dx,rockY+dy]),a,2,"#218a81",true);
+      g.path([[objectX-43,rockY-6],[objectX-19,rockY-31],[objectX+19,rockY-26],[objectX+5,rockY-9]],a,1,a,true);
+      g.path([[objectX+5,rockY-9],[objectX+43,rockY-4],[objectX+34,rockY+20]],null,0,"#10535a",true);
+      if (move===0 || move===1) caption(g, objectX,302,"100 g",a,24);
+      caption(g, rise > 0 && move < 1 ? 132 : 400, 37, t < .32 ? "1. tartım" : t < .69 ? "Kiriş sabit" : "2. tartım", p, 22);
+      g.line(60,323,740,323,grid,2);
+      const trace = t < .33 ? part(t,0,.25) : part(t,.69,.98);
+      if (t < .33 || t >= .69) {
+        const start = t < .33 ? left : right;
+        g.line(start, 149, mix(start,pivot,trace), 149, a, 6);
+      }
+      const label = g.choice ? "100 × 10 = 100 × 10" : t < .33 ? "100 × 12 = 120 × 10" : "83⅓ × 12 = 100 × 10";
+      caption(g,400,370, t >= .33 && t < .69 ? "Taş aynı. Desteğe uzaklığı " + (g.choice ? "aynı kalıyor." : "kısalıyor.") :
+        t < .92 ? label : g.choice ? "√(100 × 100) = 100 g" : "√(120 × 83⅓) = 100 g",p,25);
     },
     {
       label: "Sol kolun sağ kola oranı",
       options: ["1,2", "1"],
       results: [
-        "Eşit olmayan kollarda karşı tartılar 120 ve yaklaşık 83,33 gramdır.",
-        "Eşit kollarda iki yerleşimde de nesneyi 100 gram dengeler.",
+        "Taş soldayken 120 g, sağdayken 83⅓ g ile dengelenir. İki değerin geometrik ortalaması 100 g’dır.",
+        "Kollar 10’ar santimetre. Taşın bulunduğu taraf değişse de öteki kefede 100 g gerekir.",
       ],
       captions: [
         [],
         [
-          "Eşit kollu terazinin desteği tam ortadadır.",
-          "Nesne karşı kefeye geçerken kuvvet kolu uzunluğu değişmez.",
-          "Her iki tartı da doğrudan aynı kütleyi, 100 gramı verir.",
+          "Destek tam ortada. İki kefenin de desteğe uzaklığı 10 cm. Soldaki 100 gramı sağda kaç gramla dengelersin?",
+          "Turkuaz taş sağ kefeye geçtiğinde desteğe uzaklığı yine 10 cm. Karşı kefedeki kütleyi değiştirmen gerekecek mi?",
+          "İki tartım da 100 gram veriyor. Aynı kural burada da çalışır. 100 × 100 çarpımının pozitif karekökü 100’dür.",
         ],
       ],
     },

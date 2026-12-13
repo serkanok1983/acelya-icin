@@ -1048,7 +1048,7 @@ window.ACELYA_CATALOG = {
   },
   "bellek-ve-ogrenme": {
     "title": "Bellek ve Öğrenme: Unutmayı Ölçmek",
-    "tagline": "Bellek doğrudan görülmez; ne kadar sürede yeniden öğrendiğimizden, hangi sözcüğü geri çağırdığımızdan ve neyi yanlışlıkla \"hatırladığımızdan\" ölçülür. Ebbinghaus'un 1885 verisinden yanlış anılara.",
+    "tagline": "İlk harfi görünce hatırladığın bir heceyi ipucu olmadan da bulabilir miydin? İpucunun verildiği anı değiştir, iki denemeyi karşılaştır.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2101,7 +2101,7 @@ window.ACELYA_CATALOG = {
   },
   "dilekce-ve-imza-listesi": {
     "title": "Dilekçede İmzalar ve Temsil",
-    "tagline": "Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
+    "tagline": "Meydanın aydınlatılması için on iki kişi imza verdi. İmzaları evlerle eşleştir. Kaç ayrı hane temsil ediliyor?",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2177,7 +2177,7 @@ window.ACELYA_CATALOG = {
   },
   "dogal-secilim": {
     "title": "Doğal Seçilim: Kimin Torunları Çoğalır?",
-    "tagline": "Hiçbir canlı değişmeye çalışmaz, yine de popülasyonlar değişir. Seçilim, sürüklenme, göç ve mutasyonun alel sıklığını nasıl ittiğini ölç; biberli güvenin gerçek verisinde modeli veriden ayır.",
+    "tagline": "İlk kuşakta açık ve koyu renkli güvelerin sayısı eşit. Her ailenin yavrularını sayarak ikinci kuşakta hangi rengin payının arttığını bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2409,7 +2409,7 @@ window.ACELYA_CATALOG = {
   },
   "edebiyat-elestirisi-okur-ve-toplum": {
     "title": "Edebiyat Eleştirisi II · Okur ve Toplum",
-    "tagline": "Okur tepkisi, alımlama, psikanalitik, Marksist, feminist, postkolonyal ve yapısökümcü okumaları tek sahnede dene.",
+    "tagline": "“Eski saatin altına her sabah bir tas su bırakılırdı.” İki okur bu anı nasıl canlandırıyor? Cümlenin söylemediği ayrıntıyı bul.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2907,7 +2907,7 @@ window.ACELYA_CATALOG = {
   },
   "eslestirilmis-farklar-ve-kimlik": {
     "title": "Eşleştirilmiş Farklarda Kayıt Kimliği",
-    "tagline": "Bir tabloyu sıralarken yalnız son ölçüm sütununu kaydırdın. Grup ortalaması aynı kaldıysa her kişinin değişimi de aynı mıdır?",
+    "tagline": "Bir öğrencinin puanı 13 düşmüş görünüyor. Sütunları kayıt harflerine göre eşleştir. Hata grup ortalamasında neden görünmüyor?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -3797,7 +3797,7 @@ window.ACELYA_CATALOG = {
   },
   "gray-kodu": {
     "title": "Gray Kodunda Komşu Sayaç Durumları",
-    "tagline": "Bir sayaç 7'den 8'e geçerken dört işaret birden değişiyor. Aynı sayıları tek bitlik geçişlerle sıralayabilir misin?",
+    "tagline": "Sayaç 7’den 8’e geçerken bir anlığına sıfır okunabilir mi? İkili gösterimde ve Gray kodunda değişen bitleri say.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3963,7 +3963,7 @@ window.ACELYA_CATALOG = {
   },
   "helenistik-felsefe": {
     "title": "Helenistik Felsefe: Stoa, Epikür ve Şüphecilik",
-    "tagline": "Kötü haber, korku ve belirsiz bir iddia karşısında iyi yaşamın ölçütü değişir mi? Stoacı, Epikürcü ve Pyrrhoncu yanıtları karşılaştır.",
+    "tagline": "Sisin içindeki yelken, beklediğin gemiyi tanımaya yeter mi? Limanda kalma kararını üç felsefe okulunun sorularıyla sınayabilirsin.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4093,7 +4093,7 @@ window.ACELYA_CATALOG = {
   },
   "huffman-onek-agaci": {
     "title": "Huffman Ağacında Sıklık ve Kod Uzunluğu",
-    "tagline": "Dört simgeyi ikişer bitle yazmak mümkünken bir simgeye üç bit ayırmak toplam iletiyi nasıl kısaltır?",
+    "tagline": "Bir harfe üç bit ayırarak iletiyi kısaltabilir misin? Ağaçta her harfin izlediği yolu bul, kaç kez kullanıldığını hesaba kat.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4183,7 +4183,7 @@ window.ACELYA_CATALOG = {
   },
   "ibre-ve-cetvelde-paralaks": {
     "title": "İbre ile Cetvel Arasında Paralaks",
-    "tagline": "Aynı ibreyi sağdan ve soldan okuyan iki kişi neden farklı çizgiler seçebilir?",
+    "tagline": "İbre yerinden oynamıyor. Başını sağa eğince okuduğun değer hangi yöne kayar? Bakış çizgisini cetvele kadar izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4298,7 +4298,7 @@ window.ACELYA_CATALOG = {
   },
   "ikinin-tumleyeni": {
     "title": "Dört Bitte İkinin Tümleyeni",
-    "tagline": "Bir sayaç 0111’den 1000’e geçtiğinde neden bir okuyucu sekiz, başka bir okuyucu eksi sekiz görür?",
+    "tagline": "Aynı dört bit nasıl hem 13 hem −3 gösterebilir? En soldaki bitin değeri değişince sayı doğrusundaki okun ucunu izle.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4942,7 +4942,7 @@ window.ACELYA_CATALOG = {
   },
   "karmasik-sayilar": {
     "title": "Karmaşık Sayılar: Çarpmak Döndürmektir",
-    "tagline": "i ile çarpmak düzlemi 90° döndürür; her karmaşık sayıyla çarpmak bir döndürme ve bir büyütmedir. Euler formülü, birim kökler ve açıları koruyan dönüşümler bu tek fikrin üstüne kurulur.",
+    "tagline": "i ve −i ile çarpılan iki ok ters yönlerde dönüyor. Her çeyrek turda bıraktıkları izleri takip et. Hangi adımlarda buluşuyorlar?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5198,7 +5198,7 @@ window.ACELYA_CATALOG = {
   },
   "kisaltmalarin-acilimi": {
     "title": "Yazmada Kısaltma Nasıl Açılır?",
-    "tagline": "Kısaltılmış bir metin hem kâğıttan hem emekten tasarruf sağlar. Bir teslim kaydındaki “kr.” işaretini hangi komşu kayıt para birimi olarak okumayı destekler?",
+    "tagline": "Defterdeki “kr.” neyin kısaltması? Elif’in satırını ve sütun başlığını incele. Açılımını hangi sözcüğe dayandırıyorsun?",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6595,7 +6595,7 @@ window.ACELYA_CATALOG = {
   },
   "molekul": {
     "title": "Moleküller: Atomları Bir Arada Tutan Ne?",
-    "tagline": "Bir kimyasal bağ, iki top arasındaki çubuktan fazlasıdır: bir enerji kuyusu. Kuyunun biçimini ölç, izotopla titreşimi değiştir ve kutuplu bağların toplamını keşfet.",
+    "tagline": "Bağ kuvveti sıfırken çekirdekler neden hâlâ hareket ediyor? Denge noktasını enerji eğrisinde bul, iki titreşimin sürelerini karşılaştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6643,7 +6643,7 @@ window.ACELYA_CATALOG = {
   },
   "motifte-geriye-okuma": {
     "title": "Motifi sondan başa duymak",
-    "tagline": "Bir çellist defterine re, fa, mi, la yazıyor. Dört notalık bir motifin sondan başa çalındığını, yalnızca genel iniş çıkış izlenimine kapılmadan nasıl denetlersin?",
+    "tagline": "Bir çellist dört notayı sondan başa çalıyor. İlk ve son ses doğruysa ortada bir hata kalmış olabilir mi? İki icrayı dinle.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7465,7 +7465,7 @@ window.ACELYA_CATALOG = {
   },
   "piyasa-yogunlasmasi": {
     "title": "Pazar Payları ve Yoğunlaşma Endeksi",
-    "tagline": "Toplam satış değişmediği hâlde bir pazarın yoğunlaşma endeksi neden yükselir?",
+    "tagline": "Bir yayınevi diğerinden satış kazandığında pazarın toplamı değişmiyor. Peki payları temsil eden karelerin toplam alanı nasıl değişiyor?",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8993,7 +8993,7 @@ window.ACELYA_CATALOG = {
   },
   "tarihi-adres-ve-sokak-adi": {
     "title": "Tarihsel Adreste Değişen Sokak Adları",
-    "tagline": "Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?",
+    "tagline": "İki planda da Pınar Sokağı yazıyor. Haritaları hanın avlusuna göre hizala. Eski dükkânı hangi kapıda ararsın?",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9138,7 +9138,7 @@ window.ACELYA_CATALOG = {
   },
   "terazi-kollarini-degistirme": {
     "title": "Terazide Kefeleri Değiştirmek",
-    "tagline": "Kolları tam eşit olmayan terazide kefeleri değiştirmek tek bir tartımdaki yanlılığı nasıl açığa çıkarır?",
+    "tagline": "Kolları eşit olmayan bir terazide aynı taşı iki kefede sırayla tart. İki farklı ölçümden taşın gerçek kütlesini nasıl bulursun?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9525,7 +9525,7 @@ window.ACELYA_CATALOG = {
   },
   "us-ve-logaritma": {
     "title": "Üs ve Logaritma: Çarparak Büyümenin Dili",
-    "tagline": "Her adımda aynı miktarı eklemek ile aynı oranla çarpmak arasındaki fark, üstel fonksiyonu ve onun tersi logaritmayı doğurur: faizden depreme, pH'den bilgisayarın sınırlarına.",
+    "tagline": "Bir kâğıdın kenarında 32 katman saydın. Başta bir yerine iki yaprak olsaydı kâğıdı kaç kez katlaman gerekirdi?",
     "field": "Matematik",
     "level": "Lise",
     "minutes": 40,

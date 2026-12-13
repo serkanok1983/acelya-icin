@@ -623,59 +623,74 @@
   );
   add(
     "piyasa-yogunlasmasi",
-    "Bir payın karesi ne kadar yer kaplar?",
-    "Dört eşit pazar payını dört kareyle kur. Bir kare büyürken diğerinin kaybettiği alan onu tam karşılıyor mu?",
+    "Satış yer değiştirince alan neden büyür?",
+    "Dört yayınevinin her biri 100 kitaptan 25’ini satmıştı. B’nin kaybettiği satışları A kazanıyor. Üstteki şeritten payları, alttaki karelerden endekse katkılarını oku.",
     [
       [
-        "Eşit kareler",
-        "Başlangıçta dört firmanın her biri %25 pay alıyor. Dört karenin alanları toplamı 2.500’dür.",
+        "İlk kareleri ölç",
+        "A ve B’nin başlangıçtaki karelerinin kenarı 25 birim. Kesikli çizgiler bu sınırları koruyor. B’den çıkan her satış, A’nın payını bir yüzde puan artırıyor.",
       ],
       [
-        "Bir kenarı uzat",
-        "B’den A’ya on yüzde puan geçsin. A’nın kenarı 35, B’nin kenarı 15 olur. Diğer iki kenar aynı kalır.",
+        "İki kenarı izle",
+        "B’nin payı %15’e inerken A’nın payı %35’e çıkıyor. A’nın eklediği turkuaz alanla B’nin kaybettiği taralı alanı karşılaştır.",
       ],
       [
-        "Alan farkını say",
-        "Paylar yine 100’e ulaşır. Kareler toplamı 2.700 olur, çünkü büyük kareye eklenen alan küçük kareden çıkan alandan fazladır.",
+        "Alanları topla",
+        "C ve D’nin toplam katkısı hep 1.250 puan. Aktarım tamamlanınca A’nın kazancından B’nin kaybını çıkar. Kalan farkı başlangıçtaki 2.500’e ekle.",
       ],
     ],
     (g, t) => {
-      const x = (g.choice ? 20 : 10) * prog(t),
-        v = [25 + x, 25 - x, 25, 25];
-      v.forEach((n, i) => {
-        const col = [C.ice, C.sun, C.sky, C.red][i],
-          scale = n * 3.5,
-          left = 72 + i * 180;
-        g.rect(left, 265 - scale, scale, scale, col + "77", col, 3);
+      const target = g.choice ? 20 : 10, clock = target * part(t, 0.02, 0.92);
+      const x = Math.floor(clock), u = clock - x, a = 25 + x, b = 25 - x;
+      const gain = a * a - 625, loss = 625 - b * b, scale = 4.4;
+      const paint = [C.ice, C.sun, C.sky, C.dim];
+      for (let i = 0; i < 100; i++) {
+        const j = i < a ? 0 : i < 50 ? 1 : i < 75 ? 2 : 3;
+        if (i !== a || x === target) g.rect(41 + i * 7.2, 55, 5.6, 19, paint[j]);
+      }
+      if (x < target) {
+        // Devredilen satış, B'nin ilk yerinden A'nın yeni sağ ucuna geçer.
+        g.rect(41 + a * 7.2, 55 - 30 * Math.sin(Math.PI * u), 5.6, 19, u < 0.5 ? C.sun : C.ice);
+      }
+      ink(g, 41, 32, "B’den A’ya  " + x + " puan", 21, C.white, "left");
+      ink(g, 490, 32, "C  %25", 20, C.sky);
+      ink(g, 670, 32, "D  %25", 20, C.dim);
+      [43, 303].forEach((left, i) => {
+        const s = (i ? b : a) * scale, init = 25 * scale;
+        g.rect(left, 297 - init, init, init, C.tile);
+        if (i) {
+          for (let j = 0; j < 11; j++) g.line(left, 297 - j * 10, left + init - j * 10, 297 - init, C.sun, 2);
+          for (let j = 1; j < 11; j++) g.line(left + j * 10, 297, left + init, 297 - init + j * 10, C.sun, 2);
+        }
+        g.rect(left, 297 - s, s, s, i ? "#805d32" : "#26877e", paint[i], 2.5);
+        if (!i) g.rect(left, 297 - init, init, init, "#24515b");
         g.ctx.save();
-        g.ctx.setLineDash([4, 6]);
-        g.rect(left, 265 - 87.5, 87.5, 87.5, null, C.white, 1);
+        g.ctx.setLineDash([6, 5]);
+        g.rect(left, 297 - init, init, init, null, C.white, 2);
         g.ctx.restore();
-        ink(g, left + 50, 297, "ABCD"[i] + "  %" + F(n, 0), 20);
+        const delta = x === 0 ? "0" : i ? "−" + loss : "+" + F(gain);
+        ink(g, left, 330, (i ? "B  %" + b : "A  %" + a) + "    " + delta, 22, paint[i], "left");
       });
-      note(
-        g,
-        "Kesikli kenarlar başlangıç payları",
-        "HHI  " +
-          F(
-            v.reduce((s, v) => s + v * v, 0),
-            0,
-          ),
-      );
+      ink(g, 628, 129, "Karelerin toplamı", 21, C.dim);
+      ink(g, 628, 181, "2.500", 24);
+      ink(g, 628, 218, "+ " + F(gain) + " − " + loss, 23);
+      g.line(529, 237, 727, 237, C.grid, 2);
+      ink(g, 628, 278, F(2500 + gain - loss), 32, C.sun);
+      ink(g, 400, 376, "Toplam pay  %100      ·      HHI artışı  " + (gain - loss) + " puan", 22);
     },
     {
       label: "B’den A’ya geçen pazar payı",
       options: ["10 yüzde puan", "20 yüzde puan"],
       results: [
-        "Paylar %35, %15, %25, %25 olur. Kareler toplamı 2.500’den 2.700’e çıkar.",
-        "Paylar %45, %5, %25, %25 olur. Kareler toplamı 3.300’e çıkar. Aktarım iki katına çıktığında endeksteki artış dört katına çıkar.",
+        "B’den A’ya 10 yüzde puan geçince A’nın katkısı 600 artar, B’ninki 400 azalır. HHI 200 puan artarak 2.700’e çıkar.",
+        "B’den A’ya 20 yüzde puan geçince A’nın katkısı 1.400 artar, B’ninki 600 azalır. HHI 800 puan artarak 3.300’e çıkar.",
       ],
       captions: [
         null,
         [
           null,
-          "B’den A’ya yirmi yüzde puan geçer. A’nın kenarı 45’e çıkar, B’ninki 5’e iner.",
-          "Büyük karedeki ek alan küçük karedeki kaybı 800 birim aşar. Endeks 3.300 olur.",
+          "A’nın payı %45’e çıkarken B’ninki %5’e iniyor. Aktarım iki katına çıktığında alan farkının kaç katına çıkacağını tahmin et.",
+          "A’nın alanındaki artışı ve B’nin kaybını ayrı ayrı oku. İki alanın farkını 10 puan aktardığın denemeyle karşılaştır.",
         ],
       ],
     },

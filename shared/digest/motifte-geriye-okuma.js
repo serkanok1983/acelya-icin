@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
-  "predict": "İkinci ve üçüncü vuruşlarda fa ile mi hangi sırada duyulacak?",
+  "predict": "Seçtiğin icrada ikinci ve üçüncü vuruşlarda hangi iki tuşa basılacak? Ezgi bu adımda yükselecek mi, alçalacak mı?",
   "transfer": {
     "prompt": "Bir ezginin ilk beş sesi do–mi–sol–mi–do. Bu sesleri tersten çaldığında değişiklik duymadın. Geriye okumayı işiterek sınamak için tek bir sesi nerede değiştirirsin?",
     "answer": "İkinci sesi re yaparsan ileri sıra do–re–sol–mi–do olur. Geriye okumada re dördüncü sıraya geçer. Yalnız ortadaki sesi değiştirseydin o ses iki yönde de üçüncü sırada kalacağı için simetri korunurdu."
@@ -10,84 +10,88 @@ window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir çellist defterine re, fa, mi, la yazıyor. Dört notalık bir motifin sondan başa çalındığını, yalnızca genel iniş çıkış izlenimine kapılmadan nasıl denetlersin?",
-  "hook": "Dört notalık bir motifin sondan başa çalındığını, yalnızca genel iniş çıkış izlenimine kapılmadan nasıl denetlersin?",
-  "bigIdea": "Yalnız uçları bilmek tam sırayı vermez. Dört konumun tamamı geriye okumayı sınamak için ölçüt sağlar. İkinci dizinin birinci sesi ilkinin dördüncüsüne, ikincisi ilkinin üçüncüsüne karşılık gelir.",
+  "tagline": "Bir çellist dört notayı sondan başa çalıyor. İlk ve son ses doğruysa ortada bir hata kalmış olabilir mi? İki icrayı dinle.",
+  "hook": "Bir çellist re–fa–mi–la motifini duyuyor. Arkadaşı “Tersten çaldım” diyerek la–fa–mi–re ile karşılık veriyor. İlk ve son ses yerli yerinde. Peki ortada ne oldu?",
+  "bigIdea": "Bir motifi sondan başa okurken her ses, öteki uçtan aynı sıradaki yere geçer. Dört sesli bir dizide ikinci ve üçüncü ses de yer değiştirir. Bunu işitmenin bir yolu, ortadaki iki sesin yükselip alçaldığını dinlemektir.",
   "story": [
-    "Bir çellist defterine re, fa, mi, la yazıyor. Yan sayfaya dört boş kutu çizip ilk sayfayı sondan başlayarak kopyalıyor. Her iki satırda sesler eşit aralıklı. İki dizinin başını ve sonunu karşılaştırdıktan sonra ortadaki iki notayı da denetime kat.",
-    "“Re–fa–mi–la. Dört ses soldan sağa eşit aralıkla duyulur.” “La–mi–fa–re. Başlangıç aralığı ve tek tek seslerin uzunluğu aynı.” Eşleme kalan iki konumda da geçerlidir. Dört perdeden oluşan sıra başka ses eklenmeden tam tersine çevrilmiştir. Bu deneyde bütün süreler eş seçildi. Eşit olmayan sürelerle geriye okurken yalnız perde sırasının mı, perde ve süre çiftlerinin birlikte mi ters çevrildiğini ayrıca belirtmek gerekir."
+    "Çellistin dört notayı ayrı kartlara yazdığını düşün. Kartlar masada re, fa, mi, la sırasıyla duruyor. Son kartı alıp önüne koy. Masanın sağından bir kart daha alacaksın. Elin fa’ya mı, mi’ye mi gidiyor?",
+    "Sağdan ikinci kart mi. Dolayısıyla doğru yanıt la–mi–fa–re olur. Arkadaşının la–fa–mi–re dizisinde yalnızca uçlar yer değiştirmiş. Tam da bu yüzden ortadaki iki sesi tek başına dinlemek, burada dört sesi yeniden dinlemekten daha açıklayıcı."
   ],
   "core": [
     {
-      "heading": "Geriye okuma",
-      "body": "Bir ezgisel sıranın son elemanından başlayarak geriye doğru yeniden kurulması. İlk dizinin başı re, sonu la ve ortadaki sesleri sırasıyla fa ile mi’dir. Yalnız uçları bilmek tam sırayı vermez. Dört konumun tamamı geriye okumayı sınamak için ölçüt sağlar."
+      "heading": "Aynı tuşlar, başka bir yol",
+      "body": "Dört tuşa birer kez basman, hangi sırayla bastığını söylemez. Motifi tarif ederken seslerin yanında sıra numaralarını da tut. İlk vuruşa 1, son vuruşa 4 yaz."
     },
     {
-      "heading": "Konum eşlemesi",
-      "body": "Bir dizideki sesin başka dizide hangi sıra numarasına denk geldiğini belirleme. İkinci dizinin birinci sesi ilkinin dördüncüsüne, ikincisi ilkinin üçüncüsüne karşılık gelir. Eşleme kalan iki konumda da geçerlidir. Dört perdeden oluşan sıra başka ses eklenmeden tam tersine çevrilmiştir."
+      "heading": "Bir konumun eşi",
+      "body": "Dört notalı örnekte karşılıklı konumların toplamı 5 eder. İkinci yerdeki fa’nın eşi 5 − 2 = 3 olur. Beş notada aynı hesabı 6 ile yaparsın. Bu kez üçüncü notanın eşi yine kendisidir."
     },
     {
-      "heading": "Perde sırası",
-      "body": "Bir ezgide işitilen ses yüksekliklerinin zamana göre dizilişi. Başlangıç motifinin içindeki sol ve mi’yi sondan başa sırala. Bu deneyde bütün süreler eş seçildi. Eşit olmayan sürelerle geriye okurken yalnız perde sırasının mı, perde ve süre çiftlerinin birlikte mi ters çevrildiğini ayrıca belirtmek gerekir."
+      "heading": "Kulak hangi farkı yakalar?",
+      "body": "Piyanoda mi ile fa arasında siyah tuş yoktur. Fa’dan mi’ye inerken yarım ses alçalırsın. Sırayı tersine çevirdiğinde mi’den fa’ya yarım ses yükselirsin. Ortadaki iki sesi mırıldanarak bu yönü sınayabilirsin."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "<a href=\"#atolye\">İki icrayı aç</a>. Önce dört sesi, sonra yalnız ortadaki ikisini dinle. Dilersen ses açmadan, çubukların yüksekliği ve altlarındaki nota adlarıyla aynı denetimi yap.",
     "experiments": [
       {
-        "title": "İleri sıra · ilk okuma",
-        "predict": "Dört notalık bir motifin sondan başa çalındığını, yalnızca genel iniş çıkış izlenimine kapılmadan nasıl denetlersin?",
-        "do": "“İleri sıra” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "İlk dizinin başı re, sonu la ve ortadaki sesleri sırasıyla fa ile mi’dir.",
-        "explain": "Yalnız uçları bilmek tam sırayı vermez. Dört konumun tamamı geriye okumayı sınamak için ölçüt sağlar."
+        "id": "deney-ileri-sira-ilk-okuma",
+        "title": "İlk icranın orta sesleri",
+        "predict": "Re’den sonra klavyede fa’ya çıktın. Bir sonraki tuş fa’nın hangi yanında kalır?",
+        "do": "İleri sırada “Orta iki sesi dinle” düğmesini kullan. İkinci çubuktan üçüncüye bakarken sesleri mırıldan.",
+        "observe": "Önce fa, sonra mi duyulur. Üçüncü çubuk ikinciden biraz daha aşağıdadır.",
+        "explain": "Mi, fa’nın hemen solundaki beyaz tuştur. Aradaki tek basamak, yarım seslik inişi gösterir."
       },
       {
-        "title": "Geriye okuma · karşılaştırma",
-        "predict": "“Geriye okuma” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? İlk dizinin başı re, sonu la ve ortadaki sesleri sırasıyla fa ile mi’dir.",
-        "do": "“Geriye okuma” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "İkinci dizinin birinci sesi ilkinin dördüncüsüne, ikincisi ilkinin üçüncüsüne karşılık gelir.",
-        "explain": "Eşleme kalan iki konumda da geçerlidir. Dört perdeden oluşan sıra başka ses eklenmeden tam tersine çevrilmiştir."
+        "id": "deney-geriye-okuma-karsilastirma",
+        "title": "Aynı iki ses ters yönde",
+        "predict": "İlk icradaki üçüncü notanın geriye okumada hangi vuruşa düşeceğini tahmin et.",
+        "do": "Geriye okumayı aç. Yalnız orta iki sesi dinle, ardından dört sesin tümünde aynı ikiliyi ara.",
+        "observe": "Mi ikinci, fa üçüncü vuruşta. Bu kez çizgi yukarı çıkıyor.",
+        "explain": "İlk motifin sonundan saydığında önce la’ya, sonra mi’ye ulaşırsın. Ortadaki çift ters sıraya girer."
       },
       {
-        "title": "Perde sırası · sınır",
-        "predict": "Geri sıradaki en tiz sesin hangi konuma geçeceğini notaları tek tek ters çevirmeden tahmin edebilir misin?",
-        "do": "İleri sırada en tiz sesin yerini işaretle. Dört konumlu geriye eşlemede bu konumun karşılığını bul.",
-        "observe": "İleri dizinin dördüncü sesi la, geri dizinin birinci sesidir. En tiz perde değişmeden başlangıca taşınır.",
-        "explain": "Bu deneyde bütün süreler eş seçildi. Eşit olmayan sürelerle geriye okurken yalnız perde sırasının mı, perde ve süre çiftlerinin birlikte mi ters çevrildiğini ayrıca belirtmek gerekir."
+        "id": "deney-perde-sirasi-sinir",
+        "title": "Süreler de taşınırsa",
+        "predict": "İlk dizide yalnız re iki vuruş sürseydi, her notayı süresiyle birlikte ters çevirince uzun ses nerede olurdu?",
+        "do": "Bir kâğıda re’nin altına iki çizgi, diğer notaların altına birer çizgi koy. Kartları sonuncudan başlayarak kopyala.",
+        "observe": "Son sırada bu kez uzun bir re var. Sadece perde sırasını değiştirip ritmi yerinde tutsaydın uzun nota ilk sıradaki la olurdu.",
+        "explain": "Kayıtta bütün sesler aynı uzunlukta. İki farklı ters çevirme kuralı burada aynı duyulur. Bir tek süreyi değiştirmek kuralları ayırt etmeye yeter."
       }
     ]
   },
   "wow": [
     {
-      "title": "İleri sıra",
-      "body": "İlk dizinin başı re, sonu la ve ortadaki sesleri sırasıyla fa ile mi’dir. Yalnız uçları bilmek tam sırayı vermez. Dört konumun tamamı geriye okumayı sınamak için ölçüt sağlar."
+      "title": "Tek sesle sınama",
+      "body": "İkinci vuruştaki fa’yı değiştirip kalan üç sesi koru. Geriye okunan icrada yalnız üçüncü vuruş etkilenir. Eşleştirmeyi sınamak için her sesi birden değiştirmen gerekmez."
     },
     {
-      "title": "Geriye okuma",
-      "body": "İkinci dizinin birinci sesi ilkinin dördüncüsüne, ikincisi ilkinin üçüncüsüne karşılık gelir. Eşleme kalan iki konumda da geçerlidir. Dört perdeden oluşan sıra başka ses eklenmeden tam tersine çevrilmiştir."
+      "title": "Aynı duyulan iki yön",
+      "body": "Re–fa–fa–re dizisi iki yönde de aynıdır. Eş konumlardaki sesler aynıysa sıranın ters çevrildiğini yalnız dinleyerek anlayamazsın."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Bu deneyde bütün süreler eş seçildi. Eşit olmayan sürelerle geriye okurken yalnız perde sırasının mı, perde ve süre çiftlerinin birlikte mi ters çevrildiğini ayrıca belirtmek gerekir."
+      "title": "Kayıt bandını ters çevirirsen",
+      "body": "Notaları sondan başa yeniden çaldığında her ses normal biçimde başlar ve söner. Bir kaydı tersten dinletmekse her sesin kendi içindeki başlangıç ve sönüşü de tersine çevirir."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte geriye okuma",
-    "prompt": "Birinin re–sol–mi–la motifini la–sol–mi–re olarak geri yazdığını düşün. Hangi konumlar düzeltme ister?",
+    "title": "İki ucun gizlediği yanlış",
+    "prompt": "Do–re–fa–sol–mi dizisini bir öğrenci mi–re–fa–sol–do diye yazmış. Hangi iki kartı değiştirirse tam bir geriye okuma elde eder?",
     "steps": [
-      "Uçları karşılaştır. La ve re ters sıradaki doğru uçlardır.",
-      "Başlangıç motifinin içindeki sol ve mi’yi sondan başa sırala."
+      "Uçları denetle. Son ses mi başa, ilk ses do sona geçmiş.",
+      "Beş vuruşta eş konumların toplamı 6. İkinci vuruştaki re dördüncüye, dördüncüdeki sol ikinciye gitmeli.",
+      "Üçüncü konumun eşi yine üçüncü. Ortadaki fa yerinde kalır."
     ],
-    "result": "İkinci ve üçüncü konum yer değiştirmelidir. Tam geri sıra la–mi–sol–re olur."
+    "result": "İkinci ve dördüncü kartı değiştir. Doğru sıra mi–sol–fa–re–do olur."
   },
   "misconceptions": [
     {
-      "myth": "Yalnız ilk ve son ses yer değiştirince her motif tam geri okunmuş olur.",
-      "truth": "Yalnız uçları bilmek tam sırayı vermez. Dört konumun tamamı geriye okumayı sınamak için ölçüt sağlar. İkinci ve üçüncü konum yer değiştirmelidir. Tam geri sıra la–mi–sol–re olur."
+      "myth": "Uçları doğruysa bütün motif tersten çalınmıştır.",
+      "truth": "La–fa–mi–re ile la–mi–fa–re aynı notalarla başlayıp biter. Ortadaki iki adım iki farklı icrayı ele verir."
     },
     {
-      "myth": "Geri okuma bütün notaların başlangıç perdesine göre yansıtılmasıdır.",
-      "truth": "Eşleme kalan iki konumda da geçerlidir. Dört perdeden oluşan sıra başka ses eklenmeden tam tersine çevrilmiştir. Bu deneyde bütün süreler eş seçildi. Eşit olmayan sürelerle geriye okurken yalnız perde sırasının mı, perde ve süre çiftlerinin birlikte mi ters çevrildiğini ayrıca belirtmek gerekir."
+      "myth": "Geriye okuma her çıkıcı aralığı aynı yerde inici yapar.",
+      "truth": "Geriye okumada son adım önce gelir. Seslerin bulunduğu yerleri sabit tutup her aralığın yönünü çevirmek ise başka bir işlemdir."
     }
   ],
   "glossary": [
@@ -120,39 +124,39 @@ window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
       "Perde sırası"
     ],
     "body": [
-      "“Motifi sondan başa duymak” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Birinin re–sol–mi–la motifini la–sol–mi–re olarak geri yazdığını düşün. Hangi konumlar düzeltme ister? Başlangıç motifinin içindeki sol ve mi’yi sondan başa sırala. Bu deneyde bütün süreler eş seçildi. Eşit olmayan sürelerle geriye okurken yalnız perde sırasının mı, perde ve süre çiftlerinin birlikte mi ters çevrildiğini ayrıca belirtmek gerekir."
+      "Uzunluğu n olan dizide i konumunun eşi n + 1 − i olur. Aynı işlemi ikinci kez yapınca n + 1 − (n + 1 − i) = i elde edersin. Kendi kendisinin tersi olan bu dönüşümü bir kez de nota ile süreyi birlikte taşıyarak sınayabilirsin."
     ]
   },
   "quiz": [
     {
-      "question": "“İleri sıra” ile “Geriye okuma” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Re–fa–mi–la dizisinde hangi ses geriye okumada üçüncü vuruşa gelir?",
       "options": [
-        "Yalnız ilk ve son ses yer değiştirince her motif tam geri okunmuş olur",
-        "İkinci dizinin birinci sesi ilkinin dördüncüsüne, ikincisi ilkinin üçüncüsüne karşılık gelir.",
-        "Geri okuma bütün notaların başlangıç perdesine göre yansıtılmasıdır"
+        "Mi",
+        "Fa",
+        "Re"
       ],
       "answer": 1,
-      "explanation": "Eşleme kalan iki konumda da geçerlidir. Dört perdeden oluşan sıra başka ses eklenmeden tam tersine çevrilmiştir."
+      "explanation": "Dört seste ikinci ve üçüncü konumlar birbirinin eşidir. Üçüncü vuruşa ilk dizinin ikinci sesi fa gelir."
     },
     {
-      "question": "Bir ezgisel sıranın son elemanından başlayarak geriye doğru yeniden kurulması Bu tanım hangi terime ait?",
+      "question": "Yedi notalı bir motifte hangi konum geriye okumada mutlaka yerinde kalır?",
       "options": [
-        "Konum eşlemesi",
-        "Perde sırası",
-        "Geriye okuma"
+        "Üçüncü",
+        "Beşinci",
+        "Dördüncü"
       ],
       "answer": 2,
-      "explanation": "Geriye okuma bu örnekte şöyle izlenebilir: İlk dizinin başı re, sonu la ve ortadaki sesleri sırasıyla fa ile mi’dir."
+      "explanation": "Sağdan da soldan da dördüncü nota aynıdır. Başka konumlarda aynı perde duyulabilir ama notalar yer değiştirmiştir."
     },
     {
-      "question": "Birinin re–sol–mi–la motifini la–sol–mi–re olarak geri yazdığını düşün. Hangi konumlar düzeltme ister?",
+      "question": "Hangi dizi sondan başa okunduğunda yine aynı duyulur? Bütün notalar eşit uzunlukta.",
       "options": [
-        "İkinci ve üçüncü konum yer değiştirmelidir. Tam geri sıra la–mi–sol–re olur.",
-        "Geri okuma bütün notaların başlangıç perdesine göre yansıtılmasıdır.",
-        "Yalnız ilk ve son ses yer değiştirince her motif tam geri okunmuş olur."
+        "Sol–re–mi–re–sol",
+        "Sol–re–mi–fa–sol",
+        "Sol–re–mi–mi–re"
       ],
       "answer": 0,
-      "explanation": "Uçları karşılaştır. La ve re ters sıradaki doğru uçlardır. Başlangıç motifinin içindeki sol ve mi’yi sondan başa sırala."
+      "explanation": "İlk dizinin dış çifti sol, iç çifti re. Ortadaki mi kendisiyle eşleşir."
     }
   ],
   "next": [

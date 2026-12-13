@@ -6,27 +6,27 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Bellek doğrudan görülmez; ne kadar sürede yeniden öğrendiğimizden, hangi sözcüğü geri çağırdığımızdan ve neyi yanlışlıkla \"hatırladığımızdan\" ölçülür. Ebbinghaus'un 1885 verisinden yanlış anılara.",
+    "İlk harfi görünce hatırladığın bir heceyi ipucu olmadan da bulabilir miydin? İpucunun verildiği anı değiştir, iki denemeyi karşılaştır.",
   hook:
-    "1879–80'de bir adam anlamsız hecelerden kurulu binden fazla diziyi ezberledi, bir süre bekledi ve aynı dizileri yeniden ezberledi. Deneği de deneyi yapan da kendisiydi. Elinde kalan tek sayı, ikinci ezberin ne kadar kısa sürdüğüydü. Bu tek sayıdan unutmanın biçimini çıkarmak mümkün mü; ve 130 yıl sonra biri aynı deneyi yinelediğinde ne bulur?",
-  predict: "Kart yeniden açılmadan önce heceyi kendi kendine söylemeye vaktin yetecek mi?",
+    "Bir heceyi söyleyemiyorsun. İlk harfini gördüğünde birden aklına geliyor. Peki heceyi ancak kart yeniden açılınca tanırsan aynı şeyi mi ölçmüş olursun? Bu kez yanıtın kadar onu ne zaman bulduğuna da dikkat et.",
+  predict: "Heceyi hangi aşamada söyleyebileceğini tahmin et. Kart kapalıyken mi, ilk harfi görünce mi, yoksa kart yeniden açıldığında mı?",
   transfer: {
     prompt: "Çocukken ezberlediğin bir şiirden bugün tek dize hatırlayamıyorsun. Şiiri ilk seferde 20, şimdi aynı ölçüte ulaşmak için 8 tekrarda öğreniyorsun. Bellekte neyin izini buldun?",
     answer: "Yeniden öğrenirken 12 tekrar kazandın. İlk öğrenme yüküne göre tasarrufun 12/20, yani yüzde 60. Serbestçe söyleyemediğin bir şiirin önceki öğrenmeden kalan etkisi, yeniden öğrenme hızında ortaya çıkabilir."
   },
   bigIdea:
-    "Bellek bir kayıt değil, ölçülen bir <strong>davranıştır</strong>: tasarruf, serbest hatırlama, uzam ve tanıma onu farklı açılardan yakalar; unutma eğrisinden çalışma belleğine kadar her kuram, veriye uydurulan ve sınırları açıkça söylenmesi gereken bir <em>modeldir</em>.",
+    "Bir heceyi <strong>kendiliğinden hatırlamak</strong>, ilk harfin yardımıyla bulmak ve görünce tanımak birbirinden farklı görevlerdir. Bir de aynı diziyi ikinci kez ne kadar hızlı öğrendiğini ölçebilirsin. Hangi görevi kullandığını ve ne kadar beklediğini bilmeden iki bellek sonucunu karşılaştırmak güçtür.",
   story: [
     "Hermann Ebbinghaus anlamı ve çağrışımı olmayan bir malzeme istiyordu. İki ünsüzün arasına bir ünlü koyarak yaklaşık 2300 hece kurdu, bunları karıştırıp rastgele diziler çekti. Unutma deneylerini 1879–80'de yaptı: 163 çift sınamanın her birinde 13 heceli sekiz diziyi, iki kez hatasız okuyana kadar öğrendi; aynı dizileri yaklaşık üçte bir saat, 1 saat, 9 saat, 1, 2, 6 ya da 31 gün sonra aynı ölçüte kadar yeniden öğrendi. Ölçtüğü şey <strong>tasarruftu</strong>: yeniden öğrenmede kazanılan sürenin ilk öğrenme süresine oranı. 1885'te yayımladığı <em>Bellek Üzerine</em> kitabında bu değerleri 100k/((log t)<sup>c</sup> + k) biçiminde bir formülle özetledi, k = 1,84 ve c = 1,25 aldı ve bunları en küçük kareler değil, yaklaşık bir kestirimle bulduğunu yazdı. Formülün başka koşullarda ya da başka kişilerde geçerli olup olmadığından emin olmadığını da ekledi.",
-    "Verinin en büyük zaafı açıktı: tek denek, Ebbinghaus'un kendisi. Bir yüzyıl sonra Heller, Mack ve Seitz (1991) deneyi iki denekle (Mack ve Seitz) yeniden yaptı. Ardından Murre ve Dros (2015) aynı yedi bekleme süresini kullandı; denek bu kez makalenin ikinci yazarı, 22 yaşındaki Dros'tu. Aralık 2011 ile Şubat 2012 arasında toplam yaklaşık 70 saat hece listesi öğrenip yeniden öğrendi. Yazarlara göre yineleme başarılıydı: eğri, 31 günlük nokta dışında Ebbinghaus'unkine çok benziyordu. Bir gün sonrasında hafif bir yukarı sıçrama da göründü; yazarlar bunu ilk gecenin uykusuyla ilişkilendiren araştırmaları andı, ama nedenin uyku olduğunun ayrıca sınanması gerektiğini söyledi.",
+    "Ebbinghaus hem deneyci hem de tek katılımcıydı. Başka birinin verileri nasıl bir eğri verecekti? Heller, Mack ve Seitz 1991’de deneyi iki kişiyle yineledi. Murre ve Dros’un 2015’te yayımladığı çalışmada ise Dros aynı yedi süreyi kullandı. Yaklaşık 70 saatini hece listelerini öğrenmeye ve yeniden öğrenmeye ayırdı. Sonuçlar 31. gündeki ölçüm dışında ilk eğriye çok benziyordu. Bir gün sonra görülen küçük yükselişin uykuyla ilişkili olabileceği düşünüldü. Bunu sınamak için uyku koşullarını ayrıca karşılaştırmak gerekirdi.",
     "Unutma eğrisi belleğin yalnız bir yüzüdür. 1956'da George Miller kısa süreli belleğin yaklaşık yedi öğe tuttuğunu ve sınırın bitlerde değil <strong>öbeklerde</strong> olduğunu öne sürdü; Nelson Cowan (2001) tekrar ve öbekleme engellendiğinde sınırın üç ile beş, ortalama dört öbek olduğunu savundu. Murdock (1962) serbest hatırlamada ilk ve son sözcüklerin ortadakilerden iyi hatırlandığını gösterdi; Glanzer ve Cunitz (1966) hatırlamadan önce araya sesli saymayı koyunca son sözcüklerin üstünlüğü kayboldu. Atkinson ve Shiffrin (1968) bunu kısa ve uzun süreli iki depoyla açıkladı; Baddeley ve Hitch (1974) kısa süreli depoyu bir merkezî yönetici ile sözel ve görsel-uzamsal alt sistemlere böldü.",
     "Bellek yalnız kaybetmez, kurar da. Deese (1959) ve onu yineleyen Roediger ile McDermott (1995), hepsi tek bir kavrama çağrışan sözcük listelerinden sonra insanların listede hiç olmayan o kavramı da \"hatırladığını\" gösterdi. Loftus ve Palmer (1974) aynı kaza filmini izleyenlere hızı farklı fiillerle sordu ve kestirimlerin fiile göre değiştiğini buldu. Öğrenme tarafında ise Cepeda ve arkadaşlarının (2006, 2008) çalışmaları aralıklı tekrarın toplu tekrardan üstün olduğunu, Roediger ve Karpicke (2006) kendini sınamanın yeniden okumaktan kalıcı olduğunu gösterdi. Bu bulguların hepsi ölçme yöntemine sıkı sıkıya bağlıdır: hangi görev, hangi malzeme, hangi gecikme.",
   ],
   core: [
     {
-      heading: "Tasarruf: unutulanı yeniden öğrenerek ölçmek",
+      heading: "Unutulanı yeniden öğrenerek ölçmek",
       body:
-        "Artık hatırlayamadığın bir listeyi ikinci kez öğrenmek, ilk seferden çoğu zaman daha kısa sürer: bir iz kalmıştır. Ebbinghaus bu izi <strong>tasarruf</strong> ile ölçtü. İlk öğrenme L saniye, yeniden öğrenme R saniye sürdüyse tasarruf Q = (L − R)/L'dir. Bu ölçü \"akılda kalan hecelerin yüzdesi\" değildir: bir gün sonraki %33,7, hecelerin üçte birinin hatırlandığını değil, yeniden öğrenmenin ilk öğrenmenin %66,3'ü kadar sürdüğünü söyler. Ders kitaplarındaki \"bir günde %70 unutulur\" aktarımı bu ayrımı siler. Tasarruf, serbest hatırlamanın göremediği zayıf izleri de yakalar; bu yüzden aynı bellek için hatırlamadan daha yüksek çıkabilir.",
+        "Bir listeyi ilk denemende 100 saniyede öğrendin. Bir gün sonra tek bir heceyi bile kendiliğinden söyleyemiyorsun. Fakat aynı başarı düzeyine bu kez 66,3 saniyede ulaştın. Aradaki 33,7 saniye, ilk öğrenme sürenin %33,7’si. Ebbinghaus bu kazanca <strong>tasarruf</strong> adını verdi. Bu yüzdeyi doğru hatırlanan hecelerin oranı diye okursan iki ayrı ölçümü karıştırmış olursun.",
       formula: "Q = (L − R) / L",
       formulaNote: "L ilk öğrenme, R yeniden öğrenme süresi. R, L'den uzun sürerse Q negatiftir; sayfadaki Tasarruf hesapla kaydırıcıları bunu da gösterir.",
     },
@@ -62,11 +62,12 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
       "<a href='#ikinci-gun-atolyesi'>İkinci gün ne değişti?</a> atölyesinde iki kişinin bir ve iki günlük bekleme sonrasındaki yeniden öğrenme tasarrufunu karşılaştır. Önce her kişi için tahminini kaydet, sonra gözlenen değerleri aç. Sayfa beş sekmeli bir laboratuvardır ve her sekme başka bir ölçme yöntemidir. <strong>01 · Unutma eğrisi</strong> gerçek veri dizilerine (Ebbinghaus ve üç yineleme) dört model uydurur: <strong>Veri dizisi</strong> ve <strong>Model</strong> menüleri, iki parametre kaydırıcısı, <strong>En iyi uyumu bul</strong> ve <strong>Ebbinghaus'un değerleri</strong> düğmeleri; okumalar SSD, en küçük kareler uyumu, R² · AIC ve dört modelin tablosudur. <strong>02 · Seri konum</strong>, <strong>03 · Çalışma belleği</strong> ve <strong>05 · Yanlış anılar</strong> seni denek yapar: serbest hatırlama, uzam, öbekleme ve sözcük tanıma görevleri. Bu görevlerin sonuçları kişiseldir ve birkaç denemede çok gürültülüdür; bir yeteneğin ya da tanının ölçüsü değildir ve bu kişisel görevlerin yanıtları sayfa kapanınca silinir. Aşağıdaki deneyler bu yüzden sayfanın kesin hesaplanan kısımlarına dayanır: model uyumları, seri konumun <strong>tampon modeli</strong>, <strong>04 · Aralıklı tekrar</strong> sekmesindeki iki oturum modeli ve Leitner benzetimi. Kendi görevlerini yaptığında sonuçlarını bu modellerin yanında okuyabilirsin. R tuşu etkin sekmenin ayarlarını varsayılana döndürür.",
     experiments: [
       {
-        title: "Ebbinghaus'un elle uydurması ne kadar iyiydi?",
-        predict: "Ebbinghaus k ve c'yi 1885'te bilgisayarsız, \"yaklaşık kestirimle\" seçti. En küçük kareler uyumu onun hatasını yarıya mı indirir, yoksa ancak biraz mı iyileştirir?",
+        id: "deney-ebbinghaus-un-elle-uydurmasi-ne-kadar-iyiydi",
+        title: "Ebbinghaus’un kestirimi ölçümlere ne kadar yakındı?",
+        predict: "Ebbinghaus’un seçtiği iki parametreyi bilgisayar yardımıyla yeniden ayarlayacaksın. Hataların kareleri toplamının yarıya inmesini mi, yoksa küçük bir iyileşme mi bekliyorsun?",
         do: "01 · Unutma eğrisi sekmesinde varsayılan ayarlarda (Ebbinghaus verisi, Ebbinghaus 1885 modeli, k 1,84, c 1,25) SSD kutusunu oku. Sonra En iyi uyumu bul düğmesine bas; Ebbinghaus'un değerleri ile geri dön.",
         observe: "Varsayılanda SSD 0,00240, altında \"en iyinin 1,10 katı\". Uyumdan sonra k = 1,80, c = 1,21 ve SSD 0,00219 (kaydırıcı adımı yüzünden; tam uyum 0,00218). Açıklanan varyans · AIC kutusu %97,7 · −30,6 gösterir.",
-        explain: "Elle seçilen değerler hatayı yalnız %10 artırır; Murre ve Dros (2015) da 1,8 ve 1,21 buldu. Ama unutma: Q tasarruftur, akılda kalan yüzde değildir; tablodaki fark sütunu her noktada modelin veriden kaç puan saptığını gösterir.",
+        explain: "Elle seçilen değerlerle hataların kareleri toplamı en iyi uyuma göre yaklaşık %10 daha büyük. İki eğri birbirine yakın görünse de her noktada ölçüme aynı uzaklıkta olmayabilir. Tabloda farkın en büyük olduğu bekleme süresini bul. Burada ölçülen büyüklük yeniden öğrenirken kazanılan sürenin oranıdır.",
       },
       {
         title: "Kuvvet mi üstel mi? Ve tek bir aykırı nokta",
@@ -93,9 +94,9 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
   },
   wow: [
     {
-      title: "130 yıl sonra aynı eğri",
+      title: "İki kişinin eğrileri birbirine benzerse",
       body:
-        "Ebbinghaus'un deneyleri 1879–80'deydi. 2011–12 kışında 22 yaşındaki J. Dros yaklaşık 70 saat boyunca aynı yedi bekleme süresiyle hece listeleri öğrenip yeniden öğrendi. Sonuç, 31 günlük nokta dışında, tek bir adamın bir buçuk yüzyıl önce kendi üzerinde ölçtüğü eğriye çok benziyordu. Tek denekli bir çalışma, başka bir tek denekle yinelenerek güç kazandı.",
+        "Ebbinghaus ile Dros’un ölçümleri arasında bir asırdan uzun zaman var. İkisinin de aynı yedi aralığı sınaması, örneğin dokuz saat sonraki kazanımlarını doğrudan karşılaştırmayı sağlıyor. İlk altı ölçüm benzerken sonuncusu ayrışıyorsa tek bir ortalamaya bakarak hangi farkı kaçırırsın?",
     },
     {
       title: "Yedi hece tek okumada, otuz altı hece elli beş tekrarda",
@@ -113,10 +114,10 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
     prompt:
       "Sayfanın aralıklı tekrar modelinde hatırlama R(t) = (1 + t/S)<sup>−d</sup>'dir. Varsayılan değerler S₀ = 1 gün, G = 2, d = 0,5. Bir bilgiyi bugün öğrenip 7 gün sonra tekrar ediyor, ikinci oturumdan 35 gün sonra sınava giriyorsun. Sınavda hatırlama olasılığını hesapla ve aynı gün iki kez çalışmakla (toplu tekrar) karşılaştır.",
     steps: [
-      "Tekrar anında başarı olasılığı: R(7 gün) = (1 + 7/1)<sup>−0,5</sup> = 1/√8 ≈ 0,354. Bilgi 7 günde zayıflamıştır; ikinci oturumda üç kişiden yalnız biri onu geri çağırabilir.",
+      "Önce yedinci gündeki hatırlama olasılığını bul. R(7 gün) = (1 + 7/1)<sup>−0,5</sup> = 1/√8 ≈ 0,354. Modelin iki olası yolu var. Hatırlama olasılığı yaklaşık %35,4, hatırlayamama olasılığı ise %64,6.",
       "Başarılı tekrar izi güçlendirir: S = S₀ + G·boşluk = 1 + 2·7 = 15 gün. Sınavda hatırlama R(35 gün) = (1 + 35/15)<sup>−0,5</sup> = (10/3)<sup>−0,5</sup> ≈ 0,548.",
       "Başarısız tekrar yeniden öğrenmedir: S = S₀ = 1 gün, sınavda R(35 gün) = 36<sup>−0,5</sup> = 1/6 ≈ 0,167.",
-      "Toplam olasılık kuralıyla birleştir: P = 0,354 · 0,548 + 0,646 · 0,167 ≈ 0,194 + 0,108 = 0,301. Sayfada Seçtiğin boşlukta hatırlama kutusu %30,1 gösterir.",
+      "İki yolu kendi olasılıklarıyla ağırlıklandır. Ara adımlarda yuvarlamadan hesaplarsan P = (1/√8) × √(3/10) + (1 − 1/√8) × 1/6 ≈ 0,3014 bulursun. “Seçtiğin boşlukta hatırlama” kutusunda bu değer %30,1 olarak görünür.",
       "Toplu tekrarda boşluk 0'dır: R(0) = 1, ama S = 1 + 2·0 = 1 gün kalır ve sınavda yine 1/6 ≈ %16,7 (Toplu tekrar kutusu). Modelin en iyi boşluğu kutusu 8,1 gün ve %30,2 gösterir; Boşluğu en iyiye ayarla düğmesi kaydırıcıyı en yakın yarım güne, 8 güne getirir ve kutu yine %30,2 olur. Eğri tepe çevresinde düzdür: 7 ile 8,1 gün arasındaki fark puanın onda birinden azdır (%30,14 ile %30,17).",
     ],
     result:

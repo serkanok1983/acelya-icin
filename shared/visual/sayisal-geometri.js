@@ -453,56 +453,82 @@
   define(
     b,
     "karmasik-sayilar",
-    "Bir çarpım bir oku nasıl döndürür?",
-    "Karmaşık sayıyı düzlemde ucundan tut. Her çarpımda yönün nasıl değiştiğini, çemberin yarıçapının nasıl korunduğunu izle.",
+    "Aynı çemberde iki yön",
+    "Okun ucu 2 + i noktasında. Her çarpımda bir çeyrek tur atacak. Birinci adımın nereye düştüğünü aklında tut, sonra çarpanı değiştir.",
     [
       [
-        "Oku yerleştir",
-        "Başlangıç noktası 2 + i. Yatay uzunluk gerçek kısmı, düşey uzunluk sanal kısmı gösterir.",
+        "İlk izi bul",
+        "Başlangıçta iki birim sağa, bir birim yukarı gitmiştin. i ile çarpınca bir birim sola, iki birim yukarı gidersin. Ulaştığın noktayı ilk numaralı halkada bul.",
       ],
       [
-        "Çeyrek tur çevir",
-        "i ile çarpınca (x, y) çifti (−y, x) olur. Ok ilk çeyrek dönüşte −1 + 2i’ye gider.",
+        "Karşı noktaya geç",
+        "İkinci çarpımda hem yatay hem düşey bileşen ilk değerinin ters işaretlisidir. −2 − i noktasını başlangıca bağlayan doğru neden merkezden geçiyor?",
       ],
       [
-        "Dördüncü kez çarp",
-        "Dört çeyrek dönüş başlangıca döner. İkinci dönüşte işaretler tersine çevrilir, çünkü i² = −1.",
+        "Dönüşü oku",
+        "Dördüncü çarpım oku başa getiriyor. Yaylardaki ok uçlarını sırayla izle. Saat yönünün tersine gittiğini hangi iki işaretten çıkarabilirsin?",
       ],
     ],
     (g, t) => {
-      const x = 333,
-        y = 187,
-        r = 52,
-        a = (g.choice ? -1 : 1) * U * t;
-      g.line(120, y, 552, y, C.grid, 2);
-      g.line(x, 45, x, 320, C.grid, 2);
-      g.circle(x, y, r * Math.sqrt(5), null, C.grid, 1.5);
-      const X = 2 * Math.cos(a) - Math.sin(a),
-        Y = 2 * Math.sin(a) + Math.cos(a);
-      g.line(x, y, x + 2 * r, y - r, C.dim, 2);
-      arrow(g, x, y, x + X * r, y - Y * r, C.ice, 4);
-      token(g, x + X * r, y - Y * r, C.sun, 7);
-      (g.choice
+      const sign = g.choice ? -1 : 1, cx = 216, cy = 191, r = 126;
+      const step = 4 * part(t, 0.02, 0.96), home = Math.atan2(1, 2);
+      const point = (j, radius = r) => {
+        const a = home + sign * pi / 2 * j;
+        return [cx + radius * Math.cos(a), cy - radius * Math.sin(a)];
+      };
+      const places = g.choice
         ? ["2 + i", "1 − 2i", "−2 − i", "−1 + 2i", "2 + i"]
-        : ["2 + i", "−1 + 2i", "−2 − i", "1 − 2i", "2 + i"]
-      ).forEach((s, j) => {
-        if (j === Math.min(4, Math.floor(t * 4))) ink(g, 636, 187, s, 25, C.sun);
-      });
-      note(g, "Aynı çember üzerinde dört çarpım", "|z| = √5");
+        : ["2 + i", "−1 + 2i", "−2 − i", "1 − 2i", "2 + i"];
+      const color = [C.ice, C.sun, C.sky, C.red];
+      arrow(g, 38, cy, 397, cy, C.grid, 2);
+      arrow(g, cx, 340, cx, 22, C.grid, 2);
+      g.circle(cx, cy, r, null, C.grid, 2);
+      dash(g, ...point(0), ...point(2));
+      ink(g, 602, 39, g.choice ? "−i ile çarp" : "i ile çarp", 24);
+      for (let j = 0; j < 4; j++) {
+        const u = part(step, j, j + 1), col = color[j], y = 134 + j * 58;
+        if (u > 0) {
+          pathFn(g, v => point(v), j, j + u, col, 5, 56);
+          if (u > 0.53) {
+            const [x, Y] = point(j + 0.53);
+            const a = home + sign * pi / 2 * (j + 0.53);
+            g.ctx.save();
+            g.ctx.translate(x, Y);
+            g.ctx.rotate(-a - sign * pi / 2);
+            g.path([[10, 0], [-9, 10], [-9, -10]], null, 0, col, true);
+            g.ctx.restore();
+          }
+        }
+        if (u === 1 || j === 3) {
+          const [hx, hy] = point(j + 1, 159);
+          node(g, hx, hy, 19, j === 3 && u < 1 ? 0 : j + 1, u === 1 ? col : C.dim);
+        }
+        node(g, 491, y - 7, 19, j + 1, u ? col : C.grid);
+        if (u === 1) ink(g, 630, y, places[j + 1], 25, col);
+        else {
+          g.line(557, y - 8, 703, y - 8, C.grid, 2);
+          if (u) g.line(557, y - 8, 557 + u * 146, y - 8, col, 5);
+        }
+      }
+      ink(g, 602, 80, "Başlangıç   2 + i", 21, C.dim);
+      arrow(g, cx, cy, ...point(step), C.white, 4);
+      token(g, ...point(step), C.white, 6);
+      token(g, cx, cy, C.white, 4);
+      note(g, "Okun uzunluğu   √5", g.choice ? "Saat yönünde" : "Saat yönünün tersine");
     },
     {
       label: "Çarpan",
       options: ["i", "−i"],
       results: [
-        "İlk çarpım 2 + i’yi −1 + 2i’ye taşır. Ok saat yönünün tersine döner.",
-        "İlk çarpım 2 + i’yi 1 − 2i’ye taşır. Ok saat yönünde döner. İki çarpan da uzunluğu korur.",
+        "İlk durak −1 + 2i, ikinci durak −2 − i. i ile dört kez çarptığında saat yönünün tersine bir tur atarak 2 + i noktasına dönersin.",
+        "İlk durak 1 − 2i, ikinci durak −2 − i. −i ile dört kez çarptığında saat yönünde bir tur atarak 2 + i noktasına dönersin.",
       ],
       captions: [
         null,
         [
-          null,
-          "−i ile çarpınca (x, y) çifti (y, −x) olur. İlk çeyrek dönüşün ucu 1 − 2i’dir.",
-          "(−i)² = −1 olduğu için iki dönüşte nokta tam karşıya geçer. Dört dönüşte başa gelir.",
+          "−i ile çarptığında bir birim sağa, iki birim aşağı gidersin. İlk numaralı halka bu kez gerçel eksenin hangi tarafında?",
+          "İkinci çarpımda −2 − i noktasındasın. Bu noktada iki yönü ayırt edebilir misin? Birinci ve üçüncü halkaların yerlerini karşılaştır.",
+          "Dördüncü çarpımda 2 + i noktasına dönüyorsun. İlk ve son noktalar aynı olsa da yaylardaki oklar saat yönünü gösteriyor.",
         ],
       ],
     },

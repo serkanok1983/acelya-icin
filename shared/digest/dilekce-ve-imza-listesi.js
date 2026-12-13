@@ -5,89 +5,90 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
-  "hook": "Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
-  "predict": "On iki imza kimlerin görüşünü yansıtabilir, kimler masaya hiç ulaşamamış olabilir?",
+  "tagline": "Meydanın aydınlatılması için on iki kişi imza verdi. İmzaları evlerle eşleştir. Kaç ayrı hane temsil ediliyor?",
+  "hook": "“Meydan aydınlatılsın” diyen dilekçede on iki imza var. Aynı evde yaşayan iki kardeş de imzaladıysa kaç ayrı haneden imza gelmiş olabilir? Masayı o sabah hiç görmeyenlerin ne düşündüğünü nasıl öğrenirdin?",
+  "predict": "Seçtiğin listede ikinci imza ilk imzayla aynı eve giderse iki sayaç nasıl değişir? Masaya kimler ulaşamamış olabilir?",
   "transfer": {
     "prompt": "Bir apartmanda 30 daire var. Bahçe düzenlemesi için 18 kişi imza vermiş. Dairelerin yüzde 60’ının öneriyi desteklediğini yazabilir misin?",
     "answer": "Aynı daireden birden fazla kişi imzalamış olabilir. Önce kaç farklı dairenin temsil edildiğini ve bir imzanın bütün dairenin görüşü sayılıp sayılmadığını belirlemek gerekir. Eldeki liste doğrudan 18 imzacıyı gösterir."
   },
-  "bigIdea": "İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz. Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir.",
+  "bigIdea": "Bir imza, dilekçeye katılan kişiyi gösterir. Bir evden birden çok kişi imza verebilir. Her imzacının hanesini bilsen bile evdeki diğer kişilerin görüşünü ya da masaya uğramayanların ne düşündüğünü ayrıca araştırman gerekir.",
   "story": [
-    "Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Ancak imza toplama biçimi sonuçları doğrudan etkiler. Sayının neyi saydığını sormak için başlık, imza türü ve araştırdığın nüfus arasındaki bağı kur. Sessizlik, bazen fırsat yokluğundan da doğabilir.",
-    "““Meydan aydınlatılsın.” / 12 imza / Mahallede 80 hane” ““İmzalar salı sabahı yalnız çarşıda toplandı.”” Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir. İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
+    "Mahallede seksen hane var. Meydanın aydınlatılmasını isteyen on iki kişinin imzasını gördüğünde aklına hemen bir oran gelebilir. Önce aynı evde yaşayan iki kardeşi düşün. Biri dilekçeyi sabah imzalamış, öteki öğleye doğru. İki kişinin yaptığı seçim, listede tek bir evin iki kez görünmesine yol açar.",
+    "Canlandırmada imzaları örnek evlere dağıttık. Dilekçeyi açınca imzacıların adreslerini bulamayacaksın. Örneklerle belge arasındaki bu fark önemli. Aynı toplam birden çok dağılıma uyuyor. Öte yandan toplama günlüğündeki “salı sabahı” ifadesi gerçek bir ipucu sunuyor. O saatte çarşıya kim gelebilirdi?"
   ],
   "core": [
     {
       "heading": "Dilekçe",
-      "body": "Bir isteği belli bir makama yönelten yazılı başvuru. Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor. İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz."
+      "body": "Mahalle sakinleri meydanın aydınlatılmasını istiyor. Başvuru, bu talebin dile getirildiğini belgeler. Talep cümlesinde yer alan “meydan” sözcüğü, imza masasının da oraya kurulduğunu gösterir mi? Bunu ancak toplama günlüğünde okuyabilirsin."
     },
     {
       "heading": "İmzacı",
-      "body": "Başvuruya adı veya işaretiyle katılmış görünen kişi. Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir. Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir."
+      "body": "Her imzanın ayrı bir kişiye ait olduğunu doğruladığını düşün. Bir sonraki aşamada bu kişilerin hanelerini eşleştir. Aynı evden ikinci kişi imzaladığında kişi sayısı bir artar, farklı hane sayısı yerinde kalır."
     },
     {
       "heading": "Temsil",
-      "body": "Bir kişinin veya grubun başkaları adına konuşma ilişkisinin niteliği. Dilekçeyi görme fırsatı ve imza koşulları diğer öğrenciler için bilinmiyor. İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
+      "body": "Bir kişi evdeki herkes adına konuşma yetkisi almış mı? Çarşıya gelemeyenler için başka bir imza noktası kurulmuş mu? İlk soru kişinin kimi temsil ettiğini, ikincisi kimin katılma fırsatı bulduğunu araştırır."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Animasyondaki örnek evleri şimdilik bir yana bırak. Bu ders için hazırlanan dilekçe ve günlükte gerçekten hangi sayıların ve yer adlarının bulunduğunu denetle.",
     "experiments": [
       {
         "title": "İmza sayfası · ilk okuma",
-        "predict": "Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
-        "do": "“İmza sayfası” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor.",
-        "explain": "İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz."
+        "predict": "On iki imzanın kaç farklı evden geldiğini yalnız dilekçeye bakarak bulabilir misin?",
+        "do": "“İmza sayfası” görünümünde sayıların yanındaki sözcükleri oku. İmzalarla evleri eşleyen bir kayıt ara.",
+        "observe": "12 imza ve mahallede toplam 80 hane var. Hangi imzanın hangi haneden geldiğini gösteren bir sütun yok.",
+        "explain": "Her imzacının başka bir evde oturması da aynı evden birkaç kişinin imza vermesi de bu sayılarla bağdaşır."
       },
       {
         "title": "Toplama günlüğü · karşılaştırma",
-        "predict": "“Toplama günlüğü” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor.",
-        "do": "“Toplama günlüğü” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir.",
-        "explain": "Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir."
+        "predict": "Salı sabahı mahalleden erken ayrılan biri masayı görmüş müdür?",
+        "do": "“Toplama günlüğü” kaydında günü, saati ve yeri bul. İşe sabah erkenden giden bir mahallelinin yolunu düşün.",
+        "observe": "Günlük yalnız salı sabahını ve çarşıyı anıyor. Akşam kurulmuş ikinci bir masadan söz etmiyor.",
+        "explain": "Masanın yeri bazı sakinlerin katılımını zorlaştırabilir. Tek tek kişilerin oradan geçip geçmediğini bilmiyoruz."
       },
       {
         "title": "Temsil · sınır",
-        "predict": "On iki imzayı seksen haneye bölerek mahalledeki desteği ölçmüş olur musun?",
-        "do": "Paydaki birimi ve paydadaki birimi adlandır. İmzaların nerede toplandığı notunu yanlarına yaz.",
-        "observe": "Pay kişi imzası, payda hanedir. Üstelik yalnız salı sabahı çarşıdakiler dilekçeye erişmiş olabilir.",
-        "explain": "İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
+        "predict": "İkinci bir meydanda da masa kurulsa imza sayısı aynı kalabilir mi?",
+        "do": "Animasyonda iki koşulun son karelerini karşılaştır. Önce imzaları, sonra renkli evleri say.",
+        "observe": "İki örnekte de 12 imza var. İlkinde 10, ikincisinde 11 farklı evden imza geliyor.",
+        "explain": "Farklı kişiler aynı toplamı verebilir. Gün, yer ve imzacılar birlikte değiştiği için tek başına masanın etkisini ölçmedik."
       }
     ]
   },
   "wow": [
     {
-      "title": "İmza sayfası",
-      "body": "Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor. İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz."
+      "title": "Aynı listede iki farklı sayı",
+      "body": "İki kardeşten biri imzasını geri çekseydi listede bir imza eksilir, diğer kardeşin imzası sayesinde evin işareti kalırdı."
     },
     {
-      "title": "Toplama günlüğü",
-      "body": "Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir. Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir."
+      "title": "Talebin yeri, masanın yeri",
+      "body": "Dilekçede aydınlatılması istenen yer meydan. Günlükte kayıtlı imza yeri çarşı. Bu iki yeri aynı kabul edersen katılımı yanlış yorumlayabilirsin."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
+      "title": "Listede adı olmayan biri",
+      "body": "İşi nedeniyle sabah çarşıya gelemeyen bir kişi de talebi destekleyebilir. Bu olasılığı sınamak için farklı saatlerde görüş almayı dene."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte dilekçe",
-    "prompt": "Bir okulda 50 öğrencinin hazırladığı müzik odası dilekçesini 200 kişilik okula oranlıyorsun. Dörtte bir oranını nasıl adlandırırsın?",
+    "title": "Müzik odası talebi",
+    "prompt": "200 öğrencili bir okulda müzik odası isteyen dilekçeyi 50 öğrenci imzaladı. “Öğrencilerin dörtte biri” ifadesiyle başlayan hangi cümleyi güvenle yazarsın?",
     "steps": [
-      "İmzaların 50 ayrı kayıtlı öğrenciye ait olduğunu doğrula.",
-      "Dilekçeyi görme fırsatı ve imza koşulları diğer öğrenciler için bilinmiyor."
+      "İmzaların 50 ayrı öğrenciye ait olduğunu ve bu öğrencilerin okula kayıtlı olduğunu doğrula.",
+      "50’yi 200’e böldüğünde dörtte bir bulursun. Hem pay hem payda öğrenci sayıyor.",
+      "Kalan 150 öğrencinin dilekçeden haberi olup olmadığını gösteren bir kayıt ara."
     ],
-    "result": "Yüzde 25'i imzalayanların kayıtlı öğrencilere oranı olarak ver, bütün desteğin oranı olarak yorumlama."
+    "result": "Öğrencilerin dörtte biri dilekçeyi imzaladı. Müzik odasını isteyenlerin oranı daha yüksek olabilir."
   },
   "misconceptions": [
     {
-      "myth": "İmzalamayan herkesin aydınlatmaya karşı olduğunu söylemek.",
-      "truth": "İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz. Yüzde 25'i imzalayanların kayıtlı öğrencilere oranı olarak ver, bütün desteğin oranı olarak yorumlama."
+      "myth": "İmzalamayanlar meydanın karanlık kalmasını istiyor.",
+      "truth": "Kişi masayı görmemiş ya da ismini yazdırmaktan çekinmiş olabilir. Bir itiraz kaydı aramak gerekir."
     },
     {
-      "myth": "Kişi sayısını hiçbir ek varsayım olmadan hane sayısına bölmek.",
-      "truth": "Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir. İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
+      "myth": "On iki imza mahallenin yüzde on beşinin desteğini gösterir.",
+      "truth": "12’yi 80’e bölersen kişi imzasını haneye oranlarsın. Desteği ölçmek için önce hangi grubun görüşünü araştırdığını belirle."
     }
   ],
   "glossary": [
@@ -120,39 +121,39 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
       "Temsil"
     ],
     "body": [
-      "“Dilekçede İmzalar ve Temsil” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Bir okulda 50 öğrencinin hazırladığı müzik odası dilekçesini 200 kişilik okula oranlıyorsun. Dörtte bir oranını nasıl adlandırırsın? Dilekçeyi görme fırsatı ve imza koşulları diğer öğrenciler için bilinmiyor. İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
+      "Aynı talebi incelemek için bir imza listesiyle bir görüşme çizelgesi tasarla. Hangi haneye gidildiğini, kapıyı kimin açtığını ve görüşmenin gerçekleşip gerçekleşmediğini kaydet. İki belgede görünmeyen kişilerin aynı kişiler olup olmadığını nasıl sınarsın?"
     ]
   },
   "quiz": [
     {
-      "question": "“İmza sayfası” ile “Toplama günlüğü” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Toplama günlüğünde hangi ayrıntı katılım fırsatını anlamaya yardım eder?",
       "options": [
-        "İmzalamayan herkesin aydınlatmaya karşı olduğunu söylemek",
-        "Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir.",
-        "Kişi sayısını hiçbir ek varsayım olmadan hane sayısına bölmek"
+        "Mahalledeki toplam hane sayısı",
+        "İmzaların salı sabahı çarşıda toplanması",
+        "Aydınlatma talebinin konusu"
       ],
       "answer": 1,
-      "explanation": "Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir."
+      "explanation": "Gün ve yer, bazı mahalle sakinlerinin masaya ulaşmakta neden zorlanabileceğini düşündürür."
     },
     {
-      "question": "Bir isteği belli bir makama yönelten yazılı başvuru Bu tanım hangi terime ait?",
+      "question": "Dört imzanın ikisi bir evden, kalanları iki ayrı evden gelirse kaç farklı ev sayarsın?",
       "options": [
-        "İmzacı",
-        "Temsil",
-        "Dilekçe"
+        "Dört",
+        "İki",
+        "Üç"
       ],
       "answer": 2,
-      "explanation": "Dilekçe bu örnekte şöyle izlenebilir: Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor."
+      "explanation": "İlk iki imzayı bir hane olarak say. Diğer iki imza birer yeni hane ekler."
     },
     {
-      "question": "Bir okulda 50 öğrencinin hazırladığı müzik odası dilekçesini 200 kişilik okula oranlıyorsun. Dörtte bir oranını nasıl adlandırırsın?",
+      "question": "50 ayrı öğrenci imzaladıysa ve okulda 200 öğrenci varsa hangi sonuç doğrudur?",
       "options": [
-        "Yüzde 25'i imzalayanların kayıtlı öğrencilere oranı olarak ver, bütün desteğin oranı olarak yorumlama.",
-        "Kişi sayısını hiçbir ek varsayım olmadan hane sayısına bölmek.",
-        "İmzalamayan herkesin aydınlatmaya karşı olduğunu söylemek."
+        "Öğrencilerin %25’i imzaladı.",
+        "Öğrencilerin %75’i itiraz etti.",
+        "Ailelerin %25’i imzaladı."
       ],
       "answer": 0,
-      "explanation": "İmzaların 50 ayrı kayıtlı öğrenciye ait olduğunu doğrula. Dilekçeyi görme fırsatı ve imza koşulları diğer öğrenciler için bilinmiyor."
+      "explanation": "Pay ve payda öğrencileri sayıyor. İmzalamayanların görüşleri ve ailelerin katılımı bu verilerde yok."
     }
   ],
   "next": [

@@ -441,46 +441,78 @@
   define(
     book,
     "gray-kodu",
-    "Sayaç bir artarken kaç lamba değişir?",
-    "Döner bir okuyucu art arda iki konumdan geçiyor. Üst sırada normal ikili sayaç, altta aynı konumların Gray kodu var.",
+    "Bir adım, kaç değişiklik?",
+    "İkili sayaçla Gray kodu aynı düğmenin konumunu gösteriyor. İki tabloda da önce üstteki etiketi oku. Sütunların alttaki yeni etiketle nasıl eşleştiğini izle.",
     [
-      ["İlk konumu oku", "Her lamba bir biti gösterir. Dolu daire 1, boş daire 0 anlamına gelir."],
       [
-        "Komşuya geç",
-        "Altın halkalar değişmesi gereken lambaları işaretliyor. İkili sayacın taşıması birden çok basamağı etkileyebilir.",
+        "İlk etiketi oku",
+        "7 için ikili etiket 0111, Gray etiketi 0100. Bir adım sonra sağ uçtaki üç tane 1’e ne olacak?",
       ],
       [
-        "Değişenleri say",
-        "7’den 8’e ikili gösterimin dört biti değişir. Gray gösteriminde komşu konumlar tek bir bit bakımından ayrılır.",
+        "İzleri eşleştir",
+        "Sütunlar sağdan sola inceleniyor. Eski ve yeni rakam farklıysa aralarında bir ok beliriyor. Bu sıra, karşılaştırmayı kolaylaştırmak için seçildi.",
+      ],
+      [
+        "Okları say",
+        "İki tabloda da değişen sütunları say. İkili satırdaki sağ üç bit sıfırlanırken en soldaki bit ne oldu? Gray kodunun aynı sütununa bak.",
       ],
     ],
     (g, t) => {
-      const a = g.choice ? 3 : 7,
-        gray = (x) => x ^ (x >> 1),
-        bits = (x) => x.toString(2).padStart(4, "0");
-      [(x) => x, gray].forEach((f, row) => {
-        const A = bits(f(a)),
-          B = bits(f(a + 1)),
-          y = 118 + row * 123;
-        ink(g, 125, y + 8, row ? "Gray" : "İkili", 23, C.white, "right");
+      const n = g.choice ? 3 : 7;
+      const bits = x => x.toString(2).padStart(4, "0");
+      const gray = x => x ^ (x >> 1);
+      const clock = 4 * part(t, 0.04, 0.94);
+      g.line(400, 24, 400, 323, C.grid, 1);
+      [false, true].forEach((coded, j) => {
+        const x = 400 * j, color = coded ? C.ice : C.sky;
+        const before = bits(coded ? gray(n) : n), after = bits(coded ? gray(n + 1) : n + 1);
+        ink(g, x + 200, 41, coded ? "Gray kodu" : "İkili gösterim", 24, color);
+        ink(g, x + 50, 108, n, 25);
+        ink(g, x + 50, 257, n + 1, 25);
+        arrow(g, x + 50, 133, x + 50, 217, C.dim, 2);
+        let changes = 0;
         for (let i = 0; i < 4; i++) {
-          const x = 238 + i * 118,
-            k = part(t, 0.2, 0.8),
-            diff = A[i] !== B[i];
-          if (diff) g.circle(x, y, 36, null, C.sun, 2);
-          g.circle(x, y, 26, (t < 0.5 ? A : B)[i] === "1" ? C.ice : C.night, C.ice, 2);
-          if (diff && k > 0 && k < 1) g.circle(x, y, 27 + 7 * Math.sin(pi * k), null, C.red, 2);
-          ink(g, x, y + 7, (t < 0.5 ? A : B)[i], 20, (t < 0.5 ? A : B)[i] === "1" ? C.night : C.white);
+          const cx = x + 116 + i * 76, u = part(clock, 3 - i, 4 - i);
+          const changed = before[i] !== after[i];
+          const lamp = (cy, bit) => {
+            g.circle(cx, cy, 24, bit === "1" ? color : C.night, color, 2);
+            ink(g, cx, cy + 8, bit, 24, bit === "1" ? C.night : C.white);
+          };
+          lamp(100, before[i]);
+          const end = L(135, 215, u);
+          if (u > 0) {
+            if (changed) arrow(g, cx, 135, cx, end, C.sun, 4);
+            else g.line(cx, 135, cx, end, C.grid, 2);
+            if (u < 1) token(g, cx, end, changed ? C.sun : C.dim, 7);
+          }
+          if (u < 1) g.circle(cx, 249, 24, C.tile, C.grid, 2);
+          else {
+            lamp(249, after[i]);
+            if (changed) {
+              changes++;
+              g.circle(cx, 249, 31, null, C.sun, 3);
+            }
+          }
         }
+        ink(g, x + 200, 320, clock < 1 ? "Değişen bit  ?" : changes + " bit değişti", 23, changes ? C.sun : C.dim);
       });
-      note(g, "Konum · " + a + " → " + (a + 1), "Altın halka · değişen bit");
+      ink(g, 400, 373, clock === 4 ? "Halkalı bitleri önceki konumla karşılaştır" :
+        "Sağdan sola karşılaştırılan sütun  " + Math.floor(clock) + " / 4", 21);
     },
     {
       label: "İki konum",
       options: ["7 ve 8", "3 ve 4"],
       results: [
-        "İkili sayaçta 0111’den 1000’e geçerken dört bit birden değişir. Gray satırında 0100’den 1100’e geçişte yalnızca ilk bit değişir.",
-        "İkili sayaçta 0011’den 0100’e geçerken üç bit değişir. Gray satırında 0010’dan 0110’a geçişte yalnızca ikinci bit değişir.",
+        "7’den 8’e geçerken 0111 → 1000 biçiminde dört bit değişir. Gray kodunda 0100 → 1100 geçişi yalnız en soldaki biti değiştirir.",
+        "3’ten 4’e geçerken 0011 → 0100 biçiminde üç bit değişir. Gray kodunda 0010 → 0110 geçişi yalnız soldan ikinci biti değiştirir.",
+      ],
+      captions: [
+        null,
+        [
+          "3 için ikili etiket 0011, Gray etiketi 0010. Bir adım sonra en soldaki sıfırın değişmesini bekler misin?",
+          null,
+          "İki tabloda da ilk sütun aynı kalıyor. Soldan ikinci sütundaki değişikliğin yanında ikili gösterimde kaç ok daha görüyorsun?",
+        ],
       ],
     },
   );

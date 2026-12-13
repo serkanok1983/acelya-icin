@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["helenistik-felsefe"] = {
   "slug": "helenistik-felsefe",
-  "predict": "Ufuktaki gemiyi liman kaydındaki gemiyle eşleştirmek için yeterli işaret görecek misin?",
+  "predict": "Gemi yaklaştığında, onun kimliği ve bugün limana girip girmeyeceği hakkında ayrı ayrı ne söyleyebileceksin?",
   "transfer": {
     "prompt": "Bir yarışmada dereceye girmek istiyorsun. Jüri kararını henüz vermedi. Stoacı bir bakış, yarına kadar neyle ilgileneceğini nasıl değiştirir?",
     "answer": "Sunumunu gözden geçirmek ve eleştiriye nasıl karşılık vereceğini düşünmek kendi seçimine bağlıdır. Jürinin kararı başka kişilerin yargılarına da dayanır. Stoacı yaklaşım, emeğini yönlendirebildiğin eylemler üzerinde toplamayı önerir."
@@ -10,25 +10,25 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Kötü haber, korku ve belirsiz bir iddia karşısında iyi yaşamın ölçütü değişir mi? Stoacı, Epikürcü ve Pyrrhoncu yanıtları karşılaştır.",
-  "hook": "Limanda bir geminin geciktiği söyleniyor. Haber belirsiz, toplantı da yaklaşmakta. Kaygının kaynağını ve yapılacak işi nasıl ayırırsın?",
-  "bigIdea": "Stoa, Epikürcülük ve Pyrrhonculuk aklın yaşama etkisini farklı noktalarda arar. Erdem, ölçülü haz ve yargıyı askıya alma ayrı yönler gösterir.",
+  "tagline": "Sisin içindeki yelken, beklediğin gemiyi tanımaya yeter mi? Limanda kalma kararını üç felsefe okulunun sorularıyla sınayabilirsin.",
+  "hook": "Ufukta bir yelken gördün. “Beklediğimiz gemi bugün limana girecek” demek için ne bilmen gerekir? Biri gemiyi tanıdığını söylüyor, öteki rüzgârın değişeceğini. Akşama kadar bekleme kararın hangi habere bağlı?",
+  "bigIdea": "Limanda aynı haberle karşılaşan üç kişi düşün. Stoacı, <strong>nasıl davranmayı seçeceğini</strong> sorar. Epikürcü, bekleyişi uzatan arzunun ve kaygının bedelini tartar. Pyrrhoncu ise karşıt gerekçeleri araştırır. Bunlar eşit güçte görünüyorsa <strong>yargısını askıya alır</strong>.",
   "story": [
     "Kitionlu Zenon’un kurduğu Stoa ve Atina’daki Epikür okulu, MÖ 4. yüzyıl sonu ile 3. yüzyıl başında gelişti. Stoacı felsefe mantık, doğa ve etiği bir sistem içinde ele aldı. Epikür doğa açıklamasında atomculuğa başvururken etik düşüncesinde bedensel acıdan ve sürekli kaygıdan uzak bir yaşamı öne çıkardı.",
-    "Epiktetos’un Roma dönemindeki öğretisi ile Sextus Empiricus’un Pyrrhoncu metinleri Helenistik geleneklerin sonraki temsilcileridir. Epiktetos seçime bağlı olanı vurgular. Sextus birbirini dengeleyen savlar karşısında kesin yargıyı askıya alma pratiğini betimler. Geleneklerin metinleri farklı tarihlerden gelir."
+    "Epiktetos ve Sextus Empiricus, Helenistik çağda gelişen iki geleneğin Roma dönemindeki temsilcileridir. Epiktetos, başımıza gelenle ona verdiğimiz karşılığı ayırmaya çağırır. Sextus ise karşıt gerekçelerin birbirini dengelediği anı anlatır. Limanda iki denizcinin birbirini tutmayan haberlerini duyduğunda bu ayrım önem kazanır. Haberi nasıl araştıracağını seçebilir, ama henüz hangi denizcinin haklı olduğuna karar veremeyebilirsin."
   ],
   "core": [
     {
       "heading": "Stoa ve seçime bağlı olan",
-      "body": "Kişi kendi değerlendirmesi ve eylemi üzerinde çalışabilir. Dış sonucun bütünü kendi seçimine bağlı değildir. Geminin varış zamanı yolcunun buyruğunda değildir. Haberi doğrulamak ve beklerken nasıl davranacağına karar vermek ayrı bir etkinliktir."
+      "body": "Beklediğin gemi gecikirse bir sözünü yerine getiremeyeceksin. Rüzgârı yönetemezsin. Ama karşı tarafa neyi bildiğini, neyi yalnızca umduğunu dürüstçe söyleyebilirsin. Stoacı açıdan sözünün ahlaki değeri, geminin tam vaktinde gelmesine bağlı olsaydı, iyi davranmayı da rüzgâra bırakmış olurdun."
     },
     {
       "heading": "Epikür ve arzular",
-      "body": "Arzuların kaynakları ve sürdürülmesinin sonucu birbirinden ayrıldığında daha dingin bir yaşam mümkün olabilir. Beslenme gibi bir gereksinimle itibar için sürekli daha pahalı bir öğün istemek aynı türde arzu sayılmaz. Gelecekteki acı da seçimde hesaba katılır."
+      "body": "Gemide sana ayrılmış pahalı bir sofra takımı var. Limanda aç bekliyorsun. Elindeki ekmek açlığını giderebilir. Peki konukların hayranlığını kazanma isteğin ne zaman doyacak? Epikürcü bir değerlendirme, arzunun nereden geldiğini ve peşinden gitmenin uzun vadede ne kadar huzur ya da sıkıntı getireceğini sorar."
     },
     {
       "heading": "Pyrrhoncu yargıyı askıya alma",
-      "body": "Bir soruda çatışan gerekçelerin gücü henüz ayırt edilemiyorsa kesin yargı askıda kalabilir. Limandaki söylentiler birbirini tutmuyorsa hangi haberin doğru olduğuna karar verilmeden görünüşe ve alışkanlığa göre geçici bir adım atılabilir."
+      "body": "“Çift halkayı görüyorum” ile “Bu gemi bugün yanaşacak” aynı iddia mı? Gövde işareti gemiyi tanımaya yardım edebilir. Varış saati içinse rüzgârı ve limana giriş koşullarını da bilmek istersin. Birbirini dengeleyen gerekçeler karşısında kesin hükmü erteleyebilir, bu sırada liman görevlisinden yeni bilgi isteyebilirsin."
     }
   ],
   "lab": {
@@ -49,9 +49,9 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
       },
       {
         "title": "Pyrrhoncu yargıyı askıya alma",
-        "predict": "İki haber birbirini dengeliyorsa bir şey yapmak için mutlaka birini doğrulamak gerekir mi?",
-        "do": "Argüman haritasında “Pyrrhoncu yargıyı askıya alma” seç. İtirazı aç ve geçici eyleme bir örnek ver.",
-        "observe": "Liman görevlisine sormak söylentilerden birini kesinleştirmeden mümkündür.",
+        "predict": "İki denizcinin haberleri sana eşit ölçüde inandırıcı geliyor. Geminin geleceğine karar vermeden de yapabileceğin bir iş var mı?",
+        "do": "Argüman haritasında “Pyrrhoncu yargıyı askıya alma” görüşünü seç. İtirazı aç. Şimdi iki cümle yaz. İlkinde ertelediğin yargıyı, ikincisinde bir sonraki adımını belirt.",
+        "observe": "“Bugün yanaşıp yanaşmayacağını henüz bilmiyorum” diyen biri de liman görevlisine rıhtımın açık olup olmadığını sorabilir.",
         "explain": "İnancı askıya almak araştırmayı sürdürmeyi engellemez."
       }
     ]
@@ -59,25 +59,25 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
   "wow": [
     {
       "title": "Erdem ve tercih",
-      "body": "Bir Stoacı için sağlık tercih edilebilir. Bu tercih onun ahlaki değerini erdemle eşitlemez."
+      "body": "Stoacı bir yolcu güvenle karaya çıkmayı elbette tercih edebilir. Peki fırtınada başka bir yolcuya yardım eden kişi karaya geç vardığı için daha az erdemli mi olur? Tercih edilen dış sonuçla erdem arasındaki ayrım bu soruda belirginleşir."
     },
     {
       "title": "Bir acı seçilebilir",
-      "body": "Epikürcü bir değerlendirme, geçici bir zahmetin ileride daha büyük bir sıkıntıyı önleyebilmesini hesaba katar."
+      "body": "Rüzgârda bir süre yürüyüp liman görevlisine ulaşmak zahmetli. Ama bu yürüyüş saatler sürecek boş bir bekleyişi önleyebilir. Epikürcü açıdan geçici bir zahmeti seçmek akla uygun olabilir."
     },
     {
       "title": "Araştıran şüpheci",
-      "body": "Pyrrhoncu pratik, her iddianın yanlışlığını söylemekten çok gerekçeleri incelemeye devam eder."
+      "body": "“Bu gemi bugün kesinlikle gelmeyecek” diyen kişi de bir yargıda bulunuyor. “Gerekçeleri henüz tartamıyorum” diyen kişi ise araştırmayı açık tutuyor. İki cümlenin farkını yeni bir haber geldiğinde daha iyi görebilirsin."
     }
   ],
   "worked": {
-    "title": "Belirsiz varış",
-    "prompt": "İki kişi geminin aynı gün geleceği konusunda anlaşamıyor. Pyrrhoncu ayrımı bir sonraki adımda kullan.",
+    "title": "Aynı işaret, iki ayrı iddia",
+    "prompt": "Yaklaşan geminin gövdesinde, liman kaydındaki çift halkayı seçiyorsun. İki görevli bugün yanaşmasının mümkün olup olmadığı konusunda eşit güçte karşıt gerekçeler sunuyor. Hangi yargını değiştirir, hangisini ertelersin?",
     "steps": [
-      "Haberlerin hangi gözleme veya tanıklığa dayandığını yaz.",
-      "İkisi de eşit güçte kaldığında kesin hükmü ertele ve liman kaydını kontrol etmeyi öner."
+      "İlk iddia geminin kimliğiyle ilgili. Halkalar kayıtla uyuşuyor. Aynı işareti taşıyan başka gemiler olup olmadığını araştırmak, eşleşmenin ne kadar güçlü olduğunu gösterebilir.",
+      "İkinci iddia bugünkü varışla ilgili. İşaret bu konuda karşıt gerekçelerden birini daha güçlü kılmıyor. Hükmü erteleyip limanın güncel giriş iznini sorabilirsin."
     ],
-    "result": "İki tanık geminin günü hakkında anlaşamıyorsa Pyrrhoncu kişi kesin bir hükmü erteleyebilir. Bu tutum limana bakmaya ya da yeni bir haber geldiğinde ona göre hareket etmeye engel olmaz. “Henüz karar veremiyorum” demekle “gemi gelmeyecek” demek farklı iddialardır."
+    "result": "Yeni gözlem, beklenen gemiyi görmüş olma ihtimalini güçlendirir. Varış hakkındaki gerekçeler hâlâ dengedeyse o konuda yargı askıda kalır. İki iddia aynı gemiyle ilgili olsa da biri için bulduğun kanıt ötekinin sorusunu yanıtlamayabilir."
   },
   "misconceptions": [
     {

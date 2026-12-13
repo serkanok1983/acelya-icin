@@ -631,31 +631,88 @@
   };
   add(
     "edebiyat-elestirisi-okur-ve-toplum",
-    "Tası bırakan görünmüyor",
-    "İki olası okuma aynı tasın karşısında duruyor. Metin hangisini doğruluyor?",
+    "Tası kim bıraktı?",
+    "Soldaki cümle öyküden. Sağdaki resim bir okurun hayal ettiği sabahı gösteriyor. El çekilince saatin altında hangi iz kalacak?",
     [
-      ["Ayrıntı", "Saatin altında bir tas ve içinde su görüyoruz."],
       [
-        "Boşluk",
-        "Su bırakma eyleminin sahibi belirtilmez. Sahiplik hakkında kurduğun varsayım okura aittir.",
+        "Cümleyi oku",
+        "“Bırakılırdı” sözcüğü bir alışkanlığı anlatıyor. Bu işi yapan kişinin adını ya da meydana hangi yönden geldiğini cümlede bulabiliyor musun?",
       ],
       [
-        "Kanıt",
-        "İki farklı elin tası bırakabildiğini gör. İkisini ayırmak için metinde yeni bir iz aramak gerekir.",
+        "Eli izle",
+        "Tas saatin altına inerken duraklat. Elin hangi kenardan uzandığını görebiliyor musun? Yönü bize anlatıcı mı verdi, sahneyi gözünde canlandıran okur mu?",
+      ],
+      [
+        "Son kareye dön",
+        "El çekilip su durulunca öteki koşulun son karesini de aç. İki resimde tas aynı yerde. Peki saati asan kurumun adını nasıl biliyoruz da suyu getirenin adını bilmiyoruz?",
       ],
     ],
     (g, t) => {
-      square(g, t);
-      let x = (g.choice ? 671 : 393) + (g.choice ? -1 : 1) * 68 * g.phase(t, 0.15, 0.85),
-        y = 204;
-      g.line(x + (g.choice ? 55 : -55), y - 13, x, y, g.choice ? "#ad7665" : "#64877b", 13);
-      g.circle(x, y, 8, honey);
-      caption(g, g.choice ? "İkinci okurun varsayımı" : "İlk okurun varsayımı");
+      const c = g.ctx;
+      g.text(213, 82, "Metin", 21, sea, "center");
+      g.text(581, 82, "Okurun hayalinde", 21, sea, "center");
+      ["Eski saatin altına", "her sabah bir tas su", "bırakılırdı."].forEach((line, i) => {
+        serif(g, 213, 141 + i * 43, line, 30);
+      });
+      const read = g.phase(t, 0, 0.28);
+      g.line(142, 239, 142 + 142 * read, 239, red, 3);
+      g.text(213, 295, "Yapanın adı geçiyor mu?", 21, red, "center");
+      const dawn = c.createLinearGradient(0, 95, 0, 304);
+      dawn.addColorStop(0, "#446679");
+      dawn.addColorStop(0.72, "#d7a265");
+      dawn.addColorStop(1, "#ffe7ac");
+      c.save();
+      c.beginPath();
+      c.rect(425, 99, 310, 214);
+      c.clip();
+      g.rect(425, 99, 310, 214, dawn);
+      g.circle(670, 245 - 93 * t, 31, "#ffe4a2");
+      for (let j = 0; j < 10; j++) {
+        const x = 421 + 33 * j, y = 216 - (j * 37 % 42);
+        g.rect(x, y, 36, 315 - y, "#516067");
+        g.path([[x, y], [x + 18, y - 13], [x + 36, y]], "#304957", 2, "#304957", true);
+        for (const dx of [6, 20]) g.rect(x + dx, y + 9, 7, 12, j % 3 ? "#cfb88a" : "#304957");
+      }
+      g.rect(548, 141, 64, 132, "#7d5446");
+      g.rect(558, 184, 44, 80, "#a67a5b");
+      clock(g, 580, 150, 39, t * 0.8);
+      g.rect(425, 252, 310, 61, "#ba996f");
+      for (const x of [434, 510, 650, 726]) g.line(x, 254, x + (x - 580) * 0.27, 316, "#927754", 2);
+      g.line(425, 281, 735, 281, "#927754", 2);
+      const enter = g.phase(t, 0.17, 0.55);
+      const down = g.phase(t, 0.49, 0.64);
+      const leave = g.phase(t, 0.64, 0.86);
+      const sign = g.choice ? 1 : -1;
+      const x = 580 + sign * 214 * (1 - enter) ** 2, y = 197 + 48 * down;
+      g.rect(x - 33, 272, 66, 5, "#664e3f");
+      bowl(g, x, y);
+      if (leave < 1) {
+        c.save();
+        c.translate(x + sign * (41 + 144 * leave), y + 10 - 35 * leave);
+        c.scale(-sign, 1);
+        g.path([[-167, -50], [-51, -26], [-54, 11], [-167, 4]], ink, 2, sea, true);
+        g.path([[-56, -23], [-35, -20], [-9, -25], [3, -20], [-11, -13], [10, -8],
+          [13, -2], [9, 6], [0, 11], [-24, 11], [-57, 5]], ink, 2, "#e1ad7a", true);
+        g.line(-10, -3, 9, -1, "#9e6449", 2);
+        g.line(-13, 4, 5, 6, "#9e6449", 2);
+        c.restore();
+      }
+      const settle = g.phase(t, 0.6, 0.97);
+      if (settle > 0) {
+        const h = 5 * (1 - settle);
+        g.path(Array.from({length: 31}, (_, i) => [
+          x - 39 + i * 2.6, y + 2 + h * Math.sin(i * 0.5 + settle * 12),
+        ]), "#d5edf0", 3);
+      }
+      c.restore();
+      caption(g, t < 0.22 ? "İki okur da aynı cümleden yola çıkıyor." :
+        t < 0.84 ? (g.choice ? "Sağdan uzanan el" : "Soldan uzanan el") + " okurun eklediği bir ayrıntı." :
+          "Son karede elin hangi yönden geldiğini anlayabilir misin?");
     },
     ["Soldan gelen el", "Sağdan gelen el"],
     [
-      "El soldan geliyor. Tası kimin bıraktığına ilişkin bu olası okuma, su dolu tasın görüntüsüyle uyuşuyor.",
-      "El sağdan geliyor. Tas yine aynı yerde ve içinde su var. Bu iki gözlem, eli hangi kişinin uzattığını belirlemeye yetmiyor.",
+      "El soldan uzanıp tası saatin altına bıraktı. Bu yönü yalnızca ara karelerde gördün. Cümlede suyu getirenin kimliği açık kalıyor.",
+      "El sağdan uzanıp tası aynı yere bıraktı. İki okurun kurduğu hareketler farklı olsa da son görüntü ve öykünün cümlesi ikisiyle de uyumlu.",
     ],
   );
   add(

@@ -353,92 +353,87 @@
   define(
     book,
     "huffman-onek-agaci",
-    "En seyrek iki harf nerede buluşur?",
-    "On iki harflik iletide dört farklı harf var. Harflerin kaç kez geldiğini seç. En hafif iki dalı her adımda birbirine bağla.",
+    "Birleşen dalları bit bit say",
+    "A, B, C ve D’nin altında kaç kez kullanıldıkları yazıyor. İlk iki dalı sen seçseydin hangilerini birleştirirdin? Her birleşmede sağdaki yol uzunluklarına bak.",
     [
       [
-        "İki yaprağı birleştir",
-        "C ve D’nin ağırlıkları 2 ve 1. Birleşince üç ağırlıklı yeni bir düğüm ortaya çıkar.",
+        "İki yaprağı bağla",
+        "C iki, D bir kez kullanılmış. İki yaprağın yolları birer kenar uzarken iletiye 2 + 1 = 3 bit ekleniyor. Artık bu dalın ağırlığı B’ninkiyle aynı.",
       ],
       [
-        "Kökü büyüt",
-        "Yeni düğüm B ile birleşir. Altı ağırlıklı bu dal ve A’nın dalı son birleşimde on iki ağırlıklı kökü oluşturur.",
+        "Dalları birleştir",
+        "B ile yeni dal birleşince üç harfin yolu uzar. Sıradaki iki ağırlık 6 ve 6. A’nın yolu ilk kez hangi birleşmede uzayacak?",
       ],
       [
-        "Yolu bit olarak oku",
-        "Her ayrımda bir bit seçilir. A bir, B iki, C ve D üçer bit gerektirir. Sıklıklarla çarpınca ileti 21 bit tutar.",
+        "Bitleri say",
+        "Kökten bir harfe ulaşmak için solda 0, sağda 1 seç. D’ye giden yolu izleyip sağdaki kodu denetle. Bir harfin kaç kez geçtiği bit toplamını nasıl etkiliyor?",
       ],
     ],
     (g, t) => {
-      const p = g.choice
-          ? [
-              [118, 279],
-              [320, 279],
-              [529, 279],
-              [693, 279],
-              [219, 165],
-              [611, 165],
-              [415, 55],
-            ]
-          : [
-              [118, 279],
-              [320, 279],
-              [529, 279],
-              [693, 279],
-              [607, 201],
-              [446, 128],
-              [264, 54],
-            ],
-        labels = g.choice
-          ? ["A·3", "B·3", "C·3", "D·3", "6", "6", "12"]
-          : ["A·6", "B·3", "C·2", "D·1", "3", "6", "12"];
-      (g.choice
-        ? [
-            [0, 4],
-            [1, 4],
-            [2, 5],
-            [3, 5],
-            [4, 6],
-            [5, 6],
-          ]
-        : [
-            [2, 4],
-            [3, 4],
-            [1, 5],
-            [4, 5],
-            [0, 6],
-            [5, 6],
-          ]
-      ).forEach(([a, b], i) => {
-        const k = part(t, Math.floor(i / 2) * 0.26, 0.32 + Math.floor(i / 2) * 0.26);
-        const [x, y] = p[a],
-          [X, Y] = p[b];
-        g.line(x, y, L(x, X, k), L(y, Y, k), cols[Math.floor(i / 2)], 3);
-        if (k > 0.85) ink(g, (x + X) / 2 + 13, (y + Y) / 2, i % 2, 16, C.sun);
+      const equal = g.choice === 1;
+      const freq = equal ? [3, 3, 3, 3] : [6, 3, 2, 1];
+      const points = equal
+        ? [[53, 265], [163, 265], [291, 265], [401, 265], [108, 151], [346, 151], [227, 46]]
+        : [[54, 265], [165, 265], [286, 265], [402, 265], [344, 193], [220, 118], [119, 46]];
+      const pairs = equal ? [[0, 1], [2, 3], [4, 5]] : [[2, 3], [1, 4], [0, 5]];
+      const weights = [...freq], codes = ["", "", "", ""], leaves = [[0], [1], [2], [3]];
+      const clock = 3 * part(t, 0.01, 0.9), costs = [];
+      pairs.forEach(([left, right], j) => {
+        const id = 4 + j, u = part(clock, j, j + 1), total = weights[left] + weights[right];
+        weights.push(total);
+        leaves.push([...leaves[left], ...leaves[right]]);
+        if (u === 1) costs.push(total);
+        if (!u) return;
+        const [X, Y] = points[id];
+        [left, right].forEach((child, bit) => {
+          if (u === 1) for (const h of leaves[child]) codes[h] = bit + codes[h];
+          const [x, y] = points[child], a = L(x, X, u), b = L(y, Y, u);
+          g.line(x, y, a, b, cols[j], 3.5);
+          if (u < 1) token(g, a, b, C.white, 7);
+          if (u > 0.59) {
+            const mx = L(x, X, 0.54), my = L(y, Y, 0.54);
+            g.circle(mx, my, 14, C.night);
+            ink(g, mx, my + 7, bit, 20, C.white);
+          }
+        });
       });
-      p.forEach(([x, y], i) => {
-        if (i < 4 || t > (i - 4) * 0.26 + 0.12)
-          node(g, x, y, i < 4 ? 29 : 21, labels[i], i < 4 ? cols[i] : C.white);
+      if (clock < 2) {
+        const step = Math.floor(clock), [a, b] = pairs[step];
+        const pair = [a, b].map(h => leaves[h].map(k => "ABCD"[k]).join("") + " (" + weights[h] + ")");
+        ink(g, 220, 49, pair.join("  +  "), 25, cols[step]);
+      }
+      points.forEach(([x, y], i) => {
+        if (i < 4) {
+          node(g, x, y, 23, "ABCD"[i], C.white);
+          ink(g, x, y + 52, freq[i] + " kez", 20, C.dim);
+        } else if (clock >= i - 3) node(g, x, y, 22, weights[i], cols[i - 4]);
       });
-      note(
-        g,
-        g.choice ? "Ağırlıklar · 3 + 3 + 3 + 3" : "Ağırlıklar · 6 + 3 + 2 + 1",
-        g.choice ? "12 × 2 = 24 bit" : "6 × 1 + 3 × 2 + 3 × 3 = 21",
-      );
+      g.line(446, 22, 446, 319, C.grid, 2);
+      ink(g, 563, 52, clock === 3 ? "Kod" : "Şimdiki yol", 21, C.dim);
+      ink(g, 709, 52, "Bit sayısı", 21, C.dim);
+      codes.forEach((code, i) => {
+        const y = 109 + i * 62;
+        ink(g, 481, y, "ABCD"[i], 22);
+        ink(g, 566, y, code || "–", 24, C.ice);
+        ink(g, 703, y, freq[i] + " × " + code.length + " = " + freq[i] * code.length, 21, C.sun);
+      });
+      g.line(30, 338, 770, 338, C.grid, 2);
+      const total = costs.reduce((a, b) => a + b, 0);
+      note(g, "Birleşme  " + costs.length + " / 3", (costs.length > 1 ? costs.join(" + ") + " = " : "") + total + " bit");
     },
     {
       label: "Harflerin sıklığı",
       options: ["6, 3, 2, 1", "Her harften üç"],
       results: [
-        "En sık harf bir bitlik dalda kalır. Dalların ağırlıklı toplamı 21 bittir.",
-        "Dört eşit ağırlık ikişer bitlik dallar verir. On iki harf 24 bit tutar.",
+        "C ile D, ardından B ile bu çift, son olarak A ile kalan dal birleşir. Kod uzunlukları 1, 2, 3 ve 3 bittir. İleti 3 + 6 + 12 = 21 bit tutar.",
+        "Önce A ile B, sonra C ile D birleşir. Son adımda iki çift de köke bağlanır. Dört kod ikişer bittir ve ileti 6 + 6 + 12 = 24 bit tutar.",
       ],
       captions: [
         null,
         [
-          "Bütün yapraklar üç ağırlığında. İlk eşleşmede A ile B altı ağırlıklı bir dal olur.",
-          "C ve D de birleşince kökün iki yanında altışar ağırlıklı iki dal oluşur.",
-          "Dört yaprak da kökten iki ayrım uzaktadır. Her harf iki bit gerektirir.",
+          "İlk dört ağırlık da 3. Örnek olarak A ile B’yi seçtik. İkisi birleştiğinde hangi iki yaprağın ağırlığı en küçük kalacak?",
+          "C ile D de birleşince iki dalın ağırlığı 6 oluyor. Son birleşmede her harfin yolu birer kenar daha uzayacak.",
+          "İki ayrım yaparak her yaprağa ulaşabilirsin. Dört harfin de kodu iki bit olduğuna göre on iki harf için kaç bit gerekir?",
         ],
       ],
     },
@@ -446,44 +441,82 @@
   define(
     book,
     "ikinin-tumleyeni",
-    "Bir bit sekiz birimi hangi yöne taşır?",
-    "Dört anahtar aynı bit dizisini oluşturur. En soldaki anahtarın ağırlığını değiştir ve sayı doğrusundaki iki okumayı izle.",
+    "Aynı bitlerle iki yöne git",
+    "Üstteki dört bit yerinde kalacak. Önce sağdaki üç basamağın toplamını sayı doğrusuna taşı. Ardından soldaki 1’i iki ayrı ağırlıkla oku.",
     [
       [
-        "Bitleri aç",
-        "Her dolu anahtar bir basamak ağırlığını etkinleştirir. Sağdaki üç ağırlık iki yorumda da 4, 2 ve 1’dir.",
+        "Ortak toplam",
+        "Sağdaki 101 dizisinde 4 ve 1 katkı yapar, 2’nin üzerindeki bit kapalıdır. İki okuma da 5 noktasından başlayacak.",
       ],
       [
-        "Yönü değiştir",
-        "En soldaki bit işaretsiz okumada +8, ikinin tümleyeninde −8 taşır. Nokta iki okuma arasında on altı birim yer değiştirir.",
+        "Sağa sekiz adım",
+        "İşaretsiz değeri bulmak için 5’ten başlayıp sekiz birim sağa git. Ulaştığın noktayı aklında tut.",
       ],
       [
-        "Sonucu oku",
-        "1101 dizisi işaretsiz olarak 13, ikinin tümleyeninde −3’tür. 1000 dizisini seçerek dört bitin alt sınırını bul.",
+        "Sola sekiz adım",
+        "Bu kez yine 5’ten başla. İkinin tümleyeninde −8 katkısı seni sıfırın soluna taşıyacak. İki ok ucunun arasındaki uzaklığı ölç.",
       ],
     ],
     (g, t) => {
-      const word = g.choice ? "1000" : "1101",
-        v = parseInt(word, 2),
-        x = (n) => 318 + n * 27;
-      [...word].forEach((b, i) => {
-        tile(g, 164 + i * 120, 64, 90, 63, b, b === "1" ? cols[i] : C.tile, b === "1" ? C.night : C.dim);
-        ink(g, 209 + i * 120, 161, i === 0 ? (t < 0.5 ? "+8" : "−8") : [0, 4, 2, 1][i], 22, cols[i]);
+      const bits = g.choice ? "1000" : "1101", base = parseInt(bits.slice(1), 2);
+      const X = n => 310 + n * 28, y = 252;
+      const move = part(t, 0.02, 0.31), plus = part(t, 0.32, 0.61), minus = part(t, 0.63, 0.92);
+      [...bits].forEach((bit, i) => {
+        const x = 177 + i * 149, active = bit === "1", col = i ? C.sky : C.sun;
+        tile(g, x - 44, 19, 88, 48, bit, active ? col : C.tile, active ? C.night : C.dim);
+        if (i) {
+          const w = [0, 4, 2, 1][i];
+          ink(g, x, 101, bit + " × " + w, 22, active ? C.sky : C.dim);
+          const u = ease(part(move, 0.19 * (3 - i), 0.62 + 0.19 * (3 - i)));
+          if (u > 0 && u < 1) token(g, L(x, X(base), u), L(116, y, u), col, 7);
+        } else ink(g, x, 101, minus > 0 ? "+8  /  −8" : plus > 0 ? "+8" : "?", 23, col);
       });
-      g.line(x(-8), 253, x(15), 253, C.dim, 2);
-      for (let j = -8; j <= 15; j++) {
-        g.line(x(j), 247, x(j), 259, C.grid, 1);
-        if (j % 4 === 0 || j === 15) ink(g, x(j), 290, j, 17, C.dim);
+      g.line(X(-8), y, X(15), y, C.dim, 2);
+      for (let n = -8; n <= 15; n++) {
+        const h = n % 4 === 0 ? 11 : 6;
+        g.line(X(n), y - h, X(n), y + h, C.dim, 1.5);
+        if (h === 11 || n === 15) ink(g, X(n), y + 41, String(n).replace("-", "−"), 20, C.dim);
       }
-      token(g, x(L(v, v - 16, part(t, 0.26, 0.78))), 253, C.sun, 12);
-      note(g, "İşaretsiz · " + v, "İkinin tümleyeni · " + (v - 16));
+      if (move === 1) {
+        ink(g, X(base), 163, "Ortak toplam  " + base, 22, C.sky);
+        g.line(X(base), 177, X(base), y, C.sky, 2);
+        token(g, X(base), y, C.sky, 8);
+      }
+      for (const [sign, u, color] of [[1, plus, C.ice], [-1, minus, C.sun]]) {
+        if (!u) continue;
+        const end = X(base + 8 * sign * u), direction = sign > 0 ? "+" : "−";
+        arrow(g, X(base), 211, end, 211, color, 5);
+        dash(g, end, 218, end, y, color);
+        token(g, end, y, color, 7);
+        ink(g, X(base + 4 * sign), 191, direction + "8", 22, color);
+        if (u === 1) {
+          const text = sign > 0 ? "İşaretsiz" : "İkinin tümleyeni";
+          ink(g, X(base + sign * 8), 145, text, 21, color);
+          const val = String(base + sign * 8).replace("-", "−");
+          ink(g, X(base + sign * 8), 181, val, 25, color);
+        }
+      }
+      if (minus === 1) {
+        const left = X(base - 8), right = X(base + 8);
+        g.path([[left, 314], [left, 329], [right, 329], [right, 314]], C.dim, 2.5);
+        ink(g, X(base), 369, "16 birim", 23, C.white);
+      } else ink(g, 400, 369, move < 1 ? "Önce sağdaki üç biti topla" :
+        minus ? "İkinin tümleyeni     " + base + " − 8" : "İşaretsiz     " + base + " + 8", 22);
     },
     {
       label: "Bit dizisi",
       options: ["1101", "1000"],
       results: [
-        "1101 işaretsiz okunduğunda 13 eder. Soldaki bitin ağırlığı −8 olarak okununca değer −8 + 4 + 1 = −3 olur.",
-        "1000 işaretsiz okunduğunda 8 eder. Dört bitlik ikinin tümleyeninde yalnız soldaki bit katkı yapar ve işaret −8’e gider.",
+        "1101’in ortak toplamı 5’tir. İşaretsiz okumada 5 + 8 = 13, ikinin tümleyeninde 5 − 8 = −3 bulursun. İki sonuç arasında 16 birim var.",
+        "1000’in sağındaki üç bitin toplamı sıfırdır. İşaretsiz değer 8, ikinin tümleyenindeki değer −8 olur. −8 dört bitlik bu gösterimin alt sınırıdır.",
+      ],
+      captions: [
+        null,
+        [
+          "Sağdaki 000 dizisinin toplamı sıfır. Soldaki 1 henüz hesaba katılmadı.",
+          "İşaretsiz yorumda 0’dan sekiz birim sağa ilerle. Bu okumada katkı yapan tek basamak hangisi?",
+          "Sıfırdan sekiz birim sola git. Dört bitlik ikinin tümleyeninde bu noktanın daha soluna ulaşacak bir desen kurabilir misin?",
+        ],
       ],
     },
   );

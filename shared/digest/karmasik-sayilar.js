@@ -1,21 +1,21 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karmasik-sayilar"] = {
   slug: "karmasik-sayilar",
-  predict: "İlk çarpımdan sonra okun ucu düzlemin hangi bölgesinde olacak?",
+  predict: "2 + i ile başlayan ok ilk çarpımdan sonra nereye varır, ikinci çarpımda öteki koşuldaki okla buluşur mu?",
   transfer: {
-    prompt: "Ekranda bir oku her adımda i ile çarpıyorsun. Okun uzunluğu değişmeden başlangıç yönüne dönebilmesi için en az kaç adım gerekir?",
-    answer: "Karmaşık düzlemde i’nin uzunluğu bir, açısı 90 derecedir. Her çarpma oku saat yönünün tersine çeyrek tur döndürür. Dört adım sonra tam bir tur tamamlanır ve i’nin dördüncü kuvveti bir olur."
+    prompt: "Bir uygulama, bir oku her adımda 2i ile çarpıyor. Ok dört adımdan sonra ilk yönüne dönünce ucu da ilk noktasına gelir mi?",
+    answer: "Her adımda yön 90° değişir ve uzunluk iki katına çıkar. Dört adım sonunda (2i)⁴ = 16 olduğundan başlangıçtaki okun 16 katı uzunluğunda bir ok aynı yönü gösterir. Uç noktalar arasındaki farkı yalnız dönüş açısına bakarak göremezsin."
   },
   title: "Karmaşık Sayılar: Çarpmak Döndürmektir",
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "i ile çarpmak düzlemi 90° döndürür; her karmaşık sayıyla çarpmak bir döndürme ve bir büyütmedir. Euler formülü, birim kökler ve açıları koruyan dönüşümler bu tek fikrin üstüne kurulur.",
+    "i ve −i ile çarpılan iki ok ters yönlerde dönüyor. Her çeyrek turda bıraktıkları izleri takip et. Hangi adımlarda buluşuyorlar?",
   hook:
-    "Hangi sayının karesi −1'dir? Sayı doğrusunda yok, çünkü pozitifin de negatifin de karesi pozitiftir; ama −1 ile çarpmayı 'yarım tur dönmek' diye okursan cevap düzlemde kendiliğinden belirir. İki kez yapılınca yarım tur eden hareket çeyrek turdur: i ile çarpmak 90° dönmektir ve i·i = −1, iki çeyrek turun bir yarım tur etmesinden ibarettir.",
+    "Düzlemde iki ok aynı noktadan yola çıkıyor. Birini her adımda i ile, ötekini −i ile çarpıyorsun. Dördüncü adımda ikisi de aynı yere dönerse hangi okun hangi yönde yol aldığını nasıl anlarsın? Birinci ve ikinci adımlardaki izlere bak.",
   bigIdea:
-    "Bir karmaşık sayıyla çarpmak düzlemi döndürüp büyütmektir (uzunluklar çarpılır, açılar toplanır: <em>|zw| = |z||w|</em>, <em>arg zw = arg z + arg w</em>); Euler formülü <em>e<sup>iθ</sup> = cos θ + i sin θ</em> bu dönmenin adıdır, kökler, kuvvetler ve açıları koruyan dönüşümler de onun sonuçlarıdır.",
+    "i ile çarptığında a + bi sayısı −b + ai olur. Yatay bileşen düşeye geçer. Düşey bileşen ise işaret değiştirip yataya geçer. Bu, saat yönünün tersine bir çeyrek dönüştür. −i aynı açıyı ters yönde alır. İki adım sonunda her iki çarpan da oku karşı noktaya götürür çünkü i² = (−i)² = −1.",
   story: [
     "Karmaşık sayılar x² = −1'i çözmek için icat edilmedi; o denkleme 'çözümü yok' denip geçiliyordu. Onları matematiğe sokan, üçüncü dereceden denklemlerdi. Girolamo Cardano 1545'te <em>Ars Magna</em>'da kübik denklemin çözüm formülünü yayımladı; yöntemi Scipione del Ferro ve Niccolò Tartaglia bulmuştu ve Tartaglia, Cardano'nun ona sır tutma sözü verdiğini öne sürdü. Aynı kitapta Cardano 10'u, çarpımı 40 olan iki parçaya böldü: 5 + √−15 ve 5 − √−15. Çarpımın gerçekten 25 − (−15) = 40 ettiğini gösterdi ama bu hesaba pek değer vermedi; ilgili cümlesi İngilizce çevirilerde aşağı yukarı 'ince olduğu kadar yararsız' diye aktarılır.",
     "Asıl sıkıntı başkaydı: x³ = 15x + 4 denkleminin bir kökü 4'tür (64 = 60 + 4), oysa Cardano'nun formülü x = ∛(2 + √−121) + ∛(2 − √−121) verir. Apaçık gerçel bir kök, eksi sayıların karekökleriyle yazılıyordu. 1572'de Rafael Bombelli <em>L'Algebra</em>'da cesur bir adım attı: √−1'i sıradan bir sayı gibi kullandı ve (2 + √−1)³ = 2 + √−121 olduğunu fark etti. İki küp kök 2 + √−1 ile 2 − √−1'dir, toplamları 4. Gerçel bir cevaba, 'imkânsız' sayıların içinden geçerek varılmıştı. Bombelli'nin küpünü sayfanın Düzlemde işlemler sekmesinde de kurabilirsin: z = w = 2 + i çarpımı 3 + 4i, ardından z = 3 + 4i, w = 2 + i çarpımı 2 + 11i verir.",
@@ -24,17 +24,17 @@ window.ACELYA_DIGEST["karmasik-sayilar"] = {
   ],
   core: [
     {
-      heading: "Sayı değil, düzlemde bir ok",
+      heading: "Bir nokta ve oraya uzanan ok",
       body:
-        "Gerçel sayılar bir doğru üzerinde dizilir, karmaşık sayılar bir düzlemde. z = a + bi, yatayda a, düşeyde b birim giden noktadır; 0'dan oraya çizilen ok da aynı sayıdır. Toplama okları uç uca eklemektir: z + w, kenarları z ve w olan paralelkenarın köşegenidir. Sayfadaki 'Paralelkenar' hazır deneyinde 2 + i ile 1 + 2i'nin toplamı 3 + 3i'dir. Okun boyu <strong>modül</strong> |z| = √(a² + b²), pozitif gerçel eksenle yaptığı açı <strong>argümandır</strong>. Açı her 360°'de bir tekrar ettiği için tek bir değer seçmek gerekir: sayfa <strong>esas değeri</strong> kullanır, −180° < arg ≤ 180°. Buna göre arg(−1) = 180°'dir, −180° değil. Modül ile argüman birlikte <strong>kutupsal biçimi</strong> verir.",
+        "2 + i sayısına ulaşmak için başlangıç noktasından iki birim sağa, bir birim yukarı git. Orijinden bu noktaya çizdiğin okun uzunluğu Pisagor bağıntısıyla √(2² + 1²) = √5 çıkar. Bu uzunluğa <strong>modül</strong> denir. Düşey bileşenin işaretini değiştirirsen 2 − i noktasına geçersin. Gerçel eksendeki bu yansıma, sayının eşleniğini verir.",
       formula: "z = a + bi = r(cos φ + i sin φ),  r = |z| = √(a² + b²),  φ = arg z",
       formulaNote:
         "Varsayılan z = 2 + i için r = √5 ≈ 2.2361 ve φ ≈ 26.57°. Re, Im, |z| ve arg kutularından hangisini değiştirirsen ötekiler ona göre güncellenir.",
     },
     {
-      heading: "Çarpma: döndür ve büyüt",
+      heading: "Çarpan yönü ve boyu nasıl belirler?",
       body:
-        "(a + bi)(c + di) = (ac − bd) + (ad + bc)i kuralı ilk bakışta bir ezberdir. Kutupsal biçimde yazınca anlam kazanır: kosinüs ve sinüsün toplam formülleri tam bu çarpımın gerçel ve sanal kısmıdır. Sonuç, boyları çarpılmış ve açıları toplanmış bir oktur. Yani w ile çarpmak, düzlemin her noktasını 0 çevresinde arg w kadar döndürüp |w| kat büyütmektir. Geometride bunun adı benzerliktir: 0–1–w üçgeni ile 0–z–zw üçgeni benzerdir ve sayfa çarpımı bu üçgenden iletki ile cetvelle kurar. i'nin modülü 1, argümanı 90°'dir; i ile çarpmak yalnızca çeyrek tur döndürür. Bölme ters harekettir: geri döndür, küçült. <strong>Eşlenik</strong> <span class=ov>z</span> = a − bi gerçel eksene göre yansımadır ve z ≠ 0 iken z·<span class=ov>z</span> = |z|² her zaman pozitif bir gerçel sayıdır. Logaritma alınca çarpma toplamaya döner: sayfanın alttaki iki cetvelinde açılar ve log uzunluklar ok gibi uç uca eklenir.",
+        "Sıfırdan farklı iki karmaşık sayıyı çarptığında modülleri çarpar, yön açılarını toplarsın. Tam turlar aynı yönü gösterir. Çarpan i olursa modül 1, açı 90° olur. 2i ile çarpmada dönüş aynı kalır, okun boyu iki katına çıkar. i/2 ile çarparsan yarıya iner. Sıfırla çarpma ise bütün noktaları orijine taşır. Orijinde bir yön açısı tanımlayamazsın.",
       formula: "zw = r₁r₂[cos(φ₁ + φ₂) + i sin(φ₁ + φ₂)],  |zw| = |z||w|,  arg zw = arg z + arg w (mod 360°)",
       formulaNote:
         "Toplam esas aralıktan taşarsa 360° eklenir ya da çıkarılır. Matris dilinde a + bi ile çarpmak [a −b; b a] matrisidir: bir döndürme çarpı bir ölçekleme.",
@@ -66,7 +66,7 @@ window.ACELYA_DIGEST["karmasik-sayilar"] = {
   ],
   lab: {
     intro:
-      "Üç sekme var. <strong>Düzlemde işlemler</strong>: z ile w'yi sürükle, kaydırıcılarla taşı ya da Re, Im, |·| ve arg kutularına yaz; İşlem menüsünden toplama, çıkarma, çarpma, bölme ya da eşlenik seç. Tablonun 'Ölçülen (çizim)' sütunu cebirden değil çizimden gelir: çarpmada 0–1–w üçgeninin açısı iletkiyle, |0w|/|01| oranı cetvelle ölçülür ve z bu açıyla döndürülüp bu oranla büyütülür. Bu kurulum kesindir; 'Fark' sütunu yalnızca kayan nokta yuvarlamasını (10⁻¹⁶ düzeyi) gösterir. <strong>Euler formülü ve kökler</strong> sekmesinin Konu menüsünde üç deney var: Euler serisi, De Moivre kuvvetleri ve n'inci kökler. <strong>Düzlemi eğen fonksiyonlar</strong> sekmesinde z², 1/z, eᶻ, Joukowski ve Möbius dönüşümlerinden birini seç: merkezi z₀, kenarı h olan küçük karenin görüntüsü ölçülür ve f′(z₀)'ın öngördüğü büyütme, dönme ve açıyla karşılaştırılır. Her sekmenin Sıfırla düğmesi (ya da R tuşu) varsayılana döndürür.",
+      "<strong>Düzlemde işlemler</strong> bölümünde çarpmayı seç. z = 2 + i iken w’yi önce i, sonra −i yap. İki sonucun karşılıklı iki noktaya düştüğünü denetle. Ardından w = 2i ile yalnız uzunluğu değiştir. <strong>Euler formülü ve kökler</strong> bölümünde aynı dönüşleri açıyla kurabilirsin. <strong>Düzlemi eğen fonksiyonlar</strong> bölümünde küçük bir karenin dönüşünü inceleyerek şeklin hangi koşullarda korunduğunu sınayabilirsin.",
     experiments: [
       {
         title: "1 + i ile çarpmak: 45° döndür, √2 kat büyüt",

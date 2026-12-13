@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kolları tam eşit olmayan terazide kefeleri değiştirmek tek bir tartımdaki yanlılığı nasıl açığa çıkarır?">
+  <meta name="description" content="Kolları eşit olmayan bir terazide aynı taşı iki kefede sırayla tart. İki farklı ölçümden taşın gerçek kütlesini nasıl bulursun?">
   <title>Terazide Kefeleri Değiştirmek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,28 +16,28 @@
 </head>
 <body class="app-page" data-page="terazi-kollarini-degistirme">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Terazide Kefeleri Değiştirmek</h1><p>Kolları tam eşit olmayan terazide kefeleri değiştirmek tek bir tartımdaki yanlılığı nasıl açığa çıkarır?</p></header>
+    <header class="lesson-intro"><h1>Terazide Kefeleri Değiştirmek</h1><p>Terazinin desteğini değiştir. Aynı taşı iki kefede sırayla dengelediğinde gereken kütleler nasıl değişiyor?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="balance">
-      <h2 id="inceleme-baslik">Denge momenti nasıl okunur?</h2>
-      <p>Eğitim düzeneğindeki nesnenin kütlesi 100 g. Terazinin iki kolu arasındaki oranı değiştirebiliyorsun. Nesneyi bir kefeye koyup diğer kefeyi bilinen kütlelerle dengele. Sonra nesneyi öbür tarafa al ve dengeyi yeniden kur.</p>
+      <h2 id="inceleme-baslik">Destek kayınca ne değişir?</h2>
+      <p>Her ayarda teraziyi boşken dengelediğimizi varsay. Üstte taş sol kefede, altta sağ kefede. Desteği kaydırdığında her iki konumda da taşı dengeleyen kütleyi oku.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
-          <label for="ayar">Kol uzunluğu oranı</label>
+          <label for="ayar">Sol kol uzunluğu / sağ kol uzunluğu</label>
           <output for="ayar" data-setting>1</output>
-          <input id="ayar" type="range" min="0" max="4" step="1" value="2">
+          <input id="ayar" type="range" min="0" max="5" step="1" value="2">
           <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
         </div>
         <div class="lesson-output">
           <p><strong>Yer değiştirerek bulunan kütle</strong><output class="olcum-readout" for="ayar" data-result>100 g</output></p>
           <p data-comparison></p>
 
-          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Dengeleyen kütle (g) · Nesnenin konumu. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Daire aynı taşı, dikdörtgen onu dengeleyen kütleyi gösterir. Aynı ayarda iki tartımın destek noktası ortaktır.</figcaption></figure>
           <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Nesnenin konumu</th><th scope="col">Dengeleyen kütle (g)</th></tr></thead><tbody></tbody></table></details>
         </div>
       </div>
-      <script type="application/json">{"model": "balance", "values": [0.8, 0.9, 1.0, 1.1, 1.25], "unit": "", "resultUnit": "g", "initial": 2, "yunit": "g", "referenceLabel": "Başlangıç ayarında 1"}</script>
+      <script type="application/json">{"model": "balance", "values": [0.8, 0.9, 1.0, 1.1, 1.2, 1.25], "unit": "", "resultUnit": "g", "initial": 2, "yunit": "g", "referenceLabel": "Başlangıç ayarında 1"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Denge torklarının eşitliğinden ilk dengeleyen kütle mk, ters yöndeki ise m/k çıkar. İkisini çarptığında kol oranı sadeleşir. Pozitif karekök, nesnenin kütlesini verir. Tek tartımı bu iki yönlü sonuçla karşılaştır.</p><p>Kol oranının iki tartım boyunca değişmediği, boş terazinin dengelendiği ve sürtünmenin ihmal edildiği varsayılır. Kefede yer değiştiren ek ağırlık veya sıfır kayması aynı çarpımsal simetriye uymayabilir.</p></section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Oranı 1,2’ye getirerek animasyondaki eşit olmayan kolları yeniden kur. Üstteki değeri alttakiyle çarptığında aynı kol oranı paydan ve paydadan sadeleşir. Sonucun her ayarda 100 gram kalmasını sağlayan bu ilişkidir.</p></section>
   </main>
 </body>
 </html>

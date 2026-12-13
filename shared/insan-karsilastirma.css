@@ -11,3 +11,9 @@
 .insan-alan summary, .insan-lab > details > summary { min-height:44px; cursor:pointer; padding:.45rem 0; }
 .insan-lab button { min-height:44px; }
 .insan-lab :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.motif-beats { display:grid; grid-template-columns:repeat(4,1fr); margin:.6rem 0; gap:4px; }
+.motif-beats span { text-align:center; font-weight:650; border:2px solid transparent; border-radius:6px; padding:.3rem 0; }
+.motif-beats span:nth-child(2), .motif-beats span:nth-child(3) { border-color:var(--border-hover); }
+.motif-beats span[aria-current] { color:#102631; background:#ffcb7a; text-decoration:underline; }
+.motif-beats ~ [role=status]:empty { display:none; }
+.motif-beats ~ button { margin:.15rem 0; }

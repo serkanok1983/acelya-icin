@@ -754,46 +754,80 @@
   );
   add(
     "molekul",
-    "Bağın iki ucunda titreşim",
-    "İki çekirdeğin denge uzaklığının çevresinde nasıl salındığını, enerji kuyusunda eşzamanlı olarak izle.",
+    "Kuvvet ne zaman yön değiştirir?",
+    "Üstteki oklar çekirdeklere etki eden kuvvetin yönünü gösteriyor. Alttaki sarı nokta aynı anda bağın potansiyel enerjisini izliyor. İki koşulda da bir tam salınımı göreceksin. Dengeyi fark etmen için görüntüyü her geçişte kısa süre durduruyoruz.",
     [
       [
-        "Dengeyi bul",
-        "Enerji kuyusunun en alçak noktası iki çekirdek arasındaki denge uzaklığıdır. Yatay eksen bağ uzunluğudur.",
+        "Uzaklığı izle",
+        "İki çekirdek en uzak konumda. Oklar içeriye bakıyor. Aralık daralırken sarı noktanın altındaki kısa çizginin eğimi nasıl değişiyor?",
       ],
       [
-        "Sıkıştır ve ger",
-        "Kısa tarafta enerji hızla yükselir. Çekirdekler uzaklaştığında kuyunun diğer yamacı daha yumuşak yükselir.",
+        "Dengeyi geç",
+        "Sarı nokta en alttayken çizgi yataylaşıyor, kuvvet sıfıra iniyor. Çekirdekler hızları olduğu için yaklaşmayı sürdürüyor. Dışa bakan oklar belirdiği hâlde bir süre daha yaklaşmaları seni şaşırttı mı?",
       ],
       [
-        "Dönüşü izle",
-        "Üstteki iki atomun ayrılığı ile alttaki işaretin yatay konumu aynı anda değişir. Gösterim potansiyel biçimini örnekler.",
+        "Dönüşü bul",
+        "Çekirdekler en yakın konumdan geri dönüp dengeyi bir kez daha geçiyor. Sarı nokta kesikli yatay çizgiye ulaştığında hareket bir an duruyor. İki uçta da potansiyel enerji aynı.",
       ],
     ],
     (p, t) => {
-      const q = 0.72 + (p.choice ? 0.075 : 0.23) * Math.cos(tau * t),
-        pot = (x) => 288 - 54 * (1 - Math.exp(-3.2 * (x - 0.72))) ** 2,
-        xx = (x) => 150 + 350 * x;
-      p.trace((x) => [xx(x), pot(x)], 0.39, 1.55, sky, 4);
-      p.dot(xx(q), pot(q), 9, sun);
-      p.line(400 - 90 * q, 99, 400 + 90 * q, 99, faint, 8);
-      p.dot(400 - 90 * q, 99, 23, sea);
-      p.dot(400 + 90 * q, 99, 23, red);
-      p.text(400, 348, "Çekirdekler arası uzaklık →", 20);
+      // Morse yörüngesi. u = a(r − rₑ), e² kuyu tabanından ölçülen enerji payı.
+      // İki büyüklükte de bir dönem gösterilir. Denge geçişlerinde kısa süre bekle.
+      const e = p.choice ? 0.2 : 0.5;
+      const cross = Math.acos(-e) / tau;
+      const half = Math.min(t, 1 - t);
+      const f = half < 0.27 ? cross * half / 0.27 :
+        cross + (0.5 - cross) * phase(half, 0.33, 0.5);
+      const u = Math.log((1 + e * Math.cos(tau * f)) / (1 - e * e));
+      const x = q => 292 + 340 * q;
+      const y = q => 306 - 218 * (1 - Math.exp(-q)) ** 2;
+      const r = 105 * (1 + u / (1.942 * 0.74144));
+      const atRestLength = Math.abs(u) < 1e-8;
+      const col = atRestLength ? sun : u > 0 ? sea : red;
+      p.text(400, 30, atRestLength ? "Dengeden geçiş  ·  kuvvet sıfır" :
+        u > 0 ? "Çekim  ·  kuvvet içeri doğru" : "İtme  ·  kuvvet dışarı doğru", 24, col);
+      p.line(400 - r, 100, 400 + r, 100, dim, 3);
+      for (const sign of [-1, 1]) {
+        const cx = 400 + sign * r;
+        p.dot(400 + sign * 105, 100, 26, null, "#638899", 1.8);
+        p.glow(cx, 100, 28, sky);
+        p.dot(cx, 100, 21, "#337e9b", white, 2);
+        p.dot(cx - 6, 94, 6, "#b2e6f0");
+        if (!atRestLength) {
+          const dir = u > 0 ? -sign : sign;
+          p.arrow(cx + 30 * dir, 100, cx + 75 * dir, 100, col, 5, 14);
+        }
+      }
+      const left = -Math.log(1 + e), right = -Math.log(1 - e);
+      p.text(55, 152, "Potansiyel enerji", 20, white, "left");
+      p.arrow(56, 337, 56, 177, faint, 2);
+      p.arrow(56, 337, 750, 337, faint, 2);
+      p.dash(x(0), 180, x(0), 341, faint);
+      p.trace(q => [x(q), y(q)], -0.59, 1.29, dim, 5);
+      p.trace(q => [x(q), y(q)], left, 0, red, 5);
+      p.trace(q => [x(q), y(q)], 0, right, sea, 5);
+      p.dash(x(left), y(left), x(right), y(right), white);
+      for (const q of [left, right]) p.dot(x(q), y(q), 5, deep, white, 2);
+      const slope = -436 * (1 - Math.exp(-u)) * Math.exp(-u) / 340;
+      p.line(x(u) - 38, y(u) - 38 * slope, x(u) + 38, y(u) + 38 * slope, white, 3);
+      p.glow(x(u), y(u), 12, sun);
+      p.dot(x(0), 337, 5, sun);
+      p.text(x(0), 368, "Denge", 21, sun);
+      p.text(742, 368, "Çekirdekler arası uzaklık", 20, white, "right");
     },
     {
       label: "Modeldeki bağ titreşimi",
       options: ["Geniş salınım", "Dar salınım"],
       results: [
-        "Çekirdekler denge uzaklığının iki yanında geniş bir aralığı tarar. Özellikle kısa uzaklıkta potansiyel hızla yükselir.",
-        "Aynı potansiyel çukurundaki küçük genlik, çekirdek uzaklıklarını denge değerinin yakınında tutar.",
+        "Kuvvet eğrinin dibinde yön değiştiriyor. Çekirdekler burada birbirine en hızlı yaklaşıyor veya birbirinden en hızlı uzaklaşıyor. Dönüşler kesikli çizginin iki ucunda.",
+        "Dar salınımda da kuvvet aynı uzaklıkta yön değiştiriyor. Dönüş noktaları birbirine daha yakın ve potansiyel enerjideki değişim daha küçük.",
       ],
       captions: [
         null,
         [
-          "Sarı işaret potansiyel çukurunun dibine yakın bir konumdan başlar.",
-          "Çekirdek aralığı küçük miktarda değişirken işaret çukurun yalnızca dar bir bölümünü tarar.",
-          "Aynı potansiyel çukurundaki küçük genlik, çekirdek uzaklıklarını denge değerinin yakınında tutar.",
+          "Bu kez beyaz halkalarla işaretli iki dönüş noktası birbirine daha yakın. Sarı nokta çukurun hangi bölümünden yola çıkıyor?",
+          "Küçük bir salınımda da kuvvet tam aynı noktada sıfıra iniyor. Dışarı bakan okları gördüğünde sarı noktanın ne kadar sola gittiğine bak.",
+          "Kesikli çizginin uçları dengeye yaklaştı. İki salınım da bir çevrimi aynı ekran süresinde gösteriyor. Gerçek periyotları laboratuvarda ölçebilirsin.",
         ],
       ],
     },

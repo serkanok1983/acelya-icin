@@ -52,23 +52,75 @@
       "Eksik kanıtı gör",
       "Benzer teslim listesi öneriyi destekleyebilir. Yırtık yerde görünür harf sayısı yine sıfırdır.",
     ],
-    [
-      "kisaltmalarin-acilimi",
-      "İki harften para birimine",
-      "bag",
-      "Kayıt 7",
-      "Hasan|12 kr.",
-      "Komşu hesap",
-      "Ödenen kuruş|Hasan 12 kr.|Elif 8 kuruş",
-      "kr.",
-      "kuruş",
-      "İşareti kopyala",
-      "Kayıtta miktarın yanında iki harf ve bir nokta duruyor.",
-      "Komşu sütunu getir",
-      "İkinci belgenin başlığı ve Elif satırındaki açık yazım aynı para birimine işaret eder.",
-      "Açılımı gerekçelendir",
-      "Tutar, sütun başlığı ve komşu yazım birlikte düşünüldüğünde kuruş okumasının dayanağı görülebilir.",
-    ],
+    {
+      slug: "kisaltmalarin-acilimi",
+      title: "“kr.” hangi satırda çözülüyor?",
+      lead: "Hasan’ın satırını olduğu gibi bırak. Aynı sütunda Elif’e ne yazıldığını görmek için okuma çerçevesini izle.",
+      steps: [
+        { title: "İşareti bul", text: "Hasan’ın adından sonra 12 ve yanında “kr.” yazıyor. İki harfin sonundaki noktayı da kopyala. Nerede birim adı görmeyi bekliyorsun?" },
+        { title: "Satırı değiştir", text: "Çerçeve aynı sütunda aşağı iniyor. Elif’in satırında 8’in sağındaki sözcüğü oku. Sütun başlığında da bu sözcüğü bulabiliyor musun?" },
+        { title: "Açılımı sına", text: "Elif’in satırında 8’in yanına “kuruş” yazılmış. Başlık da bu okumayı destekliyor. Notuna açılımı eklerken Hasan’ın satırındaki özgün biçimi koru." },
+      ],
+      choices: {
+        label: "Komşu hesap",
+        options: ["Birim açık yazılmış", "Yalnız kısaltma"],
+        results: [
+          "Elif’in satırında “kuruş” sözcüğü Hasan’ın “kr.” işaretiyle aynı yerde duruyor. “Ödenen kuruş” başlığıyla birlikte bu, açılım için iki dayanak sağlıyor.",
+          "Her iki tutarın yanında da “kr.” yazıyor. Hangi işaretin tekrarlandığını görebiliyoruz. Birimin tam adı için başka bir kayıt gerekiyor.",
+        ],
+        captions: [null, [
+          null,
+          "Elif’in tutarı Hasan’ınkinden farklı. Peki 8’in sağında birimin tam adını okuyabiliyor musun? Başlıkta bu eksikliği giderecek bir sözcük ara.",
+          "“kr.” iki satırda da aynı görevi üstleniyor. Defterin bir sonraki sayfasına geçebilseydin hangi başlığı ya da toplam satırını arardın?",
+        ]],
+      },
+      draw(g, t) {
+        const full = !g.choice;
+        const { gold, paper, teal } = g.colors;
+        const read = g.phase(t, 0, 0.31);
+        const slide = g.phase(t, 0.32, 0.60);
+        const mark = g.phase(t, 0.58, 0.75);
+        const connect = g.phase(t, 0.73, 0.94);
+        const center = (x, y, s, size, color) => g.text(x, y, s, size, color, "center");
+        g.rect(33, 45, 416, 271, "#856f56");
+        g.rect(27, 38, 416, 271, sheet);
+        g.rect(37, 48, 396, 251, null, "#ac8f63");
+        for (let i = 0; i < 3; i++) g.line(51, 121 + i * 71, 418, 121 + i * 71, olive, 1.5);
+        g.line(190, 73, 190, 279, wine, 1.5);
+        g.line(196, 73, 196, 279, wine, 1);
+        center(115, 98, "Kayıt 7", 21, wine);
+        center(309, 98, full ? "Ödenen kuruş" : "Ödenen", 23, wine);
+        const frameTop = 129 + slide * 71;
+        g.rect(279, frameTop, 133, 54, "#fff4d5");
+        for (const [x, side] of [[279, 1], [412, -1]]) {
+          const end = x + side * (slide > 0 && slide < 1 ? 9 : 67);
+          g.path([[end, frameTop], [x, frameTop], [x, frameTop + 54], [end, frameTop + 54]], blue, 3);
+        }
+        for (const i of [0, 1]) {
+          const y = 166 + 71 * i;
+          g.text(63, y, i ? "Elif" : "Hasan", 26, ink);
+          g.text(256, y, i ? "8" : "12", 26, ink, "right");
+          center(345, y, i && full ? "kuruş" : "kr.", 28, blue);
+        }
+        g.line(313, 176, 313 + 64 * read, 176, wine, 3);
+        if (mark) g.line(289, 247, 289 + 113 * mark, 247, wine, 3);
+        const y = 156 + 71 * slide;
+        for (const sign of [-1, 1]) g.line(413, y + sign * 26, 535, 164 + sign * 74, "#96b5b6", 1.8);
+        g.circle(624, 164, 111, "#19323b", gold, 3);
+        g.circle(624, 164, 102, "#142731", "#79989b", 1);
+        center(624, 124, slide < 0.5 ? "Hasan" : "Elif", 23, teal);
+        center(624, 196, slide >= 0.5 && full ? "kuruş" : "kr.", 57, paper);
+        g.line(562, 214, 562 + 124 * (slide < 0.5 ? read : mark), 214, gold, 3);
+        if (connect) {
+          const x = 417, end = 242 - 137 * connect;
+          g.line(x, 242, x, end, wine, 3);
+          g.circle(x, end, 5, wine);
+          if (full) g.line(395, 106, 395 - 71 * connect, 106, wine, 3);
+        }
+        center(400, 365, t < 0.32 ? "Hangi harfleri görüyorsun?" : t < 0.76 ? "Aynı sütunda bir satır aşağı in." :
+          full ? "İki dayanak  ·  Elif’in satırı ve başlık" : "İki kısaltma  ·  Açık yazım yok", 24, paper);
+      },
+    },
     [
       "yazar-duzeltmeleri-ve-taslaklar",
       "Çizginin altındaki fiil",
@@ -205,23 +257,79 @@
       "Çıkarımın sınırını gör",
       "Dört kişiye iki tencere kaydedilmiştir. Bu satırlar tencerelerin kim tarafından kullanıldığını göstermez.",
     ],
-    [
-      "dilekce-ve-imza-listesi",
-      "İmzalar nerede toplandı?",
-      "imzalar",
-      "Dilekçe",
-      "Meydan aydınlatılsın.|12 imza|80 hane",
-      "Toplama notu",
-      "Salı sabahı|Çarşı|İmza masası",
-      "12 imza",
-      "Çarşı",
-      "İşaretleri say",
-      "Dilekçede on iki imza bulunuyor. Sayfanın birimi imzadır.",
-      "Masanın yerini gör",
-      "Salı sabahı çarşıya uğrayanlar imza masasıyla karşılaşabilmiş.",
-      "Temsili tart",
-      "Seksen hane ile on iki imzanın birimleri farklıdır. Görüşünü bildirmeyenlerin ne düşündüğü açık kalır.",
-    ],
+    {
+      slug: "dilekce-ve-imza-listesi",
+      title: "Bir eve iki imza düşerse",
+      lead: "Dilekçede on iki imza var. İmzacıların hangi evde oturduğunu göstermek için iki örnek liste kurduk. Bu eşleştirmeler asıl belgede yok. Her ev bir haneyi gösteriyor.",
+      steps: [
+        { title: "İmzayı izle", text: "İlk iki imza aynı eve gidiyor. İkinci imza eklendiğinde hangi sayı artıyor, hangisi yerinde kalıyor?" },
+        { title: "Masayı bul", text: "Salı sabahı yalnız çarşıda bir masa kurulmuş. İmza vermek isteyen ama o saatte işe giden biri bu listede nasıl görünebilir?" },
+        { title: "Haneleri say", text: "İşaretlenen evleri say. Bu örnek listede iki evden ikişer imza geliyor. Her imzayı ayrı bir hane saysaydın kaç hane fazla bulurdun?" },
+      ],
+      choices: {
+        label: "İmza masasının erişimi",
+        options: ["Hafta içi çarşı", "Hafta sonu iki meydan"],
+        results: [
+          "Örnek listede 12 imza 10 haneye dağılıyor. Salı sabahı çarşıya gelemeyenlerin ne düşündüğünü bu listeyle belirleyemeyiz.",
+          "İki meydanda toplanan 12 imza bu örnekte 11 haneden geliyor. Farkın yerden mi, günden mi, katılan kişilerden mi kaynaklandığını ayıramayız.",
+        ],
+        captions: [null, [
+          null,
+          "İlk altı imza cumartesi birinci meydanda, kalanlar pazar ikinci meydanda toplanıyor. İki yerde masa kurmak kimlerin katılımını kolaylaştırabilir?",
+          "İki imza tek bir eve gitti. Diğerleri ayrı evlere ulaşıyor. On bir evden birer kişinin bile imza vermesi, evdeki herkesin aynı fikirde olduğunu gösterir mi?",
+        ]],
+      },
+      draw(g, t) {
+        const { gold, paper, teal } = g.colors;
+        const homes = g.choice ? [0, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11] : [0, 0, 1, 2, 2, 3, 4, 6, 7, 8, 9, 10];
+        const clock = Math.min(12, t * 12.5);
+        const done = Math.floor(clock);
+        const marked = homes.slice(0, done);
+        const address = i => [433 + (i % 4) * 92, 109 + Math.floor(i / 4) * 82];
+        const origin = i => [96 + 126 * (i % 2), 85 + 41 * Math.floor(i / 2)];
+        const venue = g.choice ? (done < 6 ? "Cumartesi · 1. meydan" : "Pazar · 2. meydan") : "Salı sabahı · Çarşı";
+        g.text(159, 37, venue, 21, gold, "center");
+        g.text(570, 37, "Örnek hane eşleşmeleri", 21, teal, "center");
+        g.rect(31, 56, 268, 264, "#846d53");
+        g.rect(26, 51, 268, 264, sheet);
+        for (let i = 0; i < 12; i++) {
+          const [x, y] = origin(i);
+          g.line(x - 46, y + 7, x + 44, y + 7, olive, 1);
+          if (i >= done) continue;
+          const sign = Array.from({ length: 33 }, (_, n) => [
+            x - 36 + 2.2 * n + 8 * Math.sin(n * 0.63 + i),
+            y + 4 - n / 4 - 12 * Math.sin(n * (0.37 + i / 50)) * (1 - n / 34),
+          ]);
+          g.path(sign, blue, 2.5);
+        }
+        for (let i = 0; i < 12; i++) {
+          const [x, y] = address(i);
+          const n = marked.filter(h => h === i).length;
+          const col = n > 1 ? gold : n ? teal : "#476272";
+          g.path([[x - 31, y - 11], [x, y - 36], [x + 31, y - 11], [x + 31, y + 24], [x - 31, y + 24]],
+            col, 2, n ? col : "#162731", true);
+          g.line(x - 28, y - 10, x + 28, y - 10, "#213644", 2);
+          for (let j = 0; j < n; j++) {
+            const cx = x + (n === 1 ? 0 : j * 24 - 12);
+            g.circle(cx, y + 1, 5, ink);
+            g.line(cx, y + 11, cx, y + 16, ink, 10);
+          }
+        }
+        if (done < 12) {
+          const [x, y] = origin(done);
+          const [u, v] = address(homes[done]);
+          const color = marked.includes(homes[done]) ? gold : teal;
+          const point = p => [x + (u - x) * p, y + (v - y) * p - 40 * Math.sin(p * Math.PI)];
+          const p = clock - done;
+          g.rect(x - 51, y - 24, 102, 35, null, wine, 2);
+          g.path(Array.from({ length: 26 }, (_, j) => point(j * p / 25)), "#17384a", 6);
+          g.path(Array.from({ length: 26 }, (_, j) => point(j * p / 25)), color, 3);
+          g.circle(...point(p), 8, color, "#17384a", 2.5);
+        }
+        g.text(159, 365, done + " imza", 28, paper, "center");
+        g.text(570, 365, new Set(marked).size + " farklı hane", 28, paper, "center");
+      },
+    },
     [
       "posta-damgasi-ve-mektup-tarihi",
       "Bir mektubun üç tarihi",
@@ -324,23 +432,89 @@
       "İki zamanı ayır",
       "Onarım kullanıma dair izdir. Fişteki yıl tasın yapım yılını vermez.",
     ],
-    [
-      "tarihi-adres-ve-sokak-adi",
-      "Sokak adı değişince",
-      "harita",
-      "Eski adres",
-      "Çam Mahallesi|Değirmen Sokağı 6|Kemer Han yanı",
-      "Karar",
-      "Çam Mahallesi|Pınar Sokağı|Yeni sokak adı",
-      "Değirmen",
-      "Pınar",
-      "Sabit işareti bul",
-      "Adresin mahalle ve han bilgisi aynı yeri aramada iki dayanak sunar.",
-      "Sokak levhasını değiştir",
-      "Adlandırma kararında Değirmen Sokağı bundan böyle Pınar adını alır.",
-      "Kapıyı denetle",
-      "Sokak adını eşlemek mümkündür. Kapı numaralarının ayrıca değişip değişmediği planla kontrol edilir.",
-    ],
+    {
+      slug: "tarihi-adres-ve-sokak-adi",
+      title: "İki harita, bir han",
+      lead: "Eski defterde adres “Çam Mahallesi, Değirmen Sokağı 6, Kemer Han yanı”. Bu iki örnek planda önce hanın avlusunu bul. Yeni planı eskisinin üzerine kaydırdığında sokaklar da çakışıyor mu?",
+      steps: [
+        { title: "Eski iz", text: "Kırmızı çizgi eski Değirmen Sokağı’nı gösteriyor. Sokak, avlulu hanın önünden geçiyor. Eski kayıttaki kapı numarasını aklında tut." },
+        { title: "Planları hizala", text: "İki avlunun köşeleri ve kavşaklar üst üste gelince kesik çizginin izlediği yolu kontrol et. Hanın önünden geçen eski çizgiyle nerede buluşuyor?" },
+        { title: "Kapıyı ara", text: "İki çizgi boyunca aynı köşeleri dönüyorsun. Belediye kararında da eski ve yeni adlar birlikte geçiyor. Kapı numarası hakkında hangi kayıt hâlâ eksik?" },
+      ],
+      choices: {
+        label: "Belediye kararı",
+        options: ["Sokak yeniden adlandırılmış", "Ayrı bir sokak açılmış"],
+        results: [
+          "Pınar Sokağı eski güzergâhı izliyor. Karar, Değirmen adının Pınar olarak değiştiğini doğruluyor. 6 numaralı kapının yeni numarası için ayrıca kayıt gerekir.",
+          "Pınar Sokağı hanın arkasından geçiyor. Yeni yolun açılması, Değirmen Sokağı’ndaki 6 numarayı bu yeni yola taşımak için gerekçe sağlamıyor.",
+        ],
+        captions: [null, [
+          null,
+          "İki avlu ve kavşaklar çakışana kadar bekle. Yeni Pınar Sokağı hanın hangi tarafından geçiyor? Eski yolun çizgisi hâlâ seçiliyor mu?",
+          "Karar, ayrı bir yolun açıldığını bildiriyor. Yalnız mahalle ve kapı numarasına bakarak dükkânı yeni yola yerleştirseydin haritada ne kadar uzağa düşerdin?",
+        ]],
+      },
+      draw(g, t) {
+        const { gold, paper, teal } = g.colors;
+        const move = g.phase(t, 0.23, 0.73);
+        const slide = 1 - move * move * (3 - 2 * move);
+        const dx = slide * 58, dy = slide * 38;
+        const path = [[61, 209], [161, 209], [200, 245], [519, 245], [555, 211], [670, 211]];
+        const current = g.choice ? [[61, 118], [161, 118], [200, 84], [519, 84], [555, 118], [670, 118]] : path;
+        const canvas = g.ctx;
+        g.line(38, 31, 85, 31, "#e78974", 6);
+        g.text(99, 39, "Değirmen Sokağı", 23, paper);
+        for (let i = 0; i < 3; i++) g.line(436 + i * 18, 31, 445 + i * 18, 31, teal, 5);
+        g.text(501, 39, "Pınar Sokağı", 23, paper);
+        g.rect(26, 59, 681, 235, "#ecd9b2", "#b29a6e");
+        for (const x of [54, 236, 454, 605]) {
+          for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 2; j++) {
+              g.rect(x + 48 * j, 132 + i * 16, 43, 12, i % 2 ? "#ba9a72" : "#d4b485");
+            }
+          }
+        }
+        for (const x of [161, 555]) g.line(x, 63, x, 290, "#fff6d8", 16);
+        g.rect(343, 107, 97, 94, "#97684a", "#795334", 2);
+        g.rect(362, 125, 59, 57, "#f3dda7", "#795334", 2);
+        g.rect(385, 179, 13, 22, "#f3dda7");
+        g.text(392, 228, "Kemer Han", 20, ink, "center");
+        const trace = (points, fraction, col, width) => {
+          const x = points[0][0] + (points.at(-1)[0] - points[0][0]) * fraction;
+          const k = Math.max(1, points.findIndex(p => p[0] >= x));
+          const [a, b] = points[k - 1], [u, v] = points[k];
+          const y = b + (v - b) * (x - a) / (u - a);
+          g.path([...points.slice(0, k), [x, y]], col, width);
+          return [x, y];
+        };
+        g.path(path, "#fff6d8", 16);
+        const tip = trace(path, g.phase(t, 0, 0.29), wine, 12);
+        g.circle(...tip, 7, wine, "#fff6d8");
+        if (t > 0.21) {
+          canvas.save();
+          canvas.globalAlpha = g.phase(t, 0.21, 0.33);
+          canvas.translate(dx, dy);
+          g.rect(26, 59, 681, 235, "#2cae9c1d", "#00776b", 3);
+          g.rect(343, 107, 97, 94, null, "#00776b", 3);
+          g.rect(362, 125, 59, 57, null, "#00776b", 3);
+          for (const x of [161, 555]) g.line(x, 64, x, 289, "#00776b", 2);
+          if (g.choice) g.path(current, "#fff6d8", 13);
+          canvas.setLineDash([12, 14]);
+          g.path(current, "#006d69", 9);
+          g.path(current, teal, 5);
+          canvas.setLineDash([]);
+          if (t > 0.69) {
+            const dot = trace(current, g.phase(t, 0.69, 1), "#0000", 1);
+            g.circle(...dot, 9, teal, blue, 3);
+          }
+          canvas.restore();
+        }
+        const note = t < 0.28 ? "Eski adres  ·  Çam Mahallesi, Değirmen Sokağı 6" :
+          t < 0.73 ? "İki planda da hanın avlusunu bul." :
+            g.choice ? "Yeni yol  ·  Hanın iki yanında iki ayrı sokak" : "Yeni ad  ·  İki çizgi de hanın önünden geçiyor";
+        g.text(400, 371, note, 23, paper, "center");
+      },
+    },
   ];
   const ink = "#302b2a",
     sheet = "#f2dfb4",
@@ -489,24 +663,6 @@
         g.line(464, y - 10, 446, y + 10, gold, 2);
         g.text(602, y + 8, "Eski 4 / yeni 14", 19, gold, "center");
       }
-    } else if (mode === "harita" || mode === "imzalar") {
-      for (let i = 0; i < 26; i++) {
-        const xx = 140 + (i % 13) * 40,
-          yy = y - 30 + Math.floor(i / 13) * 32;
-        g.rect(xx, yy, 23, 19, mode === "imzalar" && (g.choice ? i % 13 < 6 : i < 12) ? gold : "#637e85");
-      }
-      g.line(132, y - 4, 664, y - 4, teal, 3);
-      const xx = 150 + a * 448;
-      g.circle(xx, y - 4, 6, gold);
-      if (g.choice && mode === "harita") {
-        g.line(157, y + 50, 631, y + 50, gold, 3);
-        g.text(656, y + 56, "Yeni yol", 16, gold);
-      }
-      if (g.choice && mode === "imzalar") {
-        g.circle(220, y - 20, 15, null, teal, 2);
-        g.circle(299, y + 11, 15, null, teal, 2);
-        g.line(235, y - 19, 287, y + 6, teal, 2);
-      }
     } else if (mode === "tas") {
       c.save();
       c.translate(g.choice ? 294 : 400, y - 12);
@@ -647,20 +803,6 @@
         g.text(545, y + 16, "iki çuval arpa", 19, ink, "center");
       } else g.text(546, y + 11, "[arpa?]", 31, teal, "center");
       g.line(463, y + 24, 463 + 152 * a, y + 24, teal, 2);
-    } else if (slug === "kisaltmalarin-acilimi") {
-      for (let i = 0; i < 12; i++) {
-        const xx = 174 + (i % 6) * 29,
-          yy = y + 10 - Math.floor(i / 6) * 28;
-        g.circle(xx, yy, 13, "#b29765", gold, 2);
-        g.circle(xx, yy, 8, null, "#786040", 1);
-      }
-      if (g.choice) {
-        for (const [i, n] of [12, 8, 5].entries()) {
-          const yy = y - 24 + i * 24;
-          g.line(457, yy + 5, 597, yy + 5, "#7d8c89");
-          g.text(527, yy, n + " kr.", 18, gold, "center");
-        }
-      } else g.text(537, y + 9, a > 0.48 ? "12 kuruş" : "12 kr.", 27, a > 0.48 ? gold : teal, "center");
     } else if (slug === "ozel-adlarda-yazim-varyantlari") {
       for (let i = 0; i < 2; i++) {
         const xx = 223 + i * 340;
@@ -818,7 +960,6 @@
     "Kıyı nüshasının son sözcüğünü Tepe nüshasının aynı yerindeki fiille karşılaştır. Anlatıcının bilgi kaynağı değişiyor mu?",
     "Kopyacı aynı fiille biten iki satıra bakıyor. Tek sıçramayla bir yer adı nasıl kaybolur?",
     "Bir teslim kaydının ortası yırtılmış. Çuval sayısından malın adına geçmek için hangi ek kanıt gerekir?",
-    "Hesap defterindeki “kr.” işaretini komşu kayıttaki açık yazımla karşılaştır.",
     "Çalışma kâğıdına eklenen ikinci fiili izle. Karalanan sözcük metnin hangi eski durumunu saklıyor?",
     "Kök ve ek yazımındaki harfleri yan yana getir. Güncel aktarım kaynak metinde hangi izi değiştiriyor?",
     "Ana satırın yanına farklı bir ses gelip “Hayır, güzde!” yazıyor. Bu iki zamanı nasıl aktarırdın?",
@@ -827,14 +968,12 @@
     "İki kayıtta adı farklı yazılmış bir ciltçi var. Mahalle ile meslek bilgileri kimlik yorumunu ne kadar taşır?",
     "Solda belediyenin gelen evrakı var. Sağdaki kaydın numarasını ve kimde tutulduğunu kontrol et.",
     "Kapı numaraları eşleşince hane ile envanter birleşiyor. Bir tencere kaç kişiyi temsil eder?",
-    "On iki imza görüyoruz. Masanın nerede ve ne zaman kurulduğu bu sayının yorumunu nasıl değiştirir?",
     "Mektup yazılıyor, yola çıkıyor ve yerine ulaşıyor. Üç tarihlendirme aynı olaya mı ait?",
     "Aynı hatırayı önce yönlendirici, sonra açık uçlu soruyla dinle. Cevabın sözcükleri nasıl değişiyor?",
     "Gazetenin iki baskısında aynı toplantı için hangi saatler veriliyor? Akşam sayfasında bir düzeltme olup olmadığını denetle.",
     "İki ilandaki bezin boyları ve fiyatları farklı. Aynı uzunluk başına bedeli nasıl çıkarırsın?",
     "Tarife ile halatın alındığı anı ayrı saatlerde izle. Defterdeki saat tarifenin önünde mi, gerisinde mi?",
     "Bir tas üzerindeki tamir iziyle müzeye giriş tarihini karşılaştır. Nesnenin ömrünün hangi parçaları kayıtlı?",
-    "Sokak adı değişiyor. Mahalle, kapı numarası ve komşu yapı eski adresin izini sürmeye nasıl yardım eder?",
   ];
   // İkinci tanık değiştiğinde yalnız bu karşılaştırmaya ait kayıtlar masaya gelir.
   const alternatives = {
@@ -876,19 +1015,6 @@
       key: "arpa",
       compare:
         "Yeni makbuzdaki çuval sayısını soldaki teslim kaydıyla eşleştir. Makbuzda yükün adı açıkça yazılmış.",
-    },
-    "kisaltmalarin-acilimi": {
-      label: "Komşu hesap",
-      options: ["Birim açık yazılmış", "Yalnız kısaltma"],
-      results: [
-        "Komşu kayıtta “kuruş” sözcüğü açılım için dayanak verir.",
-        "Üç satırda da yalnız “kr.” görülür. Tekrarlanma işareti doğrular, para biriminin açılımını doğrulamaz.",
-      ],
-      title: "Komşu hesap",
-      lines: "Hasan 12 kr.|Elif 8 kr.|Ayşe 5 kr.",
-      key: "kr.",
-      compare:
-        "Hasan, Elif ve Ayşe satırlarında birim hep aynı iki harfle kısaltılmış. Açık birim adı aradığında ne buluyorsun?",
     },
     "yazar-duzeltmeleri-ve-taslaklar": {
       label: "Tanık olarak hangi yaprak?",
@@ -993,18 +1119,6 @@
       compare:
         "İki defterdeki kapı numaralarını karşılaştır. Yeni numaraları eski numaralara bağlayan bir cetvel gösteriliyor mu?",
     },
-    "dilekce-ve-imza-listesi": {
-      label: "İmza masasının erişimi",
-      options: ["Hafta içi çarşı", "Hafta sonu iki meydan"],
-      results: [
-        "Salı sabahı çarşıdaki on iki imza o saatte oraya uğrayanları yansıtır.",
-        "İki mahalleye gidilmesi olası erişim alanını genişletir. On iki imza yine bütün hanelerin görüşünü saymaz.",
-      ],
-      title: "Toplama notu",
-      lines: "Cumartesi ve pazar|İki mahalle meydanı|12 imza",
-      key: "İki mahalle",
-      compare: "İki mahalle meydanı ve iki gün kayda geçirilmiş. Dilekçenin üstündeki imza sayısını da oku.",
-    },
     "posta-damgasi-ve-mektup-tarihi": {
       label: "Varış damgası",
       options: ["8 Mayıs", "10 Mayıs"],
@@ -1080,22 +1194,15 @@
       compare:
         "Tamir fişinin 1956 tarihi ile bağış fişinin 1972 tarihini karşılaştır. İki perçin hangi kayıtla eşleşiyor?",
     },
-    "tarihi-adres-ve-sokak-adi": {
-      label: "Belediye kararı",
-      options: ["Sokak yeniden adlandırılmış", "Ayrı bir sokak açılmış"],
-      results: [
-        "Yeniden adlandırma kararı ve komşu yapı eski adresin izlenmesine yardım eder.",
-        "Yeni bir yolun açılışı ad değişikliğini belgelemez. Eski 6 numaranın yeni sokakta aranması henüz gerekçesizdir.",
-      ],
-      title: "Karar",
-      lines: "Çam Mahallesi|Pınar Sokağı|Yeni yol açılışı",
-      key: "Yeni yol",
-      compare:
-        "Yeni kararda Pınar Sokağı’nın açıldığı yazıyor. Değirmen Sokağı ile yeni yol arasında eski adı belirten bir ibare var mı?",
-    },
   };
   const scenes = {};
-  for (const [i, r] of records.entries()) {
+  let leafIndex = 0;
+  for (const r of records) {
+    if (r.draw) {
+      const { slug, ...scene } = r;
+      scenes[slug] = scene;
+      continue;
+    }
     const [
       slug,
       title,
@@ -1122,7 +1229,7 @@
         captions: [null, [bodyA, alternative.compare, alternative.results[1]]],
       },
       title,
-      lead: leads[i],
+      lead: leads[leafIndex++],
       steps: [
         { title: stepA, text: bodyA },
         { title: stepB, text: bodyB },

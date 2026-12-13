@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ikinin-tumleyeni"] = {
   "slug": "ikinin-tumleyeni",
-  "predict": "Aynı dört biti ikinin tümleyeni olarak okuduğunda hangi sayıyı bulacaksın?",
+  "predict": "Sağdaki üç bitin toplamından başlayınca en soldaki bit seni iki okumada hangi noktalara götürür?",
   "transfer": {
     "prompt": "Dört bitlik bir sayacı 0111 konumundan bir adım ilerletiyorsun. Aynı ışık dizisi bir ekranda 8, diğerinde −8 görünüyor. İkisi de doğru okuyabilir mi?",
     "answer": "Yeni desen 1000 olur. İşaretsiz okumada en soldaki bitin ağırlığı 8, ikinin tümleyeninde ise −8’dir. İkinci gösterimde dört bitin taşıyabildiği en büyük pozitif sayıyı aşmış olursun."
@@ -10,74 +10,77 @@ window.ACELYA_DIGEST["ikinin-tumleyeni"] = {
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir sayaç 0111’den 1000’e geçtiğinde neden bir okuyucu sekiz, başka bir okuyucu eksi sekiz görür?",
-  "hook": "Bir sayaç 0111’den 1000’e geçtiğinde neden bir okuyucu sekiz, başka bir okuyucu eksi sekiz görür?",
-  "bigIdea": "Her biti bulunduğu basamağın ağırlığıyla çarp ve topla. Dört bit için ağırlıklar soldan sağa −8, 4, 2 ve 1’dir. Soldaki bit bir olduğunda işaretli değer, işaretsiz değerden on altı daha küçüktür.",
+  "tagline": "Aynı dört bit nasıl hem 13 hem −3 gösterebilir? En soldaki bitin değeri değişince sayı doğrusundaki okun ucunu izle.",
+  "hook": "Dört lamba yan yana dizilmiş. Soldan birinci, ikinci ve dördüncü lambalar yanıyor. Aynı 1101 dizisini okuyan iki ekrandan biri 13, diğeri −3 gösteriyor. Lambaların hiçbirine dokunmadan bu farkı nasıl açıklarsın?",
+  "bigIdea": "İlk önce sağdaki üç basamağı topla. Bu toplam her iki okumada da aynıdır. Soldaki bit 1 ise işaretsiz okumada 8 ekle, ikinin tümleyeninde 8 çıkar. Sonuçlar bu yüzden 16 birim ayrılır. Soldaki bit 0 ise iki okuma aynı sayıyı verir.",
   "story": [
-    "Dört lambanın açık veya kapalı olması bir veri yolundaki dört biti temsil ediyor. Aynı desenin işaretsiz yorumunda bütün ağırlıklar pozitifken ikinin tümleyeninde en soldaki basamağın ağırlığı eksi sekizdir.",
-    "Burada sözcük genişliği dört bitle sabittir. Başına sıfır ya da işaret biti eklemek farklı genişlikte bir kayıt oluşturur. Taşmada programlama dilinin nasıl davrandığı bu temsil kuralından ayrıca belirlenir."
+    "Bir ekranda 1101 görüyorsun. Sağdan sola ilerle. Birler basamağı 1, ikiler basamağı 0, dörtler basamağı 4 katkı yapıyor. Şu ana kadar toplam 5. Bir an için soldaki lambayı kapatıp sağdaki üçünü yeniden oku.",
+    "En soldaki lambayı geri aç. İşaretsiz yorumda 5’e 8 ekleyip 13 bulursun. Dört bitlik ikinin tümleyeninde aynı noktadan sekiz birim sola gidersin. Sıfıra ulaşmak için beş adım harcadıysan geriye kaç adım kaldı?"
   ],
   "core": [
     {
-      "heading": "Bit değeri",
-      "body": "İki değerden birini taşıyan ikili basamak. Her biti bulunduğu basamağın ağırlığıyla çarp ve topla. Dört bit için ağırlıklar soldan sağa −8, 4, 2 ve 1’dir. Soldaki bit bir olduğunda işaretli değer, işaretsiz değerden on altı daha küçüktür."
+      "heading": "Aynı bit, ayrı ağırlık",
+      "body": "Bitin değeri 0 veya 1’dir. Sayıya yaptığı katkı ise bu değerle bulunduğu basamağın ağırlığının çarpımıdır. 0100 dizisindeki tek 1’in katkısı 4, 0001 dizisindekinin katkısı 1’dir."
     },
     {
-      "heading": "Sözcük genişliği",
-      "body": "Bir değere ayrılan bit konumlarının sayısı. İşaretsiz ağırlıkların toplamı sekiz, dört, iki ve birin toplamı olan on beştir. İşaretli okumada ilk katkıyı eksi sekiz al. Diğer üç katkının toplamı yedidir."
+      "heading": "Dört bit hangi aralığı kapsar?",
+      "body": "Dört lambayla 16 farklı desen kurabilirsin. İşaretsiz yorumda 0’dan 15’e kadar sayarsın. İkinin tümleyeninde sağdaki üç basamak 0 ile 7 arasında kalır. Soldaki bit açıksa bu aralıktan 8 çıkarırsın. Böylece −8’den −1’e kadar olan sekiz değeri de gösterebilirsin."
     },
     {
-      "heading": "İşaretsiz yorum",
-      "body": "Bütün basamak ağırlıklarının pozitif olduğu okuma. İşaret ve büyüklük gösteriminde soldaki bit işareti, kalan üç bit yediyi verir. İkinin tümleyeninde ise aynı dizinin değeri eksi birdir. Burada sözcük genişliği dört bitle sabittir. Başına sıfır ya da işaret biti eklemek farklı genişlikte bir kayıt oluşturur. Taşmada programlama dilinin nasıl davrandığı bu temsil kuralından ayrıca belirlenir."
+      "heading": "En büyük sayıdan sonra",
+      "body": "0111’e bir ekleyince 1000 olur. İşaretsiz sayımda 7’den 8’e geçtin. Dört bitlik ikinin tümleyeninde ise 8 için yer yok. Aynı dört biti saklarsan sonuç −8 görünür. Bu, gösterim aralığını aşan toplama işlemine örnektir."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Bit deseninin işaretsiz değeri ayarını değiştirince “Basamak katkısı” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "İşaretsiz değeri 7’den 8’e getir. Dört basamağın katkılarını izleyerek işaretli toplamın bir anda neden küçüldüğünü açıkla.",
     "experiments": [
       {
-        "title": "Bit deseninin işaretsiz değeri · 7 işaretsiz değer",
-        "predict": "0111 iki yorumda aynı sayıyı mı verir?",
-        "do": "“Bit deseninin işaretsiz değeri” ayarını 7 işaretsiz değer olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "En soldaki bit = 0 / İkinci bit = 4 / Üçüncü bit = 2 / Birler biti = 1. 0111 dizisinin işaretsiz değeri 7, dört bit ikinin tümleyeni değeri 7.",
-        "explain": "En soldaki bit sıfır olduğundan iki yorumun basamak toplamı eşittir."
+        "id": "deney-bit-deseninin-isaretsiz-degeri-7-isaretsiz-deger",
+        "title": "Soldaki lamba kapalı",
+        "predict": "0111’in iki okumada da aynı değeri vermesini bekler misin?",
+        "do": "İşaretsiz değeri 7 seç. Yalnızca açık lambaların katkılarını topla.",
+        "observe": "Sağdaki üç bitin katkıları 4, 2 ve 1. İki okuma da 7 verir.",
+        "explain": "En soldaki bit 0. Ağırlığı +8 ya da −8 olsa da bu basamaktan gelen katkı sıfır."
       },
       {
-        "title": "Bit deseninin işaretsiz değeri · 8 işaretsiz değer",
-        "predict": "1000 deseninin tek yanık biti hangi katkıyı yapar?",
-        "do": "“Bit deseninin işaretsiz değeri” ayarını 8 işaretsiz değer olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "En soldaki bit = -8 / İkinci bit = 0 / Üçüncü bit = 0 / Birler biti = 0. 1000 dizisinin işaretsiz değeri 8, dört bit ikinin tümleyeni değeri -8.",
-        "explain": "İşaretli ağırlığı eksi sekizdir. Diğer bitlerin katkısı sıfırdır."
+        "id": "deney-bit-deseninin-isaretsiz-degeri-8-isaretsiz-deger",
+        "title": "Yalnız sol lamba açık",
+        "predict": "1000 dizisinin iki okuması arasında kaç birim vardır?",
+        "do": "İşaretsiz değeri 8’e çıkar. Bir önceki denemede açık olan lambalara bak.",
+        "observe": "Önceki üç lamba söner. Sol lamba yanar. İşaretsiz değer 8, ikinin tümleyenindeki değer −8 olur.",
+        "explain": "0’ın sağında ve solunda sekizer birim sayarsan iki sonuç arasındaki uzaklığın 16 olduğunu görürsün."
       },
       {
-        "title": "Bit deseninin işaretsiz değeri · 15 işaretsiz değer",
-        "predict": "1111’i eksi yedi okuyan biri hangi gösterimi kullanmıştır?",
-        "do": "“Bit deseninin işaretsiz değeri” ayarını 15 işaretsiz değer olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "En soldaki bit = -8 / İkinci bit = 4 / Üçüncü bit = 2 / Birler biti = 1. 1111 dizisinin işaretsiz değeri 15, dört bit ikinin tümleyeni değeri -1.",
-        "explain": "İşaret ve büyüklük gösteriminde soldaki bit işareti, kalan üç bit yediyi verir. İkinin tümleyeninde ise aynı dizinin değeri eksi birdir."
+        "id": "deney-bit-deseninin-isaretsiz-degeri-15-isaretsiz-deger",
+        "title": "Dört lamba da açık",
+        "predict": "1111’i ikinin tümleyeni olarak okuyunca neden −7 bulmazsın?",
+        "do": "İşaretsiz değeri 15’e getir. Soldaki basamağın katkısıyla kalan üçünün toplamını birleştir.",
+        "observe": "Sağdaki üçü 7 verir. İşaretsiz toplam 8 + 7 = 15, işaretli toplam −8 + 7 = −1 olur.",
+        "explain": "Yalnızca işaret ve büyüklüğü ayrı tutan gösterimde soldaki 1 eksi işaretine, kalan üç bit 7’ye karşılık gelir. İkinin tümleyeninde sol basamağın kendi ağırlığı vardır."
       }
     ]
   },
   "wow": [
     {
-      "title": "İşaretsiz yorum",
-      "body": "0111 iki yorumda aynı sayıyı mı verir? En soldaki bit sıfır olduğundan iki yorumun basamak toplamı eşittir. 0111 dizisinin işaretsiz değeri 7, dört bit ikinin tümleyeni değeri 7."
+      "title": "Neden artı sekiz yok?",
+      "body": "Soldaki bit sıfırken toplam en çok 4 + 2 + 1 = 7 olur. Birken en küçük değer −8’dir. On altı yerden birini sıfıra ayırdığın için sekiz negatif sayıya karşılık yedi pozitif sayı vardır."
     },
     {
-      "title": "İkinin tümleyeni",
-      "body": "1000 deseninin tek yanık biti hangi katkıyı yapar? İşaretli ağırlığı eksi sekizdir. Diğer bitlerin katkısı sıfırdır. 1000 dizisinin işaretsiz değeri 8, dört bit ikinin tümleyeni değeri -8."
+      "title": "Bir lamba daha ekle",
+      "body": "1101’in başına 0 eklersen beş bitlik 01101’i elde edersin. Bu kez sonuç 13 olur. −3’ü korumak için soldaki 1’i kopyala. 11101’in basamakları −16 + 8 + 4 + 1 = −3 verir."
     },
     {
-      "title": "Basamak ağırlığı",
-      "body": "1111’i eksi yedi okuyan biri hangi gösterimi kullanmıştır? İşaret ve büyüklük gösteriminde soldaki bit işareti, kalan üç bit yediyi verir. İkinin tümleyeninde ise aynı dizinin değeri eksi birdir. 1111 dizisinin işaretsiz değeri 15, dört bit ikinin tümleyeni değeri -1."
+      "title": "Eksiyi kendin kur",
+      "body": "3’ün dört bitlik karşılığı 0011. Bütün bitleri ters çevirince 1100, bir ekleyince 1101 bulursun. İki deseni topla. 0011 + 1101 = 10000 sonucunun sağdaki dört biti sıfırdır."
     }
   ],
   "worked": {
-    "prompt": "1111 deseninde bütün lambalar açıkken sonuç neden eksi birdir?",
+    "prompt": "İkinin tümleyeninde 1111’in değerini iki yoldan hesapla.",
     "steps": [
-      "İşaretsiz ağırlıkların toplamı sekiz, dört, iki ve birin toplamı olan on beştir.",
-      "İşaretli okumada ilk katkıyı eksi sekiz al. Diğer üç katkının toplamı yedidir."
+      "İlk yol basamakları toplamaktır. −8 + 4 + 2 + 1 = −1 elde edersin.",
+      "İkinci yol işaretsiz okumadan başlar. 1111 için 15 bulursun. Sol basamak açık olduğu için 16 çıkar. 15 − 16 = −1."
     ],
-    "result": "Eksi sekize yedi eklenince −1 bulunur. Dört bitin her biri aynı konumda kalmıştır."
+    "result": "İki işlem de −1 verir. Basamak ağırlığını +8’den −8’e çevirmek, toplamdan 16 çıkarmakla aynı etkiyi yapar."
   },
   "misconceptions": [
     {
