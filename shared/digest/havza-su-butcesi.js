@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["havza-su-butcesi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir.",
-  "hook": "Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Bir aylık kayıtta dere çıkışından geçen hacim havzanın alanına bölündüğünde 25 mm elde ediliyor.",
-  "bigIdea": "Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir. Negatif değer suyun eksik ölçüldüğünü tek başına göstermez.",
+  "hook": "Ayın başında havzada 20 mm su depolanmış olsun. Ay boyunca 70 mm yağış düşüyor. Akarsu 25 mm, buharlaşma ve terleme de 55 mm su götürürse yağıştan fazla su nasıl çıkabilir?",
+  "bigIdea": "Depolamadaki değişimi bulmak için giren sudan çıkan suyu çıkar. Sonuç eksi çıkarsa havza, önceden depoladığı suyun bir bölümünü kullanmıştır. <strong>Son su miktarını</strong> bulurken bu değişimi başlangıçtaki miktara eklemeyi unutma.",
   "story": [
     "Bir aylık kayıtta dere çıkışından geçen hacim havzanın alanına bölündüğünde 25 mm elde ediliyor. Yağış değişirken ilk hesapta buharlaşma-terleme 35 mm, ikinci hesapta 55 mm kabul ediliyor. Havza sınırından yeraltı suyu geçmediği varsayılıyor. Yağışsız bir ayda dere akmaya devam ederse su nereden gelir?",
     "Aynı ayın sonunda toprağın nemiyle göl düzeyindeki değişimi bağımsız ölçersen, bütçenin hangi depolara işaret ettiğini araştırabilirsin. Bu karşılaştırmada ay başı ve ay sonu zamanlarını eşleştir. Hesapta yağışın ve buharlaşmanın alan ortalamaları gerekir. Ölçüm hataları da farkta biriktiğinden bütçeden çıkarılan depolama değişimi, tek başına kesin bir yeraltı suyu ölçümü sayılamaz. Yağış 120 mm olunca iki hesapta depolama değişimleri arasındaki fark değişir mi?"

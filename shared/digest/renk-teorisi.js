@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["renk-teorisi"] = {
   level: "Lise–Lisans",
   minutes: 30,
   tagline: "Siyahla beyazın ortası neden bazen 128, bazen 188? Renk koordinatlarını, ışıkta karışımı ve ideal filtreleri aynı hesapta birbirinden ayır.",
-  hook: "Siyahın kodu 0, beyazınki 255. İkisinin ortasını 128 seçmek çok doğal; peki beyazın yarısı kadar ışık istediğinde neden yaklaşık 188 gerekiyor? Bu iki sonuçtan biri hesap hatası olmak zorunda değil: iki farklı şeyi ortalıyorsun.",
+  hook: "Karanlık bir ekrana kırmızı ve yeşil ışık düşür. İki ışık lekesi üst üste geldiğinde merkez hangi renge dönüşür? Şimdi mavi ışığı ekle. Burada ekrana ulaşan ışıklar toplanıyor. İki renk kodunun ortalamasını almanın neden farklı sonuç verdiğini de bu ayrımdan yola çıkarak inceleyebilirsin.",
   predict: "Seçtiğin ışıkların ortak aydınlattığı bölgede hangi renk ortaya çıkar?",
   transfer: {
     prompt: "Bir tasarım dosyasında saf kırmızının parlaklığı HSV’de yüzde 100, açıklığı HSL’de yüzde 50 görünüyor. Renk bir modelde ötekinden iki kat daha mı parlak?",
     answer: "Saf kırmızının en yüksek RGB kanalı 1, en düşüğü 0’dır. HSV bu kanalların en büyüğünü, HSL ise en büyükle en küçüğün ortalamasını kullanır. İki sayı aynı rengin farklı özelliklerini tarif eder."
   },
-  bigIdea: "Bir rengi adlandıran koordinatlarla ışığı toplayan nicelikleri ayır: sRGB kodlarını önce lineerleştir, fiziksel modelin işlemini yap, sonra ekrana geri kodla.",
+  bigIdea: "Işıklar aynı yüzeye düştüğünde katkıları toplanır. Ekrandaki <strong>sRGB</strong> kodu ile ışık miktarı arasındaki ilişki doğrusal değildir. Bu yüzden iki kodun ortalamasını almakla önce ışık miktarlarına geçip onları ortalamak farklı sonuçlar verebilir.",
   story: [
     "Bir sayısal resim programında kahverengiyi seçmek istediğini düşün. Üç renk kanalına ayrı ayrı sayı girmek mümkündür; ama insanın aklındaki tarif çoğu zaman bir ton seçip onu açmak veya koyulaştırmaktır. Alvy Ray Smith'in 1978 SIGGRAPH toplantısında yayımlanan <em>Color Gamut Transform Pairs</em> makalesi bu arayüz sorununu geometriye çevirdi: RGB renk küpü ile HSV'nin altıgen konisi arasında dönüşümler verdi.",
     "Koordinat değiştirmek, monitörün ışığını değiştirmek değildir. Smith'in makalesi doğrusal bir ekran modeli varsayımını ayrıca açıklar; bu sayfada ise HSL ve HSV, modern <strong>kodlanmış sRGB</strong> kanallarından hesaplanır. Eski bir geometrik tarifi bugünün ekranında kullanırken, sayıların neyi temsil ettiğini yeniden belirtmek gerekir.",

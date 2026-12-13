@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["yolcu-kilometre-ve-yolculuk"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Biniş sayısı aynı olan iki hatta sunulan ulaşım miktarı hangi ölçüyle ayrışır? Yolcu-kilometre, her kesitin uzunluğuyla o kesitte taşınan yolcu sayısının çarpımlarını toplar.",
-  "hook": "Biniş sayısı aynı olan iki hatta sunulan ulaşım miktarı hangi ölçüyle ayrışır? İki hatta da aynı anda otuz yolcu biniyor.",
-  "bigIdea": "Yolcu-kilometre, her kesitin uzunluğuyla o kesitte taşınan yolcu sayısının çarpımlarını toplar. Biniş sayısı tek başına yolcuların ne kadar uzağa taşındığını vermez.",
+  "hook": "Bir otobüse aynı durakta 30 kişi biniyor. İlk iki kilometreden sonra yolcuların bir bölümü iniyor. Kalan dört kilometrede otobüs 10 kişi yerine 20 kişi taşırsa toplam yolcu-kilometre ne kadar artar?",
+  "bigIdea": "Yolcu-kilometreyi bulmak için her kesitteki yolcu sayısını o kesitin uzunluğuyla çarp, sonra çarpımları topla. Böylece <strong>kaç kişinin bindiği</strong> kadar araçta ne kadar yol gittiklerini de hesaba katarsın.",
   "story": [
     "İki hatta da aynı anda otuz yolcu biniyor. İlk hatta herkes iki kilometre gidiyor, sonra seçtiğin sayıda yolcu dört kilometre daha devam ediyor. Karşılaştırma hattında otuz yolcunun her biri üç kilometre gidiyor. Herkes ilk iki kilometrede inerse hangi hat daha çok yolcu-kilometre üretir?",
     "Sadece turnike girişini ölçen bir işletmeci, yolcu-kilometreyi tahmin etmek için hangi iniş veya kesit doluluğu bilgisini toplamalıdır? Ayakta ve oturan yolcular eşit sayılır. Aktarma, konfor, gelir ve enerji bu büyüklükten doğrudan çıkarılamaz. İki kilometrelik ilk kesitte boş koltuklar hesaplanmaz. Herkes son durağa gittiğinde biniş sayısının sabitliği neyi gizler?"

@@ -78,8 +78,8 @@
         [x + 11, y + 1],
         [x - 9, y + 8],
       ],
-      "#738088",
-      1,
+      "#c7d6dc",
+      2.5,
       "#10171d",
       true,
     );
@@ -447,23 +447,29 @@
       ["Ayakkabı", "Beyaz bir ayakkabı, siyah olmayan bir şeyin kuzgun olmadığını gösterir."],
       [
         "Seçim kuralı",
-        "İki gözlem mantıksal ifade ile bağdaşır. Sağladıkları bilginin büyüklüğü hangi nesnelerin hangi olasılıkla seçildiğine de bağlıdır.",
+        "Her sırada dört nesne var. Seçtiğin sıradan rastgele bir nesne çekersen her birinin şansı 1/4. Yalnız ayakkabılardan seçim yapmak siyah olmayan bir kuzgun bulmaya fırsat verir mi?",
       ],
     ],
     (g, t) => {
+      const y = g.choice ? 240 : 124;
+      const progress = g.phase(t, 0.1, 0.8);
+      const x = 294 + 3 * 120 * progress;
+      label(g, 151, 130, "Kuzgunlar");
+      label(g, 151, 246, "Ayakkabılar");
       for (let i = 0; i < 4; i++) {
-        bird(g, 164 + i * 64, 165);
-        leaf(g, 182 + i * 121, 248);
+        bird(g, 294 + i * 120, 135);
+        leaf(g, 294 + i * 120, 252);
       }
-      let x = g.choice ? 182 : 164,
-        y = g.choice ? 232 : 159;
-      g.circle(x, y, 40 + 10 * t, null, brass, 3);
+      g.rect(64, (g.choice ? 124 : 240) - 52, 667, 104, "rgba(28,48,57," + 0.6 * g.phase(t, 0, 0.28) + ")");
+      g.circle(x, y, 42, null, brass, 3);
+      ring(g, x, y, 48, g.phase(t, 0.78, 1) / 4, stone);
+      label(g, 400, 44, "Seçilen sırada her nesnenin şansı 1/4");
       cap(g, g.choice ? "Önce beyaz bir nesne seçildi." : "Önce bir kuzgun seçildi.");
     },
     ["Kuzgunu izle", "Ayakkabıyı izle"],
     [
       "İşaret kuzgunun üzerine geliyor. Seçilen kuşun siyah oluşu, “Bütün kuzgunlar siyahtır” iddiasıyla uyumlu bir örnek veriyor.",
-      "İşaret beyaz ayakkabıya geliyor. Siyah olmayan bu nesnenin kuzgun olmayışı, aynı iddianın karşıt tersiyle uyuşuyor.",
+      "Beyaz ayakkabı iddianın karşıt tersiyle uyumludur. Ama yalnız ayakkabılara bakmayı seçtiğimiz için bu sıradan iddiayı çürütecek bir kuzgun çıkamaz.",
     ],
   );
   add(
@@ -518,7 +524,7 @@
   add(
     "felsefenin-dogasi",
     "Islak sokağın iki nedeni",
-    "Aynı ıslak taşı iki farklı olayın ardından gör.",
+    "İki olayda da alttaki taşları izle. Perde indiğinde elinde hangi gözlem kalıyor?",
     [
       ["Koşul", "Örnekte yağmur yağarsa sokak ıslanır."],
       ["Gözlem", "Her iki resimde de taşlar ıslaktır."],
@@ -528,7 +534,14 @@
       ],
     ],
     (g, t) => {
-      for (let i = 0; i < 7; i++) g.rect(105 + i * 85, 243, 80, 28, "#66888b", stone);
+      for (let i = 0; i < 7; i++) {
+        const x = 105 + i * 85;
+        const start = g.choice ? 0.08 + Math.abs(3 - i) * 0.11 : 0.1;
+        const wet = g.phase(t, start, start + 0.25);
+        g.rect(x, 243, 80, 28, "#82705f", stone);
+        g.rect(x, 243, 80 * wet, 28, "#66888b");
+        g.line(x, 243, x + 80 * wet, 243, g.colors.blue, 3);
+      }
       if (g.choice) {
         g.path(
           [
@@ -548,7 +561,13 @@
           let y = 92 + ((i * 33 + t * 135) % 146);
           g.line(122 + ((i * 79) % 549), y, 116 + ((i * 79) % 549), y + 11, g.colors.blue, 2);
         }
-      cap(g, g.choice ? "Sulama açık  •  taşlar ıslak" : "Yağmur var  •  taşlar ıslak");
+      const curtain = g.phase(t, 0.67, 0.96);
+      if (curtain) {
+        g.rect(43, 64, 714, 179 * curtain, black);
+        g.line(43, 64 + 179 * curtain, 757, 64 + 179 * curtain, brass, 2);
+      }
+      if (t > 0.92) label(g, 400, 162, "Yalnız taşlara bakarak nedeni bulabilir misin?");
+      cap(g, t > 0.72 ? "Gözlem · taşlar ıslak" : g.choice ? "Sulama borusu" : "Yağmur");
     },
     ["Yağmur", "Sulama borusu"],
     [
@@ -593,38 +612,45 @@
   add(
     "fenomenoloji-ve-varolusculuk",
     "Açık kapıya varabilmek",
-    "Yazılı izin iki üyede de var. Açılış saatlerinin onların günüyle nasıl kesiştiğini incele.",
+    "A gündüz, B gece çalışıyor. Aynı yazılı izne sahip iki üyenin gününü atölyenin açılış saatiyle karşılaştır.",
     [
       ["İzin", "Atölyenin kapısı ikisine de aynı saatlerde açıktır."],
       [
         "Gün",
-        "Bir üye çalışma saatleri içinde başka yerde bulunur. Diğerinin serbest zamanı açık saatlere denk gelir.",
+        "Saat 14.00’te A işte. Gece çalışan B ise henüz işe gitmediği için atölyeye gelebiliyor.",
       ],
-      ["Olanak", "Aynı kâğıdı taşımak iki kişinin fiilen aynı olanağa eriştiğini göstermeyebilir."],
+      ["Olanak", "İki üyenin de yazılı izni var. Gündüz açılan kapıya yalnız B ulaşabiliyor. A’nın bu imkândan yararlanması için ne değişmeli?"],
     ],
     (g, t) => {
       door(g, 399, 263, 85);
-      person(g, 171 + (g.choice ? 181 : 33) * t, 255, clay, 1.3);
-      person(g, 626 - (g.choice ? 18 : 145) * t, 255, stone, 1.3);
-      hour(g, 171, 137, Math.PI * 0.7);
-      hour(g, 625, 137, Math.PI * 1.2);
-      if (g.choice) label(g, 399, 119, "Akşam açık");
-      else cap(g, "Çalışma saati  •  açık atölye  •  serbest saat");
+      const progress = g.phase(t, 0, 0.44);
+      const walk = g.phase(t, 0.44, 0.98);
+      const hours = g.choice ? 8 : 2;
+      for (const x of [171, 625]) {
+        hour(g, x, 129, Math.PI * hours * progress / 6);
+        g.line(x, 129, x + 29 * Math.sin(2 * Math.PI * hours * progress), 129 - 29 * Math.cos(2 * Math.PI * hours * progress), black, 2);
+      }
+      person(g, 171 + (g.choice ? 189 : 0) * walk, 255, clay, 1.3);
+      person(g, 626 - (g.choice ? 0 : 186) * walk, 255, stone, 1.3);
+      label(g, 171, 287, "A · Gündüz çalışır");
+      label(g, 625, 287, "B · Gece çalışır");
+      label(g, 399, 119, g.choice ? "Açılış 20.00" : "Açılış 14.00");
+      cap(g, t < 0.53 ? "İki üyenin de yazılı izni var." : g.choice ? "A serbest · B işte" : "A işte · B serbest");
     },
   );
   scenes["fenomenoloji-ve-varolusculuk"].choices = {
     label: "Atölyenin açık olduğu saat",
     options: ["Gündüz", "Akşam vardiyasından sonra"],
     results: [
-      "Gündüz açık atölyeye çalışma saati çakışan üye ulaşamıyor.",
-      "Saat değişikliği erişim imkânını üyeler arasında değiştirir. Davetiye ikisinde de aynıdır.",
+      "Saat 14.00’te A çalışıyor. Yazılı izinleri aynı olsa da yalnız B atölyeye gelebiliyor.",
+      "Saat 20.00’de A serbest, B ise gece vardiyasında. Yazılı izinleri değişmediği hâlde bu kez yalnız A atölyeye gelebiliyor.",
     ],
     captions: [
       null,
       [
         "İki üyenin vardiyaları farklı. Kapının akşam açıldığını varsay.",
-        "Gündüz çalışan üye vardiya bittiğinde açık kapıya yürür. Akşam çalışan üye işine yetişir.",
-        "Saat değişikliği erişim imkânını üyeler arasında değiştirir. Davetiye ikisinde de aynıdır.",
+        "A işten çıkıp kapıya yürürken B’nin gece vardiyası başlamış oluyor.",
+        "Saat 20.00’de A serbest, B ise gece vardiyasında. Yazılı izinleri değişmediği hâlde bu kez yalnız A atölyeye gelebiliyor.",
       ],
     ],
   };
@@ -682,7 +708,7 @@
   add(
     "hukuk-felsefesi",
     "Eşit pul, farklı dönüşüm",
-    "İki kişinin eşit miktarda kaynakla kaç kullanma fırsatı elde ettiğini kurgusal bir örnekte karşılaştır.",
+    "Her pul bir ödeme aracı, her yeşil fiş bir geçiş hakkı. İki kişinin fişlerini ayrı ayrı say.",
     [
       ["Dağıt", "İki kişi de dört kaynak pulu alıyor."],
       [
@@ -698,18 +724,23 @@
       for (let i = 0; i < 2; i++) {
         let x = 230 + i * 340;
         person(g, x, 159, i ? clay : stone, 1.3);
-        for (let j = 0; j < 4; j++) g.circle(x - 39 + j * 25, 192, 9, brass);
-        let n = i && !g.choice ? 2 : 4;
-        for (let j = 0; j < n; j++)
-          g.rect(
-            x - 52 + j * 29,
-            247 - 15 * g.phase(t, 0.2 + j * 0.08, 0.7 + j * 0.08),
-            23,
-            30,
-            "#7faea7",
-            ivory,
-            1,
-          );
+        const cost = i && !g.choice ? 2 : 1;
+        const n = 4 / cost;
+        label(g, x, 79, cost + " pul → 1 geçiş");
+        let count = 0;
+        for (let j = 0; j < n; j++) {
+          const step = g.phase(t * n - j, 0.04, 0.94);
+          const dst = x + (j - (n - 1) / 2) * 42;
+          for (let k = 0; k < cost; k++) {
+            const start = x + (j * cost + k - 1.5) * 37;
+            g.circle(start + (dst - start) * step, 190 + 56 * step, 9, brass);
+          }
+          if (step >= 1) {
+            g.rect(dst - 15, 231, 30, 30, "#7faea7", ivory, 1);
+            count++;
+          }
+        }
+        label(g, x, 291, count + " geçiş");
       }
       if (g.choice) cap(g, "Her iki kişi için dört geçiş");
       else cap(g, "Dört pul → dört geçiş      Dört pul → iki geçiş");
@@ -734,9 +765,9 @@
   add(
     "kant-felsefesi",
     "Sözün dayandığı güven",
-    "Ödünç isteyen kişinin iade sözüne bakan iki komşuyu izle.",
+    "Kitap sağdaki komşunun. Soldaki kişi onu ödünç almak için bir söz veriyor. Söz komşuya ulaştığında kitabın hangi yönde ilerlediğini izle.",
     [
-      ["Maksim", "Kişi geri vermeyeceğini bildiği hâlde ödünç almak için iade sözü veriyor."],
+      ["Maksim", "Kişinin davranırken benimsediği kurala maksim denir. Buradaki kuralı kendi ağzından dinle. “Kitabı almak istiyorsam geri vermeyecek olsam da iade sözü veririm.”"],
       ["Genelleştir", "Bu maksimin herkesçe bilinen bir uygulama olduğunu düşün."],
       [
         "Sına",
@@ -746,9 +777,20 @@
     (g, t) => {
       person(g, 206, 263, stone, 1.55);
       person(g, 590, 263, clay, 1.55);
-      let p = g.phase(t, 0.12, 0.9);
-      book(g, 516 - (g.choice ? 38 : 237) * p, 193);
-      g.line(270, 140, 536 - (g.choice ? 223 : 0) * p, 140, brass, 3);
+      const statement = g.phase(t, 0, 0.41);
+      const reply = g.phase(t, 0.45, 0.98);
+      label(g, 206, 291, "Ödünç isteyen");
+      label(g, 590, 291, "Kitabın sahibi");
+      label(g, 400, 99, "“Kitabı geri vereceğim.”");
+      book(g, 516 - (g.choice ? 38 * Math.sin(reply * Math.PI) : 237 * reply), 193);
+      g.line(270, 140, 270 + 266 * statement, 140, brass, 3);
+      g.circle(270 + 266 * statement, 140, 5, ivory);
+      if (g.choice && reply) {
+        const gap = 116 * reply;
+        g.line(403 - gap, 140, 403 + gap, 140, "#1c3039", 6);
+        g.line(394, 132, 412, 148, clay, 3);
+        g.line(412, 132, 394, 148, clay, 3);
+      }
       cap(g, g.choice ? "Kural herkesçe biliniyor." : "İade sözüne güveniliyor.");
     },
     ["Tek söz", "Genelleştirilmiş kural"],
@@ -1013,16 +1055,21 @@
   add(
     "rasyonalist-felsefe",
     "Kitap başka yerde olabilir mi?",
-    "Masanın üzerindeki bir olgu ile zorunlu bir doğruyu karşılaştır.",
+    "Kitabın yerine ve yukarıdaki pulların toplamına bak. Hangi yargı eşyanın yer değiştirmesinden etkilenir?",
     [
       ["Olgu", "Kitap masanın üzerindedir. Bu, gösterilen ilk durumda doğrudur."],
-      ["Olası durum", "Kitabı rafa taşımak çelişki doğurmadan tasarlanabilir."],
+      ["Olası durum", "Kitabı rafa taşımayı düşünmek çelişki doğurmaz. Pulların yerini de değiştir. İki pula iki pul eklediğinde toplam yine dört mü?"],
       [
         "Gerekçe",
-        "Bir olayın niçin böyle olduğunu açıklamak ile başka türlü olamayacağını kanıtlamak farklı işlerdir.",
+        "Kitabın masada oluşu olumsaldır, başka türlü olabilirdi. Oysa olağan aritmetikte 2 + 2 = 4 zorunlu bir doğrudur. Bunu yalnızca örnekleri sayarak kanıtlamış olmayız.",
       ],
     ],
     (g, t) => {
+      const group = g.phase(t, 0.15, 0.86);
+      for (let j = 0; j < 4; j++) {
+        g.circle(355 + 30 * j + (j < 2 ? -68 : 68) * (1 - group), 71, 10, j < 2 ? brass : stone);
+      }
+      label(g, 400, 43, "2 + 2 = 4");
       g.rect(139, 231, 243, 13, stone);
       g.rect(163, 244, 12, 49, stone);
       g.rect(338, 244, 12, 49, stone);
@@ -1035,7 +1082,9 @@
         g.line(222, 260, 222 + 90 * r, 260, brass, 3);
         g.line(541, 181, 541 + 78 * r, 181, stone, 2);
       }
-      cap(g, g.choice ? "İlk durumdan raf örneğine geçiş" : "Kitap masada  •  raf olası başka bir yer");
+      cap(g, landing < 1 ? "Kitap masaya iniyor" : g.choice && p > 0
+        ? p < 1 ? "Kitap rafa taşınıyor" : "Kitap artık rafta"
+        : "Kitap masada  •  raf olası başka bir yer");
     },
     ["Masa", "Raf"],
     [
@@ -1131,9 +1180,9 @@
   add(
     "din-felsefesi-ve-kelam",
     "Tek kanıt iki varsayımı nasıl etkiler?",
-    "Renkli taşlar, iki varsayıma ait kurgusal olasılıkları görünür kılıyor.",
+    "Bir gözlem iki açıklamayla da bağdaşabilir. Gözlemi E ile gösterelim. Renkli taşlar, E’nin her açıklamada ne sıklıkta beklendiğini temsil ediyor.",
     [
-      ["Başlangıç", "Öğretim örneğinde iki varsayıma eşit başlangıç ağırlığı ver."],
+      ["Başlangıç", "Önce iki kutudan biri eşit olasılıkla seçiliyor. Sonra içindeki on taştan biri rastgele çekiliyor. Yalnızca çekilen taşın renkli olduğunu biliyorsun."],
       [
         "Olabilirlik",
         "Gözlenen E türü birinci kutudaki on taşın ikisinde, ikinci kutudaki on taşın altısında renkle işaretlidir.",
@@ -1154,7 +1203,7 @@
           const xx = x - 74 + (k % 5) * 36,
             yy = 154 + Math.floor(k / 5) * 47;
           const pos = i ? k + 2 : k,
-            tx = 281 + pos * 34;
+            tx = 400 + (pos - (g.choice ? 1.5 : 3.5)) * 34;
           g.circle(
             marked ? xx + (tx - xx) * merge : xx,
             marked ? yy + (277 - yy) * merge : yy,
@@ -1165,13 +1214,18 @@
             g.line(xx - 8 * choose, yy - 7 * choose, xx + 8 * choose, yy + 7 * choose, black, 3);
         }
         label(g, x, 96, i ? "İkinci varsayım" : "Birinci varsayım");
+        label(g, x, 56, n + " / 10 renkli taş");
+        if (merge) {
+          const total = g.choice ? 4 : 8;
+          g.rect(264 + i * 2 * (272 / total), 315, 272 * n * merge / total, 9, i ? clay : brass);
+        }
       });
       cap(
         g,
         merge > 0.5 && g.choice
-          ? "E koşulunda dört taş: 2 ve 2"
+          ? "İkinci kutunun payı · 2/4 = 1/2"
           : merge > 0.5
-            ? "E koşulunda kalan sekiz taş: 2 ve 6"
+            ? "İkinci kutunun payı · 6/8 = 3/4"
             : "E ile uyumlu taşları kutularında bul.",
       );
     },
@@ -1186,7 +1240,7 @@
     captions: [
       null,
       [
-        "İki varsayıma yine eşit başlangıç ağırlığı ver.",
+        "İki kutudan birini eşit olasılıkla seçip içindeki on taştan birini rastgele çek. Çekilen taşın renkli olduğunu öğrendin.",
         "İkinci kutudaki uyumlu taş sayısını ikiye indir. Birinci kutuda da iki uyumlu taş var.",
         "Eşit başlangıçta kalan dört taşın ikisi her kutudan gelir. Bu gözlem artık iki varsayımı ayırmaz.",
       ],

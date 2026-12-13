@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir kulüpte resmî üyelik, arkadaşların kabulü ve bağımsız karar arasındaki gerilimi üç farklı psikanaliz sonrası mercekle oku.",
-  "hook": "Mina ilk toplantısında kulübün kimlik kartını takıyor, ama karttaki unvanı söylemeye çekiniyor. Unvan, topluluk ve ilişki beklentisi olayın hangi yanlarını açar?",
+  "hook": "Mina aynı öneri fişini iki farklı kartla kutuya götürüyor. Kulübün koyduğu kural değişmiyor. Karttaki tek sözcüğün Mina’nın yapabildiklerini nasıl etkilediğini izle. Bu gözlem onun ne hissettiğini de anlatır mı?",
   "bigIdea": "Lacan dil ve özneye, Fromm toplumsal karaktere, Horney ise ilişkide kaygıyla baş etme yollarına farklı kuramsal ağırlık verir.",
   "story": [
     "Jacques Lacan’ın 1949 ayna evresi metni, özdeşleşmenin birlikli beden imgesiyle ilişkisini tartışır. 1953 konuşma ve dil metni, öznenin dil içindeki konumunu öne çıkarır. İmgesel özdeşleşmeye, simgesel dil ve toplumsal konumlara, Gerçek ise simgeleştirmeye direnen yana işaret eder. Bu ayrımlar Lacan’ın eserlerinde zamanla farklı ağırlıklar kazanır.",

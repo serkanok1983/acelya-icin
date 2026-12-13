@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.",
-  "hook": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık.",
+  "hook": "Aynı gün, yan yana iki tarlanın biri seyrek, öteki sık bitki örtüsüyle kaplı. İkisinde de yeterince su var. Hava aynıyken bitkilerin ve toprağın havaya verdiği su miktarı ne kadar değişebilir?",
   "predict": "Sık bitki örtüsünde günlük su gereksinimi seyrek örtüdekini kaç milimetre aşar?",
   "transfer": {
     "prompt": "Bir bahçe için günlük referans buharlaşma-terleme 5 mm, bitki katsayısı 0,6. Bahçe 20 m² ise o gün toprak ve bitkilerden toplam kaç litre su kaybı beklersin?",
     "answer": "Model 5 × 0,6 = 3 mm günlük kayıp verir. Bir metrekarede bir milimetre su bir litre tuttuğu için toplam 60 litre eder. Yağış ve topraktaki suyu bilmeden sulama miktarını bundan çıkaramazsın."
   },
-  "bigIdea": "Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar. Sonuç alan başına günlük su kalınlığıdır.",
+  "bigIdea": "Referans yüzeyden bir günde buharlaşma ve terlemeyle kaybedilen suyu her parselin <strong>bitki katsayısıyla</strong> çarparız. Bu örnekte katsayılar 0,5 ve 1,1. İki parsel arasındaki günlük fark, referans değerin 1,1 − 0,5 = 0,6 katıdır.",
   "story": [
     "İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık. İlk büyüme evresi için örnek bitki katsayısı 0,5, sık örtü için 1,1 kullanılıyor. Meteorolojik referans değeri değiştirerek günlük talebi oku. Referans talep düşükken hangi parselde kayıp daha fazladır?",
     "Bir hava istasyonundaki referans ile parselde ölçülen toprak nemini aynı sürede izlemek, bitki katsayısıyla açıklanan farkı su stresi yüzünden ortaya çıkan farktan ayırmaya yardım eder. Ürün hastalığı, su stresi ve tuzluluk hesaba katılmıyor. Buradaki katsayılar iki hayalî durumdur. Gerçek sulama ihtiyacı için yağış, toprak suyu ve uygulama kayıpları da gerekir. Referans 7 mm/gün olduğunda iki talebin oranı farklılaşır mı?"

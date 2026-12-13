@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["kimya-muhendisligi"] = {
   tagline:
     "Bir tepkime için kaç litre, bir ayırma için kaç kademe, bir ısıtma için kaç metrekare? Üç sorunun cevabı da aynı yerden çıkar: bir korunum dengesi ve yol boyunca harcanan itici güç.",
   hook:
-    "Aynı 100 litre, aynı sıcaklık, aynı tepkime. Sıvıyı karıştırılan bir tanktan geçirirsen reaktanın % 66.7'si dönüşüyor; aynı 100 litreyi uzun bir boru hâline getirirsen % 86.5'i. Kimya hiç değişmediyse aradaki yirmi puanı kim kazandırdı?",
+    "Boyalı suyla dolu bir tanka temiz su giriyor. Karışım aynı hızda dışarı akıyor. İçeri tam bir tank dolusu su girdiğinde neden hâlâ boya var? Geçen süreyi sabit tutup akışı iki katına çıkar.",
   bigIdea:
     "Kimya mühendisliği bir <strong>korunum dengesini</strong> (madde ya da enerji) bir hız veya denge yasasıyla birleştirip “ne kadar büyük?” sorusunu yanıtlar; cevabı belirleyen, <em>itici gücün</em> (derişim, dengeden uzaklık, sıcaklık farkı) cihaz boyunca nasıl harcandığıdır.",
   story: [

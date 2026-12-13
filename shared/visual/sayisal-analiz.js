@@ -228,19 +228,19 @@
     b,
     "limit-ve-sureklilik",
     "Bir aralığı daraltınca delik kaybolur mu?",
-    "Bir fonksiyon 2’nin yakınında x + 1 gibi davranıyor. Tam 2’deki değerini sen seç. Limitin neden yine 3 olduğunu bantlarla izle.",
+    "Fonksiyon 2’nin çevresinde x + 1 kuralını izliyor. Tam 2’deki değerini sen seç. İki yandan gelenler nerede buluşacak?",
     [
       [
         "Deliği gör",
-        "Doğrunun (2, 3) noktasındaki boş halka, bu değerin kullanılmadığını gösterir. Altın nokta f(2) = 1’i işaretler.",
+        "x değeri 2’den farklıyken kural x + 1. Altın nokta ise tam 2’de seçtiğin değeri gösteriyor. İki yandaki işareti bu noktadan ayrı izle.",
       ],
       [
         "Girdi bandını seç",
-        "2 çevresindeki girdiler, 3 çevresindeki çıktı bandına düşüyor. İki bandın genişliği birlikte daralır.",
+        "Turkuaz şeridi daralttıkça iki işaretin yüksekliklerini oku. İkisi aynı sayıya mı yaklaşıyor? Merkezde seçtiğin değerle karşılaştır.",
       ],
       [
         "Merkezi dışarıda tut",
-        "x tam 2 olmadığı sürece |f(x)−3| = |x−2|. İstenen çıktı toleransı ne kadar küçükse aynı büyüklükte girdi toleransı yeterlidir.",
+        "İşaretler 3’e yaklaşıyor. x ≠ 2 iken |f(x) − 3| = |x − 2| olduğu için girdi ile çıktıdaki uzaklıklar eşit. Süreklilik için f(2) de bu limite eşit olmalı.",
       ],
     ],
     (g, t) => {
@@ -253,8 +253,17 @@
       axis(g, 105, 318, 553, 259);
       g.line(X(0), Y(1), X(4), Y(5), C.ice, 3);
       g.circle(X(2), Y(3), 8, C.night, C.ice, 3);
+      for (const sign of [-1, 1]) {
+        const v = 2 + sign * d, y = Y(v + 1), x = X(v);
+        const color = sign < 0 ? C.sky : C.ice;
+        dash(g, x, y, x, Y(0), color);
+        token(g, x, y, color, 6);
+        ink(g, sign < 0 ? 174 : 559, 47, (sign < 0 ? "Soldan  " : "Sağdan  ") + F(v + 1), 21, color);
+      }
+      ink(g, X(2), 341, "2", 18);
       token(g, X(2), Y(center), C.sun, 7);
-      ink(g, X(2) + 22, Y(center) + 23, "f(2) = " + center, 17, C.sun, "left");
+      ink(g, 692, Y(center) + 6, "f(2) = " + center, 18, C.sun);
+      dash(g, X(2) + 10, Y(center), 638, Y(center), C.sun);
       note(g, "Merkez dışındaki yakın değerler", "ε = δ = " + F(d, 2));
     },
     {

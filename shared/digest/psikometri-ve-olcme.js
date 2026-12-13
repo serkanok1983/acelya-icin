@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["psikometri-ve-olcme"] = {
   tagline:
     "Bir yeteneği cetvelle ölçemezsin; psikometri onu yanıtların arasındaki ilişkilerden çıkarır. Güvenirlik, geçerlik, faktörler, madde tepki kuramı ve normlar: hepsi benzetilmiş verilerle, elinin altında.",
   hook:
-    "1904'te Charles Spearman bir okuldaki 22 öğrencinin Klasikler, Fransızca, İngilizce ve Matematik derecelerini, ses ayırt etme ve müzik ölçümleriyle karşılaştırdı: bütün korelasyonlar pozitifti. Aynı tablo bu sayfada açılıyor; tek faktörlü bir model ondan, Wikipedia'da yayımlanan altı g yükünü üç basamağına kadar yeniden çıkarıyor. Ama o altı sayı neyin ölçüsü?",
+    "Bir testten 39 alan kişinin sonucu başka bir testteki 39 puanla karşılaştırılabilir mi? Önce kendi grubunun ortalamasına ne kadar uzak olduğuna bak. İki cetvelde tek bir çizgiyi izleyerek ham puanın standart puana nasıl dönüştüğünü gör.",
   predict: "Ham puanın karşılığı standart cetvelde ellinin hangi tarafına düşecek?",
   transfer: {
     prompt: "Bir müzik kulağı sınavında öğrencilere iki sesi dinletip aralığı nota adlarıyla yazmalarını istiyorsun. Aynı aralığı mırıldanabilen birinin düşük puan alması ne düşündürür?",

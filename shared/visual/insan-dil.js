@@ -268,12 +268,12 @@
   add(
     "anlambilim-ve-edimbilim",
     "Aynı ziyaretler, iki kapsam",
-    "Görev çizelgesinde üç hemşire ile dört hastanın ziyaretleri işaretleniyor.",
+    "Her sütunun dolmasıyla tek satırın dolmasını ayrı ayrı denetle. Aynı cümlenin iki okuması hangi çizelgede birbirinden ayrılıyor?",
     [
       ["Satırı oku", "Her satır bir hemşire, her sütun bir hastadır. Bir mühür bir ziyareti gösterir."],
       [
         "Bir hemşire",
-        "“Bir hemşire her hastayı ziyaret etti” diyebilmek için en az bir satırın dolu olması gerekir.",
+        "Aynı hemşirenin dört hastayı da ziyaret ettiği okumasını sına. Bunun için tek bir satırda dört mühür aramalısın.",
       ],
       [
         "Her hasta",
@@ -299,13 +299,35 @@
         g.text(186, 145 + y * 58, "Hemşire " + (y + 1), 18, ink, "right");
         for (let x = 0; x < 4; x++) g.rect(251 + x * 82, 115 + y * 58, 64, 44, null, "#b8a98e", 1.4);
       }
+      const count = [0, 0, 0];
+      g.text(648, 99, "Ziyaret", 18, ink, "center");
       cells.forEach(([r, c], i) => {
-        let p = g.phase(t, i * 0.16, 0.3 + i * 0.16);
-        if (p) g.circle(283 + c * 82, 137 + r * 58, 13 * p, sea);
+        const p = g.phase(t, i * 0.16, 0.3 + i * 0.16);
+        const x = 283 + c * 82;
+        if (p) {
+          const y = 137 + r * 58;
+          g.circle(x, y, 13 * p, sea);
+          const trace = g.phase(t, 0.25 + i * 0.16, 0.48 + i * 0.16);
+          if (trace > 0) {
+            const end = y + (282 - y) * trace;
+            g.line(x, y, x, end, "#26716b66", 3);
+            if (trace < 1) g.circle(x, end, 6, sea);
+          }
+        }
+        if (p === 1) count[r]++;
+        if (t >= 0.48 + i * 0.16) {
+          g.line(x - 9, 297, x - 1, 304, sea, 4);
+          g.line(x - 1, 304, x + 12, 289, sea, 4);
+        }
       });
+      for (const [r, n] of count.entries()) {
+        g.text(648, 145 + r * 58, n + " / 4", 20, n === 4 ? sea : ink, "center");
+        if (n === 4) g.rect(245, 110 + r * 58, 322 * g.phase(t, 0.78, 0.98), 54, null, sea, 3);
+      }
+      g.text(186, 304, "Ziyaret edildi", 17, ink, "right");
       caption(
         g,
-        g.choice ? "Dört hastayı farklı kişiler ziyaret etti." : "Bir kişi dört hastayı da ziyaret etti.",
+        t < 0.78 ? "Dört ziyaret aynı satırda mı?" : g.choice ? "Ziyaretler üç hemşireye dağıldı." : "Bir kişi dört hastayı da ziyaret etti.",
       );
     },
     ["Dolu satır", "Dağılmış ziyaretler"],
@@ -500,7 +522,7 @@
       ["Söz", "“Görevim burada kalmak” sözünün yanında trenin ayrılması görünür hâle gelir."],
       [
         "Eylem",
-        "Memur anahtarı amirine götürür. Aynı ayrılış sahnesi ödev, istek ve geçim üzerinden ayrı ayrı yorumlanabilir.",
+        "Memur anahtarı meydanda amirine veriyor. Bu hareket kalma sözüyle uyuşuyor. Memurun işini kaybetmekten korktuğunu söylemek için metinde başka hangi ipucunu arardın?",
       ],
     ],
     (g, t) => {
@@ -518,10 +540,18 @@
       }
       ctx.restore();
       g.line(54, 182, 746, 182, ink, 3);
-      key(g, g.choice ? 230 + 261 * t : 534 - 261 * t, 245, 1.15);
+      const walk = g.phase(t, 0.12, 0.93);
+      const left = g.choice ? 371 + 117 * walk : 371 - 210 * walk;
+      const y = g.choice ? 247 - 127 * walk : 247;
+      g.line(399, 272, 399 + (g.choice ? 117 : -210) * walk, 272, sea, 3);
+      g.circle(399, 272, 5, red);
+      if (g.choice && walk > 0.6) g.rect(left - 20, y - 17, 91, 37, "#20323b");
+      key(g, left, y, 1.15);
+      g.text(177, 306, "Meydan · amir", 19, ink, "center");
+      g.text(609, 306, "Trenin yönü →", 19, ink, "center");
       caption(
         g,
-        g.choice ? "Anahtar trenin gittiği yönde ilerliyor." : "Tren sağa giderken anahtar meydana dönüyor.",
+        t < 0.35 ? "“Görevim burada kalmak.”" : g.choice ? "Anahtar trenin gittiği yönde ilerliyor." : "Tren sağa giderken anahtar meydana dönüyor.",
       );
     },
   );
@@ -536,7 +566,7 @@
       null,
       [
         "Tren yine perondan ayrılır. Memurun görev hakkında söylediği söz değişmez.",
-        "Anahtarı taşıyan el bu kez trenle aynı yöne gider.",
+        "“Görevim burada kalmak” diyen memurun anahtarı trenle aynı yöne gidiyor. Sözle eylem arasındaki farkı izle.",
         "Memurun trene binmesiyle söz ve eylem arasında gerilim doğar. Sözün içtenliği ve koşullar yeni yorumlara açılır.",
       ],
     ],
@@ -825,22 +855,48 @@
     "Saatin sustuğunu kim söylüyor?",
     "Aynı bilgi doğrudan anlatılabilir ya da bir defterdeki cümleye dayandırılabilir.",
     [
-      ["Olay", "Saat dörtte duruyor. Olay çizimde iki sürümde de aynı kalır."],
+      ["Olay", "Saatin iki ibresini izle. Cümlenin nasıl aktarıldığını değiştirince saatin durduğu an da değişir mi?"],
       ["Ses", "İlk sürümde bilgi anlatıcının sözüdür. İkincisinde anlatıcı defterde yazılanı aktarır."],
       [
         "Dayanak",
-        "Defterin doğruluğu sorgulanabilirse ikinci sürümde saat hakkındaki bilgimizi yeniden tartmak gerekir.",
+        "Defter yazarı zamanı yanlış hatırlamış olabilir mi? Dış sesin olayı anlattığı sürümde aynı kuşkuyu kime yöneltirdin?",
       ],
     ],
     (g, t) => {
       const minute = 56 + 4 * g.phase(t, 0, 0.55);
       clock(g, 218, 166, 54, (minute * Math.PI) / 30, ((3 + minute / 60) * Math.PI) / 6);
+      const progress = (minute - 56) / 4;
+      g.line(100, 286, 336, 286, "#b6a785", 3);
+      for (let i = 0; i <= 4; i++) g.line(100 + 59 * i, 279, 100 + 59 * i, 293, honey, 2);
+      g.line(100, 286, 100 + 236 * progress, 286, red, 3);
+      g.circle(100 + 236 * progress, 286, 7, red);
+      g.text(100, 318, "03.56", 19, ink, "center");
+      g.text(336, 318, "04.00", 19, ink, "center");
       if (g.choice) {
         g.rect(448, 95, 242, 153, "#e1c599", ink);
         for (let n = 0; n < 4; n++) g.line(466, 142 + 21 * n, 670, 142 + 21 * n, "#b6a785", 1);
       }
+      const relay = g.phase(t, 0.44, 0.98);
+      if (relay > 0) {
+        g.line(288, 166, 288 + 146 * relay, 166, sea, 3);
+        g.circle(288 + 146 * relay, 166, 6, sea);
+      }
+      g.text(562, 79, g.choice ? "Defter sayfası" : "Anlatıcının sesi", 19, ink, "center");
+      if (!g.choice) {
+        for (let j = 0; j < 40; j++) {
+          const x = 455 + j * 5.5;
+          const h = 2 + 13 * Math.abs(Math.sin(j * 0.74) * Math.cos(j * 0.41));
+          g.line(x, 121 - h, x, 121 + h, j < relay * 40 ? sea : "#b9ad9b", 3);
+        }
+      }
+      g.ctx.save();
+      g.ctx.beginPath();
+      g.ctx.rect(447, 143, 240 * Math.min(relay * 1.6, 1), 36);
+      g.ctx.rect(447, 179, 240 * g.phase(relay, 0.55, 1), 42);
+      g.ctx.clip();
       serif(g, 559, 169, "Saat tam dörtte", 24);
       serif(g, 559, 205, "sustu.", 26, red);
+      g.ctx.restore();
       caption(g, g.choice ? "Anlatıcı defterden aktarıyor." : "Anlatıcı olayı doğrudan bildiriyor.");
     },
     ["Anlatıcının sözü", "Defterdeki kayıt"],

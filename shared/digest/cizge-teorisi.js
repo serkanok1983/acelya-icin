@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["cizge-teorisi"] = {
   tagline:
     "Yedi köprü, beş nokta, dört renk: çizge kuramının teoremleri resme bakarak değil, sayarak kanıtlanır. Dereceleri, ağaçları, renkleri ve yüzleri say; sayfa her sonucu teoremin verdiği değerle yan yana koyar.",
   hook:
-    "Königsberg'in yedi köprüsünü her birinden bir kez geçerek dolaşabilir misin? Beş noktayı ikişer ikişer, hiçbir çizgi ötekini kesmeden birleştirebilir misin? Dört renk her haritaya yeter mi? Üç sorunun cevabı da çizime uzun uzun bakarak değil, bir şeyleri sayarak bulunur: dereceleri, kenarları, yüzleri.",
+    "Königsberg’in yedi köprüsünü her birinden bir kez geçerek dolaşma sorusuna daha küçük bir haritayla yaklaş. Burada dört ada ve en fazla beş köprü var. Bir adadan kaç köprü çıktığını sayarak yolculuğun nerede biteceğini bulabilir misin?",
   predict: "Her köprüyü bir kez geçersen A adasından başlayan yol nerede biter?",
   transfer: {
     prompt: "Bir müzede dört salonun her biri diğer üçünün her birine birer geçitle bağlı. Her geçidi tam bir kez kullanarak bütün geçitleri dolaşabilir misin?",

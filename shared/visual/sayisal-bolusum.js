@@ -467,38 +467,53 @@
   add(
     "girdi-cikti-gereksinimi",
     "Atölyenin kendi kullandığı parça",
-    "Teslim edilecek 80 parçaya bir de üretimin içinde kullanılan parçaları ekle. Her yeni tur kendinden küçük bir ek gereksinim doğurur.",
+    "Atölyenin kendisi için ürettiği her birim yeni bir malzeme ihtiyacı doğuruyor. Her turda bu ihtiyacın ne kadar küçüldüğünü izle.",
     [
       [
         "Siparişi ayır",
-        "Dışarı teslim edilecek ürün sayısı 80. Üretilen her parçanın dörtte biri kadar ara girdiyi aynı atölye sağlıyor.",
+        "Turkuaz dilim müşteriye gidecek 80 birimi gösteriyor. Her dört birim üretim için atölyenin bir birim de kendi ürününden kullanması gerekiyor.",
       ],
       [
         "İç gereksinimi izle",
-        "80 için 20, bu 20 için 5, sonra 1,25 birim gerekir. İç gereksinimi göz ardı etmek üretim miktarını düşük gösterir.",
+        "İlk 80 birim için 20, o 20 için de 5 birim gerekir. Sıradaki 1,25 birimi eklediğinde dört dilimin toplamını oku.",
       ],
       [
         "Döngüyü kapat",
-        "Bütün turlar toplandığında brüt üretim 80 / 0,75 ≈ 106,67 olur. Bunun 80’i nihai kullanıma gider.",
+        "Dört dilim 106,25 birim eder. Kalan küçük dilimleri de eklersen toplam üretim 80 / (1 − 0,25) ≈ 106,67 birime yaklaşır.",
       ],
     ],
     (g, t) => {
       const share = g.choice ? 0.5 : 0.25;
       const vals = Array.from({ length: 4 }, (_, i) => 80 * share ** i);
+      const colors = [C.ice, C.sun, C.sky, C.red];
+      const limit = 80 / (1 - share), scale = 4.2;
+      const radius = (i) => 22 + 30 * Math.sqrt(vals[i] / 80);
+      let sum = 0;
+      g.rect(64, 294, limit * scale, 18, C.tile, C.grid, 1);
       for (let i = 0; i < 4; i++) {
+        const fill = i === 0 ? 1 : ease(part(t, 0.2 + (i - 1) * 0.25, 0.45 + (i - 1) * 0.25));
+        if (!fill) continue;
+        g.rect(64 + sum * scale, 294, vals[i] * fill * scale, 18, colors[i]);
+        sum += vals[i] * fill;
         const x = 102 + i * 192,
           y = 160 + (i % 2) * 66,
-          r = 14 + 38 * Math.sqrt(vals[i] / 80);
-        node(g, x, y, r, F(vals[i]), [C.ice, C.sun, C.sky, C.red][i]);
+          r = radius(i);
+        node(g, x, y, r, F(vals[i]), colors[i]);
+        if (fill < 1) g.circle(x, y, r + 6, null, colors[i], 2);
         if (i < 3) {
           const X = x + 192,
-            Y = 160 + ((i + 1) % 2) * 66;
-          arrow(g, x + r + 5, y, X - r + 2, Y, C.grid, 3);
-          const u = part(t, 0.06 + i * 0.22, 0.36 + i * 0.22);
-          token(g, L(x + r + 5, X - r + 2, u), L(y, Y, u), C.sun, 6);
+            Y = 160 + ((i + 1) % 2) * 66,
+            target = X - radius(i + 1) - 5;
+          arrow(g, x + r + 5, y, target, Y, C.grid, 3);
+          const u = part(t, 0.03 + i * 0.25, 0.22 + i * 0.25);
+          if (u > 0 && u < 1) token(g, L(x + r + 5, target, u), L(y, Y, u), C.sun, 6);
         }
       }
-      note(g, g.choice ? "Her ok  × ½" : "Her ok  × ¼", vals.map((v) => F(v)).join(" + ") + " + …");
+      ink(g, 64, 66, "Birikmiş üretim  " + F(sum), 26, C.white, "left");
+      ink(g, 736, 66, "İç kullanım  " + (g.choice ? "½" : "¼"), 23, C.sun, "right");
+      const end = 64 + limit * scale;
+      g.line(end, 286, end, 320, C.sun, 3);
+      note(g, "Teslimat 80 birim", t < 0.96 ? "Toplam kaça yaklaşır?" : "Tüm turlar  " + (g.choice ? "= " : "≈ ") + F(limit));
     },
     {
       label: "Üretimdeki ara girdi katsayısı",
@@ -511,8 +526,8 @@
         null,
         [
           "Dışarı teslim edilecek ürün sayısı yine 80. Bu kez üretilen her iki birim için bir birim ara girdi gerekiyor.",
-          "Turkuaz 80’den sonra 40, 20 ve 10 gelir. Dairelerdeki değerleri ikinci koşulla karşılaştır.",
-          "Toplam gereksinim 80 / (1 − 0,5) = 160 birimdir.",
+          "80’e önce 40, sonra 20 ve 10 ekle. Dört dilimin toplamını ilk koşuldaki toplamla karşılaştır.",
+          "Dört dilim 150 birim eder. Sonraki dilimler kalan 10 birimi tamamlar. Toplam gereksinim 80 / (1 − 0,5) = 160 birimdir.",
         ],
       ],
     },

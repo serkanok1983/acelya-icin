@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
   "slug": "sosyolojinin-kuruculari",
-  "predict": "Saat kayıtlarının yanında kaç kişinin bir başkasıyla geldiğine ilişkin işaret göreceksin?",
+  "predict": "Geliş saatlerinin yanında birlikte gelen kaç çift göreceksin?",
   "transfer": {
     "prompt": "Bir apartmanda herkes kapısının önünü süpürüyor. Durkheim ve Weber’in yaklaşımlarını izlesen aynı davranış için apartman sakinlerine hangi farklı soruları sorardın?",
     "answer": "Durkheim’ın yaklaşımıyla, bir komşu süpürmediğinde çevresinden nasıl bir tepki gördüğünü araştırabilirsin. Weber’in yaklaşımıyla süpüren kişiye bu davranışın kendisi için ne anlam taşıdığını sorarsın. Ortak bir alışkanlığın ardında farklı gerekçeler bulabilirsin."
@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
   "level": "Lise–Lisans",
   "minutes": 45,
   "tagline": "Bir okul kulübü neden aynı kuralları izler? Comte, Durkheim, Weber, Simmel ve Tönnies ile veri birimini ve açıklama düzeyini değiştir.",
-  "hook": "Bir kulübün toplantısına neredeyse herkes zamanında geliyor. Bunu anlatmak için yoklamaya, yazılı kurala, üyelerin gerekçelerine ya da aralarındaki bağlara mı bakarsın?",
+  "hook": "Dört kulüp üyesi toplantıya erken geliyor. İkisini aynı dakikada kaydetmiş olman, birlikte geldiklerini kanıtlar mı? Bir gözlemcinin tuttuğu saat çizelgesiyle kapıda gördüğü eşleşmeleri ayrı ayrı oku.",
   "bigIdea": "Düzenlilik, toplumsal olgu, aktörün anlamı ve ilişkinin biçimi aynı gözlem için ayrı araştırma soruları üretir.",
   "story": [
     "Comte, Pozitif Felsefe Dersleri’nde (1830–1842) toplumun düzenini ve değişimini bilimsel olarak incelemeyi amaçladı. Tarihin aşamalarına ilişkin görüşleri sosyolojinin kuruluş bağlamını anlamaya yarar. Durkheim Sosyolojik Yöntemin Kuralları’nda (1895), toplumsal olguların bireye dışarıdan gelen ve davranışa baskı uygulayabilen özelliklerini araştırdı.",

@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Alıntı, gönderme, parodi ve anlatı aktarımını incele, bir roman sahnesinin görüntü ve sesle nasıl değiştiğini karşılaştır.",
-  "hook": "Bir odanın içini anlatıcının duygularıyla biliyorsun. Kamera aynı bilgiyi yüzü göstermeden ya da sesi kullanarak nasıl verebilir?",
+  "hook": "Bir romanı filme uyarlıyorsun. “Saat tam dörtte sustu” cümlesini bir dış ses mi söylesin, yoksa kamera eski bir defterde bu satırı mı bulsun? Cümle aynı kaldığında bile izleyicinin güvenmesi gereken kaynak değişebilir.",
   "bigIdea": "Metinlerarası okuma kaynakla yeni yapıt arasındaki ilişkiyi, uyarlama okuması da biçim değiştiğinde yapılan anlatı tercihlerini inceler.",
   "story": [
     "Bir yapıt önceki metnin cümlesini aktarabilir, bir ad veya ayrıntıyla onu çağırabilir, biçimini taklit edip başka bir etki yaratabilir. İlişki kimi zaman açık bir atıfla, kimi zaman tekrarlanan yapı veya sahneyle anlaşılır. Kaynağı tanımak, yeni bağlamdaki işlevi açıklamak için başlangıç sağlar.",

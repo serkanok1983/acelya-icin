@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Şüpheye dayanıklı bir başlangıç, tek töz ve yeter neden nasıl savunulur? Üç rasyonalistin aynı kesinlik beklentisini nasıl ayırdığını incele.",
-  "hook": "Bir düşünceyi sorgularken onun yanlış olabileceğini kabul edersin. Kendi sorgulama etkinliğini aynı anda yok sayman mümkün mü?",
+  "hook": "“Kitap masada” ve “İki artı iki dört eder” cümlelerinin ikisi de başlangıçta doğru. Kitabı kaldırınca hangisi yanlış olabilir? Bir önermeyi çelişkiye düşmeden reddedip edemeyeceğini düşün.",
   "predict": "Son karede kitabın hâlâ masada olduğunu söylemek doğru olacak mı?",
   "transfer": {
     "prompt": "Bir satranç oyununda beyazın üç geçerli hamlesi var. Oyuncu kalesini ilerletiyor. Leibniz’in yeter neden ilkesine göre “Kurallar buna izin veriyor” açıklaması neden eksik kalır?",

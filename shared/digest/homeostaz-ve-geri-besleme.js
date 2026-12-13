@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["homeostaz-ve-geri-besleme"] = {
   tagline:
     "Ayar noktası, algılayıcı, denetleyici ve etkileyici: aynı döngü glukozu, vücut ısısını ve iki durumlu bir anahtarı yönetir. Kazancın hatayı nasıl böldüğünü, gecikmenin neden salınım doğurduğunu ölç.",
   hook:
-    "22 °C'lik bir odada hiçbir düzenleme yapmayan bir vücut, modelde 28,94 °C'ye kadar soğurdu; titreme, terleme ve damar ayarı birlikte onu 36,66 °C'de tutar. Peki düzeltme bu kadar güçlüyse neden tam 37 °C'ye varamaz, ve kazancı daha da artırmak neden bir noktadan sonra dengeyi bozar?",
+    "İki düzenekte de aynı kısa süreli sıcaklık artışı var. Birinde düzeltme daha güçlü. Isı girişi kesildikten sonra iki düzey hedefe aynı hızla mı döner? Mavi okları izleyerek düzeltmenin neye bağlı olduğunu bul.",
   bigIdea:
     "Negatif geri besleme sapmayı ölçüp ona karşı koyar ve hatayı (1 + K) kadar küçültür ama sıfırlamaz; algılamadaki gecikme kazanca bir tavan koyar, pozitif geri besleme ise küçük bir itkiyi büyütüp sistemi bir durumdan ötekine geçirir.",
   story: [

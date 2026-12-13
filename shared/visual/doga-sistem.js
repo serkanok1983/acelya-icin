@@ -452,7 +452,7 @@
     [
       [
         "Başlangıç izini gör",
-        "Turkuaz nokta arabanın konum kestirimi, çevresindeki aralık tek boyutlu belirsizliğin şematik ölçüsüdür.",
+        "Üstte araba, altta beyaz noktayla konum tahmini var. Turkuaz çizgi, tahminin ne kadar belirsiz olduğunu gösteriyor.",
       ],
       [
         "Teker sayımıyla ilerle",
@@ -460,19 +460,19 @@
       ],
       [
         "Yer işaretini oku",
-        "Araç zemindeki bilinen işaretten geçtiğinde yeni bir ölçüm gelir. Bu örnekte konum düzeltir ve belirsizlik aralığı daralır.",
+        "Araba işareti okuyunca konum tahminini düzeltir. Daralan aralığın yolun kalanında yeniden genişlemesine dikkat et.",
       ],
     ],
     (p, t) => {
       const event = 0.58,
-        x = 106 + 551 * t,
+        x = 119 + 451 * t,
         corrected = !p.choice && t >= event,
         age = corrected ? t - event : t,
         w = (corrected ? 12 : 16) + age * 103,
         shift = corrected ? -4 + 14 * (t - event) : 26 * t;
       p.box(62, 133, 680, 99, deep, dim, 12);
       p.line(87, 211, 720, 211, faint, 3);
-      const marker = 106 + 551 * event;
+      const marker = 119 + 451 * event;
       p.path(
         [
           [marker, 215],
@@ -487,10 +487,16 @@
       p.cart(x, 199, 57, sky, 14 * t);
       p.line(x + shift - w, 263, x + shift + w, 263, sea, 6);
       p.dot(x + shift, 263, 8, white);
+      p.dash(x, 212, x, 293, sky);
+      for (const edge of [x + shift - w, x + shift + w]) p.line(edge, 251, edge, 275, sea, 3);
+      p.text(400, 63, "Belirsizlik aralığı", 21, white);
+      p.line(274, 98, 526, 98, dim, 4);
+      p.line(400 - w, 98, 400 + w, 98, sea, 6);
+      p.text(547, 98, fmt(w * 2, 0) + " birim", 19, sea, "left");
       p.text(
         400,
         335,
-        !corrected ? "Teker sayımından konum kestiriliyor" : "Yer işareti okundu • kestirim düzeltildi",
+        t < event ? "Tekerlek dönüşleri sayılıyor" : corrected ? "İşaret okundu · tahmin düzeltildi" : "İşaret örtülü · yeni ölçüm yok",
         20,
       );
     },
@@ -498,7 +504,7 @@
       label: "Zemindeki konum işaretinin okunması",
       options: ["İşaret okunuyor", "İşaret örtülü"],
       results: [
-        "Araç bilinen işareti okuduğunda konum kestirimi düzelir ve turkuaz belirsizlik aralığı daralır.",
+        "Araba işareti okuduğunda konum tahminini düzeltir. Turkuaz aralık daralır, yolun kalanında yeniden genişler.",
         "İşaretin üstünden ölçüm almadan geçince aralık daralmaz. Model teker sayımından gelen belirsizliği biriktirmeye devam eder.",
       ],
       captions: [
@@ -575,7 +581,7 @@
       ],
       [
         "Sınıra yaklaş",
-        "Hedef iki kol boyu uzağa yaklaşınca iki çözüm birbirine yaklaşır ve tam uzamada tek konuma iner.",
+        "İki çember birbirine dıştan teğet olduğunda kol dümdüz uzanır. Dirseğin gelebileceği tek bir nokta kalır. İki başlangıçta da son konum aynı. İzler nasıl farklılaşıyor?",
       ],
     ],
     (p, t) => {
@@ -588,6 +594,18 @@
         el = Y + (p.choice ? 1 : -1) * h;
       p.ellipse(A, Y, L, L, null, dim);
       p.ellipse(X, Y, L, L, null, dim);
+      p.dash(m, Y - h, m, Y + h, sky);
+      const sign = p.choice ? 1 : -1;
+      p.trace(v => {
+        const offset = 50 + 77 * v;
+        return [A + offset, Y + sign * Math.sqrt(Math.max(0, L ** 2 - offset ** 2))];
+      }, 0, t, sun, 4);
+      p.dot(A + 50, Y + sign * Math.sqrt(L ** 2 - 50 ** 2), 6, sun);
+      p.text(695, 139, "İki dirsek", 18);
+      p.text(695, 164, "arası", 18);
+      p.text(695, 205, fmt(2 * h, 0) + " birim", 21, sky);
+      p.line(635, 238, 755, 238, dim, 5);
+      p.line(635, 238, 635 + 120 * h/L, 238, sky, 5);
       p.path(
         [
           [A, Y],
@@ -674,11 +692,11 @@
       ],
       [
         "Rafı boşalt",
-        "Büyük parti daha az sayıda teslimat, daha çok ortalama stok getirir. Küçük partiyle raf daha sık dolar.",
+        "Her kutu satıldığında soldaki rafı ve sağdaki izi birlikte oku. Anında teslimat dik bir sıçrama yaratır. Satış sürdükçe aşağı inen çizgi bir testere dişini tamamlar.",
       ],
       [
         "Döngü ortalamasını say",
-        "Her çevrimde seviye tam partiden sıfıra doğrusal iner. Ortalama stok parti büyüklüğünün yarısıdır.",
+        "Her çevrimde stok eşit hızla azalır. Bu yüzden zamana göre ortalama stok en yüksek ve en düşük düzeyin tam ortasındadır. Kesikli çizginin yerini iki teslimat büyüklüğü için karşılaştır.",
       ],
     ],
     (p, t) => {
@@ -686,12 +704,24 @@
         used = 32 * t,
         stock = used === 32 ? 0 : batch - (used % batch);
       for (const i of seq(16)) {
-        const X = 217 + (i % 8) * 48,
-          Y = 219 - Math.floor(i / 8) * 53;
-        p.box(X, Y, 36, 38, i + 0.5 <= stock ? sun : deep, i + 0.5 <= stock ? null : dim, 2);
+        const x = 66 + (i % 4) * 59, y = 234 - Math.floor(i / 4) * 48;
+        p.box(x,y,48,41,deep,dim);
+        const height = 41 * phase(stock,i,i+1);
+        if (height > 0) p.box(x,y + 41 - height,48,height,sun);
       }
-      p.line(200, 261, 606, 261, faint, 4);
-      p.text(400, 114, "Geçen talep   " + fmt(used, 0) + " birim", 21);
+      p.line(57,280,306,280,faint,3);
+      const X = val => 379 + 10.8 * val, Y = count => 280 - 12 * count;
+      p.line(X(0),Y(0),X(32),Y(0),faint,2);
+      p.line(X(0),Y(0),X(0),Y(17),faint,2);
+      for (const level of [0,8,16]) p.text(354,Y(level),level,18,faint);
+      p.dash(X(0),Y(batch/2),X(32),Y(batch/2),sky);
+      const path = [[X(0),Y(batch)]];
+      for (let v=batch; v<=used && v<32; v+=batch) path.push([X(v),Y(0)],[X(v),Y(batch)]);
+      path.push([X(used),Y(stock)]);
+      p.path(path,sea,4);
+      p.dot(X(used),Y(stock),6,sun);
+      p.text(182,54,"Stok  " + fmt(stock),21,sun);
+      p.text(563,54,"Toplam satış  " + fmt(used),21);
       p.text(400, 337, "Parti " + batch + "     ·     Ortalama stok " + batch / 2, 22);
     },
     {

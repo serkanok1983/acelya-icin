@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["normal-dagilim"] = {
   tagline:
     "Zar ortalamaları, ölçüm hataları, anket sonuçları: birbirine benzemeyen rastlantılar toplandıkça aynı çana döner. Merkezi limit teoremi nedenini anlatır, standart hata bedelini: dört kat ölçüm, iki kat kesinlik.",
   hook:
-    "Galton tahtasına bırakılan bir top on iki sıra çiviye çarpar; her çivide yazı tura atar gibi sağa ya da sola sapar ve nereye düşeceğini kimse söyleyemez. Bin top bırakırsan ise ortadaki kutuya yaklaşık 226 topun düşeceğini önceden hesaplarsın. Aynı çan zar ortalamalarında, ölçüm hatalarında, anket sonuçlarında da çıkar: kimsenin ayarlamadığı bu düzen nereden geliyor?",
+    "Bir boncuğun 55 mm çizgisinde durduğunu düşün. Ortalama 50 mm ise bu fark büyük mü? Dağılımın ne kadar geniş olduğuna bakmadan karar veremezsin. Galton tahtasındaki yığını andıran noktaları iki ayrı cetvelle oku.",
   bigIdea:
     "Aynı dağılımdan bağımsız çekilen ve varyansı sonlu olan n değerin ortalaması <span class=ov>x</span>, değerlerin kendi dağılımı ne olursa olsun, n büyüdükçe merkezi μ, standart sapması σ/√n olan bir çan eğrisine, <strong>normal dağılıma</strong> yaklaşır: <em>merkezi limit teoremi</em> budur.",
   story: [

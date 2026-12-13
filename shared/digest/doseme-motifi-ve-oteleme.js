@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["doseme-motifi-ve-oteleme"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir seramik bordürünün ortasından bakıyorsun. Komşu iki motifin merkezleri aynı uzaklıktayken desenin kendini hangi kaydırmada yinelediğini nasıl bulursun?",
-  "hook": "Komşu iki motifin merkezleri aynı uzaklıktayken desenin kendini hangi kaydırmada yinelediğini nasıl bulursun?",
+  "hook": "Bir seramik şeridinde komşu üçgenlerin merkezleri 40 birim aralıklı. Şeridin bir kopyasını 40 birim kaydırdığında merkezler örtüşüyor. Peki sivri uçlar da aynı yöne bakacak mı?",
   "predict": "Üçgenler döndükten sonra ilk üçgenin yönü kaç adım ötede yinelenecek?",
   "transfer": {
     "prompt": "Bir bordürde her 3 cm’de bir yaprak var. Renkler sarı ve yeşil diye sırayla değişiyor, yaprak uçlarıysa yukarı, yukarı, aşağı düzenini izliyor. Desen kaç santimetrede bir yinelenir?",
     "answer": "Renk iki adımda, yön üç adımda başlangıç düzenine döner. İki düzenin birlikte tekrarı için gereken en küçük adım sayısı altıdır. Her adım 3 cm olduğundan bordürü 18 cm kaydırınca hem renkler hem yönler çakışır."
   },
-  "bigIdea": "Üçgenlerin yönleri de eş olduğu için komşu merkez aralığı tüm iç desenin tekrar adımıdır. Yalnızca 40 birim kaydırıldığında merkezler çakışır ama uçlar ters düşer.",
+  "bigIdea": "Bir <strong>öteleme</strong> sırasında biçimleri döndürmeden aynı yönde ve aynı miktarda kaydırırsın. Uçlar hep sağa bakıyorsa 40 birim yeter. Yönler sırayla değişiyorsa 40 birimde merkezler çakışır ama uçlar ters düşer. Aynı yön iki adımda, yani 80 birimde yeniden bulunur.",
   "story": [
     "Bir seramik bordürünün ortasından bakıyorsun. Ustalar üçgenleri eşit aralıklarla yerleştirmiş. Bir bordürde tüm sivri uçlar aynı yöne bakıyor, diğerinde yön değişiyor. Hayalinde şeffaf bir kopyayı sağa kaydır ve hem merkezleri hem de uçları çakıştır.",
     "“Altı üçgenin her biri sağa bakıyor. Merkezler arasındaki adım 40 birim.” “Üçgenler sırayla sağa ve sola bakıyor. Merkezler yine 40 birim aralıklı.” Desenin yön dizisi iki konumda bir başa döner. İç bölgedeki en küçük pozitif yatay tekrar 80 birimdir. Altı parçalık çizimin iki ucunu dışarıda bırakıp desenin aynı kuralla sürdüğünü varsaydık. Sonlu bir bordür tüm dış sınırıyla birlikte sıfırdan farklı bir kaydırmada kendisiyle çakışmaz."

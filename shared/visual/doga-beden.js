@@ -99,15 +99,15 @@
   add(
     "bagisiklik-ve-mikrobiyoloji",
     "Bellekte kalan hücreler",
-    "Bir karşılaşmadan sonra aynı özgüllükteki hücre grubunu izle. İkinci bir karşılaşma olursa grubun izi nasıl değişir?",
+    "Aynı işareti tanıyan hücreleri izle. Soldaki simgelerle sağda çizilen eğriyi eşleştir. İlk tepeden sonra sarı çerçeveyle hangi grup işaretleniyor?",
     [
       [
         "İlk karşılaşmayı işaretle",
-        "Şemadaki tek hücre belirli bir işareti tanıyan grubu temsil eder. Gösterim zamanı ve sayıları ölçeklendirmez.",
+        "Şemadaki simgeler ve zaman aralıkları temsilîdir. İlk karşılaşmayı I işaretiyle gösteriyoruz. Mavi kesikli çizgi ilk tepenin yüksekliğini kaydeder.",
       ],
       [
         "Yanıtın ardından say",
-        "Grup önce büyür, ardından küçülür. Bu aşamada az sayıda uzun ömürlü bellek hücresi kalabilir.",
+        "Grup önce büyür, ardından küçülür. Sarı çerçeveli üç simge, ilk yanıtın ardından kalan uzun ömürlü bellek hücrelerini temsil eder.",
       ],
       [
         "Son kaydı oku",
@@ -135,11 +135,12 @@
         memory = t >= 0.5;
       p.ellipse(237, 170, 133, 102, deep, dim, 3);
       for (const i of seq(n)) {
-        const a = i * 2.39996,
-          r = Math.sqrt(i) * 13.5,
-          x = 237 + 1.35 * r * Math.cos(a),
-          y = 171 + r * Math.sin(a),
-          s = n < 5 ? 15 : 10;
+        // İçteki üç simge aynı yerde kalsın. Yeni simgeleri çevrelerine sırala.
+        const [start, slots, radius] = i < 3 ? [0, 3, 20] : i < 13 ? [3, 10, 48] : [13, 16, 77];
+        const a = tau * (i - start) / slots - Math.PI / 2,
+          x = 237 + 1.28 * radius * Math.cos(a),
+          y = 171 + radius * Math.sin(a),
+          s = i < 3 ? 12 : 10;
         p.dot(x, y, s, water, memory && i < 3 ? sun : sea, 2.4);
         p.ellipse(x + 2, y - 1, s * 0.52, s * 0.35, sky, null, 0, -0.45);
         for (const q of [0, 2, 4]) {
@@ -165,6 +166,14 @@
       ]) {
         p.dash(X(v), 90, X(v), 251, dim);
         p.text(X(v) + 4, 272, name, 18, sun);
+      }
+      if (t >= 0.25) {
+        p.dash(X(0.25), Y(12), X(t), Y(12), sky);
+        p.dot(X(0.25), Y(12), 5, sky);
+      }
+      if (memory) {
+        p.box(X(0.51), Y(3), X(t) - X(0.51), 242 - Y(3), "#ffd77a40", null, 0);
+        p.line(X(0.51), Y(3), X(t), Y(3), sun, 2);
       }
       p.trace((u) => [X(u), Y(size(u))], 0, t, sea, 3, 100);
       p.dot(X(t), Y(size(t)), 6, sun);

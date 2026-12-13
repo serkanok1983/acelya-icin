@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pong"] = {
-  "predict": "Top duvarı geçebilseydi hayalî ikiziyle arasındaki uzaklık çarpışmadan sonra nasıl değişirdi?",
+  "predict": "Atış eğimini değiştirince sağ duvara ulaşma zamanı ve çarpma yüksekliği nasıl değişir?",
   "transfer": {
     "prompt": "Bir top sağa saniyede 6, yukarı saniyede 2 birim ilerliyor. Üst duvardan sekince sağ kenara ulaşması için gereken süre uzar mı?",
     "answer": "Düz ve yatay bir duvarla ideal çarpışmada yalnız düşey hız yön değiştirir. Sağa doğru hız saniyede 6 birim kalır. Sağ kenara yatayda 12 birim varsa top duvara çarpsa da iki saniyede oraya ulaşır."
@@ -13,9 +13,9 @@ window.ACELYA_DIGEST["pong"] = {
   tagline:
     "1972'de bir barın bozuk para kutusunu dolduran oyun, aslında saf geometri: hız vektörü, duvarda yansıma ve raketin ucundaki 60 derecelik sır. Bilgisayarı yenmenin formülü de burada.",
   hook:
-    "Sunnyvale, Kaliforniya, 1972 yazının sonu. Bir barın köşesine konan tahta kutu birkaç gün sonra bozulur; teknisyen kapağı açınca arızayı bulur: bozuk para kutusu tıka basa doludur. Ekranda iki çizgi ve bir kare vardır, o kadar. Bu kadar basit bir şey insanları neden saatlerce tutar ve bu sayfadaki topu raketin neresine vurursan bilgisayar kaçırır?",
+    "Bir topu sağa ve yukarı doğru gönderdiğini düşün. Dikey bir duvara çarpınca hâlâ yukarı çıkmasına karşın artık sola gidiyor. Aynı top tavana çarpsaydı bu kez hangi yöne dönerdi?",
   bigIdea:
-    "Pong'daki top bir <strong>hız vektörüdür</strong>: v<sub>x</sub> = v·cos θ ve v<sub>y</sub> = v·sin θ. Duvar yalnızca dikey bileşenin işaretini çevirir; raket ise açıyı yansıma yasasıyla değil, topun raketin <em>neresine</em> çarptığıyla belirler.",
+    "İdeal bir sekmede topun hızının yüzeye <strong>dik bileşeni</strong> işaret değiştirir. Yüzeye paralel bileşen aynı kalır. Animasyonda sağ duvar yatay bileşeni tersine çevirir. Oyunda üst ve alt duvarlarda düşey bileşen tersine döner. Raketle temas için ayrıca bir açı kuralı kullanılır.",
   story: [
     "Ekranda top sektiren ilk oyunlardan biri sayısal bir bilgisayarda bile çalışmıyordu. 1958'de Brookhaven Ulusal Laboratuvarı'nda fizikçi William Higinbotham, yıllık ziyaretçi gününde insanlar sıkılmasın diye mermi yörüngesi hesaplayan bir analog bilgisayarı osiloskopa bağladı ve <strong>Tennis for Two</strong>'yu yaptı: yandan görünen bir tenis kortu, yerçekimiyle düşen bir nokta, ağa takılan toplar; her oyuncunun elinde bir vuruş düğmesi ve açıyı ayarlayan bir topuz. Yüzlerce ziyaretçi sıraya girdi. 1959'daki ikinci gösteriden sonra cihaz söküldü, parçaları başka deneylere gitti; Higinbotham patent bile almadı. Yıllar sonra, oyunla değil nükleer silahlanmaya karşı çalışmalarıyla hatırlanmak istediğini söyleyecekti.",
     "Asıl zincir 1960'ların sonunda Ralph Baer'le başladı. Televizyona bağlanan bir oyun kutusu fikrini, çalıştığı savunma elektroniği şirketi Sanders Associates'te küçük bir ekiple geliştirdi; prototipine 'Brown Box' deniyordu ve içinde bir masa tenisi oyunu vardı. Bu kutu 1972'de <strong>Magnavox Odyssey</strong> adıyla satışa çıktı: tarihin ilk ev konsolu. Mayıs 1972'de Burlingame'deki bir tanıtımda Nolan Bushnell o tenis oyununu oynadı; bir ay kadar sonra Ted Dabney ile Atari'yi kurdu ve işe aldığı genç mühendis Allan Alcorn'a bir 'alıştırma' verdi: bir top, iki raket. Bushnell bunun General Electric için sipariş olduğunu söylemişti; değildi. Alcorn alıştırmayı ciddiye aldı ve oyunu oyun yapan üç şeyi ekledi: raketi sekiz bölüme ayırıp her bölümün topu farklı açıyla göndermesini sağladı, topu oyunda kaldıkça hızlandırdı ve bir vuruş sesi koydu. Mikroişlemci yoktu, yazılım yoktu; her şey onlarca mantık çipiyle, elle kurulmuş devreydi.",

@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["fotovoltaikte-sicaklik-katsayisi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı ışınımı alan eş güçte iki modül sıcak bir öğleden sonra neden farklı güç verir? Sıcaklık katsayısı referans güç üzerinden uygulanır.",
-  "hook": "Aynı ışınımı alan eş güçte iki modül sıcak bir öğleden sonra neden farklı güç verir? Aynı ışınımda 25 °C hücre sıcaklığında 400 W veren iki örnek modül var.",
-  "bigIdea": "Sıcaklık katsayısı referans güç üzerinden uygulanır. Negatif katsayılı modüllerde referanstan sıcak koşulda güç azalır, soğuk koşulda artar.",
+  "hook": "İki güneş paneli de 25 °C hücre sıcaklığında 400 W güç veriyor. Işık aynı kaldığı hâlde hücreler ısındığında neden biri daha fazla güç kaybediyor?",
+  "bigIdea": "Bu örnekte iki panelin de <strong>sıcaklık katsayısı</strong> negatif. Hücre sıcaklığı her derece arttığında bir panel 400 W’ın %0,4’ünü, diğeri %0,3’ünü kaybeder. Sıfıra daha yakın olan −%0,3/°C katsayısı burada her derecede daha az güç kaybı demektir.",
   "story": [
     "Aynı ışınımda 25 °C hücre sıcaklığında 400 W veren iki örnek modül var. Güç sıcaklık katsayıları derece başına sırasıyla −%0,4 ve −%0,3. Hücre sıcaklığını değiştirerek doğru akım güçlerini karşılaştır. Referanstan daha serin hücrede hangi katsayı daha büyük güç verir?",
     "Çatıda güç düşüşü gözlediğinde bunu sıcaklığa bağlamadan önce ışınımı, gölgeyi ve hücre sıcaklığını hangi zamanlarda eşleştirirsin? Işınım sabit ve referans düzeyindedir. Hücre sıcaklığı ortam sıcaklığıyla eşit sayılmaz. Seçilen aralıkta doğrusal yaklaşım kullanılır, dönüştürücü sınırı modele girmez. En sıcak adımda güç eğrileri neden daha çok ayrılır?"

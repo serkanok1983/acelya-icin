@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["kumeler-bagintilar-ve-fonksiyonlar"] = {
   tagline:
     "∅ ile {∅} neden farklıdır, simetrik ve geçişken bir bağıntı neden yansıyan olmayabilir, gerçek sayılar neden kesirlerden “daha çok”tur? Venn şemasını tara, okları çiz, köşegeni kendin kur.",
   hook:
-    "Çift sayılar doğal sayıların yalnızca yarısı gibi görünür, ama ikisi arasında tek bir eleman bile açıkta kalmadan eşleme kurabilirsin: 0 ↦ 0, 1 ↦ 2, 2 ↦ 4… Öte yandan 0 ile 1 arasındaki gerçek sayıları hiçbir liste tüketemez. “Kaç tane?” sorusunu saymadan nasıl yanıtlarız?",
+    "Kütüphane kataloğunda iki ayrı kitap aynı rafta görünüyor. Başka bir kayıtta ise tek bir kitabın iki raf adresi var. Kitap kodunu yazdığında hangi durumda tek bir raf bulabilirsin?",
   bigIdea:
     "Matematiğin büyük bölümü üç kavramla yazılır: <strong>küme</strong> (nesnelerin topluluğu), <strong>bağıntı</strong> (sıralı ikililerin bir kümesi) ve <strong>fonksiyon</strong> (her elemana tam bir değer atayan bağıntı); iki kümenin “aynı büyüklükte” olması da aralarında birebir örten bir fonksiyon bulunmasıdır.",
   story: [

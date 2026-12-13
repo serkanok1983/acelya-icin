@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
   "level": "Lisans",
   "minutes": 25,
   "tagline": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
-  "hook": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+  "hook": "Üç kütüphane rafı sayım için seçildi. Raflarda 4, 6 ve 8 kitap var. Son rafın seçilme şansı ötekilerin yarısıysa bu sekiz kitap, kütüphanedeki toplam kitap sayısını tahmin ederken ne kadar ağırlık taşımalı?",
   "predict": "Üçüncü kartın değeri toplam tahminine kaç birim olarak yansıyacak?",
   "transfer": {
     "prompt": "Bir sayımda iki dükkânın her birinde 12 bisiklet görüldü. İlkinin örnekleme girme olasılığı yarım, ikincininki dörtte bir. Tahmin edilen toplama hangisi daha çok katkı yapar?",

@@ -23,7 +23,7 @@
   add(
     "akiskanlar-mekanigi",
     "Dar boğazdan aynı su geçer",
-    "Borunun içinde bir boya şeridini takip et. Aynı sürede geçen su miktarı korunur.",
+    "Boruya eşit zaman aralıklarıyla boya bırakılıyor. Girişte ve boğazda iki boya işareti arasındaki sarı ve turkuaz ölçüleri karşılaştır.",
     [
       ["Geniş giriş", "Aynı akım tüpü boyunca suyu temsil eden işaretler girişte birbirine yakındır."],
       ["Boğaz", "Kesit alanı yarıya indiğinde sıkıştırılamayan suyun ortalama hızı iki katına çıkar."],
@@ -33,9 +33,14 @@
       ],
     ],
     (p, t) => {
-      const half = (x) => 58 - (p.choice ? 14.5 : 29) * Math.max(0, 1 - Math.abs(x - 400) / 190);
-      const totalVolume = p.choice ? 642.5 : 595;
-      const edge = seq(101).map((i) => [55 + 6.9 * i, 198 - half(55 + 6.9 * i)]);
+      // Düz boğazın iki ucunda kesit doğrusal değişiyor. Hacim koordinatını
+      // kesitin integraliyle kur, işaretleri bu koordinatta eşit aralıklarla taşı.
+      const ratio = p.choice ? 0.75 : 0.5;
+      const half = x => 58 * mix(ratio, 1, phase(Math.abs(x - 400), 100, 210));
+      const volume = [0];
+      for (let x = 55; x < 745; x++) volume.push(volume.at(-1) + half(x + 0.5) / 58);
+      const totalVolume = volume.at(-1);
+      const edge = seq(139).map(i => [55 + 5 * i, 198 - half(55 + 5 * i)]);
       p.path(
         [
           ...edge,
@@ -52,17 +57,23 @@
         p.trace((x) => [x, 198 + y * half(x)], 55, 745, dim, 1);
         for (let i = 0; i < 13; i++) {
           // Aynı hacim koordinatını kesitin azaldığı bölgede daha uzun bir yola dönüştür.
-          let volume = ((i / 13) * totalVolume + t * 357) % totalVolume,
-            x = 55;
-          while (x < 744 && volume > 0) {
-            volume -= half(x) / 58;
-            x++;
+          const aim = ((i / 13) * totalVolume + t * 357) % totalVolume;
+          let a = 0, b = volume.length - 1;
+          while (b - a > 1) {
+            const k = Math.floor((a + b) / 2);
+            if (aim < volume[k]) b = k;
+            else a = k;
           }
-          if (x < 744) p.dot(x, 198 + y * half(x), 3.7, sea);
+          const x = 55 + a + (aim - volume[a]) / (volume[b] - volume[a]);
+          p.dot(x, 198 + y * half(x), 4, x >= 300 && x <= 500 ? sun : sea);
         }
       }
-      p.arrow(68, 84, 143, 84, sea);
-      p.arrow(315, 101, p.choice ? 415 : 465, 101, sun);
+      for (const [cx, gap, color, text] of [[128, totalVolume / 13, sea, "Giriş"], [400, totalVolume / (13 * ratio), sun, "Boğaz"]]) {
+        p.text(cx, 53, text, 20, color);
+        p.line(cx - gap / 2, 91, cx + gap / 2, 91, color, 3);
+        for (const side of [-1, 1]) p.line(cx + side * gap / 2, 83, cx + side * gap / 2, 99, color, 3);
+      }
+      p.text(644, 73, "Debi sabit", 22);
       p.text(
         400,
         312,
@@ -75,8 +86,8 @@
       label: "Boğazdaki kesit alanı",
       options: ["Girişin yarısı", "Girişin dörtte üçü"],
       results: [
-        "Sabit debide alan yarıya indiğinde ortalama hız iki katına çıkar.",
-        "Sabit debide alan girişin dörtte üçü kalırsa ortalama hız 4/3 kat olur. Akış çizgileri daha az sıkışır.",
+        "Alan yarıya inince ortalama hız iki katına çıkar. Boya damlaları eşit zaman aralıklarıyla bırakıldığı için düz boğazda iki işaret arasındaki uzaklık da iki katına çıkar.",
+        "Alan girişin dörtte üçü olunca ortalama hız giriş hızının 4/3’ü olur. Düz boğazdaki iki işaretin arası da girişteki uzaklığın 4/3’üdür.",
       ],
       captions: [
         null,
@@ -91,11 +102,11 @@
   add(
     "atislar",
     "Yürüyen iki gölgenin kesişimi",
-    "Bir çeşme damlasının yatay ve düşey hareketlerini ayır. İki konum tek bir yörünge kurar.",
+    "Topun izlerini eşit zaman aralıklarıyla kaydet. Hava direncini dışarıda bırakınca yalnızca yerçekiminin iki hareket bileşenine etkisini görürsün.",
     [
       [
         "Yatay iz",
-        "Eşit zaman aralıklarında yatay işaretler eşit uzaklıktadır. Hava direnci bu örnekte hesaba katılmaz.",
+        "Mavi işaretler yatay konumu, kırmızılar yüksekliği gösterir. Yatay yönde kuvvet olmadığından yatay hız sabit kalır.",
       ],
       ["Yükselişin sonu", "Düşey hız tepede anlık olarak sıfır olur. Yatay hareket sürer."],
       [
@@ -113,12 +124,21 @@
       for (let i = 0; i <= Math.floor(t * samples); i++) {
         const [x, y] = f(i / samples);
         p.dot(x, y, 4, sun);
-        p.dot(x, 316, 3, sky);
+        p.dot(x, 316, 4, sky);
+        p.dot(79, y, 4, red);
+        if (i > 0) {
+          const [prevX, prevY] = f((i - 1) / samples);
+          p.line(prevX + 3, 332, x - 3, 332, sky, 3);
+          if (i <= samples / 2) p.line(62, y + 2, 62, prevY - 2, red, 3);
+        }
       }
       const [x, y] = f(t);
       p.dash(x, y, x, 315);
       p.dash(80, y, x, y);
+      p.arrow(x, y, x + 57, y, sky, 3);
+      p.arrow(x, y, x, y + 76 * (2 * t - 1), red, 3);
       p.glow(x, y, 11, sea);
+      p.text(399, 48, "Düşey hız " + (t < 0.5 ? "↑" : t === 0.5 ? "0" : "↓") + "  ·  Yatay hız →", 21);
       p.dot(79, y, 6, red);
       p.dot(x, 315, 6, sky);
       p.text(399, 359, "Yatayda eşit adımlar", 20, sky);
@@ -127,7 +147,7 @@
       label: "Konum kayıtlarının sıklığı",
       options: ["12 eşit zaman aralığı", "6 eşit zaman aralığı"],
       results: [
-        "On iki aralıkta aynı düzgün yatay hareket daha sık konum işareti bırakır.",
+        "On iki aralıkta yatay adımlar eşittir. Yukarı çıkarken düşey adımlar küçülür. Tepeden sonra düşey hızın yönü değişir ve düşey adımlar yeniden büyür.",
         "Altı aralıkta iki örnek arasındaki yatay uzaklık iki katına çıkar. Gölge işaretleri seyrekleşirken hareketin kendisi aynı kalır.",
       ],
     },
@@ -250,7 +270,7 @@
   add(
     "bilimsel-yontem-olcme-ve-belirsizlik",
     "Tek ölçümden dağılıma",
-    "Aynı cismin kenarını tekrar tekrar ölç. Aletin son basamağı, okumaların saçılması ve sabit sapma farklı izler bırakır.",
+    "Aynı kenarın on iki ölçümünü izle. Sarı kesikli çizgi referansı, beyaz nokta o ana kadarki ortalamayı gösteriyor. Alttaki turkuaz çizgi en küçük ve en büyük okumanın arasını kaplıyor.",
     [
       [
         "İlk temas",
@@ -271,15 +291,36 @@
         p.line(100 + i * 10, 93, 100 + i * 10, 93 + (i % 10 === 0 ? 31 : i % 5 === 0 ? 22 : 12), deep, 2);
       const ref = 382;
       p.dash(ref, 147, ref, 334, sun);
-      p.text(354, 348, "Referans", 18, sun);
+      p.text(382, 364, "Referans", 18, sun);
       const positions = [416, 438, 408, 424, 436, 415, 429, 433, 421, 419, 442, 411].map(
         (x) => x - (p.choice ? 42 : 0),
       );
       const n = Math.min(12, 1 + Math.floor(t * 12));
-      positions.slice(0, n).forEach((x, i) => {
+      const readings = positions.slice(0, n);
+      const average = readings.reduce((sum, x) => sum + x, 0) / n;
+      const lo = Math.min(...readings), hi = Math.max(...readings);
+      p.line(lo, 329, hi, 329, sea, 4);
+      p.line(lo, 323, lo, 335, sea);
+      p.line(hi, 323, hi, 335, sea);
+      p.dot(average, 329, 5, white);
+      readings.forEach((x, i) => {
+        if (p.choice) {
+          p.line(x, 156 + i * 14, x + 42, 156 + i * 14, dim, 1);
+          p.dot(x + 42, 156 + i * 14, 2.5, faint);
+        }
         p.line(x, 151 + i * 14, x, 161 + i * 14, sea, 4);
       });
-      p.arrow(187, 74, positions[n - 1], 74, sky);
+      // Okuma çizgisi yerine ulaştığında yukarıdaki hesaba katılır.
+      const next = Math.min(n, positions.length - 1);
+      const x = positions[next];
+      p.arrow(x, 48, x, 87, sky);
+      if (n < positions.length) {
+        const y = 119 + (37 + 14 * n) * (t * 12 - Math.floor(t * 12));
+        p.line(x, 119, x, y, sky, 2);
+        p.dot(x, y, 6, sky);
+      }
+      p.text(565, 282, "Açıklık · " + fmt((hi - lo) / 10) + " bölme", 18);
+      p.text(565, 314, "Ort. − referans · " + fmt((average - ref) / 10, 2), 18, faint);
       p.text(565, 243, n + " ayrı okuma", 25, sea);
     },
     {
@@ -292,8 +333,8 @@
       captions: [
         null,
         [
-          "Aynı tekrar ölçümlerini seç. Her kayıttan sabit sıfır kayması çıkarılacak.",
-          "Turkuaz ölçü işaretlerinin birbirlerine uzaklığı korunurken tüm kümenin yerini incele.",
+          "Her kayıttan sabit sıfır kayması çıkarılıyor. Soluk noktalar ilk okumaları gösteriyor.",
+          "Sarı referans çizgisiyle beyaz ortalama noktasını karşılaştır. İki uçtaki turkuaz işaretlerin arasına kaç cetvel bölmesi sığıyor?",
           "Her okumadan aynı ofset çıkarılınca küme referansa yaklaşır. Okumalar arası saçılma genişliği değişmez.",
         ],
       ],
@@ -492,7 +533,7 @@
   add(
     "is-enerji",
     "Yükseklik hız olur",
-    "Bir boncuğu pürüzsüz bir rayda serbest bırak. Aynı yüksekliğe dönüşünde enerji hesabını gözünle kapat.",
+    "Sarı boncuğu pürüzsüz rayda serbest bırak. Mavi şerit yükseklikten gelen enerjiyi, turkuaz şerit hareket enerjisini gösteriyor. İki denemede de cetvelin tamamı üst çizgiden bırakılan boncuğun ilk enerjisini temsil ediyor.",
     [
       ["Tepede bırak", "Başlangıçta boncuk hareketsizdir. Yerçekimi potansiyel enerjisi en büyüktür."],
       [
@@ -507,16 +548,32 @@
     (p, t) => {
       const x = (mb) => 390 + 276 * mb,
         y = (mb) => 290 - 162 * mb * mb;
-      const energy = p.choice ? 0.5 : 1,
-        a = -Math.sqrt(energy) * Math.cos(Math.PI * t);
+      // Yatay izdüşüm yerine rayın yay uzunluğuyla zamanı hesapla.
+      const energy = p.choice ? 0.5 : 1;
+      const times = [0], count = 120;
+      for (let i = 0; i < count; i++) {
+        const q = Math.sqrt(energy) * Math.cos(Math.PI * (i + 0.5) / count);
+        times.push(times[i] + Math.hypot(276, 324 * q));
+      }
+      const at = times[count] * t;
+      let j = 0;
+      while (j < count - 1 && times[j + 1] < at) j++;
+      const angle = Math.PI * (j + (at - times[j]) / (times[j + 1] - times[j])) / count;
+      const a = -Math.sqrt(energy) * Math.cos(angle);
+      const v = 75 * Math.sqrt(energy) * Math.sin(angle);
+      const direction = Math.atan2(-324 * a, 276);
+      p.text(400, 53, "Üst çizgiye göre toplam enerji · %" + 100 * energy, 21, white);
       p.trace((q) => [x(q), y(q)], -1, 1, faint, 5);
       p.dash(104, 290 - 162 * energy, 676, 290 - 162 * energy, dim);
+      p.arrow(x(a), y(a) - 12, x(a) + v * Math.cos(direction), y(a) - 12 + v * Math.sin(direction), sea);
       p.glow(x(a), y(a) - 12, 12, sun);
       p.box(167, 344, 466, 12, deep);
       p.box(167, 344, 466 * a * a, 12, sky);
       p.box(167 + 466 * a * a, 344, 466 * (energy - a * a), 12, sea);
-      p.text(255, 320, "Yükseklik payı", 17, sky);
-      p.text(546, 320, "Hareket payı", 17, sea);
+      const potential = Math.round(100 * a * a);
+      p.line(400, 340, 400, 360, white, 2);
+      p.text(255, 320, "Potansiyel %" + potential, 18, sky);
+      p.text(546, 320, "Kinetik %" + (100 * energy - potential), 18, sea);
     },
     {
       label: "Bırakma yüksekliği",
@@ -528,7 +585,7 @@
       captions: [
         null,
         [
-          "Turuncu cisim daha düşük bir noktadan hareketsiz bırakılır.",
+          "Sarı boncuk yarı yükseklikten hareketsiz bırakılıyor. Enerjisi başlangıçta cetvelin yarısını kaplıyor.",
           "Boş bırakılan çubuk bölümü başvuru koşulunun enerji ölçeğini korur.",
           "Yarı yükseklikten bırakılan cisim için toplam mekanik enerji ve dipteki hareket enerjisi yarıya iner. Çubuklar ortak ölçeği kullanır.",
         ],
@@ -587,7 +644,7 @@
   add(
     "momentum-itme-ve-carpismalar",
     "Bir vagon ötekine yetişince",
-    "Eşit kütleli iki vagonun tek boyutlu çarpışmasında toplam momentumu takip et.",
+    "Bir doğru üzerinde hareket eden eşit kütleli vagonları izle. Sağdaki başlangıçta duruyor. Üstteki iki şerit, toplam momentum ve kinetik enerjinin ilk değerlerine göre ne kadarının kaldığını gösteriyor.",
     [
       ["Yaklaşma", "Soldaki vagon sabit hızla gelir. Sağdaki, aynı kütlede ve başlangıçta durmaktadır."],
       ["Temas", "Kısa süreli temas kuvvetleri iki vagona eşit büyüklükte ve ters yönlerde itme verir."],
@@ -601,9 +658,21 @@
         a = 118 + 240 * Math.min(1, t / 0.5) + (p.choice ? 120 * after : 0),
         b = 434 + (p.choice ? 120 : 240) * after;
       p.line(68, 239, 740, 239, faint, 4);
-      p.cart(a, 228, 76, sea, 15 * Math.min(t, 0.5));
-      p.cart(b, 228, 76, sun, 15 * Math.max(0, t - 0.5));
-      p.arrow(t < 0.5 ? a : b, 166, (t < 0.5 ? a : b) + (p.choice && t >= 0.5 ? 34.5 : 69), 166, sky);
+      p.cart(a, 228, 76, sea, (a - 118) / 10);
+      p.cart(b, 228, 76, sun, (b - 434) / 10);
+      const v1 = t < 0.5 ? 1 : p.choice ? 0.5 : 0;
+      const v2 = t < 0.5 ? 0 : p.choice ? 0.5 : 1;
+      for (const [x, v, c] of [[a, v1, sea], [b, v2, sun]]) {
+        p.arrow(x, 166, x + 69 * v, 166, c, 3);
+        p.text(x, 137, v === 1 ? "v" : v === 0 ? "0" : "v/2", 19, c);
+      }
+      for (const [name, y, v, w] of [["Momentum", 52, v1, v2], ["Kinetik enerji", 87, v1 ** 2, v2 ** 2]]) {
+        p.text(208, y, name, 19, white, "right");
+        p.box(230, y - 7, 342, 14, dim);
+        if (v) p.box(230, y - 7, 342 * v, 14, sea, null, 0);
+        if (w) p.box(230 + 342 * v, y - 7, 342 * w, 14, sun, null, 0);
+        p.text(628, y, "%" + Math.round(100 * (v + w)), 20);
+      }
       p.text(a, 266, "m", 20, sea);
       p.text(b, 266, "m", 20, sun);
       if (Math.abs(t - 0.5) < 0.09) {
@@ -616,13 +685,13 @@
       options: ["Esnek çarpışma", "Birbirine tutunma"],
       results: [
         "Esnek çarpışmada ilk vagon durur ve ikincisi onun hızını alır.",
-        "Birbirine tutunan eş kütleli vagonlar başlangıç hızının yarısıyla birlikte ilerler. Toplam momentum korunur.",
+        "Vagonlar ilk hızın yarısıyla birlikte ilerler. Her biri ilk kinetik enerjinin dörtte birini taşır. Toplam kinetik enerji yarıya inerken toplam momentum korunur.",
       ],
       captions: [
         null,
         [
           "İlk vagon hareketli, eş kütleli ikinci vagon durgundur.",
-          "Temastan sonra iki araba ayrılmadan aynı hızda ilerler.",
+          "Temasın ardından vagonlar ayrılmadan aynı hızda ilerler. Her birinin ivmelenmesi temas sırasında gerçekleşir.",
           "Birbirine tutunan eş kütleli vagonlar başlangıç hızının yarısıyla birlikte ilerler. Toplam momentum korunur.",
         ],
       ],
@@ -760,7 +829,7 @@
   add(
     "tork-denge",
     "Desteğin iki yanında",
-    "Bir birim ağırlık destekten uzaklaşırken karşıdaki ağırlığın denge uzaklığını bul.",
+    "Sol yük destekten uzaklaşıyor. Her deneme boyunca iki ağırlık da sabit. Sağdaki yükün dengeyi korumak için hangi yönde ve ne kadar hareket ettiğini izle.",
     [
       [
         "Kolları ölç",
@@ -768,7 +837,7 @@
       ],
       [
         "Yükü dışa kaydır",
-        "Küçük yükün desteğe uzaklığı büyürken ağır yük de aynı yönde denge kolunu uzatır.",
+        "Sol yük sola, sağ yük sağa gidiyor. İkisi de destekten uzaklaşıyor. Sağ kolun uzunluğu kadar olan parçaları solda say.",
       ],
       [
         "Çarpımları eşleştir",
@@ -797,20 +866,27 @@
         p.arrow(x, 245, x, 249 + 19 * m, c, 3);
         p.text(x, 315, m + " F", 22, c);
       }
-      p.text(403, 91, p.choice ? "F × r = 3F × r/3" : "F × r = 2F × r/2", 27, sun);
+      const parts = p.choice ? 3 : 2, unit = r / parts;
+      for (let j = -parts; j <= 0; j++) {
+        const start = 398 + j * unit;
+        p.line(start + 3, 124, start + unit - 3, 124, j < 0 ? sea : red, 5);
+      }
+      p.dash(398, 128, 398, 218, faint);
+      p.text(403, 61, p.choice ? "F × r = 3F × r/3" : "F × r = 2F × r/2", 25, sun);
+      p.text(400, 368, "Sol kol · " + parts + " parça      Sağ kol · 1 parça", 19, white);
     },
     {
       label: "Sağdaki yük",
       options: ["2F", "3F"],
       results: [
         "2F büyüklüğündeki yük denge için sol kolun yarı uzaklığına yerleşir.",
-        "3F büyüklüğündeki yükün denge uzaklığı sol kolun üçte biridir. Sağ yük büyürken sağ moment kolu kısalır.",
+        "3F büyüklüğündeki yükün denge uzaklığı sol kolun üçte biridir. Aynı sol kol uzunluğunda 3F yükü, 2F yüküne göre desteğe daha yakın durur.",
       ],
       captions: [
         null,
         [
           "Sol taraftaki F kuvvetinin moment kolu yine r’dir.",
-          "Sağdaki daha ağır kutuyu desteğe yaklaştır. Dengede karşılıklı momentler eşit kalır.",
+          "Sol kol uzadıkça sağ kol da uzuyor. Sağ kolun uzunluğu kadar olan üç parça soldaki uzaklığı dolduruyor mu?",
           "3F büyüklüğündeki yükün denge uzaklığı sol kolun üçte biridir. Sağ yük büyürken sağ moment kolu kısalır.",
         ],
       ],

@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["felsefenin-dogasi"] = {
   tagline:
     "Felsefe yalnızca büyük sorular sormaz: hangi sorunun ölçüm, hangisinin kavram işi olduğunu ayırır, öncül ile sonucu kurar ve Kant'ın öğretim ızgarasında bilgi türlerini yerleştirir.",
   hook:
-    "Fakülte toplantısında üç araştırma sorusu öneriliyor: alaşımın çekme dayanımı, şehirdeki ortalama pM2,5, bir eylemin niyetle doğruluğu. Birincisi laboratuvara, ikincisi istatistik bürosuna gider; üçüncüsü ölçüden önce ölçütü tartışır. Felsefenin yöntemi çoğu kez bu üçüncü türde başlar.",
+    "“Yağmur yağarsa sokak ıslanır.” Pencereden baktığında taşların ıslak olduğunu gördün. Geriye doğru akıl yürütüp yağmur yağdığına karar verebilir misin? Sonucu değiştirmeden başka bir neden bulmayı dene.",
   bigIdea: "Bir iddiayı felsefi açıdan incelerken önce kavramlarını açıklığa kavuşturur, sonra dayandığı öncülleri ararsın. Sonuç bu öncüllerden çıkıyor mu? Öncüllerin kendisi doğru mu? Bu iki soru, <strong>geçerlilik</strong> ile <strong>sağlamlık</strong> arasındaki farkı gösterir.",
   story: [
     "Batı felsefesinde “felsefe” sözcüğü çoğu kaynakta Yunanca <em>philosophia</em>’ya, “bilgeliğe sevgi”ye dayanır; Encyclopaedia Britannica felsefeyi sistemli düşünme ve temel sorulara yönelik sorgulama olarak tanımlar. Sokrates'in kayıtlı bir öğreti kitabı yoktur; Plato'nun diyaloglarında yöntem görünür: tanımsal sorular (“adalet nedir?”), karşı örnekler ve öncül–sonuç zincirleri. Bu sayfa o geleneğin tek bir konuya (etik, zihin, bilgi) dalmadan önceki iskeletini kurar.",

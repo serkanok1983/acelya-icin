@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["borclar-ve-sozlesme-hukuku"] = {
   tagline:
     "Mektupla giden bir öneri, yolda kalan bir kabul, kaçan bir köpek: sözleşmenin ne zaman kurulduğunu ve kimin zararı gidereceğini Türk Borçlar Kanunu'nun maddeleriyle adım adım çöz.",
   hook:
-    "A, önerisini salı günü mektupla gönderiyor, ertesi gün pişman olup geri alma mektubu yazıyor. B ise öneriyi alır almaz kabul ediyor. Ortada bir sözleşme var mı? Cevap kimin ne istediğine değil, hangi mektubun hangi saatte kime ulaştığına bağlı.",
+    "Bir öneri mektubu ile ona verilen cevap masada duruyor. Birinin ne zaman gönderilip ne zaman ulaştığını biliyorsun. İkinci zarf için aynı iki saati de yazabilir misin?",
   predict: "İkinci zarf için dosyaya hangi zaman kaydı eklenebilecek?",
   transfer: {
     prompt: "Bir öyküde terzi, kumaşı cuma günü teslim etmeyi öneriyor. Alıcı “Perşembe gelirse kabul ederim” diye karşılık veriyor. Diyalogda hangi nokta hâlâ açık?",

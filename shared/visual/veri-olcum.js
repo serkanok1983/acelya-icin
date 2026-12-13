@@ -794,35 +794,42 @@
   add(
     "dahil-olma-olasiligi-ve-toplam",
     "Bir kaydın temsil ettiği pay",
-    "Seçilme olasılığı küçük bir kart çekildiğinde daha geniş bir payı temsil eder. Örnek içindeki üç kaydı, ters olasılık ağırlıklarıyla büyüt.",
+    "Örnekleme giren her rafı bir kartla göster. Seçilme şansı azalan rafın toplam tahminindeki payının nasıl değiştiğini incele.",
     [
-      ["Üç kartı oku", "Seçilen kayıtlardaki değerler 4, 6 ve 8. İlk iki kaydın seçilme olasılığı yarım."],
+      ["Üç kartı oku", "Her kart bir rafı gösteriyor. Altındaki p, rafın örnekleme girme olasılığı. Karttaki kitap sayısını p’ye bölerek rafın toplam tahminine katkısını bul."],
       [
         "Seçim paylarını uygula",
-        "İlk iki kartın katkıları 4 / 0,5 = 8 ve 6 / 0,5 = 12 olur. Üçüncü kartın olasılığını dörtte bire indir.",
+        "İlk iki rafın seçilme olasılığı 1/2. Bu yüzden 4 ve 6 kitap hesaba 8 ve 12 olarak giriyor. Son rafın arkasında kaç katman var?",
       ],
       [
         "Katkıları bir araya getir",
-        "Üçüncü kart 8 / 0,25 = 32 katkı yapar. Bu örneğin toplam tahmini 52’dir. Başka bir örnekte sonuç değişebilir.",
+        "Son rafın katkısı 8 / 0,25 = 32 olur. Üç renkli dilim birlikte 52 kitabı temsil eder. Başka raflar seçilseydi tahmin de değişebilirdi.",
       ],
     ],
     (g, t) => {
-      const u = ease(t),
-        prob = 0.5 - (g.choice ? 0 : 0.25) * u;
+      const prob = g.choice ? 0.5 : 0.25;
+      const totals = [];
+      let start = 56;
+      g.rect(start, 342, 676, 14, grid);
       [
         [140, 4, 0.5, a],
         [385, 6, 0.5, blue],
         [630, 8, prob, b],
-      ].forEach(([x, val, pr, col]) => {
+      ].forEach(([x, val, pr, col], i) => {
         const count = 1 / pr;
+        const k = ease(part(t, i * 0.29, i * 0.29 + 0.35));
+        const amount = val * count;
+        g.rect(start, 342, 13 * amount * k, 14, col);
+        start += amount * 13;
+        if (k === 1) totals.push(amount);
         for (let j = Math.ceil(count) - 1; j >= 0; j--) {
           const alpha = clamp(count - j);
           g.ctx.save();
           g.ctx.globalAlpha = alpha;
           box(
             g,
-            x - 51 + j * 13 * ease(part(t, 0, 0.5)),
-            122 - j * 14 * ease(part(t, 0, 0.5)),
+            x - 51 + j * 13 * k,
+            122 - j * 14 * k,
             100,
             107,
             dark,
@@ -832,8 +839,11 @@
         }
         caption(g, x, 181, String(val), col, 38);
         caption(g, x, 271, "p = " + format(pr), muted, 20);
-        caption(g, x, 322, "Katkı " + format(val / pr), p, 22);
+        if (k === 1) caption(g, x, 316, val + " × " + count + " = " + amount, col, 23);
       });
+      const sum = totals.reduce((acc, n) => acc + n, 0);
+      caption(g, 400, 52, totals.length === 3 ? "Toplam tahmini" : "Raflar ne kadar katkı yapıyor?", p, 25);
+      if (totals.length) caption(g, 400, 387, (totals.length === 1 ? "İlk katkı  " : totals.join(" + ") + " = ") + sum, p, 22);
     },
     {
       label: "8 birimlik kaydın son seçilme olasılığı",
@@ -846,7 +856,7 @@
         [],
         [
           null,
-          "Üç kaydın her biri 1/2 olasılıkla seçiliyor. Temsil ettikleri ikişer katmanı ayır.",
+          "Her rafın seçilme olasılığı 1/2. Kartları ikişer katman hâlinde aç ve her raftaki kitap sayısını ikiyle çarp.",
           "8, 12 ve 16 birimlik katkıları toplayınca tahmin 36 birim olur.",
         ],
       ],

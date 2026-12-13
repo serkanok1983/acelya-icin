@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir olayın ardışıklığını nasıl deneyimleriz, bir davranış kuralını nasıl sınarız? Kant’ın bilgi ve ahlak sorularını üç örnekle ayır.",
-  "hook": "Biri geri ödemeyeceğini bildiği hâlde borç almak için söz veriyor. Bu kural herkes için geçerli olsaydı verilen sözün işlevi ne olurdu?",
+  "hook": "Komşunun kitabını geri vermeyi düşünmüyorsun. Yine de ödünç alabilmek için iade sözü veriyorsun. Herkes aynı gerekçeyle aynı sözü verse ve bunu herkes bilse komşun sana kitabı verir miydi?",
   "bigIdea": "Kant bilme ve eylem için ayrı eleştiriler yürütür. Birinde deneyimi, diğerinde özgür eylemin ilkesini mümkün kılan koşullar araştırılır.",
   "story": [
     "Saf Aklın Eleştirisi’nin ilk baskısı 1781, ikinci baskısı 1787 tarihlidir. Kant, kavramın içeriğini açan analitik yargı ile ona bir şey ekleyen sentetik yargıyı ayırır. Gerekçenin deneyimden bağımsız olup olmaması ayrı bir ayrımdır. Yargıların bu iki eksende nasıl yer tuttuğu kuramın başlangıç sorularındandır.",

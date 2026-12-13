@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["golde-suyun-kalis-suresi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu? İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder.",
-  "hook": "Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu? Hacmi sabit tutulan iki göle her gün aynı miktarda su giriyor ve çıkıyor.",
-  "bigIdea": "İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder. Başlangıç suyunun kalan oranı doğrusal değil, zamanla üstel biçimde azalır.",
+  "hook": "İçindeki su kadar yeni su alan bir gölde ilk sudan ne kadar kalır? Çıkışa doğru sırayla ilerleyen bir su kütlesi hayal edersen yanıtın sıfır olabilir. Şimdi gelen suyun göle hemen karıştığını düşün.",
+  "bigIdea": "Göllerin hacmi sabit, giren ve çıkan debiler eşit. Tam karışımda çıkıştaki su, o anda göldeki karışımın küçük bir örneğidir. İlk suyun payı azaldıkça her gün ondan daha azı çıkar. Böylece ilk suyun payı <strong>üstel</strong> olarak azalır.",
   "story": [
     "Hacmi sabit tutulan iki göle her gün aynı miktarda su giriyor ve çıkıyor. Birinin hidrolik kalış süresi 5, diğerinin 10 gün. Başlangıç suyunu görünmez bir etiket taşıyormuş gibi izle ve verilen günün sonunda hangi payın kaldığını hesapla. Başlangıç anında bütün suyu etiketlersek iki göl arasında yüzde farkı olur mu?",
     "Bir göl çalışmasında mevsimlere göre giriş ve çıkış debilerini karşılaştır. Yüzeyden alınan bir numunenin tüm derinliği temsil edip etmediği, özellikle tabakalaşmış göllerde ayrı bir sorudur. Rüzgârın yol açtığı tabakalaşma ve girişten çıkışa kısa yollar tek bir karışım hacmi varsayımını bozabilir. Hacim bölü debi bir zaman ölçeği verir, her damlanın çıkış gününü vermez. Yirmi gün geçmesi başlangıç suyunun tümüyle yenilendiğini kanıtlar mı?"

@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["farey-komsulari"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?",
-  "hook": "İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?",
+  "hook": "İki komşu kesrin arasına bir çentik daha koymak istiyorsun. Cetveli kaç eşit parçaya bölersen ilk kez bu aralığın içine bir çentik düşer? Bir uca değen çentikle aralığın içine giren çentiği ayır.",
   "bigIdea": "Pozitif paydalı a/b ile c/d için payları ve paydaları ayrı toplayarak (a + c)/(b + d) elde edilir. bc − ad = 1 ise aralarında bulunan her indirgenmiş kesrin paydası en az b + d olur.",
   "story": [
     "Bir cetvelin sol işareti 1/2, sağ işareti x/(2x − 1). İki işaret yaklaştıkça araya ilk hangi paydalı işaretin sığacağını araştırıyorsun. Sağdaki sayının payını seç ve üç değerin sırasını karşılaştır. Sağ uç 2/3 iken yeni kesir kaçtır?",

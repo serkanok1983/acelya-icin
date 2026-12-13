@@ -139,11 +139,11 @@
   add(
     "cozeltiler-ve-koligatif-ozellikler",
     "Bir çözünen kaç tanecik eder?",
-    "Eşit sayıda formül birimi suya girsin. Tam ayrışma varsayımının tanecik hesabını nasıl değiştirdiğini izle.",
+    "Solda dört molekül, sağda dört tuz formül birimi var. Eşit tuttuğumuz büyüklük çözünen birimlerin ilk sayısı. Kütleleri farklı olabilir.",
     [
       [
         "Eşit miktarla başla",
-        "İki kaba da aynı kütlede su ve dörder formül birimi konuyor. Sarı ve mercan renkler çözüneni ayırt eder.",
+        "İki kapta su miktarı aynı. Solda birbirine bağlı her sarı ve mercan çifti tek molekülü simgeliyor. Sağdaki her grup bir tuz formül birimi.",
       ],
       [
         "Tanecikleri ayır",
@@ -155,13 +155,19 @@
       ],
     ],
     (p, t) => {
-      const spread = 44 * smooth(t);
+      const spread = 40 * smooth(t);
       [0, 1].forEach((j) => {
         const X = 55 + j * 385;
         p.tank(X, 78, 305, 211, 0.79);
+        p.text(X + 152, 42, j ? "4 formül birimi" : "4 molekül", 21, j ? red : sun);
+        for (const m of [0, 1, 2, 3]) {
+          const count = j && t > 0.66 ? (p.choice ? 3 : 2) : 1;
+          for (let k = 0; k < count; k++)
+            p.dot(X + 59 + 63 * m + 13 * (k - (count - 1) / 2), 98, 5, k ? red : sun);
+        }
         for (const i of seq(4)) {
-          const x = X + 55 + (i % 2) * 122,
-            y = 167 + Math.floor(i / 2) * 60;
+          const x = X + 69 + (i % 2) * 133,
+            y = 159 + Math.floor(i / 2) * 72;
           if (!j) {
             p.line(x, y, x + 18, y, sun, 6);
             p.dot(x, y, 13, sun);
@@ -175,7 +181,7 @@
         p.text(
           X + 152,
           335,
-          j ? (p.choice ? "1:2 tuz • 12 iyon" : "1:1 tuz • 8 iyon") : "Moleküler • 4 tanecik",
+          j ? (t <= 0.66 ? "İyonları izle" : p.choice ? "4 × 3 = 12 iyon" : "4 × 2 = 8 iyon") : "4 × 1 = 4 tanecik",
           20,
           j ? red : sun,
         );
@@ -360,7 +366,7 @@
   add(
     "faz-diyagramlari-ve-hal-degisimleri",
     "Katı ile sıvının sınırında",
-    "Isı aktarımının yönünü seç. Aynı basınçta katı ile sıvının sınırı hangi yöne ilerler?",
+    "Isı aktarımının yönünü seç. Sarı sınır her iki çizimde de sağa ilerliyor. Farkı görmek için geride kalan taneciklerin kendi yerlerinden ne kadar uzaklaştığına bak.",
     [
       [
         "Kafesi tanı",
@@ -377,22 +383,30 @@
     ],
     (p, t) => {
       p.tank(77, 65, 645, 214, 0);
-      const front = 94 + 606 * t;
+      const front = 83 + 633 * t;
+      const left = p.choice ? "Katı" : "Sıvı", right = p.choice ? "Sıvı" : "Katı";
+      p.text(400, 36, "Sınırın gerisinde " + left.toLocaleLowerCase("tr") + " · önünde " + right.toLocaleLowerCase("tr"), 21);
+      p.box(78, 82, front - 78, 193, p.choice ? "#6de1d413" : "#8dbeff19", null, 0);
+      p.box(front, 82, 643 - front, 193, p.choice ? "#8dbeff19" : "#6de1d413", null, 0);
       for (const j of seq(4))
         for (const i of seq(13)) {
           let x = 113 + i * 46,
             y = 114 + j * 42;
           const advance = phase(front, x - 29, x + 25);
           const a = p.choice ? 1 - advance : advance;
+          if (i === 6 && j === 1) {
+            const extent = 4 + 19 * a;
+            p.ellipse(x, y, extent, extent, null, white, 2);
+          }
           x += (3 + 13 * a) * Math.sin(t * 12 + i * 2.24 + j * 1.7);
           y += (3 + 14 * a) * Math.cos(t * 10 + i * 3.16 + j * 1.1);
-          p.dot(x, y, 9, a > 0.5 ? sky : sea);
+          p.dot(x, y, 9, a > 0.5 ? sky : sea, i === 6 && j === 1 ? white : null);
         }
       p.dash(front, 72, front, 274, sun);
       p.text(
         400,
         337,
-        p.choice ? "Sabit basınç · donma sıcaklığı" : "Sabit basınç · erime sıcaklığı",
+        p.choice ? "Donma · sıcaklık sabit" : "Erime · sıcaklık sabit",
         23,
         sun,
       );
@@ -417,7 +431,7 @@
   add(
     "kimyasal-denge-ve-gibbs-enerjisi",
     "Dengedeki iki yön",
-    "Bir toplu sayım aynı görünürken tek tek taneciklerde neler değişebilir?",
+    "İki kutu aynı karışımdaki A ve B biçimlerini temsil ediyor. Renk biçimi, beyaz halka ise izlediğin taneciği gösteriyor.",
     [
       [
         "Başlangıç karışımını gör",
@@ -425,42 +439,49 @@
       ],
       [
         "Karşılıklı geçişleri takip et",
-        "Bir A sağa geçerken bir B sola ilerler. Bu eşlenmiş olaylar, uzun sürede eşit ortalama akıları görünür kılar.",
+        "Üst yoldaki tanecik A’dan B’ye, alt yoldaki ise B’den A’ya dönüşür. Renkler değişse de beyaz halkaları izleyerek aynı tanecikleri bulabilirsin.",
       ],
       [
         "Dengeyi yeniden say",
-        "Tur sonunda A ve B sayıları başlangıçtaki gibidir. Tanecik kimlikleri değişmiştir. Gerçek dengede anlık sayımlar dalgalanabilir.",
+        "Başlangıçta sol kutunun üst yarısında gördüğün halkayı şimdi sağda bul. Sayım aynı kaldı. Gerçek dengede ileri ve geri hızlar ortalamada eşittir, her olayın eşzamanlı bir karşılığı olması gerekmez.",
       ],
     ],
     (p, t) => {
-      const k = smooth(t);
-      [0, 1].forEach((j) => {
-        const X = 75 + j * 395;
-        p.box(X, 79, 257, 215, deep, j ? red : sea, 32);
-        for (const i of seq(7)) p.dot(X + 47 + (i % 3) * 76, 130 + Math.floor(i / 3) * 55, 11, j ? red : sea);
-      });
-      const x = mix(260, 540, k);
-      if (p.choice) {
-        p.dot(x, 124 - 40 * Math.sin(k * Math.PI), 13, sea, white);
-        p.dot(800 - x, 260 + 30 * Math.sin(k * Math.PI), 13, red, white);
+      const count = p.choice ? 2 : 1;
+      for (const side of [0, 1]) {
+        const center = side ? 594 : 206, color = side ? red : sea;
+        p.box(center - 116, 76, 232, 238, deep, color, 26);
+        p.text(center, 45, side ? "B biçimi" : "A biçimi", 24, color);
+        for (let j = 0; j < 4; j++) {
+          p.dot(side ? 652 : 148, 112 + j * 55, 13, color);
+          if (j >= count) p.dot(side ? 538 : 262, 112 + j * 55, 13, color);
+        }
       }
-      p.dot(x, 158 - 63 * Math.sin(k * Math.PI), 16, sea, white);
-      p.dot(800 - x, 237 + 42 * Math.sin(k * Math.PI), 16, red, white);
-      p.text(201, 338, "A ⇌ B", 26, sea);
-      p.text(597, 338, "İki yönde eşit ortalama akı", 19, red);
+      for (const i of seq(count)) {
+        const k = smooth(phase(t, 0.03 + 0.16 * i, count === 2 ? 0.8 + 0.16 * i : 0.97));
+        const x = mix(262, 538, k), y = 112 + 55 * i;
+        const lift = 22 * Math.sin(k * Math.PI);
+        p.trace(u => [262 + 276 * u, y - 22 * Math.sin(u * Math.PI)], 0, k, sea, 2);
+        p.trace(u => [538 - 276 * u, y + 22 * Math.sin(u * Math.PI)], 0, k, red, 2);
+        p.dot(x, y - lift, 14, x < 400 ? sea : red, white, 3);
+        p.dot(800 - x, y + lift, 14, x < 400 ? red : sea, white, 3);
+      }
+      p.text(400, 234, "A ⇌ B", 24);
+      p.text(400, 275, "Net 0", 19, faint);
+      p.text(400, 357, "A → B ve B → A · her yönde " + count + " geçiş", 20, sun);
     },
     {
       label: "Bir zaman aralığındaki karşılıklı geçişler",
       options: ["Birer geçiş", "İkişer geçiş"],
       results: [
         "Her yönde bir tanecik geçer. A ve B kaplarındaki toplam sayılar başlangıç değerine döner.",
-        "Aynı aralıkta her yönde iki tanecik geçer. İki akı birlikte arttığı için son sayılar yine başlangıçtaki gibidir.",
+        "Her yönde ikişer tanecik biçim değiştirdi. Son sayımda yine sekiz A ve sekiz B var.",
       ],
       captions: [
         null,
         [
-          "İki yöndeki geçişleri ayrı renklerden izle. Her kabın içinde duranlar geçişe katılmayanları gösterir.",
-          "İki turkuaz işaret sağa giderken iki mercan işaret sola gider.",
+          "İki kutuda da sekiz tanecik var. Bu kez her kutuda iki beyaz halka görüyorsun. Duran altı taneciği de sayıma kat.",
+          "Her çiftte üst yoldaki tanecik sağa, alt yoldaki sola gider. Renk değişince taneciğin biçim değiştirdiğini anlayabilirsin.",
           "Aynı aralıkta her yönde iki tanecik geçer. İki akı birlikte arttığı için son sayılar yine başlangıçtaki gibidir.",
         ],
       ],
@@ -515,7 +536,7 @@
   add(
     "kristal-yapilar",
     "Bir atomun hücredeki payı",
-    "Örgüyü uzayda döndür. Seçili konumun birim hücreye ne kadar katkı yaptığını say.",
+    "Sol tarafta komşu küpler birlikte dönüyor. Sağdaki sekiz dilim tek bir atomu temsil ediyor. Seçilen hücrenin bu atomdan aldığı payı sarı dilimlerden oku.",
     [
       [
         "Bir örgü noktası seç",
@@ -533,7 +554,7 @@
     (p, t) => {
       const a = 0.25 + 1.2 * t,
         project = (x, y, z) => [
-          400 + 100 * (x * Math.cos(a) - z * Math.sin(a)),
+          263 + 100 * (x * Math.cos(a) - z * Math.sin(a)),
           181 + 67 * y + 36 * (x * Math.sin(a) + z * Math.cos(a)),
         ];
       for (const i of [-1, 0, 1])
@@ -542,6 +563,15 @@
           p.line(...project(i, -1, j), ...project(i, 1, j), dim, 2);
           p.line(...project(i, j, -1), ...project(i, j, 1), sea, 2);
         }
+      p.text(602, 79, "Bir hücrenin payı", 20, white);
+      const shares = p.choice ? 8 : 1;
+      for (const i of seq(8)) {
+        const angle = i * tau / 8 - tau / 4;
+        const k = Math.min(1, phase(t, 0.13, 0.89) * shares - i);
+        p.arc(602, 177, 55, angle + 0.045, angle + tau / 8 - 0.045, dim, 19);
+        if (k > 0) p.arc(602, 177, 55, angle + 0.045, angle + 0.045 + k * (tau / 8 - 0.09), sun, 19);
+      }
+      if (t >= 0.89) p.text(602, 177, shares + "/8", 22, sun);
       if (p.choice) {
         for (const i of [0, 1])
           for (const j of [0, 1]) {
@@ -550,8 +580,8 @@
             p.line(...project(i, j, 0), ...project(i, j, 1), sun, 2);
           }
         p.glow(...project(0.5, 0.5, 0.5), 17, sun);
-      } else p.glow(400, 181, 17, sun);
-      p.text(400, 348, p.choice ? "1 merkez + 8 × ⅛ = 2" : "8 köşe × ⅛ pay = 1", 24);
+      } else p.glow(...project(0, 0, 0), 17, sun);
+      p.text(400, 348, t < 0.89 ? "Hangi atomlar ortak?" : p.choice ? "1 merkez + 8 × ⅛ = 2" : "8 köşe × ⅛ pay = 1", 24);
     },
     {
       label: "Vurgulanan örgü konumu",
@@ -623,12 +653,12 @@
   add(
     "mol-ve-stokiyometri",
     "Kaç ürün paketi çıkar?",
-    "A ve B taneciklerini A₂B ürününde birleştir. Elinde kalanları ayrı say.",
+    "İki turkuaz vida ve bir sarı plakayla bir takım kur. Tanecik modelinde her vida bir A, her plaka bir B, her tamamlanmış takım bir A₂B ürünü temsil ediyor.",
     [
       ["Stoku say", "Başlangıçta sekiz A ve beş B var. Her ürün iki A ve bir B gerektirir."],
       [
         "Ürünleri oluştur",
-        "Aynı renkteki iki küçük noktayı bir büyük noktayla eşleştir. Paket başına tüketim hep aynı kalır.",
+        "Her sütunda iki turkuaz vidayı bir sarı plakaya tak. Bir takım tamamlanınca onun iki A ve bir B içeren ürününe bak.",
       ],
       [
         "Sınırı bul",
@@ -636,18 +666,33 @@
       ],
     ],
     (p, t) => {
+      const ready = Math.floor(4 * t);
+      p.text(400, 41, "2 A + B → A₂B", 26);
       for (const i of seq(4)) {
-        const k = smooth(phase(4 * t, i, i + 1)),
-          X = 154 + i * 158;
-        for (const j of [0, 1, 2]) {
-          const start = [99 + i * 46 + (j === 1 ? 19 : 0), j === 2 ? 214 : 127],
-            end = [X + (j === 0 ? -15 : j === 1 ? 15 : 0), j === 2 ? 252 : 235];
-          p.dot(mix(start[0], end[0], k), mix(start[1], end[1], k), j === 2 ? 15 : 10, j === 2 ? sun : sea);
+        const u = phase(4 * t, i, i + 1);
+        const cx = 108 + i * 149;
+        const plate = mix(156, 209, smooth(phase(u, 0.14, 0.8)));
+        p.box(cx - 52, plate, 104, 21, sun);
+        for (const j of [-1, 1]) {
+          const sx = cx + j * 25;
+          const y = mix(86, plate - 6, smooth(phase(u, 0, 0.8)));
+          p.dot(sx, plate + 10, 6, deep);
+          p.box(sx - 5, y, 10, 37, sea);
+          p.box(sx - 15, y - 7, 30, 12, sea);
+          p.line(sx - 8, y - 1, sx + 8, y - 1, deep);
+        }
+        const k = phase(u, 0.8, 1);
+        if (k > 0) {
+          p.dot(cx, 287, 15 * k, sun);
+          for (const j of [-1, 1]) p.dot(cx + 21 * j, 270, 10 * k, sea);
         }
       }
-      if (!p.choice) p.dot(339, 214, 15, sun);
-      p.text(400, 57, "2 A + B → A₂B", 29);
-      p.text(400, 341, p.choice ? "8 A · 4 B → 4 A₂B" : "8 A · 5 B → 4 A₂B + 1 B", 22, sun);
+      if (!p.choice) {
+        p.box(652, 156, 104, 21, sun);
+        for (const sx of [679, 729]) p.dot(sx, 166, 6, deep);
+        if (ready === 4) p.text(704, 205, "Artan B", 19, sun);
+      }
+      p.text(400, 352, "Tamamlanan takım " + ready + " · Kullanılan A " + 2 * ready + " · Kullanılan B " + ready, 21);
     },
     {
       label: "Başlangıçtaki B miktarı",
@@ -659,8 +704,8 @@
       captions: [
         null,
         [
-          "Sekiz turkuaz A ve dört sarı B taneciğini say.",
-          "Her sarı taneciğe iki turkuaz tanecik eşlik eder.",
+          "Sekiz turkuaz vida A taneciklerini, dört sarı plaka da B taneciklerini temsil ediyor.",
+          "Her plakanın iki yuvası var. Bir takım tamamlandığında altta A₂B tanecik modelini görürsün.",
           "Dört B ile sekiz A tam oranında birleşir. Yine dört ürün oluşur ve iki reaktiften de artan olmaz.",
         ],
       ],
@@ -756,7 +801,7 @@
   add(
     "organik-kimya-ve-izomeri",
     "Dört karbon, hangi iskelet?",
-    "Dört karbon atomunun çizimi değişirken hangi durumda başka bir bağlantı ağı oluşur?",
+    "Numaralar, aynı karbonu hareket boyunca tanımanı sağlıyor. Sarı bağı izle. Dördüncü karbonun komşusu değişiyor mu?",
     [
       [
         "Zinciri izle",
@@ -786,12 +831,15 @@
           [p.choice ? 625 : 401, p.choice ? 125 : 67],
         ],
         v = a.map((q, i) => q.map((n, j) => mix(n, b[i][j], k)));
-      [
-        [0, 1],
-        [1, 2],
-        [!p.choice && k > 0.5 ? 1 : 2, 3],
-      ].forEach(([i, j]) => p.line(...v[i], ...v[j], faint, 7));
-      v.forEach((q) => bead(p, ...q, 23, sea, "C"));
+      const neighbor = !p.choice && k > 0.5 ? 1 : 2;
+      p.line(...v[0], ...v[1], faint, 7);
+      p.line(...v[1], ...v[2], faint, 7);
+      p.line(...v[neighbor], ...v[3], sun, 7);
+      v.forEach(([x, y], i) => {
+        p.dot(x, y, 24, i === 3 ? sun : sea, i === neighbor ? sun : deep, 3);
+        p.text(x, y, "C" + (i + 1), 19, deep);
+      });
+      p.text(400, 306, "C4’ün komşusu · C" + (neighbor + 1), 20, sun);
       p.text(400, 343, !p.choice && k > 0.5 ? "Dallanmış iskelet • C₄H₁₀" : "Düz zincir • C₄H₁₀", 24);
     },
     {
@@ -891,7 +939,7 @@
   add(
     "ph-indikator",
     "Bir rengin içinde iki tür",
-    "İndikatör dengesinde iki renkli formun payını değiştir ve aradaki karışım rengini oku.",
+    "Mercan rengi göstergenin protonlu, mavi ise protonunu vermiş biçimini temsil ediyor. Renkli şeridin ortasındaki çizgiyi iki biçimin payları eşitlendiğinde yakalarsın.",
     [
       [
         "Asit biçimini gör",
@@ -913,6 +961,11 @@
         f = ratio / (1 + ratio),
         n = Math.round(60 * f);
       p.tank(151, 70, 493, 223, 0.84);
+      p.text(276, 36, "Asit biçimi · " + (60 - n), 19, red);
+      p.text(535, 36, "Baz biçimi · " + n, 19, sky);
+      p.box(156, 68, 484 * (1 - f), 15, red, null, 0);
+      p.box(640 - 484 * f, 68, 484 * f, 15, sky, null, 0);
+      p.line(398, 60, 398, 91, white, 3);
       seq(60).forEach((i) => {
         const order = (i * 17) % 60;
         p.dot(
@@ -940,7 +993,7 @@
         null,
         [
           "pH 5’te başla. İkinci göstergenin pKa değeri 8 olduğu için asit biçimi baskındır.",
-          "pH yükseldikçe baz biçimi çoğalır. Sarma çubuğunun dörtte üçünde iki biçim eşitlenir.",
+          "pH yükseldikçe baz biçimi çoğalır. Zaman çizgisinin dörtte üçünde, pH 8’e geldiğinde iki biçim eşitlenir.",
           "Aynı pH taramasında eşit karışım pH 8’de görülür. pH 9’da baz biçiminin payı yaklaşık %91’dir.",
         ],
       ],

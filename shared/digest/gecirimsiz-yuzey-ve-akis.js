@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar.",
-  "hook": "Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Bin metrekarelik bir meydanda 20 mm yağış, toplam 20 m³ su demektir.",
-  "bigIdea": "Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar. Açık toprağın da akışa katkısı olabilir.",
+  "hook": "Yağmur bir meydanın üstüne toplam 20 m³ su bırakıyor. Yarısı taş döşeli bir meydanda kolektöre ulaşan suyu hesaplarken yalnız taşların üzerine düşen yağmuru saymak yeterli mi?",
+  "bigIdea": "Yağışın ne kadarının aktığını bulmak için meydanı ikiye ayır. Her kesime düşen yağış hacmini o yüzeyin <strong>akış katsayısıyla</strong> çarp. Toplam akışa kaplama kadar sıkışmış toprak veya bitkili alan da katkıda bulunabilir.",
   "story": [
     "Bin metrekarelik bir meydanda 20 mm yağış, toplam 20 m³ su demektir. Kaplı kesimde yağışın 0,9’u çıkışa ulaşıyor. Açık kesimin sıkışmış olduğu ilk durumda katsayı 0,4, bitkili olduğu ikinci durumda 0,2 alınsın. Kaplı yüzey yokken sıkışmış toprakta su akışı olur mu?",
     "Bir mahallede iki aynı büyüklükte otoparkın çıkışını karşılaştırırken, geçirimsiz alanın nereye boşaldığını haritaya işle. Yeşil şeride akan suyla doğrudan oluğa giden su farklı bir çıkış eğrisi üretebilir. Katsayılar örnek olay için seçilmiştir. Eğim, toprak nemi ve kaplı kesimlerin su yoluna bağlanma biçimi başka bir olayda değişir. Hesap yalnız hacmi verir, doruk debisini vermez. Tüm meydan kaplandığında iki eğri neden buluşur?"

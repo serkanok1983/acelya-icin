@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["kaldirimda-kesintisiz-genislik"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı iki donatının kaldırım boyunca yerini değiştirmek geçilebilir genişliği nasıl değiştirir? Bir güzergâhın kesintisiz genişliği en dar kesitinden okunur.",
-  "hook": "Aynı iki donatının kaldırım boyunca yerini değiştirmek geçilebilir genişliği nasıl değiştirir? Dört metre genişliğinde düz bir kaldırıma bir tarafta 0,8 metrelik saksı, öbür tarafta genişliği değişebilen bir pano yerleşiyor.",
-  "bigIdea": "Bir güzergâhın kesintisiz genişliği en dar kesitinden okunur. Ayrı kesitlerdeki engellerin genişlikleri aynı kesitte yer alıyormuş gibi toplanamaz.",
+  "hook": "Dört metrelik kaldırımın bir kenarında, içinde ağaç yetişen 0,8 metre genişliğinde bir saksı var. Karşı kenardaki panoyu ağacın ilerisine taşırsan en dar geçit ne kadar genişler?",
+  "bigIdea": "Yolun her kesitinde yalnız o kesitteki engellerin kapladığı genişlikleri çıkar. Kaldırım boyunca kalan açıklıkların en küçüğü <strong>en dar geçişi</strong> verir. Ağaç saksısı ile pano kısmen karşılıklı duruyor olsa bile ortak kesitte ikisini de hesaba katarsın.",
   "story": [
     "Dört metre genişliğinde düz bir kaldırıma bir tarafta 0,8 metrelik saksı, öbür tarafta genişliği değişebilen bir pano yerleşiyor. Bunları karşı karşıya ya da yol boyunca birbirinden uzağa koymayı karşılaştır. Pano henüz yokken iki yerleşimin ölçüleri niçin aynıdır?",
     "Bir güzergâh boyunca farklı saatlerde açılan tezgâhlar varsa en dar kesiti tek bir sabah fotoğrafından çıkarmak neden zorlaşır? Sadece enine açıklığı ölçüyoruz. Dönüş alanı, engeller arası mesafe, eğim ve kullanıcı gereksinimleri ayrıca değerlendirilir. Çizelge erişilebilirlik onayı vermez. Pano iki metreye ulaştığında karşılıklı diziliş ne kadar alan bırakır?"

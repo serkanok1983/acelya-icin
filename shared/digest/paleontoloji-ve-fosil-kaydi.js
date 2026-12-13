@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
   tagline:
     "Fosil kaydı yaşamın defteri değil, yırtık bir örneklemdir: korunma şansı, tabaka sırası ve radyometrik sınırlar bir araya gelince zaman çizelgesi nasıl kurulur?",
   hook:
-    "Permiyen–Triyas sınırında okyanuslar çekildi, volkanlar patladı, belki de Sibirya'daki devasa magmatik olaylar iklimi sarstı; çeşitlilik kayıtlarında yüz milyonlarca yılın birikimi birkaç jeolojik milimde düşüşe dönüştü. Oysa aynı sınırda bulunan son trilobit fosili, gerçek yok oluş anından belki on binlerce yıl önce olabilir. Paleontolog neye güvenir?",
+    "Bir fosile rastladığın son katmanın üzerinde artık o türün izi yok. Tür tam o sırada mı yok oldu? Belki de sonraki tortuların bir kısmı aşındı. İki kesitte aynı kabukları bul ve aralarındaki farkı katmanların birleştiği yerde ara.",
   bigIdea:
     "Fosil kaydı üç katmanlı okunur: <strong>örnekleme olasılığı</strong> hangi türlerin hiç görünmeyebileceğini söyler; <strong>göreli stratigrafi ve kül yatakları</strong> tabakalara sıra ve yaş aralığı verir; <strong>kitlesel yok oluş imzaları</strong> ise arka plandaki sürekli kayıpla sınırda bir darbenin üst üste gelmesini ayırır. Hiçbiri tek başına yeterli değildir; güven, üçünün çakışmasından gelir.",
   story: [

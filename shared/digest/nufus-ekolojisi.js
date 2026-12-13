@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["nufus-ekolojisi"] = {
   tagline:
     "On bireyle başlayan bir nüfus kaynaklar sınırlıyken taşıma kapasitesine nasıl yaklaşır? Sürekli büyüme eğrisini, birey sayısının her kuşakta bir kez güncellendiği modelle karşılaştır.",
   hook:
-    "Bir göldeki balık sayısını zaman boyunca izliyorsun. Bir model nüfusu sürekli, öteki her üreme dönemi sonunda güncelliyor. Sürekli lojistik modelde sayı taşıma kapasitesine doğru düzgün biçimde yaklaşabilir. Kesikli modelde parametreleri değiştirince iki değer arasında gidip gelebilir. Bu farkı takvimin birimini değiştirmek açıklayabilir mi?",
+    "Bir kıyı şeridinde başlangıçta beş birey var. Her boş halka, modelde bir bireye daha yetecek kaynağı gösteriyor. Yeni bireylerin sayısı en başta mı, yerlerin yarısı dolduğunda mı daha hızlı artar?",
   bigIdea:
     "Bir nüfusun geleceğini kişi başı büyüme hızının nüfusla nasıl değiştiği belirler: sürekli zamanda bu fren dengeli bir S eğrisi verir, kuşaklar arası gecikme aşırı düzeltmeye ve kaosa yol açar, yaş yapısı ise büyüme hızını bir matrisin baskın özdeğerine dönüştürür.",
   story: [

@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["ceza-hukukunun-genel-ilkeleri"] = {
   tagline:
     "Devlet kimi, neden ve hangi koşulla cezalandırabilir? Kanunilik, lehe kanun, kast ile taksirin sınırı ve suçun basamakları; kurgusal olaylarla adım adım. Hukuki danışmanlık değildir.",
   hook:
-    "İki sürücü aynı kalabalık sokaktan aynı hızla geçiyor, ikisi de “birine çarpabilirim” diye düşünüyor, ikisi de birini yaralıyor. Kanun birine taksir, öbürüne kast diyebilir. Aradaki fark sürücünün aklından geçen tek bir sorunun yanıtındadır: “olursa olsun” mu dedi, “olmaz, önlerim” mi? Mahkeme o aklı göremez; yanıtı korna, hız, frenden sonra ne yapıldığı gibi izlerden çıkarır.",
+    "Bir göl kıyısındaki kamera, motorlu teknenin sınıra doğru ilerlediğini kaydediyor. Kayıttan teknenin nerede olduğunu anlayabilirsin. Peki ya onu kullanan kişinin neyi amaçladığını?",
   predict: "Teknenin son konumu sınırı geçme niyetini anlamak için yeterli olacak mı?",
   transfer: {
     prompt: "Hayalî bir ülkede bir davranışı suç sayan ilk yasa pazartesi yürürlüğe giriyor. Bir kişi aynı davranışı önce pazar, sonra salı günü gerçekleştiriyor. Kanunilik ilkesi iki günü nasıl ayırır?",

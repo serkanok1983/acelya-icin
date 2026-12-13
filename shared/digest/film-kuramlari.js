@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
   "level": "Lise–Lisans",
   "minutes": 50,
   "tagline": "Eisenstein, Arnheim, Bazin, Kracauer, auteur kuramı, Metz, Mulvey ve Bordwell ile aynı sahneye farklı açıklamalar getir.",
-  "hook": "Bir karakter kapıya bakar, sonra bir saat görünür. Bu iki planın ne anlama geldiğini kurgu, gösterge, seyirci çıkarımı ve üretim ilişkisi başka türlü sorar.",
+  "hook": "Kapıya bakan bir görevlinin yüzünü düşün. Ardından bir saat görsen bekleyişine nasıl anlam verirdin? Saatin yerine boş bir sandalye koyduğunda görevlinin yüzü değişmeden yorumun değişebilir mi?",
   "bigIdea": "Film kuramları aynı görüntünün hangi özelliğini açıklamak istediklerine ve açıklama için hangi kanıtı kullandıklarına göre ayrılır.",
   "story": [
     "Eisenstein planların çatışmasına, Arnheim görüntü malzemesinin dünyayı dönüştürmesine dikkat çeker. Bazin filmin kaydettiği mekân ve zaman sürekliliğinin olanaklarını, Kracauer gündelik fiziksel dünyanın kaydedilebilir ve gözden kaçabilen ayrıntısını tartışır. Bu savları belirli sahneler ve dönemler içinde karşılaştır.",

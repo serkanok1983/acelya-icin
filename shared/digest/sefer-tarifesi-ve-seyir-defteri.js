@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
-  "hook": "Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
+  "hook": "Kuzey İskelesi’nde vapurun tarifesi 09.10’u gösteriyor. Seyir defterinde halatların alındığı an yazılı. Bu iki zamanı karşılaştırarak yolcuların erken mi, geç mi hareket ettiğini nasıl sınarsın?",
   "predict": "Halat kaydına göre vapur tarifeden kaç dakika önce ya da sonra kalkar?",
   "transfer": {
     "prompt": "Bir geminin tarifesinde kalkış 23.55, seyir defterinde kalkış ertesi gün 00.08 görünüyor. İki kaydın aynı sefere ait olduğunu doğruladıktan sonra gecikmeyi nasıl hesaplarsın?",
     "answer": "İki kaydın aynı saat dilimini ve aynı kalkış anını esas aldığını kontrol et. Gece yarısına kadar 5, ertesi gün de 8 dakika geçmiştir. Tarihleri hesaba kattığında gecikmeyi 13 dakika bulursun."
   },
-  "bigIdea": "Gecikme ölçütüne temel olacak beklenen zaman tarifeden gelir. Mevsimlik değişiklik veya başka yönün saatini kullanmak karşılaştırmayı bozar. Kayıt aynı kalkış olayını temsil ediyorsa saat farkı on iki dakikadır.",
+  "bigIdea": "Aynı gün, yön ve iskele için seyir defterindeki kalkış saatinden tarifedeki saati çıkar. Halatların alınmasını kalkış saydığımız bu örnekte pozitif fark gecikme, negatif fark erken hareket demektir. Tek seferden haftalık bir gecikme ortalaması çıkarılamaz.",
   "story": [
     "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Bir belge yolcunun bekleyebileceği saati düzenler, öteki belirli bir seferde görülen zamanı bildirir. Aynı tarihe, yöne ve iskeleye bakmak iki belgenin karşılaştırılmasını sağlar.",
     "“Salı / Kuzey İskelesi / planlı kalkış 09.10” “Salı / Kuzey İskelesi / halatlar alındı 09.22” İki zamanın aynı saat sistemini ve aynı kalkış tanımını kullandığını denetle. İskeleye varışla halatın alınmasını karşılaştırmak başka bir bekleme süresi verir. Tek seferin on iki dakika gecikmesi bütün hattın genel dakikliğini göstermez. Bunun için farklı günlerde aynı kuralla toplanmış çok sayıda gerçek kalkış gerekir."

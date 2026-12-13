@@ -12,6 +12,8 @@ Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir ta
 
 [500 dersin dil, anlatım ve animasyon incelemesi](docs/ders-incelemesi.md) ilk değerlendirmeleri, ders bazında düzenlemeleri ve 13.000 örnek kareyle yapılan denetimi içerir.
 
+[111 derste anlatım ve animasyon düzenlemesi](docs/ders-incelemesi-2.md) her derste değişen anlatımı ve çizimi, 121.000 karelik denetimi ve sıradaki görsel inceleme listesini içerir.
+
 Katalogda 18 alanda 500 ders bulunuyor. Her derste animasyon, uygulama, konu anlatımı ve o derse özgü yeni bir soru var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)

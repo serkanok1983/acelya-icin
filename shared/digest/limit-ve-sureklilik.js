@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["limit-ve-sureklilik"] = {
   tagline:
     "Limit, bir sayıya değip değmemekle değil, ona istediğin kadar yaklaşabilmekle ilgilidir. Bir hata payı seç, sayfa N'yi ya da δ'yı bulsun; bulamıyorsa nedenini görürsün.",
   hook:
-    "Bilgisayara (1 − cos x)/x² ifadesini x = 0,00000001 için hesaplatırsan sana 0 der. Doğru cevap 1/2'dir. Hesap makinesi yanılabiliyorsa, bir şeyin bir sayıya “gittiğini” nasıl kesin olarak bilebiliriz?",
+    "Bir doğrunun üzerindeki tek noktayı silip iki birim aşağıya koy. Yakındaki noktalar aynı yerde kalırsa iki yandan yaklaştığın yükseklik de değişir mi? Merkezdeki değeri seç ve iki yönden gelen işaretleri izle.",
   bigIdea:
     "<strong>aₙ → L</strong> demek, hangi hata payı ε seçilirse seçilsin, ondan sonraki bütün terimlerin L'ye ε'dan yakın kaldığı bir N bulunabilmesidir; fonksiyonlarda N'nin yerini a çevresindeki bir δ alır, süreklilik de limitin f(a)'ya eşit olmasıdır.",
   story: [

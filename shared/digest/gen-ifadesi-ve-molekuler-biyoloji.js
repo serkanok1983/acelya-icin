@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["gen-ifadesi-ve-molekuler-biyoloji"] = {
   tagline:
     "Bir geni mRNA'ya yaz, kodon kodon proteine çevir; sonra aynı genin hücrede kaç protein yaptığını say, bir hücrenin geçmişini nasıl hatırladığını ve üç genin nasıl saat kurduğunu ölç.",
   hook:
-    "Sinir hücren ile kas hücren aynı DNA'yı taşır; harf harf aynı kitap. Biri elektrik sinyali taşır, öteki kasılır. Fark kitapta değil, hangi sayfanın ne zaman, ne kadar sık okunduğunda. Daha da tuhafı: genetik olarak özdeş iki bakteri, aynı indükleyici derişiminde biri laktoz genlerini açık, öteki kapalı tutabilir. Fark ortamda değil, hücrenin geçmişindedir.",
+    "Aynı anda iki hücreye baktığını düşün. İkisinde de artık bir RNA iletisi göremiyorsun. Bu, daha önce üretilen proteinlerin de kaybolduğu anlamına gelir mi? Son ileti silindikten sonra sarı işaretlerin başına gelenleri izle.",
   bigIdea:
     "Gen ifadesi bir <strong>üretim–yıkım dengesidir</strong>: DNA'dan mRNA, mRNA'dan protein yapılır, ikisi de yıkılır; düzeyleri hızların oranı belirler ve genler birbirini baskılayıp desteklediğinde bu basit denge bir hafızaya, bir anahtara ya da bir saate dönüşür.",
   story: [

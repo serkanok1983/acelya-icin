@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Kronolojik ve paralel kurguyu, geri dönüşü, elipsi, yinelemeyi ve süreyi aynı olayın alternatif plan sıraları üzerinde karşılaştır.",
-  "hook": "Seyirci anahtarın ne zaman bırakıldığını bilmiyor. Anahtarı ilk planda, son planda ya da başka bir olayla birlikte gösterdiğinde ne değişir?",
+  "hook": "Yolcu masadaki kutuyu açıyor. Anahtar yok. Az önce birinin anahtarı oradan aldığını gördüysen başka, sahneyle ilk kez karşılaşıyorsan başka bir soru sorarsın. Bu farkı üç planı yeniden sıralayarak sınayalım.",
   "bigIdea": "Kurgu, olay dünyasında gerçekleşme zamanı ile seyircinin bilgiyi alma zamanını birbirinden ayırabilir.",
   "story": [
     "Önce olay dünyasında neyin ne zaman gerçekleştiğini kur. Ardından filmde verilen gösterim sırasını yaz. Geri dönüş kronolojik sırayı değiştirir. Elips, bir süreyi veya eylemi atlar. Tekrar ise hareketin bir başka bakışla ya da aynı biçimde yeniden sunulmasına izin verir.",
@@ -82,7 +82,7 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
   ],
   "worked": {
     "title": "Kronolojik anlatı",
-    "prompt": "17.40’ta bakıcı anahtarı masaya bırakıyor. 18.00’de kapı görevlisi anahtarı cebine koyuyor. Yolcu 18.20’de kutunun boş olduğunu görüyor. Sahneleri bu sırayla izleyen seyirci yolcudan önce ne biliyor?",
+    "prompt": "17.40’ta bakıcı anahtarı masadaki kutuya bırakıyor. 18.00’de kapı görevlisi anahtarı kutudan alıyor. Yolcu 18.20’de kutunun boş olduğunu görüyor. Sahneleri bu sırayla izleyen seyirci yolcudan önce ne biliyor?",
     "steps": [
       "18.00’de görüntüyü durdurduğunu düşün. Anahtarı en son kimin elinde gördün? Yolcu 18.20’de boş kutuya baktığında senin gördüğün bu hareketten haberi var mı?",
       "Olaylar gerçekleşme sırasıyla gösterilir. Seyirci anahtarın yerini yolcudan önce bilir.",

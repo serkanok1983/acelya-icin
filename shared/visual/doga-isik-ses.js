@@ -173,8 +173,8 @@
   );
   add(
     "elektromanyetik-dalgalar-ve-polarizasyon",
-    "Bir tel ızgarada izdüşüm",
-    "Dalgayı önden gör. Elektrik alan okunun seçili geçiş eksenine düşen bileşeni geçirgenliği belirler.",
+    "Bir ışık süzgecinde izdüşüm",
+    "İlk süzgeçten yatay kutuplanmış ışık geliyor. Çevirdiğin ikinci süzgece çözümleyici denir. Sarı okun boyunu ve sağdaki ışık şiddetini aynı anda izle.",
     [
       [
         "Alan yönünü sabitle",
@@ -182,11 +182,11 @@
       ],
       [
         "Ekseni çevir",
-        "Kısa sarı ok geçirgen eksen boyunca kalan izdüşümdür. Doksan derecede izdüşüm sıfıra iner.",
+        "Sarı ok, elektrik alanın geçiş ekseni üzerindeki izdüşümüdür. Açı büyüdükçe okun boyu ile şiddetin aynı oranda azalıp azalmadığına bak.",
       ],
       [
         "Işığı karşılaştır",
-        "İdeal kutuplayıcıdan geçen şiddet genliğin karesiyle değişir. Kırk beş derecede giriş şiddetinin yarısı geçer.",
+        "Geçen şiddetin giriş şiddetine oranı, ok uzunlukları oranının karesidir. 45°’de yarı şiddet kalır. Eksenler dik olunca izdüşüm de şiddet de sıfıra iner.",
       ],
     ],
     (p, t) => {
@@ -210,6 +210,14 @@
       p.arrow(cx, cy, X, Y, sun, 6);
       p.dot(576, 190, 49, deep, dim);
       p.glow(576, 190, 41 * Math.abs(Math.cos(a)), sun);
+      p.arc(cx, cy, 48, -a, 0, sun, 2);
+      p.text(278, 42, "Açı · " + fmt(180 * a / Math.PI, 0) + "°", 21);
+      const amp = Math.cos(a);
+      p.text(576, 67, "Genlik · %" + fmt(100 * amp, 1), 20, sea);
+      p.box(488, 91, 176, 10, dim);
+      p.box(488, 91, 176 * amp, 10, sea);
+      p.box(488, 342, 176, 10, dim);
+      p.box(488, 342, 176 * amp ** 2, 10, sun);
       p.labelPair(575, 286, "%" + fmt(100 * Math.cos(a) ** 2, 0), "Geçen şiddet", sun);
     },
     {
@@ -223,7 +231,7 @@
         null,
         [
           "Gelen elektrik alan yatay doğrultudadır.",
-          "Çözümleyiciyi başlangıçtan 45°’ye kadar döndür. Turuncu ok alan izdüşümünü verir.",
+          "Çözümleyiciyi başlangıçtan 45°’ye kadar döndür. Sarı ok alanın izdüşümünü gösterir.",
           "Çözümleyici 45° konumunda durunca alan izdüşümü başlangıcın 1/√2’si, şiddet yarısıdır.",
         ],
       ],
@@ -327,7 +335,7 @@
   add(
     "klasik-girisim",
     "İki kaynaktan bir ışık izi",
-    "Bir ekran noktasına iki yarıktan gelen dalgaların yol farkını izle. Işığın güçlü ve zayıf bölgeleri yer değiştirir.",
+    "Beyaz noktayı ekranın ortasından ilk karanlık saçağa kadar izle. İki renkli yolun uzunlukları arasındaki farkı dalga boyu cinsinden oku.",
     [
       [
         "Ortadaki nokta",
@@ -335,24 +343,27 @@
       ],
       [
         "Ekranı tara",
-        "Noktayı sağdaki ekran boyunca kaydır. Yollar arasındaki fark her adımda yeniden hesaplanır.",
+        "Merkezden uzaklaşırken yollardan biri kısalır, öteki uzar. Fark yarım dalga boyuna ulaştığında bir dalganın tepesi ötekinin çukuruyla buluşur. İlk karanlık saçak buradadır.",
       ],
       [
         "Saçakları oku",
-        "Yol farkı tam dalga boyu olduğunda parlak, yarım dalga boyunun tek katında karanlık saçak oluşur.",
+        "Diğer koşulu seç. Kaynaklar daha yakınsa aynı yol farkına ulaşmak için ekranda ne kadar ilerlemek gerekiyor? İki beyaz çizginin yerini karşılaştır.",
       ],
     ],
     (p, t) => {
       const x = 169,
         ys = p.choice ? [171, 213] : [151, 232],
         X = 662,
-        Y = 196 - 116 * Math.sin(Math.PI * t * 1.5),
+        center = (ys[0] + ys[1]) / 2,
+        Y = center - 116 * Math.sin(Math.PI * t * 1.5),
         lambda = 17;
-      const I = (y) =>
-        Math.cos((Math.PI * (Math.hypot(X - x, y - ys[0]) - Math.hypot(X - x, y - ys[1]))) / lambda) ** 2;
+      const pathDiff = y => Math.abs(Math.hypot(X - x, y - ys[0]) - Math.hypot(X - x, y - ys[1]));
+      const I = y => Math.cos(Math.PI * pathDiff(y) / lambda) ** 2;
+      const half = lambda / 2;
+      const dark = half / 2 * Math.sqrt(1 + 4 * (X - x) ** 2 / ((ys[1] - ys[0]) ** 2 - half ** 2));
       grating(p, x, ys);
       for (const y of ys) {
-        fronts(p, x, y, 2 * t, 45, 210);
+        fronts(p, x, y, 2 * t, lambda, 210);
         p.line(x, y, X, Y, y === ys[0] ? sea : sun, 2);
       }
       for (let y = 54; y < 332; y += 2) {
@@ -368,7 +379,13 @@
         );
       }
       p.dot(X, Y, 7, white);
-      p.text(417, 353, "Bağıl şiddet  " + fmt(I(Y), 2), 22, sun);
+      for (const sign of [-1, 1]) {
+        const y = center + sign * dark;
+        p.line(X + 36, y, X + 57, y, white, 3);
+      }
+      p.text(400, 33, "İlk karanlık saçaklar · yol farkı ½ λ", 20, white);
+      p.text(228, 358, "Yol farkı · " + fmt(pathDiff(Y) / lambda, 2) + " λ", 22, sea);
+      p.text(558, 358, "Bağıl şiddet · " + fmt(I(Y), 2), 22, sun);
     },
     {
       label: "Kaynakların birbirine uzaklığı",
@@ -435,8 +452,8 @@
   );
   add(
     "kirinim-ve-cozunurluk",
-    "İki yıldız bir açıklıktan geçer",
-    "İki noktasal kaynağın açısal uzaklığı sabit. Teleskobun açıklığı değiştikçe ışık lekelerinin ayrılmasına bak.",
+    "İki yıldızın izleri ne zaman ayrılır?",
+    "Her denemede iki kaynağın aralığı sabit kalıyor. Açıklık büyürken sağdaki şeritte görülen ışığı, hemen altındaki turkuaz şiddet eğrisiyle karşılaştır.",
     [
       [
         "İki kaynağı ayır",
@@ -445,42 +462,33 @@
       ["Açıklığı büyüt", "Gösterimde açıklık büyüdükçe kırınım lekeleri daralır. İki merkez sabit kalır."],
       [
         "Ortadaki çukuru gör",
-        "Çakışan iki parlaklığın arasındaki çukur belirginleşir. Şema ideal noktaları ve tek boyutta bir kesiti kullanır.",
+        "İki tepe arasında çukur oluşup oluşmadığını ortadaki beyaz noktadan izle. Bu örnek, iki nokta kaynağın tek boyutlu kırınım kesitlerini toplar.",
       ],
     ],
     (p, t) => {
-      const w = 44 - 28 * t;
-      p.glow(99, 163, 8, sun);
-      p.glow(99, p.choice ? 190 : 225, 8, sky);
-      p.line(205, 74, 205, 181 - 41 * t, faint, 7);
-      p.line(205, 211 + 41 * t, 205, 318, faint, 7);
+      const gap = 30 + 82 * t, w = 44 / (gap / 30);
+      const center = 522, distance = p.choice ? 30 : 69;
+      const left = center - distance / 2, right = center + distance / 2;
+      const light = (x, position) => sinc((x - position) / w) ** 2;
+      const total = x => light(x, left) + light(x, right);
+      p.glow(99, 196 - distance / 2, 8, sun);
+      p.glow(99, 196 + distance / 2, 8, sky);
+      p.line(205, 74, 205, 196 - gap / 2, faint, 7);
+      p.line(205, 196 + gap / 2, 205, 318, faint, 7);
       p.arrow(235, 197, 307, 197, faint);
-      for (const [x, col] of [
-        [486, sun],
-        [p.choice ? 516 : 555, sky],
-      ]) {
-        p.c.save();
-        p.c.globalCompositeOperation = "screen";
-        for (let i = 8; i > 0; i--)
-          p.dot(
-            x,
-            149,
-            i * w * 0.19,
-            col +
-              Math.round(30 + 110 * (1 - i / 8))
-                .toString(16)
-                .padStart(2, "0"),
-          );
-        p.c.restore();
+      p.text(155, 44, "Açıklık × " + fmt(gap / 30, 1), 19);
+      p.text(center, 44, "Işık şeridi", 20);
+      for (let x = 340; x <= 705; x += 2) {
+        const k = Math.min(1, total(x) / 2);
+        p.box(x, 77, 2, 57, "rgb(" + Math.round(19 + 236 * k) + " " + Math.round(40 + 214 * k) + " " + Math.round(54 + 200 * k) + ")", null, 0);
       }
-      p.trace(
-        (x) => [x, 309 - 65 * (sinc((x - 486) / w) ** 2 + sinc((x - (p.choice ? 516 : 555)) / w) ** 2)],
-        340,
-        705,
-        sea,
-        3,
-        180,
-      );
+      for (const [position, color] of [[left, sun], [right, sky]]) {
+        p.line(position, 63, position, 75, color, 3);
+        p.trace(x => [x, 309 - 65 * light(x, position)], 340, 705, color, 1.5, 180);
+      }
+      p.trace(x => [x, 309 - 65 * total(x)], 340, 705, sea, 3, 180);
+      p.dash(center, 137, center, 309 - 65 * total(center), faint);
+      p.dot(center, 309 - 65 * total(center), 5, white);
       p.text(527, 343, "Birleşik şiddet kesiti", 19, faint);
     },
     {
@@ -489,7 +497,7 @@
       captions: [
         null,
         [
-          "İki yıldızın açısal aralığı bu kez daha küçüktür.",
+          "İki yıldızın açısal aralığı bu kez daha küçük. Bu deneme boyunca o da sabit kalır.",
           "Aynı açıklığı büyütürken sağdaki toplam parlaklıkta bir çukurun ortaya çıkıp çıkmadığını izle.",
           "Yaklaştırılmış iki kaynakta aynı açıklık daha fazla örtüşme verir. İki tepenin ayrılması daha büyük açıklık gerektirir.",
         ],
@@ -591,7 +599,7 @@
   add(
     "renk-teorisi",
     "Işıklar üst üste düşerken",
-    "Ekranda seçtiğin renklerdeki ışıkları çakıştır. Renklerin toplandığı bölgeler kaynaklara yaklaşırken büyür.",
+    "Işık lekeleri merkeze doğru ilerlerken ortak bölgeleri büyür. Sağdaki küçük örnek, küçük halkayla işaretlenen noktaya ulaşan ışığı gösterir.",
     [
       ["Ayrı demetler", "Koyu ekrandaki her kaynak yalnız bir renk kanalı taşır."],
       [
@@ -604,16 +612,22 @@
       ],
     ],
     (p, t) => {
-      const d = 129 - 93 * t;
+      const d = 108 - 72 * t;
+      p.box(108, 4, 414, 336, "#000000", null, 14);
       p.c.save();
       p.c.globalCompositeOperation = "lighter";
-      for (const [i, col] of ["#f00000", "#00e700", "#0000ff"].entries()) {
+      for (const [i, col] of ["#ff0000", "#00ff00", "#0000ff"].entries()) {
         const a = (tau * i) / 3 - Math.PI / 2;
         if (p.choice && i === 2) continue;
-        p.dot(400 + d * Math.cos(a), 203 + d * Math.sin(a), 83, col);
+        p.dot(315 + d * Math.cos(a), 198 + d * Math.sin(a), 83, col);
       }
       p.c.restore();
-      p.text(400, 351, p.choice ? "Kırmızı + yeşil" : "RGB ışık karışımı", 21, faint);
+      const sample = d <= 83 ? (p.choice ? "#ffff00" : "#ffffff") : "#000000";
+      p.dot(315, 198, 6, null, faint, 1);
+      p.text(635, 129, "Merkez", 20);
+      p.box(585, 154, 100, 100, sample, faint, 12);
+      p.text(635, 284, d > 83 ? "Işık yok" : p.choice ? "Sarı" : "Beyaz", 20);
+      p.text(400, 357, p.choice ? "Kırmızı + yeşil" : "RGB ışık karışımı", 21, faint);
     },
     {
       label: "Etkin ışıklar",

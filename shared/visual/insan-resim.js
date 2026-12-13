@@ -83,10 +83,10 @@
       "Her ikinci taşı çevir",
       "Merkezler sabit aralıklarla kalır. Her ikinci üçgen ters döner.",
       "İlk eşleşmeyi bul",
-      "Sırayla sağa ve sola bakan dizide hem konum hem yön iki adım sonra eski durumuna gelir.",
+      "İlk üçgenin kopyasını sağa kaydır. Bir adımda merkezi oturuyor ama ucu ters düşüyor. İki adımda hem merkez hem yön eşleşiyor.",
       [
         "Son dizide üçgenler sırayla sağa ve sola bakıyor. Bir üçgen aynı yöne bakan komşusuyla iki adım sonra eşleşiyor.",
-        "Üçgenlerin altındaki noktalar eşit aralıklarla duruyor. Son durumda aynı yönü yeniden bulmak için iki nokta aralığı geçmek gerekiyor.",
+        "İlk üçgenin saydam kopyası 40 birimde ters yönlü bir üçgene, 80 birimde aynı yönlü bir üçgene denk geliyor.",
       ],
     ],
     [
@@ -223,7 +223,7 @@
     "Aynı mürekkebi koruyarak taramaların arasını daralt. Kâğıt uzaktan neden daha koyu görünür?",
     "Bir kalıbı kâğıda kapat. Okun yönü, basılacak yüzün öbür yanından bakınca nasıl değişiyor?",
     "İki renk kalıbı aynı kayıt işaretlerine oturmalı. Kayma en kolay hangi kenarda fark ediliyor?",
-    "Almaşık üçgenleri yatay yönde kaydırdığını düşün. Desen kaç konum sonra yönüyle birlikte eşleşiyor?",
+    "Komşu iki merkezin arası bir adım, yani 40 birim. Önce üçgenlerin yönünü izle. Sonra kılavuzları açıp aynı yönü tekrar bulduğun mesafeyi ölç.",
     "Çerçeveyi banka doğru daralt. Başta görülen tabelaya ilişkin hangi bilgi kadrajla birlikte kayboluyor?",
     "İki saydam boya tabakasını ters sırada uygula. Ortak bölgenin rengi aynı kalıyor mu?",
     "Bir dikdörtgenin kenarında giderek büyüyen aralık var. Gözünün tamamladığı parça hangi iki uç arasında?",
@@ -357,7 +357,7 @@
           for (let j = 0; j < 6; j++) {
             ctx.save();
             ctx.translate(207 + j * 77, 183);
-            ctx.rotate(j % 2 ? Math.PI * d : 0);
+            ctx.rotate(j % 2 ? Math.PI * g.phase(t, 0.12, 0.48) : 0);
             g.path(
               [
                 [-25, -34],
@@ -366,13 +366,26 @@
               ],
               navy,
               3,
-              j % 2 ? rust : navy,
+              navy,
               true,
             );
             ctx.restore();
             if (guide) g.circle(207 + j * 77, 263, 3, navy);
           }
-          g.line(207, 279, 207 + 77 * (t > 0.66 ? 2 : 1), 279, sea, 3);
+          const step = g.phase(t, 0.5, 0.66) + g.phase(t, 0.76, 0.96);
+          if (guide) {
+            const end = 207 + 77 * step;
+            g.path([[end - 25, 149], [end + 27, 183], [end - 25, 217]], rust, 4, "#ba4a3f44", true);
+            g.line(207, 279, end, 279, sea, 3);
+            for (let k = 0; k < 3; k++) {
+              g.line(207 + k * 77, 274, 207 + k * 77, 285, sea, 2);
+              g.text(207 + k * 77, 309, k * 40, 17, navy, "center");
+            }
+            g.text(415, 92, "Bir adım = 40 birim", 21, navy, "center");
+          } else {
+            const left = 207 + 77 * step;
+            g.line(left - 24, 235, left + 24, 235, rust, 4);
+          }
         }
         if (i === 6) {
           const z = 1 + d * 0.82;

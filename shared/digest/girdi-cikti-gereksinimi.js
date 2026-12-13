@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["girdi-cikti-gereksinimi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Seksen birim nihai talebi karşılamak için neden seksenden fazla üretim gerekebilir?",
-  "hook": "Seksen birim nihai talebi karşılamak için neden seksenden fazla üretim gerekebilir?",
+  "hook": "Bir atölye dışarıya 80 birim ürün teslim edecek. Ancak kendi ürettiği malzemenin bir bölümünü de üretimde kullanıyor. İçeride tüketilen miktarı tamamlamak için yeniden üretim gerekirse siparişin gerçek yükü ne olur?",
   "bigIdea": "Tek sektörlü açık modelde brüt üretim X, nihai talep F ve ara kullanım katsayısı a için X = aX + F yazılır. Sabit bir katsayı ve a’nın birden küçük olması çözümün sonlu ve pozitif kalmasını sağlar.",
   "story": [
     "Bir kâğıt atölyesinde üretilen ruloların bir bölümü, aynı dönemin üretiminde ara mal olarak kullanılıyor. Dışarıya teslim edilmesi gereken miktar 80 rulodur. Atölye hem müşterinin rulolarını hem üretimde yeniden kullanılan miktarı karşılamak zorunda.",

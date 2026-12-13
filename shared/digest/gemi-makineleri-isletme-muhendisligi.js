@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["gemi-makineleri-isletme-muhendisligi"] = {
   tagline:
     "Silindirde ısının ne zaman verildiği verimi, pervanenin küp yasası hızın yakıt bedelini, metasantr da teknenin doğrulma gücünü belirler. Bir makine zabitinin üç hesabı, tek sayfada.",
   hook:
-    "Şubat 1912'nin sonunda, Britanya'da kömür grevinin başladığı günlerde, Londra'daki West India Docks'a bacası olmayan bir yük gemisi yanaştı: Selandia. Kömür yakmıyordu; egzozu arka direğinden çıkıyordu. Yalnızca sıkıştırılarak kızdırılan hava, aynı yakıttan buhar makinesinin çıkaramadığı kadar işi nasıl çıkarır? Ve aynı gemi hızının beşte birinden vazgeçince yakıtın neden üçte birinden fazlası tankta kalır?",
+    "Bir tekne yana yatıyor. Ağırlığı hâlâ aşağı, suyun kaldırma kuvveti yukarı doğru. Öyleyse tekneyi yeniden doğrultan ne? Önce bu iki okun nereden geçtiğine bak. Sonra gövdeyi dengede tutan düzenle gemiyi ileri götüren makinenin nasıl birlikte çalıştığını incele.",
   bigIdea:
     "Bir gemiyi yürüten üç hesap üç basit orana dayanır: ısı çevrime <strong>ne kadar erken</strong> girerse o kadar çok genleşip işe döner; pervane gücü hızın küpüyle büyüdüğü için <strong>sefer yakıtı hızın karesiyle</strong> değişir; tekneyi doğrultan kol da <strong>metasantrın ağırlık merkezinden ne kadar yukarıda</strong> olduğuna bakar.",
   story: [

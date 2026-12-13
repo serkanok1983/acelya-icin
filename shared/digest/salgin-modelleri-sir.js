@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["salgin-modelleri-sir"] = {
   tagline:
     "Üç kutu, iki hız ve tek bir eşik: SIR modeli bir salgının ne zaman büyüdüğünü, neden zirveden sonra da sürdüğünü ve şansın onu nasıl söndürebildiğini hesaplatır.",
   hook:
-    "Bir modelde salgın, herkes hastalandığı için değil, bulaştıranlar azaldığı için söner; R₀ = 3 iken nüfusun yaklaşık yüzde altısı hiç enfekte olmadan kalır. Ama aynı modelde tek bir vakanın salgın başlatamama olasılığı R₀ = 2 iken tam yarı yarıyadır. Hangi sayı neyi söyler?",
+    "On iki kişinin kaydını izliyorsun. Bir kişinin son durumunu okuyamadığında grubun büyüklüğü değişir mi? Bir modeldeki durumlarla gözlem defterinde gerçekten görebildiğin bilgileri karşılaştır.",
   predict: "Son gözlemden kesin olarak kaç kişinin iyileştiğini söyleyebilirsin?",
   transfer: {
     prompt: "Bir SIR grafiğinde belli bir gün boyunca duyarlıların sayısı 12 azalıyor, iyileşenlerin sayısı 12 artıyor. Enfekte grubunun büyüklüğü değişmediğine göre o gün hiç yeni vaka olmadığını söyleyebilir misin?",

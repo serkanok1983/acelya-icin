@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["edebiyat-akimlari"] = {
   "level": "Lise–Lisans",
   "minutes": 50,
   "tagline": "Bir istasyon sahnesi değiştikçe yedi edebî akımın ve Türk edebiyatındaki altı oluşumun biçim, dil ve okurla ilişkisini izle.",
-  "hook": "Aynı yolculuk neden bir anlatıda görev, bir başkasında tutku, bir üçüncüsünde ekonomik zorunluluk gibi görünür?",
+  "hook": "“Görevim burada kalmak,” diyor gişe memuru. Tren uzaklaşırken anahtarını da yanına alıyor. Meydana dönüp dönmeyeceğini bilmeden bu sözün görev duygusundan mı, işini kaybetme korkusundan mı geldiğine karar verebilir misin?",
   "predict": "Tren uzaklaşırken anahtarın yönü memurun görevine ilişkin sözünü destekleyecek mi?",
   "transfer": {
     "prompt": "“Vardiya düdüğü çaldı. Kapıda bekleyen elli işçi içeri girdi.” Bu iki cümleye bakarak öyküyü natüralist sayabilir misin?",

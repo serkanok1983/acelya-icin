@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["otonom-araclar-ve-iha"] = {
   tagline:
     "Sürücüsüz araç da drone da aynı döngüyü döndürür: algıla, kestir, planla, denetle. Dört canlı deneyde PID'yi, Kalman süzgecini, yol izlemeyi ve durma mesafesini önce ölç, sonra kuramla karşılaştır.",
   hook:
-    "Mart 2004'te Mojave Çölü'nde, yaklaşık 230 kilometrelik bir yarışın finaline 15 sürücüsüz araç çıktı. En iyisi 12 kilometre gidebildi; ötekiler bir sete ya da kayaya takıldı, devrildi, kimi başlangıç alanından bile çıkamadı. On dokuz ay sonra aynı çölde beş araç bitiş çizgisini geçti. Bu kadar kısa sürede ne değişmişti? Motorlar değil; makinelerin ölçme, kestirme ve kendi hatasını düzeltme biçimi.",
+    "Müzedeki küçük bir araba tekerleklerinin dönüşlerini sayarak ilerliyor. Zemindeki işareti geçtiğinde nerede olduğunu ne kadar iyi biliyor? Arabanın çizimdeki yeriyle kendi konum tahminini ayrı ayrı izle.",
   bigIdea:
     "Otonom bir makine dört halkalı bir döngüdür: sensörler dünyayı ölçer (<strong>algılama</strong>), bir süzgeç gürültülü ölçümlerden durumu çıkarır (<strong>kestirim</strong>), bir algoritma yolu seçer (<strong>planlama</strong>), bir denetleyici hatayı durmadan küçültür (<strong>denetim</strong>); her halkanın ne kadar iyi çalıştığı ölçülebilir ve kuramla karşılaştırılabilir.",
   story: [
