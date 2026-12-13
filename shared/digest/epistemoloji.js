@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["epistemoloji"] = {
   tagline:
     "Doğru ve gerekçeli bir inanç bile bilgi olmayabilir. Gettier vakalarını yargıla, şüphecinin üç öncülünden birini bırak, gerekçe zincirini kur, beyaz ayakkabının kuzgunlar hakkında ne söylediğini Bayes kuralıyla ölç.",
   hook:
-    "Salondaki saat üçü gösteriyor, sen de “saat üç” diyorsun ve gerçekten saat üç. Ama saat on iki saat önce durmuştu. İnancın doğru, gerekçen de yıllardır doğru çalışan bir saate bakmak; yine de çoğu insan burada bir şey bildiğini söylemez. Eksik olan ne?",
+    "Duran bir saat tam da baktığın anda doğru zamanı gösterse saati bildiğini söyler misin? Şimdi bir iddiayla uyuşan gözlemin ne kadar bilgi verdiğini düşün. Bir kuzgunla beyaz bir ayakkabı bu soruda nasıl yan yana gelebilir?",
   bigIdea:
     "Bilgi, doğru bir inançla iyi bir gerekçenin toplamından fazlası gibi görünür: inanç <strong>şans eseri</strong> doğruysa bilgi sayılmaz; ama bu şansı dışarıda tutan koşulun ne olduğu, tıpkı şüpheciye ve tümevarıma verilecek yanıt gibi, bugün de yarışan okullar arasında açık bir sorudur.",
   story: [

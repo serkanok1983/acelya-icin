@@ -14,17 +14,17 @@
       "İlk fiili oku",
       "Kıyı nüshasında anlatıcı kendisini görgü tanığı olarak sunuyor.",
       "İkinci nüshayı aç",
-      "Tepe nüshasının aynı yerinde duymak fiili var. Diğer sözcükler yerinde duruyor.",
+      "Tepe nüshasında aynı yerde “duydum” yazıyor. Bu kez anlatıcının hangi duyusuna güveniyoruz?",
       "İki okumayı sakla",
-      "Aygıtta fiil ile nüsha adı birlikte verilir. Seçilen fiilin dayandığı tanık yeniden bulunabilir.",
+      "Eleştirel aygıt, fiili alındığı nüshanın adıyla kaydeder. Kıyı için “gördüm”, Tepe için “duydum” yazarsan okur iki ayrı okumayı denetleyebilir.",
     ],
     [
       "satir-atlama-ve-goz-yanilmasi",
       "Göz hangi satıra döndü?",
       "atlama",
-      "Uzun tanık",
+      "Uzun nüsha",
       "Hanı geçtik.|Çayı geçtik.|Kaleye vardık.",
-      "Kısa tanık",
+      "Kısa nüsha",
       "Hanı geçtik.|Kaleye vardık.",
       "Çayı geçtik.",
       "Kaleye vardık.",
@@ -33,7 +33,7 @@
       "Okuma izini takip et",
       "İz ilk satırın sonundan üçüncü satırın başına sıçrayınca çay geçişi kaybolur.",
       "Varsayımı sınırla",
-      "Bu sıçrama kısa tanığı üretebilir. İki tanığı görmek tek başına kopyacının niyetini açıklamaz.",
+      "Satırın atlanması daha kısa bir nüsha, yani kısa bir metin tanığı oluşturabilir. Farkı saptamak kopyacının niyetini bilmek için yeterli mi?",
     ],
     [
       "hasarli-metinde-tamamlama",
@@ -97,7 +97,7 @@
       "kapusu",
       "kapısı",
       "Harfleri karşılaştır",
-      "İlk tanıkta mekteb ve kapusu biçimleri okunur.",
+      "Diplomatik aktarım, özgün belgenin yazım özelliklerini koruyan bir çevriyazıdır. Soldaki “mekteb” ve “kapusu” biçimlerine bak.",
       "Eş konumları çakıştır",
       "Güncel aktarımda iki sözcüğün yazımı değişir. Öteki kelimeler korunur.",
       "Soruyu seç",
@@ -224,7 +224,7 @@
     ],
     [
       "posta-damgasi-ve-mektup-tarihi",
-      "Mektubun üç günü",
+      "Bir mektubun üç tarihi",
       "damga",
       "Mektup",
       "4 Mayıs|Akşam|Yarın uğrayacağım.",
@@ -233,9 +233,9 @@
       "4 Mayıs",
       "8 Mayıs",
       "Kalemin tarihini oku",
-      "Dört Mayıs metnin içinde yazan gündür.",
+      "Yazar mektuba 4 Mayıs tarihini atmış. Bu, zarfın postaya verildiği gün olmak zorunda mı?",
       "Zarfın izini sür",
-      "Çıkış damgası altı Mayıs, varış damgası sekiz Mayıs taşır.",
+      "Zarfın çıkış damgası 6 Mayıs’ı, varış damgası 8 Mayıs’ı gösteriyor. İki damganın arasındaki aralıkları say.",
       "Tarihleri sırala",
       "Yazma, postanın işlemesi ve şubeye varış üç ayrı olaydır. Mektubun okunma zamanı bu izlerden çıkmaz.",
     ],
@@ -267,9 +267,9 @@
       "dörtte",
       "beşte",
       "Sabah nüshasını aç",
-      "Dördü duyuran haber erken baskıda yer alır.",
+      "Sabah baskısının ikinci sayfasında toplantının saat dörtte başlayacağı yazıyor.",
       "Düzeltmeyi yerleştir",
-      "Akşam aynı sayfada beş bilgisi yayımlanmıştır.",
+      "Akşam baskısında aynı sayfada bir düzeltme var. Yeni duyuruda toplantının saati beş olarak verilmiş.",
       "Kanıtı tarihle",
       "Baskı sırası duyurudaki değişimi gösterir. Toplantının başladığı an ayrı bir kayıtla sınanabilir.",
     ],
@@ -301,9 +301,9 @@
       "09.10",
       "09.22",
       "Tarifeyi oku",
-      "Planlanan hareket saati dokuzu on geçedir.",
+      "Salı günü Kuzey İskelesi için planlanan kalkış saati 09.10.",
       "Defteri aç",
-      "Mürettebat halatların alındığı saati dokuzu yirmi iki geçe yazmış.",
+      "Mürettebat, halatların alındığı saati 09.22 olarak kaydetmiş. Bu örnekte o anı kalkış kabul ediyoruz.",
       "İki ibreyi karşılaştır",
       "Kalkış kaydı planın on iki dakika sonrasındadır. Aynı haftanın diğer seferleri için ayrıca kayıt gerekir.",
     ],
@@ -421,13 +421,33 @@
       gold = "#edc078";
     if (mode === "damga" || mode === "saat") {
       const times = mode === "saat" ? [10, g.choice ? 5 : 22] : [4, 6, g.choice ? 10 : 8];
+      if (mode === "damga") {
+        const x = 331, stop = x + 78 * (times[2] - 6);
+        g.line(175 + 33, y, x - 33, y, olive, 2);
+        g.line(x + 33, y, stop - 33, y, olive, 2);
+        for (let day = 7; day < times[2]; day++) {
+          const tick = x + (day - 6) * 78;
+          g.line(tick, y - 6, tick, y + 6, olive, 2);
+        }
+        g.circle(x + 33 + (stop - x - 66) * a, y, 5, teal);
+        if (t > 0.78) g.text((x + stop) / 2, y - 15, (times[2] - 6) + " gün", 17, teal, "center");
+      }
       for (const [i, minute] of times.entries()) {
-        const xx = mode === "saat" ? 260 + i * 270 : 206 + (minute - 4) * 63;
+        const xx = mode === "saat" ? 260 + i * 270 : 175 + (minute - 4) * 78;
         g.circle(xx, y, 33, null, gold, 2);
         if (mode === "saat") {
-          const angle = (minute * Math.PI) / 30 - Math.PI / 2;
+          const hand = 10 + (minute - 10) * a;
+          const angle = (hand * Math.PI) / 30 - Math.PI / 2;
+          if (i) {
+            g.text(395, y + 6, a === 1 ? (g.choice ? "5 dk erken" : "12 dk geç") : "Kalkış", 19, teal, "center");
+            c.beginPath();
+            c.arc(xx, y, 39, -Math.PI / 6, angle, !!g.choice);
+            c.strokeStyle = teal;
+            c.lineWidth = 4;
+            c.stroke();
+          }
           g.line(xx, y, xx + 24 * Math.cos(angle), y + 24 * Math.sin(angle), gold, 3);
-          g.line(xx, y, xx - 14, y - 3, teal, 4);
+          g.line(xx, y, xx - 14 * Math.cos(hand * Math.PI / 360), y - 14 * Math.sin(hand * Math.PI / 360), teal, 4);
         } else g.text(xx, y + 6, minute + " Mayıs", 15, gold, "center");
       }
     } else if (mode === "bez" || mode === "esya") {
@@ -559,11 +579,20 @@
         c.restore();
       }
       g.line(313, y, 313 + 153 * a, y, teal, 2);
+      g.text(135, y + 6, "Kıyı", 18, teal, "center");
+      g.text(658, y + 6, "Tepe", 18, gold, "center");
+      g.text(135, y + 32, keyA, 19, "#f2dfb4", "center");
+      if (t > 0.53) g.text(658, y + 32, keyB, 19, "#f2dfb4", "center");
+      if (t > 0.8) g.text(392, y - 12, keyA === keyB ? "aynı fiil" : "farklı fiil", 17, teal, "center");
     } else if (slug === "diplomatik-ve-normallestirilmis-ceviriyazi") {
       for (const [j, word] of ["kapusu", g.choice ? "kapusu" : "kapısı"].entries()) {
         for (let k = 0; k < word.length; k++) {
           const xx = 99 + j * 350 + 41 * k;
-          g.rect(xx, y - 22, 34, 43, k === 3 || k === 5 ? (j && !g.choice ? gold : teal) : "#52616a");
+          const active = g.phase(t, k * 0.14, k * 0.14 + 0.23);
+          const changed = j && !g.choice && (k === 3 || k === 5);
+          g.rect(xx, y - 22, 34, 43, "#72808a");
+          if (active) g.rect(xx, y + 21 - 43 * active, 34, 43 * active, changed ? gold : teal);
+          if (changed && active === 1) g.line(xx, y + 28, xx + 34, y + 28, gold, 3);
           g.text(xx + 17, y + 8, word[k], 25, ink, "center");
         }
       }
@@ -572,11 +601,15 @@
         g.line(196, y - 25 + i * 23, 379, y - 25 + i * 23, i === 1 ? gold : teal, 4);
         if (g.choice || i !== 1) {
           const yy = y - 25 + (g.choice ? i * 23 : (i * 23) / 2);
-          g.line(498, yy, 611, yy, i === 1 ? gold : teal, 4);
+          const enter = i === 0 ? 0 : g.choice && i === 2 ? 0.78 : 0.58;
+          const amount = g.phase(t, enter, enter + 0.2);
+          g.line(498, yy, 498 + 113 * amount, yy, i === 1 ? gold : teal, 4);
+          if (amount === 1) g.text(636, yy + 6, ["Han", "Çay", "Kale"][i], 16, "#f2dfb4");
         }
       }
-      const bx = 377 + 102 * a,
-        by = y - 24 + (g.choice ? 23 : 46) * a;
+      const jump = g.phase(t, 0.2, 0.58);
+      const bx = 402 + 93 * jump,
+        by = y - 25 + (g.choice ? 23 : 46) * jump;
       g.path(
         [
           [377, y - 25],
@@ -667,9 +700,11 @@
     } else if (slug === "gazete-baskilari-ve-duzeltme") {
       for (let i = 0; i < 2; i++) {
         const xx = 269 + i * 263,
-          angle = ((4 + (g.choice ? 0 : i)) * Math.PI) / 6 - Math.PI / 2;
+          angle = ((4 + (g.choice ? 0 : i * a)) * Math.PI) / 6 - Math.PI / 2;
+        if (i && a === 1) g.text(400, y + 6, g.choice ? "Aynı saat" : "1 saat fark", 18, teal, "center");
         g.circle(xx, y, 33, "#dfcfac", gold, 2);
-        g.line(xx, y, xx, y - 25, ink, 2);
+        const m = i && !g.choice ? a * Math.PI * 2 : 0;
+        g.line(xx, y, xx + 25 * Math.sin(m), y - 25 * Math.cos(m), ink, 2);
         g.line(xx, y, xx + 19 * Math.cos(angle), y + 19 * Math.sin(angle), ink, 3);
       }
     } else if (mode === "redaksiyon") {
@@ -716,6 +751,9 @@
         }
       }
       g.line(276, y, 276 + 199 * a, y, teal, 3);
+      g.circle(276 + 199 * a, y, 6, gold);
+      g.text(379, y - 13, g.choice ? "18 = 18" : "18 ≠ 5", 19, teal, "center");
+      if (t > 0.8) g.text(379, y + 27, g.choice ? "Tek kurum" : "İki kurum", 17, gold, "center");
     } else if (mode === "dize") {
       for (let i = 0; i < 2; i++) {
         const xx = 189 + i * 332;
@@ -777,7 +815,7 @@
     }
   }
   const leads = [
-    "Bir tanıkta göz, diğerinde kulak. Aynı olay iki nüshada hangi bilgiye dönüşüyor?",
+    "Kıyı nüshasının son sözcüğünü Tepe nüshasının aynı yerindeki fiille karşılaştır. Anlatıcının bilgi kaynağı değişiyor mu?",
     "Kopyacı aynı fiille biten iki satıra bakıyor. Tek sıçramayla bir yer adı nasıl kaybolur?",
     "Bir teslim kaydının ortası yırtılmış. Çuval sayısından malın adına geçmek için hangi ek kanıt gerekir?",
     "Hesap defterindeki “kr.” işaretini komşu kayıttaki açık yazımla karşılaştır.",
@@ -787,21 +825,21 @@
     "Bir sayfanın dibindeki sözcük sonraki yaprağın başına işaret edebilir. İki yaprağı izle.",
     "Sayfa daralınca aynı sözcük alt satıra düşüyor. Dizenin sonu bundan nasıl ayırt edilir?",
     "İki kayıtta adı farklı yazılmış bir ciltçi var. Mahalle ile meslek bilgileri kimlik yorumunu ne kadar taşır?",
-    "Aynı olayın mektubu iki kurumda farklı numaralar alıyor. Kurumdan dosyaya giden yolu izle.",
+    "Solda belediyenin gelen evrakı var. Sağdaki kaydın numarasını ve kimde tutulduğunu kontrol et.",
     "Kapı numaraları eşleşince hane ile envanter birleşiyor. Bir tencere kaç kişiyi temsil eder?",
     "On iki imza görüyoruz. Masanın nerede ve ne zaman kurulduğu bu sayının yorumunu nasıl değiştirir?",
     "Mektup yazılıyor, yola çıkıyor ve yerine ulaşıyor. Üç tarihlendirme aynı olaya mı ait?",
     "Aynı hatırayı önce yönlendirici, sonra açık uçlu soruyla dinle. Cevabın sözcükleri nasıl değişiyor?",
-    "Gazetenin iki baskısında aynı toplantı için hangi saatler veriliyor? Sonradan gelen düzeltmenin izini sür.",
+    "Gazetenin iki baskısında aynı toplantı için hangi saatler veriliyor? Akşam sayfasında bir düzeltme olup olmadığını denetle.",
     "İki ilandaki bezin boyları ve fiyatları farklı. Aynı uzunluk başına bedeli nasıl çıkarırsın?",
-    "Tarife ile halatın alındığı anı ayrı saatlerde izle. On iki dakikalık farkın dayanakları nerede?",
+    "Tarife ile halatın alındığı anı ayrı saatlerde izle. Defterdeki saat tarifenin önünde mi, gerisinde mi?",
     "Bir tas üzerindeki tamir iziyle müzeye giriş tarihini karşılaştır. Nesnenin ömrünün hangi parçaları kayıtlı?",
     "Sokak adı değişiyor. Mahalle, kapı numarası ve komşu yapı eski adresin izini sürmeye nasıl yardım eder?",
   ];
   // İkinci tanık değiştiğinde yalnız bu karşılaştırmaya ait kayıtlar masaya gelir.
   const alternatives = {
     "nusha-farklari-ve-elestirel-aygit": {
-      label: "İkinci tanığın fiili",
+      label: "Tepe nüshasındaki fiil",
       options: ["duydum", "gördüm"],
       results: [
         "İki nüsha farklı duyulara dayanan tanıklıklar sunar.",
@@ -930,7 +968,7 @@
         "İki siparişte mahalle yine aynı. İkinci kaydın meslek hanesinde ciltçi yerine terzi okunuyor.",
     },
     "arsiv-fonu-ve-koken": {
-      label: "Sağdaki tanığın kökeni",
+      label: "Sağdaki kaydı tutan",
       options: ["Gönderenin sureti", "Alıcının ikinci fişi"],
       results: [
         "Gönderenin sureti ile belediyenin gelen evrakı ayrı kurumsal izlerdir.",
@@ -1097,7 +1135,7 @@
         leaf(
           g,
           488 - 57 * q,
-          112 - 58 * q,
+          60 - 6 * q,
           295,
           205,
           0.09 - 0.07 * q,
@@ -1109,9 +1147,9 @@
         );
         if (kind === "damga") stamp(g, 671, 204, 29, "POSTA", g.phase(t, 0.5, 0.78));
         if (!g.choice && kind === "fon") stamp(g, 634, 195, 32, "SURET", g.phase(t, 0.5, 0.8));
-        if (!g.choice && kind === "atlama") {
-          const k = g.phase(t, 0.14, 0.57);
-          g.circle(101 + 144 * k, 144 + 75 * k, 7, "#a64040");
+        if (kind === "atlama") {
+          const k = g.phase(t, 0.2, 0.58);
+          g.circle(226 - 135 * k, 136 + (g.choice ? 42 : 80) * k, 5, "#a64040");
         }
         if (!g.choice && kind === "kenar") {
           g.path(

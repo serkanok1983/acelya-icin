@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
-  "hook": "Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
+  "hook": "Mektubun başında 4 Mayıs yazıyor. Zarfın üzerinde ise iki ayrı damga var. Postada geçen süreyi hesaplarken hangi tarihi başlangıç almalısın?",
   "predict": "Çıkış ve varış damgalarına göre mektup kaç gün yolda kalmış olur?",
   "transfer": {
     "prompt": "“Yarın yola çıkıyorum” yazan 4 Mayıs tarihli mektubun çıkış damgası 6 Mayıs. Yazarın yolculuğunu iki gün ertelediğini söyleyebilir misin?",
     "answer": "“Yarın” sözü yazıldığı güne göre 5 Mayıs’a işaret eder ve bir niyeti bildirir. Mektubu bir başkası daha sonra postaya vermiş olabilir. Yolculuğun ne zaman başladığını saptamak için örneğin yazarın yolda tuttuğu günlüğe bakabilirsin."
   },
-  "bigIdea": "İç tarih yazanın verdiği zamandır. Sözü edilen gelecekteki ziyaretin gerçekleştiği ayrıca belgelenmelidir. Posta işlemleri arasındaki fark iki gündür. Yazı tarihinden çıkış damgasına da iki gün vardır.",
+  "bigIdea": "Mektubun içindeki tarih, yazarın verdiği bilgidir. Zarfın üzerindeki iki damga ise posta işlemlerine aittir. 4 Mayıs ile 6 Mayıs arasında geçen iki günü yol süresine eklememelisin. Varış damgası şubeye ulaşmayı belgeler. Alıcının mektubu ne zaman açtığı bilinmiyor.",
   "story": [
     "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Yazar yazmayı bitirmiş olabilir, posta şubesi zarfı daha sonra işleme alabilir ve alıcı açılışı hiç kaydetmeyebilir. Bu anları tek tarihe indirirsen belgenin dolaşımına ait ayrıntıları kaybedersin.",
     "““4 Mayıs, akşam. Yarın dükkâna uğrayacağım.”” “Çıkış şubesi 6 Mayıs / Varış şubesi 8 Mayıs” Şube damgaları zarfın işlem gördüğü anları destekler. Alıcının zarfı tam olarak ne zaman okuduğunu bu iki damga göstermez. Zarfın gerçekten içindeki mektuba ait olduğu doğrulanmalıdır. Ayrı dosyadan gelen bir zarf yanlış mektupla birleştirilmişse bütün kronoloji yanıltır."

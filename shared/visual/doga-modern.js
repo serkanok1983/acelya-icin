@@ -332,7 +332,7 @@
   add(
     "kuantum-dalga",
     "Genişleyen bir dalga paketi",
-    "Serbest bir parçacığı temsil eden dalga paketinde konum olasılığının yayılmasını izle.",
+    "Bu kez parçacığı sınırlayan duvarlar yok. Serbest paket ilerlerken sarı aralığın genişliğini ve eğrinin tepe yüksekliğini karşılaştır.",
     [
       [
         "Bir bölgeye yoğunlaştır",
@@ -341,7 +341,7 @@
       ["Serbest bırak", "Momentum bileşenleri farklı fazlarla ilerledikçe paket genişler."],
       [
         "Alanı koru",
-        "Tepe alçalırken toplam olasılık korunur. Gölgeli kesitin altında kalan alan bu normalleşmeyi gösterir.",
+        "Tepe alçalırken paket genişler. Tüm eğrinin altındaki alan birdir. Merkezin iki yanında birer standart sapmaya uzanan sarı aralık da dağılımın hep aynı payını kapsar.",
       ],
     ],
     (p, t) => {
@@ -356,6 +356,15 @@
       }
       const pts = seq(161).map((i) => [80 + i * 4, 299 - 110 * gauss(80 + i * 4)]);
       p.path([[80, 299], ...pts, [720, 299]], null, 0, water);
+      const bound = (x) => 299 - 110 * gauss(x);
+      const band = seq(49).map(i => {
+        const x = mu + sig * (i / 24 - 1);
+        return [x, bound(x)];
+      });
+      p.path([[mu - sig, 299], ...band, [mu + sig, 299]], null, 0, "#ffd77a55");
+      p.line(mu - sig, 299, mu + sig, 299, sun, 4);
+      p.dash(mu, bound(mu), mu, 299, sun);
+      p.text(400, 51, "Başlangıca göre genişlik × " + fmt(sig / s0, 2), 22, sun);
       p.path(pts, sea, 3);
       p.text(400, 336, "Konum olasılık yoğunluğu", 21, sea);
     },
@@ -367,7 +376,7 @@
         [
           "İkinci paket iki kat geniş başlar. Toplam olasılığı korumak için yoğunluk tepesi daha alçaktır.",
           "İki başlangıç genişliğini aynı süre ilerleterek tepedeki düşüş ve tabandaki genişlemeyi karşılaştır.",
-          "Başlangıç genişliği iki katına çıkınca göreli yayılma daha yavaştır. Aynı olasılık daha geniş alana dağıldığı için ilk tepe daha alçaktır.",
+          "İlk genişliğe göre yayılma bu kez daha yavaş. Sarı aralık her iki örnekte de merkezin iki yanında birer standart sapmaya uzanır ve aynı olasılığı kapsar.",
         ],
       ],
       results: [
@@ -379,28 +388,33 @@
   add(
     "kuantum-mekanigi",
     "Bir kutuda tek tek beliren noktalar",
-    "Aynı kuantum durumunu birçok kez hazırlayıp birer konum ölç. Birikmiş izlerin desenini incele.",
+    "Aynı durumu yeniden hazırlayıp her seferinde bir kez konum ölç. Ortadaki dar şeritte kaç nokta birikeceğini sarı eğriden kestirmeye çalış.",
     [
       [
         "Kutuyu seç",
-        "İdeal sonsuz kuyuda duvarlarda olasılık yoğunluğu sıfırdır. İkinci durumda ayrıca ortada bir düğüm bulunur.",
+        "İki duvar arasındaki sarı eğri olasılık yoğunluğunu gösterir. Kesikli çizgi kuyunun ortasını işaretler. Eğrinin tabana değdiği noktalara dikkat et.",
       ],
       [
         "Noktaları biriktir",
-        "Her örnek aynı hazırlanmış durumun tek bir ölçümüdür. Noktalar bir parçacığın yörüngesini anlatmaz.",
+        "Her noktanın yatay konumu tek bir ölçümü gösterir. Düşeydeki dağılım yalnızca izleri ayırmak içindir. Ortadaki şerit kuyunun beşte birini kaplar.",
       ],
       [
         "Sıklığı karşılaştır",
-        "Çok sayıda örnekte yoğun bölgeler dalga fonksiyonunun mutlak karesiyle uyumlu biçim alır.",
+        "Sarı eğrinin yüksek olduğu yerlerde daha çok iz birikir. Bir düğümde yoğunluk sıfır olsa bile çevresindeki sonlu genişlikteki şeride noktalar düşebilir.",
       ],
     ],
     (p, t) => {
       const n = p.choice ? 1 : 2;
       const xx = (u) => 125 + 550 * u;
+      p.box(xx(0.4), 75, 110, 231, "#ffd77a19", null, 0);
+      p.dash(400, 74, 400, 306, faint);
+      p.line(125, 197, 675, 197, dim);
+      p.text(400, 42, "Merkez şeridi · kuyu genişliğinin ⅕’i", 20, sun);
       p.line(125, 77, 125, 306, sky, 5);
       p.line(675, 77, 675, 306, sky, 5);
       p.trace((u) => [xx(u), 197 - 90 * Math.sin(n * Math.PI * u) ** 2], 0, 1, sun, 3);
       const m = Math.floor(t * 180);
+      let count = 0;
       for (let j = 0; j < m; j++) {
         const v = (j * 0.61803398875 + 0.19) % 1;
         let lo = 0,
@@ -410,9 +424,12 @@
           if (u - Math.sin(2 * n * Math.PI * u) / (2 * n * Math.PI) < v) lo = u;
           else hi = u;
         }
-        p.dot(xx((lo + hi) / 2), 237 + 48 * ((j * 0.4142) % 1), 3.3, sea);
+        const u = (lo + hi) / 2, middle = u >= 0.4 && u < 0.6;
+        if (middle) count++;
+        p.dot(xx(u), 237 + 48 * ((j * 0.4142) % 1), 3.3, middle ? sun : sea);
       }
-      p.text(400, 335, m + " ölçüm  ·  n = " + n, 22, white);
+      p.text(238, 341, m + " ölçüm · n = " + n, 21);
+      p.text(551, 341, "Şeritte " + count + " iz", 21, sun);
     },
     {
       label: "Durağan durum",
@@ -490,7 +507,7 @@
   add(
     "nukleer-fizik",
     "Proton sayısı aynı, kütle sayısı farklı",
-    "Seçtiğin elementin iki çekirdeğini karşılaştır. Atom numarasını bulmak için yalnız protonları, kütle sayısını bulmak için bütün nükleonları say.",
+    "Seçtiğin elementin iki çekirdeğini sayım panosunda karşılaştır. Önce kırmızı protonları eşleştir. Sonra mavi nötronların hangi sütunda arttığına bak.",
     [
       [
         "Protonları seç",
@@ -498,7 +515,7 @@
       ],
       [
         "Nötronları ekle",
-        "Soldaki şemaya altı, sağdakine yedi mavi nötron eklenir. Daireler ölçekli bir çekirdek fotoğrafı değildir.",
+        "Solda altı, sağda yedi nötron var. Beyaz çerçeve, sağdaki çekirdeğin fazladan nötronunu gösterir. Sıralar saymayı kolaylaştırır, gerçek çekirdek düzenini göstermez.",
       ],
       [
         "İzotopu tanı",
@@ -511,19 +528,25 @@
         [246, p.choice ? 8 : 6],
         [552, p.choice ? 10 : 7],
       ]) {
-        p.ellipse(cx, 184, 75, 75, null, dim, 1);
-        for (let i = 0; i < protons + n; i++) {
-          const a = i * 2.39996,
-            r = 13 * Math.sqrt(i),
-            z = i < protons ? phase(t, 0, 0.27) : phase(t, 0.28, 0.84);
-          if (!z) continue;
-          const x = cx + (r + 53 * (1 - z)) * Math.cos(a),
-            y = 184 + (r + 53 * (1 - z)) * Math.sin(a);
-          p.dot(x, y, 14 * z, i < protons ? red : sky, deep, 1);
+        const name = p.choice ? "Oksijen" : "Karbon";
+        p.box(cx - 138, 45, 276, 275, deep, dim, 16);
+        let counted = 0;
+        for (const [total, offset, color, title] of [[protons, 94, red, "Proton"], [n, 196, sky, "Nötron"]]) {
+          const progress = color === red ? phase(t, 0, 0.29) : phase(t, 0.3, 0.87);
+          const value = Math.floor(progress * total);
+          counted += value;
+          p.text(cx, offset - 23, title + " · " + value, 19, color);
+          for (const j of seq(total)) {
+            const scale = phase(progress * total, j, j + 1);
+            const pos = cx - 88 + j % 5 * 44, y = offset + 11 + Math.floor(j / 5) * 35;
+            p.dot(pos, y, 12, dim);
+            p.dot(pos, y, 12 * scale, color);
+            if (color === sky && j >= protons && scale === 1) p.dot(pos, y, 16, null, white);
+          }
         }
-        p.text(cx, 290, (p.choice ? "Oksijen-" : "Karbon-") + (protons + n), 24, white);
-        p.text(cx, 320, protons + " proton · " + n + " nötron", 18, faint);
+        p.text(cx, 289, counted === protons + n ? name + "–" + counted : "Sayılan · " + counted, 21, white);
       }
+      p.text(400, 356, "Kütle sayısı = proton sayısı + nötron sayısı", 20, white);
     },
     {
       label: "İzotop çiftinin elementi",
@@ -536,7 +559,7 @@
         null,
         [
           "İki çekirdeğe de sekiz proton yerleştir. Elementi bu sayı belirler.",
-          "Bir çekirdeğe sekiz, diğerine on nötron ekle.",
+          "Solda sekiz, sağda on nötron say. Beyaz çerçeveler sağdaki iki fazla nötronu çevreliyor.",
           "Sekizer proton ve sırasıyla sekiz, on nötron oksijen-16 ile oksijen-18’i verir. Bir elementin izotoplarında proton sayısı sabittir.",
         ],
       ],
@@ -595,17 +618,21 @@
     [
       [
         "Pistonun yükü",
-        "Yavaş genleşme sırasında dış basınç sabit tutulur. Sarı ok pistonun hareket yönünü gösterir.",
+        "Burada gazın çevreye yaptığı işi pozitif sayıyoruz. Genleşirken gazın hacmi artar. Sıkıştırmada ise hacim değişimi ve bu kuralla hesaplanan iş negatiftir.",
       ],
-      ["Gaz yer açar", "Ek hacim, kesit alanı ile pistonun yer değiştirmesinin çarpımıdır."],
+      ["Gaz yer açar", "Kesit sabit. Piston yükseldikçe alttaki yeni hacim turkuaza boyanıyor. Sağdaki dikdörtgenin genişliği de aynı hacim artışını izliyor."],
       [
         "Alanı işe bağla",
-        "Sabit basınçta p–V eğrisinin altındaki dikdörtgenin alanı pΔV’dir. Bu, gazın çevreye yaptığı iştir.",
+        "Dikdörtgenin alanı, basınç ile hacim artışının çarpımıdır. Bir kilopaskal ile bir litrenin çarpımı bir joule eder. Dikdörtgenin boyu yarıya inerse işe ne olur?",
       ],
     ],
     (p, t) => {
       const top = 220 - 100 * t;
       p.box(138, top, 164, 299 - top, water);
+      p.box(138, top, 164, 220 - top, "#337a78");
+      p.dash(138, 220, 302, 220, sea);
+      const pressure = p.choice ? 50 : 100;
+      p.text(220, 342, "Ek hacim  " + fmt(t,2) + " L", 21, sea);
       p.path(
         [
           [137, 79],
@@ -626,14 +653,17 @@
       p.line(479, barY, 479 + 177 * t, barY, sun, 4);
       p.dot(479 + 177 * t, barY, 6, sun);
       p.text(668, 325, "Hacim", 18, faint);
-      p.text(471, 86, "Basınç", 18, faint);
+      p.text(461, 66, "Basınç", 18, faint);
+      p.text(563, barY - 23, pressure + " kPa", 21, sun);
+      p.text(400, 381, "Gazın yaptığı iş  +" + fmt(pressure * t, 1) + " J", 21);
+      p.dash(479 + 177 * t, barY, 479 + 177 * t, 293, sea);
     },
     {
       label: "Genişleme boyunca sabit dış basınç",
       options: ["Yüksek basınç", "Yarı basınç"],
       results: [
-        "Aynı hacim artışında daha yüksek sabit basınç daha büyük iş alanı verir.",
-        "Basınç yarıya indiğinde aynı hacim artışının süpürdüğü alan ve dışarı verilen iş yarıya iner.",
+        "Gaz 100 kPa basınca karşı 1 litre genleşir. Dikdörtgenin alanı gazın yaptığı 100 J işi gösterir.",
+        "Hacim yine 1 litre artar. Basınç 50 kPa olduğunda alan yarıya iner ve gaz 50 J iş yapar.",
       ],
     },
   );
@@ -644,26 +674,26 @@
     [
       [
         "Düzlemi tanı",
-        "Aynı rotor alanını ve aynı hava yoğunluğunu koruyoruz. Çizgiler temsili hava paketlerinin izleridir.",
+        "Aynı büyüklükteki hava paketlerini izle. Birim zamanda geçen kütle hızla orantılı. Sağdaki her sıra, aynı kütleyi temsil ediyor.",
       ],
       [
-        "Hızı ikiye katla",
-        "İki kat hızda aynı sürede iki kat hava kütlesi geçer. Her birim kütlenin kinetik enerjisi dört katına çıkar.",
+        "Bir kilogramı izle",
+        "Bir kilogram havanın hareket enerjisi hızın karesiyle orantılı. Hız iki katına çıkarsa bir sıradaki enerji kutularının sayısı kaça çıkar?",
       ],
       [
         "Çarpanları birleştir",
-        "Havada taşınan güç sekiz katına çıkar. Gerçek türbinin ürettiği güç ayrıca dönüşüm verimine ve işletme sınırlarına bağlıdır.",
+        "Sıra sayısını bir sıradaki kutu sayısıyla çarp. Bu, rüzgârın taşıdığı gücün referansa oranı. Türbinin elektrik çıkışını bulmak için verimini ve çalışma sınırlarını da bilmek gerekir.",
       ],
     ],
     (p, t) => {
       const v = p.choice ? 2 : 1,
-        x = 444,
+        x = 244,
         y = 181;
       p.line(x, y, x, 315, faint, 6);
       for (let j = 0; j < 5; j++)
         for (let i = 0; i < 9; i++) {
-          const q = (i / 9 + t * 0.51 * v + j * 0.033) % 1;
-          p.line(75 + 642 * q, 100 + j * 38, 75 + 642 * q + 9 * v, 100 + j * 38, sky, 2);
+          const q = (i / 9 + t * (4 / 9) * v + j * 0.033) % 1;
+          p.line(55 + 376 * q, 100 + j * 38, 55 + 376 * q + 9, 100 + j * 38, sky, 2);
         }
       for (let k = 0; k < 3; k++) {
         const a = tau * (t * v + k / 3),
@@ -682,13 +712,26 @@
         );
       }
       p.dot(x, y, 9, white);
+      p.text(595, 77, "Kütle akışı ×" + v, 22, sky);
+      p.text(595, 111, "Birim kütlede enerji ×" + v ** 2, 19, sea);
+      for (let j = 0; j < v; j++) {
+        const rowY = 150 + j * 60;
+        p.line(474, rowY + 24, 498, rowY + 24, sky, 5);
+        for (let k = 0; k < v ** 2; k++) {
+          const left = 509 + 48 * k;
+          p.box(left, rowY, 40, 47, deep, dim);
+          const f = phase(t, 0.18 + 0.12 * k, 0.54 + 0.12 * k);
+          if (f) p.box(left, rowY + 47 * (1 - f), 40, 47 * f, sea);
+        }
+      }
+      p.text(595, 294, v + " × " + v ** 2 + " = " + v ** 3, 24);
       p.text(395, 350, "Hız " + v + " kat  ·  Taşınan güç " + v ** 3 + " kat", 22, sun);
     },
     {
       label: "Rüzgâr hızı",
       options: ["Referans", "İki katı"],
       results: [
-        "Referans hızında hava paketlerinin rotordan taşıdığı güç de referans değerinde, 1 kat görünür.",
+        "Referans hızında tek sıra ve tek enerji kutusu var. Bu gücü karşılaştırma için bir birim kabul ediyoruz.",
         "Hız iki katına çıktığında aynı sürede geçen hava kütlesi iki, birim kütlenin kinetik enerjisi dört katına çıkar. Taşınan güç sekiz kat olur.",
       ],
     },

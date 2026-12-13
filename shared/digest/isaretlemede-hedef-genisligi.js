@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["isaretlemede-hedef-genisligi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "İşaretçi aynı uzaklığı katederken düğmenin genişlemesi seçim hareketini ne kadar kolaylaştırır? İşaretleme hareketinin uzaklık ve hedef genişliğinden hesaplanan model değeri.",
-  "hook": "İşaretçi aynı uzaklığı katederken düğmenin genişlemesi seçim hareketini ne kadar kolaylaştırır? Bir çizim aracında imleçten düğme merkezine uzaklık ilk yerleşimde 96, diğerinde 192 pikseldir.",
-  "bigIdea": "Fitts yasasının Shannon biçiminde güçlük indisi, hedefe uzaklığın hareket doğrultusundaki hedef genişliğine oranıyla belirlenir. Gerçek hareket süresine geçmek için ölçümle elde edilen katsayılar gerekir.",
+  "hook": "Bir çizim uygulamasında iki düğme imleçten 96 ve 192 piksel uzakta. Merkezlerini oynatmadan iki düğmeyi de genişlettiğinde tıklama ne kadar kolaylaşır? Uzak düğmeyi yakındaki kadar kolay seçmek için hangi genişlik gerekir?",
+  "bigIdea": "Fitts yasasının Shannon biçiminde <strong>güçlük indisini</strong> uzaklığın tıklanabilir genişliğe oranı belirler. Uzaklık iki katına çıkarsa aynı indisi korumak için genişliği de iki katına çıkarmak gerekir. İndisi süreye çevirmek için ayrıca ölçüm yapmalısın.",
   "story": [
     "Bir çizim aracında imleçten düğme merkezine uzaklık ilk yerleşimde 96, diğerinde 192 pikseldir. İmleç yatay hareket ediyor. Her iki yerleşimde de düğmenin yatay genişliğini aynı miktarda değiştir ve seçimin kuramsal güçlük indisini karşılaştır. Sekiz piksellik dar düğmelerde hangi konumun güçlük indisi daha yüksektir?",
     "Bir arayüzün araç çubuğunu büyütürken hedef genişlemesiyle hedefin uzaklaşması birlikte gerçekleşirse kullanıcı deneyi için hangi iki uzunluğu ayrı ayrı kaydedersin? Bu düzen tek boyutlu bir işaretleme modeli kullanır. Ölçülen süre, hata oranı ve kullanıcılar arasındaki farklar grafikte yoktur. Çıkan bit değeri bir erişilebilirlik uygunluk ölçütü değildir. Genişlik altmış dört olunca uzaklık farkı indisten bütünüyle silinir mi?"

@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["evrimsel-psikoloji-ve-karsilastirmali-yontem"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Tinbergen’in dört sorusunu davranışa uygula. Uyum hipotezini yakın süreç, öğrenme ve tarihsel alternatiflerle karşılaştır.",
-  "hook": "İki kuş topluluğu ayrı koşullarda aynı beslenme davranışını gösterdiğinde öğrenmeyi, işlevi ve ortak geçmişi hangi gözlemlerle ayırırsın?",
+  "hook": "Kuşların birden başını kaldırdığını gördün ve bir ses duydun. Önce hangisi oldu? Ses kaydıyla görüntüyü aynı çizgiye yerleştir. Kuşların ortak bir gölgeye de tepki vermiş olabileceğini hesaba kat.",
   "bigIdea": "Bir davranışın bugün nasıl oluştuğu, bireyde nasıl geliştiği, hangi işleve yaramış olabileceği ve geçmişi farklı kanıt sorularıdır.",
   "story": [
     "Darwin’in karşılaştırmalı çalışmaları davranış ve ifadenin tarihsel kökeni üzerine sorular açtı. Tinbergen 1963’te mekanizma, gelişim, işlev ve filogeni sorularını ayırdı. Bu sorular birlikte incelenebilir. Bir mekanizma açıklamasının karşıladığı veri, bir işlev iddiasını tek başına doğrulamaz.",

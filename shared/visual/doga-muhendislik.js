@@ -79,7 +79,7 @@
     [
       [
         "Dik duran gövdeyi oku",
-        "Sarı nokta sabit ağırlık merkezi, mavi nokta su altında kalan alanın merkezidir. Başlangıçta iki kuvvet aynı düşey doğrultudadır.",
+        "Sarı nokta gövdeye bağlı ağırlık merkezidir. Mavi nokta su altında kalan kesitin merkezini gösterir. Tekne dikken iki ok aynı doğru üzerindedir.",
       ],
       [
         "Su kesitini değiştir",
@@ -87,7 +87,7 @@
       ],
       [
         "Kuvvet çiftini gör",
-        "Bu örnekte kaldırma ile ağırlığın düşey doğrultuları ayrılır. Oluşan moment gövdeyi dik konuma döndürme eğilimindedir.",
+        "Kesikli çizgiler arasındaki yatay uzaklık, kuvvet çiftinin moment koludur. Kaldırma kuvveti daha çok batan tarafı yukarı iter. Bu örnekte tekne doğrulma eğilimi gösterir.",
       ],
     ],
     (p, t) => {
@@ -130,18 +130,26 @@
       p.path([...hull, hull[0]], faint, 3);
       p.path(poly, sky, 2, "#327380");
       p.line(60, cy, 740, cy, sea, 2);
-      p.arrow(cx, cy - 11, cx, cy + 75, sun, 4);
+      const [gx, gy] = proj(0, -11);
+      p.text(210, 52, "Ağırlık ↓", 21, sun);
+      p.text(583, 52, "Kaldırma ↑", 21, sky);
+      p.dash(gx, gy, gx, 316, sun);
+      p.dash(X, Y, X, 316, sky);
+      p.line(gx, 310, X, 310, white, 4);
+      p.arrow(gx, gy, gx, gy + 93, sun, 4);
       p.arrow(X, Y, X, Y - 93, sky, 4);
-      p.dot(cx, cy - 11, 7, sun);
+      p.dot(gx, gy, 7, sun);
       p.dot(X, Y, 7, sky);
-      p.text(400, 348, "Yatış  " + fmt((a * 180) / Math.PI) + "°", 22);
+      p.text(229, 353, "Yatış  " + fmt(Math.abs(a) * 180 / Math.PI) + "°", 21);
+      p.text(534, 353, "Moment kolu  " + fmt(Math.abs(X - gx)) + " birim", 21);
+      p.text(400, 85, "Gövde kesiti", 18, faint);
     },
     {
       label: "Gövdenin yatış yönü",
       options: ["Sancağa", "İskeleye"],
       results: [
         "Sağ borda batarken mavi kaldırma doğrultusu sağa kayar. Bu örnekte doğrultular dik konuma döndürücü bir moment oluşturur.",
-        "Sol borda batarken su altı kesitinin merkezi sola kayar. Döndürücü moment ilk seçenektekinin ters yönündedir.",
+        "Sol borda batarken mavi ok sarı okun soluna geçer. Kaldırma kuvveti sol bordayı yukarı iter ve tekneyi saat yönünde döndürmeye çalışır.",
       ],
       captions: [
         null,
@@ -283,7 +291,7 @@
     [
       [
         "Dolu tankla başla",
-        "Tank sürekli ve tam karışmış kabul edilir. Giriş ve çıkış debileri eşittir, bu yüzden sıvı seviyesi sabittir.",
+        "Tankın hacmi V, ilk debi Q. Bu örnekte karışım her yerde aynı derişimde. Giren ve çıkan su miktarları eşit olduğu için seviye değişmiyor.",
       ],
       [
         "İzi yıka",
@@ -291,7 +299,7 @@
       ],
       [
         "Bir kalış süresini oku",
-        "V/Q kadar süre geçince başlangıç boyasının yaklaşık yüzde 37'si kalır. Bir tank hacmi su geçmesi tüm boyayı götürmez.",
+        "İlk debiyle bir tank hacmi suyun geçme süresi V/Q. O zaman bile tankta ilk boyanın yaklaşık %37’si kalır. Çıkıştan yalnız boya değil, eklediğin su da gidiyor.",
       ],
     ],
     (p, t) => {
@@ -307,7 +315,13 @@
       });
       p.line(400, 65, 400, 194, faint, 4);
       p.line(400 - 34 * Math.cos(9 * t), 194, 400 + 34 * Math.cos(9 * t), 194, white, 6);
-      p.text(400, 345, "t / (V/Q) = " + fmt(u, 2) + "      Kalan boya ≈ %" + fmt(100 * Math.exp(-u), 0), 21);
+      for (const j of seq(4)) {
+        p.box(197 + j * 103, 290, 95, 13, dim);
+        const fraction = phase(u, j, j+1);
+        if (fraction) p.box(197 + j * 103, 290, 95 * fraction, 13, sky);
+      }
+      p.text(400, 38, "Geçen süre  " + fmt(2*t, 2) + " × V/Q", 21);
+      p.text(400, 348, "Geçen su  " + fmt(u,2) + " tank hacmi    ·    Kalan boya ≈ %" + fmt(100 * Math.exp(-u),0),21);
     },
     {
       label: "Sabit hacimde giriş ve çıkış debisi",
@@ -319,8 +333,8 @@
       captions: [
         null,
         [
-          "Tank hacmi ve başlangıçtaki boya sayısı aynıdır. Giriş ve çıkış debileri birlikte iki katına çıkar.",
-          "Aynı gözlem süresinde daha fazla temiz su geçtiği için boya daha çabuk azalır.",
+          "Tank hacmi ve ilk boya miktarı değişmiyor. Giriş ve çıkış debileri birlikte iki katına çıkar.",
+          "V/Q süresinde iki tank hacmi su geçiyor. Tek bir tank hacmini doldurmak artık V/(2Q) kadar sürüyor.",
           "Süre aynıyken iki kat debiyle dört tank hacmi su geçer. Başlangıç boyasının yaklaşık %2’si kalır.",
         ],
       ],
@@ -557,11 +571,11 @@
       ],
       [
         "Çubuğu takip et",
-        "Biyelin eğimi dönüş boyunca değişir. İki uç arasındaki uzaklığın değişmemesi pistonun konumunu belirler.",
+        "Biyel denen çubuğun iki ucu arasındaki uzaklık sabittir. Uç konumlarda çubuk yatay olduğunda piston merkezinin yerini cetvele taşı.",
       ],
       [
         "Ölü noktaları karşılaştır",
-        "Piston en uç konumlarında anlık olarak durur. Krank dönmeye devam ettiğinde piston ters yönde ilerler.",
+        "Pim sol ve sağ uçlardayken biyel aynı uzunluğu ekler. İki konumun farkını aldığında geriye krank çemberinin çapı kalır. Pistonun bu tek yönlü yoluna strok denir.",
       ],
     ],
     (p, t) => {
@@ -581,7 +595,18 @@
       p.box(X - 19, cy - 31, 39, 62, stone, faint);
       p.line(420, cy - 39, 650, cy - 39, faint, 3);
       p.line(420, cy + 39, 650, cy + 39, faint, 3);
-      p.text(400, 343, "Krank açısı  " + fmt(360 * t, 0) + "°", 23);
+      const left = cx + L - r, right = cx + L + r;
+      for (const end of [left, right]) {
+        p.dash(end, 113, end, 285, faint);
+        p.line(end, 261, end, 279, sun, 3);
+      }
+      p.line(left, 270, right, 270, dim, 4);
+      p.line(X, 270, right, 270, sea, 5);
+      p.dot(X, 270, 6, white);
+      p.dot(X, cy, 5, white);
+      p.text(cx, 79, "Yarıçap  " + r, 20, sun);
+      p.text(512, 79, "Uçlar arası  " + 2 * r, 20, sea);
+      p.text(400, 345, fmt(360 * t, 0) + "°   ·   Sağ uçtan uzaklık  " + fmt(right - X) + " birim", 21);
     },
     {
       label: "Krank yarıçapı",

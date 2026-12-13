@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["kuantum-dalga"] = {
   tagline:
     "Bir kutudaki elektron tek bir enerji düzeyindeyken konumunun olasılık dağılımı sabit kalır. İki enerji düzeyi üst üste geldiğinde dağılımın zamanla nasıl değiştiğini izle.",
   hook:
-    "Bir nanometrelik kutuda tek enerji düzeyini seç. Elektronu nerede bulabileceğini gösteren eğri zamanla değişiyor mu? En düşük iki düzeyi birlikte seçtiğinde olasılık dağılımı yaklaşık 3,666 femtosaniyede bir başlangıç biçimine döner. Bu eğriyi her seferinde aynı yolu izleyen küçük bir parçacık gibi okumak hangi gözlemi açıklamakta zorlanır?",
+    "Bir kutudaki elektronun tek bir enerji düzeyinde konum dağılımı değişmez. Peki, duvarları kaldırır ve serbestçe ilerleyen bir dalga paketi hazırlarsan aynı dar bölgede kalmasını bekler misin? Paketin tepesini ve iki yanına yayılan alanı birlikte izle.",
   bigIdea:
     "Bir parçacığı nerede bulabileceğini <strong>dalga fonksiyonunun</strong> mutlak değerinin karesinden okursun. Tek bir enerji özdurumunda bu olasılık yoğunluğu zamanla değişmez. Farklı enerjili iki özdurum üst üste geldiğinde girişim, yoğunluğun <em>h/ΔE</em> periyoduyla değişmesine yol açabilir.",
   story: [

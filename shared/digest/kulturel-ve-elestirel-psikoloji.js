@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Vygotsky, Luria, Cole, Fanon ve Martín-Baró ile görev, dil, kurum, tarih ve güç ilişkilerinin psikolojik açıklamaya etkisini karşılaştır.",
-  "hook": "Bir problemi kendi gündelik araçlarınla çözüyorsun. Aynı problemi başka bir dilde, süre tutan biriyle çözerken neyi ölçmüş oluruz?",
+  "hook": "Bir öğrenci ızgaranın karşısına geçmek istiyor. İlk denemede yolu kesiliyor. Bir arkadaşının işaret ettiği köşeyi kullandığında ne değişir? Izgarayı, engeli ve hedefi aynı tutup rotaları karşılaştır.",
   "bigIdea": "Bir davranışı açıklarken görev, araç, dil ve tarihin ölçülen durumun parçası olabileceğini hesaba kat.",
   "story": [
     "Vygotsky’nin çalışmaları, gelişim sırasında dil ve ortak etkinliğin düşünme yollarını nasıl dönüştürebildiğini araştırır. Yakınsal gelişim sorusu, kişinin bağımsız görevle belirli bir yardım altında gösterdiği performansı ayırır. Yardımın biçimi değiştiğinde öğrendiğimiz şey de değişebilir.",

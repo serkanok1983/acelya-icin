@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
   "level": "Lise–Lisans",
   "minutes": 50,
   "tagline": "Fiyat, toplam harcama, dağınık bilgi ve kurumlar hangi sorulara yanıt verir? Yedi iktisadi yaklaşımı ve basit bir çarpanı incele.",
-  "hook": "Bir kasabada siparişler azalıyor. Bir dükkân fiyatı değiştiriyor, bir başkası üretimi kısıyor. Aynı gözlem fiyat, gelir veya kurumlar üzerinden nasıl okunabilir?",
+  "hook": "Kasabanın terzisine bir iş için 20 birim ödüyorsun. Terzi bunun bir kısmıyla bakkaldan alışveriş yapıyor. Bakkal da aynı oranda harcarsa bu para kaç el değiştirir ve toplam harcama nereye yaklaşır?",
   "bigIdea": "Bir iktisadi açıklama hangi büyüklüğü sabit tuttuğuna, bilgi ve kurumları nasıl ele aldığına ve hangi zaman aralığını incelediğine göre değişir.",
   "story": [
     "Carl Menger 1871 tarihli İktisadın İlkeleri’nde bir malın ek biriminin karşılayabildiği ihtiyacın önemine baktı. Marshall 1890 tarihli İktisadın İlkeleri’nde arz ve talebi belirli bir piyasa ve zaman aralığı içinde ilişkilendirdi. Avusturya geleneğinin sonraki temsilcilerinden Hayek, 1945’te fiyatların farklı kişilerde bulunan yerel bilgiyi nasıl taşıyabildiğini tartıştı.",

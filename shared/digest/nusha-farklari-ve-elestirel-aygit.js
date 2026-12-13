@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?",
-  "hook": "İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?",
-  "bigIdea": "Birinci kişi eki iki nüshada da vardır. Kararı belirleyen, görme eyleminin yerini hangi eylemin aldığıdır. “Duydum” sesle karşılaşmayı anlatır. Konuşanın yüzünün görüldüğü çıkarılamaz.",
+  "hook": "“Onu gördüm” ile “Onu duydum” aynı anı mı anlatır? Kıyı ile Tepe adlı iki yazmayı karşılaştır. Burada her nüsha metnin bir biçimine tanıklık eder. Öyküdeki kişinin olayı nasıl algıladığı ise ayrı bir sorudur.",
+  "bigIdea": "Metin incelemesinde <strong>tanık</strong>, karşılaştırdığımız yazma gibi metni taşıyan bir kaynaktır. <strong>Eleştirel aygıt</strong> hangi kaynakta hangi sözcüğün geçtiğini gösterir. “Duydum” anlatıcının bir ses işittiğini bildirir. Konuşanın yüzünü de gördüğü sonucu bu fiilden çıkmaz.",
   "story": [
     "Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. Cümlenin çatısı iki nüshada da aynı kalıyor. Yüklemin değiştiği yerde anlatıcıyla olay arasındaki mesafe değişiyor. Okura hem seçtiğin metni hem öbür nüshada gördüğün sözcüğü ulaştırman gerekiyor.",
     "“Akşam çeşmenin başında onu gördüm.” “Akşam çeşmenin başında onu duydum.” Eleştirel aygıtta aynı yere ait iki okuma nüsha adlarıyla verilir. Böylece okur editörün seçimini denetleyebilir. İki tanık arasındaki fark, hangi sözcüğü yazarın yazdığını tek başına belirlemez. Bağımsız bir kopya veya yazarın taslağı seçime başka bir dayanak verebilir."

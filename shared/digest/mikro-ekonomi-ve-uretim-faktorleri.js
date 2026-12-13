@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["mikro-ekonomi-ve-uretim-faktorleri"] = {
   tagline:
     "Su hayat kurtarır ama ucuzdur; elmas kimseyi kurtarmaz ama pahalıdır. Üç sekmede denge fiyatını, vergi yükünü, tüketicinin sepetini ve firmanın maliyet eğrilerini önce ölç, sonra formülle karşılaştır.",
   hook:
-    "Bir bardak su, susuzluktan ölmek üzere olan birini kurtarır; bir elmas kimseyi kurtarmaz. Yine de elmasa servet ödenir, su neredeyse bedavadır. Adam Smith 1776'da bu bilmeceyi yazdı ama doyurucu bir çözüm bırakmadı. Çözüm yaklaşık yüz yıl sonra tek bir sözcükle geldi: <em>son</em>. Fiyatı belirleyen suyun tamamı değil, elindeki son bardaktır.",
+    "Bir atölyede dokuz işçiden bazısı tezgâhları hazırlıyor, kalanlar üretim yapıyor. Hazırlık iki kişiyle de bitirilebilseydi aynı makinelerden ne kadar ek ürün çıkardı?",
   bigIdea:
     "Kaynaklar kıt olduğu için her seçim bir şeyden vazgeçmektir; iktisadın modelleri kararı toplamda değil <strong>marjda</strong>, 'bir birim daha'nın getirisi ile maliyetini karşılaştırarak kurar ve fiyatı bu kararların buluştuğu yer olarak okur. Her sonuç, dayandığı varsayımlar kadar geçerlidir.",
   story: [

@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["robotik-ve-kinematik"] = {
   tagline:
     "Açılardan uç noktaya gitmek tek satırlık bir hesap; geri dönmek ise iki, bir ya da hiç çözümü olan bir bulmaca. Jacobian bu iki yönü birbirine bağlar ve kolun nerede çaresiz kaldığını söyler.",
   hook:
-    "Elini masadaki bardağa uzattığında beynin omuz ve dirsek açılarını hiç hesaplamadan seçer. Robota aynı işi yaptırmak için ise şu soruyu çözmek gerekir: ucun (1,20; 0,60) m'ye gitmesi için eklemler kaç dereceye dönmeli? Cevap çoğu zaman iki tanedir, bazen hiç yoktur. Kol tam gerilmeye yaklaşırken ucu tabana doğru çekmek için eklemlerin giderek daha hızlı dönmesi gerekir; gerildiği anda hiçbir sonlu hız yetmez.",
+    "Bardağın yerini değiştirmeden dirseğini hareket ettirebilirsin. Düzlemde çalışan iki parçalı bir robot kolunda bu serbestlik ne kadar sürer? Hedefi uzaklaştırırken iki olası dirsek konumu arasındaki açıklığı izle.",
   predict: "Hedef uzaklaştıkça seçtiğin dirsek hangi yönde ilerler, diğer çözüme uzaklığı nasıl değişir?",
   transfer: {
     prompt: "Düzlemde dönebilen iki parçalı bir robot kolun parçaları 60 ve 40 cm. Hedef tabandan yalnızca 10 cm uzakta. Eklemler serbestçe dönse de kolun ucu hedefe niçin değemez?",

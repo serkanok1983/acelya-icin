@@ -1,6 +1,6 @@
 // Bit, örnek, ışık ve pikselin fiziksel yerleşimleri.
 (() => {
-  const { C, part, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
+  const { C, part, ease, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
     window.AcelyaSayisal;
   const book = {},
     cols = [C.ice, C.sun, C.sky, C.red];
@@ -460,15 +460,15 @@
     [
       [
         "Hedefi sabitle",
-        "Altın çizgi hedef olan 0,3’ü işaretler. Uzaklıkları görebilmek için cetvelin yalnızca ilk yarısı büyütülmüştür.",
+        "Altın çizgi 0,3’ü gösteriyor. Cetvelin görünen bölümü sıfırdan yarıma kadar uzanıyor. Hedefin iki yanındaki çentikleri bul.",
       ],
       [
         "İkili ızgarayı kur",
-        "Üç kesir biti birimi sekize, dört bit on altıya böler. Yalnızca çentikler tam olarak saklanabilir.",
+        "Üç kesir bitiyle adım 1/8, dört bitle 1/16 olur. Nokta en yakın çentiğe giderken alttaki büyütülmüş ölçekte kaymanın yönünü izle.",
       ],
       [
         "Yakına yuvarla",
-        "Üç bitte 2/8, dört bitte 5/16 seçilir. Seçilen çentik ile hedef arasındaki kırmızı aralık mutlak hatadır.",
+        "Saklanan değerden 0,3’ü çıkar. Eksi işareti sola, artı işareti sağa kaydığını gösterir. Mutlak hata ise bu farkın işaretsiz büyüklüğüdür.",
       ],
     ],
     (g, t) => {
@@ -481,12 +481,24 @@
         g.line(x, 201, x, 239, C.ice, 3);
         ink(g, x, 268, i + "/" + f, 17);
       }
-      const x = X(L(0.3, q, part(t, 0.27, 0.76)));
-      dash(g, X(0.3), 92, X(0.3), 219, C.sun);
+      const value = L(0.3, q, ease(part(t, 0.13, 0.86)));
+      const x = X(value), zoom = 400 + 4600 * (value - 0.3);
+      g.line(140, 312, 660, 312, C.grid, 3);
+      g.line(400, 295, 400, 329, C.sun, 3);
+      g.line(400, 312, zoom, 312, C.red, 6);
+      token(g, zoom, 312, C.ice, 9);
+      ink(g, 88, 319, "−", 26, C.dim);
+      ink(g, 708, 319, "+", 26, C.dim);
+      dash(g, X(0.3), 92, X(0.3), 106, C.sun);
+      dash(g, X(0.3), 142, X(0.3), 219, C.sun);
       ink(g, X(0.3), 77, "0,3", 29, C.sun);
       g.line(X(0.3), 157, x, 157, C.red, 6);
       token(g, x, 177, C.ice, 9);
-      note(g, "Saklanan tam sayı · " + Math.round(0.3 * f), "Hata · " + F(Math.abs(0.3 - q), 4));
+      if (t >= 0.86) {
+        ink(g, x, 131, F(q, 4), 23, C.ice);
+        note(g, "Fark  " + (q < 0.3 ? "−" : "+") + F(Math.abs(q - 0.3), 4),
+          "Mutlak hata  " + F(Math.abs(0.3 - q), 4));
+      } else note(g, "Kayma  ·  büyütülmüş ölçek", "Hedef  0,3");
     },
     {
       label: "Kesir alanı",

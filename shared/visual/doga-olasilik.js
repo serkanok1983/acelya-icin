@@ -151,11 +151,11 @@
       ],
       [
         "Yeniden örnekle",
-        "Her satır ayrı bir örneklem ortalaması ve onun ±1,96 standart hatalık aralığıdır. Bazı aralıklar sabit çizgiye ulaşmaz.",
+        "Her beyaz nokta yeni bir örneklemin ortalaması. İki yana 1,96 standart hata kadar uzan. Aralık tamamlandığında çizgiye değiyorsa onu kapsayanlar arasında say.",
       ],
       [
         "Kapsamayı yorumla",
-        "Yüzde 95 uzun dönemli yöntem özelliğidir. Bu seçilmiş on örnekteki kapsama sayısı tam yüzde 95 olmak zorunda değildir.",
+        "Aynı yöntemle çok sayıda örneklem alsaydık aralıkların yaklaşık %95’i gerçek ortalamayı kapsardı. Karşılık gelen iki yönlü testin anlamlılık düzeyi %5’tir. Bu on örneğin oranı farklı çıkabilir.",
       ],
     ],
     (p, t) => {
@@ -163,15 +163,20 @@
       const z = [0.45, -1.05, 1.39, -0.4, 2.16, 0.72, -1.55, -0.21, 0.22, 1.06],
         x = (u) => 390 + 70 * u;
       p.dash(x(0), 49, x(0), 301, sun);
+      p.text(400, 25, p.choice ? "%99 güven  ·  α = %1" : "%95 güven  ·  α = %5", 20);
+      p.text(53, 162, "5.", 20, sun);
+      p.box(81, 151, 635, 22, "#ffd77a13");
       let cover = 0,
         n = 0;
       z.forEach((v, i) => {
         const k = phase(t, i * 0.084, i * 0.084 + 0.19);
         if (!k) return;
-        n++;
-        if (Math.abs(v) <= critical) cover++;
+        if (k === 1) {
+          n++;
+          if (Math.abs(v) <= critical) cover++;
+        }
         const y = 66 + i * 24,
-          col = Math.abs(v) <= critical ? sea : red,
+          col = k < 1 ? faint : Math.abs(v) <= critical ? sea : red,
           L = x(v - critical * k),
           R = x(v + critical * k);
         p.line(L, y, R, y, col, 3);
@@ -183,7 +188,7 @@
         400,
         349,
         n
-          ? "Gösterilen örneklerde kapsayan aralık   " + cover + " / " + n
+          ? "Tamamlananlarda ortalamayı kapsayan   " + cover + " / " + n
           : "Sarı çizgi • modelin gerçek ortalaması",
         21,
       );
@@ -199,7 +204,7 @@
         null,
         [
           "Her noktanın yatay konumu aynı örnek ortalamasını gösterir.",
-          "Güven düzeyi arttığında her merkezden iki yana uzanan çizgiler büyür.",
+          "Aralıklar her iki yönde 2,576 standart hata uzanıyor. Bu modelde iki yönlü testin anlamlılık düzeyi %1. Beşinci aralığın sol ucunu izle.",
           "Aynı merkezler çevresinde ±2,576 standart hatalık daha geniş aralıklar kurulur. Bu on örneğin tamamı gerçek ortalamayı kapsar.",
         ],
       ],
@@ -230,11 +235,11 @@
     [
       [
         "Ölçü cetvelini yerleştir",
-        "Örnekte ortalama 50 mm ve standart sapma 5 mm. Boncukların birlikte oluşturduğu profil normal dağılımı yaklaşık örnekler.",
+        "Her boncuk tek bir ölçümü temsil ediyor. Orta çizgide 50 mm, iki yanda ortalamadan 5 mm uzaklıktaki değerler var.",
       ],
       [
         "Önce merkezi çıkar",
-        "Ölçümler kendi ortalamalarına göre kaydırılır. Renkli iki çizgi ortalamanın bir standart sapma altını ve üstünü işaretler.",
+        "Aralık içindeki turkuaz boncukları gözden ayırma. Üstte milimetre değerleri, altta ortalamaya uzaklığın kaç standart sapma ettiği yazıyor.",
       ],
       [
         "Standart sapmaya böl",
@@ -248,25 +253,24 @@
       const bins = new Map();
       for (const i of seq(121)) {
         const z = normalQuantiles[i],
-          bin = Math.round(z * 6),
+          bin = Math.round(z * 5.5),
           count = bins.get(bin) || 0;
         bins.set(bin, count + 1);
-        const x = mean + (unit * bin) / 6,
+        const x = mean + (unit * bin) / 5.5,
           y = 259 - count * 10;
         p.dot(x, y, 4.4, Math.abs(z) <= 1 ? sea : sky);
       }
       for (const z of [-1, 0, 1]) {
         const x = mean + unit * z;
         p.dash(x, 107, x, 273, z ? sun : faint);
-        p.text(x, 292, k < 0.5 ? 50 + (p.choice ? 8 : 5) * z + " mm" : String(z), 18);
+        p.text(x, 76, 50 + (p.choice ? 8 : 5) * z + " mm", 17, z ? sun : white);
+        p.text(x, 292, z === 1 ? "+1" : String(z), 20, z ? sun : white);
+        p.line(x, 87, x, 101, z ? sun : faint, 2);
       }
       p.text(
         400,
         351,
-        k < 0.5
-          ? "Ölçü birimi • milimetre"
-          : p.choice
-            ? "Standart puan z = (x − 50) / 8"
+        p.choice ? "Standart puan z = (x − 50) / 8"
             : "Standart puan z = (x − 50) / 5",
         22,
       );
@@ -606,7 +610,7 @@
       ],
       [
         "Girişle çıkışı eşle",
-        "Ara bir adaya girmek ve oradan çıkmak iki farklı köprü kullanır. Yol bir köprüyü kullandığında rengi değişir.",
+        "Bir adaya girip oradan çıkınca o adadaki iki köprü ucunu kullanırsın. Kenardaki sayıların her geçişte nasıl azaldığını izle. Son köprüye gelmeden hangi iki adada birer uç kalıyor?",
       ],
       [
         "Uçları kontrol et",
@@ -641,12 +645,19 @@
         p.ellipse(x, y, 29, 18, deep, sea, 2);
         p.text(x, y, ["A", "B", "C", "D"][i], 17);
       });
+      const remaining = pts.map((_, i) => edges.slice(Math.floor(k)).filter(e => e.includes(i)).length);
+      p.text(400, 24, "Kullanılmamış köprü uçları", 19);
+      pts.forEach(([x,y],i) => {
+        const X = x + [ -64, 63, 64, 63 ][i];
+        p.dot(X, y, 17, deep, remaining[i] % 2 ? sun : faint);
+        p.text(X, y, remaining[i], 19, remaining[i] % 2 ? sun : white);
+      });
       const idx = Math.min(edges.length - 1, Math.floor(k)),
         a = pts[edges[idx][0]],
         b = pts[edges[idx][1]],
         f = k - idx;
-      p.dot(mix(a[0], b[0], f), mix(a[1], b[1], f) - 8, 6, red);
-      p.text(400, 348, "Geçilen köprü  " + Math.floor(k) + " / " + edges.length, 22);
+      p.dot(mix(a[0], b[0], f), mix(a[1], b[1], f) - 16, 6, red);
+      p.text(400, 348, "Geçilen köprü  " + Math.floor(k) + " / " + edges.length + "     ·     " + ["A", ...edges.slice(0, Math.floor(k)).map(e => "ABCD"[e[1]])].join(" → "), 22);
     },
     {
       label: "A ile C arasındaki köprü",

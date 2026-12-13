@@ -6,8 +6,8 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Oyun, ayrılık ve yeniden buluşma aynı araştırma sorusuna mı açılır? Anna Freud, Klein, Winnicott, Bowlby, Erikson ve Kohut’un farklı düzeylerini karşılaştır.",
-  "hook": "Bir çocuk yeni bir odaya kumaş bir oyuncakla giriyor. Önce oyuncağı tutuyor, sonra yerdeki blokları alıyor. Gözlemin ne anlama geldiği, hangi soruyu sorduğumuza bağlı.",
-  "predict": "Çocuk yaklaşmasının ardından kaydın sonunda kimin ya da neyin yanında duracak?",
+  "hook": "Bir çocuk bakım verenin odaya dönmesinden beş saniye sonra ona yaklaşıyor. Yirmi saniyelik kaydın sonunda nerede? Aynı başlangıca sahip iki gözlemde neyi gördüğünü ve neyi yorumladığını ayrı tut.",
+  "predict": "Bakım veren döndükten yirmi saniye sonra çocuk nerede olacak?",
   "transfer": {
     "prompt": "Bir öyküde çocuk, annesinden gelen mektubu açmadan çekmeceye koyuyor. “Reddedilmekten korktuğu için kendini koruyor” diyen okur hangi adımı atladı?",
     "answer": "Çekmeceye kaldırma eylemini görüyoruz, çocuğun bu eyleme yüklediği anlamı henüz bilmiyoruz. Duygusal bir savunma yorumunu sınamak için başka mektuplara nasıl karşılık verdiğine ve anlatıcının hangi düşüncelerini aktardığına bakabiliriz."

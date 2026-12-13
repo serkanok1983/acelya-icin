@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.",
-  "hook": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun.",
+  "hook": "Otobüs daha az durursa araç içindeki yolculuğun kısalabilir. Peki evden çıkınca ne olur? İki komşu durağın arası 300 metreden 600 metreye çıktığında en uzakta oturan yolcu durağa kaç metre yürür?",
   "predict": "Eve en yakın durağa yürümek ortalama kaç dakika sürer?",
   "transfer": {
     "prompt": "Bir tramvay hattında durak aralığı 400 metreden 800 metreye çıkıyor. Durakların tam ortasındaki bir okulun kapısı yeni düzenlemede durak önüne gelmiş. Öğrencilerin yürüyüşü uzar mı?",
     "answer": "Okuldan çıkanların en yakın durağa uzaklığı 200 metreden sıfıra iner. Durak aralığının dörtte biri kuralı, yol boyunca eşit dağılmış yolcuların ortalamasını verir. Tek bir kapıdan çıkan kalabalık için kapının konumu belirleyicidir."
   },
-  "bigIdea": "Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir. Araçtaki duruş kaybı ise sabit hat uzunluğu için durak aralığına ters orantılıdır.",
+  "bigIdea": "Yol boyunca eşit dağılan yolcular en yakın durağa yürür. En uzun yürüyüş durak aralığının yarısı, <strong>ortalama yürüyüş</strong> ise bu en uzun yolun yarısıdır. Böylece ortalama erişim uzaklığı iki durak arasındaki mesafenin dörtte biri olur.",
   "story": [
     "Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun. Yaya en yakın durağa dakikada 75 metre yürür. Altı kilometrelik araç yolculuğunda her duruş, hızlanma ve yavaşlama dahil 24 saniye ekler. En sık durak düzeninde yolcunun hangi zaman bileşeni büyük olur?",
     "Bir durağı kaldırmadan önce hangi yolcuların yürüme mesafesinin olağan dışı artacağını gerçek sokak ağı üzerinde nasıl incelersin? Bu iki süre seyahatin farklı parçalarıdır. Trafik, yolcunun varış yönü, eğim ve yürüme güçlüğü değişirse sonuçlar da değişir. Hat başındaki duruş kaybı sayılmaz. Altı yüz metrelik düzende erişim neden artmayı sürdürür?"

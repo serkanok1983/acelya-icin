@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir ses ne zaman ipucu, bir sonuç ne zaman pekiştireç olur? Pavlov, Watson, Thorndike, Skinner ve Bandura’yı kurgusal görevler ve bir öğrenme eğrisiyle karşılaştır.",
-  "hook": "Bir oyunda ışık yanınca kapı açılıyor. Başka bir turda kapıyı senin düğmeye basman açıyor. Bu iki deneyim aynı şekilde mi öğrenilir?",
+  "hook": "Işık yandığında bir ödül bekliyorsun. Önceki denemelerden kalan beklenti 0,60. Bu turda ödül gelirse beklenti ne kadar yükselir? Peki, kapı açılmazsa ne kadar düşer? Sonuç ile beklenti arasındaki farkın yalnız dörtte birini hesaba kat.",
   "predict": "Bu denemeden sonra beklenti 0,60 değerinin ne kadar uzağına taşınacak?",
   "transfer": {
     "prompt": "Bir çocuk ağabeyini izleyerek kâğıttan kayık yapıyor. Arkadaşları beğenince ertesi gün birkaç kayık daha yapıyor. Bu öyküde iki ayrı öğrenme sürecini nasıl ayırırsın?",

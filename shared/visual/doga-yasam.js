@@ -71,17 +71,18 @@
       ],
       [
         "Sayımları izle",
-        "Küçük balıkların sayısı önce tepe yapar. Avcı sayısının tepeye ulaşması için geçen süreyi izle.",
+        "Küçük balıkların sayısı önce tepe yapar. Üstteki iki izin tepe noktalarına bak. Avcı sayısı en yüksekken küçük balıkların sayısı hâlâ artıyor mu?",
       ],
       [
         "Geri dönüşü oku",
-        "Av azaldıktan sonra avcılar da azalır. İki simge grubu, ölçeği küçültülmüş bir Lotka–Volterra çözümünden örneklenir.",
+        "Turkuaz ve sarı izler modeldeki iki grubun ilk denge düzeylerine göre değişimini gösterir. Balık simgeleri yuvarlanmış sayıları temsil eder. Bir balığın yüzmesi tek başına bu sayıyı değiştirmez.",
       ],
     ],
     (p, t) => {
       let a = 1,
         b = p.choice ? 1 : 0.45;
       const n = Math.floor(t * 680);
+      const trailA = [[59, 45 - a * 14]], trailB = [[59, 45 - b * 14]];
       for (let i = 0; i < n; i++) {
         const da = a * (1 - b),
           db = b * (a - 1);
@@ -89,10 +90,20 @@
           B = b + 0.005 * db;
         a += 0.01 * A * (1 - B);
         b += 0.01 * B * (A - 1);
+        if (i % 5 === 4 || i === n - 1) {
+          const x = 59 + 682 * (i + 1) / 680;
+          trailA.push([x, 45 - 14 * a]);
+          trailB.push([x, 45 - 14 * b]);
+        }
       }
       const prey = Math.round(17 * a),
         hunter = Math.round(5 * b);
       p.box(36, 59, 727, 251, water, dim, 32);
+      p.dash(59, 31, 741, 31, dim);
+      p.path(trailA, sea, 5);
+      p.path(trailB, sun, 2);
+      p.dot(...trailA.at(-1), 6, sea);
+      p.dot(...trailB.at(-1), 3, sun);
       seq(prey).forEach((i) =>
         fish(
           p,
@@ -105,7 +116,8 @@
       seq(hunter).forEach((i) =>
         fish(p, 99 + (i % 8) * 83 + 10 * wave(i * 0.2 + t), 266 - 30 * Math.floor(i / 8), 17, sun),
       );
-      p.text(400, 347, "Av  " + prey + "     ·     Avcı  " + hunter, 23);
+      p.text(307, 347, "Av  " + prey, 23, sea);
+      p.text(490, 347, "Avcı  " + hunter, 23, sun);
     },
     {
       label: "Başlangıçtaki avcı yoğunluğu",
@@ -442,7 +454,7 @@
       ],
       [
         "Net akışı bul",
-        "Aydınlıkta üretim tüketimi aşabilir. Ölçtüğün net akış, aynı anda süren iki sürecin farkıdır.",
+        "İki mavi okun temsil ettiği tüketimi sarı okların gösterdiği üretimden çıkar. Pozitif fark dışarı, negatif fark içeri doğru net oksijen akışını gösterir.",
       ],
     ],
     (p, t) => {
@@ -454,7 +466,14 @@
         const k = phase(out, i, i + 1);
         if (k) p.arrow(510, 115 + i * 33, 510 + 146 * k, 115 + i * 33, sun, 4);
       }
-      p.text(400, 330, "Örnek net O₂ akışı   " + fmt(out - into) + " birim", 23);
+      const net = out - into;
+      p.text(194, 70, "Tüketim  " + into, 20, sky);
+      p.text(605, 70, "Üretim  " + fmt(out), 20, sun);
+      p.line(176, 320, 624, 320, dim, 3);
+      p.line(400, 309, 400, 331, faint, 2);
+      p.arrow(400, 320, 400 + net * 52, 320, net < 0 ? sky : sun, 5);
+      p.text(400, 361, "Net O₂  " + fmt(Math.abs(net)) + " birim" +
+        (Math.abs(net) < 0.05 ? "" : net < 0 ? " içeri" : " dışarı"), 22);
     },
     {
       label: "Yaprağa ulaşan ışık",
@@ -467,7 +486,7 @@
         null,
         [
           "Solunumun kullandığı iki oksijen birimi iki koşulda da aynı kabul edilir.",
-          "Düşük ışıkta turuncu üretim oku tektir. Mavi tüketim oklarıyla karşılaştır.",
+          "Düşük ışıkta tek bir sarı üretim oku belirir. Mavi tüketim oklarıyla karşılaştır.",
           "Düşük ışık örneğinde bir birimlik üretim iki birimlik tüketimi karşılamaz. Net akış bir birim içeri yönelir.",
         ],
       ],
@@ -476,7 +495,7 @@
   add(
     "gen-ifadesi-ve-molekuler-biyoloji",
     "Aynı gen, farklı protein sayısı",
-    "Bir hücrede kısa süre yaşayan iletiler ve daha yavaş kaybolan ürünleri ayrı işaretlerle takip et.",
+    "Mercan çizgiler iletileri, sarı işaretler ürünleri temsil ediyor. İki sayıyı birlikte izle.",
     [
       [
         "İleti belirir",
@@ -484,7 +503,7 @@
       ],
       [
         "Ürünler birikir",
-        "Bir ileti ömrü içinde birden fazla ürünle ilişkilidir. Sarı katlanmış şekiller hücredeki proteinleri gösterir.",
+        "Mercan izlerle sarı ürünleri ayrı ayrı say. Tek bir anın görüntüsünden, daha önce kaç ürünün oluşup kaybolduğunu çıkarabilir misin?",
       ],
       [
         "İzleri ayır",
@@ -492,12 +511,14 @@
       ],
     ],
     (p, t) => {
+      let messages = 0, products = 0;
       p.ellipse(400, 187, 327, 136, deep, sea, 3);
       p.ellipse(197, 185, 63, 73, stone, sky, 3);
       p.trace((u) => [157 + 79 * u, 184 + 12 * wave(u * 2)], 0, 1, sky, 3);
       for (const i of seq(6)) {
         const u = (t - i * 0.073) / 0.45;
         if (u < 0 || u >= 1) continue;
+        messages++;
         const x = 220 + 237 * u,
           y = 123 + i * 25;
         p.trace((f) => [x + 38 * f, y + 4 * wave(2 * f)], 0, 1, red, 3, 22);
@@ -505,11 +526,14 @@
       for (const i of seq(14)) {
         const k = phase(t, 0.22 + i * 0.039, 0.31 + i * 0.039);
         if (!k || (p.choice && t > 0.49 + i * 0.039)) continue;
+        products++;
         const x = 435 + (i % 5) * 47,
           y = 122 + Math.floor(i / 5) * 47;
         p.trace((f) => [x + 28 * f, y + 8 * wave(f * 1.4 + i)], 0, k, sun, 4, 22);
       }
-      p.text(400, 354, "Mavi • kalıp     Mercan • ileti     Sarı • ürün", 19);
+      p.text(295, 354, "İleti  " + messages, 22, red);
+      p.text(504, 354, "Görünen ürün  " + products, 22, sun);
+      if (!messages) p.text(400, 28, "Son ileti kayboldu", 18, white);
     },
     {
       label: "Gözlenen ürünün ömrü",
@@ -689,11 +713,11 @@
       ],
       [
         "Bozucuyu uygula",
-        "Kısa bir dış ısı girişi düzeyi artırır. Hedefin üzerindeki sapma soğutucu tepkiyi büyütür.",
+        "Mercan renkli sütun yükseldikçe sarı çizgiden uzaklaşır. Mavi okların boyu o andaki soğutma tepkisini gösterir. Aynı sapmada daha uzun ok, daha güçlü tepki demektir.",
       ],
       [
         "Düzeltmeyi izle",
-        "Düzey geri yaklaştıkça düzeltme zayıflar. Geri besleme işareti sapmayı küçültecek yöndedir.",
+        "Kesikli çizgiyle ölçüm arasındaki uzaklık azaldıkça düzeltme küçülür. Sağdaki izde, en büyük sapmanın ne kadarının kaldığını oku.",
       ],
     ],
     (p, t) => {
@@ -702,18 +726,23 @@
       p.box(263, 73, 51, 221, deep, faint, 24);
       p.box(277, y, 23, 284 - y, red, null, 10);
       p.dot(289, 286, 27, red);
-      p.dash(224, 221, 559, 221, sun);
-      p.text(567, 220, "hedef", 19, sun, "left");
+      p.dash(190, 221, 730, 221, sun);
+      const curve = v => v < 0.3 ? v / 0.3 : Math.exp(-(p.choice ? 1.3 : 4) * (v - 0.3));
+      p.dash(497, 124, 730, 124, dim);
+      p.trace(v => [497 + 233 * v, 221 - 97 * curve(v)], 0, t, red, 3);
+      p.dot(497 + 233 * t, y, 6, red);
+      p.text(607, 81, "Göreli sapma  %" + fmt(u * 100, 0), 18, white);
+      p.text(180, 221, "Hedef", 20, sun, "right");
       for (const i of seq(4))
-        p.arrow(354 + i * 49, 158, 354 + i * 49, 158 + (p.choice ? 24 : 61) * u, sky, 3);
-      p.text(401, 347, "Soğutucu tepki ∝ sıcaklık sapması", 22);
+        p.arrow(350 + i * 35, y, 350 + i * 35, y + (p.choice ? 1.3 : 4) * 20 * u, sky, 3);
+      p.text(401, 347, "Mavi oklar · düzeltme    /    Mercan iz · ölçüm", 22);
     },
     {
       label: "Sıcaklık modelindeki geri dönüş",
       options: ["Güçlü düzeltme", "Zayıf düzeltme"],
       results: [
-        "Daha güçlü negatif geri beslemede aynı sapma gözlem sonunda hedefe daha çok yaklaşır.",
-        "Düzeltme katsayısı küçükken başlangıç sapması aynı büyüklüğe ulaşır, sonra daha yavaş azalır.",
+        "Isı girişi kesilince güçlü düzeltme sapmayı hızla azaltır. Son karede en büyük sapmanın yaklaşık %6’sı kalır.",
+        "İlk sapma yine aynı büyüklüktedir. Düzeltme zayıf olduğunda gözlem sonunda bu sapmanın yaklaşık %40’ı kalır.",
       ],
     },
   );
@@ -895,22 +924,35 @@
       ],
       [
         "Kıyıyı doldur",
-        "Kaynak bolken birey sayısı hızla artar. Sayım sürekli lojistik modelin en yakın tam sayıya yuvarlanmış değeridir.",
+        "Alttaki sütunlar eşit zaman aralıklarında nüfusa eklenen bireyleri gösterir. Her sütunda, o anki yuvarlanmış toplamdan önceki sayımı çıkar.",
       ],
       [
         "Boş alanı karşılaştır",
-        "Nüfus taşıma kapasitesine yaklaştığında artış yavaşlar. Bu modelde taşıma kapasitesi sabittir.",
+        "Boş yerler azken büyüme yavaşlar. En yüksek sütunun bulunduğu dönemi bul. O dönemin sonunda kaç yer boştu?",
       ],
     ],
     (p, t) => {
       const capacity = p.choice ? 25 : 50,
-        n = Math.round(capacity / (1 + (capacity / 5 - 1) * Math.exp(-6 * t)));
+        population = time => Math.round(capacity / (1 + (capacity / 5 - 1) * Math.exp(-6 * time))),
+        n = population(t);
       for (const i of seq(capacity)) {
         const x = 78 + (i % 10) * 71,
-          y = 96 + Math.floor(i / 10) * 43 + 5 * wave(i * 0.2);
+          y = 62 + Math.floor(i / 10) * 34 + 4 * wave(i * 0.2);
         p.ellipse(x, y, 13, 8, i < n ? sea : null, i < n ? null : dim, 2, -0.35);
       }
-      p.text(400, 345, n + " birey      ·      " + (capacity - n) + " boş yer", 24, sun);
+      p.line(60, 311, 724, 311, dim, 2);
+      p.line(65, 322, 725, 322, dim, 2);
+      for (let i = 0; i <= 6; i++) p.line(65 + 110 * i, 317, 65 + 110 * i, 327, faint, 2);
+      p.line(65, 322, 65 + 660 * t, 322, sun, 3);
+      p.dot(65 + 660 * t, 322, 6, sun);
+      for (const j of seq(6)) {
+        if (t <= j / 6) continue;
+        const delta = population(Math.min(t, (j + 1) / 6)) - population(j / 6);
+        const x = 84 + 110 * j, h = delta * 5;
+        if (h > 0) p.box(x, 311 - h, 72, h, t < (j + 1) / 6 ? sun : sea);
+        p.text(x + 36, 294 - h, "+" + delta, 17, white);
+      }
+      p.text(400, 356, n + " birey      ·      " + (capacity - n) + " boş yer", 23, sun);
     },
     {
       label: "Kıyıdaki kullanılabilir yer",
@@ -923,7 +965,7 @@
         null,
         [
           "Deney aynı beş bireyle başlıyor. Bu kez kıyıda 25 yer ayrılmış.",
-          "Sayım yükseldikçe boşalan alan payı azalır ve büyüme yavaşlar.",
+          "Kıyıda boş yer azaldıkça sütunların boyu nasıl değişiyor? Her sütun bir zaman aralığındaki artışı gösteriyor.",
           "Aynı beş bireyle başlansa da kullanılabilir yer yarıya indiğinde yoğunluk sınırı 25’e iner.",
         ],
       ],
@@ -940,25 +982,27 @@
       ],
       [
         "Katman sınırını incele",
-        "Dalgalı sınır birikmiş malzemenin bir bölümünün aşındığı yüzeydir. Kaydın bu parçasında bir zaman aralığı eksiktir.",
+        "Açık kahverengi katmanın önceki üst sınırı kesikli çizgide kalır. Aşınma başladığında çizgiyle yeni yüzey arasından ne kadar malzeme kalktığını izle.",
       ],
       [
         "Üst katmanı yerleştir",
-        "Yeni çökel aşınma yüzeyini örter. Alt ve üst sınırlar göreli yaş sırası verir; aradaki boşluğun süresi tek başına okunamaz.",
+        "Yeni tortu önce çukurları doldurup eski yüzeyi örter. Katmanların sırasını görebilirsin. Eksik kaydın kaç yıl sürdüğünü bu kesit tek başına söylemez.",
       ],
     ],
     (p, t) => {
       p.line(90, 307, 711, 307, faint, 3);
       const layers = ["#745749", "#98765a", "#ad9870", "#687e7f"];
+      const cut = p.choice ? 0 : smooth(phase(t, 0.48, 0.68));
+      const surface = i => 166 + cut * (13 + 10 * wave(i / 19));
       for (const j of seq(4)) {
-        const k = phase(t, j * 0.22, j * 0.22 + 0.32),
-          Y = 307 - j * 47;
+        const k = j === 3 ? phase(t, 0.68, 1) : phase(t, j * 0.16, (j + 1) * 0.16);
+        const Y = 307 - j * 47;
         if (!k) continue;
-        const upper = seq(70).map((i) => [
-          90 + i * 9,
-          Y - k * (j === 2 && !p.choice ? 36 + 10 * wave(i / 19) : 45),
+        const base = seq(70).map(i => [90 + i * 9, j === 3 ? surface(i) : Y]);
+        const upper = base.map(([x, y], i) => [
+          x, j === 3 ? Math.min(y, mix(189, 119, k)) : mix(Y, j === 2 ? surface(i) : Y - 47, k)
         ]);
-        p.path([[90, Y], ...upper, [711, Y]], dim, 1, layers[j]);
+        p.path([...upper, ...base.reverse()], dim, 1, layers[j]);
         if (j < 2 && k > 0.6) {
           const X = 268 + 135 * j;
           p.trace(
@@ -970,6 +1014,12 @@
           );
         }
       }
+      if (t >= 0.48) {
+        p.dash(90, 166, 711, 166, white);
+        p.path(seq(70).map(i => [90 + i * 9, surface(i)]), sun, 3);
+      }
+      p.text(400, 67, t < 0.48 ? "Tortular alttan üste birikiyor" :
+        p.choice ? "Yüzey korunuyor" : "Kesikli çizgi · aşınma öncesi yüzey", 21);
       p.text(
         400,
         353,
@@ -1051,11 +1101,11 @@
       ],
       [
         "Durumları izle",
-        "Kayda göre bazı kişiler duyarlı durumdan enfeksiyon geçiren duruma, bazıları da buradan iyileşmiş duruma geçer.",
+        "Bir rengi sayarken aynı kişiyi iki kez sayma. Her simgenin altındaki kısa şeritte o kişinin daha önce hangi renklerle gösterildiğini görebilirsin.",
       ],
       [
         "Anlık sayımları ayır",
-        "Üç durumun toplamı her anda on ikidir. İşaretler önceden belirlenmiş bir kayıt örneğidir ve salgın tahmini vermez.",
+        "Her kişi aynı anda tek bir gruptadır. Gri bölüm varsa onu ayrıca say. Bu kurgusal kayıt, hangi bilgiyi kesin olarak okuyabildiğimizi gösteriyor.",
       ],
     ],
     (p, t) => {
@@ -1074,27 +1124,37 @@
           s = p.choice && i === 6 && t >= 0.75 ? 3 : !e || t < e[0] ? 0 : t < e[1] ? 1 : 2;
         counts[s]++;
         const x = 99 + (i % 6) * 120,
-          y = 116 + Math.floor(i / 6) * 90,
+          y = 100 + Math.floor(i / 6) * 108,
           col = [sky, red, sea, faint][s];
         if (s === 3) {
           p.dash(x - 21, y + 26, x + 21, y - 26, sun, 3);
-          p.text(x, y + 42, "?", 18, sun);
+          p.text(x + 32, y, "?", 21, sun);
         }
         p.dot(x, y - 14, 12, col);
         p.arc(x, y + 16, 18, Math.PI, 2 * Math.PI, col, 10);
+        p.line(x - 40, y + 37, x + 40, y + 37, dim, 5);
+        const stops = [0, ...(e || []), ...(p.choice && i === 6 ? [0.75] : []), t]
+          .filter(v => v >= 0 && v <= t).sort((a,b) => a - b);
+        for (let j = 1; j < stops.length; j++) {
+          const from = stops[j - 1], to = stops[j];
+          if (from === to) continue;
+          const state = p.choice && i === 6 && from >= 0.75 ? 3 : !e || from < e[0] ? 0 : from < e[1] ? 1 : 2;
+          p.line(x - 40 + 80 * from, y + 37, x - 40 + 80 * to, y + 37, [sky, red, sea, faint][state], 5);
+        }
       }
       p.text(
         400,
-        327,
+        302,
         "Duyarlı " +
           counts[0] +
-          "   Etkin " +
+          "   Enfeksiyon geçiren " +
           counts[1] +
           "   İyileşmiş " +
           counts[2] +
           (p.choice ? "   Belirsiz " + counts[3] : ""),
-        22,
+        19,
       );
+      p.text(400, 351, "Okunan kayıt  " + (12 - counts[3]) + " / 12", 21, sun);
     },
     {
       label: "Son gözlemin okunabilirliği",

@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["diplomatik-ve-normallestirilmis-ceviriyazi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Eski harfli bir belgenin yazım özelliklerini bugünkü bir çevriyazıda gösterdiğini düşün. Bir dizinde kolay arama yapmak için yazımı birleştirirken belgenin hangi özelliğini ayrıca korumalısın?",
-  "hook": "Bir dizinde kolay arama yapmak için yazımı birleştirirken belgenin hangi özelliğini ayrıca korumalısın?",
+  "hook": "Eski bir okul kaydını arşive geçiriyorsun. Okur “mektep” diye arayacak ama belgede “mekteb” yazıyor. Bugünkü okuru gözetirken özgün yazımı nasıl görünür tutabilirsin?",
   "predict": "Yeni aktarımda eski yazımın hangi izlerini hâlâ bulabileceğini düşünüyorsun?",
   "transfer": {
     "prompt": "Eski bir mektupta aynı kent adı iki farklı biçimde yazılıyor. Bir araştırmacı bütün mektupları kent adına göre taramak, diğeri yazım değişimini izlemek istiyor. İkisine de nasıl yardımcı olursun?",

@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["gunisigi-carpani"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir? Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır.",
-  "hook": "Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir? Kapalı bir gökte doğrudan güneş yok.",
-  "bigIdea": "Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır. Aynı dağılımı koruyan gök aydınlanınca aynı çarpanla daha yüksek lüks elde edilir.",
+  "hook": "Bulutlu bir günde pencere kenarındaki masayla odanın içindeki masaya birer ışıkölçer koy. Dışarıdaki aydınlık iki katına çıkınca iki göstergede aynı sayıyı mı, aynı oranda artışı mı beklersin?",
+  "bigIdea": "<strong>Günışığı çarpanı</strong>, masa yüzeyindeki aydınlığın aynı anda açık havada yatay bir yüzeyde ölçülen aydınlığa oranıdır. Göğün parlaklık dağılımı orantılı biçimde değiştiğinde iki masada okunan lüks değerleri değişir, oranlar aynı kalır.",
   "story": [
     "Kapalı bir gökte doğrudan güneş yok. Engel görmeyen yatay bir dış sensör ile pencereye yakın ve uzak iki masanın yatay yüzeylerini aynı anda ölçüyoruz. Örnek günışığı çarpanları yüzde 4 ve yüzde 1,5. En düşük dış aydınlıkta hangi masa daha yüksek okuma verir?",
     "Bir kütüphanede pencereye uzak masanın aydınlığını başka günle karşılaştırmadan önce hangi eşzamanlı dış ölçümü ve gök durumunu kaydedersin? Yapay ışıklar kapalıdır. Gökyüzünün bağıl dağılımı ve oda yüzeyleri sabit tutulur. Doğrudan güneş, kamaşma veya bütün yıl aydınlatma yeterliliği bu tek oranla ölçülmez. Gök aydınlanınca iki masa ölçümünün oranı değişiyor mu?"

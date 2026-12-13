@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır? Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır.",
-  "hook": "Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır? Bir binaya mevsim boyunca 1.200 kWh ısı veriliyor.",
-  "bigIdea": "Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır. Elektriği her sıcaklık dönemi için ayrı hesaplamak gerekir.",
+  "hook": "Bir binaya mevsim boyunca 1.200 kWh ısı vermek gerekiyor. Bu ısının yarısı soğuk günlerde gerekirse kullanılan elektriğin de tam yarısı o günlerde mi tüketilir?",
+  "bigIdea": "Ilık günlerde her 1 kWh elektrikle 4 kWh, soğuk günlerde 2 kWh ısı sağlanıyor. Her dönemin elektrik tüketimini ayrı bulup topla. Binaya verilen toplam ısıyı bu toplama böldüğünde <strong>mevsimlik performans katsayısını</strong> elde edersin.",
   "story": [
     "Bir binaya mevsim boyunca 1.200 kWh ısı veriliyor. Ilık bölümde performans katsayısı 4, soğuk bölümde 2. Isı ihtiyacının ne kadarının soğuk bölümde gerçekleştiğini değiştir. Sabit katsayısı 3 olan bir karşılaştırma cihazı da aynı ısıyı veriyor. Tüm ısı ılık dönemde verilirse mevsim katsayısı kaç olur?",
     "Bir bina günlüğünden mevsimlik performans hesaplamak için günlük katsayıların yanı sıra hangi iki enerji sayacının dönem toplamını ararsın? Katsayılar örnek ve sabittir. Defrost, yardımcı ısıtma ve pompalar için ayrı tüketim yazılmamıştır. Girilen yüzde gün sayısını değil teslim edilen ısının payını gösterir. Isının tamamı soğuktayken hangi karşılaştırma cihazı daha az elektrik çeker?"

@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
   "level": "Lise–Lisans",
   "minutes": 45,
   "tagline": "Üretkenlik ile fırsat maliyeti aynı şeyi mi ölçer? Smith, Ricardo, Malthus ve Mill’i okuyup iki üreticinin ticaret koşullarını hesapla.",
-  "hook": "İki atölyeden biri her malı daha az saatte üretiyor. O atölye, ötekiyle alışveriş yaparsa nasıl kazanç sağlayabilir?",
+  "hook": "A atölyesi hem kumaşı hem tahılı B’den daha hızlı üretiyor. Bir top kumaşa karşılık bir çuval tahılın dörtte üçü önerilse iki taraf da alışverişe razı olur mu? Önce her atölyenin kumaş dokurken ne kadar tahıldan vazgeçtiğini bul.",
   "bigIdea": "Üretim kapasitesi, bir mal için vazgeçilen diğer mal ve üretilen gelirin nasıl bölüşüldüğü ayrı sorulardır.",
   "story": [
     "Adam Smith Milletlerin Zenginliği’nde (1776) iş bölümünü üretkenlik, değişim ve pazarın genişliğiyle ilişkilendirdi. Ricardo’nun Siyasal İktisadın ve Vergilendirmenin İlkeleri (1817), ücret, kâr ve rantın yanı sıra ticaretin göreli maliyetler üzerinden nasıl anlaşılacağını tartışır. Dersteki atölye modeli Ricardo’nun özgün sayılarını kullanmaz.",

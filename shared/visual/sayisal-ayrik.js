@@ -10,14 +10,14 @@
     "Aradaki ilk kesir nerede belirir?",
     "Komşu iki kesrin arasını büyüt. Küçük paydalı kesirlerin hangileri bu dar aralığa girebiliyor?",
     [
-      ["Aralığı aç", "Sol ve sağ komşu sabit. Her sırada yalnızca o paydanın çentikleri yer alır."],
+      ["Aralığı aç", "Üstteki iki değeri izle. Dikey çizgiler iki ucu gösterir. Her sırada bu kez sadece solda yazan paydanın çentiklerini çiz."],
       [
         "Paydayı büyüt",
-        "Üç ve dört paydalı satırlarda iki uç arasına giren yeni çentik yok. Sonraki satıra geç.",
+        "Bir çentik dikey çizginin tam üstündeyse aynı uç değeri başka bir kesirle yazmış olursun. Soluk çentikleri bu yüzden sayma.",
       ],
       [
         "İlk komşuyu yakala",
-        "Beşinci satıra 3/5 girer. Payları ve paydaları ayrı ayrı toplamak bu iki Farey komşusunun ara kesrini verir.",
+        "Payda 5 olduğunda aralığa 3/5 girer. Payları ve paydaları ayrı ayrı toplamak bu iki Farey komşusunun ara kesrini verir.",
       ],
     ],
     (g, t) => {
@@ -25,16 +25,25 @@
         a = X(g.choice ? 1 / 3 : 0.5),
         b = X(g.choice ? 0.5 : 2 / 3);
       g.rect(a, 55, b - a, 260, "#75ded024");
+      ink(g, a, 37, g.choice ? "1/3" : "1/2", 22, C.ice);
+      ink(g, b, 37, g.choice ? "1/2" : "2/3", 22, C.ice);
       for (let d = 2; d <= 5; d++) {
         const y = 83 + (d - 2) * 65,
-          k = part(t, (d - 2) * 0.19, 0.38 + (d - 2) * 0.19);
+          k = part(t, (d - 2) / 4, (d - 1) / 4),
+          cursor = L(82, 714, k);
         g.line(82, y, 714, y, C.grid, 2);
+        if (k > 0 && k < 1) {
+          g.line(82, y, cursor, y, C.dim, 2);
+          token(g, cursor, y, C.white, 6);
+        }
         ink(g, 58, y + 7, d, 19, C.dim);
         for (let n = 1; n < d; n++) {
           const x = X(n / d);
-          if (x < 83 || x > 714 || k === 0) continue;
-          g.line(x, y - 9 * k, x, y + 9 * k, n === (g.choice ? 2 : 3) && d === 5 ? C.sun : C.ice, 4);
-          ink(g, x, y + 30, n + "/" + d, 17);
+          if (x < 83 || x > cursor) continue;
+          const inside = x > a + 0.1 && x < b - 0.1;
+          g.line(x, y - 9, x, y + 9, inside ? C.sun : C.ice, 4);
+          if (inside) token(g, x, y, C.sun, 9 * part(cursor - x, 0, 55));
+          ink(g, x, y + 30, n + "/" + d, inside ? 22 : 17, inside ? C.sun : C.dim);
         }
       }
       dash(g, a, 45, a, 315, C.ice);
@@ -42,7 +51,7 @@
       note(
         g,
         g.choice ? "Komşuluk · 3 × 1 − 2 × 1 = 1" : "Komşuluk · 2 × 2 − 1 × 3 = 1",
-        g.choice ? "(1 + 1)/(3 + 2) = 2/5" : "(1 + 2)/(2 + 3) = 3/5",
+        t < 0.95 ? "İlk ara kesir hangisi?" : g.choice ? "(1 + 1)/(3 + 2) = 2/5" : "(1 + 2)/(2 + 3) = 3/5",
       );
     },
     {
@@ -50,7 +59,7 @@
       options: ["1/2 ve 2/3", "1/3 ve 1/2"],
       results: [
         "İki uç arasına ilk giren çentik 3/5 olur.",
-        "Aynı beşinci satırda bu kez 2/5 girer. İki aralıkta da uçların paydaları toplamı 5’tir.",
+        "Payda 5 olduğunda bu kez aralığa 2/5 girer. İki aralıkta da uçların paydaları toplamı 5’tir.",
       ],
       captions: [
         null,

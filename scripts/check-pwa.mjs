@@ -65,10 +65,21 @@ async function setOffline(context, offline) {
   await context.setOffline(offline);
 }
 const waitForController = (page) => page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-const waitForCache = (page, urls) => page.waitForFunction(async (paths) => {
-  const matches = await Promise.all(paths.map((path) => caches.match(path)));
-  return matches.every(Boolean);
-}, urls);
+async function waitForCache(page, urls) {
+  // waitForFunction burada Promise nesnesini ilk denemede doğru sayabiliyor.
+  // Ağı ancak her dosyanın gerçekten önbelleğe yazıldığını gördükten sonra kes.
+  const deadline = Date.now() + 30_000;
+  let missing = urls;
+  do {
+    missing = await page.evaluate(async paths => {
+      const matches = await Promise.all(paths.map(path => caches.match(path)));
+      return paths.filter((_, i) => !matches[i]?.ok);
+    }, urls);
+    if (!missing.length) return;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  } while (Date.now() < deadline);
+  assert.fail("Önbelleğe yazılmayan dosyalar " + missing.join(", "));
+}
 
 async function checkCatalogUpgrade(browser) {
   const sandbox = { window: {} };
@@ -455,11 +466,16 @@ try {
   const film = url("film-cozumleme-atolyesi.html");
   await lesson.goto(film);
   await waitForController(lesson);
-  await waitForCache(lesson, [film, url("shared/cinema-archive.js"), url("shared/cinema.css"), url("shared/digest/film-cozumleme-atolyesi.js")]);
+  await waitForCache(lesson, [
+    film, url("shared/cinema-archive.js"), url("shared/cinema.css"),
+    url("shared/digest/film-cozumleme-atolyesi.js"), url("shared/visual/player.css"),
+    url("shared/visual/player.js"), url("shared/visual/insan-sinema.js"),
+  ]);
   await setOffline(direct, true);
   await lesson.reload();
   await lesson.getByRole("heading", { name: "Film Çözümleme Atölyesi", exact: true, level: 1 }).waitFor();
   await lesson.locator("#kesif-defteri").waitFor();
+  await lesson.locator("acelya-sahne[data-ready=true]").waitFor();
   assert(await lesson.getByLabel("Film", { exact: true }).isVisible(), "ilk doğrudan ziyaretin atölyesi çevrimdışı açılır");
   await setOffline(direct, false);
   await direct.close();

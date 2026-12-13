@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["isletme-bilimi-ve-yonetim"] = {
   tagline:
     "Kaç adette zarar biter, yarınki para bugün ne eder, kâr neden kasadaki para değildir, belirsizken hangi dal seçilir? Dört model, her biri kendi varsayımlarıyla: önce say, sonra formülle karşılaştır.",
   hook:
-    "İki atölye düşün: ikisi de dönemde 1.200 adet satıyor, ikisi de 6.000 TL kazanıyor. Satışlar yüzde 10 düşünce biri kârının yüzde 30'unu yitiriyor, öbürünün kârı sıfırlanıyor. Bir başka defterde 2.500 TL kâr yazıyor, oysa işletme faaliyetlerinden kasaya giren para eksi 4.500 TL. Aynı görünen sayılar nasıl bu kadar farklı hikâyeler anlatır?",
+    "Bir ürün çok satarsa 300 birim kazanacaksın. Az satarsa 150 birim kaybedeceksin. Olasılıkları değiştirince aynı ürünle ilgili kararın da değişir mi?",
   bigIdea:
     "İşletme bilimindeki her sayı bir modelin çıktısıdır: <strong>başabaş</strong>, <strong>net bugünkü değer</strong>, <strong>kâr</strong> ve <strong>beklenen değer</strong>, arkalarındaki varsayımlar (doğrusal maliyet, verilmiş bir iskonto oranı, kayıt kuralları, bilinen olasılıklar) kabul edildiği ölçüde anlam taşır.",
   story: [

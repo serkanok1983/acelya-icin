@@ -12,7 +12,7 @@ window.ACELYA_DIGEST["fotosentez-solunum"] = {
   minutes: 40,
   tagline:
     "Bir glikozun ATP defterini basamak basamak tut, tek renkli ışıkla oksijen say, ışık eğrisinde kompansasyon noktasını ölç ve mitokondride protonları tek tek izle: fotosentez ve solunum bir enerji muhasebesidir.",
-  hook: "Eski bir biyoloji kitabı bir glikozdan 38 ATP çıktığını yazar, bugünkü kitaplar 30 ile 32 arasında bir sayı verir. Kimse toplama hatası yapmadı. Değişen, bir NADH'nin kaç proton pompaladığı ve bir ATP'nin kaç protona mal olduğu bilgisiydi. Peki doğru sayı hangisi ve neden tek bir sayı yok?",
+  hook: "Bir yaprak ışık alırken oksijen üretir, solunum sırasında da oksijen tüketir. Dışarıdan bakınca yalnız bu iki akışın farkını ölçüyorsun. Ölçüm sıfırsa yaprağın içinde neler sürüyor olabilir?",
   bigIdea:
     "Fotosentez ışık enerjisiyle suyu parçalayıp havadaki CO₂'yi şekere bağlar, hücresel solunum o şekeri adım adım yükseltgeyip enerjisini ATP'ye aktarır: <strong>atomlar iki süreç arasında döner, enerji ise güneşten ısıya doğru tek yönde akar</strong>.",
   story: [

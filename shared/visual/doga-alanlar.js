@@ -67,7 +67,7 @@
   add(
     "elektrik-devresi-simulasyonu",
     "Bir düğümde yük say",
-    "Aynı gerilime bağlı iki kolun dirençlerini karşılaştır. Yüklerin her koldan geçişini say.",
+    "Aynı iki düğüm arasındaki kollara bak. Her altın çizgi bir sayım kapısı. Eşit miktarda yükü temsil eden noktalar bu çizgiyi geçtikçe sayaç bir artar.",
     [
       [
         "Düğümü bul",
@@ -107,8 +107,11 @@
           3,
         );
         p.text(389, y - 29, label, 22, col);
+        const gate = 548, passed = Math.floor(n * t);
+        p.line(gate, y - 19, gate, y + 19, sun, 3);
+        p.text(548, y - 38, passed + " geçiş", 20, col);
         for (let j = 0; j < n; j++) {
-          const u = (j / n + t * 0.74) % 1;
+          const u = (j / n + t + (gate - 190) / 424) % 1;
           p.dot(190 + 424 * u, y, 4, col);
         }
       }
@@ -116,14 +119,16 @@
       p.line(616, 195, 733, 195, white, 3);
       p.dot(188, 195, 7, sun);
       p.dot(616, 195, 7, sun);
-      p.text(400, 327, "Giren akım = üst kol + alt kol", 22, sun);
+      const up = Math.floor(t * 8), down = Math.floor(t * (p.choice ? 8 : 4));
+      p.text(400, 52, "Eşit sürede geçen yük paketleri", 22);
+      p.text(400, 339, "İki koldaki toplam · " + up + " + " + down + " = " + (up + down), 22, sun);
     },
     {
       label: "Alt kolun direnci",
       options: ["2R", "R"],
       results: [
-        "Aynı uç geriliminde üst kol altın iki katı akım taşır.",
-        "Dirençler eşitlenince iki kol eşit akım taşır. Her koldaki yük işaretlerinin sayısını karşılaştır.",
+        "Aynı sürede üst koldan sekiz, alt koldan dört yük paketi geçti. Üst koldaki akım alt koldakinin iki katıdır.",
+        "Her koldan sekiz yük paketi geçti. Dirençler ve uçlar arasındaki gerilim eşit olduğu için akımlar da eşittir.",
       ],
       captions: [
         null,
@@ -424,21 +429,29 @@
       ],
       [
         "Alan büyür",
-        "Levhalar arasından iletken yük geçmez. Artan yük, levhalar arasındaki elektrik alanı güçlendirir.",
+        "İletim akımı telden geçer. Levhalar arasındaki boşluktan yük geçmez. Levhalardaki zıt yükler arttıkça elektrik alanı gösteren oklar uzar.",
       ],
       [
-        "İki yüzey seç",
-        "Telden geçen iletim akımı ile aralıktaki değişen elektrik akısı, aynı çevrenin manyetik dolaşım hesabında birbirini tamamlar.",
+        "Artışı ölç",
+        "Alan göstergesi %16’dan başlıyor. Son değerden bu başlangıcı çıkar. Levhalar arasındaki elektrik akısının değişim hızı, Maxwell’in yer değiştirme akımını belirler.",
       ],
     ],
     (p, t) => {
       const rate = p.choice ? 0.5 : 1,
         q = 0.16 + 0.84 * rate * t;
+      const left = 185, span = 430;
+      p.box(left, 61, span, 10, dim);
+      p.box(left, 61, span * 0.16, 10, faint);
+      p.box(left + span * 0.16, 61, span * (q - 0.16), 10, sea);
+      p.line(left + span * 0.16, 55, left + span * 0.16, 77, white, 2);
+      p.text(400, 32, "Alan · %16 + %" + fmt((q - 0.16) * 100, 0) + " = %" + fmt(q * 100, 0), 20, sea);
       p.line(71, 193, 307, 193, faint, 5);
       p.line(497, 193, 732, 193, faint, 5);
       p.box(305, 91, 9, 208, red);
       p.box(488, 91, 9, 208, sky);
       for (let i = 0; i < 6; i++) {
+        charge(p, 301, 115 + 31 * i, 6 + 4 * q, 1);
+        charge(p, 501, 115 + 31 * i, 6 + 4 * q, -1);
         p.dot(90 + ((i / 6 + rate * t) % 1) * 210, 193, 5, sun);
         p.arrow(324, 115 + 31 * i, 325 + 145 * q, 115 + 31 * i, sea, 2.5);
       }
@@ -451,8 +464,8 @@
       label: "Levhaların yüklenme hızı",
       options: ["Tam akım", "Yarı akım"],
       results: [
-        "Telden geçen sabit akım aralıktaki alanı seçilen sürede başlangıçtan tam ölçeğe çıkarır.",
-        "Aynı başlangıçta akım yarıya inerse elektrik alanındaki artış da aynı süre için yarıya iner.",
+        "Başlangıçta tam ölçeğin %16’sı kadar olan alan 84 yüzde puan artarak %100’e ulaştı.",
+        "Alan göstergesi %16’dan %58’e çıktı. Artış 42 yüzde puan oldu. Başlangıç değeri sıfır olmadığı için son değer tam ölçeğin yarısından büyük.",
       ],
     },
   );

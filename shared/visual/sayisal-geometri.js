@@ -1,6 +1,6 @@
 // Cebir ve geometride değişmezleri izleyen çizimler.
 (() => {
-  const { C, U, part, clamp, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
+  const { C, U, part, ease, clamp, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
     window.AcelyaSayisal;
   const b = {},
     pi = Math.PI;
@@ -118,19 +118,19 @@
     b,
     "asal-rsa",
     "Bileşik sayılar elekte nasıl iz bırakır?",
-    "İkiye, üçe ve beşe uzanan iplikleri bir sayı tezgâhından geçir. Aynı sayı birden fazla ipliğe yakalanabilir.",
+    "Bir asalın diğer katlarını eledikçe altlarına o asalın renginde bir çizgi çek. 25’in etrafındaki halkayı gözden kaçırma.",
     [
       [
         "İkinin yolunu aç",
-        "2 asal olarak kalır. Kendisi dışındaki katlarını, 4’ten başlayarak, aynı renkle işaretle.",
+        "2’yi halkaya al. 4’ten başlayarak diğer çift sayıların altını çiz. Çizgi, sayının kendisinden küçük bir asal bölenini bulduğunu gösterir.",
       ],
       [
         "Üç ve beşle sürdür",
-        "Üçün katlarında 9’dan, beşin katlarında 25’ten başlamak yeter. Daha küçük bileşik katların zaten bir işareti var.",
+        "3’ün katlarına 9’dan, 5’in katlarına 25’ten başla. Örneğin 5 × 4’ü yeniden işaretlemen gerekmez. Onu hangi renk elemişti?",
       ],
       [
         "Kalanları oku",
-        "30’a kadar bileşik her sayının √30’dan küçük veya ona eşit bir asal böleni vardır. İşaretsiz kalan 2 ve üzerindeki sayılar asaldır.",
+        "Bileşik bir sayının en küçük asal böleni karekökünü aşamaz. √30, 5 ile 6 arasında kalır. Bu yüzden 2, 3 ve 5 ile taramak yeterlidir.",
       ],
     ],
     (g, t) => {
@@ -140,6 +140,15 @@
       for (let n = 2; n <= 30; n++) {
         const x = 70 + ((n - 2) % 10) * 68,
           y = 90 + Math.floor((n - 2) / 10) * 77;
+        if (n === 25) {
+          const u = ease(part(t, 0.4, 0.68));
+          g.circle(x, y - 7, 25 + 7 * (1 - u), null, threshold >= 2 && !g.choice ? C.sky : C.red, 2);
+          if (u > 0) {
+            const start = x + 36;
+            g.line(start, 83, start, 83 + 154 * u, C.sky, 2);
+            token(g, start, 83 + 154 * u, C.sky, 6);
+          }
+        }
         let hit = false;
         primes.forEach((p, j) => {
           if (n >= p * p && n % p === 0 && threshold >= j + ((n - p * p) / Math.max(1, 30 - p * p)) * 0.88) {
@@ -151,14 +160,16 @@
         if (primes.includes(n) && threshold >= primes.indexOf(n))
           g.circle(x, y - 7, 23, null, colors[primes.indexOf(n)], 2);
       }
+      ink(g, 400, 317, t < 0.7 ? "Hangi asal 25’i eler?" :
+        g.choice ? "25 = 5 × 5   ·   5 ile taranmadı" : "25 = 5 × 5   ·   elendi", 23, g.choice ? C.red : C.sky);
       note(g, "Alt çizgi · bir asalın katı", g.choice ? "Son tarama · 3" : "Son tarama · 5");
     },
     {
       label: "Eleğin son adımı",
       options: ["5’in katlarına kadar", "3’ün katlarında dur"],
       results: [
-        "30’a kadar 10 sayı işaretsiz kalır. Hepsi asaldır.",
-        "11 sayı işaretsiz kalır. İçlerinde 5 × 5 = 25 de vardır.",
+        "2’den 30’a kadar 10 sayının altı çizilmez. Hepsi asaldır.",
+        "11 sayının altı çizilmez. Aralarında 5 × 5 = 25 de vardır.",
       ],
       captions: [
         null,
@@ -395,24 +406,28 @@
       [0, 1].forEach((i) => {
         const x = i ? 570 : 231,
           y = 182;
+        const mirror = Math.cos(pi * (i ? v : u));
+        const folded = ease(part(0.55 - Math.abs(mirror), 0, 0.35));
         const pts = [
           [-65, -65],
           [65, -65],
           [65, 65],
           [-65, 65],
         ].map(([a, b]) => {
-          const angle = (g.choice ? pi : pi / 2) * (i ? u : v),
-            m = Math.cos(pi * (i ? v : u));
-          if (i) a *= m;
+          const angle = (g.choice ? pi : pi / 2) * (i ? u : v);
+          if (i) a *= mirror;
           let X = a * Math.cos(angle) - b * Math.sin(angle),
             Y = a * Math.sin(angle) + b * Math.cos(angle);
-          if (!i) X *= m;
+          if (!i) X *= mirror;
           return [x + X, y + Y];
         });
         g.path(pts, C.dim, 3, "#78a1ba20", true);
         pts.forEach((p, j) => {
+          // Yansıma yarıdayken eşleşen köşeler aynı noktaya izdüşer.
+          // Her komşu çiftin bir etiketini yükselt, renkler örtüşse de numaralar okunsun.
+          const lift = j % 2 ? 25 * folded : 0;
           token(g, ...p, colors[j], 10);
-          ink(g, p[0], p[1] - 15, j + 1, 15);
+          ink(g, p[0], p[1] - 17 - lift, j + 1, 17, colors[j]);
         });
         ink(g, x, 305, i ? "Yansıt → döndür" : "Döndür → yansıt", 20);
       });
@@ -595,12 +610,12 @@
     [
       [
         "Girdileri say",
-        "Soldaki üç harf kitapları, sağdaki sayılar rafları temsil ediyor. Her kitap yalnız bir konumda bulunacak.",
+        "Kataloğa A, B ya da C kodunu yazıyorsun. Soldaki her kitap kodundan sağdaki raf numaralarına kaç ok gittiğini say.",
       ],
-      ["Okları bağla", "A ve B aynı rafa gidebilir. Böyle bir çakışma tek başına fonksiyon olmayı bozmaz."],
+      ["Okları bağla", "A ve B için arama yaptığında ikisi de 1. rafı gösteriyor. Yine de her kod için tek bir yanıt aldın."],
       [
         "Kuralı sına",
-        "C’ye ikinci bir çıkış eklersen tek değer koşulu bozulur. İki örneği son karede ayrı ayrı incele.",
+        "Şimdi C’nin sayacına bak. Her koddan tam bir ok çıkıyorsa kitap kodundan raf numarasına bir fonksiyon tanımlayabilirsin.",
       ],
     ],
     (g, t) => {
@@ -614,18 +629,27 @@
           [554, 251],
         ],
         edges = [[0, 0], [1, 0], [2, 1], ...(g.choice ? [[2, 0]] : [])];
+      const counts = [0, 0, 0];
       edges.forEach(([i, j], n) => {
-        const k = part(t, n * 0.16, n * 0.16 + 0.36),
+        const k = ease(part(t, n * 0.21, n * 0.21 + 0.29)),
           [x, y] = left[i],
           [X, Y] = right[j];
-        arrow(g, x + 24, y, L(x + 24, X - 25, k), L(y, Y, k), n === 3 ? C.red : C.ice, 3);
+        const endX = L(x + 24, X - 25, k), endY = L(y, Y, k);
+        const color = n === 3 ? C.red : C.ice;
+        arrow(g, x + 24, y, endX, endY, color, n === 3 ? 5 : 3);
+        if (k > 0 && k < 1) token(g, endX, endY, color, 8);
+        if (k === 1) counts[i]++;
       });
-      left.forEach(([x, y], i) => node(g, x, y, 21, "ABC"[i]));
+      left.forEach(([x, y], i) => {
+        const color = counts[i] > 1 ? C.red : counts[i] ? C.ice : C.dim;
+        node(g, x, y, 21, "ABC"[i], color);
+        ink(g, 114, y + 7, counts[i] + " adres", 22, color);
+      });
       right.forEach(([x, y], i) => node(g, x, y, 23, i + 1, C.sun));
       note(
         g,
         "Her girdinin çıkış sayısına bak",
-        g.choice ? "C’nin iki adresi var" : "Üç kitabın da tek adresi var",
+        t < 0.92 ? "" : g.choice ? "C’nin iki adresi var" : "Her kitabın tek adresi var",
       );
     },
     {

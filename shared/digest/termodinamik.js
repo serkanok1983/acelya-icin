@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["termodinamik"] = {
   tagline:
     "Isı enerjidir ama çevrimle çalışan hiçbir makine onu tamamen işe çeviremez. Bir gazı PV diyagramında adım adım yönet, birinci yasanın defterini tut; Carnot, Otto ve Stirling'in yüzde yüze neden ulaşamadığını ölç.",
   hook:
-    "Dizel motorunda kıvılcım çakan bir buji yoktur. Piston havayı o kadar hızlı sıkıştırır ki duvarlarla ısı alışverişine pek zaman kalmaz; hava ateşten değil, üzerine yapılan işten ısınır ve püskürtülen yakıtı kendiliğinden tutuşturur. Isı vermeden ısıtmak mümkünse ısı ile sıcaklık aynı şey olabilir mi?",
+    "Pistonu içeri iterken sen gaza iş yaparsın. Gaz genleşip pistonu yukarı kaldırırsa bu kez işi yapan gazdır. İkisi için aynı işaret kuralını seçelim. Pistonun önündeki yükü yarıya indirirsen aynı yolu alması için gaz ne kadar iş yapar?",
   bigIdea:
     "Enerji korunur (ΔU = Q − W) ama her biçimi aynı değerde değildir: iki sıcaklık arasında çevrimle çalışan hiçbir makine aldığı ısının <strong>1 − T<sub>c</sub>/T<sub>h</sub></strong> oranından fazlasını işe çeviremez; kalanı soğuk tarafa ödenen bir vergidir.",
   story: [

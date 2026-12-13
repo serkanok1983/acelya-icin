@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["arsiv-fonu-ve-koken"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?",
-  "hook": "Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?",
+  "hook": "Belediyenin dosyasında “Gelen 18”, değirmencinin defterinde “Giden 5” yazıyor. İki numara iki ayrı su baskınına mı, yoksa aynı mektubun iki kurumda gördüğü işlemlere mi işaret ediyor?",
   "predict": "İki dosyadaki sıra numaraları kaç ayrı kurumun kayıt işlemini gösterir?",
   "transfer": {
     "prompt": "Bir tiyatronun turne planını hem tiyatronun yazışmalarında hem bir okulun gelen evrakında buldun. Metinler birebir aynıysa iki nüshayı niçin ayrı tutarsın?",
     "answer": "Tiyatrodaki nüsha planın hazırlanışını, okuldaki kayıt ise planın o kuruma ulaştığını belgeleyebilir. Dosya içindeki komşu belgeler ve kayıt tarihleri, aynı metnin iki kurumda hangi işlemlere yol açtığını ayrı ayrı izlemeyi sağlar."
   },
-  "bigIdea": "Gelen sıra numarası bu belgenin belediyedeki işleme girişini izlemeye yarar. Dosyanın saklandığı yerden yazarı çıkarmak yanıltır. Suretin dayandığı ileti ile gelen evraktaki ileti aynı olabilir. İki dosyada bulunması iki ayrı taşkın ihbarı anlamına gelmez.",
+  "bigIdea": "<strong>Köken</strong> belgenin hangi kişi veya kurumun işi sırasında oluştuğunu anlatır. Belediyenin gelen evrakıyla değirmencinin sakladığı suret aynı mektuba dayanabilir. İki farklı kayıt numarasından iki ayrı ihbar sonucu çıkmaz. Bir fihrist aynı gelen numarasını gösteriyorsa elde yalnızca o kayda yeni bir erişim yolu vardır.",
   "story": [
     "Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Evrakların hepsi aynı konuya değiniyor ama her evrakın üreticisi, muhatabı ve saklanma yolu farklı. Konu bakımından kullanışlı bir seçki yapmak ile üretici kurumun dosya düzenini yeniden kurmak birbirinden farklı araştırma kararlarıdır.",
     "“14 Mart / Değirmenci belediyeye yazdı: “Su taşları örttü.” / Gelen 18” “14 Mart / Belediye başkanına gönderilen mektubun sureti / Giden 5” Aynı iletişim olayı iki ayrı kurumun çalışma izini bırakabilir. Fonları koruyup belgeler arasında bağlantı kurmak bu iki bilgiyi birlikte saklar. Suret ile asıl arasında sözcük farkı bulunabilir. Tarih ve muhatap eşleşse bile metni, kayıt numarasını ve dosya ilişkisini inceleyerek eşlemeyi güçlendir."

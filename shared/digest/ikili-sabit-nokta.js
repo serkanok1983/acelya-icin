@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["ikili-sabit-nokta"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?",
-  "hook": "Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?",
+  "hook": "Bir cetvelde 0,3’ü işaretlemek istiyorsun ama kalemin yalnızca çentiklere oturuyor. Birimi önce sekize, sonra on altıya böldüğünde kalem aynı yönde mi kayar? Cetvele bir bit eklemenin etkisini izle.",
   "bigIdea": "Ölçek ikinin bir kuvvetidir. Hedefi ölçekle çarpıp en yakın tam sayıya yuvarla, sonra ölçeğe böl. Sonlu ikili kesirlerin paydası sadeleştirildiğinde ikinin bir kuvveti olur. Onda üçün paydasında ise beş çarpanı kalır.",
   "story": [
     "Bir sayısal sayaç ölçümün kendisini değil, seçilen ölçeğe göre bir tam sayı saklıyor. Okuma sırasında bu sayı yeniden ölçeğe bölünüyor. Hedef 0,3 iken kesir kısmına ayrılan bitleri değiştir. Bir kesir bitinde 0,3 hangi komşu değere yakındır?",

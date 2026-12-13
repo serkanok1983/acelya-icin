@@ -40,7 +40,7 @@
     [
       [
         "Topu gönder",
-        "Turkuaz top duvara sağa ve yukarı yönlenir. Noktalı iz açılmış, hayalî ikinci sahaya uzanır.",
+        "Turkuaz top sağa ve yukarı gidiyor. Turkuaz ok yatay, altın ok düşey hızı gösteriyor. Kesikli çizgi, top hiç sekmeseydi izleyeceği yol.",
       ],
       [
         "Duvarda bir bileşeni çevir",
@@ -48,7 +48,7 @@
       ],
       [
         "Ayna topunu izle",
-        "Gerçek top geri dönerken hayalî eş düz yoluna devam eder. İki konum her anda duvara göre simetriktir.",
+        "Çarpışmadan sonra gerçek top sola dönerken hayalî top sağa devam eder. İkisi de aynı yüksekliktedir. Duvara olan yatay uzaklıklarını karşılaştır.",
       ],
     ],
     (g, t) => {
@@ -82,14 +82,21 @@
         g.line(real, y, x, y, edge, 1);
         halo(g, x, y, 8, blue);
       }
+      const vx = x < wall ? 66 : -66;
+      const vy = -66 * rise / 505;
+      arrow(g, real, y, real + vx, y, mint, 8);
+      arrow(g, real + vx, y, real + vx, y + vy, amber, 6);
+      arrow(g, real, y, real + vx, y + vy, paper, 7);
       dot(g, real, y, 8, mint);
+      caption(g, 229, 41, x < wall ? "Yatay hız sağa" : "Yatay hız sola", mint, 20);
+      caption(g, 564, 41, "Düşey hız yukarı", amber, 20);
       caption(g, 398, 359, "Sahanın sağ kenarı bir simetri ekseni", faint);
     },
     {
       label: "Başlangıçtaki düşey hız",
       options: ["Daha dik atış", "Daha yatık atış"],
       results: [
-        "Daha dik atış sağ duvara daha yukarıda çarpar. Aynalanan iz tek doğru üzerinde kalır.",
+        "Daha dik atışta top duvarın daha yüksek bir noktasına çarpar. Yatay hızı değişmediği için daha yatık atışla aynı anda duvara ulaşır.",
         "Yatay hız aynı kalırken düşey hız azalır. Top duvara daha aşağıda aynı anda ulaşır ve daha yatık bir açıyla seker.",
       ],
     },
@@ -529,7 +536,7 @@
   add(
     "formul-hafiza",
     "Eş kartı tanımak için bir iz bırak",
-    "Kapalı üç çiftte bir önceki açılışı hatırla. Formülle niceliğin eşleşmesi, konum bilgisiyle birleşince ikinci denemeyi değiştirir.",
+    "İlk denemede gördüğün formülün yerini hatırla. İkinci denemede daire alanı açılacak. Yarıçap santimetreyle ölçülüyorsa hangi kart santimetrekare verir?",
     [
       [
         "İlk iki kartı aç",
@@ -541,7 +548,7 @@
       ],
       [
         "Kart çiftini denetle",
-        "Soldaki formül ve sağdaki daire alanı aynı ilişkiyi anlatır. Bir kez görülen konum bir sonraki denemede kanıta dönüşür.",
+        "A = πr² ile daire alanı eşleşir. Santimetreyi kendisiyle çarptığında santimetrekare elde edersin. Dolayısıyla aradığın formül uzunluğu değil alanı verir.",
       ],
     ],
     (g, t) => {
@@ -553,7 +560,27 @@
           y = 77 + Math.floor(i / 3) * 113,
           on = targets.includes(i),
           rise = on ? 5 * Math.sin(Math.PI * t) : 0;
-        card(g, x, y - rise, 157, 83, on ? v[i] : "◇", on ? (i === 1 ? amber : mint) : edge);
+        card(g, x, y - rise, 157, 83, on ? v[i] : "◇", on ? (i === 1 || i === 2 ? amber : mint) : edge);
+      }
+      // Birim kare yüzeyi, çember yayı ise yalnız kenarı temsil eder.
+      const unit = t < 0.32 || (t >= 0.76 && t < 0.93 && g.choice);
+      if (targets.includes(5)) {
+        const u = phase(t, 0.55, 0.76);
+        g.circle(709, 231, 28, "#67e1c733", mint, 2);
+        g.rect(709 - 15 * u, 231 - 15 * u, 30 * u, 30 * u, mint);
+        caption(g, 710, 287, "cm²", mint, 20);
+      }
+      if (unit || (t >= 0.76 && !g.choice)) {
+        const p = t < 0.32 ? phase(t, 0, 0.32) : phase(t, 0.76, 0.93);
+        const col = unit ? amber : mint;
+        if (unit) {
+          const arc = Array.from({length: 45}, (_, i) => {
+            const angle = 2 * Math.PI * p * i / 44;
+            return [709 + 28 * Math.cos(angle), 114 + 28 * Math.sin(angle)];
+          });
+          g.path(arc, col, 4);
+        } else g.rect(694, 129 - p * 30, 30, p * 30, col);
+        caption(g, 710, 166, unit ? "cm" : "cm²", col, 20);
       }
       caption(
         g,
@@ -586,7 +613,7 @@
         [
           null,
           null,
-          "Daire alanının yanına sağ üstteki çevre formülü açılır. Nicelikler farklı olduğu için çift kapatılır.",
+          "Sağ üstte C = 2πr var. Bu ifade santimetre cinsinden bir uzunluk verir. Dairenin alanı için santimetrekare gerektiğinden çift kapanır.",
         ],
       ],
     },

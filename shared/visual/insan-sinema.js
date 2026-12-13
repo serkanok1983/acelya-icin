@@ -255,28 +255,39 @@
     "Görevli kapıya bakıyor. Ardından gelen planı değiştirerek bakışın nasıl anlam kazandığını incele.",
     [
       ["Bakış", "İlk planda görevlinin bakış yönünü görebilirsin. Beklemesinin nedeni henüz açık değildir."],
-      ["Nesne", "İkinci plan saati gösterir. İki planı bağlamak, seyircinin yaptığı bir çıkarımdır."],
+      ["Nesne", "Bakışı izleyen yakın planda bir saat var. Görevlinin bir trenin vaktini kolladığını düşündüysen bu bağlantıyı hangi iki görüntü arasında kurdun?"],
       [
         "Karşı kanıt",
-        "Peronda hem bekleyenler hem ayrılanlar vardır. Bu ayrıntı, herkesin aynı nedenden beklediği yorumunu sınırlar.",
+        "Peronda hem bekleyenler hem ayrılanlar var. Saat planı zamanla ilgili bir yorum öneriyor ama görevlinin hangi treni beklediğini göstermiyor.",
       ],
     ],
     (g, t) => {
       const i = Math.min(2, Math.floor(t * 3));
+      const local = 3 * t - i;
+      const insert = (x, y, scale) => {
+        g.ctx.save();
+        g.ctx.translate(x, y);
+        g.ctx.scale(scale, scale);
+        if (g.choice) {
+          g.rect(-89, -106, 177, 77, "#996947", "#d1ad75", 4);
+          g.rect(-104, 11, 207, 22, "#b07c52", "#e3be89", 3);
+          for (const side of [-85, 85]) g.line(side, -32, side, 112, "#ae835c", 10);
+        } else clock(g, 0, 0, 106);
+        g.ctx.restore();
+      };
       if (i === 2) {
-        pier(g, t, false);
+        pier(g, local, false);
         for (let j = 0; j < 8; j++)
-          actor(g, 160 + j * 62 + (j % 2 ? 82 * t : 0), 290, 0.74, j % 2 ? g.colors.coral : g.colors.teal);
+          actor(g, 160 + j * 62 + (j % 2 ? 100 * local : 0), 290, 0.74, j % 2 ? g.colors.coral : g.colors.teal);
+        g.rect(50, 41, 198, 78, "#142735", g.colors.paper, 1);
+        insert(91, 80, 0.29);
+        g.text(180, 86, "2. plan", 19, g.colors.paper, "center");
       } else {
         room(g);
         if (!i) {
           door(g, 470, 74, 108, 204);
-          actor(g, 287, 296, 2.3, g.colors.teal, 1, 0.4 * t);
-        } else if (g.choice) {
-          g.rect(310, 76, 177, 77, "#996947", "#d1ad75", 4);
-          g.rect(292, 193, 207, 22, "#b07c52", "#e3be89", 3);
-          for (const x of [309, 472]) g.line(x, 151, x, 296, "#ae835c", 10);
-        } else clock(g, 400, 178, 106);
+          actor(g, 274 + 13 * local, 296, 2.3, g.colors.teal, 1, 0.4 * local);
+        } else insert(400, 178, 0.74 + 0.38 * local);
       }
       film(
         g,
@@ -437,11 +448,11 @@
     "Anahtarın öyküsü iki sırada",
     "Üç planın olay saatleri sabit. Kurgu sırasını değiştirerek seyircinin bilgisine bak.",
     [
-      ["Masada", "17.40’ta anahtar masaya bırakılır."],
-      ["Cepte", "18.00’de görevli anahtarı alır. Bunu önceden görürsen boş kutuyu bekleyebilirsin."],
+      ["İlk plan", "Saat 17.40. Bakıcı anahtarı masadaki kutunun içine bırakıyor. Anahtarın yerini artık biliyorsun."],
+      ["İkinci plan", "Saat 18.00. Kapı görevlisi anahtarı kutudan alıyor. Yolcu geldiğinde ne bulmasını bekliyorsun?"],
       [
-        "Kutuda",
-        "18.20’de kutu boştur. Film boş kutuyla açılırsa izlediğin sonraki planlar soruya geriye dönük bir yanıt verir.",
+        "Son plan",
+        "Saat 18.20. Yolcunun açtığı kutu boş. Anahtarın kimde olduğunu yolcudan önce biliyorsan bu bilgiyi hangi planda edindin?",
       ],
     ],
     (g, t) => {
@@ -452,18 +463,32 @@
       g.rect(212, 231, 335, 21, "#b98c64");
       g.rect(240, 252, 16, 80, "#916c58");
       g.rect(514, 252, 16, 80, "#916c58");
-      g.rect(303, 194, 94, 36, "#745042", "#b98f68");
+      const order = g.choice ? ["18.20", "17.40", "18.00"] : ["17.40", "18.00", "18.20"];
+      for (let j = 0; j < 3; j++) {
+        const x = 255 + 116 * j;
+        g.text(x + 49, 66, order[j], 20, k === j ? g.colors.gold : g.colors.paper, "center");
+        g.line(x, 81, x + 98, 81, "#1a2d3e", 4);
+        if (j <= k) g.line(x, 81, x + 98 * (j === k ? u : 1), 81, g.colors.gold, 4);
+      }
+      g.rect(295, 184, 112, 46, "#503a36", "#e6ba81", 3);
+      g.rect(295, 214, 112, 16, "#95684c", "#b98f68");
       if (i < 2) {
-        actor(g, 469, 282, 1.5, g.colors.teal, -1, 1);
-        key(g, i ? 348 + 90 * u : 438 - 90 * u, 208 - 20 * Math.sin(u * Math.PI), 1.1);
+        const move = g.phase(u, 0.1, 0.86);
+        const pull = i ? move : 1 - move;
+        actor(g, 443 + 59 * pull, 274, 1.5, i ? g.colors.teal : g.colors.gold, -1, 1.35);
+        const kx = 336 + 105 * pull, ky = 199 - 30 * Math.sin(pull * Math.PI);
+        g.line(392 + 59 * pull, 212, kx + 8, ky, "#edbc91", 6);
+        key(g, kx, ky, 1.1);
       } else {
-        actor(g, 494, 284, 1.6, g.colors.coral, -1, 0.7);
+        actor(g, 509 - 53 * u, 284, 1.6, g.colors.coral, -1, 0.7 + 0.7 * u);
+        const angle = g.phase(u, 0.08, 0.7) * 0.94;
+        g.line(295, 183, 295 + 112 * Math.cos(angle), 183 - 112 * Math.sin(angle), "#d1a571", 6);
       }
       film(
         g,
         [
-          "17.40  •  Masaya bırakılan anahtar",
-          "18.00  •  Görevlinin aldığı anahtar",
+          "17.40  •  Bakıcı anahtarı kutuya bırakıyor",
+          "18.00  •  Görevli anahtarı kutudan alıyor",
           "18.20  •  Kutuyu açan yolcu",
         ][i],
       );
@@ -474,6 +499,14 @@
       "İlk karede kutu boş. Ardından 17.40 ve 18.00 görüntüleri, başlangıçta görülen boşluğun nasıl oluştuğunu açıklıyor.",
     ],
   );
+  scenes["sinemada-kurgu-ve-zaman"].choices.captions = [
+    null,
+    [
+      "Saat 18.20. Yolcu masanın üzerindeki kutuyu açıyor. Neden boş olduğunu şu anda söyleyebilir misin?",
+      "Saat 17.40’a dönüyoruz. Bakıcı anahtarı aynı kutuya bırakıyor. Hangi olay hâlâ eksik?",
+      "Saat 18.00. Görevli anahtarı kutudan alıyor. Açılıştaki soruya bu görüntüyle yanıt verebilirsin.",
+    ],
+  ];
   scene(
     "sinemada-mizansen",
     "Işık boşluğu böler",

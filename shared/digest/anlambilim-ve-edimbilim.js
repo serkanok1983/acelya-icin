@@ -8,7 +8,7 @@ window.ACELYA_DIGEST["anlambilim-ve-edimbilim"] = {
   tagline:
     "“Bazı öğrenciler geçti” hepsinin geçmediğini söyler mi, yoksa yalnız ima mı eder? Anlamın katmanlarını sezgiyle değil, iptal ve olumsuzlama sınamalarıyla, küçük dünyalarda durum sayarak ayırmayı öğren.",
   hook:
-    "Arkadaşın “Bazı öğrenciler sınavı geçti” dediğinde hepsinin geçmediğini anlarsın. Ama hemen ardından “hatta hepsi geçti” diye eklese, yalan söylemiş olmaz; yalnız seni şaşırtmış olur. Oysa “ama hiçbiri geçmedi” dese, kendi sözünü çiğner. Aynı cümleden çıkan iki bilgiden biri silinebiliyor, öteki silinemiyor. Neden?",
+    "“Bazı öğrenciler geçti” diyen biri “hatta hepsi” diye ekleyebilir. Demek ki ilk sözün düşündürdüğü her şey kesin değil. Şimdi başka bir ayrımı sınayalım. “Bir hemşire her hastayı ziyaret etti” sözünde bütün odalara aynı kişinin girdiğini nereden anlarız?",
   predict: "Çizelgedeki mühürlere bakınca tek bir hemşirenin bütün hastaları ziyaret ettiğini söyleyebilecek misin?",
   transfer: {
     prompt: "“Kutulardan birkaçını açtım” diyen biri, “Hatta hepsini açtım” diye ekliyor. İlk cümlede sezdiğin hangi anlamı geri alıyor?",
@@ -62,7 +62,7 @@ window.ACELYA_DIGEST["anlambilim-ve-edimbilim"] = {
   lab: {
     intro:
       "<a href='#kapi-acik-atolyesi'>“Kapı açık” bir rica mı?</a> Bir ses kaydından önce söylenen bu sözü nasıl anladığını ve hangi ipucuna dayandığını yaz. Aynı sahnenin iki olası devamını açıp ilk yorumunu karşılaştır. " +
-      "Sayfa bir yargı ve sınama tezgâhıdır; tuval yok. Her etkileşimde önce sen yargını verirsin, sonra sayfa onu ya bir hesapla (durumları tek tek sayarak, küçük bir dünyada cümleyi değerlendirerek) ya da açıklamalı bir sınıflamayla karşılaştırır. Beş sekme var: <strong>01 · Sözcük anlamı</strong> (anlam ilişkileri, bileşen çözümlemesi, kuşlarla örnekçe), <strong>02 · Anlam, gönderge, gerektirme</strong> (Frege ve on bir cümle çifti), <strong>03 · Niceleyiciler ve kapsam</strong> (hemşire ve hasta tablosu, altı kişilik sınıf), <strong>04 · Grice, sezdirim, önvarsayım</strong> (konuşmalar, iptal satırları, ölçekler, tetikleyiciler, Türkiye'nin kralı) ve <strong>05 · Söz edimleri ve gösterim</strong> (dokuz söz, uygunluk koşulları, masada unutulmuş not). Her sekmenin altında <strong>Bu sekmeyi sıfırla</strong> düğmesi vardır; R tuşu etkin sekmeyi sıfırlar. Sözcük çiftlerinin sınama yanıtları, kuş özellikleri ve söz sınıfları sayfanın öğretim atamalarıdır; tartışmalı olanlar yerinde belirtilir.",
+      "Ziyaretleri kendin düzenlemek için <strong>03 · Niceleyiciler ve kapsam</strong> bölümünde <strong>Her hastaya bir başkası</strong> seçeneğini aç. Tek bir satırı tamamlayacak kadar kutuyu işaretle. Hangi okumanın doğruluk değeri değişti? Şimdi bir sütunu boşalt ve iki okumayı yeniden sına. Öteki bölümlerde sözcük çiftlerini, Venüs’ün iki adını, üstü kapalı iletileri ve bir notun kime seslendiğini inceleyebilirsin. Kuşlara verilen puanlar ve sözcük çiftlerinin sınıflandırması bu alıştırma için seçildi.",
     experiments: [
       {
         title: "Serçe devekuşundan daha mı kuş?",

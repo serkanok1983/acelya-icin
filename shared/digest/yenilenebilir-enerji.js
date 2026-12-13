@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["yenilenebilir-enerji"] = {
   tagline:
     "Rüzgâr, güneş ışığı ve yüksekteki su: üçü de fiziğin koyduğu sınırlarla elektriğe döner. Bir rotor rüzgârın en çok 16/27'sini alabilir, bir hücre ısındıkça gerilim kaybeder, su ise yüksekliği kadar enerji taşır.",
   hook:
-    "Bir rüzgâr türbini havayı tamamen durdurabilseydi bütün enerjiyi alırdı, değil mi? Hayır: duran hava rotorun önünde birikir ve arkadan gelen rüzgâr diskin çevresinden dolanıp gider. Hiç yavaşlatmamak da işe yaramaz. Doğru cevap ikisinin arasında saklı: rüzgârı diskte üçte bir, uzak izde üçte iki yavaşlatmak. Sıcak bir panelin neden az ürettiği de aynı türden bir soru.",
+    "Türbinin önüne hayalî bir çerçeve koy. Rüzgâr iki kat hızlı estiğinde bir saniyede bu çerçeveden ne kadar hava geçer? Aynı anda her kilogram havanın taşıdığı enerji de değişir. Rüzgârın gücünü hesaplamak için iki etkiyi birlikte düşün.",
   bigIdea:
     "Her yenilenebilir kaynak bir <strong>enerji akısıdır</strong> ve her dönüştürücünün fiziksel bir tavanı vardır: rüzgârda güç hızın <em>küpüyle</em> büyür ama rotor en çok <em>16/27</em>'sini alır; güneş hücresi bir diyottur ve gerilimi sıcaklıkla düşer; su ise <em>ηρgQH</em> kadar güç verir. Kesintililik bir zamanlama sorusudur: depo, fazlayı açığa taşır.",
   story: [

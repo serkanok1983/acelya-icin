@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["hacimde-yankilanma-suresi"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Aynı miktarda soğurucu yüzey eklemek küçük ve büyük salonda aynı yankılanma süresini sağlar mı? Sabine yaklaşımında yankılanma süresi hacimle doğru, toplam eşdeğer soğurma alanıyla ters orantılıdır.",
-  "hook": "Aynı miktarda soğurucu yüzey eklemek küçük ve büyük salonda aynı yankılanma süresini sağlar mı? Bir salonun hacmi 150 m³, diğerininki 300 m³.",
-  "bigIdea": "Sabine yaklaşımında yankılanma süresi hacimle doğru, toplam eşdeğer soğurma alanıyla ters orantılıdır. Hacim büyürken soğurma aynı kalırsa sönme uzar.",
+  "hook": "Aynı alkışı biri küçük, diğeri iki kat büyük iki salonda duyduğunu düşün. Duvarlar ve tavan aynı toplam soğurmayı sağlıyorsa ses hangi salonda daha uzun süre duyulur?",
+  "bigIdea": "<strong>Yankılanma süresi</strong>, ses kaynağı sustuktan sonra ses düzeyinin 60 desibel azalması için geçen süredir. Sabine yaklaşımında hacmi ikiye katlarsan süre de iki katına çıkar. Aynı salonun eşdeğer soğurma alanını iki katına çıkarırsan süre yarıya iner.",
   "story": [
     "Bir salonun hacmi 150 m³, diğerininki 300 m³. Başlangıçta ikisinin toplam eşdeğer soğurma alanı 30 m². Aynı frekans bandında iki salona da aynı miktarda ek eşdeğer soğurma kazandır ve sönme sürelerini karşılaştır. Hiç ek soğurucu yokken hangi salonda ses daha uzun sürer?",
     "Aynı salonda konuşma ile bas notalarının farklı sönmesini araştırmak için soğurma bilgisini hangi frekans bantlarında ayrı tutarsın? Bu yaklaşık bağıntı dağınık ses alanı ve görece düşük ortalama soğurma varsayar. Eşdeğer soğurma alanı, kaplanan geometrik yüzey alanından farklı olabilir. Aynı ek soğurma en yüksekken iki sürenin oranı değişir mi?"

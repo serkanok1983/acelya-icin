@@ -1,14 +1,20 @@
 // Yalnız çizim katmanını denetle. Oynatıcı ve gerçek sayfa için check-visual-scenes.mjs çalışır.
-// node scripts/audit-lesson-frames.mjs [çıktı-klasörü] [ders ...]
+// node scripts/audit-lesson-frames.mjs [--dense] [--strict] [çıktı-klasörü] [ders ...]
 import { chromium } from "playwright";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { parseArgs } from "node:util";
 import assert from "node:assert/strict";
 
 const dir = fileURLToPath(new URL("../shared/visual/", import.meta.url));
-const dest = resolve(process.argv[2] || ".shots/frames");
-const selected = process.argv.slice(3);
+const { values, positionals: [folder, ...selected] } = parseArgs({
+  options: { dense: { type: "boolean" }, strict: { type: "boolean" } },
+  allowPositionals: true,
+});
+// İki yoğunlukta da aynı dört anı dışa aktar.
+const intervals = values.dense ? 120 : 12;
+const dest = resolve(folder || ".shots/frames");
 mkdirSync(dest, { recursive: true });
 const packs = readdirSync(dir).filter(n => n.endsWith(".js") && n !== "player.js")
   .sort((a, b) => Number(b.endsWith("-cizim.js")) - Number(a.endsWith("-cizim.js")));
@@ -32,7 +38,7 @@ try {
   for (let offset = 0; offset < slugs.length; offset += 10) {
     const block = slugs.slice(offset, offset + 10).filter(s => !selected.length || selected.includes(s));
     if (!block.length) continue;
-    const result = await page.evaluate(ids => {
+    const result = await page.evaluate(({ ids, intervals }) => {
       const canvas = (w, h) => {
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
@@ -79,14 +85,15 @@ try {
         for (let choice = 0; choice < 2; choice++) {
           let last, changes = 0, frozen = 0;
           g.choice = choice;
-          for (let frame = 0; frame <= 12; frame++) {
+          for (let frame = 0; frame <= intervals; frame++) {
             boxes = [];
             ctx.clearRect(0, 0, 800, 400);
             ctx.save();
             ctx.lineCap = ctx.lineJoin = "round";
-            scene.draw(g, frame / 12);
+            scene.draw(g, frame / intervals);
             ctx.restore();
-            const slot = choice === 1 ? frame === 12 ? 3 : -1 : [1, 6, 12].indexOf(frame);
+            const slot = choice === 1 ? frame === intervals ? 3 : -1 :
+              [intervals / 12, intervals / 2, intervals].indexOf(frame);
             if (slot >= 0) sheet.drawImage(ctx.canvas, slot * 320, row + 22, 318, 159);
             tiny.clearRect(0, 0, 160, 80);
             tiny.drawImage(ctx.canvas, 0, 0, 160, 80);
@@ -103,21 +110,27 @@ try {
             last = pixels;
           }
           other.push(last);
-          motion.push(+(changes / (12 * 128)).toFixed(2));
+          motion.push(+(changes / (intervals * 128)).toFixed(2));
           still.push(frozen);
         }
         const different = other[0].some((p, i) => other[1][i] !== p);
         stats.push({slug, clipped: [...clipped], overlaps: [...overlaps], motion, still, minInk, minSize, different, labels: labels.size});
       });
       return { stats, image: sheet.canvas.toDataURL("image/jpeg", .88).split(",")[1] };
-    }, block);
+    }, { ids: block, intervals });
     rows.push(...result.stats);
     writeFileSync(resolve(dest, "frames-" + offset + ".jpg"), Buffer.from(result.image, "base64"));
   }
   if (selected.length) assert.equal(rows.length, new Set(selected).size);
   writeFileSync(resolve(dest, "frames.json"), JSON.stringify(rows, null, 2));
-  console.log(rows.length, "ders × 2 koşul × 13 kare.", {
+  console.log(rows.length, "ders × 2 koşul ×", intervals + 1, "kare.", {
     sinir: rows.filter(x => x.clipped.length).length, kesisme: rows.filter(x => x.overlaps.length).length,
-    ayniSon: rows.filter(x => !x.different).length, azHareket: rows.filter(x => Math.max(...x.still) >= 8).length
+    ayniSon: rows.filter(x => !x.different).length,
+    azHareket: rows.filter(x => Math.max(...x.still) >= intervals * 2 / 3).length
   });
+  if (values.strict) {
+    const problems = rows.filter(x => x.clipped.length || x.overlaps.length)
+      .map(({slug, clipped, overlaps}) => ({slug, clipped, overlaps}));
+    assert.deepEqual(problems, [], "Sınırı aşan veya çakışan yazılar için frames.json dosyasını incele.");
+  }
 } finally { await browser.close(); }

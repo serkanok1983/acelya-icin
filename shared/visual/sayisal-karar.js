@@ -1,6 +1,6 @@
 // Aynı kararı farklı koşullarda sınayan on hareketli örnek.
 (() => {
-  const { C, U, part, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
+  const { C, U, part, ease, L, F, ink, dash, arrow, tile, node, token, pathFn, note, axis, define } =
     window.AcelyaSayisal;
   const book = {},
     cols = [C.ice, C.sun, C.sky, C.red];
@@ -12,15 +12,15 @@
     [
       [
         "Kazançları aç",
-        "Sütunlar talep koşullarını, satırlar seçenekleri gösteriyor. Her sütunda ulaşılabilen en yüksek kazancı bul.",
+        "Kalabalık günde A düzeni 40, B düzeni 70 birim kazandırıyor. O günü önceden bilseydin hangi düzeni seçerdin?",
       ],
       [
         "Fırsat farkını ölç",
-        "Altın çerçeve sütunun en iyi sonucunu seçiyor. Her kutunun kazancını bu değerden çıkarınca kaçırılan fırsat ortaya çıkıyor.",
+        "Kalabalık günde A’yı seçmenin fırsat kaybı 70 − 40 = 30 birimdir. Sakin gün için aynı hesabı bu kez B’nin kazancıyla yap.",
       ],
       [
         "En büyük kaybı karşılaştır",
-        "Her seçeneğin en büyük farkını sağda gör. En küçük üst sınırı veren düzen, minimaks pişmanlık seçimidir.",
+        "Her satırdaki en büyük kayıp sağdaki çubuğa dönüşüyor. Kısa çubuğu seçersen en kötü durumda kaçırabileceğin kazancı en aza indirirsin.",
       ],
     ],
     (g, t) => {
@@ -28,7 +28,9 @@
           [40, g.choice ? 50 : 80],
           [70, 30],
         ],
-        best = [70, Math.max(...gains.map((r) => r[1]))];
+        best = gains[0].map((_, j) => Math.max(...gains.map(row => row[j]))),
+        worst = gains.map(row => Math.max(...row.map((v, j) => best[j] - v))),
+        winner = worst.indexOf(Math.min(...worst));
       ["Kalabalık gün", "Sakin gün", "En büyük fark"].forEach((v, i) => ink(g, 252 + i * 186, 62, v, 20));
       gains.forEach((row, i) => {
         const y = 110 + i * 102;
@@ -37,7 +39,12 @@
           const x = 175 + j * 186,
             delta = best[j] - v,
             k = part(t, 0.22, 0.65);
-          g.rect(x, y, 148, 66, C.tile, v === best[j] ? C.sun : C.grid, 2);
+          const scan = part(t, j * 0.19, (j + 1) * 0.19);
+          g.rect(x, y, 148, 66, C.tile, scan === 1 && v === best[j] ? C.sun : C.grid, 2);
+          if (scan > 0 && scan < 1) {
+            g.line(x - 6, y, x - 6, y + 66 * scan, C.sun, 4);
+            g.line(x + 154, y, x + 154, y + 66 * scan, C.sun, 4);
+          }
           ink(
             g,
             x + 74,
@@ -49,15 +56,18 @@
         });
         if (t > 0.52) {
           arrow(g, 515, y + 33, 540 + 34 * part(t, 0.52, 0.84), y + 33);
-          ink(g, 628, y + 43, Math.max(...row.map((v, j) => best[j] - v)), 32, C.sun);
+          const color = t < 0.86 ? C.sun : winner === i ? C.ice : C.red;
+          g.rect(584, y + 55, 132, 9, C.tile);
+          g.rect(584, y + 55, 132 * worst[i] / 50 * ease(part(t, 0.52, 0.86)), 9, color);
+          ink(g, 628, y + 40, worst[i], 32, color);
         }
       });
       note(
         g,
         t < 0.4 ? "Kutularda olası kazançlar" : "Sağ sütunda her satırın en büyük farkı",
-        t < 0.78 ? "" : g.choice ? "B seçilir" : "A seçilir",
+        t < 0.86 ? "" : "AB"[winner] + " seçilir",
       );
-      if (!g.choice && t > 0.79) ink(g, 400, 318, "A için 30, B için 50 birim", 19, C.dim);
+      if (t >= 0.86) ink(g, 400, 321, "En küçük üst sınır  ·  " + worst[winner] + " birim", 21, C.ice);
     },
     {
       label: "Sakin günde A’nın getirisi",

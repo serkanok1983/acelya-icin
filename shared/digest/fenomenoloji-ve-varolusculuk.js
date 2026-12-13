@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
   "level": "Lise–Lisans",
   "minutes": 45,
   "tagline": "Bir aracın bozulması ve bir seçimin koşulları neyi görünür kılar? Husserl, Heidegger, Sartre, Beauvoir ve Camus’yü karşılaştır.",
-  "hook": "Günlük işinde kullandığın anahtar kilide takıldı. Biraz önce fark etmeden kullandığın alet şimdi dikkatinin merkezinde. Deneyimin biçimi nasıl değişti?",
+  "hook": "Bir atölyeye giriş için iki üyeye aynı yazılı izin veriliyor. Biri gündüz işte, öbürü gece vardiyasında. Kapının açıldığı saati değiştirirsek ikisinin önüne aynı olanak mı çıkar?",
   "bigIdea": "Deneyimin nasıl belirdiği, pratik bir dünya içinde ne ifade ettiği ve kişinin koşullarıyla nasıl eyleme geçtiği birbirine bağlı ama ayrı sorulardır.",
   "story": [
     "Husserl’in Mantıksal Araştırmalar’ı (1900–1901) ve Ideas I (1913), bilincin bir şeye yönelmesi ve deneyimin nasıl belirdiğiyle ilgili soruşturmalardır. Heidegger Varlık ve Zaman’da (1927), insanın dünyayı öncelikle uğraşları, araçları ve başkalarıyla birlikte yaşaması üzerinden ele aldı.",

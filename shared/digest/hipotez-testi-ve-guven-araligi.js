@@ -13,7 +13,7 @@ window.ACELYA_DIGEST["hipotez-testi-ve-guven-araligi"] = {
   tagline:
     "Tek bir örneklem tek bir sayı verir; o sayıya ne kadar güvenebileceğini görmek için aynı deneyi binlerce kez yaparsın. Standart hata, güven aralığı, p-değeri ve güç bu tekrarın dilidir.",
   hook:
-    "1710'da John Arbuthnot, Londra'da 82 yıl boyunca her yıl erkek doğumların kız doğumlardan fazla olduğunu gördü ve sordu: doğumlar yazı-tura gibi yarı yarıyaysa bu ne kadar olası? Cevap 1/2⁸²'ydi. Bugün aynı soruyu her ilaç denemesinde soruyoruz; ama o küçük olasılık tam olarak neyi söyler, neyi söylemez?",
+    "Bir ölçümü on kez tekrarlıyor, her seferinde yeni bir örneklem alıyorsun. Çizdiğin aralıklar farklı, aradığın ortalama aynı. Güven düzeyini artırınca hangi aralığın kararı değişir? Özellikle beşinci satıra bak.",
   bigIdea:
     "Çıkarımsal istatistikte olasılık, <strong>yöntemin tekrarlarda nasıl davrandığını</strong> anlatır: %95'lik aralıkların uzun vadede %95'i μ'yü yakalar, H₀ doğruyken testler %5 oranında yanlış alarm verir; tek bir aralığın ya da tek bir hipotezin doğruluğuna olasılık biçmez.",
   story: [

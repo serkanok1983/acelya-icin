@@ -11,7 +11,7 @@ window.ACELYA_DIGEST["minimaks-pismanlik"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Hangi günün geleceği bilinmiyorsa, sonradan en fazla ne kadar fırsat kaçırmış olabileceğini nasıl sınırlarsın?",
-  "hook": "Hangi günün geleceği bilinmiyorsa, sonradan en fazla ne kadar fırsat kaçırmış olabileceğini nasıl sınırlarsın?",
+  "hook": "Açık hava etkinliği için bugün bir yerleşim düzeni seçmen gerekiyor. Yarın kaç kişinin geleceğini bilmeden karar vereceksin. Yanlış düzeni seçersen en fazla kaç birim kazançtan vazgeçmiş olursun?",
   "bigIdea": "Her durumda o sütunun en iyi getirisini bul. Bir düzenin pişmanlığı, en iyi değerle o düzenin getirisi arasındaki farktır. İki düzenin en kötü pişmanlıkları karşılaştırılır ve küçük olan seçilir.",
   "story": [
     "Bir açık hava etkinliği iki düzen arasından seçim yapıyor. Kalabalık günde A düzeni 40, B düzeni 70 birim getiriyor. Sakin günde B’nin getirisi 30 iken A’nın değerini sen belirliyorsun. Hava durumuna olasılık atanmamıştır.",

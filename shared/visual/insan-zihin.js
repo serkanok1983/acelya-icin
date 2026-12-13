@@ -350,10 +350,10 @@
   );
   add(
     "davraniscilik-ve-ogrenme-kuramlari",
-    "Işık yanıyor, kapı açılmıyor",
-    "Alışılmış bir ipucunun ardından ödül gelmeyince modelin beklentisi nasıl değişir?",
+    "Işık yandığında ödül beklentisi",
+    "Işıktan sonra ödülün verildiği ve verilmediği denemeleri aynı cetvelde karşılaştır.",
     [
-      ["İpucu", "Önceki denemelerin ardından ışık ödül beklentisini 0,60’a taşımıştır."],
+      ["İpucu", "İlk beklenti 0,60. Ödül gelirse sonuç 1, gelmezse 0 sayılıyor. İki durumda da süre ve öğrenme katsayısı aynı."],
       ["Sonuç", "Bu turda ödül yoktur. Gerçek sonuç ile beklenti arasındaki fark 0 − 0,60’tır."],
       ["Güncelle", "Öğrenme katsayısı 0,25 ise yeni beklenti 0,60 + 0,25 × (−0,60) = 0,45 olur."],
     ],
@@ -374,7 +374,16 @@
         (0.6 + (g.choice ? 0.1 : -0.15) * g.phase(t, 0.5, 1)).toFixed(2).replace(".", ","),
         24,
       );
-      if (g.choice) cap(g, "İpucu var  •  ödül geldi");
+      const u = g.phase(t, 0.5, 1);
+      const x = 145 + 510 * (0.6 + (g.choice ? 0.1 : -0.15) * u);
+      g.line(145, 305, 655, 305, "#5b6871", 4);
+      g.line(451, 291, 451, 319, blue, 3);
+      g.line(451, 305, x, 305, teal, 6);
+      g.circle(x, 305, 8, gold);
+      label(g, 116, 312, "0");
+      label(g, 682, 312, "1");
+      if (t < 0.4) cap(g, "Önceki beklenti  0,60");
+      else if (g.choice) cap(g, "İpucu var  •  ödül geldi");
       else cap(g, "İpucu var  •  bu turda ödül yok");
     },
   );
@@ -396,26 +405,31 @@
   };
   add(
     "ego-psikolojisi-ve-nesne-iliskileri",
-    "Oyundan yaklaşmaya ve geri",
+    "Yaklaştıktan sonra nerede kaldı?",
     "Bir çocuk ile bakım verenin hareket sırasını gözlemci gibi kaydet.",
     [
-      ["Dönüş", "Bakım veren odaya döner. Gözlemciye bir başlangıç anı verir."],
-      ["Yaklaşma", "Öğretim vakasında çocuk beş saniye sonra bakım verene yaklaşır."],
+      ["Dönüş", "Saat, bakım veren odaya döndüğü anda başlıyor. Çocuk blokların yanında."],
+      ["Yaklaşma", "Beşinci saniyede çocuk bakım verenin yanına varıyor. Şimdi saatin geri kalanını izle."],
       [
-        "Oyun",
-        "Yirmi saniye sonra bloklarla yeniden oynadığı ayrıca kaydedilir. Bu iki gözlem tek başına tanı veya içsel neden belirlemez.",
+        "Son gözlem",
+        "Yirminci saniyede çocuk yeniden blokların yanında. Konumun değiştiğini görebilirsin. Çocuğun içinden geçenleri bu kayıttan tek başına öğrenemezsin.",
       ],
     ],
     (g, t) => {
       floor(g);
       person(g, 562, 245, red, 1.6);
-      let q = t < 0.4 ? g.phase(t, 0, 0.4) : 1 - g.phase(t, 0.47, 0.94);
-      if (g.choice && t >= 0.4) q = 1;
+      const q = t < 0.25 ? t * 4 : g.choice ? 1 : 1 - g.phase(t, 0.48, 0.98);
+      g.line(172, 80, 628, 80, "#50616b", 3);
+      g.line(172, 80, 172 + 456*t, 80, teal, 4);
+      g.circle(172 + 456*t, 80, 7, gold);
+      for (const seconds of [0,5,20]) label(g,172 + seconds * 22.8,57, seconds + " sn",18);
+      label(g,400,124,"Geçen süre  " + Math.floor(20 * t) + " sn",20,gold);
       person(g, 267 + 224 * q, 243, teal, 0.91);
       block(g, 185, 230, 25, gold);
       block(g, 215, 226, 29, blue);
-      if (g.choice) cap(g, "Bakım veren döndü → yaklaşma → yanında kalma");
-      else cap(g, "Bakım veren döndü  →  yaklaşma  →  bloklarla oyun");
+      if (t < 0.25) cap(g, "Çocuk yaklaşıyor");
+      else if (g.choice) cap(g, "Çocuk bakım verenin yanında");
+      else cap(g, t < 0.48 ? "Çocuk bakım verenin yanında" : t < 0.98 ? "Bloklara doğru ilerliyor" : "Blokların yanında");
     },
   );
   scenes["ego-psikolojisi-ve-nesne-iliskileri"].choices = {
@@ -429,7 +443,7 @@
       null,
       [
         "Bakım veren odaya girdiğinde çocuk yine yaklaşır.",
-        "Aynı süre izlenen ikinci kayıtta çocuk bakım verenin yanında kalır.",
+        "Beşinci saniyede çocuk yine bakım verenin yanına varıyor. Bundan sonra konumunun değişip değişmediğini izle.",
         "Gözlenen iki dizide yaklaşmayı izleyen davranış değişmiştir. Bu kayıtlar yalnız başına çocuğun gerekçesini açıklamaz.",
       ],
     ],
@@ -437,12 +451,12 @@
   add(
     "evrimsel-psikoloji-ve-karsilastirmali-yontem",
     "Sürü hangi anda başını kaldırıyor?",
-    "Kısa bir ses ile ardından görülen hareketi sıra içinde ayır.",
+    "Sesin ve diğer kuşların ilk hareketinin sırasını bul. Gölge varsa ne zaman geçtiğini de izle.",
     [
       ["Önce", "İlk kuş kısa bir ses çıkarır. Öteki kuşların başları bunun öncesinde aşağıdadır."],
       [
         "Sonra",
-        "Başların yükselmesi sesin ardından gözlenir. Sıra, sesin bir ipucu olabileceğini düşündürür.",
+        "Öteki kuşların baş hareketinin başlangıcını sesin ilk duyulduğu anla karşılaştır. Sesin önce gelmesi hangi açıklamayla uyumlu?",
       ],
       [
         "Alternatif",
@@ -478,11 +492,20 @@
           i ? teal : red,
         );
       }
-      let q = g.phase(t, 0.16, 0.63);
+      const call = g.choice ? 0.55 : 0.16, head = g.choice ? 0.112 : 0.36;
+      const q = g.phase(t, call, call + 0.3);
       for (let i = 0; i < 3; i++)
-        if (g.choice ? t > 0.55 && t < 0.85 : t < 0.7)
+        if (q > 0 && q < 1)
           g.circle(165, 187, 8 + i * 6 + q * 14, null, gold, 1.4);
-      cap(g, "Ses kaydı ile baş hareketini aynı zaman ekseninde tut.");
+      g.line(126, 307, 676, 307, "#56707a", 3);
+      g.line(126, 307, 126 + 550*t, 307, light, 3);
+      for (const [instant, title, color] of [[call,"İlk ses",gold],[head,"İlk tepki",teal]]) {
+        if (t < instant) continue;
+        const mark = 126 + 550 * instant;
+        g.circle(mark, 307, 7, color);
+        label(g, mark, 289, title, 17, color);
+      }
+      cap(g, "Ses ve diğer kuşların ilk baş hareketi");
     },
   );
   scenes["evrimsel-psikoloji-ve-karsilastirmali-yontem"].choices = {
@@ -775,11 +798,11 @@
   add(
     "kulturel-ve-elestirel-psikoloji",
     "Aynı işaretle yeni bir yol",
-    "Bir arkadaşın önerdiği köşe işareti aynı ızgarada başka bir yol açıyor.",
+    "Öğrencinin hangi yoldan gideceğini, elindeki ipucunu dikkate alarak tahmin et.",
     [
-      ["Yalnız deneme", "Öğrencinin izlediği ilk yol ortadaki engelde kesilir."],
-      ["İpucu", "Arkadaşı üst köşedeki işareti kullanmayı önerir. Izgara ve hedef değişmemiştir."],
-      ["Yeni çözüm", "Değişen şey öğrencinin toplumsal olarak paylaşılan bir işareti kullanabilmesidir."],
+      ["Yalnız deneme", "Sol kenardaki beyaz noktadan başlayıp ilerleyen izi takip et. Engel ile hedefin konumlarını aklında tut."],
+      ["İpucu", "İlk denemede işaret yok. İkinci denemede arkadaşı üst köşeyi gösteriyor. Öğrencinin nerede yön değiştirdiğine bak."],
+      ["Rotayı değerlendir", "Hangi yol hedefe varıyor? Sonucun değişmesini yorumlarken öğrenciye sunulan ipucunu da hesaba kat."],
     ],
     (g, t) => {
       for (let i = 0; i < 6; i++) g.line(200 + i * 80, 80, 200 + i * 80, 284, "#3d5864", 2);
@@ -804,9 +827,21 @@
         f = u - i,
         a = pts[i],
         b = pts[i + 1];
-      g.path([...pts.slice(0, i + 1), [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]], teal, 5);
+      const tip = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      g.path([...pts.slice(0, i + 1), tip], g.choice ? teal : red, 7);
+      g.circle(200, 217, 6, light);
+      g.circle(...tip, 9, light, dark, 2);
+      label(g, 149, 223, "Başla", 19);
+      label(g, 659, 223, "Hedef", 19);
+      if (!g.choice && t > 0.85) {
+        g.line(350, 205, 374, 229, gold, 4);
+        g.line(350, 229, 374, 205, gold, 4);
+      }
       g.circle(600, 217, 11, null, gold, 3);
-      if (g.choice) g.circle(280, 87, 8, gold);
+      if (g.choice) {
+        g.circle(280, 87, 8, gold);
+        label(g, 280, 54, "İpucu", 18, gold);
+      }
       cap(g, "Aynı ızgara  •  aynı hedef");
     },
     ["İlk deneme", "Arkadaşın işareti"],
@@ -822,12 +857,12 @@
     [
       [
         "Ad",
-        "Kartın üzerinde “Üye” yazısı yer alır. Başka üyeler için de kullanılan bir unvan bu kez Mina’ya bağlanır.",
+        "Mina’nın kartında “Üye” yazıyor. Kulüp bu unvanı taşıyanların öneri vermesine izin veriyor.",
       ],
-      ["Yetki", "Kurgusal kulüpte öneri kutusu yalnız üyelerin fişini kabul eder."],
+      ["Yetki", "Fişi teslim noktasına kadar izle. Mina’nın fişi kutuya hangi kartla ulaşabiliyor?"],
       [
         "Soru",
-        "Unvanın Mina için ne ifade ettiği ile kurumun katılım koşullarını nasıl kurduğu ayrı sorulardır.",
+        "Fişin kutuya ulaşıp ulaşmadığını gözlemleyebilirsin. Mina’nın benimsendiğini hissedip hissetmediğini öğrenmek için kendi anlatımına da ihtiyaç var.",
       ],
     ],
     (g, t) => {
@@ -841,13 +876,18 @@
         gold,
         2,
       );
-      g.rect(184, 216, 41, 22, light);
-      g.text(204, 231, g.choice ? "Konuk" : "Üye", 13, dark, "center");
+      g.rect(164, 216, 84, 26, light);
+      g.text(206, 234, g.choice ? "Ziyaretçi" : "Üye", 15, dark, "center");
+      label(g, 201, 122, "Mina", 22, teal);
+      label(g, 536, 91, "Kural · Yalnız üyeler", 19, light);
       g.rect(459, 187, 139, 76, "#99725a", gold, 3);
       g.line(480, 196, 576, 196, dark, 5);
       let d = g.phase(t, 0.15, 0.88);
       folded(g, 253 + (g.choice ? 112 : 272) * d, 173 + 22 * d - 30 * Math.sin(d * Math.PI), 0.64);
-      if (g.choice) cap(g, "Konuk kartı  •  fiş kutu dışında kaldı");
+      const gate = g.choice ? 0 : g.phase(t,0.32,0.48);
+      g.line(397, 215, 397 + 66 * Math.sin(gate * Math.PI/2), 215 - 110 * Math.cos(gate * Math.PI/2), gate ? teal : red, 5);
+      if (t < 0.42) cap(g, "Karttaki unvanı kuralla karşılaştır");
+      else if (g.choice) cap(g, "Ziyaretçi kartı · fiş kutunun dışında");
       else cap(g, "Üyelik kartı  •  öneri kutusu");
     },
   );
@@ -918,17 +958,25 @@
     "Tek rol mü, ortak sahne mi?",
     "Deniz’in provalardaki konumunu sahne yerleşimiyle birlikte oku.",
     [
-      ["Duyuru", "Rol listesi okunur; Deniz sahne eşiğinde durur."],
-      ["Öneri", "Grup tek başına rol seçme yerine ortak bir sahne kurmayı önerir."],
+      ["Duyuru", "Deniz turkuaz renkte. Işığın içindeki ilk konumunu ve diğer oyuncularla arasındaki uzaklığı aklında tut."],
+      ["Öneri", "Grup ortak bir sahne öneriyor. Sadece Deniz’in adımına bakarsan diğer iki oyuncunun verdiği karşılığı kaçırabilirsin."],
       [
         "Soru",
-        "Aidiyet ve ortak görev hakkındaki soru ile özgün seçim ve yaratma hakkındaki soru aynı olaydan farklı kanıtlar ister.",
+        "Üç oyuncu arasındaki mesafeyi gözle. Bu, birlikte hareket ettiklerine kanıt olabilir. Deniz’in gruba ait hissettiğini söylemek için kendisine ne sorardın?",
       ],
     ],
     (g, t) => {
       g.rect(85, 230, 630, 49, "#79594c");
       for (let k = 0; k < 6; k++) g.line(89 + k * 114, 234, 99 + k * 114, 278, "#95745e", 2);
-      person(g, 195 + (g.choice ? 202 : 129) * t, 229, teal, 1.32);
+      const deniz = 195 + (g.choice ? 202 : 129) * t;
+      const partner = 455 + (g.choice ? 73 : -24) * t;
+      g.path([[346, 48], [410, 48], [deniz + 68, 229], [deniz - 68, 229]], null, 0, "#f4d78c22", true);
+      label(g, deniz, 118, "Deniz", 22, teal);
+      g.line(195, 266, deniz, 266, teal, 4);
+      g.line(455, 266, partner, 266, red, 4);
+      g.line(574, 266, 574 + (g.choice ? 76 : -65) * t, 266, blue, 4);
+      for (const [x, col] of [[deniz,teal],[partner,red],[574 + (g.choice ? 76 : -65) * t,blue]]) g.circle(x,266,6,col);
+      person(g, deniz, 229, teal, 1.32);
       person(g, 455 + (g.choice ? 73 : -24) * t, 229, red, 1.25);
       person(g, 574 + (g.choice ? 76 : -65) * t, 229, blue, 1.25);
       g.path(
@@ -968,14 +1016,14 @@
     options: ["Ortak prova", "Tek kişilik prova"],
     results: [
       "Ortak sahne önerisinde oyuncular birbirlerine yaklaşır.",
-      "Tek başına provada oyuncunun kendi seçimlerini, ortak provada roller arası eşgüdümü izlemek mümkündür.",
+      "Deniz ortaya, diğer iki oyuncu kenara ilerliyor. Rolü kimin seçtiği bu kayıtta görünmüyor.",
     ],
     captions: [
       null,
       [
-        "Aynı rol listesi okunur.",
+        "Işığın altındaki turkuaz oyuncu Deniz. Diğer iki oyuncunun başlangıç yerlerini de aklında tut.",
         "İkinci örnekte oyuncu tek kişilik bir sahneyi deniyor, öteki oyuncular kenarda izliyor.",
-        "Tek başına provada oyuncunun kendi seçimlerini, ortak provada roller arası eşgüdümü izlemek mümkündür.",
+        "Deniz ortaya ilerlerken arkadaşlarının izleri sağ kenara yöneliyor. Tek başına oynadığını görebilirsin. Rolü kimin seçtiğini bu hareketten çıkarabilir misin?",
       ],
     ],
   };
@@ -1113,7 +1161,7 @@
     "Bir puanın iki cetveli",
     "Ham puan cetveli ile standart puan cetvelini ortak bir işarette hizala.",
     [
-      ["Norm", "Benzetilmiş grubun ortalaması 30,07 ve standart sapması 5,93’tür."],
+      ["Norm", "Üst cetvelde grubun ortalaması 30,07. Her çentik 5,93 ham puan, yani bir standart sapma uzakta. Alt cetvelde aynı uzaklığın karşılığı 10 T puanı."],
       ["Uzaklık", "39 puan ortalamadan 8,93 puan yukarıdadır. Bu yaklaşık 1,51 standart sapmadır."],
       [
         "Dönüşüm",
@@ -1135,8 +1183,16 @@
             16,
           );
       }
-      let x = x0 + w * (g.choice ? -1 : 1.506) * t;
-      g.line(x, 94, x, 269, gold, 3);
+      const z = ((g.choice ? 24.14 : 39) - 30.07) / 5.93;
+      let x = x0 + w * z * t;
+      g.line(x0, 128, x, 128, teal, 6);
+      g.line(x0, 243, x, 243, teal, 6);
+      g.line(x, 94, x, 139, gold, 3);
+      g.line(x, 170, x, 254, gold, 3);
+      g.line(x, 285, x, 295, gold, 3);
+      const tr = (v, d) => v.toFixed(d).replace(".", ",");
+      label(g, x, 79, "Ham  " + tr(30.07 + 5.93 * z * t, 2), 21, gold);
+      label(g, x, 320, "T  " + tr(50 + 10 * z * t, 1), 21, gold);
       cap(g, "Üstte ham puan  •  altta T puanı");
     },
   );

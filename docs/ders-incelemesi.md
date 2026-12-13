@@ -2,6 +2,8 @@
 
 13 Aralık 2026 · Başlangıç sürümü `51ae74b` · 18 alan
 
+[İkinci incelemede 111 derste neler değişti?](ders-incelemesi-2.md) Aşağıdaki başlangıç puanları ve ilk incelemenin notları karşılaştırma için korunuyor.
+
 Her satır bir dersin **değişiklikten önceki** durumunu gösterir. Değerlendirme, dersin girişi, ana fikri, sahne anlatımı, koşulları ve sonuçlarıyla sınırlı. Her cümle için kaynak doğrulaması veya okurlarla kullanılabilirlik araştırması yapılmadı. Puanlar editoryal öncelik belirlemeye yarar.
 
 | Ölçüt | 1 · Belirgin sorun | 2 · Geliştirilebilir | 3 · Güçlü |

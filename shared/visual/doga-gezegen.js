@@ -471,7 +471,7 @@
   add(
     "levha-tektonigi",
     "Sırtın iki yanındaki şeritler",
-    "Okyanus ortası sırtında oluşan kabuğun karşılıklı izlerini zamana göre aç.",
+    "Sırtın iki yanında aynı anda oluşan kabuk parçalarını sarı noktalarla izle. İşaretli parçalar yaşlandıkça sırtla aralarındaki uzaklık nasıl değişiyor?",
     [
       [
         "Sırttan başla",
@@ -500,6 +500,16 @@
           p.box(Math.min(x1, x2), 152, Math.abs(x2 - x1), 100, j % 2 ? water : "#79858b", null, 0);
         }
       }
+      const scale = p.choice ? 0.5 : 1;
+      for (const side of [-1, 1]) {
+        const x = 400 + side * scale * (width - 10);
+        p.dot(x, 175, 5, sun, deep, 1);
+        p.dash(x, 251, x, 293, sun);
+        p.line(400, 286, x, 286, sun, 3);
+        p.dot(x, 286, 4, sun);
+      }
+      p.line(400, 275, 400, 297, faint, 2);
+      p.text(400, 51, "Aynı yaşta iki kayıt", 22, sun);
       p.path(
         [
           [370, 251],
@@ -512,7 +522,7 @@
       );
       p.arrow(345, 111, p.choice ? 305 : 265, 111, sea);
       p.arrow(455, 111, p.choice ? 495 : 535, 111, sea);
-      p.text(400, 340, "Sol ve sağ kayıt • eş zamanlı oluşum", 22);
+      p.text(400, 340, "İki yanda da sırta eşit uzaklık", 22);
     },
     {
       label: "İki yana açılma hızı",
@@ -617,10 +627,10 @@
   add(
     "gunes-sistemi",
     "Aynı cetvelde dört iç gezegen",
-    "Güneş'ten uzaklaşan bir ölçüm çizgisi ilerlet. Yörünge uzaklıklarını aynı doğrusal ölçekte gör.",
+    "Gezegenler yerinde dursun. Cetvelin sıfırını değiştirince dört yörüngenin altında yazan değerlerin nasıl değiştiğini izle.",
     [
       [
-        "Güneş'i sıfıra al",
+        "Sıfırı yerleştir",
         "Çizgi, ortalama yörünge ölçeğini astronomik birimle tarar. Bir astronomik birim yaklaşık Dünya–Güneş uzaklığıdır.",
       ],
       [
@@ -651,9 +661,14 @@
         p.dot(X(d), 190, r, c);
         p.line(X(d), 208, X(d), i % 2 ? 248 : 229, dim);
         p.text(X(d), i % 2 ? 262 : 244, n, 18, c);
+        const offset = d - p.choice;
+        if (1.524 * t >= d) p.text(X(d), 298, (offset > 0 && p.choice ? "+" : "") + fmt(offset, 2), 19, c);
       });
       const q = 1.524 * t;
-      p.arrow(p.choice ? X(1) : 88, 117, X(q), 117, sea, 3);
+      p.arrow(X(p.choice), 117, X(q), 117, sea, 3);
+      p.dash(X(q), 121, X(q), 190, sea);
+      p.dot(X(q), 117, 5, sea);
+      p.line(X(p.choice), 107, X(p.choice), 127, sun, 3);
       p.text(
         400,
         345,
@@ -776,11 +791,11 @@
   add(
     "takimyildiz-haritasi",
     "Bir deseni yandan görmek",
-    "Aynı doğrultulara izdüşen dört yıldızın derinliklerini görünür kılmak için bakışı döndür.",
+    "İlk bakışta dört yıldız gökyüzünde bir desen oluşturuyor. Soluk çizgi başlangıçtaki deseni gösteriyor. Yandan bakarken hangi yıldızların birbirinin önüne geçtiğini bu çizgiden izle.",
     [
       [
         "Gökyüzüne izdüşür",
-        "Soldan sağa dört nokta, uzaktan bakıldığında tek bir kırık çizgiye benzer. Bağlantılar bakış kolaylığı için çizilmiştir.",
+        "Soldan sağa dört nokta, uzaktan bakıldığında tek bir kırık çizgiye benzer. Bağlantılar yalnızca deseni izlemeni kolaylaştırır.",
       ],
       [
         "Bakışını döndür",
@@ -805,12 +820,19 @@
           174 + y + (p.choice ? 0 : z) * Math.sin(a) * 0.26,
         ];
       const points = coords.map(project);
+      const start = coords.map(([x, y]) => [400 + x, 174 + y]);
+      p.path(start, "#8dbeff55", 2);
+      start.forEach(([x, y], i) => {
+        p.dot(x, y, 4, deep, faint, 1);
+        p.dash(x, y, points[i][0], points[i][1], "#8dbeff77");
+      });
+      p.text(400, 48, "İlk desen ve dönen görünüm", 20, faint);
       p.path(points, dim, 2);
       points.forEach((q, i) => {
         p.glow(...q, [9, 7, 10, 8][i], i % 2 ? sky : sun);
         p.text(q[0], q[1] + 27, String.fromCharCode(65 + i), 17);
       });
-      p.text(400, 344, "Bakış yönü dönüşü  " + fmt((a * 180) / Math.PI, 0) + "°", 22);
+      p.text(400, 344, "Dönüş açısı · " + fmt((a * 180) / Math.PI, 0) + "°", 22);
     },
     {
       label: "Yıldızların görüş doğrultusundaki yerleri",

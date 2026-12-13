@@ -11,8 +11,8 @@ window.ACELYA_DIGEST["gazete-baskilari-ve-duzeltme"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Tek bir gazete adı ile tarih bazen bir nüshayı ayırt etmeye yetmez. Aynı gün yayımlanan iki gazete nüshasında toplantı saati değişiyorsa bunu hangi sırayla aktarırsın?",
-  "hook": "Aynı gün yayımlanan iki gazete nüshasında toplantı saati değişiyorsa bunu hangi sırayla aktarırsın?",
-  "bigIdea": "Basılmış bilgi o anda duyurulan beklentiyi araştırmaya yarar. Etkinliğin gerçek zamanını kayda geçiren başka bir belge gerekebilir. Aynı tarih ve sayfada saat beş olarak değiştirilmiştir. Baskı bilgisi iki metni birbirinden ayırır.",
+  "hook": "Bir toplantı duyurusu aynı gazetenin iki baskısında karşına çıkıyor. Tarih ve sayfa numarası aynıysa hangi baskıyı okuduğunu belirtmek neden önemli?",
+  "bigIdea": "Bir haberi aktarırken tarih ve sayfaya <strong>baskı bilgisini</strong> de ekle. Böylece okur varsa düzeltmenin hangi nüshada çıktığını denetleyebilir. İki duyuru aynı saati verse bile toplantının tam o anda başladığına karar vermek için başka bir kayda ihtiyaç vardır.",
   "story": [
     "Tek bir gazete adı ile tarih bazen bir nüshayı ayırt etmeye yetmez. Bir haber baskıya hazırlanırken gazeteye yeni bilgi gelebilir. Farklı okurlar aynı gün farklı metinleri okumuş olabilir. Bu nedenle bir haberin dolaşımını kurarken baskı işareti, sayfa ve düzeltme notunu birlikte tut.",
     "“5 Nisan, sabah baskısı, s. 2 / “Toplantı saat dörtte.”” “5 Nisan, akşam baskısı, s. 2 / “Düzeltme: toplantı beşte.”” Düzeltme notu gazetenin önceki duyurusunu geri aldığını gösterir. Sabah nüshasının hiç dağıtılmadığı sonucu buradan çıkmaz. İki baskıya ulaşmak dağıtım alanını ve okur sayısını saptamak için yeterli değildir. Belirli bir kişinin günün hangi duyurusunu gördüğünü başka kanıtla araştır."

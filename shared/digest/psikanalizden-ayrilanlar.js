@@ -6,7 +6,7 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Kurgusal bir tiyatro provası üzerinden Adler’in toplumsal ilgisini, Jung’un simgelerini, Rank’ın ayrılma temasını ve Reich’ın karakter çözümlemesini karşılaştır.",
-  "hook": "Sahne sırası duyuruluyor. Deniz yeni bir rol istiyor, ama listeden adı okununca geriye çekiliyor. Bu ayrıntı karşısında dört düşünür nasıl farklı sorular kurardı?",
+  "hook": "Rol listesi okunurken Deniz sahnenin kenarında duruyor. Prova başlayınca öne çıkıyor. Bunu kendi başına bir rol üstlenmek için mi yapıyor, yoksa diğer oyunculara katılmak için mi? Her yorum için hangi ek gözleme ihtiyaç duyacağını düşün.",
   "predict": "Deniz sahneye adım attığında hangi oyuncuların hareketlerini birlikte izlemen gerekecek?",
   "transfer": {
     "prompt": "Bir romanda ressam her tablosunun köşesine yarı açık bir kapı çiziyor. Jung’dan esinlenen bir okur bu motife neden hemen “özgürlük” anlamı vermemeli?",
