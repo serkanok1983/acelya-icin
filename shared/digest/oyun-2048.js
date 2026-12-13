@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["oyun-2048"] = {
+  "predict": "Sola kaydırmadan sonra hangi taşlar yan yana kalır, kaç puan kazanırsın?",
+  "transfer": {
+    "prompt": "Bir tabloda ilk satırda 2, 2, 4 ve ikinci satırda 4, 4 var. Sola kaydırınca yeni taş gelmeden önce toplamlar ve kazanılan puanlar eşit mi?",
+    "answer": "İlk satırda iki tane 2 birleşir. Yeni oluşan 4 aynı hamlede tekrar birleşemediği için 4 puan alırsın. İkinci satırda iki tane 4 birleşerek 8 puan kazandırır ama iki satırın da taş toplamı hâlâ 8’dir."
+  },
   slug: "oyun-2048",
   title: "2048: İkinin Kuvvetleriyle Muhasebe",
   field: "Oyun",

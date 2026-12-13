@@ -7,7 +7,12 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   "minutes": 25,
   "tagline": "Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar.",
   "hook": "Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor.",
-  "bigIdea": "Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.",
+  "predict": "Çatılardan su gelişi durduğunda sağdaki sarnıçtan kaç litre su taşmış olur?",
+  "transfer": {
+    "prompt": "Bir sarnıçta 70 litre boş yer var. Yağmur 20 m² çatıya eşit biçimde 5 mm düşüyor. Bütün su sarnıca yönlendirilirse ne kadarı taşar?",
+    "answer": "Çatının her metrekaresinden beş litre, toplamda 100 litre su gelir. Sarnıcın boş bölümüne 70 litre sığar. Yağış sırasında su kullanılmadığını varsayarsak 30 litre taşar."
+  },
+  "bigIdea": "Sarnıçta biriken yeni su miktarını, çatıdan gelen su ile sarnıçta kalan boş hacimden hangisi daha küçükse o belirler. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.",
   "story": [
     "Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor. İkisinin kapasitesi de 2.000 litre. İlki boş, ikincisinde 1.200 litre var. Çatıya düşen yağışın onda sekizi oluğa ulaşıyor. Yağış yokken yarıdan fazla dolu sarnıcın yeni su kazancı nedir?",
     "Bahçe sulamasını yağmurdan önce ya da sonra yapmak depoda farklı boşluk bırakır. Sarnıcın yıllık katkısını öngörmek için tek sağanak yerine günlük yağış ve çekiş dizisi gerekir. Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Kullanım amacı için su niteliği ayrıca incelenir. 30 mm yağışta boş başlayan sarnıcın taşması ne kadardır?"
@@ -15,16 +20,16 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   "core": [
     {
       "heading": "Sarnıç",
-      "body": "Çatıdan veya başka bir toplama yüzeyinden gelen suyu biriktiren depo. Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.",
+      "body": "Çatıdan veya başka bir toplama yüzeyinden gelen suyu biriktiren depo. Sarnıçta biriken yeni su miktarını, çatıdan gelen su ile sarnıçta kalan boş hacimden hangisi daha küçükse o belirler. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.",
       "formula": "Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre)."
     },
     {
       "heading": "Sarnıca sığan pay",
-      "body": "Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir. 15 mm yağışta olukta 1.200 litre toplanır. Boş sarnıç tamamını alır. Dolu başlayan sarnıcın yalnız 800 litre boşluğu olduğundan 400 litre taşar."
+      "body": "Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir. 15 mm yağışta olukta 1.200 litre toplanır. Boş sarnıç tamamını alır. Başlangıçta 1.200 litre su bulunan sarnıcın yalnız 800 litre boşluğu olduğundan 400 litre taşar."
     },
     {
       "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Kullanım amacı için su niteliği ayrıca incelenir. Olay sırasında girişten depoya gerçekten eklenen su miktarı."
+      "body": "Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Suyun istenen kullanıma uygunluğu ayrıca incelenir."
     }
   ],
   "lab": {
@@ -72,7 +77,7 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
     "prompt": "Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor. İkisinin kapasitesi de 2.000 litre. İlki boş, ikincisinde 1.200 litre var. Çatıya düşen yağışın onda sekizi oluğa ulaşıyor. Çatıya düşen yağış 15 mm için Boş başlayan sarnıç ve 1.200 L ile başlayan sarnıç değerlerini hesaplayıp aradaki farkı açıkla.",
     "steps": [
       "Çatıya düşen yağış 15 mm için iki durumu aynı birimle yaz. Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre).",
-      "15 mm yağışta olukta 1.200 litre toplanır. Boş sarnıç tamamını alır. Dolu başlayan sarnıcın yalnız 800 litre boşluğu olduğundan 400 litre taşar.",
+      "15 mm yağışta olukta 1.200 litre toplanır. Boş sarnıç tamamını alır. Başlangıçta 1.200 litre su bulunan sarnıcın yalnız 800 litre boşluğu olduğundan 400 litre taşar.",
       "Çizelgenin 15 mm satırında hesabı denetle. Boş başlayan sarnıç için 1200 L, 1.200 L ile başlayan sarnıç için 800 L okunur."
     ],
     "result": "Boş başlayan sarnıç için 1200 L, 1.200 L ile başlayan sarnıç için 800 L okunur. Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir."
@@ -129,7 +134,7 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
         "Bir milimetrenin litre karşılığı"
       ],
       "answer": 0,
-      "explanation": "Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir. Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir."
+      "explanation": "Sarnıçta biriken yeni su miktarını, çatıdan gelen su ile sarnıçta kalan boş hacimden hangisi daha küçükse o belirler. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir. Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir."
     },
     {
       "question": "Çatı Sarnıcında Taşma örneğinde Çatıya düşen yağış 0 mm iken “1.200 L ile başlayan sarnıç” için hangi değer elde edilir?",

@@ -716,22 +716,25 @@
       }
     }
     if (experiments.length) {
-      sections.append(node("h2", "Deney tahminlerim"));
+      sections.append(node("h2", "Deney ve örnek yanıtlarım"));
       for (const { slug, id, note } of experiments) {
         const card = record(slug + "-" + id, catalog[slug].title + " · " + note.title);
         const columns = node("div", undefined, "notebook-columns");
-        const answers = [{ label: "Deney sorusu", text: note.prompt }, { label: "İlk tahminim", text: note.first }];
-        if (note.answer !== note.first) answers.push({ label: "Düzenlediğim tahmin", text: note.answer });
-        columns.append(panel("Tahminim", answers), panel("Dersin karşılaştırması", [
+        const example = id === "deney-yeni-ornek";
+        const answers = [{ label: example ? "Soru" : "Deney sorusu", text: note.prompt },
+          { label: example ? "İlk yanıtım" : "İlk tahminim", text: note.first }];
+        if (note.answer !== note.first) answers.push({ label: example ? "Güncel yanıtım" : "Düzenlediğim tahmin", text: note.answer });
+        const evidence = example ? [{ label: "Gerekçe", text: note.explanation }] : [
           { label: "Gözlem", text: note.observation }, { label: "Açıklama", text: note.explanation },
-        ]));
-        card.append(columns, link("Deneye dön", slug + ".html#" + id));
+        ];
+        columns.append(panel(example ? "Yanıtım" : "Tahminim", answers), panel("Dersin karşılaştırması", evidence));
+        card.append(columns, link(example ? "Örneğe dön" : "Deneye dön", slug + ".html#" + id));
         sections.append(card);
       }
     }
     if (paths.length) sections.append(node("h2", "Yollardaki yorumlarım"), ...paths);
     if (workshops.length) sections.append(node("h2", "Atölye kayıtlarım"), ...workshops);
-    const counts = [[comparisons.length, "karşılaştırma yorumu"], [pairs.length, "karşılaştırma notu"], [scenes.length, "görsel anlatım tahmini"], [experiments.length, "deney tahmini"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
+    const counts = [[comparisons.length, "karşılaştırma yorumu"], [pairs.length, "karşılaştırma notu"], [scenes.length, "görsel anlatım tahmini"], [experiments.length, "deney ve örnek yanıtı"], [workshops.length, "atölye kaydı"], [paths.length, "soru yolu"]];
     status.textContent = counts.filter(([count]) => count).map(([count, unit]) => count + " " + unit).join(" · ") ||
       "Defterin henüz boş. Bir deneyde veya atölyede tahminini kaydettiğinde burada görebilirsin.";
     try { void localStorage.length; } catch { status.textContent = "Bu tarayıcıda yerel kayıtlara erişilemiyor."; }

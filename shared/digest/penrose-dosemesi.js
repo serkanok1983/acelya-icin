@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["penrose-dosemesi"] = {
+  "predict": "Beşinci bölünmede geniş üçgenlerin sayısı ince üçgenlerin kaç katına yaklaşacak?",
+  "transfer": {
+    "prompt": "Bir döşemenin fotoğrafında aynı yıldız motifini dört yerde buldun. Motiflerden birini ötekinin üzerine kaydırmak sana bütün döşemenin periyodik olduğunu gösterir mi?",
+    "answer": "Yıldızların çakışması yalnızca bir motifin tekrarlandığını gösterir. Ötelemenin bir periyot sayılması için aynı kaydırmayla bütün döşemenin kendisiyle çakışması gerekir. Tek bir kenarın bile uyuşmaması önerdiğin ötelemeyi eler."
+  },
   "slug": "penrose-dosemesi",
   "title": "Penrose: Periyotsuz Bir Düzen",
   "field": "Matematik",

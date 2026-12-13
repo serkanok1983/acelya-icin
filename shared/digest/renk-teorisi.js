@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["renk-teorisi"] = {
   minutes: 30,
   tagline: "Siyahla beyazın ortası neden bazen 128, bazen 188? Renk koordinatlarını, ışıkta karışımı ve ideal filtreleri aynı hesapta birbirinden ayır.",
   hook: "Siyahın kodu 0, beyazınki 255. İkisinin ortasını 128 seçmek çok doğal; peki beyazın yarısı kadar ışık istediğinde neden yaklaşık 188 gerekiyor? Bu iki sonuçtan biri hesap hatası olmak zorunda değil: iki farklı şeyi ortalıyorsun.",
+  predict: "Seçtiğin ışıkların ortak aydınlattığı bölgede hangi renk ortaya çıkar?",
+  transfer: {
+    prompt: "Bir tasarım dosyasında saf kırmızının parlaklığı HSV’de yüzde 100, açıklığı HSL’de yüzde 50 görünüyor. Renk bir modelde ötekinden iki kat daha mı parlak?",
+    answer: "Saf kırmızının en yüksek RGB kanalı 1, en düşüğü 0’dır. HSV bu kanalların en büyüğünü, HSL ise en büyükle en küçüğün ortalamasını kullanır. İki sayı aynı rengin farklı özelliklerini tarif eder."
+  },
   bigIdea: "Bir rengi adlandıran koordinatlarla ışığı toplayan nicelikleri ayır: sRGB kodlarını önce lineerleştir, fiziksel modelin işlemini yap, sonra ekrana geri kodla.",
   story: [
     "Bir sayısal resim programında kahverengiyi seçmek istediğini düşün. Üç renk kanalına ayrı ayrı sayı girmek mümkündür; ama insanın aklındaki tarif çoğu zaman bir ton seçip onu açmak veya koyulaştırmaktır. Alvy Ray Smith'in 1978 SIGGRAPH toplantısında yayımlanan <em>Color Gamut Transform Pairs</em> makalesi bu arayüz sorununu geometriye çevirdi: RGB renk küpü ile HSV'nin altıgen konisi arasında dönüşümler verdi.",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hukuka-giris"] = {
   slug: "hukuka-giris",
+  predict: "Başlangıçtan iki hafta sonra hangi tarih aynı sütunda işaretlenecek?",
+  transfer: {
+    prompt: "Hayalî bir müzede “Salona kalem sokulamaz” yazıyor. Ucunda mürekkep bulunmayan bir tablet kalemini bu kurala dâhil eder misin?",
+    answer: "Sözcüğün gündelik kullanımına bakarsan tablet kalemine de kalem deriz. Kuralın amacı eserlerin üzerinde iz bırakılmasını önlemekse aracın yüzeyde iz bırakıp bırakmadığını araştırırsın. Seçtiğin yorum yöntemi kararı etkiler."
+  },
   title: "Hukuka Giriş: Norm, Kaynak, Yorum",
   field: "Toplum ve Ekonomi",
   level: "Lise",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["hukuka-giris"] = {
   tagline:
     "Parka araçla girmek yasaksa ambulans girebilir mi? Hukuk kuralını ayır, kaynağını bul, çatışan iki normdan hangisinin uygulanacağını çöz ve bir kuralı dört yöntemle yorumla.",
   hook:
-    "Bir yönetmelik tek cümle: “Parka araçla girmek yasaktır.” Motosiklet için kimse tereddüt etmez. Ama hasta almaya giden bir ambulans, kaidesine dikilecek çalışmayan bir tank, akülü bir tekerlekli sandalye? Aynı cümle, dört farklı okumayla dört farklı sonuç verebilir. Hukukçunun işi tam da bu sınırda başlar.",
+    "Parkın girişinde “Araçla girmek yasaktır” yazıyor. Bir ambulans içerideki hastaya ulaşmak için kapıda bekliyor. Yalnız tabeladaki sözcüklere bakarak karar verebilir misin?",
   bigIdea:
-    "Hukuk yalnız bir kurallar listesi değildir; hangi kuralın uygulanacağını <strong>kaynaklar</strong> ve <strong>normlar hiyerarşisi</strong>, kuralın olayı kapsayıp kapsamadığını ise gerekçesi açıkça yazılan bir <strong>yorum</strong> belirler.",
+    "Bir dosyayı incelerken önce hangi kuralın nereden geldiğini, sonra olayı nasıl kapsadığını araştır. <strong>Yorum</strong> yaparken her adımını gerekçelendir. Örneğin takvimde iki tarih arasındaki günleri sayabilirsin. Bu aralığın dosyada ne anlama geldiğini hangi kurala dayanarak açıklarsın?",
   story: [
     "Yazılı hukukun en ünlü erken örneği Babil kralı Hammurabi'nin yasalarıdır. Kral yaklaşık MÖ 1792–1750 arasında hüküm sürdü; yasaların metni yaklaşık MÖ 1753'e tarihlenir. Bir taş dikilitaşa çivi yazısıyla kazınan metin, bugünkü numaralandırmayla 282'ye kadar giden “bir kişi şunu yaparsa, sonucu budur” biçiminde hükümler içerir. Dikilitaş 1901'de bugünkü İran'daki Susa'da yeniden bulundu ve bugün Paris'te, Louvre Müzesindedir. Ama yazılı olmak, hukukun nasıl yorumlanacağı sorusunu çözmedi; yalnızca sorunun üzerine konuşulacak bir metin verdi.",
     "Bugünkü kıta Avrupası hukukunun asıl atası Roma'dır. Doğu Roma imparatoru Justinianus'un emriyle 529–534 arasında hazırlanan derleme dört parçadan oluşur: imparator buyruklarını toplayan <em>Codex</em>, Romalı hukukçuların yazılarından seçmeler olan <em>Digesta</em> (Pandekt), öğrenciler için bir ders kitabı olan <em>Institutiones</em> ve 534'ten sonraki yeni yasalar, <em>Novellae</em>. Derlemeye bugünkü adı, <em>Corpus Iuris Civilis</em>, çok sonra verildi; bilinen ilk kullanımı Dionysius Gothofredus'un 1583 baskısıdır. Metin 11. yüzyılın sonunda Kuzey İtalya'da yeniden ele geçti ve Bologna'da önce Pepo, sonra Irnerius tarafından okutulmaya başladı.",

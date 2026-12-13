@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
+  "predict": "Işın alt ortama geçtiğinde normalle yaptığı açı geliş açısına göre nasıl değişir?",
+  "transfer": {
+    "prompt": "Havadan cama tam dik gelen tek renkli bir ışık demetinin yönü değişmiyor. Yine de camın içine giren dalganın boyu kısalabilir mi?",
+    "answer": "Dik gelişte kırılan ışın yüzeye dik kalır. Camın kırılma indisi havanınkinden büyükse ışığın yayılma hızı azalır. Frekans aynı kaldığı için bir dönem içinde katettiği yol, yani dalga boyu kısalır."
+  },
   slug: "optik-yansima-kirilma",
   title: "Sınırdaki Işık: Snell'den Optik Fibere",
   field: "Fizik",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["terazi-kollarini-degistirme"] = {
+  "predict": "Nesnenin yerini değiştirince iki denge kütlesi eşit mi çıkacak?",
+  "transfer": {
+    "prompt": "Bir müze parçasını terazinin bir kefesine koyduğunda 80 gramla, diğerine koyduğunda 125 gramla denge sağlanıyor. Boşken dengedeki terazinin kolları sabitse parçanın kütlesi kaç gramdır?",
+    "answer": "Kefeleri değiştirdiğinde bir tartımda kütleyi büyüten kol oranı, ötekinde aynı oranda küçültür. Bu yüzden iki ölçümün çarpımı gerçek kütlenin karesidir. 80 ile 125’in çarpımının karekökünü alırsan 100 gram bulursun."
+  },
   "slug": "terazi-kollarini-degistirme",
   "title": "Terazide Kefeleri Değiştirmek",
   "field": "Fizik",

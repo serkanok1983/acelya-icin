@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
     "Bir tel ya da bir boru her frekansı çalamaz: dalga kendi yansımasıyla buluşur ve yalnızca uçlara sığan dalga boyları birikir. Gitarın notası, klarnetin pesliği ve tınının rengi bu kuraldan doğar.",
   hook:
     "Gitarın en ince telini çekip bıraktığında kulağın tek bir nota duyar: mi (E4). Oysa tel aynı anda yaklaşık 330, 659 ve 989 Hz'le, daha yukarısıyla da titreşir. Teli tam ortasından çekersen 659 Hz, 1319 Hz ve öteki bütün çift katlar neredeyse tümüyle susar; hangi frekansın çalacağına, hangisinin susacağına ne karar veriyor?",
+  predict: "Uçlar dışında hiç kıpırdamayan kaç nokta ve kaç karın görmeyi beklersin?",
+  transfer: {
+    prompt: "Bir telin tam ortasına hafifçe dokunarak o noktanın titreşmesini önlüyorsun. İki ucu sabit telin ilk üç titreşim biçiminden hangisi sürebilir?",
+    answer: "İkinci harmonikte telin ortası zaten bir düğümdür. Birinci ve üçüncü harmoniklerde ise orta nokta en geniş salınımı yapar. Dokunuşun bu iki titreşimi bastırırken ikinci harmoniğin sürmesine izin verir."
+  },
   bigIdea:
     "Sınırlı bir ortamda dalga kendi yansımasıyla üst üste biner ve yalnızca uçlara tam sığan dalga boyları (iki ucu bağlı telde L = nλ/2) her gidiş-dönüşte aynı fazda buluşup birikir; bu yüzden her tel ve borunun kendine özgü bir <strong>harmonik merdiveni</strong> vardır ve hangi basamağın ne kadar çalacağını uyarma biçimi belirler.",
   story: [

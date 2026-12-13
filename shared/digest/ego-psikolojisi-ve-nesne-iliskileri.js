@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
   "minutes": 35,
   "tagline": "Oyun, ayrılık ve yeniden buluşma aynı araştırma sorusuna mı açılır? Anna Freud, Klein, Winnicott, Bowlby, Erikson ve Kohut’un farklı düzeylerini karşılaştır.",
   "hook": "Bir çocuk yeni bir odaya kumaş bir oyuncakla giriyor. Önce oyuncağı tutuyor, sonra yerdeki blokları alıyor. Gözlemin ne anlama geldiği, hangi soruyu sorduğumuza bağlı.",
+  "predict": "Çocuk yaklaşmasının ardından kaydın sonunda kimin ya da neyin yanında duracak?",
+  "transfer": {
+    "prompt": "Bir öyküde çocuk, annesinden gelen mektubu açmadan çekmeceye koyuyor. “Reddedilmekten korktuğu için kendini koruyor” diyen okur hangi adımı atladı?",
+    "answer": "Çekmeceye kaldırma eylemini görüyoruz, çocuğun bu eyleme yüklediği anlamı henüz bilmiyoruz. Duygusal bir savunma yorumunu sınamak için başka mektuplara nasıl karşılık verdiğine ve anlatıcının hangi düşüncelerini aktardığına bakabiliriz."
+  },
   "bigIdea": "Gözlenebilir ilişki örüntüleri, klinik yorumlar ve yaşam boyu gelişim modelleri kendi kanıt türleriyle okunur.",
   "story": [
     "Anna Freud, 1936 tarihli kitabında egonun savunmalarını sistemleştirdi. Melanie Klein, çocuk oyununu klinik anlatımın bir yolu olarak kullandı ve ilişkilerin zihinsel temsillerine odaklandı. Donald Winnicott’un 1953 tarihli makalesi, bir örtü veya oyuncak gibi geçiş nesnelerini, iç yaşantı ile dış dünya arasındaki deneyimi düşünmek için ele alır.",

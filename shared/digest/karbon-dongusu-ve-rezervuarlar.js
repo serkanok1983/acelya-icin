@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
   slug: "karbon-dongusu-ve-rezervuarlar",
+  predict: "Karbon yapraktan ayrıldıktan sonra atmosfere dönene kadar hangi depolara uğrar?",
+  transfer: {
+    prompt: "Bir ormanda yılda 12 birim karbon depolanıyor ve 12 birim karbon açığa çıkıyor. Yıl sonundaki stok aynıysa ormanda karbon alışverişi durmuş mudur?",
+    answer: "Giren ve çıkan karbon birbirini dengelediği için net değişim sıfırdır. İki akı da yılda 24 birime çıksa stok yine aynı kalır. Tek başına stok ölçümü döngünün hızını göstermez."
+  },
   title: "Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi",
   field: "Yer ve Çevre Bilimleri",
   level: "Lise–Lisans",

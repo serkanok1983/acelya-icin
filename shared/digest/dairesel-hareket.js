@@ -8,6 +8,11 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
   tagline:
     "Sürat hiç değişmese bile çemberdeki cisim ivmelenir. Bu ivmeyi hız farkından ölç, onu hangi gerçek kuvvetin sağladığını bul, sonra aynı hareketi dönen bir diskin üstünden izle.",
   hook: "Uluslararası Uzay İstasyonu sen bu cümleyi okurken Dünya'ya doğru düşüyor; ama hiç yere varmıyor. Saniyede yaklaşık 7.7 km ile öyle hızlı ilerliyor ki düştükçe altındaki yeryüzü de eğrilip kaçıyor. İpin ucunda çevirdiğin anahtarlık da aynı fiziği yaşar: elin dışa doğru çekildiğini hisseder, oysa ip anahtarlığa yalnızca içe doğru kuvvet uygular.",
+  predict: "Cisim duraklatıldığında hız ve ivme okları birbirine hangi açıyla bakar?",
+  transfer: {
+    prompt: "Bir plak üzerinde iki etiket var. Biri merkeze 4, öteki 8 cm uzaklıkta. Plak sabit açısal hızla dönerken dıştaki etiketin merkezcil ivmesi kaç kat büyüktür?",
+    answer: "İki etiket bir turu aynı sürede tamamlar. Dıştaki etiket iki kat uzun yol aldığı için çizgisel hızı da iki katına çıkar. Merkezcil ivmede hızın karesi dört katına, yarıçap iki katına çıktığından sonuç iki kattır."
+  },
   bigIdea:
     "Çember üzerinde dönen bir cismin hızı sürekli yön değiştirdiği için cisim her an merkeze doğru <strong>a = v²/r</strong> ile ivmelenir; bu ivmeyi sağlayan kuvvet ayrı bir kuvvet değil, ip, sürtünme, yolun normal kuvveti ya da kütleçekim gibi gerçek kuvvetlerin merkeze yönelen toplamıdır.",
   story: [

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["termodinamik"] = {
+  "predict": "Aynı hacim artışında taranan dikdörtgenin yüksekliği gazın yaptığı işi nasıl etkiler?",
+  "transfer": {
+    "prompt": "Bir pistondaki gaz bir çevrim boyunca 900 joule ısı alıp çevresine 540 joule ısı veriyor. Gaz ilk hâline döndüğüne göre yaptığı net iş sıfır mı?",
+    "answer": "İlk hâline dönen gazın iç enerjisindeki toplam değişim sıfırdır. Gazın aldığı net ısı ise 900 − 540 = 360 joule eder. Enerji korunduğundan gaz çevrim boyunca çevresi üzerinde 360 joule iş yapmıştır."
+  },
   slug: "termodinamik",
   title: "Termodinamik: Isıyı İşe Çevirmenin Bedeli",
   field: "Fizik",

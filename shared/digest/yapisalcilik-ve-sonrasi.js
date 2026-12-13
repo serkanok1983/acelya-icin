@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
+  "predict": "Yönetmelikte adı geçen üç kişiden kaçı mikrofonu eline alabilecek?",
+  "transfer": {
+    "prompt": "Bir oyun kılavuzunda “acemi” ve “usta” düzeyleri var. Yeni baskıda aralarına “çırak” düzeyi eklendi. Saussure’ün yaklaşımıyla eski iki sözcüğün anlamında neyi yeniden incelersin?",
+    "answer": "Önceden yalnızca birbirinden ayrılan iki düzey, artık yeni bir komşuya göre de tanımlanır. Daha önce acemi sayılan bazı oyuncular şimdi çırak sayılabilir. Bir göstergeyi değerlendirirken sistemde hangi başka göstergelerden ayrıldığına da bakarsın."
+  },
   "slug": "yapisalcilik-ve-sonrasi",
   "title": "Yapısalcılık ve Sonrası",
   "field": "Felsefe ve Mantık",

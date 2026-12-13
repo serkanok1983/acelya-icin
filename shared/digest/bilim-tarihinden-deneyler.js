@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
     "Dünya'nın çevresi, t² yasası, Mars'ın elipsi, Dünya'nın yoğunluğu ve ışığın gecikmesi: beş ünlü ölçümü yeniden kur, ne ölçüldüğünü ve bunu bugün hangi belgelerden bildiğimizi gör.",
   hook:
     "Eratosthenes'in Dünya'nın çevresini yüzde iki içinde bulduğunu okumuşsundur. Peki onun kitabı kayıpsa, kullandığı stadionun kaç metre olduğu bilinmiyorsa, bu yüzde iki nereden geliyor? Ünlü deneylerin çoğunda hikâye ile belge arasında böyle bir boşluk vardır; bu sayfa o boşluğa bakmayı öğretir.",
+  predict: "Küreler yaklaşırken yukarıdan baktığında çubuğun sol ucu hangi yöne kayacak?",
+  transfer: {
+    prompt: "Eski bir gözlem defterinde iki kentin gölge açıları arasındaki fark 9° yazıyor. Kentler aynı meridyen üzerindeyse bu açı Dünya’nın çevresini bulmaya nasıl yardım eder?",
+    answer: "Güneş ışınlarını paralel, Dünya’yı küre kabul edelim ve ölçümler aynı gün yerel öğlede yapılmış olsun. İşaretli açıların 9° farkı bir tam dönüşün kırkta biridir. İki kent arasındaki meridyen yayını 40 ile çarparak çevreyi tahmin edebilirsin."
+  },
   bigIdea:
     "Tarihî bir sonucu anlamak için üç şeyi birlikte sormak gerekir: <strong>ne ölçüldü</strong>, <strong>hangi aletle ve hangi varsayımla</strong>, ve <strong>bunu bugün hangi belgeden biliyoruz</strong>. Bir iddianın gücü, arkasındaki belgenin türünü aşamaz.",
   story: [

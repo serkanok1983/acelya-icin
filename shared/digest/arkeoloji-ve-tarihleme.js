@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["arkeoloji-ve-tarihleme"] = {
     "Bir çukurun dolgusu kestiği tabakadan neden gençtir, bir radyokarbon yaşı neden tek bir yıl değil de birkaç aralık verir? Arkeoloji geçmişin önce sırasını, sonra yaşını bulur; yöntemler birbirini denetler.",
   hook:
     "Bir kazıda 4 numaralı yangın tabakasının altından MS 351'de basılmış bir sikke çıksa, yangın ne zaman olmuştur? 351'de mi, 351'den sonra mı, yoksa hiç de o yıllarda değil mi? Sikke bir tarih değil, bir sınırdır; arkeolojide hemen her tarih böyle bir sınırdan, bir aralıktan ya da bir sıralamadan kurulur.",
+  predict: "Kömür örneğini çevreleyen dolgunun sınırları iki yanda da kesintisiz sürecek mi?",
+  transfer: {
+    prompt: "Bir evin duvarında, daha eski bir yapının yazıtlı taşı kullanılmış. Yazıtta geçen yıl yeni duvarın tarihini verir mi?",
+    answer: "Taş, üzerindeki yazı kazındıktan sonra yeniden kullanılmışsa duvarın yapımı bu işlemden sonra gelir. Yazıttaki yılın neyi tarihlendirdiğini de bilmek gerekir. Taş, ilk kullanımıyla ikinci kullanımı arasında yüzyıllarca beklemiş olabilir."
+  },
   bigIdea:
     "Arkeolojide bir tarih tek bir sayı değil, birbirinden bağımsız yöntemlerin <strong>göreli sırasıyla</strong> (stratigrafi, seriasyon) ve <strong>mutlak aralıklarıyla</strong> (radyokarbon, ağaç halkası, sikke) daraltılmış, varsayımlarıyla birlikte okunması gereken bir olasılık penceresidir.",
   story: [

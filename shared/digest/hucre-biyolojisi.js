@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hucre-biyolojisi"] = {
   slug: "hucre-biyolojisi",
+  predict: "Parçalar tamamen ayrılınca dışarı açılan yeni yüzler toplam alana kaç birimkare ekler?",
+  transfer: {
+    prompt: "Küp biçimindeki bir hücre modeli, eşit büyüklükte sekiz bağımsız küpe ayrılıyor. Toplam hacim aynı kalırken çevreyle temas eden yüzey nasıl değişir?",
+    answer: "Küçük küplerin her birinde kenar yarıya, yüzey alanı dörtte bire iner. Sekiz küp ayrı durduğunda toplam yüzey iki katına çıkar. Böylece aynı hacme daha geniş bir alışveriş yüzeyi düşer."
+  },
   title: "Hücre Biyolojisi: Zar, Organeller ve Boyutun Sınırı",
   field: "Biyoloji",
   level: "Lise",

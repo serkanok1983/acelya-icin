@@ -6,7 +6,12 @@ window.ACELYA_DIGEST["psikopatoloji-ve-psikoterapi-ekolleri"] = {
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir denemenin etkisi neyle karşılaştırıldığına bağlıdır. Ruhsal güçlüklerin açıklama modellerini, psikoterapi ekollerini ve sentetik bir klinik araştırmayı incele.",
-  "hook": "Kurgusal bir araştırmada bir grupta ortalama 9 puan iyileşme var. Karşılaştırma grubunda 2 puan yerine 6 puan iyileşme bulunsaydı çalışmanın sonucu nasıl değişirdi?",
+  "hook": "Kurgusal bir çalışmada bir grubun ortalama puanı dokuz puan iyileşiyor. Karşılaştırma grubunda altı yerine sekiz puanlık bir iyileşme gözlersen gruplar arasındaki farkı nasıl yorumlarsın?",
+  "predict": "Gruplar arasındaki fark ortak standart sapmanın ne kadarı olacak?",
+  "transfer": {
+    "prompt": "Kurgusal bir araştırmada bir grup her hafta bir uzmanla buluşuyor, diğer grup sıra bekliyor. Sonuçlar ilk grup lehine çıkınca yöntemin hangi unsurunun etkili olduğu anlaşılır mı?",
+    "answer": "Görüşme süresi ve birinin düzenli olarak dinlemesi de iki grup arasında değişiyor. Aynı sıklıkta ve aynı sürede görüşme sunan bir karşılaştırma grubu, incelenen yönteme özgü katkıyı ayırt etmeyi kolaylaştırabilir."
+  },
   "bigIdea": "Bir ruhsal güçlük modeli hangi etkenleri ölçtüğünü, bir psikoterapi denemesi ise hangi karşılaştırmaya dayandığını açıkça belirtir.",
   "story": [
     "George Engel’in biyopsikososyal modeli, sağlık ve hastalıkla ilgili biyolojik, psikolojik ve toplumsal süreçleri birlikte incelemeyi önerir. Yatkınlık ve stres modelleri, kişideki ve çevredeki etkenlerin zaman içindeki ilişkisine bakar. Bir açıklamayı sınamak için bu etkenleri nasıl ölçtüğümüzü ve hangi karşılaştırmada değiştiğini belirtmek gerekir.",

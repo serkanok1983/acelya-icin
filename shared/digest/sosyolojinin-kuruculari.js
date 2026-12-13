@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
   "slug": "sosyolojinin-kuruculari",
+  "predict": "Saat kayıtlarının yanında kaç kişinin bir başkasıyla geldiğine ilişkin işaret göreceksin?",
+  "transfer": {
+    "prompt": "Bir apartmanda herkes kapısının önünü süpürüyor. Durkheim ve Weber’in yaklaşımlarını izlesen aynı davranış için apartman sakinlerine hangi farklı soruları sorardın?",
+    "answer": "Durkheim’ın yaklaşımıyla, bir komşu süpürmediğinde çevresinden nasıl bir tepki gördüğünü araştırabilirsin. Weber’in yaklaşımıyla süpüren kişiye bu davranışın kendisi için ne anlam taşıdığını sorarsın. Ortak bir alışkanlığın ardında farklı gerekçeler bulabilirsin."
+  },
   "title": "Sosyolojinin Kurucuları",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

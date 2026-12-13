@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["laspeyres-ve-paasche"] = {
+  "predict": "Pahalılaşan ürünün miktarı değişince hangi sepet daha yüksek fiyat artışı gösterecek?",
+  "transfer": {
+    "prompt": "Bir evin aldığı kahve miktarı yarıya indi, çay miktarı ikiye çıktı. Bu sırada iki ürünün de fiyatı yüzde 20 arttı. Eski ve yeni sepetle hesaplanan fiyat endeksleri ayrılır mı?",
+    "answer": "Hangi sepeti seçersen seç her kalemi yeni fiyatlarla almak eskisine göre 1,2 kat tutar. Bu yüzden taban değeri 100 olan iki endeks de 120 çıkar. Gerçek harcamanın değişimi ise miktarlara da bağlıdır."
+  },
   "slug": "laspeyres-ve-paasche",
   "title": "Fiyat Endekslerinde İki Sepet",
   "field": "Toplum ve Ekonomi",

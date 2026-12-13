@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tetris"] = {
+  "predict": "Parça döndükten sonra alt sırada kaç hücre boş kalır?",
+  "transfer": {
+    "prompt": "Kareli kâğıtta yan yana üç kare çiz, soldakinin altına bir kare daha ekle. Kâğıdı çevirmeden yalnızca döndürüp kaydırarak fazladan kareyi en sağa, yine sıranın altına getirebilir misin?",
+    "answer": "Yarım tur döndürürsen fazladan kare sağa geçer ama bu kez sıranın üstünde kalır. Çeyrek turda üçlü sıra dikey olur. İstediğin biçim parçanın ayna görüntüsüdür ve yalnızca düzlemde döndürmeyle elde edilemez."
+  },
   slug: "tetris",
   title: "Tetris: Dört Karenin Matematiği",
   field: "Oyun",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["tetris"] = {
   hook:
     "Dört kareyi kenarlarından birleştirdiğinde kaç farklı parça yapabilirsin? Döndürülmüş bir L’yi aynı parça sayarsan ve aynadaki görüntüsünü ayrı tutarsan yedi şekil bulursun. Oyunda göreceğin parçalar bu kuralla seçilir. Peki bir parçanın bir süredir gelmemesi sıradaki çekilişi etkiler mi?",
   bigIdea:
-    "Tetris, sonlu bir ızgarada yedi <strong>tetromino</strong>yla oynanan bir geometri ve olasılık problemidir: parçayı döndürmek bir matris çarpımıdır, sıradaki parça bir zar atışıdır ve en iyi yerleşimi bulmak, bilinen bütün algoritmaları zorlayan türden bir sorudur.",
+    "Dört kareyi kenarlarından birleştirerek bir <strong>tetromino</strong> elde edersin. Bu parçayı boşluğa sığdırmak için hangi dönüşün işe yarayacağını geometriyle araştırabilirsin. Bu dersteki modelde her yeni parça bağımsız seçildiği için belirli bir parçayı beklemenin riskini de olasılıkla hesaplayabilirsin.",
   story: [
     "Moskova, 1980'lerin ortası. Sovyet Bilimler Akademisi'ne bağlı Dorodnitsın Hesaplama Merkezi'nde konuşma tanıma ve yapay zekâ üzerine çalışan Aleksey Pajitnov, bir <strong>pentomino</strong> seti satın alır: beşer kareden oluşan on iki tahta parça ve onları kutuya geri sığdırma bulmacası. Parçaları masasında evirip çevirirken bunu bilgisayara taşımayı düşünür. On iki şekil fazla karışıktır; kare sayısını dörde indirir ve elinde yedi parça kalır. Kullandığı makine, bir PDP-11 kopyası olan Elektronika 60'tır ve grafik ekranı yoktur; Pajitnov parçaları köşeli parantez ve boşluk karakterleriyle çizer. İlk sürüm yaklaşık üç haftada çıkar. Adı, Yunanca dört anlamındaki <em>tetra</em> ile en sevdiği spor olan tenisi birleştirerek koyar. Tarih konusunda kaynaklar ayrışır: oyunun doğum günü yaygın olarak 6 Haziran 1984 diye kutlanır, kimi kaynaklar ise ilk sürümü 1985'e yerleştirir.",
     "Oyun enstitüde elden ele dolaşır. Pajitnov, meslektaşı Dmitri Pavlovski ve o sırada 16 yaşında olan Vadim Gerasimov'la birlikte onu IBM PC'ye taşır; iş yaklaşık iki ay sürer, Gerasimov renkleri, Pavlovski skor tablosunu ekler. Disketten diskete kopyalanan oyun önce Moskova'ya, sonra Doğu Avrupa'ya yayılır. Asıl karmaşa bundan sonra başlar: Sovyetler Birliği'nde bir araştırmacının iş yerinde yazdığı program devlete aittir ve Batılı şirketler, kimde olduğu belli olmayan hakları birbirine satmaya koyulur. 1989'da Henk Rogers Moskova'ya gidip el konsolu haklarını Nintendo için alır; Tetris aynı yıl Game Boy'un kutusundan çıkan oyun olur ve yalnızca o sürüm 35 milyon adet satar. Pajitnov ise kendi oyunundan gelir elde etmek için 1996'yı bekler: o yıl Rogers'la anlaşır ve oyunun lisanslarını bugün de yöneten The Tetris Company kurulur.",

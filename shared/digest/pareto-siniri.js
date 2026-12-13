@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pareto-siniri"] = {
+  "predict": "Seçtiğin sürede M’yi eleyebilir misin, hangi tasarım iki ölçütte de üstün gelir?",
+  "transfer": {
+    "prompt": "Üç kulaklıktan A 200 gram ve 20 saat dayanıyor, B 180 gram ve 20 saat, C 210 gram ve 30 saat. Yalnızca hafiflik ve pil ömrü önemliyse hangilerini listende tutarsın?",
+    "answer": "B, A kadar uzun çalışıyor ve daha hafif. Bu yüzden A’yı eleyebilirsin. B ile C arasında ise daha uzun pil ömrü için fazladan 30 gram taşımaya razı olup olmadığına sen karar verirsin."
+  },
   "slug": "pareto-siniri",
   "title": "İki Ölçütlü Tasarımda Pareto Sınırı",
   "field": "Mühendislik",

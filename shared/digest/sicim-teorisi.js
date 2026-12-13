@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sicim-teorisi"] = {
   slug: "sicim-teorisi",
+  predict: "Tüp inceldiğinde dolanan yolun hangi özelliğini uzaktan ayırt etmek zorlaşır?",
+  transfer: {
+    prompt: "Bir modelde uzayın bir yönü küçük bir çember gibi kendi üzerine kapanıyor. Çemberin yarıçapını yarıya indirirsen bir kez sarılmış sicimin sarılma enerjisiyle bir birimlik dolaşma momentumu nasıl değişir?",
+    answer: "Sicimin gerilimi sabitse sarılma enerjisi çemberin çevresiyle birlikte yarıya iner. Dolaşma momentumu ise yarıçapla ters orantılıdır ve iki katına çıkar. Aynı küçülme bu iki durumu zıt yönde etkiler."
+  },
   title: "Sicim Teorisi: Hesaplanabilen Kısım",
   field: "Fizik",
   level: "Lise–Lisans",

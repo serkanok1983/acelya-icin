@@ -16,7 +16,7 @@
       ],
       [
         "Birleşimi çöz",
-        "Aksanlı e, harfle onu izleyen birleştirici aksandan oluşur. Bilgisayar başındaki kadın emojisini görünmez bir birleştirici bir araya getirir.",
+        "Aksanlı e, harfle onu izleyen birleştirici aksandan oluşur. Kadın ile bilgisayar simgelerini ZWJ adlı görünmez bir karakter bağlar.",
       ],
       [
         "Birimleri say",
@@ -35,8 +35,9 @@
           k = part(t, 0.05, 0.55),
           x = L(400, dest, k);
         g.line(400, 95, x, 151, C.grid, 2);
-        tile(g, x - 64, 151, 128, 58, t < 0.08 ? "" : v);
-        if (t > 0.24) ink(g, x, 239, "U+" + codes[i], 21, cols[i]);
+        const w = 128 * k;
+        tile(g, x - w / 2, 151, w, 58, w > 72 ? v : "");
+        if (k > 0.67) ink(g, x, 239, "U+" + codes[i], 21, cols[i]);
         for (let j = 0; j < units[i]; j++) {
           const xx = x + (j - (units[i] - 1) / 2) * 67;
           const a = part(t, 0.46, 0.9);
@@ -512,7 +513,7 @@
       ],
       [
         "Sonraki satıra geç",
-        "Noktalı kutular dolgu baytlarıdır. İkinci satır dolgu bittikten sonra başlar. Piksel genişliğini değiştirerek farkı say.",
+        "Noktalı kutular dolgu baytlarını gösterir. İkinci satır nerede başlıyor? Satıra bir piksel eklediğinde dolgu için kalan yerleri yeniden say.",
       ],
     ],
     (g, t) => {
@@ -526,13 +527,13 @@
         for (let i = 0; i < stride; i++) {
           const xx = 53 + i * 57;
           if (i % 4 === 0) dash(g, xx - 5, y - 11, xx - 5, y + 56);
-          const x = L(57 + Math.floor(i / 3) * 169, xx, k),
+          const x = L(53 + Math.floor(i / 3) * 171 + (i % 3) * 35, xx, k),
             fill = [C.red, C.ice, C.sky][i % 3];
           tile(
             g,
             x,
             y + (i % 3) * 12 * (1 - k),
-            53,
+            L(31, 53, k),
             43,
             i < raw ? ["R", "G", "B"][i % 3] : "·",
             i < raw ? fill : C.tile,

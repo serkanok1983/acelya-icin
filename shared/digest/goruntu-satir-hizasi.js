@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["goruntu-satir-hizasi"] = {
   "slug": "goruntu-satir-hizasi",
+  "predict": "İkinci satıra geçmeden önce ilk satıra kaç dolgu baytı eklemek gerekecek?",
+  "transfer": {
+    "prompt": "Üç kanallı bir görüntüde her kanal bir bayt tutuyor. Satırlar dört baytın katına tamamlanıyorsa genişliği üç pikselden dörde çıkarmak satır başına kaç ek bayt gerektirir?",
+    "answer": "Üç piksel dokuz bayt tutar ve satır üç dolgu baytıyla on ikiye tamamlanır. Dört piksel de tam on iki bayt tutar. Yeni piksel dolgunun yerini aldığı için ek alan gerekmez."
+  },
   "title": "Bir Piksel Satırında Hizalama ve Dolgu",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",

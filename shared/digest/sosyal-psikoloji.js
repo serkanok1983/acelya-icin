@@ -1,16 +1,21 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sosyal-psikoloji"] = {
   "slug": "sosyal-psikoloji",
+  "predict": "Seçtiğin gruplamada hangi ekibin başarı oranının daha yüksek çıkmasını bekliyorsun?",
+  "transfer": {
+    "prompt": "Bir gruba iki resimden hangisini beğendiğini soruyorsun. Önce herkes cevabını yüksek sesle veriyor, sonra gizli oy kullanıyor. Çoğunluğa katılanların sayısı azalırsa hangi açıklama güçlenir?",
+    "answer": "Açık oylamada bazı kişiler gruptan ayrışmak istememiş olabilir. Gizlilik bu baskıyı azalttığı için normatif etki yorumu güçlenir. İkinci oylamanın sırf ikinci olmasından kaynaklanan farkı incelemek için başka bir grupta sırayı değiştir."
+  },
   "title": "Grup, Durum ve Davranış",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 22,
   "tagline": "Yanıtın görünürlüğünü ve yardım fırsatının güçlüğünü değiştirin. Kurgusal iki çalışmayı karşılaştırın.",
-  "hook": "Kalabalıktaki birinin verdiği yanıtı tek başına olsa da vereceğini nasıl bilebilirsiniz? İçinde bulunduğu durum, gözlediğiniz davranışın bir parçası olabilir.",
-  "bigIdea": "Davranışı yorumlamadan önce ölçülen durumu ve grupların hangi koşullarda karşılaştırıldığını inceleyin.",
+  "hook": "Yüz görevden yetmiş altısını tamamlayan bir ekiple kırk üçünü tamamlayan bir ekip düşün. Kolay ve zor görevleri ayrı ayrı inceleyince aynı ekibi mi daha başarılı bulursun?",
+  "bigIdea": "Bir grubun davranışını yorumlarken üyelerinin hangi koşullarla karşılaştığını araştır. Bir ekip daha çok kolay görev üstlenmiş olabilir. Benzer biçimde, bir kişinin yanıtını değerlendirirken de o yanıtı tek başına mı yoksa başkalarının önünde mi verdiğini bilmek önemlidir.",
   "story": [
     "Sosyal psikoloji çevredeki insanların, normların ve rollerin düşünce veya davranışla ilişkisini araştırır. Herkes aynı sırada duruyorsa kişi bunun işe yaradığını düşünebilir, gruba aykırı görünmek istemeyebilir ya da ikisini birden yaşayabilir.",
-    "Çizgi karşılaştırmalarıyla bilinen Asch çalışmalarında araştırmacı katılımcının çevresindeki yanıtları düzenlemiştir. Bu sayfadaki oranlar o çalışmalara ait değildir. Burada şartlar arasındaki basit farkı nasıl okuyacağınızı yapay örneklerle denersiniz."
+    "Asch’ın çizgi karşılaştırma deneylerinde katılımcı, kendi yanıtını vermeden önce gruptakilerin önceden belirlenmiş yanıtlarını duyuyordu. Buradaki iki çalışmada kurgusal veriler kullanıyoruz. İlkinde yanıtın kimler tarafından duyulduğunu, ikincisinde görevin güçlüğünü izle."
   ],
   "core": [
     {
@@ -23,7 +28,7 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
     },
     {
       "heading": "Bağlama göre oran",
-      "body": "Oranları toplarken kolay ve zor fırsatlar aynı paya sahip olmayabilir. Her tabakada aynı yön görüldüğü halde toplam ters yönde çıkabilir. Bölme, ilgili koşulları görünür kılar ama kendiliğinden nedensellik sağlamaz."
+      "body": "A ekibinin her beş görevinden dördü kolay, B ekibinde bu oran beşte bir. İki görev türünü ayrı ayrı incelediğinde gördüğün sıralama, hepsini birlikte saydığında tersine dönebilir. Bu yüzden bir oranı yorumlarken paydada hangi görevlerin ağırlıkta olduğuna bak."
     }
   ],
   "lab": {

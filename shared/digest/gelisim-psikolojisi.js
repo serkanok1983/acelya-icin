@@ -1,12 +1,17 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
   "slug": "gelisim-psikolojisi",
+  "predict": "Yirmi puanlık farkın kaç puanı seçtiğin varsayım altında yaşa bağlanacak?",
+  "transfer": {
+    "prompt": "Bir araştırmada aynı çocuklar üç yıl boyunca aynı bulmacayı her bahar daha hızlı çözüyor. Hızlanmanın yaşla gelen gelişimden kaynaklandığını nasıl sınarsın?",
+    "answer": "Her bahar bulmacayı ilk kez gören, aynı yaştaki bir grupla da ölçüm yaparım. Tekrar çözenlerin ek üstünlüğü alıştırma etkisine işaret edebilir. Grupların önceki deneyimleri farklıysa sonuçları yorumlarken bu farkı da hesaba katarım."
+  },
   "title": "Yaş ve Kuşak Nasıl Ayrılır?",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 21,
   "tagline": "Kesitsel ve boylamsal veriye geçiş yapın. Yapay bir ölçümde yaş, kuşak ve ölçüm koşulunun katkısını ayırın.",
-  "hook": "Kırk yaşındakiler bir görevde yirmi yaşındakilerden düşük puan aldı. Aynı insanların yirmi yıl önceki puanını bilmeden ne kadarını yaşa bağlayabilirsiniz?",
+  "hook": "Bir görevde kırk yaşındakiler yirmi yaşındakilerden daha düşük puan aldı. Aynı kişilerin yirmi yıl önceki puanlarını bilmeden bu farkın ne kadarını yaşa bağlayabilirsin?",
   "bigIdea": "Yaş grupları arasındaki fark, aynı kişinin zaman içinde ne kadar değiştiğini tek başına göstermez.",
   "story": [
     "Gelişim psikolojisi doğum öncesinden ileri yaşa kadar bedendeki, düşünmedeki ve ilişkilerdeki değişimi inceler. Bir çocuğun yeni bir kuralı öğrenmesi, bir yetişkinin yaşam geçişine uyumu, ileri yaşta bildik bir işi başka yöntemle yapması farklı gelişim örüntüleridir.",

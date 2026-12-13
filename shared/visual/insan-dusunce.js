@@ -270,13 +270,13 @@
   add(
     "alman-idealizmi",
     "Karşılıklı söz hakkı",
-    "Bir kulüp yeni üyeyi tanıyor. Yeni üye karara karşı söz alabiliyor mu?",
+    "Kulüpte sarı pulu elinde tutan kişi konuşabiliyor. Yeni üye, kurulun kararına karşı söz alabilecek mi?",
     [
       ["Kabul", "Üye topluluğa alınır. Bir adın kayda geçirilmesi ilk gözlenebilir adımdır."],
-      ["İtiraz", "Söz nesnesi yalnız yöneticiye giderse yeni üyenin karşılık verme imkânı sınırlı kalır."],
+      ["İtiraz", "Sarı pul yalnız yöneticiye giderse yeni üyenin karşılık verme imkânı sınırlı kalır."],
       [
         "Karşılıklılık",
-        "Söz nesnesinin iki yönde el değiştirmesi, tanınmanın nasıl bir ilişki gerektirdiğini tartışmaya açar.",
+        "Sarı pulun iki yönde el değiştirmesi, tanınmanın nasıl bir ilişki gerektirdiğini tartışmaya açar.",
       ],
     ],
     (g, t) => {
@@ -286,12 +286,12 @@
       g.circle(x, 185, 13, brass);
       label(g, 220, 284, "Kurul");
       label(g, 582, 284, "Yeni üye");
-      cap(g, "Söz nesnesini hangi üye tutabiliyor?");
+      cap(g, "Sarı pul kimin eline geçiyor?");
     },
     ["Yalnız kurul", "İki yönlü söz"],
     [
-      "Söz nesnesi kurulun yakınında kalıyor. Yeni üyenin yanına kadar ulaşmıyor.",
-      "Söz nesnesi kuruldan yeni üyeye kadar gidiyor ve geri dönüyor. Çizimde iki taraf da söz alabiliyor.",
+      "Sarı pul kurulun yakınında kalıyor. Yeni üyenin yanına kadar ulaşmıyor.",
+      "Sarı pul kuruldan yeni üyeye kadar gidiyor ve geri dönüyor. Çizimde iki taraf da söz alabiliyor.",
     ],
   );
   add(
@@ -468,50 +468,35 @@
   );
   add(
     "etik-ve-ahlak-felsefesi",
-    "Toplamdaki kazancı kim taşıyor?",
-    "İki grubun hesabını bir terazide yan yana oku.",
+    "Terazinin iki kefesinde kimler var?",
+    "Aynı karardan elli kişi kazançlı, otuz kişi zararlı çıkıyor. Bir kişinin kaybını değiştirince terazi nereye eğilecek?",
     [
-      ["Birinci grup", "50 kişinin her biri 5 birim kazanıyor. Toplam artış 250 birimdir."],
-      ["İkinci grup", "30 kişinin her biri 4 birim kaybediyor. Toplam azalış 120 birimdir."],
-      ["Ölçüt", "Net değişim +130’dur. Toplama işlemi kaybın kimde toplandığını tek başına göstermez."],
+      ["Kazanç", "Elli kişi beşer birim kazanıyor. Bu, toplam 250 birim eder. Bir pul on birimi gösterdiği için sol kefeye kaç pul koyarsın?"],
+      ["Kayıp", "Otuz kişinin her biri dört birim kaybediyor. Toplam kayıp 120 birim. Sağ kefede biriken on iki pulu soldakilerle karşılaştır."],
+      ["Karar", "250 birimden 120 birim çıkınca geriye 130 birim kalıyor. Kayıp yaşayan otuz kişiden biri olsaydın kararını yalnız bu toplama göre verir miydin?"],
     ],
     (g, t) => {
-      beam(g, 400, 141);
-      const left = 141 + (g.choice ? -7 : 17) * t,
-        right = 141 - (g.choice ? -7 : 17) * t;
-      g.line(225, left, 575, right, brass, 5);
-      for (const [x, y] of [
-        [225, left],
-        [575, right],
+      const loss = g.choice ? 27 : 12;
+      const gainTokens = Math.round(25 * g.phase(t, 0, 0.34));
+      const lossTokens = Math.round(loss * g.phase(t, 0.34, 0.73));
+      const delta = gainTokens - lossTokens;
+      const tilt = 30 * Math.tanh(delta / 11);
+      g.path([[400, 141], [370, 243], [430, 243]], null, 0, stone, true);
+      g.line(342, 246, 458, 246, brass, 7);
+      g.line(225, 141 + tilt, 575, 141 - tilt, brass, 6);
+      g.circle(400, 141, 10, black, brass, 4);
+      for (const [x, y, count, color, sign] of [
+        [225, 141 + tilt, gainTokens, g.colors.teal, "+"],
+        [575, 141 - tilt, lossTokens, clay, "−"],
       ]) {
-        g.path(
-          [
-            [x - 90, y + 77],
-            [x, y],
-            [x + 90, y + 77],
-          ],
-          stone,
-          1.6,
-        );
-        g.path(
-          [
-            [x - 93, y + 77],
-            [x - 74, y + 85],
-            [x + 74, y + 85],
-            [x + 93, y + 77],
-          ],
-          null,
-          0,
-          brass,
-          true,
-        );
+        g.path([[x - 94, y + 77], [x, y], [x + 94, y + 77]], stone, 2);
+        g.path([[x - 96, y + 77], [x - 74, y + 87], [x + 74, y + 87], [x + 96, y + 77]], null, 0, brass, true);
+        tags(g, x - 76, y + 68, count, color);
+        g.text(x, 289, sign + 10 * count, 25, color, "center");
       }
-      tags(g, 150, left + 69, Math.round(25 * t), g.colors.teal);
-      tags(g, 500, right + 69, Math.round((g.choice ? 27 : 12) * t), clay);
-      label(g, 221, 281, "+250");
-      label(g, 571, 281, g.choice ? "−270" : "−120");
-      if (g.choice) cap(g, "Her pul 10 birim  •  net −20");
-      else cap(g, "Her pul 10 birim  •  net +130");
+      label(g, 225, 95, "50 × 5");
+      label(g, 575, 95, g.choice ? "30 × 9" : "30 × 4");
+      cap(g, t < 0.73 ? "Her pul 10 birim" : "Toplam değişim   " + (delta > 0 ? "+" : "−") + Math.abs(delta * 10));
     },
   );
   scenes["etik-ve-ahlak-felsefesi"].choices = {
@@ -524,9 +509,9 @@
     captions: [
       null,
       [
-        "Kazanç tarafı iki koşulda da 250 birimdir.",
-        "Diğer kefeye 30 × 9 = 270 birim kayıp yüklenir.",
-        "Yeni dağılımda 250 − 270 = −20 olur. Aynı sayıda kişi kazanıp kaybetse bile toplamın işareti değişebilir.",
+        "Elli kişi yine beşer birim kazanıyor. Sol kefeye 250 birimlik kazancı temsil eden yirmi beş pul yerleşiyor.",
+        "Bu kez otuz kişinin her biri dokuz birim kaybediyor. Sağ kefeye toplam 270 birimlik kaybı temsil eden yirmi yedi pul geliyor.",
+        "Kayıp kazancı iki pul, yani yirmi birim aşıyor. Kazananların sayısı değişmediği hâlde karar hakkındaki görüşün değişti mi?",
       ],
     ],
   };
@@ -834,40 +819,43 @@
   };
   add(
     "on-dokuzuncu-yuzyil-felsefesi",
-    "Sergi kapısında itiraz",
-    "Kulüp üyelerinin hoşnutsuzluğu ile bir başkasına verilen zarar hakkında hangi izler var?",
+    "Tabloyu kaldırmak için hangi gerekçe yeterli?",
+    "Sergiyi gezen birinin kapıya doğru yürüyüşünü izle. Bir tabloyu beğenmemek, onu sergiden kaldırmak için yeterli bir gerekçe mi?",
     [
-      ["Sergi", "Bir üye eserini açık sergi salonunda gösterir."],
-      ["Tepki", "Birkaç üye eseri sevmediğini bildirir. Bu kayıt beğeni hakkında bilgi verir."],
-      [
-        "Ölçüt",
-        "Mill’in zarar ilkesiyle tartışırken engelleme talebini gerekçelendiren somut zararın ayrıca gösterilmesi gerekir.",
-      ],
+      ["İtiraz", "İki ziyaretçi sergi sorumlusuna tabloyu beğenmediklerini söylüyor. Bir başkası da çıkışa doğru yürüyor."],
+      ["Geçiş", "Ziyaretçi tablonun önünden geçip kapıya varıyor. Resmi sevmeyenlerin sözü, onun yolunun kesildiğini göstermiyor."],
+      ["Zarar ilkesi", "Mill’in zarar ilkesini bu duruma uygula. Tabloyu kaldırmak isteyenler başkalarının hangi özgürlüğünün kısıtlandığını gösterebilir mi?"],
     ],
     (g, t) => {
-      if (g.choice) {
-        door(g, 400, 253, 234);
-        label(g, 400, 106, "Çıkış");
+      const blocked = g.choice === 1;
+      const mount = g.phase(t, 0, 0.32);
+      const walk = g.phase(t, 0.21, 0.91);
+      const x = 106 + walk * (blocked ? 390 : 563);
+      const frame = 285 + (blocked ? 328 : 0) * mount;
+      const base = 216 + (blocked ? 83 : 0) * mount;
+      g.rect(559, 117, 108, 185, "#8ac8c9", ivory, 5);
+      g.circle(637, 154, 13, "#fff4bd");
+      g.path([[560, 245], [580, 179], [628, 232], [665, 201], [665, 302], [560, 302]], null, 0, "#478b81", true);
+      label(g, 613, 100, "Çıkış");
+      for (const px of [98, 146]) person(g, px, 168, stone, 0.85);
+      g.rect(frame - 82, base - 111, 164, 111, "#a36959", brass, 6);
+      g.circle(frame + 41, base - 80, 15, ivory);
+      g.path([[frame - 76, base - 6], [frame - 41, base - 83], [frame, base - 35],
+        [frame + 21, base - 60], [frame + 76, base - 6]], null, 0, "#456b71", true);
+      g.line(frame - 70, base - 5, frame + 70, base - 5, ivory, 2);
+      const stride = Math.sin(walk * 12 * Math.PI);
+      const y = 266 - Math.abs(stride) * 4;
+      for (const sign of [-1, 1]) {
+        const offset = sign * 16 * stride;
+        g.line(x, y - 1, x + offset, 298, sign === 1 ? stone : "#54787f", 10);
+        g.line(x + offset, 298, x + offset + 7, 298, ivory, 5);
       }
-      g.rect(310, 98, 180, 126, "#9e765b", brass, 5);
-      g.path(
-        [
-          [320, 207],
-          [361, 139],
-          [393, 177],
-          [430, 127],
-          [481, 208],
-        ],
-        null,
-        0,
-        stone,
-        true,
-      );
-      g.circle(450, 126, 13, ivory);
-      for (let i = 0; i < 5; i++) person(g, 190 + i * 101, 291 - (i % 2) * 4, i % 2 ? clay : stone, 1);
-      g.line(137, 245, 137 + (g.choice ? 182 : 520) * t, 245, brass, 2);
-      if (g.choice) cap(g, "Ortak geçitte yerleştirme");
-      else cap(g, "Seyircinin beğenisi  •  başkasına zarar iddiası");
+      g.line(x, y - 23, x, y, g.colors.teal, 24);
+      g.circle(x, y - 51, 13, ivory);
+      g.circle(x + 6, y - 52, 2, black);
+      g.line(x, y - 26, x - 16 * stride, y - 3, "#439e99", 8);
+      for (let k = 118; k < x - 20; k += 31) g.line(k, 291, k + 9, 291, brass, 3);
+      cap(g, blocked ? "İtiraz  •  Çıkışa erişim" : "İtiraz  •  Eserin beğenilmemesi");
     },
   );
   scenes["on-dokuzuncu-yuzyil-felsefesi"].choices = {
@@ -880,9 +868,9 @@
     captions: [
       null,
       [
-        "Tablo ortak geçidin önüne konulmuş olsun.",
-        "Seyircilerin yönelmesi gereken çıkış yolu resim tarafından kapatılmış.",
-        "Geçişin engellenmesi beğeni dışında gözlenebilir ayrı bir itiraz gerekçesidir.",
+        "Aynı tabloyu bu kez serginin çıkışına taşıyalım. Ziyaretçi yine kapıya doğru yürümeye başlıyor.",
+        "Ziyaretçi çerçevenin önünde duruyor. Geçişi kapatan yerleşim, tabloyu seven birinin de çıkmasına engel olur.",
+        "Mill’in zarar ilkesi açısından itirazın dayanağı değişti. Ziyaretçinin yolunu açmak için tabloyu kaldırmak mı gerekir, başka bir duvara taşımak yeter mi?",
       ],
     ],
   };
@@ -928,7 +916,7 @@
     label: "İki olay arasındaki uzaklık",
     options: ["Pamuk yaklaşıyor", "Arada mesafe kalıyor"],
     results: [
-      "Temaslı düşünce örneğinde pamuğun kararması kayda girer.",
+      "Pamuk aleve yaklaştığında yüzeyinin karardığını görüyoruz.",
       "İkinci kayıtta kararma gözlenmedi. Karşılaştırma, gözlenen olay sırası ile zorunluluk savının ayrı olduğunu gösterir.",
     ],
     captions: [
@@ -1206,8 +1194,8 @@
   };
   add(
     "karsilastirmali-dinler-tarihi",
-    "Ay ayı mevsim çizgisinde kayar",
-    "On iki ortalama ay ayını bir güneş yılı ile aynı halkada karşılaştır.",
+    "İki takvimin yılları",
+    "Ay’ın aynı evreye on iki kez dönmesiyle geçen süreyi bir güneş yılıyla karşılaştır.",
     [
       ["Aylar", "Bir sinodik ay yaklaşık 29,53 gündür. On iki ay yaklaşık 354,37 gün eder."],
       ["Güneş yılı", "Güneş yılı yaklaşık 365,24 gün sürer. İki uzunluk arasında yaklaşık 10,88 gün vardır."],
@@ -1233,14 +1221,14 @@
       if (g.choice) label(g, 625, 179, "3 yıllık kayma");
       g.circle(402, 180, 23, ivory);
       if (g.choice) cap(g, "Üç yılda biriken fark tek çemberde");
-      else cap(g, "Güneş yılı 365,24 gün  •  on iki ay ayı 354,37 gün");
+      else cap(g, "Güneş yılı 365,24 gün  •  Ay yılı 354,37 gün");
     },
   );
   scenes["karsilastirmali-dinler-tarihi"].choices = {
     label: "Karşılaştırma dönemi",
     options: ["Bir yıl", "Üç yıl"],
     results: [
-      "On iki ay ayı bir güneş yılından yaklaşık 10,88 gün kısa sürer.",
+      "Ay takvimindeki on iki ay, bir güneş yılından yaklaşık 10,88 gün kısa sürer.",
       "Üç ay yılı sonunda birikmiş fark yaklaşık 32,63 gündür. Uygulamadaki ay başlangıçları ayrı kayda bağlıdır.",
     ],
     captions: [

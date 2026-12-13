@@ -1,12 +1,17 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["envanter-ve-hane-kaydi"] = {
   "slug": "envanter-ve-hane-kaydi",
+  "predict": "Kapı numaralarına bakarak hangi eşya kaydını hangi haneyle güvenle birleştirebilirsin?",
+  "transfer": {
+    "prompt": "Bir konağın eşya dökümünde on iki kahve fincanı var. Konakta on iki yetişkin yaşadığı sonucuna varmadan önce hangi belgeyi ararsın?",
+    "answer": "Aynı döneme ait, kişileri tek tek belirten bir hane kaydı arardım. Fincanlar misafirler için ayrılmış veya takım hâlinde alınmış olabilir. Eşya dökümü burada konuk ağırlama alışkanlığına ilişkin bir ipucu verir."
+  },
   "title": "Envanter ile Hane Kaydını Ayırmak",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir sokağın geçmiş nüfusunu bulmak istiyorsun. Bir defterde her ev için bir tencere yazması, evlerde yalnızca birer kişinin yaşadığını gösterir mi?",
-  "hook": "Bir defterde her ev için bir tencere yazması, evlerde yalnızca birer kişinin yaşadığını gösterir mi?",
+  "hook": "Bir eşya defterinde 3 numaralı kapıya bir, 4 numaralı kapıya iki bakır tencere yazılmış. Bu iki evde toplam kaç kişi yaşadığını öğrenmek istiyorsun. Eşya defteriyle hane kaydını yan yana koyunca önce hangi bilginin değişmediğini doğrulamalısın?",
   "bigIdea": "Envanter nesneleri belirli bir amaçla seçer. Eldeki tencere sayısı ile hane büyüklüğü arasında zorunlu bir oran kurulamaz. Kişi sütununa göre bu iki hanede yedi kişi kayıtlıdır. Kapsam iki kapıyla sınırlıdır.",
   "story": [
     "Bir sokağın geçmiş nüfusunu bulmak istiyorsun. Elinde ev eşyalarını sayan bir listeyle hanelerdeki kişileri kaydeden başka bir liste var. Satır sayıları aynı görünebilir. Sonucu hesaplamadan önce kâtibin her satırda neyi bir birim olarak saydığını çözmen gerekir.",

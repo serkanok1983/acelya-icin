@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["dis-ticaret-hadleri"] = {
   "minutes": 25,
   "tagline": "İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?",
   "hook": "İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?",
+  "predict": "Aynı ihracat geliriyle baz döneme göre ne kadar ithalat yapılabilecek?",
+  "transfer": {
+    "prompt": "Bir ülkenin ihracat fiyat endeksi 100’den 110’a, ithalat fiyat endeksi 100’den 125’e çıkıyor. İhraç ürünleri pahalandığı hâlde ticaret haddi neden düşebilir?",
+    "answer": "İthal edilen ürünler daha hızlı pahalanmıştır. Yeni ticaret haddi 100 × 110/125 = 88 olur. Başlangıca göre aynı miktardaki ihracatın satın alabildiği ithalat miktarı, sabit sepet varsayımıyla yüzde 12 azalır."
+  },
   "bigIdea": "Net değişim ticaret haddi ihracat fiyat endeksinin ithalat fiyat endeksine oranının yüz katıdır. Miktarlar ve döviz kurları hakkında ek varsayımlar yapmadan yalnız fiyatların göreli hareketi yorumlanır.",
   "story": [
     "İki mal sepeti için baz dönemde fiyat endeksleri 100 olsun. Yeni dönemde ithalat sepeti 120’ye çıkmış durumda. İhracat sepetinin fiyat endeksini değiştirip aynı ihracat miktarının baz döneme göre ne kadar ithalat satın alabildiğini izle.",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
   "slug": "sistemik-psikoloji-ve-aile-yaklasimlari",
+  "predict": "İkinci zarf hangi yönde ilerleyecek ve bu yön sana ne söyleyecek?",
+  "transfer": {
+    "prompt": "İki kardeş oda paylaşımında anlaşamadıklarında konuşmayı kesip isteklerini kuzenleriyle iletiyor. Kuzenin araya girmesi kısa vadede gerilimi azaltırken aynı anlaşmazlığı nasıl sürdürebilir?",
+    "answer": "Kuzen mesaj taşıdıkça kardeşlerin doğrudan konuşmaya duyduğu ihtiyaç azalabilir. Bu üçlü ilişki düzenini sınamak için kuzenin olmadığı günlerde anlaşmazlıkların nasıl ilerlediğine bak. Kardeşlerin farklı bir çözüm bulup bulmadığını gözle."
+  },
   "title": "Sistemik Psikoloji ve Aile Yaklaşımları",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",

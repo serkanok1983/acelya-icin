@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sus-isareti-ve-fraz"] = {
   "slug": "sus-isareti-ve-fraz",
+  "predict": "Mi notasına gelmeden önce klavye bir vuruş boyunca karanlık kalacak mı?",
+  "transfer": {
+    "prompt": "Dört eşit vuruşa do, re, mi ve bir vuruşluk sus yerleştiriyorsun. Susu sona koymak yerine başa aldığında diziyi art arda tekrarlarsan iki mi arasında geçen süre değişir mi?",
+    "answer": "İki durumda da mi sesi dört vuruşta bir gelir. Susun yerini değiştirince mi’nin ölçü içindeki yeri değişir. Ölçü başını elinle vurarak aynı ses dizisinin vurguyla ilişkisini duyabilirsin."
+  },
   "title": "Susun yeri ve müzik cümlesi",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Dört eşit zaman gözünden oluşan kısa bir çağrı besteleniyor. Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
   "hook": "Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
-  "bigIdea": "Dizinin sonuna konan sus, üç sesi tek küme olarak duyup ardından beklemeye elverişli bir zaman düzeni sunar. İkinci icrada sessiz göz re ile mi arasına girer. Mi dördüncü gözün başına ötelenir.",
+  "bigIdea": "Do, re ve mi seslerini aynı sırayla çalarken bir vuruşluk sessizliğin yerini değiştir. Sondaki sus üç sesi bir arada duymana yardım eder. Mi sesinden önce beklersen son ses ayrı bir cümlenin başlangıcı gibi duyulabilir.",
   "story": [
     "Dört eşit zaman gözünden oluşan kısa bir çağrı besteleniyor. Ses sırası do, re, mi olarak korunacak ve gözlerden biri sessiz kalacak. İlk çağrıda sus sonda, diğerinde son sesten hemen önce. Gözleri eşit vurarak boşluğu da sayımın içine al.",
     "“Dört göz sırayla do, re, mi, sus. Her göz 0,4 saniye.” “Dört göz sırayla do, re, sus, mi. Her göz yine 0,4 saniye.” Aynı dört göz içinde bekleyişin yerini değiştirmek son mi’yi önceki iki sesten ayırabilir. Üç perdenin sırası korunmuştur. Bir susun yazılmış olması bütün yorumcuların aynı yerde cümle sınırı duyacağını belirlemez. Eşlik, artikülasyon, tempo ve sonraki cümlenin gelişi bu duyumu değiştirebilir."

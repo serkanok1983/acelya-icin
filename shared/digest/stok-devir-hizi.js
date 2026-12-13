@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["stok-devir-hizi"] = {
   "slug": "stok-devir-hizi",
+  "predict": "Dükkânın bir yıllık satış maliyeti ortalama stok değerinin kaç katı olacak?",
+  "transfer": {
+    "prompt": "Bir kırtasiye yıl boyunca maliyeti toplam 60 bin lira olan ürünleri 90 bin liraya satıyor. Ortalama stok maliyeti 15 bin liraysa stok yılda kaç kez devretmiş sayılır?",
+    "answer": "Stok maliyetle ölçüldüğü için satışların da maliyetini kullanırsın. 60 bini 15 bine böldüğünde dört devir bulursun. Satış tutarı üzerinden bulacağın altı devir, fiyat farkını da stok hareketine katmış olur."
+  },
   "title": "Stok Devir Hızı ve Stokta Kalma Süresi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["orta-cag-ve-islam-felsefesi"] = {
+  "predict": "Pamuk alevin en yakınına geldiğinde renginde nasıl bir değişiklik bekliyorsun?",
+  "transfer": {
+    "prompt": "Bir kentin yöneticisi bütün kararlarını ticaret gelirini artırmaya göre veriyor. Fârâbî’nin erdemli şehir anlayışıyla bu kenti incelerken hangi ek soruyu sorarsın?",
+    "answer": "Gelirin kent sakinlerinin birlikte nasıl bir yaşam sürmesine hizmet ettiğini sorabilirsin. Fârâbî’nin yaklaşımında insanların gerçek mutluluğa ulaşmak için yardımlaşması merkezî bir yer tutar. Ticaretin artması tek başına bu amaca ulaşıldığını göstermez."
+  },
   "slug": "orta-cag-ve-islam-felsefesi",
   "title": "Orta Çağ ve İslam Felsefesi",
   "field": "Felsefe ve Mantık",

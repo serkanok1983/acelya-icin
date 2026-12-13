@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kapida-binis-ve-durus"] = {
   "slug": "kapida-binis-ve-durus",
+  "predict": "Son yolcu kaçıncı saniyede biner, kapı işlemleriyle toplam duruş ne kadar sürer?",
+  "transfer": {
+    "prompt": "Bir salonun iki girişinde 12 kişi bekliyor. Bir görevli bilet başına bir saniye, öteki iki saniye harcıyor. Her iki sırayı da aynı anda bitirmek için kaç kişiyi hızlı görevliye yönlendirirsin?",
+    "answer": "Hızlı görevliye sekiz, diğerine dört kişi gönderirsen ikisi de sekiz saniyede bitirir. Eşit bölüşseler yavaş görevlinin sırası 12 saniye sürerdi."
+  },
   "title": "İki Kapıda Biniş Süresi",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

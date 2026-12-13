@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
+  "predict": "Aynı sürede ağır kızak hafif kızağın aldığı yolun ne kadarını alır?",
+  "transfer": {
+    "prompt": "Buz üzerinde duran iki patenci birbirini itiyor. Birinin kütlesi diğerinin iki katı. İtme sırasında hangisinin ivmesi daha büyüktür?",
+    "answer": "Patenciler birbirine eşit büyüklükte, zıt yönlü kuvvetler uygular. Yatay sürtünmeyi ihmal edersen aynı kuvvet, kütlesi yarı yarıya küçük olan patenciye iki kat büyük ivme kazandırır. Kuvvetler farklı cisimlere etki eder."
+  },
   slug: "newton-hareket-yasalari",
   title: "Newton Yasaları: Kuvvet, Kütle ve İvme",
   field: "Fizik",

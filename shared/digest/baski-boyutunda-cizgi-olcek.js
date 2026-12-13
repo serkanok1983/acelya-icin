@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["baski-boyutunda-cizgi-olcek"] = {
   "minutes": 25,
   "tagline": "Bir harita fotokopide küçültülürse üzerindeki ölçek çubuğu yol uzunluğunu hâlâ doğru verir mi?",
   "hook": "Bir harita fotokopide küçültülürse üzerindeki ölçek çubuğu yol uzunluğunu hâlâ doğru verir mi?",
+  "predict": "Haritayı büyüttüğünde çizgi ölçekle bulduğun yol uzunluğu aynı kalacak mı?",
+  "transfer": {
+    "prompt": "Bir haritanın fotoğrafını yalnız yatay yönde iki kat esnettin. Alttaki yatay ölçek çubuğuyla kuzeye doğru uzanan dikey bir yolu ölçersen nasıl bir hata yaparsın?",
+    "answer": "Yolun görüntüdeki uzunluğu aynı kaldı, ölçek çubuğuysa iki kat uzadı. Örneğin başlangıçta bir çubuk boyu olan yol artık yarım çubuk boyu görünür. Okuduğun mesafe gerçek değerin yarısı olur."
+  },
   "bigIdea": "Çizgi ölçek ve harita birlikte her yönde aynı oranda büyütülürse güzergâhın çubuğa oranı ve yer uzunluğu korunur.",
   "story": [
     "Asıl haritada ölçek çubuğunun 4 cm'si yerde 2 km'ye karşılık geliyor. Aynı kâğıttaki güzergâh 7 cm. Harita ve çizgi ölçek birlikte, iki yönde eşit oranda büyütülüp küçültülüyor. Yeni baskıdaki iki uzunluğu karşılaştır.",

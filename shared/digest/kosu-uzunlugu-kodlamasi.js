@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kosu-uzunlugu-kodlamasi"] = {
+  "predict": "On iki boncuğu kaydetmek için kaç renk ve tekrar sayısı çifti gerekecek?",
+  "transfer": {
+    "prompt": "Dört satır ve dört sütundan oluşan bir simgede ilk iki sütun siyah, son ikisi beyaz. Satırlar arasında sayacı sıfırlamadan okursan hangi tarama yönü daha az koşu üretir?",
+    "answer": "Satır satır okurken her satırda iki renk grubu vardır, toplam sekiz koşu oluşur. Sütun sütun okurken önce sekiz siyah, sonra sekiz beyaz kare gelir. Aynı görüntüyü iki koşuyla anlatabilirsin."
+  },
   "slug": "kosu-uzunlugu-kodlamasi",
   "title": "Tekrar Dizilerini Koşu Uzunluğuyla Kodlamak",
   "field": "Bilgisayar Bilimi",
@@ -7,7 +12,7 @@ window.ACELYA_DIGEST["kosu-uzunlugu-kodlamasi"] = {
   "minutes": 25,
   "tagline": "Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?",
   "hook": "Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?",
-  "bigIdea": "Koşu bir simge değişene kadar sürer. Böylece çıktı uzunluğu ham dizinin uzunluğuna değil koşu sayısının iki katına eşittir. Tekrarların yan yana gelip gelmediği sonucu doğrudan değiştirir.",
+  "bigIdea": "Aynı simgenin art arda geldiği her parçaya bir koşu denir. Burada her koşuyu bir sayaç ve bir simgeyle yazdığın için çıktı uzunluğu koşu sayısının iki katıdır. Aynı simgeleri farklı sıralarsan sıkıştırma oranı değişebilir.",
   "story": [
     "Bir dokuma tezgâhının tek satırlık deseninde A ve B simgeleri kullanılıyor. Ham kayıtta her hücre bir bayt. Yeni kayıtta her kesintisiz koşu için bir simge baytı ile bir sayaç baytı ayrılıyor. Tek simgeden oluşan on iki hücre kaç kayıt verir?",
     "Sayaç bir baytta tutuluyor ve bütün örnekler on iki simgeli. Uzun bir koşunun sayaç kapasitesini aşması veya dosyanın bir başlık taşıması gerekirse ek baytlar hesaba katılmalıdır. Bir çizimi satırlar veya sütunlar boyunca tara. Aynı piksellerin tarama yönüne göre neden farklı sayıda koşu oluşturduğunu yatay ve dikey çizgilerden oluşan iki küçük örnekle göster."

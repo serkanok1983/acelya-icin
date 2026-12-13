@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["algi-psikolojisi"] = {
     "İki çizgi aynı uzunlukta, ama biri açıkça uzun görünüyor. Ne kadar uzun? Psikofizik algıyı sayıya döker; bu sayfada denek sensin: eşiğini, ölçütünü ve tepki süreni kendin ölç.",
   hook:
     "Cetvel iki çizginin eşit olduğunu söylüyor; gözün buna inanmıyor ve bildiğin hâlde inanmamaya devam ediyor. Peki bu inatçı yanılgı yüzde kaç? Görmek gibi özel, içeriden bir deneyimi ölçebilir miyiz, yoksa yalnızca \"bana uzun geldi\" demekle mi kalırız?",
+  predict: "Cetvel geldiğinde uzun görünen çizginin ucu diğerini gerçekten geçecek mi?",
+  transfer: {
+    prompt: "Sessiz bir kayıtta kuş sesi arayan dinleyiciye her doğru bildirim için ödül veriliyor. Hem doğru bildirimler hem yanlış alarmlar arttı. Kulağı daha mı duyarlı oldu?",
+    answer: "Dinleyici, emin olamadığı sesleri de kuş sesi olarak işaretlemeye başlamış olabilir. Duyarlılığın değişip değişmediğini incelemek için kuş sesi bulunan ve bulunmayan kayıtlardaki yanıt oranlarını birlikte değerlendirmek gerekir."
+  },
   bigIdea:
     "Algı doğrudan gözlenemez ama ölçülebilir: uyaranı denetler, yanıtları sayar ve bir modelle (Weber, Fechner, Stevens, sinyal saptama, Hick–Hyman) karşılaştırırsın; iyi bir ölçüm her zaman <strong>sistematik sapmayı rastgele saçılmadan</strong>, <strong>görme duyarlılığını karar eğiliminden</strong> ayırır.",
   story: [

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bootstrap-ortalamalarinin-tam-dagilimi"] = {
   "minutes": 25,
   "tagline": "Üç değerli bir listeyi yerine koyarak üç kez örneklediğinde ortalamalar kaç farklı şekilde oluşabilir? Rastgele benzetmek yerine bütün çekilişleri say.",
   "hook": "Üç değerli bir listeyi yerine koyarak üç kez örneklediğinde ortalamalar kaç farklı şekilde oluşabilir? Rastgele benzetmek yerine bütün çekilişleri say.",
+  "predict": "Yirmi yedi farklı çekiliş sırasından kaç farklı ortalama elde edeceksin?",
+  "transfer": {
+    "prompt": "İki ses kaydının süreleri 2 ve 6 dakika. Yerine koyarak iki kayıt seçip ortalama süreyi hesaplıyorsun. Sonucun 4 dakika olması neden 2 dakika olmasından daha olası?",
+    "answer": "Dört eş olasılıklı sıralı seçim vardır. Aynı kısa kaydı iki kez seçmenin tek yolu vardır. Sırasıyla kısa ve uzun ya da uzun ve kısa seçersen her iki durumda da ortalama dört dakika çıkar."
+  },
   "bigIdea": "Yerine koyarak n kez çekilen listedeki her sıralı yol bir olasılık taşır; aynı ortalamaya varan yollar birlikte sayılır.",
   "story": [
     "Küçük bir listedeki ölçümler 0, 3 ve değiştirilebilir son değerdir. Her çekiş için üç kayıt eş olasılıklıdır ve kayıt hemen yerine geri konur. Sıralı üç çekişte 3 × 3 × 3 = 27 olasılık vardır. Eşit ortalamaya çıkan yollar çizimde aynı sütunda toplanır.",

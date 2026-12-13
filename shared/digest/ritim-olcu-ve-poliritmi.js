@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
     "Aynı tempoda dört dörtlükle altı sekizliği say. Vurguları taşıyarak dokuz sekizlik bir ölçünün nasıl değiştiğini duy. İki ritim katmanının yeniden buluştuğu anı çizelgede bul.",
   hook:
     "Altı sekizliği önce altı eşit heceyle, sonra “bir-ki-üç, bir-ki-üç” diye say. Notanın süresi aynı kalırken hangi vuruşları daha güçlü duydun? Şimdi dokuz sekizliği 3 + 3 + 3 ve 2 + 2 + 2 + 3 olarak karşılaştır.",
+  predict: "İç halka yarım tur attığında dış halkada da bir vurguya rastlayacak mısın?",
+  transfer: {
+    prompt: "Bir davulcu 12 eşit zaman diliminde üç, diğeri dört eşit aralıklı vuruş yapıyor. İlk vuruşları birlikteyse aynı döngü içinde bir daha buluşurlar mı?",
+    answer: "Başlangıca sıfır dersen ilk davulcu 0, 4 ve 8’de, ikincisi 0, 3, 6 ve 9’da vurur. Üçle dördün en küçük ortak katı 12’dir. Yeniden buluştukları an bir sonraki döngünün başlangıcıdır."
+  },
   bigIdea:
     "Bir ölçünün toplam süresini, içindeki nota değerleri ve metronomun hangi nota için ayarlandığı belirler. Altı sekizliği 3 + 3 olarak gruplarsan eşit iki ana vuruş duyabilirsin. Dokuz sekizliği 2 + 2 + 2 + 3 olarak vurguladığında ise son grup daha uzun sürer. İki ritim katmanının ne zaman yeniden buluştuğunu ortak alt bölümleri sayarak bulursun.",
   story: [

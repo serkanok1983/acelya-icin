@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tibbi-goruntuleme-fizigi"] = {
+  "predict": "Yankı geri geldiğinde darbenin aldığı toplam yol yüzey uzaklığının kaç katıdır?",
+  "transfer": {
+    "prompt": "Bir su tankında ses hızı saniyede 1.500 metre. Bir yüzeyden gelen yankı diğerinden 40 mikrosaniye sonra dönüyor. Aynı doğrultudaki iki yüzeyin derinlik farkı kaç santimetre?",
+    "answer": "Ses 40 mikrosaniyede 6 santimetre yol alır. Yankı ölçümünde bu fazladan yolun yarısı gidişe, yarısı dönüşe aittir. Bu nedenle iki yansıtıcı yüzey arasında 3 santimetre vardır."
+  },
   slug: "tibbi-goruntuleme-fizigi",
   title: "Tıbbi Görüntüleme Fiziği: Bedenin İçini Görmenin Beş Yolu",
   field: "İnsan Bedeni",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["tibbi-goruntuleme-fizigi"] = {
   hook:
     "Kalın bir yağ katmanının altındaki sınırı ultrason cihazı 4,00 cm yerine 4,31 cm derinde gösterir. Cihaz bozuk değildir: ses yağda 1430 m/s ile gider, cihaz ise her yerde 1540 m/s varsayar. Bedenin içini gösteren her görüntü böyle bir fiziksel varsayımın üstüne kuruludur ve o varsayımı bilen, görüntünün nerede yanılabileceğini de bilir.",
   bigIdea:
-    "Her görüntüleme yöntemi bedenden geçen ya da bedenden çıkan bir dalganın tek bir ölçülebilir özelliğini (X-ışınının zayıflaması, yankının gecikmesi, spinlerin frekansı, iki fotonun doğrultusu) konuma çevirir; görüntünün kontrastı da hataları da o özelliğin fiziğinden gelir.",
+    "Bir görüntüde iki dokuyu nasıl ayırt edersin? Ultrasonda yankının dönüş süresi derinliği, şiddeti ise o noktadaki parlaklığı belirlemeye yardım eder. Bilgisayarlı tomografide X ışınlarının farklı yönlerde ne kadar zayıfladığını ölçerek bir kesit oluşturursun. Her yöntemin neyi ölçtüğü, hangi ayrıntıları görebileceğini de etkiler.",
   story: [
     "8 Kasım 1895'in akşamüstü Würzburg Üniversitesi Fizik Enstitüsü'nde Wilhelm Röntgen, kartonla sardığı bir Crookes–Hittorf tüpünü çalıştırdı ve masadaki baryum platinosiyanür boyalı küçük bir ekranın parladığını gördü. Tüpten kartonu aşan, gözle görülmeyen bir ışın çıkıyordu. \"Ueber eine neue Art von Strahlen\" (Yeni bir ışın türü üzerine) başlıklı makalesi 28 Aralık 1895'te yayımlandı; 1901'de verilen ilk Nobel Fizik Ödülü onundu.",
     "Röntgen filmi bir gölgedir: ışın yolundaki her şey üst üste toplanır. Gölgeleri ayırmak için bedeni birçok açıdan çekip kesiti hesapla geri kurmak gerekiyordu. Bunu ilk klinik cihaza dönüştüren, EMI şirketinde çalışan mühendis Godfrey Hounsfield oldu: ilk hasta taraması 1 Ekim 1971'de Londra'daki Atkinson Morley Hastanesi'nde yapıldı. Hounsfield, problemin matematiğini bağımsız olarak çözmüş olan Allan Cormack ile 1979 Nobel Fizyoloji veya Tıp Ödülü'nü paylaştı.",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
   minutes: 28,
   tagline: "Bir mesajı kaydır, bütün anahtarlarını dene ve değişmeyen izini bul. Modüler aritmetik, Türkçe alfabe ve sonlu örnek olasılığı aynı şifrede buluşuyor.",
   hook: "Bir mesajdaki bütün A'lar D olursa A'ların sayısına ne olur? Harfleri tanıyamayan biri, altı kez tekrarlanan bir işareti yine sayabilir. Sezar şifresinin matematiği hem mesajı dönüştürür hem de saklayamadığı bilgiyi gösterir.",
+  predict: "Y’den başlayınca hangi adımda A’ya ulaşır, hangi harfte durursun?",
+  transfer: {
+    prompt: "Bir sözcük oyununda “KABAK” sözcüğünün her harfini Türk alfabesinde aynı sayıda ileri kaydırıyorsun. Ortaya çıkan sözcük de iki yönden aynı okunur mu?",
+    answer: "İlk ve son harfler aynı olduğundan kaydırmadan sonra da birbirine eşittir. İkinci ve dördüncü harfler için de aynı ilişki geçerlidir. Böylece harflerin adları değişse bile sözcüğün ayna simetrisi korunur."
+  },
   bigIdea: "Sezar kaydırması seçilen alfabenin tersinir bir permütasyonudur; harf adlarını değiştirirken eşitlik örüntüsünü korur, yalnızca az sayıda olası anahtar bırakır.",
   story: [
     "Suetonius, <em>Julius Caesar'ın Yaşamı</em> adlı metninin 56.6 bölümünde Caesar'ın özel yazışmalarındaki gizli içerik için harfleri değiştirdiğini anlatır; A ile D arasındaki üç basamaklık ilişkiyi tarif eder. Bu, yönteme ilişkin antik bir tanıklıktır; Caesar'ın şifrelemeyi icat ettiğinin kanıtı değildir. Buradaki 26 harfli A–Z ve 29 harfli Türkçe modeller ise tarihsel Roma alfabesinin birebir canlandırması değil, açıkça seçilmiş eğitim alfabeleridir.",

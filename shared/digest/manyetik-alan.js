@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["manyetik-alan"] = {
+  "predict": "Pusula telin sağından geçerken kırmızı uç hangi yönü gösterir?",
+  "transfer": {
+    "prompt": "İki uzun, düz ve paralel telde aynı yönde eşit akımlar var. Tellerin tam ortasındaki manyetik alan neden sıfır olabilir? Akımlardan biri tersine dönerse ne olur?",
+    "answer": "Orta noktada tellere uzaklıklar eşittir. Sağ el kuralıyla bulduğun alanlar eşit büyüklükte ve zıt yönlü olduğundan birbirini götürür. Bir akımı ters çevirince alanlar aynı yöne bakar ve büyüklükleri toplanır."
+  },
   slug: "manyetik-alan",
   title: "Manyetik Alan: Akımdan Alana, Alandan Akıma",
   field: "Fizik",
@@ -9,7 +14,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
     "Akım taşıyan bir telin yakınında pusula yön değiştirir. Bir bobinin yakınında hareket eden mıknatıs ise uçlar arasında gerilim oluşturabilir. Devreyi kapatınca ne olacağını akım ve manyetik akı grafikleriyle sına.",
   hook: "1820'de Kopenhag'da bir pusula iğnesi, hemen üstündeki tele akım verildiği anda kuzeyi bıraktı ve tele dik dönmeye çalıştı; akım kesilince yeniden kuzeyi gösterdi. Yakında ne bir mıknatıs vardı ne de iğneye dokunan bir el; yalnızca pile bağlı bir metal tel. Ardından ters soru geldi ve yanıtı on bir yıl bekletti: bir mıknatıs, bir telde akım doğurabilir mi?",
   bigIdea:
-    "Manyetik alanın kaynağı akımdır: her tel parçasının katkısı toplanarak alan bulunur (Biot–Savart), kapalı bir yol boyunca alanın toplamı yalnızca o yolun sardığı akımı bilir (Ampère), bir devreden geçen akı değişince de devrede <em>ε = −N·dΦ/dt</em> kadar gerilim doğar (Faraday–Lenz).",
+    "Sabit akım taşıyan bir telin her parçası çevredeki manyetik alana katkıda bulunur. Bu katkıları Biot–Savart yasasıyla toplayabilir, simetrinin elverdiği durumlarda Ampère yasasıyla daha kısa yoldan hesap yapabilirsin. Bir bobinin her sarımından geçen manyetik akı aynı biçimde değişiyorsa bobinde <em>ε = −N·dΦ/dt</em> kadar gerilim oluşur.",
   story: [
     "Teli tutan, Kopenhag Üniversitesi'nde fizik profesörü Hans Christian Ørsted'di: pil devresinin telini pusula iğnesinin üzerine, ona paralel uzatmıştı. Sık anlatılan hikâyeye göre iğnenin saptığını bir ders sırasında, tamamen tesadüfen gördü; tarihçiler \"tesadüf\" kısmına şüpheyle bakar, çünkü Ørsted elektrik ile manyetizma arasında bir bağı yıllardır arıyordu ve ilk sonuçları zayıf ve kafa karıştırıcıydı. Kesin olan şu: Temmuz 1820'de bulgularını Latince kısa bir yazıyla yayımladı ve Londra Kraliyet Cemiyeti ona aynı yıl <strong>Copley Madalyası</strong>'nı verdi. Şaşırtıcı olan yalnızca etkinin varlığı değil, biçimiydi: o güne kadar bilinen kuvvetler iki cismi birleştiren doğru boyunca çeker ya da iterdi; bu etki ise teli çepeçevre sarıyordu.",
     "Haber Paris'e Eylül 1820'de ulaştı: François Arago deneyi Fransız Bilimler Akademisi'nde gösterdi ve birkaç ay içinde iki ayrı ilerleme geldi. Jean-Baptiste Biot ile Félix Savart, düz bir telin alanının telden uzaklaştıkça azalışını ölçtüler; bugün her küçük tel parçasının katkısını veren yasa onların adını taşır. André-Marie Ampère ise iki paralel telden aynı yönde akım geçince tellerin birbirini çektiğini, zıt yönde geçince ittiğini gösterdi. İşin içinde tek bir mıknatıs yoktu; manyetizma, akımların birbirine uyguladığı bir kuvvetti. Ampère daha da cesur bir fikir öne sürdü: demir mıknatısların gücü de maddenin içindeki küçük dairesel akımlardan geliyor olabilirdi. Ayrıntıları onun hayal ettiği gibi çıkmadı: bugün maddenin mıknatıslığını elektronların yörünge hareketine, ama çoğunlukla <em>spin</em> denen ve klasik bir dönen akımla tam açıklanamayan içsel özelliğine bağlıyoruz. Yine de “mıknatıs, içindeki akımlardır” sezgisi ilk yaklaşım olarak işe yarar.",

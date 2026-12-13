@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hareket-ve-grafikler"] = {
   slug: "hareket-ve-grafikler",
+  predict: "Vagonun son iki izi arasındaki uzaklık ilk iki izinkinden nasıl farklılaşır?",
+  transfer: {
+    prompt: "Bir asansör önce iki saniye sabit hızla yükseliyor, sonra iki saniye aynı süratle iniyor. Hız grafiğindeki iki dikdörtgenin alanları birbirini götürünce neyi öğrenirsin?",
+    answer: "İşaretli alanların toplamı sıfır olduğu için asansör başlangıç yüksekliğine dönmüştür. Toplam yol için ise iki alanın büyüklüklerini toplarsın. Örneğin sürat 3 m/s ise asansör toplam 12 metre yol alır."
+  },
   title: "Hareket ve Grafikler: Eğim, Alan ve Gürültü",
   field: "Fizik",
   level: "Lise–Lisans",

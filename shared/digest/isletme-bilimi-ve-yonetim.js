@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isletme-bilimi-ve-yonetim"] = {
   slug: "isletme-bilimi-ve-yonetim",
+  predict: "İki dalı olasılıklarıyla tartınca ortalama sonuç kazanç mı kayıp mı gösterecek?",
+  transfer: {
+    prompt: "Bir tiyatroda salon kirası 6.000 lira. Her bilet 150 liraya satılıyor ve her seyirci için 30 lira gider var. Kırk bilet kirayı karşılar mı?",
+    answer: "Kırk biletle kasaya 6.000 lira girer. Seyirci başına gideri düşünce her biletten kiraya 120 lira kalır. Bu iki gideri karşılamak için 50 bilet satman gerekir."
+  },
   title: "İşletme Bilimi: Dört Model, Dört Soru",
   field: "Toplum ve Ekonomi",
   level: "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["limit-ve-sureklilik"] = {
+  "predict": "İki yandan yaklaştığında elde ettiğin değer merkezdeki noktayla çakışacak mı?",
+  "transfer": {
+    "prompt": "Bir sıcaklık kaydında saat tam 12’de 40 °C yazıyor. Öğleden önce ve sonra 12’ye yaklaştıkça değerler 18 °C’ye yaklaşıyor. Tek bir kaydı değiştirerek grafiği o noktada sürekli yapabilir misin?",
+    "answer": "İki taraftan da aynı değere yaklaşıldığı için limit 18 °C’dir. Saat 12’deki değeri 18 °C yaparsan süreklilik sağlanır. Ölçümün gerçekten hatalı olup olmadığına karar vermek içinse sensörü ayrıca incelemelisin."
+  },
   slug: "limit-ve-sureklilik",
   title: "Limit ve Süreklilik: İstediğin Kadar Yaklaşmak",
   field: "Matematik",

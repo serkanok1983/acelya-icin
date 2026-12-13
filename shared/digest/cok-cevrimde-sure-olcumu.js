@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
   "minutes": 25,
   "tagline": "Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
   "hook": "Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
+  "predict": "Toplam 0,2 saniyelik hata sınırından bir çevrime kaç saniye düşecek?",
+  "transfer": {
+    "prompt": "Dönen bir dekorun 30 tam turu 90 saniye sürüyor. Toplam süre ölçümündeki hata en çok 0,6 saniyeyse ortalama tur süresine ne kadar hata yansır?",
+    "answer": "Ortalama tur süresini 90/30 = 3 saniye bulursun. Toplam süredeki hata sınırı da 30’a bölünür ve tur başına 0,02 saniye olur. Bu hesap, her turun tam üç saniye sürdüğünü göstermez."
+  },
   "bigIdea": "Toplam zaman aralığına ait sabit hata sınırı, n tam çevrime bölündüğünde çevrim başına 1/n oranında küçülür.",
   "story": [
     "Bir döner disk üzerindeki nokta her turda aynı çizgiden geçiyor. Kronometreyi ilk geçişte başlatıp n tam tur sonra durduruyorsun. Başlatma ve durdurmanın birlikte toplam süreye getirdiği hata sınırını bu örnekte 0,2 saniye kabul ediyoruz.",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["molekul"] = {
+  "predict": "Sarı işaret enerji çukurunun dibinden ne kadar uzaklaşır?",
+  "transfer": {
+    "prompt": "İki atomlu bir molekülde atomlardan birini aynı elementin daha ağır bir izotopuyla değiştiriyorsun. Bağın yay sabiti aynı kalırsa küçük titreşimlerin frekansı nasıl değişir?",
+    "answer": "Daha ağır izotop, iki atomun birlikte titreşimini belirleyen indirgenmiş kütleyi artırır. Yay sabiti sabitken frekans bu kütlenin kareköküyle ters orantılıdır. Böylece molekül daha düşük frekansta titreşir."
+  },
   slug: "molekul",
   title: "Moleküller: Atomları Bir Arada Tutan Ne?",
   field: "Kimya",

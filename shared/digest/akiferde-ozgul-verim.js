@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["akiferde-ozgul-verim"] = {
   "minutes": 25,
   "tagline": "Su tablası bir metre düştüğünde bir metrekarelik yeraltı deposundan bir metreküp su mu çıkar? Su tablası düşerken boşalan toplam zemin hacminin yalnız bir bölümü su verir.",
   "hook": "Su tablası bir metre düştüğünde bir metrekarelik yeraltı deposundan bir metreküp su mu çıkar? Alanı 1.000 m² olan iki serbest akifer örneğinde su tablası aşağı iniyor.",
+  "predict": "Aynı seviye düşüşünde hangi kapta kaç kat fazla su birikir?",
+  "transfer": {
+    "prompt": "Bir serbest akiferin 200 m²’lik kesiminde su tablası 50 cm düştü. Özgül verim 0,15 ise yerçekimiyle ne kadar su ayrılır?",
+    "answer": "Su tablasının geçtiği zemin hacmi 200 × 0,5 = 100 m³ olur. Bunun yüzde 15’i, yani 15 m³ su süzülür. Hacmin geri kalanında katı tanelerle gözeneklerde tutulan su bulunur."
+  },
   "bigIdea": "Su tablası düşerken boşalan toplam zemin hacminin yalnız bir bölümü su verir. Özgül verim, yerçekimiyle ayrılan bu suyun toplam zemin hacmine oranıdır.",
   "story": [
     "Alanı 1.000 m² olan iki serbest akifer örneğinde su tablası aşağı iniyor. Birinde özgül verim 0,10, ötekinde 0,25. Yerçekimiyle boşalan suyu aynı kot değişimi için ayrı ayrı hesapla. Su tablası hiç düşmezken grafikte hangi değişim ölçülür?",

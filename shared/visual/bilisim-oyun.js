@@ -165,7 +165,7 @@
   add(
     "snake",
     "Baş ilerlerken kuyruk ne zaman kalır?",
-    "Yılanın gövdesini sıralı hücreler olarak izle. Yem alındığında aynı hareket adımında kuyruğun yerinde kalması büyümeyi açıklar.",
+    "Her adımda başın kapladığı yeni hücreyi ve kuyruğun boşalttığı yeri izle. Hangi adımda gövdeye bir hücre eklenir?",
     [
       ["Kuyruğu sıraya diz", "Baş sağa bakıyor, en soldaki hücre kuyruk. Her adım öne yeni bir baş ekler."],
       [
@@ -178,7 +178,7 @@
       ],
     ],
     (g, t) => {
-      const n = Math.min(4, Math.floor(5 * t)),
+      const n = Math.floor(4 * t),
         positions = [
           [4, 3],
           [3, 3],
@@ -201,8 +201,16 @@
       }
       if (g.choice || n < 2) gem(g, x + 6.5 * s, y + (g.choice ? 4.5 : 3.5) * s, 11, amber);
       positions.forEach(([cx, cy], i) => {
-        rect(g, x + cx * s + 4, y + cy * s + 4, s - 8, s - 8, i === 0 ? mint : board, mint);
-        if (i === 0) dot(g, x + (cx + 0.65) * s, y + (cy + 0.4) * s, 3, ink);
+        // Sıradaki her parça önündekinin bıraktığı hücreye kayar.
+        const [nx, ny] = i ? positions[i - 1] : moves[n] || positions[0];
+        const amount = smooth(4 * t - n);
+        const left = x + lerp(cx, nx, amount) * s;
+        const top = y + lerp(cy, ny, amount) * s;
+        if (!g.choice && n === 1 && i === positions.length - 1) {
+          rect(g, x + cx * s + 4, y + cy * s + 4, s - 8, s - 8, board, amber);
+        }
+        rect(g, left + 4, top + 4, s - 8, s - 8, i === 0 ? mint : board, mint);
+        if (i === 0) dot(g, left + 0.65 * s, top + 0.4 * s, 3, ink);
       });
       caption(g, 400, 369, "Uzunluk " + positions.length + " hücre", mint, 23);
     },
@@ -586,7 +594,7 @@
   add(
     "mayin-tarlasi",
     "İki komşuluk kümesini birbirinden çıkar",
-    "Kareli bulmacada gizli işaretleri say. Bir ipucunun komşuları ötekinin içinde kalınca fark hücresi hakkında kesin bilgi doğar.",
+    "Soldaki ipucu iki kareyi, ortadaki üç kareyi görüyor. İkisinin ortak gördüğü kareleri çıkarınca C hakkında ne söyleyebilirsin?",
     [
       [
         "Kapalı üç hücreyi bul",
@@ -622,9 +630,21 @@
       }
       const a = x + s * 0.5,
         b = x + s * 1.5;
-      for (let i = 0; i < 2; i++) g.line(a, y + 1.36 * s, x + (i + 0.5) * s, y + 0.9 * s, amber, 2);
-      if (t > 0.36)
-        for (let i = 0; i < 3; i++) g.line(b, y + 1.36 * s, x + (i + 0.5) * s, y + 0.9 * s, mint, 2);
+      for (const [start, count, color, delay] of [[a, 2, amber, 0], [b, 3, mint, 0.32]]) {
+        for (let i = 0; i < count; i++) {
+          const progress = phase(t - delay - 0.08 * i, 0, 0.24);
+          const end = x + (i + 0.5) * s;
+          const dx = lerp(start, end, progress);
+          const dy = y + lerp(1.36, 0.87, progress) * s;
+          g.line(start, y + 1.36 * s, dx, dy, color, 3);
+          if (progress) dot(g, dx, dy, 5, color);
+        }
+      }
+      const common = phase(t, 0.68, 0.96);
+      if (common) {
+        g.line(x, y-9, x + 2*s*common, y-9, mint, 4);
+        g.line(x, y-17, x + 2*s*common, y-17, amber, 4);
+      }
       caption(
         g,
         400,
@@ -773,7 +793,7 @@
   add(
     "isik-sondurme",
     "İki hamlenin kesiştiği lamba",
-    "Bir anahtara basınca kendisi ve kenar komşuları durum değiştirir. İki komşu anahtarın etki alanlarını ayrı renklerde izle.",
+    "Bir düğmeye basınca onun lambasıyla birlikte dört komşusu da durum değiştirir. İkinci basışta hangi lambalara yeniden dokunmuş olacaksın?",
     [
       [
         "Başlangıçta ışıkları söndür",
@@ -792,16 +812,26 @@
       const x = 247,
         y = 46,
         s = 60,
-        l = t > 0.18,
-        r = t > 0.58;
+        l = t >= 0.36,
+        r = t >= 0.84;
       lattice(g, x, y, 5, 5, s);
+      for (const [column, delay, color] of [[2, 0, mint], [g.choice ? 2 : 3, 0.48, amber]]) {
+        const progress = phase(t - delay, 0, 0.36);
+        if (!progress) continue;
+        const cx = x + (column + 0.5) * s, cy = y + 2.5 * s;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          g.line(cx, cy, cx + s * dx * progress, cy + s * dy * progress, color, 3);
+        }
+      }
       for (let j = 0; j < 5; j++)
         for (let i = 0; i < 5; i++) {
           const a = l && Math.abs(j - 2) + Math.abs(i - 2) <= 1,
             b = r && Math.abs(j - 2) + Math.abs(i - (g.choice ? 2 : 3)) <= 1,
             xx = x + (i + 0.5) * s,
             yy = y + (j + 0.5) * s;
-          dot(g, xx, yy, 14, a !== b ? (a ? mint : amber) : ink, a && b ? coral : edge);
+          const twice = a && b;
+          const radius = twice ? lerp(18, 14, phase(t, 0.84, 1)) : a || b ? 18 : 14;
+          dot(g, xx, yy, radius, a !== b ? (a ? mint : amber) : ink, twice ? coral : edge);
           if (j === 2 && (i === 2 || (!g.choice && i === 3)))
             caption(g, xx, yy + 5, g.choice ? "A×2" : i === 2 ? "A" : "B", a !== b ? ink : paper, 13);
         }

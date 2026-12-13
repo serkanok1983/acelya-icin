@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   "slug": "sinemada-oyunculuk-yontemleri",
+  "predict": "“Ben beklerim” sözü bittiğinde karşıdaki kişi zarfı görebilecek mi?",
+  "transfer": {
+    "prompt": "Bir oyuncu “Çok sevindim” derken masanın altında yumruğunu sıkıyor. Yönetmen yalnızca yüzünü yakın planda çekerse bu oyunculuk seçimini seyirci nasıl fark edebilir?",
+    "answer": "Yumruğun sıkıldığını göremezsin. Oyuncu sözle beden arasındaki gerilimi kısa bir nefes kesintisiyle ya da bakışıyla yüzüne taşıyabilir. Görünen ipuçlarıyla yorum yapabilir, rolü hangi yöntemle hazırladığını ise ancak ek bilgiyle öğrenebilirsin."
+  },
   "title": "Sinemada Oyunculuk Yöntemleri",
   "field": "Sinema",
   "level": "Lise–Lisans",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   "minutes": 35,
   "tagline": "Aynı kapı sahnesini tragedya, Shakespeare, Ibsen, Çehov, epik tiyatro ve absürt tiyatro kararlarıyla yeniden sahnele.",
   "hook": "Bir kapı yüzümüze kapandığında neye tepki veririz? Eylemin sonucuna, dekorun sesine, oyuncunun susmasına ya da bir levhanın sorusuna mı?",
+  "predict": "Tanıma anını yorumlarken bekçinin sözüne hangi bedensel ipucunu ekleyebileceksin?",
+  "transfer": {
+    "prompt": "Oyuncu “Geç kalmadın” derken duvardaki saati seyirciye çeviriyor. Aynı cümleyi saatin üstünü örterek söylese sahnedeki ilişki nasıl değişebilir?",
+    "answer": "Saati göstermek seyirciyi gecikmeye tanık eder ve söze sitem katabilir. Saati örtmekse karşısındakini mahcup olmaktan koruma çabası gibi okunabilir. Bu iki yorumu sınamak için diğer oyuncunun bakışını ve yanıt vermeden önceki duraksamasını izle."
+  },
   "bigIdea": "Sahneleme, yazılı sözü eyleme, mekâna, zamana ve seyirciyle kurulan ilişkiye dönüştürür.",
   "story": [
     "Aristoteles’in Poetika’sında tragedyanın eylem düzeni, olayların birbirini nasıl gerektirdiğini izlemeyi sağlar. Shakespeare’de seyircinin bildiğini kişilerden gizlemek veya yalnız bir konuşmayı seyirciye açmak, sahnenin etik ve duygusal gerilimini başka yollardan kurar.",

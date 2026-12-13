@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["empirist-felsefe"] = {
   "slug": "empirist-felsefe",
+  "predict": "Çekmecenin ön kenarı son çekişte eski izlerin neresine kadar gelecek?",
+  "transfer": {
+    "prompt": "Hiç tarçın koklamamış birine, tarçın kokusunu eksiksiz tarif edebilir misin? Deneyci bir filozof hangi ayrımı yapardı?",
+    "answer": "Sözcüklerle tarçının hangi kokulara benzediğini anlatabilirsin. Dinleyen bu ipuçlarını kendi duyumlarıyla birleştirerek bir fikir kurar. Tarçını tanıyacak kadar bilgi edinmekle o kokuyu bizzat duymak arasındaki fark yine de kalır."
+  },
   "title": "Empiristler: Locke, Berkeley ve Hume",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",

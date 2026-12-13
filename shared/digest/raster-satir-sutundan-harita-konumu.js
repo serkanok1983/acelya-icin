@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["raster-satir-sutundan-harita-konumu"] = {
   "minutes": 25,
   "tagline": "Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?",
   "hook": "Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?",
+  "predict": "Yirmi satır ve on sütun ilerlediğinde doğu koordinatı kaç metre artacak?",
+  "transfer": {
+    "prompt": "Bir hava fotoğrafında bir sütun sağa gitmek 8 metre doğuya, 2 metre kuzeye taşır. Bir satır aşağı gitmekse 2 metre doğuya, 8 metre güneye taşır. Pikselin sol üst köşesinden merkezine nasıl ulaşırsın?",
+    "answer": "İki yönde de yarım adım ilerle. Doğuya doğru 4 + 1 = 5 metre, kuzeye doğru 1 − 4 = −3 metre yol alırsın. Merkez, köşenin 5 metre doğusunda ve 3 metre güneyindedir."
+  },
   "bigIdea": "Eğik bir rasterde satır ve sütun vektörlerinin ikisi de doğu ve kuzeye katkı yapabilir. Piksel köşesi koordinat başlangıcını belirler.",
   "story": [
     "Görüntünün sol üst köşesi (500 m doğu, 900 m kuzey) konumunda. Bir sütun ilerlemek doğuya 2, kuzeye 0,2 m götürüyor. Bir satır inmek doğuya 0,5, güneye 2 m götürüyor. Satırı 20'de sabit tutup sütunu seç.",

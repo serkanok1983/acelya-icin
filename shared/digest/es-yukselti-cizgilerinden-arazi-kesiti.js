@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["es-yukselti-cizgilerinden-arazi-kesiti"] = {
   "slug": "es-yukselti-cizgilerinden-arazi-kesiti",
+  "predict": "Batıdan tepeye yürürken seçtiğin çizgi aralığıyla kaç metre yükselirsin?",
+  "transfer": {
+    "prompt": "Bir yürüyüş rotası önce 300, sonra 320, ardından yeniden 300 metre çizgisini kesiyor. İki 300 metre işaretini düz bir çizgiyle birleştirmek neyi gizler?",
+    "answer": "Yolun iki ucunda yükselti aynı olsa da arada en az 20 metrelik bir çıkış ve iniş var. Kesitte ara noktayı da işaretlemek gerekir. En yüksek noktanın tam kotunu bu üç kesişimden çıkaramazsın."
+  },
   "title": "Eş Yükselti Çizgilerinden Arazi Kesiti",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

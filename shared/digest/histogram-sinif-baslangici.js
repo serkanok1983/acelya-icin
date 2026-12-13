@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   "slug": "histogram-sinif-baslangici",
+  "predict": "İlk iki bölmeye kaçar boncuk düşecek, bu bölmeler eşit yükseklikte mi olacak?",
+  "transfer": {
+    "prompt": "Bir kitapçıda bekleme süreleri 4, 5 ve 6 dakika. Kutular 0’dan başlayıp beşer dakika ilerliyor. Tam 5 dakikalık beklemeyi iki kez saymadan hangi kutuya koyarsın?",
+    "answer": "Sol ucu dâhil, sağ ucu hariç tutarsan 5 dakikayı ikinci kutuya yazarsın. İlk kutuda bir, ikinci kutuda iki kişi olur. Uçlar için aynı kuralı tüm kutularda kullanmak toplam sayıyı korur."
+  },
   "title": "Histogramda Sınıf Başlangıcı",
   "field": "Matematik",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mekatronik-muhendisligi"] = {
+  "predict": "Mil dönerken art arda iki sayım arasında kaç derecelik açı oluşur?",
+  "transfer": {
+    "prompt": "Bir çizicinin kâğıt silindiri her turda 12 cm kâğıt ilerletiyor. Konum sayacı tur başına 600 darbe alıyor. İki darbe arasında kâğıt ne kadar yol alır?",
+    "answer": "Bir turdaki 120 milimetreyi 600’e bölersen darbe başına 0,2 milimetre bulursun. Sayaç tek başına bu aralıktaki daha küçük hareketleri ayrı ayrı gösteremez. Kâğıt kayarsa hesaplanan ilerleme ile gerçek ilerleme de ayrışır."
+  },
   slug: "mekatronik-muhendisligi",
   title: "Mekatronik: Kendi Hatasını Düzelten Makineler",
   field: "Mühendislik",
@@ -7,9 +12,9 @@ window.ACELYA_DIGEST["mekatronik-muhendisligi"] = {
   minutes: 40,
   tagline:
     "Motor, sensör ve denetleyici tek döngüde: DC motorun iki zaman sabiti, enkoderin sayım hatası, ADC'nin örtüşmesi, ayrık PID'nin kararlılık sınırı ve en iyi dişli oranı, hepsi ölçülüp kuramla karşılaştırılıyor.",
-  hook: "Aynı DC motor, aynı 24 V, anahtar saniyede bin kez açılıp kapanıyor ve zamanın tam yarısında açık. Kapalı dönemde motorun uçlarını kısa devre eden sürücüyle mil 2273.6 dev/dk döner, boşta hızın yarısı; uçları yalnız bir diyota bırakan sürücüyle 4397.0 dev/dk, neredeyse tam hız. Motor da kaynak da aynı; değişen tek şey, akımın sıfıra inince ne yaptığı.",
+  hook: "Bir motorun miline çizgili bir disk takıyorsun. Sabit algılayıcı, önünden her çizgi geçtiğinde sayacı bir artırıyor. Mil dönmeyi sürdürürken sayacın bir süre aynı değerde kalması mümkün mü? İki çizgi arasında kaç derecelik hareketin gözden kaçabileceğini düşün.",
   bigIdea:
-    "Mekatronik bir makinenin davranışı parçaların arasındaki bağlardan doğar: motor sabiti elektriği mekaniğe, dişli motoru yüke, enkoder ve ADC mili sayılara, denetleyici de bu sayıları komuta bağlar; her bağ kendi hatasını ve sınırını taşır ve <strong>kapalı çevrim geri besleme</strong> ancak bu sınırlar içinde çalışır.",
+    "Milin dönüşünü sayısal bilgiye çeviren düzeneğe <strong>enkoder</strong> denir. Bu modelde bir turu eşit açılara bölen çizgileri sayıyoruz. Bir tam tur 360° olduğuna göre sayacın tek adımda ayırt edebileceği açı, 360°’nin çizgi sayısına bölümüdür. Çizgileri sıklaştırmak konum ölçümünü inceltir.",
   story: [
     "1788'de James Watt, ortağı Matthew Boulton'ın önerisiyle buhar makinesine dönen iki ağır top ekledi. Makine hızlandıkça toplar merkezkaç etkisiyle açılıp yükseliyor, bir kol düzeneği buhar vanasını kısıyordu; makine yavaşlayınca toplar iniyor, vana açılıyordu. Fikrin kendisi yeni değildi; 17. yüzyılda yel değirmenlerinde değirmen taşlarının aralığını ayarlamak için benzer bir düzenek kullanılmıştı. Ama Watt'ın <strong>merkezkaç regülatörü</strong> buhar makineleriyle birlikte bütün sanayiye yayıldı ve kendi hızını kendisi tutan makinenin simgesi oldu. İçinde bugünkü her mekatronik sistemin üç parçası vardı: ölçen (toplar), karar veren (kol oranı) ve uygulayan (vana). İki de kusuru vardı: yük artınca makine hedef hızın biraz altında kalıyordu ve makineler hızlandıkça bazı regülatörler vanayı açıp kapayarak durmadan salınmaya başladı.",
     "Bu salınımın ilk sistematik kararlılık analizini, elektromanyetizmanın denklemlerini yazan James Clerk Maxwell yaptı. 1868'de yayımlanan <em>On Governors</em> (Regülatörler Üzerine) makalesinde regülatörün hareketini diferansiyel denklemlerle yazdı ve sistemin sakinleşip sakinleşmeyeceğinin bu denklemlerin köklerine bağlı olduğunu gösterdi. Basit durumlar için koşulları buldu, genel problemi ise matematikçilere bıraktı. Edward Routh 1877'de Adams Ödülü'nü kazanan denemesinde, Adolf Hurwitz ise 1895'te ondan bağımsız olarak bu soruyu çözdü: bir sistemin kararlı olup olmadığını denklemi çözmeden söyleyen ölçütler buldular. Kontrol kuramı, bir buhar makinesinin titremesinden doğdu.",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["koordinat-farkindan-semt-acisi"] = {
+  "predict": "Kuzeyden başlayıp saat yönünde döndüğünde hedefi kaç derecede bulacaksın?",
+  "transfer": {
+    "prompt": "Bir yürüyüş rotası ızgarada 300 metre doğuya, 300 metre güneye ilerliyor. Başlangıçtan bitişe çizilen doğrunun semt açısı kaç derecedir? Geriye bakınca kaç derece okursun?",
+    "answer": "Eşit doğu ve güney bileşenleri doğrultuyu güneydoğuya taşır. Kuzeyden saat yönünde 90° dönerek doğuya, 45° daha dönerek hedefe ulaşırsın. Ters doğrultu 180° ötede, yani 315°’dedir."
+  },
   "slug": "koordinat-farkindan-semt-acisi",
   "title": "Koordinat Farkından Semt Açısı",
   "field": "Yer ve Çevre Bilimleri",

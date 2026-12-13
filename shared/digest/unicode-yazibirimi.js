@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["unicode-yazibirimi"] = {
+  "predict": "Tek işareti parçalarına ayırdığında kaç kod noktası ve kaç UTF-16 birimi çıkacak?",
+  "transfer": {
+    "prompt": "İki harflik bir kutuya “gü” yazıyorsun. Ü harfini önce u, ardından birleştirici iki nokta yazarak oluşturunca kutu son işareti reddediyor. Sayaç neyi yanlış saymış olabilir?",
+    "answer": "Ekranda iki harf görsen de bu yazımda üç kod noktası vardır. Sınırı iki kod noktasına uygularsan ü harfinin noktalarını dışarıda bırakırsın. Yazıbirim kümelerini sayarsan u ile üstündeki noktaları tek birim olarak korursun."
+  },
   "slug": "unicode-yazibirimi",
   "title": "Bir Harfi Kaç Birimde Sayarız?",
   "field": "Bilgisayar Bilimi",

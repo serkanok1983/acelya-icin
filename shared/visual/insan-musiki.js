@@ -274,7 +274,7 @@
       "Yönü tersine çevir",
       "Çevrimde re'den do'ya iki yarım ses aşağı inilir. Başlangıç perdesi sabit kalır.",
       "Son aralığı izle",
-      "İlk ezgide yukarı üç, çevrimde aşağı üç yarım ses vardır. Korunan, aralığın büyüklüğüdür.",
+      "İkinci adımda mi’den sol sesine üç yarım ses çıkılır. Çevrimde do’dan la’ya üç yarım ses inilir. İki aralık aynı büyüklükte.",
     ],
     [
       "kanonda-giris-araligi",
@@ -294,7 +294,7 @@
       "Yayı tersine çevir",
       "İkinci icrada en güçlü mi başta gelir. Başlangıç araları ve süreler korunur.",
       "Perdeyi ayır",
-      "Tuşun değişmemesi, duyulan farkın ses yüksekliğiyle ilgili olduğunu görünür kılar.",
+      "Her seferinde aynı tuşa basıldığı için perde sabit kalır. Halkanın büyüklüğü sesin gürlüğünü gösterir.",
     ],
     [
       "pedal-sesi-ve-armoni",
@@ -302,7 +302,7 @@
       "Pes teli izle",
       "Pedallı icrada alttaki do 1,2 saniye sürer.",
       "Üst çiftleri ayır",
-      "Do–mi, re–fa, mi–sol çiftleri değişirken gövdesi uzun pes iz sürer.",
+      "Üstte do–mi, re–fa ve mi–sol çiftleri sırayla duyulur. Alttaki uzun şerit, pes do sesinin bu üç çift boyunca sürdüğünü gösterir.",
       "Alttaki sesi değiştir",
       "Öteki icrada pes ses de do–re–mi diye ilerler. Üst çiftlerin zamanlarını karşılaştır.",
     ],
@@ -334,9 +334,9 @@
     "İki icrayı ortak zaman cetveline yerleştir. Notanın kendi süresiyle bütün cümlenin süresi arasındaki oranı gör.",
     "Re perdesinden çıkan iki çizgi birer ayna görüntüsü oluşturuyor. Notalar değişirken hangi uzaklıklar korunuyor?",
     "Öncü ve takipçi aynı ezgiyi ayrı zamanlarda söylüyor. İkinci giriş çizgisini kaydır.",
-    "Dört mi notasının ses zarflarını karşılaştır. Yüksekliği değişen şeyin perde mi, gürlük mü olduğunu klavyede denetle.",
+    "Dört mi notasını dinle. Klavyede basılan tuş ile tuşun üzerinde açılan halkayı karşılaştır.",
     "Üstteki ses çiftleri değişirken en alttaki teli izle. Pes ses yerinde kalınca ne duyuluyor?",
-    "Bir sus dört vuruşluk cümlede hangi konumu tutuyor? Sessiz gözün yerini karşılaştır.",
+    "Dört vuruşluk bir cümlede bir vuruş sessiz geçiyor. Hangi vuruşta hiçbir tuşun yanmadığına bak.",
     "Dört notayı önce bir yönde sonra öteki yönde izle. Son nota ilk konuma nasıl geliyor?",
   ];
   const scenes = {};

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["girdi-cikti-gereksinimi"] = {
   "slug": "girdi-cikti-gereksinimi",
+  "predict": "Teslim edilecek 80 parça için toplam üretim hangi değere yaklaşacak?",
+  "transfer": {
+    "prompt": "Bir adada üretilen elektriğin dörtte biri santralin kendi ihtiyacına ayrılıyor. Evlere 90 birim enerji vermek için 90’a yüzde 25 eklemek yeterli mi?",
+    "answer": "Evlere ulaşan 90 birim, toplam üretimin dörtte üçüdür. Üretim bu yüzden 90 ÷ 0,75 = 120 birim olmalı. Bunun 30 birimi santralde kullanılır."
+  },
   "title": "Girdi–Çıktı Modelinde Brüt Üretim",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

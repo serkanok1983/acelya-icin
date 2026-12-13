@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hanoi-kuleleri"] = {
   slug: "hanoi-kuleleri",
+  predict: "En büyük disk kaçıncı hamlede hareket eder, o sırada diğer diskler nerededir?",
+  transfer: {
+    prompt: "Üç çubuklu Hanoi oyununda bir arkadaşın dört diski en az hamleyle taşırken en büyük diski altıncı hamlede oynattığını söylüyor. Bu mümkün mü?",
+    answer: "En büyük disk hareket etmeden önce üzerindeki üç disk başka bir çubukta toplanmış olmalı. Üç diski taşımak en az yedi hamle sürer. Bu yüzden en büyük disk en erken sekizinci hamlede oynayabilir."
+  },
   title: "Hanoi Kuleleri: Kendini Çağıran Bulmaca",
   field: "Oyun",
   level: "Lise–Lisans",

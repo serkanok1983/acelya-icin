@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yanitlamama-ve-grup-agirliklari"] = {
+  "predict": "Mahalleleri eşit ağırlıkla hesaplarsan süre ham ortalamaya göre hangi yönde değişecek?",
+  "transfer": {
+    "prompt": "Bir tiyatroda seyircilerin dörtte biri öğrenci. Ankete ise öğrenciler ve diğer seyirciler eşit sayıda katılıyor. Grupların ortalama puanları sırasıyla 8 ve 4 ise seyirci dağılımına göre düzeltilmiş ortalama kaçtır?",
+    "answer": "Yanıtları doğrudan birleştirince iki grup eşit ağırlık alır ve ortalama 6 çıkar. Seyirci paylarını kullanırsan 8 × 0,25 + 4 × 0,75 = 5 bulursun. Bu düzeltme her grubun içindeki yanıtlamama sorununu tek başına çözmez."
+  },
   "slug": "yanitlamama-ve-grup-agirliklari",
   "title": "Yanıtlamama ve Grup Ağırlıkları",
   "field": "Matematik",

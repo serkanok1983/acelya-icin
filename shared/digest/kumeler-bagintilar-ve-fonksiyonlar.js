@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kumeler-bagintilar-ve-fonksiyonlar"] = {
+  "predict": "C kitabının raflarını eklediğinde eşleme hâlâ bir fonksiyon olacak mı?",
+  "transfer": {
+    "prompt": "Kütüphanede her kitap nüshasının tek bir raf kodu var. Aynı rafta çok sayıda kitap bulunuyor. Nüshadan rafa ve raftan nüshaya giden eşlemelerden hangisi fonksiyondur?",
+    "answer": "Her nüshanın tek bir raf kodu olduğundan ilk eşleme fonksiyondur. Birden fazla nüsha aynı kodu paylaşabilir. Yönü tersine çevirince tek bir raf için birden çok nüsha çıktığı için fonksiyon koşulu bozulur."
+  },
   slug: "kumeler-bagintilar-ve-fonksiyonlar",
   title: "Kümeler, Bağıntılar ve Fonksiyonlar: Matematiğin Ortak Dili",
   field: "Matematik",

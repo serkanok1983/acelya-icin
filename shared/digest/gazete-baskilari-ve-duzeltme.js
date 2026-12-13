@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gazete-baskilari-ve-duzeltme"] = {
   "slug": "gazete-baskilari-ve-duzeltme",
+  "predict": "İki baskıyı sıraya koyduğunda toplantı duyurusunda hangi farkı bulmayı beklersin?",
+  "transfer": {
+    "prompt": "Gazetenin aynı gün çıkan iki baskısından biri konseri iptal edilmiş, öteki ertelenmiş gösteriyor. “O sabah mahalle ne duydu?” sorusunu hangi kayıt aydınlatır?",
+    "answer": "Önce baskı saatlerini ve hangi nüshanın mahalleye dağıtıldığını araştırırım. Sonraki düzeltme, sabah okurlarının eline geçmiş olmayabilir. Konserin sonunda yapılıp yapılmadığını ise etkinlik kaydıyla ayrıca sınarım."
+  },
   "title": "Gazete Baskıları ve Düzeltme Haberi",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",

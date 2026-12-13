@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["epistemoloji"] = {
   slug: "epistemoloji",
+  predict: "Seçtiğin nesneye bakarak kuzgunların rengi hakkında ne kadar bilgi edineceksin?",
+  transfer: {
+    prompt: "İstasyondaki ekran dünden beri aynı saati gösteriyor. Tam o saatte ekrana bakıp doğru zamanı söylüyorsun. Saati bildiğini söyleyebilir misin?",
+    answer: "İnancın doğru ve normalde güvenilir saydığın bir göstergeye dayanıyor. Oysa bir dakika sonra aynı yöntem seni yanıltacaktı. Doğru sonuca tesadüfen ulaşmış olman, bilginin hangi koşulları gerektirdiğini tartışmaya açar."
+  },
   title: "Epistemoloji: Bilmek, Şans ve Şüphe",
   field: "Felsefe ve Mantık",
   level: "Lise–Lisans",

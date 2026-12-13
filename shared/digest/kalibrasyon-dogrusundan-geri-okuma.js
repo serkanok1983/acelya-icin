@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kalibrasyon-dogrusundan-geri-okuma"] = {
   "slug": "kalibrasyon-dogrusundan-geri-okuma",
+  "predict": "Önce sıfır kaymasını giderip sonra ölçeğe bölersen 54 okuması kaç dereceye karşılık gelir?",
+  "transfer": {
+    "prompt": "Boş bir tartı 10 gram, 100 gramlık bir ağırlıkla 120 gram gösteriyor. Tartı doğrusal çalışıyorsa ekrandaki 65 gram hangi gerçek kütleye karşılık gelir?",
+    "answer": "Boş tartının gösterdiği 10 gramı çıkarınca geriye 55 kalır. Gerçek kütledeki 100 gramlık artış ekrana 110 gram olarak yansıdığı için 55’i 1,1’e bölersin. Sonuç 50 gramdır."
+  },
   "title": "Kalibrasyon Doğrusunu Tersten Okumak",
   "field": "Fizik",
   "level": "Lise–Lisans",

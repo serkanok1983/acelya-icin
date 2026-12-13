@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
+  "predict": "Küçük dairenin haritadaki alanı ekvatordaki görünümünün kaç katına çıkacak?",
+  "transfer": {
+    "prompt": "Bir Mercator haritasında küçük bir parkın bulunduğu yerde uzunluklar ekvator ölçeğine göre 1,5 kat büyük görünüyor. Haritadan aynı ölçekle 9 hektar okuduysan parkın gerçek alanı yaklaşık kaç hektardır?",
+    "answer": "Büyütme iki doğrultuda da etkili olduğundan alan çarpanı 1,5 × 1,5 = 2,25 olur. Haritada okuduğun 9 hektarı bu çarpana bölünce 4 hektar elde edersin. Hesap, park boyunca ölçeğin yaklaşık sabit olduğunu varsayar."
+  },
   "slug": "mercator-izdusumunde-yerel-alan",
   "title": "Mercator İzdüşümünde Yerel Alan",
   "field": "Yer ve Çevre Bilimleri",

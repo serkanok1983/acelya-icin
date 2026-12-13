@@ -321,11 +321,11 @@
     [
       [
         "İki sınırı kur",
-        "İçteki yay kirişten uzun, dıştaki teğet yolu yaydan uzundur. Çokgen çevreleri çemberin çevresini iki yandan sınırlar.",
+        "İki komşu köşeyi birleştiren doğru parçası, yani kiriş, beyaz yaydan kısadır. İki teğet boyunca gidersen yaydan daha uzun bir yol alırsın.",
       ],
       [
         "Kenarları ikiye böl",
-        "Yeni çokgen daha çok doğru parçası kullanır. Turkuaz iç sınır yaya doğru genişlerken altın dış sınır daralır.",
+        "Sağda bir kenarın büyütülmüş kesitini izle. Kirişin ortası yaya yükselirken dıştaki sivri köşeyi yeni bir teğet kesiyor. Her turda kenar sayısı iki katına çıkıyor.",
       ],
       [
         "Aralığı oku",
@@ -333,25 +333,43 @@
       ],
     ],
     (g, t) => {
-      const n = (g.choice ? 3 : 6) * 2 ** Math.min(4, Math.floor(t * 4.999)),
-        r = 90,
-        x = 288,
-        y = 193;
-      g.circle(x, y, r, null, C.white, 2);
-      for (const [off, R, color] of [
-        [0, r, C.ice],
-        [0.5, r / Math.cos(pi / n), C.sun],
-      ]) {
-        const pts = Array.from({ length: n }, (_, i) => [
-          x + R * Math.cos((U * (i + off)) / n),
-          y + R * Math.sin((U * (i + off)) / n),
-        ]);
-        g.path(pts, color, 2, null, true);
+      // Yeni iç köşeyi kirişten yaya taşı. Dış köşeyi iki teğet boyunca kes.
+      const phase = Math.min(3, Math.floor(t * 4));
+      const n = (g.choice ? 3 : 6) * 2 ** phase;
+      const k = part(t * 4 - phase, 0.04, 0.98);
+      const a = pi / n, c = Math.cos(a), s = Math.sin(a);
+      const inner = L(c, 1, k), outer = L(1 / c, 1, k);
+      const tangent = (1 - c * outer) / s;
+      const point = (i, r, d = 0) => {
+        const angle = (2 * i + 1) * a - pi / 2;
+        return [202 + 83 * (r * Math.cos(angle) - d * Math.sin(angle)),
+          180 + 83 * (r * Math.sin(angle) + d * Math.cos(angle))];
+      };
+      const inside = [], outside = [];
+      for (let i = 0; i < n; i++) {
+        inside.push(point(i, c, -s), point(i, inner));
+        outside.push(point(i, outer, -tangent), point(i, outer, tangent));
       }
-      ink(g, 592, 136, F(n * Math.sin(pi / n), 6), 25, C.ice);
-      ink(g, 592, 188, "<  π  <", 23);
-      ink(g, 592, 240, F(n * Math.tan(pi / n), 6), 25, C.sun);
-      note(g, "Yarıçap · 1", "Her çokgende " + n + " kenar");
+      g.path(outside, C.sun, 3, "#ffc46d20", true);
+      g.circle(202, 180, 83, C.night, C.white, 2);
+      g.path(inside, C.ice, 3, "#75ded022", true);
+      // Tek dilimi büyüt. İlk kiriş ile eski dış köşe her turda aynı yüksekliğe ölçeklenir.
+      ink(g, 567, 44, "Bir kenara yakından bak", 21);
+      const y = v => L(211, 76, (v - c) / (1 / c - c));
+      const edge = (v, d) => [567 + 162 * d / s, y(v)];
+      dash(g, 405, 211, 729, 211);
+      pathFn(g, d => edge(Math.sqrt(1 - d * d), d), -s, s, C.white, 2);
+      g.path([edge(c,-s), edge(inner,0), edge(c,s)], C.ice, 4);
+      g.path([edge(c,-s), edge(outer,-tangent), edge(outer,tangent), edge(c,s)], C.sun, 4);
+      token(g, ...edge(inner,0), C.ice);
+      token(g, ...edge(outer,tangent), C.sun);
+      token(g, ...edge(outer,-tangent), C.sun);
+      const low = n * Math.hypot(s, inner - c);
+      const high = n * (Math.hypot(s - tangent, outer - c) + tangent);
+      ink(g, 463, 274, F(low, 6), 21, C.ice);
+      ink(g, 567, 274, "< π <", 20);
+      ink(g, 672, 274, F(high, 6), 21, C.sun);
+      note(g, k === 1 ? 2 * n + " kenar" : n + " → " + 2 * n + " kenar", "Fark ≈ " + F(high - low, 6));
     },
     {
       label: "Başlangıç çokgeni",

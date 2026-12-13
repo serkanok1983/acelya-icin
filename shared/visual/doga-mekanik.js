@@ -374,14 +374,14 @@
   );
   add(
     "donme-dinamigi-ve-acisal-momentum",
-    "Kısalan yarıçap, hızlanan dönüş",
-    "Sürtünmesiz bir platformda iki eş kütle merkeze çekiliyor. Aynı açısal momentumun farklı hızlarda taşındığını izle.",
+    "Kütlelerin izinden dönüş hızına",
+    "İki eş kütle merkeze çekilirken geride eşit zaman aralıklarıyla iz bırakıyor. Sağdaki şeritlerde yarıçapı ve açısal hızı başlangıç değerleriyle karşılaştır.",
     [
-      ["Kütleyi uzağa koy", "İki eş kütle eksenden uzaktayken dönme eylemsizliği büyüktür."],
-      ["İçeri çek", "Kütleler simetrik biçimde merkeze yaklaşır. Dış torkun sıfır olduğu varsayılır."],
+      ["Kütleyi uzağa koy", "İki kütleyi merkeze bağlayan çubuklar aynı uzunlukta. Başlangıçta birim zamandaki dönüş açısını ölçü al. Şeritlerdeki kesikli çizgiler ilk değerleri gösteriyor."],
+      ["İçeri çek", "Merkezden art arda iki iz noktasına doğru birer çizgi çektiğini düşün. Aralarındaki açı büyüdükçe aynı sürede daha fazla dönüyorsun. Platforma dışarıdan tork uygulanmıyor."],
       [
         "Son turu izle",
-        "Yarıçap yarıya indiğinde, platformun eylemsizliği ihmal edilirse iki noktasal kütlenin açısal hızı dört katına çıkar.",
+        "Kütlelerin eksene uzaklığı yarıya inince eylemsizlik momenti dörtte bire düşer. Açısal momentum korunduğu için açısal hız dört katına çıkar. Bu hesapta platformun kendi eylemsizliğini ihmal ettik.",
       ],
     ],
     (p, t) => {
@@ -389,7 +389,7 @@
         u = 1 - reduction * t,
         r = 117 * u,
         a = (tau * 0.8 * (1 / u - 1)) / reduction,
-        x = 328,
+        x = 211,
         y = 199;
       p.dot(x, y, 138, deep, dim, 2);
       for (let i = 0; i < 24; i++) {
@@ -402,15 +402,30 @@
           faint,
         );
       }
+      const position = (s, side) => {
+        const v = 1 - reduction * s,
+          angle = tau * 0.8 * s / v;
+        return [x + side * 117 * v * Math.cos(angle), y + side * 117 * v * Math.sin(angle)];
+      };
       for (const side of [-1, 1]) {
+        const color = side > 0 ? sun : sea;
+        p.trace((s) => position(s, side), 0, t, color + "80", 2, 100);
+        for (let i = 0; i <= 26 * t; i++) p.dot(...position(i / 26, side), 4, color);
         const X = x + side * r * Math.cos(a),
           Y = y + side * r * Math.sin(a);
         p.line(x, y, X, Y, sky, 4);
-        p.dot(X, Y, 15, sun);
+        p.dot(X, Y, 15, color);
         p.dot(X - 4, Y - 4, 3, white);
       }
       p.dot(x, y, 7, sea);
-      p.labelPair(608, 182, "r / r₀ = " + fmt(u, 2), "ω / ω₀ = " + fmt(1 / u ** 2, 2), sun);
+      for (const [j, title, ratio, color] of [[0, "Yarıçap", u, sky], [1, "Açısal hız", 1 / u ** 2, sun]]) {
+        const Y = 117 + j * 119;
+        p.text(410, Y, title, 23, white, "left");
+        p.text(720, Y, "× " + fmt(ratio, 2), 26, color, "right");
+        p.box(410, Y + 24, 308, 22, deep, dim);
+        p.box(410, Y + 24, 77 * ratio, 22, color);
+        p.dash(487, Y + 13, 487, Y + 61, white);
+      }
     },
     {
       label: "Kütlelerin son yarıçapı",

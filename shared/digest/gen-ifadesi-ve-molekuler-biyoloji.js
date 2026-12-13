@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gen-ifadesi-ve-molekuler-biyoloji"] = {
   slug: "gen-ifadesi-ve-molekuler-biyoloji",
+  predict: "Son ileti kaybolduktan sonra sarı işaretlerin sayısında nasıl bir değişim beklersin?",
+  transfer: {
+    prompt: "Bir hücre modelinde belirli bir proteinin molekül sayısı saatlerce değişmiyor. Başlangıçtaki moleküllerin hâlâ orada olduğunu söyleyebilir misin?",
+    answer: "Üretim ve yıkım dengedeyse toplam sayı sabit kalırken tek tek moleküller değişebilir. Bunu aynı su düzeyini koruyan, musluğu ve gideri açık bir lavaboya benzetebilirsin. Su düzeyindeki değişim, giren ve çıkan su miktarları arasındaki farkı yansıtır."
+  },
   title: "Gen İfadesi: DNA'dan Proteine, Anahtardan Saate",
   field: "Biyoloji",
   level: "Lise–Lisans",

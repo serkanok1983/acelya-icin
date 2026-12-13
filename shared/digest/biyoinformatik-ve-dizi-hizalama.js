@@ -8,6 +8,11 @@ window.ACELYA_DIGEST["biyoinformatik-ve-dizi-hizalama"] = {
   tagline:
     "Gerçek insülin ve globin dizilerinde gen ara, hizalama tablosunu göz göz doldur, bir benzerliğin şans eseri olup olmadığını karıştırarak ölç ve uzaklıklardan soy ağacı kur.",
   hook: "İki yedi harflik dizi, GCATGCG ile GATTACA, 48 639 farklı biçimde alt alta yazılabilir. UniProt'taki 142 ve 147 harflik hemoglobin α ve β dizileri için sayı yaklaşık 1,9 × 10¹⁰⁹'dur. Yine de bilgisayar en iyi hizalamayı göz açıp kapayıncaya kadar bulur. Nasıl? Ve bulduğu benzerlik gerçekten ortak bir atadan mı geliyor, yoksa rastlantı mı?",
+  predict: "Boşluğu seçtiğin yere koyduğunda kaç renk çifti tam karşı karşıya gelir?",
+  transfer: {
+    prompt: "Bir metnin iki kopyasında “KARTAL” ve “KARAL” sözcüklerini buldun. Harfleri yalnız soldan başlayarak eşleştirirsen hangi benzerlik gözden kaçar?",
+    answer: "Dördüncü konumdan sonra harfler bir basamak kayar. Kısa sözcüğü “KAR–AL” biçiminde hizalarsan son iki harfin de ortak olduğunu görürsün. Araya boşluk koymanın bedeli, hangi hizalamanın daha yüksek puan alacağını etkiler."
+  },
   bigIdea:
     "Dizi karşılaştırmak, bir puanlama kuralı seçip en iyi hizalamayı dinamik programlamayla bulmak ve ardından bu puanın rastgele dizilerle açıklanıp açıklanamayacağını sormaktır; ağaç kurmak ise bu karşılaştırmalardan çıkan uzaklıkları, varsayımlarını bilerek yorumlamaktır.",
   story: [

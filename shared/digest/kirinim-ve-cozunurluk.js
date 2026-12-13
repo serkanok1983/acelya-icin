@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirinim-ve-cozunurluk"] = {
+  "predict": "Açıklık büyüdükçe iki ışık lekesinin arasında nasıl bir çukur oluşur?",
+  "transfer": {
+    "prompt": "Aynı dalga boyunda çalışan iki ideal teleskoptan birinin ayna çapı diğerinin iki katı. Uzak bir çift yıldızı ayırt etmek için hangisini seçersin?",
+    "answer": "Büyük ayna bu gözlem için daha elverişlidir. Dairesel açıklıkta kırınımın belirlediği en küçük ayırma açısı, çap ikiye katlanınca yarıya iner. Atmosferdeki çalkantı bu kazancı gözlem sırasında sınırlayabilir."
+  },
   slug: "kirinim-ve-cozunurluk",
   title: "Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe",
   field: "Fizik",

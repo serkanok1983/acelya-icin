@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
   "minutes": 35,
   "tagline": "Bir renk sözcüğü tepkiyi niçin geciktirebilir? Sentetik Stroop verisini çöz, sonra Beck ve Ellis’in olayla yorum arasına koyduğu ayrımı incele.",
   "hook": "MAVİ sözcüğü turuncu renkle yazıldığında yazının rengini söyle. Konuşma, algı ve dikkat aynı anda farklı yanıtlar önerdiğinde fark ölçülebilir mi?",
+  "predict": "Mürekkep rengini söylerken ağzından çıkan ilk sözcük ekrandakiyle aynı mı olacak?",
+  "transfer": {
+    "prompt": "Bir arkadaşın mesajını okudu ama yanıt vermedi. “Bana kızmış” düşüncesini, gözlediğin olaydan nasıl ayırırsın?",
+    "answer": "Okundu işareti ve yanıtın henüz gelmemesi kaydedebildiğin iki ayrıntıdır. Kızgınlık, bu ayrıntılara verdiğin olası bir anlamdır. Aynı gözlemin “Şu anda yazacak zamanı yok” yorumuyla da bağdaşması, aradaki farkı gösterir."
+  },
   "bigIdea": "Bir bilişsel süreç deneyde ölçülebilen bir hipotezle, klinik bağlamda ise olay ile ona verilen anlamı ayıran bir kuramla ele alınabilir.",
   "story": [
     "Bilişsel psikoloji, algı, bellek ve dildeki işlemleri gözlenebilir davranıştan hareketle açıklamaya çalışır. Stroop’un 1935 deneylerinde sözcüğü okumak ile mürekkep rengini adlandırmak ayrı görevlerdi. Uyuşmayan sözcük, renk adlandırmayı yavaşlatabilir. Tepki süresi, farklı zorluktaki görevleri karşılaştırmanın bir yoludur.",

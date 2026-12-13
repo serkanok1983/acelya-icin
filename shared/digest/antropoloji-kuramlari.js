@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["antropoloji-kuramlari"] = {
   "minutes": 45,
   "tagline": "Bir töreni var olan işleviyle, geçmişiyle, anlatı yapısıyla veya ona verilen anlamla incele. Dört antropolojik yaklaşımı karşılaştır.",
   "hook": "Bir mahalle her yıl aynı nesneyi başka bir komşuya devrediyor. Nesnenin dolaşımını kaydetmek, törenin onlar için ne ifade ettiğini açıklamaya yeter mi?",
+  "predict": "Kayıt sonunda kap kimde olacak ve bu gözlem hediye yorumunu ne kadar destekleyecek?",
+  "transfer": {
+    "prompt": "Bir araştırmacı, pazarda satıcıların ilk müşteriye para üstünü iki elle verdiğini gözlüyor. Bu hareketi hemen “saygı göstergesi” diye kaydetmeden önce neyi araştırmalı?",
+    "answer": "Önce günün ilerleyen saatlerinde aynı hareketin tekrarlanıp tekrarlanmadığını izleyebilir. Ardından satıcıların ve müşterilerin bu davranışı nasıl açıkladığını sorabilir. Hareketin ilk satışa özgü bir anlamı varsa bunu yalnız elin konumundan çıkaramayız."
+  },
   "bigIdea": "Etnografide gözlem, tarihsel iz, karşılaştırılabilir ilişki ve katılanın yorumu farklı türde kanıt sunar.",
   "story": [
     "Malinowski Batı Pasifik Argonautları’nda (1922) uzun süreli alan çalışmasını ve Kula değişim ilişkilerini betimledi. Boas 1920 tarihli Etnoloji Yöntemleri yazısında benzer görünümlerin farklı tarihsel yollarla ortaya çıkabileceğini vurguladı. Her iki yaklaşım da araştırmacının kanıtı hangi ölçekte topladığına dikkat çeker.",

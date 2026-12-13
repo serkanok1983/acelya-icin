@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kisilik-kuramlari"] = {
+  "predict": "Öğrencinin yanında kaç konuşma işareti belirecek ve bunlar sana ne düşündürecek?",
+  "transfer": {
+    "prompt": "Bir öğrenci kalabalık bir tartışmada hiç konuşmuyor, küçük grupta ise sözü sık sık alıyor. Tek derse bakıp dışadönüklüğü hakkında nasıl bir sonuca varabilirsin?",
+    "answer": "İki ortamda söz alma sıklığının değiştiğini söyleyebilirsin. Kalıcı bir eğilimi değerlendirmek için farklı günlerde benzer durumları karşılaştırmak gerekir. Grup büyüklüğü ve konuya aşinalık da davranışı etkileyebilir."
+  },
   "slug": "kisilik-kuramlari",
   "title": "Kişilik Kuramları ve Bireysel Farklar",
   "field": "Zihin ve Davranış",

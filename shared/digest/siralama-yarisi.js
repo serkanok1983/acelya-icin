@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["siralama-yarisi"] = {
   slug: "siralama-yarisi",
+  predict: "İki yöntem de son sırayı kurana kadar kaç yuvaya yazar?",
+  transfer: {
+    prompt: "Bir sıralama yöntemi 30 karşılaştırma ve 10 yazma, diğeri 15 karşılaştırma ve 20 yazma işlemi yapıyor. Bir yazma üç karşılaştırma kadar zaman alırsa yarışı hangisi kazanır?",
+    answer: "İlk yöntemin maliyeti 30 + 30, ikincininki 15 + 60 birimdir. İlk yöntem daha az zaman alır. İşlemleri eşit ağırlıkta saysaydın bu kez 35 işlemle ikinci yöntem öne geçerdi."
+  },
   title: "Sıralama: Yarışın Ölçüsü Ne?",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",
   minutes: 32,
   tagline: "Aynı sekiz kayıt, üç yöntem ve üç ayrı iş sayacı. Karşılaştırma ile yazmayı ayır; pivot seçiminin, tamponun ve girdi boyutunun sonucu nasıl değiştirdiğini hesapla.",
-  hook: "Sekiz kayıt zaten sıralı. Kabarcık yöntemi 7 karşılaştırmayla bitirirken adı Hızlı olan yöntem 28 karşılaştırma yapıyor. İsimler kazananı söylemiyorsa, adil bir yarışta neyi ölçmeliyiz?",
-  bigIdea: "Bir algoritmanın maliyeti, uygulanan sürüm, girdi ailesi ve açıkça tanımlanmış işlem modelinin birlikte verdiği sonuçtur; animasyonun bitiş zamanı evrensel hız ölçüsü değildir.",
+  hook: "Üç kartı küçükten büyüğe diz. Bunu bir kez yalnızca yan yana duranları değiştirerek, bir kez de en küçüğü seçip başa taşıyarak yap. İki yöntem de aynı sırayı buluyor. Peki kartları kaç kez yerinden kaldırdın?",
+  bigIdea: "Bir sıralama yönteminin maliyetini ölçmek için önce sayacağın işleri seç. <strong>Karşılaştırma</strong> iki değerin sırasını belirler. <strong>Yazma</strong> bir yuvaya değer kaydeder. Aynı girdide iki yöntem eşit sayıda karşılaştırma yapıp farklı sayıda yazma gerektirebilir.",
   story: [
     "Bir bilgisayarın önünde beklemek ile algoritmanın ne kadar iş yaptığını anlamak aynı deney değildir. Çizim, ekran yenileme ve seçilen oynatma hızı bekleme süresine karışır. Bu laboratuvarda üç yöntem aynı başlangıç dizisinin ayrı kopyalarını alır; ortak bütçe karşılaştırma ve yazma olaylarını ilerletir. Böylece farklı sonuçların farklı girdilerden doğması engellenir.",
     "MIT'nin 2015 tarihli Algoritma Tasarımı ve Analizi dersinde hızlı sıralama tek bir reçete olarak sunulmaz: uç pivot, medyana dayalı pivot ve rastgele pivot ayrı incelenir. İlk veya son elemanı seçen sürümün sıralı girdide nasıl dengesiz bölündüğü gösterilir. Buradaki Hızlı, son pivotlu iki parçalı Lomuto sürümüdür; dersteki üç parçalı anlatımın eşit anahtar davranışı ona aynen aktarılamaz.",

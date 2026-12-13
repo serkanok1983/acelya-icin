@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
   "minutes": 25,
   "tagline": "Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
   "hook": "Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
+  "predict": "Gösterge aynı değerde kalırken gerçek konum ne genişlikte bir aralıkta değişebilir?",
+  "transfer": {
+    "prompt": "En yakın 5 grama yuvarlayan bir terazi iki paketi ayrı ayrı 100’er gram gösteriyor. İkisini birlikte tartınca ekranda 205 gram yazması mümkün mü?",
+    "answer": "Her paketin gerçek kütlesi 102 gram olabilir. Ayrı tartımlarda bu değer 100 grama yuvarlanırken toplam 204 gram, 205 grama yuvarlanır. Önce toplamakla önce yuvarlamak farklı sonuçlar verebilir."
+  },
   "bigIdea": "En yakın göstergeye yuvarlamada yarım adım bir hata sınırıdır; düzgün modelden elde edilen standart belirsizlik daha küçüktür.",
   "story": [
     "Atölyede dört mastar var. Eğitim modelinde kalınlıklarını 10,12, 10,24, 10,37 ve 10,48 mm olarak biliyoruz. Sayısal gösterge, her birini seçtiğin adımın en yakın katına yuvarlıyor. Aynı mastarları farklı bir ekranda okuyor gibi adımı değiştir.",

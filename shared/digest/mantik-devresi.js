@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mantik-devresi"] = {
+  "predict": "Alt girişe bu değeri verdiğinde hangi kapının çıkışı yanar?",
+  "transfer": {
+    "prompt": "Bir serginin girişinde düğmeye kısa süre basınca bir ışık yanıyor ve görevli sıfırlayana kadar yanık kalıyor. Işığın durumunu o andaki iki düğme konumundan çıkarabilir misin?",
+    "answer": "İki düğme de serbestken ışık ziyaretçi gelmeden önce sönük, ziyaretçi geçtikten sonra yanık olabilir. Devrenin daha önce ne olduğunu saklaması gerekir. Geri beslemeli bir devre bu tek bitlik hafızayı sağlayabilir."
+  },
   slug: "mantik-devresi",
   title: "Mantık Devresi: Kapılardan Hesaplamaya",
   field: "Bilgisayar Bilimi",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["mantik-devresi"] = {
   tagline:
     "Yedi küçük kapı, iki voltaj seviyesi, bir doğruluk tablosu: 1847'de bir ayakkabıcının oğlunun kurduğu cebir, 1937'de 21 yaşındaki bir öğrencinin elinde devreye dönüştü. Bugün cebinde milyarlarca kopyası var.",
   hook:
-    "Elinde yalnızca tek çeşit parça olsa, hepsi birbirinin tıpatıp aynısı, bunlardan bir hesap makinesi yapabilir misin? Yapabilirsin; parçanın adı NAND. Apollo'yu Ay'a götüren bilgisayarın mantığı da neredeyse bütünüyle tek tür kapıdan, binlerce NOR'dan örülmüştü. Bu sayfanın beş sekmesi aynı yolun duraklarıdır: tabloyu yaz, devreyi kur, sadeleştir, eldeyi ölç, sonra çıkışı girişe bağla ve devrenin <em>hatırladığını</em> gör.",
+    "İki anahtarın ve iki lamban var. Yalnızca bir anahtara basınca ilk lamba, ikisine birden basınca ikinci lamba yanıyor. Bir hesap makinesi toplama yaparken bu düzenekten nasıl yararlanabilir?",
   bigIdea:
-    "Geri beslemesiz her mantık devresi bir <strong>doğruluk tablosudur</strong>: n giriş için 2<sup>n</sup> satır, her satırda tek bir çıkış. Kapıları birleştirmek tabloları birleştirmektir; çıkışı girişe geri bağladığın an tablo yetmez olur ve <em>hafıza</em> doğar.",
+    "Geri beslemesiz bir mantık devresinde girişler, çıkışların değerini belirler. <strong>Doğruluk tablosu</strong> her olası giriş birleşimi için bu değerleri gösterir. Bazı geri beslemeli devreler önceki bir durumu saklar. Bu durumda çıkışı bulmak için bellekteki bilgiyi de bilmen gerekir.",
   story: [
     "George Boole 1815'te İngiltere'nin Lincoln kentinde bir ayakkabıcının oğlu olarak doğdu; üniversitede hiç okumadı, dilleri ve matematiği büyük ölçüde kendi başına öğrendi, on altı yaşında öğretmenlik yaparak ailesini geçindirdi. 1847'de <em>The Mathematical Analysis of Logic</em>, 1854'te <em>An Investigation of the Laws of Thought</em> adlı kitaplarında garip bir cebir önerdi: değişkenler yalnızca 0 ya da 1 olabiliyor, x·x = x oluyor, 've' çarpma gibi, 'veya' toplama gibi davranıyordu. Boole bunu düşüncenin yasalarını yazmak için yapmıştı; aklında devre diye bir şey yoktu. 1849'da Cork'taki Queen's College'ın ilk matematik profesörü oldu; 1864'te, 49 yaşında, yağmur altında derse yürüdükten sonra hastalanıp öldü. Cebri yaklaşık seksen yıl boyunca daha çok mantıkçıların ve matematikçilerin konusu olarak kaldı.",
     "1937'de MIT'de yüksek lisans yapan 21 yaşındaki Claude Shannon, Vannevar Bush'un diferansiyel analizörüne, onun röleli denetim devresine bakıyordu. Röle, bir elektromıknatısın çektiği anahtardır: akım var ya da yok, kontak kapalı ya da açık. Shannon lisansta gördüğü Boole cebrini hatırladı ve iki şeyin aynı olduğunu fark etti: seri bağlı iki anahtar 'VE', paralel bağlı iki anahtar 'VEYA' demekti. Tezi <em>A Symbolic Analysis of Relay and Switching Circuits</em> 1938'de yayımlandı ve devre tasarımını deneme yanılmadan cebire çevirdi: artık bir devreyi önce kâğıtta sadeleştirip sonra kurabiliyordun. Fikir havadaydı: Japonya'da Akira Nakashima ve Sovyetler Birliği'nde Viktor Şestakov da aynı yıllarda, birbirinden bağımsız olarak anahtarlama devrelerini Boole cebriyle yazmaya girişmişti; dünyaya yayılan ise Shannon'ın tezi oldu. Yine o yıllarda Berlin'de Konrad Zuse, Shannon'dan habersiz, yaklaşık 2600 röleyle çalışan Z3'ü kurdu (1941); saniyede 5–10 vuruşluk saatiyle bu makine, programla yönetilen ilk bilgisayarlardan biriydi.",

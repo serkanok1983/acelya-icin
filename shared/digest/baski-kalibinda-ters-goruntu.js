@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["baski-kalibinda-ters-goruntu"] = {
   "minutes": 25,
   "tagline": "Bir atölye yol ayrımı için yön levhası basacak. Bir yön levhasının baskıda sola bakmasını istiyorsan kalıbın yüzünde oku hangi yöne çevirmelisin?",
   "hook": "Bir yön levhasının baskıda sola bakmasını istiyorsan kalıbın yüzünde oku hangi yöne çevirmelisin?",
+  "predict": "Kalıp yeniden açılırken okun sivri ucu eksenin hangi yanında belirecek?",
+  "transfer": {
+    "prompt": "Bir damganın üzerindeki “R” harfini önce şeffaf bir ara yüzeye, ardından oradan kâğıda aktarıyorsun. Üst kenarlar aynı yönde tutulursa son harf nasıl görünür?",
+    "answer": "İlk aktarımda harfin sağ ve sol tarafları yer değiştirir. İkinci aktarım aynı yansımayı bir kez daha uygular. Böylece kâğıda baktığında harfi başlangıçta damganın yüzünde gördüğün yönde okursun."
+  },
   "bigIdea": "Kalıp ve kâğıdın basılan yüzleri temas sırasında birbirine bakar. Aynı yandan baktığın iki görüntüde yön değişir. Baskıdaki okun üst ve alt oranları korunurken ucu karşı yana geçer.",
   "story": [
     "Bir atölye yol ayrımı için yön levhası basacak. Okun kolay tanınan bir ucu ve düz bir kuyruğu var. Desen doğrudan kabartma kalıptan kâğıda aktarılıyor. Kalıbın yüzüne karşıdan bakarken gördüğün yönle, kâğıdın basılmış yüzündeki yönü birlikte izle.",

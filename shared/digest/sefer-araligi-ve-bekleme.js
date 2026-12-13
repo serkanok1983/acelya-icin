@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["sefer-araligi-ve-bekleme"] = {
   "minutes": 25,
   "tagline": "Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar.",
   "hook": "Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? İki hatta uzun bir gün boyunca saatte aynı sayıda sefer yapılıyor.",
+  "predict": "Günün rastgele bir anında durağa gelen yolcu hangi hatta ortalama ne kadar bekler?",
+  "transfer": {
+    "prompt": "Bir vapurun sefer aralıkları sırayla 5 ve 15 dakika. İskeleye rastgele bir anda gelen yolcunun 10 dakikadan fazla bekleme olasılığı nedir?",
+    "answer": "Kısa aralıkta böyle bir bekleyiş mümkün değildir. Uzun aralığın ilk 5 dakikasında gelenlerse 10 dakikadan fazla bekler. Bu süre 20 dakikalık döngünün dörtte birini kapladığı için aradığın olasılık yüzde 25’tir."
+  },
   "bigIdea": "Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar. Yolcunun ortalama beklemesi, sefer aralıklarının basit ortalamasının yarısını aşabilir.",
   "story": [
     "İki hatta uzun bir gün boyunca saatte aynı sayıda sefer yapılıyor. Birinde otobüsler eşit aralıklarla, öbüründe ise kısa ve uzun aralıklarla geliyor. Yolcu tarifeye bakmadan durağa geliyor ve ilk otobüse binebiliyor. Araçlar sık geldiğinde bile iki düzen arasındaki fark sürer mi?",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kesik-kontur-ve-tamamlama"] = {
+  "predict": "Sağ kenardaki açıklık büyüdükçe iki uç aynı doğrultuda kalacak mı?",
+  "transfer": {
+    "prompt": "Bir fotoğrafta bisiklet tekerleğinin ortasını bir direk örtüyor. Direğin iki yanında görünen yaylardan birini biraz yukarı kaydırsan tekerleği hâlâ tek bir çember gibi görür müsün?",
+    "answer": "İki yayın eğrilikleri aynı kalsa bile uçları artık tek bir çember üzerinde buluşmayabilir. Göz, direğin arkasındaki kısmı tamamlarken hem eğriliği hem de uçların konumunu kullanır. Kayma tek tekerlek yorumunu zayıflatır."
+  },
   "slug": "kesik-kontur-ve-tamamlama",
   "title": "Kesik konturu gözle tamamlamak",
   "field": "Sanat ve Müzik",

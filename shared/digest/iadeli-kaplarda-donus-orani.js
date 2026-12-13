@@ -1,12 +1,17 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iadeli-kaplarda-donus-orani"] = {
   "slug": "iadeli-kaplarda-donus-orani",
+  "predict": "Son iadeden sonra iki rafta ortalama kaçar kap kalmasını beklersin?",
+  "transfer": {
+    "prompt": "Bir şenlikte 400 bardaktan her turda dörtte üçünün geri gelmesi bekleniyor. İki turda toplam 200 bardak kaybetmeyi mi beklersin?",
+    "answer": "İlk tur sonunda elinde ortalama 300 bardak kalır. İkinci turda bunların dörtte birini, yani 75 bardağı daha kaybetmeyi beklersin. İki turdaki beklenen kayıp 175 bardaktır."
+  },
   "title": "İadeli Kapların İkinci Yolculuğu",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır? Aynı dönüş olasılığı her turda kalan kaplara uygulanır.",
-  "hook": "Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır? Bir iade sistemine yüz sağlam kapla başla.",
+  "hook": "Bir şenlikte herkes içeceğini geri dönüşlü bir kapta alıyor. Her turun sonunda eksilen kapların yerine yenisini koymazsan dönüş oranındaki küçük bir fark birkaç tur sonra ne kadar büyür?",
   "bigIdea": "Aynı dönüş olasılığı her turda kalan kaplara uygulanır. Bir başlangıç partisinden sonraki tura ulaşması beklenen kap sayısı tur sayısıyla üstel azalır.",
   "story": [
     "Bir iade sistemine yüz sağlam kapla başla. Her kullanım sonunda kaplar bir sistemde %90, diğerinde %70 olasılıkla geri geliyor. Eksilen kapların yerine yenisi alınmıyor. Seçilen tur sonunda geri dönmüş kapların beklenen sayısını karşılaştır. Sıfırıncı turda iki sistemin neden aynı başlangıç sayısı vardır?",

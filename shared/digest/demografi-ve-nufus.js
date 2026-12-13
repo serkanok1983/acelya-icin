@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["demografi-ve-nufus"] = {
     "Bir ülkenin nüfusu yalnız doğum, ölüm ve göçle değişir; zor olan bunları yaşa göre ölçmek. Toplam doğurganlığı elle topla, yaşam tablosu kur, demografik geçişi gerçek serilerle sına.",
   hook:
     "Japonya'da 1975'te her bin kişiden yılda 6,4'ü ölüyordu; 2023'te 12,3'ü. Aynı yıllarda doğumda yaşam beklentisi 74,4'ten 84,7'ye çıktı (BM WPP 2024). İnsanlar her yaşta daha az ölürken ölüm hızı nasıl iki katına çıkar?",
+  predict: "Otuz yıl sonra aynı doğum kuşağından kaç kişiyi hâlâ bölgede sayabileceksin?",
+  transfer: {
+    prompt: "İki kasabada her yaş grubunun ölüm hızı aynı. Buna rağmen bir kasabanın toplam nüfusa göre ölüm hızı daha yüksek olabilir mi?",
+    answer: "Olabilir. Ölüm hızının yüksek olduğu yaş grupları bir kasabada daha büyük pay tutuyorsa o kasabanın kaba ölüm hızı yükselir. İki kasabanın yaşa özgü hızlarını aynı yaş dağılımıyla ağırlıklandırmak bu bileşim etkisini ayırır."
+  },
   bigIdea:
     "Demografinin sayıları birer <strong>tanımdır</strong>: hangi pay, hangi payda, hangi yaş, hangi dönem; kaba bir hız yaş yapısını da ölçer, yaşam beklentisi tipik bir ölüm yaşı değildir, projeksiyon bir kehanet değil, varsayımlarının <em>koşullu</em> sonucudur.",
   story: [

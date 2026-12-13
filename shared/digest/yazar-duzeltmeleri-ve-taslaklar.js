@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yazar-duzeltmeleri-ve-taslaklar"] = {
+  "predict": "Seçtiğin yaprakta yazarın ilk fiilini hangi izden çıkarabilirsin?",
+  "transfer": {
+    "prompt": "Bir şair taslağında “Seni unuttum” dizesindeki “unuttum” sözcüğünü çizip “bekledim” yazmış. Okura bu değişikliği nasıl gösterir, şiirin yorumuna hangi sınırı koyarsın?",
+    "answer": "Son okumayı “Seni bekledim” diye verir, silinen fiili taslak notunda gösterirsin. Değişiklik, şiirdeki sesin geçmişle ilişkisini yeniden düşünmeye çağırır. Tek başına bu izden şairin kendi hayatında ne yaşadığı sonucunu çıkaramazsın."
+  },
   "slug": "yazar-duzeltmeleri-ve-taslaklar",
   "title": "Yazarın Taslağında Düzeltme Katmanları",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir yazarın temize çekilmemiş taslağında aynı cümle iki eylem taşır. Üstü çizilmiş bir fiille satır üstüne eklenen fiili ayrı okuyunca anlatıcının kararı nasıl değişir?",
-  "hook": "Üstü çizilmiş bir fiille satır üstüne eklenen fiili ayrı okuyunca anlatıcının kararı nasıl değişir?",
-  "bigIdea": "Alttaki fiil seçili kaldığında anlatıcının kapıya dokunduğu veya kapıyı açtığı söylenemez. Yeni fiil gecikmeden çok kısa bir tereddüt okumasına yol açar.",
+  "hook": "Bir taslakta “Kapının önünde bekledim” yazıyor. Yazar son fiilin üstünü çizip “duraksadım” eklemiş. Bu değişiklik, anlatıcının kapının önünde geçirdiği süreyi ve ne hissettiğini nasıl yorumlayacağını etkiler mi?",
+  "bigIdea": "“Bekledim” bir süre aynı yerde kalmayı öne çıkarır. “Duraksadım” ise kısa bir tereddüdü düşündürebilir. Taslakta <strong>silinen ve eklenen sözcükleri</strong> ayrı gösterdiğinde okur iki yorumu karşılaştırabilir. Temiz nüshada yalnız son fiil kalmışsa ilk seçimi bu sayfadan öğrenemezsin.",
   "story": [
     "Bir yazarın temize çekilmemiş taslağında aynı cümle iki eylem taşır. Basılı cümle bunlardan birini seçer. Silinmiş söz yeniden okunduğunda metnin daha önceki bir kararı görünür olur. Yazım sırasını kâğıttaki izlerden, niyeti ise ancak ek kanıtlardan araştırabilirsin.",
     "“Kapının önünde bekledim.” “Kapının önünde duraksadım. / “bekledim” çizili, “duraksadım” satır üstünde.” Çizilmiş fiille ek fiilin konumu iki yazı katmanı önerir. İki fiili art arda olmuş iki olay gibi birleştirmek taslağı değiştirir. Tereddüt sözcüğün taşıdığı bir okumadır. Yazarın bu değişikliği hangi kaygıyla yaptığı, taslağın yüzeyinden tek başına bilinemez."

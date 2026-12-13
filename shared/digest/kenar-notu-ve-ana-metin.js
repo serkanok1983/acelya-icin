@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kenar-notu-ve-ana-metin"] = {
+  "predict": "Güz sözcüğünün konumu, köprünün bitiş tarihini kimin söylediğine dair yorumunu nasıl etkiler?",
+  "transfer": {
+    "prompt": "Bir seyahatnamede “üç gün kaldık” yazıyor. Kenarda başka bir el “beş gün” demiş ama hiçbir satırı işaretlememiş. Ziyaretin süresini nasıl aktarırsın?",
+    "answer": "Ana metindeki üç günlük süreyi aktarırken kenardaki beş gün kaydını ayrıca belirtebilirsin. İki ifade aynı ziyarete ait olmayabilir. Bir bağlantı işareti ya da ikinci bir nüsha bu belirsizliği azaltabilir."
+  },
   "slug": "kenar-notu-ve-ana-metin",
   "title": "Kenar Notu Kimin Sesi?",
   "field": "Dil ve Edebiyat",

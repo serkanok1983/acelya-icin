@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
   "minutes": 25,
   "tagline": "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
   "hook": "Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
+  "predict": "Halat kaydına göre vapur tarifeden kaç dakika önce ya da sonra kalkar?",
+  "transfer": {
+    "prompt": "Bir geminin tarifesinde kalkış 23.55, seyir defterinde kalkış ertesi gün 00.08 görünüyor. İki kaydın aynı sefere ait olduğunu doğruladıktan sonra gecikmeyi nasıl hesaplarsın?",
+    "answer": "İki kaydın aynı saat dilimini ve aynı kalkış anını esas aldığını kontrol et. Gece yarısına kadar 5, ertesi gün de 8 dakika geçmiştir. Tarihleri hesaba kattığında gecikmeyi 13 dakika bulursun."
+  },
   "bigIdea": "Gecikme ölçütüne temel olacak beklenen zaman tarifeden gelir. Mevsimlik değişiklik veya başka yönün saatini kullanmak karşılaştırmayı bozar. Kayıt aynı kalkış olayını temsil ediyorsa saat farkı on iki dakikadır.",
   "story": [
     "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Bir belge yolcunun bekleyebileceği saati düzenler, öteki belirli bir seferde görülen zamanı bildirir. Aynı tarihe, yöne ve iskeleye bakmak iki belgenin karşılaştırılmasını sağlar.",

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["av-avci-lotka-volterra"] = {
     "Balıkçılık azalınca neden köpekbalıkları çoğalır? İki denklem, av ile avcının birbirini nasıl döngüye soktuğunu, hasadın avı neden artırdığını ve bol besinin dengeyi neden bozduğunu anlatır.",
   hook:
     "1914'te Fiume (bugünkü Rijeka) balık haline gelen balıkların yüzde 11.9'u köpekbalığı ve vatoz gibi yırtıcılardı; 1918'de bu pay yüzde 36.4'tü. Savaş yıllarında denize çok daha az ağ atılmıştı. Avlanmanın azalması neden avdan çok avcıya yaradı?",
+  predict: "İki balık grubunun sayısı değişirse önce hangisinde artış beklersin?",
+  transfer: {
+    prompt: "Modelde av sayısı tepeyi geçip azalmaya başlıyor. Aynı anda avcı sayısının hâlâ artması nasıl mümkün olabilir?",
+    answer: "Avın azalması, avcıların o anda yeterli besin bulamadığı anlamına gelmez. Av sayısı, avcıların doğum ve ölüm hızlarını dengeleyen eşiğin üzerindeyse avcı nüfusu artmaya devam eder. İki tepe arasındaki gecikme böyle oluşur."
+  },
   bigIdea:
     "Av ile avcı birbirinin büyüme hızını yönetir; bu gecikmeli geri besleme nüfusları döngüye sokar ve Lotka–Volterra modelinde döngünün <strong>ortalaması</strong> tam olarak dengeye eşittir: avın ortalamasını avcının, avcınınkini avın parametreleri belirlediği için iki türü birden avlamak avı çoğaltır, avcıyı azaltır.",
   story: [

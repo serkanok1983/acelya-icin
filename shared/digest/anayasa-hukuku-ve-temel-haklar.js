@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["anayasa-hukuku-ve-temel-haklar"] = {
     "Bir anayasa değişikliği 372 oyla mı yürürlüğe girer, 400 oyla mı? Bir hak hangi adımda sınırlanamaz hâle gelir? m. 175 yolunu yürüt, m. 13 testini kurgusal olaylara uygula, bir işin hangi mahkemeye gittiğini bul.",
   hook:
     "Meclis bir anayasa değişikliğini 372 oyla kabul ediyor. Bu, 600 kişilik bir mecliste rahat bir çoğunluk; yine de değişiklik doğrudan yürürlüğe giremez, halkoyuna gitmek zorundadır. 28 oy daha çıksaydı halkoylaması zorunlu olmaktan çıkardı. Anayasa hukuku, bu tür eşiklerin ve sınırların neden konduğunu ve nasıl işlediğini inceler.",
+  predict: "Oylamadan sonra hangi işlemin gerçekleştiğini elindeki belgelerle doğrulayabilecek misin?",
+  transfer: {
+    prompt: "Kurgusal bir kentte gece gürültüsünü azaltmak için bütün açık hava konserleri gün boyu yasaklanıyor. Ölçülülüğün gereklilik aşamasında hangi soruyu sorarsın?",
+    answer: "Aynı amaca hakları daha az sınırlayarak ulaşmanın mümkün olup olmadığını araştırırım. Örneğin yalnız gece saatlerine özgü bir ses sınırı gürültüyü aynı ölçüde azaltıyorsa gündüz konserlerini de yasaklamanın gerekçesi zayıflar."
+  },
   bigIdea:
     "Anayasa, devlet gücünü hem kurar hem sınırlar: kendini değiştirmeyi sıradan kanundan zorlaştırır (m. 175), hakların ancak kanunla, Anayasadaki sebeplerle, özüne dokunmadan ve <strong>ölçülü</strong> biçimde sınırlanmasını ister (m. 13) ve bu sınırları bağımsız bir yargı denetimine bağlar (m. 148).",
   story: [

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
   slug: "tek-sayi-toplam3",
+  predict: "Sağ alt köşeyi bir kez sayarsan yeni katmana kaç karo gerekecek?",
+  transfer: {
+    prompt: "Bir kare panonun en alt sırasını ve en sağ sütununu söktüğünde elinde 31 taş var. Köşe taşını yalnızca bir kez saydıysan pano başlangıçta kaç taştan oluşuyordu?",
+    answer: "Ortak köşeyi sayımdan ayırınca iki eşit kolda toplam 30 taş kalır. Her kolda 15 taş ve uçta bir ortak köşe olduğundan karenin kenarı 16 taştır. Başlangıçta 256 taş vardı."
+  },
   title: "Tek Sayılardan Kareye: Say, Eşle, Kanıtla",
   field: "Matematik",
   level: "Lise–Lisans",

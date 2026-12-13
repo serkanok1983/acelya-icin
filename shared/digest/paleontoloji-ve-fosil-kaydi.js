@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["paleontoloji-ve-fosil-kaydi"] = {
+  "predict": "Yeni çökel biriktiğinde aşınma ya da kesintisiz birikim hangi sınırda fark edilir?",
+  "transfer": {
+    "prompt": "Kayalıklardaki bir deniz kabuğu türünün bilinen en genç fosili 12 milyon yaşında. Aynı türün 10 milyon yıllık bir tabakada da yaşadığı anlaşılırsa hangi tarihleme değişir?",
+    "answer": "Türün bilinen son görünüşü iki milyon yıl günümüze yaklaşır. İlk fosilin yaşı değişmez. Yeni bulgu türün en az bu kadar uzun süre varlığını sürdürdüğünü gösterir ama tam olarak ne zaman yok olduğunu söylemez."
+  },
   slug: "paleontoloji-ve-fosil-kaydi",
   title: "Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş",
   field: "Biyoloji",

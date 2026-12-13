@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["siir-cozumleme"] = {
   "slug": "siir-cozumleme",
+  "predict": "Rüzgârın camdaki hareketi ilk dizedeki “dilimde” sözcüğüyle nasıl bir bağ kuracak?",
+  "transfer": {
+    "prompt": "“Sazlıkta su sustu” dizesini “Sazlıkta su durdu” diye değiştir. İlk dizedeki hangi ses ve anlam ilişkisi zayıfladı?",
+    "answer": "“Sustu” sözcüğündeki iki s sesi, “sazlıkta” ve “su” ile başlayan hışırtıyı sürdürür. Dize sessizliği anlatırken o hışırtıyı sana duyurur. “Durdu” ise dikkatini sudan gelen sesten suyun hareketine çeker."
+  },
   "title": "Şiir Çözümleme",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",

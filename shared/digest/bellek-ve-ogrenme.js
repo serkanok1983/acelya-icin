@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
     "Bellek doğrudan görülmez; ne kadar sürede yeniden öğrendiğimizden, hangi sözcüğü geri çağırdığımızdan ve neyi yanlışlıkla \"hatırladığımızdan\" ölçülür. Ebbinghaus'un 1885 verisinden yanlış anılara.",
   hook:
     "1879–80'de bir adam anlamsız hecelerden kurulu binden fazla diziyi ezberledi, bir süre bekledi ve aynı dizileri yeniden ezberledi. Deneği de deneyi yapan da kendisiydi. Elinde kalan tek sayı, ikinci ezberin ne kadar kısa sürdüğüydü. Bu tek sayıdan unutmanın biçimini çıkarmak mümkün mü; ve 130 yıl sonra biri aynı deneyi yinelediğinde ne bulur?",
+  predict: "Kart yeniden açılmadan önce heceyi kendi kendine söylemeye vaktin yetecek mi?",
+  transfer: {
+    prompt: "Çocukken ezberlediğin bir şiirden bugün tek dize hatırlayamıyorsun. Şiiri ilk seferde 20, şimdi aynı ölçüte ulaşmak için 8 tekrarda öğreniyorsun. Bellekte neyin izini buldun?",
+    answer: "Yeniden öğrenirken 12 tekrar kazandın. İlk öğrenme yüküne göre tasarrufun 12/20, yani yüzde 60. Serbestçe söyleyemediğin bir şiirin önceki öğrenmeden kalan etkisi, yeniden öğrenme hızında ortaya çıkabilir."
+  },
   bigIdea:
     "Bellek bir kayıt değil, ölçülen bir <strong>davranıştır</strong>: tasarruf, serbest hatırlama, uzam ve tanıma onu farklı açılardan yakalar; unutma eğrisinden çalışma belleğine kadar her kuram, veriye uydurulan ve sınırları açıkça söylenmesi gereken bir <em>modeldir</em>.",
   story: [

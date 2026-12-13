@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
+  "predict": "Zincir ters döndüğünde orta noktanın mesnetleri birleştiren doğruya uzaklığı nasıl değişecek?",
+  "transfer": {
+    "prompt": "Bir taş köprünün kemerini çizerken yalnızca üst üste binen düşey yükleri gösterdin. Kemerin iki ucundaki ayakları anlamak için hangi kuvveti daha göstermelisin?",
+    "answer": "Taşlar arasındaki basınç kuvveti kemer boyunca yön değiştirir. Kemerin uçlarında bu kuvvetin yatay bir bileşeni vardır ve ayakları dışa doğru iter. Ayakların bu itkiye nasıl karşı koyduğunu çizime eklemelisin."
+  },
   slug: "mimarlik-tarihi-ve-yapi",
   title: "Mimarlık Tarihi ve Yapı: Taşı Ayakta Tutan Biçim",
   field: "Sanat ve Müzik",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["makro-ekonomi-ve-para-politikalari"] = {
+  "predict": "Aynı iki yüz birim el değiştirdiğinde işlem toplamı kaç birime ulaşacak?",
+  "transfer": {
+    "prompt": "Bir kasabada ek gelir elde edenler her 100 liranın 60 lirasını yerel ürünlere harcıyor. Dışarıdan gelen 1.000 liralık ilk siparişten sonraki iki harcama turu yerelde ne kadar ek gelir yaratır?",
+    "answer": "İlk turda 600 lira başka satıcılara geçer. Onlar da aynı oranda yerel harcama yaparsa ikinci turda 360 lira daha gelir oluşur. Böylece ilk siparişin ardından bu iki tur toplam 960 lira ek gelir yaratır."
+  },
   slug: "makro-ekonomi-ve-para-politikalari",
   title: "Makroekonomi: Çarpan, Para, Faiz ve Büyüme Modelleri",
   field: "Toplum ve Ekonomi",

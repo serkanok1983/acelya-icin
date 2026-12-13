@@ -6,8 +6,13 @@ window.ACELYA_DIGEST["acik-koyu-kutleleri"] = {
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir kitap kapağı için sekiz eş karodan asimetrik bir işaret tasarlanıyor. Dört açık ve dört koyu kareyi yeniden dizerken alan oranını koruyup açık-koyu sınırını ne kadar değiştirebilirsin?",
-  "hook": "Dört açık ve dört koyu kareyi yeniden dizerken alan oranını koruyup açık-koyu sınırını ne kadar değiştirebilirsin?",
-  "bigIdea": "Her iç sınırda ton değiştiği için on birim kenar açık ve koyu kütleler arasında kalır. Gruplanmış yerleşimde yalnız orta sütun sınırındaki iki birim kenar zıt tonları ayırır.",
+  "hook": "Bir kitap kapağında sekiz karo var. Koyu mürekkebi artırmadan dört küçük lekeyi tek parça gibi gösterebilir misin? Gözün dağınık lekelerle tek bir yüzey arasında nasıl bir fark görüyor?",
+  "predict": "Koyu karolar solda toplanınca kaç birim kenar farklı tonları ayıracak?",
+  "transfer": {
+    "prompt": "Dört karelik bir pencerenin iki camını koyu filmle kaplayacaksın. Camlar iki sıra ve iki sütun hâlinde. Hangi yerleşimde en uzun açık-koyu sınırını elde edersin?",
+    "answer": "Koyu camları çapraz köşelere yerleştir. Böylece dört iç kenarın hepsi farklı tonları ayırır. İki koyu camı aynı sıraya alırsan içeride yalnız iki kenarda ton değişir."
+  },
+  "bigIdea": "Bir karo kenarını birim al. İki sırada yan yana duran karoların altı ortak kenarı, alt alta duranların dört ortak kenarı var. Yalnız iki farklı tonu ayıran kenarları sayarsan <strong>açıkla koyu arasındaki sınırı</strong> ölçersin. Karoların yerini değiştirince alan sabit kalsa da bu uzunluk değişebilir.",
   "story": [
     "Bir kitap kapağı için sekiz eş karodan asimetrik bir işaret tasarlanıyor. Tasarımcıya verilen koyu mürekkep miktarı sabit. Bu yüzden karoların dördü koyu kalacak. İki yerleşimde yalnız içte, açık bir karoyu koyu komşusundan ayıran tam kenarları say.",
     "“İki sıra, dört sütun. Üst sıra koyu-açık-koyu-açık, alt sıra bunun tersi.” “İki sıra, dört sütun. Her sırada soldaki iki kare koyu, sağdaki iki kare açık.” Dört koyu karo yan yana tek kütleye dönüşür. Koyu alan oranı iki yerleşimde de sekizde dörttür. Bu sayı yalnız eş uzunluktaki yatay ve dikey iç kenarları kapsar. Köşeden değen karoları, dış çerçeveyi ve izleyicinin dikkatini nereye yönelttiğini aynı hesaba katmadık."

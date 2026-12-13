@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yari-iletkenler-ve-bant-yapisi"] = {
+  "predict": "Paket elektrona ulaştıktan sonra alt ve üst bantlardaki dolu durumlar nasıl değişir?",
+  "transfer": {
+    "prompt": "İki saf yarı iletkenin sıcaklığı aynı, birinin yasak enerji aralığı daha dar. Diğer özelliklerini eşit kabul edersen hangisinde ısıl uyarılmayla daha çok serbest taşıyıcı oluşur?",
+    "answer": "Aralığı dar olan malzemede elektronların iletim bandına geçmesi için daha az enerji gerekir. Aynı sıcaklıkta daha çok elektron bu eşiği aşabilir. Her geçiş, değerlik bandında bir de boşluk bırakır."
+  },
   slug: "yari-iletkenler-ve-bant-yapisi",
   title: "Yarı İletkenler: Bantlar, Katkı ve p–n Eklemi",
   field: "Fizik",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["yari-iletkenler-ve-bant-yapisi"] = {
   tagline:
     "Silisyumu metalden de camdan da ayıran tek bir sayı var: bant aralığı. Bantların nasıl açıldığını, bir milyonda bir katkının neden her şeyi değiştirdiğini ve diyotun neden 0,6 V civarında açıldığını ölç.",
   hook:
-    "Bir metali ısıtınca daha kötü iletir; 1833'te Faraday, gümüş sülfürün tam tersini yaptığını gördü ve buna \"olağanüstü bir durum\" dedi. Yüz yıl sonra cevap kuantum mekaniğinden geldi: kristaldeki elektronun izinli enerjileri bantlara ayrılır ve aradaki boşluk, ısının kaç elektronu karşıya atabileceğine karar verir. Bugün cebindeki telefonun her transistörü bu boşluğun üstünde çalışıyor.",
+    "Karanlıkta bir kristale tek bir ışık paketi gönderdiğini düşün. Bazı paketler geçip giderken bazıları bir elektronu harekete geçiriyor. Aradaki farkı görmek için önce elektronun hangi enerjilere sahip olabileceğine bakalım.",
   bigIdea:
-    "Periyodik bir örgüde elektron dalgaları k = π/a'da Bragg yansımasına uğrar ve enerji ekseninde <strong>yasak bir aralık</strong> açılır; yarı iletkenin bütün davranışı (sıcaklıkla çoğalan taşıyıcılar, katkının gücü, diyotun üstel akımı) bu aralığın birkaç kT değil, kırk kT kadar geniş olmasından gelir.",
+    "Bir yarı iletkende değerlik bandıyla iletim bandı arasında elektronların alamayacağı enerjilerden oluşan <strong>yasak bir aralık</strong> bulunur. Bu aralığın genişliği ve sıcaklık, kaç elektronun iletim bandına geçebileceğini etkiler. Kristale katkı atomları eklemek de hareketli yük taşıyıcılarının sayısını değiştirebilir.",
   story: [
     "Hikâye, adı henüz konmamış bir tuhaflıkla başlar. 1833'te Michael Faraday, gümüş sülfürün ısındıkça elektriği daha iyi ilettiğini kaydetti; bu, bakır gibi metallerin ısınınca daha kötü iletmesinin tam tersiydi. Bugün bu gözlem, sonradan yarı iletken denecek bir maddenin bilinen ilk kaydı sayılıyor. 1874'te Ferdinand Braun metal sülfür kristallerini, örneğin bir galen (kurşun sülfür) kristalini, ince bir metal uçla yokladı ve akımın yalnız bir yönde rahatça geçtiğini gördü: ilk yarı iletken doğrultucu. Bu buluş, yirminci yüzyılın başında radyo gelene kadar işe yaramadı; sonra \"kedi bıyığı\" denen tel uçlu kristal dedektörler olarak kristal radyoların kalbine yerleşti.",
     "Neden böyle olduğunu kimse bilmiyordu, çünkü klasik fizik bir elektronun kristalde nasıl ilerlediğini açıklayamıyordu. 1928'de Felix Bloch, Leipzig'de Heisenberg'in yanında yazdığı doktora tezinde elektronların atom örgüsü içindeki hareketinin kuramını kurdu (makale 1929'da <em>Zeitschrift für Physik</em>'te çıktı): periyodik bir potansiyelde dalga fonksiyonu, örgünün periyoduyla tekrarlanan bir fonksiyonla biçimlenmiş düzlem bir dalgadır. 1931'de Ralph Kronig ile William Penney, sayfanın birinci sekmesindeki tek boyutlu modeli <em>Proceedings of the Royal Society A</em>'da yayımladı; aynı yıl Alan Herries Wilson, yarı iletkenlerin iletkenliğini ilk kez bantlar ve aralarındaki boşlukla açıklayan kuramı yayımladı. Artık metal, yalıtkan ve yarı iletken arasındaki fark tek bir resimle anlatılabiliyordu: bantlar ve aralarındaki boşluk.",

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["akiskanlar-mekanigi"] = {
     "Daralan boruyu, boşalan tankı ve viskoz akışı karşılaştır. Boru kayıplarını hesaba kat, pompanın çalışma debisini iki eğrinin kesişiminden bul; enerji bütçesini ve model sınırlarını denetle.",
   hook:
     "Musluğu hafifçe aç: akan su aşağı indikçe incelir. Bir boruyu daralt: su hızlanır ve basıncı artmaz, düşer. Bir damarın yarıçapı yalnızca yüzde 10 daralsın: aynı basınç farkıyla geçen kan üçte bir azalır. Üçü de iki muhasebenin sonucudur: akan su yolda kaybolmaz, mekanik enerjisi de ancak sürtünmeyle azalır.",
+  predict: "Boğazda art arda gelen iki su işareti arasındaki uzaklık ne kadar değişir?",
+  transfer: {
+    prompt: "Bir akarsu iki eş kola ayrılıyor. Her kolun kesit alanı ana yatağın dörtte biri. Su iki kola eşit paylaşılıyorsa ortalama akış hızı nasıl değişir?",
+    answer: "Her koldan ana debinin yarısı geçer. Bu su dörtte bir büyüklükteki kesitten geçeceği için her koldaki ortalama hız ana yataktaki hızın iki katına çıkar."
+  },
   bigIdea:
     "Akan akışkanda kütle korunur (<em>Q = Av</em>), mekanik enerji ise bir bütçedir: basınç, hız ve yükseklik arasında el değiştirir, pompa ekler, sürtünme eksiltir; bir borudan ne kadar su geçeceğini de bu bütçenin denkleştiği nokta belirler.",
   story: [

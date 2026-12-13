@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["oyun-kurami"] = {
+  "predict": "Atıcının seçimini sabit tutarsan bu eşleşmede gol olasılığı yüzde kaç olacak?",
+  "transfer": {
+    "prompt": "İki müzisyen aynı saatte prova yaparsa sabah 3’er, akşam 5’er puan alıyor. Farklı saatleri seçerlerse ikisi de sıfır alıyor. İkisi de sabahı seçtiğinde dengede midirler?",
+    "answer": "Evet, müzisyenlerden biri tek başına akşama geçerse puanı 3’ten sıfıra düşer. Oysa birlikte akşama geçseler ikisi de 5 puan alırdı. Bir Nash dengesinde herkes için daha iyi bir ortak seçenek bulunabilir."
+  },
   slug: "oyun-kurami",
   title: "Oyun Kuramı: Denge, Minimaks ve İşbirliği",
   field: "Toplum ve Ekonomi",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["oyun-kurami"] = {
   hook:
     "Bir penaltı atıcısı her seferinde güçlü olduğu köşeye vurursa kaleci bunu öğrenir. Her seferinde yazı tura atarsa da kazancı düşer. Peki hangi oranda karıştırmalı ki kaleci her şeyi bilse bile onu sömüremesin? Cevap, atıcının kendi isteklerinde değil, kalecinin kazançlarında saklı.",
   bigIdea:
-    "Bir <strong>Nash dengesi</strong>, hiçbir oyuncunun tek başına stratejisini değiştirerek kazanamadığı bir strateji takımıdır: bir öngörü değil, herkesin ötekilere en iyi yanıtı verdiği bir <em>tutarlılık koşulu</em>; ve bu nokta herkes için en iyi sonuç olmak zorunda değildir.",
+    "Öteki oyuncular seçimlerini korurken kendi seçimini değiştirerek daha yüksek bir kazanç elde edebilir misin? Hiçbir oyuncu bunu yapamıyorsa seçilen stratejiler bir <strong>Nash dengesi</strong> oluşturur. Oyuncuların birlikte daha iyi bir sonuca ulaşma olasılığı yine de vardır.",
   story: [
     "Oyun kuramının başlangıç noktası genellikle 1928 sayılır: John von Neumann o yıl <em>Mathematische Annalen</em>'de yayımladığı makalede, iki kişilik sıfır toplamlı her sonlu oyunda karma stratejilerle bir 'değer' bulunduğunu, yani <strong>minimaks kuramını</strong> kanıtladı. 1944'te Oskar Morgenstern ile yazdığı <em>Theory of Games and Economic Behavior</em> ise oyun kuramını ayrı bir araştırma alanı olarak kurdu; ama çözümlemesi büyük ölçüde sıfır toplamlı oyunlarla sınırlıydı. Fikrin bir öncüsü de vardı: Cournot 1838'de, her firmanın ötekilerin üretimi veriyken kârını en büyüklediği bir oligopol dengesi tanımlamış, ama bunu genel bir kavrama dönüştürmemişti.",
     "Genelleme Princeton'dan geldi. John Nash 1950'de PNAS'ta yayımlanan iki sayfalık bir notta, sonlu her oyunun karma stratejilerde en az bir dengesi olduğunu Kakutani sabit nokta kuramıyla gösterdi; 1951'deki <em>Non-Cooperative Games</em> makalesinde aynı sonucu Brouwer sabit nokta kuramıyla verdi. Nash'in notuyla aynı yıl, 1950'nin başında, RAND Corporation'da Merrill Flood ve Melvin Dresher bugün <strong>tutsak ikilemi</strong> dediğimiz kazanç yapısını iki meslektaşına art arda yüz kez oynattı. Kazançları hapis cezası olan mahkûmlar hikâyesini, fikri Stanford'daki psikologlara anlatmak isteyen Albert Tucker ekledi. Brown 1951'de oyuncuların rakibin geçmiş sıklıklarına en iyi yanıt verdiği <em>hayali oyunu</em> önerdi, Julia Robinson aynı yıl bunun sıfır toplamlı oyunlarda dengeye yaklaştığını kanıtladı; Shapley 1964'te genel oyunlarda sonsuza dek dönebildiğini gösterdi. 1994 Nobel İktisat Ödülü, işbirliksiz oyunlarda denge çözümlemesi için Nash, John Harsanyi ve Reinhard Selten'e verildi.",

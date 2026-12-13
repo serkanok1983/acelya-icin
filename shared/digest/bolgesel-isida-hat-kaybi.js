@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bolgesel-isida-hat-kaybi"] = {
   "minutes": 25,
   "tagline": "İki ısı hattı aynı binaları besliyorsa neden farklı miktarda ısıyı yolda bırakabilir? Birim uzunluk başına güç kaybı, hat uzunluğu ve çalışma süresiyle çarpıldığında kaybedilen ısı enerjisine dönüşür.",
   "hook": "İki ısı hattı aynı binaları besliyorsa neden farklı miktarda ısıyı yolda bırakabilir? Bir yerleşkede aynı güzergâh için iki dağıtım hattı düşün.",
+  "predict": "İki hat arasındaki anlık güç farkı bir günde kaç kilovatsaat eder?",
+  "transfer": {
+    "prompt": "Bir ısı dağıtım hattının 80 metresinde yalıtım yenileniyor. Metre başına kayıp 15 W’tan 10 W’a iniyor. Hat günde 10 saat çalışırsa günlük tasarruf nedir?",
+    "answer": "Her metredeki 5 W fark, 80 metrede 400 W eder. Bu güç farkı 10 saat boyunca korunursa enerji tasarrufu 4.000 Wh, yani 4 kWh olur."
+  },
   "bigIdea": "Birim uzunluk başına güç kaybı, hat uzunluğu ve çalışma süresiyle çarpıldığında kaybedilen ısı enerjisine dönüşür. Enerji hesabının birimleri bunu kontrol etmeyi sağlar.",
   "story": [
     "Bir yerleşkede aynı güzergâh için iki dağıtım hattı düşün. Gidiş ve dönüş birlikte, metre başına sürekli 18 W ya da 10 W ısı kaybediyor. İzlenen süre bir gün. Hat uzunluğunu değiştir. Sıfır uzunlukta bu model hangi kayıpları yine de dışarıda bırakır?",

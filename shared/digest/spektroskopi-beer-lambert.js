@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["spektroskopi-beer-lambert"] = {
   slug: "spektroskopi-beer-lambert",
+  predict: "Giren sekiz ışık izinden kaçı son tabakanın ötesine ulaşır?",
+  transfer: {
+    prompt: "Tek bir renk filtresi üzerine düşen belirli dalga boyundaki ışığın yüzde 60’ını geçiriyor. Yansıma ve saçılmayı ihmal edersen aynı filtreden iki tanesini üst üste koyunca ışığın ne kadarı geçer?",
+    answer: "İkinci filtreye baştaki ışığın yüzde 60’ı ulaşır. Bunun da yüzde 60’ı geçtiği için çıkışta başlangıçtaki ışığın yüzde 36’sı kalır. Geçirgenlikleri çarparken absorbansları toplarsın."
+  },
   title: "Spektroskopi ve Beer–Lambert: Işığın Soğurulmasıyla Ölçmek",
   field: "Kimya",
   level: "Lise–Lisans",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["spektroskopi-beer-lambert"] = {
   hook:
     "Bir çözelti gelen ışığın yarısını geçiriyor. Aynı çözeltiden bir katmanı daha arkasına koyduğunda kalan yarının yine yarısı geçerse başlangıçtaki ışığın dörtte biri dışarı çıkar. Aynı küvette derişimi iki katına çıkarmak hangi koşullarda buna denk gelir? Geçen ışık payını ve absorbansı yan yana oku.",
   bigIdea:
-    "Her ince katman kendisine ulaşan ışığın <strong>aynı kesrini</strong> soğurduğu için ışık derinlikle üstel azalır; logaritması olan <em>absorbans A = εlc</em> bu yüzden derişimle ve ışık yoluyla doğru orantılıdır, ve bu doğrusallığın nerede bozulduğunu bilmek ölçümün kendisi kadar önemlidir.",
+    "Her katman kendisine ulaşan ışığın aynı oranını geçirirse ışık şiddeti derinlikle üstel azalır. Geçen ışığın gelen ışığa oranına T diyelim. <strong>Absorbans</strong> A = −log₁₀(T) olarak tanımlanır. Beer–Lambert yasasının geçerli olduğu koşullarda A = εlc olur. Böylece hem ışık yolu l hem derişim c ile doğrusal bir ilişki elde edilir.",
   story: [
     "Hikâye bir kimya laboratuvarında değil, gökyüzünde başlar. Fransız bilim insanı Pierre Bouguer, yıldız ışığını düzeltmek için atmosferin ışığı ne kadar zayıflattığını araştırıyordu; 1729'daki <em>Essai d'optique sur la gradation de la lumière</em> adlı kitabında, ışığın atmosferde aldığı yol aritmetik olarak uzarken şiddetinin geometrik olarak, yani üstel biçimde azaldığını yazdı. Johann Heinrich Lambert 1760'ta <em>Photometria</em> adlı kitabında bu sonucu genelleştirdi: ince bir katmanda kaybolan ışık, hem gelen ışığın şiddetiyle hem de katmanın kalınlığıyla orantılıdır; bu küçük cümleyi integrallemek üstel yasayı verir. 1852'de August Beer, renkli çözeltilerin kırmızı ışığı da benzer bir yasayla zayıflattığını ve zayıflamanın derişime bağlı olduğunu gösterdi; Bouguer'e ve Lambert'e hiç atıf yapmadan. Absorbansı derişim ve yol uzunluğuyla tek denklemde birleştiren bugünkü biçim ise 20. yüzyılın başında yerleşti; Wikipedia ilk modern yazılışlardan birini, belki de ilkini, 1913'te Robert Luther ile Andreas Nikolopulos'a bağlar. Yani 'Beer–Lambert yasası' tek bir kişinin değil, bir buçuk yüzyıllık bir birikimin adıdır.",
     "Görünür ışığın iki kenarının ötesinde de ışık olduğu aynı dönemde anlaşıldı. William Herschel 1800'de güneş ışığını prizmayla ayırıp renklerin üzerine termometreler koydu ve kırmızının ötesinde, gözle görülmeyen bir bölgede sıcaklığın yine yükseldiğini gördü; bu ışınlara 'ısı ışınları' (calorific rays) dedi. Bir yıl sonra, 1801'de Johann Wilhelm Ritter morun ötesindeki görünmez ışınların gümüş klorürlü kâğıdı mordan bile hızlı kararttığını buldu. Bugün bu iki bölgeye kızılötesi (IR) ve morötesi (UV) diyoruz; sayfanın üçüncü ve dördüncü sekmeleri tam bu iki komşu bölgede çalışır.",

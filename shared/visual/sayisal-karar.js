@@ -72,7 +72,7 @@
     book,
     "pareto-siniri",
     "Bir tasarımın gölgesinde kalmak",
-    "Üç tasarımın teslim süresini ve maliyetini aynı zemine yerleştir. Her iki ölçütte de daha küçük değer isteniyor.",
+    "Bir ürünü hem erken hem ucuza teslim etmek istiyorsun. L’den daha pahalı olan M’yi listede tutmak için kaç gün kazanman gerekir?",
     [
       [
         "İki ekseni oku",
@@ -80,31 +80,38 @@
       ],
       [
         "M’yi hareket ettir",
-        "M’nin süresi değişince noktası yatay kayıyor. L’nin sağ üstündeki bölgeyi izle.",
+        "M’yi önce L ile aynı güne koy. Sonra seçtiğin teslim gününe kaydır. Taralı bölgede kaldığı sürece M hem daha pahalı hem daha geç teslim ediliyor.",
       ],
       [
         "Baskın tasarımı bul",
-        "M süre ve maliyet bakımından L’nin gerisinde kalırsa elenir. Bir eksende iyileşip diğerinde kötüleşen tasarımlar birlikte kalabilir.",
+        "Beyaz çizginin yatay kolu bir günü, düşey kolu bir birimi gösterir. L’ye geçince bir ölçüt iyileşir ve öteki kötüleşmezse M’yi eleyebilirsin.",
       ],
     ],
     (g, t) => {
-      const x = (v) => 100 + 64 * v,
-        y = (v) => 312 - 26 * v,
-        m = L(7, g.choice ? 7 : 5, part(t, 0.19, 0.8));
-      axis(g, 98, 313, 585, 260);
-      g.rect(x(6), 55, 672 - x(6), y(5) - 55, "#ffc46d24");
-      ink(g, 685, 338, "Süre", 18);
-      ink(g, 74, 40, "Maliyet", 18);
-      [
-        [4, 8, "K"],
-        [6, 5, "L"],
-        [m, 6, "M"],
-      ].forEach(([a, b, s], i) => {
-        dash(g, x(a), y(b), x(a), 312);
-        dash(g, 98, y(b), x(a), y(b));
-        node(g, x(a), y(b), 18, s, cols[i]);
-      });
-      note(g, "L’nin sağ üstü daha yavaş ve daha pahalı", m >= 6 ? "M baskılanır" : "Üçü de sınırda");
+      const x = v => 108 + 74 * v, y = v => 317 - 31 * v;
+      const m = L(6, g.choice ? 7 : 5, part(t, 0.32, 0.72));
+      const sweep = part(t, 0, 0.32), end = part(t, 0.72, 1);
+      axis(g, 110, 317, 630, 281);
+      ink(g, 82, 27, "Maliyet", 18);
+      ink(g, 742, 337, "Gün", 18);
+      for (let j = 4; j <= 8; j++) {
+        ink(g, x(j), 339, j, 17, C.dim);
+        ink(g, 91, y(j)+6, j, 17, C.dim);
+        dash(g, x(4), y(j), x(8), y(j));
+        dash(g, x(j), y(9), x(j), 317);
+      }
+      g.rect(x(6), y(5 + 4 * sweep), 163 * sweep, 124 * sweep, "#ffc46d35");
+      ink(g, 135, 102, "K    4 gün · 8 birim", 20, C.ice, "left");
+      ink(g, 135, 161, "L    6 gün · 5 birim", 20, C.sun, "left");
+      ink(g, 135, 220, "M    " + F(m,1) + " gün · 6 birim", 20, C.sky, "left");
+      if (t > 0.32) arrow(g, x(6), y(6), x(m), y(6), C.sky);
+      if (end) {
+        const x1 = x(L(6, m, end));
+        g.line(x(6), y(5), x1, y(5), C.white, 3);
+        g.line(x1, y(5), x1, y(5+end), C.white, 3);
+      }
+      [[4,8,"K"],[6,5,"L"],[m,6,"M"]].forEach(([a,b,s],i) => node(g,x(a),y(b),14,s,cols[i]));
+      note(g, "Taralı alan · L’den pahalı ve yavaş", end < 0.8 ? "M sınırda mı?" : g.choice ? "L, M’yi eler" : "Üçü de sınırda");
     },
     {
       label: "M’nin teslim süresi",
@@ -206,7 +213,7 @@
     book,
     "montaj-hatti-dengeleme",
     "On dakikalık iş kaç tezgâha sığar?",
-    "Dört işlem masadan masaya ilerliyor. Her masaya ayrılan süreyi değiştirerek işlerin nerede ayrıldığını gör.",
+    "Dört işlemi sırayla yapacaksın. Bir tezgâha ayırdığın süre kısalınca hangi işlemleri ayrı tezgâhlara taşıman gerekir?",
     [
       [
         "İş şeridini oku",
@@ -357,7 +364,7 @@
     book,
     "stok-devir-hizi",
     "Bir raf yıl içinde kaç kez boşalır?",
-    "Bir defter dükkânında yıllık satış maliyeti 600 birim. Dönem başı ve sonu stoklarını aynı maliyet ölçüsüyle raflara diz.",
+    "Bir kırtasiyede yıl boyunca satılan defterlerin toplam maliyeti 600 birim. Yılın başında ve sonunda rafta kalan defterleri de maliyetleriyle değerlendir.",
     [
       [
         "İki rafı say",
@@ -398,8 +405,8 @@
       label: "Dönem sonu stoku",
       options: ["40 birim", "100 birim"],
       results: [
-        "60 ve 40 birimin ortalaması 50’dir. 600 birimlik yıllık satış maliyeti bu ortalama stoğun 12 katına karşılık gelir.",
-        "60 ve 100 birimin ortalaması 80’dir. Aynı satış maliyetiyle stok yılda 600/80 = 7,5 kez döner.",
+        "60 ve 40 birimin ortalaması 50’dir. Satılan defterlerin toplam maliyeti, ortalama stok değerinin 12 katıdır.",
+        "60 ve 100 birimin ortalaması 80’dir. Satılan defterlerin maliyeti aynı kalırsa stok yılda 600/80 = 7,5 kez döner.",
       ],
     },
   );
@@ -474,29 +481,42 @@
         "Kota şeridinin sonundaki kısa parça kesirli kalandır. Bütün grupların kalanlarını aynı birimde karşılaştır.",
       ],
       [
-        "Son koltuğu yerleştir",
-        "Eksik koltuklar en büyük kesirli kalandan başlayarak dağıtılır. Toplamı değiştirince son koltuğun sahibini yeniden bul.",
+        "Koltukları tamamla",
+        "En büyük kalanları bul. Altın şeritler solda birer tam koltuğa dönüşür. Sekiz koltukta iki grup aynı kalana sahip. İkisine de yer var mı?",
       ],
     ],
     (g, t) => {
-      const n = g.choice ? 8 : 5,
-        quot = [0.46, 0.33, 0.21].map((x) => n * x),
-        seat = quot.map(Math.floor),
-        order = [0, 1, 2].sort((a, b) => (quot[b] % 1) - (quot[a] % 1));
-      const extra = n - seat.reduce((a, b) => a + b);
-      quot.forEach((q, i) => {
-        const y = 66 + 84 * i;
-        ink(g, 103, y + 30, ["A", "B", "C"][i], 25, cols[i]);
-        for (let j = 0; j < Math.floor(q); j++) tile(g, 150 + j * 71, y, 64, 49, "1", cols[i], C.night);
-        const xx = 150 + Math.floor(q) * 71;
-        g.rect(xx, y, 64, 49, null, C.grid, 2);
-        g.rect(xx, y, (q % 1) * 64, 49, cols[i]);
-        if (order.slice(0, extra).includes(i)) {
-          g.rect(xx + (q % 1) * 64, y, (1 - (q % 1)) * 64 * part(t, 0.46, 0.92), 49, C.sun);
+      // Yüzde birliklerle çalışmak eşit kalanların eşit görünmesini sağlar.
+      const n = g.choice ? 8 : 5;
+      const quota = [46,33,21].map(p => p * n);
+      const seats = quota.map(q => Math.floor(q / 100));
+      const extra = n - seats.reduce((a,b) => a+b);
+      const winners = [0,1,2].sort((a,b) => quota[b] % 100 - quota[a] % 100).slice(0, extra);
+      const grow = part(t, 0, 0.34), compare = part(t, 0.32, 0.67), award = part(t, 0.67, 1);
+      ink(g, 247, 39, "Tam koltuklar", 21);
+      ink(g, 572, 39, "Kalan pay", 21);
+      quota.forEach((q,i) => {
+        const y = 72 + 90*i, r = (q % 100) / 100;
+        const won = winners.includes(i);
+        ink(g, 47, y+33, "ABC"[i], 26, cols[i]);
+        for (let j = 0; j < seats[i]; j++) {
+          const x = 96 + 74*j;
+          g.rect(x,y,65,49,C.tile);
+          g.rect(x,y,65 * part(grow * seats[i], j, j+1),49,cols[i]);
         }
-        ink(g, 625, y + 31, "Kota " + F(q), 21);
+        const at = 96 + 74 * seats[i];
+        const x = L(at,450,compare);
+        const w = L(65,235,compare);
+        g.rect(x,y,w,49,C.tile);
+        g.rect(x,y,w*r*grow,49,cols[i]);
+        if (compare > 0.5) ink(g,744,y+32,F(r),21,cols[i]);
+        if (won && award) {
+          g.rect(at,y,65,49,null,C.sun,2);
+          g.rect(L(x,at,award),y,L(w*r,65,award),49,C.sun);
+        }
       });
-      note(g, "Altın parça ek koltuğu tamamlar", n + " koltuk");
+      note(g, award < 1 ? "Kalanlara göre dağıtılacak koltuk" : "Son dağılım · A, B, C",
+        award < 1 ? extra + " / " + n : seats.map((s,i) => s + Number(winners.includes(i))).join(" · "));
     },
     {
       label: "Toplam koltuk",
@@ -519,38 +539,41 @@
       ],
       [
         "Tarihe göre sırala",
-        "İlk sıraya teslim tarihi en yakın işi kaydır. Şeritler boşluk bırakmadan uç uca eklenir.",
+        "Her işin kendi satırı var. İlk teslim edilecek işi sıfırıncı günde başlat. Diğer şeritlerin sol uçlarını önceki işin bittiği güne kaydır.",
       ],
       [
         "Sapmayı ölç",
-        "Bir işin sağ ucu kendi teslim çizgisini geçiyorsa aradaki mesafe gecikmedir. B’nin tarihini değiştirip sırayı yeniden izle.",
+        "Kesikli çizgileri gün cetveline kadar izle. Bir iş beyaz çizgiyi geçerse geciktiği süre kırmızıya döner. B’nin teslim gününü değiştirince hangi iş etkileniyor?",
       ],
     ],
     (g, t) => {
-      const jobs = [
-          [0, 4, 7],
-          [1, 2, g.choice ? 9 : 4],
-          [2, 3, 8],
-        ],
-        order = [...jobs].sort((a, b) => a[2] - b[2]),
-        x = (d) => 118 + d * 59;
-      let cursor = 0;
+      const jobs = [[0,4,7], [1,2,g.choice ? 9 : 4], [2,3,8]];
+      const order = [...jobs].sort((a,b) => a[2] - b[2]);
+      const x = d => 136 + d * 59;
       for (let i = 0; i <= 10; i++) {
-        g.line(x(i), 256, x(i), 268, C.grid, 2);
-        ink(g, x(i), 293, i, 16, C.dim);
+        g.line(x(i), 282, x(i), 293, C.grid, 2);
+        ink(g, x(i), 317, i, 18, C.dim);
       }
-      g.line(x(0), 256, x(10), 256, C.dim, 2);
-      order.forEach(([i, d, due]) => {
-        const target = cursor;
+      g.line(x(0), 282, x(10), 282, C.dim, 2);
+      let cursor = 0;
+      order.forEach(([i,d,due],rank) => {
+        const start = cursor;
         cursor += d;
-        const k = part(t, 0.1, 0.8),
-          xx = L(83 + i * 232, x(target), k),
-          y = L(73 + i * 13, 192, k);
-        dash(g, x(due), 95 + i * 24, x(due), 251, cols[i]);
-        ink(g, x(due), 86 + i * 24, "ABC"[i] + " · " + due, 16, cols[i]);
-        tile(g, xx, y, d * 59 - 3, 48, "ABC"[i] + " · " + d + " gün", cols[i], C.night);
+        const y = 52 + i * 76;
+        const k = part(t, rank * 0.19, 0.38 + rank * 0.19);
+        const pos = x(start*k);
+        ink(g, 32, y+28, "ABC"[i] + " · " + d + " gün", 19, cols[i], "left");
+        dash(g, x(due), y-11, x(due), y+53, C.white);
+        ink(g, x(due), y-16, due + ". gün", 18);
+        tile(g, pos, y, d*59, 40, "", cols[i]);
+        g.line(x(due), y-7, x(due), y+47, C.white, 3);
+        if (t > 0.76) {
+          const right = x(cursor);
+          dash(g, right, y+42, right, L(y+42,282,part(t,0.76,1)), cols[i]);
+          if (cursor > due) g.rect(x(due),y,59*(cursor-due)*part(t,0.76,1),40,C.red);
+        }
       });
-      note(g, "Tamamlanma günü − teslim günü", "Sıra · " + order.map((j) => "ABC"[j[0]]).join(" → "));
+      note(g, "Beyaz çizgi · son teslim günü", t < 0.76 ? "İlk iş hangisi?" : "Sıra · " + order.map(j => "ABC"[j[0]]).join(" → "));
     },
     {
       label: "B’nin teslim günü",

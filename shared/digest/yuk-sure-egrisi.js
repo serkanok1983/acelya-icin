@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yuk-sure-egrisi"] = {
+  predict: "Yoğun altı saatin enerji payı kaç kilovatsaat olur, sıralama bu payı nasıl etkiler?",
+  transfer: {
+    prompt: "İki fırın da günde dört saat 9 kW, kalan sürede 1 kW güç çekiyor. Yük-süre eğrileri aynı. İki fırın birlikte en çok kaç kilovat çeker?",
+    answer: "Yüksek güçte çalıştıkları saatler çakışırsa 18 kW, hiç çakışmazsa 10 kW. Eğriler her fırının kaç saat yüksek güç çektiğini gösterir. Ortak tepeyi bulmak için saatleri de bilmek gerekir.",
+  },
   "slug": "yuk-sure-egrisi",
   "title": "Yük-Süre Eğrisini Okumak",
   "field": "Mühendislik",

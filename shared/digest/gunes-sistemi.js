@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gunes-sistemi"] = {
   slug: "gunes-sistemi",
+  predict: "Seçtiğin başlangıca göre Mars işareti kaç astronomik birime denk gelir?",
+  transfer: {
+    prompt: "Küresel iki gezegenin yarıçapı aynı, birinin ortalama yoğunluğu diğerinin iki katı. Dönmeyi ihmal edersen aynı cismin bu gezegenlerdeki ağırlıkları nasıl karşılaştırılır?",
+    answer: "Hacimler eşit olduğundan daha yoğun gezegenin kütlesi iki katına çıkar. Yüzeydeki çekim ivmesi kütleyle doğru, yarıçapın karesiyle ters orantılıdır. Dolayısıyla aynı cisim yoğun gezegende iki kat ağır gelir."
+  },
   title: "Güneş Sistemi: Ekrana Sığmayan Mahalle",
   field: "Yer ve Uzay",
   level: "Lise–Lisans",

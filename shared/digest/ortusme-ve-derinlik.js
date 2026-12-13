@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ortusme-ve-derinlik"] = {
+  "predict": "Son karede levhanın kenarı mı dairenin yayı mı kesintisiz görünecek?",
+  "transfer": {
+    "prompt": "Bir resimde kırmızı kurdelenin kenarları, mavi şeritle kesiştiği yerde kesintisiz sürüyor. İkinci kesişmede ise mavi şeridin kenarları sürüyor. Bu iki ipucunu nasıl bağdaştırırsın?",
+    "answer": "İlk kesişmede kırmızı, ikinci kesişmede mavi önde görünür. Kurdelelerin birbirinin altından ve üstünden geçtiği bir örgü bu iki durumu birlikte açıklar. İlk kesişmedeki sıralamayı bütün resme uygulamak yanıltıcı olur."
+  },
   "slug": "ortusme-ve-derinlik",
   "title": "Örtüşmeden derinlik okumak",
   "field": "Sanat ve Müzik",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
   slug: "sosyal-modeller-ve-aglar",
+  predict: "Katılım zinciri beşinci kişiden altıncı kişiye geçebilecek mi?",
+  transfer: {
+    prompt: "İki okuma kulübünde de üyeler kendi aralarında sık sık görüşüyor. Kulüpler arası tek tanışıklık Ayşe’yle Ali arasında. Bu bağ koparsa az sayıda arkadaşı olan iki kişi bütün ağı nasıl etkiler?",
+    answer: "Kulüplerin içinde pek çok alternatif yol bulunabilir ama kulüpler arasındaki bütün yollar bu tek bağdan geçer. Bağ kopunca ağ iki parçaya ayrılır. Kişilerin kaç tanıdığı olduğu kadar kimleri birbirine bağladığı da önemlidir."
+  },
   title: "Sosyal Modeller ve Ağlar: Basit Kurallar, Şaşırtıcı Toplumlar",
   field: "Tarih ve Toplum",
   level: "Lise–Lisans",

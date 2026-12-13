@@ -7,9 +7,14 @@ window.ACELYA_DIGEST["bayes-olasilik"] = {
   minutes: 40,
   tagline:
     "Testin pozitif çıktı: hasta olma olasılığın %95 mi, %9 mu? Cevap hastalığın ne kadar nadir olduğunda saklı. Bayes kuralı, bir kanıttan sonra fikrini ne kadar değiştirmen gerektiğini söyler.",
-  hook: "Bir hastalık 100 kişiden birinde görülüyor. Test hastaların %95'ini yakalıyor ama sağlamların %10'una da yanlışlıkla “pozitif” diyor. Testin pozitif çıktı: hasta olma olasılığın kaç? İçgüdü %95'e yakın bir sayı söyler. Formül %8,76 der; laboratuvar da 10.000 kişilik bir nüfusu tek tek sayar ve 1.045 pozitifin yalnız 107'sinin hasta olduğunu bulur.",
+  hook: "Bir denetleyici kusurlu düğmelerin yüzde 80’ine uyarı veriyor. Arada sağlam düğmeleri de işaretliyor. Sarı çerçevede yalnız uyarı alanları toplarsan bunların yüzde 80’i gerçekten kusurlu çıkar mı? Aynı denetleyiciyi iki farklı partide dene.",
+  predict: "Sarı çerçeveye girecek her on düğmeden yaklaşık kaçının kusurlu olmasını beklersin?",
+  transfer: {
+    prompt: "Bir arşivde 100 fotoğrafın 10’u gece çekilmiş. Yazılım gece fotoğraflarının 8’ine, gündüz fotoğraflarının 12’sine “gece” etiketi koymuş. Bu etiketle bulduğun rastgele bir fotoğrafın gerçekten gece çekilmiş olma olasılığı nedir?",
+    answer: "Aramadan sonra elinde 8 + 12 = 20 fotoğraf kalır. Bunların sekizi gerçekten gece çekildiği için olasılık 8/20, yani yüzde 40’tır. Gece fotoğraflarının yüzde 80’ini bulmak, farklı bir sorunun yanıtıdır."
+  },
   bigIdea:
-    "Bir kanıttan sonra ne kadar emin olman gerektiği iki şeye bağlıdır: kanıttan önceki olasılık (<strong>önsel</strong>) ve kanıtın, iddia doğruyken yanlış olduğuna göre kaç kat sık görüldüğü; olasılığı oran olarak yazarsan bu tek bir çarpımdır: <em>sonsal oran = önsel oran × olabilirlik oranı</em>.",
+    "Önce bütün kusurlu düğmelerin kaçına uyarı verildiğini soruyorsun. Sonra bakış yönünü değiştirip uyarı alanların kaçının kusurlu olduğunu buluyorsun. Bu iki soruda pay aynı, <strong>payda</strong> farklı. İkinci soruyu yanıtlarken başlangıçta kaç kusurlu düğme bulunduğu da önem kazanıyor.",
   story: [
     "Thomas Bayes, Londra'nın güneydoğusundaki Tunbridge Wells kasabasında bir Presbiteryen papazıydı. Hayatı boyunca yalnızca iki eser yayımladığı biliniyor: 1731'de bir ilahiyat kitabı ve 1736'da, adını bile koymadan, Newton'un kalkülüsünü Piskopos Berkeley'in <em>The Analyst</em>'teki saldırısına karşı savunan bir kitapçık. 1742'de Royal Society'ye üye seçildi; bilinen başka matematik yayını olmadığı için bu kitapçık sayesinde seçildiği tahmin ediliyor. Son yıllarında olasılığa merak sardı. Neden sardığını kimse kesin bilmiyor: bir tarihçi 1755'te yazılmış bir eseri incelemesine, bir başkası Abraham de Moivre'ın kitabına, bazıları da Hume'un mucizelere tanıklık üzerine yazdıklarına cevap verme isteğine bağlıyor. Bunlar tahmin, belge değil.",
     "Bayes'in uğraştığı soru, zamanın deyişiyle bir <strong>ters olasılık</strong> sorusuydu. Zarın adil olduğunu bilip “6 gelme olasılığı kaç?” diye sormak kolaydır. Tersi zordur: sonuçları gördün, peki bu sonuçları üreten gizli olasılık neydi? Bayes bunu bir düşünce deneyiyle kurdu: düz bir masaya bir top atılır ve yeri gizlenir; sonra başka toplar atılır ve sana yalnızca kaçının ilk topun bir yanına düştüğü söylenir. İlk top nerededir? Bayes 7 Nisan 1761'de, çözümünü yayımlamadan öldü.",

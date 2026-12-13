@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["esit-mesafede-harmonik-ortalama"] = {
   "slug": "esit-mesafede-harmonik-ortalama",
+  "predict": "İki yöndeki süreleri toplarsan bütün yolun ortalama hızı kaç çıkar?",
+  "transfer": {
+    "prompt": "Bir tren 90 kilometreyi saatte 45, sonraki 90 kilometreyi saatte 90 kilometre hızla gidiyor. Duraksız yolculuğun ortalama hızı neden 67,5 çıkmaz?",
+    "answer": "İlk bölüm iki saat, ikinci bölüm bir saat sürer. Tren 180 kilometreyi üç saatte aldığı için ortalama hızı saatte 60 kilometredir. Düşük hızda geçirilen süre iki kat olduğu için bu hızın ağırlığı da iki kattır."
+  },
   "title": "Eşit Mesafede Harmonik Ortalama",
   "field": "Matematik",
   "level": "Lise–Lisans",

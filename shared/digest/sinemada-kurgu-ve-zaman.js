@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
   "slug": "sinemada-kurgu-ve-zaman",
+  "predict": "Kutuyu boş gördüğünde anahtarın kim tarafından alındığını zaten biliyor olacak mısın?",
+  "transfer": {
+    "prompt": "Filmin başında bir koşucunun yarışı terk ettiğini görüyoruz. Sonlara doğru aynı anı tribünden izleyince koşucunun düşen arkadaşına yöneldiğini fark ediyoruz. Kurgu ilk yorumunu nasıl değiştirdi?",
+    "answer": "İlk planda koşucunun pistten ayrılışını vazgeçme olarak okuyabilirsin. İkinci anlatım aynı anı daha geniş bir bakışla tekrarlar. Arkadaşını görünce önceki davranışa yeni bir gerekçe bulursun."
+  },
   "title": "Sinemada Kurgu ve Zaman",
   "field": "Sinema",
   "level": "Lise–Lisans",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["felsefi-dusunce-deneyleri"] = {
   slug: "felsefi-dusunce-deneyleri",
+  predict: "Perde kalkınca en az pay alan kesim diğerlerinden ne kadar geride kalacak?",
+  transfer: {
+    prompt: "Bir defterin her sayfası yıllar içinde yenilendi. Sonra eski sayfaları ciltleyip ikinci bir defter yaptın. Çocukluğundaki defter hangisi?",
+    answer: "Kullanımın kesintisiz sürmesini ölçüt alırsan ilk defteri seçebilirsin. Özgün kâğıdı belirleyici sayarsan ikinci defter öne çıkar. Deney, “aynı kalmak” derken hangi özelliğe öncelik verdiğini açığa çıkarır."
+  },
   title: "Felsefi Düşünce Deneyleri: Hayal Edilen Durum, Gerçek Sorun",
   field: "Felsefe ve Mantık",
   level: "Lise–Lisans",

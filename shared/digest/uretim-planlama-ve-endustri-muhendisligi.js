@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["uretim-planlama-ve-endustri-muhendisligi"] = {
+  "predict": "Raf bir kez dolup boşalırken ortalama kaç birim mal taşır?",
+  "transfer": {
+    "prompt": "Bir matbaa her siparişte sabit bir hazırlık gideri ödüyor. Yıllık kâğıt ihtiyacı sabitken her siparişte iki kat fazla kâğıt alırsa hazırlık gideri ile ortalama stok nasıl değişir?",
+    "answer": "Sipariş sayısı yarıya indiği için yıllık hazırlık gideri de yarıya düşer. Kâğıt düzenli tüketiliyor ve yeni sipariş tam stok bittiğinde geliyorsa ortalama stok sipariş miktarının yarısıdır. Böylece depoda bekleyen ortalama miktar iki katına çıkar."
+  },
   slug: "uretim-planlama-ve-endustri-muhendisligi",
   title: "Üretim Planlama: Düz Eğriler, Dik Eğriler",
   field: "Mühendislik",

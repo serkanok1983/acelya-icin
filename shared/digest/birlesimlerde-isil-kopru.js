@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["birlesimlerde-isil-kopru"] = {
   "minutes": 25,
   "tagline": "Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar.",
   "hook": "Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? İki çizimde de yüzeylerden hesaplanan temel ısı kaybı 120 W.",
+  "predict": "Turuncu çizgi boyunca oluşan kayıp her cephede yüzey kaybına kaç watt ekler?",
+  "transfer": {
+    "prompt": "Aynı toplam cam alanını tek büyük pencereyle veya çok sayıda küçük pencereyle sağlıyorsun. Küçük pencerelerin toplam kenar uzunluğu iki katına çıkarsa kenarlardaki ek ısı kaybı nasıl değişir?",
+    "answer": "Birim uzunluk başına kayıp ve sıcaklık farkı aynı kalırsa kenarlardaki ek kayıp iki katına çıkar. Camın düz yüzeyinden geçen ısı için alan aynı kaldığından pencere sisteminin toplam kaybı daha düşük bir oranda artar."
+  },
   "bigIdea": "Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar. Aynı alan ve sıcaklık farkı toplam kaybı tek başına belirlemez.",
   "story": [
     "İki çizimde de yüzeylerden hesaplanan temel ısı kaybı 120 W. İç ve dış ortam arasında 20 K sıcaklık farkı var. Kenar birleşimlerinin çizgisel ek katsayısı bir detayda 0,20 W/(m·K), diğerinde 0,05 W/(m·K). Birleşim uzunluğu sıfırken iki cephe neden hâlâ ısı kaybeder?",

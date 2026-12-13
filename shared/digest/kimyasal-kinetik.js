@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kimyasal-kinetik"] = {
+  "predict": "Seçtiğin yönde iki yolun en yüksek noktaları ve bitiş enerjileri nasıl karşılaştırılır?",
+  "transfer": {
+    "prompt": "Bir maddenin miktarı ilk saatte 80 birimden 40’a, ikinci saatte 20’ye düşüyor. Aynı yarılanma düzeni sürerse dördüncü saatin sonunda kaç birim kalır?",
+    "answer": "Üçüncü saatte 10, dördüncü saatte 5 birim kalır. Her saat o anda kalan miktarın yarısı tüketilir. Bu yüzden eşit zaman aralıklarında kaybolan miktar giderek küçülür."
+  },
   slug: "kimyasal-kinetik",
   title: "Kimyasal Kinetik: Tepkimelerin Saati",
   field: "Kimya",

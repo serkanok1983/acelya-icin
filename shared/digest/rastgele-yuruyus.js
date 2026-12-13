@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["rastgele-yuruyus"] = {
     "Her adımı yazı turayla seçilen bir yürüyüşçü N adımda yalnızca √N mertebesinde uzaklaşır. Mürekkebin yavaş yayılması, kumarbazın iflası ve uzayda kaybolan kuş aynı hesaptan çıkar.",
   hook:
     "Gözü bağlı biri her saniye yazı tura atıp bir adım atsın: yazıysa sağa, turaysa sola. Bir saat sonra, 3600 adımın ardından başladığı yerden ne kadar uzaktadır? 3600 adım değil, 60 adım mertebesinde. Daha tuhafı şu: kafeste, çizgide ya da düzlemde, yürüyüşçü başlangıca er geç döner; üç boyutta ise yaklaşık %66 olasılıkla hiç dönmez.",
+  predict: "Son adımın ardından kaç farklı yol başlangıç sütununda biter?",
+  transfer: {
+    prompt: "Bir animasyonda her parçacık saniyede bir kez rastgele yön seçip sabit uzunlukta adım atıyor. Dört kat uzun süre izlersen başlangıçtan uzaklıkların karelerinin ortalamasının karekökü kaç katına çıkar?",
+    answer: "Yönler bağımsız ve her yöne gitme olasılığı eşitse uzaklıkların karelerinin ortalaması adım sayısıyla orantılıdır. Dört kat adım bu ortalamayı dört katına çıkarır. Karekökünü aldığında bulduğun tipik uzaklık ise yalnızca iki katına çıkar."
+  },
   bigIdea:
     "Bağımsız adımlar birbirini kısmen götürür: n adımlık bir rastgele yürüyüşte uzaklığın karesinin ortalaması tam <em>nℓ²</em>'dir, yani yürüyüşçü n ile değil <strong>√n ile</strong> uzaklaşır; difüzyonun uzak mesafelerde yavaşlaması, kumarbazın iflas süresi ve yürüyüşçünün başlangıca dönüp dönmemesi bu karekökten doğar.",
   story: [

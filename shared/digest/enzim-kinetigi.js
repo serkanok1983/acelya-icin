@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["enzim-kinetigi"] = {
   slug: "enzim-kinetigi",
+  predict: "İki ürün arasında ceplerin ne kadar süre boş kalmasını beklersin?",
+  transfer: {
+    prompt: "Bir çizimde bütün gişeler dolu, kuyruk kaldırıma taşıyor. Bu sahne enzimlerin doygunluğunu nasıl anlatır? Benzetme nerede yetersiz kalır?",
+    answer: "Gişelerin her biri bir müşteriye hizmet verirken kuyruğun uzaması birim zamanda biten işlem sayısını pek artırmaz. Doygunlukta enzim hızı da bir üst sınıra yaklaşır. Benzetme, moleküllerin rastgele karşılaşmasını ve bağın çözülebilmesini açıklamaz."
+  },
   title: "Enzim Kinetiği: Yaşamın Hız Sınırı",
   field: "Biyoloji",
   level: "Lise–Lisans",

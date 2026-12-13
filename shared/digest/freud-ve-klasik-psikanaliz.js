@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["freud-ve-klasik-psikanaliz"] = {
   "slug": "freud-ve-klasik-psikanaliz",
+  "predict": "Üçüncü provada oyuncunun varış işareti başlangıç çizgisinin hangi yanında kalacak?",
+  "transfer": {
+    "prompt": "Bir hikâye kişisi yıllar sonra döndüğü kasabanın adını her defasında yanlış söylüyor. Bunu hemen bastırılmış bir anıya bağlamadan hangi karşılaştırmayı yaparsın?",
+    "answer": "Kişinin başka yer adlarını da karıştırıp karıştırmadığına bakarım. Hata özellikle kasabayla ilgili duygusal konuşmalarda beliriyorsa yorum yeni bir dayanak kazanır. Yine de tek bir dil sürçmesinden bilinçdışı bir nedeni kesinleştiremem."
+  },
   "title": "Freud ve Klasik Psikanaliz",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",

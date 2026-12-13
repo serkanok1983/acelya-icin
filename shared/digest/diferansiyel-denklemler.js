@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
     "Denklem her noktada yalnızca “şimdi nasıl değişiyorum” der. Dört sekmede o yerel kuraldan bütün öyküyü çıkar: sayısal hatayı ölç, dengeleri özdeğerlerle sına, limit çevrimi ve rezonansı yakala.",
   hook:
     "Aynı denklemi aynı adımla (h = 0.025) çöz: Euler 6.39×10⁻⁴ hata yapar, RK4 3.40×10⁻¹⁰. Arada yaklaşık iki milyon kat var ve ikisi de aynı eğim kuralını izliyor. Peki eğimi nerede okuduğun neden bu kadar önemli? Ve bir yöntemin “dördüncü mertebe” olduğunu, ona güvenmeden nasıl ölçersin?",
+  predict: "Son Euler adımında nokta gerçek eğrinin hangi tarafında kalacak?",
+  transfer: {
+    prompt: "Bir depoya dakikada 6 litre su giriyor. Dakikadaki çıkış, içerideki litre sayısının onda biri. Depoda 80 litreyle başlarsan su düzeyi hangi değere yönelir?",
+    answer: "Başlangıçta dakikada 8 litre çıkar, dolayısıyla su miktarı azalır. 60 litrede girişle çıkış eşitlenir. Daha az su olduğunda giriş ağır bastığı için 60 litre, iki yandan da yaklaşılan kararlı bir dengedir."
+  },
   bigIdea:
     "Bir diferansiyel denklemin davranışını çoğu zaman çözümü yazmadan okursun: dengeler ve onların <strong>özdeğerleri</strong> neyin çekip neyin ittiğini söyler, sayısal yöntem ise hatası adımla nasıl küçüldüğü ölçülerek sınanır.",
   story: [

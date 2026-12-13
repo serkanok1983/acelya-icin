@@ -195,25 +195,30 @@
   add(
     "havza-hidrograflari",
     "Aynı yağmur, iki ayrı varış saati",
-    "Birer kilometrekarelik iki araziye aynı etkin yağış düşer. Renkli su paketlerini çıkışa kadar izleyerek tepenin zamana nasıl yayıldığını gör.",
+    "Yağıştan sonra iki dereden de aynı miktarda su geçecek. Dere ağzına bir sayaç koysan hangi derede kısa sürede daha çok su sayarsın?",
     [
       [
-        "Eşit hacim bırak",
-        "10 mm etkin yağış her havzaya 10.000 m³ su verir. Her sıradaki damlalar bu eşit toplamın parçalarıdır.",
+        "Damlalara bir ölçek ver",
+        "Bir kilometrekareye düşen 10 mm etkin yağış 10.000 m³ su eder. On damlanın her biri bu suyun 1.000 m³’ünü temsil ediyor.",
       ],
       [
         "Akış yollarını izle",
-        "Hızlı havzada su kısa sürede birleşir. Diğer havzada farklı geçiş süreleri varışları gün içine yayar.",
+        "Damlalar çıkışa ulaştıkça alttaki şeride birer nokta ekleniyor. Aynı zaman aralığında gelen noktalar üst üste diziliyor.",
       ],
       [
         "Çıkışları karşılaştır",
-        "İlk havzanın tepe debisi daha yüksek ve erkendir. İki olay tamamlandığında çıkıştan geçen toplam hacimler eşittir.",
+        "En yüksek sütun, birim zamanda en çok suyun geçtiği aralığı gösterir. Solda bu an daha erken gelir. İki şeritte de toplam on nokta var.",
       ],
     ],
     (g, t) => {
       for (let k = 0; k < 2; k++) {
         const x = 45 + 392 * k;
-        label(g, x + 145, 47, k ? "Yavaş havza" : "Hızlı havza", k ? blue : teal);
+        const color = k ? blue : teal;
+        const counts = Array(10).fill(0);
+        label(g, x + 145, 31, k ? "Yavaş havza" : "Hızlı havza", color);
+        g.ctx.save();
+        g.ctx.translate(0, -12);
+        g.ctx.scale(1, 0.91);
         shape(
           g,
           [
@@ -267,12 +272,23 @@
           g.path(pts, edge, 1.6);
           const delay = g.choice && i >= 5 ? 0.16 : 0;
           const start = (i % 5) * 0.025 + delay;
-          const arrival = (k ? 0.54 + 0.032 * i : 0.35 + 0.025 * i) + delay;
+          const arrival = (k ? 0.455 + 0.04 * i : 0.322 + 0.019 * i) + delay;
           const u = part(t, start, arrival);
           if (t < start) continue;
-          if (u < 1) droplet(g, ...polylinePoint(pts, u), k ? blue : teal, 4.5);
-          else dot(g, x + 89 + (i % 5) * 24, 333 + Math.floor(i / 5) * 16, 5, k ? blue : teal);
+          if (u < 1) droplet(g, ...polylinePoint(pts, u), color, 5.5);
+          else counts[Math.floor(arrival * 10)]++;
         }
+        g.ctx.restore();
+        // İki havza için de aynı genişlikteki aralıkları ve aynı hacim ölçeğini kullan.
+        arrow(g, x, 356, x + 303, 356, muted);
+        for (let j = 0; j < 10; j++) {
+          g.line(x + j * 29, 351, x + j * 29, 361, edge, 2);
+          for (let n = 0; n < counts[j]; n++)
+            dot(g, x + 14.5 + j * 29, 345 - n * 14, 6, color);
+        }
+        const cursor = x + t * 290;
+        g.line(cursor, 277, cursor, 356, gold, 2);
+        label(g, x + 145, 385, "Çıkışa varış zamanı", muted, 19);
       }
     },
     {
@@ -286,8 +302,8 @@
         [],
         [
           "Her havza iki kez 5 mm etkin yağış alır. Her damla 1.000 m³ suyu temsil eder.",
-          "İkinci sağanakta başlayan beş damla aynı akış yollarını daha geç izler.",
-          "Hızlı havzada iki ayrı varış grubu görülür. Her iki havzada da on damla çıkışa ulaşır.",
+          "Son beş damla yola geç çıkıyor. Aynı zaman aralığında çıkışa ulaşan damlaları alttaki şeritte üst üste göreceksin.",
+          "Soldaki şeritte iki varış grubu arasındaki boşluğa bak. İkinci sağanak gecikse de her havzadan yine on damla geçti.",
         ],
       ],
     },
@@ -1258,8 +1274,8 @@
   );
   add(
     "emsal-ve-taban-oturumu",
-    "Aynı kat alanını yukarı katla",
-    "Bir parseldeki toplam alanı özdeş katlara böl. Kat sayısı büyüdükçe binanın zeminde bıraktığı izi oku.",
+    "Yükselen binanın ayak izi",
+    "İki katlı bir binaya yeni katlar ekle. Her yeni katın alanını alttaki katlardan alırsan bahçeye ne kadar yer kalır?",
     [
       [
         "Parseli çiz",
@@ -1275,19 +1291,25 @@
       ],
     ],
     (g, t) => {
-      const n = 2 + Math.min(g.choice ? 2 : 4, Math.floor((g.choice ? 3 : 5) * t));
+      const stage = (g.choice ? 2 : 4) * part(t, 0.05, 0.93);
+      const n = 2 + Math.floor(stage);
+      const share = ease(stage % 1);
       for (let j = 0; j < 2; j++) {
         const x = 77 + j * 385,
-          area = (j ? 1800 : 1200) / n,
+          area = (j ? 1800 : 1200) / (n + share),
           w = Math.sqrt(area / 1000) * 160;
-        iso(g, x, 273, 165, 150, 6, "#36534e", stone, ink);
-        const bx = x + 92 - w * 0.6;
-        for (let k = 0; k < n; k++) {
-          iso(g, bx, 253 - k * 20, w, w, 18, j ? "#bb9b6c" : "#75b5ac", j ? "#8b6d50" : "#447e77", stone);
-          if (w > 35) g.line(bx + 6, 247 - k * 20, bx + w - 5, 247 - k * 20, muted, 1);
+        iso(g, x, 273, 160, 160, 6, "#36534e", stone, ink);
+        // Üst kat büyürken bütün katların alanı n·A + pay·A sabit kalır.
+        for (let k = 0; k < n || (k === n && share > 0); k++) {
+          const side = k === n ? w * Math.sqrt(share) : w;
+          const bx = x + (160 - side) * 0.83;
+          const by = 267 - (160 - side) * 0.2 - k * 20;
+          iso(g, bx, by, side, side, 18, j ? "#bb9b6c" : "#75b5ac", j ? "#8b6d50" : "#447e77", stone);
+          if (side > 35) g.line(bx + 6, by - 6, bx + side - 5, by - 6, muted, 1);
         }
-        label(g, x + 116, 326, n + " kat · " + fmt(area) + " m² taban", j ? gold : teal, 20);
-        label(g, x + 116, 358, "Toplam " + (j ? "1.800" : "1.200") + " m²", muted, 18);
+        label(g, x + 132, 55, share > 0 ? (n + 1) + ". kat ekleniyor" : n + " eş kat", paper, 20);
+        label(g, x + 132, 326, "Taban " + fmt(area) + " m²", j ? gold : teal, 21);
+        label(g, x + 132, 358, "Toplam " + (j ? "1.800" : "1.200") + " m²", muted, 18);
       }
     },
     {
@@ -1747,7 +1769,7 @@
       ],
       [
         "Hattı uzat",
-        "Her metri 18 W veya 10 W kaybeden iki hattı 100 metreye kadar uzat. Kıvrımlı izler çevreye verilen ısıyı gösterir.",
+        "Bir hattın her metresinde 18 W, diğerinde 10 W güç kaybı var. Hat uzadıkça çevreye ısı geçişini gösteren kıvrımlı izleri say.",
       ],
       [
         "Bir günü hesapla",
@@ -2418,7 +2440,7 @@
   add(
     "iadeli-kaplarda-donus-orani",
     "Her turda biraz eksilen raf",
-    "Yüz kaplı bir iade sistemini birkaç tur döndür. Sonraki turda yalnızca bir önceki turdan dönen kaplar kullanılabilir.",
+    "İki rafta da yüz kap var. Her kullanımın sonunda yalnızca geri gelenleri rafa koy. İki raf arasındaki fark turdan tura nasıl değişir?",
     [
       [
         "İki rafı doldur",
@@ -2426,7 +2448,7 @@
       ],
       [
         "İade oranını uygula",
-        "Her turda mevcut kap sayısına yüzde 90 veya yüzde 70 iade olasılığı uygulanır. Izgara beklenen miktarın görsel karşılığıdır.",
+        "Solda her kabın dönme olasılığı %90, sağda %70. İlk turdan sonra ikinci tura da yüz kapla başlayabilir misin? Solan işaretler beklenen kaybı gösteriyor.",
       ],
       [
         "Son turu oku",
@@ -2434,14 +2456,19 @@
       ],
     ],
     (g, t) => {
-      const n = Math.min(g.choice ? 5 : 3, Math.floor((g.choice ? 5.99 : 3.99) * t));
+      const stage = (g.choice ? 5 : 3) * part(t, 0.04, 0.92);
+      const n = Math.floor(stage);
+      const progress = stage % 1;
       for (let j = 0; j < 2; j++) {
         const x = 89 + 380 * j,
-          v = 100 * Math.pow(j ? 0.7 : 0.9, n);
+          rate = j ? 0.7 : 0.9,
+          v = 100 * Math.pow(rate, n),
+          visible = mix(v, v * rate, ease(progress));
+        label(g, x + 107, 42, j ? "%70 iade" : "%90 iade", j ? gold : teal, 21);
         for (let i = 0; i < 100; i++) {
           const xx = x + (i % 10) * 24,
             yy = 73 + Math.floor(i / 10) * 19;
-          const f = clamp(v - i);
+          const f = clamp(visible - i);
           g.ctx.save();
           g.ctx.globalAlpha = f ? Math.max(0.14, f) : 0.13;
           shape(
@@ -2458,8 +2485,8 @@
           );
           g.ctx.restore();
         }
-        label(g, x + 107, 301, n + ". tur sonu", muted, 18);
-        label(g, x + 107, 345, "Beklenen " + fmt(v) + " kap", j ? gold : teal, 22);
+        label(g, x + 107, 301, progress ? (n + 1) + ". turda beklenen" : n ? n + ". tur sonu" : "Başlangıç", muted, 18);
+        label(g, x + 107, 345, progress ? fmt(v) + " × " + fmt(rate) : fmt(v) + " kap", j ? gold : teal, 22);
       }
     },
     {

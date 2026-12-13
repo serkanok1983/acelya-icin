@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
   "slug": "sinemada-ses-ve-film-muzigi",
+  "predict": "Dinleyici ikinci el hareketinin hemen ardından mı yoksa daha geç mi dönecek?",
+  "transfer": {
+    "prompt": "Kamera boş bir sınıftayken dalga sesleri başlıyor. Sonra kıyıda yürüyen bir öğrenci görüyoruz. Dalga sesi ilk görüntüde ne işe yarıyor?",
+    "answer": "Yeni sahnenin sesini görüntüsünden önce duyuyorsun. J kesme denen bu geçiş, sınıftan kıyıya uzanan bir ses köprüsü kuruyor. Deniz henüz görünmediği için sesi ilk anda öğrencinin bir anısı olarak da yorumlayabilirsin."
+  },
   "title": "Sinemada Ses ve Film Müziği",
   "field": "Sinema",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ucak-muhendisligi-ve-aerodinamik"] = {
+  "predict": "Hava izleri kanattan uzaklaşırken kuvvet oku hangi yönde ve ne uzunlukta olur?",
+  "transfer": {
+    "prompt": "Bir rüzgâr tünelinde kanadın alanını yarıya düşürüyorsun. Havanın yoğunluğu ve kaldırma katsayısı aynı kalırsa eski kaldırma kuvvetine ulaşmak için akış hızını iki katına mı çıkarmalısın?",
+    "answer": "Kaldırma kuvveti alanla doğru orantılıdır, hız ise bağıntıya karesiyle girer. Alanı yarıya düşürünce hızın karesini ikiye katlamak yeterlidir. Bu yüzden hızı yaklaşık 1,41 katına çıkarmalısın."
+  },
   slug: "ucak-muhendisligi-ve-aerodinamik",
   title: "Aerodinamik: Havayı Aşağı İten Kanat",
   field: "Mühendislik",

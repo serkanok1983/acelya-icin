@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirinim-izgarasi"] = {
+  "predict": "Komşu oklar arasındaki açı kaç dereceye geldiğinde zincir ilk kez kapanır?",
+  "transfer": {
+    "prompt": "Bir tayfölçerde ışık demetini genişleterek aynı ızgarada iki kat fazla çizgiyi aydınlatıyorsun. Tek renkli ışığın birinci mertebedeki tepesinin yeri ve genişliği nasıl değişir?",
+    "answer": "Çizgi aralığı sabit kaldığından tepenin yönü aynı kalır. Aydınlanan çizgi sayısı ikiye katlanınca tepe ile ilk karanlık arasındaki uzaklık, açıların sinüsü cinsinden yarıya iner. Yakın renkleri ayırt etmek kolaylaşır."
+  },
   slug: "kirinim-izgarasi",
   title: "Kırınım Izgarası: Işığın Parmak İzini Okuyan Çizgiler",
   field: "Fizik",

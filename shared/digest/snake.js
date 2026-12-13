@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["snake"] = {
   slug: "snake",
+  predict: "İkinci adımda kuyruk hangi karede kalır, gövde kaç kare kaplar?",
+  transfer: {
+    prompt: "Yılanın başı tahtanın en solunda, yem aynı satırın en sağında. Aradaki bütün kareler boş. Kenarları birbirine bağlı 40 sütunluk tahtada yeme giden en kısa yol kaç adım?",
+    answer: "Sola dönebildiğini varsayarsan tek adım yeter. Bu tahtada ilk ve son sütun aynı satırda komşudur. Kenarlar bağlı olmasaydı aynı iki kare arasında yatayda 39 adım gerekirdi."
+  },
   title: "Yılan: Izgarada Kuyruk ve Döngü",
   field: "Oyun",
   level: "Lise–Lisans",
@@ -9,8 +14,7 @@ window.ACELYA_DIGEST["snake"] = {
     "1976'da bir oyun salonunda doğdu, yirmi yıl sonra yüz milyonlarca cebe girdi. Kuyruğunu kovalayan yılanın altında 1600 köşeli bir çizge, bir kuyruk veri yapısı ve her kareden tam bir kez geçen bir tur var.",
   hook:
     "Yem başının bir kare solunda ama sen tahtanın sol kenarındasın. Bu oyunda kenardan çıkınca karşı taraftan girersin. Yeme ulaşmak için tahtayı boydan boya geçmek mi, öbür kenardan dönmek mi daha kısa? Yılan uzadıkça kendi gövdesi bu cevabı nasıl değiştirebilir?",
-  bigIdea:
-    "Yılan, 1600 köşeli bir <strong>çizge</strong>de yürüyen bir <strong>kuyruk</strong>tur: baş her adımda komşu bir kareye girer, kuyruğun ucu bir kare boşaltır; oyunun bütün zorluğu bu yürüyüşün kendi son L adımıyla kesişmemesini sağlamaktır.",
+  bigIdea: "Yılanın gövdesi, başının en son geçtiği karelerden oluşur. Yılan bir kare ilerlediğinde kuyruğunun ucu eski yerini boşaltır. Yem yediği adımda ise kuyruk ucu yerinde kalır ve gövde bir kare uzar.",
   story: [
     "San Diego, 1976. Gremlin Industries'te mühendis Lane Hauck, iki oyuncunun ekranda birer ok yönettiği bir oyun tasarlar; programı Ago Kiss'le birlikte yazar. Oklar ilerledikçe arkalarında kalıcı bir duvar bırakır; kendi duvarına, rakibinkine ya da alanın kenarına çarpan patlar ve sayı karşı tarafa yazılır. Adı <strong>Blockade</strong>'dir. Prototip bir mini golf sahasında denenir, aynı yıl Chicago'daki oyun makineleri fuarında gösterilir ve Gremlin 3000 sipariş alır. Sonrası sektörün o yıllardaki hâlini özetler: rakipler çok geçmeden benzer oyunlarla pazara girer, Blockade Kasım 1976'da çıktığında satışlar fuardaki siparişlerin altında kalır ve şirketin elinde yığınla devre kartı, kabin ve ekran birikir. Hauck sonradan patentin bir buçuk yıl sürdüğünü, o zamana kadar oyunu kimsenin hatırlamadığını anlatır.",
     "Fikir ise ölmez, çünkü bir ekran ve dört yön tuşu olan her makineye sığar. Atari 1977'de salonlar için Dominos'u, yeni ev konsolu için Surround'u çıkarır; Surround konsolun dokuz açılış oyunundan biridir. Ev bilgisayarlarındaki bilinen ilk sürümü, 1978'de Peter Trefonas'ın TRS-80 için yazdığı Worm'dur. Rakibi duvarla sıkıştırma oyunu, 1980'lerin başında tek kişilik bir sabır sınavına dönüşür: 1982 tarihli Snake Byte'ta yılan elma yiyerek bölüm geçer, aynı yılın salon oyunu Nibbler'da bir labirente sığmaya çalışır. 1991'de Nibbles, MS-DOS'la birlikte gelen QBasic'in örnek programı olur ve pek çok kişi oyunun kaynak kodunu kurcalayarak programlamayla tanışır.",

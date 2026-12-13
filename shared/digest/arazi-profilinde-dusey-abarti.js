@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["arazi-profilinde-dusey-abarti"] = {
   "minutes": 25,
   "tagline": "Aynı tepe iki kitapta farklı diklikte çizilmişse hangi eksenin ölçeğini kontrol edersin?",
   "hook": "Aynı tepe iki kitapta farklı diklikte çizilmişse hangi eksenin ölçeğini kontrol edersin?",
+  "predict": "İlk yamaç çizimde kaç derece görünecek, gerçek eğimi de değişecek mi?",
+  "transfer": {
+    "prompt": "Bir bisiklet rotası yatayda 500 metre ilerlerken 25 metre yükseliyor. Profil çiziminde düşey ölçüler yataya göre dört kat büyütülmüş. Çizimden okuduğun eğim kaç olur?",
+    "answer": "Gerçek eğim 25/500 = 0,05, yani yüzde 5’tir. Çizimde aynı yatay uzaklığa karşılık dört kat yükselme gördüğün için eğimi yüzde 20 okursun. Rotanın gerçek eğimini bulmak için bu oranı dörde bölmelisin."
+  },
   "bigIdea": "Düşey abartı doğrudan açıya değil yükselme/gidiş oranına uygulanır. Çizimdeki açı gerçek arazinin açısını aşabilir.",
   "story": [
     "Yatayda 100 m ilerlerken 10 m yükselen bir yamaç var. Arazi sabit kalıyor. Bir kitaptaki kesitte yükseklik ekseni, uzaklık eksenine göre daha büyük çiziliyor. Seçtiğin çarpan düşey bir metrenin çizimde yatay bir metreye göre ne kadar uzun görüneceğini belirliyor.",

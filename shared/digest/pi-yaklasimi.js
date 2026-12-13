@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pi-yaklasimi"] = {
+  "predict": "Dört kez ikiye katladığında iki çevre arasındaki fark nasıl değişecek?",
+  "transfer": {
+    "prompt": "Rastgele noktalarla π’yi kestiren bir sınıf, 2.500 noktadan 10.000 noktaya geçiyor. Tahminlerin tipik hatası dörtte bire iner mi?",
+    "answer": "Bağımsız ve eşit olasılıkla seçilen noktalarda tipik hata, nokta sayısının kareköküyle ters orantılıdır. Sayıyı dört katına çıkarmak hatayı yaklaşık yarıya indirir. Tek bir çalıştırmada daha kötü sonuç alman da mümkündür."
+  },
   slug: "pi-yaklasimi",
   title: "π'yi Hesaplamak: Hata Hangi Hızla Küçülür?",
   field: "Matematik",

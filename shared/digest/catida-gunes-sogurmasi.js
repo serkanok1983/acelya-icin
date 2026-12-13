@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
   "minutes": 25,
   "tagline": "Aynı güneş ışığı iki opak çatıdan hangisine daha fazla güç aktarır? Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır.",
   "hook": "Aynı güneş ışığı iki opak çatıdan hangisine daha fazla güç aktarır? Bir metrekarelik iki çatı örneğinin güneş yansıtıcılığı 0,25 ve 0,75.",
+  "predict": "Gelen ışın paketlerinden kaçı açık çatıdan geri döner, kaçı soğurulur?",
+  "transfer": {
+    "prompt": "Bir gölgeliğin opak yüzeyine metrekare başına 600 W güneş ışınımı düşüyor. Boya değişince yansıtıcılık 0,3’ten 0,5’e çıkıyor. Soğurulan güç metrekare başına ne kadar azalır?",
+    "answer": "Önce ışınımın yüzde 70’i, sonra yüzde 50’si soğurulur. Aradaki 20 yüzde puanlık fark, metrekare başına 120 W eder. Yüzey sıcaklığının ne kadar değişeceğini bulmak için çevreyle ısı alışverişini de bilmek gerekir."
+  },
   "bigIdea": "Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır. Soğurulan güç yüzey sıcaklığının hesaplanmasına katkı yapan girdilerden yalnız biridir.",
   "story": [
     "Bir metrekarelik iki çatı örneğinin güneş yansıtıcılığı 0,25 ve 0,75. Üzerlerine düşen toplam güneş ışınımını değiştir. İki yüzey de ışığı geçirmiyor. Grafikte o anda yüzeyde soğurulan güneş gücü gösteriliyor. Gece güneşten soğurulan güç sıfırken çatılar aynı sıcaklıkta mıdır?",

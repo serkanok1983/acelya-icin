@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
   "minutes": 25,
   "tagline": "Sekizinci ürünün üretim süresi neden üçüncü ürünün süresinden sabit bir miktar çıkarılarak bulunamaz?",
   "hook": "Sekizinci ürünün üretim süresi neden üçüncü ürünün süresinden sabit bir miktar çıkarılarak bulunamaz?",
+  "predict": "İlk birim 100 saat sürüyorsa sekizinci birim kaç saatte tamamlanacak?",
+  "transfer": {
+    "prompt": "Bir seramikçi dördüncü kâseyi 50 dakikada tamamlıyor. Birim öğrenme eğrisi yüzde 80 ise on altıncı kâse için kaç dakika beklersin?",
+    "answer": "Dördüncüden sekizinciye ve sekizinciden on altıncıya geçerken üretim sırası iki kez katlanır. Süre önce 50 × 0,80 = 40, sonra 40 × 0,80 = 32 dakikaya iner. Bu tahmin yalnız on altıncı kâse içindir."
+  },
   "bigIdea": "Birim öğrenme eğrisindeki yüzde, üretim sırası iki katına çıktığında yeni birimin süresinin ne kadarının kaldığını söyler. Yüzde 80 eğrisinde her ikiye katlamada önceki sürenin beşte biri kazanılır.",
   "story": [
     "Bir atölye ilk örneği hazırlamak için 100 saat harcıyor. Üretim sırası 1’den 2’ye, 2’den 4’e ve 4’ten 8’e çıktığında tek ürünün yapım süresi aynı oranda küçülüyor. Önce hangi ürünün süresini ölçtüğünü belirle.",

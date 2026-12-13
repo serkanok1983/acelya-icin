@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["altin-oran"] = {
     "Bir çubuğu öyle böl ki kalan parça bütünün küçük kopyası olsun: φ = 1,618… Beşgende, Fibonacci dizisinde ve ayçiçeğinin sarmallarında gerçekten var; Parthenon'da ve insan yüzünde ise çoğunlukla sonradan uydurulmuş.",
   hook:
     "Bir ayçiçeğinin ortasına yakından bak: tohumlar iki yönde sarmal çizer. Bir yöndekileri sayarsan çoğu zaman 34, ötekileri 55 bulursun; büyük bir başta 55 ve 89. Neden hep bu sayılar? Ve neden aynı sayı, 2300 yıl önce yazılmış bir Yunan geometri kitabının bir tanımından da çıkıyor?",
+  predict: "Kalan dikdörtgeni döndürdüğünde uzun ve kısa kenarların oranı korunacak mı?",
+  transfer: {
+    prompt: "Bir tasarımcı 13 × 8 cm’lik kartın ucundan 8 cm’lik bir kare kesiyor. Kalan parçayı çevirince ilk kartın tam bir küçültülmüş kopyasını elde eder mi?",
+    answer: "İlk kartın uzun kenarının kısa kenarına oranı 13/8, kalan parçanınki 8/5 olur. Çapraz çarpımlar 65 ve 64 çıktığı için benzerlik yaklaşık kalır. Ardışık Fibonacci sayıları burada altın orana ne kadar yaklaşıldığını gösterir."
+  },
   bigIdea:
     "Altın oran, bir parçayı ayırdığında kalanın yine aynı oranı taşıdığı tek orandır: <strong>φ² = φ + 1</strong>. Bu kendine benzerlik Fibonacci dizisinde, beşgende, sürekli kesirde, logaritmik sarmalda ve bitkilerin tohum diziliminde aynı sayıyı doğurur; ama her güzel şeyin içinde değildir.",
   story: [

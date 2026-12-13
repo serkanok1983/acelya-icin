@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yildiz-yasam-dongusu"] = {
+  "predict": "Yarıçap üç katına çıktığında yıldız başlangıca göre kaç kat güç yayar?",
+  "transfer": {
+    "prompt": "İki yıldızın yüzey sıcaklıkları aynı. Birinin yaydığı güç diğerinin dokuz katı. Bu bilgiden yarıçapları hakkında ne çıkarabilirsin?",
+    "answer": "Eşit etkin sıcaklıkta yıldızların birim yüzey alanından yaydığı güç aynıdır. Dokuz kat güç yayan yıldızın yüzey alanı da dokuz kat olmalıdır. Kürenin alanı yarıçapın karesiyle orantılı olduğu için yarıçap oranı üçtür."
+  },
   slug: "yildiz-yasam-dongusu",
   title: "Yıldızların Hayatı: Kaderi Kütle Yazar",
   field: "Yer ve Uzay",
@@ -9,7 +14,7 @@ window.ACELYA_DIGEST["yildiz-yasam-dongusu"] = {
     "Işıtma, sıcaklık ve yarıçapı L = 4πR²σT⁴ ile birbirine bağla; yıldızları H-R diyagramına yerleştir, kütleden ömrü hesapla ve basit üs yasasının nerede yanıldığını kaynak tablolarıyla gör.",
   hook: "Sirius B'nin yüzeyi Güneş'inkinden dört kat sıcak, ama yaydığı toplam ışık Güneş'in kırkta biri. Böyle bir yıldız ne kadar büyük olabilir? Daha tuhafı: OpenStax'ın tablosunda 16 Güneş kütleli bir yıldız 10 milyon yıl yaşar, Güneş'in binde biri kadar. Yakıtı fazla olan neden önce tükenir?",
   bigIdea:
-    "Bir yıldızın bütün hayatını doğduğu andaki <strong>kütlesi</strong> yazar. Kütle, çekirdeğin ne kadar sıkışıp ısınacağını, yıldızın ne kadar parlak yanıp ne kadar yaşayacağını ve sonunda beyaz cüce mi, nötron yıldızı mı, kara delik mi olacağını belirler; H-R diyagramı bu hayatların haritasıdır.",
+    "Bir yıldızın başlangıçtaki <strong>kütlesi</strong>, çekirdeğinin ne kadar ısınacağını ve yakıtını ne kadar hızlı tüketeceğini büyük ölçüde belirler. Yıldızın yüzey sıcaklığıyla ışıtmasını H–R diyagramında bir araya getirerek hem boyutuna hem de yaşamının hangi evresinde olduğuna ilişkin ipuçları bulabilirsin.",
   story: [
     "19. yüzyılın sonunda Harvard Gözlemevi'nde, çoğu kadınlardan oluşan bir \"hesapçılar\" ekibi cam fotoğraf plakalarındaki yıldız tayflarını tek tek sınıflandırıyordu. <strong>Annie Jump Cannon</strong> bu işi bir ustalığa dönüştürdü. 1918–1924 arasında yayımlanan Henry Draper Kataloğu'ndaki yaklaşık 225 bin yıldızın büyük kısmını o sınıflandırdı ve bugün hâlâ kullandığımız O, B, A, F, G, K, M sırasını yerleştirdi. Bu sıranın aslında bir sıcaklık sırası olduğu sonradan anlaşıldı. 1911'de Danimarkalı <strong>Ejnar Hertzsprung</strong>, yıldız kümelerindeki yıldızların rengini parlaklıklarıyla karşılaştırdı. 1913'te Amerikalı <strong>Henry Norris Russell</strong>, tayf türünü gerçek parlaklığa karşı çizdi. Noktalar rastgele dağılmadı. Çoğu sol üstten sağ alta uzanan bir şeritte, yani <strong>ana dizide</strong> toplandı. Sağ üstte dev yıldızlar toplandı. Sol altta ise tek bir tuhaf yıldız kaldı: hem sıcak hem sönük olan 40 Eridani B.",
     "Bir benzeri Sirius'un yanındaydı. 1862'de Alvan Graham Clark, Sirius'un çevresinde dolanan sönük bir yoldaş gördü. 1915'te Walter Adams bu yoldaşın tayfını aldığında yıldızın beyaz, yani sıcak olduğunu buldu. Hem sıcak hem sönük olan bir cisim ancak çok küçük olabilirdi: Güneş kadar kütle, Dünya kadar hacim. İlk beyaz cücelerden biri böyle tanındı. Bir soru ise hâlâ açıktı: yıldızlar neyden yapılmıştı? 1925'te Harvard'da doktora tezini yazan <strong>Cecilia Payne</strong>, sıcaklığın tayf çizgilerini nasıl değiştirdiğini hesaba kattı ve yıldız atmosferlerinin ezici çoğunlukla hidrojen ve helyumdan oluştuğunu gösterdi. Dönemin otoritesi Russell sonuca inanmadı. Payne, onun etkisiyle tezine bu bolluğun \"neredeyse kesinlikle gerçek olmadığını\" yazdı. Dört yıl sonra Russell başka bir yoldan aynı sonuca vardı.",

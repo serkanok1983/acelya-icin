@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hidrolik-sistemler"] = {
   "slug": "hidrolik-sistemler",
+  "predict": "Sol piston sekiz santimetre inerken sağ piston kaç santimetre yükselir?",
+  "transfer": {
+    "prompt": "İdeal bir sıvı düzeneğinde büyük pistonun alanı küçük pistonunkinin dört katı. Küçük piston 8 cm ilerlediğinde büyük pistonun da 8 cm gitmesini neden beklemezsin?",
+    "answer": "Sıkışmayan sıvıda bir pistondan itilen hacim ötekine ulaşan hacme eşittir. Alan dört katına çıktığında aynı hacim için gereken yol dörtte bire iner. Büyük piston bu yüzden 2 cm ilerler."
+  },
   "title": "Hidrolik Sistemler: Debi, Yük ve Güç",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

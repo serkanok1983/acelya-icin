@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinemada-mizansen"] = {
   "slug": "sinemada-mizansen",
+  "predict": "Oyuncu yerinde kalırken dikkatin ilk olarak hangi ayrıntıya yönelecek?",
+  "transfer": {
+    "prompt": "Bir aile sofrasında bir kişi ayakta servis yapıyor, diğerleri oturuyor. Aynı geniş planda servis işini sırayla herkese dağıtırsan sahnenin anlamı nasıl değişebilir?",
+    "answer": "İlk düzende bir kişinin sürekli ayakta kalması sofradaki görev ayrımını görünür kılar. İkinci düzende herkesin yer değiştirmesi paylaşma duygusunu güçlendirebilir. Kameraya dokunmadan kişiler arasındaki ilişkiyi hareketle yeniden kurarsın."
+  },
   "title": "Sinemada Mizansen",
   "field": "Sinema",
   "level": "Lise–Lisans",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
   "minutes": 35,
   "tagline": "Şüpheye dayanıklı bir başlangıç, tek töz ve yeter neden nasıl savunulur? Üç rasyonalistin aynı kesinlik beklentisini nasıl ayırdığını incele.",
   "hook": "Bir düşünceyi sorgularken onun yanlış olabileceğini kabul edersin. Kendi sorgulama etkinliğini aynı anda yok sayman mümkün mü?",
+  "predict": "Son karede kitabın hâlâ masada olduğunu söylemek doğru olacak mı?",
+  "transfer": {
+    "prompt": "Bir satranç oyununda beyazın üç geçerli hamlesi var. Oyuncu kalesini ilerletiyor. Leibniz’in yeter neden ilkesine göre “Kurallar buna izin veriyor” açıklaması neden eksik kalır?",
+    "answer": "Kurallar üç hamlenin de mümkün olduğunu açıklar. Oysa burada sorulan, oyuncunun bu hamleyi diğer ikisine neden tercih ettiğidir. Oyuncunun birkaç hamle sonra mat tehdidi kurmayı amaçladığını göstermek bu seçimi açıklamaya yardımcı olabilir."
+  },
   "bigIdea": "Rasyonalizm tek bir sistem değildir. Descartes bilginin başlangıcını, Spinoza tözün birliğini, Leibniz ise olguların yeter nedenini farklı biçimde kurar.",
   "story": [
     "Descartes Yöntem Üzerine Konuşma’da (1637) alışılmış kabulleri yöntemli olarak incelemeyi önerir. Meditasyonlar’da (1641) düşünme veya şüphe etmenin gerçekleştiği anda öznenin varlığı güvence kazanır. Sonraki adımlar zihin, beden ve açık seçik kavrayışın güvenilirliği üzerine daha kapsamlı tartışmalar getirir.",

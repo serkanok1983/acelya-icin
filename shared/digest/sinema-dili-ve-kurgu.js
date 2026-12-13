@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
   slug: "sinema-dili-ve-kurgu",
+  predict: "Ardışık kamera karelerinde izlediğin çubuğun hangi yönde kaç derece ilerlediğini düşüneceksin?",
+  transfer: {
+    prompt: "Bir bisikletli ilk planda soldan sağa ilerliyor. Köprüden geçerken kamerayı yolun karşı kıyısına kurup ikinci planı çekiyorsun. Seyirci neden bisikletlinin geri döndüğünü sanabilir?",
+    answer: "Hareket ekseninin öbür tarafına geçince bisikletlinin ekrandaki yönü tersine döner. Araya bisikletliyi önden gösteren bir plan koyarak ya da kameranın geçişini göstererek seyircinin yönünü yeniden bulmasına yardım edebilirsin."
+  },
   title: "Sinema Dili ve Kurgu: Kareden Montaja",
   field: "Sinema",
   level: "Lise–Lisans",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gemi-makineleri-isletme-muhendisligi"] = {
   slug: "gemi-makineleri-isletme-muhendisligi",
+  predict: "Gövde yatınca mavi nokta hangi yana kayar, iki kuvvet gövdeyi hangi yönde döndürür?",
+  transfer: {
+    prompt: "Bir gemi sabit uzunluktaki rotada hızını yarıya indiriyor. Pervanenin istediği güç hızın küpüyle değişiyorsa sefer boyunca kullanılan itme enerjisi sekizde bire mi iner?",
+    answer: "Güç sekizde bire düşer, yolculuk ise iki kat uzun sürer. Güç ile süreyi çarptığında itme enerjisinin dörtte bire indiğini görürsün. Yardımcı makinelerin tüketimi bu basit hesapta yer almaz."
+  },
   title: "Gemi Makineleri: Silindirden Pervaneye, Pervaneden Dengeye",
   field: "Mühendislik",
   level: "Lise–Lisans",

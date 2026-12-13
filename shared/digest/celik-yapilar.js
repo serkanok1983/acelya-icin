@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
   minutes: 35,
   tagline: "Bir I kesiti başka yönde eğ, bağlantıya bulon ekle, kolonu yandan tut. Her müdahale hangi hesabı değiştirir; hangi soruyu hâlâ yanıtsız bırakır?",
   hook: "Dört bulonlu bir bağlantıda levhanın enine kesitine üçüncü bir delik açıp iki bulon daha takıyorsun. Her bulonun payına düşen kuvvet 30 kN'den 20 kN'ye iniyor; ama aynı kesitten daha çok çelik çıkardığın için levhanın nominal çekme gerilmesi yaklaşık 77 MPa'dan 90 MPa'ya çıkıyor. Aynı müdahale bir hesabı rahatlatırken ötekini nasıl zorlar?",
+  predict: "Kiriş eğildiğinde üst, orta ve alt liflerin uzunlukları nasıl değişir?",
+  transfer: {
+    prompt: "Aynı dikdörtgen kesitli çelik şeridi bir kez geniş yüzü, bir kez dar kenarı masaya bakacak biçimde iki desteğe koyuyorsun. Ortasına aynı yükü ekleyince hangi durumda daha az eğilir?",
+    answer: "Şerit dar kenarı üzerinde durduğunda kesitin düşey yüksekliği artar. Malzemenin daha büyük bölümü eğilmedeki nötr eksenden uzağa taşınır. Bu yerleşim kesitin ikinci alan momentini büyütür ve aynı yük altında sehim azalır."
+  },
   bigIdea: "Kesit geometrisi, bağlantının yük aktarımı ve elemanın kararlılığı ayrı sorulardır; birinin hesabını çözmek diğerlerini kendiliğinden çözmez.",
   story: [
     "Leonhard Euler, ince bir çubuğun eksenel basınç altında hangi yükte yana kaçabileceğini 1744'te hesapladı. O formülde malzemenin dayanımı hiç geçmez: yalnız rijitlik EI ve boy L vardır. Bu, bugün de şaşırtıcı gelen bir ayrımın ilk işaretidir. Bir eleman, malzemesi tükenmeden çok önce biçimini koruyamaz hâle gelebilir; ne kadar gerilme taşıyor sorusu ile düz kalabilir mi sorusu aynı soru değildir.",

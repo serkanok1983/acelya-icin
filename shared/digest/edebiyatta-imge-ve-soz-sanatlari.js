@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
   "minutes": 35,
   "tagline": "İmgeyi, sembolü, alegoriyi, ironiyi ve retorik yollarını aynı kıyı sahnesinin dilindeki küçük değişikliklerle karşılaştır.",
   "hook": "Kapalı bir fener hem görülen bir nesne hem de farklı bir fikri taşıyan işaret olabilir. Yorumu değiştiren ayrıntı hangisi?",
+  "predict": "Fener camında hangi çizgiler veya ışık izleri seçtiğin benzetmeyi destekleyecek?",
+  "transfer": {
+    "prompt": "“Babamın sandalyesi, sofrada her akşam biraz daha büyüdü.” Bu cümlenin hemen önüne “Evden ayrılalı bir ay olmuştu” cümlesini koyunca sandalyede ne değişir?",
+    "answer": "Ayrılığın üzerinden geçen süre, her akşam yinelenen büyümeyi özlemle ilişkilendirmeyi kolaylaştırır. Kişinin sofrada bıraktığı boşluk, giderek daha çok yer kaplayan bir eşya üzerinden görünür olur. Büyüyen şeyin özlem mi yoksa kaygı mı olduğunu başka ayrıntılar belirler."
+  },
   "bigIdea": "Söz sanatı bulmak ilk adımdır. Okumayı taşıyan soru, ayrıntının metin içinde ne yaptığıdır.",
   "story": [
     "Bir imgeyi saptamak için önce hangi duyumların çağrıldığını yaz. Benzetmenin iki unsur arasındaki benzerliği nasıl seçtiğine bak. Metafor veya kişileştirme gibi aktarmalar, nesnelerin ilişkilerini yeniden kurabilir. Sanat adlarını tek başına saymak anlam değişimini açıklamaz.",

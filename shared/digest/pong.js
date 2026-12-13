@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pong"] = {
+  "predict": "Top duvarı geçebilseydi hayalî ikiziyle arasındaki uzaklık çarpışmadan sonra nasıl değişirdi?",
+  "transfer": {
+    "prompt": "Bir top sağa saniyede 6, yukarı saniyede 2 birim ilerliyor. Üst duvardan sekince sağ kenara ulaşması için gereken süre uzar mı?",
+    "answer": "Düz ve yatay bir duvarla ideal çarpışmada yalnız düşey hız yön değiştirir. Sağa doğru hız saniyede 6 birim kalır. Sağ kenara yatayda 12 birim varsa top duvara çarpsa da iki saniyede oraya ulaşır."
+  },
   slug: "pong",
   title: "Pong: Bir Topun Geometrisi",
   field: "Oyun",

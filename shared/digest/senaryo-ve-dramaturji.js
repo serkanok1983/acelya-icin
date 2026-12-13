@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
   "minutes": 35,
   "tagline": "Üç perdeyi ve alternatif yapıları bir teslimat sahnesi üzerinde dene. Çatışma, karakter arkı ve alt metnin nasıl dramatik eyleme dönüştüğünü incele.",
   "hook": "Bir kurye son vapura yetişmek istiyor. Onu ne durdurur, bir sonraki eylemi ne başlatır ve söylenen sözle istenen şey nerede ayrılır?",
+  "predict": "Kurye hamlesini bitirdiğinde yolcu zarfı teslim edebilecek konumda olacak mı?",
+  "transfer": {
+    "prompt": "Bir aşçı yarışmada kazanmak için ailesinden kalan tarifi saklıyor. Finalde rakibinin aynı tarifi bildiğini öğreniyor. Bu keşfin öyküde bir dönüm noktası sayılması için sonraki sahnede ne görmeyi beklersin?",
+    "answer": "Keşif, aşçının hedefine ulaşmak için seçtiği yolu değiştirebilir. Örneğin aşçı, tarifi ilk kez seyircilerle paylaşmayı seçerse sır saklama çabası yerini yeni bir çatışmaya bırakır. Kararının bedeli sonraki sahneyi de harekete geçirir."
+  },
   "bigIdea": "Dramaturji, sahnelerin amaç ve çatışmayı nasıl geliştirdiğini, bir seçimin öteki eylemleri nasıl değiştirdiğini araştırır.",
   "story": [
     "Bir sahnenin hedefi kimin neye ulaşmak istediğiyle, engeli ise hangi koşulun bunu zorlaştırdığıyla tarif edilebilir. Dönüm noktası bu koşullar değiştiğinde ortaya çıkar. Senaryoda çıkış anının önceki durumu tekrarlayıp tekrarlamadığını, bir sonraki sahneye ne bıraktığını düşün.",

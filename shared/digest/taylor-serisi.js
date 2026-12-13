@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["taylor-serisi"] = {
   slug: "taylor-serisi",
+  predict: "Beşinci derecede yaklaşımın sinüs değerinin hangi tarafında kalmasını beklersin?",
+  transfer: {
+    prompt: "Karekökü yaklaşık hesaplamak için 4 noktasındaki teğeti kullanıyorsun. Bu yöntemle √4,4 için ne bulursun ve sonucun biraz büyük olduğunu nasıl anlarsın?",
+    answer: "Karekökün 4’teki değeri 2, türevi dörtte birdir. Birinci dereceden Taylor polinomu 2 + 0,4 × 0,25 = 2,1 verir. Bu sayının karesi 4,41 olduğundan yaklaşımın gerçek değeri biraz aştığını görürsün."
+  },
   title: "Taylor Serisi: Tek Noktadan Ne Kadar Uzağa?",
   field: "Matematik",
   level: "Lise–Lisans",

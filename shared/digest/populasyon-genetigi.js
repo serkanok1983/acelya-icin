@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["populasyon-genetigi"] = {
+  "predict": "Bölmeler son konumuna geldiğinde iki karışık dikdörtgen birlikte karenin ne kadarını kaplar?",
+  "transfer": {
+    "prompt": "İki hayalî adada da 50’şer birey var. Birinde 25 AA ve 25 aa, diğerinde 50 Aa yaşıyor. İki adada A alelinin sıklığı aynı olabilir mi?",
+    "answer": "Her adada 100 alel kopyasının 50’si A’dır. İlk adada bu kopyalar bireylerin yarısında ikişer, diğerinde herkeste birer tane bulunur. Alel sıklığı eşitken heterozigot bireylerin oranı sıfırdan yüzde yüze kadar değişebilir."
+  },
   slug: "populasyon-genetigi",
   title: "Popülasyon Genetiği: Gen Havuzunun Matematiği",
   field: "Biyoloji",

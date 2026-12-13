@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
+  "predict": "İki uç taşı kaldırdığında ortalama nereye kayacak ve ne kadar değişecek?",
+  "transfer": {
+    "prompt": "Beş jüri üyesi 4, 7, 8, 9 ve 10 puan verdi. En düşük ve en yüksek puan eleniyor. İlk jüri üyesi puanını 4’ten 8’e çıkarırsa kırpılmış ortalama değişir mi?",
+    "answer": "İlk hesapta 7, 8 ve 9 kalır, ortalama 8 olur. Değişiklikten sonra en düşük puan 7’dir. Kalan 8, 8 ve 9’un ortalaması yaklaşık 8,33’e yükselir."
+  },
   "slug": "kirpilmis-ortalama",
   "title": "Kırpılmış Ortalama",
   "field": "Matematik",

@@ -435,15 +435,18 @@
       ["Paket geçsin", "Uygun frekanstaki gelen alan, atomun alt düzeye geçişini uyarabilir."],
       [
         "Çıkıştaki paketleri say",
-        "İdealize edilmiş olayda ek ışık, gelen alanla aynı moda katılır. Artan ışık enerjisi atomun kaybettiği enerjiye karşılık gelir.",
+        "İkinci paketin enerjisini atom sağlıyor. İki paketin tepeleri aynı hizada. Ayrı ayrı sayabilmen için çizimde aralarına biraz mesafe koyduk.",
       ],
     ],
     (p, t) => {
-      const level = p.choice ? 0 : phase(t, 0.48, 0.62),
+      const level = p.choice ? 0 : phase(t, 0.4, 0.52),
         x = 110 + 572 * t;
       p.line(327, 90, 455, 90, sky, 3);
       p.line(327, 192, 455, 192, sea, 3);
-      p.glow(391, 90 + 102 * level, 10, sun);
+      p.text(391, 55, "Üst düzey", 22, sky);
+      p.text(391, 231, "Alt düzey", 22, sea);
+      p.glow(391, 90 + 102 * level, 14, sun);
+      if (level > 0) p.arrow(302, 90, 302, 90 + 102 * level, sun, 3);
       const pulse = (X, Y, col) =>
         p.trace(
           (u) => [X + 54 * u, Y + 11 * Math.sin(tau * (p.choice ? 2 : 3) * u) * Math.sin(Math.PI * u)],
@@ -453,8 +456,8 @@
           3,
           48,
         );
-      pulse(x, 249, sky);
-      if (!p.choice && t > 0.53) pulse(x, 281, sea);
+      pulse(x, 142, sky);
+      if (!p.choice && t > 0.6) pulse(x, 142 + 44 * phase(t, 0.6, 0.75), sea);
       p.text(
         390,
         335,

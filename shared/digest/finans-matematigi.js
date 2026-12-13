@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["finans-matematigi"] = {
   "slug": "finans-matematigi",
+  "predict": "Üçüncü yılın ödemesini bugüne taşıyınca değerinden kaç birim eksilecek?",
+  "transfer": {
+    "prompt": "Bir kurmaca oyunda bugün 100 puan ya da iki tur sonra 120 puan alabiliyorsun. Eldeki puanlar her tur yüzde 10 artıyorsa hangi seçeneğin ikinci tur sonundaki değeri daha yüksek?",
+    "answer": "Bugünkü 100 puan ilk turda 110’a, ikinci turda 121’e çıkar. Aynı tarihteki 120 puanla karşılaştırınca erken ödeme bir puan öndedir. Aradaki fark, ilk turdaki artışın da ikinci turda büyümesinden gelir."
+  },
   "title": "Faiz ve Paranın Zamanı",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 22,
   "tagline": "Bileşik faiz, iskonto ve net bugünkü değerle farklı tarihlerdeki kurgusal ödemeleri karşılaştırın.",
-  "hook": "Bir proje iki yıl sonra daha çok ödeme yaparsa her zaman daha değerli olur mu? Sonucu öğrenmek için ödemelerin hangi tarihte gerçekleştiğini de bilmeniz gerekir.",
-  "bigIdea": "Tutarları toplamak için önce bütün ödemeleri aynı tarihin para birimine dönüştürün.",
+  "hook": "Bugün 500 birim almakla üç yıl sonra 600 birim almak arasında seçim yapacaksın. Kararını vermeden önce bu iki tutarı hangi tarihte karşılaştırırsın?",
+  "bigIdea": "Bugünkü bir ödemeyle bir yıl sonraki ödemeyi nasıl karşılaştırırsın? Önce bir tarih seçer, her tutarın o tarihteki değerini hesaplarsın. Böylece zamanın ve faiz oranının sonucu nasıl değiştirdiğini görebilirsin.",
   "story": [
     "Bir takvim üzerinde bugünkü bir tutarı ileri taşırsanız bileşik büyümeyi görürsünüz. Aynı yoldan geriye döndüğünüzde iskonto yaparsınız. Her adım bir çarpan kullanır ve iki işlemin birbirinin tersi olması birimlerin eşleşmesine bağlıdır.",
     "Proje değerlendirmesinde bütün giderler aynı anda çıkmaz ve bütün gelirler aynı gün tahsil edilmez. Bir takvim, gelecekteki safi para akışını düşünmeye yardım eder. İşletmenin muhasebe kârı ve projeden gelen net nakit akışı iki ayrı kavramdır."

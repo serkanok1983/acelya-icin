@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["edebiyat-akimlari"] = {
   "minutes": 50,
   "tagline": "Bir istasyon sahnesi değiştikçe yedi edebî akımın ve Türk edebiyatındaki altı oluşumun biçim, dil ve okurla ilişkisini izle.",
   "hook": "Aynı yolculuk neden bir anlatıda görev, bir başkasında tutku, bir üçüncüsünde ekonomik zorunluluk gibi görünür?",
+  "predict": "Tren uzaklaşırken anahtarın yönü memurun görevine ilişkin sözünü destekleyecek mi?",
+  "transfer": {
+    "prompt": "“Vardiya düdüğü çaldı. Kapıda bekleyen elli işçi içeri girdi.” Bu iki cümleye bakarak öyküyü natüralist sayabilir misin?",
+    "answer": "İşçilerin ve fabrikanın görünmesi tek başına akımı belirlemez. Çalışma koşullarının karakterlerin seçimlerini nasıl sınırladığını ve anlatıcının bu bağı kaçınılmaz gösterip göstermediğini araştır. Aynı sahne bir başka öyküde yalnızca günün saatini bildirebilir."
+  },
   "bigIdea": "Akım haritası, edebî tercihlerin hangi tarihsel sorunlara ve okuma alışkanlıklarına cevap verdiğini gösterir.",
   "story": [
     "Yazarların bir bildiride buluşması, bir dergide yayımlanması veya eleştirmenlerin sonradan ortak örüntü saptaması farklı kanıt türleridir. Bir akımın başlangıcı ve sonu her ülkede aynı yılda gerçekleşmez. Dönem adlarını örnekler arasında karşılaştırma yapmaya yarayan tarihsel araçlar olarak kullan.",

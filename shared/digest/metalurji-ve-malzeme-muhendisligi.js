@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
+  "predict": "İki büyüme cephesi karşılaştığında sınır çizgisi başlangıç noktalarına göre nerede oluşur?",
+  "transfer": {
+    "prompt": "Aynı alaşımdan yapılmış iki telden biri daha önce soğukken çekilip inceltilmiş. Bu teli yeniden kalıcı biçimde uzatmak için neden daha yüksek gerilme gerekebilir?",
+    "answer": "Soğuk şekillendirme metalin içinde dislokasyon denen çizgisel kusurların sayısını artırabilir. Bu kusurlar birbirlerinin hareketini zorlaştırınca kalıcı şekil değişimi için gereken gerilme yükselir. Bu olaya pekleşme denir."
+  },
   slug: "metalurji-ve-malzeme-muhendisligi",
   title: "Metalurji ve Malzeme: Atomların Dizilişi, Çeliğin Kaderi",
   field: "Mühendislik",

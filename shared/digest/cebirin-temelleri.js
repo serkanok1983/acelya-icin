@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
   minutes: 40,
   tagline: "İfade, denklem, eşitsizlik, iki bilinmeyenli sistem ve ikinci derece: her kuralı önce bir alan resminde, terazide ya da sayı doğrusunda görün, sonra neden doğru olduğunu anlayın.",
   hook: "Yaklaşık dört bin yıl önce Babilli bir kâtip, alanı 60 olan ve boyu eninden 7 fazla bir dikdörtgenin enini buldu: 7'nin yarısını aldı, karesine 60 ekledi, karekökünden yine yarımı çıkardı ve 5 buldu. Elinde ne x vardı ne eşittir işareti. Bu sayfada aynı problemi birkaç kaydırıcıyla kurabilir, kâtibin yaptığının bugün \"tam kareye tamamlama\" dediğimiz şey olduğunu kendi gözünüzle görebilirsiniz.",
+  predict: "Dengeyi koruyarak yalnız bir kese bıraktığında karşısında kaç pul olacak?",
+  transfer: {
+    prompt: "Bir arkadaşın x² = 5x denkleminde iki tarafı x’e bölüp yalnız x = 5 sonucunu buluyor. Hangi çözüm kayboldu?",
+    answer: "Sıfıra bölme tanımsız olduğundan x’e bölmek, baştan x’in sıfır olamayacağını varsayar. Oysa x = 0 ilk eşitliği sağlar. Denklemi x(x − 5) = 0 biçiminde yazarsan iki çözümü de görürsün."
+  },
   bigIdea: "Cebir, bilmediğin sayıya bir ad verip onunla bildiğin sayılar gibi işlem yapmaktır; iki tarafa yapılan her geri alınabilir işlem çözümü korur, ve bu tek fikir terazideki denklemden kök formülüne kadar her şeyi taşır.",
   story: [
     "Denklem yazılmadan çok önce çözülüyordu. MacTutor'un Babil matematiği yazısında anlatılan Eski Babil dönemine ait bir tablette, alanı 1,0 (altmışlık tabanda 60) olan ve boyu eninden 7 fazla bir dikdörtgen sorulur. Kâtip 7'nin yarısını alır (3;30), karesini bulur (12;15), buna 1,0 ekler (1,12;15, yani 72,25), tablodan karekökünü okur (8;30) ve yarımı çıkarıp eni 5 bulur. Aynı yazı, o dönemde simgesel bir gösterimin hiç olmadığını vurgular: kâtipler tipik problem türleri için sözlü yordamlar kullanıyordu, bugünkü x'li yazım yalnız bizim açıklama aracımızdır.",

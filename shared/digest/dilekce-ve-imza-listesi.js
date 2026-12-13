@@ -7,7 +7,12 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
   "minutes": 25,
   "tagline": "Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
   "hook": "Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
-  "bigIdea": "Hane ile kişi aynı paydan değildir. İmza sayısını 80 haneye bölmek, temsil kuralını ayrıca kanıtlamayı gerektirir. Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir.",
+  "predict": "On iki imza kimlerin görüşünü yansıtabilir, kimler masaya hiç ulaşamamış olabilir?",
+  "transfer": {
+    "prompt": "Bir apartmanda 30 daire var. Bahçe düzenlemesi için 18 kişi imza vermiş. Dairelerin yüzde 60’ının öneriyi desteklediğini yazabilir misin?",
+    "answer": "Aynı daireden birden fazla kişi imzalamış olabilir. Önce kaç farklı dairenin temsil edildiğini ve bir imzanın bütün dairenin görüşü sayılıp sayılmadığını belirlemek gerekir. Eldeki liste doğrudan 18 imzacıyı gösterir."
+  },
+  "bigIdea": "İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz. Çarşıya salı sabahı gelebilenlerin imza vermesi daha kolaydır. Katılım yolu eşit değildir.",
   "story": [
     "Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Ancak imza toplama biçimi sonuçları doğrudan etkiler. Sayının neyi saydığını sormak için başlık, imza türü ve araştırdığın nüfus arasındaki bağı kur. Sessizlik, bazen fırsat yokluğundan da doğabilir.",
     "““Meydan aydınlatılsın.” / 12 imza / Mahallede 80 hane” ““İmzalar salı sabahı yalnız çarşıda toplandı.”” Dilekçe bir talebin ifade edildiğini belgeler. Başka zaman ve yerde bulunanların görüşlerini ölçmek için kapsayıcı ek kanıt gerekir. İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir."
@@ -15,7 +20,7 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
   "core": [
     {
       "heading": "Dilekçe",
-      "body": "Bir isteği belli bir makama yönelten yazılı başvuru. Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor. Hane ile kişi aynı paydan değildir. İmza sayısını 80 haneye bölmek, temsil kuralını ayrıca kanıtlamayı gerektirir."
+      "body": "Bir isteği belli bir makama yönelten yazılı başvuru. Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor. İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz."
     },
     {
       "heading": "İmzacı",
@@ -34,7 +39,7 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
         "predict": "Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?",
         "do": "“İmza sayfası” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
         "observe": "Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor.",
-        "explain": "Hane ile kişi aynı paydan değildir. İmza sayısını 80 haneye bölmek, temsil kuralını ayrıca kanıtlamayı gerektirir."
+        "explain": "İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz."
       },
       {
         "title": "Toplama günlüğü · karşılaştırma",
@@ -55,7 +60,7 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
   "wow": [
     {
       "title": "İmza sayfası",
-      "body": "Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor. Hane ile kişi aynı paydan değildir. İmza sayısını 80 haneye bölmek, temsil kuralını ayrıca kanıtlamayı gerektirir."
+      "body": "Dilekçede on iki imza vardır. İmzacıların her birinin farklı haneyi temsil ettiği yazmıyor. İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz."
     },
     {
       "title": "Toplama günlüğü",
@@ -78,7 +83,7 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
   "misconceptions": [
     {
       "myth": "İmzalamayan herkesin aydınlatmaya karşı olduğunu söylemek.",
-      "truth": "Hane ile kişi aynı paydan değildir. İmza sayısını 80 haneye bölmek, temsil kuralını ayrıca kanıtlamayı gerektirir. Yüzde 25'i imzalayanların kayıtlı öğrencilere oranı olarak ver, bütün desteğin oranı olarak yorumlama."
+      "truth": "İmza sayısı ile imza veren hane sayısı farklı olabilir. Destek veren hanelerin oranını bulmak için önce imzaların kaç haneyi temsil ettiğini belirlemeliyiz. Yüzde 25'i imzalayanların kayıtlı öğrencilere oranı olarak ver, bütün desteğin oranı olarak yorumlama."
     },
     {
       "myth": "Kişi sayısını hiçbir ek varsayım olmadan hane sayısına bölmek.",

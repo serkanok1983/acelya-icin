@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kuyruk-kurami-ve-benzetim"] = {
+  "predict": "Beşinci kişi gişeye geldiğinde hizmet başlayana dek kaç zaman birimi bekler?",
+  "transfer": {
+    "prompt": "Bir kafede uzun dönemde saatte 24 sipariş tamamlanıyor. Siparişin alınmasından teslimine kadar ortalama 10 dakika geçiyor. Hazırlananlar da sayıldığında aynı anda ortalama kaç sipariş teslim bekler?",
+    "answer": "Dakikada ortalama 0,4 sipariş tamamlanır. Düzenli işleyen sistemde bu hızı sipariş başına 10 dakika ile çarptığında ortalama 4 sipariş bulursun. Yalnızca sırada bekleyenleri saymak için hazırlık süresini ayrıca bilmek gerekir."
+  },
   "slug": "kuyruk-kurami-ve-benzetim",
   "title": "Kuyruk Hangi Hızda Büyür?",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 24,
   "tagline": "Tek hizmet noktasında beklemeyi olay benzetimiyle ölçün. Kapasiteye yaklaşınca durağan kuramın ne söylediğini karşılaştırın.",
-  "hook": "Bir vezne saatte ortalama 18 kişiye hizmet verebiliyor. Saatte ortalama 12 kişi geliyorsa neden yine de sıra oluşur? İki müşterinin peş peşe geldiği anla, veznenin bir süre boş kaldığı anı aynı zaman çizelgesinde düşün.",
-  "bigIdea": "Ortalama kapasitenin talebi aşması beklemeyi yok etmez. Talep kapasiteye yaklaşınca bekleme hızla büyür.",
+  "hook": "Bir gişeye altı yolcu geliyor. Beşincisi, önündeki yolcudan yalnız yarım dakika sonra sıraya giriyor. Altıncısı geldiğinde ise gişe boş. Aynı görevli aynı sırayla çalışsa bile bu iki yolcunun bekleme süreleri neden farklı olabilir?",
+  "bigIdea": "Her yolcu için iki anı karşılaştır. Yolcu ne zaman geliyor, önceki işlem ne zaman bitiyor? İkisinden geç olanı yeni işlemin başlangıcıdır. Gelişten bu ana kadar geçen süreyi <strong>bekleme süresi</strong> diye kaydet. Gişenin gün içinde boş kaldığı anlar, daha önce sırada geçen zamanı geri vermez.",
   "story": [
     "Kuyruk, kıt bir hizmetin zaman içinde paylaşılmasıdır. Bir sunucu boşken gelen iş hemen başlar. Aynı sunucu meşgulse yeni iş önceki işlerin bitmesini bekler. Akışların ortalamaları aynı görünse bile sürelerin dağılımı bu beklemeyi değiştirebilir.",
     "Benzetimde saati saniye saniye ilerletmek yerine bir sonraki geliş anına atlarız. Sunucunun hangi anda boşalacağını bilmek yeterlidir. Birkaç bin yapay müşterinin beklemesine bakınca kısa gözlemin mi, durağan kuramın mı konuştuğunu ayırmak gerekir."

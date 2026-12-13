@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sierpinski-fraktali-peano-egrisi-altin-oran"] = {
   slug: "sierpinski-fraktali-peano-egrisi-altin-oran",
+  predict: "Seçtiğin turun sonunda dolu üçgenler ilk alanın ne kadarını kaplayacak?",
+  transfer: {
+    prompt: "Bir Sierpinski üçgeninin dış kenarına mürekkepli bir nokta koydun. Her adımda ortadaki açık üçgeni çıkarıyorsun. Kalan alan sıfıra yaklaşırken noktan da silinir mi?",
+    answer: "Çıkardığın açık üçgenlerin hiçbiri dış kenardaki noktayı içermez. Her adımda alanın dörtte biri kaybolur ama nokta yerinde kalır. Böylece alanı sıfır olan bir kümenin yine de noktalar içerebildiğini görürsün."
+  },
   title: "Üç Yapım: Limite Ne Kalır?",
   field: "Matematik",
   level: "Lise–Lisans",

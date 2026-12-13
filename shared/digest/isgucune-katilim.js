@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isgucune-katilim"] = {
   "slug": "isgucune-katilim",
+  "predict": "Yeni katılanlardan sonra iş arayanlar işgücünün yüzde kaçını oluşturacak?",
+  "transfer": {
+    "prompt": "Bir kasabada 90 kişi çalışıyor, 10 kişi iş arıyor. İş arayanlardan beşi aramayı bırakıyor. Kimse işe girmediği hâlde işsizlik oranı düşebilir mi?",
+    "answer": "Başta işgücündeki 100 kişinin 10’u işsizdir. Sonra işgücü 95 kişiye, işsiz sayısı beşe iner. İşsizlik oranı yüzde 10’dan yaklaşık yüzde 5,3’e düşerken çalışanların sayısı aynı kalır."
+  },
   "title": "İşgücüne Katılım, İstihdam ve İşsizlik",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",

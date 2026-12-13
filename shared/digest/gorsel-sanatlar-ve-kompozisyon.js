@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gorsel-sanatlar-ve-kompozisyon"] = {
   slug: "gorsel-sanatlar-ve-kompozisyon",
+  predict: "Kare uzaklaştıkça denge işareti kareye mi yoksa daireye mi daha yakın duracak?",
+  transfer: {
+    prompt: "Bir afişin solunda küçük ama parlak, sağında geniş ama soluk bir leke var. İkisi merkezden eşit uzaklıkta. Afişin dengeli görüneceğini söyleyebilir misin?",
+    answer: "İki lekenin görsel ağırlıkları eşitse merkez çevresindeki etkileri dengelenir. Alan ve karşıtlık ise ağırlığı farklı yönlerde etkileyebilir. Birinin parlaklığını azaltıp denge algının hangi yana kaydığına bakabilirsin."
+  },
   title: "Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri",
   field: "Sanat ve Müzik",
   level: "Lise–Lisans",
@@ -8,9 +13,8 @@ window.ACELYA_DIGEST["gorsel-sanatlar-ve-kompozisyon"] = {
   tagline:
     "Tuvalde nereye baktığını, ışığın formu nasıl okuttuğunu ve çizgilerin gözü nereye taşıdığını ölçmek için üç öğretim göstergesi kullan: ağırlık merkezi, Lambert gölge modeli ve bakış hizası.",
   hook:
-    "Bir portrede yüzü çerçevenin tam ortasına koymak ile sağ üst üçte bir kavşağına yaklaştırmak arasında göz kararı vardır; peki iki konuyu farklı ağırlıklarla sağa yığdığında ağırlıklı centroid nereye kayar ve sayfadaki denge skoru (öğretim) bunu neden 0,664 gibi bir sayıya indirger?",
-  bigIdea:
-    "Kompozisyon burada tek bir kural değil, üç ölçülebilir öğretim modelidir: ağırlıklı centroid ile üçler kavşaklarına uzaklık oranı denge skorunu verir, Lambert toplamı chiaroscuro kontrastını okur, bakış ile yönlendirici hat uzunluğu rehberlik gücünü birleştirir.",
+    "İki biçimden biri gözüne daha ağır geliyor. Bu biçimi çerçevenin sağına doğru kaydırırsan resmin denge noktası nerede kalır?",
+  bigIdea: "Bir resme baktığında gözün önce nereye gider? Görsel ağırlığın dağılımı, aydınlık ve karanlık bölgeler arasındaki fark, bakışlar ve yönlendirici çizgiler bu soruyu üç ayrı açıdan incelemene yardım eder.",
   story: [
     "Çerçeveyi üç eş parçaya bölen ızgaranın fotoğraf ve resim derslerinde standart bir çizim aracı olduğu uzun süredir bilinir; İngilizce kaynaklarda <em>rule of thirds</em> adıyla anılan düzen, geçmişte baskı ve kamera tercihlerine kadar uzanan anlatımlarla anılır, ancak sayfa hiçbir tabloyu kopyalamaz, yalnızca geometrik kavşakları çizer. Klasik çizim eğitimi ise ışığı bir hacim aracı olarak öğretir: John Ruskin'in 1857 tarihli <em>The Elements of Drawing</em> metni, gölgenin formu nasıl okuttuğunu adım adım anlatır; Project Gutenberg'de açık olarak yayımlanır ve sayfadaki Lambert öğretim modeli bu geleneğin sayısallaştırılmış bir kesitidir.",
     "Rönesans atölyelerinde <strong>chiaroscuro</strong> (ışık–gölge kontrastı) kütlenin okunurluğunu artırmak için kullanıldı; müzeler bugün aynı terimi koleksiyonlarında arama anahtarı olarak sunar. Buradaki küre ve blok formları tam fiziksel render değil, yalnızca tek ana ışık, dolgu ve ortam bileşenlerinden oluşan bir öğretim hesabıdır: I = Iₐ + Iₖ max(0, n·L<sub>k</sub>) + (Iₖ·r) max(0, n·L<sub>f</sub>).",

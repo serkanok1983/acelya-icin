@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mantik-ve-argumantasyon"] = {
+  "predict": "Işığın durumuna bakarak alarmın çalıp çalmadığını kesin olarak çıkarabilecek misin?",
+  "transfer": {
+    "prompt": "“Her kitap için onu okuyan bir öğrenci var.” Bu cümle, bütün kitapları okumuş en az bir öğrenci olduğunu gösterir mi?",
+    "answer": "İki kitaplık bir listede bir öğrencinin yalnız ilk kitabı, arkadaşının da yalnız ikinci kitabı okuduğunu düşün. Her kitabın bir okuru var ama ikisini birden okuyan kimse yok. Niceleyicilerin sırası sonucu değiştirir."
+  },
   slug: "mantik-ve-argumantasyon",
   title: "Mantık ve Argümantasyon: Biçim, Kanıt ve Paradoks",
   field: "Felsefe ve Mantık",

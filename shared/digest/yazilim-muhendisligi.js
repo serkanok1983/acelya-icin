@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
+  "predict": "Değişen düğümden bağlantıları izlersen hangi ekranları yeniden sınaman gerektiğini düşünürsün?",
+  "transfer": {
+    "prompt": "Bir uygulama 12 yaşından küçük okurlara farklı bir kitap listesi öneriyor. Testlerde 8 ve 16 yaşlarını denedin. Karşılaştırmadaki “küçüktür” işareti yanlışlıkla “küçük veya eşittir” olursa hatayı hangi örnekle yakalarsın?",
+    "answer": "Tam 12 yaşındaki bir okurun hangi listeyi gördüğünü denetle. Önceki iki örnek iki kuralda da aynı sonucu verir. Her iki kod dalını çalıştırmış olman yaş sınırının doğru uygulandığını tek başına göstermez."
+  },
   slug: "yazilim-muhendisligi",
   title: "Yazılım Mühendisliği: Kodun Ötesindeki Zanaat",
   field: "Mühendislik",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
   hook:
     "1 Ağustos 2012 sabahı New York borsası açıldı; kırk beş dakika sonra ABD'li bir aracı kurum 440 milyon dolardan fazla kaybetmişti. Önceki günlerde sunucularına yeni bir sürüm yüklenmiş, sekiz sunucudan yedisi güncellenmiş, biri unutulmuştu. Yeni sürüm, yüklendiği yedi sunucuda doğru çalışıyordu; yanlış olan, kodun nasıl dağıtıldığıydı. Peki 'doğru kod' neden yetmez?",
   bigIdea:
-    "Yazılım mühendisliği, kodu değil <strong>değişimi</strong> yönetir: gereksinimler değişir, ekipler büyür, hatalar geç bulundukça pahalılaşır; bu yüzden işi küçük adımlara böler, her adımı test eder, her sürümü geri alınabilir tutar.",
+    "Bir yazılımı geliştirirken yeni bir özellik eklediğinde eskilerinin hâlâ çalıştığını nasıl anlarsın? Değişiklikleri küçük adımlara bölmek, her adımı sınamak ve önceki sürümlere dönebilmek hatanın nerede ortaya çıktığını bulmayı kolaylaştırır.",
   story: [
     "Terim bir kışkırtma olarak doğdu. 1968 Ekim'inde NATO Bilim Komitesi, Almanya'nın Garmisch kasabasında elli kadar uzmanı topladı. Toplantının başlığına o günlerde pek bilinmeyen 'yazılım mühendisliği' sözü konmuştu; başlık Friedrich L. Bauer'e bağlanır ve toplantının raporu adın bile bile kışkırtıcı seçildiğini yazar: köprü yapan mühendisler gibi hesaplı, ölçülü ve sorumlu çalışmayı yazılımda henüz kimse beceremiyordu. O toplantıdan bugüne kalan bir deyim de var: <strong>yazılım krizi</strong>. Projeler bütçesini aşıyor, gecikiyor, teslim edildiğinde de beklenen işi görmüyordu. Söz büsbütün yeni değildi: ACM başkanı Anthony Oettinger 1966'da üyelere yazdığı bir mektupta kullanmıştı; aynı yıllarda MIT'de Apollo uçuş yazılımı üzerinde çalışan, sonra o ekibin başına geçen Margaret Hamilton da işine 'yazılım mühendisliği' diyordu, yapılan iş donanım mühendisliği kadar ciddiye alınsın diye.",
     "Krizin en ünlü anatomisini Fred Brooks yazdı. IBM'in OS/360 işletim sistemi projesini yönetmiş, geciken projeye adam ekledikçe daha da geciktiğini görmüştü. 1975'te yayımladığı <em>The Mythical Man-Month</em> (Efsanevi Adam-Ay) bu gözlemi bir yasaya çevirdi: 'Geç kalmış bir yazılım projesine insan eklemek onu daha da geciktirir.' Nedeni basit aritmetikti: n kişilik bir ekipte n(n−1)/2 iletişim yolu vardır; beş kişide 10, yirmi kişide 190. Yeni gelenlerin eğitimi ve çoğalan konuşmalar, eklenen iş gücünü yer. 1970'te Winston Royce'un yayımladığı bir makale, gereksinimden işletime uzanan yedi sıralı aşamayı çizmişti. Makalede 'şelale' sözcüğü geçmez; ad sonradan takıldı. Daha ironik olan, Royce'un bu düz akış için aynı makalede 'risklidir ve başarısızlığa davet çıkarır' demesi, aşamalar arasında geri dönüşler ve işin iki kez yapılmasını (önce bir deneme sürümü) önermesidir. Yıllarca yalnızca ilk şema hatırlandı, uyarı unutuldu.",

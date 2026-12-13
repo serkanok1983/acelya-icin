@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hukuk-felsefesi"] = {
   slug: "hukuk-felsefesi",
+  predict: "Dörder pul harcayan iki kişi kaçar kez geçiş yapabilecek?",
+  transfer: {
+    prompt: "Hayalî bir adada meclis, kurallarına uygun biçimde bir karar alıp metni gizliyor. Kararın geçerliliğini ve insanlara yol gösterebilmesini nasıl ayrı ayrı tartışırsın?",
+    answer: "Kaynağa odaklandığında meclisin yetkisini ve karar usulünü incelersin. Fuller’ın aleniyet ilkesi başka bir güçlüğü görünür kılar. İnsanlar kendilerinden gizlenen bir kurala göre davranışlarını nasıl düzenleyebilir?"
+  },
   title: "Hukuk Felsefesi: Kötü Yasa da Yasa mıdır?",
   field: "Felsefe ve Mantık",
   level: "Lise–Lisans",
@@ -9,8 +14,7 @@ window.ACELYA_DIGEST["hukuk-felsefesi"] = {
     "Bir kuralı hukuk yapan nedir, adaletsiz bir yasaya uymak gerekir mi, adalet nedir? Okulları tezleriyle ve itirazlarıyla haritalandır, Hart–Fuller tartışmasını bir argüman ağında çalıştır.",
   hook:
     "1944'te bir kadın, kocasının Hitler hakkındaki sözlerini yetkililere bildirdi; koca ölüm cezasına çarptırıldı. Savaştan sonra kadın yargılandı ve mahkûm edildi. Oysa kocayı ölüme mahkûm ettiren yasalar o gün yürürlükteydi. Mahkeme neyi uyguladı: kötü bir yasayı yok mu saydı, yoksa geçmişe dönük bir kural mı koydu?",
-  bigIdea:
-    "Hukuk felsefesindeki büyük okullar aynı olaylara farklı sorularla bakar: kaynak mı, içerik mi, biçim mi, mahkemenin fiilî davranışı mı? Hangisinin haklı olduğu, hangi öncülleri ve hangi itirazlara verilen yanıtları kabul ettiğine bağlıdır; bu sayfa hiçbir okulu kazanan ilan etmez.",
+  bigIdea: "Bir kuralın bağlayıcılığını kaynağına, içeriğine ya da nasıl ilan edildiğine bakarak tartışabilirsin. Mahkemelerin o kurala dayanarak gerçekte ne yaptığı da ayrı bir inceleme konusudur. Hukuk felsefesindeki yaklaşımlar bu sorulara farklı ağırlıklar verir.",
   story: [
     "John Austin 1832'de <em>The Province of Jurisprudence Determined</em> kitabında hukuku, alışkanlıkla itaat edilen bir egemenin yaptırıma bağlı emirleri olarak tanımladı. Aynı kitapta <strong>hukuki pozitivizmin</strong> ana fikrini tek cümleye sığdırdı: hukukun varlığı bir şeydir, değeri ya da değersizliği başka bir şey. Bu, “kanun ne derse doğrudur” demek değildi; SEP'in aktardığına göre hem Bentham hem Austin itaatsizliğin bazen tümüyle haklı olabileceğini kabul ediyordu. H. L. A. Hart 1961'de <em>The Concept of Law</em> ile Austin'in modelini eleştirdi: silahlı bir soyguncunun buyruğu ödev yaratmaz; yasa koyucular da kendi yasalarıyla bağlıdır; vasiyet ya da evlenme gibi kurallar bir şey buyurmaz, yetki verir. Hart'ın yerine koyduğu resim kurallar hakkındaki kurallardır; en önemlisi, bir kuralın geçerli olup olmadığını belirleyen <strong>tanıma kuralı</strong>.",
     "Pozitivizmin en sert sınavı savaş sonrası Almanya'ydı. Gustav Radbruch 1946'daki “Yasal haksızlık ve yasa üstü hukuk” makalesinde bir ölçüt önerdi: kural olarak yasal güvenlik önce gelir, ama adaletle çatışması dayanılmaz bir dereceye varan ya da eşitliği bilerek yadsıyan yasa adalete yol vermelidir. Alman mahkemeleri bu formülü önce Nasyonal Sosyalist dönemin suçlarında, çok sonra Doğu Alman sınır askerlerinin davalarında kullandı. 1958'de <em>Harvard Law Review</em>'un 71. cildinin 4. sayısında iki makale art arda çıktı: Hart, ihbarcı eş davası üzerinden Radbruch'a karşı çıktı: kadını cezasız bırakmak da açıkça geriye yürüyen bir yasayla cezalandırmak da birer kötülüktü ve dürüst yol, bu seçimi Nazi yasasına “hukuk değildi” diyerek gizlemeden açıkça yapmaktı. Lon Fuller ise yanıtında, gizli ve geriye yürüyen kurallarla yürütülen Nazi düzeninin hukukun kendi iç ahlakını çiğnediğini ileri sürdü.",

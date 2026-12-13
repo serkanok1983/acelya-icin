@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ispat-yontemleri"] = {
   slug: "ispat-yontemleri",
+  predict: "Yatay çiftleri yerleştirdikten sonra son sütunda kaç dikey çift kurabileceksin?",
+  transfer: {
+    prompt: "“Ardışık üç tam sayının toplamı her zaman üçün katıdır” diyorsun. Yüz örnek denemeden bunu ortadaki sayı yardımıyla nasıl gösterirsin?",
+    answer: "Ortadaki sayıya n de. Bir önceki sayı n’den bir eksik, bir sonraki bir fazladır. Topladığında eksikle fazla birbirini götürür ve her tam sayı için 3n kalır."
+  },
   title: "İspat Yöntemleri: Örnekten Kesinliğe",
   field: "Matematik",
   level: "Lise",
   minutes: 45,
   tagline: "Doğrudan ispat, karşıt ters, çelişki, durumlara ayırma, varlık ve tümevarım: her yöntemi bir hesap tezgâhında sayılarla izleyin, karışık adımlardan ispat kurun, hatalı ispatın kopuk halkasını bulun.",
   hook: "n² + n + 41 ifadesini önce n = 0, 1, 2 için hesapla. 41, 43 ve 47’nin üçü de asal. İlk kırk değerin tamamının asal çıkması sana nasıl bir tahmin yaptırır? n = 40’ta 41 × 41 elde edince o tahmini yeniden değerlendir.",
-  bigIdea: "Örnekler bir iddiayı ancak çürütebilir, kanıtlayamaz; ispat ise tanımlardan ve önceden kanıtlanmış sonuçlardan, her satırı bir gerekçeye dayanan bir zincirle sonsuz sayıda durumu birden kapsar.",
+  bigIdea: "Tek bir karşı örnek, bütün sayılar için öne sürülmüş bir iddiayı çürütebilir. İddianın her sayı için doğru olduğunu göstermek istediğinde ise bütün olasılıkları kapsayan bir gerekçeye ihtiyaç duyarsın.",
   story: [
     "Bilinen en eski ve hâlâ okullarda anlatılan ispatlardan biri Öklid'in <em>Elemanlar</em>'ında, IX. kitabın 20. önermesindedir: asallar, önerilen herhangi bir asal topluluğundan daha çoktur. Öklid sonsuzluktan söz etmez; elinize verilen her sonlu asal listesinin dışında bir asal bulunduğunu gösterir. Bugün kitapların çoğu bu ispatı çelişki biçiminde anlatır, ama Öklid'in kendi akıl yürütmesi doğrudandır: listedeki asalları çarpar, 1 ekler ve bu sayının bir asal böleninin listede olamayacağını gösterir. Sayfadaki \"Öklid'in sayısı\" tezgâhı bu yapıyı her k için kurar.",
     "√2'nin hiçbir kesre eşit olmadığının keşfi, Pisagorcularla ilgili en ünlü anlatılardan birine bağlanır. <strong>Efsaneye göre</strong> Metapontumlu Hippasus bu sırrı açığa vurduğu için denizde boğulmuştur. Antik kaynaklar ise birbirini tutmaz: Pappus sırrı ilk yayan kişinin boğulduğunu söyler ama adını vermez; Iamblichus'un anlatılarının birinde irrasyoneli açığa vuran bir Pisagorcu yalnızca topluluktan dışlanır, bir başkasında Hippasus küre içine düzgün on iki yüzlüyü çizmeyi açıkladığı için denizde boğulur. Hiçbir antik yazar keşfi açıkça Hippasus'a vermez; bu bağlantı sonradan yapılmış bir çıkarımdır.",

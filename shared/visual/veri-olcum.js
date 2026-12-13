@@ -187,7 +187,7 @@
   add(
     "birikimli-gorgul-dagilim",
     "Eşiği geçen kayıtlar",
-    "Altı ölçümün üzerinde bir kapı gezdir. Kapının solunda kalan her kayıt paya katılır, eşit değerler birlikte geçer.",
+    "Altı ölçümün üzerinde bir kapı gezdir. Kapının solunda ve tam üzerinde kalan ölçümleri say. Aynı değerdeki ölçümler kapıdan birlikte geçer.",
     [
       ["Kayıtları sırala", "Ölçümler 2, 4, 4, 7, 9 ve 10. Aynı değerdeki iki boncuk üst üste durur."],
       [
@@ -516,9 +516,9 @@
   add(
     "standart-puan-ve-referans-grubu",
     "Aynı puana iki cetvel",
-    "70 puanlık bir sınav kâğıdını iki referans cetvelinin yanına koy. Sıfırın yeri ve bir basamağın boyu gruptan gruba değişir.",
+    "Seçtiğin sınav puanını iki grubun cetvelinde işaretle. Sıfırın yeri ve bir basamağın boyu gruptan gruba değişir.",
     [
-      ["Kâğıdı sabitle", "Aynı 70 puanlık sonuç iki grupta da aynı yatay konuma yerleştirilir."],
+      ["Kâğıdı sabitle", "Kâğıttaki puan sabit. İki grupta da aynı dikey çizgiyi izle."],
       [
         "Birinci cetveli kur",
         "Birinci grubun ortalaması 60 ve standart sapması 10 puandır. Sonuç ortalamanın bir standart sapma üzerindedir.",
@@ -569,8 +569,8 @@
   );
   add(
     "simpson-paradoksu-ve-grup-bilesimi",
-    "İki ekibin iş sepetleri",
-    "A ekibi hem kolay hem zor işte daha sık başarıyor. İki ekibin iş sepetleri farklılaştığında toplam başarı sırası tersine dönebilir.",
+    "Hangi ekip daha başarılı?",
+    "A ekibinin başarı oranı hem kolay hem zor işlerde daha yüksek. Peki, A’ya daha çok zor iş düşerse iki ekibin toplam başarı oranları nasıl sıralanır?",
     [
       [
         "İki işi ayrı karşılaştır",
@@ -1273,7 +1273,7 @@
     [
       [
         "Ham okumayı bul",
-        "Bu sensörün okuması 2 + 1,04 × sıcaklıktır. Gösterge 54 değerine geldiğinde gerçek sıcaklık aranır.",
+        "Bu sensörün okuması 2 + 1,04 × sıcaklıktır. Gösterge 54’ü gösterdiğinde bu model hangi sıcaklığı verir?",
       ],
       [
         "Sıfır kaymasını çıkar",
@@ -1309,7 +1309,7 @@
       label: "Kalibrasyon doğrusunun eğimi",
       options: ["1,04", "1,30"],
       results: [
-        "54’ten 2 çıkarıp 1,04’e bölünce gerçek sıcaklık 50 °C bulunur.",
+        "54’ten 2 çıkarıp 1,04’e bölünce bu modele göre sıcaklık 50 °C çıkar.",
         "Aynı 54 birimlik gösterge için (54 − 2)/1,30 = 40 °C bulunur.",
       ],
       captions: [
@@ -1492,7 +1492,7 @@
   add(
     "yuku-artirip-azaltirken-histerezis",
     "Aynı yüke iki yol",
-    "Bir göstergenin artan ve azalan yük yolculuklarını iki iz olarak aç. Aynı yük çizgisinde iki ibre arasındaki boşluğu oku.",
+    "Yükü önce artır, sonra azalt. İbre aynı yükte iki kez aynı değeri mi gösteriyor? İki izin arasındaki düşey açıklığı ölç.",
     [
       ["Yükü yükselt", "Yük 0’dan 100’e çıkarken turkuaz ibre artan yük kolunu izler."],
       ["Geri dön", "Yük azalırken sarı ibre farklı kolu izler. Bu örnek model uçlarda aynı okumaya döner."],
@@ -1748,7 +1748,7 @@
   add(
     "es-yukselti-cizgilerinden-arazi-kesiti",
     "Yürüyüş çizgisinden bir tepe kaldır",
-    "Haritayı batıdan doğuya kes. Yürüdüğün yol ile bastığın eş yükseltiyi iki farklı düzlemde izle.",
+    "Haritada batıdan doğuya doğru yürü. Bir eş yükselti çizgisini her geçişinde, alttaki kesitte kaç metreye ulaştığına bak.",
     [
       [
         "Tepeden bak",
@@ -1994,7 +1994,7 @@
   add(
     "iki-kot-arasinda-es-yukselti-yeri",
     "Yamaçtan geçen su çizgisi",
-    "Bir yamacın ucuna yükselen suyu getir. Su yüzeyinin yamaca değdiği yer, aradığın kotun yatay konumunu verir.",
+    "Bir gölün suyu yükseldikçe kıyı yamaç boyunca ilerliyor. Göl seçtiğin yüksekliğe ulaştığında yeni kıyı nerede olacak?",
     [
       [
         "İki ucu sabitle",
@@ -2120,7 +2120,7 @@
   add(
     "raster-satir-sutundan-harita-konumu",
     "Eğik ızgaranın doğu bileşeni",
-    "Satırları ötele, sonra sütun boyunca ilerle. Eğik bir rasterde aynı doğu koordinatına iki farklı yönden katkı gelir.",
+    "Haritadaki ızgarada önce 20 satır aşağı, sonra 10 sütun sağa git. Izgara eğikse aşağı indiğinde de doğuya kayabilirsin.",
     [
       [
         "Başlangıcı işaretle",

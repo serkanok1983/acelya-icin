@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["simpson-paradoksu-ve-grup-bilesimi"] = {
   "slug": "simpson-paradoksu-ve-grup-bilesimi",
+  "predict": "Kolay ve zor işleri birleştirince hangi ekibin toplam başarı oranı yüksek çıkacak?",
+  "transfer": {
+    "prompt": "İki basketbolcu da hem yakından hem uzaktan atış yapıyor. Deniz her iki mesafede de daha isabetli ama toplamda geride. İkisine de her mesafeden eşit sayıda atış yaptırsan önceki başarı oranlarıyla kim öne geçer?",
+    "answer": "Deniz öne geçer. Yeni düzende iki mesafenin ağırlığı da yarımdır. Deniz’in her iki mesafedeki üstünlüğü aynı ağırlıklarla alınan ortalamada korunur."
+  },
   "title": "Simpson Paradoksu ve Grup Bileşimi",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Her zorluk düzeyinde A ekibinin başarı oranı daha yüksek. Bütün işler aynı sepete konunca B nasıl öne geçebilir?",
   "hook": "Her zorluk düzeyinde A ekibinin başarı oranı daha yüksek. Bütün işler aynı sepete konunca B nasıl öne geçebilir?",
-  "bigIdea": "Birleşik oran her ekibin kendi iş karışımıyla tartılır. Alt gruplardaki sıralama, iş karışımları ayrıştığında tersine dönebilir.",
+  "bigIdea": "Bir grubun toplam başarı oranını hem kolay ve zor işlerdeki başarı oranları hem de bu işlerin payları belirler. Bir ekip iki iş türünde de daha başarılıyken toplamda geriye düşebilir.",
   "story": [
     "Kurgusal bir tamir kaydında A kolay işlerin %90’ını, zorların %40’ını bitiriyor. B için aynı oranlar %80 ve %30. B’ye gelen işlerin %80’i kolay. A’nın kolay iş payını değiştirirken dört başarı oranını sabit tut. Çizelgedeki sayıları gerçek bir çalışma sonucu olarak yorumlama.",
     "Zorluk sınıfı gözlenmeyen başka özellikleri gizleyebilir. Grup oranlarından ekiplere görev dağıtmanın nedensel etkisi tek başına hesaplanamaz. Karşılaştırmayı hangi karar için yaptığını belirt ve ortak ağırlıklar altında sonuçların nasıl değiştiğini denetle."

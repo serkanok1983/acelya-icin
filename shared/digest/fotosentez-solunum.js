@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fotosentez-solunum"] = {
   slug: "fotosentez-solunum",
+  predict: "Son anda sarı ve mavi akışların farkı kaç birim, hangi yönde olur?",
+  transfer: {
+    prompt: "Bir yaprak öğle vakti çevresiyle net karbondioksit alışverişi yapmıyor. Buradan yaprakta o sırada hiçbir enerji dönüşümü gerçekleşmediğini çıkarabilir misin?",
+    answer: "Fotosentezde tutulan karbondioksit ile solunumda açığa çıkan miktar birbirini dengeleyebilir. Dışarıdan ölçülen net akış sıfır olsa bile iki süreç de sürer. Gördüğün değer, karşıt yönlü iki akışın farkıdır."
+  },
   title: "Fotosentez ve Solunum: Işıktan Şekere, Şekerden Protona",
   field: "Biyoloji",
   level: "Lise–Lisans",

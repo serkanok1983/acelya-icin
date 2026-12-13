@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["siralama-algoritmalari"] = {
   slug: "siralama-algoritmalari",
+  predict: "Son bilet yerini bulurken A ve B biletleri nasıl hareket eder?",
+  transfer: {
+    prompt: "Başvuru saatine göre dizilmiş bir yarışmacı listesini puana göre yeniden sıralayacaksın. Puanı eşit olanlarda ilk başvuranın önde kalması için algoritmanın hangi özelliğini ararsın?",
+    answer: "Kararlı bir sıralama seçersin. Algoritma puanları eşit iki kaydın birbirine göre sırasını korur. Böylece başvuru saatini yeniden karşılaştırmadan önceki sıralamanın bilgisinden yararlanırsın."
+  },
   title: "Sıralama: Sonucun Sakladığı Bilgi",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iliskisel-psikanaliz-ve-zihinsellestirme"] = {
   "slug": "iliskisel-psikanaliz-ve-zihinsellestirme",
+  "predict": "Arda’nın tepkisi konuşmaya ne zaman döneceği hakkında somut bir ipucu verecek mi?",
+  "transfer": {
+    "prompt": "Selin sunumda arkadaşının esnediğini görünce hızlanıyor. Arkadaşı da not almayı bırakıyor. Selin’in “Onu sıktım” yorumunu nasıl sınarsın?",
+    "answer": "Esnemenin yorgunlukla da açıklanabileceğini düşün. Selin hızlanınca arkadaşı not tutmaya yetişememiş olabilir. İkisine de o sırada ne yaşadıklarını sormak, birbirlerinin davranışlarını nasıl etkilediklerini anlamana yardım eder."
+  },
   "title": "İlişkisel Psikanaliz ve Zihinselleştirme",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",

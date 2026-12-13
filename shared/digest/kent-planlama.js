@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kent-planlama"] = {
+  "predict": "Öğrenci okula varana kadar hangi yönde dolanır, toplam kaç birim yürür?",
+  "transfer": {
+    "prompt": "Evinle kütüphane arasında kuş uçuşu 300 metre var. Demiryolundaki geçidi kullanınca yolun toplam 900 metre oluyor. Dakikada 75 metre yürüyebiliyorsan kütüphane on dakikalık erişim alanında mı?",
+    "answer": "Yürüyebildiğin yol 12 dakika sürer. Haritada evinin çevresine 750 metre yarıçaplı bir çember çizsen kütüphane içeride kalır. Bu çember, demiryolunu nereden geçebildiğini hesaba katmaz."
+  },
   "slug": "kent-planlama",
   "title": "Bir Şehirde Kim Nereye Ulaşır?",
   "field": "Yer ve Çevre Bilimleri",
@@ -7,7 +12,7 @@ window.ACELYA_DIGEST["kent-planlama"] = {
   "minutes": 22,
   "tagline": "Kurgusal bir yaya ağında en kısa yolu bulun. Bir köprü eklemenin okula erişimi hangi mahallede iyileştirdiğini görün.",
   "hook": "Pencerenizden okulu görebiliyor olmanız, yürüyerek kolayca ulaşabileceğiniz anlamına gelir mi? Aradan bir nehir geçiyorsa cevap iki sokak ve bir köprüye bağlı olabilir.",
-  "bigIdea": "Erişim; yerlerin konumuna, bağlantılara, ulaşım biçimine ve kabul ettiğiniz süre eşiğine birlikte bağlıdır.",
+  "bigIdea": "Bir yere zamanında varıp varamayacağını anlamak için yoldaki bağlantılara, ulaşım biçimine ve ayırabildiğin süreye birlikte bak. Haritada yakındaki bir bina, yürüyerek ulaşabileceğin bölgenin dışında kalabilir.",
   "story": [
     "Bir plan üzerinde iki noktanın yakınlığı cetvelle ölçülebilir. İnsanlar ise kavşaklar, köprüler ve geçitlerden oluşan bir ağ üzerinde yürür. Yeni bir köprü cetvel ölçümünü değiştirmez. Bir okulun günlük yolunu değiştirebilir.",
     "Erişilebilirlik haritası hangi mekânlarda hangi fırsatların bulunduğunu ölçmenin bir yoludur. Aynı karar farklı mahallelerin gününü farklı etkileyebilir. Bu nedenle ortalama veya kent toplamı kadar, sonucun nerede ve kimin için değiştiğini de sormak gerekir."

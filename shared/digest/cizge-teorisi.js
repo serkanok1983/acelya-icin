@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["cizge-teorisi"] = {
     "Yedi köprü, beş nokta, dört renk: çizge kuramının teoremleri resme bakarak değil, sayarak kanıtlanır. Dereceleri, ağaçları, renkleri ve yüzleri say; sayfa her sonucu teoremin verdiği değerle yan yana koyar.",
   hook:
     "Königsberg'in yedi köprüsünü her birinden bir kez geçerek dolaşabilir misin? Beş noktayı ikişer ikişer, hiçbir çizgi ötekini kesmeden birleştirebilir misin? Dört renk her haritaya yeter mi? Üç sorunun cevabı da çizime uzun uzun bakarak değil, bir şeyleri sayarak bulunur: dereceleri, kenarları, yüzleri.",
+  predict: "Her köprüyü bir kez geçersen A adasından başlayan yol nerede biter?",
+  transfer: {
+    prompt: "Bir müzede dört salonun her biri diğer üçünün her birine birer geçitle bağlı. Her geçidi tam bir kez kullanarak bütün geçitleri dolaşabilir misin?",
+    answer: "Her salona üç geçit bağlandığından dört salonun da derecesi tektir. Bir yürüyüşte aradaki her salona giriş ile çıkış eşleşir. Yalnız başlangıç ve bitişte tek geçit artabileceği için bu planla yürüyüşü tamamlayamazsın."
+  },
   bigIdea:
     "Bir çizgede önemli olan çizim değil, <strong>kimin kime kaç kenarla bağlı olduğudur</strong>: Euler yolu derecelerin tek ya da çift olmasına, kapsayan ağaç sayısı bir determinanta, düzlemsellik V − E + F sayımına iner.",
   story: [

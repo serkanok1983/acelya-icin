@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mikro-ekonomi-ve-uretim-faktorleri"] = {
+  "predict": "Hazırlığa ayrılanları çıkardığında dokuz işçiden kaçı doğrudan üretime katılacak?",
+  "transfer": {
+    "prompt": "Bir pastane günlük kirasını zaten ödedi. Ek bir tepsi kurabiyeyi 180 liraya satabilecek, malzeme ve ek işçilik 140 lira tutacak. Fırın boşsa bu tepsi günlük kârı nasıl değiştirir?",
+    "answer": "Ek tepsi geliri 180, maliyeti 140 lira artırır. Başka bir siparişten vazgeçmek gerekmiyorsa günlük kâr 40 lira artar. Tepsiyi yapıp yapmamak kirayı değiştirmediği için bu kararda kira farkı sıfırdır."
+  },
   slug: "mikro-ekonomi-ve-uretim-faktorleri",
   title: "Mikroekonomi: Kıtlık, Fiyat ve Seçim",
   field: "Toplum ve Ekonomi",

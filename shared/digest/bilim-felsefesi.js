@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["bilim-felsefesi"] = {
     "Aynı Newton yasaları 1846'da yeni bir gezegen buldurdu, 1859'da hayalet bir gezegen. Bilimi bilim yapan ne, başarısız bir öngörü neyi çürütür, devrimler nasıl olur? Yarışan yanıtları kendi elinle sına.",
   hook:
     "23 Eylül 1846 gecesi Berlin'de Johann Galle teleskobunu, Paris'ten Le Verrier'nin hesapladığı noktaya çevirdi ve bir saat geçmeden Neptün'ü buldu. On üç yıl sonra aynı Le Verrier, aynı yöntemle Merkür'ün içinde bir gezegen öngördü; adını da koydular: Vulkan. Vulkan hiç bulunmadı. İki durumda da mantık aynıydı; peki birinde zafer, ötekinde yenilgi getiren neydi?",
+  predict: "Ölçüm yaptığın geçitte iki kuram aynı yüksekliği mi öngörecek?",
+  transfer: {
+    prompt: "Bir gökbilimci, kuramının öngördüğü saatte yıldızın parlaklığında azalma görmüyor. Kuramını hemen terk etmeden hangi yardımcı varsayımı bağımsız olarak sınayabilir?",
+    answer: "Örneğin ölçüm aygıtının beklenen küçüklükte bir değişimi ayırt edebildiğini varsaymış olabilir. Bunu parlaklık değişimi bilinen başka bir kaynakla denetleyebilir. Böyle bir sınama, başarısız öngörünün olası nedenlerinden birini ayırmaya yardım eder."
+  },
   bigIdea:
     "Hiçbir gözlem bir kuramı tek başına doğrulamaz ya da çürütmez: kuram her sınavda yardımcı varsayımlarıyla birlikte girer, bu yüzden bilimi bilim yapanın ne olduğu, kuramların nasıl değiştiği ve başarılarının bize dünya hakkında ne söylediği, bugün de <strong>yarışan okulların</strong> açık sorularıdır.",
   story: [

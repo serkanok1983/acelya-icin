@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
   "minutes": 35,
   "tagline": "Bir ses ne zaman ipucu, bir sonuç ne zaman pekiştireç olur? Pavlov, Watson, Thorndike, Skinner ve Bandura’yı kurgusal görevler ve bir öğrenme eğrisiyle karşılaştır.",
   "hook": "Bir oyunda ışık yanınca kapı açılıyor. Başka bir turda kapıyı senin düğmeye basman açıyor. Bu iki deneyim aynı şekilde mi öğrenilir?",
+  "predict": "Bu denemeden sonra beklenti 0,60 değerinin ne kadar uzağına taşınacak?",
+  "transfer": {
+    "prompt": "Bir çocuk ağabeyini izleyerek kâğıttan kayık yapıyor. Arkadaşları beğenince ertesi gün birkaç kayık daha yapıyor. Bu öyküde iki ayrı öğrenme sürecini nasıl ayırırsın?",
+    "answer": "Katlama sırasını modelden edinmesi gözlemsel öğrenmeye örnektir. Arkadaşlarının ilgisi de kayık yapma davranışının sonraki günlerde daha sık görülmesine yol açıyorsa olumlu pekiştirme işlevi görebilir. Her iki süreç aynı etkinlikte yer alabilir."
+  },
   "bigIdea": "Uyaranların eşleşmesi, davranışın sonuçları ve başka birinin eyleminin gözlenmesi farklı öğrenme düzenleridir.",
   "story": [
     "Pavlov, başlangıçta nötr bir ipucunun başka bir uyaranla eşleştiğinde ölçülebilir tepkiyi nasıl değiştirdiğini inceledi. Watson psikolojinin programında gözlenebilir davranışa ağırlık verdi. Klasik koşullanmada ipucunu başka bir uyaran izler. Edimsel koşullanmada ise sonucun ortaya çıkması yapılan davranışa bağlıdır.",

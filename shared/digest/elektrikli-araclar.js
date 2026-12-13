@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
     "Menzili en çok uzatan hız neden saatte 30 kilometre, kışın neden 55? Yolun istediği kuvvetten bataryaya, şarj eğrisinden motor zarfına bir elektrikli aracın enerji hesabını kur ve kuramla karşılaştır.",
   hook:
     "1899 baharında Paris yakınlarında torpido biçimli bir araç saatte 105,88 kilometreye ulaştı; bir otomobil ilk kez 100 km/sa sınırını geçmişti ve gövdesinde benzin deposu değil, akü vardı. Peki elektrikli otomobil sonra neden neredeyse yüz yıl ortadan kayboldu ve onu geri getiren şey neden bir dizüstü bilgisayar pili oldu?",
+  predict: "Araç hızının yarısına indiğinde bataryaya ilk enerjiden kaç birim dönmüş olur?",
+  transfer: {
+    prompt: "Bir araç aynı düz yolu rüzgârsız havada iki kat hızlı gidiyor. Yalnızca hava direncini yenmek için gereken enerji ve güç kaç katına çıkar?",
+    answer: "Hava direnci hızın karesiyle arttığından aynı mesafe için dört kat enerji gerekir. Araç bu enerjiyi yarı sürede harcar. Bu yüzden hava direncini yenmeye ayrılan güç sekiz katına çıkar."
+  },
   bigIdea:
     "Elektrikli araç bir <strong>enerji muhasebesidir</strong>: yolun istediği kuvvet, bataryanın bu gücü verirken ısıya kaptırdığı pay ve frenlerken geri alınabilen kısım aynı deftere, kilometre başına watt-saat olarak yazılır.",
   story: [

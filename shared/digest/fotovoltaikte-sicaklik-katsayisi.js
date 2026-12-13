@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fotovoltaikte-sicaklik-katsayisi"] = {
   "slug": "fotovoltaikte-sicaklik-katsayisi",
+  "predict": "Hücreler seçilen sıcaklığa ulaştığında hangi panel kaç watt fazla güç verir?",
+  "transfer": {
+    "prompt": "Aynı ışınımda 25 °C’de 300 W veren bir panelin hücreleri 45 °C’ye ulaşıyor. Güç katsayısı derece başına −%0,4 ise kaybı her derecede kalan güçten mi hesaplarsın?",
+    "answer": "Doğrusal model, her derece için 300 W’ın yüzde 0,4’ünü kullanır. Bu, derece başına 1,2 W kayıp demektir. Yirmi derecelik farkta 24 W eksilir ve panel 276 W verir."
+  },
   "title": "Güneş Hücresinde Sıcaklık Katsayısı",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

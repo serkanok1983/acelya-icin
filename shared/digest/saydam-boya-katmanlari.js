@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["saydam-boya-katmanlari"] = {
   "minutes": 25,
   "tagline": "Renkli iki asetatı bir ışık masası yerine dijital bir çizim yüzeyinde modelliyorsun. İki saydam renk aynı alanı kaplarken yalnızca sürülme sırası değişirse görüntünün hangi bölgesi değişir?",
   "hook": "İki saydam renk aynı alanı kaplarken yalnızca sürülme sırası değişirse görüntünün hangi bölgesi değişir?",
+  "predict": "Boyaların sırası değişince tek katlı bölgelerde de ton farkı görecek misin?",
+  "transfer": {
+    "prompt": "Bir dijital çizimde beyaz kâğıdın üstüne yüzde 50 örtücülükte kırmızı, ardından aynı örtücülükte mavi sürüyorsun. Kesişimde alttaki kırmızı ile beyaz kâğıdın son görüntüye katkıları nasıl karşılaştırılır?",
+    "answer": "İlk katmanda kırmızı ve beyazın payları yarı yarıyadır. Mavi katman bu karışımın yarısını örter, kalan yarısında iki rengin payları yine eşittir. Böylece kırmızı ile beyazın her biri son görünümün dörtte birine katkı verir."
+  },
   "bigIdea": "Bu çizim yönteminde en son gelen katman altta birikmiş görünümün bir bölümünü örter. Sarı üstteyken ortak bölge sarıya yaklaşır. Yalnız mavi ve yalnız sarı bölgeler aynı kalır.",
   "story": [
     "Renkli iki asetatı bir ışık masası yerine dijital bir çizim yüzeyinde modelliyorsun. Her dikdörtgen alttaki rengi kısmen gösteriyor. Önce yalnız maviye, sonra yalnız sarıya ve en son ortak bölgeye bak. Sırayı tersine çevirmenin izini hangi alanda arayacağını seç.",

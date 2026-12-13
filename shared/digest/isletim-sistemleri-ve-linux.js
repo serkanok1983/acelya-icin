@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["isletim-sistemleri-ve-linux"] = {
   slug: "isletim-sistemleri-ve-linux",
+  predict: "C hangi çevrimde biter, üç işin tamamlanması kaç çevrim sürer?",
+  transfer: {
+    prompt: "Bir çizim programı yazıcıyı kullanırken tarayıcıyı, başka bir program tarayıcıyı kullanırken yazıcıyı bekliyor. İşlemci ikisine de sık sık sıra verse sorun çözülür mü?",
+    answer: "İki program da elindeki aygıtı bırakmadan diğerine erişmek istiyorsa bekleme döngüsü sürer. İşlemci zamanı vermek aygıtları serbest bırakmaz. İki programın da aygıtları aynı sırayla istemesi bu döngüyü önleyebilir."
+  },
   title: "İşletim Sistemi: Donanımı Paylaştıran Hakem",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",

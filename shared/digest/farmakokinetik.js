@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["farmakokinetik"] = {
   slug: "farmakokinetik",
+  predict: "Üç yarı ömür sonunda kaç birim kalır, başlangıcın hangi kesridir?",
+  transfer: {
+    prompt: "Bir modelde madde miktarı ilk saatte 80 birimden 60’a düşüyor. Her saat aynı oran kayboluyorsa ikinci saatin sonunda 40 birim mi kalır?",
+    answer: "İlk saatte başlangıç miktarının dörtte biri kayboldu. İkinci saatte kalan 60 birimin dörtte biri 15 olduğu için miktar 45’e iner. Sabit oranlı azalışta grafiğin eğimi giderek yatıklaşır."
+  },
   title: "Farmakokinetik: Bir İlacın Vücuttaki Yolculuğu",
   field: "İnsan Bedeni",
   level: "Lise–Lisans",

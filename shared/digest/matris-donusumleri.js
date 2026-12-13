@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["matris-donusumleri"] = {
+  "predict": "Üst kenar kayarken birim karenin yüksekliği ve alanı nasıl değişecek?",
+  "transfer": {
+    "prompt": "Bir çizim programı her noktanın yatay koordinatını ikiyle çarpıp düşey koordinatını ikiye bölüyor. Birim karenin biçimi ve alanı nasıl değişir?",
+    "answer": "Kenarları eksenlere paralel birim kare, genişliği 2 ve yüksekliği 0,5 olan bir dikdörtgene dönüşür. Alanı hâlâ 1 birimkaredir. İki ölçek çarpanının çarpımı 1 olduğu için dönüşüm her şeklin alanını korur."
+  },
   slug: "matris-donusumleri",
   title: "Matris Dönüşümleri: Dört Sayıyla Düzlemi Yeniden Çizmek",
   field: "Matematik",

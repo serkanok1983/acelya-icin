@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lissajous"] = {
+  "predict": "Eğri kapanana kadar yatay ve düşey işaretler kaçar tam salınım yapacak?",
+  "transfer": {
+    "prompt": "Bir ışık noktası yatayda ve düşeyde eşit genlikle, aynı frekansta salınıyor. İki hareket birlikte başlarken ekranda bir doğru parçası var. Birini çeyrek dönem geciktirirsen ne çizilir?",
+    "answer": "Bir eksende konum en büyük değerini alırken ötekinde sıfır olur. Eşit genlikli sinüs ve kosinüsün kareleri toplamı sabit kaldığı için noktanın merkeze uzaklığı değişmez. Bir çember görürsün."
+  },
   slug: "lissajous",
   title: "Lissajous: Oran, Faz ve Dolgu",
   field: "Matematik",

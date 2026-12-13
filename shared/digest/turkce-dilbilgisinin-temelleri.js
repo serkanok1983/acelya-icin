@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
+  "predict": "Kitaplık sözcüğüne eklenen son parça, cümlede hangi yer sorusunu yanıtlayacak?",
+  "transfer": {
+    "prompt": "“Yalnız yolcu bekledi” ile “Yolcu yalnız bekledi” cümlelerinde “yalnız” sözcüğünün görevini hangi sorularla ayırt edebilirsin?",
+    "answer": "İlkinde “Nasıl bir yolcu?” sorusunu sorarak yalnız sözcüğünü yolcuyu niteleyen bir sıfat olarak okuyabilirsin. İkincide “Nasıl bekledi?” sorusuna “tek başına” yanıtını verirsen sözcük zarf görevi üstlenir. Vurgu başka okumalar da doğurabilir."
+  },
   slug: "turkce-dilbilgisinin-temelleri",
   title: "Türkçe Dil Bilgisinin Temelleri: Kök, Ek, Tür ve Öge",
   field: "Dil ve Edebiyat",
@@ -10,7 +15,7 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
   hook:
     "Hiç kimse “kitaplarımızlıkta” demez; herkes “kitaplıklarımızda” der. Bu sırayı sana kimse ezberletmedi, yine de yanlışını duyduğun anda yadırgarsın. Aklındaki bu görünmez kural kitabının bölümlerini okuldan adlarıyla tanırsın: kök, ek, sözcük türü, cümle ögesi.",
   bigIdea:
-    "Türkçe bir sözcüğü köke ekler dizerek kurar: önce yeni sözcük yapan <strong>yapım ekleri</strong>, sonra sözcüğü cümleye bağlayan <strong>çekim ekleri</strong> gelir; sözcüğün türünü ve cümledeki görevini ise biçimi değil, o cümlede ne iş gördüğü belirler.",
+    "Türkçede bir kökten yeni bir sözcük türetmek için <strong>yapım eklerini</strong>, bu sözcüğün sayısını, hâlini ya da kişiyle ilişkisini göstermek için <strong>çekim eklerini</strong> kullanabilirsin. Sözcüğün cümledeki görevini anlamak için hangi sözcükle nasıl bir ilişki kurduğuna da bak.",
   story: [
     "Türkçenin bilinen en eski büyük dil kitabı Kâşgarlı Mahmud'un <em>Dîvânu Lugâti't-Türk</em>'üdür. Kâşgarlı Mahmud onu 1072–1074 yılları arasında Bağdat'ta, Arapça konuşanlara Türkçe öğretmek ve Türkçenin Arapça kadar zengin bir dil olduğunu göstermek için yazdı. Eser yalnız bir sözlük değildir: 11. yüzyıl Türkçesinin seslerine ve eklerine dair bilgiler de verir. Bilinen tek yazma nüshası 1266'da Şam'da kopya edilmiştir ve bugün İstanbul'da, Millet Kütüphanesindedir. Bu nüshayı 1915'te Ali Emîrî Efendi İstanbul'da buldu; Kilisli Rıfat Bilge'nin hazırladığı ilk baskı 1915–1917 arasında üç cilt hâlinde çıktı, Besim Atalay'ın Türkçe çevirisi de Türk Dil Kurumunca yayımlandı.",
     "Türkçeyi Türkçe anlatan dil bilgisi kitapları çok daha sonra geldi. Bu alanda ilk olarak Bergamalı Kadri'nin 1530 dolaylarında Kanuni döneminin sadrazamı İbrahim Paşa'ya sunduğu <em>Müyessiretü'l-Ulûm</em> anılır; Türkçeyi Arapça gramerin kalıplarıyla anlatır. Osmanlı Türkçesini sistemli olarak ele alan ilk kitaplardan biri ise Ahmed Cevdet Paşa ile Keçecizade Fuad Paşa'nın birlikte hazırladığı ve 1851'de basılan <em>Kavâid-i Osmâniyye</em>'dir.",

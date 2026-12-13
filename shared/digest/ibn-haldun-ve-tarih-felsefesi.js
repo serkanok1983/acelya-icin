@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
   "slug": "ibn-haldun-ve-tarih-felsefesi",
+  "predict": "Dört geminin giriş kaydına karşılık defterde kaç tahsilat izi bulacaksın?",
+  "transfer": {
+    "prompt": "Bir kıtlığın ardından iki kentten biri ortak ambar kuruyor, ötekinde mahalleler ayrı hareket ediyor. Asabiyetin etkisini sınamak için hangi eski kayıtlara bakarsın?",
+    "answer": "Kıtlıktan önceki ortak işlere kimlerin katıldığını gösteren kayıtları ararsın. Ambarı kuran mahalleler önceden de dayanışma içindeyse savın güçlenir. Kentlerin tahıl stokları arasındaki fark da sonucu açıklayabilir."
+  },
   "title": "İbn Haldun ve Tarih Felsefesi",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",

@@ -350,9 +350,10 @@
         n = 0;
       for (const j of seq(7))
         for (const i of seq(15)) {
-          const ore = (i * 7 + j * 13) % 19 < (j < 2 && i > 6 ? 14 : 3);
+          const row = i === 3 && (j === 0 || j === 2) ? 2 - j : j;
+          const ore = (i * 7 + row * 13) % 19 < (row < 2 && i > 6 ? 14 : 3);
           if (ore) total++;
-          const pick = j === (p.choice ? Math.round((6 * i) / 14) : 1) && i <= Math.floor(14 * t);
+          const pick = j === (p.choice ? Math.round((6 * i) / 14) : 0) && i <= Math.floor(14 * t);
           if (pick) {
             n++;
             if (ore) chosen++;
@@ -375,38 +376,50 @@
   );
   add(
     "makine-muhendisligi",
-    "Titreşim yalıtımında taban ve makine",
-    "Hareketli bir tabana bağlı makinenin iki uyarım frekansındaki kararlı hareketlerini karşılaştır.",
+    "Yay titreşimi ne kadar geçirir?",
+    "Sağdaki iki kalem, makine ile kızağın düşey hareketlerini aynı ölçekte çiziyor. Her izin kendi orta çizgisinden ne kadar uzaklaştığını karşılaştır.",
     [
       [
         "Tabanı işaretle",
-        "Mavi kızak sinüzoidal olarak hareket eder. Kütle kızağa yay ve sönüm elemanıyla bağlıdır.",
+        "Mavi kızağın hareketini alttaki izde görüyorsun. Makine kızağa bir yayla ve titreşimin enerjisini azaltan bir sönümleyiciyle bağlı.",
       ],
       [
-        "Yavaş uyarımı izle",
-        "Uyarım doğal frekansın altında olduğunda kütle tabanın hareketini büyük ölçüde izler.",
+        "İki izi karşılaştır",
+        "Makine ve kızak neredeyse aynı anda yön değiştiriyor. Üstteki izin kesikli çizgiden ne kadar uzaklaştığını alttakiyle karşılaştır.",
       ],
       [
-        "Hızlı durumu karşılaştır",
-        "Yeterince yüksek frekansta kütlenin hareket genliği tabanınkinden küçük olabilir. Hesap doğrusal ve kararlı tek serbestlik dereceli modele dayanır.",
+        "Genlik oranını oku",
+        "Kızak doğal frekansın 0,45 katında titreşiyor. Makine kızağa göre yaklaşık yüzde 24 daha fazla sapıyor. Burada hareketin düzenli biçimde tekrarlandığı evreyi izledin.",
       ],
     ],
     (p, t) => {
       const r = p.choice ? 3 : 0.45,
         z = 0.18,
         A = 32,
-        theta = tau * t * (p.choice ? 3 : 1),
+        angle = (s) => tau * s * (p.choice ? 3 : 1),
+        theta = angle(t),
         h = Math.sqrt((1 + (2 * z * r) ** 2) / ((1 - r * r) ** 2 + (2 * z * r) ** 2)),
         lag = Math.atan2(2 * z * r, 1 - r * r) - Math.atan(2 * z * r),
         base = 267 + A * Math.sin(theta),
         mass = 150 + A * h * Math.sin(theta - lag);
-      p.box(206, base, 390, 14, water, sky);
-      p.box(316, mass - 28, 172, 46, stone, faint);
+      p.c.save();
+      p.c.translate(-202, 0);
+      p.box(234, base, 336, 14, water, sky);
+      p.box(316, mass - 28, 172, 46, stone, sea);
       p.spring(349, mass + 18, 349, base, 8, 12, sea);
       p.line(449, mass + 18, 449, base - 26, sun, 4);
       p.box(438, base - 35, 22, 28, deep, sun);
       p.line(449, base - 7, 449, base, sun, 4);
-      p.text(400, 345, "Kütle / taban genliği  " + fmt(h, 2), 23);
+      p.c.restore();
+      for (const [Y, color, d, amp, title] of [[150, sea, lag, h, "Makine"], [267, sky, 0, 1, "Kızak"]]) {
+        const point = (s) => [416 + 332 * s, Y + A * amp * Math.sin(angle(s) - d)];
+        p.text(416, Y - 63, title, 22, color, "left");
+        p.dash(416, Y, 748, Y, faint);
+        p.trace(point, 0, t, color, 4, 120);
+        p.glow(...point(t), 10, color);
+        p.dash(Y === 150 ? 286 : 368, point(t)[1], 410, point(t)[1], color);
+      }
+      p.text(400, 355, t < 0.85 ? "Sönüm oranı  0,18" : "Genlik oranı  " + fmt(h, 2), 25);
     },
     {
       label: "Uyarım frekansı",
@@ -414,6 +427,14 @@
       results: [
         "Kütle kızağın salınımını izler. Kütlenin hareket genliği tabanınkinin yaklaşık 1,24 katıdır.",
         "Kızak hızlı salınırken kütlenin hareketi küçülür. Genliği taban genliğinin yaklaşık 0,18 katında kalır.",
+      ],
+      captions: [
+        null,
+        [
+          "Mavi kızak bu kez makinenin doğal frekansının üç katında titreşiyor. Yay ve sönümleyici aynı.",
+          "Kızak en yüksek konumuna geldiğinde makine nerede? Yukarıdaki izin tepeleri ile alttaki izin tepeleri farklı anlara denk geliyor.",
+          "Makinenin en büyük sapması kızağınkinin yaklaşık yüzde 18’i. Bu düzende hızlı titreşimin büyük bölümü makineye ulaşmıyor.",
+        ],
       ],
     },
   );

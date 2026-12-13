@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["internet-ve-ag-teknolojileri"] = {
   slug: "internet-ve-ag-teknolojileri",
+  predict: "Alıcıya ilk ulaşan parça hangisi olur, sözcüğün neresinde yer alır?",
+  transfer: {
+    prompt: "Bir öyküyü üç zarfla yolluyorsun. Birinci ve üçüncü zarf ulaşıyor. Alıcının ikinci zarfın eksik olduğunu anlaması için zarflara hangi bilgiyi eklersin?",
+    answer: "Zarfları sırayla numaralarsan alıcı aradaki boşluğu fark eder. TCP de veri akışındaki baytların sırasını izler. Eksik bölüm yeniden iletildiğinde alıcı metni doğru sırayla birleştirebilir."
+  },
   title: "İnternet: Paket, Pencere, Önek, Ad",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["internet-ve-ag-teknolojileri"] = {
   tagline:
     "Paket yolunu nasıl bulur, kaybolan veri nasıl tamamlanır, bir adres hangi ağa aittir, bir ad nasıl sayıya döner? Dört sekmeli öğretim ağında gecikmeyi, verimi, önekleri ve DNS sorgularını say, kuramla karşılaştır.",
   hook:
-    "29 Ekim 1969 gecesi Los Angeles'ta bir öğrenci, yaklaşık 500 kilometre uzaktaki bir bilgisayara 'LOGIN' yazmaya çalıştı. L gitti, O gitti, karşı taraf çöktü; ağın ilk mesajı 'LO' oldu. O geceden bugüne dört soru hiç değişmedi: paketin yolunu kim seçer, kaybolanı kim fark eder, adres hangi ağa aittir, adı sayıya kim çevirir?",
+    "Bir arkadaşın sana KALEM yazdı. Sözcük üç parçaya ayrıldı ve her parça farklı bir yoldan geldi. Son harfin ilk harften önce ulaşması mümkünse ekranda doğru sözcüğü nasıl okuyabiliyorsun?",
   bigIdea:
-    "İnternet tek bir ağ değil, ortak bir dil (IP) konuşan ağların ağıdır: veri küçük <strong>paketlere</strong> bölünür, her paket kendi adresini taşır, her yönlendirici onu yalnızca sıradaki komşuya verir; güvenilirliği uçlardaki TCP, adları DNS, adres düzenini CIDR sağlar.",
+    "İnternette veri, hedef adresini taşıyan <strong>paketler</strong> hâlinde ilerler. Yönlendiriciler her paket için sıradaki durağı seçer. TCP kullanan bir bağlantıda alıcı, sıra numaralarından yararlanarak baytları özgün sırasıyla uygulamaya sunar. Örnekte işi kolaylaştırmak için bütün parçalara birer numara vereceğiz.",
   story: [
     "1960'ların başında iki mühendis birbirinden habersiz aynı fikre vardı: veriyi tek bir sürekli hat yerine küçük parçalar hâlinde göndermek. RAND'da Paul Baran, bir saldırıda santralleri yıkılsa bile ayakta kalacak bir haberleşme ağı tasarlıyor, parçaların yollarını kendilerinin bulmasını istiyordu. İngiltere'de Donald Davies aynı parçalara 1965'te bir ad verdi: <strong>paket</strong>. MIT'de Leonard Kleinrock ise kuyruk teorisiyle veri ağlarındaki beklemenin matematiğini yazıyordu. ABD Savunma Bakanlığı'nın araştırma kolu ARPA bu fikri 1969'da gerçeğe dönüştürdü. İlk yönlendiriciler, BBN şirketinin yaptığı buzdolabı boyutundaki IMP'lerdi. 29 Ekim 1969'da UCLA'da Charley Kline, Stanford Araştırma Enstitüsü'nde (SRI) Bill Duvall'ın başında durduğu bilgisayara bağlanmayı denedi: 'LOGIN' yazacaktı, iki harften sonra karşı taraf çöktü. Yaklaşık bir saat sonra yeniden denediler ve bu kez oldu. Aralık 1969'da ARPANET'in dört düğümü vardı: UCLA, SRI, Santa Barbara ve Utah.",
     "Birkaç yıl içinde başka ağlar da doğdu: radyo ağları, uydu ağları, yerel ağlar. Sorun, hepsinin farklı dil konuşmasıydı. Mayıs 1974'te Vint Cerf ve Bob Kahn, 'Paket Ağlarının Birbiriyle Haberleşmesi İçin Bir Protokol' başlıklı makaleyle çözümü yazdı: her ağ kendi iç işini bildiği gibi yapsın, ama aralarına giren bir <strong>geçit</strong> ortak bir zarf biçimini anlasın. Zamanla bu tasarım ikiye ayrıldı: zarf IP, zarfların kaybolmasını uçlarda telafi eden kurallar bütünü TCP oldu. 1 Ocak 1983'te ARPANET eski protokolü NCP'yi kapatıp TCP/IP'ye geçti; mühendisler o güne 'bayrak günü' der. Aynı yılın sonunda Paul Mockapetris, o güne dek tek bir dosyada elle tutulan ve bütün bilgisayarlara kopyalanan isim listesinin (HOSTS.TXT) yerine dağıtık bir sistem önerdi: <strong>DNS</strong>. Uluslararası Standartlar Örgütü 1984'te yedi katmanlı OSI modelini yayımladı; yıllar süren 'protokol savaşlarında' OSI kâğıt üzerinde daha düzenliydi ama TCP/IP çalışan kod ve açık belgelerle kazandı. Bugün OSI bir sınıflandırma dili olarak, TCP/IP ise kabloların içinde yaşıyor.",

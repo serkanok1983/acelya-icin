@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
     "Geçen ambulansın perdesi neden düşer, ses üstü bir jet neden önce sessiz gelip sonra patlamayla duyulur? Tepeleri say, frekansı ölç; aynı ilkenin başka güneşlerin gezegenlerini nasıl bulduğunu gör.",
   hook:
     "Saatte 90 kilometreyle yanından geçen bir ambulansın sireni, geçerken yüzde 14 kadar, iki buçuk yarım sese yakın pesleşir; oysa sirenin çaldığı nota hiç değişmez. Aynı etki 1995'te, 50 ışık yılı ötedeki bir yıldızın dört günde bir, saniyede yalnızca birkaç on metreyle ileri geri salındığını ele verdi. Kulağının duyduğu bir ilke, hiç görülmemiş bir gezegeni nasıl tartabilir?",
+  predict: "Sağdaki ve soldaki dinleyicilere aynı sürede ulaşan cephe sayıları nasıl karşılaştırılır?",
+  transfer: {
+    prompt: "Durgun havada bir bisiklet zili, aynı hızla peşinden giden başka bir bisikletliye daha pes mi duyulur?",
+    answer: "Kaynak uzaklaştığı için arkasındaki dalga tepelerinin arası açılır. Arkadaki bisikletli de bu tepelere doğru ilerlediğinden onlarla daha sık karşılaşır. Hızlar eşitse iki etki tam dengelenir ve zilin kendi frekansını duyar."
+  },
   bigIdea:
     "Duyduğun frekans, kulağına <strong>saniyede kaç dalga tepesi</strong> girdiğidir: kaynağın hareketi tepeleri havada sıkıştırır, senin hareketin yalnızca onlarla karşılaşma sıklığını değiştirir; ışığı taşıyan bir ortam olmadığı için orada yalnızca <strong>bağıl hız</strong> kalır.",
   story: [

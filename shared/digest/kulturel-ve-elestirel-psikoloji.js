@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
+  "predict": "Öğrencinin izi engelle karşılaşınca hangi noktaya kadar ilerleyebilecek?",
+  "transfer": {
+    "prompt": "Bir çocuk alışverişte para üstünü doğru hesaplıyor ama aynı sayılarla yazılmış bir soruda zorlanıyor. Bu farkı anlamak için hangi ayrıntıyı değiştirerek yeniden denersin?",
+    "answer": "Yazılı sorudaki sayıları koruyup çocuğun gerçek paralarla işlem yapmasını isteyebilirsin. Performansı değişirse kullanılan aracın düşünmeyi nasıl desteklediğini araştırmak için bir ipucu elde edersin. Göreve aşinalık da sonucu etkileyebilir."
+  },
   "slug": "kulturel-ve-elestirel-psikoloji",
   "title": "Kültürel ve Eleştirel Psikoloji",
   "field": "Zihin ve Davranış",

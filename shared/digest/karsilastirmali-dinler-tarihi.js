@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karsilastirmali-dinler-tarihi"] = {
   slug: "karsilastirmali-dinler-tarihi",
+  predict: "Seçtiğin sürenin sonunda iki takvimin başlangıçları arasında kaç günlük fark birikecek?",
+  transfer: {
+    prompt: "İki topluluğun bahar törenlerinde de su kullanıldığını görüyorsun. Bu benzerlik törenlerin aynı anlama geldiğini söylemeye yeter mi?",
+    answer: "Önce her topluluğun töreni hangi sözcüklerle anlattığına ve suyun törende ne zaman kullanıldığına bak. Aynı hareket birinde arınmayla, ötekinde bereket dileğiyle ilişkilendirilebilir. Yorumunu katılımcıların anlatılarıyla sınayabilirsin."
+  },
   title: "Karşılaştırmalı Dinler Tarihi: Tanımdan Sayıma",
   field: "Din ve İnanç",
   level: "Lise–Lisans",

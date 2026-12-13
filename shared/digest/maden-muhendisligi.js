@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["maden-muhendisligi"] = {
+  "predict": "Seçtiğin hattaki sarı hücre oranı bütün kesitteki oranın hangi tarafında kalır?",
+  "transfer": {
+    "prompt": "Bir işletmede 100 ton cevherde 2 ton bakır bulunuyor. Ayrılan 5 tonluk konsantrede 1,5 ton bakır varsa konsantrenin tenörü ile bakır kazanım oranı kaçtır?",
+    "answer": "Konsantrenin 5 tonunun 1,5 tonu bakır olduğu için tenör yüzde 30’dur. Başlangıçtaki 2 ton bakırın 1,5 tonu geri kazanıldığı için kazanım yüzde 75’tir. Aynı bakır miktarını iki farklı toplama böldün."
+  },
   slug: "maden-muhendisligi",
   title: "Maden Mühendisliği: Kayadan Metale Giden Yol",
   field: "Mühendislik",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["maden-muhendisligi"] = {
   tagline:
     "Yüz ton kayanın bir tonu bakırsa hangi blok kazılır, hangi tane yüzdürülür, değirmen ve fan kaç kilovat ister? Üç sekmeli laboratuvarda madenciliğin hesabını kütle dengesi ve parayla kendin yap.",
   hook:
-    "Parmaktaki beş gramlık altın yüzük için yaklaşık yirmi ton kaya kazıldı, kırıldı, un gibi öğütüldü ve yıkandı. Yer kabuğunda altın milyarda dört oranında dağılmışken o beş gram nasıl bir araya getirildi; dahası, bu iş nasıl hâlâ kârlı?",
+    "Bir kaya kesitinin yalnız üst sırasından on beş örnek alıyorsun. Yanındaki kişi de on beş örnek seçiyor ama kesiti çapraz geçiyor. Aynı kayadan aynı sayıda örnek aldığınız hâlde biriniz çok daha fazla mineral bulabilir mi?",
   bigIdea:
-    "Maden mühendisliği bir <strong>derişim</strong> işidir: doğanın milyonda birkaç oranında dağıttığı elementi önce doğanın kendi yığdığı yerde bulur, sonra kazı, ufalama ve ayırmayla metale taşır; her adımda soru aynıdır: bu bir ton kaya, kazılmanın ve işlenmenin masrafını öder mi?",
+    "Cevherin içinde aradığın mineral her yere eşit dağılmayabilir. Birbirine yakın örneklerin çoğu aynı zengin bölgeden gelirse tüm kesitteki payı yüksek tahmin edebilirsin. Örnek sayısıyla birlikte <strong>örneklerin nerelerden alındığını</strong> da kaydetmek bu yüzden önemlidir.",
   story: [
     "Madencilik tarımdan eskidir. Esvatini'deki Ngwenya tepesinde, Aslan Mağarası denen yerde arkeologlar, kırk bin yılı aşkın süre önce boya yapmak için hematit kazılmış bir ocak buldu; bu, bilinen en eski madenlerden biri sayılır. MÖ 483'te Atina'nın Laurion gümüş madenlerinde zengin bir damar bulundu. Herodotos'a göre Themistokles, gümüşü yurttaşlara dağıtmak yerine iki yüz savaş gemisi yapılmasını sağladı; üç yıl sonra bu donanma Salamis'te Pers filosunu yendi. Romalılar İspanya'da Las Médulas'ta dağları yıkmak için depoladıkları suyu bir anda salıyordu: Yaşlı Plinius bu yönteme <em>ruina montium</em>, 'dağların yıkılışı' adını verir. Rio Tinto'daki Roma galerilerinden suyu dışarı atan ahşap çarkların parçaları bugün müzelerdedir. Açık kazı, yeraltı galerisi, suyla kazı: yöntemlerin hepsi iki bin yıl önce de vardı; değişen, ölçek ve hesaptır.",
     "Madencilik bir bilim olarak 1556'da Georgius Agricola'nın <em>De re metallica</em>'sıyla yazıya geçti: on iki kitapta arama, kazı, havalandırma, su boşaltma ve cevher işleme, yüzlerce ağaç baskı resimle. Kitap iki yüzyıla yakın bir süre madencilerin başvuru eseri oldu; 1912'de Latinceden İngilizceye çeviren çift bir maden mühendisi ile jeolog eşiydi: Herbert Hoover on altı yıl sonra ABD başkanı seçildi. 1765'te Saksonya'daki Freiberg'de, bugün de yaşayan en eski maden akademilerinden biri açıldı; 'maden mühendisi' unvanı böyle okullarla başlar. Kömür madenleri büyüdükçe görünmez bir düşman öne çıktı: metan. 1812'de İngiltere'de Felling madeninde 92 kişi grizu patlamasında öldü; 1815'te Humphry Davy, alevi ince tel kafesle saran lambasını sundu. Kafes ısıyı o kadar hızlı dağıtır ki alev içeride yanar ama dışarıdaki metanı tutuşturamaz; üstelik alev uzayıp mavi bir başlık alınca madenci gazı gözüyle 'görür'. Sayfanın üçüncü sekmesindeki metan hesabı, o lambanın sezgiyle yanıtladığı sorunun sayıya dökülmüş hâlidir.",

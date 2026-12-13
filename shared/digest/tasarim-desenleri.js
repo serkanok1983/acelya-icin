@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tasarim-desenleri"] = {
   slug: "tasarim-desenleri",
+  predict: "İkinci sıcaklık bildiriminden sonra kayıt ekranında hangi değeri görmeyi beklersin?",
+  transfer: {
+    prompt: "Bir müzik uygulamasında ses düzeyi değişince sayının, sürgünün ve küçük hoparlör simgesinin birlikte güncellenmesini istiyorsun. Yarın yeni bir gösterge eklemeyi hangi tasarım deseni kolaylaştırır?",
+    answer: "Gözlemci deseninde her gösterge ses düzeyindeki değişikliklere abone olur. Değer değişince model kayıtlı gözlemcilere haber verir. Yeni göstergeyi yalnızca listeye ekleyerek mevcut göstergelerin nasıl çalıştığına dokunmadan ekranı genişletebilirsin."
+  },
   title: "Tasarım Desenleri: Her Çözümün Bir Bedeli",
   field: "Bilgisayar Bilimi",
   level: "Lise–Lisans",

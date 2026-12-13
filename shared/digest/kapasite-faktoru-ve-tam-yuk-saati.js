@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kapasite-faktoru-ve-tam-yuk-saati"] = {
   "slug": "kapasite-faktoru-ve-tam-yuk-saati",
+  "predict": "Alttaki tesisin doldurduğu hücreleri birleştirsen kaç tam yük saati elde edersin?",
+  "transfer": {
+    "prompt": "Bir rüzgâr türbini bir gün boyunca hiç durmadan anma gücünün dörtte biriyle çalışıyor. Üretim kaydında altı tam yük saati görünmesi bir hata mı?",
+    "answer": "Türbinin 24 saatte ürettiği enerjiyi tam güçte altı saatte üretebilirdin. Tam yük saati bu eşdeğer süreyi gösterir. Gerçek çalışma süresi 24 saat, kapasite faktörü ise yüzde 25’tir."
+  },
   "title": "Kapasite Faktörü ve Tam Yük Saati",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

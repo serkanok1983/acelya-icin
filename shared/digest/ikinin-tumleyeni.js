@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ikinin-tumleyeni"] = {
   "slug": "ikinin-tumleyeni",
+  "predict": "Aynı dört biti ikinin tümleyeni olarak okuduğunda hangi sayıyı bulacaksın?",
+  "transfer": {
+    "prompt": "Dört bitlik bir sayacı 0111 konumundan bir adım ilerletiyorsun. Aynı ışık dizisi bir ekranda 8, diğerinde −8 görünüyor. İkisi de doğru okuyabilir mi?",
+    "answer": "Yeni desen 1000 olur. İşaretsiz okumada en soldaki bitin ağırlığı 8, ikinin tümleyeninde ise −8’dir. İkinci gösterimde dört bitin taşıyabildiği en büyük pozitif sayıyı aşmış olursun."
+  },
   "title": "Dört Bitte İkinin Tümleyeni",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",

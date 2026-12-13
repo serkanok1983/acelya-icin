@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yuzde-egim-ve-egim-acisi"] = {
+  predict: "Yatayda 100 metre ilerleyen rampanın açısı kaç derece olacak?",
+  transfer: {
+    prompt: "Bir bisikletçi rampada 50 metre ilerleyip 14 metre yükseliyor. Rampanın eğimini %28 hesaplayan arkadaşına hangi uzunluğu ölçmesini önerirsin?",
+    answer: "Arkadaşın yükselmeyi eğik yol boyunca gidilen mesafeye bölmüş. Düz bir rampada yatay uzaklık Pisagor bağıntısıyla √(50² − 14²) = 48 metre çıkar. Eğimi bulmak için 14’ü 48’e bölüp 100 ile çarparız. Sonuç yaklaşık %29,2 olur.",
+  },
   "slug": "yuzde-egim-ve-egim-acisi",
   "title": "Yüzde Eğim ile Eğim Açısı",
   "field": "Yer ve Çevre Bilimleri",

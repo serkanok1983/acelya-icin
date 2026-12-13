@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gezegen-savunmasi"] = {
   slug: "gezegen-savunmasi",
+  predict: "Cisim yörüngenin tepesine geldiğinde hız ve ivme okları hangi yönlere bakar?",
+  transfer: {
+    prompt: "İki küçük gezegen aynı yıldızın çevresinde dolanıyor. Birinin yörüngesinin uzun ekseni ötekinin dört katıysa bu gezegende bir yıl kaç kat uzun sürer?",
+    answer: "Kepler’in üçüncü yasasına göre dolanma süresinin karesi, yarı büyük eksenin küpüyle orantılıdır. Eksen oranı dörtse sürelerin karelerinin oranı 64’tür. Dıştaki gezegen bir turunu sekiz kat uzun sürede tamamlar."
+  },
   title: "Gezegen Savunması: Newton'un Topuyla Yörünge",
   field: "Oyun",
   level: "Lise–Lisans",

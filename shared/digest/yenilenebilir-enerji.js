@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yenilenebilir-enerji"] = {
+  "predict": "Seçtiğin hızda rotordan geçen hava kütlesi ile taşınan güç hangi oranda değişir?",
+  "transfer": {
+    "prompt": "İki tepede ortalama rüzgâr hızı saniyede 6 metre. Birinde hız sabit, diğerinde eşit sürelerle 4 ve 8 metre. Aynı alandan geçen ortalama rüzgâr gücü hangi tepede daha büyük?",
+    "answer": "Hava yoğunluğu sabitse rüzgâr gücü hızın küpüyle orantılıdır. İlk tepede karşılaştırma için 6³ = 216, ikincide (4³ + 8³)/2 = 288 bulursun. Değişken rüzgârın ortalama gücü üçte bir daha büyüktür."
+  },
   slug: "yenilenebilir-enerji",
   title: "Yenilenebilir Enerji: Rüzgâr, Güneş Hücresi ve Hidroelektrik",
   field: "Fizik",

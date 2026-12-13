@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hasarli-metinde-tamamlama"] = {
   "slug": "hasarli-metinde-tamamlama",
+  "predict": "Malın adını hangi işarete veya belgeye dayanarak okuyabileceğini düşünüyorsun?",
+  "transfer": {
+    "prompt": "Yırtılmış bir bilette “Anka…” okunuyor. Düzenleyen şirketin Ankara’ya sefer yaptığını biliyorsun. Kent adını yayımlarken nerede durur, nerede bir öneride bulunursun?",
+    "answer": "Görülen dört harfi olduğu gibi aktarır, kalan bölümü açıkça işaretlerim. Örneğin “Anka[ra]” yazıp köşeli ayraçtaki bölümün belirsiz bir tamamlama önerisi olduğunu belirtirim. Sefer listesi bu okuma ihtimalini güçlendirir, kayıp harfleri görünür kılmaz."
+  },
   "title": "Hasarlı Metinde Editörün Tamamlaması",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",

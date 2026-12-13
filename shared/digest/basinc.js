@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["basinc"] = {
     "Aynı sıvıyı iki farklı kaba koy. Serbest yüzeyde basınç aynıysa eşit derinlikte göstergeler aynı değeri okur. Peki tabana uygulanan kuvvet her zaman suyun ağırlığına eşit midir?",
   hook:
     "On metre derinlikteki basıncı bir boruda ve bir gölde ölçtüğünü düşün. Su yüzeyi her ikisinde de açık havaya değiyorsa göstergeler neden aynı değeri verir? Bu karşılaştırmada derinliğin yanında suyun yoğunluğunu ve yüzey basıncını da sabit tutuyorsun.",
+  predict: "İki sensör aynı derinliğe geldiğinde basınç oklarının uzunlukları nasıl karşılaştırılır?",
+  transfer: {
+    prompt: "Aynı derinlikte, suyun içinde duran iki küçük basınç algılayıcısından biri yukarıya, öteki yana bakıyor. Durgun suda okumalar farklı çıkar mı?",
+    answer: "Aynı noktadaki sıvı basıncı her yönde eşittir. Aynı derinlikte ve aynı sıvıda bulunan algılayıcılar bu yüzden aynı basıncı ölçer. Yüzeyleri farklı büyüklükteyse üzerlerine etkiyen toplam kuvvet farklı olabilir."
+  },
   bigIdea:
     "Durgun sıvıda aşağı inerken üstündeki sıvının ağırlığı nedeniyle basınç artar. Yoğunluk ve yerçekimi sabitse yüzeyden h kadar aşağıdaki artış <em>ρgh</em> olur. Aynı derinlikte kapların biçimi değişse de bu artış aynı kalır.",
   story: [

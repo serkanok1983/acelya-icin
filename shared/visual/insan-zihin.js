@@ -248,9 +248,9 @@
   add(
     "bilinc-kuramlari",
     "Önce ok, ardından maske",
-    "Çok kısa sunumun sırasını inceleyebilmen için model zamanı yavaşlatılmıştır.",
+    "Okun görünmesi, kaybolması ve yanıt anı arasındaki süreleri alttaki şeritten izle. Bu canlandırmada zaman yavaş akıyor.",
     [
-      ["Uyaran", "İlk olarak sağa dönük bir ok görünür."],
+      ["Uyaran", "Ok görünürken yönünü aklında tut. Alt şeritte ilk bölüm bittiğinde okun yerinde ne göreceksin?"],
       [
         "Maske",
         "Sonraki çizgi deseni okun yerini kaplar. İki başlangıç arasındaki süre ile okun ekranda kalış süresi farklıdır.",
@@ -290,6 +290,14 @@
         eye(g, 400, 177, 1.3);
         label(g, 400, 248, "Hangi yön?", 25, dark);
       }
+      // Uyaranı sabit tut. Üç ayrı zaman aralığını ekranın dışında göster.
+      for (const [a, b, color] of [[0, 0.33, teal], [0.33, 0.71, g.choice ? light : gold], [0.71, 1, blue]]) {
+        const x = 112 + 576 * a;
+        const span = (b - a) * 576 - 5;
+        g.rect(x, 314, span, 14, "#375059");
+        g.rect(x, 314, span * g.phase(t, a, b), 14, color);
+      }
+      g.line(112 + t * 576, 307, 112 + t * 576, 336, light, 4);
       cap(g, t < 0.33 ? "Ok" : t < 0.71 ? (g.choice ? "Boş ekran" : "Görsel maske") : "Yön bildirimi");
     },
   );
@@ -539,7 +547,7 @@
     "Yaş farkını kuşak farkından ayır",
     "Tek tarihte karşılaştırılan iki kuşağın aynı kişileri yıllar sonra izlemekten farkını gör.",
     [
-      ["Kesit", "İlk tarihte genç kuşağın puanı 92, yaşlı kuşağın puanı 72’dir. Arada 20 puan vardır."],
+      ["Kesit", "İlk tarihte genç kuşağın puanı 92, kırk yaş grubunun puanı 72’dir. Arada 20 puan vardır."],
       [
         "Aynı kuşak",
         "Modelde yılda −0,4 puanlık yaş etkisi varsayılıyor. Yirmi yıl bu koşulda −8 puana karşılık gelir.",
@@ -675,7 +683,7 @@
     label: "Arda’nın karşılığı",
     options: ["Sessiz kalıyor", "Saat öneriyor"],
     results: [
-      "Sessizliğin niyetini yalnızca susulan süreden anlayamayız.",
+      "Arda’nın ne kadar sustuğunu ölçebiliriz. Neden sustuğunu yalnız bu süreye bakarak anlayamayız.",
       "Saat önerisi, geri dönme niyetine ilişkin ek bir davranışsal kanıt sunar.",
     ],
     captions: [
@@ -728,22 +736,35 @@
     "Aynı kişi, iki sunum ortamı",
     "Aynı öğrenciyi tanıdığı ve yeni katıldığı bir grupta gözle.",
     [
-      ["Sınıf", "Öğrenci tanıdığı sınıfta söze katılır."],
-      ["Yeni grup", "Öyküde aynı öğrenci yabancı grupta daha az konuşur."],
-      [
-        "Çıkarım",
-        "İki bağlamdaki farkı ölçmeden kişiliği tek bir sessizlik anıyla açıklamak zordur. Ortamın etkisini araştırmak için tekrar gözlem gerekir.",
-      ],
+      ["Sözü aldı", "Öğrenci bir sunuma katılıyor. Sunumu dört eşit zaman aralığına böldük. Öğrenci konuşurken şeritte bir işaret beliriyor."],
+      ["Süreyi izle", "İşaretler konuşulan süreyi gösteriyor. İki grupta da aynı uzunlukta bir zaman dilimini izliyoruz."],
+      ["Yorumla", "Öğrencinin ne kadar konuştuğunu ölçebilirsin. Kişiliği hakkında yorum yapmadan önce başka ortamlardaki davranışlarını da görmen gerekmez mi?"],
     ],
     (g, t) => {
       floor(g);
+      const duration = g.choice ? 1 : 4;
+      const speaking = t * 4 < duration;
       person(g, 197, 245, teal, 1.6);
-      for (let i = 0; i < 4; i++) person(g, 405 + i * 69, 249, i % 2 ? red : blue, 0.92);
-      for (let i = 0; i < (g.choice ? 1 : 4); i++) {
-        let p = g.phase(t, i * 0.12, 0.48 + i * 0.12);
-        g.line(239, 144 + i * 13, 239 + (66 - i * 8) * p, 144 + i * 13, teal, 3);
+      for (let i = 0; i < 4; i++) {
+        person(g, 405 + i * 69, 249, i % 2 ? red : blue, 0.92);
+        const x = 176 + 119 * i;
+        const active = i < duration;
+        const progress = g.phase(4 * t, i, i + 1);
+        g.rect(x, 82, 111, 46, "#354c57");
+        g.rect(x, 82, 111 * progress, 46, active ? teal : "#5b707c");
+        if (active && progress > 0.5)
+          for (let j = 0; j < 7; j++) {
+            const h = [4, 9, 5, 15, 8, 10, 4][j];
+            g.line(x + 34 + j * 7, 105 - h, x + 34 + j * 7, 105 + h, dark, 4);
+          }
       }
-      cap(g, g.choice ? "Yeni grup • kısa söz alma" : "Tanıdık sınıf • daha uzun katılım");
+      if (speaking) {
+        const r = 2 * Math.PI * t;
+        for (let i = 0; i < 3; i++)
+          g.circle(257 + i * 28, 183, 7 + 5 * Math.sin(6 * r + i), teal);
+      }
+      g.line(176 + 468 * t, 73, 176 + 468 * t, 137, gold, 4);
+      cap(g, g.choice ? "Yeni grup  •  4 eşit aralık" : "Tanıdık sınıf  •  4 eşit aralık");
     },
     ["Tanıdık sınıf", "Yeni grup"],
     [
@@ -849,7 +870,7 @@
   add(
     "motivasyon-ve-duygu-kuramlari",
     "Göreve devam edenler",
-    "İki yirmişer kişilik öğretim grubunda kalanları tek tek say.",
+    "Her grupta yirmi kişi var. İlk görevden sonra kaç kişinin çalışmaya devam ettiğini say.",
     [
       ["Başlangıç", "Her grupta yirmi katılımcı var. Bir grubun görev seçmesine izin veriliyor."],
       ["Devam", "Seçim grubunda 12 kişi, görevi atanmış grupta 7 kişi çalışmayı sürdürüyor."],
@@ -1024,7 +1045,7 @@
       ["Üçüncü kişi", "Üçüncü bir kişinin katılmasıyla iki yeni bağlantı gözlenebilir hâle gelir."],
       [
         "Kayıt",
-        "Kuram adını bir açıklama yerine koymak yerine, kimin kime ne zaman başvurduğunu karşılaştır.",
+        "Üçgen benzetmesini sınamak için konuşma sırasını incele. Kim kime ne zaman başvurdu?",
       ],
     ],
     (g, t) => {
@@ -1218,43 +1239,50 @@
   };
   add(
     "sosyal-psikoloji",
-    "Toplamın içindeki görev dağılımı",
-    "A ve B gruplarının kolay ve zor görevlerdeki başarılarını ayrı bölmelere yerleştir.",
+    "Yüz denemede kim daha başarılı?",
+    "İki ekip de yüz görev üstleniyor. Başarı oranlarını karşılaştırmadan önce her ekibe kaç kolay görev düştüğüne bak.",
     [
-      [
-        "Kolay görev",
-        "A grubu kolay görevde 72/80, B grubu 19/20 başarı gösterir. Kolay görevlerin büyük kısmı A’dadır.",
-      ],
-      ["Zor görev", "A grubunda 4/20, B grubunda 24/80 başarı vardır. Zor görevlerin büyük kısmı B’dedir."],
-      [
-        "Toplam",
-        "A için toplam 76/100 ve B için 43/100 olur. B her görev türünde daha başarılıyken toplamda görev bileşimi yönü tersine çevirir.",
-      ],
+      ["Dağılım", "Her nokta bir görevi gösteriyor. A ekibine seksen kolay, yirmi zor görev düşüyor. B ekibinde bu sayılar yer değiştiriyor."],
+      ["Başarı oranı", "Dolu noktalar başarıları gösteriyor. Kolay görevlerde A ekibi 80’de 72, B ekibi 20’de 19 başarı elde ediyor. Yüzdeye çevirince hangi ekip önde?"],
+      ["Zor görevler", "Zor görevlerde A ekibi 20’de 4, B ekibi 80’de 24 başarı elde etti. Şimdi her iki görev türünde de önde olan ekibin genel toplamda önde kalıp kalmayacağını düşün."],
     ],
     (g, t) => {
-      const sets = g.choice
-        ? [
-            [100, 76],
-            [100, 43],
-          ]
-        : t < 0.5
-          ? [
-              [80, 72],
-              [20, 19],
-            ]
-          : [
-              [20, 4],
-              [80, 24],
-            ];
-      sets.forEach(([n, k], i) => {
-        let x = 126 + i * 365;
-        for (let j = 0; j < n; j++)
-          g.circle(x + (j % 10) * 20, 93 + Math.floor(j / 10) * 18, 5.5, j < k ? teal : "#526574");
-        label(g, x + 88, 301, (i ? "B  " : "A  ") + k + " / " + n);
+      const merge = g.choice ? g.phase(t, 0.65, 0.91) : 0;
+      const ease = merge * merge * (3 - 2 * merge);
+      const gap = 86 * (1 - ease);
+      const left = 415 - (19 * 26 + gap) / 2;
+      const results = [[80, 72, 4], [20, 19, 24]];
+      g.circle(170, 35, 8, teal);
+      label(g, 222, 42, "Kolay", 21);
+      g.circle(326, 35, 8, gold);
+      label(g, 366, 42, "Zor", 21);
+      g.circle(464, 35, 8, light);
+      g.circle(487, 35, 8, null, light, 2);
+      label(g, 612, 42, "Dolu nokta = başarı", 20);
+      results.forEach(([easyN, easyK, hardK], row) => {
+        const y = row ? 215 : 73;
+        label(g, 66, y + 50, row ? "B" : "A", 32);
+        for (let j = 0; j < 100; j++) {
+          const easy = j < easyN;
+          const x = left + Math.floor(j / 5) * 26 + (easy ? 0 : gap);
+          const fade = g.phase(t, (j % 5) * 0.022 + Math.floor(j / 5) * 0.007, 0.32);
+          const reveal = g.phase(t, 0.31 + 0.0025 * j, 0.43 + 0.0025 * j);
+          const yy = y + (j % 5) * 18 + (1 - fade) * 16;
+          const color = easy ? teal : gold;
+          const success = easy ? j < easyK : j - easyN < hardK;
+          g.circle(x, yy, 6.8, null, color, 1.6);
+          if (success && reveal) g.circle(x, yy, 6.8 * reveal, color);
+        }
+        const total = easyK + hardK;
+        const score = (k, n) => t < 0.64 ? n + " görev" : k + "/" + n + "   %" + Math.round(100 * k / n);
+        if (merge === 0) {
+          label(g, left + (easyN / 5 - 1) * 13, y + 107, score(easyK, easyN), 20, teal);
+          label(g, left + (easyN / 5 + 19) * 13 + gap, y + 107, score(hardK, 100 - easyN), 20, gold);
+        } else {
+          label(g, 415, y + 107, total + "/100   %" + total, 23);
+        }
       });
-      let z = 140 + 510 * t;
-      g.line(z, 320, z + 14, 320, gold, 3);
-      cap(g, g.choice ? "Toplam sonuç" : t < 0.5 ? "Kolay görevler" : "Zor görevler");
+      cap(g, merge > 0 ? "İki görev türü birlikte" : "Her ekip 100 görev üstleniyor");
     },
     ["Görevleri ayır", "Toplamı birleştir"],
     [
@@ -1262,5 +1290,13 @@
       "Görevler birleştirilince A 100’de 76, B 100’de 43 başarıya ulaşıyor. A’nın kolay görevlerde daha çok gözlemi olması toplamdaki sıralamayı tersine çeviriyor.",
     ],
   );
+  scenes["sosyal-psikoloji"].choices.captions = [
+    null,
+    [
+      "Üstteki yüz nokta A ekibine, alttaki yüz nokta B ekibine ait. Her ekipte turkuazla gösterilen kolay görevleri say.",
+      "A ekibi kolay görevlerin 72’sinde, zor görevlerin 4’ünde başarılı. B ekibinin başarı sayıları sırasıyla 19 ve 24. İki ekibin toplamlarını tahmin et.",
+      "Görevler birleşince A ekibi 76, B ekibi 43 başarıya ulaşıyor. A ekibinin payına daha çok kolay görev düştüğünü turkuaz noktalardan görebilirsin.",
+    ],
+  ];
   window.AcelyaScenes.register(scenes);
 })();

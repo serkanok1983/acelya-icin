@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
     "Ay'ın yarısı hep aydınlıktır; evre, o yarının ne kadarını gördüğümüzdür. Tutulmaları 5,145°'lik bir eğiklik seyrekleştirir, mevsimleri ise uzaklık değil 23,44°'lik eksen eğikliği yaratır.",
   hook:
     "Dolunayı hiç öğle vakti gökyüzünde gördün mü? Göremezsin: dolunay aşağı yukarı Güneş batarken doğar, ince hilal ise hep Güneş'in yakınında durur. Ay'ın gökteki yeriyle biçimi arasındaki bu sıkı bağ, evrelerin sırrını ele verir: kimse Ay'ı gölgelemiyor, biz ona farklı açılardan bakıyoruz.",
+  predict: "Yarım tur sonra Ay’ın görünen yüzünün ne kadarı aydınlık olur?",
+  transfer: {
+    prompt: "Gün doğarken batı ufkuna yaklaşmış, neredeyse tam aydınlık bir Ay görüyorsun. Bu manzara hangi evreye yakın olduğunu düşündürür?",
+    answer: "Güneş doğuda yükselirken Ay batıda, yani gökyüzünde Güneş’in hemen karşısında. Bu açıdan Ay’ın Güneş ışığı alan yarısının neredeyse tamamını görürüz. Gözlem dolunay çevresindeki günlerle uyumludur."
+  },
   bigIdea:
     "Güneş her an Ay'ın tam yarısını aydınlatır; <strong>evreler</strong> o yarıya hangi açıdan baktığımızı, <strong>tutulmalar</strong> bu dizilimin Ay yörüngesinin düğümlerine denk geldiği seyrek anları, <strong>mevsimler</strong> ise uzayda hep aynı yöne bakan eğik eksenin Güneş'e yıl boyunca önce bir yarım küreyi, sonra ötekini daha dik göstermesini anlatır.",
   story: [

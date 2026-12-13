@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["siber-guvenlik"] = {
     "Herkesin dinlediği hatta iki yabancı nasıl ortak sır kurar? Parola neden bitle ölçülür, tek bitlik değişiklik özetin yarısını neden çevirir? Hepsi tek fikre dayanır: bir yönde kolay, tersi zor işlem.",
   hook:
     "1976'da iki genç araştırmacı, şifrecilerin iki bin yıllık kuralını yıkan bir makale yayımladı: ortak bir sır kurmak için önce gizlice buluşmak gerekmiyordu, bütün konuşma herkesin önünde yapılabilirdi. Üçüncü sekmede Alice ile Bob bunu bir dinleyicinin gözü önünde yapar. p = 23 iken dinleyici altı denemede kazanır; sayılar büyüdükçe kimin işinin ne kadar arttığını sayfa senin için sayar.",
+  predict: "Dosyalar geri geldiğinde hangi belgelerin özetleri doğrulama kaydıyla eşleşir?",
+  transfer: {
+    prompt: "Bir sergide aynı fotoğrafın iki dijital kopyası gözle ayırt edilemiyor. Birine yalnızca çekim tarihini ekledin. Dosyaların kriptografik özetlerinin farklı çıkması görüntülerin de farklı olduğunu kanıtlar mı?",
+    answer: "Özet bütün dosya üzerinden hesaplanıyorsa tarih bilgisindeki değişiklik de sonucu etkiler. Farklı özetler dosyaların bayt düzeyinde farklı olduğunu gösterir. Görüntülerin kendisini karşılaştırmak için aynı biçimde çözümlenmiş piksel değerlerini ayrıca incelemek gerekir."
+  },
   bigIdea:
     "Modern güvenlik, bir yönde kolay ama tersi pratikte imkânsız işlemlere yaslanır: üs almak kolay, <strong>ayrık logaritma</strong> zor; özet almak kolay, özetten metne dönmek imkânsız. Gizliliği algoritma değil, <em>anahtar</em> taşır.",
   story: [

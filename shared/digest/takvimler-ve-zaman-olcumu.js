@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["takvimler-ve-zaman-olcumu"] = {
   slug: "takvimler-ve-zaman-olcumu",
+  predict: "Jülyen ve Gregoryen yapraklarında yazan gün numaraları arasında kaç gün fark kalacak?",
+  transfer: {
+    prompt: "Bir takvim tasarlıyorsun. Yılın tam 365,24 gün sürdüğünü varsay. Her dört yılda bir gün eklersen 100 yılda takvim ile mevsimler arasında kaç günlük fark oluşur?",
+    answer: "Yüz yılda 24 ek güne ihtiyacın vardır. Dört yılda bir gün ekleyince takvimine 25 gün eklemiş olursun. Bir asırda bir kez artık günü atlamak bu modeldeki fazlalığı giderir."
+  },
   title: "Takvimler: Gün, Ay ve Yılın Pazarlığı",
   field: "Tarih ve Toplum",
   level: "Lise–Lisans",

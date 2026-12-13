@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["shapley-ile-maliyet-paylasimi"] = {
   "minutes": 25,
   "tagline": "İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?",
   "hook": "İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?",
+  "predict": "Ortak depo için A’nın iki sıradaki ek maliyetinin ortalaması kaç olacak?",
+  "transfer": {
+    "prompt": "Bir sergi için Deniz tek başına 90, Ece tek başına 50 birime araç kiralayabiliyor. Birlikte tek araç 100 birim tutuyor. İki olası katılım sırasını eşit ağırlıkla sayarsan Deniz ne öder?",
+    "answer": "Deniz önce katılırsa maliyeti 90 birim artırır. Ece’den sonra katılırsa 50 birimlik gider 100’e çıktığı için Deniz’in katkısı 50 birim olur. İki katkının ortalaması 70 birimdir, kalan 30 birimi Ece öder."
+  },
   "bigIdea": "İki katılımcı için Shapley payı, iki olası giriş sırasındaki marjinal maliyetlerin aritmetik ortalamasıdır. Her sırada ek maliyetler ortak toplamı verdiğinden ortalama paylar da hiçbir kalem açıkta bırakmaz.",
   "story": [
     "A kütüphanesi tek başına 60, B tek başına 40 birime depo kurabiliyor. Ortak deponun maliyetini seç. Bir kurum ilk katılırsa kendi başına kurulum maliyetini, ikinci katılırsa ortak maliyete eklediği farkı getirir.",

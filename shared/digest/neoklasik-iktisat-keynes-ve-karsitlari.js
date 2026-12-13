@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
+  "predict": "İlk yirmi birim başkasına gelir olunca bir sonraki harcama kaç birim olacak?",
+  "transfer": {
+    "prompt": "Bir kentte bütün aileler aynı ay tasarruflarını artırmak için harcamalarını kısıyor. Keynes’in toplam talep yaklaşımında kentteki toplam tasarrufun da mutlaka artmasını bekler misin?",
+    "answer": "Bir ailenin harcaması başka birinin gelirine dönüşür. Diğer harcama kalemleri açığı kapatmazsa satışlar ve gelirler düşebilir. Bu düşüş, ailelerin daha çok biriktirme çabasının toplam tasarrufa yansımasını sınırlayabilir."
+  },
   "slug": "neoklasik-iktisat-keynes-ve-karsitlari",
   "title": "Neoklasik İktisat, Keynes ve Karşıtları",
   "field": "Toplum ve Ekonomi",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yolcu-kilometre-ve-yolculuk"] = {
+  "predict": "Son dört kilometrede araçta kalanlar toplama kaç yolcu-kilometre ekler?",
+  "transfer": {
+    "prompt": "Aynı on yolcu 12 kilometrelik yolculuğun ortasında otobüs değiştiriyor. Önceden bu yolu tek otobüsle gidiyorlardı. Aktarma biniş sayısını ve yolcu-kilometreyi nasıl değiştirir?",
+    "answer": "Her yolcu artık iki kez bindiği için toplam biniş 10’dan 20’ye çıkar. İki kesitte de on yolcu altışar kilometre gider. Taşınan yolcuların toplam mesafesi 60 + 60 = 120 yolcu-kilometrede kalır."
+  },
   "slug": "yolcu-kilometre-ve-yolculuk",
   "title": "Otuz Yolculuk Kaç Yolcu-Kilometre Eder?",
   "field": "Toplum ve Ekonomi",

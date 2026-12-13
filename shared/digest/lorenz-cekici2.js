@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorenz-cekici2"] = {
+  "predict": "Yörünge levhadan art arda iki kez geçtiğinde hangi geçiş iz bırakacak?",
+  "transfer": {
+    "prompt": "Bir Lorenz yörüngesini yalnızca yukarıdan izliyorsun. Ekranda iki izin kesiştiği anda sistemin daha önceki bir duruma döndüğünü söyleyebilir misin?",
+    "answer": "Yukarıdan bakınca iki noktanın yatay koordinatları aynı görünebilir. Yükseklikleri farklıysa bu noktalar faz uzayında ayrı durumlara karşılık gelir. Görüntüyü yandan inceleyerek gizlenen farkı arayabilirsin."
+  },
   slug: "lorenz-cekici2",
   title: "Lorenz: Görüntüden Ölçüme",
   field: "Matematik",

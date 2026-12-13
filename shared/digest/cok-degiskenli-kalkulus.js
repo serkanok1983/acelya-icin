@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["cok-degiskenli-kalkulus"] = {
     "Sisli bir dağda en dik yokuşu bulmak, bir çember üzerinde en yüksek noktayı aramak, bir çan eğrisinin altından π'yi çıkarmak: hepsi aynı fikir, birden çok girdiyi aynı anda değiştirmek.",
   hook:
     "Sisli bir dağdasın ve yalnızca ayağının altındaki eğimi hissedebiliyorsun. Bütün yönleri tek tek denemeden en dik yokuşu bulabilir misin? Cevap evet: iki sayı, doğu yönündeki ve kuzey yönündeki eğim, sana bütün yönlerin eğimini birden söyler.",
+  predict: "Seçtiğin yamaçta en dik çıkışı gösteren ok hangi yöne bakacak?",
+  transfer: {
+    prompt: "Bir sıcaklık haritasında bulunduğun noktada sıcaklık doğuya doğru metre başına 3, kuzeye doğru 4 derece artıyor. En hızlı ısınma için hangi yöne yürümelisin?",
+    answer: "Gradyan üç birim doğuya ve dört birim kuzeye yönelir. Bu doğrultudaki anlık artış hızı, 3 ve 4’ün oluşturduğu dik üçgenin hipotenüsünden metre başına 5 derece çıkar. Uzaklaştıkça en hızlı artış yönü değişebilir."
+  },
   bigIdea:
     "Türevlenebilir bir fonksiyon her noktanın yakınında bir düzleme benzer; o düzlemin eğimini taşıyan <strong>gradyan ∇f</strong> en dik yokuşu gösterir, seviye eğrilerine diktir, kısıtlı en iyileri Lagrange koşulu ∇f = λ∇g ile ele verir. Çift integral ise aynı yerel düşünceyi bölgenin tamamına yayıp küçük hücreleri toplar.",
   story: [

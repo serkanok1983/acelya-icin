@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["farey-komsulari"] = {
   "slug": "farey-komsulari",
+  "predict": "İki komşunun arasında beliren ilk kesrin paydası kaç olacak?",
+  "transfer": {
+    "prompt": "Bir cetvelde birimin 2/5’i ile 3/7’si arasına yeni bir işaret koyacaksın. Paydası en çok 10 olan bir kesirle bunu yapabilir misin?",
+    "answer": "Çapraz çarpımların farkı 3 × 5 − 2 × 7 = 1’dir. Bu iki komşunun arasına girecek bir kesrin paydası en az 5 + 7 = 12 olmalıdır. İlk mümkün işaret 5/12’dir."
+  },
   "title": "Farey Komşuları ve Aradaki İlk Kesir",
   "field": "Matematik",
   "level": "Lise–Lisans",

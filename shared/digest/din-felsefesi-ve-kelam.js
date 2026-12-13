@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["din-felsefesi-ve-kelam"] = {
     "Tanrı’nın varlığına ve yokluğuna dair argümanların neredeyse hepsi biçimce geçerlidir; bin yıllık tartışma öncüllerde sürer. Hangi öncülü kabul ettiğine göre neyin çıktığını gör; kazanan ilan edilmez.",
   hook:
     "1078’de Canterburyli Anselmus, Tanrı’nın varlığını tek bir kavramın çözümlenmesinden çıkarmaya girişti. Çok geçmeden Gaunilo aynı biçimle “düşünülebilecek en mükemmel ada”nın da var olması gerektiğini yazdı. Biçim aynıysa kusur nerede: öncüllerde mi, biçimde mi, yoksa hiç kusur yok mu?",
+  predict: "Yalnız renkli taşları sayarsan hangi kutudan gelmeleri daha olası görünecek?",
+  transfer: {
+    prompt: "“Düzenli olan her şey tasarlanmıştır. Evren düzenlidir. Öyleyse evren tasarlanmıştır.” Bu çıkarımın ilk öncülüne itiraz eden biri tam olarak neyi tartışmaya açar?",
+    answer: "İki öncül birlikte kabul edilirse sonuç mantıksal olarak çıkar. İlk öncüle itiraz, düzen ile tasarım arasındaki genel bağı gerekçelendirme yükünü gündeme getirir. Bu itiraz tek başına evrenin nasıl ortaya çıktığı sorusunu çözmez."
+  },
   bigIdea:
     "Din felsefesindeki büyük argümanlar çoğunlukla <strong>geçerlidir</strong>; anlaşmazlık öncüllerdedir: bir öncülü reddetmek argümanın sonucu kanıtlamadığını gösterir, sonucun yanlış olduğunu göstermez. Bu, teistik ve ateistik argümanlar için aynı ölçüde geçerlidir.",
   story: [

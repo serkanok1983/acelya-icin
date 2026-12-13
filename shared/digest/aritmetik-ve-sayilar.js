@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
   minutes: 40,
   tagline: "Sayı doğrusundan √2'ye, işlem önceliğinden EBOB'a, kesirden yüzdeye: her kuralı önce bir modelde görün, sonra neden doğru olduğunu anlayın, en sonunda seviyeli alıştırmalarla kendinizi sınayın.",
   hook: "Bir fiyat önce %20 artsın, sonra %20 insin. Başa döner mi? Çoğumuz \"evet\" deriz; oysa 200 liralık ürün 192 liraya iner. Okulda ezberlenen kuralların çoğu böyle küçük bir \"neden\" sorusuyla yeniden canlanır.",
+  predict: "İki şeride de tam sığan en uzun parça kaç birim olacak?",
+  transfer: {
+    prompt: "Bir tiyatroda zil 12 dakikada bir çalıyor, fuayedeki ışık 18 dakikada bir yanıp sönüyor. İkisi saat 19.00’da birlikte işaret verdiyse bir sonraki ortak işaret ne zaman gelir?",
+    answer: "Birlikte geçen süre hem 12’nin hem 18’in katı olmalı. En küçük ortak kat 36 olduğundan üçüncü zil ile ikinci ışık işareti saat 19.36’da çakışır."
+  },
   bigIdea: "Aritmetiğin kuralları keyfî ezberler değildir: her biri ya sayıların yapısından (dağılma, asal çarpanlar, kalanlar) çıkar ya da herkesin aynı şeyi okuması için yapılmış açık bir uzlaşmadır; hangisinin hangisi olduğunu bilmek, matematiğe geri dönmenin en sağlam yoludur.",
   story: [
     "Bugün hiç düşünmeden kullandığımız on rakam ve sıfır uzun bir yolculuğun ürünüdür. Hint matematikçi Brahmagupta 628 yılında yazdığı <em>Brahmasphutasiddhanta</em>'da sıfırı \"bir sayıyı kendisinden çıkarmanın sonucu\" olarak tanımladı ve pozitif sayıları \"varlık\", negatifleri \"borç\" diye adlandırarak işaret kurallarını yazdı: iki borcun çarpımı bir varlıktır. Aynı eserde 0 ÷ 0'ı sıfır sayması ise bugün bir hata olarak anılır: sıfıra bölmenin tanımsız bırakılması çok daha sonra yerleşti.",

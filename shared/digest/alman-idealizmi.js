@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["alman-idealizmi"] = {
   "minutes": 35,
   "tagline": "Benin etkinliği, doğanın gelişimi ve karşılıklı tanınma nasıl açıklanır? Kant sonrasındaki üç sistemi kendi öncülleriyle karşılaştır.",
   "hook": "Bir başkası unvanını kabul ettiğinde bu tanınma sayılır mı? Kabulü özgür olmayan birinden alıyorsan tanınmanın hangi şartı eksilir?",
+  "predict": "Kurulun konuşma sırası bitince söz hakkı yeni üyeye ulaşacak mı?",
+  "transfer": {
+    "prompt": "Bir koro şefi, üyelerin kendisini özgürce seçtiğini göstermek için hepsine aynı onay cümlesini söyletiyor. Hegel’in tanınma anlayışı açısından burada hangi güçlük doğar?",
+    "answer": "Şef, kararını değerli bulduğu kişilerin kendi yargılarını açıklamasına engel oluyor. Zorunlu onay, bağımsız bir öznenin şefi gerçekten benimsediğini göstermez. Şefin aradığı tanınma, üyelerin itiraz edebilmesini de gerektirir."
+  },
   "bigIdea": "Kant sonrasında bilgi ve özgürlük koşulları yeniden düşünülür. Fichte etkinliği, Schelling doğayı, Hegel ise ilişkilerin tarihsel ve kavramsal gelişimini farklı biçimde öne çıkarır.",
   "story": [
     "Fichte’nin Bilim Öğretisi’nin 1794–1795 düzenlemesi, bilgiyi benin etkinliği üzerinden temellendirmeye çalıştı. Sonlu ben direnç ve sınırla karşılaşır. Schelling doğayı kendi üretkenliğiyle düşünmeye yöneldi. 1800 tarihli Transendental İdealizm Sistemi’nde doğa ve bilinç arasındaki ilişkinin başka bir açıklamasını geliştirdi.",

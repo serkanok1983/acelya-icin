@@ -210,7 +210,7 @@
     [
       [
         "İki izi yan yana koy",
-        "Üstte ve altta aynı sırayla dizilmiş renkler var. Alt dizinin ortasına yeni bir mor boncuk eklenmiş.",
+        "Üstte ve altta aynı sırayla dizilmiş renkler var. Alt dizinin ortasına yeni bir pembe taş eklenmiş.",
       ],
       [
         "Kaymayı bul",
@@ -530,41 +530,48 @@
   );
   add(
     "gen-muhendisligi",
-    "Bir bitki özelliği nasıl karşılaştırılır?",
-    "Aynı ışıkta yetişen iki bezelye grubunun yaprak siluetlerini üst üste getir. Tek bir fotoğraf ile grup içi değişkenliği karşılaştır.",
+    "İlk gördüğün yaprak grubunu temsil eder mi?",
+    "İki grubun yapraklarını saplarından hizala. Uçlarının ulaştığı yüksekliği karşılaştır. Aradaki fark ilk yapraklara baktığında düşündüğün kadar belirgin mi?",
     [
       [
         "İlk çifti gözle",
-        "İki bezelye yaprağı farklı boyda görünüyor. Bu örnekte aynı ölçekle çizilmiş siluetleri karşılaştırıyoruz.",
+        "A grubunun ilk yaprağını B grubunun ilk yaprağıyla karşılaştır. Başlangıç çizgisi ve çizim ölçeği iki grup için de aynı.",
       ],
       [
-        "Örneklem ekle",
-        "Yeni yapraklar eklendikçe her grubun kendi içinde de değiştiği ortaya çıkar. Tek bir örnek grubun bütününü temsil etmez.",
+        "Yeni yaprakları hizala",
+        "Her gruptan bir yaprak daha geliyor. Her yaprağın ucu kendi renginde bir iz bırakıyor. İki grubun izleri hangi yüksekliklerde birbirine yaklaşıyor?",
       ],
       [
         "Kanıtın sınırını çiz",
-        "Boyut dağılımları örtüşebilir. Bir görünüm farkının genetik nedeni olduğunu göstermek için soy bilgisi ve denetlenmiş karşılaştırma gerekir.",
+        "Her grupta dört yaprak var. İki grubun en kısa ve en uzun yaprakları arasındaki aralıklar örtüşüyor. İlk örnekteki boy farkını bütün yapraklara genellemek için elinde yeterli kanıt var mı?",
       ],
     ],
     (p, t) => {
-      const sampleProgress = (p.choice ? 1.7 : 7) * t,
-        n = 1 + Math.floor(sampleProgress);
+      const count = p.choice ? 2 : 4,
+        progress = count * t,
+        n = Math.min(count, 1 + Math.floor(progress));
+      for (const height of [93, 135, 177, 219]) p.dash(94, height, 705, height);
       [0, 1].forEach((j) => {
         const X = 221 + j * 356;
         p.line(X - 99, 257, X + 105, 257, faint, 2);
         for (const i of seq(n)) {
-          const s = 35 + [14, 2, 19, -5, 9, -4, 15, 1][i] + (j ? 5 : 0);
+          const s = [46, 40, 55, 32][i] + (j ? 8 : 0),
+            u = smooth(phase(progress, i, i + 1)),
+            col = j ? sun : sea,
+            top = 255 - 2.76 * s,
+            labelX = X + (j ? -102 : 102);
+          p.line(X, top, mix(X, labelX, u), top, col + "88", 2);
+          p.dot(labelX, top, 6 * u, col);
           p.c.save();
-          p.c.globalAlpha = 0.35 + i / (3 * n);
-          p.c.translate(X, 255);
-          if (i === n - 1 && i > 0) p.c.translate(0, -9 * (1 - phase(sampleProgress, i - 0.02, i + 0.12)));
-          p.c.rotate((i - 3) * 0.08);
+          p.c.globalAlpha = 0.65 + 0.35 * (1 - u);
+          p.c.translate(X + (j ? 1 : -1) * (1 - u) * 91, 255 - 26 * (1 - u));
+          p.c.rotate((j ? 1 : -1) * (1 - u) * 0.25);
           const edge = (u, side) => [
             side * 0.6 * s * Math.sin(Math.PI * u) ** 0.92 * (1 - 0.27 * u),
             -2.76 * s * u,
           ];
           const rim = [...seq(20).map((k) => edge(k / 19, 1)), ...seq(20).map((k) => edge(1 - k / 19, -1))];
-          p.path(rim, j ? sun : sea, i === n - 1 ? 3.2 : 1.8);
+          p.path(rim, col, i === n - 1 ? 3.5 : 2.4, col + "1f");
           if (i === n - 1) {
             p.line(0, 0, 0, -2.76 * s, j ? sun : sea, 1.5);
             for (const u of [0.16, 0.33, 0.51, 0.68])
@@ -576,6 +583,12 @@
           p.c.restore();
         }
         p.labelPair(X, 309, j ? "B grubu" : "A grubu", n + " yaprak", j ? sun : sea);
+        if (n > 1) {
+          const heights = [46, 40, 55, 32].slice(0, n).map(s => 255 - (s + (j ? 8 : 0)) * 2.76);
+          const col = j ? sun : sea,
+            side = X + (j ? -102 : 102);
+          p.line(side, Math.min(...heights), side, Math.max(...heights), col, 3);
+        }
       });
     },
     {
@@ -589,7 +602,7 @@
         null,
         [
           "İki gruptan ilk yaprakları aynı tabana yerleştir.",
-          "İkinci yaprak geldiğinde sınırlar arasındaki farkı gör. Daha sonraki yapraklar bu örnekleme alınmıyor.",
+          "İkinci yaprak her grupta yeni bir iz bırakıyor. İlk iki yaprağın oluşturduğu aralığı incele.",
           "İki yaprak incelendiğinde gözlenen biçim aralığı daralır. Bu küçük örnek iki grubun bütün çeşitliliğini temsil etmeyebilir.",
         ],
       ],
@@ -597,51 +610,56 @@
   );
   add(
     "genetik-caprazlama",
-    "Dört olası birleşmeyi aç",
-    "İki bezelye ebeveyninin taşıdığı alelleri satır ve sütun boyunca dağıt.",
+    "Dört kutu, kaç farklı sonuç?",
+    "İlk ebeveynin verebileceği aleller sütunlarda, ikincisininkiler satırlarda. Aynı iki harfin kaç farklı yoldan buluştuğunu izle.",
     [
       [
-        "Ebeveynleri yerleştir",
-        "İki ebeveyn de Aa olsun. Model her ebeveynin A ve a seçeneklerini eşit olasılıkla aktardığını varsayar.",
+        "Başlıkları oku",
+        "İki ebeveyn de Aa. Her biri A veya a alelini eşit olasılıkla aktarabilir. A harfine sarı üçgen, a harfine mavi nokta eşlik ediyor.",
       ],
       [
-        "Çiftleri birleştir",
-        "Dört hücreye birer anne ve baba aleli gelir. Ortada iki farklı yoldan oluşabilen Aa birleşimi vardır.",
+        "İki yolu izle",
+        "Üst sağdaki kutuya sütundan a, satırdan A geliyor. Alt soldaki kutuda geliş sırası tersine dönüyor. İkisinde de bir büyük, bir küçük harf var.",
       ],
       [
-        "Olasılığı say",
-        "AA, Aa, Aa ve aa sonuçları eşit olasılıklıdır. A baskınsa dört olasılığın üçü baskın fenotipi taşır.",
+        "Aynı sonucu verenleri say",
+        "Dört eş olasılıklı kutunun ikisi Aa. Harflerin hangi ebeveynden geldiği farklı olsa da bu iki kutu aynı genotipi temsil ediyor. Bir yavrunun Aa olma olasılığı ikide bir.",
       ],
     ],
     (p, t) => {
+      const allele = (x, y, lower) => {
+        const color = lower ? sky : sun;
+        p.text(x, y, lower ? "a" : "A", 32, color);
+        if (lower) p.dot(x, y + 24, 6, color);
+        else p.path([[x, y + 16], [x + 7, y + 29], [x - 7, y + 29]], null, 0, color);
+      };
+      for (const j of [0, 1]) {
+        allele(347 + 189 * j, 37, j);
+        allele(194, 133 + 111 * j, p.choice || j);
+      }
       for (const i of seq(4)) {
         const a = i % 2,
           b = Math.floor(i / 2),
-          x = 312 + a * 164,
-          y = 143 + b * 97,
-          k = smooth(phase(t, i * 0.18, i * 0.18 + 0.42));
-        p.box(x - 65, y - 35, 130, 70, deep, dim, 14);
-        const secondRecessive = p.choice || b;
-        const marker = (cx, cy, recessive) => {
-          if (recessive) p.dot(cx, cy, 6, sky);
-          else
-            p.path(
-              [
-                [cx, cy - 8],
-                [cx + 7, cy + 5],
-                [cx - 7, cy + 5],
-              ],
-              null,
-              0,
-              sun,
-            );
-        };
-        marker(x - 17, mix(66, y, k) + 22, a);
-        marker(mix(144, x + 17, k), y + 22, secondRecessive);
-        p.text(x - 17, mix(66, y, k), a ? "a" : "A", 31, a ? sky : sun);
-        p.text(mix(144, x + 17, k), y, secondRecessive ? "a" : "A", 31, secondRecessive ? sky : sun);
+          x = 347 + a * 189,
+          y = 133 + b * 111,
+          second = p.choice || b,
+          k = smooth(phase(t, i * 0.225, i * 0.225 + 0.22)),
+          mixed = Boolean(a) !== Boolean(second),
+          active = k > 0 && k < 1;
+        p.box(x - 79, y - 39, 158, 94, mixed && k === 1 ? water : deep, active ? white : mixed && k === 1 ? sea : dim, 12);
+        if (active) {
+          p.arrow(x - 30, 75, x - 30, mix(75, y - 24, k), a ? sky : sun, 3);
+          p.arrow(220, y - 18, mix(220, x + 12, k), y - 18, second ? sky : sun, 3);
+        }
+        if (k > 0.53) {
+          p.c.save();
+          p.c.globalAlpha = phase(k, 0.53, 1);
+          allele(x - 30, y, a);
+          allele(x + 30, y, second);
+          p.c.restore();
+        }
       }
-      p.text(400, 338, p.choice ? "Aa × aa" : "Aa × Aa", 26);
+      p.text(400, 352, p.choice ? "Aa × aa" : "Aa × Aa", 27);
     },
     {
       label: "İkinci ebeveynin genotipi",
@@ -654,7 +672,7 @@
         null,
         [
           "Birinci ebeveyn A veya a ile katkı yapabilir. İkinci ebeveyn yalnız a taşır.",
-          "Aynı olasılık alanına açılan dört kutunun ikinci harfini izle.",
+          "Sol sütunda A ile a bir araya geliyor. Sağ sütundaki kutularda hangi harfler yan yana duruyor?",
           "Aa × aa eşleşmesinde iki kutuda Aa, iki kutuda aa vardır. AA kutusu oluşmaz.",
         ],
       ],
@@ -788,7 +806,7 @@
       ],
       [
         "Basınç enerjisini depola",
-        "Duvarın en geniş olduğu anı işaretle. Model, karmaşık damar ağının tek bir esnek bölmesini gösterir.",
+        "Damar en geniş hâline geldiğinde sarı kesik çizgiler beliriyor. Duvarın sonraki konumlarını bu iki işarete göre izle.",
       ],
       [
         "Geri toplanmayı izle",
@@ -799,7 +817,15 @@
       const u = t < 0.35 ? Math.sin(((t / 0.35) * Math.PI) / 2) : Math.exp(-3 * (t - 0.35)),
         bound = (x, s) =>
           192 + s * (31 + (p.choice ? 9 : 30) * u * Math.sin((Math.PI * (x - 100)) / 600) ** 2);
-      for (const s of [-1, 1]) p.trace((x) => [x, bound(x, s)], 100, 700, red, 7);
+      for (const s of [-1, 1]) {
+        p.dash(100, 192 + s * 31, 700, 192 + s * 31);
+        if (t >= 0.35) {
+          const peak = 192 + s * (31 + (p.choice ? 9 : 30));
+          p.dash(322, peak, 478, peak, sun);
+        }
+        p.trace((x) => [x, bound(x, s)], 100, 700, red, 7);
+      }
+      if (t >= 0.35) p.text(398, 86, "En geniş konum", 21, sun);
       for (const i of seq(14)) {
         const x = 103 + 590 * ((t + i / 14) % 1);
         p.ellipse(x, 191 + 15 * wave(i * 0.31), 10, 5, red);
@@ -1135,7 +1161,7 @@
       options: ["Tam yolu aynı sürede", "Aynı sürede yarım yol"],
       results: [
         "Sinyal gözlem süresinde zar şeridinin öteki ucuna ulaşır.",
-        "İletim hızı yarıya düşünce aynı saatte sinyal yarı mesafeye ulaşır. Soldaki algılayıcılar önce sapar.",
+        "İletim hızı yarıya düşünce aynı sürede sinyal yarı mesafeye ulaşır. Soldaki algılayıcılar önce sapar.",
       ],
     },
   );

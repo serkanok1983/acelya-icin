@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
+  "predict": "İkinci ve üçüncü vuruşlarda fa ile mi hangi sırada duyulacak?",
+  "transfer": {
+    "prompt": "Bir ezginin ilk beş sesi do–mi–sol–mi–do. Bu sesleri tersten çaldığında değişiklik duymadın. Geriye okumayı işiterek sınamak için tek bir sesi nerede değiştirirsin?",
+    "answer": "İkinci sesi re yaparsan ileri sıra do–re–sol–mi–do olur. Geriye okumada re dördüncü sıraya geçer. Yalnız ortadaki sesi değiştirseydin o ses iki yönde de üçüncü sırada kalacağı için simetri korunurdu."
+  },
   "slug": "motifte-geriye-okuma",
   "title": "Motifi sondan başa duymak",
   "field": "Sanat ve Müzik",

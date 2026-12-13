@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ezgisel-cevrim"] = {
   "slug": "ezgisel-cevrim",
+  "predict": "İkinci tuştan üçüncüye geçerken hangi yönde kaç yarım ses ilerleyeceksin?",
+  "transfer": {
+    "prompt": "Bir melodi do, mi, re diye ilerliyor. Başlangıç sesini sabit tutup aralıkları yarım ses cinsinden ters çevirirsen do’dan sonra hangi iki sesi duyarsın?",
+    "answer": "Do’dan mi’ye dört yarım ses çıkılır, mi’den re’ye iki yarım ses inilir. Çevrimde do’dan dört yarım ses aşağıdaki la bemole inip iki yarım ses yukarıdaki si bemole çıkarsın."
+  },
   "title": "Eksen çevresinde ezgisel çevrim",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",

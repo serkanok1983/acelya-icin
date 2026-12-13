@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinir-hucresi-ve-aksiyon-potansiyeli"] = {
   slug: "sinir-hucresi-ve-aksiyon-potansiyeli",
+  predict: "Süre bittiğinde sinyal hangi istasyona ulaşır, gerideki göstergeler ne durumda olur?",
+  transfer: {
+    prompt: "Bir sinir hücresi modelinde ilk uyarı bir atım oluşturuyor. Aynı uyarıyı hemen tekrarlayınca ikinci atım görünmüyor. Biraz beklediğinde ne değişir?",
+    answer: "İlk atımın ardından sodyum kanallarının bir bölümü geçici olarak yeniden açılamaz. Zar gerilimi dinlenim düzeyine dönerken kanallar da yeniden açılabilir duruma gelir. Aynı uyarı bu kez yeni bir atım başlatabilir."
+  },
   title: "Sinir Hücresi: Dinlenimden Ateşlemeye ve İletime",
   field: "Biyoloji",
   level: "Lise–Lisans",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["sinir-hucresi-ve-aksiyon-potansiyeli"] = {
   tagline:
     "Bir sinir hücresinin içi dışına göre yaklaşık 65 mV negatiftir; bir milisaniyelik akım bunu +40 mV'ye fırlatır ve uyarı aksonda saniyede metrelerle ilerler. Üçünün de arkasında birkaç iyon ve bir kondansatör vardır.",
   hook:
-    "Bir nöronun dinlenim gerilimini kurmak için içerideki potasyumun ne kadarı dışarı çıkmalıdır? Yarısı mı, yüzde biri mi? Cevap yaklaşık yüz binde ikidir. Bu kadar az iyonla kurulan bir gerilim nasıl olur da bir saniyede yüzlerce kez çöküp yeniden kurulur ve bir aksonun boyunca hiç sönmeden ilerler?",
+    "Bir aksonun farklı noktalarına beş gösterge yerleştirdiğini düşün. İlk gösterge kısa bir süre sapıp eski konumuna dönüyor. Aynı değişim biraz sonra bir sonraki noktada başlıyor. Bu sırada sinyalin ne kadar ilerlediğini hangi göstergelerden anlayabilirsin?",
   bigIdea:
-    "Sinir hücresinin zarı, iyonlara seçici kapıları olan bir <strong>kondansatördür</strong>: dinlenim gerilimi, hangi iyonun ne kadar geçtiğinin ağırlıklı ortalamasıdır; aksiyon potansiyeli ise bu ağırlıkların birkaç milisaniyeliğine K⁺'dan Na⁺'ya kayıp geri dönmesidir.",
+    "Sinir hücresinin zarından geçen iyonlar zarın iki yanı arasındaki gerilimi değiştirir. Bir bölgede oluşan kısa süreli gerilim değişikliği komşu bölgenin yanıtını başlatabilir. Bu <strong>aksiyon potansiyeli</strong> akson boyunca ilerlerken geride kalan bölgeler yeniden dinlenme durumuna yaklaşır.",
   story: [
     "Canlı dokunun elektrikle ilgisi, Luigi Galvani'nin kurbağa bacaklarıyla yaptığı deneylerle tartışma konusu oldu: anlatılana göre 1780'de bir elektrik kıvılcımının ölü bir kurbağanın bacak kaslarını seğirttiğini gördü; 1791'de yayımladığı ana eseri Avrupa'da hararetli bir tartışma başlattı. Bir asır sonra, 1880'lerin sonunda Walther Nernst, Leipzig'de Wilhelm Ostwald'ın yanında çalışırken, iki çözelti arasındaki derişim farkının ne kadar gerilim doğuracağını veren denklemi derişim hücreleri için türetti. Julius Bernstein bu fikri sinire taşıdı: 1902 ve 1912'deki <strong>zar kuramına</strong> göre uyarılabilir hücreler dinlenimde K⁺'ya seçici geçirgen bir zarla çevriliydi; uyarılınca zar bir anlığına bütün iyonlara açılıyor ve gerilim sıfıra doğru çöküyordu.",
     "Kuramı sınamak için zarın içine girmek gerekiyordu. Kalamarın dev aksonu ilk kez 1909'da L. W. Williams tarafından tarif edilmiş, sonra unutulmuştu; 1930'larda J. Z. Young onun bir sinir lifi olduğunu gösterdi. Çapı tipik olarak yarım milimetre, kimi zaman 1,5 mm'ye varan bu lif, bir telin içine sokulabileceği kadar kalındı. Alan Hodgkin ve Andrew Huxley 1939 yazında Plymouth'taki deniz laboratuvarında aksonun içine ince bir elektrot sokup aksiyon potansiyelini ilk kez lifin içinden kaydettiler ve kısa notlarını savaş patlamadan hemen önce <em>Nature</em>'a gönderdiler. Kayıt Bernstein'ı yalanlıyordu: tepede gerilim sıfırda durmuyor, iç taraf belirgin biçimde pozitif oluyordu. Savaştan sonra Hodgkin ve Bernard Katz 1949'da bu aşmanın dış Na⁺'ya bağlı olduğunu, yani aksiyon potansiyeli sırasında zarın Na⁺ geçirgenliğinin yükseldiğini gösterdiler. Bu çalışmada David Goldman'ın 1943'te türettiği sabit alan denklemini kalamar aksonuna uyguladılar; dinlenim gerilimini birkaç iyonun geçirgenliğiyle hesaplayan denklem bu yüzden bugün Goldman–Hodgkin–Katz (GHK) adını taşır.",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yoksulluk-acigi"] = {
+  "predict": "Destekten sonra kaç hane eşiğin altında kalacak ve hangi hanenin açığı sürecek?",
+  "transfer": {
+    "prompt": "Yoksulluk sınırı 100 birim. Bir köyde iki hanenin gelirleri 90 ve 120, diğerinde 50 ve 120 birim. Yoksul hane oranı aynıysa göreli yoksulluk açığı da aynı mıdır?",
+    "answer": "Her köyde hanelerin yarısı sınırın altında kalıyor. İlk köyde eksik 10 birimi sınıra bölüp iki hane üzerinde ortaladığında yüzde 5 bulursun. İkinci köyde 50 birim eksik olduğundan endeks yüzde 25’e çıkar."
+  },
   "slug": "yoksulluk-acigi",
   "title": "Yoksulluk Sınırı ve Açık Endeksi",
   "field": "Toplum ve Ekonomi",

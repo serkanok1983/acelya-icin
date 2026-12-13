@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
   slug: "fonksiyon-grafigi",
+  predict: "Kayma bittiğinde başlangıçta (1, 1) noktasındaki işaret nerede olacak?",
+  transfer: {
+    prompt: "Bir grafik üzerinde (6, 4) noktası işaretli. Yeni grafiğin kuralı g(x) = f(2x) − 1 olursa o işaret nereye taşınır?",
+    answer: "Eski grafikteki 6 girdisini yeniden elde etmek için yeni girdinin 3 olması gerekir. Çıktıdan da 1 çıkarılır. Böylece işaret (3, 3) noktasına taşınır."
+  },
   title: "Fonksiyon Grafikleri: Bir Kuralın Portresi",
   field: "Matematik",
   level: "Lise–Lisans",

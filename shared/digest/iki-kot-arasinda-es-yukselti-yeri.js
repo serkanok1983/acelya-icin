@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iki-kot-arasinda-es-yukselti-yeri"] = {
   "slug": "iki-kot-arasinda-es-yukselti-yeri",
+  "predict": "Su çizgisi 80 metreden başlayan yamacın hangi kesrine ulaşacak?",
+  "transfer": {
+    "prompt": "Düzgün eğimli bir rampanın uçları 48 ve 56 metre kotunda. Planda 12 santimetre uzunluğundaki rampada 54 metre çizgisini hangi uca yakın çizersin?",
+    "answer": "Yüksek uca yakın çizersin. Alçak uçtan itibaren 8 metrelik yükselmenin 6 metresini tamamladığında yolun dörtte üçünü almış olursun. Planda bu nokta yüksek uçtan 3 santimetre uzaktadır."
+  },
   "title": "İki Kot Arasında Eş Yükseltinin Yeri",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

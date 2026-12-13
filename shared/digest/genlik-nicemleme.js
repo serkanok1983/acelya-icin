@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["genlik-nicemleme"] = {
   "slug": "genlik-nicemleme",
+  "predict": "Son ölçüm en yakın ızgara çizgisine taşındığında hangi gerilimi gösterecek?",
+  "transfer": {
+    "prompt": "Bir kaydedici 0,25 V aralıklı düzeylere yuvarlıyor. 0,26 V ile 0,35 V aynı sayı olarak kaydedilebilir mi? Aralığı yarıya indirince ne olur?",
+    "answer": "İki okuma da önce 0,25 V’a yuvarlanır. Aralık 0,125 V olduğunda ilk okuma 0,25 V’ta kalır, ikincisi 0,375 V’a çıkar. Daha sık düzeyler bu iki genliği ayırmaya yeter."
+  },
   "title": "Genlik Nicemlemesi ve Hata",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",

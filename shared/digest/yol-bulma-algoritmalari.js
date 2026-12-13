@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yol-bulma-algoritmalari"] = {
+  "predict": "Gezgin hangi rotayı izler, yol boyunca toplam kaç birim harcar?",
+  "transfer": {
+    "prompt": "Ağa daha hızlı bir tren hattı eklendi. A* aramasında kalan süreyi eskiden ağdaki en yüksek hızla hesaplıyordun. Bu tahmine hâlâ güvenebilir misin?",
+    "answer": "Yeni tren, kuş uçuşu uzaklığı eski en yüksek hıza bölerek bulduğun süreden daha kısa bir sürede hedefe varabilir. Böylece tahmin gerçek maliyeti aşar. Hız sınırını yeni ağa göre güncellersen süre için yeniden alt sınır elde edersin."
+  },
   slug: "yol-bulma-algoritmalari",
   title: "Yol Bulma: En Kısa Neyin Kısası?",
   field: "Bilgisayar Bilimi",
@@ -7,7 +12,7 @@ window.ACELYA_DIGEST["yol-bulma-algoritmalari"] = {
   minutes: 30,
   tagline: "On adımlık yol 46, on iki adımlık yol 12 maliyetli olabilir. BFS, Dijkstra ve A* ile aynı haritada amaç, öncelik ve kanıt arasındaki bağı incele.",
   hook: "Önünde iki yol var: biri on adım, öteki on iki. Kısa yoldaki dokuz hücrenin her biri beş birime mal oluyorsa hangisini seçersin? Bir algoritmanın doğru cevap vermesi için önce 'en kısa' derken neyi küçülttüğünü bilmesi gerekir.",
-  bigIdea: "Yol bulma, yalnız hedefe ulaşmak değil; tanımlanmış bir maliyeti, ona uygun kuyruk kuralı ve doğruluk koşullarıyla en aza indirmektir.",
+  bigIdea: "Bir hedefe en az adımla ulaşmanı sağlayan yol daha uzun sürebilir. Aynı hedefe giden yolları karşılaştırmak için önce her adımın maliyetini belirle. Sonra hangi noktayı sırada inceleyeceğine karar veren kuralı bu maliyete göre seç.",
   story: [
     "Edsger W. Dijkstra'nın 1959'da yayımladığı <em>A Note on Two Problems in Connexion with Graphs</em> yalnız üç sayfaydı. İki farklı problem ele alıyordu: düğümleri toplam uzunluğu en küçük olan bir ağaçla bağlamak ve iki düğüm arasında en kısa yolu bulmak. Aynı haritada sorulan bu iki soru aynı problem değildir; hangi büyüklüğü küçülttüğünü söylemek algoritmanın başlangıcıdır.",
     "1968'de Peter Hart, Nils Nilsson ve Bertram Raphael, hedefe ilişkin tahmini bilgiye matematiksel bir çerçeve kuran <em>A Formal Basis for the Heuristic Determination of Minimum Cost Paths</em> makalesini yayımladı. A*'ın yön duygusu, hedefe rastgele yaklaşmak değildir: şimdiye kadar ödenen bedelle kalan bedelin bir kestirimini birlikte kullanır.",

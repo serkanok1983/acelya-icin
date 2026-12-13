@@ -8,7 +8,12 @@ window.ACELYA_DIGEST["bilinc-kuramlari"] = {
   tagline:
     "Bir kırmızıyı görmenin nasıl bir şey olduğunu beyin nasıl üretir? Felsefenin sorusu, laboratuvarın yöntemi, beş yarışan kuram ve 2023–2025 tartışması; hiçbiri kazanan ilan edilmeden.",
   hook:
-    "Bir oku ekranda on altı milisaniye görüp “hiçbir şey görmedim” diyorsun; ama yönünü sorunca şanstan sık doğru bilebiliyorsun. Bu, bilinçsiz bir görmenin kanıtı mı, yoksa yalnızca “görmedim” sözcüğünü ne kadar temkinli kullandığının mı?",
+    "Ekranda on altı milisaniye bir ok beliriyor. Onu görmediğini söylüyorsun. Deneme tekrarlandıkça yönü rastgele seçimden beklenenden daha sık doğru buluyorsun. Bu iki yanıt birbiriyle çelişiyor mu?",
+  predict: "Ok kaybolduktan sonra göreceğin görüntü yönü hatırlamanı nasıl etkileyecek?",
+  transfer: {
+    prompt: "Bir kişi, çok kısa gösterilen okun yönünü “görmedim” dediği denemelerde bile şanstan daha sık doğru seçiyor. Bu iki yanıt nasıl bağdaşabilir?",
+    answer: "Yön seçmek ile “gördüm” demek için gereken güven düzeyi farklı olabilir. Kişi, zayıf bir ipucunu kararında kullanıp gördüğünü bildirmekten kaçınabilir. Bulguyu yorumlarken hem nesnel başarıyı hem bildirim ölçütünü araştırmak gerekir."
+  },
   bigIdea:
     "Bilinç bilimi deneyimi ancak <strong>raporlar</strong> üzerinden ölçebilir; bu yüzden her bulgu bir yanıt ölçütüne, her kuram da bu raporları nasıl okuduğuna bağlıdır ve bugün tek bir kabul görmüş kuram yoktur.",
   story: [

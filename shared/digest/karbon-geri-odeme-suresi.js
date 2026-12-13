@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karbon-geri-odeme-suresi"] = {
   "slug": "karbon-geri-odeme-suresi",
+  "predict": "İki binanın birikimli salımları hangi yılın sonunda eşitlenir?",
+  "transfer": {
+    "prompt": "Bir aydınlatma sistemini yenilemek başlangıçta 90 kilogram ek karbon salımına yol açıyor. Yıllık tasarruf 15 kilogram. Salon beş yıl sonra kapanırsa bu sürede ne kadar fark kalır?",
+    "answer": "Beş yılda 75 kilogram salımı önlersin. Başlangıçtaki ek salımın 15 kilogramı henüz karşılanmamıştır. Sistem aynı koşullarda bir yıl daha çalışırsa iki seçeneğin toplam salımı eşitlenir."
+  },
   "title": "Bir İyileştirmenin Karbon Geri Ödeme Süresi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

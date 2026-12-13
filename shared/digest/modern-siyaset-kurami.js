@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
+  "predict": "Kazanan düzende daha az alan kişinin payı sekiz birimi geçecek mi?",
+  "transfer": {
+    "prompt": "Bir belediye bütün mahallelere eşit sayıda toplantı hakkı tanıyor. Toplantıların hepsi mesai saatinde ve tek binada yapılıyor. Katılımda eşitliği değerlendirmek için hangi bilgiyi toplarsın?",
+    "answer": "Kimlerin toplantıya gelebildiğine, kimlerin söz alabildiğine ve hangi önerilerin karara yansıdığına bakabilirsin. Çalışma saatleri, bakım yükü ve ulaşım süresi, kâğıt üzerinde aynı olan katılım hakkının kullanımını farklılaştırabilir."
+  },
   "slug": "modern-siyaset-kurami",
   "title": "Modern Siyaset Kuramı",
   "field": "Toplum ve Ekonomi",

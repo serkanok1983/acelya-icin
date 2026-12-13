@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yasam-oyunu"] = {
+  "predict": "Birinci kuşakta hangi hücreler değişir, ikinci kuşakta nasıl bir şekil oluşur?",
+  "transfer": {
+    "prompt": "Boş bir ızgarada 2 × 2 kareyi dolduran dört canlı hücre var. Köşelerden birini silip bir adım ilerlersen kare geri gelir mi?",
+    "answer": "Kalan üç hücrenin her birinin iki canlı komşusu vardır, dolayısıyla üçü de yaşar. Sildiğin köşe üç canlı komşuya sahip olduğundan yeniden doğar. Karenin dışındaki hiçbir boş hücre üç komşuya ulaşamaz, böylece tam kare geri gelir."
+  },
   slug: "yasam-oyunu",
   title: "Yaşam Oyunu: İki Kuraldan Bir Evren",
   field: "Oyun",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ceyreklikler-ve-tukey-citleri"] = {
   "minutes": 25,
   "tagline": "En uzun teslimat kaç dakikaya çıktığında kutu grafiğinde ayrı bir nokta olur? Sekiz teslimatı sıralayıp önce kutunun iki kenarını bul.",
   "hook": "En uzun teslimat kaç dakikaya çıktığında kutu grafiğinde ayrı bir nokta olur? Sekiz teslimatı sıralayıp önce kutunun iki kenarını bul.",
+  "predict": "En büyük değer üst çitin içinde mi kalacak, dışına mı taşacak?",
+  "transfer": {
+    "prompt": "Bir müzik arşivinde alt çeyrek 2, üst çeyrek 4 dakika. Tukey’in 1,5 çeyrekler açıklığı kuralında tam 7 dakikalık bir kayıt çitin dışında mı kalır?",
+    "answer": "Çeyrekler açıklığı iki dakika olduğu için üst çit 4 + 1,5 × 2 = 7 dakikadır. Tam yedi dakikalık kayıt sınırda kalır. Bu kuralda ancak yedi dakikayı aşan kayıtlar üst çitin ötesinde işaretlenir."
+  },
   "bigIdea": "Bir kaydın kutudan uzaklığı, veri birimi yerine çeyrekler açıklığıyla ölçülünce çit kuralı farklı ölçeklere taşınabilir.",
   "story": [
     "Teslimat süreleri 3, 5, 6, 8, 10, 12, 13 dakika ve değiştirilebilir bir son süreden oluşuyor. Son kayıt her ayarda en uzun olanı. Dağıtım sorumlusu tipik bir aralığı göstermek ve ayrıca dikkat isteyen uç kayıtları belirlemek istiyor.",

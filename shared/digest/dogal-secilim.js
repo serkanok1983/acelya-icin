@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["dogal-secilim"] = {
     "Hiçbir canlı değişmeye çalışmaz, yine de popülasyonlar değişir. Seçilim, sürüklenme, göç ve mutasyonun alel sıklığını nasıl ittiğini ölç; biberli güvenin gerçek verisinde modeli veriden ayır.",
   hook:
     "1848'de Manchester'da bir böcek meraklısı simsiyah bir biberli güve yakaladı. Yakalanışı kayda geçen ilk canlı siyah biberli güveydi; bilinen bireylerin neredeyse hepsi tuz-biber desenli, açık renkliydi. 1895'te kentteki biberli güvelerin yüzde 98'inin siyah olduğu kaydedildi. Oysa tek bir güve bile renk değiştirmemişti. Değişen neydi?",
+  predict: "Yeni kuşaktaki yavruların ne kadarının koyu renkli olacağını düşünüyorsun?",
+  transfer: {
+    prompt: "Bir adadaki kuşların yarısının gagası kalıtsal olarak kalın. Bir kuşakta kalın gagalıların her biri ortalama üç, ince gagalıların her biri iki yavru büyütüyor. Yavru kuşağın yüzde 60’ı kalın gagalı mıdır?",
+    answer: "Büyüyen yavruların kökenini bilmek, gaga biçimlerini belirlemeye yetmez. Özelliğin nasıl kalıtıldığını ve hangi bireylerin eşleştiğini bilmeden üçe iki oranını doğrudan yavruların görünüşüne taşıyamazsın."
+  },
   bigIdea:
     "Doğal seçilim tek tek bireyleri değiştirmez: çevreye daha iyi uyan <strong>kalıtsal</strong> varyantlar ortalamada daha çok yavru bıraktığı için, <strong>popülasyonun alel sıklıkları</strong> kuşaktan kuşağa kayar; şans, göç ve mutasyon da aynı sıklıkları kendi yönlerine çeker.",
   story: [

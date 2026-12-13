@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["periyodik-tablo"] = {
+  "predict": "Seçtiğin satırda soldan sağa ilerlerken dış katmandaki elektron sayısı nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir kartta 11 proton ve 10 elektron, diğerinde 10 proton ve 10 elektron yazıyor. Elektron sayıları eşit olduğuna göre bu kartları periyodik tabloda aynı kutuya mı koyarsın?",
+    "answer": "İlk kart bir elektron kaybetmiş sodyum iyonuna, ikincisi nötr neon atomuna aittir. Tablodaki yeri proton sayısı belirler. Bir atom elektron kaybettiğinde yükü değişir, elementin kimliği korunur."
+  },
   slug: "periyodik-tablo",
   title: "Periyodik Tablo: Boşlukları Öngören Harita",
   field: "Kimya",
@@ -8,9 +13,9 @@ window.ACELYA_DIGEST["periyodik-tablo"] = {
   tagline:
     "1871'de görülmemiş bir metalin yoğunluğunu önceden yazan tablo. Elektron dizilimini kur, eğilimleri gerçek veriyle çiz, Slater modelinin hatasını ölç, bir elementi gizleyip komşularından tahmin et.",
   hook:
-    "1871'de Mendeleyev tablosundaki bir boşluğa, henüz kimsenin görmediği bir metal için yoğunluğu 6.0 g/cm³ ve oksidi Ea₂O₃ diye yazdı. Dört yıl sonra Fransa'da galyum bulundu; bugünkü yoğunluğu 5.91 g/cm³, oksidi Ga₂O₃. Elinde tek bir örnek yokken bu sayıları komşu kutulara bakarak nasıl bulmuştu ve aynı hile her elementte işler mi?",
+    "Bor ile alüminyum aynı sütunda, magnezyum ise alüminyumun hemen solunda. Alüminyumun dış katmanını tahmin etmek için hangi komşuyu seçersin? Mendeleyev de tablodaki bir boşluğu doldururken komşulara baktı. Galyum bulunmadan dört yıl önce, bu metalin oksidindeki atomların oranını öngördü.",
   bigIdea:
-    "Periyodik tablo elementleri kütleye değil <strong>atom numarasına</strong>, yani çekirdekteki proton sayısına göre sıralar; benzer kimya düzenli aralıklarla geri gelir, çünkü her yeni periyotta dış kabuktaki elektron düzeni baştan kurulur.",
+    "Bir elementin <strong>atom numarası</strong> çekirdeğindeki proton sayısıdır. Nötr atomda bir o kadar elektron bulunur. İkinci ve üçüncü dönemleri karşılaştır. Katman sayısı değişse de aynı sütundaki ana grup elementlerinin en dış katmanında benzer bir düzen bulursun. Kimyasal özelliklerin tekrarlanmasının bir nedeni budur.",
   story: [
     "Mendeleyev'den önce de örüntü arayanlar vardı. 1829'da Johann Döbereiner bazı elementlerin üçlü gruplar oluşturduğunu fark etti: klor–brom–iyot ya da kalsiyum–stronsiyum–baryum gibi üçlülerde ortadaki elementin atom ağırlığı, diğer ikisinin ortalamasına yakındı. 1865'te İngiliz kimyacı John Newlands elementleri ağırlığa göre dizince her sekizincinin benzer davrandığını söyledi ve buna müzikten ödünç alarak <em>oktavlar yasası</em> dedi. Fikrini 1866'da Londra Kimya Derneği'nde sunduğunda alaya alındı; bir üye, elementleri alfabetik sıraya dizmeyi de deneyip denemediğini sordu. Almanya'da Lothar Meyer de aynı yıllarda atom hacmini ağırlığa karşı çizdiğinde tepeleri ve çukurları düzenli tekrar eden bir eğri buldu. Örüntü ortadaydı; eksik olan, ona güvenip boşluk bırakacak cesaretti.",
     "O cesareti 1869'da St. Petersburg'da ders kitabı yazan Dmitri Mendeleyev gösterdi. O sırada 63 element biliniyordu. Her birini kartlara yazıp pasyans gibi dizdiği, hatta tabloyu rüyasında gördüğü anlatılır; bunlar hikâyedir, kanıt olan şey yayımladığı tablodur. Mendeleyev elementleri atom ağırlığına göre sıraladı ama iki şeyi diğerlerinden farklı yaptı. Birincisi, kimyasal akrabalığa ağırlıktan daha çok güvendi: tellür iyottan ağır olduğu hâlde (bugünkü değerlerle 127.60'a karşı 126.90) ikisinin yerini değiştirdi, çünkü tellür kükürdün, iyot klorun akrabasıydı. İkincisi, sıra tutmayınca boş kutu bıraktı ve 1871'de o kutulara gelecek elementlerin ağırlığını, yoğunluğunu, oksidinin formülünü önceden yazdı. Paul-Émile Lecoq de Boisbaudran 1875'te galyumu (eka-alüminyum), Lars Fredrik Nilson 1879'da skandiyumu (eka-bor), Clemens Winkler 1886'da germanyumu (eka-silisyum) bulduğunda tahminler tutmuştu: eka-silisyum için 72 ağırlık ve 5.5 g/cm³ yoğunluk demişti; germanyumun bugünkü değerleri 72.63 ve 5.32 g/cm³'tür. Tablo bir sınıflandırma olmaktan çıkıp bir öngörü makinesine dönüşmüştü.",

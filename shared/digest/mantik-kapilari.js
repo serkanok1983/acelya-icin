@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mantik-kapilari"] = {
+  "predict": "Bir eklediğinde elde hangi basamakta durur, hangi bitler değişir?",
+  "transfer": {
+    "prompt": "Bir yarışmada iki hakemden yalnız biri itiraz ederse sarı ışık, ikisi birden itiraz ederse kırmızı ışık yanacak. İki lambayı hangi mantık kapılarına bağlarsın?",
+    "answer": "Sarı ışık için girişlerin farklı olduğu iki durumda 1 üreten XOR kapısını seçersin. Kırmızı ışık için VE kapısı gerekir. İkisi de itiraz etmezse her iki çıkış sıfır olur."
+  },
   slug: "mantik-kapilari",
   title: "Mantık Kapıları: Karardan Hesaba",
   field: "Bilgisayar Bilimi",

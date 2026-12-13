@@ -139,12 +139,12 @@
         "Modelde p ve n bölgelerinin ortasında hareketli taşıyıcıların az olduğu bir boşalma bölgesi bulunur.",
       ],
       [
-        "İleri kutupla",
-        "İleri kutuplamada engel ve boşalma genişliği azalır. Basitleştirilmiş çizimde sınırlar merkeze yaklaşır.",
+        "Sınırları izle",
+        "İleri kutuplama seçtiğinde iki sınır merkeze doğru gelir. Ters kutuplamada aynı okların uçlarına bak. Şeridin genişliği nasıl değişiyor?",
       ],
       [
-        "Ters kutbu karşılaştır",
-        "Ters kutuplamada boşalma bölgesi genişler. Şema elektriksel davranışın uzamsal kökenini gösterir.",
+        "Taşıyıcıları karşılaştır",
+        "Soldaki halkalar delikleri, sağdaki noktalar elektronları temsil ediyor. Ortadaki bölgede hareketli taşıyıcı sayısı her iki yandakinden çok daha azdır.",
       ],
     ],
     (p, t) => {
@@ -159,6 +159,10 @@
         const N = 792 - X;
         if (N > 409 + w) p.dot(N, Y, 4, sky);
       }
+      p.text(173, 68, "p   ·   Delikler", 22, red);
+      p.text(618, 68, "n   ·   Elektronlar", 22, sky);
+      p.arrow(400, 96, 400 - w, 96, sun);
+      p.arrow(400, 96, 400 + w, 96, sun);
       p.line(400 - w, 97, 400 - w, 251, sun, 2);
       p.line(400 + w, 97, 400 + w, 251, sun, 2);
       p.text(389, 285, "Boşalma bölgesi", 19, sun);
@@ -291,20 +295,20 @@
   );
   add(
     "kuyruk-kurami-ve-benzetim",
-    "Bir geliş hizmeti beklerken",
-    "Tek gişeli bir durakta altı yolcunun geliş, hizmete giriş ve çıkış zamanlarını izle.",
+    "Beşinci yolcunun sırası ne zaman gelir?",
+    "Sarı halkalı beşinci yolcuyu izle. Alttaki zaman çizgisinde sarı bölüm beklemeyi, turkuaz bölüm gişedeki işlemi gösteriyor. Her birim bir dakika.",
     [
       [
         "İlk yolcuyu izle",
-        "Geliş ve hizmet süreleri bu olay örneğinde önceden belirlenmiştir. Boş gişeye gelen kişi doğrudan hizmete alınır.",
+        "İlk yolcu geldiğinde gişe boş. İşlemi üç dakika sürüyor. Bu sırada gelenlerin kaç numaralı yolcuyu beklediğine dikkat et.",
       ],
       [
-        "Sırayı oluştur",
-        "Gişe doluyken gelenler geliş sırasıyla arkada bekler. Bekleme sayacı yalnız hizmet başlamadan önceki zamanı ölçer.",
+        "Sarı bölümü ölç",
+        "Beşinci yolcu 5,5’inci dakikada geliyor. Dördüncü yolcunun işlemi tamamlanana dek sarı çizgi uzuyor. Gişeye geçtiği anda bekleme sona eriyor.",
       ],
       [
         "Son iki varışı karşılaştır",
-        "Bir geliş anında boş gişe bulabilir. Gelişler arasındaki aralık ile hizmet süresi, bu örnekteki bekleme farklarını belirler.",
+        "Beşinci yolcu ancak 10. dakikada gişeye geçiyor. Altıncı yolcu 13. dakikada geldiğinde ise gişe boş. İkisinin bekleme süresini belirleyen, geliş anlarında önlerinde kalan iş miktarı.",
       ],
     ],
     (p, t) => {
@@ -338,10 +342,25 @@
           y = 155 + Math.floor(i / 3) * 44;
           c = sky;
         }
+        if (i === 4) p.ellipse(x, y, 20, 20, null, sun, 3);
         p.dot(x, y, 15, c);
         p.text(x, y, i + 1, 16, deep);
       });
-      p.text(400, 326, "Zaman  " + fmt(sim) + "       Bekleyen  " + queue, 22);
+      const fifth = records[4],
+        wait = Math.max(0, Math.min(sim, fifth.start) - fifth.a),
+        service = Math.max(0, Math.min(sim, fifth.end) - fifth.start),
+        xAt = (minute) => 85 + 42 * minute;
+      p.text(80, 70, "Zaman  " + fmt(sim) + " dk", 24, white, "left");
+      p.text(80, 108, "Sırada  " + queue, 22, faint, "left");
+      p.line(85, 273, 715, 273, dim, 9);
+      for (let i = 0; i <= 15; i++) {
+        p.line(xAt(i), 282, xAt(i), 289, faint);
+        if (i % 5 === 0) p.text(xAt(i), 309, i, 20, faint);
+      }
+      if (wait) p.line(xAt(fifth.a), 273, xAt(fifth.a + wait), 273, sun, 12);
+      if (service) p.line(xAt(fifth.start), 273, xAt(fifth.start + service), 273, sea, 12);
+      p.dot(xAt(sim), 273, 8, white);
+      p.text(400, 358, "5. yolcu   ·   " + (sim < fifth.a ? "Henüz gelmedi" : "Bekleme  " + fmt(wait) + " dk"), 25, sun);
     },
     {
       label: "Gişedeki işlem süresi",

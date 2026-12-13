@@ -1,13 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tarama-cizgileri-ve-ton"] = {
   "slug": "tarama-cizgileri-ve-ton",
+  "predict": "Çizgi aralığı yarıya indiğinde çizgiler arasında ne kadar kâğıt görünecek?",
+  "transfer": {
+    "prompt": "Bir gravürün bütününü iki kat büyütüyorsun. Çizgilerin kalınlığı da aralıkları da iki katına çıkıyor. Mürekkebin kapladığı alanın kâğıda oranı değişir mi?",
+    "answer": "Bir tarama çizgisinin eniyle komşu çizgiye olan merkez uzaklığı aynı oranda büyür. İkisinin oranı sabit kaldığından mürekkep yine aynı payı kaplar. Yakından bakınca tek tek çizgileri seçmek ise kolaylaşabilir."
+  },
   "title": "Tarama çizgileriyle ton kurmak",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
   "tagline": "Bir çizer gölge eklemek istiyor. Aynı kalemle aynı kalınlıkta izler çizerken bir alanın uzaktan daha koyu görünmesini nasıl sağlarsın?",
   "hook": "Aynı kalemle aynı kalınlıkta izler çizerken bir alanın uzaktan daha koyu görünmesini nasıl sağlarsın?",
-  "bigIdea": "Her 12 birimlik yatay aralığın yalnızca 2 birimi mürekkepli olduğundan zemin geniş yer kaplar. İkinci örnekte aynı genişlikteki bölgede yaklaşık iki kat çizgi var.",
+  "bigIdea": "Bir yüzeyin ne kadarını mürekkebin kapladığını çizgilerin kalınlığı ve aralarındaki uzaklık birlikte belirler. Eşit kalınlıktaki çizgiler sıklaştıkça daha az kâğıt görünür ve taranan bölge uzaktan daha koyu algılanır.",
   "story": [
     "Bir çizer gölge eklemek istiyor. Kalemin ucu ve mürekkep rengi sabit, çizgilerin boyu ile yönü de iki denemede aynı. Çizer yalnızca bir çizgiden ötekine ne kadar boşluk bırakacağına karar verebiliyor. Örneklere biraz uzaktan bakıp sonra çizgileri say.",
     "“Dikey çizgiler 2 birim kalınlığında, merkezleri 12 birim aralıklı.” “Dikey çizgiler yine 2 birim kalınlığında, merkezleri 6 birim aralıklı.” Tek çizginin rengi aynı kalırken birim genişliğe düşen koyu alan artar. Bütün bölge daha koyu bir ton verebilir. Ekranın çözünürlüğü ve bakış uzaklığı çok ince çizgilerin ne kadar ayrı seçildiğini değiştirir. Bu deneme gerçek kâğıttaki mürekkep yayılmasını ve yüzey dokusunu modellemez."

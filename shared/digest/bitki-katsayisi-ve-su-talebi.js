@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
   "minutes": 25,
   "tagline": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.",
   "hook": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık.",
+  "predict": "Sık bitki örtüsünde günlük su gereksinimi seyrek örtüdekini kaç milimetre aşar?",
+  "transfer": {
+    "prompt": "Bir bahçe için günlük referans buharlaşma-terleme 5 mm, bitki katsayısı 0,6. Bahçe 20 m² ise o gün toprak ve bitkilerden toplam kaç litre su kaybı beklersin?",
+    "answer": "Model 5 × 0,6 = 3 mm günlük kayıp verir. Bir metrekarede bir milimetre su bir litre tuttuğu için toplam 60 litre eder. Yağış ve topraktaki suyu bilmeden sulama miktarını bundan çıkaramazsın."
+  },
   "bigIdea": "Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar. Sonuç alan başına günlük su kalınlığıdır.",
   "story": [
     "İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık. İlk büyüme evresi için örnek bitki katsayısı 0,5, sık örtü için 1,1 kullanılıyor. Meteorolojik referans değeri değiştirerek günlük talebi oku. Referans talep düşükken hangi parselde kayıp daha fazladır?",

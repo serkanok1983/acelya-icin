@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pedal-sesi-ve-armoni"] = {
+  "predict": "Üstte re ve fa başladığında altta hangi tuş yanacak?",
+  "transfer": {
+    "prompt": "Bir koroda üst sesler akor değiştirirken baslar aynı re sesini sürdürüyor. Bir yerde re ile üst sesler arasında gerilim duyup sonra rahatlıyorsun. Baslar perdeyi değiştirmediyse kulağın neyi izliyor?",
+    "answer": "Üst sesler değiştikçe sabit re ile kurdukları aralıklar da değişir. Bir akorun içinde uyumlu duyulan re, sonraki akorda yabancı kalabilir. Gerilimin çözülmesi için pedal sesinin hareket etmesi gerekmez."
+  },
   "slug": "pedal-sesi-ve-armoni",
   "title": "Pedal sesi altında değişen uyum",
   "field": "Sanat ve Müzik",

@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["dogrusal-isik-karisimi"] = {
   "minutes": 25,
   "tagline": "Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?",
   "hook": "Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?",
+  "predict": "Beyazın payı aynıyken hangi pencerede daha açık bir gri göreceksin?",
+  "transfer": {
+    "prompt": "Bir çizimde siyah zemin üzerindeki beyaz çizgi bir pikselin dörtte birini kaplıyor. Kenarı yumuşatırken o piksele 255’in dörtte biri olan 64 kodunu vermek neden çizgiyi fazla inceltebilir?",
+    "answer": "Pikselin yaydığı ışık beyazın dörtte biri olmalı. sRGB’de 64 kodu beyazın ancak yaklaşık yüzde 5’i kadar ışık verir. Dörtte bir yoğunluğu önce doğrusal ölçekte hesaplayıp sonra kodlarsan yaklaşık 137 bulursun."
+  },
   "bigIdea": "Doğrusal ışıkta beyazın yarısı ışık yoğunluğunun yarısıdır. sRGB aktarım eğrisi doğrusal olmadığı için bu yoğunluğun kodu, siyahla beyazın sayısal kod ortalamasından daha büyüktür.",
   "story": [
     "Bir tasarımcı geçiş şeridinin ortasını hesaplıyor. Bir yöntemde uçların sayısal sRGB kodlarını karıştırıyor. Diğerinde uçları önce ışık yoğunluğuna dönüştürüyor, karışımı yapıp yeniden ekrana uygun kodla gösteriyor.",

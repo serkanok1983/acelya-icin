@@ -173,7 +173,7 @@
     book,
     "koch-kar-tanesi",
     "Tek kenardan büyüyen kar tanesi",
-    "Ortadaki üçte biri dışarı katla. Her küçük kenar aynı dönüşümü geçirdiğinde yeni sınırın uzunluğunu eski sınırın üzerinde okuyabilirsin.",
+    "Her kenarın ortadaki üçte birlik parçasını çıkar. Açılan yere dışa doğru bir eşkenar üçgenin iki kenarını yerleştir. Her küçük kenar aynı dönüşümü geçirdiğinde yeni sınırın uzunluğunu eski sınırın üzerinde okuyabilirsin.",
     [
       [
         "Kenar seç",
@@ -254,7 +254,7 @@
     book,
     "hilbert-egrisi",
     "Bir yol dört odadan nasıl çıkar?",
-    "Dört renk mahallenin her birinde aynı küçük yolu izle. Komşu mahallelerin kapıları birleşecek şekilde bazı kopyalar döner.",
+    "Dört mahalleyi dört renkle göster. Her birinde aynı küçük yolu izle. Komşu mahallelerin kapıları birleşecek şekilde bazı kopyalar döner.",
     [
       [
         "Dört odayı gör",
@@ -580,7 +580,7 @@
     book,
     "sierpinski-fraktali-peano-egrisi-altin-oran",
     "Bir üçgenin dörtte biri nereye gider?",
-    "Orta noktaları birleştirip orta üçgeni aç. İşlemi bütün dolu üçgenlerde tekrarlayarak kaç parça kaldığını gör.",
+    "Kenarların orta noktalarını birleştir. Ortada kalan ters üçgeni çıkar. İşlemi bütün dolu üçgenlerde tekrarlayarak kaç parça kaldığını gör.",
     [
       ["Ortayı aç", "Büyük eşkenar üçgenin kenar orta noktaları, alanı eşit dört küçük üçgen oluşturur."],
       [

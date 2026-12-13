@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["atislar"] = {
     "Boşlukta top bir parabol çizer ve en uzağa 45° ile gider. Havada yol bozulur, menzil kısalır, en iyi açı düşer. Tartaglia'nın güllelerinden Ay'daki golf vuruşuna atışın matematiği.",
   hook:
     "Ders kitabına göre saniyede 25 metreyle, 45° açıyla vurulan bir futbol topu 63.7 metre gider. Havayı hesaba katan bu sayfada ise top 42.8 metrede yere iner; üstelik en uzağa 45° ile değil, 42° ile gider. Galileo'nun 1638'de kanıtladığı 45° kuralı yanlış mı, yoksa yalnızca havasız bir dünyanın kuralı mı?",
+  predict: "Top tepeye yaklaşırken ardışık iki izin yatay ve düşey aralıkları nasıl değişir?",
+  transfer: {
+    prompt: "Düz bir masanın kenarından iki cam bilye aynı anda ayrılıyor. Biri diğerinden iki kat hızlı yatay hareket ediyor. Hava direncini ihmal edersen zeminde nasıl bir iz görürsün?",
+    answer: "İki bilye de düşey harekete sıfır hızla başlar ve aynı yükseklikten aynı sürede düşer. Bu sürede hızlı bilye yatayda iki kat yol alır. Zemindeki izlerin masa kenarının izdüşümüne uzaklıkları da bu oranda olur."
+  },
   bigIdea:
     "Boşlukta eğik atış iki bağımsız hareketin, yatayda sabit hızın ve düşeyde serbest düşmenin birleşimidir ve bir <strong>parabol</strong> çizer; hızın karesiyle büyüyen hava direnci bu iki hareketi birbirine kenetler, menzili kısaltır ve en iyi açıyı 45°'nin altına çeker.",
   story: [

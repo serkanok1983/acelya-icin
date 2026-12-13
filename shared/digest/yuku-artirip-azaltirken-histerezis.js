@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yuku-artirip-azaltirken-histerezis"] = {
+  predict: "Yük 50 birimken artış ve azalış okumaları arasında ne kadar fark olacak?",
+  transfer: {
+    prompt: "Bir ölçümde yükü artırırken gösterge 18 mm, aynı yüke geri dönerken 22 mm okudun. Tabloya yalnızca 20 mm yazarsan hangi bilgiyi kaybedersin?",
+    answer: "Ortalama, iki okuma arasındaki 4 mm farkı gizler. Her iki yönde de 20 mm okuyan bir düzenek aynı ortalamayı verirdi. Yükü hangi yönde değiştirdiğini her okumayla birlikte kaydetmek bu iki durumu ayırır.",
+  },
   "slug": "yuku-artirip-azaltirken-histerezis",
   "title": "Yükü Artırıp Azaltırken Histerezis",
   "field": "Fizik",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["otonom-araclar-ve-iha"] = {
+  "predict": "Araç yerdeki işareti geçince turkuaz aralığın genişliği nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir müze robotu konumunu hem tekerlek dönüşlerinden hem de duvardaki işaretlerden kestiriyor. Loş bir salonda işaretler bulanıklaşınca bu iki bilgiye nasıl ağırlık verirsin?",
+    "answer": "Görüntüden gelen konumun belirsizliği artınca tekerleklerden elde ettiğin tahmine daha çok ağırlık verirsin. Ancak tekerlekler kayarsa bu tahminin de güvenilirliği azalır. Her adımda iki kaynaktan gelen belirsizlikleri yeniden karşılaştırmak gerekir."
+  },
   slug: "otonom-araclar-ve-iha",
   title: "Otonom Araçlar ve İHA: Ölçen, Kestiren, Düzelten Makineler",
   field: "Mühendislik",

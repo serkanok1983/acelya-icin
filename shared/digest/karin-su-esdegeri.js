@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karin-su-esdegeri"] = {
   "slug": "karin-su-esdegeri",
+  "predict": "Karlar eridiğinde sağdaki su tabakası soldakinin kaç katı olur?",
+  "transfer": {
+    "prompt": "Gece boyunca kar örtüsü 30 santimetreden 20 santimetreye iniyor. Hiç kar eklenmediğini ve örtüden su ya da kar kaybolmadığını biliyorsun. Eridiğinde elde edeceğin su da azalır mı?",
+    "answer": "Aynı alan üzerindeki karın toplam kütlesi korunur. Kar sıkışınca ortalama yoğunluğu bir buçuk katına çıkar. Daha ince örtünün su eşdeğeri yine aynıdır."
+  },
   "title": "Kar Örtüsünün Su Eşdeğeri",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

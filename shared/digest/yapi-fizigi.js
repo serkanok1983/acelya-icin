@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yapi-fizigi"] = {
+  "predict": "Duvardan geçen ses enerjisinin yüzdesi yarığın alan yüzdesine göre nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir okuma lambası, sayfadan 30 cm uzaktayken 600 lüks aydınlık sağlıyor. Sayfayı ışınlara dik tutup uzaklığı 60 cm’ye çıkarırsan aydınlık düzeyi nasıl değişir?",
+    "answer": "Lambayı noktasal kaynak kabul ettiğinde aynı ışık akısı uzaklığın iki katına çıkmasıyla dört kat geniş alana yayılır. Başka ışık ve yansıma yoksa sayfadaki aydınlık 600’ün dörtte birine, yani 150 lükse iner."
+  },
   "slug": "yapi-fizigi",
   "title": "Bir Binada Isı, Işık, Ses",
   "field": "Mühendislik",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
+  "predict": "Mina’nın kartındaki unvan öneri fişinin kutuya ulaşmasını nasıl etkileyecek?",
+  "transfer": {
+    "prompt": "Bir kulüpte her ay yalnızca en çok oy alan üye sahneye çıkıyor. Başkalarının beğenisini gözeten bir üyeyi anlamak için Fromm ve Horney hangi farklı soruları düşündürür?",
+    "answer": "Fromm’dan hareketle kulübün rekabet düzeninin üyelerde hangi ortak alışkanlıkları beslediğini sorabilirsin. Horney’nin yaklaşımıyla bu kişinin dışlanma kaygısı yaşadığında onay arayıp aramadığını incelersin. Aynı davranış iki soru için de başlangıç olabilir."
+  },
   "slug": "lacan-fromm-ve-horney",
   "title": "Lacan, Fromm ve Horney",
   "field": "Zihin ve Davranış",

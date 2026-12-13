@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["programlamaya-giris"] = {
     "Değişken, koşul, döngü, fonksiyon ve liste: Türkçe anahtar sözcüklü küçük bir dilde gerçek programlar yaz, çalıştır, satır satır izle ve gizli testlerle sına.",
   hook:
     "Matematik öğretmeni tahtaya <code>x = x + 1</code> yazsa sınıf itiraz eder: hiçbir sayı kendisinin bir fazlasına eşit değildir. Oysa bu satır, dünyadaki programların belki de en sık yazılan satırıdır. Bu sayfada ilk programını yazarken o satırın neden çelişki değil bir eylem olduğunu, değişkenler tablosunda x'in 5'ten 6'ya geçtiği anı izleyerek göreceksin.",
+  predict: "Listenin son öğesi işlendiğinde toplam hangi değerden hangi değere geçer?",
+  transfer: {
+    prompt: "Bir oyunda kırmızı takımın 7, mavinin 3 puanı var. Puanları değiştirmek için önce kırmızıya mavinin puanını, sonra maviye kırmızının puanını atıyorsun. Skor ne olur?",
+    answer: "İlk atama kırmızının puanını 3 yapar. İkinci adımda kırmızının artık 3 olan değerini okuduğun için iki takım da 3 puanda kalır. Yer değiştirmek için ilk adımda kırmızının eski puanını ayrı bir değişkende saklayabilirsin."
+  },
   bigIdea:
     "Bir program, bilgisayarın hiç yorum katmadan sırayla yaptığı küçük adımların listesidir; programlamayı öğrenmek, her adımdan sonra değişkenlerin ne olduğunu kafanda izleyebilmektir.",
   story: [

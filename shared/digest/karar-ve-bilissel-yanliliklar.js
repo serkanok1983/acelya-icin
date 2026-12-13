@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karar-ve-bilissel-yanliliklar"] = {
   slug: "karar-ve-bilissel-yanliliklar",
+  predict: "Üç binlik ödülü gösteren çarkta kazanç getirmeyen bir dilim kalacak mı?",
+  transfer: {
+    prompt: "İki atölyeden biri “Her beş katılımcıdan dördü bitiriyor”, diğeri “Her beş katılımcıdan biri yarıda bırakıyor” diyor. Hangisini seçmeye daha yakınsın?",
+    answer: "Bitirmekle yarıda bırakmak tek olası iki sonuçsa oranlar eşittir. İlk ifade başarıya, ikincisi kayba dikkat çeker. Karar vermeden önce iki bilgiyi de aynı biçimde yazmayı dene."
+  },
   title: "Karar ve Bilişsel Yanlılıklar: İnsanlar Gerçekte Nasıl Seçer?",
   field: "Zihin ve Davranış",
   level: "Lise–Lisans",

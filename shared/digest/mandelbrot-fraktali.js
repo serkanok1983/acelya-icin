@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
+  "predict": "İlk beş adımda işaret başlangıca dönecek mi, kaçış sınırını mı aşacak?",
+  "transfer": {
+    "prompt": "Bir arkadaşın “İlk iki adımda sıfıra dönmediyse sonunda kaçar” diyor. Sıfırdan başlayıp her adımda sayının karesine −2 eklediğinde bu iddiaya ne olur?",
+    "answer": "İlk adımda −2, ikinci adımda 2 elde edersin. Bundan sonra 2’nin karesinden 2 çıkarmak hep 2 verir. Yörünge sıfıra dönmeden de sınırlı kalabildiği için bu örnek iddiayı çürütür."
+  },
   slug: "mandelbrot-fraktali",
   title: "Mandelbrot: Bir Piksel Ne Kadarını Söyler?",
   field: "Matematik",

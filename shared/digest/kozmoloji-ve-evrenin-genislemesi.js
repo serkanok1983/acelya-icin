@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
+  "predict": "Izgara genişlediğinde iki dalga tepesi arasındaki uzaklık yüzde kaç artar?",
+  "transfer": {
+    "prompt": "Uzak bir gökadanın tayfında laboratuvarda 400 nm’de görülen bir çizgi 600 nm’de ölçülüyor. Aynı gökadanın 500 nm’lik çizgisini, kayma yalnız kozmolojikse nerede ararsın?",
+    "answer": "İlk çizginin dalga boyu 600/400 oranında, yani 1,5 katına çıkmış. Aynı genişleme ikinci çizginin dalga boyunu 750 nm’ye taşır. Böylece iki çizginin arası da 100 nm’den 150 nm’ye çıkar."
+  },
   slug: "kozmoloji-ve-evrenin-genislemesi",
   title: "Kozmoloji: Kırmızıya Kayma ve Kozmik Arka Plan",
   field: "Yer ve Uzay",

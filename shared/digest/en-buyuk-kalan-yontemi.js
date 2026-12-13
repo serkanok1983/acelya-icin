@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["en-buyuk-kalan-yontemi"] = {
   "slug": "en-buyuk-kalan-yontemi",
+  "predict": "Tam kotalar dağıtıldıktan sonra hangi gruplara birer ek koltuk düşecek?",
+  "transfer": {
+    "prompt": "Bir sergide yedi pano, beş, üç ve iki kişilik ekiplere üye sayılarıyla orantılı biçimde paylaştırılacak. En büyük kalan yönteminde son panoyu en kalabalık ekip mi alır?",
+    "answer": "İlk ekibin payı 3,5 pano, ikincininki 2,1 ve üçüncününki 1,4 panodur. Tam kısımları dağıtınca altı pano kullanırsın. Son panoyu ilk ekip, 0,5’lik kalanı diğer ikisinden büyük olduğu için alır."
+  },
   "title": "Tam Sayılı Temsilde En Büyük Kalan",
   "field": "Mühendislik",
   "level": "Lise–Lisans",

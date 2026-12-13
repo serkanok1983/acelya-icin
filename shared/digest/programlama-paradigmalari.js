@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["programlama-paradigmalari"] = {
     "Aynı işi üç küçük yorumlayıcıda adım adım çalıştır; atamaları, fonksiyon uygulamalarını, yığın derinliğini ve birleştirmeleri say. Sonuç hep aynı çıkar; sayılar ise her düşünme biçiminin bedelini gösterir.",
   hook:
     "Altı sayılık bir liste: 3, 8, 5, 2, 7, 4. Çift olanların karelerini topla. Bir program bunu 17 atama ve 13 karşılaştırmayla yapar; bir başkası tek bir değişkene dokunmadan, 15 fonksiyon uygulamasıyla. İkisi de 84 bulur. Üçüncü bir tarzda ise 'nasıl' hiç yazılmaz: yalnızca olgular ve kurallar verilir, cevabı motor arar. Sonuç aynıysa fark tam olarak nerededir?",
+  predict: "Çağrılar çözülürken ilk hangi toplam çıkar, döngüde ilk hangi toplamı görürsün?",
+  transfer: {
+    prompt: "Bir müzik uygulamasında çalma listesini ters çeviriyorsun. Aynı listeyi açık tutan arkadaşın kendi ekranında neden bazen eski sırayı, bazen yeni sırayı görür?",
+    answer: "İkiniz de aynı listeye bakıyorsanız ve program bu listeyi yerinde değiştiriyorsa yeni sıra ikinize de yansır. Program ters sırayla yeni bir liste üretip yalnız senin ekranına bağlarsa arkadaşın ilk listeyi görmeye devam eder."
+  },
   bigIdea:
     "Paradigma bir dil değil, bir <strong>düşünme biçimidir</strong>: programı 'adım adım değişen bir durum' olarak mı, 'birbirine bağlanan fonksiyonlar' olarak mı, 'mesajlaşan nesneler' olarak mı, yoksa 'sağlanması gereken bir tarif' olarak mı görüyorsun? Hepsi aynı şeyleri hesaplayabilir; farklı olan, işin nerede ve hangi sırayla yapıldığıdır.",
   story: [

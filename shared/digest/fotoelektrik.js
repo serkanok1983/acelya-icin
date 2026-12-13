@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fotoelektrik"] = {
   slug: "fotoelektrik",
+  predict: "Işık paketleri art arda yüzeye ulaştığında elektronun konumunda ne değişir?",
+  transfer: {
+    prompt: "Aynı metalden elektron koparabilen iki tek renkli ışık düşün. Biri mavi, öteki mor. Mor ışığın şiddeti daha düşükse en hızlı elektronları yine de o mu çıkarabilir?",
+    answer: "Tek fotonlu modelde mor ışığın frekansı daha yüksek olduğundan her fotonu daha fazla enerji taşır. Aynı metal için kopma işi sabittir. En yüksek elektron enerjisi bu yüzden mor ışıkta daha büyüktür."
+  },
   title: "Fotoelektrik Olay: Akım ve Durdurma Gerilimi",
   field: "Fizik",
   level: "Lise–Lisans",

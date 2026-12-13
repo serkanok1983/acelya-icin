@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
     "Akademik metin, izi sürülebilir bir yanıttır. Paragrafları sırala, kaynakları tart, açımlamanı kaynakla sözcük sözcük karşılaştır, aynı kaydı APA, Chicago ve İSNAD biçiminde yaz.",
   hook:
     "Ömer Seyfettin'in “Diyet” öyküsünden 35 sözcüklük bir paragraf al, beş sözcüğünü eş anlamlısıyla değiştir, sonuna da kaynağı ekle. Kendi cümlen oldu mu? Sayfa saymaya başlayınca cevap çıkar: üç sözcüklük dizilerin %58'i hâlâ kaynaktakiyle aynı, en uzun ortak dizi 11 sözcük. Sözcükleri değiştirmek, cümleyi değiştirmek değildir.",
+  predict: "Tırnak içinde kalan sözler ustanın yalnız çalıştığını da söylemene yetecek mi?",
+  transfer: {
+    prompt: "Bir yazıda “Yeni park açılınca mahalle canlandı” diyorsun. Elindeki tek kayıt, açılış günü parka giren 420 kişi. Hangi iddiayı savunabilirsin?",
+    answer: "Sayaç o günkü giriş sayısını destekler. Mahalledeki bir değişimden söz etmek için açılıştan önceki ve sonraki benzer günlerde yaya trafiğini karşılaştırman gerekir. Üstelik bir kişi parka birkaç kez girmiş olabilir."
+  },
   bigIdea:
     "Akademik yazının üç sözü vardır: ne savunduğunu söylersin (<strong>tez</strong>), neden inandığını gösterirsin (<strong>gerekçe ve kanıt</strong>), okurun denetleyebilmesi için her ödünç bilginin ve her ödünç cümlenin izini bırakırsın (<strong>atıf</strong> ve <strong>tırnak</strong>); biçim kuralları bu sözlerin araçlarıdır.",
   story: [

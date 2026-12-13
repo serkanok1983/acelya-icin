@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["grup-teorisi"] = {
   slug: "grup-teorisi",
+  predict: "İşlem sırasını tersine çevirirsen ilk köşe yine aynı yere mi gelecek?",
+  transfer: {
+    prompt: "Bir kareyi yalnızca merkezinin çevresinde çeyrek turlarla döndürebiliyorsun. Saat yönünde 90° döndürmeyi geri almak için ters yönde bir hareket şart mı?",
+    answer: "Aynı yönde üç çeyrek tur daha atarsan toplam dönüş 360° olur. Karenin bütün köşeleri başladıkları yere döner. Karenin dönüşler grubunda bir işlemin tersi, o işlemi birkaç kez yineleyerek de elde edilebilir."
+  },
   title: "Grup Teorisi: Simetrinin Dil Bilgisi",
   field: "Matematik",
   level: "Lisans",

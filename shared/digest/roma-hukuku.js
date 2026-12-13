@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["roma-hukuku"] = {
     "Bir ipotek, bir kira sözleşmesi, bir miras davası: üçünün de iskeleti Roma'da kuruldu. Kanun kitabı değil, bin yıl boyunca dava dava biriken bir düşünme yönteminin hikâyesi.",
   hook:
     "MÖ 450 civarında Roma Forumu'na asılan On İki Levha'ya göre bir tarlayı iki yıl kesintisiz elinde tutan, onun sahibi olurdu. Justinianus 531'de bu kısa süreyi 'insanlık dışı' bulup arazi için on yıla çıkardı; Türk Medeni Kanunu'nun 712. maddesi bugün de on yıl sayıyor. Levhaların tek parçası bile kalmadı; kural 2.500 yıl nasıl yaşadı?",
+  predict: "Ödeme tamamlanınca atın da alıcıya geçtiğini hangi hareketten anlayabileceksin?",
+  transfer: {
+    prompt: "Bir Roma hukuku alıştırmasında bir kişi komşusuna belli süreyle kullanması için bir vazo veriyor. Süre sonunda komşunun vazoyu geri verme borcu ile vazonun kime ait olduğu aynı soru mudur?",
+    answer: "Mülkiyet sorusu kişi ile eşya arasındaki hukuki ilişkiyi inceler. Geri verme borcuysa iki kişi arasında, geçici kullanıma dayanan bir yükümlülüktür. Vazoyu kimin elinde tuttuğunu bilmek bu iki soruyu tek başına çözmez."
+  },
   bigIdea:
     "Roma hukuku bir kanun kitabı değil, bin yıl boyunca <strong>somut davalar</strong> üzerinde biriken bir düşünme yöntemidir: kişi, eşya ve dava diye ayır; katı kuralı kaldırmadan sonucunu hakkaniyetle düzelt; her uyuşmazlığı 'şu anlaşılırsa mahkûm et, anlaşılmazsa beraat ettir' biçiminde tek bir koşul cümlesine indir.",
   story: [

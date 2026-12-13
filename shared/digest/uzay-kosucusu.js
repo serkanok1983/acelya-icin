@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["uzay-kosucusu"] = {
+  "predict": "Koşucu tepeye ulaşıncaya kadar noktaların yatay ve düşey aralıkları nasıl değişir?",
+  "transfer": {
+    "prompt": "Bir animasyonda sıçrayış 30 kare sürüyor. Zemin ilk denemede kare başına 4 piksel, ikinci denemede 6 piksel kayıyor. Düşey hareket aynıysa tepe noktası ve havada aşılan mesafe nasıl değişir?",
+    "answer": "Düşey konumlar aynı sırayla hesaplandığı için sıçrayışın yüksekliği değişmez. İlk denemede zemin 30 × 4 = 120 piksel kayar. İkinci denemede aynı sürede 180 piksel geçtiği için yatayda 60 piksel daha ileri inersin."
+  },
   slug: "uzay-kosucusu",
   title: "Uzay Koşucusu: Tek Tuşla Yerçekimi",
   field: "Oyun",

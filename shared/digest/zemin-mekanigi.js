@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["zemin-mekanigi"] = {
+  predict: "Suyun çıkışa en uzak olduğu yer neresi, oradan ne kadar yol alır?",
+  transfer: {
+    prompt: "İki kil örneğinde de toplam gerilme 90 kPa. Gözenek suyu basıncı ilkinde 35 kPa, ikincisinde 15 kPa. Hangi örnekte taneler birbirine daha fazla yük aktarır?",
+    answer: "Toplam gerilmeden su basıncını çıkarınca ilk örnekte 55 kPa, ikincide 75 kPa kalır. İkinci örneğin tane iskeleti 20 kPa daha fazla gerilme taşır. Yalnızca dış yükü ölçseydik bu farkı göremezdik.",
+  },
   "slug": "zemin-mekanigi",
   "title": "Suyun ve Tanelerin Taşıdığı Yük",
   "field": "Mühendislik",

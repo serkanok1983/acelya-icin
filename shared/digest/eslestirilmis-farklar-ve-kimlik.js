@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["eslestirilmis-farklar-ve-kimlik"] = {
   "slug": "eslestirilmis-farklar-ve-kimlik",
+  "predict": "Eşleşmeler tamamlandığında dört kişinin ölçüm farkları birbirine eşit olacak mı?",
+  "transfer": {
+    "prompt": "İki sporcu ilk yarışta 12 ve 16 saniye, ikinci yarışta 11 ve 15 saniye koşmuş. Sonuçlar her seferinde hızlıdan yavaşa sıralanmış. İkisi de gelişti mi?",
+    "answer": "İlk yarışın hızlı sporcusu ikincide 15 saniyede koşmuş olabilir. Bu durumda biri üç saniye yavaşlarken diğeri beş saniye hızlanmıştır. Ortalama sürenin bir saniye kısalması, bireysel gelişimi göstermek için yetmez."
+  },
   "title": "Eşleştirilmiş Farklarda Kayıt Kimliği",
   "field": "Matematik",
   "level": "Lisans",

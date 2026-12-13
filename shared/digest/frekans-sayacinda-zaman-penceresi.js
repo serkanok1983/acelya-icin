@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["frekans-sayacinda-zaman-penceresi"] = {
   "slug": "frekans-sayacinda-zaman-penceresi",
+  "predict": "Pencereye bir darbe daha girerse ölçülen frekans kaç hertz artacak?",
+  "transfer": {
+    "prompt": "Bir turda bir kez işaret veren çarkı dört saniye boyunca sayıyorsun. Gösterge 39 yerine 40 işaret yakalasa hesaplanan devir hızı dakikada kaç tur değişir?",
+    "answer": "Bir işaretlik fark dört saniyede çeyrek tur/saniyeye karşılık gelir. Dakikaya çevirmek için 60 ile çarptığında 15 tur/dakika bulursun. Pencereyi iki katına çıkarırsan aynı sayım farkının etkisi yarıya iner."
+  },
   "title": "Frekans Sayacında Zaman Penceresi",
   "field": "Fizik",
   "level": "Lise–Lisans",

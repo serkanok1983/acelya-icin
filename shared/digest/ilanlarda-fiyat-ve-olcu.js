@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ilanlarda-fiyat-ve-olcu"] = {
   "slug": "ilanlarda-fiyat-ve-olcu",
+  "predict": "İkinci ilandaki bezin metresi kaç kuruşa gelir, hangi teklif daha hesaplı olur?",
+  "transfer": {
+    "prompt": "Bir gazetede altı defter 42 kuruşa, başka bir ilanda dokuz defter 54 kuruşa sunuluyor. İkinci satıcının daha çok defter sattığı sonucuna varabilir misin?",
+    "answer": "İlk ilanda defter başına 7, ikincisinde 6 kuruş isteniyor. Teklifleri böyle karşılaştırabilirsin. Hangi satıcının daha çok defter sattığını öğrenmek için satış kayıtlarına da bakman gerekir."
+  },
   "title": "Eski İlanda Fiyatın Birimi",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",

@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["nukleer-fizik"] = {
+  "predict": "İki çekirdeğin kütle sayıları arasında kaç birimlik fark beklersin?",
+  "transfer": {
+    "prompt": "Bir çekirdeğin bağlanma enerjisi 60 MeV ve içinde 10 nükleon var. Diğerinde 20 nükleon ve 100 MeV bağlanma enerjisi var. Hangi çekirdekte nükleon başına daha fazla enerji düşer?",
+    "answer": "İlk çekirdekte nükleon başına 6 MeV, ikincide 5 MeV düşer. İkinci çekirdeğin toplam bağlanma enerjisi daha yüksek olsa da daha çok nükleon içerir. Ortalama bağlanmayı karşılaştırmak için her toplamı kendi nükleon sayısına bölersin."
+  },
   slug: "nukleer-fizik",
   title: "Bağlanma Enerjisi: Çekirdeğin Eksik Kütlesi",
   field: "Fizik",

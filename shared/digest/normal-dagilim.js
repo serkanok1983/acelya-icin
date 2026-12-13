@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["normal-dagilim"] = {
+  "predict": "Turkuaz noktaları sınırlayan çizgiler milimetre ve standart puan ölçeklerinde hangi değerlere gelir?",
+  "transfer": {
+    "prompt": "Bir saatin tek ölçümündeki rastgele hatanın standart sapması 6 milisaniye. Bağımsız ölçümlerin ortalamasını alıyorsun. Standart hatayı 2 milisaniyeden 1 milisaniyeye indirmek için ölçüm sayısı nasıl değişmeli?",
+    "answer": "Dokuz ölçümde standart hata 6/√9 = 2 milisaniyedir. Bir milisaniyeye inmek için karekökün 6, ölçüm sayısının 36 olması gerekir. Hata payını yarıya indirmek burada dört kat ölçüm gerektirir."
+  },
   slug: "normal-dagilim",
   title: "Normal Dağılım: Toplanan Rastlantıların Çan Eğrisi",
   field: "Matematik",

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["aruz-ve-hece-olcusu"] = {
     "Türk şiiri yüzyıllarca iki ayrı saatle ölçüldü: biri hecelerin ağırlığını tartar, öteki yalnızca sayar. Bir mısrayı kendin tart, kalıba yerleştir, ödünlerin nereye düştüğünü gör.",
   hook:
     "Fuzûlî'nin “Beni candan usandırdı” mısraını yüksek sesle oku. Kulağın bir şey sezmez; ama aruzun gözüyle bakınca “beni”nin ikinci hecesi kalıpta uzun bir yere düşer ve uzatılarak okunmak zorundadır. Yüzyıllarca süren bir şiir geleneği, Türkçenin kendi sesine uymayan bir ölçüyle nasıl bu kadar güzel yazılabildi?",
+  predict: "“Ni” ve “can” hecelerini temsil eden taşlar aynı büyüklükte mi olacak?",
+  transfer: {
+    prompt: "“Kara gece” yerine “karlı gece” yazınca hece sayısı ve ilk hecenin ağırlığı nasıl değişir?",
+    answer: "“Ka-ra ge-ce” ve “kar-lı ge-ce” dörder hecedir. İlk sözdeki açık “ka” hecesinin yerini ünsüzle kapanan “kar” alır. Hece sayısı korunurken aruz kalıbında ilk konumun ağırlığı değişir."
+  },
   bigIdea:
     "<strong>Aruz</strong> hecelerin hafif ya da ağır oluşunu belli bir kalıba dizer, <strong>hece ölçüsü</strong> ise yalnız hecelerin sayısını ve durakların yerini gözetir; aradaki uyumsuzluğu Türk şairleri imâle, med, vasl ve (nadiren) zihaf gibi ödünlerle kapattı.",
   story: [

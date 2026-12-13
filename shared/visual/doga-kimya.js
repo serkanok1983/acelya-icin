@@ -200,61 +200,47 @@
   );
   add(
     "denklem-denklestirme",
-    "Atomların yerini değiştir",
-    "Hidrojen ve oksijen atomlarının izini sür. Ürün oluşurken hangi sayımın aynı kaldığını gör.",
+    "Bir oksijen çiftinin peşinde",
+    "O₂ molekülündeki iki oksijeni izle. Her birinin yanına kaç hidrojen yerleşiyor?",
     [
-      ["Girenleri say", "İki H₂ ve bir O₂ molekülü, toplam dört H ve iki O atomu getirir."],
+      ["Çiftleri ayır", "Beyaz çiftlerin her biri bir H₂, mercan renkli çift ise bir O₂ molekülü. Önce bütün H ve O harflerini ayrı ayrı say."],
       [
-        "Aynı atomu takip et",
-        "Beyaz hidrojen ve mercan oksijen noktalarının her biri yeni bir komşuya doğru ilerler. Hareket, atom sayımını anlatan bir yer değiştirme şemasıdır.",
+        "Yeni bağları izle",
+        "İki oksijen birbirinden uzaklaşıyor. Bir hidrojen çifti üstteki, diğeri alttaki oksijene doğru ilerliyor. Bu çizim atomları saymak için hazırlanmış bir şema. Tepkimenin gerçek basamaklarını göstermiyor.",
       ],
       [
-        "Katsayıları oku",
-        "Son durumda iki H₂O vardır. Alt indisler molekülün kimliğini, baştaki katsayılar ise molekül sayısını gösterir.",
+        "İki kez say",
+        "İki su molekülünün her birinde iki H ile bir O var. En baştaki dört hidrojen ve iki oksijeni yeniden buldun. Denklemin sağında bu iki molekülü 2 H₂O diye yazabilirsin.",
       ],
     ],
     (p, t) => {
-      const before = [
-          [131, 147],
-          [172, 147],
-          [131, 239],
-          [172, 239],
-          [278, 176],
-          [278, 215],
-        ],
-        after = [
-          [493, 169],
-          [547, 169],
-          [605, 237],
-          [659, 237],
-          [520, 190],
-          [632, 258],
-        ],
-        k = smooth(t);
-      const pts = before.map((q, i) => q.map((v, j) => mix(v, after[i][j], k)));
-      const bonds =
-        k < 0.5
-          ? [
-              [0, 1],
-              [2, 3],
-              [4, 5],
-            ]
-          : [
-              [0, 4],
-              [1, 4],
-              [2, 5],
-              [3, 5],
-            ];
-      for (const [a, b] of bonds) p.line(...pts[a], ...pts[b], dim, 7);
-      pts.forEach((q, i) => bead(p, ...q, i < 4 ? 14 : 21, i < 4 ? white : red, i < 4 ? "H" : "O"));
-      if (p.choice) {
-        const x = mix(244, 481, k);
-        p.line(x, 269, x + 35, 269, dim, 7);
-        bead(p, x, 269, 14, white, "H");
-        bead(p, x + 35, 269, 14, white, "H");
+      const k = smooth(phase(t, 0.14, 0.86)),
+        spread = smooth(phase(t, 0.02, 0.46)),
+        settle = smooth(phase(t, 0.42, 0.92));
+      p.text(400, 23, p.choice ? "3 H₂ + O₂" : "2 H₂ + O₂", 29, white);
+      const cx = mix(347, 566, k),
+        gap = mix(27, 67, spread);
+      if (t < 0.23) p.line(cx, 193 - gap, cx, 193 + gap, faint, 7);
+      for (const sign of [-1, 1]) {
+        const cy = 193 + sign * gap,
+          hy = 193 + sign * (87 + 31 * Math.sin(Math.PI * k) + 12 * k),
+          hx = mix(146, 566, k),
+          dx = mix(25, 42, settle);
+        if (t < 0.27) p.line(hx - dx, hy, hx + dx, hy, faint, 7);
+        if (t > 0.72) {
+          for (const side of [-1, 1]) p.line(hx + side * dx, hy, cx, cy, sea, 6);
+        }
+        bead(p, cx, cy, 24, red, "O");
+        for (const side of [-1, 1]) bead(p, hx + side * dx, hy, 19, white, "H");
       }
-      p.text(410, 65, p.choice ? "3 H₂ + O₂ → 2 H₂O + H₂" : "2 H₂ + O₂ → 2 H₂O", 29, sun);
-      p.text(400, 339, p.choice ? "H × 6     O × 2" : "H × 4     O × 2", 21);
+      if (p.choice) {
+        p.line(121, 193, 171, 193, faint, 7);
+        bead(p, 121, 193, 19, white, "H");
+        bead(p, 171, 193, 19, white, "H");
+        if (t > 0.72) p.ellipse(146, 193, 62, 34, null, sun, 3);
+      }
+      p.text(400, 370, t < 0.87 ? (p.choice ? "6 H ve 2 O" : "4 H ve 2 O") :
+        (p.choice ? "2 H₂O   ·   Artan H₂" : "2 H₂O"), 26, sun);
     },
     {
       label: "Başlangıçtaki hidrojen",
@@ -276,19 +262,19 @@
   add(
     "elektrokimya",
     "Pil devresinin iki ayrı yolu",
-    "Dış teldeki yükü ve sıvıdaki yük dengesini aynı anda takip et.",
+    "Telin üstündeki sarı noktalar elektronları, köprüdeki eksi ve artı işaretleri iyonları gösteriyor. Anahtarın konumu hangi hareketleri etkiler?",
     [
       [
         "İki yarı hücreyi kur",
-        "Çinko ve bakır elektrotları ayrı çözeltilerde durur. Tuz köprüsü kaplar arasında iyon geçişi sağlar.",
+        "Solda çinko, sağda bakır levha var. Sarı tel levhaları, ters U biçimindeki tuz köprüsü iki çözeltiyi birleştiriyor.",
       ],
       [
         "Elektronu izle",
-        "Çinko yükseltgenirken elektronlar dış devrede bakır tarafına gider. Bakır iyonlarının indirgenmesi gelen elektronları tüketir.",
+        "Tel boyunca sağa giden sarı noktaları izle. Çinko atomlarının verdiği elektronları sağdaki bakır iyonları alır. Bakır levhaya yeni atomlar katılır.",
       ],
       [
         "İç yolu tamamla",
-        "Anyonlar çinko tarafına, katyonlar bakır tarafına ilerler. Karşılıklı iyon akışı yük birikmesini sınırlar.",
+        "Çinko iyonları solda çoğalırken köprüden bu kaba eksi yüklü iyonlar gelir. Sağda bakır iyonları azaldıkça artı yüklü iyonlar o yöne ilerler. Böylece çözeltilerde yük birikmesi sınırlanır.",
       ],
     ],
     (p, t) => {
@@ -341,10 +327,16 @@
         for (const i of seq(5)) {
           p.dot(158 + 485 * ((t + i / 5) % 1), 66, 6, sun);
         }
-      if (!p.choice) p.arrow(394, 140, 321, 140, red);
-      if (!p.choice) p.arrow(405, 140, 478, 140, sea);
-      p.text(345, 110, "−", 24, red);
-      p.text(465, 110, "+", 24, sea);
+      for (const dir of [-1, 1]) {
+        const color = dir < 0 ? red : sea,
+          progress = p.choice ? 0 : phase(t, 0.2, 0.96),
+          X = mix(dir < 0 ? 364 : 427, dir < 0 ? 259 : 532, phase(progress, 0, 0.55)),
+          Y = mix(140, 223, phase(progress, 0.55, 1));
+        p.dot(X, Y, 19, deep, color, 3);
+        p.text(X, Y, dir < 0 ? "−" : "+", 26, color);
+        if (!p.choice) p.arrow(396 + dir * 27, 100, 396 + dir * 106, 100, color, 3);
+      }
+      p.text(400, 21, p.choice ? "Açık anahtar" : "Elektron akışı →", 22, sun);
       p.labelPair(190, 335, "Çinko", p.choice ? "açık devre" : "yükseltgenme", sky);
       p.labelPair(609, 335, "Bakır", p.choice ? "açık devre" : "indirgenme", red);
     },
@@ -358,7 +350,7 @@
       captions: [
         null,
         [
-          "Telin tepesindeki anahtar açıktır. Elektrotların arasında bir iletken boşluğu görürsün.",
+          "Anahtarın iki ucu birbirine değmiyor. Tuz köprüsü iki çözeltiyi hâlâ birbirine bağlıyor.",
           "Tuz köprüsü yerinde dursa bile dış devrede elektron geçişi sürdürülemez.",
           "Açık anahtar elektronların geçişini keser. Kararlı devre akımı ve buna eşlik eden net iyon akışı durur.",
         ],
@@ -821,41 +813,63 @@
   );
   add(
     "periyodik-tablo",
-    "Aynı sırada bir elektron daha",
-    "Seçtiğin periyottaki üç komşu elementi yan yana kur. Değişen katmanı gözle ayırt et.",
+    "Aynı sütunda ne tekrarlanır?",
+    "Üç nötr atomun dış katmanlarını soldan sağa say. Sonra her birini tablonun diğer dönemindeki komşusuyla karşılaştır.",
     [
-      ["İçteki sayıyı tut", "Sodyum, magnezyum ve alüminyumda ilk iki katmanda toplam on elektron bulunur."],
       [
-        "Dış katmanı aç",
-        "Animasyon dış katmanı belirginleştirir. Üç elementte sırasıyla bir, iki ve üç değerlik elektronu vardır.",
+        "Katmanları ayır",
+        "Sodyum, magnezyum ve alüminyumun ilk iki katmanında toplam onar mavi nokta var. Her halka bir enerji katmanını temsil ediyor. Elektronları saymak için kullandığımız bu halkalar gerçek yörüngeleri göstermez.",
       ],
       [
-        "Tabloya geri dön",
-        "Periyot boyunca proton sayısı da birer artar. Halkalar, elektron sayımı için çizilmiş enerji katmanlarıdır.",
+        "Dışarıdaki sarı noktaları say",
+        "Sodyumda bir, magnezyumda iki, alüminyumda üç sarı nokta görüyorsun. Her adımda çekirdekteki proton sayısı da bir artıyor.",
+      ],
+      [
+        "Aynı sütunu oku",
+        "Alüminyumun üstünde bor var. İkisinin de dış katmanında üçer elektron bulunuyor. Oksitlerinin formüllerini karşılaştırdığında aynı oranı görürsün. B₂O₃ ve Al₂O₃ formüllerinde üç oksijene iki atom eşlik eder.",
       ],
     ],
     (p, t) => {
-      [1, 2, 3].forEach((n, j) => {
-        const x = 145 + 255 * j,
-          y = 182;
-        (p.choice ? [2, n] : [2, 8, n]).forEach((cnt, l) => {
-          const outer = l === (p.choice ? 1 : 2);
-          const r = outer ? (p.choice ? 49 : 77) + 10 * t : [26, 48][l];
-          p.ellipse(x, y, r, r, null, dim);
-          seq(cnt).forEach((i) => {
-            const a = (tau * i) / cnt + t * 0.75 + l * 0.4;
-            p.dot(x + r * Math.cos(a), y + r * Math.sin(a), outer ? 7 : 4, outer ? sun : sky);
-          });
+      const period = p.choice ? 2 : 3,
+        row = period - 2,
+        compare = smooth(phase(t, 0.62, 1)),
+        symbols = [["Li", "Be", "B"], ["Na", "Mg", "Al"]];
+      for (const j of seq(3)) {
+        const x = 150 + 250 * j,
+          y = 138,
+          n = j + 1,
+          focus = smooth(phase(t, 0.22 * j, 0.22 * j + 0.26)),
+          outerR = period === 2 ? 66 : 86,
+          counts = period === 2 ? [2, n] : [2, 8, n];
+        p.text(x, 23, [1, 2, 13][j] + ". grup", 22, faint);
+        counts.forEach((count, k) => {
+          const outer = k === row + 1,
+            radius = outer ? outerR : [31, 55][k];
+          p.ellipse(x, y, radius, radius, null, outer && focus > 0.5 ? sun : dim, 2);
+          for (const i of seq(count)) {
+            const a = tau * (i / count - 0.25) + (outer ? 0 : k * 0.38);
+            const X = x + radius * Math.cos(a), Y = y + radius * Math.sin(a);
+            if (outer) p.glow(X, Y, 9 + 5 * focus, sun);
+            else p.dot(X, Y, 5, sky);
+          }
         });
-        p.dot(x, y, 12, red);
-        p.labelPair(
-          x,
-          318,
-          (p.choice ? ["Li", "Be", "B"] : ["Na", "Mg", "Al"])[j],
-          (p.choice ? "2 · " : "2 · 8 · ") + n,
-          sun,
-        );
-      });
+        p.dot(x, y, 21, deep, red);
+        p.text(x, y, symbols[row][j], 21, white);
+        p.text(x, 254, counts.join(" · "), 23, focus > 0.5 ? sun : faint);
+        p.line(x, 273, x, 282, dim, 2);
+        for (const k of [0, 1]) {
+          const Y = 304 + 48 * k,
+            own = k === row,
+            show = own ? focus : compare;
+          p.box(x - 83, Y - 21, 166, 42, own ? water : deep, own ? sky : dim, 9);
+          p.text(x - 53, Y, symbols[k][j], 24, own ? white : faint);
+          for (const i of seq(n)) {
+            const X = x + 20 + (i - (n - 1) / 2) * 28;
+            p.dot(X, Y, 8, deep, dim);
+            if (show) p.dot(X, Y, 8 * show, sun);
+          }
+        }
+      }
     },
     {
       label: "İzlenen dönem",
@@ -867,8 +881,8 @@
       captions: [
         null,
         [
-          "Lityum, berilyum ve bor modellerinde ikişer elektron katmanı bulunur.",
-          "En dış katmandaki sarı işaretlerin sayısı komşu elementlerde birer artar.",
+          "Lityum, berilyum ve borun ilk katmanında ikişer mavi nokta var. Halkalar elektronları katmanlara göre saymaya yarar. Gerçek yörüngeleri göstermez.",
+          "Dış katmanda lityumun bir, berilyumun iki, borun üç elektronu var. Nötr atomların proton sayıları da sırasıyla üç, dört ve beş.",
           "Lityum, berilyum ve borun ikinci katmanındaki elektron sayısı yine birden üçe çıkar. Aynı gruptaki ana grup elementlerinin değerlik düzeni benzer.",
         ],
       ],

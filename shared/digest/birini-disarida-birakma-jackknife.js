@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
   "minutes": 25,
   "tagline": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
   "hook": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+  "predict": "Hangi kaydı dışarıda bıraktığında kalan üçünün ortalaması en düşük olacak?",
+  "transfer": {
+    "prompt": "Üç sahnenin süreleri 2, 2 ve 8 dakika. Her seferinde birini çıkarıp kalanların ortalamasına bakarsan hangi sahnenin etkisi en belirgin olur?",
+    "answer": "Üç sahnenin ortalaması dört dakikadır. Kısa sahnelerden birini çıkarınca ortalama beşe yükselir, uzun sahneyi çıkarınca ikiye düşer. Sekiz dakikalık kaydın etkisinin büyük olması, o kaydın hatalı olduğunu göstermez."
+  },
   "bigIdea": "Her kayıt sırayla çıkarıldığında tahminin nasıl oynadığı, kayıt etkisini ve jackknife standart hatasını görünür kılar.",
   "story": [
     "Terazide 4, 6, 8 gram ve değiştirilebilir bir son tartım kaydedildi. Dört alt örneğin her birinde farklı bir tartımı dışarıda bırakıyorsun. Bu değerler birbirinden bağımsız dört yeni deney olamaz çünkü her iki alt örneğin iki kaydı ortaktır.",

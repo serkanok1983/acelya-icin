@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kristal-yapilar"] = {
+  "predict": "Sarı atomun ne kadarı tek bir hücrenin payına düşer?",
+  "transfer": {
+    "prompt": "Bir kristal modelinde küpün sekiz köşesinde ve altı yüzünün merkezinde birer bilye var. Yan yana çok sayıda küp dizersen birim hücre başına kaç bilye düşer?",
+    "answer": "Köşedeki her bilyeyi sekiz hücre paylaşır. Sekiz köşenin hücreye katkısı bir bilyedir. Her yüzü iki hücre paylaştığından altı yüz üç bilye daha getirir ve toplam dört olur."
+  },
   slug: "kristal-yapilar",
   title: "Kristal Yapılar: Küre İstiflerinden X Işını Desenlerine",
   field: "Kimya",

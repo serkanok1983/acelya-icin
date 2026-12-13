@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["entropi-ve-istatistiksel-fizik"] = {
   slug: "entropi-ve-istatistiksel-fizik",
+  predict: "Sağdaki sayımda hangi bölüşüm ya da bölüşümler en çok işareti toplar?",
+  transfer: {
+    prompt: "Altı farklı boncuğun her birini iki kutudan birine rastgele bırakıyorsun. Kutularda üçer boncuk bulunmasıyla hepsinin sol kutuda toplanması arasında nasıl bir olasılık farkı var?",
+    answer: "Üç boncuğu sol kutu için 20 ayrı biçimde seçebilirsin. Altısının solda kaldığı tek bir dağılım vardır. Her boncuk bağımsız ve eşit olasılıkla kutu seçiyorsa dengeli dağılım 20 kat daha olasıdır."
+  },
   title: "Entropi: Sayarak Anlaşılan Yasa",
   field: "Fizik",
   level: "Lisans",

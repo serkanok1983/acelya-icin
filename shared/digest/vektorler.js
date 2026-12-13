@@ -1,5 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["vektorler"] = {
+  "predict": "Sal karşı kıyıya ilk hedefinin hangi tarafından ulaşacak?",
+  "transfer": {
+    "prompt": "Bir bavulu yere paralel 5 metre sürüklüyorsun. Sapı yukarı doğru eğik tutarken kuvvetin ileri bileşeni 12, yukarı bileşeni 9 newton. Bavula bu kuvvetle ne kadar iş yaparsın?",
+    "answer": "Yer değiştirme yalnız yatay olduğundan yukarı yönlü bileşenin skaler çarpıma katkısı sıfırdır. İleri bileşeni yol boyunca sabit tutarsan yaptığın iş 12 × 5 = 60 joule olur."
+  },
   slug: "vektorler",
   title: "Vektörler: Yönü Olan Sayıların Aritmetiği",
   field: "Matematik",

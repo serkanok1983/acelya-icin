@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
   "slug": "kapali-guzergahta-kapanmazlik",
+  "predict": "Yürüyüş bittiğinde başlangıçla son nokta arasında kaç metre kalacak?",
+  "transfer": {
+    "prompt": "Haritada dolaşıp aynı noktaya dönen iki ekipten birinin hesabı 3 metre doğuda ve 4 metre kuzeyde, ötekininki 5 metre batıda bitiyor. Hangisinin kapanmazlığı daha büyük?",
+    "answer": "İlk ekibin iki bileşeni dik üçgenin kenarlarıdır. Pisagor bağıntısıyla bileşkenin uzunluğunu 5 metre bulursun. İki ekipte kapanmazlığın büyüklüğü aynı olsa da yönleri farklıdır."
+  },
   "title": "Kapalı Güzergâhta Kapanmazlık",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",

@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karmasik-sayilar"] = {
   slug: "karmasik-sayilar",
+  predict: "İlk çarpımdan sonra okun ucu düzlemin hangi bölgesinde olacak?",
+  transfer: {
+    prompt: "Ekranda bir oku her adımda i ile çarpıyorsun. Okun uzunluğu değişmeden başlangıç yönüne dönebilmesi için en az kaç adım gerekir?",
+    answer: "Karmaşık düzlemde i’nin uzunluğu bir, açısı 90 derecedir. Her çarpma oku saat yönünün tersine çeyrek tur döndürür. Dört adım sonra tam bir tur tamamlanır ve i’nin dördüncü kuvveti bir olur."
+  },
   title: "Karmaşık Sayılar: Çarpmak Döndürmektir",
   field: "Matematik",
   level: "Lise–Lisans",

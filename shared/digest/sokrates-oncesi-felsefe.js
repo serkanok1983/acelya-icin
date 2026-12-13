@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
   "slug": "sokrates-oncesi-felsefe",
+  "predict": "Seçtiğin alanda odunun başlangıçtaki sınırları dışında hangi izleri görebileceksin?",
+  "transfer": {
+    "prompt": "Bir mozaikteki renkli taşları hiç taş eklemeden bir balık resminden bir kuş resmine dönüştürdün. Bu değişim atomcuların hangi açıklamasına benzer?",
+    "answer": "Eski biçim kaybolur, yeni bir biçim ortaya çıkar. Bunu açıklamak için taşların yok olduğunu ya da yenilerinin doğduğunu varsayman gerekmez. Atomcular da nesnelerdeki değişimi kalıcı parçaların dizilişiyle ve konumuyla açıklar."
+  },
   "title": "Sokrates Öncesi Felsefe",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",

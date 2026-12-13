@@ -1,6 +1,11 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
   "slug": "icrada-vurgu-ve-aksan",
+  "predict": "En geniş halka hangi vuruşta açılacak ve sonraki basışın zamanı değişecek mi?",
+  "transfer": {
+    "prompt": "Altı eşit aralıklı alkışta önce birinci ve dördüncü, sonra birinci, üçüncü ve beşinci alkışı güçlendir. Aynı tempoda nasıl iki ayrı ritim duyabilirsin?",
+    "answer": "İlkinde vurgular üçer alkış arayla gelir ve iki grup duyabilirsin. İkincisinde vurgular ikişer alkış arayla gelir. Bu kez kulağın aynı altı sesi üç gruba ayırabilir."
+  },
   "title": "Aynı ezgide iki farklı vurgu",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",

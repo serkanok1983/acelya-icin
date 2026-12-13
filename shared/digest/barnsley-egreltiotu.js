@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["barnsley-egreltiotu"] = {
   minutes: 35,
   tagline: "Dört matrisle bir eğreltiotu çiz. Alan küçülmesini uzaklık küçülmesinden, ideal şekli ziyaret yoğunluğundan ayır; sonlu örneğin ortalamasını denklemle sınayarak ilerle.",
   hook: "Bir noktayı her seferinde dört kuraldan biriyle taşıyorsun. Seçimler rastgele, ortaya çıkan şekil tanıdık: bir eğreltiotu. Kuralları sabit tutup seçilme olasılıklarını değiştirirsen yaprağın şekli mi, görünürlüğü mü değişir?",
+  predict: "Yüz adımda ortalama kaç noktanın yan kopyalara düşmesini beklersin?",
+  transfer: {
+    prompt: "İki eğreltiotu çiziminde dönüşüm kuralları aynı. Birinde alt yaprağı üreten kural çok seyrek seçiliyor. Birkaç yüz noktada görünmeyen yaprağın biçimden silindiğini söyleyebilir misin?",
+    answer: "Kuralın seçilme olasılığı hâlâ pozitifse ideal biçimin o bölgesi korunur. Seyrek ziyaret edilen yerlerde noktaların birikmesi daha uzun sürer. Daha çok nokta çizdirip yaprağın belirginleşip belirginleşmediğine bakabilirsin."
+  },
   bigIdea: "Dönüşümler ideal çekicinin geometrisini kurar; seçim olasılıkları bu küme üzerindeki ziyaret dağılımını, sonlu örnek ise ekranda görebildiğimiz ayrıntıları belirler.",
   story: [
     "Bir yaprağın her küçük kıvrımını tek tek çizmek yerine, görüntünün bazı parçalarının nasıl küçültülüp taşındığını tarif ettiğini düşün. Michael Barnsley'nin Fractals Everywhere kitabında anlattığı eğreltiotu örneği bu fikri görünür kılar. Cleve Moler'in Numerical Computing with MATLAB kitabındaki uygulama yalnız dört afin dönüşüm kullanır. Buradaki laboratuvar aynı katsayıları kullanıyor; sap kuralını f₁ diye numaralandırıyor.",

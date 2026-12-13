@@ -7,6 +7,11 @@ window.ACELYA_DIGEST["ayni-ortalama-farkli-yayilim"] = {
   "minutes": 25,
   "tagline": "Beş otobüs yolculuğunun ortalaması hep 12 dakika. Yolcu, ortalama aynı kaldığı hâlde bir gün niçin daha erken yola çıkmak isteyebilir?",
   "hook": "Beş otobüs yolculuğunun ortalaması hep 12 dakika. Yolcu, ortalama aynı kaldığı hâlde bir gün niçin daha erken yola çıkmak isteyebilir?",
+  "predict": "En erken ve en geç gelen hat arasında kaç dakika fark olacak?",
+  "transfer": {
+    "prompt": "İki müzik grubunun üçer kaydı var. Birinin kayıtları 3, 4 ve 5 dakika, ötekininkiler 2, 4 ve 6 dakika sürüyor. Hangisinin süreleri daha öngörülebilir görünüyor?",
+    "answer": "Her grubun ortalaması dört dakika. İkinci grupta merkezden uzaklıklar iki katına çıktığından standart sapma da iki katına çıkar. Elimizdeki üçer kayda göre ilk grubun süreleri ortalamaya daha yakın."
+  },
   "bigIdea": "Ortalamayı sabit tutarak uç yolculukları merkezden uzaklaştırabilir ve standart sapmayı artırabilirsin.",
   "story": [
     "Bir durakta beş yolculuğu izliyorsun. İlk çizelgede beşi de 12 dakika sürüyor. İkinci çizelgede bazı araçlar erken, bazıları geç geliyor. İki çizelge de bütün yolculuk sürelerini veriyor. Karar verirken yalnız toplam süreyi bilen birinin ulaşamadığı bilgiyi arıyorsun.",

@@ -9,6 +9,11 @@ window.ACELYA_DIGEST["bicimsel-diller-ve-otomata-teorisi"] = {
     "Dört daire bir dizgiyi yargılar, bir yığın parantez sayar. Makineni kur; NFA'yı DFA'ya çevir, düzenli ifadeyi otomata dönüştür, ayrıştırma ağaçlarını say ve her iddiayı bütün kısa dizgilerde sına.",
   hook:
     "Dört daireli şemaya 0101 yazınca makine kabul ediyor, 01 yazınca reddediyor. Her daire makinenin bulunabileceği bir durumu gösterir. Makine bütün diziyi saklamadan, yalnız son ulaştığı duruma bakarak bu iki girdiyi nasıl ayırt ediyor?",
+  predict: "Son bit okunurken makine hangi durumda olur, hangi durumda durur?",
+  transfer: {
+    prompt: "Bir turnike, kart her okutulduğunda açık ile kapalı durum arasında geçiş yapıyor. Başta kapalıysa son durumu bilmek için bütün okutma geçmişini saklamak gerekir mi?",
+    answer: "İki durum yeterlidir. Her okutma, sayının tek mi çift mi olduğunu değiştirir ve turnike öteki duruma geçer. Son durumda açıksa tek, kapalıysa çift sayıda okuma yapılmıştır."
+  },
   bigIdea:
     "Bir dil bir <strong>dizgi kümesidir</strong>; onu tanıyan makinenin gücü, belleğinin biçimiyle belirlenir: sonlu durum → düzenli diller, yığın → bağlamdan bağımsız diller, bant → hesaplanabilen her şey. Chomsky hiyerarşisi bu belleklerin merdivenidir.",
   story: [
