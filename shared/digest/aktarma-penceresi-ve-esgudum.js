@@ -5,82 +5,86 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır.",
-  "hook": "İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Bir besleme hattı yolcusunu terminalde indiriyor.",
-  "predict": "Yolcu ikinci perona vardıktan kaç dakika sonra ilk araca binebilir?",
+  "tagline": "Aynı sıklıkta çalışan iki otobüsten birini bir dakika, ötekini yedi dakika bekleyebilirsin. İnişten kalkışa kadar geçen süreyi saat üzerinde izle.",
+  "hook": "Otobüsten iniyorsun. Karşı perondaki araç kapılarını kapatmak üzere. Arkadaşın “Merak etme, iki hat da on iki dakikada bir kalkıyor” diyor. Bu bilgi, orada kaç dakika bekleyeceğini söylemeye yeter mi?",
+  "predict": "Saat 08.03’te inip iki dakika yürürsen hangi araca yetişirsin? İnişten kalkışa kadar geçen sürenin kaç dakikasını peronda beklersin?",
   "transfer": {
     "prompt": "Vapurdan 08.04’te iniyorsun. Tramvay durağına yürümek dört dakika sürüyor. Tramvay 08.07 ve 08.17’de kalkıyor. Vapuru iki dakika erkene almak varışına kaç dakika kazandırır?",
     "answer": "İlk tarifede durağa 08.08’de varır, 08.17 seferine binersin. Yeni tarifede 08.06’da duraktasın ve 08.07 seferine yetişirsin. İki dakikalık kayma sana bir sefer aralığı, yani on dakika kazandırır."
   },
-  "bigIdea": "Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır. Tarifenin kaydırılması bir geliş saatini iyileştirirken başka bir geliş saatini kötüleştirebilir.",
+  "bigIdea": "Önce yürüyüşün bittiği saati bul. O anda ya da daha sonra kalkan ilk aracı seç. Bekleme, perona ulaştığın anla o kalkış arasındaki süredir. Aynı sıklıktaki iki tarifede bu süre farklı olabilir.",
   "story": [
-    "Bir besleme hattı yolcusunu terminalde indiriyor. Yolcunun diğer perona yürümesi iki dakika. İkinci hattın araçları on iki dakikada bir kalkıyor. İlk tarifede sıfırıncı, ikinci tarifede altıncı dakika kalkış dakikası. Başlangıçta inen yolcu hangi tarifede daha çabuk devam eder?",
-    "Aynı terminalde yürüme süresi iki ile dört dakika arasında değişiyorsa işletmeciden hangi kalkış ve varış kayıtlarını istersin? Tam kalkış anında perona ulaşan yolcunun binebildiği kabul edilir. Araç gecikmesi ve zorunlu bağlantı payı modele girmez. Grafik işaretleri yalnız belirtilen geliş dakikalarını karşılaştırır. On ikinci dakikada geliş, ilk dakikadaki beklemeyi neden tekrarlar?"
+    "İstasyonda iki duvar saati var. İlkine baktığında 08.03’ü görüyorsun. İki peron arasındaki yolu yürüyüp ikinci saate baktığında 08.05 olmuş. Şimdi bekleme süreni ölçmek için kronometreni başlatabilirsin. İlk iki dakika boyunca yürüyordun.",
+    "İkinci hattın çizelgesinde 08.00, 08.12 ve 08.24 yazıyor. İlk araç sen daha istasyona gelmeden gitti. Önünde yedi dakika var. Çizelgeyi değiştirip bütün seferleri altışar dakika ileri alalım. Dün kaçırdığın ilk araç bugün 08.06’da, senin yürüyüşü bitirmenden yalnız bir dakika sonra kalkacak.",
+    "Artık 08.06’da istasyona inen başka bir yolcuyu düşün. O perona yürürken yeni tarifenin ilk aracı yola çıktı bile. Sen altı dakika kazandın. Aynı değişiklik onun bekleyişini uzatmış olabilir mi? Sürgüde yolcuların yerini değiştirip bu soruyu sınayabilirsin."
   ],
   "core": [
     {
-      "heading": "Aktarma",
-      "body": "Bir ulaşım yolculuğunda bir araçtan diğerine geçiş. Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır. Tarifenin kaydırılması bir geliş saatini iyileştirirken başka bir geliş saatini kötüleştirebilir.",
-      "formula": "Bekleme = (kalkış fazı − geliş dakikası − 2) sayısının 12 ile bölümünden kalan en küçük negatif olmayan sayıdır."
+      "heading": "Hangi saati çıkaracaksın?",
+      "body": "08.03’te otobüsten inmek ile 08.05’te öteki perona varmak ayrı olaylar. Bekleme hesabına ikincisini yaz. Örneğin 08.12’deki araca bindiğinde istasyonda dokuz dakika geçirdin. Bunun iki dakikasını yürüdün, yedi dakikasını bekledin.",
+      "formula": "Bekleme = yetişilen ilk kalkış saati − ikinci perona varış saati"
     },
     {
-      "heading": "İki peron arasındaki zaman",
-      "body": "Yalnız iniş saatine bakmak yürüyüşü gizler. Kalkış ile perona ulaşma zamanını aynı çizelgeye koymak gerekir. Altıncı dakikada inen yolcu perona sekizinci dakikada ulaşır. İlk tarifede on ikinci dakikaya dört, kaymış tarifede on sekizinci dakikaya on dakika kalır."
+      "heading": "Tarifenin başlangıcını kaydır",
+      "body": "Sıfırdan başlayan tarifede kalkışlar 0, 12, 24. Altıncı dakikada başlayan tarifede 6, 18, 30. Aradaki süre hep on iki dakika. Bu iki düzenin aynı çevrim içinde birbirine göre nereden başladığına kalkış fazı diyebilirsin."
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Tam kalkış anında perona ulaşan yolcunun binebildiği kabul edilir. Araç gecikmesi ve zorunlu bağlantı payı modele girmez. Grafik işaretleri yalnız belirtilen geliş dakikalarını karşılaştırır. Perona varışla erişilebilir kalkış arasında kalan süre."
+      "heading": "En küçük gecikmenin büyük etkisi",
+      "body": "Modelde tam kalkış anında perona varan kişi binebiliyor. İlk tarifede 12. dakikada yetişirsen hiç beklemezsin. Bir dakika daha geç gelirsen sonraki kalkış 24. dakikada. Bu kez on bir dakika beklersin. Gerçekte kapıların kapanması için ayrılan süre de hesaba girebilir."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Aktarma Durağında İki Tarife grafiğine dön</a>. Yatay eksen ilk aracın geliş dakikası (dk), düşey eksen dk. Kesikli çizgi Altıncı dakikadan başlayan durumunu gösterir.",
+    "intro": "<a href='#karsilastirma'>Farklı iniş dakikalarını dene</a>. Sürgüde ilk araçtan ne zaman indiğini seçiyorsun. İkinci perona ulaşmak için bu sayıya her seferinde iki dakika ekle. Çizelgede 0, saat 08.00’i gösteriyor.",
     "experiments": [
       {
-        "title": "İlk otobüsten inmek",
-        "predict": "Başlangıçta inen yolcu hangi tarifede daha çabuk devam eder?",
-        "do": "“İlk aracın geliş dakikası” sürgüsünde 0 dk değerini seç. Sıfırıncı dakikadan başlayan ile Altıncı dakikadan başlayan satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "İlk aracın geliş dakikası 0 dk değerinde Sıfırıncı dakikadan başlayan için 10 dk, Altıncı dakikadan başlayan için 4 dk okunur.",
-        "explain": "Yolcu ikinci dakikada perondadır. Altıncı dakika kalkışına dört, on ikinci dakika kalkışına on dakika vardır."
+        "title": "İlk otobüs tam sekizde",
+        "predict": "İstasyona tam sekizde gelirsen 08.00 kalkışını yakalayabilir misin?",
+        "do": "İlk aracın geliş dakikasını 0 seç. Yürüyüş süreni ekle. Her iki çizelgede de yetişeceğin kalkışı işaretle.",
+        "observe": "Perona 08.02’de varırsın. 08.12 için on dakika, 08.06 için dört dakika beklersin.",
+        "explain": "İlk araçtan indiğin saatle ikinci hattın kalkış saatini eşleştirmek iki peron arasındaki süreyi gözden kaçırır.",
+        "id": "deney-ilk-otobusten-inmek"
       },
       {
-        "title": "İki peron arasındaki zaman",
-        "predict": "Altıncı dakikada inen biri neden altıncı dakika kalkışına yetişemez?",
-        "do": "“İlk aracın geliş dakikası” sürgüsünde 6 dk değerini seç. Sıfırıncı dakikadan başlayan ile Altıncı dakikadan başlayan satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "İlk aracın geliş dakikası 6 dk değerinde Sıfırıncı dakikadan başlayan için 4 dk, Altıncı dakikadan başlayan için 10 dk okunur.",
-        "explain": "Yalnız iniş saatine bakmak yürüyüşü gizler. Kalkış ile perona ulaşma zamanını aynı çizelgeye koymak gerekir."
+        "title": "Bu kez arkadaşın insin",
+        "predict": "Arkadaşın 08.06’da inerse ikinci tarifeyle yine daha kısa mı bekler?",
+        "do": "Geliş dakikasını 6 seç. 08.08’den önce kalkan bütün seferleri listenden çıkar.",
+        "observe": "İlk tarifede 08.12 aracı için dört dakika var. İkinci tarifede 08.18 aracı için on dakika kalıyor.",
+        "explain": "Başlangıç saati altı dakika kayınca bu kez arkadaşın bir önceki aracı kaçırdı. Senin kazandığın altı dakikayı o kaybetti.",
+        "id": "deney-iki-peron-arasindaki-zaman"
       },
       {
-        "title": "Çevrimin yeniden başlaması",
-        "predict": "On ikinci dakikada geliş, ilk dakikadaki beklemeyi neden tekrarlar?",
-        "do": "“İlk aracın geliş dakikası” sürgüsünde 12 dk değerini seç. Sıfırıncı dakikadan başlayan ile Altıncı dakikadan başlayan satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "İlk aracın geliş dakikası 12 dk değerinde Sıfırıncı dakikadan başlayan için 10 dk, Altıncı dakikadan başlayan için 4 dk okunur.",
-        "explain": "On iki dakika eklemek perona varış ile iki tarifenin kalkışları arasındaki faz farkını değiştirmez."
+        "title": "Beklemeden aktarma",
+        "predict": "Hangi iniş dakikasında ikinci hattın kapılarına tam kalkış anında ulaşırsın?",
+        "do": "Geliş dakikasını önce 4, sonra 10 yap. Her ayarda sıfır çıkan beklemeyi bul.",
+        "observe": "08.04’te inersen 08.06’ya, 08.10’da inersen 08.12’ye tam yetişirsin.",
+        "explain": "Bekleme sıfır olsa da iki dakika yürüdün. Biniş için fazladan zaman gerekirse bu iki bağlantıyı da kaçırabilirsin.",
+        "id": "deney-cevrimin-yeniden-baslamasi"
       }
     ]
   },
   "wow": [
     {
-      "title": "İlk otobüsten inmek",
-      "body": "Yolcu ikinci dakikada perondadır. Altıncı dakika kalkışına dört, on ikinci dakika kalkışına on dakika vardır. Sıfırıncı dakikadan başlayan için 10 dk, Altıncı dakikadan başlayan için 4 dk okunur."
+      "title": "Bir dakika geç çıkmanın bedeli",
+      "body": "İkinci perona 08.06’da varırsan hemen binebildiğin aracı 08.07’de kaçırırsın. Yeni kalkış 08.18’de. Yola çıkışın on iki dakika gecikir."
     },
     {
-      "title": "İki peron arasındaki zaman",
-      "body": "Yalnız iniş saatine bakmak yürüyüşü gizler. Kalkış ile perona ulaşma zamanını aynı çizelgeye koymak gerekir. Sıfırıncı dakikadan başlayan için 4 dk, Altıncı dakikadan başlayan için 10 dk okunur."
+      "title": "İki yolcu, eşit ortalama",
+      "body": "İlk otobüsten 0 ve 6. dakikalarda inen iki yolcuyu birlikte düşün. Bir tarifede 10 ve 4, diğerinde 4 ve 10 dakika beklerler. Ortalama yine yedi dakika."
     },
     {
-      "title": "Çevrimin yeniden başlaması",
-      "body": "On iki dakika eklemek perona varış ile iki tarifenin kalkışları arasındaki faz farkını değiştirmez. Sıfırıncı dakikadan başlayan için 10 dk, Altıncı dakikadan başlayan için 4 dk okunur."
+      "title": "Bir tur sonra aynı bekleyiş",
+      "body": "İlk otobüs on iki dakika geç gelirse yürüyüşün de aynı kadar geç biter. İkinci hattın bütün kalkışları da bu aralıkla tekrarlandığı için aynı süreyi beklersin."
     }
   ],
   "worked": {
-    "title": "İki peron arasındaki zaman",
-    "prompt": "Bir besleme hattı yolcusunu terminalde indiriyor. Yolcunun diğer perona yürümesi iki dakika. İkinci hattın araçları on iki dakikada bir kalkıyor. İlk tarifede sıfırıncı, ikinci tarifede altıncı dakika kalkış dakikası. İlk aracın geliş dakikası 6 dk için Sıfırıncı dakikadan başlayan ve Altıncı dakikadan başlayan değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Üç yolcu hangi tarifeyi seçer?",
+    "prompt": "İki yolcu ilk araçtan saat 08.00’de, üçüncü yolcu 08.06’da iniyor. Her biri iki dakika yürürse hangi tarifede üçünün toplam bekleyişi daha kısa olur?",
     "steps": [
-      "İlk aracın geliş dakikası 6 dk için iki durumu aynı birimle yaz. Bekleme = (kalkış fazı − geliş dakikası − 2) sayısının 12 ile bölümünden kalan en küçük negatif olmayan sayıdır.",
-      "Altıncı dakikada inen yolcu perona sekizinci dakikada ulaşır. İlk tarifede on ikinci dakikaya dört, kaymış tarifede on sekizinci dakikaya on dakika kalır.",
-      "Çizelgenin 6 dk satırında hesabı denetle. Sıfırıncı dakikadan başlayan için 4 dk, Altıncı dakikadan başlayan için 10 dk okunur."
+      "İlk tarifede ilk iki yolcu onar dakika, üçüncü yolcu dört dakika bekler. Toplam 10 + 10 + 4 = 24 kişi-dakika.",
+      "İkinci tarifede ilk ikisi dörder dakika, üçüncüsü on dakika bekler. Toplam 4 + 4 + 10 = 18 kişi-dakika.",
+      "Yolcu başına ortalamalar 24 / 3 = 8 ve 18 / 3 = 6 dakikadır."
     ],
-    "result": "Sıfırıncı dakikadan başlayan için 4 dk, Altıncı dakikadan başlayan için 10 dk okunur. Yalnız iniş saatine bakmak yürüyüşü gizler. Kalkış ile perona ulaşma zamanını aynı çizelgeye koymak gerekir."
+    "result": "İkinci tarife toplam bekleme süresini altı kişi-dakika azaltıyor. Üçüncü yolcu ise altı dakika daha uzun bekliyor."
   },
   "misconceptions": [
     {
@@ -117,7 +121,7 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Aynı terminalde yürüme süresi iki ile dört dakika arasında değişiyorsa işletmeciden hangi kalkış ve varış kayıtlarını istersin? Tam kalkış anında perona ulaşan yolcunun binebildiği kabul edilir. Araç gecikmesi ve zorunlu bağlantı payı modele girmez. Grafik işaretleri yalnız belirtilen geliş dakikalarını karşılaştırır."
+      "Bir gün boyunca istasyona her dakika kaç kişinin indiğini bilsen çizelgeyi nasıl seçerdin? Önce her dakika için bekleyişi hesapla. Sonra o dakikada inen kişi sayısıyla çarp. En küçük toplamı veren çizelgeyle en uzun tekil beklemeyi kısaltan çizelge aynı mı?"
     ],
     "topics": [
       "Aktarma",
@@ -127,46 +131,46 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
   },
   "quiz": [
     {
-      "question": "Bir yolcu dördüncü dakikada inerse hangi bağlantı yürüyüş sonunda hemen kalkar?",
+      "question": "08.04’te ilk araçtan indin. Hangi kalkışa tam yetişirsin?",
       "options": [
-        "Altıncı dakikadan başlayan tarife",
-        "Sıfırıncı dakikadan başlayan tarife",
-        "Her iki tarife de aynı anda"
+        "08.04",
+        "08.05",
+        "08.06"
       ],
-      "answer": 0,
-      "explanation": "Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır. Tarifenin kaydırılması bir geliş saatini iyileştirirken başka bir geliş saatini kötüleştirebilir. Yalnız iniş saatine bakmak yürüyüşü gizler. Kalkış ile perona ulaşma zamanını aynı çizelgeye koymak gerekir."
+      "answer": 2,
+      "explanation": "İki dakikalık yürüyüşün sonunda saat 08.06 olur. Model aynı anda binmene izin veriyor."
     },
     {
-      "question": "Aktarma Durağında İki Tarife örneğinde İlk aracın geliş dakikası 0 dk iken “Altıncı dakikadan başlayan” için hangi değer elde edilir?",
+      "question": "08.08’de ikinci perondasın. İlk tarifedeki araç için kaç dakika beklersin?",
       "options": [
-        "4 dk",
-        "6 dk",
-        "10 dk"
+        "Dört",
+        "Altı",
+        "On"
       ],
       "answer": 0,
-      "explanation": "Bekleme = (kalkış fazı − geliş dakikası − 2) sayısının 12 ile bölümünden kalan en küçük negatif olmayan sayıdır. Sıfırıncı dakikadan başlayan için 10 dk, Altıncı dakikadan başlayan için 4 dk okunur."
+      "explanation": "08.12’den 08.08’i çıkar. Yürüyüşünü zaten bitirmiştin."
     },
     {
-      "question": "Aktarma Durağında İki Tarife örneğinde İlk aracın geliş dakikası 12 dk iken “Sıfırıncı dakikadan başlayan” için hangi değer elde edilir?",
+      "question": "Aynı tarifede iniş saatini 12 dakika ileri alınca hangisi korunur?",
       "options": [
-        "10 dk",
-        "15 dk",
-        "25 dk"
+        "Kalkış saati",
+        "Bekleme süresi",
+        "Perona varış saati"
       ],
-      "answer": 0,
-      "explanation": "Bekleme = (kalkış fazı − geliş dakikası − 2) sayısının 12 ile bölümünden kalan en küçük negatif olmayan sayıdır. Sıfırıncı dakikadan başlayan için 10 dk, Altıncı dakikadan başlayan için 4 dk okunur."
+      "answer": 1,
+      "explanation": "Seferler 12 dakikada bir yineleniyor. İniş ve biniş saatlerin birlikte kayıyor."
     }
   ],
   "next": [
     {
       "href": "kent-planlama.html",
       "title": "Bir Şehirde Kim Nereye Ulaşır?",
-      "why": "Bir Şehirde Kim Nereye Ulaşır? dersindeki örneği bu çalışmada kullandığın aktarma kavramıyla ilişkilendir."
+      "why": "Kente erişimi değerlendirirken yolculuğun kaç dakikasını aktarmalarda geçirdiğini de hesaba kat."
     },
     {
       "href": "kuyruk-kurami-ve-benzetim.html",
       "title": "Kuyruk Hangi Hızda Büyür?",
-      "why": "Kuyruk Hangi Hızda Büyür? dersindeki örneği bu çalışmada kullandığın aktarma kavramıyla ilişkilendir."
+      "why": "Aracın kapasitesi yetmediğinde bir sonraki sefere kalan yolcuların oluşturduğu kuyruğu incele."
     }
   ],
   "sources": [
@@ -181,5 +185,17 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
       "note": "Hizmet sıklığı, erişim, güvenilirlik ve seyahat süresini yolcu açısından inceler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "0, 12, 24…": {
+      "at": 500,
+      "question": "Turkuaz çizgi henüz hangi kalkış halkasına ulaşmadı? Beklemenin ne kadarı kaldı?",
+      "description": "Saat 08.08.30. İki dakika yürüdün ve üç buçuk dakika bekledin. Araç 08.12’de kalkacak."
+    },
+    "6, 18, 30…": {
+      "at": 500,
+      "question": "Saat ilerlemeye devam ederken turkuaz çizgi neden 6. dakikada bitti?",
+      "description": "Saat 08.08.30. Araç 08.06’da kalktı. Bekleyişin 08.05 ile 08.06 arasındaki bir dakikayla sınırlı."
+    }
+  }
 };

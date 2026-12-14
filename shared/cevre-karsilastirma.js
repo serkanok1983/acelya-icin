@@ -36,6 +36,244 @@
       element("text", { x, y, fill, "text-anchor": anchor, "font-size": size }).textContent = value;
     };
     const drawings = {
+      "kok-bolgesi-su-deposu"(x, a, b) {
+        text(260, 32, "Yağış  " + x + " mm   ·   Sınır  60 mm", paper, 22);
+        for (const [cx, initial, stored] of [[134, 15, a], [386, 45, b]]) {
+          const drain = initial + x - stored;
+          rect(cx - 92, 78, 184, 123, "#543f38", 4);
+          rect(cx - 92, 201 - 2 * stored, 184, 2 * (stored - initial), "#338585");
+          rect(cx - 92, 201 - 2 * initial, 184, 2 * initial, "#28577b");
+          for (const offset of [-62, 0, 62]) {
+            const u = cx + offset;
+            path("M" + u + " 82 q-26 -5 -20 -25 q17 1 20 25 q2 -29 19 -29 q6 20 -19 29", teal);
+            path("M" + u + " 82 q-9 39 2 103 m-4 -63 l-19 24 m19 -11 l14 25 m-14 -51 l13 10", "none", paper);
+            if (drain) path("M" + u + " 203 v" + drain * 0.64 + " l-4 -5 m4 5 l4 -5", "none", blue, 3);
+          }
+          line(cx - 92, 80, cx + 92, 80, gold, 3);
+          text(cx, 254, "İlk su  " + initial + " mm", blue);
+          text(cx, 282, "Sızan  " + drain + " mm", paper);
+        }
+        return "Mavi bölüm ilk suyu, yeşil bölüm yağıştan tutulanı gösteriyor. İki parsel sırasıyla " +
+          (a - 15) + " ve " + (b - 45) + " mm su kazandı.";
+      },
+      "cati-sarnici-ve-tasma"(x, a, b) {
+        const incoming = x * 80;
+        text(260, 33, "Oluktan gelen su  " + fmt(incoming) + " L", paper, 23);
+        for (const [cx, old, fresh] of [[115, 0, a], [366, 1200, b]]) {
+          const excess = incoming - fresh;
+          path("M" + (cx - 73) + " 88 v127 h146 v-127", "none", muted, 4);
+          rect(cx - 70, 213 - old * 0.06, 140, old * 0.06, "#28577b");
+          rect(cx - 70, 213 - (old + fresh) * 0.06, 140, fresh * 0.06, teal);
+          path("M" + (cx - 90) + " 56 h90 v25", "none", edge, 10);
+          if (incoming) line(cx, 81, cx, 213 - (old + fresh) * 0.06, blue, 5);
+          if (excess) path("M" + (cx + 69) + " 95 q35 -15 35 14 v88", "none", blue, 5);
+          line(cx - 80, 93, cx + 80, 93, gold, 2, "6 5");
+          text(cx, 248, "Depoda  " + fmt(old + fresh) + " L", paper, 20);
+          text(cx, 279, "Taşan  " + fmt(excess) + " L", excess ? gold : muted);
+        }
+        return "Koyu mavi eski su, turkuaz yeni su. Sağdaki sarnıçta yağmurdan önce " +
+          "800 L yer vardı. " + (incoming > 800 ? "Geri kalanı taştı." : "Gelen suyun tamamı sığdı.");
+      },
+      "karin-su-esdegeri"(x, a, b) {
+        text(260, 34, "Aynı kar kalınlığı  ·  " + x + " cm", paper, 23);
+        for (const [cx, rho, melt] of [[128, 100, a], [385, 300, b]]) {
+          text(cx, 70, rho + " kg/m³", muted);
+          rect(cx - 87, 88, 72, 130, "#233e52", 4, edge);
+          rect(cx - 87, 218 - x * 3, 72, x * 3, paper);
+          for (let j = 0; j < x / 5; j++)
+            for (let k = 0; k < rho / 50; k++) circle(cx - 81 + k * 11 + (j % 2) * 3, 210 - j * 15, 3, "#85aace");
+          path("M" + (cx - 7) + " 162 h30 l-8 -7 m8 7 l-8 7", "none", gold, 3);
+          rect(cx + 32, 88, 72, 130, "#233e52", 4, edge);
+          rect(cx + 32, 218 - melt * 0.3, 72, melt * 0.3, blue);
+          text(cx, 261, fmt(melt) + " mm su", blue, 24);
+        }
+        return x ? "Aynı ölçekte çizilen kaplarda sağdaki su yüksekliği soldakinin üç katı. Yoğun kar aynı hacme üç kat kütle sığdırıyor." :
+          "Kar yokken iki kap da boş. Kalınlığı bir basamak artır.";
+      },
+      "akiferde-ozgul-verim"(x, a, b) {
+        text(260, 33, "Su tablası düşümü  " + fmt(x) + " m", paper, 22);
+        for (const [cx, rate, water] of [[133, "0,10", a], [386, "0,25", b]]) {
+          const y = 95 + x * 56;
+          rect(cx - 102, 66, 122, 156, "#775942", 4);
+          rect(cx - 102, y, 122, 222 - y, "#275b72");
+          for (let j = 0; j < 7; j++)
+            for (let k = 0; k < 5; k++) circle(cx - 89 + k * 22 + (j % 2) * 5, 79 + j * 21, 8, "#bb9f7c");
+          line(cx - 105, 95, cx + 24, 95, paper, 2, "5 5");
+          line(cx - 105, y, cx + 24, y, blue, 4);
+          rect(cx + 44, 67, 59, 155, "#183541", 4, muted);
+          rect(cx + 45, 221 - water * 0.3, 57, water * 0.3, blue);
+          for (let k = 1; k <= 5; k++) line(cx + 44, 221 - k * 30, cx + 58, 221 - k * 30, paper, 2);
+          text(cx, 254, "Verim  " + rate, muted);
+          text(cx, 283, fmt(water) + " m³", blue, 23);
+        }
+        return "Kesikli çizgi başlangıç seviyesini, mavi çizgi yeni seviyeyi gösteriyor. Her kapta bir bölme 100 m³. Çıkan hacimler arasındaki fark " + fmt(b - a) + " m³.";
+      },
+      "aktarma-penceresi-ve-esgudum"(x, a, b) {
+        const X = m => 36 + 18.5 * m;
+        text(260, 32, "Varış  " + x + " dk   ·   Peronda  " + (x + 2) + " dk", paper, 22);
+        for (const [y, start, wait, color] of [[111, 0, a, teal], [228, 6, b, gold]]) {
+          text(28, y - 32, "İlk sefer  " + start + ". dk", color, 20, "start");
+          text(492, y - 32, "Bekleme  " + wait + " dk", paper, 20, "end");
+          line(X(0), y, X(24), y, edge, 4);
+          line(X(x), y, X(x + 2), y, paper, 9);
+          line(X(x + 2), y, X(x + 2 + wait), y, color, 8);
+          for (let m = start; m <= 24; m += 12) {
+            circle(X(m), y, 10, m === x + 2 + wait ? color : ink, color);
+            text(X(m), y + 35, m, color);
+          }
+          path("M" + X(x + 2) + " " + (y - 5) + " l-8 -14 h16Z", paper);
+        }
+        return "Beyaz çizgi iki dakikalık yürüyüş. Üçgen perona varışını, dolu daire binebileceğin ilk seferi gösteriyor. " +
+          (a === 0 || b === 0 ? "Bir seferi tam kalkış anında yakaladın." : "Tarifeler arasında " + Math.abs(a - b) + " dakika fark var.");
+      },
+      "yaya-gecidinde-dolambac"(x, a, b) {
+        const cross = 72 + 3.8 * x;
+        text(260, 35, "Geçidin kapıya uzaklığı  " + x + " m", paper, 22);
+        rect(22, 95, 476, 76, "#294250");
+        line(22, 133, 498, 133, muted, 2, "17 17");
+        for (let k = 0; k < 6; k++) rect(cross - 20, 98 + k * 12, 40, 7, "#d4e4df");
+        line(72, 95, 72, 171, teal, 5, "6 5");
+        for (const y of [65, 171]) rect(57, y, 30, 30, teal, 3);
+        path("M72 171 H" + cross + " V95 H72", "none", ink, 10);
+        path("M72 171 H" + cross + " V95 H72", "none", gold, 5);
+        text(260, 241, x + " + 20 + " + x + " = " + b + " m", gold, 25);
+        text(260, 276, "Ek yürüyüş  " + (b - a) + " m", paper);
+        return "İki kapı arasındaki yolun genişliği hep 20 m. Yana açıldığın mesafeyi karşı kaldırımda geri yürüyorsun.";
+      },
+      "yuk-sure-egrisi"(x, a, b) {
+        text(260, 33, "En yoğun " + x + " saatin enerjisi", paper, 23);
+        for (const [y, value, color, fixed] of [[148, a, teal, false], [255, b, gold, true]]) {
+          for (let j = 0; j < 24; j++) {
+            const kw = fixed ? 7 : j < 6 ? 12 : j < 14 ? 6 : 2;
+            rect(32 + 19 * j, y - 7 * kw, 17, 7 * kw, j < x ? color : edge);
+          }
+          line(32, y + 2, 488, y + 2, muted);
+          text(488, y - 68, value + " kWh", color, 21, "end");
+          if (x < 24) line(32 + x * 19, y - (x < 15 ? 92 : 54), 32 + x * 19, y + 3, paper, 2, "5 3");
+        }
+        text(260, 286, "Her sütun bir saat", muted, 20);
+        return "Üstte 12, 6 ve 2 kW, altta sabit 7 kW var. Renkli alanların enerji farkı " + Math.abs(a - b) + " kWh.";
+      },
+      "panel-duzleminde-isik-acisi"(x, a, b) {
+        const angle = x * Math.PI / 180;
+        const w = 94 * Math.cos(angle), h = 94 * Math.sin(angle);
+        text(260, 32, "Normalle açı  " + x + "°", paper, 23);
+        for (let offset = -90; offset <= 90; offset += 18) {
+          const hit = Math.abs(offset) < w - 0.001;
+          line(150 + offset, 53, 150 + offset, hit ? 160 + offset * Math.tan(angle) : 260, hit ? gold : edge, 2);
+        }
+        line(150 - w, 160 - h, 150 + w, 160 + h, teal, 9);
+        line(150, 160, 150 + h, 160 - w, paper, 3, "6 4");
+        line(56, 272, 244, 272, edge, 5);
+        line(150 - w, 272, 150 + w, 272, gold, 6);
+        text(390, 92, "Doğrudan", gold);
+        text(390, 124, fmt(a) + " W/m²", paper, 22);
+        text(390, 179, "+ 100 W/m²", blue);
+        line(292, 198, 488, 198, edge);
+        text(390, 234, fmt(b) + " W/m²", paper, 22);
+        return "Kesikli çizgi yüzeye dik. Sarı izin başlangıç genişliğine oranı %" + fmt(a / 8) + ". Örnekte yayılı ışığın katkısı sabit kalıyor.";
+      },
+      "bekleme-gucu-ve-yillik-tuketim"(x, a, b) {
+        text(260, 33, "Her gün " + x + " saat beklemede", paper, 23);
+        for (const [cx, power, total, color] of [[134, 4, a, teal], [386, 0.5, b, gold]]) {
+          for (let j = 0; j < 24; j++) {
+            const r = (j + 0.5) * Math.PI / 12;
+            line(cx + 47 * Math.sin(r), 135 - 47 * Math.cos(r), cx + 76 * Math.sin(r), 135 - 76 * Math.cos(r), j < x ? color : edge, 8);
+          }
+          text(cx, 143, fmt(power) + " W", color, 22);
+          rect(cx - 93, 230, 186, 8, edge, 3);
+          rect(cx - 93, 230, 186 * total / 35.04, 8, color, 3);
+          text(cx, 274, fmt(total) + " kWh", paper, 23);
+        }
+        return "Çemberde her çizgi bir saat. Alt şeritler aynı ölçekte bir yıllık enerjiyi gösteriyor. Yıllık fark " + fmt(a - b) + " kWh.";
+      },
+      "sacak-geometrisi-ve-golge"(x, a, b) {
+        text(260, 32, "Güneş yüksekliği  " + x + "°", gold, 23);
+        for (const [cx, d, shade] of [[123, 0.5, a], [377, 1, b]]) {
+          const left = cx - 70, tip = left - 64 * d, bottom = 96 + shade * 64;
+          const end = Math.min(left, tip + 128 / Math.tan(x * Math.PI / 180));
+          rect(left, 96, 161, 128, "#ba864b", 2);
+          rect(left, 96, 161, shade * 64, "#295474");
+          for (const k of [0, 0.5, 1]) {
+            line(left + k * 161, 96, left + k * 161, 224, muted, 3);
+            line(left, 96 + k * 128, left + 161, 96 + k * 128, muted, 2);
+          }
+          line(tip, 96, end, bottom, gold, 3);
+          line(left, bottom, left + 161, bottom, paper, 3);
+          line(tip, 92, left + 165, 92, paper, 8);
+          text(cx, 68, fmt(d) + " m saçak", paper, 21);
+          text(cx, 265, fmt(shade) + " m gölge", blue, 23);
+        }
+        return "Mavi bölüm gölgede. " + (b === 2 ? "Sağda ışın pencerenin altına kadar indi. Gölge payı %100’ü aşamaz." :
+          "Aydınlık kalan yükseklikler solda " + fmt(2 - a) + " m, sağda " + fmt(2 - b) + " m.");
+      },
+      "catida-gunes-sogurmasi"(x, a, b) {
+        text(260, 33, "1 m² çatıya gelen güç  " + fmt(x) + " W", paper, 22);
+        for (const [cx, value, roof] of [[128, a, "#535673"], [388, b, "#d9d9c9"]]) {
+          const count = value / 62.5, total = x / 62.5;
+          rect(cx - 96, 153, 192, 65, "#2a3b45");
+          rect(cx - 101, 137, 202, 18, roof, 3, muted);
+          for (let j = 0; j < total; j++) {
+            const u = cx - 85 + 11 * j;
+            line(u - 18, 60, u, 137, gold, 2);
+            if (j < count) {
+              line(u, 155, u, 192, rose, 3);
+              circle(u, 192, 4, rose);
+            } else {
+              line(u, 137, u + 18, 60, teal, 2);
+              circle(u + 18, 60, 4, teal);
+            }
+          }
+          text(cx, 249, "Soğurulan  " + fmt(value) + " W", rose, 20);
+          text(cx, 279, "Yansıyan  " + fmt(x - value) + " W", teal, 20);
+        }
+        return "Her çizgi 62,5 W’ı temsil ediyor. Turkuaz uçlar yansıyan, mercan renkli uçlar çatıda kalan pay. Güç farkı " + fmt(a - b) + " W.";
+      },
+      "levha-kesiminde-fire"(x, a, b) {
+        text(260, 34, fmt(x) + " × 60 cm   ·   Bir parça 24 × 18 cm", paper, 22);
+        for (const [cx, w, h, value, color] of [[132, 24, 18, a, teal], [388, 18, 24, b, gold]]) {
+          rect(cx - x, 67, 2 * x, 120, "#784637", 0, rose);
+          for (let i = 0; i + w <= x; i += w)
+            for (let j = 0; j + h <= 60; j += h)
+              rect(cx - x + 2 * i, 67 + 2 * j, 2 * w, 2 * h, color, 0, ink);
+          text(cx, 224, value + " tam parça", color, 23);
+          text(cx, 261, fmt(x * 60 - value * 432) + " cm² fire", rose, 21);
+        }
+        return "Kahverengi şeritler, bu yerleşimden arta kalan alan. " +
+          (a === b ? "İki düzende aynı sayıda parça çıkıyor." : (a > b ? "Yatay" : "Düşey") + " düzende " + Math.abs(a - b) + " parça fazla çıkıyor.");
+      },
+      "geri-kazanimda-iki-verim"(x, a, b) {
+        text(260, 33, "Başlangıç  1.000 kg", paper, 24);
+        text(260, 69, "Toplanan  " + fmt(10 * x) + " kg", blue, 22);
+        rect(35, 86, 450, 23, edge, 3);
+        rect(35, 86, 4.5 * x, 23, blue, 3);
+        for (const [y, rate, value, color] of [[164, 90, a, teal], [248, 60, b, gold]]) {
+          text(35, y - 13, "%" + rate + " ayırma", color, 20, "start");
+          text(485, y - 13, fmt(value) + " kg", paper, 22, "end");
+          rect(35, y, 450, 23, edge, 3);
+          rect(35, y, 4.5 * x, 23, "#a15a4c", 3);
+          rect(35, y, 0.45 * value, 23, color, 3);
+        }
+        for (const y of [86, 164, 248]) line(35 + 4.5 * x, y, 35 + 4.5 * x, y + 23, paper, 2);
+        return "Gri pay toplanmayan " + fmt(1000 - x * 10) + " kg. Kırmızı pay ayırma sırasında çıkışa ulaşmayan kütle. Üst hatta " +
+          fmt(10 * x - a) + " kg, altta " + fmt(10 * x - b) + " kg.";
+      },
+      "karbon-geri-odeme-suresi"(x, a, b) {
+        text(260, 36, (x ? x + ". yıl" : "Başlangıç") + "   ·   Birikimli salım", paper, 23);
+        for (const [y, amount, rate, cost, color] of [[100, a, 100, 0, teal], [209, b, 70, 120, gold]]) {
+          text(35, y - 14, cost ? "İyileştirme" : "Mevcut düzen", color, 21, "start");
+          text(485, y - 14, fmt(amount) + " kg CO₂e", paper, 22, "end");
+          rect(35, y, 450, 39, edge, 3);
+          if (cost) {
+            rect(35, y, 0.56 * cost, 39, rose);
+            text(68, y + 27, "120", ink, 20);
+          }
+          for (let j = 0; j < x; j++) rect(35 + (cost + j * rate) * 0.56, y, 0.56 * rate - 1, 39, color);
+        }
+        text(260, 283, "Her renkli işletme dilimi bir yıl", muted, 19);
+        return "İlk pembe dilim başlangıç salımı. " + (a === b ? "Bu yıl iki toplam eşitlendi." :
+          "İyileştirilmiş binanın birikimli salımı " + Math.abs(a - b) + " kg CO₂e " + (a > b ? "daha az." : "daha fazla."));
+      },
       "kapida-binis-ve-durus"(x, a, b) {
         text(260, 34, "Bir yolcu  ·  2 saniye", paper, 24);
         for (const [title, n, y, color] of [["Ön", x, 74, teal], ["Arka", 24 - x, 162, gold]]) {
@@ -223,6 +461,12 @@
     };
   }
   const illustrate = illustration(document.body.dataset.page);
+  const circleLink = root.querySelector("[data-circle-link]");
+  if (circleLink) {
+    const angle = new URLSearchParams(location.search).get("aci");
+    const index = rows.findIndex(row => String(row.x) === angle);
+    if (index >= 0) slider.value = String(index);
+  }
 
   function draw() {
     if (!canvas.clientWidth) return;
@@ -271,6 +515,10 @@
     output.textContent = document.body.dataset.page === "meydanda-golgeli-oturma" ?
       String(row.x).padStart(2, "0") + ".00" : nf.format(row.x) + " " + root.dataset.inputUnit;
     slider.setAttribute("aria-valuetext",output.textContent);
+    if (circleLink) {
+      circleLink.href = "birim-cember.html?aci=" + row.x + "#labPanel";
+      circleLink.textContent = "Birim çemberde yatay izdüşümü gör (" + row.x + "°)";
+    }
     const quantity = n => root.dataset.unit === "%" ? "%" + nf.format(n) : nf.format(n) + " " + root.dataset.unit;
     readout.textContent = labels[1] + " " + quantity(row.values[0]) + " · " + labels[2] + " " + quantity(row.values[1]);
     illustrate?.(row);

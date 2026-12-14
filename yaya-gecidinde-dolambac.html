@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yaya Geçidinin Konumu ve Dolambaç · Açelya’nın Yeri</title>
-  <meta name="description" content="Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir? Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür.">
+  <meta name="description" content="Karşı kapı yirmi metre uzakta. Geçidi yana kaydırıp yürüdüğün yolu açarak ölç. Bir kez taşıdığın geçit neden iki kaldırımda da iz bırakıyor?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -15,17 +15,17 @@
 </head>
 <body class="app-page" data-page="yaya-gecidinde-dolambac">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Yaya Geçidinin Konumu ve Dolambaç</h1><p>Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir?</p></header>
+    <header class="lesson-intro"><h1>Yaya Geçidinin Konumu ve Dolambaç</h1><p>Hedef kapı tam karşında. Geçidi sağa kaydırdığında iki kaldırımda yürüdüğün toplam yol kaç metre uzar?</p></header>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Geçide gidip hizaya dönmek</h2>
-      <p>Bir sokağın karşılıklı iki kapısı birbirine tam bakıyor. Kaldırımlar arası geçiş 20 metre. Yerinde bir geçit ile aynı sokakta yana kaydırılmış bir geçidin sunduğu iki yasal güzergâhı karşılaştır.</p>
+      <p>İki kapı birbirinin tam karşısında. Dik geçit 20 m uzunluğunda. Geçidi sağa kaydır. Seçtiğin yolu, geçidin kapı hizasında kaldığı güzergâhla karşılaştır. Sayılar kaldırımdaki yolu ve geçidi birlikte içeriyor.</p>
       <div class="cevre-panel">
         <fieldset><legend><label for="girdi">Geçidin yana kayması (m)</label></legend>
           <output for="girdi">50 m</output>
           <input aria-label="Geçidin yana kayması" id="girdi" type="range" min="0" max="4" value="2" step="1">
         </fieldset>
         <figure>
-          <figcaption>Geçidin yana kayması (m) boyunca m cinsinden karşılaştırma</figcaption>
+          <figcaption>Geçidin yatay konumuna göre iki kapı arasındaki toplam yürüyüş (m)</figcaption>
           <p class="cevre-key"><span>Kapı hizasında geçit</span><span>Kaydırılmış geçit</span></p>
           <canvas aria-hidden="true"></canvas>
         </figure>
@@ -43,7 +43,7 @@
         </details>
       </div>
     </section>
-    <section><h2>Hesabın dayanağı</h2><p>Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür. Yana kayma mesafesi bu yüzden iki kez eklenir.</p><p>Yerindeki geçitte yol = 20 m. Kaymış geçitte yol = x + 20 + x = 20 + 2x metre.</p><p>Sokak düz, kaldırımlar paralel ve süreklidir. Sinyal beklemesi, rampa, başka bağlantı ve güvenlik koşulları bu mesafe hesabının dışındadır.</p></section>
+    <section><h2>Hesabın dayanağı</h2><p>İlk kaldırımda x metre gidişe, karşı kaldırımda x metre dönüş ekle. İki yol arasındaki farkı yalnız bu iki parça oluşturur.</p><p>Toplam yol (m) = x + 20 + x = 20 + 2x</p><p>Bu çizimde kaldırımlar düz ve birbirine paralel. Geçit iki kaldırıma da dik. Işıkta bekleme, eğim ve yürüme hızı hesaba katılmıyor.</p></section>
   </main>
 </body>
 </html>

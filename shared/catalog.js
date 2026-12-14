@@ -59,7 +59,7 @@ window.ACELYA_CATALOG = {
   },
   "akiferde-ozgul-verim": {
     "title": "Akiferde Özgül Verim",
-    "tagline": "Su tablası bir metre düştüğünde bir metrekarelik yeraltı deposundan bir metreküp su mu çıkar? Su tablası düşerken boşalan toplam zemin hacminin yalnız bir bölümü su verir.",
+    "tagline": "İki akiferde de su seviyesi bir metre indi. Aynı hacimdeki zeminden farklı miktarda suyun süzülmesini yirmi eş pay üzerinden incele.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -114,7 +114,7 @@ window.ACELYA_CATALOG = {
   },
   "aktarma-penceresi-ve-esgudum": {
     "title": "Aktarma Durağında İki Tarife",
-    "tagline": "İkinci hattı altı dakika kaydırmak hangi yolcuların aktarmasını kısaltır? Aktarma beklemesini belirleyen, yürüyüş bitiminden sonra yetişilebilen ilk kalkıştır.",
+    "tagline": "Aynı sıklıkta çalışan iki otobüsten birini bir dakika, ötekini yedi dakika bekleyebilirsin. İnişten kalkışa kadar geçen süreyi saat üzerinde izle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -494,7 +494,7 @@ window.ACELYA_CATALOG = {
   },
   "aritmetik-ve-sayilar": {
     "title": "Aritmetik ve Sayılar: Kuralların Arkasındaki Neden",
-    "tagline": "Sayı doğrusundan √2'ye, işlem önceliğinden EBOB'a, kesirden yüzdeye: her kuralı önce bir modelde görün, sonra neden doğru olduğunu anlayın, en sonunda seviyeli alıştırmalarla kendinizi sınayın.",
+    "tagline": "İki kurdeleye aynı damgayı boşluksuz bas. Kalan parça seni en büyük ortak bölene götürsün. Aynı ölçü fikrini kesirlerde ve yüzdelerde sına.",
     "field": "Matematik",
     "level": "Lise hazırlık",
     "minutes": 40,
@@ -1001,7 +1001,7 @@ window.ACELYA_CATALOG = {
   },
   "bekleme-gucu-ve-yillik-tuketim": {
     "title": "Bir Watt Beklemenin Yıllık Karşılığı",
-    "tagline": "Bekleme modundaki küçük bir güç farkı yıl sonunda ne kadar enerjiye dönüşür? Enerji, gücün süreyle birikimidir.",
+    "tagline": "İki bekleme ışığı da aynı parlaklıkta. Sayaçlardan biri ötekinden sekiz kat hızlı dönüyor. Bir turu tamamlamak için hangisi yüz gün bekler?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1372,7 +1372,7 @@ window.ACELYA_CATALOG = {
   },
   "birim-cember": {
     "title": "Birim Çember: Dönen Bir Noktanın Gölgeleri",
-    "tagline": "Yarıçapı 1 olan çemberde her açı bir noktadır; kosinüs ve sinüs onun iki gölgesi. İki dönmeyi art arda yapmak toplama formüllerini verir; sinüs de küçük dönmeleri kaydırıp toplayarak hesaplanabilir.",
+    "tagline": "Çemberin sağ ucundan iki yönde yola çık. Hangi iz yön değiştiriyor? 60°’yi güneş paneline taşı ve ışınımın hangi oranda azaldığını ölç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1590,7 +1590,7 @@ window.ACELYA_CATALOG = {
   },
   "cati-sarnici-ve-tasma": {
     "title": "Çatı Sarnıcında Taşma",
-    "tagline": "Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar.",
+    "tagline": "Oluktan 1.600 litre su geldiği hâlde sarnıca neden yalnız 800 litre girdi? Çatıdan geleni, sarnıçta kalanı ve taşanı ayrı ayrı izle.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1604,7 +1604,7 @@ window.ACELYA_CATALOG = {
   },
   "catida-gunes-sogurmasi": {
     "title": "Çatı Rengi ve Soğurulan Güneş Gücü",
-    "tagline": "Aynı güneş ışığı iki opak çatıdan hangisine daha fazla güç aktarır? Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır.",
+    "tagline": "Güneşte duran iki opak çatının üzerinden dönen ışığı say. Yansımayan payın nereye gittiğini bul ve buradan sıcaklık hakkında ne söyleyebileceğini tart.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1618,7 +1618,7 @@ window.ACELYA_CATALOG = {
   },
   "cebirin-temelleri": {
     "title": "Cebirin Temelleri: Bilinmeyene Ad Vermek",
-    "tagline": "İfade, denklem, eşitsizlik, iki bilinmeyenli sistem ve ikinci derece: her kuralı önce bir alan resminde, terazide ya da sayı doğrusunda görün, sonra neden doğru olduğunu anlayın.",
+    "tagline": "Bir terazide keseleri açmadan tart. İki kefeden birer kese kaldırınca neden denge korunur? Aynı fikri denklemlere ve bir alan bilmecesine taşı.",
     "field": "Matematik",
     "level": "Lise",
     "minutes": 40,
@@ -3622,7 +3622,7 @@ window.ACELYA_CATALOG = {
   },
   "geometrinin-temelleri": {
     "title": "Geometrinin Temelleri: Beş Kabulden Hacme",
-    "tagline": "Açılar, üçgenler, alan, benzerlik ve hacim: okul geometrisinin her formülü birkaç kabulden, kesip yeniden dizmekten ve ölçeklemekten çıkar. Sayfada her birini ölçüp nedenini görürsün.",
+    "tagline": "Bir karınca eğik kenarı izliyor, bir damla tabana dik düşüyor. Paralelkenarın alanını hangi yol belirler? Üçgeni taşı ve kareleri say.",
     "field": "Matematik",
     "level": "Lise",
     "minutes": 45,
@@ -3639,7 +3639,7 @@ window.ACELYA_CATALOG = {
   },
   "geri-kazanimda-iki-verim": {
     "title": "Geri Kazanımda Toplama ve Ayırma",
-    "tagline": "Bir ambalajın doğru kutuya girme oranı, tesisten çıkan malzeme oranına neden eşit değildir? Ardışık aşamaların toplam verimi aşama verimlerinin çarpımıdır.",
+    "tagline": "Yirmi balyanın onunu tesise taşı. Ayırma verimi %90 ise mahalledeki ambalajların neden yalnız %45’i çıkışa ulaşıyor? Bantta her balyayı izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3811,7 +3811,7 @@ window.ACELYA_CATALOG = {
   },
   "grup-teorisi": {
     "title": "Grup Teorisi: Simetrinin Dil Bilgisi",
-    "tagline": "Bir kareyi döndürmek, kartları karıştırmak ve saat aritmetiği aynı dört kurala uyar. Grup teorisi bu kuralların bilimidir; Galois'nın 20 yaşında bıraktığı fikirlerden 15 bulmacasının yarısının neden çözülemediğine uzanır.",
+    "tagline": "Kareni önce döndür, sonra aynada yansıt. Sırayı tersine çevirince aynı köşeler buluşuyor mu? Bir köşenin izinden grup işleminin yapısına ulaş.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -4914,7 +4914,7 @@ window.ACELYA_CATALOG = {
   },
   "karbon-geri-odeme-suresi": {
     "title": "Bir İyileştirmenin Karbon Geri Ödeme Süresi",
-    "tagline": "İyileştirme başta ek salıma yol açıyorsa birikimli iklim etkisi ne zaman düşer? Geri ödeme anında başlangıçtaki ek salım, işletmede o güne kadar biriken tasarrufa eşit olur.",
+    "tagline": "Evi yalıtmak ilk gün ek salıma yol açıyor. Sonraki yıllarda daha az enerji gerekiyor. İki hesabın eşitlendiği yılı bul, ardından bir yıl daha izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4928,7 +4928,7 @@ window.ACELYA_CATALOG = {
   },
   "karin-su-esdegeri": {
     "title": "Kar Örtüsünün Su Eşdeğeri",
-    "tagline": "Karda ölçülen yirmi santimetre kalınlık, eridiğinde kaç milimetre suya dönüşür? Aynı kalınlıktaki sıkı kar daha fazla kütle taşır.",
+    "tagline": "Kar cetveli iki yerde de 20 cm gösteriyor. İki örneği erit ve eşit kalınlıktaki karların nasıl üç kat farklı miktarda su verebildiğini gör.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5316,7 +5316,7 @@ window.ACELYA_CATALOG = {
   },
   "kok-bolgesi-su-deposu": {
     "title": "Kök Bölgesinin Su Deposu",
-    "tagline": "Aynı yağmur kuru ve nemli iki tarlada köklerin eriştiği suyu eşit miktarda mı artırır? Başlangıç suyu ile yağışın toplamı depo kapasitesine eriştiğinde kök bölgesinde tutulabilen miktar sınıra ulaşır.",
+    "tagline": "İki tarlaya aynı yağmur yağıyor. Köklerin kullanabileceği suyu hesapla ve hangi tarlada ne kadar suyun derine sızdığını bul.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5365,7 +5365,7 @@ window.ACELYA_CATALOG = {
   },
   "konik-kesitler": {
     "title": "Konik Kesitler: Bir Koni, Bir Düzlem, Üç Eğri",
-    "tagline": "Bir koniyi düzlemle kes: eğime göre çember, elips, parabol ya da hiperbol çıkar. Tek bir sayı, dışmerkezlik, dördünü birleştirir; gezegen yörüngelerinden çanak antenlere uzanan bir geometri.",
+    "tagline": "Gergin bir iple elips çiz. Çivileri yaklaştırınca neyin sabit kaldığını bul. Sonra kesme düzlemini eğerek elipsin hangi anda açıldığını izle.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5815,7 +5815,7 @@ window.ACELYA_CATALOG = {
   },
   "levha-kesiminde-fire": {
     "title": "Levha Yerleşiminde Kesim Firesi",
-    "tagline": "Aynı dikdörtgen parçayı doksan derece çevirmek levhadan alınan parça sayısını ne zaman değiştirir? Kenar ölçüleri tam parça sayısına aşağı yuvarlanır.",
+    "tagline": "72 × 60 cm’lik bir levhaya on parça sığacak kadar alan var. Bütün parçaları aynı yöne çevirince neden dokuzda kalıyorsun? Son sırayı döndürmeyi dene.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5886,7 +5886,7 @@ window.ACELYA_CATALOG = {
   },
   "lineer-cebir-ve-ozdegerler": {
     "title": "Lineer Cebir: Eleme, Alt Uzaylar ve Spektrum",
-    "tagline": "Bir matrise dört soru sorulur: denklem takımı çözülür mü, hangi yönler sıfıra gider, hangileri yalnız ölçeklenir, tam çözüm yoksa en iyisi ne? Kesirlerle tam cevaplar ve kayan noktanın bunlardan sapışı.",
+    "tagline": "Düzlemi önce yatayda, sonra iki yönde birden ger. Hangi oklar kendi doğrularında kalıyor? Bir özdeğerin tekrarlanmasının ne anlama geldiğini araştır.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -6209,7 +6209,7 @@ window.ACELYA_CATALOG = {
   },
   "matris-donusumleri": {
     "title": "Matris Dönüşümleri: Dört Sayıyla Düzlemi Yeniden Çizmek",
-    "tagline": "Dört sayı düzlemi döndürür, gerer, aynalar ya da bir doğruya ezer. Determinantı alan olarak ölç, AB ile BA'yı karşılaştır, yalnızca uzayan okları tara, aynı özdeğerleri Markov zincirinde bul.",
+    "tagline": "Bir mozaiğin üst sırasını kaydır. Eğilen şeklin alanını önce parçalarını taşıyarak, sonra dönüşüm matrisinden hesapla.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7254,7 +7254,7 @@ window.ACELYA_CATALOG = {
   },
   "panel-duzleminde-isik-acisi": {
     "title": "Panel Düzleminde Işığın Geliş Açısı",
-    "tagline": "Işın ile yüzey normali arasındaki açı büyürken panelin aldığı doğrudan ışık nasıl değişir? Bir yüzeyin ışınlara sunduğu izdüşüm geliş açısının kosinüsüyle azalır.",
+    "tagline": "Paneli ışığa doğru çevir. Sarı gölgenin boyunu ölç ve aynı açıyı birim çemberde aç. 800 W/m² hangi açıda yarıya iner?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7448,7 +7448,7 @@ window.ACELYA_CATALOG = {
   },
   "pisagor": {
     "title": "Pisagor: Kare, Üçlü ve Küre",
-    "tagline": "Dik üçgende iki karenin alanı üçüncüsüne eşittir. Açı sapınca kosinüs teoremi, kenarlar tam sayı olunca Öklid üçlüleri, yer eğrilince de açı fazlalığı aynı eşitliğin büyümüş hâlidir.",
+    "tagline": "Dört eş üçgeni bir karenin içinde kaydır. Ortadaki tek kare iki ayrı kareye ayrıldığında aynı alanı neden iki farklı toplamla yazabildiğini gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8070,7 +8070,7 @@ window.ACELYA_CATALOG = {
   },
   "sacak-geometrisi-ve-golge": {
     "title": "Saçağın Cepheye Düşürdüğü Gölge",
-    "tagline": "Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır.",
+    "tagline": "Bir pencereye iki farklı saçak tak. Güneş yükselirken ışığın duvara değdiği noktayı izle. Gölge ne zaman camın alt kenarına varır?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9600,7 +9600,7 @@ window.ACELYA_CATALOG = {
   },
   "vektorler": {
     "title": "Vektörler: Yönü Olan Sayıların Aritmetiği",
-    "tagline": "3 + 4 her zaman 7 etmez: oklar uç uca eklenir, iki ayrı biçimde çarpılır, hızlar da aynı kuralla toplanır. Stevin'in zincirinden Hamilton'ın köprüsüne ve akıntıda karşıya geçen tekneye, vektörlerin cebiri.",
+    "tagline": "Bir salı karşı iskeleye doğru sür. Akıntıyı tersine çevirip kıyıya varış süresini ve yana kaymayı karşılaştır. İki hareketten tek bir rota çiz.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9819,7 +9819,7 @@ window.ACELYA_CATALOG = {
   },
   "yaya-gecidinde-dolambac": {
     "title": "Yaya Geçidinin Konumu ve Dolambaç",
-    "tagline": "Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir? Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür.",
+    "tagline": "Karşı kapı yirmi metre uzakta. Geçidi yana kaydırıp yürüdüğün yolu açarak ölç. Bir kez taşıdığın geçit neden iki kaldırımda da iz bırakıyor?",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -10012,7 +10012,7 @@ window.ACELYA_CATALOG = {
   },
   "yuk-sure-egrisi": {
     "title": "Yük-Süre Eğrisini Okumak",
-    "tagline": "Bir günün güç ölçümlerini büyükten küçüğe sıralayınca hangi bilgi korunur? Güçler süreleriyle birlikte sıralandığında yük-süre eğrisinin alanı toplam enerjiyi korur.",
+    "tagline": "Bir atölyenin en yoğun altı saatini yan yana getir. Günlük tüketimi hâlâ bulabiliyorsun. Peki motorların öğle arasında çalıştığını anlayabilir misin?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,

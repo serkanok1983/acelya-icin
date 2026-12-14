@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cebirin Temelleri: İfade, Denklem, Eşitsizlik ve İkinci Derece</title>
-<meta name="description" content="Bilinmeyeni bir kutuya, denklemi bir teraziye, özdeşliği bir kareye çevir. Alan resimleriyle ispatlar, terazide denklem çözme, sayı doğrusunda eşitsizlik, kesişen doğrular, tam kareye tamamlama ve adım adım çözümlü alıştırmalar.">
+<meta name="description" content="Bir terazide keseleri açmadan tart. İki kefeden birer kese kaldırınca neden denge korunur? Aynı fikri denklemlere ve bir alan bilmecesine taşı.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -100,7 +100,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="cebirin-temelleri">
 <main class="app-content">
 <h1>Cebirin Temelleri</h1>
-<p class="hint">Cebir, bilmediğin bir sayıya bir ad verip onunla bildiğin sayılar gibi işlem yapmaktır. Her bölüm önce bir resimle başlar (alan, terazi, sayı doğrusu, kesişen doğrular, parabol), sonra kuralı yazar ve neden doğru olduğunu gösterir. En altta seviyeli alıştırmalar, adım adım çözümler ve en sık yapılan yedi hata var. Bu sayfa hiçbir şey kaydetmez, hiçbir yere göndermez.</p>
+<p class="hint">Eşitliği iki kefeli bir terazide izle. İşlemi geri aldığında aynı dengeye dönüyor musun? Sonra bir dikdörtgene küçük bir parça ekleyip tam kare oluştur.</p>
 <div class="cb-tabs" role="tablist" aria-label="Cebir bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-ifade" role="tab" aria-controls="panel-ifade" aria-selected="true" tabindex="0">01 · İfade ve özdeşlik</button>
 <button type="button" class="app-btn-ghost" id="tab-denklem" role="tab" aria-controls="panel-denklem" aria-selected="false" tabindex="-1">02 · Denklem ve terazi</button>
@@ -215,7 +215,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="cb-field"><label for="eqC">c<output id="eqCOut"></output></label><input id="eqC" type="range" min="-6" max="6" step="1" value="1"></div>
 <div class="cb-field"><label for="eqD">d<output id="eqDOut"></output></label><input id="eqD" type="range" min="-12" max="12" step="1" value="10"></div></div>
 <div class="cb-field"><label for="eqT">x için dene<output id="eqTOut"></output></label><input id="eqT" type="range" min="-10" max="10" step="0.5" value="1"></div>
-<div class="cb-row"><button type="button" class="app-btn-ghost" id="eqP1">3x + 4 = x + 10</button><button type="button" class="app-btn-ghost" id="eqP2">5x − 7 = 2x + 8</button><button type="button" class="app-btn-ghost" id="eqP3">2x + 1 = 2x + 5</button><button type="button" class="app-btn-ghost" id="eqP4">2x + 2 = 2x + 2</button></div>
+<div class="cb-row"><button type="button" class="app-btn-ghost" id="eqBag8">2x + 3 = x + 8</button><button type="button" class="app-btn-ghost" id="eqBag6">2x + 3 = x + 6</button><button type="button" class="app-btn-ghost" id="eqP1">3x + 4 = x + 10</button><button type="button" class="app-btn-ghost" id="eqP2">5x − 7 = 2x + 8</button><button type="button" class="app-btn-ghost" id="eqP3">2x + 1 = 2x + 5</button><button type="button" class="app-btn-ghost" id="eqP4">2x + 2 = 2x + 2</button></div>
 <h2>İki kefeye aynı işlem</h2>
 <div class="cb-row" role="group" aria-label="Küçük adımlar"><button type="button" class="app-btn-ghost" id="opAdd1">+1</button><button type="button" class="app-btn-ghost" id="opSub1">−1</button><button type="button" class="app-btn-ghost" id="opAddX">+x</button><button type="button" class="app-btn-ghost" id="opSubX">−x</button><button type="button" class="app-btn-ghost" id="opNeg">×(−1)</button></div>
 <div class="cb-row" role="group" aria-label="Hedefli adımlar"><button type="button" class="app-btn-ghost" id="opXR">Sağdaki x’leri götür</button><button type="button" class="app-btn-ghost" id="opKL">Soldaki sayıyı götür</button><button type="button" class="app-btn-ghost" id="opDiv">x’in katsayısına böl</button></div>
@@ -1066,6 +1066,7 @@ for(const e of document.querySelectorAll('.app-content input,.app-content select
 const preset=(tabName,v)=>()=>values(tabName,v);
 $('exP1').onclick=()=>{$('exIn').value='3x + 2 − x + 5';renderExpr();};$('exP2').onclick=()=>{$('exIn').value='2(x + 4) − 3x';renderExpr();};$('exP3').onclick=()=>{$('exIn').value='(x + 1)² − x²';renderExpr();};
 $('fP1').onclick=preset('ifade',{fA:1,fB:5,fC:6});$('fP2').onclick=preset('ifade',{fA:2,fB:7,fC:3});$('fP3').onclick=preset('ifade',{fA:3,fB:0,fC:-12});$('fP4').onclick=preset('ifade',{fA:1,fB:-5,fC:0});$('fP5').onclick=preset('ifade',{fA:1,fB:1,fC:1});
+for (const n of [8, 6]) $('eqBag' + n).onclick = preset('denklem', {eqA: 2, eqB: 3, eqC: 1, eqD: n, eqOne: false});
 $('eqP1').onclick=preset('denklem',{eqA:3,eqB:4,eqC:1,eqD:10});$('eqP2').onclick=preset('denklem',{eqA:5,eqB:-7,eqC:2,eqD:8});$('eqP3').onclick=preset('denklem',{eqA:2,eqB:1,eqC:2,eqD:5});$('eqP4').onclick=preset('denklem',{eqA:2,eqB:2,eqC:2,eqD:2});
 $('opAdd1').onclick=()=>balApply({t:'const',k:1},'+1');$('opSub1').onclick=()=>balApply({t:'const',k:-1},'−1');$('opAddX').onclick=()=>balApply({t:'x',k:1},'+x');$('opSubX').onclick=()=>balApply({t:'x',k:-1},'−x');$('opNeg').onclick=()=>balApply({t:'mul',k:-1},'×(−1)');
 $('opXR').onclick=()=>{const c=bal.E.c;if(c.n!==0n)balApply({t:'x',k:K.qNeg(c)},K.qSign(c)>0?'−'+lx(c):'+'+lx(K.qNeg(c)));};$('opKL').onclick=()=>{const b=bal.E.b;if(b.n!==0n)balApply({t:'const',k:K.qNeg(b)},K.qSign(b)>0?'−'+qs(b):'+'+qs(K.qNeg(b)));};

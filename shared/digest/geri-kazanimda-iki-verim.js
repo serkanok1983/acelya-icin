@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   "slug": "geri-kazanimda-iki-verim",
-  "predict": "Ayırma hattından kaç balya çıkar, başlangıç kütlesinin yüzde kaçı geri kazanılır?",
+  "predict": "Yirmi balyadan kaçı sağdaki bölmeye ulaşır? Aynı sayıyı hem mahalledeki hem de tesise gelen balya sayısına göre yüzdeyle gösterebilir misin?",
   "transfer": {
     "prompt": "Bir tesiste ambalajların yüzde 80’i toplanıyor, toplananların yüzde 75’i geri kazanılıyor. İkinci aşama kusursuz olsa bile tüm ambalajların yüzde 90’ına ulaşabilir misin?",
     "answer": "Yüz ambalajın 80’i tesise girer ve bunların 60’ı geri kazanılır. İkinci aşamadaki bütün kayıplar giderilirse en çok 80 ambalaja ulaşılır. Yüzde 90 hedefi için ilk aşamanın da değişmesi gerekir."
@@ -10,86 +10,92 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir ambalajın doğru kutuya girme oranı, tesisten çıkan malzeme oranına neden eşit değildir? Ardışık aşamaların toplam verimi aşama verimlerinin çarpımıdır.",
-  "hook": "Bir ambalajın doğru kutuya girme oranı, tesisten çıkan malzeme oranına neden eşit değildir? Mahallede 1.000 kg tek tür ambalaj atığı oluşuyor.",
-  "bigIdea": "Ardışık aşamaların toplam verimi aşama verimlerinin çarpımıdır. Yüksek toplama payı tek başına yüksek çıkış sağlamaz, ayırmanın hangi kütleye uygulandığı önemlidir.",
+  "tagline": "Yirmi balyanın onunu tesise taşı. Ayırma verimi %90 ise mahalledeki ambalajların neden yalnız %45’i çıkışa ulaşıyor? Bantta her balyayı izle.",
+  "hook": "Ayırma tesisi gelen ambalajların %90’ını geri kazandığını söylüyor. Mahalle ise bir tonun yalnız 450 kilogramının çıkışa ulaştığını bildiriyor. İki ölçüm nasıl aynı anda doğru olabilir?",
+  "bigIdea": "Toplama oranı mahallede oluşan kütleyi, ayırma verimi toplanan kütleyi temel alır. Birinci aşamadan çıkan, ikinciye girer. İki oranı çarptığında başlangıcın ne kadarının hedef çıkışa ulaştığını bulursun.",
   "story": [
-    "Mahallede 1.000 kg tek tür ambalaj atığı oluşuyor. Toplanan payı seç. Toplanan kütlenin bir ayırma hattında %90'ı, diğerinde %60'ı istenen malzeme çıkışına ulaşıyor. Geri kalan kütle bu çıkışta yer almıyor. Hiç malzeme toplanmıyorsa daha iyi ayırıcı sonucu değiştirebilir mi?",
-    "Bir belediyenin geri dönüşüm iddiasını denetlerken oluşan, toplanan ve tesiste hedef çıkışa giden kütleleri ayrı ayrı nerede tartarsın? Örnek tek malzeme ve tek dönem içindir. Çıkıştan sonra yeniden işleme kaybı, ürün kalitesi, kirlenme türleri ve talep ayrıca incelenmelidir. Tam toplamada neden bin kilogramlık hedef çıkış elde edilmez?"
+    "Bir mahallenin bir haftada biriktirdiği aynı tür ambalajları tarttığını düşün. Toplam 1.000 kg geliyor. Hesabı kolay izlemek için bu kütleyi ellişer kilogramlık yirmi eş balyayla gösterelim. Toplama aracına yalnız on tanesi yükleniyor. Geriye kalanlar bu hafta tesise hiç ulaşmıyor.",
+    "Tesis görevlisinin defterinde ilk satır 500 kg. Mahallenin defterinde ise ilk satır 1.000 kg. İki kişi de aynı çıkışı görebilir ama başlangıç olarak gördükleri kütleler farklı. Görevliye ayırdığı malzemenin payını sorarsan kapıdan giren 500 kg ile karşılaştıracaktır.",
+    "Şimdi çıkıştan geriye yürü. Tesiste kalanları hedef çıkıştaki balyalara ekle. Böylece tesise girenleri bulursun. Mahallede kalanları da eklediğinde ilk sayına dönmen gerekir. Yüzdelerde kaybolduğunu hissedersen önce bu kütle hesabını kur."
   ],
   "core": [
     {
-      "heading": "Toplama oranı",
-      "body": "Oluşan hedef malzemenin tesise taşınan kısmı. Ardışık aşamaların toplam verimi aşama verimlerinin çarpımıdır. Yüksek toplama payı tek başına yüksek çıkış sağlamaz, ayırmanın hangi kütleye uygulandığı önemlidir.",
-      "formula": "Hedef çıkış (kg) = 1000 × toplama payı × ayırma verimi. Toplama ve ayırma yüzdelerini birer ondalık kesre dönüştür."
+      "heading": "Oranların altına adlarını yaz",
+      "body": "Toplama oranında payda, mahallede oluşan toplam kütle. Ayırma veriminde ise tesise ulaşan kütle. Sonuçta hangi işlemi değerlendirmek istiyorsan o işlemin girişine bak.",
+      "formula": "Toplama oranı = toplanan kütle / oluşan kütle"
     },
     {
-      "heading": "İki aşamada kütleyi izlemek",
-      "body": "Tesisteki yüzde, ilk bin kilograma yeniden uygulanmaz. Doğru payda beş yüz kilogramlık tesise gelen akıştır. Toplama %50 ise 500 kg tesise gelir. Birinci çıkış 500 × 0,9 = 450 kg, ikinci çıkış 500 × 0,6 = 300 kg olur."
+      "heading": "Yarının onda dokuzu",
+      "body": "Başlangıcın yarısı tesise girdi. Tesiste bunun onda dokuzunu ayırırsan ilk yirmi parçadan dokuzuna ulaşırsın. Çarpımın ortasında aynı kütle hem pay hem payda olduğu için sadeleşir.",
+      "formula": "(500 / 1.000) × (450 / 500) = 450 / 1.000 = 0,45"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Örnek tek malzeme ve tek dönem içindir. Çıkıştan sonra yeniden işleme kaybı, ürün kalitesi, kirlenme türleri ve talep ayrıca incelenmelidir. İstenen çıkışta bulunmayan girdi malzemesi miktarı."
+      "heading": "Kalanların yerini sor",
+      "body": "Çizimde bir balya banttayken üç bölmenin toplamı 1.000 kg’dan az olabilir. O sırada taşınanları da topla. İş bittiğinde mahallede kalan, tesiste kalan ve hedefe ulaşan kütleler başlangıç miktarını tamamlar.",
+      "formula": "Başlangıç = mahalle + bant + tesis + hedef çıkış"
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Geri Kazanımda Toplama ve Ayırma grafiğine dön</a>. Yatay eksen toplanan kütlenin oluşan kütleye oranı (%), düşey eksen kg. Kesikli çizgi %60 ayırma verimi durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Toplanan payı seç</a>. Animasyonda toplama oranı %50 idi. Burada bu oranı değiştir. İki ayırma hattının aynı miktarda girdiyle ne üreteceğini karşılaştır.",
     "experiments": [
       {
-        "title": "Tesise hiç giriş yok",
-        "predict": "Hiç malzeme toplanmıyorsa daha iyi ayırıcı sonucu değiştirebilir mi?",
-        "do": "“Toplanan kütlenin oluşan kütleye oranı” sürgüsünde 0 % değerini seç. %90 ayırma verimi ile %60 ayırma verimi satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Toplanan kütlenin oluşan kütleye oranı 0 % değerinde %90 ayırma verimi için 0 kg, %60 ayırma verimi için 0 kg okunur.",
-        "explain": "Giriş sıfırsa yüksek ayırma verimi de sıfır kilogramı çarpar. Tesis çıkışı oluşmaz."
+        "id": "deney-tesise-hic-giris-yok",
+        "title": "Bant boşken",
+        "predict": "Toplama oranı sıfırsa yüksek verimli hatta çıkışta malzeme bulunabilir mi?",
+        "do": "Toplanan payı %0’a indir. İki hattın girişlerini ve çıkışlarını karşılaştır.",
+        "observe": "İkisine de hiç malzeme gelmiyor. İkisinin de hedef çıkışında 0 kg var.",
+        "explain": "Bu denemeden ayırma verimini ölçemezsin. Çıkışı girişe bölmeye kalkarsan 0/0 elde edersin. Yazılı yüzdeler hatlar için varsaydığımız değerler."
       },
       {
-        "title": "İki aşamada kütleyi izlemek",
-        "predict": "Beş yüz kilogram tesis girişinin ne kadarı iki hattan çıkar?",
-        "do": "“Toplanan kütlenin oluşan kütleye oranı” sürgüsünde 50 % değerini seç. %90 ayırma verimi ile %60 ayırma verimi satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Toplanan kütlenin oluşan kütleye oranı 50 % değerinde %90 ayırma verimi için 450 kg, %60 ayırma verimi için 300 kg okunur.",
-        "explain": "Tesisteki yüzde, ilk bin kilograma yeniden uygulanmaz. Doğru payda beş yüz kilogramlık tesise gelen akıştır."
+        "id": "deney-iki-asamada-kutleyi-izlemek",
+        "title": "Yüzdeden kilograma dön",
+        "predict": "Toplanan pay %50 iken ayırma verimlerindeki 30 yüzde puanlık fark kaç kilogram eder?",
+        "do": "Sürgüyü %50’ye taşı. Önce tesise giren kütleyi üstteki mavi şeritten oku. %30’unu hesapla ve iki çıkışın farkıyla karşılaştır.",
+        "observe": "Giriş 500 kg. İki çıkış 450 ve 300 kg. Aradaki 150 kg tam olarak 500 kilogramın %30’u.",
+        "explain": "Bu farkı mahallenin 1.000 kilogramına bölersen 0,15 bulursun. Başlangıca göre geri kazanım oranları arasında 15 yüzde puan fark var."
       },
       {
-        "title": "Tam toplamadaki kayıp",
-        "predict": "Tam toplamada neden bin kilogramlık hedef çıkış elde edilmez?",
-        "do": "“Toplanan kütlenin oluşan kütleye oranı” sürgüsünde 100 % değerini seç. %90 ayırma verimi ile %60 ayırma verimi satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Toplanan kütlenin oluşan kütleye oranı 100 % değerinde %90 ayırma verimi için 900 kg, %60 ayırma verimi için 600 kg okunur.",
-        "explain": "Toplama tam olsa bile ayırma verimi birin altındadır. Hedef dışına giden kütle son farkı yaratır."
+        "id": "deney-tam-toplamadaki-kayip",
+        "title": "Aynı çıkışa iki yol",
+        "predict": "Daha az toplayan bir hat ötekiyle aynı miktarı çıkışa ulaştırabilir mi?",
+        "do": "%90 verimli hattı %50 toplama oranında oku. Şimdi toplama oranını %75 yapıp %60 verimli hatta bak.",
+        "observe": "İlkinde 500 × 0,90 = 450 kg, ikincisinde 750 × 0,60 = 450 kg elde ediyorsun.",
+        "explain": "İkinci yolda toplama aracı 250 kg fazla taşıyor. Aynı çıkış miktarı, iki yolun aynı miktarda malzeme işlediğini göstermiyor."
       }
     ]
   },
   "wow": [
     {
-      "title": "Tesise hiç giriş yok",
-      "body": "Giriş sıfırsa yüksek ayırma verimi de sıfır kilogramı çarpar. Tesis çıkışı oluşmaz. %90 ayırma verimi için 0 kg, %60 ayırma verimi için 0 kg okunur."
+      "title": "Beş balyanın yolculuğu",
+      "body": "Toplama oranını %50’den %75’e çıkarırsan 250 kg daha gelir. %60 verimli hatta bunun 150 kilogramı hedef çıkışa, kalan 100 kilogramı öteki bölüme gider."
     },
     {
-      "title": "İki aşamada kütleyi izlemek",
-      "body": "Tesisteki yüzde, ilk bin kilograma yeniden uygulanmaz. Doğru payda beş yüz kilogramlık tesise gelen akıştır. %90 ayırma verimi için 450 kg, %60 ayırma verimi için 300 kg okunur."
+      "title": "Tam toplama da yetmeyebilir",
+      "body": "Bütün ambalajları tesise ulaştırsan bile ayırma verimi %60 olan hatta en fazla 600 kg alırsın. Daha çok toplama seçeneği bu noktada tükenir."
     },
     {
-      "title": "Tam toplamadaki kayıp",
-      "body": "Toplama tam olsa bile ayırma verimi birin altındadır. Hedef dışına giden kütle son farkı yaratır. %90 ayırma verimi için 900 kg, %60 ayırma verimi için 600 kg okunur."
+      "title": "Balyanın boyu bir varsayım",
+      "body": "Atölyede 225 kg gibi sayılar görebilirsin. Bu, ellişer kilogramlık dört buçuk balya eder. Tarttığın malzemeyi temsil eden balyalar gerektiğinde bölünebilir."
     }
   ],
   "worked": {
-    "title": "İki aşamada kütleyi izlemek",
-    "prompt": "Mahallede 1.000 kg tek tür ambalaj atığı oluşuyor. Toplanan payı seç. Toplanan kütlenin bir ayırma hattında %90'ı, diğerinde %60'ı istenen malzeme çıkışına ulaşıyor. Geri kalan kütle bu çıkışta yer almıyor. Toplanan kütlenin oluşan kütleye oranı 50 % için %90 ayırma verimi ve %60 ayırma verimi değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Hedeften başlangıca geri yürü",
+    "prompt": "Mahalle 1.000 kg ambalajdan en az 540 kg geri kazanmak istiyor. %90 ve %60 verimli hatların her birine en az ne kadar malzeme göndermelisin?",
     "steps": [
-      "Toplanan kütlenin oluşan kütleye oranı 50 % için iki durumu aynı birimle yaz. Hedef çıkış (kg) = 1000 × toplama payı × ayırma verimi. Toplama ve ayırma yüzdelerini birer ondalık kesre dönüştür.",
-      "Toplama %50 ise 500 kg tesise gelir. Birinci çıkış 500 × 0,9 = 450 kg, ikinci çıkış 500 × 0,6 = 300 kg olur.",
-      "Çizelgenin 50 % satırında hesabı denetle. %90 ayırma verimi için 450 kg, %60 ayırma verimi için 300 kg okunur."
+      "İlk hatta gerekli girişi 540 / 0,90 = 600 kg olarak bulursun.",
+      "İkinci hatta 540 / 0,60 = 900 kg gerekir.",
+      "Girişleri başlangıçtaki 1.000 kg ile karşılaştır. Gerekli toplama oranları sırasıyla %60 ve %90."
     ],
-    "result": "%90 ayırma verimi için 450 kg, %60 ayırma verimi için 300 kg okunur. Tesisteki yüzde, ilk bin kilograma yeniden uygulanmaz. Doğru payda beş yüz kilogramlık tesise gelen akıştır."
+    "result": "İki hatta da hedef mümkün. Düşük verimli hatta aynı çıkış için 300 kg daha fazla ambalaj toplaman gerekir."
   },
   "misconceptions": [
     {
-      "myth": "Aşama yüzdeleri toplanır.",
-      "truth": "Her yüzde farklı bir önceki kütleye uygulanır, toplam verim çarpımla bulunur."
+      "myth": "İki yüzdeyi toplamak toplam verimi verir.",
+      "truth": "İkinci aşama ilkinden gelen paya uygulanıyor. Örneğin %50’nin %60’ı, başlangıç miktarının %30’u eder."
     },
     {
-      "myth": "Tesisten çıkan her kilogram son üründür.",
-      "truth": "Sonraki yıkama, arıtma ve yeniden üretim süreçlerinde de kayıplar olabilir."
+      "myth": "Hedef çıkışın dışında kalan her şey tesiste kayboldu.",
+      "truth": "Toplama aracına hiç binmeyen balyalar da bu toplamda. Her kaybın hangi aşamada oluştuğunu ayrıca izle."
     }
   ],
   "glossary": [
@@ -117,7 +123,7 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Bir belediyenin geri dönüşüm iddiasını denetlerken oluşan, toplanan ve tesiste hedef çıkışa giden kütleleri ayrı ayrı nerede tartarsın? Örnek tek malzeme ve tek dönem içindir. Çıkıştan sonra yeniden işleme kaybı, ürün kalitesi, kirlenme türleri ve talep ayrıca incelenmelidir."
+      "Bir haftanın sonunda tesiste önceki haftadan kalan ambalajların da ayrıldığını öğrendin. Çıkışı bu haftaki girişle karşılaştırırsan neden yanıltıcı bir oran bulabilirsin? Dönem başındaki ve sonundaki stokları kütle hesabına ekle."
     ],
     "topics": [
       "Toplama oranı",
@@ -127,46 +133,46 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   },
   "quiz": [
     {
-      "question": "Toplama ve ayırma ayrı ayrı %80 olursa bütün zincirin çıkış payı nedir?",
+      "question": "500 kg toplanıp 300 kg ayrılıyorsa ayırma verimi kaçtır?",
       "options": [
-        "%64",
-        "%80",
-        "%160"
+        "%30",
+        "%50",
+        "%60"
       ],
-      "answer": 0,
-      "explanation": "Ardışık aşamaların toplam verimi aşama verimlerinin çarpımıdır. Yüksek toplama payı tek başına yüksek çıkış sağlamaz, ayırmanın hangi kütleye uygulandığı önemlidir. Tesisteki yüzde, ilk bin kilograma yeniden uygulanmaz. Doğru payda beş yüz kilogramlık tesise gelen akıştır."
+      "answer": 2,
+      "explanation": "Ayırma hattının girişi 500 kg. 300/500 oranı %60 eder."
     },
     {
-      "question": "Geri Kazanımda Toplama ve Ayırma örneğinde Toplanan kütlenin oluşan kütleye oranı 0 % iken “%60 ayırma verimi” için hangi değer elde edilir?",
+      "question": "1.000 kg’ın 250 kg’ı toplanmış, 225 kg’ı çıkışa ulaşmış. Tesiste ne kadar kaldı?",
       "options": [
-        "0 kg",
-        "1 kg",
-        "2 kg"
+        "25 kg",
+        "750 kg",
+        "775 kg"
       ],
       "answer": 0,
-      "explanation": "Hedef çıkış (kg) = 1000 × toplama payı × ayırma verimi. Toplama ve ayırma yüzdelerini birer ondalık kesre dönüştür. %90 ayırma verimi için 0 kg, %60 ayırma verimi için 0 kg okunur."
+      "explanation": "Tesise 250 kg girdi. 225 kg çıktıktan sonra geriye 25 kg kaldı."
     },
     {
-      "question": "Geri Kazanımda Toplama ve Ayırma örneğinde Toplanan kütlenin oluşan kütleye oranı 100 % iken “%90 ayırma verimi” için hangi değer elde edilir?",
+      "question": "Bantta hâlâ 100 kg var. Diğer üç bölmenin toplamı kaç olmalı?",
       "options": [
+        "1.000 kg",
         "900 kg",
-        "1350 kg",
-        "2250 kg"
+        "1.100 kg"
       ],
-      "answer": 0,
-      "explanation": "Hedef çıkış (kg) = 1000 × toplama payı × ayırma verimi. Toplama ve ayırma yüzdelerini birer ondalık kesre dönüştür. %90 ayırma verimi için 900 kg, %60 ayırma verimi için 600 kg okunur."
+      "answer": 1,
+      "explanation": "Bantta taşınan kütle de aynı tonun içinde. 1.000 − 100 = 900 kg."
     }
   ],
   "next": [
     {
       "href": "uretim-planlama-ve-endustri-muhendisligi.html",
       "title": "Üretim Planlama",
-      "why": "Üretim Planlama dersindeki örneği bu çalışmada kullandığın toplama oranı kavramıyla ilişkilendir."
+      "why": "Birbirini izleyen işlemlerde hedef ürün sayısını geriye doğru hesapla."
     },
     {
       "href": "metalurji-ve-malzeme-muhendisligi.html",
       "title": "Metalurji ve Malzeme",
-      "why": "Metalurji ve Malzeme dersindeki örneği bu çalışmada kullandığın toplama oranı kavramıyla ilişkilendir."
+      "why": "Ayırma işleminden sonra elde edilen malzemenin özelliklerini incele."
     }
   ],
   "sources": [
@@ -181,5 +187,17 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
       "note": "Kaynağında azaltma, tekrar kullanım ve geri dönüşüm arasındaki işlev farklarını açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "%90": {
+      "at": 430,
+      "question": "Sağdaki bölmeye dokuz balya geçerse %90’ı bulmak için hangi balyaları sayarsın?",
+      "description": "On balya mahallede kaldı. Ortadaki on balya ayırma işlemine girecek. Verimi hesaplarken bu on balyayı temel alacaksın."
+    },
+    "%60": {
+      "at": 430,
+      "question": "Ortadaki on balyanın %60’ı çıkışa giderse tesiste kaç kilogram kalacak?",
+      "description": "Mahallede ve tesiste 500’er kg var. Ortadaki on balyanın altısı çıkarsa 50’şer kg’lık dört balya tesiste kalacak."
+    }
+  }
 };

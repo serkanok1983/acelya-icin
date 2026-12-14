@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kar Örtüsünün Su Eşdeğeri · Açelya’nın Yeri</title>
-  <meta name="description" content="Karda ölçülen yirmi santimetre kalınlık, eridiğinde kaç milimetre suya dönüşür? Aynı kalınlıktaki sıkı kar daha fazla kütle taşır.">
+  <meta name="description" content="Kar cetveli iki yerde de 20 cm gösteriyor. İki örneği erit ve eşit kalınlıktaki karların nasıl üç kat farklı miktarda su verebildiğini gör.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -15,17 +15,17 @@
 </head>
 <body class="app-page" data-page="karin-su-esdegeri">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Kar Örtüsünün Su Eşdeğeri</h1><p>Karda ölçülen yirmi santimetre kalınlık, eridiğinde kaç milimetre suya dönüşür?</p></header>
+    <header class="lesson-intro"><h1>Kar Örtüsünün Su Eşdeğeri</h1><p>Aynı yükseklikteki iki kar örneğini erit. Çıkan suyu karşılaştırmak için hangi ölçümü cetvele eklemelisin?</p></header>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="cm" data-unit="mm" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Eş kalınlıkta iki örtü</h2>
-      <p>Düz, bir metrekarelik iki ölçüm alanında kar kalınlığını bir cetvelle okuyorsun. Bir alanda karın ortalama yoğunluğu 100 kg/m³, diğerinde 300 kg/m³. Kar bütünüyle eritiliyor ve suyun hiçbir yere kaçmadığı kabul ediliyor.</p>
+      <p>İki alandaki kar örtüsü aynı kalınlıkta. Solda karın ortalama yoğunluğu 100, sağda 300 kg/m³. Sürgüyle kalınlığı ayarla ve örtüler tamamen eriyince oluşacak su yüksekliklerini karşılaştır.</p>
       <div class="cevre-panel">
         <fieldset><legend><label for="girdi">Kar örtüsü kalınlığı (cm)</label></legend>
           <output for="girdi">20 cm</output>
           <input aria-label="Kar örtüsü kalınlığı" id="girdi" type="range" min="0" max="8" value="4" step="1">
         </fieldset>
         <figure>
-          <figcaption>Kar örtüsü kalınlığı (cm) boyunca mm cinsinden karşılaştırma</figcaption>
+          <figcaption>Kar kalınlığına göre su eşdeğeri (mm)</figcaption>
           <p class="cevre-key"><span>Yoğunluk 100 kg/m³</span><span>Yoğunluk 300 kg/m³</span></p>
           <canvas aria-hidden="true"></canvas>
         </figure>
@@ -47,7 +47,7 @@
         </details>
       </div>
     </section>
-    <section><h2>Hesabın dayanağı</h2><p>Aynı kalınlıktaki sıkı kar daha fazla kütle taşır. Su eşdeğeri, karın kütlesini aynı alana yayılmış sıvı su tabakasının kalınlığıyla ifade eder.</p><p>Su eşdeğeri (mm) = kar kalınlığı (cm) × 10 × kar yoğunluğu / 1.000.</p><p>Örtü içinde buz katmanları ve farklı yoğunluktaki tabakalar olabilir. Tek yoğunluk ancak hacim ağırlıklı ortalamayı temsil ediyorsa tüm kar sütununa uygulanabilir.</p></section>
+    <section><h2>Hesabın dayanağı</h2><p>Önce karın santimetre cinsinden kalınlığını onla çarparak milimetreye çevir. Yoğunlukları aynı birimle yaz.</p><p>Su eşdeğeri (mm) = kar kalınlığı (mm) × kar yoğunluğu / su yoğunluğu</p><p>Suyun yoğunluğunu 1.000 kg/m³ alıyoruz. Suyun tamamı karın ilk kapladığı alanda toplanıyor. Erime süresini ve yamaçtan akan su miktarını bu hesapla bulamayız.</p></section>
   </main>
 </body>
 </html>

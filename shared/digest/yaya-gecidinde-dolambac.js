@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yaya-gecidinde-dolambac"] = {
-  "predict": "Karşı kapıya ulaştığında iki kaldırımda toplam kaç metre yürümüş olursun?",
+  "predict": "Geçidin seçtiğin konumunda iki kaldırım boyunca toplam kaç metre yürürsün? Karşıya geçişi de ekleyince yolun kaç metre olur?",
   "transfer": {
     "prompt": "Sokağın karşısındaki durak, kapının hizasından 40 metre sağda. Geçit kapının tam karşısındayken yürüdüğün yolu, geçidi 15 metre sağa kaydırarak kısaltabilir misin?",
     "answer": "İlk düzende karşıya geçtikten sonra 40 metre yürürsün. Yeni düzende önce 15 metre, karşıya geçince 25 metre yürürsün. Geçit iki noktanın hizaları arasında kaldığı ve yol genişliği değişmediği sürece toplam yol aynı kalır."
@@ -10,77 +10,82 @@ window.ACELYA_DIGEST["yaya-gecidinde-dolambac"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir? Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür.",
-  "hook": "Karşı kaldırımdaki bir hedefe gitmek için geçidin uzaklığı yürüme yoluna kaç kez eklenir? Bir sokağın karşılıklı iki kapısı birbirine tam bakıyor.",
-  "bigIdea": "Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür. Yana kayma mesafesi bu yüzden iki kez eklenir.",
+  "tagline": "Karşı kapı yirmi metre uzakta. Geçidi yana kaydırıp yürüdüğün yolu açarak ölç. Bir kez taşıdığın geçit neden iki kaldırımda da iz bırakıyor?",
+  "hook": "Bir arkadaşın karşı binanın kapısından sana el sallıyor. Aranızda 20 metre var. Yaya geçidi 30 metre sağdaysa yanına varmak için 50 metre yürümek yeter mi? Kâğıda iki kapıyı işaretleyip güzergâhını çiz.",
+  "bigIdea": "Kapılar aynı hizadaysa geçide kadar bir kaldırımda yürüdüğün yatay mesafeyi ötekinde geri alırsın. İki hareket yön bakımından birbirini götürür. Yürüdüğün yolun uzunluğuna ise ikisi de eklenir.",
   "story": [
-    "Bir sokağın karşılıklı iki kapısı birbirine tam bakıyor. Kaldırımlar arası geçiş 20 metre. Yerinde bir geçit ile aynı sokakta yana kaydırılmış bir geçidin sunduğu iki yasal güzergâhı karşılaştır. Kayma sıfırken iki güzergâh neden aynı uzunluktadır?",
-    "Arazi fotoğrafından bir geçidin okula erişimini incelerken kapının gerçek konumu ve yürüme yolunun sürekliliği hangi sonuca etki eder? Sokak düz, kaldırımlar paralel ve süreklidir. Sinyal beklemesi, rampa, başka bağlantı ve güvenlik koşulları bu mesafe hesabının dışındadır. Yüz metre ötede yer alan geçitte en uzun iki parça hangileridir?"
+    "Bir kurdele al. Bir ucunu kâğıda çizdiğin alt kapıya koy. Diğerini önce sağa, geçidin başladığı yere kadar götür. Sonra yukarı, karşı kaldırıma ulaş. Arkadaşın hâlâ solunda duruyor. Kurdeleyi onun kapısına kadar uzatmadan yolu tamamlayamazsın.",
+    "Şimdi kurdeleyi düz bir çizgi hâlinde masaya yatır. İlk ve son bölümleri aynı renge boya. Ortada kalan başka renkli kısım, sokağın genişliği kadar. Geçidi iki kapının hizasına yaklaştırdıkça ortadaki parça yerinde durur, iki uç aynı miktarda kısalır.",
+    "Aynı oyunu hedef kapıyı da kaydırarak dene. Arkadaşın bu kez ilk kapının 40 metre sağında olsun. Geçidi 15 metre sağa koyduğunda karşı kaldırımda sola dönmen gerekir mi? İki eş parçayı toplama kuralının hangi varsayıma dayandığını o anda fark edebilirsin."
   ],
   "core": [
     {
-      "heading": "Yürüme güzergâhı",
-      "body": "Yayanın sokak ağı üzerinde izleyebildiği bağlantılı yol. Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür. Yana kayma mesafesi bu yüzden iki kez eklenir.",
-      "formula": "Yerindeki geçitte yol = 20 m. Kaymış geçitte yol = x + 20 + x = 20 + 2x metre."
+      "heading": "Yolu üç parçaya ayır",
+      "body": "İlk kapıdan geçide kadar x metre sağa gidiyorsun. Karşıya geçmek için 20 metre yürüyor, üst kaldırımda x metre sola dönüyorsun. Dik geçitte yürüdüğün mesafe sabit. Her iki yandaki x değerleri, kapılar birbirinin tam karşısında olduğu için eşit.",
+      "formula": "Toplam yol (m) = x + 20 + x = 20 + 2x"
     },
     {
-      "heading": "Geçide gidip hizaya dönmek",
-      "body": "İki doğrusal bölüm aynı yönde yol uzunluğu ekler. Birbirini ancak yer değiştirme hesabında götürür. Geçit kapılardan 50 metre ötede olursa önce 50, sonra 20, son olarak 50 metre yürünür. Toplam 120 metredir."
+      "heading": "Yol ile yer değiştirme",
+      "body": "Geçit 30 metre sağdaysa iki yatay hareketin işaretleri +30 ve −30 olur. Sağda ya da solda bitirmediğin için yatay yer değiştirmen sıfır. Fakat her adımını sayan bir sayaç bu iki bölümde toplam 60 metre kaydeder."
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Sokak düz, kaldırımlar paralel ve süreklidir. Sinyal beklemesi, rampa, başka bağlantı ve güvenlik koşulları bu mesafe hesabının dışındadır. Bu örnekte karşılıklı iki kaldırım arasındaki enine mesafe."
+      "heading": "Kapıyı da yerinden oynat",
+      "body": "İkinci kapı ilkinden d metre sağda olsun. Geçidin x metre sağda olduğu düzende üst kaldırımda |d − x| metre yürürsün. Mutlak değer kalan yolun hangi yönde olursa olsun uzunluğunu verir. Geçit iki kapının hizaları arasında kaldıkça iki kaldırımın toplamı d olur.",
+      "formula": "Toplam yol (m) = x + 20 + |d − x|"
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Yaya Geçidinin Konumu ve Dolambaç grafiğine dön</a>. Yatay eksen geçidin yana kayması (m), düşey eksen m. Kesikli çizgi Kaydırılmış geçit durumunu gösterir.",
+    "intro": "<a href='#karsilastirma'>Geçidin konumunu değiştir</a>. Animasyondaki iki örnekten sonra burada 25 metrelik adımlar dene. İlk güzergâhta geçit daima kapıların hizasında. İkinci güzergâhta yalnız geçidi kaydırıyorsun.",
     "experiments": [
       {
-        "title": "Kapıların hizasından geçiş",
-        "predict": "Kayma sıfırken iki güzergâh neden aynı uzunluktadır?",
-        "do": "“Geçidin yana kayması” sürgüsünde 0 m değerini seç. Kapı hizasında geçit ile Kaydırılmış geçit satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Geçidin yana kayması 0 m değerinde Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 20 m okunur.",
-        "explain": "Geçit iki kapıyı doğruca bağlar. Kaldırım boyunca yürümeye ayrılan iki parça da sıfırdır."
+        "title": "İki yolu üst üste getir",
+        "predict": "Geçidin kayması sıfır olunca hangi renkli bölümün uzunluğu kalır?",
+        "do": "Kaymayı 0 m seç. İki kapı arasındaki yolu izle, ardından iki uzunluğu karşılaştır.",
+        "observe": "Yatay parçaların uzunluğu sıfır. İki güzergâhta da sokağın genişliği kadar, yani 20 metre yürürsün.",
+        "explain": "Geçidin konumundan bağımsız olan sabit kısmı buldun. Sonraki hesaplarda önce bu 20 metreyi ayırabilirsin.",
+        "id": "deney-kapilarin-hizasindan-gecis"
       },
       {
-        "title": "Geçide gidip hizaya dönmek",
-        "predict": "Elli metre kaydırılan bir geçit yürüyüşe kaç metre ekler?",
-        "do": "“Geçidin yana kayması” sürgüsünde 50 m değerini seç. Kapı hizasında geçit ile Kaydırılmış geçit satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Geçidin yana kayması 50 m değerinde Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 120 m okunur.",
-        "explain": "İki doğrusal bölüm aynı yönde yol uzunluğu ekler. Birbirini ancak yer değiştirme hesabında götürür."
+        "title": "Bir adımın iki karşılığı",
+        "predict": "Geçidi 25 metreden 50 metreye kaydırmak toplam yola kaç metre ekler?",
+        "do": "Sürgüyü 25 m’ye getirip ikinci güzergâhı kaydet. Sonra 50 m’yi seç ve ilk sonucu ikinciden çıkar.",
+        "observe": "Yol 70 metreden 120 metreye çıkar. Aradaki fark 50 metre.",
+        "explain": "Geçit 25 metre daha uzağa gitti. İki kaldırımın her birine 25 metre daha eklendi.",
+        "id": "deney-gecide-gidip-hizaya-donmek"
       },
       {
-        "title": "Uzak bağlantının mesafesi",
-        "predict": "Yüz metre ötede yer alan geçitte en uzun iki parça hangileridir?",
-        "do": "“Geçidin yana kayması” sürgüsünde 100 m değerini seç. Kapı hizasında geçit ile Kaydırılmış geçit satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Geçidin yana kayması 100 m değerinde Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 220 m okunur.",
-        "explain": "Geçide ulaşmak ve öbür tarafta geri yürümek aynı uzunluktadır. Enine geçiş sabit kalır."
+        "title": "Geçidi hesaptan geri bul",
+        "predict": "Bir yaya 220 metre yürüdüğünü söylese geçit kapıların hizasından kaç metre uzakta olmalı?",
+        "do": "Önce 220 metreden sokağın 20 metrelik genişliğini çıkar. Kalanı ikiye böl, sonra bulduğun konumu sürgüde dene.",
+        "observe": "100 metre ayarında kaydırılmış güzergâh 220 metre. Kapı hizasındaki geçidin yolu hâlâ 20 metre.",
+        "explain": "Kalan 200 metreyi ikiye bölebilmenin nedeni iki kapının karşılıklı durması. Üst kapının hizası değişseydi bu çıkarım geçerli olmayabilirdi.",
+        "id": "deney-uzak-baglantinin-mesafesi"
       }
     ]
   },
   "wow": [
     {
-      "title": "Kapıların hizasından geçiş",
-      "body": "Geçit iki kapıyı doğruca bağlar. Kaldırım boyunca yürümeye ayrılan iki parça da sıfırdır. Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 20 m okunur."
+      "title": "Aynı son noktaya dört kat yol",
+      "body": "Geçit 30 metre kayınca toplam yol 80 metre olur. Başlangıç ve bitiş arası hâlâ 20 metre. Birini ötekine böldüğünde dört katlık bir dolambaç bulursun."
     },
     {
-      "title": "Geçide gidip hizaya dönmek",
-      "body": "İki doğrusal bölüm aynı yönde yol uzunluğu ekler. Birbirini ancak yer değiştirme hesabında götürür. Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 120 m okunur."
+      "title": "Metreler birbirini silebilir mi?",
+      "body": "Adımlarının yönünü kaydeden bir ok yatayda başa döner. Kurdeleyi açıp ölçersen hem gidişin hem de dönüşün izini görürsün."
     },
     {
-      "title": "Uzak bağlantının mesafesi",
-      "body": "Geçide ulaşmak ve öbür tarafta geri yürümek aynı uzunluktadır. Enine geçiş sabit kalır. Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 220 m okunur."
+      "title": "Yolun tamamını bilmeden kısalt",
+      "body": "Kapılar karşılıklıysa geçidi 5 metre yaklaştırmanın kazancını bulmak için sokağın genişliğine ihtiyacın yok. İki yatay bölüm de 5 metre kısalır."
     }
   ],
   "worked": {
-    "title": "Geçide gidip hizaya dönmek",
-    "prompt": "Bir sokağın karşılıklı iki kapısı birbirine tam bakıyor. Kaldırımlar arası geçiş 20 metre. Yerinde bir geçit ile aynı sokakta yana kaydırılmış bir geçidin sunduğu iki yasal güzergâhı karşılaştır. Geçidin yana kayması 50 m için Kapı hizasında geçit ve Kaydırılmış geçit değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Hedef kapı da kayarsa",
+    "prompt": "Karşı kapı ilk kapının 40 metre sağında. Geçit ilk kapının 60 metre sağına konmuş. İlk kapıdan geçide ve oradan hedefe kaç metre yürürsün? Geçit hedef kapının hizasına alınırsa ne kadar kazanırsın?",
     "steps": [
-      "Geçidin yana kayması 50 m için iki durumu aynı birimle yaz. Yerindeki geçitte yol = 20 m. Kaymış geçitte yol = x + 20 + x = 20 + 2x metre.",
-      "Geçit kapılardan 50 metre ötede olursa önce 50, sonra 20, son olarak 50 metre yürünür. Toplam 120 metredir.",
-      "Çizelgenin 50 m satırında hesabı denetle. Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 120 m okunur."
+      "İlk kaldırımda 60 metre yürü ve 20 metrelik geçidi kullan. Şimdi hedefin 20 metre sağındasın.",
+      "Üst kaldırımda 60 − 40 = 20 metre geri dön. Toplam 60 + 20 + 20 = 100 metre oldu.",
+      "Geçit 40 metredeyken alt kaldırımda 40, geçitte 20 metre yürürsün. Üstte tam kapının önündesin."
     ],
-    "result": "Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 120 m okunur. İki doğrusal bölüm aynı yönde yol uzunluğu ekler. Birbirini ancak yer değiştirme hesabında götürür."
+    "result": "Geçit 20 metre yaklaştığında yol 100 metreden 60 metreye indi. Hedefin hizasını aştığın 20 metreyi iki kez yürümekten kurtuldun."
   },
   "misconceptions": [
     {
@@ -117,7 +122,7 @@ window.ACELYA_DIGEST["yaya-gecidinde-dolambac"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Arazi fotoğrafından bir geçidin okula erişimini incelerken kapının gerçek konumu ve yürüme yolunun sürekliliği hangi sonuca etki eder? Sokak düz, kaldırımlar paralel ve süreklidir. Sinyal beklemesi, rampa, başka bağlantı ve güvenlik koşulları bu mesafe hesabının dışındadır."
+      "Bir mahalle planında karşılıklı iki kapı seç. Sonra bunlardan birini kaldırım boyunca ilerlet. Geçit hangi aralıkta yer değiştirirken yolun uzunluğu sabit kalıyor? Bu aralığın iki ucunu grafiğinde işaretle. Süre de ölçülseydi hangi ek bilgiler gerekirdi?"
     ],
     "topics": [
       "Yürüme güzergâhı",
@@ -127,46 +132,46 @@ window.ACELYA_DIGEST["yaya-gecidinde-dolambac"] = {
   },
   "quiz": [
     {
-      "question": "Kayma 25 metre daha artarsa kaydırılmış güzergâh ne kadar uzar?",
+      "question": "Geçit kapıların hizasından 10 m uzakta. Yalnız kaldırımlarda kaç metre yürürsün?",
       "options": [
-        "50 metre",
-        "25 metre",
-        "20 metre"
+        "10 m",
+        "20 m",
+        "40 m"
       ],
-      "answer": 0,
-      "explanation": "Geçit iki kapının hizasından uzaklaşınca önce bir kaldırım boyunca gidilir, karşıya geçilir, sonra diğer kaldırımda geri yürünür. Yana kayma mesafesi bu yüzden iki kez eklenir. İki doğrusal bölüm aynı yönde yol uzunluğu ekler. Birbirini ancak yer değiştirme hesabında götürür."
+      "answer": 1,
+      "explanation": "Her kaldırımda on metre yürüdün. Geçidi henüz toplama katmadık."
     },
     {
-      "question": "Yaya Geçidinin Konumu ve Dolambaç örneğinde Geçidin yana kayması 0 m iken “Kaydırılmış geçit” için hangi değer elde edilir?",
+      "question": "Birbirine bakan kapılar arasında 20 m var. Geçidi 25 m kaydırınca bütün yol kaç metre olur?",
       "options": [
-        "20 m",
-        "30 m",
+        "70 m",
+        "45 m",
         "50 m"
       ],
       "answer": 0,
-      "explanation": "Yerindeki geçitte yol = 20 m. Kaymış geçitte yol = x + 20 + x = 20 + 2x metre. Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 20 m okunur."
+      "explanation": "İki yatay bölüm 25 + 25 = 50 metredir. Geçit de 20 metre ekler."
     },
     {
-      "question": "Yaya Geçidinin Konumu ve Dolambaç örneğinde Geçidin yana kayması 100 m iken “Kapı hizasında geçit” için hangi değer elde edilir?",
+      "question": "Geçit yer değiştirdi, kapılar aynı kaldı. Hangisi kesinlikle değişmedi?",
       "options": [
-        "20 m",
-        "30 m",
-        "50 m"
+        "Yürüyüş süresi",
+        "İki kaldırımdaki toplam yol",
+        "Başlangıçla hedef arasındaki uzaklık"
       ],
-      "answer": 0,
-      "explanation": "Yerindeki geçitte yol = 20 m. Kaymış geçitte yol = x + 20 + x = 20 + 2x metre. Kapı hizasında geçit için 20 m, Kaydırılmış geçit için 220 m okunur."
+      "answer": 2,
+      "explanation": "Kapılar sabit olduğu için aralarındaki uzaklık aynı. Geçide uğrayarak aldığın yol ise değişebilir."
     }
   ],
   "next": [
     {
       "href": "kent-planlama.html",
       "title": "Bir Şehirde Kim Nereye Ulaşır?",
-      "why": "Bir Şehirde Kim Nereye Ulaşır? dersindeki örneği bu çalışmada kullandığın yürüme güzergâhı kavramıyla ilişkilendir."
+      "why": "Eşit uzaklıktaki iki binaya farklı uzunlukta yürümek gerektiğinde yaya erişimini nasıl ölçerdin?"
     },
     {
       "href": "geometrinin-temelleri.html",
       "title": "Geometrinin Temelleri",
-      "why": "Geometrinin Temelleri dersindeki örneği bu çalışmada kullandığın yürüme güzergâhı kavramıyla ilişkilendir."
+      "why": "Bir nokta ile bir doğru arasındaki dik uzaklığı çiz. Yolun hangi parçasının sokak genişliğini verdiğine dikkat et."
     }
   ],
   "sources": [
@@ -181,5 +186,17 @@ window.ACELYA_DIGEST["yaya-gecidinde-dolambac"] = {
       "note": "Kesintisiz geçiş, kaldırım, kavşak ve bekleme alanlarının birlikte değerlendirilmesini önerir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "30 m": {
+      "at": 560,
+      "question": "Karşıya geçişin tam ortasında ilk 40 metreyi hangi iki parçadan yürüdün?",
+      "description": "İlk kaldırımda 30 metre, geçitte 10 metre yürüdün. Sayaç 40 metre gösteriyor. Hedef önünde ve solunda."
+    },
+    "10 m": {
+      "at": 560,
+      "question": "İlk 20 metrenin ne kadarını kaldırımda, ne kadarını geçitte yürüdün?",
+      "description": "İlk kaldırımda 10 metre ilerledin, geçidin 10 metresini katettin. Karşı kaldırıma 10 metre var."
+    }
+  }
 };

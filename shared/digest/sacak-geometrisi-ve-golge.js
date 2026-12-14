@@ -5,82 +5,86 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır.",
-  "hook": "Güneş yükseldiğinde aynı yatay saçak pencerenin kaç metresini gölgeler? Düşey bir pencerenin yüksekliği iki metre.",
-  "predict": "Güneş 45 dereceye yükseldiğinde pencerenin ne kadarı gölgede kalır?",
+  "tagline": "Bir pencereye iki farklı saçak tak. Güneş yükselirken ışığın duvara değdiği noktayı izle. Gölge ne zaman camın alt kenarına varır?",
+  "hook": "Sabah pencerenin önündeki kitabını güneşten korumak için masanın kenarına çekiyorsun. Güneş yükseldikçe dışarıdaki saçak masayı gölgelemeye başlıyor. Yerdeki gölgen kısalırken camdaki gölge nasıl uzayabilir?",
+  "predict": "Güneş 45°’ye yükseldiğinde dört eşit pencere bölmesinin kaçı gölgede kalır? Seçtiğin saçağın hangi ölçüsünü kullandın?",
   "transfer": {
     "prompt": "Bir pencerenin üst kenarı yatay saçağın 30 cm altında. Cepheye tam karşıdan gelen güneşin yüksekliği 45 derece, saçak derinliği 80 cm. Pencerenin ne kadarı gölgede kalır?",
     "answer": "45 derecenin tanjantı 1 olduğu için gölge duvarda 80 cm aşağı uzanır. İlk 30 cm pencerenin üstündeki duvara düşer. Pencere yeterince yüksekse camın üstten 50 cm’lik kısmı gölgelenir."
   },
-  "bigIdea": "Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır. Pencere üzerinde sayılacak gölge pencerenin alt kenarında sona erer.",
+  "bigIdea": "Yatay saçağın ucundan geçen ışın duvara bir sınır çizer. Güneş cepheye tam karşıdan gelirken gölgenin düşey boyunu bulmak için saçağın derinliğini güneş yüksekliğinin tanjantıyla çarp.",
   "story": [
-    "Düşey bir pencerenin yüksekliği iki metre. Üst kenarında dışarı uzanan yatay saçağın derinliği bir tasarımda 0,5 m, diğerinde 1 m. Güneş ışınları cephenin karşısından geliyor. Güneşin ufukla yaptığı açıyı değiştir. Güneş ufka yakınken uzun saçak pencerenin tamamını örter mi?",
-    "Bir okulun batı cephesinde bu kesit hesabını kullanmadan önce güneşin pusula yönünü ve saatini hangi cephe çizimine işlemelisin? Güneş ışınlarının yatay izdüşümünün cepheye dik olduğu tek bir kesit ele alınır. Yandan gelen güneş, çevre gölgesi ve yayılı ışık modele girmez. Dik güneşte gölge neden iki metrenin üzerine çıkmıyor?"
+    "Önce pencereye yandan bak. Soldaki çizimde camı ince bir dikey çizgi olarak görüyorsun. Saçağın ucu ile duvar arasına yatay bir doğru çiz. Saçağın ucuna değen ışın duvara varıncaya kadar ne kadar aşağı inerse camın üstünden o kadarlık bir bölüm gölgede kalır.",
+    "Şimdi aynı pencerenin karşısına geç. Sağdaki görüntüde camı dört eşit bölmeye ayırdık. Her bölmenin yüksekliği yarım metre. Işıkla gölgenin birleştiği çizgiyi soldaki üçgenden sağdaki cama taşı. Güneş 45°’deyken gölgenin bittiği bölmeyi parmağınla göster.",
+    "İki gölgeyi karşılaştırmanın püf noktası hangi uzunluğun sabit kaldığını bulmak. Ayakta durduğunda boyun sabit, yatay zemindeki gölgen değişiyor. Saçakta yatay uzunluk sabit, bu kez gölgenin düştüğü yüzey dik. Aynı güneş iki ayrı üçgen kuruyor."
   ],
   "core": [
     {
-      "heading": "Güneş yüksekliği",
-      "body": "Güneş doğrultusuyla yatay düzlem arasındaki açı. Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır. Pencere üzerinde sayılacak gölge pencerenin alt kenarında sona erer.",
-      "formula": "Gölgeli pencere yüksekliği = en küçük(2 m, saçak derinliği × tan(güneş yüksekliği))."
+      "heading": "Yüksekliği ufuktan ölç",
+      "body": "Güneş yüksekliği bir açıdır. Ufukla aynı yönde 0°, tam tepede 90° olur. Işık cepheye tam karşıdan geldiğinde saçağın yatay kenarıyla sınır ışını arasında gördüğün açı da güneş yüksekliğine eşittir.",
+      "formula": "Gölgenin duvardaki boyu = saçak derinliği × tan α"
     },
     {
-      "heading": "Pencere üstündeki dik üçgen",
-      "body": "Dik üçgenin iki dik kenarı 45°'de eşittir. Pencere henüz gölge boyunu sınırlamaz. Güneş 45° yükseldiğinde tanjant birdir. Yarım metrelik saçak 0,5 metre, bir metrelik saçak 1 metre pencere yüksekliğini gölgeler."
+      "heading": "Tanjant bu üçgende neyi bölüyor?",
+      "body": "Işının duvara varıncaya kadar indiği düşey uzaklığı, aldığı yatay yola böl. Bu oran açının tanjantıdır. 45°’de oran 1 olur. Yarım metre ileri uzanan bir saçak bu açıda pencerenin tam yarım metresini örter."
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Güneş ışınlarının yatay izdüşümünün cepheye dik olduğu tek bir kesit ele alınır. Yandan gelen güneş, çevre gölgesi ve yayılı ışık modele girmez. Güneş ışınlarının bir engelle kesildiği bölge."
+      "heading": "Camın bittiği yerde ölçüm durur",
+      "body": "Gölge duvarda iki metreden daha aşağıya uzanabilir. Fakat bu pencerede gölge altında kalan camın yüksekliği en fazla iki metre. Saçakla pencerenin üst kenarı arasında bir duvar payı varsa önce bu payı gölge boyundan çıkar."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Saçağın Cepheye Düşürdüğü Gölge grafiğine dön</a>. Yatay eksen güneşin ufuktan yüksekliği (°), düşey eksen m. Kesikli çizgi Bir metre saçak durumunu gösterir.",
+    "intro": "<a href='#karsilastirma'>İki pencereyi yan yana aç</a>. İkisine de aynı açıyla ışık gelsin. Mavi alanın sınırını izle. Alt kenara ne zaman ulaştığını bulmak için grafiği ve tabloyu da açabilirsin.",
     "experiments": [
       {
-        "title": "Alçak güneşin kısa gölgesi",
-        "predict": "Güneş ufka yakınken uzun saçak pencerenin tamamını örter mi?",
-        "do": "“Güneşin ufuktan yüksekliği” sürgüsünde 15 ° değerini seç. Yarım metre saçak ile Bir metre saçak satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Güneşin ufuktan yüksekliği 15 ° değerinde Yarım metre saçak için 0,134 m, Bir metre saçak için 0,268 m okunur.",
-        "explain": "Alçak ışınlar saçağın altından pencereye ulaşır. Yarım ve bir metrelik tasarımlarda gölgelenen yükseklik sınırlıdır."
+        "title": "Sabahın ilk gölgesi",
+        "predict": "15°’de uzun saçak bir bölmenin tamamını gölgeler mi?",
+        "do": "Güneş yüksekliğini 15° seç. Sağ camdaki mavi şeridi ilk yatay kayıtla karşılaştır.",
+        "observe": "Bir metrelik saçak yaklaşık 0,268 m gölge yapar. İlk bölmenin yüksekliği 0,5 m.",
+        "explain": "Güneş alçaktayken sınır ışını duvara varana kadar az miktarda aşağı iner.",
+        "id": "deney-alcak-gunesin-kisa-golgesi"
       },
       {
-        "title": "Pencere üstündeki dik üçgen",
-        "predict": "Kırk beş derecede düşey gölge saçak derinliğiyle nasıl ilişkilidir?",
-        "do": "“Güneşin ufuktan yüksekliği” sürgüsünde 45 ° değerini seç. Yarım metre saçak ile Bir metre saçak satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Güneşin ufuktan yüksekliği 45 ° değerinde Yarım metre saçak için 0,5 m, Bir metre saçak için 1 m okunur.",
-        "explain": "Dik üçgenin iki dik kenarı 45°'de eşittir. Pencere henüz gölge boyunu sınırlamaz."
+        "title": "İkiz kenarları bul",
+        "predict": "Hangi açıda gölgenin boyunu ölçmek için yalnız saçak derinliğini bilmek yeter?",
+        "do": "45°’yi seç. İki camın gölgede kalan bölmelerini ayrı ayrı say.",
+        "observe": "Yarım metrelik saçakta bir, bir metrelik saçakta iki bölme gölgede.",
+        "explain": "45°’lik dik üçgende iki dik kenar eşit. Camın dışında kalan yatay uzunluğu camda düşey olarak okuyabilirsin.",
+        "id": "deney-pencere-ustundeki-dik-ucgen"
       },
       {
-        "title": "Alt kenara ulaşan gölge",
-        "predict": "Dik güneşte gölge neden iki metrenin üzerine çıkmıyor?",
-        "do": "“Güneşin ufuktan yüksekliği” sürgüsünde 75 ° değerini seç. Yarım metre saçak ile Bir metre saçak satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Güneşin ufuktan yüksekliği 75 ° değerinde Yarım metre saçak için 1,866 m, Bir metre saçak için 2 m okunur.",
-        "explain": "Bir metrelik saçak için geometrik gölge pencere altına uzanır. Grafikte yalnız pencere üstündeki kısmı sayılır."
+        "title": "Gölge alt kenarı aşarsa",
+        "predict": "75°’de saçağı iki katına çıkarınca camdaki gölge de iki katına çıkar mı?",
+        "do": "75°’yi seç. Sağ pencerenin altına bak ve iki camdaki mavi alanların yüksekliğini oku.",
+        "observe": "Solda yaklaşık 1,866 m, sağda tam 2 m cam gölgede. Sağdaki camın tamamı mavi.",
+        "explain": "Uzun saçak duvarda yaklaşık 3,732 m gölge oluşturuyor. Son 1,732 metresi pencerenin aşağısına düşüyor.",
+        "id": "deney-alt-kenara-ulasan-golge"
       }
     ]
   },
   "wow": [
     {
-      "title": "Alçak güneşin kısa gölgesi",
-      "body": "Alçak ışınlar saçağın altından pencereye ulaşır. Yarım ve bir metrelik tasarımlarda gölgelenen yükseklik sınırlıdır. Yarım metre saçak için 0,134 m, Bir metre saçak için 0,268 m okunur."
+      "title": "Öğle güneşi ve dik duvar",
+      "body": "Yere saplı bir çubuğun gölgesi kısalırken bir sundurmanın duvara düşürdüğü gölge uzayabilir. Bir çizimde yatay, diğerinde düşey kenarı arıyorsun."
     },
     {
-      "title": "Pencere üstündeki dik üçgen",
-      "body": "Dik üçgenin iki dik kenarı 45°'de eşittir. Pencere henüz gölge boyunu sınırlamaz. Yarım metre saçak için 0,5 m, Bir metre saçak için 1 m okunur."
+      "title": "Tam kapanma nerede?",
+      "body": "Bir metrelik saçakta tanjant 2 olduğunda gölge alt kenara ulaşır. Bu da yaklaşık 63,4° eder. Sürgüdeki 60° ile 75° arasında saklanan eşiği buldun."
     },
     {
-      "title": "Alt kenara ulaşan gölge",
-      "body": "Bir metrelik saçak için geometrik gölge pencere altına uzanır. Grafikte yalnız pencere üstündeki kısmı sayılır. Yarım metre saçak için 1,866 m, Bir metre saçak için 2 m okunur."
+      "title": "Gölgede de ışık var",
+      "body": "Camın tamamı mavi olduğunda doğrudan ışın pencereye ulaşamaz. Oda yine de karşıdaki açık renkli bir duvardan ya da gökyüzünden ışık alabilir."
     }
   ],
   "worked": {
-    "title": "Pencere üstündeki dik üçgen",
-    "prompt": "Düşey bir pencerenin yüksekliği iki metre. Üst kenarında dışarı uzanan yatay saçağın derinliği bir tasarımda 0,5 m, diğerinde 1 m. Güneş ışınları cephenin karşısından geliyor. Güneşin ufukla yaptığı açıyı değiştir. Güneşin ufuktan yüksekliği 45 ° için Yarım metre saçak ve Bir metre saçak değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Pencere saçaktan aşağıda başlarsa",
+    "prompt": "Saçak 1 m dışarı uzanıyor. Pencere üst kenarı saçaktan 0,25 m aşağıda. Güneş yüksekliği 45° olduğunda iki metrelik camın ne kadarı gölgede kalır?",
     "steps": [
-      "Güneşin ufuktan yüksekliği 45 ° için iki durumu aynı birimle yaz. Gölgeli pencere yüksekliği = en küçük(2 m, saçak derinliği × tan(güneş yüksekliği)).",
-      "Güneş 45° yükseldiğinde tanjant birdir. Yarım metrelik saçak 0,5 metre, bir metrelik saçak 1 metre pencere yüksekliğini gölgeler.",
-      "Çizelgenin 45 ° satırında hesabı denetle. Yarım metre saçak için 0,5 m, Bir metre saçak için 1 m okunur."
+      "45°’de tanjant 1. Gölge duvarda saçaktan başlayarak 1 m aşağıya iner.",
+      "İlk 0,25 m duvarın üstünde. Cama ulaşan bölüm 1 − 0,25 = 0,75 m.",
+      "0,75 m’yi 2 m’ye bölerek 0,375 oranını elde et."
     ],
-    "result": "Yarım metre saçak için 0,5 m, Bir metre saçak için 1 m okunur. Dik üçgenin iki dik kenarı 45°'de eşittir. Pencere henüz gölge boyunu sınırlamaz."
+    "result": "Camın %37,5’i gölgede. Aynı saçak camın hemen üstünde olsaydı bu oran %50 olurdu."
   },
   "misconceptions": [
     {
@@ -117,7 +121,7 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Bir okulun batı cephesinde bu kesit hesabını kullanmadan önce güneşin pusula yönünü ve saatini hangi cephe çizimine işlemelisin? Güneş ışınlarının yatay izdüşümünün cepheye dik olduğu tek bir kesit ele alınır. Yandan gelen güneş, çevre gölgesi ve yayılı ışık modele girmez."
+      "Bir binanın aynı uzunluktaki kuzey ve batı saçaklarını karşılaştırmak istiyorsun. Güneşin yüksekliği dışında hangi yön bilgisini istersin? Işınların cepheye yandan gelmesi durumunda cepheye dik çizdiğin kesitteki açının neden değişebileceğini bir plan üzerinde göster."
     ],
     "topics": [
       "Güneş yüksekliği",
@@ -127,34 +131,34 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
   },
   "quiz": [
     {
-      "question": "Pencere tamamen gölgelendiğinde grafik niçin yataylaşır?",
+      "question": "Yarım metrelik saçak 45°’de ne kadar gölge yapar?",
       "options": [
-        "Ölçüm yalnız iki metrelik pencereyi kapsar",
-        "Güneş açısı artık değişmez",
-        "Saçak derinliği sıfıra iner"
+        "0,25 m",
+        "0,50 m",
+        "1,00 m"
       ],
-      "answer": 0,
-      "explanation": "Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır. Pencere üzerinde sayılacak gölge pencerenin alt kenarında sona erer. Dik üçgenin iki dik kenarı 45°'de eşittir. Pencere henüz gölge boyunu sınırlamaz."
+      "answer": 1,
+      "explanation": "45°’de tanjant 1 olduğu için düşey gölge yatay saçakla aynı uzunlukta."
     },
     {
-      "question": "Saçağın Cepheye Düşürdüğü Gölge örneğinde Güneşin ufuktan yüksekliği 15 ° iken “Bir metre saçak” için hangi değer elde edilir?",
+      "question": "Saçak derinliği 1 m. Duvarda 3 m gölge var. İki metrelik camın ne kadarı gölgede?",
       "options": [
-        "0,268 m",
-        "1,268 m",
-        "2,268 m"
+        "1 m",
+        "2 m",
+        "3 m"
       ],
-      "answer": 0,
-      "explanation": "Gölgeli pencere yüksekliği = en küçük(2 m, saçak derinliği × tan(güneş yüksekliği)). Yarım metre saçak için 0,134 m, Bir metre saçak için 0,268 m okunur."
+      "answer": 1,
+      "explanation": "Gölge alt kenarın ötesine geçse bile ölçtüğün camın yüksekliği iki metre."
     },
     {
-      "question": "Saçağın Cepheye Düşürdüğü Gölge örneğinde Güneşin ufuktan yüksekliği 75 ° iken “Yarım metre saçak” için hangi değer elde edilir?",
+      "question": "Güneşin hangi özelliği bu kesitin kullanılabilirliğini etkiler?",
       "options": [
-        "1,866 m",
-        "2,866 m",
-        "4,665 m"
+        "Cepheye göre yönü",
+        "Pencerenin rengi",
+        "Camın kalınlığı"
       ],
       "answer": 0,
-      "explanation": "Gölgeli pencere yüksekliği = en küçük(2 m, saçak derinliği × tan(güneş yüksekliği)). Yarım metre saçak için 1,866 m, Bir metre saçak için 2 m okunur."
+      "explanation": "Bu hesapta gelen ışının yatay izdüşümünü cepheye dik kabul ediyoruz."
     }
   ],
   "next": [
@@ -181,5 +185,17 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
       "note": "Yapının yerleşimi, pencere açıklıkları ve aydınlatma arasındaki ilişkiyi gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "0,5 metre": {
+      "at": 500,
+      "question": "30°’de gölgenin sınırı ilk bölmenin alt kenarına ulaştı mı?",
+      "description": "Yarım metrelik saçak yaklaşık 0,29 m gölge veriyor. İlk yarım metrelik bölmenin bir kısmı hâlâ aydınlık."
+    },
+    "1 metre": {
+      "at": 500,
+      "question": "30°’de birinci bölme mi, ikinci bölme mi kısmen aydınlık kalıyor?",
+      "description": "Gölge yaklaşık 0,58 m aşağı inmiş. İlk bölmenin tümü ve ikinci bölmenin küçük bir parçası gölgede."
+    }
+  }
 };

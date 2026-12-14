@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
-  "predict": "Hangi yönde daha çok tam parça çıkar, kenarda nasıl bir şerit kalır?",
+  "predict": "Seçtiğin levhada bütün parçaları yatay mı, düşey mi yerleştirirsen daha çok tam parça çıkar? Altta kaç santimetrelik şerit kalır?",
   "transfer": {
     "prompt": "Bir kartondan 5 × 3 cm boyutunda etiketler keseceksin. Kenarları kartona paralel tutarsan 10 × 6 cm ve 12 × 5 cm kartonların ikisinden de dört etiket çıkar mı?",
     "answer": "İlkinde uzun kenarları yatay tutarak iki sıra, iki sütun yerleştirebilirsin. İkincisinde her etiketi çevirip 3 cm’lik kenarları yan yana dizersen tek sırada dört tane sığar. Kesim payı yoksa ikisinde de artık kalmaz."
@@ -10,86 +10,92 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı dikdörtgen parçayı doksan derece çevirmek levhadan alınan parça sayısını ne zaman değiştirir? Kenar ölçüleri tam parça sayısına aşağı yuvarlanır.",
-  "hook": "Aynı dikdörtgen parçayı doksan derece çevirmek levhadan alınan parça sayısını ne zaman değiştirir? Yüksekliği 60 cm olan bir levhadan 24 × 18 cm dikdörtgenler kesilecek.",
-  "bigIdea": "Kenar ölçüleri tam parça sayısına aşağı yuvarlanır. İki yön için satır ve sütun sayılarını ayrı çarpmak, yalnız alan bölmesinin sakladığı kenar artıklarını açığa çıkarır.",
+  "tagline": "72 × 60 cm’lik bir levhaya on parça sığacak kadar alan var. Bütün parçaları aynı yöne çevirince neden dokuzda kalıyorsun? Son sırayı döndürmeyi dene.",
+  "hook": "Kâğıt üzerinde hesap tam tutuyor. Bir levhanın alanını tek parçanın alanına bölüyorsun ve sonuç 10 çıkıyor. Parçaları yan yana dizdiğinde ise onuncu parça için bir türlü yer açılmıyor. Alan nerede kaldı?",
+  "bigIdea": "Alan hesabı en fazla kaç parça elde edebileceğine bir sınır koyar. O sayıya ulaşmak için kenarların da uyduğu bir yerleşim göstermen gerekir. Bazen bir tek sıranın yönünü değiştirmen yeter.",
   "story": [
-    "Yüksekliği 60 cm olan bir levhadan 24 × 18 cm dikdörtgenler kesilecek. Levhanın enini seç. Bir düzende bütün parçaların uzun kenarı yatay, öbüründe düşey. Her düzen kendi içinde paralel satırlardan oluşuyor. Dar levhada bir parçayı çevirmek iki satır düzenini nasıl etkiler?",
-    "Ahşap damar yönü parçayı döndürmeyi engelliyorsa bir tasarımcı hangi ölçüyü değiştirerek kesim firesini azaltmayı deneyebilir? Testere izi ve kusurlar sıfır kabul edilir. Yalnız iki tek yönlü dizilim denenir. Karışık yönlü bir yerleşimin veya farklı kesim planının daha iyi olması mümkündür. En doksan altıya ulaştığında hangi yerleşim daha çok parça verir?"
+    "Atölyede on tane aynı boyda çekmece önü isteniyor. Elinde 72 × 60 cm’lik bir levha var. Parçaların her biri 24 × 18 cm. Bir sıraya yan yana üç tane koyduğunda 72 cm tam doluyor. Üç sıra tamamlanınca dokuz çekmece hazır. Geriye kalanın alanını ölçüyorsun. Tuhaf, tam bir parçalık yer var.",
+    "Artığı gözünün önüne getir. 72 cm uzunluğunda ama yalnız 6 cm genişliğinde bir şerit. Dikdörtgenin kısa kenarı bile 18 cm. Şeridi parçalayıp yapıştırma iznin yoksa tek başına işine yaramıyor. Yine de bu durum levhadan onuncu parçanın hiç çıkmayacağını kanıtlamaz.",
+    "Henüz hiçbir kesim yapmadığını varsay. İlk iki sırayı olduğu gibi bırak. Üçüncü sıranın 18 santimetresiyle alttaki 6 santimetreyi birleştir. Açılan alana parçaların uzun kenarını dik yerleştirdiğinde bir sıraya kaç tane sığıyor? Çözümü bulduğunda ilk iki düzenden hangisinin kuralını değiştirdiğine dikkat et."
   ],
   "core": [
     {
-      "heading": "Fire",
-      "body": "İstenen parçaya dönüşmeyen malzeme alanı. Kenar ölçüleri tam parça sayısına aşağı yuvarlanır. İki yön için satır ve sütun sayılarını ayrı çarpmak, yalnız alan bölmesinin sakladığı kenar artıklarını açığa çıkarır.",
-      "formula": "Uzun kenar yatayken sayı = ⌊en/24⌋ × ⌊60/18⌋. Düşeyken sayı = ⌊en/18⌋ × ⌊60/24⌋."
+      "heading": "Alanla bir üst sınır koy",
+      "body": "Levhanın alanı 4.320 cm². Tek parçanın alanı 432 cm². Parçalar üst üste binemez. Bu yüzden on bir parçanın kaplayacağı alan levhaya sığmaz. On parçanın mümkün olup olmadığıysa bir yerleşim sorusu.",
+      "formula": "Tam parça sayısı ≤ levha alanı / parça alanı"
     },
     {
-      "heading": "Aynı alanda farklı yerleşim",
-      "body": "Bir yönün ek sütun kazancı diğer yöndeki satır kaybını kapatmaya yetmeyebilir. Tam sayı koşulu sonucu değiştirir. En 72 cm ise yatay düzende 3 sütun × 3 satır = 9 parça, düşey düzende 4 sütun × 2 satır = 8 parça çıkar. Levha alanları iki durumda aynıdır."
+      "heading": "Sıraya ve sütuna ayrı ayrı bak",
+      "body": "Uzun kenar yatayken en boyunca 24 cm, yükseklik boyunca 18 cm ilerle. Kesirli sıra veya yarım sütun kullanamayacağın için her bölümün yalnız tam kısmını al. Parçayı döndürdüğünde iki kenarın görevleri de değişir.",
+      "formula": "72 × 60 cm levhada yatay dizilim = ⌊72/24⌋ × ⌊60/18⌋ = 3 × 3"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Testere izi ve kusurlar sıfır kabul edilir. Yalnız iki tek yönlü dizilim denenir. Karışık yönlü bir yerleşimin veya farklı kesim planının daha iyi olması mümkündür. Damar, desen veya kullanım gereği parçanın dönüşünü sınırlayan koşul."
+      "heading": "Fireyi birimle anlat",
+      "body": "Artık tek bir tam şerit hâlinde kaldığında boyunu ve enini çarparak alanını bulabilirsin. Düzensiz boşluklar varsa levhanın alanından tamamlanan parçaların toplam alanını çıkar. Bu ders kesim izini ve malzeme kusurlarını hesaba katmıyor.",
+      "formula": "Fire oranı = artan alan / başlangıç alanı"
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Levha Yerleşiminde Kesim Firesi grafiğine dön</a>. Yatay eksen levha eni (cm), düşey eksen parça. Kesikli çizgi Uzun kenar düşey durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Levhanın enini değiştir</a>. Animasyonda en 72 cm idi ve yüksekliği seçtin. Burada yükseklik daima 60 cm. İki ekranı eşleştirmek için animasyonda 72 × 60 cm, atölyede 72 cm seç.",
     "experiments": [
       {
-        "title": "Dar levhada iki yön",
-        "predict": "Dar levhada bir parçayı çevirmek iki satır düzenini nasıl etkiler?",
-        "do": "“Levha eni” sürgüsünde 48 cm değerini seç. Uzun kenar yatay ile Uzun kenar düşey satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Levha eni 48 cm değerinde Uzun kenar yatay için 6 parça, Uzun kenar düşey için 4 parça okunur.",
-        "explain": "Kısa kenarı düşey çevirmek daha çok satır verir, fakat sütun sayısı da eni ayrı böldüğü için ayrıca kontrol edilir."
+        "id": "deney-dar-levhada-iki-yon",
+        "title": "Dar levhada ilk tahmin",
+        "predict": "48 cm eninde iki planın hangisinde bir sıraya daha çok parça girer?",
+        "do": "Sürgüyü 48 cm’ye çek. Her iki planda da önce tek bir sıra düşün. Sonra yüksekliğe kaç sıra sığdığına bak.",
+        "observe": "İki planda da bir sıraya iki parça sığıyor. Yatay planda üç, düşey planda iki sıra olduğu için toplamlar altı ve dört.",
+        "explain": "Düşey yerleşimde bir sıradaki iki parçanın kapladığı en 36 cm. Kalan 12 cm üçüncü parçayı almaya yetmiyor."
       },
       {
-        "title": "Aynı alanda farklı yerleşim",
-        "predict": "Yetmiş iki santimde alan aynıyken sonuç neden bir parça ayrılır?",
-        "do": "“Levha eni” sürgüsünde 72 cm değerini seç. Uzun kenar yatay ile Uzun kenar düşey satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Levha eni 72 cm değerinde Uzun kenar yatay için 9 parça, Uzun kenar düşey için 8 parça okunur.",
-        "explain": "Bir yönün ek sütun kazancı diğer yöndeki satır kaybını kapatmaya yetmeyebilir. Tam sayı koşulu sonucu değiştirir."
+        "id": "deney-ayni-alanda-farkli-yerlesim",
+        "title": "Aynı sayı, farklı boşluk",
+        "predict": "En 60 cm’ye çıktığında iki planda da altı parça elde edersen artan alanların şekli de aynı mı olur?",
+        "do": "60 cm ayarını seç. Yatay ve düşey dizilimlerin kapladığı dikdörtgenlerin kenarlarını ayrı ayrı bul.",
+        "observe": "Yatay yerleşim 48 × 54 cm, düşey yerleşim 54 × 48 cm kaplıyor. Kalan boşluklardan biri ötekinin döndürülmüş hâli.",
+        "explain": "Kare levhada parçaların yönünü değiştirdiğinde satır ve sütun sayıları yer değiştiriyor. Elde ettiğin toplam korunuyor."
       },
       {
-        "title": "Geniş levhanın son satırı",
-        "predict": "En doksan altıya ulaştığında hangi yerleşim daha çok parça verir?",
-        "do": "“Levha eni” sürgüsünde 96 cm değerini seç. Uzun kenar yatay ile Uzun kenar düşey satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Levha eni 96 cm değerinde Uzun kenar yatay için 12 parça, Uzun kenar düşey için 10 parça okunur.",
-        "explain": "Doksan altı santimde yatay dört sütun ve üç satırla on iki parça alınır. Düşey iki satırda on parça verir."
+        "id": "deney-genis-levhanin-son-satiri",
+        "title": "On iki santimetre ne kazandırdı?",
+        "predict": "En 72 cm’den 84 cm’ye çıkınca yeni bir parça için yer açılır mı?",
+        "do": "72, 84 ve 96 cm ayarlarını sırayla seç. Tek bir yeni sütunun toplamı nasıl değiştirdiğini izle.",
+        "observe": "İlk iki ayarda sayılar dokuz ve sekizde kalıyor. 96 cm’ye vardığında yatay planda on iki, düşeyde on parça var.",
+        "explain": "Yatay dördüncü sütun için 96 cm, düşey beşinci sütun için 90 cm gerekli. 84 cm en bu iki eşiğin de altında."
       }
     ]
   },
   "wow": [
     {
-      "title": "Dar levhada iki yön",
-      "body": "Kısa kenarı düşey çevirmek daha çok satır verir, fakat sütun sayısı da eni ayrı böldüğü için ayrıca kontrol edilir. Uzun kenar yatay için 6 parça, Uzun kenar düşey için 4 parça okunur."
+      "title": "Onuncu parçanın saklandığı yer",
+      "body": "Son yatay sırayı çizimden sil. Üç parçanın yerine dört düşey parça koy. Aynı levhada üç artı üç artı dört, alanın izin verdiği on parçayı veriyor."
     },
     {
-      "title": "Aynı alanda farklı yerleşim",
-      "body": "Bir yönün ek sütun kazancı diğer yöndeki satır kaybını kapatmaya yetmeyebilir. Tam sayı koşulu sonucu değiştirir. Uzun kenar yatay için 9 parça, Uzun kenar düşey için 8 parça okunur."
+      "title": "Daha küçük levhanın üstünlüğü",
+      "body": "Sadece düşey yerleşimi deneyeceksen 72 × 60 ve 72 × 48 cm levhaların ikisinden de sekiz parça çıkıyor. İkinci levhada bunu hiç şerit artırmadan başarıyorsun."
     },
     {
-      "title": "Geniş levhanın son satırı",
-      "body": "Doksan altı santimde yatay dört sütun ve üç satırla on iki parça alınır. Düşey iki satırda on parça verir. Uzun kenar yatay için 12 parça, Uzun kenar düşey için 10 parça okunur."
+      "title": "Artan şeride başka bir iş ver",
+      "body": "6 × 72 cm’lik şeridi ikinci bir siparişte kullanabilirsen atölyenin toplam malzeme kaybı değişir. Bu derste fireyi yalnız ilk siparişten arta kalan alan olarak saydık."
     }
   ],
   "worked": {
-    "title": "Aynı alanda farklı yerleşim",
-    "prompt": "Yüksekliği 60 cm olan bir levhadan 24 × 18 cm dikdörtgenler kesilecek. Levhanın enini seç. Bir düzende bütün parçaların uzun kenarı yatay, öbüründe düşey. Her düzen kendi içinde paralel satırlardan oluşuyor. Levha eni 72 cm için Uzun kenar yatay ve Uzun kenar düşey değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "On parçayı sığdır ve en iyi olduğunu göster",
+    "prompt": "Yönleri karıştırmana izin veriliyor. Kesim izi yok. 72 × 60 cm levhadan 24 × 18 cm boyutunda kaç tam parça çıkarabileceğini bir çizimle ve alan hesabıyla göster.",
     "steps": [
-      "Levha eni 72 cm için iki durumu aynı birimle yaz. Uzun kenar yatayken sayı = ⌊en/24⌋ × ⌊60/18⌋. Düşeyken sayı = ⌊en/18⌋ × ⌊60/24⌋.",
-      "En 72 cm ise yatay düzende 3 sütun × 3 satır = 9 parça, düşey düzende 4 sütun × 2 satır = 8 parça çıkar. Levha alanları iki durumda aynıdır.",
-      "Çizelgenin 72 cm satırında hesabı denetle. Uzun kenar yatay için 9 parça, Uzun kenar düşey için 8 parça okunur."
+      "İki yatay sıra çiz. Yükseklik 2 × 18 = 36 cm. Her sıraya üç tane yerleştirince altı parça elde edersin.",
+      "Kalan alan 72 × 24 cm. Parçaları çevir. 18 cm’lik kenarları yan yana getirince dört parça daha sığar.",
+      "On parçanın alanı 10 × 432 = 4.320 cm². Levhanın tamamını kullandın. On birinci parça için alan kalmadı."
     ],
-    "result": "Uzun kenar yatay için 9 parça, Uzun kenar düşey için 8 parça okunur. Bir yönün ek sütun kazancı diğer yöndeki satır kaybını kapatmaya yetmeyebilir. Tam sayı koşulu sonucu değiştirir."
+    "result": "Önce bir plan göstererek on parçanın mümkün olduğunu buldun. Sonra alan hesabıyla bundan daha fazlasının sığmayacağını gösterdin."
   },
   "misconceptions": [
     {
-      "myth": "Alanları bölmek her zaman tam kesim sayısını verir.",
-      "truth": "Parçaların en ve boy olarak sığması ayrı koşullardır, kenarlarda kullanılamayan şerit kalabilir."
+      "myth": "Parça alanı levha alanını tam bölüyorsa hiç fire kalmaz.",
+      "truth": "Altı santimetrelik şeridin alanı tek parça kadardır ama en kısa kenarı bile sığmaz. Yerleşimi değiştirmek gerekebilir."
     },
     {
-      "myth": "İki yönü denemek en iyi kesim planını kanıtlar.",
-      "truth": "Burada karışık yönlü yerleşimler ve başka kesim düzenleri taranmadı."
+      "myth": "Artan her santimetre üretimi artırır.",
+      "truth": "Bir sütun ekleyebilmek için parçanın kaplayacağı enin tamamına ulaşmalısın. 72 ve 84 cm ayarları bunu gösterir."
     }
   ],
   "glossary": [
@@ -117,7 +123,7 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Ahşap damar yönü parçayı döndürmeyi engelliyorsa bir tasarımcı hangi ölçüyü değiştirerek kesim firesini azaltmayı deneyebilir? Testere izi ve kusurlar sıfır kabul edilir. Yalnız iki tek yönlü dizilim denenir. Karışık yönlü bir yerleşimin veya farklı kesim planının daha iyi olması mümkündür."
+      "Yeni siparişte desenlerin aynı yönde akması istenirse karışık planı kullanabilir misin? Önce hangi dönüşlere izin verildiğini yaz, ardından o kurala uyan en iyi yerleşimi bul. Bir tasarım koşulunun üretim miktarını nasıl değiştirdiğini karşılaştır."
     ],
     "topics": [
       "Fire",
@@ -127,46 +133,46 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
   },
   "quiz": [
     {
-      "question": "Hangi hesap tek yönlü yerleşimde geçerli parça sayısını verir?",
+      "question": "72 cm boyunca 18 cm’lik kaç kısa kenar yan yana gelir?",
       "options": [
-        "Tam sütun sayısı × tam satır sayısı",
-        "İki kenar oranının toplamı",
-        "Levha alanına en yakın tam sayı"
+        "Üç",
+        "Dört",
+        "Beş"
       ],
-      "answer": 0,
-      "explanation": "Kenar ölçüleri tam parça sayısına aşağı yuvarlanır. İki yön için satır ve sütun sayılarını ayrı çarpmak, yalnız alan bölmesinin sakladığı kenar artıklarını açığa çıkarır. Bir yönün ek sütun kazancı diğer yöndeki satır kaybını kapatmaya yetmeyebilir. Tam sayı koşulu sonucu değiştirir."
+      "answer": 1,
+      "explanation": "Dört kısa kenar 4 × 18 = 72 cm eder. En tamamen doldu."
     },
     {
-      "question": "Levha Yerleşiminde Kesim Firesi örneğinde Levha eni 48 cm iken “Uzun kenar düşey” için hangi değer elde edilir?",
+      "question": "72 × 60 cm levhanın altındaki tam şerit 6 cm yüksekliğinde. Fire oranı kaç?",
       "options": [
-        "4 parça",
-        "6 parça",
-        "10 parça"
+        "%6",
+        "%12",
+        "%10"
       ],
-      "answer": 0,
-      "explanation": "Uzun kenar yatayken sayı = ⌊en/24⌋ × ⌊60/18⌋. Düşeyken sayı = ⌊en/18⌋ × ⌊60/24⌋. Uzun kenar yatay için 6 parça, Uzun kenar düşey için 4 parça okunur."
+      "answer": 2,
+      "explanation": "Şerit tüm eni kaplıyor. Yükseklik oranı 6/60 = 0,1 olduğu için alanın %10’u kaldı."
     },
     {
-      "question": "Levha Yerleşiminde Kesim Firesi örneğinde Levha eni 96 cm iken “Uzun kenar yatay” için hangi değer elde edilir?",
+      "question": "Alan hesabı on parça veriyor. Bu hedefe ulaşıldığını hangi kanıt gösterir?",
       "options": [
-        "12 parça",
-        "18 parça",
-        "30 parça"
+        "Ölçülü ve çakışmasız bir plan",
+        "Yalnız alanların bölümü",
+        "Tek yönde dokuz parça çıkması"
       ],
       "answer": 0,
-      "explanation": "Uzun kenar yatayken sayı = ⌊en/24⌋ × ⌊60/18⌋. Düşeyken sayı = ⌊en/18⌋ × ⌊60/24⌋. Uzun kenar yatay için 12 parça, Uzun kenar düşey için 10 parça okunur."
+      "explanation": "Üst sınıra gerçekten erişilebildiğini, bütün parçaları levhaya yerleştirerek gösterirsin."
     }
   ],
   "next": [
     {
       "href": "geometrinin-temelleri.html",
       "title": "Geometrinin Temelleri",
-      "why": "Geometrinin Temelleri dersindeki örneği bu çalışmada kullandığın fire kavramıyla ilişkilendir."
+      "why": "Üçgenleri taşıyarak alanı korurken çevrenin ve kenarların nasıl değiştiğini araştır."
     },
     {
       "href": "uretim-planlama-ve-endustri-muhendisligi.html",
       "title": "Üretim Planlama",
-      "why": "Üretim Planlama dersindeki örneği bu çalışmada kullandığın fire kavramıyla ilişkilendir."
+      "why": "Malzeme sınırına sipariş miktarını da ekleyerek hangi parçadan kaç tane üreteceğini düşün."
     }
   ],
   "sources": [
@@ -181,5 +187,17 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
       "note": "Kaynağında azaltma, tekrar kullanım ve geri dönüşüm arasındaki işlev farklarını açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "72 × 60 cm": {
+      "at": 825,
+      "question": "Solda üç yatay sıranın sonuncusunu kaldırırsan 6 cm’lik şeritle birlikte kaç santimetre yer açılır?",
+      "description": "Solda dokuz parça yerleşmiş durumda. Üçüncü sıra 18 cm, altındaki boşluk 6 cm. Bu ikisi birlikte düşey bir sıra için 24 cm bırakıyor."
+    },
+    "72 × 48 cm": {
+      "at": 825,
+      "question": "Her iki planda da iki sıra var. Sağdaki sıraların hangi ölçüsü levhayı tam doldurdu?",
+      "description": "İki planda da iki sıra var. Soldaki iki sıra 36 cm, sağdaki iki sıra 48 cm yüksekliğe ulaşıyor. Sağda boş şerit kalmıyor."
+    }
+  }
 };

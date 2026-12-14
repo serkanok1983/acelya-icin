@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bir İyileştirmenin Karbon Geri Ödeme Süresi · Açelya’nın Yeri</title>
-  <meta name="description" content="İyileştirme başta ek salıma yol açıyorsa birikimli iklim etkisi ne zaman düşer? Geri ödeme anında başlangıçtaki ek salım, işletmede o güne kadar biriken tasarrufa eşit olur.">
+  <meta name="description" content="Evi yalıtmak ilk gün ek salıma yol açıyor. Sonraki yıllarda daha az enerji gerekiyor. İki hesabın eşitlendiği yılı bul, ardından bir yıl daha izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -15,17 +15,17 @@
 </head>
 <body class="app-page" data-page="karbon-geri-odeme-suresi">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Bir İyileştirmenin Karbon Geri Ödeme Süresi</h1><p>İyileştirme başta ek salıma yol açıyorsa birikimli iklim etkisi ne zaman düşer?</p></header>
+    <header class="lesson-intro"><h1>Bir İyileştirmenin Karbon Geri Ödeme Süresi</h1><p>Aynı evin yalıtımlı ve yalıtımsız iki geleceğini karşılaştır. Bugünkü ek salımı daha düşük yıllık salımla kaç yılda dengeleyebilirsin?</p></header>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="yıl" data-unit="kg CO₂e" aria-labelledby="karsilastirma-baslik">
-      <h2 id="karsilastirma-baslik">Kesişmedeki iki hesap</h2>
-      <p>İki bina seçeneği aynı hizmeti veriyor. Mevcut düzende yıllık işletme salımı 100 kg CO₂e. Ek iyileştirme başlangıçta 120 kg CO₂e gerektiriyor ama işletme salımını yılda 70 kg CO₂e düzeyine indiriyor.</p>
+      <h2 id="karsilastirma-baslik">Bina kaç yıl kullanılıyor?</h2>
+      <p>Atölye 120 kg CO₂e başlangıç salımıyla açılıyor. Bina aynı hizmeti verirken yıllık işletme salımı mevcut düzende 100, yalıtımdan sonra 70 kg CO₂e. Kullanım süresini seçip iki toplamı karşılaştır.</p>
       <div class="cevre-panel">
         <fieldset><legend><label for="girdi">İşletmede geçen süre (yıl)</label></legend>
           <output for="girdi">4 yıl</output>
           <input aria-label="İşletmede geçen süre" id="girdi" type="range" min="0" max="4" value="2" step="1">
         </fieldset>
         <figure>
-          <figcaption>İşletmede geçen süre (yıl) boyunca kg CO₂e cinsinden karşılaştırma</figcaption>
+          <figcaption>Geçen yıllara göre iki seçeneğin birikimli salımı (kg CO₂e)</figcaption>
           <p class="cevre-key"><span>Mevcut düzen</span><span>Başlangıçta iyileştirme</span></p>
           <canvas aria-hidden="true"></canvas>
         </figure>
@@ -43,7 +43,7 @@
         </details>
       </div>
     </section>
-    <section><h2>Hesabın dayanağı</h2><p>Geri ödeme anında başlangıçtaki ek salım, işletmede o güne kadar biriken tasarrufa eşit olur. Eşitlikten sonraki yorum seçilen inceleme süresine bağlıdır.</p><p>Mevcut birikim = 100 × yıl. İyileştirme birikimi = 120 + 70 × yıl. Eşitlik yılı = 120 / (100 − 70).</p><p>Bu örnekte yıllık salımlar sabit, ortak geçmiş salımlar dışarıda ve bakım etkileri eşittir. Gerçek şebeke bileşimi, malzeme ömrü ve değişen kullanım geri ödeme anını kaydırabilir.</p></section>
+    <section><h2>Hesabın dayanağı</h2><p>İlk gün yalnız yalıtım seçeneğine 120 kg CO₂e ekliyoruz. Her yıl mevcut seçeneğe 100, yalıtımlı seçeneğe 70 kg CO₂e yazıyoruz.</p><p>Yalıtımlı evin toplamından mevcut evinkini çıkarırsan 120 − 30 × yıl sayısı elde edersin.</p><p>Yıllık salımların sabit, hizmetin ve bakımın iki seçenekte aynı olduğunu varsayıyoruz. Kullanım değişirse her yılı kendi verisiyle yeniden hesaplamak gerekir.</p></section>
   </main>
 </body>
 </html>

@@ -310,75 +310,81 @@
   );
   add(
     "kok-bolgesi-su-deposu",
-    "Köklerin altındaki depo",
-    "Kök bölgesi dolana kadar yağmur orada birikir. Eşit yağmurun iki toprakta farklı miktarda derine süzüldüğünü kesitte izle.",
+    "Yağmur ne zaman köklerin altına sızar?",
+    "İki parselin de sınırı 60 mm. Yağmur başlamadan önce sağdaki bitkinin köklerinde ne kadar yer kaldığını bul. Sonra aynı yağmuru iki parsele de yağdır.",
     [
-      [
-        "İki başlangıcı gör",
-        "İki parselin 60 mm kullanılabilir kapasitesi vardır. Biri 15, diğeri 45 mm ile başlar.",
-      ],
-      [
-        "Yağışı ekle",
-        "Yağış boyunca her iki depoya aynı miktar gelir. Nemli parsel 15 mm eklendiğinde kapasitesine ulaşır.",
-      ],
-      [
-        "Depodan taşanı bul",
-        "Kuru toprakta 45 mm tutulur. Nemli toprakta 60 mm kalır ve 15 mm kök bölgesinin altına iner.",
-      ],
+      ["Boşluğu ölç", "Sağdaki ölçeklerde mavi bölüm eski suyu gösteriyor. Her çentik 15 mm. Soldaki depoda üç, sağdakinde bir çentiklik boşluk var."],
+      ["Sınırı izle", "Turkuaz bölüm bu yağmurdan kalan su. Sağdaki ölçekte üst çizgiye geldiğinde yağmurun sürüp sürmediğine bak."],
+      ["Suyu izle", "Köklerin altında biriken miktarı yeni tutulan suya ekle. Bu iki sayının toplamı her parselde neye eşit?"],
     ],
     (g, t) => {
-      const rain = (g.choice ? 15 : 30) * ease(t);
-      for (let i = 0; i < 2; i++) {
-        const x = 89 + i * 370,
-          old = i ? 45 : 15,
-          fill = Math.min(60, old + rain);
-        cloud(g, x + 90, 64);
-        for (let j = 0; j < (g.choice ? 3 : 6); j++)
-          if (t < 0.96) droplet(g, x + 22 + j * 27, 84 + ((j * 0.17 + t * 2) % 1) * 45, blue, 3.7);
-        tank(g, x, 157, 186, 113, fill / 60, "#32656a");
-        for (let n = 0; n < 3; n++) {
-          const xx = x + 36 + n * 55;
-          tree(g, xx, 157, 0.64);
-          g.path(
-            [
-              [xx, 157],
-              [xx - 8, 181],
-              [xx - 14, 202],
-            ],
-            gold,
-            1.3,
-          );
-          g.path(
-            [
-              [xx - 8, 181],
-              [xx + 5, 197],
-            ],
-            gold,
-            1.3,
-          );
+      g.ctx.lineCap = "butt";
+      const rain = Math.round((g.choice ? 15 : 30) * part(t, 0.1, 0.9) * 100) / 100;
+      label(g, 400, 32, "Yağış   " + fmt(rain) + " mm", paper, 23);
+      g.line(400, 55, 400, 373, edge, 1);
+      for (let k = 0; k < 2; k++) {
+        const x = 38 + 388 * k;
+        const initial = k ? 45 : 15;
+        const gain = Math.min(rain, 60 - initial);
+        const extra = rain - gain;
+        const col = x + 258;
+        label(g, x + (k ? 187 : 143), 32, initial + " mm ile başla", blue, 19);
+        const soil = g.ctx.createLinearGradient(0, 132, 0, 274);
+        soil.addColorStop(0, "#624735");
+        soil.addColorStop(1, "#392f32");
+        box(g, x, 132, 226, 142, soil, "#836444");
+        for (let n = 0; n < 47; n++) {
+          const dx = x + 6 + ((n * 67) % 214), dy = 139 + ((n * 41) % 128);
+          ell(g, dx, dy, 3 + n % 3, 2, n % 4 ? "#8b735e" : "#c59b6e");
         }
-        const overflow = Math.max(0, old + rain - 60);
-        if (overflow > 0)
-          for (let z = 0; z < 4; z++)
-            droplet(g, x + 36 + z * 39, 283 + ((z * 0.21 + t * 3) % 1) * 24, teal, 4);
-        label(g, x + 94, 341, "Depoda " + fmt(fill) + " mm", paper);
-        label(g, x + 94, 371, "Derine " + fmt(overflow) + " mm", muted, 17);
+        const stain = g.ctx.createLinearGradient(0, 132, 0, 274);
+        stain.addColorStop(0, "#479eaba1");
+        stain.addColorStop(1, "#1d779655");
+        g.rect(x, 132, 226, 142 * (initial + gain) / 60, stain);
+        for (let j = 0; j < 3; j++) {
+          const stem = x + 40 + j * 74;
+          const sway = Math.sin(12 * t + j) * 2;
+          g.line(stem, 132, stem + sway, 89, teal, 3);
+          shape(g, [[stem, 115], [stem - 24, 108], [stem - 30, 94], [stem - 12, 98]], leaf, teal, 1);
+          shape(g, [[stem + sway, 105], [stem + 12, 89], [stem + 26, 87], [stem + 20, 98]], teal, leaf, 1);
+          for (let n = -1; n <= 1; n++) {
+            const end = stem + 24 * n;
+            g.path([[stem,132], [stem + n * 15,162], [end,185], [end - 5,214], [end + n * 4,250 - 20 * Math.abs(n)]], "#f6dfaa", 2);
+            for (let h = 0; h < 3; h++) {
+              g.line(end - h, 186 + 12 * h, end + (h % 2 ? -12 : 10), 197 + h * 12, "#ddb178", 1.3);
+            }
+          }
+        }
+        g.line(x, 132, x + 226, 132, leaf, 6);
+        for (let n = 0; n < 16; n++) {
+          const dx = x + 10 + (71 * n) % 205;
+          const p = (t * 4 + n * 0.19) % 1;
+          if (t < 0.9 && t > 0.02 && (!g.choice || n % 2))
+            g.line(dx, 51 + p * 65, dx - 4, 62 + p * 65, blue, 2);
+          if (extra > 0 && n % 3 === 0 && t < 0.95)
+            droplet(g, dx, 265 + 35 * p, teal, 4);
+        }
+        g.rect(x, 302 - extra * 1.25, 226, extra * 1.25, "#417e92");
+        g.line(x, 303, x + 226, 303, muted);
+        box(g, col, 99, 48, 174, ink, muted);
+        const mark = amount => 272 - 172 * amount / 60;
+        g.rect(col + 1, mark(initial), 46, 272 - mark(initial), "#4478a4");
+        g.rect(col + 1, mark(initial + gain), 46, mark(initial) - mark(initial + gain), teal);
+        for (let n = 0; n <= 60; n += 15) {
+          g.line(col + 40, mark(n), col + 53, mark(n), paper, 2);
+          label(g, col + 71, mark(n) + 7, String(n), muted, 18);
+        }
+        label(g, col + 24, 79, "mm", muted, 18);
+        label(g, x + 162, 340, "Köklerde   " + fmt(initial + gain) + " mm", paper, 23);
+        label(g, x + 162, 374, "Derinde   " + fmt(extra) + " mm", extra ? teal : muted, 21);
       }
     },
     {
       label: "Yağış yüksekliği",
       options: ["30 mm", "15 mm"],
       results: [
-        "Başlangıçta 15 mm içeren depo 45 mm’ye çıkar. 45 mm içeren depo dolar ve 15 mm su derine geçer.",
-        "İki depoda 30 ve 60 mm su kalır. İkincisi tam dolarken derine sızıntı başlamaz.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Yağış 15 mm ekler. Başlangıçta nemli toprak dolma sınırına kadar gelir.",
-          "Kök bölgesinde 30 ve 60 mm su tutulur. Bu olayda iki sütunun altında da damla görülmez.",
-        ],
+        "Solda 15 mm’ye 30 mm eklendi ve 45 mm oldu. Sağdaki depo ilk 15 mm ile doldu. Yağmurun kalan 15 mm’si köklerin altına geçti.",
+        "Solda 30 mm, sağda 60 mm su var. İki parsel de yağmurun 15 mm’sini tuttu. Sağdaki depo tam doldu ve iki parselde de derine geçen su sıfır kaldı.",
       ],
     },
   );
@@ -463,81 +469,74 @@
   );
   add(
     "cati-sarnici-ve-tasma",
-    "Çatıdan taşma ağzına",
-    "İki çatının oluklarından eşit hacimde su akar. Sarnıçlardan hangisinin taşma borusuna önce su göndereceğini gözle.",
+    "Sarnıç doldu. Taşma kabında kaç litre var?",
+    "Birbirinin aynı iki çatıdan gelen suyu izle. Soldaki sarnıç boş, sağdakinde dünden kalan 1.200 litre var. Hangisinde taşma kabına su iner?",
     [
-      [
-        "Başlangıç seviyesine bak",
-        "Her iki sarnıç 2.000 litre alır. Soldaki boş, sağdaki 1.200 litre doludur.",
-      ],
-      [
-        "Oluktaki akışı biriktir",
-        "100 m² çatı ve 0,8 toplama oranı her milimetrede 80 litre verir. 10 mm yağış sağdaki sarnıcı doldurur.",
-      ],
-      [
-        "Taşanı takip et",
-        "20 mm yağışta her çatıdan 1.600 litre gelir. Sağda bunun 800 litresi taşar, solda bütün su sarnıçta kalır.",
-      ],
+      ["Oluğu izle", "100 m² çatıya her milimetrede 100 litre düşer. Onda sekizi oluğa ulaştığı için iki denemede de sarnıca milimetre başına 80 litre gelir."],
+      ["İki rengi ayır", "Sarnıcın mavi bölümünde dünden kalan su, turkuaz bölümünde bu yağmurdan tutulan su var. Depo dolduğunda yeni suyun yolunu takip et."],
+      ["Hesabı kapat", "Yeni tutulan suya taşan miktarı ekle. İki günde de bu toplam oluğun getirdiği suya eşit olmalı. Sarnıçta baştan bulunan suyu bu toplama ekler misin?"],
     ],
     (g, t) => {
-      const rain = (g.choice ? 10 : 20) * ease(t);
-      for (let i = 0; i < 2; i++) {
-        const x = 56 + i * 382,
-          vol = rain * 80 + (i ? 1200 : 0),
-          over = Math.max(0, vol - 2000);
-        shape(
-          g,
-          [
-            [x, 139],
-            [x + 70, 92],
-            [x + 136, 139],
-          ],
-          "#75584c",
-          gold,
-        );
-        box(g, x + 15, 141, 101, 99, stone);
-        g.path(
-          [
-            [x + 130, 140],
-            [x + 151, 140],
-            [x + 151, 169],
-            [x + 167, 169],
-          ],
-          muted,
-          5,
-        );
-        tank(g, x + 168, 153, 101, 115, Math.min(1, vol / 2000));
-        for (let j = 0; j < (g.choice ? 3 : 6); j++)
-          if (t < 0.96) droplet(g, x + 18 + j * 21, 50 + ((t * 110 + j * 11) % 41), blue, 3);
-        g.path(
-          [
-            [x + 270, 160],
-            [x + 294, 160],
-            [x + 294, 218],
-          ],
-          muted,
-          3,
-        );
-        if (over > 0)
-          for (let j = 0; j < 3; j++) droplet(g, x + 294, 228 + ((t * 77 + j * 12) % 37), teal, 4);
-        label(g, x + 151, 317, fmt(Math.min(2000, vol)) + " L depoda", paper);
-        label(g, x + 151, 350, fmt(over) + " L taşma", i ? gold : muted, 18);
+      const rain = Math.round((g.choice ? 10 : 20) * part(t, 0.08, 0.92) * 100) / 100;
+      const inflow = 80 * rain;
+      label(g, 400, 31, fmt(rain) + " mm yağış    ·    Oluktan gelen   " + fmt(inflow) + " L", paper, 22);
+      for (let k = 0; k < 2; k++) {
+        const x = 38 + 386 * k;
+        const old = k ? 1200 : 0;
+        const held = Math.min(2000 - old, inflow);
+        const spill = inflow - held;
+        label(g, x + 163, 69, k ? "Başlangıçta 1.200 L" : "Başlangıçta boş", blue, 20);
+        const end = x + 177;
+        for (let n = 0; n < (g.choice ? 7 : 14); n++) {
+          const dx = 13 + n * (g.choice ? 20 : 10);
+          const r = (t * 5 + 0.37 * n) % 1;
+          if (t < 0.92 && t > 0.01)
+            g.line(x + dx, 82 + (19 + dx * 0.11) * r, x + dx - 3, 90 + (19 + dx * 0.11) * r, blue, 2.3);
+        }
+        shape(g, [[x + 16, 116], [x + 120, 130], [x + 120, 275], [x + 16, 275]], "#393d49");
+        for (let j = 0; j < 3; j++)
+          for (let n = 0; n < 2; n++) {
+            const xx = x + 32 + n * 41, yy = 158 + j * 39;
+            box(g, xx, yy, 25, 19, n === j ? gold : "#456077", ink);
+            g.line(xx + 12, yy, xx + 12, yy + 19, "#343b40");
+          }
+        shape(g, [[x,110], [x + 147,127], [x + 147,136], [x,119]], "#c47762", "#f6b784");
+        g.path([[x + 142,132], [x + 162,132], [end + 18,132], [end + 18,151]], muted, 6);
+        g.path([[x + 142,132], [x + 162,132], [end + 18,132], [end + 18,151]], ink, 3);
+        if (t > 0.045 && t < 0.92) {
+          const s = (5 * t) % 1;
+          dot(g, x + 147 * s, 107 + 17 * s, 4, blue);
+          g.line(end + 18, 152, end + 18, 274 - 0.06 * (old + held), teal, 2);
+        }
+        const top = 274 - 0.06 * old;
+        g.rect(end + 2, top, 87, 274 - top, "#4779a4");
+        g.rect(end + 2, top - 0.06 * held, 87, 0.06 * held, teal);
+        g.path([[end,154], [end,275], [end + 90,275], [end + 90,154], [end + 117,154], [end + 117,173]], paper, 3);
+        for (let j = 1; j <= 5; j++) {
+          const y = 274 - j * 24;
+          g.line(end + 79, y, end + 89, y, ink, 4);
+          g.line(end + 79, y, end + 89, y, paper, 2);
+        }
+        label(g, end + 57, 106, "2.000 L", muted, 18);
+        if (spill > 0 && t < 0.92) {
+          g.line(end + 90, 154, end + 117, 154, gold, 3);
+          droplet(g, end + 117, 177 + 36 * ((6 * t) % 1), gold, 5);
+        }
+        const side = end + 109;
+        g.rect(side, 274 - 0.06 * spill, 42, 0.06 * spill, gold);
+        g.path([[side,219], [side,275], [side + 42,275], [side + 42,219]], muted, 3);
+        g.line(x + 2, 279, x + 336, 279, edge, 2);
+        label(g, x + 165, 307, "Sarnıçta   " + fmt(old + held) + " L", paper, 20);
+        label(g, x + 165, 342, "Yeni tutulan   " + fmt(held) + " L", teal, 21);
+        label(g, x + 165, 376, "Taşan   " + fmt(spill) + " L", gold, 21);
       }
     },
     {
       label: "Çatıya düşen yağış",
       options: ["20 mm", "10 mm"],
       results: [
-        "Çatıdan 1.600 L gelir. Başlangıçta 1.200 L içeren sarnıçtan 800 L taşar.",
-        "Çatıdan 800 L gelir. Boş sarnıç 800 L tutar, öteki tam 2.000 L’ye ulaşır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Çatının her milimetrede topladığı 80 L su, 10 mm yağışta 800 L eder.",
-          "Sağdaki sarnıç tam dolar. İki sarnıcın taşma borusu da kuru kalır.",
-        ],
+        "İki denemede de oluktan 1.600 L geldi. Boş sarnıç suyun tümünü tuttu. Sağda yalnız 800 L yer vardı. Kalan 800 L taşma kabına gitti.",
+        "Her sarnıç 800 L yeni su tuttu. Sarnıçlarda son durumda 800 L ve 2.000 L var. İki taşma kabı da boş.",
       ],
     },
   );
@@ -610,61 +609,60 @@
   );
   add(
     "karin-su-esdegeri",
-    "Eşit yükseklikte iki kar sütununu erit",
-    "Aynı kar kalınlığı farklı miktarda su barındırabilir. Kristaller arasındaki boşlukla altta toplanan suyun yüksekliğini eşleştir.",
+    "İki kar örtüsü eriyince",
+    "Dağda yan yana iki örnek aldın. Cetvel aynı kalınlığı gösteriyor. Taneciklerin arasına bak. Hangisinden daha çok su çıkacağını nasıl anlarsın?",
     [
-      ["Kar sütunlarını ölç", "İki alan da 1 m². Seyrek karın yoğunluğu 100, sıkı karınki 300 kg/m³."],
-      [
-        "Kristalleri erit",
-        "Kar tabakaları eridikçe kütleleri su olarak altta kalır. Aynı anda eriyen eş hacim sıkı tarafta üç kat su verir.",
-      ],
-      [
-        "Suyun yüksekliğini oku",
-        "20 cm kar solda 20 mm, sağda 60 mm suya karşılık gelir. Her iki durumda da suyun alanı aynıdır.",
-      ],
+      ["Aynı cetvel", "İki kesit aynı alanı kaplıyor. Sol örnekte karın ortalama yoğunluğu 100, sağda 300 kg/m³. Başlangıçtaki yüzeyi kesik çizgiyle işaretledik."],
+      ["Erimiş suyu ölç", "İki örneği de aynı oranda eritiyoruz. Açık renkli kar azalırken altta biriken suyu izle. Bu çizim erimenin ne kadar süreceğini söylemiyor."],
+      ["Oranı bul", "Sıvı suyun yoğunluğunu 1.000 kg/m³ aldık. Karın yoğunluğunu bu sayıya böl. Başlangıç kalınlığının hangi kesri kadar su kaldı?"],
     ],
     (g, t) => {
-      const u = ease(t),
-        depth = g.choice ? 0.5 : 1;
-      for (let j = 0; j < 2; j++) {
-        const x = 127 + j * 355,
-          h = 150 * depth * (1 - u),
-          wh = (j ? 45 : 15) * depth * u;
-        box(g, x, 95, 180, 162, ink, muted);
-        if (wh > 0) g.rect(x + 2, 255 - wh, 176, wh, water);
-        if (h > 0) {
-          g.rect(x + 2, 255 - wh - h, 176, h, "#4e6b79");
-          g.ctx.save();
-          g.ctx.beginPath();
-          g.ctx.rect(x + 2, 255 - wh - h, 176, h);
-          g.ctx.clip();
-          const n = j ? 108 : 36;
-          for (let i = 0; i < n; i++) {
-            const xx = x + 7 + ((i * 47) % 169),
-              yy = 253 - wh - ((i * 31) % 148);
-            g.line(xx - 3, yy, xx + 3, yy, paper, 1.4);
-            g.line(xx, yy - 4, xx, yy + 4, paper, 1.4);
+      const depth = g.choice ? 100 : 200;
+      const melt = ease(part(t, 0.10, 0.90));
+      const bottom = 304, mark = bottom - depth;
+      const sky = g.ctx.createLinearGradient(0, 47, 0, bottom);
+      sky.addColorStop(0, "#172940");
+      sky.addColorStop(1, "#51808e");
+      g.rect(32, 46, 736, bottom - 46, sky);
+      const ridges = [[32,186],[103,140],[184,190],[264,130],[315,152],[396,73],[480,161],[562,129],[641,176],[721,135],[768,182]];
+      shape(g, [...ridges, [768,bottom], [32,bottom]], "#42637b", "#728ca6");
+      shape(g, [[349,119],[396,73],[438,117],[409,106],[402,123],[386,103]], "#bfdfed", "#95b4cd");
+      shape(g, [[32,226],[162,198],[301,255],[456,198],[602,216],[768,184],[768,bottom],[32,bottom]], "#1e4054");
+      for (let i = 0; i < 2; i++) {
+        const x = 80 + 404 * i;
+        const density = i ? 300 : 100;
+        const waterDepth = depth * density / 1000 * melt;
+        const waterTop = bottom - waterDepth;
+        const snowTop = waterTop - depth * (1 - melt);
+        label(g, x + 118, 31, (i ? "Sıkı" : "Seyrek") + " kar   ·   " + density + " kg/m³", paper, 21);
+        box(g, x, 62, 236, 242, "#142d41", "#6c9daf");
+        if (melt < 1) {
+          g.rect(x + 2, snowTop, 232, waterTop - snowTop, "#abc4da");
+          for (let j = 0; j < (i ? 150 : 50) * (depth / 100); j++) {
+            const py = bottom - (j * 37 + 4) % depth;
+            if (py > snowTop + 4 && py < waterTop - 3)
+              dot(g, x + 7 + (71 * j + j % 7) % 222, py, 3, "#f8ffff");
           }
-          g.ctx.restore();
+          g.line(x + 2, snowTop, x + 234, snowTop, "#ecfbff", 3);
         }
-        label(g, x + 90, 304, j ? "Sıkı kar" : "Seyrek kar", paper);
-        label(g, x + 90, 346, fmt((j ? 60 : 20) * depth * u) + " mm su", teal, 24);
+        g.rect(x + 2, waterTop, 232, waterDepth, "#3289b1");
+        g.line(x + 2, waterTop, x + 234, waterTop, teal, 3);
+        for (let j = 0; j < 12; j++) g.line(x + j * 20, mark, x + j * 20 + 10, mark, gold, 3);
+        for (let j = 0; j <= 20; j++) g.line(x - 3, bottom - 10 * j, x - (j % 5 ? 10 : 21), bottom - 10 * j, muted, 1.5);
+        const a = x + 255;
+        g.path([[a + 6,mark],[a,mark],[a,bottom],[a + 6,bottom]], gold, 2);
+        label(g, x + 118, 343, "Kar   " + fmt(depth * (1 - melt) / 10) + " cm", muted, 21);
+        label(g, x + 118, 377, "Su   " + fmt(waterDepth) + " mm", teal, 24);
       }
+      label(g, 400, 340, "Eriyen pay", muted, 18);
+      label(g, 400, 375, "%" + Math.round(melt * 100), gold, 23);
     },
     {
-      label: "Başlangıçtaki kar kalınlığı",
+      label: "Karın ilk kalınlığı",
       options: ["20 cm", "10 cm"],
       results: [
-        "Seyrek kardan 20 mm, sıkı kardan 60 mm su çıkar.",
-        "Kar tabakası yarıya inince aynı yoğunluklarda 10 ve 30 mm su çıkar.",
-      ],
-      captions: [
-        [],
-        [
-          "İki sütunun kalınlığı 10 cm, yoğunlukları 100 ve 300 kg/m³.",
-          null,
-          "Sıkı kar üç kat su verir. Toplanan su yükseklikleri 10 ve 30 mm’dir.",
-        ],
+        "Başlangıçta 20 cm, yani 200 mm kar vardı. Solda bunun onda biri kadar su kaldı. Sağda aynı kalınlıktan üç kat su çıktı. Su yükseklikleri 20 ve 60 mm.",
+        "10 cm kardan solda 10, sağda 30 mm su kaldı. İki miktar da 20 cm karla bulduğunun yarısı. Sağda hâlâ üç kat su var.",
       ],
     },
   );
@@ -877,52 +875,61 @@
   );
   add(
     "akiferde-ozgul-verim",
-    "Aynı düşüşte farklı hacim boşalır",
-    "Serbest su tablasının alçalmasını kesitte izle. Seviye aynı miktarda inse de yerçekimiyle ayrılan su zemine bağlıdır.",
+    "Su tablası inerken ne kadar su ayrılır?",
+    "İki yeraltı kesitinin yatay alanı 1.000’er metrekare. Su seviyeleri birlikte düşüyor. Eşit hacimde zeminden eşit miktarda su ayrılır mı?",
     [
-      [
-        "Aynı alanı karşılaştır",
-        "Her iki akifer 1.000 m² alan kaplar. İşaretli başlangıç çizgileri aynı kottadır.",
-      ],
-      [
-        "Su tablasını düşür",
-        "Taralı hacim, su tablasının geçtiği bölgedir. Bu hacmin yalnız bir bölümü yerçekimiyle boşalan suya dönüşür.",
-      ],
-      [
-        "Çıkışı iki kapta topla",
-        "Özgül verimler 0,10 ve 0,25 ise aynı 1.000 m³ zemin hacminden sırasıyla 100 ve 250 m³ su ayrılır.",
-      ],
+      ["Sınırı bul", "Üstteki kesik çizgi ilk su seviyesini gösteriyor. Onunla hareketli turkuaz çizgi arasında kalan katmana dikkat et."],
+      ["Tanelere yaklaş", "Arada kalan hacmin bir bölümünü katı taneler kaplıyor. Gözeneklerde de su tutuluyor. Yalnız yerçekimiyle ayrılan kısmı sayıyoruz."],
+      ["Yirmi payı say", "Alttaki yirmi kutu, seviye değişiminin etkilediği zemin hacmini eşit paylara ayırıyor. Renklenen paylar hangi örnekte daha çok?"],
     ],
     (g, t) => {
-      const u = ease(t) * (g.choice ? 0.5 : 1);
-      for (let j = 0; j < 2; j++) {
-        const x = 72 + 379 * j,
-          yy = 138 + 65 * u;
-        box(g, x, 95, 202, 169, earth, edge);
-        g.rect(x + 2, yy, 198, 262 - yy, water);
-        for (let i = 0; i < 43; i++) ell(g, x + 10 + ((i * 57) % 183), 108 + ((i * 31) % 142), 6, 3.5, stone);
-        g.line(x, 138, x + 202, 138, muted, 1);
-        g.line(x, yy, x + 202, yy, teal, 3);
-        arrow(g, x + 201, 235, x + 226, 235, blue);
-        tank(g, x + 231, 179, 53, 84, u * (j ? 1 : 0.4));
-        label(g, x + 135, 318, "Özgül verim " + (j ? "0,25" : "0,10"), muted, 19);
-        label(g, x + 135, 358, fmt(u * (j ? 250 : 100)) + " m³", teal, 26);
+      const fall = Math.round((g.choice ? 0.5 : 1) * 100 * part(t, 0.06, 0.94)) / 100;
+      const top = 119;
+      const below = top + 110 * fall;
+      label(g, 400, 34, "Düşüş   " + fmt(fall) + " m    ·    Etkilenen hacim   " + fmt(1000 * fall) + " m³", paper, 22);
+      for (let i = 0; i < 2; i++) {
+        const x = 51 + 389 * i, count = i ? 5 : 2;
+        const c = i ? gold : teal;
+        label(g, x + 155, 77, "Özgül verim   " + (i ? "0,25" : "0,10"), c, 22);
+        box(g, x, 97, 310, 165, "#513f38");
+        g.rect(x, top, 310, below - top, "#78604d");
+        const fill = g.ctx.createLinearGradient(0, below, 0, 262);
+        fill.addColorStop(0, "#3d9daa");
+        fill.addColorStop(1, "#2a5575");
+        g.rect(x, below, 310, 262 - below, fill);
+        for (let r = 0; r < 6; r++) {
+          for (let j = 0; j < 9; j++) {
+            const offset = (r * 7 + 3 * j) % 5;
+            const cx = x + 15 + j * 34 + 2 * (r % 2) + offset;
+            const cy = 110 + 27 * r + offset;
+            const size = 10 + offset;
+            if (cy + 10 < below && cy > top) {
+              ell(g, cx, cy, size + 2, 11 + (i ? 0 : 2), "#48879e");
+              if (cy + 37 > below && (j + 2 * r) % 5 < count && t < 0.87)
+                droplet(g, cx, mix(cy + 9, below, (below - cy - 10) / 27), teal, 3);
+            }
+            ell(g, cx, cy, size, 8 + offset * 0.6, "#403d3c", "#a98c70");
+            ell(g, cx - 4, cy - 3, 4, 2, "#8c7962");
+          }
+        }
+        for (let j = 0; j < 16; j++) g.line(x + j * 19, top, x + 9 + j * 19, top, paper, 2);
+        g.line(x, below, x + 310, below, teal, 3);
+        g.path([[x + 315, top], [x + 325, top], [x + 325, below], [x + 315, below]], paper, 2);
+        for (let j = 0; j < 20; j++) {
+          const left = x + j * 15.6;
+          g.rect(left, 282, 12, 26, stone);
+          if (j < count) g.rect(left, 282, 12, 26 * ease(part(t, 0.14 + j * 0.055, 0.31 + j * 0.055)), c);
+        }
+        label(g, x + 155, 343, "20 paydan " + (i ? "5’i" : "2’si"), muted, 20);
+        label(g, x + 155, 377, "Ayrılan su   " + fmt(fall * 1000 * count / 20) + " m³", c, 23);
       }
     },
     {
       label: "Su tablasındaki düşüş",
       options: ["1 m", "0,5 m"],
       results: [
-        "1.000 m² alanda bir metrelik düşüş, iki zeminden 100 ve 250 m³ su verir.",
-        "Yarım metrelik düşüşte boşalan su 50 ve 125 m³ olur. İki hacmin oranı yine 2,5’tir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Su tablasını yarım metre aşağı indir. Etkilenen zemin hacmi 500 m³ olur.",
-          "500 m³ zeminin özgül verimle çarpımı solda 50, sağda 125 m³ su verir.",
-        ],
+        "Her kesitte 1.000 m³ zemin etkilendi. Solda yirmi payın ikisi, sağda beşi kadar su ayrıldı. Hacimler 100 ve 250 m³. Sağdaki su soldakinin 2,5 katı.",
+        "Yarım metrelik düşüş her örnekte 500 m³ zemini etkiledi. Bunun solda 50, sağda 125 m³’ü kadar su ayrıldı. Hacimlerin oranı yine 2,5.",
       ],
     },
   );
@@ -989,39 +996,85 @@
   );
   add(
     "aktarma-penceresi-ve-esgudum",
-    "İki peron ve kaçan bir dakika",
-    "Bir yolcuyu besleme hattından ikinci perona götür. Kalkış saati ile iki dakikalık yürüyüşün sonu yan yana görünür.",
+    "İki dakika yürü, kaç dakika bekle?",
+    "İlk otobüsten saat 08.03’te iniyorsun. Diğer perona yürümek iki dakika. İki tarifede de otobüsler on iki dakikada bir kalkıyor. Seçtiğin tarifede ilk hangi araca yetişirsin?",
     [
-      ["Terminalde in", "Örnekte yolcu 3. dakikada ilk perona iner. İkinci perona varışı 5. dakikadır."],
-      [
-        "Kalkışları karşılaştır",
-        "Bir tarifenin sonraki aracı 12. dakikada, diğerinin aracı 6. dakikada kalkar. Her iki hat da 12 dakikada bir çalışır.",
-      ],
-      [
-        "Beklemeyi ölç",
-        "Yürüyüşten sonra birinci tarifede 7, ikinci tarifede 1 dakika beklenir. Yürüyüş bu bekleme sürelerine dahil değildir.",
-      ],
+      ["İlk otobüsten in", "Saat 08.03’te başlıyorsun. Sarı iz iki peron arasındaki yürüyüşünü gösteriyor. Hangi dakika işaretinde perona varacağını bul."],
+      ["İlk kalkışı bul", "Perona 08.05’te vardın. Sahnenin altındaki çizgide ilk yetişebileceğin kalkışın yerini bul. Bekleme süren burada başlıyor."],
+      ["Beklemeyi ölç", "Yürüdüğün sarı parçayı dışarıda bırak. Turkuaz şeridin kaç dakika sürdüğünü say. Öteki tarifeye geçtiğinde hangi parça değişiyor?"],
     ],
     (g, t) => {
-      const minute = 3 + 9 * t,
-        P = part(minute, 3, 5);
-      bus(g, 78, 169, 79, blue);
-      g.line(67, 186, 727, 186, edge, 7);
-      for (let j = 0; j < 10; j++) g.line(189 + j * 27, 187, 199 + j * 27, 187, paper, 2);
-      person(g, mix(165, 474, P), 178, gold, 1.23);
-      const dep = g.choice === 1 ? 6 : 12;
-      bus(g, 490 + 174 * part(minute, dep, dep + 2), 168, 85, teal);
-      label(g, 151, 238, "İniş · 3 dk", muted, 18);
-      label(g, 481, 238, "İkinci peron · 5 dk", muted, 18);
-      label(g, 400, 313, "Saat " + fmt(minute) + " dk", paper, 26);
-      label(g, 400, 350, "Kalkış " + dep + ". dakikada", teal, 20);
+      g.ctx.lineCap = "butt";
+      const depart = g.choice ? 6 : 12;
+      const minute = 3 + Math.round(11 * t * 60) / 60;
+      const walk = part(minute, 3, 5);
+      const wait = Math.max(0, Math.min(depart, minute) - 5);
+      const ticks = Math.round(minute * 60);
+      const elapsed = d => Math.floor(Math.round(60 * d) / 60) + " dk " + Math.round(60 * d) % 60 + " sn";
+      const clock = "08." + String(Math.floor(ticks / 60)).padStart(2,"0") + "." + String(ticks % 60).padStart(2,"0");
+      const road = g.ctx.createLinearGradient(0, 72, 0, 200);
+      road.addColorStop(0, "#24435a");
+      road.addColorStop(1, "#537480");
+      g.rect(28, 66, 744, 138, road);
+      for (let j = 0; j < 19; j++) {
+        const x = 29 + j * 39;
+        const h = 30 + ((j * 37) % 80);
+        g.rect(x, 202 - h, 35, h, "#213844");
+        for (let k = 0; k < 3; k++)
+          for (let n = 0; n < (h - 10) / 16; n++)
+            g.rect(x + k * 9 + 5, 210 - h + n * 16, 5, 7, (n + j + k) % 7 ? "#385565" : "#b39163");
+      }
+      label(g, 127, 43, "İniş   08.03", gold, 21);
+      label(g, 400, 43, clock, paper, 25);
+      label(g, 647, 43, g.choice ? "Kalkış   08.06" : "Kalkış   08.12", teal, 21);
+      const line = 205;
+      g.rect(28, 202, 744, 11, edge);
+      for (let j = 0; j < 34; j++) g.rect(33 + j * 22, 206, 13, 3, muted);
+      const leftBus = 65 - 200 * ease(part(minute, 3.12, 4.5));
+      const rightBus = 550 + 256 * ease(part(minute, depart, depart + 1.7));
+      g.ctx.save();
+      g.ctx.beginPath();
+      g.ctx.rect(28, 70, 744, 144);
+      g.ctx.clip();
+      bus(g, leftBus, 194, 128, blue);
+      bus(g, rightBus, 194, 135, teal);
+      for (const xx of [216, 510]) {
+        g.line(xx - 13, 200, xx - 13, 128, paper, 3);
+        g.rect(xx - 28, 118, 30, 15, gold);
+      }
+      const px = mix(216, 510, walk);
+      g.line(216, line, px, line, gold, 5);
+      if (minute < depart) {
+        const stride = walk < 1 ? Math.cos(walk * 14 * Math.PI) : 0.6;
+        const height = 180 - Math.abs(stride) * 3;
+        dot(g, px, height - 17, 7, gold);
+        g.line(px, height - 7, px + 1, height + 9, gold, 9);
+        g.line(px, height, px + stride * 8, height + 6, gold, 5);
+        for (const sign of [-1,1]) g.line(px, height + 9, px + sign * stride * 8, 199, paper, 4);
+      } else dot(g, rightBus + 105, 161, 5, gold);
+      g.ctx.restore();
+      const x = m => 62 + 48 * m;
+      g.line(x(0), 279, x(14), 279, edge, 6);
+      for (let k = 0; k <= 14; k++) {
+        g.line(x(k), 267, x(k), 292, muted, 1.5);
+        label(g, x(k), 321, k, muted, 19);
+      }
+      if (!g.choice) dot(g, x(0), 279, 7, edge, teal);
+      dot(g, x(depart), 279, 10, ink, teal);
+      g.line(x(3), 279, x(3 + 2 * walk), 279, gold, 7);
+      if (wait > 0) g.line(x(5), 279, x(5 + wait), 279, teal, 7);
+      g.line(x(minute), 248, x(minute), 296, paper, 2);
+      dot(g, x(minute), 279, 5, paper);
+      label(g, 400, 246, "08.00’den sonra geçen dakika", paper, 18);
+      label(g, 201, 370, "Yürüyüş   " + elapsed(2 * walk), gold, 22);
+      label(g, 579, 370, "Bekleme   " + elapsed(wait), teal, 22);
     },
     {
       label: "İkinci hattın tarifesi",
       options: ["0, 12, 24…", "6, 18, 30…"],
       results: [
-        "Yolcu ikinci perona 5. dakikada varır. 12. dakikadaki kalkışa kadar 7 dakika bekler.",
-        "Yolcu yine 5. dakikada perondadır. Araç 6. dakikada kalktığı için bekleme 1 dakikaya iner.",
+        "08.00 aracı çoktan gitmişti. 08.05’te perona varıp 08.12’ye kadar 7 dakika bekledin. İki dakika yürüyüşle birlikte aktarma 9 dakika sürdü.",
+        "08.05’te perona varıp 08.06 aracına yetiştin. Yalnız 1 dakika bekledin. Yürüyüşle birlikte aktarma 3 dakika sürdü.",
       ],
     },
   );
@@ -1432,55 +1485,81 @@
   );
   add(
     "yaya-gecidinde-dolambac",
-    "Karşı kapı neden uzaklaştı?",
-    "Karşılıklı iki kapı yerinde kalır. Yaya geçidini yana kaydırınca yürüyüşe katılan iki yatay parçayı izle.",
+    "Geçit on metre kayarsa yol ne kadar uzar?",
+    "İki kapı tam karşılıklı. Geçidin yerini değiştirip yolu yukarıdan izle. Geçide varınca yürüdüğün kaldırım mesafesini aklında tut. İkinci kaldırımda sana ne kadar yol kalacak?",
     [
-      ["Kapıları hizala", "Kaldırımlar arasında 20 metre vardır. Başlangıçta geçit kapıların tam önündedir."],
-      [
-        "Geçidi yana al",
-        "İlk kaldırımda geçide kadar yana yürü, sokağı geç, karşı kaldırımda aynı miktar geri dön.",
-      ],
-      [
-        "Ek yolu say",
-        "Geçit 30 m yana taşındığında yol 30 + 20 + 30 = 80 m olur. Kuş uçuşu uzaklık hâlâ 20 metredir.",
-      ],
+      ["Kapıdan çık", "Geçit iki kapının hizasından ayrılıyor. Alt kaldırımda geçide kadar gittiğin yolu sarı çizgiden oku."],
+      ["Karşıya geç", "Geçidin yeri değişse de iki kaldırım arasındaki uzaklık sabit. Mavi çizginin cetvelde kaç metreye karşılık geldiğini bul."],
+      ["Geri dön", "Üst kaldırımda hedef kapıya yönel. Alttaki şeritte aynı uzunlukta iki sarı bölüm var. Hangi ikisini toplarsan yalnız dolambacı bulursun?"],
     ],
     (g, t) => {
-      const x = 236 + (g.choice ? 78 : 234) * ease(t),
-        y1 = 121,
-        y2 = 277;
-      box(g, 70, 133, 654, 133, stone, edge);
-      for (let i = 0; i < 12; i++) g.line(79 + i * 56, 199, 102 + i * 56, 199, muted, 2);
-      for (let i = 0; i < 7; i++) box(g, x - 17, 144 + i * 17, 34, 7, paper, paper);
-      box(g, 223, 72, 27, 37, earth, gold);
-      box(g, 223, 287, 27, 37, earth, gold);
-      g.path(
-        [
-          [236, y1],
-          [x, y1],
-          [x, y2],
-          [236, y2],
-        ],
-        teal,
-        4,
-      );
-      person(g, 236, 116, gold, 0.84);
-      label(g, 400, 365, "Yürünen yol " + fmt(20 + (g.choice ? 20 : 60) * ease(t)) + " m", teal, 24);
+      g.ctx.lineCap = "butt";
+      const shift = (g.choice ? 10 : 30) * ease(part(t, 0, 0.15));
+      const left = 207, cross = left + 9 * shift;
+      const path = shift * 2 + 20;
+      const travel = path * part(t, 0.15, 0.97);
+      const out = Math.min(shift, travel);
+      const across = Math.min(20, Math.max(0, travel - shift));
+      const back = Math.max(0, travel - shift - 20);
+      g.rect(30, 23, 740, 288, "#36515a");
+      g.rect(30, 77, 740, 180, "#212f3b");
+      for (const y of [77, 257]) g.line(31, y, 769, y, muted, 3);
+      for (let i = 0; i < 22; i++) {
+        const x = 42 + i * 34;
+        g.line(x, 167, x + 16, 167, "#859ca7", 2);
+      }
+      for (const y of [24, 280]) {
+        for (let i = 0; i < 7; i++) {
+          const x = 72 + i * 90;
+          if (Math.abs(x + 32 - left) < 92) continue;
+          box(g, x, y + 1, 62, 27, i % 2 ? "#774d45" : "#4e6358", ink);
+          g.line(x + 1, y + 13, x + 61, y + 13, muted, 1);
+        }
+        for (const x of [62, 716, 742]) {
+          const cy = y === 24 ? 61 : 274;
+          dot(g, x + 4, cy + 3, 12, "#243942");
+          dot(g, x, cy, 12, leaf, ink);
+          dot(g, x - 3, cy - 3, 7, "#4d9d77");
+        }
+      }
+      for (let y = 84; y < 250; y += 16) g.rect(cross - 20, y, 40, 8, "#b6c5cc");
+      g.line(left, 53, left, 74, paper, 3);
+      g.line(left, 259, left, 280, paper, 3);
+      g.rect(left - 23, 47, 46, 6, teal);
+      g.rect(left - 23, 280, 46, 6, gold);
+      label(g, left, 40, "Hedef", teal, 18);
+      label(g, left, 305, "Başlangıç", gold, 18);
+      for (let j = 0; j < 14; j++) g.line(left, 81 + 13 * j, left, 86 + 13 * j, muted, 2);
+      const x = left + 9 * (out - back), y = 257 - 9 * across;
+      g.path([[left,257],[cross,257],[cross,77],[left,77]], "#102633", 9);
+      g.line(left, 257, left + out * 9, 257, gold, 5);
+      if (across) g.line(cross, 257, cross, y, blue, 5);
+      if (back) g.line(cross, 77, x, 77, gold, 5);
+      dot(g, x, y, 11, ink, paper);
+      dot(g, x, y, 5, gold);
+      const cx = 645;
+      box(g, cx - 86, 106, 172, 122, ink, edge);
+      label(g, cx, 136, "Yürüdün", muted, 19);
+      label(g, cx, 171, fmt(travel) + " m", paper, 25);
+      label(g, cx, 210, "Geçit   20 m", blue, 18);
+      const a = 400 - path * 4.5;
+      const b = a + shift * 9;
+      g.line(a, 337, a + path * 9, 337, edge, 7);
+      g.line(a, 337, a + out * 9, 337, gold, 7);
+      if (across) g.line(b, 337, b + across * 9, 337, blue, 7);
+      if (back) g.line(b + 180, 337, b + 180 + 9 * back, 337, gold, 7);
+      if (t >= 0.15) {
+        label(g, a + shift * 4.5, 377, shift + " m", gold);
+        label(g, 400, 377, "20 m", blue);
+        label(g, b + 180 + shift * 4.5, 377, shift + " m", gold);
+      }
     },
     {
       label: "Geçidin hedef hizasına uzaklığı",
       options: ["30 m", "10 m"],
       results: [
-        "Doğrudan 20 m olan yol, iki yandaki 30’ar metreyle 80 m’ye çıkar.",
-        "Geçit yalnız 10 m ötede olunca iki kaldırım boyunca toplam 20 m eklenir. Yaya 40 m yürür.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Geçit hedefin hizasından 10 metre uzaklaşır. Yeşil iz, gidilip dönülen iki kaldırım parçasını gösterir.",
-          "10 m gidiş, 20 m karşıya geçiş ve 10 m dönüş toplam 40 metredir.",
-        ],
+        "Geçide kadar 30 m, karşıya 20 m, kapıya dönmek için 30 m yürüdün. İki kaldırımda 60 m, yolun tamamında 80 m katettin.",
+        "Geçide kadar 10 m ve karşı kaldırımda 10 m yürüdün. Kaldırımlardaki toplam 20 m, karşıya geçişle birlikte bütün yol 40 m oldu.",
       ],
     },
   );
@@ -1556,59 +1635,64 @@
   );
   add(
     "yuk-sure-egrisi",
-    "Bir günün saatlerini güçlerine göre diz",
-    "Atölyedeki her saat bir enerji dilimidir. Saatleri en güçlüden en zayıfa dizerken toplam alanın korunmasını izle.",
+    "Bir günün saatlerini karıştırırsan sayaç değişir mi?",
+    "Her sütun bir saat, her küçük tuğla 2 kWh. Yukarıda saatler gece yarısından başlıyor. Aşağıya önce en yüksek sütunları taşı.",
     [
-      [
-        "Saat kartlarını aç",
-        "Altı kart 12 kW, sekizi 6 kW, onu 2 kW gücü temsil eder. Her kartın genişliği bir saattir.",
-      ],
-      [
-        "Kartları sırala",
-        "Yüksek kartlar sola, düşük kartlar sağa kayar. Böylece her gücün kaç saat sürdüğü yan yana görünür.",
-      ],
-      [
-        "Alanı topla",
-        "Altı kez 12, sekiz kez 6 ve on kez 2 kWh toplam 140 kWh eder. Sıralama günün saatlerini değiştirir ama toplamı korur.",
-      ],
+      ["Altı saati bul", "Sarı sütunlar hangi saatlerde karşına çıktı? Yüksekliklerini değiştirmeden yan yana getir. Altısının enerjisini tuğlaları sayarak bul."],
+      ["Ortayı doldur", "Her yeşil sütun üç tuğla taşıyor. Sekizini alta aldığında alt sıradaki sayaç kaç kilovatsaate varacak?"],
+      ["İki sırayı oku", "Üstte öğle vaktiyle ilgili bir soruyu yanıtlayabilirsin. Altta ise yükün en az 6 kW olduğu saatleri bir bakışta sayabilirsin. İki sıranın toplam enerjisini karşılaştır."],
     ],
     (g, t) => {
-      const vals = [12, 6, 2, 2, 6, 12, 2, 6, 2, 12, 6, 2, 2, 6, 12, 2, 6, 2, 12, 6, 2, 12, 6, 2].map((v) =>
-          g.choice && v === 12 ? 10 : v,
-        ),
-        order = vals.map((v, i) => ({ v, i })).sort((q, r) => r.v - q.v || q.i - r.i),
-        u = ease(part(t, 0.12, 0.83));
-      vals.forEach((v, i) => {
-        const pos = order.findIndex((q) => q.i === i),
-          x = 66 + mix(i, pos, u) * 28,
-          y = 276 - v * 13 - Math.sin(Math.PI * u) * (i % 4) * 7;
-        box(g, x, y, 24, v * 13, v > 6 ? gold : v === 6 ? teal : blue);
-        for (let j = 2; j < v; j += 2) g.line(x + 2, y + j * 13, x + 22, y + j * 13, edge, 1);
-      });
-      label(g, 400, 60, "24 saatlik atölye günü", paper, 24);
-      label(
-        g,
-        400,
-        341,
-        "6 saat × " + (g.choice ? 10 : 12) + " kW    +    8 saat × 6 kW    +    10 saat × 2 kW",
-        muted,
-        20,
-      );
+      const peak = g.choice ? 10 : 12;
+      const hourly = [2, 2, 2, 2, 2, 6, 6, peak, peak, 6, 6, 2, 2, 6, peak, peak, 6, peak, 6, peak, 6, 2, 2, 2];
+      const order = hourly.map((power, i) => ({ power, i })).sort((a, b) => b.power - a.power || a.i - b.i);
+      const x = i => 64 + 28 * i;
+      const color = power => power === peak ? gold : power === 6 ? teal : blue;
+      const bricks = (xx, base, power, c) => {
+        for (let j = 0; j < power / 2; j++) {
+          const y = base - (j + 1) * 14;
+          g.rect(xx + 2, y, 24, 12, c);
+          g.rect(xx + 2, y, 24, 2, "#ffffff33");
+        }
+      };
+      g.text(64, 32, "Günün akışı", 22, paper);
+      g.text(736, 32, "24 saatte " + (6 * peak + 68) + " kWh", 22, paper, "right");
+      for (let i = 0; i <= 24; i += 6) {
+        g.line(x(i), 48, x(i), 135, edge, 1);
+        label(g, x(i), 159, String(i).padStart(2, "0") + ".00", muted, 18);
+      }
+      hourly.forEach((power, i) => bricks(x(i), 132, power, color(power)));
+      let total = 0, count = 0;
+      for (const [rank, { power, i }] of order.entries()) {
+        const progress = part(t, 0.008 + rank * 0.037, 0.115 + rank * 0.037);
+        if (!progress) continue;
+        if (progress === 1) {
+          total += power;
+          count++;
+          bricks(x(rank), 302, power, color(power));
+        } else {
+          const up = x(i) + 14, down = x(rank) + 14;
+          const u = ease(progress);
+          const y = mix(172, 302 - 7 * power, u);
+          const xx = mix(up, down, u);
+          const c = color(power);
+          g.line(up, 172, down, 302 - 7 * power, "#516470", 1.5);
+          dot(g, xx, y, 7, c, ink);
+          box(g, up - 13, 131 - 7 * power, 26, 7 * power + 2, null, paper);
+        }
+      }
+      for (const [start, n, power] of [[0, 6, peak], [6, 8, 6], [14, 10, 2]]) {
+        g.line(x(start) + 4, 309, x(start + n) - 4, 309, color(power), 3);
+        label(g, x(start + n / 2), 338, n + " sa × " + power + " kW", color(power), 20);
+      }
+      label(g, 400, 380, "Sıralanan " + count + " saat   ·   " + total + " kWh", paper, 24);
     },
     {
       label: "En yüksek saatlik yük",
       options: ["12 kW", "10 kW"],
       results: [
-        "Altı yoğun saatin katkısı 72 kWh, günün toplamı 140 kWh’dir.",
-        "Altı yoğun saatin yükü 10 kW’a inince katkısı 60 kWh olur. Günlük toplam 128 kWh’ye iner.",
-      ],
-      captions: [
-        [],
-        [
-          "Yükün en yüksek olduğu altı saatte 10 kW çekilir. Diğer saatlerin yükü sabittir.",
-          null,
-          "Altı saat 10, sekiz saat 6 ve on saat 2 kW tüketimle toplam 128 kWh bulunur.",
-        ],
+        "Sarı sütunlar 6 × 12 = 72 kWh, diğerleri 48 ve 20 kWh ekliyor. Saatleri yeniden dizince 140 kWh korunuyor. Öğle vaktini alttaki sıradan okuyamıyorsun.",
+        "Sarı sütunlar birer tuğla kısaldı. Altı saatin katkısı 60 kWh, günün toplamı 128 kWh oldu. 12 kWh’lik değişim bu altı saatte gücün azalmasından geliyor.",
       ],
     },
   );
@@ -2032,57 +2116,68 @@
   );
   add(
     "panel-duzleminde-isik-acisi",
-    "Panelin ışığa sunduğu açıklık",
-    "Paralel ışınlar bir panelin üzerine düşer. Paneli döndürünce ışına dik görünen genişliği izleyerek kosinüs çarpanını gör.",
+    "Paneli güneşin gözünden gör",
+    "Işık yukarıdan geliyor. Paneli çevirirken altındaki sarı izin genişliğine bak. Panelin hangi uçları bu izi belirliyor?",
     [
-      [
-        "Işına dik başla",
-        "Panelin normali ışın doğrultusuyla çakışır. Doğrudan bileşen başlangıçta 800 W/m²’dir.",
-      ],
-      [
-        "Paneli döndür",
-        "Açı normal ile ışın arasından ölçülür. Altın parantez panelin ışına dik izdüşümünü taşır.",
-      ],
-      [
-        "Son açıdaki ışınımı oku",
-        "Kosinüs 0,5 olduğundan doğrudan bileşen 400 W/m² kalır. Örnekteki 100 W/m² sabit yayılı katkı eklenirse toplam 500 W/m² olur.",
-      ],
+      ["Karşıdan bak", "Başlangıçta beyaz kesikli çizgi panelden yukarıya, doğrudan ışık kaynağına uzanıyor. Bu çizgi yüzeyin normali."],
+      ["İzi ölç", "Panelin iki ucundan aşağı inen çizgiler arasındaki ışınları izle. Sarı iz daralırken kenardaki ışınlar nereye gidiyor?"],
+      ["Çemberde bul", "Sağdaki birim yarıçap panelle aynı açı kadar döndü. Yatay bileşeni oku. 800 W/m² ile bu oranı çarpınca paneldeki doğrudan ışınımı bulursun."],
     ],
     (g, t) => {
-      const angle = (Math.PI / (g.choice ? 6 : 3)) * ease(t),
-        cx = 478,
-        cy = 185,
-        ux = Math.sin(angle),
-        uy = Math.cos(angle),
-        h = 103;
-      for (let j = -5; j <= 5; j++) {
-        const y = cy + j * 18;
-        if (Math.abs(y - cy) > h * uy) continue;
-        const end = cx + ((y - cy) * ux) / uy;
-        arrow(g, 123, y, end - 7, y, gold, 7);
+      const deg = (g.choice ? 30 : 60) * ease(t);
+      const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      const x = 221, y = 189, r = 147, w = r * c, h = r * s;
+      const glow = g.ctx.createLinearGradient(0, 35, 0, 325);
+      glow.addColorStop(0, "#ffd68c42");
+      glow.addColorStop(1, "#ff954500");
+      shape(g, [[x-w, 32], [x+w, 32], [x+w, y+h], [x-w, y-h]], glow, null);
+      g.ctx.lineCap = "butt";
+      for (let j = -12; j <= 12; j++) {
+        const u = j * 14.5;
+        const hit = Math.abs(u) <= w;
+        const end = hit ? y + u * s / c : 332;
+        g.line(x + u, 32, x + u, end, hit ? "#e5a75173" : "#385260", 1.5);
+        const travel = (t * 660 + (j + 12) * 41) % 95;
+        for (let dy = travel + 32; dy < end; dy += 95)
+          g.line(x + u, dy, x + u, Math.min(end, dy + 18), hit ? gold : muted, 3);
       }
-      g.line(cx - h * ux, cy - h * uy, cx + h * ux, cy + h * uy, blue, 9);
-      arrow(g, cx, cy, cx + 71 * uy, cy - 71 * ux, teal);
-      g.line(99, cy - h * uy, 99, cy + h * uy, gold, 4);
-      for (const d of [-1, 1]) g.line(91, cy + d * h * uy, 107, cy + d * h * uy, gold, 2);
-      dot(g, cx, cy, 6, paper);
-      label(g, 400, 321, "Normal ile ışın " + fmt((angle * 180) / Math.PI) + "°", muted, 19);
-      label(g, 400, 362, fmt(800 * uy) + " W/m² doğrudan ışınım", gold, 24);
+      g.ctx.setLineDash([6, 5]);
+      for (const k of [-1, 1]) g.line(x + k*w, y + k*h, x + k*w, 344, gold, 2);
+      g.line(x, y, x + 130*s, y - 130*c, paper, 4);
+      g.ctx.setLineDash([]);
+      g.ctx.save();
+      g.ctx.translate(x, y);
+      g.ctx.rotate(a);
+      box(g, -r, -7, 2*r, 14, "#214e78", teal);
+      for (let j = -7; j <= 7; j++) g.line(j*19, -6, j*19, 6, blue, 2);
+      dot(g, 0, 0, 8, ink, paper);
+      g.ctx.restore();
+      g.line(x-r, 345, x+r, 345, edge, 6);
+      g.line(x-w, 345, x+w, 345, gold, 7);
+      label(g, x, 380, "İzdüşüm   %" + fmt(100*c), gold, 23);
+
+      const ox = 526, oy = 228, radius = 155;
+      label(g, 609, 39, "Açı   " + fmt(deg) + "°", paper, 25);
+      const curve = Array.from({length: 61}, (_, j) => [ox + radius*Math.cos(j*Math.PI/120), oy - radius*Math.sin(j*Math.PI/120)]);
+      g.path(curve, edge, 3);
+      const X = ox + radius*c, Y = oy - radius*s;
+      shape(g, [[ox,oy], [X,oy], [X,Y]], "#31444a", null);
+      g.line(ox, oy-165, ox, oy+10, muted, 2);
+      g.line(ox, oy, ox+171, oy, muted, 2);
+      g.line(X, oy, X, Y, blue, 3);
+      g.line(ox, oy, X, Y, teal, 5);
+      g.line(ox, oy, X, oy, gold, 6);
+      dot(g, X, Y, 8, teal, ink);
+      label(g, 610, 282, "cos θ = " + (Math.round(1000*c)/1000).toLocaleString("tr-TR"), gold, 21);
+      label(g, 610, 343, fmt(800*c) + " W/m²", paper, 29);
+      label(g, 610, 379, "Doğrudan ışınım", muted, 20);
     },
     {
-      label: "Panel normaliyle ışın arasındaki açı",
+      label: "Normal ile ışın arasındaki son açı",
       options: ["60°", "30°"],
       results: [
-        "60° eğimde panelin ışına sunduğu izdüşüm yarıya iner. Doğrudan ışınım 400 W/m²’dir.",
-        "30° eğimde izdüşüm ilk alanın yaklaşık %86,6’sıdır. Panel yaklaşık 693 W/m² doğrudan ışınım alır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Paneli, normali ışınla 30° yapana kadar döndür.",
-          "Gelen 800 W/m², cos 30° ile çarpılınca yaklaşık 693 W/m² olur.",
-        ],
+        "60°’de sarı iz ilk genişliğinin yarısına indi. Çemberdeki yatay bileşen 0,5. Panelin her metrekaresine 800 × 0,5 = 400 W doğrudan ışık düşüyor.",
+        "30°’de iz ilk genişliğinin yaklaşık %86,6’sı kadar. Yatay bileşen √3/2. Her metrekareye yaklaşık 693 W doğrudan ışık düşüyor.",
       ],
     },
   );
@@ -2157,120 +2252,115 @@
   );
   add(
     "bekleme-gucu-ve-yillik-tuketim",
-    "Küçük bekleme ışığının takvimdeki izi",
-    "İki aygıtın önündeki ışık aynı görünebilir. Bekleme gücünü gün gün bir sayaçta biriktirip farkını gör.",
+    "Aynı sürede hangi sayaç kaç tur atar?",
+    "İki aygıt da günde 20 saat bekliyor. Bir tam tur 1 kWh. Sayaçların ibrelerini ve arkalarında bıraktıkları dolu kutuları birlikte izle.",
     [
-      [
-        "Günlük süreyi sabitle",
-        "Her aygıt günde 20 saat beklemede. Güçleri 4 W ve 0,5 W olduğunda bir günlük enerji 80 ve 10 Wh olur.",
-      ],
-      [
-        "Takvimi ilerlet",
-        "Her takvim noktası bir günü temsil eder. Sabit güç ve süre ile sayaçlar gün sayısına orantılı büyür.",
-      ],
-      [
-        "Dönem tüketimini oku",
-        "365 gün sonunda bir aygıt 29,2 kWh, diğeri 3,65 kWh kullanır. Birincinin bekleme enerjisi sekiz kat büyüktür.",
-      ],
+      ["Bir günü hesapla", "Her gün 4 W çeken aygıta 80 Wh, 0,5 W çeken aygıta 10 Wh ekleniyor. Bir kilovatsaati hangisi önce tamamlar?"],
+      ["Turları say", "İbre tepeye her dönüşünde alttaki kutulardan biri doluyor. Tam turlara ibrenin o an gösterdiği kesri de ekle."],
+      ["Farkı bul", "Geçen gün sayısını değiştir. Sayaçların farkı ile birbirlerine oranı aynı biçimde mi değişiyor?"],
     ],
     (g, t) => {
-      const days = Math.round((g.choice ? 180 : 365) * t);
-      for (let j = 0; j < 2; j++) {
-        const x = 73 + j * 380;
-        box(g, x + 18, 74, 222, 70, ink, muted);
-        g.line(x + 42, 105, x + 96, 105, edge, 3);
-        dot(g, x + 204, 111, 5, j ? teal : gold);
-        for (let i = 0; i < 365; i++)
-          dot(
-            g,
-            x + 8 + (i % 26) * 10,
-            181 + Math.floor(i / 26) * 7,
-            2.1,
-            i < days ? (j ? teal : gold) : edge,
-          );
-        label(g, x + 130, 323, fmt(days * (j ? 0.01 : 0.08)) + " kWh", paper, 25);
-        label(g, x + 130, 355, j ? "0,5 W bekleme" : "4 W bekleme", muted, 17);
+      const limit = g.choice ? 180 : 365;
+      const days = Math.round(t * limit);
+      label(g, 400, 32, days + " gün   ·   " + fmt(days * 20) + " saat bekleme", paper, 22);
+      for (const j of [0, 1]) {
+        const x = j ? 592 : 208, y = 152, c = j ? teal : gold;
+        const wh = (j ? 10 : 80) * days;
+        const full = Math.floor(wh / 1000);
+        const phase = (wh % 1000) / 1000;
+        const at = (u, r) => [x + r * Math.sin(u * 2 * Math.PI), y - r * Math.cos(u * 2 * Math.PI)];
+        dot(g, x, y, 94, "#192e39", edge);
+        dot(g, x, y, 80, null, stone);
+        g.ctx.lineCap = "butt";
+        for (let k = 0; k < 40; k++) {
+          g.line(...at(k / 40, k % 5 ? 75 : 69), ...at(k / 40, 79), k % 5 ? muted : paper, k % 5 ? 1.5 : 3);
+        }
+        const a = -Math.PI / 2;
+        g.ctx.beginPath();
+        g.ctx.arc(x, y, 86, a, a + phase * Math.PI * 2);
+        g.ctx.strokeStyle = c;
+        g.ctx.lineWidth = 7;
+        g.ctx.stroke();
+        dot(g, x, y - 86, 4, paper);
+        dot(g, ...at(phase, 86), 7, c, ink);
+        g.line(...at(phase, 51), ...at(phase, 76), c, 3);
+        label(g, x, 143, j ? "0,5 W" : "4 W", c, 22);
+        label(g, x, 177, fmt(wh / 1000) + " kWh", paper, 21);
+        for (let i = 0; i < 30; i++) {
+          const left = x - 155 + (i % 15) * 21, top = 265 + 23 * Math.floor(i / 15);
+          g.rect(left, top, 17, 17, i < full ? c : "#344755");
+          if (i === full) g.rect(left, top + 17 * (1 - phase), 17, 17 * phase, c);
+        }
+        label(g, x, 333, full + " tam tur", c, 20);
       }
-      label(g, 400, 43, days + ". gün", paper, 21);
+      label(g, 400, 382, "Fark   " + fmt((70 * days) / 1000) + " kWh", paper, 24);
     },
     {
       label: "Beklemenin sürdüğü gün sayısı",
       options: ["365 gün", "180 gün"],
       results: [
-        "Günde 20 saat beklemede bir yılda 4 W cihaz 29,2 kWh, 0,5 W cihaz 3,65 kWh harcar.",
-        "180 günde aynı cihazlar 14,4 ve 1,8 kWh harcar. Noktaların her biri bir günün katkısıdır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Takvimde 180 günü doldur. Her gün iki cihaz da 20 saat beklemede kalır.",
-          "180 günlük bekleme süreleri iki cihaz için de 3.600 saattir. Güçle çarpınca 14,4 ve 1,8 kWh bulunur.",
-        ],
+        "365 günde soldaki sayaç 29,2 kWh, sağdaki 3,65 kWh gösteriyor. Fark 25,55 kWh. Tam tur sayılarının yanına son turun kesrini de ekledin.",
+        "180 günde sayaçlar 14,4 ve 1,8 kWh gösteriyor. Aradaki fark 12,6 kWh. Bekleme süresi kısalınca iki toplam da küçüldü ama soldaki hâlâ sağdakinin sekiz katı.",
       ],
     },
   );
   add(
     "sacak-geometrisi-ve-golge",
-    "Saçağın gölge ucu duvarda yürür",
-    "Cepheyi yandan kesip güneşin yüksekliğini artır. Saçak ucuna değen son ışın pencerenin gölgeli bölümünün sınırını çizer.",
+    "Güneş yükselince gölge nereye gider?",
+    "Saçağın ucundan geçip duvara ulaşan ışını izle. Pencereyi tam karşıdan gördüğünde aynı sınırı bulabilir misin?",
     [
-      [
-        "Pencereyi ölç",
-        "Pencere 2 metre yüksekliğinde. Saçak yatay olarak yarım metre veya bir metre uzanabilir.",
-      ],
-      [
-        "Son ışını takip et",
-        "Saçak ucundan duvara gelen ışın, yatayla güneş yüksekliği kadar açı yapar. Duvar üzerindeki gölge uzunluğu derinlik × tan α olur.",
-      ],
-      [
-        "45 derecede karşılaştır",
-        "Işın 45 dereceye çıktığında gölge uzunluğu saçak derinliğine eşittir. Pencerede 0,5 veya 1 metre gölge oluşur.",
-      ],
+      ["İki görünüş", "Solda cepheyi yandan, sağda pencereyi karşıdan görüyorsun. Başlangıçta güneş ufkun 15° üzerinde. Sarı ışının duvara değdiği yeri bul."],
+      ["Üçgeni kur", "Saçakla duvar dik açı yapıyor. Güneş yükseldikçe üçgenin yatay kenarı sabit kalıyor. Düşey kenar pencerenin ne kadarını kaplıyor?"],
+      ["45°’de ölç", "Son üçgenin iki dik kenarı eşit. Saçağın derinliğini iki metrelik pencerenin yüksekliğine böl. Sağda kaç bölme gölgede kaldı?"],
     ],
     (g, t) => {
-      const D = g.choice === 1 ? 1 : 0.5,
-        A = ((15 + 30 * ease(t)) * Math.PI) / 180,
-        wall = 524,
-        y = 120,
-        tip = wall - 100 * D,
-        yy = y + 100 * D * Math.tan(A);
-      box(g, wall, y - 32, 52, 259, stone, muted);
-      box(g, wall - 5, y, 10, 200, blue, muted);
-      box(g, tip, y - 9, wall - tip + 16, 9, earth, gold);
-      shape(
-        g,
-        [
-          [tip, y],
-          [wall, y],
-          [wall, yy],
-        ],
-        "#394651",
-        muted,
-        1,
-      );
-      for (let j = 0; j < 4; j++) {
-        const xx = tip - 100 - j * 42,
-          base = y - (tip - xx) * Math.tan(A) + 26 * j;
-        arrow(g, xx, base, xx + 62, base + 62 * Math.tan(A), gold, 7);
+      const depth = g.choice ? 1 : 0.5, deg = 15 + 30*t;
+      const angle = deg * Math.PI / 180;
+      const x = 344, y = 130, tip = x - 90*depth, h = 90*depth*Math.tan(angle);
+      const sky = g.ctx.createLinearGradient(0, 57, 0, 314);
+      sky.addColorStop(0, "#1c3f59");
+      sky.addColorStop(1, "#bf7951");
+      g.rect(29, 56, 349, 269, sky);
+      const reach = 86 * Math.cos(angle);
+      const sx = tip - reach, sy = y - reach*Math.tan(angle);
+      sun(g, sx, sy, 14);
+      for (let j = 0; j < 9; j++) {
+        const left = 29 + 32*j, top = 293 - (j*53) % 96;
+        g.rect(left, top, 36, 325-top, j%2 ? "#243c4b" : "#335261");
+        for (let k = 0; k < 3; k++) g.rect(left+7+k*8, top+13, 4, 7, muted);
       }
-      g.line(tip, y, wall, yy, gold, 3);
-      g.line(wall + 71, y, wall + 71, yy, teal, 4);
-      label(
-        g,
-        400,
-        351,
-        fmt((A * 180) / Math.PI) + "° güneş   ·   " + fmt(D * Math.tan(A)) + " m gölge",
-        paper,
-        24,
-      );
+      shape(g, [[tip, y],[x, y],[x,y+h]], "#111f30a6", null);
+      box(g,x,73,32,252,"#bc865d");
+      g.line(x, y, x, 310, gold, 10);
+      g.line(x, y, x, y+h, blue, 10);
+      g.line(tip, y-5, x+29, y-5, paper, 10);
+      g.line(sx, sy, x, y+h, gold, 3);
+      dot(g,x,y+h,6,paper);
+      g.ctx.setLineDash([6, 6]);
+      g.line(x+7,y+h,485,y+h,paper,2);
+      g.ctx.setLineDash([]);
+
+      box(g,462,76,263,249,"#ac7552");
+      for (let k=0; k<10; k++) g.line(466,85+24*k,720,85+24*k,"#875d45",1);
+      box(g,489,y,210,180,"#eeb977",paper);
+      g.rect(489,y,210,h,"#305577");
+      for (let k=0; k<=4; k++) g.line(489,y+45*k,699,y+45*k,paper,3);
+      g.line(594,y,594,310,paper,4);
+      g.line(489,y+h,699,y+h,blue,4);
+      g.rect(473,y-13,244,13,paper);
+      g.rect(480,310,228,9,paper);
+      for (let k=0;k<5;k++) g.line(724,y+45*k,738,y+45*k,muted,2);
+      label(g, 201, 36, "Güneş   " + fmt(deg) + "°", gold, 23);
+      label(g, 594, 36, "Saçak   " + fmt(depth) + " m", paper, 23);
+      label(g, 204, 371, "Gölge   " + fmt(h/90) + " m", blue, 24);
+      label(g, 594, 371, "Gölgede   %" + fmt(h/1.8), blue, 24);
     },
     {
       label: "Saçak derinliği",
       options: ["0,5 metre", "1 metre"],
       results: [
-        "Güneş 45° yükselince gölge ucu duvarda 0,5 metre aşağıya düşer. İki metrelik pencerenin dörtte biri gölgede kalır.",
-        "Güneş 45° yükselince gölgenin duvardaki uzunluğu 1 metredir. Pencerenin yarısı gölgede kalır.",
+        "45°’de yarım metrelik saçak camın üstteki yarım metresini gölgeliyor. Dört eşit bölmenin biri, yani pencerenin %25’i gölgede.",
+        "45°’de bir metrelik saçak bir metre gölge yapıyor. İki metrelik pencerenin üst iki bölmesi, yani %50’si gölgede.",
       ],
     },
   );
@@ -2475,123 +2565,128 @@
   );
   add(
     "catida-gunes-sogurmasi",
-    "Çatıya çarpan ışığı paylaştır",
-    "Geçirimsiz iki çatı yüzeyine eşit ışınım gönder. Işın paketlerini geri dönen ve çatı tarafından soğurulan paylara ayır.",
+    "Çatı ışığın ne kadarını geri yollar?",
+    "Yan yana iki çatıdan birer metrekare seçtik. Her sarı işaret 100 W gelen gücü temsil ediyor. Yukarı dönenleri ve çatıda kalanları ayrı ayrı say.",
     [
-      [
-        "Eş enerji paketlerini gönder",
-        "İki çatının alanı bir metrekaredir. Işık geçirmedikleri için gelen enerji yansıyan ve soğurulan paylara ayrılır.",
-      ],
-      [
-        "Yansımayı izle",
-        "Yansıtıcılığı 0,25 olan yüzey sekiz paketin ikisini, yansıtıcılığı 0,75 olan altısını geri yollar.",
-      ],
-      [
-        "Soğurulanı hesapla",
-        "800 W/m² ışınımda birinci yüzey 600, ikinci yüzey 200 W soğurur. Yüzey sıcaklığı için ayrıca ısı alışverişini bilmek gerekir.",
-      ],
+      ["İlk ışık", "İki çatı da aynı miktarda ışık alıyor. Koyu çatının yansıtıcılığı %25, açık çatınınki %75. Dört işaretin kaçı geri döner?"],
+      ["İki yön", "Mavi okları yukarı, turuncu noktaları çatı üzerinde izle. Her dört işaretlik grupta aynı paylaşım tekrarlanıyor."],
+      ["Hesabı kapat", "Her çatı için yansıyan ve soğurulan güçleri topla. İki sonuç da başta seçtiğin gücü veriyor mu? Yüzey sıcaklıklarını bulmak için başka ne bilmen gerekir?"],
     ],
     (g, t) => {
-      for (let j = 0; j < 2; j++) {
-        const x = 85 + j * 376;
-        shape(
-          g,
-          [
-            [x, 206],
-            [x + 215, 206],
-            [x + 263, 178],
-            [x + 50, 178],
-          ],
-          j ? "#b4b7a4" : "#555c58",
-          muted,
-        );
-        for (let i = 0; i < (g.choice ? 4 : 8); i++) {
-          const xx = x + 29 + (g.choice ? 50 : 25) * i,
-            hit = t >= 0.48,
-            reflect = i < (j ? 3 : 1) * (g.choice ? 1 : 2);
-          const xx2 = hit ? xx + 23 * part(t, 0.48, 1) : xx - 35 * (1 - part(t, 0, 0.48)),
-            yy = hit
-              ? reflect
-                ? 188 - 92 * part(t, 0.48, 1)
-                : 193 + 14 * part(t, 0.48, 1)
-              : 85 + 103 * part(t, 0, 0.48);
-          dot(g, xx2, yy, 5, hit && !reflect ? rose : gold);
-          if (hit && reflect) g.line(xx, 189, xx2, yy, gold, 1.5);
+      const n = g.choice ? 4 : 8;
+      label(g, 400, 32, "Her çatıya " + n * 100 + " W   ·   Her işaret 100 W", paper, 22);
+      for (const j of [0, 1]) {
+        const x = j ? 591 : 209;
+        const start = x - 130;
+        box(g, start, 215, 260, 91, j ? "#34515c" : "#2d434c");
+        for (let k = 0; k < 4; k++) {
+          const xx = start + 18 + 60 * k;
+          box(g, xx, 253, 43, 36, ink, muted);
+          g.line(xx + 21, 254, xx + 21, 288, edge, 2);
+          g.line(xx + 1, 270, xx + 42, 270, edge, 2);
         }
-        label(g, x + 119, 277, "Yansıtıcılık " + (j ? "0,75" : "0,25"), muted, 18);
-        label(g, x + 119, 331, (j ? 200 : 600) * (g.choice ? 0.5 : 1) + " W soğurma", j ? teal : rose, 22);
+        shape(g, [[start - 17, 215], [x + 147, 215], [x + 167, 186], [start + 3, 186]], j ? "#ded5b4" : "#3c4659", muted);
+        box(g, start - 17, 215, 294, 12, j ? "#a69d86" : "#293342");
+        let reflected = 0, absorbed = 0;
+        for (let i = 0; i < n; i++) {
+          const xx = x + (i + 0.5 - n / 2) * (n === 8 ? 34 : 56);
+          const bounce = j ? i % 4 !== 1 : i % 4 === 1;
+          const u = part(t, 0.02 + 0.48 * i / (n - 1), 0.22 + 0.48 * i / (n - 1));
+          const v = part(t, 0.22 + 0.48 * i / (n - 1), 0.5 + 0.48 * i / (n - 1));
+          if (u < 1) {
+            const y = 81 + u * 119;
+            g.line(xx - 16, y - 24, xx, y, gold, 3);
+            dot(g, xx, y, 7, gold);
+          } else if (bounce) {
+            reflected++;
+            const y = 200 - 120 * v;
+            const reach = x + (xx - x) * 0.8 + 17;
+            const end = mix(xx, reach, v);
+            if (v > 0.06) arrow(g, xx, 200, end, y, blue, 10);
+            dot(g, end, y, 6, blue);
+          } else {
+            absorbed++;
+            dot(g, xx, 200, 9 + 5 * Math.sin(Math.PI * v), "#9c4230", rose);
+            g.line(xx - 4, 200, xx + 4, 200, paper, 2);
+          }
+        }
+        label(g, x, 333, (j ? "Açık" : "Koyu") + " çatı   ·   %" + (j ? 75 : 25) + " yansıtma", paper, 20);
+        label(g, x - 94, 374, "Yansıyan " + reflected * 100 + " W", blue, 19);
+        label(g, x + 88, 374, "Soğurulan " + absorbed * 100 + " W", rose, 19);
       }
     },
     {
       label: "Çatıya ulaşan güç",
       options: ["800 W", "400 W"],
       results: [
-        "800 W ışınımın koyu çatıda 600, açık çatıda 200 W’ı soğurulur.",
-        "400 W ışınımda koyu çatı 300, açık çatı 100 W soğurur. Gelen dört enerji paketinin her biri 100 W’ı gösterir.",
-      ],
-      captions: [
-        [],
-        [
-          "İki çatıya eşit olarak 400 W güç gelir. Her sarı nokta 100 W’ı temsil eder.",
-          "Koyu çatıda bir, açık çatıda üç paket yansır.",
-          "Kalan güç koyu çatıda 300 W, açık çatıda 100 W olarak soğurulur.",
-        ],
+        "Sekiz işaretten koyu çatıda ikisi, açık çatıda altısı yansıdı. Koyu çatı 600 W, açık çatı 200 W soğurdu. Aralarındaki fark 400 W.",
+        "Dört işaretten koyu çatıda biri, açık çatıda üçü yansıdı. Koyu çatı 300 W, açık çatı 100 W soğurdu. Gelen güç yarıya inince iki çatının soğurduğu güçler arasındaki fark da yarıya indi.",
       ],
     },
   );
   add(
     "levha-kesiminde-fire",
-    "Bir levhada iki kesim planı",
-    "Aynı levhadan eş parçaları iki yönde çıkar. Yönü değiştirdiğinde kenarlarda hangi şeritlerin artacağını gör.",
+    "Bir sıra daha sığar mı?",
+    "Her parça 24 × 18 cm. Solda uzun kenarı yatay, sağda düşey tutuyoruz. İki yöndeki sıra sayılarını ve altta kalan tahta şeritleri karşılaştır.",
     [
-      [
-        "Levhanın sınırını kur",
-        "Bu örnekte levha 72 × 60 cm, her parça 24 × 18 cm’dir. Kesim kalınlığı sıfır kabul edilir.",
-      ],
-      [
-        "Parçaları satıra koy",
-        "Uzun kenarı yatay düzenle üç sütun, üç sıra sığar. Döndürülen parçalar dört sütun, iki sıra oluşturur.",
-      ],
-      [
-        "Artan bandı oku",
-        "İlk düzen dokuz parça ve yüzde 10 fire, ikinci düzen sekiz parça ve yüzde 20 fire verir. Kesikler dışındaki sarı bant kullanılamayan bölgedir.",
-      ],
+      ["Bir parçayı çevir", "İki levha da 72 cm eninde. Solda bir sıraya üç, sağda dört parça giriyor. Şimdi her sıranın ne kadar yükseklik kapladığına bak."],
+      ["Sırayı tamamla", "Yeni parça için hem en hem de yükseklik yeterli olmalı. Başka bir sıra eklemek için hangi tarafta kaç santimetreye ihtiyacın var?"],
+      ["Kalanı ölç", "Artan bir şerit varsa yüksekliğini levhanın yüksekliğine böl. Şerit levhanın tüm eni boyunca uzandığından bu kesir fire oranını verir."],
     ],
     (g, t) => {
-      for (let j = 0; j < 2; j++) {
-        const x = 63 + 378 * j,
-          y = 102,
-          s = 3.1,
-          w = (j ? 18 : 24) * s,
-          h = (j ? 24 : 18) * s,
-          n = j ? 8 : g.choice ? 6 : 9,
-          cols = j ? 4 : 3;
-        box(g, x, y, 72 * s, (g.choice ? 48 : 60) * s, "#796246", gold);
-        for (let i = 0; i < n; i++) {
-          const u = part(t, i / (n + 2), (i + 2) / (n + 2));
-          if (!u) continue;
-          const xx = x + (i % cols) * w,
-            yy = y + Math.floor(i / cols) * h;
-          box(g, xx + 2, yy + 2, w - 4, (h - 4) * u, j ? "#39605f" : "#446875", j ? teal : blue);
+      const height = g.choice ? 48 : 60, scale = 3.6;
+      label(g, 400, 34, "Levha   72 × " + height + " cm     ·     Parça   24 × 18 cm", paper, 23);
+      for (const j of [0, 1]) {
+        const x = 79 + j * 384, y = 86;
+        const w = j ? 18 : 24, h = j ? 24 : 18;
+        const cols = 72 / w, rows = Math.floor(height / h);
+        const remaining = height - h * rows;
+        const c = j ? teal : blue;
+        label(g, x + scale * 36, 71, (j ? "Düşey" : "Yatay") + "   ·   " + cols + " sütun", c, 20);
+        box(g, x, y, 72 * scale, height * scale, "#654b37", gold);
+        for (let k = 1; k < 72; k += 4)
+          g.line(x + k * scale, y, x + k * scale, y + height * scale, "#76593f", 2);
+        const count = rows * cols;
+        let filled = 0;
+        for (let i = 0; i < count; i++) {
+          const u = ease(part(t, 0.7 * i / count, 0.7 * i / count + 0.16));
+          if (u <= 0) continue;
+          if (u === 1) filled++;
+          const left = x + (i % cols) * w * scale;
+          const top = y + Math.floor(i / cols) * h * scale;
+          const cx = left + w * scale / 2, cy = top + h * scale / 2;
+          g.ctx.save();
+          g.ctx.translate(cx, cy);
+          g.ctx.rotate((j ? u : 0) * Math.PI / 2);
+          g.ctx.scale(u, u);
+          box(g, -12 * scale, -9 * scale, 24 * scale, 18 * scale, j ? "#195350" : "#234763", c);
+          for (let line = -1; line <= 1; line++) {
+            const dy = line * 14;
+            g.path([[-36, dy], [-15, dy - 2], [7, dy + 2], [35, dy]], j ? "#327270" : "#3b6281", 2);
+          }
+          dot(g, -26, -18, 3.4, c);
+          g.ctx.restore();
         }
-        label(g, x + 112, 336, (j ? "Düşey" : "Yatay") + " · " + n + " parça", paper, 20);
-        label(g, x + 112, 368, "Fire %" + (g.choice ? (j ? 0 : 25) : j ? 20 : 10), gold, 19);
+        const u = ease(part(t, 0.77, 1));
+        if (u) {
+          const bottom = y + height * scale, strip = remaining * scale;
+          g.rect(x, bottom - strip, u * 72 * scale, strip, "#ecb65e");
+          g.ctx.lineCap = "butt";
+          for (let k = 0; k < 72 * scale * u - strip; k += 12)
+            g.line(x + k, bottom, x + k + strip, bottom - strip, "#83562f", 3);
+          g.line(x + 72 * scale + 9, bottom - strip, x + 72 * scale + 9, bottom, gold, 4);
+        }
+        label(g, x + 36 * scale, 340, filled + " tam parça", paper, 23);
+        const report = u > 0.9 ? (remaining ? remaining + " cm şerit   ·   %" + fmt(100 * remaining / height) + " fire" : "Artan şerit yok") : "Sıra yüksekliği " + h + " cm";
+        label(g, x + 36 * scale, 376, report, gold, 21);
       }
     },
     {
       label: "Levhanın ölçüsü",
       options: ["72 × 60 cm", "72 × 48 cm"],
       results: [
-        "Yatay dizilimde dokuz parça ve %10 fire, düşey dizilimde sekiz parça ve %20 fire kalır.",
-        "Daha kısa levhada yatay altı parça ve %25 fire çıkar. Düşey sekiz parça levhayı tam kaplar.",
-      ],
-      captions: [
-        [],
-        [
-          "72 × 48 cm levhaya 24 × 18 cm parçaları yerleştir. Kesim kalınlığı sıfırdır.",
-          "Yatay dizilim 3 × 2, düşey dizilim 4 × 2 parça alır.",
-          "Düşey parçaların iki sırası levhayı eksiksiz kaplar. Yatay düzende 12 cm genişlikte bir şerit kalır.",
-        ],
+        "Solda üç sıra dokuz parça verdi. Kalan 6 cm, yüksekliğin %10’u. Sağda sekiz parça çıktı, 12 cm şerit kaldı. İlk iki sırayı yatay tutup sonuncuyu çevirsen ne olur?",
+        "Yatay düzende iki sırada altı parça var. Alttaki 12 cm, levhanın dörtte biri. Düşey düzende iki sıra tam 48 cm ediyor. Sekiz parça levhayı eksiksiz kapladı.",
       ],
     },
   );
@@ -2666,106 +2761,135 @@
   );
   add(
     "geri-kazanimda-iki-verim",
-    "İki kapılı geri kazanım hattı",
-    "Ambalaj önce toplanır, sonra ayrılır. İki verimi arka arkaya uygulayıp başlangıçtaki kütlenin hangi çıkışta kaldığını izle.",
+    "Yirmi balyanın hangileri çıkışa ulaştı?",
+    "Her balya 50 kg. Mahalledeki yirmi balyanın yarısını topluyoruz. Bant çalışınca hem geride kalanları hem çıkışa gidenleri say.",
     [
-      [
-        "Bir tonla başla",
-        "Yirmi eş balyanın her biri 50 kg ambalajı temsil eder. İlk aşamada örnek toplama payı yüzde 50’dir.",
-      ],
-      [
-        "Toplananı ayırmaya gönder",
-        "On balya, yani 500 kg ayırma hattına ulaşır. Toplanmamış olanlar bu aşamaya giremez.",
-      ],
-      [
-        "Verimler çarpılır",
-        "Ayırmanın yüzde 90 veriminde dokuz balya, yüzde 60 veriminde altı balya çıkar. Başlangıçtan geri kazanılan pay yüzde 45 veya yüzde 30’dur.",
-      ],
+      ["Banda yükle", "Yirmi balyadan yalnız üst iki sıra toplama bandına geçiyor. Altta kalan on balya ayırma tesisine hiç girmeyecek."],
+      ["Paydayı değiştir", "Ayırma verimini hesaplarken ortadaki on balyayı başlangıç al. Bunların kaçını sağdaki alana geçirmeyi bekliyorsun?"],
+      ["Tümünü bul", "Üç bölgedeki kütleleri topla. Sonra sağdaki kütleyi önce tesise gelen, sonra mahalledeki toplam kütleye böl. İki oran neden farklı?"],
     ],
     (g, t) => {
-      const r = g.choice === 1 ? 6 : 9;
-      for (let i = 0; i < 20; i++) {
-        const initial = [76 + (i % 5) * 30, 105 + Math.floor(i / 5) * 30],
-          mid = [340 + (i % 5) * 29, 123 + Math.floor(i / 5) * 29],
-          last = [601 + (i % 3) * 32, 110 + Math.floor(i / 3) * 32];
-        const u = i < 10 ? ease(part(t, 0.07, 0.49)) : 0,
-          v = i < r ? ease(part(t, 0.5, 0.96)) : 0,
-          x = mix(mix(initial[0], mid[0], u), last[0], v),
-          y = mix(mix(initial[1], mid[1], u), last[1], v);
-        box(g, x, y, 22, 20, i >= 10 ? stone : i < r ? leaf : earth, i >= 10 ? edge : i < r ? teal : gold);
-        g.line(x + 8, y + 2, x + 8, y + 18, muted, 1);
+      const output = g.choice ? 6 : 9;
+      const centers = [139, 400, 661];
+      const phase = ease(part(t, 0.04, 0.39));
+      const base = 116;
+      label(g, 400, 34, "20 balya × 50 kg = 1.000 kg", paper, 24);
+      for (const [j, x] of centers.entries()) {
+        const c = [muted, gold, teal][j];
+        label(g, x, 79, ["Mahalle", "Ayırma", "Hedef çıkış"][j], c, 21);
+        box(g, x - 106, 89, 212, 208, "#182e39", edge);
+        g.line(x - 96, 204, x + 96, 204, edge, 2);
       }
-      arrow(g, 235, 226, 307, 226, muted);
-      arrow(g, 485, 226, 557, 226, muted);
-      label(g, 145, 295, "Kaynak", muted);
-      label(g, 403, 295, "Ayırma", muted);
-      label(g, 645, 295, "Geri kazanım", teal);
-      label(g, 400, 361, "Son çıkış " + r * 50 + " kg / 1.000 kg", paper, 22);
+      for (const k of [0, 1]) {
+        const x = centers[k];
+        const progress = k ? part(t, 0.46, 0.94) : phase;
+        const color = k ? teal : blue;
+        g.line(x - 88, 185, x + 349, 185, edge, 11);
+        for (let i = 0; i < 19; i++) {
+          const a = x - 85 + i * 23 + ((progress * 261) % 23);
+          dot(g, a, 185, 3.6, ink);
+        }
+        arrow(g, x + 110, 134, x + 149, 134, color, 10);
+      }
+      const counts = [0, 0, 0];
+      for (let j = 0; j < 20; j++) {
+        const local = j % 10;
+        const row = Math.floor(local / 5);
+        const col = 4 - local % 5;
+        const start = 0.46 + 0.016 * local;
+        const moved = j < 10 ? phase : 0;
+        const accepted = j < output;
+        const sorted = j < 10 ? ease(part(t, start, start + 0.32)) : 0;
+        const x = 139 + 261 * moved + (accepted ? 261 * sorted : 0) + (col - 2) * 36;
+        const y = base + row * 35 + (j >= 10 ? 117 : accepted ? 0 : 117 * sorted);
+        const c = j >= 10 ? muted : !sorted ? blue : accepted ? teal : gold;
+        const fill = j >= 10 ? stone : !sorted ? water : accepted ? leaf : earth;
+        box(g, x - 14, y - 10, 28, 23, fill, c);
+        shape(g, [[x - 14, y - 10], [x - 9, y - 15], [x + 19, y - 15], [x + 14, y - 10]], c, c, 1);
+        for (const dx of [-7, 7]) g.line(x + dx, y - 10, x + dx, y + 13, c, 2);
+        if (moved === 0) counts[0]++;
+        else if (moved === 1 && (!accepted || !sorted)) counts[1]++;
+        else if (accepted && sorted === 1) counts[2]++;
+      }
+      for (const [k, x] of centers.entries())
+        label(g, x, 331, fmt(counts[k] * 50) + " kg", [muted, gold, teal][k], 23);
+      const transit = 20 - counts[0] - counts[1] - counts[2];
+      const message = transit ? "Bantta " + transit * 50 + " kg" :
+        t < 0.39 ? "Toplama oranı %50" :
+        t < 0.94 ? "Ayırma verimi %" + output * 10 :
+        "Çıkıştaki pay   " + output + " / 20 = %" + output * 5;
+      label(g, 400, 380, message, paper, 23);
     },
     {
       label: "Ayırma verimi",
       options: ["%90", "%60"],
       results: [
-        "Ayırmaya gelen on balyadan dokuzu son çıkışa ulaşır. Başlangıçtaki 1.000 kg ambalajın 450 kg’ı geri kazanılır.",
-        "Ayırmaya yine on balya girer, altısı geri kazanılır. Son çıkışta 300 kg, yani başlangıç kütlesinin %30’u vardır.",
+        "500 kg mahallede, 50 kg tesiste kaldı. Sağdaki dokuz balya 450 kg ediyor. Bu miktar tesise gelenin %90’ı ve başlangıçtaki kütlenin %45’i.",
+        "Mahallede 500 kg, tesiste 200 kg kaldı. Çıkan altı balya 300 kg ediyor. Tesise gelen kütlenin %60’ına, başlangıçtaki kütlenin %30’una ulaştın.",
       ],
     },
   );
   add(
     "karbon-geri-odeme-suresi",
-    "Başlangıçtaki fazlayı yıllarla dengele",
-    "Aynı hizmeti veren iki binanın salım hesabını bloklarla kur. İyileştirme seçeneğinin başlangıç yükü ile yıllık kazancını zaman içinde karşılaştır.",
+    "İki bina ne zaman aynı toplamı verir?",
+    "Aynı evi iki ayrı gelecekte izle. Birinde ev olduğu gibi kalıyor. Diğerinde bugün yalıtım yapıyorsun. Yalıtımın ilk günkü salımı ne zaman dengelenir?",
     [
-      [
-        "Başlangıç yükünü yerleştir",
-        "Mevcut düzende başlangıç ek yükü sıfır, iyileştirmede 120 kg CO₂e’dir.",
-      ],
-      [
-        "Yıllık katmanları ekle",
-        "Mevcut düzene yılda 100, iyileştirmeye 70 kg CO₂e katılır. Her yıl iki hesabın arasındaki fark 30 kg CO₂e azalır.",
-      ],
-      [
-        "Eşitlikten geç",
-        "Dördüncü yılda iki toplam da 400 kg CO₂e’dir. Beşinci yılda iyileştirme 470, mevcut düzen 500 kg CO₂e’ye ulaşır.",
-      ],
+      ["İlk günü ekle", "Yalıtım için malzeme gerekiyor. Yıllık hesabı başlatmadan önce sağdaki altın katmanı oku. Ortak geçmişi her iki hesaptan da çıkardık."],
+      ["Yılları biriktir", "Her yıl iki ev için de 70 kg CO₂e ekle. Yalıtımsız evin fazladan 30 kg CO₂e salımını soldaki pembe şeritler gösteriyor. Kaçı sağdaki altın katmanı karşılar?"],
+      ["Farkı izle", "İki işaretin aynı düzeye geldiği anı bul. Bir yıl daha ilerle. İki toplamın da yükseldiğini göreceksin. Artık hangisi daha düşük?"],
     ],
     (g, t) => {
-      const years = 5 * t,
-        S = 0.4;
-      for (let j = 0; j < 2; j++) {
-        const x = 192 + 284 * j,
-          base = j ? (g.choice ? 60 : 120) : 0,
-          inc = j ? 70 : 100;
-        let y = 283;
-        if (base) {
-          box(g, x, y - base * S, 124, base * S, earth, gold);
-          y -= base * S;
+      const base = g.choice ? 60 : 120, years = Math.round(500 * t) / 100, scale = 0.41;
+      const bottom = 285;
+      const gap = base - 30 * years;
+      const Y = value => bottom - scale * value;
+      const c = Math.abs(gap) < 0.001 ? gold : gap > 0 ? rose : teal;
+      const banner = years === 0 ? "Başlangıç" : fmt(years) + " yıl";
+      label(g, 400, 34, banner + "   ·   Birikimli salım (kg CO₂e)", paper, 23);
+      for (const j of [0, 1]) {
+        const x = j ? 548 : 252, wall = j ? 674 : 126;
+        box(g, wall - 54, 187, 108, 98, "#334852", j ? teal : muted);
+        shape(g, [[wall - 70, 188], [wall, 138], [wall + 70, 188]], "#715345", j ? teal : muted, 3);
+        if (j) {
+          for (const edge of [-48, 48]) g.line(wall + edge, 194, wall + edge, 281, teal, 7);
+          g.path([[wall - 54, 182], [wall, 145], [wall + 54, 182]], teal, 5);
         }
-        for (let i = 0; i < 5; i++) {
-          const h = S * inc * clamp(years - i);
-          if (!h) continue;
-          box(g, x, y - h, 124, h, j ? leaf : stone, j ? teal : muted);
-          y -= h;
+        for (const side of [-1, 1]) {
+          const xx = wall + side * 22;
+          box(g, xx - 13, 205, 26, 26, gold, ink);
+          g.line(xx, 205, xx, 231, ink);
         }
-        label(g, x + 62, 328, j ? "İyileştirme" : "Mevcut düzen", muted, 18);
-        label(g, x + 62, 360, fmt(base + inc * years) + " kg CO₂e", j ? teal : paper, 23);
+        box(g, wall - 15, 245, 30, 40, ink);
+        dot(g, wall + 8, 268, 2.5, gold);
+        const initial = j ? base : 0, rate = j ? 70 : 100;
+        if (j) box(g, x - 48, Y(base), 96, base * scale, "#92713c", gold);
+        for (let k = 0; k < 5; k++) {
+          const u = clamp(years - k);
+          if (!u) continue;
+          const from = initial + rate * k;
+          const common = u * 70;
+          g.rect(x - 48, Y(from + common), 96, common * scale, leaf, teal, 1);
+          if (!j) g.rect(x - 48, Y(from + rate * u), 96, 30 * u * scale, "#944f4b", rose, 1);
+        }
+        const sum = initial + rate * years;
+        const y = Y(sum);
+        g.line(x - 52, y, x + 52, y, paper, 3);
+        g.line(x + (j ? -52 : 52), y, 400, y, c, 2);
+        label(g, x, y - 12, fmt(sum), paper, 21);
+        label(g, j ? 612 : 188, 326, j ? "Yalıtımlı   ·   70 kg/yıl" : "Mevcut   ·   100 kg/yıl", j ? teal : muted, 21);
       }
-      label(g, 400, 47, fmt(years) + " yıl", gold, 23);
+      g.line(400, Y(100 * years), 400, Y(base + 70 * years), c, 5);
+      for (const y of [Y(100 * years), Y(base + 70 * years)]) dot(g, 400, y, 6, c);
+      const summary = Math.abs(gap) < 0.001 ? "İki toplam eşitlendi" :
+        "Yalıtımlı ev   " + fmt(Math.abs(gap)) + " kg CO₂e " + (gap > 0 ? "fazla" : "daha az");
+      label(g, 400, 376, summary, c, 23);
     },
     {
       label: "İyileştirmenin başlangıç salımı",
       options: ["120 kg CO₂e", "60 kg CO₂e"],
       results: [
-        "Yılda 30 kg CO₂e tasarrufla 120 kg başlangıç salımı dört yılda karşılanır.",
-        "60 kg başlangıç salımı iki yılda karşılanır. Beşinci yılın sonunda iyileştirme 410 kg, mevcut düzen 500 kg CO₂e’ye ulaşır.",
-      ],
-      captions: [
-        [],
-        [
-          "İyileştirmenin başlangıcında 60 kg CO₂e eklenir. Mevcut düzende bu katman yoktur.",
-          null,
-          "İki sütun ikinci yılda 200 kg CO₂e’de buluşur. Sonrasında yıllık tasarruf birikir.",
-        ],
+        "Dört pembe şeridin toplamı 120 kg CO₂e eder. Dördüncü yılda iki hesap da 400 kg CO₂e’ye ulaşır. Beşinci yılın sonunda yalıtımlı ev 470, öteki 500 kg CO₂e’dedir.",
+        "İki pembe şerit 60 kg CO₂e eder. İkinci yılın sonunda toplamlar 200 kg CO₂e’de eşitlenir. Beşinci yıl sonunda yalıtımlı evin toplamı 410 kg CO₂e, fark 90 kg CO₂e’dir.",
       ],
     },
   );
