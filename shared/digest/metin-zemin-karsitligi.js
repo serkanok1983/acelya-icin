@@ -1,83 +1,105 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["metin-zemin-karsitligi"] = {
-  "predict": "Gri 118 ve gri 119’dan hangileri seçtiğin metin için eşiği geçecek?",
+  "predict": "Gri 118 ve gri 119 beyaz zeminde neredeyse aynı görünüyor. Seçtiğin yazı boyutunda hangileri AA eşiğini karşılar? Kararı hangi sayıyla vereceksin?",
   "transfer": {
-    "prompt": "Bir afişte yazının bağıl ışıklılığı 0,15, zeminin 0,75. İki rengi yer değiştirirsen karşıtlık oranı 4,5 eşiğini aşar mı?",
-    "answer": "Açık rengin düzeltilmiş değeri 0,80, koyu renginki 0,20 olur. Bunların oranı her iki yerleşimde de 4’tür. Renkleri değiştirmeden yalnızca yazıyla zeminin yerini değiştirmek eşiği karşılamaya yetmez."
+    "prompt": "Aynı afişin yeni sürümünde açık rengin ışıklılığı 0,85 ve koyu renginki 0,15. Bu renkler normal metinde eşiği tam olarak karşılıyor mu? Koyu renk 0,151’e çıkarsa karar değişir mi?",
+    "answer": "Önce 0,90 / 0,20 = 4,5 bulursun. Eşitlik yeterli. Koyu renk biraz açıldığında payda 0,201 olur. 0,90 / 0,201 ≈ 4,478 değeri artık 4,5’in altında. Büyük metin için iki durumda da 3 eşiği aşılır."
   },
   "slug": "metin-zemin-karsitligi",
   "title": "Beyaz Zeminde Gri Metnin Karşıtlığı",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Birbirine çok yakın iki gri metinden hangisinin erişilebilirlik eşiğini geçtiğini yuvarlamadan belirleyebilir misin?",
-  "hook": "Birbirine çok yakın iki gri metinden hangisinin erişilebilirlik eşiğini geçtiğini yuvarlamadan belirleyebilir misin?",
-  "bigIdea": "Önce sRGB kodu doğrusal bağıl ışıklılığa çevrilir. Açık rengin ışıklılığına 0,05 eklenerek koyu rengin aynı biçimde düzeltilmiş değerine bölünür. Normal metin için WCAG AA alt sınırı 4,5’e 1’dir.",
+  "tagline": "Beyaz üzerindeki iki griyi karşılaştır. Bir ondalığa yuvarlandığında aynı görünen iki oran aynı eşiği geçebilir mi?",
+  "moments": {
+    "Normal metin": {
+      "at": 500,
+      "question": "İkisi de tek ondalıkta 4,5 görünüyor. Karar vermek için hangi basamaklara bakman gerekti?",
+      "description": "118 ve 119 kodlarının oranları yaklaşık 4,542 ile 4,478. Eşik 4,5."
+    },
+    "Büyük metin": {
+      "at": 500,
+      "question": "Metni büyütünce ölçülen iki sayıdan hangisi değişti? Kararı değiştiren ölçütü nasıl buldun?",
+      "description": "Oranlar yaklaşık 4,542 ile 4,478. Büyük metin eşiği 3."
+    }
+  },
+  "hook": "Bir afiş için iki gri denedin. Karşıtlık oranlarını tek ondalık basamakla gösteren araç ikisine de 4,5 yazdı. Oysa normal boydaki metin için yalnızca biri yeterli. Kararı değiştiren basamağı nasıl bulabilirsin?",
+  "bigIdea": "Beyaz üstünde gri 118’in karşıtlık oranı yaklaşık 4,542, gri 119’unki 4,478’dir. İkisini bir ondalık basamağa yuvarlayınca aradaki fark kaybolur. WCAG AA ölçütünde normal metin için 4,5, büyük metin için 3 gerekir. Eşiği <strong>yuvarlamadan önce</strong> uygula.",
   "story": [
-    "Bir afişte beyaz zemin üzerine yazılacak normal boydaki gri metnin tonunu seçiyorsun. Üç renk kanalı aynı değerde. Metin kodunu açtıkça metin zemine yaklaşır ve ölçülebilen karşıtlık düşer. Siyah yazı ile beyaz zemin için en yüksek oran nedir?",
-    "Bu hesap tek renkli opak yazı ve düz beyaz zemin içindir. Yazı biçimi, gerçek punto ve dokulu bir arka plan ayrı inceleme gerektirir. Eşiğe uygunluk kararı oran yuvarlanmadan verilir. Bir tasarım sisteminde gövde ve büyük başlık renklerini değerlendirirken metnin hangi büyüklük ve kalınlık sınıfına girdiğini kaydet. Yalnız ekran görüntüsünün izlenimine dayanmak yerine bağıl ışıklılıkları hesapla."
+    "Bir müze levhasının başlığını ve açıklamasını aynı griyle basmak istiyorsun. Önce beyaz zemine iki örnek yerleştiriyorsun. Birinde kırmızı, yeşil ve mavi kanalların üçü de 118. Diğerinde üçü de 119. Gözle seçmesi zor olan bu fark, sayısal bir sınırın iki yanına düşebilir.",
+    "Ölçümde renk çiftiyle yazı boyutunu ayrı tut. Yazıyı büyütürsen kodlar ve bu kodlardan hesaplanan oran yerinde kalır. Değişen, o metin için kullanacağın alt sınırdır. Animasyondaki yazılar karşılaştırma için büyütülmüş örnekler. Gerçek bir sayfada metnin boyutunu ve kalınlığını kendi tasarımında kontrol et."
   ],
   "core": [
     {
-      "heading": "Bağıl ışıklılık",
-      "body": "Bir rengin referans beyaza göre doğrusal ışık değeri. Önce sRGB kodu doğrusal bağıl ışıklılığa çevrilir. Açık rengin ışıklılığına 0,05 eklenerek koyu rengin aynı biçimde düzeltilmiş değerine bölünür. Normal metin için WCAG AA alt sınırı 4,5’e 1’dir."
+      "heading": "Kod değerinden ışıklılığa geç",
+      "body": "Gri 119 için üç kanal da 119. Her birini 255’e bölünce s ≈ 0,46667 olur. Bir sRGB kanalının kodu ışık miktarıyla doğrusal değişmez. Bu yüzden önce aşağıdaki dönüşümü uygula. Üç kanal eşit olduğu için dönüştürdüğün tek kanal değeri bu grinin bağıl ışıklılığı L’dir. Gri 119 için yaklaşık 0,184475 bulursun.",
+      "formula": "s ≤ 0,04045 ise L = s / 12,92<br>s &gt; 0,04045 ise L = ((s + 0,055) / 1,055)<sup>2,4</sup>"
     },
     {
-      "heading": "Karşıtlık oranı",
-      "body": "İki rengin düzeltilmiş ışıklılıkları arasındaki oran. Beyazın bağıl ışıklılığı 1’dir. Gri 119’un doğrusal ışıklılığı yaklaşık 0,1845 olur. 1,05 sayısını yaklaşık 0,2345’e böl. Sonuç yaklaşık 4,478’dir."
+      "heading": "Pay ve payda hangi renge ait?",
+      "body": "İki ışıklılığa da 0,05 ekle. Büyük olanı küçük olana böl. Beyazın ışıklılığı 1 olduğu için pay hep 1,05’tir. Gri kodunu 118’den 119’a çıkarırsan yazı biraz daha açılır. Payda büyürken pay sabit kaldığından karşıtlık oranı küçülür.",
+      "formula": "Beyaz zemin için oran = 1,05 / (L + 0,05)"
     },
     {
-      "heading": "Gri kodu",
-      "body": "Üç sRGB kanalına aynı sayının yazıldığı değer. Büyük metin için eşik 3’e 1, normal metin için 4,5’e 1 olarak alınır. Bu hesap tek renkli opak yazı ve düz beyaz zemin içindir. Yazı biçimi, gerçek punto ve dokulu bir arka plan ayrı inceleme gerektirir. Eşiğe uygunluk kararı oran yuvarlanmadan verilir."
+      "heading": "Hangi eşiği kullanmalısın?",
+      "body": "WCAG 2.2’nin AA düzeyindeki en düşük karşıtlık ölçütü normal metinde en az 4,5’e 1, büyük metinde en az 3’e 1 oranını arar. Büyük metin için genel boyut sınırı 18 punto, kalın yazıda 14 puntodur. Oran tam eşikteyse ölçüt karşılanır. Eşiğin hemen altındaki bir sayıyı üste yuvarlamak ise kararı değiştirmez."
+    },
+    {
+      "heading": "Ölçümün sınırını bil",
+      "body": "Bu hesap opak bir griyle düz beyaz zemini karşılaştırıyor. Saydam yazıda alttaki renk de görünen tonu etkiler. Fotoğraf üzerindeki metinde arka plan sözcük boyunca değişebilir. Böyle bir durumda tek bir beyaz zemin hesabından tüm yazı için sonuç çıkaramazsın."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Metnin gri kodu ayarını değiştirince “Karşıtlık oranı (bire göre)” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "Önce siyahla beyazın oranını ölç. Gri 118’i sabitledikten sonra 119’a geç. İki örnekte de karar vermeden önce hesaplanan oranın ikinci ondalık basamağına bak.",
     "experiments": [
       {
-        "title": "Metnin gri kodu · 0 gri kodu",
-        "predict": "Siyah yazı ile beyaz zemin için en yüksek oran nedir?",
-        "do": "“Metnin gri kodu” ayarını 0 gri kodu olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "Ölçülen oran = 21 / Normal metin AA eşiği = 4,5 / Büyük metin AA eşiği = 3. Beyaz zemin ve gri 0 için oran 21:1. Normal metin eşiği sağlanır.",
-        "explain": "Formülde pay 1,05 ve payda 0,05 olduğu için sonuç 21’e 1’dir."
+        "title": "Siyahı başlangıç al",
+        "predict": "Kod sıfır olunca payda da sıfıra iner mi?",
+        "do": "Metnin gri kodunu 0 yap. Pay ve paydayı ayrı ayrı hesaplayıp ölçülen oranı kontrol et.",
+        "observe": "Siyahın ışıklılığı 0, beyazınki 1. Ölçülen oran 21’e 1.",
+        "explain": "Her iki değere de 0,05 eklediğin için işlem 1,05 / 0,05 olur. Bu iki uç renk en yüksek oranı verir.",
+        "id": "deney-metnin-gri-kodu-0-gri-kodu"
       },
       {
-        "title": "Metnin gri kodu · 118 gri kodu",
-        "predict": "118 gri kodunda normal metin eşiği hangi tarafta kalır?",
-        "do": "“Metnin gri kodu” ayarını 118 gri kodu olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "Ölçülen oran = 4,542225 / Normal metin AA eşiği = 4,5 / Büyük metin AA eşiği = 3. Beyaz zemin ve gri 118 için oran 4,542:1. Normal metin eşiği sağlanır.",
-        "explain": "Bu tonun oranı yaklaşık 4,54’tür ve alt sınırı aşar."
+        "title": "118’i kaydet",
+        "predict": "Gri 118’in oranı 4,5’ten yaklaşık ne kadar büyük?",
+        "do": "118’i seç ve örneği sabitle. Ölçülen orandan normal metin eşiğini çıkar.",
+        "observe": "Yaklaşık 4,542225’ten 4,5 çıkarınca 0,042225 kalır.",
+        "explain": "Fark pozitif. Bu renk çifti normal metin için aranan en düşük karşıtlığı sağlıyor.",
+        "id": "deney-metnin-gri-kodu-118-gri-kodu"
       },
       {
-        "title": "Metnin gri kodu · 119 gri kodu",
-        "predict": "119 için büyük metin ölçütü geçilirken normal metin ölçütü neden geçilmez?",
-        "do": "“Metnin gri kodu” ayarını 119 gri kodu olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "Ölçülen oran = 4,478089 / Normal metin AA eşiği = 4,5 / Büyük metin AA eşiği = 3. Beyaz zemin ve gri 119 için oran 4,478:1. Normal metin eşiği sağlanmaz.",
-        "explain": "Büyük metin için eşik 3’e 1, normal metin için 4,5’e 1 olarak alınır."
+        "title": "Bir kod açınca",
+        "predict": "119’a geçtiğinde hangi metin sınıfının kararı değişecek?",
+        "do": "Sabit örneği 118’de tut ve diğerini 119 yap. İki değeri önce 4,5 ile, ardından 3 ile karşılaştır.",
+        "observe": "Yeni oran yaklaşık 4,478089. Normal metinde eşik altına iniyor, büyük metinde hâlâ eşiği geçiyor.",
+        "explain": "4,478089’u bir ondalık basamakla 4,5 görürsün. Tam değerle yapılan karşılaştırmada oran 4,5’ten küçüktür.",
+        "id": "deney-metnin-gri-kodu-119-gri-kodu"
       }
     ]
   },
   "wow": [
     {
-      "title": "Gri kodu",
-      "body": "Siyah yazı ile beyaz zemin için en yüksek oran nedir? Formülde pay 1,05 ve payda 0,05 olduğu için sonuç 21’e 1’dir. Beyaz zemin ve gri 0 için oran 21:1. Normal metin eşiği sağlanır."
+      "title": "İki karar, tek gösterge",
+      "body": "4,542 ve 4,478 bir ondalığa yuvarlanınca aynı görünür. Bu yüzden bir ölçüm aracında yalnızca gösterilen basamakları kullanarak uygunluk kararı vermek risklidir."
     },
     {
-      "title": "AA eşiği",
-      "body": "118 gri kodunda normal metin eşiği hangi tarafta kalır? Bu tonun oranı yaklaşık 4,54’tür ve alt sınırı aşar. Beyaz zemin ve gri 118 için oran 4,542:1. Normal metin eşiği sağlanır."
+      "title": "Açık ve koyu yer değiştirirse",
+      "body": "Gri zemin üstündeki beyaz yazı için açık renk yine beyazdır. Pay ve payda aynı kalır. Renkleri yer değiştirmek ölçülen oranı korur."
     },
     {
-      "title": "Opaklık",
-      "body": "119 için büyük metin ölçütü geçilirken normal metin ölçütü neden geçilmez? Büyük metin için eşik 3’e 1, normal metin için 4,5’e 1 olarak alınır. Beyaz zemin ve gri 119 için oran 4,478:1. Normal metin eşiği sağlanmaz."
+      "title": "Kodun yarısı ışığın yarısı mı?",
+      "body": "Gri 128, kod aralığının yaklaşık ortasında. Dönüşümü yapınca ışıklılığı yaklaşık 0,216 bulursun. Bir ekran kodu ile doğrusal ışık değerini birbirine karıştırma."
     }
   ],
   "worked": {
-    "prompt": "119 gri koduyla normal metin AA eşiği karşılanır mı?",
+    "prompt": "Normal boydaki metin beyaz zemine yazılacak. Uygun bir gri için bağıl ışıklılık en fazla kaç olabilir? 118 ve 119 arasında karar vermek için bu sınırı kullan.",
     "steps": [
-      "Beyazın bağıl ışıklılığı 1’dir. Gri 119’un doğrusal ışıklılığı yaklaşık 0,1845 olur.",
-      "1,05 sayısını yaklaşık 0,2345’e böl. Sonuç yaklaşık 4,478’dir."
+      "Karşıtlık oranı 1,05 / (L + 0,05). Bu oranın en az 4,5 olmasını istiyorsun. Payda pozitif olduğu için iki tarafı L + 0,05 ile çarpabilirsin.",
+      "1,05 ≥ 4,5 × (L + 0,05) elde edersin. Her iki tarafı 4,5’e böl ve 0,05 çıkar. Üst sınır L ≤ 11/60 ≈ 0,183333 olur.",
+      "Gri 118’in ışıklılığı yaklaşık 0,181164. Gri 119’unki yaklaşık 0,184475. Biri üst sınırın altında, diğeri üstünde."
     ],
-    "result": "4,478 değeri 4,5’ten küçüktür. Bir ondalığa yuvarlamak uygunluk kararını değiştirmez."
+    "result": "Beyaz üstünde bu iki tondan yalnız gri 118 normal metin eşiğini karşılar. Işıklılık için üst sınır, karşıtlık oranı için alt sınır kullandın."
   },
   "misconceptions": [
     {
@@ -121,34 +143,34 @@ window.ACELYA_DIGEST["metin-zemin-karsitligi"] = {
   },
   "quiz": [
     {
-      "question": "Metnin gri kodu → 0 gri kodu. “Ölçülen oran” satırında hangi değeri bulursun?",
+      "question": "Metni büyüttün, iki rengin kodlarını korudun. Hangisi aynı kalır?",
       "options": [
-        "21:1",
-        "4,542225:1",
-        "4,478089:1"
+        "Karşıtlık oranı",
+        "Yazının satır yüksekliği",
+        "Harflerin kapladığı alan"
       ],
       "answer": 0,
-      "explanation": "Formülde pay 1,05 ve payda 0,05 olduğu için sonuç 21’e 1’dir. Beyaz zemin ve gri 0 için oran 21:1. Normal metin eşiği sağlanır."
+      "explanation": "Oran renklerin bağıl ışıklılıklarından hesaplanır. Yazının boyutu uygulanacak eşiği etkiler."
     },
     {
-      "question": "Beyaz Zeminde Gri Metnin Karşıtlığı örneğinden hangi yorum çıkarılabilir?",
+      "question": "Beyaz üstünde normal metin için hangi oran yeterlidir?",
       "options": [
-        "Erişilebilirlik eşiği yuvarlanmamış değerle karşılaştırılır ve bu gri sınırın altında kalır.",
-        "4,478’i 4,5’e yuvarlamak yeterlidir.",
-        "Eşik her metin boyunda aynıdır."
+        "4,500",
+        "4,499",
+        "4,490"
       ],
       "answer": 0,
-      "explanation": "Erişilebilirlik eşiği yuvarlanmamış değerle karşılaştırılır ve bu gri sınırın altında kalır. Bu hesap tek renkli opak yazı ve düz beyaz zemin içindir. Yazı biçimi, gerçek punto ve dokulu bir arka plan ayrı inceleme gerektirir. Eşiğe uygunluk kararı oran yuvarlanmadan verilir."
+      "explanation": "4,5 alt sınırdır. Eşitlik geçerlidir, hemen altındaki oranlar yeterli olmaz."
     },
     {
-      "question": "Metnin gri kodu → 119 gri kodu. “Ölçülen oran” satırında hangi değeri bulursun?",
+      "question": "Zemin beyazken gri metnin kodunu yükseltmek oranı nasıl değiştirir?",
       "options": [
-        "21:1",
-        "4,478089:1",
-        "4,542225:1"
+        "Artırır",
+        "Azaltır",
+        "Aynı bırakır"
       ],
       "answer": 1,
-      "explanation": "Büyük metin için eşik 3’e 1, normal metin için 4,5’e 1 olarak alınır. Beyaz zemin ve gri 119 için oran 4,478:1. Normal metin eşiği sağlanmaz."
+      "explanation": "Metin beyaza yaklaşır, payda büyür. Pay değişmediği için sonuç küçülür."
     }
   ],
   "next": [

@@ -374,89 +374,71 @@
   );
   add(
     "collatz",
-    "İki sayı ne zaman aynı yola girer?",
-    "Altı ve on üçten başlayan dizilerin kalan adımlarını karşılaştır. İki yol hangi sayıdan sonra birleşiyor?",
+    "Aynı sayıya kaç adımda?",
+    "Üstteki yol 6 ile başlıyor. Alttaki yolun onunla ilk nerede birleştiğini bul. Sayılar yerine aradaki çizgileri sayarsan ne değişir?",
     [
-      [
-        "İki başlangıç",
-        "Çift sayı yarıya iner, tek sayı için 3n + 1 alınır. İki başlangıca da aynı kural uygulanır.",
-      ],
-      ["Kesişme", "6 → 3 → 10 ve 13 → 40 → 20 → 10. İki dizi ilk kez 10 sayısında birleşir."],
-      [
-        "Ortak kuyruk",
-        "Bir sonraki sayı yalnız mevcut sayıya bağlıdır. Bundan sonra 5, 16, 8, 4, 2, 1 dizisi ortaktır. Bu gözlem iki başlangıç içindir.",
-      ],
+      ["İki yol", "Her çizgide bir işlem yap. Çift sayıyı ikiye böl, tek sayıyı üçle çarpıp bir ekle. İlk sayıyı yazmak henüz bir adım sayılmıyor."],
+      ["Buluşma", "Dalların birleştiği sayıyı iki yoldan da hesapla. Bu sayıya kadar üstte ve altta kaç işlem yaptın?"],
+      ["Ortak yol", "İki yol aynı sayıya ulaştıktan sonra hangi kuralla ayrılabilir? Kalan altı adımı iki sayaca da ekle. Baştaki farkı son toplamda bul."],
     ],
     (g, t) => {
-      let upper = [
-          [85, 111, 6],
-          [179, 110, 3],
-        ],
-        lower = g.choice
-          ? [[172, 243, 20]]
-          : [
-              [62, 260, 13],
-              [141, 260, 40],
-              [212, 242, 20],
-            ],
-        common = [
-          [289, 178, 10],
-          [361, 178, 5],
-          [430, 178, 16],
-          [500, 178, 8],
-          [568, 178, 4],
-          [637, 178, 2],
-          [706, 178, 1],
-        ];
-      for (const [row, col] of [
-        [upper, gold],
-        [lower, blue],
-      ])
-        g.path(
-          [...row, common[0]].map((v) => v.slice(0, 2)),
-          col,
-          3,
-        );
-      g.path(
-        common.map((v) => v.slice(0, 2)),
-        jade,
-        3,
-      );
-      for (const [row, col] of [
-        [upper, gold],
-        [lower, blue],
-        [common, jade],
-      ])
-        row.forEach(([x, y, n]) => {
-          g.circle(x, y, 20, ink, col, 2);
-          center(g, x, y + 6, n, 17, col);
+      const top = [[59, 123, 6], [179, 123, 3]];
+      const bottom = g.choice ? [[179, 258, 20]] : [[48, 258, 13], [128, 258, 40], [208, 258, 20]];
+      const joint = [10, 5, 16, 8, 4, 2, 1].map((n, i) => [306 + 71 * i, 189, n]);
+      function route(points, progress, color) {
+        for (let i = 0; i < points.length - 1; i++) {
+          const [x, y] = points[i], [xx, yy] = points[i + 1];
+          const p = g.phase(progress, i, i + 1);
+          g.line(x, y, xx, yy, "#415360", 3);
+          if (p > 0) g.line(x, y, x + p * (xx - x), y + p * (yy - y), color, 6);
+          if (p > 0 && p < 1) g.circle(x + p * (xx - x), y + p * (yy - y), 8, color);
+        }
+        points.forEach(([x, y, n], i) => {
+          if (i === points.length - 1 && points !== joint) return;
+          const shown = i <= progress;
+          g.circle(x, y, 25, shown ? color : ink, shown ? color : muted, 2);
+          if (shown) center(g, x, y + 8, n, 23, ink);
+          if (progress >= i && progress < i + 1 && i < points.length - 1) {
+            const c = g.ctx;
+            c.beginPath();
+            c.arc(x, y, 31, -Math.PI / 2, (2 * (progress - i) - 0.5) * Math.PI);
+            c.lineWidth = 3;
+            c.strokeStyle = color;
+            c.stroke();
+          }
         });
-      [upper, lower].forEach((row, j) => {
-        let list = [...row, ...common],
-          k0 = list.length - 1,
-          u = t * k0 * (1 - 1e-9),
-          k = Math.floor(u),
-          p = u - k,
-          a = list[k],
-          b = list[k + 1];
-        g.circle(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p + (j ? 5 : -5), 5, j ? blue : gold);
+      }
+      const prefix = g.phase(t, 0, 0.5) * 3;
+      const rest = g.phase(t, 0.53, 1) * (joint.length - 1);
+      [top, bottom].forEach((row, j) => {
+        const color = j ? blue : gold;
+        const done = Math.min(prefix, row.length);
+        route([...row, joint[0]], done, color);
+        const count = Math.floor(done) + Math.floor(rest);
+        const msg = done < row.length ? count + " adım" :
+          row.length + " + " + Math.floor(rest) + " = " + count + " adım";
+        center(g, 493, j ? 290 : 96, row[0][2] + " ile başlayan yol    " + msg, 22, color);
       });
-      formula(g, "Aynı sayı  →  aynı devam");
+      route(joint, prefix >= Math.min(top.length, bottom.length) ? rest : -1, jade);
+      const a = Math.min(5, Math.floor(rest));
+      const current = joint[a][2], next = joint[a + 1][2];
+      formula(g, t < 0.5 ? "Çiftse ikiye böl, tekse üç katına bir ekle." :
+        current + (current % 2 ? " × 3 + 1" : " ÷ 2") + " = " + next);
     },
   );
   scenes["collatz"].choices = {
     label: "İkinci dizinin başlangıcı",
     options: ["13", "20"],
     results: [
-      "13 başlangıcı 40 ve 20 üzerinden üç adımda 10’a ulaşır.",
-      "Yollar yine 10’da birleşir. İkinci başlangıçtan ortak noktaya gelmek bu kez üç adım yerine bir adım sürer.",
+      "6’dan 10’a iki adımda, 13’ten 40 ve 20 üzerinden üç adımda geldin. 10’dan 1’e altı adım daha var. Yolların toplam uzunlukları 8 ve 9 adım.",
+      "20’yi ikiye bölünce ilk adımda 10’a ulaştın. Üst yol için iki işlem gerekti. Ortak altı adımı ekleyince 6’dan 1’e sekiz, 20’den 1’e yedi adım saydın.",
     ],
     captions: [
       null,
       [
-        "Birinci başlangıç 6 olarak kalır. İkinci başlangıcı 20’ye getir.",
-        "20 çift olduğu için tek adımda 10’a iner. Üst yol 6’dan 3’e, ardından 10’a ilerler.",
-        "Yollar yine 10’da birleşir. İkinci başlangıçtan ortak noktaya gelmek bu kez üç adım yerine bir adım sürer.",
+        "20’yi ikiye bölünce çıkan sayıyı işaretle. Üstte 6’dan sonra gelen 3 için hangi işlemi uygulayacaksın?",
+        "Alttaki yol birleşme noktasına daha önce vardı. 6 ile başlayan yolda aynı sayıya ulaşmak için kaç çizgi geçtin?",
+        "Her yolun sayacında buluşmadan önceki ve sonraki işlem sayıları ayrı duruyor. Toplamlar arasındaki fark nereden geliyor?",
       ],
     ],
   };

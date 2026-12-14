@@ -1,20 +1,31 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yay-kutle"] = {
-  "predict": "Blok üçüncü kez yön değiştirdiğinde denge çizgisinden ne kadar uzakta olur?",
+  "predict": "Bırakma anını saymadan, blok üçüncü kez yön değiştirdiğinde dengenin hangi yanında kalacak? İlk uzaklığın ne kadarı korunacak?",
   "transfer": {
-    "prompt": "Bir yaya bağlı kütleyi denge noktasından 2 cm çekip bırakıyorsun. Aynı deneyi 4 cm ile tekrarladığında denge noktasından geçiş sürati ve toplam enerji nasıl değişir?",
-    "answer": "İdeal yayda depolanan enerji uzamanın karesiyle arttığı için ikinci denemede dört kat enerji vardır. Sürtünme yoksa denge noktasında bu enerjinin tamamı kinetik enerjiye dönüşür. Kinetik enerji de süratin karesiyle orantılı olduğundan sürat iki katına çıkar."
+    "prompt": "Blok ilk dönüşünde başlangıç uzaklığının %80’ine kadar gidiyor. Viskoz sönüm aynı kalırsa üçüncü dönüşte ilk uzaklığın ve ilk mekanik enerjinin ne kadarı kalır?",
+    "answer": "Üç yarım periyot geçtiği için uzaklık oranı 0,8³ = 0,512 olur. Uç noktada kinetik enerji sıfırdır. Yay enerjisi uzaklığın karesiyle değiştiğinden kalan enerji oranı 0,512² ≈ 0,262, yani yaklaşık %26,2’dir."
   },
   slug: "yay-kutle",
   title: "Yay ve Kütle: Saati Cebe Sığdıran Salınım",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 45,
-  tagline:
-    "Yay geri çağırır, sönüm yavaşlatır, dış kuvvet besler. Tek bir denklem periyodu, üç sönüm rejimini ve rezonans eğrisini verir; üç sekmede hepsini ölç ve kuramla yan yana koy.",
-  hook: "Sarkaçlı bir duvar saatini Ay'a götürsen yaklaşık iki buçuk kat yavaş işler. Kolundaki mekanik saati götürsen tik-takı neredeyse hiç değişmez. Fark tek bir parçada saklı: içindeki salınıcıyı yerçekimi değil, saç teli inceliğinde bir yay geri çağırır.",
+  tagline: "Yaya bağlı bir kütlenin her dönüş noktasını işaretle. Sönüm eklediğinde üçüncü dönüşte geriye ne kadar genlik kalıyor?",
+  moments: {
+    "Sönümlü": {
+      "at": 600,
+      "question": "Kütleyi dururken gördüğün bu karede enerjinin azaldığını hangi uzaklığa bakarak anlarsın?",
+      "description": "Üçüncü dönüş solda, dengeye uzaklık başlangıç genliğinin yaklaşık %30’u."
+    },
+    "İdeal sönümsüz": {
+      "at": 600,
+      "question": "Kütle bu anda duruyor. Yeniden harekete geçeceğini yaydaki hangi değişimden anlıyorsun?",
+      "description": "Üçüncü dönüşte kütle sola ulaşıyor. Dengeye uzaklık ilk genliğe eşit."
+    }
+  },
+  hook: "Mekanik bir saatin çarkı her dönüşte biraz enerji kaybeder. Onu yeniden itmezsek ne olur? Daha yalın bir düzenek kuralım. Yaya bağlı bir bloğu sağa çekip durgun hâlde bırak. Sürtünmeyi açıp kapattığında üçüncü dönüşte aynı noktaya varacak mı?",
   bigIdea:
-    "İdeal bir yayda geri çağıran kuvvet, denge noktasından ne kadar uzaklaşırsan o kadar büyür. Bu yüzden kütleyi daha uzağa çektiğinde daha uzun bir yolu aynı sürede alabilir. Sönümün olmadığı bu modelde salınımın periyodunu kütlenin yay sabitine oranı belirler.",
+    "İdeal yayda enerji korunur. Blok yön değiştirdiğinde hızı sıfır olduğu için tüm enerji gerilmiş ya da sıkışmış yaydadır. Sönüm varsa bu enerji her dönüşte azalır. Denge çizgisine olan uzaklığı tam <strong>yön değiştirme anlarında</strong> ölçersen kaybı görebilirsin.",
   story: [
     "1676'da Robert Hooke, yayımladığı bir metne anlamsız görünen bir harf dizisi ekledi: <em>ceiiinosssttuv</em>. Dönemin bilginleri bir buluşun önceliğini, içeriğini ele vermeden güvenceye almak için böyle şifreler yayımlardı. 1678'de <em>De Potentia Restitutiva, or of Spring</em> (Geri Getirme Gücü ya da Yay Üzerine) adlı çalışmasında şifreyi çözdü: harfler, alfabetik sıraya dizilmiş <strong>ut tensio, sic vis</strong> cümlesiydi; 'uzama nasılsa, kuvvet de öyle'. Hooke aynı çalışmada yasayı 1660'tan beri bildiğini yazar; bunu yalnızca kendi beyanından biliyoruz.",
     "Hooke'un aklındaki uygulama saatti. Cep saatlerinde ileri geri dönen çark, yaysız haliyle saati süren ana yayın gücüne çok duyarlıydı; ana yay gevşedikçe saat yavaşlıyordu. Çarka ince, sarmal bir <strong>denge yayı</strong> eklemek onu kendi doğal frekansında salınan bir harmonik salınıcıya dönüştürdü. Buluşun kime ait olduğu bugün de tartışmalıdır: fikir büyük olasılıkla Hooke'tan çıktı, ama 1670'lerin ortasında çalışan ilk denge yaylı saati Christiaan Huygens yaptırdı. Kaba tahminlere göre cep saatlerinin hatası günde birkaç saatten on dakika mertebesine indi; saat bir süs eşyası olmaktan çıkıp gerçek bir ölçüm aletine dönüştü.",
@@ -43,11 +54,11 @@ window.ACELYA_DIGEST["yay-kutle"] = {
         "Sayısal yöntem menüsünden Açık Euler'i seç: tablodaki enerji sapması 10. saniyede 0.49'a ulaşır (tam 10 s için 0.4918), büyümeyi sürdürür ve her an beklenen değerle örtüşür (fark 0.00 %).",
     },
     {
-      heading: "Sönüm: karakteristik denklem ve üç rejim",
-      body: "Hızla orantılı bir direnç ekle: m·x″ + b·x′ + k·x = 0. Doğrusal ve sabit katsayılı bu denklemde x = e<sup>st</sup> denemek yeter; türevler s çarpanı getirir ve geriye bir ikinci derece denklem kalır: s² + 2γ·s + ω₀² = 0, γ = b/2m. Kökün altındaki γ² − ω₀² farkının işareti her şeyi belirler; bunu tek sayıyla <strong>sönüm oranı</strong> ζ = γ/ω₀ = b/(2√(km)) özetler. ζ &lt; 1 ise kökler karmaşıktır: blok ω<sub>d</sub> = √(ω₀² − γ²) frekansıyla salınır, genliği e<sup>−γt</sup> zarfıyla küçülür (<strong>az sönümlü</strong>). ζ = 1'de kökler çakışır: x = x₀·(1 + ω₀t)·e<sup>−ω₀t</sup>, salınım yoktur (<strong>kritik</strong>). ζ &gt; 1'de iki ayrı üstel vardır ve yavaş olanı, ω₀·(ζ − √(ζ² − 1)), sönüm arttıkça daha da yavaşlar (<strong>aşırı sönümlü</strong>). Az sönümlü rejimde ardışık iki tepenin oranı sabittir; doğal logaritması <strong>logaritmik azalma</strong> δ = γ·T<sub>d</sub>'dir. Enerji genliğin karesiyle gittiğinden her turda enerjinin 1 − e<sup>−2δ</sup> kadarı ısıya döner.",
+      heading: "Sönüm arttığında kaç dönüş görebilirsin?",
+      body: "Bir uçtan durgun hâlde bırakılan blok için üç olasılık var. Hızla orantılı direncin katsayısı b, kütle m ve yay sabiti k ise önce <strong>sönüm oranını</strong> hesapla. ζ = b/(2√(km)). Değer 1’in altındaysa blok dengeyi aşar. Bu durumda ω₀ = √(k/m), γ = b/(2m) ve ω<sub>d</sub> = √(ω₀² − γ²) olur. Bir dönüşten sonrakine geçen süre yarım periyottur. Her yarım periyotta uç uzaklığı e<sup>−γπ/ω<sub>d</sub></sup> katına iner. Aynı yandaki iki tepeyi karşılaştırırsan bir tam periyot geçmiş olur. Eski tepenin yenisine oranının doğal logaritması δ = γT<sub>d</sub> değerini verir. ζ = 1 kritik sönümdür. Bu koşulda blok dengeyi aşmadan geri döner. ζ &gt; 1 olduğunda da aşma olmaz ama çok büyük direnç geri dönüşü yavaşlatır. Her iki durumda da artık üçüncü dönüş diye bir an yoktur.",
       formula: "s = −γ ± √(γ² − ω₀²),  ζ = b/(2√(km)),  Q = √(km)/b = 1/(2ζ)",
       formulaNote:
-        "Q kalite çarpanıdır. Sönüm çok küçükken bir turdaki enerji kaybı yaklaşık 2π/Q olur; Q = 10'da bu yaklaşım bile kabadır (0.6283'e karşı ölçülen 0.4669).",
+        "Animasyonda sönümlü hareketin bir yarım periyodunda γπ/ω<sub>d</sub> = 0,4 seçildi. Yatay eksen her koşulun kendi periyoduna göre ölçeklendi. Saniye cinsinden karşılaştırma için deney tablosundaki T ve T<sub>d</sub> değerlerini kullan.",
     },
     {
       heading: "Zorlanma: karmaşık genlik ve rezonans",
@@ -59,7 +70,7 @@ window.ACELYA_DIGEST["yay-kutle"] = {
   ],
   lab: {
     intro:
-      "Sayfa üç sekmeli bir laboratuvar ve her sekmede benzetimden <strong>ölçülen</strong> değer, <strong>kuram</strong> değeri ve <strong>fark</strong> yan yana durur. <strong>01 · Basit harmonik hareket</strong>: <strong>Kütle m</strong> (0.05–2.00 kg), <strong>Yay sabiti k</strong> (5–100 N/m), <strong>Başlangıç genliği x₀</strong> (0.01–0.30 m), <strong>Düzen</strong> (yatay ya da düşey), düşeyde <strong>Yerçekimi g</strong> (Ay, Mars, Dünya, Jüpiter), <strong>Yay</strong> menüsünde üç gizli yay, <strong>İleri düzey: yayın kendi kütlesi var</strong> kutusu, <strong>Sayısal yöntem</strong> ve <strong>Zaman adımı h</strong>; bloğu sürükleyip de bırakabilirsin. <strong>02 · Sönümlü salınım</strong>: <strong>Sönüm katsayısı b</strong> kaydırıcısı ζ üzerinden ilerler, etiketi b'yi (kg/s) ve ζ'yı birlikte yazar; üç hazır düğme ve beş düzeni yarıştıran dengeye dönüş tablosu var. <strong>03 · Zorlanma ve rezonans</strong>: aynı sönüm kaydırıcısı (etiketi b, ζ ve Q'yu yazar), <strong>Kuvvet genliği F₀</strong>, <strong>Sürücü frekansı ω</strong>, dört hazır düğme, <strong>Kalıcı duruma atla</strong> ve <strong>Frekansı tara</strong>. Sayılar ondalık noktayla, farklar <em>−25.69 %</em> biçiminde yazılır. <kbd>Boşluk</kbd> duraklatır, <kbd>R</kbd> etkin sekmeyi sıfırlar. Deneylerden sonra kendi başına dene: <strong>Vuru: ζ = 0.005, ω = 0.90 ω₀</strong> düğmesine bas; sürücüyle henüz sönmemiş doğal salınım üst üste biner ve genlik kabarıp iner; tablo vuru periyodunun kuram değerini 9.936 s, ilk çukurlardan ölçüleni yaklaşık 9.9 s verir. Model ideal yay ve hızla orantılı sönümdür; kuru sürtünme ve yayın doğrusallıktan sapması yoktur.",
+      "İlk deneyde kayıpsız hareketi, ikinci bölümde sönümü, üçüncüde ise dışarıdan verilen enerjiyi incele. <strong>Ölçülen</strong> ve <strong>Kuram</strong> sütunlarını karşılaştırırken aynı iki olayı saydığına dikkat et. İki ardışık yön değişimi arasında yarım periyot, aynı yandaki iki tepe arasında tam periyot vardır. Deneyde bir bandın içine ilk girişle orada kalmaya başlama anını da ayrı kaydet.",
     experiments: [
       {
         title: "Periyot neye bağlı, neye değil?",
@@ -84,7 +95,7 @@ window.ACELYA_DIGEST["yay-kutle"] = {
       {
         title: "Üç sönüm rejimi ve dengeye dönüş yarışı",
         predict:
-          "Bir kapıyı çarpmadan ve en kısa sürede kapatacak sönümü arıyorsun. Blok ±%5 bandına hangi sönüm oranında en erken yerleşir: ζ = 0.70, 1 (kritik) ya da 2?",
+          "Bir kapı dengeyi hiç aşmasın istiyorsun. Peki %5’e kadar aşmaya izin verirsen seçim değişir mi? ζ = 0,70, 1 ve 2 için yerleşme sürelerini sırala.",
         do: "02 sekmesinde varsayılanda (ζ = 0.05) tabloyu oku. Sonra <strong>Kritik ζ = 1</strong> ve <strong>Aşırı ζ = 2</strong> düğmelerine bas; her seferinde grafiğe ve dengeye dönüş tablosuna bak. Son olarak <strong>Sönüm katsayısı b</strong> kaydırıcısıyla ζ = 0.70, ardından ζ = 0.69 yap (etiket ζ'yı da yazar) ve tablonun Seçili satırını izle; grafiğin altındaki notu oku.",
         observe:
           "ζ = 0.05: T<sub>d</sub> = 0.9947 s, δ = 0.3146, Q = 10.000; bir turda enerji kaybı 0.4669, 2π/Q = 0.6283 ile farkı −25.69 %, tam ifadeyle 0.000 %. Kritikte b = 6.325 kg/s, salınım yok, t₅% = 0.750 s, aşma 0.0. ζ = 2'de t₅% = 1.812 s. ζ = 0.70'te t₅% = 0.459 s ama blok dengeyi %4.6 aşar. ζ = 0.69'da tablo aşmayı 5.0 yazar (tam değeri %5.004) ve süre birden 0.693 s'ye sıçrar.",
@@ -116,6 +127,14 @@ window.ACELYA_DIGEST["yay-kutle"] = {
       title: "Saniyede 32 768 titreşim",
       body: "Kuvars kol saatlerinde minik bir diyapazon biçiminde kesilmiş kuvars kristali saniyede 32 768 kez titreşir. Sayı rastgele değildir: 32 768 = 2<sup>15</sup>. Saatin devresi bu frekansı on beş kez art arda ikiye bölerek tam 1 Hz'lik bir tık elde eder. Kristalin titreşimi de esnek bir cismin salınımıdır; diyapazonun kolları hem kütle hem yay görevi görür. Kuvars ayrıca piezoelektriktir: bükülünce elektrik gerilimi üretir, gerilim uygulanınca bükülür. Devre bu sayede titreşimi hem besler hem sayar.",
     },
+  ],
+  reasoning: [
+    {
+      "title": "Üç işaret, kaç tam tur?",
+      "example": "Başlangıç noktası dengenin sağında. Her dönüşte blok bir önceki uç uzaklığının e<sup>−0,4</sup> ≈ 0,6703 katına kadar ulaşıyor.",
+      "prompt": "Üçüncü işaret neden solda? Uzaklığın ilk uzaklığa oranını adım adım hesapla.",
+      "model": "İlk dönüş solda, ikincisi sağda, üçüncüsü yine solda. Üç yarım periyot boyunca oranı üç kez uygularsan 0,6703³ ≈ 0,301 bulursun. İdeal durumda çarpan 1 olduğu için her iki uçta da ilk uzaklık korunur."
+    }
   ],
   worked: {
     title: "Tek salınıcının kimlik kartı: ω₀, ζ, Q ve rezonans",

@@ -362,6 +362,26 @@ summary:focus-visible,
   padding-block: 0.8rem 0.2rem;
   border-top: 1px solid #39515a;
 }
+.moment {
+  max-width: 44rem;
+  margin-bottom: 0.5rem;
+}
+.moment summary {
+  width: fit-content;
+  padding: 0.6rem 0;
+  min-height: 44px;
+  color: var(--teal);
+  cursor: pointer;
+}
+.moment canvas {
+  background: radial-gradient(ellipse at 50% 40%, #203541, #0c1923);
+  border-radius: 8px;
+}
+.moment + label {
+  max-width: 65ch;
+  line-height: 1.5;
+  font-size: 1rem;
+}
 .forecast-review {
   margin: 0 clamp(16px, 4.4vw, 42px) 12px;
 }

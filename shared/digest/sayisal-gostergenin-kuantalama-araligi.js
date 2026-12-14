@@ -5,90 +5,109 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
-  "hook": "Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
-  "predict": "Gösterge aynı değerde kalırken gerçek konum ne genişlikte bir aralıkta değişebilir?",
-  "transfer": {
-    "prompt": "En yakın 5 grama yuvarlayan bir terazi iki paketi ayrı ayrı 100’er gram gösteriyor. İkisini birlikte tartınca ekranda 205 gram yazması mümkün mü?",
-    "answer": "Her paketin gerçek kütlesi 102 gram olabilir. Ayrı tartımlarda bu değer 100 grama yuvarlanırken toplam 204 gram, 205 grama yuvarlanır. Önce toplamakla önce yuvarlamak farklı sonuçlar verebilir."
+  "tagline": "Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.",
+  "moments": {
+    "0,5 birim": {
+      "at": 500,
+      "question": "İmleç şeridin tam ortasında. Bir sonraki okumaya geçmek için kalınlığın ne kadar artması gerekiyor?",
+      "description": "Gerçek kalınlık 10,5 mm. Gösterge 10,5 mm, şeridin ortası imleçle çakışıyor."
+    },
+    "0,2 birim": {
+      "at": 500,
+      "question": "10,5 mm iki olası okumanın tam ortasında. Neden ekranda 10,6 yazıyor?",
+      "description": "Gerçek kalınlık 10,5 mm. İmleç şeridin dolu sol ucunda ve ekran 10,6 mm gösteriyor."
+    }
   },
-  "bigIdea": "En yakın göstergeye yuvarlamada yarım adım bir hata sınırıdır; düzgün modelden elde edilen standart belirsizlik daha küçüktür.",
+  "hook": "İki mastarın kalınlığı 10,37 ve 10,48 mm. Bir kumpas ikisi için de 10,4 mm gösteriyor. Ekranın iki parçayı ayırt edemediğini mi söylersin, yoksa kalınlık farkını hesaplayabilir misin? Göstergenin bir sonraki sayıya hangi noktada geçtiğini bul.",
+  "predict": "İmleç kalınlık arttıkça ilerliyor. İşaretli şeridin iki ucunda gösterge ne yapacak ve aynı sayıyı ne kadar geniş bir aralıkta okuyacaksın?",
+  "transfer": {
+    "prompt": "Bir terazi en yakın 2 grama yuvarlıyor, eşit uzaklıkta üst değeri seçiyor. 124 g yazan iki tartım arasındaki gerçek fark tam 2 g olabilir mi?",
+    "answer": "124 g okuması 123 g dâhil, 125 g hariç aralığını kapsar. İki gerçek kütle arasındaki fark 2 grama yaklaşabilir. Tam 2 gram olamaz çünkü 125 g sınırında ekran 126 g’a geçer."
+  },
+  "bigIdea": "Ekran, tek bir sayıyla bir <strong>değer aralığını</strong> temsil eder. En yakın adıma yuvarlandığında aralığın genişliği bir adım, merkezden sınıra uzaklık yarım adımdır. Standart belirsizliği hesaplayabilmek için aralık içindeki değerlerin nasıl dağıldığını da varsayman gerekir.",
   "story": [
-    "Atölyede dört mastar var. Eğitim modelinde kalınlıklarını 10,12, 10,24, 10,37 ve 10,48 mm olarak biliyoruz. Sayısal gösterge, her birini seçtiğin adımın en yakın katına yuvarlıyor. Aynı mastarları farklı bir ekranda okuyor gibi adımı değiştir.",
-    "Adımın yarısı ile standart belirsizlik farklı niceliklerdir. Düzgün dağılım bir model varsayımıdır. Sıfır hatası, sıcaklığın parçayı uzatması ve ölçüm basıncı bu hesaba girmez. En yakın göstergeye yuvarlamada yarım adım bir hata sınırıdır; düzgün modelden elde edilen standart belirsizlik daha küçüktür."
+    "Cetvele eşit aralıklarla işaret koyduğunu düşün. Her işaretin iki komşusuna olan uzaklığı aynı. Araya düşen her kalınlığı en yakın çizgiye yazdığında iki çizginin tam ortası bir karar noktasına dönüşür. İnce bir değişiklik bazen sayıyı hiç değiştirmez, bazen de ekranda tam bir adımlık sıçrama yaratır.",
+    "Şimdi aynı dört mastarı önce hassas, sonra daha kaba bir ayarla oku. Bu modelde mastarlar aynı kalır. Yeni ayarda iki parçanın aynı sayıya düşmesi, parçaların birden eşit kalınlığa gelmesinden kaynaklanamaz. Değişen, göstergeye hangi değerleri birlikte yazdırdığındır."
   ],
   "core": [
     {
-      "heading": "Kuantalama",
-      "body": "Bir okuma çevresindeki yuvarlama aralığının genişliği q, yarı genişliği q/2 olur. Gerçek değerin bu aralık içindeki konumunu eş olasılıklı sayarsak standart belirsizlik q/√12 çıkar. Tabloda aynı değere düşen mastarları ara."
+      "heading": "Komşuların ortasını bul",
+      "body": "Ekrandaki ardışık değerler 10,4, 10,6 ve 10,8 mm olsun. İlk ikisinin ortası 10,5, son ikisinin ortası 10,7 mm’dir. Örnekte tam ortada üst değeri seçiyoruz. Bu yüzden 10,5 mm, 10,6 olarak görünürken 10,7 mm artık 10,8 olarak görünür.",
+      "formula": "10,5 ≤ x &lt; 10,7"
     },
     {
-      "heading": "Çözünürlük",
-      "body": "Adımı 0,1 mm seç. 10,12 en yakındaki 10,1'e, 10,48 ise 10,5'e gider. İdeal yuvarlama hatasının büyüklüğü en çok 0,05 mm olabilir. Bu aralığın standart sapması 0,1/√12 ≈ 0,0289 mm'dir. En yakın kat seçildiğinde iki komşu gösterim arasındaki orta nokta 0,1 mm uzaktadır."
+      "heading": "Hata sınırını oku",
+      "body": "Gösterilen sayı aralığın merkezindedir. En uzak gerçek değer merkeze yarım adım kadar uzakta olabilir. Bir adımın tamamını hata sınırı almak, aralığın bir ucundan öbürüne kadar olan mesafeyi merkezden ölçülmüş gibi kullanmak olur.",
+      "formula": "|gösterge − x| ≤ Δ/2"
     },
     {
-      "heading": "Düzgün dağılım",
-      "body": "Düzgün modelde standart belirsizlik adımla doğru orantılıdır. Bir gösterim, tek bir gerçek değerin yanında çevresindeki bir aralığı da temsil eder. Adımın yarısı ile standart belirsizlik farklı niceliklerdir."
+      "heading": "Bir varsayım daha ekle",
+      "body": "Yalnız yuvarlamadan gelen hatanın −Δ/2 ile +Δ/2 arasında düzgün dağıldığını varsayalım. Bu dağılımın varyansı Δ²/12, standart sapması Δ/√12 olur. Standart belirsizlik için ikinci değeri kullanırız. Bir ölçümde oluşabilecek en büyük hata daha büyüktür.",
+      "formula": "Δ = 0,2 mm için u ≈ 0,0577 mm",
+      "formulaNote": "Çözünürlük, sıfır kayması veya kalibrasyon hatası gibi öteki belirsizlik kaynaklarını tek başına açıklamaz."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
+    "intro": "<a href=\"#inceleme\">Dört mastarı karşılaştır</a>. Her ayarda önce kaç farklı sayı okuyacağını tahmin et, sonra aynı değere düşen satırları bul.",
     "experiments": [
       {
-        "title": "İnce adım",
-        "predict": "“Gösterge adımı” için 0,01 mm seçildiğinde kuantalamanın standart belirsizliği için hangi değeri beklersin?",
-        "do": "“Gösterge adımı” sürgüsünü ilk konuma (0,01 mm) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Parça sırasıyla okunduğunda gösterilen kalınlık (mm) için tabloda şu değerler görülür: 1 → 10,12 mm, 2 → 10,24 mm, 3 → 10,37 mm, 4 → 10,48 mm. Hesabın sonucu 0,0029 mm.",
-        "explain": "En yakın kat seçildiğinde iki komşu gösterim arasındaki orta nokta 0,1 mm uzaktadır. Adımı 0,1 mm seç. 10,12 en yakındaki 10,1'e, 10,48 ise 10,5'e gider. İdeal yuvarlama hatasının büyüklüğü en çok 0,05 mm olabilir. Bu aralığın standart sapması 0,1/√12 ≈ 0,0289 mm'dir."
+        "id": "deney-ince-adim",
+        "title": "Yüzde bir milimetre",
+        "predict": "0,01 mm adımda hangi kalınlıklar değişmeden gösterilebilir?",
+        "do": "En ince adımı seç. Dört satırdaki gerçek değerleri göstergedeki karşılıklarıyla eşleştir.",
+        "observe": "Dört değer de adımın tam katıdır. Bu örneklerde yuvarlama hatası sıfırdır.",
+        "explain": "Bu gözlem, tanımadığın bir parçanın da aynı hassasiyetle ölçüleceğini göstermez. Onun değeri iki çizgi arasına düşebilir."
       },
       {
-        "title": "Aynı göstergeye düşen mastarlar",
-        "predict": "Gösterge adımı 0,01 mm yerine 0,2 mm olduğunda kuantalamanın standart belirsizliği nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (0,01 mm) oku. Ardından 0,2 mm seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Kuantalamanın standart belirsizliği ilk ayarda 0,0029 mm, 0,2 mm seçildiğinde 0,0577 mm. İki durumda da hesap kuralı aynı.",
-        "explain": "Bir okuma çevresindeki yuvarlama aralığının genişliği q, yarı genişliği q/2 olur. Gerçek değerin bu aralık içindeki konumunu eş olasılıklı sayarsak standart belirsizlik q/√12 çıkar. Tabloda aynı değere düşen mastarları ara."
+        "id": "deney-ayni-gostergeye-dusen-mastarlar",
+        "title": "İki parça aynı okumada",
+        "predict": "0,2 mm adımda 10,37 ve 10,48 mm’lik parçalar aynı sayıya mı yuvarlanır?",
+        "do": "Adımı 0,2 mm yap. İlk iki ve son iki okumayı ayrı ayrı karşılaştır.",
+        "observe": "İlk iki gösterge 10,2 mm, son ikisi 10,4 mm olur.",
+        "explain": "10,4’e düşen aralık 10,3’te başlar ve 10,5’ten hemen önce biter. 10,37 ile 10,48 bu sınırların arasındadır."
       },
       {
-        "title": "Kaba adım ve bilgi kaybı",
-        "predict": "“Gösterge adımı” için 1 mm seçildiğinde elde edeceğin kuantalamanın standart belirsizliği hangi varsayıma bağlı kalır?",
-        "do": "“Gösterge adımı” sürgüsünde 1 mm seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "1 mm ayarında kuantalamanın standart belirsizliği 0,2887 mm olarak okunur. Başlangıç ayarındaki gösterge 0,0577 mm idi.",
-        "explain": "Adımın yarısı ile standart belirsizlik farklı niceliklerdir. Düzgün dağılım bir model varsayımıdır. Sıfır hatası, sıcaklığın parçayı uzatması ve ölçüm basıncı bu hesaba girmez."
+        "id": "deney-kaba-adim-ve-bilgi-kaybi",
+        "title": "Dört değer tek sayıda",
+        "predict": "1 mm adımda kaç ayrı okuma kalır ve hata sınırı ne olur?",
+        "do": "En kaba ayarı seç. 10,48’in 10’a ve 11’e uzaklıklarını karşılaştır.",
+        "observe": "Dördü de 10 mm görünür. En büyük gerçek kalınlık bile 10,5 mm eşiğini geçmez.",
+        "explain": "Yarım adım 0,5 mm’dir. Düzgün dağılım varsayımında standart belirsizlik ise yaklaşık 0,2887 mm çıkar."
       }
     ]
   },
   "wow": [
     {
-      "title": "Kuantalama ve başlangıç değeri",
-      "body": "“Gösterge adımı” için 0,01 mm seçildiğinde kuantalamanın standart belirsizliği 0,0029 mm. En yakın kat seçildiğinde iki komşu gösterim arasındaki orta nokta 0,1 mm uzaktadır."
+      "title": "Sıçrama anı",
+      "body": "0,5 mm adımda 10,749 ile 10,750 mm arasında yalnızca 0,001 mm var. Yine de gösterge 10,5’ten 11’e geçer."
     },
     {
-      "title": "Çözünürlük ve karşılaştırma",
-      "body": "Adımı 0,1 mm seç. 10,12 en yakındaki 10,1'e, 10,48 ise 10,5'e gider. İdeal yuvarlama hatasının büyüklüğü en çok 0,05 mm olabilir. Bu aralığın standart sapması 0,1/√12 ≈ 0,0289 mm'dir."
+      "title": "Aynı değere iki yol",
+      "body": "10,37 mm yukarı, 10,48 mm aşağı yuvarlanarak aynı 10,4 mm değerine gelir. Aynı okuma hatanın yönünü bile söylemez."
     },
     {
-      "title": "Düzgün dağılım ve yorum sınırı",
-      "body": "Adımın yarısı ile standart belirsizlik farklı niceliklerdir. Düzgün dağılım bir model varsayımıdır. Sıfır hatası, sıcaklığın parçayı uzatması ve ölçüm basıncı bu hesaba girmez."
+      "title": "Son sıfır",
+      "body": "Bir ekrana fazladan sıfır yazmak yeni eşik oluşturmaz. Gerçek çözünürlüğü sınamak için ekrandaki sayıyı değiştiren en küçük adımı araştır."
     }
   ],
   "worked": {
-    "title": "Sayısal Göstergenin Son Basamağı · hesabı kur",
-    "prompt": "Aynı göstergeye düşen mastarlar. Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
+    "title": "Bir sayıyı aralığa aç",
+    "prompt": "0,5 mm adımlı göstergede 10,5 mm okuyorsun. Kalınlık hangi aralıkta olabilir ve düzgün dağılım varsayımıyla standart belirsizlik ne çıkar?",
     "steps": [
-      "Adımı 0,1 mm seç. 10,12 en yakındaki 10,1'e, 10,48 ise 10,5'e gider.",
-      "İdeal yuvarlama hatasının büyüklüğü en çok 0,05 mm olabilir.",
-      "Bu aralığın standart sapması 0,1/√12 ≈ 0,0289 mm'dir."
+      "Komşular 10 ve 11 mm. Orta noktaları bul. Alt eşik 10,25, üst eşik 10,75 mm.",
+      "Üst değere yuvarlama kuralı gereği alt eşiği dâhil et, üst eşiği sonraki okumaya bırak.",
+      "Yarım adım 0,25 mm. Standart belirsizlik için 0,5’i √12’ye böl."
     ],
-    "result": "En yakın göstergeye yuvarlamada yarım adım bir hata sınırıdır; düzgün modelden elde edilen standart belirsizlik daha küçüktür."
+    "result": "10,25 ≤ x &lt; 10,75 mm. Yalnızca yuvarlamadan gelen standart belirsizlik yaklaşık 0,1443 mm."
   },
   "misconceptions": [
     {
-      "myth": "Gösterge basamağı kadar mutlak hata mutlaka gerçekleşir.",
-      "truth": "En yakın kat seçildiğinde iki komşu gösterim arasındaki orta nokta 0,1 mm uzaktadır. Düzgün modelde standart belirsizlik adımla doğru orantılıdır."
+      "myth": "Gösterge aynıysa iki kalınlık da aynıdır.",
+      "truth": "Adımın içindeki tüm değerler aynı sayıyla temsil edilebilir. İki kalınlığı ayırmak için daha ince çözünürlük gerekebilir."
     },
     {
-      "myth": "Daha çok rakam yazılması tek başına çözünürlüğü artırır.",
-      "truth": "Adımın yarısı ile standart belirsizlik farklı niceliklerdir. Düzgün dağılım bir model varsayımıdır. Sıfır hatası, sıcaklığın parçayı uzatması ve ölçüm basıncı bu hesaba girmez."
+      "myth": "Yarım adım her zaman standart belirsizliktir.",
+      "truth": "Yarım adım en yakına yuvarlamadaki hata sınırıdır. Standart belirsizlik, seçilen olasılık dağılımının standart sapmasından elde edilir."
     }
   ],
   "glossary": [
@@ -160,17 +179,17 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
     {
       "href": "bilimsel-yontem-olcme-ve-belirsizlik.html",
       "title": "Bilimsel Yöntem ve Ölçme",
-      "why": "Kuantalama ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Çözünürlük dışındaki belirsizlik kaynaklarının nasıl toplandığını incele."
     },
     {
       "href": "sayisal-analiz.html",
       "title": "Sayısal Analiz",
-      "why": "Çözünürlük yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Ara adımlardaki yuvarlama farklarının sonuca taşınmasını izle."
     },
     {
       "href": "genlik-nicemleme.html",
       "title": "Genlik Nicemlemesi ve Hata",
-      "why": "Bilinen bir genlikten sayısal koda ilerleyerek burada geriye doğru okuduğun gösterge aralığını öbür yönden incele."
+      "why": "Bir ses örneğini sınırlı sayıda genlik düzeyiyle temsil et."
     }
   ],
   "sources": [

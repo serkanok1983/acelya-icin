@@ -243,52 +243,65 @@
   define(
     book,
     "metin-zemin-karsitligi",
-    "Bir gri basamağı eşiği geçirebilir mi?",
-    "Beyaz bir kâğıtta gri mürekkeple yazılmış aynı cümleyi karşılaştır. Bir kod basamağı küçük görünse de oran sınırı aşabilir.",
+    "Aynı görünen iki 4,5",
+    "İki griyi beyaz üstünde karşılaştır. Cetvelde başlangıçta iki nokta birbirine çok yakın. Sonra aynı aralığı büyüt ve konumlarına yeniden bak.",
     [
       [
-        "Metni oku",
-        "Beyaz zeminde iki farklı griyle yazılmış sözcükleri büyütülmüş olarak görüyorsun. Cetvel, aynı renklerin normal boyuttaki metinde 4,5 ∶ 1 eşiğine ulaşıp ulaşmadığını gösterir.",
+        "İki rengi ayır",
+        "İlk sözcükte üç renk kanalı da 118, ikincide 119. Hangi sözcük beyaza daha yakın? Karşıtlığı daha yüksek olan hangisi?",
       ],
       [
-        "Oranı büyüt",
-        "Altın çizgi 4,5 eşiğini gösteriyor. Her örneğin altındaki şerit hangi oranın eşiği geçtiğini gösterir. İşaret iki mürekkep arasındaki geçişi izliyor.",
+        "Cetveli izle",
+        "İki işaretin arasında küçük bir fark var. 4,5 çizgisi ikisinin arasında mı, ikisinin de aynı yanında mı?",
       ],
       [
-        "Eşiği denetle",
-        "Beyazla gri 118’in oranı 4,5’in biraz üstünde, gri 119’unki altındadır. Kararı yuvarlamadan önce hesaplanan oranla ver.",
+        "Yakından bak",
+        "Ölçek büyüdü, oranlar aynı kaldı. İki sayıyı da bir ondalık basamağa yuvarlasan karar için hangi bilgiyi kaybederdin?",
       ],
     ],
     (g, t) => {
-      const ratio = (v) => 1.05 / (((v / 255 + 0.055) / 1.055) ** 2.4 + 0.05),
-        r = ratio(L(118, 119, t)),
-        threshold = g.choice ? 3 : 4.5,
-        X = (v) => 118 + (v - 2.85) * 315;
-      [118, 119].forEach((v, i) => {
-        g.rect(72 + i * 350, 58, 309, 108, "#fff");
-        ink(g, 226 + i * 350, 124, "Bir harf", g.choice ? 48 : 28, "rgb(" + v + "," + v + "," + v + ")");
-        g.rect(72 + i * 350, 163, 309, 5, ratio(v) >= threshold ? C.ice : C.red);
-        ink(g, 226 + i * 350, 197, "Gri " + v + " · " + F(ratio(v), 3) + " ∶ 1", 19);
+      const ratio = v => 1.05 / (((v / 255 + 0.055) / 1.055) ** 2.4 + 0.05);
+      const limit = g.choice ? 3 : 4.5;
+      const zoom = ease(part(t, 0.42, 0.9));
+      const left = L(2.8, 4.42, zoom), right = L(4.8, 4.58, zoom);
+      const X = v => 71 + 658 * (v - left) / (right - left);
+      g.line(71, 255, 729, 255, C.dim, 2);
+      for (let i = 0; i <= 20; i++) {
+        const x = 71 + 658 * i / 20;
+        g.line(x, 255, x, i % 5 ? 263 : 270, C.dim, 2);
+      }
+      for (const v of [3, 4.5]) {
+        if (v < left) continue;
+        const col = v === limit ? C.sun : C.grid;
+        g.line(X(v), 210, X(v), 296, col, 3);
+        ink(g, X(v), 322, F(v, 1), 23, v === limit ? C.sun : C.dim);
+      }
+      [119, 118].forEach((v, i) => {
+        const cx = 221 + 358 * i, r = ratio(v), col = r >= limit ? C.ice : C.red;
+        g.rect(cx - 158, 39, 316, 88, "#fff");
+        ink(g, cx, g.choice ? 100 : 94, "Gri " + v, g.choice ? 49 : 30, "rgb(" + v + "," + v + "," + v + ")");
+        ink(g, cx, 160, F(r, 5) + " ∶ 1", 24);
+        const f = ease(part(t, i * 0.17, 0.3 + i * 0.17)), px = X(r);
+        const xx = L(cx, px, f), yy = L(179, 255, f);
+        g.line(cx, 179, xx, yy, col, 3);
+        token(g, xx, yy, col, 8);
+        if (t > 0.89) ink(g, px, 292, r >= limit ? "Geçer" : "Geçmez", 20, col);
       });
-      g.line(113, 270, 699, 270, C.dim, 2);
-      g.line(X(threshold), 245, X(threshold), 302, C.sun, 3);
-      token(g, X(r), 270, C.ice, 11);
-      ink(g, X(threshold), 321, F(threshold, 1) + " eşiği", 18, C.sun);
-      note(g, g.choice ? "Büyük metin · AA" : "Normal metin · AA", F(r, 3) + " ∶ 1");
+      note(g, g.choice ? "Büyük metin  •  Eşik 3" : "Normal metin  •  Eşik 4,5", "Cetvel  " + F(left) + " – " + F(right));
     },
     {
       label: "Değerlendirilen yazı",
       options: ["Normal metin", "Büyük metin"],
       results: [
-        "4,5 ∶ 1 eşiğinde gri 118 geçer, gri 119 sınırın hemen altında kalır.",
-        "3 ∶ 1 eşiğinde iki gri de geçer. Metin boyutu renklerin ölçülen oranını değiştirmez.",
+        "Gri 118’in oranı yaklaşık 4,542, gri 119’unki 4,478. Yalnızca gri 118 normal metin için gereken 4,5’e ulaştı.",
+        "Büyük metin için gereken oran 3. Gri 118 ve gri 119 bu eşiği aştı. Yazı büyüdüğünde renklerin oranı değişmedi.",
       ],
       captions: [
         null,
         [
-          "Aynı renk çifti bu kez büyük metin için değerlendirilir. Altın eşik 3 ∶ 1’e iner.",
-          "Cetvelde oran işareti yerini korur. İki mürekkebin de eşiğin sağında kaldığını izle.",
-          "Gri 118 ve 119 büyük metin eşiğini aşar. Yazının boyutu uygunluk kararını değiştirir.",
+          "Yazı büyüdüğünde renk kodları yerinde kalıyor. Büyük metin için kullanacağın sınır 3. Hangi oranların değişmesini bekliyorsun?",
+          "İki işareti de 3 çizgisinin sağında bul. Normal metin için kullanılan 4,5 çizgisi ise nerede?",
+          "Büyütülen bölümde iki oran da 4,4’ten yüksek. Büyük metinde 3 eşiğinin bu bölümün dışında kalması ne anlama geliyor?",
         ],
       ],
     },

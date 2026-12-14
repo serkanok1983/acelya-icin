@@ -359,42 +359,62 @@
   };
   add(
     "dusunurler-dizini",
-    "Nedensellik sorusuna iki iz",
-    "Bir çekmecedeki konu fişi düşünürün metnine nasıl götürür?",
+    "İki topun arasında ne gördün?",
+    "Dizinde “nedensellik” sözcüğünden Hume’a gittin. Şimdi bir kaydı inceliyorsun. İkinci topun ilk hareketini açıklamak için hangi ana bakarsın?",
     [
-      ["Konu", "Nedensellik başlığını seç. Konu fişi hangi soruyu aradığını sınırlar."],
-      ["Düşünür", "Hume fişi, gözlenen düzenlilik ile zorunlu bağ arasındaki ayrımı araştırmaya yöneltir."],
-      [
-        "Örnek",
-        "İki topun çarpışmasını izlerken gördüğün ardışıklığı ve ona eklediğin zorunluluk yorumunu ayır.",
-      ],
+      ["Başlangıç", "Turuncu topun altındaki kısa çizgi başlangıç yerini gösteriyor. Topun oradan ilk ayrıldığı anı bul."],
+      ["Temas", "Açık renkli topun ön kenarı kesikli çizgiye ulaştığında dur. O anda iki top arasında boşluk var mı?"],
+      ["Gerekçe", "Alttaki iki işaretin sırasını oku. Hume’un sorusuna dön. Bu olayın böyle gerçekleştiğini görmek, bir sonraki sefer de aynı şeyin olacağını göstermeye yeter mi?"],
     ],
     (g, t) => {
-      for (let i = 0; i < 3; i++) {
-        let x = 92 + i * 187;
-        g.rect(x, 85 + i * 8, 168, 81, i === 1 ? "#bb9e75" : "#8c806c", brass, 1);
-        g.text(x + 84, 135 + i * 8, ["Nedensellik", "Hume", "Çarpışma"][i], 20, black, "center");
+      const start = g.choice ? 0.26 : 0.5;
+      const white = 136 + 456 * Math.min(t, g.choice ? 1 : 0.5);
+      const orange = 412 + 383 * Math.max(0, t - start);
+      g.text(77, 101, "Nedensellik   →   Hume   →   Çarpışma", 24, ivory);
+      g.rect(68, 126, 664, 113, "#1c4d49", "#896e50", 5);
+      g.circle(412, 182, 24, null, "#88a898", 2);
+      g.line(412, 212, 412, 229, brass, 3);
+      for (let y = 131; y < 236; y += 13) g.line(388, y, 388, y + 5, ivory, 2);
+      for (const [x, color, angle] of [[white, ivory, (white - 136) / 24], [orange, "#ff9866", (orange - 412) / 24]]) {
+        g.circle(x, 185, 24, "#163b38");
+        g.circle(x, 182, 24, color);
+        g.circle(x + 14 * Math.sin(angle), 182 - 14 * Math.cos(angle), 5, black);
+        g.circle(x - 8, 174, 4, "#ffffffa0");
       }
-      let p = g.phase(t, 0, 0.52),
-        q = g.choice ? g.phase(t, 0.08, 0.56) : g.phase(t, 0.52, 1);
-      g.circle(154 + 200 * p, 242, 20, ivory);
-      g.circle(394 + 193 * q, 242, 20, clay);
-      cap(g, "Konu → düşünür → örnek");
+      if (!g.choice && Math.abs(t - 0.5) < 0.06) {
+        const r = 8 + 200 * Math.abs(t - 0.5);
+        g.circle(388, 182, r, null, "#ffda88", 3);
+      }
+      const pos = v => 78 + v * 644;
+      g.line(78, 271, 722, 271, stone, 3);
+      g.line(78, 271, pos(t), 271, ivory, 4);
+      g.circle(pos(t), 271, 7, ivory);
+      if (t >= start) {
+        g.circle(pos(start), 271, 10, "#ff9866", black);
+        g.text(pos(start), 305, "İlk hareket", 21, "#ffae86", "center");
+      }
+      if (t >= 0.5) {
+        g.line(400, 254, 400, 284, ivory, 3);
+        g.text(400, 260, g.choice ? "Çizgiyi geçti" : "Temas", 19, ivory, "center");
+      }
+      cap(g, t < start ? "Turuncu top henüz yerinde." : g.choice
+        ? "Turuncu top hareket ederken arada boşluk var."
+        : "Temasın ardından turuncu top hareket ediyor.");
     },
   );
   scenes["dusunurler-dizini"].choices = {
     label: "İkinci topun hareketi",
     options: ["Temastan sonra", "Temastan önce"],
     results: [
-      "İkinci topun temastan sonra hareket etmesi çarpışma yorumuyla uyumludur.",
-      "Bu kayıtta ilk hareketi çarpışmaya bağlamak olayların sırasıyla uyuşmaz.",
+      "Toplar birbirine değdi, ardından turuncu top hareket etti. Bu sıra çarpışma açıklamasına uyuyor. Aynı koşullarda her defasında böyle olacağı ayrıca gerekçelendirilmeli.",
+      "Turuncu top, öteki daha kesikli çizgiye gelmeden hareket etti. Toplar hiç temas etmedi. Bu kayıtta ilk hareketi çarpışmayla açıklayamayız.",
     ],
     captions: [
       null,
       [
-        "İki topun hareket başlangıçlarını izle.",
-        "İkinci top, birinci top ona ulaşmadan hareketlenir. Aralarında boşluk kalır.",
-        "Bu kayıtta ilk hareketi çarpışmaya bağlamak olayların sırasıyla uyuşmaz.",
+        "Turuncu topun altındaki işareti izle. Öteki top yaklaşırken turuncu topun başlangıç konumuyla arasındaki uzaklık değişiyor mu?",
+        "Açık renkli topun ön kenarı kesikli çizgiye geldiğinde dur. Turuncu topun hareketi zaman çizgisinde nereye işaretlendi?",
+        "Aradaki boşluğa bak. Çarpışma açıklamasından vazgeçtiğinde turuncu topun neden hareket ettiğini de öğrenmiş olur musun?",
       ],
     ],
   };

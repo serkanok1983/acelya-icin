@@ -194,124 +194,101 @@
   );
   add(
     "elektronik-devre",
-    "Kondansatörde yük birikir",
-    "Sabit gerilim kaynağına bir direnç üzerinden bağlanan iki levhada karşılıklı yüklerin büyümesini izle.",
+    "Dört saniye, kaç zaman sabiti?",
+    "R = 10 kΩ ve C = 100 µF olsun. Direnci R ya da 2R seç. Dört saniyeye kaç zaman sabiti sığıyor?",
     [
-      [
-        "Anahtarı kapat",
-        "Başlangıçta yüksüz levhaların potansiyel farkı sıfırdır. Akım en büyük değerindedir.",
-      ],
-      ["Levhaları doldur", "Yük birikince kondansatörün gerilimi artar ve direnç üzerindeki gerilim düşer."],
-      [
-        "Sınıra yaklaş",
-        "Dört zaman sabiti sonunda kondansatör gerilimi son değerinin yaklaşık yüzde 98’ine ulaşır.",
-      ],
+      ["İlk akım", "Kaynağın 10 V gerilimi başlangıçta bütünüyle dirence düşer. Sarı ok akımın yönünü ve göreli büyüklüğünü gösterir."],
+      ["Bir aralık", "Alt ölçekte bir çizgiden diğerine git. Her aralıkta kalan gerilim farkının yaklaşık üçte ikisi kapanıyor."],
+      ["Kalan fark", "Dördüncü saniyede levhaların gerilimini 10 V’tan çıkar. Direnci değiştirince aynı saatte ne kadar fark kalıyor?"],
     ],
     (p, t) => {
-      const q = 1 - Math.exp(-(p.choice ? 2 : 4) * t);
-      p.path(
-        [
-          [193, 196],
-          [193, 113],
-          [327, 113],
-        ],
-        faint,
-        3,
-      );
-      resistor(p, 327, 113, 470);
-      p.text(397, 72, p.choice ? "2R" : "R", 20, sky);
-      p.path(
-        [
-          [470, 113],
-          [572, 113],
-          [572, 174],
-        ],
-        faint,
-        3,
-      );
-      p.path(
-        [
-          [572, 228],
-          [572, 284],
-          [193, 284],
-          [193, 218],
-        ],
-        faint,
-        3,
-      );
-      p.line(165, 196, 221, 196, red, 5);
-      p.line(178, 216, 208, 216, sky, 5);
-      p.line(518, 177, 626, 177, red, 5);
-      p.line(518, 225, 626, 225, sky, 5);
+      const duration = p.choice ? 2 : 1, elapsed = 4 * t;
+      const fill = s => 1 - Math.exp(-s / duration);
+      const q = fill(elapsed), x = s => 420 + 80 * s, y = s => 260 - 160 * fill(s);
+      p.text(197, 55, p.choice ? "2R  ·  20 kΩ" : "R  ·  10 kΩ", 23, sun);
+      p.path([[92,170],[92,110],[152,110]], faint, 3);
+      resistor(p, 152, 110, 270);
+      p.path([[270,110],[330,110],[330,160]], faint, 3);
+      p.path([[330,204],[330,268],[92,268],[92,192]], faint, 3);
+      p.line(68,170,116,170,red,5);
+      p.line(79,192,105,192,sky,5);
+      p.text(153,181,"10 V",22);
+      p.arrow(96,88,96 + (90 / duration) * (1 - q),88,sun,4);
+      p.line(276,160,384,160,red,5);
+      p.line(276,204,384,204,sky,5);
       for (let i = 0; i < Math.round(7 * q); i++) {
-        charge(p, 523 + i * 16, 161, 6, 1);
-        charge(p, 523 + i * 16, 241, 6, -1);
+        charge(p, 282 + 16 * i, 146, 6, 1);
+        charge(p, 282 + 16 * i, 218, 6, -1);
       }
-      p.arrow(211, 91, 214 + (p.choice ? 44.5 : 89) * (1 - q), 91, sun, 3);
-      p.text(369, 331, "Levha gerilimi  %" + fmt(100 * q, 0), 23, sea);
+      p.text(580, 55, "Kalan fark  " + fmt(10 * (1 - q), 2) + " V", 23, red);
+      p.dash(420,100,740,100,red);
+      p.line(420,260,740,260);
+      for (let s = 0; s <= 4; s++) {
+        if (!(s % duration)) p.dash(x(s),100,x(s),260);
+        p.text(x(s),285,s + " s",19,s % duration ? faint : white);
+        if (s && !(s % duration) && s <= elapsed) p.dot(x(s),y(s),6,deep,sea);
+      }
+      p.trace(u => [x(u), y(u)], 0, elapsed, sea, 4);
+      p.line(x(elapsed),100,x(elapsed),y(elapsed),red,4);
+      p.dot(x(elapsed), y(elapsed), 6, white);
+      p.text(199,323,fmt(10 * q,2) + " V   ·   %" + fmt(100 * q,1),25,sea);
+      p.text(580,333,fmt(elapsed,2) + " s  =  " + fmt(elapsed / duration,2) + " τ",25,sun);
     },
     {
       label: "Kondansatörü besleyen direnç",
       options: ["R", "2R"],
-      captions: [
-        null,
-        [
-          "Aynı kaynağa bağlanan yüksüz kondansatör bu kez iki kat direnç üzerinden yüklenir.",
-          "Anlık yük miktarını ilk koşulla aynı süre içinde karşılaştır.",
-          "Direnç iki katına çıkınca zaman sabiti de iki katına çıkar. Aynı süre sonunda gerilim yaklaşık %86’ya ulaşır.",
-        ],
-      ],
       results: [
-        "Bu sürede levhalar son gerilimin yaklaşık %98’ine ulaşır.",
-        "Direnç iki katına çıkınca zaman sabiti de iki katına çıkar. Aynı süre sonunda gerilim yaklaşık %86’ya ulaşır.",
+        "10 kΩ ile dört saniyede dört zaman sabiti geçti. Levhalar arasındaki gerilim 9,82 V’a, son değerin yaklaşık %98,2’sine ulaştı.",
+        "20 kΩ ile dört saniyede iki zaman sabiti geçti. Gerilim 8,65 V’a, son değerin yaklaşık %86,5’ine ulaştı.",
       ],
     },
   );
   add(
     "elektrostatik",
-    "İki yük arasında pusula yerine deneme yükü",
-    "Bir pozitif deneme yükünü iki sabit yükün çevresinde gezdir. İki katkının vektörel toplamını gör.",
+    "Ölçüm noktasını taşı",
+    "Sarı nokta alanı ölçtüğün yeri gösteriyor. Kaynaklar sabit. Sağdaki üç ok, iki katkıyı ve toplamı aynı ölçekte gösteriyor.",
     [
-      ["Kaynakları yerleştir", "Pozitif kaynak alanı dışarı, negatif kaynak alanı kendine doğru yöneltir."],
-      [
-        "Noktayı taşı",
-        "Deneme noktası çember üzerinde dolaşır. Her kaynağın katkısının yönü ve büyüklüğü ayrı hesaplanır.",
-      ],
-      [
-        "Alanı topla",
-        "Beyaz ok iki katkının vektörel toplamıdır. Eş işaretli durumda orta noktada alanlar birbirini götürür.",
-      ],
+      ["İki kaynağa bak", "Nokta çemberin en altından hareket ediyor. Nokta bu konumda iki kaynağa eşit uzaklıkta. Hangi bileşenler birbirini götürüyor?"],
+      ["Sol uç", "Sarı nokta soldaki artı yüke yaklaştı. Bu konumda hangi katkı daha büyük? Kaynakların işaretlerini değiştirince toplam okun yönünü ve uzunluğunu karşılaştır."],
+      ["Sağ uç", "Gözünü yakın kaynağın işaretine çevir. Beyaz okun yönünü orta noktadaki alanla karşılaştır."],
     ],
     (p, t) => {
-      const a = tau * t,
-        x = 393 + 205 * Math.cos(a),
-        y = 193 + 107 * Math.sin(a),
-        vec = (X, s) => {
-          const dx = x - X,
-            dy = y - 193,
-            r = Math.hypot(dx, dy);
-          return [(s * 320000 * dx) / r ** 3, (s * 320000 * dy) / r ** 3];
-        };
-      charge(p, 285, 193, 21, 1);
-      charge(p, 507, 193, 21, p.choice ? 1 : -1);
-      p.ellipse(393, 193, 205, 107, null, dim);
-      const A = vec(285, 1),
-        B = vec(507, p.choice ? 1 : -1);
-      for (const [k, col] of [
-        [A, red],
-        [B, sky],
-        [[A[0] + B[0], A[1] + B[1]], white],
-      ])
-        p.arrow(x, y, x + k[0], y + k[1], col, col === white ? 4 : 2);
-      p.dot(x, y, 6, sun);
-      p.text(400, 345, "Deneme noktasındaki toplam alan", 21, white);
+      const a = tau * (0.25 + 0.75 * t), dx = 3 * Math.cos(a), dy = 3 * Math.sin(a);
+      const x = 220 + 41 * dx, y = 200 + 41 * dy;
+      const field = (source, sign) => {
+        const d = dx - source, k = 4 * sign / Math.hypot(d, dy) ** 3;
+        return [k * d, k * dy];
+      };
+      const A = field(-1, 1), B = field(1, p.choice ? 1 : -1);
+      const sum = [A[0] + B[0], A[1] + B[1]];
+      p.dot(220, 200, 123, null, dim);
+      p.trace(u => [220 + 123 * Math.cos(u), 200 + 123 * Math.sin(u)], tau / 4, a, sea, 3);
+      p.dash(97, 200, 343, 200);
+      p.line(179, 200, x, y, red, 1.5);
+      p.line(261, 200, x, y, sky, 1.5);
+      charge(p, 179, 200, 16, 1);
+      charge(p, 261, 200, 16, p.choice ? 1 : -1);
+      p.dot(220, 200, 4, faint);
+      p.arrow(x, y, x + 47 * sum[0], y + 47 * sum[1], white, 4);
+      p.dot(x, y, 7, sun);
+      p.dot(46, 370, 6, sun);
+      p.text(64, 370, "Ölçüm noktası", 19, sun, "left");
+      for (const [i, v, color, label] of [
+        [0, A, red, "Sol kaynak"], [1, B, sky, "Sağ kaynak"], [2, sum, white, "Toplam"],
+      ]) {
+        const cy = 89 + 104 * i;
+        p.text(425, cy, label, 21, color, "left");
+        p.dash(572, cy, 748, cy);
+        p.dot(660, cy, 4, color);
+        p.arrow(660, cy, 660 + 65 * v[0], cy + 65 * v[1], color, 4);
+      }
     },
     {
       label: "Kaynak yükleri",
       options: ["Zıt işaretli", "Aynı işaretli"],
       results: [
-        "Deneme noktası sağ uçtayken beyaz toplam alan oku sola, yakındaki negatif yüke doğru bakar.",
-        "Sağ uçta iki pozitif yükün alanları da sağa yönelir. Beyaz toplam alan oku yüklerden uzaklaşır.",
+        "Sağ uçta negatif kaynak dört birim sola, uzaktaki pozitif kaynak bir birim sağa katkı yaptı. Toplam üç birim sola bakıyor.",
+        "Sağ uçta iki pozitif kaynağın da alanı sağa bakıyor. Yakındaki dört birimle uzaktaki bir birim birleşince toplam beş birim oldu.",
       ],
     },
   );

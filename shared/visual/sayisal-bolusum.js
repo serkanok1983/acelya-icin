@@ -87,67 +87,68 @@
   );
   add(
     "yoksulluk-acigi",
-    "Eşiğin altında kalan boşluk",
-    "Her evde gelirin ulaştığı basamağı işaretle. Açık, dört evin her birinde eşiğe kadar eksik kalan kısımdır.",
+    "Dört evde ne kadar eksik var?",
+    "Kırık çizgi 100 birimlik sınır. A’ya destek geldikçe evin içindeki taralı alanı ve sağdaki hesabı izle.",
     [
       [
-        "Eşiği yerleştir",
-        "Dört hanede karşılaştırma çizgisi 100 birim. A 40, B 80, C 120 ve D 160 birimle başlıyor.",
+        "Açıkları bul",
+        "A’nın 40, B’nin 80 birimi var. İkisi de çizginin altında. Açıkların toplamını bulurken C’nin ve D’nin fazla gelirleri nereye gitti?",
       ],
       [
-        "Boşluğu doldur",
-        "A’nın geliri arttıkça bu hanedeki taralı açıklık küçülüyor. C ve D’deki fazla gelir hesapta başka haneye taşınmıyor.",
+        "Yarıda dur",
+        "A’ya 20 birim ulaştı. Kalan açığı B’ninkiyle karşılaştır. Eşiğin altında hâlâ iki hane varken endeks neden küçülüyor?",
       ],
       [
-        "İki sayımı ayır",
-        "A 80’e geldiğinde hâlâ iki hane eşiğin altındadır. Dört hane için ortalama göreli açık %20’den %10’a iner.",
+        "İki ölçüyü oku",
+        "40 birim desteğin tamamı A’ya ulaştı. A ve B’nin taralı kısımları eşitlendi. İlk hâle göre toplam ne kadar eksik kaldı?",
       ],
     ],
     (g, t) => {
-      const av = 40 + (g.choice ? 60 : 40) * prog(t),
-        vs = [av, 80, 120, 160];
-      vs.forEach((v, i) => {
-        const x = 100 + 155 * i;
-        g.path(
-          [
-            [x - 48, 99],
-            [x, 54],
-            [x + 48, 99],
-            [x + 48, 296],
-            [x - 48, 296],
-          ],
-          C.dim,
-          2,
-          "#203642",
-          true,
-        );
-        const level = 286 - v * 1.08;
-        g.rect(x - 38, level, 76, 286 - level, [C.ice, C.sky, C.sun, C.red][i]);
-        let roof = 178;
-        for (let y = roof + 4; y < level - 4; y += 9) g.line(x - 35, y, x + 35, y, C.red, 2);
-        ink(g, x, 326, "ABCD"[i] + " · " + F(v, 0), 19);
+      const support = g.choice ? 60 : 40;
+      const sent = Math.floor(support * t), incomes = [40 + sent, 80, 120, 160];
+      const gaps = incomes.map(v => Math.max(0, 100 - v));
+      const total = gaps[0] + gaps[1], count = gaps.filter(v => v > 0).length;
+      const y = v => 267 - v;
+      incomes.forEach((v, i) => {
+        const x = 87 + 105 * i;
+        g.path([[x - 40, 94], [x, 61], [x + 40, 94], [x + 40, 267], [x - 40, 267]], C.dim, 2, C.night, true);
+        g.rect(x - 33, y(v), 66, v, i ? C.sky : C.ice);
+        if (gaps[i]) {
+          g.rect(x - 33, y(100), 66, gaps[i], "#ff9b8633");
+          for (let j = 0; j < gaps[i] - 5; j += 8) g.line(x - 31, y(100) + j + 5, x + 31, y(100) + j + 1, C.red, 2);
+        }
+        ink(g, x, 131, v, 22, v >= 145 ? C.night : C.white);
+        ink(g, x, 300, "ABCD"[i], 24, C.dim);
+        ink(g, x, 254, gaps[i], 23, C.night);
       });
-      dash(g, 40, 178, 708, 178, C.white);
-      ink(g, 749, 184, "100", 20, C.white);
-      note(
-        g,
-        "Eşik altında " + vs.filter((v) => v < 100).length + " hane",
-        "Ortalama açık  %" + F((120 - av) / 4, 1),
-      );
+      dash(g, 29, y(100), 465, y(100), C.white);
+      ink(g, 242, 35, "Üstte gelir, altta açık", 20, C.dim);
+      g.rect(493, 54, 272, 259, C.night, C.grid, 1);
+      ink(g, 629, 89, "Açıkların toplamı", 20, C.dim);
+      ink(g, 629, 128, gaps.join(" + "), 25, C.red);
+      ink(g, 629, 165, total + " birim", 23);
+      g.line(517, 187, 739, 187, C.grid, 2);
+      ink(g, 629, 223, total + " / 400 = %" + F(total / 4), 23, C.ice);
+      ink(g, 629, 257, "Eşik altında", 19, C.dim);
+      ink(g, 629, 293, count + " / 4 = %" + count * 25, 23);
+      g.rect(48, 327, 405, 8, C.grid);
+      g.rect(48, 327, 405 * t, 8, C.ice);
+      token(g, 48 + 405 * t, 331, C.ice, 7);
+      note(g, "Ödenen destek  " + sent + " / " + support, "Eşik 100    •    Açık endeksi  %" + F(total / 4));
     },
     {
       label: "A hanesine gelir desteği",
       options: ["40 birim", "60 birim"],
       results: [
-        "A’nın geliri 80 olur. Eşiğin altında iki hane kalır ve dört hanenin ortalama göreli açığı %10’a iner.",
-        "A’nın geliri tam 100’e ulaşır. Açığı kalan tek hane B’dir. Ortalama göreli açık %5 olur.",
+        "A ve B’nin her birinde 20 birim açık kaldı. Dört hanenin ikisi sınır altında. Açık endeksi 40/400 = %10’a indi.",
+        "A eşiğe ulaştı, B’nin 20 birim açığı kaldı. Dört hanenin biri sınır altında. Açık endeksi 20/400 = %5’e indi.",
       ],
       captions: [
         null,
         [
-          null,
-          null,
-          "A tam 100’e ulaşınca sınırın altında yalnız B kalır. B’nin 20 birimlik açığı dört haneye yayıldığında ortalama göreli açık %5 olur.",
+          "Bu kez 60 birim destek var. A’nın eşiğe kadar olan boşluğunu tek başına doldurmaya yetecek mi?",
+          "Desteğin yarısında A’nın geliri 70’e çıkar. A ve B’nin açıklarını topladığında bulduğun sayıyı neden 400’e bölersin?",
+          "A çizgiye tam olarak ulaştı. B’deki taralı boşluğa ne oldu? Sağdaki iki göstergede değişen sayıları bul.",
         ],
       ],
     },

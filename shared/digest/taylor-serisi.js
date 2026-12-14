@@ -1,21 +1,32 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["taylor-serisi"] = {
   slug: "taylor-serisi",
-  predict: "Beşinci derecede yaklaşımın sinüs değerinin hangi tarafında kalmasını beklersin?",
+  predict: "Kübik terimi çıkardıktan sonra işaretin sinüs eğrisinin hangi yanında kalacağını tahmin et. Beşinci dereceden terimi ekleyince aynı tarafta mı kalacak?",
   transfer: {
-    prompt: "Karekökü yaklaşık hesaplamak için 4 noktasındaki teğeti kullanıyorsun. Bu yöntemle √4,4 için ne bulursun ve sonucun biraz büyük olduğunu nasıl anlarsın?",
-    answer: "Karekökün 4’teki değeri 2, türevi dörtte birdir. Birinci dereceden Taylor polinomu 2 + 0,4 × 0,25 = 2,1 verir. Bu sayının karesi 4,41 olduğundan yaklaşımın gerçek değeri biraz aştığını görürsün."
+    prompt: "Bir arkadaşın sin 2 için 14/15 buldu. Aynı beşinci dereceden polinomla sin(−2) için hangi sayıyı bulur? Tahmin gerçek değerin hangi tarafında kalır?",
+    answer: "Polinomun her teriminde tek kuvvet var. x’i −x yaptığında bütün işaretler değişir ve −14/15 ≈ −0,9333 bulursun. Sinüs de tek fonksiyondur. Gerçek değer yaklaşık −0,9093 olur. Pozitif tarafta yukarıda kalan tahmin bu kez aşağıda kalır. Mutlak hata değişmez."
   },
   title: "Taylor Serisi: Tek Noktadan Ne Kadar Uzağa?",
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 40,
-  tagline:
-    "Bir fonksiyonun tek noktadaki türevleri, onu o noktanın çevresinde taklit eden bir polinom kurar. Ne kadar uzağa kadar? Hatayı Lagrange kalanı, menzili karmaşık düzlemdeki tekillikler belirler.",
+  tagline: "Sinüs eğrisini sıfırdaki bilgilerden yeniden kur. Aynı Taylor polinomu merkeze yakın ve uzak iki noktada nasıl davranıyor?",
+  moments: {
+    "x = 2": {
+      "at": 500,
+      "question": "Üçüncü derece noktasını sinüse yaklaştırmak için sıradaki terim hangi yönde düzeltme yapmalı?",
+      "description": "Üçüncü derece yaklaşımı 2’de yaklaşık 0,667. Sinüs değeri yaklaşık 0,909."
+    },
+    "x = 1": {
+      "at": 500,
+      "question": "Üçüncü derecede kalan açıklık ne kadar? Beşinci derecedeki düzeltme bu noktayı grafikte nereye taşır?",
+      "description": "Üçüncü derece yaklaşımı 1’de yaklaşık 0,833. Sinüs değeri yaklaşık 0,841."
+    }
+  },
   hook:
-    "x = 1,2 için 1/(1 + x²) yaklaşık 0,41 eder. Oysa aynı fonksiyonun sıfır çevresindeki Taylor serisini 60. dereceye kadar toplarsan yaklaşık 33 bin bulursun. Eğri düzgün görünmesine rağmen daha fazla terim eklemek burada yaklaşımı neden bozuyor?",
+    "Sinüsü hesaplayan bir makinenin ekranı sırayla 2, sonra 0,6667, ardından 0,9333 gösteriyor. Aradığın sayı sin 2 ≈ 0,9093. Makine neden bir yukarıdan bir aşağıdan yaklaşıyor? Sayıların arasındaki farkları izle.",
   bigIdea:
-    "Taylor polinomu bir fonksiyonu tek noktadaki türevlerinden kurar, <em>P<sub>n</sub>(x) = Σ f<sup>(k)</sup>(a)(x − a)<sup>k</sup>/k!</em>; hatasını Lagrange kalanı sınırlar, sonsuz serinin menzilini ise karmaşık düzlemdeki en yakın tekillik belirler.",
+    "Sinüsün sıfırdaki eğimi 1 olduğu için x ile başlarız. Üçüncü türevini de tutturmak için x³/6 çıkarır, beşinci türevini tutturmak için x⁵/120 ekleriz. Seçtiğin noktada her adımın etkisini görmek için <strong>polinomdan gerçek değeri çıkar</strong>. Farkın işareti hangi tarafta kaldığını, büyüklüğü ne kadar yanıldığını söyler.",
   story: [
     "Sinüs, kosinüs ve arctan için bugün her kalkülüs kitabında duran sonsuz seriler ilk kez Avrupa'da değil, Hindistan'ın güneybatı kıyısındaki Kerala'da ortaya çıktı. Sangamagramalı astronom Madhava (y. 1340–1425) ya da onun izinden giden Kerala okulu bu serileri yay ve yarıçap diliyle, dizeler hâlinde yazdı; π/4 = 1 − 1/3 + 1/5 − … de bunların arasındadır. Kanıt konusunda dürüst olmak gerekir: Madhava'nın bu serileri açıkça içeren bir metni günümüze ulaşmadı. Bildiklerimiz, serileri ona açıkça atfeden ve nasıl türetildiklerini de anlatan Nilakantha Somayaji (1444–1544) ile Jyeshthadeva'nın (y. 1500–1575) eserlerinden gelir. Okul yavaş seriyle yetinmedi: Sankara Variar'ın 16. yüzyıl şerhi Yukti-dipika'daki dizeler, arctan serisine x = 1/√3 koymakla elde edilen π = √12·(1 − 1/(3·3) + 1/(3²·5) − …) serisini de verir; her terim hatayı kabaca üçte birine indirir. Madhava'nın kullandığı π değeri 3.1415926535922 olarak aktarılır: on bir ondalığa kadar doğru, hatası 2.4·10<sup>−12</sup>. Bu bilginin Avrupa'ya ulaştığı iddiası ise belgeyle kanıtlanmış değildir.",
     "Avrupa aynı serileri 17. yüzyılda yeniden buldu. Isaac Newton 1669'da elden ele dolaşan (basılması 1711'i bulan) <em>De analysi</em> adlı çalışmasında sinüs ve kosinüs serilerini verdi. James Gregory 1671 başında John Collins'e yazdığı mektupta arctan, tan ve sec serilerini gönderdi. Genel yöntemi de bulduğu yalnızca karalama kâğıtlarından anlaşılıyor: Newton'un yöntemini yeniden keşfettiğini sandığı için nasıl bulduğunu hiç yazmadı. Genel formülü 1715'te Brook Taylor <em>Methodus Incrementorum Directa et Inversa</em> kitabında bastırdı: sonlu farklarla kurulan bir enterpolasyon formülünde adımı sıfıra götürerek. Colin Maclaurin 1742'deki <em>Treatise of Fluxions</em>'ta a = 0 özel hâlini yaygın bir araç yaptı ve formülü Taylor'a atfetti; yine de bu hâl bugün onun adıyla, Maclaurin serisi diye anılır. Bu kuşak serileri cesurca kullandı ama iki soruyu pek sormadı: polinomu kesince hata ne kadardır ve sonsuz toplam gerçekten fonksiyonun kendisine mi gider?",
@@ -24,12 +35,12 @@ window.ACELYA_DIGEST["taylor-serisi"] = {
   ],
   core: [
     {
-      heading: "Bir noktada türevleri eşleştirmek",
+      heading: "Üçüncü terimdeki 120 nereden gelir?",
       body:
-        "Bir fonksiyonu a noktasının çevresinde taklit etmek istiyorsun. En kaba taklit sabit P<sub>0</sub>(x) = f(a)'dır. Eğimi de tutturursan teğet doğrusu P<sub>1</sub> çıkar, bükülmeyi de tutturursan bir parabol P<sub>2</sub>. Genel kural: P<sub>n</sub>, a'da f ile aynı değere ve aynı ilk n türeve sahip, derecesi en çok n olan tek polinomdur. Katsayıların k!'ye bölünmesi bir muhasebe gereğidir: (x − a)<sup>k</sup>'nin k. türevi k!'dir, bu yüzden c<sub>k</sub> = f<sup>(k)</sup>(a)/k! seçilince P<sub>n</sub>'nin k. türevi a'da tam f<sup>(k)</sup>(a) olur. sin x'in a = 0'daki türevleri 0, 1, 0, −1, 0, 1, … diye döner; sayfanın katsayı tablosunda c<sub>3</sub> = −0.166667 (−1/6) ve c<sub>5</sub> = 0.00833333 (1/120) görünür. eˣ'in bütün türevleri eˣ olduğundan katsayıları 1/k!'dir. √(1 + x) = 1 + x/2 − x²/8 + … ise Newton'un genelleştirilmiş binom serisidir.",
+        "Sıfırda sinüsün değeri 0, eğimi 1. İlk yaklaşımımız bu yüzden P₁(x) = x. İkinci türev burada sıfır olduğu için bir kare terimine ihtiyacımız yok. Üçüncü türev −1. Polinoma cx³ eklediğinde bu terimin üçüncü türevi 6c olur. 6c = −1 koşulundan c = −1/6 çıkar. Aynı hesabı beşinci türev için sen yap. x⁵’i beş kez türettiğinde 5 × 4 × 3 × 2 × 1 = 120 kalır. Sinüsün sıfırdaki beşinci türevi 1 olduğuna göre katsayı 1/120 olmalıdır.<br><br>x = 2 radyanda ikinci katkı −8/6, üçüncü katkı 32/120 olur. 2’den başlayıp bu iki değişikliği sırayla yaparsan 2/3 ve 14/15 bulursun. x’i 1’e indirdiğinde kübik terim sekizde birine, beşinci dereceden terim otuz ikide birine iner. Merkeze yaklaşmak yüksek dereceli terimleri hızla küçültür.",
       formula: "P<sub>n</sub>(x) = f(a) + f′(a)(x − a) + f″(a)(x − a)²/2! + … + f<sup>(n)</sup>(a)(x − a)<sup>n</sup>/n!",
       formulaNote:
-        "a = 0'da Maclaurin serisi: sin x = x − x³/3! + x⁵/5! − …, eˣ = 1 + x + x²/2! + …, 1/(1 − x) = 1 + x + x² + …",
+        "Merkez a = 0 olduğunda buna Maclaurin polinomu denir. Her k için (x − a)ᵏ teriminin katsayısı f<sup>(k)</sup>(a) / k! olur.",
     },
     {
       heading: "Lagrange kalanı: hatanın garantisi",
@@ -65,17 +76,17 @@ window.ACELYA_DIGEST["taylor-serisi"] = {
   ],
   lab: {
     intro:
-      "Sayfada üç sekme var. <strong>Polinom yaklaşımı</strong>: sekiz fonksiyon, açılım noktası a ve ölçüm aralığının yarı genişliği d (kutulara π/2 gibi ifadeler yazılabilir), derece n (0–40) ve tolerans. Kartlar [a − d, a + d]'deki en büyük ölçülen |f − P<sub>n</sub>|'yi, Lagrange sınırını ve hatanın toleransın altında kaldığı en geniş aralığı verir. <strong>Yakınsaklık yarıçapı</strong>: bir x noktasında hatanın dereceyle değişimini, oran ve kök testlerini, yalnız kısmi toplamlardan bulunan «gözlenen sınırı» ve tekillikleri gösteren karmaşık düzlemi çizer. <strong>Sayıları hesaplamak</strong>: e, π (Leibniz, Machin) ve ln 2 için terim sayısına karşı doğru basamak, altında da küçük açı yaklaşımı. Sayım kuralına dikkat: ilk iki sekme dereceyi n sayar (n + 1 terim), üçüncüsü terim sayısı N'yi; Machin'de iki arctan'ın her biri N terimle toplanır. Çift duyarlığın ayırt edemeyeceği kadar küçük hatalar (ilk sekmede yuvarlama düzeyinin 10, ikincide 8 katının altı) sayı olarak değil, «yuvarlama düzeyinde» diye yazılır.",
+      "<strong>Polinom yaklaşımı</strong> bölümünde sinüsü seç. Merkezi 0’da tutup d değerini önce 1, sonra 2 yap. Dereceyi 1’den 3’e ve 5’e çıkararak animasyondaki farkları kontrol et. Ölçülen en büyük hata ile garanti edilen üst sınırı ayrı kaydet. <strong>Yakınsaklık yarıçapı</strong> bölümünde tek bir noktaya odaklan. 1/(1 + x²) için x = 1,2 seçtiğinde daha çok terim neden işe yaramıyor? <strong>Sayıları hesaplamak</strong> bölümüne geçtiğinde sayacın anlamı değişiyor. Burada N terim sayısını, ilk iki bölümde n polinomun derecesini gösterir.",
     experiments: [
       {
         title: "sin x: ölçülen hata ve Lagrange sınırı",
         predict:
-          "sin x'i [−π/2, π/2]'de P<sub>1</sub>, P<sub>3</sub>, P<sub>5</sub> ve P<sub>7</sub> ile yaklaşık. Derece 2 artınca en büyük hata kaç kat küçülür? Lagrange sınırı ölçülen hatanın kaç katı çıkar?",
-        do: "<strong>Polinom yaklaşımı</strong> sekmesinde <strong>sin x, d = π/2</strong> düğmesine bas (n = 1). <strong>Polinomun derecesi n</strong> kaydırıcısını 3, 5 ve 7'ye getir; her adımda «En büyük |f − P<sub>n</sub>|», «Lagrange sınırı» ve «(n + 2). türevle ikinci sınır» kartlarını yaz.",
+          "x = π/2’de sinüs tam 1’dir. Beşinci dereceden polinomu yedinci dereceye çıkarınca hatanın küçülmesini hangi terimin büyüklüğüne bakarak tahmin edersin?",
+        do: "Polinom yaklaşımında sin x için d = π/2 ayarını aç. Dereceyi sırayla 1, 3, 5 ve 7 yap. Her seferinde ölçülen en büyük hatayı ve iki üst sınırı yaz. Beşinci derecede hangi sınır ölçüme daha yakın?",
         observe:
-          "Ölçülen: 0.5708, 0.07517, 0.004525, 0.0001569; hepsi x = ±π/2 uçlarında. Lagrange: 1.234, 0.2537, 0.02086, 0.0009193. İkinci sınır: 0.6460, 0.07969, 0.004682, 0.0001604. n = 5'te hatanın 10<sup>−2</sup>'nin altında kaldığı aralık [−1.761, 1.761], sınırın garanti ettiği [−1.393, 1.393].",
+          "En büyük hatalar yaklaşık 0,571, 0,0752, 0,00453 ve 0,000157 olur. Beşinci derecede Lagrange sınırı 0,02086, ikinci sınır 0,004682’dir. İkisinin de ölçülen hatadan biraz daha büyük olması gerekiyor. Bu örnekte ikinci sınır çok daha yakındır.",
         explain:
-          "M = 1 alınan sınır (π/2)<sup>n+1</sup>/(n + 1)! hep tutar ama 2 ile 6 kat kabadır. Çift katsayılar sıfır olduğundan P<sub>n</sub> = P<sub>n+1</sub>: bir derece yukarıdan bakmak ilk atılan terimi verir, alterne seride hata ondan biraz küçüktür. Faktöriyel kuvveti yener: ilk atılan terim her adımda (π/2)²/((n + 3)(n + 4)) ile çarpılır, yani 8, 17, 29 kat küçülür; ölçülen 7.6, 16.6, 28.8.",
+          "Sinüsün sıfırdaki altıncı türevi sıfır. Dolayısıyla altıncı dereceye geçtiğinde polinom aynı kalır. Kalanı bir derece ileriden sınırlayabilir, (π/2)⁷ / 7! ≈ 0,004682 bulabilirsin. Bir sonraki terimi eklemek bu farkın çoğunu giderir.",
       },
       {
         title: "Pürüzsüz ama ıraksak: 1/(1 + x²)",
@@ -127,14 +138,14 @@ window.ACELYA_DIGEST["taylor-serisi"] = {
     },
   ],
   worked: {
-    title: "e'yi milyonda bir hatayla hesaplamak",
+    title: "On terimle e sayısı ne kadar doğru?",
     prompt:
-      "e = Σ 1/k! serisinin ilk n + 1 terimini (k = 0 … n) topluyorsun. (a) Lagrange kalanıyla hatayı 10<sup>−6</sup>'nın altına indiren en küçük n'yi bul; e &lt; 3 bilgisini kullan. (b) Sonucu sayfanın iki sekmesinde doğrula. (c) Aynı yöntem e<sup>10</sup>'u bağıl 10<sup>−6</sup> hatayla hesaplamak için hangi dereceyi garanti eder, sayfa kaçını ölçer?",
+      "e sayısını 1 + 1/1! + 1/2! + … toplamıyla hesaplıyorsun. Mutlak hatanın milyonda birden küçük olmasını istiyorsun. Dokuz terimin yetmediğini, on terimin ise yettiğini gösterebilir misin? Aynı sınırı e¹⁰ için kullanırsan bağıl hata ne olur?",
     steps: [
-      "Kalanı yaz: eˣ'in bütün türevleri eˣ olduğundan R<sub>n</sub>(1) = e<sup>ξ</sup>/(n + 1)!, 0 &lt; ξ &lt; 1. 1 &lt; e<sup>ξ</sup> &lt; e &lt; 3 olduğundan 1/(n + 1)! &lt; R<sub>n</sub>(1) &lt; 3/(n + 1)!. e &lt; 3 döngüsel değildir: k! ≥ 2<sup>k−1</sup> olduğu için Σ 1/k! &lt; 1 + 1 + 1/2 + 1/4 + … = 3.",
-      "Koşul 3/(n + 1)! &lt; 10<sup>−6</sup>, yani (n + 1)! &gt; 3·10<sup>6</sup>. 9! = 362 880 yetmez, 10! = 3 628 800 yeter: n + 1 = 10, n = 9, on terim. Hata 1/10! = 2.8·10<sup>−7</sup> ile 3/10! = 8.3·10<sup>−7</sup> arasındadır. n = 8 kesinlikle yetmez: alt sınır 1/9! = 2.8·10<sup>−6</sup> zaten 10<sup>−6</sup>'dan büyüktür.",
-      "Sayfada doğrula. <strong>Yakınsaklık yarıçapı</strong> sekmesinde eˣ seç, a = 0, x = 1, N = 20: «Bağıl 10<sup>−6</sup> için gereken derece» kartı n = 9, 10 terim der (sayfanın toleransı bağıldır, 10<sup>−6</sup>·e; burada aynı cevabı verir). <strong>Sayıları hesaplamak</strong> sekmesinde e satırı N = 9 terimde 5.95, N = 10 terimde 6.95 doğru basamak gösterir: 6.95 basamak, 2.718 × 10<sup>−6.95</sup> ≈ 3.0·10<sup>−7</sup> mutlak hatadır.",
-      "(c) e<sup>10</sup>: M = e<sup>10</sup> alınırsa bağıl sınır 10<sup>n+1</sup>/(n + 1)! olur ve 10<sup>−6</sup>'nın altına ilk n = 36'da iner (37 terim). Sayfanın <strong>eˣ, x = 10</strong> hazır ayarı n = 28 (29 terim) ölçer. Önce yavaş bir başlangıç vardır: terimler k = 9 ve 10'da 2755.7'ye kadar büyür, sonra faktöriyel kazanır. Sınır güvenlidir ama karamsardır: M'yi aralığın en kötü ucundan, x = 10'dan alır.",
+      "Sıfırıncı terimi de say. n derecesinde n + 1 terim toplarsın. eˣ’in her türevi yine eˣ olduğu için x = 1’de kalan e<sup>ξ</sup> / (n + 1)! olur. 0 &lt; ξ &lt; 1 ve 1 &lt; e<sup>ξ</sup> &lt; 3 olduğundan kalanı iki taraftan sınırlayabilirsin.",
+      "Dokuz terim için n = 8. Alt sınır 1/9! ≈ 0,00000276 olduğundan bu yaklaşım kesinlikle yetmez. On terimde n = 9 olur. Bu kez üst sınır 3/10! ≈ 0,000000827’dir. İstenen hata payının altındasın.",
+      "Sayıları hesaplamak bölümünde e için N = 10 seç. Yaklaşık 6,95 doğru basamak, bağıl hatanın 10<sup>−6,95</sup> dolayında olduğu anlamına gelir. Mutlak hatayı bulmak için bunu e ile çarp. Yaklaşık 0,00000030 elde edersin.",
+      "x = 10’da türev için üst sınır e¹⁰ olur. Bağıl hatayı bulurken e¹⁰’a böldüğünde geriye 10<sup>n+1</sup> / (n + 1)! kalır. Bu sınır ilk kez n = 36’da milyonda birin altına iner. Oysa x = 10 ayarında gerçek bağıl hatayı ölçersen n = 28 yeter.",
     ],
     result:
       "e hesabında derece 9, yani on terim, milyonda bir mutlak hata hedefi için yeterlidir. e¹⁰ hesabında hedef bu kez bağıl hatadır. Lagrange sınırı derece 36’yı garanti ederken gerçek hatayı hesaplayınca derece 28 yeter. Sınır hesabındaki türev üst değeri bütün aralıkta geçerlidir. Gerçek hatanın o uç değere ulaşması gerekmez.",

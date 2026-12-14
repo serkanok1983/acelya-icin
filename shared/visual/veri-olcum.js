@@ -322,44 +322,50 @@
   );
   add(
     "ortanca-mutlak-sapma",
-    "Uzaklıkları yeniden sırala",
-    "Beş parçayı dokuz milimetrelik referansla karşılaştır. Bir parçayı uzattığında ortadaki uzaklığın nasıl davrandığını izle.",
+    "Ortadaki parça mı, ortadaki uzaklık mı?",
+    "Önce beş parçanın ortanca boyunu bul. Sonra boyları bir kenara bırakıp yalnızca altın çizgiye olan uzaklıkları sırala. Üçüncü sıraya bu kez ne geliyor?",
     [
-      ["Referansı sabitle", "7, 8, 9, 10 ve 12 milimetrelik beş parçada ortanca 9 mm’dir."],
-      ["Son parçayı uzat", "Sağdaki parçanın uzaklığı 3 mm’den 9 mm’ye büyür. Diğer dört parça aynı kalır."],
-      [
-        "Uzaklığın ortancasını bul",
-        "Sıralanmış uzaklıklar 0, 1, 1, 2 ve 9 mm olur. Ortadaki üçüncü kayıt yine 1 mm’dir.",
-      ],
+      ["Boyları oku", "Parçalar kısadan uzuna dizili. Ortadaki parça 9 mm. Son parça uzarken bu sıralamayı bozuyor mu?"],
+      ["Farkı katla", "8 ve 10 mm’lik parçaların uçları çizginin ayrı taraflarında. Her iki uçtan çizgiye kadar birer milimetre sayarsın. İki ayrı ölçüm aynı uzaklığı verir."],
+      ["Tekrar sırala", "Uzaklıkları soldan sağa küçükten büyüğe diz. Ortancayı bulmak için üçüncü işarete bak. En uçtaki değer değişse de ilk dört işaretin sırası korunuyor."],
     ],
     (g, t) => {
-      const far = 12 + (g.choice ? 2 : 6) * ease(part(t, 0.12, 0.74)),
-        vals = [7, 8, 9, 10, far],
-        X = (v) => 75 + v * 27;
-      vals.forEach((v, i) => {
-        const y = 68 + i * 45;
-        box(g, 75, y, X(v) - 75, 19, i === 4 ? c : pale, i === 4 ? c : a);
-        g.text(X(v) + 10, y + 17, format(v) + " mm", 16, p);
+      const far = 12 + (g.choice ? 2 : 6)*ease(part(t,0,0.52));
+      const X = v => 48 + 24*v, middle = X(9);
+      const vals = [7,8,9,10,far], ranks = [3,1,0,2,4];
+      caption(g,210,35,"Boy (mm)",p,23);
+      caption(g,640,35,"Uzaklık (mm)",b,23);
+      g.line(middle,51,middle,262,b,2);
+      vals.forEach((v,i)=>{
+        const y = 73 + i*43, col = i===4?c:i===2?b:a;
+        box(g,X(0),y-10,X(v)-X(0),20,pale,grid);
+        for(let k=1;k<v;k++)g.line(X(k),y-9,X(k),y-3,muted,1);
+        g.line(middle,y,X(v),y,col,5);
+        circle(g,X(v),y,5,col,p);
+        g.text(Math.max(X(v),middle)+16,y+7,format(v),21,col);
+        const rank = ranks[i], tx = 144+128*rank;
+        const k = part(t,0.52+0.083*rank,0.665+0.083*rank);
+        // Ayrı yollarla taşınan değerler, eşit iki sapmanın da kaydını korur.
+        const exit = ease(part(k,0,.26)), down = ease(part(k,.23,.61));
+        const xx = mix(639+111*exit,tx,ease(part(k,.6,1))), yy = mix(y,316,down);
+        if (k===0) {
+          g.line(562,y,607,y,grid,2);
+
+        }
+        circle(g,xx,yy,21,dark,rank===2&&k>0.85?b:col);
+        caption(g,xx,yy+7,format(Math.abs(v-9)),p,i===4?17:22);
       });
-      g.line(X(9), 45, X(9), 280, b, 3);
-      const dev = [0, 1, 1, 2, far - 9];
-      dev.forEach((v, i) => token(g, 226 + i * 86, 326, format(v), i === 2 ? b : i === 4 ? c : muted, 23));
-      caption(g, 400, 380, "Ortanca uzaklık 1 mm", b);
+      if(t>.86) {
+        circle(g,400,316,25+2*Math.sin(22*t),null,b);
+        caption(g,400,380,"Ortanca uzaklık  1 mm",b,24);
+      } else caption(g,400,380,t<.52?"Ortanca boy  9 mm":"Uzaklıkları sırala",b,24);
     },
     {
-      label: "Uçtaki parçanın son boyu",
+      label: "Son parçanın boyu",
       options: ["18 mm", "14 mm"],
       results: [
-        "18 mm’lik parça ortancadan 9 mm uzaktadır. Sıralı mutlak sapmaların ortancası 1 mm’dir.",
-        "14 mm’lik parçanın uzaklığı 5 mm’ye iner. Beş uzaklığın ortasındaki değer yine 1 mm’dir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Son parça 12’den 14 mm’ye uzar, ortanca hâlâ 9 mm’dir.",
-          "Sıralı uzaklıklar 0, 1, 1, 2 ve 5 mm’dir. Ortadaki uzaklık 1 mm’dir.",
-        ],
+        "18 mm’lik parça ortancadan 9 mm uzakta. Uzaklıklar sıralanınca 0, 1, 1, 2 ve 9 elde edilir. Üçüncü uzaklık 1 mm.",
+        "14 mm’lik parça için uzaklık 14 − 9 = 5 mm. Sıralı uzaklıklar 0, 1, 1, 2 ve 5. Üçüncü uzaklık yine 1 mm.",
       ],
     },
   );
@@ -703,62 +709,47 @@
   );
   add(
     "kume-ici-benzerlik-ve-etkin-buyukluk",
-    "Aynı hanedeki yankı",
-    "Yirmi hanenin her birinde beş gözlem var. Bir hanedeki beş ses birbirine benzedikçe yüz kaydın taşıdığı bağımsız bilgi nasıl değişir?",
+    "Bir sınıfta beş yanıt",
+    "Yirmi sınıftan beşer öğrenci seçtik. Solda bir öğrencinin dört sınıf arkadaşıyla bağlantısını, sağda yüz yanıtın ortalama için taşıdığı bilgiyi izle.",
     [
-      [
-        "Haneleri aç",
-        "Her evde beş işaret vardır. Başlangıçta yanıtlar arasındaki küme içi ilişki sıfır kabul edilir.",
-      ],
-      [
-        "Ev içi benzerliği artır",
-        "İşaretlerin yönleri aynı hanede birbirine yaklaşır. Okların uyumu, hesapta artırdığımız korelasyonun görsel benzetimidir.",
-      ],
-      [
-        "Eşdeğer büyüklüğü oku",
-        "Küme içi korelasyon bire ulaştığında beş kayıt aynı bilgiyi tekrarlar. Tasarım etkisi 5 ve etkin örnek büyüklüğü 20 olur.",
-      ],
+      ["Beş kişiyi say", "Ortadaki öğrenciyle aynı sınıfta dört kişi daha var. Başka sınıflardaki öğrencilerin yanıtlarını bu sınıftan bağımsız kabul ediyoruz."],
+      ["Dört bağı izle", "Her çizginin dolan kısmı aynı sınıftaki iki yanıtın korelasyonunu gösterir. Bir öğrencinin kendi payı 1. Dört arkadaşı için bu değere dört kez ρ eklenir."],
+      ["Bilgiyi karşılaştır", "Noktaların sayısı değişmedi. Yüzü tasarım etkisine bölünce ortalamanın varyansı bakımından kaç bağımsız gözlemin aynı işi göreceğini buluyorsun."],
     ],
-    (g, t) => {
-      const u = ease(t) * (g.choice ? 0.5 : 1);
-      for (let i = 0; i < 20; i++) {
-        const x = 73 + (i % 5) * 108,
-          y = 68 + Math.floor(i / 5) * 70;
-        g.path(
-          [
-            [x - 4, y + 2],
-            [x + 35, y - 20],
-            [x + 74, y + 2],
-          ],
-          muted,
-          2,
-        );
-        box(g, x, y + 2, 70, 40, dark, grid);
-        for (let j = 0; j < 5; j++) {
-          const a0 = Math.sin(i * 6.3 + j * 4.7) * 1.4,
-            dir = mix(a0, Math.sin(i * 2.1) * 0.8, u),
-            px = x + 9 + j * 13;
-          g.line(px, y + 32, px + 8 * Math.sin(dir), y + 32 - 13 * Math.cos(dir), a, 2.5);
-        }
+    (g,t)=>{
+      const rho = (g.choice?0.5:1)*t, effect = 1+4*rho, n = 100/effect;
+      caption(g,192,36,"Bir sınıf",p,24);
+      caption(g,581,36,"20 sınıf · 100 öğrenci",p,22);
+      const person = (x,y,col)=>{
+        circle(g,x,y,25,dark,col);
+        circle(g,x,y-7,7,col);
+        g.path([[-13,11],[-10,5],[0,2],[10,5],[13,11]].map(([dx,dy])=>[x+dx,y+dy]),col,3,col,true);
+      };
+      for(const dx of [-104,104])for(const dy of [-82,82]){
+        const x=192+dx,y=176+dy;
+        g.line(192,176,x,y,grid,9);
+        g.line(192,176,192+dx*rho,176+dy*rho,b,8);
+        person(x,y,a);
       }
-      caption(g, 665, 137, "100 kayıt", p);
-      caption(g, 665, 204, format(100 / (1 + 4 * u)), b, 30);
-      caption(g, 664, 245, "etkin gözlem", muted, 19);
+      person(192,176,b);
+      caption(g,192,328,"ρ = "+format(rho),b,23);
+      caption(g,192,372,"1 + 4ρ = "+format(effect),p,24);
+      for(let i=0;i<100;i++) {
+        const col=i%10,row=Math.floor(i/10),x=466+col*24+(col>=5?14:0),y=70+row*18;
+        circle(g,x,y,6,a);
+      }
+      box(g,427,261,310,20,dark,grid);
+      g.rect(427,261,310*n/100,20,b);
+      for(let k=1;k<10;k++)g.line(427+k*31,261,427+k*31,281,dark,1.4);
+      caption(g,581,328,"Etkin büyüklük",muted,21);
+      caption(g,581,372,"100 / "+format(effect)+" ≈ "+format(n),b,24);
     },
     {
-      label: "Aynı hanedeki son benzerlik",
+      label: "Sınıf içindeki benzerlik",
       options: ["Tam benzerlik", "Orta benzerlik"],
       results: [
-        "Küme içi korelasyon 1 olduğunda aynı hanenin beş kaydı tek bağımsız gözlem kadar bilgi taşır. Etkin büyüklük 20’dir.",
-        "Korelasyon 0,5 olduğunda tasarım etkisi 1 + 4 × 0,5 = 3 olur. 100 kayıt yaklaşık 33,33 bağımsız gözleme karşılık gelir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Hane içindeki çizgiler bir miktar benzeşir. Son korelasyon 0,5’tir.",
-          "Beşer kişilik 20 hanede tasarım etkisi 3, etkin büyüklük 100/3’tür.",
-        ],
+        "ρ = 1 olunca dört bağlantının her biri tam katkı yapar. Varyans 5 katına çıkar. 100 yanıtın ortalaması 20 bağımsız yanıtınki kadar belirsizlik taşır.",
+        "ρ = 0,5 olunca dört yarım katkı toplam 2 eder. Tasarım etkisi 1 + 2 = 3. Etkin büyüklük 100 / 3 ≈ 33,33 olur.",
       ],
     },
   );
@@ -1343,48 +1334,50 @@
   );
   add(
     "sayisal-gostergenin-kuantalama-araligi",
-    "Bir rakamın kapladığı aralık",
-    "Konum sürekli değişirken dijital gösterge belirli eşiklerde sıçrar. Göstergedeki son basamağın çevresindeki görünmez aralığı ortaya çıkar.",
+    "Ekrandaki sayı ne zaman değişir?",
+    "Kalınlık 10,1 mm’den 10,9 mm’ye çıkarken imleci izle. Ekran bir süre aynı sayıyı gösteriyor. Bu sayı hangi sınırda yerini bir sonrakine bırakıyor?",
     [
-      [
-        "Sürekli konumu izle",
-        "Okunan gerçek büyüklük 10,1 ile 10,9 arasında artar. İnce imleç bu sürekli değeri taşır.",
-      ],
-      [
-        "Yuvarlama kapılarını yerleştir",
-        "Yarım birimlik adımlı bir göstergede 10,25 ve 10,75 eşik olur. Tam eşikte burada üst düzeye yuvarlanır.",
-      ],
-      [
-        "Tek rakamın aralığını oku",
-        "10,5 okuması 10,25’ten başlayıp 10,75’in hemen altına kadar uzanan bir aralığı kapsar.",
-      ],
+      ["İmleci izle", "Altın işaret gerçek kalınlığı, üstteki sayı yuvarlanmış değeri gösteriyor. Kalınlık artarken aynı sayının ne kadar süre kaldığını izle."],
+      ["Aralığı bul", "Turkuaz şerit aynı değere yuvarlanan kalınlıkları gösterir. Bir eşiğe tam denk gelirsen bu örnekte üst değere geçersin. Sol uç dolu, sağ uç bu yüzden boş."],
+      ["Eşiği geç", "İmleç şeritten çıktığında ekran değişir. İki sınır arasındaki uzaklığı ölç. Gösterge adımı ile en büyük yuvarlama hatası arasında nasıl bir ilişki var?"],
     ],
-    (g, t) => {
-      const X = (v) => 85 + (v - 10) * 620,
-        raw = 10.1 + 0.8 * t,
-        step = g.choice ? 0.2 : 0.5,
-        read = Math.round(raw / step) * step;
-      box(g, X(g.choice ? 10.5 : 10.25), 198, 620 * step, 48, pale, a);
-      ruler(g, 85, 246, 620, 20, "10", "11");
-      arrow(g, X(raw), 132, X(raw), 222, b, 12);
-      box(g, 265, 38, 270, 75, dark, grid);
-      caption(g, 400, 88, format(read), a, 40);
-      caption(g, 400, 344, "İmleç " + format(raw) + "  ·  Gösterge adımı " + format(step), p, 23);
+    (g,t)=>{
+      // On binde birler cinsinden tam sayılar, yarım adımları üst değere gönderir.
+      const step=g.choice?2000:5000, raw=101000+Math.round(t*8000);
+      const target=g.choice?106000:105000, low=target-step/2,high=target+step/2;
+      const read=Math.floor((raw+step/2)/step)*step;
+      const X = v => 65+(v-100000)*.067;
+      const exact = v => (v/10000).toLocaleString("tr-TR",{maximumFractionDigits:4});
+      caption(g,196,53,"Gerçek kalınlık",muted,21);
+      caption(g,196,100,exact(raw)+" mm",b,30);
+      box(g,465,22,281,96,dark,read===target?a:grid);
+      caption(g,605,56,"Gösterge",muted,21);
+      caption(g,605,99,exact(read)+" mm",a,32);
+      const left=X(low),right=X(high);
+      g.rect(left,198,right-left,52,pale);
+      for (let k=0;k<=20;k++) {
+        const x=X(100000+k*500);
+        g.line(x,247,x,247-(k%5?10:21),muted,1.8);
+      }
+      g.line(65,248,735,248,muted,2);
+      g.line(left,198,right,198,a,4);
+      circle(g,left,198,7,a,a);
+      circle(g,right,198,7,dark,a);
+      for(const n of [low,high]){
+        g.line(X(n),210,X(n),261,a,2);
+        caption(g,X(n),291,exact(n),a,23);
+      }
+      for (const n of [100000,110000]) caption(g,X(n),291,exact(n),muted,22);
+      arrow(g,X(raw),138,X(raw),187,b,13);
+      circle(g,X(raw),247,6,b,p);
+      caption(g,400,355,"Şerit  "+exact(target)+" mm için   ·   Genişlik  "+exact(step)+" mm",p,24);
     },
     {
       label: "Gösterge çözünürlüğü",
       options: ["0,5 birim", "0,2 birim"],
       results: [
-        "Gösterge 10,5 okuduğunda en yakın adıma yuvarlanan değer 10,25 ile 10,75 arasındadır.",
-        "0,2 adımda 10,6 okumasının kutusu 10,5 ile 10,7 arasındadır. Kutunun genişliği küçülür.",
-      ],
-      captions: [
-        [],
-        [
-          "0,2 birimlik adımı seçtin. İmleç hâlâ kesintisiz ilerler.",
-          "Gösterge 10,6’da iken imlecin gidebildiği vurgulu aralığı incele.",
-          "Aynı yuvarlama kuralında hücre genişliği 0,2, yarı genişlik 0,1 birimdir.",
-        ],
+        "10,5 mm okuması 10,25 mm’de başlar ve 10,75 mm’ye varmadan biter. Aralık 0,5 mm genişliğinde. Son eşikte ekran 11 mm’ye geçer.",
+        "10,6 mm okuması 10,5 mm’de başlar. 10,7 mm’de ekran 10,8 mm’ye geçer. Aralığın genişliği 0,2 mm’dir.",
       ],
     },
   );
@@ -1681,52 +1674,55 @@
   );
   add(
     "cok-cevrimde-sure-olcumu",
-    "Birden çok salınımı tek seferde zamanla",
-    "Zamanlayıcının başındaki ve sonundaki belirsizlik bir ölçüm aralığına aittir. Aynı aralığı kaç tam salınıma böldüğünü izle.",
+    "Sarkaç ne zaman bir turu tamamlar?",
+    "Kronometre sağ uçta başlıyor. Bir tam çevrim için sarkaç yine sağ uca gelmeli. Aynı 0,2 saniyelik hata payını kaç tam çevrim arasında bölüştüreceksin?",
     [
-      [
-        "Başlatma izini koy",
-        "Kronometre bir kez başlatılır ve bir kez durdurulur. Bu örnekte toplam süre hatasının sınırı 0,2 saniyedir.",
-      ],
-      [
-        "Salınımları say",
-        "Geçilen her tam çevrim alttaki şeride bir işaret ekler. Bir dönemi yarım salınımda bitirme.",
-      ],
-      [
-        "Çevrim başına böl",
-        "On tam çevrime bölünen 0,2 saniyelik toplam sınır çevrim başına 0,02 saniyeye iner.",
-      ],
+      ["Sağ uçtan başla", "En solda yön değiştiğinde yarım çevrim biter. Sarkacın sağdaki başlangıç izine dönmesiyle ilk kutu dolar."],
+      ["Dönüşü say", "Sağdaki eğri ipin açısını gösteriyor. Tepe noktaları sağ uca dönüşü işaretler. Bir tepe ile bir çukur arasına kaç tam çevrim sığar?"],
+      ["Hata payını böl", "Kronometreyi arada durdurmadın. Toplam sürenin hata sınırını dolu kutu sayısına böl. Bu hesap tur sayısını doğru tuttuğunu varsayıyor."],
     ],
-    (g, t) => {
-      const limit = g.choice ? 5 : 10,
-        cycles = t * limit,
-        n = Math.floor(cycles + 0.00001),
-        angle = 0.54 * Math.cos(cycles * Math.PI * 2),
-        x = 245 + 135 * Math.sin(angle),
-        y = 65 + 135 * Math.cos(angle);
-      g.line(175, 61, 315, 61, grid, 6);
-      g.line(245, 65, x, y, a, 3);
-      circle(g, x, y, 20, b);
-      circle(g, 245, 65, 5, p);
-      dial(g, 550, 149, 80, t, String(n), "Tam çevrim");
-      for (let i = 0; i < limit; i++)
-        box(g, 400 - (limit * 50) / 2 + i * 50, 287, 38, 24, i < n ? a : dark, i < n ? a : grid);
-      caption(g, 400, 361, n ? "0,2 / " + n + " = " + format(0.2 / n) + " s" : "Zamanlayıcı hazır", p, 23);
+    (g,t)=>{
+      const limit=g.choice?5:10, count=t*limit, n=Math.floor(count+1e-9);
+      const theta = x => 0.33*Math.cos(2*Math.PI*x);
+      const bob = v=>[178+186*Math.sin(v),48+186*Math.cos(v)];
+      const [x,y]=bob(theta(count));
+      g.line(117,43,239,43,grid,8);
+      g.path(Array.from({length:49},(_,i)=>bob(-.33+i*.66/48)),grid,3);
+      for(const dir of [-1,1]) {
+        const [sx,sy]=bob(dir*.33);
+        g.line(178,48,sx,sy,grid,1.5);
+        circle(g,sx,sy,18,null,dir>0?a:muted);
+      }
+      for(let k=9;k>0;k--) {
+        const [px,py]=bob(theta(Math.max(0,count-k*.018)));
+        circle(g,px,py,10-k,"#fbc67470");
+      }
+      g.line(178,48,x,y,p,3);
+      circle(g,178,48,6,a);
+      const glass=g.ctx.createRadialGradient(x-6,y-6,1,x,y,17);
+      glass.addColorStop(0,p);glass.addColorStop(.5,b);glass.addColorStop(1,"#b56a43");
+      circle(g,x,y,16,glass,b);
+      caption(g,550,47,n+" / "+limit+" tam çevrim",p,25);
+      const X = u=>355+390*u/limit, Y=u=>159-62*Math.cos(2*Math.PI*u);
+      g.line(355,159,745,159,grid,2);
+      for(let k=0;k<=limit;k++)g.line(X(k),84,X(k),237,grid,1.5);
+      g.path(Array.from({length:321},(_,i)=>[X(count*i/320),Y(count*i/320)]),a,3);
+      for(let k=0;k<=n;k++)circle(g,X(k),Y(k),4,p);
+      circle(g,X(count),Y(count),6,b);
+      for(let k=0;k<limit;k++) {
+        const w=610/limit, xx=95+k*w;
+        box(g,xx,282,w-7,24,dark,grid);
+        g.rect(xx,282,(w-7)*clamp(count-k),24,k<n?a:b);
+      }
+      const error = n ? (0.2/n).toLocaleString("tr-TR",{maximumFractionDigits:4}) : "";
+      caption(g,400,368,n ? "0,2 s / "+n+(2000%n===0?" = ":" ≈ ")+error+" s" : "İlk dönüşü bekle",b,26);
     },
     {
-      label: "Bir zamanlamaya sığan salınım",
+      label: "Bir ölçümde sayılan çevrim",
       options: ["10 çevrim", "5 çevrim"],
       results: [
-        "Toplam sürenin 0,2 saniyelik hata sınırı on tam çevrime bölününce çevrim başına 0,02 s olur.",
-        "Aynı toplam hata beş çevrime bölünürse çevrim başına 0,04 s olur.",
-      ],
-      captions: [
-        [],
-        [
-          "İlk geçişte saati başlatıp beş tam salınım bekle.",
-          "Alt kutular birer tam çevrimle dolar.",
-          "Başlatma ve durdurmanın toplam 0,2 s hatası beşe bölünür.",
-        ],
+        "Başlangıçla birlikte on bir tepe gördün. Aralarında on tam çevrim var. Çevrim başına hata sınırı 0,2 / 10 = 0,02 saniye.",
+        "Başlangıçtan sonra beş kez sağ uca dönüldü. Aynı 0,2 saniyelik toplam sınır bu kez beşe bölünüyor. Çevrim başına 0,04 saniye düşüyor.",
       ],
     },
   );

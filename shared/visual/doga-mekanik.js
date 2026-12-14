@@ -894,50 +894,44 @@
   );
   add(
     "yay-kutle",
-    "Salınımın genliğine ne olur?",
-    "Bir yayı çekip bırak. Blok gidip gelirken peşindeki izden her dönüşün genliğini oku.",
+    "Dönüşleri sırayla işaretle",
+    "Bloğu sağdan durgun hâlde bırak. Grafikte her aralık bir yarım periyot. İki koşulu aynı dönüş sayısında karşılaştır.",
     [
-      [
-        "Yayı ger",
-        "Denge konumu kesikli düşey çizgidir. Yayın geri çağırıcı kuvveti yer değiştirmeye zıt yönlüdür.",
-      ],
-      [
-        "İlk tur",
-        "Blok dengeyi geçer. Sönüm nedeniyle karşı taraftaki en büyük uzaklık ilkinden daha küçüktür.",
-      ],
-      [
-        "Son genliği ölç",
-        "Titreşim sürerken genlik üstel bir zarf içinde azalır. Sürtünme mekanik enerjinin bir bölümünü ısıya aktarır.",
-      ],
+      ["Bırak", "Kesikli çizgi dengeyi gösteriyor. Başlangıç uzaklığını %100 kabul et. Saymaya blok sola gidip yön değiştirdiğinde başla."],
+      ["Dönüşleri say", "Alt çizgideki her nokta bir uç konum. Aynı taraftaki iki tepe arasında kaç yarım periyot geçiyor?"],
+      ["Üçüncü izi bul", "Üçüncü işareti kontrol et. İlk ve üçüncü dönüş aynı yanda. O iki anda hız sıfırken yayda depolanan enerjiyi nasıl karşılaştırırsın?"],
     ],
     (p, t) => {
-      const at = (u) => 380 + 155 * Math.exp(-(p.choice ? 0 : 2) * u) * Math.cos(tau * 2.5 * u),
-        x = at(t);
-      p.line(118, 109, 118, 223, faint, 5);
-      p.dash(380, 115, 380, 220);
-      p.spring(120, 175, x - 27, 175, 15, 13);
-      p.box(x - 27, 147, 54, 55, sea);
-      p.line(88, 205, 687, 205, dim, 3);
-      const xy = (u) => [116 + 555 * u, 290 - (at(u) - 380) * 0.32];
-      p.trace((u) => [116 + 555 * u, 290 - 49.6 * Math.exp(-(p.choice ? 0 : 2) * u)], 0, 1, dim, 2);
-      p.trace((u) => [116 + 555 * u, 290 + 49.6 * Math.exp(-(p.choice ? 0 : 2) * u)], 0, 1, dim, 2);
-      p.trace(xy, 0, t, sun, 3);
-      p.dot(...xy(t), 5, sun);
+      // u yarım periyot sayısı. Sinüs terimi, bırakma anında hızın tam sıfır olmasını sağlar.
+      const beta = p.choice ? 0 : 0.4, n = 5 * t;
+      const radius = u => Math.exp(-beta * u);
+      const at = u => radius(u) * (Math.cos(Math.PI * u) + beta / Math.PI * Math.sin(Math.PI * u));
+      const x = 400 + 170 * at(n), X = u => 102 + 119 * u;
+      p.text(400, 44, "Dengeye uzaklık   ·   %" + fmt(100 * Math.abs(at(n)), 1), 23, sea);
+      p.line(85, 78, 85, 165, faint, 5);
+      p.line(85, 153, 701, 153, dim, 3);
+      p.dash(400, 75, 400, 177, faint);
+      p.spring(88, 126, x - 25, 126, 13, 13);
+      p.box(x - 25, 101, 50, 50, sea);
+      p.line(400, 81, x, 81, sea, 3);
+      p.dot(x, 81, 5, sea);
+      p.dash(X(0), 240, X(5), 240);
+      for (const i of seq(6)) {
+        const active = i <= n;
+        p.dash(X(i), 184, X(i), 302);
+        p.text(X(i), 323, i ? i : "Başla", 21, active ? sun : faint);
+        if (active) p.dot(X(i), 240 - 48 * at(i), i === 3 ? 9 : 6, deep, i === 3 ? white : sun, 3);
+      }
+      p.trace(u => [X(u), 240 - 48 * at(u)], 0, n, sun, 3, 155);
+      p.dot(X(n), 240 - 48 * at(n), 5, white);
+      p.text(400, 367, n < 3 ? "Üçüncü dönüşü bekle" : "3. dönüş   ·   sol   ·   %" + fmt(100 * radius(3), 1), 22);
     },
     {
       label: "Salınım ortamı",
       options: ["Sönümlü", "İdeal sönümsüz"],
       results: [
-        "Sönümlü düzende tepe genlikleri zamanla küçülür.",
-        "Enerji kaybı içermeyen ideal yay modelinde tepe yüksekliği sabit kalır. İki zarf doğrusu yatay olur.",
-      ],
-      captions: [
-        null,
-        [
-          "İki durumda da blok aynı ilk sapmadan başlar.",
-          "Bu ideal durumda ısıya enerji kaybı yoktur. Her turda tepelere bak.",
-          "Enerji kaybı içermeyen ideal yay modelinde tepe yüksekliği sabit kalır. İki zarf doğrusu yatay olur.",
-        ],
+        "Üçüncü dönüş solda. İlk uzaklığın yaklaşık %30,1’i kaldı. Aynı yandaki ilk ve üçüncü işaretin arası bir tam periyottur.",
+        "Üçüncü dönüş yine solda. Enerji kaybı olmadığı için ilk uzaklığın %100’ü korundu. Birinci ve üçüncü işaret aynı yükseklikte.",
       ],
     },
   );

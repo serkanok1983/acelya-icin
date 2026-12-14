@@ -388,45 +388,65 @@
   };
   scene(
     "senaryo-ve-dramaturji",
-    "Zarfın değişen rotası",
-    "Son vapurun kapısı kapanırken kuryenin hedefi aynı kalıyor. Zarfın izlediği yol nasıl değişiyor?",
+    "Son vapur ve bir zarf",
+    "Kapı kapanana kadar aynı planı iki kez izleyeceksin. Zarf el değiştirirse bir sonraki planda kimi takip edersin?",
     [
-      ["Görev", "Kurye elindeki zarfı vapura yetiştirmek için iskeleye gelir."],
-      ["Engel", "Kapı kapanınca doğrudan geçiş kesilir. Eylem için başka bir aracı gerekir."],
-      ["Seçim", "Kurye zarfı kapının yanındaki yolcuya uzatır. Teslim zincirine bir kişi daha eklenir."],
+      ["Hedef", "Kuryenin elindeki zarfın kırmızı mührünü bul. Vapur hareket ederse kurye için hangi seçenek ortadan kalkar?"],
+      ["Engel", "Kurye kapıda duruyor. Karşısında bir yolcu var. Şu anda yolcunun yapabileceği ama kuryenin yapamayacağı ne var?"],
+      ["Karar", "Kırmızı mührün geçtiği tarafa bak. Bu anda yolcunun zarfı iletebileceğini söyleyebilirsin. Peki son alıcıya ulaştığını göstermek için bir plan daha gerekir mi?"],
     ],
     (g, t) => {
       pier(g, t, false);
-      const a = g.phase(t, 0, 0.47),
-        b = g.phase(t, 0.47, 0.7),
-        c = g.phase(t, 0.7, 1);
-      let x = 95 + 268 * a;
-      actor(g, x, 292, 1.1, g.colors.teal, 1, g.choice ? 0.4 - 0.3 * c : 0.4 + 0.6 * c);
-      actor(g, 454, 292, 1.02, g.colors.coral, -1, g.choice ? 0 : c);
-      g.line(410, 292, 410, 157, "#5a4235", 8);
-      g.line(410, 158, 410 + 94 * b, 158 + 90 * (1 - b), "#e9c697", 7);
-      envelope(
-        g,
-        x + 18 + c * (g.choice ? -15 : 45),
-        252 - (g.choice ? 21 * c : 8 * Math.sin(c * Math.PI)),
-        30,
-      );
-      film(g, g.choice ? "Zarf kuryede kalıyor" : "Kurye  →  iskele kapısı  →  yolcu");
+      const { paper, teal, coral, gold } = g.colors;
+      const walk = g.phase(t, 0, 0.43);
+      const drop = g.phase(t, 0.36, 0.61);
+      const decide = g.phase(t, 0.62, 0.85);
+      const depart = g.phase(t, 0.85, 1);
+      const give = !g.choice;
+      const x = 88 + 278 * walk - (give ? 0 : 29 * depart);
+      const y = 292 - 2.5 * Math.abs(Math.sin(walk * 8 * Math.PI));
+      const passenger = 453 + (give ? 66 * depart : 0);
+      g.rect(45, 45, 180, 45, "#122838");
+      g.text(135, 75, "SON VAPUR", 22, paper, "center");
+      g.line(410, 292, 410, 176, "#513a2e", 11);
+      const angle = -Math.PI / 2 * (1 - drop);
+      for (let k = 0; k < 8; k++) {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        g.line(410 + k * 14 * c, 176 + k * 14 * s, 410 + (k + 1) * 14 * c, 176 + (k + 1) * 14 * s,
+          k % 2 ? "#df7867" : paper, 9);
+      }
+      g.circle(410, 176, 9, gold, "#493d35");
+      actor(g, x, y, 1.13, teal, 1, 0.56 + (give ? 0.6 : -0.5) * decide - (give ? depart : 0));
+      actor(g, passenger, 292, 1.05, coral, depart > 0.2 ? 1 : -1, give ? decide * (1 - 0.57 * depart) : 0);
+      const seal = give ? x + 22 + 39 * decide + 99 * depart : x + 22 - 13 * decide;
+      const height = y - 36 - 12 * Math.sin(decide * Math.PI) - (give ? 4 : 14) * decide;
+      envelope(g, seal - 19, height - 11, 38);
+      g.circle(seal, height, 4, "#ad3a30");
+      // Mührün konumu iskeledeki kapıyla aynı yatay ölçekte okunur.
+      g.rect(0, 298, 800, 43, "#172f3d");
+      g.text(28, 327, "Kurye", 21, teal);
+      g.text(770, 327, "Yolcu", 21, coral, "right");
+      g.line(110, 319, 685, 319, "#637580", 3);
+      g.line(410, 303, 410, 335, paper, 3);
+      g.line(110, 319, seal, 319, gold, 4);
+      g.circle(seal, 319, 8, "#d45c4e", paper);
+      film(g, t < 0.43 ? "Kurye zarfı vapura yetiştirmeye çalışıyor." : t < 0.69 ? "Kapı kapanıyor." :
+        give ? "Zarfı yolcuya uzatıyor." : "Zarfı kendine çekiyor.");
     },
   );
   scenes["senaryo-ve-dramaturji"].choices = {
     label: "Kurye kapıda ne yapıyor?",
     options: ["Zarfı uzatıyor", "Zarfı geri çekiyor"],
     results: [
-      "Kurye zarfı kapının ötesindeki yolcuya uzatır. Yolcu artık olası bir aracıdır.",
-      "Kurye zarfı göğsüne geri çekince yolcu aracılık edemez. Teslim hedefi aynı kalır, eylemin devamı değişir.",
+      "Zarf yolcunun eline geçti. Kurye kapının gerisinde kaldı. Teslimin tamamlanması şimdi bir başkasının ne yapacağına bağlı.",
+      "Zarf kuryede kaldı. Yolcu bu sefer aracı olamıyor. Zarfı yetiştirme hedefi sürüyorsa kurye başka bir yol arayacak.",
     ],
     captions: [
       null,
       [
-        "Kurye zarfla iskeleye gelir.",
-        "Kapı kuryenin önünde kapanır. Yolcu öbür taraftadır.",
-        "Kurye zarfı göğsüne geri çekince yolcu aracılık edemez. Teslim hedefi aynı kalır, eylemin devamı değişir.",
+        "Kırmızı mührü izle. Zarf ve kurye aynı yöne ilerliyor. Vapuru gördüğünde kuryenin hedefini nasıl tarif edersin?",
+        "Kapı kapanırken yolcunun konumu aynı kaldı. Kuryenin elini takip et. Mühür kapı çizgisine ne kadar yaklaşacak?",
+        "Kurye geri çekilince mühür nerede kaldı? Yolcunun zarfı ulaştıracağı bir devam sahnesi yazmak için araya hangi eylemi eklemen gerekir?",
       ],
     ],
   };
@@ -643,49 +663,72 @@
   );
   scene(
     "sinemada-ses-ve-film-muzigi",
-    "Kapının iki vuruşu",
-    "İki vuruşun izini takip et. Görüntü ne zaman odadaki dinleyiciyle bir bağ kuruyor?",
+    "Kapıdaki el, ses izi ve bakış",
+    "Üç ayrı anı izle. El tokmağa ne zaman değiyor, ses izi ne zaman yükseliyor, içerideki kişi ne zaman dönüyor? Çizgiler sesi duymadan da bu sırayı okumayı sağlıyor.",
     [
-      ["Kaynak", "Kapıya yaklaşan el, vuruş için görünür bir kaynak sunar."],
-      ["Eşzaman", "Ses izinde iki kısa tepe vardır. Tokmağa değen elin iki hareketi bu tepelerle eşleşir."],
-      [
-        "Tepki",
-        "İçerideki kişinin kapıya dönmesi, sesin öykü dünyasında duyulduğu yorumuna ek dayanak verir.",
-      ],
+      ["El ve ses", "İlk vuruşta elin altındaki işaretle ses izinin ilk tepesini karşılaştır. Ortak zaman çizgisi ikisinden birden geçiyor mu?"],
+      ["İkinci vuruş", "İkinci vuruşta çizgiyi durdur. Tokmağa değen el ile ikinci ses tepesini aynı hizada bulabiliyor musun?"],
+      ["Bakış", "Dinleyicinin dönüşünü gösteren noktayı bul. İkinci ses ile bu nokta arasında ne kadar boşluk var? Öteki koşulda da aynı aralık korunuyor mu?"],
     ],
     (g, t) => {
+      const { paper, teal, coral, gold } = g.colors;
       room(g);
-      door(g, 474, 52, 157, 227);
-      const hit = Math.max(...[0.26, 0.53].map((a) => Math.exp(-Math.pow((t - a) / 0.061, 2))));
-      g.line(358, 182, 468 + 69 * hit, 176, "#d5a386", 13);
-      actor(g, 219, 287, 1.5, g.colors.teal, t > (g.choice ? 0.82 : 0.58) ? 1 : -1);
-      g.rect(61, 302, 678, 30, "#1d2b36");
-      let points = [];
-      for (let n = 0; n <= 160; n++) {
-        let v = n / 160;
-        let e = Math.max(
-          ...[0.26, g.choice ? 0.77 : 0.53].map((a) => Math.exp(-Math.pow((v - a) / 0.029, 2))),
-        );
-        points.push([65 + 668 * v, 317 - 14 * e * Math.sin(v * 570)]);
-      }
-      g.path(points, g.colors.gold, 2);
-      g.line(65 + t * 668, 301, 65 + t * 668, 333, g.colors.teal, 2);
-      film(g, "Resim ve ses için ortak zaman çizgisi");
+      g.rect(324, 24, 476, 207, "#293c49");
+      g.line(324, 24, 324, 230, "#122431", 6);
+      door(g, 487, 42, 167, 190);
+      const hits = [0.23, 0.49];
+      const peaks = [hits[0], g.choice ? 0.76 : hits[1]];
+      const turn = peaks[1] + 0.09;
+      const pulse = (v, center, width) => Math.exp(-(((v - center) / width) ** 2));
+      const strike = Math.max(...hits.map(a => pulse(t, a, 0.055)));
+      const hand = 422 + 123 * strike;
+      g.circle(574, 135, 22, "#483e36", gold, 4);
+      g.circle(574, 124, 7, gold);
+      g.line(338, 158, hand - 32, 135, "#497b86", 27);
+      g.line(hand - 35, 135, hand, 135, "#dfa07a", 16);
+      g.circle(hand, 135, 10, "#efbe97");
+      for (let i = -1; i <= 1; i++) g.line(hand - 5, 134 + 5 * i, hand + 4, 134 + 5 * i, "#ab7652", 1);
+      const look = g.phase(t, turn, turn + 0.07);
+      actor(g, 231, 230, 1.55, teal, look < 0.5 ? -1 : 1);
+      const dx = 2 * look - 1;
+      g.line(231, 74, 231 + 55 * dx, 74, teal, 4);
+      g.path([[231 + 46 * dx, 66], [231 + 55 * dx, 74], [231 + 46 * dx, 82]], teal, 4);
+      const x = v => 162 + 590 * v;
+      g.rect(0, 231, 800, 111, "#152b3b");
+      ["El", "Ses", "Bakış"].forEach((label, i) => {
+        const y = 251 + 35 * i;
+        g.text(121, y + 7, label, 21, [coral, gold, teal][i], "right");
+        g.line(x(0), y, x(1), y, "#4c6272", 2);
+      });
+      for (const hit of hits) g.path([[x(hit) - 8, 261], [x(hit), 240], [x(hit) + 8, 261]], null, 0, coral, true);
+      const wave = Array.from({ length: 391 }, (_, n) => {
+        const v = n / 390;
+        const a = Math.max(...peaks.map(p => pulse(v, p, 0.026)));
+        return [x(v), 286 - 15 * a * Math.cos(514 * (v - (v < 0.36 ? hits[0] : peaks[1])))];
+      });
+      g.path(wave, gold, 2.5);
+      if (t >= turn) g.circle(x(turn), 321, 8, teal);
+      const delay = Math.max(...peaks.map(p => pulse(t, p, 0.036)));
+      g.circle(x(t), 286, 4 + 10 * delay, null, gold, 2);
+      g.line(x(t), 234, x(t), 337, paper, 2);
+      film(g, t < hits[1] ? "İlk vuruşta el ve ses aynı hizada." :
+        t < peaks[1] ? "El ikinci kez vurdu. Ses henüz gelmedi." :
+        t < turn ? "İkinci sesin ardından bakışı izle." : "Dinleyici kapıya döndü.");
     },
   );
   scenes["sinemada-ses-ve-film-muzigi"].choices = {
     label: "İkinci sesin yeri",
     options: ["Vuruşla eşzamanlı", "Vuruştan sonra"],
     results: [
-      "Görünür iki vuruş ses çizgisindeki iki tepeyle aynı anda gerçekleşir.",
-      "İkinci sesin gecikmesi el ile ses arasındaki bağı zayıflatır. Dinleyicinin yönelmesi de geciken sesi izler.",
+      "İki vuruşta da el işaretiyle ses tepesi alt alta geldi. Bakış hemen ardından kapıya döndü. Bu iki ipucu sesi öyküdeki kapıya bağlamayı kolaylaştırıyor.",
+      "İkinci ses tepesi el işaretinin sağında kaldı. Bakış yine sesin hemen ardından döndü. Kişinin bir ses duyduğu yorumu hâlâ güçlü, ancak o sesi bu vuruşa bağlamak zorlaştı.",
     ],
     captions: [
       null,
       [
-        "Kapıdaki elin hareketi iki koşulda da aynı kalır.",
-        "Birinci iz vuruşla çakışır. İkinci tepe el geri çekildikten sonra gelir.",
-        "İkinci sesin gecikmesi el ile ses arasındaki bağı zayıflatır. Dinleyicinin yönelmesi de geciken sesi izler.",
+        "İlk vuruşta hangi iki işaret alt alta? İkinci el hareketinin yerini de işaretle.",
+        "Elin ikinci vuruşunda altındaki ses çizgisine bak. İkinci ses tepesine ulaşmak için hangi yöne gitmen gerekiyor?",
+        "Dinleyicinin dönüşü el hareketini mi, geciken sesi mi yakından izledi? Bu farkın kaynağa ilişkin yorumunu nasıl etkilediğini düşün.",
       ],
     ],
   };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?">
+  <meta name="description" content="Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?">
   <title>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="cok-cevrimde-sure-olcumu">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</h1><p>Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?</p></header>
+    <header class="lesson-intro"><h1>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</h1><p>Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="timing">
-      <h2 id="inceleme-baslik">Çevrim nasıl okunur?</h2>
-      <p>Bir döner disk üzerindeki nokta her turda aynı çizgiden geçiyor. Kronometreyi ilk geçişte başlatıp n tam tur sonra durduruyorsun. Başlatma ve durdurmanın birlikte toplam süreye getirdiği hata sınırını bu örnekte 0,2 saniye kabul ediyoruz.</p>
+      <h2 id="inceleme-baslik">Sekiz tur için kaç geçiş sayarsın?</h2>
+      <p>Diskteki işaret çizgiyi geçerken kronometreyi başlat ve bu geçişe sıfır de. Her tam dönüşte sayacı bir artır. Kronometreyi yalnızca son geçişte durdur. Bu iki dokunuşun toplam süreye getirdiği hata sınırını birlikte 0,2 saniye kabul ediyoruz.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Sayılan tam çevrim</label>
@@ -31,13 +31,13 @@
           <p><strong>Çevrim başına süre hata sınırı</strong><output class="olcum-readout" for="ayar" data-result>0,025 s</output></p>
           <p data-comparison></p>
 
-          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Hata sınırı (s) · Süre değerlendirmesi. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 410 235" aria-hidden="true"></svg><figcaption>Üstteki her tam dalga bir turu gösteriyor. Altta 0,2 saniyelik hata sınırı tur sayısı kadar eşit parçaya ayrılıyor. Dolu parça, ortalama tur süresine düşen sınırı gösteriyor.</figcaption></figure>
           <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Süre değerlendirmesi</th><th scope="col">Hata sınırı (s)</th></tr></thead><tbody></tbody></table></details>
         </div>
       </div>
       <script type="application/json">{"model": "timing", "values": [1.0, 2.0, 4.0, 5.0, 8.0, 10.0, 15.0, 20.0], "unit": "", "resultUnit": "s", "initial": 4, "yunit": "s", "referenceLabel": "Başlangıç ayarında 8"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Toplam süreyi tur sayısına böldüğünde ortalama tur süresini bulursun. Toplam süre hatasının mutlak değeri en fazla 0,2 s ise bu ortalamadaki payı en fazla 0,2/n s olur. Göstergede bu sınırın tur sayısıyla değişimini oku.</p><p>Buradaki 0,2 s bütün zaman aralığının hata sınırıdır. İki düğme basışı için ayrı ayrı verilen sınırlar doğrudan bunun yerine konamaz. Tur sayısını yanlış saymak veya diskin yavaşlaması başka bir sorundur.</p></section>
+    <section class="lesson-explanation"><h2>Neden her turda yeniden başlatmıyoruz?</h2><p>On turu kesintisiz ölçersen kronometreyi bir kez başlatıp bir kez durdurursun. Toplam süreyi 10’a böldüğün gibi bu sürenin hata sınırını da 10’a bölersin. Ortalama tur süresine en çok 0,02 saniyelik hata düşer.</p><p>Her turda düğmelere yeniden bassaydın her ölçümde yeni bir zamanlama hatası oluşabilirdi. Tek bir aralık için verilen 0,2 saniyelik sınırı bu durumda doğrudan 10’a bölemezdin. Yanlış tur saymak da ayrı bir hata kaynağıdır.</p></section>
   </main>
 </body>
 </html>

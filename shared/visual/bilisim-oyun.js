@@ -103,69 +103,63 @@
   );
   add(
     "asteroids",
-    "Kenardan kaybolan aracın komşu kopyası",
-    "Dikdörtgen bir oyun alanının karşı kenarlarını eşleştir. Araç sağdan çıkarken kendi hızını koruyarak soldan içeri girer.",
+    "Yol uzuyor, konum başa dönüyor",
+    "İki iz aynı hareketi gösteriyor. Üstte konumu hiç sıfırlamayan bir cetvel, altta karşı kenarları birleşen bir alan var. İki nokta ne zaman ayrılacak?",
     [
-      [
-        "Hızı bir kez belirle",
-        "Aracın konumu her adımda aynı hız vektörü kadar ilerler. Örnekte sürtünme ve ek itki yoktur.",
-      ],
-      [
-        "Sınırı katla",
-        "Sağdaki soluk kopya, tekrar eden oyun alanını gösterir. Sağ ve sol kenar aynı geçidin iki yanıdır.",
-      ],
-      [
-        "İzi tamamla",
-        "Aracın yönü ve hızı geçişte korunur. Ekrandaki x koordinatı yalnız sahanın genişliği kadar sarılır.",
-      ],
+      ["Başlangıcı bul", "Nokta sıfırdan 76 birim uzakta başlıyor. İki izde de sağa doğru 650 birim ilerleyecek. Üstteki sayaca başlangıç payını da kat."],
+      ["Sınırı izle", "Mavi çizgiye vardığında alttaki nokta soldan devam eder. Sınırın iki yanındaki küçük işaretlere bak. Hareketin hangi özelliği korunuyor?"],
+      ["Kalanı oku", "Üstteki toplamdan tam bir alan genişliğini çıkar. İki noktayı bağlayan kesikli çizginin yatay uzunluğu bu farkı gösteriyor."],
     ],
     (g, t) => {
-      const left = 106,
-        right = g.choice ? 506 : 626,
-        w = right - left,
-        yy = 203 - 80 * t,
-        raw = 182 + 650 * t;
-      rect(g, left, 76, w, 214, ink, edge);
-      for (let i = 0; i < 39; i++)
-        dot(g, left + 10 + ((i * 103) % (w - 25)), 86 + ((i * 47) % 190), i % 6 === 0 ? 1.9 : 1, edge);
-      for (const x of [left, right]) {
-        g.line(x, 82, x, 285, blue, 3);
-        for (let y = 109; y < 280; y += 43) g.line(x - 4, y, x + 4, y, blue, 2);
+      const w = g.choice ? 400 : 520, left = 37, distance = 76 + 650 * t;
+      const actual = distance % w, pass = distance >= w;
+      const rawX = left + distance, x = left + actual, y = 277 - 69 * t;
+      const number = n => Number(n.toFixed(1)).toLocaleString("tr-TR");
+      caption(g, 200, 38, "Kesintisiz konum", paper, 23);
+      caption(g, 598, 38, "76 + " + number(650*t) + " = " + number(distance), mint, 24);
+      const boundary = left + w;
+      g.line(left, 100, 766, 100, edge, 2);
+      for (let k = 0; k <= 36; k++)
+        g.line(left + 20*k, 100, left + 20*k, k%5 ? 107 : 116, faint, 1.6);
+      caption(g, left, 142, "0", faint);
+      caption(g, left+76, 142, "76", paper);
+      caption(g, boundary, 142, w, blue, 23);
+      rect(g, left, 169, w, 142, ink, edge);
+      for (let k = 0; k < 72; k++)
+        dot(g, left + 7 + (137*k) % (w-12), 175 + (k*47) % 129, k%8 ? 0.9 : 2, edge);
+      for (const xx of [left,boundary]) {
+        g.line(xx, 168, xx, 312, blue, 4);
+        for (let j=0;j<7;j++) g.line(xx-5,180+j*20,xx+5,180+j*20,blue,2);
       }
-      for (let k = 0; k < 30; k++) {
-        const tt = Math.max(0, t - k * 0.0048),
-          x = left + ((182 - left + 650 * tt) % w);
-        dot(g, x, 203 - 80 * tt, 2.2, mint);
-      }
-      const x = left + ((raw - left) % w);
-      polygon(
-        g,
-        [
-          [x + 14, yy - 2],
-          [x - 9, yy - 7],
-          [x - 5, yy],
-          [x - 8, yy + 8],
-        ],
-        mint,
-        paper,
-      );
-      arrow(g, x + 19, yy - 2, x + 58, yy - 7, amber);
-      caption(g, 400, 350, "Sağ kenar ↔ sol kenar", faint);
+      const ctx = g.ctx;
+      ctx.setLineDash([4,5]);
+      g.line(rawX,100,rawX,y,faint,1.6);
+      if (pass) g.line(rawX,y,x,y,blue,1.6);
+      ctx.setLineDash([]);
+      g.line(left+76, 100, left+Math.min(w,distance), 100, mint, 5);
+      if (pass) g.line(boundary,100,rawX,100,amber,5);
+      g.line(boundary,74,boundary,115,blue,3);
+      dot(g, left+76,100,5,paper);
+      dot(g, rawX,100,8,pass?amber:mint,paper);
+      if (pass) dot(g,rawX,y,6,ink,blue);
+      const slope = 69/650, crossY = 277 - (w-76)*slope;
+      g.line(left+76,277,Math.min(rawX,boundary),Math.max(y,crossY),mint,3);
+      if (pass) g.line(left,crossY,x,y,amber,3);
+      for (let k = 0; 76 + 50*k <= distance; k++)
+        dot(g,left+(76+50*k)%w,277-50*k*slope,3,paper);
+      const pulse = 1 - Math.min(1, Math.abs(distance-w)/46);
+      if (pulse) for (const xx of [left,boundary]) dot(g,xx,crossY,10+18*pulse,null,blue);
+      dot(g,x,y,10,pass?amber:mint,paper);
+      arrow(g,x+12,y-1.3,x+50,y-5.3,paper,10);
+      caption(g,400,364,pass ? number(distance)+" − "+w+" = "+number(actual)+" birim" :
+        "Sınıra kalan yol  "+number(w-distance)+" birim", pass?amber:blue,26);
     },
     {
-      label: "Oyun alanının genişliği",
+      label: "Alan genişliği",
       options: ["520 birim", "400 birim"],
       results: [
-        "520 birim genişlikte araç sağ kenarı bir kez geçer. Son yatay konumu sol kenardan 206 birim uzaktadır.",
-        "Aynı hareket daha dar alanda kenara daha erken ulaşır. Son yatay konum sol kenardan 326 birimdir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          null,
-          "Sol kenara göre katlanmamış son konum 726 birimdir. 400 çıkarıldığında alanın içinde 326 birim kalır.",
-        ],
+        "76 + 650 = 726. Bir tam genişliği çıkarınca 726 − 520 = 206 birim kalır. Nokta sağa ilerlemeyi sürdürür.",
+        "Nokta 324 birim yol alınca kenara varır. Kalan 650 − 324 = 326 birimi soldan başlayarak gider.",
       ],
     },
   );
@@ -500,56 +494,61 @@
   );
   add(
     "gezegen-savunmasi",
-    "Yörünge neden sürekli eğrilir?",
-    "Bir gökcismini çevreleyen soyut oyun alanında dairesel bir yörüngeyi izle. Hareketin teğeti ile merkez yönünü ayrı oklarla gör.",
+    "Aynı konum, ters hız",
+    "Bir uyduyu iki yönde dolaştır. Solda izlediği yolu, sağda hız okunun ucunun çizdiği izi görüyorsun. Uydu tepedeyken hangi ok iki denemede de aynı yöne bakar?",
     [
-      [
-        "Merkezi sabitle",
-        "Mavi gövdenin etrafındaki altın cisim ideal dairesel yörüngede ilerler. Merkeze uzaklığı sabittir.",
-      ],
-      [
-        "İki oku ayır",
-        "Hız turkuaz okla yola teğet, ivme mercan okla merkeze doğrudur. İki ok her anda diktir.",
-      ],
-      [
-        "Bir turu tamamla",
-        "Hızın büyüklüğü sabitken yönü sürekli değişebilir. Düz gidiş teğet boyunca, oyun alanındaki hareket ise eğri üzerindedir.",
-      ],
+      ["Yolu izle", "Kesikli yarıçapın boyu sabit. Uydu çember üzerinde ilerlerken turkuaz hız oku yarıçapa hep dik kalıyor."],
+      ["Hızları taşı", "Sağda hız oklarının başlangıçlarını tek noktada topladık. Uçları aynı çemberde kalıyor. Bu, hızın hangi özelliğinin değişmediğini gösterir?"],
+      ["Tepeye dön", "İvme okunu iki turda aynı konumda karşılaştır. Hareketin yönü tersine dönse de ivme hâlâ merkeze doğru. Hızın değişen yönünü sağdaki izden okuyabilirsin."],
     ],
     (g, t) => {
-      const cx = 400,
-        cy = 193,
-        r = 122,
-        direction = g.choice ? -1 : 1,
-        A = -Math.PI / 2 + direction * 2 * Math.PI * t;
-      for (let i = 0; i < 66; i++)
-        dot(g, 63 + ((i * 129) % 680), 28 + ((i * 79) % 325), i % 6 === 0 ? 1.8 : 0.9, edge);
-      dot(g, cx, cy, 40, board, blue);
-      g.path(
-        [
-          [373, 181],
-          [389, 166],
-          [402, 177],
-          [415, 167],
-          [429, 186],
-        ],
-        blue,
-        2,
-      );
-      halo(g, cx, cy, r, edge);
-      const xx = cx + r * Math.cos(A),
-        yy = cy + r * Math.sin(A);
-      arrow(g, xx, yy, xx - direction * 57 * Math.sin(A), yy + direction * 57 * Math.cos(A), mint);
-      arrow(g, xx, yy, xx - 43 * Math.cos(A), yy - 43 * Math.sin(A), coral);
-      gem(g, xx, yy, 9, amber);
-      caption(g, 400, 376, "Hız teğet boyunca  ·  ivme merkeze doğru", faint, 19);
+      const cx = 212, cy = 207, r = 134, direction = g.choice ? -1 : 1;
+      const angle = -Math.PI/2 + direction*2*Math.PI*t;
+      const u = Math.cos(angle), v = Math.sin(angle), dx = -direction*v, dy = direction*u;
+      const x = cx+r*u, y = cy+r*v, X = 607, Y = 207, R = 98;
+      for (let i=0;i<96;i++) dot(g,24+(i*237)%750,51+(i*131)%300,i%6?0.9:1.7,edge);
+      caption(g,cx,35,"Uydu yörüngesi",paper,23);
+      caption(g,X,35,"Hız okunun izi",mint,23);
+      const ctx = g.ctx;
+      dot(g,cx,cy,r,null,edge);
+      dot(g,X,Y,R,null,edge);
+      g.line(X-R-24,Y,X+R+24,Y,edge,1.6);
+      g.line(X,Y-R-23,X,Y+R+23,edge,1.6);
+      ctx.setLineDash([4,6]);
+      g.line(cx,cy,x,y,faint,2);
+      ctx.setLineDash([]);
+      const globe = ctx.createRadialGradient(cx-17,cy-20,3,cx,cy,47);
+      globe.addColorStop(0,"#9ff4e5"); globe.addColorStop(0.48,"#3978b0"); globe.addColorStop(1,"#14233b");
+      dot(g,cx,cy,46,globe,blue);
+      ctx.beginPath();
+      ctx.ellipse(cx,cy,45,13,-.22,0,Math.PI*2);
+      ctx.strokeStyle="#b7eef383";ctx.lineWidth=1.6;ctx.stroke();
+      dot(g,cx,cy,4,paper);
+      for(let i=0;i<=t*24;i++) {
+        const q = -Math.PI/2 + direction*2*Math.PI*i/24;
+        dot(g,cx+r*Math.cos(q),cy+r*Math.sin(q),3,amber);
+        dot(g,X-direction*R*Math.sin(q),Y+direction*R*Math.cos(q),3,mint);
+      }
+      for(const [h,k,rad,shift,tint] of [[cx,cy,r,0,amber],[X,Y,R,direction*Math.PI/2,mint]]) {
+        ctx.beginPath();
+        ctx.arc(h,k,rad,angle+shift-direction*Math.min(t*2*Math.PI,0.64),angle+shift,direction<0);
+        ctx.strokeStyle=tint;ctx.lineWidth=4;ctx.stroke();
+      }
+      g.path([[x+15*dx,y+15*dy],[x+15*dx-15*u,y+15*dy-15*v],[x-15*u,y-15*v]],paper,2);
+      arrow(g,x,y,x+R*dx,y+R*dy,mint,12);
+      arrow(g,x,y,x-66*u,y-66*v,coral,11);
+      dot(g,x,y,8,amber,paper);
+      arrow(g,X,Y,X+R*dx,Y+R*dy,mint,12);
+      dot(g,X,Y,5,paper);
+      caption(g,cx,380,"İvme merkeze doğru",coral,22);
+      caption(g,X,380,"Sürat sabit",mint,22);
     },
     {
       label: "Yörüngedeki hareket yönü",
       options: ["Saat yönünde", "Saat yönünün tersine"],
       results: [
-        "Üst noktadaki hız sağa bakar. Merkezcil ivme sürekli merkeze yönelir.",
-        "Üst noktadaki hız sola bakar. Aynı noktada hız oku ters dönerken ivme oku yine merkeze bakar.",
+        "Tepede uydu sağa doğru ilerler. İvme aşağıya, merkeze bakar. Sağdaki turkuaz okun uzunluğu bir tur boyunca değişmez.",
+        "Tepede hız sola, ivme yine aşağıya bakar. Hız okunun ucu aynı çemberi bu kez ters yönde tarar.",
       ],
     },
   );

@@ -1,93 +1,117 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
-  "predict": "Yüz kaydın verdiği bilgi yaklaşık kaç bağımsız gözleme karşılık gelecek?",
+  "predict": "Bir öğrencinin dört sınıf arkadaşıyla benzerliği artarken 100 yanıtın ortalaması kaç bağımsız yanıtın ortalaması kadar bilgi taşıyacak?",
   "transfer": {
-    "prompt": "Kırk evin ısınma alışkanlıklarını araştırıyorsun. Aynı apartmandaki daireler birbirine çok benziyorsa dört apartmandan onar daire mi, on apartmandan dörder daire mi seçerdin?",
-    "answer": "Diğer koşullar aynıysa on apartmandan dörder daire seçmek daha çok bilgi sağlar. Aynı binadaki ortak ısıtma düzeni, yanıtların bir bölümünü birbirine benzetir. Daha çok binaya ulaşınca farklı ısıtma düzenlerini gözleme şansı artar."
+    "prompt": "Yüz öğrenciyi 20 sınıftan beşer kişi yerine 50 sınıftan ikişer kişi seçtin. Sınıf içi korelasyon 0,5 ise etkin büyüklük nasıl değişir?",
+    "answer": "İkişerli sınıflarda her öğrencinin tek bir sınıf arkadaşı var. Tasarım etkisi 1 + 1 × 0,5 = 1,5 olur. Etkin büyüklük 100 / 1,5 ≈ 66,67. Beşerli düzende değer 33,33 civarındaydı. Daha çok bağımsız sınıfa ulaşmak burada etkin büyüklüğü iki katına çıkarır."
   },
   "slug": "kume-ici-benzerlik-ve-etkin-buyukluk",
   "title": "Küme İçi Benzerlik ve Etkin Büyüklük",
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Yüz öğrenciyi yirmi sınıftan beşer kişi seçerek dinliyorsun. Aynı sınıftaki yanıtlar birbirine benzedikçe bağımsız yüz yanıta göre ne kaybedilir?",
-  "hook": "Yüz öğrenciyi yirmi sınıftan beşer kişi seçerek dinliyorsun. Aynı sınıftaki yanıtlar birbirine benzedikçe bağımsız yüz yanıta göre ne kaybedilir?",
-  "bigIdea": "Küme içindeki benzerlik, aynı sayıdaki bağımsız gözleme göre ortalamanın varyansını büyütebilir.",
+  "tagline": "Yirmi sınıftan beşer öğrenciye aynı soruyu sor. Ortak deneyimler yüz yanıtın taşıdığı bağımsız bilgiyi nasıl değiştirir?",
+  "moments": {
+    "Tam benzerlik": {
+      "at": 500,
+      "question": "Ortadaki öğrencinin neden dört bağlantısı var? Bu dört bağın etkisini nasıl hesapladın?",
+      "description": "Korelasyon 0,5. Tasarım etkisi 3 ve etkin büyüklük yaklaşık 33,33."
+    },
+    "Orta benzerlik": {
+      "at": 500,
+      "question": "Yüz nokta da yerinde. Dört çeyrek katkının etkin büyüklüğü neden yarıya indirdiğini nasıl açıklarsın?",
+      "description": "Korelasyon 0,25. Tasarım etkisi 2 ve etkin büyüklük 50."
+    }
+  },
+  "hook": "Yirmi sınıftan beşer öğrenciye teneffüs gürültüsünü sordun. Aynı sınıftaki beş öğrenci aynı koridoru duyuyor. Yüz yanıt topladın. Bu yanıtların ortalaması, yüz ayrı sınıftan birer kişinin ortalaması kadar kesin mi?",
+  "bigIdea": "Bir öğrencinin yanıtı değiştiğinde aynı sınıftaki dört arkadaşının yanıtı da benzer yönde değişebilir. Bu ortaklık ortalamanın örneklemden örnekleme ne kadar oynadığını etkiler. <strong>Etkin büyüklük</strong>, aynı oynaklığı verecek bağımsız gözlem sayısını ifade eder.",
   "story": [
-    "Aynı sınıfta oturanlar derslik koşullarını paylaşıyor. Modelde her sınıftan beş gözlem var. Sınıflar bağımsız, her öğrencinin varyansı aynı ve bir sınıf içindeki her öğrenci çiftinin korelasyonu eşit. Gözlem sayısı bütün ayarlarda yüz.",
-    "Etkin büyüklük gerçekten görüşülen kişi sayısı değildir. ρ = 1 olduğunda bile yüz kişi konuşmuştur. Sınıfların öğrenci sayıları farklıysa, sınıf seçimi olasılıkları değişiyorsa veya ağırlıklar kullanılıyorsa bu kısa hesap doğrudan taşınamaz."
+    "İki okulda aynı soruyu soruyorsun. Birinde derslikler farklı bahçelere açılıyor. Diğerinde her öğrencinin duyduğu ses sınıftaki yerine göre değişiyor. Gürültüye ilişkin yanıtlarda ortak koşulların payını anlamak için yalnızca görüşme sayısını bilmek yetmez. Kimlerin birlikte bulunduğunu da kaydetmen gerekir.",
+    "Modeli sadeleştirelim. Yirmi sınıf birbirinden bağımsız olsun. Her sınıftan beş öğrenci seçelim. Her yanıtın varyansı aynı, aynı sınıftaki her iki farklı yanıtın korelasyonu da aynı ρ değeri olsun. Böylece sınıf içindeki benzerliği değiştirirken öğrenci sayısını sabit tutabiliriz."
   ],
   "core": [
     {
-      "heading": "Küme",
-      "body": "Eşit büyüklükteki kümeler için ortalamanın varyans oranı 1 + (m − 1)ρ olur. Her öğrenci kendi sınıfındaki dört başka öğrenciyle ortak değişkenlik taşır. Bu yüzden ρ terimi dörtle çarpılır. Yüzü bu orana bölerek aynı varyansı verecek bağımsız gözlem sayısına karşılık gelen büyüklüğü bul."
+      "heading": "Dört nereden geliyor?",
+      "body": "Sınıftaki bir öğrenciyi seç. Kendi yanıtının varyansını bir birim say. Öteki dört öğrenciyle paylaştığı değişim her biri için bu birimin ρ katı. Bu nedenle beşli grupta tek öğrencinin hesaba kattığı toplam pay 1 + 4ρ olur. Sınıfta beş kişi var ama öğrenci kendisinin arkadaşı olamaz.",
+      "formula": "Tasarım etkisi = 1 + (m − 1)ρ",
+      "formulaNote": "m her kümeden seçilen kişi sayısıdır."
     },
     {
-      "heading": "Sınıf içi korelasyon",
-      "body": "Korelasyon 0,2 iken tasarım etkisi 1 + 4 × 0,2 = 1,8 olur. Yüz gözlem, ortalama için yaklaşık 55,6 bağımsız gözleme eşdeğer varyans taşır. Her sınıfta beş kişi aynı türden bilgi taşıyınca yirmi bağımsız sınıf kalır."
+      "heading": "Çiftleri iki kez mi saydık?",
+      "body": "Beş kişinin oluşturduğu on farklı ikili vardır. Bir toplamın varyansını açtığında her ikili için iki kovaryans terimi yer alır. Bir sınıfın toplamı için beş kişisel ve yirmi ortak terim elde edersin. Bağımsız düzende yalnız beş kişisel terim kalır. İki ifadeyi oranla.",
+      "formula": "(5 + 20ρ) / 5 = 1 + 4ρ"
     },
     {
-      "heading": "Tasarım etkisi",
-      "body": "Sınıf içi ortak değişim sıfırda iken 1 + 4ρ değeri bire iner. Kişi sayısı sabittir. Aynı bilgiyi paylaşmak ortalamanın varyansını değiştirir. Etkin büyüklük gerçekten görüşülen kişi sayısı değildir."
+      "heading": "Kesirli öğrenci olur mu?",
+      "body": "ρ = 0,4 olduğunda tasarım etkisi 2,6’dır. Karşılaştırdığın büyüklük ortalamanın varyansı. Aynı hassasiyeti veren bağımsız örneklemin büyüklüğü yaklaşık 38,46 çıkar. Bu bir eşdeğerlik ölçüsüdür. Anket defterinde hâlâ yüz ayrı yanıt var.",
+      "formula": "n<sub>etkin</sub> = n / tasarım etkisi"
+    },
+    {
+      "heading": "Hesabın sınırı",
+      "body": "Bu kısa formül eşit büyüklükteki kümelere, eşit ağırlıklara ve sınıflar arası bağımsızlığa dayanıyor. Sınıf büyüklükleri ya da seçim olasılıkları farklıysa örnekleme düzenini doğrudan hesaba katmak gerekir. Temsil sorunu da sırf kişi sayısını artırınca çözülmez."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Yüz öğrenciyi yirmi sınıftan beşer kişi seçerek dinliyorsun. Aynı sınıftaki yanıtlar birbirine benzedikçe bağımsız yüz yanıta göre ne kaybedilir?",
+    "intro": "<a href=\"#inceleme\">Sınıftaki bağları incele</a>. Bir öğrencinin kendisini ve dört sınıf arkadaşını ayrı ayrı sayarak başla.",
     "experiments": [
       {
-        "title": "Bağımsız sınıf arkadaşları",
-        "predict": "“Küme içi korelasyon” için 0 seçildiğinde tasarım etkisi için hangi değeri beklersin?",
-        "do": "“Küme içi korelasyon” sürgüsünü ilk konuma (0) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Bilgi özeti sırasıyla okunduğunda birim sayısı için tabloda şu değerler görülür: Gözlem sayısı → 100, Eşdeğer bağımsız sayı → 100. Hesabın sonucu 1 kat.",
-        "explain": "Her sınıfta beş kişi aynı türden bilgi taşıyınca yirmi bağımsız sınıf kalır. Korelasyon 0,2 iken tasarım etkisi 1 + 4 × 0,2 = 1,8 olur. Yüz gözlem, ortalama için yaklaşık 55,6 bağımsız gözleme eşdeğer varyans taşır."
+        "id": "deney-bagimsiz-sinif-arkadaslari",
+        "title": "Bağlar yokken",
+        "predict": "Korelasyon sıfırsa aynı sınıftan seçmek bu modelde varyansı ne kadar artırır?",
+        "do": "Korelasyonu sıfıra al ve iki satırdaki sayıları oku.",
+        "observe": "Yüz yanıt, ortalamanın varyansı bakımından yüz bağımsız yanıta denk gelir.",
+        "explain": "Dört bağlantının her biri sıfır katkı yapar. Kişinin kendi payı 1 olduğu için tasarım etkisi de 1 kalır."
       },
       {
-        "title": "Yüz gözlemin bilgi karşılığı",
-        "predict": "Küme içi korelasyon 0 yerine 0,4 olduğunda tasarım etkisi nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (0) oku. Ardından 0,4 seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Tasarım etkisi ilk ayarda 1 kat, 0,4 seçildiğinde 2,6 kat. İki durumda da hesap kuralı aynı.",
-        "explain": "Eşit büyüklükteki kümeler için ortalamanın varyans oranı 1 + (m − 1)ρ olur. Her öğrenci kendi sınıfındaki dört başka öğrenciyle ortak değişkenlik taşır. Bu yüzden ρ terimi dörtle çarpılır. Yüzü bu orana bölerek aynı varyansı verecek bağımsız gözlem sayısına karşılık gelen büyüklüğü bul."
+        "id": "deney-yuz-gozlemin-bilgi-karsiligi",
+        "title": "Dört küçük katkı",
+        "predict": "Korelasyon 0,2 olduğunda etkin büyüklük 50’nin üzerinde mi kalır?",
+        "do": "Sürgüyü 0,2’ye taşı. Dört arkadaşın paylarını topla, sonra 1 ekle.",
+        "observe": "Tasarım etkisi 1,8 olur. Etkin büyüklük yaklaşık 55,56’dır.",
+        "explain": "Yüzü ikiye bölersen 50 bulursun. Gerçek bölen 2’den küçük olduğu için sonuç 50’nin üstünde kaldı."
       },
       {
-        "title": "Aynı yanıtı veren beşli",
-        "predict": "“Küme içi korelasyon” için 1 seçildiğinde elde edeceğin tasarım etkisi hangi varsayıma bağlı kalır?",
-        "do": "“Küme içi korelasyon” sürgüsünde 1 seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "1 ayarında tasarım etkisi 5 kat olarak okunur. Başlangıç ayarındaki gösterge 2,6 kat idi.",
-        "explain": "Etkin büyüklük gerçekten görüşülen kişi sayısı değildir. ρ = 1 olduğunda bile yüz kişi konuşmuştur. Sınıfların öğrenci sayıları farklıysa, sınıf seçimi olasılıkları değişiyorsa veya ağırlıklar kullanılıyorsa bu kısa hesap doğrudan taşınamaz."
+        "id": "deney-ayni-yaniti-veren-besli",
+        "title": "Her sınıftan tek ses",
+        "predict": "Korelasyon 1’e çıkarsa yüz yanıttan kaçı ortalama için bağımsız bilgi sağlar?",
+        "do": "Korelasyonu en yüksek ayara getir. Dört bağlantının doluluğuna ve etkin büyüklüğe bak.",
+        "observe": "Yüz yanıt yerinde durur. Etkin büyüklük 20’ye düşer.",
+        "explain": "Küme içindeki beş yanıt tam birlikte değişir. Bu yüzden ortalamayı sınıf başına tek değerle hesaplamak aynı varyansı verir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Küme ve başlangıç değeri",
-      "body": "“Küme içi korelasyon” için 0 seçildiğinde tasarım etkisi 1 kat. Her sınıfta beş kişi aynı türden bilgi taşıyınca yirmi bağımsız sınıf kalır."
+      "title": "Küçük bir korelasyon",
+      "body": "Her sınıftan 21 kişi dinlersen ρ = 0,05 bile tasarım etkisini 2’ye çıkarır. Bir öğrenci yirmi sınıf arkadaşıyla küçük bir ortaklık paylaşır."
     },
     {
-      "title": "Sınıf içi korelasyon ve karşılaştırma",
-      "body": "Korelasyon 0,2 iken tasarım etkisi 1 + 4 × 0,2 = 1,8 olur. Yüz gözlem, ortalama için yaklaşık 55,6 bağımsız gözleme eşdeğer varyans taşır."
+      "title": "Hangi sayı ikiye katlandı?",
+      "body": "Tasarım etkisi 4 olduğunda ortalamanın varyansı dört katına çıkar. Standart hata varyansın karekökü olduğu için yalnız iki katına çıkar."
     },
     {
-      "title": "Tasarım etkisi ve yorum sınırı",
-      "body": "Etkin büyüklük gerçekten görüşülen kişi sayısı değildir. ρ = 1 olduğunda bile yüz kişi konuşmuştur. Sınıfların öğrenci sayıları farklıysa, sınıf seçimi olasılıkları değişiyorsa veya ağırlıklar kullanılıyorsa bu kısa hesap doğrudan taşınamaz."
+      "title": "Daha çok sınıf",
+      "body": "Her sınıftan bir kişi seçildiğinde m − 1 sıfır olur. Aynı sınıftan ikinci bir yanıt olmadığı için sınıf içindeki ortaklık bu hesapta yer almaz."
     }
   ],
   "worked": {
-    "title": "Küme İçi Benzerlik ve Etkin Büyüklük · hesabı kur",
-    "prompt": "Yüz gözlemin bilgi karşılığı. Yüz öğrenciyi yirmi sınıftan beşer kişi seçerek dinliyorsun. Aynı sınıftaki yanıtlar birbirine benzedikçe bağımsız yüz yanıta göre ne kaybedilir?",
+    "title": "Hangi düzende daha çok bilgi var?",
+    "prompt": "Aynı yüz öğrenci ve ρ = 0,2 için yirmi sınıftan beşer kişiyle on sınıftan onar kişiyi karşılaştır. Hangi ortalamanın varyansı daha küçük?",
     "steps": [
-      "Korelasyon 0,2 iken tasarım etkisi 1 + 4 × 0,2 = 1,8 olur.",
-      "Yüz gözlem, ortalama için yaklaşık 55,6 bağımsız gözleme eşdeğer varyans taşır."
+      "Yirmi sınıftan beşer kişi seçildiğinde etki 1 + 4 × 0,2 = 1,8 olur.",
+      "On sınıftan onar kişi seçildiğinde etki 1 + 9 × 0,2 = 2,8 olur.",
+      "Etkin büyüklükleri 100 / 1,8 ≈ 55,56 ve 100 / 2,8 ≈ 35,71 olarak bulursun."
     ],
-    "result": "Küme içindeki benzerlik, aynı sayıdaki bağımsız gözleme göre ortalamanın varyansını büyütebilir."
+    "result": "Yirmi ayrı sınıfa ulaşan düzen daha küçük varyans verir."
   },
   "misconceptions": [
     {
-      "myth": "Yüz kişiden cevap almak her zaman yüz bağımsız yanıt kadar bilgi verir.",
-      "truth": "Her sınıfta beş kişi aynı türden bilgi taşıyınca yirmi bağımsız sınıf kalır. Sınıf içi ortak değişim sıfırda iken 1 + 4ρ değeri bire iner."
+      "myth": "Etkin büyüklük azalınca bazı öğrenciler çıkarılmış olur.",
+      "truth": "Hesapta bütün öğrencilerin yanıtlarını kullanıyorsun. Değişen, elde ettiğin ortalamanın belirsizliğidir."
     },
     {
-      "myth": "Korelasyon yalnız örneklem ortalamasının birimini değiştirir.",
-      "truth": "Etkin büyüklük gerçekten görüşülen kişi sayısı değildir. ρ = 1 olduğunda bile yüz kişi konuşmuştur. Sınıfların öğrenci sayıları farklıysa, sınıf seçimi olasılıkları değişiyorsa veya ağırlıklar kullanılıyorsa bu kısa hesap doğrudan taşınamaz."
+      "myth": "0,4 korelasyon, öğrencilerin %40’ı aynı yanıtı verdi demektir.",
+      "truth": "Korelasyon iki yanıtın birlikte nasıl değiştiğini ölçer. Eşleşen yanıtların yüzdesi farklı bir ölçüdür."
     }
   ],
   "glossary": [
@@ -159,12 +183,12 @@ window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
     {
       "href": "veri-ve-ornekleme.html",
       "title": "Veri ve Örnekleme",
-      "why": "Küme ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Sınıfları nasıl seçtiğinin örneklemin temsil gücünü nasıl etkilediğine bak."
     },
     {
       "href": "hipotez-testi-ve-guven-araligi.html",
       "title": "Hipotez Testi ve Güven Aralığı",
-      "why": "Sınıf içi korelasyon yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Standart hatadaki artışın güven aralığına nasıl yansıdığını incele."
     }
   ],
   "sources": [
