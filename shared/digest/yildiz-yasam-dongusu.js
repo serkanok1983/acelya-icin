@@ -1,136 +1,135 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yildiz-yasam-dongusu"] = {
-  "predict": "Yarıçap üç katına çıktığında yıldız başlangıca göre kaç kat güç yayar?",
-  "transfer": {
-    "prompt": "İki yıldızın yüzey sıcaklıkları aynı. Birinin yaydığı güç diğerinin dokuz katı. Bu bilgiden yarıçapları hakkında ne çıkarabilirsin?",
-    "answer": "Eşit etkin sıcaklıkta yıldızların birim yüzey alanından yaydığı güç aynıdır. Dokuz kat güç yayan yıldızın yüzey alanı da dokuz kat olmalıdır. Kürenin alanı yarıçapın karesiyle orantılı olduğu için yarıçap oranı üçtür."
+  predict: "Yarıçap üç katına çıktığında kaç kareye ulaşırsın? Seçtiğin sıcaklıkta aydınlık bölümleri topladığında yıldız ilk hâlinin kaç katı güç yayar?",
+  transfer: {
+    "prompt": "Bir yıldızın kelvin cinsinden etkin sıcaklığı yarıya indiğinde toplam gücünün aynı kalması için yarıçapı kaç katına çıkmalı?",
+    "answer": "Her metrekare ilk gücünün (1/2)⁴ = 1/16’sını yayar. Toplamı korumak için yüzey alanını 16 katına çıkarmalısın. Alan yarıçapın karesiyle büyüdüğünden yarıçapı dört katına çıkarmak yeter."
   },
   slug: "yildiz-yasam-dongusu",
   title: "Yıldızların Hayatı: Kaderi Kütle Yazar",
   field: "Yer ve Uzay",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline:
-    "Işıtma, sıcaklık ve yarıçapı L = 4πR²σT⁴ ile birbirine bağla; yıldızları H-R diyagramına yerleştir, kütleden ömrü hesapla ve basit üs yasasının nerede yanıldığını kaynak tablolarıyla gör.",
-  hook: "Sirius B'nin yüzeyi Güneş'inkinden dört kat sıcak, ama yaydığı toplam ışık Güneş'in kırkta biri. Böyle bir yıldız ne kadar büyük olabilir? Daha tuhafı: OpenStax'ın tablosunda 16 Güneş kütleli bir yıldız 10 milyon yıl yaşar, Güneş'in binde biri kadar. Yakıtı fazla olan neden önce tükenir?",
-  bigIdea:
-    "Bir yıldızın başlangıçtaki <strong>kütlesi</strong>, çekirdeğinin ne kadar ısınacağını ve yakıtını ne kadar hızlı tüketeceğini büyük ölçüde belirler. Yıldızın yüzey sıcaklığıyla ışıtmasını H–R diyagramında bir araya getirerek hem boyutuna hem de yaşamının hangi evresinde olduğuna ilişkin ipuçları bulabilirsin.",
+  tagline: "Bir yıldız büyürken yüzeyi soğuyor. Yine de daha çok enerji yayabilir mi? Büyüyen yüzeyi karelerle ölç, sıcaklığın etkisini her karenin içinde izle.",
+  moments: {
+    "Dörtte bir azalıyor": {
+      "at": 500,
+      "question": "Dört karenin her biri yarıdan biraz fazla dolu. Toplamın ikiden büyük ama dörtten küçük olacağını nasıl gösterirsin?",
+      "description": "Yarıçap iki katına çıkmış, sıcaklık ilk değerin 0,875 katı. Dört karenin her biri yaklaşık %58,6 dolu. Toplam güç ilk değerin 2,34 katı."
+    },
+    "Sabit kalıyor": {
+      "at": 500,
+      "question": "Yarıçap iki katına çıktığı hâlde neden dört tam kare görüyorsun? Dört karenin aynı miktarda ışık yaymasını hangi koşul sağlıyor?",
+      "description": "Yarıçap iki katına çıkmış. Sıcaklık aynı kalmış. Dört kare de tamamen dolu ve toplam güç ilk değerin dört katı."
+    }
+  },
+  hook: "Bir yıldızın yarıçapı üç katına çıkıyor. Her metrekaresi artık eskisinden daha az enerji yayıyor. Tüm yıldızın bir saniyede yaydığı enerji artmış olabilir mi? Önce yüzeyin ne kadar büyüdüğünü düşün.",
+  bigIdea: "Bir yıldızın saniyede yaydığı toplam enerjiye <strong>ışıtma</strong> denir. Işıtmayı bulmak için yüzey alanını, her metrekarenin yaydığı güçle çarparsın. Alan yarıçapın karesiyle, birim alandan çıkan güç kelvin cinsinden etkin sıcaklığın dördüncü kuvvetiyle değişir.",
   story: [
-    "19. yüzyılın sonunda Harvard Gözlemevi'nde, çoğu kadınlardan oluşan bir \"hesapçılar\" ekibi cam fotoğraf plakalarındaki yıldız tayflarını tek tek sınıflandırıyordu. <strong>Annie Jump Cannon</strong> bu işi bir ustalığa dönüştürdü. 1918–1924 arasında yayımlanan Henry Draper Kataloğu'ndaki yaklaşık 225 bin yıldızın büyük kısmını o sınıflandırdı ve bugün hâlâ kullandığımız O, B, A, F, G, K, M sırasını yerleştirdi. Bu sıranın aslında bir sıcaklık sırası olduğu sonradan anlaşıldı. 1911'de Danimarkalı <strong>Ejnar Hertzsprung</strong>, yıldız kümelerindeki yıldızların rengini parlaklıklarıyla karşılaştırdı. 1913'te Amerikalı <strong>Henry Norris Russell</strong>, tayf türünü gerçek parlaklığa karşı çizdi. Noktalar rastgele dağılmadı. Çoğu sol üstten sağ alta uzanan bir şeritte, yani <strong>ana dizide</strong> toplandı. Sağ üstte dev yıldızlar toplandı. Sol altta ise tek bir tuhaf yıldız kaldı: hem sıcak hem sönük olan 40 Eridani B.",
+    "İki yıldızın aynı renkte görünmesi, aynı miktarda ışık yaydıkları anlamına gelir mi? Gökbilimciler yüz binlerce yıldızın tayfını sınıflandırdıklarında bu soruyu sınamak için güçlü bir araç kazandılar. Harvard Gözlemevi’nde çalışan Annie Jump Cannon’ın düzenlediği O, B, A, F, G, K, M dizisi sıcak yıldızlardan soğuklara doğru gider. Ejnar Hertzsprung ve Henry Norris Russell, yıldızların sıcaklığıyla ışıtmasını karşılaştırdıklarında aynı sıcaklıktaki yıldızların çok farklı güçlerde ışık yayabildiğini gördüler. Birini diğerinden ayıran neydi?",
     "Bir benzeri Sirius'un yanındaydı. 1862'de Alvan Graham Clark, Sirius'un çevresinde dolanan sönük bir yoldaş gördü. 1915'te Walter Adams bu yoldaşın tayfını aldığında yıldızın beyaz, yani sıcak olduğunu buldu. Hem sıcak hem sönük olan bir cisim ancak çok küçük olabilirdi: Güneş kadar kütle, Dünya kadar hacim. İlk beyaz cücelerden biri böyle tanındı. Bir soru ise hâlâ açıktı: yıldızlar neyden yapılmıştı? 1925'te Harvard'da doktora tezini yazan <strong>Cecilia Payne</strong>, sıcaklığın tayf çizgilerini nasıl değiştirdiğini hesaba kattı ve yıldız atmosferlerinin ezici çoğunlukla hidrojen ve helyumdan oluştuğunu gösterdi. Dönemin otoritesi Russell sonuca inanmadı. Payne, onun etkisiyle tezine bu bolluğun \"neredeyse kesinlikle gerçek olmadığını\" yazdı. Dört yıl sonra Russell başka bir yoldan aynı sonuca vardı.",
     "Hidrojenin nasıl ışığa döndüğünü 1920'de Arthur Eddington sezmişti. Dört hidrojen atomu bir helyum atomundan biraz daha ağırdı ve aradaki fark E = mc² ile enerjiye dönüşebilirdi. Ayrıntıları 1939'da <strong>Hans Bethe</strong> ortaya koydu. Güneş gibi yıldızlarda bu iş proton–proton zinciriyle, daha ağır yıldızlarda ise karbonun aracılık ettiği CNO döngüsüyle yürüyordu. Bethe bu çalışmayla 1967 Nobel Fizik Ödülü'nü aldı. Yıldızların sonunu düşünen ise 19 yaşındaki <strong>Subrahmanyan Chandrasekhar</strong>'dı. 1930'da Hindistan'dan İngiltere'ye giden gemide, görelilik ile kuantum fiziğini birleştirerek bir beyaz cücenin taşıyabileceği en büyük kütleyi hesapladı: bugünkü değeriyle yaklaşık 1.4 Güneş kütlesi. 1935'te Eddington bu sonucu bir toplantıda herkesin önünde alaya aldı. Haklı çıkan Chandrasekhar oldu ve 1983 Nobel Fizik Ödülü'nü William Fowler ile paylaştı.",
-    "Fowler, 1957'de Margaret ve Geoffrey Burbidge ve Fred Hoyle ile birlikte, yazarlarının baş harfleriyle <strong>B²FH</strong> diye anılan ünlü makaleyi yazmıştı. Makale, karbondan uranyuma kadar elementlerin çoğunun yıldızların içinde ve patlamalarında nasıl üretildiğini sistemli biçimde gösterdi. On yıl sonra, 1967'de Cambridge'de doktora öğrencisi olan <strong>Jocelyn Bell</strong>, radyo teleskobunun kâğıt kayıtlarında 1.337 saniyede bir tekrarlayan bir sinyal fark etti. Bu bir <strong>atarca</strong> (pulsar), yani hızla dönen bir nötron yıldızıydı. Walter Baade ile Fritz Zwicky'nin 1934'te süpernovalardan geriye kalabileceğini öne sürdüğü cisimler gerçekti. 1974 Nobel Fizik Ödülü Martin Ryle ile Bell'in danışmanı Antony Hewish'e verildi; Bell'in adı listede yoktu. Bugün Jocelyn Bell Burnell adıyla tanınan Bell, 2018'de Temel Fizik Özel Breakthrough Ödülü'nü aldı ve 3 milyon dolarlık ödülün tamamını, fizikte az temsil edilen gruplardan gelen öğrencilerin doktora bursları için bağışladı.",
+    "Fowler, 1957'de Margaret ve Geoffrey Burbidge ve Fred Hoyle ile birlikte, yazarlarının baş harfleriyle <strong>B²FH</strong> diye anılan ünlü makaleyi yazmıştı. Makale, karbondan uranyuma kadar elementlerin çoğunun yıldızların içinde ve patlamalarında nasıl üretildiğini sistemli biçimde gösterdi. On yıl sonra, 1967'de Cambridge'de doktora öğrencisi olan <strong>Jocelyn Bell</strong>, radyo teleskobunun kâğıt kayıtlarında 1.337 saniyede bir tekrarlayan bir sinyal fark etti. Bu bir <strong>atarca</strong> (pulsar), yani hızla dönen bir nötron yıldızıydı. Walter Baade ile Fritz Zwicky'nin 1934'te süpernovalardan geriye kalabileceğini öne sürdüğü cisimler gerçekti. 1974 Nobel Fizik Ödülü Martin Ryle ile Bell'in danışmanı Antony Hewish'e verildi; Bell'in adı listede yoktu. Bugün Jocelyn Bell Burnell adıyla tanınan Bell, 2018'de Temel Fizik Özel Breakthrough Ödülü'nü aldı ve 3 milyon dolarlık ödülün tamamını, fizikte az temsil edilen gruplardan gelen öğrencilerin doktora bursları için bağışladı."
   ],
   core: [
     {
-      heading: "Kütleçekimi ile füzyonun ateşkesi",
-      body: "Bir yıldız, kendi ağırlığı altında çökmeye çalışan bir gaz topudur. Onu ayakta tutan, içerideki sıcak gazın basıncıdır: her katman, üstündeki katmanların ağırlığını taşır. Bu dengeye <strong>hidrostatik denge</strong> denir. Güneş'in merkezinde sıcaklık yaklaşık 15 milyon kelvindir. Bu sıcaklıkta protonlar birbirini itmelerine rağmen yeterince yaklaşıp kaynaşabilir; buna <strong>füzyon</strong> denir. Dört protondan bir helyum çekirdeği oluşur ve kütlenin yaklaşık binde yedisi enerjiye dönüşür. Denge kendini ayarlar. Füzyon hızlanırsa çekirdek ısınıp genişler, soğur ve tepkime yavaşlar. Füzyon yavaşlarsa çekirdek biraz büzülür, ısınır ve tepkime yeniden hızlanır. Yıldız, termostatı kendi içinde olan bir fırındır.",
-      formula: "4 ¹H → ⁴He + 2e⁺ + 2ν<sub>e</sub> + enerji",
-      formulaNote:
-        "Atom kütleleriyle kütle eksiği: 4 × 1.007825 u − 4.002603 u = 0.028697 u; 0.028697 × 931.5 MeV ≈ 26.7 MeV. Bu toplam, iki pozitronun (e⁺) yıldızdaki elektronlarla hemen yok olmasından çıkan enerjiyi de içerir. Yaklaşık yüzde 2'sini nötrinolar (ν) alıp uzaya götürür.",
+      "heading": "Kendi ağırlığını taşıyan yıldız",
+      "body": "Bir yıldız, kendi ağırlığı altında çökmeye çalışan bir gaz topudur. Onu ayakta tutan, içerideki sıcak gazın basıncıdır: her katman, üstündeki katmanların ağırlığını taşır. Bu dengeye <strong>hidrostatik denge</strong> denir. Güneş'in merkezinde sıcaklık yaklaşık 15 milyon kelvindir. Bu sıcaklıkta protonlar birbirini itmelerine rağmen yeterince yaklaşıp kaynaşabilir; buna <strong>füzyon</strong> denir. Dört protondan bir helyum çekirdeği oluşur ve kütlenin yaklaşık binde yedisi enerjiye dönüşür. Denge kendini ayarlar. Füzyon hızlanırsa çekirdek ısınıp genişler, soğur ve tepkime yavaşlar. Füzyon yavaşlarsa çekirdek biraz büzülür, ısınır ve tepkime yeniden hızlanır. Yıldız, termostatı kendi içinde olan bir fırındır.",
+      "formula": "4 ¹H → ⁴He + 2e⁺ + 2ν<sub>e</sub> + enerji",
+      "formulaNote": "Atom kütleleriyle kütle eksiği: 4 × 1.007825 u − 4.002603 u = 0.028697 u; 0.028697 × 931.5 MeV ≈ 26.7 MeV. Bu toplam, iki pozitronun (e⁺) yıldızdaki elektronlarla hemen yok olmasından çıkan enerjiyi de içerir. Yaklaşık yüzde 2'sini nötrinolar (ν) alıp uzaya götürür."
     },
     {
-      heading: "H-R diyagramı: konum yarıçapı söyler",
-      body: "Bir yıldızın <strong>ışıtması</strong> L, her saniye yaydığı toplam enerjidir. Yüzeyin her metrekaresi σT⁴ kadar güç yayar ve yüzeyin alanı 4πR²'dir; çarpımları L'yi verir. Güneş birimleriyle bu, R/R☉ = √(L/L☉) · (T☉/T)² demektir: sıcaklığı ve ışıtması bilinen bir yıldızın yarıçapı, ona dokunmadan hesaplanır. H-R diyagramı tam bu iki sayıyı çizer. Yatay eksen yüzey sıcaklığıdır ve tarihsel nedenlerle ters çizilir: solda sıcak O ve B, sağda soğuk M yıldızları. Dikey eksen logaritmik ışıtmadır. Logaritma alınınca log L = 4 log T + 2 log R + sabit çıkar: aynı yarıçaptaki yıldızlar eğimi 4 olan bir doğru üzerinde dizilir, aynı sıcaklıkta 100 kat ışıtma 10 kat yarıçap demektir. Bu yüzden sağ üst köşe devlerle, sol alt köşe küçük ama sıcak beyaz cücelerle doludur; yıldızların yaklaşık onda dokuzu ise hidrojen yaktıkları ana dizi şeridindedir. Bağıntı acımasızdır: sıcaklıktaki % 1'lik hata ışıtmada % 4, yarıçapta % 2 hata yapar. Bir incelik daha var: yıldızın <strong>etkin sıcaklığı</strong> zaten bu bağıntıyla tanımlanır. Sayfadaki katalog karşılaştırması bu yüzden bir doğa yasasını değil, ayrı ayrı ölçülmüş L, R ve T değerlerinin birbirini tutup tutmadığını sınar.",
-      formula: "L = 4πR²σT⁴",
-      formulaNote:
-        "σ = 5.670374419×10⁻⁸ W·m⁻²·K⁻⁴ (NIST, tam değer), T☉ = 5772 K. Sayfadaki kesikli çizgiler log L = 4 log T + 2 log R + sabit doğrularıdır: 0.001'den 1000 R☉'e, her biri bir öncekinin 10 katı yarıçap. Yarıçap aynı kalırken sıcaklık iki katına çıkarsa ışıtma 2⁴ = 16 kat artar.",
+      "heading": "Bir metrekareden bütün yıldıza",
+      "body": "Yıldızın yüzeyini her biri bir metrekarelik küçük parçalara ayırdığını düşün. Her parça saniyede σT⁴ kadar enerji yayıyor. Küresel yüzeyin alanı 4πR². İki yıldızı karşılaştırırken oran alırsan 4π ile σ sadeleşir. Örneğin yarıçapı üç katına çıkarıp sıcaklığı ilk değerin dörtte üçüne indir. Yüzeyin dokuz katı var ama her parçadan çıkan güç 0,75⁴ ≈ 0,316 katına düştü. Çarpınca toplam ışıtma yaklaşık 2,85 katına çıkar. <strong>H-R diyagramında</strong> aynı sıcaklıktaki iki yıldızdan daha yukarıda olanın yarıçapı bu yüzden daha büyüktür.",
+      "formula": "L = 4πR²σT⁴",
+      "formulaNote": "T etkin yüzey sıcaklığıdır. Kelvin kullan. Diyagramdaki sabit yarıçap çizgilerini okumak için bağıntıyı ters çevirebilirsin. Güneş birimleriyle R/R☉ = √(L/L☉) × (5.772 K / T)²."
     },
     {
-      heading: "Kütle–ışıtma: kullanışlı ama kaba bir üs yasası",
-      body: "Ağır bir yıldız kendi ağırlığını taşımak için çekirdeğini daha çok sıkıştırıp ısıtmak zorundadır. Füzyon hızı sıcaklığa çok duyarlı olduğundan ışıtma kütleden çok daha hızlı artar. OpenStax bunu L ∼ M<sup>3.9</sup> diye özetler (metin yer yer \"kütlenin dördüncü kuvveti\" diye yuvarlar) ve yıldızların yaklaşık % 90'ının bu ilişkiye uyduğunu söyler; beyaz cüceler uymaz ve kaynak bir geçerlilik aralığı vermez. Kaynağın kendi Tablo 18.3'ü kuralın kaba olduğunu gösterir: ardışık satırlar arasındaki yerel üs M0–K0 arasında 2.81, K0–G0 arasında 4.35, B0–O5 arasında 3.55'tir; bütün tabloya uydurulan doğrunun eğimi 3.64'tür. Yakıt kütleyle, harcama ışıtmayla orantılıysa ömür t ≈ t☉·M/L olur. Üs yasasıyla bu M<sup>1−a</sup>'dır ve üsteki küçük bir hata büyük kütlede katlanır: a = 3.9 ile O5 yıldızının ömrü Tablo 22.1'in 1 milyon yılı yerine 226 bin yıl çıkar (−77.40 %). Kural yönü doğru gösterir, ağır yıldız kısa yaşar; ama sayıyı ancak dar bir kütle aralığında tutturur. Kaynağın iki tablosu da birbirini tam tutmaz: Tablo 18.3 ışıtmalarıyla t☉·M/L, Tablo 22.1'den M0'da −% 60, K0'da +% 63 sapar. İkisi de yuvarlanmış ders kitabı değeridir.",
-      formula: "t ≈ t☉ · (M/M☉) / (L/L☉) ≈ t☉ · (M/M☉)<sup>1−a</sup>",
-      formulaNote:
-        "t☉ ≈ 10 milyar yıl (OpenStax 22.1, \"kabaca\"). a = 3.9 ile 4 M☉ için 4<sup>−2.9</sup> ≈ 0.018, yani yaklaşık 180 milyon yıl. a, log L–log M grafiğinin eğimidir; eğimin kütleyle değişmesi, tek bir üs yasasının bütün ana diziyi tarif edemediği anlamına gelir.",
+      "heading": "Kütle–ışıtma: kullanışlı ama kaba bir üs yasası",
+      "body": "Ağır bir yıldız kendi ağırlığını taşımak için çekirdeğini daha çok sıkıştırıp ısıtmak zorundadır. Füzyon hızı sıcaklığa çok duyarlı olduğundan ışıtma kütleden çok daha hızlı artar. OpenStax bunu L ∼ M<sup>3.9</sup> diye özetler (metin yer yer \"kütlenin dördüncü kuvveti\" diye yuvarlar) ve yıldızların yaklaşık % 90'ının bu ilişkiye uyduğunu söyler; beyaz cüceler uymaz ve kaynak bir geçerlilik aralığı vermez. Kaynağın kendi Tablo 18.3'ü kuralın kaba olduğunu gösterir: ardışık satırlar arasındaki yerel üs M0–K0 arasında 2.81, K0–G0 arasında 4.35, B0–O5 arasında 3.55'tir; bütün tabloya uydurulan doğrunun eğimi 3.64'tür. Yakıt kütleyle, harcama ışıtmayla orantılıysa ömür t ≈ t☉·M/L olur. Üs yasasıyla bu M<sup>1−a</sup>'dır ve üsteki küçük bir hata büyük kütlede katlanır: a = 3.9 ile O5 yıldızının ömrü Tablo 22.1'in 1 milyon yılı yerine 226 bin yıl çıkar (−77.40 %). Kural yönü doğru gösterir, ağır yıldız kısa yaşar; ama sayıyı ancak dar bir kütle aralığında tutturur. Kaynağın iki tablosu da birbirini tam tutmaz: Tablo 18.3 ışıtmalarıyla t☉·M/L, Tablo 22.1'den M0'da −% 60, K0'da +% 63 sapar. İkisi de yuvarlanmış ders kitabı değeridir.",
+      "formula": "t ≈ t☉ · (M/M☉) / (L/L☉) ≈ t☉ · (M/M☉)<sup>1−a</sup>",
+      "formulaNote": "t☉ ≈ 10 milyar yıl (OpenStax 22.1, \"kabaca\"). a = 3.9 ile 4 M☉ için 4<sup>−2.9</sup> ≈ 0.018, yani yaklaşık 180 milyon yıl. a, log L–log M grafiğinin eğimidir; eğimin kütleyle değişmesi, tek bir üs yasasının bütün ana diziyi tarif edemediği anlamına gelir."
     },
     {
-      heading: "Üç ölüm biçimi: beyaz cüce, nötron yıldızı, kara delik",
-      body: "Çekirdekteki hidrojen bitince geride kalan helyum çekirdek büzülüp ısınır, dış katmanlar ise şişip soğur. Yıldız <strong>kırmızı dev</strong> olur ve diyagramda sağ üste çıkar. Güneş kütlesindeki yıldızlar helyumu karbona ve oksijene çevirir, sonra dış katmanlarını bir <strong>gezegenimsi bulutsu</strong> olarak savurur. Geride kalan çekirdek bir <strong>beyaz cücedir</strong>: artık füzyon yapmaz ve elektronların kuantum basıncıyla ayakta durur. Daha ağır yıldızlar sırayla neon, oksijen ve silisyumu da yakıp soğan gibi katmanlı, merkezinde demir olan bir çekirdek kurar. Ama demirden enerji çıkmaz. Demir çekirdek dayanabileceği sınırı aşınca bir saniyeden kısa sürede çöker, dış katmanlar <strong>süpernova</strong> olarak fırlatılır. Geride yaklaşık 10 km yarıçaplı bir nötron yıldızı ya da bir kara delik kalır. OpenStax Tablo 23.1 başlangıç kütlesine göre kabaca şöyle sıralar: 0.08 M☉'in altı kahverengi cüce, 0.25–8 M☉ karbon–oksijen beyaz cüce, 8–10 M☉ oksijen–neon–magnezyum beyaz cüce, 10–40 M☉ nötron yıldızı, daha ağırı kara delik. Kaynak tabloyu \"bir ara rapor\" diye niteler: sınırlar modeller geliştikçe kayabilir, nötron yıldızının üst kütlesi de ancak \"yaklaşık 3 M☉\" diye bilinir.",
-      formula: "M<sub>Ch</sub> ≈ 1.4 M☉ · r<sub>s</sub> = 2GM/c²",
-      formulaNote:
-        "Chandrasekhar sınırı, elektron basıncının taşıyabileceği en büyük kütledir. r<sub>s</sub>, kütlesi M olan dönmeyen, yüksüz bir kara deliğin olay ufku yarıçapıdır: 1 M☉ için 2.953 km. 1.4 M☉'lik, 10 km'lik bir nötron yıldızı kendi r<sub>s</sub>'sinin yalnızca 2.42 katıdır.",
+      "heading": "Üç ölüm biçimi: beyaz cüce, nötron yıldızı, kara delik",
+      "body": "Çekirdekteki hidrojen bitince geride kalan helyum çekirdek büzülüp ısınır, dış katmanlar ise şişip soğur. Yıldız <strong>kırmızı dev</strong> olur ve diyagramda sağ üste çıkar. Güneş kütlesindeki yıldızlar helyumu karbona ve oksijene çevirir, sonra dış katmanlarını bir <strong>gezegenimsi bulutsu</strong> olarak savurur. Geride kalan çekirdek bir <strong>beyaz cücedir</strong>: artık füzyon yapmaz ve elektronların kuantum basıncıyla ayakta durur. Daha ağır yıldızlar sırayla neon, oksijen ve silisyumu da yakıp soğan gibi katmanlı, merkezinde demir olan bir çekirdek kurar. Ama demirden enerji çıkmaz. Demir çekirdek dayanabileceği sınırı aşınca bir saniyeden kısa sürede çöker, dış katmanlar <strong>süpernova</strong> olarak fırlatılır. Geride yaklaşık 10 km yarıçaplı bir nötron yıldızı ya da bir kara delik kalır. OpenStax Tablo 23.1 başlangıç kütlesine göre kabaca şöyle sıralar: 0.08 M☉'in altı kahverengi cüce, 0.25–8 M☉ karbon–oksijen beyaz cüce, 8–10 M☉ oksijen–neon–magnezyum beyaz cüce, 10–40 M☉ nötron yıldızı, daha ağırı kara delik. Kaynak tabloyu \"bir ara rapor\" diye niteler: sınırlar modeller geliştikçe kayabilir, nötron yıldızının üst kütlesi de ancak \"yaklaşık 3 M☉\" diye bilinir.",
+      "formula": "M<sub>Ch</sub> ≈ 1.4 M☉ · r<sub>s</sub> = 2GM/c²",
+      "formulaNote": "Chandrasekhar sınırı, elektron basıncının taşıyabileceği en büyük kütledir. r<sub>s</sub>, kütlesi M olan dönmeyen, yüksüz bir kara deliğin olay ufku yarıçapıdır: 1 M☉ için 2.953 km. 1.4 M☉'lik, 10 km'lik bir nötron yıldızı kendi r<sub>s</sub>'sinin yalnızca 2.42 katıdır."
     },
     {
-      heading: "Yıldız tozu: elementlerin fabrikası",
-      body: "Büyük Patlama evrene neredeyse yalnızca hidrojen, helyum ve biraz lityum bıraktı. Karbon ve oksijenin büyük kısmı, yıldızların çekirdeğinde helyum çekirdeklerinin kaynaşmasıyla yapıldı. Üç helyumdan karbon yapmak çok zor bir tepkimedir. 1953'te Fred Hoyle, karbonun evrende bu kadar bol olabilmesi için karbon-12'nin yaklaşık 7.65 MeV'de uyarılmış bir durumu olması gerektiğini öne sürdü. Bu durum kısa süre sonra laboratuvarda bulundu. Demire kadar olan elementler büyük yıldızların çekirdeğinde ve patlamalarında oluşur. Demirin büyük bir kısmı ise <strong>Tip Ia süpernovalarından</strong> gelir: eşinden madde alarak ya da onunla birleşerek kararsızlaşan bir beyaz cüce, tek bir termonükleer patlamayla tamamen dağılır. Demirden ağır olanların çoğu ise çekirdeklerin nötron yakalamasıyla yapılır. Yavaş yol yaşlı dev yıldızlarda, hızlı yol ise süpernovalarda ve nötron yıldızı çarpışmalarında işler. Nefes aldığın oksijen, DNA'ndaki karbon ve kanındaki demir, Güneş doğmadan önce ölmüş yıldızlardan geldi.",
-      formula: "3 ⁴He → ¹²C + γ, ardından ¹²C + ⁴He → ¹⁶O + γ",
-      formulaNote:
-        "Üçlü alfa tepkimesi yaklaşık 100 milyon kelvinde, kırmızı devin helyum çekirdeğinde başlar. Bir helyum daha eklenince oksijen oluşur.",
-    },
+      "heading": "Yıldız tozu: elementlerin fabrikası",
+      "body": "Büyük Patlama evrene neredeyse yalnızca hidrojen, helyum ve biraz lityum bıraktı. Karbon ve oksijenin büyük kısmı, yıldızların çekirdeğinde helyum çekirdeklerinin kaynaşmasıyla yapıldı. Üç helyumdan karbon yapmak çok zor bir tepkimedir. 1953'te Fred Hoyle, karbonun evrende bu kadar bol olabilmesi için karbon-12'nin yaklaşık 7.65 MeV'de uyarılmış bir durumu olması gerektiğini öne sürdü. Bu durum kısa süre sonra laboratuvarda bulundu. Demire kadar olan elementler büyük yıldızların çekirdeğinde ve patlamalarında oluşur. Demirin büyük bir kısmı ise <strong>Tip Ia süpernovalarından</strong> gelir: eşinden madde alarak ya da onunla birleşerek kararsızlaşan bir beyaz cüce, tek bir termonükleer patlamayla tamamen dağılır. Demirden ağır olanların çoğu ise çekirdeklerin nötron yakalamasıyla yapılır. Yavaş yol yaşlı dev yıldızlarda, hızlı yol ise süpernovalarda ve nötron yıldızı çarpışmalarında işler. Nefes aldığın oksijen, DNA'ndaki karbon ve kanındaki demir, Güneş doğmadan önce ölmüş yıldızlardan geldi.",
+      "formula": "3 ⁴He → ¹²C + γ, ardından ¹²C + ⁴He → ¹⁶O + γ",
+      "formulaNote": "Üçlü alfa tepkimesi yaklaşık 100 milyon kelvinde, kırmızı devin helyum çekirdeğinde başlar. Bir helyum daha eklenince oksijen oluşur."
+    }
   ],
   lab: {
-    intro:
-      "Sayfa dört sekmeli bir <strong>hesap laboratuvarıdır</strong>: zaman adımlı bir benzetim yoktur, her sonuç kapalı bir formülden gelir. \"Ölçülen\" taraf kaynaklardaki değerlerdir (yıldızlar için Wikipedia bilgi kutuları, ana dizi ve ömürler için OpenStax Astronomy 2e tabloları, Güneş ve Dünya için NASA); \"hesap\" tarafı sayfanın formülüdür ve fark her yerde (hesap − kaynak)/kaynak diye yazılır. <strong>01 · Işıtma, sıcaklık, yarıçap</strong> sekmesinde Hesaplanacak nicelik menüsüyle L, T, R'den birini Stefan–Boltzmann'a çözdürürsün. <strong>02 · H-R diyagramı</strong> sekmesinde diyagrama tıklayıp bir nokta koyar, yarıçapını sabit yarıçap çizgilerinden tahmin edersin. <strong>03 · Ana dizide ömür</strong> sekmesi kütle–ışıtma üs yasasını kaynak tablolarıyla karşılaştırır. <strong>04 · Son durak</strong> sekmesi başlangıç kütlesinden son durağı, kalıntının yoğunluğunu ve Schwarzschild yarıçapını verir. Kutulara ondalık nokta ya da virgülle yazabilirsin; her sekmenin Sıfırla düğmesi vardır, R tuşu etkin sekmeyi sıfırlar.",
-    experiments: [
+    "intro": "İlk bölümde Sirius B’yi seç. Işıtması ve sıcaklığından yarıçapını bulup katalog değeriyle karşılaştır. H-R diyagramında aynı sıcaklıkta kalıp yukarı doğru ilerlediğinde hangi yarıçap çizgilerini geçiyorsun? Ardından kütleyi değiştirerek bir yıldızın ana dizide geçirdiği süreyi ve geride bırakabileceği kalıntıyı incele.",
+    "experiments": [
       {
-        title: "Sıcak ama sönük: Sirius B'nin boyu",
-        predict:
-          "Sirius B'nin yüzeyi 25369 K ile Güneş'inkinden 4.4 kat sıcak, ışıtması ise 0.02448 L☉. Yarıçapı Güneş'inkinin kaçta biri olmalı? Dünya'dan büyük mü, küçük mü?",
-        do: "01 · Işıtma, sıcaklık, yarıçap sekmesinde Yıldız (katalogdan) menüsünden Sirius B'yi seç; Hesaplanacak nicelik Yarıçap R kalsın. Sonra menüyü Sıcaklık T'ye çevir. Son olarak 04 · Son durak sekmesine geç: Hazır kalıntı başta zaten Sirius B'dir.",
-        observe:
-          "Hesaplanan yarıçap 0.008099 R☉, katalog 0.008098 R☉, fark +0.02 %; Yarıçap kartı 5635 km yazar. Yüzey akısı Güneş yüzeyinin 373 katı, Wien tepesi 114.2 nm ile morötesindedir. Durum satırı yarıçapın Dünya'nınkinin 0.884 katı olduğunu söyler. Sıcaklık hesaplatılınca 25371 K çıkar (+0.01 %). 04'te ortalama yoğunluk 2.70×10⁹ kg/m³, bir çay kaşığı 13.5 ton; sınır denetimi 1.018 ≤ 1.4 M☉.",
-        explain:
-          "R/R☉ = √(L/L☉)·(T☉/T)² ile √0.02448 ≈ 0.156 ve (5772/25369)² ≈ 0.0518; çarpım 0.0081. Metrekare başına ışıma 373 kat büyükken toplam ışıtmanın kırkta bire inmesi için yüzey alanı Güneş'inkinin yaklaşık 6.6×10⁻⁵'i olmalıdır. Güneş kadar kütle Dünya'dan küçük bir küreye sığmıştır. Farkın bu kadar küçük çıkması bir başarı ölçüsü değildir: etkin sıcaklık zaten bu bağıntıyla tanımlanır, karşılaştırma katalogdaki üç sayının birbiriyle tutarlı olduğunu gösterir.",
+        "title": "Sıcak ama sönük: Sirius B'nin boyu",
+        "predict": "Sirius B’nin yüzeyi 25.369 K. Güneş’in yüzeyinden yaklaşık 4,4 kat sıcak olmasına rağmen toplam gücü Güneş’inkinin yaklaşık %2,45’i. Yarıçapının Güneş’inkine oranını nasıl tahmin edersin?",
+        "do": "01 · Işıtma, sıcaklık, yarıçap sekmesinde Yıldız (katalogdan) menüsünden Sirius B'yi seç; Hesaplanacak nicelik Yarıçap R kalsın. Sonra menüyü Sıcaklık T'ye çevir. Son olarak 04 · Son durak sekmesine geç: Hazır kalıntı başta zaten Sirius B'dir.",
+        "observe": "Hesaplanan yarıçap 0.008099 R☉, katalog 0.008098 R☉, fark +0.02 %; Yarıçap kartı 5635 km yazar. Yüzey akısı Güneş yüzeyinin 373 katı, Wien tepesi 114.2 nm ile morötesindedir. Durum satırı yarıçapın Dünya'nınkinin 0.884 katı olduğunu söyler. Sıcaklık hesaplatılınca 25371 K çıkar (+0.01 %). 04'te ortalama yoğunluk 2.70×10⁹ kg/m³, bir çay kaşığı 13.5 ton; sınır denetimi 1.018 ≤ 1.4 M☉.",
+        "explain": "R/R☉ = √(L/L☉)·(T☉/T)² ile √0.02448 ≈ 0.156 ve (5772/25369)² ≈ 0.0518; çarpım 0.0081. Metrekare başına ışıma 373 kat büyükken toplam ışıtmanın kırkta bire inmesi için yüzey alanı Güneş'inkinin yaklaşık 6.6×10⁻⁵'i olmalıdır. Güneş kadar kütle Dünya'dan küçük bir küreye sığmıştır. Farkın bu kadar küçük çıkması bir başarı ölçüsü değildir: etkin sıcaklık zaten bu bağıntıyla tanımlanır, karşılaştırma katalogdaki üç sayının birbiriyle tutarlı olduğunu gösterir."
       },
       {
-        title: "Cetvelsiz yarıçap: H-R diyagramı ve Betelgeuse",
-        predict:
-          "Yaklaşık 4000 K sıcaklığında ve 1000 L☉ ışıtmasında bir yıldızın yarıçapını yalnızca diyagramdaki çizgilere bakarak kestirebilir misin? Betelgeuse'ün katalogdaki ışıtması ve sıcaklığı, katalogdaki yarıçapını verecek mi?",
-        do: "02 · H-R diyagramı sekmesinde Sıfırla'ya bas: nokta log₁₀(T / K) = 3.6 ve log₁₀(L / L☉) = 3'e döner. Kesikli çizgilere bakıp Yarıçap tahminin kutusuna bir sayı yaz (örneğin 50). Sonra Bir katalog yıldızına git menüsünden Betelgeuse'ü seç. Son olarak 01 sekmesinde Betelgeuse'ü seç ve Hesaplanacak niceliği önce Işıtma L'ye, sonra Sıcaklık T'ye çevir.",
-        observe:
-          "Varsayılan nokta 3980 K ve 1000 L☉: yarıçap 66.51 R☉ (0.309 AU), Çizgilerden okuma kartı \"10 ile 100 R☉ arası\", bölge Dev bölgesi, ana dizi çizgisinden +4.00 dex yukarıda, en yakın katalog yıldızı Aldebaran. 50 tahmini için fark −24.82 %, \"iki kat içinde: iyi okuma\". Betelgeuse'te hesap 688.5 R☉, katalog 764.0 R☉, fark −9.88 %. 01'de ışıtma hesaplatılınca 107200 L☉ (+23.13 %), sıcaklık hesaplatılınca 3587 K (−5.07 %) çıkar.",
-        explain:
-          "Kesikli her çizgi log L = 4 log T + 2 log R + sabit doğrusudur; komşu iki çizgi arasında yarıçap 10 kat değişir. Aynı üç katalog sayısı, hangisini hesaplattığına göre −% 9.88, +% 23.13 ve −% 5.07 fark verir, çünkü R ∝ T⁻² ve L ∝ T⁴'tür. Üç sayıyı uzlaştırmak için sıcaklığın yalnızca % 5 düşük olması yeter. Sayfa Betelgeuse için kaynağın üst değerlerini kullanır; kaynak 640–764 R☉ ve 65000–87100 L☉ aralıkları verir, yani bu farklar ölçüm belirsizliğinin içindedir.",
+        "title": "Cetvelsiz yarıçap: H-R diyagramı ve Betelgeuse",
+        "predict": "Yaklaşık 4.000 K sıcaklıkta ve Güneş’in 1.000 katı ışıtma gücünde bir yıldız hangi iki yarıçap çizgisi arasında kalır? Betelgeuse için aynı yöntemi nasıl sınarsın?",
+        "do": "02 · H-R diyagramı sekmesinde Sıfırla'ya bas: nokta log₁₀(T / K) = 3.6 ve log₁₀(L / L☉) = 3'e döner. Kesikli çizgilere bakıp Yarıçap tahminin kutusuna bir sayı yaz (örneğin 50). Sonra Bir katalog yıldızına git menüsünden Betelgeuse'ü seç. Son olarak 01 sekmesinde Betelgeuse'ü seç ve Hesaplanacak niceliği önce Işıtma L'ye, sonra Sıcaklık T'ye çevir.",
+        "observe": "Varsayılan nokta 3980 K ve 1000 L☉: yarıçap 66.51 R☉ (0.309 AU), Çizgilerden okuma kartı \"10 ile 100 R☉ arası\", bölge Dev bölgesi, ana dizi çizgisinden +4.00 dex yukarıda, en yakın katalog yıldızı Aldebaran. 50 tahmini için fark −24.82 %, \"iki kat içinde: iyi okuma\". Betelgeuse'te hesap 688.5 R☉, katalog 764.0 R☉, fark −9.88 %. 01'de ışıtma hesaplatılınca 107200 L☉ (+23.13 %), sıcaklık hesaplatılınca 3587 K (−5.07 %) çıkar.",
+        "explain": "Kesikli her çizgi log L = 4 log T + 2 log R + sabit doğrusudur; komşu iki çizgi arasında yarıçap 10 kat değişir. Aynı üç katalog sayısı, hangisini hesaplattığına göre −% 9.88, +% 23.13 ve −% 5.07 fark verir, çünkü R ∝ T⁻² ve L ∝ T⁴'tür. Üç sayıyı uzlaştırmak için sıcaklığın yalnızca % 5 düşük olması yeter. Sayfa Betelgeuse için kaynağın üst değerlerini kullanır; kaynak 640–764 R☉ ve 65000–87100 L☉ aralıkları verir, yani bu farklar ölçüm belirsizliğinin içindedir."
       },
       {
-        title: "Ağır yıldız kısa yaşar; ama tek üs yetmez",
-        predict:
-          "L ∼ M<sup>3.9</sup> kuralıyla ömür t☉·M<sup>1−a</sup> olur. Bu kural 3.3 M☉'lik bir A0 ve 40 M☉'lik bir O5 yıldızı için kaynağın kendi ömür tablosuyla ne kadar uyuşur? Üssü değiştirmek bütün satırları birden düzeltir mi?",
-        do: "03 · Ana dizide ömür sekmesinde Sıfırla'ya bas, sonra 3.3 · A0 ve 40 · O5 düğmelerine sırayla bas. Ardından Kütle–ışıtma üssü a kaydırıcısını 3.5'e çekip alttaki tablonun Fark sütununa bak; sonra a = 2.5'i dene. Tablo 18.3'ten uydurulan üs a kartını da oku.",
-        observe:
-          "a = 3.9 iken A0 için üs yasası 314 milyon yıl, Tablo 22.1 500 milyon yıl: −37.29 %. O5 için 226 bin yıla karşı 1.00 milyon yıl: −77.40 %, durum satırı \"kaba\" der. a = 3.5'te F0, A0, B0 ve O5 satırları % 2.5'in içine girer (−1.71, +1.10, −2.34 ve −1.18 %), ama M0 satırı −50.59 %'e düşer. a = 2.5'te O5 ömrü 39.5 milyon yıla çıkar, fark +3850 %. Uydurulan üs kartı: bütün tablo 3.64, M ≤ 1.7 için 3.23, M ≥ 3.3 için 3.80. Kartların altındaki \"Dikkat\" notu iki tablonun birbirini de tutmadığını gösterir: −60.00 % (M0) ile +63.27 % (K0), a ≈ 3.57.",
-        explain:
-          "Yakıt M ile, harcama M<sup>a</sup> ile büyür; üsteki 0.4'lük fark 40 M☉'te ömrü 40<sup>0.4</sup> ≈ 4.4 kat değiştirir. Ardışık tablo satırları arasındaki yerel üs 2.81 ile 4.35 arasında gezinir; hiçbir tek a bütün kütlelere uymaz. Işıtma tablosunun üssü (3.64–3.80) ile ömür tablosundan okunan üs (eğim −2.57, a ≈ 3.57) da farklıdır: Tablo 22.1, sabit ışıtmalı basit yakıt hesabından çıkmaz. Sayfa bunun olası nedenlerini sınırlarında sayar: gerçek yıldız ana dizide parlaklaşır, yakılan pay her kütlede aynı değildir, çok büyük kütleliler rüzgârla kütle kaybeder.",
+        "title": "Aynı üs iki yıldıza da uyuyor mu?",
+        "predict": "Kütlesi Güneş’inkinin 3,3 katı olan A0 ile 40 katı olan O5 yıldızını karşılaştır. Işıtmayı kütlenin 3,9’uncu kuvvetiyle hesaplarsan hangi yıldızın ömür tahmini tablodan daha çok sapar?",
+        "do": "03 · Ana dizide ömür sekmesinde Sıfırla'ya bas, sonra 3.3 · A0 ve 40 · O5 düğmelerine sırayla bas. Ardından Kütle–ışıtma üssü a kaydırıcısını 3.5'e çekip alttaki tablonun Fark sütununa bak; sonra a = 2.5'i dene. Tablo 18.3'ten uydurulan üs a kartını da oku.",
+        "observe": "a = 3.9 iken A0 için üs yasası 314 milyon yıl, Tablo 22.1 500 milyon yıl: −37.29 %. O5 için 226 bin yıla karşı 1.00 milyon yıl: −77.40 %, durum satırı \"kaba\" der. a = 3.5'te F0, A0, B0 ve O5 satırları % 2.5'in içine girer (−1.71, +1.10, −2.34 ve −1.18 %), ama M0 satırı −50.59 %'e düşer. a = 2.5'te O5 ömrü 39.5 milyon yıla çıkar, fark +3850 %. Uydurulan üs kartı: bütün tablo 3.64, M ≤ 1.7 için 3.23, M ≥ 3.3 için 3.80. Kartların altındaki \"Dikkat\" notu iki tablonun birbirini de tutmadığını gösterir: −60.00 % (M0) ile +63.27 % (K0), a ≈ 3.57.",
+        "explain": "Yakıt M ile, harcama M<sup>a</sup> ile büyür; üsteki 0.4'lük fark 40 M☉'te ömrü 40<sup>0.4</sup> ≈ 4.4 kat değiştirir. Ardışık tablo satırları arasındaki yerel üs 2.81 ile 4.35 arasında gezinir; hiçbir tek a bütün kütlelere uymaz. Işıtma tablosunun üssü (3.64–3.80) ile ömür tablosundan okunan üs (eğim −2.57, a ≈ 3.57) da farklıdır: Tablo 22.1, sabit ışıtmalı basit yakıt hesabından çıkmaz. Sayfa bunun olası nedenlerini sınırlarında sayar: gerçek yıldız ana dizide parlaklaşır, yakılan pay her kütlede aynı değildir, çok büyük kütleliler rüzgârla kütle kaybeder.",
+        "id": "deney-agir-yildiz-kisa-yasar-ama-tek-us-yetmez"
       },
       {
-        title: "Sınırda doğmak: son durak ve r<sub>s</sub>",
-        predict:
-          "9 Güneş kütleli bir yıldız beyaz cüce mi olur, süpernova mı? Tipik bir nötron yıldızı kendi Schwarzschild yarıçapının kaç katıdır: binlerce mi, birkaç mı?",
-        do: "04 · Son durak sekmesinde Başlangıç kütlesi kutusuna sırayla 7, 9, 12 ve 60 yaz, her birinde Enter'a bas. Sonra Hazır kalıntı menüsünden Tipik nötron yıldızı'nı seç, ardından Kütle (M☉) kutusuna 3 yaz. Son olarak Herhangi bir kütle için r<sub>s</sub> bölümünde Birim'i Dünya kütlesi yap.",
-        observe:
-          "7 M☉: karbon–oksijen beyaz cüce, ama not \"8 M☉ sınırına yakın, sonuç belirsiz\" der. 9 M☉: oksijen–neon–magnezyum beyaz cüce (8.0 – 10 M☉), bu kez 10 M☉ uyarısıyla. 12 M☉: süpernova, geride nötron yıldızı, yine 10 M☉ uyarısı. 60 M☉: süpernova, geride kara delik. Nötron yıldızında yoğunluk 6.65×10¹⁷ kg/m³ (OpenStax'ın 10¹⁷ mertebesine oran 6.6), sınır denetimi 1.40 < 3 M☉, r<sub>s</sub> 4.135 km ve R / rₛ = 2.42. Kütle 3 olunca 3.00 ≥ 3 M☉ ve R / rₛ = 1.13. Dünya kütlesi için r<sub>s</sub> = 8.870 mm; OpenStax'ın \"yalnızca 1 cm\" değerinden −11.30 %.",
-        explain:
-          "Kaynak Tablo 23.1'i bir ara rapor (progress report) sayar; 23.1 bölümü de beyaz cüce olarak bitebilmenin üst sınırını 8, belki 10 M☉ diye verir. Sayfa sınırları bulanık çizer ve her sınırın 0.1 dex (yaklaşık % 26) yakınında uyarır: 8 ve 10 M☉ uyarıları birlikte yaklaşık 6.4–12.6 M☉ aralığını kaplar; burada doğan bir yıldızın kaderi kesin söylenemez. Sayfada kütle kaybı modeli olmadığından kalıntının kütlesi başlangıç kütlesinden hesaplanmaz. r<sub>s</sub> = 2GM/c² kütleyle doğrusal büyür; 10 km'lik nötron yıldızı bunun yalnızca 2.4 katı olduğundan genel görelilik etkileri büyüktür.",
-      },
-    ],
+        "title": "Sınırda doğmak: son durak ve r<sub>s</sub>",
+        "predict": "Başlangıç kütlesi Güneş’in dokuz katı olan bir yıldız için model hangi kalıntıyı öngörüyor? En yakın kütle sınırı bu sonuca duyduğun güveni nasıl etkiler?",
+        "do": "04 · Son durak sekmesinde Başlangıç kütlesi kutusuna sırayla 7, 9, 12 ve 60 yaz, her birinde Enter'a bas. Sonra Hazır kalıntı menüsünden Tipik nötron yıldızı'nı seç, ardından Kütle (M☉) kutusuna 3 yaz. Son olarak Herhangi bir kütle için r<sub>s</sub> bölümünde Birim'i Dünya kütlesi yap.",
+        "observe": "7 M☉: karbon–oksijen beyaz cüce, ama not \"8 M☉ sınırına yakın, sonuç belirsiz\" der. 9 M☉: oksijen–neon–magnezyum beyaz cüce (8.0 – 10 M☉), bu kez 10 M☉ uyarısıyla. 12 M☉: süpernova, geride nötron yıldızı, yine 10 M☉ uyarısı. 60 M☉: süpernova, geride kara delik. Nötron yıldızında yoğunluk 6.65×10¹⁷ kg/m³ (OpenStax'ın 10¹⁷ mertebesine oran 6.6), sınır denetimi 1.40 < 3 M☉, r<sub>s</sub> 4.135 km ve R / rₛ = 2.42. Kütle 3 olunca 3.00 ≥ 3 M☉ ve R / rₛ = 1.13. Dünya kütlesi için r<sub>s</sub> = 8.870 mm; OpenStax'ın \"yalnızca 1 cm\" değerinden −11.30 %.",
+        "explain": "Kaynak Tablo 23.1'i bir ara rapor (progress report) sayar; 23.1 bölümü de beyaz cüce olarak bitebilmenin üst sınırını 8, belki 10 M☉ diye verir. Sayfa sınırları bulanık çizer ve her sınırın 0.1 dex (yaklaşık % 26) yakınında uyarır: 8 ve 10 M☉ uyarıları birlikte yaklaşık 6.4–12.6 M☉ aralığını kaplar; burada doğan bir yıldızın kaderi kesin söylenemez. Sayfada kütle kaybı modeli olmadığından kalıntının kütlesi başlangıç kütlesinden hesaplanmaz. r<sub>s</sub> = 2GM/c² kütleyle doğrusal büyür; 10 km'lik nötron yıldızı bunun yalnızca 2.4 katı olduğundan genel görelilik etkileri büyüktür."
+      }
+    ]
   },
   wow: [
     {
-      title: "Güneş, kilogram başına senden tembel",
-      body: "Güneş'in gücü 3.8×10²⁶ W, kütlesi 2.0×10³⁰ kg'dır; kilogram başına yalnızca yaklaşık 0.0002 W eder. Dinlenen bir insan yaklaşık 100 W ısı üretir. 70 kg'lık biri için bu kilogram başına 1.4 W, yani Güneş ortalamasının yaklaşık yedi bin katıdır. Güneş yoğun yandığı için değil, akıl almaz büyüklükte olduğu için parlaktır. Çekirdekteki bir protonun başka bir protonla kaynaşması ortalama milyarlarca yıl sürer ve Güneş'in uzun ömrünün sırrı bu yavaşlıktır.",
+      "title": "Bir kilogram Güneş ne kadar güç üretir?",
+      "body": "Güneş'in gücü 3.8×10²⁶ W, kütlesi 2.0×10³⁰ kg'dır; kilogram başına yalnızca yaklaşık 0.0002 W eder. Dinlenen bir insan yaklaşık 100 W ısı üretir. 70 kg'lık biri için bu kilogram başına 1.4 W, yani Güneş ortalamasının yaklaşık yedi bin katıdır. Güneş yoğun yandığı için değil, akıl almaz büyüklükte olduğu için parlaktır. Çekirdekteki bir protonun başka bir protonla kaynaşması ortalama milyarlarca yıl sürer ve Güneş'in uzun ömrünün sırrı bu yavaşlıktır."
     },
     {
-      title: "Işıktan önce gelen haber",
-      body: "23 Şubat 1987'de, yaklaşık 168 000 ışık yılı ötedeki Büyük Macellan Bulutu'nda bir yıldızın çekirdeği çöktü. SN 1987A, 1604'ten beri çıplak gözle görülen ilk süpernovaydı. Japonya'daki Kamiokande-II, ABD'deki IMB ve Sovyetler Birliği'ndeki Baksan dedektörleri, patlamanın ışığı görülmeden saatler önce, on saniye kadar süren bir sağanak hâlinde toplam iki düzine dolayında nötrino yakaladı. Çöken çekirdeğin enerjisinin yaklaşık yüzde 99'unu nötrinolar taşır. Masatoshi Koshiba bu alandaki çalışmalarıyla 2002 Nobel Fizik Ödülü'nü paylaştı.",
+      "title": "Işıktan önce gelen haber",
+      "body": "23 Şubat 1987'de, yaklaşık 168 000 ışık yılı ötedeki Büyük Macellan Bulutu'nda bir yıldızın çekirdeği çöktü. SN 1987A, 1604'ten beri çıplak gözle görülen ilk süpernovaydı. Japonya'daki Kamiokande-II, ABD'deki IMB ve Sovyetler Birliği'ndeki Baksan dedektörleri, patlamanın ışığı görülmeden saatler önce, on saniye kadar süren bir sağanak hâlinde toplam iki düzine dolayında nötrino yakaladı. Çöken çekirdeğin enerjisinin yaklaşık yüzde 99'unu nötrinolar taşır. Masatoshi Koshiba bu alandaki çalışmalarıyla 2002 Nobel Fizik Ödülü'nü paylaştı."
     },
     {
-      title: "Hiçbir kırmızı cüce henüz ölmedi",
-      body: "Proxima Centauri gibi kırmızı cüceler yakıtlarını öyle tutumlu harcar ki ana dizide yüz milyarlarca, en küçükleri trilyonlarca yıl kalır. OpenStax Tablo 22.1, yalnızca 0.4 Güneş kütleli bir M0 yıldızına bile 200 milyar yıl verir. Evren ise yaklaşık 13.8 milyar yaşında. Yani bugüne kadar doğmuş hiçbir kırmızı cüce ana diziden ayrılmadı. Samanyolu'ndaki yıldızların çoğu kırmızı cüce olduğu hâlde ölmüş bir kırmızı cüceyi kimse görmedi, çünkü henüz yok.",
-    },
+      "title": "Hiçbir kırmızı cüce henüz ölmedi",
+      "body": "Proxima Centauri gibi kırmızı cüceler yakıtlarını öyle tutumlu harcar ki ana dizide yüz milyarlarca, en küçükleri trilyonlarca yıl kalır. OpenStax Tablo 22.1, yalnızca 0.4 Güneş kütleli bir M0 yıldızına bile 200 milyar yıl verir. Evren ise yaklaşık 13.8 milyar yaşında. Yani bugüne kadar doğmuş hiçbir kırmızı cüce ana diziden ayrılmadı. Samanyolu'ndaki yıldızların çoğu kırmızı cüce olduğu hâlde ölmüş bir kırmızı cüceyi kimse görmedi, çünkü henüz yok."
+    }
+  ],
+  reasoning: [
+    {
+      "title": "Bir teleskopta eşit parlaklık",
+      "example": "İki yıldızın tüm dalga boylarındaki ışığını topladığında teleskobuna ikisinden de aynı güç geliyor. Yıldızların etkin sıcaklıkları aynı. Biri diğerinin iki katı uzakta. Aradaki tozun ışığı soğurmadığını varsay.",
+      "prompt": "Uzaktaki yıldızın yüzey alanı ve yarıçapı yakındakinin kaç katı olmalı?",
+      "model": "Uzaklık iki katına çıktığında aynı güç dört kat geniş bir alana dağılır. Teleskoba eşit güç ulaşması için uzaktaki yıldızın dört kat fazla enerji yayması gerekir. Sıcaklıkları eşit olduğu için yüzey alanı dört kat, yarıçapı iki kat olmalı."
+    }
   ],
   worked: {
-    title: "Güneş'in yakıt bütçesi: 10 milyar yıl nereden çıkıyor?",
-    prompt:
-      "Güneş'in ışıtması L☉ = 3.828×10²⁶ W, kütlesi M☉ = 1.9884×10³⁰ kg (NASA). Füzyonda yakılan hidrojen kütlesinin % 0.7'si enerjiye döner (OpenStax 22.1). Güneş ana dizide kütlesinin f = 0.10'unu yakarsa ve ışıtması bu süre boyunca sabit kalırsa, saniyede ne kadar hidrojen helyuma dönüşür ve ana dizi ömrü ne olur? Aynı hesap 3.3 M☉'lik bir A0 yıldızı için ne der?",
-    steps: [
+    "title": "Güneş bir saniyede ne kadar hidrojen kullanır?",
+    "prompt": "Güneş saniyede 3,828 × 10²⁶ J enerji yayıyor. Füzyona katılan hidrojenin kütlesinin yaklaşık %0,7’si enerjiye dönüşüyor. Nötrinoların taşıdığı payı ihmal edersek saniyede ne kadar hidrojen gerekir? Güneş’in 1,9884 × 10³⁰ kg kütlesinin %10’u bu hızla kullanılsa ne kadar dayanır? Kütlesi Güneş’in 3,3 katı olan bir yıldız için sonuç nasıl değişir?",
+    "steps": [
       "Bir kilogram hidrojenin füzyonda verdiği enerji: 0.007 c² = 0.007 × (2.998×10⁸ m/s)² = 6.29×10¹⁴ J/kg. 1 J = 1 kg·m²/s² olduğundan birim gerçekten J/kg'dır.",
-      "Yakma hızı, saniyedeki enerji ihtiyacının kilogram başına enerjiye oranıdır: 3.828×10²⁶ W ÷ 6.29×10¹⁴ J/kg = 6.08×10¹¹ kg/s, yani saniyede 608 milyon ton hidrojen. Bunun % 0.7'si, 4.26×10⁹ kg/s, ışık olarak uzaya gider.",
+      "Saniyede gereken enerjiyi bir kilogramdan elde ettiğin enerjiye böl. 3,828 × 10²⁶ ÷ (6,29 × 10¹⁴) ≈ 6,08 × 10¹¹ kg/s bulursun. Bu, saniyede yaklaşık 608 milyon ton hidrojen demek. Açığa çıkan enerjinin kütle karşılığı ise saniyede yaklaşık 4,26 milyon ton.",
       "Yakıt f·M☉ = 0.10 × 1.9884×10³⁰ kg = 1.99×10²⁹ kg'dır. Ömür = yakıt ÷ yakma hızı = 1.99×10²⁹ kg ÷ 6.08×10¹¹ kg/s = 3.27×10¹⁷ s. Bir Jülyen yılı 3.156×10⁷ s olduğundan t ≈ 1.04×10¹⁰ yıl.",
       "Sayfayla karşılaştır: 03 · Ana dizide ömür sekmesinin varsayılan durumunda Ömür · enerji bütçesi kartı 10.4 milyar yıl, Saniyede helyuma dönen hidrojen kartı 6.08×10¹¹ kg/s yazar; kaynağın \"kabaca 10 milyar yıl\"ından fark +3.55 %. Yakılan hidrojen payı f'yi 0.30 yaparsan ömür 31.1 milyar yıla çıkar: sonuç doğrudan f varsayımıyla orantılıdır.",
-      "Başka bir kütleye ölçekle: t ∝ fM/L. 3.3 M☉ ve Tablo 18.3'teki L = 55 L☉ ile t ≈ 10.36 milyar yıl × 3.3/55 ≈ 621 milyon yıl. Tablo 22.1 aynı tür için 500 milyon yıl der; sayfa ise a = 3.9 üs yasasının verdiği 105.2 L☉ ile 325 milyon yıl bulur. Ömür, L'nin nereden alındığına göre neredeyse iki kat değişir.",
+      "Başka bir kütleye ölçekle: t ∝ fM/L. 3.3 M☉ ve Tablo 18.3'teki L = 55 L☉ ile t ≈ 10.36 milyar yıl × 3.3/55 ≈ 621 milyon yıl. Tablo 22.1 aynı tür için 500 milyon yıl der; sayfa ise a = 3.9 üs yasasının verdiği 105.2 L☉ ile 325 milyon yıl bulur. Ömür, L'nin nereden alındığına göre neredeyse iki kat değişir."
     ],
-    result:
-      "Modelde saniyede yaklaşık 6,08 × 10¹¹ kg hidrojen dönüşüme katılır. Bunun yaklaşık 4,26 × 10⁹ kg’lık kütle karşılığı enerji olarak açığa çıkar. İki sayı arasındaki büyük fark, yakıtın kütlesinin çoğunun ürünlerde kalmasından kaynaklanır. Yakıtın kullanılabilir payını %10 ve ışıtmayı sabit alan hesap yaklaşık 10,4 milyar yıl verir.",
+    "result": "Örnekte saniyede yaklaşık 608 milyon ton hidrojen tepkimeye giriyor. Bu kütlenin büyük bölümü helyumda kalıyor. Güneş’in ana dizide geçirdiği süreyi yaklaşık 10,4 milyar yıl bulduk. Daha büyük yıldızın yakıtı 3,3 katına çıksa da gücünü 55 kat aldığımızda yakıtını yaklaşık 620 milyon yılda tüketir."
   },
   misconceptions: [
     {

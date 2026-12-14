@@ -264,6 +264,8 @@ if (process.argv.includes("--browser")) {
       for (let i = 0; i < 22; i++) await page.locator("#blgS").click(); await has("blCount", "24 / 24"); ok(await page.locator("#blgX").isDisabled(), "en çok 24 kapı"); ok((await read("blDev")).includes("10⁻") || (await read("blDev")) === "0", "24 kapıda sapma yuvarlama düzeyinde");
       await click("blClear"); await range("blTh0", 180); await has("blVecM", "−1,0000)"); await range("blTh0", 90); await range("blPh0", 359); await has("blPh0Out", "359°");
       await click("blPlus"); await has("blPth", "1,0000"); await has("blMeasStatus", "öz durumunda"); await click("blPlusI"); await has("blPth", "1,0000"); await click("blHZH"); await has("blVecM", "(0,0000; 0,0000; −1,0000)");
+      await has("blPth", "0,0000");
+      await click("blHH"); await has("blPth", "1,0000"); await has("blVecM", "(0,0000; 0,0000; 1,0000)");
       await click("blHT"); await has("blPth", "0,5000"); await has("blStatus", "φ yalnız X ve Y");
       await page.locator("#blSphere").focus(); await page.keyboard.press("ArrowRight"); await has("blAzOut", "−30°"); await page.keyboard.press("ArrowUp"); await has("blElOut", "25°");
       await click("blReset"); await has("blAzOut", "−35°"); await has("blSeq", "henüz kapı yok"); await has("blN0", "1000 / 1000"); await noOverflow("kübit");

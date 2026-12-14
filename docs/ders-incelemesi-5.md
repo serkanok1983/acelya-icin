@@ -51,9 +51,9 @@ Son sütundaki yüzde, animasyondan seçilen anı gösterir. Her iki koşulda da
 - 500 dersin her iki koşulundan 121’er kare aldık. 121.000 karede ölçülen yazılarda taşma veya çakışma saptamadık. İki koşul aynı noktada bitebildiği için ara adımları da inceledik.
 - Dört ölçüm atölyesinde 31 ayarın sonuçlarını denetledik. Çizimin doğru sayıyı göstermesiyle okurun bu değerin nasıl elde edildiğini anlatabilmesi ayrı ölçütlerdir. Henüz okur gözlemi yok.
 
-## Altıncı tur önerisi
+## Altıncı tur için seçilen dersler
 
-Beş turda 296 farklı ders yenilendi. Kalan 204 dersin 67’sinde [ilk incelemedeki](ders-incelemesi.md) dil puanı 2, 137’sinde üç puan da 3. Dil puanı 2 olanların katalogdaki ilk 21’iyle başlayalım. Terimi, okurun seçtiği bir koşulun görünür sonucundan yola çıkarak açıklayalım. Bu sırada her dersin örneğini ve animasyonunu aşağıdaki soruyla birlikte gözden geçirelim.
+Beş turda 296 farklı ders yenilendi. Kalan 204 dersin 67’sinde [ilk incelemedeki](ders-incelemesi.md) dil puanı 2, 137’sinde üç puan da 3’tü. Dil puanı 2 olanların katalogdaki ilk 21’ini [altıncı turda](ders-incelemesi-6.md) aşağıdaki sorularla inceledik.
 
 | Ders | Başlangıç sorusu |
 | --- | --- |

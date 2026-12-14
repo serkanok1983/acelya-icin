@@ -1,144 +1,135 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["okyanus-ve-gelgitler"] = {
-  "predict": "Merkezdeki ivmeyi çıkardığında iki kıyıda kalan oklar hangi yönlere bakar?",
-  "transfer": {
-    "prompt": "Bir kıyı kasabasında iki gelgit bileşeni aynı anda en yüksek düzeyine ulaşıyor. Genlikleri 70 ve 30 cm. Bir süre sonra biri tepedeyken öteki çukurda olursa su düzeyi nasıl değişir?",
-    "answer": "Bileşenler aynı yöndeyken ortalama düzeyin 100 cm üstüne çıkılır. Büyük bileşen tepedeyken küçük bileşen çukura gelirse katkılar ters işaretli olur ve su düzeyi ortalamanın 40 cm üstünde kalır."
+  predict: "Dünya’nın merkezindeki ivmeyi üç satırdan da çıkardığında hangi ok sıfıra iner? Uzak ve yakın kıyıdaki okların yönleri ve boyları nasıl olur?",
+  transfer: {
+    "prompt": "Bir modelde Ay’a uzaklığı iki katına çıkarıp kütleyi sabit tuttun. Merkezdeki çekim ivmesiyle yakın kıyının merkeze göre fark ivmesi hangi oranlarda küçülür?",
+    "answer": "Çekim ivmesi uzaklığın karesiyle ters orantılıdır. Merkezdeki değer dörtte bire iner. Dünya’nın yarıçapı uzaklığa göre çok küçükse gelgit ivmesi 2GMR/d³ ile yaklaşık hesaplanır. İki kat uzaklıkta eski farkın yaklaşık sekizde biri kalır."
   },
   slug: "okyanus-ve-gelgitler",
   title: "Okyanus ve Gelgitler: Çekim Farkından Tsunamiye",
   field: "Yer ve Çevre Bilimleri",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline:
-    "Güneş Dünya'yı Ay'dan 179 kat güçlü çeker, ama gelgiti Ay yönetir. Gelgit çekimin değil çekim farkının işidir; aynı okyanusta tuz ve sıcaklık suyu katmanlara ayırır, derinlik dalganın hızını belirler.",
-  hook:
-    "Kıyıda deniz günde iki kez yükselir. Ay gökyüzünde günde bir kez geçtiğine göre ikinci kabarma nereden gelir, hem de Ay'ın tam karşı tarafında, suyu Ay'dan uzağa doğru kabartarak? Üstelik Güneş Dünya'yı Ay'dan neredeyse iki yüz kat güçlü çektiği hâlde gelgitteki payı Ay'ınkinin yarısından azdır.",
-  bigIdea:
-    "Gelgiti yaratan, bir cismin çekimi değil o çekimin Dünya boyunca <strong>değişimidir</strong>: fark uzaklığın küpüyle azalır, iki yana açılan bir alan doğurur ve gerçek okyanus bu zayıf zorlamaya kendi havzalarının, katmanlarının ve dalga hızlarının diliyle yanıt verir.",
+  tagline: "Ay, Dünya’nın iki kıyısını da kendine çeker. Merkezin hareketini hesaba katınca oklardan biri neden tersine döner? Ay’ı uzaklaştırıp farkı ölç.",
+  moments: {
+    "Ay daha yakın": {
+      "at": 820,
+      "question": "Uzak kıyının oku artık sola bakıyor. İlk karedeki +35,88 ile merkezdeki +37,15 değerleri bu yönü nasıl açıklıyor?",
+      "description": "Ay 363.300 km uzakta. Merkezin ivmesi çıkarıldığında ortada sıfır, uzak kıyıda −1,27 ve yakın kıyıda +1,34 µm/s² okunuyor. Fark okları büyütülüyor."
+    },
+    "Ay daha uzak": {
+      "at": 820,
+      "question": "Uzak kıyının ivmesi başlangıçta sağa doğruydu. Şimdi gördüğün eksi işareti hangi iki değerin karşılaştırmasından geliyor?",
+      "description": "Ay 405.500 km uzakta. Merkez satırında sıfır, uzak kıyıda −0,92 ve yakın kıyıda +0,96 µm/s² okunuyor. Fark okları büyütülüyor."
+    }
+  },
+  hook: "Ay sağında. Yakın kıyıdaki suyu da uzaktaki suyu da sağa doğru çekiyor. Öyleyse Dünya’nın merkezinden bakan biri, uzak kıyıdaki suyun sola doğru ivmelendiğini nasıl görebilir?",
+  bigIdea: "Dünya’nın merkezi de Ay’a doğru ivmelenir. Suya merkezden baktığında gördüğün <strong>gelgit ivmesi</strong>, o noktadaki çekim ivmesiyle merkezin ivmesi arasındaki farktır. Uzak tarafta su merkezin gerisinde kalır. Yakın tarafta ise merkezden daha hızlı ivmelenir.",
   story: [
-    "Newton 1687'de yayımlanan <em>Principia</em>'da gelgit kuvvetinin doğru açıklamasını verdi: Ay, Dünya'nın kendisine yakın yüzünü merkezinden biraz daha güçlü, uzak yüzünü biraz daha zayıf çeker. Bu farktan, karasız ve her an dengede bekleyen bir okyanus düşünerek bulunan yüzeye bugün <strong>denge gelgiti</strong> denir. Fikir doğruydu ama kıyıdaki ölçümleri açıklamıyordu: denge gelgiti yarım metre kadar bir açıklık verirken bazı limanlarda deniz on metreden fazla iner çıkar.",
+    "Ay’ın çekimi her yerde aynı olsaydı ne görürdün? Dünya’nın merkeziyle iki kıyı da aynı yönde, aynı ivmeyle hareket ederdi. Üç okun ucunu üst üste getirsen aralarında boşluk kalmazdı. Newton’un 1687’de yayımladığı <em>Principia</em>’da ele aldığı sorunun anahtarı, gerçekte bu küçük boşluğun bulunmasıydı. Deniz düzeyindeki değişimi anlamak için önce bu farkı ölçelim.",
     "Pierre-Simon Laplace 1775'te dinamik kuramı başlattı ve 1776'da okyanus akışı için tek bir doğrusal kısmi diferansiyel denklem takımı kurdu. Soru artık ‘su nerede durur?’ değil, ‘dönen bir gezegendeki okyanus bu periyodik itmeye nasıl tepki verir?’ sorusuydu. Bu denklemlerin dönen bir küre üzerindeki çözümlerinde gelgit, havzaların içinde bir nokta çevresinde döner: bugün bunlara <strong>amfidromik sistemler</strong> denir. Gözlem tarafında William Whewell, kıyı kayıtlarından eş gelgit çizgileri çizerek 1836'da neredeyse küresel bir harita yayımladı ve suyun hiç yükselip alçalmadığı bir nokta olabileceğini ileri sürdü; böyle bir noktanın varlığı 1840'ta Kaptan William Hewett'in Kuzey Denizi'ndeki dikkatli iskandil ölçümleriyle doğrulandı.",
     "Kuramın havza ayrıntılarını tam çözemediği yerde Lord Kelvin (William Thomson) 1867'den başlayarak başka bir yol açtı: gelgit kaydını, dönemleri gökbilimden bilinen kosinüslerin toplamı olarak yazıp her birinin genliğini ve evresini kayıttan çıkarmak. Bu <strong>harmonik analizin</strong> ters işlemi, yani tahmin, 1872–73'te Edward Roberts'ın katkısıyla tasarlanıp Légé'nin atölyesinde yapılan ilk mekanik gelgit tahmin makinesine verildi: bileşenleri mekanik olarak toplayıp gelgit eğrisini çizen bir analog hesap makinesi. Tahminler 1960'lara, bazı ülkelerde 1970'lere kadar böyle makinelerle yapıldı; 1944 Normandiya çıkarmasının gelgit tahminlerinde de Thomson'un makinesinden türeyen pirinç makineler kullanıldı. Arthur Doodson 1921'de gelgit potansiyelinin ilk modern harmonik açılımını yayımladı ve 388 ayrı gelgit frekansı ayırdı.",
-    "Dalgaların matematiği de aynı yüzyılda olgunlaştı. George Green 1838'de, derinliği ve genişliği yavaşça değişen sığ bir kanalda ilerleyen dalganın yüksekliğinin derinliğin dördüncü kökü ile ters orantılı büyüdüğünü gösterdi; bugün buna <strong>Green yasası</strong> denir. George Biddell Airy 1841'de sonlu derinlikteki küçük genlikli dalgaların doğru türetilişini yayımladı: ω² = gk tanh(kh). Bu tek bağıntı hem açık denizdeki rüzgâr dalgasını hem okyanusu bir jet hızında geçen tsunamiyi anlatır; sayfanın dördüncü sekmesi bu iki ucu yan yana koyar.",
+    "Dalgaların matematiği de aynı yüzyılda olgunlaştı. George Green 1838'de, derinliği ve genişliği yavaşça değişen sığ bir kanalda ilerleyen dalganın yüksekliğinin derinliğin dördüncü kökü ile ters orantılı büyüdüğünü gösterdi; bugün buna <strong>Green yasası</strong> denir. George Biddell Airy 1841'de sonlu derinlikteki küçük genlikli dalgaların doğru türetilişini yayımladı: ω² = gk tanh(kh). Bu tek bağıntı hem açık denizdeki rüzgâr dalgasını hem okyanusu bir jet hızında geçen tsunamiyi anlatır; sayfanın dördüncü sekmesi bu iki ucu yan yana koyar."
   ],
   core: [
     {
-      heading: "Gelgit ivmesi: çekimin farkı",
-      body:
-        "Dünya'nın merkezi Ay'a doğru GM/d² ≈ 3.32 × 10⁻⁵ m/s² ile serbest düşer. Yakın yüzdeki su biraz daha büyük, uzak yüzdeki biraz daha küçük ivme görür; merkezin ivmesi çıkarılınca geriye kalan küçük farka <strong>gelgit ivmesi</strong> denir. Yakın yüzde tam fark GM/(d − R)² − GM/d²'dir; R/d küçükken (1 − x)⁻² ≈ 1 + 2x açılımı bunu 2GMR/d³'e indirir. Bir sonraki terim bağıl hatayı verir: yakın yüzde +3R/(2d), uzak yüzde −3R/(2d). Ay için R/d = 0.0166, yani yaklaşım iki yüzde de yaklaşık % 2.5 yanılır, ters işaretle.",
-      formula: "a ≈ 2GMR/d³,  hata ≈ ±3R/(2d)",
-      formulaNote: "Küp, gelgitin uzaklığa aşırı duyarlı olmasının nedenidir; hata ise 1/d ile azalır ve cisim yaklaştıkça iki şişkinlik eşitliğini yitirir.",
+      "heading": "Sola bakan ok nasıl ortaya çıkıyor?",
+      "body": "Sağa artı işareti ver. Ay 363.300 km uzaktayken Dünya’nın merkezinde yaklaşık +37,15 µm/s², uzak kıyıda +35,88 µm/s² ölçersin. Merkezdeki gözlemci için fark 35,88 − 37,15 = −1,27 µm/s². Eksi işareti Ay’ın suyu ittiği anlamına gelmez. Merkez sağa doğru daha çok ivmeleniyor. Yakın kıyıda ise 38,49 − 37,15 ≈ +1,34 µm/s² bulursun. Çizimde sayıları metre yerine mikrometreyle gösterdik. Bir metrede bir milyon mikrometre var.",
+      "formula": "Yakın kıyıda fark = GM/(d − R)² − GM/d² ≈ 2GMR/d³",
+      "formulaNote": "M Ay’ın kütlesi, R Dünya’nın yarıçapı, d iki merkezin uzaklığıdır. Uzak kıyıda d − R yerine d + R yaz. R/d küçükken ilk terim iki tarafta hemen hemen eşit büyüklükte ve ters işaretlidir. Çizimde iki fark da tam bağıntıyla hesaplandı."
     },
     {
-      heading: "İki şişkinlik ve Güneş'in payı",
-      body:
-        "Gelgit ivmesi Ay doğrultusunda iki yana dışarı, ona dik çemberde içeri doğrudur: yan noktadaki ivme yakın yüzdekinin yaklaşık yarısıdır ve merkeze bakar. Bu alan bir potansiyelden türer, Φ ≈ −(GMR²/d³)·P₂(cos θ), P₂ = (3cos²θ − 1)/2. Denge yüzeyi η = −Φ/g olduğundan en yüksek ile en alçak nokta arasındaki fark (3/2)(M/M<sub>D</sub>)(R/d)³R'dir: Ay için 0.535 m. Aynı formülde Güneş'in kütlesi 27 milyon kat büyük, uzaklığı 389 kat fazladır; küpü alınca Güneş'in gelgiti Ay'ınkinin 0.46 katına iner.",
-      formula: "Δη = (3/2)(M/M<sub>D</sub>)(R/d)³·R",
-      formulaNote: "M<sub>D</sub> Dünya'nın kütlesi. Ay ile Güneş aynı doğrultudayken (yeni ay ve dolunay) etkiler toplanır, dik açıdayken birbirinden çıkar.",
+      "heading": "İki şişkinlik ve Güneş'in payı",
+      "body": "Gelgit ivmesi Ay doğrultusunda iki yana dışarı, ona dik çemberde içeri doğrudur: yan noktadaki ivme yakın yüzdekinin yaklaşık yarısıdır ve merkeze bakar. Bu alan bir potansiyelden türer, Φ ≈ −(GMR²/d³)·P₂(cos θ), P₂ = (3cos²θ − 1)/2. Denge yüzeyi η = −Φ/g olduğundan en yüksek ile en alçak nokta arasındaki fark (3/2)(M/M<sub>D</sub>)(R/d)³R'dir: Ay için 0.535 m. Aynı formülde Güneş'in kütlesi 27 milyon kat büyük, uzaklığı 389 kat fazladır; küpü alınca Güneş'in gelgiti Ay'ınkinin 0.46 katına iner.",
+      "formula": "Δη = (3/2)(M/M<sub>D</sub>)(R/d)³·R",
+      "formulaNote": "M<sub>D</sub> Dünya'nın kütlesi. Ay ile Güneş aynı doğrultudayken (yeni ay ve dolunay) etkiler toplanır, dik açıdayken birbirinden çıkar."
     },
     {
-      heading: "Gerçek gelgit: havza, bileşenler ve harmonik analiz",
-      body:
-        "Okyanus denge gelgitini izleyemez: uzun dalgalar okyanusu geçerken Dünya'nın dönüşüyle aynı mertebede zaman harcar, kıtalar yolu keser, Coriolis etkisi dalgayı havza içinde döndürür. Sonuç, gelgitin bir <strong>amfidromik nokta</strong> çevresinde döndüğü, açıklığın merkezde sıfır, kıyıda büyük olduğu sistemlerdir; rezonansa yakın körfezlerde açıklık on metreyi aşar. Ama kayıt hep aynı frekansları taşır: M₂ (12.42 sa), S₂ (12.00 sa), K₁ (23.93 sa), O₁ (25.82 sa). M₂ ile S₂'nin toplamı bir vurudur ve 14.77 günlük büyük–küçük gelgit döngüsünü verir; bu süre tam olarak yarım sinodik aydır (29.53/2 gün), çünkü iki frekansın farkı Ay'ın Güneş'e göre dolanımının iki katıdır. Frekanslar bilindiği için kayıttan yalnız genlik ve evre çıkarılır: her bileşene bir cos ve bir sin sütunu, normal denklemler (XᵀX)b = Xᵀη ve A = √(a² + b²). İki frekansı ayırmak için kayıt en az 1/|f₁ − f₂| uzunlukta olmalıdır (Rayleigh ölçütü): M₂–S₂ için 14.77, K₁–O₁ için 13.66 gün. Daha kısa kayıtta sütunlar birbirine benzer, sistem kötü koşullanır; yeterli kayıtta genlik hatası σ√(2/N) olur.",
-      formula: "T<sub>büyük–küçük</sub> = 1/(1/T<sub>S₂</sub> − 1/T<sub>M₂</sub>) ≈ 14.77 gün,  δA ≈ σ√(2/N)",
-      formulaNote: "σ ölçüm gürültüsü, N örnek sayısı: saatlik 30 günlük kayıtta N = 721, σ = 5 cm için δA ≈ 0.26 cm. K₁ ve O₁ art arda iki yüksek suyu eşitsiz yapar; 02 sekmesinde Biloxi, MS'de günlükler baskındır ve günde 1.037 yüksek su sayılır.",
+      "heading": "Gerçek gelgit: havza, bileşenler ve harmonik analiz",
+      "body": "Okyanus denge gelgitini izleyemez: uzun dalgalar okyanusu geçerken Dünya'nın dönüşüyle aynı mertebede zaman harcar, kıtalar yolu keser, Coriolis etkisi dalgayı havza içinde döndürür. Sonuç, gelgitin bir <strong>amfidromik nokta</strong> çevresinde döndüğü, açıklığın merkezde sıfır, kıyıda büyük olduğu sistemlerdir; rezonansa yakın körfezlerde açıklık on metreyi aşar. Ama kayıt hep aynı frekansları taşır: M₂ (12.42 sa), S₂ (12.00 sa), K₁ (23.93 sa), O₁ (25.82 sa). M₂ ile S₂'nin toplamı bir vurudur ve 14.77 günlük büyük–küçük gelgit döngüsünü verir; bu süre tam olarak yarım sinodik aydır (29.53/2 gün), çünkü iki frekansın farkı Ay'ın Güneş'e göre dolanımının iki katıdır. Frekanslar bilindiği için kayıttan yalnız genlik ve evre çıkarılır: her bileşene bir cos ve bir sin sütunu, normal denklemler (XᵀX)b = Xᵀη ve A = √(a² + b²). İki frekansı ayırmak için kayıt en az 1/|f₁ − f₂| uzunlukta olmalıdır (Rayleigh ölçütü): M₂–S₂ için 14.77, K₁–O₁ için 13.66 gün. Daha kısa kayıtta sütunlar birbirine benzer, sistem kötü koşullanır; yeterli kayıtta genlik hatası σ√(2/N) olur.",
+      "formula": "T<sub>büyük–küçük</sub> = 1/(1/T<sub>S₂</sub> − 1/T<sub>M₂</sub>) ≈ 14.77 gün,  δA ≈ σ√(2/N)",
+      "formulaNote": "σ ölçüm gürültüsü, N örnek sayısı: saatlik 30 günlük kayıtta N = 721, σ = 5 cm için δA ≈ 0.26 cm. K₁ ve O₁ art arda iki yüksek suyu eşitsiz yapar; 02 sekmesinde Biloxi, MS'de günlükler baskındır ve günde 1.037 yüksek su sayılır."
     },
     {
-      heading: "Deniz suyu: eğri bir durum denklemi ve tabakalaşma",
-      body:
-        "Deniz suyunun yoğunluğu sıcaklıkla azalır, tuzlulukla artar; ama ilişki doğrusal değildir: soğuk suda sıcaklığın etkisi zayıflar, saf su 3.98 °C'de en yoğundur. Bu bükümün sonucu <strong>kabelleşmedir</strong>: yoğunlukları eşit iki su kütlesi karışınca karışım, her ikisinden de yoğun olabilir ve batar. Fazla, ikinci türevlerle −½f(1 − f)ΔᵀHΔ biçiminde yazılır; H durum denkleminin Hessian'ıdır. Soğuk suda ρ(T)'nin bükümü baskın olduğu için fazla çoğunlukla pozitiftir; yoğunlukları eşit iki su için okyanusun sıcaklık ve tuzluluk aralığında hep pozitiftir. Ama tuzluluk farkı büyük, sıcaklık farkı küçük olan bazı karışımlar ağırlıklı ortalamadan biraz hafif çıkar. Düşeyde yoğunluk aşağı doğru artıyorsa sütun kararlıdır; yukarı itilen bir su parçası N frekansıyla salınır.",
-      formula: "N² = (g/ρ)·dρ/dz  (z aşağı doğru)",
-      formulaNote: "N² > 0 kararlı, N² < 0 kararsız sütun. Termoklinde N² ≈ 6 × 10⁻⁴ s⁻², salınım dönemi 2π/N ≈ 4 dakika.",
+      "heading": "Deniz suyu: eğri bir durum denklemi ve tabakalaşma",
+      "body": "Deniz suyunun yoğunluğu sıcaklıkla azalır, tuzlulukla artar; ama ilişki doğrusal değildir: soğuk suda sıcaklığın etkisi zayıflar, saf su 3.98 °C'de en yoğundur. Bu bükümün sonucu <strong>kabelleşmedir</strong>: yoğunlukları eşit iki su kütlesi karışınca karışım, her ikisinden de yoğun olabilir ve batar. Fazla, ikinci türevlerle −½f(1 − f)ΔᵀHΔ biçiminde yazılır; H durum denkleminin Hessian'ıdır. Soğuk suda ρ(T)'nin bükümü baskın olduğu için fazla çoğunlukla pozitiftir; yoğunlukları eşit iki su için okyanusun sıcaklık ve tuzluluk aralığında hep pozitiftir. Ama tuzluluk farkı büyük, sıcaklık farkı küçük olan bazı karışımlar ağırlıklı ortalamadan biraz hafif çıkar. Düşeyde yoğunluk aşağı doğru artıyorsa sütun kararlıdır; yukarı itilen bir su parçası N frekansıyla salınır.",
+      "formula": "N² = (g/ρ)·dρ/dz  (z aşağı doğru)",
+      "formulaNote": "N² > 0 kararlı, N² < 0 kararsız sütun. Termoklinde N² ≈ 6 × 10⁻⁴ s⁻², salınım dönemi 2π/N ≈ 4 dakika."
     },
     {
-      heading: "Dispersiyon: derin su, sığ su ve tsunami",
-      body:
-        "Doğrusal dalga kuramı açısal frekansı dalga sayısına bağlar. Derin suda (kh ≫ 1) tanh ≈ 1, c = √(g/k): uzun dalga hızlı gider ve grup hızı fazın yarısıdır, c<sub>g</sub> = c/2, yani tepeler paketin arkasında doğup önünde kaybolur. Sığ suda (kh ≪ 1) tanh(kh) ≈ kh, c = c<sub>g</sub> = √(gh): hız yalnız derinliğe bağlıdır. 200 km dalga boylu bir tsunami 4 km derinlikte kh = 0.126 ile sığ su dalgasıdır ve saatte 700 kilometreden hızlı ilerler. Kıyıya yaklaşırken dönem sabit kalır, enerji akısı (½ρgA²)·c<sub>g</sub> korunur; sığ suda c<sub>g</sub> ∝ √h olduğundan A ∝ h<sup>−1/4</sup> (Green yasası). Derin suda başlayan rüzgâr dalgasında bu üs yanlıştır, çünkü açık denizde c<sub>g</sub> derinliğe bağlı değildir.",
-      formula: "ω² = gk·tanh(kh),  c<sub>g</sub> = (c/2)[1 + 2kh/sinh(2kh)]",
-      formulaNote: "c = ω/k faz hızı, c<sub>g</sub> = dω/dk grup hızı. Sınırlar: kh > π derin, kh < π/10 sığ.",
-    },
+      "heading": "Dispersiyon: derin su, sığ su ve tsunami",
+      "body": "Doğrusal dalga kuramı açısal frekansı dalga sayısına bağlar. Derin suda (kh ≫ 1) tanh ≈ 1, c = √(g/k): uzun dalga hızlı gider ve grup hızı fazın yarısıdır, c<sub>g</sub> = c/2, yani tepeler paketin arkasında doğup önünde kaybolur. Sığ suda (kh ≪ 1) tanh(kh) ≈ kh, c = c<sub>g</sub> = √(gh): hız yalnız derinliğe bağlıdır. 200 km dalga boylu bir tsunami 4 km derinlikte kh = 0.126 ile sığ su dalgasıdır ve saatte 700 kilometreden hızlı ilerler. Kıyıya yaklaşırken dönem sabit kalır, enerji akısı (½ρgA²)·c<sub>g</sub> korunur; sığ suda c<sub>g</sub> ∝ √h olduğundan A ∝ h<sup>−1/4</sup> (Green yasası). Derin suda başlayan rüzgâr dalgasında bu üs yanlıştır, çünkü açık denizde c<sub>g</sub> derinliğe bağlı değildir.",
+      "formula": "ω² = gk·tanh(kh),  c<sub>g</sub> = (c/2)[1 + 2kh/sinh(2kh)]",
+      "formulaNote": "c = ω/k faz hızı, c<sub>g</sub> = dω/dk grup hızı. Sınırlar: kh > π derin, kh < π/10 sığ."
+    }
   ],
   lab: {
-    intro:
-      "<a href='#iki-limanda-gelgit-atolyesi'>Hangi limanda yüksek su daha sık görülür?</a> Eastport ve Biloxi için tahminini kaydet, ardından iki örnek kaydın ilk üç günündeki tepeleri karşılaştır. Sayfada dört sekme var. <strong>01 · Gelgit kuvveti</strong>, cismin kütlesini (Ay kütlesi biriminde) ve uzaklığını değiştirip tam çekim farkını 2GMR/d³ yaklaşımıyla, ölçülen denge yükseltisini kuramla ve Güneş'in payını karşılaştırır. <strong>02 · Ay, Güneş ve gelgit takvimi</strong>, gerçek istasyon genlikleriyle saatlik yapay bir kayıt üretir, büyük–küçük gelgit dönemini yüksek sulardan ölçer ve en küçük kareler uyumuyla genlikleri geri kazanır (evreler bir öğretim varsayımıyla sıfırdır). <strong>03 · Tuzluluk, sıcaklık ve yoğunluk</strong>, UNESCO 1981 durum denklemiyle iki su kütlesini karıştırır ve tek boyutlu bir su sütununda N² hesaplar. <strong>04 · Derin ve sığ su dalgaları</strong>, bir dalga paketinde tepe ve zarf hızını ölçer, tsunami hızını ve kıyıda sığlaşmayı hesaplar. Her sekmenin kendi sıfırlama düğmesi vardır; R tuşu etkin sekmeyi sıfırlar.",
-    experiments: [
+    "intro": "Önce Ay’ı yakın ve uzak konumlara getirip ivme farkını denge modelindeki su yüksekliğiyle karşılaştır. Sonra <a href='#iki-limanda-gelgit-atolyesi'>iki limanda suyun ne sıklıkta yükseldiğini tahmin et</a>. Eastport ve Biloxi’nin örnek kayıtlarında tepeleri say. İstasyonlardan alınan genliklerle kurulan bu kayıtlarda başlangıç evreleri sıfır seçildi. Son iki bölümde tuzluluk ve sıcaklığın yoğunluğu, derinliğin ise dalgaların yol alışını nasıl etkilediğini incele.",
+    "experiments": [
       {
-        title: "Uzaklığın küpü",
-        predict:
-          "Ay yerberiden (363 300 km) yerötesine (405 500 km) uzaklaşınca uzaklık % 11.6 artar. Denge gelgitinin açıklığı da % 11.6 mı azalır, yoksa çok daha fazla mı?",
-        do:
-          "01 · Gelgit kuvveti sekmesinde önce <strong>Ay · yerberi</strong>, sonra <strong>Ay · yeröte</strong> düğmesine bas ve iki durumda da denge yükseltisi farkını ve Güneş/cisim oranını oku. Sonra <strong>Çok yakın bir ay</strong> düğmesine bas.",
-        observe:
-          "Yükselti farkı 0.641 m'den 0.461 m'ye iner: oran 1.390, (405.5/363.3)³ = 1.391. Güneş/cisim oranı 0.3775'ten 0.5264'e çıkar. Çok yakın ayda (20 bin km, yaklaşık 3.14 R) yaklaşımın hatası yakın yüzde +81.04 %, uzak yüzde −33.32 % olur ve durum satırı şişkinliklerin artık eşit olmadığını söyler.",
-        explain:
-          "Gelgit ivmesi çekimin farkıdır ve 1/d³ ile değişir: % 11.6'lık uzaklık değişimi % 39'luk gelgit değişimi demektir. Yaklaşımın hatası ±3R/(2d) olduğundan cisim yaklaştıkça yakın şişkinlik uzaktakinden belirgin biçimde büyür; 2GMR/d³ yalnız uzak bir cisim için iyidir.",
+        "title": "Uzaklığın küpü",
+        "predict": "Ay’ın uzaklığı 363.300 km’den 405.500 km’ye çıkıyor. Bu yaklaşık %12’lik değişim, modelde yüksek ve alçak su arasındaki farkı da %12 mi azaltır?",
+        "do": "01 · Gelgit kuvveti sekmesinde önce <strong>Ay · yerberi</strong>, sonra <strong>Ay · yeröte</strong> düğmesine bas ve iki durumda da denge yükseltisi farkını ve Güneş/cisim oranını oku. Sonra <strong>Çok yakın bir ay</strong> düğmesine bas.",
+        "observe": "Yakın konumda açıklık 0,641 m, uzak konumda 0,461 m. Yaklaşık %28 azalma var. İki açıklığın oranı 1,39. Uzaklık oranını küpe yükselttiğinde de yaklaşık 1,39 bulursun.",
+        "explain": "Gelgit ivmesi çekimin farkıdır ve 1/d³ ile değişir: % 11.6'lık uzaklık değişimi % 39'luk gelgit değişimi demektir. Yaklaşımın hatası ±3R/(2d) olduğundan cisim yaklaştıkça yakın şişkinlik uzaktakinden belirgin biçimde büyür; 2GMR/d³ yalnız uzak bir cisim için iyidir."
       },
       {
-        title: "On dört buçuk günlük vuru ve kayıt uzunluğu",
-        predict:
-          "M₂ 12.42 saatte, S₂ tam 12 saatte bir döner. Kaç günde bir yeniden aynı evreye gelirler? Kayıt bu süreden kısa olursa iki bileşen hâlâ ayrılabilir mi?",
-        do:
-          "02 · Ay, Güneş ve gelgit takvimi sekmesini varsayılanda (San Francisco, CA; 30 gün; gürültü σ 5 cm) aç; büyük–küçük gelgit dönemine, açıklığa, koşul sayısına ve tablodaki geri kazanılan genliklere bak. Sonra <strong>Kayıt uzunluğu</strong>nu 10 gün yap. En son 30 güne dönüp <strong>Uydurulan bileşenler</strong> menüsünden Yalnız M₂'yi seç.",
-        observe:
-          "Ölçülen dönem 14.767 gün, kuram 14.765 gün (+0.01 %). Açıklık büyük gelgitte 143.4 cm, küçük gelgitte 88.6 cm: tam olarak 2(58.0 + 13.7) ve 2(58.0 − 13.7). Koşul sayısı 1.48, beklenen genlik hatası 0.26 cm; S₂ 13.7 yerine 13.83, K₁ 36.8 yerine 36.94 çıkar. 10 günde dönem ‘— (kayıt kısa)’ olur, koşul sayısı 1.84'e, beklenen genlik hatası 0.46 cm'ye çıkar (tabloda en büyük gerçek hata O₁'de 0.45 cm) ve durum satırı kaydın ayırma süresinden kısa olduğunu söyler. Yalnız M₂ uyumunda artık RMS 4.98 cm'den 33.62 cm'ye fırlar.",
-        explain:
-          "İki yakın frekansın toplamı bir vurudur; zarfın dönemi frekans farkının tersidir ve aynı süre, en küçük karelerin iki bileşeni ayırabilmesi için gereken en kısa kayıttır. 10 günde M₂ ile S₂ birbirine göre bir turun yalnız üçte ikisi kadar kayar; sütunlar birbirine benzer ve gürültü ikisi arasında paylaşılır. Modelde bulunmayan bileşenler ise yok olmaz: artığa ve öteki genliklere sızar. κ'nın 1.41'in altına inmemesi ise sütun boylarındandır (sabit √N, kosinüs ve sinüs √(N/2)): anlamlı olan bunun üstündeki kısımdır.",
+        "title": "İki gelgit bileşeni ne zaman buluşur?",
+        "predict": "Bir bileşen 12,42 saatte, diğeri 12 saatte bir tekrarlanıyor. Birlikte tepeye çıktıktan sonra yeniden aynı evreye gelmeleri kaç gün sürer? Kısa bir kayıt bu süreyi gösterir mi?",
+        "do": "02 · Ay, Güneş ve gelgit takvimi sekmesini varsayılanda (San Francisco, CA; 30 gün; gürültü σ 5 cm) aç; büyük–küçük gelgit dönemine, açıklığa, koşul sayısına ve tablodaki geri kazanılan genliklere bak. Sonra <strong>Kayıt uzunluğu</strong>nu 10 gün yap. En son 30 güne dönüp <strong>Uydurulan bileşenler</strong> menüsünden Yalnız M₂'yi seç.",
+        "observe": "Ölçülen dönem 14.767 gün, kuram 14.765 gün (+0.01 %). Açıklık büyük gelgitte 143.4 cm, küçük gelgitte 88.6 cm: tam olarak 2(58.0 + 13.7) ve 2(58.0 − 13.7). Koşul sayısı 1.48, beklenen genlik hatası 0.26 cm; S₂ 13.7 yerine 13.83, K₁ 36.8 yerine 36.94 çıkar. 10 günde dönem ‘— (kayıt kısa)’ olur, koşul sayısı 1.84'e, beklenen genlik hatası 0.46 cm'ye çıkar (tabloda en büyük gerçek hata O₁'de 0.45 cm) ve durum satırı kaydın ayırma süresinden kısa olduğunu söyler. Yalnız M₂ uyumunda artık RMS 4.98 cm'den 33.62 cm'ye fırlar.",
+        "explain": "İki yakın frekansın toplamı bir vurudur; zarfın dönemi frekans farkının tersidir ve aynı süre, en küçük karelerin iki bileşeni ayırabilmesi için gereken en kısa kayıttır. 10 günde M₂ ile S₂ birbirine göre bir turun yalnız üçte ikisi kadar kayar; sütunlar birbirine benzer ve gürültü ikisi arasında paylaşılır. Modelde bulunmayan bileşenler ise yok olmaz: artığa ve öteki genliklere sızar. κ'nın 1.41'in altına inmemesi ise sütun boylarındandır (sabit √N, kosinüs ve sinüs √(N/2)): anlamlı olan bunun üstündeki kısımdır.",
+        "id": "deney-on-dort-bucuk-gunluk-vuru-ve-kayit-uzunlugu"
       },
       {
-        title: "Eşit yoğunlukta iki su, karışınca batar",
-        predict:
-          "2 °C ve 34.50 tuzluluktaki su ile 15 °C ve 37.07 tuzluluktaki suyun yoğunluğu neredeyse aynıdır. Yarı yarıya karışınca karışım nereye gider?",
-        do:
-          "03 · Tuzluluk, sıcaklık ve yoğunluk sekmesini varsayılanda aç. Sonra <strong>Durum denklemi</strong> menüsünden Doğrusal yaklaşımı seç; ardından UNESCO'ya dönüp <strong>Yalnız tuzluluk farkı</strong> düğmesine bas.",
-        observe:
-          "ρ<sub>A</sub> 1027.571, ρ<sub>B</sub> 1027.569 kg/m³; karışım 1027.813 kg/m³. Fazla +0.243 kg/m³, ikinci türevlerden kuram +0.242 kg/m³; hacim −2.37 × 10⁻⁴ oranında küçülür. Doğrusal denklemde fazla 0.000 olur; yalnız tuzluluğu farklı iki suda da 0.000 ve durum satırı ‘ρ tuzlulukla neredeyse doğrusal’ der.",
-        explain:
-          "Yoğunluk sıcaklığa göre bükülü bir eğridir; karışım noktası A ile B'yi birleştiren doğrunun ortasındadır ve T–S çizgesinde eş yoğunluk eğrilerinin daha yoğun tarafına düşer. Etki tuzluluktan değil, ρ(T)'nin eğriliğinden ve T–S karışık terimden gelir.",
+        "title": "Eşit yoğunlukta iki su, karışınca batar",
+        "predict": "Biri 2 °C ve 34,50 tuzlulukta, öteki 15 °C ve 37,07 tuzlulukta iki su örneğinin yoğunlukları neredeyse eşit. Eşit miktarda karıştırırsan karışımın yoğunluğu bu iki değerin arasında mı kalır?",
+        "do": "03 · Tuzluluk, sıcaklık ve yoğunluk sekmesini varsayılanda aç. Sonra <strong>Durum denklemi</strong> menüsünden Doğrusal yaklaşımı seç; ardından UNESCO'ya dönüp <strong>Yalnız tuzluluk farkı</strong> düğmesine bas.",
+        "observe": "ρ<sub>A</sub> 1027.571, ρ<sub>B</sub> 1027.569 kg/m³; karışım 1027.813 kg/m³. Fazla +0.243 kg/m³, ikinci türevlerden kuram +0.242 kg/m³; hacim −2.37 × 10⁻⁴ oranında küçülür. Doğrusal denklemde fazla 0.000 olur; yalnız tuzluluğu farklı iki suda da 0.000 ve durum satırı ‘ρ tuzlulukla neredeyse doğrusal’ der.",
+        "explain": "Yoğunluk sıcaklığa göre bükülü bir eğridir; karışım noktası A ile B'yi birleştiren doğrunun ortasındadır ve T–S çizgesinde eş yoğunluk eğrilerinin daha yoğun tarafına düşer. Etki tuzluluktan değil, ρ(T)'nin eğriliğinden ve T–S karışık terimden gelir."
       },
       {
-        title: "Tsunami jet hızında, rüzgâr dalgası değil",
-        predict:
-          "4 km derin bir okyanusta 200 km dalga boylu bir dalga ile 100 m dalga boylu bir dalga ne hızla gider? Kıyıda 10 m derinliğe vardıklarında 0.5 m'lik genlikleri ne olur?",
-        do:
-          "04 · Derin ve sığ su dalgaları sekmesinde <strong>Tsunami: 200 km, 4000 m</strong> düğmesine bas, sonra <strong>Derin: 100 m, 4000 m</strong> düğmesine bas; iki durumda hızları, geçiş süresini ve kıyıdaki genliği oku.",
-        observe:
-          "Tsunamide c = 197.5 m/s, √(gh) = 198.1 m/s (713 km/sa), 1000 km 1.40 saatte geçilir; kıyıda genlik enerji akısıyla 2.227 m, Green yasasıyla 2.236 m (+0.4 %, ‘uyuşur’). Derin suda tepe hızı 12.44 m/s ölçülür (kuram 12.49 m/s), zarf hızı 6.263 m/s (kuram 6.247 m/s), oran 0.5000. Kıyıda genlik 0.466 m'dir; Green yasası 2.236 m vererek +379.5 % yanılır.",
-        explain:
-          "Dalga boyu derinliğin 50 katı olan tsunami okyanusta sığ su dalgasıdır: hızı yalnız derinliğe bağlıdır ve grup hızı faz hızına eşittir. 100 m'lik dalga ise kh = 251 ile derin su dalgasıdır: enerjisi c/2 ile taşınır ve kıyıda c<sub>g</sub> önce artıp sonra azaldığı için genliği h<sup>−1/4</sup> gibi büyümez. Tepe hızındaki −0.43 %'lük fark ölçüm yönteminden gelir: paket sonlu genişliktedir ve zarfın eğimi tepeyi biraz geri çeker.",
-      },
-    ],
+        "title": "Tsunami jet hızında, rüzgâr dalgası değil",
+        "predict": "Aynı okyanusta dalga boyu 200 km olan bir dalgayla 100 m olan bir dalga yarışıyor. Derinlik 4 km iken hangisinin tepesi daha hızlı ilerler? 10 m derinlikte fark nasıl değişir?",
+        "do": "04 · Derin ve sığ su dalgaları sekmesinde <strong>Tsunami: 200 km, 4000 m</strong> düğmesine bas, sonra <strong>Derin: 100 m, 4000 m</strong> düğmesine bas; iki durumda hızları, geçiş süresini ve kıyıdaki genliği oku.",
+        "observe": "Tsunamide c = 197.5 m/s, √(gh) = 198.1 m/s (713 km/sa), 1000 km 1.40 saatte geçilir; kıyıda genlik enerji akısıyla 2.227 m, Green yasasıyla 2.236 m (+0.4 %, ‘uyuşur’). Derin suda tepe hızı 12.44 m/s ölçülür (kuram 12.49 m/s), zarf hızı 6.263 m/s (kuram 6.247 m/s), oran 0.5000. Kıyıda genlik 0.466 m'dir; Green yasası 2.236 m vererek +379.5 % yanılır.",
+        "explain": "Dalga boyu derinliğin 50 katı olan tsunami okyanusta sığ su dalgasıdır: hızı yalnız derinliğe bağlıdır ve grup hızı faz hızına eşittir. 100 m'lik dalga ise kh = 251 ile derin su dalgasıdır: enerjisi c/2 ile taşınır ve kıyıda c<sub>g</sub> önce artıp sonra azaldığı için genliği h<sup>−1/4</sup> gibi büyümez. Tepe hızındaki −0.43 %'lük fark ölçüm yönteminden gelir: paket sonlu genişliktedir ve zarfın eğimi tepeyi biraz geri çeker."
+      }
+    ]
   },
   wow: [
     {
-      title: "Güneş 179 kat güçlü çeker, gelgitte yarıdan az pay alır",
-      body:
-        "Dünya'nın merkezinde Güneş'in çekim ivmesi 5.93 × 10⁻³ m/s², Ay'ınki 3.32 × 10⁻⁵ m/s²: oran yaklaşık 179. Ama gelgit çekimin değil farkının işidir ve fark uzaklığın küpüyle düşer; Güneş 389 kat uzak olduğu için gelgit etkisi Ay'ınkinin yalnız yaklaşık % 46'sıdır.",
+      "title": "Büyük çekim, küçük fark",
+      "body": "Güneş’in Dünya’nın merkezinde oluşturduğu ivme Ay’ınkinden yaklaşık 179 kat büyük. Buna rağmen iki kıyı arasında yarattığı ivme farkı Ay’ın oluşturduğunun yaklaşık %46’sı. Güneş o kadar uzakta ki iki kıyıya uzaklıkları oransal olarak birbirine çok yakın."
     },
     {
-      title: "Yarım metrelik sürücü, on altı metrelik gelgit",
-      body:
-        "Denge gelgiti büyük gelgitte bile 80 santimetre kadar bir açıklık verir. Kasım 1998'de Fundy Körfezi'ndeki Burntcoat Head'de ise 16.3 metrelik açıklık ölçüldü. Aradaki farkı yaratan kuvvet değil, okyanusun ve kıyının geometrisidir: havzanın dinamik tepkisi ve rezonansı zayıf sürücüyü yerel olarak katlarca büyütür.",
+      "title": "Yarım metrelik sürücü, on altı metrelik gelgit",
+      "body": "Denge gelgiti büyük gelgitte bile 80 santimetre kadar bir açıklık verir. Kasım 1998'de Fundy Körfezi'ndeki Burntcoat Head'de ise 16.3 metrelik açıklık ölçüldü. Aradaki farkı yaratan kuvvet değil, okyanusun ve kıyının geometrisidir: havzanın dinamik tepkisi ve rezonansı zayıf sürücüyü yerel olarak katlarca büyütür."
     },
     {
-      title: "Bir makinenin çizdiği çıkarma günü",
-      body:
-        "Kelvin'in 1872–73'te tasarladığı gelgit tahmin makinesi, gelgit bileşenlerinin kosinüslerini mekanik olarak toplayan bir analog hesap makinesiydi. 1876 ve 1879 makineleri bir limanın bütün yıllık eğrisini dört saat kadarda çiziyordu; benzerleri 1960'lara kadar kullanıldı. 1944 Normandiya çıkarmasının gelgit tahminlerinde de bu soydan pirinç makineler çalıştı.",
-    },
+      "title": "Bir makinenin çizdiği çıkarma günü",
+      "body": "Kelvin'in 1872–73'te tasarladığı gelgit tahmin makinesi, gelgit bileşenlerinin kosinüslerini mekanik olarak toplayan bir analog hesap makinesiydi. 1876 ve 1879 makineleri bir limanın bütün yıllık eğrisini dört saat kadarda çiziyordu; benzerleri 1960'lara kadar kullanıldı. 1944 Normandiya çıkarmasının gelgit tahminlerinde de bu soydan pirinç makineler çalıştı."
+    }
+  ],
+  reasoning: [
+    {
+      "title": "Aynı gökyüzü, farklı limanlar",
+      "example": "Aynı gün iki limanda su düzeyi ölçülüyor. Birinde iki belirgin tepe, diğerinde tek baskın tepe görülüyor. Her ikisi için de Ay’a uzaklık yaklaşık aynı.",
+      "prompt": "Üç ivme okuyla bu gözlemleri tek başına açıklayabilir misin? Hangi ek verileri istersin?",
+      "model": "Oklar hareketi başlatan farkı gösterir. Suyun buna nasıl yanıt verdiği havzanın biçimine, derinliğine ve öteki gelgit bileşenlerine de bağlıdır. Her iki limanın uzun süreli su seviyesi kaydını ve deniz tabanı haritasını karşılaştırırdım."
+    }
   ],
   worked: {
-    title: "Ay'ın ve Güneş'in denge gelgiti",
-    prompt:
-      "GM<sub>Ay</sub> = 4.903 × 10¹² m³/s², Dünya'nın yarıçapı R = 6.371 × 10⁶ m, Ay'ın ortalama uzaklığı d = 3.844 × 10⁸ m, Ay/Dünya kütle oranı 0.01230, g = GM<sub>D</sub>/R² = 9.820 m/s² alınsın. (a) Yakın yüzdeki gelgit ivmesini yaklaşımla hesapla ve g ile karşılaştır. (b) Denge gelgitinin en yüksek ve en alçak noktası arasındaki farkı bul. (c) Güneş (kütlesi Ay'ınkinin 2.707 × 10⁷ katı, uzaklığı 1.496 × 10¹¹ m) için aynısını yap; büyük ve küçük gelgitteki açıklığı ve büyük–küçük gelgit döngüsünün süresini bul.",
-    steps: [
-      "Gelgit ivmesi: a ≈ 2GMR/d³ = 2 × (4.903 × 10¹² m³/s²) × (6.371 × 10⁶ m) / (3.844 × 10⁸ m)³ = 6.247 × 10¹⁹ / 5.680 × 10²⁵ ≈ 1.100 × 10⁻⁶ m/s². Bu, g'nin yalnız 1.12 × 10⁻⁷ katıdır. Sayfada 01 sekmesinin varsayılanında yaklaşım kutusu 1.100 × 10⁻⁶ m/s², tam fark 1.128 × 10⁻⁶ m/s² gösterir; aradaki +2.54 % ilk düzeltme terimi 3R/(2d) = % 2.49 ile açıklanır.",
-      "Denge yüzeyi: R/d = 0.016574, (R/d)³ = 4.553 × 10⁻⁶. Δη = (3/2) × 0.01230 × 4.553 × 10⁻⁶ × 6.371 × 10⁶ m ≈ 0.535 m. Su yakın ve uzak yüzde yükselir, yan çemberde alçalır; kuramsal yükselti +0.357 m, çukur −0.178 m'dir. Sayfa tam potansiyelden 0.541 m ölçer (+1.12 %): fark, P₃ teriminin yakın şişkinliği uzaktakinden yüksek yapmasından gelir.",
-      "Güneş/Ay oranı aynı formülden: (M<sub>G</sub>/M<sub>A</sub>)·(d<sub>A</sub>/d<sub>G</sub>)³ = 2.707 × 10⁷ × (3.844 × 10⁸ / 1.496 × 10¹¹)³ = 2.707 × 10⁷ × 1.697 × 10⁻⁸ ≈ 0.459. Güneş'in denge gelgiti 0.459 × 0.535 m ≈ 0.246 m.",
-      "Büyük gelgitte (yeni ay, dolunay) açıklıklar toplanır: 0.535 + 0.246 ≈ 0.78 m; küçük gelgitte (ilk ve son dördün) çıkar: 0.535 − 0.246 ≈ 0.29 m. Sayfa ölçülen Ay değeriyle 0.787 m ve 0.295 m gösterir.",
-      "Döngünün süresi M₂ ile S₂'nin vurusudur: 1/(1/12 sa − 1/12.4206 sa) = 354.4 sa ≈ 14.77 gün. 02 sekmesinin varsayılan kaydında ölçülen dönem 14.767 gündür.",
+    "title": "İki kıyıdan bir limanın su düzeyine",
+    "prompt": "Dünya’nın yarıçapını 6.371 km, Ay’ın ortalama uzaklığını 384.400 km, GM değerini 4,903 × 10¹² m³/s² ve Ay’ın kütlesini Dünya’nınkinin 0,01230 katı al. Gelgit ivmesini yerçekimi ivmesiyle (9,82 m/s²) karşılaştır. Güneş, Ay’ın 2,707 × 10⁷ katı kütleye sahip ve 1,496 × 10¹¹ m uzakta. İki cismin denge gelgitine katkısı ne kadar? Etkileri hangi aralıkla birbirini güçlendirir?",
+    "steps": [
+      "Önce iki uzunluğu metreye çevir. 2GMR/d³ ≈ 1,10 × 10⁻⁶ m/s² bulursun. Bunu 9,82 m/s²’ye bölünce 1,12 × 10⁻⁷ çıkar. Yakın kıyı için tam fark yaklaşık 1,13 µm/s². Animasyondaki iki uzaklık arasında bir değer bulman beklenir.",
+      "R/d ≈ 0,01657. Bu oranı küpe yükseltip (3/2) × 0,01230 × R ile çarp. Denge modelinde yüksek ve alçak suyun farkı yaklaşık 0,535 m. Laboratuvarda tam potansiyelle hesaplanan 0,541 m değerine ne kadar yaklaştığına bak.",
+      "Aynı hesabı Güneş için oranlayalım. 2,707 × 10⁷ × (3,844 × 10⁸ / 1,496 × 10¹¹)³ ≈ 0,459. Güneş’in katkısı yaklaşık 0,459 × 0,535 = 0,246 m.",
+      "Ay ve Güneş aynı doğrultudayken toplam 0,535 + 0,246 ≈ 0,78 m. Dünya’dan bakıldığında aralarında dik açı varken fark 0,535 − 0,246 ≈ 0,29 m.",
+      "Güneş ve Ay kaynaklı başlıca yarı günlük bileşenlerin frekans farkını bul. Saat başına 1/12 − 1/12,4206 çevrim. Bir tam çevrim fark için gereken süre bunun tersidir. Yaklaşık 354 saat, yani 14,77 gün bulursun."
     ],
-    result:
-      "Denge modelinde Ay’ın gelgit açıklığı yaklaşık 0,54 m, Güneş’inki 0,25 m’dir. Aynı doğrultuda etkiler birbirini güçlendirir, dik doğrultularda kısmen dengeler. Yaklaşık 0,78 m ve 0,29 m bu iki durum içindir. Gerçek bir limanın gelgit cetvelini çıkarmak için kıyı biçimini ve havzanın dalgaya verdiği yanıtı da bilmek gerekir.",
+    "result": "Denge modelinde Ay’ın gelgit açıklığı yaklaşık 0,54 m, Güneş’inki 0,25 m’dir. Aynı doğrultuda etkiler birbirini güçlendirir, dik doğrultularda kısmen dengeler. Yaklaşık 0,78 m ve 0,29 m bu iki durum içindir. Gerçek bir limanın gelgit cetvelini çıkarmak için kıyı biçimini ve havzanın dalgaya verdiği yanıtı da bilmek gerekir."
   },
   misconceptions: [
     {
@@ -207,11 +198,31 @@ window.ACELYA_DIGEST["okyanus-ve-gelgitler"] = {
     { href: "kepler-yasalari.html", title: "Kepler Yasaları — Gezegen Yörüngeleri", why: "Ay'ın yerberi ile yeröte arasında gidip gelmesinin kaynağı olan eliptik yörüngeyi Newton'un çekim yasasından sayısal olarak çöz." },
   ],
   sources: [
-    { title: "Wikipedia · Tide", url: "https://en.wikipedia.org/wiki/Tide", note: "Newton 1687, Whewell'in 1836 eş gelgit haritası ve Hewett'in 1840 doğrulaması, Kelvin'in 1867'de başlayan harmonik analizi, Doodson 1921 ve 388 frekans, Güneş'in % 46'lık payı, 54 ve 25 cm'lik denge genlikleri, Burntcoat Head'de Kasım 1998'de ölçülen 16.3 m (İngilizce)." },
-    { title: "NOAA · The Battery İstasyonunun Gelgit Bileşenleri", url: "https://tidesandcurrents.noaa.gov/harcon.html?id=8518750", note: "New York’taki istasyon için NOAA’nın yayımladığı genlik, faz ve açısal hız tablosu. M₂, S₂ ve öteki bileşenleri gerçek istasyon verileriyle karşılaştırabilirsin (İngilizce)." },
-    { title: "Wikipedia · Tide-predicting machine", url: "https://en.wikipedia.org/wiki/Tide-predicting_machine", note: "Kelvin'in 1872–73 makinesi, Roberts ve Légé'nin payları, 1876 ve 1879 makinelerinin hızı, 1960'lara uzanan kullanım ve 1944 Normandiya tahminleri (İngilizce)." },
-    { title: "Wikipedia · Airy wave theory", url: "https://en.wikipedia.org/wiki/Airy_wave_theory", note: "Airy'nin 1841'de yayımladığı doğru türetiliş, dispersiyon bağıntısı, derin su (h > λ/2) ve sığ su (h < λ/20) sınırları (İngilizce)." },
-    { title: "Wikipedia · Green's law", url: "https://en.wikipedia.org/wiki/Green%27s_law", note: "George Green'in 1838 makalesi, h<sup>−1/4</sup> ve b<sup>−1/2</sup> bağımlılığı, enerji akısıyla ilişkisi ve kıyıya çok yakında geçersizliği (İngilizce)." },
+    {
+      "title": "NOAA · What Causes Tides?",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+      "note": "Ay ve Güneş’in gelgit üzerindeki etkilerini uzaklık ve kütle açısından karşılaştırır."
+    },
+    {
+      "title": "NOAA · The Battery İstasyonunun Gelgit Bileşenleri",
+      "url": "https://tidesandcurrents.noaa.gov/harcon.html?id=8518750",
+      "note": "New York’taki istasyon için NOAA’nın yayımladığı genlik, faz ve açısal hız tablosu. M₂, S₂ ve öteki bileşenleri gerçek istasyon verileriyle karşılaştırabilirsin (İngilizce)."
+    },
+    {
+      "title": "Wikipedia · Tide-predicting machine",
+      "url": "https://en.wikipedia.org/wiki/Tide-predicting_machine",
+      "note": "Kelvin'in 1872–73 makinesi, Roberts ve Légé'nin payları, 1876 ve 1879 makinelerinin hızı, 1960'lara uzanan kullanım ve 1944 Normandiya tahminleri (İngilizce)."
+    },
+    {
+      "title": "Wikipedia · Airy wave theory",
+      "url": "https://en.wikipedia.org/wiki/Airy_wave_theory",
+      "note": "Airy'nin 1841'de yayımladığı doğru türetiliş, dispersiyon bağıntısı, derin su (h > λ/2) ve sığ su (h < λ/20) sınırları (İngilizce)."
+    },
+    {
+      "title": "Wikipedia · Green's law",
+      "url": "https://en.wikipedia.org/wiki/Green%27s_law",
+      "note": "George Green'in 1838 makalesi, h<sup>−1/4</sup> ve b<sup>−1/2</sup> bağımlılığı, enerji akısıyla ilişkisi ve kıyıya çok yakında geçersizliği (İngilizce)."
+    }
   ],
   revision: "Aralık 2026",
 };

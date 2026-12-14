@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kuantum Hesaplama: Kübit, Dolanıklık, Deutsch–Jozsa ve Grover</title>
-<meta name="description" content="Bir kübit, ölçülene kadar bir küre üzerindeki oktur; iki kübit, hiçbir klasik talimatın taklit edemediği biçimde birbirine bağlanabilir. Kuantum algoritmaları bu genliklerin girişimiyle çalışır, sihirle değil.">
+<meta name="description" content="İki yarım ok bir çıkışta birleşiyor, ötekinde birbirini götürüyor. Araya Z kapısını koy. Tek bir işaret, ölçüm sonucunu nasıl değiştirir?">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -75,7 +75,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="kuantum-hesaplama">
 <main class="app-content">
 <h1>Kuantum Hesaplama</h1>
-<p class="hint">Bir kübit iki karmaşık genlikle, α|0⟩ + β|1⟩ ile anlatılır; kapılar bu genlikleri döndürür, ölçüm ise yalnız tek bir bit verir ve 0 ya da 1'i |α|², |β|² olasılıklarıyla seçer. Burada kübiti Bloch küresinde döndürecek, iki kübiti dolandırıp klasik sınırı aşan bağıntıları sayacak, sonra girişimin iki algoritmada nasıl iş gördüğünü kendi durum vektörü benzeticimizle izleyeceksin. Her kartta ölçülen değer kuramın yanında durur.</p>
+<p class="hint">İki Hadamard kapısını art arda uygula. Ardından aralarına Z koy. Küredeki okun hangi kutba ulaştığını ve 0 ile 1 olasılıklarının nasıl değiştiğini izle.</p>
 
 <div class="qc-tabs" role="tablist" aria-label="Kuantum hesaplama deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-bloch" role="tab" aria-controls="panel-bloch" aria-selected="true" tabindex="0">01 · Kübit ve Bloch küresi</button>
@@ -90,6 +90,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="qc-plate"><h2>Bloch küresi</h2>
 <canvas class="qc-canvas is-sq" id="blSphere" tabindex="0" role="img" aria-label="Bloch küresi: durum vektörü turuncu ok, uygulanan kapıların izlediği yay ve eksen etiketleri. Ok tuşlarıyla ya da sürükleyerek döndürülür."></canvas>
 <p class="qc-caption">Kuzey kutbu |0⟩, güney kutbu |1⟩; ekvatorda |+⟩, |−⟩, |+i⟩, |−i⟩. Turuncu ok şimdiki durum; ince yaylar her kapının döndürdüğü yol, numaralı noktalar ara durumlar. Görüş açısını sürükleyerek, tuval odaktayken ok tuşlarıyla ya da sağdaki kaydırıcılarla değiştir. Arkada kalan çizgiler kesiklidir.</p></div>
+<div class="qc-row" role="group" aria-label="Animasyondaki devreyi kur">
+<button type="button" class="app-btn-ghost" id="blHH">H → H</button>
+<button type="button" class="app-btn-ghost" id="blHZH">H → Z → H</button>
+</div>
 <p class="qc-seq" id="blSeq" aria-live="polite"></p>
 <div class="qc-stats" aria-live="polite">
 <div class="qc-stat"><small>α (|0⟩ genliği)</small><strong id="blAlpha"></strong></div>
@@ -150,7 +154,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <button type="button" class="app-btn-ghost" id="blPlus">|+⟩: H, X tabanında ölç</button>
 <button type="button" class="app-btn-ghost" id="blHT">H sonra T: evre ölçülür mü?</button>
 <button type="button" class="app-btn-ghost" id="blPlusI">|+i⟩: H, S, Y tabanı</button>
-<button type="button" class="app-btn-ghost" id="blHZH">H, Z, H = X</button>
 <button type="button" class="app-btn-ghost" id="blReset">Sekmeyi sıfırla</button>
 </div>
 <div class="qc-formula">x = 2 Re(α*β), y = 2 Im(α*β), z = |α|² − |β|²<br>R<sub>n</sub>(α) = cos(α/2) I − i sin(α/2)(n·σ)<br>X, Y, Z: eksen çevresinde 180°; H: (x + z)/√2 çevresinde 180°<br>S: z çevresinde 90°; T: z çevresinde 45°<br>p₊ = (1 + r<sub>taban</sub>)/2</div>
@@ -976,6 +979,7 @@ $("blSeed").onclick = () => { blSeedV += 1; renderNow(); };
 $("blPlus").onclick = () => { blSeq = [{ g: "H" }]; setValues({ blTh0: 0, blPh0: 0, blBasis: "X" }); };
 $("blHT").onclick = () => { blSeq = [{ g: "H" }, { g: "T" }]; setValues({ blTh0: 0, blPh0: 0, blBasis: "Z" }); };
 $("blPlusI").onclick = () => { blSeq = [{ g: "H" }, { g: "S" }]; setValues({ blTh0: 0, blPh0: 0, blBasis: "Y" }); };
+$("blHH").onclick = () => { blSeq = [{ g: "H" }, { g: "H" }]; setValues({ blTh0: 0, blPh0: 0, blBasis: "Z" }); };
 $("blHZH").onclick = () => { blSeq = [{ g: "H" }, { g: "Z" }, { g: "H" }]; setValues({ blTh0: 0, blPh0: 0, blBasis: "Z" }); };
 { // Küreyi sürükleme ve ok tuşları
   const cv = $("blSphere"); let drag = null;

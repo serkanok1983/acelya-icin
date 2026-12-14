@@ -5,119 +5,121 @@ window.ACELYA_DIGEST["birlesimlerde-isil-kopru"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar.",
-  "hook": "Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? İki çizimde de yüzeylerden hesaplanan temel ısı kaybı 120 W.",
-  "predict": "Turuncu çizgi boyunca oluşan kayıp her cephede yüzey kaybına kaç watt ekler?",
+  "tagline": "İki cephede duvar alanı aynı. Döşemenin duvara değdiği çizgiyi uzat. Her metre, yüzeyden hesapladığın ısı kaybına kaç watt ekliyor?",
+  "hook": "İki odanın dış duvarları aynı büyüklükte, içleri aynı sıcaklıkta. Biri neden daha hızlı ısı kaybediyor? Döşemenin dış duvarla buluştuğu çizgiyi izle. Düz duvar hesabında görünmeyen katkıyı burada arayacağız.",
+  "predict": "İzlediğin birleşim tamamlanınca solda ve sağda kaç watt ek kayıp göreceksin? İki cephenin toplamları arasında kaç watt fark kalacak?",
   "transfer": {
-    "prompt": "Aynı toplam cam alanını tek büyük pencereyle veya çok sayıda küçük pencereyle sağlıyorsun. Küçük pencerelerin toplam kenar uzunluğu iki katına çıkarsa kenarlardaki ek ısı kaybı nasıl değişir?",
-    "answer": "Birim uzunluk başına kayıp ve sıcaklık farkı aynı kalırsa kenarlardaki ek kayıp iki katına çıkar. Camın düz yüzeyinden geçen ısı için alan aynı kaldığından pencere sisteminin toplam kaybı daha düşük bir oranda artar."
+    "prompt": "Bir odada 0,20 W/(m·K) katsayılı 3 m birleşim, ötekinde 0,05 W/(m·K) katsayılı 12 m birleşim var. Yüzey kayıpları aynı, sıcaklık farkı 20 K. Hangi odanın toplam kaybı daha büyük?",
+    "answer": "İlk çizginin katkısı 0,20 × 3 × 20 = 12 W. İkinci çizgi dört kat uzun ama katsayısı dörtte bir. 0,05 × 12 × 20 = 12 W. Temel kayıp da aynı olduğundan iki oda eşit güçte ısı kaybediyor."
   },
-  "bigIdea": "Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar. Aynı alan ve sıcaklık farkı toplam kaybı tek başına belirlemez.",
+  "bigIdea": "Düz bir duvarda ısının yüzeyden geçtiğini düşünürüz. Birleşimde malzeme ya da biçim değişince ısı farklı yollardan da yayılabilir. Bu farkı <strong>bir metre birleşim başına</strong> hesaplayıp toplam uzunluğa uygularız.",
   "story": [
-    "İki çizimde de yüzeylerden hesaplanan temel ısı kaybı 120 W. İç ve dış ortam arasında 20 K sıcaklık farkı var. Kenar birleşimlerinin çizgisel ek katsayısı bir detayda 0,20 W/(m·K), diğerinde 0,05 W/(m·K). Birleşim uzunluğu sıfırken iki cephe neden hâlâ ısı kaybeder?",
-    "Köşe birleşimi çok olan bir planı düz bir planla karşılaştırırken alan çizelgesinin yanına hangi uzunluk dökümünü eklersin? Referans yüzey ölçüleri iki detay için aynıdır. Noktasal köprüler, hava kaçışı ve yüzey sıcaklığı dikkate alınmadı. Katsayılar örnek bir karşılaştırma içindir. Uzunluk kırk metreye gelince detay farkı kaç watta çıkar?"
+    "Bir cetvel ve bir rulo ip al. Duvar boyası için gereken alanı bulurken eni ve boyu ölçüp çarparsın. Şimdi ipi döşemenin duvarla buluştuğu kenara ser. Bu kez metrekaresini hesaplayacağın bir yüzey yok. Aradığın, iki parçanın kaç metre boyunca birbirine değdiği.",
+    "Döşeme boyunca dışarıya uzanan bir malzeme, ısıya düz duvardakinden farklı bir yol açabilir. O bölge için ayrıntılı bir hesap yaptığını düşün. Düz yüzeyden beklediğin kaybı zaten saymıştın. Aynı kısmı yeniden saymamak için ayrıntılı hesaptan yalnızca aradaki farkı al."
   ],
   "core": [
     {
-      "heading": "Çizgisel ısı köprüsü",
-      "body": "Birleşim boyunca düz yüzey hesabından sapan ek ısı geçişi. Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar. Aynı alan ve sıcaklık farkı toplam kaybı tek başına belirlemez.",
-      "formula": "Toplam kayıp gücü = 120 W + ψ × birleşim uzunluğu × 20 K. ψ çizgisel ek ısı geçiş katsayısıdır."
+      "heading": "Önce düz duvarı kur",
+      "body": "İçerisi 22 °C, dışarısı 2 °C olsun. Aradaki 20 °C fark, 20 K büyüklüğündedir. İki cephede de düz yüzeylerin bu koşullarda 120 W ısı kaybettiğini kabul ediyoruz. Karşılaştırmanın ortak başlangıcı bu değer."
     },
     {
-      "heading": "Yirmi metrelik kenar detayı",
-      "body": "Katsayı farkı 0,15 W/(m·K) olup yirmi metre ve yirmi kelvinle çarpılınca 60 W ek fark verir. Yirmi metrede ilk birleşim 0,20 × 20 × 20 = 80 W, ikincisi 20 W ekler. Düz yüzeylerle toplamlar 200 W ve 140 W olur."
+      "heading": "Bir metrenin payını bul",
+      "body": "Çizgisel ısı geçiş katsayısını ψ harfiyle gösteriyoruz. 0,20 W/(m·K) değeri, bir metre birleşim ve bir kelvin sıcaklık farkı için 0,20 W ek ısı geçişi demek. 20 K farkta aynı metre 4 W ekler.",
+      "formula": "Birim uzunluk başına ek kayıp = ψ × sıcaklık farkı"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Referans yüzey ölçüleri iki detay için aynıdır. Noktasal köprüler, hava kaçışı ve yüzey sıcaklığı dikkate alınmadı. Katsayılar örnek bir karşılaştırma içindir. Etkisi bir çizgi boyunca sürmeyen yerel ek ısı geçişi."
+      "heading": "Çizgiyi yüzeye ekle",
+      "body": "Birleşim boyunca kesit aynıysa metre başına bulduğun katkıyı uzunlukla çarp. 10 m boyunca 4 W/m, toplam 40 W ek kayıp demektir. Bu katkıyı düz yüzeyden gelen 120 W’a bir kez eklersin.",
+      "formula": "Toplam kayıp gücü = 120 W + ψ × uzunluk × 20 K",
+      "formulaNote": "Bu modelde hava sızıntısı ve tek tek bağlantı noktalarının etkisi hesaba katılmıyor."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Birleşimlerde Çizgisel Isı Köprüsü grafiğine dön</a>. Yatay eksen birleşim uzunluğu (m), düşey eksen W. Kesikli çizgi Katsayı 0,05 W/(m·K) durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Birleşim uzunluğunu seç</a>. İki gri bölümü hizala. Renkli bölümlerin her birini 10 m daha uzun bir çizgi olarak oku.",
     "experiments": [
       {
         "title": "Birleşimsiz referans yüzey",
-        "predict": "Birleşim uzunluğu sıfırken iki cephe neden hâlâ ısı kaybeder?",
-        "do": "“Birleşim uzunluğu” sürgüsünde 0 m değerini seç. Katsayı 0,20 W/(m·K) ile Katsayı 0,05 W/(m·K) satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Birleşim uzunluğu 0 m değerinde Katsayı 0,20 W/(m·K) için 120 W, Katsayı 0,05 W/(m·K) için 120 W okunur.",
-        "explain": "Sıfır çizgisel katkıda ortak düz yüzey kaybı kalır. Grafiğin iki çizgisi bu yüzden sıfırdan başlamaz."
+        "predict": "Sürgüyü sıfıra çekince iki şeridin tamamı da kaybolacak mı?",
+        "do": "0 m’yi seç. Ortak kalan bölümün rengini ve değerini kaydet.",
+        "observe": "Renkli bölümler yok oluyor. İki gri şerit de 120 W gösteriyor.",
+        "explain": "Birleşimin ek katkısını sıfıra indirdin. Düz duvarlar hâlâ ısı kaybediyor."
       },
       {
         "title": "Yirmi metrelik kenar detayı",
-        "predict": "Yirmi metrede yalnız ek kayıp ile toplam kayıp nasıl ayrılır?",
-        "do": "“Birleşim uzunluğu” sürgüsünde 20 m değerini seç. Katsayı 0,20 W/(m·K) ile Katsayı 0,05 W/(m·K) satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Birleşim uzunluğu 20 m değerinde Katsayı 0,20 W/(m·K) için 200 W, Katsayı 0,05 W/(m·K) için 140 W okunur.",
-        "explain": "Katsayı farkı 0,15 W/(m·K) olup yirmi metre ve yirmi kelvinle çarpılınca 60 W ek fark verir."
+        "predict": "20 m’de iki ek kaybın oranı toplam kayıpların oranına eşit mi?",
+        "do": "20 m’yi seç. İki toplamdan da 120 W’ı çıkar, kalan değerleri birbirine böl.",
+        "observe": "Ek katkılar 80 W ve 20 W. Toplamlar ise 200 W ve 140 W.",
+        "explain": "Ek katkının oranı 4. İki değere de aynı 120 W eklendiğinde oran 200/140 ≈ 1,43 oluyor."
       },
       {
         "title": "Uzun birleşimde ayrışma",
-        "predict": "Uzunluk kırk metreye gelince detay farkı kaç watta çıkar?",
-        "do": "“Birleşim uzunluğu” sürgüsünde 40 m değerini seç. Katsayı 0,20 W/(m·K) ile Katsayı 0,05 W/(m·K) satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Birleşim uzunluğu 40 m değerinde Katsayı 0,20 W/(m·K) için 280 W, Katsayı 0,05 W/(m·K) için 160 W okunur.",
-        "explain": "Temel kayıp her iki tarafta aynı olduğu için farkı uzunlukla orantılı büyüyen birleşim terimleri belirler."
+        "predict": "Uzunluk 20 m’den 40 m’ye çıktığında iki cephe arasındaki fark nasıl değişir?",
+        "do": "20 m ve 40 m ayarlarında her defasında büyük toplamdan küçük toplamı çıkar.",
+        "observe": "İlk fark 200 − 140 = 60 W. İkinci fark 280 − 160 = 120 W.",
+        "explain": "Ortak 120 W fark hesabında birbirini götürür. Her metre 4 − 1 = 3 W fark yarattığından iki kat uzunlukta fark da iki katına çıkar."
       }
     ]
   },
   "wow": [
     {
-      "title": "Birleşimsiz referans yüzey",
-      "body": "Sıfır çizgisel katkıda ortak düz yüzey kaybı kalır. Grafiğin iki çizgisi bu yüzden sıfırdan başlamaz. Katsayı 0,20 W/(m·K) için 120 W, Katsayı 0,05 W/(m·K) için 120 W okunur."
+      "title": "Gri şeridin yaptığı",
+      "body": "Beş metrede ek kayıp 5 W’tan 20 W’a yükseldiğinde toplam 125 W’tan 140 W’a çıkar. Oranlar ile farkları aynı karşılaştırmada ayrı ayrı okumayı dene."
     },
     {
-      "title": "Yirmi metrelik kenar detayı",
-      "body": "Katsayı farkı 0,15 W/(m·K) olup yirmi metre ve yirmi kelvinle çarpılınca 60 W ek fark verir. Katsayı 0,20 W/(m·K) için 200 W, Katsayı 0,05 W/(m·K) için 140 W okunur."
+      "title": "Köşe saymak yeter mi?",
+      "body": "İki cephenin köşe sayısı aynı olabilir. Biri daha yüksekse düşey köşe çizgisi daha uzundur. Birleşim hesabında bu ayrım önem taşır."
     },
     {
-      "title": "Uzun birleşimde ayrışma",
-      "body": "Temel kayıp her iki tarafta aynı olduğu için farkı uzunlukla orantılı büyüyen birleşim terimleri belirler. Katsayı 0,20 W/(m·K) için 280 W, Katsayı 0,05 W/(m·K) için 160 W okunur."
+      "title": "Wattı saate bağla",
+      "body": "İki cephe arasında 60 W sabit kayıp farkı varsa on saatte 600 Wh enerji farkı oluşur. Sıcaklık farkı gün içinde değişirse süreleri ayrı ayrı ele al."
     }
   ],
   "worked": {
-    "title": "Yirmi metrelik kenar detayı",
-    "prompt": "İki çizimde de yüzeylerden hesaplanan temel ısı kaybı 120 W. İç ve dış ortam arasında 20 K sıcaklık farkı var. Kenar birleşimlerinin çizgisel ek katsayısı bir detayda 0,20 W/(m·K), diğerinde 0,05 W/(m·K). Birleşim uzunluğu 20 m için Katsayı 0,20 W/(m·K) ve Katsayı 0,05 W/(m·K) değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Çizginin katsayısını geriye doğru bul",
+    "prompt": "Bir cephede 30 m boyunca aynı birleşim var. Düz duvar hesabı 120 W, birleşimli hesap 150 W gösteriyor. Sıcaklık farkı 20 K iken ψ kaçtır?",
     "steps": [
-      "Birleşim uzunluğu 20 m için iki durumu aynı birimle yaz. Toplam kayıp gücü = 120 W + ψ × birleşim uzunluğu × 20 K. ψ çizgisel ek ısı geçiş katsayısıdır.",
-      "Yirmi metrede ilk birleşim 0,20 × 20 × 20 = 80 W, ikincisi 20 W ekler. Düz yüzeylerle toplamlar 200 W ve 140 W olur.",
-      "Çizelgenin 20 m satırında hesabı denetle. Katsayı 0,20 W/(m·K) için 200 W, Katsayı 0,05 W/(m·K) için 140 W okunur."
+      "Birleşime düşen fazlayı ayır. 150 − 120 = 30 W.",
+      "Bir metreye düşen katkı 30 W / 30 m = 1 W/m.",
+      "Sıcaklık farkını hesaptan çıkar. 1 W/m değerini 20 K’ye böl."
     ],
-    "result": "Katsayı 0,20 W/(m·K) için 200 W, Katsayı 0,05 W/(m·K) için 140 W okunur. Katsayı farkı 0,15 W/(m·K) olup yirmi metre ve yirmi kelvinle çarpılınca 60 W ek fark verir."
+    "result": "Katsayı 0,05 W/(m·K). Bunu 30 m ve 20 K ile çarpıp 120 W’a eklediğinde yeniden 150 W bulursun."
   },
   "misconceptions": [
     {
-      "myth": "Isı köprüsü katsayısı doğrudan toplam watt verir.",
-      "truth": "Katsayı uzunluk ve sıcaklık farkıyla çarpılınca ek güç bulunur."
+      "myth": "Birleşimi iki kat uzatmak bütün kaybı ikiye katlar.",
+      "truth": "Sabit kalan yüzey kaybı 120 W. Bu örnekte iki katına çıkan yalnızca birleşimin getirdiği ek kayıp."
     },
     {
-      "myth": "Isı köprüsü kaldırılırsa yüzeyden kayıp da biter.",
-      "truth": "Düz yüzey kaybı iki detayda da ayrı bir temel terimdir."
+      "myth": "Çizgisel katsayı duvarın her metrekaresine uygulanır.",
+      "truth": "ψ için uzunluğu metreyle ölçersin. Alanı kullandığın düz yüzey hesabında birimler farklıdır."
     }
   ],
   "glossary": [
     {
       "term": "Çizgisel ısı köprüsü",
-      "definition": "Birleşim boyunca düz yüzey hesabından sapan ek ısı geçişi."
+      "definition": "Birleşim boyunca ısı akışının düz yüzey hesabından farklılaştığı bölge."
     },
     {
       "term": "Çizgisel katsayı",
-      "definition": "Birim uzunluk ve sıcaklık farkı başına ek ısı geçiş gücü."
+      "definition": "Referans yüzey hesabına göre birim uzunluk ve birim sıcaklık farkı başına ısı geçişindeki değişim."
     },
     {
       "term": "Referans yüzey",
-      "definition": "Düz yüzey kaybını hesaplarken kullanılan ölçüm sınırı."
+      "definition": "Birleşimin etkisini ayırmak için temel hesapta kullanılan düz yüzey."
     },
     {
       "term": "Sıcaklık farkı",
-      "definition": "Akışı yönlendiren iki ortam arasındaki sıcaklık ayrımı."
+      "definition": "Bu örnekte iç ve dış ortam sıcaklıklarının birbirinden ayrıldığı miktar."
     },
     {
       "term": "Noktasal köprü",
-      "definition": "Etkisi bir çizgi boyunca sürmeyen yerel ek ısı geçişi."
+      "definition": "Tek bir bağlantı yeri gibi sınırlı bir noktada ısı geçişini değiştiren ayrıntı."
     }
   ],
   "bridge": {
-    "heading": "Bir sonraki araştırma sorusu",
+    "heading": "İki odada neyi sabit tutardın?",
     "body": [
-      "Köşe birleşimi çok olan bir planı düz bir planla karşılaştırırken alan çizelgesinin yanına hangi uzunluk dökümünü eklersin? Referans yüzey ölçüleri iki detay için aynıdır. Noktasal köprüler, hava kaçışı ve yüzey sıcaklığı dikkate alınmadı. Katsayılar örnek bir karşılaştırma içindir."
+      "İki odanın gece boyunca harcadığı enerjiler farklı çıktı. Farkı birleşimlere bağlamadan önce pencere alanı, sıcaklık değişimi ve hava sızıntısı hakkında hangi ölçümleri isterdin?"
     ],
     "topics": [
       "Çizgisel ısı köprüsü",
@@ -127,46 +129,46 @@ window.ACELYA_DIGEST["birlesimlerde-isil-kopru"] = {
   },
   "quiz": [
     {
-      "question": "İki detayın farkını tek başına hangi ifade verir?",
+      "question": "20 K sıcaklık farkında 0,05 W/(m·K) katsayılı her metre kaç watt ekler?",
       "options": [
-        "Katsayı farkı × uzunluk × sıcaklık farkı",
-        "Sadece cephe alanı",
-        "120 W × uzunluk"
+        "0,05 W",
+        "1 W",
+        "4 W"
       ],
-      "answer": 0,
-      "explanation": "Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar. Aynı alan ve sıcaklık farkı toplam kaybı tek başına belirlemez. Katsayı farkı 0,15 W/(m·K) olup yirmi metre ve yirmi kelvinle çarpılınca 60 W ek fark verir."
+      "answer": 1,
+      "explanation": "Birim uzunluk için 0,05 × 20 = 1 W bulunur."
     },
     {
-      "question": "Birleşimlerde Çizgisel Isı Köprüsü örneğinde Birleşim uzunluğu 0 m iken “Katsayı 0,05 W/(m·K)” için hangi değer elde edilir?",
+      "question": "Temel kayıp 120 W. Birleşim her metrede 4 W ekliyorsa 10 m’de toplam kaç watt olur?",
       "options": [
-        "120 W",
-        "180 W",
-        "300 W"
+        "40 W",
+        "124 W",
+        "160 W"
       ],
-      "answer": 0,
-      "explanation": "Toplam kayıp gücü = 120 W + ψ × birleşim uzunluğu × 20 K. ψ çizgisel ek ısı geçiş katsayısıdır. Katsayı 0,20 W/(m·K) için 120 W, Katsayı 0,05 W/(m·K) için 120 W okunur."
+      "answer": 2,
+      "explanation": "Önce 10 × 4 = 40 W ek katkıyı bul, sonra 120 W ekle."
     },
     {
-      "question": "Birleşimlerde Çizgisel Isı Köprüsü örneğinde Birleşim uzunluğu 40 m iken “Katsayı 0,20 W/(m·K)” için hangi değer elde edilir?",
+      "question": "İki çizginin ek kayıpları 4 ve 1 W/m. 20 m birleşimde toplamlar arasındaki fark kaç watt olur?",
       "options": [
-        "280 W",
-        "420 W",
-        "700 W"
+        "60 W",
+        "80 W",
+        "120 W"
       ],
       "answer": 0,
-      "explanation": "Toplam kayıp gücü = 120 W + ψ × birleşim uzunluğu × 20 K. ψ çizgisel ek ısı geçiş katsayısıdır. Katsayı 0,20 W/(m·K) için 280 W, Katsayı 0,05 W/(m·K) için 160 W okunur."
+      "explanation": "Ortak yüzey kaybı farkı etkilemez. Metre başına 3 W fark, 20 m’de 60 W eder."
     }
   ],
   "next": [
     {
       "href": "isi-transferi.html",
       "title": "Isının İzlediği Yollar",
-      "why": "Isının İzlediği Yollar dersindeki örneği bu çalışmada kullandığın çizgisel ısı köprüsü kavramıyla ilişkilendir."
+      "why": "Düz duvar boyunca iletimle geçen ısıyı malzeme ve kalınlık üzerinden hesapla."
     },
     {
       "href": "mimarlik-tarihi-ve-yapi.html",
       "title": "Mimarlık Tarihi ve Yapı",
-      "why": "Mimarlık Tarihi ve Yapı dersindeki örneği bu çalışmada kullandığın çizgisel ısı köprüsü kavramıyla ilişkilendir."
+      "why": "Bir cephede döşeme kenarlarının dış duvarla nasıl birleştiğini çizimden oku."
     }
   ],
   "sources": [
@@ -181,5 +183,17 @@ window.ACELYA_DIGEST["birlesimlerde-isil-kopru"] = {
       "note": "Birleşim detaylarının çizgisel ısı kaybına etkisini örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "10 m": {
+      "at": 500,
+      "question": "Beş metrede oluşan 15 W farkı hangi iki sayıdan çıkardın? Kalan beş metreyi eklerken 120 W’ı nasıl hesaba kattın?",
+      "description": "İlk 5 m tarandı. Soldaki şerit 120 + 20 W, sağdaki 120 + 5 W gösteriyor."
+    },
+    "5 m": {
+      "at": 500,
+      "question": "Tarama bittiğinde hangi renkli bölümler iki katına uzayacak? Şeritlerin tamamı neden iki katına çıkmayacak?",
+      "description": "Tarama 2,5 m’ye ulaştı. Ek kayıplar 10 ve 2,5 W. İki şeridin ilk 120 W’lık bölümleri aynı."
+    }
+  }
 };

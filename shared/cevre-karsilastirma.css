@@ -1,5 +1,8 @@
 .cevre-lab { --cevre-a: #5eead4; --cevre-b: #fbbf24; }
 [data-theme="light"] .cevre-lab { --cevre-a: #006a60; --cevre-b: #904300; }
+/* Daha yüksek ısı kaybı animasyonda ve iki atölye görünümünde de sıcak renkle çizilir. */
+[data-page="birlesimlerde-isil-kopru"] .cevre-lab { --cevre-a: #fbbf24; --cevre-b: #5eead4; }
+[data-theme="light"] [data-page="birlesimlerde-isil-kopru"] .cevre-lab { --cevre-a: #904300; --cevre-b: #006a60; }
 .cevre-lab .cevre-panel { max-width: 48rem; }
 .cevre-lab fieldset { min-width:0; margin:1.25rem 0; padding:.7rem 1rem .25rem; border:1px solid var(--border); border-radius:.5rem; }
 .cevre-lab legend { padding:0 .35rem; font-weight:600; }
@@ -16,3 +19,15 @@ body.app-page .cevre-lab canvas { display:block; width:100%; max-width:100%; hei
 body.app-page .cevre-lab table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.9rem; }
 body.app-page .cevre-lab :is(td,th) { padding:.45rem; overflow-wrap:anywhere; text-align:start; }
 .cevre-lab .cevre-selected { outline:2px solid var(--cevre-a); outline-offset:-2px; }
+.cevre-lab .cevre-kesit {
+  display:block;
+  width:100%;
+  max-width:37.5rem;
+  margin-inline:auto;
+  background:#102430;
+  border-radius:.8rem;
+  font-family:system-ui, sans-serif; font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.cevre-lab .cevre-aciklama { display:block; margin-top:.35rem; font-weight:400; }
+.cevre-lab .cevre-kesit ~ details summary { padding-block:.6rem; }

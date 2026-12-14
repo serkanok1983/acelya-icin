@@ -691,7 +691,7 @@ window.ACELYA_CATALOG = {
   },
   "atmosfer-ve-hava": {
     "title": "Atmosfer ve Hava: Basınçtan Buluta, Buluttan Rüzgâra",
-    "tagline": "Havanın kütlesinin yarısı ilk 5,5 km'dedir, yükselen hava her kilometrede yaklaşık 10 derece soğur ve rüzgâr alçak basınca doğru değil, izobarlara paralel eser. Hepsi birkaç denklemden çıkar.",
+    "tagline": "Bir litre kuru havayı yamaç boyunca izleyip hacmini ve sıcaklığını ölç. Hava genişlerken enerjisi nereye gidiyor? Bulut hangi yükseklikte başlıyor?",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1417,7 +1417,7 @@ window.ACELYA_CATALOG = {
   },
   "birlesimlerde-isil-kopru": {
     "title": "Birleşimlerde Çizgisel Isı Köprüsü",
-    "tagline": "Aynı yüzey alanına sahip iki cephede birleşim detayı ısı kaybını nasıl değiştirir? Çizgisel ısı köprüsü hesabı, birleşimin düz yüzey hesabına getirdiği ek ısı geçişini uzunluğu boyunca toplar.",
+    "tagline": "İki cephede duvar alanı aynı. Döşemenin duvara değdiği çizgiyi uzat. Her metre, yüzeyden hesapladığın ısı kaybına kaç watt ekliyor?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1431,7 +1431,7 @@ window.ACELYA_CATALOG = {
   },
   "bisiklet-erisim-izi": {
     "title": "Bisikletle Erişim ve Yol Ağı",
-    "tagline": "Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir.",
+    "tagline": "İki bisikletin sayacı da 2 km gösteriyor. Biri evden yalnız 1.250 metre uzaklaşmış. Sokakları izleyip farkın nereden geldiğini bul.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1476,7 +1476,7 @@ window.ACELYA_CATALOG = {
   },
   "biyomekanik-ve-eklem-kaldiraci": {
     "title": "Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet",
-    "tagline": "Elde tutulan 2 kg’lık yük yaklaşık 20 N ağırlığındadır. Yatay ön kolu dengede tutan kas nasıl bundan kat kat büyük bir kuvvet uygulayabilir? Dirseğe göre kuvvetleri ve moment kollarını karşılaştır.",
+    "tagline": "Ön kolun dönerken ağırlık oku aynı boyda kalıyor. Sarı çizgiyi ölç ve yükü dirseğe yaklaştırınca döndürme etkisinin nasıl değiştiğini bul.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -1851,7 +1851,7 @@ window.ACELYA_CATALOG = {
   },
   "dalga-superpozisyonu": {
     "title": "Dalga Süperpozisyonu: Sesle Sessizlik Yapmak",
-    "tagline": "İki dalga karşılaşınca yalnızca toplanır. Bu tek kural girişimi, duran dalgayı, vuruyu ve dalga paketini doğurur; laboratuvarda dördünü de ölç ve kuramla karşılaştır.",
+    "tagline": "Bir ipte karşılaşan iki atmayı durdur. İp dümdüz göründüğünde hız okları ne söylüyor? Bir sonraki kareyi kestir, sonra aynı toplamayı iki sesle dene.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4798,7 +4798,7 @@ window.ACELYA_CATALOG = {
   },
   "kapasite-faktoru-ve-tam-yuk-saati": {
     "title": "Kapasite Faktörü ve Tam Yük Saati",
-    "tagline": "Bir santral günün kaç saatinde çalıştıysa kapasite faktörü o paya mı eşittir? Kapasite faktörü, üretilen enerjinin bütün dönem boyunca anma gücünde üretilebilecek enerjiye oranıdır.",
+    "tagline": "Aynı saatte açılan iki santralin sayaçlarını izle. Yarım dolu kutuları eşleştirip kaç tam yük saati elde ettiğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4812,7 +4812,7 @@ window.ACELYA_CATALOG = {
   },
   "kapida-binis-ve-durus": {
     "title": "İki Kapıda Biniş Süresi",
-    "tagline": "Aynı yirmi dört yolcu iki kapıya dağıldığında araç ne zaman hareket edebilir? İki paralel kapı kullanıldığında araç, son yolcuyu geçiren kapıyı bekler.",
+    "tagline": "Ön kapıda 20 yolcu, arkada dört. Dört kişi sıra değiştirirse otobüs kaç saniye erken kalkar? İki kuyruğu aynı saatle izle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4874,7 +4874,7 @@ window.ACELYA_CATALOG = {
   },
   "karbon-dongusu-ve-rezervuarlar": {
     "title": "Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi",
-    "tagline": "Dört öğretim kutusunda karbon stokları ve akıları izleyin: emisyon E ile bir yıllık adım, τ = A/çıkış ile kalma süresi ve sabit α ile havadaki kalım. Sayılar GtC öğretim büyüklüğüdür; iklim politikası sonucu üretilmez.",
+    "tagline": "Bir karbon atomunun havadan yaprağa gidip dönüşünü izle. Bir yılda yüzlerce gigaton karbon yer değiştirirken atmosferdeki toplam nasıl aynı kalabilir?",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -5013,7 +5013,7 @@ window.ACELYA_CATALOG = {
   },
   "kent-planlama": {
     "title": "Bir Şehirde Kim Nereye Ulaşır?",
-    "tagline": "Kurgusal bir yaya ağında en kısa yolu bulun. Bir köprü eklemenin okula erişimi hangi mahallede iyileştirdiğini görün.",
+    "tagline": "Nehir okul yolunu nerede uzatıyor? Geçidin yerini değiştir, yürüdüğün yolu ölç. Bir köprünün hangi mahalleye kaç dakika kazandırdığını hesapla.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 22,
@@ -5110,7 +5110,7 @@ window.ACELYA_CATALOG = {
   },
   "kimyasal-kinetik": {
     "title": "Kimyasal Kinetik: Tepkimelerin Saati",
-    "tagline": "Şeker yanmak 'ister' ama yerinden kıpırdamaz. Hız yasasını eğriden ve başlangıç hızlarından ölç, Arrhenius doğrusundan Eₐ çıkar, ara ürünlü mekanizmada ve katalizörde kuramı sına.",
+    "tagline": "İki enerji eğrisini bu kez sağdan sola oku. Katalizör tepeyi alçaltınca ileri ve geri yöndeki engelleri, ardından iki uç arasındaki farkı karşılaştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5451,7 +5451,7 @@ window.ACELYA_CATALOG = {
   },
   "kozmoloji-ve-evrenin-genislemesi": {
     "title": "Kozmoloji: Kırmızıya Kayma ve Kozmik Arka Plan",
-    "tagline": "Bir gökadanın ışığı bize varana dek uzayın kendisi gerilir. Tayf çizgilerindeki oransal kaymayı, kozmik arka planın soğumasını ve karanlık madde halesinin izini üç laboratuvarda birleştirin.",
+    "tagline": "Bir ışık dalgasının iki tepesi arasını ölç. Gökadalar birbirinden uzaklaştıkça dalga boyu nasıl değişir? Aynı tayfta ikinci bir çizginin yerini tahmin et.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5553,7 +5553,7 @@ window.ACELYA_CATALOG = {
   },
   "kromatografi-ve-ayirma-yontemleri": {
     "title": "Kromatografi: Tutunma, Seçicilik ve Piklerin Yarışı",
-    "tagline": "Bir yaprak özütündeki gizli pigmentlerden ayna görüntüsü ilaç izomerlerine kadar karışımlar nasıl ayrılır? TLC'de R_f dengesini, kolonda teorik plaka sayısını ve Purnell denklemini birlikte sınayın.",
+    "tagline": "Tek bir leke üç renge ayrılıyor. Çözücüyü değiştir, sarı lekenin yolunu ölç ve öteki iki lekenin neden birbirine yaklaştığını incele.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5616,7 +5616,7 @@ window.ACELYA_CATALOG = {
   },
   "kuantum-hesaplama": {
     "title": "Kuantum Hesaplama: Kübit, Dolanıklık ve Girişim",
-    "tagline": "Bir kübit, ölçülene kadar bir küre üzerindeki oktur; iki kübit, hiçbir klasik talimatın taklit edemediği biçimde birbirine bağlanabilir. Kuantum algoritmaları bu genliklerin girişimiyle çalışır, sihirle değil.",
+    "tagline": "İki yarım ok bir çıkışta birleşiyor, ötekinde birbirini götürüyor. Araya Z kapısını koy. Tek bir işaret, ölçüm sonucunu nasıl değiştirir?",
     "field": "Bilgisayar Bilimi",
     "level": "Lisans",
     "minutes": 40,
@@ -6426,7 +6426,7 @@ window.ACELYA_CATALOG = {
   },
   "meydanda-golgeli-oturma": {
     "title": "Meydanda Gölge ve Koltuk-Saat",
-    "tagline": "İki saat gölge yapan bir örtü, meydanı kullananlara kaç saatlik gölgeli oturma sunar? Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür.",
+    "tagline": "Gölge iki saat sürüyor. Peki o sırada banklarda kim var? On koltuğun dolu olduğu saatleri gölgenin geçtiği aralıkla karşılaştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6578,7 +6578,7 @@ window.ACELYA_CATALOG = {
   },
   "molekul-sekli": {
     "title": "Molekül Şekli: Elektron Çiftlerinin Yer Kavgası",
-    "tagline": "Su neden bükük, karbondioksit neden dümdüz? Elektron bölgelerini bir kürede birbirini itmeye bırak, açıları ölç; sonra aynı modelin nerede tuttuğunu, nerede ıskaladığını deneyle karşılaştır.",
+    "tagline": "Su ve karbondioksitte ortadaki atomu bul. Bağ açısını ölç, iki çekim okunu uç uca taşı. Hangi molekülde başlangıç noktasına döneceksin?",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6885,7 +6885,7 @@ window.ACELYA_CATALOG = {
   },
   "okyanus-ve-gelgitler": {
     "title": "Okyanus ve Gelgitler: Çekim Farkından Tsunamiye",
-    "tagline": "Güneş Dünya'yı Ay'dan 179 kat güçlü çeker, ama gelgiti Ay yönetir. Gelgit çekimin değil çekim farkının işidir; aynı okyanusta tuz ve sıcaklık suyu katmanlara ayırır, derinlik dalganın hızını belirler.",
+    "tagline": "Ay, Dünya’nın iki kıyısını da kendine çeker. Merkezin hareketini hesaba katınca oklardan biri neden tersine döner? Ay’ı uzaklaştırıp farkı ölç.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7510,7 +7510,7 @@ window.ACELYA_CATALOG = {
   },
   "pompajli-depolamada-enerji": {
     "title": "İki Hazne Arasında Depolanan Enerji",
-    "tagline": "Üst hazneye kaldırılmış suyun enerjisi ile geri alınan elektrik neden farklıdır? Su kütlesi sabitse depolanan enerji yükseklik farkıyla doğrusal artar.",
+    "tagline": "İki hazneyi ayıran yüksekliği değiştir. Su aşağıya inerken açığa çıkan enerjinin ne kadarının elektriğe dönüştüğünü izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8056,7 +8056,7 @@ window.ACELYA_CATALOG = {
   },
   "ruzgar-hizinin-dagilimi": {
     "title": "Aynı Ortalama Hızda İki Rüzgâr",
-    "tagline": "Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır.",
+    "tagline": "İki gün de ortalama 6 m/s rüzgâr var. Sabahı biraz yavaşlatıp öğleden sonrayı aynı ölçüde hızlandır. Hava ne kadar güç taşıyor?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9226,7 +9226,7 @@ window.ACELYA_CATALOG = {
   },
   "tibbi-goruntuleme-fizigi": {
     "title": "Tıbbi Görüntüleme Fiziği: Bedenin İçini Görmenin Beş Yolu",
-    "tagline": "Röntgen, BT, ultrason, MR ve PET'in fiziği: zayıflama yasası, geri izdüşüm, yankı zamanı, Larmor frekansı ve 511 keV'lik foton çiftleri. Her bölümde ölçülen ile kuram yan yana; tanı ya da tetkik önerisi yok.",
+    "tagline": "Ultrasonda yankının saatini oku. Aynı sesi iki derinlikte izle. Röntgen, BT, MR ve PET’te hangi ölçümün bir görüntüye dönüştüğünü karşılaştır.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -9904,7 +9904,7 @@ window.ACELYA_CATALOG = {
   },
   "yerinde-elektrik-kullanimi": {
     "title": "Güneş Elektriğini Yerinde Kullanmak",
-    "tagline": "Bir binanın günlük üretimi tüketimine eşit olsa bile neden akşam dışarıdan enerji alır? Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır.",
+    "tagline": "Çatı 12 kWh üretiyor, ev 12 kWh tüketiyor. Bir cihazın çalışma saatini değiştirip güneş batınca sayacın hangi yönde ilerlediğini izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9918,7 +9918,7 @@ window.ACELYA_CATALOG = {
   },
   "yildiz-yasam-dongusu": {
     "title": "Yıldızların Hayatı: Kaderi Kütle Yazar",
-    "tagline": "Işıtma, sıcaklık ve yarıçapı L = 4πR²σT⁴ ile birbirine bağla; yıldızları H-R diyagramına yerleştir, kütleden ömrü hesapla ve basit üs yasasının nerede yanıldığını kaynak tablolarıyla gör.",
+    "tagline": "Bir yıldız büyürken yüzeyi soğuyor. Yine de daha çok enerji yayabilir mi? Büyüyen yüzeyi karelerle ölç, sıcaklığın etkisini her karenin içinde izle.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 35,

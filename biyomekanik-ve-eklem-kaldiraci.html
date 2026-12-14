@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet</title>
-  <meta name="description" content="Dirsek örneğinde üçüncü sınıf kaldıracın neden kas kuvvetini yükün çok üzerine çıkardığını, kaldıraç sınıflarını ve durgun tutuşta eklem tepkisini iki boyutlu statik denklemle inceleyin.">
+  <meta name="description" content="Ön kolun dönerken ağırlık oku aynı boyda kalıyor. Sarı çizgiyi ölç ve yükü dirseğe yaklaştırınca döndürme etkisinin nasıl değiştiğini bul.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -45,7 +45,7 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet</h1>
-      <p>İskelet–kas düzeni çoğu ekleme bir kaldıraç yüklenir: kas kuvveti, yükün ağırlığı ve her birinin dirseğe uzaklığı moment denklemini belirler. Burada tek bir eklem üzerinde statik dengeyi kuruyoruz; bu sayfa tıbbi tavsiye veya tanı aracı değildir.</p>
+      <p>Bir kitabın ağırlığını biliyorsun. Onu dengede tutan pazı kasının kuvvetini bulmak için her iki kuvvetin dirseğe göre moment kolunu da ölç. Bu statik denge modeli tanı koymaz ve tıbbi tavsiye vermez.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#dirsek">Dirsek ve biceps kuvveti</a>
@@ -56,7 +56,7 @@
 
     <section id="dirsek" class="lesson-lab" aria-labelledby="dirsek-title">
       <h2 id="dirsek-title">Dirsek: üçüncü sınıf kaldıraç</h2>
-      <p>Ön kolu yatay düzlemde tutarken biceps, üst kol üzerinde noktadan çeker; eklem dirsek dayanağıdır, yük elde. Dirsek açısı θ ön kolun üst kola göre fleksiyonudur; yatay ön kol için θ = 90° ve sin θ = 1, τ = F d ilişkisiyle moment kolu tam kullanılır.</p>
+      <p>θ açısını düşeyden ölç. Ön kol yatayken θ = 90° olur. Bu konumda elin dirseğe uzaklığının tamamı ağırlığın moment koluna katkıda bulunur. Açıyı küçültünce yatay uzaklık nasıl değişiyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -251,7 +251,7 @@
         <li><a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax · Vücut kaldıraç düzenleri (Anatomy and Physiology 2e)</a></li>
         <li><a href="https://en.wikipedia.org/wiki/Lever#Classes_of_levers">Wikipedia · Kaldıraç sınıfları</a></li>
         <li><a href="https://www.britannica.com/science/biomechanics">Encyclopaedia Britannica · Biyomekanik</a></li>
-        <li><a href="https://www.nobelprize.org/prizes/medicine/1939/hill/facts/">Nobel · A. V. Hill (kas mekaniği)</a></li>
+        <li><a href="https://www.nobelprize.org/prizes/medicine/1922/hill/facts/">Nobel · A. V. Hill (kas mekaniği)</a></li>
       </ul>
     </section>
   </main>
@@ -644,13 +644,16 @@
       panel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    new ResizeObserver(() => {
-      document.querySelectorAll("#dirsek canvas, #sinif canvas, #denge canvas").forEach((c) => {
-        const panel = c.closest(".lesson-lab");
-        if (!panel) return;
-        panel.querySelector("form")?.dispatchEvent(new Event("input", { bubbles: true }));
+    // Defterde bir satır açmak sayfanın boyunu değiştirir. Yalnız boyutu
+    // değişen çizimi, tarayıcı yerleşimi tamamladıktan sonra yenile.
+    const diagramObserver = new ResizeObserver(entries => {
+      requestAnimationFrame(() => {
+        for (const { target } of entries) {
+          target.closest(".lesson-lab")?.querySelector("form")?.dispatchEvent(new Event("input", { bubbles: true }));
+        }
       });
-    }).observe(document.querySelector(".lesson"));
+    });
+    document.querySelectorAll("canvas.bm-diagram").forEach(c => diagramObserver.observe(c));
 
     new MutationObserver(() => {
       document.querySelectorAll("#dirsek form, #sinif form, #denge form").forEach((form) => {

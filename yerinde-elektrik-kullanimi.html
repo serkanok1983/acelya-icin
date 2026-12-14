@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Güneş Elektriğini Yerinde Kullanmak · Açelya’nın Yeri</title>
-  <meta name="description" content="Bir binanın günlük üretimi tüketimine eşit olsa bile neden akşam dışarıdan enerji alır? Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır.">
+  <meta name="description" content="Çatı 12 kWh üretiyor, ev 12 kWh tüketiyor. Bir cihazın çalışma saatini değiştirip güneş batınca sayacın hangi yönde ilerlediğini izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -15,21 +15,21 @@
 </head>
 <body class="app-page" data-page="yerinde-elektrik-kullanimi">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Güneş Elektriğini Yerinde Kullanmak</h1><p>Bir binanın günlük üretimi tüketimine eşit olsa bile neden akşam dışarıdan enerji alır?</p></header>
+    <header class="lesson-intro"><h1>Güneş Elektriğini Yerinde Kullanmak</h1><p>Ev bugün tam tükettiği kadar elektrik üretti. Öyleyse güneş batınca şebekeden neden elektrik çekiyor?</p></header>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="kWh" data-unit="kWh" aria-labelledby="karsilastirma-baslik">
-      <h2 id="karsilastirma-baslik">Gündüz ile gece arasında paylaşım</h2>
-      <p>Binanın gündüz güneş üretimi 12 kWh, gece üretimi sıfır. Toplam günlük tüketim de 12 kWh. Tüketimin ne kadarını güneşli saatlere taşıyacağını seç. Pil bulunmadığı için gündüz artan enerji şebekeye gider.</p>
+      <h2 id="karsilastirma-baslik">Güneşi hangi saatte kullanıyorsun?</h2>
+      <p>Çatı gündüz 12 kWh üretiyor. Günlük tüketim de 12 kWh. Sürgüyle bunun ne kadarını gündüze alacağını seç. Kalan tüketim geceye düşsün.</p>
       <div class="cevre-panel">
         <fieldset><legend><label for="girdi">Gündüze alınan tüketim (kWh)</label></legend>
           <output for="girdi">6 kWh</output>
           <input aria-label="Gündüze alınan tüketim" id="girdi" type="range" min="0" max="4" value="2" step="1">
         </fieldset>
         <figure>
-          <figcaption>Gündüze alınan tüketim (kWh) boyunca kWh cinsinden karşılaştırma</figcaption>
+          <figcaption>Tüketim gündüze kaydıkça evde kullanılan ve şebekeden alınan enerji (kWh)</figcaption>
           <p class="cevre-key"><span>Yerinde kullanılan üretim</span><span>Şebekeden alınan enerji</span></p>
           <canvas aria-hidden="true"></canvas>
         </figure>
-        <p data-reading aria-live="polite">Yerinde kullanılan üretim için 6 kWh, Şebekeden alınan enerji için 6 kWh okunur.</p>
+        <p data-reading aria-live="polite">Gündüz 6 kWh evde kullanılır, gece 6 kWh şebekeden alınır.</p>
         <details><summary>Değer tablosu</summary>
           <table><caption>Güneş Elektriğini Yerinde Kullanmak · kWh</caption>
             <thead><tr><th scope="col">Gündüze alınan tüketim (kWh)</th><th scope="col">Yerinde kullanılan üretim</th><th scope="col">Şebekeden alınan enerji</th></tr></thead>
@@ -43,7 +43,7 @@
         </details>
       </div>
     </section>
-    <section><h2>Hesabın dayanağı</h2><p>Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır. Günlük toplamların eşit olması tek başına güneş elektriğinin tamamının içeride kullanılmasını sağlamaz.</p><p>Yerinde kullanım = en küçük(12, gündüz talebi). Şebekeden alım = 12 − gündüz talebi, çünkü gece üretim yoktur.</p><p>Günün yalnız iki zaman dilimi vardır. Her dilimde üretim ve yükün eşzamanlı olduğu varsayılır. Saatlik dalgalanmalar, dönüşüm kaybı ve elektrik fiyatı hesaba girmez.</p></section>
+    <section><h2>Neden iki grup var?</h2><p>Üretim grubu elektriğin nereye gittiğini, tüketim grubu nereden geldiğini gösteriyor. Ev işaretli kutular her iki hesapta da aynı elektriği temsil ediyor.</p><p>Gündüz 9 kWh kullanırsan dışarıya 3 kWh kalır. Geceki 3 kWh şebekeden gelir.</p><p>Modelde pil yok. Gündüz kullanılan elektrikle güneş üretiminin o süre boyunca örtüştüğünü varsayıyoruz.</p></section>
   </main>
 </body>
 </html>

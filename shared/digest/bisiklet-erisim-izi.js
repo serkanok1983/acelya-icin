@@ -5,82 +5,83 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir.",
-  "hook": "Aynı sürede aynı hızla yol alan iki bisikletli neden haritada farklı uzaklıklara erişir? İki mahallede bisikletli dakikada 200 metre ilerliyor.",
-  "predict": "Sürüş bitince daha dolambaçlı ağda kuş uçuşu kaç metreye erişilebilir?",
+  "tagline": "İki bisikletin sayacı da 2 km gösteriyor. Biri evden yalnız 1.250 metre uzaklaşmış. Sokakları izleyip farkın nereden geldiğini bul.",
+  "hook": "Eve dönmek için iki kilometre pedal çevirdin. Haritada başlangıçla bitiş arasına düz bir çizgi çekince 1.250 metre ölçüyorsun. Kalan 750 metre nerede?",
+  "predict": "Altın renkli rotanın sonunda sayaç kaç metre gösterecek? Başlangıca düz bir çizgi çeksen kaç metre ölçersin?",
   "transfer": {
-    "prompt": "Haritada iki kilometre uzaktaki kütüphaneye gitmek için nehir yüzünden üç kilometre pedal çeviriyorsun. Yeni köprüyle yol 2,4 kilometreye iniyor. Saatte 12 kilometre hızla kaç dakika kazanırsın?",
-    "answer": "Eski rotanın dolambaç katsayısı 1,5, yenisininki 1,2 olur. Saatte 12 kilometre, dakikada 200 metre demektir. Yol 600 metre kısaldığı için üç dakika kazanırsın."
+    "prompt": "Park evinden kuş uçuşu 900 metre uzakta. Sayacın parkta 1,35 km gösteriyor. Yeni geçit sürüşü 270 metre kısaltırsa katsayı nasıl değişir?",
+    "answer": "İlk katsayı 1.350 / 900 = 1,5. Geçitle yol 1.080 metre olur. Park aynı yerde olduğundan payda 900 kalır. Yeni katsayı 1.080 / 900 = 1,2 çıkar."
   },
-  "bigIdea": "Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir. Bu mesafeyi dolambaç katsayısına bölmek iki nokta arasındaki doğrusal uzaklığı verir.",
+  "bigIdea": "Yolu virajlarıyla ölçtüğünde sayacın gösterdiği mesafeyi bulursun. Başlangıçla varışı düz bir çizgiyle birleştirdiğinde ise kuş uçuşu uzaklığı ölçersin. İlkini ikinciye bölersen dolambaç katsayısını elde edersin.",
   "story": [
-    "İki mahallede bisikletli dakikada 200 metre ilerliyor. Birinci ağda en kısa kullanılabilir yol kuş uçuşu uzaklığın 1,2 katı. İkinci ağda nehir geçişleri nedeniyle bu katsayı 1,6 oluyor. Kısa bir sürüşte bile iki mahallede erişim farkı görülür mü?",
-    "Mahallendeki iki okul eşit kuş uçuşu uzaklıktaysa hangi bağlantının yol süresini uzattığını güzergâh üstünde nasıl gösterebilirsin? Katsayı, yön ve varış noktasına göre değişebilir. Dairesel bir erişim alanı çıkarılmıyor. Yokuş, trafik ve bisiklet park süresi modele katılmadı. Süre artınca iki doğrusal erişim uzaklığı arasındaki fark ne olur?"
+    "Kütüphanenin kapısını nehrin öbür kıyısından görebiliyorsun. Haritada aranız birkaç yüz metre. Bisikletle önce köprüye kadar gitmen, karşıya geçip kıyı boyunca geri dönmen gerekiyor. Tekerleğin saydığı her metre seni kütüphaneye yaklaştırıyor mu?",
+    "İki rotanın da uzunluğunu birer iple göster. Her ipin bir ucunu haritadaki başlangıca tutturup öbür ucunu sokakları izleyerek varışa getir. İpleri gerdiğinde boyları aynı. Haritadaki uçlarıysa farklı yerlerde. Dolambaçları ölçmek için hem gerilmiş ipin boyunu hem de uçların haritadaki uzaklığını bilmen gerekir."
   ],
   "core": [
     {
-      "heading": "Dolambaç katsayısı",
-      "body": "Yol boyunca uzaklığın kuş uçuşu uzaklığa oranı. Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir. Bu mesafeyi dolambaç katsayısına bölmek iki nokta arasındaki doğrusal uzaklığı verir.",
-      "formula": "Kuş uçuşu erişim uzaklığı = 0,2 km/dk × sürüş süresi / dolambaç katsayısı."
+      "heading": "İki uzaklıktan tek oran",
+      "body": "Bir yolun uzunluğu 1.600 metre, uçlarının arası 1.000 metre olsun. Her bir metre kuş uçuşu uzaklık için ortalama 1,6 metre sürmüşsün. Bu katsayı bu rotaya aittir. Komşu sokaktan başlayan biri başka bir değer bulabilir.",
+      "formula": "k = yol uzunluğu / kuş uçuşu uzaklık"
     },
     {
-      "heading": "Üç kilometrenin haritadaki karşılığı",
-      "body": "Paydaki mesafe iki bisikletli için aynıdır. Ayrım yolu ne kadar doğrudan kullanabildiklerinden doğar. On beş dakikada ağ üzerinde üç kilometre ilerlenir. Doğrudan uzaklık birinci ağda 3 / 1,2 = 2,5 km, ikinci ağda 3 / 1,6 = 1,875 km olur."
+      "heading": "Dakikayı metreye çevir",
+      "body": "Sabit hızla dakikada 200 metre gidersen beş dakikada 1.000 metre yol alırsın. Haritadaki düz uzaklığı bulmak için bu yolu katsayıya böl. Katsayı büyüdükçe aynı sürenin sonunda erişebildiğin düz uzaklık küçülür.",
+      "formula": "Uzaklık (m) = 200 × süre (dk) / k"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Katsayı, yön ve varış noktasına göre değişebilir. Dairesel bir erişim alanı çıkarılmıyor. Yokuş, trafik ve bisiklet park süresi modele katılmadı. Bir ağdaki yol parçalarının alternatif güzergâhlar sunabilmesi."
+      "heading": "Çemberin sınırı",
+      "body": "Erişim yarıçapı aynı katsayının her yönde geçerli olduğunu varsayar. Bir kıyı yolunda doğuya kesintisiz sürerken kuzeye geçmek için tek köprüye bağımlı olabilirsin. Gerçek bir erişim haritası için sokakları ayrı ayrı izlemek gerekir."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Bisikletle Erişim ve Yol Ağı grafiğine dön</a>. Yatay eksen sürüş için ayrılan süre (dk), düşey eksen km. Kesikli çizgi Katsayısı 1,6 olan ağ durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Sürüş süresini değiştir</a>. Girintili çizgileri takip et. Sonra uçları birleştiren düz çizgileri karşılaştır. Görseldeki iki rota birer örnek.",
     "experiments": [
       {
         "title": "Beş dakikalık erişim",
-        "predict": "Kısa bir sürüşte bile iki mahallede erişim farkı görülür mü?",
-        "do": "“Sürüş için ayrılan süre” sürgüsünde 5 dk değerini seç. Katsayısı 1,2 olan ağ ile Katsayısı 1,6 olan ağ satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Sürüş için ayrılan süre 5 dk değerinde Katsayısı 1,2 olan ağ için 0,833 km, Katsayısı 1,6 olan ağ için 0,625 km okunur.",
-        "explain": "Aynı sürüş mesafesi iki farklı katsayıya bölündüğünde küçük sürelerde de farklı doğrusal mesafeler çıkar."
+        "predict": "Beş dakikada sayacın gösterdiği bir kilometrenin ne kadarı düz uzaklığa karşılık gelir?",
+        "do": "Beş dakikayı seç. Her rotada iki uç arasındaki uzaklığı oku.",
+        "observe": "İlk rotada yaklaşık 833, ikinci rotada 625 metre ölçülüyor.",
+        "explain": "Aynı 1.000 metreyi önce 1,2’ye, sonra 1,6’ya böl. Uzun sapmalar düz uzaklıktan daha çok götürüyor."
       },
       {
         "title": "Üç kilometrenin haritadaki karşılığı",
-        "predict": "On beş dakikada iki kişi aynı kilometreyi mi pedallar?",
-        "do": "“Sürüş için ayrılan süre” sürgüsünde 15 dk değerini seç. Katsayısı 1,2 olan ağ ile Katsayısı 1,6 olan ağ satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Sürüş için ayrılan süre 15 dk değerinde Katsayısı 1,2 olan ağ için 2,5 km, Katsayısı 1,6 olan ağ için 1,875 km okunur.",
-        "explain": "Paydaki mesafe iki bisikletli için aynıdır. Ayrım yolu ne kadar doğrudan kullanabildiklerinden doğar."
+        "predict": "15 dakikalık sürüşte iki varışın başlangıca uzaklıkları kaç metre farklı olur?",
+        "do": "15 dakikayı seçip kilometre değerlerini metreye çevir.",
+        "observe": "İki sayaç da 3 km. Uzaklıklar 2.500 ve 1.875 metre, aradaki fark 625 metre.",
+        "explain": "İkinci uzaklık ilkinin 1,2 / 1,6 = 0,75 katıdır. İlk uzaklığın dörtte biri kadar fark oluşur."
       },
       {
         "title": "Ağlar arasındaki açıklık",
-        "predict": "Süre artınca iki doğrusal erişim uzaklığı arasındaki fark ne olur?",
-        "do": "“Sürüş için ayrılan süre” sürgüsünde 25 dk değerini seç. Katsayısı 1,2 olan ağ ile Katsayısı 1,6 olan ağ satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Sürüş için ayrılan süre 25 dk değerinde Katsayısı 1,2 olan ağ için 4,167 km, Katsayısı 1,6 olan ağ için 3,125 km okunur.",
-        "explain": "Aynı katsayılar korunursa süreyi uzatmak her iki erişimi ve aradaki mutlak farkı orantılı büyütür."
+        "predict": "Süreyi beş katına çıkarınca uzaklıklar arasındaki fark da beş katına çıkar mı?",
+        "do": "5 ve 25 dakikadaki farkları karşılaştır. Yuvarlamayı en sona bırak.",
+        "observe": "Fark yaklaşık 208,3 metreden 1.041,7 metreye çıkıyor.",
+        "explain": "Hızı ve iki katsayıyı sabit tuttuğun için her uzaklık ve dolayısıyla aralarındaki fark süreyle aynı oranda artar."
       }
     ]
   },
   "wow": [
     {
-      "title": "Beş dakikalık erişim",
-      "body": "Aynı sürüş mesafesi iki farklı katsayıya bölündüğünde küçük sürelerde de farklı doğrusal mesafeler çıkar. Katsayısı 1,2 olan ağ için 0,833 km, Katsayısı 1,6 olan ağ için 0,625 km okunur."
+      "title": "Aynı hız, farklı erişim",
+      "body": "1,6 katsayılı rotada 15 dakikanın sonunda eriştiğin düz uzaklığa 1,2 katsayılı rotada 11 dakika 15 saniyede erişirsin."
     },
     {
-      "title": "Üç kilometrenin haritadaki karşılığı",
-      "body": "Paydaki mesafe iki bisikletli için aynıdır. Ayrım yolu ne kadar doğrudan kullanabildiklerinden doğar. Katsayısı 1,2 olan ağ için 2,5 km, Katsayısı 1,6 olan ağ için 1,875 km okunur."
+      "title": "Köprü neyi değiştirir?",
+      "body": "Yeni bir geçit evinle okulunun yerini değiştirmeden yolunu kısaltır. Bu kez oranın payı küçülürken paydası sabit kalır."
     },
     {
-      "title": "Ağlar arasındaki açıklık",
-      "body": "Aynı katsayılar korunursa süreyi uzatmak her iki erişimi ve aradaki mutlak farkı orantılı büyütür. Katsayısı 1,2 olan ağ için 4,167 km, Katsayısı 1,6 olan ağ için 3,125 km okunur."
+      "title": "Turun son metresi",
+      "body": "Evin önünden çıkıp aynı noktaya dönersen sayacın artar. Uçlar arasındaki uzaklık sıfır olduğu için bu tura sonlu bir dolambaç katsayısı veremezsin."
     }
   ],
   "worked": {
-    "title": "Üç kilometrenin haritadaki karşılığı",
-    "prompt": "İki mahallede bisikletli dakikada 200 metre ilerliyor. Birinci ağda en kısa kullanılabilir yol kuş uçuşu uzaklığın 1,2 katı. İkinci ağda nehir geçişleri nedeniyle bu katsayı 1,6 oluyor. Sürüş için ayrılan süre 15 dk için Katsayısı 1,2 olan ağ ve Katsayısı 1,6 olan ağ değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Kütüphaneye yetişebilir misin?",
+    "prompt": "Kütüphane kuş uçuşu 2 km uzakta. Kapanmasına 15 dakika var. Dakikada 200 metre gidiyorsun. Hangi ağda zamanında varırsın?",
     "steps": [
-      "Sürüş için ayrılan süre 15 dk için iki durumu aynı birimle yaz. Kuş uçuşu erişim uzaklığı = 0,2 km/dk × sürüş süresi / dolambaç katsayısı.",
-      "On beş dakikada ağ üzerinde üç kilometre ilerlenir. Doğrudan uzaklık birinci ağda 3 / 1,2 = 2,5 km, ikinci ağda 3 / 1,6 = 1,875 km olur.",
-      "Çizelgenin 15 dk satırında hesabı denetle. Katsayısı 1,2 olan ağ için 2,5 km, Katsayısı 1,6 olan ağ için 1,875 km okunur."
+      "Hedef sabit olduğu için bu kez çarp. 1,2 katsayılı yolda 2 × 1,2 = 2,4 km, diğerinde 2 × 1,6 = 3,2 km sürmen gerekir.",
+      "2.400 / 200 = 12 dakika. Öteki rota 3.200 / 200 = 16 dakika sürer.",
+      "Sürgüde 15 dakikayı seç. İlk ağdaki 2,5 km hedefi aşar. İkinci ağdaki 1,875 km hedefin gerisinde kalır."
     ],
-    "result": "Katsayısı 1,2 olan ağ için 2,5 km, Katsayısı 1,6 olan ağ için 1,875 km okunur. Paydaki mesafe iki bisikletli için aynıdır. Ayrım yolu ne kadar doğrudan kullanabildiklerinden doğar."
+    "result": "İlk rotadan gidersen üç dakika erken, ikinci rotadan gidersen bir dakika geç varırsın."
   },
   "misconceptions": [
     {
@@ -115,9 +116,9 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
     }
   ],
   "bridge": {
-    "heading": "Bir sonraki araştırma sorusu",
+    "heading": "Kırmızı ışığın bedeli",
     "body": [
-      "Mahallendeki iki okul eşit kuş uçuşu uzaklıktaysa hangi bağlantının yol süresini uzattığını güzergâh üstünde nasıl gösterebilirsin? Katsayı, yön ve varış noktasına göre değişebilir. Dairesel bir erişim alanı çıkarılmıyor. Yokuş, trafik ve bisiklet park süresi modele katılmadı."
+      "İki dakika boyunca ışıkta beklersen 15 dakikalık bütçenden kaç metre eksilir? Kısa bir yolun daha uzun sürmesi için kaç kavşakta ne kadar beklemen gerektiğini hesapla."
     ],
     "topics": [
       "Dolambaç katsayısı",
@@ -127,34 +128,34 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
   },
   "quiz": [
     {
-      "question": "Yeni bir köprü ağ yolunu kısaltırken kuş uçuşu uzaklık sabitse katsayı nasıl değişir?",
+      "question": "Sayacın 1,8 km, düz uzaklık 1,5 km gösteriyor. Katsayı kaç?",
       "options": [
-        "Azalır",
-        "Artar",
-        "Mutlaka birin altına iner"
+        "1,2",
+        "0,83",
+        "1,5"
       ],
       "answer": 0,
-      "explanation": "Sabit hız ve süre yol boyunca erişilebilen mesafeyi verir. Bu mesafeyi dolambaç katsayısına bölmek iki nokta arasındaki doğrusal uzaklığı verir. Paydaki mesafe iki bisikletli için aynıdır. Ayrım yolu ne kadar doğrudan kullanabildiklerinden doğar."
+      "explanation": "1,8 / 1,5 = 1,2. Bu oranın birimi yoktur."
     },
     {
-      "question": "Bisikletle Erişim ve Yol Ağı örneğinde Sürüş için ayrılan süre 5 dk iken “Katsayısı 1,6 olan ağ” için hangi değer elde edilir?",
+      "question": "Aynı iki noktayı birleştiren yeni geçit neyi kısaltabilir?",
       "options": [
-        "0,625 km",
-        "1,625 km",
-        "2,625 km"
+        "Uçların düz uzaklığını",
+        "En kısa sürüş yolunu",
+        "Ölçekteki bir kilometreyi"
       ],
-      "answer": 0,
-      "explanation": "Kuş uçuşu erişim uzaklığı = 0,2 km/dk × sürüş süresi / dolambaç katsayısı. Katsayısı 1,2 olan ağ için 0,833 km, Katsayısı 1,6 olan ağ için 0,625 km okunur."
+      "answer": 1,
+      "explanation": "Köprü yeni bir bağlantı sağlar. İki nokta ise yerinde kalır."
     },
     {
-      "question": "Bisikletle Erişim ve Yol Ağı örneğinde Sürüş için ayrılan süre 25 dk iken “Katsayısı 1,2 olan ağ” için hangi değer elde edilir?",
+      "question": "10 dakikada 2 km yol aldın. Katsayı 1,6 ise düz uzaklık kaçtır?",
       "options": [
-        "4,167 km",
-        "6,25 km",
-        "10,417 km"
+        "3,2 km",
+        "2 km",
+        "1,25 km"
       ],
-      "answer": 0,
-      "explanation": "Kuş uçuşu erişim uzaklığı = 0,2 km/dk × sürüş süresi / dolambaç katsayısı. Katsayısı 1,2 olan ağ için 4,167 km, Katsayısı 1,6 olan ağ için 3,125 km okunur."
+      "answer": 2,
+      "explanation": "Yolun 1,6 kat uzun olduğunu biliyorsun. 2 / 1,6 = 1,25 km."
     }
   ],
   "next": [
@@ -181,5 +182,17 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
       "note": "Hizmet sıklığı, erişim, güvenilirlik ve seyahat süresini yolcu açısından inceler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "10 dakika": {
+      "at": 500,
+      "question": "İki sayaç da 1.000 metreyi gösteriyor. Alttaki bisikletin başlangıca daha yakın kaldığını hangi iki uzunluktan anladın?",
+      "description": "Beş dakika geçti. İki bisiklet de 1.000 metre yol aldı. Başlangıçtan uzaklıkları yaklaşık 833 metre ve 625 metre."
+    },
+    "5 dakika": {
+      "at": 500,
+      "question": "500 metrelik iki yolu ip gibi düzleştirsen uçları nerede buluşur? Şimdi iki düz uzaklık arasındaki farkı hangi dönüşler açıklıyor?",
+      "description": "İki buçuk dakika geçti. Yolların ikisi de 500 metre. Düz uzaklıklar yaklaşık 417 metre ve 313 metre."
+    }
+  }
 };

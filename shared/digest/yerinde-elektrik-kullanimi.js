@@ -1,123 +1,124 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
-  "predict": "Gündüz şebekeye kaç kilovatsaat verilir, gece şebekeden ne kadar alınır?",
+  "predict": "Güneş batana kadar şebekeye kaç kilovatsaat gidecek? Gece evin kaç kilovatsaat alması gerekecek?",
   "transfer": {
-    "prompt": "Bir atölyenin çatısı sabah 3, öğleden sonra 7 kWh üretiyor. Tüketim sırasıyla 6 ve 4 kWh. Depolama yoksa sabahki işlerden 2 kWh’lik kısmı öğleden sonraya almak ne kazandırır?",
-    "answer": "Başta güneşten sabah 3, öğleden sonra 4 kWh kullanırsın. İşleri kaydırınca sabah yine 3, öğleden sonra 6 kWh kullanabilirsin. Bu iki zaman diliminde ihtiyaçla üretimin örtüştüğünü varsayarsan şebekeden aldığın enerji 3’ten 1 kWh’e iner."
+    "prompt": "Komşunun çatısı gündüz 10 kWh üretiyor. Ev gündüz 6, gece 8 kWh tüketiyor. Şebekeden aldığı miktarla günün sonunda net aldığı miktar neden farklı?",
+    "answer": "Gündüz 6 kWh içeride kullanılır ve 4 kWh dışarı verilir. Gecenin 8 kWh gereksinimi bütünüyle şebekeden gelir. Net alım ise 8 − 4 = 4 kWh. Bu farkı günün toplam tüketiminden üretimi çıkararak da bulabilirsin."
   },
   "slug": "yerinde-elektrik-kullanimi",
   "title": "Güneş Elektriğini Yerinde Kullanmak",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir binanın günlük üretimi tüketimine eşit olsa bile neden akşam dışarıdan enerji alır? Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır.",
-  "hook": "Bir binanın günlük üretimi tüketimine eşit olsa bile neden akşam dışarıdan enerji alır? Binanın gündüz güneş üretimi 12 kWh, gece üretimi sıfır.",
-  "bigIdea": "Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır. Günlük toplamların eşit olması tek başına güneş elektriğinin tamamının içeride kullanılmasını sağlamaz.",
+  "tagline": "Çatı 12 kWh üretiyor, ev 12 kWh tüketiyor. Bir cihazın çalışma saatini değiştirip güneş batınca sayacın hangi yönde ilerlediğini izle.",
+  "hook": "Ev bugün tam tükettiği kadar elektrik üretti. Öyleyse güneş batınca şebekeden neden elektrik çekiyor? Evde pil yok. Pencerelere ulaşan ışık noktalarını ve dışarı gidenleri ayrı say.",
+  "bigIdea": "Çatıdan gelen elektriği <strong>üretildiği sırada</strong> evde kullanırsan öz tüketim gerçekleşir. Fazlası şebekeye gider. Başka bir saatte üretim yetmezse eksiği şebekeden alırsın. Gün sonundaki tek bir fark bu iki akışı gizleyebilir.",
   "story": [
-    "Binanın gündüz güneş üretimi 12 kWh, gece üretimi sıfır. Toplam günlük tüketim de 12 kWh. Tüketimin ne kadarını güneşli saatlere taşıyacağını seç. Pil bulunmadığı için gündüz artan enerji şebekeye gider. Gündüz hiç yük yoksa üretilen on iki kilovatsaat nereye gider?",
-    "Gerçek bir çatıda gündüz üretimi ile gündüz tüketimi eşit görünüyorsa hangi daha sık ölçümler anlık enerji alışverişini açığa çıkarır? Günün yalnız iki zaman dilimi vardır. Her dilimde üretim ve yükün eşzamanlı olduğu varsayılır. Saatlik dalgalanmalar, dönüşüm kaybı ve elektrik fiyatı hesaba girmez. Bütün talep gündüze geçince modele göre gece alımı neden kalmaz?"
+    "Sabah çamaşır makinesinin başındasın. Makineyi şimdi de çalıştırabilirsin, eve döndüğünde de. İki durumda da makine aynı programda aynı elektriği kullanacak. Çatıda biriken ışığı geceye taşıyacak pil yok. Başlatma düğmesine ne zaman bastığın evin dışındaki sayacı nasıl etkiler?",
+    "Çift yönlü sayacın iki kaydını ayrı kâğıtlara yaz. Gündüz evde kullanılmayan her kilovatsaat ilk kâğıda, gece alınan her kilovatsaat ikinciye gitsin. İki kâğıtta da 4 yazıyorsa birini ötekinden çıkardığında sıfır bulursun. Oysa her kâğıtta ayrı bir alışverişin izi duruyor."
   ],
   "core": [
     {
-      "heading": "Öz tüketim",
-      "body": "Yerel üretimin aynı tesiste eşzamanlı kullanılan bölümü. Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır. Günlük toplamların eşit olması tek başına güneş elektriğinin tamamının içeride kullanılmasını sağlamaz.",
-      "formula": "Yerinde kullanım = en küçük(12, gündüz talebi). Şebekeden alım = 12 − gündüz talebi, çünkü gece üretim yoktur."
+      "heading": "Aynı saate sığan bölüm",
+      "body": "Güneşli bir saatte 3 kWh ürettin ve 2 kWh tükettin. İki akışın o saat boyunca sabit olduğunu varsay. Evde 2 kWh kalır. Üretimin kalan 1 kWh’si şebekeye çıkar. Üretimle tüketimin yerini değiştirirsen bu kez 1 kWh eksik kalır.",
+      "formula": "Öz tüketim = aynı anda karşılaşan üretim ile talebin küçük olanı"
     },
     {
-      "heading": "Gündüz ile gece arasında paylaşım",
-      "body": "Aynı gün hem alım hem veriş olur. İkisinin zaman dilimleri farklıdır. Altı kilovatsaatlik talep gündüze denk gelirse bu kısmı çatı karşılar. Kalan altı kilovatsaat gece şebekeden alınır. Gündüz ayrıca altı kilovatsaat dışarı verilir."
+      "heading": "İki yönde iki hesap",
+      "body": "Gündüz 12 kWh üretip 8 kWh kullanırsan kalan 4 kWh dışarıya gider. Günlük tüketimin de 12 kWh olduğuna göre geceye 4 kWh talep kalır. O saatte çatının katkısı sıfırdır.",
+      "formula": "Şebekeye verilen = üretim − öz tüketim<br>Şebekeden alınan = tüketim − öz tüketim"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Günün yalnız iki zaman dilimi vardır. Her dilimde üretim ve yükün eşzamanlı olduğu varsayılır. Saatlik dalgalanmalar, dönüşüm kaybı ve elektrik fiyatı hesaba girmez. Enerji akışlarının ne kadar kısa aralıklarda toplandığı."
+      "heading": "Bir saatin içinde saklanan fark",
+      "body": "İlk yarım saatte yalnız üretim, ikinci yarım saatte yalnız tüketim olsun. İkisinin de miktarı 1 kWh. Saatin toplamlarına bakarsan çakıştıklarını sanabilirsin. Yarım saatlik kayıtlarda ise elektriğin bir ara dışarı çıktığını görürsün."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Güneş Elektriğini Yerinde Kullanmak grafiğine dön</a>. Yatay eksen gündüze alınan tüketim (kWh), düşey eksen kWh. Kesikli çizgi Şebekeden alınan enerji durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Tüketimi gündüze kaydır</a>. İki kutu grubunda ev simgesinin kaç kez göründüğünü say. Bu simgeler aynı enerjiyi iki farklı hesapta gösteriyor.",
     "experiments": [
       {
         "title": "Üretim varken boş bina",
-        "predict": "Gündüz hiç yük yoksa üretilen on iki kilovatsaat nereye gider?",
-        "do": "“Gündüze alınan tüketim” sürgüsünde 0 kWh değerini seç. Yerinde kullanılan üretim ile Şebekeden alınan enerji satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Gündüze alınan tüketim 0 kWh değerinde Yerinde kullanılan üretim için 0 kWh, Şebekeden alınan enerji için 12 kWh okunur.",
-        "explain": "Çatı üretse de o saatlerde bina kullanmadığı için tamamı dışarı verilir, gece talebi dışarıdan alınır."
+        "predict": "Bütün tüketimi geceye bırakırsan gündüz üretilen elektrikten evde ne kadar kullanırsın?",
+        "do": "Gündüze alınan tüketimi 0 kWh yap. Okların iki grupta hangi yönlere baktığını incele.",
+        "observe": "Evde doğrudan kullanılan miktar sıfır. Şebekeye 12 kWh gider, şebekeden 12 kWh gelir.",
+        "explain": "Üretim bittiğinde tüketim yeni başlıyor. Çatıdan gelen elektriği bekletecek bir pil yok."
       },
       {
         "title": "Gündüz ile gece arasında paylaşım",
-        "predict": "Talebin yarısı gündüzken dışarıdan alım ve dışarıya veriş aynı anda mı olur?",
-        "do": "“Gündüze alınan tüketim” sürgüsünde 6 kWh değerini seç. Yerinde kullanılan üretim ile Şebekeden alınan enerji satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Gündüze alınan tüketim 6 kWh değerinde Yerinde kullanılan üretim için 6 kWh, Şebekeden alınan enerji için 6 kWh okunur.",
-        "explain": "Aynı gün hem alım hem veriş olur. İkisinin zaman dilimleri farklıdır."
+        "predict": "Gündüze 6 kWh alırsan güneş elektriğinin hangi kesri içeride kalır?",
+        "do": "6 kWh’yi seç. Önce üretimdeki, ardından tüketimdeki ev simgelerini say.",
+        "observe": "Her grupta altı ev var. Yerinde kullanılan 6 kWh, üretimin yarısı.",
+        "explain": "İki grubu toplama. Aynı 6 kWh ilkinde üretimin nereye gittiğini, ikincisinde tüketimin nereden geldiğini anlatıyor."
       },
       {
         "title": "Talep üretimle buluştuğunda",
-        "predict": "Bütün talep gündüze geçince modele göre gece alımı neden kalmaz?",
-        "do": "“Gündüze alınan tüketim” sürgüsünde 12 kWh değerini seç. Yerinde kullanılan üretim ile Şebekeden alınan enerji satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Gündüze alınan tüketim 12 kWh değerinde Yerinde kullanılan üretim için 12 kWh, Şebekeden alınan enerji için 0 kWh okunur.",
-        "explain": "Basitleştirilmiş gündüz diliminde talep üretimle tümüyle örtüşür. Geceye talep taşınmaz."
+        "predict": "Günlük tüketimin tamamını güneşli saatlere alırsan şebekeyle alışveriş kalır mı?",
+        "do": "Sürgüyü 12 kWh’ye getir. Kutularda kalan okları ara.",
+        "observe": "İki grupta da on iki ev simgesi var. Şebekeden alınan miktar sıfır.",
+        "explain": "Bu sonuç gündüz üretimiyle talebin tam çakışmasına bağlı. Daha kısa aralıklarda bu koşul bozulabilir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Üretim varken boş bina",
-      "body": "Çatı üretse de o saatlerde bina kullanmadığı için tamamı dışarı verilir, gece talebi dışarıdan alınır. Yerinde kullanılan üretim için 0 kWh, Şebekeden alınan enerji için 12 kWh okunur."
+      "title": "İki ayrı yüzde",
+      "body": "Üretim 12 kWh, tüketim 8 kWh ve öz tüketim 6 kWh ise ürettiğinin %50’sini evde kullanır, gereksiniminin %75’ini çatıdan karşılarsın."
     },
     {
-      "title": "Gündüz ile gece arasında paylaşım",
-      "body": "Aynı gün hem alım hem veriş olur. İkisinin zaman dilimleri farklıdır. Yerinde kullanılan üretim için 6 kWh, Şebekeden alınan enerji için 6 kWh okunur."
+      "title": "Bir cihaz, iki sayaç",
+      "body": "Gece kullandığın 1 kWh’yi gündüzün üretim fazlası olan bir saatine taşı. Hem şebekeden aldığın hem de şebekeye verdiğin miktar 1 kWh azalır."
     },
     {
-      "title": "Talep üretimle buluştuğunda",
-      "body": "Basitleştirilmiş gündüz diliminde talep üretimle tümüyle örtüşür. Geceye talep taşınmaz. Yerinde kullanılan üretim için 12 kWh, Şebekeden alınan enerji için 0 kWh okunur."
+      "title": "Fatura için hangi bilgi eksik?",
+      "body": "Aldığın ve verdiğin elektrik eşit olsa bile para hesabı için alış ve satış bedellerini, varsa sabit ücretleri de bilmen gerekir."
     }
   ],
   "worked": {
-    "title": "Gündüz ile gece arasında paylaşım",
-    "prompt": "Binanın gündüz güneş üretimi 12 kWh, gece üretimi sıfır. Toplam günlük tüketim de 12 kWh. Tüketimin ne kadarını güneşli saatlere taşıyacağını seç. Pil bulunmadığı için gündüz artan enerji şebekeye gider. Gündüze alınan tüketim 6 kWh için Yerinde kullanılan üretim ve Şebekeden alınan enerji değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Bir yıkamayı erkene al",
+    "prompt": "Ev gündüz 3 kWh, gece 9 kWh tüketiyor. Gece yapacağın işlerden 3 kWh’lik kısmı öğleye aldığında çatının 12 kWh’lik üretimi nasıl paylaşılır?",
     "steps": [
-      "Gündüze alınan tüketim 6 kWh için iki durumu aynı birimle yaz. Yerinde kullanım = en küçük(12, gündüz talebi). Şebekeden alım = 12 − gündüz talebi, çünkü gece üretim yoktur.",
-      "Altı kilovatsaatlik talep gündüze denk gelirse bu kısmı çatı karşılar. Kalan altı kilovatsaat gece şebekeden alınır. Gündüz ayrıca altı kilovatsaat dışarı verilir.",
-      "Çizelgenin 6 kWh satırında hesabı denetle. Yerinde kullanılan üretim için 6 kWh, Şebekeden alınan enerji için 6 kWh okunur."
+      "Başta 3 kWh evde kullanılır, 12 − 3 = 9 kWh dışarı gider. Gece şebekeden 9 kWh alınır.",
+      "Yeni gündüz tüketimi 3 + 3 = 6 kWh. Üretimin 6 kWh’si dışarıya kalır.",
+      "Gece 9 − 3 = 6 kWh alınır. Günlük talep hâlâ 12 kWh."
     ],
-    "result": "Yerinde kullanılan üretim için 6 kWh, Şebekeden alınan enerji için 6 kWh okunur. Aynı gün hem alım hem veriş olur. İkisinin zaman dilimleri farklıdır."
+    "result": "Şebekeye verilen ve şebekeden alınan miktarlar üçer kilovatsaat azaldı. Evde kullanılan güneş elektriği iki katına çıktı."
   },
   "misconceptions": [
     {
-      "myth": "Günlük net sıfır tüketim şebekeden bağımsızlıktır.",
-      "truth": "Günlük enerji dengesi kapanırken farklı saatlerde alış ve veriş gerçekleşebilir."
+      "myth": "Net alım sıfırsa ev şebekeden bağımsızdır.",
+      "truth": "Gecenin tüm elektriği şebekeden gelse de gündüz o kadar elektrik dışarı verildiğinde fark sıfır çıkar."
     },
     {
-      "myth": "Yük kaydırmak mutlaka enerji tasarrufudur.",
-      "truth": "Burada tüketim aynı kalır, değişen üretimle karşılaşma zamanıdır."
+      "myth": "Çalışma saatini değiştirince cihaz daha az elektrik harcar.",
+      "truth": "Aynı program aynı enerjiyi kullanabilir. Değişen, enerjinin hangi kaynaktan geldiğidir."
     }
   ],
   "glossary": [
     {
       "term": "Öz tüketim",
-      "definition": "Yerel üretimin aynı tesiste eşzamanlı kullanılan bölümü."
+      "definition": "Yerel üretimin aynı anda aynı yerde kullanılan bölümü."
     },
     {
       "term": "Şebekeye verme",
-      "definition": "Talebi aşan anlık üretimin bina dışına aktarılması."
+      "definition": "Evde kullanılmayan üretimin elektrik ağına aktarılması."
     },
     {
       "term": "Şebekeden alım",
-      "definition": "Yerel üretimle karşılanamayan talebin dışarıdan beslenmesi."
+      "definition": "Çatıdaki üretimin karşılamadığı ihtiyacın elektrik ağından sağlanması."
     },
     {
       "term": "Yük kaydırma",
-      "definition": "Bir tüketimi toplamını koruyarak başka saate taşıma."
+      "definition": "Bir işin enerji gereksinimini değiştirmeden çalışma saatini değiştirme."
     },
     {
       "term": "Zaman çözünürlüğü",
-      "definition": "Enerji akışlarının ne kadar kısa aralıklarda toplandığı."
+      "definition": "Üretimi ve tüketimi kaydederken ayırt edebildiğin en kısa zaman aralığı."
     }
   ],
   "bridge": {
-    "heading": "Bir sonraki araştırma sorusu",
+    "heading": "Bulut ne zaman geçti?",
     "body": [
-      "Gerçek bir çatıda gündüz üretimi ile gündüz tüketimi eşit görünüyorsa hangi daha sık ölçümler anlık enerji alışverişini açığa çıkarır? Günün yalnız iki zaman dilimi vardır. Her dilimde üretim ve yükün eşzamanlı olduğu varsayılır. Saatlik dalgalanmalar, dönüşüm kaybı ve elektrik fiyatı hesaba girmez."
+      "Aynı günün bir saatlik ve beş dakikalık kayıtlarını karşılaştır. Çatının gölgelendiği beş dakikada makine çalışıyorsa hangi kayıtta şebekeden alımı fark edebilirsin?"
     ],
     "topics": [
       "Öz tüketim",
@@ -127,46 +128,46 @@ window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
   },
   "quiz": [
     {
-      "question": "Bu modelde hangi işlem güneş üretimini artırmadan öz tüketimi artırır?",
+      "question": "Gündüz 12 kWh üretip 9 kWh kullanırsan şebekeye ne kadar verirsin?",
       "options": [
-        "Gece işinin bir bölümünü gündüze almak",
-        "Geceye daha çok iş taşımak",
-        "Günlük sayacı sıfırlamak"
+        "9 kWh",
+        "3 kWh",
+        "21 kWh"
       ],
-      "answer": 0,
-      "explanation": "Öz tüketim aynı zaman diliminde karşılaşan üretim ve talep kadardır. Günlük toplamların eşit olması tek başına güneş elektriğinin tamamının içeride kullanılmasını sağlamaz. Aynı gün hem alım hem veriş olur. İkisinin zaman dilimleri farklıdır."
+      "answer": 1,
+      "explanation": "Üretimin 9 kWh’si evde kaldı. Dışarıya 12 − 9 = 3 kWh çıktı."
     },
     {
-      "question": "Güneş Elektriğini Yerinde Kullanmak örneğinde Gündüze alınan tüketim 0 kWh iken “Şebekeden alınan enerji” için hangi değer elde edilir?",
+      "question": "10 kWh üretimin 4 kWh’si evde kullanıldı. Öz tüketimin üretimdeki payı kaç?",
       "options": [
-        "12 kWh",
-        "18 kWh",
-        "30 kWh"
+        "%40",
+        "%60",
+        "%100"
       ],
       "answer": 0,
-      "explanation": "Yerinde kullanım = en küçük(12, gündüz talebi). Şebekeden alım = 12 − gündüz talebi, çünkü gece üretim yoktur. Yerinde kullanılan üretim için 0 kWh, Şebekeden alınan enerji için 12 kWh okunur."
+      "explanation": "Yerinde kullanılan 4 kWh’yi üretilen 10 kWh’ye böl."
     },
     {
-      "question": "Güneş Elektriğini Yerinde Kullanmak örneğinde Gündüze alınan tüketim 12 kWh iken “Yerinde kullanılan üretim” için hangi değer elde edilir?",
+      "question": "Gündüz 5 kWh veren ev, gece 8 kWh alıyor. Net alım ne kadardır?",
       "options": [
-        "12 kWh",
-        "18 kWh",
-        "30 kWh"
+        "13 kWh",
+        "8 kWh",
+        "3 kWh"
       ],
-      "answer": 0,
-      "explanation": "Yerinde kullanım = en küçük(12, gündüz talebi). Şebekeden alım = 12 − gündüz talebi, çünkü gece üretim yoktur. Yerinde kullanılan üretim için 12 kWh, Şebekeden alınan enerji için 0 kWh okunur."
+      "answer": 2,
+      "explanation": "İki yöndeki değerlerin farkı 8 − 5 = 3 kWh."
     }
   ],
   "next": [
     {
       "href": "yenilenebilir-enerji.html",
       "title": "Yenilenebilir Enerji",
-      "why": "Yenilenebilir Enerji dersindeki örneği bu çalışmada kullandığın öz tüketim kavramıyla ilişkilendir."
+      "why": "Bulut geçişinin çatıdaki güç eğrisini nasıl değiştirdiğini araştır."
     },
     {
       "href": "elektrik-muhendisligi.html",
       "title": "Elektrik Mühendisliği",
-      "why": "Elektrik Mühendisliği dersindeki örneği bu çalışmada kullandığın öz tüketim kavramıyla ilişkilendir."
+      "why": "Bir cihazın gücünden bir program boyunca harcadığı enerjiye geç."
     }
   ],
   "sources": [
@@ -181,5 +182,17 @@ window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
       "note": "Kurulu gücü bir dönem içinde gerçekten üretilen enerjiden ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "8 kWh": {
+      "at": 500,
+      "question": "Şu anda alım sayacı sıfır. Gece ne kadar elektrik gerekeceğini pencerelerden nasıl çıkardın?",
+      "description": "Sekiz pencere aydınlandı. Şebekeye 4 kWh gitti, alım sayacı hâlâ sıfırda."
+    },
+    "4 kWh": {
+      "at": 500,
+      "question": "Gündüz şebekeye verilen 8 kWh ile karanlık kalan sekiz pencere arasındaki ilişkiyi nasıl açıklarsın?",
+      "description": "Dört pencere aydınlandı. Şebekeye 8 kWh gitti, alım sayacı sıfırda."
+    }
+  }
 };

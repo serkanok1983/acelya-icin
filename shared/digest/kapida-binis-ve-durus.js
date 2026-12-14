@@ -1,86 +1,87 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kapida-binis-ve-durus"] = {
   "slug": "kapida-binis-ve-durus",
-  "predict": "Son yolcu kaçıncı saniyede biner, kapı işlemleriyle toplam duruş ne kadar sürer?",
+  "predict": "24 yolcunun yarısı bindiğinde kaç saniye geçmiş olacak? Kapılar kapandığında saat kaçı gösterecek?",
   "transfer": {
-    "prompt": "Bir salonun iki girişinde 12 kişi bekliyor. Bir görevli bilet başına bir saniye, öteki iki saniye harcıyor. Her iki sırayı da aynı anda bitirmek için kaç kişiyi hızlı görevliye yönlendirirsin?",
-    "answer": "Hızlı görevliye sekiz, diğerine dört kişi gönderirsen ikisi de sekiz saniyede bitirir. Eşit bölüşseler yavaş görevlinin sırası 12 saniye sürerdi."
+    "prompt": "Bir serginin iki girişinde toplam 18 kişi bekliyor. Bir görevli bileti iki saniyede, diğeri dört saniyede okuyor. İkisi de aynı anda bitirsin diye hızlı görevliye kaç kişi göndermelisin?",
+    "answer": "Yavaş görevli bir kişiyi geçirirken hızlı görevli iki kişiyi geçirir. 18 kişiyi altı üçlüye ayır. Her üçlüden ikisini hızlı, birini yavaş görevliye gönder. Süreler 12 × 2 = 6 × 4 = 24 saniyede eşitlenir."
   },
   "title": "İki Kapıda Biniş Süresi",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı yirmi dört yolcu iki kapıya dağıldığında araç ne zaman hareket edebilir? İki paralel kapı kullanıldığında araç, son yolcuyu geçiren kapıyı bekler.",
-  "hook": "Aynı yirmi dört yolcu iki kapıya dağıldığında araç ne zaman hareket edebilir? Durakta 24 yolcu hazır bekliyor.",
-  "bigIdea": "İki paralel kapı kullanıldığında araç, son yolcuyu geçiren kapıyı bekler. Toplam yolcu sayısı değişmese bile en uzun sırayı kısaltmak duruşu kısaltır.",
+  "tagline": "Ön kapıda 20 yolcu, arkada dört. Dört kişi sıra değiştirirse otobüs kaç saniye erken kalkar? İki kuyruğu aynı saatle izle.",
+  "hook": "Arka kapıdaki son yolcu bindi. Ön kapıda hâlâ on altı kişi bekliyor. Şoför iki kapıyı da açtığı hâlde otobüs neden bu kadar uzun süre durdu?",
+  "bigIdea": "İki sıra aynı anda ilerlerken otobüsün kalkışını en son biten sıra belirler. Bir yolcuyu öteki kapıya yönlendirmenin yararı, bu son bitişi ne kadar öne çektiğine bağlıdır.",
   "story": [
-    "Durakta 24 yolcu hazır bekliyor. Her kapıdan iki saniyede bir yolcu geçiyor. Kapıyı açıp kapatma için ortak dört saniye ekleniyor. Bir düzende iki kapı, diğerinde yalnız bir kapı binişe ayrılmış. Ön kapı boş kalırsa iki kapılı düzen ne kazandırır?",
-    "Bir terminalde iki kapıdan geçiş hızları farklıysa yalnız sıra uzunluğunu kaydetmek hangi gecikmeyi gizler? İniş yapan yolcular ve kart okuma hataları yoktur. Kapı başına işlem süresi eşittir; bu varsayım bozulursa iki eşit sıra aynı anda bitmeyebilir. Yirmi dört kişi ön kapıya yönelirse ilk değerler neden geri gelir?"
+    "Duraktaki 24 yolcunun 20’si önde, dördü arkada bekliyor. Bir yolcunun geçişi iki saniye sürüyor. Kapılar açıldıktan sekiz saniye sonra arkadaki sıra bitiyor. Önde de dört kişi geçebildiğine göre orada 16 kişi daha var. Arka kapı bundan sonra tam 32 saniye boş kalacak.",
+    "Şimdi otobüsü başa sar. Bu kez dört kişiyi önden arkaya gönder. Ön kapıda 16, arkada sekiz kişi var. Arka sıra sekiz saniye daha geç bitiyor. Oysa araç sekiz saniye daha erken kalkıyor. Aynı değişiklik bir kapıyı geciktirip bütün yolculuğu nasıl hızlandırdı?"
   ],
   "core": [
     {
-      "heading": "Duruş süresi",
-      "body": "Durakta yolcu alışverişi için harcanan toplam zaman. İki paralel kapı kullanıldığında araç, son yolcuyu geçiren kapıyı bekler. Toplam yolcu sayısı değişmese bile en uzun sırayı kısaltmak duruşu kısaltır.",
-      "formula": "Paralel duruş = 4 + 2 × en büyük(x, 24 − x). Tek kapıda duruş = 4 + 2 × 24 saniye."
+      "heading": "Duruşun üç parçası",
+      "body": "Kronometreyi kapılar açılmaya başladığında çalıştır. Açılma iki, kapanma iki saniye sürüyor. İki kapı birlikte hareket ettiğinden bu dört saniyeyi bir kez sayarsın. Arada kalan zaman yolcuların binişine ayrılır.",
+      "formula": "Duruş = 2 sn + biniş süresi + 2 sn"
     },
     {
-      "heading": "İki kuyruğun bitişi",
-      "body": "İki sıranın bitiş süreleri toplanmaz. Araç bunların büyük olanına ortak süreyi ekler. Ön kapıda on iki kişi olduğunda arkada da on iki kişi vardır. İki sıra aynı anda 24 saniyede biter. Ortak süre eklenince araç 28 saniyede hazırdır."
+      "heading": "Aynı saniyeyi iki kere sayma",
+      "body": "Önde x kişi varsa arkada 24 − x kişi vardır. Kapılar birbirini beklemeden çalışır. Ön sıranın ilk sekiz saniyesinde arka sıradakiler de binebilir. İki sürenin büyüğünü aldığında bu ortak saniyeleri bir kez sayarsın.",
+      "formula": "Duruş (sn) = 4 + 2 × en büyük(x, 24 − x)"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "İniş yapan yolcular ve kart okuma hataları yoktur. Kapı başına işlem süresi eşittir; bu varsayım bozulursa iki eşit sıra aynı anda bitmeyebilir. Kapılar kaç yolcuya hizmet verirse versin bir kez eklenen süre."
+      "heading": "Darboğaz yer değiştirdiğinde",
+      "body": "Sürgüyü 8’den 12’ye, sonra 16’ya götür. İlk harekette arkadaki yük azalır. İkincisinde yeni bir uzun sıra oluşur. İki kapının yolcu başına aynı süreyi harcadığı bu modelde duruşun en kısa olduğu yer tam ortadır."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">İki Kapıda Biniş Süresi grafiğine dön</a>. Yatay eksen ön kapıdaki yolcu (kişi), düşey eksen sn. Kesikli çizgi Tek kapı açık durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Yolcuları dağıt</a>. Sürgü öndeki sayıyı değiştirir. Arka sıraya kalanları ve iki kapının ne kadar süre çalıştığını birlikte oku.",
     "experiments": [
       {
         "title": "Boş duran kapı",
-        "predict": "Ön kapı boş kalırsa iki kapılı düzen ne kazandırır?",
-        "do": "“Ön kapıdaki yolcu” sürgüsünde 0 kişi değerini seç. İki kapı birlikte ile Tek kapı açık satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Ön kapıdaki yolcu 0 kişi değerinde İki kapı birlikte için 52 sn, Tek kapı açık için 52 sn okunur.",
-        "explain": "Bir kapı boş kalınca bütün yolcular aynı hizmet noktasından geçer ve paralel seçenek tek kapıyla eşitlenir."
+        "predict": "Ön kapı açıksa ama önünde kimse yoksa otobüs süre kazanır mı?",
+        "do": "Ön kapıdaki yolcu sayısını sıfıra indir. Arkadaki yolcuları say.",
+        "observe": "24 kişinin hepsi arkadan biniyor. İki düzen de 52 saniye sürüyor.",
+        "explain": "İkinci kapıdan aynı anda geçen kimse olmayınca bütün geçişleri tek sıra taşıyor."
       },
       {
         "title": "İki kuyruğun bitişi",
-        "predict": "Dengeli kuyrukta hangi süre iki kapı arasında bölünmez?",
-        "do": "“Ön kapıdaki yolcu” sürgüsünde 12 kişi değerini seç. İki kapı birlikte ile Tek kapı açık satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Ön kapıdaki yolcu 12 kişi değerinde İki kapı birlikte için 28 sn, Tek kapı açık için 52 sn okunur.",
-        "explain": "İki sıranın bitiş süreleri toplanmaz. Araç bunların büyük olanına ortak süreyi ekler."
+        "predict": "Öndeki 12 ve arkadaki 12 kişi neden 48 saniyeden kısa sürede binebilir?",
+        "do": "Sürgüyü 12’ye getir. İki sıranın sürelerini ve otobüsün toplam duruşunu oku.",
+        "observe": "Her iki kapı da 24 saniye çalışıyor. Toplam duruş 28 saniye, tek kapıda 52 saniye.",
+        "explain": "Her iki saniyede bir çift yolcu biniyor. Kapıların açılıp kapanması yine dört saniye sürüyor."
       },
       {
         "title": "Tek tarafa yığılma",
-        "predict": "Yirmi dört kişi ön kapıya yönelirse ilk değerler neden geri gelir?",
-        "do": "“Ön kapıdaki yolcu” sürgüsünde 24 kişi değerini seç. İki kapı birlikte ile Tek kapı açık satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Ön kapıdaki yolcu 24 kişi değerinde İki kapı birlikte için 52 sn, Tek kapı açık için 52 sn okunur.",
-        "explain": "Grafiğin simetrisi ön ve arka kapının modelde aynı hızla çalışmasından kaynaklanır."
+        "predict": "Önde 20 kişi varken arkadaki son dört kişiyi de öne almak kaç saniyeye mal olur?",
+        "do": "Önce 20 kişiyi seç. Duruşu aklında tutup sürgüyü 24’e getir.",
+        "observe": "Öndeki sıranın süresi 40 saniyeden 48’e, duruş 44 saniyeden 52’ye çıkıyor.",
+        "explain": "Arkada aynı anda binebilen dört kişinin her biri artık ön sıraya iki saniye ekliyor."
       }
     ]
   },
   "wow": [
     {
-      "title": "Boş duran kapı",
-      "body": "Bir kapı boş kalınca bütün yolcular aynı hizmet noktasından geçer ve paralel seçenek tek kapıyla eşitlenir. İki kapı birlikte için 52 sn, Tek kapı açık için 52 sn okunur."
+      "title": "İkinci kapının kazancı",
+      "body": "Tek kapıdan iki dengeli sıraya geçtiğinde duruştan 24 saniye kazanırsın. Sabit dört saniye yüzünden kazanç 52 saniyenin yarısından biraz azdır."
     },
     {
-      "title": "İki kuyruğun bitişi",
-      "body": "İki sıranın bitiş süreleri toplanmaz. Araç bunların büyük olanına ortak süreyi ekler. İki kapı birlikte için 28 sn, Tek kapı açık için 52 sn okunur."
+      "title": "Aynadaki durak",
+      "body": "Önde sekiz kişi varken de 16 kişi varken de araç 36 saniyede hazırdır. En uzun sıra iki durumda da 16 kişiden oluşur."
     },
     {
-      "title": "Tek tarafa yığılma",
-      "body": "Grafiğin simetrisi ön ve arka kapının modelde aynı hızla çalışmasından kaynaklanır. İki kapı birlikte için 52 sn, Tek kapı açık için 52 sn okunur."
+      "title": "Bir kişilik fark",
+      "body": "Önde 13, arkada 11 kişi varsa tek bir yolcunun önden arkaya geçmesi iki saniye kazandırır. Bir kişi daha aynı yönde geçerse bu kazanç silinir."
     }
   ],
   "worked": {
-    "title": "İki kuyruğun bitişi",
-    "prompt": "Durakta 24 yolcu hazır bekliyor. Her kapıdan iki saniyede bir yolcu geçiyor. Kapıyı açıp kapatma için ortak dört saniye ekleniyor. Bir düzende iki kapı, diğerinde yalnız bir kapı binişe ayrılmış. Ön kapıdaki yolcu 12 kişi için İki kapı birlikte ve Tek kapı açık değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Kalkış için 36 saniye var",
+    "prompt": "24 kişi binişe hazır. Araç en geç 36 saniyede kalkacaksa ön sırada en az ve en çok kaç kişi olabilir?",
     "steps": [
-      "Ön kapıdaki yolcu 12 kişi için iki durumu aynı birimle yaz. Paralel duruş = 4 + 2 × en büyük(x, 24 − x). Tek kapıda duruş = 4 + 2 × 24 saniye.",
-      "Ön kapıda on iki kişi olduğunda arkada da on iki kişi vardır. İki sıra aynı anda 24 saniyede biter. Ortak süre eklenince araç 28 saniyede hazırdır.",
-      "Çizelgenin 12 kişi satırında hesabı denetle. İki kapı birlikte için 28 sn, Tek kapı açık için 52 sn okunur."
+      "Açılma ve kapanmaya dört saniye ayır. Yolculara 36 − 4 = 32 saniye kaldı.",
+      "Bir kapı 32 saniyede 16 kişiyi geçirebilir. Ön sırada en çok 16 kişi olabilir.",
+      "Arka sıranın da sınırı 16. Ön sıraya en az 24 − 16 = 8 kişi düşer."
     ],
-    "result": "İki kapı birlikte için 28 sn, Tek kapı açık için 52 sn okunur. İki sıranın bitiş süreleri toplanmaz. Araç bunların büyük olanına ortak süreyi ekler."
+    "result": "Önde 8 ile 16 arasında herhangi bir tam sayı süreye uyar. İki sınırda da duruş 36 saniyedir. Sürgü bu aralıktan 8, 12 ve 16’yı gösterir."
   },
   "misconceptions": [
     {
@@ -115,9 +116,9 @@ window.ACELYA_DIGEST["kapida-binis-ve-durus"] = {
     }
   ],
   "bridge": {
-    "heading": "Bir sonraki araştırma sorusu",
+    "heading": "Bir duraktan ötekine",
     "body": [
-      "Bir terminalde iki kapıdan geçiş hızları farklıysa yalnız sıra uzunluğunu kaydetmek hangi gecikmeyi gizler? İniş yapan yolcular ve kart okuma hataları yoktur. Kapı başına işlem süresi eşittir; bu varsayım bozulursa iki eşit sıra aynı anda bitmeyebilir."
+      "Arka kapıdan inen yolcular çıkış yolunu altı saniye kapatırsa kuyrukları nasıl paylaştırırsın? Her kapının işe hangi saniyede başlayabildiğini bitiş hesabına ekle."
     ],
     "topics": [
       "Duruş süresi",
@@ -127,34 +128,34 @@ window.ACELYA_DIGEST["kapida-binis-ve-durus"] = {
   },
   "quiz": [
     {
-      "question": "Sırayı bir kişiden diğer kapıya aktarmak ne zaman duruşu azaltabilir?",
+      "question": "Önde dört, arkada 20 kişi var. Kapılar açıldıktan sekiz saniye sonra kaç kişi kalır?",
       "options": [
-        "Daha uzun sıradan kısa sıraya geçişte",
-        "İki sıra uzunluğundan bağımsız olarak",
-        "Yalnız açma süresi sıfırken"
+        "12 kişi",
+        "16 kişi",
+        "20 kişi"
       ],
-      "answer": 0,
-      "explanation": "İki paralel kapı kullanıldığında araç, son yolcuyu geçiren kapıyı bekler. Toplam yolcu sayısı değişmese bile en uzun sırayı kısaltmak duruşu kısaltır. İki sıranın bitiş süreleri toplanmaz. Araç bunların büyük olanına ortak süreyi ekler."
+      "answer": 1,
+      "explanation": "İki kapıdan dörder kişi geçmiştir. Arka sırada 20 − 4 = 16 kişi kalır."
     },
     {
-      "question": "İki Kapıda Biniş Süresi örneğinde Ön kapıdaki yolcu 0 kişi iken “Tek kapı açık” için hangi değer elde edilir?",
+      "question": "Kuyruklar 8 ve 16 kişilik. Toplam duruş ne kadar?",
       "options": [
-        "52 sn",
-        "78 sn",
-        "130 sn"
+        "32 saniye",
+        "52 saniye",
+        "36 saniye"
       ],
-      "answer": 0,
-      "explanation": "Paralel duruş = 4 + 2 × en büyük(x, 24 − x). Tek kapıda duruş = 4 + 2 × 24 saniye. İki kapı birlikte için 52 sn, Tek kapı açık için 52 sn okunur."
+      "answer": 2,
+      "explanation": "16 kişilik sıranın 32 saniyesine ortak dört saniyeyi ekle."
     },
     {
-      "question": "İki Kapıda Biniş Süresi örneğinde Ön kapıdaki yolcu 24 kişi iken “İki kapı birlikte” için hangi değer elde edilir?",
+      "question": "İki eşit sırada biniş bitti. Kapıların kapanması bir saniye uzarsa duruş ne olur?",
       "options": [
-        "52 sn",
-        "78 sn",
-        "130 sn"
+        "29 saniye",
+        "30 saniye",
+        "32 saniye"
       ],
       "answer": 0,
-      "explanation": "Paralel duruş = 4 + 2 × en büyük(x, 24 − x). Tek kapıda duruş = 4 + 2 × 24 saniye. İki kapı birlikte için 52 sn, Tek kapı açık için 52 sn okunur."
+      "explanation": "İki kapı birlikte kapanır. 28 saniyelik duruşa bir saniye eklenir."
     }
   ],
   "next": [
@@ -181,5 +182,17 @@ window.ACELYA_DIGEST["kapida-binis-ve-durus"] = {
       "note": "Toplu taşıma süresinin duruş, hareket, bekleme ve işletme koşullarına bağlı bileşenlerini açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Bir kapı": {
+      "at": 500,
+      "question": "İlk 12 yolcu 26. saniyede otobüste. Kapının açılma ve kapanma sürelerini de düşünürsen kalan 12 kişi için kaç saniye daha beklersin?",
+      "description": "Saat 26 saniyede. Otobüste 12 yolcu var. Kalanların hepsi aynı kapının önünde bekliyor."
+    },
+    "İki kapı": {
+      "at": 500,
+      "question": "Her kapıdan kaç kişi geçti? Aynı 12 yolcuyu tek kapıdan geçirsen saatteki 14 saniye nasıl değişirdi?",
+      "description": "14 saniye geçti. İki kapıdan altışar kişi bindi ve her sırada altışar kişi kaldı."
+    }
+  }
 };

@@ -125,7 +125,55 @@ const numericExamples = {
   "donen-kolyelerde-sayma": [4, ".compare-panel:last-child output", "Sabit kalan dizilişlerin ortalaması 6. Yansımalar birleştirilmedi."] // (16+2+4+2)/4
 };
 
+// Her konunun hesabını tablodan bağımsız kur. Çizim ve metin aynı satırı izlemeli.
+const cityModels = {
+  "kapida-binis-ve-durus": x => [4 + 2 * Math.max(x, 24 - x), 52],
+  "bisiklet-erisim-izi": x => [x / 6, x / 8],
+  "meydanda-golgeli-oturma": x => [10, 13].map(h => 10 * Math.max(0, 2 - Math.abs(x - h))),
+  "kapasite-faktoru-ve-tam-yuk-saati": x => [100 * x / 24, 100 * x / 48],
+  "yerinde-elektrik-kullanimi": x => [x, 12 - x],
+  "ruzgar-hizinin-dagilimi": x => [129.6, 129.6 + 10.8 * x * x],
+  "pompajli-depolamada-enerji": x => [2.725 * x, 2.18 * x],
+  "birlesimlerde-isil-kopru": x => [120 + 4 * x, 120 + x],
+};
+
+async function checkCityModel(lab, model) {
+  const steps = await lab.evaluate(root => {
+    const input = root.querySelector("input[type=range]");
+    const svg = root.querySelector(".cevre-kesit");
+    const data = [];
+    for (let i = 0; i <= Number(input.max); i++) {
+      input.value = i;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      const selected = root.querySelector("tr.cevre-selected").dataset;
+      const boxes = [...svg.querySelectorAll("text")].map(node => node.getBBox());
+      data.push({
+        x: Number(selected.x), values: [Number(selected.a), Number(selected.b)],
+        reading: root.querySelector("[data-reading]").textContent,
+        picture: svg.innerHTML,
+        fits: boxes.length >= 3 && boxes.every(b => b.width && b.x >= 0 && b.y >= 0 &&
+          b.x + b.width <= svg.viewBox.baseVal.width && b.y + b.height <= svg.viewBox.baseVal.height),
+      });
+    }
+    return data;
+  });
+  const nf = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 3 });
+  for (const { x, values, reading, fits } of steps) {
+    assert(fits, "Çizimdeki etiketler görünür olmalı, ayar " + x);
+    model(x).forEach((value, i) => {
+      assert(Math.abs(value - values[i]) < 1e-6, x + " ayarındaki " + (i + 1) + ". seri yanlış");
+      assert(reading.includes(nf.format(value)), "Ayarın sonucu metinde yok " + x);
+    });
+  }
+  assert.equal(new Set(steps.map(s => s.picture)).size, steps.length, "Her ayar çizimi değiştirmeli");
+  await lab.locator("details:has(canvas) > summary").press("Enter");
+  await lab.locator("canvas").waitFor({ state: "visible" });
+  await lab.locator("details:has(tbody) > summary").press("Enter");
+  assert(await lab.locator("tbody").isVisible(), "Ayrıntılı tablo klavyeyle açılmalı");
+}
+
 async function checkIndependentExample(lab, slug) {
+  if (Object.hasOwn(cityModels, slug)) return checkCityModel(lab, cityModels[slug]);
   if (["eslestirilmis-farklar-ve-kimlik", "ibre-ve-cetvelde-paralaks", "terazi-kollarini-degistirme",
     "ortanca-mutlak-sapma", "kume-ici-benzerlik-ve-etkin-buyukluk",
     "sayisal-gostergenin-kuantalama-araligi", "cok-cevrimde-sure-olcumu"].includes(slug)) {

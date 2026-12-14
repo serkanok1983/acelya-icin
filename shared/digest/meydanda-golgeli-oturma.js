@@ -1,86 +1,88 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["meydanda-golgeli-oturma"] = {
-  "predict": "Gölgeyle oturma saatleri ne kadar örtüşür, toplam kaç koltuk-saat eder?",
+  "predict": "Gölge 11.00’den 13.00’e kadar sürüyor. Seçtiğin grupta sayaç hangi saatlerde işleyecek ve kaç koltuk-saatte duracak?",
   "transfer": {
-    "prompt": "Meydanda altı bankın her birinde bir kişi var. İlk yarım saatte altı bank, sonraki yarım saatte yalnız iki bank gölgede. Bir saat içinde kaç kişilik gölgeli kullanım sağlanır?",
-    "answer": "İlk yarım saat 6 × 0,5 = 3 kişi-saat, ikinci yarım saat 2 × 0,5 = 1 kişi-saat sağlar. Toplam 4 kişi-saat eder. Yalnız günün en gölgeli anına bakmak bu süreyi fazla gösterir."
+    "prompt": "Bir okuma bahçesinde ilk 20 dakika dokuz, sonraki 40 dakika üç koltuk gölgede kullanılıyor. Bir saat için kaydın ne olur?",
+    "answer": "20 dakika saatin üçte biri, 40 dakika üçte ikisi. İlk aralıkta 9 × 1/3 = 3, ikinci aralıkta 3 × 2/3 = 2 koltuk-saat birikir. Toplam beş koltuk-saat."
   },
   "slug": "meydanda-golgeli-oturma",
   "title": "Meydanda Gölge ve Koltuk-Saat",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki saat gölge yapan bir örtü, meydanı kullananlara kaç saatlik gölgeli oturma sunar? Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür.",
-  "hook": "İki saat gölge yapan bir örtü, meydanı kullananlara kaç saatlik gölgeli oturma sunar? On oturma yeri sabah 10–12 arasında dolu olan bir meydanı, aynı yerlerin 13–15 arasında dolu olduğu başka bir meydanla karşılaştır.",
-  "bigIdea": "Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür. Koltuk-saat hem süreyi hem o anda kullanılan yer sayısını hesaba katar.",
+  "tagline": "Gölge iki saat sürüyor. Peki o sırada banklarda kim var? On koltuğun dolu olduğu saatleri gölgenin geçtiği aralıkla karşılaştır.",
+  "hook": "Saat tam 13.00’te meydana on kişi geliyor. Bankların üstünde iki saat durmuş olan gölge o anda çekiliyor. Deftere kaç saat gölgeli kullanım yazarsın?",
+  "bigIdea": "Bir koltuk bir saat boyunca hem dolu hem gölgede kalırsa bir gölgeli koltuk-saat birikir. Her zaman aralığında bu iki koşulu sağlayan koltukları say ve o aralığın süresiyle çarp.",
   "story": [
-    "On oturma yeri sabah 10–12 arasında dolu olan bir meydanı, aynı yerlerin 13–15 arasında dolu olduğu başka bir meydanla karşılaştır. Örtü iki saat boyunca on yerin tamamını gölgeliyor. Gölgenin başlangıcını kaydır. Dokuzda başlayan gölge sabah grubunun tamamına yetişir mi?",
-    "Bir durakta öğle gölgesi ölçümünü yolcu sayımıyla eşleştirmek için saat etiketlerini ve gözlem aralığını nasıl seçersin? Gölge sınırının bir anda bütün yerleri örttüğü varsayılır. Isıl konfor, rüzgâr ve yansıma ayrıca ölçülür. Burada yalnız süre çakışması incelenir. Gölge on beşte başladığında öğleden sonra grubuna neden katkısı kalmaz?"
+    "Meydanı gözlemleyen iki kişi ayrı kayıt tutuyor. Birinin çizelgesinde gölge 11.00’de başlıyor, 13.00’te bitiyor. Diğeri on koltuğun sabah 10.00’dan öğlene kadar dolu kaldığını yazmış. Tek bir çizelgeye bakarak insanların gölgede ne kadar oturduğunu söyleyebilir misin?",
+    "İki çizelgeyi üst üste koy. İlk saatte insanlar güneşte. Sonraki saatte on kişi de gölgede. Öğlen kalkıp gidiyorlar, gölge bir saat daha boş koltukların üstünde kalıyor. İnsanların saatini bir saat ileri kaydırırsan gölgenin süresi hiç değişmeden gölgeli kullanım iki katına çıkar."
   ],
   "core": [
     {
-      "heading": "Koltuk-saat",
-      "body": "Bir oturma yerinin bir saat kullanılmasıyla oluşan miktar. Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür. Koltuk-saat hem süreyi hem o anda kullanılan yer sayısını hesaba katar.",
-      "formula": "Gölgeli koltuk-saat = 10 × en büyük(0, en erken bitiş − en geç başlangıç). Her iki aralığın ortak kısmını kullan."
+      "heading": "Ortak süreyi bul",
+      "body": "Gölge ve kullanım aralıklarından hangisi daha geç başlıyorsa sayacı o an çalıştır. İkisinden biri biter bitmez durdur. İkinci aralık birincinin bittiği anda başlıyorsa ortak süre sıfırdır.",
+      "formula": "Ortak süre = en büyük(0, erken bitiş − geç başlangıç)"
     },
     {
-      "heading": "Öğle sınırında çakışma",
-      "body": "İki denk süreli kullanımın sonuçları farklıdır. Zaman ekseninde başlangıç ve bitişi üst üste koymak yeterlidir. On ikide başlayan gölge 12–14 arasında sürer. Sabah grubuyla ortak süre sıfır, öğleden sonra grubuyla 13–14 arasında bir saattir. Sonuç sıfır ve on koltuk-saattir."
+      "heading": "Yarım saat nasıl beş olur?",
+      "body": "On kişi yarım saat boyunca gölgede oturursa her biri yarım koltuk-saat katkı yapar. Toplam beş koltuk-saat elde edersin. Bu, beş kişinin birer saat gölgede oturmasıyla aynı miktardır.",
+      "formula": "Gölgeli kullanım = dolu ve gölgeli koltuk sayısı × saat"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Gölge sınırının bir anda bütün yerleri örttüğü varsayılır. Isıl konfor, rüzgâr ve yansıma ayrıca ölçülür. Burada yalnız süre çakışması incelenir. Belirli bir anda kullanılan oturma yerlerinin payı."
+      "heading": "Gölge yer değiştirirken",
+      "body": "Gerçek bir meydanda ağacın gölgesi tek tek koltukların üzerinden geçer. Sayı değiştiğinde yeni bir satır aç. İlk yarım saatte sekiz, sonrasında dört koltuk gölgede kullanılmışsa iki ayrı çarpım gerekir.",
+      "formula": "8 × 0,5 + 4 × 0,5 = 6 koltuk-saat"
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Meydanda Gölge ve Koltuk-Saat grafiğine dön</a>. Yatay eksen gölgenin başlangıç saati (saat), düşey eksen koltuk·saat. Kesikli çizgi 13–15 kullanımı durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Gölgenin başlangıcını kaydır</a>. Üstteki gölge aralığının sabah ve öğleden sonra satırlarında hangi saatleri kapladığını izle.",
     "experiments": [
       {
         "title": "Sabah gölgesinin ilk saati",
-        "predict": "Dokuzda başlayan gölge sabah grubunun tamamına yetişir mi?",
-        "do": "“Gölgenin başlangıç saati” sürgüsünde 9 saat değerini seç. 10–12 kullanımı ile 13–15 kullanımı satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Gölgenin başlangıç saati 9 saat değerinde 10–12 kullanımı için 10 koltuk·saat, 13–15 kullanımı için 0 koltuk·saat okunur.",
-        "explain": "Dokuzda başlayan örtü on birde biter. Sabah talebinin 10–11 arasındaki ilk saati gölgede geçer."
+        "predict": "Sabah dokuzda gelen gölgenin ne kadarı kullanılabilir?",
+        "do": "Başlangıcı 09.00’a al. Gölgenin hangi saatte kalktığını bul.",
+        "observe": "Gölge 11.00’de ayrılıyor. Sabah grubu 10.00 ile 11.00 arasında 10 koltuk-saat kazanıyor.",
+        "explain": "Gölgenin ilk saati boyunca on koltuk da boş kalıyor."
       },
       {
         "title": "Öğle sınırında çakışma",
-        "predict": "Öğlen başlayan iki saatlik gölge hangi gruba ulaşır?",
-        "do": "“Gölgenin başlangıç saati” sürgüsünde 12 saat değerini seç. 10–12 kullanımı ile 13–15 kullanımı satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Gölgenin başlangıç saati 12 saat değerinde 10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 10 koltuk·saat okunur.",
-        "explain": "İki denk süreli kullanımın sonuçları farklıdır. Zaman ekseninde başlangıç ve bitişi üst üste koymak yeterlidir."
+        "predict": "Öğlen gelen gölge sabah grubunu yakalar mı?",
+        "do": "Gölgeyi 12.00’de başlat. Her iki satırda da ortak saatleri izle.",
+        "observe": "Sabah grubu tam o anda ayrılıyor. 13.00 ile 14.00 arasında öğleden sonra grubu 10 koltuk-saat kazanıyor.",
+        "explain": "Sabah grubunun bitişiyle gölgenin başlangıcı yalnızca bir anda buluşur. Saat hesabına girecek uzunlukta bir aralık oluşmaz."
       },
       {
         "title": "Kullanımdan sonra gelen gölge",
-        "predict": "Gölge on beşte başladığında öğleden sonra grubuna neden katkısı kalmaz?",
-        "do": "“Gölgenin başlangıç saati” sürgüsünde 15 saat değerini seç. 10–12 kullanımı ile 13–15 kullanımı satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Gölgenin başlangıç saati 15 saat değerinde 10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 0 koltuk·saat okunur.",
-        "explain": "Gölgenin başlamasıyla grubun ayrılması aynı ana rastlar. Ortak bir süre birikmez."
+        "predict": "Öğleden sonra grubunun son saatini gölgede geçirmesi için başlangıcı en geç kaça almalısın?",
+        "do": "Önce 15.00’i seç. Ardından başlangıcı bir saat erkene çek.",
+        "observe": "15.00’te iki toplam da sıfır. 14.00’te ikinci satırda 10 koltuk-saat beliriyor.",
+        "explain": "Grup 15.00’te ayrıldığı için 14.00’te başlayan gölgenin yalnız ilk saati kullanılır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Sabah gölgesinin ilk saati",
-      "body": "Dokuzda başlayan örtü on birde biter. Sabah talebinin 10–11 arasındaki ilk saati gölgede geçer. 10–12 kullanımı için 10 koltuk·saat, 13–15 kullanımı için 0 koltuk·saat okunur."
+      "title": "Sıfırın iki nedeni",
+      "body": "Boş koltukların üzerinde gölge olabilir. Dolu koltuklar güneşte de kalabilir. İki durumda da gölgeli kullanım sayacı durur."
     },
     {
-      "title": "Öğle sınırında çakışma",
-      "body": "İki denk süreli kullanımın sonuçları farklıdır. Zaman ekseninde başlangıç ve bitişi üst üste koymak yeterlidir. 10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 10 koltuk·saat okunur."
+      "title": "Tam örtüşme",
+      "body": "Gölgeyi 10.00’da başlatırsan sabah grubu, 13.00’te başlatırsan öğleden sonra grubu 20 koltuk-saatin tamamını kullanır."
     },
     {
-      "title": "Kullanımdan sonra gelen gölge",
-      "body": "Gölgenin başlamasıyla grubun ayrılması aynı ana rastlar. Ortak bir süre birikmez. 10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 0 koltuk·saat okunur."
+      "title": "Aynı toplam, farklı meydan",
+      "body": "On kişi birer saat, beş kişi ikişer saat oturmuş olabilir. Toplamdan tek başına kaç kişinin yararlandığını çıkaramazsın."
     }
   ],
   "worked": {
-    "title": "Öğle sınırında çakışma",
-    "prompt": "On oturma yeri sabah 10–12 arasında dolu olan bir meydanı, aynı yerlerin 13–15 arasında dolu olduğu başka bir meydanla karşılaştır. Örtü iki saat boyunca on yerin tamamını gölgeliyor. Gölgenin başlangıcını kaydır. Gölgenin başlangıç saati 12 saat için 10–12 kullanımı ve 13–15 kullanımı değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Bir saat uzayan pazar",
+    "prompt": "On koltuk 10.00’dan 13.00’e kadar dolu. Gölge 11.30’da başlayıp iki saat sürüyor. Oturulan sürenin ne kadarı gölgede geçer?",
     "steps": [
-      "Gölgenin başlangıç saati 12 saat için iki durumu aynı birimle yaz. Gölgeli koltuk-saat = 10 × en büyük(0, en erken bitiş − en geç başlangıç). Her iki aralığın ortak kısmını kullan.",
-      "On ikide başlayan gölge 12–14 arasında sürer. Sabah grubuyla ortak süre sıfır, öğleden sonra grubuyla 13–14 arasında bir saattir. Sonuç sıfır ve on koltuk-saattir.",
-      "Çizelgenin 12 saat satırında hesabı denetle. 10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 10 koltuk·saat okunur."
+      "Gölge 13.30’a kadar sürer. İnsanlar 13.00’te kalktığı için ortak aralık 11.30–13.00 olur.",
+      "On koltuğun her biri 1,5 saat gölgede kullanıldı. Toplam 10 × 1,5 = 15 koltuk-saat.",
+      "Toplam kullanım 10 × 3 = 30 koltuk-saat. Gölgeli pay 15 / 30 = 0,5."
     ],
-    "result": "10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 10 koltuk·saat okunur. İki denk süreli kullanımın sonuçları farklıdır. Zaman ekseninde başlangıç ve bitişi üst üste koymak yeterlidir."
+    "result": "Kullanımın yarısı gölgede geçer. Gölgenin son yarım saatinde ise meydanda kimse kalmamıştır."
   },
   "misconceptions": [
     {
@@ -115,9 +117,9 @@ window.ACELYA_DIGEST["meydanda-golgeli-oturma"] = {
     }
   ],
   "bridge": {
-    "heading": "Bir sonraki araştırma sorusu",
+    "heading": "Bir ağacın altına kaç bank sığar?",
     "body": [
-      "Bir durakta öğle gölgesi ölçümünü yolcu sayımıyla eşleştirmek için saat etiketlerini ve gözlem aralığını nasıl seçersin? Gölge sınırının bir anda bütün yerleri örttüğü varsayılır. Isıl konfor, rüzgâr ve yansıma ayrıca ölçülür. Burada yalnız süre çakışması incelenir."
+      "Her on dakikada bir aynı anda hem gölgede hem dolu olan yerleri say. Tek bir öğle fotoğrafıyla bu kayıtlar arasından hangisi gün boyu kullanımı daha iyi tahmin eder? Neden?"
     ],
     "topics": [
       "Koltuk-saat",
@@ -127,34 +129,34 @@ window.ACELYA_DIGEST["meydanda-golgeli-oturma"] = {
   },
   "quiz": [
     {
-      "question": "Aynı gölge süresinde yararı artırabilecek veri hangisidir?",
+      "question": "On dolu koltuğa 15 dakika gölge düşerse ne birikir?",
       "options": [
-        "Oturma yerlerinin saatlere göre doluluğu",
-        "Meydanın yalnızca adı",
-        "Gölgenin sadece en uzun boyu"
+        "15 koltuk-saat",
+        "2,5 koltuk-saat",
+        "10 koltuk-saat"
       ],
-      "answer": 0,
-      "explanation": "Gölgenin süresi, kullanım süresiyle çakıştığı ölçüde gölgeli oturmaya dönüşür. Koltuk-saat hem süreyi hem o anda kullanılan yer sayısını hesaba katar. İki denk süreli kullanımın sonuçları farklıdır. Zaman ekseninde başlangıç ve bitişi üst üste koymak yeterlidir."
+      "answer": 1,
+      "explanation": "15 dakika çeyrek saat. 10 × 0,25 = 2,5 koltuk-saat."
     },
     {
-      "question": "Meydanda Gölge ve Koltuk-Saat örneğinde Gölgenin başlangıç saati 9 saat iken “13–15 kullanımı” için hangi değer elde edilir?",
+      "question": "Gölge 11.00–13.00, kullanım 13.00–15.00. Ortak süre ne kadar?",
       "options": [
-        "0 koltuk·saat",
-        "1 koltuk·saat",
-        "2 koltuk·saat"
+        "0 saat",
+        "1 saat",
+        "2 saat"
       ],
       "answer": 0,
-      "explanation": "Gölgeli koltuk-saat = 10 × en büyük(0, en erken bitiş − en geç başlangıç). Her iki aralığın ortak kısmını kullan. 10–12 kullanımı için 10 koltuk·saat, 13–15 kullanımı için 0 koltuk·saat okunur."
+      "explanation": "13.00 yalnızca ortak sınırdır. İki aralık birlikte sürmüyor."
     },
     {
-      "question": "Meydanda Gölge ve Koltuk-Saat örneğinde Gölgenin başlangıç saati 15 saat iken “10–12 kullanımı” için hangi değer elde edilir?",
+      "question": "10 koltuk-saat bilgisi tek başına hangisini söyler?",
       "options": [
-        "0 koltuk·saat",
-        "1 koltuk·saat",
-        "2 koltuk·saat"
+        "Ziyaretçi sayısını",
+        "Gölgenin başlama saatini",
+        "Toplam gölgeli oturma miktarını"
       ],
-      "answer": 0,
-      "explanation": "Gölgeli koltuk-saat = 10 × en büyük(0, en erken bitiş − en geç başlangıç). Her iki aralığın ortak kısmını kullan. 10–12 kullanımı için 0 koltuk·saat, 13–15 kullanımı için 0 koltuk·saat okunur."
+      "answer": 2,
+      "explanation": "Kişi sayısıyla kişi başına düşen süreyi ayırmak için ek kayıt gerekir."
     }
   ],
   "next": [
@@ -181,5 +183,17 @@ window.ACELYA_DIGEST["meydanda-golgeli-oturma"] = {
       "note": "Kesintisiz geçiş, kaldırım, kavşak ve bekleme alanlarının birlikte değerlendirilmesini önerir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Sabah 10–12": {
+      "at": 300,
+      "question": "Saat 11.30’da on koltuk da dolu. Neden sayaçta henüz yalnız beş koltuk-saat var?",
+      "description": "Gölgeli kullanım 11.00’de başladı. 11.30’da on kişinin her biri yarım saat gölgede kaldı."
+    },
+    "Öğleden sonra 13–15": {
+      "at": 300,
+      "question": "11.30’da gölge yerindeyken sayaç neden sıfırda? İki şeridin birbirine değdiği anda ne olacak?",
+      "description": "Saat 11.30. Koltuklar gölgede ve boş. Oturma aralığı gölgenin bittiği 13.00’te başlıyor."
+    }
+  }
 };

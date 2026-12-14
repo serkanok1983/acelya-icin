@@ -30,126 +30,61 @@
   }
   add(
     "atmosfer-ve-hava",
-    "Yükselen hava paketinin sınırı",
-    "Yamaç boyunca bir hava paketini yükselt. Çevre basıncı azalırken paket hacmi ve iç sıcaklığı nasıl değişir?",
+    "Yamaçta bir litre hava",
+    "Kıyıda bir litre kuru havayı izlemeye başla. Sarı kesik çizgi ilk sıcaklığı gösteriyor. Dağa tırmandıkça aşağıdaki iki ölçüden hangisi büyüyor?",
     [
-      [
-        "Kıyıda başla",
-        "İzlediğimiz paket çevreyle ısı alışverişi yapmayan kuru bir hava kütlesini temsil eder.",
-      ],
-      ["Yükselirken genişlet", "Dış basınç düştükçe paket genişler. Çevreye iş yapmak iç enerjiyi azaltır."],
-      [
-        "Sıcaklık değişimini ölç",
-        "Kuru adyabatik yaklaşımda düşüş kilometre başına yaklaşık 9,8 °C olur. Yoğuşma başlarsa bu yaklaşım değişir.",
-      ],
+      ["Havayı işaretle", "Kesikli çemberi esnek bir sınır gibi düşün. İçindeki havayı yol boyunca izliyoruz. Bu hava çevresiyle karışmıyor ve ısı alışverişi yapmıyor."],
+      ["Yarım kilometre", "Dış basınç azaldıkça hava genişliyor. Çevresini iterken yaptığı iş için gereken enerjiyi nereden buluyor? Termometredeki düşüşü oku."],
+      ["Aynı yolu tekrarla", "Başlangıç sıcaklığını değiştir. Son sıcaklıklar farklı olsa da termometrenin ilk işaretten ne kadar uzaklaştığını karşılaştır."],
     ],
     (p, t) => {
-      const temperature = (p.choice ? 15 : 20) - 9.8 * t;
-
-      p.path(
-        [
-          [50, 284],
-          [239, 263],
-          [393, 180],
-          [522, 132],
-          [674, 74],
-          [756, 111],
-          [756, 307],
-          [50, 307],
-        ],
-        dim,
-        2,
-        stone,
-      );
-      const levels = [
-        [216, "0 km"],
-        [149.5, "0,5 km"],
-        [83, "1 km"],
-      ];
-      levels.forEach(([h, mark]) => {
-        p.dash(90, h, 142, h, dim);
-        p.text(86, h, mark, 15, faint, "right");
-      });
-      p.path(
-        [
-          [239, 263],
-          [347, 228],
-          [398, 203],
-          [457, 200],
-          [507, 184],
-        ],
-        dim,
-        2,
-      );
-      p.path(
-        [
-          [417, 230],
-          [508, 182],
-          [575, 176],
-          [644, 146],
-        ],
-        dim,
-        2,
-      );
-      p.path(
-        [
-          [537, 243],
-          [601, 219],
-          [655, 214],
-          [736, 178],
-        ],
-        dim,
-        2,
-      );
-      p.path(
-        [
-          [564, 115],
-          [640, 88],
-          [674, 74],
-          [708, 91],
-          [719, 99],
-          [681, 89],
-          [660, 99],
-          [658, 92],
-          [615, 108],
-        ],
-        null,
-        0,
-        "#8397a3",
-      );
-      p.line(695, 167, 695, 261, faint, 3);
-      p.dot(695, 261 - (temperature - 5) * 6, 7, sun);
-      p.text(695, 283, "°C", 16, white);
-      p.trace((u) => [mix(159, 595, u), mix(216, 83, u)], 0, t, sea, 2.5, 45);
-      const x = mix(159, 595, t),
-        y = mix(216, 83, t),
-        r = 30 + 12 * t;
-      p.ellipse(x, y, r, r * (0.77 + 0.15 * t), deep, temperature < 15 ? sky : red, 3);
-      for (const i of seq(8)) {
-        const a = (tau * i) / 8 + t;
-        p.dot(x + r * 0.68 * Math.cos(a), y + r * 0.49 * Math.sin(a), 3, temperature < 15 ? sky : red);
+      const start = p.choice ? 15 : 20, temperature = start - 9.8 * t;
+      // Kuru ideal gazda T V^(γ−1) sabit. γ ≈ 1,4. Sıcaklık oranı kelvin cinsinden.
+      const volume = ((start + 273.15) / (temperature + 273.15)) ** 2.5;
+      const y = 266 - 188 * t, x = 139 + 322 * t, r = 36 * Math.cbrt(volume);
+      const air = p.c.createLinearGradient(0, 22, 0, 304);
+      air.addColorStop(0, "#153552");
+      air.addColorStop(1, "#3d777a");
+      p.box(24, 24, 530, 290, air, null, 16);
+      p.path([[25, 277],[117, 230],[186, 266],[298, 160],[374, 188],[470, 102],[554, 131],[554, 301],[25, 301]], null, 0, "#335466");
+      p.path([[25, 296],[161, 293],[237, 261],[310, 224],[445, 176],[513, 121],[554, 146],[554, 314],[25, 314]], null, 0, "#183e48");
+      p.path([[460, 164],[513, 121],[554, 146],[554, 157],[517, 143],[499, 156],[498, 146]], null, 0, "#bdd6d4");
+      for (const [h, title] of [[78, "1 km"], [172, "0,5 km"], [266, "0 km"]]) {
+        p.dash(104, h, 541, h, "#b6e0e144");
+        p.text(93, h, title, 19, white, "right");
       }
-      p.text(
-        400,
-        350,
-        "Yükselme " + fmt(t, 1) + " km     ·     Paket sıcaklığı " + fmt(temperature, 1) + " °C",
-        20,
-      );
+      p.line(139, 266, x, y, sea, 4);
+      p.dash(139, 266, 461, 78, white);
+      p.dot(x, y, r, deep);
+      p.c.save();
+      p.c.setLineDash([6, 5]);
+      p.dot(x, y, r, null, white, 3);
+      p.c.restore();
+      for (const i of seq(12)) {
+        const a = tau * (i / 12 + (i % 2 ? t : -t));
+        const b = r * (0.5 + 0.26 * wave(i / 6 + 2 * t));
+        p.dot(x + b * Math.cos(a), y + b * Math.sin(a), 3.6, temperature > 15 ? sun : sky);
+      }
+      const mark = n => 305 - n * 12;
+      p.box(611, 40, 18, 248, deep, dim, 9);
+      p.box(616, mark(temperature), 8, 292 - mark(temperature), sea);
+      p.dot(620, 294, 15, sea, deep, 3);
+      for (let n = 5; n <= 20; n++) {
+        p.line(634, mark(n), n % 5 ? 643 : 655, mark(n), faint);
+        if (!(n % 5)) p.text(668, mark(n), n + " °C", 20, white, "left");
+      }
+      p.dash(567, mark(start), 659, mark(start), sun);
+      p.dot(620, mark(temperature), 8, sea, white, 2);
+      p.text(138, 356, Math.round(1000 * t) + " m", 25);
+      p.text(406, 356, "Hacim  " + Math.round(volume * 1000) + " mL", 23, sun);
+      p.text(671, 356, fmt(temperature, 1) + " °C", 26, sea);
     },
     {
       label: "Kuru paketin başlangıç sıcaklığı",
       options: ["20 °C", "15 °C"],
       results: [
-        "Bir kilometrelik kuru yükselişte model 20 °C’den 10,2 °C’ye iner.",
-        "15 °C’den başlayan aynı kuru paket bir kilometrede 5,2 °C’ye iner. Basınç yolu aynı olduğundan sıcaklık düşüşü yine 9,8 °C’dir.",
-      ],
-      captions: [
-        null,
-        [
-          "Dağ kesitinin başlangıcında kuru paketin sıcaklığı 15 °C’dir.",
-          "Yükselen paket genişler. Sıcaklık işaretini sabit yükseklik cetveliyle birlikte izle.",
-          "15 °C’den başlayan aynı kuru paket bir kilometrede 5,2 °C’ye iner. Basınç yolu aynı olduğundan sıcaklık düşüşü yine 9,8 °C’dir.",
-        ],
+        "Bir kilometrede sıcaklık 20 °C’den 10,2 °C’ye indi. Başlangıçtaki 1.000 mL hava artık yaklaşık 1.089 mL yer kaplıyor.",
+        "Sıcaklık 15 °C’den 5,2 °C’ye indi. Başlangıçtaki 1.000 mL hava artık yaklaşık 1.090 mL yer kaplıyor. Sıcaklıktaki düşüş yine 9,8 °C.",
       ],
     },
   );
@@ -354,117 +289,152 @@
   );
   add(
     "karbon-dongusu-ve-rezervuarlar",
-    "Tek bir karbonu izle",
-    "Bir karbon işaretini havadan yaprağa taşı. Yaprak dökümü ve bitki solunumu yollarını karşılaştır.",
+    "Bir yaprakta iki dönüş yolu",
+    "Sarı nokta bir karbon atomu. Yol boyunca noktanın yanında ne zaman iki oksijen atomu, ne zaman bir yaprak gördüğüne dikkat et.",
     [
-      ["Atmosferden yaprağa", "Bitki fotosentez yoluyla atmosferdeki karbonu organik maddede tutar."],
-      [
-        "Yapraktan çıkan yolu izle",
-        "Dökülen bitki dokusu karbonun bir bölümünü toprağa taşır. Çizimdeki tur tüm karbon atomları için ortak bir süre belirtmez.",
-      ],
-      [
-        "Havaya dönüşü izle",
-        "Ayrışma sırasında karbonun bir bölümü yeniden atmosferdeki karbondioksite katılır. Stok bir konumdaki miktar, akı ise zaman başına geçiştir.",
-      ],
+      ["Havadan yaprağa", "Bitki fotosentez sırasında havadan karbondioksit alıyor. İzlediğin karbon atomu yaprağın ürettiği şekerin yapısına katılıyor."],
+      ["Yol ayrımı", "Sarı izin toprak çizgisini geçip geçmediğini kontrol et. Yaprakla taşınan karbon ile bitkinin solunumla verdiği karbon farklı yollar izliyor."],
+      ["Son durağı bul", "Karbon yeniden bir karbondioksit molekülünde. Aynı son kareyi görmen iki yolun aynı sürede tamamlandığını gösterir mi?"],
     ],
     (p, t) => {
-      p.box(55, 250, 690, 57, stone);
-      p.line(395, 251, 395, 168, sea, 6);
-      p.ellipse(369, 192, 33, 12, sea, null, 0, 0.4);
-      p.ellipse(417, 170, 35, 12, sea, null, 0, -0.52);
-      const pts = [[151, 94], [404, 170], p.choice ? [509, 99] : [525, 272], [654, 99]],
-        i = Math.min(2, Math.floor(3 * t)),
-        k = 3 * t - i;
-      for (const j of seq(3)) p.dash(...pts[j], ...pts[j + 1], dim);
-      const x = mix(pts[i][0], pts[i + 1][0], k),
-        y = mix(pts[i][1], pts[i + 1][1], k) - 20 * Math.sin(Math.PI * k);
-      p.glow(x, y, 12, sun);
-      p.text(x, y - 23, "C", 20, sun);
-      p.text(
-        400,
-        346,
-        (p.choice
-          ? ["Fotosentez", "Bitki solunumu", "Atmosferde taşınma"]
-          : ["Fotosentez", "Yaprak dökümü", "Ayrışma ve solunum"])[i],
-        24,
-      );
+      const direct = p.choice === 1, a = smooth(phase(t, 0, 0.32));
+      const fall = smooth(phase(t, 0.36, 0.64)), rise = smooth(phase(t, 0.71, 1));
+      const leaf = u => [324 + 170 * u + 24 * wave(u), 148 + 125 * u];
+      const position = u => {
+        if (u < 0.34) {
+          const k = smooth(phase(u, 0, 0.32));
+          return [91 + 233 * k, 105 + 43 * k - 36 * Math.sin(Math.PI * k)];
+        }
+        const k = smooth(phase(u, 0.36, 0.64));
+        if (!direct && u <= 0.71) return leaf(k);
+        const f = smooth(phase(u, 0.71, 1));
+        if (direct) return [324 + 195 * k + 187 * f, 148 - 69 * k + 16 * f - 24 * Math.sin(Math.PI * k)];
+        return [494 + 212 * f, 273 - 178 * f - 42 * Math.sin(Math.PI * f)];
+      };
+      p.box(25, 247, 750, 66, "#66483e", null, 9);
+      for (const i of seq(55)) p.dot(32 + (i * 61) % 735, 257 + (i * i * 47) % 52, 2 + i % 3, "#9e6e4d");
+      p.line(26, 247, 774, 247, sea, 2);
+      const drawLeaf = (x, y, angle, color) => {
+        p.c.save();
+        p.c.translate(x, y);
+        p.c.rotate(angle);
+        p.c.beginPath();
+        p.c.moveTo(-52, 0);
+        p.c.bezierCurveTo(-30, -32, 16, -27, 52, 0);
+        p.c.bezierCurveTo(16, 27, -30, 32, -52, 0);
+        p.c.fillStyle = color;
+        p.c.fill();
+        p.c.lineCap = "butt";
+        p.line(-51, 0, 48, 0, deep, 2);
+        for (const j of [-1, 1]) for (const k of [-27, -7, 13]) p.line(k, 0, k + 16, j * (k === 13 ? 11 : 16), deep, 2);
+        p.c.restore();
+      };
+      p.path([[272, 247],[263, 196],[283, 170]], sea, 7);
+      for (const side of [-1, 1]) p.path([[272,247],[272 + side * 23,283],[272 + side * 56,295]], "#c49770", 3);
+      drawLeaf(220, 177, 0.41, "#59ab90");
+      drawLeaf(309, 208, -0.23, "#4c997b");
+      drawLeaf(...leaf(direct ? 0 : fall), -0.48 + (direct ? 0 : fall * 3.7), !direct && fall > 0.25 ? "#d4885c" : sea);
+      p.trace(position, 0, t, sun, 3, 90);
+      const [x, y] = position(t);
+      const gas = t < 0.32 ? 1 - phase(a, 0.65, 1) : direct ? phase(fall, 0, 0.35) : phase(rise, 0, 0.3);
+      if (gas > 0) for (const s of [-1, 1]) {
+        p.line(x, y, x + s * 30 * gas, y, white, 3);
+        p.dot(x + s * 30 * gas, y, 12 * gas, red, white, 1);
+      }
+      p.glow(x, y, 15, sun);
+      p.dot(x, y, 12, sun, deep, 2);
+      p.text(x, y, "C", 17, deep);
+      p.text(82, 40, "Hava", 22, sky);
+      p.text(105, 281, "Toprak", 22);
+      p.text(400, 355, t < 0.32 ? "Fotosentez" : t < 0.36 ? "Yaprakta" : direct
+        ? (t < 0.64 ? "Bitkinin solunumu" : "Havadaki CO₂")
+        : t < 0.64 ? "Yaprak dökümü" : t <= 0.71 ? "Topraktaki yaprak" : t < 1 ? "Ayrıştırıcıların solunumu" : "Havadaki CO₂", 24, sun);
     },
     {
       label: "Yapraktan sonraki karbon yolu",
       options: ["Toprağa, ardından havaya", "Doğrudan solunuma"],
       results: [
-        "Yaprak dökümü karbonu toprağa taşır. Ayrışma ve solunumla atmosfere dönebilir.",
-        "Bitkinin solunumunda karbon toprak rezervuarına uğramadan atmosfere dönebilir. Son durak iki yolda da aynı olabilir.",
-      ],
-      captions: [
-        null,
-        [
-          "Karbon işareti fotosentezle yaprağa girer.",
-          "Bitkinin solunumu karbonu yapraktan atmosfere geri verir.",
-          "Bitkinin solunumunda karbon toprak rezervuarına uğramadan atmosfere dönebilir. Son durak iki yolda da aynı olabilir.",
-        ],
+        "İşaretli atom yaprakla toprağa indi. Yaprağı parçalayan canlıların solunumuyla karbondioksit içinde havaya döndü.",
+        "Bitki solunum yaparken işaretli karbon atomu karbondioksitle havaya döndü. Sarı iz hep toprak çizgisinin üstünde kaldı.",
       ],
     },
   );
   add(
     "kent-planlama",
-    "Köprü gerçekten kimin yolunu kısaltır?",
-    "Aynı başlangıçtan okula iki yaya rotasını adımla. Geçiş açılınca ağdaki hangi dolambaç ortadan kalkıyor?",
+    "Köprünün iki ucunda",
+    "Okul ve ev aynı hizada. Öğrenci karşı kıyıya geçmek için yolunu nerede uzatıyor? Yürüdükçe haritada renklenen yolu alttaki cetvelde birleştir.",
     [
-      [
-        "Karşı kıyıyı bul",
-        "Öğrencinin evi ile okul arasında nehir var. Yürünebilir sokaklar ince çizgilerle gösterilir.",
-      ],
-      [
-        "Mevcut geçidi kullan",
-        "Uzak köprü kullanıldığında önce kuzeye çıkmak, karşı kıyıda yeniden aşağı inmek gerekir.",
-      ],
-      [
-        "Yeni geçidi ölç",
-        "Yakın köprü seçildiğinde dolambaç ortadan kalkar. Kazanç kuş uçuşu uzaklıktan değil ağ üzerindeki yürüyüşten doğar.",
-      ],
+      ["İki sabit nokta", "Evin ve okulun arasını cetvelle ölçersen 524 birim bulursun. Bu çizginin hangi bölümü yürünebilir bir sokak?"],
+      ["Nehrin ortası", "Köprüye gelene kadar doğuya ve kuzeye kaç birim yürüdün? Karşı kıyıya geçtiğinde okulla aynı hizaya dönmek için hangi yönde yürümen gerekecek?"],
+      ["Yolu aç", "Alt şeritte sarı parçalar doğuya, mavi parçalar kuzeye veya güneye yürüdüğün mesafeler. Kuzeye ve güneye attığın adımların toplama etkisi nedir?"],
     ],
     (p, t) => {
-      p.box(355, 48, 90, 247, water);
-      for (const y of [88, 167, 256])
-        for (const [a, b] of [
-          [75, 315],
-          [485, 724],
-        ])
-          p.line(a, y, b, y, dim, 4);
-      for (const x of [135, 315, 485, 659]) p.line(x, 88, x, 256, dim, 4);
-      p.line(314, 88, 486, 88, stone, 12);
-      if (p.choice) p.line(314, 256, 486, 256, sea, 10);
-      const pts = p.choice
-        ? [
-            [135, 256],
-            [659, 256],
-          ]
-        : [
-            [135, 256],
-            [315, 256],
-            [315, 88],
-            [485, 88],
-            [485, 256],
-            [659, 256],
-          ];
-      p.path(pts, sun, 3);
-      const lengths = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
-      let left = t * lengths.reduce((a, b) => a + b);
-      let j = 0;
-      while (j < lengths.length - 1 && left > lengths[j]) left -= lengths[j++];
-      const k = left / lengths[j];
-      p.dot(mix(pts[j][0], pts[j + 1][0], k), mix(pts[j][1], pts[j + 1][1], k), 10, red, white);
-      p.text(136, 294, "Ev", 18);
-      p.text(660, 294, "Okul", 18);
-      p.text(400, 351, p.choice ? "Yakın geçit • 524 adım birimi" : "Kuzey geçidi • 860 adım birimi", 22);
+      const bridge = p.choice ? 241 : 73;
+      const points = [[138, 241], [315, 241], [315, bridge], [485, bridge], [485, 241], [662, 241]];
+      const total = 524 + 2 * (241 - bridge);
+      const steps = t * total;
+      p.box(47, 36, 706, 238, "#162f39");
+      p.box(348, 35, 104, 240, water);
+      for (const i of seq(16)) {
+        const yy = 41 + (i * 37 + 85 * t) % 226, xx = 356 + (i * 37) % 69;
+        p.line(xx, yy, xx + 15, yy, "#5793a7", 2);
+      }
+      for (const l of [49, 485]) {
+        for (const y of [73, 157, 241]) p.line(l, y, l + 266, y, "#496273", 6);
+        for (const x of [l, l + 89, l + 177, l + 266]) p.line(x, 36, x, 272, "#496273", 6);
+        for (const i of seq(3)) for (const j of seq(2)) {
+          const x = l + 11 + 89 * i, y = 85 + 84 * j;
+          p.box(x, y, 65, 59, (i + j) % 2 ? "#265155" : "#314653", null, 6);
+          if ((i + j) % 2) {
+            for (const k of seq(3)) p.dot(x + 14 + 17 * k, y + (k === 1 ? 18 : 39), 9, "#437d70");
+          } else {
+            p.box(x + 10, y + 11, 16, 37, "#4b6271");
+            p.box(x + 33, y + 11, 23, 18, "#526e78");
+          }
+        }
+      }
+      for (const y of p.choice ? [73, 241] : [73]) {
+        p.box(311, y - 11, 178, 22, stone, faint);
+        p.dash(319, y, 481, y, white);
+      }
+      p.dash(138, 241, 662, 241, faint);
+      p.arrow(25, 103, 25, 61, white, 2);
+      p.text(25, 41, "K", 17);
+      for (const [x, name] of [[138, "Ev"], [662, "Okul"]]) {
+        p.box(x - 16, 212, 32, 25, white);
+        p.path([[x - 23, 212], [x, 194], [x + 23, 212]], null, 0, x === 138 ? red : sea);
+        p.box(x - 5, 222, 10, 15, deep);
+        p.box(x - 32, 165, 64, 28, deep, null, 8);
+        p.text(x, 179, name, 20);
+      }
+      const ruler = n => 56 + n * 0.8;
+      p.box(56, 294, 688, 13, deep, dim, 6);
+      p.path(points, "#887e62", 4);
+      let ran = 0, east = 0;
+      let dot = points[0];
+      for (const [[x, y], [X, Y]] of points.slice(1).map((q, i) => [points[i], q])) {
+        const length = Math.abs(X - x) + Math.abs(Y - y);
+        if (!length || steps <= ran) continue;
+        const d = Math.min(length, steps - ran);
+        const color = x === X ? sky : sun;
+        if (x !== X) east += d;
+        dot = [mix(x, X, d / length), mix(y, Y, d / length)];
+        p.line(x, y, ...dot, color, 6);
+        p.box(ruler(ran), 294, d * 0.8, 13, color, null, 1);
+        ran += d;
+      }
+      p.line(ruler(steps), 287, ruler(steps), 316, white, 2);
+      p.dot(...dot, 11, red, white, 3);
+      p.text(136, 352, "Doğu  " + Math.round(east), 22, sun);
+      p.text(396, 352, "Kuzey + güney  " + (Math.round(steps) - Math.round(east)), 22, sky);
+      p.text(663, 352, "Toplam  " + Math.round(steps), 23);
     },
     {
       label: "Yaya bağlantısı",
       options: ["Mevcut köprü", "Yakın köprü açık"],
       results: [
-        "Yaya kuzey geçidine çıkıp karşı kıyıda güneye iner. Okula kadar toplam 860 adım birimi yürür.",
-        "Yakın köprü açılınca yaya okula doğrudan ulaşır. Rota 524 adım birimine iner ve 336 birim kısalır.",
+        "Doğuya 524 birim, kuzeye 168 ve güneye 168 birim. Öğrenci toplam 860 birim yürüdü. İki dikey yol parçası öğrenciyi başlangıç hizasına geri getirdi.",
+        "Öğrenci doğuya doğru 524 birim yürüdü. Yeni köprü, 168 birimlik iki yol parçasını da ortadan kaldırdığı için yol 336 birim kısaldı.",
       ],
     },
   );
@@ -535,40 +505,53 @@
   );
   add(
     "okyanus-ve-gelgitler",
-    "Çekimden ortak hareketi çıkar",
-    "Dünya merkezinin Ay'a doğru ivmesini çıkarınca iki kıyıda kalan farkı gör.",
+    "Ay her noktayı kendine çekiyor",
+    "Üç oku aynı çizgiden başlat. Her birinden Dünya’nın merkezindeki ivmeyi çıkarırsan geriye hangi yöne bakan oklar kalır?",
     [
-      [
-        "Üç konumu seç",
-        "Ay sağdadır. Yakın kıyı, merkez ve uzak kıyıda Ay kaynaklı çekim aynı yöne, farklı büyüklüklerde etkir.",
-      ],
-      [
-        "Merkez ivmesini çıkar",
-        "Merkezle birlikte hareket eden bakışa geçerken her oktan aynı vektör çıkarılır. Ortadaki fark sıfıra iner.",
-      ],
-      [
-        "İki kıyıyı karşılaştır",
-        "Yakın kıyıda kalan ok Ay'a, uzak kıyıda kalan ok Ay'dan uzağa yönelir. Gerçek gelgitler kıta ve havza geometrisinden de etkilenir.",
-      ],
+      ["Üç çekim", "Ay sağda. Uzak kıyıda da Ay’a doğru bir ivme var. İlk üç okun ucunu merkez satırındaki okun ucuyla karşılaştır."],
+      ["Ortak pay", "Kesikli çizgi merkezdeki okun ucunda başlıyor. Bu çizgi ile her okun ucu arasındaki farkı izle. Çizgi sıfıra taşındığında orta sırada ne kalıyor?"],
+      ["Farkı büyüt", "Küçük farkları görmek için üç satıra aynı büyütmeyi uyguluyoruz. Sağa artı, sola eksi işareti verdik. Kıyılar arasındaki fark Ay uzaklaştığında nasıl değişti?"],
     ],
     (p, t) => {
-      p.dot(360, 183, 103, water, sky, 3);
-      const moonX = p.choice ? 730 : 674;
-      p.dot(moonX, 183, 26, stone, faint);
-      const vals = [258, 360, 461].map((x) => 5600000 / (moonX - x) ** 2);
-      [258, 360, 461].forEach((x, i) => {
-        p.dot(x, 183, 5, white);
-        p.arrow(x, 183, x + vals[i] - vals[1] * t, 183, i === 1 ? white : sun, 4);
+      const d = p.choice ? 405500 : 363300;
+      // SI birimlerinden µm/s² değerine geç. Konum şeması ölçekli değil.
+      const a = delta => 4.903e18 / ((d - delta * 6371) * 1000) ** 2;
+      const center = a(0), zero = 346;
+      const remove = smooth(phase(t, 0.18, 0.62));
+      const scale = mix(6, 112, smooth(phase(t, 0.64, 0.93)));
+      const boundary = zero + center * (1 - remove) * scale;
+      p.dot(140, 68, 39, water, sky, 2);
+      p.ellipse(140, 68, 16, 39, null, dim);
+      p.line(100, 68, 180, 68, faint, 1);
+      for (const [x, color] of [[101, sky], [140, sea], [179, sun]]) p.dot(x, 68, 6, color, deep, 1);
+      const moon = p.choice ? 718 : 650;
+      p.dot(moon, 68, 24, "#ccd7e1");
+      for (const [x, y, r] of [[-7,-9,5],[4,6,8],[13,-8,3]]) p.dot(moon + x, 68 + y, r, "#94a7bc");
+      p.dash(197, 69, moon - 36, 69);
+      p.text(401, 43, "Ay’a uzaklık  " + fmt(d, 0) + " km", 22);
+      p.text(401, 96, "Şema ölçekli değildir", 17, faint);
+      p.line(zero, 125, zero, 300, faint, 2);
+      if (remove < 1) p.dash(boundary, 125, boundary, 300, sea);
+      [-1, 0, 1].forEach((delta, i) => {
+        const y = 152 + 60 * i;
+        const acceleration = a(delta) - remove * center;
+        const color = delta < 0 ? sky : delta > 0 ? sun : sea;
+        const end = zero + acceleration * scale;
+        p.text(36, y, ["Uzak kıyı", "Merkez", "Yakın kıyı"][i], 21, color, "left");
+        p.line(173, y, 618, y, dim, 1);
+        p.arrow(zero, y, end, y, color, 5, 13);
+        p.dot(zero, y, 5, white);
+        if (remove < 1 && delta) p.line(boundary, y + 15, end, y + 15, color, 4);
+        p.text(754, y, (acceleration > 0.005 ? "+" : "") + fmt(Math.abs(acceleration) < 0.005 ? 0 : acceleration, 2), 23, color, "right");
       });
-      p.text(p.choice ? 730 : 675, 241, "Ay", 19);
-      p.text(400, 343, t > 0.97 ? "Merkeze göre fark ivmesi" : "Merkezin ortak ivmesi çıkarılıyor", 22);
+      p.text(400, 348, (remove === 0 ? "Ay’ın çekimi" : remove < 1 ? "Ortak ivme çıkarılıyor" : "Merkeze göre fark") + "  ·  µm/s²", 23);
     },
     {
       label: "Ay’ın Dünya’ya uzaklığı",
       options: ["Ay daha yakın", "Ay daha uzak"],
       results: [
-        "Dünya’nın yakın ve uzak yanları arasındaki çekim farkı daha büyüktür.",
-        "Uzaklığı artırınca ortak ivme çıkarıldıktan sonra kalan iki fark oku da kısalır. Şekil okları karşılaştırmak için ölçekler.",
+        "363.300 km’de uzak kıyının farkı −1,27 µm/s², yakın kıyınınki +1,34 µm/s² oldu. Her iki ok da merkezden dışarı bakıyor.",
+        "405.500 km’de iki ok yine dışarı bakıyor. Uzak kıyıda −0,92 µm/s², yakın kıyıda +0,96 µm/s² kaldı. İki farkın da büyüklüğü azaldı.",
       ],
     },
   );
@@ -697,46 +680,63 @@
   );
   add(
     "kozmoloji-ve-evrenin-genislemesi",
-    "Gökadalar arasına bir dalga sığdır",
-    "Birlikte genişleyen ızgarada iki uzaklığı ve aralarındaki ışık dalgasının boyunu izle.",
+    "İki tepe arasına bir cetvel koy",
+    "Aynı ışığın dalga boyunu yola çıktığı anda ve daha sonra ölç. Karşılaştırmak için iki görüntüde de ortadaki tepeyi sabit tuttuk.",
     [
-      [
-        "İlk aralığı ölç",
-        "İki gökada arasında ışığın dalga tepeleri işaretli. Model bir boyutlu bir uzay kesitini kullanır.",
-      ],
-      [
-        "Ölçeği büyüt",
-        "Izgara genişlerken eş hareketli gökadalar arasındaki mesafe ve ışığın dalga boyu aynı ölçek çarpanıyla büyür.",
-      ],
-      [
-        "Oranı oku",
-        "Ölçek yüzde elli büyüdüğünde dalga boyu da yüzde elli artar. Kozmolojik kırmızıya kayma bu örnekte z = 0,5 olur.",
-      ],
+      ["İlk görüntü", "İki sarmal, gökadaları temsil ediyor. Aralarındaki işaretli bölgeye başlangıçta kaç tam dalga sığıyor? Tepeler arasındaki boşlukları say."],
+      ["Tepeyi işaretle", "Üstteki dalga ilk ölçüm. Alttaki dalgada ortadaki tepeyle sağındaki tepe arasını ölç. İşaretli aralık uzarken ekrana yeni bir tepe eklendi mi?"],
+      ["Kaymayı oku", "Cetveldeki son dalga boyundan 400 nm’yi çıkar. Farkı yine 400 nm’ye bölersen kırmızıya kaymayı, yani z değerini bulursun."],
     ],
     (p, t) => {
-      stars(p);
-      const a = 1 + (p.choice ? 0.25 : 0.5) * t,
-        L = 380 * a,
-        x = 400 - L / 2;
-      for (const i of seq(9)) p.dash(x + (i * L) / 8, 109, x + (i * L) / 8, 260, dim);
-      p.trace((u) => [x + L * u, 185 + 30 * wave(4 * u)], 0, 1, t > 0.5 ? red : sun, 4, 150);
-      [x, x + L].forEach((X) => p.ellipse(X, 185, 22, 9, sky, null, 0, -0.4));
-      p.text(400, 340, "Ölçek çarpanı " + fmt(a, 2) + "     ·     z = " + fmt(a - 1, 2), 22);
+      const ratio = 1 + t * (p.choice ? 0.25 : 0.5);
+      const step = 105 * ratio, lambda = 400 * ratio;
+      const color = "hsl(" + (258 - 228 * phase(lambda, 400, 600)) + ", 82%, 74%)";
+      const galaxy = x => {
+        p.c.save();
+        p.c.translate(x, 215);
+        p.c.rotate(-0.48);
+        p.c.scale(1, 0.67);
+        for (const sign of [-1, 1]) {
+          for (const i of seq(42)) {
+            const r = 3 + i * 0.81, a = i / 8;
+            p.dot(sign * r * Math.cos(a), sign * r * Math.sin(a), (i % 3 + 2) / 2, i % 4 ? sky : white);
+          }
+        }
+        p.glow(0, 0, 10, sun);
+        p.c.restore();
+      };
+      for (const i of [-2, -1, 0, 1, 2]) {
+        p.line(400 + i * 105, 73, 400 + i * step, 179, dim, 2);
+        p.dash(400 + i * step, 179, 400 + i * step, 254);
+        p.dot(400 + i * 105, 73, 4, faint);
+        p.dot(400 + i * step, 179, 5, color);
+      }
+      for (const [y, dx, col] of [[100, 105, "#c4acf8"], [206, step, color]]) {
+        p.line(400 - 2 * dx, y, 400 + 2 * dx, y, dim, 1);
+        p.trace(u => [400 + dx * u, y - 27 * Math.cos(tau * u)], -2, 2, col, 4, 140);
+        p.line(400, y - 42, 400 + dx, y - 42, white, 2);
+        for (const x of [400, 400 + dx]) p.line(x, y - 47, x, y - 37, white, 2);
+      }
+      p.text(137, 50, "İlk ölçüm", 22, faint);
+      p.text(452, 32, "400 nm", 21);
+      p.text(400 + step / 2, 143, fmt(lambda, 0) + " nm", 21);
+      galaxy(365 - 2 * step);
+      galaxy(435 + 2 * step);
+      const spectrum = p.c.createLinearGradient(100, 0, 700, 0);
+      ["#8565e3", "#536cea", "#1db9db", "#4fd9a8", "#d0e45e", "#ffc34a", "#ed7560"].forEach((col, i) => spectrum.addColorStop(i / 6, col));
+      p.box(100, 282, 600, 18, spectrum, null, 4);
+      const mark = 100 + 2 * (lambda - 400);
+      p.line(mark, 278, mark, 306, white, 4);
+      p.path([[mark - 7, 263], [mark, 273], [mark + 7, 263]], null, 0, white);
+      for (const n of [400, 500, 600, 700]) p.text(100 + 2 * (n - 400), 320, n + " nm", 18, faint);
+      p.text(400, 364, "Uzama  %" + fmt((ratio - 1) * 100, 1) + "     ·     z = " + fmt(ratio - 1, 3), 24);
     },
     {
       label: "Son ölçek çarpanı",
       options: ["1,50", "1,25"],
-      captions: [
-        null,
-        [
-          "İki gökada ile aradaki ışığın dalga tepeleri çizimde ortak ölçek kullanır.",
-          "Bu koşulda ilk uzaklık ve dalga boyu başlangıç değerinin 1,25 katına ulaşır.",
-          "Son ölçek çarpanı 1,25 ise aynı dalga boyu %25 uzar ve z = 0,25 olur.",
-        ],
-      ],
       results: [
-        "Dalga boyu %50 uzadığında z = 0,50 olur.",
-        "Son ölçek çarpanı 1,25 ise aynı dalga boyu %25 uzar ve z = 0,25 olur.",
+        "İşaretli aralık 400 nm’den 600 nm’ye çıktı. Dalga boyu %50 uzadı ve z = 0,50 oldu. Gökadaların arasına hâlâ dört dalga sığıyor.",
+        "Dalga boyu 400 nm’den 500 nm’ye çıktı. Aradaki 100 nm ilk değerin %25’i. Dört dalganın her biri uzadı ve z = 0,25 oldu.",
       ],
     },
   );
@@ -854,48 +854,61 @@
   );
   add(
     "yildiz-yasam-dongusu",
-    "Genişleyen yıldız neden daha parlak olabilir?",
-    "Model yıldızın yüzeyi soğurken yarıçapını büyüt. Yüzey alanıyla birim alan başına ışımanın çarpımını gör.",
+    "Büyüyen yıldızın yüzeyini say",
+    "Sağdaki her karenin alanı ilk yıldızın yüzeyini temsil ediyor. Her karenin aydınlık kısmı, o kadar alandan çıkan gücün başlangıca göre payını gösteriyor.",
     [
-      [
-        "Başlangıç yıldızını seç",
-        "İlk karede yarıçap ve yüzey sıcaklığı birer referans birimidir. Çizimin rengi sıcaklığı nitel olarak simgeler.",
-      ],
-      [
-        "Kabuğu genişlet",
-        "Örnek yıldızın yarıçapı üç katına yaklaşırken yüzey sıcaklığı başlangıcın dörtte üçüne düşer.",
-      ],
-      [
-        "Alan ile akıyı çarp",
-        "Son durumda bağıl ışıtma 3² × 0,75⁴ ≈ 2,85 olur. Bu iki durum Stefan–Boltzmann bağıntısını gösterir.",
-      ],
+      ["Bir kare", "Yıldızın ilk yarıçapını ve kelvin cinsinden yüzey sıcaklığını birer birim al. Başlangıçta bir kare dolu. Bu, yıldızın ilk ışıtması."],
+      ["Dört kare", "Yarıçap iki katına çıkınca dört kareye ulaştın. Her kare ne kadar dolu? Yıldızın gücünü bulmak için aydınlık bölümleri topla."],
+      ["Dokuz kare", "Dokuz karedeki aydınlık bölümlerin hepsini birleştir. Aynı büyüklükte iki yıldız, yüzey sıcaklıkları farklıyken ne kadar güç yayar?"],
     ],
     (p, t) => {
       stars(p);
-      const r = 1 + 2 * t,
-        temp = 1 - (p.choice ? 0 : 0.25) * t,
-        rad = 28 * r,
-        col = !p.choice && t > 0.52 ? red : sun;
-      p.glow(400, 179, rad, col);
-      p.dot(400, 179, rad, col);
-      p.arrow(400, 179, 400 + rad, 179, deep, 3);
-      p.text(400, 309, "R / R₀ = " + fmt(r, 2) + "     T / T₀ = " + fmt(temp, 2), 20);
-      p.text(400, 347, "L / L₀ = " + fmt(r * r * temp ** 4, 2), 24, sun);
+      const r = 1 + 2 * t, temp = p.choice ? 1 : 1 - 0.25 * t;
+      const rad = 37 * r, flux = temp ** 4;
+      const warmth = p.choice ? 0 : t;
+      // Renk şematik. Sağdaki alan ve aydınlık payı R² ve T⁴ ile ölçeklenir.
+      const col = "#" + [255, 221 - warmth * 95, 126 - warmth * 38]
+        .map(ch => Math.round(ch).toString(16).padStart(2, "0")).join("");
+      p.glow(199, 184, rad, col);
+      const glow = p.c.createRadialGradient(174, 161, 0, 199, 184, rad);
+      glow.addColorStop(0, "#fff7d9");
+      glow.addColorStop(0.77, col);
+      glow.addColorStop(1, "#e5794d");
+      p.dot(199, 184, rad, glow);
+      for (const i of seq(48)) {
+        const angle = i * 2.4;
+        const dist = rad * Math.sqrt(i / 51);
+        p.dot(199 + dist * Math.cos(angle), 184 + dist * Math.sin(angle), 1 + 0.018 * rad, "#a73d212b");
+      }
+      p.c.save();
+      p.c.setLineDash([4, 6]);
+      p.dot(199, 184, 37, null, "#9c5120", 2);
+      p.c.restore();
+      p.arrow(199, 184, 199 + rad, 184, deep, 4);
+      p.dot(199, 184, 4, deep);
+      p.text(200, 38, "Yarıçap  × " + fmt(r, 2), 23);
+      p.text(200, 346, "Sıcaklık  × " + fmt(temp, 3), 23);
+      const x = 477, base = 288, unit = 71;
+      p.text(585, 38, "Alan  × " + fmt(r * r, 2), 23);
+      for (const i of seq(3)) for (const j of seq(3)) {
+        const left = x + i * unit, bottom = base - j * unit;
+        p.box(left, bottom - unit, unit, unit, deep, dim, 0);
+        const w = unit * phase(r, i, i + 1), h = unit * phase(r, j, j + 1);
+        if (w > 0 && h > 0) {
+          p.box(left, bottom - h, w, h, "#473e40", null, 0);
+          p.box(left, bottom - h * flux, w, h * flux, col, null, 0);
+          p.box(left, bottom - h, w, h, null, deep, 0);
+        }
+      }
+      p.text(585, 319, "Birim alan başına  × " + fmt(flux, 3), 21, faint);
+      p.text(585, 360, "Toplam güç  × " + fmt(r * r * flux, 2), 24, sun);
     },
     {
       label: "Genişleme boyunca yüzey sıcaklığı",
       options: ["Dörtte bir azalıyor", "Sabit kalıyor"],
       results: [
-        "Yarıçap üç katına ve sıcaklık başlangıcın dörtte üçüne geldiğinde ışınım gücü yaklaşık 2,85 kattır.",
-        "Sıcaklık sabitken yarıçap üç katına çıkarsa yayılan güç dokuz katına ulaşır. Fark yalnız yeni yüzey alanından gelir.",
-      ],
-      captions: [
-        null,
-        [
-          "Yıldızın yarıçapı önceki koşuldakiyle aynı biçimde büyür.",
-          "Sabit yüzey sıcaklığı seçildiğinde renk sabit kalır. Güç değişimini yalnız alan oranıyla karşılaştır.",
-          "Sıcaklık sabitken yarıçap üç katına çıkarsa yayılan güç dokuz katına ulaşır. Fark yalnız yeni yüzey alanından gelir.",
-        ],
+        "Dokuz karenin her biri yaklaşık %31,6 dolu. Toplam güç, başlangıçtaki gücün 9 × 0,75⁴ ≈ 2,85 katına ulaştı.",
+        "Dokuz karenin hepsi dolu. Her birim alan aynı gücü yaymayı sürdürdü. Yıldızın toplam gücü yüzey alanıyla birlikte dokuz katına çıktı.",
       ],
     },
   );

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi</title>
-  <meta name="description" content="Dört öğretim rezervuarı ve üç akı: fosil emisyonu, atmosfer–okyanus ve atmosfer–kara değişimini kutu modeliyle izleyin; kalma süresi ve havadaki kalım oranını ölçün.">
+  <meta name="description" content="Bir karbon atomunun havadan yaprağa gidip dönüşünü izle. Bir yılda yüzlerce gigaton karbon yer değiştirirken atmosferdeki toplam nasıl aynı kalabilir?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -24,7 +24,7 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi</h1>
-      <p>Karbon, atmosferde, yüzey okyanusunda, kara biyosferi ve topraklarda ve fosil havuzlarında stoklanır; rezervuarlar arası akılar bunları bağlar. Bu sayfa bir kutu modelidir: sayılar öğretim büyüklükleridir (GtC); iklim politikası sonucu üretmez. Atmosferik CO₂’nin radyasyon zorlamasına nasıl bağlandığını <a href="iklim-ve-sera-etkisi.html">İklim ve Sera Etkisi</a> sayfasında okuyun.</p>
+      <p>Bir karbon atomunu izledin. Şimdi havada, okyanusta, karada ve fosil yakıtlarda ne kadar karbon bulunduğunu ve her yıl ne kadarının yer değiştirdiğini bir modelde dene. Atmosferde biriken karbondioksitin enerji dengesine etkisini <a href="iklim-ve-sera-etkisi.html">İklim ve Sera Etkisi</a> dersinde inceleyebilirsin.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#rezervuar">Rezervuarlar ve bir yıllık adım</a>
@@ -36,7 +36,7 @@
 
     <section id="rezervuar" class="lesson-lab" aria-labelledby="rezervuar-title">
       <h2 id="rezervuar-title">Rezervuarlar ve bir yıllık adım</h2>
-      <p>Dört kutu: atmosfer A, yüzey okyanusu O, kara biyosferi ve topraklar B, okuyucunun emisyonuna izin verilen fosil dilimi F. Çift yönlü değişim akıları f<sub>ao</sub> ve f<sub>ab</sub> varsayılanlarda dengelenir (net sıfır). Fosil emisyonu E yalnız atmosfere gider; okyanus ve kara alımı kapalıdır (açık öğretim modeli).</p>
+      <p>Atmosfer (A), yüzey okyanusu (O), karadaki canlılar ve toprak (B) ile fosil yakıtlar (F) birer depo. Önce okyanusla kara, havadan aldıkları kadar karbonu geri versin. Fosil yakıt tüketimiyle havaya karbon eklediğinde hangi iki deponun miktarı değişir?</p>
       <p class="kd-stock-note">Öğretim stokları (GtC): A₀ = 870, O₀ = 900, B₀ = 2 500, F₀ = 1 000.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
@@ -76,12 +76,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Varsayım: fosilden çıkan E doğrudan atmosfere gider; okyanus ve kara bu sekmede ek CO₂ almaz (en basit açık model). f<sub>ao</sub> ve f<sub>ab</sub> iki yönlü değişimdir; E = 0 iken eşit karşılıklı akılar stokları sabit tutar. Tam karbon döngüsü genel dolaşım modeli (GCM) değildir.</p>
+      <p class="lesson-limit">Bu ilk hesapta atmosferden okyanusa ve karaya giden karbon aynı miktarda geri döner. Bu yüzden fosil yakıtlardan eklenen miktarın tamamı atmosferde birikir.</p>
     </section>
 
     <section id="kalma" class="lesson-lab" aria-labelledby="kalma-title">
       <h2 id="kalma-title">Kalma süresi (rezervuarda kalma)</h2>
-      <p>Bir rezervuardaki ortalama kalma süresi τ, stokun o rezervuardan çıkan toplam akıya oranıdır. Atmosfer için çıkış akısı f<sub>ao</sub> + f<sub>ab</sub> kabul edilir (öğretim tanımı).</p>
+      <p>Bir depodaki ortalama kalma süresini (τ) bulmak için stoku, birim zamanda çıkan toplam miktara böl. Atmosfer için okyanusa ve karaya giden akıları toplaman gerekir.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -120,12 +120,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Tek rezervuar, sabit çıkış hızı τ = stok/çıkış. Gerçek atmosferde CO₂’nin birden çok zaman ölçeği vardır; buradaki τ yalnızca bu iki öğretim akısının ortalamasıdır.</p>
+      <p class="lesson-limit">Bu süreyi hesaplarken atmosferi iyi karışmış, dengedeki tek bir depo sayıyoruz. Bir atomun ne zaman geri döneceğini bu ortalamadan bilemeyiz.</p>
     </section>
 
     <section id="alim" class="lesson-lab" aria-labelledby="alim-title">
       <h2 id="alim-title">Havadaki kalım oranı (α)</h2>
-      <p>Sabit yıllık emisyon E altında, α kadarı havada kalır; kalanı eşit paylaşımla okyanus ve karaya gider. Bu bir karbon döngüsü GCM’i değil, havadaki kalım kavramını gösteren kapalı kutu öğretim modelidir.</p>
+      <p>Bu kez kara ve okyanus fazladan karbonun bir bölümünü tutuyor. Havadaki net artışın salıma oranını (α) sen seç. Geri kalanı kara ve okyanus arasında eşit bölüştür.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -192,7 +192,7 @@
       <h3>Kalma süresi</h3>
       <p>τ = stok / çıkış, o rezervuardaki karbonun ortalama ne kadar süre kaldığının basit ölçüsüdür. Çıkış akısı iki katına çıkarsa τ yarıya iner (stok sabitken).</p>
       <h3>Havadaki kalım</h3>
-      <p>Gözlemlerde emisyonun bir kısmı uzun süre atmosferde kalır; α bu payın öğretim modelidir. Kalan karbon okyanus ve karaya gider; burada iki havuza eşit bölünür.</p>
+      <p>Aynı dönem için atmosferdeki net artışı toplam salıma böldüğünde α değerini bulursun. Burada α sabit, kalan miktar da kara ile okyanus arasında eşit dağılıyor.</p>
     </section>
 
     <section class="lesson-explanation" id="sinama">

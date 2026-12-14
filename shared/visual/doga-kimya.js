@@ -489,48 +489,60 @@
   );
   add(
     "kimyasal-kinetik",
-    "Aynı başlangıç, farklı eşik",
-    "Bir katalizörün açtığı ikinci yolun enerji profilini izle. Başlangıç ve bitiş yüksekliklerini karşılaştır.",
+    "Aynı tepeye nereden tırmanıyorsun?",
+    "A ile B arasındaki iki yolu aynı yönde izle. Düşey eksen enerjiyi gösteriyor. Yatayda ise tepkimenin hangi aşamasına baktığını görüyorsun. Noktaların ekrandaki hızı tepkime hızını ölçmez.",
     [
-      [
-        "Enerjiyi yükseklik olarak oku",
-        "İki yol aynı başlangıç ve ürün durumlarını bağlar. Yatay eksen tepkime ilerleyişini temsil eder.",
-      ],
-      [
-        "Tepeyi aş",
-        "Katalizli yolun en yüksek noktası daha aşağıdadır. Bu basit profilde etkinleşme engeli küçülür.",
-      ],
-      [
-        "İki sonu çakıştır",
-        "Başlangıç ile bitiş arasındaki enerji farkı değişmez. Katalizör ileri ve geri geçişleri hızlandırabilir.",
-      ],
+      ["Sıfırı seç", "İki işaret A’dan birlikte yola çıktı. A’nın enerjisi bu ölçekte 20 kJ/mol. Her tepenin başlangıçtan ne kadar yukarıda olduğunu ölç."],
+      ["Engeli ölç", "Kesikli çizgiden başlayıp iki tepeye ayrı ayrı çık. Sağdaki cetvelde hangi büyüklüğü okuyoruz? Tepe düzeyini mi, ona ulaşmak için aşılacak farkı mı?"],
+      ["Uçları kontrol et", "İki yol da B’de birleşiyor. A ile B arasındaki enerji farkını hesaplarken tepe yüksekliklerine ihtiyaç duydun mu?"],
     ],
     (p, t) => {
-      const point = (u, h) => [91 + 620 * u, 239 + 44 * u - h * Math.sin(Math.PI * u) ** 2];
-      [135, 68].forEach((h, i) => {
-        p.trace((u) => point(u, h), 0, 1, i ? sea : sky, 4);
-        p.dot(...point(p.choice ? 1 - t : t, h), 11, i ? sea : sky, white);
-      });
-      p.dash(90, p.choice ? 283 : 239, 710, p.choice ? 283 : 239);
-      p.text(210, 71, "Katalizsiz", 20, sky);
-      p.text(560, 128, "Katalizli", 20, sea);
-      p.text(402, 344, p.choice ? "← Geri tepkime" : "Tepkime koordinatı →", 20);
+      // Sıfır eğimli iki yarım eğri birleşir. Tepe konumları tam ortada.
+      const back = p.choice, start = back ? 0 : 20;
+      const u = back ? 1 - t : t;
+      const x = s => 88 + 394 * s, y = h => 311 - h * 2.35;
+      const energy = (s, h) => s < .5 ? mix(20, h, smooth(2 * s)) : mix(h, 0, smooth(2 * s - 1));
+      p.text(81, 35, "kJ/mol", 20, faint);
+      p.text(327, 35, back ? "Geri   ·   B → A" : "İleri   ·   A → B", 23);
+      p.line(67, 65, 67, 316, dim);
+      for (const h of [0, 20, 60, 100]) {
+        p.text(47, y(h), h, 20, faint, "right");
+        p.dash(68, y(h), 515, y(h), start === h ? sun : dim);
+      }
+      p.dash(x(u), 70, x(u), 318, faint);
+      p.text(90, 342, "A", 24);
+      p.text(480, 342, "B", 24);
+      p.arrow(x(back ? .83 : .17), 345, x(back ? .17 : .83), 345, sun, 3);
+      p.text(285, 377, "Tepkime boyunca", 20, faint);
+      p.line(529, 32, 529, 362, dim);
+      p.text(662, 36, "Engel  ·  kJ/mol", 22);
+      for (const [h, col, title, row] of [[100, sky, "Katalizsiz", 94], [60, sea, "Katalizli", 205]]) {
+        const point = s => [x(s), y(energy(s, h))];
+        p.trace(point, 0, 1, col + "55", 4);
+        p.trace(point, back ? 1 : 0, u, col, 5);
+        p.dot(...point(u), 9, col, white, 2);
+        const pos = h === 100 ? 262 : 308;
+        p.arrow(pos, y(start), pos, y(h), col, 2.7);
+        p.text(663, row, title, 22, col);
+        p.text(663, row + 41, h + " − " + start + " = " + (h - start), 24, white);
+      }
+      const delta = back ? "+20" : "−20";
+      p.box(551, 292, 224, 82, deep, dim, 14);
+      p.text(663, 316, "Bitiş − başlangıç", 19, faint);
+      p.text(663, 351, delta + " kJ/mol", 23, sun);
     },
     {
       label: "Tepkimenin yönü",
       options: ["İleri", "Geri"],
       results: [
-        "Ürünler daha düşük enerjidedir. Katalizli yol aynı uçlara daha düşük bir tepe üzerinden ulaşır.",
-        "Geri yönde parçacık düşük enerjili ürünlerden başlar. Aynı tepeye tırmanmak için gereken enerji daha büyüktür.",
+        "A’dan çıkınca engeller 80 ve 40 kJ/mol. Her iki yolda da B’nin enerjisi A’nınkinden 20 kJ/mol düşük.",
+        "B’den çıkınca engeller 100 ve 60 kJ/mol. Bu kez iki yolun sonunda da enerji 20 kJ/mol yükseldi.",
       ],
-      captions: [
-        null,
-        [
-          "Sağdaki iki işaret daha düşük enerjili uçta birlikte başlar.",
-          "Sola ilerlerken iki yolun tepelerini aynı başlangıç düzeyiyle karşılaştır.",
-          "Geri yönde parçacık düşük enerjili ürünlerden başlar. Aynı tepeye tırmanmak için gereken enerji daha büyüktür.",
-        ],
-      ],
+      captions: [null, [
+        "Sağdan sola okuyorsun. B’nin enerji düzeyi sıfır. Kesikli sarı çizgi hangi seviyeye denk geliyor?",
+        "İleri yöndeki tepeler yerinde kaldı. B’den başlayınca her iki engele de neden 20 kJ/mol eklendiğini açıkla.",
+        "Bu kez son durak A. Başlangıç ve bitiş düzeylerini iki yol için de oku. Katalizli yolun daha düşük engeli, bu farkı nasıl etkiledi?",
+      ]],
     },
   );
   add(
@@ -602,52 +614,66 @@
   );
   add(
     "kromatografi-ve-ayirma-yontemleri",
-    "Bir leke, üç yolculuk",
-    "Aynı başlangıç çizgisindeki boyaların çözücü cephesine göre aldıkları yolu karşılaştır.",
+    "Bir lekenin ortasını nereden ölçersin?",
+    "Kâğıttaki tek nokta üç boyadan oluşuyor. Lekenin en koyu yerini bul. Başlangıç çizgisinden oraya kadar olan yolu, aynı sürede çözücünün aldığı yola böl. Bu orana Rf diyoruz.",
     [
-      [
-        "Başlangıç çizgisini işaretle",
-        "Üç renk aynı küçük lekeye bırakılır. Uzaklıklar kâğıdın altından değil, bu çizgiden ölçülür.",
-      ],
-      [
-        "Cepheyi izle",
-        "Çözücü kâğıtta yükselirken pigmentler farklı hızlarda ilerler. Sabit faza daha çok tutunan pigment geride kalır.",
-      ],
-      [
-        "Göç oranını ölç",
-        "Sarı iz cephenin aldığı yolun dörtte üçünü gider. Bu koşullardaki Rf değeri 0,75 olur.",
-      ],
+      ["Başlangıcı bul", "Cetvelin sıfırı, karışımın bırakıldığı çizgide. Açık renkli bölgenin üst kenarı çözücü cephesi. Çözücü A ile hangi iz öne geçiyor?"],
+      ["Oran kur", "Sarı lekenin ortasına kadar uzanan okla mavi cetveli karşılaştır. Cephe 50 mm’ye gelince sarı iz kaç milimetre yol almış olacak?"],
+      ["En yakın çifti seç", "Cephe 100 mm ilerleyince her lekenin yolunu doğrudan yüzde olarak okuyabilirsin. İlk iki lekenin merkezleri arasındaki açıklığı üçüncüyle karşılaştır."],
     ],
     (p, t) => {
-      const h = 32 + 194 * t;
-      p.box(209, 45, 380, 268, "#e4dcc1", null, 2);
-      p.dash(221, 286, 575, 286, stone);
-      p.line(221, 286 - h, 575, 286 - h, water, 3);
-      [
-        [p.choice ? 0.4 : 0.23, pink],
-        [p.choice ? 0.47 : 0.48, red],
-        [p.choice ? 0.82 : 0.75, "#b78715"],
-      ].forEach(([f, c]) => {
-        p.ellipse(395, 286 - h * f, 24 + 8 * t, 7 + 2 * t, c);
-      });
-      p.text(598, 286 - h, "cephe", 16, sky, "left");
-      p.text(400, 350, "Rf = lekenin yolu / cephenin yolu", 22);
+      const f = p.choice ? [.40, .47, .82] : [.23, .48, .75];
+      const mm = 100 * t, y = v => 314 - 2.4 * v;
+      const tone = ["#9850bf", "#c4423b", "#c48609"];
+      p.box(83, 32, 251, 315, "#c4bca7", null, 5);
+      p.box(83, y(mm), 251, 347 - y(mm), "#f1e8cf", null, 3);
+      for (let j = 0; j < 180; j++) {
+        const X = 87 + (j * 61 % 237), Y = 39 + (j * 47 % 298);
+        p.line(X, Y, X + 5, Y - 2, "#76685c1e", 1.6);
+      }
+      p.line(83, y(mm), 334, y(mm), "#14607f", 4);
+      p.dash(85, y(0), 332, y(0), stone);
+      p.text(51, 33, "mm", 19, faint);
+      for (let i = 0; i <= 100; i += 5) {
+        p.line(i % 25 ? 72 : 63, y(i), 83, y(i), sky, 2);
+        if (!(i % 25)) p.text(55, y(i), i, 20, faint, "right");
+      }
+      p.arrow(109, 314, 109, y(mm), "#14607f", 3, 9);
+      p.arrow(303, 314, 303, y(mm * f[2]), tone[2], 3, 9);
+      p.text(208, 373, "Başlangıç çizgisi  ·  0 mm", 20, faint);
+      p.text(550, 40, "Cephe   " + fmt(mm) + " mm", 24, sky);
+      const colors = ["#dcabff", red, sun];
+      for (let j = 2; j >= 0; j--) {
+        const h = y(mm * f[j]), width = 18 + 13 * t, height = 7 + 6 * t;
+        for (let layer = 5; layer > 0; layer--) {
+          const s = layer / 5;
+          p.ellipse(205, h, width * s, height * s, tone[j] + (layer === 5 ? "42" : "78"));
+        }
+        p.dot(205, h, 3.5, "#282423");
+        p.box(243, h - 1.5, 28, 3, tone[j], null, 0);
+        const row = 100 + (2 - j) * 66;
+        p.path([[334, h], [362, h], [414, row], [433, row]], colors[j], 2);
+        p.dot(437, row, 5, colors[j]);
+        p.text(456, row, ["Mor", "Kırmızı", "Sarı"][j], 21, colors[j], "left");
+        p.text(647, row, fmt(mm * f[j], 2) + " mm", 21, white, "right");
+        p.text(780, row, t ? "Rf " + fmt(f[j], 2) : "—", 21, colors[j], "right");
+      }
+      p.box(402, 281, 373, 95, deep, dim, 15);
+      p.text(588, 307, "Mor ile kırmızı arasındaki fark", 20, faint);
+      p.text(588, 349, fmt(mm * (f[1] - f[0]), 2) + " mm", 29);
     },
     {
       label: "Hareketli fazın bileşimi",
       options: ["Çözücü A", "Çözücü B"],
       results: [
-        "Bu örnek çözücüde üç lekenin Rf değerleri 0,23, 0,48 ve 0,75 olur.",
-        "Örnek ikinci çözücüde lekeler 0,40, 0,47 ve 0,82 oranlarında ilerler. İlk iki lekeyi ayırmak güçleşir.",
+        "Mor, kırmızı ve sarı izler sırasıyla 23, 48 ve 75 mm ilerledi. İlk iki merkez arasındaki fark 25 mm, son ikisi arasındaki fark 27 mm.",
+        "Mor, kırmızı ve sarı izler sırasıyla 40, 47 ve 82 mm ilerledi. Mor ve kırmızı merkezlerin arasında yalnızca 7 mm kaldı.",
       ],
-      captions: [
-        null,
-        [
-          "Örnek aynı başlangıç çizgisinde durur. Bu kez çözücünün bileşimi değişmiştir.",
-          "Pembe ve mercan lekelerin cepheye göre hareketleri birbirine yaklaşır.",
-          "Örnek ikinci çözücüde lekeler 0,40, 0,47 ve 0,82 oranlarında ilerler. İlk iki lekeyi ayırmak güçleşir.",
-        ],
-      ],
+      captions: [null, [
+        "Çözücü B ile de karışım aynı çizgide başlıyor. Mor ve kırmızı lekeler aynı mı, yoksa ortalarındaki siyah noktalar iki ayrı yerde mi?",
+        "Sarı lekeyi izlerken cetvelin sıfırını başlangıç çizgisinde tut. Çözücü 50 mm’ye vardığında mor ve kırmızının merkezleri arasında ne kadar yer var?",
+        "Sarı leke diğerlerinden uzaklaştı. Peki morla kırmızıyı ayırt etmek de kolaylaştı mı? Merkezlerinin aralığını ve lekelerin genişliğini birlikte değerlendir.",
+      ]],
     },
   );
   add(
@@ -713,43 +739,71 @@
   );
   add(
     "molekul-sekli",
-    "Bağ doğrultuları arasında kaç derece var?",
-    "Merkez atom etrafındaki bağ doğrultularını tek bakışta karşılaştır.",
+    "İki bağ, iki ok. Toplamları nereye bakıyor?",
+    "Sarı yayı bir bağdan ötekine kadar tara. Sağda iki eş uzunlukta ok, elektronların hangi yana daha güçlü çekildiğini gösteriyor. Okları yönlerini bozmadan uç uca taşıyınca başlangıca dönecek misin?",
     [
-      [
-        "Merkezi bul",
-        "Karbondioksitte iki oksijen karbonun iki yanındadır. Su modelinde ortada oksijen ve çevresinde iki hidrojen bulunur.",
-      ],
-      ["Açıyı tara", "Yay iki bağ arasını tarar. CO₂ için iki bağ doğrultusu karşıt yönlere uzanır."],
-      [
-        "Bükülmeyi oku",
-        "Su modelinin bağ açısı yaklaşık 104,5° olur. Merkezdeki bağ yapmayan elektron çiftleri molekül geometrisini etkiler.",
-      ],
+      ["Merkezi seç", "CO₂’de açının köşesi karbon. Oksijenle kurulan her çift bağ, karbon çevresinde tek bir doğrultu kaplar. İki oksijen hangi taraflarda duruyor?"],
+      ["Yayı tamamla", "Yayın merkezi karbon atomunda sabit. Bir oksijenden ötekine ulaşmak için yarım tur gerekiyor. Turkuaz ve mavi oklar aynı uzunlukta ve zıt yönlerde."],
+      ["Okları birleştir", "Mavi okun kuyruğu ilk okun ucuna taşındı. Uçlar kapanınca net ok sıfır olur. Her C=O bağı kendi başına kutuplu olsa da düz ve simetrik dizilim sonucu değiştiriyor."],
     ],
     (p, t) => {
-      const a = ((p.choice ? 104.5 : 180) * Math.PI) / 180,
-        init = -Math.PI / 2 - a / 2;
-      for (const d of [init, init + a]) {
-        const x = 400 + 137 * Math.cos(d),
-          y = 227 + 137 * Math.sin(d);
-        p.line(400, 227, x, y, faint, 9);
-        bead(p, x, y, 25, p.choice ? white : red, p.choice ? "H" : "O");
+      const wet = p.choice, angle = wet ? 104.5 : 180;
+      const a = angle * Math.PI / 180, first = -tau / 4 - a / 2;
+      const sweep = phase(t, 0, .60), slide = smooth(phase(t, .61, .94));
+      const cx = 213, cy = 231;
+      const dir = [first, first + a].map(u => [Math.cos(u), Math.sin(u)]);
+      const atom = (x, y, r, col, symbol) => {
+        const grad = p.c.createRadialGradient(x - r / 3, y - r / 3, 1, x, y, r);
+        grad.addColorStop(0, "#fff6dd");
+        grad.addColorStop(.55, col);
+        grad.addColorStop(1, col === stone ? "#152130" : col === red ? "#b14645" : "#a2baca");
+        p.dot(x, y, r, grad, col, 2);
+        p.text(x, y + 1, symbol, 23, deep);
+      };
+      p.text(cx, 34, wet ? "H₂O   ·   2 bağ + 2 serbest çift" : "CO₂   ·   2 bağ doğrultusu", 22);
+      for (const [dx, dy] of dir) {
+        if (wet) p.line(cx, cy, cx + 150 * dx, cy + 150 * dy, faint, 9);
+        else for (const dy2 of [-7, 7]) p.line(cx, cy + dy2, cx + dx * 150, cy + dy2, faint, 5);
+        atom(cx + 150 * dx, cy + 150 * dy, wet ? 23 : 30, wet ? white : red, wet ? "H" : "O");
       }
-      bead(p, 400, 227, 31, p.choice ? red : stone, p.choice ? "O" : "C");
-      p.arc(400, 227, 64, init, init + a, dim, 2);
-      p.arc(400, 227, 64, init, init + a * t, sun, 5);
-      const sweep = init + a * t;
-      p.line(400, 227, 400 + 72 * Math.cos(sweep), 227 + 72 * Math.sin(sweep), sun, 2);
-      p.text(400, 304, "Bağ açısı  " + (p.choice ? "104,5°" : "180°"), 25, white);
-      p.text(400, 342, "Sarı yayın taradığı açı  " + fmt((a * t * 180) / Math.PI) + "°", 19, sun);
+      p.arc(cx, cy, 82, first, first + a, dim, 3);
+      const q = first + sweep * a;
+      p.arc(cx, cy, 82, first, q, sun, 5);
+      p.line(cx, cy, cx + 103 * Math.cos(q), cy + 103 * Math.sin(q), sun, 2);
+      p.glow(cx + 82 * Math.cos(q), cy + 82 * Math.sin(q), 9, sun);
+      atom(cx, cy, 34, wet ? red : stone, wet ? "O" : "C");
+      if (wet) for (const k of [-1, 1]) {
+        p.ellipse(cx + 38 * k, cy + 56, 30, 17, "#95c4f227", dim, 1.5, k * .55);
+        for (const j of [-1, 1]) p.dot(cx + 38 * k + j * 7, cy + 56 + j * k * 4, 4.6, sky);
+      }
+      p.text(cx, 355, "Taranan açı   " + fmt(angle * sweep) + "°", 24, sun);
+      p.line(425, 32, 425, 366, dim);
+      p.text(609, 34, "Bağ oklarının toplamı", 23);
+      const x = 610, y = wet ? 110 : 197, length = 128 * (wet ? -1 : 1);
+      const [[ax, ay], [bx, by]] = dir.map(([dx, dy]) => [dx * length, dy * length]);
+      p.dash(x, y, x + bx, y + by, faint);
+      p.arrow(x, y, x + ax, y + ay, sea, 6, 16);
+      // Zıt oklar kapanırken ayırt edilsin diye ikinci çizgiyi biraz yukarı al.
+      const px = x + ax * slide, py = y + ay * slide - (wet ? 0 : 9 * slide);
+      p.arrow(px, py, px + bx, py + by, sky, 5, 15);
+      p.dot(x, y, 5, white);
+      if (wet) p.arrow(x, y, x, y + (ay + by) * slide, sun, 4, 14);
+      else p.arc(x, y, 16, -tau / 4, -tau / 4 + tau * slide, sun, 3);
+      p.text(610, 317, slide < 1 ? "Mavi oku taşı" : wet ? "Toplam aşağı yönlü" : "Başlangıca döndün", 21, faint);
+      p.text(610, 355, slide < 1 ? "Yönü sabit tut" : wet ? "Kutuplu" : "Net ok sıfır", 24, sun);
     },
     {
       label: "Molekül",
       options: ["Karbondioksit", "Su"],
       results: [
-        "İki oksijen merkezdeki karbonun karşılıklı iki yanında durur. Yay yarım tur tarar ve bağ açısı 180° olur.",
-        "Hidrojenlere uzanan iki bağ bükük bir şekil oluşturur. Oksijendeki iç açıyı gösteren yay yaklaşık 104,5°’de durur.",
+        "O–C–O açısı 180°. İki bağın çekim yönlerini gösteren eşit ve zıt oklar birbirini götürdü.",
+        "H–O–H açısı yaklaşık 104,5°. İki okun yatay bileşenleri birbirini götürdü, oksijene doğru olan düşey bileşenler toplandı.",
       ],
+      captions: [null, [
+        "Oksijendeki iki ortaklanmamış elektron çiftini küçük mavi noktalarla simgeledik. Bağ açısını ölçmek için hidrojenlere uzanan iki doğrultuyu bul.",
+        "Hidrojenler karşı karşıya gelmeden yay bitiyor. Oksijene doğru çizilen iki okun yatay ve düşey bileşenlerine ayrı ayrı bak.",
+        "Okları uç uca taşıdığında başlangıç noktasının altına ulaştın. Yana doğru olan katkılar birbirini götürüyor. İki okun da aşağıya bir katkısı var.",
+      ]],
     },
   );
   add(
