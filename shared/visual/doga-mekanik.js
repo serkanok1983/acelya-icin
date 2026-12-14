@@ -154,70 +154,67 @@
   );
   add(
     "basinc",
-    "Aynı derinlikte iki pencere",
-    "Biri düz, diğeri yukarı doğru genişleyen iki kaptaki sıvıların aynı derinlikteki etkisini karşılaştır.",
+    "İki kabın içinde aynı derinliğe in",
+    "Solda dar bir su deposu, sağda ağzı geniş bir hazne var. İkisinin de üstü açık. Sensörleri aynı anda indirirken üstteki iki ibreyi izle. Bir ibre ötekini geçerse bunun nedeni kabın biçimi olabilir mi?",
     [
-      ["Yüzeyi bul", "Gösterge basıncını su yüzeyinden itibaren ölçüyoruz. Kapların üstü atmosfere açık."],
-      ["Sensörleri indir", "İki sensör aynı derinliğe iner. Basınç okları her iki kapta aynı miktarda uzar."],
-      [
-        "Kabın biçimini ayır",
-        "Aynı sıvı ve aynı derinlik için basınç aynıdır. Kapların içerdiği su miktarı farklı olabilir.",
-      ],
+      ["Yüzeyde sıfırla", "İki gösterge de açık hava basıncını sıfır kabul ediyor. Beyaz noktalar sensörlerin yerini, içeri bakan oklar sıvının bu noktalarda uyguladığı ek basıncı gösteriyor."],
+      ["Bir metreye in", "Ortadaki cetvelde derinliği oku. Suyun yoğunluğunu 1.000 kg/m³, yerçekimi ivmesini 10 m/s² alıyoruz. Bir metre yüksekliğindeki su sütunu, bir metrekarelik tabana kaç newton ek yük getirir?"],
+      ["İkinci metreyi ekle", "Bir metreden iki metreye inerken ibrelerin kaç bölme ilerlediğini say. Kap sağda daralıyor. Bu daralma sağdaki göstergenin artış hızını etkiliyor mu?"],
     ],
     (p, t) => {
-      const y = 100 + 190 * t;
-      p.tank(104, 77, 172, 230, 0.9);
-      p.path(
-        [
-          [430, 100],
-          [681, 100],
-          [600, 307],
-          [511, 307],
-        ],
-        null,
-        0,
-        p.choice ? "#31586b" : water,
-      );
-      p.path(
-        [
-          [420, 77],
-          [510, 307],
-          [600, 307],
-          [689, 77],
-        ],
-        faint,
-        4,
-      );
-      p.line(431, 100, 681, 100, sea);
-      for (const x of [191, 555]) {
-        p.dash(x, 100, x, y);
-        p.dot(x, y, 10, white);
-        p.arrow(x + 14, y, x + 15 + 57 * t * (p.choice && x === 555 ? 2 : 1), y, sun);
-        p.arrow(x - 14, y, x - 15 - 57 * t * (p.choice && x === 555 ? 2 : 1), y, sun);
+      const y = 158 + 160 * t;
+      for (const [x, wide, ratio, color] of [[191, false, 1, sea], [606, true, p.choice ? 2 : 1, sun]]) {
+        const kPa = 20 * t * ratio;
+        // İki kadranda da bir bölme 5 kPa. Açı, gösterge basıncıyla doğrusal.
+        const dial = (v, r) => [x - r * Math.cos(Math.PI * v / 40), 91 - r * Math.sin(Math.PI * v / 40)];
+        p.arc(x, 91, 70, Math.PI, tau, dim, 6);
+        p.arc(x, 91, 70, Math.PI, Math.PI * (1 + kPa / 40), color, 6);
+        for (let i = 0; i <= 8; i++) p.line(...dial(i * 5, 63), ...dial(i * 5, i % 2 ? 56 : 49), faint, 3);
+        p.line(x, 91, ...dial(kPa, 58), white, 4);
+        p.dot(x, 91, 6, color);
+        p.text(x, 118, fmt(kPa, 2) + " kPa", 24, color);
+        const half = s => wide ? 155 - 0.345 * (s - 158) : 83;
+        const top = 158, bottom = 348;
+        const corners = s => [[x - half(s), s], [x - half(bottom), bottom], [x + half(bottom), bottom], [x + half(s), s]];
+        const fill = p.c.createLinearGradient(0, top, 0, bottom);
+        fill.addColorStop(0, ratio === 1 ? water : "#69563a");
+        fill.addColorStop(1, "#112c42");
+        p.path(corners(top), null, 0, fill);
+        p.path(corners(141), faint, 4);
+        for (let i = 0; i <= 4; i++) {
+          const h = top + i * 40;
+          p.line(x - half(h), h, x + half(h), h, i ? "#abc9dc46" : color, i ? 1.5 : 3);
+        }
+        p.dash(x, top, x, y, faint);
+        p.line(wide ? 420 : 317, y, x, y, color + "77", 2);
+        for (const sign of [-1, 1]) p.arrow(x + sign * (15 + 2 * kPa), y, x + sign * 15, y, color, 4, 9);
+        p.dot(x, y, 12, deep, white, 3);
+        p.dot(x, y, 5, color);
+        p.text(x, 376, ratio === 1 ? "Su · 1.000 kg/m³" : "Sıvı · 2.000 kg/m³", 21, color);
       }
-      p.text(
-        395,
-        349,
-        p.choice ? "Aynı derinlikte sağ basınç iki kat" : "Aynı su yüksekliği → aynı gösterge basıncı",
-        22,
-        sun,
-      );
+      p.text(400, 45, "Bir bölme", 21, faint);
+      p.text(400, 78, "5 kPa", 24);
+      p.line(399, 158, 399, 318, faint, 2);
+      for (let i = 0; i <= 20; i++) {
+        const yy = 158 + i * 8;
+        p.line(399, yy, i % 5 ? 390 : 380, yy, faint);
+        if (!(i % 10)) p.text(371, yy, (i / 10) + " m", 19, white, "right");
+      }
+      p.path([[419, y - 9], [401, y], [419, y + 9]], white, 2, white);
+      p.text(400, 351, fmt(2 * t, 2) + " m", 22, white);
     },
     {
       label: "Sağ kaptaki sıvının yoğunluğu",
       options: ["Aynı yoğunluk", "İki kat yoğunluk"],
       results: [
-        "Aynı derinlikte iki kabın biçimi farklı olsa da gösterge basıncı aynı olur.",
-        "Aynı derinlikte sağdaki sıvının yoğunluğu iki katına çıkınca gösterge basıncı iki kat olur.",
+        "İki ibre de bir metrede 10 kPa, iki metrede 20 kPa gösterdi. Sağ kap yukarıda daha geniş. İki kapta da her metre aynı miktarda basınç ekledi.",
+        "İki metrede solda 20 kPa, sağda 40 kPa okudun. Bir metrede sağdaki sıvı, soldaki iki metre su kadar basınç uyguladı. Bunun nedeni yoğunluğun iki katına çıkması.",
       ],
-      captions: [
-        null,
-        [
-          "İki sensör aynı derinlikte, sağdaki sıvı daha yoğundur.",
-          "Sensörlerle birlikte alçaldıkça sağ kaptaki basınç oklarının boyunu soldakilerle karşılaştır.",
-          "Aynı derinlikte sağdaki sıvının yoğunluğu iki katına çıkınca gösterge basıncı iki kat olur.",
-        ],
-      ],
+      captions: [null, [
+        "Sağdaki haznede her metreküp sıvının kütlesi iki ton. İki sensörün de açık havada sıfıra ayarlandığını unutma.",
+        "Cetvel bir metreyi gösterirken sarı ibrenin kaç bölme ilerlediğini say. Soldaki ibreyi aynı konuma getirmek için suyun içinde kaç metre inmelisin?",
+        "Derinliği iki katına çıkar. Son anda iki ibre arasındaki farkı bölme sayısından bul. Her bölme 5 kPa.",
+      ]],
     },
   );
   add(
@@ -663,51 +660,75 @@
   );
   add(
     "kaldirma-kuvveti",
-    "Taşan suyun yerini tart",
-    "Bir bloğu suya batır. Yerinden edilen suyun hacmi, bloğun su altında kalan kısmıyla birlikte artar.",
+    "Su ne zaman taşmayı bırakır?",
+    "Blok ipe asılı. Alt yüzü önce suya değiyor, sonra 15 cm derine iniyor. Üst kenarı suya girerken toplama kabını ve sarı çizgiyi izle. Blok indikçe ikisi de yükselmeyi sürdürecek mi?",
     [
-      ["İlk temas", "Bloğun alt yüzü suya değer. Taşma ağzı yüzeyi aynı yükseklikte tutar."],
-      [
-        "Daha çok yer değiştir",
-        "Blok indikçe yerinden edilen su yandaki toplama kabında birikir. Kaldırma kuvveti bunun ağırlığı kadardır.",
-      ],
-      [
-        "Tam batış",
-        "Blok tümüyle suya girdikten sonra daha derine inmesi, sabit yoğunluklu suda yer değiştirdiği hacmi artırmaz.",
-      ],
+      ["İlk taşan su", "Bloğun yüksekliği ve ekrana dik kalınlığı 10 cm. Genişliği de 10 cm. Her 1 cm inişte suya giren hacmi, bloğun taban alanından bul."],
+      ["Hacimden kuvvete", "Yavaşça daldırdığımız blok ne kadar suyun yerini alırsa sağdaki kapta o kadar su birikiyor. Bir litre suyu 1 kg ve yerçekimi ivmesini 10 m/s² al. Yarım litre su kaç newton gelir?"],
+      ["Üst yüzü izle", "Üst yüz de suya girdi. Şimdi alt yüzü 5 cm daha indir. Alt yüzdeki basınç arttı. Üst yüzdeki basınca ve iki yüz arasındaki basınç farkına ne oldu?"],
     ],
     (p, t) => {
-      const y = 66 + 100 * t;
-      p.tank(120, 111, 322, 190, 0.78);
-      const factor = p.choice ? 0.5 : 1,
-        w = 67 * factor,
-        left = 263 - w / 2;
-      p.box(left, y, w, 77, sky, white);
-      const surface = 153,
-        sub = Math.min(77, Math.max(0, y + 77 - surface));
-      if (sub) p.box(left, y + 77 - sub, w, sub, sea);
-      p.line(263, 51, 263, y, white, 3);
-      p.path(
-        [
-          [440, surface],
-          [472, surface],
-          [478, surface + 9],
-        ],
-        sea,
-        4,
-      );
-      p.tank(515, 200, 115, 103, (sub / 77) * 0.59 * factor);
-      if (t > 0.1 && t < 0.88) p.trace((u) => [479 + 44 * u, 163 + 106 * u * u], 0, 1, sea, 3);
-      p.arrow(315, y + 75, 315, y + 76 - sub * 0.85 * factor, sun, 3);
-      p.text(563, 334, "Toplanan su", 20, sea);
+      // Taşma ağzı düzeyi sabit. Yavaş batışta akışın gecikmesini ihmal ediyoruz.
+      const depth = 15 * t, volume = Math.min(depth / 10, 1) * (p.choice ? 0.5 : 1);
+      const force = 10 * volume, w = p.choice ? 49 : 98, x = 131 - w / 2;
+      const surface = 145, base = surface + 9.8 * depth, top = base - 98, wet = Math.min(98, 9.8 * depth);
+      p.text(143, 21, "Derinlik " + fmt(depth, 1) + " cm", 21);
+      p.box(31, surface, 211, 174, water, null, 0);
+      p.path([[30, 122], [30, 320], [243, 320], [243, 145], [278, 145], [289, 154]], faint, 4);
+      p.line(131, 40, 131, top, white, 3);
+      p.box(x, top, w, 98, sky, null, 0);
+      if (wet > 0) p.box(x, base - wet, w, wet, sea, null, 0);
+      for (let i = 1; i < 10; i++) {
+        const yy = top + i * 9.8;
+        p.line(x, yy, x + w, yy, "#133a4660");
+        if (i < w / 9.8 - 0.01) p.line(x + i * 9.8, top, x + i * 9.8, base, "#133a4660");
+      }
+      p.box(x, top, w, 98, null, white, 2);
+      p.line(32, surface, 278, surface, sea, 3);
+      p.arrow(208, base, 208, base - 10 * force, sun, 5, 12);
+      for (let i = 0; i <= 15; i++) p.line(31, surface + i * 9.8, i % 5 ? 39 : 50, surface + i * 9.8, faint);
+      const level = 320 - volume * 116;
+      p.path([[283, 187], [283, 321], [372, 321], [372, 187]], faint, 4);
+      if (volume) p.box(286, level, 83, 320 - level, water, null, 0);
+      if (t > 0 && depth < 10) {
+        const stream = q => [289 + 33 * q, 154 + (level - 154) * q * q];
+        p.trace(stream, 0, 1, sea, p.choice ? 2 : 4);
+        for (const i of seq(4)) p.dot(...stream((i / 4 + 7 * t) % 1), 3, white);
+      }
+      p.line(286, level, 369, level, sea, 3);
+      for (let i = 1; i <= 10; i++) p.line(370, 320 - 11.6 * i, i % 5 ? 363 : 350, 320 - 11.6 * i, faint);
+      p.text(326, 77, "Taşan su", 22, sea);
+      p.text(326, 111, fmt(1000 * volume, 0) + " mL", 24);
+      p.text(607, 39, "Kaldırma kuvveti", 22, sun);
+      p.text(607, 79, fmt(force, 2) + " N", 30);
+      const X = d => 460 + 20 * d, Y = f => 301 - 17 * f;
+      for (const i of [0, 5, 10]) {
+        p.line(X(0), Y(i), X(15), Y(i), dim);
+        p.text(446, Y(i), i, 20, faint, "right");
+      }
+      for (const i of [0, 5, 10, 15]) {
+        p.dash(X(i), Y(10), X(i), Y(0), i === 10 ? sky : dim);
+        p.text(X(i), 324, i, 20, faint);
+      }
+      const points = [[X(0), Y(0)], [X(Math.min(10, depth)), Y(force)], [X(depth), Y(force)]];
+      p.path([...points, [X(depth), Y(0)]], null, 0, sun + "1a");
+      p.path(points, sun, 5);
+      p.glow(X(depth), Y(force), 9);
+      p.text(611, 365, "Alt yüzün derinliği (cm)", 21);
+      p.text(194, 365, "Blok genişliği " + (p.choice ? 5 : 10) + " cm", 21, sky);
     },
     {
       label: "Daldırılan bloğun genişliği",
       options: ["Geniş blok", "Yarı genişlikte blok"],
       results: [
-        "Aynı yüksekliğe kadar batırılan geniş blok daha fazla su taşırır.",
-        "Derinlik ve çizimin dışına doğru kalınlık aynıyken yarı geniş blok yarı hacim yer değiştirir. Toplanan su ve kaldırma kuvveti yarıya iner.",
+        "İlk 10 cm’de 1.000 mL su taştı. Bu suyun ağırlığı 10 N. Son 5 cm’de blok daha derine indi, toplama kabındaki düzey ve kaldırma kuvveti sabit kaldı.",
+        "5 cm genişliğindeki blok tam batınca 500 mL su taştı. Kaldırma kuvveti 5 N değerini korudu. Bloğun genişliğini yarıya indirince çizginin yükselişi de yarıya indi. Dirsek yine 10 cm’de.",
       ],
+      captions: [null, [
+        "Bloğun 10 cm yüksekliğini ve 10 cm kalınlığını koruyup genişliğini 5 cm’ye indirdik. İlk santimetrede ne kadar su taşar?",
+        "Dar blok aynı mesafede daha az suyun yerini alıyor. Alt yüz 5 cm’ye vardığında kaptaki suyun ağırlığını hesapla. Sarı ok bunu doğruluyor mu?",
+        "Grafiğin yataylaştığı derinliğe geri dön. Bu noktayı bloğun hangi boyutu belirliyor? Toplanan su miktarını hangi boyutlar belirliyor?",
+      ]],
     },
   );
   add(
@@ -818,45 +839,68 @@
   );
   add(
     "sarkac",
-    "Aynı sürede kaç salınım?",
-    "Eş açıyla bırakılan iki sarkaçtan birinin ip uzunluğunu seç. Düğümlerin aynı anda nerede olduğunu izle.",
+    "Aynı çizgiden iki kez geçmek",
+    "İki bilyeyi de sağdan, 15° açıyla bırakıyoruz. Alttaki iki eğri, bilyelerin açılarını aynı ölçekte gösteriyor. Her bilye sağ uca döndüğünde izine bir halka ekleniyor. Sol izde ilk halkayı gördüğünde sağda kaç halka var?",
     [
-      ["Birlikte bırak", "Her iki sarkaç düşeyle aynı küçük açıda başlar. Yerçekimi ivmesi ortaktır."],
-      ["Yarı yolda say", "Uzun sarkaç karşı uca ulaştığında kısa sarkaç bir tam salınım yapmıştır."],
-      [
-        "Başlangıca dön",
-        "Uzun sarkaç bir turunu bitirdiğinde kısa olan iki tur yapar. Küçük açılarda periyot ipin kareköküyle orantılıdır.",
-      ],
+      ["Başlangıcı işaretle", "İzde üst çizgi sağ ucu, alt çizgi sol ucu gösteriyor. Kesikli orta çizgi düşey konuma karşılık geliyor. İki bilye o çizgiyi ilk kez aynı anda mı geçiyor?"],
+      ["Yönü de oku", "Sol bilye karşı uca geldiğinde iki izin de son noktasına bak. Tam bir salınım sayabilmen için bilyenin hangi noktaya geri gelmesi gerekir?"],
+      ["Tepeleri say", "Başlangıçtaki dolu noktayı saymadan halkaları say. Ardından iki izde art arda gelen iki tepenin yatay uzaklığını karşılaştır. Bu uzaklık hangi bilyede daha kısa?"],
     ],
     (p, t) => {
-      for (const [x, L, n, col] of [
-        [248, 184, 1, sea],
-        [555, p.choice ? 184 : 46, p.choice ? 1 : 2, sun],
-      ]) {
-        const a = 0.22 * Math.cos(tau * t * n);
-        p.line(x - 62, 72, x + 62, 72, faint, 4);
-        p.dash(x, 72, x, 72 + L + 12);
-        p.trace((q) => [x + L * Math.sin(q), 72 + L * Math.cos(q)], -0.22, 0.22, dim, 4);
-        p.line(x, 72, x + L * Math.sin(a), 72 + L * Math.cos(a), col, 3);
-        p.dot(x + L * Math.sin(a), 72 + L * Math.cos(a), 11, col);
-        p.text(x, 326, n === 1 ? "İp uzunluğu · L" : "Kısa ip · L/4", 21, col);
+      // Küçük açı modeli. İz yüksekliği yatay uzaklığa değil, açıya orantılı.
+      const half = Math.PI / 12;
+      for (const [cx, short, color] of [[200, false, sea], [600, !p.choice, sun]]) {
+        const length = short ? 43 : 172, turns = short ? 2 : 1;
+        const cos = u => Math.cos(tau * turns * u);
+        const point = a => [cx + length * Math.sin(a), 60 + length * Math.cos(a)];
+        p.text(cx, 23, short ? "L/4 · 0,50 m" : "L · 2,00 m", 23, color);
+        for (let i = -3; i <= 3; i++) p.line(cx + i * 20 - 8, 48, cx + i * 20, 58, dim);
+        p.line(cx - 77, 58, cx + 77, 58, faint, 5);
+        p.dash(cx, 63, cx, 251);
+        for (const a of [-half, half]) {
+          p.dash(cx, 60, ...point(a), dim);
+          p.dot(...point(a), 9, deep, dim);
+        }
+        p.trace(point, -half, half, dim, 3);
+        for (let i = 12; i > 0; i--) {
+          const u = t - i / 90;
+          if (u >= 0) p.dot(...point(half * cos(u)), 6 - i / 3, color + "72");
+        }
+        const [x, y] = point(half * cos(t));
+        p.line(cx, 60, x, y, color, 3);
+        p.dot(cx, 60, 5, white);
+        p.glow(x, y, 13, color);
+        p.dot(x, y, 11, color, white);
+        p.dot(x - 3, y - 4, 3, white);
+        const graph = u => [cx - 127 + 274 * u, 303 - 33 * cos(u)];
+        for (let i = -1; i <= 1; i++) {
+          const yy = 303 + i * 33;
+          p.text(cx - 138, yy, ["15°", "0°", "−15°"][i + 1], 18, faint, "right");
+          if (i) p.line(cx - 127, yy, cx + 147, yy, dim, 1);
+          else p.dash(cx - 127, yy, cx + 147, yy, faint);
+        }
+        const [X, Y] = graph(t);
+        p.line(X, 266, X, 341, faint);
+        p.trace(graph, 0, t, color, 4, 100);
+        p.dot(...graph(0), 5, color);
+        p.dot(X, Y, 6, white);
+        const count = Math.floor(turns * t);
+        for (let k = 1; k <= count; k++) p.dot(...graph(k / turns), 9, deep, color, 4);
+        p.text(cx, 373, "Tam salınım  " + count, 22, color);
       }
     },
     {
       label: "Sağdaki ipin uzunluğu",
       options: ["L/4", "L"],
       results: [
-        "Sol sarkaç bir salınım yaparken çeyrek uzunluktaki sağ sarkaç iki salınım yapar.",
-        "İp uzunlukları ve ilk açı eşitse iki sarkaç küçük açı modelinde birlikte salınır.",
+        "Solda bir, sağda iki halka var. Sağdaki ip dörtte bir uzunlukta. İp boyunun karekökü yarıya indiği için aynı sürede iki salınım sığıyor.",
+        "İki izde bütün tepeler ve çukurlar aynı anlara denk geldi. İpler eşit uzunlukta, bırakma açısı ve yerçekimi de aynı. Her bilye bir tam salınım yaptı.",
       ],
-      captions: [
-        null,
-        [
-          "İkinci ipin uzunluğunu birincininkiyle eşitle. İkisi de aynı açıdan bırakılır.",
-          "İki kütlenin denge noktasından geçişlerini ve dönüş anlarını karşılaştır.",
-          "İp uzunlukları ve ilk açı eşitse iki sarkaç küçük açı modelinde birlikte salınır.",
-        ],
-      ],
+      captions: [null, [
+        "İplerin ikisi de 2 m. İki açının izini karşılaştır. Ortadaki kesik çizgiyi ilk kez hangi yönde geçiyorlar?",
+        "İki bilye aynı anda sol uca varıyor. Burada ikisinin de hızı bir an için sıfır. Peki başladıkları noktaya dönmüş sayılırlar mı?",
+        "Her izde kesikli çizginin kaç kez kesildiğini ve sağ uçta kaç halka belirdiğini say. Bu iki sayı neden farklı?",
+      ]],
     },
   );
   add(

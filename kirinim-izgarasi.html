@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kırınım Izgarası: Çok Yarıklı Girişim ve Spektrometre</title>
-  <meta name="description" content="Bir CD'deki gökkuşağından Güneş'te bulunan helyuma: binlerce eş yarık ışığı renklerine ayırır, parlak tepeleri 1/N oranında inceltir ve hidrojenin tayfında protonun kütlesini bile fark ettirir.">
+  <meta name="description" content="Üç ışık dalgasını üç okla çiz. Oklar bir üçgeni kapattığında kaybolan ışığın izini sür. Altı yarığı açınca ilk karanlık nereye gider?">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -153,7 +153,7 @@
 
 <div class="app-content">
   <h1>Kırınım Izgarası: Çok Yarıklı Girişim ve Spektrometre</h1>
-  <p class="hint">Bir sekme seç. Desende yarık sayısını, aralığını ve genişliğini değiştir; ana maksimumların yerini ve genişliğini hesaplanan desenden ölç, d·sin θ = mλ ile karşılaştır. Spektrometrede dürbünü çevirip çizgilerin açısını oku; dalga boyunu ve Rydberg sabitini kendin bul.</p>
+  <p class="hint">Üç ve altı yarıkla aynı ekranı tara. Önce karanlık çizgileri say. Sonra birbirine çok yakın iki sarı çizgiyi ayırt etmek için kaç yarık gerektiğini araştır.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-desen" data-tab="desen" aria-selected="true" aria-controls="labPanel">Çok yarıklı desen</button>
@@ -186,6 +186,10 @@
       <!-- (a) Çok yarıklı desen -->
       <div class="panel" data-for="desen" role="group" aria-labelledby="ttlA">
         <h2 id="ttlA">Izgara ve ışık</h2>
+        <div class="row" role="group" aria-label="Animasyondaki iki koşulu dene">
+          <button type="button" class="app-btn-ghost" data-preset-a="alti">Altı yarık</button>
+          <button type="button" class="app-btn-ghost" data-preset-a="uc">Üç yarık</button>
+        </div>
         <div class="field">
           <label for="aN"><span class="lt">Yarık sayısı N</span><output id="aNOut" for="aN">N = 5</output></label>
           <input type="range" id="aN" min="0" max="21" step="1" value="4" aria-valuetext="N = 5">
@@ -1534,6 +1538,16 @@
   }
   function presetA(kind) {
     const ui = SA.ui;
+    if (kind === "alti" || kind === "uc") {
+      // d = 2λ. Küçük ama sonlu yarık genişliği tek yarık zarfını görünür kılar.
+      ui.N.value = String(N_LIST.indexOf(kind === "alti" ? 6 : 3));
+      ui.src.value = "ozel"; ui.lam.value = "500";
+      ui.unit.value = "um"; setRange(ui.d, 0.8, 50, 0.01);
+      ui.d.value = "1"; ui.a.value = "0.05"; ui.ord.value = "1";
+      ui.scale.value = "lin"; ui.view.value = "aralik";
+      syncA("preset");
+      return;
+    }
     if (kind === "n2" || kind === "n10") {
       ui.N.value = String(N_LIST.indexOf(kind === "n2" ? 2 : 10));
       ui.view.value = "aralik";

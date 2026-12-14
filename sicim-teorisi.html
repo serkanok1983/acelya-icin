@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sicim Teorisi: Hesaplanabilen Kısım</title>
-  <meta name="description" content="Bir teli ölç, sicimin durumlarını tek tek say, sarılı boyutta T-ikiliğini sına, Planck ölçeğine uzaklığı hesapla. Kuramın kesin matematiği bir yanda, deneyle sınanmamış iddiaları öbür yanda.">
+  <meta name="description" content="Bir tüpün çevresindeki yolu hem yandan hem uçtan izle. Tur sayısını iki kayıttan çıkar. Ardından sicim modelinde yarıçapı değiştirip sarımın etkisini hesapla.">
   <style>
     .si-tabs { display: flex; gap: 8px; margin: 18px 0 16px; flex-wrap: wrap; }
     .si-tabs button { flex: 1 1 140px; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -77,7 +77,7 @@
 
 <div class="app-content">
   <h1>Sicim Teorisi: Hesaplanabilen Kısım</h1>
-  <p class="hint">Sicim kuramı deneyle doğrulanmamış bir araştırma programıdır. Bu sayfa yalnızca kesin hesaplanabilen parçalarını yaptırır: titreşen bir tel, durum sayımı, sarılı boyutun spektrumu ve Planck ölçeği. Her sekmede ölçtüğün ya da saydığın değer, kuramın verdiği değerin yanında durur.</p>
+  <p class="hint">Kesitteki noktanın kaç kez başladığı yere döndüğünü say. Sarılı boyut deneyinde yarıçapları değiştir. İki farklı yarıçap aynı kütleleri verebilir mi?</p>
 
   <div class="si-tabs" role="tablist" aria-label="Sicim teorisi deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-tel" role="tab" aria-controls="panel-tel" aria-selected="true" tabindex="0">1 · Titreşen sicim</button>
@@ -286,6 +286,8 @@
 
       <div class="panel" aria-label="Sarılı boyut ayarları">
         <h2>Çembere sarılı kapalı sicim</h2>
+        <p class="note">Animasyondaki dolanımları şimdi yalnızca çember üzerinde düşün. Yarıçapı değiştirirken bir turla beş turun uzunluklarını karşılaştır.</p>
+        <p class="si-status" id="sarimBoy" role="status"></p>
         <div class="field">
           <label for="sarimU">Yarıçap R <output id="sarimUOut"></output></label>
           <input type="range" id="sarimU" min="-2" max="2" step="0.05" value="0.5">
@@ -1029,6 +1031,7 @@
     const u = num("sarimU"), u2 = num("sarimU2"), cut = num("sarimCut");
     const r = radius(u), r2 = radius(u2);
     put("sarimUOut", fmt(r, 3) + " √α′"); put("sarimU2Out", fmt(r2, 3) + " √α′");
+    put("sarimBoy", "Bir tur " + fmt(2 * Math.PI * r, 2) + " √α′ · Beş tur " + fmt(10 * Math.PI * r, 2) + " √α′");
     const cmp = K.compareSpectra(r, r2, cut);
     sarim = { u: u, u2: u2, r: r, r2: r2, cut: cut, cmp: cmp };
     put("sarimProduct", fmt(r * r2, 3));

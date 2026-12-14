@@ -686,63 +686,62 @@
   );
   add(
     "statik",
-    "Yürüyen yük köprüyü nasıl paylaşır?",
-    "Bir yükü basit kiriş boyunca taşı. Mesnet kuvvetlerini eşzamanlı oklarla ölç.",
+    "Sandığın yerini iki tartıdan bul",
+    "Altı metrelik hafif bir kirişin uçları birer tartının üzerinde. 12 kN ağırlığındaki sandığı ilerletip her konumda durduruyoruz. Yalnız sağ tartıyı görebilseydin sandığın yerini nasıl bulurdun?",
     [
-      [
-        "Yükü sol uca getir",
-        "Model kirişin kendi ağırlığını ihmal eder. Tek düşey yük iki uçtaki mesnetlerce dengelenir.",
-      ],
-      [
-        "Yükü ortayla karşılaştır",
-        "Yük açıklığın yarısında iken iki tepki eşittir. Sağ tepkinin payı yükün soldan göreli uzaklığıdır.",
-      ],
-      [
-        "Son konumu oku",
-        "Sağ tepki büyürken sol tepki küçülür. Toplamları bütün konumlarda aynı düşey yüke eşittir.",
-      ],
+      ["Sol ucu sıfır al", "Sandığın ağırlığı tek bir kırmızı okla gösteriliyor. Kirişin ağırlığını hesaba katmıyoruz. Soldaki desteğe göre sandığın kuvvet kolunu üst cetvelden oku."],
+      ["İki cetveli eşleştir", "Alttaki şeridin her bölmesi 1 kN. Üstteki bir metreye altta kaç bölme karşılık geliyor? Sağ tartıdaki her artışın sol tartıdaki karşılığını kontrol et."],
+      ["Dönme etkisini ölç", "Sandığın ağırlığını soldan uzaklığıyla çarp. Bunu sağ tartının gösterdiği kuvvetle 6 metrenin çarpımıyla karşılaştır. Bu iki çarpımın eşitliği sana ne söylüyor?"],
     ],
     (p, t) => {
-      const fraction = p.choice ? t / 2 : t,
-        x = 150 + 500 * fraction;
-      p.line(150, 199, 650, 199, sky, 12);
-      [150, 650].forEach((X) =>
-        p.path(
-          [
-            [X, 208],
-            [X - 17, 229],
-            [X + 17, 229],
-          ],
-          faint,
-          2,
-          stone,
-        ),
-      );
-      p.arrow(x, 78, x, 182, red, 6);
-      p.arrow(150, 243 + 64 * (1 - fraction), 150, 243, sea, 4);
-      p.arrow(650, 243 + 64 * fraction, 650, 243, sea, 4);
-      p.text(
-        400,
-        350,
-        "Sol %" + fmt(100 * (1 - fraction), 0) + "         Sağ %" + fmt(100 * fraction, 0),
-        23,
-      );
+      const position = (p.choice ? 3 : 6) * t, x = 100 + position * 100;
+      const right = 2 * position, left = 12 - right;
+      p.c.fillStyle = "#10202b";
+      p.c.fillRect(0, 0, 800, 400);
+      p.text(400, 24, "Soldan " + fmt(position, 2) + " m", 22, white);
+      p.line(100, 53, 700, 53, dim, 3);
+      p.line(100, 53, x, 53, sun, 5);
+      for (let i = 0; i <= 6; i++) {
+        p.line(100 + 100 * i, 46, 100 + 100 * i, 60, faint);
+        if (i === 0 || i === 6) p.text(100 + 100 * i, 24, i + " m", 20, faint);
+      }
+      p.dot(x, 53, 6, sun);
+      p.box(x - 46, 82, 92, 76, "#5b3c37", red, 3);
+      for (let i = 1; i <= 3; i++) p.line(x - 43, 82 + 19 * i, x + 43, 82 + 19 * i, "#b76d61", 2);
+      p.line(x - 44, 84, x + 44, 156, red, 4);
+      p.line(x + 44, 84, x - 44, 156, red, 4);
+      p.box(x - 43, 104, 86, 32, deep);
+      p.text(x, 120, "12 kN", 22, white);
+      p.box(76, 160, 648, 14, stone, faint);
+      p.line(76, 160, 724, 160, white, 3);
+      p.arrow(x, 138, x, 163, red, 4);
+      for (const [X, kN, color, name] of [[100, left, sea, "Sol"], [700, right, sun, "Sağ"]]) {
+        p.path([[X, 175], [X - 17, 197], [X + 17, 197]], faint, 2, stone);
+        p.line(X - 28, 201, X + 28, 201, faint, 3);
+        p.arrow(X, 203 + kN * 7, X, 203, color, 5);
+        p.text(X, 311, name + "  " + fmt(kN, 2) + " kN", 21, color);
+      }
+      p.text(400, 217, "Sol uca göre moment", 21, faint);
+      p.text(400, 256, "12 × " + fmt(position, 3) + " = " + fmt(right, 3) + " × 6", 24);
+      p.text(400, 297, fmt(12 * position, 2) + " kN·m", 23);
+      // Sağ tepkiyi soldan başlayarak çizince iki cetvelin ayrım çizgileri çakışır.
+      if (right) p.box(100, 342, x - 100, 28, sun, null, 0);
+      if (left) p.box(x, 342, 700 - x, 28, sea, null, 0);
+      for (let i = 0; i <= 12; i++) p.line(100 + 50 * i, 342, 100 + 50 * i, 370, deep, 3);
+      p.path([[x - 7, 379], [x, 368], [x + 7, 379]], white, 2, white);
     },
     {
       label: "Yükün izlediği yol",
       options: ["Sol uçtan sağ uca", "Sol uçtan ortaya"],
       results: [
-        "Yük sağ mesnete vardığında sağ tepki yükün tamamını taşır. Sol tepki sıfıra düşer.",
-        "Yük yalnızca ortaya kadar gelir. Son durumda iki mesnet tepkiyi yarı yarıya paylaşır.",
+        "Sandık 6 m ilerledi. Sağ tartı her metrede 2 kN daha gösterdi. Sağ uçta bütün yükü sağ destek taşıdı. İki tartının toplamı yol boyunca 12 kN kaldı.",
+        "Sandığı 3 m’de durdurdun. Sağdaki 6 kN kuvvetin kolu 6 m. Soldan bakınca 6 × 6 ile 12 × 3 aynı büyüklükte, ters yönlü dönme etkileri veriyor. Sol destek de 6 kN taşıyor.",
       ],
-      captions: [
-        null,
-        [
-          "Tek yük sol uçta başlar ve kirişin ortasına doğru ilerler.",
-          "Yük ortaya yaklaşırken sol tepkinin payı azalırken sağ tepkinin payı aynı miktarda artar.",
-          "Yük yalnızca ortaya kadar gelir. Son durumda iki mesnet tepkiyi yarı yarıya paylaşır.",
-        ],
-      ],
+      captions: [null, [
+        "Sandığı kirişin ortasına kadar götüreceğiz. Başlangıçta iki tartının toplamını bul. Sandık ilerlerken bu toplamın değişip değişmediğini kontrol et.",
+        "Gidilecek yolun yarısı, kirişin ne kadarı? Üst cetveldeki sarı noktanın konumunu bul. Alt şeritteki sarı bölmeleri sayarak sağ tepkiyi oku.",
+        "Sandık tam ortada durdu. Sağ tartının kuvvet kolu, sandığın kuvvet kolunun kaç katı? Bu orandan sağ tartının göstergesini hesapla.",
+      ]],
     },
   );
   add(
@@ -849,43 +848,91 @@
   );
   add(
     "zemin-mekanigi",
-    "Drenaj yolu hangi mesafeyi kısaltır?",
-    "Doygun kil tabakasının ortasındaki suyun açık bir drenaj yüzüne ulaşabileceği yolu karşılaştır.",
+    "Kil tabakasında yük el değiştiriyor",
+    "Dört metre kalınlığında doygun kile bir anda 40 kPa yük ekliyoruz. Mavi, suyun taşıdığı ek basıncı gösteriyor. Sağdaki eğrinin en geniş kaldığı yeri bul. Bu bölge suyun çıkabileceği en yakın yüze ne kadar uzak?",
     [
-      [
-        "Sınırları belirle",
-        "Kilin altı geçirimsiz ise su yalnız üst yüzeye doğru drene olabilir. En uzun drenaj yolu tabaka kalınlığıdır.",
-      ],
-      [
-        "İkinci yüzü aç",
-        "Alt yüz de drenaja açıldığında en uzak noktalar tabakanın ortasında kalır. En uzun yol yarıya iner.",
-      ],
-      [
-        "Zaman ölçeğini oku",
-        "Bir boyutlu konsolidasyon modelinde aynı konsolidasyon derecesine ulaşma süresi drenaj yolu karesiyle orantılıdır. İki yüzlü durumda süre dörtte bire iner.",
-      ],
+      ["Çıkışı bul", "Üstteki delikli şerit su geçiriyor. Taralı taban geçirimsiz. Başlangıçta yük artışının tamamını su taşıyor. Mavi bölgenin önce hangi kenarda daraldığına bak."],
+      ["Derinliği oku", "Kesitteki bir sıra yarım metre. Sarı çizgi, en uzun drenaj yolunu gösteriyor. Basınç grafiğinde aynı derinlikte suyun hâlâ taşıdığı ek yükü sağa doğru ölç."],
+      ["İki tarihi eşleştir", "Tek yüz açıkken 240. günün oturmasını not et. İkinci yüzü açıp 60. güne dön. Karşılaştırmak için iki denemede de yükü ve tabaka kalınlığını sabit tuttuk."],
     ],
     (p, t) => {
-      p.box(148, 102, 505, 151, "#624f4d", faint);
-      p.box(147, 90, 507, 12, sky);
-      p.box(147, 253, 507, 13, p.choice ? sky : stone);
-      for (const i of seq(20)) {
-        const x = 170 + (i % 10) * 50,
-          y = 133 + Math.floor(i / 10) * 75,
-          dest = p.choice && y > 177 ? 255 : 96,
-          Y = mix(y, dest, t);
-        p.line(x, y, x, Y, water, 3);
-        p.dot(x, Y, 5, sky);
+      // Atölyeyle aynı bir boyutlu model. İki yüz açıkken orta düzleme göre simetri var.
+      const two = p.choice === 1, H = two ? 2 : 4, day = 240 * t;
+      const Tv = 0.02 * day / (H * H);
+      const modes = Tv > 0 ? seq(Math.min(128, Math.ceil(2 / Math.sqrt(Tv)))).map(i => {
+        const m = (i + 0.5) * Math.PI;
+        return [m, 2 * Math.exp(-m * m * Tv) / m];
+      }) : [];
+      const dissipated = Tv < 0.01 ? 2 * Math.sqrt(Tv / Math.PI) :
+        1 - modes.reduce((u, [m, a]) => u + a / m, 0);
+      const excess = z => {
+        const d = two ? Math.min(z, 4 - z) : z;
+        if (!Tv) return d === 0 ? 0 : 1;
+        return Math.min(1, Math.max(0, modes.reduce((u, [m, a]) => u + a * Math.sin(m * d / H), 0)));
+      };
+      const Y = z => 99 + 51 * z, X = u => 486 + 254 * u;
+      p.text(186, 25, "Ek yük 40 kPa", 23);
+      p.text(615, 25, "Ek su basıncı (kPa)", 22, sky);
+      for (let i = 0; i < 6; i++) p.arrow(60 + 50 * i, 50, 60 + 50 * i, 73, red, 4);
+      p.box(37, 99, 297, 204, "#805b40", null, 0);
+      for (let i = 0; i < 8; i++) {
+        const u = excess(i / 2 + 0.25);
+        p.c.save();
+        p.c.globalAlpha = u;
+        p.box(37, Y(i / 2), 297, 26, "#397cc3", null, 0);
+        p.c.restore();
+        for (let j = 0; j < 8; j++) {
+          const x = 56 + j * 37 + 3 * wave(i * 0.34 + j / 3), y = Y(i / 2 + 0.25);
+          p.ellipse(x, y, 13, 6, "#583d34", "#efc69e", 1.5, 0.25 * wave(j / 5 + i / 3));
+        }
       }
-      p.text(400, 329, p.choice ? "İki açık yüz • en uzun yol H/2" : "Bir açık yüz • en uzun yol H", 23);
+      for (const [y, open] of [[83, true], [303, two]]) {
+        p.box(37, y, 297, 16, open ? sky : dim);
+        for (let j = 0; j < 12; j++) {
+          const x = 49 + 25 * j;
+          if (open) p.dot(x, y + 8, 4, deep);
+          else p.line(x - 5, y + 14, x + 5, y + 2, faint);
+        }
+      }
+      for (const z of [0, 1, 2, 3, 4]) {
+        p.line(336, Y(z), 351, Y(z), faint);
+        p.text(392, Y(z), z + " m", 20, white);
+      }
+      const routeY = Y(H);
+      p.dash(187, routeY, 326, routeY, white);
+      p.line(187, routeY, 187, Y(0), deep, 11);
+      p.arrow(187, routeY, 187, Y(0), sun, 5);
+      if (two) {
+        p.line(187, routeY, 187, Y(4), deep, 11);
+        p.arrow(187, routeY, 187, Y(4), sun, 5);
+      }
+      p.dot(187, routeY, 8, sun, deep);
+      for (let i = 0; i <= 4; i++) {
+        p.text(X(i / 4), 74, i * 10, 19, faint);
+        p.line(X(i / 4), Y(0), X(i / 4), Y(4), dim);
+        p.line(X(0), Y(i), X(1), Y(i), dim);
+      }
+      const curve = seq(81).map(i => [X(excess(i / 20)), Y(i / 20)]);
+      p.path([[X(0), Y(0)], ...curve, [X(0), Y(4)]], null, 0, sky + "44");
+      p.path(curve, sky, 4);
+      p.line(X(0), routeY, X(excess(H)), routeY, sun, 4);
+      p.dot(X(excess(H)), routeY, 7, sun);
+      p.text(186, 354, "En uzun yol  " + H + " m", 23, sun);
+      p.text(435, 354, fmt(day, 1) + " gün", 23);
+      p.text(652, 354, "Oturma  " + fmt(80 * dissipated, 1) + " mm", 23, sea);
     },
     {
       label: "Drenaj sınırı",
       options: ["Yalnız üst yüz", "İki yüz"],
       results: [
-        "En aşağıdaki suyun çıkış yüzüne kadar kat edeceği yol bütün tabaka kalınlığıdır. En uzun drenaj yolu H olur.",
-        "Su iki yüzden de çıkabilir. En uzun yol ortadan en yakın yüze H/2, aynı konsolidasyon derecesine ulaşma süresi tek yüzlü modelin dörtte biridir.",
+        "En uzak nokta tabanda. Yukarıya kadar 4 m yol var. Bu örnekte oturma 60. günde 24,7 mm, 240. günde 49,1 mm oldu. Dengeye doğru 80 mm’ye yaklaşacak.",
+        "İki yüze de 2 m uzaktaki orta düzlemde ek basınç en geç azalıyor. Oturma 60. günde 49,1 mm, 240. günde 76,6 mm. Uzun vadede yine 80 mm’ye yaklaşacak.",
       ],
+      captions: [null, [
+        "İki delikli şerit de su geçiriyor. Üst ve alt yüzlerde ek basınç sıfır. İki kenarda mavi alanın nasıl daraldığını karşılaştır.",
+        "İki sarı ok aynı noktadan başlıyor. Oradan üst yüze ve alt yüze olan uzaklıkları ayrı ayrı bul. Bu iki uzunluğu toplamak neden drenaj yolunu vermez?",
+        "İki yüz açıkken 60. günün oturmasını tek yüz açıkken 240. günün değeriyle karşılaştır. En uzun yol yarıya indiğinde süre hangi oranda değişti?",
+      ]],
     },
   );
   publish();

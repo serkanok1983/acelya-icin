@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["statik"] = {
+  moments: {
+    "Sol uçtan sağ uca": {
+      at: 500,
+      question: "Sarı nokta 3 m’de. Alttaki şeridin hangi iki bölmesi arasına geldi?",
+      description: "Altıncı ve yedinci bölmenin arasına geldi. Sağ ve sol destekler altışar kilonewton taşıyor.",
+    },
+    "Sol uçtan ortaya": {
+      at: 500,
+      question: "Yolun yarısında sağ destek neden yükün yarısını taşımıyor?",
+      description: "Sandık 1,5 m’de, yani kirişin dörtte birinde. Sarı şeritte üç bölme doldu. Sağ destek 3 kN, sol destek 9 kN taşıyor.",
+    },
+  },
   slug: "statik",
-  predict: "Yük durduğunda toplam kuvvetin ne kadarını sağ mesnet karşılar?",
+  predict: "Sandık seçtiğin yolun sonuna ulaştığında sağ destek toplam 12 kN yükün ne kadarını taşır? Sonucu kontrol etmek için hangi uzaklığı ölçersin?",
   transfer: {
     prompt: "Ortadan asılı hafif bir çubuğun solunda merkeze 30 santimetre uzaklıkta bir boncuk var. Sağda aynı boncuktan iki tane yan yana asarsan dengeyi nerede bulursun?",
     answer: "İki boncuğun ortak ağırlık merkezini askının 15 santimetre sağına getir. Ağırlık iki katına çıktığı için kol uzunluğunu yarıya indirmek aynı büyüklükte bir moment üretir. Zıt yöndeki momentler birbirini dengeler."
@@ -10,12 +22,12 @@ window.ACELYA_DIGEST["statik"] = {
   field: "Mühendislik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Aynı toplam yük farklı mesnet tepkileri doğurabilir; üç tepki de bir yapıyı tutmaya yetmeyebilir. Yayılı yük, kafes ve matrislerle dengenin ne söylediğini sınayalım.",
-  hook: "Bir kirişin üzerindeki toplam yük 12 kN olarak kalsın. Yalnız yükün dağılışını değiştirerek sağ mesnedin tepkisini 6 kN'dan 8 kN'a çıkarabilir misin? Peki bütün kuvvetler dengelenirken yapı hâlâ yatay yönde serbest olabilir mi?",
-  bigIdea: "Denge bir yükün hangi kuvvetlerle karşılanabileceğini söyler; mesnetlerin bütün hareketleri tutması, tepkilerin tek olması ve malzemenin dayanması ayrıca incelenir.",
+  tagline: "Bir sandığı kiriş üzerinde kaydır. Uçlardaki tartıları okuyarak sandığın yerini bul. Sonra aynı okumaları veren yayılı bir yük kur.",
+  hook: "Bir köprünün iki ucundaki tartılar solda 4 kN, sağda 8 kN gösteriyor. Üzerinde yalnız bir sandık varsa nerede duruyor? Peki bu iki okumadan köprüde gerçekten tek bir sandık olduğunu anlayabilir misin?",
+  bigIdea: "İki uçtaki tartıların toplamı yükü, yükün bir uca göre döndürme etkisi ise bu toplamın nasıl paylaşıldığını verir. Aynı iki ölçümü farklı yük dağılımları üretebilir.",
   story: [
-    "Bir rafa kitapları eşit aralıklarla dizdiğini düşün. Aynı kitapları sağ tarafa yığdığında toplam ağırlık değişmez, fakat sağ destek daha fazla yük taşır. Mühendis için ilk soru artık yalnız ‘kaç kilonewton?’ değildir: ‘Bu yük nereden geçiyor?’ Sayfadaki 6 m kirişte düzgün yükü üçgen dağılıma çevirmek, bu soruyu 12 kN toplam kuvvet üzerinden görünür kılar.",
-    "Bir kafes köprüde yük tek bir parçanın içinden geçmez; düğümlerde farklı çubuklara dağılır. Gerçek birleşimler levha veya kaynak içerebilir. Bu laboratuvarın kullandığı ideal model ise uçları sürtünmesiz mafsallı, yalnız uçlarından yüklenen çubuklardan oluşur. Böylece bir çubuğun eğilmesini çözmeden, ekseni boyunca çekildiğini mi sıkıştırıldığını mı bulabiliriz. Hesabı mümkün kılan bu sadeleştirme, gerçek bağlantı ve burkulma denetimlerinin yerini tutmaz.",
+    "Kirişin sol ucunu menteşe gibi düşün. Tam oraya koyduğun sandığın ağırlığı kirişe bir döndürme etkisi uygulamaz. Sandığı her metre sağa taşıdığında bu etki 12 kN·m artar. Sağ uç altı metre uzakta olduğu için aynı artışı dengelemek üzere sağ tartıya her seferinde 2 kN daha yük biner. Sağdaki 8 kN okumasından geriye giderek sandığın konumunu hesaplayabilirsin.",
+    "Kafes köprüde bu yükün desteklere nasıl ulaştığını görmek için bir düğüm seç. O düğümde buluşan çubukların her birini ekseni boyunca çeken veya iten bir kuvvetle değiştir. Bu sadeleştirme, yalnız uçlarından yüklenen ve uçları serbestçe dönebilen ideal çubuklarda işe yarar. Üçgenin tepesini alçalttığında aynı yükü taşıyan eğik çubuklarda ne olur? Çubuğun kuvvetinin ne kadarının düşey yönde kaldığına bak.",
     "Gilbert Strang'ın MIT'de 1999 sonbaharında kayda alınan lineer cebir derslerinden biri, aynı düşünceyi dört temel altuzayla anlatır: bazı sağ taraflar bir denklem sistemince üretilebilir, bazıları üretilemez; bazen de aynı sonucu veren birçok bilinmeyen dizisi vardır. Burada o bilinmeyenler mesnet kuvvetleridir. Üç paralel makaranın üç tepkisi olsa da bağımsız etkisi yalnız ikidir: hiçbir birleşimleri yatay kuvvet oluşturamaz.",
   ],
   core: [
@@ -26,8 +38,8 @@ window.ACELYA_DIGEST["statik"] = {
       formulaNote: "Bunlar statik denge koşullarıdır; malzeme gerilmesini veya şekil değiştirmeyi tek başına vermez.",
     },
     {
-      heading: "Bileşke, iki integrali aynı anda korur",
-      body: "Küçük dx parçasındaki yük q(x)dx'tir. Hepsini toplayınca W; konumlarıyla çarpıp toplayınca A noktasına göre moment büyüklüğü bulunur. <strong>Etki noktası</strong> x_c, tek W kuvvetinin bu momenti de koruduğu konumdur. Yalnız alanı korumak yetmez. Sayfadaki q≥0 modelinde W=0 ancak tüm dağılım sıfırsa olur; x_c o zaman tanımsızdır. Bileşke dış tepkileri korur, kiriş içindeki kesme kuvveti ve eğilme momentinin konuma göre dağılımını korumaz.",
+      heading: "Dağılmış yükü tek bir noktada nasıl toplarsın?",
+      body: "Soldan 4 m uzaktaki 12 kN ağırlığındaki sandığın momenti 48 kN·m. Şimdi sandığı kaldırıp kirişe uçtan uca küçük ağırlıklar diz. Bir dx diliminde q(x)dx kadar yük olsun. Dilimlerin yüklerini topladığında 12 kN, her birini konumuyla çarpıp topladığında 48 kN·m bulursan iki tartı da eskisi gibi okur. Yükün <strong>etki noktası</strong> momentin toplam yüke bölünmesiyle bulunur. Toplam yük sıfırsa bu bölmeyi yapamazsın. Tartılar aynı değerleri gösterse bile kirişin içindeki kesme kuvveti ve eğilme momenti dağılımları farklı olabilir.",
       formula: "W = ∫<sub>a</sub><sup>b</sup> q(x) dx<br>M_A = ∫<sub>a</sub><sup>b</sup> xq(x) dx<br>x_c = M_A/W  (W &gt; 0)",
       formulaNote: "Burada M_A aşağı yönlü yayılı yükün saat yönündeki momentinin büyüklüğüdür; işaretli denge tablosunda −M_A görünür.",
     },
@@ -51,7 +63,7 @@ window.ACELYA_DIGEST["statik"] = {
     },
   ],
   lab: {
-    intro: "Üç sekme kuramsal denge hesabı yapar; sensör ölçümü veya hareket animasyonu yoktur. Her deneyin sıfırlama düğmesi bağımsızdır. Kartları formülünle, ardından tablodaki kuvvet ve moment artıklarını beklenen sıfır değerleriyle karşılaştır. Artıkların küçük olması, kullanılan fiziksel varsayımları doğrulamaz.",
+    intro: "<strong>Yayılı yük</strong> bölümünde <strong>12 kN sandık</strong> düğmesiyle başla. Soldan 4 m uzaktaki sandığın iki destek üzerindeki etkisini kaydet. Sonra <strong>Üçgen yük</strong> düğmesine dokun. A ve B tepkilerine bakarak iki durumu ayırt edebiliyor musun? <strong>Kirişi sıfırla</strong> ile eşit dağılıma dön. Her hesapta kuvvet ve moment artıklarının sıfıra ne kadar yakın olduğunu kontrol et.",
     experiments: [
       {
         title: "Aynı 12 kN, farklı etki noktası",
@@ -84,16 +96,16 @@ window.ACELYA_DIGEST["statik"] = {
     ],
   },
   wow: [
-    { title: "Dışarıdan aynı, içeriden farklı", body: "6 m kirişi kaplayan 2 kN/m yük ile ortadaki 12 kN noktasal yük, uç mesnetlerde aynı 6 ve 6 kN tepkilerini verir. Fakat bir kesitin solundaki yükler aynı değildir: orta kesitte eğilme momenti düzgün yükte 9 kN·m, ortadaki noktasal yükte 18 kN·m olur. Bunlar sayfanın göstermediği ek kesit hesaplarıdır. Bileşke dönüşümü her sorunun cevabını korumaz." },
+    { title: "Tartılar aynıyken eğilme momenti iki katına çıkabilir", body: "Sandığı 3 m’ye götür. Her tartıda 6 kN var. Şimdi Kirişi sıfırla düğmesine bas. Her metreye 2 kN yayılınca yine aynı iki sayıyı görürsün. Kirişi ortadan hayalî bir çizgiyle kes. Sol destek bu kesitte 6 × 3 = 18 kN·m moment oluşturur. Ortadaki sandığın kesite uzaklığı sıfır. Yayılı yükteyse sol yarıdaki 6 kN, kesitten 1,5 m uzakta etkidiğinden 9 kN·m düşersin. Böylece kesitteki eğilme momenti ilk durumda 18, ikincide 9 kN·m olur." },
     { title: "Daha fazla destek, aynı serbest yön", body: "İki düşey makaradan üçüne geçmek yatay hareketi tutmaz: tepki matrisinin rankı hâlâ 2'dir. Üçüncü makara bu modelde yalnız yük paylaşımına bir bilinmeyen ekler. Tek bir düzen aynı anda hem hareket bakımından eksik bağlı hem tepki bakımından belirsiz olabilir." },
     { title: "Sığ kafeste yirmi kat iç kuvvet", body: "4 m tabanlı, yalnız 5 cm yüksekliğindeki ideal üçgende 10 kN tepe yükü, taban çubuğunda 200 kN çekme gerektirir. Dış desteklerin her biri yine yalnız 5 kN taşır. Mesnet kuvvetlerine bakıp iç çubukların zorlanmasını kestirmek bu nedenle yanıltır." },
   ],
   worked: {
     title: "Trapez yük ve çıkmadaki noktasal yük",
-    prompt: "6 m kirişte A=0, B=4 m olsun. x=1…5 m arasında q, 2'den 6 kN/m'ye doğrusal artsın; x=6 m'de aşağı yönlü P=4 kN bulunsun. Yayılı yükün bileşkesini ve mesnet tepkilerini hesapla. Sayfada Trapez yük hazırını seç; B mesnedi x_B=4 m, Ek noktasal yük P=4 kN ve Noktasal yük konumu x_P=6 m yap.",
+    prompt: "Altı metrelik kirişte Trapez yük seçeneğini aç. B mesnedini 4 m’ye getir. Son iki metre dışarıda kaldı. Sağ uca aşağı doğru 4 kN ekle. Yayılı yük 1 m ile 5 m arasında 2 kN/m’den 6 kN/m’ye doğrusal artıyor. Bu yükün bileşkesi nereden geçiyor? Soldaki A mesnedine ne kadar yük kalıyor?",
     steps: [
-      "Yük şiddeti q(x)=2 kN/m + (1 kN/m²)(x−1 m). Yayılı yük uzunluğu 4 m'dir. İntegral veya trapez alanı: W=(4 m)(2 kN/m+6 kN/m)/2=16 kN.",
-      "A'ya göre moment büyüklüğü M_A=∫₁⁵ xq(x)dx=160/3 kN·m. Dolayısıyla x_c=M_A/W=(160/3)/16=10/3 m≈3,333 m. Birim, moment/kuvvet=m'dir.",
+      "Trapezi bir dikdörtgen ve bir üçgene ayır. Dikdörtgen 4 × 2 = 8 kN, üçgen 4 × (6 − 2)/2 = 8 kN getirir. Toplam W = 16 kN.",
+      "Dikdörtgenin merkezi soldan 3 m uzakta. Üçgenin merkezi ince ucundan itibaren tabanın üçte ikisinde, yani soldan 1 + 8/3 = 11/3 m uzakta. İki alan eşit olduğu için merkezlerin ortalaması x_c = 10/3 m. A’ya göre moment 16 × 10/3 = 160/3 kN·m. İntegralle de aynı değeri bulursun.",
       "A etrafında saat yönü tersini pozitif al: Bᵧ(4 m)−160/3 kN·m−(4 kN)(6 m)=0. Bᵧ=(160/3+24)/4=58/3 kN≈19,333 kN.",
       "Düşey denge: Aᵧ+Bᵧ−16−4=0 kN. Aᵧ=20−58/3=2/3 kN≈0,667 kN; yatay dış yük olmadığından Aₓ=0.",
       "Yerine koy: 2/3+58/3−16−4=0 kN; (58/3)×4−160/3−24=0 kN·m. İki düşey tepki de pozitif, dolayısıyla yalnız yukarı temas koşuluyla çelişmez. Bu kontrol gerilme veya sehim hesabı değildir.",

@@ -6,20 +6,32 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Bobinde akım gerilimin gerisinde kalır, kondansatörde önüne geçer; doğru frekansta bu iki etki birbirini siler. Aynı zamanlama radyoyu istasyona ayarlar, 10 voltluk bir kaynaktan da 300 voltun üstünde gerilim çıkarır.",
+    "Gerilimin tepesiyle akımın tepesi arasındaki süreyi ölç. Bir bobinin geciktirdiği akımı kondansatörle nasıl yeniden aynı faza getirirsin?",
   hook:
-    "Tepe değeri 10 volt olan bir kaynağa 1 ohmluk bir direnç, 10 milihenrilik bir bobin ve 10 mikrofaradlık bir kondansatörü seri bağla, frekansı 503 hertze getir: saniyenin onda biri içinde kondansatörün uçlarındaki gerilim ±316 volta tırmanır, kaynağınkinin otuz katından fazlasına. Devrede transformatör de yok, ikinci bir kaynak da. Bu gerilim nereden geliyor?",
-  predict: "Gerilim ilk tepesine geldiğinde akımın izi dalganın neresinde olur?",
+    "İki dalgayı aynı ekrana kaydettin. Gerilim en yüksek değerinde. O anda akım sıfır olabilir mi? İki izin arasına bir cetvel koy. Aralarında gördüğün beş milisaniye, devrede neler olduğunu ele verebilir.",
+  predict: "Gerilimin ilk tepesinde akım hangi değerde olur? İki dalganın tepeleri arasına kaç tane 5 ms’lik aralık sığar?",
   transfer: {
     prompt: "Aynı dirençte bir gerilim saniyede 50, diğeri 100 tam salınım yapıyor. İkisinin de etkin değeri 6 V. Aynı sürede hangisi daha çok ısı açığa çıkarır?",
     answer: "Direncin sabit kaldığı ideal modelde açığa çıkan ısılar eşittir. Ortalama güç, etkin gerilimin karesinin dirence bölümüdür. Salınımların sıklaşması tek başına bu değeri değiştirmez."
   },
   bigIdea:
-    "Alternatif akımda direncin gerilimi akımla aynı anda, bobininki akımdan çeyrek periyot önce, kondansatörünki çeyrek periyot sonra tepe yapar; bu zamanlamalar tek bir karmaşık sayıda, empedansta toplanır, <em>Z = R + j(ωL − 1/(ωC))</em>, ve iki tepkinliğin birbirini sildiği frekansta devre yalnızca direnci görür.",
+    "Akım ve gerilim bir çevrimi aynı sürede tamamlasalar da tepelerine farklı anlarda ulaşabilir. İki tepe arasındaki süreyi bir çevrime bölüp 360° ile çarparsan <strong>faz farkının</strong> büyüklüğünü bulursun. Hangi tepenin önce geldiği, akımın önde mi geride mi olduğunu söyler.",
+  moments: {
+    "İdeal bobin": {
+      "at": 250,
+      "question": "Sarı nokta tepedeyken turkuaz nokta sıfırdan hangi yönde geçiyor? Bu anda akım mı, değişim hızı mı en büyük?",
+      "description": "5 ms’de gerilim kendi tepe değerinde, akım aşağıdan yukarıya doğru sıfırdan geçiyor. Turkuaz izin bu noktadaki eğimi en büyük pozitif değerinde."
+    },
+    "Direnç": {
+      "at": 250,
+      "question": "Beyaz çizginin iki eğriyi kestiği yerleri karşılaştır. Tepeler arasındaki süreyi ve faz farkını nasıl okursun?",
+      "description": "İki iz de 5 ms çizgisinde kendi tepe değerine ulaşıyor. Aralarındaki süre 0 ms, faz farkı 0°."
+    }
+  },
   story: [
     "Eylül 1882'de Thomas Edison'un New York'taki Pearl Street santrali 110 voltluk doğru akımla ilk müşterilerinin 400 lambasını yakmaya başladı. Sistem iyi çalışıyordu ama uzağa gidemiyordu: bu kadar düşük gerilimle bir santral ancak bir buçuk kilometre kadar ötedeki evlere yetişebiliyordu. Aynı gücü düşük gerilimle taşımak büyük akım demektir ve tellerde ısıya giden güç akımın karesiyle büyür (<em>I²R</em>): gerilimi on katına çıkarırsan aynı güç için akım onda bire, aynı teldeki kayıp yüzde bire iner. Çare gerilimi yolda yükseltip evde düşürmekti; bunu yapan alet, <strong>transformatör</strong>, yalnızca değişen akımla çalışır. 1885'te Budapeşte'deki ulusal sergide Ganz fabrikasının üç mühendisi, Zipernowsky, Bláthy ve Déri, kapalı demir çekirdekli transformatörlerini tanıttı. Edison'un şirketi bu transformatörün patent opsiyonunu bile almıştı; 1886'da mühendis Frank Sprague'in şirket için yazdığı gizli bir rapor alternatif akıma geçmeyi önerdi, ama Edison karşı çıktı. Mart 1886'da William Stanley, George Westinghouse'un desteğiyle Massachusetts'in Great Barrington kasabasında sokaktaki 500 voltu dükkânlarda 100 volta indiren bir gösteri şebekesi kurdu. Temmuz 1888'de Westinghouse, Nikola Tesla'nın çok fazlı indüksiyon motoru patentlerinin lisansını aldı: artık ışığın yanında motor da alternatif akımla dönebilecekti.",
     "Ardından tarihe 'akımlar savaşı' diye geçen kavga başladı. Temmuz 1888'de mühendis Harold Brown, alternatif akımın daha ölümcül olduğunu göstermek için Columbia Koleji'nde seyirci önünde köpekleri elektrikle öldürdü; Edison'un West Orange laboratuvarı ona yer, alet ve bir asistan, Arthur Kennelly'yi verdi. 6 Ağustos 1890'da New York eyaletinde dünyanın ilk elektrikli sandalye infazı yapıldı. Akımı, rakip şirketlerin el altından edindiği Westinghouse jeneratörleri sağladı; mahkûmun temyiz masraflarını ise infazı durdurmak isteyen Westinghouse ödemişti. Sık anlatılan bir hikâyeye göre Edison 1903'te Topsy adlı bir fili de aynı amaçla öldürtmüştür. Kayıtlar bunu desteklemez: fili Coney Island'daki Luna Park'ın sahipleri öldürttü, Edison oraya hiç gitmedi ve olay savaşın bitişinden on yıl sonra yaşandı; Edison'un film şirketinden bir ekip yalnızca çekim yaptı. Savaşı bir birleşme ve sahadaki sonuçlar bitirdi. 1892'de Edison'un adını taşıyan şirket rakibi Thomson-Houston ile birleşip General Electric oldu ve alternatif akım satmaya başladı; Westinghouse 1893 Chicago Dünya Fuarı'nın elektriğini alternatif akımla sağladı. Niagara Şelalesi'ndeki santral Westinghouse'un 25 hertzlik jeneratörleriyle 25 Ağustos 1895'te devreye girdi; gerilimi 20 000 volta yükseltilen enerji Buffalo'ya kadar taşındı. 1908'de Edison'un, Stanley'nin oğluna 'Babana yanıldığımı söyle' dediği aktarılır.",
-    "Bir engel daha vardı: alternatif akım devrelerini hesaplamak türev ve integrallerle dolu diferansiyel denklemler istiyordu. Oliver Heaviside Temmuz 1886'da <strong>empedans</strong> sözcüğünü türetti. Nisan 1893'te aynı Kennelly, hâlâ Edison'un laboratuvarında çalışırken, empedansı karmaşık sayılarla yazan etkili bir makale yayımladı. Aynı yıl Chicago'daki Uluslararası Elektrik Kongresi'nde Charles Proteus Steinmetz <em>Karmaşık Nicelikler ve Elektrik Mühendisliğinde Kullanımları</em> adlı bildirisini sundu: empedansın yanında gerilimleri ve akımları da karmaşık sayılarla gösterdi; böylece Ohm ve Kirchhoff yasaları alternatif akımda da sıradan cebirle kullanılır oldu. Elektrikte i harfi akıma ayrıldığı için mühendisler sanal birimi j ile yazar. Bugün her devre kitabı bu yöntemi öğretir; sayfadaki 'Kuram (fazör)' sütunu da bu hesaptır. Şebeke frekansları ise o yılların kararlarından kaldı: Westinghouse 1890'da, eldeki ark lambaları biraz daha iyi çalıştığı için 60 hertzi seçti; Alman AEG 1891'de 40 hertzlik Lauffen–Frankfurt hattının beslediği lambaların titrediğini görünce standardını 50 hertze çıkardı. ABD ve Kanada bugün 60, Avrupa ve Türkiye 50 hertz kullanır.",
+    "Bir mühendise bir saniyelik akım kaydını verdiğini düşün. Yalnızca iki sayı seçse, kararlı bir sinüs dalgasını aynı frekansta yeniden çizebilir mi? Bir sayı dalganın tepe değerini, öteki başlangıç açısını anlatırsa evet. 1893’te Arthur Kennelly ve Charles Proteus Steinmetz’in ayrı çalışmalarla geliştirdikleri hesap yönteminde bu iki özellik tek bir karmaşık sayı içinde yer buldu. Steinmetz’in Chicago’daki Uluslararası Elektrik Kongresi’nde sunduğu yaklaşım, devredeki akım ve gerilimleri aynı hızla dönen oklarla düşünmeye imkân veriyordu. Bugün bu oklara <strong>fazör</strong> diyoruz. Akımın simgesi i olduğu için elektrik mühendisleri sanal birimi j ile yazar. Laboratuvarda <strong>Kuram (fazör)</strong> sütunundaki sonuçlarla sayısal benzetimin ölçtüğü son çevrimi karşılaştırabilirsin.",
   ],
   core: [
     {
@@ -30,11 +42,11 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
       formulaNote: "⟨ ⟩ bir periyot boyunca ortalamadır. 230 V × √2 ≈ 325 V: prizdeki gerilimin tepe değeri.",
     },
     {
-      heading: "Bobin ve kondansatör: biri önde, öteki geride",
+      heading: "Akım sıfırken bobinde nasıl gerilim olur?",
       body:
-        "Bobinin gerilimi akımın değişim hızıyla orantılıdır, v<sub>L</sub> = L·di/dt. Akım sinüs ise türevi kosinüstür: bobinin gerilimi akımdan çeyrek periyot (90°) önde koşar ve genliği ωL·I₀ olur. Kondansatörde tersi olur: gerilim biriken yükle orantılıdır, v<sub>C</sub> = q/C, yük ise akımın integralidir; gerilim akımdan 90° geride kalır, genliği I₀/(ωC) olur. ωL ve 1/(ωC) birer <strong>tepkinliktir</strong> (reaktans). Ohm cinsinden ölçülürler ama direnç gibi ısı üretmezler, enerjiyi depolayıp geri verirler. Frekans artınca bobin akıma daha çok karşı koyar, çünkü değişim hızlanır; kondansatör daha az, çünkü akım yön değiştirmeden önce dolmaya vakit bulamaz. Seri devrede ikisi aynı akımı taşıdığı için gerilimleri arasında tam 180° vardır: biri bir yöne iterken öteki ters yöne iter ve birbirlerini kısmen siler. Tepkinliklerin zıt işaretli yazılmasının nedeni budur.",
+        "Turkuaz eğriyi, yukarı doğru en hızlı geçtiği yerde durdur. Akım orada sıfır, eğimi ise en büyük değerinde. İdeal bobinin gerilimi bu eğimle orantılıdır. <em>v<sub>L</sub> = L·di/dt</em> bağıntısındaki türev, akımın o anda ne kadar hızlı değiştiğini verir. Akım tepeye vardığında eğim sıfır olur. Bu iki anı ayıran çeyrek tur 50 Hz’de 5 ms sürer. Kondansatördeyse gerilim birikmiş yüke bağlıdır. Akım yük ekledikçe gerilim artar, akım yön değiştirdiğinde azalmaya başlar. Bu yüzden aynı sinüzoidal akımı taşıyan bobinle kondansatörün gerilimleri yarım tur arayla tepeye çıkar. İki elemanın gerilim genliğini akım genliğine böldüğünde, ohm cinsinden birer <strong>tepkinlik</strong> elde edersin. Bunlar eşit olduğunda iki gerilimin her andaki toplamı sıfır olur.",
       formula: "X<sub>L</sub> = ωL,  X<sub>C</sub> = 1/(ωC),  ω = 2πf",
-      formulaNote: "Varsayılan ayarda (400 Hz) bobinin tepkinliği 25.13 Ω, kondansatörünki 39.79 Ω. Frekansı iki katına çıkarmak birincisini iki katına çıkarır, ikincisini yarıya indirir.",
+      formulaNote: "Atölye 400 Hz’de açılır. Bu kez bobinin tepkinliği 25,13 Ω ve kondansatörünki 39,79 Ω. Frekansı artırınca ilki büyürken ikincisi küçülür. Eşitlendikleri frekansı bulabilir misin?",
     },
     {
       heading: "Fazörler: türevi çarpmaya çeviren hile",
@@ -60,7 +72,7 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
   ],
   lab: {
     intro:
-      "Benzetim, seri devrenin denklemini RK4 yöntemiyle küçük zaman adımlarında çözer. Devre türü, f, V₀, R, L ya da C değişince benzetim durgun hâlden yeniden başlar ve önce bir geçici rejim görürsün. Panelde <strong>Devre</strong> menüsü (Yalnız R, RL, RC, RLC), logaritmik <strong>Frekans f</strong> kaydırıcısı (10 Hz–100 kHz), <strong>Genlik V₀</strong> (tepe değeri, 1–20 V) ve standart E12 değerleriyle <strong>Direnç R</strong>, <strong>İndüktans L</strong>, <strong>Sığa C</strong> var. <strong>Gösterim hızı</strong> 0.25× ile 256× arasında seçilir ve devreyi yeniden başlatmaz; <strong>Rezonansa git</strong> düğmesi frekansı tam f₀'a getirir; şemada L'ye ya da C'ye dokunmak o elemanı devreye sokar ya da çıkarır. <strong>Kuram ve ölçüm</strong> tablosu benzetimin son tam periyodundan ölçtüğü değerleri fazör kuramının yanına yazar; ölçülenler, durum satırı 'Kararlı durum' diyene (t ≥ 9τ) kadar gri ve eğik görünür. Tablodaki akım ve gerilimler etkin değerdir. Zaman grafiği son üç periyodu, fazör diyagramı dönen okları gösterir; rezonans eğrisine dokunmak frekansı oraya taşır ve kararlı her ölçüm eğrinin üstüne bir halka ekler. Frekans yalnızca açılışta tam 400 Hz'dir; kaydırıcı tam değerleri yalnızca 10'un kuvvetlerinde (10 Hz, 100 Hz, 1 kHz…) tutturur. Bu yüzden deneyleri sırayla yap, baştan almak için sayfayı yenile.",
+      "Animasyonda iki elemanı ayrı ayrı gördün. Şimdi <strong>Devre</strong> menüsünden Yalnız R ile RL’yi karşılaştır. RL’deki direnç nedeniyle gecikme çeyrek turdan kısa kalır. RLC’ye geçip <strong>Rezonansa git</strong> düğmesine dokun. Fazörlerde hangi iki okun toplamı sıfır oluyor? Devre elemanlarını ya da frekansı değiştirdiğinde benzetim durgun hâlden başlar. <strong>Gösterim hızı</strong> ile bekleme süresini kısaltabilirsin. Durum satırında <strong>Kararlı durum</strong> yazınca son tam çevrimin etkin değerlerini <strong>Kuram ve ölçüm</strong> tablosunda karşılaştır. Deneylere tam 400 Hz’den başlamak için sayfayı yenile.",
     experiments: [
       {
         title: "Kaynaktan büyük gerilim",
@@ -75,12 +87,12 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
       {
         title: "Rezonansın öbür yakası",
         predict:
-          "400 Hz'de akım gerilimden önce tepe yapıyordu, rezonansta ikisi aynı anda. Frekansı rezonansın üstüne, 1 kHz'e çıkarırsan faz açısının işareti ne olur? Akımla gerilimin tepeleri arasındaki süre Δt uzar mı, kısalır mı?",
+          "400 Hz’de akım önce tepeye ulaşıyordu. Rezonansın ötesine, 1 kHz’e geçtiğinde hangi iz önce tepeye ulaşır? Faz açısının büyüklüğü artsa bile gecikme süresi kısalabilir mi?",
         do: "Rezonanstan başla. <strong>Frekans f</strong> kaydırıcısını okuma tam 1.000 kHz olana dek sağa kaydır (son adımları ok tuşlarıyla at) ve kararlı durumu bekle. Faz kartını, Δt etiketini ve fazör diyagramını 400 Hz'deki okumalarınla karşılaştır.",
         observe:
           "1 kHz'de X<sub>L</sub> = 62.83 Ω, X<sub>C</sub> = 15.92 Ω, Z = 47.97 Ω, φ = 77.97° ve 'akım geride (indüktif)'; grafikte 'akım geride: Δt = 217 µs', I<sub>rms</sub> = 147.4 mA. 400 Hz'de X<sub>L</sub> = 25.13 Ω, X<sub>C</sub> = 39.79 Ω idi: fazör diyagramında V<sub>L</sub> ile V<sub>C</sub>'nin boyları yer değiştirir ve kesikli V<sub>L</sub> + V<sub>C</sub> çizgisi artık bobin fazörüyle aynı yönü gösterir.",
         explain:
-          "X<sub>L</sub> frekansla büyür, X<sub>C</sub> küçülür; f₀'ın altında kondansatör, üstünde bobin baskındır ve φ'nin işareti X<sub>L</sub> − X<sub>C</sub>'nin işaretidir. Açıyı zamana çevirmek için periyodun o kesrini al, Δt = (|φ|/360°)·T: 400 Hz'de (55.69/360) × 2.5 ms ≈ 387 µs, 1 kHz'de (77.97/360) × 1 ms ≈ 217 µs. Açı büyüdü ama periyot daha çok kısaldığı için Δt küçüldü.",
+          "Tepeler arasındaki mutlak süre farkını bulmak için bir periyodu açının tam tura oranıyla çarp. 400 Hz’de 2,5 ms × 55,69/360 ≈ 387 µs bulursun. 1 kHz’de 1 ms × 77,97/360 ≈ 217 µs elde edersin. Açının büyümesine karşın bir turun süresi daha hızlı kısaldı. Fazın işareti de değişti, çünkü yüksek frekansta bobinin tepkinliği daha büyük.",
       },
       {
         title: "Dar bant, uzun çınlama",
@@ -116,15 +128,15 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
         "Japonya'da Tokyo ve doğusu 50 Hz, Nagoya ve batısı 60 Hz kullanır. Bölünme 1895'te Tokyo için Alman AEG'den, 1896'da Osaka için Amerikan General Electric'ten alınan jeneratörlerle başladı ve 130 yıldır kapanmadı. Farklı frekanstaki iki alternatif akım şebekesi doğrudan birleştirilemez; iki yarıyı bugün yalnızca frekans dönüştürücü istasyonlar bağlar. Elektrik önce doğru akıma çevrilir, sonra öteki frekansta yeniden alternatif akıma.",
     },
     {
-      title: "Radyonun ayar düğmesi bir kondansatördür",
+      title: "Radyo düğmesi nasıl istasyon seçer?",
       body:
-        "Avrupa'da orta dalga yayınları 531 ile 1602 kHz arasında, 9 kHz arayla dizilmiş 120 kanaldadır. En basit alıcıda istasyonu seçen şey bir LC devresidir: ayar düğmesi, değişken bir kondansatörün döner plakalarını sabit plakaların arasına sokar. f₀ = 1/(2π√(LC)) olduğundan üç katlık frekans aralığını (1602/531 ≈ 3.02) taramak için sığayı yaklaşık 9 kat değiştirmek yeter; örneğin 240 µH'lik bir bobinle 41 ile 374 pF arası. 1 MHz civarında yarı güç bandını kanal aralığına, 9 kHz'e daraltmak ise Q = f₀/Δf ≈ 111 ister.",
+        "Eski bir alıcının ayar düğmesi, bir kondansatörün hareketli plakalarını sabit plakaların arasına sokar. Plakaların örtüşen alanı genişledikçe sığa artar. Rezonans frekansı 1/√C ile orantılı olduğuna göre sığayı dokuz katına çıkarmak, frekansı üçte birine indirir. Yakın iki istasyonu ayırmak için bir de dar bir bant gerekir. Örneğin 1 MHz çevresinde 9 kHz genişlik için Q ≈ 1.000/9 ≈ 111 gerekir.",
     },
   ],
   worked: {
     title: "100 hertzde bir seri RLC devresi",
     prompt:
-      "Tepe değeri V₀ = 10.0 V, frekansı f = 100 Hz olan bir kaynağa R = 10.0 Ω, L = 100 mH ve C = 10.0 µF seri bağlanıyor. Tepkinlikleri, empedansı, faz açısını, etkin akımı, kondansatörün etkin gerilimini ve ortalama gücü bul. Sonra rezonans frekansını, Q'yu ve geçici rejimin zaman sabitini hesapla.",
+      "100 Hz frekanslı kaynağın gerilim genliği 10 V. Seri devrede direnç 10 Ω, indüktans 100 mH ve sığa 10 µF. İlk tepeye gerilim mi akım mı ulaşır? Tepkinlikleri ve empedansı kullanarak faz açısını, etkin akımı, kondansatör gerilimini ve ortalama gücü bul. Ardından rezonans frekansını, kalite çarpanını ve zaman sabitini hesapla.",
     steps: [
       "Açısal frekans ve tepkinlikler: ω = 2π × 100 Hz = 628.3 rad/s. X<sub>L</sub> = ωL = 628.3 rad/s × 0.100 H = 62.83 Ω; X<sub>C</sub> = 1/(ωC) = 1/(628.3 rad/s × 10.0×10⁻⁶ F) = 159.2 Ω. Birim denetimi: H = V·s/A olduğundan (1/s)·H = V/A = Ω; F = A·s/V olduğundan 1/((1/s)·F) = Ω.",
       "Empedans ve faz: X = X<sub>L</sub> − X<sub>C</sub> = −96.32 Ω. |Z| = √(10.0² + 96.32²) Ω = 96.84 Ω; φ = arctan(X/R) = arctan(−9.632) = −84.07°. φ negatif: kondansatör baskın, akım gerilimden 84° ileride. Frekans rezonansın altındadır (5. adım).",
@@ -133,7 +145,7 @@ window.ACELYA_DIGEST["alternatif-akim"] = {
       "Rezonans ve sayfada deneme: f₀ = 1/(2π√(0.100 H × 10.0×10⁻⁶ F)) = 1/(2π × 1.00×10⁻³ s) = 159.2 Hz; Q = √(L/C)/R = 100 Ω / 10.0 Ω = 10.0, Δf = f₀/Q = 15.92 Hz, τ = 2L/R = 20.0 ms. Sayfada Devre RLC, R = 10 Ω, L = 100 mH, C = 10 µF, Frekans f okuması tam 100.0 Hz ve Gösterim hızı 16× seç: kararlı durumda tablo yukarıdaki değerleri gösterir (V<sub>R</sub> satırı 730.2 mV). Rezonansa git'e basınca f = 159.2 Hz, I<sub>rms</sub> = 707.1 mA, V<sub>C</sub> = 70.71 V ve büyütme 10.0× olur.",
     ],
     result:
-      "100 Hz’de akım 73,02 mA, kaynakla arasındaki faz farkının büyüklüğü 84,07°’dir. Akım kaynaktaki gerilimden ileride gider. Kondansatördeki 11,62 V etkin gerilim kaynak gerilimini aşabilir. Bobin ve kondansatörün gerilimleri zıt fazlı olduğu için devreyi denetlerken gerilimleri fazlarıyla birlikte toplamak gerekir. Rezonans 159,2 Hz’de oluşur.",
+      "Akım gerilimin 84,07° önünde. Bir çevrim 10 ms sürdüğünden akımın tepesi geriliminkinden yaklaşık 2,34 ms önce geldi. Etkin akım 73,02 mA, kondansatörün etkin gerilimi 11,62 V. Rezonans frekansı olan 159,2 Hz’e yaklaştıkça iki tepe arasındaki süre sıfıra iner.",
   },
   misconceptions: [
     {

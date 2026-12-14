@@ -6,30 +6,42 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Ay'ın yarısı hep aydınlıktır; evre, o yarının ne kadarını gördüğümüzdür. Tutulmaları 5,145°'lik bir eğiklik seyrekleştirir, mevsimleri ise uzaklık değil 23,44°'lik eksen eğikliği yaratır.",
+    "Bir yanda Ay’ın yörüngesi, öte yanda Dünya’dan gördüğün disk. İki görünümü eşleştirip ilk dördünle son dördünü ayırt et.",
   hook:
-    "Dolunayı hiç öğle vakti gökyüzünde gördün mü? Göremezsin: dolunay aşağı yukarı Güneş batarken doğar, ince hilal ise hep Güneş'in yakınında durur. Ay'ın gökteki yeriyle biçimi arasındaki bu sıkı bağ, evrelerin sırrını ele verir: kimse Ay'ı gölgelemiyor, biz ona farklı açılardan bakıyoruz.",
-  predict: "Yarım tur sonra Ay’ın görünen yüzünün ne kadarı aydınlık olur?",
+    "İki fotoğrafta da Ay diskinin yarısı aydınlık. Fotoğrafları aynı yönde tutunca birinde sağ taraf, ötekinde sol taraf parlıyor. Hangisinden sonra dolunay gelecek? Ay’ın Güneş’e göre nerede durduğunu bulursan fotoğrafları sıraya koyabilirsin.",
+  predict: "Başlangıçtan yarım çevrim sonra Ay diskinin ne kadarı aydınlık görünür? İlk çeyrek turda aydınlık bölüm hangi tarafta kalır?",
   transfer: {
     prompt: "Gün doğarken batı ufkuna yaklaşmış, neredeyse tam aydınlık bir Ay görüyorsun. Bu manzara hangi evreye yakın olduğunu düşündürür?",
     answer: "Güneş doğuda yükselirken Ay batıda, yani gökyüzünde Güneş’in hemen karşısında. Bu açıdan Ay’ın Güneş ışığı alan yarısının neredeyse tamamını görürüz. Gözlem dolunay çevresindeki günlerle uyumludur."
   },
   bigIdea:
-    "Güneş her an Ay'ın tam yarısını aydınlatır; <strong>evreler</strong> o yarıya hangi açıdan baktığımızı, <strong>tutulmalar</strong> bu dizilimin Ay yörüngesinin düğümlerine denk geldiği seyrek anları, <strong>mevsimler</strong> ise uzayda hep aynı yöne bakan eğik eksenin Güneş'e yıl boyunca önce bir yarım küreyi, sonra ötekini daha dik göstermesini anlatır.",
+    "Güneş ışınlarını paralel kabul ettiğimizde ve tutulmaları dışarıda bıraktığımızda Ay’ın hep bir yarısı ışık alır. Dünya’dan baktığımızda bu yarının ne kadarını gördüğümüz ise değişir. <strong>Ay’ın evresi</strong> iki bakış yönü arasındaki açıya bağlıdır.",
+  moments: {
+    "Yeniay": {
+      "at": 500,
+      "question": "Ay Dünya’nın soluna geldiğinde küçük diskin hangi yarısı hem Güneş’e hem Dünya’ya bakıyor? Sağdaki büyük diskte bu yarının ne kadarını görüyorsun?",
+      "description": "Küçük Ay’ın sağ yarısı hem Dünya’ya hem Güneş’e dönük. Tutulmaları dışarıda bırakan bu modelde büyük diskin tamamı aydınlık görünüyor."
+    },
+    "Dolunay": {
+      "at": 500,
+      "question": "Ay Dünya’nın sağına geldiğinde yörüngedeki küçük Ay’ın sağ yarısı hâlâ aydınlık. Büyük diskte neden doğrudan güneş ışığı alan bir bölüm görünmüyor?",
+      "description": "Küçük Ay’ın aydınlık yarısı sağda, gözlemci ise solda. Dünya’ya bakan yarı karanlık. Büyük diskte aydınlık payı %0."
+    }
+  },
   story: [
     "Ay'ın kendi ışığı olmadığı, Güneş ışığını yansıttığı fikri Antik Yunan'da Anaksagoras'a atfedilir. Ama Ay'dan çıkarılan en güçlü sonuçlardan biri Dünya hakkındaydı. MÖ 4. yüzyılda Aristoteles, <em>Gökler Üzerine</em> adlı eserinde Dünya'nın küre olduğuna iki kanıt sıraladı. Birincisi: Ay tutulmasında Ay'ın üzerine düşen gölge Dünya'nındır ve kenarı her tutulmada kavislidir; her yönden yuvarlak gölge veren tek biçim küredir. İkincisi: kuzeye ya da güneye biraz yol alınca gökyüzü değişir; Mısır'da ve Kıbrıs çevresinde görülen bazı yıldızlar daha kuzeydeki yerlerden görülmez. Aristoteles evreleri gölgeyle karıştırmadı; tersine, hilal ve şişkin ay biçimlerinin Ay'ın da küre olduğunu gösterdiğini yazdı.",
     "Birkaç kuşak sonra <strong>Sisamlı Aristarhus</strong>, yarım aydan bir cetvel yaptı. Ay tam yarım göründüğünde Güneş ışığı, Ay'dan Dünya'ya uzanan çizgiye dik gelir: Güneş, Ay ve Dünya, Ay köşesinde dik açı olan bir üçgen kurar. O anda Dünya'dan Ay ile Güneş arasındaki açıyı ölçersen üçgenin biçimini, dolayısıyla Güneş'in Ay'dan kaç kat uzak olduğunu bulursun. <em>Güneş ile Ay'ın Büyüklükleri ve Uzaklıkları Üzerine</em> adlı eserinde bu açıyı 87° aldı ve Güneş'in 18 ile 20 kat daha uzak olduğu sonucuna vardı. Geometri doğruydu, zayıf nokta ölçümdü: gerçek açı yaklaşık 89,85°'dir ve oran 390 civarındadır. Açı 90°'ye bu kadar yakınken küçük bir hata sonucu dev gibi büyütür; üç derecelik sapma oranı yirmi kat küçültmüştü. Aristarhus'un Güneş'i merkeze koyan bir evren önerdiğini de Arşimet'in bir eserinden öğreniyoruz.",
     "Evreler insanlığın ilk takvimiydi ve hâlâ öyle. Hicri takvimde her ay, yeni aydan sonra akşam batı ufkunda ilk ince <strong>hilalin</strong> görülmesiyle başlar; geleneksel uygulamada Ramazan'ın başı ve bayram bu gözleme bağlıdır. Yeni ay anında Ay, Güneş'le aynı yöndedir ve görülemez; hilalin Güneş battıktan sonra seçilebilecek kadar ondan uzaklaşması çoğu zaman bir iki gün alır. Bugün bazı ülkeler çıplak gözle gözlemi beklerken bazıları önceden hesaplanmış ölçütler kullanır: aynı gökyüzü, iki farklı karar yöntemi.",
-    "24 Aralık 1968'de Apollo 8'in mürettebatı Frank Borman, Jim Lovell ve Bill Anders, Ay'ın çevresinde dolanan ilk insanlar oldu ve Dünya'dan hiç görülmeyen arka yüzü kendi gözleriyle gördü; o yüz ilk kez 1959'da Sovyet sondası Luna 3'ün fotoğraflarında ortaya çıkmıştı. Anders'in çektiği <em>Dünya Doğuşu</em> (Earthrise) fotoğrafı, Ay ufkunun üzerinde kısmen aydınlık bir Dünya gösterir: Ay'dan bakınca Dünya'nın da evreleri vardır. Temmuz 1969'da Apollo 11, Ay yüzeyine bir lazer yansıtıcısı bıraktı. O günden beri gözlemevleri bu aynalara lazer atımları gönderip ışığın dönüş süresini ölçüyor; Ay'ın bizden yavaşça uzaklaştığını böyle biliyoruz.",
+    "24 Aralık 1968’de Apollo 8’in mürettebatı Frank Borman, Jim Lovell ve Bill Anders, Ay’ın çevresinde dolanan ilk insanlar oldu. Anders’in çektiği <em>Dünya Doğuşu</em> fotoğrafında Ay ufkunun üzerinde Dünya’nın bir bölümü karanlıkta kalır. Şimdi animasyonda kendini küçük Ay’ın üzerine yerleştirip Dünya’ya bak. Yeniayda Dünya’nın Güneş’e dönük yarısını görüyorsun. Dolunayda ise Dünya’nın gece tarafı sana dönük. İnce bir hilalin yanında karanlık bölümün bazen neden belli belirsiz seçilebildiğini bu açıdan da düşünebilirsin. Güneş’in aydınlattığı Dünya, Ay’ın gecesine ışık yansıtır. Bu soluk parıltıya <strong>dünya ışığı</strong> denir.",
   ],
   core: [
     {
-      heading: "Evre bir bakış açısıdır",
+      heading: "Yörüngedeki açıdan diskteki aydınlığa",
       body:
-        "Güneş her an Ay'ın bir yarısını aydınlatır; Ay'ın gece yarısı da hep vardır. Ay dolanırken biz bu aydınlık yarıya farklı açılardan bakarız. <strong>Yeni Ay</strong>'da Ay, Güneş ile Dünya'nın arasına yakındır ve bize gece yüzünü çevirir; <strong>Dolunay</strong>'da Dünya'nın Güneş'e uzak yanındadır. Belirleyici açı <strong>faz açısı</strong> ψ'dir: Ay'ın üzerinde durup Güneş'e ve Dünya'ya baktığında iki yön arasındaki açı. Aydınlık ile karanlığı ayıran <strong>sonlandırıcı</strong>, Ay'ın üzerinde bir büyük çemberdir; yandan baktığımız için yarı genişliği r·|cos ψ| olan bir yarım elips görünür. Diskin aydınlık kısmı bir yarım daire artı (şişkin evrede) ya da eksi (hilalde) bu yarım elipstir; alanları toplayınca kesir kendiliğinden çıkar. İnce hilalde karanlık kısmı soluk da olsa seçebilirsin: o, Dünya'dan Ay'a yansıyan <strong>dünya ışığıdır</strong>; Leonardo da Vinci bunu 16. yüzyılın başında defterlerinde doğru açıklamıştı.",
-      formula: "k = (1 + cos ψ) / 2,   ψ ≈ 180° − E",
+        "Ay’ın üzerinde durduğunu düşün. Önce Dünya’ya, sonra Güneş’e bak. Bu iki yön arasındaki açıya <strong>faz açısı</strong> (ψ) denir. Dolunayda iki yön birbirine yakındır, yeniayda aralarındaki açı 180°’ye yaklaşır. Dünya’dan görülen aydınlık alanı bulmak için Ay diskinin ortasından yatay bir çizgi geçir. Sağda ve solda diskin kenarlarına, arada gece ile gündüzün sınırına değersin. Ay üzerinde bir çember olan bu sınırı eğik açıdan bakınca elips yayı gibi görürüz. Sınır tam ortadan geçtiğinde diskin yarısı aydınlık görünür. Hilalde aydınlık yarım daireden bir yarım elips çıkar, şişkin evrede bir yarım elips ekle. Elipsin dar ekseninin geniş eksenine oranı |cos ψ| olduğundan diskin aydınlık payı aşağıdaki bağıntıyı verir.",
+      formula: "k = (1 + cos ψ) / 2 ≈ (1 − cos E) / 2",
       formulaNote:
-        "k, diskin aydınlık kesri; E, Ay'ın gökte Güneş'ten doğuya açısı (elongasyon). Güneş sonsuz uzakta olsaydı ψ tam 180° − E olurdu; 149,6 milyon km'lik sonlu uzaklık yüzünden İlk Dördün'de (E = 90°) ψ = 89,85° ve k = %50,13 çıkar.",
+        "E, Dünya’dan bakınca Ay’ın Güneş’ten doğuya doğru ölçülen açısı. Animasyonda ışınları paralel aldığımız için E = 90° iken diskin tam yarısı aydınlık. Atölyede Güneş’in sonlu uzaklığı hesaba giriyor. Bu yüzden aynı açıda yaklaşık %50,13 bulursun.",
     },
     {
       heading: "İki ayrı ay ve her gün 50 dakika",
@@ -66,17 +78,17 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
   ],
   lab: {
     intro:
-      "Laboratuvarın beş sekmesi var ve her biri bir ölçümü bir formülün yanına koyar. <strong>01 · Evreler</strong>'de Elongasyon E kaydırıcısı ve hazır evre düğmeleriyle Ay'ı yörüngede gezdirirsin; aydınlık kesir hem formülden hem de diskte 400 × 400 ızgara sayımından gelir. <strong>02 · Sinodik ve yıldızıl ay</strong> turları sayar; Dünya'nın yıldızıl yılı Y menüsünde öğretim değerleri ve “Dünya durur” seçeneği var. <strong>03 · Ay ne zaman doğar?</strong> evreden doğuş, meridyen ve batış saatini bulur; gözlemci ekvatordadır, Ay'ın ve eksenin eğikliği, dolayısıyla enlem ve dik açıklık etkisi bu sekmede kasıtlı olarak yoktur. <strong>04 · Tutulmalar</strong> gölge konilerini çizer ve onyıl boyunca tutulmaları sayar; başlangıç açısı gerçek bir tarihe bağlı değildir, sayfa tutulma tarihi öngörmez. <strong>05 · Mevsimler</strong> Kepler yörüngesinden Güneş'in dik açıklığını, öğle yüksekliğini, gündüz süresini ve ışınımı hesaplar. Sabitler NASA'nın bilgi sayfalarından; 5. sekmedeki günberi günü (3,5. gün) bir öğretim değeridir.",
+      "<strong>Evreler</strong> bölümünde 45° ve 90° konumlarını seçip hesabını 400 × 400 karelik sayımla karşılaştır. <strong>Sinodik ve yıldızıl ay</strong> bölümünde bir turu önce yıldızlara, sonra Güneş’e göre ölç. <strong>Ay ne zaman doğar?</strong> bölümünde ekvatordaki gözlemci için yaklaşık doğuş ve batış saatlerini incele. <strong>Tutulmalar</strong> bölümünde yörünge eğikliğini değiştirip gölgelerin on yılda kaç kez buluştuğunu say. Başlangıç açısı gerçek bir takvime bağlı olmadığı için bu deneyden tutulma tarihi çıkaramazsın. <strong>Mevsimler</strong> bölümünde enlem seçip öğle yüksekliğiyle gündüz süresi arasındaki ilişkiyi ara.",
     experiments: [
       {
         title: "Yarım Ay ne zaman gerçekten yarım?",
         predict:
-          "İlk Dördün'de Ay tam 90° doğudadır. Disk tam %50 mi aydınlıktır? Hilal düğmesindeki 45°'te yüzde kaç beklersin?",
+          "Animasyonda yeniaydan 90° ilerlediğinde diskin tam yarısı aydınlıktı. Güneş’in uzaklığını da hesaba katan bu modelde pay yine %50 olur mu? 45°’lik hilalde ne kadar aydınlık beklersin?",
         do: "<strong>01 · Evreler</strong>'de <strong>Evreleri sıfırla</strong> (E = 45°) ve kartları oku. Sonra <strong>İlk Dördün</strong>'e bas; “Tam yarım aydınlık (ψ = 90°) elongasyonu” kartına bak. En sonda Gözlemci menüsünü Güney Yarım Küre'ye çevir.",
         observe:
           "45°'te Büyüyen Hilal, 3,69 gün, ψ = 134,90°; kuram ve ızgara sayımı ikisi de %14,71; “sağ yanı aydınlık”. İlk Dördün'de kuram %50,13, ölçülen %50,07 (fark −0,06 puan, ızgara çözünürlüğü), ψ = 89,85°. Tam yarım an 89,853°'de gelir: 90°'den 0,147° önce. Güney Yarım Küre'de aynı İlk Dördün'ün sol yanı aydınlıktır: gözlemci kuzeye baktığı için görüntü ters döner.",
         explain:
-          "Güneş sonlu uzaklıkta olduğu için ışınları Ay'a ve Dünya'ya tam paralel gelmez; ψ = 90° anı E = arccos(d/D) = 89,853°'de olur. Aristarhus'un ölçmeye çalıştığı açı buydu: 90°'den farkı yalnız 0,147°'dir ve cos 89,853° ≈ 1/389 tam olarak d/D'dir. Hilalin %14,71'i (1 + cos 134,90°)/2'dir.",
+          "Ay’a ve Dünya’ya gelen ışınlar tam paralel olsaydı iki açı birbirini 180°’ye tamamlardı. Sonlu uzaklıkta ise ψ = 90° olduğunda Dünya’dan ölçülen E = arccos(d/D) ≈ 89,853° olur. Aradaki 0,147°’nin ne kadar küçük olduğuna dikkat et. Aristarhos, Ay ile Güneş’in uzaklıklarını karşılaştırmak için tam bu anı bulmaya çalışmıştı.",
       },
       {
         title: "Ay neden her gün geç kalır?",
@@ -117,9 +129,9 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
         "Apollo 11, 14 ve 15 ile iki Sovyet Lunokhod aracının Ay'a bıraktığı köşe yansıtıcılarına Dünya'dan lazer atımları gönderiliyor. Işığın gidip gelmesi yaklaşık 2,5 saniye sürer ve bu süre o kadar hassas ölçülür ki Ay'ın her yıl yaklaşık 3,8 santimetre uzaklaştığı görülür: aşağı yukarı tırnaklarının uzama hızı. Enerji ve açısal momentum Dünya'nın dönüşünden gelir; onları Ay'a aktaran, okyanuslardaki gelgit şişkinlikleridir. Bu yüzden Dünya'nın dönüşü de çok yavaş frenlenir ve günler uzar.",
     },
     {
-      title: "Dört yüz kat büyük, dört yüz kat uzak",
+      title: "Ay, Güneş’in tamamını nasıl örtebilir?",
       body:
-        "Güneş'in çapı Ay'ınkinin yaklaşık 400 katıdır ve Güneş, Dünya'dan Ay'ın yaklaşık 390 katı uzaktadır. Bu rastlantı sayesinde ikisi gökte neredeyse aynı büyüklükte, yaklaşık yarım derece görünür; Ay, Güneş'in parlak diskini tam örtebilir ve tam tutulmada Güneş'in tacı, korona görünür. Bugün bile Ay yörüngesinin uzak ucundayken Güneş'i tam örtemez ve halkalı tutulma olur. Ay uzaklaştıkça çok uzak gelecekte tam güneş tutulmaları sona erecek.",
+        "Güneş’in çapı Ay’ınkinin yaklaşık 400 katı. Dünya’dan Güneş’e uzaklık da Ay’a uzaklığın yaklaşık 390 katı. Bu iki oran birbirine o kadar yakın ki iki diskin açısal çapları gökyüzünde yaklaşık yarım derece tutuyor. Ay uzaklaştıkça gökyüzünde daha küçük bir yer kaplar. O zaman tam karşı karşıya gelseler bile ortadaki karanlık diskin çevresinde Güneş’in parlak halkası kalabilir.",
     },
     {
       title: "Ramazan 33 yılda bütün mevsimleri dolaşır",
@@ -130,7 +142,7 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
   worked: {
     title: "Tam mı, halkalı mı? Gölge konisinin boyu",
     prompt:
-      "Merkezî bir Güneş tutulmasını modellemek için bu yeniayda Güneş, Ay ve Dünya merkezlerinin aynı doğru üzerinde olduğunu varsay. R<sub>G</sub> = 695.700 km, R<sub>A</sub> = 1.737,4 km, R<sub>D</sub> = 6.371 km, D = 149,6 milyon km alalım. Ay ortalama uzaklıkta (d = 384.400 km) iken tam gölgesi Dünya yüzeyine ulaşır mı? Tam tutulma için Ay en çok ne kadar uzakta olabilir?",
+      "Bir yeniayda Güneş, Ay ve Dünya merkezleri aynı doğru üzerinde olsun. Yarıçaplar sırasıyla 695.700 km, 1.737,4 km ve 6.371 km. Dünya ile Güneş’in merkezleri arasındaki uzaklık 149,6 milyon km. Ay’ın merkezi bizden 384.400 km uzaktayken tam gölgesi Dünya yüzeyine erişir mi? Tam tutulma için Ay’ın gelebileceği en uzak konumu bul.",
     steps: [
       "Tam gölge, Güneş'in ve Ay'ın kenarlarına aynı yandan değen iki teğetin kesiştiği yerde biter. Benzer üçgenler: L/R<sub>A</sub> = (L + D − d)/R<sub>G</sub>, buradan L = (D − d)·R<sub>A</sub>/(R<sub>G</sub> − R<sub>A</sub>).",
       "Sayılar: D − d = 149.215.600 km, R<sub>G</sub> − R<sub>A</sub> = 693.962,6 km, oran R<sub>A</sub>/(R<sub>G</sub> − R<sub>A</sub>) ≈ 0,0025036. L ≈ 149.215.600 km × 0,0025036 ≈ 373.575 km.",
@@ -139,7 +151,7 @@ window.ACELYA_DIGEST["ay-evreleri"] = {
       "Sayfada dene: 04 · Tutulmalar'da Kesit Güneş tutulması iken Dünya–Ay merkez uzaklığını 379.900 km yap: tam; 380.000 km: halkalı. “Ay yerberide” düğmesi yaklaşık 155 km'lik tam gölge izi verir.",
     ],
     result:
-      "Merkezlerin aynı doğrultuda olduğu bu örnekte, ortalama uzaklıktaki Ay’ın tam gölgesi Dünya yüzeyinden yaklaşık 4.454 km önce biter. Merkez çizgisindeki gözlemci halkalı tutulma görür. Diğer uzaklıklar aynıyken Ay yaklaşık 379.957 km’den yakınsa tam gölge yüzeye ulaşabilir. Ay yörüngesinin eğikliği yüzünden çoğu yeniayda gölge Dünya’yı ıskalar.",
+      "Bu hizalanmada Ay’ın tam gölgesi yüzeye yaklaşık 4.454 km kala bitiyor. Merkez çizgisindeki gözlemci halkalı tutulma görür. Dünya ile Güneş’in uzaklığını sabit tutup Ay’ı yaklaşık 379.957 km’den daha yakına getirirsen tam gölge yüzeye ulaşır. Çoğu yeniayda ise yörünge eğikliği nedeniyle gölge Dünya’yı ıskalar.",
   },
   misconceptions: [
     {

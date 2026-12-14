@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Doppler Etkisi: Dalga Cepheleri ve Ses Patlaması</title>
-  <meta name="description" content="Geçen ambulansın perdesi neden düşer, ses üstü bir jet neden önce sessiz gelip sonra patlamayla duyulur? Tepeleri say, frekansı ölç; aynı ilkenin başka güneşlerin gezegenlerini nasıl bulduğunu gör.">
+  <meta name="description" content="Bir sireni yolun iki ucundan kaydet. Aynı sürede gelen dalga tepelerini sayarak kaynağın hangi yöne gittiğini bul.">
   <style>
     .lab {
       display: grid;
@@ -108,7 +108,7 @@
 
 <div class="app-content">
   <h1>Doppler Etkisi: Dalga Cepheleri ve Ses Patlaması</h1>
-  <p class="hint">Her dalga tepesi, yayıldığı anda kaynağın bulunduğu noktada merkezli ve c(t − tₑ) yarıçaplı bir çemberdir. A ve B'ye varan tepeler sayılarak frekans ölçülür ve formülle karşılaştırılır; C gözlemcisini sahnede sürükleyebilirsin (telefonda C'ye dokunup sürükle ya da yerine kısa dokun; boş yerde parmak sayfayı kaydırır).</p>
+  <p class="hint">Önce iki mikrofonun kaydını karşılaştır. Sonra C’yi yolun dışına sürükle. Kaynak C’ye en yakın noktayı geçtiğinde duyduğun ses ne zaman değişiyor?</p>
 
   <div class="lab">
     <div class="lab-stage">
@@ -148,6 +148,10 @@
 
     <div class="panel" aria-label="Kontroller">
       <h2>Deney ayarları</h2>
+        <div class="row presets" role="group" aria-label="Animasyondaki iki koşulu dene">
+          <button type="button" data-ms="0.5" data-mo="0" data-hz="4">Sağa doğru · 4 Hz</button>
+          <button type="button" data-ms="0" data-mo="0" data-hz="4">Durgun · 4 Hz</button>
+        </div>
       <div class="field">
         <label for="vsRange"><span class="lbl">Kaynak hızı v<sub>s</sub></span> <output id="vsOut">171.5 m/s (M = 0.500)</output></label>
         <input type="range" id="vsRange" min="0" max="686" step="1.715" value="171.5">
@@ -1275,6 +1279,7 @@
   ui.passBtn.addEventListener("click", playPass);
   document.querySelectorAll(".presets button").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (btn.dataset.hz) ui.f0.value = btn.dataset.hz;
       configureRange(ui.vs, P.c, 2, Number(btn.dataset.ms));
       configureRange(ui.vo, P.c, 0.9, Number(btn.dataset.mo));
       onPhysicsChange();

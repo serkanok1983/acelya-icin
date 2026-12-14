@@ -24,43 +24,59 @@
   }
   add(
     "alternatif-akim",
-    "Dönen kolun düşey gölgesi",
-    "Sabit hızla dönen bir okun düşey izdüşümü sinüs dalgası çizer. Direnç ve ideal bobin için akımın fazını karşılaştır.",
+    "Bir çeyrek turun süresi",
+    "İki oku aynı hızla döndür. Sarı okun yüksekliği gerilimi, turkuaz okun yüksekliği akımı veriyor. Her ikisini kendi tepe değerine böldük. 50 Hz’lik bir çevrimde iki tepe arasına kaç milisaniye sığar?",
     [
-      [
-        "Gerilimi döndür",
-        "Sarı okun düşey izdüşümünü sağdaki iz üzerinde takip et. Bir tur bir elektriksel periyottur.",
-      ],
-      [
-        "Akımı karşılaştır",
-        "Saf dirençte akım gerilimle aynı fazdadır. İdeal bobinde akım gerilimden çeyrek periyot geride kalır.",
-      ],
-      [
-        "Tepe ile sıfırı eşleştir",
-        "Bobin seçiliyken gerilim tepeye geldiğinde akım sıfırdan geçer. İzler genlikleri ayrı ayrı bire ölçeklenerek çizilmiştir.",
-      ],
+      ["Beşinci milisaniyede dur", "Üstteki iz en yüksek noktasına geldiğinde beyaz çizgiyi aşağı doğru izle. Turkuaz nokta kendi sıfır çizgisinin neresinde?"],
+      ["Tepeleri eşleştir", "İki izdeki ilk tepelerin altına birer işaret koy. Yatayda her büyük aralık 5 ms. İki işaret arasındaki süre, bir tam turun ne kadarı?"],
+      ["Başlangıca dön", "Sağ uçtaki iki noktayı sol uçtakilerle eşleştir. Oklar bir tur attı. Aralarındaki açı, izlerin yatayda ne kadar kayacağını nasıl belirledi?"],
     ],
     (p, t) => {
-      const a = tau * t,
-        delay = p.choice ? 0 : Math.PI / 2;
-      p.dot(193, 189, 81, null, dim, 3);
-      p.dash(94, 189, 303, 189);
-      for (const [d, r, col] of [
-        [0, 81, sun],
-        [delay, 61, sea],
-      ]) {
-        p.arrow(193, 189, 193 + r * Math.cos(a - d), 189 - r * Math.sin(a - d), col, 4);
-        p.trace((u) => [353 + 345 * u, 190 - 66 * Math.sin(tau * u - d)], 0, t, col, 3);
-        p.dot(353 + 345 * t, 190 - 66 * Math.sin(a - d), 5, col);
+      const lag = p.choice ? 0 : tau / 4, cx = 162, cy = 191;
+      const X = u => 340 + 420 * u;
+      p.text(cx, 30, p.choice ? "Direnç" : "İdeal bobin", 24);
+      p.dot(cx, cy, 121, "#153141", dim);
+      for (const j of seq(40)) {
+        const a = j * tau / 40, r = j % 10 ? 115 : 103;
+        p.line(cx+r*Math.cos(a), cy-r*Math.sin(a), cx+121*Math.cos(a), cy-121*Math.sin(a), j%10 ? dim : white, 2);
       }
-      p.text(405, 319, p.choice ? "Direnç · Faz farkı 0°" : "Bobin · Akım 90° geride", 23, white);
+      p.dash(cx-128, cy, cx+128, cy, faint);
+      p.dash(cx, cy-128, cx, cy+128);
+      if (lag) p.arc(cx, cy, 39, -t*tau, lag-t*tau, faint, 4);
+      for (const j of seq(5)) {
+        const x = X(j/4);
+        p.line(x, 53, x, 320, dim, 1.5);
+        p.text(x, 347, j*5, 21, faint);
+      }
+      p.box(332, 51, 436, 271, "#13324255", null);
+      p.line(X(t), 53, X(t), 320, white, 2);
+      for (const [delay, r, y, color, name] of [[0, 109, 105, sun, "Gerilim"], [lag, 81, 263, sea, "Akım"]]) {
+        const a = tau*t - delay, value = Math.sin(a), x = cx+r*Math.cos(a), h = cy-r*value;
+        const sign = Math.abs(value) < 0.005 ? "0" : fmt(value, 2);
+        // Eş fazlı oklardan uzun olanın kenarları kısa okun altında görünür.
+        p.arrow(cx, cy, x, h, color, r === 109 ? 10 : 5, 16);
+        p.dash(x, h, cx + r + 8, h, color);
+        p.line(334, y, 767, y, faint, 2);
+        p.text(340, y-76, name, 22, color, "left");
+        p.text(760, y-76, sign, 23, color, "right");
+        const point = u => [X(u), y-52*Math.sin(tau*u-delay)];
+        const pts = seq(81).map(i => point(t*i/80));
+        p.path([[X(0),y], ...pts, [X(t),y]], null, 0, color+"21");
+        p.path(pts, color, 4);
+        const peak = .25 + delay/tau;
+        if (t >= peak) p.dot(...point(peak), 7, deep, color, 3);
+        p.dot(...point(t), 6, color, deep, 2);
+      }
+      p.dot(cx, cy, 6, white);
+      p.text(cx, 360, "Faz farkı  " + (lag ? "90°" : "0°"), 25, white);
+      p.text(550, 379, "Süre  " + fmt(20*t) + " ms", 23, white);
     },
     {
       label: "Devre elemanı",
       options: ["İdeal bobin", "Direnç"],
       results: [
-        "Gerilim tepedeyken akım sıfırdan geçer. Akımın tepesi geriliminkinden çeyrek periyot sonra gelir.",
-        "Sıfır geçişleri ve tepeler aynı anlara düşer. Bire ölçeklenmiş iki iz üst üste gelir.",
+        "Gerilim 5 ms’de tepeye ulaştığında akım sıfırdan geçti. Akım 10 ms’de tepeye ulaştı. Aradaki 5 ms, 20 ms’lik çevrimin dörtte biri.",
+        "İki halka da 5 ms çizgisinde belirdi. Gerilimle akım aynı anda tepeye ulaşıp aynı anda sıfırdan geçti. Aralarında gecikme yok.",
       ],
     },
   );
@@ -142,53 +158,72 @@
   );
   add(
     "elektromanyetik-induksiyon",
-    "Halka değişimi fark eder",
-    "Bir mıknatısı sabit halkaya yaklaştır, beklet ve uzaklaştır. İndüklenen akımın yönünü karşılaştır.",
+    "Mıknatıs en yakındayken ibre nerede?",
+    "Mıknatısı bobine yaklaştır, iki saniye beklet ve aynı yoldan geri çek. Sağdaki kayıtta üst iz akıyı, alt iz ibrenin sapmasını gösteriyor. Kutupları değiştirince hangi iz tersine döner?",
     [
-      ["Yaklaştır", "Halkadan geçen manyetik akı artarken galvanometre bir yöne sapar."],
-      [
-        "Beklet",
-        "Mıknatıs yakın ve alan güçlü olsa bile göreli hareket durunca akı sabit kalır, ibre sıfıra döner.",
-      ],
-      [
-        "Geri çek",
-        "Akı azaldığında sapma tersine döner. İşaret, dışarıdan bakılan aynı halka yönüne göre verilmiştir.",
-      ],
+      ["İbreyi izle", "Göstergenin bağlantılarını sabit tut. Mıknatıs yaklaşırken ibrenin hangi yana saptığını ve akı eğrisinin hangi yöne eğildiğini birlikte izle."],
+      ["İki saniye bekle", "Üstteki iz yataylaşınca alttaki çizginin yüksekliğini oku. Mıknatıs hâlâ çok yakın. Sıfıra dönen büyüklük hangisi?"],
+      ["İlk yolu geri al", "Geri çekilirken ibrenin ters yöne saptığı anı bul. Önceki sapmayla karşılaştır. Yalnız kutbu değiştirip hareketi tekrarlarsan bu iki iz nasıl değişir?"],
     ],
     (p, t) => {
-      const a = Math.PI * phase(t, 0, 0.35),
-        b = Math.PI * phase(t, 0.65, 1),
-        progress = (1 - Math.cos(a)) / 2 - (1 - Math.cos(b)) / 2;
-      const x = 114 + 177 * progress,
-        emf = (p.choice ? -1 : 1) * (Math.sin(a) - Math.sin(b));
-      p.box(x, 163, 104, 54, p.choice ? red : sky);
-      p.box(x + 52, 163, 52, 54, p.choice ? sky : red);
-      p.text(x + 25, 189, p.choice ? "N" : "S", 24, deep);
-      p.text(x + 78, 189, p.choice ? "S" : "N", 24, deep);
-      for (let i = 0; i < 5; i++) {
-        p.ellipse(439 + i * 5, 191, 17, 62, null, i % 2 ? sun : sea, 3);
+      // Sağa doğru akı pozitif. Dirençli devrede öz indüksiyonu ihmal ediyoruz.
+      // Eksen üzerindeki dipolün halka akısı (R² + d²)^(-3/2) ile orantılı.
+      const sign = p.choice ? -1 : 1, pos = u => (1-Math.cos(Math.PI*phase(Math.min(u,1-u), 0, 1/3)))/2;
+      const distance = u => 240 - 151*pos(u), flux = u => sign * ((60**2+89**2)/(60**2+distance(u)**2))**1.5;
+      const current = u => {
+        const d = distance(u), velocity = Math.sin(3*Math.PI*Math.min(u,1-u)) * (u < 1/3 ? -1 : u > 2/3 ? 1 : 0);
+        return 3 * d * flux(u) * velocity * 76 / (60**2+d*d);
+      };
+      const x = 318-distance(t), angle = current(t);
+      p.text(183, 31, t < 1/3 ? "Yaklaşıyor" : t <= 2/3 ? "Bekliyor" : "Uzaklaşıyor", 24);
+      for (const k of [-1, 1]) for (const j of [0,1,2]) {
+        const span = 41 + j*11;
+        const curve = u => [x + span*Math.cos(u), 134+k*(43+j*13)*Math.sin(u)];
+        p.trace(curve, 0, Math.PI, "#95dcdf62", 2);
+        const a = Math.PI*.38;
+        p.arrow(...curve(a), ...curve(a+.17*sign), sea, 2, 7);
       }
-      p.path(
-        [
-          [450, 251],
-          [450, 289],
-          [619, 289],
-          [619, 232],
-        ],
-        faint,
-        2,
-      );
-      p.arc(620, 204, 59, Math.PI, tau, faint, 3);
-      p.line(620, 204, 620 + 44 * Math.sin(emf * 0.9), 204 - 44 * Math.cos(emf * 0.9), sun, 4);
-      p.text(622, 239, "0", 17, faint);
-      p.text(395, 343, t < 0.35 ? "Yaklaşıyor" : t < 0.65 ? "Duruyor" : "Uzaklaşıyor", 24, white);
+      p.box(x-52, 107, 104, 54, sign > 0 ? sky : red);
+      p.box(x, 107, 52, 54, sign > 0 ? red : sky);
+      p.text(x-26, 134, p.choice ? "N" : "S", 25, deep);
+      p.text(x+26, 134, p.choice ? "S" : "N", 25, deep);
+      for (const i of seq(5)) p.ellipse(302+i*8, 134, 17, 60, null, i%2 ? "#be8247" : sun, 4);
+      p.path([[302,194],[302,216],[107,216],[107,326],[142,326]], faint, 2);
+      p.path([[334,194],[334,326],[250,326]], faint, 2);
+      p.box(131, 229, 136, 115, "#10202b", dim, 12);
+      p.arc(199, 312, 51, Math.PI, tau, white, 2);
+      for(const j of seq(11)) {
+        const a = (j-5)*Math.PI/10;
+        p.line(199+42*Math.sin(a),312-42*Math.cos(a),199+50*Math.sin(a),312-50*Math.cos(a),faint,2);
+      }
+      p.text(199, 246, "0", 19);
+      p.line(199, 312, 199+47*Math.sin(angle), 312-47*Math.cos(angle), sea, 5);
+      p.dot(199, 312, 7, white);
+      p.text(199, 368, Math.abs(angle)<1e-7 ? "İbre ortada" : angle>0 ? "Sağa sapıyor" : "Sola sapıyor", 22, sea);
+      p.box(377, 12, 405, 369, "#10202b8c", dim, 14);
+      const X = u => 410+342*u;
+      p.box(X(1/3), 59, 114, 256, "#ffffff0e", null);
+      for (const i of seq(4)) {
+        const x0 = X(i/3);
+        p.dash(x0, 59, x0, 315);
+        p.text(x0, 337, i*2, 20, faint);
+      }
+      p.line(X(t), 59, X(t), 315, white, 1.5);
+      for(const [f, y, name, shade, scale] of [[flux, 106, "Manyetik akı", sun, 49], [current, 261, "İbrenin sapması", sea, 45]]) {
+        p.text(580, y-71, name, 22, shade);
+        p.line(399, y, 763, y, faint, 2);
+        const Y = u => y-scale*f(u);
+        p.trace(u => [X(u), Y(u)], 0, t, shade, 4, 128);
+        p.dot(X(t), Y(t), 6, shade);
+      }
+      p.text(580, 367, "Süre  "+fmt(6*t)+" s", 21);
     },
     {
       label: "Halkaya yaklaştırılan kutup",
       options: ["Kuzey", "Güney"],
       results: [
-        "Kuzey ucu yaklaşırken gösterge bir yana, uzaklaşırken öte yana sapar.",
-        "Mıknatısı ters çevirmek aynı harekette akı değişiminin işaretini tersine çevirir. Bekleme sırasında gösterge yine sıfırdadır.",
+        "Kuzey kutbu yaklaşırken ibre sola, uzaklaşırken sağa saptı. İkinci saniyeden dördüncüye kadar akı en büyük değerinde sabit kaldı ve ibre ortayı gösterdi.",
+        "Güney kutbu yaklaşırken ibre sağa, uzaklaşırken sola saptı. Akı bu kez negatifti. İki saniyelik bekleyişte yine değişmedi ve ibre ortada kaldı.",
       ],
     },
   );
@@ -294,57 +329,57 @@
   );
   add(
     "manyetik-alan",
-    "Bir telin çevresinde pusula gezdir",
-    "Kesitten görülen akım taşıyan düz telin etrafına bir pusula yerleştir. İbre alan çizgisine teğet döner.",
+    "Pusulanın çizdiği çember",
+    "Telin kesitini tepeden görüyorsun. Pusulayı saat yönünde gezdirirken dört konumda ibrenin yönünü kaydet. Kırmızı uçların gösterdiği yönleri birleştirince teldeki akımı bulabilir misin?",
     [
-      ["Akım yönünü seç", "Ortada nokta sayfadan dışarı, çarpı sayfanın içine doğru akımı belirtir."],
-      ["Pusulayı gezdir", "Düz telin etrafındaki dairesel alan çizgisinde ibre yarıçapa dik durur."],
-      ["Yönü ters çevir", "Akımı ters çevirdiğinde her konumdaki pusula ibresi tersine yönelir."],
+      ["Soldan başla", "Ortadaki nokta sana doğru, çarpı senden uzağa akan akımı gösteriyor. Burada yalnız telin alanını hesaba katıyoruz. Kırmızı uç ile sarı yarıçap arasındaki açıya bak."],
+      ["Sağ tarafa geç", "Soldaki işaretle sağdaki ibreyi karşılaştır. İki kırmızı uç birbirine göre nasıl duruyor? Telin üstünde bıraktığın kaydı da aynı kuralla okuyabilir misin?"],
+      ["Çemberi oku", "Sağdaki çemberde dört kırmızı ucu sırayla izle. Akım yönünü tersine çevirdiğinde pusulayı aynı yoldan götür. Hangi okların yönü değişti?"],
     ],
     (p, t) => {
-      const cx = 400,
-        cy = 193,
-        a = tau * t,
-        s = p.choice ? 1 : -1;
-      for (const r of [44, 81, 118]) p.dot(cx, cy, r, null, dim, 2);
-      p.dot(cx, cy, 20, water, sky, 3);
+      const s = p.choice ? 1 : -1, a = Math.PI + tau*t, X = 195, Y = 201;
+      const needle = (x, y, alpha, r) => {
+        const u = Math.cos(alpha), v = Math.sin(alpha), point = (dx,dy) => [x+dx*u-dy*v, y+dx*v+dy*u];
+        p.dot(x,y,r,deep,faint,2);
+        for(const k of [1,-1]) p.path([point(k*.90*r,0),point(0,-.22*r),point(0,.22*r)],null,0,k===1 ? red : white);
+        p.dot(x,y,r*.10,sun);
+      };
+      p.text(X, 28, p.choice ? "Akım içeri" : "Akım dışarı", 24);
+      for (const r of [48,78,110,142]) p.dot(X,Y,r,null,dim,2);
+      const x = X+110*Math.cos(a), y = Y+110*Math.sin(a);
+      p.arc(X,Y,110,Math.PI,a,sky,4);
+      p.line(X,Y,x,y,sun,3);
+      const step = (r,h) => [X+r*Math.cos(a)-h*Math.sin(a),Y+r*Math.sin(a)+h*Math.cos(a)];
+      p.path([step(58,0),step(58,18*s),step(76,18*s)],sun,2);
+      p.dot(X,Y,22,water,sky,3);
       if (p.choice) {
-        p.line(cx - 7, cy - 7, cx + 7, cy + 7, white, 2);
-        p.line(cx - 7, cy + 7, cx + 7, cy - 7, white, 2);
-      } else p.dot(cx, cy, 5, white);
-      const x = cx + 118 * Math.cos(a),
-        y = cy + 118 * Math.sin(a),
-        dx = -s * Math.sin(a),
-        dy = s * Math.cos(a);
-      p.dot(x, y, 29, deep, faint);
-      p.path(
-        [
-          [x + 24 * dx, y + 24 * dy],
-          [x - 6 * dy, y + 6 * dx],
-          [x + 6 * dy, y - 6 * dx],
-        ],
-        null,
-        0,
-        red,
-      );
-      p.path(
-        [
-          [x - 24 * dx, y - 24 * dy],
-          [x - 6 * dy, y + 6 * dx],
-          [x + 6 * dy, y - 6 * dx],
-        ],
-        null,
-        0,
-        white,
-      );
-      p.text(400, 351, "Sağ el kuralı", 22, sky);
+        p.line(X-9,Y-9,X+9,Y+9,white,4);
+        p.line(X-9,Y+9,X+9,Y-9,white,4);
+      } else p.dot(X,Y,7,white);
+      needle(x,y,a+s*tau/4,33);
+      p.text(X, 373, "Konum  "+fmt(t*360,0)+"°", 23, sky);
+      p.line(385, 34, 385, 366, dim, 1.5);
+      p.text(594, 28, "Dört yönde alan", 24);
+      p.dot(594,Y,100,null,dim,2);
+      for (const i of seq(4)) {
+        const b = Math.PI + i*tau/4, cx = 594+100*Math.cos(b), cy = Y+100*Math.sin(b);
+        if (t < i/4) p.dot(cx,cy,31,deep,dim,2);
+        else needle(cx,cy,b+s*tau/4,31);
+        if (t >= (i+1)/4) {
+          const mid = b+tau/8;
+          p.arc(594,Y,100,b+.35,b+tau/4-.35,faint,3);
+          p.arrow(594+100*Math.cos(mid),Y+100*Math.sin(mid),594+100*Math.cos(mid+s*.14),Y+100*Math.sin(mid+s*.14),red,4,12);
+        }
+      }
+      p.text(594, Y, Math.min(4,1+Math.floor(t*4))+" / 4", 25, white);
+      p.text(594, 373, t < 1 ? "Kırmızı uç · alan yönü" : p.choice ? "Saat yönü" : "Saat yönünün tersi", 22, red);
     },
     {
       label: "Akım",
       options: ["Sayfadan dışarı", "Sayfanın içine"],
       results: [
-        "Telin sağındayken pusulanın kırmızı ucu yukarı bakar. Çember boyunca alan saat yönünün tersine dolanır.",
-        "Telin sağında kırmızı uç aşağı bakar. Alanın yönü çember boyunca saat yönündedir.",
+        "Sağda yukarı, solda aşağı bakan kırmızı uçların izlediği alan saat yönünün tersine dolanıyor. Pusulayı ise saat yönünde taşıdın.",
+        "Sağda aşağı, solda yukarı bakan kırmızı uçlar saat yönünü gösteriyor. Dört konumda da iğne, merkeze uzanan çizgiye dik kaldı.",
       ],
     },
   );

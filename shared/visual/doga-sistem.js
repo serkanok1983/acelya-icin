@@ -647,53 +647,67 @@
   );
   add(
     "sinyal-isleme-ve-modulasyon",
-    "Örnekler hangi dalgaya ait?",
-    "İki farklı sinüsü aynı zamanlarda örnekle ve noktaların nasıl çakışabileceğini gör.",
+    "İki dalga aynı kaydı bırakabilir mi?",
+    "İki kalem iki saniye boyunca aynı kâğıda yazıyor. Mavi kalem saniyede bir, mercan kalem üç kez salınıyor. Alttaki kayıt şeridinde yalnızca ölçüm anları var.",
     [
-      [
-        "Yavaş dalgayı izle",
-        "Mavi eğri üç saniyede üç tam çevrim yapar. Sabit örnekleme hızı saniyede dört ölçümdür.",
-      ],
-      [
-        "İkinci dalgayı ekle",
-        "Mercan eğri saniyede üç çevrim yapar ve uygun fazda başlar. Sabit örnekleme anlarında iki eğrinin değeri aynı olur.",
-      ],
-      [
-        "Ara anları karşılaştır",
-        "Sarı noktalar iki sinyali ayırt edemez. Örnekleme öncesi bant sınırlaması ve yeterli örnekleme hızı bu belirsizliği gidermeye yardımcı olur.",
-      ],
+      ["Kalemleri izle", "İlk kalem yukarı, ikincisi aşağı gidiyor. Soldan başlayan dik çizgi kâğıdı tararken ilk çeyrek saniyenin sonunda kalemlerin nerede buluştuğuna bak."],
+      ["Ölçümü işaretle", "Her ölçümde sarı nokta mavi eğrinin, içi boş halka mercan eğrinin yüksekliğini alıyor. İki işaret aynı yerdeyse altta tek bir halkalı nokta beliriyor."],
+      ["Kaydı tek başına oku", "İkinci saniyenin sonuna da bir ölçüm koyduk. Şeride bakarak hangi kalemin hangi izi bıraktığına karar verebilir misin?"],
     ],
-    (p, t) => {
-      const samples = p.choice ? 24 : 12;
-      const X = (u) => 84 + 632 * u,
-        Y = (v) => 184 - 63 * v;
-      p.line(74, 184, 732, 184, dim);
-      p.trace((u) => [X(u), Y(wave(3 * u))], 0, 1, sky, 3, 130);
-      p.trace((u) => [X(u), Y(-wave(9 * u))], 0, t, red, 2.5, 180);
-      for (const i of seq(samples + 1)) {
-        const u = i / samples;
-        if (u <= t) {
-          p.dot(X(u), Y(wave(3 * u)), 5, sun);
-          if (p.choice) p.ellipse(X(u), Y(-wave(9 * u)), 7, 7, null, red, 2);
+    (p,t) => {
+      const count=p.choice ? 16 : 8, stop=2*t;
+      const X=s=>68+336*s, Y=v=>157-75*v;
+      const slow=s=>wave(s), fast=s=>-wave(3*s);
+      for(const [x,col,name] of [[66,sky,"1 Hz"],[222,red,"3 Hz"]]) {
+        p.line(x,35,x+30,35,col,4);
+        if(col===sky)p.dot(x+15,35,6,sun);
+        else p.ellipse(x+15,35,8,8,deep,red,3);
+        p.text(x+45,35,name,21,col,"left");
+      }
+      p.text(745,35,fmt(stop,3)+" s",23,white,"right");
+      for (const i of [-1,0,1]) {
+        p.text(34,Y(i),i,20,faint);
+        p.line(68,Y(i),740,Y(i),i ? dim : faint);
+      }
+      for(const i of seq(count+1)) {
+        const x=X(2*i/count);
+        p.dash(x,66,x,247,dim);
+        p.line(x,294,x,302,dim,2);
+      }
+      for(const i of seq(5)) p.text(X(i/2),268,fmt(i/2)+" s",19,faint);
+      p.trace(s=>[X(s),Y(slow(s))],0,2,sky+"61",3,256);
+      p.trace(s=>[X(s),Y(fast(s))],0,2,red+"58",3,256);
+      p.trace(s=>[X(s),Y(slow(s))],0,stop,sky,4,192);
+      p.trace(s=>[X(s),Y(fast(s))],0,stop,red,3,256);
+      p.line(X(stop),62,X(stop),245,white,2);
+      p.glow(X(stop),Y(slow(stop)),9,sky);
+      p.glow(X(stop),Y(fast(stop)),9,red);
+      p.box(42,290,724,56,deep,dim,9);
+      let both=0,total=0;
+      for(const i of seq(count+1)) {
+        const s=2*i/count,x=X(s),a=slow(s),b=fast(s),same=Math.abs(a-b)<1e-8;
+        if(s>stop+1e-9){p.dot(x,318,3,dim); continue;}
+        total++; if(same)both++;
+        if(!same)p.dash(x,Y(a),x,Y(b),white);
+        for(const [yy,r] of [[157,75],[318,17]]) {
+          p.dot(x,yy-a*r,5.5,sun,deep,1);
+          p.ellipse(x,yy-b*r,9,9,null,red,3);
         }
       }
-      p.text(400, 335, "1 Hz ve 3 Hz · örnekleme " + (p.choice ? 8 : 4) + " Hz", 22);
+      p.text(402,373,"Çakışan ölçümler   "+both+" / "+total,22,sun);
     },
     {
-      label: "Örnekleme hızı",
-      options: ["4 Hz", "8 Hz"],
-      results: [
-        "Saniyede dört örnekte 1 Hz sinüs ile ters fazlı 3 Hz sinüs aynı değerleri verir. Noktalar çakışır.",
-        "Saniyede sekiz örnek alındığında ara anlarda iki sinyalin değerleri ayrılır. Mercan halkalar ile sarı noktalar artık bütün ölçümlerde çakışmaz.",
+      label:"Örnekleme hızı",
+      options:["4 Hz","8 Hz"],
+      results:[
+        "İki uç dâhil 9 ölçümün 9’u çakıştı. Kalemler arada ayrı yollar izlese de her çeyrek saniyede aynı yüksekliğe döndü. Bu kayıt tek başına frekansı belirlemiyor.",
+        "17 ölçümün 9’u çakıştı. Eklenen 8 ölçümde halka ile nokta sıfırın karşı taraflarında kaldı. 1 Hz ile 3 Hz’i artık ayırt edebilirsin.",
       ],
-      captions: [
-        null,
-        [
-          "Üç saniyelik pencerede 1 ve 3 Hz sinyaller sabit kalsın. Örnek sayısı iki katına çıkar.",
-          "Sarı noktalar yavaş, mercan halkalar hızlı dalganın örneklerini gösterir.",
-          "Saniyede sekiz örnek alındığında ara anlarda iki sinyalin değerleri ayrılır. Mercan halkalar ile sarı noktalar artık bütün ölçümlerde çakışmaz.",
-        ],
-      ],
+      captions:[null,[
+        "Kalemler aynı hızlarda. Şimdi iki eski ölçümün tam ortasına bir ölçüm daha koy. Saniyenin sekizde birinde sıfırın üstünde hangi kalem var?",
+        "İki yükseklik farklıysa kesikli beyaz çizgi aralarını gösteriyor. Kayıt şeridinde sarı nokta ile boş halkanın ayrıldığı sütunları say.",
+        "Bir tam saniyelik deseni ikinci saniyede de bul. Çeyrek saniyelerdeki ortak ölçümler duruyor. Aralarına eklenen ölçümler hangi bilgiyi geri getirdi?",
+      ]],
     },
   );
   add(
@@ -750,129 +764,153 @@
   );
   add(
     "yazilim-muhendisligi",
-    "Bir değişiklik kaç parçaya ulaşır?",
-    "Müze bilet uygulamasında değişen parçayı seç ve onu kullanan modüllerin izini sür.",
+    "Bir biletin iki yolu",
+    "Müze bileti kasada satılıyor, kapıda okutuluyor. Sarı çerçeve değişikliğin yapıldığı yeri gösteriyor. Bir okun ucundaki parça, okun çıktığı parçayı kullanıyor.",
     [
-      [
-        "Kaynağı işaretle",
-        "Altın düğüm ortak bilet biçimidir. Çizgiler bu biçimi doğrudan veya dolaylı kullanan modüllere uzanır.",
-      ],
-      [
-        "Bir halkayı aç",
-        "Önce kayıt ve okuma modüllerini denetle. Hangi modüllerin etkilenebileceği yalnız dosya sayısıyla anlaşılmaz.",
-      ],
-      [
-        "Dolaylı yolları izle",
-        "Raporlar ve giriş ekranı birer ara modüle bağlıdır. Değişikliğin gerçekten davranışı bozup bozmadığı, sözleşme ve senaryo testleriyle anlaşılır.",
-      ],
+      ["Bilet numarasını değiştir", "Numaranın başına M harfi geldi. Satış kaydını yazan kod da kapıdaki okuma yazılımı da bu numarayı alıyor. İki koldan birini seçip ilk durağını bul."],
+      ["Doğrudan kullananı bul", "M053 kodunun sonundaki üç rakamı saklayan bir kayıt ile dört karakteri birden arayan bir okuyucu düşün. Hangi ikisini birlikte denersin?"],
+      ["Son kullanıcıya ulaş", "Dosyadan ekrana kadar bütün yolları say. Kasada kesilen biletin okunduğunu ve gün sonu toplamına bir kez girdiğini ayrı ayrı nasıl sınarsın?"],
     ],
-    (p, t) => {
-      const nodes = [
-          [129, 178, "Bilet"],
-          [341, 111, "Kayıt"],
-          [341, 249, "Okuma"],
-          [619, 82, "Gün sonu"],
-          [619, 186, "Kasa"],
-          [619, 279, "Giriş"],
-        ],
-        edges = [
-          [0, 1],
-          [0, 2],
-          [1, 3],
-          [1, 4],
-          [2, 5],
-        ];
-      edges.forEach(([i, j]) => {
-        const [x, y] = nodes[i],
-          [X, Y] = nodes[j],
-          k = i ? phase(t, 0.48, 1) : phase(t, 0, 0.49);
-        p.line(x, y, X, Y, dim, 2);
-        if (!p.choice || i === 1) {
-          const u = p.choice ? smooth(t) : k;
-          p.line(x, y, mix(x, X, u), mix(y, Y, u), sea, 4);
+    (p,t) => {
+      // WebKit’te önceki karenin izi kalmasın diye zemini de her karede boya.
+      p.c.fillStyle = "#10202b";
+      p.c.fillRect(0, 0, 800, 400);
+      const from=p.choice?1:0;
+      const nodes=[[109,190,"Bilet"],[371,108,"Kayıt"],[371,282,"Okuma"],[669,85,"Gün sonu"],[669,198,"Kasa"],[669,311,"Giriş"]];
+      const links=[[0,1],[0,2],[1,3],[1,4],[2,5]];
+      const depth=[0,1,1,2,2,2].map((d,j)=>from ? (j===1 ? 0 : [3,4].includes(j) ? 1 : -1) : d);
+      const now=t*(from?1:2), lit=i=>depth[i]>=0&&depth[i]<=now;
+      p.text(398,27,from?"Kayıt değişti   ·   Satış saati eklendi":"Biçim değişti   ·   053 → M053",22,sun);
+      for(const [i,j] of links){
+        const [x,y]=nodes[i], [xx,yy]=nodes[j], d=depth[i];
+        const start=x+74, end=xx-90;
+        const point=u=>[mix(start,end,u),mix(y,yy,smooth(u))];
+        p.trace(point,0,1,dim,4,36);
+        p.arrow(end,yy,end+15,yy,dim,3);
+        if(!lit(i)) continue;
+        const u=phase(now,d,d+1), col=d===1?sky:sea;
+        p.trace(point,0,u,col,4,36);
+        if(u>=1) p.arrow(end,yy,end+15,yy,col,3);
+        else {
+          const [a,b]=point(u);
+          p.box(a-12,b-9,24,18,col,white,3);
+          for(const v of [-6,-2,4,7])p.line(a+v,b-5,a+v,b+5,deep,2);
         }
-      });
-      nodes.forEach(([x, y, n], i) => {
-        p.box(x - 50, y - 17, 100, 34, deep, i === (p.choice ? 1 : 0) ? sun : sky, 12);
-        p.text(x, y, n, 16);
-      });
-      p.text(400, 351, "Olası etki alanı • bağımlılık yönü boyunca", 19);
+      }
+      for(const [i,[x,y,n]] of nodes.entries()){
+        const col=i===from?sun:!lit(i)?dim:depth[i]===2?sky:sea;
+        p.box(x-73,y-39,146,78,deep,col,12);
+        if(i===0){
+          for(const u of seq(18))p.line(x-51+6*u,y-21,x-51+6*u,y-5,u%4===1?dim:col,1+u%4);
+        }else if(i===1){
+          p.ellipse(x,y-8,21,6,water,col);
+          for(const v of [-23,-16])p.box(x-21,y+v,42,9,water,col,4);
+          p.ellipse(x,y-23,21,5,deep,col);
+        }else if(i===2){
+          for(const s of [-1,1])p.path([[x+s*12,y-26],[x+s*22,y-26],[x+s*22,y-4],[x+s*12,y-4]],col,3);
+          p.line(x-17,y-15,x+17,y-15,col,3);
+        }else if(i===3){
+          for(const [j,h] of [9,16,23,14].entries())p.box(x-22+j*12,y-3-h,8,h,col);
+        }else if(i===4){
+          p.box(x-23,y-12,46,10,col);
+          p.box(x-15,y-27,30,14,deep,col);
+          p.line(x-5,y-7,x+5,y-7,deep,3);
+        }else{
+          p.path([[x-18,y-1],[x-18,y-26],[x+18,y-26],[x+18,y-1]],col,3);
+          p.arrow(x-9,y-13,x+10,y-13,col,3,7);
+        }
+        p.text(x,y+16,n,21,lit(i)?white:faint);
+      }
+      const count=d=>nodes.filter((_,j)=>lit(j)&&depth[j]===d).length;
+      p.text(44,368,"Doğrudan  "+count(1),21,sea,"left");
+      p.text(269,368,"Dolaylı  "+count(2),21,sky,"left");
+      p.text(752,368,"İncelenecek  "+(count(1)+count(2)),22,white,"right");
     },
     {
-      label: "Değiştirilen modül",
-      options: ["Ortak bilet biçimi", "Kayıt modülü"],
-      results: [
-        "Ortak biçimin iki doğrudan kullanıcısı vardır. Zinciri izleyince beş modül olası etki alanına girer.",
-        "Yalnız kayıt modülü değiştiğinde bu şemada gün sonu ve kasa ona bağlıdır. Okuma ve giriş kolları bu değişiklikten doğrudan veya dolaylı etkilenmez.",
+      label:"Değiştirilen modül",
+      options:["Ortak bilet biçimi","Kayıt modülü"],
+      results:[
+        "Ortak biçimi kullanan Kayıt ve Okuma ile bunlara bağlı üç ekranı buldun. Beş parçayı incelemek gerekir. Hangisinde hata olduğunu öğrenmek için beklenen sonuçla gerçek sonucu karşılaştır.",
+        "Kayıt modülünün iki kullanıcısı var. Satış saatini kasa fişinde ve gün sonu hesabında dene. Bu şemada kayıttan giriş ekranına giden bir yol yok.",
       ],
-      captions: [
-        null,
-        [
-          "Altın çerçeve bu kez kayıt modülünü gösterir. Gri çizgiler bütün bağımlılıkları korur.",
-          "Kayıttan çıkan turkuaz çizgiler gün sonu ve kasa modüllerine ulaşır.",
-          "Yalnız kayıt modülü değiştiğinde bu şemada gün sonu ve kasa ona bağlıdır. Okuma ve giriş kolları bu değişiklikten doğrudan veya dolaylı etkilenmez.",
-        ],
-      ],
+      captions:[null,[
+        "Bu kez satış kaydına işlem saati ekledik. Bilet numarası aynı. Sarı çerçeveden çıkıp ok yönünde ilerleyen iki paketi izle.",
+        "İşlem gece yarısına denk gelirse satış hangi güne yazılır? Fişteki saatle gün sonu raporunu karşılaştırmayı düşün. Gri kalan kolu izle.",
+        "Kayıt doğrudan iki ekrana bilgi veriyor. Bu iki ekrandan başka bir parçaya giden ok var mı? Olası etkiyi sayarken değişikliğin başladığı parçayı dışarıda tut.",
+      ]],
     },
   );
   add(
     "yoneylem-arastirmasi",
-    "Bir kâr doğrusunu son köşeye yasla",
-    "İki ürünün üretim miktarını koşulları sağlayan bölgede seç. Eş kâr doğrusunu artırarak en son temas ettiği noktayı bul.",
+    "Beş saati iki işe paylaştır",
+    "Bir saatte bir birim boya hazırlanıyor. Mavi için en çok dört, yeşil için en çok üç saat var. İki işin toplamı beş saati aşamıyor. Kâr hedefi yükseldikçe hangi planlar geride kalır?",
     [
-      [
-        "Uygun seçimleri boya",
-        "Bu örnekte x ve y sıfırdan küçük olamaz, x ≤ 4, y ≤ 3 ve x + y ≤ 5 olur. Çokgen bütün uygun planları kapsar.",
-      ],
-      [
-        "Aynı değerde kal",
-        "Sarı doğrunun bütün noktalarında 2x + 3y aynıdır. Doğru paralel ilerlerken amaç değeri artar.",
-      ],
-      [
-        "Son teması doğrula",
-        "En son temas x = 2, y = 3 köşesindedir. Burada değer 13 olur. Komşu köşelerdeki değerler daha küçüktür.",
-      ],
+      ["Sınırları çiz", "Yatay eksende mavi boya, düşey eksende yeşil boya var. Her noktası bir üretim planı olan çokgeni incele. Eğik kenarda beş saatin tamamı kullanılıyor."],
+      ["Kârı artır", "Sarı çizgideki her planın kârı eşit. Maviden saatte iki, yeşilden üç birim kazanılıyor. Bir saati maviden yeşile ayırınca kâr nasıl değişir?"],
+      ["Son planı sına", "Sarı çizgi ilerledikçe üzerinde kalan uygun planlar arasındaki beyaz parça kısalıyor. Son köşede hangi iki sınır aynı anda doldu?"],
     ],
-    (p, t) => {
-      const cx = p.choice ? 3 : 2,
-        cy = p.choice ? 2 : 3,
-        bestX = p.choice ? 4 : 2,
-        bestY = p.choice ? 1 : 3;
-      const X = (x) => 219 + 70 * x,
-        Y = (y) => 288 - 58 * y,
-        v = (p.choice ? 14 : 13) * t,
-        pts = [
-          [0, 0],
-          [4, 0],
-          [4, 1],
-          [2, 3],
-          [0, 3],
-        ].map(([x, y]) => [X(x), Y(y)]);
-      p.path(pts, sea, 3, water);
-      p.line(X(0), Y(0), X(5.4), Y(0), faint);
-      p.line(X(0), Y(0), X(0), Y(3.9), faint);
-      const a = Math.max(0, (v - cy * 3.7) / cx),
-        b = Math.min(5.25, v / cx);
-      p.line(X(a), Y((v - cx * a) / cy), X(b), Y((v - cx * b) / cy), sun, 4);
-      p.dot(X(bestX), Y(bestY), 7, red);
-      p.text(X(bestX) + 6, Y(bestY) - 23, p.choice ? "(4, 1)" : "(2, 3)", 18);
-      p.text(400, 348, (p.choice ? "3x + 2y = " : "2x + 3y = ") + fmt(v, 2), 22);
+    (p,t) => {
+      const a=p.choice?3:2, b=5-a;
+      const X=x=>74+66*x, Y=y=>310-66*y;
+      const corners=[[0,0],[4,0],[4,1],[2,3],[0,3]];
+      const value=([x,y])=>a*x+b*y, z=corners.map(value);
+      const target=t*Math.max(...z);
+      const project=([x,y])=>[X(x),Y(y)];
+      for(let i=0;i<6;++i) p.line(X(i),Y(0),X(i),Y(4),dim,1);
+      for(let i=0;i<5;++i) p.line(X(0),Y(i),X(5),Y(i),dim,1);
+      p.path(corners.map(project),faint,2,water);
+      p.line(X(4),Y(0),X(4),Y(1),sky,4);
+      p.line(X(0),Y(3),X(2),Y(3),sea,4);
+      p.line(X(2),Y(3),X(4),Y(1),white,3);
+      for(let i=0;i<=4;i++) p.text(X(i),338,i,20,sky);
+      for(let j=1;j<=3;j++) p.text(44,Y(j),j,20,sea);
+      p.text(74,27,"Yeşil (y)",20,sea,"left");
+      p.text(409,338,"Mavi (x)",20,sky);
+      p.text(597,39,a+"x + "+b+"y  =  "+fmt(target,2),25,sun);
+      p.text(592,88,"Plan  (x, y)",20,faint);
+      p.text(740,88,"Kâr",20,faint);
+      const bounds=[];
+      corners.forEach(([x,y],i)=>{
+        const at=Math.abs(z[i]-target)<1e-8, left=z[i]<target;
+        const col=at?sun:left?faint:white;
+        p.dot(X(x),Y(y),at?9:6,col,deep);
+        if(i){
+          const yy=80+52*i;
+          p.text(550,yy,"("+x+", "+y+")",21,col);
+          p.box(612,yy-6,100,12,dim);
+          if(left||at){
+            p.box(612,yy-6,x*a*7,12,sky);
+            p.box(612+x*a*7,yy-6,y*b*7,12,sea);
+          }
+          p.text(740,yy,at||left?z[i]:"?",22,col);
+        }
+        const j=(i+1)%corners.length;
+        if((z[i]-target)*(z[j]-target)<=0) {
+          const f=(target-z[i])/(z[j]-z[i]);
+          bounds.push([X(mix(x,corners[j][0],f)),Y(mix(y,corners[j][1],f))]);
+        }
+      });
+      const x0=Math.max(0,(target-4*b)/a),x1=Math.min(5,target/a);
+      p.line(X(x0),Y((target-a*x0)/b),X(x1),Y((target-a*x1)/b),sun,4);
+      if(bounds.length) {
+        p.line(...bounds[0],...bounds[bounds.length-1],white,3);
+        for(const point of bounds)p.dot(...point,6,sun,deep);
+      }
+      p.text(636,337,t===1?"En yüksek kâr  "+target:"Hedef yükseliyor",21,sun);
+      p.text(400,378,"Bir saatin getirisi     Mavi  "+a+"     ·     Yeşil  "+b,21,white);
     },
     {
-      label: "Amaç fonksiyonundaki ağırlıklar",
-      options: ["2x + 3y", "3x + 2y"],
-      results: [
-        "Uygun bölgeye son temas (2, 3) köşesindedir. 2x + 3y burada en büyük değer olan 13’e ulaşır.",
-        "x’in ağırlığını artırınca son temas (4, 1) köşesine geçer. Aynı uygun bölgede 3x + 2y en çok 14 olur.",
+      label:"Amaç fonksiyonundaki ağırlıklar",
+      options:["2x + 3y","3x + 2y"],
+      results:[
+        "En iyi planda maviye 2, yeşile 3 saat ayrıldı. Kâr 4 + 9 = 13. Beş saati de kullandın. Bir saat daha yeşil üretmek için gereken yeşil boya kapasitesi yok.",
+        "Mavinin getirisi daha yüksek olunca 4 saat mavi, 1 saat yeşil en çok kazandırdı. Kâr 12 + 2 = 14. Bir saati maviden yeşile aktarırsan 1 birim kaybedersin.",
       ],
-      captions: [
-        null,
-        [
-          "Çokgen aynı kalır. x’in katsayısını 3, y’ninkini 2 yap.",
-          "Sarı doğru üzerindeki noktaların 3x + 2y değeri aynıdır. Artan değerle son temas köşesini izle.",
-          "x’in ağırlığını artırınca son temas (4, 1) köşesine geçer. Aynı uygun bölgede 3x + 2y en çok 14 olur.",
-        ],
-      ],
+      captions:[null,[
+        "Kaynaklar ve köşeler aynı. Bu kez mavi bir saatte üç, yeşil iki birim kazandırıyor. Sarı doğrunun eğimi hangi katsayılara bağlı?",
+        "Beş saati kullanan iki uç plan arasında bir saati yeşilden maviye aktar. Sarı doğru hangi plana doğru ilerliyor?",
+        "Sağdaki satırlarda mavinin ve yeşilin kâra katkılarını topla. Sarı doğrunun son kez değdiği köşede hangi boya kendi sınırına ulaştı?",
+      ]],
     },
   );
   publish();

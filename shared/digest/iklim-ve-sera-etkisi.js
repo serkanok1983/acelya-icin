@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
   slug: "iklim-ve-sera-etkisi",
-  predict: "Yüzeyden çıkan kızılötesi ışın seçilen katmana ulaşınca hangi yönlerde iz görürsün?",
+  predict: "Katman yüzeyden gelen kızılötesi ışınımı soğurursa uzaya giden ve yüzeye dönen oklarda hangi değerleri görmeyi beklersin? Geçirgen olursa ne değişir?",
   transfer: {
     prompt: "Güneş ışığını aynı oranda soğuran iki model gezegen düşün. Birinin yüzeyinde daha derin bir su katmanı var. Güneş’ten gelen enerji birden artarsa hangisi önce ısınır?",
     answer: "Diğer koşullar eşitse sığ su katmanının sıcaklığı daha hızlı yükselir. Derin katmanda aynı enerji daha fazla suya dağılır. Isı sığası, yeni denge sıcaklığına ulaşma süresini etkiler."
@@ -11,16 +11,28 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Bir gezegenin sıcaklığı tek bir hesapla başlar: soğurduğu güneş ışığı kadar kızılötesi yaymalıdır. Dört oyuncak modelle 255 K'den katmanlara, logaritmik zorlamaya ve geri beslemelere yürü.",
+    "İki gezegen aynı miktarda güneş ışığı soğuruyor. Yüzeylerinden biri neden daha sıcak? Uzaya giden ve yüzeye dönen ışınımı ayrı ayrı ölç.",
   hook:
-    "Venüs, Güneş'ten aldığı ışığın dörtte üçünden fazlasını geri yansıtır; bu yüzden kara cisim sıcaklığı Dünya'nınkinden bile düşüktür: 226,6 K. Oysa yüzeyi 737 K'dir, kurşunu eritecek kadar sıcak. Aynı hesap Dünya için 255 K verirken biz neden 288 K'de yaşıyoruz?",
+    "Uzaktaki bir uydunun iki gezegenden de aynı miktarda kızılötesi ışınım ölçtüğünü düşün. Gezegenlerden birine inince yüzeyin daha sıcak olduğunu görüyorsun. Uyduyla yerdeki termometre nasıl olup da birbirinden farklı bir öykü anlatıyor?",
   bigIdea:
-    "Uzaya giden kızılötesi, uzun vadede soğurulan güneş akısına eşit olmak zorundadır; <strong>sera etkisi</strong> bu toplamı değil, ışımanın uzaya hangi yükseklikten ve hangi sıcaklıktan çıktığını değiştirir, yüzey de bu yüzden ısınır.",
+    "Işınım dengesindeki gezegenin uzaya yaydığı güç, Güneş’ten soğurduğu güce eşittir. Yüzey ise hem Güneş’ten hem de atmosferden enerji alabilir. Bu yüzden <strong>yüzeyin yaydığı güç</strong> ile atmosferin üst sınırından uzaya çıkan güç farklı olabilir.",
+  moments: {
+    "Soğurup yeniden yayıyor": {
+      "at": 750,
+      "question": "Pembe oklardan birini uzaya, diğerini yüzeye kadar izle. Yüzeyden çıkan 480 W/m² hangi iki katkıyla dengeleniyor?",
+      "description": "Pembe okların her biri 240 W/m². Aşağı yönlü olanla sarı oku topladığında yüzeye gelen 480 W/m²’yi bulursun."
+    },
+    "Geçiriyor": {
+      "at": 750,
+      "question": "Mercan renkli ok katmanı geçince aşağıya yönelen bir dal var mı? Yüzeyin yaydığı akı hangi girişle dengede?",
+      "description": "Ok kesilmeden ilerliyor, aşağıya dönen bir dal yok. Güneş’ten gelen 240 W/m² yüzeyin yaydığı 240 W/m²’ye eşit."
+    }
+  },
   story: [
     "Fikrin kökü 1824'e, Joseph Fourier'ye uzanır: Fourier fizik yasalarından yola çıkarak atmosferin Dünya'yı boşlukta olacağından daha sıcak tuttuğunu savundu. 1856'da Eunice Newton Foote güneşe bıraktığı cam tüplerde nemli havanın kuru havadan daha çok ısındığını, en güçlü etkiyi de karbondioksitte (o zamanki adıyla “karbonik asit gazı”) bulduğunu yazdı; çalışmasını Ağustos 1856'da Amerikan Bilimi İlerletme Derneği'nin toplantısında Joseph Henry sundu. Düzeneği kızılötesini güneş ışığından ayırmıyordu; ölçtüğü, tüplerin güneşte ne kadar ısındığıydı. 1859'da John Tyndall Londra'da gazların kızılötesi soğurmasını doğrudan ölçen bir düzenek kurdu: su buharı, karbondioksit ve metan gibi hidrokarbonlar ışımayı güçlü biçimde tutuyordu. Ölçümlerini 1861'de Kraliyet Cemiyeti'nde Bakerian Dersi olarak sundu ve atmosferin ısısını tutmada en büyük payın su buharında olduğunu savundu.",
     "1896'da Svante Arrhenius elle yaptığı uzun hesaplarla atmosferdeki CO₂'nin ikiye katlanmasının yüzeyi 5–6 °C ısıtacağını buldu; bugünkü değerlendirmelerden yüksek bir sayı, ama doğru soru. 1938'de Guy Stewart Callendar son yarım yüzyılda hem sıcaklığın hem CO₂'nin arttığına dair kanıt sundu; bilim dünyasının çoğu bu çalışmayı ya tartıştı ya görmezden geldi. Ölçüm meselesini Charles David Keeling çözdü: Mart 1958'den başlayarak Hawaii'deki Mauna Loa Gözlemevi'nde CO₂'yi sürekli ölçtü. Bugün <strong>Keeling eğrisi</strong> diye bilinen dizide Mart 1958'in aylık ortalaması 315,71 ppm'dir; dizide yıldan yıla yükselişin üstüne, kuzey yarıkürede bitki örtüsünün büyüme mevsimini izleyen yıllık bir salınım biner.",
     "Modeller 1960'larda olgunlaştı. 1967'de Syukuro Manabe ve Richard Wetherald, ışınımın yanında konveksiyonu da hesaba katan ve su buharının olumlu geri beslemesini içeren (bağıl nemi sabit tutan) tek sütunlu bir model kurdu: CO₂'nin ikiye katlanması yüzeyi ve troposferi yaklaşık 2 °C ısıtıyor, stratosferi ise soğutuyordu. 1969'da Mikhail Budyko ve William Sellers birbirinden bağımsız olarak enlem boyutlu enerji dengesi modellerinde buz–albedo geri beslemesini işledi; iki model de güneş akısındaki yalnız birkaç yüzdelik bir azalmanın gezegeni bütünüyle buzla kaplı bir duruma sürükleyebileceğini, yani kendi kendini besleyen bir kaçışın mümkün olduğunu düşündürüyordu. 2021 Nobel Fizik Ödülü'nün yarısı Manabe ile Klaus Hasselmann'a birlikte verildi; gerekçe, Dünya iklimini fiziksel olarak modellemek, değişkenliğini nicelemek ve küresel ısınmayı güvenilir biçimde öngörmekti. Öbür yarısı, karmaşık sistemlerdeki düzensizlik ve dalgalanmalar üzerine çalışmaları için Giorgio Parisi'ye gitti.",
-    "Bu sayfadaki modeller o çizginin en yalın basamaklarıdır: sıfır boyutlu bir gezegen, gri katmanlar, iki kutulu bir okyanus ve tek parametreli bir geri besleme. Bugünün <strong>tam iklim modelleri</strong> (GCM) aynı enerji korunumundan başlar ama atmosferi ve okyanusu üç boyutlu ızgaralarda akışkanlar dinamiğiyle çözer, bulutları ve tayfı ayrıntılı işler. Oyuncak modellerin sayıları gerçek iklimin tahmini değildir; mekanizmayı görünür kılarlar.",
+    "Bir iklim modelini denetlemek için önce hesabın hangi sınırda yapıldığını belirle. Uydudan ölçtüğün ışınımın bir bölümü yüzeyden doğrudan gelir. Bir bölümü de atmosferdeki gazların ve bulutların yaydığı ışınımdır. Elindeki tek bir toplamdan bu iki payı ayırmak güç. Oysa farklı dalga boylarını ayrı ayrı ölçebilirsen hangi katmanların ne kadar katkı yaptığını araştırabilirsin. Atölyedeki ilk model bütün gezegeni tek bir sıcaklıkla temsil ediyor. İkincisinde yüzeyin üzerine katmanlar ekleyerek aynı toplamın nasıl farklı yollardan oluştuğunu izleyeceksin. Gerçek bir iklim hesabında hava ve okyanus akıntılarıyla taşınan enerji de hesaba girer.",
   ],
   core: [
     {
@@ -38,11 +50,11 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
       formulaNote: "50 m su için C = 2,093 × 10⁸ J m⁻² K⁻¹ ve τ ≈ 1,761 yıl; derinliği iki katına çıkarmak τ'yu iki katına çıkarır.",
     },
     {
-      heading: "Gri katmanlar ve yayım yüksekliği",
+      heading: "Aynı enerji iki kez mi sayıldı?",
       body:
-        "Güneşe saydam, kızılötesinde ε kadar soğuran tek bir katman düşün. Katmanın dengesi: alttan soğurduğu εσT<sub>s</sub>⁴, iki yöne yaydığı 2εσT<sub>a</sub>⁴'e eşittir. Uzaya çıkan akı ise yüzeyden sızan (1 − ε)σT<sub>s</sub>⁴ ile katmanın εσT<sub>a</sub>⁴'ünün toplamıdır ve soğurulan güneş akısına, σT<sub>e</sub>⁴'e eşit olmalıdır. İkisini birleştirince σT<sub>s</sub>⁴(1 − ε/2) = σT<sub>e</sub>⁴ çıkar. Tam soğuran N katmanda yüzey T<sub>e</sub>(N + 1)<sup>1/4</sup>'e ulaşır. Yorum: uzaya giden ışıma ortalama T<sub>e</sub> sıcaklığındaki bir düzeyden çıkar; soğurucu arttıkça bu <strong>yayım yüksekliği</strong> yükselir ve sıcaklığın yükseklikle düştüğü bir atmosferde yüzey ısınmak zorunda kalır.",
+        "Atmosferin üstünden bak. Animasyondaki gezegen, her metrekare için ortalama 240 W güneş enerjisi soğuruyor. Uzaya da 240 W yaymalı. Kızılötesini tümüyle soğuran tek bir katman koyduğunda uzaya çıkan 240 W artık bu katmandan gelir. Aynı sıcaklıktaki katman modelde aşağıya da 240 W yayar. Öyleyse katmanın alttan 480 W alması gerekir. Yüzeye inip kontrol et. Güneş’ten 240, katmandan 240 W alıyor, toplam 480 W yayıyor. İki hesabı birleştirince içerideki alışveriş birbirini götürür. Dışarıdan gelen güç hâlâ 240 W. Yüzeyin iki kat güç yayması için mutlak sıcaklığının yalnızca 2<sup>1/4</sup> katına çıkması yeterli. Çünkü ışıma gücü sıcaklığın dördüncü kuvvetiyle artar. Kısmi soğurmada doğrudan uzaya çıkabilen pay arttıkça bu sıcaklık farkı küçülür.",
       formula: "T<sub>s</sub> = T<sub>e</sub>[2/(2 − ε)]<sup>1/4</sup>",
-      formulaNote: "ε = 1'de 2<sup>1/4</sup> = 1,189 çarpanı: 255,12 K → 303,39 K. Gerçek atmosfer gri değildir ve ısının çoğunu konveksiyon taşır; model yalnız mekanizmayı gösterir.",
+      formulaNote: "Tₑ uzaya çıkan akıdan hesaplanan etkin sıcaklık, ε katmanın kızılötesi soğurma oranı. Tek katmanda ε = 0 için Tₛ = Tₑ, ε = 1 için Tₛ ≈ 1,189 Tₑ. Bu hesapta katman güneş ışığını geçiriyor ve yüzey yalnız ışınımla enerji kaybediyor.",
     },
     {
       heading: "Logaritmik zorlama ve duyarlılık",
@@ -61,7 +73,7 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
   ],
   lab: {
     intro:
-      "Laboratuvarın dört sekmesi var ve her biri bir oyuncak model: <strong>01 · Enerji dengesi</strong> sıfır boyutlu bir gezegeni zaman içinde dengeye götürür ve gevşeme süresini eğriden ölçer; <strong>02 · Katmanlı atmosfer</strong> gri katmanların enerji dengesini yinelemeyle çözer; <strong>03 · Radyatif zorlama ve duyarlılık</strong> logaritmik formülü bir oyuncak bantla karşılaştırır ve iki kutulu okyanusu koşturur; <strong>04 · Geri beslemeler</strong> buz–albedo dengelerini ve geri besleme kazancını gösterir. Her kartta ölçülen değer kuramın yanında durur. 1. sekmede her parametre değişikliği koşuyu yeniden başlatır; sonucu hemen görmek için <strong>Sonuna atla</strong>'ya bas. <kbd>Boşluk</kbd> koşuyu duraklatır, <kbd>R</kbd> etkin sekmeyi sıfırlar.",
+      "<strong>Enerji dengesi</strong> bölümünde soğurulan akıyı bul. Animasyonda yaklaşık 240 W/m² olarak gördüğün değerin atölyede hangi iki büyüklükten hesaplandığına bak. <strong>Katmanlı atmosfer</strong> bölümünde bir tam soğurucu katman seçip yüzeyden çıkanla uzaya ulaşan akıları karşılaştır. İkinci katmanın sıcaklığa katkısını tahmin et. <strong>Radyatif zorlama ve duyarlılık</strong> bölümünde okyanusun yanıtını, <strong>Geri beslemeler</strong> bölümünde buz örtüsünün etkisini incele. Sıcaklık eğrisinin son değerine <strong>Sonuna atla</strong> ile ulaşabilirsin.",
     experiments: [
       {
         title: "Isı sığası yolu değiştirir, dengeyi değil",
@@ -72,10 +84,10 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
       },
       {
         title: "Bir katman, iki katman, uydurma",
-        predict: "Tam soğuran tek katman Dünya'nın yüzeyini kaç kelvine çıkarır? İkinci katman aynı miktarı mı ekler?",
+        predict: "Bir katman kızılötesinin tamamını soğurursa model yüzeyi kaç kelvine kadar ısınır? Aynı özellikte bir katman daha eklediğinde sıcaklık aynı miktarda mı artar?",
         do: "Katmanlı atmosfer sekmesinde varsayılanı (Tam, N = 1) oku. Katman sayısı N'yi 2 yap. Sonra Tek katmanı 288 K'e uydur düğmesine bas.",
         observe: "N = 1'de yüzey 303,393 K, kapalı formülle fark 0,000000 K; eşdeğer yayım yüksekliği 7,43 km. N = 2'de 335,759 K: ikinci katman ilkinden daha az ekler. Uydurma ε'u 0,77 yapar ve yüzey 288,091 K olur; durum satırı yüzey ışımasının 23,0 %’sinin hiçbir katmana takılmadan uzaya kaçtığını yazar.",
-        explain: "Tam soğuran katmanlarda T<sub>s</sub> = T<sub>e</sub>(N + 1)<sup>1/4</sup>: dördüncü kök yüzünden her katman bir öncekinden az ekler. 288 K'i veren tam ε 0,7685'tir; kaydırıcının 0,01 adımı onu 0,77'ye yuvarlar. Kaçan pay tek katmanda 1 − ε'dur. Gerçek atmosfer gri olmadığı ve ısıyı konveksiyon da taşıdığı için bu ε gözlenen bir büyüklük değil, modelin uydurma parametresidir.",
+        explain: "Tam soğuran N katman için yüzey sıcaklığı etkin sıcaklığın (N + 1)<sup>1/4</sup> katı. Bu yüzden ikinci katmanın katkısı daha küçük. Tek katmanda 288 K için gereken ε yaklaşık 0,7685. Kaydırıcıda 0,77’ye yuvarlanınca yüzeyden doğrudan kaçan pay %23 olur. Buradaki ε, tek katmanlı modeli seçtiğimiz sıcaklıkla eşleştiren bir sayı. Gerçek atmosferde soğurma oranı dalga boyuyla değişir.",
       },
       {
         title: "Logaritma ve iki zaman ölçeği",
@@ -95,9 +107,9 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
   },
   wow: [
     {
-      title: "Venüs'ün kara cisim sıcaklığı Dünya'nınkinden düşük",
+      title: "Venüs neden uzaktan daha soğuk görünebilir?",
       body:
-        "NASA'nın Venüs bilgi sayfasına göre Venüs, Dünya'nın neredeyse iki katı güneş akısı (2.601,3 W/m²) alır ama Bond albedosu 0,77'dir; kara cisim sıcaklığı yalnız 226,6 K çıkar. Ortalama yüzey sıcaklığı ise 737 K. Sayfanın 1. sekmesindeki tabloda bu fark +510,4 K olarak durur: aynı enerji dengesi, çok kalın bir CO₂ atmosferinin altında.",
+        "Venüs’e Dünya’nın aldığının neredeyse iki katı güneş ışığı düşer. Fakat Venüs bu ışığın yaklaşık %77’sini yansıtır. Uzaya yayılan güçten hesapladığın etkin sıcaklık yalnızca 226,6 K çıkar. Dünya için aynı yöntemle 255 K bulursun. Yüzeylere geçtiğinde sıralama tersine döner. Venüs’ün ortalama yüzey sıcaklığı yaklaşık 737 K. Yoğun atmosferini anlamak için tek katmanlı çizimden daha ayrıntılı bir modele ihtiyaç var.",
     },
     {
       title: "Bir kadın, bir cam tüp, 1856",
@@ -113,7 +125,7 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
   worked: {
     title: "Dünya'nın enerji bütçesi, adım adım",
     prompt:
-      "Dünya için S = 1.361 W/m², α = 0,294 ve ε = 1 al. (a) Soğurulan akıyı ve denge sıcaklığını bul. (b) 50 m'lik su katmanına eşdeğer ısı sığasıyla gevşeme süresini hesapla. (c) CO₂ 278'den 556 ppm'e çıkarsa zorlamayı, geri beslemesiz (Planck) sıcaklık yanıtını ve sayfanın λ = 0,81 K/(W/m²) varsayımıyla denge yanıtını bul.",
+      "Güneş akısını 1.361 W/m², yansıyan payı 0,294 ve yayma oranını 1 al. Gezegenin soğurduğu ortalama akı ve denge sıcaklığı kaç olur? 50 m su derinliğine eşdeğer ısı sığasıyla gevşeme süresini bul. CO₂ derişimi 278’den 556 ppm’e çıktığında yalnız Planck yanıtıyla bulduğun ısınmayı λ = 0,81 K/(W/m²) için hesapladığın sonuçla karşılaştır.",
     steps: [
       "Soğurulan akı: S(1 − α)/4 = 1.361 × 0,706 / 4 = 240,2 W/m². Denge: T* = (240,2165 / 5,670 × 10⁻⁸)<sup>1/4</sup> = 255,12 K, yani −18,0 °C. Enerji dengesi sekmesinin varsayılanı tam bu sayıları gösterir.",
       "Isı sığası: C = ρc·h = 4,186 × 10⁶ J m⁻³ K⁻¹ × 50 m = 2,093 × 10⁸ J m⁻² K⁻¹. Doğrusallaştırılmış geri çağırma katsayısı 4σT*³ = 3,766 W m⁻² K⁻¹.",
@@ -122,7 +134,7 @@ window.ACELYA_DIGEST["iklim-ve-sera-etkisi"] = {
       "λ = 0,81 K/(W/m²) ile ΔT = λΔF = 3,004 K; Radyatif zorlama sekmesinin varsayılan Denge yanıtı kartı +3,004 K gösterir. Bu model çerçevesinde λ/λ<sub>P</sub> = 3,05 kazancı, 1/(1 − f) ile f ≈ 0,67'lik toplam bir geri beslemeye karşılık gelir.",
     ],
     result:
-      "Dünya’nın ortalama soğurduğu akı yaklaşık 240,2 W/m², buna karşılık gelen etkin sıcaklık 255,12 K’dir. Modelde karbondioksitin iki katına çıkması 3,708 W/m² zorlama verir. Aynı zorlama geri beslemelerle yaklaşık 3,0 K, yalnız ışınımsal yanıt hesaba katıldığında yaklaşık 1 K ısınma verir. Bunlar iki farklı model seçiminin denge sonuçlarıdır.",
+      "1.361 × 0,706 / 4 ≈ 240,2 W/m². Bu akıya karşılık gelen etkin sıcaklık 255,12 K. Derişimi iki katına çıkarmak modelde 3,708 W/m² ek zorlama getiriyor. Bunun sonucunda yalnız Planck yanıtıyla yaklaşık 0,98 K, seçilen duyarlılıkla yaklaşık 3 K ısınma buluyorsun. Aynı zorlama iki durumda farklı bir denge sıcaklığına götürüyor.",
   },
   misconceptions: [
     {

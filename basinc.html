@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Basınç: Hidrostatik, Pascal İlkesi ve Hidrolik</title>
-  <meta name="description" content="Durgun bir akışkanda basınç yalnızca derinliğe bağlıdır; kabın biçimi de içindeki sıvının miktarı da bunu değiştirmez. Aynı kural Torricelli'nin cıva tüpünü, hidrolik krikoyu ve Everest'teki ince havayı açıklar.">
+  <meta name="description" content="Bir boruda ve geniş bir haznede aynı derinliğe in. İki ibrenin ne zaman ayrıldığını bul. Ardından suyun ağırlığını kabın tabanı ile duvarları arasında paylaştır.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -134,7 +134,7 @@
 
 <div class="app-content">
   <h1>Basınç: Hidrostatik, Pascal İlkesi ve Hidrolik</h1>
-  <p class="hint">Bir senaryo seç; kaydırıcıları değiştir ya da sondayı, pompa kolunu ve irtifa işaretini sürükle (telefonda tutamağa dokunup sürükle; boş yerde parmak sayfayı kaydırır). Durgun bir akışkanda basınç yalnızca derinliğe bağlıdır, P = P₀ + ρgh; kapalı bir akışkan, bir noktadaki basınç artışını her noktasına aynen iletir.</p>
+  <p class="hint">Sondayı sıvının içinde sürükle. Derinliği sabit tutup kabın biçimini değiştir. Gösterge basıncıyla toplam su ağırlığından hangisi değişti? Telefonda sayfayı kaydırmak için tutamağın dışına dokun.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-derinlik" data-tab="derinlik" aria-selected="true" aria-controls="labPanel">Derinlik ve kap biçimi</button>
@@ -284,9 +284,10 @@
         </div>
         <label class="check" for="wallCheck"><input type="checkbox" id="wallCheck" checked> Duvarların ve tabanın sıvıya uyguladığı kuvvet okları</label>
         <div class="row">
+          <button type="button" id="probeTwo" class="app-btn-ghost">Suda 2 metreye in</button>
           <button type="button" id="resetA" class="app-btn-ghost">Sıfırla</button>
         </div>
-        <p class="note">Bütün kapların taban alanı aynıdır: A = π m² (yarıçap 1 m); sıvı yüksekliği H de ortaktır. Sondayı sıvının içinde istediğin yere sürükle: aynı derinlikteki her noktada basınç aynıdır. Sondadaki oklar mutlak basıncı, duvar okları gösterge basıncını (ρg × derinlik) gösterir.</p>
+        <p class="note">Her kapta taban yarıçapı 1 m, taban alanı π m². Sıvı ve yüksekliği sabitken kabı değiştir. İki metredeki gösterge basıncını sayısal göstergeden oku. Sondanın çevresindeki oklar atmosfer basıncını da içeriyor. Duvar okları yalnız sıvının eklediği basıncı gösteriyor.</p>
         <p class="note"><strong>Pascal'ın fıçısı (söylence):</strong> Anlatılana göre Pascal suyla dolu kapalı bir fıçıya uzun ve ince bir boru takmış, boruya birkaç bardak su dökünce fıçı patlamış. Öykünün gerçekliği belgelenmiş değil, fiziği doğru: ince borudaki az miktarda su, yüksekliği kadar ρgh basıncını fıçının bütün iç yüzeyine ekler. Dar boyunlu şişe aynı durumdur.</p>
         <p class="note">Kısayol: <kbd>R</kbd> sıfırla.</p>
       </div>
@@ -2228,6 +2229,13 @@
   A.ui.wall.addEventListener("change", syncA);
   A.ui.probe.addEventListener("input", () => {
     A.py = A.H - Number(A.ui.probe.value);
+    A.px = axisA(A.py);
+    syncA();
+  });
+  $("probeTwo").addEventListener("click", () => {
+    A.ui.fluid.value = "su";
+    if (+A.ui.level.value < 2) A.ui.level.value = "2";
+    A.py = +A.ui.level.value - 2;
     A.px = axisA(A.py);
     syncA();
   });

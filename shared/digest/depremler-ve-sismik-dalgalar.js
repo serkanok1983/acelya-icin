@@ -6,18 +6,30 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "P ve S dalgalarının hızı kayacın sertliğinden gelir; aralarındaki gecikme uzaklığı, fayın boyutu büyüklüğü, binlerce depremin sayımı istatistiği verir. Dördünü de ölç ve kuramla karşılaştır.",
+    "Bir sismogramdaki iki dalganın arasına kaç saniye sığar? Başlangıç saatini bilmediğin bir depremin uzaklığını ilk iki varıştan hesapla.",
   hook:
-    "Bir sismograf önce küçük, keskin bir titreme yazar; birkaç saniye sonra daha iri bir sallantı gelir. Aynı kırılmadan çıkan iki dalga neden aynı anda varmaz? Ve aradaki o birkaç saniye, depremin nerede olduğunu nasıl söyleyebilir?",
-  predict: "İlk dalga istasyona ulaştıktan kaç saniye sonra ikinci dalga gelir?",
+    "Önünde bir istasyonun kaydı var. Kâğıdın deprem saatini gösteren köşesi kopmuş. Önce küçük bir titreşim, ardından daha büyük bir salınım görüyorsun. İki başlangıcın arasını ölçebilirsen kaynağın ne kadar uzakta olduğunu da bulabilir misin?",
+  predict: "Önce gelen P dalgasından kaç saniye sonra S dalgasını görmeyi beklersin? İstasyonu kaynağa yaklaştırırsan bu aralık nasıl değişir?",
   transfer: {
     prompt: "İki istasyonda aynı depremin P ve S dalgaları arasındaki gecikmeler 4 ve 12 saniye. Dalgalar her iki yolda da aynı sabit hızlarla ilerliyorsa hangi istasyon kaynağa daha uzak?",
     answer: "P ve S dalgalarının her kilometrede biriktirdiği süre farkı iki yol için de aynıdır. İkinci istasyondaki gecikme üç kat olduğuna göre kaynak uzaklığı da üç kat olur. Gecikme bilgisi tek başına yön vermez."
   },
   bigIdea:
-    "Bir deprem kayaca iki ayrı dalga yollar: hızları kayacın <strong>sıkışmaya ve kaymaya karşı direncinden</strong> gelir; bu yüzden varışları arasındaki gecikme uzaklığı, S dalgasının geçemediği yerler de Yer'in içindeki sıvıyı ele verir.",
+    "Aynı kaynaktan çıkan iki dalga yol boyunca farklı hızlarla ilerler. Varış saatlerini birbirinden çıkarınca ikisinde de bulunan başlangıç saati silinir. Kalan <strong>süre farkını</strong> uzaklığa çevirmek için iki dalganın da hızını bilmen gerekir.",
+  moments: {
+    "60 km": {
+      "at": 500,
+      "question": "Saat 12. saniyeyi gösteriyor. P çizgisinin üzerinden kaç saniye geçti ve S cephesinin kaç kilometre yolu kaldı?",
+      "description": "P dalgası 10. saniyede vardı. İki saniye geçti. S dalgası 12 × 3 = 36 km ilerledi. Kalan 24 km için 8 saniye gerekiyor."
+    },
+    "30 km": {
+      "at": 500,
+      "question": "Saat 12. saniyeyi gösteriyor. İki çizginin arasındaki küçük aralıkları say. Bu fark kaç kilometrelik bir yolu gösteriyor?",
+      "description": "İlk çizgi 5. saniyede, ikincisi 10. saniyede. Her 6 km’de 1 saniye fark oluştuğundan 5 saniyelik fark 30 km verir."
+    }
+  },
   story: [
-    "Depremi bir fizik problemi olarak ele alan ilk araştırmacılardan biri İrlandalı mühendis Robert Mallet'dir. 1852–1858 arasında kumda ve kayada patlatma deneyleri yaparak sarsıntının ne hızla yayıldığını ölçmeye çalıştı; 16 Aralık 1857'de Padula yakınında, Napoli Krallığı'nda olan depremden sonra bölgeye gidip hasarı yerinde, o dönem için yeni bir araç olan fotoğrafla belgeledi. \"Sismoloji\" sözcüğünü ve merkez üssü (epicentre) terimini onun ortaya attığı kabul edilir. Ölçü aletleri ise çeyrek yüzyıl sonra geldi: John Milne'in 1880'de Tokyo'da geliştirdiği yatay sarkaçlı sismograf, yeri sarsıntı sırasında kımıldamayan bir kütleye göre kaydetti. Milne'in daha sonra Royal Society desteğiyle kurdurduğu gözlemevleri zamanla kırk kadar istasyonluk, dünyayı saran bir ağa dönüştü.",
+    "Bir kayıt kalemi, üzerinde durduğu zeminle birlikte hareket ediyorsa sarsıntıyı neye göre çizecek? İlk sismografları tasarlayanların önünde bu soru vardı. Bir kütleyi sarkaç gibi asarsan zemin aniden hareket ettiğinde kütle eylemsizliği yüzünden onu hemen izleyemez. Kütle ile gövde arasındaki göreli hareketi kaydedebilirsin. 19. yüzyılın sonlarında Japonya’da sismograf geliştiren araştırmacılardan John Milne, daha sonra farklı yerlerdeki istasyonların birbirlerinin kayıtlarını karşılaştırabileceği bir ağ kurulmasına da öncülük etti. Bir istasyonun eksik bıraktığı yön bilgisini, başkalarının ölçümleri tamamlayabiliyordu.",
     "Kayıtlar biriktikçe dalgaların bir düzeni olduğu görüldü. Richard Dixon Oldham, 1897 Assam depreminin raporunda üç ayrı varışı ayırdı: önce sıkışma dalgaları (P), sonra kayma dalgaları (S), en son iri yüzey dalgaları. 1906'daki makalesinde, Yer'in derinlerinde yoğun bir çekirdek bulunduğunu savundu; kanıtı, birçok depremin kayıtlarında S varış zamanlarının merkez üssünden yaklaşık 120° ötede birden bozulmasıydı. 8 Ekim 1909'da Zagreb'in güneydoğusunda (Pokuplje) olan depremin kayıtlarında Andrija Mohorovičić iki ayrı öncü dalga takımı gördü: biri yakın istasyonlarda, öbürü daha uzaklarda belirgindi. Birini kabuğun içinden doğrudan gelen yola, öbürünü daha hızlı bir alt katmandan kırılarak gelen yola bağladı ve kabuğun tabanını yaklaşık 50–54 km derinlikte buldu. Bu sınır bugün onun adını taşır.",
     "1913'te Beno Gutenberg, çekirdek–manto sınırında P hızının birden düştüğünü ve S dalgalarının kaybolduğunu gösterdi; bu sınır bugün yaklaşık 2890 km derinlikte bilinir. 1936'da Danimarkalı sismolog Inge Lehmann, 1929 Yeni Zelanda (Murchison) depreminin kayıtlarında, çekirdeğin gölgesinde kalması beklenen Sverdlovsk ve İrkutsk istasyonlarına beklenmedik güçte varan dalgaları inceledi ve sıvı dış çekirdeğin içinde katı bir iç çekirdek önerdi. Makalesinin başlığı yalnızca bir simgeydi: \"P′\".",
     "Büyüklük kavramı da aynı dönemde doğdu. Charles Richter, Kiyoo Wadati'nin genliğin uzaklıkla düzenli azaldığını gösteren 1931 çalışmasından yola çıkarak 1935'te yerel büyüklük ölçeğini (M_L) yayımladı. Gutenberg ile birlikte 1944'te Kaliforniya depremlerinde, 1949'da dünya ölçeğinde, küçük depremlerin büyüklerden belli bir oranda daha sık olduğunu gösterdiler: Gutenberg–Richter yasası. Büyük depremlerde eski ölçekler doyunca Hiroo Kanamori 1977'de büyüklüğü fayın fiziksel boyutundan, sismik momentten tanımladı; Thomas Hanks ile 1979'daki makaleleri bu tanımı bugünkü biçimine getirdi. Kataloglarda okunan M_w budur."
@@ -38,11 +50,11 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
       formulaNote: "Sıvı demir benzeri ayarda (K = 1100 GPa, ρ = 11 000 kg/m³) v_P tam 10,000 km/s olur; S yine yoktur."
     },
     {
-      heading: "S − P gecikmesinden uzaklık, üç uzaklıktan yer",
+      heading: "Kayıp saati hesaptan çıkar",
       body:
-        "İki dalga aynı anda, aynı yerden çıkar; d uzaklığındaki istasyona varış farkı Δt = d/v_S − d/v_P'dir. Bunu d için çözersen gecikme ile uzaklık arasında sabit bir çarpan bulursun. v_P = 6,00 ve v_S = 3,50 km/s için çarpan 8,4 km/s'dir: \"her saniye gecikme yaklaşık 8 km\" kuralının kaynağı budur. Tek istasyon yalnız bir çember verir; üç çember tek bir noktada kesişmelidir. Ölçümler gürültülü olduğu için çemberler tam buluşmaz, bu yüzden konum Σ(|x − sᵢ| − dᵢ)²'yi en küçük yapan nokta olarak, <strong>en küçük kareler</strong> ile bulunur. Hız modeli yanlışsa bütün uzaklıklar aynı oranda büyür ya da küçülür; çemberler artık ortak bir noktada buluşamaz ve artıklar büyür. Küçük bir konum hatası doğru modelin kanıtı değildir, ama büyük artıklar yanlış modelin işaretidir.",
+        "Yolu altışar kilometrelik parçalara böl. Animasyonda P dalgası bir parçayı 1 saniyede, S dalgası 2 saniyede geçiyor. Her parçada aralarına bir saniye daha ekleniyor. Kayıttaki 10 saniyelik fark demek ki 10 parça, yani 60 km. P dalgası 6 km/s hızla giderken S dalgasının hızını 3,5 km/s’ye çıkarırsan aynı 10 saniye artık 84 km verir. Atölyenin ikinci bölümündeki başlangıç hızları bunlar. İki boyutlu modelde tek bir istasyona eşit uzaklıktaki olası kaynakları çember üzerinde işaretle. İkinci ve üçüncü istasyonların çemberleri bu seçenekleri daraltır. Kayıtlarda gürültü varsa çemberler tam buluşmayabilir. <strong>En küçük kareler yöntemi</strong> her konum için hesaplanan ve ölçülen uzaklıklar arasındaki farkların karelerini toplar. En küçük toplamı veren konumu arar.",
       formula: "d = Δt · v<sub>P</sub>v<sub>S</sub>/(v<sub>P</sub> − v<sub>S</sub>)",
-      formulaNote: "Gerçek konum belirlemede odak derinliği, katmanlı hız modelleri ve çok sayıda istasyon kullanılır; sayfadaki model düz ve homojendir."
+      formulaNote: "Bu bağıntıda iki dalga da aynı doğrusal yolu sabit fakat farklı hızlarla izler. Gerçek konum hesabında odak derinliği, katmanlarla değişen dalga hızları ve çok sayıda istasyon hesaba katılır."
     },
     {
       heading: "Sismik moment ve moment büyüklüğü",
@@ -61,7 +73,7 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
   ],
   lab: {
     intro:
-      "<a href='#ikinci-dalga-atolyesi'>P dalgaları aynı anda geldi. Peki ya S dalgaları?</a> İki kayacın kayma direncinden yola çıkarak S tepesinin varışını tahmin et ve iki benzetimin alıcı kayıtlarıyla karşılaştır. Laboratuvar dört sekmedir. <strong>01 · P ve S dalgaları</strong>: Hacim modülü K, Kayma modülü μ ve Yoğunluk ρ kaydırıcılarıyla (ya da Granit benzeri, Gevşek tortul, Su, Sıvı demir benzeri düğmeleriyle) kayacı seç; tek boyutlu sonlu farklar benzetimi R₁ ve R₂ alıcılarındaki tepe anlarından hızı ölçer, kuramın yanına yazar. <strong>02 · Üç istasyondan merkez üssü</strong>: gizli bir depremin sentetik kayıtlarında P ve S varışlarını seç, model hızlarını değiştir, \"Gerçek merkez üssünü ve varışları göster\" kutusuyla hatanı gör. <strong>03 · Büyüklük ve enerji</strong>: L, W, D ve μ'den M₀ ve M_w; \"Referans olarak kaydet\" ile enerji oranları. <strong>04 · Gutenberg–Richter ve olasılık</strong>: tohumlu sentetik katalogda b kestirimi ve Poisson olasılığı. R tuşu etkin sekmeyi varsayılana döndürür.",
+      "<a href='#ikinci-dalga-atolyesi'>P dalgaları aynı anda geldi. Peki ya S dalgaları?</a> İki kayaçta kaymaya karşı direncin nasıl değiştiğine bakıp tahminini kaydet. <strong>P ve S dalgaları</strong> bölümünde alıcı kayıtlarındaki tepe anlarından hızları ölç. <strong>Üç istasyondan merkez üssü</strong> bölümünde ise ilk varışları işaretle. S hızının animasyondan farklı olduğunu unutma. Ardından <strong>Büyüklük ve enerji</strong> bölümünde aynı fayın kayma miktarını değiştir. <strong>Gutenberg–Richter ve olasılık</strong> bölümünde küçük olayları eksik kaydeden örnek bir kataloğun tahminleri nasıl etkilediğini incele.",
     experiments: [
       {
         title: "Sıvıda S dalgası ne olur?",
@@ -72,10 +84,10 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
       },
       {
         title: "Yaklaşık yüzde beş yanlış hız modeli",
-        predict: "Model hızlarını yaklaşık %4–5 büyük alırsan (v_P %5, v_S %4,3) konum ne kadar kayar? Bunu anlamanın bir yolu var mı?",
+        predict: "P dalgası için 6 yerine 6,30 km/s, S dalgası için 3,50 yerine 3,65 km/s seç. Aynı varışlardan bulduğun çemberler genişler mi, daralır mı? Üçü yine tek bir noktada birleşir mi?",
         do: "02 sekmesinde varsayılanda \"Gerçek merkez üssünü ve varışları göster\" kutusunu işaretle, hatayı ve RMS'i oku. Sonra Model v_P'yi 6,30, Model v_S'yi 3,65 km/s yap.",
         observe: "Önce hata 0,18 km, RMS 0,09 km, çarpan 8,400 km/s. Yeni modelde çarpan 8,677 km/s (+3,3 %), kestirim (116,3; 26,6) km, hata 3,83 km, RMS 2,10 km; t₀ 0,48 s geç çıkar.",
-        explain: "Çarpan değişince bütün uzaklıklar aynı oranda büyür; üç çember artık tek noktada buluşamaz ve artıklar büyür. Gerçeği bilmesen de büyük RMS modelin yanlış olduğunu ele verir; tersi doğru değildir. Tohumu değiştirip aynı model hatasını dene: istasyon geometrisine göre konum hatası birkaç yüz metrede de kalabilir, birkaç kilometreye de çıkabilir; artıklar ise her seferinde belirgin biçimde büyür."
+        explain: "Bu örnekte uzaklık çarpanı büyüdü. Aynı kayıtlardan çizdiğin üç çember de genişledi ve ortak bir nokta bulmak güçleşti. RMS, tahmin ettiğin konumla ölçümlerin uyuşmazlığını özetler. Hızları yanlış seçtiğinde büyüyebilir. Hatalı varış işaretleri de aynı etkiyi yaratabilir. Tohumu değiştirip başka bir istasyon düzeninde aynı hızlarla tekrar dene."
       },
       {
         title: "Bir birim büyüklük kaç kat?",
@@ -105,24 +117,24 @@ window.ACELYA_DIGEST["depremler-ve-sismik-dalgalar"] = {
         "Inge Lehmann 1936'da iç çekirdeği önerdiği makaleye yalnızca \"P′\" adını verdi: çekirdekten geçen P dalgasının adı. 1929 Murchison depreminin, çekirdeğin gölgesinde kalması gereken Sverdlovsk ve İrkutsk istasyonlarında beklenmedik güçte kaydedilmesi, sıvı dış çekirdeğin içinde katı bir iç çekirdek olduğu fikrine götürdü."
     },
     {
-      title: "Bin kat için iki birim",
+      title: "İki basamakta bin kat",
       body:
-        "Moment büyüklüğü bir birim arttığında moment yaklaşık 31,6 kat, iki birim arttığında 1000 kat büyür. Sayfadaki varsayılan fay (50 km × 15 km, 1,5 m kayma) M_w 6,96 verir; USGS kataloğunda M 9,5 olan 22 Mayıs 1960 Şili depremi, sayfanın formülüyle bunun 6499 katı enerji yayar. Aradaki fark yalnız 2,5 birimdir."
+        "Bir fayın sismik momentini 10 katına çıkar. Moment büyüklüğü yaklaşık 0,67 artar. Bir tam birim artış için yaklaşık 31,6 kat, iki birim için 1.000 kat moment gerekir. Şimdi aynı uzaklıktaki iki farklı depremi düşün. Hızlar aynı kaldığı sürece P ve S arasındaki varış farkı sana bu iki depremin hangisinin momentinin büyük olduğunu söyleyemez."
     }
   ],
   worked: {
     title: "Faydan moment büyüklüğüne",
     prompt:
-      "Uzunluğu L = 50,1 km, eğim boyunca genişliği W = 15,1 km olan bir fay ortalama D = 1,51 m kayıyor; kayma modülü μ = 30 GPa. Sismik momenti, moment büyüklüğünü (9,1 ve 9,05 sabitleriyle) ve yaklaşık yayılan enerjiyi bul. Sonra kayma iki katına çıkarsa M_w'nin ne kadar değişeceğini hesapla.",
+      "Atölyedeki fayın uzunluğu yaklaşık 50,1 km, genişliği 15,1 km ve ortalama kayması 1,51 m. Kayma modülü 30 GPa. Sismik momenti, iki farklı sabitle moment büyüklüğünü ve yaklaşık yayılan enerjiyi bul. Kayma iki katına çıkarsa moment büyüklüğü ne kadar değişir? Ara hesaplarda sürgülerin yuvarlanmamış değerlerini kullan.",
     steps: [
-      "Alanı SI birimine çevir: A = L·W = (50,1 × 10³ m)(15,1 × 10³ m) ≈ 7,59 × 10⁸ m², yani 759 km².",
-      "Momenti çarp: M₀ = μ·A·D = (3,0 × 10¹⁰ Pa)(7,59 × 10⁸ m²)(1,51 m) ≈ 3,44 × 10¹⁹ N·m. Pa·m²·m = N·m: birim bir kuvvet çarpı uzunluktur, ama burada tork değil, kaymanın boyutudur.",
+      "Sürgülerin değerlerini metreye çevir. L ≈ 50.118,72 m ve W ≈ 15.135,61 m. Kırılma alanı A = L × W ≈ 7,586 × 10⁸ m², yani yaklaşık 759 km².",
+      "Ortalama kayma 10<sup>0,18</sup> ≈ 1,51356 m. Sismik moment M₀ = μAD ≈ (3 × 10¹⁰ Pa) × (7,586 × 10⁸ m²) × (1,51356 m) ≈ 3,44 × 10¹⁹ N·m. Birimi kontrol et. Paskalla metrekareyi çarpınca newton, kaymayı da ekleyince newton metre elde edersin.",
       "Büyüklüğe çevir: log₁₀ M₀ ≈ 19,537. Sayfanın sabitiyle M_w = (2/3)(19,537 − 9,1) ≈ 6,96; Hanks–Kanamori'nin 9,05'iyle (2/3)(19,537 − 9,05) ≈ 6,99. Fark her momentte aynı: (2/3)(0,05) ≈ 0,033.",
       "Enerjiyi kestir: E ≈ M₀/(2 × 10⁴) ≈ 1,72 × 10¹⁵ J; 1 t TNT = 4,184 × 10⁹ J ile yaklaşık 4,12 × 10⁵ t TNT. Bu sayının gerilme düşümüne bağlı bir yaklaşıklık olduğunu unutma.",
       "Kayma iki katına çıkarsa moment de iki katına çıkar: ΔM_w = (2/3) log₁₀ 2 ≈ 0,20. Sayfada dene: 03 sekmesi varsayılanken Ortalama kayma D kaydırıcısını 3,02 m'ye getir; M_w 7,16 olur. Kayma modülünü 60 GPa yapmak da aynı sonucu verir, çünkü M₀ yalnız μ·A·D çarpımına bakar."
     ],
     result:
-      "Bu fay için sismik moment yaklaşık 3,44 × 10¹⁹ N·m, moment büyüklüğü yaklaşık 7’dir. Fay alanı ve kayacın kayma modülü aynıyken kaymayı iki katına çıkarmak momenti de iki katına çıkarır. Büyüklük ölçeği logaritmik olduğundan sayı yalnızca yaklaşık 0,20 artar. Bu hesap tek başına belirli bir binadaki sarsıntıyı vermez."
+      "Yaklaşık 3,44 × 10¹⁹ N·m moment için atölyede 6,96 büyüklüğünü okursun. Kayma iki katına çıkınca moment iki katına, büyüklük ise yaklaşık 7,16’ya çıkar. Bu iki olayın aynı istasyona varış aralıkları eşit olabilir. Kaynağın uzaklığı ile sismik momenti için birbirinden farklı ölçülere ihtiyaç var."
   },
   misconceptions: [
     {

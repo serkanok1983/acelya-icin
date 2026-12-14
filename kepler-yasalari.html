@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kepler Yasaları — Gezegen Yörüngeleri</title>
-<meta name="description" content="Newton'un ters kare çekimini adım adım sayısal olarak çöz, Kepler'in üç yasasını çıkan yoldan ölç: elips, eşit alanlar, T² ∝ a³ ve iki cismin ortak kütle merkezi.">
+<meta name="description" content="Bir gezegenin iki kaydını aynı anda başlat. Güneş’e yakın geçerken uzayan yolun, uzakta taranan alanla nasıl bağdaştığını ölç.">
 <script src="shared/app.js"></script>
 <style>
 .kp-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -62,7 +62,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="kepler-yasalari">
 <main class="app-content">
 <h1>Kepler Yasaları Laboratuvarı</h1>
-<p class="hint">Bu sayfada hiçbir yasa varsayılmaz: yalnız Newton'un çekim yasası a = −GM·r/r³ sayısal olarak (RK4) çözülür. Elips, eşit alanlar ve T² ∝ a³ çözülen yoldan ölçülür; her ölçümün yanında enerji ve açısal momentumdan gelen kuram değeri ve aradaki fark durur.</p>
+<p class="hint">İkinci yasayı sınamak için sekiz dilimli yörüngelerden birini seç. Burada gezegenin hareketini Newton’un çekim yasasından adım adım hesaplıyoruz. Her dilimin alanını üçgenlere bölerek ölç. Üçgen sayısını azaltırsan hangi ölçüm daha çok şaşar?</p>
 
 <div class="kp-tabs" role="tablist" aria-label="Kepler deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ellipse" role="tab" aria-controls="panel-ellipse" aria-selected="true" tabindex="0">1 · Birinci yasa: elips</button>
@@ -143,6 +143,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="kp-field"><label for="l2E">Dışmerkezlik e<output id="l2EOut"></output></label><input id="l2E" type="range" min="0" max="0.9" step="0.01" value="0.6"></div>
 <div class="kp-field"><label for="l2N">Dilim sayısı N<output id="l2NOut"></output></label><input id="l2N" type="range" min="4" max="24" step="1" value="12"></div>
 <div class="kp-field"><label for="l2K">Dilim başına üçgen sayısı k</label><select id="l2K"><option value="1">1 (her dilim tek üçgen)</option><option value="2">2</option><option value="10">10</option><option value="100">100</option><option value="1000" selected>1000</option></select></div>
+<div class="kp-row" role="group" aria-label="Animasyondaki yörüngeler">
+<button type="button" class="app-btn-ghost" id="l2SceneEllipse">Elips · 8 dilim</button>
+<button type="button" class="app-btn-ghost" id="l2SceneCircle">Çember · 8 dilim</button>
+</div>
 <div class="kp-row"><button type="button" class="app-btn-ghost" id="l2PreMercury">Merkür benzeri e = 0,21</button><button type="button" class="app-btn-ghost" id="l2PreComet">Kuyruklu yıldız e = 0,9</button><button type="button" class="app-btn-ghost" id="l2PreCoarse">Kaba üçgenler k = 1</button></div>
 <div class="kp-row"><button type="button" class="app-btn-ghost kp-pause" id="l2Pause">Duraklat</button><button type="button" class="app-btn-ghost" id="l2Reset">Sıfırla</button></div>
 <div class="kp-formula">Üçgen alanı: ΔA = ½·|x_j·y_(j+1) − x_(j+1)·y_j|<br>dA/dt = h/2 ; h = r·v_⊥ = sabit<br>Uçlarda v ⟂ r: r_p·v_p = r_a·v_a</div>
@@ -461,6 +465,7 @@ for(const e of document.querySelectorAll('.kp-panel input, .kp-panel select'))e.
 document.querySelectorAll('.kp-pause').forEach(b=>b.addEventListener('click',()=>setRunning(!running)));
 const pre=(id,v,t)=>$(id).addEventListener('click',()=>values({...defaults[t],...v},t));
 pre('l1PreCircle',{l1Q:1,l1Ang:90},'ellipse');pre('l1PreEllipse',{l1Q:1.44,l1Ang:90},'ellipse');pre('l1PreTilt',{l1Q:1.2,l1Ang:60},'ellipse');pre('l1PrePara',{l1Q:2,l1Ang:90},'ellipse');pre('l1PreHyper',{l1Q:2.56,l1Ang:90},'ellipse');
+pre('l2SceneEllipse',{l2E:0.5,l2N:8},'area');pre('l2SceneCircle',{l2E:0,l2N:8},'area');
 pre('l2PreMercury',{l2E:0.21},'area');pre('l2PreComet',{l2E:0.9},'area');pre('l2PreCoarse',{l2K:'1'},'area');
 pre('l3PreHeavy',{l3M:4},'third');pre('l3PreLight',{l3M:0.25},'third');pre('l3PreEcc',{l3E:0.6},'third');
 pre('l4PreJup',{l4m:0.01},'two');pre('l4PreTwin',{l4m:1},'two');

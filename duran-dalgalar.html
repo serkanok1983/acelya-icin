@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Duran Dalgalar: Tel, Hava Sütunu ve Harmonikler</title>
-  <meta name="description" content="Bir tel ya da bir boru her frekansı çalamaz: dalga kendi yansımasıyla buluşur ve yalnızca uçlara sığan dalga boyları birikir. Gitarın notası, klarnetin pesliği ve tınının rengi bu kuraldan doğar.">
+  <meta name="description" content="Telin ortasına hafif bir boncuk tak. Duran dalgayı ağır çekimde izlerken tel dümdüz göründüğü anda hangi noktaların en hızlı hareket ettiğini bul.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -152,7 +152,7 @@
 
 <div class="app-content">
   <h1>Duran Dalgalar: Tel, Hava Sütunu ve Harmonikler</h1>
-  <p class="hint">Bir sekme seç. Telde titreştiricinin frekansını değiştirip rezonansı ara ve ölçülen düğüm aralığını λ/2 = v/(2f) ile karşılaştır; borularda harmonik dizisini incele, rezonans tüpüyle sesin hızını ölç; teli farklı noktalardan çekip hangi harmoniklerin kaybolduğunu gör. Telefonda çekme noktasına ya da su yüzeyine dokunup sürükle; boş yerde parmak sayfayı kaydırır.</p>
+  <p class="hint">İkinci ve üçüncü titreşim biçimlerini sırayla dene. Sonra hava sütununa geç. Bir ucu kapattığında hangi notaların kaybolduğunu bul.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-tel" data-tab="tel" aria-selected="true" aria-controls="labPanel">Titreşen tel</button>
@@ -186,10 +186,14 @@
     <div class="side">
       <div class="panel" data-for="tel" role="group" aria-labelledby="ttlA">
         <h2 id="ttlA">Tel ve titreştirici</h2>
+        <div class="row" role="group" aria-label="Animasyondaki iki koşulu dene">
+          <button type="button" class="app-btn-ghost" data-tel-mode="2">İkinci · 50 Hz</button>
+          <button type="button" class="app-btn-ghost" data-tel-mode="3">Üçüncü · 75 Hz</button>
+        </div>
         <div class="field">
           <label for="aPreset"><span class="lt">Hazır düzen</span><output id="aPresetOut" for="aPreset">f₁ = 25.00 Hz</output></label>
           <select id="aPreset">
-            <option value="lab" selected>Laboratuvar teli · 100 Hz titreştirici</option>
+            <option value="lab" selected>Laboratuvar teli · 1 m</option>
             <option value="gitar">Gitar teli · D'Addario PL010, mi (E4)</option>
             <option value="ozel">Serbest</option>
           </select>
@@ -888,12 +892,12 @@
     if (!A.curve) buildCurveA();
     dirty = true;
   }
-  function presetA(key) {
+  function presetA(key, mode) {
     const p = A_PRESETS[key];
     if (!p) return;
     setRange(A.ui.L, p.L); setRange(A.ui.T, p.T); setRange(A.ui.mu, p.mu);
-    setRange(A.ui.f, p.f); setRange(A.ui.a, p.a); setRange(A.ui.b, p.beta);
-    A.ui.n.value = String(p.n);
+    setRange(A.ui.f, mode ? mode * PHYS.waveSpeed(p.T, p.mu) / (2 * p.L) : p.f); setRange(A.ui.a, p.a); setRange(A.ui.b, p.beta);
+    A.ui.n.value = String(mode || p.n);
     A.ui.preset.value = key;
     syncA("string");
   }
@@ -905,7 +909,7 @@
   // Sahnedeki tel çerçevesi
   function viewA() {
     const W = stage.width, H = stage.height, small = W < 620 * dpr;
-    const x0 = (small ? 46 : 84) * dpr, x1 = W - (small ? 40 : 76) * dpr, yMid = H * 0.47;
+    const x0 = (small ? 46 : 84) * dpr, x1 = W - (small ? 74 : 76) * dpr, yMid = H * 0.47;
     const kx = (x1 - x0) / A.L;
     const peak = PHYS.peakAmp(A.v, A.L, A.beta, A.a / 1000);
     const ky = (H * 0.3) / peak;
@@ -1891,6 +1895,9 @@
   });
   A.ui.fm.addEventListener("click", () => { setRange(A.ui.f, Number(A.ui.f.value) - 0.1); syncA("freq"); });
   A.ui.fp.addEventListener("click", () => { setRange(A.ui.f, Number(A.ui.f.value) + 0.1); syncA("freq"); });
+  document.querySelectorAll("[data-tel-mode]").forEach(btn => {
+    btn.addEventListener("click", () => presetA("lab", Number(btn.dataset.telMode)));
+  });
   A.ui.go.addEventListener("click", () => { setRange(A.ui.f, Number(A.ui.n.value) * f1A()); syncA("freq"); });
   A.ui.pause.addEventListener("click", () => setPaused(!S.paused));
   A.ui.restart.addEventListener("click", () => syncA("restart"));

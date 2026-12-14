@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["manyetik-alan"] = {
-  "predict": "Pusula telin sağından geçerken kırmızı uç hangi yönü gösterir?",
+  "predict": "Telin solunda gördüğün kırmızı ucu düşün. Pusula sağa geçtiğinde uç nereye bakar? Üstte bıraktığın ibre bu tahmini nasıl sınar?",
   "transfer": {
     "prompt": "İki uzun, düz ve paralel telde aynı yönde eşit akımlar var. Tellerin tam ortasındaki manyetik alan neden sıfır olabilir? Akımlardan biri tersine dönerse ne olur?",
     "answer": "Orta noktada tellere uzaklıklar eşittir. Sağ el kuralıyla bulduğun alanlar eşit büyüklükte ve zıt yönlü olduğundan birbirini götürür. Bir akımı ters çevirince alanlar aynı yöne bakar ve büyüklükleri toplanır."
@@ -11,12 +11,24 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Akım taşıyan bir telin yakınında pusula yön değiştirir. Bir bobinin yakınında hareket eden mıknatıs ise uçlar arasında gerilim oluşturabilir. Devreyi kapatınca ne olacağını akım ve manyetik akı grafikleriyle sına.",
-  hook: "1820'de Kopenhag'da bir pusula iğnesi, hemen üstündeki tele akım verildiği anda kuzeyi bıraktı ve tele dik dönmeye çalıştı; akım kesilince yeniden kuzeyi gösterdi. Yakında ne bir mıknatıs vardı ne de iğneye dokunan bir el; yalnızca pile bağlı bir metal tel. Ardından ters soru geldi ve yanıtı on bir yıl bekletti: bir mıknatıs, bir telde akım doğurabilir mi?",
+    "Telin çevresinde dört pusula, dört ayrı yön. Akımın sana doğru mu, senden uzağa mı aktığını ibrelerin kırmızı uçlarından bul.",
+  hook: "Bir kâğıdın ortasından geçen teli yukarıdan görüyorsun. Telin iki yanındaki pusulalar birbirine zıt yönleri gösteriyor. Kimse yerlerini değiştirmeden iki ibre birden yarım tur dönüyor. Telin içinde ne değişmiş olabilir?",
   bigIdea:
-    "Sabit akım taşıyan bir telin her parçası çevredeki manyetik alana katkıda bulunur. Bu katkıları Biot–Savart yasasıyla toplayabilir, simetrinin elverdiği durumlarda Ampère yasasıyla daha kısa yoldan hesap yapabilirsin. Bir bobinin her sarımından geçen manyetik akı aynı biçimde değişiyorsa bobinde <em>ε = −N·dΦ/dt</em> kadar gerilim oluşur.",
+    "Uzun, düz ve akım taşıyan bir telin çevresinde manyetik alan çizgileri birer çemberdir. Pusulanın kırmızı ucu bulunduğu yerde çembere teğet durur. Sağ başparmağını <strong>akım yönüne</strong> uzattığında kıvrılan dört parmağın alanın yönünü gösterir.",
+  moments: {
+    "Sayfadan dışarı": {
+      "at": 500,
+      "question": "Başparmağını sayfadan dışarı yönelt. Sağdaki kırmızı uçla soldaki kayıt birbirine göre hangi yönleri gösteriyor?",
+      "description": "Sağda kırmızı uç yukarı, solda aşağı bakıyor. İki ibre de bulunduğu yerde telden gelen sarı yarıçapa dik."
+    },
+    "Sayfanın içine": {
+      "at": 500,
+      "question": "Sağdaki pusulanın kırmızı ucu aşağı bakıyorsa çemberin tepesinde bıraktığın ibre nereye dönmüş olmalı?",
+      "description": "Saat yönündeki alan çemberin sağında aşağıya, tepesinde sağa yöneliyor. Kırmızı uçlar aynı dolaşım yönünü izliyor."
+    }
+  },
   story: [
-    "Teli tutan, Kopenhag Üniversitesi'nde fizik profesörü Hans Christian Ørsted'di: pil devresinin telini pusula iğnesinin üzerine, ona paralel uzatmıştı. Sık anlatılan hikâyeye göre iğnenin saptığını bir ders sırasında, tamamen tesadüfen gördü; tarihçiler \"tesadüf\" kısmına şüpheyle bakar, çünkü Ørsted elektrik ile manyetizma arasında bir bağı yıllardır arıyordu ve ilk sonuçları zayıf ve kafa karıştırıcıydı. Kesin olan şu: Temmuz 1820'de bulgularını Latince kısa bir yazıyla yayımladı ve Londra Kraliyet Cemiyeti ona aynı yıl <strong>Copley Madalyası</strong>'nı verdi. Şaşırtıcı olan yalnızca etkinin varlığı değil, biçimiydi: o güne kadar bilinen kuvvetler iki cismi birleştiren doğru boyunca çeker ya da iterdi; bu etki ise teli çepeçevre sarıyordu.",
+    "1820’de Kopenhag’da Hans Christian Ørsted, bir telden akım geçirince yakındaki pusulanın saptığını gördü. İğne tele doğru çekilseydi o güne kadar alışık olduğu kuvvetlerle benzerlik kurabilirdi. Oysa iğne yana dönüyordu. Dahası, tel iğnenin üstünden altına geçtiğinde sapma da tersine dönüyordu. Aynı deneyi zihninde çevirip tele ucundan bak. İğneyi bir yandan öbür yana taşımak, animasyondaki çemberin karşılıklı iki noktasını seçmeye karşılık gelir. Ørsted bulgularını Temmuz 1820’de Latince bir metinle duyurdu. Aynı yıl Londra Kraliyet Cemiyeti ona <strong>Copley Madalyası</strong> verdi.",
     "Haber Paris'e Eylül 1820'de ulaştı: François Arago deneyi Fransız Bilimler Akademisi'nde gösterdi ve birkaç ay içinde iki ayrı ilerleme geldi. Jean-Baptiste Biot ile Félix Savart, düz bir telin alanının telden uzaklaştıkça azalışını ölçtüler; bugün her küçük tel parçasının katkısını veren yasa onların adını taşır. André-Marie Ampère ise iki paralel telden aynı yönde akım geçince tellerin birbirini çektiğini, zıt yönde geçince ittiğini gösterdi. İşin içinde tek bir mıknatıs yoktu; manyetizma, akımların birbirine uyguladığı bir kuvvetti. Ampère daha da cesur bir fikir öne sürdü: demir mıknatısların gücü de maddenin içindeki küçük dairesel akımlardan geliyor olabilirdi. Ayrıntıları onun hayal ettiği gibi çıkmadı: bugün maddenin mıknatıslığını elektronların yörünge hareketine, ama çoğunlukla <em>spin</em> denen ve klasik bir dönen akımla tam açıklanamayan içsel özelliğine bağlıyoruz. Yine de “mıknatıs, içindeki akımlardır” sezgisi ilk yaklaşım olarak işe yarar.",
     "Michael Faraday soruyu tersine çevirdi. 1821'de akım taşıyan bir telin bir mıknatısın çevresinde durmadan döndüğünü gösterdi: elektrik enerjisini harekete çeviren ilk düzenek, elektrik motorunun atası. 1831'de de değişen bir manyetik alanın bir telde akım doğurduğunu buldu; dikkat çekici olan, sabit duran bir mıknatısın hiçbir şey yapmaması, yalnızca hareket eden ya da değişen alanın akım doğurmasıydı. 1834'te Heinrich Lenz indüklenen akımın yönünü tek bir kurala bağladı: akım, kendisini doğuran değişime karşı koyacak yönde akar. 1860'larda James Clerk Maxwell bütün bu parçaları birkaç denklemde birleştirdi ve ışığın, elektrik ve manyetik alanların birbirini besleyerek ilerlediği bir dalga olduğunu çıkardı. Bugün elektriğin büyük kısmını üreten jeneratörler Faraday'ın ilkesiyle çalışır.",
     "Ampère'in paralel telleri uzun süre bir ölçü birimini de taşıdı. 2019'a kadar amper şöyle tanımlanıyordu: boşlukta 1 m arayla duran iki sonsuz uzun, ince, paralel telden geçtiğinde tellerin her metresine 2×10⁻⁷ N kuvvet uygulatan akım. Bu tanım boşluğun manyetik geçirgenliğini tam olarak μ₀ = 4π×10⁻⁷ N/A² yapıyordu. 20 Mayıs 2019'da SI birimleri yeniden tanımlandı: artık temel yük e = 1.602176634×10⁻¹⁹ C kesin bir sayıdır ve amper ondan gelir. Bedeli şu: μ₀ artık ölçülen bir nicelik. CODATA 2022 değeri 1.25663706127×10⁻⁶ N/A²; eski tanım değerinden yaklaşık on milyarda 1.3 kadar küçük, ölçüm belirsizliğiyle aynı mertebede. Sayfa bu güncel değerle hesaplar.",
@@ -30,11 +42,11 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
         "r, tel parçasından alanın ölçüldüğü noktaya uzanan vektör. Halka merkezinde μ₀I/(2R), sonsuz düz telde μ₀I/(2πd) sonucunu verir.",
     },
     {
-      heading: "Ampère yasası: yol ne olursa olsun",
-      body: "Kapalı bir yol çiz, yolu küçük adımlara böl, her adımda alanın adım boyunca bileşenini adım boyuyla çarpıp topla. <strong>Ampère yasası</strong> bu toplamın yalnızca yolun sardığı net akıma bağlı olduğunu söyler: yolun biçimi, boyu, ortalama alan şiddeti hesaba girmez. Nedeni sonsuz bir düz telde açıkça görülür: alan çembersel ve büyüklüğü μ₀I/(2πr) olduğundan, bir adımın katkısı yalnızca adımın telden görüldüğü açıya bağlıdır, B·dl = (μ₀I/2π)·dφ. İçeride kalan bir telin çevresinde açılar 2π'ye tamamlanır; dışarıdaki bir tel için ileri ve geri dönüşler birbirini götürür, toplam sıfırdır. Uzun bir solenoidin içinden ve dışından geçen dikdörtgen bir yol seçince aynı yasa B = μ₀nI sonucunu iki satırda verir.",
+      heading: "Pusulanın izini kareye çevirirsen ne korunur?",
+      body: "Telin çevresindeki çemberde bir adım at. Kırmızı uç yürüdüğün yöne bakıyorsa alanın büyüklüğünü adım boyunla çarp, tersine bakıyorsa çarpımın işaretini değiştir. Yarıçapı iki katına çıkardığında yol iki katına çıkar ama uzun bir telin alanı yarıya iner. Bir turdaki toplam aynı kalır. Şimdi yolu bir kareye dönüştür. İbre çoğu yerde yürüdüğün yöne eğik durur. Her adımda yalnızca alanın o adım yönündeki bileşenini alman gerekir. Adımlar küçüldükçe bulduğun toplam <strong>dolaşıma</strong> yaklaşır. Sabit akımlarda Ampère yasası bu toplamı yolun sardığı net akıma bağlar. Dışarıda kalan bir tel de ibreyi döndürebilir. Ancak bir tam turda o telden gelen artı ve eksi katkılar birbirini götürür.",
       formula: "∮ <span class=vec>B</span> · d<span class=vec>l</span> = μ₀ · I<sub>sarılan</sub>",
       formulaNote:
-        "Sabit akımlar için geçerlidir. Yol bir telin tam üstünden geçerse alan orada sonsuzdur ve integral tanımsız olur; sayfa bu durumda ölçüm yazmaz.",
+        "Yolu saat yönünün tersine dolaşırsan sayfadan dışarı gelen akımı pozitif al. İdeal telin tam üstünde alan tanımsız olduğu için hesap yolunu telin üzerinden geçirme.",
     },
     {
       heading: "Süperpozisyon: iki halka, uzun bir bobin",
@@ -60,7 +72,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
   ],
   lab: {
     intro:
-      "Sayfada dört sekme var: <strong>01 · Akımın alanı</strong> (düz tel, tek halka, Helmholtz çifti, sonlu solenoid), <strong>02 · Ampère yasası</strong> (düzleme dik üç tel ve biçimini seçtiğin kapalı bir yol; teller tuvalde sürüklenebilir), <strong>03 · Paralel teller</strong> ve <strong>04 · İndüksiyon</strong> (bobinden geçen mıknatıs, düzgün alanda dönen bobin, raylarda kayan çubuk). Her kartta sayfanın sayısal olarak ölçtüğü değer, kapalı formülün verdiği değer ve aradaki fark yan yana durur; fark (ölçülen − kuram)/|kuram| olarak, \"+0.20 %\" biçiminde yazılır. Her sekmenin kendi <strong>Sıfırla</strong> düğmesi var; <strong>R</strong> tuşu açık sekmeyi sıfırlar. 04'te <strong>Başlat</strong>, <strong>Sona atla</strong> ve <strong>Oynatma hızı</strong> menüsü vardır, <strong>Boşluk</strong> tuşu başlatıp duraklatır; bir ayarı değiştirmek deneyi baştan kurar. Model sınırları sayfada yazılıdır: ince teller, sabit akımlar, boşluk, demir çekirdek yok; indüksiyonda öz-indüktans yok, mıknatıs sabit hızla itilir.",
+      "<strong>Akımın alanı</strong> bölümünde düz teli seçerek uzaklıkla alanın büyüklüğünü karşılaştır. <strong>Ampère yasası</strong> bölümünde ise bu kez teli sürükle. Pusulanın çizdiği çemberi önce kareye, sonra yıldıza dönüştür. Çevrelenen akım sabitken hem ortalama alanın hem de dolaşımın korunup korunmadığını kartlardan denetle. <strong>Paralel teller</strong> bölümünde bir akımı ters çevirip kuvvetin yönüne bak. <strong>İndüksiyon</strong> bölümünde bir mıknatısı bobinden geçir. Alanın en büyük olduğu anla gerilimin en büyük olduğu an çakışıyor mu? Her bölümde <strong>Sıfırla</strong> ile ilk ayarlara dönebilirsin.",
     experiments: [
       {
         title: "Bir tel halkayı çokgenle temsil etmek",
@@ -80,7 +92,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
         observe:
           "Çember: μ₀ × 2.0001 A (fark +0.01 %), yol 3.770 m. Kare: μ₀ × 2.0000 A, yol 4.800 m, ortalama |B| 1.834 µT. Yıldız: μ₀ × 1.9990 A (−0.05 %), yol 5.872 m, ortalama |B| 2.082 µT. Yıldız ve 8 nokta: μ₀ × 1.7838 A (−10.81 %). Boyu 1.20 m olan kare tel 3'ü de içine alır: μ₀ × 10.0002 A, I<sub>sarılan</sub> 10.0 A. Yol (−1, 1)'e taşınınca ölçülen 0 T·m; ortalama |B| ise 1.075 µT, sıfır değil.",
         explain:
-          "Yol uzadıkça ve alanın güçlü olduğu yerlere yaklaştıkça ortalama |B| değişir, ama integral değişmez: her adımın katkısı yalnızca adımın telden görüldüğü açıya bağlıdır. Tablodaki tek tel satırları bunu tek tek gösterir; dışarıdaki tel 0.0000 A katkı verir. 8 noktalı yıldızın −10.81 %'lik farkı fizik değil, kaba bölme hatasıdır. Son durumda alan yolun her yerinde var, yine de toplam sıfır: Ampère yasası alanın kendisini değil, kapalı yol boyunca dolaşımını söyler.",
+          "Çemberden yıldıza geçince telin yakınından ve uzağından yürüdün. Bu yüzden ortalama alan değişti. Aynı teller içeride kaldığı sürece dolaşımın kuramsal değeri korundu. Yıldızı yalnız sekiz noktada örnekleyince %10,81’lik bir sapma oluştu. Nokta sayısını 256’ya çıkarınca farkın küçülmesi, hatanın kaynağını gösteriyor. Son konumda teller dışarıda. İbreler hâlâ dönebilir ama tur boyunca katkıların toplamı sıfır.",
       },
       {
         title: "İki tel, bir kuvvet ve eski amper",
@@ -106,8 +118,8 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
   },
   wow: [
     {
-      title: "Bir tel, bir gezegenle yarışır",
-      body: "5 amper taşıyan düz bir telin 1 santimetre ötesindeki alan B = μ₀I/(2πr) ≈ 2×10⁻⁷ T·m/A × 5 A / 0.01 m = 10⁻⁴ T, yani 100 µT'dir. Dünya'nın yüzeydeki alanı yerine göre yaklaşık 25–65 µT'dir ve pusulayı döndüren yatay bileşeni bundan da küçüktür. Yani bir santimetre mesafede sıradan bir tel, pusula iğnesi üzerinde yaklaşık 6 400 km yarıçaplı bütün gezegenden daha baskındır. Telden 10 cm uzaklaşınca alan 10 µT'ye düşer ve çoğu yerde Dünya yeniden üstün gelir.",
+      title: "Telin alanı mı daha güçlü, Dünya’nın mı?",
+      body: "5 A akım taşıyan uzun, düz bir telden 1 cm uzakta yaklaşık 100 µT, 10 cm uzakta 10 µT alan hesaplarsın. Dünya’nın yüzeyindeki alan ise konuma göre kabaca 25–65 µT. Yatay bir pusula iki alanın yatay bileşenlerinin toplamına yönelir. Deneyde iğne telin çevresindeki çembere tam teğet durmazsa yakınlardaki başka bir alanı hesaba katman gerekebilir.",
     },
     {
       title: "Tanımın kendisi on milyarda bir kaydı",
@@ -121,7 +133,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
   worked: {
     title: "Düşey raylarda düşen çubuğun limit hızı",
     prompt:
-      "Kütlesi m = 0.1 kg olan bir çubuk, aralarında L = 0.5 m bulunan iki düşey ray üzerinde sürtünmesiz kayıyor; rayların üst ucuna R = 1 Ω'luk bir direnç bağlı. Rayların düzlemine dik B = 0.5 T'lik düzgün alan var. Çubuk durgun bırakılıyor. Limit hızı, zaman sabitini ve limit hızda dirençte harcanan gücü bul (g = 9.80665 m/s²; öz-indüktans ve rayların direnci yok). Sayfada: 04 · İndüksiyon, Düzenek \"Raylarda kayan çubuk\", Çubuğun hareketi \"Düşey raylarda düşüyor\", varsayılan B, L, R, m.",
+      "0,1 kg kütleli bir çubuk, araları 0,5 m olan iki düşey rayda sürtünmesiz kayıyor. Rayların üst uçları 1 Ω dirençle bağlı. Düzleme dik alan 0,5 T. Çubuğu durgun hâlden bırak. Hangi sınır hıza, hangi zaman sabitiyle yaklaşır? O hızda dirençte harcanan gücü bul. Ray direncini ve öz indüksiyonu ihmal et. g = 9,80665 m/s² al. Sonucu İndüksiyon bölümündeki düşey raylarla sına.",
     steps: [
       "Çubuk v hızıyla düşerken devrenin alanı her saniye L·v kadar büyür, akı B·L·x olur: emk ε = BLv, akım I = BLv/R. Akım taşıyan çubuğa alan F = BIL = B²L²v/R büyüklüğünde, harekete karşı (yukarı) bir kuvvet uygular. Lenz yasasının mekanikteki yüzü budur.",
       "Newton'un ikinci yasası: m·dv/dt = mg − (B²L²/R)·v. Sağ taraf sıfır olunca hız sabitlenir: v<sub>∞</sub> = mgR/(B²L²) = (0.1 kg × 9.80665 m/s² × 1 Ω) / (0.25 T² × 0.25 m²) = 0.980665 / 0.0625 m/s ≈ 15.69 m/s. Birim denetimi: T·m = N/A olduğundan (N·Ω)/(T²·m²) = Ω·A²/N = W/N = m/s.",
@@ -130,7 +142,7 @@ window.ACELYA_DIGEST["manyetik-alan"] = {
       "Sayfayla karşılaştır: Sona atla'dan sonra zaman sabiti kartı 1.6000 s (kuram 1.6000 s), limit hız kartı 10τ sonundaki hızı 15.6899 m/s olarak, kuramı 15.6906 m/s olarak yazar; aradaki fark v<sub>∞</sub>·e⁻¹⁰ kadardır. Bu sürede çubuk yaklaşık 226 m düşer: model sonsuz uzun ve sürtünmesiz raylar varsayar.",
     ],
     result:
-      "Çubuğun sınır hızı yaklaşık 15,69 m/s, bu hıza yaklaşmanın zaman sabiti 1,6 s’dir. Sınır hızda sürat sabit kalsa da her saniye yaklaşık 15,39 J çekim potansiyel enerjisi azalır. Dirençteki ısı üretimi bu azalmayı karşılar. Böylece hareketi kuvvetlerin dengesi dışında enerjiden de denetleyebilirsin.",
+      "Çubuğun hızı 1,6 s zaman sabitiyle 15,69 m/s’ye yaklaşır. Sınır hızda aşağı yönlü ağırlığı yukarı yönlü manyetik kuvvet dengeler. Çubuk bir saniyede 15,69 m alçalırken yaklaşık 15,39 J potansiyel enerji kaybeder. Dirençte açığa çıkan ısıyı bu değerle karşılaştırabilirsin.",
   },
   misconceptions: [
     {

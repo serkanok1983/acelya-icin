@@ -146,48 +146,88 @@
   );
   add(
     "gorelilik-uzayzaman",
-    "Hareketli bir ışık saati",
-    "Hareketli saatin iki aynası arasında gidip gelen ışığı farklı gözlemcilerin bakışından izle.",
+    "Bir ışık darbesiyle zamanı ölç",
+    "Aynalar arası yarım ışık yılı. Alttaki ayna ışığı gönderip geri aldığında sayaç bir kez ilerleyecek. Alttaki cetvelde yatay yer değiştirmeyi izle.",
     [
-      ["İki ayna kur", "Saatin kendi çerçevesinde ışık iki paralel ayna arasında dik gidip gelir."],
-      [
-        "Işık izini çiz",
-        "Yerdeki gözlemci aynı darbeyi eğik bir yol üzerinde görür. Aynalar, ışık yol alırken sağa kaymıştır.",
-      ],
-      [
-        "Bir turu karşılaştır",
-        "Her eylemsiz gözlemci ışık için aynı sürati ölçer. Daha uzun ışık yolu, yerdeki gözlemci için daha uzun tik süresi demektir.",
-      ],
+      ["İlk izi bırak", "Saat sağa doğru ışık hızının %60’ıyla gidiyor. Yerdeki gözlemciye göre ışık üst aynaya ulaşıncaya kadar aynanın kendisi de ilerler."],
+      ["Üçgeni ölç", "Üst aynaya varışta çizilen üçgende yatay kenar 0,375, düşey kenar 0,5 ışık yılı. Işığın izlediği köşegeni Pisagor bağıntısıyla bul."],
+      ["Dönüşü ekle", "İkinci yarıda da ışık 0,625 ışık yılı yol alır. Gönderme ve geri alma yerlerindeki eşzamanlı saatlerin gösterdiği zamanları çıkar."],
     ],
     (p, t) => {
-      const drift = p.choice ? 0 : 355,
-        dx = drift * t,
-        x = 163 + dx,
-        u = t * 2,
-        y = 273 - 153 * (1 - Math.abs(u - 1));
-      p.line(x - 41, 114, x + 41, 114, sky, 6);
-      p.line(x - 41, 278, x + 41, 278, sky, 6);
-      p.dash(x, 121, x, 270, dim);
-      p.trace((v) => [163 + drift * v, 273 - 153 * (1 - Math.abs(2 * v - 1))], 0, t, sun, 3);
-      p.glow(x, y, 9, sun);
-      p.arrow(143, 326, 612, 326, faint, 2);
-      p.text(622, 79, p.choice ? "Saat çerçevesi" : "Zemin çerçevesi", 19, faint);
+      // Bir ışık yılı 336 birim. İki filmde de t, seçilen gözlemcinin ölçtüğü tam sürenin kesri.
+      const ground = !p.choice, L = 336, T = ground ? 1.25 : 1;
+      const origin = ground ? 112 : 238, dx = ground ? .75 * L : 0;
+      const x = origin + t * dx, y = 266 - .5 * L * (1 - Math.abs(2 * t - 1));
+      const half = origin + dx / 2, elapsed = t * T;
+      p.text(233, 38, ground ? "Zemindeki saatler" : "Aynanın yanındaki saat", 23);
+      // İkinci çerçevede zemin sola gider. Hareket eden bir cetvelin ölçeğini kullanmıyoruz.
+      const shift = ground ? 0 : -.6 * L * elapsed;
+      for (const i of seq(22)) {
+        const xx = 112 + (i - 4) * 31.5 + shift;
+        if (xx < 38 || xx > 437) continue;
+        p.line(xx, 309, xx - 10, 320, dim, 3);
+      }
+      p.line(33, 308, 437, 308, faint, 3);
+      p.line(38, 80, 437, 80, dim, 1);
+      if (ground) {
+        p.path([[origin,266],[x,y],[x,266]], null, 0, "#6de1d41e");
+        if (t >= .5) {
+          p.path([[origin,266],[half,98],[half,266]], null, 0, "#ffd77a27");
+          p.dash(half,98,half,266,faint);
+          p.path([[half-14,266],[half-14,252],[half,252]],faint,2);
+        }
+        p.dash(origin,266,x,266,sea);
+      }
+      p.dash(x,98,x,266,faint);
+      const mirror = (a,b) => {
+        for (const side of [-1,1]) {
+          const yy = side === 1 ? 266 : 98;
+          p.box(a-39, yy+side*10-5, 78,10, b ? water : deep, b ? sky : dim);
+          p.line(a-36,yy+side*4,a+36,yy+side*4,b ? white : dim, 3);
+        }
+      };
+      if (ground && t > .33) mirror(origin,false);
+      mirror(x,true);
+      if (t < .5) p.line(origin,266,x,y,sun,4);
+      else {
+        p.line(origin,266,half,98,sun,4);
+        p.line(half,98,x,y,sea,4);
+        p.dot(half,98,5,sun);
+      }
+      p.glow(x,y,11,t < .5 ? sun : sea);
+      p.dot(x,y,3,white);
+      p.line(origin,301,origin,316,sun,4);
+      p.line(origin,308,x,308,sea,4);
+      p.dot(x,308,6,sea,white);
+      p.text(236,354,"Yatay yer değiştirme  " + fmt(t * dx / L,3) + " ı.y.",21,sea);
+      p.box(460,24,317,352,deep,dim,17);
+      p.text(618,55,"Işığın aldığı yol",22);
+      const leg = ground ? .625 : .5;
+      for(const i of [0,1]) {
+        const d = leg * phase(t,i/2,(i+1)/2), col = i ? sea : sun, yy = 102 + i * 80;
+        p.text(485,yy,i ? "Dönüş" : "Gidiş",20,faint,"left");
+        p.text(752,yy,fmt(d,3)+" ı.y.",22,col,"right");
+        p.box(486,yy+19,264,10,dim);
+        p.box(486,yy+19,d*400,10,col);
+        p.line(686,yy+14,686,yy+34,white,2);
+      }
+      p.text(618,247,"Beyaz çizgi  0,5 ışık yılı",19,faint);
+      p.line(488,276,750,276,dim,2);
+      p.text(618,306,"Geçen süre",20,faint);
+      p.text(618,344,fmt(elapsed,3)+" yıl",30,white);
     },
     {
       label: "Saati izleyen gözlemci",
       options: ["Zeminde duran", "Saatle birlikte giden"],
       results: [
-        "Zeminden bakıldığında aynalar hareket eder ve ışığın izi iki eğik parçadır.",
-        "Saatle giden gözlemci aynaları durgun görür. Işık aynı iki yansıma arasında düşey bir yol izler. İki sahne tam bir atımı gösterir.",
+        "Işık ilk aynaya 0,75 ışık yılı ileride döndü. Eğik yolun iki parçası 0,625’er ışık yılı. Yerdeki saatlere göre bir tam gidiş dönüş 1,25 yıl sürdü.",
+        "Gönderme ve geri alma aynı yerde oldu. Işık yukarı ve aşağı 0,5’er ışık yılı gitti. Aynayla birlikte giden saatte 1 yıl geçti.",
       ],
-      captions: [
-        null,
-        [
-          "Gözlemci saatle birlikte hareket ettiğinde aynalar aynı yatay konumda kalır.",
-          "Işık saatin dinlenim çerçevesinde dikey olarak gider ve geri döner.",
-          "Saatle giden gözlemci aynaları durgun görür. Işık aynı iki yansıma arasında düşey bir yol izler. İki sahne tam bir atımı gösterir.",
-        ],
-      ],
+      captions: [null, [
+        "Alt aynanın yanında gidiyorsun. Yerdeki çizgiler sola kayıyor. Işık ilk işaretin üzerinden ayrılırken aynaların birbirine göre konumu nasıl değişiyor?",
+        "Üst aynaya vardığında ışık yarım ışık yılı yol aldı. Gidiş şeridinin ucu beyaz çizgide. Geri dönerken bu kez hangi çizgiyi izleyecek?",
+        "Dönüş izi gidiş izini örtüyor. Yarım ışık yılı yukarı, yarım ışık yılı aşağı. Tek saatin iki okumasını çıkardığında bir yıl bulursun.",
+      ]],
     },
   );
   add(
@@ -326,60 +366,70 @@
   );
   add(
     "kepler-yasalari",
-    "Eşit sürelerde taranan dilimler",
-    "Gezegenin yörüngesinde eşit süreyle taranan iki alan dilimini karşılaştır. Yörünge biçimi yayların uzunluğunu nasıl değiştirir?",
+    "Bir gezegen, iki eşit süre",
+    "Aynı yörüngenin iki kaydını üst üste izle. Sarı iz Güneş’e en yakın yerden, turkuaz iz en uzak yerden başlıyor. Küçük beyaz noktalar eşit zaman aralıklarını gösteriyor.",
     [
-      ["Odağı yerleştir", "Güneş elipsin odağındadır. Çizilen yarıçap gezegenin bulunduğu noktaya uzanır."],
-      [
-        "Yakın geçişi izle",
-        "Gezegen Güneş’e yakınken eşit sürede daha uzun bir yay alır ve kısa yarıçapıyla geniş açılı bir dilim tarar.",
-      ],
-      [
-        "Uzak dilimi karşılaştır",
-        "Uzakta yarıçap uzar, açı küçülür. Kepler’in ikinci yasasında eşit zaman dilimleri eşit alan tarar.",
-      ],
+      ["İki kaydı başlat", "İki çekim arasında yarım tur var. Sarı iz kısa bir yarıçapla başlıyor. İlk beyaz noktaların aralıklarını karşılaştır."],
+      ["Yayları aç", "Her yayı sağda düz bir şerit gibi ölç. Turkuaz yarıçap daha uzun, fakat daha dar bir açı tarıyor. Sence bu iki etki birbirini ne ölçüde dengeler?"],
+      ["Dilimleri ölç", "Her çekim bir turun sekizde biri kadar sürdü. Renkli dilimlerin alanını bütün elipsin alanına böl. Yayları da aynı oranda mı?"],
     ],
-    (p, t) => {
-      const e = p.choice ? 0 : 0.5,
-        a = 226,
-        b = a * Math.sqrt(1 - e * e) * 0.58,
-        cx = 400,
-        cy = 193,
-        star = [cx - a * e, cy];
-      const pt = (u) => {
-        const M = tau * u;
-        let E = M;
-        for (let k = 0; k < 7; k++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-        return [cx - a * Math.cos(E), cy + b * Math.sin(E)];
+    (p,t) => {
+      const e = p.choice ? 0 : .5, a = 155, b = a * Math.sqrt(1-e*e);
+      const cx=202, cy=200, sunX=cx+a*e;
+      // İki kaydın zamanı aynı oranda ilerler. Her ikisinde de M = E − e sin E.
+      const anomaly = m => {
+        let E=m;
+        for(let j=0;j<6;++j) E-=(E-e*Math.sin(E)-m)/(1-e*Math.cos(E));
+        return E;
       };
-      p.ellipse(cx, cy, a, b, null, dim, 3);
-      for (const [u, col] of [
-        [0, "#a4763e"],
-        [0.5, "#37696b"],
-      ]) {
-        const n = phase(t, u, u + 0.11);
-        if (n) p.path([star, ...seq(26).map((i) => pt(u + (0.11 * n * i) / 25))], null, 0, col);
+      const pos = E => [cx+a*Math.cos(E),cy-b*Math.sin(E)];
+      for(const j of seq(44)) p.dot(25+(j*107)%367,17+(j*53)%361,j%3===0?1.6:1,dim);
+      p.ellipse(cx,cy,a,b,null,faint,2);
+      p.line(cx-a-16,cy,cx+a+16,cy,dim,1);
+      p.line(cx,cy-6,cx,cy+6,faint,2);
+      p.text(590,36,"Turun geçen kısmı   %" + fmt(t*12.5,2),22);
+      for (const k of [0,1]) {
+        const m0 = Math.PI*k, M=m0+tau*t/8, end=anomaly(M);
+        const col = k?sea:sun, y=86+146*k;
+        const path=seq(65).map(j=>pos(mix(m0,end,j/64)));
+        const arc=path.reduce((s,v,j)=>j ? s+Math.hypot(v[0]-path[j-1][0],v[1]-path[j-1][1]) : 0,0);
+        const area=(end-e*Math.sin(end)-m0)/tau;
+        p.path([[sunX,cy],...path],null,0,col+"40");
+        p.line(sunX,cy,...path[0],col,2);
+        p.line(sunX,cy,...pos(end),col,2);
+        p.path(path,col,5);
+        for (let j=0;j<=t*8;j++) p.dot(...pos(anomaly(m0+tau*j/64)),3.8,white);
+        const [x,y1]=pos(end);
+        p.glow(x,y1,13,col);
+        p.dot(x,y1,7,col,white);
+        p.text(420,y,p.choice ? (k ? "Soldan" : "Sağdan") : (k ? "Günöteden" : "Günberiden"),22,col,"left");
+        p.text(765,y,fmt(arc/a,3)+" AU",22,white,"right");
+        p.box(420,y+21,344,13,deep,dim);
+        p.box(420,y+21,arc/a*244,13,col);
+        for(let j=1;j<=5;j++)p.line(420+61*j,y+19,420+61*j,y+36,white,1.5);
+        p.text(420,y+64,"Alan payı",20,faint,"left");
+        p.text(765,y+64,"%"+fmt(area*100,2),22,col,"right");
+        for(let j=0;j<8;j++) {
+          p.box(420+43*j,y+86,38,15,deep,dim);
+          p.box(420+43*j,y+86,38*phase(64*area,j,j+1),15,col);
+        }
       }
-      p.line(...star, ...pt(t), faint, 2);
-      p.glow(...star, 14, sun);
-      p.dot(...pt(t), 9, sea, white);
-      p.text(397, 340, "İki dilimin süresi de periyodun %11’i", 20, white);
+      p.glow(sunX,cy,17,sun);
+      p.dot(sunX-2,cy-2,6,white);
+      p.text(590,366,"Yayda her aralık  0,25 AU",20,faint);
     },
     {
-      label: "Yörünge biçimi",
-      options: ["Dışmerkezlik 0,5", "Dairesel yörünge"],
-      results: [
-        "Elipste yıldıza yakın yay daha uzundur. Eş süredeki iki dilimin alanı yine aynıdır.",
-        "Dairesel yörüngede yıldız merkezde kalır. Eş süredeki alanlar, açılar ve yay uzunlukları eşit olur.",
+      label:"Yörünge biçimi",
+      options:["Dışmerkezlik 0,5","Dairesel yörünge"],
+      results:[
+        "Sarı yay daha uzun. İki dilimin de alanı elipsin %12,5’i. Güneş’e yakın geçişteki kısa yarıçapı gezegenin daha geniş bir açı taraması dengeliyor.",
+        "Yıldız çemberin merkezinde. İki iz de 45° dönüp yaklaşık 0,785 AU uzadı. İki dilim de dairenin %12,5’ini kaplıyor.",
       ],
-      captions: [
-        null,
-        [
-          "Yörünge izdüşümü çizimde basık görülür. Daire koşulunda yıldız yolun merkezindedir.",
-          "Eş süre tutulan iki yayı karşılaştır. Yıldıza uzaklık bu yörüngede sabittir.",
-          "Dairesel yörüngede yıldız merkezde kalır. Eş süredeki alanlar, açılar ve yay uzunlukları eşit olur.",
-        ],
-      ],
+      captions:[null,[
+        "Aynı gezegeni çemberin karşılıklı iki noktasında filme al. Güneş artık merkezde. Her iki kayıt için başlangıç uzaklığı 1 astronomik birim (AU).",
+        "Beyaz işaretlerin aralıklarını karşılaştır. Yarıçap sabitken eşit sürelerde eşit açılar taranıyor. İki yay ölçüsü nasıl değişiyor?",
+        "Bir tam tur 360°. İki çekimde de aynı süre geçti. Çember üzerindeki izlerin uzunluğunu ve her bir dilimin alan payını oku.",
+      ]],
     },
   );
   add(

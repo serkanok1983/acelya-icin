@@ -6,21 +6,33 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Yer'in 4,5 milyar yıllık tarihini kimse görmedi; yine de onu yüzde bir dolayında bir belirsizlikle biliyoruz. Katmanların sırası ve kayaçlardaki radyoaktif saatler bunu nasıl başarıyor?",
+    "Bir kristalde iki farklı öyküsü olan sarı noktaları say. Başlangıçtan kalanlarla sonradan oluşanları ayırınca kayacın yaşı nasıl değişiyor?",
   hook:
-    "Bütün Yer tarihini tek bir güne sıkıştır: gece yarısı ilk katılar oluşuyor. Hayvan çeşitliliğinin patladığı Kambriyen ancak akşam 21:10'da başlıyor, dinozorlar 23:39'da siliniyor ve insanın bütün geçmişi son altı saniyeye sığıyor. Bu saati kuran sayılar nereden geliyor?",
-  predict: "İki yarı ömür sonunda kaç ürün atomu sayarsın, kaçı sonradan oluşmuştur?",
+    "İki kristalin büyütülmüş çizimlerine bakıyorsun. İkisinde de 16 mavi nokta var. Sarı noktaları sayınca birinde 48, ötekinde 56 buluyorsun. Daha çok sarı nokta gördüğün kristal daha mı yaşlı? İlk günün fotoğrafına ulaşabilseydin neye bakardın?",
+  predict: "İki yarı ömür sonra kristalde kaç sarı nokta görürsün? Bunların kaçını saati başlattığın andan sonraki dönüşümlere bağlayabilirsin?",
   transfer: {
     prompt: "Bir kayaçta, sistem kapandığı sırada bulunan ana izotopun sekizde biri kalmış. Başlangıç miktarı iki kat büyük olsaydı aynı orana ulaşmak daha uzun sürer miydi?",
     answer: "Her yarı ömürde kalan miktar yarıya iner. Yarım, dörtte bir ve sekizde bir oranlarına üç yarı ömürde ulaşılır. Başlangıçtaki atom sayısını iki katına çıkarmak bu oranların takvimini değiştirmez."
   },
   bigIdea:
-    "Kayaçlar iki tür tarih taşır: katmanların birbirine göre <strong>sırası</strong>, hiç tanık olmadığımız olayları dizmemizi sağlar; <strong>radyoaktif saatler</strong> ise bu sırayı yıllara bağlar. İzokron ve konkordiya gibi yöntemler, saatin bozulup bozulmadığını da verinin kendisinden okur.",
+    "Bir <strong>yarı ömür</strong> geçtiğinde başlangıçtaki ana atomların ortalama yarısı kalır. Yaşı hesaplarken sonradan oluşan ürünle başlangıçta zaten bulunan ürünü ayırman gerekir. Birlikte oluşmuş mineraller, ilk günün kaydını bulamadığında bu ayrımı yapmana yardımcı olur.",
+  moments: {
+    "Ürün başlangıçta yok": {
+      "at": 500,
+      "question": "İlk yarı ömür bittiğinde iki renk eşit sayıda. İkinci yarı ömürde neden 32 yeni sarı nokta daha beklemiyorsun?",
+      "description": "32 mavi atom kaldı. Gelecek yarı ömürde bunların ortalama yarısı, yani 16 tanesi daha ürüne dönüşür."
+    },
+    "Başlangıçtan kalan 8 ürün": {
+      "at": 500,
+      "question": "İlk yarı ömür bittiğinde tüm ürünler çubuğu yeni ürünler çubuğundan kaç birim uzun? Kristalde bu farkı nerede görüyorsun?",
+      "description": "40 sarı noktanın 32’si yeni. Çubuklar arasındaki 8 birimlik fark, alt sırada beyaz halkaların içindeki ilk ürünlerden geliyor."
+    }
+  },
   story: [
     "1669'da Danimarkalı Nicolas Steno, <em>Dissertationis prodromus</em> adlı kısa çalışmasında bugün apaçık görünen bir kuralı yazdı: bozulmamış bir katman dizisinde alttaki katman üstteki katmandan eskidir (<strong>üst üste gelme</strong>). Bir yüzyıl sonra İskoç James Hutton daha cesur bir adım attı. 1788'de <em>Transactions of the Royal Society of Edinburgh</em>'de yayımlanan kuramına göre kayaçlar bugün gözümüzün önünde işleyen yavaş aşınma, çökelme ve yükselme süreçleriyle oluşmuştu; bunun için akıl almaz uzun bir zaman gerekiyordu. Makalesi ünlü bir cümleyle biter: başlangıcın hiçbir izini, sonun hiçbir belirtisini bulamıyoruz. Aynı yıl John Playfair ve James Hall ile bir tekne gezisinde, İskoçya kıyısındaki Siccar Point'te dik duran eski katmanların üstüne yatay olarak oturmuş genç katmanları, yani bir <strong>açısal uyumsuzluğu</strong> gördü: iki ayrı çökelme, arada bir eğilme ve uzun bir aşınma.",
     "Sıranın kıtalar boyunca okunabilmesi bir maden ölçücüsüne borçludur. William Smith, 1790'larda Somerset'teki bir kömür ocağında katmanları incelerken her katmanın kendine özgü fosillerle tanınabildiğini ve fosil topluluklarının hep aynı sırayla dizildiğini gördü (<strong>fauna ardışıklığı</strong>). 1815'te yayımladığı <em>A delineation of the Strata of England and Wales, with part of Scotland</em> adlı haritası, katmanları ülke ölçeğinde izledi ve ona 'Strata Smith' adını kazandırdı. Charles Lyell 1830–1833'te üç cilt hâlinde çıkan <em>Principles of Geology</em>'de Hutton'ın yaklaşımını sistemli bir öğretiye dönüştürdü; sonradan 'bugün geçmişin anahtarıdır' diye özetlenecek olan tekdüzecilik budur. Kitabın ilk cildi, Aralık 1831'de Beagle'la yola çıkan genç Charles Darwin'in yanındaydı.",
     "Peki ne kadar uzun? 1862'de Lord Kelvin, Yer'in sıcak bir küreden soğuduğunu varsayarak 20 ile 400 milyon yıl arasında bir yaş hesapladı; 1897'de bunu 20–40 milyon yıla, 'büyük olasılıkla 20'ye daha yakın' bir değere indirdi. Lyell gibi jeologlar ve evrim için zaman arayan Darwin bu sayılara ikna olmadı. Çözüm fizikten geldi: Henri Becquerel 1896'da radyoaktiviteyi buldu. Kelvin'in hesabı ne radyoaktif bozunmanın ürettiği ısıyı ne de Yer'in içindeki konveksiyonu hesaba katıyordu. Radyoaktivite aynı zamanda bir saatti: Ernest Rutherford 1904'ün sonunda helyum birikimini saat olarak önerdi ve elindeki bir kayaca 40 milyon yıl yaş verdi; Bertram Boltwood 1907'de uranyum minerallerindeki kurşundan 410 milyon ile 2,2 milyar yıl arası yaşlar yayımladı. Genç Arthur Holmes 1911'de Seylan'dan gelen en yaşlı örneğine yaklaşık 1,6 milyar yıl verdi ve bunu 1913'te, 23 yaşında, <em>The Age of the Earth</em> kitabında savundu; 1927'de Yer için 1,6 ile 3 milyar yıl arasını önerdi.",
-    "Son adımı 1956'da Clair Patterson attı: Canyon Diablo dahil birkaç göktaşının kurşun izotoplarından Yer'in yaşını 4,55 ± 0,07 milyar yıl buldu. Bugünkü değer 4,54 ± 0,05 milyar yıldır. Derin zaman, yaşamın tarihini de yeniden okuttu. 1980'de Luis ve Walter Alvarez, Frank Asaro ve Helen Michel, Kretase ile Paleojen'i ayıran ince kil katmanında, incelenen üç kesitte normalin yaklaşık 20, 30 ve 160 katı iridyum buldu ve bunu büyük bir göktaşı çarpmasına bağladı; Meksika'daki yaklaşık 180 km'lik Chicxulub krateri 1990'ların başında ortaya çıktı. İki yıl sonra, 1982'de Philip Signor ve Jere Lipps, fosil kaydının bir yok oluşu neden olduğundan daha yavaş gösterebileceğini açıkladı. Laboratuvarın son iki sekmesi bu iki fikrin üzerine kurulu.",
+    "Bir tek kayacın saati, bütün gezegenin yaşını verebilir mi? Kayacın eriyip yeniden kristalleşmesi o saati çok sonra başlatmış olabilir. Clair Patterson, Dünya ile aynı erken tarihin izlerini taşıyan göktaşlarına yöneldi. 1956’da Canyon Diablo dâhil birkaç göktaşındaki kurşun izotoplarını karşılaştırarak Dünya için 4,55 ± 0,07 milyar yıllık bir yaş buldu. Bu ölçümün ardında, başlangıçtaki kurşunla sonradan oluşanı birbirinden ayırma sorusu vardı. Aynı zorluğu animasyonda beyaz halka takılı sarı atomlarla görebilirsin. Gerçek bir kristalde böyle halkalar yok. Hangi atomun ne zaman oluştuğunu tek tek bilmeden de birden çok örneğin birlikte verdiği bilgiden yararlanabilirsin.",
   ],
   core: [
     {
@@ -29,11 +41,11 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
         "Bir yol yarmasında kesite bakan jeolog, birkaç basit kuralla olayları dizer. <strong>Üst üste gelme:</strong> bozulmamış dizide alttaki eskidir. <strong>İlk yataylık:</strong> çökeller yatay birikir; eğik bir katman sonradan eğilmiştir. <strong>Kesme ilişkisi:</strong> bir katmanı kesen fay ya da dayk ondan gençtir. <strong>Kapanım:</strong> bir kayacın içindeki çakıl, o kayaçtan eskidir. <strong>Uyumsuzluk:</strong> bir aşınma yüzeyi kayıtta bir boşluktur; altındakileri keser, üstüne çökelenler ondan gençtir. <strong>Fauna ardışıklığı</strong> ise uzak kesitleri birbirine bağlar. Bu ilkeler sıra verir, yıl vermez; bir katmanın kaç yılda biriktiği çoğu zaman bilinmez. Ayrıca her olay çifti sıraya konamaz: birbirine hiç değmeyen iki olayın sırası kesitten çıkmaz.",
     },
     {
-      heading: "İzokron: başlangıç miktarını bilmeden yaş bulmak",
+      heading: "Bir mineraldeki eksiği öteki nasıl tamamlar?",
       body:
-        "Basit yaş formülü, kayaç oluştuğunda içinde hiç ürün çekirdeği olmadığını varsayar. Rb–Sr sisteminde bu doğru değildir: magmada zaten ⁸⁷Sr vardır. İzokron bu sorunu ustaca aşar. Aynı magmadan aynı anda katılaşan mineraller aynı ⁸⁷Sr/⁸⁶Sr oranıyla doğar, ama içlerindeki Rb miktarı farklıdır. Zaman geçtikçe her mineral, Rb'siyle orantılı ⁸⁷Sr kazanır: noktalar başta yatay olan bir doğru üzerinde kalır, doğru yalnız döner. Bugünkü <strong>eğim</strong> yalnız zamana bağlıdır; <strong>kesişim</strong> ise başlangıç oranını kendiliğinden verir. Koşullar: örnekler aynı kökenden gelmeli, başlangıçta aynı bileşimde olmalı ve sistem o günden beri kapalı kalmalı.",
+        "İlk kristalde 16 ana atoma 48 yeni ürün ekleyince başlangıçta 64 ana atom olduğunu bulursun. İkincide 56 ürünün tamamını yeni saysan başlangıçta 72 ana atom varmış gibi hesap yaparsın. Yaşı gereğinden büyük bulursun. Gerçek bir kayaçta başlangıç ürününü ayırmanın bir yolu <strong>izokron</strong> yöntemidir. Birlikte oluşmuş minerallerin başlangıçtaki ⁸⁷Sr/⁸⁶Sr oranları aynı, rubidyum miktarları farklı olsun. Rubidyumca zengin mineral geçen sürede daha fazla ⁸⁷Sr kazanır. Her mineral için yatayda bugünkü ⁸⁷Rb/⁸⁶Sr, düşeyde ⁸⁷Sr/⁸⁶Sr oranını göster. Mineraller aynı anda kapanmış ve o günden beri bu izotopları alıp vermemişse noktalar bir doğruya yaklaşır. Doğrunun düşey ekseni kestiği yer başlangıç oranını, eğimi ise geçen süreyi verir.",
       formula: "⁸⁷Sr/⁸⁶Sr = (⁸⁷Sr/⁸⁶Sr)<sub>0</sub> + (⁸⁷Rb/⁸⁶Sr)·(e<sup>λt</sup> − 1)  ⇒  t = ln(1 + m)/λ",
-      formulaNote: "y = b + m·x biçiminde bir doğru: m eğim, b başlangıç oranı. λ = ln 2 / T½; sayfa ⁸⁷Rb için 48,8 milyar yıl alır, yani λ = 1,42·10⁻¹¹ /yıl: IUGS'nin 1977'den beri kullanılan uzlaşım değeri.",
+      formulaNote: "m doğrunun eğimi, λ bozunma sabiti. Atölyede ⁸⁷Rb için 48,8 milyar yıllık yarı ömürle λ = ln 2 / T½ ≈ 1,42 × 10⁻¹¹ yıl⁻¹ alınıyor. Yaş bulurken hangi yarı ömrü kullandığını belirt.",
     },
     {
       heading: "MSWD: saat bozulmuş mu?",
@@ -59,14 +71,14 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
   ],
   lab: {
     intro:
-      "<a href='#iki-mineral'>Aynı tabakadaki iki mineral iki ayrı yaş mı veriyor?</a> Laboratuvar beş sekmedir. <strong>01 · Jeolojik zaman ölçeği</strong>, ICS çizelgesinin Haziran 2026 sürümünü (v2026/06) yakınlaştırılabilir bir şerit olarak gösterir; bir birime dokununca tabanı, belirsizliği, süresi ve tek güne sığdırılmış hâli görünür. <strong>02 · Göreli tarihleme</strong>de üç kesitin olaylarını ▲ ▼ düğmeleriyle en eskiden en gence dizersin. <strong>03 · İzokron ve konkordiya</strong>da bir Rb–Sr izokronunu kendi doğrunla uydurur, zirkonların kurşun kaybını konkordiyada geri sarar ve <strong>Tarihlenecek yaş</strong> kaydırıcısıyla hangi saatin işe yaradığına bakarsın. <strong>04 · Fosil kaydının yanlılığı</strong>, ani bir yok oluşu rastgele korunmayla örnekler. <strong>05 · Derin zamanı hisset</strong>te önce tahmin eder, sonra <strong>Kontrol et</strong>'e basarsın. Her sekmenin <strong>Sekmeyi sıfırla</strong> düğmesi var. Kesitlerin, izokron örneklerinin ve fosil benzetiminin sayıları öğretim için kurulmuştur, gerçek bir kayaçtan değildir.",
+      "<a href='#iki-mineral'>Aynı tabakadaki iki mineral iki ayrı yaş mı veriyor?</a> Önce bu soruyu çöz. <strong>Jeolojik zaman ölçeği</strong> üzerinde bir aralık seçip onu tek bir gün içinde bul. <strong>Göreli tarihleme</strong> bölümünde kesitteki olayları eskiden yeniye diz. Ardından <strong>İzokron ve konkordiya</strong> bölümünde mineral noktalarından geçen doğrunun eğimini ayarlayıp başlangıç oranıyla yaşı birbirinden ayır. <strong>Fosil kaydının yanlılığı</strong> bölümünde ani bir yok oluşun eksik fosil kayıtlarına nasıl yansıdığını gözle. <strong>Derin zamanı hisset</strong> bölümündeki tahminlerini sınarken bu örneklerin öğretim için üretildiğini aklında tut.",
     experiments: [
       {
         title: "Başlangıç oranı gerekmez",
         predict: "Kayacın başlangıçtaki ⁸⁷Sr/⁸⁶Sr oranını bilmeden yaşını bulabilir misin? Her mineral için ayrı ayrı 0,7000 varsayarsan yaşlar birbirini tutar mı?",
-        do: "03'te varsayılan kayaçla (Gerçek yaş t 1500 Ma, başlangıç 0,704, 7 örnek) <strong>Ölçüm hatası σ</strong> kaydırıcısını 0'a çek. En iyi uyum kartlarını ve altındaki model yaşı tablosunu oku; sonra <strong>Geçmişi göster</strong>'i aç.",
+        do: "<strong>İzokron ve konkordiya</strong> bölümünde 7 örnekli kayacı aç. Yaş 1.500 milyon yıl, başlangıç oranı 0,704 iken <strong>Ölçüm hatası σ</strong> değerini sıfırla. En iyi uyum doğrusu ile alt tablodaki tekil yaşları karşılaştır. <strong>Geçmişi göster</strong> seçeneğini aç.",
         observe: "En iyi uyum 1500 ± 0 Ma ve başlangıç oranı 0,7040 verir. Oysa 0,7000 varsayımıyla hesaplanan tek tek model yaşları 3614 Ma'dan 1518 Ma'ya yayılır; en çok sapan, en az Rb'li örnektir. Geçmiş açılınca t = 0'daki yatay doğru ve noktaların eğimi −1 olan yolları görünür.",
-        explain: "Kesişim başlangıç oranını kendisi verir, eğim yalnız zamana bağlıdır. Az Rb'li bir mineralde biriken ⁸⁷Sr çok azdır; başlangıç oranındaki küçük bir yanlış onun yaşını yüzlerce milyon yıl kaydırır. İzokron bu varsayıma hiç dayanmadığı için bu duyarlılıktan kurtulur.",
+        explain: "İlk oranı 0,7000 seçince minerallerin her birine gerçekte oluşandan fazla ürün yazdın. Bu fazlalık, az rubidyum içeren mineraldeki küçük artışın büyük bir bölümüne denk geliyor. Bu yüzden en çok onun yaşı sapıyor. İzokron başlangıç oranını ölçümlerden çıkarıyor. Bunun için örneklerin ortak bir başlangıç oranını paylaşması gerekiyor.",
       },
       {
         title: "Açık sistem MSWD'yi patlatır",
@@ -103,15 +115,15 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
         "Kelvin 1897'de Yer'e en fazla 40 milyon yıl, büyük olasılıkla 20 milyon yıl dolayında bir yaş biçti. Yalnız on altı yıl sonra 23 yaşındaki Arthur Holmes, radyoaktif saatlerle en eski kayaçlara 1,6 milyar yıl verdi. Bugünkü değer olan 4,54 milyar yıl, Kelvin'in yakın durduğu 20 milyon yılın iki yüz katından fazladır.",
     },
     {
-      title: "Bir saniyede 52 900 yıl",
+      title: "Bir saniyeye kaç yıl sığar?",
       body:
-        "4567 milyon yılı 24 saate sıkıştırınca bir saniye yaklaşık 52 900 yıla, bir dakika 3,2 milyon yıla karşılık gelir. Prekambriyen günün %88'ini kaplar; Kambriyen 21:10:06'da başlar, Kretase–Paleojen yok oluşu 23:39:11'dedir. Homo sapiens'in en az 300 bin yıllık geçmişi 23:59:54'ten sonraya, Holosen'in 11 700 yılı bir saniyenin beşte birine sığar.",
+        "4.567 milyon yıllık bir zaman çizgisini 24 saate kısalt. Bir saniye yaklaşık 52.900 yıl tutar. İlk yaygın hayvan çeşitlenmesinin görüldüğü Kambriyen, bu ölçekte ancak akşam dokuzu geçince başlar. Son 300 bin yılı işaretlemek için gece yarısından yaklaşık 5,7 saniye geriye gitmen yeter. Son 11.700 yılı işaretlemek istesen bir saniyenin dörtte birinden küçük bir aralık bulman gerekir.",
     },
   ],
   worked: {
     title: "Yedi mineralden bir granit yaşı",
     prompt:
-      "Bir granitin yedi mineralinden ölçülen ⁸⁷Rb/⁸⁶Sr ve ⁸⁷Sr/⁸⁶Sr değerlerine en küçük kareler doğrusu uyduruluyor: eğim m = 0,02155, kesişim b = 0,7038. ⁸⁷Rb'nin yarı ömrü 48,8 milyar yıl. Kayacın yaşını bul; sonra yarı ömür kaynağının ve başlangıç oranı varsayımının yaşı ne kadar etkilediğini hesapla.",
+      "Bir granitteki yedi mineralin ölçümlerine en küçük kareler yöntemiyle bir doğru yerleştirdin. Eğimi 0,02155, düşey ekseni kestiği değer 0,7038. ⁸⁷Rb’nin yarı ömrünü 48,8 milyar yıl alırsan kayacı kaç yaşında bulursun? Yarı ömür seçiminin ve başlangıç oranındaki küçük bir hatanın sonuçlarını karşılaştır.",
     steps: [
       "Bozunma sabiti: λ = ln 2 / T½ = 0,6931 / (48,8·10⁹ yıl) = 1,420·10⁻¹¹ /yıl.",
       "İzokron denklemi y = b + x(e<sup>λt</sup> − 1) olduğundan eğim m = e<sup>λt</sup> − 1, yani t = ln(1 + m)/λ. ln(1,02155) = 0,02132; t = 0,02132 / (1,420·10⁻¹¹ /yıl) ≈ 1,501·10⁹ yıl = 1501 Ma. Başlangıç ⁸⁷Sr/⁸⁶Sr oranı doğrudan kesişimdir: 0,7038. Sayfanın varsayılan kayacı tam bu değerleri verir: 1501 ± 2 Ma ve 0,7038.",
@@ -120,7 +132,7 @@ window.ACELYA_DIGEST["derin-zaman-ve-radyometrik-tarihleme"] = {
       "Sayfada dene: 03'te <strong>En iyi doğruya götür</strong> eğimi 0,0216'ya yuvarlar; senin doğrunun yaşı bu yuvarlamayla birkaç milyon yıl yukarı kayar. Bu, son basamağın bile yaşta görünür olduğunu gösterir.",
     ],
     result:
-      "Yedi mineralin doğrusundan yaklaşık 1.501 milyon yıl ve başlangıç stronsiyum oranı 0,7038 çıkar. Başlangıç oranı doğrunun dikey ekseni kestiği yerden, yaş ise eğimden gelir. Mineraller başlangıçta aynı oranı paylaşmadıysa ya da sonradan sistem madde alışverişi yaptıysa bu iki sayıyı aynı şekilde yorumlayamazsın.",
+      "İzokron yaklaşık 1.501 milyon yıl, başlangıç için 0,7038 oranını verdi. Aynı eğimi daha uzun bir yarı ömürle yorumlarsan yaş da artar. Tek mineralden yola çıkıp ilk oranı küçük seçersen başlangıçtan kalan ürünün bir kısmını sonradan oluşmuş sayar, yine yaşı büyük bulursun.",
   },
   misconceptions: [
     {

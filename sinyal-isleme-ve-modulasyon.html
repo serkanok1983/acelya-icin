@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sinyal İşleme ve Modülasyon: Örnekleme, FFT, AM–FM ve Süzgeçler</title>
-<meta name="description" content="Telefonundaki ses, radyodaki şarkı, kameradaki görüntü: hepsi önce sayılara dönüşür, sonra frekanslarına ayrılır, bir taşıyıcıya bindirilir ve gürültüden süzülür. Bu sayfa o zincirin her halkasını ölçerek gösterir.">
+<meta name="description" content="İki farklı dalganın bıraktığı noktaları karşılaştır. Ölçüm sıklığını ikiye katla ve bir kameranın tekerleği neden ters yönde dönerken gösterebildiğini bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -70,7 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="sinyal-isleme-ve-modulasyon">
 <main class="app-content">
 <h1>Sinyal İşleme ve Modülasyon</h1>
-<p class="hint">Bir dalgayı saniyede kaç kez ölçersen onu geri kurabilirsin? Örnekleri al, frekanslarına ayır, bir taşıyıcının üstüne bindir, gürültüden süz. Her sekmede ölçülen değer kuramın verdiğinin yanında durur.</p>
+<p class="hint">Hızlı dalgayı bu kez dönen bir tekerlek gibi düşün. Saniyede üç tur atan tekerleğin fotoğrafını önce dört, sonra sekiz kez çek. Kameranın gösterdiği yönü tayftaki tepeyle birlikte oku.</p>
 
 <div class="sg-tabs" role="tablist" aria-label="Sinyal işleme deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-samp" role="tab" aria-controls="panel-samp" aria-selected="true" tabindex="0">01 · Örnekleme ve Nyquist</button>
@@ -121,8 +121,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </div>
 <aside class="sg-panel" aria-label="Örnekleme ayarları"><h2>Sinyal ve örnekleyici</h2>
 <div class="sg-field"><label for="sampF"><span>Sinyal frekansı f</span> <output id="sampFOut"></output></label><input id="sampF" type="range" min="0.5" max="50" step="0.5" value="3"></div>
-<div class="sg-field"><label for="sampFs"><span>Örnekleme frekansı fₛ</span> <output id="sampFsOut"></output></label><input id="sampFs" type="range" min="5" max="60" step="1" value="20"></div>
+<div class="sg-field"><label for="sampFs"><span>Örnekleme frekansı fₛ</span> <output id="sampFsOut"></output></label><input id="sampFs" type="range" min="4" max="60" step="1" value="20"></div>
 <div class="sg-row">
+<button type="button" class="app-btn-ghost" id="sampFour">3 Hz · saniyede 4 kare</button>
+<button type="button" class="app-btn-ghost" id="sampEight">3 Hz · saniyede 8 kare</button>
 <button type="button" class="app-btn-ghost" id="sampSafe">f = 3, fₛ = 20</button>
 <button type="button" class="app-btn-ghost" id="sampNyqBtn">f = fₛ/2</button>
 <button type="button" class="app-btn-ghost" id="sampAlias">f = 17 Hz: geri dönen tekerlek</button>
@@ -660,9 +662,9 @@ function updateSamp() {
   put("sampWheelDir", half ? "belirsiz (tam yarım tur)" : Math.abs(r.wheelMeas) < 1e-9 ? "duruyor" : r.wheelMeas > 0 ? "ileri" : "geri");
   let st;
   if (r.atNyq) st = "Tam Nyquist sınırı: f = fₛ/2. Örnekler (−1)ⁿ·cos 30° dizisi; genlik ile evre birbirinden ayrılamaz. Sinc toplamı aynı frekansta ama cos 30° = 0,866 genlikli bir dalga kurar, bu yüzden geri kurma hatası " + fx(r.recErr, 3) + ". Örnekleme kuramı f'nin fₛ/2'den kesin olarak küçük olmasını ister.";
-  else if (!r.aliased) st = "f = " + hz(f, 1) + ", Nyquist sınırının (" + hz(r.nyq, 1) + ") altında. Örnekler sinyali tek başına belirler; DFT tepesi gerçek frekansta. Geri kurma hatası " + fx(r.recErr, 3) + ": sonsuz toplam yerine 8 saniyelik örnekler kullanıldı, kayıt kenarlarında kesilen sinc kuyrukları ortada küçük bir iz bırakıyor.";
+  else if (!r.aliased) st = "f = " + hz(f, 1) + ", Nyquist sınırının (" + hz(r.nyq, 1) + ") altında. Sinyalin bu sınırın altında kaldığını biliyorsan doğru frekansı seçebilirsin. DFT tepesi gerçek frekansta. Geri kurma hatası " + fx(r.recErr, 3) + ": sonsuz toplam yerine 8 saniyelik örnekler kullanıldı, kayıt kenarlarında kesilen sinc kuyrukları ortada küçük bir iz bırakıyor.";
   else if (r.appTh < 1e-9) st = "f, fₛ'nin tam katı (k = " + r.k + "): her kare dalgayı aynı evrede yakalar, örnekler sabit bir dizi olur. Görünen frekans 0; tekerlek duruyor görünür. Sinc toplamı sabit cos 30° değerini kurar.";
-  else st = "Örtüşme: f = " + hz(f, 1) + ", fₛ/2'nin üstünde. Örnekler, fₛ'nin k = " + r.k + " katından |f − k·fₛ| = " + hz(r.appTh, 2) + " uzaktaki kosinüsünkilerle aynı; DFT tepesi de oraya düşer. Sinc toplamı gerçek dalgayı değil o düşük frekanslı dalgayı kurar, bu yüzden hata " + fx(r.recErr, 3) + " kadar büyük. Örneklerden hangisinin gönderildiğini bilmenin yolu yok; çözüm, örneklemeden önce analog süzgeçle fₛ/2'nin üstünü kesmektir.";
+  else st = "Örtüşme: f = " + hz(f, 1) + ", fₛ/2'nin üstünde. Örnekler, fₛ'nin k = " + r.k + " katından |f − k·fₛ| = " + hz(r.appTh, 2) + " uzaktaki, uygun evreli bir kosinüsün örnekleriyle çakışıyor. DFT tepesi de orada. Sinc toplamı gerçek dalgayı değil o düşük frekanslı dalgayı kurar, bu yüzden hata " + fx(r.recErr, 3) + " kadar büyük. Örneklerden hangisinin gönderildiğini bilmenin yolu yok; çözüm, örneklemeden önce analog süzgeçle fₛ/2'nin üstünü kesmektir.";
   if (r.mirrorClose) st += " Not: görünen frekans 0'a ya da fₛ/2'ye pencere ana lobundan (2/T = 0,25 Hz) daha yakın; ayna görüntüsü tepeyi kaydırabilir.";
   put("sampStatus", st);
   const b = num("qBits"), A = num("qAmp"); put("qBitsOut", b + " bit"); put("qAmpOut", (A < 0 ? "−" + Math.abs(A) : "0") + " dB");
@@ -966,6 +968,8 @@ tabs.forEach((t, i) => {
   $("tab-" + t).addEventListener("keydown", (e) => { const j = e.key === "ArrowRight" ? (i + 1) % 4 : e.key === "ArrowLeft" ? (i + 3) % 4 : e.key === "Home" ? 0 : e.key === "End" ? 3 : null; if (j !== null) { e.preventDefault(); tab(tabs[j]); $("tab-" + tabs[j]).focus(); } });
 });
 for (const e of document.querySelectorAll("main input, main select")) e.addEventListener(e.tagName === "SELECT" ? "change" : "input", () => { if (e.id === "sampF" || e.id === "sampFs") wheelTau = 0; render(); });
+$("sampFour").onclick = () => { wheelTau = 0; setValues({ sampF: 3, sampFs: 4 }); };
+$("sampEight").onclick = () => { wheelTau = 0; setValues({ sampF: 3, sampFs: 8 }); };
 $("sampSafe").onclick = () => { wheelTau = 0; setValues({ sampF: 3, sampFs: 20 }); };
 $("sampNyqBtn").onclick = () => { wheelTau = 0; const fs = num("sampFs"); setValues({ sampF: fs / 2 <= 50 ? fs / 2 : 10, sampFs: fs / 2 <= 50 ? fs : 20 }); };
 $("sampAlias").onclick = () => { wheelTau = 0; setValues({ sampF: 17, sampFs: 20 }); };
