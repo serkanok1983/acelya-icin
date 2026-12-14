@@ -5,91 +5,96 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı güneş ışığı iki opak çatıdan hangisine daha fazla güç aktarır? Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır.",
-  "hook": "Aynı güneş ışığı iki opak çatıdan hangisine daha fazla güç aktarır? Bir metrekarelik iki çatı örneğinin güneş yansıtıcılığı 0,25 ve 0,75.",
-  "predict": "Gelen ışın paketlerinden kaçı açık çatıdan geri döner, kaçı soğurulur?",
+  "tagline": "Güneşte duran iki opak çatının üzerinden dönen ışığı say. Yansımayan payın nereye gittiğini bul ve buradan sıcaklık hakkında ne söyleyebileceğini tart.",
+  "hook": "İki komşu damı güneş altında fotoğraflıyorsun. Biri gözünü alıyor, öbürü koyu görünüyor. Fotoğrafın yanında her yüzeyden ne kadar ışığın geri döndüğünü gösteren bir ölçüm olsa neyi hesaplayabilirdin?",
+  "predict": "Açık çatıda kaç işaret yukarı dönecek? Çatıda kalan işaretlerin temsil ettiği güç ile koyu çatının soğurduğu güç arasında kaç watt fark olacak?",
   "transfer": {
     "prompt": "Bir gölgeliğin opak yüzeyine metrekare başına 600 W güneş ışınımı düşüyor. Boya değişince yansıtıcılık 0,3’ten 0,5’e çıkıyor. Soğurulan güç metrekare başına ne kadar azalır?",
     "answer": "Önce ışınımın yüzde 70’i, sonra yüzde 50’si soğurulur. Aradaki 20 yüzde puanlık fark, metrekare başına 120 W eder. Yüzey sıcaklığının ne kadar değişeceğini bulmak için çevreyle ısı alışverişini de bilmek gerekir."
   },
-  "bigIdea": "Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır. Soğurulan güç yüzey sıcaklığının hesaplanmasına katkı yapan girdilerden yalnız biridir.",
+  "bigIdea": "Işığı geçirmeyen bir yüzeyde yansıyan ve soğurulan güçlerin toplamı gelen gücü verir. Yansıtıcılığı bilirsen bu iki payı ayırabilirsin. Yüzeyin sıcaklığı için ayrıca çevreyle nasıl ısı alışverişi yaptığını bilmen gerekir.",
   "story": [
-    "Bir metrekarelik iki çatı örneğinin güneş yansıtıcılığı 0,25 ve 0,75. Üzerlerine düşen toplam güneş ışınımını değiştir. İki yüzey de ışığı geçirmiyor. Grafikte o anda yüzeyde soğurulan güneş gücü gösteriliyor. Gece güneşten soğurulan güç sıfırken çatılar aynı sıcaklıkta mıdır?",
-    "Yazın aynı saatte iki çatının sıcaklığını ölçerken yansıtıcılığa ek hangi malzeme özelliklerini ve çevre koşullarını eşleştirirsin? Isıl yayma, rüzgâr, yüzeyin ısı kapasitesi ve iç mekâna geçiş grafikte yoktur. Yansıtıcılık görünür rengin yanı sıra güneş tayfının diğer dalga boylarına da bağlıdır. En yüksek ışınımda iki yüzeyin soğurduğu güçlerin oranı nedir?"
+    "İki damdan birer metrekarelik bölüm seç. Bu bölümler aynı anda, aynı açıyla, eşit miktarda güneş ışığı alsın. Çatıların altına ışık sızmadığını da biliyorsun. Böylece tek bir soruya odaklanabilirsin. Güneşten gelen gücün ne kadarı yeniden gökyüzüne yöneliyor?",
+    "Her bir çatıya 800 W ulaştığını düşün. Açık çatıdan 600 W geri dönüyorsa bir saniyede gelen 800 joule enerjinin 200 joule’ü yüzeyde soğuruldu. Koyu çatıdan yalnızca 200 W geri dönüyor. Aynı çıkarma işlemini onun için de yap. Bu kez neden daha büyük bir sayı buldun?",
+    "Bir süre sonra iki çatının sıcaklığını ölçmek istediğinde yeni bir hesap başlar. Rüzgâr bir çatının üzerinden daha hızlı esiyor olabilir. Ötekinin altında kalın bir yalıtım tabakası bulunabilir. Bu ayrıntılar, soğurulan enerjinin ne kadarının yüzeyin sıcaklığını değiştirdiğini etkiler."
   ],
   "core": [
     {
-      "heading": "Güneş yansıtıcılığı",
-      "body": "Gelen güneş enerjisinin yüzeyden geri yansıyan payı. Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır. Soğurulan güç yüzey sıcaklığının hesaplanmasına katkı yapan girdilerden yalnız biridir.",
-      "formula": "Soğurulan güç (W) = ışınım (W/m²) × 1 m² × (1 − güneş yansıtıcılığı)."
+      "heading": "Bir metrekareden tüm çatıya",
+      "body": "Işınımı yüzeyin her metrekaresine düşen güç olarak veriyoruz. Örneğin metrekareye 800 W düşüyorsa aynı koşullardaki 3 m² yüzey 2.400 W alır. Çizimde her örnek 1 m² olduğundan iki sayının eşit çıkması birimlerin aynı olduğu anlamına gelmez.",
+      "formula": "Gelen güç (W) = birim alana düşen güç (W/m²) × alan (m²)"
     },
     {
-      "heading": "Gelen gücü iki paya böl",
-      "body": "Yansıtıcılığı düşük çatı daha büyük payı soğurur. Grafik yüzeyler arasındaki güç farkını gösterir. Işınım 500 W/m² iken ilk çatı 500 × 0,75 = 375 W, ikinci çatı 500 × 0,25 = 125 W soğurur. Aradaki 250 W bu örnek alan içindir."
+      "heading": "Dört işarete birden bak",
+      "body": "Yansıtıcılık 0,25 ise gelen gücün dörtte biri yansır. Işık geçirmeyen yüzey kalan dörtte üçü soğurur. 0,75 için aynı iki payın yer değiştirdiğini görürsün. İki oranın toplamı bir olduğu için bu örnekte bir çatının yansıttığı gücü öteki soğurur.",
+      "formula": "Soğurulan güç = gelen güç × (1 − yansıtıcılık)"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Isıl yayma, rüzgâr, yüzeyin ısı kapasitesi ve iç mekâna geçiş grafikte yoktur. Yansıtıcılık görünür rengin yanı sıra güneş tayfının diğer dalga boylarına da bağlıdır. Giren, çıkan ve biriken enerji terimlerinin birlikte hesabı."
+      "heading": "Turuncu nokta neyi anlatıyor?",
+      "body": "Turuncu bir işaret, gelen gücün 100 W’lık bölümünün yüzeyde soğurulduğunu anlatır. Bu enerji daha sonra çevredeki havaya, çatı katmanlarına veya ısıl ışınımla gökyüzüne aktarılabilir. Noktaların sayısı bize kaç derecelik bir sıcaklık artışı olduğunu söylemez."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Çatı Rengi ve Soğurulan Güneş Gücü grafiğine dön</a>. Yatay eksen yüzeye gelen güneş ışınımı (W/m²), düşey eksen W. Kesikli çizgi Yansıtıcılığı 0,75 olan durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">Işınımı değiştir</a>. Çatıların alanı ve yansıtıcılıkları aynı kaldı. Animasyonda her işaret 100 W gösteriyordu. Bu çizimde her çizgi 62,5 W gösteriyor. Soğurulan güçleri bul, sonra grafikte iki doğrunun eğimlerini karşılaştır.",
     "experiments": [
       {
-        "title": "Güneşsiz andaki durum",
-        "predict": "Gece güneşten soğurulan güç sıfırken çatılar aynı sıcaklıkta mıdır?",
-        "do": "“Yüzeye gelen güneş ışınımı” sürgüsünde 0 W/m² değerini seç. Yansıtıcılığı 0,25 olan ile Yansıtıcılığı 0,75 olan satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Yüzeye gelen güneş ışınımı 0 W/m² değerinde Yansıtıcılığı 0,25 olan için 0 W, Yansıtıcılığı 0,75 olan için 0 W okunur.",
-        "explain": "Gelen ışınım sıfırken güneşten katkı gelmez. Önceden birikmiş ısı ve çevre alışverişi sıcaklıkta fark yaratabilir."
+        "id": "deney-gunessiz-andaki-durum",
+        "title": "Güneş battığında",
+        "predict": "Gelen güneş ışınımı sıfıra düştüğünde iki çatı da aynı sıcaklıkta mı olur?",
+        "do": "Sürgüyü 0 W/m² değerine getir. Sıfırın yanında yazan birimi kontrol et.",
+        "observe": "İki okumada da 0 W var. Bu anda iki çatının da güneşten soğurduğu güç sıfır.",
+        "explain": "Bir yüzeyde gün içinde biriken enerji, yüzeyin gece ne kadar hızlı soğuduğu ve çevre sıcaklığı bu grafikten okunamıyor."
       },
       {
-        "title": "Gelen gücü iki paya böl",
-        "predict": "Beş yüz wattlık girişte hangi çatı enerjinin dörtte üçünü soğurur?",
-        "do": "“Yüzeye gelen güneş ışınımı” sürgüsünde 500 W/m² değerini seç. Yansıtıcılığı 0,25 olan ile Yansıtıcılığı 0,75 olan satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Yüzeye gelen güneş ışınımı 500 W/m² değerinde Yansıtıcılığı 0,25 olan için 375 W, Yansıtıcılığı 0,75 olan için 125 W okunur.",
-        "explain": "Yansıtıcılığı düşük çatı daha büyük payı soğurur. Grafik yüzeyler arasındaki güç farkını gösterir."
+        "id": "deney-gelen-gucu-iki-paya-bol",
+        "title": "Bir çatının eksiğini ötekinde ara",
+        "predict": "500 W geldiğinde koyu çatıdan geri dönen güç, açık çatının soğurduğu güce eşit mi?",
+        "do": "500 W/m² ayarını seç. Koyu çatının soğurduğu gücü 500 W’tan çıkar. Bulduğun sonucu öteki okumayla karşılaştır.",
+        "observe": "Koyu yüzey 375 W soğurup 125 W yansıtıyor. Açık yüzeyin soğurduğu güç de 125 W.",
+        "explain": "Yansıtıcılıkların toplamını özellikle bir seçtik. 0,25 ve 0,60 seçseydik bu eşitliği elde edemezdik."
       },
       {
-        "title": "Öğle ışınımında soğurma",
-        "predict": "En yüksek ışınımda iki yüzeyin soğurduğu güçlerin oranı nedir?",
-        "do": "“Yüzeye gelen güneş ışınımı” sürgüsünde 1000 W/m² değerini seç. Yansıtıcılığı 0,25 olan ile Yansıtıcılığı 0,75 olan satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Yüzeye gelen güneş ışınımı 1000 W/m² değerinde Yansıtıcılığı 0,25 olan için 750 W, Yansıtıcılığı 0,75 olan için 250 W okunur.",
-        "explain": "Eşit alan ve ışınımda güç oranı 0,75 / 0,25 = 3 olur. Bu oran sıcaklık oranı olarak okunamaz."
+        "id": "deney-ogle-isiniminda-sogurma",
+        "title": "Fark mı büyüdü, oran mı?",
+        "predict": "Gelen ışınım iki katına çıkınca iki çatının soğurduğu güçler arasındaki fark ve oran nasıl değişir?",
+        "do": "500 ve 1.000 W/m² ayarlarını karşılaştır. Her birinde önce iki sayıyı çıkar, sonra büyüğü küçüğe böl.",
+        "observe": "İlkinde 375 ve 125 W ile fark 250 W. İkincisinde 750 ve 250 W ile fark 500 W. İki bölüm de 3 ediyor.",
+        "explain": "Çatılar aynı çarpanla daha çok ışık alıyor. Soğurulan güçler de bu çarpanla büyüdüğü için oranları sabit kalıyor."
       }
     ]
   },
   "wow": [
     {
-      "title": "Güneşsiz andaki durum",
-      "body": "Gelen ışınım sıfırken güneşten katkı gelmez. Önceden birikmiş ısı ve çevre alışverişi sıcaklıkta fark yaratabilir. Yansıtıcılığı 0,25 olan için 0 W, Yansıtıcılığı 0,75 olan için 0 W okunur."
+      "title": "Gözün bütün ışığı görmez",
+      "body": "Yüzeylerin güneş ışığını yansıtma özellikleri görünür bölgenin ötesinde de değişir. Fotoğrafta benzer görünen iki malzemenin güneş yansıtıcılıkları farklı olabilir."
     },
     {
-      "title": "Gelen gücü iki paya böl",
-      "body": "Yansıtıcılığı düşük çatı daha büyük payı soğurur. Grafik yüzeyler arasındaki güç farkını gösterir. Yansıtıcılığı 0,25 olan için 375 W, Yansıtıcılığı 0,75 olan için 125 W okunur."
+      "title": "Şeffaf bir çatı düşün",
+      "body": "Bir cam panelin altına ışık geçiyorsa yansımayan payı bütünüyle soğurulmuş sayamazsın. Bu kez gelen güçten yansıyanı da, geçen ışığın gücünü de çıkarman gerekir."
     },
     {
-      "title": "Öğle ışınımında soğurma",
-      "body": "Eşit alan ve ışınımda güç oranı 0,75 / 0,25 = 3 olur. Bu oran sıcaklık oranı olarak okunamaz. Yansıtıcılığı 0,25 olan için 750 W, Yansıtıcılığı 0,75 olan için 250 W okunur."
+      "title": "Bir saniyeyi bir saate uzat",
+      "body": "İki çatı arasındaki 400 W’lık fark bir saat boyunca aynen sürseydi enerji farkı 400 Wh, yani 0,4 kWh olurdu. Bu hesabı tüm güne yaymak için ışınımın gün içinde nasıl değiştiğini bilmelisin."
     }
   ],
   "worked": {
-    "title": "Gelen gücü iki paya böl",
-    "prompt": "Bir metrekarelik iki çatı örneğinin güneş yansıtıcılığı 0,25 ve 0,75. Üzerlerine düşen toplam güneş ışınımını değiştir. İki yüzey de ışığı geçirmiyor. Grafikte o anda yüzeyde soğurulan güneş gücü gösteriliyor. Yüzeye gelen güneş ışınımı 500 W/m² için Yansıtıcılığı 0,25 olan ve Yansıtıcılığı 0,75 olan değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Yansıtıcılığı geriye doğru bul",
+    "prompt": "İki metrekarelik opak bir yüzeye metrekare başına 600 W düşüyor. Tamamında 300 W soğurulduğunu ölçtün. Güneş yansıtıcılığı kaçtır?",
     "steps": [
-      "Yüzeye gelen güneş ışınımı 500 W/m² için iki durumu aynı birimle yaz. Soğurulan güç (W) = ışınım (W/m²) × 1 m² × (1 − güneş yansıtıcılığı).",
-      "Işınım 500 W/m² iken ilk çatı 500 × 0,75 = 375 W, ikinci çatı 500 × 0,25 = 125 W soğurur. Aradaki 250 W bu örnek alan içindir.",
-      "Çizelgenin 500 W/m² satırında hesabı denetle. Yansıtıcılığı 0,25 olan için 375 W, Yansıtıcılığı 0,75 olan için 125 W okunur."
+      "Yüzeye gelen güç 2 × 600 = 1.200 W.",
+      "Işık arkaya geçemiyor. Yansıyan güç 1.200 − 300 = 900 W.",
+      "Geri dönen gücü gelen güce böl. 900 / 1.200 = 0,75."
     ],
-    "result": "Yansıtıcılığı 0,25 olan için 375 W, Yansıtıcılığı 0,75 olan için 125 W okunur. Yansıtıcılığı düşük çatı daha büyük payı soğurur. Grafik yüzeyler arasındaki güç farkını gösterir."
+    "result": "Yüzey 0,75 yansıtıcılığa sahip. Önce alanı hesaba katmasaydın 300 W’ı 600 W/m² ile karşılaştırıp yanlış bir oran bulurdun."
   },
   "misconceptions": [
     {
-      "myth": "Soğurulan watt çatı sıcaklığını verir.",
-      "truth": "Sıcaklık için ısı geçişlerinin ve birikimin birlikte çözülmesi gerekir."
+      "myth": "Açık renkli her çatı güneş ışığının %75’ini yansıtır.",
+      "truth": "Bu oran örnekteki malzemeye aittir. Başka bir kaplamanın güneş yansıtıcılığını ayrıca ölçmen gerekir."
     },
     {
-      "myth": "Yüzeyin yansıttığı ve soğurduğu paylar bağımsızdır.",
-      "truth": "Opak yüzeyde aynı güneş ışınımı için bu iki payın toplamı birdir."
+      "myth": "400 W daha az soğurma, odada 400 W daha az soğutma ihtiyacı demektir.",
+      "truth": "Çatı ile oda arasındaki katmanlarda ısı aktarımını ve çevreye giden enerjiyi ayrıca hesaplamak gerekir."
     }
   ],
   "glossary": [
@@ -117,7 +122,7 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Yazın aynı saatte iki çatının sıcaklığını ölçerken yansıtıcılığa ek hangi malzeme özelliklerini ve çevre koşullarını eşleştirirsin? Isıl yayma, rüzgâr, yüzeyin ısı kapasitesi ve iç mekâna geçiş grafikte yoktur. Yansıtıcılık görünür rengin yanı sıra güneş tayfının diğer dalga boylarına da bağlıdır."
+      "İki kaplamayı aynı saatlerde ölçtüğünü düşün. Yüzey sıcaklıklarındaki farkı yalnız yansıtıcılığa bağlamadan önce alanı, yönü, alt tabakayı ve rüzgâr koşullarını nasıl karşılaştırırsın? Ölçüm çizelgende her biri için bir sütun aç."
     ],
     "topics": [
       "Güneş yansıtıcılığı",
@@ -127,46 +132,46 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
   },
   "quiz": [
     {
-      "question": "Bir opak çatı gelen güneş ışığının %75'ini yansıtıyorsa ne kadarı soğurulur?",
+      "question": "400 W gelen opak bir çatıda 100 W yansıyorsa kaç watt soğurulur?",
       "options": [
-        "%25",
-        "%75",
-        "%100"
+        "100",
+        "300",
+        "500"
       ],
-      "answer": 0,
-      "explanation": "Opak bir yüzeyde gelen güneş enerjisi yansıyan ve soğurulan paylara ayrılır. Soğurulan güç yüzey sıcaklığının hesaplanmasına katkı yapan girdilerden yalnız biridir. Yansıtıcılığı düşük çatı daha büyük payı soğurur. Grafik yüzeyler arasındaki güç farkını gösterir."
+      "answer": 1,
+      "explanation": "Yansıyan 100 W’ı gelen 400 W’tan çıkarırsan 300 W kalır."
     },
     {
-      "question": "Çatı Rengi ve Soğurulan Güneş Gücü örneğinde Yüzeye gelen güneş ışınımı 0 W/m² iken “Yansıtıcılığı 0,75 olan” için hangi değer elde edilir?",
+      "question": "3 m² yüzeye metrekare başına 500 W düşüyor. Toplam güç nedir?",
       "options": [
-        "0 W",
-        "1 W",
-        "2 W"
+        "1.500 W",
+        "500 W",
+        "167 W"
       ],
       "answer": 0,
-      "explanation": "Soğurulan güç (W) = ışınım (W/m²) × 1 m² × (1 − güneş yansıtıcılığı). Yansıtıcılığı 0,25 olan için 0 W, Yansıtıcılığı 0,75 olan için 0 W okunur."
+      "explanation": "Aynı ışınımı alan üç metrekareye toplam 3 × 500 W düşer."
     },
     {
-      "question": "Çatı Rengi ve Soğurulan Güneş Gücü örneğinde Yüzeye gelen güneş ışınımı 1000 W/m² iken “Yansıtıcılığı 0,25 olan” için hangi değer elde edilir?",
+      "question": "Soğurulan gücü biliyorsun. Hangisini belirlemek için hâlâ bilgi eksik?",
       "options": [
-        "750 W",
-        "1125 W",
-        "1875 W"
+        "Bir saniyede soğurulan enerji",
+        "Güç sabitse bir saatte soğurulan enerji",
+        "Yüzeyin sıcaklığı"
       ],
-      "answer": 0,
-      "explanation": "Soğurulan güç (W) = ışınım (W/m²) × 1 m² × (1 − güneş yansıtıcılığı). Yansıtıcılığı 0,25 olan için 750 W, Yansıtıcılığı 0,75 olan için 250 W okunur."
+      "answer": 2,
+      "explanation": "Çevreye aktarılan ısı ve malzeme özellikleri de sıcaklığı etkiler."
     }
   ],
   "next": [
     {
       "href": "isi-transferi.html",
       "title": "Isının İzlediği Yollar",
-      "why": "Isının İzlediği Yollar dersindeki örneği bu çalışmada kullandığın güneş yansıtıcılığı kavramıyla ilişkilendir."
+      "why": "Soğurulan enerjinin yüzeyden havaya ve çatı katmanlarına nasıl geçtiğini incele."
     },
     {
       "href": "renk-teorisi.html",
       "title": "Renk",
-      "why": "Renk dersindeki örneği bu çalışmada kullandığın güneş yansıtıcılığı kavramıyla ilişkilendir."
+      "why": "Bir yüzeyin gözümüze hangi ışığı geri gönderdiğiyle gördüğümüz renk arasında bağ kur."
     }
   ],
   "sources": [
@@ -181,5 +186,17 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
       "note": "Doğrudan, yayılı ve yerden yansıyan ışınım bileşenlerini ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "800 W": {
+      "at": 450,
+      "question": "İlk dört işaretten hangileri açık çatıda kaldı? Aynı paylaşım bir kez daha tekrarlanırsa sonuç ne olur?",
+      "description": "İki çatıda da ilk dört işaret yüzeye ulaştı. Açık çatıda bir, koyu çatıda üç turuncu nokta var. Kalan dört sarı işaret henüz yolda."
+    },
+    "400 W": {
+      "at": 770,
+      "question": "Açık çatının geri yolladığı gücün aynısını öteki çatıda hangi işaretler gösteriyor?",
+      "description": "Açık çatıda üç mavi ok 300 W yansımayı gösteriyor. Koyu çatıdaki üç turuncu nokta da 300 W soğurmayı gösteriyor."
+    }
+  }
 };

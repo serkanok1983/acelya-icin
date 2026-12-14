@@ -127,6 +127,20 @@ const numericExamples = {
 
 // Her konunun hesabını tablodan bağımsız kur. Çizim ve metin aynı satırı izlemeli.
 const cityModels = {
+  "kok-bolgesi-su-deposu": x => [15, 45].map(start => Math.min(60, start + x)),
+  "cati-sarnici-ve-tasma": x => [2000, 800].map(room => Math.min(room, 100 * x * 0.8)),
+  "karin-su-esdegeri": x => [100, 300].map(rho => x * rho / 100),
+  "akiferde-ozgul-verim": x => [0.1, 0.25].map(yieldRatio => 1000 * x * yieldRatio),
+  "aktarma-penceresi-ve-esgudum": x => [0, 6].map(start => (start + 24 - x - 2) % 12),
+  "yaya-gecidinde-dolambac": x => [20, 20 + 2 * x],
+  "yuk-sure-egrisi": x => [12 * Math.min(x, 6) + 6 * Math.max(0, Math.min(x, 14) - 6) + 2 * Math.max(0, x - 14), 7 * x],
+  "panel-duzleminde-isik-acisi": x => [0, 100].map(sky => 800 * Math.cos(x * Math.PI / 180) + sky),
+  "bekleme-gucu-ve-yillik-tuketim": x => [4, 0.5].map(power => power * x * 365 / 1000),
+  "sacak-geometrisi-ve-golge": x => [0.5, 1].map(depth => Math.min(2, depth * Math.tan(x * Math.PI / 180))),
+  "catida-gunes-sogurmasi": x => [0.25, 0.75].map(r => x * (1 - r)),
+  "levha-kesiminde-fire": x => [[24, 18], [18, 24]].map(([w, h]) => Math.floor(x / w) * Math.floor(60 / h)),
+  "geri-kazanimda-iki-verim": x => [0.9, 0.6].map(rate => 1000 * x / 100 * rate),
+  "karbon-geri-odeme-suresi": x => [100 * x, 120 + 70 * x],
   "kapida-binis-ve-durus": x => [4 + 2 * Math.max(x, 24 - x), 52],
   "bisiklet-erisim-izi": x => [x / 6, x / 8],
   "meydanda-golgeli-oturma": x => [10, 13].map(h => 10 * Math.max(0, 2 - Math.abs(x - h))),
@@ -173,7 +187,22 @@ async function checkCityModel(lab, model) {
 }
 
 async function checkIndependentExample(lab, slug) {
-  if (Object.hasOwn(cityModels, slug)) return checkCityModel(lab, cityModels[slug]);
+  if (Object.hasOwn(cityModels, slug)) {
+    await checkCityModel(lab, cityModels[slug]);
+    if (slug === "panel-duzleminde-isik-acisi") {
+      const page = lab.page();
+      // Son ayar 90°. Aynı açı çembere taşınmalı ve dönüşte yeni açı korunmalı.
+      await lab.locator("[data-circle-link]").click();
+      assert.equal(await page.locator("#aTheta").inputValue(), "90");
+      await page.locator('[data-deg="120"]').click();
+      assert(await page.locator("#panelLink").isHidden(), "Panel yalnız 0° ile 90° arasında çalışır");
+      await page.locator('[data-deg="60"]').click();
+      await page.locator("#panelLink").click();
+      assert.equal(await page.locator(".cevre-selected").getAttribute("data-x"), "60");
+      assert.match(await page.locator("[data-reading]").innerText(), /400/);
+    }
+    if (!Object.hasOwn(numericExamples, slug)) return;
+  }
   if (["eslestirilmis-farklar-ve-kimlik", "ibre-ve-cetvelde-paralaks", "terazi-kollarini-degistirme",
     "ortanca-mutlak-sapma", "kume-ici-benzerlik-ve-etkin-buyukluk",
     "sayisal-gostergenin-kuantalama-araligi", "cok-cevrimde-sure-olcumu"].includes(slug)) {
@@ -258,7 +287,12 @@ async function checkIndependentExample(lab, slug) {
       input.value = String(x);
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }, value);
-    assert.equal((await lab.locator(selector).textContent()).trim(), expected, "Elle doğrulanan model sonucu");
+    const result = await lab.locator(selector).evaluate(el => {
+      const copy = el.cloneNode(true);
+      copy.querySelector(".cevre-aciklama")?.remove();
+      return copy.textContent.trim();
+    });
+    assert.equal(result, expected, "Elle doğrulanan model sonucu");
     return;
   }
   const evidence = lab.locator("[data-belge]");

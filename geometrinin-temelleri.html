@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Geometrinin Temelleri: Açı, Üçgen, Alan, Benzerlik ve Hacim</title>
-<meta name="description" content="Öklid'in postulatlarından hacme: noktaları sürükleyip açıları ölç, üçgenin açılarının neden 180° ettiğini gör, alan formüllerini kesip yeniden dizerek türet, benzerlik oranının alanı k², hacmi k³ katına çıkardığını say, piramidin 1/3'ünü ve Arşimet'in küresini kesitlerle bul; çözümlü alıştırmalar ve sık yapılan hatalar.">
+<meta name="description" content="Bir karınca eğik kenarı izliyor, bir damla tabana dik düşüyor. Paralelkenarın alanını hangi yol belirler? Üçgeni taşı ve kareleri say.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -95,7 +95,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="geometrinin-temelleri">
 <main class="app-content">
 <h1>Geometrinin Temelleri</h1>
-<p class="hint">Geometri, birkaç apaçık kabulden başlayıp her şeyi ispatla çıkaran ilk bilimdir. Bu sayfada noktaları sürükleyip açıları ve uzunlukları ölçecek, ölçtüğünü teoremin verdiği değerle karşılaştıracaksın: üçgenin açıları neden 180° eder, paralelkenarın alanı neden taban çarpı yüksekliktir, iki kat büyüyen bir şekil neden dört kat boya, sekiz kat malzeme ister, piramidin hacmindeki 1/3 nereden gelir. Her sekmede bir ya da iki küçük deney, altında gerekçesi var; sayfanın sonunda çözümlü alıştırmalar ve sık yapılan hatalar bulunur. Pisagor teoremi ve birim çember ayrı sayfalardadır; burada yalnızca onlara giden yolu döşüyoruz.</p>
+<p class="hint">Aynı köşeden tabana iki yol çiz. Birini kesik çizgi boyunca izle, diğerini kenarın üzerinde ölç. Kareleri sayarken hangisini kullandığını araştır.</p>
 
 <div class="gt-tabs" role="tablist" aria-label="Geometrinin temelleri bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-ac" role="tab" aria-controls="panel-ac" aria-selected="true" tabindex="0">01 · Açılar ve paralellik</button>
@@ -228,6 +228,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gt-field" id="alSField"><label for="alS">Kayma (eğiklik) <output id="alSOut"></output></label><input type="range" id="alS" min="-3" max="3" step="0.5" value="2"></div>
 <div class="gt-field"><label for="alT">Kes ve taşı <output id="alTOut"></output></label><input type="range" id="alT" min="0" max="100" step="1" value="0"></div>
 <div class="gt-row"><button type="button" class="app-btn-ghost" id="alPlay">Oynat</button><button type="button" class="app-btn-ghost" id="alCutReset">Sıfırla</button></div>
+<div class="gt-row" role="group" aria-label="Sahnedeki paralelkenarlar"><button type="button" class="app-btn-ghost" data-par-height="3">6 × 3 paralelkenar</button><button type="button" class="app-btn-ghost" data-par-height="2">6 × 2 paralelkenar</button></div>
 <p class="gt-formula" id="alRule"></p>
 </aside></div>
 
@@ -1191,7 +1192,13 @@ function drawALCut(p, D) {
   wtext(g, f, `b = ${fmt(p.b, 1)}`, [p.b / 2, 0], P.ink, 'center', 12, true, 0, 14);
   seg(g, f, [x0 - 0.3, 0], [x0 - 0.3, p.h], P.b, 1.5); wtext(g, f, 'h', [x0 - 0.3, p.h / 2], P.b, 'right', 12, true, -6, -8); wtext(g, f, fmt(p.h, 1), [x0 - 0.3, p.h / 2], P.b, 'right', 12, true, -6, 8);
 }
-function resetALCut() { stopAnim(); for (const k in AL_DEF) $(k).value = AL_DEF[k]; updateALCut(); }
+function setupALCut(height) {
+  stopAnim();
+  for (const k in AL_DEF) $(k).value = AL_DEF[k];
+  $('alH').value = height;
+  updateALCut();
+}
+function resetALCut() { setupALCut(AL_DEF.alH); }
 
 /* ═══ 3b · Daire ═══ */
 const AL_C_DEF = { alCMode: 'dilim', alN: 12, alR: 3, alT2: 100 };
@@ -1539,6 +1546,9 @@ $('esScReset').addEventListener('click', resetESScale);
 $('alT').addEventListener('input', () => { if (anim?.id === 'alT') stopAnim(); updateALCut(); });
 $('alPlay').addEventListener('click', () => { if ($('alT').disabled) return; play('alT', 'alPlay', updateALCut); });
 $('alCutReset').addEventListener('click', resetALCut);
+document.querySelectorAll('[data-par-height]').forEach(btn => {
+  btn.addEventListener('click', () => setupALCut(btn.dataset.parHeight));
+});
 ['alCMode', 'alN', 'alR'].forEach((id) => $(id).addEventListener('input', () => { stopAnim(); updateALCirc(); }));
 $('alT2').addEventListener('input', () => { if (anim?.id === 'alT2') stopAnim(); updateALCirc(); });
 $('alPlay2').addEventListener('click', () => { if ($('alCMode').value !== 'dilim') return; play('alT2', 'alPlay2', updateALCirc); });

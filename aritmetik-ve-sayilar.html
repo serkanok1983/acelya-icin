@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aritmetik ve Sayılar: Sayı Doğrusu, Kesir, Ondalık, Oran ve Yüzde</title>
-<meta name="description" content="Sayıları doğru üzerine yerleştir, işlem önceliğini adım adım izle, çarpan ağacı ve Öklid kareleriyle EBOB–EKOK bul, kesirleri şeritle topla ve böl, 0,999… neden 1'dir gör, yüzdeleri sına; sonra seviyeli alıştırmalarla kendini dene.">
+<meta name="description" content="İki kurdeleye aynı damgayı boşluksuz bas. Kalan parça seni en büyük ortak bölene götürsün. Aynı ölçü fikrini kesirlerde ve yüzdelerde sına.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -81,7 +81,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="aritmetik-ve-sayilar">
 <main class="app-content">
 <h1>Aritmetik ve Sayılar</h1>
-<p class="hint">Sonraki her matematik dersinin hesabı burada yapılır. Sayıları bir doğru üzerine yerleştirerek başlıyoruz, işlem önceliğini adım adım izliyoruz, asal çarpanlardan EBOB ve EKOK'a, kesirlerden ondalık sayılara, orandan yüzdeye geçiyoruz. Her kuralın yanında neden doğru olduğu da var. Son sekmede üç seviyeli alıştırmalar ve sık yapılan hatalar sizi bekliyor.</p>
+<p class="hint">İki uzunluğu tek bir ölçüyle anlat. Önce kurdelelerdeki desenleri say, sonra kesir toplarken parçaları neden eşitlemen gerektiğini araştır.</p>
 <div class="ar-tabs" role="tablist" aria-label="Aritmetik bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-sayi" role="tab" aria-controls="panel-sayi" aria-selected="true" tabindex="0">01 · Sayılar ve işlemler</button>
 <button type="button" class="app-btn-ghost" id="tab-bol" role="tab" aria-controls="panel-bol" aria-selected="false" tabindex="-1">02 · Bölünebilme, EBOB, EKOK</button>
@@ -205,7 +205,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 </div>
 <aside class="ar-panel"><h3>İki sayı</h3>
 <div class="ar-pair"><div class="ar-field"><label for="ebA">a (1 … 1 000 000)</label><input id="ebA" type="text" inputmode="numeric" autocomplete="off" value="84"></div><div class="ar-field"><label for="ebB">b (1 … 1 000 000)</label><input id="ebB" type="text" inputmode="numeric" autocomplete="off" value="60"></div></div>
-<div class="ar-row" aria-label="Hazır çiftler"><button type="button" class="app-btn-ghost" data-eb="84,60">84 ve 60</button><button type="button" class="app-btn-ghost" data-eb="4,6">4 ve 6</button><button type="button" class="app-btn-ghost" data-eb="21,13">21 ve 13</button><button type="button" class="app-btn-ghost" data-eb="1071,462">1071 ve 462</button></div>
+<div class="ar-row" aria-label="Hazır çiftler"><button type="button" class="app-btn-ghost" data-eb="18,12">18 ve 12</button><button type="button" class="app-btn-ghost" data-eb="18,15">18 ve 15</button><button type="button" class="app-btn-ghost" data-eb="18,10">18 ve 10</button><button type="button" class="app-btn-ghost" data-eb="84,60">84 ve 60</button><button type="button" class="app-btn-ghost" data-eb="4,6">4 ve 6</button><button type="button" class="app-btn-ghost" data-eb="21,13">21 ve 13</button><button type="button" class="app-btn-ghost" data-eb="1071,462">1071 ve 462</button></div>
 <div class="ar-stats" aria-live="polite">
 <div class="ar-stat"><small>EBOB (Öklid)</small><strong id="ebGcd"></strong><span id="ebGcdNote"></span></div>
 <div class="ar-stat"><small>EKOK</small><strong id="ebLcm"></strong><span id="ebLcmNote"></span></div>

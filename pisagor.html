@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pisagor Teoremi: Kanıtlar, Üçlüler ve Eğri Yüzey</title>
-  <meta name="description" content="Dik üçgende iki karenin alanı üçüncüsüne eşittir. Açı sapınca kosinüs teoremi, kenarlar tam sayı olunca Öklid üçlüleri, yer eğrilince de açı fazlalığı aynı eşitliğin büyümüş hâlidir.">
+  <meta name="description" content="Dört eş üçgeni bir karenin içinde kaydır. Ortadaki tek kare iki ayrı kareye ayrıldığında aynı alanı neden iki farklı toplamla yazabildiğini gör.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -160,7 +160,7 @@
 
 <div class="app-content">
   <h1>Pisagor Teoremi: Kanıtlar, Üçlüler ve Eğri Yüzey</h1>
-  <p class="hint">Kenarları ve kanıt adımını değiştir; alanları çizilen çokgenlerden ölçüp a² + b² = c² ile karşılaştır, γ açısıyla kosinüs teoremine geç. Üçlüler sekmesinde ilkel üçlüleri say; Eğri yüzeyde sekmesinde küredeki dik üçgenin düzlemden sapmasını ölç.</p>
+  <p class="hint">Önce boşlukların alanını hesapla. Sonra dik açıyı değiştir, iki karenin toplamıyla üçüncü karenin alanının nasıl ayrıştığını izle.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-kanitlar" data-tab="kanitlar" aria-selected="true" aria-controls="labPanel">Kanıtlar</button>
@@ -267,6 +267,7 @@
         </div>
         <div class="row" role="group" aria-label="Hazır üçgenler">
           <button type="button" class="app-btn-ghost" data-kpreset="t345">3–4–5</button>
+          <button type="button" class="app-btn-ghost" data-kpreset="t25">a = 2, b = 5</button>
           <button type="button" class="app-btn-ghost" data-kpreset="t51213">5–12–13</button>
           <button type="button" class="app-btn-ghost" data-kpreset="t11">a = b = 1</button>
           <button type="button" class="app-btn-ghost" data-kpreset="g60">γ = 60°</button>
@@ -878,7 +879,7 @@
   const STEPS = { yeniden: M.REARR_STEPS, oklid: M.EUCLID_STEPS, benzer: M.SIMILAR_STEPS };
   const PROOF_NAME = { yeniden: "Yeniden düzenleme", oklid: "Öklid I.47", benzer: "Benzer üçgenler" };
   const K_DEF = { a: 3, b: 4, g: 90, proof: "yeniden" };
-  const K_PRESET = { t345: { a: 3, b: 4, g: 90 }, t51213: { a: 5, b: 12, g: 90 }, t11: { a: 1, b: 1, g: 90 }, g60: { g: 60 }, g120: { g: 120 }, g90: { g: 90 } };
+  const K_PRESET = { t25: { a: 2, b: 5, g: 90 }, t345: { a: 3, b: 4, g: 90 }, t51213: { a: 5, b: 12, g: 90 }, t11: { a: 1, b: 1, g: 90 }, g60: { g: 60 }, g120: { g: 120 }, g90: { g: 90 } };
   const CAPTION = {
     yeniden: [
       "Kenarı a + b olan karenin içine dik üçgenin dört eş kopyası yerleşir. Ortada kalan boşluk, kenarları hipotenüs olan bir karedir: alanı c².",

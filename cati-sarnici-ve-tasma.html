@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Çatı Sarnıcında Taşma · Açelya’nın Yeri</title>
-  <meta name="description" content="Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar.">
+  <meta name="description" content="Oluktan 1.600 litre su geldiği hâlde sarnıca neden yalnız 800 litre girdi? Çatıdan geleni, sarnıçta kalanı ve taşanı ayrı ayrı izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -15,17 +15,17 @@
 </head>
 <body class="app-page" data-page="cati-sarnici-ve-tasma">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Çatı Sarnıcında Taşma</h1><p>Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar?</p></header>
+    <header class="lesson-intro"><h1>Çatı Sarnıcında Taşma</h1><p>Sarnıçta dünün suyu da var. Bu yağmurdan ne kadar su tuttuğunu anlamak için hangi iki ölçümü karşılaştırırsın?</p></header>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm" data-unit="L" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Sarnıca sığan pay</h2>
-      <p>Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor. İkisinin kapasitesi de 2.000 litre. İlki boş, ikincisinde 1.200 litre var. Çatıya düşen yağışın onda sekizi oluğa ulaşıyor.</p>
+      <p>İki ayrı 100 m² çatının her biri yağmurun %80’ini kendi sarnıcına gönderiyor. İki sarnıç da 2.000 litre alıyor. Biri boş başlıyor, diğerinde 1.200 litre var. Bugün tutulan yeni suyu karşılaştır.</p>
       <div class="cevre-panel">
         <fieldset><legend><label for="girdi">Çatıya düşen yağış (mm)</label></legend>
           <output for="girdi">15 mm</output>
           <input aria-label="Çatıya düşen yağış" id="girdi" type="range" min="0" max="6" value="3" step="1">
         </fieldset>
         <figure>
-          <figcaption>Çatıya düşen yağış (mm) boyunca L cinsinden karşılaştırma</figcaption>
+          <figcaption>Yağışa göre sarnıçta yeni tutulan su miktarı (L)</figcaption>
           <p class="cevre-key"><span>Boş başlayan sarnıç</span><span>1.200 L ile başlayan sarnıç</span></p>
           <canvas aria-hidden="true"></canvas>
         </figure>
@@ -45,7 +45,7 @@
         </details>
       </div>
     </section>
-    <section><h2>Hesabın dayanağı</h2><p>Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.</p><p>Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre).</p><p>Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Kullanım amacı için su niteliği ayrıca incelenir.</p></section>
+    <section><h2>Hesabın dayanağı</h2><p>Oluktan gelen suyun sarnıçtaki boşluğa sığan bölümünü say. Son doluluğu bulmak için bu miktara başlangıç suyunu ekle.</p><p>Gelen su (L) = yağış (mm) × 100 × 0,8</p><p>Toplama verimini sabit aldık. Yağmur sırasında depodan su çekilmediğini ve başka bir yerden su gelmediğini varsayıyoruz.</p></section>
   </main>
 </body>
 </html>

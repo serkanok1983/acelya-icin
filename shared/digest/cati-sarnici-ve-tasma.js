@@ -5,82 +5,88 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yağıştan yakalanan yeni suyu sarnıcın toplam kapasitesi ile o andaki boş hacmin küçük olanı sınırlar.",
-  "hook": "Aynı büyüklükte iki sarnıç, yağmur başladığında niçin farklı miktarda su tutar? Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor.",
-  "predict": "Çatılardan su gelişi durduğunda sağdaki sarnıçtan kaç litre su taşmış olur?",
+  "tagline": "Oluktan 1.600 litre su geldiği hâlde sarnıca neden yalnız 800 litre girdi? Çatıdan geleni, sarnıçta kalanı ve taşanı ayrı ayrı izle.",
+  "hook": "Komşun yağmurdan sonra sarnıcının ağzına kadar dolduğunu söylüyor. Seninkinde hâlâ boş yer var. Aynı çatı alanına aynı yağmur düştüyse hanginiz bugün daha çok su biriktirmiş olabilirsiniz?",
+  "predict": "Yağmur kesilince sağdaki sarnıca kaç litre yeni su eklenmiş olacak? Taşma kabında kaç litre bekliyorsun?",
   "transfer": {
     "prompt": "Bir sarnıçta 70 litre boş yer var. Yağmur 20 m² çatıya eşit biçimde 5 mm düşüyor. Bütün su sarnıca yönlendirilirse ne kadarı taşar?",
     "answer": "Çatının her metrekaresinden beş litre, toplamda 100 litre su gelir. Sarnıcın boş bölümüne 70 litre sığar. Yağış sırasında su kullanılmadığını varsayarsak 30 litre taşar."
   },
-  "bigIdea": "Sarnıçta biriken yeni su miktarını, çatıdan gelen su ile sarnıçta kalan boş hacimden hangisi daha küçükse o belirler. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.",
+  "bigIdea": "Bugün tutabileceğin suyu iki miktardan küçük olanı belirler. Biri oluktan gelen su, öteki yağmur başlarken sarnıçta kalan boşluk. Dünkü suyu da sayarsan sarnıcın son doluluğunu bulursun.",
   "story": [
-    "Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor. İkisinin kapasitesi de 2.000 litre. İlki boş, ikincisinde 1.200 litre var. Çatıya düşen yağışın onda sekizi oluğa ulaşıyor. Yağış yokken yarıdan fazla dolu sarnıcın yeni su kazancı nedir?",
-    "Bahçe sulamasını yağmurdan önce ya da sonra yapmak depoda farklı boşluk bırakır. Sarnıcın yıllık katkısını öngörmek için tek sağanak yerine günlük yağış ve çekiş dizisi gerekir. Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Kullanım amacı için su niteliği ayrıca incelenir. 30 mm yağışta boş başlayan sarnıcın taşması ne kadardır?"
+    "İki evin de çatısı 100 m², sarnıcı 2.000 litre. Bir evde bahçıvan dün bütün suyu kullanmış. Diğerinde sarnıcın dibinde hâlâ 1.200 litre var. İki eve de aynı yağmur yağıyor. Her bir milimetre yağışta her çatıya yüz litre düşüyor. Örneğimizde bunun seksen litresi oluğa ulaşıyor.",
+    "Yağmur ölçer 10 mm’yi gösterdiğinde sağdaki sarnıcın kapağını açıp bak. İçerideki su tam üst çizgiye ulaştı. Oysa yanındaki taşma kabı hâlâ kuru. Bu iki gözlemi yan yana koyunca tam dolma anını yakaladığını anlayabilirsin.",
+    "Şimdi 10 mm daha yağmur yağsın. Sağ sarnıçta su seviyesi bir milimetre bile yükselmiyor. Bunun sebebi çatının su toplamayı bırakması olabilir mi? Oluktaki akışa ve taşma kabına aynı anda bak. Su hâlâ geliyor ama artık nerede biriktiğini başka bir kapta ölçüyorsun."
   ],
   "core": [
     {
-      "heading": "Sarnıç",
-      "body": "Çatıdan veya başka bir toplama yüzeyinden gelen suyu biriktiren depo. Sarnıçta biriken yeni su miktarını, çatıdan gelen su ile sarnıçta kalan boş hacimden hangisi daha küçükse o belirler. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir.",
-      "formula": "Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre)."
+      "heading": "Çatıdan oluğa",
+      "body": "Bir milimetre yağmur, bir metrekareye bir litre su bırakır. Çatı alanı 100 m² ve toplama verimi %80 ise yağışın her milimetresi sarnıca 80 litre getirir. Kalan suyu bu örnekte toplama kaybı sayıyoruz.",
+      "formula": "Gelen su (L) = yağış (mm) × 100 × 0,8"
     },
     {
-      "heading": "Sarnıca sığan pay",
-      "body": "Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir. 15 mm yağışta olukta 1.200 litre toplanır. Boş sarnıç tamamını alır. Başlangıçta 1.200 litre su bulunan sarnıcın yalnız 800 litre boşluğu olduğundan 400 litre taşar."
+      "heading": "Dünden kalan suya yer ayır",
+      "body": "Yağış başlarken cetvel 1.200 litreyi gösteriyorsa 2.000 litrelik sarnıcın içinde yalnız 800 litre boş yer vardır. Bu miktarı her milimetrede gelen 80 litreye böldüğünde sarnıcı dolduracak yağışı bulursun.",
+      "formula": "Tam dolma eşiği = 800 / 80 = 10 mm"
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Suyun istenen kullanıma uygunluğu ayrıca incelenir."
+      "heading": "Taşma kabı bir sayaçtır",
+      "body": "İçerideki seviyeye bir kez bakarak yeni biriken suyu ölçemezsin. İlk ölçümü son ölçümden çıkar. Oluktan gelen miktarı da biliyorsan aradaki farkı taşma kabında bulabilirsin. Hesap boyunca sarnıçtan su çekmiyoruz.",
+      "formula": "Taşan su = gelen su − yeni tutulan su"
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Çatı Sarnıcında Taşma grafiğine dön</a>. Yatay eksen çatıya düşen yağış (mm), düşey eksen L. Kesikli çizgi 1.200 L ile başlayan sarnıç durumunu gösterir.",
+    "intro": "<a href='#karsilastirma'>Sarnıçlara farklı yağışlar gönder</a>. Sürgünün altındaki sayılar o yağmurda tutulan yeni suyu veriyor. Son doluluğu bulurken dünden kalan miktarı da ekle.",
     "experiments": [
       {
-        "title": "Yeni suyun başlangıcı",
-        "predict": "Yağış yokken yarıdan fazla dolu sarnıcın yeni su kazancı nedir?",
-        "do": "“Çatıya düşen yağış” sürgüsünde 0 mm değerini seç. Boş başlayan sarnıç ile 1.200 L ile başlayan sarnıç satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Çatıya düşen yağış 0 mm değerinde Boş başlayan sarnıç için 0 L, 1.200 L ile başlayan sarnıç için 0 L okunur.",
-        "explain": "Önceden depoda bulunan 1.200 litre bu olayın kazancı olarak yazılmaz."
+        "title": "Yağmur başlamadan",
+        "predict": "Dünden su kalmışken sağdaki yeni su göstergesi neden sıfır olabilir?",
+        "do": "Yağışı 0 mm yap. Sarnıçtaki toplam suyla bugünkü artışı iki ayrı satıra yaz.",
+        "observe": "Soldaki sarnıç boş, sağdakinde 1.200 litre var. Bugünkü artış ikisinde de sıfır.",
+        "explain": "Bu iki sayıyı ayrı tutarsan dolu bir sarnıcın o gün ne kadar su topladığını ölçebilirsin.",
+        "id": "deney-yeni-suyun-baslangici"
       },
       {
-        "title": "Sarnıca sığan pay",
-        "predict": "15 mm yağışta aynı oluğa bağlanan iki sarnıç arasındaki kayıp nerede oluşur?",
-        "do": "“Çatıya düşen yağış” sürgüsünde 15 mm değerini seç. Boş başlayan sarnıç ile 1.200 L ile başlayan sarnıç satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Çatıya düşen yağış 15 mm değerinde Boş başlayan sarnıç için 1200 L, 1.200 L ile başlayan sarnıç için 800 L okunur.",
-        "explain": "Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir."
+        "title": "İlk taşmayı yakala",
+        "predict": "10 mm’den 15 mm’ye geçerken gelen 400 litre sağdaki sarnıca sığacak mı?",
+        "do": "Sürgüyü önce 10, sonra 15 mm’ye götür. İki sarnıcın yeni su miktarları arasındaki farkı ölç.",
+        "observe": "10 mm’de ikisi de 800 litre tutar. 15 mm’de sol 1.200 litreye çıkar, sağda yeni tutulan su 800 litrede kalır.",
+        "explain": "Sağ sarnıcın boşluğu 10 mm’de tükendi. Sonraki 5 mm’den gelen 400 litre taşma kabına ayrılır.",
+        "id": "deney-sarnica-sigan-pay"
       },
       {
-        "title": "Taşma eşiğinin ötesi",
-        "predict": "30 mm yağışta boş başlayan sarnıcın taşması ne kadardır?",
-        "do": "“Çatıya düşen yağış” sürgüsünde 30 mm değerini seç. Boş başlayan sarnıç ile 1.200 L ile başlayan sarnıç satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Çatıya düşen yağış 30 mm değerinde Boş başlayan sarnıç için 2000 L, 1.200 L ile başlayan sarnıç için 800 L okunur.",
-        "explain": "Çatıdan 2.400 litre gelir. Başlangıçta boş olan 2.000 litrelik sarnıcın da 400 litresi taşar."
+        "title": "İki sarnıç da dolunca",
+        "predict": "30 mm yağışta iki sarnıcın taşma kapları arasındaki fark kaç litredir?",
+        "do": "Sürgüde 30 mm’yi seç. Her eve gelen 2.400 litreden o sarnıçta yeni tutulan suyu çıkar.",
+        "observe": "Solda 2.400 − 2.000 = 400 litre, sağda 2.400 − 800 = 1.600 litre taşar.",
+        "explain": "İki sarnıcın da son doluluğu 2.000 litre. Taşan miktarlar arasındaki 1.200 litrelik fark, dünden kalan suya eşit.",
+        "id": "deney-tasma-esiginin-otesi"
       }
     ]
   },
   "wow": [
     {
-      "title": "Yeni suyun başlangıcı",
-      "body": "Önceden depoda bulunan 1.200 litre bu olayın kazancı olarak yazılmaz. Boş başlayan sarnıç için 0 L, 1.200 L ile başlayan sarnıç için 0 L okunur."
+      "title": "İki ayrı eşik",
+      "body": "Boş sarnıcı doldurmak için 25 mm, ötekini doldurmak için 10 mm yağmur yeter. İki eşik arasındaki 15 mm, aynı çatıdan gelen 1.200 litreye karşılık gelir."
     },
     {
-      "title": "Sarnıca sığan pay",
-      "body": "Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir. Boş başlayan sarnıç için 1200 L, 1.200 L ile başlayan sarnıç için 800 L okunur."
+      "title": "Çatı kaybı ile taşma farklı yerde",
+      "body": "20 mm yağışta her çatıya 2.000 litre düşer. 400 litre oluğa ulaşmaz. Sağda ayrıca 800 litre taşar. Bu iki miktar suyun yolculuğunda farklı aşamalara aittir."
     },
     {
-      "title": "Taşma eşiğinin ötesi",
-      "body": "Çatıdan 2.400 litre gelir. Başlangıçta boş olan 2.000 litrelik sarnıcın da 400 litresi taşar. Boş başlayan sarnıç için 2000 L, 1.200 L ile başlayan sarnıç için 800 L okunur."
+      "title": "Bir defterde iki sütun",
+      "body": "Bir sütuna son doluluğu, ötekine bu yağmurda tuttuğun suyu yaz. 20 mm yağmurda en dolu sarnıçla en çok yeni suyu tutan sarnıç farklı çıkar."
     }
   ],
   "worked": {
-    "title": "Sarnıca sığan pay",
-    "prompt": "Yüz metrekarelik bir çatının topladığı su iki örnek sarnıçtan birine gidiyor. İkisinin kapasitesi de 2.000 litre. İlki boş, ikincisinde 1.200 litre var. Çatıya düşen yağışın onda sekizi oluğa ulaşıyor. Çatıya düşen yağış 15 mm için Boş başlayan sarnıç ve 1.200 L ile başlayan sarnıç değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Taşma kabından yağmura",
+    "prompt": "Sarnıçta önceden 1.200 litre vardı. Yağmur bittiğinde sarnıç dolu, yanındaki kapta 240 litre var. Taşma kabı önceden boşsa çatıya kaç mm yağış düştü?",
     "steps": [
-      "Çatıya düşen yağış 15 mm için iki durumu aynı birimle yaz. Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre).",
-      "15 mm yağışta olukta 1.200 litre toplanır. Boş sarnıç tamamını alır. Başlangıçta 1.200 litre su bulunan sarnıcın yalnız 800 litre boşluğu olduğundan 400 litre taşar.",
-      "Çizelgenin 15 mm satırında hesabı denetle. Boş başlayan sarnıç için 1200 L, 1.200 L ile başlayan sarnıç için 800 L okunur."
+      "Başlangıçta boş yer 2.000 − 1.200 = 800 litreydi. Sarnıç dolduğuna göre 800 litre tutuldu.",
+      "Taşma kabındaki 240 litreyi ekle. Oluk 1.040 litre getirmiş.",
+      "Her milimetrede 80 litre geldiği için 1.040 / 80 = 13 mm yağış düşmüş."
     ],
-    "result": "Boş başlayan sarnıç için 1200 L, 1.200 L ile başlayan sarnıç için 800 L okunur. Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir."
+    "result": "13 mm sürgüde yok. Yine de 10 mm’de taşma olmadığını ve 15 mm’de 400 litre taştığını kontrol edip 240 litrenin bu iki ayarın arasına düştüğünü görebilirsin."
   },
   "misconceptions": [
     {
@@ -117,7 +123,7 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   "bridge": {
     "heading": "Bir sonraki araştırma sorusu",
     "body": [
-      "Bahçe sulamasını yağmurdan önce ya da sonra yapmak depoda farklı boşluk bırakır. Sarnıcın yıllık katkısını öngörmek için tek sağanak yerine günlük yağış ve çekiş dizisi gerekir. Oluktaki ilk kayıp sabit bir oranla temsil ediliyor. Yağış boyunca su çekilmediği ve depoya başka akış gelmediği varsayılıyor. Kullanım amacı için su niteliği ayrıca incelenir."
+      "İki yağmur arasında 300 litre su kullanıldığını düşün. Başta dolu olan sarnıç, yeni yağmurda kaç milimetrelik yağışı taşmadan tutabilir? Aynı aylık toplam yağışın tek seferde düşmesiyle farklı günlere dağılması arasındaki farkı bir takvim üzerinde araştır."
     ],
     "topics": [
       "Sarnıç",
@@ -127,46 +133,46 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   },
   "quiz": [
     {
-      "question": "Yağmurdan önce depodan su çekilirse değişen ilk büyüklük hangisidir?",
+      "question": "Her milimetrede oluğa 80 litre geliyor. 5 mm yağmurda ne kadar su gelir?",
       "options": [
-        "Yeni suyun girebileceği boş hacim",
-        "Çatının yatay izdüşüm alanı",
-        "Bir milimetrenin litre karşılığı"
+        "100 litre",
+        "400 litre",
+        "500 litre"
       ],
-      "answer": 0,
-      "explanation": "Sarnıçta biriken yeni su miktarını, çatıdan gelen su ile sarnıçta kalan boş hacimden hangisi daha küçükse o belirler. Bir milimetre yağış bir metrekarede bir litreye karşılık gelir. Oluğun toplama verimi iki deneyde aynı kalır. Fark, depodaki kullanılabilir yerdir."
+      "answer": 1,
+      "explanation": "Çatıya 500 litre düşer. Bunun %80’i, yani 400 litre oluğa ulaşır."
     },
     {
-      "question": "Çatı Sarnıcında Taşma örneğinde Çatıya düşen yağış 0 mm iken “1.200 L ile başlayan sarnıç” için hangi değer elde edilir?",
+      "question": "Önceden 1.200 litre varken 10 mm yağmur yağdı. Ne kadar su taştı?",
       "options": [
-        "0 L",
-        "1 L",
-        "2 L"
+        "0 litre",
+        "800 litre",
+        "1.200 litre"
       ],
       "answer": 0,
-      "explanation": "Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre). Boş başlayan sarnıç için 0 L, 1.200 L ile başlayan sarnıç için 0 L okunur."
+      "explanation": "Gelen 800 litre, depodaki boşluğu tam doldurur."
     },
     {
-      "question": "Çatı Sarnıcında Taşma örneğinde Çatıya düşen yağış 30 mm iken “Boş başlayan sarnıç” için hangi değer elde edilir?",
+      "question": "Sarnıç önceden boş, gelen su 2.400 litre. Son ölçümde sarnıçta ne var?",
       "options": [
-        "2000 L",
-        "3000 L",
-        "5000 L"
+        "400 litre",
+        "2.400 litre",
+        "2.000 litre"
       ],
-      "answer": 0,
-      "explanation": "Yeni tutulan su = min(80 × yağışın mm değeri, başlangıçta boş litre). Boş başlayan sarnıç için 2000 L, 1.200 L ile başlayan sarnıç için 800 L okunur."
+      "answer": 2,
+      "explanation": "Kapasite 2.000 litredir. Fazla gelen 400 litre taşma kabındadır."
     }
   ],
   "next": [
     {
       "href": "kent-planlama.html",
       "title": "Bir Şehirde Kim Nereye Ulaşır?",
-      "why": "Bir Şehirde Kim Nereye Ulaşır? dersindeki örneği bu çalışmada kullandığın sarnıç kavramıyla ilişkilendir."
+      "why": "Bir mahallede eşit büyüklükte çatılar varsa yağmurdan önce depoların ne kadar boş olduğunu bilmek neden gerekir?"
     },
     {
       "href": "akiskanlar-mekanigi.html",
       "title": "Akışkanlar Mekaniği",
-      "why": "Akışkanlar Mekaniği dersindeki örneği bu çalışmada kullandığın sarnıç kavramıyla ilişkilendir."
+      "why": "Oluktan geçen hacmi akış süresine böl. Aynı suyu daha kısa sürede taşıyan borudaki ortalama debiyi karşılaştır."
     }
   ],
   "sources": [
@@ -181,5 +187,17 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
       "note": "Yüzeyde ilerleyen suyu sızma ve depolamadan ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "20 mm": {
+      "at": 500,
+      "question": "Sağdaki sarnıç doldu. İkinci yarıda gelecek 800 litreyi hangi kapta ararsın?",
+      "description": "10 mm yağışta iki sarnıç da 800 litre yeni su tuttu. Sağdaki tam doldu. Henüz taşan su yok."
+    },
+    "10 mm": {
+      "at": 500,
+      "question": "Dört yüz litre daha gelirse sağ sarnıçta ne kadar boş yer kalır?",
+      "description": "5 mm yağıştan 400 litre geldi. Solda 400, sağda 1.600 litre su var. Sağda 400 litrelik yer kaldı."
+    }
+  }
 };

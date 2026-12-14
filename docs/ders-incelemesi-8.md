@@ -52,9 +52,9 @@ Son sütun, gözlemini yazarken **Ara kareye bak** düğmesiyle dönebileceğin 
 - Karar atölyesinde aynı sorunun iki sürümünde ödül olasılıklarının dörtte bire indiği doğrulandı. İlkinde ortalamalar 3.200 ve 3.000, ikincisinde 800 ve 750 puan. Katılımcıların seçim oranları [Kahneman ve Tversky’nin 3. ve 4. problemlerinden](https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_Tversky_1979_Prospect_theory.pdf#page=4) geliyor.
 - İki tarayıcı motorunda dört sahnenin nota sayıları, zamanlamaları, perde ve hız ilişkisi, duraklatma ve ses kapatma davranışı kontrol edildi. Akort dersinde kuramsal perdeleri 53 eşit aralıklı cetvelle karşılaştırmak için [Yarman’ın çalışmasına](https://www.ozanyarman.com/files/Abjad-JIMS-071119.pdf#page=17) başvurabilirsin.
 
-## Dokuzuncu tur önerisi
+## Dokuzuncu tura geçiş
 
-Sekiz turda 500 dersin 363’ü yenilendi. [İlk değerlendirmede](ders-incelemesi.md) üç ölçütten de 3 alan 137 ders kaldı. Sırada çevre ve kent konularından 14, matematikten 10 ders var. Bir ölçüyü değiştirince nelerin korunduğunu her derste ayrı bir örnekle araştıralım. Örneğin bir panelin ışığa dönmesiyle birim çemberde bir okun dönmesini yan yana düşünelim. İki çizimde de gölgenin boyunu hangi açı belirliyor?
+Sekiz turda 500 dersin 363’ü yenilendi. [İlk değerlendirmede](ders-incelemesi.md) üç ölçütten de 3 alan 137 ders kaldı. Aşağıda çevre ve kent konularından 14, matematikten 10 dersin başlangıç soruları yer alıyor. [Dokuzuncu turun raporunda](ders-incelemesi-9.md) yeni çizimleri inceleyebilir, güneş panelinde seçtiğin açıyı birim çembere taşıyabilirsin.
 
 | Ders | Başlangıç sorusu |
 | --- | --- |

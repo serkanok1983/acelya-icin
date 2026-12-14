@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Birim Çember: Sinüs, Kosinüs ve Dönmeler</title>
-  <meta name="description" content="Yarıçapı 1 olan çemberde her açı bir noktadır; kosinüs ve sinüs onun iki gölgesi. İki dönmeyi art arda yapmak toplama formüllerini verir; sinüs de küçük dönmeleri kaydırıp toplayarak hesaplanabilir.">
+  <meta name="description" content="Çemberin sağ ucundan iki yönde yola çık. Hangi iz yön değiştiriyor? 60°’yi güneş paneline taşı ve ışınımın hangi oranda azaldığını ölç.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -30,6 +30,7 @@
     }
     .lab {
       display: grid;
+      scroll-margin-top: calc(var(--topbar-h, 56px) + 12px);
       grid-template-columns: minmax(0, 1.3fr) minmax(270px, 1fr);
       grid-template-areas: "stage side" "main side";
       gap: 14px 16px;
@@ -187,7 +188,7 @@
 
 <div class="app-content">
   <h1>Birim Çember: Sinüs, Kosinüs ve Dönmeler</h1>
-  <p class="hint">Yarıçapı 1 olan çemberde her açı bir noktadır: P = (cos θ, sin θ). Noktayı sürükle ya da Açı θ kaydırıcısını kullan (telefonda noktaya dokunup tut; boş yerde parmak sayfayı kaydırır); dalgalar sekmesinde dönen nokta sinüs eğrisini çizer, hesap sekmesinde iki dönmenin bileşkesinden toplama formüllerini ve hesap makinesinin sinüsü nasıl bulduğunu izle.</p>
+  <p class="hint">P noktasını sürükle. Çemberin iki yanında aynı yükseklikte duran noktaların kosinüslerini karşılaştır.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-cember" data-tab="cember" aria-selected="true" aria-controls="labPanel">Birim çember</button>
@@ -272,13 +273,19 @@
           <button type="button" class="app-btn-ghost" data-deg="30">30°</button>
           <button type="button" class="app-btn-ghost" data-deg="45">45°</button>
           <button type="button" class="app-btn-ghost" data-deg="60">60°</button>
+          <button type="button" class="app-btn-ghost" data-deg="75">75°</button>
           <button type="button" class="app-btn-ghost" data-deg="90">90°</button>
+          <button type="button" class="app-btn-ghost" data-deg="120">120°</button>
           <button type="button" class="app-btn-ghost" data-deg="150">150°</button>
           <button type="button" class="app-btn-ghost" data-deg="180">180°</button>
           <button type="button" class="app-btn-ghost" data-deg="225">225°</button>
           <button type="button" class="app-btn-ghost" data-deg="270">270°</button>
           <button type="button" class="app-btn-ghost" data-deg="300">300°</button>
         </div>
+        <p class="note">
+          <a id="panelLink" href="panel-duzleminde-isik-acisi.html#karsilastirma">Bu açıyı güneş panelinde dene</a>
+          <span id="panelHint" hidden>Güneş paneline geçmek için 0° ile 90° arasındaki özel açılardan birini seç.</span>
+        </p>
         <div class="row">
           <button type="button" class="app-btn-ghost" id="aPlus90">θ'yı 90° artır</button>
           <button type="button" class="app-btn-ghost" id="aPlay" aria-pressed="false">Döndür</button>
@@ -925,6 +932,14 @@
     $("aTheta").value = String(Math.round(A.deg));
     setText($("aThetaOut"), txt);
     $("aTheta").setAttribute("aria-valuetext", txt);
+    const panelAngle = A.deg >= 0 && A.deg <= 90 && A.deg % 15 === 0;
+    const link = $("panelLink");
+    link.hidden = !panelAngle;
+    $("panelHint").hidden = panelAngle;
+    if (panelAngle) {
+      link.href = "panel-duzleminde-isik-acisi.html?aci=" + A.deg + "#karsilastirma";
+      setText(link, "Güneş panelindeki ışınımı gör (" + A.deg + "°)");
+    }
     if (document.activeElement !== $("aThetaNum")) $("aThetaNum").value = boxTextA();
     $("aUnit").value = A.unit;
     $("aExtras").checked = A.extras;
@@ -1964,6 +1979,8 @@
   });
 
   /* ── Başlat ── */
+  const incomingAngle = new URLSearchParams(location.search).get("aci");
+  if (/^(0|15|30|45|60|75|90)$/.test(incomingAngle)) setDegA(Number(incomingAngle));
   syncA(); syncB(); computeB(); restartB(); setRunningB(true); syncC(); computeC();
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "cember", false, false);
