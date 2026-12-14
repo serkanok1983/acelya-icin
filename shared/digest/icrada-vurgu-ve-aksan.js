@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
   "slug": "icrada-vurgu-ve-aksan",
-  "predict": "En geniş halka hangi vuruşta açılacak ve sonraki basışın zamanı değişecek mi?",
+  "predict": "Hangi do en gür duyulacak? Ardından gelen sesin daha erken başlayıp başlamadığını hangi iki işaretten anlayabilirsin?",
   "transfer": {
     "prompt": "Altı eşit aralıklı alkışta önce birinci ve dördüncü, sonra birinci, üçüncü ve beşinci alkışı güçlendir. Aynı tempoda nasıl iki ayrı ritim duyabilirsin?",
     "answer": "İlkinde vurgular üçer alkış arayla gelir ve iki grup duyabilirsin. İkincisinde vurgular ikişer alkış arayla gelir. Bu kez kulağın aynı altı sesi üç gruba ayırabilir."
@@ -10,84 +10,89 @@ window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir prova kaydında müzisyen dört kez aynı tuşa basıyor. Dört eşit aralıklı do sesi duyarken üçüncü sesi öne çıkaran icra tempo değişmiş gibi gelebilir mi?",
-  "hook": "Dört eşit aralıklı do sesi duyarken üçüncü sesi öne çıkaran icra tempo değişmiş gibi gelebilir mi?",
-  "bigIdea": "Dizinin ilk sesine verilen gürlük ağırlığı, dinleyenin giriş noktasını belirgin duymasına yardımcı olabilir. İkinci icrada güçlü do üçüncü sıraya geçer. Seslerin başlangıç zamanları yerinde kalır.",
+  "tagline": "Dört kez aynı do. Birini öne çıkarınca tempo da değişir mi? Telin titreşimini izle, sonra dört sesin başlangıçlarını karşılaştır.",
+  "hook": "Dört kez “da” de. Şimdi üçüncü heceye yüklen. Dördüncü heceyi beklerken geçen süre sana biraz daha kısa geldi mi? Bunu kulağından başka neyle sınayabilirsin?",
+  "bigIdea": "Bir sesi öne çıkarmanın yollarından biri onu daha gür çalmak. Burada değişen vurguyu telin ne kadar açıldığından, tempoyu ise seslerin başladığı anlar arasındaki uzaklıktan okuyabilirsin.",
   "story": [
-    "Bir prova kaydında müzisyen dört kez aynı tuşa basıyor. İkinci kayıtta da sesler aynı anlarda başlıyor ve aynı uzunlukta sürüyor. Gruba bir icra yönergesi yazmadan önce farkı kulakla bul. Sonra çubukların başlangıçlarını ve kalınlıklarını ayrı ayrı karşılaştır.",
-    "“Do – do – do – do. En güçlü ses birinci, tüm başlangıçlar 0,4 saniye aralıklı.” “Do – do – do – do. En güçlü ses üçüncü, başlangıç aralığı yine 0,4 saniye.” Gürlükteki tek vurguyu taşımak, dört sesin zamanlamasını değiştirmeden dizide yeni bir ağırlık noktası kurar. Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir."
+    "Prova odasında iki kişi aynı kaydı dinliyor. Biri “Üçüncü notada hızlandın” diyor. Piyanist şaşırıyor. Ayağıyla baştan sona aynı hızda saymış. İkisine de birer kalem verelim. Biri duyduğu en güçlü sesi daire içine alsın. Öteki, her sesin başladığı yere bir çizik atsın.",
+    "İlk kâğıtta daire yer değiştirebilir. İkinci kâğıdı ışığa tutup iki icranın çiziklerini üst üste getirince ne görmeyi beklersin? Bir sesin dikkati üzerine çekmesi, ardından gelen sesin erkene alındığını göstermez. Hızlanma iddiasını sınamak için yan yana iki çizik arasındaki uzaklığı ölçmek gerekir.",
+    "İlk do ile başlayan dörtlüyü birkaç kez tekrarla. Üçüncü do baskınken gözlerini kapat. İçinden “bir” demek istediğin yer kaydı mı? Bir grubu nereden saymaya başladığın değişse bile iki vuruş arasında elinin katettiği yol ve bu yolun süresi aynı kalabilir."
   ],
   "core": [
     {
-      "heading": "Aksan",
-      "body": "Bir sesin çevresindeki seslere göre öne çıkmasını sağlayan vurgu. İlk icrada kalın çubuk dizinin başındadır. Sonraki üç do daha hafif duyulur. Dizinin ilk sesine verilen gürlük ağırlığı, dinleyenin giriş noktasını belirgin duymasına yardımcı olabilir."
+      "heading": "Kulağın hangi sesi işaretliyor?",
+      "body": "Bir heceyi söylerken ona ağırlık verdiğinde komşu hecelere göre öne çıkar. Müzikteki aksanı da bu ilişkiden tanıyabilirsin. Dört do eşit gürlükte çalınsaydı tek başına gürlükten yola çıkarak vurgunun yerini bulamazdın."
     },
     {
-      "heading": "Gürlük",
-      "body": "Sesin daha güçlü ya da daha hafif duyulmasıyla ilgili özellik. İkinci icrada güçlü do üçüncü sıraya geçer. Seslerin başlangıç zamanları yerinde kalır. Gürlükteki tek vurguyu taşımak, dört sesin zamanlamasını değiştirmeden dizide yeni bir ağırlık noktası kurar."
+      "heading": "Telde yükseklik, kulakta gürlük",
+      "body": "Çizimde telin orta noktası denge çizgisinden uzaklaşıp geri geliyor. Bu hareketin genişliği genliği temsil ediyor. Aynı perde ve tınıyla yaptığımız denemede büyük genliği daha gür duyabilirsin. Çizim titreşimi görebilmen için yavaşlatıldı. Genliğin iki katına çıkması, kulağının tam iki kat gürlük algılayacağı anlamına gelmez."
     },
     {
-      "heading": "Başlangıç aralığı",
-      "body": "Ardışık iki sesin ilk duyulma anları arasında geçen zaman. En güçlü sesin grup içindeki yerini işaretle. Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir."
+      "heading": "Bir ses biter, sıradaki biraz sonra gelir",
+      "body": "Atölyedeki icrada ilk do 0,28 saniye sürüyor. Sonraki do 0,40 saniyede başlıyor. Aradaki 0,12 saniyelik sessizlik de vuruşa dâhil. Başlangıç aralığını ölçerken bir izden öbürüne, sol kenardan sol kenara git."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Önce yavaşlatılmış çizimde titreşimi izle. Sonra aşağıdaki kısa icraları kendi hızında dinle. Her icrada en gür notayı ve bir sonraki notanın başlama anını ayrı ayrı işaretle.",
     "experiments": [
       {
-        "title": "İlk sese vurgu · ilk okuma",
-        "predict": "Dört eşit aralıklı do sesi duyarken üçüncü sesi öne çıkaran icra tempo değişmiş gibi gelebilir mi?",
-        "do": "“İlk sese vurgu” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "İlk icrada kalın çubuk dizinin başındadır. Sonraki üç do daha hafif duyulur.",
-        "explain": "Dizinin ilk sesine verilen gürlük ağırlığı, dinleyenin giriş noktasını belirgin duymasına yardımcı olabilir."
+        "title": "İlk do nerede bitiyor?",
+        "predict": "Gür çalınan do diğerlerinden daha uzun sürüyor mu?",
+        "do": "İlk sese vurgu seçeneğinde en kalın çubuğun boyunu ikinci çubukla karşılaştır.",
+        "observe": "İlk çubuk daha kalın. İki çubuğun da soldan sağa uzunluğu 0,28 saniyeye karşılık geliyor.",
+        "explain": "Besteci bu örnekte vurguyu gürlükle verdi. Sürelerin eşit kalması bunu görmeyi kolaylaştırıyor.",
+        "id": "deney-ilk-sese-vurgu-ilk-okuma"
       },
       {
-        "title": "Üçüncü sese vurgu · karşılaştırma",
-        "predict": "“Üçüncü sese vurgu” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? İlk icrada kalın çubuk dizinin başındadır. Sonraki üç do daha hafif duyulur.",
-        "do": "“Üçüncü sese vurgu” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "İkinci icrada güçlü do üçüncü sıraya geçer. Seslerin başlangıç zamanları yerinde kalır.",
-        "explain": "Gürlükteki tek vurguyu taşımak, dört sesin zamanlamasını değiştirmeden dizide yeni bir ağırlık noktası kurar."
+        "title": "Dördüncü do için bekle",
+        "predict": "Vurguyu üçüncü sese taşıyınca son notayı ne zaman duymayı beklersin?",
+        "do": "İki icrayı yan yana aç. Üçüncü ve dördüncü çubukların sol kenarlarına bak.",
+        "observe": "Üçüncü ses 0,8 saniyede, dördüncü ses 1,2 saniyede başlıyor. İki kayıtta da aradaki fark 0,4 saniye.",
+        "explain": "En gür sesi dinlerken acele etme hissine kapılabilirsin. Çizimdeki iki başlangıç arasındaki süre bu hissi sınamana yarar.",
+        "id": "deney-ucuncu-sese-vurgu-karsilastirma"
       },
       {
-        "title": "Başlangıç aralığı · sınır",
-        "predict": "Vurgu taşındığında ilk ses ile son sesin başlangıcı arasındaki süre de değişir mi?",
-        "do": "Her icrada birinci ve dördüncü başlangıcı bul. Aralarındaki üç zaman aralığını topla.",
-        "observe": "İlk do ile son do arasında iki örnekte de üç kez 0,4 saniye, toplam 1,2 saniye vardır.",
-        "explain": "Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir."
+        "title": "İlk sesten son sese kaç adım var?",
+        "predict": "Dört başlangıç arasındaki toplam süreyi bulmak için 0,4’ü kaçla çarparsın?",
+        "do": "Dört noktayı bir çizgiye diz. Kalemini ilkinden sonuncusuna atlatırken araları say.",
+        "observe": "Dört başlangıç arasında üç boşluk var. İlk ve son sesin başlangıcı arasındaki süre 1,2 saniye.",
+        "explain": "Son sesin kendi süresini de eklersen kaydın sonuna ulaşırsın. Bu kez başlangıçtan bitişe kadar geçen süreyi ölçmüş olursun.",
+        "id": "deney-baslangic-araligi-sinir"
       }
     ]
   },
   "wow": [
     {
-      "title": "İlk sese vurgu",
-      "body": "İlk icrada kalın çubuk dizinin başındadır. Sonraki üç do daha hafif duyulur. Dizinin ilk sesine verilen gürlük ağırlığı, dinleyenin giriş noktasını belirgin duymasına yardımcı olabilir."
+      "title": "Aynı vuruşa iki işaret",
+      "body": "Bir eli saatin tiktaklarına uydur. Öbür elinle yalnız her üçüncü tıkta masaya dokun. O tıklar saatin sesi değişmeden de belirginleşebilir."
     },
     {
-      "title": "Üçüncü sese vurgu",
-      "body": "İkinci icrada güçlü do üçüncü sıraya geçer. Seslerin başlangıç zamanları yerinde kalır. Gürlükteki tek vurguyu taşımak, dört sesin zamanlamasını değiştirmeden dizide yeni bir ağırlık noktası kurar."
+      "title": "Sessizliğin payı",
+      "body": "Do’yu 0,28 yerine 0,18 saniye tutup sıradaki tuşa yine 0,4 saniyede basarsan aradaki sessizliği 0,1 saniye uzatırsın. Ayağın aynı tempoda kalabilir."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir."
+      "title": "Tek bir aksan ölçüyü verir mi?",
+      "body": "Kaydın nereden kesildiğini bilmiyorsun. İlk duyduğun güçlü ses, daha uzun bir cümlenin ortasına da denk gelebilir. Ölçüyü anlamak için sonraki gruplara kulak ver."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte aksan",
-    "prompt": "Beş sesi 0,5 saniye aralıkla çalan iki icracıdan biri dördüncü sesi güçlendiriyor. Hangi özelliği değiştirmiş olur?",
+    "title": "İki kayıt, tek itiraz",
+    "prompt": "Bir kayıtta dört nota 0, 0,5, 1 ve 1,5 saniyede başlıyor. Ötekinde son nota 1,4 saniyede başlıyor. İkisinde de en gür ses üçüncü. Son aralıkta ne değişti?",
     "steps": [
-      "Ardışık başlangıçlar arasındaki süreyi iki icrada ayrı ölç.",
-      "En güçlü sesin grup içindeki yerini işaretle."
+      "İlk icrada üçüncü sesle dördüncünün başlangıçları arasında 1,5 − 1 = 0,5 saniye var.",
+      "İkinci icrada aynı aralık 1,4 − 1 = 0,4 saniye. Son ses 0,1 saniye öne alınmış.",
+      "En güçlü notanın sırası iki icrada da üç. Yerel hızlanmayı gösteren kanıtı başlangıç anlarında buldun."
     ],
-    "result": "Dördüncü seste gürlük aksanı oluşur. Başlangıç aralıkları korunduğu için bu bulgu hız değişimini gerektirmez."
+    "result": "Son aralık beşte bir kısaldı. Yalnız bu ölçümle ezginin geri kalanında da temponun yükseldiğini söyleyemezsin."
   },
   "misconceptions": [
     {
       "myth": "En gür ses hangi sıradaysa tempo o sırada hızlanmıştır.",
-      "truth": "Dizinin ilk sesine verilen gürlük ağırlığı, dinleyenin giriş noktasını belirgin duymasına yardımcı olabilir. Dördüncü seste gürlük aksanı oluşur. Başlangıç aralıkları korunduğu için bu bulgu hız değişimini gerektirmez."
+      "truth": "Bir notayı daha gür çalarken sonraki notaya yine aynı anda başlayabilirsin. Hız için ardışık başlangıçları karşılaştır."
     },
     {
       "myth": "Aynı perde dört kez yinelendiğinde vurgunun yeri değişemez.",
-      "truth": "Gürlükteki tek vurguyu taşımak, dört sesin zamanlamasını değiştirmeden dizide yeni bir ağırlık noktası kurar. Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir."
+      "truth": "Tuşun yeri sesin perdesini verir. Piyanist aynı tuşa farklı kuvvetlerle basıp vurguyu dört ayrı yere taşıyabilir."
     }
   ],
   "glossary": [
@@ -120,39 +125,39 @@ window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
       "Başlangıç aralığı"
     ],
     "body": [
-      "“Aynı ezgide iki farklı vurgu” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Beş sesi 0,5 saniye aralıkla çalan iki icracıdan biri dördüncü sesi güçlendiriyor. Hangi özelliği değiştirmiş olur? En güçlü sesin grup içindeki yerini işaretle. Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir."
+      "Kısa bir icra kaydının ses dalgasında birbirini izleyen başlangıçları işaretle. Her başlangıç için en büyük genliği ve bir sonraki başlangıca kadar geçen süreyi iki sütuna yaz. En büyük genlikler hep en kısa aralıklarla mı eşleşiyor? Böyle bir ilişkiyi tek bir icradan bütün müzisyenlere genelleyebilir misin?"
     ]
   },
   "quiz": [
     {
-      "question": "“İlk sese vurgu” ile “Üçüncü sese vurgu” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Üçüncü do daha gür duyuluyor. Hangi iz bunu destekler?",
       "options": [
-        "En gür ses hangi sıradaysa tempo o sırada hızlanmıştır",
-        "İkinci icrada güçlü do üçüncü sıraya geçer. Seslerin başlangıç zamanları yerinde kalır.",
-        "Aynı perde dört kez yinelendiğinde vurgunun yeri değişemez"
-      ],
-      "answer": 1,
-      "explanation": "Gürlükteki tek vurguyu taşımak, dört sesin zamanlamasını değiştirmeden dizide yeni bir ağırlık noktası kurar."
-    },
-    {
-      "question": "Bir sesin çevresindeki seslere göre öne çıkmasını sağlayan vurgu Bu tanım hangi terime ait?",
-      "options": [
-        "Gürlük",
-        "Başlangıç aralığı",
-        "Aksan"
-      ],
-      "answer": 2,
-      "explanation": "Aksan bu örnekte şöyle izlenebilir: İlk icrada kalın çubuk dizinin başındadır. Sonraki üç do daha hafif duyulur."
-    },
-    {
-      "question": "Beş sesi 0,5 saniye aralıkla çalan iki icracıdan biri dördüncü sesi güçlendiriyor. Hangi özelliği değiştirmiş olur?",
-      "options": [
-        "Dördüncü seste gürlük aksanı oluşur. Başlangıç aralıkları korunduğu için bu bulgu hız değişimini gerektirmez.",
-        "Aynı perde dört kez yinelendiğinde vurgunun yeri değişemez.",
-        "En gür ses hangi sıradaysa tempo o sırada hızlanmıştır."
+        "İzi daha yüksek",
+        "İzi daha uzun",
+        "Başlangıcı daha geç"
       ],
       "answer": 0,
-      "explanation": "Ardışık başlangıçlar arasındaki süreyi iki icrada ayrı ölç. En güçlü sesin grup içindeki yerini işaretle."
+      "explanation": "Bu çizimde sesin gücü dikey genişlikle, süresi yatay uzunlukla gösteriliyor."
+    },
+    {
+      "question": "Bir do 0,28 saniye sürüyor. Bir sonraki do 0,4 saniye sonra başlıyor. Aradaki sessizlik ne kadar?",
+      "options": [
+        "0,68 saniye",
+        "0,4 saniye",
+        "0,12 saniye"
+      ],
+      "answer": 2,
+      "explanation": "Başlangıç aralığından sesin kendi süresini çıkarırsan 0,12 saniye kalır."
+    },
+    {
+      "question": "Tekrar eden altı vuruşta birinci ve dördüncü sesler güçlü. Güçlü sesler kaç vuruş arayla gelir?",
+      "options": [
+        "İki",
+        "Üç",
+        "Dört"
+      ],
+      "answer": 1,
+      "explanation": "Birden dörde üç adım var. Dörtten sonraki grubun birine de üç adım var."
     }
   ],
   "next": [
@@ -179,5 +184,17 @@ window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında ölçü bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "İlk sese vurgu": {
+      "at": 520,
+      "question": "İlk ve üçüncü izlerin hangi boyutu aynı kalıyor?",
+      "description": "İlk iz daha yüksek. Üçüncü iz de ilk iz kadar uzun bir süreyi kaplıyor."
+    },
+    "Üçüncü sese vurgu": {
+      "at": 520,
+      "question": "Üçüncü do güçlenirken dördüncünün başlangıç çizgisi nereye kaydı?",
+      "description": "Tel üçüncü vuruşta geniş bir yay çiziyor. Dördüncü çizgi hâlâ aynı aralıkta duruyor."
+    }
+  }
 };

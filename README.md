@@ -24,6 +24,8 @@ Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir ta
 
 [22 derste iki ölçüyü karşılaştırmak](docs/ders-incelemesi-7.md) yedinci turdaki 44 ara kare sorusunu, sahneleri ve atölyede sınanabilen değerleri ele alır. Yedi turda 339 farklı ders yenilendi.
 
+[Bir ayrıntı değişince yorumum nasıl değişir?](docs/ders-incelemesi-8.md) sekizinci turdaki 24 dersi, 48 ara kare sorusunu ve dört müzik dersinde açılabilen sesi tanıtır. Sekiz turda 363 farklı ders yenilendi.
+
 Katalogda 18 alanda 500 ders bulunuyor. Her derste animasyon, uygulama, konu anlatımı ve o derse özgü yeni bir soru var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)

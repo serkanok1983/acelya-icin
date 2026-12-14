@@ -709,43 +709,59 @@
   };
   add(
     "gestalt-psikolojisi-ve-algi",
-    "Altı nokta ne zaman üç çift olur?",
-    "Uçlar ve nokta sayısı sabit. Yalnız komşu aralıklarını değiştir.",
+    "Altı ışık, kaç grup?",
+    "Önce sayılara bakmadan karar ver. Işıklar yer değiştirirken gözün nerede bir ara veriyor?",
     [
-      ["Eşit aralık", "Başlangıçta bütün komşu aralıkları aynıdır."],
-      ["Yaklaştır", "Alternatif düzenindeki 1, 4, 1, 4, 1 aralık oranı üç çifti öne çıkarır."],
-      [
-        "Geri dön",
-        "Sürgüyü geriye al. Yakınlık ipucu kaybolurken nokta sayısının ve sırasının korunduğunu denetle.",
-      ],
+      ["İlk bakış", "Üstteki altı ışığı soldan sağa oku. Alttaki küçük işaretler her birinin başlangıç yerini gösteriyor. İki uç sabit."],
+      ["Gözün nerede durdu?", "Birbirine en yakın ışıkları aklında eşleştir. Bir sınır çizecek olsan hangi boşluğu seçerdin?"],
+      ["Boşlukları ölç", "Sayılar komşu merkezlerin uzaklığını veriyor. Büyük aralıkların yerini ilk gördüğün sınırlarla karşılaştır. Aynı diziyi başka türlü de okuyabilir misin?"],
     ],
     (g, t) => {
-      let a = g.choice ? [0, 1, 2, 9, 10, 11] : [0, 1, 5, 6, 10, 11];
-      a.forEach((n, i) => {
-        const x = 138 + 524 * (((1 - t) * i) / 5 + (t * n) / 11);
-        g.circle(x, 180, 18, light);
-        g.line(x, 231, x, 242, teal, 2);
+      const gaps = g.choice ? [1, 1, 7, 1, 1] : [1, 4, 1, 4, 1];
+      const move = (1 - Math.cos(Math.PI * g.phase(t, 0.1, 0.64))) / 2;
+      const show = g.phase(t, 0.65, 0.94);
+      const unit = 58;
+      label(g, 400, 42, t < 0.65 ? "Nerede bir boşluk görüyorsun?" : "Bir uçtan ötekine 11 birim", 24);
+      const points = [81];
+      for (const gap of gaps) points.push(points.at(-1) + unit * (2.2 + move * (gap - 2.2)));
+      g.line(81, 301, 719, 301, "#405a65", 2);
+      points.forEach((x, i) => {
+        const start = 81 + i * 127.6;
+        g.circle(start, 301, 8, dark, blue);
+        if (i > 0 && i < 5) {
+          const ctx = g.ctx;
+          ctx.beginPath();
+          ctx.moveTo(start, 286);
+          ctx.bezierCurveTo(start, 245, x, 254, x, 210);
+          ctx.strokeStyle = "#375361";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        const halo = g.ctx.createRadialGradient(x, 139, 12, x, 139, 44);
+        halo.addColorStop(0, "#ffbd623d");
+        halo.addColorStop(1, "#ffbd6200");
+        g.circle(x, 139, 44, halo);
+        g.circle(x, 139, 16, light, gold, 2);
+        if (i && show) {
+          const left = points[i - 1], mid = (left + x) / 2;
+          const color = gaps[i - 1] > 1 ? gold : teal;
+          for (const edge of [left, x]) {
+            const tip = mid + (edge - mid) * show;
+            g.line(tip, 191, mid + (tip - mid) * 0.44, 191, color, 2);
+            g.line(tip, 186, tip, 196, color, 2);
+          }
+          label(g, mid, 199, gaps[i - 1], 22, color);
+        }
       });
-      rail(g, 138, 237, 524, 11);
-      cap(g, "Aralık değişiyor  •  altı nokta aynı kalıyor");
+      label(g, 400, 354, "Başlangıçta beş eşit aralık", 22, blue);
     },
+    ["Üç çift", "İki üçlü"],
+    [
+      "Boşluklar sırayla 1, 4, 1, 4 ve 1 birim. İkinci ve dördüncü boşluk genişledi. Bu iki sınır altı ışığı üç çift hâlinde görmeyi kolaylaştırabilir.",
+      "Boşluklar 1, 1, 7, 1 ve 1 birim. Ortada yedi birimlik tek bir açıklık var. Yakınlık iki yanda üçer ışığı birlikte görmeyi kolaylaştırabilir.",
+    ],
   );
-  scenes["gestalt-psikolojisi-ve-algi"].choices = {
-    label: "Son nokta düzeni",
-    options: ["Üç çift", "İki üçlü"],
-    results: [
-      "Kısa aralıkların ikilileri yakınlaştırması üç çift görünümünü güçlendirir.",
-      "Altı nokta iki üçlü küme hâlinde görülebilir. Öğe sayısı aynı, yakınlık düzeni farklıdır.",
-    ],
-    captions: [
-      null,
-      [
-        "Aynı altı nokta eşit aralıklarla başlıyor.",
-        "Ortadaki aralık açılırken iki uçta üçer nokta birbirine yaklaşıyor.",
-        "Altı nokta iki üçlü küme hâlinde görülebilir. Öğe sayısı aynı, yakınlık düzeni farklıdır.",
-      ],
-    ],
-  };
+  scenes["gestalt-psikolojisi-ve-algi"].choices.label = "Işıkların son düzeni";
   add(
     "humanistik-ve-varoluscu-psikoloji",
     "Atölyeden sonra son otobüs",
@@ -820,40 +836,60 @@
   };
   add(
     "karar-ve-bilissel-yanliliklar",
-    "Kesin sonuç ne zaman kaybolur?",
-    "İki çark çiftinde ödül ve kazanma olasılığını karşılaştır.",
+    "Daha çok dolu dilim mi, daha büyük ödül mü?",
+    "Tek bir çark seçeceksin. Yirmi eşit dilimden her biri aynı olasılıkla gelir. Renkli dilim ödülü, boş dilim sıfırı getirir.",
     [
-      ["İlk çift", "İlk seçenekte %80 olasılıkla 4.000, ikincide kesin 3.000 vardır."],
-      ["Ölçek", "İki olasılığı da dörtte bire indirince %20 ile 4.000 ve %25 ile 3.000 elde edilir."],
-      [
-        "Tercih",
-        "İkinci çiftte kesin seçenek ortadan kalkar. İki tercihini karşılaştırmak kesinlik etkisini tartışmaya açar.",
-      ],
+      ["Birini seç", "Her iki çarkı da incele. Tek çevirmede hangisini seçerdin? Kendine bir gerekçe söyle, sonra hesabı izle."],
+      ["Dilimleri aç", "Aynı dilimleri düz bir sıraya açıyoruz. Her beş dilim olasılığın dörtte biri. Ödülün kesin olduğu bir sıra var mı?"],
+      ["Ortalamayı oku", "Renkli payla ödülü çarp. Karşındaki sayı çok sayıda çevirmede beklediğin ortalama. Tek çevirmede hangi puanları gerçekten alabilirsin?"],
     ],
     (g, t) => {
-      let pr = g.choice ? [0.2, 0.25] : [0.8, 1];
-      pr.forEach((q, i) => {
-        let x = 238 + i * 322,
-          c = g.ctx;
-        g.circle(x, 174, 73, "#3d545f", light, 2);
-        c.beginPath();
-        c.moveTo(x, 174);
-        c.arc(x, 174, 70, -Math.PI / 2, -Math.PI / 2 + q * Math.PI * 2);
-        c.closePath();
-        c.fillStyle = i ? teal : red;
-        c.fill();
-        let a = -Math.PI / 2 + t * 5;
-        g.line(x, 174, x + 50 * Math.cos(a), 174 + 50 * Math.sin(a), light, 3);
-        label(g, x, 283, "%" + Math.round(q * 100) + " × " + (i ? "3.000" : "4.000"));
-      });
-      cap(g, "Renkli dilim kazanma olasılığını gösterir.");
+      const f = (1 - Math.cos(Math.PI * g.phase(t, 0.29, 0.68))) / 2;
+      const reveal = g.phase(t, 0.69, 1);
+      for (const k of [0, 1]) {
+        const x = k ? 592 : 208, c = k ? teal : gold, reward = k ? 3000 : 4000;
+        const count = (k ? 20 : 16) / (g.choice ? 4 : 1);
+        label(g, x, 39, (k ? "3.000" : "4.000") + " puan", 25, c);
+        for (let j = 0; j < 20; j++) {
+          const sector = (u, outer) => {
+            // Çemberi alt noktadan aç. Eğrilik azalırken dilimler sıralarını korur.
+            const bend = 1 - f;
+            const arc = (j + u - 10) * Math.PI / 10;
+            const spread = f * (Math.floor(j / 5) - 1.5) * 4;
+            const a = arc * bend;
+            const radius = 81 * bend + 160 / Math.PI * f;
+            const height = (outer ? 1 : -1) * (23 + 3 * f);
+            const half = Math.sin(a / 2);
+            return [
+              x + spread + radius * (bend ? Math.sin(a) / bend : arc) + height * Math.sin(a),
+              96 + 64 * f - 50 * Math.sin(Math.PI * f) + (bend ? 2 * radius * half * half / bend : 0) - height * Math.cos(a),
+            ];
+          };
+          const arc = [0.06, 0.3, 0.5, 0.7, 0.94];
+          const cell = [...arc.map(u => sector(u, true)), ...arc.reverse().map(u => sector(u, false))];
+          const hit = j < count;
+          g.path(cell, hit ? c : "#76909b", 1, hit ? c : dark, true);
+          if (hit && t < 0.29 && j === Math.floor(t * 20 / 0.29)) {
+            g.line(...sector(0.5, false), ...sector(0.5, true), light, 4);
+          }
+        }
+        if (f === 0) label(g, x, 186, "%" + 5 * count, 27, light);
+        if (f === 1) {
+          label(g, x, 100, count + " / 20    ·    %" + 5 * count, 23);
+          g.line(x - 166, 234, x + 166, 234, "#405a65", 7);
+          g.line(x - 166, 234, x - 166 + 332 * (count / 20) * (reward / 4000) * reveal, 234, c, 7);
+        }
+        label(g, x, 322, reveal ? "Ortalama   " + (reward * count / 20).toLocaleString("tr-TR") : (20 - count) + " boş dilim", 23, c);
+      }
+      cap(g, reveal ? "Ödül × kazanma olasılığı" : "İki çarktan birini seç");
     },
     ["İlk olasılıklar", "Dörtte bir olasılık"],
     [
-      "4.000 için dairenin %80’i renkli. 3.000 için dairenin tamamı renkli olduğundan ikinci seçenek kesin kazanç veriyor.",
-      "4.000 için %20, 3.000 için %25 renkli alan kalıyor. İki olasılık da dörtte bire ölçeklenince kesin seçenek ortadan kalkıyor.",
+      "Solda 16, sağda 20 dilim ödül veriyor. Sağ çark 3.000 puanı garanti ediyor. Soldaki çarkın ortalaması 3.200 puan ama dört dilimi boş.",
+      "Solda 4, sağda 5 dilim ödül veriyor. İki çarkta da boş dilim var. Ortalamalar 800 ve 750 puana indi. Soldaki ortalama hâlâ daha yüksek.",
     ],
   );
+  scenes["karar-ve-bilissel-yanliliklar"].choices.label = "Kazanma şansı";
   add(
     "kisilik-kuramlari",
     "Aynı kişi, iki sunum ortamı",

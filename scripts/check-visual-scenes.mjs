@@ -442,6 +442,83 @@ function inspectLesson(host) {
   return result;
 }
 
+const musicScores = new Map([
+  ["icrada-vurgu-ve-aksan", [12, 12]],
+  ["kanonda-giris-araligi", [18, 18]],
+  ["muzik-kurami-ve-akort", [14, 14]],
+  ["ritim-olcu-ve-poliritmi", [15, 18]],
+]);
+
+// Hoparlöre ses göndermeden gerçek oynatıcının planladığı notaları ölç.
+async function checkMusic(host, slug) {
+  const scores = await host.evaluate(async el => {
+    const root = el.shadowRoot;
+    const listen = root.querySelector(".listen");
+    if (listen?.getAttribute("aria-pressed") !== "false") throw Error("Sahne sessiz başlamalı");
+    const play = root.querySelector(".play"), rail = root.querySelector(".time");
+    const speed = root.querySelector(".rate select"), oldRate = speed.value;
+    const scheduled = [];
+    const prototype = (window.AudioContext || window.webkitAudioContext).prototype;
+    const make = prototype.createOscillator;
+    prototype.createOscillator = function () {
+      const osc = make.call(this);
+      const start = osc.start, stop = osc.stop;
+      const entry = {};
+      osc.start = function (at) {
+        Object.assign(entry, { at, hz: this.frequency.value });
+        scheduled.push(entry);
+        this.disconnect();
+        start.call(this, at);
+      };
+      osc.stop = function (at) {
+        if (at === undefined) entry.cancelled = true;
+        stop.call(this, at);
+      };
+      return osc;
+    };
+    try {
+      rail.value = 0;
+      rail.dispatchEvent(new Event("input"));
+      listen.click();
+      // İlk ses bağlamının açılması asenkron olabilir.
+      play.click();
+      for (let i = 0; !scheduled.length && i < 100; i++) await new Promise(r => setTimeout(r, 25));
+      play.click();
+      return [...root.querySelectorAll(".scenarios input")].map((radio, i) => {
+        radio.click();
+        rail.value = 0;
+        rail.dispatchEvent(new Event("input"));
+        speed.value = String(i + 1);
+        speed.dispatchEvent(new Event("change"));
+        scheduled.length = 0;
+        play.click();
+        const notes = scheduled.slice();
+        if (i === 1) document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+        if (!notes.every(n => n.cancelled) && i === 1) throw Error("Esc sesi kesmedi");
+        play.click();
+        return notes;
+      });
+    } finally {
+      prototype.createOscillator = make;
+      speed.value = oldRate;
+      speed.dispatchEvent(new Event("change"));
+    }
+  });
+  assert.deepEqual(scores.map(s => s.length), musicScores.get(slug));
+  const [first, second] = scores;
+  assert(scores.flat().every(n => n.cancelled), "Duraklatma bekleyen notaları iptal etmedi");
+  assert.equal(first[0].hz, second[0].hz, "Oynatma hızı perdeyi değiştirdi");
+  assert(Math.abs(first[1].at - first[0].at - 2 * (second[1].at - second[0].at)) < 1e-5);
+  if (slug === "kanonda-giris-araligi") {
+    assert.equal(first[3].at, first[1].at);
+    assert.equal(second[3].at, second[2].at);
+  }
+  if (slug === "muzik-kurami-ve-akort") {
+    assert(Math.abs(first[13].hz - first[12].hz - 3.60) < 0.01);
+    assert.equal(second[13].hz, second[12].hz);
+  }
+}
+
 async function checkPlayerControls(page, host) {
   const rail = host.locator(".time"),
     play = host.locator(".play"),
@@ -813,6 +890,7 @@ try {
           assert.deepEqual(flow, []);
           assert.deepEqual(audit.problems, []);
           if (sample) await checkPlayerControls(page, host);
+          if (profile.mobile && musicScores.has(slug)) await checkMusic(host, slug);
           assert.deepEqual(errors, [], "Ders sayfasında tarayıcı hatası: " + errors.join(" / "));
           if (profile.mobile && audit.options) choices++;
           forecastTrials += audit.forecasts;

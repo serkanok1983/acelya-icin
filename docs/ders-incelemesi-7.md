@@ -47,9 +47,9 @@ Son sütun, gözlemini yazarken **Ara kareye bak** düğmesiyle dönebileceğin 
 - 500 dersin her iki koşulunda 121’er kareyi taradık. 121.000 karede ölçülebilen yazılarda sınır aşımı ve çakışma saptamadık. Bu tarama, renk ve biçimleri okurun ne kadar rahat ayırt ettiğini ölçmüyor.
 - Fotoelektrik olayda 400 ve 620 nm’yi, kara cisim ışımasında 3.400, 5.100 ve 6.800 K’yi, popülasyon genetiğinde 0,2, 0,5 ve 0,8 sıklıklarını atölyeye taşıdık. Ekrandaki çıktıları bağımsız hesaplarla karşılaştırdık.
 
-## Sekizinci tur önerisi
+## Sekizinci tura geçiş
 
-Yedi turda 339 farklı ders yenilendi. Kalan 161 dersin 24’ü [ilk incelemede](ders-incelemesi.md) dil başlığında 2 puan aldı. Sekizinci turda bu grubu tamamlayalım. Okurun bir metin, ezgi, görüntü ya da toplumsal modelde tek bir koşulu değiştirerek hangi yorumunu yeniden değerlendirdiğini soralım. Sonraki 137 ders üç ölçütte de 3 almıştı. Onları da alanlarına göre tek tek ele alacağız.
+Yedi turda 339 farklı ders yenilendi. Kalan 161 dersin 24’ü [ilk incelemede](ders-incelemesi.md) dil başlığında 2 puan aldı. Aşağıda bu derslerin başlangıç soruları yer alıyor. [Sekizinci turun raporunda](ders-incelemesi-8.md) yeni sahneleri, dört dinleme etkinliğini ve iki koşulda sorulan gözlem sorularının hangi kareleri kullandığını inceleyebilirsin.
 
 | Ders | Başlangıç sorusu |
 | --- | --- |

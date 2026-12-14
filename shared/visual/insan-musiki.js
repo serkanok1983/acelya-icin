@@ -227,16 +227,6 @@
   };
   const notes = [
     [
-      "icrada-vurgu-ve-aksan",
-      "Vurgunun yürüdüğü klavye",
-      "İlk do",
-      "Eşit aralıklı dört basışın ilkinde tuşun üstündeki halka daha geniştir.",
-      "Vurgu yer değiştirir",
-      "Diğer icrayı seç. En güçlü atak bu kez üçüncü sesteyken başlangıç çizgileri yerinde kalır.",
-      "Süreyi kontrol et",
-      "Zaman şeridindeki eşit boylu izler, değişenin süre değil vurgu olduğunu gösterir.",
-    ],
-    [
       "legato-ve-staccato",
       "Sürenin ucundaki sessizlik",
       "Başlangıcı say",
@@ -275,16 +265,6 @@
       "Çevrimde re'den do'ya iki yarım ses aşağı inilir. Başlangıç perdesi sabit kalır.",
       "Son aralığı izle",
       "İkinci adımda mi’den sol sesine üç yarım ses çıkılır. Çevrimde do’dan la’ya üç yarım ses inilir. İki aralık aynı büyüklükte.",
-    ],
-    [
-      "kanonda-giris-araligi",
-      "İki do aynı anda başlamıyor",
-      "Öncüyü izle",
-      "Pes sesteki do–re–mi dizisi kanonu başlatır.",
-      "Girişi kaydır",
-      "Üst ses aynı diziyi bir oktav yukarıdan alır. İcra seçiminde gecikme bir ya da iki vuruştur.",
-      "Ortak zamanı bul",
-      "Geç girişte yalnız bir vuruş boyunca iki ayrı tuş birlikte basılı kalır.",
     ],
     [
       "gurlesme-ve-dinamik-yay",
@@ -328,12 +308,10 @@
     ],
   ];
   const leads = [
-    "Dört tuş basışının iç halkalarını karşılaştır. Vurgu değiştiğinde başlama anları yerinde kalıyor mu?",
     "Nota şeritlerinde bitişten sonraki boşluğu bul. Sonraki tuş aynı anda mı başlıyor?",
     "Alt sesin döngüsünü izle. Üst ezgi eklenince ortak başlangıçları nerede buluyorsun?",
     "İki icrayı ortak zaman cetveline yerleştir. Notanın kendi süresiyle bütün cümlenin süresi arasındaki oranı gör.",
     "Re perdesinden çıkan iki çizgi birer ayna görüntüsü oluşturuyor. Notalar değişirken hangi uzaklıklar korunuyor?",
-    "Öncü ve takipçi aynı ezgiyi ayrı zamanlarda söylüyor. İkinci giriş çizgisini kaydır.",
     "Dört mi notasını dinle. Klavyede basılan tuş ile tuşun üzerinde açılan halkayı karşılaştır.",
     "Üstteki ses çiftleri değişirken en alttaki teli izle. Pes ses yerinde kalınca ne duyuluyor?",
     "Dört vuruşluk bir cümlede bir vuruş sessiz geçiyor. Hangi vuruşta hiçbir tuşun yanmadığına bak.",
@@ -368,16 +346,7 @@
         true,
       );
     };
-    if (slug === "icrada-vurgu-ve-aksan") {
-      for (const [at, , d, v] of list) {
-        const x = cx(at) + 30;
-        const hit = time >= at && time < at + d;
-        g.circle(x, 149, 16 + v * 29, null, ready(at) ? gold : dim, 3);
-        g.circle(x, 149, 12 + v * 13, hit ? teal : dim);
-        g.line(cx(at), 209, cx(at + d), 209, ready(at) ? teal : dim, 5);
-      }
-      cursor();
-    } else if (slug === "gurlesme-ve-dinamik-yay") {
+    if (slug === "gurlesme-ve-dinamik-yay") {
       g.line(86, 152, 716, 152, dim, 1.5);
       for (const [at, , d, v] of list) {
         let top = [],
@@ -460,18 +429,6 @@
           g.circle(x, y, k === g.choice ? 10 : 5, k === g.choice && ready(performance[i][0]) ? gold : dim),
         );
       }
-    } else if (slug === "kanonda-giris-araligi") {
-      for (let k = 0; k < 2; k++) {
-        let y = 112 + k * 76;
-        let seq = list.filter((n) => (k ? n[1] >= 72 : n[1] < 72));
-        for (const [at, n, d] of seq) {
-          let x = cx(at);
-          g.rect(x, y - 16, cx(at + d) - x - 3, 33, ready(at) ? (k ? gold : teal) : dim);
-          word(x + (cx(at + d) - x) / 2, y + 7, name[n % 12], "#112d38", 19);
-        }
-        g.line(91, y + 27, 704, y + 27, dim, 1);
-      }
-      cursor();
     } else if (slug === "pedal-sesi-ve-armoni") {
       const voices = [
         list.filter((n) => n[1] < 60),
@@ -636,101 +593,331 @@
       "Altta la, mi, fa, re var. Her iki satırda da fa’yı bul. Üstte ikinci, altta üçüncü sırada. İki dizinin ortadaki seslerini aşağıdaki uygulamada ayrı ayrı dinleyebilirsin.",
     ],
   ];
-  scenes["muzik-kurami-ve-akort"] = {
-    title: "On iki beşlinin kapanmayan halkası",
-    lead: "Her saf beşli frekansı üç bölü ikiyle çarpar. Son noktayı başlangıçla karşılaştır.",
+  // Olaylar sahnenin 0–1 zamanını kullanır. Hız değişince perdeler aynı kalır.
+  function soundtrack(events) {
+    return (rail, read) => {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "listen";
+      rail.after(button);
+      let context, clock;
+      const active = new Set();
+      function stop() {
+        clock = null;
+        for (const tone of active) {
+          tone.stop();
+          tone.disconnect();
+        }
+        active.clear();
+      }
+      function mode(on, failed = false) {
+        button.setAttribute("aria-pressed", String(on));
+        button.textContent = failed ? "Tekrar dene" : on ? "Sesi kapat" : "Sesi aç";
+        button.title = failed ? "Ses başlatılamadı" : "Animasyonun müzik sesi";
+        if (!on) stop();
+      }
+      const enabled = () => button.getAttribute("aria-pressed") === "true";
+      function sync() {
+        stop();
+        const { playing, position, rate, choice, length } = read();
+        if (!playing || !enabled()) return;
+        if (context.state !== "running") {
+          context.resume().then(() => {
+            if (context.state === "running" && !clock) sync();
+          }).catch(() => mode(false, true));
+          return;
+        }
+        const seconds = length / 1000 / rate;
+        const start = context.currentTime - position * seconds;
+        clock = () => (context.currentTime - start) / seconds;
+        for (const [at, end, hz, volume] of events(choice)) {
+          const from = start + Math.max(position, at) * seconds;
+          const to = start + end * seconds;
+          if (to - from < 0.018) continue;
+          const tone = context.createOscillator();
+          const amp = context.createGain();
+          tone.frequency.value = hz;
+          amp.gain.setValueAtTime(0, from);
+          amp.gain.linearRampToValueAtTime(volume * 0.095, from + 0.006);
+          amp.gain.exponentialRampToValueAtTime(volume * 0.06, to - Math.min(0.06, (to - from) / 2));
+          amp.gain.linearRampToValueAtTime(0, to);
+          tone.connect(amp).connect(context.destination);
+          tone.onended = () => active.delete(tone);
+          active.add(tone);
+          tone.start(from);
+          tone.stop(to);
+        }
+      }
+      mode(false);
+      button.addEventListener("click", () => {
+        if (enabled()) return mode(false);
+        try {
+          context ??= new Audio();
+          mode(true);
+          context.resume().then(sync).catch(() => mode(false, true));
+        } catch {
+          mode(false, true);
+        }
+      });
+      const mute = () => mode(false);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") mute(); });
+      document.querySelector("#stopAll")?.addEventListener("click", mute);
+      window.addEventListener("acelya-sound-change", e => { if (e.detail.muted) mute(); });
+      window.addEventListener("pagehide", mute);
+      return { sync, stop, position: () => clock?.() };
+    };
+  }
+
+  const ink = "#0e1b25";
+  const center = (g, x, y, s, size = 22, color = light) => g.text(x, y, s, size, color, "center");
+  const beatTime = (t, count) => (Math.min(t * 3, 2.999999) % 1) * count;
+  function repeat(events) {
+    return [0, 1, 2].flatMap(round => events.map(([at, end, hz, gain]) =>
+      [(round + at) / 3, (round + end) / 3, hz, gain]));
+  }
+  function scoreSound(slug, beats) {
+    return soundtrack(choice => repeat(scores[slug].performances[choice].map(([at, midi, d, v]) =>
+      [at / (beats * 0.4), (at + d) / (beats * 0.4), 440 * 2 ** ((midi - 69) / 12), v])));
+  }
+  function pulse(g, x, y, phase, c, r) {
+    if (phase < 0 || phase >= 1) return;
+    g.ctx.save();
+    g.ctx.globalAlpha = 1 - phase;
+    g.circle(x, y, r * (1 + phase), null, c, 4);
+    g.ctx.restore();
+  }
+  const accent = "icrada-vurgu-ve-aksan";
+  scenes[accent] = {
+    title: "Aynı do, dört ayrı dokunuş",
+    lead: "Parmağınla düzenli bir vuruş tut. Sesi açıp çalmaya başladığında en gür do seni hızlandırıyor mu?",
+    duration: 12000,
+    sound: scoreSound(accent, 4),
+    choices: {
+      label: "İcra", options: scores[accent].options,
+      results: [
+        "İlk do en gür ses. Dört sesin izleri aynı genişlikte ve eşit aralıklarla başlıyor. İlk vuruşun daha uzun sürdüğüne dair bir işaret yok.",
+        "Üçüncü do öne çıkıyor. İzinin yüksekliği artıyor ama sağ ucu yerinde kalıyor. Dördüncü do yine tam bir vuruş sonra başlıyor.",
+      ],
+    },
     steps: [
-      {
-        title: "İlk beşliyi atla",
-        text: "Halkada bir tur bir oktavdır. Saf beşli, turun yaklaşık yüzde 58,5'ini kaplar.",
-      },
-      {
-        title: "Zinciri sürdür",
-        text: "Her adımda aynı oran uygulanır. Fazla oktavlar çıkarılırken uç noktalar aynı halkaya katlanır.",
-      },
-      {
-        title: "Küçük aralığı büyüt",
-        text: "On iki saf beşli yedi oktavı yaklaşık 23,46 sent aşar. Eşit aralıklı düzende on iki beşli tam kapanır.",
-      },
+      { title: "Nabzı tut", text: "Her ışıkta masaya bir kez dokun. Ardışık dokunuşlar arasındaki eşit süreyi elinde hisset." },
+      { title: "Gürlüğü izle", text: "Aynı tel her defasında aynı perdeyi veriyor. Titreşim en geniş yayı çizdiğinde hangi vuruştasın?" },
+      { title: "Süreyi sına", text: "Alttaki izlerin iki ucuna bak. Daha gür ses daha uzun sürüyor mu? İcrayı değiştirip aynı tempoda yeniden dene." },
+    ],
+    draw(g, t) {
+      const beat = beatTime(t, 4);
+      const list = scores[accent].performances[g.choice];
+      const [at, , d, v] = list[Math.floor(beat)];
+      const p = (beat * 0.4 - at) / d;
+      const envelope = u => u < 0 || u > 1 ? 0 : Math.min(1, u * 14, (1 - u) * 6) * (1 - 0.4 * u);
+      center(g, 400, 37, "Do   ·   " + (1 + Math.floor(beat)) + ". vuruş", 24);
+      g.line(65, 118, 735, 118, dim, 2);
+      for (let k = 4; k >= 0; k--) {
+        const h = 63 * v * envelope(p) * Math.sin(18 * p - k * 0.36);
+        const points = Array.from({ length: 81 }, (_, j) => [65 + j * 670 / 80, 118 + h * Math.sin(j * Math.PI / 80)]);
+        g.path(points, k ? "#426476" : gold, k ? 1.5 : 4);
+      }
+      for (const x of [65, 735]) g.circle(x, 118, 8, light);
+      for (const [on, , dur, velocity] of list) {
+        const j = Math.round(on / 0.4), x = 76 + 175 * j;
+        const width = 175 * dur / 0.4;
+        const strong = velocity === 1;
+        const color = strong ? gold : teal;
+        const elapsed = beat - j;
+        const revealed = t >= 1 / 3 || elapsed >= 0;
+        const top = [], bottom = [];
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60, h = 55 * velocity * envelope(u);
+          top.push([x + width * u, 255 - h]);
+          bottom.unshift([x + width * u, 255 + h]);
+        }
+        g.line(x, 193, x, 317, dim, 1);
+        g.path([...top, ...bottom], revealed ? color : dim, 2, revealed ? (strong ? "#68482b" : "#1d504f") : null, true);
+        g.line(x, 318, x + width, 318, revealed ? color : dim, 4);
+        const hit = elapsed >= 0 && elapsed < 1 && t < 1;
+        pulse(g, x + width / 2, 357, elapsed, color, 19);
+        g.circle(x + width / 2, 357, 18, hit ? color : ink, revealed ? color : dim);
+        center(g, x + width / 2, 364, j + 1, 21, hit ? ink : light);
+      }
+      g.line(76 + 175 * beat, 193, 76 + 175 * beat, 324, light, 3);
+    },
+  };
+  const canon = "kanonda-giris-araligi";
+  scenes[canon] = {
+    title: "Üstteki do kiminle çalıyor?",
+    lead: "Bir elinle pes sesin üç notasını say. Öteki elin bir ya da iki vuruş bekleyip aynı ezgiye katılsın.",
+    duration: 15000,
+    sound: scoreSound(canon, 5),
+    choices: { label: "İkinci ses", options: scores[canon].options, results: scores[canon].results },
+    steps: [
+      { title: "İki giriş", text: "Alttaki do ile başla. Üst sıranın ilk notası duyulduğunda altta hangi nota var?" },
+      { title: "Birlikte", text: "İki notayı bağlayan dik çizgileri say. Her bağlantı boyunca iki çalgı bir vuruşu paylaşıyor." },
+      { title: "Son yankı", text: "Alttaki mi bittiğinde üstte kaç nota kalıyor? Son sütun boşsa bir sonraki tekrara kadar bir vuruş sus." },
+    ],
+    draw(g, t) {
+      const beat = beatTime(t, 5);
+      const delay = g.choice + 1;
+      const x = j => 100 + 150 * j;
+      const y = (j, upper) => (upper ? 140 : 282) - 20 * j;
+      for (let j = 0; j < 5; j++) {
+        const active = j === Math.floor(beat);
+        const both = j >= delay && j < 3;
+        if (active) g.rect(x(j) - 70, 55, 140, 260, "#203b48");
+        center(g, x(j), 39, (j + 1) + ". vuruş", 20, active ? gold : light);
+        if (both && (t >= 1/3 || beat >= j)) {
+          const top = y(j - delay, true), bottom = y(j, false);
+          g.line(x(j), top, x(j), bottom, gold, 4);
+          g.circle(x(j), (top + bottom) / 2, 6, gold);
+        }
+        if (!g.choice && j === 4) center(g, x(j), 193, "Sus", 23, blue);
+      }
+      for (const upper of [false, true]) {
+        const offset = upper ? delay : 0, color = upper ? gold : teal;
+        for (let j = 0; j < 3; j++) {
+          const a = offset + j, cy = y(j, upper), cx = x(a);
+          const age = beat - a;
+          const live = age >= 0 && age < 1 && t < 1;
+          if (j < 2) g.line(cx + 34, cy, cx + 116, cy - 20, color, 3);
+          pulse(g, cx, cy, age, color, 30);
+          g.circle(cx, cy, 30, live ? color : ink, color, 3);
+          center(g, cx, cy + 8, ["Do", "Re", "Mi"][j], 23, live ? ink : color);
+        }
+      }
+      g.line(25 + beat * 150, 55, 25 + beat * 150, 315, light, 2);
+      const count = Math.min(3 - delay, Math.max(0, Math.floor(beat) + 1 - delay));
+      center(g, 400, 365, "Birlikte çaldıkları vuruş sayısı    " + count, 24);
+    },
+  };
+
+  const fifth = choice => choice ? 700 : 1200 * Math.log2(1.5);
+  const turn = (x, y, r, f) => [x + r * Math.sin(f * 2 * Math.PI), y - r * Math.cos(f * 2 * Math.PI)];
+  scenes["muzik-kurami-ve-akort"] = {
+    title: "Do’ya dönerken kaç sent yol aldın?",
+    lead: "Bir tur bir oktav. Solda her beşlinin vardığı sesi, sağda eşit düzene göre biriken farkı izle. Sesi açarsan sonda iki perdeyi birlikte duyacaksın.",
+    duration: 16000,
+    sound: soundtrack(choice => {
+      const cents = fifth(choice), notes = [];
+      for (let j = 0; j < 12; j++) {
+        notes.push([j / 16, (j + 0.82) / 16, 264 * 2 ** ((j * cents % 1200) / 1200), 0.66]);
+      }
+      for (const delta of [0, (cents - 700) * 12])
+        notes.push([0.75, 1, 264 * 2 ** (delta / 1200), 0.46]);
+      return notes;
+    }),
+    steps: [
+      { title: "Bir adım", text: "Halkanın tepesinde do var. Beşli kadar yükselince sol notasına varıyorsun. Sağdaki ölçekte ilk adımda kaç sent fark doğdu?" },
+      { title: "Farkı biriktir", text: "Her oktavda aynı halkaya dön. Beşlilerin her biri eşit düzenden biraz daha genişse altıncı adımda bu fazlalık kaç katına çıkar?" },
+      { title: "Sonu dinle", text: "On ikinci adımda yedi oktavı çıkar. İlk ve son ses birlikte çalarken alttaki çizgiyi izle. Sesin güçlenip zayıfladığını duyuyor musun?" },
     ],
     choices: {
       label: "Beşli",
       options: ["Saf · 3/2", "Eşit düzen · 700 sent"],
       results: [
-        "On ikinci saf beşlinin ucu başlangıç işaretini biraz geçiyor. Yedi oktava göre kalan fark yaklaşık 23,46 sent.",
-        "On iki kez 700 sent ilerlemek tam 8.400 sent, yani yedi oktav eder. Son çizgi halkadaki başlangıç noktasına dönüyor.",
+        "On iki saf beşli yedi oktavı 23,46 sent aşıyor. Başlangıçtaki 264 Hz ile yaklaşık 267,6 Hz üst üste gelince saniyede yaklaşık 3,6 kez kabarıp sönen bir ses duyuluyor.",
+        "On iki beşli tam 8.400 sent ediyor. Yedi oktavı çıkarınca iki ses de 264 Hz. Çizgi düz kalıyor ve vuru duyulmuyor.",
       ],
     },
     draw(g, t) {
-      const cents = g.choice ? 700 : 1200 * Math.log2(1.5),
-        q = 12 * t,
-        to = (i) => {
-          const a = ((i * cents) / 1200) * 2 * Math.PI - Math.PI / 2;
-          return [400 + 135 * Math.cos(a), 189 + 135 * Math.sin(a)];
-        };
-      g.circle(400, 189, 135, null, g.colors.muted, 2);
-      for (let i = 0; i <= 12; i++) {
-        const p = to(i);
-        g.circle(...p, 4, "#bddad3");
+      const cents = fifth(g.choice), step = Math.min(12, t * 16);
+      const to = j => turn(197, 183, 124, j * cents / 1200);
+      const format = n => n.toFixed(2).replace(".", ",");
+      const diff = (cents - 700) * Math.floor(step);
+      g.circle(197, 183, 124, null, dim, 2);
+      for (let k = 0; k < 12; k++) {
+        const [x, y] = turn(197, 183, 152, k / 12);
+        center(g, x, y + 7, name[k], 19, k === 0 ? gold : light);
+        g.circle(...turn(197, 183, 124, k / 12), 5, dim);
       }
-      for (let i = 0; i < Math.ceil(q); i++) {
-        const a = to(i),
-          b = to(i + 1),
-          u = Math.min(1, q - i);
-        g.line(...a, a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, g.colors.teal, 2);
+      for (let j = 0; j < step; j++) {
+        const [x,y] = to(j), [u,v] = to(j + 1), f = Math.min(1, step - j);
+        g.line(x, y, x + (u - x) * f, y + (v - y) * f, f === 1 ? teal : gold, 3);
+        g.circle(x, y, 5, teal);
+        if (f < 1) g.circle(x + (u - x) * f, y + (v - y) * f, 7, gold);
       }
-      g.circle(...to(0), 7, null, g.colors.gold, 2);
-      g.text(400, 368, Math.floor(q) + " beşli tamamlandı", 21, g.colors.paper, "center");
+      g.circle(...to(0), 10, null, light, 2);
+      g.circle(...to(Math.floor(step)), 6, gold);
+      center(g, 197, 382, Math.floor(step) + " / 12 beşli", 23, teal);
+      center(g, 578, 44, "Bir beşli   " + format(cents) + " sent", 23);
+      center(g, 578, 108, "Birikmiş fark   " + format(diff) + " sent", 22, gold);
+      g.line(416, 147, 741, 147, dim, 3);
+      for (let k = 0; k <= 25; k++) {
+        const x = 416 + k * 13;
+        g.line(x, 147, x, k % 5 ? 155 : 164, dim, 2);
+        if (k % 5 === 0) center(g, x, 191, k, 19);
+      }
+      g.line(416, 147, 416 + diff * 13, 147, gold, 5);
+      g.circle(416 + diff * 13, 147, 8, gold);
+      const hz = 264 * (2 ** (diff / 1200) - 1);
+      if (step < 12) {
+        center(g, 578, 261, "İlk ses   264 Hz", 23, teal);
+        center(g, 578, 313, "Hedef   7 oktav", 23);
+      } else {
+        center(g, 578, 242, "İki sesin toplam genliği", 20);
+        const u = 16 * t - 12;
+        const h = x => Math.abs(Math.cos(Math.PI * hz * (u + x / 320)));
+        g.line(418, 331, 738, 331, dim);
+        g.path(Array.from({length:161}, (_,i) => [418 + i * 2, 331 - 65 * h(i * 2)]), teal, 3);
+        g.circle(418, 331 - 65 * h(0), 6, gold);
+        center(g, 578, 382, "264 Hz   +   " + format(264 + hz) + " Hz", 22, teal);
+      }
     },
   };
+  function hits(choice) {
+    const n = choice ? 4 : 3;
+    return [2, n].map(count => Array.from({ length: count }, (_,j) => 12 * j / count));
+  }
   scenes["ritim-olcu-ve-poliritmi"] = {
+    title: "İki el tur ortasında buluşur mu?",
+    lead: "Sol elinle iç halkadaki tok sesi, sağ elinle dış halkadaki ince sesi izle. Bir turu on iki eşit parçaya ayırdık.",
+    duration: 12000,
+    sound: soundtrack(choice => repeat(hits(choice).flatMap((row,k) =>
+      row.map(j => [j / 12, j / 12 + (k ? 0.027 : 0.054), k ? 700 : 156, k ? 0.6 : 1])))),
     choices: {
-      label: "Dış halkanın vuruş sayısı",
+      label: "Dış halkada bir tur",
       options: ["Üç vuruş", "Dört vuruş"],
       results: [
-        "2’ye karşı 3’te ortak vurgu çevrimin yalnız başlangıcındadır.",
-        "2’ye karşı 4’te başlangıç ve yarım çevrim ortak vurgudur. İç halkanın her vuruşu dış halkada da işaretlenen bir ana denk gelir.",
-      ],
-      captions: [
-        null,
-        [
-          "İki halka aynı anda yola çıkar. İç ikiliyi sabit tut, dış halkaya dört vuruş yerleştir.",
-          "Çevrimi dört eş aralığa ayır. Dış halka hepsinde, iç halka sıfır ve ikide vurur.",
-          "İki işaret başlangıçta ve yarım turda kendi vurgularına aynı anda ulaşır. Çevrim bitince düzen yeniden başlar.",
-        ],
+        "İç halka 0 ve 6’da, dış halka 0, 4 ve 8’de vuruyor. Ortada tok ses iki ince sesin arasına düşüyor. Ortak vuruş yalnız başlangıçta.",
+        "İç halka 0 ve 6’da, dış halka 0, 3, 6 ve 9’da vuruyor. İki elde birden duyulan vuruşlar 0 ve 6. Bir turda iki buluşma var.",
       ],
     },
-    title: "İki vuruşa karşı kaç vurgu?",
-    lead: "İki halka aynı anda başlayıp aynı anda biter. İç halkanın iki vuruşunu dış halkanın vurgularıyla karşılaştır.",
     steps: [
-      {
-        title: "Ortak başlangıç",
-        text: "İki işaret tepe noktasında üst üste gelir. Çevrimin süresini sabit tut.",
-      },
-      {
-        title: "Aralıkları izle",
-        text: "Üçlü dizi altı eş parçanın sıfır, iki ve dördünde; ikili dizi sıfır ve üçünde vurur.",
-      },
-      {
-        title: "Yeniden buluş",
-        text: "İç ve dış vuruşlar çevrimin başında birleşir. Aynı süreyi paylaşmak aralıklardaki vurguları eşitlemez.",
-      },
+      { title: "Ellerini ayır", text: "İki elinle aynı anda başla. Tok ses turda iki kez geliyor. Dış halkadaki ince ses kaç kez duyuluyor?" },
+      { title: "Yarıya gel", text: "Başlangıcı sıfır say. Altıncı çizgiye geldiğinde iki el de masaya değiyor mu? Sağdaki iki satırı aynı sütunda oku." },
+      { title: "Bir turu say", text: "Üç vuruşta dörder, dört vuruşta üçer adım ilerlersin. Hangisinde tam altıya basabilirsin? On ikinci adım yeni turun sıfırıdır." },
     ],
     draw(g, t) {
-      for (const [n, r, col] of [
-        [g.choice ? 4 : 3, 139, g.colors.gold],
-        [2, 82, g.colors.teal],
-      ]) {
-        g.circle(400, 190, r, null, col, 2);
-        for (let i = 0; i < n; i++) {
-          const a = (i / n) * 2 * Math.PI - Math.PI / 2;
-          const delta = (t - i / n + 1) % 1;
-          g.circle(400 + r * Math.cos(a), 190 + r * Math.sin(a), 7 + 11 * Math.max(0, 1 - delta * 12), col);
-        }
-        const a = t * 2 * Math.PI - Math.PI / 2;
-        g.circle(400 + r * Math.cos(a), 190 + r * Math.sin(a), 7, g.colors.paper);
+      const beat = beatTime(t, 12), rows = hits(g.choice);
+      const polar = (r, j) => turn(193, 196, r, j / 12);
+      const x = j => 407 + j * 30;
+      for (let j = 0; j < 12; j++) {
+        g.line(...polar(136, j), ...polar(147, j), j % 6 ? dim : light, 2);
+        const [a,b] = polar(167, j);
+        if (j % 3 === 0) center(g, a, b + 7, j, 20);
+        g.line(x(j), 102, x(j), 280, j % 6 ? "#314552" : blue, j % 6 ? 1 : 2);
+        if (j % 3 === 0) center(g, x(j), 190, j, 19, light);
       }
-      g.text(400, 375, g.choice ? "2 : 4" : "2 : 3", 24, g.colors.paper, "center");
+      g.line(193, 196, ...polar(153, beat), light, 3);
+      for (const j of rows[0].filter(j => rows[1].includes(j))) {
+        g.line(...polar(75, j), ...polar(125, j), light, 6);
+        if (beat >= j || t >= 1 / 3) g.rect(x(j) - 13, 88, 26, 200, null, light, 2);
+      }
+      rows.forEach((row, k) => {
+        const r = k ? 125 : 75, c = k ? gold : teal, y = k ? 119 : 258;
+        g.circle(193, 196, r, null, c, 3);
+        center(g, 578, k ? 54 : 339, (k ? "İnce ses" : "Tok ses") + "   ·   " + row.join("   "), 22, c);
+        for (const j of row) {
+          const lit = beat >= j && beat < j + 0.6;
+          pulse(g, ...polar(r, j), beat - j, c, 16);
+          g.circle(...polar(r, j), 10, lit ? light : c);
+          g.circle(x(j), y, lit ? 12 : 9, lit ? light : c);
+        }
+      });
+      g.line(x(beat), 76, x(beat), 302, light, 2);
+      g.circle(193, 196, 37, ink, dim, 2);
+      center(g, 193, 205, Math.floor(beat), 28);
+      center(g, 578, 379, Math.min(3, Math.floor(t * 3) + 1) + ". tur", 20);
     },
   };
   window.AcelyaScenes.register(scenes);

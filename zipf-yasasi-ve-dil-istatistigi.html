@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zipf Yasası ve Dil İstatistiği: Sıklık, Sıra, Heaps ve Maymun Metni</title>
-<meta name="description" content="Bir metnin en sık sözcüğü, ikincisinin kabaca iki, üçüncüsünün üç katı geçer. Bu düzeni gerçek metinlerde ölç, üssünü dürüstçe kestir ve rastgele tuşlayan bir maymunun da aynı eğriyi çizip çizmediğini tart.">
+<meta name="description" content="Altı sözcüğü sıklıklarına göre yığ. Eşitlikleri nasıl okuyacağını öğren, ardından binlerce sözcüklük metinlerde Zipf ilişkisinin hangi aralıkta geçerli olduğunu araştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -76,7 +76,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <body class="app-page" data-page="zipf-yasasi-ve-dil-istatistigi">
 <main class="app-content">
 <h1>Zipf Yasası ve Dil İstatistiği</h1>
-<p class="hint">Bir metindeki sözcükleri sayıp en sıktan en seyreğe dizersen, sıklık sıra büyüdükçe kabaca 1/sıra gibi düşer: Zipf yasası. Burada bu düzenliliği kamu malı Türkçe ve İngilizce metinlerde kendin ölçecek, üssü iki farklı yöntemle uydurup hangisinin yanıldığını gerçeği bilinen yapay verilerde sınayacak, sözcük dağarcığının metinle nasıl büyüdüğünü (Heaps) ve sık sözcüklerin neden kısa olduğunu (kısalma yasası) görecek, sonunda da rastgele tuşlara basan bir "maymunun" metninin aynı eğriyi çizip çizmediğini tartacaksın. Kendi metnini de yapıştırabilirsin; metin yalnız tarayıcında işlenir, hiçbir yere gönderilmez ve saklanmaz.</p>
+<p class="hint">Bir metnin altı sözcükten oluştuğunu ve dört farklı sözcük kullandığını biliyorsun. En sık sözcüğü kaç kez göreceksin? Altı taşı bölüştür. İlk sırayı paylaşan iki yığın da kurabilir misin?</p>
 
 <div class="zp-tabs" role="tablist" aria-label="Dil istatistiği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-z" role="tab" aria-controls="panel-z" aria-selected="true" tabindex="0">01 · Sıklık ve sıra</button>

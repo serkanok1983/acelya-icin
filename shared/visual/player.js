@@ -616,12 +616,16 @@
     let prediction;
     const speed = find(".rate select");
     let rate = preferredRate();
+    const length = scene.duration || 18000;
+    // Karşılaştırma çizimleri sessiz kalır. Yalnızca ana oynatıcı ses üretir.
+    const sound = scene.sound?.(rail, () => ({ playing, position, rate, choice: g.choice, length }));
     for (const value of rates) {
       speed.add(new Option(value.toLocaleString("tr-TR") + "×", String(value)));
     }
     speed.value = String(rate);
     speed.addEventListener("change", () => {
       rate = Number(speed.value);
+      sound?.sync();
       try {
         localStorage.setItem(rateKey, speed.value);
       } catch {
@@ -629,7 +633,6 @@
       }
     });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const length = scene.duration || 18000;
     const stepButtons = scene.steps.map((s, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -656,6 +659,7 @@
         radio.checked = i === 0;
         radio.addEventListener("change", () => {
           g.choice = i;
+          sound?.sync();
           prediction?.select(i);
           updateCaption();
           if (resultList)
@@ -817,6 +821,7 @@
     }
     function stop() {
       playing = false;
+      sound?.stop();
       cancelAnimationFrame(frame);
       last = 0;
       state();
@@ -829,7 +834,7 @@
       }
       const elapsed = last ? Math.min(100, now - last) : 0;
       last = now;
-      seek(position + (elapsed * rate) / length);
+      seek(sound?.position() ?? position + (elapsed * rate) / length);
       if (position >= 1) {
         stop();
         return;
@@ -840,6 +845,7 @@
       if (playing) return;
       if (position >= 1) seek(0);
       playing = true;
+      sound?.sync();
       last = 0;
       state();
       frame = requestAnimationFrame(tick);

@@ -173,6 +173,7 @@ const SOURCE_PREFIXES = [
   "https://www.nga.gov/educational-resources/elements-art/elements-art-shape",
   "https://www.nga.gov/educational-resources/elements-art/elements-art-texture",
   "https://www.oecd.org/en/data/indicators/terms-of-trade.html",
+  "https://www.ozanyarman.com/files/Abjad-JIMS-071119.pdf",
   "https://www.oecd.org/en/publications/oecd-handbook-on-the-compilation-of-household-distributional-results-on-income-consumption-and-saving-in-line-with-national-accounts-totals_5a3b9119-en/full-report/component-11.html",
   "https://www.rfc-editor.org/rfc/rfc4648.html#section-4",
   "https://www.unicode.org/reports/tr29/",

@@ -1066,149 +1066,168 @@
   };
   add(
     "akademik-yazma-ve-kaynak-kullanimi",
-    "Alıntının sınır çizgisi",
-    "Birincil metnin sözleri ile okurun çıkardığı sonucu sayfada ayır.",
+    "Tırnağın dışında ne kaldı?",
+    "Ömer Seyfettin’in Diyet öyküsünde Koca Ali’nin nasıl çalıştığını anlatan dört sözcüğü oku. Alıntıyı kısaltınca hangi yorumu hâlâ savunabilirsin?",
     [
-      ["Söz", "Diyet’teki “tek başına, gece gündüz” ifadesi kaynak metinden gelir."],
-      ["İşaret", "Tırnaklar aktarılan kelimelerin başladığı ve bittiği yeri görünür kılar."],
-      [
-        "Yorum",
-        "Yalnızlık ya da çalışma düzeni üzerine kurulan çıkarım yazara aittir. Alıntı ile yorumun bağını açıklamak, okurun dayanağı denetlemesini sağlar.",
-      ],
+      ["İki ipucu bul", "“Tek başına” ustanın yanında biri olup olmadığını, “gece gündüz” ise çalışma düzenini anlatıyor."],
+      ["Sözleri aktar", "İki söz öbeğini de tırnak içine al. Yanında biri var mıydı? Ne kadar çok çalışıyordu? Her sorunun altına hangi sözleri yazardın?"],
+      ["Yorumu sınırla", "Anlatıcı Koca Ali’nin tek başına ve çok çalıştığını söylüyor. Ustanın kendini yalnız hissettiği ya da kaç saat çalıştığı ayrıca tartışılmalı."],
     ],
     (g, t) => {
-      if (g.choice) {
-        serif(g, 292, 146, "tek başına,", 37, "#a08f75");
-        serif(g, 511, 146, "gece gündüz", 37);
-      } else serif(g, 400, 146, "tek başına, gece gündüz", 38);
-      let p = g.phase(t, 0.12, 0.7);
-      serif(g, (g.choice ? 374 : 170) + 20 * p, 141, "“", 54, red);
-      serif(g, 633 - 20 * p, 141, "”", 54, red);
-      const left = g.choice ? 408 : 208;
-      g.line(left, 164, left + (593 - left) * p, 164, red, 2);
-      serif(g, 400, 237, g.choice ? "Gece gündüz çalışan bir usta." : "Yalnız çalışan bir usta.", 27, sea);
-      caption(g, "Üstte kaynak sözleri  •  altta okurun yorumu");
+      const short = g.choice === 1;
+      g.text(216, 87, "Diyet  ·  Ömer Seyfettin", 21, ink, "center");
+      g.text(580, 87, "Not defterin", 21, ink, "center");
+      for (const [j, s] of ["tek başına,", "gece gündüz"].entries()) {
+        const y = 149 + j * 91, take = j || !short;
+        const pick = g.phase(t, .04 + j * .11, .22 + j * .11);
+        const copy = g.phase(t, .23 + j * .05, .43 + j * .05);
+        const proof = g.phase(t, .61 + j * .12, .84 + j * .12);
+        const x = 216 + 364 * copy, h = y - 22 * Math.sin(copy * Math.PI);
+        g.line(73, y + 14, 361, y + 14, "#c8aa82", 1);
+        g.line(444, y + 14, 716, y + 14, "#c8aa82", 1);
+        if (take) g.rect(103, y - 31, pick * 226, 41, "#f1cf83");
+        if (!take || copy === 0 || x > 423) serif(g, 216, y, s, 32, ink);
+        if (take && copy > 0) {
+          g.rect(x - 112, h - 31, 224, 40, "#fff5dc");
+          serif(g, x, h, s, 32, sea);
+          if (j === +short) serif(g, x - 108, h + 1, "“", 38, red);
+          if (j) serif(g, x + 103, h + 1, "”", 38, red);
+        }
+        if (!take && t > .32) serif(g, 580, y, "dışarıda kaldı", 24, red);
+        if (proof > 0) {
+          const c = take ? sea : red;
+          g.line(455, y + 14, 455 + proof * 250, y + 14, c, 3);
+          if (proof > .45) g.text(580, y + 42, j ? "Çok çalışır." : take ? "Tek başına çalışır." : "Yanında biri var mı?", 21, c, "center");
+        }
+      }
+      g.text(216, 308, "Koca Ali nasıl çalışır?", 20, ink, "center");
+      caption(g, t < .49 ? "Alıntıya hangi sözler giriyor?" : t < .77 ? "Her yorumun altına bir dayanak bul." : "“Gece gündüz” tam bir saat sayısı verir mi?");
     },
   );
   scenes["akademik-yazma-ve-kaynak-kullanimi"].choices = {
     label: "Aktarılan bölüm",
     options: ["İfadenin tamamı", "Yalnız zaman ifadesi"],
     results: [
-      "“Tek başına, gece gündüz” hem yalnız çalışma hem de süre yorumuna metinden dayanak sağlar.",
-      "Dar alıntı çalışma süresi yorumuna dayanak verir. Tek başına çalışan bir usta sonucuna varmak için dışarıda kalan sözleri de göstermek gerekir.",
+      "“Tek başına, gece gündüz” iki yoruma dayanak veriyor. Anlatıcı ustanın yanında kimse olmadığını ve çok çalıştığını vurguluyor.",
+      "“Gece gündüz” ustanın çok çalıştığını düşündürüyor. Yanında biri olup olmadığını bu alıntıdan çıkaramazsın.",
     ],
     captions: [
       null,
       [
-        "Kaynakta yer alan söz dizisi aynı. Alıntının sınırlarını özellikle zaman belirten iki sözcüğe daralt.",
-        "Tırnaklar yalnız “gece gündüz” sözünü çevreler. Yalnızlık bildiren kelimeler alıntının dışında kalır.",
-        "Dar alıntı çalışma süresi yorumuna dayanak verir. Tek başına çalışan bir usta sonucuna varmak için dışarıda kalan sözleri de göstermek gerekir.",
+        "Öyküde iki ipucu var. Tırnağı “gece” sözcüğünden başlatırsan hangisini dışarıda bırakırsın?",
+        "Aktardığın iki sözcük çalışma düzeni hakkında. “Tek başına” solda, kaynakta kaldı.",
+        "Koca Ali’nin tek başına çalıştığını da söylemek istiyorsan okura alıntının öncesini göstermelisin.",
       ],
     ],
   };
   add(
     "uslup-istatistigi-ve-yazar-tanima",
-    "Bir denemede üç küçük sözcük",
-    "Federalist 49’daki üç sözcüğün her geçişi bir dizgi taşıyla temsil ediliyor.",
+    "On altı mı daha sık, altı mı?",
+    "Federalist’in 49. yazısındaki “on” sözcüğüyle 500 sözcüklük kurmaca bir örnekteki “on” sözcüğünü karşılaştır. Hangi metinde daha sık karşına çıkar?",
     [
-      ["Sayı", "1.646 sözcüklük metinde “upon” hiç geçmez, “whilst” bir kez, “on” on altı kez görülür."],
-      [
-        "Karşılaştır",
-        "Yazar örnekleri farklı uzunluktaysa ham sayıları doğrudan karşılaştıramazsın. Aynı uzunluk başına sıklığı hesaplaman gerekir.",
-      ],
-      ["Sınır", "Bir metinde bir sözcüğün görülmemesi, yazarın onu hiç kullanmadığı anlamına gelmez."],
+      ["Her izi say", "A metninde 1.646 sözcük, B metninde 500 sözcük var. Her renkli nokta İngilizcedeki “on” sözcüğünün bir kullanımını gösteriyor."],
+      ["İki sayımı oku", "A’da sekizerli iki sıra doluyor. B’de ilk sırada altı iz var. Aynı metni iki kez art arda yazsaydın kullanım sayısı nasıl değişirdi?"],
+      ["Birimini belirt", "A’da 16, B’de 6 kullanım saydın. Ham sayılar hangi metinde daha çok örnek bulacağını söyler. Okurken ne sıklıkla rastlayacağını karşılaştırmak için metin uzunluğunu hesaba kat."],
     ],
     (g, t) => {
-      [
-        ["upon", 0],
-        ["whilst", 1],
-        ["on", 16],
-      ].forEach(([w, n], i) => {
-        let y = 112 + i * 73;
-        serif(g, 159, y, w, 27);
-        const f = (n * 1000) / 1646;
-        g.text(
-          689,
-          y,
-          g.choice ? f.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) : n,
-          22,
-          ink,
-          "center",
-        );
-        if (g.choice) {
-          g.rect(230, y - 20, 26 * f * g.phase(t, 0.07, 0.85), 19, sea);
-          for (let k = 0; k <= 10; k++) g.line(230 + k * 26, y + 1, 230 + k * 26, y + 8, ink, 1);
+      const rate = g.choice === 1, stretch = g.phase(t, .52, .85);
+      for (let j = 0; j < 2; j++) {
+        const x = 216 + 364 * j, n = j ? 6 : 16, size = j ? 500 : 1646;
+        const score = rate ? n * 1000 / size : n;
+        const c = j ? red : sea, fill = g.phase(t, 0, .4);
+        g.text(x, 88, j ? "B  ·  Kurmaca" : "A  ·  Federalist 49", 22, ink, "center");
+        g.text(x, 120, j ? "500 sözcük" : "1.646 sözcük", 20, ink, "center");
+        for (let k = 0; k < n; k++) {
+          const px = x - 126 + 36 * (k % 8), py = 151 + 30 * Math.floor(k / 8);
+          g.circle(px, py, 10, null, "#b79873", 1);
+          g.circle(px, py, 10 * g.phase(fill * n, k, k + 1), c);
         }
-        for (let j = 0; !g.choice && j < n; j++) {
-          let p = g.phase(t, j * 0.032, 0.42 + j * 0.032);
-          g.rect(230 + j * 26, y - 23, 19, 28 * p, sea);
+        g.text(x, 222, rate && t > .47 ? (j ? "6 ÷ 500 × 1.000" : "16 ÷ 1.646 × 1.000") : Math.floor(n * fill) + " kez “on”", 22, ink, "center");
+        const w = 18 * (n * fill + (score - n) * stretch);
+        g.rect(x - 144, 240, 288, 20, "#d6bc96");
+        g.rect(x - 144, 240, w, 20, c);
+        for (let k = 1; k < 16; k++) g.line(x - 144 + k * 18, 240, x - 144 + k * 18, 260, "#f4e6c8", 2);
+        if (stretch === 1) {
+          g.text(x, 301, rate ? (j ? "Binde 12" : "Yaklaşık binde 9,72") : n + " kullanım", 23, c, "center");
+          g.line(x - 144, 311, x - 144 + w * g.phase(t, .85, .99), 311, c, 3);
         }
-      });
-      caption(
-        g,
-        g.choice
-          ? "Bir bölme  •  bin sözcükte bir kullanım"
-          : "Her taş bir kullanım  •  metin uzunluğu 1.646 sözcük",
-      );
+      }
+      caption(g, t < .47 ? "Her nokta bir “on” sözcüğü." : rate ? "Her bölme bin sözcük başına bir kullanım." : "Her bölme metindeki bir kullanım.");
     },
   );
   scenes["uslup-istatistigi-ve-yazar-tanima"].choices = {
     label: "Sayımın birimi",
     options: ["Metindeki kullanım", "Bin sözcük başına"],
     results: [
-      "1.646 sözcüklük metinde upon 0, whilst 1, on 16 kez geçer.",
-      "Bin sözcük başına sıklıklar yaklaşık 0, 0,61 ve 9,72 olur. Bu ölçek farklı uzunluktaki metinleri karşılaştırmaya elverişlidir.",
+      "A’da 16, B’de 6 kullanım var. A daha uzun olduğu için daha çok “on” örneği içermesi şaşırtıcı olmayabilir.",
+      "Bin sözcük başına A’da yaklaşık 9,72, B’de 12 kullanım düşüyor. Daha az örnek bulduğun B’de “on” daha sık geçiyor.",
     ],
     captions: [
       null,
       [
-        "Aynı metin ve aynı sayımlar kullanılıyor. Karşılaştırma birimini bin sözcüğe değiştir.",
-        "Her ham sayıyı 1.646’ya bölüp 1.000 ile çarp. Şerit boyunca her tam bölüm binde bir kullanımdır.",
-        "Bin sözcük başına sıklıklar yaklaşık 0, 0,61 ve 9,72 olur. Bu ölçek farklı uzunluktaki metinleri karşılaştırmaya elverişlidir.",
+        "İki metni değiştirmeden say. A’da 16, B’de 6 kez “on” geçiyor.",
+        "Her sayımı kendi metninin uzunluğuna böl. Sonucu 1.000 ile çarptığında A’da yaklaşık 9,72, B’de 12 bulursun.",
+        "Ortak ölçekte B öne geçti. Bu oranlar iki metni betimliyor. Yazarların kimliğini belirlemek için daha fazla kanıt gerekir.",
       ],
     ],
   };
   add(
     "zipf-yasasi-ve-dil-istatistigi",
-    "Küçük bir metnin sıklık sırası",
-    "Altı sözcüklük bir örnekte her tekrar aynı sözcüğün dizgi sütununa taşınıyor.",
+    "Altı taşla iki ayrı sıralama",
+    "Her sözcüğe bir taş ver. Aynı sözcükler bir araya geldiğinde en yüksek yığın tek başına mı kalacak?",
     [
-      ["Metin", "“Kuş uçar, kuş konar, kuş susar.” Noktalama ve büyük harf farkını kaldır."],
-      ["Say", "Altı sözcük kullanımında “kuş” üç, öteki üç sözcük birer kez görünür."],
-      [
-        "Sırala",
-        "En sık sözcük başa gelir, diğerleri eşit sıradadır. Bu küçük örnek sıralamanın nasıl yapıldığını gösterir. Zipf ilişkisini sınamak için daha büyük bir bütünce gerekir.",
-      ],
+      ["Metni böl", "“Kuş öter. Kuş uçar. Kuş konar.” Noktaları kaldır ve büyük harfleri küçült. Altı kullanım sayarsın."],
+      ["Taşları eşleştir", "Her taş kendi sözcüğünün üstüne yerleşiyor. Beşinci taşın, daha önce kurulmuş bir yığına nasıl katıldığını izle."],
+      ["Yükseklikleri oku", "Kuş üç kez, üç ayrı fiil birer kez geçiyor. Aynı yükseklikteki yığınları birbirleriyle değiştirsen sıklık dizisi değişmez."],
     ],
     (g, t) => {
-      let words = g.choice
-          ? ["kuş", "uçar", "çocuk", "konar", "kuş", "çocuk"]
-          : ["kuş", "uçar", "kuş", "konar", "kuş", "susar"],
-        rank = g.choice ? [0, 2, 1, 3, 0, 1] : [0, 1, 0, 2, 0, 3],
-        stack = g.choice ? [0, 0, 0, 0, 1, 1] : [0, 0, 1, 0, 2, 0];
-      words.forEach((w, i) => {
-        let p = g.phase(t, i * 0.065, 0.56 + i * 0.065);
-        let x = (96 + i * 120) * (1 - p) + (164 + rank[i] * 153) * p,
-          y = 130 * (1 - p) + (261 - stack[i] * 42) * p;
-        g.rect(x - 38, y - 29, 76, 37, rank[i] ? "#dfc49a" : "#a3c2ab", "#988062");
-        serif(g, x, y, w, 23);
+      const words = g.choice ? ["çocuk", "kuş", "çizer", "bekler"] : ["kuş", "öter", "uçar", "konar"];
+      const order = g.choice ? [0, 1, 2, 0, 1, 3] : [0, 1, 0, 2, 0, 3];
+      const palette = [sea, red, "#585080", "#80541e"], counts = [0, 0, 0, 0];
+      g.text(216, 86, "Metin sırası", 24, ink, "center");
+      g.text(580, 86, "Sıklık sırası", 24, ink, "center");
+      order.forEach((k, i) => {
+        const x = 105 + 110 * (i % 3), y = 162 + 80 * Math.floor(i / 3);
+        const p = g.phase(t, i * .15, i * .15 + .145);
+        const tx = 455 + 82 * k, ty = 241 - 46 * counts[k];
+        const c = palette[k];
+        g.rect(x - 49, y - 24, 98, 43, p === 1 ? "#ebd8b5" : "#fff7dc", c, 2);
+        serif(g, x, y + 7, words[k], 24, ink);
+        if (p > 0) {
+          const u = g.phase(p, 0, .55), v = g.phase(p, .55, 1);
+          const rail = y - 42, px = x + (407 - x) * u + (tx - 407) * v;
+          g.circle(px, rail + (ty - rail) * v - 67 * Math.sin(Math.PI * v), 13 + 7 * v, c, "#fff5dc", 2);
+        }
+        if (p === 1) counts[k]++;
       });
-      caption(g, "Altı kullanım  •  dört farklı sözcük");
+      words.forEach((word, i) => {
+        const x = 455 + 82 * i;
+        g.line(x - 32, 266, x + 32, 266, palette[i], 3);
+        serif(g, x, 291, word, 21, ink);
+        if (counts[i]) g.text(x, 248, counts[i], 21, "#fff7dc", "center");
+      });
+      const sum = counts.reduce((a, b) => a + b, 0);
+      g.text(216, 299, sum + " taş  ·  " + counts.filter(Boolean).length + " tür", 21, ink, "center");
+      if (sum === 6) {
+        const y = 215 - 46 * (counts[0] - 1);
+        g.line(431, y, 431 + (g.choice ? 130 : 48) * g.phase(t, .895, .99), y, ink, 3);
+      }
+      caption(g, sum < 6 ? "Sıradaki sözcük için yeni bir yığın gerekecek mi?" : "Yığınların toplamı hep altı. Peki en sık sözcük hangisi?");
     },
   );
   scenes["zipf-yasasi-ve-dil-istatistigi"].choices = {
     label: "Altı sözcüklük örnek",
     options: ["Kuş üç kez", "Kuş ve çocuk ikişer kez"],
     results: [
-      "En sık sözcük üç, diğer üç sözcük birer kez kullanılır.",
-      "Birinciliği kuş ile çocuk paylaşır. Aynı metin uzunluğu ve aynı farklı sözcük sayısı iki farklı sıklık sırası üretebilir.",
+      "Kuş üç kez, öter, uçar ve konar birer kez geçiyor. Altı kullanım dört sözcük türüne dağılıyor.",
+      "Çocuk ve kuş ikişer kez, çizer ve bekler birer kez geçiyor. Dört tür yine altı kullanım veriyor.",
     ],
     captions: [
       null,
       [
-        "“Kuş uçar, çocuk konar, kuş, çocuk.” Altı sözcük taşını izle.",
-        "Aynı sözcükler üst üste geldiğinde iki yığında ikişer, diğer iki yığında birer taş birikir.",
-        "Birinciliği kuş ile çocuk paylaşır. Aynı metin uzunluğu ve aynı farklı sözcük sayısı iki farklı sıklık sırası üretebilir.",
+        "“Çocuk kuş çizer. Çocuk kuş bekler.” İki cümlede toplam kaç ayrı sözcük var?",
+        "İkinci cümle “çocuk” ve “kuş” yığınlarını birer taş yükseltiyor. “Bekler” yeni bir yığın başlatıyor.",
+        "Çocuk ve kuş ikişer kez geçiyor. Eşit sayıda kullanım ve eşit sayıda tür, aynı sıklık dizisini gerektirmiyor.",
       ],
     ],
   };

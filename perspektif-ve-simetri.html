@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Perspektif ve Simetri: Kaçış Noktaları, Duvar Kâğıdı Grupları ve Girih</title>
-<meta name="description" content="Ressamların bulduğu geometri: bir kutuyu çevirip kaçış noktalarını ölç, Alberti'nin döşemesini adım adım kur, anamorfik bir resmi doğru açıdan gör, 17 duvar kâğıdı grubundan desen üret ve tanı, İslam geometrik desenlerini değen çokgenlerle çiz.">
+<meta name="description" content="Bir tren yolunda eşit aralıkların resimde nasıl daraldığını ölç. Kaçış noktalarıyla bakış yerini bul, döşemede hangi simetrilerin korunduğunu araştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -87,7 +87,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="perspektif-ve-simetri">
 <main class="app-content">
 <h1>Perspektif ve Simetri</h1>
-<p class="hint">Rönesans ressamları bir resmin, gözden çıkıp bir pencereyi delen ışınların izi olduğunu fark ettiklerinde geometriyle yeni bir anlaşma yaptılar: paralel çizgiler resimde tek bir noktada buluşur, karolar uzaklıkla belirli bir yasaya göre küçülür, yanlış yerden bakılan bir resim bozulur. Desen ustaları ise başka bir geometriyi, yinelemenin geometrisini işledi; matematikçiler yüzyıllar sonra düzlemi dolduran yinelemeli bir desenin yalnızca 17 farklı simetri türüne sahip olabileceğini kanıtladı. Bu sayfada bir kutuyu çevirip kaçış noktalarını ölçecek, bir döşemeyi uzaklık noktasıyla kuracak, anamorfik bir resmi doğru açıdan görecek, bir motiften şerit ve duvar kâğıdı desenleri üretip simetri gruplarını tanıyacak ve İslam geometrik desenlerini çokgenlerden çizeceksin. Bütün çizimler sayfanın kendi hesabıdır; tarihsel bilgiler ve tartışmalar kaynaklarıyla birlikte verilir.</p>
+<p class="hint">İki paralel ray uzaklaştıkça yaklaşır gibi görünüyor. Raylara dik traversler neden aynı noktaya yönelmiyor? Bu iki doğrultudan yola çıkarak zeminin resimde nasıl değiştiğini ve bir döşemenin hangi simetrileri taşıdığını araştır.</p>
 
 <div class="ps-tabs" role="tablist" aria-label="Perspektif ve simetri bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-pf" role="tab" aria-controls="panel-pf" aria-selected="true" tabindex="0">01 · Kaçış noktaları</button>
@@ -100,7 +100,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <!-- ═══ 1 · Kaçış noktaları ═══ -->
 <section id="panel-pf" role="tabpanel" aria-labelledby="tab-pf">
 <div class="ps-grid"><div>
-<div class="ps-plate"><h2>Resim düzlemi: bir kutu ve kaçış noktaları</h2><canvas class="ps-canvas is-drag" id="pfStage" role="img" aria-label="Yer düzlemi üzerinde duran bir kutunun merkezî izdüşümü; kenarların uzantıları kaçış noktalarında buluşuyor"></canvas><p class="ps-caption">Gözün bakış doğrultusu resmin ortasındaki küçük artıdan geçer (asıl nokta). Kesikli çizgiler aynı yöndeki kenarların uzantılarıdır: yeşil, mor ve turuncu üç kenar ailesi. Yuvarlak işaretler K1, K2, K3 kaçış noktaları; çerçevenin dışına düşen bir kaçış noktası kenarda okla (örneğin "K1 →") gösterilir. Kutuyu fareyle ya da parmağınla sürükleyerek yerde gezdirebilirsin. Koordinatlar göz uzaklığı d birim alınarak verilir: x = 1 bakış doğrultusundan 45° sağdaki yönün izidir.</p></div>
+<div class="ps-plate"><h2>Kutunun kenarları nereye uzanır?</h2><canvas class="ps-canvas is-drag" id="pfStage" role="img" aria-label="Yer düzlemi üzerinde duran bir kutunun merkezî izdüşümü; kenarların uzantıları kaçış noktalarında buluşuyor"></canvas><p class="ps-caption">Gözün bakış doğrultusu resmin ortasındaki küçük artıdan geçer (asıl nokta). Kesikli çizgiler aynı yöndeki kenarların uzantılarıdır: yeşil, mor ve turuncu üç kenar ailesi. Yuvarlak işaretler K1, K2, K3 kaçış noktaları; çerçevenin dışına düşen bir kaçış noktası kenarda okla (örneğin "K1 →") gösterilir. Kutuyu fareyle ya da parmağınla sürükleyerek yerde gezdirebilirsin. Koordinatlar göz uzaklığı d birim alınarak verilir: x = 1 bakış doğrultusundan 45° sağdaki yönün izidir.</p></div>
 <div class="ps-stats" aria-live="polite">
 <div class="ps-stat is-key"><small>Perspektif türü</small><strong id="pfKind"></strong><em id="pfKindE"></em></div>
 <div class="ps-stat"><small>K1: kutunun genişlik kenarları</small><strong id="pfV1"></strong><em id="pfV1E"></em></div>

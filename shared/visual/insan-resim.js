@@ -35,17 +35,17 @@
     ],
     [
       "tarama-cizgileri-ve-ton",
-      "Aynı mürekkeple iki ton",
-      "İğneyi izle",
-      "Her baskı izi aynı kalınlıkta dikey bir çizgi bırakır.",
-      "Aralığı küçült",
-      "Çizgi merkezleri arasındaki uzaklığı 12 birimden 6 birime indir.",
-      "Kâğıdın payını oku",
-      "Aynı yüzeye daha çok mürekkep düştü. Uzakta koyulaşan ton, kalan açık aralıklardan doğuyor.",
+      "Bir çizgi daha, başka bir ton",
+      "İlk geçiş",
+      "İki vazonun üzerinde 12 birimde bir çizgi beliriyor. İzin eni 2 birim. Taramayı dış çizgilerden ayır.",
+      "Aralara gir",
+      "Yalnız sağdaki vazonun boşluklarına yeni çizgiler giriyor. Soldan sağa ilerleyen sınırı izle.",
+      "Bir adım uzaklaş",
+      "Sağdaki vazonun gövdesi koyulaştı. İlk geçişin çizgileri aynı kaldığına göre yeni ton nereden geldi?",
       [
-        "Sabit genişlikte daha çok çizgi yan yana geliyor. Aralarında daha az kâğıt kaldığı için taranan yüzey koyulaşıyor.",
-        "Alttaki ölçü işareti ilk iki çizginin merkezlerini birleştiriyor. İşaret yarı uzunluğa inerken çizgilerin kalınlığı korunuyor.",
-      ],
+        "İlk geçişte iki vazo aynı tondaydı. Yeni çizgiler sağdaki boşlukları bölünce gövde daha koyu göründü. Tek bir çizginin rengini değiştirmedik.",
+        "Büyütülmüş kesitlerde solda 12 birimin 2’si, sağda 4’ü mürekkepli. İkinci çizgi de 2 birim kalınlığında. Koyu alanın payı iki katına çıktı."
+      ]
     ],
     [
       "baski-kalibinda-ters-goruntu",
@@ -105,17 +105,17 @@
     ],
     [
       "saydam-boya-katmanlari",
-      "Aynı boyaların iki yüzü",
-      "İlk tabakayı boya",
-      "Kâğıdın üstünde önce sarı leke kurulur.",
-      "Maviyi bindir",
-      "Örtücülük yüzde 58 iken alttaki renk ortak alana katkı yapar.",
-      "Tabaka sırasını çevir",
-      "Aynı iki renk ters sırayla uygulandığında ortak bölgede üstteki boyanın payı artar.",
+      "Son fırça izini nereden tanırsın?",
+      "Alt katı bul",
+      "Solda sarı, sağda mavi hazır. Her iz, altındaki kâğıdın görünümünü %58 oranında örtüyor.",
+      "İkinci rengi izle",
+      "İki fırça ters yönlerde ilerliyor. Kesişimde ilk renkten geriye ne kalacak?",
+      "Üç yeri karşılaştır",
+      "İki resmin sol uçları mavi, sağ uçları sarı. İkisinin de ortasına bak. Sırayı değiştirdiğimiz nereden belli?",
       [
-        "Mavi sarının üstündeyken ve sarı mavinin üstüne geldiğinde kesişimde iki farklı ton görülüyor. Boyaların kapladığı ortak alan aynı.",
-        "İnce çerçeve tam kesişim alanını ayırıyor. Çerçevenin içindeki ton üstteki renge yaklaşırken dışındaki tek katlı bölgeler aynı kalıyor.",
-      ],
+        "Mavi son sürüldüğünde orta bölge maviye, sarı son sürüldüğünde sarıya yaklaştı. İki resmin tek katlı uçları aynı renkte kaldı.",
+        "Ortadaki örnekte son rengin payı %58, ilk renginki yaklaşık %24, zeminin payı yaklaşık %18. Şeritlerde aynı uzunluktaki ilk bölümlerin rengi değişti."
+      ]
     ],
     [
       "kesik-kontur-ve-tamamlama",
@@ -175,17 +175,17 @@
     ],
     [
       "perspektif-ve-simetri",
-      "Rayların buluştuğu çizgi",
-      "Traversleri diz",
-      "Eşit aralıklı traversler yerde birbirine paraleldir.",
-      "Derinliği izdüşür",
-      "Uzak traverslerin görüntü aralığı küçülür. Ray izleri ortak kaçış noktasına yönelir.",
-      "Ufku denetle",
-      "Kılavuzları uzattığında aynı doğrultudaki iki izin nerede buluştuğunu görebilirsin.",
+      "Raylar ufukta buluşur mu?",
+      "Göz hizası",
+      "Raylar arasındaki uzaklık gerçekte aynı. Görüntüde iki rayın birbirine en yakın durduğu yeri bul.",
+      "Bir travers seç",
+      "Sana yaklaştıkça uçları iki yana açılıyor. Seçtiğin traversle arkasındaki arasına da bak.",
+      "Yönü uzat",
+      "Aynı boydaki traverslerin görüntüleri öne geldikçe genişliyor. İki rayın yöneldiği ufuk noktası yerinde kaldı mı?",
       [
-        "Uzağa doğru traverslerin hem boyu hem aralığı küçülüyor. Rayların iki izi ufukta birbirine yaklaşıyor.",
-        "Ufuktaki artı iki ray izinin yöneldiği ortak kaçış noktasını işaretliyor. Yakındaki traversler görüntüde daha geniş aralıklarla kalıyor.",
-      ],
+        "Öne gelen traversler genişledi, görüntüde araları açıldı. Uzakta raylar aynı noktaya yönelmeyi sürdürdü. Giderek daralan, rayların resimdeki aralığı.",
+        "Son karede iki işaretli traversin görüntü genişlikleri 320 ve 160 birim. Uzaktakinin derinliği yakındakinin iki katı. İki rayın kaçış noktası sabit."
+      ]
     ],
   ];
   function bench(g, x, y, k) {
@@ -205,33 +205,220 @@
   const captions = [
     "İki kenar arasındaki açık alan",
     "Örtülen sınır derinlik ipucudur",
-    "Taramada değişen çizgi aralığı",
+    "Aynı kalemle iki vazo",
     "Kalıptan kâğıda ters baskı",
     "İki mürekkebin kayıt işaretleri",
     "Desenin en küçük tekrar adımı",
     "Çerçeve dışına çıkan tabela",
-    "Ortak alanda iki saydam katman",
+    "Kesişen iki fırça izi",
     "Çizilmiş sınır ve tamamlanan aralık",
     "Dört açık ve dört koyu karo",
     "İki ağırlığın ortak merkezi",
     "Sarkan zincir ve ters kemer",
-    "Paralel rayların kaçış noktası",
+    "Sabit yön, değişen genişlik",
   ];
   const introductions = [
     "İki koyu biçim arasında kalan açık şekli izle. Boşluğun genişliğini, kâğıdın alanını değiştirmeden büyütebilir misin?",
     "Daire ve levha yer değiştirirken kesintiye uğrayan kenara bak. Öndeki biçimi hangi ipucu ele veriyor?",
-    "Aynı mürekkebi koruyarak taramaların arasını daralt. Kâğıt uzaktan neden daha koyu görünür?",
+    "Vazoların üzerindeki izler aynı kalınlıkta. Kâğıdı hiç boyamadan bıraktığın alan ton farkını nasıl yaratır?",
     "Bir kalıbı kâğıda kapat. Okun yönü, basılacak yüzün öbür yanından bakınca nasıl değişiyor?",
     "İki renk kalıbı aynı kayıt işaretlerine oturmalı. Kayma en kolay hangi kenarda fark ediliyor?",
     "Komşu iki merkezin arası bir adım, yani 40 birim. Önce üçgenlerin yönünü izle. Sonra kılavuzları açıp aynı yönü tekrar bulduğun mesafeyi ölç.",
     "Çerçeveyi banka doğru daralt. Başta görülen tabelaya ilişkin hangi bilgi kadrajla birlikte kayboluyor?",
-    "İki saydam boya tabakasını ters sırada uygula. Ortak bölgenin rengi aynı kalıyor mu?",
+    "İki resimde de mavi iz soldan, sarı iz sağdan geliyor. Üstteki rengi anlamak için fırçanın ucuna mı, izlerin kesiştiği yere mi bakarsın?",
     "Bir dikdörtgenin kenarında giderek büyüyen aralık var. Gözünün tamamladığı parça hangi iki uç arasında?",
     "Karoların yerini değiştirince koyu alan büyümüş gibi görünebilir. Koyu karoları ve iki ton arasındaki sınırları ayrı ayrı say.",
     "İki biçimin görsel ağırlığını bu çizimde iki ve üç birim kabul et. İkinci biçim kayınca denge noktası nereye gider?",
     "Bir zincirin asılı biçimini iki mesnet arasında tersine çevir. Kemerin hangi özelliğini bu düşünce modeliyle inceleyebilirsin?",
-    "Uzağa giden raylar ve eş aralıklı traversler aynı zeminde. Görüntüde hangi aralıkların küçüldüğünü karşılaştır.",
+    "Düz yolda ileri bak. Rayların altındaki eş boyda ve eş aralıklı kirişlere travers denir. Hangi ikisinin arasından önce geçeceksin?",
   ];
+  // Aynı vazoda ikinci geçiş yalnızca sağdaki çizgilerin arasını doldurur.
+  function hatching(g, t, guide) {
+    const c = g.ctx;
+    for (const x of [258, 542]) {
+      const right = x > 400;
+      g.text(x, 78, right ? "İki geçiş" : "Tek geçiş", 19, navy, "center");
+      c.save();
+      c.translate(x, 0);
+      const silhouette = () => {
+        c.beginPath();
+        c.moveTo(-31, 101);
+        c.bezierCurveTo(-14, 139, -82, 130, -82, 180);
+        c.bezierCurveTo(-82, 218, -43, 224, -35, 243);
+        c.lineTo(35, 243);
+        c.bezierCurveTo(43, 224, 82, 218, 82, 180);
+        c.bezierCurveTo(82, 130, 14, 139, 31, 101);
+        c.closePath();
+      };
+      for (let j = 0; j < 6; j++)
+        g.line(-75 + j * 9, 245 + j * 2, 96 - j * 7, 245 + j * 2, "#936338", 1);
+      silhouette();
+      c.fillStyle = "#fff6d8";
+      c.fill();
+      c.strokeStyle = navy;
+      c.lineWidth = 3;
+      c.stroke();
+      c.save();
+      c.clip();
+      for (let j = -13; j <= 13; j++) {
+        const extra = j % 2 !== 0;
+        if (extra && !right) continue;
+        const start = (extra ? .38 : .01) + (j + 13) / 26 * (extra ? .49 : .26);
+        const extent = g.phase(t, start, start + .12);
+        g.rect(6 * j - 1, 101, 2, 144 * extent, navy);
+        if (extent > 0 && extent < 1) g.circle(6 * j, 101 + 144 * extent, 3, rust);
+      }
+      c.restore();
+      for (const y of [100, 108, 242]) {
+        c.beginPath();
+        c.ellipse(0, y, y === 108 ? 30 : 36, y === 100 ? 7 : 3, 0, 0, Math.PI * 2);
+        c.fillStyle = y === 100 ? navy : rust;
+        c.fill();
+      }
+      if (guide) {
+        // 12 birimlik kesiti 8 kat büyüt.
+        const base = g.phase(t, .14, .26) >= 72 / 144;
+        const added = right && g.phase(t, .38 + 14 / 26 * .49, .50 + 14 / 26 * .49) >= 72 / 144;
+        g.rect(-3, 173, 12, 7, null, rust, 2);
+        g.line(-3, 180, -48, 275, rust, 1.5);
+        g.line(9, 180, 48, 275, rust, 1.5);
+        g.rect(-48, 275, 96, 17, "#fff6d8", rust, 2);
+        if (base) g.rect(-32, 275, 16, 17, navy);
+        if (added) g.rect(16, 275, 16, 17, navy);
+        g.text(0, 318, (added ? 4 : base ? 2 : 0) + " / 12 birim", 18, navy, "center");
+      } else {
+        g.text(0, 305, right ? "Aralara da çiz" : "Her 12 birimde bir", 18, navy, "center");
+      }
+      c.restore();
+    }
+  }
+
+  // Ters sırayla sürülen iki saydam fırça izi. Renkler atölyedekiyle aynı.
+  function paintLayers(g, t, guide) {
+    const c = g.ctx, yellow = "#e99a1a", blue = "#176aaa";
+    const wipe = g.phase(t, .19, .92);
+    for (const x of [258, 542]) {
+      const left = x < 400;
+      g.text(x, 81, left ? "Mavi üstte" : "Sarı üstte", 20, navy, "center");
+      c.save();
+      c.translate(x, 181);
+      function brush(isBlue, progress) {
+        c.save();
+        c.scale(isBlue ? 1 : -1, 1);
+        c.beginPath();
+        c.rect(-110, -92, progress * 220, 184);
+        c.clip();
+        c.beginPath();
+        c.moveTo(-110, -66);
+        c.bezierCurveTo(-49, -103, -9, -40, 41, 7);
+        c.quadraticCurveTo(74, 44, 110, 38);
+        for (let k = 0; k < 9; k++) {
+          c.lineTo(95 - 5 * k, 42 + 4 * k);
+          c.lineTo(107 - 5 * k, 43 + 4 * k);
+        }
+        c.bezierCurveTo(-13, 80, -41, -18, -108, -9);
+        c.closePath();
+        c.globalAlpha = .58;
+        c.fillStyle = isBlue ? blue : yellow;
+        c.fill();
+        for (let j = 0; j < 4; j++) {
+          c.beginPath();
+          c.moveTo(-98 + j * 4, -3 + j * 3);
+          c.bezierCurveTo(-46, -3 + j * 3, -9, 86 + j * 2, 46 - j * 6, 82 + j * 2);
+          c.strokeStyle = isBlue ? blue : yellow;
+          c.lineWidth = 2;
+          c.stroke();
+        }
+        c.restore();
+      }
+      brush(!left, 1);
+      brush(left, wipe);
+      if (guide) {
+        // Üstteki iz bu örnek noktasını geçtiğinde payları güncelle.
+        for (const [px, py] of [[-69, -40], [0, 0], [69, -40]]) {
+          g.circle(px, py, 9, null, navy, 3);
+          g.circle(px, py, 7, null, "#fff", 2);
+        }
+        const top = wipe >= .5 ? .58 : 0, lower = .58 * (1 - top);
+        g.line(0, 10, 0, 100, navy, 1.5);
+        g.rect(-105, 100, 210, 13, ivory, navy);
+        g.rect(-105, 100, 210 * top, 13, left ? blue : yellow);
+        g.rect(-105 + 210 * top, 100, 210 * lower, 13, left ? yellow : blue);
+        g.text(0, 137, top ? "Üst %58  ·  Alt ≈ %24" : "Alt %58  ·  Zemin %42", 17, navy, "center");
+      } else {
+        g.text(0, 126, left ? "Önce sarı" : "Önce mavi", 18, navy, "center");
+      }
+      c.restore();
+    }
+  }
+
+  function railway(g, t, guide) {
+    const c = g.ctx, horizon = 132;
+    const sky = c.createLinearGradient(0, 48, 0, 145);
+    sky.addColorStop(0, "#68b1b7");
+    sky.addColorStop(1, "#ffd290");
+    g.rect(112, 48, 576, 98, sky);
+    g.circle(400, 124, 48, "#fff0af");
+    for (let j = 0; j < 2; j++) {
+      const ridge = [[110, 142]];
+      for (let x = 110; x <= 690; x += 4) {
+        const height = Math.abs(x - 400) * (.15 - .064 * j);
+        ridge.push([x, horizon - height * (1 + .20 * Math.sin(x / 19 + j) + .08 * Math.cos(x / 7))]);
+      }
+      ridge.push([690, 142]);
+      g.path(ridge, null, 0, j ? "#43818a" : "#7fa5a0", true);
+    }
+    g.rect(112, horizon, 576, 201, "#d8a455");
+    const point = (x, z) => [400 + x / z, horizon + 160 / z];
+    const strip = (a, b, z, end, color) =>
+      g.path([point(a,z), point(b,z), point(b,end), point(a,end)], null, 0, color, true);
+    const travel = 2 * g.phase(t, 0, 1);
+    strip(-210, 210, .78, 100, "#ae7950");
+    c.save();
+    c.lineCap = "butt";
+    for (let j = 46; j >= -1; j--) {
+      const z = 1 + j * .25 - travel;
+      if (z < .7) continue;
+      strip(-160, 160, z - .025, z + .025, "#3a3840");
+      for (const s of [-1, 1]) {
+        if (j % 3 === 0) {
+          const [x, y] = point(s * 241, z);
+          const size = (119 + 16 * Math.sin(j)) / z;
+          g.line(x, y, x, y - size * .6, navy, 7 / z);
+          for (let k = 0; k < 3; k++) {
+            const top = y - size * (1 - k * .21), w = size * (.105 + k * .021);
+            g.path([[x, top], [x+w, top + size*.46], [x-w, top + size*.46]], null, 0, k ? navy : "#235857", true);
+          }
+        }
+        for (let k = 0; k < 7; k++) {
+          const [x, y] = point(s * (178 + k * 26), z + .07 * Math.sin(j * k));
+          g.line(x, y, x - s * 4 / z, y - 9 / z, "#f4c268", 2 / z);
+        }
+      }
+    }
+    c.restore();
+    for (const sign of [-1, 1]) {
+      strip(sign * 100 - 7, sign * 100 + 7, .78, 100, navy);
+      strip(sign * 100 - 2, sign * 100 + 2, .78, 100, ivory);
+    }
+    if (!guide) return;
+    g.line(112, horizon, 688, horizon, "#fff4be", 1.5);
+    cross(g, 400, horizon, 11, rust);
+    g.rect(322, 61, 156, 32, navy);
+    g.text(400, 84, "Kaçış noktası", 18, ivory, "center");
+    g.line(400, 93, 400, 119, navy, 1.5);
+    // Son karede iki traversin derinlikleri 1 ve 2, genişlikleri 320 ve 160.
+    for (const j of [3, 4]) {
+      const z = j - travel, [l,y] = point(-160,z), [r] = point(160,z);
+      g.line(l, y, r, y, "#fff4be", 4);
+      for (const x of [l, r]) g.circle(x, y, 5, rust, ivory);
+      const side = j === 3 ? -1 : 1, labelX = 400 + side * 219;
+      g.line(side < 0 ? l : r, y, labelX, y, ivory, 2);
+      g.rect(labelX - 55, y - 16, 110, 32, navy);
+      g.text(labelX, y + 6, Math.round(320 / z) + " birim", 17, ivory, "center");
+    }
+  }
+
   const scenes = {};
   rows.forEach(([slug, title, a, aa, b, bb, c, cc, results], i) => {
     scenes[slug] = {
@@ -254,11 +441,14 @@
           h = 285;
         g.rect(x + 8, y + 8, w, h, "#071419");
         g.rect(x, y, w, h, ivory);
+        ctx.save();
+        if (i === 7) ctx.lineCap = "butt";
         for (let j = 0; j < 92; j++) {
           const xx = x + 6 + ((j * 97) % (w - 14)),
             yy = y + 5 + ((j * 79) % (h - 12));
           g.line(xx, yy, xx + 2, yy + 1, "#83745c36", 1);
         }
+        ctx.restore();
         ctx.save();
         ctx.beginPath();
         ctx.rect(x, y, w, h);
@@ -297,18 +487,7 @@
             g.circle(xx, 173, 74, null, navy, 1);
           }
         }
-        if (i === 2) {
-          const delta = 22 - 11 * d;
-          for (let j = 0; j < 55; j++) {
-            const xx = 176 + j * delta;
-            if (xx <= 628) g.line(xx, 95, xx, 279, navy, 3.7);
-          }
-          if (guide) {
-            g.line(176, 295, 176 + delta, 295, rust, 3);
-            cross(g, 176, 295, 5, rust);
-            cross(g, 176 + delta, 295, 5, rust);
-          }
-        }
+        if (i === 2) hatching(g, t, guide);
         if (i === 3) {
           ctx.save();
           ctx.translate(400, 185);
@@ -432,27 +611,7 @@
           ctx.restore();
           if (guide) cross(g, 312, 212, 13, rust);
         }
-        if (i === 7) {
-          const q = g.phase(t, 0.1, 0.51);
-          const layer = (xx, yy, w, h, color) => {
-            ctx.save();
-            ctx.globalAlpha = 0.58;
-            g.rect(xx, yy, w, h, color);
-            ctx.restore();
-          };
-          const yl = () => layer(243, 106, 199, 145, "#e4a70e");
-          const bl = () => layer(518 - 150 * q, 151, 167, 116, "#146fa0");
-          if (t < 0.67) {
-            yl();
-            bl();
-          } else {
-            bl();
-            yl();
-          }
-          if (guide) {
-            g.rect(369, 151, 73, 100, null, navy, 2);
-          }
-        }
+        if (i === 7) paintLayers(g, t, guide);
         if (i === 8) {
           const gap = 18 + 72 * d;
           const top = 185 - gap / 2, bottom = 185 + gap / 2;
@@ -552,22 +711,7 @@
             g.text(420, 306, "Mesnetleri birleştiren doğru", 18, navy, "center");
           }
         }
-        if (i === 12) {
-          const horizon = 115;
-          g.rect(112, 49, 576, 66, "#adceca");
-          g.line(112, horizon, 688, horizon, sea, 2);
-          for (const side of [-1, 1]) g.line(400 + side * 188, 333, 400 + side * 6, horizon + 7, navy, 5);
-          for (let j = 0; j < 17; j++) {
-            const z = 0.72 + j * 0.48 + d * 0.48,
-              yy = horizon + 171 / z,
-              hh = 149 / z;
-            g.line(400 - hh, yy, 400 + hh, yy, navy, Math.max(1, 5 / z));
-          }
-          if (guide) {
-            cross(g, 400, horizon, 12, rust);
-            g.text(422, 104, "Kaçış noktası", 18, navy);
-          }
-        }
+        if (i === 12) railway(g, t, guide);
         ctx.restore();
         for (const [xx, yy] of [
           [86, 57],
