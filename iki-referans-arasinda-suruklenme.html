@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir cihaz oturum sonunda başlangıca göre daha fazla sapıyorsa ortadaki okumayı nasıl düzeltirsin?">
+  <meta name="description" content="Alet sabah da öğleden sonra da 50 mm gösteriyor. Referans çubuğunun boyu sabitken okuması değişiyorsa ölçümün hangi dakikada yapıldığı neden önemli?">
   <title>İki Referans Arasında Sürüklenme</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="iki-referans-arasinda-suruklenme">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>İki Referans Arasında Sürüklenme</h1><p>Bir cihaz oturum sonunda başlangıca göre daha fazla sapıyorsa ortadaki okumayı nasıl düzeltirsin?</p></header>
+    <header class="lesson-intro"><h1>İki Referans Arasında Sürüklenme</h1><p>Ham okumayı 50 mm’de tut. Sarı noktayı iki denetim arasında ilerlet. Gösterge hatasının hangi işaretle düzeltmeye girdiğini izle.</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="stability">
-      <h2 id="inceleme-baslik">Sürüklenme nasıl okunur?</h2>
-      <p>Uzunluk okumadan önce ve sonra aynı referans çubuğunu ölçüyorsun. Cihaz başlangıçta 1 mm, yüz dakika sonra 3 mm fazla gösteriyor. Oturum içinde bir parçadan alınan ham okuma 50 mm. Okumanın zamanını değiştirerek zaman bilgisinin düzeltmeye etkisini izle.</p>
+      <h2 id="inceleme-baslik">50 mm’yi hangi dakikada okudun?</h2>
+      <p>Alet ilk anda 1 mm, yüz dakika sonra 3 mm fazla okuyor. Zamanı değiştirip aynı 50 mm’lik okumanın nasıl düzeltildiğine bak.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Ölçüm zamanı</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "stability", "values": [0.0, 10.0, 25.0, 40.0, 50.0, 60.0, 75.0, 90.0, 100.0], "unit": "dk", "resultUnit": "mm", "initial": 4, "yunit": "mm", "referenceLabel": "Başlangıç ayarında 50 dk"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>İki denetim arası hata artışı 2 mm, geçen süre 100 dakikadır. Doğrusal sürüklenme varsayımıyla t dakikadaki hata 1 + 0,02t mm olur. Gösterge fazla okuduğu için bu hata tahminini 50 mm&#x27;den çıkar.</p><p>Başta ve sonda yapılan iki denetim, arada bir sıçrama olup olmadığını tek başına söylemez. Sıcaklığın aniden değiştiği bir oturumda doğrusal ara değer yanıltıcı olabilir. Bir ara denetim bu varsayımı sınar.</p></section>
+    <section class="lesson-explanation"><h2>İki denetimin arasında</h2><p>Hata değişimini sabit hızla paylaştırınca her dakika 0,02 mm artış elde edersin. İlk 25 dakikada hata 1 mm’den 1,5 mm’ye çıkar.</p><p>50 mm’den bu hatayı çıkarınca 48,5 mm kalır. Gerçek değişimin düzgün ilerlediğini araştırmak için arada bir referans ölçümü daha yapabilirsin.</p></section>
   </main>
 </body>
 </html>

@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
-  "predict": "Yuvarlamayı en sona bıraktığında beş levhanın toplamı ne kadar değişecek?",
+  "predict": "Beş levhanın her birini 1,2 diye yazdığında toplam 6,0 oluyor. Ölçtüğün sayıları yalnız en sonda yuvarlarsan aradaki fark kaç onda bir olur?",
   "transfer": {
     "prompt": "Bir koşucunun üç turu da 12,46 saniye sürdü. Her turu saniyenin onda birine yuvarlayarak toplarsan resmî toplamı önce hesaplayıp sonra yuvarlayan hakemle aynı sonucu bulur musun?",
     "answer": "Tur başına 12,5 saniye yazarsan toplam 37,5 saniye olur. Tam sürelerin toplamı 37,38 saniyedir ve tek seferde yuvarlandığında 37,4 çıkar. Aynı yöndeki üç küçük fark son basamağı değiştirdi."
@@ -10,86 +10,90 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?",
-  "hook": "Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?",
-  "bigIdea": "Aynı yöndeki ara yuvarlamalar toplamda birikebilir. Kaynak değerleri son işleme kadar korumak işlem sırasının etkisini azaltır.",
+  "tagline": "Beş levhanın her birinde görünmez olan birkaç yüzde birlik payı büyüt, yan yana diz. Toplamı yazarken son basamakta neden fark oluştuğunu gör.",
+  "hook": "Beş levhayı uç uca dizerek maketine bir duvar yapıyorsun. Arkadaşın her levhanın boyunu onda bire yuvarlayıp 1,2 yazmış. Toplam 6,0 diye hesaplayıp buna göre bir boşluk bıraktın. Son levha yerine sığmıyor. Parçaları yeniden ölçmeden önce defterde hangi basamağı ararsın?",
+  "bigIdea": "Her ölçümü ayrı ayrı yuvarladığında küçük farklar toplanır. Tam değerleri son adıma kadar korursan toplamı yalnız bir kez yuvarlarsın. İki yöntem aynı sayıda basamakla yazılsa da başka sonuçlar verebilir.",
   "story": [
-    "Bir maketçi aynı uzunluktaki beş çıtayı uç uca ekliyor. Kayıt defteri yalnızca onda bir santimetre gösteriyor. Bir sütunda her çıtayı önce bu hassasiyette yazıp topluyor; diğerinde kaynak ölçümleri koruyup son toplamı yuvarlıyor.",
-    "Örnekte yüksek basamaklı değerlerin mevcut olduğunu varsayıyoruz. Cihaz baştan düşük çözünürlükte ölçmüşse sonradan daha fazla rakam yazmak kayıp bilgiyi geri getirmez. Gerçek parçalar eşit olmayınca hatalar kısmen birbirini götürebilir."
+    "Cetvelin yüzdelik bölmelerini de okuyabildiğini düşün. İlk levha 1,24 birim. Defterdeki sütun yalnız onda birlere yer ayırdığı için 1,2 yazıyorsun. Ölçünün sonunda kalan dört küçük çizgiyi şimdilik sarıya boya. Bir levhada göze çarpmayan bu bölümden beş tane var.",
+    "Sarı uçları büyütüp yan yana diz. İlk iki levhadan sekiz küçük kutu aldın. Üçüncüyü de eklediğinde on iki kutun oldu. Daha son iki levhaya gelmeden bir onda birlik çizgiyi aştın. Tek tek görünmeyen payların toplamda nasıl yeniden karşına çıktığını şimdi sayabilirsin."
   ],
   "core": [
     {
-      "heading": "Erken yuvarlama",
-      "body": "Her iki yöntemde de en yakın onda bire yuvarla. İlkinde beş eşit yuvarlama hatası aynı yönde birikebilir. İkinci yöntemde yalnızca son gösterim yuvarlanır. Göstergedeki fark ilk yolun sonucu eksi ikinci yolun sonucudur."
+      "heading": "Hangi sayıyı yuvarladın?",
+      "body": "1,24 sayısı 1,2’ye 0,04, 1,3’e 0,06 uzakta. En yakın onda birliği yazdığında 0,04 eksik kaydettin. Beş levhada da aynı yönde hata yaparsan toplamdan 5 × 0,04 = 0,20 birim silinir. Levhalardan hiçbirini fiziksel olarak kesmedin. Eksilen pay kayıtta."
     },
     {
-      "heading": "Koruma basamağı",
-      "body": "Her çıta 1,04 cm ise tek tek raporlama 1,0 cm verir. Beşini toplayınca 5,0 cm elde edilir. Kaynak değerleri topladığında ise 5,20 cm çıkar, onda bire yazımı 5,2 cm'dir. İlk toplam 0,2 cm daha kısadır. 1,08 en yakın onda bir olan 1,1'e çıkar; beş kopya 5,5 eder."
+      "heading": "İki hesabı ayrı tut",
+      "body": "İlk hesapta her levhanın kaydını yuvarla ve bu kayıtları topla. İkincide yüzdelikleri koru, hepsini topla ve sonucu en yakın onda birliğe yuvarla. İki sonucu karşılaştırırken çıkarma sırasını değiştirme.",
+      "formula": "Fark = önce yuvarlananların toplamı − sonda yuvarlanan toplam",
+      "formulaNote": "Sonuç negatifse ilk yöntem daha kısa, pozitifse daha uzun bir ölçü verdi."
     },
     {
-      "heading": "İşaretli fark",
-      "body": "Beş kez 1,08 değeri 5,40 eder ve onda bir basamağına yuvarlandığında 5,4 kalır. Aynı uzunluktaki parçalar aynı ara hatayı ürettiği için hatalar birlikte toplanır. Örnekte yüksek basamaklı değerlerin mevcut olduğunu varsayıyoruz."
+      "heading": "Birbirini götüren hatalar",
+      "body": "Her parçanın uzunluğu aynı olmak zorunda değil. Yan yana 1,24 ve 1,26 birimlik iki parça koy. Birini 1,2, öbürünü 1,3 yazınca birindeki 0,04 kayıp öbüründeki 0,04 fazlayla dengeleniyor. Böyle bir dengeyi ölçüleri görmeden varsayamazsın."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?",
+    "intro": "<a href=\"#inceleme\">Çıta uzunluğunu değiştir.</a> Bu kez parçalar santimetreyle ölçülüyor. Kesikli çizgi beş tam ölçünün toplamı. Önce hangi işaretin bu çizginin solunda, hangisinin sağında kaldığını oku.",
     "experiments": [
       {
-        "title": "Aşağı yuvarlanan çıtalar",
-        "predict": "“Her parçanın uzunluğu” için 1,01 cm seçildiğinde erken yuvarlamanın toplam farkı için hangi değeri beklersin?",
-        "do": "“Her parçanın uzunluğu” sürgüsünü ilk konuma (1,01 cm) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "İşlem sırası sırasıyla okunduğunda raporlanan toplam (cm) için tabloda şu değerler görülür: Önce yuvarla → 5 cm, Sonda yuvarla → 5,1 cm. Hesabın sonucu -0,1 cm.",
-        "explain": "1,08 en yakın onda bir olan 1,1'e çıkar; beş kopya 5,5 eder. Her çıta 1,04 cm ise tek tek raporlama 1,0 cm verir. Beşini toplayınca 5,0 cm elde edilir. Kaynak değerleri topladığında ise 5,20 cm çıkar, onda bire yazımı 5,2 cm'dir. İlk toplam 0,2 cm daha kısadır."
+        "id": "deney-asagi-yuvarlanan-citalar",
+        "title": "Aynı yöne beş küçük kayıp",
+        "predict": "Beş çıtanın her biri 1,02 cm ise önce her birini yuvarlayınca ne kadar eksik yazarsın?",
+        "do": "Parça uzunluğunu 1,02 cm seç. İki işaret arasındaki mesafeyi ve farkın işaretini oku.",
+        "observe": "İlk hesap 5 cm, sonda yuvarlanan toplam 5,1 cm. Fark −0,1 cm.",
+        "explain": "Her bir ölçüyü 1,0 cm yazmak 0,02 cm kaybettirir. Bu beş küçük pay birleşince onda bir santimetre eder."
       },
       {
-        "title": "Basamağın öteki yanı",
-        "predict": "Her parçanın uzunluğu 1,01 cm yerine 1,06 cm olduğunda erken yuvarlamanın toplam farkı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (1,01 cm) oku. Ardından 1,06 cm seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Erken yuvarlamanın toplam farkı ilk ayarda -0,1 cm, 1,06 cm seçildiğinde 0,2 cm. İki durumda da hesap kuralı aynı.",
-        "explain": "Her iki yöntemde de en yakın onda bire yuvarla. İlkinde beş eşit yuvarlama hatası aynı yönde birikebilir. İkinci yöntemde yalnızca son gösterim yuvarlanır. Göstergedeki fark ilk yolun sonucu eksi ikinci yolun sonucudur."
+        "id": "deney-basamagin-oteki-yani",
+        "title": "İşaretin değiştiği yer",
+        "predict": "Uzunluğu 1,04 cm’den 1,06 cm’ye çıkarmak erken yuvarlamanın etkisini hangi yönde değiştirir?",
+        "do": "1,04 ve 1,06 cm ayarlarında üstteki sarı noktanın kesikli çizgiye göre konumunu karşılaştır.",
+        "observe": "İlk durumda 5,0 − 5,2 = −0,2 cm, ikincisinde 5,5 − 5,3 = +0,2 cm. Sarı nokta çizginin sağına geçiyor.",
+        "explain": "1,04 en yakın onda birliğe inerken 1,06 bir üst onda birliğe çıkar. Her iki durumda da tek çıtadaki farkın büyüklüğü 0,04 cm."
       },
       {
-        "title": "Toplamın son basamağı",
-        "predict": "“Her parçanın uzunluğu” için 1,09 cm seçildiğinde elde edeceğin erken yuvarlamanın toplam farkı hangi varsayıma bağlı kalır?",
-        "do": "“Her parçanın uzunluğu” sürgüsünde 1,09 cm seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "1,09 cm ayarında erken yuvarlamanın toplam farkı 0 cm olarak okunur. Başlangıç ayarındaki gösterge 0,2 cm idi.",
-        "explain": "Örnekte yüksek basamaklı değerlerin mevcut olduğunu varsayıyoruz. Cihaz baştan düşük çözünürlükte ölçmüşse sonradan daha fazla rakam yazmak kayıp bilgiyi geri getirmez. Gerçek parçalar eşit olmayınca hatalar kısmen birbirini götürebilir."
+        "id": "deney-toplamin-son-basamagi",
+        "title": "İki işaret üst üste gelirse",
+        "predict": "Her iki yöntem aynı sonucu verirse beş ölçünün tam toplamını da gördüğünü söyleyebilir misin?",
+        "do": "1,09 cm seç. İki işaretin yeriyle kesikli çizgiyi karşılaştır.",
+        "observe": "İki yöntem de 5,5 cm gösteriyor. Aralarındaki fark sıfır. Kesikli çizgideki tam toplam ise 5,45 cm.",
+        "explain": "Bu deneyde eşit uzaklıktaki iki seçenekten büyüğünü alıyoruz. 5,45 böylece 5,5 olur. Tek tek 1,1 cm yazılan beş ölçü de aynı yere ulaşır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Erken yuvarlama ve başlangıç değeri",
-      "body": "“Her parçanın uzunluğu” için 1,01 cm seçildiğinde erken yuvarlamanın toplam farkı -0,1 cm. 1,08 en yakın onda bir olan 1,1'e çıkar; beş kopya 5,5 eder."
+      "title": "Bir onda birden iki kat büyük",
+      "body": "1,24’ü 1,2 diye yazarken gözden çıkardığın pay yarım basamaktan küçük. Beşini toplayınca tam iki onda birlik birikiyor. Hesabı 6,0’dan 6,2’ye bu küçük farklar taşıyor."
     },
     {
-      "title": "Koruma basamağı ve karşılaştırma",
-      "body": "Her çıta 1,04 cm ise tek tek raporlama 1,0 cm verir. Beşini toplayınca 5,0 cm elde edilir. Kaynak değerleri topladığında ise 5,20 cm çıkar, onda bire yazımı 5,2 cm'dir. İlk toplam 0,2 cm daha kısadır."
+      "title": "Eşitlik her zaman tamlık demek mi?",
+      "body": "İki farklı sırayla 5,5 cm bulabilirsin. Tam toplam 5,45 cm ise iki hesap da aynı yönde 0,05 cm fazla yazmış olur."
     },
     {
-      "title": "İşaretli fark ve yorum sınırı",
-      "body": "Örnekte yüksek basamaklı değerlerin mevcut olduğunu varsayıyoruz. Cihaz baştan düşük çözünürlükte ölçmüşse sonradan daha fazla rakam yazmak kayıp bilgiyi geri getirmez. Gerçek parçalar eşit olmayınca hatalar kısmen birbirini götürebilir."
+      "title": "Bir rakamı geri alabilir misin?",
+      "body": "Yalnız 1,2 yazılı bir kayıtla parçanın 1,22 mi yoksa 1,24 mü olduğunu bulamazsın. Sonuna sıfır eklemek hangi sarı ucun kaybolduğunu söylemez."
     }
   ],
   "worked": {
-    "title": "Toplamadan Önce mi Sonra mı Yuvarlamalı? · hesabı kur",
-    "prompt": "Basamağın öteki yanı. Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?",
+    "title": "Bir karışık sıranın toplamı",
+    "prompt": "Üç çıta 1,24 cm, iki çıta 1,26 cm. Önce her birini, sonra yalnız toplamı onda bir santimetreye yuvarla.",
     "steps": [
-      "Her çıta 1,04 cm ise tek tek raporlama 1,0 cm verir.",
-      "Beşini toplayınca 5,0 cm elde edilir.",
-      "Kaynak değerleri topladığında ise 5,20 cm çıkar, onda bire yazımı 5,2 cm'dir.",
-      "İlk toplam 0,2 cm daha kısadır."
+      "Üç kısa çıtayı 1,2 cm, iki uzun çıtayı 1,3 cm yaz. 3 × 1,2 + 2 × 1,3 = 6,2 cm.",
+      "Tam değerlerde 3 × 1,24 + 2 × 1,26 = 3,72 + 2,52 = 6,24 cm.",
+      "6,24 değerini en yakın onda birliğe yuvarla. 6,2 cm bulursun."
     ],
-    "result": "Aynı yöndeki ara yuvarlamalar toplamda birikebilir. Kaynak değerleri son işleme kadar korumak işlem sırasının etkisini azaltır."
+    "result": "Her iki hesapta 6,2 cm elde ettin. İlk yöntemde üç kaybın ikisi karşı yöndeki iki artışla dengelendi."
   },
   "misconceptions": [
     {
-      "myth": "Toplamaya girmeden yuvarlamak sonucun basamak sayısını denetlemenin tek yoludur.",
-      "truth": "1,08 en yakın onda bir olan 1,1'e çıkar; beş kopya 5,5 eder. Beş kez 1,08 değeri 5,40 eder ve onda bir basamağına yuvarlandığında 5,4 kalır."
+      "myth": "Sonuç tek ondalık basamaklıysa ara işlemlerde de tek basamak kullanmalıyım.",
+      "truth": "Elindeki ek basamakları koruyup son toplamı istenen duyarlıkta yazabilirsin."
     },
     {
-      "myth": "Bütün yuvarlama hataları birbirini götürür.",
-      "truth": "Örnekte yüksek basamaklı değerlerin mevcut olduğunu varsayıyoruz. Cihaz baştan düşük çözünürlükte ölçmüşse sonradan daha fazla rakam yazmak kayıp bilgiyi geri getirmez. Gerçek parçalar eşit olmayınca hatalar kısmen birbirini götürebilir."
+      "myth": "Yuvarlama hataları çok sayıda parçada birbirini dengeler.",
+      "truth": "Aynı uzunluktaki her parça aynı yönde yuvarlanırsa kayıplar ya da fazlalar birikir."
     }
   ],
   "glossary": [
@@ -117,7 +121,7 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Farklı uzunluktaki beş çıta için yuvarlama hatalarının işaretlerini kaydet. Tüm işaretlerin aynı olmadığı bir listede erken yuvarlama sapması küçülebilir. Bunu garanti saymak yerine ara basamaklara erişimi koruyan bir raporlama düzeni tasarla."
+      "En yakın 0,1 cm’ye yuvarlarken her ölçüde en çok 0,05 cm fark oluşur. Beş ölçüde bu farkların toplamının büyüklüğü en çok 0,25 cm olabilir. Yalnız son toplamı yuvarlarsan tam toplama göre fark en çok 0,05 cm olur. Ölçüm aletinin kendi belirsizliğini bu hesaptan ayrı değerlendir."
     ],
     "topics": [
       "Erken yuvarlama",
@@ -127,46 +131,46 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
   },
   "quiz": [
     {
-      "question": "Her biri 1,08 cm olan beş çıtayı önce onda bire yuvarlayınca toplam nedir?",
+      "question": "Beş çıtanın her biri 1,08 cm ise önce tek tek onda bire yuvarlananların toplamı kaçtır?",
       "options": [
-        "5,4 cm",
         "5,0 cm",
+        "5,4 cm",
         "5,5 cm"
       ],
       "answer": 2,
-      "explanation": "1,08 en yakın onda bir olan 1,1'e çıkar; beş kopya 5,5 eder."
+      "explanation": "1,08 değeri 1,1 olur. Beş kez 1,1 cm toplam 5,5 cm eder."
     },
     {
-      "question": "Aynı beş ölçümde tam değerleri toplayıp sonuca onda bir basamak verince ne çıkar?",
+      "question": "Beş tane 1,08 cm ölçüsünü toplayıp yalnız sonda onda bire yuvarlarsan kaç bulursun?",
       "options": [
         "5,4 cm",
         "5,5 cm",
-        "5,8 cm"
+        "5,0 cm"
       ],
       "answer": 0,
-      "explanation": "Beş kez 1,08 değeri 5,40 eder ve onda bir basamağına yuvarlandığında 5,4 kalır."
+      "explanation": "Tam toplam 5,40 cm. Onda bir basamağında 5,4 cm yazarsın."
     },
     {
-      "question": "İki toplamdan biri 0,2 cm düşükse bunun kaynağı burada nedir?",
+      "question": "Erken yuvarlanmış toplamdan sonda yuvarlanmış toplamı çıkarınca −0,2 cm buldun. Hangisi daha büyük?",
       "options": [
-        "Toplama işleminin sıra değiştirmesi",
-        "Aynı yöndeki ara yuvarlamaların birikmesi",
-        "Santimetre tanımının değişmesi"
+        "Erken yuvarlanan",
+        "Sonda yuvarlanan",
+        "İkisi eşit"
       ],
       "answer": 1,
-      "explanation": "Aynı uzunluktaki parçalar aynı ara hatayı ürettiği için hatalar birlikte toplanır."
+      "explanation": "Negatif fark, ilk toplamın ikinci toplamdan 0,2 cm küçük olduğunu gösteriyor."
     }
   ],
   "next": [
     {
       "href": "bilimsel-yontem-olcme-ve-belirsizlik.html",
       "title": "Bilimsel Yöntem ve Ölçme",
-      "why": "Erken yuvarlama ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Aletin baştan hangi basamağa kadar ölçebildiğini incele."
     },
     {
       "href": "sayisal-analiz.html",
       "title": "Sayısal Analiz",
-      "why": "Koruma basamağı yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Ek basamakları saklamanın başka hesaplarda nasıl fark yarattığını araştır."
     }
   ],
   "sources": [
@@ -181,5 +185,17 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
       "note": "Çözünürlük veya bir sınırdan standart belirsizlik çıkarma koşullarını verir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "1,24 birim": {
+      "at": 600,
+      "question": "Üçüncü levha bitti. Sarı payların toplamı ilk onda birlik çizgiyi geçti mi?",
+      "description": "Üç levhadan 3 × 4 = 12 küçük kutu geldi. Pay 0,12 birim. 3,72’yi sonda yuvarlayınca 3,7 bulursun, tek tek yuvarlayınca 3,6."
+    },
+    "1,22 birim": {
+      "at": 600,
+      "question": "Üç sarı pay 0,1’e ulaşmadı. Buna rağmen onda bire yuvarlanmış toplam neden değişti?",
+      "description": "Altı kutu 0,06 birim eder. 3,66 sayısı 3,7’ye daha yakın. Bütün bir onda bir birikmeden de sonuç yukarı yuvarlanabilir."
+    }
+  }
 };

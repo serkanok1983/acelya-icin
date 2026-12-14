@@ -133,54 +133,55 @@
   }
   add(
     "ayni-ortalama-farkli-yayilim",
-    "Beş otobüs, tek ortalama",
-    "Beş hattın yolculuk sürelerini aynı durak saatine göre hizala. Ortalama yerinde kalırken en erken ve en geç varış birbirinden uzaklaşır.",
+    "Son aktarmayı kim kaçırdı?",
+    "Beş otobüs aynı anda yola çıkıyor. Aktarma için 14 dakikan var. Tam 14. dakikada gelen yolcu da yetişiyor.",
     [
-      [
-        "Beş hattı hizala",
-        "Hareketin başında beş yolculuk da on iki dakika sürer. Ortadaki kesikli hat ortak ortalamayı gösterir.",
-      ],
-      [
-        "Süreleri çiftler hâlinde aç",
-        "İlk hattan çıkan iki dakika son hatta eklenir. İçteki iki hattın birer dakikalık değişimi de birbirini dengeler.",
-      ],
-      [
-        "Uzaklıkları karşılaştır",
-        "Son süreler 8, 10, 12, 14 ve 16 dakikadır. Toplam yine 60 dakikadır, en erken ve en geç yolcu arasında sekiz dakika vardır.",
-      ],
+      ["İlk varışı yakala", "Şeritler farklı hatları gösteriyor. Otobüs durağa ulaşınca sağda beliren süreyi oku. İlk varış ile ortalama arasında kaç dakika var?"],
+      ["Ortadaki hattı izle", "Sarı zaman çizgisi 12. dakikaya gelince C hattı durağa varıyor. Bu anda kaç otobüs yolda kalmış?"],
+      ["Sınırı geç", "14. dakikadan sonra aktarma olanağı kalmıyor. En erken ve en geç varış arasındaki farkı bul. İkinci tarifede aynı hesabı tekrarla."],
     ],
     (g, t) => {
-      const u = ease(part(t, 0.12, 0.92));
-      const X = (v) => 85 + (v - 7) * 63;
-      caption(g, 400, 37, "Hatlardaki yolculuk süreleri", p, 24);
-      for (let i = 0; i < 5; i++) {
-        const y = 90 + i * 48,
-          x = X(12 + (i - 2) * (g.choice ? 1 : 2) * u);
-        g.line(80, y + 4, 714, y + 4, grid, 2);
-        g.line(X(12), y + 4, x, y + 4, i < 2 ? blue : b, 4);
-        bus(g, x, y, i === 2 ? a : i < 2 ? blue : b);
-        g.text(34, y + 7, String.fromCharCode(65 + i), 19, muted);
+      g.ctx.lineCap = "butt";
+      const k = g.choice ? 1 : 2, minute = 16 * t;
+      const clock = Math.round(60 * minute);
+      const times = [-2, -1, 0, 1, 2].map(i => 12 + i * k);
+      const caught = times.filter(d => d <= minute && d <= 14).length;
+      caption(g, 152, 39, "Ortalama   12 dk", a, 23);
+      caption(g, 403, 39, Math.floor(clock / 60) + " dk  " + String(clock % 60).padStart(2, "0") + " sn", b, 25);
+      caption(g, 666, 39, "Yetişen   " + caught + " / 5", p, 23);
+      const sky = g.ctx.createLinearGradient(0, 56, 0, 307);
+      sky.addColorStop(0, "#224151");
+      sky.addColorStop(1, "#172c3a");
+      g.rect(53, 55, 560, 250, sky);
+      times.forEach((d, i) => {
+        const y = 91 + 48 * i, x = 90 + 480 * Math.min(minute / d, 1);
+        const done = minute >= d;
+        const color = !done ? blue : d <= 14 ? a : c;
+        caption(g, 32, y - 2, "ABCDE"[i], p, 20);
+        g.line(57, y + 5, 610, y + 5, grid, 8);
+        for (let j = 0; j < 20; j++) g.line(62 + 27*j, y + 5, 77 + 27*j, y + 5, muted, 1);
+        g.line(57, y + 5, x, y + 5, color, 4);
+        bus(g, x, y, color, 58);
+        circle(g, 626, y - 8, 8, done ? color : grid, muted);
+        caption(g, 705, y, done ? d + " dk" : "Yolda", color, 22);
+      });
+      g.line(604, 59, 604, 301, minute > 14 ? c : a, 4);
+      const X = m => 55 + m * 43;
+      g.line(X(0), 331, X(16), 331, grid, 7);
+      g.line(X(14), 331, X(16), 331, c, 7);
+      g.line(X(0), 331, X(minute), 331, b, 5);
+      for (let j = 0; j <= 16; j++) {
+        g.line(X(j), 321, X(j), 342, j === 14 ? c : p, j === 14 ? 4 : 2);
+        if (j % 2 === 0) caption(g, X(j), 373, j, j === 14 ? c : muted, 19);
       }
-      g.ctx.setLineDash([4, 7]);
-      g.line(X(12), 52, X(12), 316, a, 2);
-      g.ctx.setLineDash([]);
-      ruler(g, X(8), 316, X(16) - X(8), 8, "8 dk", "16 dk");
-      caption(g, X(12), 359, "12 dk", a, 20);
+      circle(g, X(minute), 331, 9, b, dark);
     },
     {
       label: "Komşu hatlar arasındaki son fark",
       options: ["2 dakika", "1 dakika"],
       results: [
-        "Süreler 8–16 dakikaya yayılır. En erken ve en geç hat arasındaki fark 8 dakikadır.",
-        "Süreler 10–14 dakikaya yayılır. Açıklık 4 dakikaya iner, ortalama yine 12 dakikadır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Dıştaki iki hat ikişer, içtekiler birer dakika yer değiştirir.",
-          "Son süreler 10, 11, 12, 13 ve 14 dakikadır. Beşinin toplamı yine 60 dakikadır.",
-        ],
+        "A hattı 8, E hattı 16 dakikada vardı. Açıklık 8 dakika. D hattı tam sınırda yetişti. E hattındaki yolcu iki dakika geç kaldı.",
+        "İlk otobüs 10, son otobüs 14 dakikada vardı. Açıklık 4 dakikaya düştü. Beşi de yetişti. Ortalama yine 12 dakika.",
       ],
     },
   );
@@ -230,93 +231,107 @@
   );
   add(
     "histogram-sinif-baslangici",
-    "Örnekleri yeniden paketle",
-    "Boncukların konumları sabit. Bölme duvarlarını kaydırıp hangi boncuğun komşu bölmeye geçtiğini izle.",
+    "Boncuklar aynı, sütunlar farklı",
+    "Her boncuk bir uzunluk ölçümü. Cetvelin üzerine dizilmiş on kaydın altındaki bölmeleri kaydır. Sınırda duran boncuk sağındaki bölmeye düşecek.",
     [
-      ["Ölçümleri yerleştir", "Her boncuk tek kaydı taşır. İki adet 11 ve iki adet 15 ayrı ayrı gösterilir."],
-      ["Bölmeleri kaydır", "Sınıf genişliği beş birimdir. Yalnız başlangıcı sekizden ona doğru ilerlet."],
-      [
-        "Sınırdaki kayıtları izle",
-        "Sol sınır sınıfa dahildir. Başlangıç 10 olduğunda ilk sınıfa 10, 11, 11, 12 ve 14 girer.",
-      ],
+      ["İki 15’i bul", "Tekrarlanan ölçümleri üst üste yerleştirdik. Bölmelerin genişliği hep beş birim. Oklardan her biri bir sınıfın başladığı noktayı gösteriyor."],
+      ["Boncukları topla", "Sol kenardaki değeri bölmeye al, sağ kenardakini bir sonraki bölmeye bırak. 14 ve 19 yazılı boncuklar hangi renkleri aldı?"],
+      ["Yükseklikleri karşılaştır", "Her boncuğun kapladığı yer aynı. Üç sütundaki boncukları ayrı ayrı say. Başlangıçtaki on ölçümün hepsini bulabildin mi?"],
     ],
     (g, t) => {
-      const data = [10, 11, 11, 12, 14, 15, 15, 17, 18, 19],
-        start = 8 + (g.choice ? 1 : 2) * ease(t),
-        X = (v) => 55 + (v - 8) * 40,
-        cols = [a, b, blue];
-      for (let i = 0; i < 3; i++) {
-        const lo = start + 5 * i,
-          x = X(lo),
-          w = 200;
-        box(g, x, 98, w, 160, i % 2 ? "#293b43" : "#1b343e", cols[i]);
-        caption(g, x + w / 2, 287, format(lo) + "–<" + format(lo + 5), cols[i], 18);
-        caption(g, x + w / 2, 337, data.filter((v) => v >= lo && v < lo + 5).length + " kayıt", p, 22);
+      g.ctx.lineCap = "butt";
+      const data = [10, 11, 11, 12, 14, 15, 15, 17, 18, 19];
+      const origin = 8 + (g.choice ? 1 : 2) * ease(part(t, 0, 0.36));
+      const X = x => 57 + 40 * (x - 8);
+      const bins = [0, 0, 0], colors = [a, b, blue];
+      const counts = [0, 0, 0];
+      for (let i = 8; i <= 25; i++) {
+        caption(g, X(i), 33, i, muted, 18);
+        g.line(X(i), 43, X(i), 131, grid, 1);
       }
+      for (let j = 0; j < 3; j++) {
+        const x = X(origin + j*5), col = colors[j];
+        g.rect(x, 42, 200, 94, col + "1e");
+        g.rect(x + 1, 140, 198, 202, col + "16");
+        g.line(x + 1, 342, x + 199, 342, col, 3);
+        g.line(x, 138, x, 342, grid, 3);
+        g.path([[x,119],[x+10,126],[x,133]], col, 2, col, true);
+      }
+      g.line(X(origin+15), 138, X(origin+15), 342, grid, 3);
       data.forEach((v, i) => {
-        const y = v === data[i - 1] ? 160 : 207;
-        token(g, X(v), y, v, cols[Math.floor((v - start) / 5)], 16);
+        const j = Math.floor((v - origin) / 5);
+        const row = bins[j]++, u = ease(part(t, 0.38 + i*0.05, 0.54 + i*0.05));
+        const y0 = data[i-1] === v ? 63 : 103;
+        const x = X(origin + 5*j + 2.5), y = 321 - 39*row;
+        if (u === 1) {
+          counts[j]++;
+          g.rect(x - 92, y - 18, 184, 36, colors[j] + "5a");
+        }
+        const tx = mix(X(v), x, u), ty = mix(y0, y, u);
+        if (u === 0 || u === 1) token(g, tx, ty, v, colors[j], 17);
+        else circle(g, tx, ty, 14, colors[j], p);
       });
+      counts.forEach((n, j) => caption(g, X(origin + j*5 + 2.5), 377, n + " kayıt", colors[j], 22));
     },
     {
       label: "İlk bölmenin son konumu",
       options: ["10’da başla", "9’da başla"],
       results: [
-        "[10, 15) aralığı 5 kayıt, [15, 20) aralığı 5 kayıt taşır.",
-        "[9, 14) aralığına 4, [14, 19) aralığına 5, [19, 24) aralığına 1 kayıt düşer.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Sınıf genişliğini beşte tutarak duvarları 8’den 9’a kaydır.",
-          "14 ikinci bölmenin, 19 üçüncü bölmenin sol sınırına düşer.",
-        ],
+        "10’dan başlayınca 14 ilk bölmede, iki 15 ikinci bölmede. İlk iki sütunda beşer boncuk var. Üçüncü bölme boş kaldı.",
+        "9’dan başlayınca 14 ikinci, 19 üçüncü bölmenin sol ucunda. Sütunlarda sırasıyla 4, 5 ve 1 kayıt var. Toplam yine on.",
       ],
     },
   );
   add(
     "ceyreklikler-ve-tukey-citleri",
-    "Çitin dışına çıkan uç değer",
-    "Ortadaki yarının uzunluğunu bir ölçü şeridi gibi katla. Bu şerit, en büyük değerin bulunduğu yere kadar uzanabilecek mi?",
+    "Bir teslimat ne zaman ayrıca işaretlenir?",
+    "Üstte sekiz teslimatın süresi, altta aynı sürelerin kutu grafiği var. Son teslimat uzarken kutunun, bıyığın ve çitin uçlarını birbirinden ayır.",
     [
-      [
-        "Orta yarıyı işaretle",
-        "Alt çeyreklik 5,5, üst çeyreklik 12,5. Ortadaki yarının genişliği yedi birim.",
-      ],
-      [
-        "Bir buçuk şerit ekle",
-        "Üst çeyreklikten sağa doğru önce yedi, sonra üç buçuk birim ilerle. Üst çit 23 olur.",
-      ],
-      [
-        "En büyük kaydı sürükle",
-        "Son nokta 25’e ulaştığında çitin dışındadır. Bu işaret, ölçümün nedenini araştırmaya çağırır.",
-      ],
+      ["Sekiz süreyi böl", "İlk dört kartın ortasındaki iki değerin ortalamasını al. Son dört kartta aynı işlemi yap. Bulduğun sayılar alttaki kutunun kenarları."],
+      ["Kutuyu ölç", "Kutunun genişliği 7 dakika. Üst kenardan sağa doğru bir buçuk kutu ilerle. Kesikli çizginin sonundaki çitin yerini bul."],
+      ["Bıyığı izle", "Sağ bıyık çiti aşmayan son kayıtta biter. Son teslimatın süresi uzarken bıyık her zaman peşinden geliyor mu?"],
     ],
     (g, t) => {
-      const X = (v) => 60 + v * 26;
-      const u = part(t, 0.24, 0.69),
-        far = 16 + (g.choice ? 6 : 9) * ease(part(t, 0.5, 0.94));
-      ruler(g, X(0), 244, 650, 25, "0", "25");
-      box(g, X(5.5), 154, 7 * 26, 57, pale, a);
-      g.line(X(9), 142, X(9), 222, p, 4);
-      caption(g, X(9), 133, "Ortanca 9", p);
-      g.line(X(12.5), 104, X(12.5 + 10.5 * u), 104, b, 7);
-      g.line(X(23), 85, X(23), 241, b, 2);
-      caption(g, X(23), 68, "Çit 23", b);
-      token(g, X(far), 222, format(far), far > 23 ? c : blue, 21);
-      caption(g, X(9), 326, "Çeyrekler açıklığı 7", a, 21);
+      g.ctx.lineCap = "butt";
+      const end = 14 + (g.choice ? 8 : 11)*t, beyond = end > 23;
+      const records = [3, 5, 6, 8, 10, 12, 13, end];
+      const X = v => 44 + 27*v;
+      records.forEach((d, i) => {
+        const x = 70 + 93*i, col = i < 4 ? blue : i === 7 ? (beyond ? c : b) : a;
+        box(g, x - 43, 19, 86, 48, col + "25", col);
+        caption(g, x, 50, format(d), col, 21);
+      });
+      for (let j = 0; j < 3; j++) {
+        const x = 163 + j*186, col = [blue, p, a][j];
+        g.path([[x,69],[x,79],[x+93,79],[x+93,69]],col,2);
+        g.line(x+46.5,79,x+46.5,91,col,2);
+        caption(g,x+46.5,116,["Q₁ = 5,5", "Ortanca  9", "Q₃ = 12,5"][j],col,20);
+      }
+      g.line(X(12.5), 162, X(23), 162, b, 3);
+      for (const n of [12.5,19.5,23]) g.line(X(n),150,X(n),171,b,3);
+      caption(g, X(16), 151, "7 dk", b, 19);
+      caption(g, X(21.25), 151, "3,5", b, 19);
+      caption(g, 214, 178, "Kutu   7 dk", a, 22);
+      g.ctx.setLineDash([6,6]);
+      g.line(X(23),168,X(23),314,b,3);
+      g.ctx.setLineDash([]);
+      const right = beyond ? 13 : end;
+      g.line(X(3), 226, X(right), 226, p, 4);
+      for (const n of [3,right]) g.line(X(n),206,X(n),246,p,4);
+      box(g, X(5.5), 194, 7*27, 64, pale, a);
+      g.line(X(9), 194, X(9), 258, p, 4);
+      if (beyond) circle(g,X(end),226,10,c,p);
+      records.forEach((d,i)=>circle(g,X(d),286, i===7?10:7, i===7?(beyond?c:b):blue,dark));
+      ruler(g,X(0),316,27*26,26,"0","26 dk");
+      caption(g, X(9), 360, "Bıyığın ucu   " + format(right) + " dk", p, 21);
+      caption(g, X(21), 360, "Çit   23", b, 21);
     },
     {
       label: "En büyük kaydın gideceği yer",
       options: ["25 birim", "22 birim"],
       results: [
-        "25, üst çit 23’ü geçer ve incelemeye değer bir kayıt olarak işaretlenir.",
-        "22 üst çitin içinde kalır. Çeyrekler ve 23 birimlik çit aynı yerde durur.",
-      ],
-      captions: [
-        [],
-        [null, null, "En büyük değer 22’de durur. Çitin bu yanında kalınca uyarı rengi yanmaz."],
+        "25 dakika çitin 2 dakika ötesinde. Bıyık 13’e döndü ve 25 ayrı bir nokta oldu. Teslimatın neden uzadığını araştırabilirsin.",
+        "22 dakika, çitin bir dakika içinde. Bıyık bu kayda kadar uzandı. Kutunun genişliği de çitin konumu da değişmedi.",
       ],
     },
   );
@@ -371,151 +386,190 @@
   );
   add(
     "kirpilmis-ortalama",
-    "Uç kayıtları masadan al",
-    "Bir uç kaydın değişimi bütün parçaların denge noktasını kaydırır. İki uç dışarı alınınca kalan sekizin merkezi nerede durur?",
+    "Terazinin dayanağı nereye kayar?",
+    "Bütün taşların kütlesi aynı. Sayılar taşın cetveldeki yerini gösteriyor. Önce son taşı uzaklaştır, ardından iki uçtaki taşı birlikte kaldır.",
     [
-      [
-        "On parçayı masaya koy",
-        "4’ten 12’ye dokuz ardışık değere, onuncu bir kayıt ekle. İçteki sekiz taş 5 ile 12 arasındadır.",
-      ],
-      [
-        "Son taşı uzaklaştır",
-        "En büyük değer büyüdükçe on kaydın ortalaması sağa gider. Taşların ağırlıkları eşittir.",
-      ],
-      [
-        "Her uçtan bir taşı ayır",
-        "Dıştaki iki kayıt ayrılınca sekiz değerin toplamı 68 kalır. Kırpılmış ortalama 8,5 olur.",
-      ],
+      ["On taşı dengele", "Son taş 13’ten sağa doğru ilerlerken sıranın altındaki üçgenin de hareket ettiğine bak. Bu dayanak on konumun ortalamasında."],
+      ["Uçları seç", "En soldaki 4 ile en sağdaki taşı gözünle ayır. Bu iki taşın ortası, içeride kalacak sekiz taşın ortasından ne kadar uzakta?"],
+      ["İki noktayı karşılaştır", "Alttaki cetvelde aynı ölçeği büyüttük. Sarı ok on taşın, turkuaz ok sekiz taşın merkezini gösteriyor. Son taşı geri koyarsan hangi ortalama değişir?"],
     ],
     (g, t) => {
-      const high = 14 + (g.choice ? 2 : 10) * ease(part(t, 0.1, 0.64)),
-        drop = ease(part(t, 0.63, 0.94)),
-        X = (v) => 62 + (v - 3) * 30,
-        vals = [4, 5, 6, 7, 8, 9, 10, 11, 12, high];
-      g.line(68, 214, 710, 214, muted, 4);
-      vals.forEach((v, i) => {
-        let y = 190 - (i === 0 || i === 9 ? 78 * drop : 0);
-        circle(g, X(v), y, 13, i === 0 || i === 9 ? c : a);
-      });
-      const all = (72 + high) / 10;
-      arrow(g, X(all), 296, X(all), 222, b);
-      arrow(g, X(8.5), 94, X(8.5), 166, a);
-      caption(g, 430, 75, "İçteki sekiz taşın merkezi 8,5", a);
-      caption(g, 395, 344, "On kaydın ortalaması " + format(all), b);
+      g.ctx.lineCap = "butt";
+      const end = 13 + (g.choice ? 3 : 11)*ease(part(t,0,0.5));
+      const full = (72 + end)/10, inner = 8.5;
+      const lift = ease(part(t,0.55,0.95)), removed = lift > 0;
+      const X = v => 52 + 34*(v-4);
+      const zoom = v => 126 + (v-8)*258;
+      const support = X(removed ? inner : full), col = removed ? a : b;
+      caption(g, 163, 38, removed ? "8 taş dengede" : "10 taş dengede", col, 23);
+      caption(g, 579, 38, "Son konum   " + format(end), b, 23);
+      for (let j = 0; j < 10; j++) {
+        const outer = j === 0 || j === 9;
+        const value = j === 9 ? end : j+4;
+        const x = X(value), y = 135 - (outer ? 59*lift : 0);
+        if (outer && removed) {
+          g.ctx.setLineDash([4,4]);
+          g.line(x,y+16,x,150,muted,2);
+          g.ctx.setLineDash([]);
+        }
+        if (j === 9 && end % 1 !== 0) circle(g,x,y,15,b,p);
+        else token(g,x,y,value,outer?b:a,15);
+      }
+      box(g, 29, 151, 733, 10, "#946c48", "#ce9d70");
+      for (let i = 4; i <= 24; i++) g.line(X(i),151,X(i),157,dark,2);
+      g.path([[support,162],[support-18,193],[support+18,193]],col,2,col,true);
+      caption(g, 550, 197, "Dayanak   " + format(removed ? inner : full), col, 21);
+      box(g, 48, 221, 704, 158, "#132834", grid);
+      g.line(zoom(8), 301, zoom(10), 301, muted, 2);
+      for (let j = 0; j <= 20; j++) {
+        const x = zoom(8+j/10);
+        g.line(x,301,x,301 + (j%5===0?14:7),p,2);
+        if (j%5 === 0) caption(g, x, 338, format(8+j/10), p, 18);
+      }
+      if (removed) {
+        g.line(zoom(inner),301,zoom(full),301,p,6);
+        arrow(g,zoom(inner),270,zoom(inner),295,a,10);
+        caption(g, 255, 370, "İçteki sekiz   8,5", a, 21);
+        caption(g, 572, 370, "Fark   " + format(full-inner), p, 21);
+      }
+      arrow(g, zoom(full), 270, zoom(full), 295, b, 10);
+      caption(g, 400, 255, "On taşın merkezi   " + format(full), b, 23);
     },
     {
       label: "Son taşın değeri",
       options: ["24 birim", "16 birim"],
       results: [
-        "On taşın ortalaması 9,6, uçlar kaldırılınca 8,5 olur.",
-        "Son taş 16 olunca bütün taşların ortalaması 8,8 olur. Aynı iki uç kaldırılınca içteki sekizin ortalaması 8,5 kalır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Son taş 16’ya ilerler. Bütün taşların merkezi önceki koşuldakinden daha az kayar.",
-          "4 ve 16 ayrılır. Kalan sekiz taşın toplamı 68’dir.",
-        ],
+        "Son taş 24’teyken on taşın merkezi 9,6. İki ucu çıkarınca 8,5’e döner. Dayanak sola 1,1 birim kaydı.",
+        "Son taş 16’dayken on taşın merkezi 8,8. İçteki sekiz taşın merkezi yine 8,5. Bu kez kayma yalnız 0,3 birim.",
       ],
     },
   );
   add(
     "esit-mesafede-harmonik-ortalama",
-    "Dönüş yolunun saati",
-    "İki yönde de on iki kilometre giden aracın yollarını birleştir. Ortalama hız için iki saati aynı kronometrede topla.",
+    "İki hız, tek kronometre",
+    "İskeleyle deniz feneri arası 12 km. Bisikletle fenere saatte 12 kilometre hızla gidiyorsun. Durmadan geri dön. Hangi yönde daha çok zaman geçirdin?",
     [
-      [
-        "Gidişi zamanla",
-        "12 kilometreyi saatte 12 kilometreyle alan araç, yolun bu yarısında 60 dakika geçirir.",
-      ],
-      ["Daha hızlı geri dön", "Dönüşte hız 24 km/sa olur. Aynı mesafe ikinci yönde yalnız 30 dakika sürer."],
-      [
-        "İki yönü birden ölç",
-        "24 kilometrelik toplam yol 1,5 saate bölünür. Bütün yolculuğun ortalama hızı 16 km/sa olur.",
-      ],
+      ["Gidişi ölç", "Kıyıdaki iki dikme arasını bir kilometre say. Fenerin yanına varmak kaç dakika sürecek? İki koşulda da gidiş aynı."],
+      ["Saati durdurma", "Fenerde yön değişti. Gidişte her beş dakikada bir kilometre aldın. Dönüşte aynı sürede kaç kilometre ilerliyorsun?"],
+      ["İskelede buluş", "Bisiklet iskeleye vardığında kronometre duruyor. Şeritteki iki süreyi topla. Toplam 24 kilometreyi saat cinsinden süreye böl."],
     ],
     (g, t) => {
-      const back = g.choice ? 20 : 30,
-        minute = t * (60 + back),
-        x = minute < 60 ? 110 + (minute / 60) * 550 : 660 - ((minute - 60) / back) * 550;
-      for (const y of [150, 231]) {
-        g.line(105, y, 664, y, grid, 10);
-        g.ctx.setLineDash([14, 12]);
-        g.line(105, y, 664, y, muted, 2);
-        g.ctx.setLineDash([]);
+      g.ctx.lineCap = "butt";
+      const speed = g.choice ? 36 : 24;
+      const finish = 60 + 720/speed, minute = Math.min(90*t,finish);
+      const back = minute > 60;
+      const km = back ? 12 - speed*(minute-60)/60 : minute/5;
+      const x = 98 + 50*km;
+      caption(g, 124, 36, "İskele", p, 22);
+      caption(g, 393, 36, "Süre   " + format(minute) + " dk", minute === finish ? a : p, 25);
+      caption(g, 685, 36, "Fener", p, 22);
+      const sky = g.ctx.createLinearGradient(0,54,0,224);
+      sky.addColorStop(0,"#245372");
+      sky.addColorStop(1,"#f4b275");
+      g.rect(22,54,756,168,sky);
+      circle(g,438,107,29,"#ffd896");
+      g.path([[22,167],[22,135],[92,107],[210,138],[292,122],[348,145],[511,148],[612,109],[778,137],[778,171]],null,0,"#33606b",true);
+      g.rect(22,154,756,67,"#21677c");
+      for (let j = 0; j < 33; j++) {
+        const xx = 25 + (j*139)%663;
+        g.line(xx,161+j%11*5,xx+15+j%5*5,161+j%11*5,a+"78",1.4);
       }
-      g.text(107, 107, "Gidiş · 12 km/sa", 21, a);
-      g.text(460, 283, "Dönüş · " + (g.choice ? 36 : 24) + " km/sa", 21, b);
-      bus(g, x, minute < 60 ? 145 : 226, minute < 60 ? a : b, 76);
-      caption(g, 398, 347, "Geçen süre " + Math.round(minute) + " dakika", p, 25);
+      for (let j = 0; j < 4; j++) g.rect(41+j*21,152,5,32,"#522e26");
+      g.rect(35,147,82,7,"#dbad7c");
+      g.rect(67,124,29,23,"#f0bc7c");
+      g.path([[58,125],[82,107],[104,125]],null,0,"#743f37",true);
+      g.path([[697,157],[704,91],[721,91],[729,157]],p,1,p,true);
+      g.rect(703,106,19,11,c);
+      g.rect(700,131,25,12,c);
+      g.rect(699,75,27,18,dark);
+      g.rect(704,79,17,10,b);
+      g.path([[692,76],[712,60],[732,76]],null,0,c,true);
+      g.rect(22,220,756,17,grid);
+      for (let j = 0; j <= 12; j++) g.line(98+50*j,221,98+50*j,236,p,2);
+      const wheelPhase = x/17;
+      const pt = dx => x + dx*(back ? -1 : 1);
+      for (const v of [-32,32]) {
+        circle(g,pt(v),202,17,dark,p);
+        for (let j = 0; j < 6; j++) {
+          const angle = wheelPhase + j*Math.PI/3;
+          g.line(pt(v),202,pt(v)+15*Math.cos(angle),202+15*Math.sin(angle),muted,1.5);
+        }
+      }
+      g.path([[pt(-32),202],[pt(-12),175],[pt(22),175],[pt(-32),202]],a,4);
+      g.line(pt(32),202,pt(18),164,b,4);
+      g.line(pt(-12),175,pt(-4),202,b,4);
+      g.line(pt(-12),175,pt(1),145,dark,12);
+      g.line(pt(1),145,pt(20),166,dark,6);
+      circle(g,pt(6),134,10,b,dark);
+      const pedal = minute*2;
+      for (const s of [-1,1]) {
+        const px = pt(-4+8*Math.cos(pedal)*s), py = 202+8*Math.sin(pedal)*s;
+        g.path([[pt(-12),175],[pt(3+s*4),py-12],[px,py]],s>0?b:dark,5);
+      }
+      caption(g,195,271,"İskeleye   "+format(km)+" km",p,22);
+      caption(g,589,271,minute === finish ? "Tur tamamlandı" : (back ? "Dönüş   "+speed : "Gidiş   12")+" km/sa",back?b:a,22);
+      g.rect(58,292,684,24,grid);
+      g.rect(58,292,7.6*Math.min(60,minute),24,a);
+      g.rect(514,292,7.6*Math.max(0,minute-60),24,b);
+      for(let j=0;j<=9;j++) g.line(58+76*j,287,58+76*j,321,p,2);
+      caption(g,279,360,"Gidiş   "+format(Math.min(60,minute))+" dk",a,23);
+      caption(g,610,360,"Dönüş   "+format(Math.max(0,minute-60))+" dk",b,23);
     },
     {
       label: "12 kilometrelik dönüşün hızı",
       options: ["24 km/sa", "36 km/sa"],
       results: [
-        "Dönüş 30 dakika sürer. 24 km / 1,5 saat = 16 km/sa.",
-        "Dönüş 20 dakika sürer. Bütün yol 80 dakikada tamamlandığından ortalama 18 km/sa olur.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Gidiş hâlâ 60 dakika sürer. Dönüşte 12 km, saatte 36 km hızla 20 dakikada alınır.",
-          "Toplam 24 km’yi toplam 80 dakikaya böl. Ortalama hız 18 km/sa olur.",
-        ],
+        "60 dakika gidiş, 30 dakika dönüş. Toplam 24 km’yi 1,5 saatte aldın. Turun ortalama sürati 16 km/sa.",
+        "60 dakika gidiş, 20 dakika dönüş. Toplam 80 dakika, yani 4/3 saat. 24 kilometreyi bu süreye bölersen 18 km/sa bulursun.",
       ],
     },
   );
   add(
     "bilesik-buyume-ve-geometrik-ortalama",
-    "Yüz parçalık mozaik",
-    "Her dönemin yüzdesini o dönemin başlangıç değerine uygula. İkinci dönemin sonuçları ilk dönemin üstüne kurulur.",
+    "Yüzdeyi hangi bütünden alacaksın?",
+    "Her sütunda 25 karo var. Solda önce %25 büyütüp sonra seçtiğin oranda küçült. Sağda iki dönem boyunca aynı çarpanı uygula. İki yol nerede buluşuyor?",
     [
-      ["Yüz taşı diz", "Her kare başlangıç miktarının bir birimidir. On sıranın her birinde on taş vardır."],
-      [
-        "Dörtte birini ekle",
-        "Yüz taşın yüzde 25’i olan 25 taşı yanına getir. İkinci dönemin tabanı 125 taşa çıkar.",
-      ],
-      [
-        "İkinci dönemin azalışını uygula",
-        "125 taşın yüzde 20’si 25 taştır. Yüz taşa dönüşte iki dönemlik eşdeğer sabit değişim yüzde sıfırdır.",
-      ],
+      ["Yeni bütünü kur", "Başlangıçta dört sütun var. Beşinci sütun tamamlanınca ilk dönemin sonuna geldin. Yeni bütün kaç karodan oluşuyor?"],
+      ["Beşte birleri say", "Her tam sütun artık bütünün beşte biri. Pembe çerçeve içindeki karolar ikinci dönemde ayrılacak. Sağdaki ara değeri de not et."],
+      ["Aynı sonuca ulaş", "Sağda iki adımda da aynı oran uygulandı. En sonda iki yüzeyin alanını karşılaştır. İlk dönemin sonunda da eşit miydiler?"],
     ],
     (g, t) => {
-      const n =
-        100 + Math.round(25 * part(t, 0.05, 0.48)) - Math.round((g.choice ? 50 : 25) * part(t, 0.55, 0.95));
-      for (let i = 0; i < 125; i++) {
-        const col = i % 25,
-          row = Math.floor(i / 25),
-          x = 60 + col * 27,
-          y = 90 + row * 32;
-        box(g, x, y, 22, 25, i < n ? (i >= 100 ? b : pale) : dark, i < n ? (i >= 100 ? b : a) : grid);
+      g.ctx.lineCap = "butt";
+      const loss = g.choice ? 0.4 : 0.2;
+      const end = 125*(1-loss), equal = Math.sqrt(end/100);
+      const up = ease(part(t,0,0.43)), down = ease(part(t,0.57,1));
+      const left = 100 + 25*up - 125*loss*down;
+      const right = 100*mix(1,equal,up)*mix(1,equal,down);
+      caption(g, 200, 38, "%25 artış, %" + loss*100 + " azalış", b, 22);
+      caption(g, 592, 38, (equal===1 ? "Çarpan  " : "Çarpan  ≈ ") + Number(equal.toFixed(4)).toLocaleString("tr-TR"), blue, 22);
+      function mosaic(x,total,col) {
+        const w = 64, y = 66;
+        for (let j = 0; j < 5; j++) {
+          const X = x + j*w;
+          const fraction = clamp((total-25*j)/25);
+          g.rect(X,y,62,222,grid+"83");
+          for (let k = 0; k < 25; k++) {
+            const h = 8*clamp(fraction*25-k);
+            if (h>0) g.rect(X,y+222-9*k-h,62,h,j===4?b:col);
+          }
+          if (up === 1 && down === 0 && col===a && j>=end/25) {
+            g.rect(X-1,y-2,64,226,null,c,3);
+            for (let r=0;r<5;r++)g.line(X+5,y+32+r*43,X+55,y+5+r*43,c,2);
+          }
+        }
+        caption(g,x+159,329,format(total)+" birim",col,26);
       }
-      caption(g, 400, 310, n + " birim", p, 32);
-      caption(
-        g,
-        400,
-        355,
-        t < 0.5 ? "100 × 1,25" : g.choice ? "125 × 0,60" : "125 × 0,80",
-        t < 0.5 ? a : b,
-        21,
-      );
+      mosaic(39,left,a);
+      mosaic(433,right,blue);
+      g.line(396,51,396,335,grid,2);
+      caption(g,396,378,t===1?"İki yol da " + end + " birimde bitti":up<1?"İlk dönem":down===0?"İlk dönemin sonu":"İkinci dönem",p,22);
     },
     {
       label: "İkinci dönemin küçülme oranı",
       options: ["%20", "%40"],
       results: [
-        "100 birim 125’e çıkar, ardından 100’e döner. Dönemlik geometrik ortalama değişim %0’dır.",
-        "125’ten 50 birim eksilir ve 75 kalır. Dönemlik eşdeğer çarpan √0,75 ≈ 0,866’dır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          null,
-          "İkinci dönemde 125 birimin %40’ı çıkar. 75 kalan birimi 100 başlangıç birimiyle karşılaştır.",
-        ],
+        "Beş sütundan biri ayrıldı. 125’in %20’si 25 olduğu için yeniden 100’e döndün. Sağda her dönem aynı kalmak da aynı sonucu verdi.",
+        "İki sütun, yani 50 birim ayrıldı. 75 kaldı. Sağda her dönemde yaklaşık %13,4 küçülmek de iki dönemin sonunda 75’e götürdü.",
       ],
     },
   );
@@ -983,80 +1037,61 @@
   );
   add(
     "bootstrap-ortalamalarinin-tam-dagilimi",
-    "Üç çekiliş, yirmi yedi yol",
-    "Üç taş arasından birini çek, değerini kaydet ve yerine koy. Farklı çekiliş dizilerinin aynı ortalamaya nasıl ulaştığını bir yol ağında izle.",
+    "Yirmi yedi kartın kaç ayrı ortalaması var?",
+    "Her renk bir taşı gösteriyor. Bir taş çek, sayısını yazıp taşı yerine koy. Üç kez çektiğinde soldaki kartlardan biri oluşuyor. Kartı ortalamasına göre sağdaki yığınlardan birine taşı.",
     [
-      [
-        "İlk ayrımı yap",
-        "İlk çekilişte üç seçenek bulunur. Taş geri konduğu için sonraki çekilişte yine aynı üç değer seçilebilir.",
-      ],
-      [
-        "Ağacı büyüt",
-        "İkinci basamakta dokuz, üçüncüde yirmi yedi sıralı yol oluşur. Burada her yol eşit olasılıktadır.",
-      ],
-      [
-        "Ortak varışları birleştir",
-        "Ortalamalar sıfırdan altıya uzanır. Ortalaması 3 olan yedi yol aynı hedefe gittiği için bu sonucun olasılığı 7/27 olur.",
-      ],
+      ["Kartı oku", "Soldaki ilk sırada her kartın ilk rengi aynı. İkinci ve üçüncü renkler kaç farklı biçimde yan yana geliyor?"],
+      ["Aynı ortalamaya ulaş", "Üç sarı taşın ortalamasını bul. Her renkten birer taş seçtiğinde de bu değeri elde edebilir misin? Ortadaki yığında hangi kartlar var?"],
+      ["Yığınları say", "Uçlardaki birer kartla ortadaki yığını karşılaştır. Renklerin taşıdığı sayıları iki katına çıkarınca hangi kartın yeri değişti?"],
     ],
     (g, t) => {
-      const xs = [57, 199, 361, 530, 692];
-      const y = (i, n) => 48 + ((i + 0.5) * 292) / n;
-      for (let level = 0; level < 3; level++) {
-        const n = 3 ** level,
-          u = ease(part(t, 0.03 + 0.18 * level, 0.32 + 0.18 * level));
-        for (let j = 0; j < n; j++)
-          for (let k = 0; k < 3; k++) {
-            const y0 = y(j, n),
-              y1 = y(3 * j + k, n * 3);
-            g.line(
-              xs[level],
-              y0,
-              mix(xs[level], xs[level + 1], u),
-              mix(y0, y1, u),
-              [a, blue, b][k],
-              level === 2 ? 1.2 : 2,
-            );
-          }
+      g.ctx.lineCap = "butt";
+      const step = g.choice ? 2 : 1;
+      const colors = [blue, b, a];
+      const draws = n => [Math.floor(n / 9), Math.floor(n / 3) % 3, n % 3];
+      const slot = n => draws(n).reduce((x, y) => x + y, 0);
+      const x = k => 440 + k * 51;
+      const index = Math.min(26, Math.floor(t * 27));
+      const u = ease(part(t * 27 - index, 0.08, 0.9));
+      const ticket = (cx, cy, n, active = false) => {
+        box(g, cx - 20, cy - 12, 40, 24, dark, active ? p : grid);
+        draws(n).forEach((k, j) => g.circle(cx - 12 + j * 12, cy, 5, colors[k]));
+      };
+      caption(g, 200, 40, (index + 1) + ". kart", p, 24);
+      draws(index).forEach((k, j) => token(g, 90 + j * 110, 96, k * step * 3, colors[k], 31));
+      const values = draws(index).map(k => k * step * 3);
+      caption(g, 200, 167, "(" + values.join(" + ") + ") / 3 = " + step * slot(index), p, 25);
+      caption(g, 200, 225, "Çekiliş sıraları", muted, 20);
+      caption(g, 593, 40, "Kart sayısı", p, 24);
+      caption(g, 593, 381, "Ortalama", muted, 21);
+      for (let k = 0; k < 7; k++) {
+        g.rect(x(k) - 22, 75, 44, 233, k === 3 ? "#624d2f" : "#203b49");
+        caption(g, x(k), 340, step * k, k === 3 ? b : p, 22);
       }
-      const u = ease(part(t, 0.63, 0.96));
-      for (let i = 0; i < 27; i++) {
-        const sum = Math.floor(i / 9) + (Math.floor(i / 3) % 3) + (i % 3);
-        g.line(
-          xs[3],
-          y(i, 27),
-          mix(xs[3], xs[4] + (g.choice ? (22 * (sum - 3)) / 3 : 0), u),
-          mix(y(i, 27), y(sum, 7), u),
-          sum === 3 ? b : grid,
-          sum === 3 ? 2 : 1,
-        );
+      const counts = Array(7).fill(0);
+      for (let n = 0; n < 27; n++) {
+        const sx = 28 + n % 9 * 43, sy = 263 + Math.floor(n / 9) * 41;
+        if (n > index) ticket(sx, sy, n);
+        else {
+          const k = slot(n), level = counts[k];
+          g.rect(sx - 18, sy - 11, 36, 22, "#1c3644");
+          if (n !== index || u === 1) counts[k]++;
+          if (n !== index) ticket(x(k), 292 - 30 * level, n);
+        }
       }
-      for (let j = 0; j < 7; j++) {
-        token(
-          g,
-          xs[4] + (g.choice ? (22 * (j - 3)) / 3 : 0),
-          y(j, 7),
-          j * (g.choice ? 2 : 1),
-          j === 3 ? b : muted,
-          14,
-        );
-      }
-      caption(g, 683, 382, "Ortalama", p, 19);
+      counts.forEach((count, k) => {
+        if (count) caption(g, x(k), 69, count, k === 3 ? b : a, 22);
+      });
+      const end = slot(index), level = counts[end] - (u === 1 ? 1 : 0);
+      const sx = 28 + index % 9 * 43, sy = 263 + Math.floor(index / 9) * 41;
+      ticket(mix(sx, x(end), u), mix(sy, 292 - 30 * level, u) - 22 * Math.sin(Math.PI * u), index, true);
     },
     {
       label: "Üç taşın üzerindeki sayılar",
       options: ["0, 3, 6", "0, 6, 12"],
       results: [
-        "Üç çekilişin 27 yolu 0’dan 6’ya kadar yedi ayrı ortalama üretir.",
-        "Taş değerleri iki katına çıkınca aynı 27 yolun ortalamaları 0, 2, 4, 6, 8, 10 ve 12 olur.",
-      ],
-      captions: [
-        [],
-        [
-          "Üç taş artık 0, 6 ve 12 değerlerini taşıyor.",
-          "Yerine koyarak üç kez çekmek yine 27 sıralı yol verir.",
-          "Yol sayıları aynı, fakat mümkün ortalamaların her biri ikiye katlandı.",
-        ],
+        "0’dan 6’ya kadar yedi farklı ortalama çıktı. 3’ü veren yedi kart var. Altısında üç farklı renk, birinde üç sarı taş görüyorsun. 0 ve 6 içinse birer kart var.",
+        "Ortalamalar 0, 2, 4, 6, 8, 10 ve 12 oldu. Ortadaki yedi kart bu kez 6’yı veriyor. Taşların sayıları iki katına çıktı ama hangi kartların birlikte durduğu değişmedi.",
       ],
     },
   );
@@ -1276,59 +1311,75 @@
   );
   add(
     "iki-yontem-arasinda-uyum",
-    "Aynı nesneye iki cetvel",
-    "İki yöntemle ölçülen beş nesnenin karşılıklı işaretlerini izle. Ortalama fark sıfır olsa bile her nesnede iki okuma aynı noktaya düşmeyebilir.",
+    "İki cetvel aynı parçayı nasıl ölçüyor?",
+    "Her parçada önce A cetvelini, sonra B cetvelini oku. Sağdaki yeşil bantta kalan farkları kabul edelim. İki cetvelin aynı sonucu vermesi için yalnız ortalama farka bakmak yeterli mi?",
     [
-      ["İlk cetveli oku", "Her satır bir nesnedir. Turkuaz işaret birinci yöntemin ölçümünü gösterir."],
-      [
-        "İkinci cetveli yanaştır",
-        "İkinci yöntem için işaretler ilk işaretten −2, −1, 0, +1 ve +2 birim ayrılır. Karşılık gelen nesneleri satır satır izle.",
-      ],
-      [
-        "Artıları eksilerle dengele",
-        "İşaretli farkların toplamı sıfırdır. En büyük tekil farkın büyüklüğü iki birim kalır.",
-      ],
+      ["Uçları hizala", "İki çubuğun sol ucu aynı yerde başlıyor. Sarı çubuk mavi çubuktan kısaysa B − A farkı hangi işareti alır?"],
+      ["Farkı büyüt", "Sağda her farkı daha geniş bir ölçekte görüyorsun. İki beyaz sınır arasında ve sınırlarda kalan noktaları say. Kabul aralığı −1 ile +1 mm."],
+      ["Kaymayı ayır", "En altta beş farkın ortalamasını bul. İkinci cetvelin bütün okumalarına birer milimetre ekleyince ortalamanın ve en uç iki noktanın arasındaki uzaklığın nasıl değiştiğini karşılaştır."],
     ],
     (g, t) => {
-      const u = ease(part(t, 0.05, 0.88));
-      for (let i = 0; i < 5; i++) {
-        const x = 300 + i * 45,
-          y = 75 + i * 52,
-          xx = x + 45 * (i - 2 + g.choice) * u;
-        g.line(105, y, 680, y, grid, 2);
-        circle(g, x, y, 10, a);
-        g.line(x, y, xx, y, b, 3);
-        g.path(
-          [
-            [xx, y - 12],
-            [xx + 10, y],
-            [xx, y + 12],
-            [xx - 10, y],
-          ],
-          b,
-          2,
-          null,
-          true,
-        );
-        g.text(53, y + 7, String.fromCharCode(65 + i), 18, p);
-        g.text(707, y + 6, format((i - 2 + g.choice) * u), 18, b);
+      g.ctx.lineCap = "butt";
+      const offset = g.choice ? 1 : 0;
+      const readings = [18, 28, 21, 25, 16];
+      const x = v => 580 + v * 51;
+      const signed = v => v > 0 ? "+" + v : String(v).replace("-", "−");
+      const n = Math.floor(5 * t + 1e-8);
+      let sum = 0, accepted = 0;
+      caption(g, 137, 34, "A (mm)", blue, 22);
+      caption(g, 276, 34, "B (mm)", b, 22);
+      caption(g, 604, 34, "B − A (mm)", p, 23);
+      g.rect(x(-1), 72, 102, 235, "#214c46");
+      for (let k = -2; k <= 3; k++) {
+        caption(g, x(k), 61, signed(k), Math.abs(k) <= 1 ? a : muted, 19);
+        g.line(x(k), 72, x(k), 307, Math.abs(k) === 1 ? p : grid, 2);
       }
-      caption(g, 400, 359, "Ortalama yöntem farkı  " + format(g.choice * u), p, 25);
+      readings.forEach((u, j) => {
+        const diff = j - 2 + offset, v = u + diff;
+        const y = 99 + 46 * j;
+        const z = part(t * 5, j, j + 1);
+        const current = z > 0 && z < 1;
+        if (current) g.rect(12, y - 22, 762, 44, "#b3f4eb17");
+        const ex = mix(x(0), x(diff), ease(part(z, 0.66, 1)));
+        caption(g, 25, y + 6, j + 1, p, 20);
+        for (const [value, dy, col] of [[u, -10, blue], [v, 10, b]]) {
+          const size = dy < 0 ? ease(part(z, 0, 0.45)) : ease(part(z, 0.2, 0.7));
+          const w = 9 * value;
+          g.rect(56, y + dy - 7, w, 14, pale);
+          g.rect(56, y + dy - 7, w * size, 14, col);
+          for (let k = 1; k < value; k++) {
+            const length = k % 5 ? 4 : 9;
+            g.line(56 + 9 * k, y + dy + 7, 56 + 9 * k, y + dy + 7 - length, dark, 1);
+          }
+          if (size > 0 && size < 1) g.line(56 + size * w, y + dy - 9, 56 + size * w, y + dy + 9, p, 4);
+          if (size === 1) caption(g, 56 + w + 20, y + dy + 6, value, col, 18);
+        }
+        g.line(56, y - 19, 56, y + 19, p, 3);
+        g.line(447, y, 752, y, grid, 2);
+        if (z > 0.66) {
+          const col = Math.abs(diff) <= 1 ? a : c;
+          if (current) {
+            g.ctx.setLineDash([5, 6]);
+            g.line(371, y, ex, y, muted, 2);
+            g.ctx.setLineDash([]);
+          }
+          g.line(x(0), y, ex, y, col, 5);
+          circle(g, ex, y, 9, col, p);
+        }
+        if (j < n) {
+          sum += diff;
+          if (Math.abs(diff) <= 1) accepted++;
+        }
+      });
+      caption(g, 187, 354, n ? "Aralıkta   " + accepted + " / " + n : "Sınır   ±1 mm", a, 23);
+      caption(g, 583, 354, n ? "Ortalama   " + format(sum / n) + " mm" : "Ölçüm bekleniyor", p, 23);
     },
     {
       label: "İkinci cetvelin sıfırı",
       options: ["Hizalı", "Bir birim ötelenmiş"],
       results: [
-        "Farklar −2 ile +2 arasındadır. Ortalama fark sıfırdır.",
-        "İkinci cetvelin bütün işaretleri bir birim sağa gider. Farklar −1 ile +3 arasında, ortalama fark +1’dir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Satırlarda ikinci işaretin birinciye göre uzaklığını oku. Her farka aynı ofset eklenir.",
-          "−1, 0, 1, 2 ve 3 değerlerinin ortalaması +1’dir.",
-        ],
+        "Beş farkın ortalaması 0 mm. Yine de birinci ve beşinci parçada iki cetvel arasında 2 mm var. Yalnız üç parça ±1 mm aralığında kaldı.",
+        "B okumaları 1 mm artınca ortalama fark da +1 mm oldu. Yine üç parça kabul aralığında ama şimdi dışarıda kalanlar dördüncü ve beşinci parçalar. En uç iki fark hâlâ 4 mm aralıklı.",
       ],
     },
   );
@@ -1439,55 +1490,74 @@
   );
   add(
     "iki-referans-arasinda-suruklenme",
-    "Yüzen sıfır çizgisi",
-    "Başlangıç ve bitiş denetimleri arasında kayan bir referans düzeyi çiz. Ortadaki ölçüm, hangi zamana denk geldiğine göre düzeltilir.",
+    "Aynı 50 mm okuması nasıl değişir?",
+    "Ölçüm aletini 100 dakika arayla iki kez denetliyorsun. Solda bu iki andaki hatayı birleştir. İbrenin gösterdiği ara değeri sağdaki cetvelde ham okumadan çıkar.",
     [
-      [
-        "İki çapayı koy",
-        "Sıfırıncı dakikada hata +1, yüzüncü dakikada +3 birim ölçülür. Bunlar iki gerçek denetim anıdır.",
-      ],
-      [
-        "Araya doğrusal bir bağ kur",
-        "Bu sahne iki çapa arasında doğrusal sürüklenme varsayar. Elli dakikada ara hata +2 olur.",
-      ],
-      [
-        "Ölçümü düzelt",
-        "Ham okuma 50 ise ellinci dakikanın düzeltmesi 48’dir. Ara hata doğrudan ölçülmemiştir.",
-      ],
+      ["İki denetim yap", "Başlangıçta alet 1 mm fazla gösteriyor. Son denetimin değerini seç. İki dolu nokta ölçtüklerimiz, aradaki kesikli doğru ise varsayımımız."],
+      ["Okuma anını değiştir", "Dairenin içindeki ibre dakika ilerledikçe tahmin edilen hatayı gösteriyor. Tam ortada ibrenin değeri iki denetimin ortalamasına eşit mi?"],
+      ["İşareti denetle", "Sağdaki sarı çizgi ham okumayı, turkuaz çizgi düzeltilmiş değeri gösteriyor. Negatif bir hatayı çıkardığında hangi çizginin daha sağda kaldığına bak."],
     ],
     (g, t) => {
-      const endY = g.choice ? 292 : 117,
-        sign = g.choice ? -1 : 1;
-      const u = ease(part(t, 0.04, 0.85)),
-        x = 128 + 525 * u,
-        y = mix(244, endY, u);
-      g.line(128, 244, 653, endY, muted, 4);
-      [
-        [128, 244, "+1"],
-        [653, endY, g.choice ? "−1" : "+3"],
-      ].forEach(([xx, yy, v]) => {
-        circle(g, xx, yy, 11, b);
-        caption(g, xx, yy - 28, v, b);
-      });
-      g.line(x, 280, x, y, a, 3);
-      token(g, x, y, format(1 + sign * 2 * u), a, 25);
-      ruler(g, 128, 280, 525, 10, "0 dk", "100 dk");
-      caption(g, 401, 364, "50 − " + format(1 + sign * 2 * u) + " = " + format(49 - sign * 2 * u), p, 24);
+      g.ctx.lineCap = "butt";
+      const final = g.choice ? -1 : 3;
+      const minute = Math.round(t * 1000) / 10;
+      const error = Math.round(100 * (1 + minute / 100 * (final - 1))) / 100;
+      const corrected = 50 - error;
+      const signed = v => (v > 0 ? "+" : "") + format(v);
+      const X = v => 68 + 2.76 * v, Y = v => 228 - 48 * v;
+      caption(g, 206, 38, "Gösterge hatası (mm)", p, 22);
+      for (let k = -1; k <= 3; k++) {
+        g.line(58, Y(k), 360, Y(k), k ? grid : muted, k ? 1.5 : 2.5);
+        caption(g, 32, Y(k) + 7, signed(k), muted, 19);
+      }
+      g.ctx.setLineDash([8, 7]);
+      g.line(X(0), Y(1), X(100), Y(final), a, 4);
+      g.ctx.setLineDash([]);
+      for (const k of [0, 50, 100]) {
+        g.line(X(k), 292, X(k), 300, muted, 2);
+        caption(g, X(k), 324, k, muted, 20);
+      }
+      circle(g, X(0), Y(1), 8, a, dark);
+      circle(g, X(100), Y(final), 8, a, dark);
+      g.line(X(minute), 62, X(minute), 292, b, 2);
+      circle(g, X(minute), Y(error), 12, null, b);
+      caption(g, 200, 373, format(minute) + " dakika", b, 24);
+
+      const cx = 588, cy = 147, theta = (v) => Math.PI * (1.5 + 0.29 * (v - 1));
+      const pt = (v, r) => [cx + Math.cos(theta(v)) * r, cy + Math.sin(theta(v)) * r];
+      const face = g.ctx.createLinearGradient(cx, 18, cx, 200);
+      face.addColorStop(0, "#375864");
+      face.addColorStop(1, "#122531");
+      circle(g, cx, cy, 132, face, muted);
+      for (let k = -5; k <= 15; k++) {
+        g.line(...pt(k / 5, 123), ...pt(k / 5, k % 5 ? 117 : 106), k % 5 ? muted : p, 2);
+        if (k % 5 === 0) {
+          const [x, y] = pt(k / 5, 86);
+          caption(g, x, y + 7, signed(k / 5), p, 19);
+        }
+      }
+      g.line(cx, cy, ...pt(error, 65), b, 4);
+      g.line(...pt(error, 104), ...pt(error, 120), b, 5);
+      circle(g, cx, cy, 7, b, dark);
+      caption(g, cx, 221, signed(error) + " mm", b, 24);
+      const at = v => 424 + 64 * (v - 46);
+      g.line(424, 295, 744, 295, grid, 4);
+      for (let j = 0; j <= 25; j++) {
+        const x = at(46 + j / 5);
+        g.line(x, 295, x, j % 5 ? 301 : 308, muted, 2);
+        if (j % 5 === 0) caption(g, x, 330, 46 + j / 5, j === 20 ? b : muted, 19);
+      }
+      g.line(at(50), 295, at(corrected), 295, a, 5);
+      g.line(at(50), 276, at(50), 306, b, 4);
+      circle(g, at(corrected), 295, 8, a, dark);
+      caption(g, cx, 373, "50 − (" + signed(error) + ") = " + format(corrected) + " mm", a, 23);
     },
     {
       label: "Son referansta eklenen hata",
       options: ["+3 birim", "−1 birim"],
       results: [
-        "Hata +1’den +3’e çıkar. Son ham 50 okuması 47’ye düzeltilir.",
-        "Hata +1’den −1’e iner ve işareti değişir. Son ham 50 okuması 51’e düzeltilir.",
-      ],
-      captions: [
-        [],
-        [
-          "İlk noktada hata +1, 100. dakikadaki referansta −1.",
-          "Doğrusal sürüklenme varsayımıyla 50. dakikada hata sıfırdan geçer.",
-          "Son anda negatif hatayı çıkarmak ham okumayı bir birim artırır.",
-        ],
+        "Başlangıçta 50 − 1 = 49 mm buldun. Sonunda alet 3 mm fazla gösterdi. Aynı ham okumayı bu kez 50 − 3 = 47 mm olarak düzelttin.",
+        "50. dakikada tahmin edilen hata sıfırlandı. Sonda alet 1 mm eksik gösterdiği için 50 − (−1) = 51 mm buldun. Turkuaz işaret sarı çizginin sağına geçti.",
       ],
     },
   );
@@ -1580,54 +1650,54 @@
   };
   add(
     "ortak-hatanin-farka-etkisi",
-    "Kaydırılan iki sıfır",
-    "Bir cetvel kaymasını iki parçaya birden veya yalnız birine uygula. Aralarındaki açıklık ile işaretlerin toplamı farklı tepki verir.",
+    "Cetvel kayınca parçanın boyu değişir mi?",
+    "İki sabit işaretin konumunu ayrı cetvellerle oku. Sıfır noktası sola gidince yazdığın sayı artıyor. Solda işaretlere, sağda iki okuma arasındaki açıklığa bak.",
     [
-      [
-        "İki okumayı yerleştir",
-        "Cetvelde örnek bir çift 4 ve 7 birim gösteriyor. İki işaret arasında üç birim var.",
-      ],
-      [
-        "Kaymayı uygula",
-        "Sıfır hatası her iki okumaya artı iki ekler. İki işaret birlikte, birbirine paralel kayar.",
-      ],
-      [
-        "Farkı yeniden ölç",
-        "Okumalar 6 ve 9 olduğunda fark hâlâ 3 iken toplam 11’den 15’e yükselir. Tam ortak hata farktan çıkar.",
-      ],
+      ["İki ucu belirle", "Mavi işaret 4, sarı işaret 7 çizgisinde. Ölçmek istediğin aralık, sağdaki iki çizginin arasındaki turkuaz bölüm."],
+      ["Sıfırı kaydır", "Cetvellerin sayılarına bak. Hangi okuma artıyor? İki okuma aynı miktarda değişirse çıkarma ve toplama işlemleri bunu nasıl yansıtır?"],
+      ["Farkı yeniden ölç", "Solda iki işaretin yeri baştan beri aynı. Sağda hesapladığın açıklığı başlangıçtaki 3 birimle karşılaştır. Hangi koşulda doğru boyu korudun?"],
     ],
     (g, t) => {
-      const u = ease(t),
-        X = (n) => 74 + n * 60,
-        leftValue = 4 + (g.choice ? 0 : 2 * u),
-        rightValue = 7 + 2 * u,
-        l = X(leftValue),
-        r = X(7 + 2 * u);
-      ruler(g, 74, 221, 660, 22, "0", "11");
-      g.line(l, 112, r, 112, b, 3);
-      g.line(l, 100, l, 127, b, 3);
-      g.line(r, 100, r, 127, b, 3);
-      caption(g, (l + r) / 2, 91, format(rightValue - leftValue) + " birim", b);
-      arrow(g, l, 141, l, 214, a, 12);
-      arrow(g, r, 141, r, 214, blue, 12);
-      caption(g, l, 293, format(leftValue), a);
-      caption(g, r, 293, format(7 + 2 * u), blue);
-      caption(g, 400, 352, "Toplam " + format(leftValue + rightValue), p);
+      g.ctx.lineCap = "butt";
+      const shift = 2 * ease(t);
+      const first = 4 + (g.choice ? 0 : shift), second = 7 + shift;
+      const X = v => 100 + 32 * v;
+      caption(g, 239, 40, "Sabit uçlar", p, 23);
+      caption(g, 625, 40, "Okunan aralık", p, 23);
+      for (const [y, base, current, col] of [[103, 4, first, blue], [243, 7, second, b]]) {
+        const offset = current - base;
+        const x = X(base);
+        box(g, X(-offset) - 10, y, 340, 49, "#ceb98b", "#ffe2a6");
+        for (let k = 0; k <= 50; k++) {
+          const u = X(k / 5 - offset);
+          g.line(u, y, u, y + (k % 5 ? 7 : 15), dark, 2);
+          if (k % 5 === 0) caption(g, u, y + 39, k / 5, dark, 18);
+        }
+        g.path([[x - 12, y - 21], [x + 12, y - 21], [x, y - 1]], null, 0, col, true);
+        g.line(x, y - 44, x, y - 17, col, 5);
+        caption(g, 51, y + 80, base === 4 ? "A" : "B", col, 20);
+        caption(g, 244, y + 80, "Okuma   " + format(current), col, 22);
+      }
+      const pos = v => 97 + (9 - v) * 35;
+      for (let j = 3; j <= 9; j++) {
+        g.line(533, pos(j), 727, pos(j), grid, 1.5);
+        caption(g, 509, pos(j) + 7, j, muted, 18);
+      }
+      g.rect(581, pos(second), 75, pos(first) - pos(second), "#32655f");
+      g.line(550, pos(second), 687, pos(second), b, 6);
+      g.line(550, pos(first), 687, pos(first), blue, 6);
+      g.line(711, pos(second), 711, pos(first), a, 3);
+      for (const val of [first, second]) g.line(699, pos(val), 723, pos(val), a, 3);
+      caption(g, 618, pos((first + second) / 2) + 8, format(second - first), p, 23);
+      caption(g, 233, 374, "Toplam   " + format(first + second), p, 23);
+      caption(g, 625, 374, "Fark   " + format(second - first), a, 23);
     },
     {
       label: "Sıfır kaymasının uygulandığı cetvel",
       options: ["Her ikisi", "Yalnız ikinci"],
       results: [
-        "İki uç +2 kayınca ölçülen fark 3 kalır, toplam 15 olur.",
-        "Birinci uç 4’te kalıp ikinci uç 9’a gidince ölçülen fark 5, toplam 13 olur.",
-      ],
-      captions: [
-        [],
-        [
-          "İlk cetvel 4 birimi göstermeyi sürdürüyor.",
-          "Yalnız ikinci cetvelin sıfırı kayınca iki işaret arasındaki açıklık da büyür.",
-          "Son durumda 9 − 4 = 5 ve 9 + 4 = 13 olur.",
-        ],
+        "İlk okuma 6, ikincisi 9 oldu. Hem 7 − 4 hem 9 − 6 aynı uzunluğu, 3 birimi veriyor. Ortak kayma toplamı ise 11’den 15’e çıkardı.",
+        "İkinci okuma 9’a çıkarken birincisi 4’te kaldı. Fark 5, toplam 13 oldu. İşaretler hiç kıpırdamadığı hâlde parçayı iki birim uzun ölçtün.",
       ],
     },
   );
@@ -1827,93 +1897,126 @@
   );
   add(
     "frekans-sayacinda-zaman-penceresi",
-    "Darbeleri kesen pencere",
-    "Sabit aralıkla gelen darbelerin üzerine açılır bir ölçüm penceresi yerleştir. Pencere genişledikçe tek darbenin hertz karşılığı küçülür.",
+    "Bir darbe kaç hertz eder?",
+    "Çarktaki on iki işaretten biri üstteki okuyucunun önünden geçince bir darbe sayılıyor. Çarkın hızını koru. Aynı kaynağı iki farklı süre boyunca izleyen sayaçların çözünürlüğünü karşılaştır.",
     [
-      [
-        "Darbelere bak",
-        "Kaynak saniyede 12,4 çevrim üretir. Sayacın görebildiği olay ise her seferinde tek bir darbedir.",
-      ],
-      ["Pencereyi uzat", "Bir saniyelik aralıkta başlangıç evresine göre 12 veya 13 darbe sayılabilir."],
-      [
-        "Son pencereyi oku",
-        "Beş saniyede tam 62 çevrim vardır. Bir sayaç adımının karşılığı 1/5 = 0,2 Hz olur.",
-      ],
+      ["İşareti takip et", "İlk iki işaretin tam ortasında saymaya başlıyoruz. Çark bir tur döndüğünde alttaki şeritte on iki çizgi belirmeli."],
+      ["Zamanı ölç", "Kesikli beyaz çizgi seçtiğin pencerenin sonu. Sarı çizginin gerisindeki darbeleri say. Her on ikinci çizgi sarı. N sayısını o ana dek geçen süreye bölersen hangi frekansı bulursun?"],
+      ["Bir sayı daha ekle", "Ölçüm bittiğinde N yerine N + 1 yazdığını düşün. İki sonucun farkını bul. Diğer pencereye geçtiğinde çarkın hızı değişiyor mu?"],
     ],
     (g, t) => {
-      const sec = 1 + (g.choice ? 1 : 4) * ease(t),
-        X = (n) => 73 + n * 128,
-        w = 128 * sec;
-      box(g, 73, 115, w, 138, pale, a);
-      for (let i = 1; i <= 62; i++) {
-        const xx = X((i - 0.3) / 12.4);
-        g.line(xx, 217, xx, 153, i - 0.3 <= sec * 12.4 ? b : grid, 2);
+      g.ctx.lineCap = "butt";
+      const stop = g.choice ? 2 : 5, elapsed = t * stop;
+      const pulses = elapsed * 12.4, total = Math.floor(pulses + 0.5);
+      const ox = 162, oy = 141, turn = Math.PI / 6;
+      const pt = (angle, r) => [ox + r * Math.sin(angle), oy - r * Math.cos(angle)];
+      circle(g, ox, oy, 106, "#28465a", muted);
+      circle(g, ox, oy, 73, dark, grid);
+      for (let j = 0; j < 12; j++) {
+        const angle = turn * (pulses + j + 0.5);
+        g.line(...pt(angle, 21), ...pt(angle, 76), grid, 7);
+        circle(g, ...pt(angle, 89), 10, j ? a : b, dark);
       }
-      g.line(73, 217, 725, 217, muted, 2);
-      g.line(X(sec), 86, X(sec), 264, a, 4);
-      caption(g, 395, 72, "Açık süre " + format(sec) + " s", p);
-      caption(g, 403, 329, "Bir darbenin karşılığı " + format(1 / sec) + " Hz", b, 24);
+      circle(g, ox, oy, 20, blue, muted);
+      circle(g, ox, oy, 9, dark, grid);
+      box(g, ox - 22, 9, 44, 22, b, dark);
+      g.path([[ox - 7, 31], [ox + 7, 31], [ox, 47]], null, 0, b, true);
+      caption(g, 533, 40, "Kaynak   12,4 Hz", a, 23);
+      box(g, 312, 58, 450, 116, "#132631");
+      caption(g, 422, 92, "Geçen süre", muted, 22);
+      caption(g, 422, 145, format(elapsed) + " s", b, 30);
+      g.line(532, 70, 532, 162, grid, 2);
+      caption(g, 645, 92, "Darbe sayısı", muted, 22);
+      caption(g, 645, 145, total, p, 32);
+      caption(g, 533, 216, "Pencere   " + stop + " s", p, 24);
+      const X = sec => 48 + 140 * sec;
+      g.rect(48, 270, 700, 50, dark);
+      g.rect(48, 270, stop * 140, 50, "#234055");
+      g.rect(48, 270, elapsed * 140, 50, "#27605f");
+      for (let i = 0; i < total; i++) {
+        const x = X((i + 0.5) / 12.4);
+        g.line(x, 279, x, 317, (i + 1) % 12 ? a : b, 3);
+      }
+      for (let j = 0; j <= 5; j++) {
+        g.line(X(j), 320, X(j), 328, p, 2);
+        caption(g, X(j), 352, j + " s", j <= stop ? p : muted, 19);
+      }
+      g.ctx.setLineDash([5, 4]);
+      g.line(X(stop), 256, X(stop), 323, p, 4);
+      g.ctx.setLineDash([]);
+      g.line(X(elapsed), 258, X(elapsed), 322, b, 3);
+      const value = total / stop;
+      caption(g, 400, 387, t === 1
+        ? format(value) + " Hz   →   " + format(value + 1 / stop) + " Hz   ·   Fark " + format(1 / stop) + " Hz"
+        : "Bir darbe daha sayılsaydı ne değişirdi?", b, 22);
     },
     {
       label: "Pencerenin azami açık kalma süresi",
       options: ["5 saniye", "2 saniye"],
       results: [
-        "5 saniyelik pencerede bir ek darbe 0,2 Hz’ye karşılık gelir.",
-        "2 saniyede bir darbenin karşılığı 0,5 Hz olur. Kısa sayım daha kaba bir frekans adımı üretir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Pencerenin sağ kenarını 2. saniyeye kadar aç.",
-          "Son süreye göre frekans adımı 1/2 = 0,5 Hz’dir.",
-        ],
+        "5 saniyede 62 darbe saydın. 62/5 = 12,4 Hz. Bir darbe daha saysaydın gösterge 12,6 Hz olurdu. Bir sayımın karşılığı 0,2 Hz.",
+        "2 saniyede 25 darbe saydın. 25/2 = 12,5 Hz. Bir darbe daha saysaydın gösterge 13 Hz olurdu. Bir sayımın karşılığı 0,5 Hz.",
       ],
     },
   );
   add(
     "toplama-oncesi-yuvarlama",
-    "Beş küçük artığın yolculuğu",
-    "Eş uzunluktaki levhaların sağındaki ince şeritleri izle. Şeritler kesimden önce mi, beş levha birleştirildikten sonra mı atılıyor?",
+    "Yuvarlayınca kaybolan uçlar nereye gider?",
+    "Beş levhayı ölçtün. Her ölçümü onda bir birime yuvarlarsan defterde hepsi 1,2 görünür. Levhaların uçlarında hesaba katmadığın sarı payları büyütüp bir araya getir.",
     [
-      [
-        "Beş ölçümü diz",
-        "Her ölçüm 1,24 birim. İnce sarı şerit, onda bire yuvarlanınca tek levhadan kaybolacak 0,04 birimi büyüterek işaretler.",
-      ],
-      ["Önce yuvarla", "Beş ayrı 1,2’yi topladığında 6,0 gelir. Beş sarı artık ayrı ayrı elden çıkar."],
-      [
-        "Önce topla",
-        "Tam ölçüleri bir araya getirince 6,20 olur. Sonda onda bire yuvarlama 6,2 verir. İki yol arasındaki fark 0,2’dir.",
-      ],
+      ["Kesikli çizgiyi bul", "Her levhanın 1,2 birimlik bölümü çizginin solunda. Sağda kalan ince sarı pay kaç yüzde birlik dilime denk geliyor?"],
+      ["Uçları birleştir", "Sağdaki cetvel yalnız sarı uçları topluyor. Küçük kutuların her biri 0,01 birim. On kutu bir araya gelince 0,1 birim ediyor."],
+      ["İki toplamı oku", "Soldaki toplamı tek tek yuvarlanan değerlerden bul. Sağda sarı dilimleri de hesaba kat. Sonuçlar onda bir basamağında uyuştu mu?"],
     ],
     (g, t) => {
-      const u = ease(part(t, 0.18, 0.84)),
-        tail = g.choice ? 3.5 : 7;
-      for (let i = 0; i < 5; i++) {
-        const x = 75 + i * 132;
-        box(g, x, 100, 112, 64, pale, a);
-        box(g, x + 112, 100 - 48 * u, tail, 64, b, b);
-        box(g, mix(x, 75 + (112 + tail) * i, u), 227, 112, 64, pale, a);
-        box(g, mix(x, 75 + (112 + tail) * i, u) + 112, 227, tail, 64, b, b);
+      g.ctx.lineCap = "butt";
+      const sliver = g.choice ? 2 : 4;
+      const u = t * 5, n = Math.floor(u);
+      const number = (v, k = 2) => v.toFixed(k).replace(".", ",");
+      const X = 307, cell = 15, target = 437;
+      caption(g, 193, 39, number(1.2 + sliver / 100) + " → 1,2", b, 24);
+      caption(g, 586, 39, "Sarı uçlar büyütüldü", p, 22);
+      caption(g, 586, 75, "Bir kutu   0,01", muted, 19);
+      g.ctx.setLineDash([5, 6]);
+      g.line(X, 56, X, 300, p, 2);
+      g.ctx.setLineDash([]);
+      for (let j = 0; j < 20; j++) box(g, target + j * cell, 168, 14, 42, pale);
+      for (let j = 0; j <= 20; j++) {
+        const x = target + cell * j;
+        g.line(x, 218, x, j % 5 ? 225 : 233, muted, 2);
+        if (j % 5 === 0) caption(g, x, 258, number(j / 100), p, 19);
       }
-      g.text(75, 65, "Her ölçüm ayrı", 20, p);
-      g.text(75, 210, "Ölçümler birlikte", 20, p);
-      caption(g, 395, 353, g.choice ? "5 × 0,02 = 0,10 birim" : "5 × 0,04 = 0,20 birim", b);
+      for (let j = 0; j < 5; j++) {
+        const y = 76 + 50 * j;
+        const w = ease(part(u, j, j + 1));
+        const col = j < n ? a : muted;
+        caption(g, 30, y + 7, j + 1, col, 20);
+        box(g, X - 240, y - 15, 240, 30, j < n ? "#236260" : "#2e4f60", col);
+        for (let k = 1; k < 12; k++) {
+          const x = X - 20 * k;
+          g.line(x, y - 15, x, y - (k % 5 ? 8 : 2), col, 1.5);
+        }
+        g.rect(X, y - 15, 2 * sliver, 30, b);
+        if (j > n) continue;
+        const start = mix(X, target + cell * sliver * j, w);
+        const mid = mix(y, 189, w) - Math.sin(Math.PI * w) * (j < 3 ? 25 : -14);
+        for (let k = 0; k < sliver; k++) {
+          const dx = mix(2, cell, w), h = mix(30, 42, w);
+          g.rect(start + dx * k, mid - h / 2, dx - w, h, b);
+        }
+      }
+      caption(g, 586, 299, "Birikmiş pay   " + number(n * sliver / 100), b, 22);
+      caption(g, 192, 338, "Önce yuvarla", muted, 21);
+      caption(g, 586, 338, "Önce topla", muted, 21);
+      caption(g, 192, 378, n + " × 1,2 = " + number(n * 1.2, 1), a, 25);
+      caption(g, 586, 378, number(n * (120 + sliver) / 100) + " → " + number(Math.round(n * (120 + sliver) / 10) / 10, 1), p, 25);
     },
     {
       label: "Bir levhanın ölçülen uzunluğu",
       options: ["1,24 birim", "1,22 birim"],
       results: [
-        "Beş ayrı yuvarlama 6,0 verir. Tam toplamın sonda yuvarlanması 6,2 verir.",
-        "Beş ayrı yuvarlama yine 6,0 verir. Tam toplam 6,10 olduğu için sonda yuvarlama 6,1 verir.",
-      ],
-      captions: [
-        [],
-        [
-          "Her 1,22 birimlik levhanın 0,02 birimlik sarı artığını bul.",
-          "Tek tek onda bire yuvarlayınca beş levhanın da görünen boyu 1,2 olur.",
-          "Tam uzunluklar birleştirilince küçük artıklar 0,1 birim eder.",
-        ],
+        "Beş levhanın her birinde 0,04 birimi dışarıda bırakırsan toplam 6,0 çıkar. Yirmi küçük dilim 0,20 birim eder. Son aşamaya kadar bütün basamakları korursan sonuç 6,2 olur.",
+        "Her levhadaki 0,02 birimlik paydan toplam on dilim çıktı. Bu 0,10 birimlik farkı koruyunca beş levhanın toplamını 6,0 yerine 6,1 olarak yazarsın.",
       ],
     },
   );
@@ -1988,171 +2091,177 @@
   );
   add(
     "yuzde-egim-ve-egim-acisi",
-    "Bir rampanın iki ölçüsü",
-    "Bir rampayı menteşesinden kaldır. Yükselişin yatay ilerlemeye oranı ile açıölçerdeki yayın nasıl değiştiğini karşılaştır.",
+    "Rampanın ucunu yükselt",
+    "İki kule arasındaki yatay uzaklık 100 m. Sağdaki platform yükselirken turkuaz yolun boyu ile açıölçerin ibresini birlikte izle.",
     [
-      [
-        "Yatay mesafeyi sabitle",
-        "Tabanın iki ucu arasında 100 metre vardır. Yükseklik sıfırken rampa tabanla çakışır.",
-      ],
-      [
-        "Yükselişi büyüt",
-        "Elli metre yükselince eğim yüzde 50 olur. Yarım dik açıya varmak için daha fazla yükselmek gerekir.",
-      ],
-      [
-        "Yükselişten açıyı bul",
-        "Yükseliş de 100 metreye ulaştığında dik kenarlar eşittir. Yüzde 100 eğimin açısı 45 derecedir.",
-      ],
+      ["Tabanı ölç", "İki kuleyi birleştiren kesikli çizgi yatay uzaklık. Rampanın ucunu yukarı taşıdığında bu çizginin boyu değişiyor mu?"],
+      ["İki cetveli eşleştir", "Her çizgi aralığı 10 metre. Düşeydeki aralıkları sayıp yataydaki on aralığa böl. İbre aynı sayıyı mı gösteriyor?"],
+      ["Açıyı oku", "Yükselme ile yatay uzunluk eşit olunca üçgenin iki dar açısı da 45° olur. Yükselmeyi yarıya indirince açı da yarıya iniyor mu?"],
     ],
     (g, t) => {
-      const u = ease(t) * (g.choice ? 0.5 : 1),
-        origin = [176, 292],
-        x = 421,
-        y = 292 - 245 * u;
-      g.path([origin, [x, 292], [x, y]], grid, 2, pale, true);
-      for (let i = 0; i < 6; i++) {
-        const px = 176 + 49 * i;
-        g.line(px, 290, px, 300, muted, 2);
+      g.ctx.lineCap = "butt";
+      const rise = (g.choice ? 50 : 100) * ease(t);
+      const angle = Math.atan(rise / 100), y = 311 - 2.4 * rise;
+      const sky = g.ctx.createLinearGradient(0, 60, 0, 315);
+      sky.addColorStop(0, "#183046");
+      sky.addColorStop(1, "#67534d");
+      g.rect(33, 55, 382, 267, sky);
+      for (let i = 0; i < 15; i++) {
+        const h = 33 + (i * 41) % 70;
+        g.rect(33 + i * 25, 319 - h, 25, h, i % 2 ? "#283d4d" : "#304957");
+        for (let j = 0; j < 4; j++) g.rect(40 + i * 25, 326 - h + 10 * j, 6, 4, "#d5c29c66");
       }
-      g.line(176, 292, x, y, a, 6);
-      circle(g, 176, 292, 9, b);
-      g.line(x, 292, x, y, b, 4);
-      arc(g, 176, 292, 65, -Math.atan(u), 0, b);
-      caption(g, 295, 337, "100 m yatay", muted, 20);
-      caption(g, 593, 147, "%" + format(100 * u), b, 38);
-      caption(g, 593, 189, "eğim", muted, 18);
-      caption(g, 594, 251, format((180 / Math.PI) * Math.atan(u)) + "°", a, 34);
-      caption(g, 594, 291, "yatayla açı", muted, 18);
+      g.path([[64,311],[304,y],[304,311]], null, 0, "#1a6f72b0", true);
+      g.line(64, 314, 304, 314, p, 2);
+      g.line(304, 311, 304, 71, grid, 10);
+      g.line(304, 311, 304, y, b, 8);
+      for (let i = 0; i <= 10; i++) {
+        g.line(64 + i*24, 308, 64 + i*24, 323, p, 2);
+        g.line(298, 311-i*24, 314, 311-i*24, p, 2);
+      }
+      for (let i = 1; i <= 5; i++) g.line(64+40*i, 311-.4*i*rise, 64+40*i, 311, "#7bcac3", 3);
+      g.line(64,311,304,y,dark,14);
+      g.line(64,311,304,y,a,7);
+      g.rect(291,y-5,26,10,b);
+      circle(g,64,311,7,p);
+      caption(g,364,y+7,format(rise)+" m",b,19);
+      caption(g,219,36,"Rampa   "+format(Math.hypot(100,rise))+" m",a,23);
+      caption(g,185,363,"Yatay   100 m",p,23);
+      const ox = 502, oy = 270;
+      arc(g,ox,oy,164,-Math.PI/2,0,grid,12);
+      for (let i=0; i<=18; i++) {
+        const v = i*Math.PI/36, d = i%3 ? 153 : 144;
+        g.line(ox+d*Math.cos(v),oy-d*Math.sin(v),ox+169*Math.cos(v),oy-169*Math.sin(v),p,2);
+        if (!(i%3)) caption(g,ox+205*Math.cos(v),oy-205*Math.sin(v)+6,i*5+"°",muted,19);
+      }
+      arc(g,ox,oy,128,-angle,0,b,6);
+      g.line(ox,oy,ox+150,oy,muted,3);
+      arrow(g,ox,oy,ox+148*Math.cos(angle),oy-148*Math.sin(angle),a,15);
+      circle(g,ox,oy,8,p);
+      caption(g,592,323,"Eğim   %"+format(rise),b,25);
+      caption(g,592,368,"Açı   "+format(angle*180/Math.PI)+"°",a,27);
     },
     {
       label: "100 m yatayda son yükselme",
       options: ["100 metre", "50 metre"],
       results: [
-        "100 m yükselme ve 100 m yatay için eğim %100, açı 45° olur.",
-        "50 m yükselme ve 100 m yatay için eğim %50, açı yaklaşık 26,57° olur.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Rampanın ucunu 100 m yatayda 50 m yükselt.",
-          "Açıyı bulmak için 0,5 oranının arktanjantını al.",
-        ],
+        "Taban ve yükselme 100’er metre. Oran 1, yani eğim %100. İbre 45°’yi, eğik yolun uzunluğu yaklaşık 141,42 metreyi gösteriyor.",
+        "Yatayda 100 metreye karşılık 50 metre yükselme var. Eğim %50, açı yaklaşık 26,57°. Rampanın boyu yaklaşık 111,8 metre.",
       ],
     },
   );
   add(
     "baski-boyutunda-cizgi-olcek",
-    "Harita kâğıdıyla birlikte büyüyen ölçü",
-    "Bir baskıyı büyütürken ölçek çubuğunu haritayla birlikte veya ayrı boyutlandır. Kâğıt üzerindeki santimetreler değişse de sahadaki mesafe sabit kalır.",
+    "Ölçek haritaya yetişiyor mu?",
+    "Turkuaz güzergâh iki durak arasında köşe dönüyor. Baskı büyüdükçe sağda yolu düz bir şerit gibi ser ve altındaki iki kilometrelik ölçekle kıyasla.",
     [
-      [
-        "Kâğıdın iki izini bul",
-        "Alt çubuk iki kilometreyi gösterir. Üstteki güzergâhın her parçası aynı baskının içindedir.",
-      ],
-      ["Kopyayı büyüt", "Yol ve çubuk aynı katsayıyla uzar. Çubuğu yol boyunca zihninde yerleştir."],
-      [
-        "Ölçeği denetle",
-        "Başlangıçtaki 7 cm yol, 4 cm çubuğun 1,75 katıdır. Her büyütmede yol 3,5 kilometredir.",
-      ],
+      ["İki parçayı topla", "Yatay ve düşey yol parçaları ilk baskıda 4 cm ve 3 cm. Sağda bunları uç uca ekledik. Ölçek çubuğunun bir bölmesi bir kilometre."],
+      ["Kopyayı büyüt", "Haritayı iki yönde birlikte büyütüyoruz. Şerit üzerindeki beyaz işaret köşenin yerini gösteriyor. İşaret hâlâ iki kilometreye denk geliyor mu?"],
+      ["Yolun ucunu oku", "İki kilometrelik çubuğu sağa doğru tekrarladık. Yolun sonu hangi iki çizgi arasında? Okuduğun değeri ilk baskıyla karşılaştır."],
     ],
-    (g, t) => {
-      const scale = 1 + 0.18 * ease(t),
-        X = (n) => 395 + n * scale,
-        Y = (n) => 191 + n * scale;
-      box(g, X(-249), Y(-125), 498 * scale, 249 * scale, "#25444a", muted);
-      for (let i = -2; i <= 2; i++) {
-        g.path(
-          [
-            [X(-237), Y(25 * i - 25)],
-            [X(-149), Y(25 * i + 9)],
-            [X(-36), Y(25 * i - 16)],
-            [X(64), Y(25 * i - 3)],
-            [X(226), Y(25 * i + 35)],
-          ],
-          grid,
-          1.6,
-        );
+    (g,t) => {
+      g.ctx.lineCap = "butt";
+      const s = 1 + 0.18*t, k = g.choice ? 1 : s;
+      const cm = 38*s, km = 76*k;
+      const x = 194-2*cm, y = 197+1.5*cm;
+      g.ctx.save();
+      g.ctx.translate(x,y);
+      g.ctx.scale(cm/38,cm/38);
+      g.rect(-60,-164,272,214,"#dcd2b2");
+      for(let i=0;i<6;i++) for(let j=0;j<5;j++) {
+        const col = (i+j)%4===0 ? "#89ad87" : "#c1b99f";
+        g.rect(-54+i*44, -158+j*40,38,34,col);
       }
-      const pts = [
-        [-175, 5],
-        [-55, 5],
-        [-55, -45],
-        [125, -45],
-      ].map(([xx, yy]) => [X(xx), Y(yy)]);
-      g.path(pts, b, 5);
-      pts.forEach(([x, y]) => circle(g, x, y, 4, b));
-      const scaleX = g.choice ? (n) => 395 + n : X;
-      g.line(scaleX(-175), Y(77), scaleX(25), Y(77), p, 5);
-      for (let i = 0; i <= 4; i++) g.line(scaleX(-175 + 50 * i), Y(68), scaleX(-175 + 50 * i), Y(85), p, 2);
-      caption(g, scaleX(-75), Y(109), "2 km", p, 19);
-      caption(g, 400, 367, "Ölçekten okunan " + format(3.5 * (g.choice ? scale : 1)) + " km", b, 25);
+      g.path([[-58,-131],[-14,-111],[10,-67],[76,-33],[99,48]],"#6c99ad",16);
+      g.line(0,0,152,0,dark,14);
+      g.line(152,1,152,-114,dark,14);
+      g.line(0,0,152,0,a,7);
+      g.line(152,0,152,-114,blue,7);
+      for(const [u,v,col] of [[0,0,a],[152,0,p],[152,-114,blue]]) circle(g,u,v,8,col,dark);
+      g.ctx.restore();
+      caption(g,193,38,"Baskı   %"+format(s*100),p,23);
+      caption(g,194,365,"Yol   "+format(7*s)+" cm",a,23);
+      const left = 385;
+      caption(g,574,70,"Düzleştirilmiş yol",p,23);
+      g.rect(left,107,4*cm,29,a);
+      g.rect(left+4*cm,107,3*cm,29,blue);
+      g.line(left+4*cm,99,left+4*cm,143,p,4);
+      g.line(left+7*cm,101,left+7*cm,208,c,4);
+      for (let i=0;i<4;i++) {
+        const x0=left+i*km;
+        g.rect(x0,181,km,26,i%2?dark:b,i<2?b:muted,2);
+        g.line(x0,149,x0,181,muted,2);
+      }
+      for(let i=0;i<=4;i++) caption(g,left+i*km,237,i,p,20);
+      g.line(left,247,left+2*km,247,b,4);
+      g.line(left+4*km,181,left+4*km,207,muted,2);
+      caption(g,570,286,"2 km   ↔   "+format(4*k)+" cm",b,23);
+      caption(g,572,356,"Okunan   "+format(3.5*s/k)+" km",g.choice?c:a,26);
     },
     {
       label: "Çizgi ölçeği baskıda nasıl basılsın?",
       options: ["Haritayla birlikte", "Ayrı, eski boyda"],
       results: [
-        "Harita ve çizgi ölçek birlikte değişir. Güzergâh her baskıda 3,5 km okunur.",
-        "Ölçek eski boyda kalırken harita %18 büyüseydi okunan uzunluk 4,13 km olurdu. Gerçek güzergâh hâlâ 3,5 km’dir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Harita büyürken iki kilometrelik işareti eski fiziksel boyunda tut.",
-          "Artık aynı uzunluk için yanlış bir ölçek kullanılıyor. Okunan değerin neden arttığını izle.",
-        ],
+        "Yol 8,26 cm, ölçek çubuğu 4,72 cm oldu. Bölüm yine 1,75. Her çubuk 2 km’yi gösterdiği için yol 3,5 km okunuyor.",
+        "Yol 8,26 cm oldu ama çubuk 4 cm kaldı. Hesap 4,13 km veriyor. Yerinde duran aynı yolun uzunluğunu 630 metre fazla okudun.",
       ],
     },
   );
   add(
     "koordinat-farkindan-semt-acisi",
-    "Pusulanın sağı ve solu",
-    "Kuzeyi sabit tutup hedefi doğuya veya batıya kaydır. Kuzeyden saat yönünde dönen yayın neden farklı bir sayı verdiğini izle.",
+    "Kuzeyi geçince sayı neden sıçrar?",
+    "Hedefin işaretini sağdaki kareli haritada bul. Pusulada kuzeyden başlayıp saat yönünde dön. İbre hedefin doğrultusuna ne zaman gelecek?",
     [
-      [
-        "Kuzeye yönel",
-        "Hedef başlangıcın 100 metre kuzeyindedir. İbre kuzeyle çakışırken semt açısı sıfırdır.",
-      ],
-      [
-        "Yanal farkı ekle",
-        "Seçtiğin yönde 100 metre ekle. Düşey ve yatay farklar bir dik üçgenin kenarlarını oluşturur.",
-      ],
-      [
-        "Yayı kuzeyden say",
-        "Doğu seçilirse sağ üstte 45°, batı seçilirse sol üstte 315° okunur. İki hedefin de kuzey bileşeni aynıdır.",
-      ],
+      ["Kuzeyi bul", "Hedef her iki haritada da başlangıcın 100 metre kuzeyinde. Doğuya olan uzaklık hangi renkteki okla gösteriliyor?"],
+      ["Yayı say", "Pusulanın her uzun çizgisi 45° aralığı işaretliyor. Sarı yay uzarken sağdaki ince beyaz ışının hareketini izle."],
+      ["Aynadaki hedef", "Doğu bileşeninin işaretini değiştir. Hedeflerin kuzey çizgisine uzaklıkları eşit. Kuzeyden saat yönünde ölçülen iki açının toplamını bul."],
     ],
-    (g, t) => {
-      const sign = g.choice === 1 ? -1 : 1,
-        e = sign * ease(t),
-        cx = 399,
-        cy = 208,
-        dx = 108 * e,
-        dy = -108,
-        ang = Math.atan2(e, 1),
-        sweep = ang < 0 ? 2 * Math.PI + ang : ang;
-      circle(g, cx, cy, 145, dark, grid);
-      for (let i = 0; i < 32; i++) {
-        const h = (i * Math.PI) / 16;
-        g.line(
-          cx + Math.cos(h) * 137,
-          cy + Math.sin(h) * 137,
-          cx + Math.cos(h) * 145,
-          cy + Math.sin(h) * 145,
-          muted,
-          i % 4 ? 1 : 3,
-        );
+    (g,t) => {
+      g.ctx.lineCap = "butt";
+      const sign = g.choice ? -1 : 1;
+      const deg = t * (g.choice ? 315 : 45), rad = deg*Math.PI/180;
+      const xy = (u,v,d,angle) => [u+d*Math.sin(angle),v-d*Math.cos(angle)];
+      circle(g,187,192,136,dark,muted);
+      for(let j=0;j<72;j++){
+        const v=j*Math.PI/36;
+        g.line(...xy(187,192,j%9 ? 124:112,v),...xy(187,192,134,v),j%9 ? grid : p,3);
       }
-      caption(g, cx, 47, "K", p, 22);
-      caption(g, 581, 215, "D", muted, 20);
-      caption(g, 217, 215, "B", muted, 20);
-      g.line(cx, cy, cx, cy + dy, muted, 2);
-      g.line(cx, cy + dy, cx + dx, cy + dy, b, 3);
-      arc(g, cx, cy, 55, -Math.PI / 2, -Math.PI / 2 + sweep, b, 5);
-      arrow(g, cx, cy, cx + dx, cy + dy, a, 12);
-      circle(g, cx, cy, 6, p);
-      caption(g, 400, 383, "Semt açısı " + format((sweep * 180) / Math.PI) + "°", a, 21);
+      for(let j=0;j<8;j++){
+        const v=j*Math.PI/4;
+        g.path([[187,192],xy(187,192,16,v-.38),xy(187,192,j%2?72:102,v),xy(187,192,16,v+.38)],null,0,j%2 ? grid : pale,true);
+      }
+      ["K","D","G","B"].forEach((s,j)=>{
+        const [x,y]=xy(187,192,157,j*Math.PI/2);
+        caption(g,x,y+6,s,j?muted:a,21);
+      });
+      arc(g,187,192,110,-Math.PI/2,rad-Math.PI/2,b,6);
+      arrow(g,187,192,...xy(187,192,115,rad),b,14);
+      circle(g,187,192,8,p);
+      circle(g,...xy(187,192,134,sign*Math.PI/4),7,a);
+      caption(g,187,388,"Dönüş   "+format(deg)+"°",b,25);
+      const ox=574,oy=203;
+      box(g,419,48,310,310,"#172d38");
+      for(let i=-3;i<=3;i++){
+        g.line(ox+i*50,53,ox+i*50,353,grid);
+        g.line(424,oy+i*50,724,oy+i*50,grid);
+      }
+      caption(g,ox,32,"Kuzey   +100 m",a,22);
+      arrow(g,ox,oy,ox,oy-100,a,12);
+      arrow(g,ox,oy-100,ox+100*sign,oy-100,blue,12);
+      g.line(ox,oy,ox+100*sign,oy-100,"#639690",3);
+      g.line(ox,oy,...xy(ox,oy,144,rad),p,4);
+      circle(g,ox,oy,6,p);
+      circle(g,ox+100*sign,oy-100,11,dark,a);
+      circle(g,ox+100*sign,oy-100,5,a);
+      caption(g,ox,387,"Doğu   "+(g.choice ? "−" : "+")+"100 m",blue,22);
+    },
+    {
+      label: "Hedefin yönü",
+      options: ["Doğuya taşı", "Batıya taşı"],
+      results: [
+        "İki kare kuzey, iki kare doğu. İbre 45° dönünce ilk uzun çizgide hedefi buldu. Doğrultu kuzeydoğu.",
+        "İki kare kuzey, iki kare batı. Hedef kuzeybatıda. Saat yönünde yedi tane 45°’lik aralık geçtin. Semt açısı 315°.",
+      ],
     },
   );
   scenes["koordinat-farkindan-semt-acisi"].choices = {
@@ -2240,52 +2349,60 @@
   );
   add(
     "raster-hucrelerinde-kiyi-siniri",
-    "Su çizgisi karelere dönüşürken",
-    "Kıyı sessizce ilerlerken haritanın neden bir hücreyi bir anda suya çevirdiğini iki şerit üzerinde karşılaştır.",
+    "Su ilerliyor, harita neden bekliyor?",
+    "Kıyıya dik, 10 metre genişliğinde bir şeride yukarıdan bak. Üst sırada su ilerliyor. Alt sırada haritacı her kareyi tek renge boyuyor.",
     [
-      ["Dört hücreyi tanı", "Karelerin her kenarı 10 metredir. Üst sıradaki kıyı her ara konumu alabilir."],
-      [
-        "Seçilen eşiği geç",
-        "Alt sıradaki bir kare, gerçek su alanı kendi alanının en az yarısına ulaştığında su sınıfına geçer.",
-      ],
-      [
-        "Basamakları say",
-        "Dört kare de dolunca temsil edilen alan 400 metrekaredir. Aradaki konumlarda sınıflandırma gerçek kıyının ayrıntısını kaybeder.",
-      ],
+      ["Kıyıyı bul", "Karelerin bir kenarı 10 metre. Su soldan sağa ilerliyor. Sarı kesikler bir hücrenin su sayılması için kıyının ulaşması gereken çizgileri gösteriyor."],
+      ["Eşiği izle", "İkinci karenin altındaki renge bak. Sınır tam sarı çizgiye gelince kare ne renk oluyor? Bu anda üst sıra hâlâ iki renkli."],
+      ["İki alanı ayır", "Son karede kıyı üçüncü hücrenin 6 metre içine girdi. Su sayılan tam hücreleri sayıp 100 ile çarp. Gerçekte kaç metrekare su var?"],
     ],
-    (g, t) => {
-      const left = 186,
-        w = 103,
-        threshold = g.choice ? 0.75 : 0.5,
-        wet = 4 * ease(t);
-      caption(g, 400, 44, "Sürekli kıyı", p);
-      caption(g, 400, 231, g.choice ? "En az %75 su" : "En az %50 su", p);
-      for (let i = 0; i < 4; i++) {
-        const f = clamp(wet - i),
-          x = left + i * w;
-        box(g, x, 66, w, 98, "#504b40", muted);
-        if (f > 0) g.rect(x, 66, f * w, 98, "#3c7997");
-        g.line(x + w * threshold, 71, x + w * threshold, 158, grid, 1);
-        box(g, x, 252, w, 78, f >= threshold ? "#3c7997" : "#504b40", muted);
-        caption(g, x + w / 2, 298, f >= threshold ? "su" : "kara", p, 18);
+    (g,t) => {
+      g.ctx.lineCap = "butt";
+      g.ctx.lineJoin = "bevel";
+      const x = 6 + 20*t, ratio = g.choice ? 0.75 : 0.5;
+      const count = Math.floor(x/10+1-ratio+1e-10);
+      const ox = 46, edge = ox + x*12.8;
+      const water = g.ctx.createLinearGradient(0,48,0,188);
+      water.addColorStop(0,"#286891");
+      water.addColorStop(1,"#389caa");
+      g.rect(ox,48,512,128,"#987747");
+      for (let j=0;j<34;j++) {
+        const X=55+(j*153)%490, Y=62+(j*53)%101;
+        circle(g,X,Y,4+j%6,j%2 ? "#637341":"#576439");
+        circle(g,X-2,Y-2,3,"#abc26d");
       }
-      g.line(left + w * wet, 54, left + w * wet, 179, a, 4);
-      caption(g, 400, 373, Math.min(4, Math.floor(wet + 1 - threshold)) * 100 + " m² su sınıfında", a, 24);
+      g.rect(ox,48,x*12.8,128,water);
+      for (let j=0;j<25;j++){
+        const X=ox+8+(j*67+t*55)%500,Y=56+(j*77)%115;
+        if (X+21 < edge) g.path([[X,Y],[X+9,Y-2],[X+19,Y]],"#8cdce3",2);
+      }
+      g.line(edge,48,edge,176,p,5);
+      for(let j=0;j<4;j++){
+        const X=ox+128*j;
+        g.rect(X,48,128,128,null,dark,3);
+        g.ctx.setLineDash([9,6]);
+        g.line(X+128*ratio,48,X+128*ratio,176,b,4);
+        g.ctx.setLineDash([]);
+        for(let k=1;k<10;k++) g.line(X+12.8*k,164,X+12.8*k,175,p,2);
+        const fraction = clamp(x/10-j);
+        caption(g,X+64,206,"%"+format(100*fraction),p,22);
+        box(g,X,221,128,128,j<count?"#246a8c":"#785630",dark);
+        caption(g,X+64,293,j<count?"Su":"Kara",p,24);
+      }
+      caption(g,185,31,"Kıyı   "+format(x)+" m",a,21);
+      caption(g,492,31,"Eşik   %"+100*ratio,b,21);
+      caption(g,672,101,"Gerçek",muted,21);
+      caption(g,672,143,format(x*10)+" m²",a,25);
+      caption(g,672,273,"Harita",muted,21);
+      caption(g,672,315,100*count+" m²",b,25);
+      caption(g,302,382,"Her hücre   10 m × 10 m",muted,22);
     },
     {
       label: "Bir hücrenin su sayılma payı",
       options: ["En az yarısı", "En az dörtte üçü"],
       results: [
-        "Su çizgisi bir hücrenin yarısına gelince alttaki sınıf hemen suya geçer.",
-        "Dörtte üç eşiği geçişi geciktirir. Yarıdan fazla su içeren bir hücre bu kuralla hâlâ kara sayılabilir.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Su çizgisini bir hücrenin yarısından öteye geçir. Sınıfı değiştirmek için bu kez %75 gerekir.",
-          "Hareketin sonunda bütün hücreler bütünüyle su doludur. Ara karelerdeki sınıf geçişlerini karşılaştır.",
-        ],
+        "Üçüncü hücrenin %60’ı su. Yarı eşiğini geçtiği için üç tam hücre, yani 300 m² su görüyorsun. Gerçek alan 260 m². Harita 40 m² fazla gösteriyor.",
+        "Üçüncü hücrenin %60’ı su. %75’e ulaşmadığı için haritada yalnız iki tam hücre, yani 200 m² su var. Gerçek alanı 60 m² eksik okudun.",
       ],
     },
   );
@@ -2347,191 +2464,174 @@
   );
   add(
     "mercator-izdusumunde-yerel-alan",
-    "Küçük bir mührün haritadaki büyümesi",
-    "Küre üzerindeki küçük, dairesel bir arazi parçasını kuzeye taşı. Aynı yerel alanın Mercator haritasındaki izi iki yönde birden büyür.",
+    "Kuzeye taşınan mührün izi",
+    "Küresel Dünya modelinde küçük bir mührü ekvatordan kuzeye taşı. Sağda Mercator haritasındaki izin büyütülmüş ayrıntısı var. Çapı ile alanını ayrı ayrı ölç.",
     [
-      [
-        "Ekvatorda mühürle",
-        "Küçük daireyi başlangıç birimi kabul et. Soldaki kürede çember enlemi, sağdaki mühür haritadaki yerel büyütmeyi gösterir.",
-      ],
-      [
-        "Enlemi yükselt",
-        "Merkez 60 derece kuzeye ilerlerken yerel uzunluk çarpanı 1 / cos φ olur. Küçük mührün iki doğrultusu aynı oranda büyür.",
-      ],
-      [
-        "Alanı karşılaştır",
-        "60 derecede uzunluk iki, alan dört katına çıkar. Mührün dairesel kalışı yerel açıların korunmasını görünür kılar.",
-      ],
+      ["Başlangıç izini sakla", "Ekvator üzerindeki iki komşu meridyen arasını ölç. Sağdaki kesikli daire başlangıç izini gösteriyor."],
+      ["Paraleli kısalt", "Küre üzerinde aynı iki meridyen arasındaki uzaklık kuzeye gittikçe azalıyor. Haritada meridyen aralıkları sabit tutulursa bu uzaklık ne kadar büyütülmeli?"],
+      ["İki boyutu say", "Sağdaki damganın yatay ve düşey çaplarını kesikli daireninkilerle karşılaştır. İki büyütme oranını çarpınca hangi sayıyı buluyorsun?"],
     ],
-    (g, t) => {
-      const u = ease(t),
-        latitude = g.choice ? 45 : 60,
-        phi = ((Math.PI * latitude) / 180) * u,
-        cx = 212,
-        cy = 184,
-        r = 111,
-        k = 1 / Math.cos(phi);
-      const globe = g.ctx.createRadialGradient(cx - r * 0.38, cy - r * 0.43, 0, cx, cy, r);
-      globe.addColorStop(0, "#3a6771");
-      globe.addColorStop(0.72, "#254956");
-      globe.addColorStop(1, "#152c3c");
-      circle(g, cx, cy, r, globe, muted);
-      for (const q of [0.28, 0.64]) ellipse(g, cx, cy, r * q, r, null, grid);
-      for (let i = -2; i <= 2; i++) {
-        const ph = (i * Math.PI) / 6,
-          yy = cy - r * Math.sin(ph);
-        g.line(cx - r * Math.cos(ph), yy, cx + r * Math.cos(ph), yy, grid, 2);
+    (g,t) => {
+      const lat = (g.choice?45:60)*t, rad=lat*Math.PI/180;
+      const scale = 1/Math.cos(rad), ox=192,oy=190,r=137;
+      const shade = g.ctx.createRadialGradient(144,127,10,ox,oy,143);
+      shade.addColorStop(0,"#327484");
+      shade.addColorStop(1,"#17334d");
+      circle(g,ox,oy,r,shade,blue);
+      for(let j=1;j<6;j++) ellipse(g,ox,oy,r*Math.sin(j*Math.PI/12),r,null,"#6ca5ba");
+      g.line(ox,oy-r,ox,oy+r,blue,2);
+      for(let j=-5;j<=5;j++){
+        const v=j*Math.PI/12, dx=r*Math.cos(v), h=oy-r*Math.sin(v);
+        g.line(ox-dx,h,ox+dx,h,j?"#6ca5ba":p,1.5);
       }
-      const yy = cy - r * Math.sin(phi);
-      g.line(cx - r * Math.cos(phi), yy, cx + r * Math.cos(phi), yy, b, 2);
-      circle(g, cx, yy, 7, b);
-      caption(g, cx, 345, format(u * latitude) + "° kuzey", b, 22);
-      arrow(g, 361, 184, 435, 184, muted);
-      circle(g, 573, 184, 51 * k, "#24484d", a);
-      circle(g, 573, 184, 51, null, muted);
-      g.line(573, 184, 573 + 51 * k, 184, b, 3);
-      circle(g, 573, 184, 4, p);
-      caption(g, 573, 345, format(k * k) + " kat alan", a, 24);
+      const yy = oy-r*Math.sin(rad), xx = r*Math.cos(rad);
+      g.line(ox-xx,yy,ox+xx,yy,b,3);
+      for (const sign of [-1,1]) circle(g,ox+sign*xx*.5,yy,5,p,dark);
+      circle(g,ox,yy,8,c,dark);
+      g.ctx.setLineDash([5,6]);
+      g.line(ox+xx,yy,405,yy,muted,2);
+      g.line(405,yy,464,oy,muted,2);
+      g.ctx.setLineDash([]);
+      const cx=596, radius=54*scale;
+      circle(g,cx,oy,radius,"#205b5f",a);
+      g.line(cx-radius,oy,cx+radius,oy,b,3);
+      g.line(cx,oy-radius,cx,oy+radius,b,3);
+      g.ctx.setLineDash([5,5]);
+      circle(g,cx,oy,54,null,p);
+      g.ctx.setLineDash([]);
+      circle(g,cx,oy,5,p);
+      for(const sign of [-1,1]) {
+        g.line(cx+sign*radius,oy-8,cx+sign*radius,oy+8,b,3);
+        g.line(cx-8,oy+sign*radius,cx+8,oy+sign*radius,b,3);
+      }
+      caption(g,ox,34,"Enlem   "+format(lat)+"°",p,23);
+      caption(g,cx,34,"Haritada küçük bir alan",p,22);
+      caption(g,ox,374,"Haritada çap   × "+format(scale),b,24);
+      caption(g,cx,374,"Haritada alan   × "+format(scale*scale),a,26);
     },
     {
       label: "Mührün ulaşacağı enlem",
       options: ["60° kuzey", "45° kuzey"],
       results: [
-        "60° kuzeyde yerel uzunluk ölçeği 2, küçük dairenin haritadaki alan katsayısı 4’tür.",
-        "45° kuzeyde uzunluk ölçeği √2 olduğundan alan iki kat görünür.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Mührü 45. kuzey paraleline taşı.",
-          "Bu enlemde 1/cos²45° = 2 olur. Küçük bir yüzey parçasının gerçek alanı değişmez.",
-        ],
+        "60°’de aynı iki meridyen arasındaki paralel yayı ekvatordakinin yarısı kadar. Haritadaki yerel çap iki katına, dairenin alanı dört katına çıktı.",
+        "45°’de yerel uzunluklar ekvatora göre √2 katına çıktı. İki çap da aynı oranda büyüdüğü için alan iki katına çıktı.",
       ],
     },
   );
   add(
     "kapali-guzergahta-kapanmazlik",
-    "Son kazık başlangıca dönüyor mu?",
-    "Kapalı bir güzergâhı yürüyüp son ölçülen konumu başlangıçla karşılaştır. Küçük açıklığı büyüteçte iki bileşene ayır.",
+    "Başlangıç kazığı yerinde mi?",
+    "Dört kenarlı bir bahçenin çevresini ölç. Sol tarafta hesaplanan yol çiziliyor. Büyüteçte, son ölçüme göre varacağın yer ile ilk kazık arasındaki açıklığı gör.",
     [
-      [
-        "İlk kazıktan çık",
-        "Patika üzerinde ilerleyen işaret ölçülen güzergâhı gösterir. Başlangıçtaki altın halka yerinde kalır.",
-      ],
-      [
-        "Son noktayı büyüt",
-        "Ölçülen dönüş ilk kazığın biraz doğusunda ve kuzeyindedir. Sağdaki görüntü bu küçük bölgeyi büyütür.",
-      ],
-      ["Köşegeni ölç", "Doğuda 3, kuzeyde 4 metre fark vardır. Doğrudan uzaklık √(3² + 4²) = 5 metredir."],
+      ["Bir köşeden başla", "Sarı kazık başlangıç noktası. Doğuya 103, ardından kuzeye 100 metre ölçtün. Köşedeki yön değişimini izle."],
+      ["Geri dön", "Batıya 100 metre ölçtüğünde doğu yönünde hangi fark kaldı? Son kenarı güneye doğru izlerken bu farkı kapatabilir misin?"],
+      ["Açıklığı büyüt", "Son nokta ile başlangıç neredeyse üst üste. Büyüteçte yatay ve düşey farkları oku. En kısa bağlantı hangi çizgi?"],
     ],
-    (g, t) => {
-      const pts = [
-        [151, 241],
-        [111, 120],
-        [260, 72],
-        [345, 176],
-        [253, 279],
-        [157, g.choice ? 241 : 233],
-      ];
-      g.path(pts, grid, 3);
-      const f = 5 * part(t, 0, 0.74),
-        i = Math.min(4, Math.floor(f)),
-        v = f - i,
-        end = [mix(pts[i][0], pts[i + 1][0], v), mix(pts[i][1], pts[i + 1][1], v)];
-      g.path([...pts.slice(0, i + 1), end], a, 4);
-      circle(g, 151, 241, 13, null, b);
-      circle(g, ...end, 5, a);
-      caption(g, 232, 348, "Ölçülen yürüyüş", muted, 19);
-      circle(g, 569, 193, 119, dark, muted);
-      const z = ease(part(t, 0.55, 1)),
-        x = 530 + 60 * z,
-        y = 242 - (g.choice ? 0 : 80) * z;
-      g.line(530, 242, x, 242, b, 3);
-      g.line(x, 242, x, y, blue, 3);
-      g.line(530, 242, x, y, a, 4);
-      circle(g, 530, 242, 6, b);
-      circle(g, x, y, 6, a);
-      if (z > 0.65) {
-        caption(g, 557, 268, "3 m", b, 17);
-        caption(g, 623, 212, g.choice ? "0 m" : "4 m", blue, 17);
+    (g,t) => {
+      g.ctx.lineCap = "butt";
+      const north = g.choice ? 0 : 4;
+      const points = [[0,0],[103,0],[103,100],[3,100],[3,north]];
+      const project = ([x,y]) => [64+2.36*x,316-2.36*y];
+      const now = Math.max(0, Math.ceil(4*t)-1), phase = 4*t-now;
+      g.rect(35,57,307,287,"#273f3c");
+      for(let k=0;k<11;k++){
+        g.line(51+k*26,67,51+k*26,331,"#44615a",2);
+        for(let j=0;j<8;j++) circle(g,65+k*26,81+33*j,7+(k+j)%3,"#38594c");
       }
-      caption(g, 574, 348, "Açıklık " + format((g.choice ? 3 : 5) * z) + " m", a, 22);
+      for(let j=0;j<4;j++){
+        const [x,y] = project(points[j]), [X,Y] = project(points[j+1]);
+        const u = clamp(4*t-j);
+        g.line(x,y,X,Y,"#72988f",3);
+        if (u) g.line(x,y,mix(x,X,u),mix(y,Y,u),a,5);
+        circle(g,x,y,6,j?p:b,dark);
+      }
+      const [x,y] = project(points[now]), [X,Y] = project(points[now+1]);
+      circle(g,mix(x,X,phase),mix(y,Y,phase),8,c,dark);
+      circle(g,68,310,28,null,b);
+      g.ctx.setLineDash([7,6]);
+      g.line(96,310,472,272,b,2);
+      g.ctx.setLineDash([]);
+      circle(g,573,192,126,dark,b);
+      const ox=529,oy=238, ex=619,ey=oy-north*30;
+      for(let i=0;i<=3;i++) g.line(ox+30*i,95,ox+30*i,263,grid,2);
+      for(let i=0;i<=4;i++) g.line(501,oy-30*i,648,oy-30*i,grid,2);
+      g.line(ox,oy,ex,oy,blue,6);
+      if (north) g.line(ex,oy,ex,ey,a,6);
+      g.ctx.setLineDash([6,4]);
+      g.line(ox,oy,ex,ey,p,3);
+      g.ctx.setLineDash([]);
+      circle(g,ox,oy,8,b);
+      circle(g,ex,ey,8,c);
+      caption(g,574,272,"3 m",blue,20);
+      caption(g,652,180,north+" m",a,20);
+      caption(g,189,35,"Ölçülen güzergâh",p,23);
+      caption(g,576,35,"Son nokta yakından",p,23);
+      const distances = [103,100,100,100-north];
+      caption(g,188,381,["Doğu","Kuzey","Batı","Güney"][now]+"   "+format(phase*distances[now])+" m",a,23);
+      caption(g,575,376,t<1?"Son kenar   "+(100-north)+" m":"Açıklık   "+Math.hypot(3,north)+" m",b,24);
     },
     {
       label: "Son noktada ölçülen kuzey farkı",
       options: ["4 metre", "0 metre"],
       results: [
-        "3 m doğu ve 4 m kuzey farkı birlikte 5 m açıklık verir.",
-        "Kuzey farkı sıfıra düşünce yalnız 3 m doğu açıklığı kalır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Son kazığın başlangıçla kuzey koordinatı aynıdır. Büyüteçteki mavi düşey çizgi kapanır.",
-          "Kalan açıklığı yalnız doğu bileşeni belirler.",
-        ],
+        "Doğuda 3, kuzeyde 4 metre fark kaldı. Büyüteçteki kesikli köşegenin boyu √(3² + 4²) = 5 metre. Hangi ölçümde hata olduğunu bu sonuç tek başına söylemez.",
+        "Son kenarı 100 metre ölçtün. Kuzey ve güney bileşenleri birbirini götürdü. Hesaplanan konum kazığın 3 metre doğusunda kaldı.",
       ],
     },
   );
   add(
     "arazi-profilinde-dusey-abarti",
-    "Bir vadiyi kâğıt üzerinde dikleştir",
-    "Aynı yürüyüşün yatay uzaklıklarını kilitle. Yalnız düşey ölçeği açınca yamaçların görünüşü değişir.",
+    "Yamaç kâğıtta nasıl dikleşir?",
+    "Bir tepenin kesitini yatayda sabitle. Düşey ölçeği açarken çizgi ilk hâlinden uzaklaşıyor. Evin altındaki ilk yamacın açısını izle.",
     [
-      [
-        "Gerçek oranı kur",
-        "İşaretli ilk dilim yatayda 100 birime karşı 10 birim yükselir. İki eksenin ölçeği eşittir.",
-      ],
-      ["Düşey ekseni aç", "Her örneğin yatay yeri sabit kalır. Düşeydeki farklar aynı katsayıyla büyütülür."],
-      [
-        "Göze görünen açıyı ölç",
-        "Dört kat abartıda çizilen eğim yüzde 40, açısı yaklaşık 21,8 derecedir. Arazinin gerçek eğimi yüzde 10 olarak kalır.",
-      ],
+      ["İlk yamacı seç", "Sarı uçlar arasında yatay uzaklık 100 metre, yükseklik farkı 10 metre. Kesikli beyaz çizgi ilk profili saklıyor."],
+      ["Ekseni uzat", "Sarı üçgenin tabanını cetvelde ölç. Taban aynı kalırken yüksekliğin kaç katına çıktığını sağdaki çubuklarda say."],
+      ["Gerçek eğime dön", "Çizimdeki yükselme oranını düşey büyütme çarpanına böl. Bulduğun oran, araziyi ilk kez çizdiğindeki değerle uyuşuyor mu?"],
     ],
-    (g, t) => {
-      const k = 1 + (g.choice ? 1 : 3) * ease(t),
-        x = [91, 241, 350, 475, 588, 698],
-        h = [0, 15, 10, 25, 20, 39],
-        base = 279,
-        pts = x.map((v, i) => [v, base - k * h[i]]);
-      g.line(74, base, 730, base, grid, 2);
-      g.path([...pts, [698, 308], [91, 308]], muted, 2, pale, true);
-      g.path(
-        x.map((v, i) => [v, base - h[i]]),
-        blue,
-        2,
-      );
-      x.forEach((v, i) => {
-        g.line(v, base - h[i], v, base - k * h[i], grid, 1);
-        circle(g, v, base - k * h[i], 4, p);
-      });
-      g.line(...pts[0], ...pts[1], b, 5);
-      caption(g, 400, 62, "Düşey ölçek × " + format(k), b, 24);
-      caption(
-        g,
-        400,
-        355,
-        "İlk yamacın çizimdeki açısı " + format((Math.atan(0.1 * k) * 180) / Math.PI) + "°",
-        a,
-        22,
-      );
+    (g,t) => {
+      const k=1+(g.choice?1:3)*ease(t);
+      const ground = [[0,0],[100,10],[128,17],[152,13],[184,20],[220,6],[256,9]];
+      const coords = factor=>ground.map(([x,y])=>[39+2*x,266-2*factor*y]);
+      const pts = coords(k), [peakX,peakY]=pts[1];
+      const sky=g.ctx.createLinearGradient(0,56,0,298);
+      sky.addColorStop(0,"#20405c");
+      sky.addColorStop(1,"#88685c");
+      g.rect(31,56,533,242,sky);
+      circle(g,499,103,21,b);
+      g.path([[39,298],...pts,[551,298]],null,0,"#376555",true);
+      for(const j of [2,3,4,5,6]){
+        const [x,y]=pts[j];
+        g.line(x,y,x,y-16,p,3);
+        g.path([[x-10,y-9],[x,y-35],[x+10,y-9]],null,0,"#7ab894",true);
+      }
+      g.rect(peakX-13,peakY-25,26,25,p);
+      g.rect(peakX-4,peakY-16,8,16,dark);
+      g.path([[peakX-19,peakY-25],[peakX,peakY-42],[peakX+19,peakY-25]],null,0,c,true);
+      g.path(pts,a,4);
+      g.path([[39,266],[peakX,peakY],[239,266]],b,3,"#b7944947",true);
+      g.ctx.setLineDash([7,5]);
+      g.path(coords(1),p,2);
+      g.ctx.setLineDash([]);
+      circle(g,39,266,6,b);
+      circle(g,peakX,peakY,6,b);
+      for(let j=0;j<=10;j++)g.line(39+20*j,270,39+20*j,j%5===0?294:281,p,2);
+      caption(g,139,326,"100 m",p,21);
+      for (const [x,v,col] of [[633,1,p],[727,k,b]]) {
+        g.rect(x-19,266-38*v,38,38*v,col);
+        for(let j=1;j<v;j++) g.line(x-20,266-j*38,x+20,266-j*38,dark,2);
+        caption(g,x,299,"×"+format(v),col,21);
+      }
+      caption(g,298,35,"Düşey büyütme   ×"+format(k),p,23);
+      caption(g,679,92,"Yükseklik",muted,20);
+      caption(g,171,373,"Arazide   %10",p,22);
+      caption(g,552,373,"Çizimde   %"+format(10*k)+"   ·   "+format(Math.atan(k/10)*180/Math.PI)+"°",b,25);
     },
     {
       label: "Çizimin son düşey büyütmesi",
-      options: ["4 kat", "2 kat"],
+      options: ["4 kat","2 kat"],
       results: [
-        "%10’luk ilk yamaç dört kat düşey abartıyla yaklaşık 21,8° görünür.",
-        "İki kat düşey abartıda açı yaklaşık 11,31° görünür. Arazideki gerçek eğim yine %10’dur.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Yatay mesafeyi sabit bırakıp kot farklarını iki katına çıkar.",
-          "Çizimde ilk yamacın eğim oranı 0,2’dir. Bu, arazideki eğimin iki katıdır.",
-        ],
+        "İlk yamacın gerçek eğimi %10. Düşey uzunlukları dört katına çıkarınca görünen eğim %40, görünen açı yaklaşık 21,80° oldu.",
+        "Gerçek eğim yine %10. Çizimde yükseklik iki katına çıkınca görünen eğim %20 oldu. Bu oran yaklaşık 11,31°’ye karşılık gelir.",
       ],
     },
   );

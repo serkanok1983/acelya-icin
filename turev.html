@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Türev: Kesenden Teğete (Limit Laboratuvarı)</title>
-  <meta name="description" content="Duran bir fotoğrafın hızı olur mu? Türev, sıfıra yaklaşan ama sıfır olmayan bir adımla eğimi yakalar; bilgisayar ise o adımı fazla küçültünce yanılmaya başlar.">
+  <meta name="description" content="Bir vagonun iki fotoğrafından anlık hızına ulaş. Zaman aralığı daraldıkça tahminin ne zaman iyileştiğini, ekrandaki hesabın ne zaman bozulduğunu gözle.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .lab {
@@ -129,9 +129,9 @@
 
 <div class="app-content">
   <h1>Türev: Kesenden Teğete (Limit Laboratuvarı)</h1>
-  <p class="hint">Kesen, eğri üzerindeki iki noktadan geçer; h küçüldükçe eğimi D<sub>h</sub>, teğetin eğimi f′(a)'ya yaklaşır. A'yı grafikte sürükle, «h → 0» ile h'yi her çeyrek saniyede yarıya indir; hata grafiği, çok küçük h'de kayan nokta yuvarlamasının hatayı yeniden büyüttüğünü gösterir.</p>
+  <p class="hint">İki fotoğraf arasındaki süreyi kısalt. Rayda ölçtüğün ortalama hızın grafikteki teğet eğimine nasıl yaklaştığını incele.</p>
 
-  <div class="lab" id="lab">
+  <div class="lab" id="lab" style="scroll-margin-top:calc(var(--topbar-h,56px) + 12px)">
     <div class="lab-stage">
       <canvas id="graphCanvas" class="plot graph-canvas" width="900" height="600" role="img" aria-label="Fonksiyon grafiği: eğri, A ve B noktaları, kesen, kesikli teğet ve eğim üçgeni; h çok küçükken büyüteç penceresi açılır"></canvas>
       <p class="legend">
@@ -177,6 +177,7 @@
           <input type="range" id="aRange" min="-2.5" max="2.5" step="0.01" value="1">
         </div>
         <div class="field">
+          <p id="railReading" hidden><span></span> <a id="toArea" href="integral.html#panel-t1">Hızdan yolu bul</a></p>
           <label for="hRange">Adım |h| (logaritmik) <output id="hOut" for="hRange">1</output></label>
           <input type="range" id="hRange" min="-12" max="0.3" step="0.05" value="0">
         </div>
@@ -1252,6 +1253,13 @@
     v = Number((Math.round(v / 0.01) * 0.01).toFixed(2));
     ui.a.value = String(v);
     ui.aOut.textContent = v.toFixed(2);
+    const box = $("railReading");
+    box.hidden = state.fn !== "sq" || v < 0 || v > 2;
+    if (!box.hidden) {
+      const show = n => n.toLocaleString("tr-TR", {maximumFractionDigits:4});
+      box.querySelector("span").textContent = "Vagon "+show(v)+" s anında "+show(v*v)+" m konumunda. Anlık hız "+show(2*v)+" m/s.";
+      $("toArea").href = "integral.html?saniye="+v+"#panel-t1";
+    }
     if (v === state.a) return false;
     state.a = v;
     return true;
@@ -1482,6 +1490,9 @@
     requestAnimationFrame(frame);
   }
 
+  const railTime = new URLSearchParams(location.search).get("saniye");
+  const validTime = railTime !== null && /^(?:[01](?:\.\d{1,2})?|2(?:\.0{1,2})?)$/.test(railTime);
+  if (validTime) state.a = Number(railTime);
   ui.func.value = state.fn;
   ui.formula.value = state.kind;
   applyFunction();

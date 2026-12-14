@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bisikletle 12 kilometre gidip aynı yoldan döneceksin. Dönüşte hızını iki katına çıkarırsan turun ortalama hızı neden 18 km/sa olmaz?">
+  <meta name="description" content="Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?">
   <title>Eşit Mesafede Harmonik Ortalama</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="esit-mesafede-harmonik-ortalama">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Eşit Mesafede Harmonik Ortalama</h1><p>Bisikletle 12 kilometre gidip aynı yoldan döneceksin. Dönüşte hızını iki katına çıkarırsan turun ortalama hızı neden 18 km/sa olmaz?</p></header>
+    <header class="lesson-intro"><h1>Eşit Mesafede Harmonik Ortalama</h1><p>Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="harmonic">
-      <h2 id="inceleme-baslik">Harmonik ortalama nasıl okunur?</h2>
-      <p>Gidiş hızı 12 km/sa ve yol 12 kilometre. Dönüşte de 12 kilometre var. Yokuş, meraklı bir bisikletçinin iki hızın aritmetik ortalamasını almasına yol açıyor. Kronometreye bakınca yavaş bölümün daha uzun süreyi kapladığı görülüyor.</p>
+      <h2 id="inceleme-baslik">Gidişe ve dönüşe ne kadar süre ayırdın?</h2>
+      <p>İskeleyle fener arası 12 kilometre. Saatte 12 kilometreyle fenere git. Dönüş için yeni bir sürat seç ve kronometrede iki yolculuğa düşen süreleri karşılaştır.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Dönüş hızı</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "harmonic", "values": [6.0, 8.0, 12.0, 18.0, 24.0, 36.0], "unit": "km/sa", "resultUnit": "km/sa", "initial": 3, "yunit": "dk", "referenceLabel": "Başlangıç ayarında 18 km/sa"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her bölümün süresini yolun uzunluğunu o bölümün hızına bölerek bul. İki süreyi topla ve toplam 24 kilometreyi bu toplama böl. Eşit uzunluktaki bölümler için sonuç iki hızın harmonik ortalamasıdır. Zamanlar eşit olsaydı aritmetik ortalama uygun olurdu.</p><p>Burada duraklama süresi sıfır kabul ediliyor. Yarım saatlik bir mola eklersen toplam kilometre aynı kalır ve payda büyür. Ortalama hız ile başlangıçtan bitişe yer değiştirmeyi süreye bölen ortalama vektörel hızı da ayır.</p></section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Dönüşte 24 km/sa seçersen yola gidişte 60, dönüşte 30 dakika ayırırsın. Bütün turun süratini hesaplarken 24 kilometreyi 1,5 saate böl.</p><p>Burada tur boyunca alınan yolu ölçüyorsun. Başladığın noktaya döndüğünde yer değiştirme sıfır olur. Bu yüzden fizikteki vektörel ortalama hız ile ortalama sürati birbirinden ayır.</p></section>
   </main>
 </body>
 </html>

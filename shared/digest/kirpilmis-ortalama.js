@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
-  "predict": "İki uç taşı kaldırdığında ortalama nereye kayacak ve ne kadar değişecek?",
+  "predict": "Son taş seçtiğin konuma geldiğinde on taşın merkezi nerede olacak? İki ucu kaldırınca dayanak hangi yönde ve kaç birim kayacak?",
   "transfer": {
     "prompt": "Beş jüri üyesi 4, 7, 8, 9 ve 10 puan verdi. En düşük ve en yüksek puan eleniyor. İlk jüri üyesi puanını 4’ten 8’e çıkarırsa kırpılmış ortalama değişir mi?",
     "answer": "İlk hesapta 7, 8 ve 9 kalır, ortalama 8 olur. Değişiklikten sonra en düşük puan 7’dir. Kalan 8, 8 ve 9’un ortalaması yaklaşık 8,33’e yükselir."
@@ -10,85 +10,91 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir hizmet gişesindeki tek uzun duraklama, günlük ortalamayı kaç dakika sürükler? En kısa ve en uzun gözlemi çıkaran başka bir özetle karşılaştır.",
-  "hook": "Bir hizmet gişesindeki tek uzun duraklama, günlük ortalamayı kaç dakika sürükler? En kısa ve en uzun gözlemi çıkaran başka bir özetle karşılaştır.",
-  "bigIdea": "Kırpılmış ortalama, kaç gözlemin hangi uçlardan çıkarıldığını belirten bir hesap kuralına bağlıdır.",
+  "tagline": "Son işlem uzadıkça on taşın denge noktası kayıyor. İki uçtaki taşı kaldır. Yeni merkezle günün gerçek iş yükünü ayrı ayrı hesapla.",
+  "hook": "Kasada dokuz işlemin hiçbiri on iki dakikayı aşmadı. Son müşteri içinse bir sorun çözüldü ve işlem yarım saati buldu. Sıraya yeni girecek birine olağan işlem süresini söylemen isteniyor. Vardiya sonunda da kasanın toplam kaç dakika çalıştığını yazacaksın. İki soruda aynı hesabı yapar mısın?",
+  "bigIdea": "Sıralı gözlemlerin iki ucundan aynı sayıda kayıt çıkarıp kalanları ortalarsan kırpılmış ortalamayı elde edersin. Bu özet, uçlardaki süreler çok uzadığında bile ortadaki işlemleri anlatabilir. Günlük toplam için bütün süreler gerekir.",
   "story": [
-    "On hizmetin süreleri 4’ten 12’ye kadar ardışık dokuz sayı ve daha uzun bir son gözlemdir. Müdür olağan akışı anlatmak, kasadaki toplam iş yükünü de doğru hesaplamak istiyor. Bu iki soruya aynı ortalamayla karşılık vermek zorunda değilsin.",
-    "Kırpma gözleme uygulanmış bir özetleme kararıdır. Uçları özellikle kesmek en uzun bekleyen kişinin yaşadığını anlatmayı zorlaştırır. Bir raporda her uçtan çıkarılan oranı belirt ve toplam iş yükü soruluyorsa kırpılmamış toplamı ayrıca ver."
+    "Kasadaki işlem sürelerini bir cetvelde canlandır. Bir dakikaya bir birim ayır. 4’ten 12’ye kadar her tam sayının üzerine aynı kütlede bir taş koy. En sağdaki onuncu taşı da 13’e yerleştir. Cetveli ağırlıksız kabul edersen bu on taşı 8,5 noktasında dengeleyebilirsin. Uçlardan eşit uzaklıktaki taşları eşleştirerek nedenini gör.",
+    "Son işlem uzadıkça sağdaki taşı biraz daha uzağa götür. Şimdi dayanağı yerinde bırakırsan sağ taraf aşağı iner. Dengeyi yeniden kurmanın bir yolu dayanağı sağa taşımak. Bir başka deney daha yapabilirsin. En sağdaki taşı ve onunla birlikte en soldaki 4’ü kaldır. Artık her bir çiftin ortası yine 8,5. Son taşı nereye götürdüğünü bilmeden denge noktasını buldun."
   ],
   "core": [
     {
-      "heading": "Kırpma oranı",
-      "body": "Kayıtları sırala. Her uçtan birer değer çıkınca ortada kalan sekiz süre 5 ve 12 dakika arasındadır. Bunların toplamını sekize böl. Bütün günün kişi başına yükü içinse en uzun işlemi ve 4 dakikalık kısa işlemi geri koyup paydayı ona çıkar."
+      "heading": "Önce sırala, sonra kırp",
+      "body": "On süreyi küçükten büyüğe diz. Her uçtan %10 kırpmak bu dizide birer kaydı ayırmak demek. İlk ve son müşterinin geliş sırası önemli değil. En kısa ve en uzun işlemi buluyorsun. Kalan sekiz süre 5, 6, 7, 8, 9, 10, 11 ve 12 dakika.",
+      "formula": "Kırpılmış ortalama = (5 + 6 + 7 + 8 + 9 + 10 + 11 + 12) / 8 = 8,5 dk"
     },
     {
-      "heading": "Kırpılmış ortalama",
-      "body": "Son süre 30 dakikada bütün kayıtların toplamı 102 dakikadır. Genel ortalama 10,2 dakika, içte kalan sekiz sürenin ortalaması 8,5 dakikadır. Fark 1,7 dakika eder. On gözlemin onda biri bir gözlem eder. İki uçta toplam iki gözlem atılır."
+      "heading": "Denge noktası nasıl hareket eder?",
+      "body": "İçteki sekiz taşın konumları toplamı 68. En soldaki 4’ü de katınca 72 elde edersin. Son taşın konumuna x dersen bütün taşların ortalaması (72 + x)/10 olur. Son taşı bir birim sağa götürünce on taşın merkezi yalnızca 0,1 birim kayar.",
+      "formula": "İki ortalamanın farkı = (x − 13) / 10",
+      "formulaNote": "x en sağdaki konumda kaldığı sürece içteki sekiz taşın seçimi değişmez."
     },
     {
-      "heading": "İş yükü",
-      "body": "Son değer sürekli en büyük olduğundan çıkarılan değerler arasında kalır. Uçların süreleri de iş gününden zaman almıştır. Toplam yükü bulmak için onları dahil etmek gerekir. Kırpma gözleme uygulanmış bir özetleme kararıdır."
+      "heading": "Sorduğun soruya geri dön",
+      "body": "İş yükünü hesaplarken uzun işlemde geçen her dakika vardiyanın parçasıdır. Bu yüzden tam toplamı kullan. Olağan bir işlemin kaç dakika sürdüğünü anlatırken %10 kırpılmış ortalama, ortanca ve en uzun süreyi birlikte aktarabilirsin. Böylece nadir de olsa yaşanan uzun beklemeler görünür kalır."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Bir hizmet gişesindeki tek uzun duraklama, günlük ortalamayı kaç dakika sürükler? En kısa ve en uzun gözlemi çıkaran başka bir özetle karşılaştır.",
+    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Sürgü son işlemin süresini seçiyor. Taşların konumuyla dakika sayısını eşleştir. Önce hangi işlemlerin kırpılacağını bul, sonra iki ortalamayı karşılaştır.",
     "experiments": [
       {
-        "title": "Kısa son işlem",
-        "predict": "“Son hizmet süresi” için 13 dk seçildiğinde iki ortalamanın farkı için hangi değeri beklersin?",
-        "do": "“Son hizmet süresi” sürgüsünü ilk konuma (13 dk) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Hesap kuralı sırasıyla okunduğunda ortalama süre (dk) için tabloda şu değerler görülür: Tüm değerler → 8,5 dk, İki uç çıkarılmış → 8,5 dk. Hesabın sonucu 0 dk.",
-        "explain": "On gözlemin onda biri bir gözlem eder. İki uçta toplam iki gözlem atılır. Son süre 30 dakikada bütün kayıtların toplamı 102 dakikadır. Genel ortalama 10,2 dakika, içte kalan sekiz sürenin ortalaması 8,5 dakikadır. Fark 1,7 dakika eder."
+        "id": "deney-kisa-son-islem",
+        "title": "Dengenin kurulduğu an",
+        "predict": "Son işlem 13 dakika olursa kırpma ortalamayı mutlaka küçültür mü?",
+        "do": "Sürgüyü 13’e çek. 4 ile 13’ü, ardından 5 ile 12’yi eşleştir. İki çiftin ortalamalarını hesapla.",
+        "observe": "Her iki çiftin ortalaması 8,5 dakika. On işlemin ortalaması da kırpılmış ortalama da 8,5. Gösterge 0 dakika.",
+        "explain": "4 ve 13 simetrik bir çift. Merkezi aynı olan bir çifti çıkarmak kalanların ortalamasını değiştirmedi."
       },
       {
-        "title": "Uçları ayır",
-        "predict": "Son hizmet süresi 13 dk yerine 30 dk olduğunda iki ortalamanın farkı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (13 dk) oku. Ardından 30 dk seçerek aynı göstergeyi karşılaştır.",
-        "observe": "İki ortalamanın farkı ilk ayarda 0 dk, 30 dk seçildiğinde 1,7 dk. İki durumda da hesap kuralı aynı.",
-        "explain": "Kayıtları sırala. Her uçtan birer değer çıkınca ortada kalan sekiz süre 5 ve 12 dakika arasındadır. Bunların toplamını sekize böl. Bütün günün kişi başına yükü içinse en uzun işlemi ve 4 dakikalık kısa işlemi geri koyup paydayı ona çıkar."
+        "id": "deney-uclari-ayir",
+        "title": "Bir taşın on taşa etkisi",
+        "predict": "Son işlemi 20 dakikadan 30 dakikaya çıkarmak bütün günün ortalamasını kaç dakika artırır?",
+        "do": "Önce 20, sonra 30’u seç. İki ayarda da ortalamaları ayrı ayrı not et.",
+        "observe": "Günlük ortalama 9,2’den 10,2 dakikaya çıktı. Kırpılmış ortalama iki durumda da 8,5 dakika. Fark 0,7’den 1,7’ye yükseldi.",
+        "explain": "On dakika fazladan çalışma on işlemin ortalamasına bir dakika olarak yansıdı. Aynı iki uç ayrıldığı için kırpılmış hesapta değişiklik yok."
       },
       {
-        "title": "Günlük yük ile olağan hizmet",
-        "predict": "“Son hizmet süresi” için 80 dk seçildiğinde elde edeceğin iki ortalamanın farkı hangi varsayıma bağlı kalır?",
-        "do": "“Son hizmet süresi” sürgüsünde 80 dk seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "80 dk ayarında iki ortalamanın farkı 6,7 dk olarak okunur. Başlangıç ayarındaki gösterge 1,7 dk idi.",
-        "explain": "Kırpma gözleme uygulanmış bir özetleme kararıdır. Uçları özellikle kesmek en uzun bekleyen kişinin yaşadığını anlatmayı zorlaştırır. Bir raporda her uçtan çıkarılan oranı belirt ve toplam iş yükü soruluyorsa kırpılmamış toplamı ayrıca ver."
+        "id": "deney-gunluk-yuk-ile-olagan-hizmet",
+        "title": "Bir vardiyanın eksik dakikaları",
+        "predict": "Son işlem 80 dakika sürdüğünde kırpılmış ortalamayı onla çarpmak kaç dakikayı gözden kaçırır?",
+        "do": "80’i seç. İki ortalamanın farkını oku ve işlem sayısıyla çarp. Toplam süreyle karşılaştır.",
+        "observe": "Tam ortalama 15,2 dakika. İki ortalama arasındaki fark 6,7 dakika. Onla çarpınca 67 dakika bulursun.",
+        "explain": "Vardiyada 72 + 80 = 152 dakika çalışıldı. 8,5 × 10 = 85 dakika yazmak, en uzun işlem için ayrılan sürenin önemli kısmını dışarıda bırakır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Kırpma oranı ve başlangıç değeri",
-      "body": "“Son hizmet süresi” için 13 dk seçildiğinde iki ortalamanın farkı 0 dk. On gözlemin onda biri bir gözlem eder. İki uçta toplam iki gözlem atılır."
+      "title": "Dört çiftle dengele",
+      "body": "5 ile 12’nin, 6 ile 11’in, 7 ile 10’un ve 8 ile 9’un toplamı 17. Bu yüzden sekiz taşı dengede tutan dayanağı yalnız bir çiftin orta noktasından bulabilirsin."
     },
     {
-      "title": "Kırpılmış ortalama ve karşılaştırma",
-      "body": "Son süre 30 dakikada bütün kayıtların toplamı 102 dakikadır. Genel ortalama 10,2 dakika, içte kalan sekiz sürenin ortalaması 8,5 dakikadır. Fark 1,7 dakika eder."
+      "title": "Son taşı hiç görmeden",
+      "body": "Son değer hakkında yalnızca 12’den büyük olduğunu biliyorsun. Bu bile kırpılmış ortalamayı hesaplamak için yeterli. Aynı bilgi, günün toplam süresine bir üst sınır koymana yetmez."
     },
     {
-      "title": "İş yükü ve yorum sınırı",
-      "body": "Kırpma gözleme uygulanmış bir özetleme kararıdır. Uçları özellikle kesmek en uzun bekleyen kişinin yaşadığını anlatmayı zorlaştırır. Bir raporda her uçtan çıkarılan oranı belirt ve toplam iş yükü soruluyorsa kırpılmamış toplamı ayrıca ver."
+      "title": "En uzun iki işlem uzarsa",
+      "body": "Bir işlem daha 12’den 60 dakikaya çıksın. Sonuncusu hâlâ 80 dakika. Bu kez kırpmadan sonra 60 içeride kalır. Kırpılmış ortalama 48/8 = 6 dakika artarak 14,5’e çıkar."
     }
   ],
   "worked": {
-    "title": "Kırpılmış Ortalama · hesabı kur",
-    "prompt": "Uçları ayır. Bir hizmet gişesindeki tek uzun duraklama, günlük ortalamayı kaç dakika sürükler? En kısa ve en uzun gözlemi çıkaran başka bir özetle karşılaştır.",
+    "title": "Bir vardiyada kaybolan süre",
+    "prompt": "Son işlem 30 dakika sürdü. Müdür olağan süreyi onla çarpıp toplam çalışma süresine yazmış. Kayıttaki farkı bul.",
     "steps": [
-      "Son süre 30 dakikada bütün kayıtların toplamı 102 dakikadır.",
-      "Genel ortalama 10,2 dakika, içte kalan sekiz sürenin ortalaması 8,5 dakikadır.",
-      "Fark 1,7 dakika eder."
+      "4’ten 12’ye kadar dokuz süre toplam 72 dakika. Otuz ekleyince 102 dakika eder.",
+      "En kısa ve en uzun işlemi ayır. Kalan toplam 102 − 4 − 30 = 68 dakika.",
+      "68’i sekize bölüp 8,5 bul. Müdürün kaydı 10 × 8,5 = 85 dakika."
     ],
-    "result": "Kırpılmış ortalama, kaç gözlemin hangi uçlardan çıkarıldığını belirten bir hesap kuralına bağlıdır."
+    "result": "Günün gerçek toplamı 102 dakika. Kayıtta 17 dakika eksik var. Aynı farkı iki ortalamanın farkını onla çarparak da bulursun."
   },
   "misconceptions": [
     {
-      "myth": "Kırpılmış ortalamayı onla çarpmak gerçek günlük süre toplamını verir.",
-      "truth": "On gözlemin onda biri bir gözlem eder. İki uçta toplam iki gözlem atılır. Son değer sürekli en büyük olduğundan çıkarılan değerler arasında kalır."
+      "myth": "Her uçtan yüzde on kırpmak toplamda tek işlem çıkarmaktır.",
+      "truth": "On kayıt için soldan bir, sağdan bir gözlem ayrılır. Geriye sekiz işlem kalır."
     },
     {
-      "myth": "En kısa kaydı tutup yalnız en uzunu çıkarmak iki uçtan eşit kırpmadır.",
-      "truth": "Kırpma gözleme uygulanmış bir özetleme kararıdır. Uçları özellikle kesmek en uzun bekleyen kişinin yaşadığını anlatmayı zorlaştırır. Bir raporda her uçtan çıkarılan oranı belirt ve toplam iş yükü soruluyorsa kırpılmamış toplamı ayrıca ver."
+      "myth": "Son müşteri hep kırpılmış hesabın dışında kalır.",
+      "truth": "Hesapta süreleri sıralarsın. Son gelenin süresi ortalarda bir değerse onu da hesaba katarsın."
     }
   ],
   "glossary": [
@@ -116,7 +122,7 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Kırpma oranını önceden bildiren iki gişeyi karşılaştır. Birinin on, diğerinin on iki kaydı varsa aynı oranla çıkarılacak gözlem sayısı tam sayı olmayabilir. Bir yazılımın oranı nasıl tam sayıya çevirdiği küçük örneklerde önem kazanır."
+      "Kırpma oranını değiştirerek bir özetin uç değerlere duyarlılığını karşılaştırabilirsin. On kaydı hiç kırpmadan, iki uçtan birer ve ikişer kayıt ayırarak hesapla. Sonuçları verirken her uçtan kaç kayıt ayırdığını ve ortalamayı kaç gözlemle hesapladığını belirt."
     ],
     "topics": [
       "Kırpma oranı",
@@ -126,14 +132,14 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
   },
   "quiz": [
     {
-      "question": "Her uçtan yüzde on kırpılınca kaç kayıt kalır?",
+      "question": "On gözlemin her iki ucundan da yüzde on kırpılınca kaç kayıt kalır?",
       "options": [
         "Sekiz",
         "Dokuz",
         "Altı"
       ],
       "answer": 0,
-      "explanation": "On gözlemin onda biri bir gözlem eder. İki uçta toplam iki gözlem atılır."
+      "explanation": "İlk ve son sıradaki birer kayıt ayrılır. On kayıttan sekiz kalır."
     },
     {
       "question": "En uzun süre artınca hangi ortalama aynı kalır?",
@@ -143,7 +149,7 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
         "Bütün günün ortalaması"
       ],
       "answer": 1,
-      "explanation": "Son değer sürekli en büyük olduğundan çıkarılan değerler arasında kalır."
+      "explanation": "Değişen değer son sıradayken iki uç çıkarıldıktan sonra aynı sekiz süreyi topluyorsun."
     },
     {
       "question": "Toplam iş süresini hangi hesap korur?",
@@ -153,19 +159,19 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
         "On sürenin toplamı"
       ],
       "answer": 2,
-      "explanation": "Uçların süreleri de iş gününden zaman almıştır. Toplam yükü bulmak için onları dahil etmek gerekir."
+      "explanation": "Gerçek çalışma süresini hesaplarken on işlemin her birine harcanan dakikaları saymalısın."
     }
   ],
   "next": [
     {
       "href": "veri-ve-ornekleme.html",
       "title": "Veri ve Örnekleme",
-      "why": "Kırpma oranı ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Kayıtları toplarken dışarıda kalan kişilerle, hesap sırasında ayırdığın uç kayıtları karşılaştır."
     },
     {
       "href": "normal-dagilim.html",
       "title": "Normal Dağılım",
-      "why": "Kırpılmış ortalama yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Bir dağılımın simetrisiyle iki uçtan eşit pay ayırmanın merkez üzerindeki etkisini ilişkilendir."
     }
   ],
   "sources": [
@@ -180,5 +186,17 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
       "note": "Bir veri kümesinin merkezini özetleyen farklı ölçüleri açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "24 birim": {
+      "at": 500,
+      "question": "24’e ulaşan taş denge noktasını 8,5’in ne kadar sağına taşıdı?",
+      "description": "On taşın konumları toplamı 96. Dayanak 9,6’ya geldi. Başlangıca göre 1,1 birim sağda."
+    },
+    "16 birim": {
+      "at": 500,
+      "question": "Son taş üç birim ilerledi. Dayanak da üç birim ilerledi mi?",
+      "description": "On eş taşın yalnız biri hareket etti. Merkez 0,3 birim ilerleyip 8,8’e geldi."
+    }
+  }
 };

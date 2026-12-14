@@ -7,3 +7,7 @@
 .olcum-bench th,.olcum-bench td {text-align:left;padding:.28rem .45rem;border-bottom:1px solid var(--border);}
 .olcum-bench th {font-weight:600;} .olcum-bench summary {min-height:42px;cursor:pointer}
 .olcum-bench :is(button,input,summary):focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+.olcum-kesit {margin:1rem 0 .75rem;}
+.olcum-kesit svg {display:block;width:100%;height:auto;background:#102534;border-radius:12px;font-family:inherit;font-variant-numeric:tabular-nums;}
+.olcum-kesit figcaption {margin:.6rem 0 0;line-height:1.55;font-size:.96rem;}
+.olcum-kesit + details > summary {color:var(--accent);}

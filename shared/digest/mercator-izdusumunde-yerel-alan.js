@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
-  "predict": "Küçük dairenin haritadaki alanı ekvatordaki görünümünün kaç katına çıkacak?",
+  "predict": "Seçtiğin enlemde mührün haritadaki çapı ekvatordaki çapının kaç katı olur? Aynı çarpanı alan için de kullanabilir misin?",
   "transfer": {
     "prompt": "Bir Mercator haritasında küçük bir parkın bulunduğu yerde uzunluklar ekvator ölçeğine göre 1,5 kat büyük görünüyor. Haritadan aynı ölçekle 9 hektar okuduysan parkın gerçek alanı yaklaşık kaç hektardır?",
     "answer": "Büyütme iki doğrultuda da etkili olduğundan alan çarpanı 1,5 × 1,5 = 2,25 olur. Haritada okuduğun 9 hektarı bu çarpana bölünce 4 hektar elde edersin. Hesap, park boyunca ölçeğin yaklaşık sabit olduğunu varsayar."
@@ -10,85 +10,88 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Ekvator ve 60° enlemindeki iki küçük gölet aynı gerçek alandaysa Mercator haritasında nasıl görünür?",
-  "hook": "Ekvator ve 60° enlemindeki iki küçük gölet aynı gerçek alandaysa Mercator haritasında nasıl görünür?",
-  "bigIdea": "Küresel Mercator haritasında yerel uzunluk çarpanının karesi alan çarpanıdır; yerel açıların korunması alanları korumaz.",
+  "tagline": "Kürede aynı büyüklükteki iki parkın Mercator haritasındaki izlerini karşılaştır. Çapı iki katına çıkan izin alanı kaç kat büyür?",
+  "hook": "Ekvatorda ve 60° kuzeyde birer küçük, dairesel park var. İkisinin de çapı 100 metre. Aynı Mercator haritasında kuzeydeki parkın alanını ötekinin dört katı ölçtün. Park gerçekten daha mı büyük?",
+  "bigIdea": "Küresel Mercator haritasında ölçek enlemle değişir. Bir noktanın yakınında bütün doğrultulardaki uzunluklar aynı katsayıyla büyür. Küçük bir alanın kaç katına çıktığını bulmak için bu katsayının karesini alırsın.",
   "story": [
-    "Küre biçiminde bir Dünya ve ekvatorda doğru ölçekli bir Mercator çizimi kullanıyoruz. Farklı enlemlerde çok küçük bir gölet düşle. Harita, doğu-batı ve kuzey-güney yönlerini o noktada aynı yerel katsayıyla büyütüyor. Sürgü göletin merkez enlemini seçiyor.",
-    "Katsayılar o noktanın yakınındaki çok küçük şekiller içindir. Geniş bir ülkenin farklı kesimleri farklı enlemlerdedir. Tek enlem çarpanı bütün ülkeye uygulanamaz. Elipsoit ve standart paralel seçimiyle formülün ayrıntısı değişebilir."
+    "Bir portakala iki meridyen çiz. Araları ekvatorda geniş. Aynı iki çizgiyi kuzeye doğru izlediğinde yaklaştıklarını görürsün. Şimdi bu meridyenleri bir kâğıtta birbirine paralel iki doğru olarak göster. Ekvatorda çizdiğin aralığı kuzeyde de korursan oradaki kısa mesafeleri gererek göstermen gerekir.",
+    "Bu gerilme yalnız doğu ve batı yönünde olsaydı yuvarlak bir mühür kuzeyde yatay bir elipse dönüşürdü. Mercator çiziminde yakın çevrede kuzey ile güney doğrultusu da aynı oranda büyür. Bunu izlemek için mührün içine birbirine dik iki çap çiz ve her birinin büyümesini ayrı ayrı ölç."
   ],
   "core": [
     {
-      "heading": "Yerel ölçek",
-      "body": "Doğrusal ölçek 1/cos φ olur. Küçük bir dikdörtgenin her iki kenarı bu katsayıyla büyüdüğü için alan çarpanı 1/cos² φ olur. Çizimde uzunlukla alanın aynı enlemde neden farklı hızlarda büyüdüğünü izle."
+      "heading": "Meridyenlerin arasını ölç",
+      "body": "Yarıçapı R olan bir kürede φ enlemindeki paralelin yarıçapı R cos φ olur. Aynı boylam farkı için paralel üzerindeki yol da ekvatordaki uzunluğun cos φ katıdır. Kâğıtta meridyen aralığını sabit tutmak üzere bu kısalmayı tersine çevirirsin.",
+      "formula": "Yerel uzunluk çarpanı k = 1 / cos φ",
+      "formulaNote": "Küre modelinde ekvatordaki ölçeği birim alıyoruz. φ, ekvatordan ölçülen enlemdir."
     },
     {
-      "heading": "Konform izdüşüm",
-      "body": "60° enleminde cos 60° = 0,5 olduğundan doğrusal çarpan 2 çıkar. Yer üstünde bir birimlik küçük karenin iki yönü de ikişer birim görünür. Ekvator ölçeğine göre görünür alan 2 × 2 = 4 katına çıkar. Sıfır derece enlemde kosinüs birdir; doğrusal ölçek ve karesi yine birdir."
+      "heading": "Küçük bir kareden daireye geç",
+      "body": "Bir kenarı birim uzunlukta olan çok küçük bir kare düşün. Haritada kenarları k ile ölçeklenirse alanı k × k olur. Dairede de aynı hesabı yapabilirsin. Yarıçapı k ile çarpınca πr² ifadesindeki yarıçapın karesi k² ile çarpılır.",
+      "formula": "Yerel alan çarpanı = k² = 1 / cos² φ"
     },
     {
-      "heading": "Alan büyütmesi",
-      "body": "Yerel alan iki uzunluğun çarpımıdır ve her uzunluğun kendi katsayısı vardır. Kosinüs enlemin işareti değiştiğinde aynı kalır; alan katsayısı iki yarımkürede simetriktir. Katsayılar o noktanın yakınındaki çok küçük şekiller içindir."
+      "heading": "Yerel sözcüğü neden önemli?",
+      "body": "Yeterince küçük bir parkta kuzey ve güney uçları arasındaki ölçek farkı ihmal edilebilir. Bir ülkenin sınırlarıysa birçok enleme uzanabilir. Merkezdeki tek değeri ülkenin bütün alanına uygulamak yerine alanı küçük parçalara ayırmalı ya da alanı koruyan bir harita kullanmalısın."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Ekvator ve 60° enlemindeki iki küçük gölet aynı gerçek alandaysa Mercator haritasında nasıl görünür?",
+    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Ekvatordan başla. Enlemi değiştirip doğrusal ölçek ile alan ölçeğini yan yana oku. İkinci sayıyı birincinin karesinden yeniden hesapla. Son basamakta küçük bir fark görürsen ekrandaki yuvarlamayı hesaba kat.",
     "experiments": [
       {
         "title": "Ekvator ölçeği",
-        "predict": "“Enlem” için 0 ° seçildiğinde yerel alan büyütmesi için hangi değeri beklersin?",
-        "do": "“Enlem” sürgüsünü ilk konuma (0 °) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Karşılaştırılan ölçü sırasıyla okunduğunda ölçek çarpanı (kat) için tabloda şu değerler görülür: Doğrusal ölçek → 1 kat, Alan ölçeği → 1 kat. Hesabın sonucu 1 kat.",
-        "explain": "Sıfır derece enlemde kosinüs birdir; doğrusal ölçek ve karesi yine birdir. 60° enleminde cos 60° = 0,5 olduğundan doğrusal çarpan 2 çıkar. Yer üstünde bir birimlik küçük karenin iki yönü de ikişer birim görünür. Ekvator ölçeğine göre görünür alan 2 × 2 = 4 katına çıkar."
+        "predict": "Karşılaştırmayı ekvatorda başlatırken her iki değer de neden sıfırdan büyük olmalı?",
+        "do": "Enlemi 0° yap. Mührün izini ve iki katsayıyı karşılaştır.",
+        "observe": "Ekvatorda uzunluk ve alan için okuduğun değer 1. Başlangıç iziyle yeni iz aynı boyda.",
+        "explain": "Bir büyüklüğü kendisiyle karşılaştırınca oranı 1 çıkar. cos 0° = 1 olduğundan formül de aynı sonucu verir."
       },
       {
         "title": "Yönler birlikte büyür",
-        "predict": "Enlem 0 ° yerine 45 ° olduğunda yerel alan büyütmesi nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (0 °) oku. Ardından 45 ° seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Yerel alan büyütmesi ilk ayarda 1 kat, 45 ° seçildiğinde 2 kat. İki durumda da hesap kuralı aynı.",
-        "explain": "Doğrusal ölçek 1/cos φ olur. Küçük bir dikdörtgenin her iki kenarı bu katsayıyla büyüdüğü için alan çarpanı 1/cos² φ olur. Çizimde uzunlukla alanın aynı enlemde neden farklı hızlarda büyüdüğünü izle."
+        "predict": "45°’de uzunluk çarpanı 1 ile 2 arasında. Alan çarpanı 2’den küçük mü?",
+        "do": "Enlemi 45° yap. Uzunluk çarpanını kendisiyle çarp. Sonucu tablodaki alan satırıyla karşılaştır.",
+        "observe": "Doğrusal çarpan yaklaşık 1,4142. Alan çarpanı tam 2. Mührün iki çapı da aynı oranda uzadı.",
+        "explain": "cos 45° = √2/2. Bu sayının tersi √2 ve karesi 2. Yuvarlanmış 1,4142’yi iki kez çarpmak son basamakta küçük bir fark yaratabilir."
       },
       {
         "title": "Yüksek enlem",
-        "predict": "“Enlem” için 75 ° seçildiğinde elde edeceğin yerel alan büyütmesi hangi varsayıma bağlı kalır?",
-        "do": "“Enlem” sürgüsünde 75 ° seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "75 ° ayarında yerel alan büyütmesi 14,9282 kat olarak okunur. Başlangıç ayarındaki gösterge 2 kat idi.",
-        "explain": "Katsayılar o noktanın yakınındaki çok küçük şekiller içindir. Geniş bir ülkenin farklı kesimleri farklı enlemlerdedir. Tek enlem çarpanı bütün ülkeye uygulanamaz. Elipsoit ve standart paralel seçimiyle formülün ayrıntısı değişebilir."
+        "predict": "60°’den 75°’ye gidince alan çarpanı 10’u aşar mı?",
+        "do": "Önce 60°, sonra 75° seç. Uzunlukla alanın hangi hızla arttığını kaydet.",
+        "observe": "60°’de çarpanlar 2 ve 4. 75°’de yaklaşık 3,8637 ile 14,9282. Uzunluk henüz dört katına bile ulaşmadı.",
+        "explain": "Kuzeye çıktıkça kosinüs küçülüyor. Tersi büyüyor ve alan hesabında bu büyüme iki kez etkili oluyor."
       }
     ]
   },
   "wow": [
     {
-      "title": "Yerel ölçek ve başlangıç değeri",
-      "body": "“Enlem” için 0 ° seçildiğinde yerel alan büyütmesi 1 kat. Sıfır derece enlemde kosinüs birdir; doğrusal ölçek ve karesi yine birdir."
+      "title": "Alan iki kat, çap kaç kat?",
+      "body": "45° enleminde alanı ikiye katlamak için çapın yalnızca yaklaşık %41,4 artması yeter. Bir kenarı √2 olan karenin alanıyla aynı ilişkiyi görüyorsun."
     },
     {
-      "title": "Konform izdüşüm ve karşılaştırma",
-      "body": "60° enleminde cos 60° = 0,5 olduğundan doğrusal çarpan 2 çıkar. Yer üstünde bir birimlik küçük karenin iki yönü de ikişer birim görünür. Ekvator ölçeğine göre görünür alan 2 × 2 = 4 katına çıkar."
+      "title": "Güneydeki ikiz",
+      "body": "Aynı deneyi 60° güneyde düşün. Kosinüs açının işaretiyle değişmediği için birim uzunluk yine iki kat, küçük alan dört kat görünür."
     },
     {
-      "title": "Alan büyütmesi ve yorum sınırı",
-      "body": "Katsayılar o noktanın yakınındaki çok küçük şekiller içindir. Geniş bir ülkenin farklı kesimleri farklı enlemlerdedir. Tek enlem çarpanı bütün ülkeye uygulanamaz. Elipsoit ve standart paralel seçimiyle formülün ayrıntısı değişebilir."
+      "title": "Bir haritaya sığmayan kutup",
+      "body": "Kutuplara yaklaşırken cos φ sıfıra yaklaşır. Mercator haritasında yerel ölçek sınırsız büyür. Bu yüzden tam kutbu sonlu bir yükseklikte çizemezsin."
     }
   ],
   "worked": {
-    "title": "Mercator İzdüşümünde Yerel Alan · hesabı kur",
-    "prompt": "Yönler birlikte büyür. Ekvator ve 60° enlemindeki iki küçük gölet aynı gerçek alandaysa Mercator haritasında nasıl görünür?",
+    "title": "Haritadaki çemberden parka dön",
+    "prompt": "Ekvatordaki ölçekle ölçtüğünde 60° kuzeydeki küçük bir parkın haritadaki çapı 200 m’ye denk geliyor. Gerçek çapını ve yaklaşık alanını bul.",
     "steps": [
-      "60° enleminde cos 60° = 0,5 olduğundan doğrusal çarpan 2 çıkar.",
-      "Yer üstünde bir birimlik küçük karenin iki yönü de ikişer birim görünür.",
-      "Ekvator ölçeğine göre görünür alan 2 × 2 = 4 katına çıkar."
+      "60°’de cos φ = 1/2 olduğundan uzunluk çarpanı 2.",
+      "Gerçek çap 200/2 = 100 m. Yarıçap 50 m olmalı.",
+      "Gerçek alan π × 50² = 2.500π m². Haritada okuduğun çaptan doğrudan hesaplasaydın 10.000π m² bulurdun."
     ],
-    "result": "Küresel Mercator haritasında yerel uzunluk çarpanının karesi alan çarpanıdır; yerel açıların korunması alanları korumaz."
+    "result": "Parkın alanı yaklaşık 7.854 m². Haritadan ekvator ölçeğiyle hesapladığın alanı dörde bölerek de bu sonuca varırsın."
   },
   "misconceptions": [
     {
-      "myth": "Yerel açıların korunması alanların da korunmasını sağlar.",
-      "truth": "Sıfır derece enlemde kosinüs birdir; doğrusal ölçek ve karesi yine birdir. Yerel alan iki uzunluğun çarpımıdır ve her uzunluğun kendi katsayısı vardır."
+      "myth": "Dairenin biçimi korunduysa alanı da korunur.",
+      "truth": "Aynı oranda uzayan iki çap daireyi yine daire olarak gösterir. Çapların büyümesi alanı da değiştirir."
     },
     {
-      "myth": "Bütün ülkenin alan bozulması ortasındaki tek bir çarpanla kesin bulunur.",
-      "truth": "Katsayılar o noktanın yakınındaki çok küçük şekiller içindir. Geniş bir ülkenin farklı kesimleri farklı enlemlerdedir. Tek enlem çarpanı bütün ülkeye uygulanamaz. Elipsoit ve standart paralel seçimiyle formülün ayrıntısı değişebilir."
+      "myth": "Bir ülkedeki her noktayı aynı katsayıyla düzeltebilirim.",
+      "truth": "Çarpan enleme bağlı. Kuzey ve güney sınırlarında farklı katsayılar gerekebilir."
     }
   ],
   "glossary": [
@@ -116,7 +119,7 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Mercator ile eş alanlı bir izdüşümde aynı küçük daireyi farklı enlemlere taşı. Birincide çok küçük dairenin yerel şekli, ikincide alanı korunur. Hangi haritayı kullanacağını bir rota açısını mı yoksa bir bölgenin alanını mı okuyacağın belirler."
+      "Kürede eşit enlem aralıkları, meridyenler boyunca eşit yay uzunluklarıdır. Mercator haritasında enlem arttıkça aynı açı aralığını göstermek için daha çok kâğıt gerekir. φ radyan cinsinden alınırsa harita yüksekliğinin enleme göre türevi R/cos φ olur. Bu nedenle her küçük adımın kendi doğrusal çarpanı vardır. Harita boyunca biriken yükseklik bu türevin integralinden elde edilir."
     ],
     "topics": [
       "Yerel ölçek",
@@ -133,7 +136,7 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
         "0 kat"
       ],
       "answer": 1,
-      "explanation": "Sıfır derece enlemde kosinüs birdir; doğrusal ölçek ve karesi yine birdir."
+      "explanation": "Sıfır derece enlemde kosinüs birdir. Doğrusal ölçek ve karesi yine birdir."
     },
     {
       "question": "60° enleminde doğrusal çarpan 2 ise alan çarpanı neden 4'tür?",
@@ -153,19 +156,19 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
         "Kuzeyin iki kat olmasını"
       ],
       "answer": 0,
-      "explanation": "Kosinüs enlemin işareti değiştiğinde aynı kalır; alan katsayısı iki yarımkürede simetriktir."
+      "explanation": "Kosinüs enlemin işareti değiştiğinde aynı kalır. Alan katsayısı iki yarımkürede simetriktir."
     }
   ],
   "next": [
     {
-      "href": "tarihsel-veri-ve-haritalar.html",
-      "title": "Tarihsel Veri ve Haritalar",
-      "why": "Yerel ölçek ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "href": "baski-boyutunda-cizgi-olcek.html",
+      "title": "Baskı Boyutu Değişince Çizgi Ölçek",
+      "why": "Kâğıdı büyütmekle harita üzerinde başka bir enleme geçmek arasındaki farkı incele."
     },
     {
-      "href": "vektorler.html",
-      "title": "Vektörler",
-      "why": "Konform izdüşüm yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "href": "raster-hucrelerinde-kiyi-siniri.html",
+      "title": "Raster Hücrelerinde Kıyı Sınırı",
+      "why": "Bir karenin hangi bölümünün gerçekten su olduğunu ölç. Alanı etkileyen ikinci bir karar bulacaksın."
     }
   ],
   "sources": [
@@ -180,5 +183,17 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
       "note": "Küresel yüzeyden düzleme dönüşümlerin ölçek ve açı özelliklerini açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "60° kuzey": {
+      "at": 500,
+      "question": "Mühür 30° kuzeyde. Çap ve alan çarpanlarından hangisi 1,3’ü geçti?",
+      "description": "Çap yaklaşık 1,15 kat, alan yaklaşık 1,33 kat. Yalnız alan çarpanı 1,3’ü geçti."
+    },
+    "45° kuzey": {
+      "at": 500,
+      "question": "Mühür 22,5° kuzeyde. Başlangıç dairesinin dışındaki ince halka ne kadarlık alan artışı gösteriyor?",
+      "description": "Çap yaklaşık 1,08 kat, alan yaklaşık 1,17 kat. Halka başlangıç alanının yaklaşık %17’si kadar."
+    }
+  }
 };

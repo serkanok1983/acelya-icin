@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
   "slug": "kapali-guzergahta-kapanmazlik",
-  "predict": "Yürüyüş bittiğinde başlangıçla son nokta arasında kaç metre kalacak?",
+  "predict": "İlk üç kenarı doğuya 103, kuzeye 100 ve batıya 100 metre ölçtün. Seçtiğin kuzey farkıyla son noktadan başlangıca en kısa bağlantı kaç metre olacak?",
   "transfer": {
     "prompt": "Haritada dolaşıp aynı noktaya dönen iki ekipten birinin hesabı 3 metre doğuda ve 4 metre kuzeyde, ötekininki 5 metre batıda bitiyor. Hangisinin kapanmazlığı daha büyük?",
     "answer": "İlk ekibin iki bileşeni dik üçgenin kenarlarıdır. Pisagor bağıntısıyla bileşkenin uzunluğunu 5 metre bulursun. İki ekipte kapanmazlığın büyüklüğü aynı olsa da yönleri farklıdır."
@@ -10,86 +10,88 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?",
-  "hook": "Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?",
-  "bigIdea": "Kapalı bir hatta doğu ve kuzey artıklarının vektör uzunluğu kapanmazlığı verir; bu sayı hatalı kenarı tek başına saptamaz.",
+  "tagline": "Bahçenin dört kenarını ölçerek ilk kazığa dön. Hesabın neden birkaç metre ötede bittiğini bulmak için açıklığı iki yöne ayır.",
+  "hook": "Bahçeyi dolaşıp çıktığın yerdeki sarı kazığa elini koydun. Ölçülerini kâğıda geçirince son çizgin kazığın birkaç metre ötesinde bitti. Nerede durduğunu biliyorsun. Peki çizimin ne kadar saptığını nasıl ölçersin?",
+  "bigIdea": "Kapalı bir yürüyüşün sonunda doğu ile batı, kuzey ile güney doğrultusundaki adımlar birbirini dengelemeli. Hesapta kalan iki fark bir ok oluşturur. Bu okun boyu doğrusal kapanmazlığı, ucu ise hesaplanan son konumu gösterir.",
   "story": [
-    "Bir ekip dikdörtgen avlunun çevresini dolaşıp başlangıç taşına dönüyor. Her kenar için doğu ve kuzey yer değiştirmelerini topluyor. Doğu bileşenleri toplamı +3 m kalmış. Kuzey toplamını sürgüden değiştirerek kayıtların kapanmadığı mesafeyi bul.",
-    "Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez. Farklı hatalar birbirini götürebilir; sıfır kapanmazlık da bütün köşelerin doğru olduğunu kanıtlamaz. Bağımsız bir kontrol noktası başka türden bilgi sağlar."
+    "Bahçeyi dolaşırken bir kişi her kenarı ölçüyor, öteki kareli kâğıda çiziyor. Doğuya giden adımlar sağa, batıya gidenler sola çiziliyor. Bu örnekte her köşede dik açıyla dönülüyor. Kâğıttaki bir çizginin bitişi bir sonraki çizginin başlangıcı oluyor.",
+    "Sarı kazığa dönünce kâğıdı incele. İlk ölçüm 103 m doğu, üçüncü ölçüm 100 m batı yönünde. Yatayda hâlâ 3 m açık kalmış. Güneye giden son kenarın boyu bu farkı kapatabilir mi? Karar vermeden önce kapanmayan son iki noktayı büyüteçte birleştir."
   ],
   "core": [
     {
-      "heading": "Kapalı güzergâh",
-      "body": "Gerçekte kapalı bir hat için her iki koordinat farkı toplamı sıfır olmalıdır. Hesaplanan bitiş ile başlangıç arasındaki doğrusal artık, doğu ve kuzey artıklarının kareleri toplamının kareköküdür. Bileşenlerin işareti artık vektörünün yönünde saklanır."
+      "heading": "İki ayrı toplam tut",
+      "body": "Doğuyu ve kuzeyi pozitif seç. Batıya giden uzunlukları doğuya gidenlerden, güneye gidenleri kuzeye gidenlerden çıkar. Bu iki toplamı ayrı tuttuğunda hem hangi doğrultuda ne kadar fark kaldığını hem de çizimin nerede bittiğini bilirsin.",
+      "formula": "ΔE = 103 − 100 = 3 m,   ΔN = 100 − güneye gidiş"
     },
     {
-      "heading": "Kapanmazlık vektörü",
-      "body": "Doğu artığı +3 m, kuzey artığı −4 m olsun. Kareler 9 ve 16 m² verir. Toplamın karekökü 5 m'dir. Kuzey artığını +4 m yapsan uzaklık yine 5 m kalır, fakat artık vektörü farklı yöne bakar. Artık yalnızca doğu eksenindeyse vektör uzunluğu o bileşenin mutlak değeridir."
+      "heading": "Neden üçle dördü toplamıyoruz?",
+      "body": "Son konumu bulmak için 3 m doğuya, 4 m kuzeye yürüyebilirsin. Bu yolun uzunluğu 7 m. Başlangıçla bitişi doğrudan birleştiren çizgi ise aynı dik üçgenin hipotenüsü olduğundan 5 m tutar. Haritacı açıklığın büyüklüğünü bu en kısa uzaklıkla verir.",
+      "formula": "Doğrusal kapanmazlık = √(ΔE² + ΔN²)"
     },
     {
-      "heading": "Doğrusal kapanmazlık",
-      "body": "Kareler toplamı işaretten etkilenmez; yön yine de kuzeyden güneye dönebilir. Bileşen toplamları tekil kenarların paylaşımını göstermez; karşıt hatalar toplamda görünmeyebilir. Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez."
+      "heading": "Ok neyi söylemez?",
+      "body": "Hesabın kazığın 3 m doğusunda bitmesi, doğuya yaptığın ölçümün tam 3 m fazla olduğunu göstermez. Doğuyu doğru ölçüp batıyı 3 m eksik yazmış olabilirsin. Birden çok ölçüye dağılmış küçük sapmalar da aynı açıklığı doğurur. Nedeni ayırt etmek için ayrı bir ölçüm gerekir."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?",
+    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Doğu farkı 3 m’de sabit. Sürgüden hesaplanan son noktanın başlangıcın ne kadar kuzeyinde ya da güneyinde kalacağını seç. Önce yönü, sonra uzaklığı tahmin et.",
     "experiments": [
       {
         "title": "Güneydoğuda kapanmazlık",
-        "predict": "“Kuzey doğrultusunda kalan fark” için -8 m seçildiğinde doğrusal kapanmazlık için hangi değeri beklersin?",
-        "do": "“Kuzey doğrultusunda kalan fark” sürgüsünü ilk konuma (-8 m) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Bileşen sırasıyla okunduğunda artık konum farkı (m) için tabloda şu değerler görülür: Doğu kapanmazlığı → 3 m, Kuzey kapanmazlığı → -8 m. Hesabın sonucu 8,544 m.",
-        "explain": "Artık yalnızca doğu eksenindeyse vektör uzunluğu o bileşenin mutlak değeridir. Doğu artığı +3 m, kuzey artığı −4 m olsun. Kareler 9 ve 16 m² verir. Toplamın karekökü 5 m'dir. Kuzey artığını +4 m yapsan uzaklık yine 5 m kalır, fakat artık vektörü farklı yöne bakar."
+        "predict": "Kuzey farkını −8 m seçersen son nokta kazığın hangi tarafında kalır? Açıklık 8 metreden uzun olur mu?",
+        "do": "Sürgüyü −8 m’ye indir. İki bileşenin işaretini not et. Başlangıçtan son noktaya giden çizgiyi izle.",
+        "observe": "Son nokta 3 m doğuda ve 8 m güneyde. Doğrusal kapanmazlık yaklaşık 8,544 m.",
+        "explain": "Kuzey farkının eksi olması güneye gittiğini gösteriyor. √(3² + 8²) = √73, iki dik kenardan da büyük."
       },
       {
         "title": "Tek bileşen kaldığında",
-        "predict": "Kuzey doğrultusunda kalan fark -8 m yerine 0 m olduğunda doğrusal kapanmazlık nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (-8 m) oku. Ardından 0 m seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Doğrusal kapanmazlık ilk ayarda 8,544 m, 0 m seçildiğinde 3 m. İki durumda da hesap kuralı aynı.",
-        "explain": "Gerçekte kapalı bir hat için her iki koordinat farkı toplamı sıfır olmalıdır. Hesaplanan bitiş ile başlangıç arasındaki doğrusal artık, doğu ve kuzey artıklarının kareleri toplamının kareköküdür. Bileşenlerin işareti artık vektörünün yönünde saklanır."
+        "predict": "Yalnızca kuzey farkını değiştirerek çizgiyi başlangıcına tam döndürebilir misin?",
+        "do": "−8 m’den 0 m’ye doğru ilerle. Uzaklığın aldığı en küçük değeri bul.",
+        "observe": "Kuzey farkı sıfıra gelince geriye 3 m doğu farkı kaldı. Açıklık da 3 m oldu.",
+        "explain": "Toplamın ilk terimi her zaman 3². İkinci terim en az sıfır olabilir. Bu yüzden açıklık 3 metrenin altına inmez."
       },
       {
         "title": "Artığın yönünü çevir",
-        "predict": "“Kuzey doğrultusunda kalan fark” için 8 m seçildiğinde elde edeceğin doğrusal kapanmazlık hangi varsayıma bağlı kalır?",
-        "do": "“Kuzey doğrultusunda kalan fark” sürgüsünde 8 m seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "8 m ayarında doğrusal kapanmazlık 8,544 m olarak okunur. Başlangıç ayarındaki gösterge 3 m idi.",
-        "explain": "Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez. Farklı hatalar birbirini götürebilir; sıfır kapanmazlık da bütün köşelerin doğru olduğunu kanıtlamaz. Bağımsız bir kontrol noktası başka türden bilgi sağlar."
+        "predict": "Kuzey farkının işaretini değiştirdiğinde son noktanın hangi özelliği aynı kalır?",
+        "do": "−8 ve +8 m’yi sırayla seç. Son noktanın dikey yerini ve sonuçtaki sayıyı karşılaştır.",
+        "observe": "Nokta güneydoğudan kuzeydoğuya geçti. İki konumda da açıklık yaklaşık 8,544 m.",
+        "explain": "−8 ile +8’in kareleri eşit. Son noktalar birbirinden 16 m uzakta olmasına rağmen ikisi de kazığa aynı uzaklıkta."
       }
     ]
   },
   "wow": [
     {
-      "title": "Kapalı güzergâh ve başlangıç değeri",
-      "body": "“Kuzey doğrultusunda kalan fark” için -8 m seçildiğinde doğrusal kapanmazlık 8,544 m. Artık yalnızca doğu eksenindeyse vektör uzunluğu o bileşenin mutlak değeridir."
+      "title": "Ayağın kazıkta, kalemin başka yerde",
+      "body": "Ölçülen konumu gösteren nokta bir hesap sonucudur. Bahçenin köşesindeki gerçek kazığın oynadığını öne sürmek için başka kanıt gerekir."
     },
     {
-      "title": "Kapanmazlık vektörü ve karşılaştırma",
-      "body": "Doğu artığı +3 m, kuzey artığı −4 m olsun. Kareler 9 ve 16 m² verir. Toplamın karekökü 5 m'dir. Kuzey artığını +4 m yapsan uzaklık yine 5 m kalır, fakat artık vektörü farklı yöne bakar."
+      "title": "Açıklık sıfırken bile",
+      "body": "Doğu ve batı kenarlarını aynı miktarda fazla yazarsan bu hatalar toplamda birbirini götürür. Kâğıtta kapalı kalan bahçenin alanını yine de fazla hesaplayabilirsin."
     },
     {
-      "title": "Doğrusal kapanmazlık ve yorum sınırı",
-      "body": "Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez. Farklı hatalar birbirini götürebilir; sıfır kapanmazlık da bütün köşelerin doğru olduğunu kanıtlamaz. Bağımsız bir kontrol noktası başka türden bilgi sağlar."
+      "title": "Aynı mesafe, başka yön",
+      "body": "Sabit bir noktaya 5 m uzaklıkta kalabilecek bütün son noktaları işaretle. Bir çember elde edersin. Doğrusal kapanmazlıktan tek başına yön çıkaramamanın geometrik nedeni budur."
     }
   ],
   "worked": {
-    "title": "Kapalı Güzergâhta Kapanmazlık · hesabı kur",
-    "prompt": "Tek bileşen kaldığında. Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?",
+    "title": "Son kenarı yeniden ölç",
+    "prompt": "Yatay fark 3 m doğu yönünde. Kuzeye 100 m gittin, güneye 96 m döndün. Son kenarı yeniden ölçüp 100 m bulursan açıklık kaç metre azalır?",
     "steps": [
-      "Doğu artığı +3 m, kuzey artığı −4 m olsun.",
-      "Kareler 9 ve 16 m² verir.",
-      "Toplamın karekökü 5 m'dir.",
-      "Kuzey artığını +4 m yapsan uzaklık yine 5 m kalır, fakat artık vektörü farklı yöne bakar."
+      "İlk durumda kuzey farkı 100 − 96 = 4 m.",
+      "Eski açıklık √(3² + 4²) = 5 m.",
+      "Yeni kuzey farkı 100 − 100 = 0 m. Yeni açıklık √(3² + 0²) = 3 m.",
+      "Açıklığın ne kadar azaldığını bul. 5 − 3 = 2 m."
     ],
-    "result": "Kapalı bir hatta doğu ve kuzey artıklarının vektör uzunluğu kapanmazlığı verir; bu sayı hatalı kenarı tek başına saptamaz."
+    "result": "Son kenar 4 m uzadı. Bileşkenin boyu yalnız 2 m kısaldı."
   },
   "misconceptions": [
     {
-      "myth": "Ölçülen hat kapanıyorsa her köşe doğru koordinattadır.",
-      "truth": "Artık yalnızca doğu eksenindeyse vektör uzunluğu o bileşenin mutlak değeridir. Kareler toplamı işaretten etkilenmez; yön yine de kuzeyden güneye dönebilir."
+      "myth": "Doğrusal kapanmazlıkta iki bileşenin mutlak değerlerini toplarım.",
+      "truth": "Kuzey ve doğu birbirine diktir. Düz uzaklığı ararken kareleri topla ve karekökünü al."
     },
     {
-      "myth": "Kapanmazlık büyüklüğü tek başına yanlış kenarı belirler.",
-      "truth": "Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez. Farklı hatalar birbirini götürebilir; sıfır kapanmazlık da bütün köşelerin doğru olduğunu kanıtlamaz. Bağımsız bir kontrol noktası başka türden bilgi sağlar."
+      "myth": "Son çizgiyi kazığa bağlamak bütün ölçüleri doğrular.",
+      "truth": "Çizgiyi zorla kapatmak sapmanın nereden geldiğini gizleyebilir. Önce ölçüleri ve bağımsız kontrol noktalarını karşılaştır."
     }
   ],
   "glossary": [
@@ -117,7 +119,7 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Ara kontrol noktaları olan bir hat düşün. Bütün çevre toplamı çok küçük çıkarken iki ara nokta arasında büyük bir fark kalabilir. Düzeltmeyi tek bir kenara yüklemek için bağımsız kanıt ya da ölçüm belirsizliklerini içeren açık bir dağıtım modeli gerekir."
+      "Aynı 5 m açıklığın 500 metrelik ve 5 kilometrelik iki güzergâhta ne anlama geldiğini düşün. Doğrusal kapanmazlığı güzergâh uzunluğuna bölersen ilkinde 1/100, ikincisinde 1/1.000 bulursun. Bu göreli karşılaştırma bile tek başına bir ölçümün kabul edilebilir olup olmadığını belirlemez. Kullanılan araçların duyarlılığı, köşe sayısı ve çalışmanın amacı da gerekir."
     ],
     "topics": [
       "Kapalı güzergâh",
@@ -144,7 +146,7 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
         "Noktanın kuzey koordinatını"
       ],
       "answer": 0,
-      "explanation": "Kareler toplamı işaretten etkilenmez; yön yine de kuzeyden güneye dönebilir."
+      "explanation": "Kareler toplamı işaretten etkilenmez. Yön yine de kuzeyden güneye dönebilir."
     },
     {
       "question": "Kapanmazlığın sıfır çıkması hangi yorumla uyumludur?",
@@ -154,19 +156,19 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
         "Her tek kenar kesin doğrudur"
       ],
       "answer": 1,
-      "explanation": "Bileşen toplamları tekil kenarların paylaşımını göstermez; karşıt hatalar toplamda görünmeyebilir."
+      "explanation": "Bileşen toplamları tekil kenarların paylaşımını göstermez. Karşıt hatalar toplamda görünmeyebilir."
     }
   ],
   "next": [
     {
-      "href": "tarihsel-veri-ve-haritalar.html",
-      "title": "Tarihsel Veri ve Haritalar",
-      "why": "Kapalı güzergâh ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "href": "koordinat-farkindan-semt-acisi.html",
+      "title": "Koordinat Farkından Semt Açısı",
+      "why": "Kazıktan hesaplanan son noktaya giden okun semt açısını bul."
     },
     {
-      "href": "vektorler.html",
-      "title": "Vektörler",
-      "why": "Kapanmazlık vektörü yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "href": "pisagor.html",
+      "title": "Pisagor",
+      "why": "Doğu ve kuzey bileşenlerinin karelerinin neden toplandığını şekilleri parçalayarak göster."
     }
   ],
   "sources": [
@@ -181,5 +183,17 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
       "note": "Küresel yüzeyden düzleme dönüşümlerin ölçek ve açı özelliklerini açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "4 metre": {
+      "at": 750,
+      "question": "Sıra son kenarda. Güneye 96 metre döndüğünde kazığın kaç metre kuzeyinde kalırsın?",
+      "description": "Üçüncü kenar bitti. Kuzeye 100 metre gitmiştin. Güneye 96 metre dönünce 4 metre kuzey farkı kalacak."
+    },
+    "0 metre": {
+      "at": 750,
+      "question": "Batı yönündeki 100 metrelik kenar bitti. Güneye 100 metre dönersen kazığa ulaşır mısın?",
+      "description": "Kuzey farkı kapanacak. Doğuya 103 metre gidip batıya 100 metre döndüğün için hesap yine 3 metre doğuda bitecek."
+    }
+  }
 };

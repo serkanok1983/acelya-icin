@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İntegral: Birikim, Temel Teorem ve Uygulamalar</title>
-<meta name="description" content="x'i sürükle, işaretli alanın nasıl biriktiğini ve birikimin eğiminin neden f(x) olduğunu ölç; aynı integralle alan, hacim, yay uzunluğu, sonsuza uzanan bölgeler, yol ve iş hesapla.">
+<meta name="description" content="Vagonun hızını biliyorsun. Rayda nerede olduğunu nasıl bulursun? Bir hız grafiğini iki renge ayırıp her saniyede alınan yolu ölç.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -55,7 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="integral">
 <main class="app-content">
 <h1>İntegral: Birikim, Temel Teorem ve Uygulamalar</h1>
-<p class="hint">x'i sürükle: boyanan işaretli alan birikir, alttaki grafik bu birikimi çizer. Birikimin eğimini ölç ve f(x) ile karşılaştır; sonra aynı fikirle alan, hacim, uzunluk, sonsuza uzanan bölgeler, yol ve iş hesapla.</p>
+<p class="hint">Hız doğrusunun altındaki alanı raydaki mesafeyle karşılaştır. Üst sınırı sürükleyerek birikimin eğiminin sana hangi anda hangi hızı verdiğini gör.</p>
 
 <div class="ig-tabs" role="tablist" aria-label="İntegral deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · Birikim ve temel teorem</button>
@@ -63,7 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <button type="button" class="app-btn-ghost" id="tab-ph" role="tab" aria-controls="panel-ph" aria-selected="false" tabindex="-1">03 · Has olmayan integraller ve fizik</button>
 </div>
 
-<section id="panel-t1" role="tabpanel" aria-labelledby="tab-t1">
+<section style="scroll-margin-top:calc(var(--topbar-h,56px) + 12px)" id="panel-t1" role="tabpanel" aria-labelledby="tab-t1">
 <div class="ig-grid">
 <div>
 <div class="ig-plate"><h2>f(t) ve a'dan x'e biriken işaretli alan</h2><canvas class="ig-canvas ig-drag" id="t1Top" role="img" aria-label="f fonksiyonunun grafiği; a ile x arasındaki işaretli alan boyalı"></canvas><p class="ig-caption">Turkuaz: toplama artı katkı; turuncu: eksi katkı. Kesikli dikdörtgen, aynı net alanı veren ortalama yüksekliktir. Grafiğin üstünde sürükleyerek x'i değiştirebilirsin.</p></div>
@@ -73,9 +73,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 </div>
 <aside class="ig-panel">
 <h2>Fonksiyon, taban noktası ve x</h2>
-<div class="ig-field"><label for="fn1">Fonksiyon f</label><select id="fn1"><option value="sin">sin x</option><option value="x2">x² (polinom)</option><option value="kub">x³ − 3x (işaret değiştirir)</option><option value="gauss">e^(−x²) (temel ters türevi yok)</option><option value="ters">1/x (x &gt; 0)</option><option value="basamak">Basamak: x &lt; 1 için 1, x ≥ 1 için 2</option><option value="mutlak">|x| (köşeli ama sürekli)</option></select></div>
+<div class="ig-field"><label for="fn1">Fonksiyon f</label><select id="fn1"><option value="sin">sin x</option><option value="vagon">Vagonun hızı · 2t</option><option value="x2">x² (polinom)</option><option value="kub">x³ − 3x (işaret değiştirir)</option><option value="gauss">e^(−x²) (temel ters türevi yok)</option><option value="ters">1/x (x &gt; 0)</option><option value="basamak">Basamak: x &lt; 1 için 1, x ≥ 1 için 2</option><option value="mutlak">|x| (köşeli ama sürekli)</option></select></div>
 <div class="ig-field"><label for="f1a">Taban noktası a<output id="f1aOut"></output></label><input id="f1a" type="range" min="-7" max="7" step="0.05" value="0"><label class="ig-sub" for="f1aT">a'yı elle yaz (2.5, pi, pi/2, e gibi)</label><input id="f1aT" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
 <div class="ig-field"><label for="f1x">Üst sınır x<output id="f1xOut"></output></label><input id="f1x" type="range" min="-7" max="7" step="0.05" value="4"><label class="ig-sub" for="f1xT">x'i elle yaz (2.5, pi, pi/2, e gibi)</label><input id="f1xT" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+<p id="railReading" hidden><span></span> <a id="toSlope" href="turev.html#lab">Konumun türevini al</a></p>
 <div class="ig-field"><label for="f1h">Eğim ölçüm adımı h</label><select id="f1h"><option value="0.2">h = 0.2</option><option value="0.1">h = 0.1</option><option value="0.01" selected>h = 0.01</option><option value="0.001">h = 0.001</option></select></div>
 <label class="ig-check" for="f1mean"><input type="checkbox" id="f1mean" checked> Ortalama değer dikdörtgenini çiz</label>
 <label class="ig-check" for="f1c"><input type="checkbox" id="f1c"> İkinci taban noktası a₂ ile karşılaştır (+C)</label>
@@ -229,6 +230,7 @@ function erf(x){if(x<0)return-erf(-x);if(x>=3)return 1-erfc(x);let t=x,s=x;for(l
 function erfc(x){if(x<2)return 1-erf(x);let t=x;for(let n=400;n>=1;n--)t=x+n/2/t;return Math.exp(-x*x)/Math.sqrt(PI)/t;}
 
 const FN={
+ vagon:{label:"2t",f:t=>2*t,F:t=>t*t,anti:"F(t) = t²",view:[0,2],a:0,x:1,a2:0.5,dom:-Infinity},
  sin:{label:'sin x',f:Math.sin,F:x=>-Math.cos(x),anti:'F(x) = −cos x',view:[-7,7],a:0,x:4,a2:1.5,dom:-Infinity},
  x2:{label:'x²',f:x=>x*x,F:x=>x*x*x/3,anti:'F(x) = x³/3',view:[-3,3],a:0,x:2,a2:1,dom:-Infinity},
  kub:{label:'x³ − 3x',f:x=>x*x*x-3*x,F:x=>x*x*x*x/4-1.5*x*x,anti:'F(x) = x⁴/4 − 3x²/2',view:[-2.5,2.5],a:-2,x:1,a2:0,dom:-Infinity},
@@ -376,6 +378,18 @@ let axTop=null,axBot=null;
 function t1Cfg(){return{id:$('fn1').value,a:val('f1a'),x:val('f1x'),h:+$('f1h').value,mean:$('f1mean').checked,second:$('f1c').checked,a2:val('f1a2')};}
 function cumulative(fn,x0,x1,extra){const xs=new Set();for(let i=0;i<=240;i++)xs.add(i===240?x1:x0+(x1-x0)*i/240);for(const e of[...extra,...(fn.jumps||[]),...(fn.kinks||[])])if(e>x0&&e<x1)xs.add(e);const v=[...xs].sort((p,q)=>p-q),C=[0];for(let i=1;i<v.length;i++)C.push(C[i-1]+K.gk15(fn.f,v[i-1],v[i]).value);return{xs:v,C,at:t=>{let lo=0,hi=v.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(v[m]<=t)lo=m;else hi=m;}const u=(t-v[lo])/(v[hi]-v[lo]||1);return C[lo]+(C[hi]-C[lo])*u;}};}
 function renderT1(){const c=t1Cfg(),fn=K.FN[c.id],[x0,x1]=fn.view,r=K.accumulate(c.id,c.a,c.x),sl=K.slopes(c.id,c.x,c.h),mv=K.meanValue(c.id,c.a,c.x),sc=Math.max(r.scale,1e-12),fs=Math.max(1,Math.abs(sl.fRight));
+ const wagon = c.id === "vagon", time = Number(c.x.toFixed(2));
+ const info = $('railReading'), link = $('toSlope');
+ info.hidden = !wagon;
+ if(wagon) {
+   const join = c.a === 0 && Math.abs(c.x-time) < 1e-8;
+   const show = n => n.toLocaleString("tr-TR", {maximumFractionDigits:4});
+   info.querySelector("span").textContent = join
+     ? show(time)+" saniyede yol "+show(r.value)+" m, o andaki hız "+show(fn.f(time))+" m/s."
+     : "Türev dersine aynı anda geçmek için tabanı 0 yap ve üst sınırı sürgüyle seç.";
+   link.hidden = !join;
+   if(join) link.href = "turev.html?saniye="+time+"#lab";
+ }
  const cs=mv.mean===null?'tanımsız (x = a)':mv.many?'sonsuz çok nokta':mv.cs.length?mv.cs.map(v=>fmt(v,5)).join('; '):'yok';
  const list=[['t1A','A(x) = ∫ₐˣ f(t) dt (Gauss–Kronrod)',fz(r.value,sc,10)],['t1Err','Hata tahmini',fe(r.error)],
   ['t1F',fn.F?'F(x) − F(a) (ters türevle)':'F(x) − F(a)',fn.F?fz(r.exact,sc,10):'temel ters türev yok'],['t1Diff',fn.F?'Sayısal − ters türev':'Sayısal − Simpson',fd(r.value-(fn.F?r.exact:r.simpson),sc)],
@@ -415,7 +429,7 @@ function drawT1(c,fn,r,sl,mv,shift){const[x0,x1]=fn.view,pts=fnPieces(fn,x0,x1);
   text(s,'A(x) = '+fz(Ax,Math.max(r.scale,1e-12),6),ax.b.x+8,ax.b.y+15,s.p.accent,'left',11);}}
 const isJ=(fn,x)=>(fn.jumps||[]).some(j=>Math.abs(j-x)<1e-9);
 function pieces(fn,lo,hi){const cuts=[lo,...(fn.jumps||[]).filter(j=>j>lo&&j<hi),hi],o=[];for(let i=0;i<cuts.length-1;i++)o.push([cuts[i],cuts[i+1]]);return o;}
-function t1Fn(id,keep){const fn=K.FN[id];$('fn1').value=id;for(const k of['f1a','f1x','f1a2'])setRange(k,fn.view[0],fn.view[1]);if(!keep){setv('f1a',fn.a);setv('f1x',fn.x);setv('f1a2',fn.a2);}}
+function t1Fn(id,keep){const fn=K.FN[id];$('fn1').value=id;for(const k of['f1a','f1x','f1a2'])setRange(k,fn.view[0],fn.view[1],id==='vagon'?.01:.05);if(!keep){setv('f1a',fn.a);setv('f1x',fn.x);setv('f1a2',fn.a2);}}
 function dragX(canvasId,getAx){const c=$(canvasId);let on=false;const move=e=>{const ax=getAx();if(!ax)return;const r=c.getBoundingClientRect(),el=$('f1x'),v=ax.inv(e.clientX-r.left),st=+el.step;setv('f1x',Math.round((Math.min(+el.max,Math.max(+el.min,v))-(+el.min))/st)*st+(+el.min));render();};
  c.addEventListener('pointerdown',e=>{on=true;c.setPointerCapture(e.pointerId);move(e);});c.addEventListener('pointermove',e=>{if(on)move(e);});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>{on=false;});}
 
@@ -568,7 +582,11 @@ $('voSpin').onclick=()=>setSpin(!spin);
 dragX('t1Top',()=>axTop);dragX('t1Bot',()=>axBot);
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);else if(e.key===' '&&active==='geo'&&!$('wirePlate').hidden){e.preventDefault();setSpin(!spin);}});
 document.addEventListener('visibilitychange',kick);
-t1Fn('sin');arSetup(true);voSetup(true);acSetup(true);setSpin(spin);
+const railTime = new URLSearchParams(location.search).get("saniye");
+const validTime = railTime !== null && /^(?:[01](?:\.\d{1,2})?|2(?:\.0{1,2})?)$/.test(railTime);
+t1Fn(validTime?'vagon':'sin');
+if(validTime) setv('f1x',Number(railTime));
+arSetup(true);voSetup(true);acSetup(true);setSpin(spin);
 new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
 })();</script>
 </body>

@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   "slug": "iki-yontem-arasinda-uyum",
-  "predict": "İki yöntemin ortalama farkı kaç olacak, her nesnede aynı farkı görecek misin?",
+  "predict": "İki cetvelin ortalama farkı sıfır çıkarsa her bir parçada en çok 1 mm fark olacağından emin olabilir misin?",
   "transfer": {
     "prompt": "İki kronometrenin aynı dört yarışta verdiği sürelerin farkları sırayla +3, −3, +3 ve −3 saniye. Bir saniyelik hassasiyet arıyorsan ortalama farka güvenir misin?",
     "answer": "Artı ve eksi farklar birbirini götürür, ortalama sıfır çıkar. Oysa tek bir yarışta bile iki ölçüm arasındaki fark bir saniyenin altına düşmez. Burada her farkın büyüklüğünü de incelemelisin."
@@ -10,85 +10,92 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "İki cetvel nesneleri aynı sıraya koyuyorsa ölçümleri birbirinin yerine kullanılabilir mi? Önce her parçadaki farkın yönüne bak.",
-  "hook": "İki cetvel nesneleri aynı sıraya koyuyorsa ölçümleri birbirinin yerine kullanılabilir mi? Önce her parçadaki farkın yönüne bak.",
-  "bigIdea": "Ortalama yöntem farkı sıfıra yakınken tek tek nesnelerde büyük farklar bulunabilir; uyum için farkların yayılımı da gerekir.",
+  "tagline": "İki cetvel beş parçanın boyunu ortalamada aynı buluyor. Peki ölçüm farkı en çok 1 mm olsun istiyorsan ikisini de kullanabilir misin?",
+  "hook": "Bir atölyede çalışıyorsun. Eski cetvelin yerine yeni bir cetvel geldi. Aynı beş parçayı herkes iki cetvelle de ölçtü. Eski cetvelin ortalamasıyla yenisininki aynı. Ustan cetvellerin birini seçmeni istiyor. Seçmeden önce hangi iki parçanın ölçülerini görmek isterdin?",
+  "bigIdea": "Her parçanın iki ölçümünü eşleştir. İşaretli farkların ortalaması bir yöntemin diğerinden genellikle ne kadar yüksek ya da düşük okuduğunu gösterir. Tek parçada ne olabileceğini anlamak için farkların ne kadar yayıldığına da bak.",
   "story": [
-    "Aynı beş parçanın iki aletle okunduğu bir karşılaştırmada başlangıçtaki B − A farkları −2, −1, 0, 1 ve 2 milimetredir. B aletinin bütün okumalarına aynı kaymayı ekle. Parçaları yeniden sıralamadan her ölçümü kendi eşiyle karşılaştır.",
-    "Bir yöntemi diğerinin yerine kullanmak için ne kadarlık farkın kabul edilebilir olduğunu uygulama belirler. Farkların parça büyüklüğüyle ilişkisini denetlemek de gerekir. Bu beş çift yalnız sabit kayma örneğidir, genel bir uyum garantisi vermez."
+    "İlk parçayı eline al. A cetveline göre 18 mm, B cetveline göre 16 mm. İkinci okuma ilkinden 2 mm daha küçük. Son parçadaysa A ile 16 mm, B ile 18 mm buluyorsun. İki cetveli toplu olarak değerlendirirsen birinin eksiğini ötekinin fazlası kapatıyor. Ama ilk parçanın sığacağı yuvayı açarken son parça işine yaramaz.",
+    "Önce işin hangi farkı kaldıracağını belirle. Burada iki cetvelin aynı parça için verdiği değerler en fazla 1 mm ayrılsın istiyoruz. Animasyondaki yeşil bant bu kararı gösteriyor. Bir noktanın çizginin üzerinde olması yeterli. Beş noktayı tek tek sayınca ortalamanın sakladığı ayrıntı ortaya çıkacak."
   ],
   "core": [
     {
-      "heading": "Yöntem farkı",
-      "body": "Farkların ortalaması sabit yöntem sapmasını özetler. Hepsine aynı k eklenince ortalama k kadar artar, farkların etrafındaki yayılım aynı kalır. Yalnız ortalama farkına bakmak pozitif ve negatif bireysel hataların birbirini götürdüğünü gizleyebilir."
+      "heading": "Önce parçaları eşleştir",
+      "body": "Bir cetvelin sonuçlarını küçükten büyüğe dizip ötekininkilerle sırayla çıkarırsan farklı parçaları eşleştirebilirsin. Aynı parçanın A ve B ölçümlerini yan yana tut. Çıkarma sırasını baştan seç ve her satırda buna uy. Pozitif bir fark burada B’nin daha uzun ölçtüğü anlamına gelir.",
+      "formula": "d = B − A",
+      "formulaNote": "İlk parçadaki 16 − 18 = −2 mm değeri B’nin A’dan 2 mm kısa okuduğunu söylüyor."
     },
     {
-      "heading": "Sabit kayma",
-      "body": "Kayma 2 mm iken eşli farklar 0, 1, 2, 3 ve 4 mm olur. Ortalama 2 mm, açıklık 4 mm'dir. Bütün kayıtlarda aynı fark yoktur. Ortalama tüm gözlemlere eklenen aynı sabitle bire bir değişir."
+      "heading": "Ortalama neyi görünmez kılar?",
+      "body": "Farklar −2, −1, 0, +1 ve +2 mm. Uçlardaki iki değer birbirini götürür. İçteki iki değer için de aynı durum geçerli. Ortalama sıfır buldun. Fakat iki cetvelin tam aynı değeri verdiği yalnız bir satır var. Bu yüzden ortalamaya ek olarak farkın büyüklüğünü de ölç.",
+      "formula": "(2 + 1 + 0 + 1 + 2) / 5 = 1,2 mm",
+      "formulaNote": "Bu kez işareti kaldırdık. Ortalama mutlak fark 1,2 mm. Tek tek farkların en büyüğü ise mutlak değerce 2 mm."
     },
     {
-      "heading": "Uyum",
-      "body": "En büyük ve en küçük fark birlikte kaydığı için aralarındaki mesafe korunur. Artı ve eksi farklar birbirini götürebilir. Toplam sıfır tek tek farkları belirlemez. Bir yöntemi diğerinin yerine kullanmak için ne kadarlık farkın kabul edilebilir olduğunu uygulama belirler."
+      "heading": "Hep aynı miktar mı ekleniyor?",
+      "body": "B’ye sabit 1 mm ekle. Bütün farklar birer milimetre büyür. Ama ortalama da aynı miktarda arttığı için her farkın ortalamaya göre konumu korunur. Ortalama kaymayı düzeltmek bu örnekte kolay. Farkların genişliğini küçültmek içinse ölçümlerin neden parça parça değiştiğini incelemek gerekir."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. İki cetvel nesneleri aynı sıraya koyuyorsa ölçümleri birbirinin yerine kullanılabilir mi? Önce her parçadaki farkın yönüne bak.",
+    "intro": "<a href=\"#inceleme\">İkinci cetvelin kaymasını ayarla.</a> Sıfırdan başla. Sarı çizgi ortalamayı gösteriyor. Sağa veya sola kaydırdığında önce iki uçtaki noktaların arasına, sonra sıfırın iki yanına bak.",
     "experiments": [
       {
-        "title": "Negatif kayma",
-        "predict": "“İkinci yönteme eklenen kayma” için -3 mm seçildiğinde ortalama yöntem farkı için hangi değeri beklersin?",
-        "do": "“İkinci yönteme eklenen kayma” sürgüsünü ilk konuma (-3 mm) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Parça sırası sırasıyla okunduğunda b eksi a (mm) için tabloda şu değerler görülür: 1 → -5 mm, 2 → -4 mm, 3 → -3 mm, 4 → -2 mm, 5 → -1 mm. Hesabın sonucu -3 mm.",
-        "explain": "Ortalama tüm gözlemlere eklenen aynı sabitle bire bir değişir. Kayma 2 mm iken eşli farklar 0, 1, 2, 3 ve 4 mm olur. Ortalama 2 mm, açıklık 4 mm'dir. Bütün kayıtlarda aynı fark yoktur."
+        "id": "deney-negatif-kayma",
+        "title": "Kısa okuyan cetvel",
+        "predict": "B’nin her okumasından 3 mm çıkarırsan beş farkın kaçı negatif kalır?",
+        "do": "Kaymayı −3 mm seç. En sağdaki noktanın sıfıra göre konumunu ve sarı çizginin değerini oku.",
+        "observe": "Bütün farklar negatif. Farklar −5 mm’den −1 mm’ye kadar uzanıyor. Ortalama fark −3 mm.",
+        "explain": "Başta en büyük fark +2 mm idi. Ondan bile 3 mm çıkarırsan −1 mm kalır. Aynı miktarı her satırdan çıkardığında ortalama da 3 mm sola kayar."
       },
       {
-        "title": "Merkezde dengelenme",
-        "predict": "İkinci yönteme eklenen kayma -3 mm yerine 0 mm olduğunda ortalama yöntem farkı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (-3 mm) oku. Ardından 0 mm seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Ortalama yöntem farkı ilk ayarda -3 mm, 0 mm seçildiğinde 0 mm. İki durumda da hesap kuralı aynı.",
-        "explain": "Farkların ortalaması sabit yöntem sapmasını özetler. Hepsine aynı k eklenince ortalama k kadar artar, farkların etrafındaki yayılım aynı kalır. Yalnız ortalama farkına bakmak pozitif ve negatif bireysel hataların birbirini götürdüğünü gizleyebilir."
+        "id": "deney-merkezde-dengelenme",
+        "title": "İşaretlerin dengesi",
+        "predict": "Sarı çizgi sıfırda duruyorsa beş noktadan kaçının da sıfır üzerinde olacağını düşünüyorsun?",
+        "do": "Kaymayı 0 mm seç. Sıfırdaki noktayı bul ve geri kalanların sıfıra uzaklıklarını oku.",
+        "observe": "Yalnız üçüncü nokta sıfırda. İki yanda birer nokta 1 mm, birer nokta 2 mm uzakta. Ortalama fark 0 mm.",
+        "explain": "İlk ve son parçanın farkları −2 ile +2 mm. Bunlar ortalamada birbirini götürse de her ikisi de seçtiğimiz 1 mm sınırının dışında."
       },
       {
-        "title": "Sabit yöntem yanlılığı",
-        "predict": "“İkinci yönteme eklenen kayma” için 3 mm seçildiğinde elde edeceğin ortalama yöntem farkı hangi varsayıma bağlı kalır?",
-        "do": "“İkinci yönteme eklenen kayma” sürgüsünde 3 mm seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "3 mm ayarında ortalama yöntem farkı 3 mm olarak okunur. Başlangıç ayarındaki gösterge 0 mm idi.",
-        "explain": "Bir yöntemi diğerinin yerine kullanmak için ne kadarlık farkın kabul edilebilir olduğunu uygulama belirler. Farkların parça büyüklüğüyle ilişkisini denetlemek de gerekir. Bu beş çift yalnız sabit kayma örneğidir, genel bir uyum garantisi vermez."
+        "id": "deney-sabit-yontem-yanliligi",
+        "title": "Bir ayarla hepsini kurtarabilir misin?",
+        "predict": "Bir kayma seçerek bütün farkları −1 ile +1 mm arasına sığdırmak mümkün mü?",
+        "do": "Kaymayı önce +1 mm, sonra +3 mm yap. Her adımda en soldaki ve en sağdaki noktaların konumlarını karşılaştır.",
+        "observe": "Uçlar önce −1 ve +3 mm, sonra +1 ve +5 mm. İki durumda da aralarında 4 mm var.",
+        "explain": "Kabul aralığı yalnızca 2 mm genişliğinde. Sabit bir düzeltme 4 mm genişliğindeki diziyi tek parça hâlinde kaydırır. Bu örnekte bütün noktaları aralığa sokamazsın."
       }
     ]
   },
   "wow": [
     {
-      "title": "Yöntem farkı ve başlangıç değeri",
-      "body": "“İkinci yönteme eklenen kayma” için -3 mm seçildiğinde ortalama yöntem farkı -3 mm. Ortalama tüm gözlemlere eklenen aynı sabitle bire bir değişir."
+      "title": "Çok iyi birlikte değişebilirler",
+      "body": "B her parçaya tam 4 mm eklesin. A’nın ölçüleri farklıysa iki dizinin korelasyonu 1 çıkar. Yine de ±1 mm koşulunu sağlayan tek bir çift bile yoktur."
     },
     {
-      "title": "Sabit kayma ve karşılaştırma",
-      "body": "Kayma 2 mm iken eşli farklar 0, 1, 2, 3 ve 4 mm olur. Ortalama 2 mm, açıklık 4 mm'dir. Bütün kayıtlarda aynı fark yoktur."
+      "title": "Aynı sayı, başka parçalar",
+      "body": "Kayma 0 iken 2, 3 ve 4 numaralı parçalar sınırı karşılıyor. B’ye 1 mm ekleyince bu kez 1, 2 ve 3 geçiyor. Yalnız kaç parça geçti diye sorsan bu değişimi kaçırırdın."
     },
     {
-      "title": "Uyum ve yorum sınırı",
-      "body": "Bir yöntemi diğerinin yerine kullanmak için ne kadarlık farkın kabul edilebilir olduğunu uygulama belirler. Farkların parça büyüklüğüyle ilişkisini denetlemek de gerekir. Bu beş çift yalnız sabit kayma örneğidir, genel bir uyum garantisi vermez."
+      "title": "Hangi cetvel doğru?",
+      "body": "İki cetvelin birbirinden ne kadar ayrıldığını buldun. Hangisinin gerçek uzunluğa daha yakın okuduğunu belirlemek için uzunluğunu bağımsız olarak bildiğin bir parçaya ihtiyacın var."
     }
   ],
   "worked": {
-    "title": "İki Ölçüm Yönteminde Uyum · hesabı kur",
-    "prompt": "Merkezde dengelenme. İki cetvel nesneleri aynı sıraya koyuyorsa ölçümleri birbirinin yerine kullanılabilir mi? Önce her parçadaki farkın yönüne bak.",
+    "title": "İki ayrı ortalama aynı şeyi söyler mi?",
+    "prompt": "B’nin her okumasına 1 mm ekle. Ortalama farkı ve kabul edilen parça sayısını bul. Sonra mutlak farkların ortalamasını hesapla.",
     "steps": [
-      "Kayma 2 mm iken eşli farklar 0, 1, 2, 3 ve 4 mm olur.",
-      "Ortalama 2 mm, açıklık 4 mm'dir.",
-      "Bütün kayıtlarda aynı fark yoktur."
+      "Eski farkların her birine 1 ekle. −1, 0, +1, +2 ve +3 mm elde edersin.",
+      "Toplam +5 mm. Beşe bölünce ortalama +1 mm çıkar. İlk üç farkın büyüklüğü en çok 1 mm.",
+      "İşaretleri kaldırırsan toplam 1 + 0 + 1 + 2 + 3 = 7 mm olur. Beşe bölerek 1,4 mm bulursun."
     ],
-    "result": "Ortalama yöntem farkı sıfıra yakınken tek tek nesnelerde büyük farklar bulunabilir; uyum için farkların yayılımı da gerekir."
+    "result": "Ortalama fark +1 mm, ortalama mutlak fark 1,4 mm. Üç parça sınırı karşılıyor."
   },
   "misconceptions": [
     {
-      "myth": "Yüksek korelasyon iki aleti birbirinin yerine kullanmak için yeterlidir.",
-      "truth": "Ortalama tüm gözlemlere eklenen aynı sabitle bire bir değişir. En büyük ve en küçük fark birlikte kaydığı için aralarındaki mesafe korunur."
+      "myth": "Ortalama fark sıfırsa iki cetvel aynı sonucu verir.",
+      "truth": "İlk parçada −2 mm, son parçada +2 mm fark ortalamada kaybolur. Bu iki parçanın hiçbirinde ölçümler eşit değil."
     },
     {
-      "myth": "Ortalama fark sıfırsa tek bir ölçümde bile fark yoktur.",
-      "truth": "Bir yöntemi diğerinin yerine kullanmak için ne kadarlık farkın kabul edilebilir olduğunu uygulama belirler. Farkların parça büyüklüğüyle ilişkisini denetlemek de gerekir. Bu beş çift yalnız sabit kayma örneğidir, genel bir uyum garantisi vermez."
+      "myth": "Bütün farkları aynı miktarda kaydırmak ölçümleri birbirine yaklaştırır.",
+      "truth": "Ortalama farkı sıfıra taşıyabilirsin ama en büyük ve en küçük farkın arasındaki uzaklık değişmez."
     }
   ],
   "glossary": [
@@ -116,7 +123,7 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Her çift için iki okumanın ortalamasını yatay, farkını düşey eksene yerleştir. Büyük parçalar için farkların genişleyip genişlemediği bu çizimde görülebilir. Değiştirilebilirlik kararı vermeden önce kabul edilebilir hatanın uygulamadaki sınırını belirle."
+      "Her ölçüm çiftinin ortalamasını yatay, farkını düşey eksene yerleştirmeyi dene. Böylece parçanın boyu arttıkça yöntemlerin ayrılıp ayrılmadığını görebilirsin. Bu beş noktanın başka boylardaki parçaları ne kadar iyi temsil ettiğini anlamak için daha çok örnek gerekir."
     ],
     "topics": [
       "Yöntem farkı",
@@ -126,46 +133,46 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   },
   "quiz": [
     {
-      "question": "Kayma bir milimetre artarsa ortalama fark ne yapar?",
+      "question": "A cetveli 18 mm, B cetveli 16 mm gösterirse B − A kaçtır?",
       "options": [
-        "Yarıya iner",
-        "Bir milimetre artar",
-        "Aynı kalır"
+        "+2 mm",
+        "−2 mm",
+        "0 mm"
       ],
       "answer": 1,
-      "explanation": "Ortalama tüm gözlemlere eklenen aynı sabitle bire bir değişir."
+      "explanation": "Farkı ikinci ölçümden birinciyi çıkararak buluyorsun. 16 − 18 = −2 mm."
     },
     {
-      "question": "Bütün farklara aynı sabit eklenince hangisi korunur?",
+      "question": "Her B okumasına 1 mm eklemek hangi niceliği aynı bırakır?",
       "options": [
-        "Farkların ortalaması",
-        "Farkların işaretleri",
-        "Farkların açıklığı"
+        "Ortalama farkı",
+        "En büyük farkı",
+        "Farkların açıklığını"
       ],
       "answer": 2,
-      "explanation": "En büyük ve en küçük fark birlikte kaydığı için aralarındaki mesafe korunur."
+      "explanation": "İki uç da 1 mm sağa gittiği için aralarında aynı mesafe kalır."
     },
     {
-      "question": "Sıfır ortalama fark neyi garanti eder?",
+      "question": "Farklar −2, −1, 0, +1 ve +2 mm. Sınırlar dâhil ±1 mm aralığında kaç parça var?",
       "options": [
-        "İşaretli farkların toplamının sıfır olmasını",
-        "Her iki ölçümün eşitliğini",
-        "Bütün parçaların aynı boyda olmasını"
+        "Üç parça",
+        "İki parça",
+        "Beş parça"
       ],
       "answer": 0,
-      "explanation": "Artı ve eksi farklar birbirini götürebilir. Toplam sıfır tek tek farkları belirlemez."
+      "explanation": "−1, 0 ve +1 değerleri bu aralıkta yer alıyor. Uçtaki iki fark sınırı aşıyor."
     }
   ],
   "next": [
     {
       "href": "veri-ve-ornekleme.html",
       "title": "Veri ve Örnekleme",
-      "why": "Yöntem farkı ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Ölçtüğün beş parçanın hangi büyüklükleri temsil ettiğini belirle."
     },
     {
       "href": "hipotez-testi-ve-guven-araligi.html",
       "title": "Hipotez Testi ve Güven Aralığı",
-      "why": "Sabit kayma yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Örneklemden elde ettiğin ortalama farkın belirsizliğini incele."
     }
   ],
   "sources": [
@@ -180,5 +187,17 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
       "note": "Karşılaştırma ölçümleriyle bir ölçüm sisteminin kalibrasyonunu ele alır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Hizalı": {
+      "at": 600,
+      "question": "İlk üç parçadan kaçı sınırı karşıladı? Ortalama fark aralıkta kalsa da dışarıda bir nokta var mı?",
+      "description": "−2, −1 ve 0 mm farklarının ortalaması −1 mm. İkinci ve üçüncü parçalar sınırı karşılıyor, birinci karşılamıyor."
+    },
+    "Bir birim ötelenmiş": {
+      "at": 600,
+      "question": "Üçüncü parçayı ölçünce ortalama fark neden tam sıfıra geldi?",
+      "description": "İlk üç fark −1, 0 ve +1 mm. Üçü de aralıkta ama yalnız ikinci parçada iki cetvelin ölçüleri aynı."
+    }
+  }
 };
