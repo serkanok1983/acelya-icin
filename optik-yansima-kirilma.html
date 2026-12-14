@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Işığın Yansıması ve Kırılması: Snell, Fresnel ve Tam İç Yansıma</title>
-  <meta name="description" content="Işık camın yüzeyinde yön değiştirir, bir kısmı geri döner, belli bir açıdan sonra hiç dışarı çıkamaz. İbn Sehl'in 984'teki oranından kıtaları bağlayan cam ipliklere, kırılma ve yansımanın fiziği.">
+  <meta name="description" content="Işığı aynı açıyla suya ve cama gönder. İki açı arasındaki ilişkiyi bir çemberin içine çizdiğin yatay parçaları ölçerek bul.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -137,7 +137,7 @@
 
 <div class="app-content">
   <h1>Işığın Yansıması ve Kırılması: Snell, Fresnel ve Tam İç Yansıma</h1>
-  <p class="hint">Bir senaryo seç; ışık kaynağını sürükle ya da kaydırıcıları değiştir. Telefonda kaynağa dokunup sürükle ya da ışını çevirmek istediğin yere dokun; boş yerde parmak sayfayı kaydırır. Sınırda ışığın doğrultusunu Snell yasası (n₁ sin θ₁ = n₂ sin θ₂), yansıyan ve geçen gücü Fresnel denklemleri belirler; kritik açının ötesinde ışığın tamamı geri döner.</p>
+  <p class="hint">Önce geliş açısını sabit tutup alt ortamı değiştir. Sonra ortamların yerini değiştir. Hangi açıdan sonra karşı tarafa geçen ışın kayboluyor?</p>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-arayuz" data-tab="arayuz" aria-selected="true" aria-controls="labPanel">Arayüz</button>
@@ -241,6 +241,10 @@
     <div class="side">
       <div class="panel" data-for="arayuz" role="group" aria-labelledby="ttlA">
         <h2 id="ttlA">Ortamlar ve ışın</h2>
+        <div class="row" role="group" aria-label="Animasyondaki iki koşulu dene">
+          <button type="button" class="app-btn-ghost" data-snell-index="1.33">Su · 1,33</button>
+          <button type="button" class="app-btn-ghost" data-snell-index="1.50">Cam · 1,50</button>
+        </div>
         <div class="field">
           <label for="m1Select"><span class="lt">Üst ortam (ışığın geldiği)</span><output id="m1Out" for="m1Select">n₁ = 1.000293</output></label>
           <select id="m1Select">
@@ -1960,6 +1964,17 @@
   // (a)
   SA.ui.m1.addEventListener("change", () => setMedium(1, SA.ui.m1.value));
   SA.ui.m2.addEventListener("change", () => setMedium(2, SA.ui.m2.value));
+  document.querySelectorAll("[data-snell-index]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      // Animasyonda yuvarlanmış indisler kullanılıyor.
+      SA.m1 = SA.m2 = "ozel";
+      SA.n1 = 1;
+      SA.n2 = Number(btn.dataset.snellIndex);
+      SA.ui.n1.value = "1";
+      SA.ui.n2.value = btn.dataset.snellIndex;
+      setThetaA(60 * D2R);
+    });
+  });
   SA.ui.n1.addEventListener("input", () => { SA.m1 = "ozel"; SA.n1 = Number(SA.ui.n1.value); syncA(); });
   SA.ui.n2.addEventListener("input", () => { SA.m2 = "ozel"; SA.n2 = Number(SA.ui.n2.value); syncA(); });
   SA.ui.th.addEventListener("input", () => { SA.th = Number(SA.ui.th.value) * D2R; syncA(); });

@@ -1135,58 +1135,66 @@
   );
   add(
     "termokimya-ve-hess-yasasi",
-    "İki yolun entalpi defteri",
-    "Başlangıç ve son durumları ortak iki yolu adımla. Her basamağın katkısı toplama nasıl girer?",
+    "Saklı basamağın yüksekliği",
+    "Bir mol için başlangıç düzeyini sıfır aldık. Sarı ok doğrudan ürüne gidiyor. Mavi ok önce bir ara durakta bekliyor. İkinci okun boyunu ve yönünü çizilmeden önce bulabilir misin?",
     [
-      [
-        "Aynı düzeyden başla",
-        "İki işaret aynı başlangıç durumunda. Örnekte enerji değişimleri bir mol için çizilmiştir.",
-      ],
-      [
-        "Ara basamağa uğra",
-        "Mavi yol önce 30 kJ/mol yükselir, sonra 80 kJ/mol düşer. Sarı yol doğrudan son duruma gider.",
-      ],
-      [
-        "Toplamı karşılaştır",
-        "Her iki yolun toplam entalpi değişimi −50 kJ/mol eder. Ara basamaklar, aynı son duruma giden toplamı değiştirmez.",
-      ],
+      ["Sıfırı seç", "Düşey cetvelde iki küçük çizginin arası 5 kJ/mol. Yukarı gittiğinde entalpi artıyor. Okların çizilme hızı, tepkime hızı hakkında bilgi vermiyor."],
+      ["Farkı ölç", "Mavi nokta başlangıcın üstünde. Önce sıfıra dönmek için kaç bölme inmen gerekir? Bir de sıfırdan sarı noktaya kadar olan bölmeleri say."],
+      ["Yolu kapat", "İlk mavi okla ikinciyi işaretlerine dikkat ederek topla. Şimdi sarı oku ters yönde izle. Başladığın düzeye döndüğünde toplam kaç olmalı?"],
     ],
     (p, t) => {
-      const via = p.choice ? 230.4 : 115;
-      const h = (u) => (u < 0.5 ? mix(192, via, 2 * u) : mix(via, 320, 2 * u - 1)),
-        x = (u) => 100 + 600 * u;
-      p.path(
-        [
-          [100, 192],
-          [400, via],
-          [700, 320],
-        ],
-        sky,
-        4,
-      );
-      p.line(100, 192, 700, 320, sun, 4);
-      p.dot(x(t), h(t), 10, sky, white);
-      p.dot(x(t), mix(192, 320, t), 10, sun, white);
-      p.text(272, p.choice ? 192 : 115, p.choice ? "−15" : "+30", 22, sky);
-      p.text(595, p.choice ? 251 : 175, p.choice ? "−35" : "−80", 22, sky);
-      p.text(302, 267, "−50", 22, sun);
-      p.text(400, 365, "ΔH  ·  kJ/mol", 20);
+      const mid = p.choice ? -15 : 30, delta = -50 - mid;
+      const a = smooth(phase(t, 0, 0.46)), b = smooth(phase(t, 0.54, 1));
+      const Y = h => 154 - h * 3.5;
+      const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
+      p.text(194, 21, "Doğrudan", 21, sun);
+      p.text(509, 21, "Ara durum üzerinden", 21, sky);
+      for (let h = -50; h <= 30; h += 5) {
+        const key = [0, mid, -50].includes(h);
+        const y = Y(h);
+        p.line(key ? 78 : 92, y, 734, y, key ? (h === mid ? "#5683a7" : faint) : dim, key ? 2 : 1);
+        if (key) p.text(66, y, signed(h), 21, white, "right");
+      }
+      // Yalnız sabit durumlar sayısallaştırılır. Okun uzaması bir ölçme işlemi.
+      const step = (x, start, end, u, color) => {
+        const y = Y(start), dest = Y(mix(start, end, u));
+        p.dot(x, y, 5, white);
+        p.arrow(x, y, x, dest, color, 5, 13);
+        p.glow(x, dest, 9, color);
+        if (u === 1) {
+          p.box(x + 11, (y + dest) / 2 - 15, 61, 30, deep);
+          p.text(x + 41, (y + dest) / 2, signed(end - start), 22, color);
+        }
+      };
+      step(145, 0, -50, a, sun);
+      step(338, 0, mid, a, sky);
+      if (a === 1) {
+        p.dash(352, Y(mid), 540, Y(mid), sky);
+        step(547, mid, -50, b, sky);
+        if (b < 1) {
+          p.box(569, Y(mid + delta / 2) - 15, 40, 30, deep);
+          p.text(589, Y(mid + delta / 2), "?", 24, sky);
+        }
+      }
+      for (const [h, name] of [[0, "Başlangıç"], [mid, "Ara durak"], [-50, "Ürün"]]) {
+        p.box(632, Y(h) - 16, 133, 32, deep, null, 6);
+        p.text(698, Y(h), name, 21, h === mid ? sky : white);
+      }
+      p.text(106, 373, "ΔH (kJ/mol)", 21, faint);
+      p.text(464, 373, a < 1 ? "1 bölme = 5 kJ/mol" : signed(mid) + "  +  " + (b === 1 ? "(" + signed(delta) + ")" : "?") + "  =  −50", 25);
     },
     {
       label: "Ara durumun entalpisi",
       options: ["Başlangıcın 30 kJ/mol üstü", "Başlangıcın 15 kJ/mol altı"],
       results: [
-        "Dolaylı yolun +30 ve −80 kJ/mol basamakları toplam −50 kJ/mol verir.",
-        "Ara duruma giderken 15, oradan ürüne giderken 35 kJ/mol açığa çıkar. Toplam değişim yine −50 kJ/mol olur.",
+        "İlk adımda entalpi 30 kJ/mol arttı. İkinci adımda önce başlangıç düzeyine, sonra 50 kJ/mol daha aşağıya indin. İkinci değişim −80 kJ/mol, iki adımın toplamı −50 kJ/mol.",
+        "İlk adımda entalpi 15 kJ/mol azaldı. Ürüne kadar yedi bölme daha indin. İkinci değişim −35 kJ/mol. İki adımda toplam 50 kJ/mol azalma var.",
       ],
-      captions: [
-        null,
-        [
-          "Başlangıç ve ürün düzeyleri sabit kalırken mavi yolun ara durağını aşağıya al.",
-          "İlk basamak 15, ikinci basamak 35 kJ/mol düşer.",
-          "Ara duruma giderken 15, oradan ürüne giderken 35 kJ/mol açığa çıkar. Toplam değişim yine −50 kJ/mol olur.",
-        ],
-      ],
+      captions: [null, [
+        "Aynı başlangıç ve ürün düzeylerini kullan. Ara durak bu kez başlangıcın üç küçük bölme altında. Her bölme 5 kJ/mol.",
+        "İlk adımda sarı okun bir bölümünü zaten indin. Mavi noktanın hizasından ürün düzeyine kaç bölme kaldı?",
+        "Bu kez iki okun yönü aynı. Mavi okların değerlerini toplarken iki işaretin de eksi olduğunu hesaba kat. Ara durağı değiştirmen hangi iki düzey arasındaki farkı korudu?",
+      ]],
     },
   );
   publish();

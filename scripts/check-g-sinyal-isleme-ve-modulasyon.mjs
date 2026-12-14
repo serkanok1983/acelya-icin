@@ -187,6 +187,8 @@ if (process.argv.includes("--browser")) {
       await click("sampSync"); await has("sampAppMeas", "0,000 Hz"); await has("sampWheelDir", "duruyor"); await has("sampStatus", "tam katı");
       await click("sampPlus"); await has("sampWheelMeas", "+1,00 tur/s");
       await click("sampNyqBtn"); await has("sampFOut", "10,0 Hz"); await has("sampWheelDir", "belirsiz"); await has("sampStatus", "Tam Nyquist");
+      await click("sampFour"); await has("sampWheelDir", "geri"); await has("sampAppMeas", "1,000 Hz"); await has("sampN", "32");
+      await click("sampEight"); await has("sampWheelDir", "ileri"); await has("sampAppMeas", "3,000 Hz"); await has("sampN", "64");
       await range("sampF", 50); await range("sampFs", 60); await has("sampAppTh", "10,000 Hz (k = 1)"); await range("sampF", 0.5); await range("sampFs", 5); await has("sampAppMeas", "0,500 Hz");
       await click("qCd"); await has("qSqnrTh", "98,09 dB"); await has("qSqnrMeas", "98,08 dB"); await click("qThree"); await has("qStatus", "3 bit"); await click("qQuiet"); await has("qAmpOut", "−30 dB");
       await range("qBits", 1); await range("qAmp", -40); await has("qStatus", "geçerli değil");

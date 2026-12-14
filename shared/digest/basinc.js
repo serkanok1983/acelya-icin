@@ -1,23 +1,35 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["basinc"] = {
+  moments: {
+    "Aynı yoğunluk": {
+      at: 500,
+      question: "Ağzı geniş haznede bir metre derinliğe inince sarı ibre soldakine göre kaç bölme ileride?",
+      description: "İki ibre de başlangıçtan iki bölme, yani 10 kPa ilerledi. Aralarındaki fark sıfır.",
+    },
+    "İki kat yoğunluk": {
+      at: 500,
+      question: "Sarı ibre bir metrede dört bölme ilerledi. Solda aynı değeri hangi derinlikte okursun?",
+      description: "Dört bölme 20 kPa eder. Su her metrede 10 kPa eklediği için sol sensör iki metre derinliğe inince bu değere ulaşır.",
+    },
+  },
   slug: "basinc",
   title: "Basınç: Derinlik, Pascal ve Hava Okyanusu",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Aynı sıvıyı iki farklı kaba koy. Serbest yüzeyde basınç aynıysa eşit derinlikte göstergeler aynı değeri okur. Peki tabana uygulanan kuvvet her zaman suyun ağırlığına eşit midir?",
+    "Bir boruda ve geniş bir haznede aynı derinliğe in. İki ibrenin ne zaman ayrıldığını bul. Ardından suyun ağırlığını kabın tabanı ile duvarları arasında paylaştır.",
   hook:
-    "On metre derinlikteki basıncı bir boruda ve bir gölde ölçtüğünü düşün. Su yüzeyi her ikisinde de açık havaya değiyorsa göstergeler neden aynı değeri verir? Bu karşılaştırmada derinliğin yanında suyun yoğunluğunu ve yüzey basıncını da sabit tutuyorsun.",
-  predict: "İki sensör aynı derinliğe geldiğinde basınç oklarının uzunlukları nasıl karşılaştırılır?",
+    "İki sensörden biri dar bir boruda, diğeri yukarıya doğru genişleyen bir haznede. İkisi de yüzeyden bir metre aşağıda. Yalnız ibrelerin konumunu görerek hangi sensörün daha geniş kapta olduğunu anlayabilir misin?",
+  predict: "Sensörleri yüzeyden iki metre aşağı indir. Sağ ibre kaç bölme ilerler? Soldakiyle arasındaki farkı ne belirler?",
   transfer: {
     prompt: "Aynı derinlikte, suyun içinde duran iki küçük basınç algılayıcısından biri yukarıya, öteki yana bakıyor. Durgun suda okumalar farklı çıkar mı?",
     answer: "Aynı noktadaki sıvı basıncı her yönde eşittir. Aynı derinlikte ve aynı sıvıda bulunan algılayıcılar bu yüzden aynı basıncı ölçer. Yüzeyleri farklı büyüklükteyse üzerlerine etkiyen toplam kuvvet farklı olabilir."
   },
   bigIdea:
-    "Durgun sıvıda aşağı inerken üstündeki sıvının ağırlığı nedeniyle basınç artar. Yoğunluk ve yerçekimi sabitse yüzeyden h kadar aşağıdaki artış <em>ρgh</em> olur. Aynı derinlikte kapların biçimi değişse de bu artış aynı kalır.",
+    "Durgun bir sıvıda bir metre daha aşağı indiğinde üstüne bir metre sıvı eklenir. Her metrenin basınca katkısını yoğunluk ve yerçekimi belirler. Kap genişleyince suyun ağırlığı artabilir. Bu ek yükün ne kadarını duvarların taşıdığına da bak.",
   story: [
-    "1638'de yayımlanan <em>İki Yeni Bilim</em>'de Galileo, Sagredo'ya bir sarnıç tulumbasını anlattırır: su belli bir düzeyin altına inince tulumba çalışmayı bırakmış. Çağrılan usta tulumbada kusur olmadığını, emerek çalışan hiçbir makinenin suyu on sekiz braccio'dan (yaklaşık 10.5 m) bir kıl payı bile yukarı kaldıramayacağını söylemiş. Galileo sayıyı kabul etti ama nedeni yanlış yorumladı: su sütununun, fazla uzatılan bir halat gibi kendi ağırlığıyla koptuğunu düşündü. Galileo'nun son aylarında yanında çalışan ve ölümünden sonra yerine atanan Evangelista Torricelli soruyu tersine çevirdi: suyu borunun içine çeken bir şey yoksa, onu dışarıdan iten bir şey vardır. 1643'te onun tasarladığı deneyde bir ucu kapalı, cıvayla dolu bir cam tüp cıva çanağına ters çevrildi. Cıva yaklaşık 76 cm'de durdu; tepesinde, bugün Torricelli boşluğu denen, neredeyse kusursuz bir boşluk kaldı. Cıva sudan 13.6 kat yoğun olduğundan sütun, tulumbanın on metresinden tam o kadar kısaydı. Torricelli, 11 Haziran 1644'te matematikçi Michelangelo Ricci'ye yazdığı mektupta fikri tek cümleye sığdırdı: 'Bir hava okyanusunun dibine batmış yaşıyoruz.'",
+    "Galileo 1638’de yayımlanan <em>İki Yeni Bilim</em> adlı eserinde bir sarnıç tulumbasının hikâyesini anlatır. Su belli bir düzeyin altına düşünce tulumba çalışmaz. Usta, sağlam bir tulumbanın bile suyu ancak on metre kadar kaldırabileceğini söyler. Galileo su sütununun uzun bir halat gibi kendi ağırlığıyla koptuğunu düşünür. Evangelista Torricelli ise dışarıdaki havanın suyu ne kadar yukarı itebileceğini sorar. Onun tasarladığı deneyde cıva dolu, bir ucu kapalı cam tüp bir cıva çanağına ters çevrilir. Sütun yaklaşık 76 cm yükseklikte durur. Üstünde bugün Torricelli boşluğu denen, çok düşük basınçlı bir bölge kalır. Şimdi tulumbaya dön. Cıva sudan yaklaşık 13,6 kat yoğunsa aynı hava basıncı kaç metre suyu dengeler? 0,76 × 13,6 ≈ 10,3 m. Ustanın gözlemiyle bu çarpımın birbirine ne kadar yakın olduğuna bak.",
     "Paris'te genç Blaise Pascal bu fikri sınamanın yolunu düşündü: hava gerçekten bir okyanussa, bir dağın tepesinde insanın üstünde daha az hava kalır ve cıva sütunu kısalmalıdır. Deneyi Auvergne'de yaşayan eniştesi Florin Périer üstlendi. 19 Eylül 1648 sabahı saat sekizde Périer, Clermont'taki Minimler manastırının bahçesinde iki tüpte cıvayı yaklaşık 71.2 cm ölçtü. Tüplerden birini yerinde bırakıp gün boyu gözlemesi için rahiplerden Peder Chastin'e emanet etti; öbürüyle beş tanık eşliğinde, kendi tahminine göre manastırdan 500 <em>toise</em> (yaklaşık 975 m) yüksekteki Puy de Dôme'un tepesine çıktı. Orada cıva yaklaşık 62.7 cm'de durdu: 8.5 cm, yüzde 12'ye yakın bir düşüş. Ölçümü zirvede beş kez daha, rüzgârda, yağmurda, sisin içinde ve küçük şapelin çatısı altında yineledi; sonuç değişmedi. İnerken aradaki Lafon de l'Arbre'de cıva 67.7 cm'de durdu: ara yükseklik, ara değer. Aşağıdaki tüp ise, hava gün boyu açık, yağmurlu, sisli ve rüzgârlı arasında değiştiği hâlde kıpırdamamıştı: deneyin bir denetim tüpü vardı. Pascal haberi alınca Paris'teki 24–25 <em>toise</em>'lık (yaklaşık 48 m) Saint-Jacques kulesinin dibinde ve tepesinde denedi, 4.5 mm'den fazla fark buldu. Sonucu yayımlarken bir uygulamasını da yazdı: iki yerden hangisinin daha yüksekte olduğunu, birbirlerinden ne kadar uzak olurlarsa olsunlar, artık barometre söyleyebilirdi.",
     "Pascal sıvılara da aynı gözle baktı. 1650'lerin başında yazdığı, ölümünden bir yıl sonra, 1663'te yayımlanan <em>Sıvıların Dengesi Üzerine İnceleme</em>'de 'kuvvetleri çoğaltan yeni bir makine' tarif etti: her yanı kapalı, su dolu bir kabın biri öbüründen yüz kat geniş iki ağzı varsa, küçük pistonu iten bir adam büyüğünü iten yüz adamı dengeler, doksan dokuzunu yener. Bedelini de hemen yazdı: küçük piston bir pus inerse büyüğü pusun ancak yüzde biri kadar kalkar. Pascal'a göre bu, kaldıraçta, çıkrıkta ve vidada da bulunan 'değişmez düzen'di: kuvvet kaç kat büyürse yol da o kat uzar. Bu sayfanın hidrolik kaldıracındaki alan oranı da tam 100'dür. Makineyi sanayiye, 1795'te patentini alan İngiliz mucit Joseph Bramah taşıdı; bugün kriko, fren, ekskavatör ve pres aynı ilkeyle çalışır. Çok anlatılan 'Pascal'ın fıçısı' ise başka bir şeydir: su dolu bir fıçıya takılan uzun, ince boruya birkaç bardak su dökülünce fıçının patladığı öykü Pascal'ın korunmuş yazılarında geçmez; 19. yüzyıl Fransız yazarlarının 'crève-tonneau' (fıçı patlatan) adıyla anlattığı bir söylencedir. Fiziği yine de doğrudur ve sayfadaki dar boyunlu şişe onu sınar.",
   ],
@@ -31,9 +43,9 @@ window.ACELYA_DIGEST["basinc"] = {
         "1 Pa = 1 N/m². Standart atmosfer, 1 atm = 101 325 Pa, deniz düzeyindeki ortalamaya yakındır ve santimetrekare başına 10.1 N eder: 1 cm²'lik bir parmak ucuna 1 kilogramlık bir kütlenin ağırlığı kadar hava basar.",
     },
     {
-      heading: "Hidrostatik denklem: her metre derinlik ρg ekler",
+      heading: "Her metre neden aynı miktarı ekliyor?",
       body:
-        "Durgun bir sıvının içinden kesit alanı A, kalınlığı dz olan yatay, ince bir dilim düşün. Dilim alttan P(z)·A ile itilir, üstten P(z + dz)·A ile bastırılır, ağırlığı ρg·A·dz'dir. Kıpırdamadığına göre üç kuvvet dengededir; A sadeleşir ve geriye <strong>hidrostatik denklem</strong> kalır. Yoğunluk sabitse integral hemen alınır: yüzeyden h derinlikte P = P₀ + ρgh. Basınç yatayda değişmez; aynı akışkanın içinden birbirine bağlı, aynı düzeydeki bütün noktalarda aynıdır. P–h grafiği eğimi ρg olan bir doğrudur: tatlı suda 9.790 kPa/m, yani her 10.35 metre bir atmosfer ekler; cıvada eğim 132.769 kPa/m'dir. U-tüpü manometresi bu kuralın uygulamasıdır: iki koldaki A ve B noktaları aynı sıvının içinde ve aynı düzeydeyse üstlerindeki sütunlar eşit basınç yapar, ρ₁gh₁ = ρ₂gh₂. <strong>Mutlak basınç</strong> boşluğa göre, <strong>gösterge basıncı</strong> P − P₀ ise atmosfere göre ölçülür; lastik basınç ölçeri de tansiyon aleti de gösterge basıncı okur.",
+        "Sıvının içinden yatay bir dilim ayır. Üstten ve alttan uygulanan kuvvetlerin farkı dilimin ağırlığını dengeler. Dilimin alanını iki katına çıkarırsan bu üç kuvvet de iki katına çıkar. Alana böldüğünde aynı basınç farkını bulursun. Derinlik arttıkça basıncın her metrede ne kadar değiştiğini ρg çarpımı verir. Sabit yoğunluk ve yerçekimi için basınç grafiği bir doğru olur. Açık kapta <strong>gösterge basıncı</strong> yüzeyde sıfırdır. <strong>Mutlak basıncı</strong> bulmak için atmosfer basıncını da eklersin. U biçimli bir tüpte aynı sıvı içinde aynı düzeye iki işaret koy. Açık kollarda işaretlerin üstündeki farklı yoğunlukta iki sıvı sütununun basınç katkıları eşitse ρ₁gh₁ = ρ₂gh₂ olur. Daha yoğun sıvının sütunu neden daha kısa kalır?",
       formula: "dP/dz = −ρg   ⇒   P(h) = P₀ + ρgh",
       formulaNote:
         "z yukarı doğru yüksekliktir, h serbest yüzeyden aşağı doğru derinlik. İkinci biçim yalnızca ρ ve g sabitken geçerlidir. Havada ρ basınçla birlikte değişir; su bile biraz sıkışır: 4 km derinlikte, yaklaşık 400 atmosferde, yoğunluğu yüzde 2 kadar artar.",
@@ -65,7 +77,7 @@ window.ACELYA_DIGEST["basinc"] = {
   ],
   lab: {
     intro:
-      "Sayfada dört sekme var ve bağlantıyla doğrudan açılırlar: <code>#derinlik</code>, <code>#utup</code>, <code>#hidrolik</code>, <code>#barometre</code>. <strong>Derinlik ve kap biçimi</strong>nde Sıvı ve Kap biçimi menüleri, Sıvı yüksekliği H ve Sonda derinliği h kaydırıcıları var; sondayı sıvının içinde sürükleyebilirsin. Tablo, kabı 0.5 mm'lik yatay halkalara bölüp yaptığı sayısal toplamı kapalı formülle karşılaştırır. <strong>U-tüpü manometre</strong>de Sıvı çifti menüsü ve iki hacim kaydırıcısı var: sıvı dökülür, salınır, dengeye gelir; okumayı Durum kartı 'Dengede' yazınca yap. <strong>Hidrolik kaldıraç</strong>ta kütleyi, piston çaplarını, kursu ve hedefi seçip Bir vuruş ya da Hedefe kadar pompala düğmesine basarsın; giren iş ∫F₁dx₁ küçük adımlarla toplanır. <strong>Barometre ve yükseklik</strong>te İrtifa z kaydırıcısı, hazır irtifa düğmeleri, cıvanın sıcaklığı menüsü ve su buharı kutusu var; basınç hem ISA formülüyle hem hidrostatik denklemin sayısal tümlemesiyle hesaplanır. Sıvı sütunlarında g = 9.81 m/s², atmosfer modelinde standart g₀ = 9.80665 m/s² kullanılır. <kbd>R</kbd> açık sekmeyi sıfırlar.",
+      "Animasyonda hesabı kolaylaştırmak için suyun yoğunluğunu 1.000 kg/m³, yerçekimi ivmesini 10 m/s² aldık. <strong>Derinlik ve kap biçimi</strong> bölümünde <strong>Suda 2 metreye in</strong> düğmesine dokun. Burada 998 kg/m³ ve 9,81 m/s² ile hesap yapıyoruz. İki metrede neden 20 kPa yerine yaklaşık 19,6 kPa görüyorsun? Sondayı aynı derinlikte tutarak kap biçimini değiştir. Ardından <strong>U-tüpü manometre</strong> bölümünde iki farklı sıvının birbirini nasıl dengelediğine bak. Okumayı sıvı durulunca yap. <strong>Hidrolik kaldıraç</strong> bölümünde işi, <strong>Barometre ve yükseklik</strong> bölümünde hava basıncını ölç. R tuşu açık deneyi sıfırlar.",
     experiments: [
       {
         title: "Kabın biçimi taban basıncını değiştirir mi?",
@@ -121,21 +133,21 @@ window.ACELYA_DIGEST["basinc"] = {
         "24 Ekim 1981'de Amerikan Everest Tıbbi Araştırma Seferi'nden hekim Christopher Pizzo zirvede barometreyi okudu: 253.0 mmHg (33.7 kPa). Tek bir okumaydı, ama 5400 m'deki ana kampın 35 günlük ortalaması (400.4 mmHg) da yüksekti. Sayfadaki standart atmosfer zirve için 235.8, ana kamp için 384.0 mmHg verir. West ve arkadaşlarına (1983) göre başlıca neden enlemdir: 2 ile 16 km arasında basınç ekvatora yakın yerlerde daha yüksektir. Mevsim de rol oynar: zirve yüksekliğinde yaz ortasında basınç kıştakinden yaklaşık 11.5 mmHg fazladır. Bu fark önemlidir: zirvede oksijen basıncı insanın dayanabileceği sınırdadır, yazarlara göre günlük basınç değişimleri bile en yüksek oksijen alımını etkiliyor.",
     },
     {
-      title: "Magdeburg yarıküreleri ve gereksiz at takımı",
+      title: "Yarım metrelik bir küreyi bir arada tutan hava",
       body:
-        "Magdeburg belediye başkanı Otto von Guericke, 1654'te Regensburg'da İmparatorluk Meclisi önünde kendi yaptığı hava pompasıyla boşluk deneyleri gösterdi. En ünlü gösterisi sonraki yıllarda Magdeburg'da geldi: içi boşaltılmış iki bakır yarıküreyi, iki yana koşulan sekizer atlık takımlar ayıramadı. Kaynaklar çapı 42 ile 50 cm arasında verir; içerisi tamamen boşalsaydı yarıküreleri bastıran kuvvet P₀·πr² ≈ 14–20 kN, 1.4–2 tonluk bir kütlenin ağırlığı olurdu. Pompanın bu kadar iyi bir boşluk sağlayıp sağlamadığı bilinmiyor. Fizik bir sürpriz daha saklar: ikinci at takımı gereksizdi. Yarıkürelerden birini bir ağaca bağlamak aynı gerilimi yaratırdı, çünkü ağaç da tıpkı karşı takım gibi geri çeker.",
+        "Otto von Guericke’nin Magdeburg gösterisinde, aralarındaki hava boşaltılmış iki bakır yarıküreyi iki yanda sekizer at çekti. Peki bu çekişte hangi alanı kullanırsın? Eğri yüzeyin her parçasındaki kuvveti ayırma doğrultusuna yansıttığında geriye yarıkürenin dairesel izdüşümü kalır. Çapı 50 cm alırsan alan π × 0,25² ≈ 0,196 m². İçerisi tümüyle boş olsaydı yaklaşık 101 kPa dış basınç 20 kN’a yakın bir kuvvet oluştururdu. İçeride kalan hava basınç farkını azalttığı için bu değer bir üst sınırdır.",
     },
   ],
   worked: {
     title: "Koninin duvarı ne kadar su taşır?",
     prompt:
-      "Sayfadaki 'Yukarı genişleyen koni' kesik koni biçimlidir: taban yarıçapı 1 m, yarıçap yükseklikle r(y) = 1 m + y/6 diye büyür. Kap H = 10 m tatlı suyla dolu (ρ = 998 kg/m³, g = 9.81 m/s²). Tabandaki gösterge basıncını ve taban kuvvetini, suyun ağırlığını ve duvarların suya uyguladığı düşey kuvveti integralle bul; üçünü birbirine bağla.",
+      "Atölyede yukarı doğru genişleyen koniyi seç. Taban yarıçapı 1 m. Tabandan y metre yukarıda yarıçap r(y) = 1 + y/6 metre. Kabı 10 m yüksekliğe kadar tatlı suyla doldur. Yoğunluk 998 kg/m³, g = 9,81 m/s². Tabanın taşıdığı kuvveti ve suyun ağırlığını ayrı ayrı hesapla. Aradaki farkı eğik duvarın düşey kuvvetinden bulabilir misin?",
     steps: [
-      "Taban: gösterge basıncı ρgH = 998 × 9.81 × 10 Pa = 97 903.8 Pa ≈ 97.9 kPa. Taban alanı A = π(1 m)² = 3.1416 m², kuvvet F<sub>taban</sub> = 97 903.8 Pa × 3.1416 m² = 307.6 kN. Kabın biçimi bu hesaba hiç girmedi.",
-      "Hacim: V = ∫₀ᴴ πr² dy = π∫₀¹⁰ (1 + y/6)² dy = 2π[(1 + y/6)³]₀¹⁰ = 2π[(8/3)³ − 1] = 2π × 17.963 = 112.865 m³. Ağırlık W = ρgV = 9790.38 N/m³ × 112.865 m³ = 1.105 MN, taban kuvvetinin 3.6 katı.",
+      "Önce kabın üstünü kâğıtla ört. Taban hesabı için derinliği ve taban alanını bilmen yeterli. Gösterge basıncı 998 × 9,81 × 10 = 97.903,8 Pa. Alan π m². Bu iki sayıyı çarptığında F<sub>taban</sub> ≈ 307,6 kN bulursun.",
+      "Şimdi kabın tamamını aç. Her yatay dilimin alanı farklı. Yükseklikleri metre cinsinden alarak V = π∫₀¹⁰ (1 + y/6)² dy = 2π[(8/3)³ − 1] ≈ 112,865 m³ bul. Suyun ağırlığı W = ρgV ≈ 1.105 kN. Bu, tabanın taşıdığının yaklaşık 3,6 katı.",
       "Duvar: y ile y + dy arasındaki halkada gösterge basıncı ρg(10 m − y)'dir. Yatık duvar suyu yüzeyine dik, içeri ve yukarı doğru iter; düşey bileşen, halkanın yatay izdüşüm alanıyla hesaplanır: dA = d(πr²) = 2πr·r′dy = (π/3)(1 + y/6)dy. Böylece F<sub>duvar,z</sub> = (π/3)ρg∫₀¹⁰ (10 − y)(1 + y/6) dy.",
       "İntegrali aç: (10 − y)(1 + y/6) = 10 + (2/3)y − y²/6, belirli integrali 100 + 100/3 − 1000/18 = 77.778 m³. F<sub>duvar,z</sub> = (π/3) × 9790.38 N/m³ × 77.778 m³ = 797.4 kN, yukarı doğru. Birim denetimi: (N/m³)·m³ = N.",
-      "Denetle: F<sub>taban</sub> + F<sub>duvar,z</sub> = 307.6 kN + 797.4 kN = 1105.0 kN = W. Üstelik (π/3) × 77.778 m³ = 81.449 m³ = V − πR²H: yatık duvar, tam üstünde duran 'sarkan' suyun ağırlığını taşır; taban yalnızca kendi üstündeki 10 m'lik silindirin ağırlığını görür. Sayfada Kap biçimi = Yukarı genişleyen koni seç: tablonun Sayısal ve Formül sütunları +797.4 kN, oran kartı 0.278 gösterir.",
+      "Tabanla duvarın suya uyguladığı kuvvetlerin düşey bileşenlerini topla. 307,6 + 797,4 = 1.105,0 kN suyun ağırlığını dengeler. Dilersen hacimle de kontrol edebilirsin. Kabın içindeki dik silindirin dışında 112,865 − 10π ≈ 81,449 m³ su kalır. Bunun ağırlığı 797,4 kN. Atölyedeki oran kartında tabanın payını 0,278 olarak görürsün.",
     ],
     result:
       "Kabın dibindeki su 97,9 kPa gösterge basıncı oluşturur. Bunun tabana uyguladığı 307,6 kN, suyun 1.105 kN’luk ağırlığının yalnızca bir kısmıdır. Yukarı doğru genişleyen duvarın suya uyguladığı kuvvetin düşey bileşeni kalan 797,4 kN’u taşır. Dar boyunlu kapta bu bileşenin yönü tersine döner.",

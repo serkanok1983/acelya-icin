@@ -268,6 +268,8 @@ if (process.argv.includes("--browser")) {
       await range("lpR3", 19); await has("lpOptZ", "37"); await has("lpR3Out", "19");            // gölge fiyat 1: +1 saat → +1
       await range("lpR3", 18); await range("lpR2", 13); await has("lpOptZ", "37.5");              // gölge fiyat 1.5
       await range("lpR2", 12); await range("lpR1", 5); await has("lpOptZ", "36");                 // aylak kısıt: değişmez
+      await click("lpGreen"); await has("lpOptPoint", "(2, 3)"); await has("lpOptZ", "13");
+      await click("lpBlue"); await has("lpOptPoint", "(4, 1)"); await has("lpOptZ", "14"); await noOverflow();
       await click("lpPreMulti"); await has("lpKind", "Çoklu optimum"); await has("lpStatus", "K3 kenarına paralel"); await has("lpOptZ", "18"); await has("lpOptPoint", "(4, 3) … (2, 6)");
       await click("lpPreDegenerate"); await has("lpKind", "dejenere"); await has("lpConsRows", "K1 2 2 0 0 … 3 0 3"); await has("lpConsRows", "K2 12 12 0 1.5 … 2.5 1.5 2.5"); await has("lpConsRows", "K3 18 18 0 0 … 1 0 1"); await has("lpStatus", "K1, K2, K3");
       await click("lpPreUnbounded"); await has("lpKind", "Sınırsız"); await has("lpStatus", "(1, 1) yönünde"); await has("lpOptZ", "sınırsız"); await has("lpProblem", "K1: x − y ≤ 4"); await painted("lpCanvas");

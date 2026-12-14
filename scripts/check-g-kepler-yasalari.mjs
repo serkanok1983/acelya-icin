@@ -131,6 +131,8 @@ if(process.argv.includes('--browser')){
    // 2 · eşit alanlar
    await click('tab-area');await has('l2Area','0,20944 / 0,20944');await has('l2T','1,00000 yıl');await has('l2Peri','0,4000 AU · 59,57 km/s');await has('l2Apo','1,6000 AU · 14,89 km/s');await has('l2Ratio','4,0000 / 4,0000');await has('l2Status','Dilimler eşit');await has('l2Status','oran 4,00');
    await click('l2PreCoarse');eq(await val('l2K'),'1');await has('l2Status','ölçülebilir fark');await has('l2Spread','0,358');
+   await click('l2SceneEllipse');await has('l2Ratio','3,0000 / 3,0000');await has('l2Area','0,34009 / 0,34009');
+   await click('l2SceneCircle');await has('l2Peri','tanımsız');await has('l2Area','0,39270 / 0,39270');await noOverflow('sekiz dilim');
    await click('l2PreComet');await has('l2Ratio','19,0000 / 19,0000');await set('l2E',0);await has('l2Peri','tanımsız');await has('l2Status','Çember');
    await sweep('area',['l2A','l2E','l2N']);for(const k of['1','2','10','100','1000']){await set('l2K',k);await clean('area');}
    await click('l2Reset');await has('l2Area','0,20944 / 0,20944');await noOverflow('alan');

@@ -202,6 +202,15 @@ if(process.argv.includes('--browser')){
       await click('gitReset');await has('gitCount','4 / 4');await has('gitHead','main');
       // 2 · Test
       await click('tab-test');await has('covStmt','%100 · 9 / 9');await has('covBranch','%100 · 8 / 8');await has('covCond','%72,7 · 16 / 22');await has('mutScore','%78,4 · 29 / 37');await has('mutGap','+21,6 puan');await has('testPass','5 / 5');await canvases('panel-test');await noOverflow('test');
+      for (const [option, gate, day] of [['code','Kapı açılmadı','Rapor doğru'],['date','Kapı açıldı','30 Nisan']]) {
+        await page.locator('#ticketChange').selectOption(option);
+        for (const [control, msg] of [['print','Fiş basıldı'],['scan',gate],['day',day]]) {
+          await page.locator('[data-ticket="'+control+'"]').click();
+          await has('ticketStatus',msg);
+        }
+        await noOverflow('bilet');
+      }
+      await click('testReset');eq(await page.locator('#ticketChange').inputValue(),'code');await has('ticketStatus','tahmin et');
       await click('testPWeak');await has('covBranch','%100');await has('mutScore','%0 · 0 / 37');await has('mutGap','+100 puan');await has('testStatus','İddia kapalı');
       await page.locator('#testOracle').selectOption('kaba');await has('mutScore','%32,4 · 12 / 37');
       await click('testPEdge');await has('mutScore','%86,5 · 32 / 37');await has('covCond','18 / 22');await click('testPAll');await has('mutScore','%100 · 37 / 37');await has('covCond','%100 · 22 / 22');await has('testStatus','Bütün mutantlar öldürüldü');

@@ -235,7 +235,7 @@ window.ACELYA_CATALOG = {
   },
   "alternatif-akim": {
     "title": "Alternatif Akım: Fazörler, Rezonans ve Güç",
-    "tagline": "Bobinde akım gerilimin gerisinde kalır, kondansatörde önüne geçer; doğru frekansta bu iki etki birbirini siler. Aynı zamanlama radyoyu istasyona ayarlar, 10 voltluk bir kaynaktan da 300 voltun üstünde gerilim çıkarır.",
+    "tagline": "Gerilimin tepesiyle akımın tepesi arasındaki süreyi ölç. Bir bobinin geciktirdiği akımı kondansatörle nasıl yeniden aynı faza getirirsin?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -766,7 +766,7 @@ window.ACELYA_CATALOG = {
   },
   "ay-evreleri": {
     "title": "Ay, Tutulmalar ve Mevsimler: Gölge Değil, Geometri",
-    "tagline": "Ay'ın yarısı hep aydınlıktır; evre, o yarının ne kadarını gördüğümüzdür. Tutulmaları 5,145°'lik bir eğiklik seyrekleştirir, mevsimleri ise uzaklık değil 23,44°'lik eksen eğikliği yaratır.",
+    "tagline": "Bir yanda Ay’ın yörüngesi, öte yanda Dünya’dan gördüğün disk. İki görünümü eşleştirip ilk dördünle son dördünü ayırt et.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -922,7 +922,7 @@ window.ACELYA_CATALOG = {
   },
   "basinc": {
     "title": "Basınç: Derinlik, Pascal ve Hava Okyanusu",
-    "tagline": "Aynı sıvıyı iki farklı kaba koy. Serbest yüzeyde basınç aynıysa eşit derinlikte göstergeler aynı değeri okur. Peki tabana uygulanan kuvvet her zaman suyun ağırlığına eşit midir?",
+    "tagline": "Bir boruda ve geniş bir haznede aynı derinliğe in. İki ibrenin ne zaman ayrıldığını bul. Ardından suyun ağırlığını kabın tabanı ile duvarları arasında paylaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1968,7 +1968,7 @@ window.ACELYA_CATALOG = {
   },
   "depremler-ve-sismik-dalgalar": {
     "title": "Depremler ve Sismik Dalgalar: Kayaçtan Gelen Haber",
-    "tagline": "P ve S dalgalarının hızı kayacın sertliğinden gelir; aralarındaki gecikme uzaklığı, fayın boyutu büyüklüğü, binlerce depremin sayımı istatistiği verir. Dördünü de ölç ve kuramla karşılaştır.",
+    "tagline": "Bir sismogramdaki iki dalganın arasına kaç saniye sığar? Başlangıç saatini bilmediğin bir depremin uzaklığını ilk iki varıştan hesapla.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2008,7 +2008,7 @@ window.ACELYA_CATALOG = {
   },
   "derin-zaman-ve-radyometrik-tarihleme": {
     "title": "Derin Zaman: Kayaçların ve Yaşamın Yaşı",
-    "tagline": "Yer'in 4,5 milyar yıllık tarihini kimse görmedi; yine de onu yüzde bir dolayında bir belirsizlikle biliyoruz. Katmanların sırası ve kayaçlardaki radyoaktif saatler bunu nasıl başarıyor?",
+    "tagline": "Bir kristalde iki farklı öyküsü olan sarı noktaları say. Başlangıçtan kalanlarla sonradan oluşanları ayırınca kayacın yaşı nasıl değişiyor?",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2269,7 +2269,7 @@ window.ACELYA_CATALOG = {
   },
   "doppler-etkisi": {
     "title": "Doppler Etkisi: Sirenden Yıldızlara",
-    "tagline": "Geçen ambulansın perdesi neden düşer, ses üstü bir jet neden önce sessiz gelip sonra patlamayla duyulur? Tepeleri say, frekansı ölç; aynı ilkenin başka güneşlerin gezegenlerini nasıl bulduğunu gör.",
+    "tagline": "Bir sireni yolun iki ucundan kaydet. Aynı sürede gelen dalga tepelerini sayarak kaynağın hangi yöne gittiğini bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2350,7 +2350,7 @@ window.ACELYA_CATALOG = {
   },
   "duran-dalgalar": {
     "title": "Duran Dalgalar: Tele ve Boruya Sığan Notalar",
-    "tagline": "Bir tel ya da bir boru her frekansı çalamaz: dalga kendi yansımasıyla buluşur ve yalnızca uçlara sığan dalga boyları birikir. Gitarın notası, klarnetin pesliği ve tınının rengi bu kuraldan doğar.",
+    "tagline": "Telin ortasına hafif bir boncuk tak. Duran dalgayı ağır çekimde izlerken tel dümdüz göründüğü anda hangi noktaların en hızlı hareket ettiğini bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2589,7 +2589,7 @@ window.ACELYA_CATALOG = {
   },
   "elektromanyetik-induksiyon": {
     "title": "Elektromanyetik İndüksiyon: Değişen Akının Doğurduğu Akım",
-    "tagline": "Durgun bir mıknatıs telde kıpırtı yaratmaz; gerilimi doğuran yalnızca manyetik akının zamanla değişmesidir. Çerçevede, frenlenen çubukta ve dönen sarımda akıyı, EMK yönünü ve güç bütçesini ölçün.",
+    "tagline": "Mıknatıs bobinin en yakınında, ibre sıfırda. Mıknatısı geri çektiğinde ne değişiyor? Akı eğrisinin eğiminden akımın yönünü oku.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3713,7 +3713,7 @@ window.ACELYA_CATALOG = {
   },
   "gorelilik-uzayzaman": {
     "title": "Özel Görelilik: Uzay-Zamanın Geometrisi",
-    "tagline": "Işık hızı herkes için aynıysa saatler, cetveller ve “şimdi” gözlemciye göre değişir. Bir Minkowski diyagramında ışık saatini, eşzamanlılığı, ikizleri ve hiç değişmeyen uzay-zaman aralığını kendin ölç.",
+    "tagline": "İki aynadan bir saat yap. Işığın gidiş dönüşünü hem aynanın yanında hem de yerde ölç. Aynı iki olay arasında nasıl iki ayrı süre bulabilirsin?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4312,7 +4312,7 @@ window.ACELYA_CATALOG = {
   },
   "iklim-ve-sera-etkisi": {
     "title": "İklim ve Sera Etkisi: Enerji Dengesinden Geri Beslemeye",
-    "tagline": "Bir gezegenin sıcaklığı tek bir hesapla başlar: soğurduğu güneş ışığı kadar kızılötesi yaymalıdır. Dört oyuncak modelle 255 K'den katmanlara, logaritmik zorlamaya ve geri beslemelere yürü.",
+    "tagline": "İki gezegen aynı miktarda güneş ışığı soğuruyor. Yüzeylerinden biri neden daha sıcak? Uzaya giden ve yüzeye dönen ışınımı ayrı ayrı ölç.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4653,7 +4653,7 @@ window.ACELYA_CATALOG = {
   },
   "kaldirma-kuvveti": {
     "title": "Kaldırma Kuvveti: Suyun İçinde Tartmak",
-    "tagline": "Sıvıya giren her cisim, yerini aldığı sıvının ağırlığı kadar yukarı itilir. Bu tek ilke buzdağının ne kadarının gizli kaldığını, geminin neden devrilmediğini ve sahte bir tacın suda nasıl ele verildiğini açıklar.",
+    "tagline": "Bir bloğu suya indirirken taşan suyu ölç. Blok derine gitmeye devam ederken kaldırma kuvvetinin neden sabit kaldığını iki yüzündeki basınçtan bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5045,7 +5045,7 @@ window.ACELYA_CATALOG = {
   },
   "kepler-yasalari": {
     "title": "Kepler Yasaları: Sekiz Yay Dakikalık İnat",
-    "tagline": "Newton'un ters kare çekimini adım adım sayısal olarak çöz, Kepler'in üç yasasını çıkan yoldan ölç: elips, eşit alanlar, T² ∝ a³ ve iki cismin ortak kütle merkezi.",
+    "tagline": "Bir gezegenin iki kaydını aynı anda başlat. Güneş’e yakın geçerken uzayan yolun, uzakta taranan alanla nasıl bağdaştığını ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5127,7 +5127,7 @@ window.ACELYA_CATALOG = {
   },
   "kirinim-izgarasi": {
     "title": "Kırınım Izgarası: Işığın Parmak İzini Okuyan Çizgiler",
-    "tagline": "Bir CD'deki gökkuşağından Güneş'te bulunan helyuma: binlerce eş yarık ışığı renklerine ayırır, parlak tepeleri 1/N oranında inceltir ve hidrojenin tayfında protonun kütlesini bile fark ettirir.",
+    "tagline": "Üç ışık dalgasını üç okla çiz. Oklar bir üçgeni kapattığında kaybolan ışığın izini sür. Altı yarığı açınca ilk karanlık nereye gider?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6178,7 +6178,7 @@ window.ACELYA_CATALOG = {
   },
   "manyetik-alan": {
     "title": "Manyetik Alan: Akımdan Alana, Alandan Akıma",
-    "tagline": "Akım taşıyan bir telin yakınında pusula yön değiştirir. Bir bobinin yakınında hareket eden mıknatıs ise uçlar arasında gerilim oluşturabilir. Devreyi kapatınca ne olacağını akım ve manyetik akı grafikleriyle sına.",
+    "tagline": "Telin çevresinde dört pusula, dört ayrı yön. Akımın sana doğru mu, senden uzağa mı aktığını ibrelerin kırmızı uçlarından bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6291,7 +6291,7 @@ window.ACELYA_CATALOG = {
   },
   "mercek-isinlari": {
     "title": "Mercek ve Görüntü: Gözlükten Teleskoba",
-    "tagline": "Eğri bir cam parçası, bir noktadan saçılan ışığı başka bir noktada yeniden toplar. Gözlüğü, mikroskobu ve teleskobu doğuran bu fikrin geometrisi tek bir denkleme sığar.",
+    "tagline": "Bir deniz fenerinin ters görüntüsünü perdede net tut. Fener merceğe yaklaşırken perdeyi hangi yönde ve ne kadar kaydırman gerekir?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6939,7 +6939,7 @@ window.ACELYA_CATALOG = {
   },
   "optik-yansima-kirilma": {
     "title": "Sınırdaki Işık: Snell'den Optik Fibere",
-    "tagline": "Işık camın yüzeyinde yön değiştirir, bir kısmı geri döner, belli bir açıdan sonra hiç dışarı çıkamaz. İbn Sehl'in 984'teki oranından kıtaları bağlayan cam ipliklere, kırılma ve yansımanın fiziği.",
+    "tagline": "Işığı aynı açıyla suya ve cama gönder. İki açı arasındaki ilişkiyi bir çemberin içine çizdiğin yatay parçaları ölçerek bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8101,7 +8101,7 @@ window.ACELYA_CATALOG = {
   },
   "sarkac": {
     "title": "Sarkaç: Zamanı Ölçen Salınım",
-    "tagline": "Aynı ipte daha ağır bir top mu, aynı topla daha uzun bir ip mi salınımı yavaşlatır? Periyodu ölçüp sarkacın küçük açı modelinin nerede işe yaradığını sınayabilirsin.",
+    "tagline": "Sarkaç düşeyden iki kez geçince bir salınım tamamlanır mı? İki bilyenin izlerini oku, ip uzunluğunu değiştir ve dönüş süresini ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8327,7 +8327,7 @@ window.ACELYA_CATALOG = {
   },
   "sicim-teorisi": {
     "title": "Sicim Teorisi: Hesaplanabilen Kısım",
-    "tagline": "Bir teli ölç, sicimin durumlarını tek tek say, sarılı boyutta T-ikiliğini sına, Planck ölçeğine uzaklığı hesapla. Kuramın kesin matematiği bir yanda, deneyle sınanmamış iddiaları öbür yanda.",
+    "tagline": "Bir tüpün çevresindeki yolu hem yandan hem uçtan izle. Tur sayısını iki kayıttan çıkar. Ardından sicim modelinde yarıçapı değiştirip sarımın etkisini hesapla.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8549,7 +8549,7 @@ window.ACELYA_CATALOG = {
   },
   "sinyal-isleme-ve-modulasyon": {
     "title": "Sinyal İşleme ve Modülasyon: Örnekleme, FFT, AM–FM ve Süzgeçler",
-    "tagline": "Telefonundaki ses, radyodaki şarkı, kameradaki görüntü: hepsi önce sayılara dönüşür, sonra frekanslarına ayrılır, bir taşıyıcıya bindirilir ve gürültüden süzülür. Bu sayfa o zincirin her halkasını ölçerek gösterir.",
+    "tagline": "İki farklı dalganın bıraktığı noktaları karşılaştır. Ölçüm sıklığını ikiye katla ve bir kameranın tekerleği neden ters yönde dönerken gösterebildiğini bul.",
     "field": "Mühendislik",
     "level": "Lisans",
     "minutes": 45,
@@ -8863,7 +8863,7 @@ window.ACELYA_CATALOG = {
   },
   "statik": {
     "title": "Statik: Denge Neyin Cevabıdır?",
-    "tagline": "Aynı toplam yük farklı mesnet tepkileri doğurabilir; üç tepki de bir yapıyı tutmaya yetmeyebilir. Yayılı yük, kafes ve matrislerle dengenin ne söylediğini sınayalım.",
+    "tagline": "Bir sandığı kiriş üzerinde kaydır. Uçlardaki tartıları okuyarak sandığın yerini bul. Sonra aynı okumaları veren yayılı bir yük kur.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9192,7 +9192,7 @@ window.ACELYA_CATALOG = {
   },
   "termokimya-ve-hess-yasasi": {
     "title": "Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak",
-    "tagline": "Isı ölçmek göründüğünden zordur: termometre geç kalır, kap ısı çalar, bomba ΔH değil ΔU verir. Hess yasası ise hiç ölçemediğin bir entalpiyi ölçebildiklerinden kurar.",
+    "tagline": "Bir tepkimenin ısısını doğrudan ölçemiyorsan dolambaçlı bir yol seç. Eksik basamağı hesapla ve tek bir ölçüm hatasının sonucu nasıl değiştirdiğini izle.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9847,7 +9847,7 @@ window.ACELYA_CATALOG = {
   },
   "yazilim-muhendisligi": {
     "title": "Yazılım Mühendisliği: Kodun Ötesindeki Zanaat",
-    "tagline": "Bir satır kod yazmak kolaydır; on milyon satırı yüz kişiyle, on yıl boyunca, kimseyi öldürmeden değiştirmek değil. Yazılım mühendisliği bu ikinci işin disiplinidir.",
+    "tagline": "Biletin üzerindeki tek bir harf hangi ekranları etkiler? Müze uygulamasında değişikliği izle, sonra fiş basıldığı hâlde girişin neden reddedilebildiğini araştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9995,7 +9995,7 @@ window.ACELYA_CATALOG = {
   },
   "yoneylem-arastirmasi": {
     "title": "Yöneylem Araştırması: En İyi Karar Hangi Köşede?",
-    "tagline": "Bir tesise eklenen bir saat 1500 lira ederken ötekine eklenen saat hiçbir şey etmeyebilir. Köşeleri, gölge fiyatları, simpleks tablosunu ve bir projenin kritik yolunu kendi ellerinle sına.",
+    "tagline": "İki boyayı üretmek için beş saatin var. Kâr hedefini yükseltirken hangi planın en son elendiğini bul. Saatlik kârları eşitlediğinde kaç farklı plan işe yarar?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -10054,7 +10054,7 @@ window.ACELYA_CATALOG = {
   },
   "zemin-mekanigi": {
     "title": "Suyun ve Tanelerin Taşıdığı Yük",
-    "tagline": "Yeraltı suyunu, kilin drenaj yolunu ve temel genişliğini değiştirerek zeminin üç ayrı tepkisini hesaplayın.",
+    "tagline": "Dört metrelik bir kil tabakasında suyun taşıdığı ek yükü izle. İkinci bir çıkış açınca 240 günlük oturmanın kaç günde gerçekleştiğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 28,

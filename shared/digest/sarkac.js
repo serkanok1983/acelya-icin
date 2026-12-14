@@ -1,23 +1,35 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sarkac"] = {
+  moments: {
+    "L/4": {
+      at: 500,
+      question: "Turkuaz çizgi alt uçtayken sarı çizgide niçin bir halka var?",
+      description: "Soldaki uzun sarkaç karşı uca vardı. Sağdaki kısa sarkaç karşı ucu geçip başlangıcına döndü. Aynı sürede biri yarım, öteki tam salınım yaptı.",
+    },
+    "L": {
+      at: 500,
+      question: "Her iki çizgi de sıfırı geçtiği hâlde sayaçlar neden hâlâ sıfırda?",
+      description: "Bilyeler sol uçta. Düşeyden yalnız bir yönde geçtiler. Bir tam salınım için geri dönüp sağ uca ulaşmaları gerekiyor.",
+    },
+  },
   slug: "sarkac",
   title: "Sarkaç: Zamanı Ölçen Salınım",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 25,
   tagline:
-    "Aynı ipte daha ağır bir top mu, aynı topla daha uzun bir ip mi salınımı yavaşlatır? Periyodu ölçüp sarkacın küçük açı modelinin nerede işe yaradığını sınayabilirsin.",
+    "Sarkaç düşeyden iki kez geçince bir salınım tamamlanır mı? İki bilyenin izlerini oku, ip uzunluğunu değiştir ve dönüş süresini ölç.",
   hook:
-    "Bir salıncağı sağdan bıraktığını düşün. Karşı uca ilk vardığında saati durdurursan neyi ölçmüş olursun? Bir tam turu tanımladıktan sonra ipin boyunu, ağırlığı ve bırakma açısını ayrı ayrı değiştirebilirsin.",
-  predict: "Sol sarkaç başladığı yere ilk kez döndüğünde sağdaki kaç salınım tamamlar?",
+    "Bir salıncağın altından her geçişte zil çalıyor. İlk iki ses arasında bir saniye var. Salıncağın bir gidip gelmesi de bir saniye mi sürüyor? Saati ne zaman başlatıp ne zaman durduracağına karar ver.",
+  predict: "İki bilyeyi de sağ uçtan bıraktın. Sol bilye ilk kez başladığı yere döndüğünde sağdaki kaç tam salınım yapmış olur?",
   transfer: {
     prompt: "Sarkaçlı bir saat, küçük salınımlarda doğru zamanı gösteriyor. Aynı yerde sarkacın boyunu yüzde 21 uzatıp saati ayarlamadan çalıştırırsan gerçek 66 dakika sonunda kadranda kaç dakika ilerler?",
     answer: "Periyot uzunluğun kareköküyle orantılıdır. Boy 1,21 katına çıktığında her salınım 1,1 kat uzun sürer. Aynı sayıda salınımı saymak daha fazla zaman alacağından 66 gerçek dakikada saat yalnızca 60 dakika ilerler."
   },
   bigIdea:
-    "Küçük bir açıdan bırakılan ideal sarkacın tam tur süresi yaklaşık <em>T = 2π√(L/g)</em> olur. İpin boyu uzadıkça tur uzar. Aynı boy ve yerçekiminde topun kütlesi bu süreyi değiştirmez.",
+    "Bir hareketin tekrarlanması için konumun yanında yönün de başlangıçtakiyle aynı olması gerekir. Küçük açılı salınımlarda periyot ip uzunluğunun kareköküyle orantılıdır. Serbestçe salınan ideal bir sarkaçta kütle bu süreyi değiştirmez.",
   story: [
-    "İlk biyografi yazarı Vincenzo Viviani'nin anlattığına göre, 1580'lerin başında genç bir tıp öğrencisi olan Galileo, Pisa Katedrali'nde sallanan bir kandili nabzıyla zamanladı. Hikâyenin ne kadarı efsane bilinmez; ama Galileo'nun sarkaç deneyleri gerçektir (en eski yazılı kaydı 1602 tarihli bir mektubudur): salınımın genliği azalsa bile süresi neredeyse aynı kalıyordu. Bu özelliğe <strong>eşzamanlılık</strong> (izokronizm) denir ve zamanı ölçmek için aranan şeydi: kendi kendine tekrar eden, dış koşullardan pek etkilenmeyen bir tik-tak.",
+    "Vincenzo Viviani’nin anlattığına göre genç Galileo, Pisa Katedrali’nde sallanan bir kandili nabzıyla zamanlamış. Öyküyü bir an için kendi deneyin gibi düşün. Kandil her dönüşte biraz daha kısa bir yay çiziyor. Bu yayı daha kısa sürede mi geçecektir? Yol kısalırken kandilin hızı da azalır. Galileo’nun 1602 tarihli bir mektubunda anlattığı deneylerin ilginç yanı burada. Küçük açılarda salınımın süresi, genlik değişse de hemen hemen aynı kalır. Saat yapımında işe yarayan bu özelliğe <strong>eşzamanlılık</strong> denir.",
     "1656'da Christiaan Huygens bu fikri bir makineye dönüştürdü. İlk sarkaçlı saatler, günde çeyrek saat kadar şaşan eski saatlerin hatasını günde on beş saniye civarına indirdi. Huygens daha ileri gitti: 1673'te yayımladığı <em>Horologium Oscillatorium</em>'da büyük açılarda eşzamanlılığın bozulduğunu kanıtladı ve topun bir <em>sikloit</em> eğrisi üzerinde salındığı, her genlikte tam eşzamanlı bir sarkaç tasarladı. Bir ip ve bir ağırlık, bilimin ilk hassas ölçüm aletlerinden birine dönüşmüştü.",
     "Sarkaç yalnızca saat değildir; aynı zamanda bir <strong>yerçekimi ölçeridir</strong>. Periyot g'ye bağlı olduğu için, aynı sarkaç dünyanın farklı yerlerinde farklı hızda tıklar. 1672'de Fransız Guyanası'ndaki Cayenne'de gözlem yapan Jean Richer, Paris'te ayarlı sarkaçlı saatinin günde iki dakikadan fazla geri kaldığını gördü. Bu fark, yerçekiminin enlemle değiştiğinin gözlemsel ipuçlarından biriydi. Sarkaç ile yaydaki küçük titreşimlerin denklemleri benzer biçimdedir. Birinde geri döndüren etkiyi yerçekimi, diğerinde yayın esnekliği sağlar.",
   ],
@@ -30,9 +42,9 @@ window.ACELYA_DIGEST["sarkac"] = {
       formulaNote: "Eksi işareti kuvvetin daima açıyı küçültme yönünde olduğunu söyler.",
     },
     {
-      heading: "Küçük açı yaklaşımı ve periyot",
+      heading: "Bir tepe ile bir sonraki tepe arasındaki süre",
       body:
-        "Radyan cinsinden küçük açılar için sin θ ≈ θ'dır: 10° için fark yaklaşık binde beştir. Teğet doğrultuda Newton'un ikinci yasası mL·θ'' = −mg·sin θ verir; yaklaşımla bu θ'' = −(g/L)·θ olur. Bu, yay-kütle sisteminin x'' = −(k/m)·x denklemiyle aynı biçimdir: çözüm θ₀·cos(√(g/L)·t) sinüs dalgasıdır ve bir tam salınım 2π/√(g/L) sürer. Periyot formülünde kütle sadeleşir; çünkü yerçekimi ağır cismi daha çok çeker ama ağır cisim de o kadar zor ivmelenir. Hava direncinin ihmal edildiği serbest düşmede de kütle aynı şekilde sadeleşir.",
+        "Açı izindeki iki komşu tepenin arası bir periyottur. Bu süreyi hesaplamak için ip doğrultusuna dik kuvveti yaz. Newton’un ikinci yasasından mLθ″ = −mg sin θ elde edersin. Ağır bilye daha büyük bir kuvvetle çekilir ama aynı oranda daha zor ivmelenir. Bu yüzden kütle sadeleşir. Açıyı radyanla ölçtüğünde, küçük açılarda sin θ ≈ θ alabilirsin. Böylece θ″ = −(g/L)θ olur. Bilyeyi durgun hâlde bırakırsan çözüm θ(t) = θ₀ cos(√(g/L)t) biçimindedir. Kosinüsün içi 2π kadar ilerleyince bir sonraki tepeye varırsın.",
       formula: "T = 2π√(L/g)",
       formulaNote: "Aynı küçük açı ve yerçekiminde uzunluğu dört katına çıkarmak periyodu ikiye katlar. Kütleyi değiştirmek periyodu korur, fakat topun mekanik enerjisi değişir.",
     },
@@ -53,20 +65,20 @@ window.ACELYA_DIGEST["sarkac"] = {
   ],
   lab: {
     intro:
-      "Sayfadaki laboratuvar gerçek zamanlı çalışır: 1 metrelik sarkaç gerçekten iki saniyede bir gidip gelir. <strong>Ölçülen periyot</strong> kutusu, topun denge noktasından aynı yönde art arda iki geçişi arasındaki sürenin son üç salınımdaki ortalamasını gösterir; <strong>Fark</strong> kutusu bunun <strong>Formül T₀</strong> değerinden yüzde kaç saptığını söyler. İlk değer, bıraktıktan yaklaşık iki salınım sonra gelir. Uzunluğu, açıyı ya da yerçekimini değiştirmek sarkacı θ₀'dan yeniden bırakır.",
+      "Animasyonda küçük açı yaklaşımıyla iki izi yan yana karşılaştırdın. Şimdi aynı uzunlukları <strong>0,50 m</strong> ve <strong>2,00 m</strong> olarak sırayla dene. Buradaki model sinüsü olduğu gibi kullanıyor. Önce 15° ile ölç. Sonra serbest deneyde başlangıç açısını 45° yapıp ölçümü tekrarla. <strong>Ölçülen periyot</strong> için bilyenin düşeyden aynı yönde iki geçişi arasındaki süreye bakıyoruz. İlk ölçüm yaklaşık iki salınım sonra görünür. <strong>Fark</strong> kutusundan ölçümün <strong>Formül T₀</strong> değerini yüzde kaç aştığını oku.",
     experiments: [
       {
         title: "Kütle gerçekten önemsiz mi?",
-        predict: "Kütleyi 0.5 kg'dan 5 kg'a çıkarırsan ölçülen periyot artar mı, azalır mı, aynı mı kalır?",
-        do: "L = 1.00 m ve θ₀ = 20° iken kütleyi 0.5 kg yap, birkaç salınım bekle ve ölçülen periyodu not et. Sonra kütleyi 5.0 kg yapıp sıfırla.",
-        observe: "İki ölçüm de 2.021 s'dir (formül 2.006 s; Fark kutusundaki +0.77 %, 20°'lik genliğin payıdır); top büyüse de tik-tak değişmez. Çubukların yanındaki joule değerleri on katına çıkar ama paylaşım biçimi aynı kalır.",
+        predict: "Kütleyi 0,5 kg yerine 5 kg seçersen ölçülen periyot artar mı, azalır mı, aynı mı kalır?",
+        do: "İp boyunu 1 m, açıyı 20°, kütleyi 0,5 kg seç. Birkaç salınım bekleyip periyodu kaydet. Kütleyi 5 kg yap, sıfırla ve yeniden ölç.",
+        observe: "Her iki ölçümde de 2,021 s bulursun. Küçük açı formülü 2,006 s verir. Yaklaşık %0,77 farkın nedeni başlangıç açısı. Toplam enerji ise ağır bilyede on katına çıkar.",
         explain: "Yerçekimi kuvveti kütleyle orantılı, ivmeye direnç de kütleyle orantılı; ikisi sadeleşir. Serbest düşmede neden aynı anda düştüklerini hatırla.",
       },
       {
         title: "İpi dört kat uzatırsan ne olur?",
         predict: "İpi 0,50 m’den 2,00 m’ye uzattığında bir tam salınımın süresi kaç katına çıkar?",
         do: "<a href='#sarkac-atolyesi'>Sarkaç atölyesinde tahminini kaydet</a>. İki sarkacı da Dünya’da, 15° başlangıç açısı ve sönümsüz hareketle ölç. İkinci süreyi birinciye bölüp tahmininle karşılaştır.",
-        observe: "1.425 s ve 2.849 s: tam iki kat; 2 × 1.425 = 2.850 ile aradaki binde birlik fark yalnız yuvarlamadır. Grafikteki kesikli çizgiler (formül periyodu T₀) kırmızı eğrinin orta çizgiyi aşağıdan yukarı kestiği noktalara neredeyse tam oturur; 15°'de gerçek periyot formülden yalnız % 0.4 uzundur.",
+        observe: "15° açıyla kısa ipte 1,425 s, uzun ipte 2,849 s ölçersin. İki sürenin oranı yaklaşık 2. İki katı hesaplarken son basamakta görülen fark, ekrandaki sayıların yuvarlanmasından gelir.",
         explain: "Periyot L'nin kendisiyle değil kareköküyle büyür. √4 = 2 olduğu için dört kat uzunluk iki kat süre demektir.",
       },
       {
@@ -87,9 +99,9 @@ window.ACELYA_DIGEST["sarkac"] = {
   },
   wow: [
     {
-      title: "Metre neredeyse bir sarkaçtı",
+      title: "Bir metreyi bir saniyeden türetebilir misin?",
       body:
-        "1790'da Fransız Meclisi'ne sunulan ilk öneri, metreyi 'bir saniyede yarım salınım yapan sarkacın uzunluğu' olarak tanımlamaktı: yaklaşık 0.994 m. Teklif reddedildi; çünkü g enlemle değişiyordu ve metre dünyanın her yerinde aynı olmalıydı. Yine de bugünkü metre o sarkaçtan yalnızca 6 mm uzun.",
+        "1790’da Fransa’da tartışılan uzunluk ölçülerinden biri, yarım salınımı bir saniye süren sarkacın boyuydu. Formüle T = 2 s yaz. Yerçekimi ivmesini 9,81 m/s² alınca L = g/π² ≈ 0,994 m elde edersin. Bir metreden yalnızca 6 mm kısa. Peki aynı tarifi başka bir enlemde uygularsan ne olur? Yerçekimi ivmesindeki küçük fark cetveline de yansır.",
     },
     {
       title: "Dünya'nın döndüğünü gösteren ip",
@@ -103,14 +115,14 @@ window.ACELYA_DIGEST["sarkac"] = {
     },
   ],
   worked: {
-    title: "Saniye sarkacı",
+    title: "Bir saniye hangi iki anın arası?",
     prompt:
-      "Dünya'da (g = 9.81 m/s²) bir metrelik sarkacın periyodunu küçük açı formülüyle bul ve sayfanın varsayılan 20°'lik salınımda ölçtüğü değerle karşılaştır. Sonra periyodu tam 1 saniye olan bir sarkacın uzunluğunu hesapla.",
+      "İpi 1 m olan bir sarkacı Dünya’da 20° açıdan bırak. Önce g = 9,81 m/s² ile küçük açı periyodunu hesapla, ardından ölçümle karşılaştır. Son olarak bir saniyede tam bir salınım yapacak sarkacın küçük açı modelindeki boyunu bul.",
     steps: [
-      "Formülü yaz: T = 2π√(L/g). L = 1.00 m, g = 9.81 m/s² için L/g = 0.1019 s².",
-      "Karekökü al: √0.1019 ≈ 0.3193 s. 2π ile çarp: T ≈ 2.006 s. Bir metrelik sarkaç iki saniyede bir gidip gelir; yani her bir saniyede bir denge noktasından geçer. 'Saniye sarkacı' adı buradan gelir.",
+      "Formülde L/g = 1/9,81 ≈ 0,1019 s². Karekök aldığında birimin saniyeye dönüştüğünü kontrol et.",
+      "√0,1019 ≈ 0,3193. Bunu 2π ile çarpınca T ≈ 2,006 s çıkar. Düşeyden art arda iki geçişin arası yaklaşık 1,003 s. İlk geçiş sağa, ikincisi sola olduğu için bu yalnız yarım salınım.",
       "Büyük açı düzeltmesini ekle: θ₀ = 20° = 0.349 rad için θ₀²/16 = 0.0076, yani T ≈ 2.006 s × 1.0076 ≈ 2.021 s. Sayfa 2.021 s ölçer, Fark kutusu +0.77 % gösterir; serinin sonraki terimi (11θ₀⁴/3072) yalnızca 0.0001 s ekler.",
-      "Tersini sor: T = 1 s için L = gT²/(4π²) = (9.81 m/s²)·(1 s)² / 39.48 ≈ 0.248 m.",
+      "Bu kez tam salınımı bir saniyeye indir. T = 1 s koyduğunda L = gT²/(4π²) ≈ 9,81/39,48 m ≈ 0,248 m. Yarım salınımı bir saniye süren sarkaçla boylarını karşılaştır.",
       "Sayfada dene: kaydırıcı 0.05 m'lik adımlarla ilerlediği için L = 0.25 m ve θ₀ = 5° seç. Formül T₀ kutusu 1.003 s, ölçülen periyot 1.004 s gösterir (Fark +0.05 %); 20°'de ise 1.011 s'ye çıkar.",
     ],
     result:

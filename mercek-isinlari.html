@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu</title>
-  <meta name="description" content="Eğri bir cam parçası, bir noktadan saçılan ışığı başka bir noktada yeniden toplar. Gözlüğü, mikroskobu ve teleskobu doğuran bu fikrin geometrisi tek bir denkleme sığar.">
+  <meta name="description" content="Bir deniz fenerinin ters görüntüsünü perdede net tut. Fener merceğe yaklaşırken perdeyi hangi yönde ve ne kadar kaydırman gerekir?">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -145,7 +145,7 @@
 
 <div class="app-content">
   <h1>İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu</h1>
-  <p class="hint">Bir sekme seç; cismi, odak noktalarını ya da ikinci merceği sürükle veya kaydırıcıları kullan. Görüntünün yerini çizilen ışınların kesişiminden ölç, ince mercek denklemi 1/s<sub>o</sub> + 1/s<sub>i</sub> = 1/f ile karşılaştır. Telefonda sürüklemek için parmağını cisme, odağa ya da merceğe koy; boş yerde parmak sayfayı kaydırır.</p>
+  <p class="hint">Fenerin iki görüntüsünü karşılaştır. Merceği değiştirmeden cismi hareket ettir. Sonra perdeyi sabitle ve aynı görüntüyü hangi mercek konumlarında netleştirebildiğini araştır.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-tek" data-tab="tek" aria-selected="true" aria-controls="labPanel">Tek mercek</button>
@@ -184,6 +184,10 @@
     <div class="side">
       <div class="panel" data-for="tek" role="group" aria-labelledby="ttlA">
         <h2 id="ttlA">Mercek ve cisim</h2>
+        <div class="row" role="group" aria-label="Animasyondaki iki koşulu dene">
+          <button type="button" class="app-btn-ghost" data-preset-a="fener7">Fener · 7 cm odak</button>
+          <button type="button" class="app-btn-ghost" data-preset-a="fener5">Fener · 5 cm odak</button>
+        </div>
         <div class="field">
           <label for="aType"><span class="lt">Mercek türü</span><output id="aTypeOut" for="aType">f &gt; 0</output></label>
           <select id="aType">
@@ -941,6 +945,8 @@
   };
   const A_VIEW = { x0: -55, x1: 60, yHalf: 12, lens: 10.5 };
   const A_PRESETS = {
+    // Animasyonun son karesinde her 13 çizim birimi 1 cm.
+    fener7: ["yakinsak", 7, 10, 3], fener5: ["yakinsak", 5, 10, 3],
     "2f": ["yakinsak", 10, 20, 3], f2f: ["yakinsak", 10, 15, 3], f: ["yakinsak", 10, 10, 3],
     buyutec: ["yakinsak", 10, 6, 3], iraksak: ["iraksak", 10, 20, 3], reset: ["yakinsak", 10, 30, 3],
   };

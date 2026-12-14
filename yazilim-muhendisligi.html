@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yazılım Mühendisliği: Sürüm, Test, Tahmin ve Akış</title>
-<meta name="description" content="Bir satır kod yazmak kolaydır; on milyon satırı yüz kişiyle, on yıl boyunca, kimseyi öldürmeden değiştirmek değil. Yazılım mühendisliği bu ikinci işin disiplinidir.">
+<meta name="description" content="Biletin üzerindeki tek bir harf hangi ekranları etkiler? Müze uygulamasında değişikliği izle, sonra fiş basıldığı hâlde girişin neden reddedilebildiğini araştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -81,7 +81,7 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 <body class="app-page" data-page="yazilim-muhendisligi">
 <main class="app-content">
 <h1>Yazılım Mühendisliği: Sürüm, Test, Tahmin ve Akış</h1>
-<p class="hint">Dört küçük model, dört ölçüm: geçmişi bir graf olarak tut, testlerinin neyi gerçekten yakaladığını say, tahminin ne kadar şaştığını ölç, işin panoda ne kadar beklediğini izle.</p>
+<p class="hint">Test ve kapsama bölümünde bir biletin kasadan girişe kadar izlediği yolu sına. Ardından üçgen örneğinde aynı beş testi iki kez çalıştır. Sonucu kontrol etmeyi bırakırsan hangi gösterge hâlâ tam puan verir?</p>
 
 <div class="se-tabs" role="tablist" aria-label="Yazılım mühendisliği deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-git" role="tab" aria-controls="panel-git" aria-selected="true" tabindex="0">01 · Sürüm denetimi (Git modeli)</button>
@@ -124,6 +124,18 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 
 <!-- 2 ─────────────────────────────────────────── -->
 <section id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+<div class="se-plate">
+<h2>Bilet hangi kontrolden geçer?</h2>
+<p class="se-caption">Bir bilet sattın. İki sürümde de fiş basılıyor. Her sürümde bir hata var. Görmek istediğin sonucu seçip kontrol et.</p>
+<div class="se-field"><label for="ticketChange">Denenecek değişiklik</label>
+<select id="ticketChange"><option value="code">Ortak bilet biçimi · M053</option><option value="date">Kayıt modülü · 1 Mayıs 00.00</option></select></div>
+<div class="se-row" role="group" aria-label="Bilet kontrolleri">
+<button type="button" class="app-btn-ghost" data-ticket="print">Fiş basıldı mı?</button>
+<button type="button" class="app-btn-ghost" data-ticket="scan">Kapı açıldı mı?</button>
+<button type="button" class="app-btn-ghost" data-ticket="day">Satış doğru günde mi?</button>
+</div>
+<p class="se-status" role="status" id="ticketStatus">Önce hangi kontrolün hatayı yakalayacağını tahmin et.</p>
+</div>
 <div class="se-grid">
 <div>
 <div class="se-plate"><h2>Sınanan işlev ve satır satır kapsama</h2>
@@ -138,7 +150,7 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 <div class="se-stat"><small>Özgün kodda geçen test</small><strong id="testPass"></strong></div>
 </div>
 <p class="se-status" id="testStatus" role="status"></p>
-<div class="se-plate"><h2>Öldürme matrisi: hangi test hangi mutantı yakalıyor?</h2>
+<div class="se-plate"><h2>Hangi test hangi değişikliği yakalıyor?</h2>
 <canvas class="se-canvas" id="killCanvas" role="img" aria-label="Öldürme matrisi"></canvas>
 <p class="se-caption">Her sütun bir mutant (tek küçük değişiklik yapılmış kod), her satır seçili bir test. Dolu kare: o test o mutantta başarısız olur, yani değişikliği yakalar. Alt şeritte turuncu işaret, hiçbir testin yakalayamadığı (hayatta kalan) mutantı gösterir.</p></div>
 <div class="se-table-wrap" tabindex="0" role="region" aria-label="Mutant listesi"><table class="se-table"><caption>Mutantlar: çekirdek, koşullardaki her işleç ve sabit için tek değişiklik üretir.</caption><thead><tr><th scope="col">No</th><th scope="col">Satır</th><th scope="col" class="se-l">Değişiklik</th><th scope="col" class="se-l">Tür</th><th scope="col" class="se-l">Sonuç</th></tr></thead><tbody id="mutRows"></tbody></table></div>
@@ -146,7 +158,7 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 <aside class="se-panel"><h2>Test kümesini sen seç</h2>
 <fieldset class="se-checks" id="testChecks"><legend>Testler: ucgen(a, b, c) ve beklenen sonuç</legend></fieldset>
 <div class="se-field"><label for="testOracle">İddia (assert) gücü</label><select id="testOracle"><option value="tam">Tam: beklenen sınıfla karşılaştır</option><option value="kaba">Kaba: yalnız "üçgen mi, değil mi"</option><option value="yok">Yok: yalnız çalıştır, sonuca bakma</option></select></div>
-<div class="se-row"><button type="button" class="app-btn-ghost" id="testPWeak">Hazır: aynı beş test, iddiasız</button><button type="button" class="app-btn-ghost" id="testPEdge">Hazır: sınır değerleri ekle</button><button type="button" class="app-btn-ghost" id="testPAll">Hepsini seç</button><button type="button" class="app-btn-ghost" id="testPNone">Hiçbirini seçme</button><button type="button" class="app-btn-ghost" id="testReset">Testleri sıfırla</button></div>
+<div class="se-row"><button type="button" class="app-btn-ghost" id="testPWeak">Aynı beş test · sonucu denetleme</button><button type="button" class="app-btn-ghost" id="testPEdge">Hazır: sınır değerleri ekle</button><button type="button" class="app-btn-ghost" id="testPAll">Hepsini seç</button><button type="button" class="app-btn-ghost" id="testPNone">Hiçbirini seçme</button><button type="button" class="app-btn-ghost" id="testReset">Testleri sıfırla</button></div>
 <div class="se-formula">kapsama = çalışan öğe / toplam öğe<br>mutasyon skoru = öldürülen mutant / toplam mutant</div>
 <p class="se-note">Kapsama, kodun bir yorumlayıcıda adım adım çalıştırılıp her deyimin, her dalın ve her karşılaştırmanın sayılmasıyla ölçülür. Kısa devre geçerlidir: <code>a &lt;= 0 || b &lt;= 0</code> ifadesinde ilk karşılaştırma doğruysa ikincisi hiç değerlendirilmez.</p>
 <p class="se-note">Mutant türleri: karşılaştırma işleci (<code>&lt;=</code> yerine <code>&lt;</code> ya da <code>&gt;</code>, <code>===</code> yerine <code>!==</code>), mantık işleci (<code>||</code> ile <code>&amp;&amp;</code>), aritmetik (<code>+</code> yerine <code>-</code>), sabit (0 yerine 1 ya da −1) ve koşulun tümüyle <code>false</code> yapılması. Girdiler tam sayıdır. Bu işlevde, −2…7 aralığındaki bütün tam sayı üçlüleri denendiğinde özgün kodla aynı davranan (eşdeğer) mutant çıkmaz; gerçek projelerde eşdeğer mutantlar skoru %100'ün altında tutabilir.</p>
@@ -522,6 +534,30 @@ function updateGit(){const other=$('gitOther').value,tip=G.branches[G.head];put(
 
 /* ── 2. Test arayüzü ── */
 const TEST_DEFAULT=[1,2,3,4,5];
+// Aynı işlemde numara korunuyor mu ve rapor doğru güne mi yazılıyor?
+function resetTicket() {
+  put("ticketStatus", "Önce hangi kontrolün hatayı yakalayacağını tahmin et.");
+}
+$("ticketChange").addEventListener("change", resetTicket);
+document.querySelectorAll("[data-ticket]").forEach(button => {
+  button.addEventListener("click", () => {
+    const formatChanged = $("ticketChange").value === "code";
+    const printed = formatChanged ? "M053" : "053";
+    const stored = printed.slice(-3);
+    const expectedDay = "1 Mayıs";
+    const reportDay = formatChanged ? expectedDay : "30 Nisan";
+    const result = {
+      print: "Fiş basıldı. Üzerinde " + printed + " yazıyor. Bu kontrol numaranın kayda nasıl geçtiğini ya da satışın hangi güne yazıldığını sınamıyor.",
+      scan: printed === stored
+        ? "Kapı açıldı. Fişteki " + printed + " ile kayıttaki numara aynı. Gün sonu raporunu da kontrol et."
+        : "Kapı açılmadı. Okuyucu " + printed + " aradı. Kayıt yalnız son üç karakteri sakladığı için " + stored + " buldu. Eski biçimde bu hata görünmezdi.",
+      day: reportDay === expectedDay
+        ? "Rapor doğru. Satış 1 Mayıs toplamına girdi. Bu sonuç kapıdaki okuyucunun bileti tanıdığını gösterir mi?"
+        : "Fişte 1 Mayıs 00.00 yazıyor. Rapor satışı " + reportDay + " toplamına ekledi. Şimdi gece yarısının bir dakika öncesi ve sonrası için beklediğin günü düşün.",
+    };
+    put("ticketStatus", result[button.dataset.ticket]);
+  });
+});
 function testSet(ids,oracle){K.test.TESTS.forEach(t=>{$('tc'+t.id).checked=ids.includes(t.id);});if(oracle)$('testOracle').value=oracle;updateTest();}
 function drawKill(a){const rows=Math.max(1,a.tests.length),s=surface('killCanvas',40+rows*18+26);if(!s)return;const g=s.g,P=s.p,left=34,cw=(s.w-left-8)/a.total,top=26;
   for(let j=0;j<a.total;j++)if(j===0||(j+1)%5===0)text(s,String(j+1),left+(j+.5)*cw,14,P.muted,'center',10);
@@ -638,7 +674,7 @@ function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{co
 function render(){outputs();({git:updateGit,test:updateTest,plan:updatePlan,flow:updateFlow})[active]();}
 const DEF={plan:{estDeadline:38,estDist:'beta',estRuns:'20000',estSeed:1,brR:120,brN:5,brK:3,brRamp:15,brMentor:.5,brComm:2},flow:{kbLambda:.7,kbMu1:1.5,kbMu2:1.2,kbMu3:1.5,kbLim1:3,kbLim2:3,kbLim3:3,kbSwitch:10,kbSeed:1}};
 function values(v){Object.entries(v).forEach(([id,x])=>{$(id).value=x;});render();}
-function reset(name){if(name==='git')gitLoad('def');else if(name==='test')testSet(TEST_DEFAULT,'tam');else if(name==='plan'){estLoad(EST_DEFAULT);values(DEF.plan);}else values(DEF.flow);}
+function reset(name){if(name==='git')gitLoad('def');else if(name==='test'){$('ticketChange').value='code';resetTicket();testSet(TEST_DEFAULT,'tam');}else if(name==='plan'){estLoad(EST_DEFAULT);values(DEF.plan);}else values(DEF.flow);}
 const tabs=['git','test','plan','flow'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});

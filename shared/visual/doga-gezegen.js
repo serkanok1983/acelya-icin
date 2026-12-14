@@ -90,200 +90,196 @@
   );
   add(
     "depremler-ve-sismik-dalgalar",
-    "İki dalganın istasyona varışı",
-    "Aynı anda yola çıkan P ve S cephesinin aynı istasyona ne zaman ulaştığını işaretle.",
+    "Kayıttan başlangıç saati silinirse",
+    "Bir istasyonda aynı kaynaktan birlikte çıkan iki dalgayı kaydet. P dalgası saniyede 6 km, S dalgası 3 km yol alıyor. Kaynak saatini bilmeden yalnız alttaki çizgiden uzaklığı bulabilir misin?",
     [
-      [
-        "Ortak başlangıcı seç",
-        "Şemada yeraltı ortamı homojen kabul edilir. Nokta kaynaktan iki dalga aynı anda çıkar.",
-      ],
-      [
-        "İlk varışı işaretle",
-        "Altın renkli P cephesi daha hızlıdır. Bu örnekte 60 km uzaklıktaki istasyona 10 saniyede ulaşır.",
-      ],
-      [
-        "Farkı oku",
-        "Mavi S cephesi 20 saniyede varır. Aynı kaynak ve yol için iki varış arasındaki fark 10 saniyedir.",
-      ],
+      ["Cepheleri yarıştır", "Kayaç boyunca hızları sabit tuttuk. Sarı ve mavi yayların kesikli yolu kestiği yerlere bak. Hangi dalga, ötekinin iki katı yol alıyor?"],
+      ["İlk izi bul", "Bir cephe istasyona vardığı anda alt şeritte bir çizgi beliriyor. Henüz ikinci çizgi yoksa süreyi biraz ilerlet. İki kaydın başladığı yerleri işaretle."],
+      ["Aradaki süreyi ölç", "Alt şeritte iki başlangıç arasındaki küçük aralıkları say. Her biri bir saniye. İstasyonu yaklaştırdığında aralık sayısıyla uzaklık aynı oranda mı küçülüyor?"],
     ],
     (p, t) => {
-      const x = 151,
-        y = 188,
-        d = p.choice ? 210 : 420,
-        clock = 21 * t;
-      p.box(53, 97, 695, 181, deep, dim);
-      p.line(70, 120, 728, 120, stone, 3);
-      p.dot(x, y, 9, red);
+      const sec = 24*t, d = p.choice ? 30 : 60, first = d/6, second = d/3;
+      const scale = 9, x = 106, y = 181, sy = 84, sx = x+Math.sqrt((d*scale)**2-(y-sy)**2);
+      p.text(29, 28, "P   6 km/s", 22, sun, "left");
+      p.text(207, 28, "S   3 km/s", 22, sky, "left");
+      p.text(766, 28, "Yol  "+d+" km", 23, white, "right");
       p.c.save();
       p.c.beginPath();
-      p.c.rect(53, 97, 695, 181);
+      p.c.rect(27,sy,746,144);
       p.c.clip();
-      for (const [v, col] of [
-        [42, sun],
-        [21, sky],
-      ])
-        p.arc(x, y, v * clock, -Math.PI / 2, Math.PI / 2, col, 4);
+      p.box(23,78,754,157,"#253b48");
+      // Aynı hız modelinde kayaç dokusu yalnızca kesiti ayırt ettirir.
+      for(const i of seq(90)) {
+        const xx = 31+(i*113)%738, yy = 91+(i*53)%131;
+        p.line(xx,yy,xx+6+(i%3)*3,yy-2,"#62819466",2);
+      }
+      p.line(x,y,sx,sy,"#dae4dc5e",3);
+      p.dash(x,y,sx,sy,white);
+      for(const [speed,c] of [[6,sun],[3,sky]]) {
+        const r = speed*scale*sec, u = r/(d*scale);
+        for (let i = 2; i >= 0; i--) p.arc(x,y,r-10*i,0,tau,i ? c+"54" : c, i ? 2 : 4);
+        if (u <= 1) p.dot(mix(x,sx,u), mix(y,sy,u), 7, c, deep);
+      }
       p.c.restore();
-      p.path(
-        [
-          [x + d - 11, y + 20],
-          [x + d, y - 4],
-          [x + d + 11, y + 20],
-        ],
-        faint,
-        2,
-        white,
-      );
-      p.text(x + d, 71, p.choice ? "İstasyon • 30 km" : "İstasyon • 60 km", 20);
-      p.text(
-        400,
-        340,
-        "t = " +
-          fmt(clock) +
-          " s     ·     " +
-          (clock >= d / 21 ? "P ve S ulaştı" : clock >= d / 42 ? "P ulaştı" : "Cepheler yolda"),
-        22,
-      );
+      p.line(27,sy,773,sy,"#71b9a5",4);
+      p.glow(x,y,13,red);
+      p.text(x, 210, "Kaynak", 19, white);
+      p.box(sx-21, sy-23,42,22, deep, faint);
+      p.line(sx,sy-23,sx,sy-37,white,3);
+      p.dot(sx,sy-37,6,sec<first ? white : sec<second ? sun : sky);
+      p.dot(sx,sy,6,white);
+      p.text(sx+31,sy-21,"İstasyon",20,white,"left");
+      const X = z => 52+29*z;
+      p.box(28,239,744,109,"#0c222e",dim,10);
+      for (const j of seq(25)) {
+        const big = j%5===0;
+        p.line(X(j), big ? 250 : 330, X(j), 340, big ? dim : faint,1.8);
+        if (big) p.text(X(j),365,j,19,faint);
+      }
+      p.text(729, 365, "s", 19, faint);
+      p.line(X(0),298,X(24),298,dim,2);
+      // Yapay kayıt, ilk varışların yerini gösterir. Genlikler şematiktir.
+      const pulse = (u, f) => u < 0 ? 0 : Math.exp(-.76*u)*Math.sin(tau*f*u);
+      const signal = z => 298-23*pulse(z-first,2.6)-32*pulse(z-second,1.75);
+      p.trace(z => [X(z),signal(z)],0,sec,white,2.5,Math.max(1,Math.ceil(sec*30)));
+      if (sec >= first) {
+        p.line(X(first),263,X(Math.min(sec,second)),263,sea,3);
+        p.line(X(first),251,X(first),331,sun,3);
+        p.text(X(first)-19,261,"P",22,sun);
+      }
+      if (sec >= second) {
+        p.line(X(second),251,X(second),331,sky,3);
+        p.text(X(second)+19,261,"S",22,sky);
+        p.text((X(first)+X(second))/2,252,(second-first)+" s",20,sea);
+      }
+      p.dot(X(sec),signal(sec),6,sea,deep);
+      p.box(588,179,164,38,"#10202bf0",dim,11);
+      p.text(670,198,"Süre  "+fmt(sec)+" s",21);
     },
     {
       label: "Kaynak ile istasyon arası",
       options: ["60 km", "30 km"],
       results: [
-        "Örnek hızlarla P dalgası 10, S dalgası 20 saniyede varır. Aralarındaki süre 10 saniyedir.",
-        "İstasyon yarı uzaklıkta olduğunda varışlar 5 ve 10 saniyedir. P ve S arasındaki fark 5 saniyeye iner.",
-      ],
-      captions: [
-        null,
-        [
-          "Aynı kaynağa bu kez 30 km uzaktan bak. Dalga hızları değişmiyor.",
-          "Önce hızlı P cephesi, ardından S cephesi istasyonu keser.",
-          "İstasyon yarı uzaklıkta olduğunda varışlar 5 ve 10 saniyedir. P ve S arasındaki fark 5 saniyeye iner.",
-        ],
+        "P dalgası 10. saniyede, S dalgası 20. saniyede geldi. Bu modelde her 6 km için bir saniye gecikme oluşur. İki çizgi arasındaki 10 saniye 60 km’lik bir yola karşılık gelir.",
+        "İlk çizgi 5. saniyeye, ikincisi 10. saniyeye düştü. 5 saniyelik fark 30 km’lik bir yola karşılık geliyor. Kayıttan yönü çıkaramıyoruz.",
       ],
     },
   );
   add(
     "derin-zaman-ve-radyometrik-tarihleme",
-    "Kapalı kristalde iki renk",
-    "Aynı kristalde kalan ana izotopla biriken ürün izotopunu birlikte say.",
+    "Kristalin içinde iki türlü sarı nokta",
+    "Kristal kapandığında 64 ana atom var. Mavi bir nokta sarıya döndüğünde bir ürün atomu oluşuyor. Başlangıçta da ürün varsa hangilerini yaş hesabına katarsın?",
     [
-      [
-        "Kristali kapat",
-        "Şemada başlangıçta yalnız ana izotop var. Sonradan dışarıdan atom girip çıkmadığı varsayılır.",
-      ],
-      [
-        "İki rengi karşılaştır",
-        "Her yarı ömür sonunda kalan ana izotopun beklenen miktarı yarıya iner. Renk sırası örnek bir topluluğu canlandırır.",
-      ],
-      [
-        "Toplamı denetle",
-        "İki yarı ömür sonra beklenen oran bir bölü dörttür. Her bozunmada bir sayılabilir ürün oluşan bu modelde iki sayının toplamı sabit kalır.",
-      ],
+      ["İlk sayımı yap", "Kristal kapandıktan sonra içeriye atom girmiyor, dışarıya atom çıkmıyor. Daha ilk karede sarı bir nokta gördüysen çevresindeki halkayı aklında tut."],
+      ["İlk yarı ömrü bitir", "Mavi noktaların yarısı sarıya döndü. Çubuklarda kalanlarla yeni oluşanları karşılaştır. Gösterilen sayılar, çok sayıda özdeş kristalde beklenen ortalamanın en yakın tam sayıya yuvarlanmış hâli."],
+      ["İkinci yarıyı say", "Şimdi yalnız bir önceki sayımda kalan mavi noktaların yarısı dönüşüyor. Toplam üründen ilk karedeki halkalıları çıkar. Bulduğun sayıyla son mavi noktaları topladığında kaç ediyor?"],
     ],
     (p, t) => {
-      const n = Math.round(64 * 2 ** (-2 * t));
-      p.path(
-        [
-          [194, 115],
-          [282, 57],
-          [528, 64],
-          [608, 148],
-          [570, 270],
-          [437, 304],
-          [251, 276],
-        ],
-        sky,
-        3,
-        deep,
-      );
+      const age = 2*t, expected = 64*Math.pow(.5,age), n = Math.round(expected), old = p.choice ? 8 : 0;
+      p.text(184,30,"Kapalı kristal",23);
+      const corners = [[19,117],[84,60],[287,60],[358,107],[358,280],[298,343],[71,343],[19,283]];
+      const tones = ["#31616d","#487987","#2a5062","#214356","#2e5a68","#325568","#204a5e","#427784"];
+      for (const i of seq(8)) p.path([corners[i],corners[(i+1)%8],[182,188]],dim,1,tones[i]);
+      p.path(corners,sky,2,"#1526392b");
+      p.box(60,82,259,238,"#10202bda",dim,17);
+      // En yakın tam sayıya geçildiği anda ilgili noktayı kısa süre aydınlat.
       for (const i of seq(64)) {
-        const c = (i * 29) % 64 < n ? sky : sun;
-        p.dot(265 + (i % 8) * 38 + (Math.floor(i / 8) % 2) * 11, 96 + Math.floor(i / 8) * 24, 6.5, c);
+        const rank = (i*29)%64, u = 84+(i%8)*28+(Math.floor(i/8)%2)*12, v = 100+Math.floor(i/8)*25;
+        const dt = age - Math.log2(64/(rank+.5));
+        if (dt >= 0 && dt < .09) p.dot(u,v,8+dt*75,null,"#ffd77a89",2);
+        p.dot(u,v,7.5,rank<n ? sky : sun);
       }
-      if (p.choice) for (let i = 0; i < 8; i++) p.dot(265 + i * 38, 284, 6.5, sun, white, 1.5);
-      p.text(400, 353, "Ana izotop  " + n + "     ·     Ürün  " + (64 - n + (p.choice ? 8 : 0)), 23);
+      p.line(72,288,306,288,dim,1.5);
+      for (const i of seq(8)) p.dot(91+i*28,304,8,i<old ? sun : null,i<old ? white : dim,2);
+      p.text(184,373,old ? "Halkalı ürün  8" : "Başlangıç ürünü  0",21,white);
+      const X = z => 420+5*z;
+      for (const [row,name,count,c] of [[0,"Kalan ana atom",n,sky],[1,"Yeni ürün",64-n,sun],[2,"Tüm ürünler",64-n+old,white]]) {
+        const y = 36 + row*79;
+        p.text(420,y,name,22,c,"left");
+        p.text(773,y,count,25,c,"right");
+        p.box(420,y+19,320,21,dim);
+        if(row===2 && old) p.box(420,y+19,old*5,21,"#b29550",white);
+        if(count) p.box(X(row===2 ? old : 0), y+19, (row===0 ? n : 64-n)*5,21,row===0 ? sky : sun);
+        for (let j=1;j<8;j++) p.line(X(8*j),y+19,X(8*j),y+40,deep,2);
+      }
+      p.text(584,279,"Geçen yarı ömür  "+fmt(age,2),22,white);
+      p.line(428,317,740,317,dim,4);
+      p.line(428,317,428+312*t,317,sea,5);
+      for (const j of seq(3)) {
+        p.line(428+156*j,306,428+156*j,328,white,2);
+        p.text(428+156*j,357,j,22,white);
+      }
+      p.dot(428+312*t,317,9,sea,deep);
     },
     {
       label: "Kapalı kristalde başlangıç ürünü",
       options: ["Ürün başlangıçta yok", "Başlangıçtan kalan 8 ürün"],
       results: [
-        "64 ana izotoptan iki yarı ömür sonunda 16 ana ve 48 yeni ürün kalır.",
-        "Başlangıçtaki sekiz ürün de sayılırsa son ürün toplamı 56’dır. Yaş hesabında sonradan oluşan ürün için başlangıçtaki sekizi ayırmak gerekir.",
-      ],
-      captions: [
-        null,
-        [
-          "Kristal kapanırken 64 ana izotopun yanında sekiz ürün işareti zaten bulunuyor.",
-          "Beyaz çerçeveli ürünler başlangıçta da var. Ana izotopların ürüne dönüşmesini ayrıca say.",
-          "Başlangıçtaki sekiz ürün de sayılırsa son ürün toplamı 56’dır. Yaş hesabında sonradan oluşan ürün için başlangıçtaki sekizi ayırmak gerekir.",
-        ],
+        "İlk yarı ömürde 32, ikinci yarı ömürde 16 yeni ürün atomu oluştu. Toplam 48 ürün ve 16 ana atom var. Başlangıçtaki ana atomların dörtte biri kaldı.",
+        "56 sarı noktanın 8’i başlangıçtan beri oradaydı. Yeni oluşan 48 ürün ve kalan 16 ana atom, başlangıçtaki 64 ana atomu veriyor. Geçen süre yine iki yarı ömür.",
       ],
     },
   );
   add(
     "iklim-ve-sera-etkisi",
-    "Yüzeyden çıkan enerji hangi yola gider?",
-    "Kısa dalga ile uzun dalga ışınımın temsili yollarını ayrı renklerle izle.",
+    "Yüzeyden çıkanla uzaya ulaşan aynı mı?",
+    "İki gezegen de Güneş’ten metrekare başına 240 watt soğuruyor. Dengedeki iki gezegenin kızılötesi ışınımını izle. Uzaya gidenle yüzeyden çıkanı iki ayrı yerde ölçeceğiz.",
     [
-      [
-        "Güneş ışığını takip et",
-        "Sarı iz yüzeye ulaşan kısa dalgalı ışınımı gösterir. Yüzey bu enerjinin bir bölümünü soğurur.",
-      ],
-      [
-        "Yüzeyden çıkışı gör",
-        "Isınmış yüzey uzun dalgalı kızılötesi ışınım yayar. Bir bölümü doğrudan uzaya çıkarken bir bölümü atmosferde soğurulur.",
-      ],
-      [
-        "İki yönü ayır",
-        "Atmosfer de kızılötesi ışınımı hem yukarı hem aşağı yayar. Denge, uzaya çıkan uzun dalga ile soğurulan güneş enerjisinin eşitliğiyle kurulur.",
-      ],
+      ["Güneş’ten geleni say", "Yansıyan ışığı hesaptan çıkardık. Sarı ok yüzeyin soğurduğu gücü gösteriyor. Modelde tek katman var ve bu katman güneş ışığını geçiriyor."],
+      ["Katmanı izle", "Mercan renkli ok yüzeyin kızılötesi yayımını gösteriyor. Katmanda durursa, katmanın kendi yayımını izle. Okun kalınlığı birim alandan geçen gücü gösteriyor."],
+      ["Yüzeyde hesabı kapat", "Yüzeye inen okların değerlerini topla. Yüzeyin yaydığı güçle karşılaştır. Şimdi uzaya çıkan okun yanındaki sayıya bak. Aynı enerji hesabını bu sınırda nasıl kurarsın?"],
     ],
     (p, t) => {
-      p.path(
-        [
-          [55, 278],
-          [170, 265],
-          [340, 281],
-          [521, 258],
-          [740, 272],
-          [740, 300],
-          [55, 300],
-        ],
-        dim,
-        2,
-        stone,
-      );
-      p.box(61, 121, 679, 44, "#234353", null, 15);
-      p.glow(90, 61, 17, sun);
-      const tracks = [
-        [[103, 68], [264, 268], sun, 0, 0.32],
-        [[267, 267], [438, 146], red, 0.29, 0.57],
-        [[438, 146], [534, 267], red, 0.58, 0.96],
-        [[438, 146], [520, 53], red, 0.58, 0.96],
-        [[550, 258], [693, 52], pink, 0.35, 0.92],
-      ];
-      if (p.choice) tracks.splice(1, 3, [[267, 267], [569, 53], red, 0.29, 0.96]);
-      for (const [a, b, c, start, end] of tracks) {
-        const k = phase(t, start, end);
-        if (!k) continue;
-        p.arrow(...a, mix(a[0], b[0], k), mix(a[1], b[1], k), c, 4);
+      const open = !!p.choice, surface = open ? 240 : 480;
+      stars(p);
+      p.box(18,149,764,60,open ? "#22445995" : "#315472ee",dim,18);
+      p.box(18,276,764,48,"#2c605c",null,14);
+      p.path([[30,301],[65,269],[97,290],[153,242],[205,292],[273,301],[340,309],[30,309]],null,0,"#3f8176");
+      p.path([[128,264],[153,242],[173,261],[152,257],[144,261]],null,0,white);
+      for(const i of seq(6)) p.line(481+i*42,296-i%2*7,503+i*42,296-i%2*7,sea,2);
+      p.glow(64,49,32,sun);
+      p.text(649,178,open ? "Geçirgen" : "Soğurucu",23,white);
+      p.text(220,35,"Akı  (W/m²)",22,faint);
+      p.text(647,32,"Uzaya",21,faint);
+      p.text(401,302,"Yüzey",22,white);
+      const flow = (x,y,X,Y,c,w,from,to) => {
+        const z = phase(t,from,to);
+        if (!z) return;
+        const end = [mix(x,X,z),mix(y,Y,z)];
+        p.arrow(x,y,...end,c,w,18);
+        // Sürekli akıda nokta aralıkları zaman akışını izlemeyi kolaylaştırır.
+        for (let k = 0; k<4; k++) {
+          const u = (k/4+t*1.65)%1;
+          if (u<z*.91) p.dot(mix(x,X,u),mix(y,Y,u),w*.25,white);
+        }
+      };
+      flow(88,67,234,272,sun,9,0,.23);
+      p.text(92,124,"240",26,sun);
+      if (t>.23) {
+        flow(333,272,333,open ? 37 : 178,red,open ? 9 : 18,.23,open ? .95 : .51);
+        p.text(270,234,surface,26,red);
       }
-      p.text(400, 347, "Sarı • kısa dalga      Mercan ve mor • uzun dalga", 20);
+      if (!open && t>=.51) {
+        p.glow(333,178,16,red);
+        flow(354,157,481,37,pink,9,.51,.97);
+        flow(354,196,481,272,pink,9,.51,.97);
+        p.text(510,226,"240",26,pink);
+      }
+      if (t >= (open ? .95 : .97)) p.text(647,68,"240 W/m²",25,open ? red : pink);
+      const caption = t<.23 ? "Alınan güneş enerjisi" : t<.51 ? "Yüzeyden kızılötesi yayım" :
+        open ? "Doğrudan geçiş" : "Katmandan iki yöne yayım";
+      if(t<.97) p.text(400,361,caption,24);
+      else {
+        p.text(224,361,open ? "240 = 240 W/m²" : "240 + 240 = 480 W/m²",24);
+        p.text(591,361,"Yüzey  ≈ "+(open ? 255 : 303)+" K",24,sun);
+      }
     },
     {
       label: "Seçilen uzun dalga için katmanın davranışı",
       options: ["Soğurup yeniden yayıyor", "Geçiriyor"],
       results: [
-        "Soğurulan uzun dalga enerjisinin yeniden yayımı uzaya ve yüzeye yönelen yollar açar.",
-        "Seçilen dalga boyunda geçirgen katmanda yüzeyden çıkan enerji doğrudan üst sınıra gider. Bu ışın için geri yayım dalı oluşmaz.",
-      ],
-      captions: [
-        null,
-        [
-          "Yüzeye ulaşan kısa dalga ışığı iki deneyde de aynı yolu izler.",
-          "Kırmızı uzun dalga oku bu koşulda katmanı geçer. Şema bir yol gösterir, enerji akılarını ölçeklemez.",
-          "Seçilen dalga boyunda geçirgen katmanda yüzeyden çıkan enerji doğrudan üst sınıra gider. Bu ışın için geri yayım dalı oluşmaz.",
-        ],
+        "Yüzey 240 W/m² güneş ışığına ek olarak katmandan 240 W/m² aldı. Yaydığı 480 W/m²’yi katman soğurdu. Katmanın uzaya yaydığı 240 W/m² dışarıdan geleni dengeledi.",
+        "Geçirgen katman bu modelde kızılötesi ışınımı soğurmuyor ve yaymıyor. Yüzeyden çıkan 240 W/m² doğrudan uzaya ulaştı. İki gezegenin uzaya yaydığı güç aynı.",
       ],
     },
   );
@@ -557,53 +553,75 @@
   );
   add(
     "ay-evreleri",
-    "Karanlık sınırı yüzeyde yürüt",
-    "Dünya'dan görünen Ay diskinin aydınlık payını bir tam dolanım boyunca izle.",
+    "Aynı Ay’a iki yönden bak",
+    "Solda Ay’ın yörüngesine kuzeyden, sağda Ay’a Dünya’dan bakıyorsun. Solda güneş gören yarıyı bul. Bu yarının ne kadarını Dünya’dan göreceksin?",
     [
-      [
-        "Yeniayla başla",
-        "Ay, Güneş doğrultusunda olduğunda bize bakan yüz çoğunlukla karanlıktır. Güneş ışığının yönü ve bakış yönü farklı kavramlardır.",
-      ],
-      [
-        "İlk dördünü yakala",
-        "Dolanımın dörtte birinde görünen diskin yarısı aydınlıktır. Aydınlık alan Ay gecesinin sınırında biter.",
-      ],
-      [
-        "Dolunayı geç",
-        "Yarım dolanımda görünen yüzün aydınlık payı en büyüktür. Sonraki yarıda aydınlık bölüm ters taraftan küçülür.",
-      ],
+      ["İki bakışı ayır", "Güneş sağda. Küçük Ay’ın hep sağ yarısı aydınlık. Büyük diski kuzey yukarıda kalacak biçimde çizdik. Tutulmaları ve yörünge eğikliğini bu çizimde dışarıda bıraktık."],
+      ["Yarım çevrimi bul", "Dünya’dan Ay’a uzanan çizginin Güneş’e göre yönüne bak. Başlangıca göre yarım tur döndüğünde Dünya’dan gördüğün aydınlık alan ne kadar değişti?"],
+      ["Dördünleri karşılaştır", "Sayaçta 90° ve 270° konumlarına dön. Her ikisinde de diskin yarısı aydınlık. Büyüyen Ay ile küçülen Ay’ı ayırt etmek için hangi kenara bakarsın?"],
     ],
     (p, t) => {
+      const angle = tau*(t+(p.choice ? .5 : 0)), k = Math.cos(angle);
+      const x = 200+132*Math.cos(angle), y = 194-132*Math.sin(angle);
+      // Yeniden çizimde bir önceki evrenin parlak kenarını da ört.
+      p.c.fillStyle = "#10202b";
+      p.c.fillRect(0, 0, 800, 400);
       stars(p);
-      const orbit = (t + (p.choice ? 0.5 : 0)) % 1,
-        a = tau * orbit,
-        r = 103,
-        X = 400,
-        Y = 177;
-      p.dot(X, Y, r, stone, dim, 2);
-      for (let y = -r + 0.5; y < r; y += 1) {
-        const w = Math.sqrt(r * r - y * y),
-          c = Math.cos(a),
-          left = orbit <= 0.5 ? c * w : -w,
-          right = orbit <= 0.5 ? w : -c * w;
-        if (right > left) p.line(X + left, Y + y, X + right, Y + y, "#efe2bb", 1.1);
+      p.text(200,28,"Yörüngeye bakış",23);
+      p.text(601,28,"Dünya’dan görünüm",23);
+      for(const i of [-1,0,1]) p.arrow(411,194+i*37,369,194+i*37,sun,3);
+      p.dot(200,194,132,null,dim,3);
+      p.arc(200,194,132, -angle, p.choice ? -Math.PI : 0, sky, 3);
+      p.line(200,194,x,y,sea,3);
+      const hemisphere = (X,Y,r,shade,lit) => {
+        p.dot(X,Y,r,shade);
+        p.c.beginPath();
+        p.c.arc(X,Y,r,-Math.PI/2,Math.PI/2);
+        p.c.fillStyle = lit;
+        p.c.fill();
+        p.dot(X,Y,r,null,faint,1.5);
+      };
+      hemisphere(200,194,30,"#173656","#53b2cb");
+      p.path([[206,170],[215,174],[213,181],[228,189],[210,196],[204,210],[200,197]],null,0,"#89c787");
+      hemisphere(x,y,17,stone,"#fee6ad");
+      // Elips kesiti üzerindeki yatay genişliği cos(E) oranında daralt.
+      // Yarıçapın işareti hilal ile şişkin evreyi ayırır.
+      const X=601, Y=194, r=129, side=Math.sin(angle)>=0 ? 1 : -1;
+      const disc = (color, border) => {
+        p.dot(X,Y,r,color,border,2);
+        for (const [dx,dy,rad] of [[-63,-33,31],[-23,-9,19],[16,-66,27],[51,5,25],[80,35,17],[-48,62,13],[-31,53,8],[8,82,19],[65,-46,8]]) {
+          p.dot(X+dx,Y+dy,rad,"#18223721");
+          p.arc(X+dx,Y+dy,rad,.15,2.1,"#f7f2de26",2);
+        }
+      };
+      disc("#233445",dim);
+      p.c.save();
+      p.c.beginPath();
+      p.c.moveTo(X,Y-r);
+      for (const b of seq(121)) {
+        const a = Math.PI*b/120;
+        p.c.lineTo(X+side*r*Math.sin(a),Y-r*Math.cos(a));
       }
-      p.text(400, 342, "Görünen aydınlık yüzey  %" + fmt(50 * (1 - Math.cos(a)), 0), 23, sun);
+      for (const b of seq(121)) {
+        const a = Math.PI*(120-b)/120;
+        p.c.lineTo(X+side*k*r*Math.sin(a),Y-r*Math.cos(a));
+      }
+      p.c.closePath();
+      p.c.clip();
+      const light = p.c.createRadialGradient(X+side*43,Y-43,12,X,Y,r);
+      light.addColorStop(0,"#fff6d6");
+      light.addColorStop(1,"#d3b68d");
+      disc(light);
+      p.c.restore();
+      p.text(200,370,"Dönüş   "+fmt(360*t,0)+"°",23,sky);
+      p.text(X,370,"Aydınlık alan   %"+fmt(50*(1-k),1),23,sun);
     },
     {
       label: "Aynı çevrimin başlangıç evresi",
       options: ["Yeniay", "Dolunay"],
       results: [
-        "Yeniaydan başlayan çevrim ortada dolunaya, sonunda yeniaya ulaşır.",
-        "Dolunaydan başlayan çevrim ortada yeniaya, sonunda yeniden dolunaya gelir. Aydınlık payının zaman içindeki sırası yarım çevrim kayar.",
-      ],
-      captions: [
-        null,
-        [
-          "Bu kez Ay’ın görünen diski bütünüyle aydınlıkken saati başlat.",
-          "Işık sınırını izle. Çevrimin yarısında başlangıçtaki dolunayın karşı evresine gelinir.",
-          "Dolunaydan başlayan çevrim ortada yeniaya, sonunda yeniden dolunaya gelir. Aydınlık payının zaman içindeki sırası yarım çevrim kayar.",
-        ],
+        "Yeniaydan dolunaya giderken diskin önce sağ yarısı aydınlandı. Yarım turda aydınlık payı %100’e çıktı. İkinci yarıda solda kalan aydınlık bölüm küçüldü.",
+        "Dolunaydan sonra ilk çeyrek turda diskin sol yarısı aydınlık kaldı. Yarım turda yeniaya ulaştın. Bu kez sağdan büyüyen hilal bir tam turun sonunda dolunaya dönüştü.",
       ],
     },
   );

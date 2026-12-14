@@ -56,6 +56,8 @@ Son sütun, gözlemini yazarken **Ara kareye bak** düğmesiyle dönebileceğin 
 
 ## On birinci tur önerisi
 
+[On birinci turda bu 24 derste neler değişti?](ders-incelemesi-11.md)
+
 On turda 500 dersin 411’i yenilendi. [İlk değerlendirmedeki](ders-incelemesi.md) 89 ders kaldı. Sonraki 24 derste dalgaları, kuvvetleri, Dünya’yı ve mühendislik modellerini birlikte ele alabiliriz.
 
 **Doğrudan göremediğimiz bir şeyi hangi izden tanırız?** Bir ses kaydındaki frekans kaymasını, sismogramdaki iki varış anını ve bir gezegenin eşit sürelerde taradığı alanları düşün. İlk tahminini yaparken hangi bilgiyi kullandın? Aynı gözlemi başka ne açıklayabilir?

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Özel Görelilik: Uzay-Zaman Diyagramı</title>
-  <meta name="description" content="Işık hızı herkes için aynıysa saatler, cetveller ve “şimdi” gözlemciye göre değişir. Bir Minkowski diyagramında ışık saatini, eşzamanlılığı, ikizleri ve hiç değişmeyen uzay-zaman aralığını kendin ölç.">
+  <meta name="description" content="İki aynadan bir saat yap. Işığın gidiş dönüşünü hem aynanın yanında hem de yerde ölç. Aynı iki olay arasında nasıl iki ayrı süre bulabilirsin?">
   <style>
     .lab [hidden] { display: none !important; }
     .lab {
@@ -125,7 +125,7 @@
 
 <div class="app-content">
   <h1>Özel Görelilik: Uzay-Zaman Diyagramı</h1>
-  <p class="hint">S çerçevesi durur, S′ çerçevesi β = v/c hızıyla x yönünde gider. Birimler c = 1 olacak biçimde seçildi: x ve ct ışık yılı (ı.y.), t yıl; ışık 45° doğrular üzerinde ilerler. Senaryo seç, β'yı değiştir ve ölçülen değerleri Lorentz dönüşümünün öngördüğü değerlerle karşılaştır.</p>
+  <p class="hint">Işık saatinin ilk gidiş dönüşünü incele. Düşey eksen zamanı ışığın aldığı yol cinsinden (ct), yatay eksen konumu (x) gösterir. Birimler ışık yılı. Eşit ölçekli bu eksenlerde ışığın x doğrultusundaki hareketi 45° eğimle çizilir.</p>
 
   <div class="lab">
     <div class="lab-stage">
@@ -189,6 +189,7 @@
           </div>
           <div class="row">
             <button type="button" id="playBtn">Duraklat</button>
+            <button type="button" id="firstTick">İlk dönüş · 0,6 c</button>
             <button type="button" id="resetBtn">Başa sar</button>
           </div>
         </div>
@@ -435,6 +436,7 @@
       case "isik-saati":
         return [
           { key: "O", tag: "O", name: "Başlangıç: iki saat yan yana", ct: 0, x: 0 },
+          { key: "H1", tag: "H1", name: "Hareketli saatin ilk vuruşu", ct: g * T0, x: g * b * T0 },
           { key: "D5", tag: "D5", name: "Duran saatin 5. tıkı", ct: 5 * T0, x: 0 },
           { key: "H4", tag: "H4", name: "Hareketli saatin 4. tıkı", ct: 4 * g * T0, x: 4 * g * b * T0 },
         ];
@@ -1650,6 +1652,15 @@
     setRunning(false);
     setTime(Number(ui.time.value));
     setText(ui.timeOut, `${fmt(sim.t)} yıl`);
+  });
+  $("firstTick").addEventListener("click", () => {
+    ui.scenario.value = "isik-saati";
+    ui.scenario.dispatchEvent(new Event("change"));
+    setRunning(false);
+    setBeta(0.6);
+    state.sel["isik-saati"] = ["O", "H1"];
+    setTime(1.25);
+    syncTimeUI();
   });
   ui.play.addEventListener("click", () => setRunning(!state.running));
   ui.reset.addEventListener("click", () => { setTime(span().t0); syncTimeUI(); setRunning(true); });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İklim ve Sera Etkisi: Enerji Dengesi, Zorlama ve Geri Beslemeler</title>
-<meta name="description" content="Bir gezegenin sıcaklığı tek bir hesapla başlar: soğurduğu güneş ışığı kadar kızılötesi yaymalıdır. Dört oyuncak modelle 255 K'den katmanlara, logaritmik zorlamaya ve geri beslemelere yürü.">
+<meta name="description" content="İki gezegen aynı miktarda güneş ışığı soğuruyor. Yüzeylerinden biri neden daha sıcak? Uzaya giden ve yüzeye dönen ışınımı ayrı ayrı ölç.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -70,7 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="iklim-ve-sera-etkisi">
 <main class="app-content">
 <h1>İklim ve Sera Etkisi</h1>
-<p class="hint">Bir gezegen, soğurduğu güneş ışığı kadar kızılötesi yaydığında dengeye gelir. Bu sayfadaki her şey bir modeldir: önce en yalın gezegeni kur, sonra soğurucu katmanlar, CO₂ zorlaması ve geri beslemeler ekle. Her kartta ölçülen değer kuramın yanında durur; her modelin neyi bilerek dışarıda bıraktığı yanında yazılıdır.</p>
+<p class="hint">Önce gezegene dışarıdan bakıp aldığı ve verdiği gücü karşılaştır. Sonra aynı hesabı yüzeyde yap. Katman sayısını değiştirince hangi sınırda ölçtüğün değer aynı kalıyor?</p>
 <div class="ik-tabs" role="tablist" aria-label="İklim modeli deneyleri"><button type="button" class="app-btn-ghost" id="tab-enerji" role="tab" aria-controls="panel-enerji" aria-selected="true" tabindex="0">01 · Enerji dengesi</button><button type="button" class="app-btn-ghost" id="tab-katman" role="tab" aria-controls="panel-katman" aria-selected="false" tabindex="-1">02 · Katmanlı atmosfer</button><button type="button" class="app-btn-ghost" id="tab-zorlama" role="tab" aria-controls="panel-zorlama" aria-selected="false" tabindex="-1">03 · Radyatif zorlama ve duyarlılık</button><button type="button" class="app-btn-ghost" id="tab-geri" role="tab" aria-controls="panel-geri" aria-selected="false" tabindex="-1">04 · Geri beslemeler</button></div>
 <section id="panel-enerji" role="tabpanel" aria-labelledby="tab-enerji"><div class="ik-grid"><div>
 <div class="ik-plate"><h2>Gelen, yansıyan ve yayılan enerji</h2><canvas class="ik-canvas " id="e1Stage" role="img" aria-label="Gelen, yansıyan ve yayılan enerji"></canvas><p class="ik-caption">Sarı: güneş akısı (küre yüzeyine ortalanmış S/4); açık sarı: albedoyla yansıyan pay; turuncu: gezegenin kızılötesi yayımı εσT⁴. Sayılar W/m², gezegen yüzeyinin metrekaresi başına. Okların kalınlığı akıyla orantılıdır; çizim ölçeksizdir.</p></div>

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Yöneylem Araştırması: Doğrusal Programlama, Simpleks ve Kritik Yol</title>
-  <meta name="description" content="İki değişkenli bir doğrusal programı grafikle çöz, gölge fiyatları ölç; aynı sorunu kesirli simpleks tablosunda pivot pivot izle; bir projenin kritik yolunu ve PERT olasılığını Monte Carlo ile sına.">
+  <meta name="description" content="İki boyayı üretmek için beş saatin var. Kâr hedefini yükseltirken hangi planın en son elendiğini bul. Saatlik kârları eşitlediğinde kaç farklı plan işe yarar?">
   <style>
     .or-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .or-tabs button { flex: 1 1 0; padding: 13px 8px; font: inherit; font-size: 0.88rem; min-height: 44px; cursor: pointer; }
@@ -86,7 +86,7 @@
 
 <div class="app-content">
   <h1>Yöneylem Araştırması: Doğrusal Programlama, Simpleks ve Kritik Yol</h1>
-  <p class="hint">Kısıtlı kaynakla en iyi kararı bulmanın üç klasik aracı: bir doğrusal programı grafikle çöz ve bir kaynağın bir birim fazlasının kaç para ettiğini ölç; aynı sorunu simpleks tablosunda köşe köşe izle; bir projenin kritik yolunu ve zamanında bitme olasılığını sına.</p>
+  <p class="hint">Boya örneklerinden birini seçip en iyi köşeyi bul. Sonra iki boya için de saatlik kârı eşitle. Aynı kârı veren iki farklı plan bulabilir misin? İkinci bölümde aynı hesabı simpleks tablosunda adım adım izle.</p>
 
   <div class="or-tabs" role="tablist" aria-label="Yöneylem araştırması deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-lp" role="tab" aria-controls="panel-lp" aria-selected="true" tabindex="0">01 · Doğrusal programlama</button>
@@ -129,12 +129,14 @@
             <div class="or-field"><label for="lpA3">K3'te x katsayısı <output id="lpA3Out"></output></label><input type="range" id="lpA3" min="-2" max="6" step="0.5" value="3"></div>
           </div>
           <div class="or-row">
+            <button type="button" id="lpGreen">Boya · 2x + 3y</button>
+            <button type="button" id="lpBlue">Boya · 3x + 2y</button>
             <button type="button" id="lpPreMulti">Çoklu optimum</button>
             <button type="button" id="lpPreDegenerate">Dejenere köşe</button>
             <button type="button" id="lpPreUnbounded">Sınırsız</button>
             <button type="button" id="lpReset">Sıfırla</button>
           </div>
-          <p class="or-note">Varsayılan sorun ders kitaplarının cam atölyesidir: haftada x parti kapı ve y parti pencere üretilir, üç tesisin saati sınırlıdır (K1, K2, K3), kâr bin lira cinsindendir. Negatif bir katsayı, o ürünün o kaynağı tüketmek yerine serbest bıraktığı anlamına gelir; bölgeyi sonsuza açabilen tek şey budur. Kısayol: <kbd>R</kbd> etkin sekmeyi sıfırlar.</p>
+          <p class="or-note">Boya örneklerinde K2 ve K3 satırlarını ikiye böl. Yeşil boya için üç, iki boya için toplam beş saat sınırını bulacaksın. Sıfırla düğmesi seni cam atölyesine döndürür. Burada haftada x parti kapı ve y parti pencere üretilir, üç tesisin saati sınırlıdır (K1, K2, K3), kâr bin lira cinsindendir. Negatif bir katsayı, o ürünün o kaynağı tüketmek yerine serbest bıraktığı anlamına gelir; bölgeyi sonsuza açabilen tek şey budur. Kısayol: <kbd>R</kbd> etkin sekmeyi sıfırlar.</p>
         </div>
       </div>
     </div>
@@ -192,6 +194,8 @@
             <label for="spPreset">Sorun</label>
             <select id="spPreset">
               <option value="default">Cam atölyesi (varsayılan)</option>
+              <option value="green">Boya · 2x + 3y</option>
+              <option value="blue">Boya · 3x + 2y</option>
               <option value="multi">Çoklu optimum</option>
               <option value="degenerate">Dejenere köşe</option>
               <option value="unbounded">Sınırsız</option>
@@ -708,6 +712,9 @@ const LP_IDS = ["lpC1", "lpC2", "lpR1", "lpB1", "lpR2", "lpA2", "lpR3", "lpA3"];
 const LP_DEFAULT = { lpC1: "3", lpC2: "5", lpR1: "4", lpB1: "0", lpR2: "12", lpA2: "0", lpR3: "18", lpA3: "3" };
 const LP_PRESETS = {
   default: LP_DEFAULT,
+  // 2y ≤ 6 ve 2x + 2y ≤ 10, sahnedeki y ≤ 3 ve x + y ≤ 5 sınırlarıdır.
+  green: { ...LP_DEFAULT, lpC1: "2", lpC2: "3", lpR2: "6", lpR3: "10", lpA3: "2" },
+  blue: { ...LP_DEFAULT, lpC1: "3", lpC2: "2", lpR2: "6", lpR3: "10", lpA3: "2" },
   multi: { ...LP_DEFAULT, lpC1: "3", lpC2: "2" },
   degenerate: { ...LP_DEFAULT, lpR1: "2" },
   unbounded: { ...LP_DEFAULT, lpB1: "-1", lpA2: "-2", lpA3: "-2" },
@@ -1114,6 +1121,8 @@ TABS.forEach((t, i) => {
 });
 LP_IDS.forEach((id) => $(id).addEventListener("input", () => { sp.step = 0; render(); }));
 $("lpReset").addEventListener("click", () => resetTab("lp"));
+$("lpGreen").addEventListener("click", () => setLp(LP_PRESETS.green));
+$("lpBlue").addEventListener("click", () => setLp(LP_PRESETS.blue));
 $("lpPreMulti").addEventListener("click", () => setLp(LP_PRESETS.multi));
 $("lpPreDegenerate").addEventListener("click", () => setLp(LP_PRESETS.degenerate));
 $("lpPreUnbounded").addEventListener("click", () => setLp(LP_PRESETS.unbounded));

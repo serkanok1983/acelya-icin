@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["zemin-mekanigi"] = {
-  predict: "Suyun çıkışa en uzak olduğu yer neresi, oradan ne kadar yol alır?",
+  moments: {
+    "Yalnız üst yüz": {
+      at: 250,
+      question: "60. günde tabana yakın mavi alan neden yüzeydekinden daha geniş?",
+      description: "Alttaki taralı sınır su geçirmiyor. En uzun yol 4 m. Ek basınç tabanda daha yüksek kaldı. Tabakanın oturması yaklaşık 24,7 mm.",
+    },
+    "İki yüz": {
+      at: 250,
+      question: "Ek basınç neden ortada en yüksek? 60. gündeki oturmayı tek çıkışla hangi gün görebilirsin?",
+      description: "Ortadan iki yüze de 2 m var. 60. gündeki 49,1 mm oturmaya tek çıkışlı örnek dört kat sürede, 240. günde ulaşıyor.",
+    },
+  },
+  predict: "Dört metrelik kilde en yakın çıkışa en uzak nokta nerede? Seçtiğin düzende oradan hangi yüze kaç metre yol var?",
   transfer: {
     prompt: "İki kil örneğinde de toplam gerilme 90 kPa. Gözenek suyu basıncı ilkinde 35 kPa, ikincisinde 15 kPa. Hangi örnekte taneler birbirine daha fazla yük aktarır?",
     answer: "Toplam gerilmeden su basıncını çıkarınca ilk örnekte 55 kPa, ikincide 75 kPa kalır. İkinci örneğin tane iskeleti 20 kPa daha fazla gerilme taşır. Yalnızca dış yükü ölçseydik bu farkı göremezdik.",
@@ -10,12 +22,12 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 28,
-  "tagline": "Yeraltı suyunu, kilin drenaj yolunu ve temel genişliğini değiştirerek zeminin üç ayrı tepkisini hesaplayın.",
-  "hook": "Binanın ağırlığı suya mı, toprağa mı biner? Suya doygun kil bir yükün ilk etkisiyle yıllar sonra aynı durumda olmayabilir.",
-  "bigIdea": "Zeminde su basıncı, tane iskeletinin taşıdığı gerilmeyi ve oturmanın zamanını etkiler.",
+  "tagline": "Dört metrelik bir kil tabakasında suyun taşıdığı ek yükü izle. İkinci bir çıkış açınca 240 günlük oturmanın kaç günde gerçekleştiğini bul.",
+  "hook": "Yan yana iki kil örneğine aynı yükü koydun. Biri 60 günde, diğeri 240 günde aynı miktarda oturdu. Kil aynı, kalınlık aynı. Yalnızca birinin altındaki tabakayı değiştirerek bu farkı nasıl açıklarsın?",
+  "bigIdea": "Doygun kile bir anda yük eklediğinde, ilk anda suyun üstlendiği ek yük zamanla tane iskeletine geçer. Çıkışa giden en uzun yolu kısaltınca bu aktarım hızlanır. Aynı kil ve aynı yük için modelin öngördüğü son oturma korunur.",
   "story": [
-    "Doygun bir zemin, birbirine değen tanelerle tanelerin arasındaki sudan oluşur. Üstteki ağırlık toplam gerilmeyi belirler. Boşluk suyunun basıncı, tanelerin temaslarına düşen payı bulmak için hesaba katılır.",
-    "Bir temeli değerlendirirken iki ayrı soru sorulur. Zemin yükü göçmeden taşıyabilir mi? Yapı, bu yük altındaki toplam ve farklı oturmayla kullanılabilir kalır mı? Aynı saha araştırması iki soru için farklı ölçümler ve sınırlar gerektirir."
+    "Bir süngeri suda sıkıp bıraktığında gözeneklerden çıkan suyu görürsün. Kilde gözenekler çok daha küçük, suyun aralarından geçişi çok daha yavaştır. Üste yeni bir yük geldiğinde suyun hepsi bir anda kaçamaz. Gözeneklerdeki basınç yükselir. Zamanla bu ek basınç azaldıkça taneler daha çok yük taşır ve birbirine yaklaşır.",
+    "Bir yapının iki köşesine birer işaret koyup aynı sabit noktadan yüksekliklerini ölçtüğünü düşün. İki işaret de 8 mm alçaldıysa aralarındaki yükseklik farkı değişmez. Biri 2 mm, öteki 14 mm alçaldığında ortalama yine 8 mm. Bu kez aralarına 12 mm fark girdi. Oturmanın ortalaması, yapının nasıl eğildiğini tek başına söyleyemez."
   ],
   "core": [
     {
@@ -24,8 +36,8 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
       "formula": "σ′ = σ − u"
     },
     {
-      "heading": "Drenaj ve zaman",
-      "body": "Konsolidasyon modelinde drenaj mesafesi iki kat olursa aynı boyutsuz süreye dört kat uzun zamanda ulaşılır. Çift drenajda alttaki ve üstteki sınır açıksa en uzak yol tabaka kalınlığının yarısıdır.",
+      "heading": "İkinci çıkış neden süreyi dörtte bire indiriyor?",
+      "body": "En yakın çıkışa en uzak nokta, tek yüz açıkken tabanda, iki yüz açıkken ortada kalır. Drenaj yolu böylece 4 m’den 2 m’ye iner. İki durumda aynı oranda oturma için boyutsuz sürenin aynı olması gerekir. Tabaka ve yük aynıysa karşılaştırman gereken sayılar 240/4² ile 60/2² olur. İkisi de 15. Aynı kil için bu sayıları aynı konsolidasyon katsayısıyla çarptığında aynı boyutsuz süreyi bulursun.",
       "formula": "T<sub>v</sub> = c<sub>v</sub>t/H<sub>d</sub>²"
     },
     {
@@ -47,14 +59,14 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
       {
         "title": "Drenaj süresi",
         "predict": "Aynı yükte drenajın açık olduğu yüz sayısı son oturmayı değiştirir mi?",
-        "do": "Oturma panelinde Geçen süre 60 gün, yük 40 kPa iken Drenaj seçimini değiştirin.",
-        "observe": "Son değer iki durumda 80 mm. Çift yüzlü drenajda 60. gündeki oturma daha büyük.",
+        "do": "Oturma bölümünde yükü 40 kPa’da tut. Her iki düzeni de önce 60. günde karşılaştır. Ardından yalnız üst yüzü açık tutup 240. güne geç.",
+        "observe": "60. günde tek çıkışta yaklaşık 24,7 mm, iki çıkışta 49,1 mm oturma var. Tek çıkışta da 240. günde 49,1 mm görürsün. Her iki eğri 80 mm’ye yaklaşır.",
         "explain": "Drenaj yolu kısalınca aynı sürede yükün oluşturduğu boşluk suyu basıncının daha büyük bir bölümü sönümlenir."
       },
       {
         "title": "Temelin alanı",
         "predict": "Yük sabitken temel genişliği ikiye katlanırsa hangi değer yarıya iner?",
-        "do": "Metre başına düşey yük 150 kN/m iken Temel genişliği değerini 1,5 m'den 3 m'ye çıkarın.",
+        "do": "Metre başına yükü 150 kN/m’de tut. Temel genişliğini önce 1,5 m, sonra 3 m seç.",
         "observe": "Uygulanan net basınç 100'den 50 kPa'ya iner. İdeal göçme basıncı değişmez.",
         "explain": "Daha geniş alanda aynı kuvvet taşınır. Seçilen φᵤ = 0 modelinde göçme basıncı yalnız dayanımla belirlenir."
       }
@@ -62,8 +74,8 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
   },
   "wow": [
     {
-      "title": "Süre kareyle değişir",
-      "body": "Aynı kilde drenaj yolunun yarıya inmesi, aynı konsolidasyon düzeyine ulaşma süresini dörtte bire indirir."
+      "title": "İki ayrı tarihte aynı oturma",
+      "body": "Atölyede çift yüzlü drenajı ve 60. günü seç. Oturma yaklaşık 49,1 mm. Tek yüzlü drenaja geçip gün sayısını iki katına çıkar. Yalnız 35 mm’ye ulaşırsın. Bir kez daha iki katına çıkardığında 49,1 mm geri gelir. Drenaj yolu iki katına çıkınca aynı oturmaya ulaşmak neden iki kez süreyi ikiye katlamayı gerektirdi?"
     },
     {
       "title": "Toplam artarken etkin azalabilir",
@@ -76,11 +88,11 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
   ],
   "worked": {
     "title": "6 metrede gerilme bölüşümü",
-    "prompt": "Su tablası 2 m, üst zeminin birim hacim ağırlığı 18 ve doygun zeminin 20 kN/m³. 6 m'de etkin gerilme nedir?",
+    "prompt": "Altı metre derinlikte taneler ne kadar yük taşıyor? Su tablası yüzeyden 2 m aşağıda. Üst tabakanın birim hacim ağırlığı 18 kN/m³, alttaki doygun tabakanınki 20 kN/m³. Önce bir metrekarelik tabana düşen toplam yükü, ardından suyun payını bul.",
     "steps": [
-      "Üst 2 m, 2 × 18 = 36 kPa ekler.",
-      "Alt 4 m, 4 × 20 = 80 kPa ekler. Toplam 116 kPa.",
-      "Basınç başı 4 m. Suyun 9,81 kN/m³ ağırlığıyla u = 39,24 kPa."
+      "İlk 2 m su tablasının üstünde. Bir metrekarelik taban üzerinde 2 m³ zemin var. Ağırlığı 2 × 18 = 36 kN. Bu, tabanda 36 kPa gerilme oluşturur.",
+      "Alttaki 4 m doygun. Bu bölümün katkısı 4 × 20 = 80 kPa. Toplam 116 kPa. Doygun ağırlığa gözeneklerdeki su zaten dâhil.",
+      "Suyun basıncını hesaplarken yalnız su tablasının altındaki 4 m’yi kullan. u = 4 × 9,81 = 39,24 kPa. Tanelerin payını bulmak için bu değeri 116 kPa’dan çıkar."
     ],
     "result": "6 m derinlikte toplam düşey gerilme 116 kPa’dır. İncelenen nokta su tablasının 4 m altında olduğundan gözenek suyu basıncı 39,24 kPa çıkar. Tanelerin iskeletine aktarılan etkin gerilme 76,76 kPa’dır. Bu iki katkıyı topladığında yeniden toplam gerilmeyi bulmalısın."
   },
@@ -155,7 +167,7 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
         "50 kPa"
       ],
       "answer": 2,
-      "explanation": "Birim boy yükü genişliğe bölün. kN/m² ile kPa eşdeğer."
+      "explanation": "Metre başına yükü genişliğe böl. Bir kN/m², bir kPa eder."
     }
   ],
   "next": [
