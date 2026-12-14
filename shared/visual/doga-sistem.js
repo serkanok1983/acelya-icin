@@ -75,58 +75,60 @@
   );
   add(
     "elektrikli-araclar",
-    "Yavaşlayan araçtan bataryaya",
-    "İdealize edilen bir yavaşlamada hareket enerjisinin azalışını ve bataryaya dönen payını ayrı izle.",
+    "Fren anında yüz birimin yolculuğu",
+    "80 km/sa hızla giden otomobil dört saniyede düzgün biçimde yavaşlayıp duruyor. Başlangıçtaki hareket enerjisine 100 birim diyelim. Bataryaya giden pay ile aracın üzerinde kalan pay aynı hızda mı değişir?",
     [
-      [
-        "Hareket enerjisini doldur",
-        "Araç başlangıçta seçilen hızda ilerler. Başlangıç hareket enerjisi yüz birim olarak ölçeklenmiştir.",
-      ],
-      [
-        "Hızı yarıla",
-        "Hız yarıya düştüğünde ilk hareket enerjisinin dörtte biri kalır. Tekerlekten alınan enerji farkı elektrik enerjisine dönüşebilir.",
-      ],
-      [
-        "Geri alınanı say",
-        "Model sabit yüzde 70 geri kazanım varsayar. Araç durduğunda bataryada 70, kayıplarda 30 birim vardır.",
-      ],
+      ["Freni izle", "Yolun altındaki işaretler birer saniye arayla aracın merkezinin bulunduğu yerleri gösteriyor. Aralıklar neden küçülüyor?"],
+      ["Hızı yarıla", "Hız 40 km/sa olduğunda üst şeritteki sarı kısmı ölç. İlk hareket enerjisinden ne kadar kaldı? Bataryaya dönen payı hesaplarken geride kalan kısmı çıkar."],
+      ["Üç payı topla", "Araç durdu. Şimdi alt iki şeridi üstteki 100 birimle karşılaştır. Geri kazanım oranını değiştirince hangi ikisi değişiyor?"],
     ],
     (p, t) => {
       const efficiency = p.choice ? 0.4 : 0.7;
-      const x = 144 + 469 * (2 * t - t * t),
-        remaining = (1 - t) ** 2,
-        returned = efficiency * (1 - remaining);
-      p.line(70, 203, 738, 203, dim, 3);
-      p.cart(x, 193, 89, sea, 26 * (2 * t - t * t));
-      p.box(228, 261, 276, 37, deep, sky, 8);
-      p.box(233, 267, 266 * returned, 25, sea, null, 4);
-      p.box(504, 270, 9, 19, sky);
-      p.text(400, 111, "Hareket enerjisi  " + fmt(100 * remaining, 0) + " / 100", 22, sun);
-      p.text(
-        400,
-        347,
-        "Bataryaya dönen  " +
-          fmt(100 * returned, 0) +
-          "       Kayıp  " +
-          fmt(100 * (1 - efficiency) * (1 - remaining), 0),
-        20,
-      );
+      const travel = u => 2 * u - u * u;
+      const x = 96 + 608 * travel(t), v = 1 - t;
+      const amount = [100 * v * v, 100 * travel(t) * efficiency, 100 * travel(t) * (1 - efficiency)];
+      p.text(32, 30, "Hız   " + fmt(80 * v) + " km/sa", 23, sun, "left");
+      p.text(400, 30, fmt(4 * t, 2) + " sn", 23);
+      p.text(768, 30, "Geri kazanım   %" + efficiency * 100, 22, sea, "right");
+      p.box(24, 143, 752, 20, stone);
+      p.box(96, 147, x - 96, 12, "#6de1d46b");
+      for (let j = 0; j <= 4; j++) {
+        const mark = 96 + 608 * travel(j / 4);
+        p.dot(mark, 153, 5, t >= j / 4 ? sea : faint);
+        p.line(mark, 163, mark, 174, faint, 2);
+        p.text(mark, 189, j, 17, t >= j / 4 ? white : faint);
+      }
+      p.path([[x-70,121],[x-68,93],[x-51,88],[x-24,65],[x+12,65],[x+43,89],[x+65,95],[x+70,121]], sea, 3, water);
+      p.path([[x-42,88],[x-22,70],[x-10,70],[x-10,88]], null, 0, sky);
+      p.path([[x-5,70],[x+10,70],[x+34,88],[x-5,88]], null, 0, sky);
+      p.box(x-68, 97, 10, 10, red);
+      p.box(x+54, 97, 10, 8, sun);
+      for (const sign of [-1, 1]) p.wheel(x + 44 * sign, 126, 16, (x - 96) / 16, white, 5);
+      p.box(x-20, 104, 40, 19, deep, sea);
+      p.box(x-17, 107, 34 * amount[1] / 100, 13, sea);
+      p.box(x+20, 110, 4, 7, sea);
+      const colors = [sun, sea, red];
+      amount.forEach((n, i) => {
+        const y = 237 + 56 * i;
+        p.text(30, y, ["Hareket", "Batarya", "Kayıp"][i], 22, colors[i], "left");
+        p.box(157, y-13, 477, 26, deep);
+        p.box(157, y-13, 477 * n / 100, 26, colors[i]);
+        for (const j of seq(9)) p.box(156 + 47.7 * (j + 1), y-13, 2, 26, deep);
+        p.text(760, y, fmt(n, 1), 24, white, "right");
+      });
     },
     {
       label: "Fren enerjisinin geri kazanım oranı",
       options: ["%70", "%40"],
       results: [
-        "Başlangıçtaki 100 birimin 70’i bataryaya döner, kalan 30 birim kayıp olarak ayrılır.",
-        "Aynı hız değişimiyle araç yine durur. Bataryaya 40 birim dönerken 60 birim geri kazanılamaz.",
+        "Hız yarıya indiğinde 25 birim hareket enerjisi kaldı. Bataryaya 52,5 birim dönmüştü. Durduğunda geri kazanılan enerji 70 birime, kayıp 30 birime ulaştı.",
+        "Hız yarıya indiğinde hareket enerjisi yine 25 birimdi. Bataryaya 30 birim döndü. Durduğunda batarya 40 birim kazandı, 60 birim geri kazanılamadı.",
       ],
-      captions: [
-        null,
-        [
-          "İlk hareket enerjisini yine 100 birim al. Sabit geri kazanım oranı bu kez %40’tır.",
-          "Aynı hızdaki araç aynı hareket enerjisine sahiptir. Batarya çubuğu daha yavaş dolar.",
-          "Aynı hız değişimiyle araç yine durur. Bataryaya 40 birim dönerken 60 birim geri kazanılamaz.",
-        ],
-      ],
+      captions: [null, [
+        "Dört saniyelik frenleme aynı. Bu kez hareket enerjisindeki azalmanın %40’ı bataryaya dönüyor. Birinci saniyenin sonundaki konumu işaretle.",
+        "İkinci saniyede hız yarıya düştü. 75 birimlik azalmayı iki alt şerit nasıl bölüşüyor?",
+        "Kayıp şeridi baştan beri batarya şeridinden daha hızlı uzadı. İki değerin oranı frenleme boyunca değişti mi?",
+      ]],
     },
   );
   add(
@@ -246,67 +248,58 @@
   );
   add(
     "kontrol-kurami",
-    "Hedefe giden iki gösterge",
-    "Aynı basamak emrine karşı düşük sönümlü ve kritik sönümlü iki ikinci dereceden sistemin çıkışlarını izle.",
+    "Önce varan mı önce durulur?",
+    "İki göstergenin hedefi 100. İbreleri izlerken altta bıraktıkları izlere bak. İlk kez 100’e değen ibreyle 98–102 aralığına girip orada kalan ibre aynı mı?",
     [
-      ["Aynı emri ver", "İki gösterge aynı anda aynı hedefe çağrılır. İkisinin doğal frekansı eşittir."],
-      [
-        "İlk geçişi bul",
-        "Düşük sönümlü kadran hedefin ötesine geçebilir. Kritik sönümlü kadranın birim basamak yanıtı aşım yapmadan ilerler.",
-      ],
-      [
-        "Yerleşmeyi karşılaştır",
-        "Küçük sönümün daha erken hedef kesişimi, daha erken yerleşme anlamına gelmeyebilir. Sapmayı son ana kadar izle.",
-      ],
+      ["Hedefi işaretle", "Doğal frekansı 1 rad/sn olan iki sistem aynı anda hareket ediyor. Kadranlardaki sarı çizgiler ve alttaki kesikli çizgi 100’ü gösteriyor."],
+      ["İlk tepeyi oku", "Sol ibrenin en uzağa gittiği konumda bir işaret kalıyor. İbre geri dönerken izdeki ilk tepeyi bul."],
+      ["Son geçişi bul", "Alt şeritlerde sarı çizgi çevresindeki 98–102 bandına bak. Soldaki iz oraya ilk kez girdikten sonra kaç kez daha dışarı taşıyor?"],
     ],
     (p, t) => {
-      const u = 9 * t,
-        z = p.choice ? 0.7 : 0.26,
-        b = Math.sqrt(1 - z * z),
-        ys = [
-          1 - Math.exp(-z * u) * (Math.cos(b * u) + (z / b) * Math.sin(b * u)),
-          1 - (1 + u) * Math.exp(-u),
-        ];
-      ys.forEach((val, i) => {
-        const x = 228 + i * 345,
-          y = 213,
-          angle = Math.PI + (val / 1.65) * Math.PI;
-        p.arc(x, y, 90, Math.PI, tau, dim, 7);
-        const goal = Math.PI + Math.PI / 1.65;
-        p.line(
-          x + 79 * Math.cos(goal),
-          y + 79 * Math.sin(goal),
-          x + 102 * Math.cos(goal),
-          y + 102 * Math.sin(goal),
-          sun,
-          3,
-        );
-        p.arrow(x, y, x + 73 * Math.cos(angle), y + 73 * Math.sin(angle), i ? sea : red, 4);
-        p.dot(x, y, 7, white);
-        p.labelPair(
-          x,
-          270,
-          i ? "Kritik sönüm" : p.choice ? "Sönüm oranı 0,70" : "Sönüm oranı 0,26",
-          "Çıkış  " + fmt(val, 2),
-          i ? sea : red,
-        );
+      const time = 16 * t, z = p.choice ? 0.7 : 0.26, b = Math.sqrt(1 - z * z);
+      const outputs = [
+        u => 100 * (1 - Math.exp(-z * u) * (Math.cos(b * u) + z * Math.sin(b * u) / b)),
+        u => 100 * (1 - (1 + u) * Math.exp(-u)),
+      ];
+      const angle = val => Math.PI * (1 + val / 160);
+      const peak = Math.PI / b;
+      outputs.forEach((output, i) => {
+        const x = 203 + 394 * i, y = 167, c = i ? sea : red;
+        const pt = (v, r) => [x + r * Math.cos(angle(v)), y + r * Math.sin(angle(v))];
+        const val = output(time);
+        p.text(x, 28, i ? "Kritik sönüm   1" : "Sönüm   " + (p.choice ? "0,70" : "0,26"), 22, c);
+        p.arc(x, y, 104, Math.PI, tau, stone, 9);
+        p.arc(x, y, 104, Math.PI, angle(val), c, 9);
+        for (const v of seq(17).map(k => k * 10))
+          p.line(...pt(v, v % 20 ? 91 : 85), ...pt(v, 99), faint, 2);
+        p.line(...pt(100, 79), ...pt(100, 119), sun, 5);
+        p.arrow(x, y, ...pt(val, 94), c, 5, 12);
+        if (i === 0 && time >= peak) p.dot(...pt(output(peak), 104), 6, white, deep, 2);
+        p.dot(x, y, 8, white);
+        p.text(x, 197, fmt(val, 1), 26, c);
+        const X = u => x - 169 + u * 338 / 16, Y = v => 329 - v * 0.67;
+        p.box(X(0), 225, 338, 106, deep, dim, 8);
+        p.box(X(0), Y(102), 338, Y(98) - Y(102), "#ffd77a82", null, 0);
+        p.dash(X(0), Y(100), X(16), Y(100), sun);
+        p.trace(u => [X(u), Y(output(u))], 0, time, c, 3, 120);
+        p.dot(X(time), Y(val), 5, white);
       });
+      p.text(30, 366, fmt(time, 1) + " sn", 22, white, "left");
+      p.text(345, 366, "Hedef  100", 22, sun);
+      p.text(770, 366, time < peak ? "İlk tepe bekleniyor" : "Sol tepe   " + fmt(outputs[0](peak), 1), 22, red, "right");
     },
     {
       label: "Sol kadranın sönüm oranı",
       options: ["0,26", "0,70"],
       results: [
-        "Düşük sönümlü sol kadran hedefi yaklaşık %43 aşar. Kritik sönümlü sağ kadran aşağıdan yaklaşır.",
-        "Sönüm 0,70 olunca soldaki ilk aşım yaklaşık %5’e iner. Sağdaki kritik sönümlü gösterge karşılaştırma için aynı kalır.",
+        "Soldaki ilk tepe 142,9 oldu. Sağ ibre yaklaşık 5,83 saniyede 98’e ulaştı ve bantta kaldı. Sol ibrenin kalıcı olarak banda girmesi yaklaşık 14 saniye sürdü.",
+        "Soldaki ilk tepe 104,6’ya indi. İki ibre de yaklaşık altı saniyede banda yerleşti. Soldaki gösterge hedefi aştı, sağdaki ise hep aşağıdan yaklaştı.",
       ],
-      captions: [
-        null,
-        [
-          "Aynı hedef ve doğal frekansta yalnızca sol kadranın sönümü artar.",
-          "Sol ibrenin sarı hedefin ötesine hangi uzaklıkta geçtiğini izle.",
-          "Sönüm 0,70 olunca soldaki ilk aşım yaklaşık %5’e iner. Sağdaki kritik sönümlü gösterge karşılaştırma için aynı kalır.",
-        ],
-      ],
+      captions: [null, [
+        "Soldaki sönüm oranı artık 0,70. İki ibreyi birlikte izle. İlk kez 100’e gelmeden önce aralarındaki fark nasıl değişiyor?",
+        "Sol ibrenin ucunda kalan beyaz işaret ile 100 çizgisi arasındaki açıklığı önceki denemenle karşılaştır.",
+        "Şeritlerin son bölümlerinde iki iz neredeyse aynı görünüyor. İlk altı saniyeye geri dönüp hangisinin hedefi aştığını bul.",
+      ]],
     },
   );
   add(
@@ -535,51 +528,57 @@
   );
   add(
     "plc-hidrolik-pnomatik-cnc-cadcam",
-    "Bant üzerindeki parçayı bir taramada yakala",
-    "Bir sensörün altından geçen parçanın sürekli fiziksel konumunu ve denetleyicinin ayrı okuma anlarını eşleştir.",
+    "Geçen parça kayıtta görünecek mi?",
+    "Bu geçiş 100 milisaniye sürüyor. Işık demeti kesildiğinde algılayıcı hemen yanar. Denetleyici ise yalnızca alttaki dairelerin belirttiği anlarda okur. Sarı ışığın yanmasıyla kayda geçmesi arasında fark var mı?",
     [
-      [
-        "Sensör alanına yaklaş",
-        "Taşıma bandındaki parçanın merkezi sabit ışık perdesine yaklaşır. Parçanın genişliği algılama süresini belirler.",
-      ],
-      [
-        "Okuma anını karşılaştır",
-        "Denetleyici girişini belli aralıklarla okur. Alt sıradaki işaretler her okumadaki sensör durumudur.",
-      ],
-      [
-        "Bellekteki sonucu oku",
-        "Parça çıktıktan sonra bile son örnek okuma bir sonraki taramaya dek korunur. Sürekli olay ve örneklenmiş sinyal farklı zaman çözünürlüklerine sahiptir.",
-      ],
+      ["Saati başlat", "Parçanın ortasını izleyen düşey çizgi alt cetvelde zamanı gösteriyor. Her küçük daire bir okuma anı. Önce iki komşu daire arasındaki süreyi bul."],
+      ["İki sırayı karşılaştır", "Işık kesilince sürekli iz sarıya döner. Okuma çizgisinde bu aralığa düşen noktaları say. Parça çıktıktan sonra son kayıt hemen değişti mi?"],
+      ["Belleği kontrol et", "Son kayıt boş olsa da geçmişteki sarı nokta yerinde duruyor. Denetleyicinin yalnızca son değerini okusan geçişi anlayabilir miydin?"],
     ],
     (p, t) => {
-      const x = 110 + 580 * t,
-        on = (u) => Math.abs(110 + 580 * u - 400) <= 44;
-      const n = p.choice ? 5 : 10,
-        read = Math.floor(n * t) / n;
-      p.box(75, 210, 653, 35, stone, faint, 14);
-      p.box(x - 44, 172, 88, 35, sea, null, 6);
-      p.box(385, 78, 30, 26, sky);
-      p.line(400, 105, 400, 211, on(t) ? sun : dim, 4);
-      for (const i of seq(n + 1)) {
-        p.dot(105 + i * (590 / n), 286, 6, i / n <= t ? (on(i / n) ? sun : sky) : dim);
+      const n = p.choice ? 5 : 10, on = v => v >= 0.425 && v <= 0.575;
+      const X = v => 110 + v * 580, x = X(t), done = Math.floor(t * n);
+      const seen = on(done / n);
+      p.text(28, 27, "Algılayıcı  " + (on(t) ? "1" : "0"), 22, on(t) ? sun : white, "left");
+      p.text(400, 27, fmt(t * 100, 1) + " ms", 23);
+      p.text(771, 27, "Son kayıt  " + (seen ? "1" : "0"), 22, seen ? sun : sky, "right");
+      p.box(38, 152, 724, 42, deep, dim, 21);
+      for (const j of seq(15)) p.wheel(64 + j * 48, 173, 15, 580 * t / 15, faint, 4);
+      p.box(381, 55, 38, 29, stone, faint, 7);
+      p.dot(400, 69, 8, on(t) ? sun : sky);
+      p.box(x - 43.5, 109, 87, 43, sea, null, 4);
+      p.box(x - 12, 109, 24, 43, "#309284", null, 0);
+      p.line(400, 85, 400, on(t) ? 109 : 152, on(t) ? sun : sky, 4);
+      if (on(t)) p.glow(400, 109, 10, sun);
+      p.box(X(.425), 215, 87, 100, "#ffd77a16", null, 3);
+      p.line(X(0), 244, X(1), 244, dim, 2);
+      p.text(90, 239, "Işık", 19, faint, "right");
+      p.text(90, 287, "Kayıt", 19, faint, "right");
+      p.line(X(0), 244, Math.min(X(.425), x), 244, sky, 4);
+      if (t >= .425) p.path([[X(.425),244],[X(.425),219],[Math.min(X(.575),x),219]], sun, 4);
+      if (t >= .575) p.path([[X(.575),219],[X(.575),244],[x,244]], sky, 4);
+      p.dash(x, 151, x, 309, white);
+      let count = 0;
+      for (const j of seq(n + 1)) {
+        const active = j <= done, pos = X(j / n), yes = on(j / n);
+        if (yes && active) count++;
+        p.dot(pos, 287, 11, !active ? deep : yes ? sun : sky, j === done ? white : dim, 2);
+        if (j % (n / 5) === 0) p.text(pos, 322, j * (100 / n), 18, faint);
       }
-      p.text(400, 346, "Son örnek  " + (on(read) ? "parça var" : "alan boş"), 22);
+      p.text(400, 366, "Okuma aralığı   " + 100 / n + " ms      Dolu kayıt   " + count, 22, white);
     },
     {
       label: "Bir geçiş boyunca örnekleme aralıkları",
       options: ["On aralık", "Beş aralık"],
       results: [
-        "On eş aralıkla tarandığında orta andaki okuma parçanın ışık perdesinden geçtiğini kaydeder.",
-        "Beş eş aralıkla taramada parça iki okuma arasında girip çıkar. Işık perdesi gerçek geçişi görse de kaydedilen tüm örnekler boş kalır.",
+        "Işık 42,5 ile 57,5 ms arasında kesildi. 50 ms’deki okuma bu aralığa denk geldi. Bir kayıt dolu, on kayıt boş. Bellek 60 ms’de yeniden sıfırlandı.",
+        "40 ms’de henüz parça gelmemişti. 60 ms’de çoktan geçmişti. Algılayıcı 15 ms boyunca yanmasına rağmen altı okumanın tümü boş kaldı.",
       ],
-      captions: [
-        null,
-        [
-          "Bandın ve parçanın hızı aynıdır. Alt sıradaki altı nokta beş aralığa ayrılmış okuma anlarıdır.",
-          "Canlı sensör çizgisi yanarken alt sıraya yeni bir okuma düşüp düşmediğini izle.",
-          "Beş eş aralıkla taramada parça iki okuma arasında girip çıkar. Işık perdesi gerçek geçişi görse de kaydedilen tüm örnekler boş kalır.",
-        ],
-      ],
+      captions: [null, [
+        "Okumalar artık 20 milisaniye aralıklı. Beş aralıkta, başlangıç ve bitişi birlikte sayınca kaç okuma anı var?",
+        "Parçanın ortası ışığın tam altında. Canlı değer 1 iken son kaydın 0 olmasını bir önceki okuma anıyla açıkla.",
+        "Üst sıradaki sarı çizginin altına bak. Hangi iki okumanın arasına bir okuma daha eklesen bu geçişi yakalardın?",
+      ]],
     },
   );
   add(

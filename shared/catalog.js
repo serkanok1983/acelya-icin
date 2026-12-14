@@ -821,7 +821,7 @@ window.ACELYA_CATALOG = {
   },
   "ayrik-olasilik-dagilimlari": {
     "title": "Ayrık Olasılık: Binom, Poisson ve Geometrik",
-    "tagline": "Sabit p ile n denemede kaç başarı (binom); birim sürede ortalama λ olay (Poisson); ilk başarıya kadar bekleme (geometrik). Üç model aynı sayfada formül, grafik ve sayım karşılaştırmasıyla yan yana.",
+    "tagline": "Üç atışa bir atış daha ekle. Tam iki yazı gelme olasılığı değişecek mi? Dizileri say, sonra ilk yazıya kadar bekleme süresini ölç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -939,7 +939,7 @@ window.ACELYA_CATALOG = {
   },
   "basit-makineler": {
     "title": "Basit Makineler: Kuvvetin Yol Bedeli",
-    "tagline": "Bir yükü daha küçük kuvvetle kaldırmak için neyi artırırsın? Palanga, eğik düzlem, çark–mil ve vidada yol, tork ve enerji hesabını aynı ilkeyle birleştir.",
+    "tagline": "İpi bir metre çekiyorsun, yük yarım metre yükseliyor. İki makaranın çevresindeki boya izlerini takip edip kalan yarım metrenin hesabını çıkar.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -1834,7 +1834,7 @@ window.ACELYA_CATALOG = {
   },
   "dairesel-hareket": {
     "title": "Dairesel Hareket: Hiç Yere Varmayan Düşüş",
-    "tagline": "Sürat hiç değişmese bile çemberdeki cisim ivmelenir. Bu ivmeyi hız farkından ölç, onu hangi gerçek kuvvetin sağladığını bul, sonra aynı hareketi dönen bir diskin üstünden izle.",
+    "tagline": "Pistte bir tur atarken hız okunun ucu da kendi çemberini çiziyor. Sürati yarıya indirip ivmenin neden daha fazla küçüldüğünü iki çemberden oku.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2538,7 +2538,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrikli-araclar": {
     "title": "Elektrikli Araçlar: Pilden Tekerleğe Enerji",
-    "tagline": "Menzili en çok uzatan hız neden saatte 30 kilometre, kışın neden 55? Yolun istediği kuvvetten bataryaya, şarj eğrisinden motor zarfına bir elektrikli aracın enerji hesabını kur ve kuramla karşılaştır.",
+    "tagline": "Hızın yarıya indiğinde hareket enerjisinin ne kadarı kalır? Fren sırasında bataryaya dönen payı ölç, sonra aynı aracın şehir ve otoyol tüketimini karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2791,7 +2791,7 @@ window.ACELYA_CATALOG = {
   },
   "enzim-kinetigi": {
     "title": "Enzim Kinetiği: Yaşamın Hız Sınırı",
-    "tagline": "Enzimler tepkimeleri milyonlarca kat hızlandırır, ama her birinin bir hız tavanı vardır. Tavanı anlatan 1913 denklemini tam mekanizmayla sına, nerede yanıldığını ölç.",
+    "tagline": "Dört enzimin bağlanma ceplerini izle. Sarı parçalar daha sık geldiğinde ürün sayısının hangi süre kısaldığı için arttığını bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3329,7 +3329,7 @@ window.ACELYA_CATALOG = {
   },
   "fotoelektrik": {
     "title": "Fotoelektrik Olay: Akım ve Durdurma Gerilimi",
-    "tagline": "Bir metale aynı renkte daha parlak ışık gönderdiğinde akım mı değişir, elektronların en büyük enerjisi mi? Rengi ve şiddeti ayrı ayrı değiştirerek durdurma gerilimlerini karşılaştır.",
+    "tagline": "Üç kırmızı fotonun çıkaramadığı elektronu tek bir mor foton nasıl çıkarabilir? Sodyum yüzeyinde enerjiyi ölç, ardından akımı durduran gerilimi bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3904,7 +3904,7 @@ window.ACELYA_CATALOG = {
   },
   "hareket-ve-grafikler": {
     "title": "Hareket ve Grafikler: Eğim, Alan ve Gürültü",
-    "tagline": "Bir eğrinin eğimi hızı, altındaki alan yer değiştirmeyi söyler. Bu iki okuma türev ile integralin ta kendisidir; gürültülü bir sensörde ise türev almanın neden tehlikeli olduğunu da gösterir.",
+    "tagline": "İki vagon aynı rayı aynı sürede geçiyor. Biri hızlanırken diğeri sabit hızla gidiyor. Saniye saniye izlerini ve hız grafiklerindeki alanları karşılaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3994,7 +3994,7 @@ window.ACELYA_CATALOG = {
   },
   "hidrolik-sistemler": {
     "title": "Hidrolik Sistemler: Debi, Yük ve Güç",
-    "tagline": "Silindirin hızını debi, basıncını yük belirler. Pompa, kısma valfi ve emniyet (relief) valfi arasında şaft gücünün nereye gittiğini watt watt izle.",
+    "tagline": "Bir piston 8 cm inerken diğeri neden yalnız 4 cm yükseliyor? Yağı dilim dilim izle. Sonra silindir yavaşlarken motorun gücünün nasıl artabildiğini çöz.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 28,
@@ -4467,7 +4467,7 @@ window.ACELYA_CATALOG = {
   },
   "isi-transferi": {
     "title": "Isının İzlediği Yollar",
-    "tagline": "Katmanlı bir duvarda sıcaklığın nerede düştüğünü ve sıcak bir levhanın ısıyı nasıl yaydığını inceleyin.",
+    "tagline": "Bir duvarın tam ortasında 15 °C ölçüyorsun. İki yüzü 30 ve 10 °C ise neden 20 °C okumadın? Termometreyi gezdir, sonra yalıtım kalınlığını değiştir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4826,7 +4826,7 @@ window.ACELYA_CATALOG = {
   },
   "kara-cisim-isimasi": {
     "title": "Kara Cisim Işıması: Kuantumun Doğduğu Eğri",
-    "tagline": "Sıcak her şey ışır; ideal bir kara cismin tayfını ise yalnız sıcaklığı belirler. Planck eğrisinden tepeyi ve toplam gücü ölç, yıldızların rengini hesapla, bir gezegenin ısı bütçesini kızılötesinde kapat.",
+    "tagline": "Sıcaklığı iki katına çıkar. Tayfın tepesi yarı dalga boyuna kayarken birim yüzeyden yayılan gücün kaç kutuya sığdığını say.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -5330,7 +5330,7 @@ window.ACELYA_CATALOG = {
   },
   "kombinatorik-ve-sayma": {
     "title": "Kombinatorik: Listelemeden Saymanın Sanatı",
-    "tagline": "23 kişilik bir odada iki kişinin aynı gün doğmuş olma olasılığı neden yarıyı aşar? Seçimleri, güvercinleri, şapkaları ve parantezleri önce formülle say, sonra bilgisayara tek tek saydır.",
+    "tagline": "Altı kişi tokalaşınca defterlerinde otuz kayıt oluştu. Gerçekte kaç kez el sıkıştılar? Çiftleri sayıp doğum günü olasılığına geç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5382,7 +5382,7 @@ window.ACELYA_CATALOG = {
   },
   "kontrol-kurami": {
     "title": "Kontrol Kuramı: Kutuplar, Paylar ve PID",
-    "tagline": "Termostat, hız sabitleyici, dümen: hepsi ölçer, karşılaştırır, düzeltir. Bir çevrimin sakin mi kalacağını, salınıp mı duracağını birkaç sayı söyler: kutuplar, sınır kazancı ve faz payı.",
+    "tagline": "Bir ibre hedefe hemen varıyor, öteki yavaşça yaklaşıyor. İki ibrenin bıraktığı izlerden hangisinin önce durulduğunu bul.",
     "field": "Mühendislik",
     "level": "Lisans",
     "minutes": 35,
@@ -6332,7 +6332,7 @@ window.ACELYA_CATALOG = {
   },
   "metalurji-ve-malzeme-muhendisligi": {
     "title": "Metalurji ve Malzeme: Atomların Dizilişi, Çeliğin Kaderi",
-    "tagline": "Aynı demir, aynı karbon; birkaç saniyelik soğutma farkı yumuşak bir çubuğu cam gibi sert bir bıçağa çevirir. Faz diyagramını oku, bir numuneyi kopana dek çek, karbonu çeliğin içine yürüt.",
+    "tagline": "Aynı çelikten iki şerit, aynı gerilme. Yük kalkınca biri uzun kalıyor. Önce kristallerin nerede buluştuğunu izle, sonra tane çapıyla akma sınırını ilişkilendir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6685,7 +6685,7 @@ window.ACELYA_CATALOG = {
   },
   "mukavemet": {
     "title": "Mukavemet: Kuvvetten Şekil Değiştirmeye",
-    "tagline": "Denge, dayanım ve rijitlik aynı soru değildir. Bir kesiti çevirip sehimi dört katına çıkar; ince bir kolonun düşük gerilmede neden kararsızlaşabildiğini sayılarla gör.",
+    "tagline": "Bir cetveli yan çevir. Aynı yükle ucu bu kez dört kat aşağı inebilir. Kesitte malzemenin nerede toplandığına bakarak farkı açıkla.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6785,7 +6785,7 @@ window.ACELYA_CATALOG = {
   },
   "newton-hareket-yasalari": {
     "title": "Newton Yasaları: Kuvvet, Kütle ve İvme",
-    "tagline": "Bir bloğu it, sürtünmenin itmene nasıl yanıt verdiğini ölç; asılı kütleyle bir arabayı çekip a–F doğrusundan kütleyi tart; yayla ayrılan iki arabada etki ile tepkiyi yan yana gör.",
+    "tagline": "İki kızağı aynı kuvvetle dört saniye çek. Kütleleri, hızları ve aldıkları yollar farklı. Peki iki kızağın da aynı miktarda kazandığı ne?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7493,7 +7493,7 @@ window.ACELYA_CATALOG = {
   },
   "plc-hidrolik-pnomatik-cnc-cadcam": {
     "title": "Otomasyon: Beyin, Kas ve Dijital Köprü",
-    "tagline": "Bir otomasyon hattının dört katmanı: tarama tarama karar veren merdiven programı, sıraya giren pnömatik silindirler, tezgâhın okuduğu G-kodu ve o kodu üreten takım yolu hesabı. Dördünü de çalıştır, ölç, kuramla kıyasla.",
+    "tagline": "Bir parça algılayıcının önünden geçtiği hâlde kayıtta görünmeyebilir. Bantla denetleyicinin saatlerini karşılaştır, sonra hareket sıralarını ve takım yollarını incele.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7541,7 +7541,7 @@ window.ACELYA_CATALOG = {
   },
   "populasyon-genetigi": {
     "title": "Popülasyon Genetiği: Gen Havuzunun Matematiği",
-    "tagline": "Gerçek bir güve sayımını Hardy–Weinberg'e karşı sına, rastlantının bir aleli nasıl sabitlediğini yüzlerce popülasyonda ölç, seçilimin ve göçün hızını kuramla karşılaştır.",
+    "tagline": "A alelinin payını %20’den %80’e taşı. Aynı genotipi veren iki sarı alanı topla ve başlangıçtaki değerin neden geri geldiğini açıkla.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -7733,7 +7733,7 @@ window.ACELYA_CATALOG = {
   },
   "radyoaktif-bozunma": {
     "title": "Radyoaktif Bozunma: Zar Atan Çekirdeklerin Saati",
-    "tagline": "Tek bir çekirdeğin ne zaman bozunacağını kimse söyleyemez; milyarlarcasının yarısının ne zaman gideceğini ise şaşmadan söyleriz. Rastlantı, sayı büyüdükçe yasaya dönüşür.",
+    "tagline": "112 çekirdeği izle. Tek sayımın basamaklarını beklenen eğriyle karşılaştır. Yarı ömür dolduğunda neden tam 56 çekirdek kalması gerekmediğini araştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7792,7 +7792,7 @@ window.ACELYA_CATALOG = {
   },
   "rastgele-yuruyus": {
     "title": "Rastgele Yürüyüş: Sarhoşun Yolu, Şansın Yasası",
-    "tagline": "Her adımı yazı turayla seçilen bir yürüyüşçü N adımda yalnızca √N mertebesinde uzaklaşır. Mürekkebin yavaş yayılması, kumarbazın iflası ve uzayda kaybolan kuş aynı hesaptan çıkar.",
+    "tagline": "İki adımda eve dönmek mümkün. Üçüncü adımda neden imkânsız? Yolları say ve yürüyüşçülerin oluşturduğu bulutun ne hızla genişlediğini ölç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7837,7 +7837,7 @@ window.ACELYA_CATALOG = {
   },
   "regresyon-ve-korelasyon": {
     "title": "Regresyon ve Korelasyon: En Küçük Kareler, Artıklar ve Nedensellik",
-    "tagline": "Bir nokta bulutundan geçen en iyi doğru iki satırlık bir denklemle bulunur. Zor olan, o doğrunun ne zaman yalan söylediğini anlamaktır: artıklar, tek bir uzak nokta ve gizli bir ortak neden.",
+    "tagline": "Bir ölçümün hatası büyürken toplam hata küçülebilir mi? Bir doğruyu döndür, artık karelerinin alanlarını izle ve tek bir noktanın eğimi nasıl değiştirdiğini gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8245,7 +8245,7 @@ window.ACELYA_CATALOG = {
   },
   "serbest-dusme": {
     "title": "Serbest Düşme: Tüy, Çekiç ve Hava",
-    "tagline": "Stroboskop izlerinden Galileo'nun tek sayılarını ve g'yi ölç; havada limit hızın kütleye nasıl bağlandığını gör; Ay'daki tüy ile çekici ve yuvarlanan bilyenin 5/7 çarpanını sına.",
+    "tagline": "Bir bilyeyi serbest bırak. Her yarım saniyede aldığı yolu karelerle göster. İvme yarıya indiğinde aynı kareyi aynı sürede doldurabilir misin?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9418,7 +9418,7 @@ window.ACELYA_CATALOG = {
   },
   "ucak-muhendisligi-ve-aerodinamik": {
     "title": "Aerodinamik: Havayı Aşağı İten Kanat",
-    "tagline": "Kanat havayı saptırır, hava kanadı taşır. Dört sekmede kaldırmayı hem basınçtan hem momentumdan ölç, en az sürükleme hızını bul, 60° yatışta iki kat ağırlaş ve bir depo yakıtın menzilini hesapla.",
+    "tagline": "Bir hava izinin kanattan sonra ne kadar aşağı saptığını ölç. Ardından kanadın yukarı doğru aldığı kuvveti hesapla ve basınç dağılımıyla karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,

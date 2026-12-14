@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Enzim Kinetiği Laboratuvarı</title>
-  <meta name="description" content="Enzimler tepkimeleri milyonlarca kat hızlandırır, ama her birinin bir hız tavanı vardır. Tavanı anlatan 1913 denklemini tam mekanizmayla sına, nerede yanıldığını ölç.">
+  <meta name="description" content="Dört enzimin bağlanma ceplerini izle. Sarı parçalar daha sık geldiğinde ürün sayısının hangi süre kısaldığı için arttığını bul.">
   <style>
     .ek-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ek-tabs button { flex: 1 1 160px; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -77,7 +77,7 @@
 
 <div class="app-content">
   <h1>Enzim Kinetiği Laboratuvarı</h1>
-  <p class="hint">Bir enzimin hızını ölç ve ölçtüğünü kuramla yan yana koy: E + S ⇌ ES → E + P mekanizmasını hiçbir yaklaşım yapmadan çöz, başlangıç hızını Michaelis–Menten denklemiyle karşılaştır ve yaklaşımın nerede çöktüğünü gör; gürültülü deneylerden K<sub>M</sub> ile V<sub>max</sub>'ı kestir; inhibitör türlerini çizgi desenlerinden tanı; sıcaklık ve pH'ın hızı nasıl bir tepeye taşıdığını bul.</p>
+  <p class="hint">Ürün eğrisinin ilk eğimini incele. Başlangıç hızını formülün verdiği değerle karşılaştır. Hazır durumu değiştirdiğinde iki tahmin hangi koşulda birbirinden uzaklaşıyor?</p>
 
   <div class="ek-tabs" role="tablist" aria-label="Enzim kinetiği deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-mm" role="tab" aria-controls="panel-mm" aria-selected="true" tabindex="0">01 · Michaelis–Menten</button>
@@ -199,7 +199,7 @@
       </div>
 
       <aside class="ek-panel" aria-label="Kestirim deneyi ayarları">
-        <h2>Gerçek enzim (sen bilmiyormuş gibi yap)</h2>
+        <h2>Veriyi üreten model</h2>
         <div class="ek-field">
           <label for="fK"><span>Gerçek K<sub>M</sub></span> <output id="fKOut"></output></label>
           <input type="range" id="fK" min="10" max="500" step="10" value="100" data-unit=" µM" data-d="0">

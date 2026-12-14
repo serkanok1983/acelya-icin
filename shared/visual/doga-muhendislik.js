@@ -157,125 +157,130 @@
   );
   add(
     "hidrolik-sistemler",
-    "Aynı hacim iki pistonu ne kadar iter?",
-    "Birbirine bağlı iki pistonun süpürdüğü hacimleri karşılaştır.",
+    "İki pistonda sekiz dilim yağ",
+    "Sol pistonu 8 cm indir. Renkli her dilim 10 cm³ yağın kapladığı yeri gösteriyor. Sağ pistonun altında aynı hacim için ne kadar yükseklik gerekir?",
     [
-      [
-        "Alanları seç",
-        "Sağ silindirin kesit alanı solunkinin iki katıdır. Çizim, kesit genişlikleriyle bu oranı simgeler.",
-      ],
-      [
-        "Hacmi aktar",
-        "Küçük pistonu aşağı ittiğinde kapalı sıvı sağ pistonu yukarı taşır. Kaçak ve sıkışabilirlik ihmal edilir.",
-      ],
-      [
-        "İki mesafeyi ölç",
-        "Sağdaki alan iki kat olduğundan sağ piston soldakinin yarısı kadar yol alır. Her iki tarafta da A × Δx aynı hacimdir.",
-      ],
+      ["Kesiti oku", "Pistonların genişliği, yağın ittiği kesit alanını temsil ediyor. Solda 10 cm², sağda 20 cm² var. Kesikli çizgiler pistonların başlangıç düzeyinde."],
+      ["Dilimleri say", "Sol piston 1 cm inince 10 cm³ yağ yer değiştiriyor. Sağda ilk dört dilim kaç santimetreye sığıyor?"],
+      ["Hacmi doğrula", "İki tarafta da yer değiştirmeyi kesit alanıyla çarp. Sonuçlar eşitse aynı miktarda yağın iki farklı yüksekliği nasıl doldurduğunu açıklayabilirsin."],
     ],
     (p, t) => {
-      const L = 133 + 84 * t,
-        R = 213 - (p.choice ? 84 : 42) * t;
-      p.tank(164, 82, 110, 201, (283 - L) / 201);
-      p.tank(p.choice ? 531 : 477, 82, p.choice ? 110 : 217, 201, (283 - R) / 201);
-      p.path(
-        [
-          [220, 279],
-          [220, 298],
-          [585, 298],
-          [585, 279],
-        ],
-        sky,
-        10,
-      );
-      p.box(166, L - 9, 106, 11, stone, faint);
-      p.box(p.choice ? 533 : 479, R - 9, p.choice ? 106 : 213, 11, stone, faint);
-      p.box(212, 66, 13, L - 68, faint);
-      p.box(580, 69, 13, R - 70, faint);
-      p.dash(117, 133, 281, 133, sun);
-      p.dash(470, 213, 717, 213, sun);
-      p.text(400, 350, "Sol  " + fmt(8 * t) + " cm       Sağ  " + fmt((p.choice ? 8 : 4) * t) + " cm", 22);
+      const ratio = p.choice ? 1 : 2, n = 8 * t;
+      const L = 112 + 18 * n, R = 254 - 18 * n / ratio;
+      const color = p.c.createLinearGradient(0, 85, 0, 339);
+      color.addColorStop(0, "#296889");
+      color.addColorStop(1, "#163e59");
+      p.box(176, 295, 448, 42, color, faint, 0);
+      for (const j of seq(6)) {
+        const x = 237 + 45 * ((j + 4 * t) % 6);
+        p.path([[x, 306], [x + 12, 316], [x, 326]], sea, 4);
+      }
+      for (const side of [0, 1]) {
+        const x = side ? 624 : 176, k = side ? ratio : 1, w = 100 * k;
+        const h = side ? R : L, start = side ? 254 : 112;
+        const v = side ? -1 : 1, a = x - w / 2, b = x + w / 2;
+        const ink = side ? sun : sea, ruler = side ? b + 8 : a - 8;
+        p.text(x, 30, (side ? "Sağ" : "Sol") + "  ·  " + 10 * k + " cm²", 24, ink);
+        p.box(a, h, w, 313 - h, color, null, 0);
+        p.box(a, 300, w, 37, color, null, 0);
+        p.path([[a, 72], [a, 337], [b, 337], [b, 72]], faint, 3);
+        const port = side ? a : b;
+        p.line(port, 297, port, 335, "#193f59", 4);
+        for (let j = 0; j < n; j++) {
+          const step = 18 / k, height = step * Math.min(1, n - j);
+          const y = start + v * j * step - (side ? height : 0);
+          p.box(a + 3, y, w - 6, height, ink + (j % 2 ? "77" : "c0"), null, 0);
+          p.line(a + 3, y, b - 3, y, deep, 1.5);
+        }
+        for (const j of seq(9)) {
+          const y = start + v * j * 18;
+          p.line(ruler, y, ruler - v * (j % 2 ? 8 : 17), y, j % 2 ? faint : white, 2);
+          if (!(j % 2)) p.text(ruler - v * 34, y, String(j), 20, white);
+        }
+        p.dash(a - 3, start, b + 3, start, white);
+        p.box(x - 10, h - 55, 20, 53, stone, faint, 3);
+        p.line(x - 4, h - 51, x - 4, h - 14, white, 3);
+        p.box(a + 2, h - 11, w - 4, 11, deep, ink, 2);
+        p.line(x - 27, h - 57, x + 27, h - 57, ink, 8);
+        p.text(x, 368, (side ? "↑  " : "↓  ") + fmt(n / k) + " cm", 28, ink);
+      }
+      p.text(397, 111, "Yer değiştiren yağ", 20, faint);
+      p.text(397, 157, fmt(n * 10, 0) + " cm³", 34);
+      p.line(315, 186, 479, 186, dim);
+      p.text(397, 219, "1 dilim", 20, faint);
+      p.text(397, 249, "10 cm³", 23);
     },
     {
       label: "Sağ pistonun kesit alanı",
       options: ["Sol alanın iki katı", "Sol alanla eşit"],
       results: [
-        "Sol piston 8 cm aşağı inerken sağ piston 4 cm yükselir. İki kesitte taşınan sıvı hacmi eşittir.",
-        "Eşit kesitlerde sol pistonun 8 cm aşağı hareketi, sağda aynı büyüklükte 8 cm yükselme oluşturur.",
+        "Solda 10 cm² × 8 cm, sağda 20 cm² × 4 cm. Sekiz dilim iki tarafta da 80 cm³ yer kapladı. Geniş piston 4 cm yükseldi.",
+        "İki kesit de 10 cm². Her iki taraftaki sekiz dilimin yüksekliği 8 cm. Sol piston 8 cm indi, sağ piston 8 cm yükseldi.",
       ],
-      captions: [
-        null,
-        [
-          "İki dik silindirin kesit alanları eşit seçilmiştir.",
-          "Sol piston kapalı sıvıyı iterken sağdaki yüzey aynı hızla yükselir.",
-          "Eşit kesitlerde sol pistonun 8 cm aşağı hareketi, sağda aynı büyüklükte 8 cm yükselme oluşturur.",
-        ],
-      ],
+      captions: [null, [
+        "İki pistonun da kesit alanı 10 cm². Kesikli çizgilerden başlayarak sol cetveli aşağı, sağ cetveli yukarı doğru oku.",
+        "Solda bir dilimlik hacim boşalırken sağda da bir dilim doluyor. İlk dört dilimin yüksekliğini iki cetvelde karşılaştır.",
+        "Sağ pistondaki yükselmeyi alanla çarpıp aktarılan hacmi bul. Aynı hesabı solda yaparak yağın korunduğunu göster.",
+      ]],
     },
   );
   add(
     "isi-transferi",
-    "Duvarın içinde sıcaklık nerede düşer?",
-    "Aynı kalınlıkta iki katmanda eşit ısı akışını koru. Sıcaklık düşüşlerini katman dirençlerine göre yerleştir.",
+    "Duvarın ortasına bir termometre koy",
+    "Sıcak yüzey 30 °C, soğuk yüzey 10 °C. İki katmanın kalınlığı eşit. Duvarın ortasındaki sıcaklık hangi koşulda bu iki sayının ortalaması olur?",
     [
-      [
-        "Yüzeyleri sabitle",
-        "İç yüz 30 °C, dış yüz 10 °C. Tek boyutlu kararlı iletimde her katmandan aynı ısı akısı geçer.",
-      ],
-      [
-        "İlk katmanı geç",
-        "İlk katmanın ısıl direnci ikincinin üç katıdır. Toplam 20 °C düşüşün 15 °C kadarı ilk katmandadır.",
-      ],
-      [
-        "Ara yüzü kontrol et",
-        "Temas direncinin ihmal edildiği ara yüzde sıcaklık 15 °C'dir. Son beş derecelik düşüş ikinci katmanda gerçekleşir.",
-      ],
+      ["Renkleri oku", "Sıcaklıklar zamanla değişmiyor. Beyaz uç duvarı tararken renkler o konumdaki sıcaklığı gösteriyor. Birim alan için R = 1 m²·K/W."],
+      ["Birleşim yerinde dur", "İlk katmanın direnci ikincinin üç katı. Çizginin daha dik olduğu bölümde aynı mesafeyi geçerken termometre nasıl değişiyor?"],
+      ["Düşüşleri topla", "Ortada okuduğun sıcaklığı önce 30 °C’den çıkar. Ardından orta sıcaklıkla 10 °C arasındaki farkı bul. Bu iki düşüşün oranı dirençlerin oranını veriyor mu?"],
     ],
     (p, t) => {
-      const middle = p.choice ? 180 : 219;
-      const a = 145,
-        b = 400,
-        c = 655,
-        left = t <= 0.5,
-        y = t <= 0.5 ? mix(101, middle, t * 2) : mix(middle, 259, 2 * t - 1),
-        x = mix(a, c, t);
-      p.box(a, 73, b - a, 205, "#60473d", null, 0);
-      p.box(b, 73, c - b, 205, water, null, 0);
-      for (const i of seq(16)) p.line(a + i * 16, 81, a + i * 16 + 9, 100, stone, 2);
-      p.path(
-        [
-          [a, 101],
-          [b, middle],
-          [c, 259],
-        ],
-        white,
-        3,
-      );
-      p.dot(x, y, 11, sun);
-      p.text(273, 300, p.choice ? "Direnç R" : "Direnç 3R", 19, red);
-      p.text(529, 300, "Direnç R", 19, sky);
-      p.text(
-        400,
-        350,
-        "İzlenen konumda  " + fmt(p.choice ? 30 - 20 * t : left ? 30 - 30 * t : 15 - 10 * (t - 0.5)) + " °C",
-        22,
-      );
+      const k = p.choice ? 1 : 3, q = 20 / (k + 1), middle = 10 + q;
+      const X = u => 112 + 576 * u, Y = T => 258 - 8.5 * (T - 10);
+      const temp = u => u < 0.5 ? 30 - 2 * k * q * u : middle - 2 * q * (u - 0.5);
+      const gradient = p.c.createLinearGradient(X(0), 0, X(1), 0);
+      for (const j of seq(33)) {
+        const f = (temp(j / 32) - 10) / 20;
+        gradient.addColorStop(j / 32, "rgb(" + [mix(29, 163, f), mix(82, 67, f), mix(135, 52, f)].join(",") + ")");
+      }
+      p.box(X(0), 62, 576, 220, gradient, null, 1);
+      for (const j of seq(17)) {
+        const x = X(j / 16);
+        p.line(x, 62, x, 282, "#ffffff16", 2);
+      }
+      p.line(400, 62, 400, 282, "#ffffffb0", 3);
+      for (const T of [30, 25, 20, 15, 10]) {
+        p.dash(X(0), Y(T), X(1), Y(T), "#ffffff47");
+        p.text(95, Y(T), T + " °C", 21, T === 30 ? red : T === 10 ? sky : faint, "right");
+      }
+      p.text(256, 31, "İlk katman  ·  " + (p.choice ? "R" : "3R"), 24, red);
+      p.text(544, 31, "İkinci katman  ·  R", 24, sky);
+      const x = X(t), y = Y(temp(t));
+      p.path([[112, 88], [400, Y(middle)], [688, 258]], "#ffffff69", 3);
+      const curve = [[112, 88]];
+      if (t > 0.5) curve.push([400, Y(middle)]);
+      p.path([...curve, [x, y]], white, 5);
+      p.line(x, 62, x, 282, white, 2);
+      if (t >= 0.5) p.dot(400, Y(middle), 7, sun, deep, 2);
+      p.dot(x, y, 10, white, deep, 3);
+      p.dash(688, y, 733, y, white);
+      p.box(732, 70, 16, 192, deep, white, 8);
+      p.box(736, y, 8, 273 - y, red, null, 4);
+      p.dot(740, 270, 12, red, white);
+      p.text(400, 317, "Ölçülen sıcaklık   " + fmt(temp(t)) + " °C", 26);
+      p.text(400, 365, "Isı akısı   →   " + q + " W/m²", 23, sun);
     },
     {
       label: "İlk katmanın ısıl direnci",
       options: ["3R", "R"],
       results: [
-        "Toplam 20 °C düşüş ilk katmanda 15, ikincide 5 °C olarak paylaşılır. Ara yüz 15 °C’dir.",
-        "İki katmanın direnci eşit olunca her biri 10 °C düşüş taşır. Ara yüz sıcaklığı 20 °C’ye yükselir.",
+        "İlk katmanda sıcaklık 30 °C’den 15 °C’ye, ikincide 15 °C’den 10 °C’ye düştü. Her iki katmandan da metrekare başına 5 watt geçti.",
+        "Sıcaklık iki katmanda da 10 °C düştü. Birleşim yerinde termometre 20 °C gösterdi. Akı 10 W/m² oldu.",
       ],
-      captions: [
-        null,
-        [
-          "Yüzeyler 30 °C ve 10 °C’de kalır. Artık her iki katmanın ısıl direnci R’dir.",
-          "Her katmanda 10 °C düşen sıcaklık çizgisi ara yüzde aynı eğimle sürer.",
-          "İki katmanın direnci eşit olunca her biri 10 °C düşüş taşır. Ara yüz sıcaklığı 20 °C’ye yükselir.",
-        ],
-      ],
+      captions: [null, [
+        "Her katmanın ısıl direnci 1 m²·K/W. Soldan sağa ilerleyen beyaz uç, sıcaklığı okuduğun konumu gösteriyor.",
+        "Beyaz uç tam ortadayken termometreye bak. İki yüzeye olan sıcaklık farkları birbirine eşit mi?",
+        "İki katmanda da çizginin eğimi aynı kaldı. İlk katman 3R iken bulduğun akıyla buradaki akıyı karşılaştır.",
+      ]],
     },
   );
   add(
@@ -464,110 +469,154 @@
   );
   add(
     "metalurji-ve-malzeme-muhendisligi",
-    "Bir tane sınırı nasıl görülür?",
-    "Seçtiğin çekirdeklerin çevresinde büyüyen kristal bölgelerini kesitte izle. Birbirlerine değdikleri yerde sınır oluşsun.",
+    "Sınırın yerini kim belirler?",
+    "Sarı halkanın tam ortasındaki noktayı izle. Kristaller aynı anda, her yönde aynı hızla büyüyor. Hangi iki çekirdek bu noktaya ilk ulaşacak?",
     [
-      [
-        "Çekirdekleri ayırt et",
-        "Dört farklı konumda kristalleşme başlar. İç taramanın yönü her tanenin kristal yönelimini simgeler.",
-      ],
-      [
-        "Cepheleri büyüt",
-        "Şemada bütün çekirdekler aynı anda ve her yönde eş hızla büyür. Bir nokta önce kendisine en yakın çekirdeğe katılır.",
-      ],
-      [
-        "Sınırları oku",
-        "Cepheler buluştuklarında birleşme çizgileri tane sınırlarını oluşturur. Eş büyüme varsayımında sınırlar komşu çekirdeklere eşit uzaklıktadır.",
-      ],
+      ["Yönleri ayır", "Solda mavi, sağda turkuaz, üstte kırmızı, altta sarı çekirdekler var. Her renk bir kristal yönelimini gösteriyor. Çekirdeklerin sarı noktaya uzaklıklarını karşılaştır."],
+      ["İlk teması bul", "Üst ve alt çekirdekten çıkan cepheler ortada buluşunca büyüme yanlara doğru sürüyor. Tanenin içindeki çizgilerin yönü sınırda nasıl değişiyor?"],
+      ["Sınırdan geriye git", "Beyaz bir sınır üzerinde nokta seç. O noktaya aynı anda ulaşan iki komşu çekirdeği bul. Daha uzaktaki çekirdekler neden bu noktaya kadar büyüyemedi?"],
     ],
     (p, t) => {
-      const seeds = [
-          [212, 148, sky],
-          [364, 212, sea],
-          [515, 128, sun],
-          [618, 227, red],
-        ],
-        r = 12 + 174 * t;
-      if (p.choice) {
-        seeds.splice(1, 1);
-        seeds.pop();
-      }
-      for (const j of seq(21))
-        for (const i of seq(52)) {
-          const x = 94 + i * 12,
-            y = 74 + j * 10;
-          let best = 0,
-            d = Infinity;
-          seeds.forEach(([X, Y], k) => {
-            const dist = Math.hypot(x - X, y - Y);
-            if (dist < d) {
-              d = dist;
-              best = k;
-            }
-          });
-          if (d < r) {
-            const a = best * 0.71;
-            p.line(
-              x - 4 * Math.cos(a),
-              y - 4 * Math.sin(a),
-              x + 4 * Math.cos(a),
-              y + 4 * Math.sin(a),
-              seeds[best][2],
-              2,
-            );
-          }
+      const seeds = [[160, 190, sky, 0.25], [640, 190, sea, -0.86]];
+      if (!p.choice) seeds.push([400, 100, red, 1.11], [400, 280, sun, -0.24]);
+      const r = 300 * t, c = p.c;
+      p.text(400, 28, "Serbest büyüme yarıçapı   " + fmt(r, 0) + " µm", 24);
+      p.box(45, 58, 710, 264, deep, dim, 6);
+      c.save();
+      c.beginPath();
+      c.rect(45, 58, 710, 264);
+      c.clip();
+      for (const [x, y, col, angle] of seeds) {
+        c.save();
+        c.translate(x, y);
+        // Her komşunun orta dikmesi, büyümenin duracağı yarı düzlemi belirler.
+        for (const [X, Y] of seeds) {
+          if (X === x && Y === y) continue;
+          const a = Math.atan2(Y - y, X - x);
+          c.save();
+          c.rotate(a);
+          c.beginPath();
+          c.rect(-1000, -1000, 1000 + Math.hypot(Y - y, X - x) / 2, 2000);
+          c.restore();
+          c.clip();
         }
-      seeds.forEach(([x, y, c]) => p.dot(x, y, 5, c));
-      p.text(400, 345, "Aynı tarama yönüne sahip bölge • bir tane", 21);
+        p.dot(0, 0, r, col + "42", col, 3);
+        c.beginPath();
+        c.arc(0, 0, r, 0, tau);
+        c.clip();
+        c.rotate(angle);
+        c.beginPath();
+        for (let i = -r + r % 14; i < r; i += 14) {
+          c.moveTo(-r, i);
+          c.lineTo(r, i);
+        }
+        c.strokeStyle = col + "a6";
+        c.lineWidth = 3;
+        c.stroke();
+        c.restore();
+      }
+      // Bir sınır yalnız iki cephe de oraya ulaştıysa ve üçüncü bir tane daha yakın değilse görünür.
+      for (const [i, [x, y]] of seeds.entries()) {
+        for (const [X, Y] of seeds.slice(i + 1)) {
+          const dx = X - x, dy = Y - y, d = Math.hypot(dx, dy);
+          if (d > 2 * r) continue;
+          const a = (x + X) / 2, b = (y + Y) / 2;
+          const point = s => [a - dy * s / d, b + dx * s / d];
+          let hi = Math.sqrt(r * r - d * d / 4), lo = -hi;
+          for (const [u, v] of seeds) {
+            if ((u === x && v === y) || (u === X && v === Y)) continue;
+            const slope = 2 * (dy * (u - x) - dx * (v - y)) / d;
+            const mid = (a - u) ** 2 + (b - v) ** 2 - d * d / 4;
+            if (slope > 0) lo = Math.max(lo, -mid / slope);
+            else if (slope < 0) hi = Math.min(hi, -mid / slope);
+            else if (mid < 0) hi = lo;
+          }
+          if (hi > lo) p.line(...point(lo), ...point(hi), white, 4);
+        }
+      }
+      c.restore();
+      for (const [x, y, col] of seeds) {
+        p.dash(x, y, 400, 190, "#092431");
+        p.dot(x, y, 11, col, deep, 3);
+      }
+      const dist = p.choice ? 240 : 90;
+      p.dot(400, 190, 10, deep, sun, 4);
+      if (r >= dist) p.dot(400, 190, 4, white);
+      p.text(400, 358, (r >= dist ? "Merkezde temas" : "Merkeze kalan yol") + "  ·  " +
+        (r >= dist ? dist : fmt(dist - r, 0)) + " µm", 23, sun);
     },
     {
       label: "Başlangıçtaki çekirdek sayısı",
       options: ["Dört çekirdek", "İki çekirdek"],
       results: [
-        "Dört çekirdeğin eş hızlı cepheleri karşılaşınca farklı yönelimlere sahip dört tane seçilir.",
-        "İki çekirdekten büyüyen bölgeler iki tane oluşturur. Temas çizgisi iki merkeze eşit uzaklıktaki noktaları izler.",
+        "Merkeze 90 µm uzaktaki üst ve alt çekirdekler önce buluştu. Ortada yatay bir sınır, kesitte dört ayrı tane oluştu.",
+        "İki yandaki çekirdekler 240’ar µm büyüdüğünde merkezde buluştu. İki taneyi ayıran düşey sınırın her noktası bu iki çekirdeğe eşit uzaklıkta.",
       ],
-      captions: [
-        null,
-        [
-          "Aynı yüzeyde bu kez yalnız iki renkli konum kristalleşme merkezidir.",
-          "İki cephe eş hızla genişlerken karşılaştıkları yerde ortak bir sınır belirir.",
-          "İki çekirdekten büyüyen bölgeler iki tane oluşturur. Temas çizgisi iki merkeze eşit uzaklıktaki noktaları izler.",
-        ],
-      ],
+      captions: [null, [
+        "Yalnız soldaki ve sağdaki çekirdekler büyüyor. İkisi arasındaki uzaklık 480 µm. Sarı halka bu uzaklığın tam ortasında.",
+        "Serbest büyüme yarıçapı 150 µm olduğunda sarı halka henüz boş. İki cephenin arasında toplam kaç mikrometre kaldı?",
+        "İlk temastan sonra sınır yukarı ve aşağı uzuyor. Bir sınır noktasını iki çekirdeğe bağlayan çizgilerin uzunluklarını karşılaştır.",
+      ]],
     },
   );
   add(
     "mukavemet",
-    "Aynı çubuğu çeyrek tur döndür",
-    "Dikdörtgen kesitli bir cetveli iki yönde eğ. Kesit alanı değişmeden rijitliğin nasıl değiştiğini gör.",
+    "Cetveli çevirince ne değişir?",
+    "Cetvelin sol ucu sabit. Sağ ucuna aynı yükü iki farklı kesit yönünde uygula. Ucun ne kadar indiğine sehim diyoruz. Çizimde sehimleri büyüterek gösterdik.",
     [
-      ["Kesiti ölç", "Kesitin kenarları 1 ve 2 birim. Aynı malzeme, açıklık ve uç yükü kullanılıyor."],
-      [
-        "Uç yükünü artır",
-        "Küçük sehimli ankastre kirişte uç yer değiştirmesi 1/I ile orantılıdır. Çizimde yük yavaşça büyür.",
-      ],
-      [
-        "Kesiti çevir",
-        "Eğilme yüksekliği yarıya indiğinde atalet momenti bu kesitte dörtte bire iner. Sonuçta yatık cetvel dört kat fazla sehim yapar.",
-      ],
+      ["Kesite bak", "Soldaki dikdörtgen, cetvelin ucundan bakınca gördüğün kesit. Yatay kesikli çizgi, boyu değişmeyen liflerin hizasında. Malzeme bu çizgiden ne kadar uzağa yayılıyor?"],
+      ["Yükü izle", "Kırmızı ok yükle birlikte uzuyor. Cetvelin sağ ucundaki noktayı ölçekten oku. Yük yarıya geldiğinde tam yükteki sehimin ne kadarını görmeyi beklersin?"],
+      ["İkinci izi bul", "İnce çizgi aynı yükteki yatık cetveli gösteriyor. Tam yükte dik cetvelin uçtaki düşüşünü birim kabul et. İki nokta arasındaki açıklık kaç birim?"],
     ],
     (p, t) => {
-      const d = (p.choice ? 85 : 21.25) * t;
-      p.box(119, 96, 23, 163, stone, faint);
-      p.dash(142, 163, 638, 163, dim);
-      p.trace((u) => [142 + 492 * u, 163 + (d * u * u * (3 - u)) / 2], 0, 1, sea, p.choice ? 8 : 14);
-      p.arrow(634, 91 + d, 634, 154 + d, red, 4);
-      p.box(666, 172, p.choice ? 62 : 31, p.choice ? 31 : 62, water, sky, 1);
-      p.text(400, 343, "Bağıl uç sehimi  " + fmt((p.choice ? 4 : 1) * t, 2), 22);
+      const flat = p.choice === 1;
+      const k = flat ? 4 : 1, w = flat ? 116 : 58, h = flat ? 58 : 116;
+      p.text(121, 33, flat ? "Yatık kesit" : "Dik kesit", 23, sea);
+      p.box(121 - w / 2, 176 - h / 2, w, h, water, sea, 4);
+      for (const j of seq(11)) {
+        const y = 176 - h / 2 + h * (j + 1) / 12;
+        p.line(125 - w / 2, y, 117 + w / 2, y, y < 176 ? sky : red, 2);
+      }
+      p.dash(34, 176, 208, 176, white);
+      p.text(121, 154 - h / 2, flat ? "2" : "1", 23);
+      p.text(97 - w / 2, 145, flat ? "1" : "2", 23);
+      p.text(121, 285, "Alan  2 birim²", 20, faint);
+      p.box(233, 72, 20, 141, stone, faint, 2);
+      for (const j of seq(7)) p.line(213, 91 + j * 19, 233, 72 + j * 19, faint, 2);
+      const shape = (u, ratio) => [253 + 416 * u, 135 + 40 * ratio * t * u * u * (3 - u) / 2];
+      const mark = shape(1, k), alt = shape(1, 5 - k);
+      p.dash(253, 135, 714, 135, faint);
+      p.trace(u => shape(u, 5 - k), 0, 1, sun, 4);
+      p.dot(...alt, 7, sun);
+      p.trace(u => shape(u, k), 0, 1, sea, flat ? 8 : 16);
+      for (const j of seq(17)) {
+        const [x, y] = shape(j / 16, k);
+        p.line(x, y - (flat ? 3 : 6), x, y + 1, deep, 2);
+      }
+      p.dot(...mark, 8, sea, white, 2);
+      p.dash(...mark, 722, mark[1], sea);
+      p.arrow(669, mark[1] - 16 - 69 * t, 669, mark[1] - 16, red, 5, 14);
+      p.text(475, 35, "Yük  %" + fmt(t * 100, 0), 24, red);
+      for (const i of seq(9)) {
+        const y = 135 + 20 * i;
+        p.line(i % 2 ? 727 : 715, y, 737, y, faint, 2);
+        if (!(i % 2)) p.text(760, y, String(i / 2), 22);
+      }
+      p.text(224, 356, (flat ? "Yatık" : "Dik") + "   " + fmt(t * k, 2) + " birim", 24, sea);
+      p.text(570, 356, (flat ? "Dik" : "Yatık") + "   " + fmt(t * (5 - k), 2) + " birim", 24, sun);
     },
     {
       label: "Kesit yönü",
       options: ["Dik", "Yatık"],
       results: [
-        "Kesitin uzun kenarı düşey durduğunda cetvelin ucu daha az aşağı iner. Son yükte bağıl sehim 1’dir.",
-        "Cetvel yatık kullanıldığında aynı yük altında uç daha aşağı iner. Eğilme yüksekliğinin yarıya inmesi bağıl sehimi 4’e çıkarır.",
+        "Dik cetvelin ucu 1 birim indi. Malzeme yatay orta çizgiden daha uzağa yayıldığı için bu yönde eğilme rijitliği dört kat büyük.",
+        "Yatık cetvelin ucu 4 birim indi. Yükseklik yarıya inerken genişlik iki katına çıktı. Kesit alanı korundu, alanın ikinci momenti dörtte bire indi.",
       ],
+      captions: [null, [
+        "Uzun kenar yatay. Kesitin iki eş parçası orta çizgiye ne kadar yakın? Turkuaz çizgi seçtiğin yatık cetveli gösteriyor.",
+        "Yük yarıdayken iki noktanın başlangıca uzaklığını karşılaştır. Aynı yük artışı yatık cetvelde kaç kat büyük düşüş yaratıyor?",
+        "Sarı iz dik cetvelin aynı kuvvet altında aldığı biçim. Cetveli yatık konuma getirince kesitin hangi boyutu küçüldü, hangisi büyüdü?",
+      ]],
     },
   );
   add(
@@ -698,69 +747,66 @@
   );
   add(
     "ucak-muhendisligi-ve-aerodinamik",
-    "Kanat gerisindeki akımın yönü",
-    "Basitleştirilmiş bir kanat kesiti çevresinde hava izlerinin geliş ve çıkış doğrultularını karşılaştır.",
+    "Havanın izi, kanadın kuvveti",
+    "Her saniye 5 kg hava yatay giriyor. Çıkışta ne kadar aşağı yöneldiğini bul. Bu şemada dış sınırdaki net basınç kuvvetini ihmal ediyoruz.",
     [
-      [
-        "Giriş doğrultusunu işaretle",
-        "Uzak soldaki akım çizgileri yataya yakındır. Kanat kesiti sabit referans görevi görür.",
-      ],
-      [
-        "İzi kanadın yanında tut",
-        "Hava izleri kanat çevresinde yön değiştirir. Üstten ve alttan geçen iki iz için eşit geçiş süresi varsayılmaz.",
-      ],
-      [
-        "Çıkışın düşey bileşenini gör",
-        "Gerideki net aşağı yönlü momentum değişimine, kanat üzerinde yukarı yönlü bir kuvvet eşlik eder. Çizim akışın nitel bir kesitidir.",
-      ],
+      ["Bir iz seç", "Soldaki yatay kesik çizgi, işaretli hava izinin giriş doğrultusu. Turkuaz noktayı kanadın üstünden çıkışa kadar izle."],
+      ["Hızları ayır", "Sağa doğru hız 20 m/s. Sağdaki sarı ok, çıkış hızının yalnız aşağı yönlü bileşenini gösteriyor. Çıkışta iki okun uzunlukları hangi oranda?"],
+      ["Kuvveti bul", "Saniyede 5 kg havaya 4 m/s aşağı hız kazandırmak için gereken düşey kuvveti bul. Kanada etkiyen kuvvetin yönü neden ters?"],
     ],
     (p, t) => {
-      const profile = (u) => Math.max(0, (u - 0.56) / 0.44) ** 1.35;
-      for (const i of seq(7)) {
-        const y = 99 + i * 26,
-          dist = Math.abs(3 - i),
-          bend = i < 3 ? -1 : 1;
-        const path = (u) => [
-          69 + 662 * u,
-          y +
-            (p.choice ? 16 : 43) * profile(u) +
-            bend * (26 / (1 + dist * 0.5)) * Math.exp(-((u - 0.49) ** 2) / 0.023),
-        ];
-        p.trace(path, 0, 1, dim, 2);
-        p.dot(...path((t + i * 0.067) % 1), 4.8, sea);
+      const speed = p.choice ? 2 : 4, force = 5 * speed;
+      const flow = (u, i) => {
+        const x = 32 + 720 * u, j = i - 2.5;
+        const offset = 40 * Math.exp(-(((x - 360) / 115) ** 2)) / (1 + Math.abs(j));
+        const run = Math.max(0, x - 409);
+        const fall = (run < 100 ? run ** 2 / 200 : run - 50) * speed / 20;
+        return [x, 184 + 30 * j + (j < 0 ? -1.3 : 1) * offset + fall];
+      };
+      p.text(115, 36, "Giriş  5 kg/s", 23, sky);
+      p.text(400, 36, "Kaldırma  " + force + " N", 25, sun);
+      p.text(672, 36, "Çıkış  ↓ " + speed + " m/s", 23, sea);
+      p.dash(32, 169, 752, 169, faint);
+      for (const i of seq(6)) {
+        p.trace(u => flow(u, i), 0, 1, i === 2 ? sea : dim, i === 2 ? 3 : 2);
+        for (const j of seq(7)) {
+          const u = (j + t * (i < 3 ? 2.5 : 2.2) + i * 0.17) / 7 % 1;
+          p.trace(v => flow(v, i), Math.max(0, u - 0.019), u, i < 3 ? sky : faint, 3, 4);
+        }
       }
-      p.path(
-        [
-          [277, 184],
-          [315, 163],
-          [368, 158],
-          [421, 167],
-          [507, 187],
-          [394, 181],
-          [326, 190],
-        ],
-        sky,
-        2,
-        stone,
-      );
-      p.arrow(393, 146, 393, p.choice ? 121 : 78, sun, 4);
-      p.text(400, 352, "Havanın düşey momentumu ↓       Kanattaki kuvvet ↑", 19);
+      const c = p.c;
+      c.beginPath();
+      c.moveTo(495, 198);
+      c.bezierCurveTo(357, 148, 280, 155, 265, 175);
+      c.bezierCurveTo(255, 200, 375, 179, 495, 198);
+      c.fillStyle = water;
+      c.fill();
+      c.strokeStyle = white;
+      c.lineWidth = 3;
+      c.stroke();
+      p.arrow(356, 166, 356, 166 - force * 5, sun, 6, 15);
+      const [x, y] = flow(t, 2);
+      p.glow(x, y, 13, sea);
+      p.dot(x, y, 5, white);
+      p.arrow(60, 338, 260, 338, sky, 4);
+      p.text(160, 372, "Yatay  20 m/s", 22, sky);
+      p.arrow(498, 325, 698, 325, sky, 3);
+      p.arrow(698, 325, 698, 325 + 10 * speed, sun, 4);
+      p.arrow(498, 325, 698, 325 + 10 * speed, sea, 4);
+      p.text(470, 366, "Çıkış hızı", 22, sea);
     },
     {
       label: "Akımın kanat gerisindeki sapması",
       options: ["Belirgin aşağı sapma", "Daha küçük aşağı sapma"],
       results: [
-        "Çıkıştaki aşağı yönlü hız bileşeni belirgindir. Havanın aşağı momentum değişimine kanatta yukarı yönlü kuvvet eşlik eder.",
-        "Aynı kütlesel debi ve giriş koşulunda daha küçük aşağı momentum değişimine daha kısa bir yukarı kuvvet oku karşılık gelir.",
+        "Her saniye 5 kg havanın aşağı yönlü hızı 4 m/s arttı. Hava kanada yukarı doğru 5 × 4 = 20 N kuvvet uyguladı.",
+        "Aynı debide aşağı hız 2 m/s oldu. Kanattaki kuvvet yukarı doğru 5 × 2 = 10 N. Kaldırma oku yarı uzunlukta kaldı.",
       ],
-      captions: [
-        null,
-        [
-          "Yatay akıştaki işaretleri aynı kanat çevresinde izle.",
-          "Bu örneğin çıkış çizgileri yataya daha yakın kalır. Kaldırma oku da daha kısa çizilir.",
-          "Aynı kütlesel debi ve giriş koşulunda daha küçük aşağı momentum değişimine daha kısa bir yukarı kuvvet oku karşılık gelir.",
-        ],
-      ],
+      captions: [null, [
+        "Giriş değişmedi. Turkuaz noktayı yatay başlangıç çizgisine göre izle. Kanadın arkasında çizgiye ne kadar yakın kalıyor?",
+        "Çıkışta aşağı doğru 2 m/s, yatayda 20 m/s oku var. Turkuaz ok yataya ilk durumdakinden daha mı yakın?",
+        "Çıkıştaki düşey bileşeni ve kaldırma okunu önceki koşulla karşılaştır. İkisi aynı oranda mı kısaldı?",
+      ]],
     },
   );
   add(

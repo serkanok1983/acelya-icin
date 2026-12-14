@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Fotoelektrik Olay: Planck Sabitini Ölç</title>
-  <meta name="description" content="Metalden kaçmanın bir bedeli var ve ışık onu tek tek fotonlarla öder. Birkaç renk, bir gerilim kaynağı ve bir doğruyla Planck sabitini ölç: Einstein'ı haklı çıkaran, ama ölçeni ikna edemeyen deney.">
+  <meta name="description" content="Üç kırmızı fotonun çıkaramadığı elektronu tek bir mor foton nasıl çıkarabilir? Sodyum yüzeyinde enerjiyi ölç, ardından akımı durduran gerilimi bul.">
   <style>
     .lab {
       display: grid;
@@ -115,7 +115,7 @@
 
 <div class="app-content">
   <h1>Fotoelektrik Olay: Planck Sabitini Ölç</h1>
-  <p class="hint">Işık katottan elektron koparır; anodu eksiye çekip (V &lt; 0) akımı durdur. Durdurma gerilimi V₀ = (hf − φ)/e: birkaç dalga boyunda V₀'ı kaydet, doğrunun eğimi h/e'yi verir.</p>
+  <p class="hint">Sodyumu seç. Işığın dalga boyunu değiştirirken ampermetreyi izle. Akım gördüğünde anodu yavaşça eksi gerilime getir. Son elektronların da geri döndüğü sınırı bul.</p>
 
   <div class="lab">
     <div class="lab-stage">
@@ -161,16 +161,22 @@
         <input type="range" id="lambdaRange" min="120" max="700" step="0.1" value="400">
       </div>
       <div class="field">
-        <label for="lineSelect">Hazır çizgi (cıva lambası)</label>
+        <label for="lineSelect">Hazır dalga boyu</label>
         <select id="lineSelect">
-          <option value="" selected>Serbest (kaydırıcı)</option>
-          <option value="579.1">Hg 579.1 nm · sarı</option>
-          <option value="546.1">Hg 546.1 nm · yeşil</option>
-          <option value="435.8">Hg 435.8 nm · mavi</option>
-          <option value="404.7">Hg 404.7 nm · mor</option>
-          <option value="365.0">Hg 365.0 nm · morötesi</option>
-          <option value="312.6">Hg 312.6 nm · morötesi</option>
-          <option value="253.7">Hg 253.7 nm · morötesi</option>
+          <option value="">Serbest (kaydırıcı)</option>
+          <optgroup label="Görsel anlatımdaki ışık">
+            <option value="400.0" selected>400 nm · mor</option>
+            <option value="620.0">620 nm · kırmızı</option>
+          </optgroup>
+          <optgroup label="Cıva lambası">
+            <option value="579.1">Hg 579.1 nm · sarı</option>
+            <option value="546.1">Hg 546.1 nm · yeşil</option>
+            <option value="435.8">Hg 435.8 nm · mavi</option>
+            <option value="404.7">Hg 404.7 nm · mor</option>
+            <option value="365.0">Hg 365.0 nm · morötesi</option>
+            <option value="312.6">Hg 312.6 nm · morötesi</option>
+            <option value="253.7">Hg 253.7 nm · morötesi</option>
+          </optgroup>
         </select>
       </div>
       <div class="field">

@@ -222,49 +222,74 @@
   );
   add(
     "basit-makineler",
-    "Bir makara, iki taşıyıcı ip",
-    "Hareketli makarayı yükseltirken iki ip parçasında kaybolan uzunluğu serbest uçta topla.",
+    "İpin iki kolu birden kısalırsa",
+    "İpin ucunu aşağı çek. Beyaz noktalar ipe vurulmuş boya işaretleri. Tavana bağlı koldaki işaretler yerinde dururken alttaki makara nasıl yükselebiliyor?",
     [
-      ["İpi izle", "İpin bir ucu tavana bağlıdır. İp, yükün altındaki hareketli makaradan geçer."],
-      ["İki kol kısalır", "Yük bir birim yükseldiğinde iki taşıyıcı kol da birer birim kısalır."],
-      [
-        "Yolu değiş tokuş et",
-        "Serbest uç iki birim yol alır. Sürtünmesiz, sabit hızlı durumda çekme kuvveti yükün ağırlığının yarısıdır.",
-      ],
+      ["İzi takip et", "Sol kolda bir işaret seç. Makara o işarete yaklaşıyor. Öteki koldaki işaretler ise makaradan daha hızlı yükseliyor."],
+      ["İki boyu topla", "Yükün yükseldiği kadar her iki taşıyıcı kol da kısalıyor. Sağda turkuaz ve mavi parçaları uç uca ekleyip sarı şeritle karşılaştır."],
+      ["İş hesabını kur", "Sabit hızda yükselen yükü iki kol birlikte taşır. Kayıpsız düzende her koldaki gerilme yükün ağırlığının yarısıdır. İki kat yol boyunca bu kuvveti uygulayınca ne kadar iş yaparsın?"],
     ],
     (p, t) => {
-      const pull = p.choice ? 75 : 150,
-        y = 249 - (pull * t) / 2,
-        end = 126 + pull * t;
-      p.line(155, 60, 630, 60, faint, 7);
-      p.wheel(390, y, 25, (p.choice ? 2 : 4) * t);
-      p.wheel(445, 88, 30, (p.choice ? -2.5 : -5) * t);
-      p.path(
-        [
-          [365, 60],
-          [365, y],
-        ],
-        sun,
-        4,
-      );
-      p.arc(390, y, 25, 0, Math.PI, sun, 4);
-      p.line(415, y, 415, 88, sun, 4);
-      p.arc(445, 88, 30, Math.PI, tau, sun, 4);
-      p.line(475, 88, 475, end, sun, 4);
-      p.dot(365, 60, 6, sun);
-      p.line(390, y, 390, y + 39, faint, 4);
-      p.box(356, y + 37, 68, 44, water, sea);
-      p.arrow(527, end - 30, 527, end + 18, sun);
-      p.arrow(307, y + 15, 307, y - 25, sea);
-      p.text(397, 353, "Çekilen ip 2h   ·   Yükün yükselişi h", 23, white);
+      const s = (p.choice ? 75 : 150) * t, h = s / 2;
+      const y = 257 - h, end = 113 + s, r = 32;
+      const rail = 38, fixed = 77;
+      p.box(55, 26, 272, 12, dim);
+      for (const i of seq(12)) p.line(63 + 22 * i, 26, 72 + 22 * i, 17, dim, 3);
+      p.line(236, rail, 236, fixed, faint, 7);
+      // Kayma yok. Soldaki ip duruyor. Hareketli makaranın sağ kenarı eksenden iki kat hızlı.
+      p.wheel(172, y, r, -h / r, sky);
+      p.wheel(236, fixed, r, s / r, faint);
+      p.line(140, rail, 140, y, sea, 5);
+      p.arc(172, y, r, 0, Math.PI, white, 5);
+      p.line(204, y, 204, fixed, sky, 5);
+      p.arc(236, fixed, r, Math.PI, tau, sun, 5);
+      p.line(268, fixed, 268, end, sun, 5);
+      p.dot(140, rail, 7, sea);
+      // Boya noktalarının yerini ipin sabit ucundan itibaren yay uzunluğu belirler.
+      const a = y - rail, b = a + Math.PI * r, c = b + y - fixed, d = c + Math.PI * r;
+      for (let u = 18; u < d + end - fixed; u += 26) {
+        const v = (u - a) / r, w = (u - c) / r;
+        const point = u < a ? [140, rail + u]
+          : u < b ? [172 - r * Math.cos(v), y + r * Math.sin(v)]
+          : u < c ? [204, y + b - u]
+          : u < d ? [236 - r * Math.cos(w), fixed - r * Math.sin(w)]
+          : [268, fixed + u - d];
+        p.dot(...point, 3.8, white, deep, 1);
+      }
+      p.line(172, y, 172, y + 45, white, 5);
+      p.box(127, y + 43, 90, 45, water, sea, 6);
+      p.text(172, y + 65, "Yük", 22);
+      p.box(250, end, 36, 10, sun);
+      p.arrow(310, end - 13, 310, end + 33, sun, 4);
+      p.arrow(78, y + 75, 78, y + 29, sea, 4);
+      p.dash(50, 346, 221, 346, faint);
+      p.dash(72, y + 88, 125, y + 88, sea);
+      p.text(173, 372, "Başlangıç yüksekliği", 20, faint);
+      p.text(558, 51, "Çekilen ip", 24, sun);
+      p.box(382, 84, 360, 25, deep, dim);
+      p.box(382, 84, s * 2.4, 25, sun, null, 1);
+      p.text(558, 140, fmt(s, 2) + " birim", 24, sun);
+      p.text(558, 198, "İki koldaki kısalma", 23);
+      p.box(382, 224, 360, 25, deep, dim);
+      p.box(382, 224, h * 2.4, 25, sea, null, 1);
+      p.box(382 + h * 2.4, 224, h * 2.4, 25, sky, null, 1);
+      p.line(382 + s * 2.4, 79, 382 + s * 2.4, 114, white, 2);
+      p.line(382 + s * 2.4, 219, 382 + s * 2.4, 254, white, 2);
+      p.text(558, 284, fmt(h, 2) + " + " + fmt(h, 2), 24);
+      p.text(558, 349, "Yük " + fmt(h, 2) + " birim yükseldi", 23, sea);
     },
     {
       label: "Serbest uçtan çekilen ip",
       options: ["150 çizim birimi", "75 çizim birimi"],
       results: [
-        "İdeal iki kollu düzende 150 birim ip çekmek yükü 75 birim kaldırır.",
-        "75 birim ip çekilince yük 37,5 birim yükselir. İki taşıyıcı kol aynı miktarda kısalır.",
+        "Serbest uç 150 birim indi. İki koldan her biri 75 birim kısaldı ve yük 75 birim yükseldi. Üst makara yalnızca çekişin yönünü değiştirdi.",
+        "Serbest uç 75 birim indi. Yük 37,5 birim yükseldi. İki kolun kısalmasını toplarsan 37,5 + 37,5 = 75 birim bulursun.",
       ],
+      captions: [null, [
+        "Çekiş mesafesini yarıya indirdin. İpin tavana bağlı ucu ile yükü taşıyan makaranın arasını izle.",
+        "Sarı şerit daha kısa. Aynı anda uzayan turkuaz ve mavi şeritlerden hangisi yükün yükselişini tek başına veriyor?",
+        "Kısa çekişte de yükü iki kol taşıyor. Çekme kuvveti aynı kalırken yapılan işin nasıl değiştiğini şeritlerden çıkar.",
+      ]],
     },
   );
   add(
@@ -383,34 +408,59 @@
   );
   add(
     "dairesel-hareket",
-    "Hızı döndüren ok",
-    "Çember üzerinde eşit aralıklarla hareket eden noktanın hızını teğette, ivmesini merkeze doğru gör.",
+    "Hız okunun ucu da bir çember çizer",
+    "Solda yarıçapı 4 m olan bir pist var. Sağda sarı hız okunun başlangıcını bir noktaya sabitledik. Pistte bir çeyrek tur döndüğünde sağdaki okun ucu ne kadar döner?",
     [
-      ["Bir konum seç", "Hız oku yola teğettir. Merkeze uzanan kesikli yarıçap ile dik açı yapar."],
-      ["Teğeti taşı", "Cisim eşit zamanlarda eşit yaylar geçerken hız okunun uzunluğu sabit kalır."],
-      ["Yönün değişimini bul", "Merkeze yönelen ivme hızın yönünü değiştirir. Bu örnekte sürat sabittir."],
+      ["Teğeti yakala", "Pistteki işaretin yönünü sarı hız oku gösteriyor. Oku sağa taşıdığımızda uzunluğunu ve yönünü koruyoruz."],
+      ["Okun ucunu izle", "Sağdaki sarı okun ucu yeni bir çember çiziyor. Bu ucun hareket yönünü gösteren mercan okla soldaki merkeze dönük oku karşılaştır."],
+      ["Dönüşü ölç", "Pistte bir tur bitti. Sağda da tam bir tur var. Sürat sabit kaldı, hızın yönü ise sürekli değişti. İvmenin yönünü sağdaki çemberin teğetinden de okuyabilirsin."],
     ],
     (p, t) => {
-      const speed = p.choice ? 0.5 : 1,
-        a = tau * speed * t - 0.9,
-        x = 324 + 113 * Math.cos(a),
-        y = 201 + 113 * Math.sin(a);
-      p.dot(324, 201, 113, null, dim, 3);
-      p.dot(324, 201, 5, white);
-      p.dash(324, 201, x, y);
-      p.dot(x, y, 12, sea);
-      p.arrow(x, y, x - 82 * speed * Math.sin(a), y + 82 * speed * Math.cos(a), sun, 4);
-      p.arrow(x, y, x - 62 * speed ** 2 * Math.cos(a), y - 62 * speed ** 2 * Math.sin(a), red, 4);
-      p.labelPair(601, 167, "Teğet hız", "Sarı ok", sun);
-      p.labelPair(601, 244, "İçe ivme", "Mercan ok", red);
+      const v = p.choice ? 2 : 4, accel = v * v / 4, a = v * tau * t / 4;
+      const u = Math.cos(a), w = Math.sin(a), r = 112, speed = v * 23, arrow = accel * 24;
+      const x = 198 + r * u, y = 197 + r * w, X = 601 - speed * w, Y = 197 + speed * u;
+      p.text(198, 28, "Pist · " + fmt(360 * a / tau) + "°", 24);
+      p.text(601, 28, "Hız uzayı", 24, sun);
+      p.dot(198, 197, r, null, deep, 29);
+      p.dot(198, 197, r + 15, null, dim, 2);
+      p.dot(198, 197, r - 15, null, dim, 2);
+      for (const i of seq(40)) {
+        const b = i * tau / 40;
+        p.arc(198, 197, r, b, b + 0.065, dim, 3);
+      }
+      p.arc(198, 197, r, 0, a, sea, 4);
+      p.dot(601, 197, 92, null, dim, 2);
+      if (p.choice) p.dot(601, 197, speed, null, dim, 2);
+      p.arc(601, 197, speed, tau / 4, a + tau / 4, sun, 4);
+      for (let i = 0; i <= 8 * t; i++) {
+        const b = v * tau * i / 32;
+        p.dot(198 + r * Math.cos(b), 197 + r * Math.sin(b), 4, white);
+        p.dot(601 - speed * Math.sin(b), 197 + speed * Math.cos(b), 4, white);
+      }
+      p.dash(198, 197, x, y, faint);
+      p.dot(198, 197, 5, sea);
+      p.dot(601, 197, 5, sun);
+      p.arrow(601, 197, X, Y, sun, 5, 14);
+      p.arrow(x, y, x - speed * w, y + speed * u, sun, 5, 14);
+      for (const [xx, yy] of [[x, y], [X, Y]]) p.arrow(xx, yy, xx - arrow * u, yy - arrow * w, red, 5, 12);
+      p.path([[x - 15 * u, y - 15 * w], [x - 15 * (u + w), y + 15 * (u - w)], [x - 15 * w, y + 15 * u]], white, 2);
+      p.dot(x, y, 9, sea, deep, 2);
+      p.dot(X, Y, 4, white);
+      p.text(198, 363, "Sürat " + v + " m/s", 24, sun);
+      p.text(601, 363, "İvme büyüklüğü " + accel + " m/s²", 23, red);
     },
     {
       label: "Aynı çemberde hızın büyüklüğü",
       options: ["Başvuru hızı", "Yarı hız"],
       results: [
-        "Bir tam tur boyunca hız teğet, ivme merkeze doğrudur.",
-        "Aynı yarıçapta hız yarıya düşünce merkezcil ivme dörtte bire iner. Aynı sürede yalnız yarım tur tamamlanır.",
+        "4 m/s süratle bir tur tamamlandı. Sarı hız oku her an mercan ivme okuna dikti. Merkezcil ivmenin büyüklüğü 4²/4 = 4 m/s².",
+        "2 m/s süratle aynı sürede yarım tur tamamlandı. İki ok yine 90° açı yaptı. İvme 2²/4 = 1 m/s² oldu. Hız çemberinin yarıçapı da dönme hızı da yarıya indi.",
       ],
+      captions: [null, [
+        "Pistin yarıçapını değiştirmedik. Sürat yarıya indiğinde sağdaki hız oku soluk halkanın neresine kadar uzanıyor?",
+        "Sarı okun ucu hem daha küçük bir çemberde ilerliyor hem de aynı sürede daha az açı tarıyor. Bu iki değişim mercan oku nasıl etkiliyor?",
+        "Aynı sürede yarım tur attın. Küçük hız çemberinin teğetine ve pistin merkezine yönelen iki mercan oku karşılaştır.",
+      ]],
     },
   );
   add(
@@ -487,47 +537,66 @@
   );
   add(
     "hareket-ve-grafikler",
-    "Yolun zamana düşen izi",
-    "Ray üzerindeki vagonun hareketiyle konum kaleminin bıraktığı izi karşılaştır.",
+    "Aynı ray, iki ayrı kayıt",
+    "Vagon dört saniyede 16 metre gidiyor. Tekerleklerin altında her saniye bir işaret beliriyor. Bu işaretlerin aralıklarını aşağıdaki iki grafikte de bulabilir misin?",
     [
-      [
-        "Bir zaman şeridi aç",
-        "Alttaki yatay eksen zamanı gösterir. Kalemin yüksekliği vagonun başlangıçtan uzaklığıdır.",
-      ],
-      ["Aynı darbeleri say", "Eşit zaman darbelerinde vagonun yol üzerindeki işaretleri giderek açılır."],
-      [
-        "Eğimi oku",
-        "Sabit ivmeyle hareket eden vagonun konum izi parabol olur. Eğimin büyümesi artan hızı gösterir.",
-      ],
+      ["İlk saniyeyi ölç", "Vagon durgun başlıyor. İlk iki beyaz noktanın arasını ölç. Soldaki grafikte aynı saniyede kalemin ne kadar yükseldiğine bak."],
+      ["Alanı biriktir", "Sağda her renk bir saniyeye ait. Hız ile süreyi çarptığında metre elde edersin. Renkli alanın büyüklüğü hangi iz aralığıyla eşleşiyor?"],
+      ["Kaydı geri oku", "Sağdaki üçgenin tabanı 4 s, yüksekliği 8 m/s. Alanını bulup soldaki son konumla karşılaştır. Son saniyede vagonun katettiği mesafeyi hangi renk gösteriyor?"],
     ],
     (p, t) => {
-      const position = (u) => (p.choice ? u : u * u);
-      p.line(92, 113, 712, 113, faint, 4);
-      p.cart(104 + 586 * position(t), 102, 62, sea, position(t) * 21);
-      for (let i = 0; i <= Math.floor(t * 10); i++) p.dot(104 + 586 * position(i / 10), 126, 3, sun);
-      const pt = (u) => [112 + 572 * u, 314 - 144 * position(u)];
-      p.line(102, 317, 707, 317, faint);
-      p.line(110, 318, 110, 153, faint);
-      p.trace(pt, 0, t, sky, 4);
-      p.dot(...pt(t), 6, sun);
-      p.text(655, 344, "Zaman", 19, faint);
-      p.text(136, 153, "Konum", 18, faint, "left");
+      const time = 4 * t, position = s => p.choice ? 4 * s : s * s, velocity = s => p.choice ? 4 : 2 * s;
+      const d = position(time), v = velocity(time), x = s => 80 + 40 * position(s), tones = [sea, sky, sun, red];
+      const X = s => 72 + 72 * s, Y = s => 322 - 8 * position(s), V = s => 322 - 16 * velocity(s);
+      p.text(80, 27, fmt(time, 2) + " s", 23, white);
+      p.text(400, 27, "Konum " + fmt(d, 2) + " m", 23, sea);
+      p.text(703, 27, "Hız " + fmt(v, 2) + " m/s", 22, sun);
+      for (const j of seq(35)) p.box(54 + 20 * j, 96, 8, 13, dim, null, 1);
+      p.line(42, 97, 758, 97, faint, 3);
+      p.cart(x(time), 86, 58, sea, d * 4);
+      p.box(x(time) - 14, 45, 28, 15, water, sea, 3);
+      p.dash(x(time), 87, x(time), 119, white);
+      for (const j of [0, 1]) {
+        const dx = 368 * j;
+        for (const k of [1, 2, 3, 4]) {
+          p.line(dx + X(k), 194, dx + X(k), 322, dim, 1);
+          p.line(dx + X(0), 322 - 32 * k, dx + X(4), 322 - 32 * k, dim, 1);
+        }
+        p.line(dx + X(0), 322, dx + X(4) + 6, 322, faint);
+        p.line(dx + X(0), 322, dx + X(0), 186, faint);
+        p.text(dx + X(0) - 12, 194, j ? "8" : "16", 20, white, "right");
+        p.text(dx + X(0) - 12, 258, j ? "4" : "8", 20, white, "right");
+        p.text(dx + X(2), 162, j ? "Hız (m/s)" : "Konum (m)", 23, j ? sun : sea);
+        for (const k of seq(5)) p.text(dx + X(k), 350, k + " s", 19, faint);
+      }
+      for (let k = 0; k < 4 && k < time; k++) {
+        const b = Math.min(time, k + 1), tone = tones[k], x0 = 368 + X(k), x1 = 368 + X(b);
+        p.box(x(k), 115, x(b) - x(k), 12, tone, null, 0);
+        p.trace(s => [X(s), Y(s)], k, b, tone, 5, 20);
+        p.path([[x0, 322], [x0, V(k)], [x1, V(b)], [x1, 322]], null, 0, tone + "96");
+        p.line(x0, V(k), x1, V(b), tone, 4);
+      }
+      for (let k = 0; k <= time; k++) {
+        p.dot(x(k), 121, 6, white, deep, 2);
+        p.dot(X(k), Y(k), 5, white);
+      }
+      p.dash(X(time), 322, X(time), Y(time), faint);
+      p.dot(X(time), Y(time), 7, sea, white, 2);
+      p.dot(368 + X(time), V(time), 7, sun, white, 2);
+      p.text(400, 383, "Renkli alanların toplamı   " + fmt(d, 2) + " m", 21);
     },
     {
       label: "Arabanın hareketi",
       options: ["Sabit ivme", "Sabit hız"],
       results: [
-        "Eşit zaman aralıklarında konum işaretleri giderek açılır. Konum-zaman eğrisinin eğimi büyür.",
-        "Sabit hızla aynı toplam yol eşit zamanlarda eşit parçalara ayrılır. Konum-zaman izi düz doğru olur.",
+        "Birer saniyelik aralıklarda 1, 3, 5 ve 7 m gidildi. Son aralık ilkinin yedi katı. Konum eğrisinin eğimi artarken hız grafiğindeki üçgenin alanı 16 m oldu.",
+        "Her saniye 4 m gidildi. İlk ve son aralık eşit. Konum grafiği sabit eğimli bir doğru, hız grafiğinin altında kalan alan 4 s × 4 m/s = 16 m.",
       ],
-      captions: [
-        null,
-        [
-          "Sabit hız seçildiğinde araba ilk andan başlayarak eşit sürede eşit yol alır.",
-          "Her ölçüm anının izini düşür. Noktalar arasındaki yatay mesafe değişmiyor.",
-          "Sabit hızla aynı toplam yol eşit zamanlarda eşit parçalara ayrılır. Konum-zaman izi düz doğru olur.",
-        ],
-      ],
+      captions: [null, [
+        "Vagon başlangıç çizgisini 4 m/s hızla geçiyor. İlk iki beyaz işaret arasındaki uzaklığı okuyup bir sonraki aralığı tahmin et.",
+        "Konum grafiğinde her saniyede aynı yüksekliği tırmanıyorsun. Sağdaki eşit dikdörtgenlerden her biri rayın hangi bölümüne karşılık geliyor?",
+        "Dört dikdörtgen de aynı genişlikte ve aynı yükseklikte. Alanlarını topla. Sabit ivmeli vagonun aldığı yol ile arada fark kaldı mı?",
+      ]],
     },
   );
   add(
@@ -699,43 +768,52 @@
   );
   add(
     "newton-hareket-yasalari",
-    "Aynı çekişle iki kızak",
-    "Sürtünmesiz zeminde eşit kuvvetler iki farklı kütleyi çeker. Aynı anda bırakılan kızakların izlerini karşılaştır.",
+    "Aynı kuvvetle çekilen iki kızak",
+    "İki kızak da duruyor. Alt kızağın kütlesi üsttekinin iki katı. Sürtünmesiz pistte ikisini eşit kuvvetle dört saniye çek. Araları açılırken hangi sayaçlar birlikte ilerliyor?",
     [
-      [
-        "Eşit kuvvet uygula",
-        "İki kızak da durgun başlar. Sarı oklar iki düzeneğe uygulanan eşit yatay kuvvetlerdir.",
-      ],
-      [
-        "İzleri biriktir",
-        "Zaman damgaları aynı aralıktadır. Kütlesi küçük olan kızakta izler daha hızlı açılır.",
-      ],
-      [
-        "Yolu tart",
-        "Aynı sürede iki kat kütleli kızak yarı yol gider. Sabit kuvvette ivme kütleye ters orantılıdır.",
-      ],
+      ["Çekişi başlat", "Her kızağa yatayda 2 N kuvvet etki ediyor. İki sarı okun boyu aynı. Kızakların altında birer saniye arayla noktalar beliriyor."],
+      ["İzleri eşleştir", "Aynı anda oluşan izleri bul. İki kızak da hızlanıyor. Bir saniye içinde hızları aynı miktarda mı artıyor?"],
+      ["Kütleyle çarp", "Her kızağın hızını kendi kütlesiyle çarp. İki sonuç da kuvvetin süreyle çarpımına eşit. Gidilen yollar farklıyken bu eşitlik nasıl sağlanıyor?"],
     ],
     (p, t) => {
-      for (const [y, m, col] of [
-        [145, 1, sea],
-        [278, 2, sky],
-      ]) {
-        const x = 130 + ((p.choice ? 237.5 : 475) * t * t) / m;
-        p.line(78, y + 17, 725, y + 17, dim, 3);
-        for (let i = 0; i <= Math.floor(t * 9); i++)
-          p.dot(130 + ((p.choice ? 237.5 : 475) * (i / 9) ** 2) / m, y + 24, 3, col);
-        p.box(x - 29, y - 35 * m, 58, 35 * m, col);
-        p.text(x, y - 17 * m, m + "m", 18, deep);
-        p.arrow(x + 34, y - 20, x + (p.choice ? 66.5 : 99), y - 20, sun, 4);
+      const force = p.choice ? 1 : 2, time = 4 * t;
+      p.text(72, 30, fmt(time, 3) + " s", 24, white);
+      p.text(416, 30, "Her kızağa " + force + " N", 24, sun);
+      p.text(710, 30, "Hız ve yol", 22, faint);
+      for (const [m, y, tone] of [[1, 137, sea], [2, 288, sky]]) {
+        const a = force / m, speed = time * a, d = time * speed / 2;
+        const X = u => 78 + 13.75 * a * u ** 2, x = X(time);
+        p.box(29, y + 1, 590, 11, deep);
+        p.line(29, y, 619, y, faint, 2);
+        for (const i of seq(17)) p.line(78 + i * 27.5, y, 78 + i * 27.5, y + (i % 4 ? 5 : 12), faint, 1);
+        p.line(78, y + 23, x, y + 23, tone, 4);
+        for (let i = 0; i <= time; i++) p.dot(X(i), y + 23, 5, white, deep, 2);
+        p.dash(x, y - 16, x, y + 23, faint);
+        p.path([[x - 32, y - 4], [x + 25, y - 4], [x + 36, y - 16]], tone, 5);
+        for (const i of seq(m)) {
+          p.box(x - 27, y - 35 - 28 * i, 54, 26, tone, null, 3);
+          p.text(x, y - 22 - 28 * i, "1 kg", 19, deep);
+        }
+        p.arrow(x + 30, y - 23, x + 30 + 34 * force, y - 23, sun, 4, 12);
+        p.text(710, y - 34, fmt(speed, 2) + " m/s", 23, tone);
+        p.text(710, y + 23, fmt(d, 2) + " m", 23);
       }
+      p.box(30, 339, 740, 47, deep);
+      const sign = force * Math.round(time * 1000) === Math.round(force * time * 1000) ? "=" : "≈";
+      p.text(400, 362, "Her kızağa verilen itme    " + force + " N × " + fmt(time, 3) + " s " + sign + " " + fmt(force * time, 3) + " N·s", 22, sun);
     },
     {
       label: "İki kızağa uygulanan ortak kuvvet",
       options: ["F", "F/2"],
       results: [
-        "Aynı F altında iki kat kütleli kızak yarı ivme kazanır.",
-        "Kuvvet her ikisi için yarıya inince eşit sürede ulaşılan mesafeler de yarıya iner. İki kızağın ivme oranı korunur.",
+        "Dört saniyede 1 kg’lık kızak 16 m, 2 kg’lık kızak 8 m gitti. Ağır kızağın ivmesi ve aldığı yol diğerinin yarısı. İkisinin de momentumu 8 kg·m/s.",
+        "Her iki kızağa da 1 N uygulandığında yollar 8 m ile 4 m oldu. Ağır kızak yine yarı yol gitti. Her kızağın kazandığı momentum bu kez 4 kg·m/s.",
       ],
+      captions: [null, [
+        "Her bir kızağa uygulanan kuvveti 1 N’a indirdik. Aynı kütleleri aynı süre boyunca çekiyoruz. İlk izlerin nerede belirdiğine bak.",
+        "İkinci saniyede iki kızağın hızını oku. Kütleyi iki katına çıkarmak ile kuvveti yarıya indirmenin ivmeye etkilerini karşılaştır.",
+        "İki kızak da önceki denemede gittiği yolun ne kadarını aldı? Hızlar ve alttaki itme değeriyle hesabını sına.",
+      ]],
     },
   );
   add(
@@ -783,47 +861,60 @@
   );
   add(
     "serbest-dusme",
-    "Eşit süreler, tek sayılı yollar",
-    "Bir bilyenin düşüşünü eşit zaman aralıklarında dondur. Ardışık aralıkların uzunluğu tek sayılarla büyür.",
+    "Düşen bilyeden büyüyen kareye",
+    "Bilyeyi havasız ortamda durgun hâlde bırak. Her yarım saniyede bir yolun rengi değişiyor. İlk yarım saniyede alınan yolu sağdaki bir kutuya sığdır. Sonraki renkler kaç kutu doldurur?",
     [
-      [
-        "İlk aralık",
-        "Hava direncinin ihmal edildiği modelde bilye durgun bırakılır. İlk aralıkta aldığı yolu bir birim say.",
-      ],
-      [
-        "Dört anı işaretle",
-        "Konum geçen sürenin karesiyle değişir. İkinci aralıkta üç, üçüncü aralıkta beş birim daha yol eklenir.",
-      ],
-      [
-        "Bütünü topla",
-        "Dördüncü aralık yedi birimdir. 1 + 3 + 5 + 7 toplamı, dört zaman birimi sonundaki 16 yol birimini verir.",
-      ],
+      ["Birimi kur", "Bu modelde ivmeyi 10 m/s² alıyoruz. İlk yarım saniye bitince düşülen mesafeyi oku. Her kutu bu kadar yolu temsil ediyor."],
+      ["Köşeyi tamamla", "İkinci renk ilk kutunun yanına ve altına yayılıyor. İkiye iki bir kare kurmak için ilk kutuya kaç kutu daha ekledin?"],
+      ["Son sırayı say", "Son rengin doldurduğu kutuları say. Dörde dört karede toplam kaç kutu var? Bunları ilk aralığın yoluyla çarparak bilyenin düşüş mesafesini kontrol et."],
     ],
     (p, t) => {
-      const y = (q) => 73 + (p.choice ? 121 : 242) * q * q;
-      p.dash(318, 72, 318, 326);
-      p.line(254, 318, 624, 318, dim, 3);
+      const g = p.choice ? 5 : 10, n = 4 * t, units = n * n, scale = g / 8;
+      const y = u => 76 + 12.8 * scale * u, Y = y(units), tone = [sea, sky, sun, red];
+      p.text(116, 30, "g = " + g + " m/s²", 23, white);
+      p.text(342, 30, fmt(2 * t, 2) + " s", 24);
+      p.text(586, 30, "1 kutu = " + fmt(scale, 3) + " m", 23, sea);
+      p.dash(192, 76, 192, 332, faint);
+      for (let j = 0; j <= 20; j++) {
+        const yy = 76 + 12.8 * j;
+        p.line(105 - (j % 5 ? 0 : 10), yy, 118, yy, faint);
+        if (j % 5 === 0) p.text(81, yy, j + " m", 20, faint, "right");
+      }
       for (let i = 0; i < 4; i++) {
-        let a = i / 4,
-          b = (i + 1) / 4;
-        if (t < a) break;
-        const yy = y(Math.min(t, b));
-        p.line(369, y(a), 369, yy, i % 2 ? sky : sea, 8);
-        if (t >= b) {
-          p.text(410, (y(a) + y(b)) / 2, [1, 3, 5, 7][i] + "", 18, white);
-          p.dot(318, y(b), 5, faint);
+        const start = i * i, stop = (i + 1) ** 2;
+        if (units >= start) {
+          p.box(267, y(start), 26, y(Math.min(stop, units)) - y(start), tone[i], null, 0);
+          p.dot(192, y(start), 4, white);
+          p.dash(208, y(start), 266, y(start));
+        }
+        // Her yeni kenara bir sütun, ardından ortak köşe hariç bir satır eklenir.
+        for (let k = 0; k < 2 * i + 1; k++) {
+          const x0 = 461 + 64 * (k <= i ? i : 2 * i - k), y0 = 76 + 64 * Math.min(k, i);
+          p.box(x0, y0, 58, 58, deep, dim, 5);
+          const amount = phase(units, start + k, start + k + 1);
+          if (amount > 0) p.box(x0, y0 + 58 * (1 - amount), 58, amount * 58, tone[i], null, 5);
+          if (amount === 1) p.dot(x0 + 29, y0 + 29, 5, deep);
         }
       }
-      p.glow(318, y(t), 12, sun);
-      p.text(560, 181, "y ∝ t²", 32, sun);
+      p.line(117, Y, 266, Y, sun, 2);
+      p.glow(192, Y, 14, sun);
+      p.dot(192, Y, 11, sun, white, 2);
+      p.dot(188, Y - 4, 3, white);
+      p.text(191, 368, "Düşüş " + fmt(scale * units, 3) + " m", 24, sun);
+      p.text(586, 368, seq(Math.floor(n)).map(i => 2 * i + 1).join(" + ") || "İlk kutu doluyor", 24, white);
     },
     {
       label: "Aynı süre için yerçekimi ivmesi",
       options: ["Başvuru ivmesi", "Yarı ivme"],
       results: [
-        "Başvuru ivmesinde eşit dört süredeki yol parçaları 1, 3, 5, 7 oranındadır.",
-        "İvme yarıya inince her süre diliminde alınan yol yarıya iner. Tek sayılı uzaklık oranları aynı kalır.",
+        "Dört aralıkta sırasıyla 1, 3, 5 ve 7 kutu doldu. Son aralıkta 8,75 m, ilkinde 1,25 m gidildi. Oran 7. Bütün kare 16 × 1,25 = 20 metreyi gösteriyor.",
+        "Bu kez bir kutu 0,625 m. İlk aralıkta 0,625 m, son aralıkta 4,375 m gidildi. Yollar yarıya indi ama oran yine 7. On altı kutu bu kez 10 metre ediyor.",
       ],
+      captions: [null, [
+        "İvmeyi 5 m/s² seçtik. Zaman aralığı yine yarım saniye. Bu kez bir kutunun kaç metreyi gösterdiğine dikkat et.",
+        "İlk iki renk yine bir kareye tamamlanıyor. Soldaki cetvelde aynı sayıda kutunun bu kez hangi mesafeye denk geldiğini oku.",
+        "Son renk yine aynı köşeyi kaplıyor. Kutunun temsil ettiği yol değiştiğinde ilk ve son aralıktaki yolların oranına ne oldu?",
+      ]],
     },
   );
   add(

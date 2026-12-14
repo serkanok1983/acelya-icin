@@ -432,50 +432,74 @@
   );
   add(
     "enzim-kinetigi",
-    "Dolu koltukların hız sınırı",
-    "Dört enzimin bağlanma ceplerini izlerken ortamdaki substrat bolluğunu değiştir.",
+    "Bir cebin iki ürün arasındaki süresi",
+    "Solda dört enzimin bağlanma cepleri, sağda her cebin zaman çizgisi var. Sarı parçanın gelmesini beklerken çizgi ince, cep doluyken kalın. Beyaz çentik bir ürünün ayrıldığı anı gösteriyor.",
     [
-      [
-        "Boş cepleri gör",
-        "Dört enzim aynı anda çalışabilecek dört yer sunuyor. Sarı daire substratı, turkuaz parça ürünü gösterir.",
-      ],
-      [
-        "Bağlanmayı izle",
-        "Substrat cebe girer ve ürün ayrılır. Yeni bir çevrimin başlaması için o cebin boşalması gerekir.",
-      ],
-      [
-        "Doygunluğu karşılaştır",
-        "Bol substratta ceplerin bekleme süresi kısalır. Çalışma hızını sınırlayan etken enzimin bir çevrimi tamamlama süresidir.",
-      ],
+      ["Bir cep seç", "Üst sırayı izle. Sarı substrat cebe girmeden önce ne kadar süre geçiyor? Hareketli çizginin geçtiği boşluğa bak."],
+      ["İki ürün arasını ölç", "Saat birimiyle boş bekleme 1,5, bağlı kalma da 1,5 sürüyor. Komşu iki çentiğin arasındaki süreyi bu iki parçaya ayır."],
+      ["Dört sırayı topla", "Her sırada biriken ürünleri say. Substrat bollaştığında hangi parçanın kısalabileceğini düşün."],
     ],
     (p, t) => {
-      const amount = p.choice ? 1 : 0.48;
-      seq(4).forEach((i) => {
-        const x = 135 + i * 177,
-          y = 217,
-          u = (t * 1.5 + i * 0.21) % 1;
-        p.arc(x, y, 34, -0.91, Math.PI + 0.91, sea, 13);
-        const k = phase(u, 1 - amount, 1);
-        if (u >= 1 - amount) {
-          const X = x + mix(-45, 40, k),
-            Y = y - 22 - 75 * Math.abs(2 * k - 1);
-          p.dot(X, Y, 10, k > 0.58 ? sea : sun);
-        } else p.dash(x, y - 62, x, y - 35);
-      });
-      p.text(
-        400,
-        326,
-        p.choice ? "Ceplerin boş bekleme aralığı kısalır." : "Bazı cepler substrat bekliyor.",
-        22,
-      );
+      // Bir zaman şeması. Moleküler rastlantıyı veya tek tek reaksiyon hızlarını temsil etmez.
+      const wait = p.choice ? 0.5 : 1.5, bound = 1.5, cycle = wait + bound;
+      const time = 13 * t, x = u => 288 + 31 * u;
+      p.text(131, 33, "Bağlanma cebi", 21, sea);
+      p.text(482, 33, "Süre   " + fmt(time, 2) + " birim", 22);
+      p.text(743, 33, "Ürün", 21, pink);
+      let total = 0;
+      for (const i of seq(4)) {
+        const y = 90 + 68 * i, start = i / 4;
+        const u = Math.max(0, time - start), count = Math.floor(u / cycle);
+        const f = u - cycle * count, busy = f >= wait;
+        total += count;
+        const c = p.c;
+        c.beginPath();
+        c.moveTo(111, y - 12);
+        c.bezierCurveTo(84, y - 18, 112, y - 38, 136, y - 23);
+        c.bezierCurveTo(170, y - 31, 181, y - 8, 168, y + 5);
+        c.bezierCurveTo(163, y + 36, 115, y + 34, 103, y + 12);
+        c.bezierCurveTo(130, y + 17, 130, y - 9, 111, y - 12);
+        c.fillStyle = busy ? "#28756f" : water;
+        c.fill();
+        c.strokeStyle = busy ? sea : sky;
+        c.lineWidth = 2;
+        c.stroke();
+        p.dot(148, y - 10, 7, busy ? sea : dim);
+        p.dot(155, y + 3, 4, busy ? sea : dim);
+        if (time >= start) {
+          const r = phase(f, 0, wait);
+          p.dot(mix(26, 110, r), y - 5 * Math.sin(Math.PI * r), 10, sun);
+          if (busy) p.arc(110, y, 14, -tau / 4, tau * ((f - wait) / bound - 0.25), white, 3);
+        }
+        if (count && f < 0.46) {
+          const r = f / 0.46, X = 110 - 89 * r, Y = y + 21 * Math.sin(Math.PI * r);
+          p.path([[X - 10, Y], [X, Y - 10], [X + 10, Y], [X, Y + 10]], null, 0, pink);
+        }
+        p.line(288, y, x(13), y, dim, 2);
+        if (time > start) p.line(x(start), y, x(time), y, sky, 3);
+        for (let a = start + wait; a < time; a += cycle) {
+          p.box(x(a), y - 9, x(Math.min(time, a + bound)) - x(a), 18, sea, null, 3);
+          if (a + bound <= time) p.box(x(a + bound) - 2, y - 15, 4, 30, white);
+        }
+        p.text(743, y, count, 24, pink);
+      }
+      p.line(x(time), 60, x(time), 325, sun, 2);
+      p.text(134, 363, "Boş   " + fmt(wait), 23, sky);
+      p.text(389, 363, "Bağlı   1,5", 23, sea);
+      p.text(661, 363, "Toplam   " + total + " ürün", 23, pink);
     },
     {
       label: "Substrat bolluğu",
       options: ["Az", "Bol"],
       results: [
-        "Dört bağlanma cebinden bazıları iki çevrim arasında boş kalır. Sarı parçacık gelene kadar o cepten ürün çıkmaz.",
-        "Sarı parçacıklar ceplere daha sık ulaşır ve boş bekleme kısalır. Dört cebin her biri yeni parçacığı ancak önceki çevrim tamamlanınca alır.",
+        "Her cep 1,5 birim boş kaldı, 1,5 birim dolu kaldı. Her sırada dört çentik var. Dört cepte toplam 16 ürün oluştu.",
+        "Boş bekleme 0,5 birime indi. Bağlı süre 1,5 birimde kaldı. Her sırada altı çentik, toplam 24 ürün var.",
       ],
+      captions: [null, [
+        "Sarı parçalar daha sık geliyor. İlk çizginin ince bölümü kısalırken kalın bölümün uzunluğunu izle.",
+        "Bir ürünün ayrılmasıyla sonrakinin ayrılması arasında 0,5 birim boşluk ve 1,5 birim doluluk var. İkisinin toplamını iki çentik arasında bul.",
+        "Ürün sayısını dört satırdan topla. Boş aralıklar bütünüyle kaybolsa bile iki çentiğin arasında ne kalır?",
+      ]],
     },
   );
   add(
@@ -1085,48 +1109,56 @@
   );
   add(
     "populasyon-genetigi",
-    "Alel torbasından genotip alanına",
-    "Alel sıklığını bir karenin iki kenarında işaretle. Rastgele eşleşmede üç genotipin payını alan olarak gör.",
+    "Aynı harf çifti kaç yoldan gelir?",
+    "Karenin üst ve sol kenarı iki bağımsız seçimi gösteriyor. Her kenarın turkuaz kısmı A’nın payı. Sarı dikdörtgenlerde harflerin yerini değiştirince genotip değişiyor mu?",
     [
-      [
-        "Alel payını seç",
-        "Kenar uzunlukları p ve q olmak üzere p + q = 1. Her eksen, eşleşmeye katılan bir aleli temsil eder.",
-      ],
-      [
-        "Kareyi böl",
-        "Dikey ve yatay bölmeler birlikte dört dikdörtgen oluşturur. İki köşedeki karelerin alanı p² ve q² olur.",
-      ],
-      [
-        "İki yolu ekle",
-        "Karışık iki bölme de pq alanlıdır. Hardy–Weinberg varsayımlarında heterozigotların beklenen payı 2pq olur.",
-      ],
+      ["İki sırayı bul", "Üstten A, soldan a seç. Sonra üstten a, soldan A seç. İki seçimin de Aa genotipine ulaştığı sarı alanları bul."],
+      ["Denge noktasını yakala", "A ve a eşit paya ulaştığında kare dört eşit parçaya ayrılıyor. Sarı parçalar birlikte karenin ne kadarını kaplıyor?"],
+      ["Başlangıca dön", "A’nın payı 0,8’e ulaşınca turkuaz kare büyüdü. Çubuklardaki beyaz başlangıç işaretleriyle karşılaştır. Hangi toplam eski değerine döndü?"],
     ],
     (p, t) => {
-      const f = 0.2 + (p.choice ? 0.3 : 0.6) * t,
-        x = 278,
-        y = 60,
-        s = 238,
-        k = f * s;
-      p.box(x, y, k, k, sky, null, 0);
-      p.box(x + k, y, s - k, k, pink, null, 0);
-      p.box(x, y + k, k, s - k, pink, null, 0);
-      p.box(x + k, y + k, s - k, s - k, sun, null, 0);
-      for (const [X, Y, str] of [
-        [x + k / 2, y + k / 2, "p²"],
-        [x + (s + k) / 2, y + k / 2, "pq"],
-        [x + k / 2, y + (s + k) / 2, "pq"],
-        [x + (s + k) / 2, y + (s + k) / 2, "q²"],
-      ])
-        p.text(X, Y, str, 19, deep);
-      p.text(400, 345, "p = " + fmt(f, 2) + "     ·     2pq = " + fmt(2 * f * (1 - f), 2), 22);
+      const a = 0.2 + (p.choice ? 0.3 : 0.6) * t, b = 1 - a;
+      const x = 54, y = 54, len = 298, l = len * a, r = len - l;
+      const tiles = [
+        [x, y, l, l, sea, "AA"], [x + l, y, r, l, sun, "aA"],
+        [x, y + l, l, r, sun, "Aa"], [x + l, y + l, r, r, sky, "aa"],
+      ];
+      for (const [X, Y, w, h, color, name] of tiles) {
+        p.box(X + 2, Y + 2, w - 4, h - 4, color, null, 5);
+        p.text(X + w / 2, Y + h / 2, name, 23, deep);
+      }
+      for (const [off, w, color, letter] of [[0, l, sea, "A"], [l, r, sky, "a"]]) {
+        p.box(x + off + 2, 18, w - 4, 28, color);
+        p.box(18, y + off + 2, 28, w - 4, color);
+        p.text(x + off + w / 2, 32, letter, 21, deep);
+        p.text(32, y + off + w / 2, letter, 21, deep);
+      }
+      p.text(569, 37, "p = " + fmt(a, 3) + "    q = " + fmt(b, 3), 23);
+      const bars = [["AA", a * a, 0.04, sea], ["Aa", 2 * a * b, 0.32, sun], ["aa", b * b, 0.64, sky]];
+      bars.forEach(([name, value, initial, color], i) => {
+        const Y = 106 + i * 88;
+        p.text(435, Y, name, 23, color);
+        p.box(469, Y - 13, 214, 26, dim);
+        p.box(469, Y - 13, value * 214, 26, color);
+        if (i === 1) p.line(469 + value * 107, Y - 13, 469 + value * 107, Y + 13, deep, 3);
+        p.line(469 + initial * 214, Y - 19, 469 + initial * 214, Y + 19, white, 2);
+        p.text(780, Y, "%" + fmt(100 * value, 1), 22, color, "right");
+      });
+      p.text(207, 378, "İki bağımsız seçim", 20, faint);
+      p.text(590, 359, "Beyaz çizgi ilk payı gösterir", 20);
     },
     {
       label: "Alel payının izlediği aralık",
       options: ["0,2’den 0,8’e", "0,2’den 0,5’e"],
       results: [
-        "p = 0,8 olduğunda iki karışık alanın toplamı 2pq = 0,32 olur.",
-        "p = q = 0,5’te karışık alanların toplamı 0,5 ile en büyük değerine ulaşır.",
+        "A’nın payı %20 iken de %80 iken de iki sarı bölge %16’şar yer kaplıyor. Aa’nın beklenen payı iki uçta da %32. AA ile aa’nın payları yer değiştirdi.",
+        "A ve a eşit sıklıkta. Sarı bölgelerin her biri karenin dörtte biri. Aa’nın toplam payı %50 ile en yüksek değerine ulaştı.",
       ],
+      captions: [null, [
+        "Üst ve sol kenardaki turkuaz parçalar birlikte uzuyor. Her sarı dikdörtgenin bir kenarı uzarken öteki kenarı ne yapıyor?",
+        "A’nın payı 0,35 olduğunda her sarı alan 0,35 × 0,65 olur. Ortadaki çubuğun niçin iki parçalı olduğunu açıkla.",
+        "Kare dört eşit parçaya ayrıldı. Aynı genotipe giden iki farklı seçimi birleştirirsen ortadaki çubuk hangi değere ulaşıyor?",
+      ]],
     },
   );
   add(
