@@ -552,47 +552,58 @@
   };
   scene(
     "demografi-ve-nufus",
-    "Doğan kuşak zamanla nasıl ilerler?",
-    "Aynı kişileri yaş sıraları arasında takip ederek yaş ile kuşağı ayır.",
+    "On bir bebekten kaçı aynı bölgede büyür?",
+    "Bir doğum kuşağını otuz yıl izle. Bölge sınırını aşan bir iz, yaş çizgisinden de silinir mi?",
     [
-      ["Başlangıç", "Doğumları aynı döneme düşen kişiler bir kuşak oluşturur."],
-      ["Birlikte ilerle", "Zaman geçtikçe bu kuşak yaş basamaklarında birlikte yukarı çıkar."],
-      [
-        "Kesit",
-        "Tek bir yıldaki yaş gruplarını karşılaştırmak, aynı kuşağı uzun süre izlemekten farklı bilgi verir.",
-      ],
+      ["Aynı başlangıç","Aynı yıl doğan on bir bebeğin her biri için bir iz başlat. Bu örnekte ölen ya da bölgeye dışarıdan gelen yok."],
+      ["Sınırı izle","Her iz ilk bölgenin içinde yükseliyor. On sekiz yaş çizgisinde kaç kişi sayıyorsun?"],
+      ["İki ayrı sayım","Otuz yaşına gelenlerin hepsi bölgede. İlk kuşağın büyüklüğüyle bölgedeki sayının eşit olması hangi varsayıma bağlı?"],
     ],
     (g, t) => {
-      let ages = ["0", "10", "20", "30"];
-      for (let j = 0; j < 4; j++) {
-        let y = 278 - j * 55;
-        g.line(134, y, 676, y, "#456670", 1);
-        word(g, 98, y + 6, ages[j]);
+      const { teal, gold, muted } = g.colors;
+      const age = Math.floor(30 * t), y = 323 - 7.5 * t * 30;
+      const place = (i, u) => {
+        let v = i < 9 || !g.choice ? 0 : g.phase(u, 0.27, 0.55);
+        return 108 + 44 * i + 163 * v * v * (3 - 2 * v);
+      };
+      const outside = [9, 10].filter(i => place(i, t) > 596).length;
+      g.rect(78, 58, 518, 278, "#183941");
+      g.rect(596, 58, 170, 278, "#403633");
+      g.text(93, 39, "Yaş   " + age, 24, paper);
+      g.text(377, 39, "Bölgede   " + (11 - outside), 24, teal, "center");
+      g.text(680, 39, "Dışarıda   " + outside, 24, gold, "center");
+      for (let a = 0; a <= 30; a += 10) {
+        let h = 323 - 7.5 * a;
+        g.text(58, h + 6, String(a), 19, muted, "right");
+        g.line(79, h, 763, h, "#567078", 1);
       }
-      let q = 3 * t;
-      for (let j = 0; j < 11; j++) {
-        const exit = g.choice && j >= 9 ? g.phase(t, 0.31, 0.53) : 0;
-        if (exit < 1) person(g, 185 + j * 43 + exit * 135, 278 - q * 55, exit ? clay : sea, 0.65);
+      for (let h = 58; h < 334; h += 14) g.line(596, h, 596, h + 6, muted);
+      g.line(75, y, 765, y, "#becdd287", 2);
+      for (let i = 0; i < 11; i++) {
+        const x = place(i, t);
+        for (let k = 0; k < 60 * t; k++) {
+          const u = k / 60, v = Math.min(t, (k + 1) / 60);
+          const end = place(i, v);
+          g.line(place(i, u), 323 - u * 225, end, 323 - v * 225, end > 596 ? sand : sea, 3);
+        }
+        g.circle(place(i, 0), 323, 4, p);
+        person(g, x, y, x > 596 ? gold : teal, 0.43 + 0.53 * g.phase(t, 0, 0.65));
       }
-      word(g, 407, 43, "Aynı doğum kuşağı", 19);
-      cap(g, "Solda yaş  •  her figür aynı kuşaktan bir kişi");
+      cap(g, "Aynı yıl doğanlar     " + (11 - outside) + "  +  " + outside + "  =  11 kişi");
     },
   );
   scenes["demografi-ve-nufus"].choices = {
     label: "İzlenen bölgeden göç",
-    options: ["Göç yok", "İki kişi göç ediyor"],
+    options: ["Göç yok","İki kişi göç ediyor"],
     results: [
-      "Otuz yıl sonra bölgede aynı kuşaktan on bir kişi sayılır.",
-      "Otuz yaş basamağında bölgede dokuz kişi gözlenir. Göç eden iki kişi de aynı doğum kuşağına aittir.",
+      "Otuz yıl sonra on bir kişi de ilk bölgede yaşıyor. Bölge sayımı bu örnekte bütün doğum kuşağını kapsıyor.",
+      "Dokuz kişi içeride, iki kişi dışarıda. Bölge sayımı iki kişi eksildiği hâlde aynı yıl doğan on bir kişi de otuz yaşına ulaştı.",
     ],
-    captions: [
-      null,
-      [
-        "Bölgedeki on bir kişi aynı doğum kuşağından.",
-        "On yaş basamağında sağdaki iki kişi bölge dışına çıkar. Çıkışı izlerken yaş çizgisine de bak.",
-        "Otuz yaş basamağında bölgede dokuz kişi gözlenir. Göç eden iki kişi de aynı doğum kuşağına aittir.",
-      ],
-    ],
+    captions: [null, [
+      "Yine aynı on bir bebekle başla. Bu kez doğum ve ölüm koşullarını koruyup iki kişinin taşınmasına izin ver.",
+      "Sağdaki iki iz sınırı aşıyor. İkisinin de yüksekliği diğer dokuzuyla aynı hızda artıyor.",
+      "Otuz yaşında bölgeyi sayarsan dokuz, ilk kuşağı izlersen on bir kişi bulursun. İki sayımın kapsamını ayır.",
+    ]],
   };
   scene(
     "finans-matematigi",
@@ -923,94 +934,126 @@
   };
   scene(
     "makro-ekonomi-ve-para-politikalari",
-    "Aynı para kaç kez el değiştirir?",
-    "Sabit bir para stokunu varsayımsal işlemler sırasında izle.",
+    "Tek banknotla kaç ödeme yapılır?",
+    "Bir yıl boyunca 200 birimlik tek banknotu izle. El değiştirdikçe deftere yeni bir ödeme yaz. Yıl sonunda banknot kimin elinde kalacak?",
     [
-      ["Stok", "Örnekte dolaşımdaki para miktarı 200 birimdir."],
-      [
-        "Dolaşım",
-        "Aynı 200 birim yıl boyunca ortalama dört kez el değiştirirse nominal işlem karşılığı 800 birim olur.",
-      ],
-      [
-        "Ayrım",
-        "El değiştirme sayısını artırmak yeni para basmakla aynı işlem değildir. M × V ile P × Y aynı dönem için tanımlanır.",
-      ],
+      ["İlk ödeme","A, B’den bir hizmet satın alıyor. Banknot B’ye ulaşınca ilk makbuzu kaydet."],
+      ["Yılın ortası","İlk altı ayda iki ödeme tamamlanıyor. İkinci makbuz yazıldığında ortada kaç banknot var?"],
+      ["Yıl sonu","D’nin A’ya yaptığı son ödemeyle banknot ilk sahibine dönüyor. Dört makbuzun toplamını tek banknotla karşılaştır."],
     ],
     (g, t) => {
-      let pts = [
-        [259, 129],
-        [542, 129],
-        [542, 260],
-        [259, 260],
-      ];
-      g.path(g.choice ? pts.slice(0, 3) : [...pts, pts[0]], "#54737b", 3);
-      pts.forEach(([x, y], i) => person(g, x, y, i % 2 ? sea : clay));
-      let u = (g.choice ? 2 : 4) * Math.min(t, 0.999999),
-        k = Math.floor(u),
-        d = u - k,
-        a = pts[k],
-        b = pts[(k + 1) % 4];
-      coin(g, a[0] + (b[0] - a[0]) * d, a[1] + (b[1] - a[1]) * d - 14, 18);
-      cap(g, g.choice ? "M = 200   ×   V = 2   =   400" : "M = 200   ×   V = 4   =   800");
+      const { teal, gold, muted, ink } = g.colors;
+      const n = g.choice ? 2 : 4, count = Math.floor(n * t), u = n * t - count;
+      const coords = [[106, 113], [341, 113], [341, 269], [106, 269]];
+      g.text(223, 38, "Para stoku   200", 24, teal, "center");
+      g.text(598, 38, "Ödemeler", 24, gold, "center");
+      for (let j = 0; j < 4; j++) {
+        let [x,y] = coords[j], [a,b] = coords[(j + 1) % 4];
+        let k = Math.min(1, Math.max(0, n * t - j));
+        g.line(x, y, a, b, charcoal, 5);
+        if (k > 0) g.line(x, y, x + (a - x) * k, y + (b - y) * k, teal, 5);
+      }
+      for (let j = 0; j < 4; j++) {
+        const [x,y] = coords[j], sx = j === 1 || j === 2 ? x + 54 : x - 54;
+        person(g, sx, y + 15, j === count % 4 ? teal : sea);
+        word(g, sx, y + 40, "ABCD"[j], 21);
+        let h = 65 + 49 * j;
+        if (j >= n) continue;
+        g.rect(456, h, 283, 40, j < count ? paper : deep);
+        g.text(470, h + 27, (j + 1) * (12 / n) + ". ay", 19, j < count ? charcoal : muted);
+        if (j < count) {
+          g.text(607, h + 27, "ABCD"[j] + " → " + "BCDA"[j], 19, charcoal, "center");
+          g.text(725, h + 27, "+200", 20, ink, "right");
+        } else g.line(458, h + 38, 458 + 279 * u, h + 38, j === count ? gold : deep, 3);
+      }
+      const [x,y] = coords[count % 4], [a,b] = coords[(count + 1) % 4];
+      const h = x + (a - x) * u, v = y + (b - y) * u;
+      g.rect(h - 34, v - 21, 68, 42, teal, ink, 2);
+      g.rect(h - 30, v - 17, 60, 34, null, charcoal, 1);
+      g.text(h, v + 8, "200", 22, ink, "center");
+      g.text(596, 298, "Toplam   " + 200 * count, 25, gold, "center");
+      g.line(50, 335, 749, 335, charcoal, 5);
+      g.line(50, 335, 50 + 699 * t, 335, teal, 5);
+      for (let j = 0; j <= 12; j++) g.circle(50 + 699 * j / 12, 335, 4, j <= 12 * t ? teal : muted);
+      cap(g, "Geçen ay   " + Math.floor(12 * t) + " / 12      •      Tamamlanan ödeme   " + count);
     },
   );
   scenes["makro-ekonomi-ve-para-politikalari"].choices = {
     label: "Yıllık el değiştirme sayısı",
-    options: ["Dört devir", "İki devir"],
+    options: ["Dört devir","İki devir"],
     results: [
-      "200 birim dört kez el değiştirince işlemlerin nominal toplamı 800 birime ulaşır.",
-      "200 × 2 = 400 birim işlem gerçekleşir. Dolaşımdaki 200 birimlik stok aynı kalır.",
+      "Banknot A’ya döndü. Dört ayrı hizmet için 200’er birim ödendi. Yıllık harcama 800, para stoku 200 birim.",
+      "Banknot C’ye ulaştı. Aynı 200 birim iki ödemeyi karşıladı. Yıllık harcama 400, para stoku 200 birim.",
     ],
-    captions: [
-      null,
-      [
-        "İlk kişideki 200 birimi takip et.",
-        "Aynı para bu defa yalnız iki kişiye aktarılır. İkinci durakta yıllık çevrim sona erer.",
-        "200 × 2 = 400 birim işlem gerçekleşir. Dolaşımdaki 200 birimlik stok aynı kalır.",
-      ],
-    ],
+    captions: [null, [
+      "Aynı banknot bu kez altı ayda bir el değiştiriyor. İlk makbuz hangi ayın sonunda yazılır?",
+      "İlk altı ayda tek ödeme yapılıyor. A’dan B’ye geçen banknotu bir sonraki alıcıya kadar izle.",
+      "Yıl bittiğinde banknot C’de kalıyor. Makbuz sayısının yarıya inmesi para stokunu değiştirdi mi?",
+    ]],
   };
   scene(
     "marx-ve-marksist-gelenek",
-    "Sekiz saatlik iş gününü dokumak",
-    "Tezgâhın sekiz dokuma sırası, örnekte sekiz çalışma saatini temsil ediyor.",
+    "Sekiz sırayı iki türlü okumak",
+    "Tezgâhta her sıra bir saati simgeliyor. Artı emeği bütün kumaşla ve yalnızca gerekli emeği temsil eden sıralarla karşılaştır.",
     [
-      [
-        "Gerekli süre",
-        "İlk dört saat kurgusal modelde emek gücünün değerine karşılık gelen gerekli emek zamanıdır.",
-      ],
-      ["Artı süre", "Son dört saat artı emek zamanıdır."],
-      ["İki payda", "Artı-değer oranı 4/4 = %100; artı emeğin toplam iş günündeki payı 4/8 = %50’dir."],
+      ["Çözgü","Marx’ın modelinde emek gücünün değerine denk düşen yeni değeri yaratmak dört saat sürsün."],
+      ["Mekik","Dördüncü sıradan sonra mekik aynı hızla işliyor. Değişen renk, modeldeki iki süreyi ayırt etmeye yarıyor."],
+      ["İki oran","Dört altın renkli sırayı önce sekiz sıraya, sonra dört turkuaz sıraya böl. Payı değiştirmeden iki ayrı soruyu yanıtladın."],
     ],
     (g, t) => {
-      for (let i = 0; i < 21; i++) g.line(158 + i * 24, 91, 158 + i * 24, 277, "#947f6c", 2);
-      for (let j = 0; j < 8; j++) {
-        let d = g.phase(t, j * 0.09, 0.31 + j * 0.09);
-        g.line(149, 260 - j * 20, 149 + 502 * d, 260 - j * 20, j < (g.choice ? 6 : 4) ? sea : clay, 11);
+      const { teal, gold, muted } = g.colors;
+      const need = g.choice ? 6 : 4, done = Math.floor(8 * t), extra = Math.max(0, done - need);
+      g.text(242, 38, "Dokunan sıra   " + done + " / 8", 23, paper, "center");
+      g.rect(60, 58, 360, 274, "#162833");
+      for (let i = 0; i < 20; i++) g.line(79 + i * 17, 63, 79 + i * 17, 327, "#849698", 3);
+      for (const h of [60, 325]) {
+        g.line(54, h, 427, h, sand, 16);
+        g.line(54, h - 3, 427, h - 3, p, 3);
       }
-      cap(
-        g,
-        g.choice
-          ? "Altı saat gerekli emek  +  iki saat artı emek"
-          : "Dört saat gerekli emek  +  dört saat artı emek",
-      );
+      for (let j = 0; j < 8; j++) {
+        const h = 297 - 30 * j, k = g.phase(t * 8, j, j + 1), from = j % 2 ? 412 : 69;
+        const x = from + (481 - 2 * from) * k, color = j < need ? teal : gold;
+        g.text(43, h + 7, String(j + 1), 18, j < done ? color : muted, "right");
+        if (k > 0) {
+          for (let dy = -10; dy <= 10; dy += 5) g.line(from, h + dy, x, h + dy, color, 4);
+          for (let i = j % 2; i < 20; i += 2) {
+            let xx = 79 + i * 17;
+            if (Math.abs(xx - from) < Math.abs(x - from)) g.line(xx, h - 14, xx, h + 14, "#b4c8c9", 4);
+          }
+        }
+        if (j === done) {
+          g.path([[x-25,h],[x-9,h-12],[x+9,h-12],[x+25,h],[x+9,h+12],[x-9,h+12]], deep, 2, paper, true);
+          g.line(x - 7, h, x + 7, h, clay, 6);
+        }
+      }
+      g.text(475, 83, "Gerekli emek", 21, teal);
+      g.text(752, 83, Math.min(need, done) + " sa.", 21, teal, "right");
+      g.text(475, 130, "Artı emek", 21, gold);
+      g.text(752, 130, extra + " sa.", 21, gold, "right");
+      const share = (h, label, total, value) => {
+        g.text(475, h, label, 19, paper);
+        g.text(752, h, extra + " / " + total, 21, gold, "right");
+        for (let j = 0; j < total; j++)
+          g.rect(475 + j * 35, h + 14, 30, 24, j < extra ? gold : deep, muted, 1);
+        if (done === 8) g.text(752, h + 64, value, 21, gold, "right");
+      };
+      share(179, "Artı / bütün gün", 8, g.choice ? "%25" : "%50");
+      share(272, "Artı / gerekli", need, g.choice ? "≈ %33,3" : "%100");
+      cap(g, "Her sıra bir saat   •   Gerekli emek süresi " + need + " saat");
     },
   );
   scenes["marx-ve-marksist-gelenek"].choices = {
     label: "Gerekli emek zamanı",
-    options: ["4 saat", "6 saat"],
+    options: ["4 saat","6 saat"],
     results: [
-      "Gerekli ve artı emek dörder saattir. Artı emeğin gerekli emeğe oranı %100’dür.",
-      "Artı emeğin gerekli emeğe oranı 2/6, yaklaşık %33’tür. İş günündeki payı ise 2/8 = %25’tir.",
+      "Dört saat artı emek günün yarısıdır. Gerekli emekle karşılaştırınca oran 4/4, yani %100 olur.",
+      "İki saat artı emek günün %25’idir. Gerekli emekle karşılaştırınca oran 2/6, yani yaklaşık %33,3 olur.",
     ],
-    captions: [
-      null,
-      [
-        "Aynı sekiz saatlik günün ilk altı sırası gerekli emeğe ayrılır.",
-        "Kalan iki sırayı farklı renkleriyle say.",
-        "Artı emeğin gerekli emeğe oranı 2/6, yaklaşık %33’tür. İş günündeki payı ise 2/8 = %25’tir.",
-      ],
-    ],
+    captions: [null, [
+      "Gün yine sekiz saat sürüyor. Bu kez emek gücünün değerini karşılayan bölüm altı saate uzuyor.",
+      "Beşinci ve altıncı sıraları izle. Bu iki saat hangi renge geçti? Kalan sürenin uzunluğunu tahmin et.",
+      "Artı emeği gösteren iki sırayı önce bütün güne, sonra altı saatlik gerekli emeğe oranla. Neden biri dörtte bir, öteki üçte bir?",
+    ]],
   };
   scene(
     "mikro-ekonomi-ve-uretim-faktorleri",
@@ -1196,39 +1239,79 @@
   };
   scene(
     "oyun-kurami",
-    "Kaleci hangi köşeyi kapattı?",
-    "Vuruşun ve kalecinin iki ayrı seçimini tut. Aynı vuruşun gol olasılığı nasıl değişiyor?",
+    "Aynı şut, iki ayrı olasılık",
+    "Kaleye karşıdan bak. Atıcı her seferinde sola vuruyor. Kalecinin atladığı yönü değiştirince tabloda hangi hücreye geçiyorsun?",
     [
-      [
-        "Vuruş",
-        "Öğretim tablosunda atıcı sola vuruyor. Şemayı kaleye karşıdan bakan kişinin yönlerine göre oku.",
-      ],
-      ["Kaleci", "Kaleci de sola atlarsa tabloda gol olasılığı 0,60; sağa atlarsa 0,95’tir."],
-      [
-        "Belirsizlik",
-        "Bir eşleşmenin olasılığı tek vuruşun sonucunu belirlemez. Olasılıklar burada model girdisidir.",
-      ],
+      ["Satırı seç","Atıcı solu seçti. Üst satırdaki iki sayı da aynı şut yönüne ait. Yönleri izleyicinin açısından oku."],
+      ["Sütunu oku","Kaleci de sola gittiğinde sol üst hücreyi oku. Her halka beş yüzde puanına karşılık geliyor."],
+      ["Tek vuruş","On iki dolu halka %60 olasılık gösteriyor. Top havadayken duran bu sahne bir şutun nasıl sonuçlandığını söylemiyor."],
     ],
     (g, t) => {
-      g.rect(189, 88, 423, 153, null, paper, 5);
-      for (let j = 0; j < 12; j++) g.line(195 + j * 36, 91, 195 + j * 36, 239, "#426268", 1);
-      for (let j = 0; j < 5; j++) g.line(192, 100 + j * 31, 609, 100 + j * 31, "#426268", 1);
-      let d = g.phase(t, 0.15, 0.92);
-      person(g, 400 + (g.choice ? 139 : -139) * d, 223 - 28 * Math.sin(d * Math.PI), clay, 1.3);
-      g.circle(400 - 151 * d, 293 - 144 * d, 11, paper, charcoal, 2);
-      cap(
-        g,
-        g.choice
-          ? "Atıcı sol  •  kaleci sağ  •  P(gol) = 0,95"
-          : "Atıcı sol  •  kaleci sol  •  P(gol) = 0,60",
-      );
+      const { teal, gold, ink, muted } = g.colors;
+      const right = !!g.choice, prob = right ? 19 : 12, dive = g.phase(t, 0.17, 0.9);
+      const kick = g.phase(t, 0, 0.96), light = t >= 0.32;
+      g.text(220, 40, "Atıcı sola vuruyor", 22, paper, "center");
+      g.path([[62,227],[380,227],[435,332],[12,332]], null, 0, "#235951", true);
+      g.line(78, 227, 29, 325, sea, 2);
+      g.line(365, 227, 418, 325, sea, 2);
+      for (let j = 0; j < 13; j++) g.line(46 + j * 29, 84, 46 + j * 29, 226, "#42616d", 1);
+      for (let j = 0; j < 6; j++) g.line(46, 85 + j * 28, 395, 85 + j * 28, "#42616d", 1);
+      g.path([[46,228],[46,84],[395,84],[395,228]], paper, 5);
+      const c = g.ctx;
+      c.save();
+      c.translate(220 + (right ? 91 : -91) * dive, 178 - 26 * Math.sin(dive * Math.PI));
+      c.rotate((right ? 1 : -1) * 1.21 * dive);
+      for (const sign of [-1, 1]) {
+        g.path([[sign*6,5],[sign*11,24],[sign*18,45]], muted, 9);
+        const x = sign * (37 - 20 * dive), y = -12 - 43 * dive;
+        g.path([[sign*7,-18],[sign*26,-14-25*dive],[x,y]], gold, 8);
+        g.circle(x, y, 7, paper);
+      }
+      g.line(0, -19, 0, 5, gold, 24);
+      g.circle(0, -40, 11, p);
+      c.restore();
+      for (let j = 0; j < 17 * kick; j++) {
+        const u = j / 17;
+        g.circle(220 - 137 * u, 305 - 102 * u - 13 * Math.sin(Math.PI * u), 2.8, teal);
+      }
+      const x = 220 - 137 * kick, y = 305 - 102 * kick - 13 * Math.sin(Math.PI * kick);
+      g.circle(x, y, 15 - 5 * kick, paper, ink);
+      g.circle(x, y, 5, charcoal);
+      g.text(615, 40, "Gol olasılığı", 23, paper, "center");
+      g.text(666, 78, "Kaleci", 19, muted, "center");
+      g.text(500, 107, "Atıcı", 19, muted, "center");
+      for (let i = 0; i < 2; i++) {
+        const name = i ? "Sağ" : "Sol";
+        g.text(500, 152 + 57 * i, name, 21, i ? muted : teal, "center");
+        g.text(610 + 110 * i, 107, name, 21, light && i === g.choice ? gold : muted, "center");
+        for (let k = 0; k < 2; k++) {
+          const mark = !i && k === g.choice && light;
+          g.rect(560 + k * 110, 120 + i * 57, 100, 50, mark ? gold : deep, i ? charcoal : teal, 2);
+          g.text(610 + k * 110, 153 + i * 57, "%" + [[60,95],[90,70]][i][k], 23, mark ? ink : paper, "center");
+        }
+      }
+      for (let i = 0; i < 20; i++) {
+        const k = g.phase((t - 0.33) / 0.67 * prob, i, i + 1);
+        const x = 476 + i % 10 * 31, y = 269 + Math.floor(i / 10) * 33;
+        g.circle(x, y, 11, deep, muted, 2);
+        if (k > 0) g.circle(x, y, 11 * k, gold);
+      }
+      cap(g, light ? "Her halka 5 yüzde puanı   •   Modelde gol olasılığı %" + prob * 5 : "Satır atıcının, sütun kalecinin yönü");
     },
-    ["Kaleci sola", "Kaleci sağa"],
-    [
-      "Atıcı ve kaleci sola yöneliyor. Bu eşleşme için öğretim tablosunda gol olasılığı 0,60.",
-      "Atıcı sola vururken kaleci sağa gidiyor. Çizimde seçilen eşleşmenin gol olasılığı 0,95’e çıkıyor.",
-    ],
   );
+  scenes["oyun-kurami"].choices = {
+    label: "Karşılaştır",
+    options: ["Kaleci sola","Kaleci sağa"],
+    results: [
+      "Sol şut ve sola atlayış için model %60 gol olasılığı veriyor. Tek vuruşta hem gol hem kurtarış mümkün.",
+      "Sol şut ve sağa atlayış için gol olasılığı %95. Yön ayrılınca olasılık 35 yüzde puanı yükseldi.",
+    ],
+    captions: [null, [
+      "Üst satırı koru. Atıcı aynı köşeye vururken kaleci bu kez öteki yöne gidecek.",
+      "Kalecinin sağa gitmesiyle üst satırın sağ hücresine geç. Yirmi halkanın kaçı dolacak?",
+      "On dokuz dolu halka %95 olasılık gösteriyor. Boş kalan tek halka hangi olasılığı temsil ediyor?",
+    ]],
+  };
   scene(
     "roma-hukuku",
     "Ödeme yapıldı, peki at nerede?",
@@ -1299,47 +1382,68 @@
   };
   scene(
     "sosyal-modeller-ve-aglar",
-    "Komşular ayağa kalkınca",
-    "Gözlenebilen bir zincirde kişilerin katılım eşiğini nasıl ayrı ayrı izleyebilirsin?",
+    "Bir tribün dalgası nerede kesilir?",
+    "İlk koltuktaki kişi kalkınca soldakini gören her komşu bir adım sonra ayağa kalkıyor. Beşinciyle altıncı arasındaki görüşü kapatıp dalgayı yeniden başlat.",
     [
-      ["Başlangıç", "İlk kişi kendiliğinden ayağa kalkıyor."],
-      ["Eşik", "Bu oyuncak ağda sonraki her kişi bir önceki komşusunu ayakta gördüğünde katılıyor."],
-      [
-        "Sınır",
-        "Zincir bu komşuluk ve eşik kuralının sonucudur. Gerçek kalabalığın eşikleri ve bağları ayrıca ölçülmelidir.",
-      ],
+      ["Kural","On koltukta tek bir kişi kendiliğinden kalkıyor. Herkes yalnız solundaki komşusunu izliyor, kalkanlar ayakta kalıyor."],
+      ["Beşten altıya","Kuralın işleyişini, iki koltuk arasındaki okla alt sıradaki zaman çizgisini birlikte izleyerek sına."],
+      ["Son koltuk","Dalgayı onuncu koltuğa taşıyan dokuz bağlantıyı say. Bir kişiden ötekine geçmek kaç adım sürüyor?"],
     ],
     (g, t) => {
-      for (let i = 0; i < 10; i++) {
-        let x = 90 + i * 69,
-          a = g.choice && i >= 5 ? 0 : g.phase(t, i * 0.07, 0.24 + i * 0.07);
-        seat(g, x, 244);
-        person(g, x, 236 - 41 * a, a > 0.5 ? sea : "#748087", 0.9);
-        if (i < 9 && !(g.choice && i === 4)) g.line(x + 15, 185, x + 50, 185, "#526b73", 2);
+      const { teal, gold, muted, coral, ink } = g.colors;
+      const u = 10 * t, step = Math.floor(u), limit = g.choice ? 5 : 10, active = Math.min(step, limit);
+      g.text(46, 41, "Adım   " + step + " / 10", 23, paper);
+      g.text(748, 41, "Ayakta   " + active, 23, teal, "right");
+      for (let j = 0; j < 10; j++) {
+        const x = 67 + j * 74, rise = j < limit ? g.phase(u, j, j + 1) : 0;
+        const color = j === 0 ? gold : teal, body = rise > 0 ? color : muted;
+        // Diz açıldıkça kalça öne ve yukarı gider, ayak yerinde kalır.
+        const hip = x + 12 - 15 * rise, h = 189 - 27 * rise;
+        const knee = x - 14 + 11 * rise, kh = 191 - 3 * rise;
+        g.path([[x + 23,151],[x + 23,200],[x - 6,200]], sea, 8);
+        g.line(x + 18, 200, x + 18, 217, sea, 5);
+        g.path([[hip,h],[knee,kh],[x-5,216],[x-16,216]], body, 7);
+        g.line(hip, h, hip - 1, h - 33, body, 16);
+        g.circle(hip - 2, h - 55, 11, p, ink, 2);
+        g.path([[hip-2,h-29],[hip-12,h-11-35*rise],[hip-26,h-7-61*rise]], body, 6);
+        g.line(x - 31, 224, x + 31, 224, charcoal, 4);
+        if (j < 9) {
+          const k = g.phase(u, j + 1, j + 2);
+          if (g.choice && j === 4) {
+            g.line(x + 37, 78, x + 37, 217, "#a9514b", 4);
+            g.circle(x + 37, 81, 15, coral);
+            for (const sign of [-1, 1]) g.line(x + 30, 81 + 7 * sign, x + 44, 81 - 7 * sign, ink, 3);
+          } else {
+            const lineColor = j + 1 < active ? teal : muted;
+            g.line(x + 7, 81, x + 61, 81, lineColor, 2);
+            g.path([[x+53,74],[x+62,81],[x+53,88]], lineColor, 3);
+            if (j < limit && k > 0 && k < 1) g.circle(x + 7 + 54 * k, 81, 6, gold);
+          }
+        }
+        word(g, x, 256, String(j + 1), 20);
+        g.rect(x - 35, 280, 69, 42, deep);
+        const progress = g.phase(u, j, j + 1);
+        if (progress > 0) {
+          g.rect(x - 35, 280, progress * 69, 42, j < limit ? "#245153" : "#433642");
+          if (progress === 1) g.text(x, 308, j < limit ? "+1" : "0", 20, j < limit ? teal : coral, "center");
+        }
       }
-      cap(
-        g,
-        g.choice
-          ? "Beşinci koltuktan altıncıya işaret geçmiyor."
-          : "Her kişi hemen solundaki komşuya bakıyor.",
-      );
+      g.line(32 + 740 * t, 273, 32 + 740 * t, 331, gold, 3);
+      cap(g, "Her adımda yeni katılanlar   •   Toplam " + active + " kişi");
     },
   );
   scenes["sosyal-modeller-ve-aglar"].choices = {
     label: "Beşinci ve altıncı koltuk",
-    options: ["Bağ açık", "Bağ kopuk"],
+    options: ["Bağ açık","Bağ kopuk"],
     results: [
-      "Tek başlangıçtan on kişinin tamamına ulaşılır.",
-      "İlk beş kişi ayaktadır. Tek bağlantının kopması sonraki beş kişiye ulaşmayı engeller.",
+      "İlk kişiyle birlikte on kişi de ayakta. Dokuz bağlantı sayesinde her adımda bir kişi daha katıldı.",
+      "Dalga beşinci koltuktan öteye geçemedi. Son beş kişi de aynı kuralı izledi ama hiçbiri ayağa kalkma işaretini alamadı.",
     ],
-    captions: [
-      null,
-      [
-        "İlk koltuktaki kişi yine ayağa kalkar.",
-        "Beşinci koltuğa kadar komşuyu görme kuralı işler. Sonraki iki koltuk arasında bağlantı yoktur.",
-        "İlk beş kişi ayaktadır. Tek bağlantının kopması sonraki beş kişiye ulaşmayı engeller.",
-      ],
-    ],
+    captions: [null, [
+      "İlk koltuktaki kişi yine kalkıyor. Bu kez altıncı kişi soldaki komşusunu göremiyor. Başka hiçbir kuralı değiştirme.",
+      "Beşinci kişi kalkıyor ama altıncıya giden ok kesik. Altıncı kişi komşusundan hangi işareti bekliyordu?",
+      "Zaman ilerlerken son beş kişi oturuyor. Temas kuramayan birini davranışından yola çıkarak isteksiz sayabilir misin?",
+    ]],
   };
   scene(
     "sosyolojinin-kuruculari",
@@ -1397,50 +1501,56 @@
   };
   scene(
     "takvimler-ve-zaman-olcumu",
-    "Aynı güne üç tarih etiketi",
-    "Bir günün üzerindeki tarih yazısını değiştir. Aynı fiziksel gün başka takvimlerde nasıl adlanıyor?",
+    "Tek bir gün, üç ayrı tarih",
+    "1925 tarihli bir belgenin hangi güne ait olduğunu çöz. Üç takvimin cetvellerini aynı çizgide buluştur, sonra bir gün ileri git.",
     [
-      ["Belge", "698 sayılı Kanun’un taşıdığı Rumî tarih 26 Kânunuevvel 1341’dir."],
-      [
-        "Eşle",
-        "Bu gün Gregoryen takvimde 26 Aralık 1925, Jülyen takvimde 13 Aralık 1925 olarak adlandırılır.",
-      ],
-      ["Ayır", "İki Aralık tarihinin gün numarası farklı olsa da aynı olay günü temsil edilir."],
+      ["Belgeyi oku","698 sayılı Kanun’un kabul tarihi Rumî takvimde 26 Kânunuevvel 1341. Üst sırada bu günü bul."],
+      ["Yılı çevir","Bu tarihte Rumî gün ve ay Gregoryen takvimle örtüşüyor. Kânunuevvel aralık ayı. 1341’e 584 eklediğinde hangi yılı buluyorsun?"],
+      ["Günleri say","Jülyen satırındaki 13 Aralık ile Gregoryen satırındaki 26 Aralık aynı güne denk düşüyor. Bu fark her yüzyılda aynı kalmaz."],
     ],
     (g, t) => {
-      let labels = g.choice
-          ? ["27 Kânunuevvel", "27 Aralık", "14 Aralık"]
-          : ["26 Kânunuevvel", "26 Aralık", "13 Aralık"],
-        years = ["1341", "1925", "1925"];
-      for (let i = 0; i < 3; i++) {
-        let x = 69 + i * 235,
-          y = 106 + 12 * (1 - g.phase(t, i * 0.19, 0.49 + i * 0.19));
-        if (g.choice) {
-          g.rect(x + 9, y + 10, 195, 146, "#ad916c", sand, 1);
-          g.rect(x + 4, y + 5, 195, 146, "#d7bd95");
+      const { gold, teal, ink, muted } = g.colors;
+      const days = [26, 26, 13], names = ["Rumî", "Gregoryen", "Jülyen"];
+      const dx = g.choice ? 1 : 0;
+      word(g, 400, 36, dx ? "Kabul tarihinden bir gün sonra" : "698 sayılı Kanun’un kabul tarihi", 23);
+      for (let j = 0; j < 3; j++) {
+        const y = 88 + j * 93, col = j === 2 ? gold : teal;
+        g.text(39, y - 5, names[j], 22, col);
+        g.text(39, y + 24, j ? "Aralık 1925" : "Kânunuevvel 1341", 19, paper);
+        const u = g.phase(t, j * 0.23, j * 0.23 + 0.4);
+        const target = days[j] + dx;
+        const pos = target - (4 + dx) * (1 - u * u * (3 - 2 * u));
+        g.rect(267, y - 26, 497, 65, deep);
+        for (let d = Math.max(1, Math.ceil(pos - 3.7)); d <= Math.min(31, pos + 3.7); d++) {
+          const x = 515 + (d - pos) * 59, current = d === target;
+          g.rect(x - 26, y - 23, 52, 59, current ? col : "#2d4956");
+          g.line(x - 17, y - 12, x + 17, y - 12, current ? ink : muted, 2);
+          g.text(x, y + 20, String(d), 23, current ? ink : paper, "center");
         }
-        sheet(g, x, y, 195, 146, ["Rumî", "Gregoryen", "Jülyen"][i]);
-        g.text(x + 98, y + 82, labels[i], i ? 23 : 18, charcoal, "center");
-        g.text(x + 98, y + 115, years[i], 21, clay, "center");
       }
-      cap(g, "Üç tarihlendirme  •  tek olay günü");
+      g.rect(484, 53, 62, 268, null, paper, 2);
+      for (let i = 0; i <= 13; i++) {
+        const x = 294 + i * 34, h = !i || i === 13 ? 10 : 5;
+        g.line(x, 336 - h, x, 336 + h, muted, 2);
+        const part = g.phase(13 * (t - 0.64) / 0.36, i - 1, i);
+        if (i && part > 0) g.line(x - 30, 336, x - 30 + 26 * part, 336, gold, 4);
+      }
+      if (t < 0.86) cap(g, "Çerçeveye gelen gün numaralarını oku");
+      else cap(g, "Bu ayda gün numaraları arasındaki fark    " + (26 + dx) + " − " + (13 + dx) + " = 13");
     },
   );
   scenes["takvimler-ve-zaman-olcumu"].choices = {
     label: "Gösterilen gün",
-    options: ["Belgenin tarihi", "Ertesi gün"],
+    options: ["Belgenin tarihi","Ertesi gün"],
     results: [
-      "Belgenin günü Gregoryen 26 Aralık ve Jülyen 13 Aralık 1925’e karşılık gelir.",
-      "Üç yaprak da birer gün ilerler. Gregoryen ve Jülyen etiketleri arasındaki on üç günlük fark korunur.",
+      "26 Kânunuevvel 1341, Gregoryen 26 Aralık 1925 ve Jülyen 13 Aralık 1925 aynı günü adlandırıyor.",
+      "Ertesi gün Rumî 27 Kânunuevvel 1341, Gregoryen 27 Aralık 1925, Jülyen 14 Aralık 1925. Günler birer arttı, on üç günlük fark korundu.",
     ],
-    captions: [
-      null,
-      [
-        "Belgenin tarihinden bir gün sonrasına geç. Yeni gün, örnek takvim yapraklarında gösterilir.",
-        "Rumî yaprak 27 Kânunuevvel, Gregoryen 27 Aralık, Jülyen 14 Aralık yazar.",
-        "Üç yaprak da birer gün ilerler. Gregoryen ve Jülyen etiketleri arasındaki on üç günlük fark korunur.",
-      ],
-    ],
+    captions: [null, [
+      "Kabul tarihinden bir gün ileri git. Üst sırada 27 Kânunuevvel 1341’i bul. Diğer iki cetvelde hangi tarihler aynı çizgiye gelecek?",
+      "Ortadaki cetvelde 27 Aralık 1925’e geldin. Alt cetvelin de bir gün ilerlediğini gör.",
+      "27 ile 14 arasındaki aralık yine on üç gün. Üç takvime de aynı süreyi eklediğinde farkın neden korunduğunu açıkla.",
+    ]],
   };
   scene(
     "tarihsel-veri-ve-haritalar",

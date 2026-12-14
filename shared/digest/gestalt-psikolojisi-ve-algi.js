@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   "slug": "gestalt-psikolojisi-ve-algi",
-  "predict": "En geniş boşluklar altı noktayı kaçar noktalı gruplara ayıracak?",
+  "predict": "İki uç yerinde kalırken ortadaki ışıklar kayacak. Gözün hangi ışıkları birlikte okuyacak? Aralarına nereden bir çizgi çekerdin?",
   "transfer": {
     "prompt": "Bir sayfada başlık, üstündeki paragrafın son satırına çok yakın, altındaki metne ise uzak duruyor. Okur başlığı neden yanlış bölümle ilişkilendirebilir?",
     "answer": "Aradaki kısa boşluk başlığı önceki paragrafla bir grup gibi gösterebilir. Başlığın üstündeki boşluğu artırıp altındakini azaltınca yakınlık ipucu yeni bölümü destekler. Aynı sözcüklerle sayfanın algısal düzeni değişir."
@@ -10,80 +10,84 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Noktaların aralığını, benzerliğini ve sınırını karşılaştır. Wertheimer, Koffka ve Köhler’in algısal örgütlenme programını araştır.",
-  "hook": "Aynı sayıda işareti bazen satır, bazen blok olarak görürüz. İşaretlerin hangileri değişmeden kaldığında bile örgütlenme değişebilir?",
-  "bigIdea": "Algıladığımız birim, işaretlerin tek tek özellikleri kadar aralarındaki benzerlik, aralık ve sınırla kurulur.",
+  "tagline": "Altı ışık yer değiştiriyor. Gözünün çizdiği sınırları komşu ışıkların uzaklıklarıyla karşılaştır. Bir vazo ile iki yüzün aynı çizgiyi nasıl paylaştığını incele.",
+  "hook": "Peronda yan yana duran altı kişi düşün. Kimse konuşmuyor. Yine de aralarındaki boşluklara bakıp “Şu ikisi birlikte gelmiş olmalı” diyebilirsin. Bunu sana düşündüren neydi?",
+  "bigIdea": "Yakınlık, hangi işaretleri bir arada gördüğüne yön verebilir. Boşluğun genişliği cetvelle ölçülebilir. Gördüğün grupları öğrenmek içinse senin tarifine ihtiyaç var.",
   "story": [
-    "Wertheimer’in çalışmaları görünür hareketi ve algısal gruplamayı ayrı düzeneklerle inceledi. 1912 hareket çalışmalarında uyaranlar arasındaki zamanın algılanan hareketle ilişkisini araştırdı. 1923 gruplama örneklerindeyse yakınlık, benzerlik ve düzenin bütünün nasıl algılandığını değiştirebildiğini gösteren düzenler kurdu.",
-    "Koffka ve Köhler, algısal düzeni öğrenme, davranış ve başka psikolojik konularla ilişkilendiren Gestalt geleneğinde çalıştı. Rubin’in şekil-zemin ayrımı, benzer dönemde kontur ve yüzey örgütlenmesini ele aldı. Adların aynı ders altında anılması, aynı tarihsel ekip içinde aynı görüşleri yazdıkları anlamına gelmez.",
-    "Sadece aralığı değiştirirsen yakınlık için bir karşılaştırma kurabilirsin. Biçimi de değiştirirsen hangi etkenin yorumu değiştirdiğini belirlemek için aralık ve biçimi ayrı ayrı değiştirmen gerekir. Ölçülebilir bir deneyde görsel açı, karşıtlık ve görev yönergesi de yeniden üretilebilir biçimde belirtilir."
+    "Perondakiler birer adım kayıyor. Az önce üç çift gibi görünen altı kişi, şimdi üçer kişilik iki topluluğa benziyor. Onların gerçekten tanışıp tanışmadığını hâlâ bilmiyorsun. Fakat aralıkların, insanları ilk bakışta nasıl grupladığına ilişkin bir ipucun var.",
+    "Görüntüden yüzleri, giysileri ve bakışları çıkar. Yerlerine aynı büyüklükte altı ışık koy. Işıkların sayısı ve iki uç arasındaki mesafe değişmeden de farklı kümeler görebiliyorsan ilk izlenimini açıklamak için elinde daha yalın bir örnek var. Bu kez tanışıklık hakkında hiçbir şey bildiğini varsayman gerekmiyor.",
+    "Max Wertheimer, 1923’te yayımladığı gruplama çalışmalarında yakınlık ve benzerlik gibi ipuçlarını bu tür dizilerle inceledi. Kurt Koffka ve Wolfgang Köhler de parçaların bir bütün içindeki ilişkilerini Gestalt psikolojisinin merkezine taşıdı. Edgar Rubin’in şekil ve zemin çalışmaları benzer bir soruyu başka bir yoldan açar. İki alanın paylaştığı kenar hangi şeklin sınırı gibi görünüyor?"
   ],
   "core": [
     {
-      "heading": "Wertheimer · Yakınlık",
-      "body": "Birbirine yakın aynı biçimli işaretler çiftler halinde gruplanabilir. Altı işaret ayrı ayrı dururken, aralığın düzeni yeni bir birlik algısı verir. Altı işareti koruyup aralıkları eşitle. Gruplama değişirse aralık bilgisinin katkısını sınamış olursun. Bu gösterimde iç boşluk bir, çiftler arası dört birimdir."
+      "heading": "İki ışık arasına ne sığar?",
+      "body": "Yakınlığı karşılaştırmak için ışıkların merkezlerini ölç. Altı ışık arasında beş boşluk var. Bu beş uzaklığın toplamı 11 birim olduğunda eşit paylaşım her aralığa 2,2 birim verir. Bir boşluğu genişletip iki ucu sabit tutarsan en az bir başka boşluğu daraltman gerekir."
     },
     {
-      "heading": "Wertheimer · Benzerlik ve çatışma",
-      "body": "Yakınlık üç çift, benzerlik aynı dolgudaki işaretler için başka bir gruplama önerir. Birden fazla örgütlenme ipucu yarışır. Parçaları eşit aralığa getirip dolgu durumunu koru. Ardından dolguyu da eşitle. İki karşılaştırma yakınlık ve benzerliğin katkısını ayrı çıkarır."
+      "heading": "Benzerlik başka bir yön gösterirse",
+      "body": "İkili gruplar hâlinde gördüğün noktaların her çiftinde birini boş, birini dolu çiz. Şimdi yalnız dolu olanları takip et. Aralarında daha büyük boşluklar olsa da onları tek dizi gibi izleyebiliyor musun? Doldurma biçimiyle uzaklık bazen farklı grupları öne çıkarır."
     },
     {
-      "heading": "Edgar Rubin · Şekil ve zemin",
-      "body": "Paylaşılan bir kontur, şekil olarak seçilen tarafa ait görünürken öteki alan arka plan gibi deneyimlenebilir. Rubin’in ikili çizimleri bu değişimi araştırmak için tarihsel bir örnektir. Alttaki çizimde önce koyu renkli yüzlerden birini, sonra açık renkli vazoyu izlemeyi dene. ‘Ne değişti?’ sorusu çizimin özellikleri ve algılanan düzeni ayırır."
+      "heading": "Bu kıvrım bir burun mu?",
+      "body": "Rubin’in vazo örneğinde bir kenarı parmağınla izle. Vazo öne çıktığında parmağın kabın boğazını dolaşır. Bir profil seçtiğinde aynı kıvrım bir burun ya da dudak gibi görünebilir. Çizginin yeri sabit kalırken hangi yüzeye ait göründüğü değişir."
     },
     {
-      "heading": "Koffka ve Köhler · İlişkisel örüntü",
-      "body": "Gestalt yaklaşımında özelliklerin ilişkisi, tek tek öğelerin değiştiği koşullarda da birim ya da düzen algısını sürdürebilir. İki kısa dizi aynı aralık örüntüsünü taşır. Mutlak notaları değiştirip aralıkları koruyan örnekleri, aynı notaları farklı sıraya koyan örneklerle karşılaştır. Ritim ve çalgı sabit kalabilir."
+      "heading": "Kâğıdı uzaklaştır",
+      "body": "Üç çift gördüğün bir çizimi yarı boyuna küçült. Cetvelle ölçtüğün bütün uzaklıklar yarıya iner. Büyük aralığın küçük aralığa oranı ise sabit kalır. Gruplama korunursa göreli uzaklığın bir rolü olabilir. Noktalar seçilemeyecek kadar küçüldüğünde bu karşılaştırmayı yapmak güçleşir."
     }
   ],
   "lab": {
     "experiments": [
       {
-        "title": "Wertheimer · Yakınlık",
-        "predict": "Altı eş işaret arasındaki boşlukları eşitlersen gördüğün kümeler nasıl değişir? Önce beklediğin gruplamayı çiz.",
-        "do": "Atölyede ‘Wertheimer · Yakınlık’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Altı işareti koruyup aralıkları eşitle. Gruplama değişirse aralık bilgisinin katkısını sınamış olursun. Bu gösterimde iç boşluk bir, çiftler arası dört birimdir.",
-        "explain": "Birbirine yakın aynı biçimli işaretler çiftler halinde gruplanabilir. Altı işaret ayrı ayrı dururken, aralığın düzeni yeni bir birlik algısı verir. Dizilimden mutlaka üç grup algılanacağı sonucu çıkmaz. Bakış yönü, görev ve daha önce verilen örnekler raporu değiştirebilir."
+        "title": "Beş boşluğu geri getir",
+        "predict": "Hangi iki boşluk kapanınca üç çift görünümü zayıflayabilir?",
+        "do": "Yakınlık örneğini incele. Çizimdeki üç çifti kâğıda aktar. Aynı iki uç arasına bu kez altı noktayı eşit aralıklarla koy.",
+        "observe": "İkinci ve dördüncü boşluk artık ötekilerden geniş görünmüyor. Bütün aralıklar 2,2 birim oldu.",
+        "explain": "Üç çifti ayırmaya yarayan iki belirgin boşluk kayboldu. Biraz önceki grupları hâlâ görüyorsan ilk örneğin seni nasıl yönlendirmiş olabileceğini düşün.",
+        "id": "deney-wertheimer-yakinlik"
       },
       {
-        "title": "Wertheimer · Benzerlik ve çatışma",
-        "predict": "Yakın duran işaretlerin dolguları farklıysa onları aralığa mı dolguya mı göre gruplarsın? Kararını hangi değişiklikle sınarsın?",
-        "do": "Atölyede ‘Wertheimer · Benzerlik ve çatışma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Parçaları eşit aralığa getirip dolgu durumunu koru. Ardından dolguyu da eşitle. İki karşılaştırma yakınlık ve benzerliğin katkısını ayrı çıkarır.",
-        "explain": "Yakınlık üç çift, benzerlik aynı dolgudaki işaretler için başka bir gruplama önerir. Birden fazla örgütlenme ipucu yarışır. Her ipucu için her koşula geçerli bir üstünlük sırası yoktur. Aralık, görsel karşıtlık ve görev karşılaştırılabilir olmalıdır."
+        "title": "Dolguya mı, komşuya mı?",
+        "predict": "Yakın noktaların biri dolu, biri boş olursa onları yine çift sayar mısın?",
+        "do": "Benzerlik örneğinde önce dolu işaretleri bul. Sonra her birinin en yakın komşusunu göster.",
+        "observe": "Bir işaretle aynı dolguyu taşıyan en yakın işaret, hemen yanındaki komşusundan daha uzakta olabilir.",
+        "explain": "İşaretlerin aralarını eşitleyip dolgularını korursan yakınlık farkını kaldırmış olursun. Bu durumda hâlâ gördüğün örüntü benzerliğin katkısına ipucu verir.",
+        "id": "deney-wertheimer-benzerlik-ve-catisma"
       },
       {
-        "title": "Edgar Rubin · Şekil ve zemin",
-        "predict": "Vazoyla yüzlerin paylaştığı çizgiyi izlerken dikkatini açık bölgeden koyu bölgeye kaydırırsan çizgi hangi şekle ait görünür?",
-        "do": "Atölyede ‘Edgar Rubin · Şekil ve zemin’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Alttaki çizimde önce koyu renkli yüzlerden birini, sonra açık renkli vazoyu izlemeyi dene. ‘Ne değişti?’ sorusu çizimin özellikleri ve algılanan düzeni ayırır.",
-        "explain": "Paylaşılan bir kontur, şekil olarak seçilen tarafa ait görünürken öteki alan arka plan gibi deneyimlenebilir. Rubin’in ikili çizimleri bu değişimi araştırmak için tarihsel bir örnektir. Alttaki çizim aynı ilkeyi kullanan özgün bir örnektir. İki yorumdan hangisinin görüldüğü, bakışa ve dikkat edilen bölgeye göre değişebilir."
+        "title": "Tek kenarı iki kez çiz",
+        "predict": "Vazoya ait gördüğün bir girintiyi hangi yüz özelliği olarak okuyabilirsin?",
+        "do": "Vazo çiziminin sağ kenarını izle. Önce ortadaki açık alana, sonra sağdaki koyu alana bak.",
+        "observe": "Bakışın değiştiğinde aynı sınır kabın bir parçası ya da yüzün dış çizgisi olarak görünebilir.",
+        "explain": "Herkes iki okumayı da aynı hızla bulmayabilir. Hangi yüzeyi şekil olarak gördüğünü yazman bu yüzden değerli.",
+        "id": "deney-edgar-rubin-sekil-ve-zemin"
       }
-    ]
+    ],
+    "intro": "Önce grupları parmağınla göster. Yakınlık ve benzerlik örneklerinde hangi işaretlerin bir arada göründüğünü yaz. Vazo örneğinde aynı kenarın iki ayrı okumasını ara."
   },
   "wow": [
     {
-      "title": "Wertheimer · Yakınlık",
-      "body": "Altı işareti koruyup aralıkları eşitle. Gruplama değişirse aralık bilgisinin katkısını sınamış olursun. Bu gösterimde iç boşluk bir, çiftler arası dört birimdir. Dizilimden mutlaka üç grup algılanacağı sonucu çıkmaz. Bakış yönü, görev ve daha önce verilen örnekler raporu değiştirebilir."
+      "title": "Arayı sil",
+      "body": "“Bu gün” ile “bugün” arasındaki tek farkı bul. Harfleri değiştirmeden bıraktığın bir boşluk, hangi sözcükleri birlikte okuduğuna yön verebilir."
     },
     {
-      "title": "Wertheimer · Benzerlik ve çatışma",
-      "body": "Parçaları eşit aralığa getirip dolgu durumunu koru. Ardından dolguyu da eşitle. İki karşılaştırma yakınlık ve benzerliğin katkısını ayrı çıkarır. Her ipucu için her koşula geçerli bir üstünlük sırası yoktur. Aralık, görsel karşıtlık ve görev karşılaştırılabilir olmalıdır."
+      "title": "İlk bakışın izi",
+      "body": "Önce üç çift örneğini izledikten sonra eşit aralığa geri dön. Bir süre daha çiftler görürsen ilk izlenimin ne kadar sürdüğünü kendine sor."
     },
     {
-      "title": "Edgar Rubin · Şekil ve zemin",
-      "body": "Alttaki çizimde önce koyu renkli yüzlerden birini, sonra açık renkli vazoyu izlemeyi dene. ‘Ne değişti?’ sorusu çizimin özellikleri ve algılanan düzeni ayırır. Alttaki çizim aynı ilkeyi kullanan özgün bir örnektir. İki yorumdan hangisinin görüldüğü, bakışa ve dikkat edilen bölgeye göre değişebilir."
+      "title": "İpucu deneyden önce gelirse",
+      "body": "Bir çizime “vazo” adını vermek, önce hangi şekli arayacağına yön verebilir. Aynı çizimi başlıksız gören biriyle ilk tariflerinizi karşılaştır."
     }
   ],
   "worked": {
-    "title": "Wertheimer · Yakınlık",
-    "prompt": "● ●    ● ●    ● ●\nAralıklar soldan sağa 1, 4, 1, 4, 1 birim. Altı noktayı nasıl grupluyorsun? Hepsini aynı uzaklığa getirince hangi görsel ipucunu kaybedersin?",
+    "title": "Ortadaki boşluk ne kadar?",
+    "prompt": "Altı noktanın ilk ve son merkezleri arasında 11 birim var. Soldaki üç ve sağdaki üç noktanın kendi aralarında birer birim var. İki üçlü arasında kaç birim kaldı?",
     "steps": [
-      "Atölyede ‘Wertheimer · Yakınlık’ seçeneğini aç ve vurguyu belirle.",
-      "Altı işareti koruyup aralıkları eşitle. Gruplama değişirse aralık bilgisinin katkısını sınamış olursun. Bu gösterimde iç boşluk bir, çiftler arası dört birimdir.",
-      "Dizilimden mutlaka üç grup algılanacağı sonucu çıkmaz. Bakış yönü, görev ve daha önce verilen örnekler raporu değiştirebilir."
+      "Üç nokta arasında iki boşluk var. İki uçtaki gruplar toplam dört küçük boşluk içeriyor.",
+      "Dört küçük boşluğun toplamı 4 birim. On biri tamamlamak için ortada 11 − 4 = 7 birim kalmalı.",
+      "Sırayla 1, 1, 7, 1, 1 uzaklıklarını çiz. Ortadaki geniş boşluğa kendiliğinden sınır koyup koymadığına bak."
     ],
-    "result": "Aralıklar 1, 4, 1, 4, 1 olduğunda her dar aralık iki noktayı birbirine bağlar ve üç çift seçilir. Altı noktayı yerinde sayıp aralıkları eşitlediğinde çiftleri ayıran ipucu kaybolur. Değişen, nokta sayısı değil noktalar arasındaki uzaklık düzenidir."
+    "result": "Orta aralık 7 birimdir. Bu sayıyı hesaplayabiliriz. İlk bakışta kaç grup gördüğünü ise yalnız bu sayıdan kesinleştiremeyiz."
   },
   "misconceptions": [
     {
@@ -190,5 +194,17 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
       "note": "Algısal örgütlenme programına birincil metin."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Üç çift": {
+      "at": 900,
+      "question": "Aklından çizdiğin iki sınırın yerinde hangi uzaklıklar yazıyor?",
+      "description": "İkinci ve dördüncü aralıklar dörder, kalan üçü birer birim."
+    },
+    "İki üçlü": {
+      "at": 900,
+      "question": "Ortadaki açıklığı diğer dört boşluğun toplamıyla karşılaştırınca hangisi daha geniş?",
+      "description": "Ortada yedi birim var. Öbür dört boşluk birer birimden toplam dört birim."
+    }
+  }
 };

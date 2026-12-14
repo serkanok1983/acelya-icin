@@ -19,7 +19,7 @@ window.ACELYA_CATALOG = {
   },
   "akademik-yazma-ve-kaynak-kullanimi": {
     "title": "Akademik Yazma: İddia, Kanıt, Alıntı ve Atıf",
-    "tagline": "Akademik metin, izi sürülebilir bir yanıttır. Paragrafları sırala, kaynakları tart, açımlamanı kaynakla sözcük sözcük karşılaştır, aynı kaydı APA, Chicago ve İSNAD biçiminde yaz.",
+    "tagline": "Diyet öyküsünden dört sözcük seç. Bir alıntıyı kısaltırken yorumunun hangi dayanağını kaybettiğini bul. Sonra bir haberin iddiasını kaza kayıtlarıyla sına.",
     "field": "Dil ve Edebiyat",
     "level": "Lise",
     "minutes": 35,
@@ -1245,7 +1245,7 @@ window.ACELYA_CATALOG = {
   },
   "bilim-felsefesi": {
     "title": "Bilim Felsefesi: Sınır, Sınama, Devrim ve Gerçeklik",
-    "tagline": "Aynı Newton yasaları 1846'da yeni bir gezegen buldurdu, 1859'da hayalet bir gezegen. Bilimi bilim yapan ne, başarısız bir öngörü neyi çürütür, devrimler nasıl olur? Yarışan yanıtları kendi elinle sına.",
+    "tagline": "İki model ilk üç geçitte aynı hızı öngörüyor. Tek ölçümle aralarındaki farkı bul ve beklenmeyen bir sonuçta hangi varsayımları sorgulayacağını seç.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -1910,7 +1910,7 @@ window.ACELYA_CATALOG = {
   },
   "demografi-ve-nufus": {
     "title": "Demografi: Nüfusu Ölçmek, Anlamak, Öngörmek",
-    "tagline": "Bir ülkenin nüfusu yalnız doğum, ölüm ve göçle değişir; zor olan bunları yaşa göre ölçmek. Toplam doğurganlığı elle topla, yaşam tablosu kur, demografik geçişi gerçek serilerle sına.",
+    "tagline": "Aynı yıl doğan on bir çocuğu otuz yıl izle. Göçün nüfus sayımını nasıl değiştirdiğini gör, sonra iki ülkenin nüfus piramitlerinden geleceğe ilişkin bir tahmin yap.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3151,7 +3151,7 @@ window.ACELYA_CATALOG = {
   },
   "felsefi-dusunce-deneyleri": {
     "title": "Felsefi Düşünce Deneyleri: Hayal Edilen Durum, Gerçek Sorun",
-    "tagline": "Bir tramvay, çürüyen bir gemi, Çince bilmeyen biri, siyah-beyaz bir odada büyüyen bir bilim insanı: hiçbiri bir laboratuvarda kurulmadı, ama her biri koca bir kuramı sınadı.",
+    "tagline": "Kendi yerini bilmeden beş payı karşılaştır. Bir geminin parçaları yenilenince kimliğine ne olduğunu düşün. Her kararda hangi varsayıma güvendiğini sına.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3216,7 +3216,7 @@ window.ACELYA_CATALOG = {
   },
   "film-cozumleme-atolyesi": {
     "title": "Film Çözümleme Atölyesi",
-    "tagline": "The Great Train Robbery ve Frankenstein’ın sessiz arşiv kopyalarını sahne sahne izle. Gözlemi, yorumu ve yorumun sınırını karşılaştır.",
+    "tagline": "İki elin hareketinden bir ayna yorumunu sına. The Great Train Robbery ve Frankenstein’da yinelenen mekânları ve değişen yansımayı zaman belirterek karşılaştır.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 55,
@@ -3653,7 +3653,7 @@ window.ACELYA_CATALOG = {
   },
   "gestalt-psikolojisi-ve-algi": {
     "title": "Gestalt Psikolojisi ve Algı",
-    "tagline": "Noktaların aralığını, benzerliğini ve sınırını karşılaştır. Wertheimer, Koffka ve Köhler’in algısal örgütlenme programını araştır.",
+    "tagline": "Altı ışık yer değiştiriyor. Gözünün çizdiği sınırları komşu ışıkların uzaklıklarıyla karşılaştır. Bir vazo ile iki yüzün aynı çizgiyi nasıl paylaştığını incele.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4197,7 +4197,7 @@ window.ACELYA_CATALOG = {
   },
   "icrada-vurgu-ve-aksan": {
     "title": "Aynı ezgide iki farklı vurgu",
-    "tagline": "Bir prova kaydında müzisyen dört kez aynı tuşa basıyor. Dört eşit aralıklı do sesi duyarken üçüncü sesi öne çıkaran icra tempo değişmiş gibi gelebilir mi?",
+    "tagline": "Dört kez aynı do. Birini öne çıkarınca tempo da değişir mi? Telin titreşimini izle, sonra dört sesin başlangıçlarını karşılaştır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4756,7 +4756,7 @@ window.ACELYA_CATALOG = {
   },
   "kanonda-giris-araligi": {
     "title": "Kanonda ikinci ses ne zaman girer?",
-    "tagline": "Bir prova odasında iki çalgıcı aynı üç notalık cümleyi paylaşır. Kanondaki iki ses aynı ezgiyi çalarken ikinci girişin yerini kaydırmak üst üste duyulan bölümü nasıl değiştirir?",
+    "tagline": "İki çalgı, tek ezgi. İkinci çalgının girişini bir vuruş geciktir. Hangi notaların birlikte duyulduğunu bul ve ortak süreyi ölç.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4857,7 +4857,7 @@ window.ACELYA_CATALOG = {
   },
   "karar-ve-bilissel-yanliliklar": {
     "title": "Karar ve Bilişsel Yanlılıklar: İnsanlar Gerçekte Nasıl Seçer?",
-    "tagline": "Kesin 3000 mü, %80 olasılıkla 4000 mü? Klasik karar problemlerini kendin yanıtla, seçimini 1979'daki oranlarla karşılaştır; sonra beklenen faydanın ve beklenti kuramının bu seçimleri nasıl açıkladığını sına.",
+    "tagline": "Bir çark 3.000 puanı garanti ediyor, öteki 4.000 puan verebiliyor. Kazanma şansları dörtte bire inince fikrini hangi ayrıntı değiştirir?",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6053,7 +6053,7 @@ window.ACELYA_CATALOG = {
   },
   "makro-ekonomi-ve-para-politikalari": {
     "title": "Makroekonomi: Çarpan, Para, Faiz ve Büyüme Modelleri",
-    "tagline": "Çarpanı tur tur say, 70 kuralının nerede şaştığını ölç, Taylor kuralında tek bir işareti çevir, Solow modelinde tasarrufu ikiye katla. Her model varsayımlarıyla, her sonuç itirazlarıyla birlikte.",
+    "tagline": "Dört makbuzun hepsi aynı banknotla ödenebilir mi? Para stokunu yıllık harcamadan ayır, fiyatlarla üretimin farklı koşullarda nasıl değiştiğini hesapla.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6195,7 +6195,7 @@ window.ACELYA_CATALOG = {
   },
   "marx-ve-marksist-gelenek": {
     "title": "Marx ve Marksist Gelenek",
-    "tagline": "Bir iş gününü, üretim ilişkilerini ve rızanın nasıl kurulduğunu farklı düzeylerde oku. Marx, Engels ve Gramsci’nin kavramlarını sına.",
+    "tagline": "Bir dokuma tezgâhında sekiz saatlik iş gününü iki ayrı paydayla oku. Marx’ın değer hesabını, Engels’in üretim ilişkilerini ve Gramsci’nin rıza sorusunu aynı atölyede sına.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6716,7 +6716,7 @@ window.ACELYA_CATALOG = {
   },
   "muzik-kurami-ve-akort": {
     "title": "Müzik Kuramı ve Akort: Oranlar, Komalar, Perdeler",
-    "tagline": "On iki saf beşli yedi oktava oturmaz; aradaki 23,46 sentlik koma hiçbir akortla yok edilemez, yalnızca dağıtılır. Harmoniklerden makam perdelerine, müziğin içindeki sayı kuramı.",
+    "tagline": "Do’dan başlayıp on iki beşli yüksel. Yedi oktavı geri aldığında başlangıç sesine ne kadar yaklaştığını ölç ve iki sesi yan yana dinle.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7160,7 +7160,7 @@ window.ACELYA_CATALOG = {
   },
   "oyun-kurami": {
     "title": "Oyun Kuramı: Denge, Minimaks ve İşbirliği",
-    "tagline": "Senin en iyi hamlen rakibinin hamlesine, onunki de seninkine bağlıysa nerede durulur? Nash dengesi, minimaks, tutsak ikilemi turnuvaları ve evrimsel oyunlar: kararların matematiği, varsayımlarıyla birlikte.",
+    "tagline": "Sola vurulan aynı penaltının iki olasılığını karşılaştır. Kalecinin yönü değişince tablodan ne okuyabileceğini ve iki köşeyi eşit seçmenin bedelini hesapla.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7361,7 +7361,7 @@ window.ACELYA_CATALOG = {
   },
   "perspektif-ve-simetri": {
     "title": "Perspektif ve Simetri: Ressamın Geometrisi",
-    "tagline": "Bir resimdeki iki kaçış noktası, ressamın gözünün tuvale ne kadar uzak durduğunu söyler. Bir duvar süslemesi ise yalnızca 17 simetri türünden birine sahip olabilir.",
+    "tagline": "Bir tren yolunda eşit aralıkların resimde nasıl daraldığını ölç. Kaçış noktalarıyla bakış yerini bul, döşemede hangi simetrilerin korunduğunu araştır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7935,7 +7935,7 @@ window.ACELYA_CATALOG = {
   },
   "ritim-olcu-ve-poliritmi": {
     "title": "Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü",
-    "tagline": "Aynı tempoda dört dörtlükle altı sekizliği say. Vurguları taşıyarak dokuz sekizlik bir ölçünün nasıl değiştiğini duy. İki ritim katmanının yeniden buluştuğu anı çizelgede bul.",
+    "tagline": "İki elin aynı anda başlasın. Biri iki, öteki üç kez vursun. Dört vuruşa geçtiğinde ritmin ortasında neyin değiştiğini duy ve say.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -8143,7 +8143,7 @@ window.ACELYA_CATALOG = {
   },
   "saydam-boya-katmanlari": {
     "title": "Saydam boya katmanlarının sırası",
-    "tagline": "Renkli iki asetatı bir ışık masası yerine dijital bir çizim yüzeyinde modelliyorsun. İki saydam renk aynı alanı kaplarken yalnızca sürülme sırası değişirse görüntünün hangi bölgesi değişir?",
+    "tagline": "İki saydam fırça izinin hangi sırayla sürüldüğünü kesişimlerinden oku. Üç noktayı karşılaştırıp son rengin neden daha baskın kaldığını hesapla.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8437,7 +8437,7 @@ window.ACELYA_CATALOG = {
   },
   "sinema-dili-ve-kurgu": {
     "title": "Sinema Dili ve Kurgu: Kareden Montaja",
-    "tagline": "Saniyede yirmi dört durağan resim nasıl akan bir dünyaya dönüşür? Kare hızı, mercek, 180° kuralı ve montaj: sinemanın dil bilgisini kendi kameranla, kendi kesmelerinle dene.",
+    "tagline": "İleri dönen tekerin neden geri gidebildiğini kare kare izle. Aynı sahneyi iki kamerayla çek, kesme yerlerini değiştir ve ritmin nasıl değiştiğini ölç.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8650,7 +8650,7 @@ window.ACELYA_CATALOG = {
   },
   "sokrates-oncesi-felsefe": {
     "title": "Sokrates Öncesi Felsefe",
-    "tagline": "Değişen dünyayı neyle açıklarsın? Miletoslular, Herakleitos, Parmenides ve atomcuların gerekçelerini aynı gözlem çevresinde karşılaştır.",
+    "tagline": "Bir odun parçasının yanışını iki çerçeveden izle. Görünüşteki değişimden varlık hakkında ne çıkarabileceğini Herakleitos, Parmenides ve atomcularla tart.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8678,7 +8678,7 @@ window.ACELYA_CATALOG = {
   },
   "sosyal-modeller-ve-aglar": {
     "title": "Sosyal Modeller ve Ağlar: Basit Kurallar, Şaşırtıcı Toplumlar",
-    "tagline": "Komşularının üçte birinin kendine benzemesini isteyen ajanlar ayrışmış bir harita çizer; tek kişilik bir fark bir kalabalığı yatıştırır. Toplum modelleri neyi gösterir, neyi asla gösteremez?",
+    "tagline": "Tribünün yarısı neden oturuyor? Tek bir bağlantıyı kapatıp dalgayı izle. Bir kalabalıkta kimin kimi gördüğünü ve kaç kişi beklediğini ayrı ayrı değiştir.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8939,7 +8939,7 @@ window.ACELYA_CATALOG = {
   },
   "takvimler-ve-zaman-olcumu": {
     "title": "Takvimler: Gün, Ay ve Yılın Pazarlığı",
-    "tagline": "Gün, ay ve yıl birbirine tam bölünmez; her takvim bu artığı bir kuralla saklar. Kuralları kur, hatalarını ölç, bir belgedeki tarihi tarihçi gibi oku.",
+    "tagline": "Bir belgedeki 26 Kânunuevvel 1341 tarihini üç takvimde izle. Günleri aynı çizgiye getir, sonra on üç günlük farkın hangi yıllarda değiştiğini bul.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8979,7 +8979,7 @@ window.ACELYA_CATALOG = {
   },
   "tarama-cizgileri-ve-ton": {
     "title": "Tarama çizgileriyle ton kurmak",
-    "tagline": "Bir çizer gölge eklemek istiyor. Aynı kalemle aynı kalınlıkta izler çizerken bir alanın uzaktan daha koyu görünmesini nasıl sağlarsın?",
+    "tagline": "Bir vazonun gölgesini tek kalemle koyulaştır. Çizgi aralarını büyütüp incele, ton değişimini kâğıtta kalan açık alanla açıkla.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9542,7 +9542,7 @@ window.ACELYA_CATALOG = {
   },
   "uslup-istatistigi-ve-yazar-tanima": {
     "title": "Üslup İstatistiği: Küçük Sözcüklerin Ele Verdiği Yazar",
-    "tagline": "Bir yazarı konusundan değil, farkında olmadan kullandığı “upon”, “ve”, “bu” gibi küçük sözcüklerden tanımak mümkün mü? Üç kuşak yöntemi gerçek kamu malı metinlerde dene ve ne zaman yanıldıklarını ölç.",
+    "tagline": "İki metinde aynı sözcüğü say. Ortak bir uzunluğa geçince sıralamanın nasıl değiştiğini gör. İmzasız bir metnin yazarını tahmin edip yöntemini sına.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9754,7 +9754,7 @@ window.ACELYA_CATALOG = {
   },
   "yapisalcilik-ve-sonrasi": {
     "title": "Yapısalcılık ve Sonrası",
-    "tagline": "Bir işaretin değeri nereden gelir ve kurallar zamanla neye dönüşür? Saussure, Lévi-Strauss, Foucault, Derrida ve Deleuze’ü karşılaştır.",
+    "tagline": "Aynı kartı taşıyan üç kişinin söz sırasını izle. Bir işaretin anlamını, bir kurumun kuralını ve o kuralın nasıl uygulandığını farklı kanıtlarla araştır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -10099,7 +10099,7 @@ window.ACELYA_CATALOG = {
   },
   "zipf-yasasi-ve-dil-istatistigi": {
     "title": "Zipf Yasası: Sözcüklerin Sıklığı, Sırası ve Maymunun Metni",
-    "tagline": "Bir metnin en sık sözcüğü, ikincisinin kabaca iki, üçüncüsünün üç katı geçer. Bu düzeni gerçek metinlerde ölç, üssünü dürüstçe kestir ve rastgele tuşlayan bir maymunun da aynı eğriyi çizip çizmediğini tart.",
+    "tagline": "Altı sözcüğü sıklıklarına göre yığ. Eşitlikleri nasıl okuyacağını öğren, ardından binlerce sözcüklük metinlerde Zipf ilişkisinin hangi aralıkta geçerli olduğunu araştır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,

@@ -296,64 +296,69 @@
   );
   add(
     "bilim-felsefesi",
-    "Başarılı çıkan iki aday",
-    "Bir gözlem iki kuramın da öngördüğü sonuçla uyuşursa hangi ayrım hâlâ açıktır?",
+    "Tek ölçüm hakkın var",
+    "Bir arabanın beş geçitte ulaşacağı hızı iki modelle tahmin ediyorsun. Hız ölçeri hangi geçide koyarsan modelleri birbirinden ayırabilirsin?",
     [
-      ["Tahmin", "İki kurgusal düzenek ilk üç geçitte aynı izi öngörür."],
-      [
-        "Yeni sınama",
-        "Dördüncü geçide kadar öngörüler çakışır. Bu noktadan sonra biri yükseliş, öteki yatay gidiş öngörür.",
-      ],
-      ["Karar", "Ayırıcı bir ölçüm, iki kuramın ortak başarılarından daha fazla bilgi taşıyabilir."],
+      ["Öngörüleri çiz", "Turkuaz çizgi her geçitte hızın saatte 10 km artacağını, sarı kesikli çizgi üçüncü geçitten sonra sabit kalacağını söylüyor."],
+      ["Bir geçit seç", "Beşinci geçitte iki modelin öngörüleri arasında saatte 20 km fark var. Beyaz halkanın merkezi ölçümü gösteriyor."],
+      ["Hata payını hesaba kat", "Gösterge 50 km/sa okuyor. Hata en fazla 2 km/sa ise hız 48 ile 52 arasında kalır. Bu koşullarda 30 öngörüsü ölçümle bağdaşmaz."],
     ],
     (g, t) => {
-      for (let i = 0; i < 5; i++) g.line(120 + i * 139, 123, 120 + i * 139, 268, "#46616c", 1);
-      let d = g.phase(t, 0, 1),
-        xa = 120 + 556 * d,
-        y = 220 - 65 * Math.min(d, 0.66);
-      let e = Math.max(0, d - 0.66);
-      g.path(
-        [
-          [120, 220],
-          [Math.min(xa, 487), y],
-          [xa, y - 163 * e],
-        ],
-        brass,
-        5,
-      );
-      g.path(
-        [
-          [120, 225],
-          [Math.min(xa, 487), y + 5],
-          [xa, y + 5],
-        ],
-        g.colors.teal,
-        3,
-      );
-      g.circle(xa, y - 163 * e, 7, brass);
-      g.circle(xa, y + 5, 6, g.colors.teal);
-      const measuredX = g.choice ? 310 : 660;
-      const measuredY = g.choice ? 198 : 120;
-      if (t > 0.22) {
-        g.circle(measuredX, measuredY, 12 + 4 * (1 - t), null, ivory, 3);
-        label(g, measuredX, measuredY - 22, "Ölçüm");
+      const gate = g.choice ? 2 : 5, v = 10 * gate;
+      const x = n => 105 + (n - 1) * 91, y = u => 278 - 3.4 * u;
+      const a = g.colors.teal, b = g.colors.gold, white = g.colors.paper;
+      g.text(76, 48, "Hız (km/sa)", 21, white);
+      g.text(287, 332, "Geçit", 19, white, "center");
+      for (let k = 1; k <= 5; k++) {
+        g.line(99, y(k * 10), 477, y(k * 10), "#365159", 1);
+        g.text(84, y(k * 10) + 6, k * 10, 18, ivory, "right");
+        g.line(x(k), 86, x(k), y(0), "#365159", 1);
+        g.text(x(k), 299, k, 20, k === gate ? white : stone, "center");
       }
-      cap(g, "Aynı gözlem dizisi  →  ayrılan öngörüler");
+      for (let j = 0; j < 2; j++) {
+        const speed = n => Math.min(10 * n, j ? 30 : 50);
+        g.ctx.save();
+        if (j) g.ctx.setLineDash([9, 9]);
+        for (let k = 1; k < 5; k++) {
+          const p = g.phase(t, .10 * (k - 1), .10 * k);
+          if (p > 0) g.line(x(k), y(speed(k)), x(k + p), y(speed(k + p)), j ? b : a, j ? 4 : 8);
+        }
+        g.line(518, 116 + 36 * j, 559, 116 + 36 * j, j ? b : a, 5);
+        g.ctx.restore();
+        g.text(572, 123 + 36 * j, j ? "Sabitlenir" : "Artar", 20, j ? b : a);
+      }
+      g.text(624, 88, gate + ". geçit", 22, white, "center");
+      const p = g.phase(t, .39, .55), h = 3.4 * 2 * g.phase(t, .6, .75);
+      const mx = x(gate), my = y(v);
+      g.line(mx, 277, mx, 277 + (my - 277) * p, white, 2);
+      g.circle(mx, 277 + (my - 277) * p, 12, null, white, 3);
+      if (p === 1) {
+        g.text(624, 205, v + " ± 2 km/sa", 25, white, "center");
+        g.line(mx - 21, my - h, mx + 21, my - h, white, 2);
+        g.line(mx - 21, my + h, mx + 21, my + h, white, 2);
+        if (h > 6) g.text(624, 240, "Aralık  " + (v - 2) + " – " + (v + 2), 21, ivory, "center");
+      }
+      if (t > .75) {
+        const w = 100 * g.phase(t, .75, .96);
+        g.line(624 - w, 253, 624 + w, 253, stone, 2);
+        if (t > .82) g.text(624, 288, g.choice ? "İkisi de uyar" : "Yalnız artış uyar", 21, a, "center");
+      }
+      cap(g, t < .55 ? "İki çizgi ilk kez hangi geçitte ayrılıyor?" : t < .8 ? "Halkanın merkezini iki öngörüyle karşılaştır." : "Modeli sınarken cihazın hata sınırını da kabul ettin.");
     },
   );
   scenes["bilim-felsefesi"].choices = {
     label: "Yeni ölçümün yeri",
     options: ["Ayrılan iz üzerinde", "Ortak iz üzerinde"],
     results: [
-      "Son geçitte yapılan ölçüm yükselen ve yatay öngörüleri ayırt edebilir.",
-      "Erken geçitteki ölçüm iki adayla da uyumludur. Aynı ölçüm hassasiyeti, başka geçitte daha ayırt edici olabilir.",
+      "Beşinci geçitteki ölçüm 50 ± 2 km/sa. Yükselişi sürdüren model aralığa giriyor. Sabit hız öngören modelin 30 km/sa değeri dışarıda.",
+      "İkinci geçitteki ölçüm 20 ± 2 km/sa. Her iki modelin de 20 km/sa öngörüsü aralığa giriyor. Ölçüm bu iki adayı ayıramıyor.",
     ],
     captions: [
       null,
       [
-        "İlk üç geçitte iki aday aynı sonucu öngörür.",
-        "Beyaz ölçüm halkasını öngörülerin çakıştığı erken geçide yerleştir.",
-        "Erken geçitteki ölçüm iki adayla da uyumludur. Aynı ölçüm hassasiyeti, başka geçitte daha ayırt edici olabilir.",
+        "Aynı modelleri ikinci geçitte karşılaştır. O noktada sarı kesikli çizgi turkuaz çizginin tam üstünden geçiyor.",
+        "Hız ölçer ikinci geçitte 20 km/sa okuyor. Bu kez iki öngörü birbirinden ne kadar uzakta?",
+        "Olası hızlar 18 ile 22 km/sa arasında. İki model de bu sınamayı geçiyor. Sonraki geçitlerde aynı hızı öngörmek zorunda değiller.",
       ],
     ],
   };
@@ -609,38 +614,69 @@
   );
   add(
     "felsefi-dusunce-deneyleri",
-    "Perdenin ardından pay seçmek",
-    "Bir toplum seçerken hangi kesimde yer alacağını henüz bilmiyorsun.",
+    "Hangi sırada olacağını bilmiyorsun",
+    "Beş kesimin paylarını görebilirsin ama kendi yerini öğrenemeyeceksin. En küçük payı yükseltmekle payları eşitlemek hep aynı seçime mi götürür?",
     [
-      ["Eşit düzen", "A düzeninde her kesimin payı 40’tır."],
-      [
-        "Başka düzen",
-        "B’de paylar sırasıyla 45, 50, 60, 75 ve 100’dür. En düşük pay ile payların birbirine uzaklığı farklı ölçülerdir.",
-      ],
-      [
-        "Yerini öğren",
-        "Perde kalkınca hangi kesimin hangi payı aldığı açılır. Kararının gerekçesini sonradan öğrendiğin yerden ayır.",
-      ],
+      ["Kuralını önceden yaz", "Açılan her sütun bir kesimin payı. Hangi kesimde olacağını bilmeden karar verirken en az alanı mı, paylar arasındaki farkı mı izleyeceksin?"],
+      ["Açılan payları karşılaştır", "Her tam pul 10 birim. İlk üç kesim dörder pul aldı. Öteki iki kesimin paylarını da görmeden bütün payların eşit olduğuna karar verebilir misin?"],
+      ["İki ölçütü ayrı tut", "Beş pay da 40. En az alan 40 birim alıyor. En yüksek ve en düşük pay arasındaki fark sıfır. Bu iki sayıyı B için de bul."],
     ],
     (g, t) => {
-      let a = g.choice ? [45, 50, 60, 75, 100] : [40, 40, 40, 40, 40];
-      a.forEach((n, i) => {
-        let x = 150 + i * 125;
-        person(g, x, 175, i % 2 ? clay : stone);
-        for (let j = 0; j < Math.round(n / 5); j++)
-          g.rect(x - 21 + (j % 4) * 12, 265 - Math.floor(j / 4) * 10, 10, 8, brass);
-        label(g, x, 292, String(n));
+      const shares = g.choice ? [45, 50, 60, 75, 100] : [40, 40, 40, 40, 40];
+      const min = shares[0], max = shares[4];
+      g.text(400, 46, "Tam pul 10  ·  Yarım pul 5  ·  Yerini bilmiyorsun", 22, ivory, "center");
+      shares.forEach((value, i) => {
+        const x = 104 + 98 * i;
+        const p = g.phase(t, i * .16, i * .16 + .15);
+        const c = i ? brass : g.colors.teal;
+        g.rect(x - 42, 76, 84, 196, "#12252e");
+        g.ctx.save();
+        g.ctx.beginPath();
+        g.ctx.rect(x - 42, 238 - p * 196, 84, p * 196);
+        g.ctx.clip();
+        for (let k = 0; k * 10 < value; k++) {
+          const y = 231 - 15 * k, width = Math.min(1, (value - 10 * k) / 10) * 68;
+          g.rect(x - 34, y - 12, width, 12, c);
+          g.line(x - 31, y - 10, x - 37 + width, y - 10, "#fff4cc", 2);
+          for (let a = 6; a < width - 1; a += 7) g.line(x - 34 + a, y - 6, x - 34 + a, y - 2, black, 1);
+        }
+        g.ctx.restore();
+        if (p < 1) {
+          const h = (1 - p) * 196;
+          g.rect(x - 42, 76, 84, h, "#724848");
+          for (let j = 0; j < 6; j++) g.rect(x - 42 + j * 14, 76, 6, h, "#92534d");
+          g.line(x - 42, 76 + h, x + 42, 76 + h, brass, 4);
+        }
+        g.text(x, 277, p === 1 ? value : "?", 26, p === 1 ? c : stone, "center");
       });
-      let p = g.phase(t, 0.1, 0.8);
-      g.rect(75, 98, (1 - p) * 650, 177, "#3a505c");
-      cap(g, "Beş kesimin payı");
+      const count = shares.filter((s, i) => t >= i * .16 + .15).length;
+      g.text(645, 113, "Açılan pay", 20, ivory, "center");
+      g.text(645, 147, count + " / 5", 26, ivory, "center");
+      if (count === 5) {
+        const y = 234 - 1.5 * min;
+        g.line(65, y, 65 + 477 * g.phase(t, .79, .95), y, g.colors.paper, 2);
+        g.text(645, 206, "En az  " + min, 22, g.colors.teal, "center");
+        if (t > .9) g.text(645, 250, "Fark  " + (max - min), 22, brass, "center");
+      }
+      cap(g, count < 5 ? "Bütün payları görmeden hangi yargıyı verebilirsin?" : "Beyaz çizgi en düşük payın hizasında.");
     },
-    ["A düzeni", "B düzeni"],
-    [
-      "Perde açılınca beş kesimin her birinde 40 görülüyor. En düşük pay da 40.",
-      "Beş pay 45, 50, 60, 75 ve 100 olarak açılıyor. En düşük pay 45’e çıkıyor ve paylar arasında fark oluşuyor.",
-    ],
   );
+  scenes["felsefi-dusunce-deneyleri"].choices = {
+    label: "Sınama",
+    options: ["A düzeni", "B düzeni"],
+    results: [
+      "A’da beş kesim de 40 alıyor. En küçük pay 40, en büyük payla farkı sıfır. Toplam 200 birim dağıtılıyor.",
+      "B’de paylar 45, 50, 60, 75 ve 100. En küçük pay 45, en büyük payla farkı 55. Toplam 330 birim dağıtılıyor.",
+    ],
+    captions: [
+      null,
+      [
+        "Yine hangi kesime düşeceğini bilmiyorsun. Bu kez yarım pul 5 birim gösteriyor.",
+        "İlk üç pay 45, 50 ve 60. Yalnız bu üçünü görmüşken 15 birimlik farkın son iki pay açılınca ne olacağını düşün.",
+        "Beş pay 45, 50, 60, 75 ve 100. A’ya göre en düşük pay 5 birim arttı. En büyük ve en küçük pay arasındaki fark ise 55 birime çıktı.",
+      ],
+    ],
+  };
   add(
     "fenomenoloji-ve-varolusculuk",
     "Açık kapıya varabilmek",
@@ -1196,86 +1232,141 @@
   );
   add(
     "sokrates-oncesi-felsefe",
-    "Kalan iz değişimi nasıl gösterir?",
-    "Odun parçasının kül ve dumanla yer değiştirmesini düşünce örneği olarak izle.",
+    "Gözden kaybolan ne?",
+    "Aynı odun parçasının yanışına iki ayrı çerçeveden bak. Gördüğün değişimle varlık hakkında vardığın sonuç arasına hangi varsayımı koydun?",
     [
-      ["Odun", "Başlangıçta gövde tek parça olarak ayırt edilir."],
-      ["İzler", "Görünüş, renk ve dağılım değişir. Gözlemci aynı odun parçasını seçmekte güçlük çeker."],
-      [
-        "Soru",
-        "Görünür değişimden varlığın yoktan doğduğu ya da yokluğa gittiği sonucu doğrudan çıkmaz. Parmenides’in itirazı bu geçişi sorgular.",
-      ],
+      ["İlk sınırı işaretle", "Kesik çizgi başlangıçtaki odunun yerini gösteriyor. Çizginin dışında kalan alanı da görebiliyorsun."],
+      ["Bir izi takip et", "Odun kararırken duman halkaları çizginin dışına taşıyor. Odunun yerinde küçük kül parçaları beliriyor."],
+      ["Savını denetle", "Odunun eski biçimi kayboldu. Bu gözlem neyin kalıcı olduğunu tek başına söylemiyor. Atomcu bir açıklama, görünmeyen parçaların yeniden düzenlendiğini öne sürer."],
     ],
     (g, t) => {
-      g.rect(246, 224, 263 * (1 - 0.8 * t), 29, "#926249", ivory);
-      if (g.choice) {
-        g.rect(234, 212, 286, 48, null, brass, 3);
-        label(g, 386, 161, "Gözlenen alan");
-      } else
-        for (let i = 0; i < 21; i++) {
-          let p = g.phase(t, i * 0.018, 0.5 + i * 0.018);
-          g.circle(279 + i * 9, 260 - p * (i % 4) * 2, 1 + 4 * p, stone);
-          if (p) g.circle(288 + i * 8 + 14 * Math.sin(i), 219 - p * (48 + i * 3), 2 + 5 * p, "#879193");
-        }
-      if (g.choice) cap(g, "Yalnız gövdenin bulunduğu alan gözleniyor.");
-      else cap(g, "Tek parça  →  dağılmış izler");
+      const narrow = g.choice === 1, burn = g.phase(t, .05, .94);
+      g.text(400, 45, narrow ? "Yalnız ilk sınırın içi" : "İlk sınır ve çevresi", 22, ivory, "center");
+      g.rect(60, 71, 680, 226, narrow ? "#12232c" : "#253e48");
+      const frame = [235, 197, 330, 91];
+      g.ctx.save();
+      if (narrow) {
+        g.ctx.beginPath();
+        g.ctx.rect(...frame);
+        g.ctx.clip();
+        g.rect(...frame, "#253e48");
+      }
+      for (let i = 0; i < 16; i++) {
+        const u = (t - .04 * i) * 1.45;
+        if (u < 0 || u >= 1) continue;
+        const x = 410 + 44 * u + (i % 2 ? 1 : -1) * (35 + 115 * u + 23 * Math.sin(8 * u + i));
+        const y = 239 - 137 * u - 16 * Math.sin(4 * u + i);
+        g.ctx.globalAlpha = Math.sin(Math.PI * u);
+        g.circle(x, y, 5 + 16 * u, "#8dabad", "#c7d6d2", 2);
+        g.circle(x + 12, y - 5, 4 + 9 * u, "#8dabad");
+      }
+      g.ctx.globalAlpha = 1;
+      for (let j = 0; j < 29; j++) {
+        const x = 254 + j * 10, h = burn * (8 + 10 * (1 + Math.sin(j * 7)));
+        g.path([[x - 9, 281], [x, 281 - h], [x + 14, 281]], null, 0, j % 2 ? stone : ivory, true);
+      }
+      if (burn < 1) {
+        g.ctx.save();
+        g.ctx.translate(400, 280);
+        g.ctx.scale(1 - burn, 1 - burn);
+        const bark = burn < .36 ? "#985436" : "#4c3931";
+        g.rect(-125, -75, 244, 75, bark, "#bc7a54", 3);
+        g.circle(119, -37, 37, bark, "#bc7a54", 3);
+        for (let i = 1; i < 5; i++) g.line(-115, -i * 15, 98, -i * 15 - 3, "#2d2525", 3);
+        g.circle(-122, -37, 37, "#e2a65f", "#6f402c", 4);
+        for (let i = 0; i < 4; i++) g.circle(-122, -37, 5 + i * 8, null, "#86513a", 2);
+        g.ctx.restore();
+      }
+      for (let j = -2; j <= 2; j++) {
+        const x = 400 + 47 * j * (1 - burn), y = 215 + 56 * burn;
+        const f = Math.sin(burn * Math.PI), h = f * (40 + 16 * Math.cos(26 * t + j * 5));
+        g.path([[x - 24 * f, y], [x - 17 * f, y - h * .5], [x + 15 * Math.sin(27 * t + j), y - h], [x + 23 * f, y]], null, 0, "#ff894d", true);
+        g.circle(x, y - 5 * f, 12 * f, "#ffd974");
+      }
+      g.ctx.restore();
+      g.ctx.save();
+      g.ctx.setLineDash([10, 7]);
+      g.rect(...frame, null, brass, 2);
+      g.ctx.restore();
+      cap(g, t < .38 ? "Kesik çizgi odunun ilk yerini gösteriyor." : narrow ? "Çizginin ötesi hakkında ne söyleyebilirsin?" : "Duman yükselirken ilk sınırı nerede aşıyor?");
     },
   );
   scenes["sokrates-oncesi-felsefe"].choices = {
     label: "Gözlem alanı",
     options: ["Gövde ve çevresi", "Yalnız gövde"],
     results: [
-      "Geniş alanda ilk gövdenin çevresindeki dağılmış izler de görülür.",
-      "Dar alanda bir iz görememek, izlerin çevrede de bulunmadığını kanıtlamaz.",
+      "Gövdenin yerinde kül, ilk sınırın üstünde duman görüyorsun. Bir biçimin ortadan kalkması, varlığın yokluğa dönüştüğünü göstermez.",
+      "Dar çerçevede kül görüyorsun. Dumanın nereye yayıldığı görünmüyor. Görüş sınırını, var olanın sınırı sayamazsın.",
     ],
     captions: [
       null,
       [
-        "Dar gözlem alanını odun gövdesinin çevresine yerleştir.",
-        "Gövde küçülürken çevreye dağılan izler bu alanın dışında kalıyor.",
-        "Dar alanda bir iz görememek, izlerin çevrede de bulunmadığını kanıtlamaz.",
+        "Aynı yanışı yalnız odunun başladığı alandan izliyorsun. Dışarıdaki koyu renk gözlem sınırını gösteriyor.",
+        "Odunun kapladığı alan daralıyor. Yükselen izler kesik çizgiye varınca görüş alanından çıkıyor.",
+        "Eski biçimin kalmadığını söyleyebilirsin. Çerçevenin dışındaki izler hakkında karar vermek için daha geniş bir gözlem gerekir.",
       ],
     ],
   };
   add(
     "yapisalcilik-ve-sonrasi",
-    "Katılımcı adı kime mikrofon verir?",
-    "Aynı adla kaydedilmiş kişilerin söz alma koşullarını incele.",
+    "Üç kart, kaç ses?",
+    "Ada, Ece ve Can aynı toplantıya katılıyor. Kartlarına bakarak kimin konuşacağını tahmin edebilir misin?",
     [
-      ["Ad", "Üç kişi de yönetmelikte “katılımcı” olarak geçer."],
-      ["Düzen", "Söz sırası ve mikrofona erişim ayrıca kurala bağlanır."],
-      [
-        "Ayrım",
-        "Sözcüğün anlam ilişkisi ile kurumun fiilî konuşma koşulları farklı araştırma soruları doğurur.",
-      ],
+      ["Kartları karşılaştır", "Üç kartta da “katılımcı” yazıyor. Bu ad onları örneğin konuklardan ayırabilir. Konuşma sırasını kartların üstünde göremezsin."],
+      ["Söz sırasını izle", "Ada’dan Ece’ye geçen mikrofonu izle. Ses izleri, bu oturumda kimlerin konuştuğunu kayda geçiriyor."],
+      ["Bir belge daha iste", "Can’ın kartı ötekilerle aynı. Konuşmadığını görebiliyorsun. Bunun nedenini anlamak için oturumun söz verme kuralını incele."],
     ],
     (g, t) => {
-      for (let i = 0; i < 3; i++) {
-        let x = 204 + i * 194;
-        person(g, x, 249, i === 1 ? clay : stone, 1.4);
-        label(g, x, 285, "Katılımcı");
-        chair(g, x + 47, 222);
+      const end = g.choice ? 2 : 1, teal = g.colors.teal;
+      const move = g.phase(t, .27, .395) + g.choice * g.phase(t, .6, .725);
+      const progress = move % 1;
+      const mic = 180 + 220 * move, height = 193 + Math.sin(progress * Math.PI) * 14;
+      let n = 0;
+      ["Ada", "Ece", "Can"].forEach((name, j) => {
+        const x = 180 + j * 220, start = j * .33;
+        const p = j <= end ? g.phase(t, start + .07, start + .27) : 0;
+        if (p > 0) n++;
+        g.rect(x - 83, 74, 166, 36, "#f2dfbb");
+        g.text(x, 99, "katılımcı", 21, black, "center");
+        person(g, x - 40, 193, j === 2 ? clay : stone, 1.25);
+        g.text(x + 28, 158, name, 21, ivory, "center");
+        g.rect(x - 84, 219, 168, 62, "#13242e");
+        if (t <= .6 || j <= end) {
+          const play = g.phase(t, start + .07, start + .27), right = x - 84 + 168 * play;
+          g.rect(x - 84, 219, 168 * play, 62, "#234a52");
+          if (play > 0 && play < 1) g.line(right, 219, right, 281, brass, 3);
+        }
+        g.line(x - 84, 250, x + 84, 250, stone, 2);
+        for (let k = 0; k < 33 * p; k++) {
+          const h = 4 + Math.abs(Math.sin(k * .33 + j) * Math.cos(k * 1.75 + j)) * 26;
+          g.line(x - 80 + k * 5, 250 - h, x - 80 + k * 5, 250 + h, teal, 3);
+        }
+        if (t > .94 && !p) g.text(x, 299, "Ses kaydı yok", 18, ivory, "center");
+      });
+      g.line(mic - 16, height - 9, mic + 11, height + 13, brass, 9);
+      g.circle(mic - 17, height - 11, 11, g.colors.paper, black, 2);
+      g.text(400, 46, "3 katılımcı  ·  " + n + " ses izi", 22, ivory, "center");
+      if (t > .6 && !g.choice) {
+        const w = g.phase(t, .66, .99) * 168;
+        g.rect(536, 219, w, 62, "#674944");
+        g.line(536, 250, 536 + w, 250, brass, 3);
       }
-      let x = 204 + (g.choice ? 388 : 194) * g.phase(t, 0.25, 0.8);
-      g.line(x, 146, x, 182, brass, 4);
-      g.circle(x, 143, 9, brass);
-      if (g.choice) cap(g, "Aynı ad  •  üç kişiye söz");
-      else cap(g, "Aynı ad  •  sınırlı söz sırası");
+      cap(g, t < .6 ? "Kartları ve oluşan ses izlerini ayrı ayrı say." : "Tutanak kimin konuştuğunu gösterir. Nedenini de söyler mi?");
     },
   );
   scenes["yapisalcilik-ve-sonrasi"].choices = {
     label: "Mikrofon sırası",
     options: ["İki kişiye veriliyor", "Üç kişi de konuşuyor"],
     results: [
-      "Üçü de katılımcı sayıldığı hâlde mikrofon yalnız iki kişiye ulaşır.",
-      "Yönetmelikteki adlar sabitken söz sırasındaki yeni kural fiilî katılımı değiştiriyor.",
+      "Ada ve Ece konuştu, Can’a mikrofon ulaşmadı. Üç kartta da “katılımcı” yazması bu oturumdaki iki sesi açıklamaya yetmiyor.",
+      "Aynı üç kartla bu kez Ada, Ece ve Can’ın ses izleri oluştu. Söz sırasındaki değişikliği ses kayıtlarında bulabiliyorsun.",
     ],
     captions: [
       null,
       [
-        "Üç üyeye de aynı ad ve birer sandalye verilir.",
-        "Yeni kural mikrofonu üçüncü üyeye de geçiriyor.",
-        "Yönetmelikteki adlar sabitken söz sırasındaki yeni kural fiilî katılımı değiştiriyor.",
+        "Aynı kişiler aynı kartları taşıyor. Bu kez oturum başkanı sırayı üçüncü kişiye kadar sürdürecek.",
+        "Mikrofon Ece’ye geldiğinde iki kaydı karşılaştır. O ana dek adlarda ya da konuşma sırasında bir fark var mı?",
+        "Can da konuştu. Üç ses izi üç kişiye söz verildiğini gösteriyor. Her birinin kararı ne ölçüde etkilediğini öğrenmek için başka kayıtlar gerekir.",
       ],
     ],
   };

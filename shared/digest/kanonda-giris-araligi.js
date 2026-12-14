@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
   "slug": "kanonda-giris-araligi",
-  "predict": "Üstteki do başladığı anda altta hangi nota çalıyor olacak?",
+  "predict": "Üstteki do başladığında altta hangi nota çalıyor olacak? İki ses kaç vuruşu paylaşacak?",
   "transfer": {
     "prompt": "Bir koroda üç grup aynı sekiz vuruşluk cümleye ikişer vuruş arayla giriyor. Üç grubu birden kaç vuruş boyunca duyarsın?",
     "answer": "Üçüncü grup başladığında ilk grup dört vuruşu tamamlamıştır. İlk grubun cümlesi bitene kadar dört vuruş daha geçer. Üç sesin üst üste geldiği bölüm bu dört vuruştur."
@@ -10,84 +10,89 @@ window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir prova odasında iki çalgıcı aynı üç notalık cümleyi paylaşır. Kanondaki iki ses aynı ezgiyi çalarken ikinci girişin yerini kaydırmak üst üste duyulan bölümü nasıl değiştirir?",
-  "hook": "Kanondaki iki ses aynı ezgiyi çalarken ikinci girişin yerini kaydırmak üst üste duyulan bölümü nasıl değiştirir?",
-  "bigIdea": "Üç vuruşluk öncü cümleden bir vuruş geçince izleyici ses girer. Geriye birlikte duyulacak iki vuruş kalır. Geç gelen üst ses ilk çizginin son vuruşunu paylaşır. Ortak süre 0,4 saniyeye iner.",
+  "tagline": "İki çalgı, tek ezgi. İkinci çalgının girişini bir vuruş geciktir. Hangi notaların birlikte duyulduğunu bul ve ortak süreyi ölç.",
+  "hook": "Sen do, re, mi diye söylerken arkadaşın aynı ezgiye senin re notanda katılıyor. Bir dahaki denemede mi notasını bekliyor. Birlikte söylemek için kaç vuruşunuz kaldı?",
+  "bigIdea": "Kanonda bir ses ezgiyi başlatır, diğeri onu belirli bir gecikmeyle izler. Üçer notalık bu iki cümlede beklediğin her vuruş, birlikte çalabileceğin süreden bir vuruş eksiltir.",
   "story": [
-    "Bir prova odasında iki çalgıcı aynı üç notalık cümleyi paylaşır. İkinci çalgıcı cümleyi bir oktav yukarıdan tekrar eder. Şef iki denemede farklı bir giriş işareti verecek. İlk ses susmadan önce ikincinin kaç vuruş boyunca ona eşlik ettiğini dinleyip say.",
-    "“İlk ses do–re–mi. Üstteki do–re–mi ilk sesin re notasına denk gelecek biçimde girer.” “Üstteki do bu kez alttaki mi ile aynı anda girer. Her vuruş yine 0,4 saniyedir.” Cümlelerin iç aralıkları ve süreleri aynı kaldığı halde giriş gecikmesi arttığı için paylaşılan zaman bir vuruş kısalmıştır. Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz."
+    "Masaya iki elini koy. Sol elinin üç parmağıyla sırayla do, re, mi seslerini temsil et. Sol elin re’ye geldiğinde sağ elin do ile başlasın. İki elin aynı anda masaya değdiği anları say. Bitirdiğinde sağ elinin son parmağı bir an tek başına kalacak.",
+    "Bir kez daha dene. Sağ elini bu kez sol elin mi’ye ulaşıncaya kadar beklet. Her iki el yine üçer kez masaya vurdu. Peki iki elin birlikte vurduğu kaç an kaldı? Altı ayrı notayı saymak sana bunu söyleyemez. Hangi iki notanın aynı anda başladığını da bilmen gerekiyor.",
+    "Bir kanonu dinlerken kulağını iki türlü kullanabilirsin. Bir çalgıyı başından sonuna izlersen ezginin nasıl tekrarlandığını duyarsın. Her vuruşta iki çalgıya birden kulak verirsen aynı ezgiden doğan farklı ses çiftlerini yakalarsın. Çizimi durdur ve bir sütunu yukarıdan aşağıya oku."
   ],
   "core": [
     {
-      "heading": "Giriş gecikmesi",
-      "body": "İzleyici sesin başlangıcıyla öncü sesin başlangıcı arasındaki süre. İkinci giriş birinci sesin ikinci vuruşuna rastlar. İki çizgi iki vuruş boyunca örtüşür. Üç vuruşluk öncü cümleden bir vuruş geçince izleyici ses girer. Geriye birlikte duyulacak iki vuruş kalır."
+      "heading": "Beklediğin vuruşu da say",
+      "body": "Öncü ses ilk vuruşta başlıyor. İzleyen ses bir vuruş beklerse ikinci vuruşta, iki vuruş beklerse üçüncüde girer. Gecikmeyi bulmak için girişlerin sıra numaralarını birbirinden çıkar. İki diye sayarken başlamak bir vuruş beklemek demektir."
     },
     {
-      "heading": "Kanon",
-      "body": "Bir sesin sunduğu ezgiyi başka bir sesin belirli bir gecikmeyle izlediği düzen. Geç gelen üst ses ilk çizginin son vuruşunu paylaşır. Ortak süre 0,4 saniyeye iner. Cümlelerin iç aralıkları ve süreleri aynı kaldığı halde giriş gecikmesi arttığı için paylaşılan zaman bir vuruş kısalmıştır."
+      "heading": "Aynı ezgiyi yukarıdan söylemek",
+      "body": "Her çalgı önce do’dan re’ye, ardından re’den mi’ye çıkıyor. Üst çalgının bütün notaları alttakilerin bir oktav yukarısında. Onu kanondaki ikinci ses olarak tanımana yardım eden şey, ezginin adımlarını ve ritmini gecikmeyle yinelemesi."
     },
     {
-      "heading": "Örtüşme süresi",
-      "body": "İki ses çizgisinin aynı zaman aralığında birlikte sürdüğü bölümün uzunluğu. Üç vuruş gecikmeyi çıkardıktan sonra ilk sesin kalan bölümünü say. Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz."
+      "heading": "Dikey çizginin anlattığı",
+      "body": "İkinci ses ilkinden bir vuruş sonra girerse üstteki do alttaki re ile çalınır. Sonraki vuruşta üstte re, altta mi var. İki çizgi iki ses çiftini bağlıyor. Atölyedeki her nota tam 0,4 saniye sürdüğünden bu beraberlik 0,8 saniye sürer."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Animasyonda birlikte çalınan notaları bağlantı çizgilerinden bul. Alttaki icralar aynı cümleyi daha hızlı çalıyor. Süreyi hesaplarken bu kayıtlarda bir vuruşun 0,4 saniye olduğunu kullan.",
     "experiments": [
       {
-        "title": "Bir vuruş sonra · ilk okuma",
-        "predict": "Kanondaki iki ses aynı ezgiyi çalarken ikinci girişin yerini kaydırmak üst üste duyulan bölümü nasıl değiştirir?",
-        "do": "“Bir vuruş sonra” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "İkinci giriş birinci sesin ikinci vuruşuna rastlar. İki çizgi iki vuruş boyunca örtüşür.",
-        "explain": "Üç vuruşluk öncü cümleden bir vuruş geçince izleyici ses girer. Geriye birlikte duyulacak iki vuruş kalır."
+        "title": "İlk ortak notayı yakala",
+        "predict": "Bir vuruş bekleyen çalgı alttaki hangi sesle birlikte girecek?",
+        "do": "Bir vuruş sonra seçeneğini aç. Üstteki ilk çubuğun sol kenarından aşağı bak.",
+        "observe": "Üstte do, altta re aynı anda başlıyor. Bir sonraki sütunda üstte re, altta mi var.",
+        "explain": "İki çalgının da duyulduğu iki sütun buldun. Her biri 0,4 saniye sürdüğüne göre ortak süre 0,8 saniye.",
+        "id": "deney-bir-vurus-sonra-ilk-okuma"
       },
       {
-        "title": "İki vuruş sonra · karşılaştırma",
-        "predict": "“İki vuruş sonra” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? İkinci giriş birinci sesin ikinci vuruşuna rastlar. İki çizgi iki vuruş boyunca örtüşür.",
-        "do": "“İki vuruş sonra” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Geç gelen üst ses ilk çizginin son vuruşunu paylaşır. Ortak süre 0,4 saniyeye iner.",
-        "explain": "Cümlelerin iç aralıkları ve süreleri aynı kaldığı halde giriş gecikmesi arttığı için paylaşılan zaman bir vuruş kısalmıştır."
+        "title": "Tek başına kalan notalar",
+        "predict": "İkinci giriş için iki vuruş beklersen üst ezginin hangi notalarını yalnız duyarsın?",
+        "do": "İki vuruş sonra seçeneğinde alttaki mi’nin sağ ucundan yukarı bir çizgi çek.",
+        "observe": "Üstteki re ve mi bu çizginin sağında. Alttaki ses sustuktan sonra ikisini tek başına duyarsın.",
+        "explain": "Giriş iki vuruş gecikince üst sesin son iki vuruşu yalnız kalır. İkinci çalgı ezgiyi yetiştirmek için hızlanmıyor.",
+        "id": "deney-iki-vurus-sonra-karsilastirma"
       },
       {
-        "title": "Örtüşme süresi · sınır",
-        "predict": "Birinci sesin mi’siyle aynı anda üstte hangi nota başlar?",
-        "do": "Alt sesteki üçüncü başlangıçta her iki icranın üst çizgisine bak. Nota adlarını kendi sırasında say.",
-        "observe": "Bir vuruş gecikmede alttaki mi ile üstteki re, iki vuruş gecikmede alttaki mi ile üstteki do birlikte başlar.",
-        "explain": "Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz."
+        "title": "Boş sütunu açıkla",
+        "predict": "Bir vuruş gecikmeli icra neden iki saniyelik cetvelin sonuna kadar uzanmıyor?",
+        "do": "Yan yana görünümde iki kaydın son notasının nerede bittiğine bak. Beşinci vuruşu bul.",
+        "observe": "İlkinde dört vuruş sonunda sesler kesiliyor. İkincisinde beşinci vuruşta üstteki mi sürüyor.",
+        "explain": "İki kaydı aynı cetvelde görmek için uzun olanın süresini kullandık. İlkinde en sağdaki boşluk ek bir nota sayılmaz.",
+        "id": "deney-ortusme-suresi-sinir"
       }
     ]
   },
   "wow": [
     {
-      "title": "Bir vuruş sonra",
-      "body": "İkinci giriş birinci sesin ikinci vuruşuna rastlar. İki çizgi iki vuruş boyunca örtüşür. Üç vuruşluk öncü cümleden bir vuruş geçince izleyici ses girer. Geriye birlikte duyulacak iki vuruş kalır."
+      "title": "Altı nota, dört başlangıç",
+      "body": "İlk icrada iki çift aynı anda başlıyor. Elinde altı nota olmasına rağmen çalmaya başlanan anları sayarsan yalnız dört ayrı zaman bulursun."
     },
     {
-      "title": "İki vuruş sonra",
-      "body": "Geç gelen üst ses ilk çizginin son vuruşunu paylaşır. Ortak süre 0,4 saniyeye iner. Cümlelerin iç aralıkları ve süreleri aynı kaldığı halde giriş gecikmesi arttığı için paylaşılan zaman bir vuruş kısalmıştır."
+      "title": "Sırayı tersine çevir",
+      "body": "Önce üstteki çalgı girse de bir vuruşluk gecikmede ortak süre yine iki vuruş olur. Bu kez ilk eşleşmede re yukarıda, do aşağıda kalır."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz."
+      "title": "İki çizgi yeter mi?",
+      "body": "Bir çalgıcı notayı erken keserse sesler birlikte başlayabilir ama bütün vuruşu paylaşmaz. Başlangıçların yanı sıra bitişlere de bakmak gerekir."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte giriş gecikmesi",
-    "prompt": "Beş vuruş süren bir cümleyi izleyici ses üç vuruş sonra başlatıyor. İlk cümle bitene kadar kaç vuruş paylaşılır?",
+    "title": "Son notayı kim taşıyor?",
+    "prompt": "İki çalgı da beş vuruşluk aynı cümleyi birer kez çalıyor. İkincisi üç vuruş bekliyor. Bir vuruş yarım saniyeyse birlikte ve toplam ne kadar çalarlar?",
     "steps": [
-      "İlk sesin ardışık beş vuruşluk süresini bir şerit halinde düşün.",
-      "Üç vuruş gecikmeyi çıkardıktan sonra ilk sesin kalan bölümünü say."
+      "İlk çalgı 1’den 5’e kadar çalar. İkincisi 4’te girer, 8’in sonunda susar.",
+      "Ortak sütunlar 4 ve 5. İki vuruş yarımşar saniyeden bir saniye eder.",
+      "İlk sesten son sesin bitimine kadar sekiz vuruş geçti. Toplam süre dört saniye."
     ],
-    "result": "İki ses ilk cümle bitene kadar iki vuruş birlikte duyulur."
+    "result": "Bir saniye birlikte çaldılar. Tek tek süreleri toplarsan beş saniye bulursun, çünkü birlikte çaldıkları bir saniyeyi iki kere saymış olursun."
   },
   "misconceptions": [
     {
       "myth": "İkinci ses geç girerse ezgiyi tamamlamak için hızlanmalıdır.",
-      "truth": "Üç vuruşluk öncü cümleden bir vuruş geçince izleyici ses girer. Geriye birlikte duyulacak iki vuruş kalır. İki ses ilk cümle bitene kadar iki vuruş birlikte duyulur."
+      "truth": "İkinci çalgıcı aynı tempoyu sürdürüp öncüden sonra bitirebilir. Geç girişte tek başına duyduğun iki nota bunun örneği."
     },
     {
       "myth": "Oktav farkı tek başına iki sesin giriş zamanını belirler.",
-      "truth": "Cümlelerin iç aralıkları ve süreleri aynı kaldığı halde giriş gecikmesi arttığı için paylaşılan zaman bir vuruş kısalmıştır. Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz."
+      "truth": "İki icrada da izleyen çalgı bir oktav yukarıdan çalıyor. Buna rağmen ilk do birinde re ile, ötekinde mi ile başlıyor."
     }
   ],
   "glossary": [
@@ -120,39 +125,39 @@ window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
       "Örtüşme süresi"
     ],
     "body": [
-      "“Kanonda ikinci ses ne zaman girer?” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Beş vuruş süren bir cümleyi izleyici ses üç vuruş sonra başlatıyor. İlk cümle bitene kadar kaç vuruş paylaşılır? Üç vuruş gecikmeyi çıkardıktan sonra ilk sesin kalan bölümünü say. Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz."
+      "Bir koro kaydında önce tek bir sesi, sonra onun izleyicisini mırıldan. Aynı anda duydukları perdeleri her vuruş için bir sütuna yaz. Bu dikey okumayı iki ayrı ezgi çizgisiyle birlikte yürütmek, kontrpuan incelemesine ilk adım olabilir. Seslerden biri susarsa sütununa bir boşluk bırak."
     ]
   },
   "quiz": [
     {
-      "question": "“Bir vuruş sonra” ile “İki vuruş sonra” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Öncü üçüncü vuruşta mi’ye geldiğinde izleyen do’ya başlıyor. Gecikme ne kadar?",
       "options": [
-        "İkinci ses geç girerse ezgiyi tamamlamak için hızlanmalıdır",
-        "Geç gelen üst ses ilk çizginin son vuruşunu paylaşır. Ortak süre 0,4 saniyeye iner.",
-        "Oktav farkı tek başına iki sesin giriş zamanını belirler"
+        "Bir vuruş",
+        "İki vuruş",
+        "Üç vuruş"
       ],
       "answer": 1,
-      "explanation": "Cümlelerin iç aralıkları ve süreleri aynı kaldığı halde giriş gecikmesi arttığı için paylaşılan zaman bir vuruş kısalmıştır."
+      "explanation": "Öncü ilk vuruşta başladı. Üçüncü vuruşa gelene dek iki vuruş geçti."
     },
     {
-      "question": "İzleyici sesin başlangıcıyla öncü sesin başlangıcı arasındaki süre Bu tanım hangi terime ait?",
+      "question": "İki vuruşu paylaşan çalgılar her vuruşu 0,4 saniye tutarsa ortak süre nedir?",
       "options": [
-        "Kanon",
-        "Örtüşme süresi",
-        "Giriş gecikmesi"
-      ],
-      "answer": 2,
-      "explanation": "Giriş gecikmesi bu örnekte şöyle izlenebilir: İkinci giriş birinci sesin ikinci vuruşuna rastlar. İki çizgi iki vuruş boyunca örtüşür."
-    },
-    {
-      "question": "Beş vuruş süren bir cümleyi izleyici ses üç vuruş sonra başlatıyor. İlk cümle bitene kadar kaç vuruş paylaşılır?",
-      "options": [
-        "İki ses ilk cümle bitene kadar iki vuruş birlikte duyulur.",
-        "Oktav farkı tek başına iki sesin giriş zamanını belirler.",
-        "İkinci ses geç girerse ezgiyi tamamlamak için hızlanmalıdır."
+        "0,8 saniye",
+        "1,2 saniye",
+        "1,6 saniye"
       ],
       "answer": 0,
-      "explanation": "İlk sesin ardışık beş vuruşluk süresini bir şerit halinde düşün. Üç vuruş gecikmeyi çıkardıktan sonra ilk sesin kalan bölümünü say."
+      "explanation": "İki ortak vuruşun her biri 0,4 saniye sürdüğünden toplam 0,8 saniye eder."
+    },
+    {
+      "question": "Üçer vuruşluk iki cümlede izleyen üç vuruş beklerse ne olur?",
+      "options": [
+        "Bir vuruşu paylaşırlar",
+        "Son nota uzar",
+        "Biri susarken öteki başlar"
+      ],
+      "answer": 2,
+      "explanation": "Öncü üçüncü vuruşun sonunda bitirir. İzleyen dördüncü vuruşta başlar."
     }
   ],
   "next": [
@@ -179,5 +184,17 @@ window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında motif bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Bir vuruş sonra": {
+      "at": 500,
+      "question": "Üstteki re duyulurken aşağıda hangi notayı buluyorsun?",
+      "description": "Üçüncü sütunda üstte re, altta mi var. Önceki sütunla birlikte iki bağlantı görünüyor."
+    },
+    "İki vuruş sonra": {
+      "at": 500,
+      "question": "Üstteki do ile alttaki mi’den sonra bir bağlantı daha kurulabilir mi?",
+      "description": "Üçüncü sütunda üstteki do alttaki mi ile eşleşiyor. Alttaki ezginin son notasına geldik."
+    }
+  }
 };

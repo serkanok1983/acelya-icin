@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Karar ve Bilişsel Yanlılıklar: İnsanlar Gerçekte Nasıl Seçer?</title>
-<meta name="description" content="Kesin 3000 mü, %80 olasılıkla 4000 mü? Klasik karar problemlerini kendin yanıtla, seçimini 1979'daki oranlarla karşılaştır; sonra beklenen faydanın ve beklenti kuramının bu seçimleri nasıl açıkladığını sına.">
+<meta name="description" content="Bir çark 3.000 puanı garanti ediyor, öteki 4.000 puan verebiliyor. Kazanma şansları dörtte bire inince fikrini hangi ayrıntı değiştirir?">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -99,7 +99,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="karar-ve-bilissel-yanliliklar">
 <main class="app-content">
 <h1>Karar ve Bilişsel Yanlılıklar</h1>
-<p class="hint">Karar kuramının iki yüzü vardır. Normatif kuram, tutarlı bir karar vericinin nasıl seçmesi gerektiğini söyler: beklenen faydayı en büyük yapan seçeneği. Betimleyici araştırma ise insanların gerçekte nasıl seçtiğini ölçer. Bu sayfada önce klasik problemleri kendin yanıtlayacaksın; yanıtın, problemi ilk yayımlayan çalışmadaki oranların yanında görünecek. Sonra beklenen faydanın neden icat edildiğini (St. Petersburg paradoksu), beklenti kuramının hangi kalıpları hangi parametrelerle ürettiğini, bu bulguları farklı yorumlayan okulları ve bulguların tekrar sınamalarında nasıl dayandığını göreceksin. Sayfa yatırım ya da para tavsiyesi vermez.</p>
+<p class="hint">İki çarktan birini seç. Her ikisinde de kazanma olasılığını dörtte bire indirdiğinde seçiminin değişip değişmediğini ve nedenini düşün.</p>
 
 <div class="kb-tabs" role="tablist" aria-label="Karar ve yanlılık bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-sec" role="tab" aria-controls="panel-sec" aria-selected="true" tabindex="0">01 · Seçimlerin</button>
@@ -509,7 +509,7 @@ function pairCheck(pair) {
     : 'Seçimlerin (' + you + ') aynı sonuçlar arasında farklı. "200 kişi kurtulur" ile "400 kişi ölür" 600 kişilik bir salgında aynı durumdur; yalnız başvuru noktası değişti. Özgün gruplarda çoğunluk kazanç anlatımında kesin olanı (%72), kayıp anlatımında kumarı (%78) seçti.';
   const eu = 'Beklenen fayda kuramında, u(0) = 0 alınırsa, iki problemdeki seçim de aynı karşılaştırmaya iner: ' + P.ineq + '. ';
   return ok ? eu + 'İki problemde aynı yönü seçtin (' + you + '): uygun bir fayda fonksiyonu seçimlerini açıklayabilir.'
-    : eu + 'Seçimlerin (' + you + ') bu karşılaştırmayı bir problemde bir yöne, ötekinde öbür yöne çeviriyor: hiçbir fayda fonksiyonu ikisini birden açıklayamaz. Özgün çalışmada da çoğunluk böyle seçti; bu bir aritmetik hata değil, bağımsızlık aksiyomunun çiğnenmesidir.';
+    : eu + 'Seçimlerin (' + you + ') iki farklı yöne işaret ediyor. İki seçeneği de eşit görmediğini ve sonuçlara verdiğin değerin sabit kaldığını varsayarsak bu tercih değişimini beklenen fayda modeli açıklayamıyor. Karar verirken hangi ayrıntı sana daha önemli geldi?';
 }
 function secRender() {
   document.querySelectorAll('#secCards .kb-opt').forEach((b) => b.setAttribute('aria-pressed', String(answers[b.dataset.q] === Number(b.dataset.i))));

@@ -186,40 +186,77 @@
   }
   scene(
     "sinema-dili-ve-kurgu",
-    "Tekerlek hangi yöne dönüyor?",
-    "Sekiz özdeş çubuğu olan bir tekerleği iki biçimde izle.",
+    "İleri dönen teker neden geri gider?",
+    "Sekiz çubuğun arasındaki açı 45°. Teker iki kare arasında saat yönünde 40° dönüyor. Üstteki işaretin yanından hangi çubuk geçiyor?",
     [
-      ["Dönüş", "Soldaki tekerlek iki kamera karesi arasında 40° ilerler. Çubuklar arasındaki açı 45°’dir."],
-      [
-        "Örnekleme",
-        "Sağda yalnız örneklenen açılar çizilir. Yeni çubuk, önceki çubuğun 5° gerisinde görünür.",
-      ],
-      [
-        "Ayırt et",
-        "Tek bir çubuğu boya. O çubuğun rengini izleyince birbirine benzeyen komşularını ayırt edebilirsin.",
-      ],
+      ["Önce ara hareket", "Solda çubukları dönüş boyunca izle. Sağda kamera yalnızca sayacın ilerlediği anları gösteriyor."],
+      ["İki kareyi eşleştir", "Sağdaki kesik çizgiler önceki kareyi gösteriyor. Tekerin tepesine bak. Yeni çubuk eski izin solunda mı, sağında mı?"],
+      ["Bir ipucu ekle", "En yakın iki izi eşleştirince desen 5° geri kayar. Tek bir çubuğu boyarsan o çubuğun gerçekten gittiği 40°’yi izleyebilirsin."],
     ],
     (g, t) => {
-      const n = 14 * t,
-        k = Math.floor(n),
-        step = (40 * Math.PI) / 180;
-      [n, k].forEach((f, i) => {
-        const x = 219 + i * 363;
-        wheel(g, x, 182, 103, f * step);
-        if (g.choice) {
-          const a = f * step;
-          g.line(x, 182, x + 94 * Math.cos(a), 182 + 94 * Math.sin(a), g.colors.teal, 7);
+      const c = g.ctx, {paper, teal, gold, coral} = g.colors;
+      const time = 9 * t, sample = Math.floor(time), marked = g.choice === 1;
+      const angle = 40 * Math.PI / 180;
+      for (const x of [222, 578]) {
+        const camera = x > 400;
+        const tint = c.createRadialGradient(x, 167, 20, x, 167, 165);
+        tint.addColorStop(0, "#315062");
+        tint.addColorStop(1, "#101e29");
+        g.rect(x - 176, 23, 352, 318, tint);
+        g.text(x, 54, camera ? "Kamera · " + (sample + 1) + ". kare" : "Kesintisiz dönüş", 20, paper, "center");
+        g.circle(x, 179, 107, "#172935", "#667785", 2);
+        g.circle(x, 179, 98, "#0b1926", "#b08356", 8);
+        g.circle(x, 179, 102, null, "#eed3a0");
+        c.save();
+        c.lineCap = "butt";
+        for (let k = 0; k < 72; k++) {
+          const a = k * Math.PI / 36;
+          const outer = k % 9 === 0 ? 117 : 111;
+          g.line(x + 108 * Math.cos(a), 179 + 108 * Math.sin(a),
+            x + outer * Math.cos(a), 179 + outer * Math.sin(a), k % 9 === 0 ? paper : "#778d92", 1.5);
         }
-        g.text(x, 317, i ? "Kamera karesi" : "Sürekli dönüş", 20, g.colors.paper, "center");
-      });
-      film(g, "Kare başına 40°  ·  Çubuklar arası 45°");
+        c.restore();
+        g.path([[x-7, 63], [x+7, 63], [x, 74]], null, 0, teal, true);
+        for (let k = 0; k < 8; k++) {
+          c.save();
+          c.translate(x, 179);
+          c.rotate((camera ? sample : time) * angle + k * Math.PI / 4);
+          const colored = marked && k === 0;
+          if (camera && sample > 0) {
+            c.save();
+            c.rotate(-angle);
+            c.setLineDash([5, 4]);
+            g.line(0, -37, 0, -93, colored ? coral : "#96abb8", colored ? 4 : 2);
+            c.restore();
+          }
+          g.path([[-5, -14], [-2, -94], [2, -94], [5, -14]], null, 0, colored ? coral : gold, true);
+          if (colored) {
+            g.circle(0, -80, 10, coral, paper);
+            g.circle(0, -80, 3, "#5e2620");
+          }
+          c.restore();
+        }
+        for (const [r, color] of [[21,"#71432a"],[17,gold],[11,"#101e29"],[5,paper]])
+          g.circle(x, 179, r, color);
+        g.text(x, 322, camera ? (sample ? (marked ? "Boyalı çubuk  +40°" : "En yakın iz  −5°") : "İlk poz") : "Her kare aralığında  +40°", 18, marked && camera ? coral : paper, "center");
+      }
+      g.line(400, 52, 400, 322, "#466274", 1);
+      film(g, marked ? "Halkalı işaret tek bir çubuğa bağlı" : "Kesik çizgiler önceki kareyi gösteriyor");
     },
     ["Özdeş çubuklar", "Bir çubuğu boya"],
     [
-      "Tekerlek iki kare arasında 40° ilerlerken bir sonraki çubuk, öncekinin 5° gerisinde beliriyor. Özdeş çubuklar dönüşü ters yöndeymiş gibi gösterebiliyor.",
-      "Renkli çubuğu iki kare arasında yeniden tanımak mümkün. Aynı çubuğu izlediğinde 40° ileri gittiği görülüyor.",
+      "Sağda her çubuğun eski yerine en yakın yeni iz 5° geride kaldı. Saat yönünde 40° ilerleyen tekerin yan çubuğunu izleyince desen ters yöne gidiyor gibi göründü.",
+      "Halkalı çubuğun yeri her yeni karede saat yönünde 40° değişti. Hemen geride görünen çubuk başka bir çubuk. Boya, iki kare arasında aynı parçayı bulmayı sağladı.",
     ],
   );
+  scenes["sinema-dili-ve-kurgu"].choices.captions = [
+    null,
+    [
+      "Halkalı çubuğu izle. Tekerin hızı ve kameranın kare aralığı ilk denemeyle aynı.",
+      "Kesik kırmızı çizgi önceki karede boyalı çubuğun yeriydi. Yeni karede halka o çizgiden hangi yönde uzaklaştı?",
+      "Halka saat yönünde 40° ilerledi. Önceki izin 5° gerisinde kalan ise işaretsiz komşu çubuk.",
+    ],
+  ];
   scene(
     "belgesel-ve-deneysel-sinema",
     "Kadrajın dışında kim kaldı?",
@@ -334,58 +371,112 @@
       ],
     ],
   };
+  // İki bağımsız hareketin başlangıçları değişir. Son poz ikisinde de aynı.
+  function gesture(g, x, side, progress) {
+    const c = g.ctx, skin = side > 0 ? "#f3c180" : "#d1b396",
+      sleeve = side > 0 ? "#ae4640" : "#725669", ink = "#152431";
+    c.save();
+    c.translate(x, 121);
+    c.scale(side, 1);
+    // Profil, gömlek yakası ve kostüm.
+    c.fillStyle = skin;
+    c.beginPath();
+    c.moveTo(-19, 52);
+    c.lineTo(-14, 10);
+    c.bezierCurveTo(-33, -48, 22, -54, 27, -14);
+    c.lineTo(35, 0);
+    c.lineTo(27, 2);
+    c.quadraticCurveTo(29, 22, 13, 21);
+    c.lineTo(15, 53);
+    c.closePath();
+    c.fill();
+    g.circle(-21, -9, 29, ink);
+    g.circle(-5, -31, 24, ink);
+    g.circle(17, -32, 14, ink);
+    g.circle(-43, -27, 19, ink);
+    g.circle(0, 1, 8, skin);
+    g.circle(0, 8, 4, "#fff2b1");
+    g.line(14, -14, 23, -15, ink, 2);
+    g.circle(21, -8, 2.5, ink);
+    g.line(22, 9, 27, 8, "#8f3941", 2);
+    g.path([[-14, 29], [17, 35], [42, 114], [31, 159], [-75, 159], [-67, 80], [-44, 46]], null, 0, sleeve, true);
+    g.path([[-22, 28], [17, 35], [20, 73]], null, 0, "#fce5b7", true);
+    g.path([[-43, 44], [-18, 29], [21, 88], [-24, 64]], null, 0, "#511f31", true);
+    g.circle(27, 99, 3, "#fce5b7");
+    // İki dönme hareketi dirsekle bileği her karede bitişik tutar.
+    const eased = progress * progress * (3 - 2 * progress);
+    const elbowX = -28 + 77 * Math.sin(.2 + .97 * eased);
+    const elbowY = 64 + 77 * Math.cos(.2 + .97 * eased);
+    g.line(-28, 64, elbowX, elbowY, ink, 39);
+    g.line(-28, 64, elbowX, elbowY, sleeve, 34);
+    g.circle(elbowX, elbowY, 17, sleeve);
+    c.translate(elbowX, elbowY);
+    c.rotate(-.22 - .94 * eased);
+    g.line(0, 0, 70, 0, ink, 30);
+    g.line(0, 0, 70, 0, sleeve, 26);
+    g.rect(56, -13, 12, 26, "#fff2b1");
+    g.rect(68, -7, 18, 14, skin);
+    c.translate(86, 0);
+    c.rotate(-.42 * eased);
+    g.circle(0, 0, 11, skin);
+    for (let i = 0; i < 4; i++) g.line(4, i * 5 - 7, 26 - Math.abs(i - 1) * 4, i * 7 - 10, skin, 4);
+    g.line(0, -7, 10, -19, skin, 5);
+    c.restore();
+  }
   scene(
     "film-cozumleme-atolyesi",
-    "Aynadaki ikinci kişi",
-    "Aynanın kenarı kadraja girdiğinde gördüğün ikinci yüzü nasıl açıklarsın?",
+    "İki el, tek hareket mi?",
+    "Bir sahne taslağında karşılıklı iki profil görüyorsun. İkinci görüntüyü açıklamak için yüzlerin benzerliğinden başka hangi ipucunu ararsın?",
     [
-      ["Yakın plan", "İki yüz görünür. Kadraj bunların iki ayrı bedene ait olup olmadığını söylemez."],
-      ["Geri çekil", "Kamera uzaklaşınca ayna çerçevesi iki görünümün arasına girer."],
-      [
-        "Sına",
-        "Elin ve yansımanın eşzamanlı hareketi ayna yorumunu güçlendirir. Çerçeve ve eşzamanlılık gözlenebilir iki ayrı izdir.",
-      ],
+      ["Kadrajı aç", "Kamera geri çekilirken sağdaki çerçeveye bak. Bunun bir ayna olabileceğini düşündüren ayrıntı hangisi?"],
+      ["Başlangıcı yakala", "İki elin kalkmaya başladığı anları karşılaştır. Aşağıdaki şeritler yalnızca ellerin hareket ettiği süreleri kaydediyor."],
+      ["Son pozu sorgula", "İki el birlikte kalktı ve birlikte durdu. Bu zamanlama bir aynayla uyumlu. Aynı hareketi prova eden iki kişi de böyle görünebilir."],
     ],
     (g, t) => {
-      let ctx = g.ctx,
-        p = g.phase(t, 0.18, 0.88),
-        s = 1.65 - 0.65 * p;
-      ctx.save();
-      ctx.translate(400, 185);
-      ctx.scale(s, s);
-      ctx.translate(-400, -185);
-      room(g);
-      g.rect(408, 48, 222, 236, "#75939e", "#bb925e", 9);
-      actor(g, 352, 307, 2.05, g.colors.coral, 1, g.phase(t, 0.32, 0.9));
-      actor(g, 470, 307, 2.05, "#ac8276", -1, g.phase(t, g.choice ? 0.69 : 0.32, g.choice ? 1 : 0.9));
-      g.path(
-        [
-          [418, 136],
-          [487, 64],
-        ],
-        "#a9bdc1",
-        2,
-      );
-      ctx.restore();
-      film(g, g.choice ? "İki görünüm • geciken jest" : "Aynı jest • iki görünüm");
+      const c = g.ctx, second = g.choice ? .61 : .32;
+      const scale = 1 + .14 * (1 - g.phase(t, .01, .31));
+      c.save();
+      c.beginPath();
+      c.rect(0, 23, 800, 257);
+      c.clip();
+      c.translate(400, 140);
+      c.scale(scale, scale);
+      c.translate(-400, -140);
+      const glow = c.createRadialGradient(340, 140, 30, 340, 140, 360);
+      glow.addColorStop(0, "#eeaf69");
+      glow.addColorStop(1, "#442333");
+      g.rect(0, 0, 800, 290, glow);
+      for (let x = 0; x < 800; x += 28) g.line(x, 0, x, 280, "#5422332a", 3);
+      g.rect(400, 39, 250, 253, "#6c8e97", "#492932", 14);
+      g.rect(400, 39, 250, 253, null, "#fabd6d", 8);
+      for (const x of [400, 650]) g.circle(x, 39, 9, "#ffe6a6", "#5b392e", 2);
+      gesture(g, 274, 1, g.phase(t, .32, .62));
+      gesture(g, 526, -1, g.phase(t, second, second + .3));
+      for (const x of [565, 581, 630]) g.line(x, 47, x - 152, 262, "#fff9de30", x === 565 ? 15 : 4);
+      c.restore();
+      for (const [y, label, start, color] of [[297,"Sol",.32,"#f5b563"],[324,"Sağ",second,"#8edbe4"]]) {
+        g.text(106, y+6, label, 17, color);
+        g.rect(162, y-4, 533, 8, "#394b57");
+        g.rect(162 + 533 * start, y - 5, 533 * .3 * g.phase(t, start, start + .3), 10, color);
+      }
+      g.line(162 + 533 * t, 286, 162 + 533 * t, 336, "#ffeed5", 2);
+      film(g, "Elleri izle  ·  Hareket ne zaman başladı?");
     },
+    ["Eşzamanlı", "İkincisi gecikiyor"],
+    [
+      "Şeritlerin iki ucu da hizalandı. İki el aynı anda kalkıp aynı anda durdu. Karşılıklı duruş ve çerçeveyle birlikte bu gözlem ayna yorumunu destekliyor.",
+      "İki el son karede aynı yükseklikte. Sağdaki şerit soldakinden geç başladı. Bu gecikmeyi olağan bir ayna yansımasıyla açıklamak güç.",
+    ],
   );
-  scenes["film-cozumleme-atolyesi"].choices = {
-    label: "İki elin hareketi",
-    options: ["Eşzamanlı", "İkincisi gecikiyor"],
-    results: [
-      "Çerçeve ve eşzamanlı ters yönlü jest, sıradan ayna yorumunu destekler.",
-      "İkinci el gecikince sıradan yansıma yorumu zayıflar. Kurgu veya ayrı oyuncu gibi açıklamalar için ek görüntü gerekir.",
+  scenes["film-cozumleme-atolyesi"].choices.label = "İki elin hareketi";
+  scenes["film-cozumleme-atolyesi"].choices.captions = [
+    null,
+    [
+      "Çerçeve aynı yerde. Bu kez aynaya benzeyen yüzeyin içindeki ele odaklan.",
+      "Soldaki el yükselirken sağdaki elin durduğu yere bak. Alt şeritte hareket izi belirdi mi?",
+      "Son pozlar eşleşti ama sağdaki el daha geç kalktı. Bu farkı tek karede göremezdin.",
     ],
-    captions: [
-      null,
-      [
-        "Kadrajda aynı yüzün iki görünümü var.",
-        "Çerçeve belirirken soldaki el kaldırılıyor. Sağdaki eli hareket boyunca izle.",
-        "İkinci el gecikince sıradan yansıma yorumu zayıflar. Kurgu veya ayrı oyuncu gibi açıklamalar için ek görüntü gerekir.",
-      ],
-    ],
-  };
+  ];
   scene(
     "senaryo-ve-dramaturji",
     "Son vapur ve bir zarf",

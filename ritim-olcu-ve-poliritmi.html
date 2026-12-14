@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü</title>
-<meta name="description" content="4/4 ile 6/8’in süresini hesapla, 9/8’de vurguları yer değiştirerek ölçüyü dinle. İki ritmin yeniden buluştuğu anı çizelgede bul.">
+<meta name="description" content="İki elin aynı anda başlasın. Biri iki, öteki üç kez vursun. Dört vuruşa geçtiğinde ritmin ortasında neyin değiştiğini duy ve say.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -61,7 +61,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="ritim-olcu-ve-poliritmi">
 <main class="app-content">
 <h1>Ritim, Ölçü ve Döngü</h1>
-<p class="hint">Altı sekizliği önce tek tek, sonra üçer üçer say. Aynı süreyi iki ana vuruş olarak duyabilir misin? Ölçü süresini hesapla, 9/8’in vurgularını değiştir ve iki ayrı ritmin hangi adımda birlikte vurduğunu izle.</p>
+<p class="hint">Bir turda iki kez masaya vur. Öteki elinle aynı süreye üç, sonra dört vuruş sığdır. Ellerinin buluştuğu anları say.</p>
 
 <div class="ro-neighbors" aria-label="Komşu sayfalar">
 <a href="muzik-kurami-ve-akort.html">Müzik Kuramı ve Akort</a> ·
@@ -134,10 +134,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="ro-grid"><div>
 <div class="ro-plate"><h2>İki nabız: üst üste gelme</h2>
 <canvas class="ro-canvas is-tall" id="poliCanvas" role="img" aria-label="İki satırda farklı periyotlarda nabızlar; birlikte vuruşlar işaretli"></canvas>
-<p class="ro-caption">Üst satır a nabız, alt satır b nabız. Turuncu işaret: iki nabız aynı anda. Döngü uzunluğu LCM(a, b) vuruş.</p></div>
+<p class="ro-caption">Üst sıra her a adımda, alt sıra her b adımda bir vuruyor. Turuncu noktalar birlikte vurduğun anlar. Sağ uç bir sonraki turun başlangıcı.</p></div>
 <div class="ro-stats" aria-live="polite">
 <div class="ro-stat is-key"><small>Birlikte vuruş periyodu</small><strong id="poliLcm">—</strong></div>
-<div class="ro-stat"><small>Bir döngüde birlikte vuruş</small><strong id="poliCoinc">—</strong></div>
+<div class="ro-stat"><small>Sağ uçtan önceki ortak vuruş</small><strong id="poliCoinc">—</strong></div>
 <div class="ro-stat"><small>Sonraki birlikte vuruş</small><strong id="poliNext">—</strong></div>
 </div>
 <p class="ro-status" id="poliStatus" role="status"></p>
@@ -412,7 +412,7 @@ function drawPoli() {
   const L = M.coincidencePeriod(a, b);
   const { indices } = M.coincidenceIndices(a, b, L);
   put("poliLcm", `${fmtInt(L)} vuruş`);
-  put("poliCoinc", `${fmtInt(indices.length)} kez / döngü`);
+  put("poliCoinc", `${fmtInt(indices.filter(t => t < L).length)} kez`);
   put("poliNext", indices.length > 1 ? `vuruş ${fmtInt(L)}` : "—");
   const pad = 14, rows = 2, rowH = (h - 2 * pad) / rows;
   const cell = (w - 2 * pad) / L;
@@ -420,7 +420,7 @@ function drawPoli() {
     const period = row === 0 ? a : b;
     const y = pad + row * rowH + rowH / 2;
     for (let t = 0; t <= L; t++) {
-      const x = pad + t * cell + cell / 2;
+      const x = pad + t * cell;
       const on = t % period === 0;
       const coin = indices.includes(t);
       g.fillStyle = coin ? pal.warm : on ? pal.accent : pal.border;
@@ -433,7 +433,7 @@ function drawPoli() {
     g.textAlign = "left";
     g.fillText(row === 0 ? `a = ${a}` : `b = ${b}`, pad, pad + row * rowH + 12);
   }
-  $("poliStatus").textContent = `LCM(${a}, ${b}) = ${L}. Vuruş 0 ve ${L} (ve katları) her iki nabızla birden çalar; arada tek nabızlar ayrı kalır.`;
+  $("poliStatus").textContent = `EKOK(${a}, ${b}) = ${L}. İki el sıfırda birlikte vuruyor. Sonraki buluşma ${L}. adımda yeni bir tur başlatıyor.`;
 }
 
 function put(id, t) { const e = $(id); if (e) e.textContent = t; }
