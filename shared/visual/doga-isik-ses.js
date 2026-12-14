@@ -41,42 +41,64 @@
   }
   add(
     "dalga-superpozisyonu",
-    "İki atma birbirinin içinden geçer",
-    "Bir ipin iki ucundan gönderilen atmaların örtüştükleri anda ne bıraktığını karşılaştır.",
+    "İp düzleştiğinde hareket biter mi?",
+    "Yukarıyı artı say. Üstte iki atmayı ayrı ayrı, altta aynı ipe birlikte bindiklerinde oluşan şekli görüyorsun. Ortadaki mavi noktayı ve iki yanındaki hız oklarını izle.",
     [
-      [
-        "İki atma yola çıkar",
-        "Turkuaz bileşen sağa, sarı bileşen sola gider. Alt sırada ipin net düşey konumu görülür.",
-      ],
-      [
-        "Örtüşme",
-        "İki yer değiştirme her noktada işaretleriyle toplanır. İkinci atmanın yönünü değiştirmek net tepeyi çukura karşı koyar.",
-      ],
-      ["Ayrılma", "Doğrusal ip modelinde iki atma örtüşmeden sonra ilk biçimleriyle yollarını sürdürür."],
+      ["Yönleri ayır", "A sağa, B sola gidiyor. İki tepe de 3 cm yüksekliğinde. İpin bir noktası, yanından geçen atmayla birlikte sağa ya da sola gitmez."],
+      ["Ortada topla", "Mavi noktanın yüksekliğini bulmak için aynı anda onun üstündeki A ve B değerlerini topla. İki tepe çakışınca hız oklarının ne yaptığına bak."],
+      ["İzi karşılaştır", "Sol tarafta artık B, sağda A var. Alttaki kesikli iz tam çakışma anını saklıyor. O anda ip en yüksek tepesini oluşturmuş, noktaları bir anlığına durmuştu."],
     ],
     (p, t) => {
-      const sign = p.choice ? -1 : 1,
-        A = (x) => Math.exp(-((x - 160 - 480 * t) ** 2) / 1700),
-        B = (x) => sign * Math.exp(-((x - 640 + 480 * t) ** 2) / 1700);
-      for (const [y, col, fun] of [
-        [99, sea, A],
-        [192, sun, B],
-        [304, white, (x) => A(x) + B(x)],
-      ]) {
-        p.dash(90, y, 720, y);
-        p.trace((x) => [x, y - 36 * fun(x)], 84, 726, col, 4, 150);
+      // Yarım kosinüs biçimli, sonlu genişlikli iki atma. Türevleri enine hızı verir.
+      const sign = p.choice ? -1 : 1, centre = 346, r = 85;
+      const u = t < .48 ? t / .96 : t > .52 ? 1 - (1 - t) / .96 : .5;
+      const a = 131 + 430 * u, b = 561 - 430 * u;
+      const pulse = d => Math.abs(d) < r ? (1 + Math.cos(Math.PI * d / r)) / 2 : 0;
+      const speed = d => Math.abs(d) < r ? Math.sin(Math.PI * d / r) : 0;
+      const A = x => pulse(x - a), B = x => sign * pulse(x - b);
+      const Y = x => 285 - 36 * (A(x) + B(x));
+      p.dash(centre, 19, centre, 333, faint);
+      for (const [base, name, col, f, dir, at] of [[60, "A", sea, A, 1, a], [151, "B", sun, B, -1, b]]) {
+        p.line(52, base, 641, base, dim);
+        p.text(24, base, name, 24, col);
+        p.path(seq(81).map(i => {
+          const x = at + (i / 40 - 1) * r;
+          return [x, base - 36 * f(x)];
+        }), col, 4, col + "28");
+        p.arrow(at - dir * 27, base + (f(at) > 0 ? 18 : -18), at + dir * 27, base + (f(at) > 0 ? 18 : -18), col, 3);
+        p.dot(centre, base - 36 * f(centre), 6, col, deep);
+        p.text(723, base, fmt(Math.round(30 * f(centre)) / 10 || 0, 1) + " cm", 24, col);
       }
-      p.text(55, 99, "A", 20, sea);
-      p.text(55, 192, "B", 20, sun);
-      p.text(53, 304, "A+B", 18, white);
+      p.box(656, 245, 131, 82, deep, dim, 13);
+      p.text(721, 266, "A + B", 19, faint);
+      p.text(721, 302, fmt(3 * (A(centre) + B(centre))) + " cm", 26);
+      p.line(47, 285, 645, 285, dim);
+      if (t > .52) {
+        p.c.setLineDash([5, 7]);
+        p.trace(x => [x, 285 - 36 * (1 + sign) * pulse(x - centre)], centre - r, centre + r, sky, 3);
+        p.c.setLineDash([]);
+      }
+      p.trace(x => [x, Y(x)], 46, 646, white, 4, 300);
+      for (let i = -14; i <= 14; i++) {
+        const x = centre + i * 20;
+        const v = speed(x - a) - sign * speed(x - b);
+        p.arrow(x, Y(x), x, Y(x) - v * 21, red, 2.6, 7);
+        p.dot(x, Y(x), i ? 3.8 : 8, i ? white : sky, i ? null : white);
+      }
+      p.text(400, 376, t > .52 ? "Kesikli iz   ·   Tam örtüşme anı" : "Düşey oklar   ·   İpin o noktadaki hızı", 22, t > .52 ? sky : red);
     },
     {
       label: "İkinci atma",
       options: ["Tepe", "Çukur"],
       results: [
-        "Atmalar ortada üst üste geldiğinde net tepe tek atmanın iki katına çıkar. Ardından iki atma ayrılır.",
-        "Tepe ile eş büyüklükteki çukur ortada buluştuğunda net iz anlık olarak düzleşir. Atmalar sonra yollarına devam eder.",
+        "İki tepe çakıştığında ip ortada 6 cm yükseldi. O an hız okları kayboldu. Ayrılan tepelerin her biri yine 3 cm.",
+        "Tam örtüşmede ip düzleşti ama merkezin iki yanında hız okları kaldı. Ardından çukur solda, tepe sağda belirdi.",
       ],
+      captions: [null, [
+        "Tepe sağa, çukur sola gidiyor. Çukurun derinliği 3 cm. Aşağı yöndeki yer değiştirmeyi toplama hangi işaretle katarsın?",
+        "Aynı noktada birinin yükselttiği kadar öteki alçaltıyor. Ortadaki nokta ile hemen sağında ve solunda duran noktaların hızlarını karşılaştır.",
+        "Çukur solda, tepe sağda. Kesikli iz tam örtüşme anındaki düz ipi gösteriyor. O sırada merkezin iki yanındaki noktalar ters yönlerde hareket ediyordu.",
+      ]],
     },
   );
   add(

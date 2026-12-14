@@ -1765,68 +1765,88 @@
   );
   add(
     "kuantum-hesaplama",
-    "İki yolun genlikleri nerede buluşur?",
-    "Tek kübitte iki Hadamard kapısını art arda uygula. Araya bir işaret değişimi koyduğunda hangi çıkışta genliklerin birbirini götürdüğünü izle.",
+    "Hangi çıkışta oklar geri dönüyor?",
+    "İki kapı arasında ölçüm yapma. Üst ve alt koldan gelen okları uç uca ekle. Ok çiftinin başlangıca döndüğü çıkışta ne beklersin?",
     [
-      [
-        "İlk kapıdan geç",
-        "Başlangıç |0⟩ durumudur. İlk Hadamard kapısı iki temel duruma da +1/√2 genlik verir.",
-      ],
-      [
-        "İki yolun işaretini izle",
-        "İkinci Hadamard yol genliklerini tekrar toplar. Araya Z kapısı seçersen |1⟩ yolunun genliği işaret değiştirir.",
-      ],
-      [
-        "Ölçüm sonucunu çıkar",
-        "H ardından H çıktısı |0⟩, H ardından Z ve H çıktısı |1⟩ olur. Sönmeyi görmek için iki yolun işaretli genliklerini topla.",
-      ],
+      ["İki eşit genlik", "İlk Hadamard kapısı H, |0⟩ durumundan eşit iki genlik üretir. Z eklediğinde yalnız alt kolun işareti tersine döner."],
+      ["Yarımşar adım", "İkinci H, her çıkışa iki katkı getirir. |1⟩ çıkışında alttan gelen katkının işaretini ayrıca çevirir. Sağa giden okun değeri +½, sola gideninki −½."],
+      ["Önce topla", "Her satırda baştaki nokta ile son okun ucu arasına bak. |1⟩ satırında geri döndün. Ölçüm olasılığını bulmak için her toplamın mutlak değerinin karesini al."],
     ],
     (g, t) => {
-      const z = g.choice === 1,
-        left = [127, 191],
-        upper = [322, 109],
-        lower = [322, 268],
-        ends = [
-          [644, 108],
-          [644, 269],
-        ];
-      signal(g, [left, upper], phase(t, 0, 0.38), mint);
-      signal(g, [left, lower], phase(t, 0, 0.38), z ? coral : mint);
-      for (let i = 0; i < 2; i++) {
-        const signs = i ? [1, z ? 1 : -1] : [1, z ? -1 : 1];
-        [upper, lower].forEach((v, j) => {
-          const mid = [474, lerp(v[1], ends[i][1], 0.5)],
-            u = phase(t, 0.35, 0.9);
-          signal(g, [v, mid, ends[i]], u, signs[j] > 0 ? mint : coral);
-          caption(
-            g,
-            lerp(v[0], mid[0], 0.38),
-            lerp(v[1], mid[1], 0.38) - 10,
-            signs[j] > 0 ? "+½" : "−½",
-            signs[j] > 0 ? mint : coral,
-            15,
-          );
-        });
-        card(
-          g,
-          650,
-          ends[i][1] - 20,
-          80,
-          42,
-          t > 0.86 ? (i === Number(z) ? "1" : "0") : "·",
-          i === Number(z) ? amber : edge,
-        );
+      const z = g.choice === 1, split = phase(t, 0, 0.23), flip = smooth(phase(t, 0.23, 0.35));
+      const join = phase(t, 0.35, 0.60), add = smooth(phase(t, 0.60, 0.78));
+      const reveal = phase(t, 0.78, 0.93);
+      caption(g, 179, 43, z ? "H  →  Z  →  H" : "H  →  H", paper, 26);
+      caption(g, 517, 43, "Genlik", paper, 22);
+      caption(g, 709, 43, "Olasılık", paper, 22);
+      const low = z && flip >= 0.5 ? -1 : 1;
+      caption(g, 44, 182, "|0⟩", paper, 25);
+      chip(g, 26, 196, 42, 43, "H", blue);
+      const rows = [113, 282];
+      for (const [i, y] of rows.entries()) {
+        const sign = i ? low : 1, col = sign > 0 ? mint : coral;
+        signal(g, [[69,217],[104,217],[151,y],[224,y]], split, mint);
+        if (i && z) {
+          card(g, 165, y - 21, 39, 42, "Z", flip > 0 ? amber : faint);
+          if (flip) g.line(205, y, 231, y, col, 4);
+        }
+        if (split > 0.75) caption(g, 184, y + (i ? 54 : -21), (sign < 0 ? "−" : "+") + "1/√2", col, 21);
+        const otherY = rows[1 - i];
+        for (const [out, endY] of [[i, y],[1 - i, otherY]]) {
+          const step = i && out ? -sign : sign;
+          const track = [[224, y], [242, y], [326, endY], [354, endY]];
+          if (join) signal(g, track, join, step > 0 ? mint : coral);
+          else g.path(track, edge, 2);
+        }
       }
-      caption(g, 108, 230, "|0⟩", paper, 21);
-      caption(g, 400, 354, z ? "H → Z → H" : "H → H", paper, 24);
+      chip(g, 265, 178, 39, 40, "H", blue);
+      for (const [i, y] of rows.entries()) {
+        const second = (i ? -1 : 1) * low;
+        const end = 436 + 84 * (1 + second);
+        caption(g, 381, y + 8, "|" + i + "⟩", paper, 25);
+        g.line(436, y, 604, y, edge, 2);
+        for (const x of [436, 520, 604]) g.line(x, y - 6, x, y + 6, faint, 2);
+        dot(g, 436, y, 5, paper);
+        const first = smooth(phase(t, 0.47, 0.60));
+        if (first > 0) {
+          arrow(g, 436, y - 11, 436 + 84 * first, y - 11, mint, 10);
+          caption(g, 478, y - 25, "+½", mint, 22);
+        }
+        if (add > 0) {
+          const col = second > 0 ? mint : coral;
+          g.line(520, y - 11, 520, y + 11, faint);
+          arrow(g, 520, y + 11, 520 + second * add * 84, y + 11, col, 10);
+          caption(g, 520 + second * 42, y + 41, second > 0 ? "+½" : "−½", col, 22);
+        }
+        if (reveal > 0) {
+          dot(g, end, y, 6, amber);
+          g.line(end, y + 17, end, y + 37, amber, 1.5);
+          caption(g, end, y + 60, second > 0 ? "1" : "0", amber, 21);
+        }
+        const chance = Number(second > 0);
+        dot(g, 709, y, 42, ink, edge);
+        if (t > 0.78) {
+          if (chance) {
+            const ctx = g.ctx;
+            ctx.beginPath();
+            ctx.arc(709, y, 42, -Math.PI / 2, 2 * Math.PI * reveal - Math.PI / 2);
+            ctx.strokeStyle = amber;
+            ctx.lineWidth = 6;
+            ctx.stroke();
+          }
+          caption(g, 709, y + 8, chance ? "%100" : "%0", chance ? amber : faint, 22);
+        }
+      }
+      caption(g, 400, 383, t < 0.78 ? "Sağ  +½     ·     Sol  −½" : "Olasılık = |toplam genlik|²", paper, 22);
     },
     {
       label: "İki Hadamard arasına ekle",
       options: ["Doğrudan geç", "Z kapısı"],
       results: [
-        "İkinci Hadamard’dan sonra iki katkı |0⟩ çıkışında toplanır, |1⟩ çıkışında birbirini söndürür. Ölçüm 0 verir.",
-        "Z kapısı alt yolun işaretini çevirir. Son kapıda |0⟩ çıkışı söner, |1⟩ çıkışındaki genlik 1 olur. Ölçüm 1 verir.",
+        "Üstte +½ ve +½ birleşip 1 oldu. Altta +½ ile −½ birbirini götürdü. İdeal devrede her ölçüm 0 verir.",
+        "Üstte +½ ile −½ birbirini götürdü. Altta iki eksi işareti birbirini kaldırdığı için ikinci ok da sağa gitti. Ölçüm 1 verir.",
       ],
+      captions: [[], [null, null, "Z alt kolun işaretini değiştirdi. Son H, |1⟩ çıkışına giderken aynı işareti bir daha çevirdi. Üstteki oklar sönüyor, alttakiler birbirini güçlendiriyor."]],
     },
   );
   window.AcelyaScenes.register(scenes);

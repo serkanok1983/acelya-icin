@@ -1,9 +1,21 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kuantum-hesaplama"] = {
-  "predict": "Son kapıda hangi çıkışa gelen iki katkı birbirini götürür?",
+  "predict": "Seçtiğin devrede son Hadamard kapısından sonra hangi çıkışın iki oku birbirini götürecek? Ölçümde hangi biti okuyacaksın?",
   "transfer": {
-    "prompt": "Sıfır durumundaki bir kübite art arda iki Hadamard kapısı uyguluyorsun. Araya standart tabanda bir ölçüm koyarsan sondaki sıfır olasılığı değişir mi?",
-    "answer": "Arada ölçüm yoksa ikinci kapı ilkini geri alır ve kesinlikle sıfır okursun. Ara ölçüm kübiti sıfır ya da bir durumuna getirir. İkinci kapı bu durumların her birinden eşit olasılıklı sonuçlar üretir."
+    "prompt": "İki H kapısının arasına bir Z koyunca ölçüm sonucu değişti. Aynı yere art arda iki Z koyarsan ne olur? Başlangıç yine |0⟩.",
+    "answer": "İlk Z, |1⟩ kolunun genliğini −1/√2 yapar. İkinci Z aynı işareti yeniden çevirir. Böylece iki kol yine +1/√2 olur. Son H’den sonra |0⟩ çıkışında +½ + ½ = 1, |1⟩ çıkışında +½ − ½ = 0 bulursun. Ölçüm kesin olarak 0 verir."
+  },
+  moments: {
+    "Doğrudan geç": {
+      "at": 780,
+      "question": "İki satır da sağa doğru yarım adımla başlıyor. Hangi satırın ikinci oku seni başlangıca geri getirdi? Bunun ölçümdeki karşılığı nedir?",
+      "description": "Üst satırda iki ok da sağa gidiyor. Alt satırda ikinci ok sola, başlangıç noktasına dönüyor."
+    },
+    "Z kapısı": {
+      "at": 780,
+      "question": "Z kapısı alt kolun işaretini çevirdi. |1⟩ çıkışındaki ikinci okun sağa bakmasını hangi iki işaret değişimiyle açıklarsın?",
+      "description": "Üst satırda ikinci ok sola dönüyor. Alt satırdaki sağa bakan iki yarım ok birbirini tamamlıyor."
+    }
   },
   slug: "kuantum-hesaplama",
   title: "Kuantum Hesaplama: Kübit, Dolanıklık ve Girişim",
@@ -11,29 +23,29 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
   level: "Lisans",
   minutes: 40,
   tagline:
-    "Bir kübit, ölçülene kadar bir küre üzerindeki oktur; iki kübit, hiçbir klasik talimatın taklit edemediği biçimde birbirine bağlanabilir. Kuantum algoritmaları bu genliklerin girişimiyle çalışır, sihirle değil.",
+    "İki yarım ok bir çıkışta birleşiyor, ötekinde birbirini götürüyor. Araya Z kapısını koy. Tek bir işaret, ölçüm sonucunu nasıl değiştirir?",
   hook:
-    "Otuz iki kapalı kutudan birinde bir bilye var. Klasik olarak ortalama on altı buçuk kutu açarsın; kuantum bir arayıcı dört sorguda yüzde 99,9 olasılıkla bulur. Ama beşinci sorguyu da sorarsan başarı yüzde 86'ya düşer. Daha çok çalışmak neden daha kötü sonuç versin?",
+    "Bir kübiti iki ayrı devrede hazırla. Tam ortada ölçersen iki devre de yarı yarıya 0 ve 1 veriyor. Oysa ortada ölçmeden sonuna kadar gittiğinde bir devre hep 0, öteki hep 1 veriyor. Ortadaki sayım hangi bilgiyi kaçırdı?",
   bigIdea:
-    "Kuantum bilgisayar bütün cevapları aynı anda okumaz: <strong>genlikleri</strong> döndürür ve girişime sokar, öyle ki yanlış cevapların genlikleri birbirini söndürsün, doğru cevabınki büyüsün; ölçüm sonunda yalnızca tek bir sonuç verir.",
+    "Aynı sonuca giden yolları ayırt edecek bir ölçüm yapmadığında, katkıların <strong>genliklerini</strong> toplarsın. Olasılığı bulmak için bu toplamın mutlak değerinin karesini alırsın. İşlemlerin sırası önemli. Eksi işareti, iki katkının birbirini götürmesini sağlayabilir.",
   story: [
-    "1980'de Paul Benioff, kuantum mekaniğinin yasalarına uyan bir Turing makinesi tarif etti. Aynı yıllarda Yuri Manin (1980) ve Richard Feynman (1981) ters yönden bir soru sordu: kuantum sistemlerini sıradan bilgisayarda benzetmek neden bu kadar zor? Feynman'ın 1981'deki bir konuşmasına dayanan ve 1982'de <em>International Journal of Theoretical Physics</em>'te yayımlanan \"Simulating Physics with Computers\" makalesinin yanıtı basitti: parçacık sayısı arttıkça durumu tarif eden uzay üstel büyür. Belki de kuantum sistemlerini en iyi, kuantum yasalarıyla çalışan bir makine benzetirdi.",
-    "Bu fikrin bir hesap üstünlüğüne dönüşebileceğini ilk gösteren örnekler yapay görünen \"kahin\" problemleriydi. David Deutsch 1985'te tek bitlik bir fonksiyonun sabit mi dengeli mi olduğunu soran problemi ele aldı; ilk algoritması ancak yarı yarıya olasılıkla yanıt veriyordu. 1992'de Deutsch ve Richard Jozsa problemi n bitlik girdilere genelleyip iki sorguyla kesin yanıt veren bir algoritma buldu; 1998'de Cleve, Ekert, Macchiavello ve Mosca algoritmayı hem kesin hem tek sorguluk hâle getirdi. Klasik deterministik bir yöntem en kötü durumda 2<sup>n−1</sup> + 1 sorgu ister.",
-    "Asıl sarsıntı 1994'te geldi: Peter Shor, ölçeklenebilir bir kuantum bilgisayarın büyük sayıları çarpanlarına ayırmayı ve ayrık logaritmayı polinom zamanda çözebileceğini, dolayısıyla RSA gibi açık anahtarlı şifreleri tehdit edeceğini gösterdi. 1996'da Lov Grover sıralanmamış bir listede aramayı karesel olarak hızlandıran algoritmasını yayımladı. 1998'de nükleer manyetik rezonansla (NMR) çalışan iki kübitlik ilk aygıtlar Deutsch–Jozsa ve Grover algoritmalarını en küçük ölçekte çalıştırarak fikrin teknik olarak uygulanabildiğini gösterdi; o günden beri alanın başlıca uğraşı, kübitleri çevrelerinden yalıtmak ve <strong>dekoheransı</strong> hata düzeltmeyle denetlemek oldu.",
-    "Dolanıklığın gerçek olduğunun kanıtı ise bilgisayardan önce, temel fizikten geldi. John Bell 1964'te yerel gizli değişkenlerin uyması gereken bir eşitsizlik buldu; 1969'da Clauser, Horne, Shimony ve Holt bunu deneyle sınanabilir CHSH biçimine soktu. Stuart Freedman ve John Clauser 1972'de ilk ihlali gözledi; Alain Aspect'in Orsay'daki ekibi 1982'de ölçüm ayarlarını fotonlar yoldayken seçti; 2015'te Delft, Viyana ve Boulder'da açık kapıları aynı anda kapatan üç test yayımlandı. 2022 Nobel Fizik Ödülü Clauser, Aspect ve Anton Zeilinger'e verildi.",
+    "Önce iki oku kâğıda çiz. Birincisi yarım birim sağa gitsin. İkinciyi birincinin ucundan başlat. Sağa çizersen başlangıçtan bir birim uzaklaşırsın. Sola çizersen başladığın yere dönersin. Bu devrede genlikler gerçek sayılar olduğu için sağ ve sol yeterli. Daha genel bir devrede okların düzlemde başka yönlere de bakması gerekir.",
+    "İlk Hadamard kapısı, kısaca H, |0⟩ durumunu iki eşit genliğe ayırır. İkinci H’den sonra |0⟩ çıkışına gelen katkılar +½ ve +½ olur. Her yarım, iki kapıdan gelen 1/√2 çarpanlarının ürünüdür. |1⟩ çıkışına gelen ikinci katkı ise −½ olur. İki satırın oklarını birer kez çizerek hangi sonucu hiç göremeyeceğini bul.",
+    "Şimdi iki H arasına Z kapısını koy. Z, |1⟩ kolunu −1 ile çarpar. Bu değişiklik tek başına iki kolun ölçüm olasılıklarını değiştirmez. Son H, |1⟩ kolundan |1⟩ çıkışına giderken bir eksi daha getirir. İki eksinin çarpımı artı olduğundan bu çıkışta artık iki ok da sağa bakar. Hangi satırın söndüğünü karşılaştır.",
+    "Peki ilk kapıdan sonra gerçekten ölçersen? Standart tabanda ya |0⟩ ya |1⟩ kalır. İkinci H bu iki olasılığın her birinden eşit sıklıkta 0 ve 1 üretir. Sonucun yazılı olduğu kâğıdı okumadan atsan bile girişimi geri getiremezsin. Bu farkı ara ölçüm atölyesinde, aynı devreyi pek çok kez hazırlayarak sınayabilirsin.",
   ],
   core: [
     {
       heading: "Kübit ve Bloch küresi",
       body:
-        "Klasik bit ya 0'dır ya 1. Bir <strong>kübit</strong> ise iki karmaşık genliğin birleşimidir: |ψ⟩ = α|0⟩ + β|1⟩, |α|² + |β|² = 1. Bütün durumun ortak bir evre çarpanı hiçbir ölçümde görünmediği için geriye iki gerçek sayı kalır: θ ve φ. Bunlar kübiti birim küre üzerinde bir noktaya, <strong>Bloch vektörüne</strong> eşler. Kuzey kutbu |0⟩, güney kutbu |1⟩; ekvatordaki noktalar |0⟩ ile |1⟩'in eşit ağırlıklı, yalnız bağıl evresi farklı süperpozisyonlarıdır: |+⟩, |−⟩, |+i⟩, |−i⟩. Tek kübitlik her kapı bu kürenin bir dönmesidir: X, x ekseni çevresinde 180°; S, z çevresinde 90°; T, 45°; Hadamard (H) ise x ile z'nin tam ortasındaki eksen çevresinde 180°. Sayfa aynı Bloch vektörünü iki bağımsız yoldan (genliklerden ve doğrudan dönme formülünden) hesaplar; fark 10⁻¹⁶ düzeyindedir.",
+        "Bir kübitin <strong>saf durumunu</strong> α|0⟩ + β|1⟩ biçiminde yaz. α ve β genliklerdir. Karmaşık olabilirler ve |α|² + |β|² = 1 koşulunu sağlarlar. İkisini aynı evreyle çarpmak ölçüm olasılıklarını değiştirmez. Geriye iki açı kalır. Bloch küresinde θ kuzeyden ne kadar uzaklaştığını, φ eksen çevresindeki yönü gösterir. Kuzey kutbu |0⟩, güney kutbu |1⟩ durumudur. Ekvator boyunca standart tabandaki olasılıklar eşittir. Animasyondaki iki ara durum |+⟩ ve |−⟩, ekvatorun karşılıklı iki ucunda durur. Aralarındaki farkı görmek için X tabanında ölç.",
       formula: "|ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩",
       formulaNote: "Yarım açıya dikkat: θ = 180° kürenin öbür ucu, yani |1⟩ demektir. Bloch vektörü r = (sin θ cos φ; sin θ sin φ; cos θ).",
     },
     {
       heading: "Ölçüm, Born kuralı ve taban seçimi",
       body:
-        "Kübiti ölçtüğünde genlikleri değil, tek bir sonucu görürsün. <strong>Born kuralı</strong> olasılığı verir: bir taban durumunu bulma olasılığı, o duruma izdüşen genliğin mutlak karesidir. Z tabanında p(0) = |α|²; bu sayı yalnız θ'ya bağlıdır, φ'yi hiç görmez. Bağıl evre ancak başka bir tabanda ölçünce ortaya çıkar: X tabanında |+⟩ bulma olasılığı (1 + x)/2'dir ve x, φ'ye bağlıdır. Bloch dilinde kural çok sadedir: bir eksen boyunca ölçtüğünde \"+\" sonucunun olasılığı, vektörün o eksen üzerindeki izdüşümüne bağlıdır. Ölçüm durumu da değiştirir: sonuç hangi taban durumuysa kübit artık odur.",
+        "Bir sonucun olasılığını <strong>Born kuralı</strong> verir. Önce durumun, ölçmek istediğin yöndeki bileşenini bul. Sonra bu bileşenin mutlak değerinin karesini al. Standart Z tabanında |0⟩ olasılığı |α|²’dir. |+⟩ ve |−⟩ için bu değer ½ çıkar. X tabanında ise |+⟩ sonucunun olasılığı bu iki durumda sırasıyla 1 ve 0 olur. Bir H uygulayıp Z tabanında ölçmek de aynı olasılıkları verir. Devrenin son kapısı bu yüzden baştaki sayımın gizlediği işareti görünür kılar.",
       formula: "p₊ = |⟨e₊|ψ⟩|² = (1 + r·n)/2",
       formulaNote: "n ölçüm ekseni, r Bloch vektörü. N atışta sayımın standart sapması √(Np₊(1 − p₊)); p₊ 0 ya da 1 ise sonuç kesindir.",
     },
@@ -54,21 +66,21 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
     {
       heading: "Girişimle hesap: Deutsch–Jozsa ve Grover",
       body:
-        "Deutsch–Jozsa'da kahin her |x⟩ genliğine (−1)<sup>f(x)</sup> işaretini koyar; son Hadamard'lar |0…0⟩ genliğini bu işaretlerin ortalaması yapar. f sabitse ortalama ±1'dir ve ölçüm kesin |0…0⟩ verir; f dengeliyse artı ve eksiler tam söner, |0…0⟩ olasılığı sıfırdır. Grover'da her yineleme (kahin ve ortalama çevresinde yansıma) durumu, işaretli ve işaretsiz öğelerin gerdiği düzlemde 2θ kadar döndürür; sin θ = √(M/N). Başarı olasılığı sin²((2k + 1)θ)'dir ve (2k + 1)θ ≈ 90° olunca en büyüktür: k ≈ (π/4)√(N/M). Bu, klasik ortalama N/2 sorguya karşı yalnızca <strong>karesel</strong> bir hızlanmadır ve Bennett, Bernstein, Brassard ve Vazirani 1997'de kara kutu aramada bundan iyisinin olamayacağını kanıtladı. Durmayı kaçırırsan dönme seni hedeften uzaklaştırır.",
+        "Deutsch–Jozsa probleminde fonksiyonun bütün girdilere aynı yanıtı verdiğini veya tam yarısına 1 verdiğini önceden bilirsin. Devre her girdiye (−1)<sup>f(x)</sup> işaretini verir. Son H kapılarından sonra |0…0⟩ genliği bu işaretlerin ortalamasıdır. Aynı işaretler ±1 verir. Eşit sayıda artı ve eksi ise birbirini götürür. Grover aramasında başka bir hedef var. İşaretli öğelerin genliğini yineleme yoluyla büyütüyorsun. N adaydan M tanesi işaretliyse sin θ = √(M/N) al. İşaretli ve işaretsiz durumları temsil eden iki eksenin düzleminde her adım 2θ döndürür. İlk başarı tepesine yaklaşırken durmak için toplam açıyı 90°’ye en yakın yapan adımı seç.",
       formula: "P(k) = sin²((2k + 1)θ),  k<sub>en iyi</sub> = ⌊π/(4θ)⌋",
-      formulaNote: "N = 32, M = 1 için θ = 10,18°, k<sub>en iyi</sub> = 4, P = 0,999182. Kuantum sorgu sayısı √N ile, klasik sorgu sayısı N ile büyür.",
+      formulaNote: "N = 32 ve M = 1 için θ yaklaşık 10,18°. Dört adımın sonunda başarı olasılığı 0,999182. Beşinci adımda 0,859637’ye iner. Burada maliyeti, işaretli öğeyi tanıyan fonksiyona yapılan sorgularla ölçüyoruz.",
     },
   ],
   lab: {
     intro:
-      "<a href='#ara-olcum-atolyesi'>Arada yapılan ölçüm son biti değiştirir mi?</a> Tahminini gerekçenle kaydet, ardından iki devrenin hesaplanan olasılıklarını ve son bit sayımlarını incele. Laboratuvarın dört sekmesi var. <strong>01 · Kübit ve Bloch küresi</strong>'nde başlangıç açılarını seçip kapı düğmelerine basarak bir dizi kurarsın; küre her kapının döndürdüğü yayı çizer, <strong>Ölçüm tabanı</strong> menüsü Z, X ya da Y tabanında tohumlu atışlar yapar. <strong>02 · Kapılar ve dolanıklık</strong> iki ya da üç kübitlik devre kurar, her taban durumu için kesin olasılığı ve ölçülen sıklığı yan yana koyar, q0'ın saflığını ve dolanıklık entropisini verir; altta Alice ve Bob'un açılarıyla CHSH deneyi çalışır. <strong>03 · Deutsch–Jozsa</strong> dört aşamanın genliklerini çizer ve klasik sıralı aramayla karşılaştırır. <strong>04 · Grover araması</strong>'nda yineleme sayısını, işaretli öğe sayısını ve yineleme başına gürültüyü değiştirirsin. Her ölçümde kuram yanında durur; sapma σ cinsinden yazılır. Tohum değişmedikçe atışlar aynı kalır, bu yüzden aşağıdaki sayıları birebir görürsün.",
+      "Kübit ve Bloch küresi bölümünde önce <strong>H → H</strong>, sonra <strong>H → Z → H</strong> düğmesine dokun. Kürenin kutbu ile 0 ve 1 olasılıklarını karşılaştır. Ardından <a href='#ara-olcum-atolyesi'>araya bir ölçüm koy</a>. Her iki deneyde de başlangıç |0⟩ olsun. Kuramsal olasılık, devreyi çok kez hazırladığında beklenen payı verir. Ölçüm sayısı sonlu olduğunda gözlediğin payın bundan ne kadar saptığını da görebilirsin.",
     experiments: [
       {
         title: "Evre görünmez mi?",
-        predict: "Kübiti H ile ekvatora getirdin. Ardından T kapısı eklersen Z tabanındaki ölçüm sonuçları değişir mi?",
-        do: "Birinci sekmede \"H sonra T: evre ölçülür mü?\" hazırını seç. Z tabanındaki sayımı oku; sonra <strong>Ölçüm tabanı</strong> menüsünden X'i seç ve yeniden oku.",
-        observe: "Bloch vektörü (0,7071; 0,7071; 0,0000), açılar 90,0° ; 45,0°, β = 0,5000 + 0,5000i. Z tabanında 505 / 1000, kuram 0,5000 (fark +0,32 σ). X tabanında 858 / 1000, kuram 0,8536 (fark +0,40 σ). İki hesap yolu arasındaki fark 2,2 × 10⁻¹⁶.",
-        explain: "T yalnız φ'yi 45° döndürür; |α|² değişmediği için Z ölçümü hâlâ yarı yarıya. X tabanında ise olasılık (1 + x)/2 = (1 + cos 45°)/2 = cos²(22,5°) = 0,8536 olur: evre, doğru tabanda ölçünce görünür. Karşılaştır: \"|+⟩: H, X tabanında ölç\" hazırında 1000 / 1000 çıkar, çünkü durum o tabanın öz durumudur.",
+        predict: "H kapısından sonra T eklediğinde ekvatordaki ok döner. Bu dönüşü hangi ölçümde fark edersin, Z’de mi X’te mi?",
+        do: "Kübit bölümünde H sonra T düğmesini seç. Önce Z tabanındaki kuramsal olasılığı oku. Ardından ölçüm tabanını X yap ve aynı değere tekrar bak.",
+        observe: "Z tabanında 0 olasılığı 0,5 kalıyor. X tabanında |+⟩ olasılığı yaklaşık 0,8536. İlk tohumla bin denemede sırasıyla 505 ve 858 isabet görülüyor.",
+        explain: "T kapısıyla bağıl evre 45° artar. Ok ekvator üzerinde kaldığından z bileşeni değişmez. X yönünde ise x = cos 45° olur. Böylece (1 + x) / 2 ≈ 0,8536 elde edersin. T’yi kaldırırsan X tabanındaki |+⟩ olasılığı yeniden 1 olur.",
       },
       {
         title: "Bell bağıntıları klasik sınırı aşar",
@@ -97,7 +109,7 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
     {
       title: "Elli kübit, on sekiz petabayt",
       body:
-        "n kübitlik bir durumu klasik bilgisayarda tam olarak saklamak 2ⁿ karmaşık genlik ister. Her genliği iki çift duyarlıklı sayıyla (16 bayt) tutarsan, 30 kübit yaklaşık 17 gigabayt, 50 kübit 2⁵⁰ × 16 bayt ≈ 18 petabayt eder. Sayfa en çok sekiz kübitle (256 genlik) çalışır; her kübit eklemek belleği iki katına çıkarır. Feynman'ın kuantum sistemlerini kuantum makineleriyle benzetme önerisinin kökü bu üstel büyümedir.",
+        "Bir kübit eklediğinde her eski dizinin sonuna 0 veya 1 gelebilir. Dolayısıyla genel bir saf durumu tüm genliklerini listeleyerek temsil edersen liste her adımda iki katına çıkar. Karmaşık sayı başına 16 bayt ayırdığında 30 kübit yaklaşık 17 gigabayt, 50 kübit 18 petabayt bellek ister. Özel yapısı olan bazı durumlar çok daha kısa yazılabilir.",
     },
     {
       title: "16 girdi, 12 872 fonksiyon",
@@ -105,22 +117,22 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
         "Dört bitlik girdide 2 sabit fonksiyon ve 16 girdiden tam 8'ine 1 veren C(16, 8) = 12 870 dengeli fonksiyon vardır. Deutsch–Jozsa sekmesi bunların hepsini tek tek çalıştırır: kuantum algoritması 12 872 fonksiyonun hiçbirinde yanılmaz ve her biri için kahini yalnız bir kez çağırır. Klasik sıralı algoritmanın en kötü durumu ise 9 sorgudur.",
     },
     {
-      title: "Fazla çalışan Grover rastgele tahminden pek iyi değildir",
+      title: "Bir adım fazla atarsan",
       body:
-        "N = 32 için dört yineleme yüzde 99,9 başarı verir. Dokuz yinelemede ise başarı yüzde 5,4'e düşer; körlemesine bir kutu açmanın şansı 1/32 ≈ yüzde 3,1'dir. Klasik aramada fazladan bakmak hiç zarar vermez; Grover'da ise durum vektörü dönmeye devam eder ve hedefi geçip gider. Kuantum algoritmalarında ne zaman ölçeceğini bilmek algoritmanın bir parçasıdır.",
+        "32 kutudan birinde bilye saklı olsun. Grover aramasında dört adım sonunda işaretli kutuyu bulma olasılığı yaklaşık %99,9. Dokuzuncu adımda bu oran %5,4’e iner. Dönmeyi sürdürdüğünde hedefin yanından geçip uzaklaşırsın. Rastgele bir kutu seçmenin başarı olasılığıysa %3,125.",
     },
   ],
   worked: {
     title: "256 öğede Grover araması",
     prompt:
-      "N = 256 öğeli (n = 8 kübit) sıralanmamış bir listede tek bir işaretli öğe arıyorsun. Dönme açısını θ, en iyi yineleme sayısını ve o noktadaki başarı olasılığını hesapla; klasik ortalama sorgu sayısıyla karşılaştır. Sonra her yinelemede p = 0,02 olasılıkla durumu rastgele bir taban durumuna çeviren gürültüyle başarıyı yeniden bul.",
+      "256 adaydan biri işaretli. Bir arkadaşın 12 Grover adımında durmak, öteki bir adım daha atmak istiyor. Hangisi ilk başarı tepesine daha yakın? Her adımda %2 olasılıkla durumun tümüyle rastgele hâle geldiği modeli de dene.",
     steps: [
-      "Açı: sin θ = √(M/N) = √(1/256) = 1/16, θ = arcsin(0,0625) ≈ 0,0625 rad = 3,58°. Her yineleme durumu 2θ = 7,17° döndürür; başlangıçta durum hedefle θ açısı yapar.",
-      "Durma noktası: (2k + 1)θ ≈ π/2 olmalı, yani k ≈ π/(4θ) − ½. π/(4θ) = 12,56 ve k<sub>en iyi</sub> = ⌊12,56⌋ = 12. Kaba kural (π/4)√N = (π/4)·16 ≈ 12,6 da aynı yere çıkar.",
-      "Başarı: P(12) = sin²(25θ) = sin²(1,5635 rad) = sin²(89,58°) = 0,999947. Bir yineleme eksik (k = 11) 0,982583, bir fazla (k = 13) 0,986186 verir: tepe dardır ama sivri değildir.",
-      "Klasik: işaretli öğe rastgele bir yerdeyse tekrarsız aramada beklenen sorgu (N + 1)/(M + 1) = 257/2 = 128,5'tir. Kuantum 12 sorgu, klasik ≈ 128,5: oran yaklaşık 10,7 ve N büyüdükçe √N gibi artar.",
-      "Gürültü: 12 yinelemenin hepsinden bozulmadan geçme olasılığı (1 − 0,02)¹² = 0,7847. Bozulan yörüngeler rastgele tahmine (1/256) düşer: P ≈ 0,7847 × 0,999947 + 0,2153 × (1/256) ≈ 0,7855.",
-      "Sayfada dene: \"N = 256\" hazırı θ = 3,58° (0,0625 rad), k<sub>en iyi</sub> = 12, P = 0,999947 ve klasik benzetimde 127,22 ± 1,18 sorgu gösterir; \"N = 256, gürültü 0,02\" hazırında beklenen 0,7855, 1000 atışta ölçülen 0,8020 ± 0,0130 (+1,27 σ).",
+      "İşaretli eksendeki başlangıç bileşeni √(1/256) = 1/16. Bu yüzden θ = arcsin(1/16) ≈ 3,58°. Başlangıçta işaretsiz eksenden θ kadar uzaktasın. Her sorguyla yapılan tam yineleme 2θ daha ekler.",
+      "İlk tepenin yerini bulmak için (2k + 1)θ = π/2 denklemini çöz. Açıyı radyan cinsinden kullanınca k = π/(4θ) − ½ ≈ 12,06 çıkar. İlk tepeye en yakın tam sayı 12.",
+      "İki komşuyu da dene. 11, 12 ve 13 adım için sin²((2k + 1)θ) değerleri sırasıyla 0,982583, 0,999947 ve 0,986186. On üçüncü adımda açı 90°’yi aşar.",
+      "Klasik aramada adayları tekrar etmeden sırayla denersen işaretli öğe 1. sıradan 256. sıraya kadar her yerde eşit olasılıkla bulunabilir. İlk isabete kadar ortalama (1 + 256) / 2 = 128,5 sorgu yaparsın.",
+      "On iki adımda hiç bozulma olmama olasılığı 0,98¹² ≈ 0,7847. Bu durumda başarı olasılığı 0,999947. Kalan denemelerde rastgele seçimin 1/256 olasılığını kullan. Ağırlıklı ortalama yaklaşık 0,7855.",
+      "Grover bölümünde 256 adaylık örneği gürültülü ve gürültüsüz çalıştır. Kuramsal oranı bin denemede ölçülen oranla karşılaştır. Tohumu değiştirince hangisi yerinde kalıyor?",
     ],
     result:
       "256 aday ve tek işaretli öğe için 12 yineleme, ideal modelde yaklaşık 0,999947 başarı olasılığı verir. Klasik sıralı aramada ortalama 128,5 sorgu gerekir. Her yinelemeye sayfanın %2 gürültü modelini ekleyince başarı olasılığı 0,7855’e düşer. Bin ölçümde beklenen yaklaşık 786 isabet ile tek bir benzetimin saydığı isabetler arasında rastgele fark oluşabilir.",
@@ -153,7 +165,7 @@ window.ACELYA_DIGEST["kuantum-hesaplama"] = {
     { term: "Born kuralı", definition: "Bir ölçüm sonucunun olasılığının, durumun o sonuca karşılık gelen taban durumuna izdüşen genliğinin mutlak karesi olduğunu söyleyen kural." },
     { term: "Tensör çarpımı", definition: "Alt sistemlerin uzaylarını birleştiren işlem; n kübitin uzayı 2ⁿ boyutludur." },
     { term: "CNOT", definition: "Kontrol kübiti 1 iken hedef kübiti çeviren iki kübitlik kapı; Hadamard ile birlikte dolanıklık üretir." },
-    { term: "Dolanıklık", definition: "Bileşik bir durumun alt sistemlerin durumlarının çarpımı olarak yazılamaması; alt sistem tek başına karışık görünür." },
+    { term: "Dolanıklık", definition: "Saf bir ortak durumu, parçaların ayrı saf durumlarının tensör çarpımı biçiminde yazamama özelliği. Karışık durumda çarpım durumlarının olasılıklı karışımı da yetmez." },
     { term: "Kahin (oracle)", definition: "Algoritmanın içini görmeden yalnız sorgulayabildiği kara kutu fonksiyon; karmaşıklık burada sorgu sayısıyla ölçülür." },
     { term: "Dekoherans", definition: "Kübitin çevresiyle etkileşerek bağıl evre bilgisini, dolayısıyla girişim yeteneğini kaybetmesi." },
   ],

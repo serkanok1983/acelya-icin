@@ -1107,114 +1107,144 @@
   );
   add(
     "kapida-binis-ve-durus",
-    "Yirmi dört kişi, kaç kapı?",
-    "Aynı yolcu grubunu otobüsün kapılarına dağıt. Son kişinin eşikten geçişi duruşun ne zaman bitmesini belirler.",
+    "Son yolcunun saati",
+    "Kronometre kapılar açılmaya başlarken çalışıyor. Durakta bekleyen 24 kişiden ilk 12’si bindiğinde saati oku.",
     [
-      [
-        "Kuyruğu kur",
-        "24 yolcunun her biri bir kapıyı iki saniye meşgul eder. Birbirinden bağımsız iki kapı aynı anda çalışabilir.",
-      ],
-      [
-        "Kapılardan geç",
-        "Tek kapıyla yolcular sırayla ilerler. İki kapıda her biri on iki kişilik iki sıra oluşur.",
-      ],
-      [
-        "Son yolcuyu bekle",
-        "Biniş tek kapıda 48, iki kapıda 24 saniyedir. Dört saniyelik ortak açma-kapama süresiyle toplam 52 veya 28 saniye olur.",
-      ],
+      ["Açılış", "Kapıların açılması iki saniye sürer. Sonra her açık kapıdan iki saniyede bir kişi geçer. Sarı işaretler durakta bekleyenleri gösteriyor."],
+      ["Yarı yol", "Yolcuların yarısı içeride. İki sıranın birlikte ilerleyip ilerlemediğini pencerelerdeki yolculardan ve alttaki sayaçtan kontrol et."],
+      ["Kapanış", "24. yolcu bindiği anda üstteki saat 50 saniyeyi gösterir. Kalkış için iki saniye daha gerekir. Şeridin iki ucundaki mavi parçalar açılmayı ve kapanmayı gösterir."],
     ],
     (g, t) => {
-      const n = g.choice === 1 ? 2 : 1,
-        total = 48 / n + 4,
-        sec = t * total,
-        passed = Math.min(24, n * Math.floor(Math.max(0, sec - 2) / 2));
-      bus(g, 145, 177, 504, teal);
-      for (let d = 0; d < n; d++) {
-        const x = n === 1 ? 397 : 276 + 238 * d;
-        box(g, x - 11, 111, 22, 63, ink, muted);
-        for (let i = d; i < 24; i += n) {
-          if (i < passed) continue;
-          const index = Math.floor((i - passed) / n);
-          const row = Math.floor(index / 6),
-            col = index % 6;
-          person(g, x - 58 + 24 * col, 226 + 23 * row, gold, 0.76);
-        }
+      const doors = g.choice + 1, duration = 48 / doors + 4, sec = t * duration;
+      const progress = Math.min(24 / doors, Math.max(0, (sec - 2) / 2));
+      const count = Math.floor(progress + 1e-8), inBus = count * doors;
+      const shutter = clamp(Math.min(sec / 2, (duration - sec) / 2));
+      const positions = doors === 1 ? [614] : [614, 186];
+      const state = sec < 2 ? "Kapı açılıyor" : inBus < 24 ? "Biniş" : t < 1 ? "Kapı kapanıyor" : "Kalkış";
+      g.text(53, 42, state, 24, muted);
+      label(g, 400, 42, inBus + " / 24 yolcu", paper, 27);
+      g.text(747, 42, sec.toFixed(1).replace(".", ",") + " sn", 26, gold, "right");
+      // Otobüsün tek parça cam şeridinde her kapı için on iki ayrı koltuk.
+      const shell = g.ctx.createLinearGradient(0, 70, 0, 175);
+      shell.addColorStop(0, "#7de1cb");
+      shell.addColorStop(0.8, "#348d90");
+      shell.addColorStop(1, "#1e5260");
+      shape(g, [[69, 69],[705, 69],[731, 88],[744, 153],[736, 172],[55, 172],[55, 88]], shell, teal);
+      g.rect(66, 81, 646, 58, ink);
+      g.line(60, 153, 734, 153, paper, 4);
+      g.line(59, 136, 59, 149, rose, 6);
+      g.line(736, 136, 738, 148, gold, 6);
+      for (const x of [113, 682]) {
+        dot(g, x, 171, 17, ink, muted);
+        dot(g, x, 171, 7, muted);
       }
-      label(g, 400, 345, passed + " / 24 yolcu bindi", paper, 24);
-      label(g, 400, 377, fmt(sec) + " sn", muted, 18);
+      for (let i = 0; i < 24; i++) {
+        const x = 235 + i * 14.3;
+        if (i < inBus) person(g, x, 115, teal, 1.24);
+        else g.rect(x - 4, 122, 8, 3, edge);
+      }
+      g.line(54, 195, 746, 195, edge, 2);
+      for (let j = 0; j < doors; j++) {
+        const dx = positions[j];
+        g.rect(dx - 24, 80, 48, 92, ink, paper, 1.5);
+        for (const sign of [-1, 1]) {
+          const x = dx + sign * 23;
+          g.rect(x, 81, -sign * 23 * (1 - shutter), 90, "#326479");
+          g.line(x, 163, x - sign * 23 * (1 - shutter), 163, teal, 3);
+        }
+        const waiting = 24 / doors - count, front = doors === 1 ? dx : dx + 116;
+        g.ctx.save();
+        g.ctx.lineCap = "butt";
+        for (let i = 0; i < waiting; i++) {
+          const x = front - 24 * i + (i ? 24 * ease(clamp(progress - count)) : 0);
+          const phase = i === 0 ? ease(clamp(progress - count)) : 0;
+          person(g, mix(x, dx, phase), mix(241, 134, phase), gold, 1.52);
+        }
+        g.ctx.restore();
+        label(g, doors === 1 ? 400 : dx, 292, (j ? "Arka" : "Ön") + " · " + waiting + " kişi kaldı", gold, 21);
+      }
+      // Aynı zaman ölçeği iki koşulda da 52 saniyeye kadar uzanır.
+      const X = s => 62 + 13 * s;
+      g.line(X(0), 327, X(52), 327, edge, 12);
+      for (const [a, b, col] of [[0, 2, blue],[2, duration - 2, teal],[duration - 2, duration, blue]]) {
+        if (sec > a) g.rect(X(a), 319, X(Math.min(sec, b)) - X(a), 16, col);
+      }
+      for (const s of [0, 14, 28, 40, 52]) {
+        g.line(X(s), 341, X(s), 350, muted);
+        label(g, X(s), 377, s + " sn", s === duration && t === 1 ? paper : muted, 19);
+      }
+      dot(g, X(sec), 327, 9, paper, ink);
     },
     {
       label: "Binişe açık kapı",
       options: ["Bir kapı", "İki kapı"],
       results: [
-        "Tek sıradaki 24 yolcunun binişi 48 saniye sürer. Kapı işlemleriyle birlikte otobüs 52 saniye durur.",
-        "İkişer yolcu aynı anda binebilir. İki sıra 24 saniyede biter ve toplam duruş 28 saniye olur.",
+        "26. saniyede 12 kişi içeride. Son yolcu 50. saniyede bindi. Açılış, biniş ve kapanış birlikte 2 + 48 + 2 = 52 saniye sürdü.",
+        "14. saniyede altışar kişi bindi. Son iki yolcu 26. saniyede eşikten geçti. Kapılar 28. saniyede kapandı.",
       ],
+      captions: [[], [null, null, "İki kapı aynı anda çalıştı. 12 çiftin geçişi 24 saniye sürdü. İki uçtaki mavi parçalarla birlikte saat 28 saniyede durdu."]],
     },
   );
   add(
     "bisiklet-erisim-izi",
-    "Bir nehir erişim çemberini daraltır",
-    "Sürüş saati aynı hızla ilerlerken iki ağdaki kuş uçuşu erişimi karşılaştır. Haritadaki halkalar modelin eşdeğer yarıçapını gösterir.",
+    "Aynı yol, farklı uzaklık",
+    "İki bisiklet aynı hızda gidiyor. Renkli yolu kıvrımlarıyla izle. Başlangıçtan bitişe uzanan kesikli çizgiyle karşılaştır.",
     [
-      [
-        "Süre bütçesini başlat",
-        "Bisikletli dakikada 200 metre gider. On dakikada ağ üzerinde 2.000 metre yol alabilir.",
-      ],
-      [
-        "Ağın dolambacını ekle",
-        "Ağ yolu kuş uçuşunun 1,2 veya 1,6 katıdır. Aynı yol bütçesini bu katsayılara böl.",
-      ],
-      [
-        "Erişim izlerini karşılaştır",
-        "On dakikada eşdeğer yarıçaplar yaklaşık 1.667 m ve 1.250 m olur. Çemberler ideal, yöne göre değişmeyen katsayı varsayımını taşır.",
-      ],
+      ["Sayaçları sıfırla", "Her iki bisiklet de dakikada 200 metre gidiyor. Yolların çizim ölçeği aynı. Alttaki yolun dönüşleri daha keskin."],
+      ["Dördüncü dönüş", "Sürüşün tam yarısında iki bisiklet de düz çizginin üstüne dönüyor. İki sayacın eşit olduğunu kontrol et. Başlangıçtan ne kadar uzaklaştılar?"],
+      ["Uçları birleştir", "Aynı 2.000 metreyi 1,2 ve 1,6’ya böl. Kesikli çizgiler yaklaşık 1.667 metre ve 1.250 metre. Bu iki örnek rota, her yönde aynı uzaklığa erişebileceğimiz anlamına gelir mi?"],
     ],
     (g, t) => {
+      const minutes = g.choice ? 5 : 10, distance = minutes * 200;
+      const x0 = 65;
       for (let j = 0; j < 2; j++) {
-        const cx = 211 + 377 * j,
-          cy = 183,
-          rr = 125 * (g.choice ? 0.5 : 1) * (j ? 0.75 : 1) * t;
-        box(g, cx - 151, 51, 302, 260, ink, edge);
-        for (let i = -3; i <= 3; i++) {
-          g.line(cx - 145, cy + i * 32, cx + 145, cy + i * 32, edge, 1);
-          g.line(cx + i * 38, 58, cx + i * 38, 303, edge, 1);
+        const k = j ? 1.6 : 1.2, col = j ? gold : teal, y0 = 164 + 162 * j;
+        // Sekiz eşit eğik parça. Yatay izdüşüm her parçada yolun tam 1/k katı.
+        const side = distance * 0.34 / 8, dx = side / k, dy = Math.sqrt(side * side - dx * dx);
+        const pts = Array.from({ length: 9 }, (_, n) => [x0 + n * dx, y0 - (n % 2) * dy]);
+        g.text(x0, y0 - 115, "Katsayı " + fmt(k), 22, col);
+        const pieces = Math.min(7, Math.floor(8 * t)), u = 8 * t - pieces;
+        const [a, b] = pts[pieces], [c, d] = pts[pieces + 1], x = mix(a, c, u), y = mix(b, d, u);
+        const direct = Math.hypot(x - x0, y0 - y) / 0.34;
+        g.text(740, y0 - 115, "Kuş uçuşu " + Math.round(direct).toLocaleString("tr-TR") + " m", 23, paper, "right");
+        for (let m = 0; m < 16; m++) {
+          const left = x0 + m * 43;
+          g.rect(left, y0 - 97, 35, 87, m % 3 ? "#172e39" : "#1b353f");
+          g.line(left, y0 - 55, left + 36, y0 - 55, ink, 6);
         }
-        if (j) {
-          g.path(
-            [
-              [cx + 68, 54],
-              [cx + 34, 129],
-              [cx + 71, 201],
-              [cx + 20, 306],
-            ],
-            water,
-            17,
-          );
-          g.line(cx + 25, 171, cx + 70, 171, gold, 4);
-        }
-        if (rr > 0) ell(g, cx, cy, rr, rr, "rgba(105,223,207,.13)", j ? gold : teal);
-        dot(g, cx, cy, 5, paper);
-        arrow(g, cx, cy, cx + rr, cy, j ? gold : teal);
-        label(g, cx, 346, "Katsayı " + (j ? "1,6" : "1,2"), muted, 18);
-        label(g, cx, 375, fmt(((g.choice ? 1000 : 2000) * t) / (j ? 1.6 : 1.2)) + " m", paper, 22);
+        g.path(pts, ink, 13);
+        g.path(pts, edge, 5);
+        g.path([...pts.slice(0, pieces + 1), [x, y]], col, 6);
+        g.ctx.setLineDash([6, 6]);
+        g.line(x0, y0 + 10, x, y + 10, paper, 2.5);
+        g.ctx.setLineDash([]);
+        dot(g, x0, y0, 6, col);
+        g.line(pts[8][0], y0, pts[8][0], y0 - 27, muted, 2);
+        g.rect(pts[8][0], y0 - 28, 19, 11, col);
+        const ctx = g.ctx;
+        ctx.save();
+        ctx.translate(x, y);
+        const turn = Math.atan2(d - b, c - a);
+        const entering = pieces === 0 ? 1 : ease(part(u, 0, 0.13));
+        const leaving = pieces === 7 ? 0 : ease(part(u, 0.87, 1));
+        ctx.rotate(turn * (entering - leaving));
+        for (const s of [-12, 12]) dot(g, s, -9, 8, ink, paper);
+        g.path([[-12,-9],[0,-9],[8,-23],[-4,-23],[-12,-9]], col, 3);
+        g.line(-4, -23, 0, -9, col, 3);
+        g.line(12, -9, 7, -29, paper, 2);
+        g.line(-7, -25, -1, -25, paper, 3);
+        ctx.restore();
       }
+      label(g, 400, 380, fmt(t * minutes) + " dk  ·  İki sayaç da " + Math.round(distance * t).toLocaleString("tr-TR") + " m", paper, 23);
     },
     {
       label: "Sürüş süresi",
       options: ["10 dakika", "5 dakika"],
       results: [
-        "2.000 metrelik sürüş bütçesiyle eşdeğer yarıçaplar yaklaşık 1.667 ve 1.250 m olur.",
-        "1.000 metrelik sürüş bütçesiyle eşdeğer yarıçaplar yaklaşık 833 ve 625 m olur.",
+        "İki sayaç da 2.000 metreye ulaştı. Başlangıca düz uzaklık ilk rotada yaklaşık 1.667 metre, ikinci rotada 1.250 metre.",
+        "İki bisiklet de 1.000 metre gitti. Düz uzaklıklar yaklaşık 833 ve 625 metre. Alt rotada 375 metrelik fark var.",
       ],
-      captions: [
-        [],
-        [
-          "Dakikada 200 metre hızla beş dakikada ağ üzerinde 1.000 metre yol alınır.",
-          null,
-          "Yarıçaplar sırasıyla yaklaşık 833 ve 625 metredir. İki erişim halkası da yarıya küçülür.",
-        ],
-      ],
+      captions: [[], [null, null, "Beş dakikada 1.000 metre yol aldın. Kesikli çizgilerin boyları yaklaşık 833 ve 625 metre. Alttaki parkurda daha fazla yolu yanlara doğru gittin."]],
     },
   );
   add(
@@ -1278,64 +1308,69 @@
   );
   add(
     "meydanda-golgeli-oturma",
-    "Gölge boş sıraya mı düşüyor?",
-    "On kişilik bir oturma sırasına iki saat boyunca gölge düşer. Okuma saatini ilerletip dolu yerlerin ne zaman gölgede kaldığını gör.",
+    "Gölge hangi saatte işe yarar?",
+    "Gölge 11.00’de on koltuğu birden örtüyor. İki saat sonra kalkıyor. Sayacın hangi iki koşul bir araya gelince ilerlediğini bul.",
     [
-      [
-        "Oturma zamanını seç",
-        "Bir meydanda yerler 10–12, diğerinde 13–15 arasında kullanılıyor. Her iki kullanımda da on yer doludur.",
-      ],
-      [
-        "Gölgenin saatini izle",
-        "Bu örnekte örtü 11–13 arasında on yeri gölgeler. Saat şeritlerinde renklerin üst üste geldiği bölgeyi bul.",
-      ],
-      [
-        "Yer-saatleri say",
-        "Sabah kullanımında 11–12 arasında 10 gölgeli yer-saat oluşur. Öğleden sonra kullanımı gölgeyle süre bakımından çakışmaz.",
-      ],
+      ["İki saat çizelgesi", "Üst şerit koltukların dolu olduğu zamanı, alt şerit gölgeyi gösterir. Dikey çizginin ikisine birden değdiği saatleri ara."],
+      ["Yarım saatlik iz", "Bir saat boyunca dolu ve gölgede kalan on koltuk, on koltuk-saat eder. Ortak geçen süreyi alttaki şeritten izle."],
+      ["Biriken süre", "Koltuklar 12.00’de boşaldı. Gölge 13.00’e kadar sürse de son bir saatte kullanım artmadı. Toplam on koltuk-saat."],
     ],
     (g, t) => {
-      const hour = 10 + 5 * t,
-        am = g.choice !== 1,
-        occupied = am ? hour >= 10 && hour < 12 : hour >= 13 && hour < 15,
-        shade = hour >= 11 && hour < 13;
+      const start = g.choice ? 13 : 10, end = start + 2;
+      const minutes = Math.round(t * 300), hour = 10 + minutes / 60;
+      const occupied = hour >= start && hour < end, shade = hour >= 11 && hour < 13;
+      const from = Math.max(11, start), until = Math.min(13, end, hour);
+      const amount = Math.max(0, until - from) * 10;
+      const X = h => 184 + (h - 10) * 111;
+      const sky = g.ctx.createLinearGradient(0, 0, 0, 200);
+      sky.addColorStop(0, "#122c44");
+      sky.addColorStop(1, "#33657a");
+      g.rect(36, 18, 728, 181, sky);
+      const sunX = 108 + 580 * t, sunY = 82 - 27 * Math.sin(Math.PI * t);
+      for (const r of [33, 25, 16]) dot(g, sunX, sunY, r, r === 16 ? gold : "#fcd47020");
+      for (let i = 0; i < 14; i++) {
+        const h = 12 + (i * 23) % 31;
+        g.rect(36 + i * 52, 144 - h, 49, h, "#224352");
+      }
+      g.rect(36, 144, 728, 55, earth);
+      if (shade) {
+        shape(g, [[58, 96], [704, 96], [746, 191], [97, 191]], "#132d42cf", teal, 1.5);
+        g.line(58, 96, 704, 96, teal, 6);
+      }
       for (let i = 0; i < 10; i++) {
-        const x = 115 + 63 * i;
-        box(g, x - 16, 162, 33, 14, earth, gold);
-        g.line(x - 10, 178, x - 10, 194, edge, 3);
-        g.line(x + 11, 178, x + 11, 194, edge, 3);
-        if (occupied) person(g, x, 155, gold, 1);
+        const x = 116 + i * 63;
+        g.rect(x - 23, 158, 46, 7, paper);
+        for (const u of [-16,16]) g.rect(x + u - 2, 165, 4, 15, muted);
+        if (occupied) {
+          const col = shade ? teal : gold;
+          dot(g, x - 5, 123, 8, col);
+          g.line(x - 5, 136, x - 5, 153, col, 10);
+          g.path([[x - 5, 153],[x + 10, 153],[x + 10, 176],[x + 16, 176]], col, 5);
+        }
       }
-      if (shade)
-        shape(
-          g,
-          [
-            [70, 101],
-            [707, 101],
-            [738, 193],
-            [100, 193],
-          ],
-          "rgba(91,154,175,.48)",
-          teal,
-        );
-      const X = (h) => 112 + (h - 10) * 115;
-      for (const [s, e, y, col] of [
-        [am ? 10 : 13, am ? 12 : 15, 247, gold],
-        [11, 13, 281, teal],
-      ]) {
-        g.line(X(10), y, X(15), y, edge, 2);
-        g.line(X(s), y, X(e), y, col, 7);
+      label(g, 400, 226, Math.floor(hour) + "." + String(minutes % 60).padStart(2, "0") + (occupied ? "  ·  10 dolu" : "  ·  10 boş") + (shade ? "  ·  Gölgede" : "  ·  Güneşte"), paper, 23);
+      for (let h = 10; h <= 15; h++) {
+        label(g, X(h), 262, String(h), muted, 19);
+        g.line(X(h), 270, X(h), 339, edge, 1.5);
       }
-      g.line(X(hour), 224, X(hour), 298, paper, 2);
-      label(g, 400, 349, "Kullanım ve gölge · saat " + fmt(hour), paper, 21);
+      for (const [title, a, b, y, col] of [["Oturma", start, end, 282, gold],["Gölge", 11, 13, 322, teal]]) {
+        g.text(55, y + 7, title, 22, col);
+        g.rect(X(a), y - 9, X(b) - X(a), 18, col + "35", col, 1.6);
+        if (hour > a) g.rect(X(a), y - 9, X(Math.min(b, hour)) - X(a), 18, col);
+      }
+      if (amount > 0) g.rect(X(from), 292, X(until) - X(from), 20, paper);
+      g.line(X(hour), 268, X(hour), 340, paper, 3);
+      dot(g, X(hour), 340, 4, paper);
+      label(g, 400, 380, "Gölgeli kullanım  ·  " + fmt(amount) + " koltuk-saat", paper, 25);
     },
     {
       label: "Meydan kullanımı",
       options: ["Sabah 10–12", "Öğleden sonra 13–15"],
       results: [
-        "Koltukların dolu olduğu zaman ile gölge 11–12 arasında örtüşür. On koltuk birer saat gölgede kullanılır.",
-        "Koltuklar 13’te dolarken gölge süresi sona erer. Kullanım boyunca gölgede geçirilen yer-saat sıfırdır.",
+        "Gölge 11.00’de geldi. 12.00’ye kadar on koltuğun tamamı doluydu. Bir saatte 10 koltuk-saat birikti.",
+        "Gölge tam grup geldiği anda, 13.00’te çekildi. Şeritlerin ortak bir süresi yok. Sayaç sıfırda kaldı.",
       ],
+      captions: [[], [null, "Gölge varken kaç koltuk dolu? İki şeridin uçlarının aynı saate denk gelmesiyle üst üste gelmesi arasında ne fark var?", "Gölge 13.00’te biterken grup geldi. Dolu koltuklar güneşte kaldı. Gölgeli kullanım sıfır koltuk-saat."]],
     },
   );
   add(
@@ -1579,126 +1614,154 @@
   );
   add(
     "kapasite-faktoru-ve-tam-yuk-saati",
-    "Bir günü tam güçlü saatlere katla",
-    "Aynı kurulu gücü taşıyan iki ünitenin çalışma süresini seç. Üretilen enerjinin kaç tam güçlü saate eşdeğer olduğunu hücrelerden oku.",
+    "Yarım dolu saatler nereye gitti?",
+    "Üsttekiyle alttaki tesis aynı anda çalışmaya başlıyor ve birlikte duruyor. Bir kutu, tam güçte bir saatlik üretimi gösteriyor.",
     [
-      [
-        "İki megavatlık saati kur",
-        "Her büyük çerçeve bir saatte en çok 2 MWh enerji alır. Gün 24 çerçevedir.",
-      ],
-      [
-        "Çalışılan saatleri doldur",
-        "Üst ünite çalışırken 2, alttaki 1 MW verir. Yarım güçlü ünitenin her çerçevesi yarı doludur.",
-      ],
-      [
-        "Eşdeğer süreyi oku",
-        "İlki 16 MWh ile sekiz tam yük saati, ikincisi 8 MWh ile dört tam yük saati üretir. Kapasite faktörleri 8/24 ve 4/24 olur.",
-      ],
+      ["Saati izle", "İki tesisin de anma gücü 2 MW. Üstte her saat bir kutu doluyor. Altta güç 1 MW olunca bir saatte ne kadar doluyor?"],
+      ["Sayaçları oku", "Şimdi ikisi de durdu. Her iki sırada da sekiz kutuya renk geldi. Peki iki sayacın gösterdiği enerji neden farklı?"],
+      ["Yarımları birleştir", "İki yarım kutuyu üst üste koy. Altta dört tam kutu elde ettin. Günün 24 kutusundan dördü, yaklaşık %16,7 eder."],
     ],
     (g, t) => {
-      const h = (g.choice ? 12 : 8) * ease(t);
-      for (let j = 0; j < 2; j++) {
-        const y = 86 + j * 135;
-        label(g, 400, y - 20, j ? "1 MW ile çalışan" : "2 MW ile çalışan", j ? gold : teal);
+      const hours = g.choice ? 12 : 8,
+        elapsed = hours * part(t, 0, 0.45),
+        center = (i) => 56 + 30 * i,
+        x = center(elapsed) - 15;
+      label(g, 194, 36, "1 tam kutu = 2 MWh", paper, 22);
+      label(g, 603, 36, "Çalışma süresi  " + fmt(elapsed) + " saat", paper, 22);
+      for (const i of [0, 6, 12, 18, 24]) {
+        const u = center(i) - 15;
+        g.line(u, 80, u, 234, edge, 1);
+        label(g, u, 71, i, muted, 19);
+      }
+      for (const [row, y, color] of [[0, 87, teal], [1, 178, gold]]) {
         for (let i = 0; i < 24; i++) {
-          const x = 64 + i * 28,
-            f = clamp(h - i) * (j ? 0.5 : 1);
-          box(g, x, y, 24, 44, ink, edge);
-          if (f) g.rect(x + 2, y + 42 - 40 * f, 20, 40 * f, j ? gold : teal);
+          const start = center(i) - 13;
+          box(g, start, y, 26, 46, i < hours ? "#294550" : ink, edge);
+          g.line(start + 3, y + 23, start + 23, y + 23, edge, 1);
+          if (i >= hours) continue;
+          const fill = Math.min(1, Math.max(0, elapsed - i));
+          if (!fill) continue;
+          const pair = Math.floor(i / 2);
+          const slide = row ? ease(part(t, 0.59 + pair * 0.041, 0.79 + pair * 0.041)) : 0;
+          // İkinci yarım, ilk yarımın üstünden geçip onun üzerine oturur.
+          const dx = mix(start, center(pair) - 13, slide),
+            height = fill * (row ? 20 : 41),
+            dy = y + 43 - height - (i % 2) * 21 * slide - (i % 2 ? 29 : 8) * Math.sin(slide * Math.PI);
+          g.rect(dx + 2, dy, 22, height, color);
         }
-        label(
-          g,
-          400,
-          y + 79,
-          fmt(h * (j ? 1 : 2)) + " MWh   ·   " + fmt(h * (j ? 0.5 : 1)) + " tam yük saati",
-          muted,
-          19,
-        );
+        label(g, 588, y + 73, (row ? "1 MW" : "2 MW") + "   ·   " + fmt((row ? 1 : 2) * elapsed) + " MWh", color, 22);
+      }
+      if (t < 0.6) g.line(x, 79, x, 230, paper, 3);
+      g.line(40, 276, 760, 276, edge, 1);
+      const packed = t > 0.79 + (hours / 2 - 1) * 0.041;
+      if (packed) {
+        label(g, 400, 320, hours + " tam yük saati   →   " + hours + " / 24   " + (g.choice ? "=" : "≈") + "   %" + fmt(100 * hours / 24), teal, 24);
+        label(g, 400, 362, hours / 2 + " tam yük saati   →   " + hours / 2 + " / 24   " + (g.choice ? "=" : "≈") + "   %" + fmt(50 * hours / 24), gold, 24);
+      } else {
+        label(g, 400, 320, t < 0.45 ? "Her sütun bir saat" : "Üretim durdu. Şimdi enerjiyi say.", paper, 23);
+        label(g, 400, 360, "Kaç yarım kutu bir tam yük saati eder?", gold, 22);
       }
     },
     {
       label: "Günlük çalışma süresi",
       options: ["8 saat", "12 saat"],
       results: [
-        "2 MW ve 1 MW ile çalışan iki tesis 16 ve 8 MWh üretir. Tam yük saatleri 8 ve 4’tür.",
-        "İki tesis 12 saat çalışınca 24 ve 12 MWh üretir. İkisinin de kurulu gücü 2 MW olduğundan tam yük saatleri 12 ve 6’dır.",
+        "İki tesis de 8 saat çalıştı. Üstteki 16 MWh ile 8 tam yük saatine, alttaki 8 MWh ile 4 tam yük saatine ulaştı.",
+        "İki tesis de 12 saat çalıştı. Üstteki 24 MWh ile 12 tam yük saatine, alttaki 12 MWh ile 6 tam yük saatine ulaştı.",
       ],
-      captions: [
-        [],
-        [
-          null,
-          "Günün ilk on iki saatinde üstteki tesis tam, alttaki yarım güçte çalışır.",
-          "Tam yük saatleri on iki ve altıdır. 24 saatlik kapasite faktörleri %50 ve %25 olur.",
-        ],
-      ],
+      captions: [[], [
+        null,
+        "İki tesiste de on iki saat geçti. Aynı sayıda kutuya renk geldiği hâlde sayaçlardan biri neden ötekinin yarısını gösteriyor?",
+        "On iki yarım kutu altı tam kutuya sığdı. Bunlar günün 24 kutusunun dörtte biri. Kapasite faktörleri üstte %50, altta %25.",
+      ]],
     },
   );
   add(
     "yerinde-elektrik-kullanimi",
-    "Güneş varken çamaşır makinesini çalıştır",
-    "Üretim ve tüketim günlük olarak eşit olsa bile saatleri uyuşmayabilir. Bir cihazı geceden güne taşıdığında şebekeyle alışverişi izle.",
+    "Gün batınca sayaç yön değiştiriyor",
+    "Çatı gün içinde 12 kWh üretiyor. Ev bir günde tam bu kadar elektrik tüketiyor. Pil yoksa iki yönde birden elektrik akabilir mi?",
     [
-      [
-        "Gündüz üretimini yerleştir",
-        "Pil olmayan binanın güneş panelleri gündüz 12 kWh üretir. Başta bütün tüketim gecededir.",
-      ],
-      [
-        "Tüketimi gündüze al",
-        "Cihazları güneşli saatlere kaydırdıkça üretimin daha büyük bölümü binanın içinde kullanılır.",
-      ],
-      [
-        "İki sayacı izle",
-        "Tüketimin 8 kWh’si gündüze taşınırsa yerinde 8 kWh kullanılır. Gündüz 4 kWh dışarı verilir ve gece 4 kWh alınır.",
-      ],
+      ["Çatıyı izle", "Her ışık noktası 1 kWh. Güneşli saatlerde evin kullandığı noktalar içeride kalıyor. Çatıdan çıkan diğer noktalara ne oluyor?"],
+      ["Günü kapat", "Gündüz 8 kWh evde kullanıldı, 4 kWh şebekeye aktı. Güneş battığında günlük tüketimin kaç kilovatsaatlik kısmı hâlâ karşılanmayı bekliyor?"],
+      ["Yönü tersine çevir", "Gece şebekeden 4 kWh alındı. İki sayaç arasındaki fark sıfır, ama sayaçların ikisi de ilerledi."],
     ],
     (g, t) => {
-      const used = (g.choice ? 4 : 8) * ease(t);
-      sun(g, 153, 83, 19);
-      shape(
-        g,
-        [
-          [151, 169],
-          [253, 98],
-          [354, 169],
-        ],
-        "#466578",
-        blue,
-      );
-      box(g, 172, 170, 158, 109, stone, muted);
-      for (let k = 0; k < 5; k++) g.line(194 + k * 21, 143 - k * 8, 233 + k * 21, 159 - k * 8, blue, 2);
-      box(g, 232, 210, 40, 68, ink, edge);
-      for (let j = 0; j < 12; j++) {
-        const xx = 389 + (j % 4) * 32,
-          yy = 144 + Math.floor(j / 4) * 32;
-        dot(g, xx, yy, 8, j < Math.round(used) ? teal : gold);
+      const local = g.choice ? 4 : 8,
+        traded = 12 - local,
+        night = ease(part(t, 0.48, 0.65)),
+        ctx = g.ctx;
+      const sky = ctx.createLinearGradient(0, 0, 0, 245);
+      sky.addColorStop(0, "#143344");
+      sky.addColorStop(1, "#54747c");
+      g.rect(20, 15, 760, 233, sky);
+      ctx.save();
+      ctx.globalAlpha = 1 - night;
+      sun(g, 344 + t * 164, 60 + 156 * night, 19);
+      ctx.globalAlpha = night;
+      g.rect(20, 15, 760, 233, "#121f38");
+      dot(g, 477, 68, 19, paper);
+      dot(g, 470, 62, 17, "#121f38");
+      for (let k = 0; k < 22; k++) dot(g, 40 + (k * 173) % 720, 28 + (k * 29) % 90, 1.5, muted);
+      ctx.restore();
+      // Pencerelerde gündüz öz tüketilen enerji, iki sayaçta şebeke alışverişi birikir.
+      box(g, 85, 119, 197, 128, "#173141", muted);
+      shape(g, [[57, 128], [176, 53], [308, 128]], "#335071", blue);
+      shape(g, [[115, 97], [223, 97], [240, 121], [132, 121]], "#325583", blue);
+      for (let k = 0; k < 4; k++) {
+        const x = 128 + 27 * k;
+        g.line(x, 98, x + 14, 120, blue, 2);
       }
-      const sx = 627;
-      g.path(
-        [
-          [sx - 24, 272],
-          [sx, 109],
-          [sx + 24, 272],
-        ],
-        muted,
-        4,
-      );
-      g.line(sx - 46, 155, sx + 46, 155, muted, 3);
-      g.line(sx - 33, 189, sx + 33, 189, muted, 3);
-      arrow(g, 349, 245, 582, 245, gold);
-      label(g, 256, 337, "Evde " + fmt(used) + " kWh", teal);
-      label(g, 569, 337, "Dışarı " + fmt(12 - used) + " kWh", gold);
+      for (const dx of [-1, 1]) {
+        g.line(667, 52, 667 + dx * 38, 243, muted, 6);
+        g.line(667, 52, 667 + dx * 55, 109, muted, 4);
+      }
+      for (let k = 0; k < 3; k++) {
+        const w = 10 + 7 * k, y = 104 + 45 * k;
+        g.line(667 - w, y, 667 + w + 8, y + 45, muted, 2);
+        g.line(667 + w, y, 667 - w - 8, y + 45, muted, 2);
+      }
+      g.line(599, 109, 735, 109, muted, 4);
+      g.line(282, 179, 602, 179, muted, 1);
+      if (t < 0.48) arrow(g, 394, 145, 488, 145, gold);
+      if (t > 0.65) arrow(g, 488, 145, 394, 145, blue);
+      label(g, 447, 226, t < 0.5 ? "Gündüz" : t < 0.63 ? "Gün batımı" : "Gece", paper, 23);
+      let used = 0, sent = 0, received = 0;
+      for (let i = 0; i < 12; i++) {
+        const localUse = i < local, k = i - local,
+          day = clamp((t - i * 0.027) / 0.16),
+          back = clamp((t - 0.63 - 0.23 * k / traded) / 0.16),
+          x = 118 + 43 * (i % 4), y = 152 + 35 * Math.floor(i / 4);
+        box(g, x - 13, y - 12, 26, 24, ink);
+        if (localUse) {
+          if (day === 0) continue;
+          if (day >= 1) used++;
+          dot(g, mix(137 + 27 * (i % 4), x, day), mix(103 + Math.floor(i / 4) * 14, y, day), 8, teal);
+        } else {
+          if (day >= 1) sent++;
+          else if (day > 0) dot(g, ...polylinePoint([[176, 95], [282, 179], [447, 179], [602, 179]], day), 8, gold);
+          if (back >= 1) received++;
+          if (back > 0) dot(g, ...polylinePoint([[602, 179], [447, 179], [282, 179], [x, y]], back), 8, blue);
+        }
+      }
+      for (const [i, name, n, c] of [[0, "Evde üretip kullandın", used, teal], [1, "Şebekeye verdin", sent, gold], [2, "Şebekeden aldın", received, blue]]) {
+        const x = 147 + 253 * i;
+        label(g, x, 286, name, paper, 20);
+        for (let j = 0; j < 8; j++) dot(g, x - 84 + 24 * j, 318, 8, j < n ? c : ink, j < n ? c : edge);
+        label(g, x, 370, n + " kWh", c, 28);
+      }
     },
     {
       label: "Gündüze aktarılan tüketim",
       options: ["8 kWh", "4 kWh"],
       results: [
-        "12 kWh üretimin 8’i evde kullanılır. Gündüz şebekeye 4 kWh verilir.",
-        "Gündüz 4 kWh kullanılır, 8 kWh şebekeye verilir. Günlük talep aynı kaldığından gece 8 kWh alınır.",
+        "Gündüz 8 kWh evde kullanıldı. Şebekeye 4 kWh verildi, gece şebekeden 4 kWh alındı.",
+        "Gündüz 4 kWh evde kullanıldı. Şebekeye 8 kWh verildi, gece şebekeden 8 kWh alındı.",
       ],
-      captions: [
-        [],
-        [null, null, "Gündüze kayan 4 kWh yerinde tüketilir. Sarı kalan sekiz birim gündüz şebekeye gider."],
-      ],
+      captions: [[], [
+        null,
+        "Ev gündüz 4 kWh kullandı. Kalan 8 kWh şebekeye gitti. Karanlık pencereleri say. Gece kaç birim gerekiyor?",
+        "Gece şebekeden 8 kWh alındı. Günlük toplamlar eşit olsa da gündüz üretilen elektriğin yalnızca üçte biri evde kullanıldı.",
+      ]],
     },
   );
   add(
@@ -1774,68 +1837,62 @@
   );
   add(
     "ruzgar-hizinin-dagilimi",
-    "Ortalama rüzgârın sakladığı güç",
-    "İki eş süreli rüzgârı aynı alandan geçir. Hızlar ortalama altıyı korurken hava akımının taşıdığı güç yoğunluğu nasıl değişir?",
+    "Yavaş esen sabahı öğleden sonra telafi eder mi?",
+    "İlk on iki saati solda, ikinci on iki saati sağda izle. Rüzgârın taşıdığı gücü iki eşit pencereden ölç. Kesikli çizgi sabit 6 m/s hızla esen günü gösteriyor.",
     [
-      [
-        "Eş süreleri ayır",
-        "Soldaki ve sağdaki hava akımları günün birer yarısını temsil eder. Başlangıçta ikisi de 6 m/s hızındadır.",
-      ],
-      [
-        "Birini yavaşlat, ötekini hızlandır",
-        "Son hızlar 4 ve 8 m/s olur. Yoğunluk sabitken birim alandan geçen kinetik güç hızın küpüyle ölçeklenir.",
-      ],
-      [
-        "Günün ortalamasını al",
-        "Yoğunluk 1,2 kg/m³ ise güçler 38,4 ve 307,2 W/m², ortalamaları 172,8 W/m² olur. Sabit 6 m/s için değer 129,6 W/m²’dir.",
-      ],
+      ["Havayı say", "İki pencere de 1 m². Daha hızlı rüzgâr aynı sürede daha çok hava taşır. Üstelik geçen her kilogramın hareket enerjisi de hızın karesiyle artar."],
+      ["Güçleri karşılaştır", "Hız 4’ten 8 m/s’ye çıkınca hava akışının taşıdığı güç sekiz katına çıkıyor. Soldaki eksikle sağdaki fazlayı kesikli çizgiden ölç."],
+      ["Ortada buluştur", "İki süre eşit. Şerit uçları aynı yüksekliğe geldiğinde ortalama 172,8 W/m². Sabit rüzgâra göre fazlalık 43,2 W/m²."],
     ],
     (g, t) => {
-      const u = ease(t) * (g.choice ? 0.5 : 1);
+      const d = g.choice ? 1 : 2, v = [6 - d, 6 + d], power = v.map(s => 0.6 * s ** 3);
+      const avg = (power[0] + power[1]) / 2,
+        fold = ease(part(t, 0.61, 1)), rise = ease(part(t, 0, 0.4)),
+        yFor = p => 289 - p * 0.5, ref = yFor(129.6);
+      label(g, 400, 33, "İki yarının ortalama hızı  6 m/s", paper, 23);
       for (let j = 0; j < 2; j++) {
-        const x = 60 + j * 381,
-          v = 6 + (j ? 2 : -2) * u,
-          cx = x + 189,
-          cy = 176;
-        for (let i = 0; i < 22; i++) {
-          const xx = x + ((i * 37 + t * 26 * v) % 285),
-            yy = 99 + ((i * 19) % 137);
-          g.line(xx, yy, xx + v * 1.6, yy, edge, 2);
+        const x = j ? 461 : 38, c = j ? gold : teal, speed = v[j];
+        label(g, x + 151, 73, (j ? "Son 12 saat" : "İlk 12 saat") + "   ·   " + speed + " m/s", c, 23);
+        for (let k = 0; k < 32; k++) {
+          const xx = x + ((k * 71 + 130 * t * speed) % 277),
+            yy = 88 + (k * 13) % 31;
+          g.line(xx, yy, xx + speed * 2.6, yy, k % 4 ? edge : c, 2);
         }
-        g.line(cx, cy, cx, 279, muted, 5);
-        for (let i = 0; i < 3; i++) {
-          const ph = (i * 2 * Math.PI) / 3 + t * v;
-          shape(
-            g,
-            [
-              [cx, cy],
-              [cx + 54 * Math.cos(ph), cy + 54 * Math.sin(ph)],
-              [cx + 23 * Math.cos(ph + 0.27), cy + 23 * Math.sin(ph + 0.27)],
-            ],
-            j ? gold : teal,
-            j ? gold : teal,
-          );
+        ell(g, x + 145, 103, 7, 22, null, paper);
+        const p = mix(power[j], avg, fold);
+        const y = yFor(p * rise);
+        g.rect(x + 30, y, 242, 289 - y, j ? "#8e663d" : "#207165");
+        if (t >= 0.4) {
+          const height = yFor(power[j]);
+          g.line(x + 29, height, x + 273, height, c, 1.5);
+          if (fold > 0 && fold < 1) {
+            arrow(g, x + 150, height, x + 150, y, paper, 7);
+          }
         }
-        dot(g, cx, cy, 6, paper);
-        label(g, cx, 321, fmt(v) + " m/s", paper, 23);
-        label(g, cx, 355, fmt(0.6 * v ** 3) + " W/m²", j ? gold : teal);
+        g.line(x + 30, y, x + 272, y, c, 4);
+        g.line(x, 291, x + 300, 291, muted, 2);
+        label(g, x + 151, 324, fmt(power[j]) + " W/m²", c, 23);
       }
+      g.ctx.setLineDash([8, 7]);
+      for (const x of [38, 461]) g.line(x, ref, x + 300, ref, paper, 2);
+      g.ctx.setLineDash([]);
+      label(g, 400, ref - 6, "129,6", paper, 23);
+      label(g, 400, ref + 20, "W/m²", muted, 19);
+      if (t < 0.61) label(g, 400, 375, "Güç yoğunluğu = 0,6 × hız³", paper, 23);
+      else label(g, 400, 375, "Ortalama   (" + fmt(power[0]) + " + " + fmt(power[1]) + ") / 2 = " + fmt(avg) + " W/m²", paper, 24);
     },
     {
       label: "Eş süreli rüzgâr hızları",
       options: ["4 ve 8 m/s", "5 ve 7 m/s"],
       results: [
-        "Ortalama hız 6 m/s, ortalama güç yoğunluğu 172,8 W/m²’dir.",
-        "Ortalama hız yine 6 m/s’dir. Hızlar birbirine yaklaşınca ortalama güç yoğunluğu 140,4 W/m²’ye iner.",
+        "Ortalama hız 6 m/s. Rüzgârın ortalama güç yoğunluğu 172,8 W/m². Sabit 6 m/s hızındaki güne göre fark 43,2 W/m².",
+        "Ortalama hız yine 6 m/s. Rüzgârın ortalama güç yoğunluğu 140,4 W/m². Sabit 6 m/s hızındaki güne göre fark 10,8 W/m².",
       ],
-      captions: [
-        [],
-        [
-          null,
-          "Bir zaman diliminde hız 5 m/s’ye iner, diğerinde 7 m/s’ye çıkar. İkisi eşit sürer.",
-          "Güç yoğunlukları 75 ve 205,8 W/m²’dir. İkisinin ortalaması 140,4 W/m² eder.",
-        ],
-      ],
+      captions: [[], [
+        null,
+        "Rüzgâr hızı 6 m/s’nin iki yanında birer birim değişti. İki şeridin uçları kesikli çizgiye eşit uzaklıkta mı?",
+        "Şeritleri eşitleyince 140,4 W/m² elde ediyorsun. Daha dar bir hız aralığında da ortalama, kesikli çizginin üzerinde kaldı.",
+      ]],
     },
   );
   add(
@@ -2031,80 +2088,71 @@
   );
   add(
     "pompajli-depolamada-enerji",
-    "İki hazne arasında bir düşü",
-    "Üst haznenin kotunu artır ve alt hazneyi sabit tut. Aynı kütlede su düşü yüksekliğiyle orantılı enerji taşır.",
+    "Aynı suyu iki ayrı yükseklikten bırak",
+    "İki haznenin su yüzeyleri arasındaki ortalama yükseklik farkına düşü denir. 1.000 m³ suyu alt hazneye aktar. Hangi enerjinin ne kadarını elektriğe çevirebildin?",
     [
-      [
-        "Hacmi sabitle",
-        "Üst haznede 1.000 m³ su, yaklaşık bir milyon kilogram vardır. Bu şemada düşü hazneler arasındaki ortalama kot farkıdır.",
-      ],
-      [
-        "Düşüyü artır",
-        "Düşü 100 metreye çıktığında yerçekimsel enerji mgh ile büyür. 1 kWh = 3,6 milyon joule dönüşümünü kullan.",
-      ],
-      [
-        "Türbin çıkışını gör",
-        "g = 9,81 m/s² ile teorik enerji 272,5 kWh olur. Toplam verimin yüzde 80 alınması 218 kWh elektrik verir.",
-      ],
+      ["Düşüyü ölç", "İki kesikli çizgi ortalama su düzeylerini gösteriyor. Hesapta bu farkı sabit alıyoruz. 100 m yukarıdaki suyun her metreküpünde 0,2725 kWh enerji depolanmış."],
+      ["Hacmi izle", "Şeritlerin boyu, geçen suyun enerjisini gösteriyor. Türbinle üreteç bunun %80’ini elektriğe çeviriyor. Suyun yarısı geçtiğinde iki şerit kaçar kilovatsaat gösteriyor?"],
+      ["İki payı topla", "Elektriğe dönüşen 218 kWh ile aradaki 54,5 kWh farkı topla. Bu toplam, suyu yukarıya pompalamak için çekilen elektriği bulmaya yeter mi?"],
     ],
     (g, t) => {
-      const u = ease(t) * (g.choice ? 0.5 : 1),
-        y = 236 - 142 * u;
-      shape(
-        g,
-        [
-          [62, y + 38],
-          [240, y + 38],
-          [405, 266],
-          [729, 266],
-          [729, 298],
-          [62, 298],
-        ],
-        earth,
-        edge,
-      );
-      tank(g, 85, y, 151, 40, 0.77);
-      tank(g, 559, 235, 149, 39, 0.77);
-      g.path(
-        [
-          [236, y + 23],
-          [272, y + 23],
-          [414, 250],
-          [556, 250],
-        ],
-        muted,
-        8,
-      );
-      const pts = [
-        [236, y + 23],
-        [272, y + 23],
-        [414, 250],
-        [556, 250],
-      ];
-      for (let i = 0; i < 7; i++) dot(g, ...polylinePoint(pts, (t * 1.6 + i / 7) % 1), 3, blue);
-      dot(g, 452, 250, 15, ink, teal);
-      for (let i = 0; i < 5; i++) {
-        const ang = t * 7 + (i * 2 * Math.PI) / 5;
-        g.line(452, 250, 452 + 11 * Math.cos(ang), 250 + 11 * Math.sin(ang), teal, 2);
+      const h = g.choice ? 50 : 100, volume = 1000 * t, energy = 2.725 * h * t,
+        high = 221 - 1.42 * h, low = 221,
+        number = n => n.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
+      g.rect(25, 25, 750, 240, "#173442");
+      shape(g, [[25, 182], [80, 107], [145, 157], [263, 38], [425, 205], [607, 94], [775, 244], [775, 265], [25, 265]], "#224955", "#224955");
+      shape(g, [[25, high + 30], [247, high + 30], [436, 251], [775, 251], [775, 266], [25, 266]], earth);
+      // Kesikli çizgiler iki ortalama düzeyi gösterir. Hacim aktarılırken düzeyler zıt yönde kayar.
+      for (const [x, y, fill] of [[62, high, 1 - t], [554, low, t]]) {
+        tank(g, x, y - 19, 160, 49, (20 + 16 * fill) / 45);
       }
-      label(g, 406, 60, "Düşü " + fmt(100 * u) + " m", paper, 24);
-      label(g, 400, 350, fmt(272.5 * u) + " kWh depoda   ·   " + fmt(218 * u) + " kWh elektrik", teal, 21);
+      const path = [[222, high + 14], [256, high + 14], [424, low + 11], [552, low + 11]];
+      g.path(path, muted, 13);
+      g.path(path, water, 9);
+      for (let i = 0; i < 9; i++) {
+        const [x, y] = polylinePoint(path, (3 * t + i / 9) % 1);
+        dot(g, x, y, 3, teal);
+      }
+      dot(g, 470, 232, 30, ink, muted);
+      for (let i = 0; i < 7; i++) {
+        const a = t * 18 + i * 2 * Math.PI / 7;
+        const spoke = (r, b) => [470 + r * Math.cos(b), 232 + r * Math.sin(b)];
+        shape(g, [spoke(4, a), spoke(21, a), spoke(23, a + 0.42)], teal, teal);
+      }
+      dot(g, 470, 232, 6, paper);
+      for (const [x, y] of [[62, high], [714, low]]) {
+        g.ctx.setLineDash([6, 6]);
+        g.line(x, y, 365, y, paper, 1.5);
+        g.ctx.setLineDash([]);
+      }
+      arrow(g, 365, high + 1, 365, low - 1, gold);
+      arrow(g, 365, low - 1, 365, high + 1, gold);
+      label(g, 421, (high + low) / 2 + 7, h + " m", gold, 23);
+      label(g, 595, 62, "Başlangıçta  " + number(2.725 * h) + " kWh", paper, 21);
+      label(g, 143, high - 29, "Kalan " + fmt(1000 - volume) + " m³", paper, 21);
+      label(g, 636, low - 29, "Geçen " + fmt(volume) + " m³", paper, 21);
+      // Aynı ölçekte iki pay, uzunlukları toplamı suyla taşınan enerjiye eşit.
+      const width = 700 * energy / 272.5;
+      box(g, 50, 285, 700, 22, ink);
+      g.rect(50, 285, width * 0.8, 22, teal);
+      g.rect(50 + width * 0.8, 285, width * 0.2, 22, gold);
+      label(g, 215, 341, "Elektrik  ·  %80", muted, 20);
+      label(g, 215, 377, number(energy * 0.8) + " kWh", teal, 25);
+      label(g, 575, 341, "Kayıp  ·  %20", muted, 20);
+      label(g, 575, 377, number(energy * 0.2) + " kWh", gold, 25);
     },
     {
       label: "Rezervuarlar arası düşü",
       options: ["100 m", "50 m"],
       results: [
-        "100 m düşüde depolanan enerji 272,5 kWh, elde edilen elektrik 218 kWh’dir.",
-        "50 m düşüde depolanan enerji 136,25 kWh’ye iner. %80 dönüşüm verimiyle 109 kWh elektrik çıkar.",
+        "100 m yükseklik farkında suyun 272,5 kWh enerjisinden 218 kWh elektrik elde edildi. Aradaki fark 54,5 kWh.",
+        "50 m yükseklik farkında suyun 136,25 kWh enerjisinden 109 kWh elektrik elde edildi. Aradaki fark 27,25 kWh.",
       ],
-      captions: [
-        [],
-        [
-          null,
-          "Üst rezervuarı 50 metre yükselt. Su hacmi aynı kalır.",
-          "Düşü yarıya indiği için depolanan enerji de elde edilen elektrik de yarıya iner.",
-        ],
-      ],
+      captions: [[], [
+        "İki su düzeyini ayıran ok 50 m. Bir metreküp suyu bu yükseklikten indirince 0,13625 kWh enerji açığa çıkıyor.",
+        null,
+        "Yükseklik farkı yarıya inince alınan elektrik de kayıp da yarıya indi. İki payın birbirine oranı değişti mi?",
+      ]],
     },
   );
   add(
@@ -2368,54 +2416,61 @@
   );
   add(
     "birlesimlerde-isil-kopru",
-    "Birleşim çizgisi uzadıkça kaçan ısı",
-    "Duvarın yalıtım katmanını ve döşeme birleşimini kesitte aç. Çizgi boyunca ilave ısı kaybı, birleşimin uzunluğuyla büyür.",
+    "Isı duvarın neresinden kaçıyor?",
+    "İki cephede de düz yüzeylerin ısı kaybı 120 W. Duvarla döşemenin birleştiği çizgiyi metre metre tara. İçerisi dışarıdan 20 °C daha sıcak.",
     [
-      [
-        "Yüzey hesabını ayır",
-        "İki detayın temel yüzey kaybı 120 W ve sıcaklık farkı 20 K. Turuncu çizgi ilave kaybın oluştuğu birleşimi gösterir.",
-      ],
-      [
-        "Birleşim boyunca ilerle",
-        "Yüzey alanı hesabına eklenen terim çizgisel katsayı × uzunluk × sıcaklık farkıdır.",
-      ],
-      [
-        "İki birleşimi karşılaştır",
-        "10 m uzunlukta katsayısı 0,20 olan detay 40 W, katsayısı 0,05 olan detay 10 W ekler. Toplamlar 160 ve 130 W olur.",
-      ],
+      ["Yüzeyi ayır", "Tabandaki açık renkli şeritler aynı uzunlukta. İkisi de 120 W. Şimdi duvarla döşemenin buluştuğu yerdeki turuncu çizgiyi izle."],
+      ["Bir metre ekle", "Bir metre daha saydığında soldaki birleşim 4 W, sağdaki 1 W ekliyor. Okların uzunluğunu karşılaştır. Fark, yüzeyde mi yoksa kenarda mı başlıyor?"],
+      ["Toplamı oku", "On metrelik birleşimlerin ek kayıpları 40 ve 10 W. Bu dört kat fark neden cephenin toplamında görülmüyor?"],
     ],
     (g, t) => {
-      const u = ease(t) * (g.choice ? 0.5 : 1);
+      const length = (g.choice ? 5 : 10) * t;
+      label(g, 400, 32, "Taranan birleşim   " + fmt(length) + " m", paper, 24);
       for (let j = 0; j < 2; j++) {
-        const x = 96 + 371 * j;
-        iso(g, x, 250, 46, 171, 142, "#7a8580", stone, edge);
-        iso(g, x + 46, 200, 79, 168, 16, "#a98f75", earth, stone);
-        g.line(x + 48, 183, x + 48 + 110 * u, 183 - 67 * u, rose, 5);
-        for (let i = 0; i < 7; i++) {
-          if ((i + 0.3) / 7 > u) continue;
-          const xx = x + 48 + i * 15,
-            yy = 183 - i * 9;
-          arrow(g, xx + 14, yy - 9, xx - (j ? 10 : 30), yy - 9, j ? gold : rose, 6);
+        const x = 107 + 398 * j, cx = 201 + 398 * j;
+        const perMeter = j ? 1 : 4, extra = length * perMeter, color = j ? teal : gold;
+        // Dış yalıtım, duvar ve döşeme aynı izdüşümde üç katman.
+        iso(g, x, 258, 12, 180, 120, "#acd3e5", "#608098", "#406078");
+        iso(g, x + 12, 258, 30, 180, 120, "#a69786", "#766455", "#735c4c");
+        iso(g, x + 42, 203, 99, 180, 16, "#746d63", "#5f5448", "#50463e");
+        for (let k = 0; k < 10; k++) {
+          const xx = x + 42 + k * 11.88, yy = 187 - k * 7.2;
+          g.line(xx, yy, xx, yy - 6, paper, 1.4);
+          if (k >= length) continue;
+          const alpha = clamp(length - k);
+          g.ctx.save();
+          g.ctx.globalAlpha = alpha;
+          const y = yy - 22;
+          const halo = g.ctx.createRadialGradient(xx - 23, y, 0, xx - 23, y, 29);
+          halo.addColorStop(0, j ? "#8de5df61" : "#ff8d4eb3");
+          halo.addColorStop(1, "#ff8d4e00");
+          dot(g, xx - 23, y, 29, halo);
+          arrow(g, xx - 43, y, xx - 43 - perMeter * 18, y, color, 6);
+          g.ctx.restore();
         }
-        label(g, x + 110, 309, "Ek kayıp " + fmt((j ? 10 : 40) * u) + " W", j ? teal : gold, 20);
-        label(g, x + 110, 351, "Toplam " + fmt(120 + (j ? 10 : 40) * u) + " W", paper, 23);
+        const end = [x + 42 + 11.88 * length, 187 - 7.2 * length];
+        g.line(x + 42, 187, ...end, rose, 6);
+        dot(g, ...end, 6, paper, rose);
+        label(g, cx, 53, (j ? "0,05" : "0,20") + " W/(m·K)", color, 20);
+        const start = cx - 154;
+        g.rect(start, 279, 228, 17, muted);
+        g.rect(start + 228, 279, extra * 1.9, 17, color);
+        g.line(start + 228, 274, start + 228, 300, ink, 3);
+        label(g, cx, 330, "120 W  +  " + fmt(extra) + " W", color, 23);
+        label(g, cx, 372, "Toplam  " + fmt(120 + extra) + " W", paper, 25);
       }
     },
     {
       label: "Döşeme birleşiminin uzunluğu",
       options: ["10 m", "5 m"],
       results: [
-        "İki birleşimin ek kayıpları 40 ve 10 W’tır. 120 W yüzey kaybıyla toplamlar 160 ve 130 W olur.",
-        "5 m uzunlukta ek kayıplar 20 ve 5 W’a düşer. Toplam kayıplar 140 ve 125 W olur.",
+        "10 m birleşim solda 40 W, sağda 10 W ekledi. Cephelerin toplam kayıpları 160 ve 130 W.",
+        "5 m birleşim solda 20 W, sağda 5 W ekledi. Cephelerin toplam kayıpları 140 ve 125 W.",
       ],
-      captions: [
-        [],
-        [
-          null,
-          null,
-          "5 metrelik çizgi, 20 K sıcaklık farkında iki detay için sırasıyla 20 ve 5 W ek kayıp oluşturur.",
-        ],
-      ],
+      captions: [[], [
+        null, null,
+        "Beş metrede iki birleşimin ek kayıpları 20 ve 5 W. Her ikisine de aynı 120 W eklenince aradaki fark ne oluyor?",
+      ]],
     },
   );
   add(

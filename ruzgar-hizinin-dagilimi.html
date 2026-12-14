@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aynı Ortalama Hızda İki Rüzgâr · Açelya’nın Yeri</title>
-  <meta name="description" content="Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır.">
+  <meta name="description" content="İki gün de ortalama 6 m/s rüzgâr var. Sabahı biraz yavaşlatıp öğleden sonrayı aynı ölçüde hızlandır. Hava ne kadar güç taşıyor?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -15,21 +15,21 @@
 </head>
 <body class="app-page" data-page="ruzgar-hizinin-dagilimi">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Aynı Ortalama Hızda İki Rüzgâr</h1><p>Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir?</p></header>
+    <header class="lesson-intro"><h1>Aynı Ortalama Hızda İki Rüzgâr</h1><p>Sabah rüzgâr 2 m/s yavaşlıyor, öğleden sonra 2 m/s hızlanıyor. İlk yarıda eksilen gücü günün ikinci yarısında tam olarak geri alır mısın?</p></header>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m/s" data-unit="W/m²" aria-labelledby="karsilastirma-baslik">
-      <h2 id="karsilastirma-baslik">Küplerin ağırlığı</h2>
-      <p>Bir gün boyunca rüzgâr hep 6 m/s essin. Öbür günde sürenin yarısında bundan seçtiğin kadar yavaş, yarısında aynı miktar hızlı essin. Hava yoğunluğu her iki günde de 1,2 kg/m³.</p>
+      <h2 id="karsilastirma-baslik">Hızın küpünü gör</h2>
+      <p>Solda sabit 6 m/s için bir küp var. Diğer iki küp günün eşit uzunluktaki iki yarısını gösteriyor. Sapmayı büyütüp üç kenarı ve üç hacmi karşılaştır.</p>
       <div class="cevre-panel">
         <fieldset><legend><label for="girdi">Ortalama hızdan sapma (m/s)</label></legend>
           <output for="girdi">2 m/s</output>
           <input aria-label="Ortalama hızdan sapma" id="girdi" type="range" min="0" max="4" value="2" step="1">
         </fieldset>
         <figure>
-          <figcaption>Ortalama hızdan sapma (m/s) boyunca W/m² cinsinden karşılaştırma</figcaption>
+          <figcaption>Hız değiştikçe ortalama güç yoğunluğu (W/m²)</figcaption>
           <p class="cevre-key"><span>Sabit altı metre/saniye</span><span>İki eş süreli hız</span></p>
           <canvas aria-hidden="true"></canvas>
         </figure>
-        <p data-reading aria-live="polite">Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 172,8 W/m² okunur.</p>
+        <p data-reading aria-live="polite">Sabit hızda 129,6 W/m², iki farklı hızda ortalama 172,8 W/m².</p>
         <details><summary>Değer tablosu</summary>
           <table><caption>Aynı Ortalama Hızda İki Rüzgâr · W/m²</caption>
             <thead><tr><th scope="col">Ortalama hızdan sapma (m/s)</th><th scope="col">Sabit altı metre/saniye</th><th scope="col">İki eş süreli hız</th></tr></thead>
@@ -43,7 +43,7 @@
         </details>
       </div>
     </section>
-    <section><h2>Hesabın dayanağı</h2><p>Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır. Dolayısıyla ortalama hızın küpü ile hız küplerinin zaman ortalaması genellikle farklıdır.</p><p>Güç yoğunluğu = 0,5 × 1,2 × v³. Değişken günde 6 − x ve 6 + x hızları için bulunan iki yoğunluğun ortalamasını al.</p><p>Hesap havadaki kinetik güç içindir. Türbin çıkışı, güç eğrisi, çalışmaya başlama eşiği ve durma koşulları farklı bir hesap gerektirir.</p></section>
+    <section><h2>Bir günlük kayıt nasıl okunur?</h2><p>Küplerin hacmi güç yoğunluğuyla orantılı. Hava yoğunluğunu her iki günde 1,2 kg/m³ kabul et.</p><p>Her hızın küpünü 0,6 ile çarp. İki yarının süreleri eşit olduğundan çıkan değerleri toplayıp ikiye böl.</p><p>Hava akımının taşıdığı güç yoğunluğunu ölçüyoruz. Türbinin elektrik çıkışı ayrıca hesaplanır.</p></section>
   </main>
 </body>
 </html>

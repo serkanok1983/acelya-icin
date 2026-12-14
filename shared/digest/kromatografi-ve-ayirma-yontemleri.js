@@ -1,105 +1,93 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kromatografi-ve-ayirma-yontemleri"] = {
-  "predict": "Çözücü ilerlerken hangi iki lekeyi birbirinden ayırmak daha güç olur?",
-  "transfer": {
-    "prompt": "İki boya lekesi bir kâğıt üzerinde aynı yüksekliğe ulaştı. Başka bir çözücüyle yapılan ikinci denemede lekeler ayrıldı. İlk denemeden hangi sonucu çıkarabilirdin?",
-    "answer": "İlk çözücüde boyaların kâğıt ve çözücü arasındaki dağılımları birbirine yakın olabilir. Aynı mesafeyi almaları kimliklerini belirlemeye yetmez. İkinci çözücü, boyalar arasındaki ilk deneyde görünmeyen bir farkı ortaya çıkarır."
+  predict: "Çözücü 100 mm ilerlediğinde hangi iki rengi ayırmak en güç olacak? Bu iki lekenin merkezleri arasında kaç milimetre kalmasını bekliyorsun?",
+  transfer: {
+    "prompt": "Bir fotoğrafta kâğıdın alt kenarından başlangıç çizgisine 10 mm, lekenin merkezine 40 mm, çözücü cephesine 70 mm ölçtün. Rf kaçtır?",
+    "answer": "İki uzaklığı da başlangıç çizgisinden ölç. Leke 40 − 10 = 30 mm, cephe 70 − 10 = 60 mm yol almış. Rf = 30/60 = 0,50. Doğrudan 40/70 alsaydın hiç yol almadıkları 10 mm’yi de iki hesaba katmış olurdun."
   },
   slug: "kromatografi-ve-ayirma-yontemleri",
   title: "Kromatografi: Tutunma, Seçicilik ve Piklerin Yarışı",
   field: "Kimya",
   level: "Lise–Lisans",
   minutes: 30,
-  tagline:
-    "Bir yaprak özütündeki gizli pigmentlerden ayna görüntüsü ilaç izomerlerine kadar karışımlar nasıl ayrılır? TLC'de R_f dengesini, kolonda teorik plaka sayısını ve Purnell denklemini birlikte sınayın.",
-  hook:
-    "Ezilmiş ıspanak yaprağından alınan koyu yeşil bir damla, tebeşir tozu doldurulmuş cam borudan aşağı süzülürken bir anda sarı, turuncu ve iki ayrı yeşil halkaya bölünür. Hiçbir kimyasal bağ kopmamışken aynı çözücü akışı içinde bu molekülleri farklı hızlarda koşturan şey nedir?",
-  bigIdea:
-    "Kromatografi, bileşenlerin <strong>hareketli faz</strong> ile <strong>sabit faz</strong> arasında saniyede binlerce kez kurduğu dağılma dengesindeki küçük farkları göç hızı farkına çevirir; iyi bir ayrım pik merkezlerini açan <em>seçicilik</em> ile bant yayılmasını sınırlayan <em>verimliliğin</em> ortak ürünüdür.",
+  tagline: "Tek bir leke üç renge ayrılıyor. Çözücüyü değiştir, sarı lekenin yolunu ölç ve öteki iki lekenin neden birbirine yaklaştığını incele.",
+  moments: {
+    "Çözücü A": {
+      "at": 500,
+      "question": "Sarı merkez 37,5 mm’ye ulaştı. Rf’yi hesaplarken neden 100 yerine 50’ye böldün? Morla kırmızı arasında kaç milimetre var?",
+      "description": "Çözücü cephesi 50 mm’de. Sarı 37,5 mm, kırmızı 24 mm, mor 11,5 mm yol almış. Alttaki iki merkezin arası 12,5 mm."
+    },
+    "Çözücü B": {
+      "at": 500,
+      "question": "Morla kırmızının kenarları örtüşüyor. İki merkezi hangi işaretlerden ayırdın? Cephe iki kat ilerlerse merkezlerin arası ne olur?",
+      "description": "Cephe 50 mm’de. Siyah noktalar mor lekenin merkezini 20 mm’de, kırmızınınkini 23,5 mm’de gösteriyor. Sarı 41 mm’de."
+    }
+  },
+  hook: "Bir kâğıda tek nokta koyuyorsun. Biraz sonra karşında üç renk var. Sarı en önde. Başka bir çözücü seçince sarı daha da ileri gidiyor. Bu iyi bir ayrım yaptığın anlamına gelir mi? Kararını vermeden önce morla kırmızı arasındaki boşluğa bak.",
+  bigIdea: "<strong>Hareketli faz</strong> bileşenleri taşır. <strong>Sabit faz</strong> onları farklı ölçülerde tutar. Aynı anda yola çıkan iki bileşen bu yüzden farklı uzaklıklara ulaşabilir. Ne kadar iyi ayrıldıklarını anlamak için merkezlerinin arasını lekelerin genişliğiyle birlikte ölç.",
   story: [
     "1903 baharında Varşova Doğa Bilimcileri Derneği'nde kürsüye çıkan Rus-İtalyan botanikçi Mikhail Tsvet, bitki yapraklarındaki pigmentlerin ısıtılmadan ve parçalanmadan ayrılabildiğini gösterdi. Petrol eteriyle hazırladığı yaprak özütünü toz kalsiyum karbonat (CaCO<sub>3</sub>) doldurulmuş dikey bir cam borudan geçirdiğinde, tek parça sanılan yeşil leke boru boyunca klorofil a, klorofil b, ksantofil ve karoten halkalarına ayrılmıştı. Tsvet 1906'da <em>Berichte der Deutschen Botanischen Gesellschaft</em> dergisinde yayımladığı iki makalede bu yönteme Yunanca <em>chroma</em> (renk) ve <em>graphein</em> (yazmak) köklerinden <strong>kromatografi</strong> adını verdi; aynı makalede renksiz bileşiklerin de tıpkı renkli pigmentler gibi görünmez bantlar hâlinde ayrıldığını özellikle vurguladı.",
     "Yöntemin kimyanın her alanına yayılması kırk yıl sonra yün lifleri üzerine çalışan iki genç araştırmacıyla gerçekleşti. Archer J. P. Martin ve Richard L. M. Synge, 1941'de <em>Biochemical Journal</em>'da yayımladıkları çalışmada katı yüzeyde tutunma yerine silika jele hapsedilmiş su ile hareketli kloroform fazı arasında sıvı–sıvı <strong>dağılma kromatografisini</strong> kurdu ve yün proteinlerindeki asetillenmiş amino asitleri ayırmayı başardı. İkili aynı makalede ayrımsal damıtmadan ödünç aldıkları <strong>teorik plaka</strong> modelini kromatografiye uyarlayarak bant genişliğini matematiksel temele oturttu; üstelik hareketli fazın bir gaz da olabileceğini öngördü. Bu buluş Martin ve Synge'e 1952 Nobel Kimya Ödülü'nü getirdi; aynı yıl Anthony James ile Martin gaz–sıvı kromatografisini (GLC) hayata geçirdi.",
-    "1950'lerin sonunda Jan van Deemter ve çalışma arkadaşları akış hızıyla bant yayılması arasındaki ilişkiyi açıklarken, 1960'ta John Howard Purnell iki komşu pikin ayrılma gücünü üç bağımsız çarpana ayıran ünlü çözünürlük denklemini yayımladı. Purnell'in denklemi analitik kimyacıya net bir pusula verdi: kolonu uzatmak ayrımı yalnız karekök hızında iyileştirirken süreyi katlar; asıl sıçrama fazların kimyasını değiştirerek seçiciliği artırmaktan gelir. Bugün içme suyundaki iz kirleticilerden mRNA aşılarının saflaştırılmasına kadar modern analitik kimya ve biyokimya hâlâ bu üç çarpanın dengesi üzerinde yükselir.",
+    "Bir lekenin merkezini işaretlemek kolay olabilir. Peki leke çok yayılırsa? Bir kolonun çıkışındaki algılayıcı zamanla değişen bir sinyal kaydeder. İki ayrı madde farklı anlarda en yüksek sinyalini verse bile tepeler yeterince genişse tek bir tümsek görebilirsin. Bu yüzden kimyacılar hem tepe zamanlarını hem de genişlikleri karşılaştıran bir ölçü kullanır."
   ],
   core: [
     {
-      heading: "Dağılma dengesi, tutunma faktörü k ve R_f",
-      body:
-        "Bir molekül sabit faz (S) ile hareketli faz (M) arasında hızla tersinir denge kurduğunda derişimlerinin oranı termodinamik <strong>dağılma sabitini</strong> verir: <em>K = c</em><sub>S</sub> / <em>c</em><sub>M</sub> = e<sup>−ΔG°/(RT)</sup>. Ancak molekülün zamanının ne kadarını durarak geçirdiğini yalnız derişim oranı değil, fazların hacim oranı (<em>V</em><sub>S</sub> / <em>V</em><sub>M</sub>) da belirler. Sabit fazdaki madde miktarının hareketli fazdakine oranı <strong>tutunma faktörü</strong> <em>k = n</em><sub>S</sub> / <em>n</em><sub>M</sub> = <em>K</em>·(<em>V</em><sub>S</sub> / <em>V</em><sub>M</sub>) olarak tanımlanır. Bir molekül herhangi bir anda ortalama 1 / (1 + <em>k</em>) olasılıkla hareketli fazda çözücüyle birlikte sürüklenir, <em>k</em> / (1 + <em>k</em>) olasılıkla sabit fazda bekler. Düzlemsel <strong>ince tabaka kromatografisinde (TLC)</strong> çözücü cephesi <em>Z</em><sub>f</sub> kadar ilerlediğinde lekenin göç uzaklığı <em>z</em> tam bu hareketli kesre eşittir: <strong>gecikme faktörü</strong> <em>R</em><sub>f</sub> = <em>z</em> / <em>Z</em><sub>f</sub> = 1 / (1 + <em>k</em>). Normal faz TLC'de sabit faz polar silika jeldir (−SiOH grupları); polar bileşenler yüzeye daha sıkı tutunur (<em>k</em> büyük, <em>R</em><sub>f</sub> küçük), hareketli fazın polaritesi <em>p</em> artırıldıkça çözücü silika yüzeyi için yarışa girerek tüm <em>k</em> değerlerini düşürür.",
-      formula: "k = n<sub>S</sub>/n<sub>M</sub> = K·(V<sub>S</sub>/V<sub>M</sub>),  R<sub>f</sub> = z/Z<sub>f</sub> = 1/(1 + k)",
-      formulaNote: "0 < R<sub>f</sub> < 1; tersinden k = (1 − R<sub>f</sub>)/R<sub>f</sub>. Örneğin R<sub>f</sub> = 0,25 olan leke sürenin dörtte üçünü sabit fazda geçirir (k = 3,00).",
+      "heading": "İki mesafeden tek bir oran",
+      "body": "Kâğıtta önce karışımın bırakıldığı çizgiyi bul. Çizgiden lekenin merkezine uzaklık z, aynı çizgiden çözücü cephesine uzaklık Z<sub>f</sub> olsun. <strong>Gecikme faktörü</strong> R<sub>f</sub> bu ikisinin oranıdır. Cephe 50 mm, sarı leke 37,5 mm ilerlemişse oran 0,75. Mesafeleri santimetreyle ölçsen de sonuç aynı çıkar. Çözücü değiştiğindeyse aynı boya başka bir oran verebilir. Kolon modelinde sabit fazdaki madde miktarının hareketli fazdakine oranına <strong>tutunma faktörü</strong> k diyoruz. İki faz arasında hızlı denge varsaydığımızda aşağıdaki basit ilişkiyi kurabiliriz.",
+      "formula": "k = n<sub>S</sub>/n<sub>M</sub> = K·(V<sub>S</sub>/V<sub>M</sub>),  R<sub>f</sub> = z/Z<sub>f</sub> = 1/(1 + k)",
+      "formulaNote": "K sabit fazdaki derişimin hareketli fazdakine oranı. V simgeleri ilgili fazların hacimlerini gösterir. Bu ideal modelde Rf = 0,25 için k = 0,75/0,25 = 3."
     },
     {
-      heading: "Kolon elüsyonu, Gauss yayılması ve teorik plaka sayısı N",
-      body:
-        "Sabit fazla hiç etkileşmeyen (<em>k</em> = 0) bir molekül kolonu <strong>ölü süre</strong> <em>t</em><sub>M</sub> = <em>L</em> / <em>u</em> içinde geçer. Tutunma faktörü <em>k</em> olan bileşen ise hareketli faz hızının yalnızca 1 / (1 + <em>k</em>) kesriyle ilerlediğinden kolondan <strong>alıkonma süresi</strong> <em>t</em><sub>R</sub> = <em>t</em><sub>M</sub>(1 + <em>k</em>) anında çıkar. Martin ve Synge kolonu her birinde yerel dengenin kurulduğu <em>N = L</em> / <em>H</em> adet mikroskobik basamak (<strong>teorik plaka</strong>; <em>H</em> plaka yüksekliğidir) olarak modelledi. Binlerce bağımsız tutunma–bırakılma adımının rastgele yürüyüş toplamı merkezi limit teoremi uyarınca simetrik bir Gauss piki üretir ve zaman eksenindeki standart sapma <em>σ</em><sub>t</sub> = <em>t</em><sub>R</sub> / √<em>N</em> olur. Gauss eğrisinin büküm noktalarındaki (<em>t</em><sub>R</sub> ± <em>σ</em><sub>t</sub>) teğetler taban çizgisini merkezden ±2<em>σ</em><sub>t</sub> uzakta keser; böylece <strong>taban genişliği</strong> <em>W</em> = 4<em>σ</em><sub>t</sub> ve yarı yükseklik genişliği FWHM = 2√(2 ln 2)·<em>σ</em><sub>t</sub> ≈ 2,355<em>σ</em><sub>t</sub> bulunur. Dikkat çekici sonuç şudur: sabit <em>N</em>'de <em>W</em> doğrudan <em>t</em><sub>R</sub> ile büyür; geç çıkan pikler yayılır ve eşit madde miktarında (sabit pik alanında) tepe yükseklikleri düşer. Bu simetrik Gauss modeli doğrusal izoterm varsayar; kolon aşırı yüklenirse pikler kuyruklanır.",
-      formula: "t<sub>R</sub> = t<sub>M</sub>(1 + k),  N = L/H = (t<sub>R</sub>/σ<sub>t</sub>)² = 16(t<sub>R</sub>/W)²",
-      formulaNote: "Yarı yükseklik genişliğiyle N = 8 ln 2 · (t<sub>R</sub>/FWHM)² ≈ 5,545(t<sub>R</sub>/FWHM)²; eşit pik alanında tepe yüksekliği 1/σ<sub>t</sub> ile ölçeklenir.",
+      "heading": "Kolon elüsyonu, Gauss yayılması ve teorik plaka sayısı N",
+      "body": "Sabit fazla hiç etkileşmeyen (<em>k</em> = 0) bir molekül kolonu <strong>ölü süre</strong> <em>t</em><sub>M</sub> = <em>L</em> / <em>u</em> içinde geçer. Tutunma faktörü <em>k</em> olan bileşen ise hareketli faz hızının yalnızca 1 / (1 + <em>k</em>) kesriyle ilerlediğinden kolondan <strong>alıkonma süresi</strong> <em>t</em><sub>R</sub> = <em>t</em><sub>M</sub>(1 + <em>k</em>) anında çıkar. Martin ve Synge kolonu her birinde yerel dengenin kurulduğu <em>N = L</em> / <em>H</em> adet mikroskobik basamak (<strong>teorik plaka</strong>; <em>H</em> plaka yüksekliğidir) olarak modelledi. Binlerce bağımsız tutunma–bırakılma adımının rastgele yürüyüş toplamı merkezi limit teoremi uyarınca simetrik bir Gauss piki üretir ve zaman eksenindeki standart sapma <em>σ</em><sub>t</sub> = <em>t</em><sub>R</sub> / √<em>N</em> olur. Gauss eğrisinin büküm noktalarındaki (<em>t</em><sub>R</sub> ± <em>σ</em><sub>t</sub>) teğetler taban çizgisini merkezden ±2<em>σ</em><sub>t</sub> uzakta keser; böylece <strong>taban genişliği</strong> <em>W</em> = 4<em>σ</em><sub>t</sub> ve yarı yükseklik genişliği FWHM = 2√(2 ln 2)·<em>σ</em><sub>t</sub> ≈ 2,355<em>σ</em><sub>t</sub> bulunur. Dikkat çekici sonuç şudur: sabit <em>N</em>'de <em>W</em> doğrudan <em>t</em><sub>R</sub> ile büyür; geç çıkan pikler yayılır ve eşit madde miktarında (sabit pik alanında) tepe yükseklikleri düşer. Bu simetrik Gauss modeli doğrusal izoterm varsayar; kolon aşırı yüklenirse pikler kuyruklanır.",
+      "formula": "t<sub>R</sub> = t<sub>M</sub>(1 + k),  N = L/H = (t<sub>R</sub>/σ<sub>t</sub>)² = 16(t<sub>R</sub>/W)²",
+      "formulaNote": "Yarı yükseklik genişliğiyle N = 8 ln 2 · (t<sub>R</sub>/FWHM)² ≈ 5,545(t<sub>R</sub>/FWHM)²; eşit pik alanında tepe yüksekliği 1/σ<sub>t</sub> ile ölçeklenir."
     },
     {
-      heading: "İki-pik çözünürlüğü R_s ve taban çizgisi eşiği",
-      body:
-        "İki komşu pikin birbirinden ne kadar temiz ayrıldığını yalnız merkezleri arasındaki fark Δ<em>t</em><sub>R</sub> = <em>t</em><sub>R2</sub> − <em>t</em><sub>R1</sub> söyleyemez; geniş iki pik büyük bir Δ<em>t</em><sub>R</sub>'de bile üst üste binebilir. Bu yüzden IUPAC <strong>pik çözünürlüğünü</strong> merkezler arası uzaklığın ortalama taban genişliğine oranı olarak tanımlar: <em>R</em><sub>s</sub> = (<em>t</em><sub>R2</sub> − <em>t</em><sub>R1</sub>) / [½(<em>W</em><sub>1</sub> + <em>W</em><sub>2</sub>)] = 2Δ<em>t</em><sub>R</sub> / (<em>W</em><sub>1</sub> + <em>W</em><sub>2</sub>). Eşit büyüklükte iki simetrik Gauss pikinde (<em>σ</em><sub>1</sub> ≈ <em>σ</em><sub>2</sub> = <em>σ</em>) merkezler arası uzaklık 4<em>R</em><sub>s</sub><em>σ</em> kadardır. <em>R</em><sub>s</sub> = 1,00 olduğunda tepe merkezleri 4<em>σ</em> ayrılmıştır; iki kuyruk ortada hâlâ belirgin biçimde binişir (karşılıklı alan binişmesi yaklaşık %2,3) ve dedektör sinyali taban çizgisine inmez. <em>R</em><sub>s</sub> = 1,50 olduğunda ise merkezler 6<em>σ</em> açılır, binişme binde ikinin altına iner ve aradaki vadi taban çizgisine değer; nicel analizde <strong>tam ayrım</strong> ölçütü bu yüzden <em>R</em><sub>s</sub> ≥ 1,50 kabul edilir. <em>t</em><sub>R,i</sub> ve <em>W</em><sub>i</sub> aynı <em>t</em><sub>M</sub> çarpanını taşıdığından, <em>N</em> ve <em>k</em> sabitken yalnız <em>t</em><sub>M</sub>'yi büyütmek <em>R</em><sub>s</sub>'yi hiç değiştirmez.",
-      formula: "R<sub>s</sub> = 2(t<sub>R2</sub> − t<sub>R1</sub>) / (W<sub>1</sub> + W<sub>2</sub>) = Δt<sub>R</sub> / [2(σ<sub>1</sub> + σ<sub>2</sub>)]",
-      formulaNote: "R<sub>s</sub> < 1,00 güçlü binişme; 1,00 ≤ R<sub>s</sub> < 1,50 kısmi binişme; R<sub>s</sub> ≥ 1,50 taban çizgisine kadar tam ayrım.",
+      "heading": "İki-pik çözünürlüğü R_s ve taban çizgisi eşiği",
+      "body": "İki komşu pikin birbirinden ne kadar temiz ayrıldığını yalnız merkezleri arasındaki fark Δ<em>t</em><sub>R</sub> = <em>t</em><sub>R2</sub> − <em>t</em><sub>R1</sub> söyleyemez; geniş iki pik büyük bir Δ<em>t</em><sub>R</sub>'de bile üst üste binebilir. Bu yüzden IUPAC <strong>pik çözünürlüğünü</strong> merkezler arası uzaklığın ortalama taban genişliğine oranı olarak tanımlar: <em>R</em><sub>s</sub> = (<em>t</em><sub>R2</sub> − <em>t</em><sub>R1</sub>) / [½(<em>W</em><sub>1</sub> + <em>W</em><sub>2</sub>)] = 2Δ<em>t</em><sub>R</sub> / (<em>W</em><sub>1</sub> + <em>W</em><sub>2</sub>). Eşit büyüklükte iki simetrik Gauss pikinde (<em>σ</em><sub>1</sub> ≈ <em>σ</em><sub>2</sub> = <em>σ</em>) merkezler arası uzaklık 4<em>R</em><sub>s</sub><em>σ</em> kadardır. <em>R</em><sub>s</sub> = 1,00 olduğunda tepe merkezleri 4<em>σ</em> ayrılmıştır; iki kuyruk ortada hâlâ belirgin biçimde binişir (karşılıklı alan binişmesi yaklaşık %2,3) ve dedektör sinyali taban çizgisine inmez. <em>R</em><sub>s</sub> = 1,50 olduğunda ise merkezler 6<em>σ</em> açılır, binişme binde ikinin altına iner ve aradaki vadi taban çizgisine değer; nicel analizde <strong>tam ayrım</strong> ölçütü bu yüzden <em>R</em><sub>s</sub> ≥ 1,50 kabul edilir. <em>t</em><sub>R,i</sub> ve <em>W</em><sub>i</sub> aynı <em>t</em><sub>M</sub> çarpanını taşıdığından, <em>N</em> ve <em>k</em> sabitken yalnız <em>t</em><sub>M</sub>'yi büyütmek <em>R</em><sub>s</sub>'yi hiç değiştirmez.",
+      "formula": "R<sub>s</sub> = 2(t<sub>R2</sub> − t<sub>R1</sub>) / (W<sub>1</sub> + W<sub>2</sub>) = Δt<sub>R</sub> / [2(σ<sub>1</sub> + σ<sub>2</sub>)]",
+      "formulaNote": "R<sub>s</sub> < 1,00 güçlü binişme; 1,00 ≤ R<sub>s</sub> < 1,50 kısmi binişme; R<sub>s</sub> ≥ 1,50 taban çizgisine kadar tam ayrım."
     },
     {
-      heading: "Purnell çözünürlük denklemi: üç bağımsız kaldıraç",
-      body:
-        "Komşu iki pik birbirine yakınken <em>W</em><sub>1</sub> ≈ <em>W</em><sub>2</sub> yaklaşıklığıyla paydada ikinci pikin genişliği (<em>W</em><sub>1</sub> + <em>W</em><sub>2</sub> ≈ 2<em>W</em><sub>2</sub> = 8<em>t</em><sub>M</sub>(1 + <em>k</em><sub>2</sub>)/√<em>N</em>) kullanılıp <strong>seçicilik faktörü</strong> <em>α = k</em><sub>2</sub> / <em>k</em><sub>1</sub> ≥ 1 yerine konduğunda Purnell'in üç çarpanlı denklemi elde edilir. İlk çarpan √<em>N</em> / 4 mekanik <strong>kolon verimliliğidir</strong>: sabit akış hızında kolonu iki kat uzatmak analiz süresini ikiye katlar ama <em>R</em><sub>s</sub>'yi yalnız √2 ≈ 1,41 kat büyütür. İkinci çarpan (<em>α</em> − 1) / <em>α</em> kimyasal <strong>seçiciliktir</strong>; faz hacimleri oranı sadeleştiği için <em>α = K</em><sub>2</sub> / <em>K</em><sub>1</sub> = e<sup>−ΔΔG°/(RT)</sup> doğrudan iki bileşenin serbest enerji farkını ölçer ve <em>α</em> = 1,00 ise hiçbir kolon uzunluğu pikleri ayıramaz. Üçüncü çarpan <em>k</em><sub>2</sub> / (1 + <em>k</em><sub>2</sub>) <strong>tutunma terimidir</strong>: <em>k</em><sub>2</sub> sıfırdan 2–5 aralığına çıkarken hızla kazanç sağlar, ancak <em>k</em><sub>2</sub> &gt; 10 bölgesinde 1'e doygunlaşarak yalnız süreyi uzatır. <em>α</em> &gt; 1 iken ilk pik ikinciden daha dar olduğundan (<em>W</em><sub>1</sub> &lt; <em>W</em><sub>2</sub>), tam iki-pik çözünürlüğü Purnell değerinden 2(1 + <em>k</em><sub>2</sub>) / (2 + <em>k</em><sub>1</sub> + <em>k</em><sub>2</sub>) çarpanı kadar büyüktür.",
-      formula: "R<sub>s</sub> = (√N / 4) · ((α − 1) / α) · (k<sub>2</sub> / (1 + k<sub>2</sub>))",
-      formulaNote: "Tam iki-pik karşılığı R<sub>s,tam</sub> = R<sub>s</sub> · 2(1 + k<sub>2</sub>)/(2 + k<sub>1</sub> + k<sub>2</sub>); α → 1 sınırında iki ifade birebir çakışır.",
-    },
+      "heading": "Purnell çözünürlük denklemi: üç bağımsız kaldıraç",
+      "body": "Komşu iki pik birbirine yakınken <em>W</em><sub>1</sub> ≈ <em>W</em><sub>2</sub> yaklaşıklığıyla paydada ikinci pikin genişliği (<em>W</em><sub>1</sub> + <em>W</em><sub>2</sub> ≈ 2<em>W</em><sub>2</sub> = 8<em>t</em><sub>M</sub>(1 + <em>k</em><sub>2</sub>)/√<em>N</em>) kullanılıp <strong>seçicilik faktörü</strong> <em>α = k</em><sub>2</sub> / <em>k</em><sub>1</sub> ≥ 1 yerine konduğunda Purnell'in üç çarpanlı denklemi elde edilir. İlk çarpan √<em>N</em> / 4 mekanik <strong>kolon verimliliğidir</strong>: sabit akış hızında kolonu iki kat uzatmak analiz süresini ikiye katlar ama <em>R</em><sub>s</sub>'yi yalnız √2 ≈ 1,41 kat büyütür. İkinci çarpan (<em>α</em> − 1) / <em>α</em> kimyasal <strong>seçiciliktir</strong>; faz hacimleri oranı sadeleştiği için <em>α = K</em><sub>2</sub> / <em>K</em><sub>1</sub> = e<sup>−ΔΔG°/(RT)</sup> doğrudan iki bileşenin serbest enerji farkını ölçer ve <em>α</em> = 1,00 ise hiçbir kolon uzunluğu pikleri ayıramaz. Üçüncü çarpan <em>k</em><sub>2</sub> / (1 + <em>k</em><sub>2</sub>) <strong>tutunma terimidir</strong>: <em>k</em><sub>2</sub> sıfırdan 2–5 aralığına çıkarken hızla kazanç sağlar, ancak <em>k</em><sub>2</sub> &gt; 10 bölgesinde 1'e doygunlaşarak yalnız süreyi uzatır. <em>α</em> &gt; 1 iken ilk pik ikinciden daha dar olduğundan (<em>W</em><sub>1</sub> &lt; <em>W</em><sub>2</sub>), tam iki-pik çözünürlüğü Purnell değerinden 2(1 + <em>k</em><sub>2</sub>) / (2 + <em>k</em><sub>1</sub> + <em>k</em><sub>2</sub>) çarpanı kadar büyüktür.",
+      "formula": "R<sub>s</sub> = (√N / 4) · ((α − 1) / α) · (k<sub>2</sub> / (1 + k<sub>2</sub>))",
+      "formulaNote": "Tam iki-pik karşılığı R<sub>s,tam</sub> = R<sub>s</sub> · 2(1 + k<sub>2</sub>)/(2 + k<sub>1</sub> + k<sub>2</sub>); α → 1 sınırında iki ifade birebir çakışır."
+    }
   ],
   lab: {
-    intro:
-      "<a href='#kolon-cozunurluk-atolyesi'>Kolonu iki kat uzatmak R<sub>s</sub> = 1,50 tam ayrımına yeter mi?</a> Kayıtlı tahmin atölyesinde iki senaryo için öngörünü ve gerekçeni kaydet, ardından açılan düğmelerle planları doğrudan Purnell paneline yükleyip karşılaştır. Sayfadaki üç laboratuvar aynı dağılma ilkesini düzlemden kolona taşır: <strong>İnce Tabaka Kromatografisi (TLC)</strong> bölümünde <strong>Hareketli faz polaritesi (p)</strong> ve <strong>Çözücü cephesi uzaklığı (Z<sub>f</sub>)</strong> sürgüleriyle silika plakadaki üç lekeyi ve sağdaki yoğunluk profilini izlersin; <strong>Kolon Elüsyonu</strong> bölümünde <strong>Ölü süre (t<sub>M</sub>)</strong>, <strong>1. bileşen tutunması (k<sub>1</sub>)</strong>, <strong>2. bileşen tutunması (k<sub>2</sub>)</strong> ve <strong>Teorik plaka sayısı (N)</strong> sürgüleriyle <em>C</em><sub>1</sub>(<em>t</em>) + <em>C</em><sub>2</sub>(<em>t</em>) toplam dedektör sinyalini ve yamuk integraliyle hesaplanan sayısal momentleri denetlersin; <strong>Purnell Çözünürlük Denklemi</strong> bölümünde ise üç çarpanı ve <em>R</em><sub>s</sub> = 1,50 eşiği için gereken plaka sayısını süre maliyetiyle birlikte ölçersin. Her bölümdeki <strong>Başlangıç değerleri</strong> düğmesi varsayılan ayarlara döndürür.",
-    experiments: [
+    "intro": "Animasyondaki örnekte iki çözücü kullandık. İnce tabaka deneyinde ise bir plaka üstünde hareketli fazın polaritesini kendin değiştir. Kolon deneyinde uzaklığın yerini çıkış zamanı alacak. <a href='#kolon-cozunurluk-atolyesi'>Kolon karşılaştırmasında</a> iki tepeyi ayırmak için yalnızca daha uzun süre beklemenin yetip yetmediğine karar ver.",
+    "experiments": [
       {
-        title: "TLC'de çözücü polaritesinin altın penceresi",
-        predict:
-          "Polar silika plakada çok apolar (p = 0,10) ya da çok polar (p = 0,90) bir çözücü seçersen üç leke plakada nasıl dizilir; en yakın leke aralığı Δz uçlarda mı yoksa ortada mı en büyüktür?",
-        do:
-          "İnce Tabaka Kromatografisi bölümünde Çözücü cephesi uzaklığı (Z_f) 8 cm iken Hareketli faz polaritesi (p) sürgüsünü sırasıyla 0,1, 0,4 (varsayılan) ve 0,9 değerlerine getir; leke okumalarını, Veri tablosu'ndaki k değerlerini ve En yakın leke aralığı (Δz) kutusunu karşılaştır.",
-        observe:
-          "p = 0,1'de güçlü polar C lekesi başlangıç çizgisine neredeyse yapışır (R_f 0,06 · 0,45 cm, k = 16,87), B 1,61 cm'de kalır ve Δz = 1,16 cm olur. p = 0,4'te üç leke plakanın ortasına dengeli yayılır: A için R_f 0,80 · 6,40 cm (k = 0,25), B için R_f 0,50 · 4,00 cm (k = 1,00), C için R_f 0,25 · 2,00 cm (k = 3,00) ve Δz = 2,00 cm'ye çıkar. p = 0,9'da ise üçü birden çözücü cephesine sıkışır (7,66 cm, 7,27 cm, 6,85 cm; R_f = 0,86–0,96) ve Δz = 0,39 cm'ye düşer.",
-        explain:
-          "Çok zayıf (apolar) çözücü polar molekülleri silika yüzeyindeki silanol gruplarından koparamaz; çok polar çözücü ise yüzeyi kendisi kaplayarak tüm bileşenlerin k değerini sıfıra yaklaştırır (R_f → 1). Farklılaşma k ≈ 0,25–3,00, yani R_f ≈ 0,25–0,80 orta penceresinde en geniştir.",
+        "title": "TLC'de çözücü polaritesinin altın penceresi",
+        "predict": "Hareketli fazın polaritesi için 0,10, 0,50 ve 0,90 değerlerini karşılaştır. En yakın iki lekenin merkezleri hangi ayarda birbirinden en uzağa gider?",
+        "do": "İnce Tabaka Kromatografisi bölümünde Çözücü cephesi uzaklığı (Z_f) 8 cm iken Hareketli faz polaritesi (p) sürgüsünü sırasıyla 0,1, 0,4 (varsayılan) ve 0,9 değerlerine getir; leke okumalarını, Veri tablosu'ndaki k değerlerini ve En yakın leke aralığı (Δz) kutusunu karşılaştır.",
+        "observe": "p = 0,1'de güçlü polar C lekesi başlangıç çizgisine neredeyse yapışır (R_f 0,06 · 0,45 cm, k = 16,87), B 1,61 cm'de kalır ve Δz = 1,16 cm olur. p = 0,4'te üç leke plakanın ortasına dengeli yayılır: A için R_f 0,80 · 6,40 cm (k = 0,25), B için R_f 0,50 · 4,00 cm (k = 1,00), C için R_f 0,25 · 2,00 cm (k = 3,00) ve Δz = 2,00 cm'ye çıkar. p = 0,9'da ise üçü birden çözücü cephesine sıkışır (7,66 cm, 7,27 cm, 6,85 cm; R_f = 0,86–0,96) ve Δz = 0,39 cm'ye düşer.",
+        "explain": "Çok zayıf (apolar) çözücü polar molekülleri silika yüzeyindeki silanol gruplarından koparamaz; çok polar çözücü ise yüzeyi kendisi kaplayarak tüm bileşenlerin k değerini sıfıra yaklaştırır (R_f → 1). Farklılaşma k ≈ 0,25–3,00, yani R_f ≈ 0,25–0,80 orta penceresinde en geniştir."
       },
       {
-        title: "Teorik plaka sayısı N ve geç çıkan pikin yayılması",
-        predict:
-          "İki bileşenin pik alanı eşitken (A₁ = A₂ = 1) grafikte neden ikinci pik birinciden daha basık görünür? Teorik plaka sayısı N'yi 1600'den 400'e düşürür veya 10 000'e çıkarırsan pik merkezleri kıpırdar mı?",
-        do:
-          "Kolon Elüsyonu bölümünde varsayılan durumu (t_M = 1,0 dk, k₁ = 2,0, k₂ = 2,5, N = 1600 plaka) oku. Ardından Teorik plaka sayısı (N) sürgüsünü önce 400 plaka, sonra en sağdaki 10 000 plaka değerine çek; 1. ve 2. pik genişliklerini, İki pik çözünürlüğü (R_s) ve Sayısal moment kontrolü (σ₂) kutularını izle.",
-        observe:
-          "N = 1600'de 1. pik 3,00 dk · W=0,30 dk, 2. pik 3,50 dk · W=0,35 dk, R_s = 1,54 (Purnell 1,43) ve durum Tam ayrım (R_s ≥ 1,50) olarak okunur; Sayısal moment kontrolü 0,0875 dk (fark 0,0000) verir. N = 400'e inince t_R1 = 3,00 dk ve t_R2 = 3,50 dk hiç değişmez ama genişlikler ikiye katlanır (W=0,60 dk ve W=0,70 dk), R_s = 0,77 (Purnell 0,71) ile Güçlü binişme oluşur. N = 10 000 plakada ise genişlikler 0,12 dk ve 0,14 dk'ya daralır, R_s = 3,85 (Purnell 3,57) olur.",
-        explain:
-          "Alıkonma süresini yalnız termodinamik tutunma k ve ölü süre t_M belirler; kinetik verimlilik N pik merkezini taşımaz, σ_t = t_R / √N uyarınca yayılımı daraltır. İkinci bileşen kolonda daha uzun kaldığı için σ₂ > σ₁ olur; alan A = 1 korunduğundan tepe yüksekliği düşer.",
+        "title": "Teorik plaka sayısı N ve geç çıkan pikin yayılması",
+        "predict": "Aynı alana sahip iki tepeden biri daha genişse yüksekliği nasıl değişir? Plaka sayısı değiştiğinde önce merkezlerin mi, genişliklerin mi değişmesini beklersin?",
+        "do": "Kolon Elüsyonu bölümünde varsayılan durumu (t_M = 1,0 dk, k₁ = 2,0, k₂ = 2,5, N = 1600 plaka) oku. Ardından Teorik plaka sayısı (N) sürgüsünü önce 400 plaka, sonra en sağdaki 10 000 plaka değerine çek; 1. ve 2. pik genişliklerini, İki pik çözünürlüğü (R_s) ve Sayısal moment kontrolü (σ₂) kutularını izle.",
+        "observe": "N = 1600'de 1. pik 3,00 dk · W=0,30 dk, 2. pik 3,50 dk · W=0,35 dk, R_s = 1,54 (Purnell 1,43) ve durum Tam ayrım (R_s ≥ 1,50) olarak okunur; Sayısal moment kontrolü 0,0875 dk (fark 0,0000) verir. N = 400'e inince t_R1 = 3,00 dk ve t_R2 = 3,50 dk hiç değişmez ama genişlikler ikiye katlanır (W=0,60 dk ve W=0,70 dk), R_s = 0,77 (Purnell 0,71) ile Güçlü binişme oluşur. N = 10 000 plakada ise genişlikler 0,12 dk ve 0,14 dk'ya daralır, R_s = 3,85 (Purnell 3,57) olur.",
+        "explain": "Alıkonma süresini yalnız termodinamik tutunma k ve ölü süre t_M belirler; kinetik verimlilik N pik merkezini taşımaz, σ_t = t_R / √N uyarınca yayılımı daraltır. İkinci bileşen kolonda daha uzun kaldığı için σ₂ > σ₁ olur; alan A = 1 korunduğundan tepe yüksekliği düşer."
       },
       {
-        title: "Karekök tuzağı: kolonu uzatmak mı, seçiciliği artırmak mı?",
-        predict:
-          "15,0 cm kolonda (N = 625, k₁ = 3,2, α = 1,25) Purnell çözünürlüğü R_s = 1,00 ve bitiş süresi 5,00 dk iken kolonu iki katına (30,0 cm, N = 1250) çıkarmak R_s = 1,50 hedefine yetecek midir?",
-        do:
-          "Tahmin atölyesinde yanıtlarını kaydettikten sonra açılan 2 kat uzun kolonu (N = 1250) aç düğmesine bas ve Purnell panelindeki okumaları not et. Ardından Aynı kolonda seçiciliği α = 1,50 yap düğmesine tıklayıp aynı ölçümleri karşılaştır.",
-        observe:
-          "2 kat uzun kolonda (N = 1250, 30,0 cm) Verimlilik 6,25'ten 8,84'e, Purnell çözünürlüğü 1,41 (tam 1,54) değerine çıkar ama 1,50 eşiğinin altında kalır; buna karşılık süre 10,00 dk değerine ikiye katlanır (R_s = 1,50 için gereken N kutusu 1407 plaka (11,25 dk) gösterir). Oysa 15,0 cm kolonda (N = 625) α = 1,50 yapıldığında Seçicilik 0,200'den 0,333'e sıçrar ve yalnız 5,80 dk içinde R_s = 1,72 (tam 2,00) elde edilir.",
-        explain:
-          "Sabit akış hızında analiz süresi N ile doğrusal büyürken verimlilik √N / 4 ile büyür: iki kat süre yalnız √2 ≈ 1,41 kat çözünürlük getirir. Faz kimyasını değiştirerek α'yı artırmak ise kolon boyunu uzatmadan doğrudan pik merkezlerini birbirinden ayırır.",
+        "title": "Karekök tuzağı: kolonu uzatmak mı, seçiciliği artırmak mı?",
+        "predict": "15,0 cm kolonda (N = 625, k₁ = 3,2, α = 1,25) Purnell çözünürlüğü R_s = 1,00 ve bitiş süresi 5,00 dk iken kolonu iki katına (30,0 cm, N = 1250) çıkarmak R_s = 1,50 hedefine yetecek midir?",
+        "do": "Tahmin atölyesinde yanıtlarını kaydettikten sonra açılan 2 kat uzun kolonu (N = 1250) aç düğmesine bas ve Purnell panelindeki okumaları not et. Ardından Aynı kolonda seçiciliği α = 1,50 yap düğmesine tıklayıp aynı ölçümleri karşılaştır.",
+        "observe": "2 kat uzun kolonda (N = 1250, 30,0 cm) Verimlilik 6,25'ten 8,84'e, Purnell çözünürlüğü 1,41 (tam 1,54) değerine çıkar ama 1,50 eşiğinin altında kalır; buna karşılık süre 10,00 dk değerine ikiye katlanır (R_s = 1,50 için gereken N kutusu 1407 plaka (11,25 dk) gösterir). Oysa 15,0 cm kolonda (N = 625) α = 1,50 yapıldığında Seçicilik 0,200'den 0,333'e sıçrar ve yalnız 5,80 dk içinde R_s = 1,72 (tam 2,00) elde edilir.",
+        "explain": "Sabit akış hızında analiz süresi N ile doğrusal büyürken verimlilik √N / 4 ile büyür: iki kat süre yalnız √2 ≈ 1,41 kat çözünürlük getirir. Faz kimyasını değiştirerek α'yı artırmak ise kolon boyunu uzatmadan doğrudan pik merkezlerini birbirinden ayırır."
       },
       {
-        title: "α = 1,00 duvarı ve yüksek tutunma doygunluğu",
-        predict:
-          "Seçicilik α = 1,00 olduğunda N'yi 6400 plakaya çıkarmak ne sağlar? Peki α = 1,15 iken k₁'i 0,5'ten 2,0'ye, sonra 10,0'a yükseltmek çözünürlük ile süreyi aynı oranda mı büyütür?",
-        do:
-          "Purnell Çözünürlük Denklemi bölümünde Seçicilik faktörü (α = k₂ / k₁) sürgüsünü 1,00 yapıp Teorik plaka sayısı (N) sürgüsünü 6400 plakaya çek. Sonra Başlangıç değerleri düğmesine bas (N = 1600, α = 1,15) ve 1. bileşen tutunması (k₁) sürgüsünü sırasıyla 0,5, 2,0 ve 10,0 değerlerine getir.",
-        observe:
-          "α = 1,00'da uyarı kutusu açılır; 153,6 cm kolonda 30,72 dk beklense bile Seçicilik 0,000 ve Purnell çözünürlüğü 0,00 (tam 0,00) kalır, gereken plaka Ayrım imkansız (α = 1,00) yazar. α = 1,15'te ise k₁ = 0,5'ten 2,0'ye çıkarken Tutunma çarpanı 0,365'ten 0,697'ye, R_s 0,48'den 0,91'e neredeyse iki kat artar (süre 4,03 → 8,45 dk; gereken N 15 876 plaka (40,01 dk) → 4356 plaka (23,00 dk)). Oysa k₁ = 2,0'den 10,0'a çıktığında Tutunma yalnız 0,697'den 0,920'ye, R_s 0,91'den 1,20'ye yükselir ama süre 8,45 dk'dan 32,00 dk'ya fırlar.",
-        explain:
-          "α = 1,00 iken ΔΔG° = 0'dır; iki bileşen sabit fazda özdeş süre geçirir. Tutunma çarpanı k₂ / (1 + k₂) ise hiperboliktir: küçük k bölgesinde dik yükselir, k₂ > 5 bölgesinde 1'e doygunlaşır. Pratikte 1 ≤ k ≤ 10 aralığı çözünürlük ile analiz süresi arasındaki en verimli uzlaşmadır.",
-      },
-    ],
+        "title": "α = 1,00 duvarı ve yüksek tutunma doygunluğu",
+        "predict": "Seçicilik α = 1,00 olduğunda N'yi 6400 plakaya çıkarmak ne sağlar? Peki α = 1,15 iken k₁'i 0,5'ten 2,0'ye, sonra 10,0'a yükseltmek çözünürlük ile süreyi aynı oranda mı büyütür?",
+        "do": "Purnell Çözünürlük Denklemi bölümünde Seçicilik faktörü (α = k₂ / k₁) sürgüsünü 1,00 yapıp Teorik plaka sayısı (N) sürgüsünü 6400 plakaya çek. Sonra Başlangıç değerleri düğmesine bas (N = 1600, α = 1,15) ve 1. bileşen tutunması (k₁) sürgüsünü sırasıyla 0,5, 2,0 ve 10,0 değerlerine getir.",
+        "observe": "α = 1,00'da uyarı kutusu açılır; 153,6 cm kolonda 30,72 dk beklense bile Seçicilik 0,000 ve Purnell çözünürlüğü 0,00 (tam 0,00) kalır, gereken plaka Ayrım imkansız (α = 1,00) yazar. α = 1,15'te ise k₁ = 0,5'ten 2,0'ye çıkarken Tutunma çarpanı 0,365'ten 0,697'ye, R_s 0,48'den 0,91'e neredeyse iki kat artar (süre 4,03 → 8,45 dk; gereken N 15 876 plaka (40,01 dk) → 4356 plaka (23,00 dk)). Oysa k₁ = 2,0'den 10,0'a çıktığında Tutunma yalnız 0,697'den 0,920'ye, R_s 0,91'den 1,20'ye yükselir ama süre 8,45 dk'dan 32,00 dk'ya fırlar.",
+        "explain": "α = 1,00 iken ΔΔG° = 0'dır; iki bileşen sabit fazda özdeş süre geçirir. Tutunma çarpanı k₂ / (1 + k₂) ise hiperboliktir: küçük k bölgesinde dik yükselir, k₂ > 5 bölgesinde 1'e doygunlaşır. Pratikte 1 ≤ k ≤ 10 aralığı çözünürlük ile analiz süresi arasındaki en verimli uzlaşmadır."
+      }
+    ]
   },
   wow: [
     {
@@ -119,18 +107,16 @@ window.ACELYA_DIGEST["kromatografi-ve-ayirma-yontemleri"] = {
     },
   ],
   worked: {
-    title: "Kolon tasarımında iki-pik çözünürlüğü, Purnell çarpanları ve hedef boy",
-    prompt:
-      "Teorik plaka yüksekliği H = 0,024 cm ve doğrusal akış hızı u = 15,0 cm/dk olan L = 38,4 cm uzunluğundaki bir kolonda k₁ = 2,00 ve seçicilik α = 1,15 (dolayısıyla k₂ = 2,30) ölçülüyor. Alıkonma sürelerini, taban genişliklerini, tam iki-pik ve Purnell çözünürlüklerini hesapla; ardından akış hızı ve faz kimyası sabitken Purnell R_s = 1,50 için gereken en az plaka sayısını ve bitiş süresini bul.",
-    steps: [
-      "Plaka sayısı ve ölü süre: N = L / H = 38,4 cm / 0,024 cm = 1600 plaka; t_M = L / u = 38,4 cm / (15,0 cm/dk) = 2,56 dk.",
-      "Alıkonma süreleri ve taban genişlikleri: t_R1 = 2,56 dk × (1 + 2,00) = 7,68 dk ve t_R2 = 2,56 dk × (1 + 2,30) = 8,448 dk (sayfa 8,45 dk gösterir). √1600 = 40 olduğundan W₁ = 4 × 7,68 dk / 40 = 0,768 dk ve W₂ = 4 × 8,448 dk / 40 = 0,8448 dk bulunur.",
-      "Tam iki-pik çözünürlüğü: R_{s,tam} = 2(8,448 − 7,68) dk / (0,768 + 0,8448) dk = 1,536 / 1,6128 = 20 / 21 ≈ 0,952 (sayfa tam 0,95 gösterir).",
-      "Purnell üç çarpanı: verimlilik √1600 / 4 = 10,00; seçicilik (1,15 − 1) / 1,15 = 3 / 23 ≈ 0,130; tutunma 2,30 / 3,30 = 23 / 33 ≈ 0,697. Çarpımları R_s = 10 × (3/23) × (23/33) = 10 / 11 ≈ 0,909 (sayfa 0,91) verir. İlk pik ikinciden dar olduğu için R_{s,tam} / R_s = 2(1 + k₂)/(2 + k₁ + k₂) = 6,60 / 6,30 = 22 / 21 oranında daha büyüktür.",
-      "Hedef kolon ve doğrulama: R_s = 1,50 için √N_hedef / 40 = 1,50 / (10/11) = 1,65 ⇒ √N_hedef = 66 ⇒ N_hedef = 4356 plaka, L_hedef = 4356 × 0,024 cm = 104,5 cm ve t_R2 = (4356 / 1600) × 8,448 dk = 23,00 dk bulunur. Purnell bölümünün varsayılan ekranındaki 4356 plaka (23,00 dk) okuması tam bu değerdir.",
+    "title": "İki ayrı genişlik, iki yakın sonuç",
+    "prompt": "İki tepenin merkezleri 7,68 ve 8,448 dakikada. Etkin plaka sayısı 1600. İki genişliği ayrı hesaplamakla ikisini de ikinci tepenin genişliğinde saymak aynı sonucu verir mi? Yaklaşık çözünürlüğü 1,50’ye çıkarmak için 38,4 cm’lik kolonun yeni boyunu ve süreyi kestir. Birim uzunluk başına plaka sayısı ve akış hızı sabit.",
+    "steps": [
+      "Merkezlerin arası 8,448 − 7,68 = 0,768 dakika. Birbirinden ne kadar iyi ayrıldıklarını anlamak için bu süreyi ortalama taban genişliğine böleceğiz.",
+      "Gauss modelinde taban genişliği, tepe zamanının dört katının plaka sayısının kareköküne bölümüdür. √1600 = 40 olduğundan ilk genişlik 0,768 dk, ikincisi 0,8448 dk çıkar.",
+      "Ortalama genişlik 0,8064 dk. İki genişlikle hesaplanan çözünürlük 0,768/0,8064 ≈ 0,95.",
+      "Yaklaşık hesapta iki genişlik için de 0,8448 dk al. Bu kez 0,768/0,8448 ≈ 0,91 bulursun. Daha geniş bir tepe kullandığın için sonuç küçüldü.",
+      "Çözünürlük uzunluğun kareköküyle artıyor. 1,50’ye çıkmak için gereken çarpan 1,50/(10/11) = 1,65. Boy ve süre 1,65² = 2,7225 katına çıkar. 38,4 × 2,7225 ≈ 104,5 cm ve 8,448 × 2,7225 ≈ 23,0 dk."
     ],
-    result:
-      "38,4 cm’lik kolonda iki tepe için yaklaşık bağıntı 0,91, iki tepenin ayrı genişlikleriyle yapılan hesap 0,95 çözünürlük verir. Aynı koşullarda yalnız kolon boyunu değiştirerek 1,50 hedefine yaklaşmak 104,5 cm ve yaklaşık 23 dakika gerektirir. Sürenin neden uzadığını değerlendirirken tepe merkezlerinin aralığını tepe genişlikleriyle birlikte oku.",
+    "result": "38,4 cm’lik kolonda iki tepe için yaklaşık bağıntı 0,91, iki tepenin ayrı genişlikleriyle yapılan hesap 0,95 çözünürlük verir. Aynı koşullarda yalnız kolon boyunu değiştirerek 1,50 hedefine yaklaşmak 104,5 cm ve yaklaşık 23 dakika gerektirir. Sürenin neden uzadığını değerlendirirken tepe merkezlerinin aralığını tepe genişlikleriyle birlikte oku."
   },
   misconceptions: [
     {
@@ -234,14 +220,11 @@ window.ACELYA_DIGEST["kromatografi-ve-ayirma-yontemleri"] = {
   ],
   reasoning: [
     {
-      title: "Tek pik gerçekten tek madde mi?",
-      example:
-        "Yapay vaka. Bir ilaç kalite kontrol laboratuvarında yeni sentezlenen kiral bir etken madde, standart akiral C₁₈ ters faz HPLC kolonunda (N = 6400 plaka) analiz ediliyor. Kromatogramda 6,40 dk'da simetrik ve dar tek bir pik görülüyor; ekip buna dayanarak örneğin %100 saf tek bileşen olduğunu raporlamaya hazırlanıyor.",
-      prompt:
-        "Purnell denklemindeki seçicilik çarpanına dayanarak tek pikin neden saflık kanıtı olmayabileceğini açıkla; olası bir eş-elüsyonu sınamak için kolonu uzatmak yerine hangi iki farklı yöntemi önerirsin ve bunların sınırı nedir?",
-      model:
-        "Tek pik yalnızca kolondaki türlerin o faz çiftinde aynı alıkonma süresine (α ≈ 1,00) sahip olduğunu gösterir, tek madde bulunduğunu kanıtlamaz. İki enantiyomer akiral sabit ve hareketli fazda eşit serbest enerjiyle etkileştiği için α = 1,00 olur ve N = 6400 olsa bile tam üst üste çıkar; yapıca yakın bir safsızlık da tesadüfen eş-elüsyon yapabilir. α = 1,00 iken kolonu uzatmak R_s = 0'ı değiştiremez. Enantiyomer ayrımı için kiral sabit fazlı bir kolon kullanılmalı; yapısal safsızlıklar içinse hareketli faz seçiciliği (pH veya çözücü türü) değiştirilmeli ve pik boyunca diyot dizili UV–Vis ya da kütle spektrometresi (LC–MS) ile spektral homojenlik incelenmelidir. Ancak kiral ortam olmadan tek başına UV veya kütle tayfı da iki enantiyomeri birbirinden ayırt edemez.",
-    },
+      "title": "Tek bir tepenin iki açıklaması",
+      "example": "Bir kayıtta 6,4 dakikada dar ve simetrik bir tepe var. İkinci bir kayıtta aynı karışım iki farklı zamanda iki tepe veriyor.",
+      "prompt": "İlk kayıttan hareketle karışımın tek bileşen içerdiğine karar verebilir miydin? İki bileşenin merkezleri tam aynı anda çıkıyorsa yalnızca tepeleri daraltmak yeter mi?",
+      "model": "Bir tepe, tek bir maddeye de aynı anda çıkan iki maddeye de ait olabilir. Merkezler arası uzaklık sıfırken onu hangi pozitif genişliğe bölersen böl çözünürlük sıfırdır. İkinci kayıt, maddelerin farklı sürelerde tutulabildiği bir koşulun neden önemli olduğunu gösterir."
+    }
   ],
   next: [
     {

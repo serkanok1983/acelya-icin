@@ -5,119 +5,121 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır.",
-  "hook": "Ortalama rüzgâr hızı aynı olan iki günde havanın taşıdığı ortalama güç yoğunluğu eşit midir? Bir gün boyunca rüzgâr hep 6 m/s essin.",
-  "predict": "Ortalama güç yoğunluğu, rüzgârın sürekli 6 m/s estiği güne göre nasıl değişir?",
+  "tagline": "İki gün de ortalama 6 m/s rüzgâr var. Sabahı biraz yavaşlatıp öğleden sonrayı aynı ölçüde hızlandır. Hava ne kadar güç taşıyor?",
+  "hook": "Sabah rüzgâr 2 m/s yavaşlıyor, öğleden sonra 2 m/s hızlanıyor. İlk yarıda eksilen gücü günün ikinci yarısında tam olarak geri alır mısın? Eşit sürelerde esen iki rüzgârın bir metrekareden taşıdığı enerjiyi karşılaştır.",
+  "predict": "Günün iki yarısındaki güçleri eşitlediğinde oluşan ortak yükseklik kesikli çizginin ne kadar üstünde ya da altında kalacak?",
   "transfer": {
-    "prompt": "Rüzgâr üç saat boyunca 4 m/s, ardından bir saat boyunca 8 m/s hızla esiyor. Aynı hava yoğunluğunda hangi bölümde birim alandan daha çok kinetik enerji geçer?",
-    "answer": "Hız ikiye katlanınca güç yoğunluğu sekiz katına çıkar. Yavaş geçen bir saatte taşınan enerjiyi bir birim sayarsan ilk bölümde üç, son bölümde sekiz birim enerji geçer. Kısa süren hızlı rüzgârın payı daha büyüktür."
+    "prompt": "Hava 18 saat boyunca 4 m/s, kalan 6 saatte 12 m/s hızla esiyor. Ortalama hız yine 6 m/s. İki güç yoğunluğunun aritmetik ortalamasını alabilir misin?",
+    "answer": "İlk hız günün dörtte üçü boyunca geçerli. Güç yoğunlukları 0,6 × 4³ = 38,4 ve 0,6 × 12³ = 1.036,8 W/m². Sürelere göre ortalama (3 × 38,4 + 1.036,8) / 4 = 288 W/m² olur. İki değeri doğrudan toplayıp ikiye bölmek, kısa süren hızlı rüzgâra fazla ağırlık verirdi."
   },
-  "bigIdea": "Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır. Dolayısıyla ortalama hızın küpü ile hız küplerinin zaman ortalaması genellikle farklıdır.",
+  "bigIdea": "Rüzgâr iki kat hızlandığında aynı sürede iki kat fazla hava geçer. Her kilogramın hareket enerjisi de dört katına çıkar. İki etki birleşince akımın taşıdığı güç <strong>sekiz katına</strong> ulaşır.",
   "story": [
-    "Bir gün boyunca rüzgâr hep 6 m/s essin. Öbür günde sürenin yarısında bundan seçtiğin kadar yavaş, yarısında aynı miktar hızlı essin. Hava yoğunluğu her iki günde de 1,2 kg/m³. Sapma sıfırken iki gün hangi bakımdan aynılaşır?",
-    "Aynı yıllık ortalama hızı bildiren iki ölçüm istasyonunu değerlendirirken hız sınıflarının süreleri ve ölçüm yüksekliği neden gerekir? Hesap havadaki kinetik güç içindir. Türbin çıkışı, güç eğrisi, çalışmaya başlama eşiği ve durma koşulları farklı bir hesap gerektirir. Sapma dört olduğunda hızlı yarım günün etkisi nasıl değişir?"
+    "Bir tepede iki günlük ölçüm yapıyorsun. İlk gün rüzgâr hep 6 m/s hızla esiyor. İkinci günün ilk yarısını 4 m/s, ikinci yarısını 8 m/s olarak kaydettin. Akşam raporunda iki günün karşısına da aynı ortalamayı yazdın. Ham kayıtları silersen ne kaybedersin?",
+    "Rüzgârın önüne bir metrekarelik boş bir çerçeve tut. İçinden bir saniyede geçecek havayı bir sütun gibi düşün. Hız arttığında hem bu sütun uzuyor hem içindeki her hava parçası daha çok hareket enerjisi taşıyor. Atölyedeki küpler iki etkinin çarpımını görünür kılıyor."
   ],
   "core": [
     {
-      "heading": "Güç yoğunluğu",
-      "body": "Akıma dik birim alandan geçen kinetik enerji hızı. Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır. Dolayısıyla ortalama hızın küpü ile hız küplerinin zaman ortalaması genellikle farklıdır.",
-      "formula": "Güç yoğunluğu = 0,5 × 1,2 × v³. Değişken günde 6 − x ve 6 + x hızları için bulunan iki yoğunluğun ortalamasını al."
+      "heading": "Bir saniyede geçen kütle",
+      "body": "Akıma dik bir metrekarelik kesitten 4 m/s hızla bir saniyede 4 m³ hava geçer. Her metreküpü 1,2 kg kabul ettiğimizde saniyede 4,8 kg buluruz. Hız 8 m/s olduğunda bu kütle akışı da iki katına çıkar."
     },
     {
-      "heading": "Küplerin ağırlığı",
-      "body": "Sekiz metrelik hızın küpü dört metrelik hızın küpünün sekiz katıdır. Eşit süre bu farkı silmez. Sapma 2 m/s için hızlar 4 ve 8 m/s olur. (0,6 × 64 + 0,6 × 512) / 2 = 172,8 W/m², sabit günde 129,6 W/m² bulunur."
+      "heading": "Küpün üçüncü kenarı",
+      "body": "Bir kilogramın hareket enerjisi hızın karesinin yarısıdır. 4 m/s hızda her kilogram 8 J taşır. Saniyede 4,8 kg geçtiğine göre kesitten saniyede 38,4 J geçer. Hızın iki çarpanı enerjiden, üçüncüsü geçen kütleden gelir.",
+      "formula": "Güç / alan = ½ ρv³ = 0,6v³",
+      "formulaNote": "Hava yoğunluğu ρ = 1,2 kg/m³ ve hız m/s cinsinden. Sonuç W/m²."
     },
     {
-      "heading": "Modelin geçerli olduğu koşullar",
-      "body": "Hesap havadaki kinetik güç içindir. Türbin çıkışı, güç eğrisi, çalışmaya başlama eşiği ve durma koşulları farklı bir hesap gerektirir. Gerçek türbin çıkışının rüzgâr hızına bağlı davranışı."
+      "heading": "Önce her yarıyı hesapla",
+      "body": "Sabit 6 m/s için 129,6 W/m² bulursun. Hız 4 m/s’ye indiğinde 91,2 W/m² eksilir. Hız 8 m/s’ye çıktığında 177,6 W/m² eklenir. İkinci kazanç ilk kaybın üstüne çıkar. Süreler eşit olduğundan fazlanın yarısı günlük ortalamaya yansır.",
+      "formula": "(177,6 − 91,2) / 2 = 43,2 W/m²"
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Aynı Ortalama Hızda İki Rüzgâr grafiğine dön</a>. Yatay eksen ortalama hızdan sapma (m/s), düşey eksen W/m². Kesikli çizgi İki eş süreli hız durumunu gösterir.",
+    "intro": "<a href=\"#karsilastirma\">İki hızı ortalamadan uzaklaştır</a>. Her küpün kenarı hızla orantılı. İki küçük hız değişikliğinin hacmi nasıl değiştirdiğini izle.",
     "experiments": [
       {
         "title": "Tek hızlı iki gün",
-        "predict": "Sapma sıfırken iki gün hangi bakımdan aynılaşır?",
-        "do": "“Ortalama hızdan sapma” sürgüsünde 0 m/s değerini seç. Sabit altı metre/saniye ile İki eş süreli hız satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Ortalama hızdan sapma 0 m/s değerinde Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 129,6 W/m² okunur.",
-        "explain": "Sapma olmadığında iki zaman dilimindeki hava da aynı hızla geçer ve iki eğri aynı değerle başlar."
+        "predict": "Sapma sıfırken üç küpün hacimleri arasında fark olur mu?",
+        "do": "Sürgüyü 0 m/s’ye getir. Üç hızın altındaki güç yoğunluklarını karşılaştır.",
+        "observe": "Üç küp eşit büyüklükte. Her birinde 129,6 W/m² okuyorsun.",
+        "explain": "Sıfır olan, hızın ortalamadan sapması. Rüzgâr hâlâ 6 m/s hızla esiyor."
       },
       {
         "title": "Küplerin ağırlığı",
-        "predict": "Dört ile sekiz metre/saniyenin katkıları neden birbirini götürmez?",
-        "do": "“Ortalama hızdan sapma” sürgüsünde 2 m/s değerini seç. Sabit altı metre/saniye ile İki eş süreli hız satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Ortalama hızdan sapma 2 m/s değerinde Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 172,8 W/m² okunur.",
-        "explain": "Sekiz metrelik hızın küpü dört metrelik hızın küpünün sekiz katıdır. Eşit süre bu farkı silmez."
+        "predict": "Hız 4 m/s’den 8 m/s’ye çıktığında güç yoğunluğu kaç katına ulaşır?",
+        "do": "2 m/s sapmayı seç. Sağdaki küpün kenarını ve hacmini ortadakiyle karşılaştır.",
+        "observe": "Kenar iki katına uzuyor. Güç yoğunluğu 38,4 W/m²’den 307,2 W/m²’ye çıkıyor.",
+        "explain": "Büyük küpün her doğrultusuna iki küçük küp sığar. Böylece hacim oranı 2 × 2 × 2 = 8 olur."
       },
       {
         "title": "Büyüyen hız salınımı",
-        "predict": "Sapma dört olduğunda hızlı yarım günün etkisi nasıl değişir?",
-        "do": "“Ortalama hızdan sapma” sürgüsünde 4 m/s değerini seç. Sabit altı metre/saniye ile İki eş süreli hız satırlarını ya da grafikteki işaretleri karşılaştır.",
-        "observe": "Ortalama hızdan sapma 4 m/s değerinde Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 302,4 W/m² okunur.",
-        "explain": "Aynı ortalama korunurken hız dağılımı yayılır. Hızlı bölüm güç yoğunluğunun daha büyük payını taşır."
+        "predict": "Yavaş esen yarıda rüzgâr 2 m/s’ye inerse hızlı yarıdaki artış bu kaybı karşılar mı?",
+        "do": "Sapmayı 4 m/s’ye çıkar. İki değişken hız için önce ayrı ayrı güçleri, sonra ortalamayı oku.",
+        "observe": "2 m/s için 4,8 W/m², 10 m/s için 600 W/m² var. Ortalama 302,4 W/m².",
+        "explain": "Hızlı yarının katkısı yavaş yarıdan 125 kat büyük. Aynı ortalama hızda güç yoğunluğu çok farklı olabiliyor."
       }
     ]
   },
   "wow": [
     {
-      "title": "Tek hızlı iki gün",
-      "body": "Sapma olmadığında iki zaman dilimindeki hava da aynı hızla geçer ve iki eğri aynı değerle başlar. Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 129,6 W/m² okunur."
+      "title": "Hızları değiş tokuş et",
+      "body": "İki yarının sırasını değiştir. Ortalama güç aynı kalır. Ancak elektrik talebinin yoğun olduğu saatle hangi hızın çakıştığı değişebilir."
     },
     {
-      "title": "Küplerin ağırlığı",
-      "body": "Sekiz metrelik hızın küpü dört metrelik hızın küpünün sekiz katıdır. Eşit süre bu farkı silmez. Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 172,8 W/m² okunur."
+      "title": "Sapma iki katına çıkınca",
+      "body": "6 m/s çevresinde eşit süreli iki hız için sapmayı 1’den 2 m/s’ye yükselt. Sabit güne göre fazlalık 10,8’den 43,2 W/m²’ye çıkar."
     },
     {
-      "title": "Büyüyen hız salınımı",
-      "body": "Aynı ortalama korunurken hız dağılımı yayılır. Hızlı bölüm güç yoğunluğunun daha büyük payını taşır. Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 302,4 W/m² okunur."
+      "title": "Bir günün enerjisi",
+      "body": "172,8 W/m² ortalama güç, 24 saatte her metrekareden 4.147,2 Wh enerji geçmesi demek. Türbin bunun ancak bir bölümünü elektriğe çevirebilir."
     }
   ],
   "worked": {
-    "title": "Küplerin ağırlığı",
-    "prompt": "Bir gün boyunca rüzgâr hep 6 m/s essin. Öbür günde sürenin yarısında bundan seçtiğin kadar yavaş, yarısında aynı miktar hızlı essin. Hava yoğunluğu her iki günde de 1,2 kg/m³. Ortalama hızdan sapma 2 m/s için Sabit altı metre/saniye ve İki eş süreli hız değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Hız kaydı silinen yarım gün",
+    "prompt": "Rüzgâr sabah 5 m/s hızla esmiş. İki eşit sürenin ortalama güç yoğunluğu 140,4 W/m² ise ikinci hız neydi?",
     "steps": [
-      "Ortalama hızdan sapma 2 m/s için iki durumu aynı birimle yaz. Güç yoğunluğu = 0,5 × 1,2 × v³. Değişken günde 6 − x ve 6 + x hızları için bulunan iki yoğunluğun ortalamasını al.",
-      "Sapma 2 m/s için hızlar 4 ve 8 m/s olur. (0,6 × 64 + 0,6 × 512) / 2 = 172,8 W/m², sabit günde 129,6 W/m² bulunur.",
-      "Çizelgenin 2 m/s satırında hesabı denetle. Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 172,8 W/m² okunur."
+      "İlk yarının güç yoğunluğu 0,6 × 5³ = 75 W/m².",
+      "İki değerin toplamı ortalamanın iki katıdır. İkinci değer 280,8 − 75 = 205,8 W/m².",
+      "205,8’i 0,6’ya böl. 343 sayısının küpkökü 7’dir."
     ],
-    "result": "Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 172,8 W/m² okunur. Sekiz metrelik hızın küpü dört metrelik hızın küpünün sekiz katıdır. Eşit süre bu farkı silmez."
+    "result": "İkinci yarıda hız 7 m/s. İki hızı ortalayınca yeniden 6 m/s elde ediyorsun."
   },
   "misconceptions": [
     {
-      "myth": "Ortalama hız küpü her zaman ortalama gücü verir.",
-      "truth": "Doğrusal olmayan hız bağıntısı nedeniyle önce her hızdaki güç hesaplanır."
+      "myth": "Ortalama hız aynıysa taşınan enerji aynıdır.",
+      "truth": "Eşit sürelerde bile hızın küplerini ayrı hesaplamak gerekir. İki farklı hız dizisi aynı ortalamayı verebilir."
     },
     {
-      "myth": "Havadaki gücün tamamı elektrik olur.",
-      "truth": "Rotor, çalışma aralığı ve dönüşüm kayıpları elektrik çıkışını ayrıca belirler."
+      "myth": "Şeritte türbinin ürettiği elektriği okuyorum.",
+      "truth": "Hesap havanın taşıdığı kinetik güç içindir. Elektrik çıkışını bulmak için türbinin güç eğrisini de bilmek gerekir."
     }
   ],
   "glossary": [
     {
       "term": "Güç yoğunluğu",
-      "definition": "Akıma dik birim alandan geçen kinetik enerji hızı."
+      "definition": "Akıma dik birim yüzeyden saniyede geçen hareket enerjisi."
     },
     {
       "term": "Zaman ortalaması",
-      "definition": "Değerlerin sürme paylarıyla ağırlıklandırılmış ortalaması."
+      "definition": "Her değeri geçerli olduğu süreyle ağırlıklandırarak bulunan ortalama."
     },
     {
       "term": "Hız sapması",
-      "definition": "Anlık hız ile örnekteki ortalama hız arasındaki farkın büyüklüğü."
+      "definition": "Bu deneyde iki hızın ortak ortalamaya olan uzaklığı."
     },
     {
       "term": "Hava yoğunluğu",
-      "definition": "Bir metreküp havanın kütlesi."
+      "definition": "Bir metreküp havanın kilogram cinsinden kütlesi."
     },
     {
       "term": "Güç eğrisi",
-      "definition": "Gerçek türbin çıkışının rüzgâr hızına bağlı davranışı."
+      "definition": "Bir türbinin farklı rüzgâr hızlarında verdiği elektrik gücünü gösteren eğri."
     }
   ],
   "bridge": {
-    "heading": "Bir sonraki araştırma sorusu",
+    "heading": "Ölçüm aralığı neyi gizler?",
     "body": [
-      "Aynı yıllık ortalama hızı bildiren iki ölçüm istasyonunu değerlendirirken hız sınıflarının süreleri ve ölçüm yüksekliği neden gerekir? Hesap havadaki kinetik güç içindir. Türbin çıkışı, güç eğrisi, çalışmaya başlama eşiği ve durma koşulları farklı bir hesap gerektirir."
+      "Bir günlük hız kaydını önce saatlik, sonra günlük ortalamalara indir. Her iki kayıtla taşıdığı enerjiyi hesapladığında hangi rüzgâr değişimlerini gözden kaçırırsın?"
     ],
     "topics": [
       "Güç yoğunluğu",
@@ -127,46 +129,46 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
   },
   "quiz": [
     {
-      "question": "Eşit süreli hızlardan hızlı olanın katkısını büyüten terim hangisidir?",
+      "question": "Hava yoğunluğu sabitken hız üç katına çıkarsa akımın güç yoğunluğu kaç katına çıkar?",
       "options": [
-        "Hızın üçüncü kuvveti",
-        "Günün takvim tarihi",
-        "Yalnız ortalama hız etiketi"
+        "3 katına",
+        "9 katına",
+        "27 katına"
       ],
-      "answer": 0,
-      "explanation": "Rüzgârın kinetik güç yoğunluğu hızın küpüne bağlıdır. Dolayısıyla ortalama hızın küpü ile hız küplerinin zaman ortalaması genellikle farklıdır. Sekiz metrelik hızın küpü dört metrelik hızın küpünün sekiz katıdır. Eşit süre bu farkı silmez."
+      "answer": 2,
+      "explanation": "Hızın küpünde üç çarpan da üç katına çıkar."
     },
     {
-      "question": "Aynı Ortalama Hızda İki Rüzgâr örneğinde Ortalama hızdan sapma 0 m/s iken “İki eş süreli hız” için hangi değer elde edilir?",
+      "question": "Eşit sürelerde 5 ve 7 m/s hızla esen rüzgârın ortalama gücü nasıl bulunur?",
       "options": [
-        "129,6 W/m²",
-        "194,4 W/m²",
-        "324 W/m²"
+        "İki gücü ortalayarak",
+        "6 m/s hızın gücünü alarak",
+        "İki gücü çarparak"
       ],
       "answer": 0,
-      "explanation": "Güç yoğunluğu = 0,5 × 1,2 × v³. Değişken günde 6 − x ve 6 + x hızları için bulunan iki yoğunluğun ortalamasını al. Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 129,6 W/m² okunur."
+      "explanation": "Önce 75 ve 205,8 W/m² bulunur. İki değerin ortalaması 140,4 W/m² olur."
     },
     {
-      "question": "Aynı Ortalama Hızda İki Rüzgâr örneğinde Ortalama hızdan sapma 4 m/s iken “Sabit altı metre/saniye” için hangi değer elde edilir?",
+      "question": "Elinde saatlik rüzgâr hızları var. Belirli bir türbinin elektrik gücünü tahmin etmek için hangisini kullanırsın?",
       "options": [
-        "129,6 W/m²",
-        "194,4 W/m²",
-        "324 W/m²"
+        "Yalnızca günün ortalama rüzgâr hızı",
+        "Türbinin güç eğrisi",
+        "Yalnızca kanat sayısı"
       ],
-      "answer": 0,
-      "explanation": "Güç yoğunluğu = 0,5 × 1,2 × v³. Değişken günde 6 − x ve 6 + x hızları için bulunan iki yoğunluğun ortalamasını al. Sabit altı metre/saniye için 129,6 W/m², İki eş süreli hız için 302,4 W/m² okunur."
+      "answer": 1,
+      "explanation": "Güç eğrisi, farklı hızlarda türbinin verebildiği elektrik gücünü gösterir."
     }
   ],
   "next": [
     {
       "href": "yenilenebilir-enerji.html",
       "title": "Yenilenebilir Enerji",
-      "why": "Yenilenebilir Enerji dersindeki örneği bu çalışmada kullandığın güç yoğunluğu kavramıyla ilişkilendir."
+      "why": "Havanın taşıdığı güçle bir türbinin verdiği elektrik gücünü karşılaştır."
     },
     {
       "href": "akiskanlar-mekanigi.html",
       "title": "Akışkanlar Mekaniği",
-      "why": "Akışkanlar Mekaniği dersindeki örneği bu çalışmada kullandığın güç yoğunluğu kavramıyla ilişkilendir."
+      "why": "Bir kesitten saniyede geçen kütlenin hızla nasıl değiştiğini incele."
     }
   ],
   "sources": [
@@ -181,5 +183,17 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
       "note": "Kurulu gücü bir dönem içinde gerçekten üretilen enerjiden ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "4 ve 8 m/s": {
+      "at": 500,
+      "question": "Hızlar altıdan eşit miktarda uzaklaşıyor. İki şeridin kesikli çizgiye uzaklıkları neden eşit çıkmadı?",
+      "description": "Kesikli çizgi 129,6 W/m² düzeyinde. Soldaki değer 38,4 W/m², sağdaki 307,2 W/m²."
+    },
+    "5 ve 7 m/s": {
+      "at": 500,
+      "question": "Hangi şeridin ucu kesikli çizgiye daha uzak? İki uzaklığı kullanarak ortalamanın çizginin hangi yanında kalacağını nasıl anladın?",
+      "description": "Solda 75 W/m², sağda 205,8 W/m² var. Kesikli çizgi 129,6 W/m² gösteriyor."
+    }
+  }
 };

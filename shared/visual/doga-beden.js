@@ -212,45 +212,70 @@
   );
   add(
     "biyomekanik-ve-eklem-kaldiraci",
-    "Dirsekten yükün doğrultusuna",
-    "Önkolun yataya göre açısını değiştir ve dirseğe göre yükün dik moment kolunu ölç.",
+    "Ağırlık aynı. Dirseği döndüren etki neden değişiyor?",
+    "Her kareyi ayrı bir duruş gibi düşün. Kırmızı ok 20 N ağırlığı gösteriyor. Dirsekten okun doğrultusuna uzanan sarı çizgiyi izle. Kolun kendi ağırlığını bu kez hesaba katmıyoruz.",
     [
-      [
-        "Dönme noktasını işaretle",
-        "Dirsek eklemi sabit dönme noktasıdır. Önkola etkiyen yükün ağırlığı her konumda düşey aşağı etkir.",
-      ],
-      [
-        "Dik uzaklığı çiz",
-        "Sarı kesik, dirsekten ağırlığın etkime doğrultusuna yatay uzaklığı gösterir. Önkol yükseldikçe bu mesafe kısalır.",
-      ],
-      [
-        "Momenti karşılaştır",
-        "Önkol yatayken yük momenti en büyüktür, düşeye yaklaşırken azalır. Gösterim yalnız yükün dirseğe göre momentini hesaplar.",
-      ],
+      ["Düşeyi bul", "Yük dirseğin tam üstündeyken ağırlığın doğrultusu dirsekten geçer. Ön kol düşeyden ayrılırken kırmızı okun boyu mu değişiyor, dirseğe uzaklığı mı?"],
+      ["Dik uzaklığı ölç", "Ön kol düşeyle 30° açı yaptığında 30 cm’nin yarısı yatay doğrultuya düşer. Kesikli sarı çizginin uzunluğunu cetvelden oku."],
+      ["Yataya getir", "Ön kol yataya geldiğinde sarı çizgi, dirsekten ele kadar uzanır. Ağırlığın döndürme etkisini bulmak için cetveldeki santimetreyi metreye çevir."],
     ],
     (p, t) => {
-      const a = 1.36 * t;
-      const handX = 256 + 215 * Math.cos(a),
-        handY = 276 - 215 * Math.sin(a);
-      const arm = p.choice ? 0.5 : 1,
-        X = mix(256, handX, arm),
-        Y = mix(276, handY, arm);
-      p.line(186, 102, 256, 276, stone, 21);
-      p.line(256, 276, handX, handY, sky, 18);
-      p.dot(256, 276, 15, sun);
-      p.box(X - 14, Y - 12, 28, 24, red);
-      p.dash(X, Y, X, 305, faint);
-      p.arrow(X + 6, Y + 2, X + 6, Y + 72, red, 4);
-      p.dash(256, 311, X, 311, sun);
-      p.text(400, 357, "Elde yatay referansa göre moment · " + fmt(arm * Math.cos(a), 2), 20);
+      // İlk yarıda 30° işaretine ulaş. Sağdaki grafik zamanı değil açıyı izler.
+      const angle = t <= 0.5 ? 60 * t : 30 + 120 * (t - 0.5);
+      const a = angle * Math.PI / 180, r = p.choice ? 15 : 30;
+      const x = 137, y = 262, X = x + r * 7 * Math.sin(a), Y = y - r * 7 * Math.cos(a);
+      const arm = r * Math.sin(a), moment = 0.2 * arm;
+      p.text(44, 36, fmt(angle, 0) + "°", 25, sky);
+      p.arc(x, y, 210, -tau / 4, 0, dim, 2);
+      p.dash(x, y, x, 36, faint);
+      p.line(50, 113, x, y, stone, 32);
+      p.line(50, 113, x, y, faint, 5);
+      const Xh = x + 210 * Math.sin(a), Yh = y - 210 * Math.cos(a);
+      p.line(x, y, Xh, Yh, water, 31);
+      p.line(x, y, Xh, Yh, sky, 13);
+      p.dot(Xh, Yh, 14, sky);
+      p.arc(x, y, 64, -tau / 4, a - tau / 4, sky, 4);
+      p.dot(x, y, 16, deep, white, 3);
+      p.dot(x, y, 5, white);
+      p.text(61, y, "Dirsek", 22);
+      p.dash(X, Y, X, 347, red);
+      p.box(X - 16, Y - 13, 32, 26, red, null, 6);
+      p.arrow(X, Y, X, Y + 65, red, 5, 13);
+      p.text(X + 16, Y + 45, "20 N", 21, red, "left");
+      p.dash(x, y, x, 335, faint);
+      p.dash(x, 341, X, 341, sun);
+      p.line(x, 349, x + 210, 349, dim);
+      for (let i = 0; i <= 30; i++) p.line(x + i * 7, 349, x + i * 7, 349 + (i % 5 ? 5 : 12), i <= arm + 1e-6 ? sun : faint, 1.6);
+      p.dot(X, 341, 5, sun);
+      p.text(242, 381, fmt(arm) + " cm", 23, sun);
+      p.line(436, 30, 436, 370, dim);
+      p.text(615, 39, "Yük momenti  ·  N·m", 23);
+      const tx = 494 + angle * 3, ty = 277 - 31 * moment;
+      for (const m of [0, 3, 6]) {
+        p.text(469, 277 - m * 31, m, 20, faint);
+        p.dash(493, 277 - m * 31, 764, 277 - m * 31);
+      }
+      for (const deg of [0, 30, 60, 90]) {
+        p.text(494 + deg * 3, 303, deg + "°", 20, faint);
+        p.line(494 + deg * 3, 92, 494 + deg * 3, 277, dim, 1.3);
+      }
+      p.trace(u => [494 + u * 3, 277 - 6.2 * r * Math.sin(Math.PI * u / 180)], 0, angle, sea, 5);
+      p.dash(tx, ty, tx, 277, sun);
+      p.glow(tx, ty, 12, sea);
+      p.text(622, 357, "20 × " + fmt(arm / 100, 3) + " ≈ " + fmt(moment, 2) + " N·m", 22, sea);
     },
     {
       label: "Yükün önkoldaki yeri",
       options: ["Elde", "Dirseğe yarı uzaklıkta"],
       results: [
-        "Eldeki yükün moment kolu, yatay konumda en uzundur.",
-        "Aynı ağırlık dirseğe yarı uzaklıkta tutulduğunda her açıda yük momenti yarıya iner.",
+        "Yükün moment kolu düşeyde sıfır, yatayda 30 cm. Yatay konumda en büyük moment 20 × 0,30 = 6 N·m.",
+        "Yük ortadayken sarı çizgi yatay konumda 15 cm’ye ulaşır. En büyük moment 20 × 0,15 = 3 N·m.",
       ],
+      captions: [null, [
+        "Bu kez yük dirsekle elin tam ortasında. Ön kol düşeyken ağırlığın doğrultusu yine dirsekten geçiyor. Okun yerini, elin ucuyla karıştırma.",
+        "Yük, dirsekten kol boyunca 15 cm uzakta. Düşeyden 30° ayrıldığında sarı çizgi bu 15 cm’nin ne kadarını kaplıyor?",
+        "Kol yatayken kırmızı ok cetvelin ortasına denk gelir. 20 N ağırlığın momentini hesaplarken yükün bulunduğu noktayı kullan.",
+      ]],
     },
   );
   add(
@@ -362,49 +387,65 @@
   );
   add(
     "tibbi-goruntuleme-fizigi",
-    "Bir yankının gidiş dönüşünü ayır",
-    "Doku kesitindeki tek bir yansıtıcıya gönderilen soyut ses darbesinin iki yolunu izle.",
+    "Bir yankıya iki yol sığar",
+    "Bir ses darbesi gönder. Üstte darbenin nerede olduğunu, altta saatin ne kadar ilerlediğini görüyorsun. İki denemede de sesin hızı 1,54 mm/µs. Bir mikrosaniye, saniyenin milyonda biri.",
     [
-      [
-        "Gönderimi başlat",
-        "Darbe soldaki dönüştürücüden çıkar. Burada ses hızının bütün ortamda sabit olduğu kabul edilir.",
-      ],
-      [
-        "Yansımayı bul",
-        "Doku sınırına ulaşan enerjinin bir bölümü geri yansır. İzdeki renk değişimi gidiş ve dönüşü ayırt eder.",
-      ],
-      [
-        "Derinliği hesapla",
-        "Geçen süre iki yolu içerir. Derinlik, hız ile gidiş dönüş süresinin çarpımının yarısıdır.",
-      ],
+      ["Saati başlat", "Sarı iz, darbenin probun yüzünden uzaklaştığı bölümü gösterir. İzin en sağındaki sınır yansıtıcı yüzey. Saat 10 µs gösterirken darbe nerede?"],
+      ["Dönüşü ayır", "Yüzeyden geri yansıyan sesin izini görebilmen için dönüşü biraz aşağıda çizdik. İki yolun da uzunluğu aynı. Yüzeye varıldığı anda prob henüz bir yankı duymadı."],
+      ["Uzaklığı çıkar", "İlk kayıt, darbe gönderildiğinde oluştu. İkinci kayıt geri gelen yankı. Aradaki süreyi hızla çarptığında iki yolun toplamını bulursun."],
     ],
     (p, t) => {
-      const span = p.choice ? 245 : 490,
-        u = Math.min(1, (t * 490) / span),
-        x = 150 + span * (1 - Math.abs(2 * u - 1));
-      p.box(154, 97, span - 2, 157, water);
-      p.box(151 + span, 97, 66, 157, stone);
-      p.box(113, 122, 34, 104, sky, faint, 12);
-      p.line(151 + span, 95, 151 + span, 256, red, 4);
-      p.dash(151, 175, 151 + span, 175, faint);
-      p.trace(
-        (f) => [x + 22 * f - 11, 175 + 18 * Math.sin(Math.PI * f) * wave(2 * f)],
-        0,
-        1,
-        u < 0.5 ? sun : sea,
-        4,
-        30,
-      );
-      p.text(400, 299, u < 0.5 ? "Gidiş" : u >= 1 ? "Yankı ulaştı" : "Dönüş", 22, u < 0.5 ? sun : sea);
-      p.text(400, 343, "d = c Δt / 2", 25);
+      // İki iz aynı ışın yolunu gösterir. Saat ve cetvel her iki koşulda ortaktır.
+      const us = t * 40, oneWay = p.choice ? 10 : 20;
+      const x = 129, X = x + 27 * oneWay, reach = Math.min(us, oneWay);
+      const back = Math.max(0, Math.min(us - oneWay, oneWay));
+      const done = us >= 2 * oneWay, col = us < oneWay ? sun : sea;
+      p.text(47, 38, fmt(us) + " µs", 24, col, "left");
+      p.text(407, 38, us < oneWay ? "Gidiş" : done ? "Yankı kaydedildi" : "Dönüş", 24, col);
+      p.box(x, 72, X - x, 135, deep);
+      p.box(X, 72, 751 - X, 135, stone);
+      for (let j = 0; j < 190; j++) p.dot(142 + (j * 53 % 596), 79 + (j * 71 % 119), 1 + (j % 3), "#bdeaff17");
+      p.line(X, 70, X, 209, red, 4);
+      p.box(49, 94, 76, 90, water, sky, 12);
+      p.text(87, 139, "Prob", 22, white);
+      p.line(x, 95, x, 183, sky, 6);
+      p.arrow(x, 110, x + 27 * reach, 110, sun, 3);
+      p.arrow(X, 169, X - 27 * back, 169, sea, 3);
+      if (!done) {
+        const q = us < oneWay ? x + 27 * reach : X - 27 * back;
+        const y = us < oneWay ? 110 : 169;
+        p.glow(q, y, 14, col);
+        p.trace(f => [q + f * 17, y - (1 - f * f) * wave(1.6 * f) * 25], -1, 1, white, 3.5, 48);
+      }
+      p.line(x, 225, X, 225, faint);
+      for (const z of [x, X]) p.line(z, 216, z, 233, faint);
+      p.text((x + X) / 2, 248, fmt(oneWay * 1.54) + " mm", 23, white);
+      p.text(73, 299, "Kayıt", 20, faint);
+      const screen = u => x + 15 * u;
+      p.line(x, 300, screen(40), 300, dim);
+      p.trace(u => [screen(u), 300 - 25 * Math.cos(4 * u) * Math.exp(-u * u)], -2, 2, sun, 3);
+      if (done) {
+        p.trace(u => [screen(2 * oneWay + u), 300 - 19 * Math.cos(4 * u) * Math.exp(-u * u)], -2, 2, sea, 3);
+      }
+      p.line(screen(us), 272, screen(us), 321, white, 2);
+      for (const mark of [0, 10, 20, 30, 40]) {
+        p.text(screen(mark), 340, mark + " µs", 19, faint);
+      }
+      p.text(400, 380, done ? "Yankı süresi   " + 2 * oneWay + " µs   ·   Toplam yol   " + fmt(oneWay * 3.08) + " mm" :
+        "Alınan yol   " + fmt((reach + back) * 1.54) + " mm", 23, col);
     },
     {
       label: "Yansıtıcı yüzeyin uzaklığı",
       options: ["Uzak yüzey", "Yarı uzaklık"],
       results: [
-        "Darbe aynı yolu gidişte ve dönüşte kat eder.",
-        "Yüzey yarı uzaklığa gelince yankı aynı hızla süren saatte başlangıç süresinin yarısında geri döner.",
+        "Yankı 40 µs sonra geldi. Toplam yol 61,6 mm, yüzeyin proba uzaklığı bunun yarısı olan 30,8 mm.",
+        "Yankı 20 µs sonra geldi. Toplam yol 30,8 mm, yüzeyin proba uzaklığı 15,4 mm. Saat çalışmaya devam etti.",
       ],
+      captions: [null, [
+        "Sınır artık cetvelin ortasında. Sarı izin yüzeye varması kaç mikrosaniye sürüyor? Sesin hızı yine aynı.",
+        "Gidiş 10 µs sürdü. Dönüşte turkuaz çizgiyi takip et. İkinci kayıt oluşunca saat ilerlemeyi sürdürüyor.",
+        "Saatin son değerini okursan geç kalırsın. İki kaydın arasındaki süreyi cetvelden oku. Darbe bu sürede iki kez aynı uzaklığı geçti.",
+      ]],
     },
   );
   publish();
