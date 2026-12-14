@@ -1,24 +1,35 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
-  "predict": "Gezegen bütünüyle yıldızın önündeyken ölçülen parlaklık yüzde kaç azalır?",
+  "predict": "Seçtiğin gezegen bütünüyle yıldızın önüne geçtiğinde yıldızın parlaklığı yüzde kaça inecek? Eğrinin dip kısmı nasıl görünecek?",
   "transfer": {
-    "prompt": "İki yıldızın ışığı da bir gezegen geçerken yüzde bir azalıyor. İkinci yıldızın yarıçapı ilkinin iki katıysa gezegenlerin boyları hakkında ne söyleyebilirsin?",
-    "answer": "Yıldızların yüzeyini eşit parlaklıkta düşün ve geçiş sırasında gezegenlerin bütünüyle yıldız diskinin önünde kaldığını varsay. Örtülen alan yüzde birse yarıçap oranı bu sayının karekökü, yani onda birdir. Demek ki ikinci gezegenin çapı ilkinin iki katıdır."
+    "prompt": "Bir yıldızın parlaklığı geçiş sırasında %97,75’e düşüyor. Opak gezegenin tamamı diskin önündeyse ve yıldız her yerde eşit parlaklıktaysa yarıçap oranı kaçtır?",
+    "answer": "Önce kaybı bul. %100 − %97,75 = %2,25. Bunu 0,0225 olarak yazıp karekökünü aldığında 0,15 elde edersin. Yarıçap oranı %15’tir. Gezegen yıldızın kenarını sıyırsaydı aynı kaybı daha büyük bir diskle de görebilirdin."
   },
   slug: "otegezegenler-ve-yasanabilir-bolge",
   title: "Ötegezegenler: Geçiş, Hız ve Yaşanabilir Bölge",
   field: "Yer ve Uzay",
   level: "Lise–Lisans",
   minutes: 32,
-  tagline:
-    "Dünya ölçeğinde bir geçiş ~84 ppm derinlikte, Güneş benzeri yıldızın radyal hız salınımı ise ~0,09 m/s mertebesindedir. Geçiş derinliği δ, radyal hız K ve denge sıcaklığı T<sub>eq</sub> ile yaşanabilir kuşağı üç laboratuvarda birleştirin.",
+  tagline: "Bir gezegen yıldızının önünden geçerken ne kadar ışık keser? Gezegenin yarıçapını iki katına çıkarıp parlaklık eğrisini karşılaştır.",
+  moments: {
+    "0,1": {
+      "at": 500,
+      "question": "Yarıçap oranı onda birken ışık neden onda bir yerine yüzde bir azalıyor? Hangi alanları karşılaştırdın?",
+      "description": "Merkezden geçen küçük gezegen yıldızın ışığının %1’ini kesiyor."
+    },
+    "0,2": {
+      "at": 500,
+      "question": "Parlaklığın %96’ya indiğini gördün. Örtülen alanın oranından yarıçap oranına nasıl dönersin?",
+      "description": "Gezegen yıldızın merkezinde. Ölçülen parlaklık başlangıcın %96’sı."
+    }
+  },
   hook:
-    "1995'te Michel Mayor ve Didier Queloz, 51 Pegasi'de birkaç günlük periyotla onlarca m/s'lik radyal hız salınımı ölçtü; bu, ilk güvenilir sıcak Jüpiter kanıtıydı ve 2019 Nobel Fizik Ödülü'nde anıldı. Kepler ile TESS ise Dünya boyutundaki geçişleri onlarca ppm'de arıyor. Sayfadaki δ, K ve T<sub>eq</sub> laboratuvarları her iki yöntemin ölçeğini rakamlarla gösterir.",
+    "Yıldızın parlaklığı düzenli aralıklarla %1 azalıyor. Önünden geçen karanlık gezegenin yarıçapını iki katına çıkarsan ışık kaybı da iki katına mı çıkar? Önce gezegen yıldızın kenarındayken, sonra tam ortasındayken gölgede kalan alanı düşün.",
   bigIdea:
-    "Bir gezegen yıldızının önünden geçerken ışığın ne kadar azaldığına bakarak gezegenin yıldıza göre boyutunu kestirebilirsin. Yıldızın bize yaklaşıp uzaklaşması ise gezegenin kütlesine ilişkin ipucu verir. Gezegenin aldığı ışık, yüzeyinde sıvı su bulunup bulunamayacağına dair ilk tahmini yapmaya yardım eder.",
+    "Geçişte ölçülen büyüklük <strong>ışık kaybı</strong>. Yıldız diski eşit parlaklıktaysa kayıp, örtülen alanın payına eşittir. Buradan yarıçap oranına ulaşabilirsin. Radyal hız yönteminde ise yıldızın tayf çizgilerindeki kayma ölçülür. Bu ölçüm gezegenin kütlesi hakkında bilgi verir.",
   story: [
     "On dokuzuncu yüzyılın sonunda astronomlar Güneş çevresindeki gezegenlerin yörünge mekaniğini neredeyse tamamlamış, ancak yıldızların etrafında dönen başka dünyalar olup olmadığını yalnızca spekülasyonla tartışıyordu. İlk somut arayışlardan biri, yıldızın radyal hızındaki periyodik değişimi ölçmekti: gezegen yıldızı hafifçe çektiğinden ortak kütle merkezi etrafında yıldız da küçük bir yörünge yapar ve bu hareket Doppler kayması olarak spektrum çizgilerine yansır. 1950'lerde Otto Struve, bir gezegen diskini yıldızın önünden geçerken ışık akısının azalacağını öngördü; fakat o dönemdeki detektörler Dünya büyüklüğündeki geçişleri görmek için yeterince hassas değildi. Radyal hız yöntemi de önce yıldızın kendi granülasyonu ve aktivitesinin ürettiği gürültüyle savaşmak zorundaydı.",
-        "1995 Ekim'inde Cenevre'deki Haute-Provence Gözlemevi'nde Michel Mayor ve Didier Queloz, 51 Pegasi adlı G-tipi bir yıldızda birkaç günlük periyotla tekrarlayan bir radyal hız salınımı ölçtü; bağımsız grupların takibiyle bu sinyal, Güneş'e benzeyen bir yıldızın çok yakınında sıcak bir Jüpiter sınıfı gezegenin varlığına bağlandı. Keşif, 'sıcak Jüpiter' adı verilen ve klasik oluşum beklentilerini sarsan yeni bir sınıfı açtı. 2019 Nobel Fizik Ödülü üçlü olarak kozmolojik arka plan çalışmalarıyla tanınan James Peebles ile 51 Pegasi b radyal hız keşfinde öne çıkan Mayor ve Queloz'a verildi; ödül özeti Dünya dışı gezegen keşfinin modern astronomideki yerini de anlatır.",
+        "1995’te Michel Mayor ve Didier Queloz, 51 Pegasi yıldızının tayf çizgilerinin birkaç günlük aralıklarla ileri geri kaydığını ölçtü. Bu hareket, yıldızla yakınındaki büyük bir gezegenin ortak kütle merkezleri çevresinde dolanmasıyla açıklanabiliyordu. Yıldızın bize doğru ve bizden uzağa hareketini izleyen bu ölçüme <strong>radyal hız</strong> denir. Şimdi başka bir yıldızı izlediğini düşün. Gezegen, bakış doğrultuna göre yıldız diskinin önünden geçiyorsa tayfın yanında parlaklık kaydını da kullanabilirsin. O kayıtta arayacağın iz, tekrar tekrar beliren sığ bir çukurdur.",
     "Geçiş yönteminin pratik zaferi yirmi birinci yüzyılın uzay görevleriyle geldi. NASA'nın Kepler gözlemevi 2009–2018 arasında tek bir görüş alanında yüz binlerce yıldızın fotometrisini izleyerek binden fazla onaylı ötegezegeni ve binlerce adayı katalogladı; Dünya büyüklüğünde geçiş derinlikleri onlarca <strong>ppm</strong> (milyonda bir) mertebesinde ölçüldü. Kepler'in ardından görevi sürdüren TESS (Transiting Exoplanet Survey Satellite) tüm gökyüzünü tarayarak yıldıza yakın dünyalar için geçiş olasılığını artırırken, ESA'nın Cheops uydusu bilinen sistemlerde geçiş derinliklerini yüksek kesinlikle yeniden ölçerek gezegen yarıçaplarını iyileştirir. Geçiş gözlemi yalnızca yörünge düzlemi göz hattına yeterince yakınsa çalışır; ama başarılı bir geçiş hem gezegen yarıçapını hem de (radyal hızla birleştirildiğinde) ortalama yoğunluğu verir.",
     "Bir gezegenin 'yaşanabilir' sayılıp sayılmaması ise ısı dengesiyle başlar. 1950'lerde habitable zone (yaşanabilir bölge) kavramı, yıldız çevresinde yüzeyde sıvı suyun uzun süre kalabileceği yörünge aralığı olarak tartışıldı; güncel öğretim modellerinde Kopparapu ve işbirlikçilerinin hesapları Güneş benzeri yıldızlar için iç ve dış sınırları yaklaşık 0,95–1,37 AU civarına yerleştirir (atmosfer, sera gazı ve jeoloji bu basit ısı aralığının ötesinde ek koşullar getirir). Denge sıcaklığı T<sub>eq</sub>, yıldızın yansımayı hesaba katan parlaklığı L, gezegenin Bond albedosu A ve yörünge mesafesi a ile belirlenir; Güneş'ten 1 AU'da Dünya benzeri albedo ile 255 K civarı beklenir. Ötegezegen araştırmaları artık yalnızca 'var mı' sorusunun ötesinde, hangi yörüngede hangi sıcaklık profilinin çıktığını sayılarla tartışıyor."
   ],
@@ -26,7 +37,7 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
     {
       heading: "Geçiş derinliği ve yarıçap oranı",
       body:
-        "Merkezi, tam geçişte opak bir gezegen diski yıldız diskinden πR<sub>p</sub>² alan kapatır; toplam disk alanı πR<sub>★</sub>² olduğundan göreli parlaklık kaybı oranı δ = (R<sub>p</sub>/R<sub>★</sub>)² olur. Bu nedenle derinlik yarıçapın karesiyle ölçeklenir: Dünya boyutundaki bir gezegen Güneş diskinde yarıçap oranı yaklaşık 10<sup>−2</sup> mertebesinde olduğundan δ on binde birin altındadır ve ppm birimiyle okunur. Jüpiter ölçeğinde yarıçap oranı ~0,1 olduğunda derinlik yüzde 1 (~10 000 ppm) sırasına çıkar. Sayfadaki model limb darkening ve kısmi geçişleri dışarıda bırakır; Kepler ve TESS tam da bu δ çukurlarını zaman serisinde arar.",
+        "Geçişten önce 100 birim ışık alıyorsun. Gezegen diskinin yalnız bir bölümü yıldızın önündeyken kayıp yavaş yavaş büyür. Gezegen tümüyle içeri girdiğinde πR<sub>p</sub>² kadar alan kapanır. Bu alanı yıldızın πR<sub>★</sub>² alanına böl. İki π sadeleşince geriye yarıçap oranının karesi kalır. Oran 0,2 ise kayıp 0,04 ve kalan ışık 96 birimdir. Gezegen hareketini sürdürse de örtülen alan değişmediği için grafikte <strong>düz bir dip</strong> görürsün. Gerçek bir yıldızın kenarı merkezinden daha sönük olabilir. O zaman taban eğilebilir.",
       formula: "δ = (R<sub>p</sub> / R<sub>★</sub>)²",
       formulaNote:
         "Geçiş derinliği (ppm) = δ × 10⁶. R<sub>☉</sub> = 6,957×10⁸ m, R<sub>⊕</sub> = 6,371×10⁶ m; Jüpiter ölçeği R<sub>p</sub> ≈ 11,21 R<sub>⊕</sub> kullanılır."
@@ -62,10 +73,10 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
     experiments: [
       {
         title: "Dünya ölçeğinde geçiş: onlarca ppm",
-        predict: "R<sub>★</sub> = 1 R<sub>☉</sub> ve R<sub>p</sub> = 1 R<sub>⊕</sub> başlangıç değerlerinde geçiş derinliği yüzde kaç ve kaç ppm civarındadır?",
+        predict: "Dünya’nın yarıçapı Güneş’inkinin yaklaşık yüzde biri. Dünya önünden geçerken kayıp yüz binde bir mi, on binde bir mi, yüzde bir mi olur?",
         do: "Geçiş derinliği ve yarıçap bölümünde Başlangıç değerleri düğmesine bas; Yıldız yarıçapını 1 R<sub>☉</sub>, Gezegen yarıçapını 1 R<sub>⊕</sub> bırak ve Veri tablosunu aç.",
         observe: "Okumalarda geçiş derinliği % 0,0084, Derinlik (ppm) 83,9 ppm ve R<sub>p</sub>/R<sub>★</sub> 0,00916 görünür. Tabloda Dünya ölçeği satırı aynı ppm sırasını, Jüpiter ölçeği satırı ise yaklaşık %1 / ~10 000 ppm bandını gösterir.",
-        explain: "δ = (R<sub>p</sub>/R<sub>★</sub>)² bağıntısında yarıçap oranı ~10<sup>−2</sup> olduğundan derinlik ~10<sup>−4</sup> mertebesine iner; bu da yüzde 0,0084 yani 83,9 ppm demektir. Atölyede doğru Dünya tahmini de yaklaşık 84 ppm seçeneğidir."
+        explain: "0,00916 × 0,00916 ≈ 0,0000839. Yüzle çarparsan %0,00839, bir milyonla çarparsan 83,9 ppm bulursun. Bu kadar küçük bir azalmayı görmek için parlaklık ölçeğini ne kadar büyütmek gerekir?"
       },
       {
         title: "Jüpiter ölçeğine geçince derinlik sıçrar",
@@ -219,13 +230,13 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
   ],
   reasoning: [
     {
-      title: "ppm derinliği yeterli mi, radyal hız eşlik etmeli mi?",
+      title: "Aynı çukur, farklı gezegen",
       example:
-        "Bir öğrenci ekibi, uzak bir G yıldızında 82 ppm derinlikli tekrarlayan bir geçiş sinyali buluyor. Aynı yıldızın spektrumunda ise radyal hız salınımı hiç görünmüyor; en iyi üst sınır K &lt; 0,5 m/s. Öğrenciler gezegenin 'kesinlikle Dünya büyüklüğünde' olduğunu savunuyor.",
+        "Biri diğerinin iki katı yarıçapta iki yıldız gözleniyor. İkisinde de geçiş derinliği 82 ppm. Her iki geçiş de tam ve ışık dağılımı düzgün kabul ediliyor.",
       prompt:
-        "Geçiş derinliği tek başına gezegen yarıçapı hakkında ne söyler? Radyal hız üst sınırı olmadan atmosferik buhar, ikili yıldız arka planı veya enstrümental sistematik hatalar nasıl ayırt edilir? Bu ekipten beklenen kontrol listesi nedir?",
+        "Bu iki gezegenin yarıçapları da eşit midir? Bir yıldızda radyal hız değişimi ölçememiş olmak bu karşılaştırmayı nasıl etkiler?",
       model:
-        "82 ppm derinliği, yıldız ve gezegen yarıçapları bilinmeden yalnızca R<sub>p</sub>/R<sub>★</sub> oranına çevirir; dev bir yıldızda aynı ppm küçük bir gezegeni, küçük bir yıldızda ise daha büyük bir cisimi işaret edebilir. Radyal hız salınımının yokluğu ya gerçekten düşük kütle anlamına gelebilir ya da düşük sin i yüzünden gizlenmiş olabilir; ayrıca 82 ppm geçiş, ikili yıldız arka plan eğrisi veya enstrümental drift de üretebilir. Kontrol listesi: farklı filtrelerde geçiş tekrarı, renk özelliği, arka plan yıldız inceleme, fotometrik ve spektroskopik false-positive testleri ve mümkünse yörünge fazı tutarlılığı. Kepler/TESS ardışık transitsiz sinyalleri aday statüsünde tutar; doğrulama için bağımsız teleskop ve radyal hız takibi gerekir."
+        "Yarıçap oranı √(82/1.000.000) ≈ 0,00906. Bu oran iki yıldızda aynı. Büyük yıldızın önünden geçen gezegenin yarıçapı da iki kat büyük olmalı. Radyal hızda değişim saptanmaması, kütleye ilişkin bilgiyi sınırlar. Geçişin gerçekten gezegenden kaynaklandığını sınamak için komşu yıldızların ışığını ve farklı renklerdeki ölçümleri de incelemek gerekir."
     }
   ],
   next: [

@@ -290,6 +290,31 @@ function inspectLesson(host) {
       name + " · gözlem alanı boş ve etiketlenmiş olmalı");
     reflectionInput.value = reflection;
     reflectionInput.dispatchEvent(new Event("input", { bubbles: true }));
+    const moments = window.ACELYA_DIGEST[slug].moments;
+    const preview = reflectionForm.querySelector(".moment");
+    if (moments) {
+      const item = moments[name];
+      require(item && item.at > 0 && item.at < 1000 && Number.isInteger(item.at) &&
+        item.question.endsWith("?") && item.description.length > 15, name + " · ara kare verisi eksik");
+      require(preview && !preview.open && !preview.querySelector("canvas") &&
+        reflectionInput.labels[0].textContent === item.question, name + " · ara kare yanlış koşulda");
+      if (preview && item) {
+        preview.open = true;
+        // Denetim tek bir tarayıcı görevi içinde çalışıyor. Yerel toggle olayı bir sonraki görevde gelir.
+        preview.dispatchEvent(new Event("toggle"));
+        const still = preview.querySelector("canvas");
+        require(still?.getAttribute("aria-label") === name + " · " + item.description &&
+          still.width > 0 && still.getContext("2d").getImageData(0, 0, still.width, still.height).data.some(v => v),
+          name + " · ara karenin çizimi veya açıklaması eksik");
+        require(rail.value === "1000" && reflectionInput.value === reflection &&
+          review.querySelector(".observed").textContent === outcome && preview.scrollWidth <= preview.clientWidth + 2,
+          name + " · ara karede zaman, taslak, sonuç veya yerleşim bozuldu");
+        preview.open = false;
+        preview.dispatchEvent(new Event("toggle"));
+        require(!preview.querySelector("canvas") && still?.width === 0,
+          name + " · kapalı ara karenin çizim yüzeyi bırakılmadı");
+      }
+    } else require(!preview, name + " · bu dersin ara kare verisi yok");
     reflectionSubmit.click();
     const cardId = form.querySelector("a").hash.slice(1);
     const note = window.AcelyaExperimentNotes.read(slug, cardId.slice(slug.length + 1));

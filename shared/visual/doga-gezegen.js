@@ -742,49 +742,50 @@
   );
   add(
     "otegezegenler-ve-yasanabilir-bolge",
-    "Silüetin ışık bütçesi",
-    "Bir gezegeni yıldız diskinin önünden geçir. Tam geçişte kaybolan ışıkla örtülen alanı karşılaştır.",
+    "Gölgenin ışık eğrisindeki izi",
+    "Soldaki gezegenin yıldızın kenarını geçtiği anı sağdaki eğride bul. Yıldızın bütün yüzeyini eşit parlaklıkta kabul ediyoruz.",
     [
-      [
-        "Geçiş öncesini gör",
-        "Gezegen yıldız diskinin dışında iken ışık tam gelir. Bu model yıldız yüzey parlaklığını her yerde eşit sayar.",
-      ],
-      [
-        "Silüeti merkeze getir",
-        "Gezegen tam disk içine girdiğinde kayıp alan, iki yarıçapın oranının karesiyle belirlenir. Gezegen kendi ışığını eklemiyor.",
-      ],
-      [
-        "Boyutu karşılaştır",
-        "Yarıçap oranı 0,1 yerine 0,2 olduğunda tam geçiş derinliği yüzde birden yüzde dörde çıkar.",
-      ],
+      ["İlk temas", "Gezegenin önü yıldızın kenarına değince ışık azalmaya başlar. Hangi noktada azalma duruyor?"],
+      ["Tam geçiş", "Gezegen hâlâ ilerliyor. Kapatılan alanın sabit kaldığını eğrinin hangi bölümünden anlayabilirsin?"],
+      ["Son temas", "Yıldız yeniden tam parlaklığına kavuştuğunda grafiğin en alt noktasına dön. İki gezegenin bıraktığı çukurların derinliğini karşılaştır."],
     ],
     (p, t) => {
       stars(p);
-      const r = p.choice ? 19.2 : 9.6,
-        R = 96,
-        x = 227 + 346 * t;
-      p.glow(400, 174, 96, sun);
-      p.dot(400, 174, R, sun);
-      p.dot(x, 174, r, deep, sky, 1.5);
-      const d = Math.abs(x - 400);
-      let area = 0;
-      if (d <= R - r) area = Math.PI * r * r;
-      else if (d < R + r) {
-        const u = (d * d + r * r - R * R) / (2 * d * r),
-          v = (d * d + R * R - r * r) / (2 * d * R);
-        area =
-          r * r * Math.acos(u) +
-          R * R * Math.acos(v) -
-          0.5 * Math.sqrt((-d + r + R) * (d + r - R) * (d - r + R) * (d + r + R));
+      const R = 99, r = R * (p.choice ? 0.2 : 0.1);
+      const pos = u => 210 + 308 * (u - 0.5);
+      const angle = u => Math.acos(Math.max(-1, Math.min(1, u)));
+      // Giriş ve çıkışta iki dairenin kesişim alanını iki daire parçasından hesapla.
+      const loss = u => {
+        const d = Math.abs(pos(u) - 210);
+        if (d >= R + r) return 0;
+        if (d <= R - r) return 100 * (r / R) ** 2;
+        const a = angle((d*d + r*r - R*R) / (2*d*r));
+        const b = angle((d*d + R*R - r*r) / (2*d*R));
+        const segment = v => v - Math.sin(2*v) / 2;
+        return 100 * (r*r * segment(a) + R*R * segment(b)) / (Math.PI * R*R);
+      };
+      p.glow(210, 188, 99, sun);
+      p.dot(210, 188, R, sun);
+      p.dot(pos(t), 188, r, deep, sky, 1.5);
+      p.text(210, 49, p.choice ? "Yarıçap oranı 0,2" : "Yarıçap oranı 0,1", 23);
+      p.text(610, 49, "Kalan ışık", 23, sea);
+      for (const n of [0, 1, 2, 3, 4]) {
+        const y = 104 + n * 43;
+        p.text(452, y, "%" + (100 - n), 20, faint, "right");
+        p.dash(468, y, 754, y);
       }
-      p.text(400, 342, "Yıldız ışığındaki kayıp  %" + fmt((100 * area) / (Math.PI * R * R), 2), 22);
+      const xy = u => [468 + 286 * u, 104 + 43 * loss(u)];
+      p.trace(xy, 0, t, sea, 4, 140);
+      p.dot(...xy(t), 6, white);
+      p.text(210, 338, "Kayıp  %" + fmt(loss(t), 2), 24, sun);
+      p.text(610, 338, "Parlaklık  %" + fmt(100 - loss(t), 2), 24, sea);
     },
     {
       label: "Gezegen / yıldız yarıçapı",
       options: ["0,1", "0,2"],
       results: [
-        "Gezegen yıldız diskinin içindeyken ışığın %1’i kesilir. Geçiş tamamlanınca parlaklık başlangıç düzeyine döner.",
-        "Yarıçap oranı iki katına çıkınca örtülen alan dört katına çıkar. Işık eğrisindeki çukurun derinliği %4 olur.",
+        "Yarıçap oranı 0,1 iken ışığın %1’i kesildi. Eğrinin düz tabanında parlaklık %99’du.",
+        "Yarıçap oranı 0,2 olunca ışığın %4’ü kesildi. Parlaklık %96’ya indi. Yarıçap iki katına, çukurun derinliği dört katına çıktı.",
       ],
     },
   );

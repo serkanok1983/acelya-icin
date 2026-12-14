@@ -14,6 +14,10 @@
   const maxY = hi > minY ? hi : minY + 1;
   const svg = root.querySelector("[data-plot]");
   const plan = root.querySelector("[data-plan]");
+  function originalReadings(x) {
+    if (config.model === "mad") return [7, 8, 9, 10, x];
+    if (config.model === "quantize") return [10.12, 10.24, 10.37, 10.48];
+  }
   function shape(name, attrs, label, parent = svg) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", name);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -51,6 +55,101 @@
       shape("line", {x1, y1, x2, y2, stroke, "stroke-width": width, "stroke-linecap": "round"});
     const text = (x, y, value, fill = ink) =>
       shape("text", {x, y, fill, "text-anchor": "middle", "font-weight": 600, "font-size": 19}, value);
+    if (config.model === "mad") {
+      const lengths = originalReadings(x);
+      const sorted = state.rows.map(([, delta], index) => ({delta, index})).sort((a, b) => a.delta - b.delta);
+      const column = i => 118 + 64 * i;
+      text(49, 33, "Ölçüm");
+      text(49, 99, "Sapma");
+      text(49, 208, "Sıralı");
+      lengths.forEach((length, i) => {
+        const cx = column(i);
+        if (i === 2) shape("circle", {cx, cy:26, r:21, stroke:ink, fill:"none", "stroke-width":2});
+        text(cx, 33, fmt(length));
+        line(cx, 53, cx, 70, ink, 1.5);
+        text(cx, 99, fmt(state.rows[i][1]));
+      });
+      sorted.forEach(({delta, index}, rank) => {
+        const cx = column(rank), mid = rank === 2;
+        const x0 = column(index);
+        shape("path", {d:"M"+x0+" 112 C"+x0+" 145 "+cx+" 145 "+cx+" 169",
+          stroke:mid ? accent : ink, "stroke-width":mid ? 4 : 2, opacity:mid ? 1 : 0.55, fill:"none"});
+        if (mid) shape("rect", {x:cx-24,y:178,width:48,height:45,rx:9,stroke:accent,fill:"none","stroke-width":3});
+        text(cx, 208, fmt(delta));
+      });
+      return;
+    }
+    if (config.model === "cluster") {
+      text(90, 24, "20 sınıf");
+      text(304, 24, "Bir sınıfta 5 kişi");
+      // Her çerçeve ayrı bir sınıf. Sağda yalnız bir öğrencinin dört bağı gösteriliyor.
+      for (let k = 0; k < 20; k++) {
+        const u = 9 + 34 * (k % 5), v = 39 + 28 * Math.floor(k / 5);
+        shape("rect", {x:u, y:v, width:29, height:23, rx:4, fill:"none",
+          stroke:k ? ink : accent, opacity:k ? 0.56 : 1, "stroke-width":k ? 1 : 3});
+        for (const [dx, dy] of [[7,6],[22,6],[14.5,11.5],[7,17],[22,17]]) {
+          shape("circle", {cx:u+dx, cy:v+dy, r:2.4, fill:ink});
+        }
+      }
+      for (const [cx, cy] of [[235,58],[369,58],[235,128],[369,128]]) {
+        line(302, 93, cx, cy, accent, 1 + 8 * x).setAttribute("opacity", x ? 0.45 + 0.55 * x : 0);
+        shape("circle", {cx, cy, r:15, stroke:ink, "stroke-width":2, fill:"var(--bg-card)"});
+      }
+      shape("circle", {cx:302, cy:93, r:16, fill:accent});
+      text(205, 182, "Tasarım etkisi   ·   1 + 4 × " + fmt(x) + " = " + fmt(state.result));
+      text(205, 219, "Etkin büyüklük   ·   100 / " + fmt(state.result) + " ≈ " + fmt(state.rows[1][1]));
+      return;
+    }
+    if (config.model === "quantize") {
+      const actual = originalReadings(x);
+      const groups = [...new Set(state.rows.map(([, v]) => v))];
+      text(58, 24, "Parça");
+      text(229, 24, "Gösterge");
+      text(351, 24, "Hata");
+      const rowY = i => 58 + 42 * i;
+      const target = i => 121 + (i - (groups.length - 1) / 2) * 42;
+      state.rows.forEach(([, v], i) => {
+        const from = rowY(i), to = target(groups.indexOf(v));
+        const error = v - actual[i];
+        const sign = Math.abs(error) < 1e-10 ? "" : error < 0 ? "−" : "+";
+        text(58, from + 7, fmt(actual[i]));
+        shape("path", {d:"M94 "+from+" C134 "+from+" 134 "+to+" 174 "+to,
+          stroke:accent, "stroke-width":3, fill:"none"});
+        text(351, from + 7, sign + fmt(Math.abs(error)));
+      });
+      groups.forEach((value, i) => {
+        const cy = target(i);
+        shape("rect", {x:174,y:cy-17,rx:6,width:110,height:34,fill:"none",stroke:accent,"stroke-width":2});
+        text(229, cy + 7, fmt(value));
+      });
+      text(205, 237, "Adım  " + fmt(x, "mm") + "   ·   Sınır  ±" + fmt(x/2, "mm"));
+      return;
+    }
+    if (config.model === "timing") {
+      const total = state.rows[0][1], span = 350 / x;
+      text(56, 24, "Başlat");
+      text(205, 24, fmt(x) + " tur");
+      text(354, 24, "Durdur");
+      line(30, 71, 380, 71, ink, 1).setAttribute("opacity", 0.4);
+      // Her dalga aynı yöndeki iki ardışık işaret geçişi arasında bir tam turdur.
+      const trail = [];
+      for (let i = 0; i <= x * 24; i++) {
+        trail.push((30 + span * i / 24) + "," + (71 - 24 * Math.sin(i * Math.PI / 12)));
+      }
+      shape("polyline", {points:trail.join(" "), fill:"none", stroke:accent, "stroke-width":2.5});
+      for (const cx of [30, 380]) {
+        line(cx, 40, cx, 103);
+        shape("circle", {cx,cy:71,r:5,fill:ink});
+      }
+      text(205, 132, "Toplam hata sınırı   " + fmt(total, "s"));
+      for (let i = 0; i < x; i++) {
+        shape("rect", {x:30 + i * span, y:150, width:span - 3, height:25, rx:3,
+          stroke:accent, fill:i ? "none" : accent, "stroke-width":2});
+      }
+      const relation = Math.abs(state.result - Number(state.result.toFixed(4))) < 1e-10 ? " = " : " ≈ ";
+      text(205, 213, fmt(total, "s") + " / " + x + relation + fmt(state.result, "s") + "   ·   bir tur");
+      return;
+    }
     if (config.model === "pairing") {
       const keys = "ABCD";
       text(64, 23, "İlk");
@@ -159,13 +258,26 @@
     root.querySelector("[data-result]").textContent=fmt(state.result,config.resultUnit);
     const body=root.querySelector("tbody");
     body.replaceChildren();
+    const originals = originalReadings(x);
     state.rows.forEach(([label,value],j)=>{
       const row=body.insertRow();
-      const th=document.createElement("th"); th.scope="row"; th.textContent=(j+1)+". "+label;
+      const th=document.createElement("th"); th.scope="row";
+      if (originals) th.textContent=(j+1)+". parça · "+fmt(originals[j],"mm");
+      else if (config.model === "timing") th.textContent=j ? "Ortalama tur süresi" : "Toplam süre";
+      else th.textContent=(j+1)+". "+label;
       row.append(th);row.insertCell().textContent=fmt(value,config.yunit);
     });
     const comparison = root.querySelector("[data-comparison]");
-    if (config.model === "pairing" || config.model === "parallax") {
+    if (config.model === "cluster" || config.model === "quantize" || config.model === "timing") {
+      comparison.setAttribute("role","status");
+      if (config.model === "cluster") {
+        comparison.textContent = "100 öğrencinin etkin örneklem büyüklüğü " + fmt(state.rows[1][1]) + ".";
+      } else if (config.model === "quantize") {
+        comparison.textContent = "Adım " + fmt(x,"mm") + ". Yuvarlama hatasının mutlak değeri en fazla " + fmt(x/2,"mm") + ".";
+      } else {
+        comparison.textContent = x + " tam tur için başlangıç dâhil " + (x + 1) + " geçiş görürsün.";
+      }
+    } else if (config.model === "pairing" || config.model === "parallax") {
       comparison.setAttribute("role", "status");
       comparison.textContent = config.model === "pairing"
         ? "Ortalama fark +2 puan. " + (x ? "A’nın son puanı " + "ABCD"[4-x] + " ile aynı satırda." : "Bütün harfler eşleşti.")

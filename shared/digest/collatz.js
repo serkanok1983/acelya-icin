@@ -5,25 +5,37 @@ window.ACELYA_DIGEST["collatz"] = {
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "27 sayısı 1'e gitmeden önce 9232'ye yükselir. Kesin tam sayılarla bu yolu izle; durma süresini, karşı örneği ve hesap ile ispat arasındaki farkı ayır.",
-  hook: "27'yi al: tekse üç katının bir fazlasını yaz, çiftse ikiye böl. Sonunda 1'e varıyorsun, ama önce 9232'ye tırmanıp 111 adım dolaşıyorsun. Aynı sonun her pozitif tam sayı için geleceğini neden hâlâ söyleyemiyoruz?",
-  predict: "Seçtiğin başlangıçtan kaç adım sonra altıyla başlayan yolun ilk ortak sayısına ulaşacaksın?",
-  transfer: {
-    prompt: "13’ten başlayan Collatz yolunun 1’e ulaştığını biliyorsun. Bütün basamakları yeniden hesaplamadan 26, 52 ve 104 için ne söyleyebilirsin?",
-    answer: "Üçü de çift olduğu için ilk adımları yarıya bölerek izleyebilirsin. 104’ten 52’ye, oradan 26’ya ve sonra 13’e gelirsin. Böylece bu üç yolun da geri kalanını 13 için bildiğin sonuçla tamamlamış olursun."
+  tagline: "İki sayıya aynı tek ve çift kurallarını uygula. Yollar bir kez buluştuğunda işlem sayıları da eşitlenir mi?",
+  moments: {
+    "13": {
+      "at": 500,
+      "question": "İki yol 10’da birleşti. Buradan sonra aynı kuralları izlemek aradaki bir işlem farkını neden kapatmaz?",
+      "description": "6’dan 10’a iki işlem, 13’ten 10’a üç işlem var."
+    },
+    "20": {
+      "at": 500,
+      "question": "20’den başlayan yolun kaç adım önde olduğunu nasıl saydın? Karşılaştıktan sonra bu fark ne olur?",
+      "description": "6’dan gelen yol iki işlemde, 20’den gelen yol tek işlemde 10’a vardı."
+    }
   },
-  bigIdea: "Collatz varsayımı tek bir kesin kuralın bütün pozitif tam sayılardaki geleceğini sorar; çok sayıda yörünge hesaplamak, sonsuz ailenin tamamı için kanıt vermek değildir.",
+  hook: "Elinde iki kâğıt var. Birine 6, ötekine 13 yaz. Her satırda çift sayıyı ikiye böl, tek sayının üç katına bir ekle. Bir süre sonra aynı hesabı iki kez yapmaya başlayacaksın. Hangi sayıya geldiğinde ikinci kâğıdı kenara bırakabilirsin?",
+  predict: "6 ile başlayan yolu izle. Seçtiğin ikinci yolun onunla ilk ortak sayıya gelmesi kaç işlem sürecek? Bu noktadan sonra iki sayacın farkı değişir mi?",
+  transfer: {
+    prompt: "13’ten başlayınca 1’e dokuz işlemde ulaşıyorsun. İlk dokuz işlemi yeniden yazmadan 104’ün toplam durma süresini bul. Bu kısa yol neden 105’e hemen uygulanamaz?",
+    answer: "104 → 52 → 26 → 13 için üç işlem gerekir. Kalan dokuz işlemle toplam on iki eder. 105 tek olduğu için ilk adımda 316’ya çıkar. Bu yolun 13’e ya da süresini bildiğin başka bir sayıya nerede bağlandığını ayrıca göstermen gerekir."
+  },
+  bigIdea: "Collatz kuralı bir sayının buraya hangi yoldan geldiğini sormaz. İki yol aynı sayıya ulaştığında geriye kalan işlemler de aynı olur. Tek bir yolu hesaplayarak birkaç başlangıcın sonunu öğrenebilirsin. Bütün pozitif tam sayıların bir gün 1’e varacağını göstermek için bu yolların dışında kalanları da kapsayan bir gerekçe gerekir.",
   story: [
     "Bu sorunun bir doğum günü varmış gibi tek bir tarih söylemek cazip, fakat tarihsel kayıt daha dağınıktır. Jeffrey Lagarias'ın açıklamalı kaynakçası problemi Lothar Collatz'a bağlar ve en az 1950'lerin başından beri dolaştığını belirtir. Collatz, 1986'da yayımlanan geçmişe dönük anlatısında, 1952'de Hamburg'a geldiğinde soruyu Helmut Hasse'ye anlattığını söyler. Bir matematikçinin bir başkasına aktardığı basit kural, Syracuse problemi ve 3n + 1 problemi gibi farklı adlarla yayıldı. Kolay anlatılması, kolay çözülmesi anlamına gelmedi.",
-    "27 örneği bu gerilimi küçük bir sayıya sığdırır. İlk adımlar 27 → 82 → 41 → 124'tür; arada ikiye bölmek, yörüngenin sürekli küçüleceği anlamına gelmez. Tepe 77. adımda 9232'dir. Başlangıç olan 27'nin altına ancak 96. adımda iner; 1'e ise 111. adımda varır. Bu üç sayı üç ayrı soruyu yanıtlar: ne kadar yükseldi, ilk kez ne zaman başlangıcın altına indi, ne zaman 1'e ulaştı?",
+    "6 → 3 → 10 yolunda iki işlem yaptın. 13 → 40 → 20 → 10 yolunda üç. Şimdi yalnız bir kez 10 → 5 → 16 → 8 → 4 → 2 → 1 yazman yeterli. Ortak bölümde yedi sayı ve altı ok var. Baştaki on zaten iki kâğıtta da yazılıydı. Bu yüzden sürelere altışar işlem ekleyeceksin. Peki hangi kâğıdı önce doldurduğun sonucu etkiler mi?",
     "Problemi araştırmak yalnız daha uzun tablolar yazmak değildir. Sayıların kalan sınıfları, yörüngelerin birleşmesi ve büyük başlangıç kümelerinin davranışı farklı araçlarla incelenir. Terence Tao'nun 2019'da duyurduğu çalışma, 'neredeyse bütün' yörüngeler için güçlü bir kısmi sonuç verir; bütün başlangıçların 1'e gittiğini kanıtlamaz. Bu laboratuvarda aynı araştırma disiplininin küçük bir parçası var: önce soruyu kesin tanımla, sonra neyi gerçekten hesapladığını söyle, ulaşılamayan yere bir sonuç etiketi yapıştırma.",
   ],
   core: [
     {
-      heading: "Rastgele görünür, rastgele değildir",
-      body: "Her pozitif tam sayının tek bir sonraki değeri vardır: çiftse yarısı, tekse üç katının bir fazlası. Başlangıç verildiğinde bütün yörünge belirlenir; zar atılmaz. 1'e ulaştığında kuralı sürdürürsen 1 → 4 → 2 → 1 döngüsü oluşur. Sayfa bu döngüyü tekrar tekrar çizmek yerine ilk 1'de durur. Varsayım, her pozitif başlangıcın bu döngüye girdiğini söyler. Düzensiz görünen bir grafik, kendi başına rastlantı veya matematiksel kaos kanıtı değildir.",
-      formula: "n<sub>j+1</sub> = T(n<sub>j</sub>); T(n) = n/2 (çift), 3n + 1 (tek)",
-      formulaNote: "n₀ başlangıçtır, j dönüşüm sayısıdır. Bir tek adımı ile onu izleyen ikiye bölme bu sayfada iki ayrı adım sayılır.",
+      heading: "Ortak sayıya gelince hesap neden teke iner?",
+      body: "Her pozitif tam sayının tek bir ardılı vardır. Örneğin 10’a ister 3’ten ister 20’den gel, sıradaki işlem 10’u ikiye bölmektir. İki kâğıda da 5 yazarsın. Aynı gerekçeyi 5 için, sonra onun ardılı için tekrarlayabilirsin. Bu küçük tümevarım iki yolun <strong>birleştikten sonra</strong> bir daha ayrılmayacağını gösterir. Kuralı 1’den sonra sürdürürsen 1 → 4 → 2 → 1 döngüsü oluşur. Burada ilk 1’de saymayı bırakıyoruz.",
+      formula: "T(n) = n/2 (n çiftse)<br>T(n) = 3n + 1 (n tekse)",
+      formulaNote: "Başlangıç n₀, işlem sayısı j olsun. İlk satırda j = 0. Bir tek sayıdan sonraki çift sayıya geçiş ve onu ikiye bölme ayrı ayrı sayılır.",
     },
     {
       heading: "İlk iniş, son durak değildir",
@@ -51,14 +63,14 @@ window.ACELYA_DIGEST["collatz"] = {
     },
   ],
   lab: {
-    intro: "<strong>Bir sayının yolculuğu</strong> sekmesinde bir başlangıcı kesin aritmetikle hesapla; İncelenen adım j ile yolun içini oku. <strong>Başlangıçları karşılaştır</strong> sekmesi 1'den seçtiğin N'ye kadar tarar. Hazır başlangıç düğmeleri mevcut dönüşüm sınırını korur; sınır deneyi dışındaki görevlerden önce Sıfırla'ya bas. Logaritmik eksen yalnız görünümü değiştirir, yörüngeyi değiştirmez.",
+    intro: "Önce “Bir sayının yolculuğu” bölümünde 6, 13 ve 20 için <strong>İncelenen adım j</strong> değerini değiştirerek ilk 10’u bul. Kalan adım sayılarını karşılaştır. Ardından “Başlangıçları karşılaştır” bölümünde daha uzun yolları ara.",
     experiments: [
       {
         title: "27 ile 97: iki ayrı saat",
-        predict: "97, 27'den büyük. Başlangıcın altına daha geç mi iner? 1'e varması da mutlaka daha geç mi olur?",
+        predict: "27 ve 97 ile başlayan yollar aynı tepeye ulaşıyor. Başlangıç değerinin altına daha erken inen yolun 1’e de daha erken varmasını bekler misin?",
         do: "Bir sayının yolculuğu sekmesinde Sıfırla'ya bas; başlangıç 27 ve Dönüşüm sınırı 10000 olur. Toplam durma süresi, tepe ve ilk iniş kutularını oku. İncelenen adım j'yi 77 yap. Ardından 97 hazır düğmesine bas ve okumaları karşılaştır.",
         observe: "27 için toplam 111 adım, tepe 9232 (j = 77), ilk iniş 96 adım. 97 için toplam 118 adım, aynı tepe 9232 (j = 84), ilk iniş yalnız 3 adım. İlk küçülen yörünge yine de 1'e daha geç ulaşabilir.",
-        explain: "Bu okumalar farklı olayları ölçer. 97 → 292 → 146 → 73 ile başlangıcının altına hızla iner; fakat daha sonra uzun bir yola bağlanır. Bir yörüngenin tek bir yerel düşüşünden toplam uzunluğunu çıkaramazsın. j = 77'de görülen 9232, 27 koşusunun tam sayılı tepesidir; grafiğin büyüklüğü ayrı bir gösterimdir.",
+        explain: "97 → 292 → 146 → 73 yolunda üçüncü işlemde 97’nin altındasın. Buna karşılık 27’nin altına inmek için 96 işlem gerekiyor. 9232’ye 27’den 77, 97’den 84 işlemde ulaşırsın. O noktadan sonraki 34 işlem ortaktır. İlk iniş süreleri çok farklıyken iki toplam arasındaki farkın neden yalnızca yedi olduğunu böyle görebilirsin.",
       },
       {
         title: "100. adımda durmak karşı örnek mi?",
@@ -86,7 +98,7 @@ window.ACELYA_DIGEST["collatz"] = {
   wow: [
     { title: "Daha büyük, çok daha kısa", body: "27'nin toplam durma süresi 111 adımdır; 32'nin yalnız 5: 32 → 16 → 8 → 4 → 2 → 1. Başlangıç büyüklüğü ile yol uzunluğu monoton değildir. 2ᵐ ailesinin tamamı için m adım sonucu kanıtlanabilir; her bölmede üs bir azalır. Bu sonsuz aileyi kanıtlamak, bütün pozitif tam sayıları kanıtlamakla aynı şey değildir." },
     { title: "5, 21, 85: hedefe hazırlanmış bir aile", body: "k ≥ 2 tam sayıları için n = (4ᵏ − 1)/3 tam ve tektir. İlk adım 3n + 1 = 4ᵏ = 2²ᵏ verir; ardından tam 2k bölme gelir. Böylece toplam süre 2k + 1: 5 için 5, 21 için 7, 85 için 9 adım. k = 1'i özellikle dışarıda bıraktık: o zaman n = 1 zaten hedeftedir ve toplam süre 0'dır. Bu bir bilgisayar tahmini değil, bütün aile için kısa bir cebirsel kanıttır." },
-    { title: "İki farklı başlangıç, tek kuyruk", body: "12 → 6 → 3 → 10 ve 13 → 40 → 20 → 10: iki yörünge üçüncü adımda aynı sayıya gelir. Sonraki bütün adımları aynıdır, çünkü kuralın belleği yoktur; yalnız eldeki sayıya bakar. İkisi de toplam 9 adımda 1'e ulaşır. Bir kez birleşen yolları yeniden hesaplamamak, bellekli hesaplama yöntemlerinin temel fikridir." },
+    { title: "İki farklı başlangıç, tek kuyruk", body: "6’nın başına 12’yi ekle. Bir bölme daha yaptığın için 12 → 6 → 3 → 10 ile 13 → 40 → 20 → 10 yolları şimdi aynı işlemde buluşur. İkisinin de toplamı 9’dur. Demek ki aynı devamı paylaşan yolların uzunlukları eşit de olabilir, farklı da." },
   ],
   worked: {
     title: "7'nin yolunu iki sayaçla çöz",
@@ -94,11 +106,11 @@ window.ACELYA_DIGEST["collatz"] = {
     steps: [
       "7 için 3·7 + 1 = 22 = 2·11: 7 → 22 → 11, iki standart adım. 11 için 34 = 2·17: iki adım daha. 17'ye j = 4'te geldik.",
       "17 için 52 = 4·13: 17 → 52 → 26 → 13, üç adım. 13'e j = 7'de ulaştık; tepe 52, j = 5'tedir.",
-      "13 için 40 = 8·5: 13 → 40 → 20 → 10 → 5, dört adım. 5'e j = 11'de geldik. Önceki değerlerin hepsi en az 7 olduğundan başlangıcın altına ilk iniş σ(7) = 11'dir.",
+      "13’ten 40’a geç. 40 → 20 → 10 → 5 bölümünde üç kez ikiye böldün. Dört yeni işlemle j = 11 oldu. Burada ilk kez 7’den küçük bir sayıya vardın. İlk inişi ararken 1’e kadar beklemene gerek yok.",
       "5 için 16 = 16·1: 5 → 16 → 8 → 4 → 2 → 1, beş adım. Toplam 2 + 2 + 3 + 4 + 5 = 16; tekten teke sıçrama sayısı ise yalnız 5'tir.",
       "Pozitif tam sayı n₀ kutusuna 7 yaz, Dönüşüm sınırı 500 veya daha büyükken Hesapla'ya bas. Toplam 16 adım, ilk iniş 11 adım, tepe 52 (j = 5) okumalarını doğrula. Bu adım sayıları boyutsuz işlem sayılarıdır; Oynat düğmesinin hızıyla değişmez.",
     ],
-    result: "7’den 1’e varmak 16 standart adım sürer. Yol ilk kez 11. adımda başlangıç değerinin altına, 5’e iner. Tek sayıları yan yana yazarken aradaki her ikiye bölmeyi de kendi adımıyla sayarsan aynı iki sonucu bulursun. Bu hesap 7 ile başlayan yolu gösterir. Başka her başlangıcın 1’e varacağı sonucu bu örnekten çıkmaz.",
+    result: "7’den 5’e kadar on bir, 5’ten 1’e kadar beş işlem yaptın. Toplam 16 adımın içinde beş tek sayıdan yola çıktın. 13’ten başlasaydın son dokuz adım yeterli olacaktı. Yolu birleştiren sayı 13 olduğunda da daha önce 10 için kullandığın gerekçe geçerli.",
   },
   misconceptions: [
     { myth: "Çift sayılar küçüldüğüne göre yörünge sonunda mutlaka küçülür.", truth: "Tek adımları büyütür; hangi çiftlik dizisinin ortaya çıkacağı önemlidir. 27, önce 9232'ye yükselir. Bazı adımların azaltıcı olması, bütün yörüngenin 1'e varacağına tek başına gerekçe olmaz." },

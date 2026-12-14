@@ -5,17 +5,28 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline:
-    "Anahtar çevrildiği an devre yeni dengesine sıçrayamaz; τ ölçeğinde üstel olarak ya da salınarak varır. Leyden şişesinden defibrilatöre, 555 zamanlayıcısından osiloskoba aynı birkaç denklem.",
+  tagline: "Kondansatörü aynı süre boyunca iki farklı dirençle doldur. Gerilimdeki son birkaç volt neden daha uzun sürüyor?",
+  moments: {
+    "R": {
+      "at": 500,
+      "question": "İki zaman sabiti geçince hangi gerilim farkı kaldı? Eğrinin yataylaşmasını bu farkla nasıl açıklarsın?",
+      "description": "İki saniyede gerilim 8,65 V. Kaynakla arasında 1,35 V kalıyor."
+    },
+    "2R": {
+      "at": 500,
+      "question": "Aynı iki saniye neden bu kez yalnız bir zaman sabiti ediyor? Kalan fark sana ne söylüyor?",
+      "description": "İki saniye bu kez tek zaman sabiti. Gerilim 6,32 V, kalan fark 3,68 V."
+    }
+  },
   hook:
-    "Yüz mikrofaradlık boş bir kondansatörü 10 voltluk bir pille doldur: pil 10 milijul verir, kondansatörde yalnızca 5 milijul kalır. Direnci on kat büyüt ya da on kat küçült; dolum on kat yavaşlar ya da hızlanır, ama kayıp hep tam yarıdır. Eksik yarı nereye gidiyor ve neden direnç ne olursa olsun tam yarı?",
-  predict: "Aynı süre sonunda levhalardaki gerilim son değerinin yaklaşık yüzde kaçına ulaşır?",
+    "İki boş kondansatör aynı anda 10 voltluk birer kaynağa bağlanıyor. Bir devrede 10 kΩ, ötekinde 20 kΩ direnç var. Dört saniye sonra ikisi de 9 voltu geçmiş olabilir mi? Karar vermek için dört saniyeye her devrede kaç zaman sabiti sığdığını bul.",
+  predict: "Dört saniyede seçtiğin devrenin kaç zaman sabiti geçer? Levhalar arasındaki gerilim 10 V’un yaklaşık yüzde kaçına ulaşır?",
   transfer: {
-    prompt: "Bir zamanlayıcıda başlangıçta boş bir kondansatör direnç üzerinden doluyor. Gerilim kaynağı aynı kalırken direnci iki katına, kapasiteyi yarıya indirirsen kaynak geriliminin yarısına kaç kat sürede ulaşılır?",
-    answer: "Direnç ile kapasitenin çarpımı olan zaman sabiti değişmez. Dolayısıyla gerilimin yarıya ulaşması da eskisi kadar sürer. Aynı anda kondansatörde biriken yük ise kapasite yarıya indiğinden eskisinin yarısıdır."
+    prompt: "Direnci 20 kΩ olan ikinci devrenin de dört saniyede ilk devreyle aynı gerilime ulaşması isteniyor. 100 µF’lık kondansatörü kaç mikrofaradlık bir kondansatörle değiştirirsin? Biriken yük de eşit olur mu?",
+    answer: "Kaynak ve başlangıç gerilimleri eşitken aynı dolum eğrisi için RC çarpımlarını eşitle. 20 kΩ × 50 µF = 1 s olduğundan 50 µF seçersin. Aynı gerilimde Q = CV gereği sığası yarıya inen kondansatörün yükü de yarıya iner."
   },
   bigIdea:
-    "Kondansatörün gerilimi ve bobinin akımı sıçrayamadığı için her anahtarlama bir <strong>geçici rejim</strong> doğurur: birinci mertebe devre yeni dengesine tek bir zaman sabitiyle (<em>τ = RC</em> ya da <em>τ = L/R</em>) üstel olarak varır, ikinci mertebe RLC ise sönüm oranı <em>ζ</em>'ya göre salınarak ya da salınmadan yerleşir.",
+    "Sığa 100 µF iken 10 kΩ’luk devrede <strong>τ = RC</strong> bir saniyedir. Direnci iki katına çıkarınca aynı süre içinde yarısı kadar zaman sabiti geçer. Her τ sonunda kapanmamış gerilim farkının yaklaşık %37’si kalır. Bu yüzden dolumun ikinci saniyesinde eklenen gerilim ilkinden azdır.",
   story: [
     "1745 sonbaharında Pomeranya'daki Cammin katedralinin dekanı Ewald Georg von Kleist, içinde alkol bulunan ve mantarına bir çivi saplanmış küçük bir ilaç şişesini sürtünmeli bir elektrik makinesinden doldurmaya çalıştı. Kayıtlara göre 11 Ekim'de şişe elindeyken çiviye dokundu ve sert bir çarpılma yaşadı. Birkaç ay sonra Leiden'de Pieter van Musschenbroek ile Andreas Cunaeus su dolu bir camla aynı şeyi buldu; Musschenbroek deneyi 20 Ocak 1746 tarihli bir mektupla Paris Akademisi'ndeki muhabiri Réaumur'a bildirdi. Raporu okuyup deneyi doğrulayan Abbé Nollet aygıta 'Leyden şişesi' adını verdi ve aynı yıl Kral XV. Louis'nin önünde şişeyi zincir oluşturan 180 kraliyet muhafızının üzerinden boşalttı. Ardından yaklaşık iki yüz keşişi, aralarına demir teller gererek 1.6 kilometre çevreli bir halka hâlinde dizdi: anlatılana göre hepsi aşağı yukarı aynı anda sıçradı, yani elektrik halkayı göz açıp kapayıncaya kadar dolaşıyordu. Bu cam şişe ilk <strong>kondansatördü</strong>: yükü biriktirip saklıyor, sonra tek bir kıvılcımla boşaltıyordu. O kıvılcımın içinde ne olduğu, akımın tek yönde mi aktığı, ne kadar sürdüğü seksen yıl boyunca kimsenin ölçemediği bir soru olarak kaldı.",
     "İlk ipucu dolaylı geldi. 1826'da Fransız Félix Savary bir Leyden şişesini, demir bir iğnenin çevresine sarılmış bir telden boşalttı. İğne kimi zaman bir yönde, kimi zaman ters yönde mıknatıslanıyordu. Savary bundan boşalmanın tek bir darbe değil, yön değiştirerek sönen bir salınım olduğunu çıkardı: iğne her ters akımda yeniden mıknatıslanıyor, akım zayıflayınca son hangi yöndeyse öyle kalıyordu. Amerikalı Joseph Henry 1842'de deneyi yineledi ve görünüşe göre Savary'den habersiz aynı sonuca vardı. Matematiği 1853'te William Thomson, sonraki adıyla Lord Kelvin, <em>On Transient Electric Currents</em> (Geçici elektrik akımları üzerine) adlı makalesinde yazdı: şişenin sığası ile boşalma yolunun indüktansı ve direnci, bugün seri RLC dediğimiz ikinci mertebe denklemi kurar. Thomson kritik bir oran buldu: bugünkü gösterimle direnç 2√(L/C)'den küçükse boşalma ileri geri salınarak, büyükse yön değiştirmeden söner. Salınımın frekansını da türetti. Sayfanın RLC sekmesindeki R<sub>kritik</sub> kartı bu sınırdır.",
@@ -31,9 +42,9 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
         "0⁻ anahtardan hemen önceki, 0⁺ hemen sonraki andır. Sürekli kalan bu iki büyüklüğe devrenin <strong>durum değişkenleri</strong> denir: devrenin geleceğini, kaynaklarla birlikte, yalnızca onların başlangıç değerleri belirler.",
     },
     {
-      heading: "Birinci mertebe denklem ve zaman sabiti",
+      heading: "Her saniye aynı miktarda yük eklenir mi?",
       body:
-        "Kirchhoff'un gerilim kuralı RC devresinde E = RI + V<sub>C</sub> der; I = C·dV<sub>C</sub>/dt yazınca bir diferansiyel denklem çıkar: RC·dV<sub>C</sub>/dt = E − V<sub>C</sub>. Sözle: kondansatörün dolma hızı kalan farkla orantılıdır. Fark büyükken hızlı, küçükken yavaş dolar; bu yüzden V<sub>C</sub> son değerine hiç 'varmaz', ona üstel olarak yaklaşır. Kalan fark her τ'da e ≈ 2.718'e bölünür: 1τ'da yolun %63.2'si, 2τ'da %86.5'i, 3τ'da %95.0'ı, 5τ'da %99.33'ü tamamlanır. Ω·F = (V/A)·(A·s/V) = s olduğundan τ = RC bir süredir; 10 kΩ ile 100 µF tam bir saniye verir. Başlangıçtaki teğet son değere tam t = τ'da varır: kalan fark ilk hızıyla kapanmaya devam etseydi dolum bir τ sürerdi. Kalan farkın logaritması zamanla doğrusal azalır, ln|V<sub>C</sub> − V<sub>son</sub>| = sabit − t/τ; sayfadaki logaritma grafiği τ'yu bu doğrunun eğiminden ölçer. Bobinli devrede aynı denklem akım için yazılır, L·di/dt = E − Ri, ve zaman sabiti τ = L/R olur.",
+        "Kaynak gerilimi E, dirençle kondansatör arasında paylaşılır. O anda dirence düşen gerilim E − V<sub>C</sub> kadardır. Bu fark küçüldükçe dirençten daha az akım geçer ve levhalara eklenen yük azalır. Kirchhoff’un gerilim kuralında I = C·dV<sub>C</sub>/dt yazarsan RC·dV<sub>C</sub>/dt = E − V<sub>C</sub> elde edersin. Yani <strong>kalan fark</strong> dolum hızını belirler. Örneğin başlangıçta 10 V olan fark ilk zaman sabitinin sonunda 3,68 V, ikincinin sonunda 1,35 V olur. İkinci aralıkta gerilim yalnızca 2,33 V artmıştır. Birimi de denetle. Ω·F = (V/A)·(A·s/V) = s olduğundan RC gerçekten bir süredir. Kalan farkın doğal logaritması zamana göre çizildiğinde eğim −1/τ olur. Bobinli RL devresinde aynı hesabı akım için yaparsın. Bu kez L·di/dt = E − Ri ve τ = L/R olur.",
       formula: "V<sub>C</sub>(t) = V<sub>son</sub> + (V₀ − V<sub>son</sub>)·e<sup>−t/τ</sup>, &nbsp;τ = RC<br>i(t) = (E/R)·(1 − e<sup>−t/τ</sup>), &nbsp;τ = L/R",
       formulaNote:
         "Yarılanma süresi t<sub>½</sub> = τ ln 2 ≈ 0.693τ, %1'e yerleşme τ ln 100 ≈ 4.61τ. Aynı yasa radyoaktif bozunmada ve birinci mertebe kimyasal tepkimelerde de karşına çıkar: değişim hızı, kalan miktarla orantılıdır.",
@@ -65,17 +76,17 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
   ],
   lab: {
     intro:
-      "Sayfa üç sekmeli bir geçici rejim laboratuvarıdır; her sekmede bir osiloskop izi ve bir <strong>Ölçüm ve kuram</strong> tablosu var. <strong>RC şarj ve deşarj</strong> sekmesinde Kaynak gerilimi E, Direnç R ve Sığa (kapasitans) C kaydırıcıları, şarj ile deşarj arasında geçiş yapan anahtar (düğmeyle ya da şemadaki anahtara dokunarak), üç R hazır deneyi, sürüklenebilir iki zaman imleci ve bir Enerji hesabı tablosu bulunur. <strong>Kare dalga ve filtre</strong> sekmesi V₀, Frekans f, R ve C ile bir RC süzgece kare dalga verir; Yatay eksen menüsü ve V<sub>C</sub>'yi büyütme kutusu vardır, çözümleme grafiği bir Bode grafiğidir. <strong>RLC basamak yanıtı</strong> sekmesinde Devre menüsü (Seri RLC ya da Seri RL), E, R, L ve C kaydırıcıları, dört hazır deney ve R'yi R<sub>kritik</sub> yap düğmesi var; çözümleme grafiği kutupları s düzleminde gösterir. Her sekmenin bir Varsayılanlara dön düğmesi vardır; Gösterim hızı menüsü 0.25× ile 256× arasında seçilir. 'Ölçülen' sütunu örneklenmiş izden okunur, 'Kuram' kapalı biçim çözümden gelir. Benzetim lineer devre için kesin olan üstel adımla ilerlediğinden Fark sütunu 0.00 % gösterir; gerçek bir deneyde farkı parça toleransları, kaçak akım ve kabloların endüktansı yaratır. Durum satırları, ideal modelin bozulacağı ayarlarda (çok kısa τ, megaohm düzeyinde R, büyük başlangıç akımı, üretecin 50 Ω'luk çıkış direnci, bobinin sargı direnci) ayrıca uyarır.",
+      "Önce <strong>RC şarj ve deşarj</strong> bölümünde iki zaman imlecini kullan. Gerilim farkını bulmak için imleçte okuduğun değeri kaynak geriliminden çıkar. Direnci değiştirdiğinde grafiğin zaman ölçeğini yeniden kontrol et. <strong>Kare dalga ve filtre</strong> bölümünde gerilim daha kondansatör dolmadan değişebilir. <strong>RLC basamak yanıtı</strong> bölümünde ise bobin de enerji depolar. Burada aşma ve salınımı tek bir RC süresiyle açıklayamazsın.",
     experiments: [
       {
         title: "Bir τ'da ne kadar dolar?",
         predict:
-          "Varsayılan ayarda (E = 10.0 V, R = 10 kΩ, C = 100 µF) τ = RC kaç saniyedir? t = τ anında kondansatör 10 V'un ne kadarına dolmuş olur: yarısına mı, üçte ikisine mi, tamamına mı? 5τ'da ne kadar eksik kalır?",
-        do: "RC şarj ve deşarj sekmesinde Varsayılanlara dön'e bas ve on saniyelik taramayı izle; 1×'te ekrandaki bir saniye tam bir τ'dır. İmleç 2 açılışta t₂ = 1.000 s'dedir; imleç satırını oku. Tarama bitince Ölçüm ve kuram tablosunu oku. Sonra İmleç 1'i 2.000 s'ye, İmleç 2'yi 4.000 s'ye getir.",
+          "Kaynak 10 V, direnç 10 kΩ ve sığa 100 µF. Levhalar arasındaki gerilim ilk saniyede 6 V’u aşarsa ikinci saniyede de 6 V artabilir mi?",
+        do: "RC şarj ve deşarj bölümünü varsayılanlara döndür. Tarama tamamlanınca iki imleci 1 ve 2 saniyeye getir. Gerilimleri yaz. Sonra ikinci imleci 4 saniyeye sürükle ve kaynağın 10 V değerine kalan farkı bul.",
         observe:
-          "İmleç satırı V<sub>C</sub>(t₂) = 6.321 V yazar: %63.2. Tablo: τ = 1.000 s hem %63.2 geçişinden hem ln doğrusundan (grafik: 1800 nokta, eğim −1.000 s⁻¹), t<sub>½</sub> = 693.1 ms, %1 yerleşme 4.605 s, t = 5τ'da %99.33, I(0⁺) = 1.000 mA; bütün Fark hücreleri 0.00 %. 2 ve 4 saniyedeki imleçlerde V<sub>C</sub> 8.647 V ve 9.817 V'tur ve satır yine 'iki imleçten τ = 1.000 s' verir.",
+          "İlk saniyede 6,321 V, ikinci saniyenin sonunda 8,647 V okunur. Dördüncü saniyede değer 9,817 V’a yükselir. Kaynakla arasındaki fark hâlâ 0,183 V’tur.",
         explain:
-          "Kalan fark D = |V<sub>C</sub> − V<sub>son</sub>| her τ'da e'ye bölünür; hangi aralığa bakarsan bak τ = Δt/ln(D₁/D₂) aynı çıkar, üstel eğrinin belleği yoktur. 5τ'da kalan fark e⁻⁵ ≈ %0.67'dir; mühendisler bu yüzden 5τ'yu 'doldu' sayar, ama matematikte dolum hiç bitmez.",
+          "İlk aralıkta 6,321 V, ikinci aralıkta 8,647 − 6,321 = 2,326 V kazandın. Artışların oranı yaklaşık 0,368. Aralıkları birer zaman sabiti seçtiğin için ikinci artış ilkinin 1/e katı oldu.",
       },
       {
         title: "Yarısı nereye gitti?",
@@ -125,6 +136,14 @@ window.ACELYA_DIGEST["elektronik-devre"] = {
       body:
         "RC devresinin bir basamağa yanıtı %10'dan %90'a τ ln 9 sürede çıkar; kesim frekansıyla çarpımı ln 9/(2π) ≈ 0.35'tir ve R ile C'den bağımsızdır. Ölçü aletleri de bu yasaya uyar: yanıtı tek kutuplu bir RC'ye benzeyen osiloskobun yükselme süresi yaklaşık 0.35 bölü bant genişliğidir. 100 MHz'lik bir osiloskobun kendi yükselmesi 3.5 ns'dir; ona 1 ns'lik bir kenar verirsen ekranda 1 ns değil, 3.6–3.7 ns görürsün. Mühendislerin kaba kuralı iki süreyi kareleri toplamının karekökü olarak birleştirir: √(3.5² + 1²) ≈ 3.6 ns. Hızlı bir kenarı ölçmek için aletin kendi yükselmesi ondan birkaç kat kısa olmalıdır. Sayfadaki 'Basamak yükselmesi τ ln 9 = 0.35/f<sub>c</sub>' kartı bu kuralın kendisidir.",
     },
+  ],
+  reasoning: [
+    {
+      "title": "Aynı saat, iki farklı sonuç",
+      "example": "Bir arkadaşın dört saniyenin dört zaman sabiti ettiğini ve iki devrenin de %98 dolduğunu söylüyor. İki kondansatörün de sığası 100 µF.",
+      "prompt": "Bu hesabın hangi adımında direnç seçimine dönmek gerekir? Dört saniye sonunda iki gerilimi ayrı ayrı bul.",
+      "model": "10 kΩ ile τ = 1 s, 20 kΩ ile τ = 2 s. Aynı dört saniye sırasıyla dört ve iki zaman sabiti eder. Gerilimler 10(1 − e⁻⁴) ≈ 9,82 V ve 10(1 − e⁻²) ≈ 8,65 V çıkar. Yalnızca ilk devre 9 V’u aşar."
+    }
   ],
   worked: {
     title: "Az sönümlü RLC: aşma, periyot ve yerleşme",

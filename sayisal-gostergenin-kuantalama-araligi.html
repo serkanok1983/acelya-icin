@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?">
+  <meta name="description" content="Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.">
   <title>Sayısal Göstergenin Son Basamağı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="sayisal-gostergenin-kuantalama-araligi">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Sayısal Göstergenin Son Basamağı</h1><p>Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?</p></header>
+    <header class="lesson-intro"><h1>Sayısal Göstergenin Son Basamağı</h1><p>Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="quantize">
-      <h2 id="inceleme-baslik">Kuantalama nasıl okunur?</h2>
-      <p>Atölyede dört mastar var. Eğitim modelinde kalınlıklarını 10,12, 10,24, 10,37 ve 10,48 mm olarak biliyoruz. Sayısal gösterge, her birini seçtiğin adımın en yakın katına yuvarlıyor. Aynı mastarları farklı bir ekranda okuyor gibi adımı değiştir.</p>
+      <h2 id="inceleme-baslik">Hangi parçalar aynı değere yuvarlanıyor?</h2>
+      <p>Dört mastarın kalınlığını biliyorsun. Gösterge her birini seçtiğin adımın en yakın katına yuvarlıyor. Önce 0,2 mm’lik adımı dene. Ardından adımı 0,5 mm yap. Birleşen çizgileri izleyerek hangi parçaların artık ayırt edilemediğini bul.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Gösterge adımı</label>
@@ -31,13 +31,13 @@
           <p><strong>Kuantalamanın standart belirsizliği</strong><output class="olcum-readout" for="ayar" data-result>0,0577 mm</output></p>
           <p data-comparison></p>
 
-          <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Gösterilen kalınlık (mm) · Parça. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
+          <figure class="olcum-plot"><svg data-plot viewBox="0 0 410 250" aria-hidden="true"></svg><figcaption>Tüm değerler milimetre cinsinden. Her çizgi bir parçanın gerçek kalınlığını gösterge değerine bağlıyor. Sağda aynı satırdaki parçanın hatası var. Hatayı bulmak için gösterge değerinden gerçek kalınlığı çıkar.</figcaption></figure>
           <details><summary>Çizimin veri tablosu</summary><table><thead><tr><th scope="col">Parça</th><th scope="col">Gösterilen kalınlık (mm)</th></tr></thead><tbody></tbody></table></details>
         </div>
       </div>
       <script type="application/json">{"model": "quantize", "values": [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1.0], "unit": "mm", "resultUnit": "mm", "initial": 4, "yunit": "mm", "referenceLabel": "Başlangıç ayarında 0,2 mm"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Bir okuma çevresindeki yuvarlama aralığının genişliği q, yarı genişliği q/2 olur. Gerçek değerin bu aralık içindeki konumunu eş olasılıklı sayarsak standart belirsizlik q/√12 çıkar. Tabloda aynı değere düşen mastarları ara.</p><p>Adımın yarısı ile standart belirsizlik farklı niceliklerdir. Düzgün dağılım bir model varsayımıdır. Sıfır hatası, sıcaklığın parçayı uzatması ve ölçüm basıncı bu hesaba girmez.</p></section>
+    <section class="lesson-explanation"><h2>Hata sınırıyla standart belirsizlik nasıl ayrılır?</h2><p>Adım 0,2 mm iken 10,12 ve 10,24 mm ölçümleri ekranda 10,2 mm görünür. Birincinin hatası +0,08 mm, ikincininki −0,04 mm’dir. İki hata da adımın yarısı olan 0,1 mm’lik sınırın içindedir.</p><p>Gerçek kalınlığın genişliği q olan yuvarlama aralığına eşit olasılıkla dağıldığını varsayarsan standart belirsizlik q/√12 olur. 0,2 mm’lik adımda yaklaşık 0,0577 mm bulursun. Tek bir ölçümün hatası bu değeri aşabilir. Bu hesapta sıcaklık, ölçüm basıncı ve sıfır ayarının etkileri yoktur.</p></section>
   </main>
 </body>
 </html>

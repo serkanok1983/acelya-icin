@@ -63,54 +63,81 @@
   define(
     b,
     "diferansiyel-denklemler",
-    "Bir yön alanında yolu küçük adımlarla ör",
-    "Yamaçtaki her işaret bir sonraki anın eğimini veriyor. Kalem, y′ = y kuralını kısa doğru parçalarıyla izliyor.",
+    "Eğimi ne zaman yenilersin?",
+    "Kalemi (0, 1) noktasından başlat. Yüksekliğin aynı zamanda eğimin. Yatay adımın sonuna kadar bu eğimi korursan altın eğriyi izleyebilir misin?",
     [
       [
-        "Alanı incele",
-        "Aynı yükseklikteki çizgilerin eğimi aynı. y büyüdükçe kısa çizgiler dikleşir. Başlangıç noktası (0, 1).",
+        "Üçgeni kur",
+        "İlk eğim 1. Yatay kenar 1/4 ise düşey kenarın da 1/4 olur. İkinci üçgenin düşey kenarı neden daha uzun?",
       ],
       [
-        "Yerel oku izle",
-        "Euler adımında son noktadaki eğim bütün küçük aralıkta sabit alınır. Sonra yeni konumda eğim yeniden okunur.",
+        "Yarı yolda dur",
+        "İki adım attın. İlkinde 0,25 yükseldin, ikincisinde 0,3125. Sağdaki değerleri kullanarak altın eğriyle arandaki farkı bul.",
       ],
       [
-        "Adımı yarıya indir",
-        "Altın eğri gerçek çözüm eˣ. Aynı aralığı daha sık bölünce kırık çizginin sağ ucu eğriye yaklaşır.",
+        "Aralığı tamamla",
+        "Sağa aynı uzaklığı giderken yükseklik artıyor. Dört adımdan sekiz adıma geçtiğinde hangi eğimleri daha erken ölçebilirsin?",
       ],
     ],
     (g, t) => {
-      const n = g.choice ? 8 : 4,
-        X = (x) => 98 + x * 559,
-        Y = (y) => 321 - y * 90;
-      for (let i = 0; i <= 12; i++)
-        for (let j = 1; j <= 7; j++) {
-          const x = i / 12,
-            y = j * 0.4,
-            slope = (90 * y) / 559,
-            dx = 12 / Math.sqrt(1 + slope * slope);
-          g.line(X(x) - dx, Y(y) + dx * slope, X(x) + dx, Y(y) - dx * slope, C.grid, 1);
+      const n = g.choice ? 8 : 4, h = 1 / n;
+      const X = x => 60 + x * 414, Y = y => 315 - (y - 0.8) * 125;
+      const i = Math.min(n - 1, Math.max(0, Math.ceil(n * t) - 1));
+      const local = n * t - i, y = (1 + h) ** i;
+      const x = (i + local) * h, current = y * (1 + local * h);
+      // Yön alanı sabit bir katman. Her işareti aynı çizgi uçlarıyla tek seferde çiz.
+      const ctx = g.ctx;
+      ctx.save();
+      ctx.beginPath();
+      ctx.lineCap = "butt";
+      ctx.strokeStyle = C.grid;
+      ctx.lineWidth = 1.6;
+      for (let a = 0; a <= 8; a++)
+        for (let b = 0.8; b < 2.9; b += 0.35) {
+          const dx = 13 / Math.hypot(1, b * 125 / 414), dy = dx * b * 125 / 414;
+          ctx.moveTo(X(a / 8) - dx, Y(b) + dy);
+          ctx.lineTo(X(a / 8) + dx, Y(b) - dy);
         }
-      pathFn(g, (u) => [X(u), Y(Math.exp(u))], 0, 1, C.sun, 3);
-      const p = [[X(0), Y(1)]];
-      let y = 1;
-      for (let i = 0; i < n; i++) {
-        const k = clamp(t * n - i);
-        if (k === 0) break;
-        const next = y * (1 + 1 / n);
-        p.push([X((i + k) / n), Y(L(y, next, k))]);
-        token(g, ...p.at(-1), C.ice, 4);
-        y = next;
+      ctx.stroke();
+      ctx.restore();
+      pathFn(g, u => [X(u), Y(Math.exp(u))], 0, 1, C.sun, 4);
+      const trail = Array.from({ length: i + 1 }, (_, j) => [X(j * h), Y((1 + h) ** j)]);
+      const a = X(i * h), b = Y(y), cx = X(x), cy = Y(current);
+      g.path([[a, b], [cx, b], [cx, cy]], C.dim, 2, "#91bdff44", true);
+      g.path([...trail, [cx, cy]], C.ice, 4);
+      for (const p of trail) token(g, ...p, C.ice, 5);
+      g.line(cx, cy, cx, Y(Math.exp(x)), C.red, 4);
+      token(g, cx, Y(Math.exp(x)), C.sun, 5);
+      token(g, cx, cy, C.ice, 7);
+      ink(g, 48, 53, "y′ = y", 25, C.white, "left");
+      ink(g, 48, 91, "Adım " + (i + 1) + " / " + n, 21, C.dim, "left");
+      ink(g, 48, 127, "Eğim  " + F(y, 3), 21, C.ice, "left");
+      g.rect(513, 45, 252, 271, C.night, C.grid);
+      ink(g, 639, 87, "x = " + F(x, 3), 24);
+      for (const [j, label, value, color] of [
+        [0, "Tam çözüm", Math.exp(x), C.sun],
+        [1, "Euler", current, C.ice],
+        [2, "Fark", Math.exp(x) - current, C.red],
+      ]) {
+        ink(g, 639, 124 + j * 72, label, 19, C.dim);
+        ink(g, 639, 155 + j * 72, F(value, 3), 26, color);
       }
-      g.path(p, C.ice, 3);
-      note(g, "y′ = y    y(0) = 1", "Adım · 1/" + n);
+      note(g, "Yatay adım  1/" + n, "Yükseliş  " + F(y * h * local, 4));
     },
     {
       label: "[0, 1] aralığı",
       options: ["4 adım", "8 adım"],
       results: [
-        "Dört eşit adımda kırık çizginin ucu x = 1’de yaklaşık 2,441’e gelir. Altın çözüm eğrisinin altında kalır.",
-        "Sekiz eşit adımda uç yaklaşık 2,566’ya çıkar. Altın eğrinin x = 1’deki yaklaşık 2,718 değerine daha yakındır.",
+        "Dört adımın sonunda 1,25⁴ ≈ 2,441 buldun. Gerçek çözüm yaklaşık 2,718 olduğundan aşağıda kalan fark yaklaşık 0,277.",
+        "Sekiz adımın sonunda 1,125⁸ ≈ 2,566 buldun. Yaklaşık 0,152’lik fark kaldı. Eğimi daha sık yenilemek bu örnekte kaybı azalttı.",
+      ],
+      captions: [
+        null,
+        [
+          "İlk adım 1/8 birim. İlk yükselişten sonra eğim 1,125. İkinci üçgenin yüksekliğini hangi iki sayıyı çarparak bulursun?",
+          "Dört kısa adımla x = 0,5’e vardın. İki uzun adımla geldiğin noktaya göre altın eğriye ne kadar yaklaştın?",
+          "Her yeni ölçümde eğimi güncelledin. Yine de iki ölçüm arasında gerçek eğri dikleşmeyi sürdürüyor. Son fark neden sıfırlanmadı?",
+        ],
       ],
     },
   );
@@ -522,51 +549,77 @@
   define(
     b,
     "taylor-serisi",
-    "Yerel dokunuştan sinüs eğrisine",
-    "Merkezde aynı eğime sahip bir doğruyla başla. Üçüncü ve beşinci dereceden düzeltmeler onu sinüse hangi bölgede yaklaştırıyor?",
+    "Sinüsü iki düzeltmeyle yakala",
+    "Açılar radyan cinsinden. Altın eğri sinüsü, turkuaz çizgi yaklaşımı gösteriyor. Sağdaki hesapta farkın işareti ne zaman değişiyor?",
     [
       [
-        "Teğeti kur",
-        "Sıfır civarında sinüsün değeri ve eğimi x doğrusu ile uyuşur. Merkezden uzaklaşınca iki çizgi ayrılır.",
+        "Teğetten başla",
+        "x = 2’de teğet 2 verir. Sinüsün değeri en fazla 1 olabileceğine göre bu tahmin hangi yönde düzeltilmeli?",
       ],
       [
-        "Kübik terimi ekle",
-        "−x³/6 katkısı, sağ tarafta büyüyen doğruyu aşağı doğru büker. Aynı hareket sol tarafta ters işaretle görülür.",
+        "Küpü çıkar",
+        "8/6’yı çıkardığında 2/3 kalır. Sağdaki farkın önündeki eksi işareti iki eğrinin hangi sırada olduğunu anlatıyor?",
       ],
       [
-        "Beşinci dereceye geç",
-        "x⁵/120 terimi yaklaşımı yeniden düzeltir. Uzak noktada kapanan dikey fark, bu örnekte hatanın azaldığını gösterir.",
+        "Beşinci kuvveti ekle",
+        "32/120 ekle. Bu düzeltme aradaki boşluğu biraz aşar. Farkın işareti değişirken büyüklüğü nasıl değişti?",
       ],
     ],
     (g, t) => {
-      const probe = g.choice ? 1 : 2,
-        X = (x) => 398 + 97 * x,
-        Y = (y) => 186 - 62 * y,
-        p = (x) => x - (part(t, 0.06, 0.47) * x ** 3) / 6 + (part(t, 0.48, 0.91) * x ** 5) / 120;
+      const x = g.choice ? 1 : 2;
+      const a = ease(part(t, 0.04, 0.47)), b = ease(part(t, 0.53, 0.96));
+      const p = u => u - a * u ** 3 / 6 + b * u ** 5 / 120;
+      const X = u => 255 + 83 * u, Y = v => 182 - 67 * v;
+      const target = Math.sin(x), value = p(x), error = value - target;
+      const signed = v => (v < 0 ? "−" : "+") + F(Math.abs(v), 5);
       g.ctx.save();
       g.ctx.beginPath();
-      g.ctx.rect(92, 46, 618, 262);
+      g.ctx.rect(33, 32, 448, 300);
       g.ctx.clip();
-      g.line(91, Y(0), 710, Y(0), C.grid, 2);
-      g.line(X(0), 48, X(0), 306, C.grid, 2);
-      pathFn(g, (x) => [X(x), Y(Math.sin(x))], -3, 3, C.sun, 3);
-      pathFn(g, (x) => [X(x), Y(p(x))], -3, 3, C.ice, 3);
-      dash(g, X(probe), Y(0), X(probe), Y(p(probe)), C.dim);
-      g.line(X(probe), Y(p(probe)), X(probe), Y(Math.sin(probe)), C.red, 5);
-      token(g, X(probe), Y(p(probe)), C.ice, 5);
+      g.line(31, Y(0), 481, Y(0), C.grid, 2);
+      g.line(X(0), 31, X(0), 335, C.grid, 2);
+      for (const s of [-1, 1]) {
+        dash(g, 34, Y(s), 480, Y(s));
+        pathFn(g, u => [X(u), Y(s === -1 ? u : u - u ** 3 / 6)], -2.8, 2.8, C.grid, 1.5);
+      }
+      pathFn(g, u => [X(u), Y(Math.sin(u))], -2.8, 2.8, C.sun, 4);
+      pathFn(g, u => [X(u), Y(p(u))], -2.8, 2.8, C.ice, 3);
+      dash(g, X(x), Y(0), X(x), Y(Math.max(target, value)), C.dim);
+      arrow(g, X(x), Y(target), X(x), Y(value), C.red, 5);
+      token(g, X(x), Y(target), C.sun, 7);
+      g.circle(X(x), Y(value), 10, null, C.ice, 3);
       g.ctx.restore();
-      note(
-        g,
-        "Altın · sinüs      Turkuaz · yaklaşım",
-        "x = " + probe + " · hata " + F(Math.abs(p(probe) - Math.sin(probe)), 5),
-      );
+      ink(g, X(x), Y(0) + 29, "x = " + x, 20, C.white);
+      g.rect(500, 32, 266, 302, C.night, C.grid);
+      for (const [j, label, amount, color] of [
+        [0, "x", x, C.white],
+        [1, "Küp terimi", -a * x ** 3 / 6, C.red],
+        [2, "5. kuvvet", b * x ** 5 / 120, C.ice],
+        [3, "Toplam", value, C.ice],
+        [4, "Sinüs", target, C.sun],
+      ]) {
+        const line = 73 + j * 43;
+        ink(g, 515, line, label, 19, color, "left");
+        ink(g, 748, line, F(amount, 5), 21, color, "right");
+      }
+      g.line(516, 173, 749, 173, C.dim, 1);
+      ink(g, 633, 306, "Fark  " + signed(error), 25, C.white);
+      note(g, "Altın · sinüs     Turkuaz · toplam", t < 0.04 ? "Teğet" : t < 0.53 ? "Kübik düzeltme" : "Beşinci derece");
     },
     {
       label: "Hatayı ölçtüğün nokta",
       options: ["x = 2", "x = 1"],
       results: [
-        "Beşinci derecede x = 2 için mutlak hata yaklaşık 0,02404.",
-        "Aynı polinomun merkeze daha yakın x = 1 noktasındaki mutlak hatası yaklaşık 0,00020.",
+        "x = 2’de kübik yaklaşım 0,66667 ile aşağıda kaldı. Beşinci derecede 0,93333’e çıktın. Gerçek değeri yaklaşık 0,02404 aştın.",
+        "x = 1’de kübik yaklaşım 0,83333 ile aşağıda kaldı. Beşinci derecede 0,84167’ye çıktın. Gerçek değeri yaklaşık 0,00020 aştın.",
+      ],
+      captions: [
+        null,
+        [
+          "x = 1’de teğet 1, sinüs yaklaşık 0,84147. Başlangıçtaki farkı daha uzak noktadakiyle karşılaştır.",
+          "1/6 çıkarınca 5/6 elde edersin. Eğriler bu ölçekte birbirine çok yakın. Gerçek değere hangi yönden yaklaştığını farkın işaretinden oku.",
+          "1/120 ekledikten sonra çizgiler üst üste görünebilir. Sağdaki küçük pozitif fark hangi değerin daha büyük olduğunu söylüyor?",
+        ],
       ],
     },
   );

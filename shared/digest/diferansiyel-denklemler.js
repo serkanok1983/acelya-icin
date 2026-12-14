@@ -5,17 +5,28 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
   field: "Matematik",
   level: "Lisans",
   minutes: 45,
-  tagline:
-    "Denklem her noktada yalnızca “şimdi nasıl değişiyorum” der. Dört sekmede o yerel kuraldan bütün öyküyü çıkar: sayısal hatayı ölç, dengeleri özdeğerlerle sına, limit çevrimi ve rezonansı yakala.",
+  tagline: "Bir eğriyi yalnızca bulunduğun noktadaki eğimi kullanarak izle. Euler adımlarını yarıya indirince sapma nasıl değişiyor?",
+  moments: {
+    "4 adım": {
+      "at": 500,
+      "question": "İkinci adımda kırık çizgi eğrinin altında. Hangi aralık boyunca aynı eğimi kullandığını göstererek bu farkı açıklayabilir misin?",
+      "description": "Dört adımın ikisi bitti. x = 0,5’te yaklaşık değer 1,5625."
+    },
+    "8 adım": {
+      "at": 500,
+      "question": "Aynı x değerine dört adımda ulaşmak hangi hatayı azalttı? Her adımda hangi bilgiyi yeniledin?",
+      "description": "Sekiz adımın dördü bitti. x = 0,5’te yaklaşık değer 1,602."
+    }
+  },
   hook:
-    "Aynı denklemi aynı adımla (h = 0.025) çöz: Euler 6.39×10⁻⁴ hata yapar, RK4 3.40×10⁻¹⁰. Arada yaklaşık iki milyon kat var ve ikisi de aynı eğim kuralını izliyor. Peki eğimi nerede okuduğun neden bu kadar önemli? Ve bir yöntemin “dördüncü mertebe” olduğunu, ona güvenmeden nasıl ölçersin?",
-  predict: "Son Euler adımında nokta gerçek eğrinin hangi tarafında kalacak?",
+    "Bir eğrinin yalnızca başlangıç noktasını ve o anki eğimini biliyorsun. Eğimi her çeyrek birimde bir ölçüyorsun. Arkadaşın aynı yolu iki kat daha sık ölçerek çiziyor. Yolun yarısında kalemleriniz neden aynı yüksekliğe ulaşmıyor?",
+  predict: "x = 0,5’te kırık çizgi ile gerçek eğri arasında nasıl bir fark bekliyorsun? Son adımda bu fark hangi yönde değişir?",
   transfer: {
-    prompt: "Bir depoya dakikada 6 litre su giriyor. Dakikadaki çıkış, içerideki litre sayısının onda biri. Depoda 80 litreyle başlarsan su düzeyi hangi değere yönelir?",
-    answer: "Başlangıçta dakikada 8 litre çıkar, dolayısıyla su miktarı azalır. 60 litrede girişle çıkış eşitlenir. Daha az su olduğunda giriş ağır bastığı için 60 litre, iki yandan da yaklaşılan kararlı bir dengedir."
+    prompt: "Bir depoya dakikada 6 litre su giriyor. Her dakika için çıkış hızı, depodaki litre sayısının onda biri. Başlangıçta 80 litre varsa beşer dakikalık iki Euler adımı sonunda ne bulursun? Her adımda hangi değere yaklaşıyorsun?",
+    answer: "Başta dakikada 8 litre çıktığı için net hız −2 litre/dk. Beş dakikalık ilk adım 80 − 10 = 70 litre verir. Şimdi dakikada 7 litre çıkıyor, net hız −1 litre/dk. İkinci adım sonunda 65 litre bulursun. 60 litrede giriş ve çıkış eşitlenir. Her adımda bu dengeye olan uzaklığın yarısı kalır."
   },
   bigIdea:
-    "Bir diferansiyel denklemin davranışını çoğu zaman çözümü yazmadan okursun: dengeler ve onların <strong>özdeğerleri</strong> neyin çekip neyin ittiğini söyler, sayısal yöntem ise hatası adımla nasıl küçüldüğü ölçülerek sınanır.",
+    "y′ = y kuralında yükseklik arttıkça eğim de büyür. Euler yönteminde adımın başındaki eğimi bir sonraki ölçüme kadar korursun. O sırada gerçek eğri dikleşmeyi sürdürür. Adımı kısalttığında eğimi daha sık yeniler, aynı uzaklıktaki yükseklik kaybını azaltırsın.",
   story: [
     "Leonhard Euler, bugün kendi adıyla anılan yöntemi 1768–1770'te yayımlanan <em>Institutionum calculi integralis</em> kitabında önerdi: bulunduğun noktadaki eğimi al, kısa bir h adımı boyunca sabit say, yeni noktada aynısını yap. Fikir o kadar sadedir ki iki buçuk yüzyıl sonra bile her sayısal çözücünün ilk dersidir. Yaklaşık 1900'de iki Alman matematikçi, Carl Runge (1895) ve Wilhelm Kutta (1901), eğimi adımın içinde birkaç yerde okuyup ağırlıklı ortalamasını alarak aynı adımdan çok daha fazla doğruluk çıkardı. Bu sayfanın RK4'ü, onların adını taşıyan ailenin en ünlü üyesidir.",
     "Aynı dönemde Henri Poincaré başka bir soru soruyordu: çözümü formülle yazamıyorsak, yörüngelerin <em>biçimi</em> hakkında ne söyleyebiliriz? 1889'da İsveç Kralı II. Oscar'ın yarışmasını üç cisim problemi üzerine yazdığı bir çalışmayla kazandı. Düzlemdeki akışlar için bugün Poincaré–Bendixson teoremi diye bilinen sonucun zayıf bir biçimini 1892'de ortaya attı ama tam kanıtlayamadı; kanıtı 1901'de Ivar Bendixson verdi. Bir dengenin yakınında doğrusal sistemin akışı doğru tarif ettiğini söyleyen teoremse çok daha geç geldi: David Grobman (1959) ve Philip Hartman (1960). Bu teorem bir koşul koyar: hiçbir özdeğerin gerçel kısmı sıfır olmamalıdır.",
@@ -23,11 +34,11 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
   ],
   core: [
     {
-      heading: "Yön alanı, başlangıç değeri ve denge",
+      heading: "Kalem ikinci adımda neden daha çok yükselir?",
       body:
-        "y′ = f(t, y) her (t, y) noktasında çözüm eğrisinin eğimini söyler; sayfanın ilk tuvalindeki kısa çizgiler tam budur. f yeterince düzgünse (Lipschitz koşulu) bir başlangıç değeri tek bir çözüm seçer, bu yüzden çözüm eğrileri birbirini kesmez. f(y*) = 0 olan sabit çözümlere <strong>denge</strong> denir. Lojistik denklem y′ = y(1 − y/4) için y* = 0 ve y* = 4'tür; f′(0) = 1 &gt; 0 olduğu için sıfırın yakınındaki küçük sapmalar büyür, f′(4) = −1 &lt; 0 olduğu için 4'ün yakınındakiler söner. Sayfanın denge tablosu bu doğrusal testi, dengenin iki yanından başlatılan gerçek benzetimle yan yana koyar.",
-      formula: "y′ = f(t, y), &nbsp; y(t₀) = y₀; &nbsp; f(y*) = 0, &nbsp; f′(y*) &lt; 0 ⇒ kararlı",
-      formulaNote: "Doğrusal test f′(y*) = 0 iken susar; o zaman f'nin işaretine dengenin iki yanından bakmak gerekir.",
+        "Yön alanındaki her çizgi, bulunduğu noktadaki eğimi gösterir. y′ = y ve y(0) = 1 için ilk eğim 1’dir. Sağa 1/4 birim gittiğinde kalemin 1 × 1/4 kadar yükselir. Şimdi yüksekliğin 1,25 olduğuna göre ikinci eğimin de 1,25. Aynı yatay adımda bu kez 1,25 × 1/4 = 0,3125 yükselir, 1,5625’e varırsın. Tam çözüm e<sup>x</sup> bu noktada yaklaşık 1,649’dur. Yatay mesafe ile eğimin çarpımı, çizimdeki üçgenin düşey kenarını verir.<br><br>Başka bir kuralda dikleşmenin yerini yataylaşma alabilir. Örneğin y′ = y(1 − y/4) için eğim 0 ve 4’te sıfırdır. Bu iki değer arasında eğim pozitif, 4’ün üstünde negatiftir. Dört düzeyinin iki yanından başlayan yakın çözümler ona yaklaşır. Böyle bir sabit çözüme <strong>kararlı denge</strong> denir.",
+      formula: "y<sub>k+1</sub> = y<sub>k</sub> + h · f(x<sub>k</sub>, y<sub>k</sub>)<br>y′ = y için y<sub>k+1</sub> = (1 + h) · y<sub>k</sub>",
+      formulaNote: "f sürekli ve y’ye göre yerel Lipschitz koşulunu sağlıyorsa başlangıç noktası yakınında çözüm tektir. Gözlediğin iki kırık çizgi aynı çözümün iki sayısal yaklaşımıdır.",
     },
     {
       heading: "Mertebe: hata adımla nasıl küçülür?",
@@ -60,14 +71,14 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
   ],
   lab: {
     intro:
-      "Dört sekmenin her birinde benzetimden <strong>ölçülen</strong> değer, kapalı formülden gelen <strong>kuram</strong> değeri ve aradaki fark yan yana durur. <strong>01 · Yön alanı ve sayısal çözüm</strong>: Hazır denklem, Sayısal yöntem ve Adım h menüleriyle hata ve gözlenen mertebe ölçülür; uygun olmayan adımda durum satırı kararlılık uyarısı verir. <strong>02</strong> hazır matris düğmeleriyle faz portresini ve iz–determinant düzlemini, <strong>03</strong> Model menüsüyle dengeleri ve van der Pol limit çevrimini, <strong>04</strong> hazır durum düğmeleriyle sönümü, rezonansı ve vuruyu ölçer. R tuşu etkin sekmeyi sıfırlar.",
+      "Animasyonda aynı noktaya 4 ve 8 adımla vardın. Şimdi <strong>Yön alanı ve sayısal çözüm</strong> bölümünde lojistik büyümeye geç. Son noktadaki hatanın adımı yarıya indirince nasıl değiştiğini ölç. Ardından faz portresindeki yolları, doğrusal olmayan modellerin dengelerini ve zorlanmış titreşimin genliğini incele. Her bölümde önce grafiğin ne yapacağını söyle, sonra sayısal sonuçları aç.",
     experiments: [
       {
         title: "Adımı yarıya indir: hata kaç kat küçülür?",
-        predict: "h yarıya inince hata Euler'de, Heun'da ve RK4'te kaç kat küçülür? Gözlenen mertebe kuramla hemen tutar mı?",
-        do: "Sekme 01'de varsayılan lojistik denklemde Euler, h = 0.5 ile e(h), e(h/2) ve gözlenen mertebeyi oku. Sonra Heun ve RK4'ü seç; her birinde h'yi 1'den 0.025'e indir. Sonunda Zamana bağlı: y′ = −2ty, Euler, h = 1'i dene.",
-        observe: "Euler h = 0.5: 0.0137 → 6.64×10⁻³, mertebe 1.04 (+4.46 %). Heun h = 0.5'te 2.26, h = 0.1'de 2.03; RK4 h = 0.5'te 4.18, h = 0.1'de 4.03. Eğim kartları 1.016, 2.036, 4.037. Son denemede kesin y(T) 0.027473 iken Euler −1.500000 verir; durum satırı “h·|∂f/∂y| = 4.00 &gt; 2.000” uyarır.",
-        explain: "Hata ≈ C·hᵖ yalnız küçük h'de doğrudur; büyük adımda yüksek mertebe terimler ölçümü bozar. Son denemede ∂f/∂y = −2t'dir. h = 1'de Euler yalnız t = 0 ve t = 1'de eğim okur; adım çarpanları 1 − 2t·h = 1 ve −1'dir. İlk adım sönümü hiç görmez, ikincisi çözümü tam kararlılık sınırında ters çevirir: 1.5 → 1.5 → −1.5. Durum satırı ∂f/∂y'yi aralığın sonuna (t = 2, ∂f/∂y = −4) kadar tarar; oradaki h·|∂f/∂y| = 4 değeri, adım biraz daha sürseydi çarpanın −3 olacağını, yani patlamanın kapıda olduğunu söyler.",
+        predict: "Euler yönteminde bir adımı ikiye bölersen hata ne kadar azalır? Aynı değişikliği Heun ve RK4 yöntemlerinde de bekler misin?",
+        do: "Lojistik denklemde Euler’i seç ve h = 0,5 yap. e(h) değerini e(h/2) değerine böl. Heun ve RK4 için de bu oranı bul. Ardından h = 0,1 ile tekrarla. Son olarak y′ = −2ty denkleminde Euler’i h = 1 ile dene.",
+        observe: "Euler’de 0,0137’yi 0,00664’e böldüğünde yaklaşık 2,06 bulursun. Heun’un gözlenen mertebesi adım küçülünce 2,26’dan 2,03’e, RK4’ünki 4,18’den 4,03’e yaklaşır. Son denemede gerçek çözüm yaklaşık 0,0275 iken Euler −1,5 verir.",
+        explain: "Hata yaklaşık C · hᵖ ise adımı ikiye bölmek hatayı yaklaşık 2ᵖ kat azaltır. Bu yüzden 2,06 oranının iki tabanındaki logaritması yaklaşık 1,04’tür. Son denemede Euler, ilk adımda t = 0’daki sıfır eğimi kullanır. İkincisinde t = 1’deki eğim −3’tür. Böylece 1,5’ten bir anda −1,5’e iner. Aradaki eğimleri ölçmediğinde çözümün işaretini bile kaçırabilirsin.",
       },
       {
         title: "Doğrusallaştırma ne zaman susar?",
@@ -110,18 +121,18 @@ window.ACELYA_DIGEST["diferansiyel-denklemler"] = {
     },
   ],
   worked: {
-    title: "Soğuyan kahve: mertebe ve kararlılık",
+    title: "Soğuyan kahve oda sıcaklığının altına iner mi?",
     prompt:
-      "Oda 20 °C, kahve başlangıçta 80 °C ve Newton soğuma yasası T′ = −k(T − 20), k = 0.08 dk⁻¹. (a) T(10)'u kesin bul. (b) Euler'le h = 5, 2.5 ve 1.25 dk adımlarla T(10)'u hesapla ve gözlenen mertebeyi ölç. (c) Hangi adımda Euler fiziksel olmayan sonuç verir?",
+      "20 °C’lik bir odada 80 °C’lik kahvenin sıcaklığı T′ = −0,08(T − 20) kuralına uyuyor. On dakika sonraki sıcaklığı önce beşer dakikalık Euler adımlarıyla hesapla. Adımı iki kez yarıya indirerek hatanın nasıl küçüldüğünü bul. Çok uzun bir adım neyi bozar?",
     steps: [
-      "Kesin çözüm: u = T − 20 dersen u′ = −ku, u = 60·e^(−kt). T(10) = 20 + 60·e^(−0.8) = 20 + 60 × 0.4493 ≈ 46.96 °C.",
-      "Euler'in her adımı u'yu (1 − kh) ile çarpar. h = 5 dk: 1 − 0.4 = 0.6, iki adım: u = 60 × 0.36 = 21.6, T = 41.6 °C. h = 2.5 dk: 0.8⁴ = 0.4096, T = 44.58 °C. h = 1.25 dk: 0.9⁸ ≈ 0.4305, T ≈ 45.83 °C.",
-      "Hatalar 5.36, 2.38 ve 1.13 °C. Oranlar 5.36/2.38 ≈ 2.25 ve 2.38/1.13 ≈ 2.11; log₂ ile gözlenen mertebe 1.17, sonra 1.07. Kuram 1'dir; kh = 0.4 henüz küçük olmadığı için değere ancak h küçüldükçe yaklaşılır.",
-      "Kararlılık: λ = −k = −0.08 dk⁻¹, Euler sınırı h ≤ 2/k = 25 dk. 12.5 &lt; h &lt; 25 dk iken çarpan negatiftir: sayısal kahve oda sıcaklığının altına iner, sonra üstüne çıkar. h = 30 dk'da çarpan −1.4'tür; dört adımda u = 60 × 1.4⁴ ≈ 230.5, yani T(120) ≈ 250.5 °C. Gerçek değer 20.00 °C'dir.",
-      "Sayfada aynı dersi gör: sekme 01'de Zamana bağlı: y′ = −2ty seç, Euler'de h = 1 ile −1.500000, h = 0.5 ile 0.000000, h = 0.1 ile 0.018035 çıkar; kesin değer 0.027473'tür.",
+      "Oda sıcaklığını çıkar. u = T − 20 için u′ = −0,08u ve başlangıç farkı 60 °C olur. Tam çözümden T(10) = 20 + 60 · e<sup>−0,8</sup> ≈ 46,96 °C bulursun.",
+      "İlk beş dakikada başlangıç eğimi −0,08 × 60 = −4,8 °C/dk. Kahve 24 derece kaybeder, 56 °C’ye iner. İkinci adımın başında fark yalnızca 36 derecedir. Bu kez kayıp 0,08 × 36 × 5 = 14,4 derece olur. Böylece 41,6 °C bulursun.",
+      "Her adımda oda sıcaklığından farkı 1 − 0,08h ile çarpıyorsun. Dört adımda T(10) = 20 + 60 × 0,8⁴ ≈ 44,58 °C, sekiz adımda T(10) = 20 + 60 × 0,9⁸ ≈ 45,83 °C olur. Hatalar yaklaşık 5,36, 2,38 ve 1,13 derecedir.",
+      "Ardışık hata oranları yaklaşık 2,25 ve 2,11 olur. Bunların iki tabanındaki logaritmaları 1,17 ve 1,07’dir. Gözlenen mertebe, Euler için beklediğimiz 1’e yaklaşıyor.",
+      "Şimdi daha uzun bir süre düşün. Adım 12,5 dakikayı geçtiğinde çarpan negatif olur. Örneğin 15 dakikalık tek adım T = 20 + 60 × (−0,2) = 8 °C verir. Oysa gerçek çözümde sıcaklık farkı daima pozitiftir.",
     ],
     result:
-      "On dakika sonra kesin sıcaklık 46,96 °C’dir. Euler yöntemi 5, 2,5 ve 1,25 dakikalık adımlarda sırasıyla 41,60, 44,58 ve 45,83 °C verir. Kritik durum h = 25 dakikadır. Bu adımda oda sıcaklığından fark her seferinde işaret değiştirir ve büyüklüğünü korur. Daha uzun adımlarda fark büyür. Bu salınım sayısal yönteme aittir, gerçek kahve oda sıcaklığına yaklaşır.",
+      "On dakikada tam çözüm yaklaşık 46,96 °C verir. Adım küçüldükçe hesap bu değere yaklaşır. 12,5 dakikadan uzun adımlarda yön değişimi başlar. 25 dakikada farkın büyüklüğü korunur, daha uzun adımlarda büyür. Bu salınımı sayısal yöntem üretir.",
   },
   misconceptions: [
     {

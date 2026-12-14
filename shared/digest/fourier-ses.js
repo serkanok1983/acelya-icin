@@ -1,18 +1,30 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fourier-ses"] = {
   slug: "fourier-ses",
-  predict: "Okların düşey bileşenlerini topladığında çizilen eğrinin tepe bölgesi nasıl görünür?",
+  predict: "Temel ok tam yukarı baktığında diğer oklar toplam yüksekliği nasıl etkiler? İzde tek bir yuvarlak tepe mi, birkaç küçük çıkıntı mı beklersin?",
   transfer: {
-    prompt: "Bir kayıtta 440 ve 442 Hz’lik iki ton var. Aynı örnekleme hızında çeyrek saniye yerine iki saniyelik kayıt almak frekansları ayırt etmeyi neden kolaylaştırır?",
-    answer: "Frekans kutularının aralığı kayıt süresinin tersidir. Çeyrek saniyede 4 Hz olan aralık iki saniyede 0,5 Hz’e iner. Böylece iki tonun arasına daha fazla kutu sığar ama tepelerin seçilebilmesi pencereye ve gürültüye de bağlıdır."
+    prompt: "İlk ve üçüncü harmonikleri tutup beşinciyi kaldır. Bir çeyrek turdaki toplamı bul. Sonra üçüncü okun başlangıç yönünü yarım tur çevir. Yeni toplam ne olur? Animasyondaki ölçeği kullan.",
+    answer: "İlk durumda temel okun katkısı +1, üçüncünün katkısı −1/3. Toplam 2/3 olur. Üçüncü oku yarım tur çevirince katkısı +1/3’e döner. Yeni toplam 4/3 olur. Her iki durumda da frekanslar ve ok boyları aynı kaldı."
   },
   title: "Fourier: Bir Sesin İçindeki Sayılar",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Dalgayı kur, örneklerini çöz ve gerçek analizörle karşılaştır. Bir spektrumun ne söylediğini, neyi tek başına söyleyemediğini ölç.",
-  hook: "1.025 Hz'lik bir sinüs üretiyorsun; ekrandaki en yüksek çubuk 1.000 Hz diyor. Osilatör mü yanlış, hesap mı yanlış, yoksa baktığın sayı başka bir şeyi mi anlatıyor?",
-  bigIdea: "Fourier analizi bir sinyali frekans bileşenleriyle anlatır; sonlu bir kaydın spektrumunu yorumlamak için örnekleme hızını, kayıt süresini, pencereyi ve genlik ölçeğini birlikte bilmek gerekir.",
+  tagline: "Dönen üç okun düşey bileşenlerini topla. Tek bir sinüs eğrisi hangi katkılarla kare dalgaya yaklaşır?",
+  moments: {
+    "1 + 3 + 5": {
+      "at": 250,
+      "question": "Bu anda hangi ok toplamı aşağı çekiyor? Üçüncü ve beşinci harmoniklerin katkısını kendi sözlerinle anlatır mısın?",
+      "description": "Çeyrek turda okların düşey katkıları 1, −1/3 ve 1/5."
+    },
+    "Yalnız temel ses": {
+      "at": 250,
+      "question": "Ok sabit hızla dönerken çizilen eğri tepede neden yataylaşıyor?",
+      "description": "Çeyrek turda tek ok en yukarıda. Düşey katkısı 1."
+    }
+  },
+  hook: "Bir sinüs dalgası tepesine ulaştığında ona iki ses daha ekliyorsun. Tepe büyümek yerine alçalabilir mi? Bir çeyrek turda dur. Eklediğin oklardan biri aşağı bakıyorsa ilk okun yüksekliğini nasıl değiştirir?",
+  bigIdea: "Her okun düşey bileşeni o andaki sinüs değerine karşılık gelir. İşaretlerini koruyarak topladığında ses dalgasını <strong>sentezlersin</strong>. Ters yönde, bir kaydı çözümleyerek hangi frekansların ona ne kadar katkı yaptığını ararsın. Kayıt süresi, ayırt edebileceğin frekansları sınırlar.",
   story: [
     "Joseph Fourier'in başlangıç sorusu ses değildi: bir cisimde sıcaklık nasıl yayılır? Isı üzerine çalışmasını 1807'de Paris'teki bilim kurumuna sundu; <em>Théorie analytique de la chaleur</em> 1822'de yayımlandı. Sıcaklık dağılımlarını trigonometrik bileşenlerle ele alan yaklaşımı, Lagrange ve Laplace gibi matematikçilerin itirazlarıyla karşılaştı. Bir yöntemin etkileyici sonuç vermesi ile hangi koşullarda geçerli olduğunun açıklanması aynı iş değildi.",
     "Burada o büyük fikrin küçük ve tamamen hesaplanabilir bir parçası var: beş sinüsü topluyorsun. 200 Hz bileşenin yanına 400 Hz bileşen eklenince dalga değişiyor. İkinci bileşeni zaman içinde kaydırdığında dalganın tepeleri yeniden düzenleniyor; fakat tam bir referans periyot boyunca ortalama karesi değişmiyor. Şekil, genlik ve ortalama kare birbirinden ayrılmaya başlıyor.",
@@ -21,7 +33,7 @@ window.ACELYA_DIGEST["fourier-ses"] = {
   core: [
     {
       heading: "Harmonik, genlik ve faz",
-      body: "Bir referans frekansın tam sayı katları <strong>harmonikler</strong>dir. Sayfada frekanslar f₀, 2f₀,…,5f₀; katsayılar a₁,…,a₅'tir. Toplam, A = Σaₖ değerine bölünür: böylece A > 0 iken |x(t)| ≤ 1 olur. Yalnız ikinci harmoniğin fazı ayarlanır. Bu normalizasyon yüzünden bir katsayıyı değiştirmek, diğer bileşenlerin normalize genliklerini de değiştirir.",
+      body: "Birinci ok bir tur atarken üçüncü üç, beşinci beş tur atar. Bunlara <strong>harmonik</strong> deriz. Her biri temel frekansın tam sayı katında salınır. Animasyonda ok boyları 1, 1/3 ve 1/5. Uç uca eklenen okların düşey bileşenleri kendi işaretleriyle toplanır. Atölyede ise katsayıları sen seçersin. Orada sonuç ayrıca katsayıların toplamına bölünür. Böylece normalleştirilmiş dalga −1 ile 1 arasında kalır. Şekilleri karşılaştırırken ölçek farkını aklında tut. İkinci harmoniğin fazını değiştirerek bileşenlerin aynı anda hangi yönlere baktığını da değiştirebilirsin.",
       formula: "x(t) = [Σ<sub>k=1…5</sub> aₖ sin(2πkf₀t + φₖ)] / A; A = Σaₖ",
       formulaNote: "t saniye, f₀ hertz, φ radyan; x ve a boyutsuzdur. A = 0 için sayfa x = 0 tanımlar. 1/f₀ bir referans periyottur; yalnız ikinci harmonik varsa en küçük periyot 1/(2f₀) olur.",
     },
@@ -55,10 +67,10 @@ window.ACELYA_DIGEST["fourier-ses"] = {
     experiments: [
       {
         title: "Fazı değiştir, ortalama kareyi izle",
-        predict: "İkinci harmoniğin fazı 90° olunca dalga değişirken RMS de değişmek zorunda mı? İkinci bileşeni tamamen kaldırmak RMS'yi azaltır mı?",
+        predict: "Aynı iki frekansın tepelerini üst üste getirmekle birbirinden ayırmak arasındaki fark dalganın şeklinde mi, bir tam dönem boyunca ölçülen etkin değerde mi görünür?",
         do: "01 · Harmonikleri kur sekmesinde Karışımı sıfırla: f₀ = 200 Hz, a₁ = 1, a₂ = 0,5; diğerleri 0. 2. harmonik fazı değerini önce 90°, sonra 180° yap. RMS ve katsayı tablosunu oku. Ardından 2. harmonik a2 değerini 0 yap; en son 1. harmonik a1 değerini de 0'a indir.",
         observe: "Başlangıçta Σa = 1,5 ve referans periyot 5 ms; ölçülen/kuramsal RMS 0,527046 / 0,527046. İki fazda da bu değer kalır. a₂ = 0 olunca RMS 0,707107'ye çıkar; bütün katsayılar 0 olduğunda RMS ve dalga 0 olur. Bu son durumda Karışımı dinlet sessizlik bildirir.",
-        explain: "Tam periyotta farklı harmonikler ortogonaldir. Bileşen kaldırılınca RMS'nin artması enerji yaratmaz: paydadaki normalizasyon da 1,5'ten 1'e iner. Birinci sinüsün gerçek normalize genliği 2/3'ten 1'e çıkar. Sıfır dalganın seçilmiş en küçük pozitif periyodu yoktur.",
+        explain: "Bir tam dönemde farklı harmoniklerin çarpımının ortalaması sıfırdır. Bu yüzden faz değişse bile karelerin ortalaması aynı kalır. İkinci bileşeni kapatınca payda 1,5’ten 1’e iner. İlk sinüsün genliği de 2/3’ten 1’e çıktığı için RMS artar.",
       },
       {
         title: "Aynı sesin iki kaydında tepe nerede?",
@@ -87,6 +99,14 @@ window.ACELYA_DIGEST["fourier-ses"] = {
     { title: "Kayıt uzar, tepe önce küçülür", body: "Bu sayfanın 1.025 Hz / 8.000 Hz Dikdörtgen deneyinde N = 64'ün tepe genliği yaklaşık 0,923948; N = 128'inki 0,758335; N = 256'nınki 0,933996'dır. Daha uzun kayıt, en yüksek kutunun genliğini her adımda 1'e yaklaştırmaz. Frekansın yeni kutu dizisine nerede düştüğü de önemlidir." },
     { title: "Aynı ses için 65 sayı, 129 sayı", body: "İdeal sekmede N = 128 için 0'dan Nyquist'e kadar 65 genlik kutusu, N = 256 için 129 kutu bulunur. Gerçek değerli örneklerde negatif frekans katsayıları pozitiflerin eşleniğidir. Yalnız genlikleri tutmak ise fazları kaybeder; bu grafik tek başına özgün dalgayı yeniden kurmaya yetmez." },
     { title: "200 yazarken 400 Hz'lik tek dalga", body: "f₀ = 200 Hz'de yalnız a₂ = 1 bırak. Referans periyot kartı 5 ms kalır; oluşan tek sinüs 400 Hz'dir ve 2,5 ms'de tekrar eder. Genel olarak etkin harmonik indislerinin en büyük ortak böleni d ise, bu sonlu ve sıfır olmayan toplamın en küçük periyodu 1/(df₀)'dır." },
+  ],
+  reasoning: [
+    {
+      "title": "Çeyrek turda hangi ok eksiltiyor?",
+      "example": "Üç ok sağa bakarak başlıyor. Temel ok bir çeyrek tur döndüğünde üçüncü ok üç, beşinci ok beş çeyrek tur dönmüş oluyor.",
+      "prompt": "Üçüncü ve beşinci okun düşey bileşenlerine hangi işaretleri verirsin? Toplamı temel sesin yüksekliğiyle karşılaştır.",
+      "model": "Üç çeyrek tur aşağı, beş çeyrek tur yukarı demek. Dolayısıyla 1 − 1/3 + 1/5 = 13/15 ≈ 0,87. Tek okun yüksekliği aynı anda 1 olurdu. Bu tek ölçüm bütün eğrinin en yüksek noktasını belirlemez."
+    }
   ],
   worked: {
     title: "Kutu aralığını en fazla 40 Hz yap",

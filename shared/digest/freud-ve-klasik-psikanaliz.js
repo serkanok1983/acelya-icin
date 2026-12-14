@@ -1,30 +1,45 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["freud-ve-klasik-psikanaliz"] = {
   "slug": "freud-ve-klasik-psikanaliz",
-  "predict": "Üçüncü provada oyuncunun varış işareti başlangıç çizgisinin hangi yanında kalacak?",
+  "predict": "Üçüncü gün de oyuncu 18.10’da varacak. Başlangıç çizgisinin hangi yanında kalır? Bu farkı açıklamak için oyuncunun davranışı hakkında bir varsayım gerekiyor mu?",
   "transfer": {
-    "prompt": "Bir hikâye kişisi yıllar sonra döndüğü kasabanın adını her defasında yanlış söylüyor. Bunu hemen bastırılmış bir anıya bağlamadan hangi karşılaştırmayı yaparsın?",
-    "answer": "Kişinin başka yer adlarını da karıştırıp karıştırmadığına bakarım. Hata özellikle kasabayla ilgili duygusal konuşmalarda beliriyorsa yorum yeni bir dayanak kazanır. Yine de tek bir dil sürçmesinden bilinçdışı bir nedeni kesinleştiremem."
+    "prompt": "Bir öykü kişisi yalnız bir öğretmenin dersinde sunum sırasını karıştırıyor. “Bu öğretmenin eleştirisinden çekiniyor” yorumuyla “Sıra listesi geç geliyor” açıklamasını nasıl ayırırsın?",
+    "answer": "Aynı öğretmenin listeyi erken paylaştığı bir gün ile başka bir öğretmenin listeyi geç paylaştığı bir günü karşılaştırırım. Kişinin kaygısı hakkındaki yorum için de anlatıda o öğretmenle ilgili hangi sözlerin geçtiğine bakarım."
   },
   "title": "Freud ve Klasik Psikanaliz",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir gecikmenin gözlemi ile ona yüklenen anlamı ayır. Freud’un bilinçdışı, savunma, aktarım ve yapısal model kavramlarını kurgusal konuşma üzerinden karşılaştır.",
-  "hook": "“Prova saatini yanlış okudum,” diyen biri, bir sonraki provayı da kaçırıyor. Tekrarlanan gecikmeden hangi açıklamalar çıkar? Cevap, hangi bilginin gözlem hangisinin yorum olduğunu ayırmakla başlar.",
-  "bigIdea": "Bir klinik yorumun değeri ve sınanabilirliği, aynı gözlemi açıklayabilecek başka olasılıklarla karşılaştırıldığında daha açık görünür.",
+  "tagline": "Oyuncunun geliş saatini sabit tutup prova saatini değiştir. Bir davranışı yorumlarken ölçütü değiştirmenin etkisini gör.",
+  "moments": {
+    "Geç başlıyor": {
+      "at": 850,
+      "question": "Oyuncu 18.10’da geldiğinde artık erken sayılıyor. Bu farkı hangi çizginin hareketi açıklıyor?",
+      "description": "Üçüncü provanın başlangıcı 18.15’e taşındı. Varış saati 18.10 olacak."
+    },
+    "Eski saatte başlıyor": {
+      "at": 850,
+      "question": "On dakikalık gecikmeyi nereden okudun? Bu süre tek başına oyuncunun niyetini açıklar mı?",
+      "description": "Üçüncü provada da başlangıç 18.00’de kaldı. Varış saati 18.10 olacak."
+    }
+  },
+  "hook": "Bir oyuncu provaya iki gün üst üste on dakika geç kalıyor. Üçüncü gün beş dakika erken gelmiş görünüyor. Oysa üç gün de kapıdan aynı saatte geçmiş. Bu değişikliği nasıl açıklarsın? Bir arkadaşının “Eleştiriden kaçınıyor” yorumunu sınamak için hangi kaydı istersin?",
+  "bigIdea": "Gecikmeyi bulmak için varıştan planlanan başlangıcı çıkarırız. İki saatten yalnız biri değişse bile sonuç değişebilir. Psikanalitik bir yorum oyuncunun hangi çatışmayı yaşamış olabileceğini sorar. Bu yorumu tartışabilmek için önce takvimin ve gündelik koşulların tek başına neleri açıkladığını belirle.",
   "story": [
     "Sigmund Freud’un klasik psikanalizinde kişinin konuşmasındaki çağrışımlar, düşler ve ilişkide tekrar eden beklentiler yorumlanır. Serbest çağrışımda kişiden aklına gelenleri seçmeden söylemesi istenir. Freud’un Düşlerin Yorumu’nun ilk baskısı 1900 tarihini taşır. Kitap düş anlatısının çağrışımlarını çözümlemeyi kendi kuramının merkezine koyar.",
-    "Freud 1915’te bilinçdışını sistematik olarak tartıştı. 1923’te Ben ve İd’de id, ego ve süperego ayrımını kullandı. İlk ayrım zihinsel içeriğin bilince erişimiyle, yapısal ayrım ise dürtü, gerçeklikle uzlaşma ve içselleştirilmiş talepler arasındaki işlevlerle ilgilidir. Bu sınıflamalar tarihsel kuramın parçalarıdır."
+    "Freud 1915’te bilinçdışını sistematik olarak tartıştı. 1923’te Ben ve İd’de id, ego ve süperego ayrımını kullandı. İlk ayrım zihinsel içeriğin bilince erişimiyle, yapısal ayrım ise dürtü, gerçeklikle uzlaşma ve içselleştirilmiş talepler arasındaki işlevlerle ilgilidir. Bu sınıflamalar tarihsel kuramın parçalarıdır.",
+    "Kurgusal provada yönetmen ikinci gün oyuncunun sahnesini eleştirecek. Biri, oyuncunun bu konuşmadan uzak durmak istediğini öne sürüyor. Bir başkası, ders çıkışı ile prova arasındaki sürenin yetmediğini söylüyor. İki açıklama da aynı gecikmeyle bağdaşabilir. Asıl ayrım, eleştirinin beklendiği gün ile ulaşımın değiştiği günü ayrı ayrı inceleyebildiğinde ortaya çıkar."
   ],
   "core": [
     {
       "heading": "Gözlem ve yorum",
-      "body": "Bir görüşmeye geç kalmak gözlenebilir. Geç kalmanın eleştiriden kaçınmayı ifade ettiği iddiası yorumdur. Görüşme saatinin karışması da aynı davranışı açıklayabilir. Yorumların ayrıldığı bir tahmin üretmek, kanıt gücünü tartışmayı sağlar."
+      "body": "Çizelgede varış noktası 18.10’da. Prova 18.00’de başlarsa on dakika geç, 18.15’te başlarsa beş dakika erken sayılır. İşaret değişimini takvimle açıklayabilirsin. Oyuncunun niyetinin değiştiğini söylemek içinse elinde bir kayıt yok. Bu ayrım bir açıklamayı sınamak için önce neyi ölçtüğümüzü belirtmenin önemini gösterir.",
+      "formula": "Zaman farkı = Varış saati − Başlangıç saati",
+      "formulaNote": "Pozitif değer gecikmeyi, negatif değer başlangıca kaç dakika kaldığını gösterir."
     },
     {
       "heading": "Aktarım ve savunma",
-      "body": "Aktarım, geçmiş ilişkilerden gelen beklenti veya duyguların analistle ilişkide yeniden belirmesi olarak yorumlanır. Savunma ise çatışma ve kaygıyla başa çıkmayı açıklayan kuramsal bir kavramdır. Tek bir davranıştan hangi mekanizmanın işlediği çıkarılamaz."
+      "body": "Klasik psikanalizde geçmiş bir ilişkideki beklentilerin analistle ilişkide de belirmesi <strong>aktarım</strong> kavramıyla ele alınır. Örneğin bir anlatı kişisi, sessizliği eski bir öğretmenin kınaması gibi yorumlayabilir. <strong>Savunma</strong> ise kişinin kaygı uyandıran bir çatışmayla nasıl başa çıktığına ilişkin kuramsal bir açıklama sunar. İlki burada ilişkiye taşınan beklentiyi, ikincisi davranışa yüklenen işlevi sorar. Bu yorumlar için kişinin sözleri ve öykünün bağlamı önemlidir."
     },
     {
       "heading": "Tarihsel etki ve sınama",
@@ -35,17 +50,17 @@ window.ACELYA_DIGEST["freud-ve-klasik-psikanaliz"] = {
     "experiments": [
       {
         "title": "Takvim kaydı",
-        "predict": "Gecikme için en doğrudan sınanabilir bilgi ne olabilir?",
-        "do": "Saat bilgisi seçeneğini aç ve karşılaştırılacak kaydı bul.",
-        "observe": "İki zaman bilgisini gecikme gerçekleşmeden önce karşılaştır.",
-        "explain": "Önceden oluşmuş bir kayıt, bazı açıklamaları özel olarak sınar."
+        "predict": "Oyuncu ile yönetmenin takvimlerinde farklı başlangıç saatleri varsa hangi belgeyi önce ararsın?",
+        "do": "Saat bilgisi seçeneğini aç. İki bildirimin hem gönderim saatini hem içerdiği prova saatini yaz. Bunları oyuncunun varışıyla karşılaştır.",
+        "observe": "Gecikmeden sonra gönderilen düzeltme, oyuncunun önceden hangi bilgiyi gördüğünü tek başına göstermez.",
+        "explain": "Yanlış bildirim varsayımı için önceki kaydın gerçekten gönderildiğini ve hangi saati gösterdiğini bilmek gerekir. Mesajın ulaşıp ulaşmadığı ayrıca araştırılır."
       },
       {
         "title": "Kaçınma varsayımı",
-        "predict": "Eleştiri beklentisi varsa hangi durumlar karşılaştırılır?",
-        "do": "Savunma varsayımı kaydında diğer olasılığı oku.",
-        "observe": "Ders bitişi ve prova koşullarını ayrı sütunlara yaz.",
-        "explain": "Birlikte değişen koşullar aynı davranışı açıklayabilir."
+        "predict": "Gecikmenin yalnızca eleştiri beklenen günlerde görüldüğü iddiasını hangi karşılaştırma zorlar?",
+        "do": "Savunma varsayımını aç. Aynı saatte başlayan iki prova seç. Birinde oyuncunun sahnesi tartışılsın, ötekinde yalnız dekor değişsin.",
+        "observe": "İki günde de ders çıkışı aynı ölçüde gecikmişse gündelik program iki varış saatini de açıklayabilir.",
+        "explain": "Eleştiri beklenmeyen günlerde de aynı örüntüyü görmek bu özel açıklamanın gücünü azaltır. Bir olayın anlamını kişinin anlatısından bağımsız biçimde kesinleştiremeyiz."
       },
       {
         "title": "Sessizliğe verilen anlam",
@@ -66,18 +81,19 @@ window.ACELYA_DIGEST["freud-ve-klasik-psikanaliz"] = {
       "body": "Düşlerin Yorumu’nun başlık sayfası 1900 tarihini taşır. Bu tarih arşivlerde eserin standart bibliyografik tarihidir."
     },
     {
-      "title": "Ayrıntının sınırı",
-      "body": "Bir vaka çok sayıda ayrıntı sağlayabilir. Nedensellik kurmak için ayrıntıların farklı açıklamalarda nasıl değişeceği de önemlidir."
+      "title": "Değişen hangi saat?",
+      "body": "Oyuncu her gün aynı dakika kapıdan giriyor. “On dakika geç” ile “beş dakika erken” arasındaki on beş dakika, prova başlangıcının kaydığı süreye tam olarak eşit."
     }
   ],
   "worked": {
-    "title": "Aynı davranış, iki iddia",
-    "prompt": "Prova başlangıcı değiştiğinde gecikme bir hafta sonra yok oluyor. Bu bilgi hangi açıklamayı güçlendirir?",
+    "title": "İki gün arasında on beş dakika",
+    "prompt": "İkinci gün başlangıç 18.00, üçüncü gün 18.15. İki varış da 18.10. “Oyuncu üçüncü gün daha erken yola çıktı” yorumunu bu kayıtlarla savunabilir misin?",
     "steps": [
-      "Saat bilgisinin değişmesini ve davranıştaki zamanlamayı ayrı yaz.",
-      "İkinci haftada ulaşım, çalışma ve prova koşullarının değişip değişmediğini kontrol et."
+      "İkinci gün 18.10’dan 18.00’i çıkar. Fark +10 dakika.",
+      "Üçüncü gün aynı varıştan 18.15’i çıkar. Fark −5 dakika.",
+      "Yola çıkış saati çizelgede var mı? Aynı saatte varan biri iki gün farklı sürelerle yolculuk etmiş olabilir."
     ],
-    "result": "Başlangıç saati değiştikten sonra gecikmenin kaybolması takvim açıklamasıyla uyumludur. Değişiklikten önceki ve sonraki geliş saatlerini karşılaştırmak gerekir. Örneğin ulaşım düzeni de aynı hafta değiştiyse iki etkiyi bu kayıttan ayıramayız."
+    "result": "Başlangıç on beş dakika ileri kaymış, varış aynı kalmıştır. Takvim değişikliği gecikmedeki farkı bütünüyle açıklar. Yola çıkış saatiyle oyuncunun gerekçesi hâlâ bilinmiyor."
   },
   "misconceptions": [
     {

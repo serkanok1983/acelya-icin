@@ -612,42 +612,56 @@
   };
   add(
     "freud-ve-klasik-psikanaliz",
-    "Prova saati kayınca hangi iz değişir?",
-    "Bir oyuncunun gecikmesini haftalık prova çizelgesinde takip et.",
+    "Aynı varış, farklı gecikme",
+    "Bir oyuncu üç provada da saat 18.10’da kapıdan giriyor. Üçüncü gün geç kalıp kalmadığını anlamak için başka hangi saati bilmen gerekir?",
     [
-      ["Tekrar", "İlk iki provada varış işareti başlangıç işaretinin sağında kalır."],
-      ["Değişiklik", "Üçüncü provanın başlangıcı daha geçe alınır. Varış saati aynı kalır."],
-      [
-        "Yorum",
-        "Gecikmenin bu koşulda ortadan kalkması saat uyuşmazlığı açıklamasını güçlendirir. Tek çizelge bilinçdışı bir gerekçeyi doğrudan göstermez.",
-      ],
+      ["İlk prova", "Düşey çizgi prova başlangıcını, hareketli nokta oyuncunun ilerleyişini gösteriyor. Nokta durduğunda iki saat arasındaki farkı oku."],
+      ["İkinci prova", "Birinci ve ikinci satırda aynı zaman farkını gördün. Bu tekrar, oyuncunun eleştiriden kaçındığını söylemek için yeterli mi?"],
+      ["Üçüncü prova", "Varış noktasının başlangıç çizgisinin hangi yanında kaldığına bak. Üçüncü gün değişen sayıyı bul. Oyuncunun niyeti hakkında hangi bilgi hâlâ eksik?"],
     ],
     (g, t) => {
-      for (let i = 0; i < 3; i++) {
-        let y = 125 + i * 65;
-        label(g, 160, y + 5, i + 1 + ". prova");
-        rail(g, 267, y, 350, 7);
-        let start = i === 2 && !g.choice ? 472 : 411;
-        g.line(start, y - 15, start, y + 15, red, 4);
-        let x = 285 + 181 * g.phase(t, i * 0.15, 0.58 + i * 0.15);
-        g.circle(x, y, 8, teal);
+      const at = minute => 205 + 16 * (minute + 5);
+      for (let m = 0; m <= 15; m += 5) {
+        label(g, at(m), 66, "18." + String(m).padStart(2, "0"), 21);
+        g.line(at(m), 80, at(m), 310, "#374e59", 2);
       }
-      cap(g, "Düşey çizgi prova başlangıcı  •  nokta oyuncunun varışı");
+      for (let i = 0; i < 3; i++) {
+        const y = 118 + 86 * i;
+        const progress = g.phase(3 * t, i, i + 0.96);
+        const start = i === 2 && !g.choice ? 15 : 0;
+        const x = at(-5 + 15 * progress);
+        const diff = 10 - start;
+        const color = diff > 0 ? red : teal;
+        label(g, 109, y + 6, (i + 1) + ". prova", 21);
+        g.line(at(-5), y, at(17), y, "#586c74", 4);
+        for (let k = -5; k <= 17; k++) g.line(at(k), y - 3, at(k), y + 3, "#789197", 2);
+        g.line(at(start), y - 19, at(start), y + 18, gold, 4);
+        if (progress > 0) {
+          g.line(at(-5), y, x, y, blue, 4);
+          g.circle(x, y, 9, light, dark, 2);
+        }
+        if (progress === 1) {
+          for (const a of [at(start), x]) g.line(a, y + 19, a, y + 29, color, 3);
+          g.line(at(start), y + 26, x, y + 26, color, 3);
+          label(g, 664, y + 7, diff > 0 ? "10 dk geç" : "5 dk erken", 22, color);
+        }
+      }
+      cap(g, "Sarı çizgi başlangıcı, noktanın durduğu yer varışı gösterir.");
     },
   );
   scenes["freud-ve-klasik-psikanaliz"].choices = {
     label: "Üçüncü prova",
     options: ["Geç başlıyor", "Eski saatte başlıyor"],
     results: [
-      "Başlangıç ileri alındığında varış üçüncü provaya yetişir.",
-      "Sabit varış saati bu koşulda üç provada da geç kalmaya yol açar.",
+      "Oyuncu 18.10’da gelip 18.15’teki provaya beş dakika erken yetişti. İlk iki günle farkı açıklamak için başlangıç saatindeki değişim yeterli. Oyuncunun güdüsünü buradan okuyamayız.",
+      "Varış saati 18.10, başlangıç 18.00 olarak kaldı. Üç provada da on dakikalık gecikme var. Bunun nedenini tartışmak için saatlerden fazlasına ihtiyacımız var.",
     ],
     captions: [
       null,
       [
-        "Varış kayıtlarını aynı bırak.",
-        "Üçüncü provanın başlangıcı ilk iki provayla aynı çizgiye taşınır.",
-        "Sabit varış saati bu koşulda üç provada da geç kalmaya yol açar.",
+        "İlk çizgide başlangıcı ve varışı ayrı ayrı oku. Birini ötekinden çıkarırken hangi sırayı izledin?",
+        "İkinci provada da ilk günkü farkı gördün. Ulaşım saatleri ile ilgili başka bir açıklama düşünebilir misin?",
+        "Üçüncü provada başlama saati sabit. Geç kalma süresi de aynıysa hangi iki açıklamayı bu çizelgeden ayıramazsın?",
       ],
     ],
   };
@@ -1376,41 +1390,65 @@
   };
   add(
     "sistemik-psikoloji-ve-aile-yaklasimlari",
-    "Hatırlatma yeniden neden geliyor?",
-    "İki mesajın arasına toplantı saatini de koy. Aynı diziye hangi açıklamalar uyuyor?",
+    "İki zarfı kim gönderdi?",
+    "Toplantı 18.00’de. İki zarfın da saatini görebiliyorsun. Mesajların yönünü gizleseydik hangi iki yazışmayı birbirinden ayıramazdın?",
     [
-      ["İlk mesaj", "Bir kişi hatırlatma yollar, yanıt gelmez."],
-      ["İkinci mesaj", "Başka bir hatırlatma daha gelir. Mesajların yerini ve aralığını gözleyebilirsin."],
-      [
-        "Ortak etken",
-        "Toplantının yaklaşması da yeni mesajı tetiklemiş olabilir. Zaman baskısı farklıyken yazışmayı yeniden gözlemek iki açıklamayı sınamaya yardım eder.",
-      ],
+      ["İlk zarf", "Deniz’in Ece’ye gönderdiği hatırlatma saat kaçta yola çıktı? Toplantıya kaç dakika kaldığını hesapla."],
+      ["Bekleyiş", "İlk zarf Ece’ye ulaştı. Saat ilerlerken yeni bir mesaj görünmüyor. Kayıttaki bu boşluk Ece’nin ne düşündüğünü söyler mi?"],
+      ["İkinci zarf", "İkinci iletinin çıkış noktasını bul. İki hatırlatma arasındaki süreyle toplantıya kalan süreyi birbirinden ayır. İkinci bir hatırlatmanın nedenini araştırmak için başka hangi güne bakardın?"],
     ],
     (g, t) => {
-      clock(g, 400, 119, 39, Math.PI * (1 + t));
-      person(g, 167, 252, teal, 1.3);
-      person(g, 627, 252, red, 1.3);
-      let d = g.phase(t, 0.05, 0.43),
-        e = g.phase(t, 0.54, 0.94);
-      folded(g, 210 + 360 * d, 187, 0.78);
-      if (t > 0.54) folded(g, g.choice ? 570 - 360 * e : 210 + 360 * e, 222, 0.78);
-      if (g.choice) cap(g, "Hatırlatma → alındı bildirimi");
-      else cap(g, "Hatırlatma   •   sessizlik   •   yeni hatırlatma");
+      const minute = 40 + 20 * t;
+      clock(g, 200, 91, 45, 2 * Math.PI * minute / 60);
+      const hour = (17 + minute / 60) * Math.PI / 6;
+      g.line(200, 91, 200 + 22 * Math.sin(hour), 91 - 22 * Math.cos(hour), dark, 5);
+      label(g, 396, 86, minute >= 60 ? "18.00" : "17." + Math.floor(minute), 28);
+      label(g, 396, 119, "Toplantıya " + Math.ceil(60 - minute) + " dk", 20);
+      g.rect(567, 52, 139, 75, light);
+      g.rect(567, 52, 139, 14, red);
+      label(g, 636, 105, "18.00", 24, dark);
+      person(g, 109, 263, teal, 1.45);
+      person(g, 691, 263, red, 1.45);
+      label(g, 109, 300, "Deniz", 22);
+      label(g, 691, 300, "Ece", 22);
+      for (let i = 0; i < 2; i++) {
+        const delay = i ? 0.6 : 0.1;
+        if (t < delay) continue;
+        const returning = i && g.choice;
+        const from = returning ? 621 : 179;
+        const to = 800 - from;
+        const y = 202 + i * 88;
+        const a = g.phase(t, delay, delay + 0.28);
+        const x = from + (to - from) * a;
+        const color = returning ? red : teal;
+        g.line(from, y, to, y, "#425e6a", 3);
+        g.line(from, y, x, y, color, 5);
+        const direction = returning ? -1 : 1;
+        for (const d of [-1, 1]) g.line(x - direction * 30, y, x - direction * 43, y + d * 10, color, 4);
+        folded(g, x, y, 0.92);
+        label(g, 400, y - 25, i ? (returning ? "17.52   •   Aldım" : "17.52   •   Hatırlatma") :
+          "17.42   •   Hatırlatma", 21);
+      }
+      g.line(180, 331, 620, 331, "#52737c", 3);
+      for (const k of [0.1, 0.6]) if (t >= k) g.circle(180 + k * 440, 331, 6, light);
+      g.circle(180 + 440 * t, 331, 8, gold);
+      cap(g, t < 0.6 ? "Saat ilerlerken mesajların sırasını izle." :
+        g.choice ? "Deniz → Ece     ardından     Ece → Deniz" : "Deniz → Ece     ardından     Deniz → Ece");
     },
   );
   scenes["sistemik-psikoloji-ve-aile-yaklasimlari"].choices = {
     label: "İlk mesaja yanıt",
     options: ["Yanıt yok", "Alındı bildirimi"],
     results: [
-      "Yanıt gelmeyen gözlemde ikinci bir hatırlatma gönderilir.",
-      "İkinci zarf ters yönde gelir. Böylece yanıt ve yeni hatırlatma farklı olaylar olarak kodlanır.",
+      "Deniz 17.42 ve 17.52’de Ece’ye iki hatırlatma gönderdi. Arada yanıt görünmüyor. Toplantının yaklaşması da ikinci hatırlatmayı açıklayabilir.",
+      "17.52’deki zarf Ece’den Deniz’e gitti. İki mesaj arasında yine on dakika geçti. Bu kez kayıtta bir hatırlatma ve ona gelen bir yanıt var.",
     ],
     captions: [
       null,
       [
-        "İlk hatırlatma aynı zamanda gönderilir.",
-        "Bu ek kayıtta sağdaki kişi ilk hatırlatmayı aldığını bildirir.",
-        "İkinci zarf ters yönde gelir. Böylece yanıt ve yeni hatırlatma farklı olaylar olarak kodlanır.",
+        "İlk zarfı izle. Saat 17.42’de hatırlatmayı kim gönderdi? Toplantının saatini de yanına yaz.",
+        "İki denemede de bir süre yeni ileti gelmiyor. Bu aralığa bakarak ikinci zarfın kimden geleceğini kestirebilir misin?",
+        "Saat 17.52’de zarfın hangi yönde ilerlediğine bak. Aradaki on dakika bu kayıtta neyin süresini ölçüyor?",
       ],
     ],
   };

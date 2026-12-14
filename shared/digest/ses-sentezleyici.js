@@ -5,14 +5,26 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Frekans notayı, zarf zaman içindeki kazancı, filtre frekansların paylaşımını belirler. Çizdiğin eğriyi gerçek ses işlemesiyle karşılaştır.",
-  hook: "Bir notayı yükselmesi bitmeden bırakırsan ne olur: önce tam güce ulaşıp sonra mı söner, yoksa bulunduğu düzeyden mi geri döner? Aynı 440 Hz sinüs, yalnız başlangıcı değiştirilerek ne kadar farklı duyulabilir?",
-  predict: "Ses yükselirken art arda gelen dalgaların aralığı ve yüksekliği nasıl değişir?",
-  transfer: {
-    prompt: "Aynı notayı iki kez çalıyorsun. İlkinde ses tepeye 5 milisaniyede, ikincisinde yarım saniyede ulaşıyor. Frekans ve tepe düzeyi aynıysa dinleyici başlangıçları nasıl ayırt eder?",
-    answer: "İlk ses bir vuruş gibi hızla belirir, ikinci ses ise yavaş yavaş yükselir. Ses zarfının yükselme süresini değiştirmek notanın perdesini korurken bir çalgının nasıl çalındığına ilişkin farklı ipuçları verir."
+  tagline: "Aynı notanın başlangıcını sert ya da yumuşak yap. Sesin yüksekliğini ve perdesini dalga üzerinden nasıl ayırırsın?",
+  moments: {
+    "Keskin": {
+      "at": 80,
+      "question": "Tepeye erken varan zarfın perdeyi de değiştirip değiştirmediğini hangi aralıktan anlarsın?",
+      "description": "80 milisaniyede keskin zarf tepe düzeyine ulaştı."
+    },
+    "Yumuşak": {
+      "at": 80,
+      "question": "Zarf henüz dörtte birde. Bu notanın ötekiyle aynı perdede olduğunu nasıl sınarsın?",
+      "description": "80 milisaniyede yumuşak zarf tepe düzeyinin dörtte birinde."
+    }
   },
-  bigIdea: "Bir sesi kurmak, dalga üretmek kadar o dalganın hangi frekanslarını, ne zaman ve ne ölçüde geçireceğini belirlemektir.",
+  hook: "Piyanoda bir tuşa dokunduğunu, sonra aynı notayı yaylı bir çalgıda duyduğunu düşün. İkisinin perdesi aynıyken başlangıçlarını nasıl ayırt edersin? Bir modelde yalnızca sesin en yüksek genliğe ulaşma süresini değiştirelim.",
+  predict: "İlk 80 milisaniyede zarf tepeye ulaşır mı? Yükselme süresini değiştirdiğinde taşıyıcının sıfırdan geçtiği anlar da kayar mı?",
+  transfer: {
+    prompt: "Yükselme süresini 320 ms yapıp tuşu 160 ms sonra bırak. Bırakma evresi 300 ms sürüyorsa hangi kazançtan başlar ve ses ne zaman biter?",
+    answer: "160/320 = 0,5 olduğundan kazanç tepenin yarısına ulaşmıştır. Zarf o noktadan doğrusal olarak sıfıra iner. Ses tuşa ilk dokunduğun andan 160 + 300 = 460 ms sonra biter."
+  },
+  bigIdea: "Sesin hızlı salınımını bir <strong>genlik zarfı</strong> ile çarp. Zarf aynı notanın birden ya da yavaşça belirginleşmesini sağlar. Yükselme süresini dört katına çıkardığında başlangıçtaki eğim dörtte bire iner. Taşıyıcı ise aynı sürede yine aynı sayıda çevrim tamamlar.",
   story: [
     "Bob Moog, 1964–1970 arasında R. A. Moog şirketinde erken modüler sentezleyiciler geliştirdi. Bu sistemlerin düşüncesi sesi işlevlere ayırmaktı: bir bölüm dalga üretir, bir bölüm süzer, bir bölüm kazancı yönetir. Moogseum'un <em>Patching Sound</em> sergisi bu yaklaşımı osilatör, yükselteç, iki zarf üreteci, alçak geçiren filtre ve karıştırıcıyla deneyletir. Serginin arkasında 1968'de üretilmiş gerçek bir Moog sistemi bulunur.",
     "Bu sayfa tarihsel Moog devresinin elektriksel kopyası değildir. Tarayıcıda aynı ayrımı kurar: sinyal üreteci, dijital filtre ve zamanla değişen kazanç. Kazanç eğrisinde 0,1 saniyede tepeye ulaşmak ile 0,5 saniyede ulaşmak farklı başlangıçlar verir. Fakat ikinci durumda sesi 0,2 saniyede bırakırsan tepeye hiç varamazsın; sönme 1'den değil 0,4'ten başlar.",
@@ -27,7 +39,7 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
     },
     {
       heading: "Zarfın üç süresi, bir düzeyi",
-      body: "ADSR zarfında <strong>A</strong> yükselme süresi, <strong>D</strong> tepe düzeyinden sürdürme düzeyine azalma süresi, <strong>S</strong> sürdürme düzeyi, <strong>R</strong> bırakma sonrası sönme süresidir. Burada bütün geçişler doğrusaldır. Tuş bırakılmadığı sürece g(t), önce 0'dan 1'e yükselir; sonra S'ye iner ve orada kalır. A ve D'nin tamamlanması, programlanan bırakma zamanı izin verirse gerçekleşir.",
+      body: "Grafiği soldan sağa oku. A, sıfırdan tepeye çıkmak için geçen süre. D, tepeden sürdürülen düzeye inme süresi. S, tuş basılı tutuldukça kalınan düzey. R ise bırakma anından sessizliğe kadar geçen süre. <strong>ADSR</strong> adında yan yana duran bu dört harften yalnız S bir oran belirtir. Animasyonda D her iki koşulda da 160 ms sürer, S = 0,6 ve bırakma anı 700 ms’dir. A uzadığında tepe sağa kayar ve aynı bırakma anına kadar düz bölgede daha az zaman kalır. Atölyede tuşu daha erken bırakarak zarfın tepeye hiç varmadığı ayrı bir deney de yapabilirsin.",
       formula: "g(t) = t/A (0 ≤ t < A); g(t) = 1 − (1−S)(t−A)/D (A ≤ t < A+D); sonra g(t) = S",
       formulaNote: "A, D, R ve t saniye; S ile g boyutsuzdur. Sayfadaki bırakma zamanı notanın başından ölçülür. S için bir saniye değeri girmek anlamlı değildir.",
     },
@@ -55,10 +67,10 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
     experiments: [
       {
         title: "Çizilen zarf gerçekten uygulanıyor mu?",
-        predict: "A = 0,1 s, D = 0,2 s, S = 0,5, bırakma 0,8 s ve R = 0,5 s ise zarf hangi anlarda yön değiştirir? Toplam süre A + D + R mi olur?",
+        predict: "Varsayılan zarfta A = 0,1 s, D = 0,2 s ve S = 0,5. Tuş 0,8 s tutulursa kazanç ne kadar süre 0,5 düzeyinde kalır? Bırakma sonrası R = 0,5 s daha geçince saat kaçı gösterir?",
         do: "01 · Zarfı biçimlendir sekmesinde Zarfı sıfırla. Kırılma tablosunu oku ve Zarfı çevrimdışı ölç düğmesine bas. İstersen 440 Hz ile dinlet; Hemen durdur ile programlı bitişi karşılaştır.",
         observe: "Noktalar (saniye; kazanç) olarak (0; 0), (0,1; 1), (0,3; 0,5), (0,8; 0,5), (1,3; 0) olur. Bırakıldığı andaki düzey 0,5; sıfıra ulaşma zamanı 1,3 s'dir. Çevrimdışı ölçümden sonra tabloya ölçülen kazançlar ve mutlak farklar eklenir. Uyumlu tarayıcıda küçük sayısal farklar beklenir; bütün ortamlarda tam sıfır veya aynı son basamak beklenmez.",
-        explain: "Kapı 0,8 saniyede kapanır; R buradan sonra başlar. Bu yüzden toplam 0,8 + 0,5 = 1,3 saniyedir. Ölçülen sinyal 440 Hz ses değildir: birim sabit kaynağın kazanç düğümünden çıkan örnekleri, zarf formülüyle karşılaştırılır.",
+        explain: "Tepeye 0,1 saniyede ulaşırsın. Azalma da 0,2 saniye sürer. 0,3 ile 0,8 saniye arasında, yani yarım saniye boyunca kazanç 0,5 kalır. Bırakma evresini ekleyince toplam 1,3 saniye geçer. Çevrimdışı deneyde birim değerin kazanç düğümünden çıkışını ölçtüğün için zarfı doğrudan okuyabilirsin.",
       },
       {
         title: "Tepeye varmadan bırak",
@@ -87,6 +99,14 @@ window.ACELYA_DIGEST["ses-sentezleyici"] = {
     { title: "On iki çarpma, tam iki kat", body: "Bir yarım ses yaklaşık %5,9463 frekans artışıdır. Bu artışı on iki kez toplamaz, oranı on iki kez çarparsın: (2<sup>1/12</sup>)¹² = 2. Do4–Do♯4 farkı yaklaşık 15,5571 Hz; La4–La♯4 farkı yaklaşık 26,1638 Hz'dir. Müzikal aralık eşitken hertz farkları eşit değildir." },
     { title: "−3 dB, yarım genlik değildir", body: "Bu filtrenin kesiminde oran 0,707106… ve dB değeri −3,0103'tür. Genlik tam yarıya inseydi 20log₁₀(0,5) ≈ −6,0206 dB olurdu. Kareli niceliğin yarıya inmesiyle genliğin yarıya inmesini ayırmak, ses ve elektronik ölçümlerinde aynı hatayı önler." },
     { title: "Bir saniyede 48.000 örnek, yarısı ölçümde", body: "Çevrimdışı filtre deneyi 48 kHz'de bir saniye üretir, son 24.000 giriş ve 24.000 çıkış örneğinin RMS'lerini oranlar. İlk yarım saniyeyi dışarıda tutmak başlangıç geçişinin etkisini azaltır. Bu, sonlu bir sayısal ölçümdür; sonsuz zamanlı durağan durumla özdeş olduğu iddia edilmez." },
+  ],
+  reasoning: [
+    {
+      "title": "Zarf tepedeyken dalga nerede?",
+      "example": "İki zarftan biri 80 ms’de, öteki 320 ms’de doğrusal olarak yükseliyor. Taşıyıcılar başlangıçtan beri aynı hızla salınıyor.",
+      "prompt": "80 ms’de iki kazancı hesapla. İlk zarfta kazancın 1 olması, dalganın o anda tam 1 değerini aldığını gösterir mi?",
+      "model": "İlk kazanç 80/80 = 1, ikincisi 80/320 = 0,25. O anki dalga değeri taşıyıcının değeriyle bu kazancın çarpımıdır. Taşıyıcı sıfırdan geçiyorsa kazanç 1 olsa bile sonuç sıfırdır."
+    }
   ],
   worked: {
     title: "Zarfın ortalama karesini hesapla",

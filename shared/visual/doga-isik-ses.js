@@ -239,96 +239,85 @@
   );
   add(
     "fourier-ses",
-    "Dönen okların ucundan ses çiz",
-    "Harmonikler temel frekansın tam katlarında döner. Düşey bileşenleri toplandığında tek bir ses biçimi elde edilir.",
+    "Üç ok, bir dalga",
+    "Bir temel dönemi soldan sağa çiz. Her okun düşey katkısı altta kendi rengiyle görünüyor. Yükseklik birimi ilk okun boyu.",
     [
-      ["İlk çember", "Birinci okun düşey izdüşümü saf sinüs verir. Bir çevrimde bir tam tur atar."],
-      [
-        "Tek harmonikleri ekle",
-        "Üçüncü ve beşinci harmonikler daha küçük yarıçapla daha hızlı döner. Her okun başlangıcı öncekinin ucudur.",
-      ],
-      [
-        "Ucu kâğıda taşı",
-        "Sonucun düşey konumu sağdaki eğriyi çizer. Daha çok tek harmonik, kare dalganın düz bölgelerini belirginleştirir.",
-      ],
+      ["Uç uca ekle", "Dönen okun ucu yukarı çıktığında çizgi yükseliyor. Okun boyu aynı kalırken düşey payı nasıl değişiyor?"],
+      ["Çeyrek tur", "Sarı çizgi bir çeyrek dönemi işaretliyor. Bu çizgiye geri dön. Hangi oklar yukarı, hangileri aşağı bakıyor?"],
+      ["İzi oku", "Dalgayı yalnız temel sesle karşılaştır. Yüksek bölgede kaç küçük tepe sayabiliyorsun?"],
     ],
     (p, t) => {
-      const ns = p.choice ? [1] : [1, 3, 5],
-        phi = tau * t,
-        cy = 192;
-      let x = 180,
-        y = cy;
-      for (const [i, n] of ns.entries()) {
-        const r = 70 / n;
+      const ns = p.choice ? [1] : [1, 3, 5];
+      const contribution = (n, u) => wave(n * u) / n;
+      const color = [sea, sun, red], cy = 182, X = u => 340 + 398 * u;
+      const value = u => ns.reduce((s, n) => s + contribution(n, u), 0);
+      const label = v => fmt(Math.abs(v) < 0.005 ? 0 : v, 2);
+      let x = 175, y = cy;
+      for (const [i,n] of ns.entries()) {
+        const r = 83 / n, dy = contribution(n, t);
+        const end = x + r * Math.cos(n * tau * t), top = y - 83 * dy;
         p.dot(x, y, r, null, dim);
-        const X = x + r * Math.cos(n * phi),
-          Y = y - r * Math.sin(n * phi);
-        p.arrow(x, y, X, Y, [sea, sun, red][i], 3, 7);
-        x = X;
-        y = Y;
+        p.arrow(x, y, end, top, color[i], 3, 7);
+        p.text(119 + 160 * i, 343, n + ". ok   " + label(dy), 22, color[i]);
+        x = end;
+        y = top;
       }
-      p.dot(x, y, 6, white);
-      p.dash(x, y, 357, y);
-      p.trace(
-        (u) => [357 + 346 * u, cy - ns.reduce((s, n) => s + (70 / n) * Math.sin(n * (phi - tau * u)), 0)],
-        0,
-        1,
-        sky,
-        3,
-        150,
-      );
-      p.dot(357, y, 5, white);
-      p.text(180, 321, "Dönen bileşenler", 20, faint);
-      p.text(534, 321, "Toplamın izi", 20, sky);
+      p.line(X(0),cy,X(1),cy,dim);
+      p.dash(X(0.25),78,X(0.25),285,sun);
+      p.text(X(0.25),53,"¼ tur",21,sun);
+      p.trace(u => [X(u), cy - 83 * value(u)], 0, t, sky, 4, 150);
+      p.dash(x,y,X(t),y,faint);
+      p.dot(x,y,5,white);
+      p.dot(X(t),y,6,white);
+      p.text(649,343,"Toplam  " + label(value(t)),23,white);
     },
     {
       label: "Harmonikler",
       options: ["1 + 3 + 5", "Yalnız temel ses"],
       results: [
-        "Üç ok art arda döner. Üçüncü ve beşinci harmonikler eklenince toplam izde kare dalganın yatay bölümleri belirginleşir.",
-        "Tek ok bir tur döndükçe çizdiği iz düzgün bir sinüs olur. Her dönemde bir tepe ve bir çukur vardır.",
+        "Üçüncü ok çeyrek turda yüksekliği azalttı. Tek bir yuvarlak tepenin yerinde üç çıkıntı belirdi. Toplam, kare dalganın üst kenarına benziyor.",
+        "Bir çeyrek turda tek okun yüksekliği 1 oldu. Düzgün sinüs eğrisi bir dönemde tek bir tepe ve tek bir çukur çizdi.",
       ],
     },
   );
   add(
     "ses-sentezleyici",
-    "Zarf aynı notayı başka söylettirir",
-    "Aynı perdede bir sesin başlangıcını, sürmesini ve sönmesini zaman içinde aç.",
+    "Sesin ilk 80 milisaniyesi",
+    "Sarı çizgi iki denemede de 80 ms’yi gösteriyor. Dalgayı izleyebilmen için bir saniyede 16 çevrim gösteriyoruz.",
     [
-      [
-        "Tuşa dokun",
-        "Genlik sıfırdan yükselir. Hızlı ve yavaş başlangıç aynı perdeye farklı bir atak verir.",
-      ],
-      ["Sesi tut", "Taşıyıcı aynı sıklıkta salınır. Dıştaki zarf onun ulaşabileceği genliği sınırlar."],
-      [
-        "Tuşu bırak",
-        "Genlik sıfıra doğru iner. Dalgaların birbirine uzaklığı sabit kalırken duyulabilir büyüklük küçülür.",
-      ],
+      ["Başlangıç", "Sarı çizgide zarfın yüksekliğini karşılaştır. Aynı anda taşıyıcı kaç kez sıfırdan geçti?"],
+      ["Tuş basılı", "İki zarf da tepeye ulaştıktan sonra 160 ms boyunca azalıyor. Yükseliş uzayınca düz kalan bölüm ne kadar kısalıyor?"],
+      ["Bırakma", "Tuş 700 ms’de bırakılıyor. Zarf sıfıra inerken dalganın yüksekliğini ve sıfır geçişlerinin aralığını ayrı ayrı izle."],
     ],
     (p, t) => {
-      const attack = p.choice ? 0.32 : 0.08,
-        env = (u) =>
-          u < attack
-            ? u / attack
-            : u < 0.48
-              ? 1 - (0.4 * (u - attack)) / (0.48 - attack)
-              : u < 0.7
-                ? 0.6
-                : 0.6 * (1 - (u - 0.7) / 0.3);
-      const xx = (u) => 87 + 633 * u;
-      for (const s of [-1, 1]) p.trace((u) => [xx(u), 198 + s * 84 * env(u)], 0, 1, dim, 2);
-      p.trace((u) => [xx(u), 198 - 84 * env(u) * wave(16 * u)], 0, t, sea, 3, Math.ceil(450 * t) + 1);
-      p.line(xx(t), 85, xx(t), 306, sun, 2);
-      p.text(126, 335, "Atak", 20, sun);
-      p.text(450, 335, "Sürdürme", 20, sea);
-      p.text(663, 335, "Sönme", 20, faint);
+      const attack = p.choice ? 320 : 80, ms = 1000 * t;
+      const env = u => u < attack ? u / attack :
+        u < attack + 160 ? 1 - 0.4 * (u - attack) / 160 :
+        u < 700 ? 0.6 : 0.6 * (1000 - u) / 300;
+      const x = u => 75 + 0.65 * u;
+      p.text(205,49,"Tepe  " + attack + " ms",22,sea);
+      p.text(572,49,"Kazanç  " + fmt(env(ms), 2),22,white);
+      p.line(x(0),196,x(1000),196,dim);
+      for (const u of [80,700]) {
+        p.dash(x(u),85,x(u),304,u === 80 ? sun : faint);
+        p.text(x(u),332,u === 80 ? "80 ms" : "Bırakma  ·  700 ms",21,u === 80 ? sun : faint);
+      }
+      for (const sign of [-1,1]) {
+        const point = u => [x(u), 196 + sign * 99 * env(u)];
+        p.path([0, attack, attack + 160, 700, 1000].map(point),faint,2);
+        p.dot(...point(80),5,sun);
+        p.dot(...point(ms),5,sea);
+      }
+      p.trace(u => [x(u), 196 - 99 * env(u) * wave(16 * u / 1000)], 0, ms, sea, 3, 440);
+      p.line(x(ms),90,x(ms),302,white,2);
+      p.text(324,369,fmt(ms,0) + " ms",21);
     },
     {
       label: "Başlangıç",
       options: ["Keskin", "Yumuşak"],
       results: [
-        "Genlik zarfı kısa bir yükselişle tepeye varır. Taşıyıcının salınımları baştan itibaren hızla büyür.",
-        "Zarf daha yavaş genişler. Taşıyıcı aynı frekansta salınırken tepe genliğine ulaşması dört kat uzun sürer.",
+        "80 ms’de kazanç 1 oldu. Dalga hızla büyüdü ve tuş bırakılmadan önce 460 ms boyunca zarfın düz bölümünde kaldı.",
+        "80 ms’de kazanç 0,25’ti. Tepeye 320 ms’de ulaşıldı. Zarf 220 ms düz kaldı. Taşıyıcının sıfır geçişleri aynı yerlerde.",
       ],
     },
   );

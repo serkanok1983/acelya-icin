@@ -5,91 +5,110 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
-  "hook": "Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
-  "predict": "Toplam 0,2 saniyelik hata sınırından bir çevrime kaç saniye düşecek?",
-  "transfer": {
-    "prompt": "Dönen bir dekorun 30 tam turu 90 saniye sürüyor. Toplam süre ölçümündeki hata en çok 0,6 saniyeyse ortalama tur süresine ne kadar hata yansır?",
-    "answer": "Ortalama tur süresini 90/30 = 3 saniye bulursun. Toplam süredeki hata sınırı da 30’a bölünür ve tur başına 0,02 saniye olur. Bu hesap, her turun tam üç saniye sürdüğünü göstermez."
+  "tagline": "Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?",
+  "moments": {
+    "10 çevrim": {
+      "at": 500,
+      "question": "Altı tepe gördüğün hâlde neden 0,2 saniyeyi beşe bölüyorsun?",
+      "description": "Sarkaç sağ uçta. Başlangıçla birlikte altı tepe ve beş tamamlanmış aralık var."
+    },
+    "5 çevrim": {
+      "at": 500,
+      "question": "Üçüncü kutu yarı dolu. Sol ucu tam dönüş saymak ortalama periyodu hangi yönde değiştirir?",
+      "description": "Sarkaç sol uçta. İki çevrim tamamlandı, üçüncü çevrimin yarısı geçildi."
+    }
   },
-  "bigIdea": "Toplam zaman aralığına ait sabit hata sınırı, n tam çevrime bölündüğünde çevrim başına 1/n oranında küçülür.",
+  "hook": "Sarkaç sağ uçtan ayrılıyor. Sağ uca ilk gelişini de sayarsan on çevrimi ölçmek için kaç kez sağ uç görmen gerekir? Kronometrenin düğmesine yalnızca iki kez dokunacaksın.",
+  "predict": "Seçtiğin çevrim sayısında başlangıç dâhil kaç tepe göreceksin? Toplam 0,2 saniyelik hata sınırından bir çevrime ne kadar düşer?",
+  "transfer": {
+    "prompt": "Bir işaretli disk başlangıç geçişi de sayıldığında çizgiyi 13 kez geçti. Ölçülen toplam 18 saniye, toplam hata sınırı 0,24 saniye. Bir tur için ne yazarsın?",
+    "answer": "On üç işaret arasında 12 tam aralık bulunur. Ortalama tur süresi 18 / 12 = 1,5 saniye ve tur başına hata sınırı 0,24 / 12 = 0,02 saniyedir. Sonuç 1,50 ± 0,02 saniyedir."
+  },
+  "bigIdea": "Bir periyot, hareketin aynı evresine iki ardışık dönüş arasındaki süredir. <strong>Bir kez başlatıp bir kez durdurduğun</strong> kronometreyle n çevrim ölçersen toplam süreyi de o süreye ait hata sınırını da n’ye bölersin. Her çevrimde yeniden başlatırsan aynı gerekçeyi kullanamazsın.",
   "story": [
-    "Bir döner disk üzerindeki nokta her turda aynı çizgiden geçiyor. Kronometreyi ilk geçişte başlatıp n tam tur sonra durduruyorsun. Başlatma ve durdurmanın birlikte toplam süreye getirdiği hata sınırını bu örnekte 0,2 saniye kabul ediyoruz.",
-    "Buradaki 0,2 s bütün zaman aralığının hata sınırıdır. İki düğme basışı için ayrı ayrı verilen sınırlar doğrudan bunun yerine konamaz. Tur sayısını yanlış saymak veya diskin yavaşlaması başka bir sorundur."
+    "Kronometreyi sağ uçta başlattığında ilk işareti koy. Sarkaç sol uca ulaştığında yön değiştirir. Ama ilk duruma geri dönmek için bir de sağa gitmesi gerekir. Birinci işaretle ikinci sağ uç işareti arasında tam bir çevrim vardır. İşaretleri saymak kolaydır. Ölçtüğün şey ise aralarındaki süredir.",
+    "Şimdi iki arkadaşın aynı sarkacı ölçsün. Biri her dönüşte saati yeniden başlatsın, öteki on çevrimi kesintisiz izlesin. İkinci arkadaş yalnızca başta ve sonda düğmeye dokunur. Ona tanıdığımız toplam 0,2 saniyelik hata sınırını ilk arkadaşın on ayrı ölçümüne doğrudan taşıyamayız."
   ],
   "core": [
     {
-      "heading": "Çevrim",
-      "body": "Toplam süreyi tur sayısına böldüğünde ortalama tur süresini bulursun. Toplam süre hatasının mutlak değeri en fazla 0,2 s ise bu ortalamadaki payı en fazla 0,2/n s olur. Göstergede bu sınırın tur sayısıyla değişimini oku."
+      "heading": "Başlangıç sıfırıncı işarettir",
+      "body": "Sağ uçtan başlayıp solda durursan yarım çevrim ölçmüş olursun. Denge noktasından başlamak da mümkündür. O zaman ilk geçişteki yönü yaz. Sarkaç aynı noktadan ters yönde geçtiğinde henüz başlangıç evresine dönmemiştir."
     },
     {
-      "heading": "Periyot",
-      "body": "On tur için toplam okuma 18,4 s olsun. Tur başına ortalama 18,4/10 = 1,84 s'dir. Toplam sürenin ±0,2 s sınırı ortalamaya ±0,02 s olarak geçer. Disk hız değiştiriyorsa bu değer bütün aralığın ortalamasıdır. Dört tura bölünen 0,2 saniyelik sınır tur başına 0,05 saniye verir."
+      "heading": "İki hatanın farkını düşün",
+      "body": "Ölçülen süre, durdurma anından başlatma anını çıkararak bulunur. İkisine de aynı gecikme eklenirse fark değişmez. Biri erken, diğeri geç kaydedilirse hatalar birbirini büyütür. Buradaki 0,2 saniye iki etkinin birlikte toplam süreye getirdiği sınırdır."
     },
     {
-      "heading": "Hata sınırı",
-      "body": "Toplam süre tekil turların sürelerinin toplamıdır ve bölümü aritmetik ortalamadır. Sabit bir toplam süre sınırının çevrim başına düşen payı çevrim sayısına ters orantılıdır. Buradaki 0,2 s bütün zaman aralığının hata sınırıdır."
+      "heading": "Sınırı neden bölüyoruz?",
+      "body": "Gerçek toplam süre S, ölçüm hatası e ise kronometre S + e gösterir. Bunu tam çevrim sayısına böldüğünde ortalamaya eklenen terim e/n olur. Sayımın doğru ve toplam hata sınırının sabit olduğunu varsayıyoruz.",
+      "formula": "<span class=ov>T</span> = (S + e) / n<br>|e| ≤ 0,2 s  ⇒  |e/n| ≤ 0,2 s / n"
+    },
+    {
+      "heading": "Ortalama ile tek turu ayır",
+      "body": "Sarkaç yavaşlıyor veya tur süreleri değişiyorsa toplamı çevrim sayısına bölmek yine bir ortalama verir. Fakat tek tek sürelerin eşit olduğunu bu ölçümle sınayamazsın. Bunu öğrenmek için her dönüşü ayrı bir zaman damgasıyla kaydetmen gerekir."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
+    "intro": "<a href=\"#inceleme\">Çevrim sayısını seç</a>. Aynı toplam sınırın kaç eşit parçaya bölündüğünü izle.",
     "experiments": [
       {
-        "title": "Tek geçiş",
-        "predict": "“Sayılan tam çevrim” için 1 seçildiğinde çevrim başına süre hata sınırı için hangi değeri beklersin?",
-        "do": "“Sayılan tam çevrim” sürgüsünü ilk konuma (1) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Süre değerlendirmesi sırasıyla okunduğunda hata sınırı (s) için tabloda şu değerler görülür: Tek çevrim → 0,2 s, Çevrim başına → 0,2 s. Hesabın sonucu 0,2 s.",
-        "explain": "Dört tura bölünen 0,2 saniyelik sınır tur başına 0,05 saniye verir. On tur için toplam okuma 18,4 s olsun. Tur başına ortalama 18,4/10 = 1,84 s'dir. Toplam sürenin ±0,2 s sınırı ortalamaya ±0,02 s olarak geçer. Disk hız değiştiriyorsa bu değer bütün aralığın ortalamasıdır."
+        "id": "deney-tek-gecis",
+        "title": "Tek tam dönüş",
+        "predict": "Sarkaç bir kez sağ uca dönünce toplam hata sınırı ile çevrim başına sınır arasında fark olur mu?",
+        "do": "Sayıyı 1’e getir. Başlangıç işaretiyle ilk dönüşün bir aralık oluşturduğunu doğrula.",
+        "observe": "İki sınır da 0,2 saniye. Tek aralık bütün payı alıyor.",
+        "explain": "Süreyi bir kez ölçtün ve bir çevrime böldün. Paylaşılacak başka çevrim yok."
       },
       {
-        "title": "Çevrimleri birleştir",
-        "predict": "Sayılan tam çevrim 1 yerine 8 olduğunda çevrim başına süre hata sınırı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (1) oku. Ardından 8 seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Çevrim başına süre hata sınırı ilk ayarda 0,2 s, 8 seçildiğinde 0,025 s. İki durumda da hesap kuralı aynı.",
-        "explain": "Toplam süreyi tur sayısına böldüğünde ortalama tur süresini bulursun. Toplam süre hatasının mutlak değeri en fazla 0,2 s ise bu ortalamadaki payı en fazla 0,2/n s olur. Göstergede bu sınırın tur sayısıyla değişimini oku."
+        "id": "deney-cevrimleri-birlestir",
+        "title": "Çevrimleri ikiye katla",
+        "predict": "Dört çevrimden sekiz çevrime geçtiğinde pay ne kadar küçülür?",
+        "do": "Önce 4, ardından 8 seç. Gösterilen iki sınırı kendi çevrim sayılarıyla çarp.",
+        "observe": "0,05 × 4 ve 0,025 × 8 aynı toplamı, 0,2 saniyeyi verir.",
+        "explain": "Yalnızca iki uçta zamanlama yaptın. Sabit toplamı iki kat fazla aralığa böldüğünde her pay yarılanır."
       },
       {
-        "title": "Uzun dizide zamanlama",
-        "predict": "“Sayılan tam çevrim” için 20 seçildiğinde elde edeceğin çevrim başına süre hata sınırı hangi varsayıma bağlı kalır?",
-        "do": "“Sayılan tam çevrim” sürgüsünde 20 seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "20 ayarında çevrim başına süre hata sınırı 0,01 s olarak okunur. Başlangıç ayarındaki gösterge 0,025 s idi.",
-        "explain": "Buradaki 0,2 s bütün zaman aralığının hata sınırıdır. İki düğme basışı için ayrı ayrı verilen sınırlar doğrudan bunun yerine konamaz. Tur sayısını yanlış saymak veya diskin yavaşlaması başka bir sorundur."
+        "id": "deney-uzun-dizide-zamanlama",
+        "title": "Bir işaret fazla",
+        "predict": "Yirmi çevrim için başlangıçla birlikte kaç sağ uç işareti beklemelisin?",
+        "do": "Sürgüyü 20’ye getir. Aralık sayısına bir başlangıç noktası ekle.",
+        "observe": "Yirmi aralık için yirmi bir işaret gerekir. Çevrim başına sınır 0,01 saniyedir.",
+        "explain": "Yalnızca yirmi işarette durursan on dokuz çevrim ölçmüş olursun. Yanlış sayıyı düzeltmeden daha hassas bir kronometre kullanmak yetmez."
       }
     ]
   },
   "wow": [
     {
-      "title": "Çevrim ve başlangıç değeri",
-      "body": "“Sayılan tam çevrim” için 1 seçildiğinde çevrim başına süre hata sınırı 0,2 s. Dört tura bölünen 0,2 saniyelik sınır tur başına 0,05 saniye verir."
+      "title": "İki gecikme birbirini silebilir",
+      "body": "Başlatma da durdurma da 0,1 saniye gecikirse süre farkı değişmez. Bu yüzden iki gecikmeyi doğrudan toplamak gerçekleşen hatayı vermez."
     },
     {
-      "title": "Periyot ve karşılaştırma",
-      "body": "On tur için toplam okuma 18,4 s olsun. Tur başına ortalama 18,4/10 = 1,84 s'dir. Toplam sürenin ±0,2 s sınırı ortalamaya ±0,02 s olarak geçer. Disk hız değiştiriyorsa bu değer bütün aralığın ortalamasıdır."
+      "title": "Sayım hatası",
+      "body": "On çevrim yerine dokuz çevrim bekleyip süreyi yine ona bölersen sabit periyodu %10 küçük bulursun. Düğmeye zamanında basmak bu hatayı düzeltmez."
     },
     {
-      "title": "Hata sınırı ve yorum sınırı",
-      "body": "Buradaki 0,2 s bütün zaman aralığının hata sınırıdır. İki düğme basışı için ayrı ayrı verilen sınırlar doğrudan bunun yerine konamaz. Tur sayısını yanlış saymak veya diskin yavaşlaması başka bir sorundur."
+      "title": "Eğrinin iki tepesi",
+      "body": "Açı eğrisinde bir sağ uçtan sonraki sağ uca bir periyot geçer. Oysa hızın büyüklüğü bu sürede iki kez en büyük değerine ulaşır. Neyi izlediğini seçmek sayımı değiştirir."
     }
   ],
   "worked": {
-    "title": "Bir Çevrimi Çok Çevrim Üzerinden Ölçmek · hesabı kur",
-    "prompt": "Çevrimleri birleştir. Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
+    "title": "On bir tepe, kaç tam çevrim?",
+    "prompt": "İlk ve son tepe arasında 16,4 saniye ölçtün. İkisi de dâhil 11 tepe saydın. Toplam süre hatası en fazla 0,2 saniyeyse ortalama periyodun aralığı nedir?",
     "steps": [
-      "On tur için toplam okuma 18,4 s olsun.",
-      "Tur başına ortalama 18,4/10 = 1,84 s'dir.",
-      "Toplam sürenin ±0,2 s sınırı ortalamaya ±0,02 s olarak geçer.",
-      "Disk hız değiştiriyorsa bu değer bütün aralığın ortalamasıdır."
+      "11 tepe 10 tam aralık oluşturur. Ortalama süre 16,4 / 10 = 1,64 saniye.",
+      "Toplam sürenin alt sınırı 16,2, üst sınırı 16,6 saniye.",
+      "İki ucu da 10’a böl. 1,62 ile 1,66 saniye arasındaki her değer bu gözlemle uyumludur."
     ],
-    "result": "Toplam zaman aralığına ait sabit hata sınırı, n tam çevrime bölündüğünde çevrim başına 1/n oranında küçülür."
+    "result": "Ortalama periyot 1,64 ± 0,02 saniye. Buradaki ± işareti varsaydığımız hata sınırını gösteriyor."
   },
   "misconceptions": [
     {
-      "myth": "On tur saymak her türlü ölçüm hatasını onda bire indirir.",
-      "truth": "Dört tura bölünen 0,2 saniyelik sınır tur başına 0,05 saniye verir. Toplam süre tekil turların sürelerinin toplamıdır ve bölümü aritmetik ortalamadır."
+      "myth": "Yirmi çevrim her türlü hatayı yirmiye böler.",
+      "truth": "Sabit toplam zamanlama hatası bu şekilde küçülür. Saatin sürekli %1 hızlı çalışması gibi oransal bir hata bu işlemden sonra da kalır."
     },
     {
-      "myth": "Toplamı bölmek her turun hızını ayrı ayrı verir.",
-      "truth": "Buradaki 0,2 s bütün zaman aralığının hata sınırıdır. İki düğme basışı için ayrı ayrı verilen sınırlar doğrudan bunun yerine konamaz. Tur sayısını yanlış saymak veya diskin yavaşlaması başka bir sorundur."
+      "myth": "İlk tepeden onuncu tepeye on çevrim vardır.",
+      "truth": "İlk tepe başlangıç işaretidir. Onuncuya kadar geçen dokuz aralığı bir çizgi üzerinde sayabilirsin."
     }
   ],
   "glossary": [
@@ -161,12 +180,12 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
     {
       "href": "bilimsel-yontem-olcme-ve-belirsizlik.html",
       "title": "Bilimsel Yöntem ve Ölçme",
-      "why": "Çevrim ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Bir hata sınırı ile standart belirsizliğin hangi soruları yanıtladığını karşılaştır."
     },
     {
       "href": "sayisal-analiz.html",
       "title": "Sayısal Analiz",
-      "why": "Periyot yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Adım sayısının artmasıyla biriken hesap hatalarını incele."
     }
   ],
   "sources": [

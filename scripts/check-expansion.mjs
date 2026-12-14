@@ -114,7 +114,6 @@ async function checkModel(lab, round) {
 const numericExamples = {
   "ayni-ortalama-farkli-yayilim": [2, "[data-result]", "1,4142 dk"], // 10,11,12,13,14: varyans 2
   "sonlu-evren-duzeltmesi": [8, "[data-result]", "0 puan"], // Evrenin tamamı gözlendi.
-  "sayisal-gostergenin-kuantalama-araligi": [3, "[data-result]", "0,0289 mm"], // 0,1/√12
   "es-yukselti-cizgilerinden-arazi-kesiti": [0, "[data-result]", "40 %"], // 40 m / 100 m
   "havza-hidrograflari": [4, "[data-reading]", "Hızlı havza 0 m³/s · Yavaş havza 0,556 m³/s"],
   "sefer-araligi-ve-bekleme": [2, "[data-reading]", "Eşit aralıklı hat 5 dk · Kısa ve uzun aralıklı hat 6,25 dk"],
@@ -127,7 +126,9 @@ const numericExamples = {
 };
 
 async function checkIndependentExample(lab, slug) {
-  if (["eslestirilmis-farklar-ve-kimlik", "ibre-ve-cetvelde-paralaks", "terazi-kollarini-degistirme"].includes(slug)) {
+  if (["eslestirilmis-farklar-ve-kimlik", "ibre-ve-cetvelde-paralaks", "terazi-kollarini-degistirme",
+    "ortanca-mutlak-sapma", "kume-ici-benzerlik-ve-etkin-buyukluk",
+    "sayisal-gostergenin-kuantalama-araligi", "cok-cevrimde-sure-olcumu"].includes(slug)) {
     const select = async value => {
       await lab.locator("input[type=range]").evaluate((input, v) => {
         const settings = JSON.parse(input.closest("section").querySelector('script[type="application/json"]').textContent);
@@ -143,7 +144,37 @@ async function checkIndependentExample(lab, slug) {
       })), "Çizimdeki sayılar ve birimler görünür olmalı");
       return lab.locator("tbody td").allTextContents();
     };
-    if (slug === "eslestirilmis-farklar-ve-kimlik") {
+    const chart = lab.locator("[data-plot]");
+    if (slug === "ortanca-mutlak-sapma") {
+      for (const length of [11, 12, 15, 20, 30, 50]) {
+        await select(length);
+        assert.deepEqual((await chart.locator("text").allTextContents()).slice(-5),
+          ["0", "1", "1", "2", String(length - 9)]);
+        assert.equal(await lab.locator("[data-result]").textContent(), "1 mm");
+      }
+    } else if (slug === "kume-ici-benzerlik-ve-etkin-buyukluk") {
+      for (const rho of [0, 0.05, 0.1, 0.2, 0.4, 0.5, 0.6, 0.8, 1]) {
+        const [actual, effective] = await select(rho);
+        assert.equal(actual, "100");
+        assert(Math.abs(Number(effective.replace(",", ".")) - 100 / (1 + 4 * rho)) < 0.0001);
+        assert.equal(await chart.locator("circle").count(), 105, "20 sınıf ve büyütülmüş beş öğrenci");
+      }
+    } else if (slug === "sayisal-gostergenin-kuantalama-araligi") {
+      for (const step of [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1]) {
+        const values = await select(step);
+        assert.equal(await chart.locator("rect").count(), new Set(values).size, "Her ayrı okumaya tek kutu");
+        if (step === 0.1) assert.equal(await lab.locator("[data-result]").textContent(), "0,0289 mm");
+        if (step === 0.2) assert.deepEqual(values, ["10,2 mm", "10,2 mm", "10,4 mm", "10,4 mm"]);
+        if (step === 1) assert.deepEqual(values, Array(4).fill("10 mm"));
+      }
+    } else if (slug === "cok-cevrimde-sure-olcumu") {
+      for (const cycles of [1, 2, 4, 5, 8, 10, 15, 20]) {
+        await select(cycles);
+        assert.equal(await chart.locator("rect").count(), cycles);
+        const error = await lab.locator("[data-result]").textContent();
+        assert(Math.abs(parseFloat(error.replace(",", ".")) - 0.2 / cycles) < 0.0001);
+      }
+    } else if (slug === "eslestirilmis-farklar-ve-kimlik") {
       assert.deepEqual(await select(1), ["7 puan", "7 puan", "7 puan", "-13 puan"]);
       assert.match(await lab.locator("[data-comparison]").textContent(), /D ile/);
       assert.deepEqual(await select(0), Array(4).fill("2 puan"));

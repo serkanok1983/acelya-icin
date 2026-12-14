@@ -1,18 +1,30 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["elektrostatik"] = {
   slug: "elektrostatik",
-  predict: "Deneme yükü çemberin sağ ucuna geldiğinde beyaz toplam alan oku nereye bakar?",
+  predict: "Sarı nokta çemberin sağ ucuna geldiğinde beyaz toplam alan oku hangi yöne bakacak? Daha yakın olan kaynak bu sonucu nasıl etkiler?",
   transfer: {
-    prompt: "Eşit büyüklükte iki pozitif yükün tam ortasına küçük bir pozitif yük koydun. İlk anda kuvvet sıfırsa buradan sonsuza giderken potansiyel enerji değişir mi?",
-    answer: "Ortada iki elektrik alan zıt yönlerde olduğundan birbirini götürür. Potansiyeller ise aynı işaretle toplanır. Kaynak yükler sabitken deneme yükünü sonsuza taşırsan potansiyel enerjisi azalır."
+    prompt: "Sağ uçta sol kaynak +q, sağ kaynak −q iken toplam alan sola yöneliyor. İki kaynağın konumunu değiştirmeden sol yükü kaç katına çıkarırsan alan sıfır olur?",
+    answer: "Soldaki kaynak iki kat uzakta olduğundan eşit yükle dörtte bir büyüklükte alan üretir. +4q seçersen +4/4² ile −1/2² birbirini götürür. Bu noktada alan sıfırdır. Potansiyel katkılarında uzaklığın birinci kuvveti yer aldığından toplam potansiyel sıfır olmaz."
   },
   title: "Elektrostatik: Alan, Potansiyel ve Akı",
   field: "Fizik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Sıfır voltluk bir noktada elektrik kuvveti olabilir. Noktasal yüklerden küresel yüzeylere geç; alanı, potansiyeli ve akıyı ayrı ayrı hesapla.",
-  hook: "Eşit büyüklükte bir artı ve bir eksi yükün tam ortasına küçük bir artı yük koy. Potansiyel göstergesi sıfırı gösteriyor: küçük yük kuvvetsiz mi kalır? İki kaynak da onu aynı yöne itip çekebilir.",
-  bigIdea: "Elektrik alanı, birim pozitif yük başına düşen kuvveti gösterir. Potansiyel farkı, yük başına düşen potansiyel enerji değişimidir. Kapalı bir yüzeyden geçen net elektrik akısı ise yüzeyin içinde kalan net yükle orantılıdır.",
+  tagline: "İki yükün alan oklarını uç uca ekle. İşaretlerden birini değiştirdiğinde toplam alan hangi noktada yön değiştiriyor?",
+  moments: {
+    "Zıt işaretli": {
+      "at": 333,
+      "question": "İki ok ters yönlüyken toplam neden sola bakıyor? Hangi uzaklığı kullandın?",
+      "description": "Sol uçta yakındaki pozitif yükün oku sola, uzaktaki negatif yükün oku sağa bakar."
+    },
+    "Aynı işaretli": {
+      "at": 333,
+      "question": "İki alan oku burada neden birbirini güçlendiriyor? Sağ uca geçince ikisi de nasıl değişir?",
+      "description": "Sol uçta iki pozitif yükün katkısı da sola yönelir."
+    }
+  },
+  hook: "Solda artı, sağda eksi bir yük var. Tam ortada küçük bir artı yükü bırakırsan sağa doğru hızlanır. Peki aynı denemeyi iki kaynağın da sağında yaparsan ne olur? Ölçüm noktasının yerini değiştirmek, kuvvetin yönünü nasıl tersine çevirebilir?",
+  bigIdea: "İki yükün ortasında iki kaynağa da aynı uzaklıktasın. Çemberin sağ ucunda sağdaki kaynağa iki kat daha yakınsın. Eşit büyüklükteki noktasal yükler için bu, dört kat alan demek. Önce her okun yönünü bul, sonra <strong>işaretli bileşenleri</strong> topla.",
   story: [
     "Richard Feynman, <em>Fizik Dersleri</em>'nin elektrostatik benzetmeler bölümünde bir lastik zarın biçimiyle elektrik potansiyelini yan yana koyar. Sabit gerilimli zarın küçük eğimleri için yükseklik, iki boyutlu bir potansiyelin matematiğini paylaşabilir. Yüksekliği bilmek ile eğimi bilmek aynı şey değildir: düz ama yüksek bir bölgede eğim sıfır olabilir; seçtiğin sıfır seviyesinden geçen eğik bir yerde ise eğim sıfır değildir.",
     "Bu benzetmenin sınırı da öğreticidir. Sayfadaki düz çizim, üç boyutlu noktasal yük alanının bir kesitidir; iki boyutlu zar problemiyle aynı fiziksel sistem değildir. Burada potansiyel 1/r, alanın büyüklüğü 1/r² ile değişir. Bir resmin iki boyutlu olması, hesaplanan alanın iki boyutlu olduğu anlamına gelmez.",
@@ -26,8 +38,8 @@ window.ACELYA_DIGEST["elektrostatik"] = {
       formulaNote: "d kaynaktan P'ye gider. Alan N/C, kuvvet N birimindedir. Sayfa ε₀ için CODATA 2022 merkez değeri 8,8541878188 × 10⁻¹² F/m kullanır; sabitin ölçüm belirsizliğini hesaplara yaymaz.",
     },
     {
-      heading: "Vektörleri ve skalerleri ayrı topla",
-      body: "Birden fazla yükte alanın x, y ve z bileşenleri ayrı ayrı toplanır; büyüklükler doğrudan toplanmaz. Potansiyel ise işaretli bir skaler toplamdır. Dipolün ortasında artı ve eksi yüklerin potansiyelleri birbirini götürürken alanları aynı yöne bakar. Referans burada V(∞) = 0'dır. Her potansiyele aynı sabiti eklemek alanı ve potansiyel farklarını değiştirmez; bir test yükünün potansiyel enerjisi U = qₜV'dir.",
+      heading: "Aynı yükler, iki ayrı ölçüm noktası",
+      body: "Kaynakları merkezden birer birim uzağa koy. Soldaki +q ve sağdaki −q olsun. Ortada artı yükten uzaklaşan ok ile eksi yüke yaklaşan ok sağa bakar. Potansiyel katkılarıysa işaretleri ters olduğu için birbirini götürür. Şimdi merkezin üç birim sağına geç. Artı yük dört, eksi yük iki birim uzakta kalır. Uzak kaynağın alanına bir birim dersen yakın kaynak dört birim verir. Sağı artı alarak +1 − 4 = −3 bulursun. Bu kez alan sola dönmüştür. Çemberin diğer noktalarında yatay ve düşey bileşenleri ayrı ayrı topla. Potansiyel içinse yön oku çizmen gerekmez. V(∞) = 0 seçtiğimizde her kaynağın işaretli kq/r değerini toplarsın.",
       formula: "<span class=vec>E</span>(P) = Σ kqᵢ<span class=vec>d</span>ᵢ/rᵢ³; V(P) = Σ kqᵢ/rᵢ; ΔU = qₜΔV",
       formulaNote: "Sıfır olmayan ideal noktasal yükün kendi konumunda bu ifadeler tanımsızdır. Ekran bu tekilliği yapay bir sonlu değere yuvarlamaz.",
     },
@@ -62,10 +74,10 @@ window.ACELYA_DIGEST["elektrostatik"] = {
       },
       {
         title: "Sıfır voltun eğimini ölç",
-        predict: "Dipolün ortasında V = 0 iken alan ne olabilir? h'yi yarıya indirdiğinde merkezi farkın hatasında nasıl bir değişim beklersin?",
+        predict: "İki yükün tam ortasında potansiyel sıfır. Biraz sola ve sağa gittiğinde hangi tarafta pozitif değer okuyacaksın? Buradan alanın yönünü çıkarabilir misin?",
         do: "<strong>Potansiyelin eğimi</strong> sekmesini <strong>Sıfırla</strong>: sol +q / sağ −q = 1 nC, a = 1 m, P = (0; 0), h = 0,1 m. Tablodaki x satırını ve hata kartlarını oku. <strong>Merkezi fark adımı h / m</strong> menüsünü 0,05 yap; merkez konumunu koru.",
         observe: "V = 0, analitik |E| = 17,9751 N/C. h = 0,1 için x örneklerinde V(−h) = +1,8157 V, V(+h) = −1,8157 V; sayısal Eₓ = 18,1567 N/C. Hata(h) 0,181567, Hata(h/2) 0,04505 N/C; oran 4,0303. h = 0,05 seçilince hatalar 0,04505 ve 0,011241 N/C, oran 4,0075 olur.",
-        explain: "Merkezde iki potansiyel birbirini götürür, iki alan +x yönünde toplanır. Bu özel konumda, 0 &lt; h &lt; a için merkezi farkın tam aritmetik çarpanı Eₓ,h/Eₓ = 1/[1 − (h/a)²]'dir; oran bu yüzden dörde yaklaşır. Tek bir küçük hata ya da oran, bütün uzay için doğruluk garantisi vermez.",
+        explain: "Sağa ilerledikçe potansiyel azalıyor. Eₓ = −dV/dx olduğundan alan sağa bakar. Örneğin (1,8157 − (−1,8157))/0,2 ≈ 18,16 N/C. Adımı yarıya indirmek hatayı yaklaşık dörtte bire düşürür. Bu karşılaştırma merkezde yapıldı. Animasyonun sonundaki sarı nokta ise her iki kaynağın sağındadır.",
       },
       {
         title: "İçerilen yükü ve yüzey hesabını ayır",
@@ -87,6 +99,14 @@ window.ACELYA_DIGEST["elektrostatik"] = {
     { title: "Alan sıfırken potansiyel sıfır olmak zorunda değil", body: "Yükten alana sekmesinde iki yükü +2 nC, a = 1 m ve P = (0; 0) yap. Vektörler birbirini götürür: E = 0. Potansiyeller ise toplanır: V = 35,9502 V. Bu, dipolün V = 0 ve E ≠ 0 olan merkezinin tamamlayıcı örneğidir; sıfır alan tek başına kararlı dengeyi de kanıtlamaz." },
     { title: "Kürenin merkezinde alan yok, potansiyel daha yüksek", body: "Düzgün hacim modeli, Q = 4 nC ve R = 1 m için r/R'yi 0 yap: E = 0, V = 53,9253 V. Yüzeyde V = 35,9502 V'dir; merkez değeri bunun 3/2 katıdır. İçerideki potansiyel parabolü merkezde yatay teğete sahiptir. Potansiyelin değeriyle eğiminin farklı bilgiler taşıdığı bir kez daha görülür." },
     { title: "Sıfır akı, kusursuz yüzey ağı demek değil", body: "Varsayılan kabuğun içinde akı her ağda 0 çıkar; çünkü her örnekte E = 0'dır. Buna rağmen 16×32 ağın yüzey alanı hatası %0,1608'dir. Sıfırla çarpılan hatalı bir alan toplamı da sıfır verir. Bu yüzden laboratuvar akı hatasının yanında alan hatasını ayrıca gösterir; referans akı sıfırken bağıl akı hatasına yüzde 0 atamaz." },
+  ],
+  reasoning: [
+    {
+      "title": "Aynı yön hangi bilgiyi gizler?",
+      "example": "Bir gözlemci çemberin sol ucunda yalnızca beyaz okun sola baktığını görüyor. Soldaki kaynak pozitif. İki kaynağın yük büyüklükleri eşit.",
+      "prompt": "Sağdaki kaynağın işaretini yalnızca bu gözlemle belirleyebilir misin? Okun uzunluğu nasıl yardımcı olur?",
+      "model": "Soldaki kaynak dört birim sola katkı yapar. Sağdaki negatifse bir birim sağa, pozitifse bir birim sola katkı yapar. Toplam her iki durumda da sola bakar. Aynı ölçekte üç birimle beş birimi ayırt edebilirsen işareti bulabilirsin."
+    }
   ],
   worked: {
     title: "Düzgün kürenin içinde potansiyeli integralle bul",

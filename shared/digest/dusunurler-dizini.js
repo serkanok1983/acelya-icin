@@ -5,16 +5,28 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 20,
-  "tagline": "Felsefe tarihi, iktisat, sosyal bilimler ve siyaset kuramında düşünürleri ad, kavram veya dönemle ara. İlgili dersin savına doğrudan git.",
-  "hook": "İbn Sînâ’yı başka bir kitapta Avicenna adıyla görebilirsin. Bir metni bulmak ve ona yönelen düşünceyi anlamak için iki adı aynı iz üzerinden aramayı dene.",
-  "predict": "İlk top diğerine dokunurken ikinci top çoktan hareket etmiş olacak mı?",
-  "transfer": {
-    "prompt": "Bir dizinde iki düşünürün de “özgürlük” başlığında yer aldığını gördün. Aynı şeyi savunup savunmadıklarını anlamak için metinlerden hangi iki cümleyi ararsın?",
-    "answer": "Her metinden önce özgürlüğün hangi koşulda mümkün olduğunu söyleyen bir cümle seç. Ardından yazarın o koşulu niçin gerekli gördüğünü açıklayan cümleyi bul. Ortak bir başlığın altında birbirleriyle çatışan gerekçeler çıkabilir."
+  "tagline": "İki topun hareketini kare kare izle. Olayların sırası bir neden öne sürmek ya da bir açıklamayı elemek için ne kadar yeterli?",
+  "moments": {
+    "Temastan sonra": {
+      "at": 500,
+      "question": "Bu kare çarpışma yorumuyla uyumlu. Nedenini kesinleştirmek için hangi ek gözlemi isterdin?",
+      "description": "Açık renkli top kesikli çizgide turuncu topa değiyor. Turuncu top hâlâ ilk çemberinde."
+    },
+    "Temastan önce": {
+      "at": 500,
+      "question": "Başlangıç çemberiyle turuncu top arasındaki uzaklık hangi açıklamayı eliyor?",
+      "description": "Açık renkli top çizgiye geldiğinde turuncu top çoktan sağa ilerlemiş. Arada boşluk var."
+    }
   },
-  "bigIdea": "Dizin bir sorudan ilgili savı bulmaya yardım eder. Bir düşünürü anlamak için metin, gerekçe ve ona yönelen itiraz ayrı ayrı okunabilir.",
+  "hook": "Bir top ötekine değiyor. Turuncu top hareket ediyor. Bu iki cümleyi “İlk top ikincisini harekete geçirdi” diye birleştirirken görüntüye ne ekledin? Sorunu bir arama sözcüğüne çevir. Dizin seni hangi düşünürlere götürüyor?",
+  "predict": "Açık renkli top kesikli çizgiye ulaştığında turuncu top hâlâ başlangıç yerinde mi olacak? Hareketin başlangıcını hangi izden anlayacaksın?",
+  "transfer": {
+    "prompt": "Bir dizinde “özgürlük” iki farklı düşünürün kartında görünüyor. Biri “Bir kişi ne zaman özgürdür?”, diğeri “Özgürlüğü hangi kurumlar korur?” diye soruyor. Bu iki kartı bir tartışmanın karşıt tarafları sayabilir misin?",
+    "answer": "İlk soru bir ölçüt arıyor, ikincisi o ölçütü sağlayabilecek düzenlemeleri araştırıyor olabilir. Her metinde önce özgürlüğün ne anlama geldiğini bulur, sonra aynı durum hakkında iki yazarın ne söylediğini karşılaştırırım. Ancak o zaman bir görüş ayrılığından söz edebilirim."
+  },
+  "bigIdea": "Bir düşünürün adını bilmeden de yola çıkabilirsin. Topların hareketi hakkında sorduğun “Neden?” sorusu seni <strong>nedensellik</strong> başlığına, oradan Hume’un tümevarım tartışmasına götürür. Dizin sana yolu gösterir. Bir iddiaya nasıl varıldığını anlamak için gerekçeyi metinde bulman gerekir.",
   "story": [
-    "Bir düşünür farklı alfabe ve yayın geleneklerinde başka adlarla yer alabilir. Dizin yaygın adları aynı kişide toplar. Locke örneğinde bilgi ve siyasi rıza farklı derslerde ele alınır. Adı aradığında iki bağlantıyı da görürsün. Bir kavram yazdığında karta o kavramın işlendiği ders bağlantısı kalır.",
+    "İki okur aynı olayı araştırıyor. Biri önceden duymuş olduğu Hume adını yazıyor. Öteki “nedensellik” sözcüğünü arıyor ve Gazâlî’ye de rastlıyor. Aynı konuya nasıl farklı sorularla yaklaşılabileceğini ikinci okurun arama yolu gösteriyor. Adla arayan ise bir düşünürün farklı derslerde hangi yönleriyle ele alındığını görebiliyor.",
     "Dönem filtresi ders bağlantısının tarihsel bağlamıyla çalışır. Örneğin İbn Haldun ve Toynbee aynı tarih felsefesi dersinde incelenir ve farklı dönemler altında bulunabilir. Kronoloji metinlerin sırasını verir. Etkiyi açıklamak için metni, aracılık eden kaynakları ve tarihsel koşulları birlikte incelemek gerekir."
   ],
   "core": [
@@ -28,7 +40,11 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
     },
     {
       "heading": "Metne ve gerekçeye git",
-      "body": "Bir bağlantı açıldığında argüman haritasındaki ilgili sav seçilmiş gelir. Metin ve bağlam satırını, savın gerekçesinden ayır. İtirazı açmadan önce savın zayıf kaldığını düşündüğün öncülü kendin belirlemeye çalış."
+      "body": "Dizinde Hume’un kartındaki Empiristler bağlantısını aç. “Hume ve tümevarım” seçili gelir. <strong>Gözlem</strong> cümleni geçmiş zamanda yaz. Örneğin gördüğün üç çarpışmada da duran top hareket etti. Ardından cümleni gelecek zamana çevir. Dördüncü çarpışmada da aynı hareketi bekliyorsun. Bu iki cümle arasında bir varsayım var. İlgili koşullar aynı kaldığında geçmişte gözlediğin düzenin süreceğini kabul ediyorsun. Hume’un sorduğu, bu geçişi neye dayandırdığımız."
+    },
+    {
+      "heading": "Bir tek kare neyi dışlar?",
+      "body": "Turuncu top daha temas olmadan hareket ediyorsa bu hareketin başlangıcını sonraki bir çarpışmaya bağlayamazsın. Ters sırada ise çarpışma açıklaması kayda uyar. Bu iki akıl yürütmenin gücü farklıdır. Birincisinde belirli bir açıklamayı eledin. İkincisinde ise açıklamanla uyuşan bir örnek buldun. Şimdi dizine dönüp başka bir düşünürün aynı konuya hangi örnekle yaklaştığını araştırabilirsin."
     }
   ],
   "lab": {
@@ -42,17 +58,17 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
       },
       {
         "title": "Dönem aralığı",
-        "predict": "Nedensellik seçildiğinde yalnız bir düşünür kalır mı?",
-        "do": "‘nedensellik’ yaz ve dönemi sırayla Orta Çağ ile Erken Modern Felsefe seç.",
-        "observe": "Orta Çağ filtresi Gazâlî’yi, erken modern filtre Hume’u gösterir.",
-        "explain": "Benzer bir kavram, farklı zaman ve soru bağlamlarında ele alınabilir."
+        "predict": "“Nedensellik” aramasında dönemi değiştirirsen hem düşünür hem de tartışılan örnek değişir mi?",
+        "do": "Düşünür veya kavram alanına “nedensellik” yaz. Önce Orta Çağ, ardından Erken Modern Felsefe dönemini seç. İki bağlantının açtığı savları ayrı ayrı oku.",
+        "observe": "Orta Çağ filtresiyle Gazâlî’nin pamuğa ilişkin örneğine, Erken Modern Felsefe filtresiyle Hume’un tümevarım tartışmasına ulaşırsın.",
+        "explain": "Ortak sözcük iki metni yan yana getirir. Yazarların aynı iddiayı savunup savunmadığını araştırmak için her birinin örnekten nasıl sonuç çıkardığını kendi sözlerinle anlat."
       },
       {
         "title": "Savı bul",
-        "predict": "Bir kişinin kartı, birden fazla yaklaşım içeren derste doğru sava nasıl gider?",
-        "do": "Hume’u ara ve Empiristler bağlantısını aç. Sav veya yaklaşım alanına bak.",
-        "observe": "Hume ve tümevarım seçili gelir. İtiraz ve olası yanıtı açarak savın sınırını görebilirsin.",
-        "explain": "Dizin bir kişiden, ders içindeki tartışma ve gerekçeye geçiş sağlar."
+        "predict": "Bir çarpışmanın görüntüsü, bir sonraki çarpışmaya ilişkin beklentinin hangi bölümünü açık bırakır?",
+        "do": "Hume kartından Empiristler dersine geç. Savı okurken bir kâğıda “Şimdiye kadar…” ve “Bir dahaki sefere…” diye başlayan iki cümle yaz.",
+        "observe": "Geçmiş kaydına bakıp birinci cümleyi denetleyebilirsin. İkincisindeki olayı henüz izlemedin.",
+        "explain": "Düzenin süreceğini geçmişte sürmüş olmasıyla savunursan tartışılan geçişi gerekçenin içinde yeniden kullanmış olursun. Bu güçlük, tümevarımın pratikte işe yarayıp yaramadığı sorusundan ayrılır."
       },
       {
         "title": "Bir kişi, iki ders",
@@ -65,8 +81,8 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
   },
   "wow": [
     {
-      "title": "Bir kavram çeşitli çağlarda",
-      "body": "Nedensellik farklı dönem derslerinde görünür. Ortak ad, ele alınan sorunun aynı olduğunu garanti etmez."
+      "title": "Yönü tersine çevir",
+      "body": "“Nedensellik” sözcüğünden Hume’a ulaştın. Şimdi Hume kartını, “tümevarım” yazarak yeniden bul. Tek kart iki soruyu birbirine bağlayabilir. Olayların sırasını gözlemekle ileride ne olacağını söylemek arasında nasıl bir ilişki var?"
     },
     {
       "title": "Geriye doğru okuma",
@@ -78,14 +94,14 @@ window.ACELYA_DIGEST["dusunurler-dizini"] = {
     }
   ],
   "worked": {
-    "title": "Kavram ve dönem",
-    "prompt": "Nedensellik konusunda erken modern bir örneğin gerekçesini nasıl bulursun?",
+    "title": "Bir kayıttan gelecek zamana",
+    "prompt": "Üç çekimde de duran top temastan hemen sonra harekete geçti. Bir arkadaşın “Dördüncü çekimin sonunu görmeme gerek yok” diyor. Dizin yardımıyla bu güvenin gerekçesini nasıl araştırırsın?",
     "steps": [
-      "Arama alanına ‘nedensellik’ yaz ve dersin dönemini Erken Modern Felsefe seç.",
-      "Hume kartındaki derse geç. Gözlenen olaylar ile gelecek iddiasını ayır.",
-      "İtirazı aç ve yöntemin hangi başarısına başvurulduğunu incele."
+      "“Nedensellik” sözcüğünü ara. Dönemi Erken Modern Felsefe seçip Hume’un kartındaki bağlantıya git.",
+      "İlk üç kayıtta gördüğün şeyleri say. Dördüncü kaydın sonucu bu sayımın içinde mi?",
+      "Dördüncü olayın önceki üçüyle ilgili yönlerden benzer olacağını varsaydığını yaz. Şimdi bu varsayımı hangi gerekçeyle savunduğunu sor."
     ],
-    "result": "Dizindeki Hume kartı bizi düzenli gözlemlerden gelecek hakkında nasıl sonuç çıkardığımız sorusuna götürür. Kartın dönem etiketi aramayı daraltır. Felsefi gerekçeyi sınamak için derste geçmiş tekrarların hangi ek varsayımla yarına taşındığını belirlemek gerekir."
+    "result": "Üç kaydın düzeni dördüncüye ilişkin bir beklenti doğuruyor. Dördüncü kayda ilişkin kesinlik iddiası ise aynı düzenin süreceği varsayımına dayanıyor. Dizin bizi bu geçişin tartışıldığı sava ulaştırdı."
   },
   "misconceptions": [
     {

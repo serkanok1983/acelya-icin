@@ -1,94 +1,112 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ortanca-mutlak-sapma"] = {
-  "predict": "En uzun parçayı değiştirdiğinde ortadaki mutlak sapma da değişecek mi?",
+  "predict": "Son parça uzadığında hangi uzaklık sıra değiştirecek? Sıraladığın beş uzaklığın üçüncüsü kaç milimetre olacak?",
   "transfer": {
-    "prompt": "Beş teslimat 8, 9, 10, 11 ve 12 dakika sürdü. Bütün teslimatlara beşer dakika eklense ortanca ile ortanca mutlak sapma nasıl değişir?",
-    "answer": "Ortanca 10 dakikadan 15 dakikaya çıkar. Her süre kendi ortancasıyla aynı miktarda kaydığı için mutlak uzaklıklar hâlâ 2, 1, 0, 1 ve 2 dakikadır. Bu uzaklıkların ortancası yine 1 dakikadır."
+    "prompt": "Beş süreden dördü 6, 8, 10 ve 11 dakika. Son süre 11 dakikadan 18 dakikaya çıkıyor. Ortanca mutlak sapma bu kez sabit kalır mı?",
+    "answer": "Ortanca iki durumda da 10. İlk sıralı uzaklıklar 0, 1, 1, 2, 4 iken son durumda 0, 1, 2, 4, 8 olur. Üçüncü uzaklık 1’den 2 dakikaya çıkar. Son ölçüm zaten en büyük değer olsa da merkeze uzaklığı başlangıçta küçük olabilir."
   },
   "slug": "ortanca-mutlak-sapma",
   "title": "Ortanca Mutlak Sapma",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir cetvel okuması yanlış yazılırsa yayılımın her özeti aynı ölçüde mi etkilenir? Değişen kaydı ortancaya olan uzaklığıyla izle.",
-  "hook": "Bir cetvel okuması yanlış yazılırsa yayılımın her özeti aynı ölçüde mi etkilenir? Değişen kaydı ortancaya olan uzaklığıyla izle.",
-  "bigIdea": "Uçtaki tek bir uzaklık büyürken ortanca uzaklık sabit kalabilir. Yayılım ölçüsünün hangi soruya yanıt verdiğini bu ayrım belirler.",
+  "tagline": "Bir parçayı uzatırken beş boyu ve merkeze uzaklıklarını ayrı ayrı sırala. Hangi ortanca neden yerinde kalıyor?",
+  "moments": {
+    "18 mm": {
+      "at": 520,
+      "question": "Parçaların ortancası 9 mm iken uzaklıkların ortancası neden 1 mm? Yeniden sıraladığın değerler hangileri?",
+      "description": "Boylar 7, 8, 9, 10 ve 18 mm. Uzaklıklar aynı sırayla 2, 1, 0, 1 ve 9 mm."
+    },
+    "14 mm": {
+      "at": 520,
+      "question": "Son parçanın uzaklığı 5 mm oldu. Hangi üç uzaklık sonucun değişmemesini sağladı?",
+      "description": "Son parça 14 mm. Ortancaya uzaklığı 5 mm ve iki komşu uzaklık 1 mm."
+    }
+  },
+  "hook": "Beş parçayı ölçen iki kişi yalnızca son satırda anlaşamıyor. Biri 18 mm, diğeri 50 mm yazmış. İkisinin de ortanca mutlak sapmayı 1 mm bulduğunu görünce hangisinin yanlış yaptığını söyleyebilir misin?",
+  "bigIdea": "Ortanca mutlak sapmada iki kez sıralama yaparsın. İlkinde parçaların <strong>boylarını</strong>, ikincisinde her boyun ortancaya olan <strong>uzaklığını</strong> sıralarsın. Ortadaki parça ile ortadaki uzaklık farklı şeyleri ölçer. İkisinin de birimi burada milimetredir.",
   "story": [
-    "Beş uzunluk 7, 8, 9, 10 milimetre ve onlardan daha uzun bir son parçadır. Parçaların ortancası 9 milimetrede kalır. Kalite günlüğünde tek bir büyük değerin diğer dört parçayı görünmez kılmayacağı bir yayılım özeti isteniyor.",
-    "Sabit bir MAD bütün parçaların aynı boyda yapıldığı anlamına gelmez. Özellikle tekrar eden çok sayıda ölçüm varsa MAD sıfır bile çıkabilir. Bu durumda gerçek yayılımı anlamak için en küçük, en büyük değerleri ve ölçüm çözünürlüğünü de kaydet."
+    "Kestiğin beş şeridi kısa uçları aynı hizada olacak biçimde masaya yatır. İlk dört uzunluk 7, 8, 9 ve 10 mm. Sonuncusu 12 mm. Ortadaki şeridin bittiği yere bir cetvel koy. Bir şerit bu çizgiye 1 mm kala bitiyor. Bir başkası çizgiyi 1 mm geçiyor. Hangisi ortadan daha uzakta?",
+    "Her şeritten yalnızca çizgiye kadar eksik kalan ya da çizgiyi aşan kısmı bir kâğıda aktar. Yönü artık önemsemiyorsun. Uzunlukları farklı iki şerit, bu yeni kâğıtta eşit iki iz bırakabilir. Şimdi izleri kısa olandan başlayarak diz. Ortadaki izin hangi soruya yanıt verdiğine dikkat et."
   ],
   "core": [
     {
-      "heading": "Ortanca mutlak sapma",
-      "body": "Önce her parça için 9’dan uzaklığı işaretsiz yaz. Sonra bu beş uzaklığı küçükten büyüğe diz ve ortadakini al. Baştaki ve sondaki uçların yalnız sayısı önemlidir. Bu sayfa MAD için normal dağılıma göre ölçekleme katsayısı kullanmaz."
+      "heading": "İlk sıralama merkezi verir",
+      "body": "7, 8, 9, 10 ve 18 mm ölçülerini küçükten büyüğe sırala. 9’un iki yanında ikişer ölçü var. Son parçayı daha da uzatırsan beşinci sıradan ayrılmaz. İlk sıralamada orta değer bu nedenle 9 mm kalır."
     },
     {
-      "heading": "Mutlak uzaklık",
-      "body": "Son ölçüm 30 mm iken uzaklıklar 2, 1, 0, 1 ve 21 mm. Bunları sıraladığında 0, 1, 1, 2, 21 çıkar. Ortadaki uzaklık 1 mm'dir. Beşli sıralamanın üçüncü değeri 9 olarak kalır. Değişen parça en sağdadır."
+      "heading": "İşareti neden kaldırıyoruz?",
+      "body": "Her boydan 9’u çıkarınca −2, −1, 0, 1 ve 9 elde edersin. Eksi işareti parçanın kısa tarafta olduğunu söyler. Merkezden ne kadar uzaklaştığını sorunca iki tarafı da aynı cetvelle ölçmek istersin. Bu yüzden her farkın mutlak değerini alırsın.",
+      "formula": "dᵢ = |xᵢ − ortanca(x)|"
     },
     {
-      "heading": "Dayanıklılık",
-      "body": "İkinci sıralamadaki sayılar uzunluklar arasındaki işaretsiz farklardır. Aşırı büyüyen son değer yalnız en uç uzaklığı artırır. Merkezi belirleyen üçüncü uzaklık aynı kalır. Sabit bir MAD bütün parçaların aynı boyda yapıldığı anlamına gelmez."
+      "heading": "İkinci sıralamada ne değişti?",
+      "body": "Uzaklıkları sıralayınca 0, 1, 1, 2 ve 9 mm elde edilir. Üçüncü sıradaki 1 mm, ölçümlerin en az yarısının merkeze en fazla 1 mm uzaklıkta olduğunu söyler. Burada 8, 9 ve 10 mm’lik üç parça bu koşulu sağlar.",
+      "formula": "MAD = ortanca(dᵢ)",
+      "formulaNote": "Bu derste ham ortanca mutlak sapmayı kullanıyoruz. Normal dağılımın standart sapmasını kestirmek için ek bir katsayı uygulamıyoruz."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Bir cetvel okuması yanlış yazılırsa yayılımın her özeti aynı ölçüde mi etkilenir? Değişen kaydı ortancaya olan uzaklığıyla izle.",
+    "intro": "<a href=\"#inceleme\">Şeritleri sırala</a>. İki sırada da üçüncü değeri işaretle. Son parça değiştikçe hangi sırada hangi sayı değişiyor?",
     "experiments": [
       {
-        "title": "En kısa uç farkı",
-        "predict": "“Son ölçüm” için 11 mm seçildiğinde ortanca mutlak sapma için hangi değeri beklersin?",
-        "do": "“Son ölçüm” sürgüsünü ilk konuma (11 mm) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Kayıt sırası sırasıyla okunduğunda ortancadan mutlak uzaklık (mm) için tabloda şu değerler görülür: 1 → 2 mm, 2 → 1 mm, 3 → 0 mm, 4 → 1 mm, 5 → 2 mm. Hesabın sonucu 1 mm.",
-        "explain": "Beşli sıralamanın üçüncü değeri 9 olarak kalır. Değişen parça en sağdadır. Son ölçüm 30 mm iken uzaklıklar 2, 1, 0, 1 ve 21 mm. Bunları sıraladığında 0, 1, 1, 2, 21 çıkar. Ortadaki uzaklık 1 mm'dir."
+        "id": "deney-en-kisa-uc-farki",
+        "title": "İki farklı boy, tek uzaklık",
+        "predict": "11 mm’yi seçmeden önce hangi iki parçanın uzaklığının 2 mm olacağını yazabilir misin?",
+        "do": "Son ölçümü 11 mm yap. 7 ve 11’in altındaki uzaklıkları karşılaştır.",
+        "observe": "7 ve 11’in uzaklığı 2 mm. Ortancanın iki yanında da 1 mm uzakta birer parça var.",
+        "explain": "9 − 7 = 11 − 9. Mutlak değer iki yönün farkını siler. Eşit iki uzaklık, iki parçanın da aynı boyda olduğu anlamına gelmez."
       },
       {
-        "title": "Ortancayı yeniden bul",
-        "predict": "Son ölçüm 11 mm yerine 20 mm olduğunda ortanca mutlak sapma nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (11 mm) oku. Ardından 20 mm seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Ortanca mutlak sapma ilk ayarda 1 mm, 20 mm seçildiğinde 1 mm. İki durumda da hesap kuralı aynı.",
-        "explain": "Önce her parça için 9’dan uzaklığı işaretsiz yaz. Sonra bu beş uzaklığı küçükten büyüğe diz ve ortadakini al. Baştaki ve sondaki uçların yalnız sayısı önemlidir. Bu sayfa MAD için normal dağılıma göre ölçekleme katsayısı kullanmaz."
+        "id": "deney-ortancayi-yeniden-bul",
+        "title": "Sırayı takip et",
+        "predict": "20 mm’lik bir parça eklendiğinde 11 mm’lik uçla karşılaştırınca üçüncü uzaklığı hangi değer belirler?",
+        "do": "Son ölçümü 11’den 20’ye al. Alt sıradaki ilk üç uzaklığı iki ayarda da oku.",
+        "observe": "Alt sıra 0, 1, 1 ile başlar. Son uzaklık 2’den 11 mm’ye çıkar.",
+        "explain": "İlk üç parçanın uzaklık sırası değişmedi. En sağdaki uzaklık büyürken ikinci ortancanın neden sabit kaldığını bu sıradan okuyabilirsin."
       },
       {
-        "title": "Uç kaydı zorla",
-        "predict": "“Son ölçüm” için 50 mm seçildiğinde elde edeceğin ortanca mutlak sapma hangi varsayıma bağlı kalır?",
-        "do": "“Son ölçüm” sürgüsünde 50 mm seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "50 mm ayarında ortanca mutlak sapma 1 mm olarak okunur. Başlangıç ayarındaki gösterge 1 mm idi.",
-        "explain": "Sabit bir MAD bütün parçaların aynı boyda yapıldığı anlamına gelmez. Özellikle tekrar eden çok sayıda ölçüm varsa MAD sıfır bile çıkabilir. Bu durumda gerçek yayılımı anlamak için en küçük, en büyük değerleri ve ölçüm çözünürlüğünü de kaydet."
+        "id": "deney-uc-kaydi-zorla",
+        "title": "İki rapor yaz",
+        "predict": "En uzun parça 50 mm olursa yalnızca ortanca mutlak sapmayı bildirmek atölyede hangi sorunu gizleyebilir?",
+        "do": "Son ölçümü 50 mm yap. En uzun ve en kısa parça arasındaki farkı hesapla.",
+        "observe": "Açıklık 50 − 7 = 43 mm olur. Ortanca mutlak sapma hâlâ 1 mm.",
+        "explain": "Merkezin yakınındaki dağılım ile en uç iki parçanın farkı ayrı soruları yanıtlar. Uygunluğu denetlerken tek tek ölçüleri de incelemek gerekir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Ortanca mutlak sapma ve başlangıç değeri",
-      "body": "“Son ölçüm” için 11 mm seçildiğinde ortanca mutlak sapma 1 mm. Beşli sıralamanın üçüncü değeri 9 olarak kalır. Değişen parça en sağdadır."
+      "title": "Sıfır çıktığında",
+      "body": "8, 9, 9, 9 ve 40 mm değerlerinde üç uzaklık sıfır. Ortanca mutlak sapma bu yüzden sıfırdır. Yine de en uzun parça en kısadan 32 mm daha uzun."
     },
     {
-      "title": "Mutlak uzaklık ve karşılaştırma",
-      "body": "Son ölçüm 30 mm iken uzaklıklar 2, 1, 0, 1 ve 21 mm. Bunları sıraladığında 0, 1, 1, 2, 21 çıkar. Ortadaki uzaklık 1 mm'dir."
+      "title": "Cetvelin sıfırı kayarsa",
+      "body": "Her ölçüme 3 mm eklersen ortanca da 3 mm artar. İkisinin farkını aldığında eklenen 3 mm silinir. Bu ölçü ortak bir sıfır hatasını yakalayamaz."
     },
     {
-      "title": "Dayanıklılık ve yorum sınırı",
-      "body": "Sabit bir MAD bütün parçaların aynı boyda yapıldığı anlamına gelmez. Özellikle tekrar eden çok sayıda ölçüm varsa MAD sıfır bile çıkabilir. Bu durumda gerçek yayılımı anlamak için en küçük, en büyük değerleri ve ölçüm çözünürlüğünü de kaydet."
+      "title": "Ölçek değişirse",
+      "body": "Uzunlukları milimetreden santimetreye çevirirsen sıralama korunur. Mutlak uzaklıklar da aynı oranda küçülür. 1 mm’lik sonuç 0,1 cm olur."
     }
   ],
   "worked": {
-    "title": "Ortanca Mutlak Sapma · hesabı kur",
-    "prompt": "Ortancayı yeniden bul. Bir cetvel okuması yanlış yazılırsa yayılımın her özeti aynı ölçüde mi etkilenir? Değişen kaydı ortancaya olan uzaklığıyla izle.",
+    "title": "Bir uç, iki farklı sonuç",
+    "prompt": "7, 8, 9, 10 ve 30 mm ölçülerinde ortanca mutlak sapma ile açıklığı hesapla. Yalnızca 30’u 50 yapmak hangi sonucu değiştirir?",
     "steps": [
-      "Son ölçüm 30 mm iken uzaklıklar 2, 1, 0, 1 ve 21 mm.",
-      "Bunları sıraladığında 0, 1, 1, 2, 21 çıkar.",
-      "Ortadaki uzaklık 1 mm'dir."
+      "Ortanca 9 mm. Ölçüm sırasındaki mutlak farklar 2, 1, 0, 1, 21 mm.",
+      "Sırala. 0, 1, 1, 2, 21 dizisinin üçüncü değeri 1. Açıklık ise 30 − 7 = 23 mm.",
+      "Son ölçümü 50 mm yapınca son uzaklık 41 olur. Açıklık 50 − 7 = 43 mm’ye çıkar."
     ],
-    "result": "Uçtaki tek bir uzaklık büyürken ortanca uzaklık sabit kalabilir. Yayılım ölçüsünün hangi soruya yanıt verdiğini bu ayrım belirler."
+    "result": "Açıklık 20 mm arttı. Ortanca mutlak sapma 1 mm kaldı."
   },
   "misconceptions": [
     {
-      "myth": "Ortanca mutlak sapma büyümüyorsa en büyük uzaklık da büyümez.",
-      "truth": "Beşli sıralamanın üçüncü değeri 9 olarak kalır. Değişen parça en sağdadır. İkinci sıralamadaki sayılar uzunluklar arasındaki işaretsiz farklardır."
+      "myth": "Sabit kalan MAD hiçbir şeyin değişmediğini kanıtlar.",
+      "truth": "Merkeze yakın tipik uzaklık aynı kalabilir. Uçları görmek için ölçü listesini ya da açıklığı da incele."
     },
     {
-      "myth": "Mutlak sapmaların ortancası her zaman aritmetik ortalamalarına eşittir.",
-      "truth": "Sabit bir MAD bütün parçaların aynı boyda yapıldığı anlamına gelmez. Özellikle tekrar eden çok sayıda ölçüm varsa MAD sıfır bile çıkabilir. Bu durumda gerçek yayılımı anlamak için en küçük, en büyük değerleri ve ölçüm çözünürlüğünü de kaydet."
+      "myth": "Ortadaki parçanın uzaklığı sıfırsa sonuç da sıfırdır.",
+      "truth": "Ortadaki parçanın uzaklığı tek bir değerdir. İkinci sıralamada onun yanı sıra öteki dört uzaklığın da yeri önemlidir."
     }
   ],
   "glossary": [
@@ -160,12 +178,12 @@ window.ACELYA_DIGEST["ortanca-mutlak-sapma"] = {
     {
       "href": "veri-ve-ornekleme.html",
       "title": "Veri ve Örnekleme",
-      "why": "Ortanca mutlak sapma ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Aynı tablodaki farklı özetlerin hangi sorulara yanıt verdiğini incele."
     },
     {
       "href": "normal-dagilim.html",
       "title": "Normal Dağılım",
-      "why": "Mutlak uzaklık yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Uç değerlerin standart sapmaya ve ortanca mutlak sapmaya etkisini karşılaştır."
     }
   ],
   "sources": [

@@ -24,51 +24,45 @@
   const { add, publish } = book();
   add(
     "celik-yapilar",
-    "I profilinde eğilme izleri",
-    "Sabit moment altında I profilinin boyuna liflerinde uzama ve kısalmanın yerini takip et.",
+    "Üç lifin boyunu izle",
+    "Her lif 100 birimle başlıyor. Solda büyütülmüş eğilmeyi, sağda aynı çizgilerin düzleştirilmiş uzunluklarını izle.",
     [
-      [
-        "Tarafsız ekseni bul",
-        "Kesitin ortasındaki kesikli çizgi, bu simetrik kirişte tarafsız ekseni gösterir. Boyuna şekil değiştirme burada sıfırdır.",
-      ],
-      [
-        "Lifleri bük",
-        "Saf eğilme modelinde içte kalan lifler kısalır, dıştaki lifler uzar. Dik kesit çizgileri birbirine göre döner.",
-      ],
-      [
-        "Başlıkları karşılaştır",
-        "I profilinin başlıkları tarafsız eksenden uzaktadır. Kesit alanını burada toplamak eğilme rijitliğine büyük katkı yapar.",
-      ],
+      ["Üç çizgi", "Kesitin ortasındaki açık renkli çizgi tarafsız ekseni gösteriyor. Üç çizgide aynı iki kesit arasını ölçüyoruz."],
+      ["Yayları karşılaştır", "Dik çizgiler birlikte dönüyor. Aynı açıyı tarayan iki liften hangisi daha büyük bir yarıçap üzerinde?"],
+      ["Yönü değiştir", "Sağdaki dik çentikler ilk uzunluğu gösteriyor. Eğilme yönünü tersine çevirdiğinde hangi uçlar yer değiştiriyor?"],
     ],
     (p, t) => {
-      const k = (p.choice ? -0.85 : 0.85) * t,
-        pts = (u, h) => {
-          const a = (u - 0.5) * k,
-            x = 400 + (Math.abs(k) > 1e-5 ? (Math.sin(a) * 493) / k : 493 * (u - 0.5)),
-            y = 204 + (Math.abs(k) > 1e-5 ? (493 * (1 - Math.cos(a))) / k : 0);
-          return [x - h * Math.sin(a), y + h * Math.cos(a)];
-        };
-      for (const h of [-41, -32, 0, 32, 41])
-        p.trace((u) => pts(u, h), 0, 1, h === 0 ? faint : h > 0 !== Boolean(p.choice) ? sky : red, h ? 5 : 1);
-      for (const i of seq(13)) p.line(...pts(i / 12, -41), ...pts(i / 12, 41), dim, 2);
-      p.text(400, 111, p.choice ? "İç lif • kısalma" : "Dış lif • uzama", 20, p.choice ? sky : red);
-      p.text(400, 287, p.choice ? "Dış lif • uzama" : "İç lif • kısalma", 20, p.choice ? red : sky);
-      p.text(400, 347, "Tarafsız eksene uzaklık arttıkça |ε| artar", 20);
+      const k = (p.choice ? -0.7 : 0.7) * t;
+      const point = (u,h) => {
+        const a = (u - 0.5) * k;
+        const x = k ? 340 * Math.sin(a) / k : 340 * (u - 0.5);
+        const y = k ? 340 * (1 - Math.cos(a)) / k : 0;
+        return [227 + x - h * Math.sin(a), 192 + y + h * Math.cos(a)];
+      };
+      p.text(227, 53, "Kirişin yandan görünüşü", 22, faint);
+      p.text(595, 53, "Lif uzunluğu", 22, faint);
+      const strip = h => seq(51).map(i => point(i / 50,h));
+      p.path([...strip(-34), ...strip(34).reverse()], null, 0, stone);
+      for (const i of seq(11)) p.line(...point(i/10,-34),...point(i/10,34),faint,1.6);
+      for (const y of [133,215,297]) p.line(690,y-11,690,y+11,faint,2);
+      for (const [i,h] of [-34,0,34].entries()) {
+        const length = 100 - h * k / 3.4, y = 110 + 82 * i;
+        const color = !h ? white : (h > 0) === Boolean(p.choice) ? red : sky;
+        p.trace(u => point(u,h),0,1,color,h ? 9 : 3);
+        p.text(467,y,["Üst","Orta","Alt"][i],21,color,"left");
+        p.text(747,y,fmt(length,1),22,color,"right");
+        p.line(468,y+23,690,y+23,dim,9);
+        p.line(468,y+23,468+2.22*length,y+23,color,6);
+        p.dot(468+2.22*length,y+23,6,color);
+      }
+      p.text(400,348,"Şekil değişimi açıklama için büyütüldü.",21,faint);
     },
     {
       label: "Eğilmenin yönü",
       options: ["Bir yönde eğ", "Ters yönde eğ"],
       results: [
-        "Üstteki dış lifler uzar, alttaki iç lifler kısalır. Ortadaki tarafsız eksen kendi uzunluğunu korur.",
-        "Eğrilik tersine dönünce üst lifler kısalır, alt lifler uzar. Simetrik kesitte ortadaki lif yine uzunluğunu korur.",
-      ],
-      captions: [
-        null,
-        [
-          "Kirişin orta çizgisine göre üstteki ve alttaki lifleri ayır.",
-          "Eğrilik tersine dönerken üst lif içte, alt lif dışta kalır.",
-          "Eğrilik tersine dönünce üst lifler kısalır, alt lifler uzar. Simetrik kesitte ortadaki lif yine uzunluğunu korur.",
-        ],
+        "Üst lif 107, orta lif 100, alt lif 93 birim oldu. İlk uzunluğunu koruyan orta çizgi de eğrildi.",
+        "Üst lif 93, orta lif 100, alt lif 107 birim oldu. Yön değişince uzama ile kısalma yer değiştirdi.",
       ],
     },
   );
@@ -771,55 +765,39 @@
   );
   add(
     "yapi-fizigi",
-    "Küçük açıklığın büyük ses payı",
-    "Bir bölmede duvar ile açıklığı iki paralel ses geçiş yolu olarak izle.",
+    "Ses duvardan mı geçiyor, yarıktan mı?",
+    "30 dB’lik duvara gelen gücü 100 kabul et. Sağdaki iki renk, karşıya geçen miktarı aynı ölçekte gösteriyor. Yarık çizimde büyütüldü.",
     [
-      [
-        "Kapalı duvarı gör",
-        "Örnek duvar gelen ses enerjisinin binde birini geçirir. İnce çizgiler gelen enerji dilimlerini temsil eder.",
-      ],
-      [
-        "Bir açıklık ekle",
-        "Tam geçirgen sayılan yarık toplam alanın yüzde birine ulaşır. Enerjinin bu payı engele uğramadan geçer.",
-      ],
-      [
-        "İki yolu topla",
-        "Son durumda toplam iletim 0,99 × 0,001 + 0,01 × 1 ≈ 0,011 olur. Küçük alanın etkisi alan ağırlıklı enerji bütçesinde görünür.",
-      ],
+      ["Kapalı duvar", "Yarık açılmadan önce de karşı tarafa ses geçiyor. Duvar gelen gücün binde birini iletiyor."],
+      ["İki yolu izle", "Üstteki şerit kapalı yüzeyin, alttaki şerit yarığın katkısını gösteriyor. Hangisinin uzunluğu daha hızlı değişiyor?"],
+      ["Payları topla", "Yarığın yüzdesiyle toplam iletimi karşılaştır. Aradaki küçük fark hangi yüzeyden geliyor?"],
     ],
     (p, t) => {
-      const percent = (p.choice ? 0.25 : 1) * t,
-        gap = 26 * percent;
-      p.box(388, 71, 31, 113 - gap / 2, stone, faint, 0);
-      p.box(388, 184 + gap / 2, 31, 110 - gap / 2, stone, faint, 0);
-      for (const i of seq(6)) p.arc(127, 183, 26 + 38 * i + 9 * t, -0.65, 0.65, sky, 2);
-      if (gap > 0.5)
-        for (const i of seq(6)) p.arc(418, 184, 16 + 30 * i + 8 * t, -0.59, 0.59, sea, 0.8 + 2 * percent);
-      p.text(
-        400,
-        322,
-        "Açıklık %" +
-          fmt(percent, 2) +
-          "     ·     Geçen enerji %" +
-          fmt(100 * ((1 - percent * 0.01) * 0.001 + percent * 0.01), 2),
-        20,
-      );
-      p.text(400, 353, "Yarık görünürlük için büyütülmüştür.", 16, faint);
+      const gap = (p.choice ? 0.25 : 1) * t;
+      const wall = (100 - gap) * 0.001;
+      p.box(224, 64, 31, 124 - 23 * gap, stone, faint, 0);
+      p.box(224, 188 + 23 * gap, 31, 124 - 23 * gap, stone, faint, 0);
+      for (const i of seq(5)) {
+        const radius = 12 + 30 * ((i + 2 * t) % 5);
+        p.arc(52, 188, radius, -0.72, 0.72, sky, 3);
+        if (gap > 0) p.arc(255, 188, radius * 0.86, -0.52, 0.52, sun, 1 + gap * 3);
+      }
+      for (const [i,amount,name,color] of [[0,wall,"Duvar",sky],[1,gap,"Yarık",sun]]) {
+        const y = 94 + 96 * i;
+        p.text(425,y,name,22,color,"left");
+        p.text(742,y,"%" + fmt(amount, 4),22,color,"right");
+        p.box(425,y+24,317,20,dim);
+        if (amount > 0) p.box(425,y+24,317*amount,20,color);
+      }
+      p.text(584, 302, "Toplam   %" + fmt(wall + gap,4),25);
+      p.text(223, 355, "Yarık alanı   %" + fmt(gap,3),21,sun);
     },
     {
       label: "Açılan yarığın son alan payı",
       options: ["%1", "%0,25"],
       results: [
-        "Tam geçirgen yarık duvar alanının %1’ini kaplayınca toplam enerji iletimi yaklaşık %1,10 olur.",
-        "Yarık alanı %0,25 ile sınırlanınca toplam enerji iletimi yaklaşık %0,35 olur. Kapalı duvarın da küçük bir iletimi vardır.",
-      ],
-      captions: [
-        null,
-        [
-          "Gelen ses enerjisi ve kapalı duvarın binde birlik iletimi değişmez.",
-          "Bu kez tam geçirgen açıklık duvar alanının en çok %0,25’ine ulaşır.",
-          "Yarık alanı %0,25 ile sınırlanınca toplam enerji iletimi yaklaşık %0,35 olur. Kapalı duvarın da küçük bir iletimi vardır.",
-        ],
+        "Gelen gücün %1’i yarıktan, %0,099’u kapalı kısımdan geçti. İki katkının toplamı %1,099 oldu.",
+        "Gelen gücün %0,25’i yarıktan, yaklaşık %0,10’u duvardan geçti. Toplam iletim yaklaşık %0,35 oldu.",
       ],
     },
   );

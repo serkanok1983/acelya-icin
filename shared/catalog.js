@@ -429,7 +429,7 @@ window.ACELYA_CATALOG = {
   },
   "antropoloji-kuramlari": {
     "title": "Antropoloji Kuramları ve Etnografik Yöntem",
-    "tagline": "Bir töreni var olan işleviyle, geçmişiyle, anlatı yapısıyla veya ona verilen anlamla incele. Dört antropolojik yaklaşımı karşılaştır.",
+    "tagline": "Bir kap iki kişi arasında el değiştiriyor. Hediyeyi ödünçten ayırmak için son karede gördüklerine hangi bilgiyi eklersin?",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -657,7 +657,7 @@ window.ACELYA_CATALOG = {
   },
   "asteroids": {
     "title": "Asteroids: Uzayda Eylemsizlik Dersi",
-    "tagline": "1979'da Atari'nin en çok satan kabini, beş düğmeyle Newton'un birinci yasasını öğretti: gemi baktığı yöne değil, hız vektörünün gösterdiği yöne gider. Bu sayfadaki kodun her satırı o dersin içinde.",
+    "tagline": "Aynı hareketi iki genişlikte izle. Sağdan çıkan bir noktanın solda görünmesi, hızının değiştiğini gösterir mi?",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -1389,7 +1389,7 @@ window.ACELYA_CATALOG = {
   },
   "birim-ogrenme-egrisi": {
     "title": "Tekil Ürün Süresinde Öğrenme Eğrisi",
-    "tagline": "Sekizinci ürünün üretim süresi neden üçüncü ürünün süresinden sabit bir miktar çıkarılarak bulunamaz?",
+    "tagline": "Üretim miktarı her iki katına çıktığında bir ürünün yapım süresi kısalıyor. Sekizinci ürünün süresini kaç adımda bulursun?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1635,7 +1635,7 @@ window.ACELYA_CATALOG = {
   },
   "celik-yapilar": {
     "title": "Çelik Yapılar: Kesit, Bağlantı ve Kararlılık",
-    "tagline": "Bir I kesiti başka yönde eğ, bağlantıya bulon ekle, kolonu yandan tut. Her müdahale hangi hesabı değiştirir; hangi soruyu hâlâ yanıtsız bırakır?",
+    "tagline": "Bir kirişi iki yönde eğ. Ortadaki lifin boyu aynı kalırken üstteki ve alttaki liflerin nasıl değiştiğini izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1741,7 +1741,7 @@ window.ACELYA_CATALOG = {
   },
   "cok-cevrimde-sure-olcumu": {
     "title": "Bir Çevrimi Çok Çevrim Üzerinden Ölçmek",
-    "tagline": "Kronometreyle tek bir turu zamanlamak yerine on tur beklersen hangi hata küçülür?",
+    "tagline": "Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1786,7 +1786,7 @@ window.ACELYA_CATALOG = {
   },
   "collatz": {
     "title": "Collatz: İki Kural, Bitmeyen Soru",
-    "tagline": "27 sayısı 1'e gitmeden önce 9232'ye yükselir. Kesin tam sayılarla bu yolu izle; durma süresini, karşı örneği ve hesap ile ispat arasındaki farkı ayır.",
+    "tagline": "İki sayıya aynı tek ve çift kurallarını uygula. Yollar bir kez buluştuğunda işlem sayıları da eşitlenir mi?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1896,7 +1896,7 @@ window.ACELYA_CATALOG = {
   },
   "de-bruijn-dongusu": {
     "title": "Sekiz İşarette Bütün İkili Üçlüler",
-    "tagline": "Yalnız sıfır ve bir kullanarak sekiz olası üçlünün her birini bir halkada tam bir kez gösterebilir misin?",
+    "tagline": "Sekiz boncukla sekiz farklı üçlü oluşturabilir misin? Son boncuğu değiştir, pencere başa dönerken hangi üçlünün eksildiğini izle.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2084,7 +2084,7 @@ window.ACELYA_CATALOG = {
   },
   "diferansiyel-denklemler": {
     "title": "Diferansiyel Denklemler: Yerel Kuraldan Bütün Öyküye",
-    "tagline": "Denklem her noktada yalnızca “şimdi nasıl değişiyorum” der. Dört sekmede o yerel kuraldan bütün öyküyü çıkar: sayısal hatayı ölç, dengeleri özdeğerlerle sına, limit çevrimi ve rezonansı yakala.",
+    "tagline": "Bir eğriyi yalnızca bulunduğun noktadaki eğimi kullanarak izle. Euler adımlarını yarıya indirince sapma nasıl değişiyor?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -2367,7 +2367,7 @@ window.ACELYA_CATALOG = {
   },
   "dusunurler-dizini": {
     "title": "Düşünürler Dizini",
-    "tagline": "Felsefe tarihi, iktisat, sosyal bilimler ve siyaset kuramında düşünürleri ad, kavram veya dönemle ara. İlgili dersin savına doğrudan git.",
+    "tagline": "İki topun hareketini kare kare izle. Olayların sırası bir neden öne sürmek ya da bir açıklamayı elemek için ne kadar yeterli?",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 20,
@@ -2636,7 +2636,7 @@ window.ACELYA_CATALOG = {
   },
   "elektronik-devre": {
     "title": "Geçici Rejim: Kondansatör Neden Bir Anda Dolmaz?",
-    "tagline": "Anahtar çevrildiği an devre yeni dengesine sıçrayamaz; τ ölçeğinde üstel olarak ya da salınarak varır. Leyden şişesinden defibrilatöre, 555 zamanlayıcısından osiloskoba aynı birkaç denklem.",
+    "tagline": "Kondansatörü aynı süre boyunca iki farklı dirençle doldur. Gerilimdeki son birkaç volt neden daha uzun sürüyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2670,7 +2670,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrostatik": {
     "title": "Elektrostatik: Alan, Potansiyel ve Akı",
-    "tagline": "Sıfır voltluk bir noktada elektrik kuvveti olabilir. Noktasal yüklerden küresel yüzeylere geç; alanı, potansiyeli ve akıyı ayrı ayrı hesapla.",
+    "tagline": "İki yükün alan oklarını uç uca ekle. İşaretlerden birini değiştirdiğinde toplam alan hangi noktada yön değiştiriyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3401,7 +3401,7 @@ window.ACELYA_CATALOG = {
   },
   "fourier-ses": {
     "title": "Fourier: Bir Sesin İçindeki Sayılar",
-    "tagline": "Dalgayı kur, örneklerini çöz ve gerçek analizörle karşılaştır. Bir spektrumun ne söylediğini, neyi tek başına söyleyemediğini ölç.",
+    "tagline": "Dönen üç okun düşey bileşenlerini topla. Tek bir sinüs eğrisi hangi katkılarla kare dalgaya yaklaşır?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3461,7 +3461,7 @@ window.ACELYA_CATALOG = {
   },
   "freud-ve-klasik-psikanaliz": {
     "title": "Freud ve Klasik Psikanaliz",
-    "tagline": "Bir gecikmenin gözlemi ile ona yüklenen anlamı ayır. Freud’un bilinçdışı, savunma, aktarım ve yapısal model kavramlarını kurgusal konuşma üzerinden karşılaştır.",
+    "tagline": "Oyuncunun geliş saatini sabit tutup prova saatini değiştir. Bir davranışı yorumlarken ölçütü değiştirmenin etkisini gör.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3668,7 +3668,7 @@ window.ACELYA_CATALOG = {
   },
   "gezegen-savunmasi": {
     "title": "Gezegen Savunması: Newton'un Topuyla Yörünge",
-    "tagline": "Mermin yere düşer, gezegenin arkasına dolanır ya da bir daha dönmez; hangisi olacağını enerji ile açısal momentum belirler. Newton'un dağ başındaki topunu ateşle, yörüngeyi ölç, asteroidi gezegenin öbür yüzünde yakala.",
+    "tagline": "Bir uydunun hız oklarını aynı başlangıca taşı. Yörüngeyi ters yönde dolaştığında ivme okunun ne zaman aynı kaldığını bul.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5688,7 +5688,7 @@ window.ACELYA_CATALOG = {
   },
   "kume-ici-benzerlik-ve-etkin-buyukluk": {
     "title": "Küme İçi Benzerlik ve Etkin Büyüklük",
-    "tagline": "Yüz öğrenciyi yirmi sınıftan beşer kişi seçerek dinliyorsun. Aynı sınıftaki yanıtlar birbirine benzedikçe bağımsız yüz yanıta göre ne kaybedilir?",
+    "tagline": "Yirmi sınıftan beşer öğrenciye aynı soruyu sor. Ortak deneyimler yüz yanıtın taşıdığı bağımsız bilgiyi nasıl değiştirir?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -6373,7 +6373,7 @@ window.ACELYA_CATALOG = {
   },
   "metin-zemin-karsitligi": {
     "title": "Beyaz Zeminde Gri Metnin Karşıtlığı",
-    "tagline": "Birbirine çok yakın iki gri metinden hangisinin erişilebilirlik eşiğini geçtiğini yuvarlamadan belirleyebilir misin?",
+    "tagline": "Beyaz üzerindeki iki griyi karşılaştır. Bir ondalığa yuvarlandığında aynı görünen iki oran aynı eşiği geçebilir mi?",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7018,7 +7018,7 @@ window.ACELYA_CATALOG = {
   },
   "ortanca-mutlak-sapma": {
     "title": "Ortanca Mutlak Sapma",
-    "tagline": "Bir cetvel okuması yanlış yazılırsa yayılımın her özeti aynı ölçüde mi etkilenir? Değişen kaydı ortancaya olan uzaklığıyla izle.",
+    "tagline": "Bir parçayı uzatırken beş boyu ve merkeze uzaklıklarını ayrı ayrı sırala. Hangi ortanca neden yerinde kalıyor?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7060,7 +7060,7 @@ window.ACELYA_CATALOG = {
   },
   "otegezegenler-ve-yasanabilir-bolge": {
     "title": "Ötegezegenler: Geçiş, Hız ve Yaşanabilir Bölge",
-    "tagline": "Dünya ölçeğinde bir geçiş ~84 ppm derinlikte, Güneş benzeri yıldızın radyal hız salınımı ise ~0,09 m/s mertebesindedir. Geçiş derinliği δ, radyal hız K ve denge sıcaklığı Teq ile yaşanabilir kuşağı üç laboratuvarda birleştirin.",
+    "tagline": "Bir gezegen yıldızının önünden geçerken ne kadar ışık keser? Gezegenin yarıçapını iki katına çıkarıp parlaklık eğrisini karşılaştır.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -8174,7 +8174,7 @@ window.ACELYA_CATALOG = {
   },
   "sayisal-gostergenin-kuantalama-araligi": {
     "title": "Sayısal Göstergenin Son Basamağı",
-    "tagline": "Bir kumpas iki parçaya aynı sayıyı yazdığında kalınlıkları gerçekten eşit midir?",
+    "tagline": "Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8230,7 +8230,7 @@ window.ACELYA_CATALOG = {
   },
   "senaryo-ve-dramaturji": {
     "title": "Senaryo ve Dramaturji",
-    "tagline": "Üç perdeyi ve alternatif yapıları bir teslimat sahnesi üzerinde dene. Çatışma, karakter arkı ve alt metnin nasıl dramatik eyleme dönüştüğünü incele.",
+    "tagline": "Kurye kapıyı geçemiyor. Mühürlü zarfı uzatması ya da geri çekmesi, öyküde kimin harekete geçebileceğini nasıl değiştiriyor?",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8262,7 +8262,7 @@ window.ACELYA_CATALOG = {
   },
   "ses-sentezleyici": {
     "title": "Ses Sentezi: Bir Notanın Yaşamı",
-    "tagline": "Frekans notayı, zarf zaman içindeki kazancı, filtre frekansların paylaşımını belirler. Çizdiğin eğriyi gerçek ses işlemesiyle karşılaştır.",
+    "tagline": "Aynı notanın başlangıcını sert ya da yumuşak yap. Sesin yüksekliğini ve perdesini dalga üzerinden nasıl ayırırsın?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8516,7 +8516,7 @@ window.ACELYA_CATALOG = {
   },
   "sinemada-ses-ve-film-muzigi": {
     "title": "Sinemada Ses ve Film Müziği",
-    "tagline": "Kısa ve özgün ses örnekleriyle öykü dünyası, kadraj dışı kaynak, ses köprüsü, motif ve izleyicinin duyma konumunu karşılaştır.",
+    "tagline": "Kapıdaki ikinci vuruşu görüntüden ayır. Sesin zamanını kaydırmak, dinleyicinin neden döndüğüne ilişkin yorumunu değiştiriyor mu?",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8619,7 +8619,7 @@ window.ACELYA_CATALOG = {
   },
   "sistemik-psikoloji-ve-aile-yaklasimlari": {
     "title": "Sistemik Psikoloji ve Aile Yaklaşımları",
-    "tagline": "Bateson, Bowen, Minuchin ve Satir ile iletişim döngülerini, ilişki sınırlarını ve farklı gözlem düzeylerini karşılaştır.",
+    "tagline": "İkinci mesaj bir hatırlatma mı, yanıt mı? Aynı zaman aralığını koruyup zarfın yönünü değiştirdiğinde yorumu yeniden kur.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9070,7 +9070,7 @@ window.ACELYA_CATALOG = {
   },
   "taylor-serisi": {
     "title": "Taylor Serisi: Tek Noktadan Ne Kadar Uzağa?",
-    "tagline": "Bir fonksiyonun tek noktadaki türevleri, onu o noktanın çevresinde taklit eden bir polinom kurar. Ne kadar uzağa kadar? Hatayı Lagrange kalanı, menzili karmaşık düzlemdeki tekillikler belirler.",
+    "tagline": "Sinüs eğrisini sıfırdaki bilgilerden yeniden kur. Aynı Taylor polinomu merkeze yakın ve uzak iki noktada nasıl davranıyor?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9717,7 +9717,7 @@ window.ACELYA_CATALOG = {
   },
   "yapi-fizigi": {
     "title": "Bir Binada Isı, Işık, Ses",
-    "tagline": "Bir cephede alanı, bir ışık kaynağında uzaklığı ve bir bölmede açıklığı değiştirip fiziksel konforu modelleyin.",
+    "tagline": "Bir duvarın küçük bir yarıktan ne kadar ses geçirdiğini hesapla. Açıklığı küçülttüğünde kapalı kısmın payını da hesaba kat.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 23,
@@ -9802,7 +9802,7 @@ window.ACELYA_CATALOG = {
   },
   "yay-kutle": {
     "title": "Yay ve Kütle: Saati Cebe Sığdıran Salınım",
-    "tagline": "Yay geri çağırır, sönüm yavaşlatır, dış kuvvet besler. Tek bir denklem periyodu, üç sönüm rejimini ve rezonans eğrisini verir; üç sekmede hepsini ölç ve kuramla yan yana koy.",
+    "tagline": "Yaya bağlı bir kütlenin her dönüş noktasını işaretle. Sönüm eklediğinde üçüncü dönüşte geriye ne kadar genlik kalıyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -9950,7 +9950,7 @@ window.ACELYA_CATALOG = {
   },
   "yoksulluk-acigi": {
     "title": "Yoksulluk Sınırı ve Açık Endeksi",
-    "tagline": "Eşik altında aynı sayıda hane kalırken yoksulluk açığı azalabilir mi?",
+    "tagline": "Aynı haneye iki farklı tutarda destek ver. Sınırın altındaki hane sayısı ile toplam gelir açığı aynı anda mı değişiyor?",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,

@@ -5,14 +5,26 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
   field: "Mühendislik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Bir I kesiti başka yönde eğ, bağlantıya bulon ekle, kolonu yandan tut. Her müdahale hangi hesabı değiştirir; hangi soruyu hâlâ yanıtsız bırakır?",
-  hook: "Dört bulonlu bir bağlantıda levhanın enine kesitine üçüncü bir delik açıp iki bulon daha takıyorsun. Her bulonun payına düşen kuvvet 30 kN'den 20 kN'ye iniyor; ama aynı kesitten daha çok çelik çıkardığın için levhanın nominal çekme gerilmesi yaklaşık 77 MPa'dan 90 MPa'ya çıkıyor. Aynı müdahale bir hesabı rahatlatırken ötekini nasıl zorlar?",
-  predict: "Kiriş eğildiğinde üst, orta ve alt liflerin uzunlukları nasıl değişir?",
-  transfer: {
-    prompt: "Aynı dikdörtgen kesitli çelik şeridi bir kez geniş yüzü, bir kez dar kenarı masaya bakacak biçimde iki desteğe koyuyorsun. Ortasına aynı yükü ekleyince hangi durumda daha az eğilir?",
-    answer: "Şerit dar kenarı üzerinde durduğunda kesitin düşey yüksekliği artar. Malzemenin daha büyük bölümü eğilmedeki nötr eksenden uzağa taşınır. Bu yerleşim kesitin ikinci alan momentini büyütür ve aynı yük altında sehim azalır."
+  tagline: "Bir kirişi iki yönde eğ. Ortadaki lifin boyu aynı kalırken üstteki ve alttaki liflerin nasıl değiştiğini izle.",
+  moments: {
+    "Bir yönde eğ": {
+      "at": 500,
+      "question": "Üst ve alt uçlar aynı açıyla dönüyor. Hangi yarıçap farkı üst lifin daha çok yol almasına neden oluyor?",
+      "description": "Üst lif uzuyor, alt lif kısalıyor. Ortada boy değişimi sıfır."
+    },
+    "Ters yönde eğ": {
+      "at": 500,
+      "question": "Eğriliği ters çevirince uzayan taraf değişti. Ortadaki lifin boyu neden yine aynı?",
+      "description": "Üst lif kısalıyor, alt lif uzuyor. Orta lifin boyu sabit."
+    }
   },
-  bigIdea: "Kesit geometrisi, bağlantının yük aktarımı ve elemanın kararlılığı ayrı sorulardır; birinin hesabını çözmek diğerlerini kendiliğinden çözmez.",
+  hook: "Bir kirişin üstüne, tam ortasına ve altına başlangıçta eşit uzunlukta üç çizgi çek. Kiriş eğilince uçlar birbirine yaklaşır. Üç çizginin de kısaldığını söyleyebilir misin? Uçlar arasındaki düz mesafeyi ve çizginin izlediği yolu ayrı ayrı düşün.",
+  predict: "Seçtiğin yönde eğilen kirişin üst, orta ve alt liflerinden hangisi uzayacak, hangisi kısalacak? Uzunluğu değişmeyen çizgiyi nasıl tanırsın?",
+  transfer: {
+    prompt: "Üst lifin uzunluğu başlangıçta 1.000 mm. Eğilince 1.001 mm oluyor. Tarafsız eksenle bu lifin tam ortasındaki çizgi ve karşı taraftaki simetrik lif kaç milimetre olur?",
+    answer: "Saf eğilmede birim uzama eksene uzaklıkla doğru orantılıdır. Yarı uzaklıktaki çizgi 0,5 mm uzar ve 1.000,5 mm olur. Karşıdaki simetrik lif 1 mm kısalır ve 999 mm olur. Bu hesap yalnızca varsayılan şekil değişimini anlatır."
+  },
+  bigIdea: "Saf eğilmede her boyuna lif bir yay çizer. Dıştaki yay daha büyük yarıçapla aynı açıyı tarar. Bu yüzden uzar. İçteki kısalır. Simetrik kesitin ortasındaki <strong>tarafsız eksen</strong> boyunca uzunluk korunur. Bu eksenden uzaklaştıkça boy değişiminin büyüklüğü artar.",
   story: [
     "Leonhard Euler, ince bir çubuğun eksenel basınç altında hangi yükte yana kaçabileceğini 1744'te hesapladı. O formülde malzemenin dayanımı hiç geçmez: yalnız rijitlik EI ve boy L vardır. Bu, bugün de şaşırtıcı gelen bir ayrımın ilk işaretidir. Bir eleman, malzemesi tükenmeden çok önce biçimini koruyamaz hâle gelebilir; ne kadar gerilme taşıyor sorusu ile düz kalabilir mi sorusu aynı soru değildir.",
     "David M. Parks'ın MIT'de 9 Şubat 2004 tarihli Euler–Bernoulli kirişleri ders notu, eğilme ile kolon burkulmasını aynı elastik çerçevede ele alır. Eğilmede bir yükün ne kadar şekil değiştirme ürettiğini sorarız; burkulmada düz denge durumunun hangi yükte kararlılığını yitirebildiğini. Her iki hesapta EI görünür, fakat sorular ve sınır koşulları farklıdır. Aynı çubuk, iki ayrı sınava girer.",
@@ -21,7 +33,7 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
   core: [
     {
       heading: "Malzemenin miktarı kadar nerede olduğu da önemlidir",
-      body: "Alan A, kesitte ne kadar malzeme bulunduğunu söyler. Alanın ikinci momenti I ise malzemenin seçilen eksenden uzaklığını karesiyle tartar. I kesitin başlıkları, x ekseninden uzakta alan topladığı için x çevresindeki eğilmeye büyük katkı yapar. Aynı kesitin y eksenine göre I değeri farklıdır. Dikdörtgen bir parçanın kendi merkez eksenindeki I değerini kullanırken, kesitin ortak eksenine taşıma için A_parça·d² eklenir: paralel eksen teoremi. Buradaki I, kütle atalet momenti değildir.",
+      body: "Kesitteki küçük bir alan parçasını düşün. Tarafsız eksenden iki kat uzağa taşırsan bu parçanın eğilme sırasında birim boy başına uzaması iki katına çıkar. Doğrusal elastik modelde gerilme de iki katına çıkar. Ayrıca kuvvetin eksene göre moment kolu da iki kat büyür. İki etki çarpılır. Aynı alan parçasının eğilmeye karşı katkısı dört katına ulaşır. İşte alanın ikinci momentinde uzaklığın karesinin yer almasının nedeni budur. I profilinin iki başlığı, malzemenin büyük bölümünü yatay tarafsız eksenden uzağa yerleştirir. Hesapta her parçanın kendi merkez eksenine göre ikinci momentine A<sub>parça</sub>·d² ekleyerek ortak eksene geçersin.",
       formula: "I<sub>x</sub> = ∫<sub>A</sub> y² dA, &nbsp; I<sub>y</sub> = ∫<sub>A</sub> x² dA<br>I<sub>ortak</sub> = I<sub>parça,merkez</sub> + A<sub>parça</sub>d²",
       formulaNote: "A'nın birimi m², I'nın m⁴'tür. 1 cm⁴ = 10⁻⁸ m⁴. Kesit modeli çift simetrili, keskin köşeli ideal I geometrisidir; gerçek hadde profilinin köşe yuvarlatmaları yoktur."
     },
@@ -51,14 +63,14 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
     }
   ],
   lab: {
-    intro: "Üç sekme bağımsızdır. Her birinde Bu deneyi sıfırla yalnız o sekmeyi sıfırlar. Kartlar yuvarlanmış sonuçları, tablolar ilgili alan ve momentleri gösterir; bunlar hesaplanan değerlerdir. Bir sekme adı seçiliyken sol/sağ ok tuşlarıyla öbür sekmelere geçebilirsin. Hazır düzen düğmesi yoktur; deneyleri aşağıdaki değerleri elle girerek kurarsın. Bir önceki deneyin ayarlarını taşımamak için her deneye belirtilen sıfırlamayla başla.",
+    intro: "Animasyonda aynı eksen çevresinde eğilmenin <strong>yönünü</strong> tersine çevirdin. Şimdi <strong>Kesit ve eğilme</strong> bölümünde eksenin kendisini değiştireceksin. Önce x, sonra y eksenini seç. Bağlantı deneyinde ise kuvvetin geçtiği kesite bak. Bulon eklemek için açtığın delik, kuvveti taşıyan alandan ne kadar eksiltiyor? Son olarak kolonda hangi yöndeki eğilmenin daha kolay olduğunu ara.",
     experiments: [
       {
         title: "Aynı I kesiti başka yönde eğ",
-        predict: "Malzeme miktarı aynıyken moment eksenini x'ten y'ye geçirmek gerilmeyi değiştirebilir mi?",
+        predict: "Kesiti ve momentin büyüklüğünü sabit tut. Moment ekseni x yerine y olduğunda hangi başlık parçaları yeni eksene daha yakın kalır? En büyük gerilmenin nasıl değişmesini beklersin?",
         do: "Kesit ve eğilme sekmesinde Bu deneyi sıfırla: h = 300 mm, b = 150 mm, t_f = 12 mm, t_w = 8 mm; Eğilme momenti |M| = 30 kN·m. Momentin ekseni menüsünde önce x, sonra y seç. Ardından x'e dönüp 6 m kirişte ara yanal bağ sayısı değerini 0'dan 3'e çıkar.",
         observe: "Alan iki yönde de 5.808 mm². W_x ≈ 591,395 cm³, W_y ≈ 90,157 cm³; gerilmeler sırasıyla 50,728 ve 332,753 MPa. İki gerilmenin oranı W_x/W_y ≈ 6,56'dır. y sonucu 250 MPa referansını aşar; durum satırı da bunu bildirir. Bu sayı, doğrusal formülün geçerli olmadığı bölgeye taşmış biçimsel bir değerdir, kesitteki gerçek gerilme değildir. x'e dönüp üç bağ ekleyince bağ aralığı 6 m'den 1,5 m'ye iner; M/W sonucu 50,728 MPa olarak kalır.",
-        explain: "W eksene bağlıdır. Aynı momentin gerilmesi W küçüldüğünde büyür. Bağlar kesitin W değerini değiştirmez. Kısalan bağ aralığı gerçek kirişin yanal kararlılığı açısından önemlidir, fakat bu sekme yanal burulmalı burkulma kapasitesi hesaplamaz."
+        explain: "Eğilme yönünü tersine çevirdiğinde aynı lifin gerilmesi işaret değiştirir. Ekseni değiştirince kesit modülü W de değişir. Burada W’nin yaklaşık 6,56 kat küçülmesi, aynı moment için M/W değerini o kadar büyütüyor. Doğrusal modelin sınırını aştığında çıkan değer gerçek gerilmeyi vermez. Yanal bağlar W’yi değiştirmez."
       },
       {
         title: "Bulonları hangi yönde çoğalttığın önemlidir",
@@ -87,6 +99,14 @@ window.ACELYA_DIGEST["celik-yapilar"] = {
     { title: "Boyutlar iki katı, eğilme gerilmesi sekizde bir", body: "Kesit sekmesini sıfırla; h = 600, b = 300, t_f = 24 ve t_w = 16 mm yap. x yönünde 30 kN·m momenti koru. Bütün uzunluklar iki katına çıktığında alan 4, I 16, W 8 katına çıkar. Gerilme 50,728 MPa'dan 6,341 MPa'ya iner. Bu, kesit ölçeklemesidir; kolon boyunun da değiştiği benzer bir yapının bütün davranışını aynı oranla açıklamaz." },
     { title: "%22 alan kaybı, %28,2 gerilme artışı", body: "Varsayılan bağlantıda iki 22 mm delik, 200 mm genişliğin %22'sini götürür: A_n/A_g = 0,78. Aynı P için net/brüt nominal gerilme oranı 1/0,78 ≈ 1,28205'tir. Alanın yüzde azalması ile gerilmenin yüzde artışı eşit değildir. Bu oran delik kenarındaki gerilme yığılma katsayısı değildir." },
     { title: "Sıfır kuvvette oran sıfır değil, tanımsızdır", body: "Bağlantı sekmesini sıfırlayıp Merkezî çekme kuvveti P'yi 0 yap. Bütün kuvvetler ve gerilmeler sıfır olur; durum metni ise σ_n/σ_g oranının tanımsız olduğunu belirtir: 0/0 hesaplanamaz. Geometrik A_g/A_n oranı hâlâ 1,28205'tir ve pozitif P değerlerinden yaklaşırken gerilme oranının limitini verir; tam sıfırdaki bölümün değeri değildir." }
+  ],
+  reasoning: [
+    {
+      "title": "Kirişin uçları yakınlaştı",
+      "example": "Bükülen bir şeridin orta çizgisi boyunca ölçülen uzunluk 100 birim. Bir gözlemci iki ucun arasını düz cetvelle ölçüp daha küçük bir değer buldu.",
+      "prompt": "Bu ölçümler birbiriyle çelişiyor mu? Lifin uzayıp uzamadığını anlamak için hangi yolu ölçersin?",
+      "model": "Düz cetvel çember yayının iki ucunu birleştiren doğru parçasını ölçer. İki uç arasındaki doğru, eğri boyunca gidilen yoldan daha kısadır. Lifin uzunluğunu değerlendirmek için eğilmeden önce ve sonra aynı iki malzeme işareti arasındaki yayı izlerim."
+    }
   ],
   worked: {
     title: "Euler formülü hangi boyda kendi sınırına dayanır?",

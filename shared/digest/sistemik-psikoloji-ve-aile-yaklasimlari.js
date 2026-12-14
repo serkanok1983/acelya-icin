@@ -1,35 +1,47 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
   "slug": "sistemik-psikoloji-ve-aile-yaklasimlari",
-  "predict": "İkinci zarf hangi yönde ilerleyecek ve bu yön sana ne söyleyecek?",
+  "predict": "İkinci zarfı kim gönderecek? Bu yönde ilerleyen zarfı gördüğünde aradaki on dakikaya hangi adı verirsin?",
   "transfer": {
-    "prompt": "İki kardeş oda paylaşımında anlaşamadıklarında konuşmayı kesip isteklerini kuzenleriyle iletiyor. Kuzenin araya girmesi kısa vadede gerilimi azaltırken aynı anlaşmazlığı nasıl sürdürebilir?",
-    "answer": "Kuzen mesaj taşıdıkça kardeşlerin doğrudan konuşmaya duyduğu ihtiyaç azalabilir. Bu üçlü ilişki düzenini sınamak için kuzenin olmadığı günlerde anlaşmazlıkların nasıl ilerlediğine bak. Kardeşlerin farklı bir çözüm bulup bulmadığını gözle."
+    "prompt": "Bir kulüpte yarışma gününden önce iki ayrı hatırlatma gönderiliyor. İkincisinin ilk mesaja yanıt gelmediği için mi, önceden takvime yazıldığı için mi gönderildiğini nasıl araştırırsın?",
+    "answer": "Yanıt gelen ve gelmeyen günlerde ikinci hatırlatmanın yarışmaya kalan süreyle ilişkisini karşılaştırırım. Yanıta rağmen her seferinde tam bir saat kala gidiyorsa zamanlama açıklaması güçlenir. Bir de önceden ayarlanmış gönderim kaydı olup olmadığına bakarım."
   },
   "title": "Sistemik Psikoloji ve Aile Yaklaşımları",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bateson, Bowen, Minuchin ve Satir ile iletişim döngülerini, ilişki sınırlarını ve farklı gözlem düzeylerini karşılaştır.",
-  "hook": "Bir hatırlatma sessizlikle, sessizlik ikinci bir hatırlatmayla karşılaşıyor. Tek bir başlangıç seçmek açıklamada hangi bilgiyi kaybettirir?",
-  "bigIdea": "Sistemik yaklaşım, bir davranışın önceki ve sonraki ilişkiler ağı içinde nasıl sürdüğünü veya değiştiğini araştırır.",
+  "tagline": "İkinci mesaj bir hatırlatma mı, yanıt mı? Aynı zaman aralığını koruyup zarfın yönünü değiştirdiğinde yorumu yeniden kur.",
+  "moments": {
+    "Yanıt yok": {
+      "at": 740,
+      "question": "İki zarfın da aynı yönde gitmesi, aradaki on dakikayı yanıt süresi saymanı neden engelliyor?",
+      "description": "17.54’te ikinci zarf Deniz’den Ece’ye ilerliyor."
+    },
+    "Alındı bildirimi": {
+      "at": 740,
+      "question": "İkinci okun ters yönde olması aradaki süreye hangi anlamı katıyor? Mesajın içeriği hakkında neyi hâlâ bilmiyorsun?",
+      "description": "17.54’te ikinci zarf Ece’den Deniz’e dönüyor."
+    }
+  },
+  "hook": "Deniz aile toplantısını hatırlatmak için Ece’ye 17.42’de yazıyor. İkinci mesaj 17.52’de. İki mesaj arasında on dakika var. Buna “Ece’nin yanıt süresi” diyebilir misin? Zaman damgalarının yanına bir de yazışmanın yönünü ekle.",
+  "bigIdea": "Bir mesajın ardından ne geldiğini anlamak için göndereni, alıcıyı ve iletinin içeriğini birlikte oku. Ece’nin yanıtına göre Deniz’in sonraki davranışı değişiyorsa bir geri besleme ilişkisi araştırabilirsin. Toplantının yaklaşması gibi ikisini birden etkileyen bir koşul da aynı sırayı yaratabilir.",
   "story": [
-    "Sistemik düşünce sıralı olayları birbirinin koşulu yapan bağlantılarla ilgilenir. Hatırlatma ikinci davranışı, ikinci davranış da yeni hatırlatmayı etkileyebilir. Başlangıç noktasını yalnız bir kişide seçmek, önce ve sonra ortaya çıkan geri beslemeyi görmemizi zorlaştırır.",
+    "Deniz, “Yanıt gelmediği için yeniden yazdım” diyor. Ece ise “İkinci mesaj gelince ilkine yazdığım yanıtı değiştirdim” diye anlatıyor. Hikâyeye ikinci mesajdan başlarsan Deniz’in bekleyişi görünmez. İlk mesajda durursan Ece’nin düzeltmesini kaçırırsın. Bu iki anlatıyı olayların zaman sırasına yerleştirmek, her kişinin hangi anı başlangıç seçtiğini görmeye yardım eder.",
     "Bateson ve çalışma arkadaşları iletişimin ilişkisel katmanlarını, Bowen kuşaklar ve üçgenler boyunca iletilen örüntüleri, Minuchin ise alt sistemler ve sınırları inceledi. Satir iletişim, yaşantı ve tutumlara önem verdi. Bir konuşmayı her kuramda aynı isimle açıklamak için yeterli ortaklık yoktur.",
     "Önce duyulan sözü ve görülen eylemleri zaman sırasıyla kaydet. Sonra her açıklamanın hangi olayı kapsadığını ve hangi gözlemle zorlanacağını yaz. Kuram örüntüyü tartışmak için kullanılabilir. Bir sağlık sonucu, aile normu veya klinik etki hakkında ayrı kanıt gerekir."
   ],
   "core": [
     {
       "heading": "Gregory Bateson · İletişim ve geri besleme",
-      "body": "İletişim yaklaşımı bir eylemin sonraki mesaja nasıl koşul sağladığını inceler. Artan hatırlatma ile uzayan gecikme birlikte yinelenen bir döngü oluşturabilir. Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir."
+      "body": "Deniz 17.42’de yazdı. 17.52’deki ileti de Deniz’den geldiyse iki hatırlatma arasındaki süreyi ölçtün. Ece’den “Aldım” geldiyse bu kez ilk mesajla yanıt arasındaki süreyi ölçtün. <strong>Geri beslemeyi</strong> araştırmak için bir adım daha izle. Yanıt geldiğinde Deniz bir sonraki hatırlatmadan vazgeçiyor mu? Toplantıya aynı süre kalmış başka bir gündeki yazışmayla karşılaştır."
     },
     {
       "heading": "Murray Bowen · Üçgen ve farklılaşma",
-      "body": "Bowen’ın yaklaşımında üçgen iki kişinin ilişkisine üçüncü bir kişinin nasıl katıldığını sorar. Farklılaşma ise bağ sürerken kişinin kendi duruşunu korumasını inceleyen kuramsal bir kavramdır. İlk iki kişinin birbirine ve üçüncü kişiye yazdığı mesajların ne zaman geldiğini karşılaştır. Üçüncü kişinin devreye girmediği bir olay benzer bir gecikme yaratıyor mu?"
+      "body": "İki kardeş toplantı saati konusunda anlaşamayınca ayrı ayrı kuzenlerine yazıyor. Bowen’ın üçgen kavramıyla bakarken kuzenin gelişinin kardeşlerin doğrudan konuşmasını nasıl etkilediğini araştırırsın. Kuzen kendi tercihini belirtirken ikisiyle de görüşmeyi sürdürürse farklılaşma kavramıyla incelenebilecek bir örneğin olur. Bir yazışmaya üçüncü bir adın eklenmesi tek başına bu örüntüleri göstermeye yetmez."
     },
     {
       "heading": "Salvador Minuchin · Yapı ve sınırlar",
-      "body": "Yapısal yaklaşımın alt sistem, sınır ve yetki kavramları, hangi kararların kimler arasında ve hangi kuralla alındığını incelemeye yarar. Takvime yazma hakkı, toplantıda söz alma ve saat değişikliğini onaylama ayrı gözlemlerdir. İzinler ve fiilen yapılanları bir sonraki toplantıda karşılaştır."
+      "body": "Bir kişi aile takvimine yazabiliyor, ama herkes uygun saatini ayrı ayrı bildiriyor. Minuchin’in yapı ve sınırlar yaklaşımıyla bu kararı incelerken kimin saat önerdiğini, kimin onay verdiğini ve kimin uygulamaya girdiğini ayrı ayrı kaydet. Erişim izninden yola çıkıp karar yetkisini de aynı kişiye verirsen gözlemine bir varsayım eklemiş olursun."
     },
     {
       "heading": "Virginia Satir · İletişimin katmanları",
@@ -40,31 +52,31 @@ window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
     "experiments": [
       {
         "title": "Gregory Bateson · İletişim ve geri besleme",
-        "predict": "Hatırlatma mesajıyla geciken yanıt arasında bir döngü gördüğünde, başka bir günde hangi sıra bu yorumunu zayıflatır?",
-        "do": "Atölyede ‘Gregory Bateson · İletişim ve geri besleme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir.",
-        "explain": "İletişim yaklaşımı bir eylemin sonraki mesaja nasıl koşul sağladığını inceler. Artan hatırlatma ile uzayan gecikme birlikte yinelenen bir döngü oluşturabilir. Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz."
+        "predict": "Ece yanıt verdikten sonra da hatırlatmalar aynı saatte sürüyorsa hangi açıklama zayıflar?",
+        "do": "Bateson seçeneğini aç. İlk hatırlatmayı ve ikinci mesajı gönderenleri yaz. İkinci mesajdan sonra toplantıya kalan süreyi iki kayıtta da hesapla.",
+        "observe": "İki mesaj arası on dakika, toplantıya kalan süre sekiz dakika. Zarf ters yönde ilerlediğinde ikinci mesaj bir alındı bildirimi oluyor.",
+        "explain": "Saatleri karşılaştırmak tek başına geri beslemeyi göstermez. Bir yanıtın sonraki hatırlatmayı değiştirip değiştirmediğini öğrenmek için kaydı uzatmak gerekir."
       },
       {
         "title": "Murray Bowen · Üçgen ve farklılaşma",
-        "predict": "İki kişi arasındaki yazışmaya üçüncü biri girdiğinde akışın nasıl değiştiğini hangi iki olayla karşılaştırırsın?",
-        "do": "Atölyede ‘Murray Bowen · Üçgen ve farklılaşma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "İlk iki kişinin birbirine ve üçüncü kişiye yazdığı mesajların ne zaman geldiğini karşılaştır. Üçüncü kişinin devreye girmediği bir olay benzer bir gecikme yaratıyor mu?",
-        "explain": "Bowen’ın yaklaşımında üçgen iki kişinin ilişkisine üçüncü bir kişinin nasıl katıldığını sorar. Farklılaşma ise bağ sürerken kişinin kendi duruşunu korumasını inceleyen kuramsal bir kavramdır. Üç kişilik her konuşma aynı tür üçgeni oluşturmaz. Kuramsal bir desen için sıralama ve ilişki bağlamı gösterilmelidir."
+        "predict": "Üçüncü kişiye yazmak, ilk iki kişinin doğrudan iletişimini hangi iki yönde etkileyebilir?",
+        "do": "Bowen örneğinde iki kişinin de üçüncü kişiye yazdığı andan sonraki olası iki mesajı oluştur. İlkinde kardeşler doğrudan yazışsın, ikincisinde kuzen aracılık etsin.",
+        "observe": "İlk iki mesaj aynı kalırken sonrasında iletişimin izleyeceği yol değişebilir.",
+        "explain": "Üç kişinin yazışmasıyla iki kişinin sürekli bir başkası üzerinden anlaşması ayrı gözlemlerdir. İkinci yorumu desteklemek için bu düzenin başka kararlarda da görülüp görülmediğine bak."
       },
       {
         "title": "Salvador Minuchin · Yapı ve sınırlar",
-        "predict": "Bir aile takvimine yazabilmekle toplantı saatini değiştirebilmek aynı yetkiyi mi gösterir? Neye bakarak karar verirsin?",
-        "do": "Atölyede ‘Salvador Minuchin · Yapı ve sınırlar’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Takvime yazma hakkı, toplantıda söz alma ve saat değişikliğini onaylama ayrı gözlemlerdir. İzinler ve fiilen yapılanları bir sonraki toplantıda karşılaştır.",
-        "explain": "Yapısal yaklaşımın alt sistem, sınır ve yetki kavramları, hangi kararların kimler arasında ve hangi kuralla alındığını incelemeye yarar. Her aile aynı karar biçimini gerektirmez. Bir düzen kültür, koşul ve değişen işlevleri içinde değerlendirilir."
+        "predict": "Takvime tek bir kişinin yazabilmesi saat kararını da yalnız onun aldığını gösterir mi?",
+        "do": "Minuchin örneğini aç. Aile üyelerinden gelen saat önerilerini, onayı ve takvime işleyen kişiyi üç ayrı satıra yaz.",
+        "observe": "Takvime giriş yetkisini tek bir kişi kullanırken toplantı saati ortak kararla belirlenmiş olabilir.",
+        "explain": "Bir kayıtta oylama görülmemesi, takvimin dışında görüş alışverişi yapılmadığını göstermez. Kararın nasıl alındığını anlamak için önceki konuşma da gerekir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Gregory Bateson · İletişim ve geri besleme",
-      "body": "Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir. Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz."
+      "title": "Kayıttaki boşluk",
+      "body": "Ece’nin 17.52’ye kadar mesaj yazmamış olması ilk mesajı o sırada gördüğünü göstermez. Telefonun ne zaman açıldığı bilinmiyorsa on dakikanın tamamını karar verme süresi sayamazsın."
     },
     {
       "title": "Murray Bowen · Üçgen ve farklılaşma",
@@ -76,14 +88,14 @@ window.ACELYA_DIGEST["sistemik-psikoloji-ve-aile-yaklasimlari"] = {
     }
   ],
   "worked": {
-    "title": "Gregory Bateson · İletişim ve geri besleme",
-    "prompt": "Hatırlatma → yanıt gecikmesi → yeni hatırlatma. Toplantı saati yaklaşıyor. Mesajların karşılıklı etkisiyle zaman baskısının etkisini ayırmak için hangi iki zaman aralığına bakardın?",
+    "title": "İki zarf, aynı on dakika",
+    "prompt": "Toplantı saat 18.00’de başlayacak. Deniz 17.42’de Ece’ye hatırlatma gönderiyor. İkinci mesajın 17.52’de geldiği iki kaydı, yanıt süreleri aynı diye bir araya getirebilir misin?",
     "steps": [
-      "Atölyede ‘Gregory Bateson · İletişim ve geri besleme’ seçeneğini aç ve vurguyu belirle.",
-      "Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir.",
-      "Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz."
+      "İki zaman damgasının farkı on dakikadır. İkinci mesajdan toplantıya sekiz dakika kalır.",
+      "İkinci zarf Deniz’den Ece’ye gittiyse iki hatırlatma gördün. Henüz bir yanıt zamanı yok.",
+      "Ece “Aldım” yazdıysa ilk gönderimle bu yanıt arasındaki süre on dakikadır. Mesajı okuduğu anı ise bilmiyorsun."
     ],
-    "result": "İlk hatırlatmayı, yanıtın süresini ve ikinci hatırlatmayı ayrı kaydet. Toplantı yaklaşırken hem hatırlatma sayısı hem gecikme değişebilir. Benzer bir döngünün toplantıya daha çok zaman varken de görülmesi, iletişim örüntüsü yorumunu güçlendirir."
+    "result": "İki kayıttan yalnız birinde yanıt gözleniyor. Ötekinin yanıt süresini ne on dakika ne de sıfır diye yazabilirsin. Sonraki bir yanıtı görmek için gözlemi uzatman gerekir."
   },
   "misconceptions": [
     {

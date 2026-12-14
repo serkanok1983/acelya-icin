@@ -331,42 +331,69 @@
   define(
     book,
     "birim-ogrenme-egrisi",
-    "Aynı ürünü sekizinci kez yapmak",
-    "Üretim sayısı her iki katına çıktığında yeni birimin süresi belirli bir oranda kısalıyor. İlk birim 100 saat sürüyor.",
+    "Kaç saat kaldı, kaç saat kazandın?",
+    "Her yeni satır önceki ürünün süresiyle başlıyor. Taralı parçayı ayırınca kalan süreyi bir sonraki satıra taşı.",
     [
       [
-        "İlk kalıbı çıkar",
-        "Birinci birimin süresi bir ölçü şeridiyle gösteriliyor. Bu şerit sonraki süreler için başlangıç ölçüsü.",
+        "İlk ölçümü al",
+        "İlk sandalye 100 saat sürdü. %80’ini koruduğunda çalışacağın saatleri ve kazandığın saatleri ayrı ayrı söyle.",
       ],
       [
-        "İkiye katla",
-        "İkinci, dördüncü ve sekizinci birime geçerken her yeni şerit bir önceki şeridin seçilen oranını koruyor.",
+        "İkinci kısalmayı izle",
+        "Dördüncü ürün için 80 saatlik şeridi kullanıyorsun. Taralı parçayı üst satırdakiyle karşılaştır. Neden aynı uzunlukta değiller?",
       ],
       [
-        "Kalan parçayı oku",
-        "Yüzde 80 koşulunda sekizinci birim 51,2 saat sürer. Her kısalmayı o andaki süre üzerinden hesapla.",
+        "Son şeridi oku",
+        "Sekizinci ürün için 64 saatin beşte birini ayırdın. Kalan süreyle taralı kısmı topladığında hangi ürünün süresini bulursun?",
       ],
     ],
     (g, t) => {
       const rate = g.choice ? 0.9 : 0.8;
-      [1, 2, 4, 8].forEach((v, i) => {
-        const y = 62 + 67 * i,
-          val = 100 * rate ** i,
-          k = i ? part(t, (i - 1) * 0.23, 0.32 + (i - 1) * 0.23) : 1,
-          prev = i ? 100 * rate ** (i - 1) : 100;
-        ink(g, 124, y + 24, v + ". birim", 19, C.dim, "right");
-        g.rect(143, y, 4.9 * prev, 33, null, C.grid, 1);
-        g.rect(143, y, 4.9 * L(prev, val, k), 33, cols[i]);
-        ink(g, 680, y + 24, F(L(prev, val, k), 2) + " sa.", 19);
-      });
-      note(g, "Üretim adedi · 1 → 2 → 4 → 8", "Korunan pay · %" + Math.round(rate * 100));
+      const x = 127, width = 3.8;
+      ink(g, 70, 49, "Ürün", 20, C.dim);
+      ink(g, 315, 49, "Süre (saat)", 20, C.dim);
+      ink(g, 588, 49, "Kalan", 20, C.ice);
+      ink(g, 708, 49, "Kazanç", 20, C.sun);
+      for (let i = 0; i < 4; i++) {
+        const y = 77 + 69 * i, prev = i ? 100 * rate ** (i - 1) : 100;
+        const u = i ? part(3 * t, i - 1, i) : 1;
+        const cut = ease(part(u, 0.23, 0.91));
+        const val = i ? prev * rate : 100, end = x + val * width;
+        ink(g, 70, y + 23, 2 ** i, 24);
+        g.rect(x, y, width * 100, 31, C.night, C.grid, 1);
+        if (!u) continue;
+        const yy = y - (i ? 69 * (1 - ease(part(u, 0, 0.23))) : 0);
+        if (i) dash(g, x + prev * width, y - 36, x + prev * width, y + 31, C.dim);
+        g.rect(x, yy, prev * width, 31, C.ice);
+        if (cut) {
+          g.rect(end, y, (prev - val) * width, 31, C.night);
+          g.rect(end, y + cut * 11, (prev - val) * width, 31, C.sun);
+          for (let j = 2; j < (prev - val) * width - 8; j += 8)
+            g.line(end + j, y + 27 + cut * 11, end + j + 6, y + 5 + cut * 11, C.night, 2);
+          g.line(end, y - 7, end, y + 38, C.white, 2);
+        }
+        if (cut === 1) {
+          ink(g, 588, y + 24, F(val, 1), 25, C.ice);
+          ink(g, 708, y + 24, i ? F(prev - val, 1) : "—", 25, C.sun);
+        }
+      }
+      const step = Math.min(2, Math.floor(3 * t));
+      note(g, "Kalan pay  %" + Math.round(rate * 100), F(100 * rate ** step, 1) + " × " + F(rate, 1) + " = " + F(100 * rate ** (step + 1), 1));
     },
     {
       label: "Öğrenme oranı",
       options: ["%80", "%90"],
       results: [
-        "Birinci birim 100 saat sürer. Üretim sayısı ikiye katlandıkça ilgili birimin süresi 80, 64 ve son olarak 51,2 saate iner.",
-        "İkinci birim 90, dördüncü 81 saat sürer. Sekizinci birimin şeridi 72,9 saatte biter.",
+        "Üç katlamada süre 100’den 80’e, 64’e ve 51,2 saate indi. Son kazanç 64 × 0,2 = 12,8 saat.",
+        "Üç katlamada süre 100’den 90’a, 81’e ve 72,9 saate indi. Son kazanç 81 × 0,1 = 8,1 saat.",
+      ],
+      captions: [
+        null,
+        [
+          "İkinci ürün ilk sürenin %90’ını koruyacak. Yüz saatlik şeridin kaç saatini ayırmalısın?",
+          "90 saatten 9 saat çıkar. Kalan süre, bir sonraki kısaltmanın başlangıcı olacak. Kazanç neden 10 saatin altına indi?",
+          "Sekizinci ürün 81 saatin %90’ında bitiyor. Bir önceki satıra dönmek için son iki sütunda hangi sayıları toplarsın?",
+        ],
       ],
     },
   );

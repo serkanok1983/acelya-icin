@@ -41,9 +41,9 @@
 - Müzik deneyinde üretilen seslerin sırası ile sırayla vurgulanan notaların uyuşmasını kontrol ettik. Diğer üç deneyde bağımsız sayısal örnekler, çizim sınırları ve veri tabloları için denetimler ekledik.
 - 18 dersin önceki sürümündeki deney kimliklerini ve koşul sırasını koruduk. Böylece eski defter kayıtları aynı deneylere bağlı kalıyor.
 
-## Beşinci tur önerisi
+## Beşinci tur için seçilen dersler
 
-Bireysel düzenleme sırası bekleyen 231 ders var. [İlk incelemede](ders-incelemesi.md) anlatım puanı 2 olan şu 27 derse öncelik verelim. Her birinde okurun bir ara adımı kendi sözleriyle açıklayabilmesini sınayabiliriz. Ardından dil puanı 2 olan 67 ders ve üç ölçütte de 3 alan 137 ders kalıyor.
+Dördüncü turun sonunda kalan 231 ders arasından [ilk incelemede](ders-incelemesi.md) anlatım puanı 2 olan şu 27 derse öncelik verdik. Her birinde okurun bir ara adımı kendi sözleriyle açıklayabilmesi için yaptığımız değişiklikleri [beşinci turun raporunda](ders-incelemesi-5.md) bulabilirsin.
 
 | Ders | Üzerinde durulacak soru |
 | --- | --- |

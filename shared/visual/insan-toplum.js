@@ -220,76 +220,71 @@
   };
   scene(
     "antropoloji-kuramlari",
-    "Avluda el değiştiren kap",
-    "Bir kabın el değiştirdiğini üç kez görmek, bu hareketin anlamını tek başına açıklar mı?",
+    "Avluda bir kabın izi",
+    "İki komşu arasındaki çizgiyi geçen kaba bak. Yalnızca son fotoğrafı saklarsan defterinden hangi bilgi silinir?",
     [
-      ["Hareket", "Avluda bir kişi kabı ötekine uzatır. Gözlem defterine bu fiziksel sıra yazılabilir."],
-      ["Tekrar", "Benzer hareketi başka günlerde de kaydetmek düzenliliğe ilişkin kanıt sunar."],
-      [
-        "Anlam",
-        "Hediye, borç veya ritüel yorumu için yerel adlandırma, ilişki ve geçmiş kayıtları araştırmak gerekir.",
-      ],
+      ["İlk geçiş", "Kap başlangıçta kimin elinde? B kabı aldığında defterde beliren oka bak. Okun yönü, kabın neden verildiğini de söylüyor mu?"],
+      ["Süre", "Defteri ilk geçişin hemen ardından kapattığını düşün. Açık tutunca gözlemine ne eklendi?"],
+      ["Son kayıt", "Son karede kap B’de. İki koşulun kayıtlarını karşılaştır. Kabın hediye olup olmadığını anlamak için A’ya ve B’ye hangi soruyu sorarsın?"],
     ],
     (g, t) => {
-      g.path(
-        [
-          [53, 275],
-          [53, 93],
-          [152, 60],
-          [249, 94],
-          [249, 275],
-        ],
-        null,
-        0,
-        "#394f55",
-        true,
-      );
-      g.path(
-        [
-          [538, 276],
-          [538, 106],
-          [654, 64],
-          [743, 104],
-          [743, 276],
-        ],
-        null,
-        0,
-        "#425c60",
-        true,
-      );
-      person(g, 280, 284, sea, 1.6);
-      person(g, 528, 284, clay, 1.6);
-      let a = g.choice ? g.phase(t, 0, 0.55) : 0.5 - 0.5 * Math.cos(t * 3 * Math.PI);
-      let x = 314 + 178 * a,
-        y = 227 - 18 * Math.sin(a * Math.PI);
-      g.path(
-        [
-          [x - 27, y],
-          [x + 27, y],
-          [x + 15, y + 20],
-          [x - 14, y + 20],
-        ],
-        p,
-        2,
-        sand,
-        true,
-      );
-      cap(g, "Avlu • el değiştirme • yerel açıklama");
+      for (const x of [54, 536]) {
+        g.path([[x, 244], [x, 93], [x + 96, 50], [x + 210, 93], [x + 210, 244]], null, 0, "#3b565e", true);
+        g.rect(x + 71, 127, 68, 117, deep);
+        for (const dx of [16, 159]) {
+          g.rect(x + dx, 121, 35, 40, sand, p);
+          g.line(x + dx + 17, 121, x + dx + 17, 161, charcoal);
+        }
+      }
+      g.line(48, 244, 752, 244, sand, 3);
+      person(g, 265, 243, sea, 1.8);
+      person(g, 535, 243, clay, 1.8);
+      word(g, 265, 132, "A", 24);
+      word(g, 535, 132, "B", 24);
+      const turns = g.choice ? 1 : 3;
+      const step = Math.min(turns, 3 * t);
+      const n = Math.min(turns - 1, Math.floor(step));
+      const u = g.phase(step - n, 0.07, 0.92);
+      const s = u * u * (3 - 2 * u);
+      const x = 308 + 184 * (n % 2 ? 1 - s : s), y = 192 - 26 * Math.sin(Math.PI * s);
+      // Dolu satır, alan kişi kabı tuttuğunda tamamlanır.
+      for (const [shoulder, hand, dir] of [[265, 308, 1], [535, 492, -1]]) {
+        const stretch = Math.min(1, Math.abs(hand - x) / 93);
+        const hx = hand + dir * 85 * stretch;
+        g.line(shoulder, 205, hx, y + 17, shoulder === 265 ? sea : clay, 11);
+        g.circle(hx, y + 17, 7, p);
+      }
+      g.path([[x - 27, y], [x + 27, y], [x + 14, y + 19], [x - 14, y + 19]], p, 2, sand, true);
+      g.line(x - 20, y + 7, x + 20, y + 7, deep, 4);
+      g.rect(65, 263, 670, 76, "#223a47");
+      word(g, 147, 306, "Kayıt", 22);
+      for (let j = 0; j < 3; j++) {
+        const left = 236 + j * 169;
+        const drawn = g.phase(step, j + 0.07, j + 0.92);
+        g.line(left, 323, left + 135, 323, "#586f77", 3);
+        if (drawn > 0) {
+          g.line(left, 323, left + 135 * drawn, 323, p, 4);
+          word(g, left + 67, 300, drawn === 1 ? (j === 1 ? "B → A" : "A → B") : "…", 24);
+        }
+      }
+      const ended = t >= 0.98;
+      cap(g, ended ? (turns === 1 ? "Bir geçiş kaydettin. Kap B’de." : "Üç geçiş kaydettin. Kap B’de.") :
+        "Gözlem süresi   " + Math.round(100 * t) + " / 100");
     },
   );
   scenes["antropoloji-kuramlari"].choices = {
     label: "Gözlenen hareket",
     options: ["Kap gidip geliyor", "Kap karşıda kalıyor"],
     results: [
-      "Gözlem süresinde kap birden çok kez el değiştiriyor.",
-      "Tek yönlü aktarım hediye yorumuyla bağdaşır. Bunu doğrulamak için katılımcıların açıklaması gerekir.",
+      "Kap A’dan B’ye geçti, A’ya döndü ve yeniden B’ye geçti. Tek bir son fotoğraf aradaki dönüşü saklardı. Devirlerin ne anlama geldiğini katılanlara sorabilirsin.",
+      "Kap B’ye geçti. Gözlem sona erene kadar geri dönmedi. Hediye ve geçici kullanım bu kayda aynı ölçüde uyabilir. Bir sonraki buluşma ikisini ayırmaya yardım edebilir.",
     ],
     captions: [
       null,
       [
-        "Kap soldaki kişiden sağdakine geçer.",
-        "Gözlem bitene kadar ikinci kişi kabı tutar. Deftere geri dönüş yazılamaz.",
-        "Tek yönlü aktarım hediye yorumuyla bağdaşır. Bunu doğrulamak için katılımcıların açıklaması gerekir.",
+        "Kabın A’dan B’ye geçişini izle. İlk satıra, gördüğün hareketi niyet eklemeden nasıl yazarsın?",
+        "Kap B’de dururken gözlem süresi ilerliyor. Süre uzadıkça el değiştirme sayısı da artıyor mu?",
+        "Kayıt sona erdiğinde kap hâlâ B’de. Bir geri dönüş görmemek ile kabın bir daha dönmeyeceğini söylemek arasında ne fark var?",
       ],
     ],
   };

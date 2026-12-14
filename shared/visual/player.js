@@ -239,7 +239,53 @@
     return update;
   }
 
-  function predictionPanel(article, scene, rewind) {
+  // Gözlem yazarken tek bir ara kareye bakmak ana oynatıcıyı ve deneme kaydını değiştirmez.
+  function momentViewer(form, drawFrame) {
+    const label = form.querySelector("label");
+    const original = label.textContent;
+    let moment, details, canvas, tools, observer;
+    function close() {
+      observer?.disconnect();
+      if (canvas) {
+        canvas.width = canvas.height = 0;
+        canvas.remove();
+        canvas = tools = null;
+      }
+    }
+    return function select(item, choice, name) {
+      if (moment === item) return;
+      moment = item;
+      close();
+      label.textContent = item?.question || original;
+      if (details) details.remove();
+      if (!item) return;
+      const panel = document.createElement("details");
+      details = panel;
+      panel.className = "moment";
+      const summary = document.createElement("summary");
+      summary.textContent = "Ara kareye bak · %" + (item.at / 10).toLocaleString("tr-TR");
+      panel.append(summary);
+      label.before(panel);
+      panel.addEventListener("toggle", () => {
+        if (details !== panel || !panel.isConnected) return;
+        if (!panel.open) return close();
+        if (canvas) return;
+        canvas = document.createElement("canvas");
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", name + " · " + item.description);
+        panel.append(canvas);
+        tools = graphics(canvas.getContext("2d"));
+        tools.choice = choice;
+        const paint = () => {
+          if (details === panel && panel.open && canvas) drawFrame(canvas, tools, item.at / 1000);
+        };
+        paint();
+        observer = new ResizeObserver(paint);
+        observer.observe(panel);
+      });
+    };
+  }
+  function predictionPanel(article, scene, rewind, drawFrame) {
     const notes = window.AcelyaExperimentNotes;
     const slug = document.body.dataset.page;
     const { options, results, label } = scene.choices;
@@ -251,6 +297,7 @@
     const notebook = form.querySelector("a");
     const review = article.querySelector(".forecast-review");
     const reflectionForm = review.querySelector(".reflection-form");
+    const showMoment = momentViewer(reflectionForm, drawFrame);
     const reflectionInput = reflectionForm.querySelector("textarea");
     const reflectionStatus = reflectionForm.querySelector('[role="status"]');
     const reflectionSave = reflectionForm.querySelector("button");
@@ -292,7 +339,10 @@
     });
 
     function updatePrompt() {
-      const question = window.ACELYA_DIGEST?.[slug]?.predict;
+      const digest = window.ACELYA_DIGEST?.[slug];
+      const question = digest?.predict;
+      showMoment(states[selected].note?.observation ? digest?.moments?.[options[selected]] : undefined,
+        selected, options[selected]);
       prompt.textContent = "“" + options[selected] + "” " +
         (question ? "· " + question : "koşulunda ne görmeyi bekliyorsun?");
     }
@@ -697,7 +747,7 @@
         stop();
         seek(0);
         state();
-      });
+      }, drawFrame);
       g.choice = prediction.initial;
       const radios = find(".scenarios").querySelectorAll("input");
       radios[g.choice].checked = true;

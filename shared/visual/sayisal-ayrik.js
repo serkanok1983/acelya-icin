@@ -324,69 +324,65 @@
   define(
     book,
     "de-bruijn-dongusu",
-    "Sekiz boncuktan sekiz farklı üçlü",
-    "Üç boncuğu içine alan bir pencereyi kapalı halka boyunca gezdir. Son iki konumda pencere başa saracak.",
+    "Üç boncukla yerini bul",
+    "Yukarıdan başlayıp saat yönünde ilerle. Altın halka başlangıcı, yay okuyacağın üç boncuğu işaretliyor. Sağda her okumanın kaç kez görüldüğünü say.",
     [
       [
-        "Halkayı oku",
-        "00010111 dizisini saat yönünde bir çembere diz. Altın çerçeve pencerenin ilk boncuğunu işaretler.",
+        "İki işareti koru",
+        "000 ile başla. İlk sıfır pencereden çıktığında iki sıfır hâlâ içeride. Bir sonraki kutuyu işaretlemek için hangi boncuğu öğrenmen yeter?",
       ],
       [
-        "Pencereyi kaydır",
-        "Bir adımda yalnızca en eski boncuk çıkar, yeni boncuk girer. Sağda okunan her üçlü kendi yerine düşer.",
+        "Altıncıyı oku",
+        "Son boncuk ilk kez altıncı okumada devreye girer. 111’i bulduğunda sağdaki iki boş kutuya bak. İki yeni başlangıç kaldı.",
       ],
       [
-        "Uçları birleştir",
-        "Sonda başa sarınca 110 ve 100 de görünür. Sekiz ikili üçlünün her biri halkada tam bir kez başlar.",
+        "İlk boncuğa dön",
+        "Sondaki iki 1’i baştaki 0 ile birleştir. Ardından son 1’e iki sıfır ekle. Şimdi bütün sayaçlar aynı sayıyı mı gösteriyor?",
       ],
     ],
     (g, t) => {
-      const w = g.choice ? "00010110" : "00010111",
-        ext = w + w,
-        idx = Math.min(7, Math.floor(t * 8)),
-        x = 253,
-        y = 187,
-        r = 116;
+      const w = g.choice ? "00010110" : "00010111";
+      const k = Math.min(7, Math.floor(8 * t)), phase = 8 * t - k;
+      const word = i => (w + w).slice(i, i + 3), current = word(k);
+      const words = Array.from({ length: k + 1 }, (_, j) => word(j));
+      const angle = i => (i - 2) * U / 8;
+      const pt = (i, r) => [210 + r * Math.cos(angle(i)), 186 + r * Math.sin(angle(i))];
+      g.circle(210, 186, 114, null, C.grid, 5);
+      pathFn(g, i => pt(i, 147), k - 0.12, k + 2.12, C.sun, 5);
       for (let i = 0; i < 8; i++) {
-        const a = -pi / 2 + (i * U) / 8,
-          p = [x + r * Math.cos(a), y + r * Math.sin(a)];
-        node(g, ...p, 21, w[i], (i - idx + 8) % 8 < 3 ? C.sun : C.dim);
+        const selected = (i - k + 8) % 8 < 3;
+        node(g, ...pt(i, 114), 23, w[i], selected ? C.sun : C.dim);
       }
-      const a = -pi / 2 + (t * U * 7) / 8;
-      arrow(g, x, y, x + 0.7 * r * Math.cos(a), y + 0.7 * r * Math.sin(a), C.ice);
+      g.circle(...pt(k, 114), 28, null, C.sun, 3);
+      ink(g, 210, 177, current, 34, C.sun);
+      ink(g, 210, 208, (k + 1) + ". okuma", 19, C.dim);
+      const cell = parseInt(current, 2);
       for (let i = 0; i < 8; i++) {
-        const s = i.toString(2).padStart(3, "0"),
-          seen = Array.from({ length: idx + 1 }, (_, j) => ext.slice(j, j + 3)).includes(s);
-        tile(
-          g,
-          461 + (i % 2) * 111,
-          65 + Math.floor(i / 2) * 64,
-          94,
-          45,
-          s,
-          seen ? C.ice : C.tile,
-          seen ? C.night : C.dim,
-        );
+        const s = i.toString(2).padStart(3, "0"), n = words.filter(x => x === s).length;
+        const x = 420 + (i % 2) * 172, y = 57 + Math.floor(i / 2) * 70;
+        const col = n > 1 ? C.red : n ? C.ice : C.dim;
+        g.rect(x, y, 152, 54, C.night, i === cell ? C.sun : C.grid, i === cell ? 3 : 1);
+        ink(g, x + 47, y + 35, s, 24, col);
+        ink(g, x + 116, y + 35, "×" + n, 21, col);
       }
-      note(
-        g,
-        "Halkadaki pencere · " + ext.slice(idx, idx + 3),
-        new Set(Array.from({ length: idx + 1 }, (_, j) => ext.slice(j, j + 3))).size + " / 8 farklı üçlü",
-      );
+      const px = 496 + (cell % 2) * 172, py = 84 + Math.floor(cell / 2) * 70;
+      const f = Math.min(1, phase * 1.08);
+      token(g, L(210, px, f), L(222, py + 27, f) - 48 * Math.sin(f * pi), C.sun, 6);
+      note(g, "Halka  " + w, new Set(words).size + " / 8 farklı üçlü");
     },
     {
       label: "Halkanın son boncuğu",
       options: ["1 ile kapat", "0 ile kapat"],
       results: [
-        "Sekiz başlangıç sekiz ayrı üçlü verir.",
-        "000 üçlüsü iki kez görülür, 111 hiç görülmez. Sekiz başlangıçtan yedi farklı üçlü çıkar.",
+        "110 ve 100, başa sarınca tamamlandı. Her kutu bir kez işaretlendi. Her üçlü dizideki tek bir başlangıca karşılık geliyor.",
+        "Son üç pencere 110, 100 ve 000 oldu. 000 iki kez görüldü, 111 hiç görünmedi. Sekiz okumada yedi farklı üçlü var.",
       ],
       captions: [
         null,
         [
-          "00010110 dizisini çembere yerleştir. Son boncuğu değiştirince başa sarılan pencereleri de izle.",
-          null,
-          "Pencere son boncuktan başa sardığında 000 yeniden görülür. 111 kutusu boş kalır.",
+          "Son boncuğu 0 yaptın. İlk beş pencere bu boncuğa henüz dokunmuyor. İlk ayrılığı hangi konumda görmeyi bekliyorsun?",
+          "Altıncı pencere 110 oldu. Yedinci ve sekizinci okumalardan hangisi daha önce işaretlediğin bir kutuya geri dönecek?",
+          "İlk ve son başlangıç 000 veriyor. Sayaçlardan biri iki kez ilerledi. Hangi üçlü hiç görünmedi?",
         ],
       ],
     },
