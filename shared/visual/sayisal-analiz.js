@@ -7,56 +7,67 @@
   define(
     b,
     "cok-degiskenli-kalkulus",
-    "Bir tepenin en dik çıkışını pusulayla ara",
-    "Eşyükselti haritasında bir gözlemci duruyor. Dönen okun ucundaki küçük adım en çok hangi yönde yükseklik kazandıracak?",
+    "Dağın neresinde pusula hangi yönü gösterir?",
+    "Yürüyüşçü yerinde duruyor. Yalnız bakış yönünü çevir. Eş yükselti eğrisi boyunca, zirveye doğru ve zirveden uzağa bakarken eğimi karşılaştır.",
     [
-      [
-        "Halkaları oku",
-        "Her elips aynı yükseklikteki noktaları birleştirir. Gözlemci tepenin merkezinin sağında, yatay eksen üzerinde duruyor.",
-      ],
-      [
-        "Yönü tara",
-        "Gözlemcinin yerini koruyup birim yön okunu döndür. Sağdaki gösterge seçilen yöndeki anlık yükseklik artışını verir.",
-      ],
-      [
-        "En diki bul",
-        "En hızlı yükseliş yerel eşyükselti çizgisine diktir. Bu örnekte sola bakar. Çizgiye teğet yönde ilk andaki yükseklik değişimi sıfırdır.",
-      ],
+      ["Haritada yerini bul", "Açık renkli halka boyunca yükseklik aynı. Haritada doğu sağda ve kuzey yukarıda. Açıyı doğudan başlayarak saat yönünün tersine ölçüyoruz."],
+      ["Yönü tara", "Sarı ok bakış yönünü gösteriyor. Sağdaki iz sıfır çizgisini kestiğinde ok bulunduğun halkaya teğet. Bir an için yükselmiyor, alçalmıyorsun."],
+      ["Çıkış yönünü seç", "İzin en yüksek noktasına dön. Haritadaki okla eğrinin kesiştiği yerde bir dik açı bulabilir misin? Aynı yükseklikteki öteki yamaçta bu yönü yeniden ara."],
     ],
     (g, t) => {
-      const cx = 294,
-        cy = 187,
-        px = g.choice ? cx : cx + 87,
-        py = g.choice ? cy - 57 : cy,
-        a = U * t;
-      for (let i = 1; i <= 6; i++) {
-        g.ctx.beginPath();
-        g.ctx.ellipse(cx, cy, 29 * i, 19 * i, 0, 0, U);
-        g.ctx.strokeStyle = i === 3 ? C.ice : C.grid;
-        g.ctx.lineWidth = i === 3 ? 2.5 : 1.5;
-        g.ctx.stroke();
+      const north = g.choice === 1, angle = U*t, peak = north ? 270 : 180;
+      const cx = 216, cy = 193, px = cx+(north ? 0 : 93), py = cy-(north ? 62 : 0);
+      const slope = u => north ? -4.5*Math.sin(u) : -3*Math.cos(u);
+      const height = slope(angle);
+      g.ctx.lineCap = "butt";
+      ink(g,216,33,north ? "Kuzey yamacı" : "Doğu yamacı",24);
+      // z = 9 − x² − (1,5y)². İki konumda da z = 6,75.
+      const shades = ["#193b53","#194859","#1d555d","#216361","#2e7061","#477b5f","#60875b","#879859","#b8ac68","#dabe80","#ecd59c","#ffebbd"];
+      for(let j=12;j>0;j--) {
+        const r = j*15.5;
+        const ctx = g.ctx;
+        ctx.beginPath();
+        ctx.ellipse(cx,cy,r,r/1.5,0,0,U);
+        ctx.fillStyle = shades[12-j];
+        ctx.fill();
+        ctx.strokeStyle = j===6 ? C.white : "#a2d6be69";
+        ctx.lineWidth = j===6 ? 3 : 1;
+        ctx.stroke();
       }
-      token(g, cx, cy, C.sun, 5);
-      token(g, px, py, C.white, 6);
-      arrow(g, px, py, px + 62 * Math.cos(a), py - 62 * Math.sin(a), C.sun, 4);
-      g.line(509, 192, 725, 192, C.grid, 2);
-      const v = g.choice ? -Math.sin(a) : -Math.cos(a);
-      arrow(g, 616, 192, 616 + 89 * v, 192, v < 0 ? C.red : C.ice, 5);
-      ink(g, 616, 244, "Eğim / en dik eğim", 16, C.dim);
-      ink(g, 616, 158, F(v, 2), 26);
-      note(g, "Yön açısı · " + F(t * 360, 0) + "°", "Eşyükseltiye dik yönü ara");
+      token(g,cx,cy,C.night,5);
+      if (north) dash(g,px-112,py,px+112,py,C.white);
+      else dash(g,px,py-102,px,py+102,C.white);
+      const x = px+77*Math.cos(angle), y = py-77*Math.sin(angle);
+      arrow(g,px,py,x,y,C.night,10);
+      arrow(g,px,py,x,y,C.sun,5);
+      const tip = offset => [x-18*Math.cos(angle+offset),y+18*Math.sin(angle+offset)];
+      g.path([[x,y],tip(.49),tip(-.49)],C.night,1,C.sun,true);
+      token(g,px,py,C.white);
+      ink(g,216,369,"Yön   "+F(360*t,1)+"°",25,C.sun);
+      const X = u => 460+300*u/U, Y = v => 186-23*v;
+      ink(g,607,37,"Yön türevi",23);
+      for(let j=0;j<=4;j++){
+        const u = j*pi/2;
+        g.line(X(u),70,X(u),302,C.grid,1.5);
+        ink(g,X(u),331,j*90+"°",17,C.dim);
+      }
+      g.line(450,186,769,186,C.dim,2);
+      ink(g,432,192,"0",18,C.dim);
+      pathFn(g,u=>[X(u),Y(slope(u))],0,angle,C.ice,4,120);
+      const pos = X(angle), top = Y(height);
+      g.line(pos,186,pos,top,height<0 ? C.red : C.ice,5);
+      token(g,pos,top,C.sun,7);
+      if (t*360 >= peak) {
+        token(g,X(peak*pi/180),Y(north ? 4.5 : 3),C.white,5);
+      }
+      ink(g,608,376,"Eğim   "+F(height,2),24,height < -1e-8 ? C.red : C.ice);
     },
     {
       label: "Gözlemcinin konumu",
       options: ["Doğu yamacı", "Kuzey yamacı"],
-      results: ["En dik çıkış batıya, 180° yönüne bakar.", "En dik çıkış güneye, 270° yönüne bakar."],
-      captions: [
-        null,
-        [
-          "Gözlemci bu kez aynı eşyükselti halkasının kuzey ucunda. Halkanın bu noktadaki teğetini gözünle izle.",
-          null,
-          "Çıkış oku merkez yönünde güneye bakar. Doğu ve batı doğrultusunda anlık yükseklik değişimi sıfırdır.",
-        ],
+      results: [
+        "Doğu yamacında batıya dönünce, 180°’de, eğim +3 ile en büyük değerini aldı. Kuzeye ve güneye bakarken yön türevi sıfırdı.",
+        "Kuzey yamacında en dik çıkış güneye, 270° yönüne bakıyor. Eğim +4,5. Aynı yükseklikteki doğu yamacına göre halkalar burada daha sık.",
       ],
     },
   );
@@ -144,110 +155,124 @@
   define(
     b,
     "fonksiyon-grafigi",
-    "Aynı tepede hangi girdi duruyor?",
-    "Bir parabolün üzerine işaretli bir etiket yapıştır. f(x−a) yazıldığında etiketin neden sağa taşındığını girdileri okuyarak gör.",
+    "Parabolü kaydır, aynı yüksekliği yakala",
+    "Yarı saydam bir kâğıda y = x² eğrisini çiz. Tepesine ve (1, 1) noktasına birer raptiye tak. Kâğıdı yana çektiğinde bu iki noktanın birbirine uzaklığı değişir mi?",
     [
-      [
-        "Bir girdiyi seç",
-        "f(x) = x² üzerinde 1 girdisi, 1 yüksekliğine çıkar. Başlangıç eğrisi ince iz halinde kalacak.",
-      ],
-      [
-        "Girdiyi geri al",
-        "Yeni makine içine x − a değerini gönderir. Aynı çıktıyı bulmak için dışarıdaki girişin 1 + a olması gerekir.",
-      ],
-      [
-        "Şekli birlikte taşı",
-        "Tepe, işaretli nokta ve diğer bütün noktalar aynı yatay uzaklığı gider. Yükseklikleri korunur.",
-      ],
+      ["İki noktayı seç", "Turkuaz nokta tepe. Sarı nokta tepenin bir birim sağında ve bir birim yukarıda. İnce eğri ilk çizimin izi."],
+      ["Yatay hareketi izle", "Aynı renkteki iki işaret arasında yatay kaç kare var? Sağdaki işlemde yeni x değerinden kaymayı çıkardığında ne kalıyor?"],
+      ["Yeni girdiyi dene", "Son noktayı yeni kuralda yerine koy. Parantezin içindeki sayı 1 kaldığında çıktı da 1 kalıyor. Kayma yönünü tersine çevirip tepeyi kontrol et."],
     ],
-    (g, t) => {
-      const a = (g.choice ? -2 : 2) * t,
-        X = (v) => 390 + 76 * v,
-        Y = (v) => 279 - 33 * v,
-        point = (v) => [X(v + a), Y(v * v)];
-      axis(g, 73, 279, 661, 221);
-      pathFn(g, (v) => [X(v), Y(v * v)], -2.55, 2.55, C.grid, 2);
-      pathFn(g, point, -2.55, 2.55, C.ice, 3);
-      arrow(g, X(1), Y(1), X(1 + a), Y(1), C.sun, 3);
-      token(g, ...point(1), C.sun, 8);
-      dash(g, ...point(1), X(1 + a), 279);
-      ink(g, X(1 + a), 309, F(1 + a), 18);
-      note(g, "Seçilen noktanın yüksekliği · 1", "Kayma · " + F(a));
+    (g,t) => {
+      const h = (g.choice ? -2 : 2)*ease(t);
+      const X = v => 242+54*v, Y = v => 282-54*v;
+      g.ctx.lineCap = "butt";
+      for(let i=-4;i<=4;i++) {
+        g.line(X(i),53,X(i),Y(-0.4),C.grid,1);
+        ink(g,X(i),334,F(i),18,C.dim);
+      }
+      for(let j=0;j<=4;j++) g.line(X(-4),Y(j),X(4),Y(j),C.grid,1);
+      arrow(g,X(-4),Y(0),X(4.25),Y(0),C.dim,2);
+      arrow(g,X(0),Y(-0.4),X(0),44,C.dim,2);
+      g.ctx.setLineDash([6,6]);
+      pathFn(g,v=>[X(v),Y(v*v)],-2,2,C.dim,2.5);
+      g.ctx.setLineDash([]);
+      pathFn(g,v=>[X(v+h),Y(v*v)],-2,2,C.ice,4);
+      for(const [start,y,color] of [[0,0,C.ice],[1,1,C.sun]]){
+        const x = start+h;
+        g.circle(X(start),Y(y),6,C.night,color,2);
+        arrow(g,X(start),Y(y),X(x),Y(y),color,4);
+        token(g,X(x),Y(y),color,8);
+      }
+      dash(g,X(h),Y(0),X(1+h),Y(1),C.white);
+      ink(g,242,32,"Bir kare   1 birim",20,C.dim);
+      ink(g,242,380,"Tepe   x = "+F(h,1),22,C.ice);
+      ink(g,631,53,"Sarı noktanın girdisi",21,C.sun);
+      ink(g,631,104,"x = "+F(1+h,1),31,C.sun);
+      ink(g,631,165,"Kaymayı geri al",21,C.dim);
+      ink(g,631,214,F(1+h,1)+(g.choice ? " + " : " − ")+F(Math.abs(h),1)+" = 1",26);
+      ink(g,631,278,"Çıktı   1² = 1",23);
+      g.line(505,314,751,314,C.grid,2);
+      ink(g,631,365,"y = (x "+(g.choice ? "+ " : "− ")+F(Math.abs(h),1)+")²",26,C.ice);
     },
     {
       label: "Son kayma",
       options: ["Sağa 2", "Sola 2"],
       results: [
-        "İşaretli nokta (1, 1)’den (3, 1)’e gider. Parabolün tepesi de iki birim sağa kayar.",
-        "İşaretli nokta (1, 1)’den (−1, 1)’e gider. Parabolün tepesi iki birim sola kayarken noktanın yüksekliği korunur.",
+        "Tepe (2, 0), sarı nokta (3, 1) oldu. Yeni girdiden 2 çıkarınca eski girdi olan 1’i buldun. Yeni kural y = (x − 2)².",
+        "Tepe (−2, 0), sarı nokta (−1, 1) oldu. Yeni girdiye 2 ekleyince eski girdi olan 1’i buldun. Yeni kural y = (x + 2)².",
       ],
     },
   );
+  // Türev ve integral sahneleri aynı dört metrelik rayı kullanır.
+  function track(g) {
+    for(let i=0;i<=32;i++) {
+      const x = 80+20*i;
+      g.rect(x-3,312,6,14,"#9a7154");
+      if(i%8===0) {
+        g.line(x,332,x,344,C.dim,2);
+        ink(g,x,372,(i/8)+" m",21,C.white);
+      }
+    }
+    for(const y of [313,324]) g.line(52,y,750,y,C.dim,3);
+  }
+  function trolley(g,meters,color) {
+    const x = 80+160*meters;
+    g.rect(x-25,281,50,20,color,C.night,2);
+    g.rect(x-20,271,24,10,color);
+    for(const u of [x-15,x+15]){
+      g.circle(u,304,9,C.night,color,2);
+      const angle = 160*meters/9;
+      g.line(u,304,u+7*Math.cos(angle),304+7*Math.sin(angle),color,2);
+    }
+  }
   define(
     b,
     "integral",
-    "Yol şeridini hızdan örmek",
-    "Bir araç ilk iki saniyede düzenli hızlanıyor. Üstte her anda aldığı yol, altta hız eğrisinin taranan alanıyla aynı hızda büyür.",
+    "Hız grafiğinden raydaki konuma",
+    "Vagon duruştan başlıyor. Saat ilerledikçe hız doğrusunun altında kalan üçgeni ve rayda boyanan mesafeyi birlikte izle. İkinci saniyede ilkinden ne kadar fazla yol alacak?",
     [
-      ["Başlangıcı yerleştir", "Araç dururken hız sıfırdır. Bu örnekte t saniyedeki hız 2t metre/saniye."],
-      [
-        "Dilimleri biriktir",
-        "Zaman ilerledikçe hız grafiğinin altında yeni bir ince dilim açılır. Bir dilimin alanı yaklaşık hız çarpı kısa zaman aralığıdır.",
-      ],
-      [
-        "Yolu ölç",
-        "İki saniyelik alan, tabanı 2 ve yüksekliği 4 olan bir üçgendir. Dört metrelik yolun nereden geldiğini cetvel üzerinde bul.",
-      ],
+      ["Hızın birimini oku", "Yatayda saniyeler, düşeyde saniyede alınan metreler var. Küçük bir zaman aralığındaki hızla o aralığın süresini çarptığında hangi birim kalır?"],
+      ["Bir saniyeyi ayır", "İlk saniyede biriken turkuaz üçgenin yüksekliğini ve tabanını oku. Altındaki rayda vagon nerede? Bu alanı aklında tut."],
+      ["Son saniyeyi ölç", "İkinci saniyede eklenen sarı yamuk, ilk üçgenin kaç katı? İki rengin toplamını raydaki konumla karşılaştır."],
     ],
-    (g, t) => {
-      const time = t * 2,
-        acceleration = g.choice ? 1 : 2,
-        d = (acceleration * time ** 2) / 2;
-      g.line(105, 102, 683, 102, C.grid, 3);
-      for (let i = 0; i < 5; i++) {
-        const x = 105 + 142 * i;
-        g.line(x, 94, x, 110, C.dim, 2);
-        ink(g, x, 134, i + " m", 16, C.dim);
+    (g,t) => {
+      const a = g.choice ? 1 : 2, s = 2*t, v = a*s, d = a*s*s/2;
+      const X = u => 74+153*u, Y = speed => 224-42*speed;
+      g.ctx.lineCap = "butt";
+      ink(g,207,30,"Hız   (m/s)",20,C.dim);
+      for(let j=0;j<=4;j++){
+        g.line(X(0),Y(j),X(2),Y(j),C.grid,1);
+        ink(g,49,Y(j)+6,j,17,C.dim);
       }
-      const x = 105 + 142 * d;
-      g.rect(x - 15, 72, 30, 17, C.sun);
-      g.circle(x - 9, 91, 4, C.white);
-      g.circle(x + 9, 91, 4, C.white);
-      const x0 = 139,
-        y0 = 300,
-        X = x0 + time * 238,
-        Y = y0 - time * 27.5 * acceleration;
-      axis(g, x0, y0, 506, 126);
-      g.line(x0, y0, x0 + 476, y0 - 55 * acceleration, C.dim, 2);
-      g.path(
-        [
-          [x0, y0],
-          [X, Y],
-          [X, y0],
-        ],
-        C.ice,
-        2,
-        "#74dccc55",
-        true,
-      );
-      ink(g, 652, 285, "t", 19);
-      ink(g, 116, 181, "v", 19);
-      note(g, "Zaman · " + F(time, 2) + " s", "Yol · " + F(d, 2) + " m");
+      for(let j=0;j<=2;j++){
+        g.line(X(j),Y(0),X(j),Y(4),C.grid,1);
+        ink(g,X(j),251,j+" s",18,C.dim);
+      }
+      const first = Math.min(s,1);
+      g.path([[X(0),Y(0)],[X(first),Y(0)],[X(first),Y(a*first)]],C.ice,2,"#296d65",true);
+      if(s>1) g.path([[X(1),Y(a)],[X(s),Y(v)],[X(s),Y(0)],[X(1),Y(0)]],C.sun,2,"#805c37",true);
+      for(let j=1;j<8*s;j++) {
+        const u = j/8;
+        g.line(X(u),Y(0),X(u),Y(a*u),u<=1 ? C.ice : C.sun,1);
+      }
+      g.line(X(0),Y(0),X(s),Y(v),C.white,3);
+      token(g,X(s),Y(v),C.white,6);
+      ink(g,590,39,"Süre   "+F(s)+" s",24);
+      ink(g,590,82,"Hız   "+F(v)+" m/s",23,C.sky);
+      ink(g,590,142,"İlk saniye   "+F(a*first**2/2,3)+" m",22,C.ice);
+      ink(g,590,180,"İkinci saniye   "+F(Math.max(0,d-a/2),3)+" m",22,C.sun);
+      ink(g,590,236,"Yol   "+F(d,3)+" m",28);
+      track(g);
+      g.line(80,319,80+160*Math.min(d,a/2),319,C.ice,7);
+      if(s>1) g.line(80+80*a,319,80+160*d,319,C.sun,7);
+      trolley(g,d,C.sun);
     },
     {
       label: "Sabit ivme",
       options: ["2 m/s²", "1 m/s²"],
       results: [
-        "İki saniyede hız 4 m/s olur. Hız grafiğindeki üçgenin alanı ve aracın aldığı yol 4 metredir.",
-        "İki saniyede hız 2 m/s olur. Aynı tabanda yükseklik yarıya indiği için yol 2 metredir.",
-      ],
-      captions: [
-        null,
-        [
-          "Araç duruştan başlar. Hızı her saniyede 1 m/s artar.",
-          null,
-          "İki saniyede üçgenin tabanı 2 saniye, yüksekliği 2 m/s olur. Alanı 2 metreye karşılık gelir.",
-        ],
+        "İlk saniyede 1 m, ikincide 3 m yol aldın. Son hız 4 m/s. İki saniyelik üçgenin alanı 2 × 4 / 2 = 4 metre.",
+        "İlk saniyede 0,5 m, ikincide 1,5 m yol aldın. Son hız 2 m/s. İki saniyelik üçgenin alanı 2 × 2 / 2 = 2 metre.",
       ],
     },
   );
@@ -309,43 +334,56 @@
   define(
     b,
     "optimizasyon-ve-gradyan-inisi",
-    "Bir vadide adım fazla uzun olursa",
-    "Bir boncuğu f(x) = x² çanağına bırak. Her yeni durak o andaki eğime göre belirlenir. Aynı başlangıçtan iki adım büyüklüğünü sınayabilirsin.",
+    "Dibe yaklaşmak için yamacı aşmalı mısın?",
+    "Bir boncuk x² eğrisinde 2 noktasından başlıyor. Her durakta eğimi ölçüp yatayda eğimin tersi yönünde adım at. İki adım büyüklüğünü aynı sayıda adım sonunda karşılaştır.",
     [
-      ["Eğimi oku", "Başlangıç x = 2’de sağ yamacın eğimi pozitiftir. İniş yönü sola gider."],
-      [
-        "Yeni durağa geç",
-        "x değerinden adım büyüklüğü ile 2x’in çarpımını çıkar. Büyük adım vadi tabanını aşabilir.",
-      ],
-      [
-        "Uçları karşılaştır",
-        "0,2 seçilince her durak merkeze yaklaşır. 0,9’da da yaklaşma vardır ama işaret değişir ve boncuk iki yamaç arasında salınır.",
-      ],
+      ["Başlangıç eğimini ölç", "Eğim 2x olduğu için ilk değer 4. Bu sayıyı adım büyüklüğüyle çarp. Sağa mı, sola mı ve kaç birim gideceksin?"],
+      ["İşareti izle", "Her nokta bir hesabı, aradaki hareket iki hesap arasındaki geçişi gösteriyor. Adımları sıfırın hangi tarafında bitirdiğini sağdan oku."],
+      ["Uzaklıkları karşılaştır", "Son şeridin boyunu ilk şeritle karşılaştır. Noktanın her adımda taraf değiştirmesi sıfırdan uzaklaştığını gösterir mi?"],
     ],
-    (g, t) => {
-      const alpha = g.choice ? 0.9 : 0.2,
-        P = (x) => [392 + 113 * x, 292 - 47 * x * x];
-      pathFn(g, P, -2.2, 2.2, C.grid, 3);
-      const vals = Array.from({ length: 9 }, (_, i) => 2 * (1 - 2 * alpha) ** i),
-        u = t * 8,
-        j = Math.min(7, Math.floor(u));
-      for (let i = 0; i <= j; i++) {
-        const f = clamp(u - i),
-          a = P(vals[i]),
-          b = P(vals[i + 1]);
-        g.line(...a, L(a[0], b[0], f), L(a[1], b[1], f), C.ice, 2);
-        token(g, ...a, C.sky, 4);
+    (g,t) => {
+      const alpha = g.choice ? .9 : .2, ratio = 1-2*alpha;
+      const value = i => 2*ratio**i, step = 6*t, n = Math.floor(step);
+      const X = x => 224+93*x, Y = x => 305-59*x*x;
+      const v = L(value(n),value(n+1),ease(step-n));
+      g.ctx.lineCap = "butt";
+      ink(g,218,31,"Kayıp   x²",22);
+      for(let j=-2;j<=2;j++){
+        g.line(X(j),67,X(j),312,C.grid,1);
+        ink(g,X(j),338,j,19,C.dim);
       }
-      token(g, ...P(L(vals[j], vals[j + 1], u - j)), C.sun, 8);
-      ink(g, 392, 323, "x = 0", 18, C.dim);
-      note(g, "xₙ₊₁ = (1 − 2α)xₙ", "Adım · " + F(alpha));
+      g.line(32,305,418,305,C.dim,1.5);
+      pathFn(g,u=>[X(u),Y(u)],-2,2,C.sky,4);
+      for(let j=0;j<6;j++){
+        const f = part(step,j,j+1), from = value(j), to = L(from,value(j+1),ease(f));
+        if(f>0) {
+          g.line(X(from),Y(from),X(to),Y(to),C.grid,2);
+          if(f===1) token(g,X(from),Y(from),C.dim,4);
+        }
+      }
+      const dx = Math.min(.45,2.12-Math.abs(v));
+      g.line(X(v-dx),Y(v)+118*v*dx,X(v+dx),Y(v)-118*v*dx,C.sun,3);
+      token(g,X(v),Y(v),C.sun,9);
+      ink(g,615,32,"Adım sonundaki konum",20);
+      g.line(598,51,598,322,C.grid,2);
+      for(let j=0;j<=6;j++){
+        const y = 67+40*j, done = j<=n, col = value(j)>0 ? C.ice : C.red;
+        ink(g,465,y+6,j,19,done ? C.white : C.grid);
+        if(!done) continue;
+        const u = 598+47*value(j);
+        g.line(598,y,u,y,col,8);
+        g.circle(u,y,4,col);
+        ink(g,762,y+6,F(value(j),3),18,col,"right");
+      }
+      ink(g,225,380,"α = "+F(alpha)+"    ·    "+n+" adım",21,C.dim);
+      ink(g,619,380,"Her adımda kalan   %"+F(Math.abs(ratio)*100),21,C.ice);
     },
     {
       label: "Adım büyüklüğü α",
       options: ["0,2", "0,9"],
       results: [
-        "Nokta ilk adımda 2’den 1,2’ye gelir. Sonraki her adımda sıfıra olan uzaklığının %60’ı kalır ve nokta sağ yamaçta kalır.",
-        "İlk adım 2’den −1,6’ya geçer. Nokta her adımda karşı yamaca çıkar. Sıfıra uzaklığı önceki uzaklığın %80’ine iner.",
+        "İlk iki konum 1,2 ve 0,72. Her adımda uzaklığın %60’ı kaldı. Altıncı adımda hâlâ sağ yamaçtasın ama sıfıra uzaklığın yalnız 0,093312.",
+        "İlk iki konum −1,6 ve 1,28. Her adımda karşı yamaca geçtin. Uzaklığın %80’i kaldığı için altı adım sonunda sıfıra uzaklığın 0,524288.",
       ],
     },
   );
@@ -626,59 +664,54 @@
   define(
     b,
     "turev",
-    "İki iz arasındaki eğim tek anda neye yaklaşır?",
-    "Bir hareketlinin konumu t² metre. İki fotoğrafın zamanlarını birbirine yaklaştırarak ilk fotoğraftaki hızı bul.",
+    "Bir kareden hız okunur mu?",
+    "İntegral dersindeki vagon aynı rayda ilerliyor. Konumu t² metre. İlk fotoğrafı sabitle ve ikinci fotoğrafı ona yaklaştır. İki ölçümden tek bir anın hızını nasıl çıkarırsın?",
     [
-      [
-        "Aralığı işaretle",
-        "Birinci fotoğraf 1. saniyede, ikincisi h saniye sonra. Altın üçgenin tabanı geçen zamanı gösteriyor.",
-      ],
-      [
-        "Keseni döndür",
-        "Sağdaki fotoğraf sola geldikçe iki noktayı birleştiren doğrunun eğimi değişir. Konum farkı bölü zaman farkı ortalama hızdır.",
-      ],
-      [
-        "Teğeti oku",
-        "Ortalama hız (2h + h²)/h = 2 + h. Aralık sıfıra yaklaşınca eğim 2’ye gider. Bölme işlemi her karede pozitif bir aralıkla yapılır.",
-      ],
+      ["İki zamanı işaretle", "İlk kare turkuaz, sonraki sarı. İki konumun farkını raydan oku. Ortalama hız için bu mesafeyi fotoğraflar arasındaki süreye böl."],
+      ["Aralığı daralt", "Sarı vagon ilkine yaklaşırken konum grafiğinde aynı renkteki noktayı izle. İki noktadan geçen doğrunun eğimi nasıl değişiyor?"],
+      ["Sınırı oku", "İki nokta birleştiğinde aralık sıfır. Bölme işlemi burada tanımsız. Ekrandaki son eğim, önceki karelerdeki eğimlerin yaklaştığı değer."],
     ],
-    (g, t) => {
-      const start = g.choice ? 0.5 : 1,
-        h = L(0.98, 0.015, t),
-        X = (u) => 134 + 224 * u,
-        Y = (v) => 306 - 55 * v,
-        A = [X(start), Y(start ** 2)],
-        B = [X(start + h), Y((start + h) ** 2)];
-      axis(g, 134, 306, 540, 256);
-      pathFn(g, (u) => [X(u), Y(u * u)], 0, 2.09, C.ice, 3);
-      dash(g, ...A, B[0], A[1], C.sun);
-      dash(g, B[0], A[1], ...B, C.sun);
-      pathFn(
-        g,
-        (u) => [X(u), Y(start ** 2 + (2 * start + h) * (u - start))],
-        start - 0.38,
-        start + 0.99,
-        C.sun,
-        2,
-      );
-      token(g, ...A, C.ice, 7);
-      token(g, ...B, C.red, 6);
-      note(g, "Zaman aralığı h = " + F(h, 3) + " s", "Ortalama hız · " + F(2 * start + h, 3) + " m/s");
+    (g,t) => {
+      const s = g.choice ? .5 : 1, h = (1-t)**2, end = s+h, v = 2*s+h;
+      const X = u => 68+146*u, Y = z => 221-41*z;
+      g.ctx.lineCap = "butt";
+      ink(g,201,33,"Konum   (m)",20,C.dim);
+      for(let j=0;j<=4;j++) {
+        g.line(X(0),Y(j),X(2),Y(j),C.grid,1);
+        ink(g,45,Y(j)+6,j,17,C.dim);
+      }
+      for(let i=0;i<=4;i++) {
+        g.line(X(i/2),Y(0),X(i/2),Y(4),C.grid,1);
+        ink(g,X(i/2),248,F(i/2)+" s",17,C.dim);
+      }
+      pathFn(g,u=>[X(u),Y(u*u)],0,2,C.sky,3);
+      const at = u => s*s + v*(u-s);
+      const start = Math.max(0,s-s*s/v), stop = Math.min(2,s+(4-s*s)/v);
+      dash(g,X(s),Y(s*s),X(end),Y(s*s),C.dim);
+      dash(g,X(end),Y(s*s),X(end),Y(end*end),C.dim);
+      g.line(X(start),Y(at(start)),X(stop),Y(at(stop)),t===1 ? C.ice : C.sun,3);
+      g.circle(X(s),Y(s*s),10,C.ice);
+      if(t<1) token(g,X(end),Y(end*end),C.sun,6);
+      ink(g,581,39,"İlk kare   "+F(s)+" s",24,C.ice);
+      ink(g,581,82,"İkinci kare   "+F(end,6)+" s",22,C.sun);
+      ink(g,581,135,t===1 ? "Aralık sıfır" : "Aralık   "+F(h,6)+" s",21,C.dim);
+      ink(g,581,179,t===1 ? "Teğetin eğimi" : "Kesenin eğimi",22,C.white);
+      ink(g,581,228,F(v,6)+" m/s",29,t===1 ? C.ice : C.sun);
+      track(g);
+      trolley(g,s*s,C.ice);
+      if(t<1) {
+        g.ctx.save();
+        g.ctx.globalAlpha = .3+.7*clamp((end*end-s*s)*3);
+        trolley(g,end*end,C.sun);
+        g.ctx.restore();
+      }
     },
     {
       label: "İlk fotoğrafın zamanı",
       options: ["1 saniye", "0,5 saniye"],
       results: [
-        "1. saniyede kesenin eğimi 2 + h olur. Ortalama hız, anlık hız olan 2 m/s’ye yaklaşır.",
-        "Yarım saniyede kesenin eğimi 1 + h olur. Ortalama hız, anlık hız olan 1 m/s’ye yaklaşır.",
-      ],
-      captions: [
-        null,
-        [
-          "İlk fotoğraf yarım saniyede çekilir. Boncuk o anda başlangıçtan çeyrek metre uzaktadır.",
-          null,
-          "Konum farkı h + h² olur. h’ye bölünce ortalama hız 1 + h çıkar. Yakın iki fotoğraf anlık hızı 1 m/s’ye yaklaştırır.",
-        ],
+        "Birinci saniyede vagon 1 metre ilerideydi. Sonraki h saniye için ortalama hız 2 + h. Aralık kısaldıkça eğim 2 m/s’ye yaklaştı.",
+        "Yarım saniyede konum 0,25 metre. Bir sonraki kareye kadar hızın ortalaması 1 + h. İki kare birbirine yaklaşırken eğim 1 m/s’ye yaklaştı.",
       ],
     },
   );

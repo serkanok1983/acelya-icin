@@ -49,9 +49,9 @@ Son sütun, gözlemini yazarken **Ara kareye bak** düğmesiyle dönebileceğin 
 - 14 atölyede 86 ayarın çizimi ve sayısal karşılığı sınandı. Panel ile çember arasında 0°’den 90°’ye 15° aralıklı yedi açı iki yönde denendi.
 - 500 derste iki koşulun her birinden 121 kare örneklendi. 121.000 karede ölçülebilen etiketlerde taşma veya çakışma bulunmadı. Bu kontroller okurun dersi ne kadar iyi anladığını ölçmüyor.
 
-## Onuncu tur önerisi
+## Onuncu tura geçiş
 
-Dokuz turda 500 dersin 387’si yenilendi. Kalan 113 ders [ilk incelemede](ders-incelemesi.md) dil, anlatım ve animasyon başlıklarının üçünden de 3 puan almıştı. Sıradaki 24 dersin 19’unda veri ve ölçüm, beşinde matematiksel analiz var.
+Dokuz turda 500 dersin 387’si yenilendi. Kalan 113 ders [ilk incelemede](ders-incelemesi.md) dil, anlatım ve animasyon başlıklarının üçünden de 3 puan almıştı. Sıradaki 24 dersin 19’unda veri ve ölçüm, beşinde matematiksel analiz var. [Onuncu turun raporunda](ders-incelemesi-10.md) yeni atölye çizimlerini ve iki derste izleyebileceğin vagon deneyini inceleyebilirsin.
 
 **Ölçme biçimini değiştirince gördüğün farkın ne kadarı kalıyor?** Aynı arazinin yüksekliğini farklı ölçeklerde çiz. Ardından aynı eğrinin iki noktası arasındaki mesafeyi kısaltarak eğimi ölç. Görüntü ne zaman daha dik görünür, hesaplanan eğim ne zaman değişir?
 

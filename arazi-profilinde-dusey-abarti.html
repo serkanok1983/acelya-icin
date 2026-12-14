@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı tepe iki kitapta farklı diklikte çizilmişse hangi eksenin ölçeğini kontrol edersin?">
+  <meta name="description" content="Tepenin profilini düşeyde büyüt. Aynı yamacın bir çizimde 5,71°, başka bir çizimde 21,80° görünmesinin nedenini evin altındaki üçgende ara.">
   <title>Arazi Profilinde Düşey Abartı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="arazi-profilinde-dusey-abarti">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Arazi Profilinde Düşey Abartı</h1><p>Aynı tepe iki kitapta farklı diklikte çizilmişse hangi eksenin ölçeğini kontrol edersin?</p></header>
+    <header class="lesson-intro"><h1>Arazi Profilinde Düşey Abartı</h1><p>Bir yürüyüş kitabında tepedeki eve giden yol hafifçe yükseliyor. Başka bir kitapta aynı yol çok dik görünüyor. İkisinde de ev, başlangıcın 100 metre ilerisinde ve 10 metre yukarısında. Çizimlerin ikisi de doğru olabilir mi?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="exaggeration">
-      <h2 id="inceleme-baslik">Düşey abartı nasıl okunur?</h2>
-      <p>Yatayda 100 m ilerlerken 10 m yükselen bir yamaç var. Arazi sabit kalıyor. Bir kitaptaki kesitte yükseklik ekseni, uzaklık eksenine göre daha büyük çiziliyor. Seçtiğin çarpan düşey bir metrenin çizimde yatay bir metreye göre ne kadar uzun görüneceğini belirliyor.</p>
+      <h2 id="inceleme-baslik">Yamaç gerçekten mi yükseldi?</h2>
+      <p>İlk 100 metrede kazanılan 10 metreyi önce iki eksende aynı ölçekle çiz. Sonra yalnız düşey ölçeği büyüt.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Düşey abartı çarpanı</label>
@@ -28,7 +28,7 @@
           <button type="button" class="app-btn-ghost" data-reset>Başlangıç değerine dön</button>
         </div>
         <div class="lesson-output">
-          <p><strong>Çizimde görünen eğim açısı</strong><output class="olcum-readout" for="ayar" data-result>21,8014 °</output></p>
+          <p><strong>Çizimde görünen eğim açısı</strong><output class="olcum-readout" for="ayar" data-result>21,8014°</output></p>
           <p data-comparison></p>
 
           <figure class="olcum-plot"><svg data-plot viewBox="0 0 490 180" aria-hidden="true"></svg><figcaption>Yüzde eğim (%) · Profil. Yatay eksendeki numaralar tablodaki satırlarla eşleşir.</figcaption></figure>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "exaggeration", "values": [1.0, 2.0, 3.0, 4.0, 5.0, 8.0, 10.0], "unit": "kat", "resultUnit": "°", "initial": 3, "yunit": "%", "referenceLabel": "Başlangıç ayarında 4 kat"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Önce gerçek oranı 10/100 = 0,1 olarak yaz. Düşey ölçek x kat büyütüldüğünde çizimdeki yükselme/gidiş oranı 0,1x olur. Görsel açı arctan(0,1x) ile bulunur. Artan şey gerçek yükselme veya yürüyüş mesafesi değildir.</p><p>Düşey abartı alçak kabartıları okumayı kolaylaştırır. Çizimden açı ölçerek arazinin gerçek eğimini çıkarmak için iki eksenin de ölçeği gerekir. Açıyı doğrudan abartı çarpanına bölmek büyük açılarda hatalı sonuç verir.</p></section>
+    <section class="lesson-explanation"><h2>Gerçek yamacı nasıl bulursun?</h2><p>Düşey çarpan 4’ken çizim %40 eğimli görünür. Görünen eğimi dörde bölünce gerçek eğimi %10 bulursun.</p><p>Açıyla başlıyorsan önce tanjantı al. Görünen açıyı doğrudan dörde bölmek yaklaşık sonuçlar verse de sapma, dik çizgilerde iyice belirginleşir.</p></section>
   </main>
 </body>
 </html>

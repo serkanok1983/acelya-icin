@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir kıyı çizgisi hücrenin ortasından geçiyorsa haritada o hücre kaç metrekare su sayılır?">
+  <meta name="description" content="Kıyı bir metre ilerlediğinde haritadaki su alanı yüz metrekare artabilir mi? Aynı kıyıyı iki farklı kuralla karelere ayır.">
   <title>Raster Hücrelerinde Kıyı Sınırı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="raster-hucrelerinde-kiyi-siniri">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Raster Hücrelerinde Kıyı Sınırı</h1><p>Bir kıyı çizgisi hücrenin ortasından geçiyorsa haritada o hücre kaç metrekare su sayılır?</p></header>
+    <header class="lesson-intro"><h1>Raster Hücrelerinde Kıyı Sınırı</h1><p>Kıyının iki fotoğrafını karşılaştırıyorsun. Su bir metre ilerlemiş. Dört kareden oluşan haritadaysa bir karenin tamamı maviye dönmüş. Haritaya göre yüz metrekarelik bir değişim var. Bu sayı nereden geldi?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="raster">
-      <h2 id="inceleme-baslik">Raster hücresi nasıl okunur?</h2>
-      <p>Yan yana dört kare hücrenin her biri 10 × 10 m. Islak alan soldan sağa uzanan, 10 m yüksekliğinde düzgün bir şerit. Şerit sağa doğru ilerledikçe hücre içindeki gerçek su payı değişiyor. Hücreyi en az yarısı ıslaksa bütünüyle su olarak etiketliyoruz.</p>
+      <h2 id="inceleme-baslik">Kıyıyı bir metre ilerlet</h2>
+      <p>Su soldan geliyor. Dört karenin her biri 100 m². Bu çizimde bir karenin en az yarısı ıslaksa kareyi suya katıyoruz.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Islak şeridin genişliği</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "raster", "values": [0.0, 4.0, 5.0, 9.0, 10.0, 14.0, 15.0, 19.0, 24.0, 25.0, 30.0, 35.0, 40.0], "unit": "m", "resultUnit": "m²", "initial": 6, "yunit": "%", "referenceLabel": "Başlangıç ayarında 15 m"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her hücre için kaplanan genişliği 10 m&#x27;ye bölerek ıslak payı bul. Payı yüzde elliye ulaşmış hücreleri sayıp her biri için 100 m² yaz. Gerçek şerit alanını ise 10 × genişlik ile hesapla ve sınıflamanın sonucuyla karşılaştır.</p><p>Yüzde elli eşiği bu dersin sınıflama kuralıdır. Pikseldeki su yüzdesini saklayan bir veri kümesi başka bir alan hesabına izin verir. Girintili kıyılar, farklı yönlerde uzanan şeritler ve piksel büyüklüğü yanılgının biçimini değiştirir.</p></section>
+    <section class="lesson-explanation"><h2>Yüzdeleri toplamla karşılaştır</h2><p>14 m’de ikinci hücrenin %40’ı, 15 m’de tam yarısı su altında. Bu bir metrelik değişim, şerit boyunca 10 m² su ekler.</p><p>Harita ise ikinci karenin tümünü boyadığı için artışı 100 m² gösterir. Alanı daha hassas ölçmek istersen hücrelerin su paylarını sakla.</p></section>
   </main>
 </body>
 </html>

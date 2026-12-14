@@ -126,6 +126,73 @@ const numericExamples = {
 };
 
 // Her konunun hesabını tablodan bağımsız kur. Çizim ve metin aynı satırı izlemeli.
+// Sonuçları çizimin kendi hesaplarından bağımsız örneklerle denetle.
+const measurementModels = {
+  spread: k => Math.SQRT2 * k,
+  bins: start => [5, 6, 4, 4, 5, 5][start-5],
+  quartile: max => (max - 12.5)/7,
+  trim: max => (max - 13)/10,
+  harmonic: speed => 24 * speed / (12 + speed),
+  geometric: change => Math.sqrt(125 * (100 + change)) - 100,
+  bootstrap: v => Math.sqrt((9 + v*v + (v-3)**2)/27),
+  agreement: offset => offset,
+  stability: minute => 49 - minute/50,
+  covariance: r => 2 * Math.sin(Math.acos(r)/2),
+  gate: t => 1/t,
+  roundoff: x => (5*Math.round(x*10) - Math.round(x*50+1e-9))/10,
+  slope: dz => Math.atan2(dz,100)*180/Math.PI,
+  scalebar: () => 3.5,
+  bearing: east => (360 + Math.atan(east/100)*180/Math.PI)%360,
+  raster: width => Math.floor((width+5)/10)*100,
+  mercator: lat => 1 + Math.tan(lat*Math.PI/180)**2,
+  traverse: dy => Math.sqrt(dy*dy+9),
+  exaggeration: multiplier => Math.atan2(multiplier,10)*180/Math.PI,
+};
+
+async function checkMeasurement(lab) {
+  const id = await lab.getAttribute("data-olcum-model");
+  if (!Object.hasOwn(measurementModels, id)) return;
+  const states = await lab.evaluate(root => {
+    const input = root.querySelector("input[type=range]");
+    const config = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
+    const svg = root.querySelector(".olcum-kesit svg");
+    return config.values.map((x,i) => {
+      input.value = String(i);
+      input.dispatchEvent(new Event("input", { bubbles:true }));
+      const {width,height} = svg.viewBox.baseVal;
+      const boxes = [...svg.querySelectorAll("text")].map(node => node.getBBox());
+      return {
+        x, reading:root.querySelector("[data-result]").textContent,
+        whisker:svg.querySelector("[data-whisker]")?.getAttribute("x2"),
+        caption:root.querySelector(".olcum-kesit figcaption").textContent,
+        picture:svg.innerHTML, unit:config.resultUnit,
+        fits: boxes.length > 0 && boxes.every((b,j) => b.width > 0 && b.x >= 0 && b.y >= 0 &&
+          b.x+b.width <= width && b.y+b.height <= height && boxes.slice(j+1).every(o =>
+            o.x >= b.x+b.width || b.x >= o.x+o.width || o.y >= b.y+b.height || b.y >= o.y+o.height)),
+      };
+    });
+  });
+  if (id === "quartile") {
+    const end = x => Number(states.find(r => r.x === x).whisker);
+    assert(end(23) > end(20), "Çite eşit kayıt bıyığın ucunda kalmalı");
+    assert(end(24) < end(14), "Çitin ötesinde bıyık 13 dakikaya dönmeli");
+    assert.equal(end(30), end(24), "Çit dışındaki kayıt bıyığı uzatmamalı");
+  }
+  const nf = new Intl.NumberFormat("tr-TR", {maximumFractionDigits:4});
+  for (const {x,reading,caption,picture,unit,fits} of states) {
+    const expected = measurementModels[id](x);
+    const formatted = unit === "%" ? (expected < 0 ? "−%" : "%") + nf.format(Math.abs(expected)) :
+      nf.format(expected) + (unit === "°" ? unit : unit ? " " + unit : "");
+    assert.equal(reading, formatted, id + " ayarı " + x);
+    assert(caption.trim() && fits && !/NaN|Infinity/.test(picture), id + " çizimi " + x);
+  }
+  assert.equal(new Set(states.map(item => item.picture)).size, states.length, "Çizim her ayarda değişmeli");
+  await lab.locator("details:has([data-plot]) > summary").press("Enter");
+  assert(await lab.locator("[data-plot]").isVisible());
+  await lab.locator("[data-reset]").click();
+}
+
+
 const cityModels = {
   "kok-bolgesi-su-deposu": x => [15, 45].map(start => Math.min(60, start + x)),
   "cati-sarnici-ve-tasma": x => [2000, 800].map(room => Math.min(room, 100 * x * 0.8)),
@@ -356,6 +423,7 @@ async function checkLesson(page, { slug, width }) {
   assert(!questions.has(rendered) || questions.get(rendered) === slug, "İlk tahmin sorusu farklı derslerde aynı");
   questions.set(rendered, slug);
   await checkModel(lab, round);
+  if (round <= 4) await checkMeasurement(lab);
   await checkIndependentExample(lab, slug);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), "Sayfada yatay taşma var");
 }

@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   "slug": "histogram-sinif-baslangici",
-  "predict": "İlk iki bölmeye kaçar boncuk düşecek, bu bölmeler eşit yükseklikte mi olacak?",
+  "predict": "İlk bölmenin sol ucunu seç. 14 ve 19 yazılı boncuklar hangi bölmelere düşecek? İlk iki sütun aynı yüksekliğe ulaşacak mı?",
   "transfer": {
     "prompt": "Bir kitapçıda bekleme süreleri 4, 5 ve 6 dakika. Kutular 0’dan başlayıp beşer dakika ilerliyor. Tam 5 dakikalık beklemeyi iki kez saymadan hangi kutuya koyarsın?",
     "answer": "Sol ucu dâhil, sağ ucu hariç tutarsan 5 dakikayı ikinci kutuya yazarsın. İlk kutuda bir, ikinci kutuda iki kişi olur. Uçlar için aynı kuralı tüm kutularda kullanmak toplam sayıyı korur."
@@ -10,84 +10,91 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.",
-  "hook": "Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.",
-  "bigIdea": "Bir sınırın üzerinden kayan gözlemler, değerler değişmeden histogramın en dolu kutusunu değiştirebilir.",
+  "tagline": "Bir cetvel, on boncuk, üç bölme. Başlangıcı bir birim kaydır. Hiçbir ölçüm değişmeden histogramın iki eşit sütunu nasıl üç sütuna dönüşür?",
+  "hook": "İki kişi aynı on parçayı ölçmüş. Biri sonuçları duvara asınca yan yana iki eşit sütun görüyorsun. Ötekinin çiziminde üçüncü bir sütun daha var. Kayıtları karşılaştırdığında tek bir fark bile bulamıyorsun. O zaman çizimlerin neresine bakmalısın?",
+  "bigIdea": "Histogramın sütunları, belirli aralıklara düşen kayıtları sayar. Aralıkların genişliği aynı kaldığında bile başlangıç yerini değiştirmek birkaç kaydı komşu sütuna taşıyabilir.",
   "story": [
-    "Bir atölyede ölçülen uzunluklar 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19 birim. Duvara asılan özet çizim için beş birim genişlikte üç kutu ayrılmış. Cetvelin sıfırını değil, kutuların sol sınırlarını kaydırıyorsun. Ham ölçülere dokunulmuyor.",
-    "Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir. Eşit olmayan genişliklerle yoğunluk histogramı kurarsan alanları kullanman gerekir. Bir tepeyi veri kaynağındaki ayrı bir grubun kanıtı saymadan önce farklı sınırlarla yeniden çiz."
+    "Bir marangoz on tahta çıtanın uzunluğunu ölçüyor. Kayıtları küçükten büyüğe sırala. 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19. Her çıtaya bir boncuk ayır ve üzerine uzunluğunu yaz. İki boncuğun üstünde 11, iki tanesinde 15 yazıyor. Bu çiftlerin her biri cetvelde aynı yere gelecek. Yine de toplam on boncuğun var.",
+    "Çıtaları beşer birimlik boy gruplarına ayıracaksın. İlk grup 10 ile başlarsa iki tane 15 tam bir sınırda durur. Sınırı bir birim sola alırsan bu iki çıta yine ikinci gruptadır ama 14 de onlara katılır. İkinci grupta fazladan bir çıta mı var? Sağ sınırına bak. Şimdi 19 o gruptan çıkmış olmalı."
   ],
   "core": [
     {
-      "heading": "Sınıf genişliği",
-      "body": "Her sınıf sol ucunu içerir, sağ ucunu sonraki sınıfa bırakır. Sol sınırı 10 seçince 15 değeri ikinci kutuya girer. Sınırı bir birim sola kaydırınca çizgilerin üzerinden geçen gözlemler sınıf değiştirir. Her durumda üç sayımın toplamını onla karşılaştır."
+      "heading": "Sınır üstündeki çıtanın yeri",
+      "body": "Önce komşu kutuların paylaştığı sınır için bir karar ver. Burada sol uç dâhil, sağ uç hariç. Matematikte [10, 15) yazımıyla bunu anlatırız. Köşeli parantez 10’u içeri alır. Yuvarlak parantez 15’in bir sonraki aralığa ait olduğunu bildirir.",
+      "formula": "[10, 15)   →   10 ≤ x &lt; 15"
     },
     {
-      "heading": "Sıklık",
-      "body": "İlk sınır 10 iken 10–15 kutusu beş, 15–20 kutusu beş kayıt alır. İlk sınırı 9 yaptığında 9–14 kutusunda dört, 14–19 kutusunda beş, son kutuda bir kayıt vardır. Sol kapalı sınır 15’i ikinci kutuya yerleştirir ve çift sayımı engeller."
+      "heading": "Beş kayıt hep aynı beş kayıt mı?",
+      "body": "Başlangıç 10 iken ikinci sınıf [15, 20). İki tane 15 ile 17, 18 ve 19 burada. Başlangıcı 9’a getirince ikinci sınıf [14, 19) olur. Soldan 14 girer, sağdan 19 çıkar. Sütunun yüksekliği aynı kaldığı hâlde içerideki grubun bir üyesi değişti."
     },
     {
-      "heading": "Yarı açık aralık",
-      "body": "Her değer bir ve yalnız bir kutuya girer. Kutu sınırları değişse de sayıları topladığında on çıkar. Yoğunluk yükseklik başına birim taşır. Aralığın genişliğiyle çarpılınca sınıfın payı elde edilir. Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir."
+      "heading": "Sayı mı, alan mı?",
+      "body": "Bu çizimde sınıfların genişlikleri eşit ve yükseklik kayıt sayısı. Daha geniş aralıkları daha dar olanlarla karşılaştırırken geniş sütunun daha fazla kayıt toplama olanağı vardır. Bir olasılık yoğunluğu histogramında her sütunun alanını o aralığa düşen paya eşitleriz. Genişlik arttıkça aynı payı daha kısa sütunla gösterebiliriz.",
+      "formula": "Yoğunluk = sınıftaki kayıt sayısı / (toplam sayı × sınıf genişliği)",
+      "formulaNote": "On kayıttan beşinin düştüğü beş birimlik bir aralıkta yoğunluk 0,1 olur. Alan 5 × 0,1 = 0,5’tir."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.",
+    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. İlk sınıfın alt sınırını değiştirirken her seferinde üç sütunun sayılarını soldan sağa yaz. Sonra bir de yalnız en yüksek sütunun kaç kayıt taşıdığını oku.",
     "experiments": [
       {
-        "title": "İlk kutuyu yerleştir",
-        "predict": "“İlk sınıfın alt sınırı” için 5 birim seçildiğinde en dolu sınıftaki kayıt için hangi değeri beklersin?",
-        "do": "“İlk sınıfın alt sınırı” sürgüsünü ilk konuma (5 birim) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Sınıf aralığı sırasıyla okunduğunda kayıt sayısı için tabloda şu değerler görülür: 5–<10 → 0, 10–<15 → 5, 15–<20 → 5. Hesabın sonucu 5 adet.",
-        "explain": "Sol kapalı sınır 15’i ikinci kutuya yerleştirir ve çift sayımı engeller. İlk sınır 10 iken 10–15 kutusu beş, 15–20 kutusu beş kayıt alır. İlk sınırı 9 yaptığında 9–14 kutusunda dört, 14–19 kutusunda beş, son kutuda bir kayıt vardır."
+        "id": "deney-ilk-kutuyu-yerlestir",
+        "title": "Solda boş yer aç",
+        "predict": "İlk sınır 5 olursa en küçük ölçüm olan 10 ilk kutuya mı girer?",
+        "do": "Başlangıcı 5 yap. Tablonun ilk iki satırında 10’un hangi tarafta dâhil edildiğini kontrol et.",
+        "observe": "[5, 10) boş. [10, 15) beş, [15, 20) beş kayıt taşıyor.",
+        "explain": "İlk çıta tam ilk aralığın sağ ucuna denk geliyor. Kural onu bir sonraki kutuya gönderiyor."
       },
       {
-        "title": "Sınırdan geçen kayıtlar",
-        "predict": "İlk sınıfın alt sınırı 5 birim yerine 8 birim olduğunda en dolu sınıftaki kayıt nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (5 birim) oku. Ardından 8 birim seçerek aynı göstergeyi karşılaştır.",
-        "observe": "En dolu sınıftaki kayıt ilk ayarda 5 adet, 8 birim seçildiğinde 4 adet. İki durumda da hesap kuralı aynı.",
-        "explain": "Her sınıf sol ucunu içerir, sağ ucunu sonraki sınıfa bırakır. Sol sınırı 10 seçince 15 değeri ikinci kutuya girer. Sınırı bir birim sola kaydırınca çizgilerin üzerinden geçen gözlemler sınıf değiştirir. Her durumda üç sayımın toplamını onla karşılaştır."
+        "id": "deney-sinirdan-gecen-kayitlar",
+        "title": "Sınırı iki aynı sayıdan geçir",
+        "predict": "Sınır bir birim kaydığında bir sütundan iki kayıt birden çıkabilir mi?",
+        "do": "Başlangıcı 6’ya, ardından 7’ye getir. İlk iki sütunun yüksekliklerini sırayla yaz.",
+        "observe": "6’da sayılar 1, 6 ve 3. 7’de 3, 4 ve 3. İlk sütunda iki kayıt birden arttı.",
+        "explain": "Sağ uç 11’den 12’ye geçerken her iki 11 de ilk sınıfa girdi. 16 değerinde kayıt olmadığı için ikinci sınıfa öteki taraftan katılan olmadı."
       },
       {
-        "title": "En kalabalık kutu",
-        "predict": "“İlk sınıfın alt sınırı” için 10 birim seçildiğinde elde edeceğin en dolu sınıftaki kayıt hangi varsayıma bağlı kalır?",
-        "do": "“İlk sınıfın alt sınırı” sürgüsünde 10 birim seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "10 birim ayarında en dolu sınıftaki kayıt 5 adet olarak okunur. Başlangıç ayarındaki gösterge 4 adet idi.",
-        "explain": "Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir. Eşit olmayan genişliklerle yoğunluk histogramı kurarsan alanları kullanman gerekir. Bir tepeyi veri kaynağındaki ayrı bir grubun kanıtı saymadan önce farklı sınırlarla yeniden çiz."
+        "id": "deney-en-kalabalik-kutu",
+        "title": "Aynı tepeden iki görünüş",
+        "predict": "Başlangıç 9’dan 10’a gelince en yüksek sütunda daha fazla kayıt mı görürsün?",
+        "do": "Sırayla 9 ve 10’u seç. Önce göstergedeki sayıya bak, ardından tablodaki üç satırı karşılaştır.",
+        "observe": "9’da 4, 5 ve 1 kayıt var. 10’da 5, 5 ve 0. Her iki denemede gösterge beş.",
+        "explain": "En yüksek sütunu tek başına tarif etmek, aynı yükseklikte ikinci bir sütunun olup olmadığını gizleyebilir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Sınıf genişliği ve başlangıç değeri",
-      "body": "“İlk sınıfın alt sınırı” için 5 birim seçildiğinde en dolu sınıftaki kayıt 5 adet. Sol kapalı sınır 15’i ikinci kutuya yerleştirir ve çift sayımı engeller."
+      "title": "Sütun boyu bir takası gizleyebilir",
+      "body": "Bir bölmeye giren 14 ile öbür taraftan ayrılan 19’u aynı renkle işaretle. Beş kayıtlık sütun değişmeden kaldığında iki boncuğun yer değiştirdiğini ancak etiketlerinden anlarsın."
     },
     {
-      "title": "Sıklık ve karşılaştırma",
-      "body": "İlk sınır 10 iken 10–15 kutusu beş, 15–20 kutusu beş kayıt alır. İlk sınırı 9 yaptığında 9–14 kutusunda dört, 14–19 kutusunda beş, son kutuda bir kayıt vardır."
+      "title": "Onu yeniden bul",
+      "body": "Her ölçüm bir kez sayıldığında üç sütunun toplamı her ayarda ondur. Toplam on biri bulursa önce tam sınırlardaki kayıtları iki kez sayıp saymadığına bak."
     },
     {
-      "title": "Yarı açık aralık ve yorum sınırı",
-      "body": "Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir. Eşit olmayan genişliklerle yoğunluk histogramı kurarsan alanları kullanman gerekir. Bir tepeyi veri kaynağındaki ayrı bir grubun kanıtı saymadan önce farklı sınırlarla yeniden çiz."
+      "title": "Çıtaları geri kurabilir misin?",
+      "body": "[10, 15) içinde beş parça olduğunu biliyorsun. Bu beşinin tümü 11 de olabilir. Tek başına sütun boyundan ölçümlerin gerçek listesini elde edemezsin."
     }
   ],
   "worked": {
-    "title": "Histogramda Sınıf Başlangıcı · hesabı kur",
-    "prompt": "Sınırdan geçen kayıtlar. Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.",
+    "title": "Sekizden başlayan cetvel",
+    "prompt": "Sınıfların genişliği beş. Alt sınırı 8 seçtiğinde hangi sütun en yüksek olur? İki tane 15’i de say.",
     "steps": [
-      "İlk sınır 10 iken 10–15 kutusu beş, 15–20 kutusu beş kayıt alır.",
-      "İlk sınırı 9 yaptığında 9–14 kutusunda dört, 14–19 kutusunda beş, son kutuda bir kayıt vardır."
+      "Üç sol ucu sırayla yaz. Başlangıçlar 8, 13 ve 18.",
+      "[8, 13) aralığına 10, 11, 11 ve 12 düşer.",
+      "[13, 18) içinde 14, 15, 15 ve 17 var. Son sütunda 18 ve 19 kalır."
     ],
-    "result": "Bir sınırın üzerinden kayan gözlemler, değerler değişmeden histogramın en dolu kutusunu değiştirebilir."
+    "result": "İlk iki sütun dörder kayıtla aynı yüksekliğe ulaşır. Üçüncüde iki kayıt vardır. 4 + 4 + 2 = 10 hesabı bütün çıtaları saydığını doğrular."
   },
   "misconceptions": [
     {
-      "myth": "Histogramdaki en yüksek kutunun konumu ölçümlerin değişmez özelliğidir.",
-      "truth": "Sol kapalı sınır 15’i ikinci kutuya yerleştirir ve çift sayımı engeller. Her değer bir ve yalnız bir kutuya girer. Kutu sınırları değişse de sayıları topladığında on çıkar."
+      "myth": "Tek bir tepe görürsem en yaygın ölçümü bulmuş olurum.",
+      "truth": "En yüksek sütun bir aralığı gösterir. İçeride hangi tekil değerin en sık görüldüğünü bulmak için ham kayıtlara dön."
     },
     {
-      "myth": "Beş birim genişliğindeki iki komşu kutu aynı sınırdaki kaydı birlikte sayar.",
-      "truth": "Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir. Eşit olmayan genişliklerle yoğunluk histogramı kurarsan alanları kullanman gerekir. Bir tepeyi veri kaynağındaki ayrı bir grubun kanıtı saymadan önce farklı sınırlarla yeniden çiz."
+      "myth": "İki sütun aynı yükseklikteyse her zaman aynı olasılığı taşır.",
+      "truth": "Yoğunluk grafiğinde eşit yükseklikte ama iki kat geniş bir sütunun alanı, dolayısıyla olasılığı da iki kattır."
     }
   ],
   "glossary": [
@@ -115,7 +122,7 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Kutuların genişliğini de değiştirmek istersen karşılaştırma ölçüsünü seçmen gerekir. Genişlikleri farklı kutularda yükseklik yerine alanı sıklıkla orantılı tutan yoğunluk histogramını düşün. Küçük bir kutuyu yüksek görmek tek başına çok gözlem demek değildir."
+      "Tek bir başlangıç yerine birkaç kaydırmayı birlikte inceleyebilirsin. Belirgin bir tepe yalnız bir ayarda çıkıyorsa onu anlatırken hangi sınırları seçtiğini de göster. Özellikle küçük veri kümelerinde ham noktaları da vermek okuyucunun bu seçimi değerlendirmesini kolaylaştırır."
     ],
     "topics": [
       "Sınıf genişliği",
@@ -127,12 +134,12 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
     {
       "question": "İlk sınır 10 iken 15 hangi sınıfa girer?",
       "options": [
-        "10 ile 15 arasına",
+        "İlk sınıfa",
         "İki sınıfa da",
-        "15 ile 20 arasına"
+        "İkinci sınıfa"
       ],
       "answer": 2,
-      "explanation": "Sol kapalı sınır 15’i ikinci kutuya yerleştirir ve çift sayımı engeller."
+      "explanation": "İkinci sınıf 15’i içeren sol sınırla başlar. İlk sınıfın sağ sınırı açık kalır."
     },
     {
       "question": "Kaydırılan sınır hangi özelliği korur?",
@@ -142,7 +149,7 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
         "Her çubuğun boyunu"
       ],
       "answer": 0,
-      "explanation": "Her değer bir ve yalnız bir kutuya girer. Kutu sınırları değişse de sayıları topladığında on çıkar."
+      "explanation": "Seçeneklerin tümünde üç sınıf birlikte en küçük ve en büyük değer dâhil her ölçümü bir kez kapsıyor."
     },
     {
       "question": "Sınıf genişlikleri farklı bir yoğunluk histogramında olasılık hangi büyüklükle okunur?",
@@ -152,19 +159,19 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
         "Sol kenar rengiyle"
       ],
       "answer": 1,
-      "explanation": "Yoğunluk yükseklik başına birim taşır. Aralığın genişliğiyle çarpılınca sınıfın payı elde edilir."
+      "explanation": "Yoğunlukla aralık genişliğini çarptığında o aralıktaki payı bulursun. Bu çarpım sütunun alanıdır."
     }
   ],
   "next": [
     {
       "href": "veri-ve-ornekleme.html",
       "title": "Veri ve Örnekleme",
-      "why": "Sınıf genişliği ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "why": "Bir ölçümü listede tek başına görmekle onu bir aralık içinde saymayı karşılaştır."
     },
     {
       "href": "normal-dagilim.html",
       "title": "Normal Dağılım",
-      "why": "Sıklık yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "why": "Kesikli sütunlardan sürekli bir eğriye geçtiğinde bir aralığın olasılığını alanla bul."
     }
   ],
   "sources": [
@@ -179,5 +186,17 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
       "note": "Sınıflamanın dağılımın görünüşüne etkisini örneklerle gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "10’da başla": {
+      "at": 360,
+      "question": "İki tane 15 hangi bölmenin sol kenarında?",
+      "description": "İkinci bölme 15’te başlıyor. İki boncuk da burada ve 14 ilk bölmede."
+    },
+    "9’da başla": {
+      "at": 360,
+      "question": "Üçüncü bölme tam hangi boncuğun altında başlıyor?",
+      "description": "19 son bölmenin ilk değeri. 14 ise ikinci bölmenin sol kenarında."
+    }
+  }
 };

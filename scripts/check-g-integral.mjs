@@ -37,8 +37,8 @@ for(const[x,v]of[[3,2.209049699858544e-5],[5,1.5374597944280349e-12],[2,.0046777
 for(const x of[.1,.7,1.3,2.2,2.9])near(K.erf(x),erfT(x),1e-12);
 
 // 3) birikim fonksiyonu: burada yeniden yazılmış ters türevler
-const F={sin:x=>-Math.cos(x),x2:x=>x**3/3,kub:x=>x**4/4-3*x*x/2,ters:x=>Math.log(x),basamak:x=>x<1?x:2*x-1,mutlak:x=>x<0?-x*x/2:x*x/2,gauss:x=>Math.sqrt(PI)/2*erfT(x)};
-const f0={sin:Math.sin,x2:x=>x*x,kub:x=>x**3-3*x,ters:x=>1/x,basamak:x=>x<1?1:2,mutlak:Math.abs,gauss:x=>Math.exp(-x*x)};
+const F={vagon:t=>t**2,sin:x=>-Math.cos(x),x2:x=>x**3/3,kub:x=>x**4/4-3*x*x/2,ters:x=>Math.log(x),basamak:x=>x<1?x:2*x-1,mutlak:x=>x<0?-x*x/2:x*x/2,gauss:x=>Math.sqrt(PI)/2*erfT(x)};
+const f0={vagon:t=>t+t,sin:Math.sin,x2:x=>x*x,kub:x=>x**3-3*x,ters:x=>1/x,basamak:x=>x<1?1:2,mutlak:Math.abs,gauss:x=>Math.exp(-x*x)};
 eq(Object.keys(K.FN).sort().join(),Object.keys(F).sort().join());
 for(const id of Object.keys(F)){const[v0,v1]=K.FN[id].view,g=id==='gauss'?[-2.5,-1,0,.5,1,2.5]:[v0,v0+(v1-v0)*.21,v0+(v1-v0)*.5,v0+(v1-v0)*.77,v1];
  for(const a of g)for(const x of g){const r=K.accumulate(id,a,x),ex=F[id](x)-F[id](a);near(r.value,ex,2e-11,id+' A');near(r.simpson,ex,2e-9,id+' Simpson');near(r.up-r.down,ex*(x<a?-1:1),2e-11,id+' üst−alt');ok(r.up>=0&&r.down>=0);
@@ -188,6 +188,24 @@ if(process.argv.includes('--browser')){
    await page.locator('#f1x').focus();await page.keyboard.press('ArrowRight');await has('f1xOut','4.05');await page.keyboard.press('r');await has('f1xOut','4.05');
    eq(await page.evaluate(()=>Object.isFrozen(IntegralLab)&&!Object.getOwnPropertyDescriptor(window,'IntegralLab').writable),true);
    eq(await page.evaluate(()=>/[̀-ͯ]/.test(document.querySelector('main').textContent.normalize('NFD').replace(/[çÇğĞıİöÖşŞüÜ]/g,'').normalize('NFC'))&&/[̀-ͯ]/.test(document.querySelector('main').textContent)),false,'birleşik işaret');
+   // Aynı vagonun hızından konumuna, ardından konumdan anlık hıza geç.
+   await pick('fn1','vagon');
+   await range('f1x',1.25);
+   await has('t1A','1.5625');
+   await has('t1fx','2.5');
+   await range('f1a',0.5);
+   eq(await page.locator('#toSlope').isHidden(),true);
+   await range('f1a',0);
+   await page.locator('#toSlope').click();
+   eq(await page.locator('#aRange').inputValue(),'1.25');
+   await noOverflow('türev');
+   await range('aRange',0.37);
+   await page.locator('#toArea').click();
+   eq(await page.locator('#fn1').inputValue(),'vagon');
+   eq(await page.locator('#f1x').inputValue(),'0.37');
+   await has('t1A','0.1369');
+   await click('t1Reset');
+   eq(await page.locator('#railReading').isHidden(),true);
    await noOverflow('son');assert.deepEqual(errors,[]);checks++;await ctx.close();}
   console.log(`G integral: ${checks-before} gerçek arayüz kontrolü (390 px açık + 1280 px koyu) PASS`);
  }finally{await browser?.close();await new Promise(r=>server.close(r));}

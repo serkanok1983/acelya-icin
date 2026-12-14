@@ -466,7 +466,7 @@ window.ACELYA_CATALOG = {
   },
   "arazi-profilinde-dusey-abarti": {
     "title": "Arazi Profilinde Düşey Abartı",
-    "tagline": "Aynı tepe iki kitapta farklı diklikte çizilmişse hangi eksenin ölçeğini kontrol edersin?",
+    "tagline": "Tepenin profilini düşeyde büyüt. Aynı yamacın bir çizimde 5,71°, başka bir çizimde 21,80° görünmesinin nedenini evin altındaki üçgende ara.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -807,7 +807,7 @@ window.ACELYA_CATALOG = {
   },
   "ayni-ortalama-farkli-yayilim": {
     "title": "Aynı Ortalama, Farklı Yayılım",
-    "tagline": "Beş otobüs yolculuğunun ortalaması hep 12 dakika. Yolcu, ortalama aynı kaldığı hâlde bir gün niçin daha erken yola çıkmak isteyebilir?",
+    "tagline": "Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -956,7 +956,7 @@ window.ACELYA_CATALOG = {
   },
   "baski-boyutunda-cizgi-olcek": {
     "title": "Baskı Boyutu Değişince Çizgi Ölçek",
-    "tagline": "Bir harita fotokopide küçültülürse üzerindeki ölçek çubuğu yol uzunluğunu hâlâ doğru verir mi?",
+    "tagline": "Mahalle haritanı büyüt. Yolun kaç santimetre uzadığını ölç. Aynı yolun kaç kilometre olduğunu bulmak için baskıdaki çubuğu sınamayı unutma.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1150,7 +1150,7 @@ window.ACELYA_CATALOG = {
   },
   "bilesik-buyume-ve-geometrik-ortalama": {
     "title": "Bileşik Değişimde Geometrik Ortalama",
-    "tagline": "100 puanlık bir endeks önce yüzde 25 yükseliyor. Onu başladığı değere hangi ikinci dönem yüzdesi geri getirir?",
+    "tagline": "Yüz karoya 25 tane ekle. Eski yüzeyi geri kazanmak için şimdi yüzde kaçını ayırırsın? Aynı sonuca iki eşit oransal adımla ulaşmayı dene.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1528,7 +1528,7 @@ window.ACELYA_CATALOG = {
   },
   "bootstrap-ortalamalarinin-tam-dagilimi": {
     "title": "Bootstrap Ortalamalarının Tam Dağılımı",
-    "tagline": "Üç değerli bir listeyi yerine koyarak üç kez örneklediğinde ortalamalar kaç farklı şekilde oluşabilir? Rastgele benzetmek yerine bütün çekilişleri say.",
+    "tagline": "Üç renkli taştan 27 kart yap. Aynı ortalamayı veren kartları üst üste koy. Rakamları ikiye katlayınca yığınların yüksekliği değişir mi?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -1652,7 +1652,7 @@ window.ACELYA_CATALOG = {
   },
   "ceyreklikler-ve-tukey-citleri": {
     "title": "Çeyreklikler ve Tukey Çitleri",
-    "tagline": "En uzun teslimat kaç dakikaya çıktığında kutu grafiğinde ayrı bir nokta olur? Sekiz teslimatı sıralayıp önce kutunun iki kenarını bul.",
+    "tagline": "Sekizinci teslimatı yavaşlat. Kutunun sağındaki çizgi bir süre uzuyor, sonra aniden kısalıyor. Hangi dakikada ne değişti?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1755,7 +1755,7 @@ window.ACELYA_CATALOG = {
   },
   "cok-degiskenli-kalkulus": {
     "title": "Çok Değişkenli Kalkülüs: Dağda Pusula, Kısıtta Fiyat",
-    "tagline": "Sisli bir dağda en dik yokuşu bulmak, bir çember üzerinde en yüksek noktayı aramak, bir çan eğrisinin altından π'yi çıkarmak: hepsi aynı fikir, birden çok girdiyi aynı anda değiştirmek.",
+    "tagline": "Bir tepenin doğu yamacından kuzey yamacına geç. Yüksekliğin aynı kaldığı hâlde en dik çıkışın yönü ve eğimi nasıl değişiyor?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -2893,7 +2893,7 @@ window.ACELYA_CATALOG = {
   },
   "esit-mesafede-harmonik-ortalama": {
     "title": "Eşit Mesafede Harmonik Ortalama",
-    "tagline": "Bisikletle 12 kilometre gidip aynı yoldan döneceksin. Dönüşte hızını iki katına çıkarırsan turun ortalama hızı neden 18 km/sa olmaz?",
+    "tagline": "Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3295,7 +3295,7 @@ window.ACELYA_CATALOG = {
   },
   "fonksiyon-grafigi": {
     "title": "Fonksiyon Grafikleri: Bir Kuralın Portresi",
-    "tagline": "x yerine x − 2 yazınca grafik neden sağa gider? Bir fonksiyonu ger, yansıt, kaydır; sıfırları ve tepeleri grafikte ölç, dönüşüm kuralıyla tahmin et; asimptotu, bileşkeyi ve tersi sına.",
+    "tagline": "Bir parabolü iki birim sağa taşı. Çizimde sağa giderken formülde neden çıkarma yaptığını tek bir noktanın izini sürerek keşfet.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3447,7 +3447,7 @@ window.ACELYA_CATALOG = {
   },
   "frekans-sayacinda-zaman-penceresi": {
     "title": "Frekans Sayacında Zaman Penceresi",
-    "tagline": "Düzenli titreşen bir kaynağı bir saniye sayınca iki farklı frekans okunabilir mi?",
+    "tagline": "On iki işaretli bir çarkı sabit hızla döndür. Sayacı önce iki, sonra beş saniye açık tut. Tek bir darbe iki ölçümde neden farklı bir iz bırakıyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4045,7 +4045,7 @@ window.ACELYA_CATALOG = {
   },
   "histogram-sinif-baslangici": {
     "title": "Histogramda Sınıf Başlangıcı",
-    "tagline": "Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.",
+    "tagline": "Bir cetvel, on boncuk, üç bölme. Başlangıcı bir birim kaydır. Hiçbir ölçüm değişmeden histogramın iki eşit sütunu nasıl üç sütuna dönüşür?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4242,7 +4242,7 @@ window.ACELYA_CATALOG = {
   },
   "iki-referans-arasinda-suruklenme": {
     "title": "İki Referans Arasında Sürüklenme",
-    "tagline": "Bir cihaz oturum sonunda başlangıca göre daha fazla sapıyorsa ortadaki okumayı nasıl düzeltirsin?",
+    "tagline": "Alet sabah da öğleden sonra da 50 mm gösteriyor. Referans çubuğunun boyu sabitken okuması değişiyorsa ölçümün hangi dakikada yapıldığı neden önemli?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4270,7 +4270,7 @@ window.ACELYA_CATALOG = {
   },
   "iki-yontem-arasinda-uyum": {
     "title": "İki Ölçüm Yönteminde Uyum",
-    "tagline": "İki cetvel nesneleri aynı sıraya koyuyorsa ölçümleri birbirinin yerine kullanılabilir mi? Önce her parçadaki farkın yönüne bak.",
+    "tagline": "İki cetvel beş parçanın boyunu ortalamada aynı buluyor. Peki ölçüm farkı en çok 1 mm olsun istiyorsan ikisini de kullanabilir misin?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -4357,7 +4357,7 @@ window.ACELYA_CATALOG = {
   },
   "integral": {
     "title": "İntegral: Birikimin Hesabı",
-    "tagline": "Hızdan yolu, kuvvetten işi, eğriden hacmi veren tek fikir: birikim. Temel teoremi kendi elinle ölç, küreyi iki ayrı yoldan dilimle, sonsuza uzanan bir borunun hacminin neden π'yi aşamadığını gör.",
+    "tagline": "Vagonun hızını biliyorsun. Rayda nerede olduğunu nasıl bulursun? Bir hız grafiğini iki renge ayırıp her saniyede alınan yolu ölç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4784,7 +4784,7 @@ window.ACELYA_CATALOG = {
   },
   "kapali-guzergahta-kapanmazlik": {
     "title": "Kapalı Güzergâhta Kapanmazlık",
-    "tagline": "Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?",
+    "tagline": "Bahçenin dört kenarını ölçerek ilk kazığa dön. Hesabın neden birkaç metre ötede bittiğini bulmak için açıklığı iki yöne ayır.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5184,7 +5184,7 @@ window.ACELYA_CATALOG = {
   },
   "kirpilmis-ortalama": {
     "title": "Kırpılmış Ortalama",
-    "tagline": "Bir hizmet gişesindeki tek uzun duraklama, günlük ortalamayı kaç dakika sürükler? En kısa ve en uzun gözlemi çıkaran başka bir özetle karşılaştır.",
+    "tagline": "Son işlem uzadıkça on taşın denge noktası kayıyor. İki uçtaki taşı kaldır. Yeni merkezle günün gerçek iş yükünü ayrı ayrı hesapla.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5423,7 +5423,7 @@ window.ACELYA_CATALOG = {
   },
   "koordinat-farkindan-semt-acisi": {
     "title": "Koordinat Farkından Semt Açısı",
-    "tagline": "Hedef biraz batıya kayınca kuzeye yakın bir doğrultunun açısı neden birden 360'a yaklaşır?",
+    "tagline": "Hedefi haritanın doğusundan batısına taşı. Kuzeye aynı uzaklıkta görünen iki yönün pusulada nasıl 45° ve 315° okunduğunu keşfet.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6277,7 +6277,7 @@ window.ACELYA_CATALOG = {
   },
   "mercator-izdusumunde-yerel-alan": {
     "title": "Mercator İzdüşümünde Yerel Alan",
-    "tagline": "Ekvator ve 60° enlemindeki iki küçük gölet aynı gerçek alandaysa Mercator haritasında nasıl görünür?",
+    "tagline": "Kürede aynı büyüklükteki iki parkın Mercator haritasındaki izlerini karşılaştır. Çapı iki katına çıkan izin alanı kaç kat büyür?",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6956,7 +6956,7 @@ window.ACELYA_CATALOG = {
   },
   "optimizasyon-ve-gradyan-inisi": {
     "title": "Optimizasyon ve Gradyan İnişi: Vadiden Aşağı Akıllı Adımlar",
-    "tagline": "Yokuş aşağı adım atmak en eski arama yöntemidir; ama adım biraz uzarsa iniş patlar, vadi daralırsa sürünür. Dışbükeylik, κ, momentum ve köşedeki optimumun matematiği.",
+    "tagline": "Bir parabolün dibine altı adımda yaklaş. İlk adımda daha uzun yol alan boncuk neden son adımda hedeften daha uzakta kalabilir?",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 35,
@@ -7004,7 +7004,7 @@ window.ACELYA_CATALOG = {
   },
   "ortak-hatanin-farka-etkisi": {
     "title": "Ortak Hata Fark Ölçümünü Nasıl Etkiler?",
-    "tagline": "Aynı cetvelle ölçülen iki uzunluğun farkında cetvelin ortak hatasına ne olur?",
+    "tagline": "Cetvellerin sıfırını kaydır. İki işaret yerinde dururken ölçtüğün aralık hangi koşulda değişir? Ardından belirsizliği iki okun arasında ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7764,7 +7764,7 @@ window.ACELYA_CATALOG = {
   },
   "raster-hucrelerinde-kiyi-siniri": {
     "title": "Raster Hücrelerinde Kıyı Sınırı",
-    "tagline": "Bir kıyı çizgisi hücrenin ortasından geçiyorsa haritada o hücre kaç metrekare su sayılır?",
+    "tagline": "Kıyı bir metre ilerlediğinde haritadaki su alanı yüz metrekare artabilir mi? Aynı kıyıyı iki farklı kuralla karelere ayır.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9243,7 +9243,7 @@ window.ACELYA_CATALOG = {
   },
   "toplama-oncesi-yuvarlama": {
     "title": "Toplamadan Önce mi Sonra mı Yuvarlamalı?",
-    "tagline": "Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?",
+    "tagline": "Beş levhanın her birinde görünmez olan birkaç yüzde birlik payı büyüt, yan yana diz. Toplamı yazarken son basamakta neden fark oluştuğunu gör.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9329,7 +9329,7 @@ window.ACELYA_CATALOG = {
   },
   "turev": {
     "title": "Türev: Anlık Değişimi Yakalamak",
-    "tagline": "Duran bir fotoğrafın hızı olur mu? Türev, sıfıra yaklaşan ama sıfır olmayan bir adımla eğimi yakalar; bilgisayar ise o adımı fazla küçültünce yanılmaya başlar.",
+    "tagline": "Bir vagonun iki fotoğrafından anlık hızına ulaş. Zaman aralığı daraldıkça tahminin ne zaman iyileştiğini, ekrandaki hesabın ne zaman bozulduğunu gözle.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -10040,7 +10040,7 @@ window.ACELYA_CATALOG = {
   },
   "yuzde-egim-ve-egim-acisi": {
     "title": "Yüzde Eğim ile Eğim Açısı",
-    "tagline": "Bir rampanın tabelasındaki yüzde ile çizimdeki açı aynı sayıyı mı anlatır?",
+    "tagline": "Rampanın ucunu yükselt. Tabelada %100 yazdığında yolun neden hâlâ yatayla 45° yaptığını üçgenin kenarlarından oku.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,

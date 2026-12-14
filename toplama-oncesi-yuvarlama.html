@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?">
+  <meta name="description" content="Beş levhanın her birinde görünmez olan birkaç yüzde birlik payı büyüt, yan yana diz. Toplamı yazarken son basamakta neden fark oluştuğunu gör.">
   <title>Toplamadan Önce mi Sonra mı Yuvarlamalı?</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="toplama-oncesi-yuvarlama">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Toplamadan Önce mi Sonra mı Yuvarlamalı?</h1><p>Beş parçanın her birini yazarken kısalttığın basamaklar toplamda geri gelir mi?</p></header>
+    <header class="lesson-intro"><h1>Toplamadan Önce mi Sonra mı Yuvarlamalı?</h1><p>Parça boyunu değiştir. Beş ölçüyü ayrı ayrı yuvarlayıp topladığında bulduğun sayıyı, tek kez yuvarladığın toplamla karşılaştır.</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="roundoff">
-      <h2 id="inceleme-baslik">Erken yuvarlama nasıl okunur?</h2>
-      <p>Bir maketçi aynı uzunluktaki beş çıtayı uç uca ekliyor. Kayıt defteri yalnızca onda bir santimetre gösteriyor. Bir sütunda her çıtayı önce bu hassasiyette yazıp topluyor; diğerinde kaynak ölçümleri koruyup son toplamı yuvarlıyor.</p>
+      <h2 id="inceleme-baslik">Basamak ne zaman değişiyor?</h2>
+      <p>Her biri aynı uzunluktaki beş çıta için iki hesabı karşılaştır. Ölçüleri en yakın onda bir santimetreye yuvarla. İki değere de eşit uzaklıktaysan büyük olanı seç.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Her parçanın uzunluğu</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "roundoff", "values": [1.01, 1.02, 1.03, 1.04, 1.06, 1.07, 1.08, 1.09], "unit": "cm", "resultUnit": "cm", "initial": 4, "yunit": "cm", "referenceLabel": "Başlangıç ayarında 1,06 cm"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her iki yöntemde de en yakın onda bire yuvarla. İlkinde beş eşit yuvarlama hatası aynı yönde birikebilir. İkinci yöntemde yalnızca son gösterim yuvarlanır. Göstergedeki fark ilk yolun sonucu eksi ikinci yolun sonucudur.</p><p>Örnekte yüksek basamaklı değerlerin mevcut olduğunu varsayıyoruz. Cihaz baştan düşük çözünürlükte ölçmüşse sonradan daha fazla rakam yazmak kayıp bilgiyi geri getirmez. Gerçek parçalar eşit olmayınca hatalar kısmen birbirini götürebilir.</p></section>
+    <section class="lesson-explanation"><h2>Kesikli çizgiyi bul</h2><p>1,06 cm ayarında beş ölçünün tam toplamı 5,30 cm. Her çıtayı 1,1 cm olarak kaydettiğinde toplam 5,5 cm’ye çıkıyor.</p><p>1,09 cm seçeneğini dene. İki işaret de aynı konuma geliyor. Tam toplamı gösteren kesikli çizgiyle aralarında kaç santimetre kalıyor?</p></section>
   </main>
 </body>
 </html>

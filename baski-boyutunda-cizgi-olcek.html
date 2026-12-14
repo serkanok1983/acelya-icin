@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir harita fotokopide küçültülürse üzerindeki ölçek çubuğu yol uzunluğunu hâlâ doğru verir mi?">
+  <meta name="description" content="Mahalle haritanı büyüt. Yolun kaç santimetre uzadığını ölç. Aynı yolun kaç kilometre olduğunu bulmak için baskıdaki çubuğu sınamayı unutma.">
   <title>Baskı Boyutu Değişince Çizgi Ölçek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="baski-boyutunda-cizgi-olcek">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Baskı Boyutu Değişince Çizgi Ölçek</h1><p>Bir harita fotokopide küçültülürse üzerindeki ölçek çubuğu yol uzunluğunu hâlâ doğru verir mi?</p></header>
+    <header class="lesson-intro"><h1>Baskı Boyutu Değişince Çizgi Ölçek</h1><p>Bir arkadaşın küçük haritadan yürüyüş yolunu 3,5 km ölçtü. Sen daha rahat görmek için aynı haritayı büyüttün ve 4 km’den fazla buldun. Aynı iki durak arasındaki bu farkın sebebini cetvelle bulabilir misin?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="scalebar">
-      <h2 id="inceleme-baslik">Çizgi ölçek nasıl okunur?</h2>
-      <p>Asıl haritada ölçek çubuğunun 4 cm&#x27;si yerde 2 km&#x27;ye karşılık geliyor. Aynı kâğıttaki güzergâh 7 cm. Harita ve çizgi ölçek birlikte, iki yönde eşit oranda büyütülüp küçültülüyor. Yeni baskıdaki iki uzunluğu karşılaştır.</p>
+      <h2 id="inceleme-baslik">Yol çubuğun kaç katı?</h2>
+      <p>İlk çizimde 4 cm uzunluğundaki çubuk 2 km’yi gösteriyor. Yol 7 cm. Sürgüyle ikisini birden büyütüp küçült.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Baskı büyütme çarpanı</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "scalebar", "values": [0.5, 0.75, 1.0, 1.25, 1.5, 2.0], "unit": "kat", "resultUnit": "km", "initial": 3, "yunit": "cm", "referenceLabel": "Başlangıç ayarında 1,25 kat"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Güzergâhın ölçülen santimetresini çubuğun ölçülen santimetresine böl. Bu oran kaç çubuk uzunluğu yüründüğünü söyler. Oranı çubuğun gösterdiği 2 km ile çarptığında baskı büyütme çarpanı sadeleşir.</p><p>İlk basımdaki sayısal oran 1:50 000&#x27;dir. Yeniden boyutlandırılmış bir çıktıda aynı yazıyı kullanmak hatalı olabilir. Tarayıcı görüntüyü bir yönde esnetmişse tek bir yatay çubuk her yönün ölçüsünü kurtaramaz.</p></section>
+    <section class="lesson-explanation"><h2>Hangi oranın korunduğunu bul</h2><p>Tabloda güzergâh uzunluğunu çubuğun uzunluğuna böl. En küçük ve en büyük baskıda da yolu 1,75 çubuk ölçmelisin.</p><p>Bir çubuk 2 km’yi temsil ettiği için bütün baskılarda sonuç 3,5 km. Çubuk eski boyunda kalsaydı her büyütmede farklı bir sayı okurdun.</p></section>
   </main>
 </body>
 </html>

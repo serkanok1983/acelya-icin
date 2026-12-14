@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?">
+  <meta name="description" content="Bahçenin dört kenarını ölçerek ilk kazığa dön. Hesabın neden birkaç metre ötede bittiğini bulmak için açıklığı iki yöne ayır.">
   <title>Kapalı Güzergâhta Kapanmazlık</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="kapali-guzergahta-kapanmazlik">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Kapalı Güzergâhta Kapanmazlık</h1><p>Aynı taşa geri döndüğünü biliyorsan ölçülen koordinatların başlangıçtan uzak düşmesi sana ne söyler?</p></header>
+    <header class="lesson-intro"><h1>Kapalı Güzergâhta Kapanmazlık</h1><p>Bahçeyi dolaşıp çıktığın yerdeki sarı kazığa elini koydun. Ölçülerini kâğıda geçirince son çizgin kazığın birkaç metre ötesinde bitti. Nerede durduğunu biliyorsun. Peki çizimin ne kadar saptığını nasıl ölçersin?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="traverse">
-      <h2 id="inceleme-baslik">Kapalı güzergâh nasıl okunur?</h2>
-      <p>Bir ekip dikdörtgen avlunun çevresini dolaşıp başlangıç taşına dönüyor. Her kenar için doğu ve kuzey yer değiştirmelerini topluyor. Doğu bileşenleri toplamı +3 m kalmış. Kuzey toplamını sürgüden değiştirerek kayıtların kapanmadığı mesafeyi bul.</p>
+      <h2 id="inceleme-baslik">Kazıktan ne kadar uzaktasın?</h2>
+      <p>Kuzey farkını önce −4 m, sonra +4 m seç. Doğu farkı her iki ölçümde 3 m. Konum değişirken doğrusal uzaklık nasıl değişiyor?</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Kuzey doğrultusunda kalan fark</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "traverse", "values": [-8.0, -4.0, -2.0, 0.0, 2.0, 4.0, 8.0], "unit": "m", "resultUnit": "m", "initial": 3, "yunit": "m", "referenceLabel": "Başlangıç ayarında 0 m"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Gerçekte kapalı bir hat için her iki koordinat farkı toplamı sıfır olmalıdır. Hesaplanan bitiş ile başlangıç arasındaki doğrusal artık, doğu ve kuzey artıklarının kareleri toplamının kareköküdür. Bileşenlerin işareti artık vektörünün yönünde saklanır.</p><p>Kapanmazlık tek başına hangi kenarda hata olduğunu belirlemez. Farklı hatalar birbirini götürebilir; sıfır kapanmazlık da bütün köşelerin doğru olduğunu kanıtlamaz. Bağımsız bir kontrol noktası başka türden bilgi sağlar.</p></section>
+    <section class="lesson-explanation"><h2>Okun yönünü de sakla</h2><p>İki konumda da 3 ve 4 metrelik dik kenarların arasındaki köşegen 5 metredir. Yalnızca bu sayıyı kaydedersen son noktanın kuzeyde mi güneyde mi olduğunu bilemezsin.</p><p>Kuzey farkını sıfırladığında açıklığın 3 metrede kalması doğu bileşeninin de denetlenmesi gerektiğini gösterir.</p></section>
   </main>
 </body>
 </html>

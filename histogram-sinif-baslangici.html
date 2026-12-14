@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.">
+  <meta name="description" content="Bir cetvel, on boncuk, üç bölme. Başlangıcı bir birim kaydır. Hiçbir ölçüm değişmeden histogramın iki eşit sütunu nasıl üç sütuna dönüşür?">
   <title>Histogramda Sınıf Başlangıcı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="histogram-sinif-baslangici">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Histogramda Sınıf Başlangıcı</h1><p>Aynı on değer iki histogramda farklı tepeler gösterebilir mi? Sınıf genişliğini sabit tutup yalnız sınıfların başladığı noktayı kaydır.</p></header>
+    <header class="lesson-intro"><h1>Histogramda Sınıf Başlangıcı</h1><p>Bir cetvel, on boncuk, üç bölme. Başlangıcı bir birim kaydır. Hiçbir ölçüm değişmeden histogramın iki eşit sütunu nasıl üç sütuna dönüşür?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="bins">
-      <h2 id="inceleme-baslik">Sınıf genişliği nasıl okunur?</h2>
-      <p>Bir atölyede ölçülen uzunluklar 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19 birim. Duvara asılan özet çizim için beş birim genişlikte üç kutu ayrılmış. Cetvelin sıfırını değil, kutuların sol sınırlarını kaydırıyorsun. Ham ölçülere dokunulmuyor.</p>
+      <h2 id="inceleme-baslik">Sınırın iki yanını say</h2>
+      <p>Ölçümler 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19 birim. Üç aralığın her biri beş birim genişliğinde. Sürgü ilk aralığın nereden başladığını belirliyor.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">İlk sınıfın alt sınırı</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "bins", "values": [5.0, 6.0, 7.0, 8.0, 9.0, 10.0], "unit": "birim", "resultUnit": "adet", "initial": 3, "yunit": "", "referenceLabel": "Başlangıç ayarında 8 birim"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her sınıf sol ucunu içerir, sağ ucunu sonraki sınıfa bırakır. Sol sınırı 10 seçince 15 değeri ikinci kutuya girer. Sınırı bir birim sola kaydırınca çizgilerin üzerinden geçen gözlemler sınıf değiştirir. Her durumda üç sayımın toplamını onla karşılaştır.</p><p>Çubuk yüksekliği burada doğrudan sıklığa karşılık gelir çünkü genişlikler eşittir. Eşit olmayan genişliklerle yoğunluk histogramı kurarsan alanları kullanman gerekir. Bir tepeyi veri kaynağındaki ayrı bir grubun kanıtı saymadan önce farklı sınırlarla yeniden çiz.</p></section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Sol uçtaki ölçümü bulunduğu aralığa yaz. Sağ uçtaki bir sonraki aralığa gider. Tabloda 8–&lt;13 ifadesi 8’i içerir, 13’ü dışarıda bırakır.</p><p>İlk iki sütunun boyu aynıysa her birindeki sayıları yaz. Başlangıcı bir birim kaydırıp aynı sütunların hangi ölçümleri alıp verdiğini kontrol et.</p></section>
   </main>
 </body>
 </html>

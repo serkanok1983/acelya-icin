@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Beş otobüs yolculuğunun ortalaması hep 12 dakika. Yolcu, ortalama aynı kaldığı hâlde bir gün niçin daha erken yola çıkmak isteyebilir?">
+  <meta name="description" content="Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?">
   <title>Aynı Ortalama, Farklı Yayılım</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -16,10 +16,10 @@
 </head>
 <body class="app-page" data-page="ayni-ortalama-farkli-yayilim">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Aynı Ortalama, Farklı Yayılım</h1><p>Beş otobüs yolculuğunun ortalaması hep 12 dakika. Yolcu, ortalama aynı kaldığı hâlde bir gün niçin daha erken yola çıkmak isteyebilir?</p></header>
+    <header class="lesson-intro"><h1>Aynı Ortalama, Farklı Yayılım</h1><p>Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?</p></header>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="spread">
-      <h2 id="inceleme-baslik">Sapma nasıl okunur?</h2>
-      <p>Bir durakta beş yolculuğu izliyorsun. İlk çizelgede beşi de 12 dakika sürüyor. İkinci çizelgede bazı araçlar erken, bazıları geç geliyor. İki çizelge de bütün yolculuk sürelerini veriyor. Karar verirken yalnız toplam süreyi bilen birinin ulaşamadığı bilgiyi arıyorsun.</p>
+      <h2 id="inceleme-baslik">Süreler ne kadar açılıyor?</h2>
+      <p>Komşu iki yolculuk arasındaki farkı seç. Ortadaki yolculuk 12 dakika sürsün. Sağdaki iki süreyi uzattığın kadar soldaki ikisini kısalt.</p>
       <div class="lesson-workbench">
         <div class="lesson-controls">
           <label for="ayar">Merkezden uzaklaşma katsayısı</label>
@@ -37,7 +37,7 @@
       </div>
       <script type="application/json">{"model": "spread", "values": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0], "unit": "", "resultUnit": "dk", "initial": 3, "yunit": "dk", "referenceLabel": "Başlangıç ayarında 1,5"}</script>
     </section>
-    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Süreler 12 − 2k, 12 − k, 12, 12 + k ve 12 + 2k dakika. Merkezin iki yanındaki sapmalar çiftler halinde birbirini götürür. İşaretli farkların ortalaması bu yüzden yayılımı ölçemez. Kareli farkları ortala, sonra karekök al. Beş yolculuğun tamamı ele alındığı için payda beştir.</p><p>Kare alma işlemi uçtaki yolculuklara daha büyük ağırlık verir. İki tarifeyi aynı birimde karşılaştır. Beş dakikalık gecikmenin bir bağlantıyı kaçırmaya yetip yetmediğini standart sapmadan tek başına çıkaramazsın. O soru için son aktarma saatini de bilmek gerekir.</p></section>
+    <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Katsayı 1,5 olduğunda orta değerden en çok üç dakika uzaklaşırsın. Açıklık altı dakika, standart sapma yaklaşık 2,12 dakika olur. İkisi farklı soruların yanıtı.</p><p>Tablodaki yolculukları yeniden sırala. Açıklık ve standart sapma değişmeyecek. Hangi yolcunun aktarmaya yetiştiğini söylemek için süreleri hatlarla eşleştirmelisin.</p></section>
   </main>
 </body>
 </html>

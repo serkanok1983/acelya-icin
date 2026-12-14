@@ -1,95 +1,98 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yuzde-egim-ve-egim-acisi"] = {
-  predict: "Yatayda 100 metre ilerleyen rampanın açısı kaç derece olacak?",
-  transfer: {
-    prompt: "Bir bisikletçi rampada 50 metre ilerleyip 14 metre yükseliyor. Rampanın eğimini %28 hesaplayan arkadaşına hangi uzunluğu ölçmesini önerirsin?",
-    answer: "Arkadaşın yükselmeyi eğik yol boyunca gidilen mesafeye bölmüş. Düz bir rampada yatay uzaklık Pisagor bağıntısıyla √(50² − 14²) = 48 metre çıkar. Eğimi bulmak için 14’ü 48’e bölüp 100 ile çarparız. Sonuç yaklaşık %29,2 olur.",
+  "predict": "Rampanın ucu yatayda 100 metre ötede. Seçtiğin yüksekliğe ulaştığında ibre kaç dereceyi gösterecek? Yolun boyu 100 metreyi aşacak mı?",
+  "transfer": {
+    "prompt": "Bir bisikletçi rampada 50 metre ilerleyip 14 metre yükseliyor. Rampanın eğimini %28 hesaplayan arkadaşına hangi uzunluğu ölçmesini önerirsin?",
+    "answer": "Arkadaşın yükselmeyi eğik yol boyunca gidilen mesafeye bölmüş. Düz bir rampada yatay uzaklık Pisagor bağıntısıyla √(50² − 14²) = 48 metre çıkar. Eğimi bulmak için 14’ü 48’e bölüp 100 ile çarparız. Sonuç yaklaşık %29,2 olur."
   },
   "slug": "yuzde-egim-ve-egim-acisi",
   "title": "Yüzde Eğim ile Eğim Açısı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir rampanın tabelasındaki yüzde ile çizimdeki açı aynı sayıyı mı anlatır?",
-  "hook": "Bir rampanın tabelasındaki yüzde ile çizimdeki açı aynı sayıyı mı anlatır?",
-  "bigIdea": "Yüzde eğim yükselme/yatay uzaklık oranından, açı ise bu oranın arktanjantından gelir; yüzde ve derece farklı ölçeklerdir.",
+  "tagline": "Rampanın ucunu yükselt. Tabelada %100 yazdığında yolun neden hâlâ yatayla 45° yaptığını üçgenin kenarlarından oku.",
+  "hook": "Bir rampa tasarlıyorsun. Çizimde yolun bir ucu sabit, öbür ucu bir asansörle yükseliyor. Tabeladaki sayı 50’den 100’e çıktığında açıölçerin de iki katını göstereceğini düşünür müsün?",
+  "bigIdea": "Yüzde eğim, yatayda 100 birim ilerlerken kaç birim yükseldiğini söyler. Açıölçer ise yataydan ne kadar döndüğünü gösterir. Aradaki bağı, aynı dik üçgende yükselmenin yatay uzaklığa oranı kurar.",
   "story": [
-    "Batı ve doğu noktalarının haritadaki yatay uzaklığı 100 m. Batı ucu 150 m kotunda sabit dururken doğu ucunu yükseltip alçaltabilirsin. Doğuya yürüyen birinin çıkacağı veya ineceği yüksekliği tablodan, açıyı göstergeden oku.",
-    "Sonuç iki uç arasındaki ortalama eğimi özetler. Aradaki yerel diklikler bu iki sayıyla bilinmez. Yönü ters çevirince aynı yamacın işareti değişir; açının büyüklüğü aynı kalır. Yüzde eğim yükselme/yatay uzaklık oranından, açı ise bu oranın arktanjantından gelir; yüzde ve derece farklı ölçeklerdir."
+    "Bisikletin tekerine taktığın sayaç rampanın yüzeyi boyunca döner. Haritadaysa aynı iki nokta arasına bir cetvel koyduğunda yatay uzaklığı okursun. Eğimli bir yolda bu iki ölçümün farklı çıkması doğaldır. Hangisini kullanacağını bulmak için yolun yandan görünüşünü çiz.",
+    "Rampanın üst ucundan yere bir çekül sarkıt. İpin boyu yükselmeyi, ayağıyla başlangıç arasındaki düz çizgi yatay gidişi gösterir. Tekerleğin izlediği yol üçgenin en uzun kenarıdır. Şimdi çekülü uzatırken ayağını yerinde tut. Çekülün boyunu iki katına çıkarmak, aynı miktarda bir dönüş daha yapmak anlamına gelir mi?"
   ],
   "core": [
     {
-      "heading": "Yüzde eğim",
-      "body": "İki uca ait kotları çıkararak işaretli yükselmeyi bul. Yüzde eğim 100 × yükselme/yatay uzaklıktır. Eğimin açısı ise bu yükselme/uzaklık oranının arktanjantıdır. Yatay uzaklıkla rampanın üzerindeki yol uzunluğunu ayır."
+      "heading": "Tabeladaki sayıyı kur",
+      "body": "Bir ucu 150 m, öteki 200 m yükseklikte olan rampada kazanılan yükseklik 50 m’dir. Yatayda 100 m ilerlediysen her iki yatay metre başına ortalama bir metre yükseldin. Bu oranı 100 yatay metreye taşıyınca tabelaya %50 yazarsın.",
+      "formula": "Yüzde eğim = 100 × (bitiş kotu − başlangıç kotu) / yatay uzaklık",
+      "formulaNote": "Kot, bir noktanın seçilen başlangıç düzeyine göre yüksekliğidir. İki kotu aynı düzeye göre ölç."
     },
     {
-      "heading": "Eğim açısı",
-      "body": "Doğu ucu 200 m olduğunda yükselme 200 − 150 = 50 m'dir. 100 m yatay gidişte yüzde eğim %50 olur. Açı hesabı arctan(0,5) ≈ 26,57° verir. Eğimli yüzey üzerinde yürünecek uzunluk 100 m'den fazladır. Yükselme yatay uzaklığa eşitse oran birdir; tanjantı bir olan açı 45 derecedir."
+      "heading": "İbreyi üçgenle denetle",
+      "body": "Üçgenin tabanındaki açının tanjantı, karşı dik kenarın komşu dik kenara oranıdır. %50 için bu oran 0,5. Hesap makinesinde derece birimini seçip ters tanjantını al. Yaklaşık 26,57° bulursun. İki kenar eşitlenince oran 1 olur. İkizkenar dik üçgende iki dar açı 90°’yi eşit paylaştığından ibre 45°’ye gelir.",
+      "formula": "θ = arctan(yükselme / yatay uzaklık)"
     },
     {
-      "heading": "Kot farkı",
-      "body": "Bitiş ve başlangıç yer değiştirince kot çıkarma işleminin sırası da değişir. Ara noktalar iki uçla görünmeyen kısa eğim değişimlerini incelemeye yarar. Sonuç iki uç arasındaki ortalama eğimi özetler."
+      "heading": "İki uç arasında ne saklı?",
+      "body": "İlk 50 yatay metrede 15 m yükselip ikinci 50 metrede 5 m inen bir yol düşün. Toplam kot farkı yalnızca 10 m. İki uçtan bulduğun %10, ilk parçadaki %30’luk çıkışı ve arkasından gelen inişi gizler. En dik bölümle ilgileniyorsan araya başka ölçüm noktaları koy."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Bir rampanın tabelasındaki yüzde ile çizimdeki açı aynı sayıyı mı anlatır?",
+    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Batı ucunun kotu 150 m, iki ucun yatay uzaklığı 100 m. Sürgüde doğu ucunun batıya göre kaç metre yukarıda ya da aşağıda olduğunu seç. Her ayarda önce çizgiye, sonra derece cinsinden sonuca bak.",
     "experiments": [
       {
         "title": "İniş yönü",
-        "predict": "“Doğu ucunun kot farkı” için -50 m seçildiğinde batıdan doğuya eğim açısı için hangi değeri beklersin?",
-        "do": "“Doğu ucunun kot farkı” sürgüsünü ilk konuma (-50 m) al. Tablodaki girdileri incele ve sonucu hesapla.",
-        "observe": "Hat ucu sırasıyla okunduğunda kot (m) için tabloda şu değerler görülür: Batı ucu → 150 m, Doğu ucu → 100 m. Hesabın sonucu -26,5651 °.",
-        "explain": "Yükselme yatay uzaklığa eşitse oran birdir; tanjantı bir olan açı 45 derecedir. Doğu ucu 200 m olduğunda yükselme 200 − 150 = 50 m'dir. 100 m yatay gidişte yüzde eğim %50 olur. Açı hesabı arctan(0,5) ≈ 26,57° verir. Eğimli yüzey üzerinde yürünecek uzunluk 100 m'den fazladır."
+        "predict": "Doğu ucu batıdan 50 m aşağıda. İbre hangi yöne döner? Eğim açısının işareti ne olur?",
+        "do": "Kot farkını −50 m yap. Tabloda doğu ucunun kotunu bul. Batıdan doğuya bakarken çizginin yataya göre konumunu tarif et.",
+        "observe": "Doğu ucu 100 m kotuna indi. Doğuya ilerledikçe 50 m kaybediyorsun. Göstergede yaklaşık −26,5651° okuyorsun.",
+        "explain": "Kot farkı 100 − 150 = −50 m. Yatay uzaklık pozitif kaldığı için oran −0,5 olur. Eksi işareti yürüyüş yönündeki inişi anlatır."
       },
       {
         "title": "Yataydan çıkışa",
-        "predict": "Doğu ucunun kot farkı -50 m yerine 10 m olduğunda batıdan doğuya eğim açısı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
-        "do": "İlk ayarı (-50 m) oku. Ardından 10 m seçerek aynı göstergeyi karşılaştır.",
-        "observe": "Batıdan doğuya eğim açısı ilk ayarda -26,5651 °, 10 m seçildiğinde 5,7106 °. İki durumda da hesap kuralı aynı.",
-        "explain": "İki uca ait kotları çıkararak işaretli yükselmeyi bul. Yüzde eğim 100 × yükselme/yatay uzaklıktır. Eğimin açısı ise bu yükselme/uzaklık oranının arktanjantıdır. Yatay uzaklıkla rampanın üzerindeki yol uzunluğunu ayır."
+        "predict": "İnişi bir çıkışa çevirirsen hangi kotta açı sıfır olur? 10 m yükselmede 10°’ye ulaşır mısın?",
+        "do": "Sürgüde önce 0 m, sonra 10 m seç. İki ucun kotlarını ve açı değişimini not et.",
+        "observe": "İki uç 150 m kotundayken çizgi yatay. Doğu ucu 160 m’ye geldiğinde açı yaklaşık 5,7106° oldu.",
+        "explain": "İlkinde yükselme yok. İkincisinde her 10 yatay metreye 1 metre çıkış düşüyor. Tanjantı 0,1 olan açı yaklaşık 5,71°."
       },
       {
         "title": "Yüzde yüz eğim",
-        "predict": "“Doğu ucunun kot farkı” için 100 m seçildiğinde elde edeceğin batıdan doğuya eğim açısı hangi varsayıma bağlı kalır?",
-        "do": "“Doğu ucunun kot farkı” sürgüsünde 100 m seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
-        "observe": "100 m ayarında batıdan doğuya eğim açısı 45 ° olarak okunur. Başlangıç ayarındaki gösterge 5,7106 ° idi.",
-        "explain": "Sonuç iki uç arasındaki ortalama eğimi özetler. Aradaki yerel diklikler bu iki sayıyla bilinmez. Yönü ters çevirince aynı yamacın işareti değişir; açının büyüklüğü aynı kalır."
+        "predict": "Yükselmeyi 50 metreden 100 metreye çıkarırsan açının 53°’yi aşmasını bekler misin?",
+        "do": "50 m ayarındaki açıyı ikiyle çarp. Ardından 100 m seç ve okuduğun açıyla karşılaştır.",
+        "observe": "İlk açının iki katı yaklaşık 53,13°. Son durumda iki dik kenar eşit ve ibre tam 45°’de.",
+        "explain": "İkiye katlanan büyüklük tanjant. Açıdaki artış 45° − 26,57° ≈ 18,43° ile sınırlı kaldı."
       }
     ]
   },
   "wow": [
     {
-      "title": "Yüzde eğim ve başlangıç değeri",
-      "body": "“Doğu ucunun kot farkı” için -50 m seçildiğinde batıdan doğuya eğim açısı -26,5651 °. Yükselme yatay uzaklığa eşitse oran birdir; tanjantı bir olan açı 45 derecedir."
+      "title": "Yüzde yüzden daha dik",
+      "body": "Yatayda 2 m ilerleyip 3 m yükselen bir doğru parçasının eğimi %150, açısı yaklaşık 56,31° olur. Yüzdede 100 bir üst sınır oluşturmuyor."
     },
     {
-      "title": "Eğim açısı ve karşılaştırma",
-      "body": "Doğu ucu 200 m olduğunda yükselme 200 − 150 = 50 m'dir. 100 m yatay gidişte yüzde eğim %50 olur. Açı hesabı arctan(0,5) ≈ 26,57° verir. Eğimli yüzey üzerinde yürünecek uzunluk 100 m'den fazladır."
+      "title": "Aynı rampaya geriden bak",
+      "body": "Yukarı çıkarken %50 bulduğun rampadan geri döndüğünde eğim −%50 olur. Yüzeyin uzunluğu ve yatayla yaptığı dar açının büyüklüğü iki yürüyüşte de aynı kalır."
     },
     {
-      "title": "Kot farkı ve yorum sınırı",
-      "body": "Sonuç iki uç arasındaki ortalama eğimi özetler. Aradaki yerel diklikler bu iki sayıyla bilinmez. Yönü ters çevirince aynı yamacın işareti değişir; açının büyüklüğü aynı kalır."
+      "title": "Çıkışsız görünen bir yol",
+      "body": "Bir tepeyi aşıp ilk kotuna dön. Başlangıçla bitiş arasında yatay bir mesafe bırak. Uçlardan hesapladığın ortalama eğim sıfır olsa bile tırmandığın yüksekliği hatırlarsın."
     }
   ],
   "worked": {
-    "title": "Yüzde Eğim ile Eğim Açısı · hesabı kur",
-    "prompt": "Yataydan çıkışa. Bir rampanın tabelasındaki yüzde ile çizimdeki açı aynı sayıyı mı anlatır?",
+    "title": "Tekerlekteki sayaç ile haritadaki cetvel",
+    "prompt": "Başlangıç ve bitiş kotları 80 m ve 110 m. Haritada yatay uzaklık 40 m. Düz bir rampada tekerin kaç metre yol alır? Tabelada hangi yüzdeyi, açıölçerde kaç dereceyi görürsün?",
     "steps": [
-      "Doğu ucu 200 m olduğunda yükselme 200 − 150 = 50 m'dir.",
-      "100 m yatay gidişte yüzde eğim %50 olur.",
-      "Açı hesabı arctan(0,5) ≈ 26,57° verir.",
-      "Eğimli yüzey üzerinde yürünecek uzunluk 100 m'den fazladır."
+      "Kotları çıkar. Yükselme 110 − 80 = 30 m.",
+      "Pisagor bağıntısıyla eğik yolu bul. √(40² + 30²) = 50 m.",
+      "Tabelayı yazarken yükselmeyi 40’a böl. 100 × 30/40 = 75.",
+      "Açıyı arctan(0,75) ≈ 36,87° olarak hesapla."
     ],
-    "result": "Yüzde eğim yükselme/yatay uzaklık oranından, açı ise bu oranın arktanjantından gelir; yüzde ve derece farklı ölçeklerdir."
+    "result": "Sayaç 50 m, tabela %75, açıölçer yaklaşık 36,87° gösterir. Üçü de aynı üçgeni tarif ediyor."
   },
   "misconceptions": [
     {
-      "myth": "Yüzde elli eğim elli derecelik açıdır.",
-      "truth": "Yükselme yatay uzaklığa eşitse oran birdir; tanjantı bir olan açı 45 derecedir. Bitiş ve başlangıç yer değiştirince kot çıkarma işleminin sırası da değişir."
+      "myth": "%50 eğim 50° yükselir.",
+      "truth": "Tanjantı 0,5 olan açı yaklaşık 26,57°’dir. 50°’lik bir rampanın yüzde eğimi yaklaşık %119 olur."
     },
     {
-      "myth": "Yüzde eğim hesabında eğimli yolun kendisi paydadır.",
-      "truth": "Sonuç iki uç arasındaki ortalama eğimi özetler. Aradaki yerel diklikler bu iki sayıyla bilinmez. Yönü ters çevirince aynı yamacın işareti değişir; açının büyüklüğü aynı kalır."
+      "myth": "Tekerle ölçtüğüm yolu eğim hesabında doğrudan kullanabilirim.",
+      "truth": "Bu uzunluk hipotenüstür. Yükselmeyi buna bölersen sinüsü bulursun. Tanjant için yatay uzaklığı kullan."
     }
   ],
   "glossary": [
@@ -117,7 +120,7 @@ window.ACELYA_DIGEST["yuzde-egim-ve-egim-acisi"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Dijital yükseklik modelinde komşu hücrelerden yerel yükselme oranı hesaplanabilir. Aynı hattın iki uç kotuyla bulunan ortalamayla en dik kısa parçayı karşılaştırmak için ölçüm aralığını da bildirmek gerekir. Küçük hücreler her zaman daha güvenilir yükseklik taşımaz."
+      "Yol boyunca kotu yatay konumun bir fonksiyonu olarak yaz. İki nokta arasında kullandığın yükselme oranı bir kesenin eğimidir. Ölçüm noktalarını yaklaştırdıkça bu oran bir sınıra gidiyorsa o noktadaki türevi ölçüyorsun. Arazide çok kısa mesafelerin bir bedeli var. Aynı kot ölçüm hatasını daha küçük bir yatay uzaklığa bölersen hesaplanan eğimdeki hata büyür."
     ],
     "topics": [
       "Yüzde eğim",
@@ -134,7 +137,7 @@ window.ACELYA_DIGEST["yuzde-egim-ve-egim-acisi"] = {
         "100°"
       ],
       "answer": 0,
-      "explanation": "Yükselme yatay uzaklığa eşitse oran birdir; tanjantı bir olan açı 45 derecedir."
+      "explanation": "Yükselme yatay uzaklığa eşitse oran birdir. Tanjantı bir olan açı 45 derecedir."
     },
     {
       "question": "Kuzeye veya doğuya gidiş yerine aynı hat ters yönde izlenirse ne değişir?",
@@ -159,14 +162,14 @@ window.ACELYA_DIGEST["yuzde-egim-ve-egim-acisi"] = {
   ],
   "next": [
     {
-      "href": "tarihsel-veri-ve-haritalar.html",
-      "title": "Tarihsel Veri ve Haritalar",
-      "why": "Yüzde eğim ile kurduğun karşılaştırmanın dayandığı başka bir örneği incele."
+      "href": "arazi-profilinde-dusey-abarti.html",
+      "title": "Arazi Profilinde Düşey Abartı",
+      "why": "Atölyedeki %10’luk rampayı düşeyde büyüt. Çizimin açısını gerçek açıyla karşılaştır."
     },
     {
-      "href": "vektorler.html",
-      "title": "Vektörler",
-      "why": "Eğim açısı yorumunu farklı bir veri veya model üzerinde sınamayı sürdür."
+      "href": "turev.html",
+      "title": "Türev",
+      "why": "İki ölçüm noktasını yaklaştırarak yolun tek bir yerdeki eğimini araştır."
     }
   ],
   "sources": [
@@ -181,5 +184,17 @@ window.ACELYA_DIGEST["yuzde-egim-ve-egim-acisi"] = {
       "note": "Ölçülmüş konumlar arasına değer atamanın varsayımlarını ele alır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "100 metre": {
+      "at": 500,
+      "question": "Yükselme 50 metreye geldi. İbre 45°’nin tam yarısında mı?",
+      "description": "Yatay uzunluğun yarısı kadar yükseldin. İbre yaklaşık 26,57°’de, yani 22,5°’yi çoktan geçti."
+    },
+    "50 metre": {
+      "at": 500,
+      "question": "Sağ uç 25 metre yukarıda. Rampanın boyu ile yatay taban arasında kaç metre fark var?",
+      "description": "Rampa yaklaşık 103,08 metre. Taban 100 metre kaldığı için fark 3,08 metreye ulaştı."
+    }
+  }
 };

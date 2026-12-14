@@ -28,6 +28,8 @@ Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir ta
 
 [Koşulu değiştirince ne aynı kalır?](docs/ders-incelemesi-9.md) dokuzuncu turda yenilenen 24 dersteki deneyleri ve 14 atölyeye eklenen çizimleri gösterir. Güneş paneliyle birim çember arasında seçtiğin açıyı koruyarak geçebilirsin. Dokuz turda 387 farklı ders yenilendi.
 
+[Ölçme biçimini değiştirince ne görürüz?](docs/ders-incelemesi-10.md) onuncu turun 24 dersini ve 19 atölyedeki yeni çizimleri tanıtır. İntegral ve türev derslerinde aynı vagonu aynı saniyede inceleyebilirsin. On turda 411 farklı ders yenilendi.
+
 Katalogda 18 alanda 500 ders bulunuyor. Her derste animasyon, uygulama, konu anlatımı ve o derse özgü yeni bir soru var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)
