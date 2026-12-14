@@ -412,6 +412,13 @@ for (const slug of pages) {
   checkText(w("tagline"), d.tagline, 60, 240);
   checkText(w("hook"), d.hook, 60, 420);
   checkText(w("predict"), d.predict, 20, 220);
+  // Oynatıcı, okurun gözlemini yazdığı anda koşula ait kareyi ve soruyu gösterir.
+  for (const [name, item] of Object.entries(d.moments ?? {})) {
+    const where = w("moments." + name);
+    if (!Number.isInteger(item?.at) || item.at <= 0 || item.at >= 1000) err(where + ": ara kare 1–999 arasında olmalı");
+    if (!item?.question?.endsWith?.("?")) err(where + ": gözlem sorusu soru işaretiyle bitmeli");
+    if (typeof item?.description !== "string" || item.description.trim().length < 16) err(where + ": ara karenin açıklaması eksik");
+  }
   checkText(w("transfer.prompt"), d.transfer?.prompt, 30, 400);
   checkText(w("transfer.answer"), d.transfer?.answer, 60, 650);
   checkText(w("bigIdea"), d.bigIdea, 40, 360);
@@ -426,6 +433,13 @@ for (const slug of pages) {
   }
   if (!d.lab || !checkArray(w("lab.experiments"), d.lab?.experiments, 3, 4)) err(`${w("lab")}: eksik`);
   else {
+    // Uygulamaya ders menüsünün yanı sıra deney metninden de ulaşılabilmeli.
+    for (const [tag] of s.matchAll(/<section\b[^>]*\bdata-lesson-workshop\b[^>]*>/gi)) {
+      const id = tag.match(/\bid=["']([^"']+)["']/i)?.[1];
+      const texts = [d.lab.intro, ...d.lab.experiments.flatMap(e => [e.predict, e.do, e.observe, e.explain])];
+      const links = [...texts.join(" ").matchAll(/<a\b[^>]*\bhref=["']#([^"']+)["']/gi)];
+      if (!id || !links.some(([, target]) => target === id)) err(w("lab") + ": atölye bağlantısı eksik #" + id);
+    }
     if (d.lab.intro) checkHtml(w("lab.intro"), d.lab.intro);
     d.lab.experiments.forEach((e, i) => ["title", "predict", "do", "observe", "explain"].forEach((k) => checkText(w(`lab.experiments[${i}].${k}`), e[k], k === "title" ? 4 : 30, k === "title" ? 90 : 600)));
     d.lab.experiments.forEach((e, i) => {

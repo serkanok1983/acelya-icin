@@ -1,130 +1,127 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hidrolik-sistemler"] = {
   "slug": "hidrolik-sistemler",
-  "predict": "Sol piston sekiz santimetre inerken sağ piston kaç santimetre yükselir?",
+  "predict": "Sol piston 8 cm indiğinde sağda kaç dilimlik yağ göreceksin? Bu dilimlerin toplam yüksekliği kaç santimetre olacak?",
   "transfer": {
-    "prompt": "İdeal bir sıvı düzeneğinde büyük pistonun alanı küçük pistonunkinin dört katı. Küçük piston 8 cm ilerlediğinde büyük pistonun da 8 cm gitmesini neden beklemezsin?",
-    "answer": "Sıkışmayan sıvıda bir pistondan itilen hacim ötekine ulaşan hacme eşittir. Alan dört katına çıktığında aynı hacim için gereken yol dörtte bire iner. Büyük piston bu yüzden 2 cm ilerler."
+    "prompt": "Soldaki 10 cm² kesitli piston saniyede 2 cm iniyor. Sağ pistonun bir saniyede yalnızca yarım santimetre yükseldiğini ölçtün. Sağdaki alanı nasıl bulursun?",
+    "answer": "Sol taraftan her saniye 10 × 2 = 20 cm³ yağ geliyor. Sağda 0,5 cm yüksekliğindeki dilimin hacmi de 20 cm³ olmalı. Alanı 20 / 0,5 = 40 cm² bulursun. Kaçak ya da sıkışma varsa bu çıkarım tek başına yetmez."
   },
   "title": "Hidrolik Sistemler: Debi, Yük ve Güç",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 28,
-  "tagline": "Silindirin hızını debi, basıncını yük belirler. Pompa, kısma valfi ve emniyet (relief) valfi arasında şaft gücünün nereye gittiğini watt watt izle.",
-  "hook": "Bir hidrolik silindiri kısma valfiyle yarı hızına düşürdün; motor rahatladı mı? Bu sayfadaki devrede hız %49 azalırken motorun vermesi gereken güç %21 artıyor. Aynı silindir geri çekilirken de içine giren 12 litre yağa karşılık dışarı 16 litre atıyor.",
-  "bigIdea": "Hidrolik devrede <strong>debi</strong> hareketin hızını, <strong>yük</strong> gereken basıncı belirler; basınç farkı ile debinin çarpımı olan güç ise yararlı iş ile kayıplar arasında son watt'ına kadar paylaşılır.",
+  "tagline": "Bir piston 8 cm inerken diğeri neden yalnız 4 cm yükseliyor? Yağı dilim dilim izle. Sonra silindir yavaşlarken motorun gücünün nasıl artabildiğini çöz.",
+  "hook": "İki şırınganın uçlarını yağ dolu bir hortumla birleştirdin. Bir pistonu 8 cm itiyorsun. Öteki 4 cm ilerliyor. Aradaki 4 cm nerede?",
+  "bigIdea": "Cetvel sana pistonun yolunu söyler. Kaç santimetreküp yağın yer değiştirdiğini bulmak için bu yolu pistonun etkin alanıyla çarp. Hacmi zamana böldüğünde debiyi, debiyi basınç farkıyla çarptığında ise akışın taşıdığı gücü bulursun.",
   "story": [
-    "Blaise Pascal, kapalı bir sıvıya uygulanan basıncın her yöne azalmadan iletildiğini 1653'te ortaya koydu; incelemesi ancak ölümünden sonra, 1663'te basıldı. Fikrin bir makineye dönüşmesi yüz yıldan uzun sürdü: İngiliz mucit Joseph Bramah hidrolik presinin patentini 1795'te aldı. Küçük bir pistonla pompalanan sıvı, büyük pistonda alanların oranı kadar büyütülmüş bir kuvvet doğuruyordu. Bu kazanç bedava değildir: büyük piston aynı oranda kısa yol alır, yapılan iş aynı kalır.",
-    "Pascal ilkesi duran sıvıyı anlatır. Bir pres, vinç ya da kepçe ise hareket eder ve o zaman soru değişir: kuvvet ne kadar büyüdü değil, <strong>güç nereye gidiyor</strong>? Üreticilerin eğitim belgeleri bu yüzden iki ayrı hesabı yan yana verir. Enerpac silindir kuvvetini basınç ile etkin alanın çarpımına, gereken yağ hacmini etkin alan ile strokun çarpımına bağlar; pompa katalogları ise debiyi deplasman ve devirden, torku basınç farkından, kayıpları iki ayrı verimden hesaplar.",
-    "Bu laboratuvar o hesapları tek bir enerji bütçesinde birleştirir ve sezgiyi sınar. Bir silindirin yavaşlaması motorun da aynı oranda rahatladığı anlamına gelmez: akış yolu daraltılırsa yağın bir kısmı yükü itmek yerine emniyet valfinden tanka döner. Sayfadaki devrede kısma açıklığı 10 mm²'den 4 mm²'ye inerken silindir hızı 89,5 mm/s'den 45,7 mm/s'ye düşer, gereken şaft gücü ise 3,88 kW'tan 4,71 kW'a çıkar. Bu sayılar bir makinenin ölçümü değil, ideal bir devrenin hesabıdır; sayfa ürün seçimi ya da güvenlik tasarımı yapmaz."
+    "Şırıngaların dışına birer kâğıt şerit yapıştır. İlk pistonun her santimetresi için şeride bir çentik at. İç kesiti 10 cm² ise iki çentik arasında 10 cm³ yağ bulunur. Sağ şırınganın kesiti 20 cm² olunca aynı hacmi işaretlemek için çentikleri hangi aralıkla koymalısın?",
+    "Animasyondaki renkli dilimler bu iki şeridin yaptığı işi üstleniyor. Solda boşalan hacimle sağda dolan hacmi gösteriyorlar. Tek tek yağ damlalarını izlemiyorsun. Yağın sıkışmadığını ve dışarı kaçmadığını kabul ettik.",
+    "Şimdi sağ şırıngaya bir yük koyduğunu düşün. Yükle birlikte itmek için gereken kuvvet de değişti. İdeal düzende yükseklik farkını ve sürtünmeyi ihmal edersen aynı basınç artışı iki kat büyük alanda iki kat kuvvet sağlar. Buna karşılık o piston yarı yolu gider. İki tarafta kuvvetle yolu çarpıp işin nasıl korunduğunu denetle.",
+    "Atölyede bir adım daha var. Bu kez yağı bir pompa gönderiyor. Akışın bir kısmı yükü hareket ettirmeden depoya dönebiliyor. Piston yavaşlayınca motorun da daha az güç harcayacağına karar vermeden önce yağın hangi yoldan gittiğine bak."
   ],
   "core": [
     {
-      "heading": "Mil, pistonun iki yüzünü eşitsiz yapar",
-      "body": "Pistonun bir yüzü tam dairedir; öbür yüzünden milin kesiti eksilir ve geriye bir <strong>halka alanı</strong> kalır. Sıkıştırılamaz, kaçaksız yağ için hacim korunur: küçük bir dt süresinde giren Q·dt hacmi, pistonun süpürdüğü Aᵢ·v·dt hacmine eşittir. Aynı debi küçük alana girerse piston daha hızlı gider. Çekilirken boşalan taraf tam alandır; bu yüzden dönüş debisi giriş debisinden büyük çıkar. Yağ yaratılmaz: fark, silindirin içine giren milin kapladığı hacimdir.",
+      "heading": "Milin kapladığı yer",
+      "body": "Pistonun bir yüzü tam bir dairedir. Öbür yüzüne bağlı mil, yağın itebileceği alanı küçültür. Geriye kalan halkayı bulmak için milin alanını dairenin alanından çıkar. Aynı debi daha küçük alanı daha hızlı doldurur. Piston çekilirken milin kapladığı hacim büyür, karşı taraftan girenden daha çok yağ çıkar.",
       "formula": "Aₚ = πD²/4; Aₕ = π(D² − d²)/4<br>v = Q/Aᵢ<br>Qₒ = Aₒ·v",
       "formulaNote": "Aᵢ beslenen, Aₒ boşalan alandır. Uzamada Aᵢ = Aₚ, çekilmede Aᵢ = Aₕ. Alan m², debi m³/s ise hız m/s çıkar."
     },
     {
-      "heading": "Basıncı pompa değil, yük ister",
-      "body": "Sabit hızla giden ideal silindirde net kuvvet sıfırdır: giriş tarafındaki basınç kuvveti, karşı koyan yük ile dönüş tarafındaki <strong>karşı basıncın</strong> kuvvetini tam dengeler. Dönüş basıncını yok sayarsan gereken besleme basıncını küçük bulursun. Kuvvet dengesini hızla çarpınca güç dengesi çıkar: giren hidrolik güç, yüke verilen güç ile dönüş hattında harcanan gücün toplamıdır. Sayfadaki basınçlar tankın 0 bar sayıldığı gösterge basınçlarıdır.",
+      "heading": "Yükü ve dönüş hattını birlikte hesaba kat",
+      "body": "Sabit hızda pistonun iki yüzündeki basınç kuvvetlerinin farkı, harekete karşı koyan yükü dengeler. Dönüş hattında basınç varsa pompa onun da üstesinden gelmeli. Denge denklemini hızla çarp. Her basıncın yanında alanla hızın çarpımı, yani o yüzdeki debi belirir. Böylece kuvvetlerden güçlere geçersin.",
       "formula": "pᵢAᵢ − pᵦAₒ = F<br>pᵢ = (F + pᵦAₒ)/Aᵢ<br>pᵢQ = Fv + pᵦQₒ",
       "formulaNote": "Pa·m³/s = W. pᵦQₒ gücü dönüş hattında tanka kadar harcanır. Silindir sürtünmesi, kaçak ve atalet bu modelde yoktur."
     },
     {
-      "heading": "Pompa: bir turun işi ve iki ayrı kayıp",
-      "body": "Sabit deplasmanlı pompa her turda Vd hacmini süpürür; teorik debisi bu hacim ile devir sayısının çarpımıdır. Bir turda Vd hacmini Δp basınç farkına karşı itmek Δp·Vd kadar iş ister; aynı turda şaft τ·2π kadar iş verir. İkisini eşitlersen ideal tork ΔpVd/(2π) çıkar. Gerçek pompada iki ayrı kayıp vardır: <strong>hacim verimi</strong> ηᵥ iç kaçak yüzünden çıkış debisini azaltır, <strong>mekanik verim</strong> ηₘ sürtünme yüzünden gereken torku büyütür. Biri akışı, öbürü torku etkilediği için toplam verim ikisinin çarpımıdır. Sayfada verimler çalışma noktasına atanmış sabit katsayılardır; gerçek bir pompanın basınç ve sıcaklık eğrileri değildir.",
+      "heading": "Bir turda yapılan iş",
+      "body": "Pompanın bir turda süpürdüğü hacme deplasman denir. Bu hacmi basınç farkıyla çarpınca bir turun ideal işini bulursun. Aynı işi dönen milin tarafından hesaplarsan torkla 2π’yi çarparsın. İç kaçak çıkışa ulaşan debiyi azaltır. Sürtünme ise aynı işi yapmak için gereken torku artırır. Model bu etkileri hacim verimi ve mekanik verimle ayrı ayrı hesaba katıyor.",
       "formula": "Qₜ = Vd·n/60; Q = ηᵥQₜ<br>τ = ΔpVd/(2πηₘ); ω = 2πn/60<br>Pşaft = τω; Pakış = ΔpQ<br>Pakış/Pşaft = ηᵥηₘ",
       "formulaNote": "Vd m³/tur, n dev/dak. Son oran n > 0 ve Δp > 0 içindir; Δp = 0'da sayfa ideal yüksüz sınırı (Q = Qₜ) kullanır, n = 0'da tork hesaplanmaz."
     },
     {
-      "heading": "Kısma: basınç farkı hıza, hız ısıya dönüşür",
-      "body": "Dar bir açıklıktan (<strong>orifis</strong>) geçen yağ hızlanır. Bernoulli denklemi basınç düşümünü jetin kinetik enerjisine eşitler: Δp = ½ρu², yani u = √(2Δp/ρ). Jet açıklıktan biraz daha dar aktığı için debi, alan ile bu hızın çarpımından küçüktür; aradaki oranı <strong>boşaltma katsayısı</strong> C<sub>d</sub> taşır. Jetin kinetik enerjisi aşağı akışta girdaplarda ısıya dönüşür, basınç geri gelmez. Debi basınç farkının kareköküyle arttığı için aynı açıklıktan iki kat debi geçirmek dört kat basınç düşümü ister.",
+      "heading": "Daralan açıklıkta ne değişir?",
+      "body": "Dar bir açıklıkta yağ hızlanır. Akış daralıp ardından çevresindeki yağla karıştığında mekanik enerjinin bir bölümü iç enerjiye dönüşür. Bu örnekte debi, açıklık alanı ve basınç düşümünün kareköküyle orantılıdır. Alanı yarıya indirip aynı debiyi korumak istersen basınç düşümünün dört katına çıkması gerekir.",
       "formula": "Qvalf = C<sub>d</sub>·a·√[2(ps − pc)/ρ]<br>Pkısma = (ps − pc)·Qvalf",
       "formulaNote": "ps pompa çıkışındaki, pc silindir girişindeki basınç; ps ≥ pc. C<sub>d</sub> = 0,62 ve ρ = 850 kg/m³ sayfanın örnek sabitleridir. Türbülanslı orifis yaklaşımıdır; çok küçük debideki laminer akışı ve kavitasyonu çözmez."
     },
     {
-      "heading": "Relief: ya kapalıdır ya basınç ayardadır",
-      "body": "<strong>Relief</strong> (basınç emniyet) valfi pompa çıkışına paralel bağlanır ve basıncı pᵣ ayarında sınırlar. Devrenin iki dalı vardır. Pompanın bütün debisi kısmadan pᵣ'yi aşmadan geçebiliyorsa relief kapalıdır: açıklığı küçültmek hızı değiştirmez, yalnız pompa basıncını yükseltir. Gereken basınç pᵣ'ye ulaşınca relief açılır, basınç orada kalır ve fazla debi tanka döner; bu dalda ps ile pc sabit olduğundan silindir debisi açıklıkla doğru orantılıdır. Hangi dalda olduğunu bilmeden \"açıklığı yarıya indirirsem hız yarıya iner\" diyemezsin. Yük, pᵣ'nin karşılayabileceğinden büyükse ileri hız sıfırdır; pompa ise dönmeye ve güç harcamaya devam eder.",
+      "heading": "Akışın ikiye ayrıldığı eşik",
+      "body": "Basınç sınırlama valfi, atölyede <strong>relief</strong> adıyla gösteriliyor. Bu valf kapalıyken pompanın bütün debisi silindire gider. Kısma açıklığını daralttığında önce pompa basıncı yükselir. Basınç ayar değerine dayanınca valf açılır. O andan sonra daralttığın açıklıktan geçemeyen yağ depoya döner ve silindir yavaşlar.",
       "formula": "Qpompa = Qvalf + Qrelief<br>ps ≤ pᵣ; Qrelief ≥ 0; (pᵣ − ps)·Qrelief = 0<br>Prelief = ps·Qrelief",
-      "formulaNote": "Üçüncü koşul iki dalı tek satırda söyler: çarpanlardan biri sıfır olmalıdır. Relief ideal ve yeterli kapasitede kabul edilir; gerçek açılma eğrisi ve tepki süresi yoktur."
+      "formulaNote": "İdeal valf, ayar basıncının altında kapalı kalır. Valften akış geçiyorsa basınç ayar değerindedir. Model açılmanın ne kadar sürdüğünü hesaplamıyor."
     }
   ],
   "lab": {
-    "intro": "Sayfa bir ölçüm düzeneği değil, bir hesap masasıdır: zaman animasyonu ve sensör yoktur, her kaydırıcı hareketinde kuramsal çalışma noktası yeniden çözülür. Karşılaştıracağın iki şey kendi kâğıt-kalem hesabın ile sayfanın kartlarıdır. Üç sekme (<strong>01 · Silindir</strong>, <strong>02 · Pompa</strong>, <strong>03 · Devre</strong>) birbirinden bağımsızdır; her deneye o sekmedeki <strong>Bu deneyi sıfırla</strong> düğmesiyle başla. Kartların altındaki <strong>Güç dağılımı</strong> satırı ile tablo bütçenin kalemlerini watt olarak verir. Sayfa en çok dört ondalık gösterir, binlikleri noktayla, ondalığı virgülle yazar: 4.705,8824 W.",
+    "intro": "Önce <strong>Silindir</strong> bölümünde iki yüzdeki alanları karşılaştır. <strong>Pompa</strong> bölümünde kayıpları ayır. <strong>Devre</strong> bölümünde ise akışın hangi kollara dağıldığını izle. Her deneye kendi sıfırlama düğmesiyle başla. Bu örnekleri kararlı çalışma modeliyle hesaplıyoruz. Sonuçlar yalnızca öğretim amaçlıdır.",
     "experiments": [
       {
         "title": "Aynı debi, iki farklı hız",
-        "predict": "Giriş debisi 12 L/dak'ta kalırken silindiri uzamadan çekilmeye çevirirsen hız, dönüş debisi ve gereken basınç artar mı, azalır mı?",
-        "do": "Silindir sekmesini sıfırla: D = 80 mm, d = 40 mm, F = 20 kN, Q = 12 L/dak, pᵦ = 5 bar. Kartları not et. Sonra <strong>Hareket yönü</strong> menüsünde <em>Uzama · tam alan beslenir</em> yerine <em>Çekilme · halka alan beslenir</em> seç.",
-        "observe": "Uzamada gerekli giriş basıncı 43,5387 bar, hız 39,7887 mm/s, dönüş debisi 9 L/dak. Çekilmede basınç 59,7183 bar, hız 53,0516 mm/s, dönüş debisi 16 L/dak olur. Giriş hidrolik gücü 870,7747 W'tan 1.194,3663 W'a, dönüşte harcanan güç 75 W'tan 133,3333 W'a çıkar.",
-        "explain": "Mil çapı piston çapının yarısıdır, kesiti tam alanın dörtte biri; halka alanı tam alanın 3/4'ü kalır. Aynı debi 3/4 alana girince hız 4/3 katına çıkar (39,79 × 4/3 = 53,05). Aynı 20 kN yükü daha küçük alan taşıdığı, üstelik karşı basınç bu kez büyük alana bastığı için gereken basınç da artar. Kâğıtta dene: (20 000 N + 5×10⁵ Pa × 50,265 cm²)/37,699 cm² = 59,72 bar. Bu sekme, beslemenin gereken basınç ve debiyi verebildiğini varsayar; sınırı üçüncü sekme sınar."
+        "predict": "Hareket yönü değiştiğinde 12 L/dak giriş debisi aynı hızı mı verir?",
+        "do": "Silindir bölümünü sıfırla. Hızı ve dönüş debisini yaz. Hareket yönünü uzamadan çekilmeye getir.",
+        "observe": "Hız 39,79 mm/s’den 53,05 mm/s’ye çıkıyor. Dönüş debisi 9 L/dak iken 16 L/dak oluyor. Giriş basıncı da 43,54 bardan 59,72 bara yükseliyor.",
+        "explain": "40 mm çaplı mil, 80 mm çaplı pistonun alanının dörtte birini kaplar. Aynı giriş debisi dörtte üçlük alanda 4/3 kat hız verir. Dönüşte 12 × 4/3 = 16 L/dak okumanın nedeni budur."
       },
       {
         "title": "Hacim verimi ile mekanik verimi ayır",
-        "predict": "Δp ve devir sabitken yalnız hacim verimini 0,90'dan 1'e çıkarırsan gereken şaft torku azalır mı?",
-        "do": "Pompa sekmesini sıfırla: Vd = 20 cm³/tur, n = 1500 dev/dak, Δp = 80 bar. Önce <strong>Hacim verimi ηᵥ</strong> kaydırıcısını 0,9'dan 1'e, ardından <strong>Mekanik verim ηₘ</strong> kaydırıcısını 0,85'ten 1'e getir. Her adımda kartları ve Güç dağılımı satırını oku.",
-        "observe": "Başlangıçta debi 27 L/dak, tork 29,9586 N·m, şaft gücü 4.705,8824 W; dağılım akış 3.600 W + kaçak 400 W + mekanik 705,8824 W, işletim verimi 76,5 %. ηᵥ = 1 olunca debi 30 L/dak'ya, akış gücü 4.000 W'a çıkar, kaçak sıfırlanır; tork ve şaft gücü kıpırdamaz, verim 85 % olur. ηₘ de 1 olunca tork 25,4648 N·m'ye, şaft gücü 4.000 W'a iner.",
-        "explain": "Tork kaçaktan haberdar değildir: pompa her turda aynı Vd hacmini aynı Δp'ye karşı iter, kaçan yağ için de iş yapılmıştır. ηᵥ yalnız o işin ne kadarının çıkışa ulaştığını belirler. İdeal torku elle bul: ΔpVd/(2π) = 8×10⁶ Pa × 20×10⁻⁶ m³ / 6,2832 = 25,46 N·m; 0,85'e bölünce 29,96 N·m. Başlangıçtaki toplam verim 0,90 × 0,85 = 0,765'tir."
+        "predict": "İç kaçak ortadan kalkarsa pompanın torku da azalır mı?",
+        "do": "Pompa bölümünü sıfırla. Önce yalnız hacim verimini 1 yap. Torku yazdıktan sonra mekanik verimi de 1 yap.",
+        "observe": "İlk değişiklikte debi 27’den 30 L/dak değerine çıkıyor. Tork 29,96 N·m kalıyor. İkinci değişiklikte tork 25,46 N·m oluyor.",
+        "explain": "Pompa ilk durumda da içeride kaçan yağ için iş yapıyordu. Aynı basınç farkında, aynı devirde ve aynı mekanik verimde kaldığın için çıkışa daha çok yağ ulaşması tek başına torku değiştirmedi."
       },
       {
         "title": "Yavaşlayan silindir, artan motor gücü",
-        "predict": "Kısma açıklığını 10 mm²'den 4 mm²'ye indirirsen silindir hızı ile şaft gücü aynı yönde mi değişir? Açıklığı 10'dan 8'e indirmek hızı düşürür mü?",
-        "do": "Devre sekmesini sıfırla (F = 20 kN, a = 10 mm², pᵣ = 80 bar, n = 1500 dev/dak, pᵦ = 5 bar, uzama) ve kartları oku. <strong>Kısma açıklık alanı a</strong> kaydırıcısını önce 8, sonra 7,5 mm²'ye getir; durum satırını izle. Son olarak <strong>Kıs: a = 4 mm²</strong> düğmesine bas ve tablodaki güç kalemlerini karşılaştır.",
-        "observe": "a = 10'da pompa basıncı 65,9275 bar, silindir debisi 27 L/dak, relief debisi 0, hız 89,5247 mm/s, şaft gücü 3.878,0896 W. a = 8'de hız aynı kalır, yalnız basınç 78,5212 bar'a çıkar. a = 7,5'te durum satırı \"Relief açık\" olur: basınç 80 bar'da durur, relief debisi 1,158 L/dak, hız 85,6849 mm/s. a = 4'te silindire 13,7824, reliefe 13,2176 L/dak gider; hız 45,6986 mm/s, şaft gücü 4.705,8824 W. Yük gücü 913,9727 W, kısma kaybı 837,5385 W, relief kaybı 1.762,3489 W.",
-        "explain": "Yükün istediği basınç hep 43,5387 bar'dır. Relief kapalıyken pompa bütün debiyi kısmadan geçirmek zorundadır; açıklık küçüldükçe basıncı yükselterek bunu başarır ve hız değişmez. Eşik, kısma düşümünün 80 − 43,54 = 36,46 bar'a ulaştığı yerdir: a ≈ 7,84 mm². Altında basınç 80 bar'a kilitlenir, kısmadan geçemeyen debi tanka döner. Motor artık 27 L/dak'nın tamamını 80 bar'a basmaktadır; gücü yükün aldığına değil, pompa basıncına bağlıdır."
+        "predict": "Açıklığın her daralmasında hız azalacak mı?",
+        "do": "Devre bölümünü sıfırla. Açıklığı 10 mm²’den önce 8, sonra 7,5 ve en son 4 mm²’ye indir. Her adımda basınç sınırlama valfinin debisini izle.",
+        "observe": "İlk iki ayarda hız 89,52 mm/s. Açıklık 7,5 mm² olunca depoya dakikada 1,16 litre gidiyor. Son ayarda bu değer 13,22 litreye çıkıyor. Hız 45,70 mm/s’ye iniyor.",
+        "explain": "Ara değerleri de dene. Yaklaşık 7,84 mm² açıklıkta pompanın basıncı 80 bara ulaşıyor. Bu aşamadan sonra iki kolun toplamı 27 L/dak kalırken silindirin payı küçülüyor."
       },
       {
         "title": "Üç ayrı durma",
-        "predict": "Silindir duruyorsa şaft gücü ve basınç da sıfır mıdır? Her durma aynı fiziksel durum mudur?",
-        "do": "Devre sekmesini yeniden sıfırla ve <strong>Yük: F = 50 kN</strong> düğmesine bas. Sonra <strong>Kısma açıklık alanı a</strong> kaydırıcısını 0 mm²'ye, en son <strong>Pompa devri n</strong> kaydırıcısını 0 dev/dak'ya getir. Her adımda durum satırını ve \"—\" yazan satırları oku.",
-        "observe": "50 kN'da hız 0 mm/s, relief debisi 27 L/dak, şaft gücü 4.705,8824 W, relief kaybı 3.600 W; silindirin ürettiği net kuvvet 38,3274 kN'da kalır. a = 0'da güç bütçesi değişmez ama silindir giriş basıncı ve net kuvvet \"—\" olur. n = 0'da bütün debiler ve güçler 0, pompa basıncı da \"—\" olur.",
-        "explain": "50 kN yük 103,22 bar ister; 80 bar'lık relief en çok 80×10⁵ Pa × 50,265 cm² − 5×10⁵ Pa × 37,699 cm² = 38,33 kN üretebilir. Model burada yükün silindiri geri itmesini ideal bir mekanik durdurucuyla engeller. Kısma kapalıyken silindir akıştan yalıtılmıştır: tutma basıncı bu akış modelinden bulunamaz, sayfa da sıfır yazmak yerine \"—\" koyar. Pompa durunca enerji aktarılmaz; bu, hapsolmuş yağın basıncının sıfır olduğunu göstermez. \"Hesaplanamıyor\" ile \"sıfır\" farklı cevaplardır."
+        "predict": "Hız sıfır olduğunda motorun güç harcayıp harcamadığını hangi göstergeden anlarsın?",
+        "do": "Devre bölümünü sıfırla. Yükü 50 kN yap. Sonra açıklığı sıfıra indir. En son pompa devrini sıfırla.",
+        "observe": "İlk iki durumda yağ depoya dönüyor ve mil yaklaşık 4,71 kW güç aktarıyor. Son adımda güçler sıfıra iniyor. Bazı basınçların yerinde çizgi görülüyor.",
+        "explain": "İlk durumda model geri hareketi bir dayanakla engelliyor. İkinci durumda silindiri devreden ayırdın. Son adımda pompayı durdurdun. Çizgi, basıncı bu verilerle bulamadığını gösterir. Hapsolmuş yağ basınç altında kalabilir."
       }
     ]
   },
   "wow": [
     {
-      "title": "12 litre girer, 16 litre çıkar",
-      "body": "D = 80 mm, d = 40 mm silindir çekilirken halka tarafına 12 L/dak girer, tam alan tarafından 16 L/dak çıkar. Aradaki 4 L/dak, 53,05 mm/s hızla silindire giren 12,57 cm² kesitli milin saniyede kapladığı hacmin tam karşılığıdır. Dönüş hattı ve filtresi bu yüzden pompa debisine göre değil, bu büyük debiye göre düşünülür."
+      "title": "Bir saniyenin hesabı",
+      "body": "Çekilmede dönüşle giriş arasında dakikada 4 litre fark var. Saniyede yaklaşık 66,7 cm³ eder. Milin kesiti 12,57 cm² ve saniyede içeri giren uzunluğu 5,305 cm. İkisini çarparsan aynı hacmi bulursun."
     },
     {
-      "title": "Kısınca yavaşlar, pahalılaşır",
-      "body": "Sayfanın varsayılan devresinde açıklığı 10'dan 4 mm²'ye indirmek hızı %49 düşürür, şaft gücünü %21 artırır. Şaftın 4.705,9 W'ından yüke yalnız 914,0 W ulaşır: her beş watt'tan biri bile değil. Relief tek başına 1.762,3 W harcar. Yüzdeler bu devreye ve bu çalışma noktasına aittir."
+      "title": "Daha yavaş, daha fazla güç",
+      "body": "Açıklık 10 mm²’den 4 mm²’ye inerken hız yaklaşık %49 düşüyor. Motorun vermesi gereken güç ise yaklaşık %21 artıyor. Bu karşılaştırmada pompanın devri sabit."
     },
     {
-      "title": "Kımıldamayan yük, 3,6 kW'lık ısıtıcı",
-      "body": "50 kN yük silindiri durdurduğunda 27 L/dak yağın tamamı 80 bar'lık relieften tanka döner: 3.600 W, hiçbir iş yapmadan ısıya gider. Basınç düşümü yağı ΔT = Δp/(ρc) kadar ısıtır; ρ = 850 kg/m³ ve madeni yağlar için tipik c ≈ 1,9 kJ/(kg·K) alınırsa her geçişte yaklaşık 5 K. Sayfa sıcaklığı hesaplamaz; bu, aynı enerji bütçesinin bir adım ötesidir."
+      "title": "Duran yükün yanından geçen güç",
+      "body": "Silindir dururken dakikada 27 litre yağ 80 bar basınç farkıyla depoya dönüyor. Bir saniyede 3.600 joule enerji ısı olarak açığa çıkıyor."
     }
   ],
   "worked": {
-    "title": "4 mm² kısma ile bütün güç bütçesi",
-    "prompt": "D = 80 mm, d = 40 mm silindir 20 kN yükü uzayarak itiyor. Dönüş karşı basıncı pᵦ = 5 bar, relief ayarı pᵣ = 80 bar, kısma açıklığı a = 4 mm² (C<sub>d</sub> = 0,62; ρ = 850 kg/m³). Pompa: Vd = 20 cm³/tur, n = 1500 dev/dak, ηᵥ = 0,90, ηₘ = 0,85. Silindir hızını, relief debisini ve şaft gücünün kalemlerini bul. (Sayfada: Devre sekmesini sıfırla, Kıs: a = 4 mm² düğmesine bas.)",
+    "title": "Motorun gücünden yüke ne kadar kalıyor?",
+    "prompt": "Devreyi sıfırla. Açıklığı 4 mm² yap. Silindir girişinde 43,54 bar gerekiyor. Pompa 27 L/dak debi veriyor ve çıkış basıncı 80 barla sınırlı. Yük 20 kN. Pompa milinin gücünü ve yüke ulaşan payı bul.",
     "steps": [
-      "Alanlar: Aᵢ = π(0,08 m)²/4 = 5,026548×10⁻³ m²; Aₒ = π[(0,08 m)² − (0,04 m)²]/4 = 3,769911×10⁻³ m². Yükün istediği basınç: pc = (20 000 N + 5×10⁵ Pa × 3,769911×10⁻³ m²)/(5,026548×10⁻³ m²) = 4,353874×10⁶ Pa = 43,5387 bar.",
-      "Pompa debisi: Qp = 0,90 × (20×10⁻⁶ m³)(1500/60 s⁻¹) = 4,5×10⁻⁴ m³/s = 27 L/dak. Dal seçimi: bu debinin tamamı 4 mm²'den geçseydi düşüm (ρ/2)[Qp/(C<sub>d</sub>a)]² = 425 kg/m³ × (181,45 m/s)² = 139,93 bar olurdu. 43,54 + 139,93 = 183,47 bar, 80 bar'ı aşar: relief açıktır, ps = 80 bar.",
-      "Kısmadan geçen debi: Qvalf = 0,62 × 4×10⁻⁶ m² × √[2 × (8×10⁶ − 4,353874×10⁶) Pa / 850 kg/m³] = 2,48×10⁻⁶ m² × 92,624 m/s = 2,297064×10⁻⁴ m³/s = 13,7824 L/dak. Qrelief = 27 − 13,7824 = 13,2176 L/dak. Hız v = Qvalf/Aᵢ = 0,0456986 m/s = 45,6986 mm/s.",
-      "Hidrolik kalemler: yük Fv = 913,973 W; kısma (ps − pc)Qvalf = 837,539 W; relief ps·Qrelief = 1.762,349 W; dönüş pᵦAₒv = 86,140 W. Toplam 3.600 W = ps·Qp: pompanın akışa verdiği gücün tamamı.",
-      "Pompa kalemleri: Qₜ = 30 L/dak = 5×10⁻⁴ m³/s. Pşaft = ps·Qₜ/ηₘ = 4.000 W/0,85 = 4.705,882 W. Kaçak ps(Qₜ − Qp) = 400 W; mekanik kayıp 4.705,882 − 4.000 = 705,882 W. Sağlama: 913,973 + 837,539 + 1.762,349 + 86,140 + 400 + 705,882 = 4.705,883 W; son basamaktaki fark yuvarlamadır."
+      "Akışın tamamını açıklıktan geçirmek için yaklaşık 139,93 bar basınç düşümü gerekirdi. Oysa elinde yalnız 80 − 43,54 = 36,46 bar var. Basınç sınırlama valfi açılır.",
+      "Orifis denkleminde 0,62 × 4 × 10⁻⁶ × √(2 × 3.646.000 / 850) ≈ 0,0002297 m³/s bulursun. Bu, dakikada 13,78 litre eder. Geri kalan 13,22 litre depoya döner.",
+      "Piston alanı π × 0,08² / 4 ≈ 0,005027 m². Hız 0,0002297 / 0,005027 ≈ 0,0457 m/s. Yük gücü 20.000 × 0,0457 ≈ 914 W.",
+      "Akışa giden güç 8.000.000 × (0,027 / 60) = 3.600 W. Pompanın toplam verimi 0,90 × 0,85 = 0,765 olduğundan milin 3.600 / 0,765 ≈ 4.706 W sağlaması gerekir.",
+      "Tablodan topla. Kısma, basınç sınırlama ve dönüş hattı yaklaşık 838 + 1.762 + 86 = 2.686 W harcıyor. Pompadaki kayıplar da 4.706 − 3.600 = 1.106 W."
     ],
-    "result": "Silindir 45,70 mm/s hızla ilerlerken basınç sınırlama kolundan dakikada 13,22 litre geçer. Şaft gücünün 4,706 kW’ından 0,914 kW’ı yüke ulaşır. İkisini çıkarırsan kayıp kanallarında toplam yaklaşık 3,792 kW bulursun. Bu farkı yalnız kısma elemanına yazmak, dönüş hattı ve pompa kayıplarını gözden kaçırır."
+    "result": "Yüke ulaşan pay 914 / 4.706 ≈ %19,4. Kalan 3.792 W’ı pompa ve devre arasında paylaştırınca hesabın iki tarafta da aynı toplamı verdiğini görürsün."
   },
   "misconceptions": [
     {
-      "myth": "Pompa basınç üretir; yük ne olursa olsun aynı basıncı verir.",
-      "truth": "Sabit deplasmanlı pompa debi sağlar. Basınç, o debinin karşılaştığı dirençten doğar: yük, kısma ve dönüş hattı. Pompa sekmesindeki Δp bu yüzden \"Devrenin dayattığı Δp\" diye adlandırılır; Devre sekmesinde ise girdi değil, çözümün sonucudur."
+      "myth": "Pompa her yükte aynı basıncı verir.",
+      "truth": "Bu modelde sabit devir ve verimle pompa debisi sabit kalır. Yük ve akış yolları değiştiğinde gereken basınç değişir."
     },
     {
-      "myth": "Valfi kısıp silindiri yavaşlatmak enerji tasarrufudur.",
-      "truth": "Sabit debili pompada kısmadan geçemeyen yağ relief üzerinden tanka döner ve pompa basıncı ayar değerine çıkar. Sayfadaki devrede a = 4 mm² iken yük gücü 1.790 W'tan 914 W'a inerken şaft gücü 3.878 W'tan 4.706 W'a çıkar."
+      "myth": "Yavaşlama enerji tasarrufunu gösterir.",
+      "truth": "Aynı mesafe daha uzun sürede alınıyor. Harcanan enerjiyi karşılaştırmak için mil gücünün yanında bu süreye de ihtiyacın var."
     },
     {
-      "myth": "Dönüş debisi giriş debisinden büyükse bir yerden enerji kazanılıyordur.",
-      "truth": "Debi yalnızca birim zamandaki hacimdir; güç için basınçla çarpmak gerekir. Çekilmede 16 L/dak dönüş 5 bar'dadır (133 W), 12 L/dak giriş ise 59,7 bar'da (1.194 W)."
-    },
-    {
-      "myth": "Hız sıfırsa basınçlar ve güçler de sıfırdır.",
-      "truth": "Relieften geçen akış hiçbir şeyi hareket ettirmeden güç harcar: duran 50 kN yükte şaft 4.706 W çeker. Kapalı bir silindirin basıncı ise akış denklemlerinden hiç bulunamayabilir; \"hesaplanamıyor\" ile \"sıfır\" aynı şey değildir."
+      "myth": "Dönüş debisi daha büyükse dönüş gücü de büyüktür.",
+      "truth": "5 bar basınçta 16 L/dak yaklaşık 133 W, 59,7 bar basınçta 12 L/dak ise yaklaşık 1.194 W taşır."
     }
   ],
   "glossary": [
@@ -162,10 +159,10 @@ window.ACELYA_DIGEST["hidrolik-sistemler"] = {
     }
   ],
   "bridge": {
-    "heading": "Üniversiteye köprü",
+    "heading": "Hesabın sınırını genişlet",
     "body": [
-      "<strong>Akışkanlar Mekaniği</strong> ile <strong>Termodinamik</strong> derslerinde bu sayfanın yaptığı işe kontrol hacmi analizi denir: bir sınır çizer, içeri giren ve çıkan kütleyi ve enerjiyi sayarsın. Silindirde süreklilik Q = Aᵢv, kuvvet dengesi pᵢAᵢ − pᵦAₒ = F verir; ikincisini v ile çarpınca pᵢQ = Fv + pᵦQₒ çıkar. Sınırı pompayı da içine alacak kadar genişletince şaft gücü, yük gücü ile bütün kayıpların toplamına eşitlenir. Kararlı durumda kayıp dediğimiz güç yok olmaz, yağın iç enerjisine geçer; sıcaklığın nerede dengeleneceği soğutucuya ve tankın ısı atma hızına bağlıdır, bu da ısı transferi dersinin konusudur.",
-      "<strong>Sayısal Yöntemler</strong> açısından devre, doğrusal olmayan bir denklem ile bir dal seçiminden oluşur. Süreklilik Qp = Qvalf + Qrelief doğrusaldır, orifis bağıntısı basıncın karekökünü içerir. İdeal relief ise bir <strong>tamamlayıcılık koşuludur</strong>: ps ≤ pᵣ, Qrelief ≥ 0 ve (pᵣ − ps)·Qrelief = 0. Çözüm yolu çözümlü örnekteki gibidir: bir dalı varsay, çöz, eşitsizlikleri sına, tutmuyorsa öbür dala geç. Aynı yapı diyotlu devrelerde, temas mekaniğinde ve optimizasyonun KKT koşullarında karşına çıkar. <strong>Sistem Dinamiği ve Kontrol</strong> dersleri bu resme zamanı ekler: yağın sıkışabilirliği ve yükün ataleti bir yay-kütle sistemi kurar, valf dinamiği de sönümü ve kararlılığı belirler. Bu sayfa yalnız o hareketin vardığı kararlı noktayı gösterir."
+      "Önce yalnız silindirin çevresine bir sınır çiz. Sınırdan geçen güçler girişteki basınç ve debi, çıkıştaki basınç ve debi, bir de yükün kuvvet ve hızıyla belirleniyor. Şimdi sınırı pompayı ve valfleri içine alacak kadar genişlet. İki hesabında da görünen iç akışlar birbirini götürür.",
+      "Basınç sınırlama valfini kapalı varsayarak çöz. Çıkan basınç ayarı aşıyorsa valfi açık kabul edip akışları yeniden bul. Birbirini dışlayan bu iki çalışma durumunu matematikte tamamlayıcılık koşuluyla ifade edebilirsin."
     ],
     "topics": [
       "Süreklilik denklemi",
@@ -178,37 +175,34 @@ window.ACELYA_DIGEST["hidrolik-sistemler"] = {
   },
   "quiz": [
     {
-      "question": "D = 80 mm, d = 40 mm silindirde giriş debisi aynı kalırsa çekilme hızı uzama hızının kaç katıdır?",
+      "question": "Solda 10 cm², sağda 20 cm² alan var. Sağ pistonu 3 cm yükseltmek için solu kaç santimetre indirmelisin?",
       "options": [
-        "3/4 katı",
-        "4/3 katı",
-        "2 katı",
-        "Aynıdır"
+        "1,5 cm",
+        "6 cm",
+        "3 cm"
       ],
       "answer": 1,
-      "explanation": "Mil çapı yarı olduğundan mil kesiti tam alanın 1/4'üdür; halka alanı 3/4 kalır. v = Q/A olduğundan hız oranı 1/(3/4) = 4/3'tür. \"2 katı\" çap oranını alan oranı sanmanın sonucudur."
+      "explanation": "Sağda 20 × 3 = 60 cm³ hacim gerekir. Solda aynı hacim 60 / 10 = 6 cm yer kaplar."
     },
     {
-      "question": "Devre sekmesinde a = 4 mm² iken relief açık ve hız 45,7 mm/s. Başka hiçbir şeye dokunmadan açıklığı 2 mm²'ye indirirsen hız ve şaft gücü ne olur?",
+      "question": "Basınç sınırlama valfi açık. Yük ve devir sabitken açıklık 4 mm²’den 2 mm²’ye iniyor. Hız 45,7 mm/s iken ne olur?",
       "options": [
-        "Hız aynı kalır, şaft gücü artar",
-        "Hız yaklaşık 32 mm/s'ye iner, şaft gücü azalır",
-        "Hız yaklaşık 22,8 mm/s'ye iner, şaft gücü aynı kalır",
-        "Hız sıfırlanır, şaft gücü sıfırlanır"
+        "45,7 mm/s kalır",
+        "32,3 mm/s olur",
+        "Yaklaşık 22,85 mm/s olur"
       ],
       "answer": 2,
-      "explanation": "Relief açıkken pompa basıncı 80 bar'da, silindir basıncı 43,54 bar'da sabittir; orifis debisi yalnız açıklıkla orantılı kalır ve hız yarıya iner (22,85 mm/s). Pompa aynı debiyi aynı basınca bastığı için şaft gücü 4.705,9 W'ta kalır; yükten eksilen güç reliefe geçer. İlk şık relief kapalı dalın davranışıdır."
+      "explanation": "Açıklığın iki yanındaki basınçlar sabit kaldı. Debi alanla aynı oranda azaldı."
     },
     {
-      "question": "27 L/dak yağ, 80 bar'a ayarlı relief üzerinden tanka dönüyor. Valfte ısıya dönüşen güç kaçtır?",
+      "question": "80 bar basınç farkıyla dakikada 27 litre yağ depoya dönüyor. Bu koldaki güç kaç watt?",
       "options": [
-        "360 W",
-        "2.160 W",
-        "3.600 W",
-        "36.000 W"
+        "360",
+        "2.160",
+        "3.600"
       ],
       "answer": 2,
-      "explanation": "SI'ya çevir: 80 bar = 8×10⁶ Pa, 27 L/dak = 4,5×10⁻⁴ m³/s. Çarpım 3.600 W'tır. Pratik kısayol: bar × L/dak ÷ 600 = kW; 80 × 27/600 = 3,6 kW. 2.160, bar ile L/dak'yı dönüştürmeden çarpınca çıkan sayıdır; birimi watt değildir."
+      "explanation": "80 bar = 8 × 10⁶ Pa. Debi 0,027 / 60 = 0,00045 m³/s. Çarpımları 3.600 W."
     }
   ],
   "next": [
@@ -255,5 +249,17 @@ window.ACELYA_DIGEST["hidrolik-sistemler"] = {
       "note": "Joseph Bramah'ın 1795 patenti ve presin Pascal ilkesine dayanan çalışma biçimi."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Sol alanın iki katı": {
+      "at": 500,
+      "question": "İki tarafta da dördüncü dilimi göster. Sağdaki iki santimetrelik yükselmenin soldaki dört santimetrelik inişi karşıladığını hangi ölçülerden anlıyorsun?",
+      "description": "Sol piston 4 cm indi. Sağ piston 2 cm yükseldi. İki tarafta da dört dilim, yani 40 cm³ yağ yer değiştirdi."
+    },
+    "Sol alanla eşit": {
+      "at": 500,
+      "question": "İki pistondaki dörder dilimin yüksekliğini oku. Sağdaki yükselmeyi iki katına çıkarmak için yağ miktarını değiştirmek gerekti mi?",
+      "description": "İki alan da 10 cm². Yer değiştiren 40 cm³ yağ solda 4 cm inişe, sağda 4 cm yükselişe karşılık geliyor."
+    }
+  }
 };

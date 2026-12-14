@@ -80,48 +80,68 @@
   );
   add(
     "fotoelektrik",
-    "Parlaklık mı, foton enerjisi mi?",
-    "Aynı temsili yüzeye iki farklı renkte ışık gönder. Her fotonun etkisini tek tek gör.",
+    "Üç foton, tek bir eşik",
+    "Her ışık paketi sodyum yüzeyindeki ayrı bir elektrona ulaşıyor. Sağdaki cetvel bir fotonun enerjisini gösteriyor. Dikey işareti geçmeye ne kadar var?",
     [
-      [
-        "Tek paketi izle",
-        "Her kıvrımlı ışık paketi bir fotonu temsil eder. Bir fotonun enerjisi frekansıyla artar.",
-      ],
-      [
-        "Yüzeyle buluşma",
-        "Bu yüzey için sarı diye çizilen düşük frekans eşik altındadır. Diğer örnekte foton eşik enerjisini aşar.",
-      ],
-      [
-        "Çıkanı say",
-        "Eşik altındaki tek fotonlu modelde parlaklığı artırmak elektron koparmaz. Eşik üstünde elektron yüzeyden ayrılabilir.",
-      ],
+      ["Bir fotonu ölç", "Mor ışığın dalga boyu 400 nm. Bir fotonun 3,10 eV enerjisini sodyumun 2,36 eV’luk kopma işiyle karşılaştır."],
+      ["Çıkışı izle", "Turkuaz nokta yüzeyden ayrıldığında cetvelin eşik çizgisini geçen bölümüne bak. En hızlı elektronun hareketine en çok bu kadar enerji kalabilir."],
+      ["Üçüncüyü bekle", "Fotonlar art arda geldikçe çıkan elektron sayısı değişiyor. Peki her birinin alabileceği en yüksek enerji artıyor mu?"],
     ],
     (p, t) => {
-      const high = p.choice === 0,
-        col = high ? sky : sun;
-      p.box(348, 112, 68, 172, water, faint);
-      for (let i = 0; i < 4; i++) {
-        const u = (t + i / 4) % 1,
-          y = 133 + 40 * i,
-          x = 84 + 265 * Math.min(u / 0.56, 1);
-        if (u < 0.56)
-          p.trace((v) => [x + 20 * v, y + 6 * Math.sin(tau * (high ? 3 : 1.5) * v)], 0, 1, col, 3, 25);
-        if (high && u > 0.56) {
-          const k = phase(u, 0.56, 1);
-          p.dot(414 + 237 * k, y - 35 * k, 6, sea);
-          p.dash(418, y, 414 + 237 * k, y - 35 * k, dim);
-        }
+      const high = !p.choice, ink = high ? pink : red;
+      const photon = 1239.842 / (high ? 400 : 620), work = 2.36;
+      const hits = [0.2, 0.5, 0.8];
+      p.text(202, 33, high ? "400 nm  ·  mor" : "620 nm  ·  kırmızı", 25, ink);
+      p.box(40, 83, 96, 219, "#204359", sky, 12);
+      for (const i of seq(14)) {
+        const x = 62 + 43 * (i % 2), y = 101 + 30 * Math.floor(i / 2);
+        p.dot(x, y, 10, dim, faint, 1);
+        p.line(x - 4, y, x + 4, y, faint, 2);
+        p.line(x, y - 4, x, y + 4, faint, 2);
       }
-      p.labelPair(202, 306, high ? "Eşik üstü" : "Eşik altı", "Gelen fotonlar", col);
-      p.text(581, 306, high ? "Elektron ayrılıyor" : "Elektron çıkışı yok", 20, white);
+      p.text(90, 331, "Sodyum", 21, sky);
+      p.text(270, 331, "Boşluk", 21, faint);
+      for (const i of seq(3)) {
+        const y = 120 + i * 73, dt = t - hits[i];
+        if (dt >= -0.2 && dt < 0) {
+          const x = 138 - 1090 * dt;
+          const point = u => [x + 32 * u, y + 10 * Math.cos(u * Math.PI / 2) * Math.sin(u * Math.PI * (high ? 5 : 3.23))];
+          p.trace(point, -1, 1, ink, 3, 58);
+          p.arrow(x + 15, y - 18, x - 15, y - 18, ink, 2, 7);
+        }
+        if (dt >= 0 && dt < 0.105) {
+          p.arc(138, y, 10 + dt * 190, 0, tau, ink, 3 - dt * 20);
+        }
+        const u = high ? phase(dt, 0, 0.19) : 0;
+        if (u > 0) p.dash(143, y, 138 + 240 * u, y, sea);
+        const electron = 138 + 240 * u;
+        p.dot(electron, y, 10, sea);
+        p.line(electron - 5, y, electron + 5, y, deep, 2.5);
+      }
+      p.box(414, 69, 365, 232, deep, dim, 17);
+      p.text(596, 103, "Bir foton  ·  " + (high ? "3,10" : "2,00") + " eV", 24, ink);
+      const x = v => 443 + 94 * v;
+      p.box(443, 143, 307, 29, dim);
+      p.box(443, 143, 94 * Math.min(photon, work), 29, ink);
+      if (high) p.box(x(work), 143, 94 * (photon - work), 29, sea);
+      p.line(x(work), 130, x(work), 184, white, 3);
+      p.text(596, 205, "Kopma işi  ·  2,36 eV", 21);
+      p.text(596, 260, high ? "En çok 0,74 eV kalır" : "0,36 eV eksik", 25, high ? sea : sun);
+      const n = hits.filter(h => t >= h).length;
+      p.text(400, 373, "Gelen foton   " + n + "     ·     Çıkan elektron   " + (high ? n : 0), 23);
     },
     {
       label: "Frekans",
       options: ["Eşik üstü", "Eşik altı"],
       results: [
-        "Işık paketi yüzeye ulaştığında enerjisi eşiği aşar. Çizimde bir elektron yüzeyden ayrılır.",
-        "Paketler yüzeye gelir, elektron yüzeyde kalır. Bu modelde tek bir fotonun enerjisi kopma eşiğinin altındadır.",
+        "Mor ışıkta üç örnek soğurmanın üçünde de elektron çıktı. Her birine en çok 0,74 eV kaldı. Çizimde kayıp yok, gerçek yüzeylerde her foton elektron çıkaramayabilir.",
+        "Üç foton geldi, elektron çıkmadı. Her foton 2,00 eV taşıyor. Ayrı elektronlara aktarılan enerjileri tek bir elektronun hesabında toplayamazsın.",
       ],
+      captions: [null, [
+        "Kırmızı ışığın dalga boyu 620 nm. Cetvelde bir fotonun 2,00 eV enerjisi kopma çizgisinin solunda bitiyor.",
+        "İlk iki foton ayrı elektronlara ulaştı. Yüzeyde beliren halkaların ardından boşluğa geçen bir nokta var mı?",
+        "Üçüncü foton da aynı enerjiyi taşıyor. Bu tek fotonlu modelde daha çok foton göndermek, bir fotona eksik olan 0,36 eV’u sağlamıyor.",
+      ]],
     },
   );
   add(
@@ -242,51 +262,66 @@
   );
   add(
     "kara-cisim-isimasi",
-    "Isındıkça tepe maviye yürür",
-    "İdeal kara cismin renk dağılımını bir dalga boyu cetvelinde izle. Yükseklik her sıcaklık için kendi tepesine göre ölçeklenmiştir.",
+    "Tepe yer değiştirirken güç ne oluyor?",
+    "İki eğriyi tepeleri aynı yükseklikte olacak biçimde çizdik. Noktalı eğri 3.400 K’de kalıyor. Her kutu başlangıçta birim yüzeyden yayılan toplam gücü temsil ediyor.",
     [
-      [
-        "Kırmızı tarafı bul",
-        "Düşük sıcaklıkta en güçlü dalga boyu görünür aralığın kırmızı ucuna yakın veya ötesinde kalabilir.",
-      ],
-      ["Sıcaklığı artır", "Tepe daha kısa dalga boyuna kayar. Eğrinin tamamı tek bir renge toplanmaz."],
-      [
-        "Tepeyi ölç",
-        "Wien bağıntısında sıcaklık iki katına çıkınca tepe dalga boyu yarıya iner. Normalleştirilmiş çizgi toplam çıkan gücü göstermez.",
-      ],
+      ["Başlangıç izini bul", "İlk tepe 852 nm’de, görünür kuşağın sağında. Sıcaklık artarken renk kuşağına ilk hangi taraftan girdiğini izle."],
+      ["İki cetveli oku", "Tepeye kadar olan dalga boyu kısalıyor. Sağda ise kutular birer birer doluyor. Sıcaklık 5.100 K’ye geldiğinde iki ölçü de başlangıcın kaç katı?"],
+      ["Gücü say", "Sıcaklık iki katına çıktı. Dört satırdaki kutuların hepsini say. Aynı değişim için tepe dalga boyu hangi oranda küçüldü?"],
     ],
     (p, t) => {
-      const T = 3400 + (p.choice ? 1700 : 3400) * t,
-        peak = 2897772 / T,
-        xx = (l) => 123 + (l - 290) * 0.66,
-        B = (l) => l ** -5 / Math.expm1(14387769 / (l * T)),
-        height = (l) => (156 * B(l)) / B(peak);
-      for (let i = 0; i < 130; i++) {
-        const l = 380 + 3 * i;
-        p.box(xx(l), 282, 2.2, 11, `hsl(${270 * (1 - i / 130)} 78% 55%)`, null, 0);
+      const ratio = 1 + t * (p.choice ? 0.5 : 1), T = ratio * 3400;
+      const peak = 2897772 / T, power = ratio ** 4;
+      const x = l => 34 + 488 * (l - 200) / 1000;
+      const y = (l, temp) => {
+        const scale = w => w ** -5 / Math.expm1(14387769 / (w * temp));
+        return 277 - 173 * scale(l) / scale(2897772 / temp);
+      };
+      p.text(145, 36, fmt(T, 0) + " K", 27, sun);
+      p.text(374, 36, "Tepe   " + fmt(peak, 0) + " nm", 25, sea);
+      const g = p.c.createLinearGradient(x(380), 0, x(780), 0);
+      for (const [k, col] of [[0, "#7844c6"], [.14, "#534bed"], [.25, "#338ad7"], [.37, "#26cb89"], [.5, "#e6d74b"], [.6, "#ff9732"], [.77, "#ea433d"], [1, "#922939"]])
+        g.addColorStop(k, col);
+      p.box(x(380), 281, x(780) - x(380), 13, g, null, 0);
+      p.c.save();
+      p.c.globalAlpha = 0.2;
+      p.box(x(380), 77, x(780) - x(380), 200, g, null, 0);
+      p.c.restore();
+      p.line(34, 278, 522, 278, faint, 2);
+      for (let l = 200; l <= 1200; l += 200) {
+        p.line(x(l), 295, x(l), 301, faint, 2);
+        p.text(x(l), 319, fmt(l, 0), 19, faint);
       }
-      p.line(100, 281, 725, 281, dim, 2);
-      p.trace((l) => [xx(l), 280 - height(l)], 290, 1180, sea, 4, 160);
-      p.dash(xx(peak), 126, xx(peak), 280, sun);
-      p.dot(xx(peak), 124, 7, sun);
-      p.labelPair(590, 103, fmt(T, 0) + " K", "Tepe " + fmt(peak, 0) + " nm", sun);
-      p.text(401, 331, "Dalga boyu  →", 21, faint);
+      p.text(280, 365, "Dalga boyu (nm)", 21);
+      p.c.save();
+      p.c.setLineDash([5, 9]);
+      p.trace(l => [x(l), y(l, 3400)], 200, 1200, faint, 3, 128);
+      p.c.restore();
+      p.trace(l => [x(l), y(l, T)], 200, 1200, sea, 4, 144);
+      p.line(x(peak), 105, x(peak), 293, sun, 2);
+      p.dot(x(peak), 104, 8, sun, deep, 2);
+      p.box(558, 66, 219, 283, deep, dim, 15);
+      p.text(668, 99, "Toplam güç", 22);
+      for (const i of seq(16)) {
+        const X = 585 + i % 4 * 43, Y = 241 - Math.floor(i / 4) * 39;
+        p.box(X, Y, 36, 32, dim);
+        const h = 32 * phase(power - i, 0, 1);
+        if (h > 0) p.box(X, Y + 32 - h, 36, h, i ? sun : white);
+      }
+      p.text(668, 310, fmt(power, 2) + " kat", 26, sun);
     },
     {
       label: "Son sıcaklık",
       options: ["6.800 K", "5.100 K"],
       results: [
-        "6.800 K için tepe dalga boyu yaklaşık 426 nm olur.",
-        "5.100 K’de tepe yaklaşık 568 nm’dedir. Daha düşük son sıcaklık tepeyi daha uzun dalga boyunda bırakır.",
+        "Tepe 852 nm’den 426 nm’ye kaydı. Sıcaklık iki katına çıkınca birim yüzeyden yayılan toplam güç 16 katına ulaştı.",
+        "Tepe 852 nm’den 568 nm’ye kaydı. Sıcaklık 1,5 katına çıkınca birim yüzeyden yayılan toplam güç yaklaşık 5,06 katına ulaştı.",
       ],
-      captions: [
-        null,
-        [
-          "Başlangıç sıcaklığı iki koşulda da 3.400 K’dir. Eğri kendi tepesine göre ölçeklenir.",
-          "Isınma 5.100 K’de durur. Dalga boyu ekseninde tepe işaretinin yerini izle.",
-          "5.100 K’de tepe yaklaşık 568 nm’dedir. Daha düşük son sıcaklık tepeyi daha uzun dalga boyunda bırakır.",
-        ],
-      ],
+      captions: [null, [
+        "Başlangıçta 3.400 K’de tepe kızılötesinde. Tepe hareket ederken kesikli çizgi başlangıçtaki dağılımı koruyor.",
+        "İki tepeyi karşılaştır. Eğriler eşit yükseklikte çizildiği için güçteki artışı sağdaki kutulardan okumalısın.",
+        "Tepe 568 nm’de duruyor. Eğride bu noktanın iki yanındaki dalga boylarından da ışık geldiğini nasıl anlarsın?",
+      ]],
     },
   );
   add(
@@ -583,50 +618,76 @@
       ],
     },
   );
+  // Aynı örneği yeniden oynatabilmek için bozunma anlarını bir kez üret.
+  // Zaman birimi yarı ömür. P(T > u) = 2^(-u).
+  let state = 3;
+  const lifetimes = seq(112).map(() => {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    return -Math.log2((state + 0.5) / 4294967296);
+  });
+  const events = [...lifetimes].sort((a, b) => a - b);
   add(
     "radyoaktif-bozunma",
-    "Yarısı kalan çekirdekler",
-    "Birçok özdeş başlangıç çekirdeğinde bozunmamışların sayısını, art arda gelen yarı ömürlerle birlikte gör.",
+    "Yarı ömür dolunca tam 56 mı kalır?",
+    "112 çekirdeğin bir örnek sayımını izle. Sarı eğri, aynı deneyi çok kez tekrarladığında bekleyeceğin ortalamayı gösteriyor. Tek sayımın turkuaz iziyle nerelerde kesişiyor?",
     [
-      [
-        "Başlangıç kümesi",
-        "Parlak noktalar henüz bozunmamış çekirdekleri işaretler. Belirli tek bir çekirdeğin zamanını yarı ömür vermez.",
-      ],
-      [
-        "Bir yarı ömür",
-        "Üstel modelde büyük topluluğun ortalama yarısı kalır. Çizim beklenen sayıyı en yakın tam noktaya yuvarlar.",
-      ],
-      [
-        "Son sayımı yap",
-        "İkinci yarı ömürden sonra başlangıç sayısının dörtte biri kalır. Her aralıkta aynı sayıyı çıkarmak bu davranışı vermez.",
-      ],
+      ["İlk değişimi yakala", "Parlak noktalar başlangıçtaki türden kalan çekirdekler. Biri dönüştüğünde turkuaz basamak tek bir birim iner. İki iniş arasındaki süreler eşit mi?"],
+      ["Yarıda dur", "Saatin yarısında bir yarı ömür geçti. 112’nin yarısını bul. Tek sayımda bundan kaç eksik ya da fazla çekirdek var?"],
+      ["Kalanı yeniden yarıla", "İkinci yarı ömürde beklenen azalmayı hesaplarken 112 ile mi, ilk aralığın sonunda beklenen 56 ile mi başlamalısın?"],
     ],
     (p, t) => {
-      const left = Math.round(112 * 2 ** (-(p.choice ? 1 : 2) * t));
-      for (let i = 0; i < 112; i++) {
-        const rank = (i * 43) % 112,
-          x = 112 + 36 * (i % 14),
-          y = 77 + 28 * Math.floor(i / 14);
-        p.dot(x, y, rank < left ? 7.3 : 5.4, rank < left ? sea : dim);
+      const span = p.choice ? 1 : 2, h = span * t;
+      const n = lifetimes.filter(v => v > h).length;
+      const expected = u => 112 * 2 ** -u;
+      p.text(211, 36, "Tek sayım   " + n, 26, sea);
+      p.text(604, 36, "Beklenen   " + fmt(expected(h)), 26, sun);
+      for (const [i, end] of lifetimes.entries()) {
+        const x = 32 + i % 14 * 28, y = 85 + 30 * Math.floor(i / 14), age = h - end;
+        if (age < 0) {
+          p.dot(x, y, 8, sea);
+          p.dot(x - 2, y - 2, 3, "#c1fff0");
+        } else {
+          p.dot(x, y, 4, dim);
+          if (age < 0.09) {
+            const v = age / 0.09;
+            p.arc(x, y, 5 + v * 10, 0, tau, white, 2.5 * (1 - v));
+          }
+        }
       }
-      p.labelPair(690, 170, left + "", "kalan", sun);
-      p.text(400, 331, "Geçen süre  " + fmt((p.choice ? 1 : 2) * t, 2) + " yarı ömür", 22, white);
+      const x = v => 475 + v * 290 / span, y = m => 310 - 2 * m;
+      for (const k of [112, 56, 28]) {
+        p.text(459, y(k), k, 19, faint, "right");
+        p.dash(473, y(k), 765, y(k));
+      }
+      p.dash(620, 86, 620, 310, dim);
+      p.line(475, 310, 765, 310, dim);
+      p.trace(u => [x(u), y(expected(u))], 0, h, sun, 3, 65);
+      const stairs = [[475, 86]];
+      for (let i = 0; i < 112 - n; i++) {
+        const X = x(events[i]);
+        stairs.push([X, y(112 - i)], [X, y(111 - i)]);
+      }
+      p.path([...stairs, [x(h), y(n)]], sea, 2.5);
+      p.dot(x(h), y(expected(h)), 5, sun);
+      p.dot(x(h), y(n), 5, sea, deep, 1);
+      p.text(475, 335, "0", 18, faint);
+      p.text(620, 335, fmt(span / 2), 18, faint);
+      p.text(765, 335, span, 18, faint);
+      p.text(205, 356, "Dönüşen   " + (112 - n), 22, faint);
+      p.text(615, 371, fmt(h, 2) + " yarı ömür geçti", 21);
     },
     {
       label: "Aynı gözlem süresindeki yarılanma",
       options: ["İki yarı ömür", "Bir yarı ömür"],
       results: [
-        "112 işaretin iki yarı ömür sonunda beklenen kalan sayısı 28’dir.",
-        "Yarı ömrü iki kat uzun örnekte aynı süre yalnız bir yarı ömürdür. Beklenen kalan sayı 56 olur.",
+        "İki yarı ömrün sonunda beklenen sayı 28, bu örnekte kalan 25. Bir yarı ömrün sonunda ise beklenenden dört fazla çekirdek kalmıştı.",
+        "Bir yarı ömür sonunda ortalama 56 çekirdek kalmasını bekleriz. Aynı rastgele sayıları kullanan bu örnekte 60 kaldı. Bu, öteki koşulun tam ortasındaki sayımla aynı.",
       ],
-      captions: [
-        null,
-        [
-          "İki koşulda da 112 çekirdeği temsil eden işaret bulunur.",
-          "Aynı duvar saati boyunca daha uzun yarı ömür seçilince dönüşenlerin beklenen payı azalır.",
-          "Yarı ömrü iki kat uzun örnekte aynı süre yalnız bir yarı ömürdür. Beklenen kalan sayı 56 olur.",
-        ],
-      ],
+      captions: [null, [
+        "Yarı ömrü iki kat uzun bir tür seçtin. Başlangıç sayısı ve gözlem süresi aynı. Basamaklar bu kez zaman ekseninin ne kadarını kaplıyor?",
+        "Sürenin ortasında yarım yarı ömür geçti. Bu noktada sarı eğri 56 çizgisinin üzerinde mi, altında mı?",
+        "Sürenin sonu ilk koşuldaki orta ana denk geliyor. Tek sayımı da ortalamayı da o kareyle karşılaştır.",
+      ]],
     },
   );
   add(

@@ -176,7 +176,7 @@ if(process.argv.includes('--browser')){
       eq(await page.evaluate(()=>document.body.textContent.split('(hazırlanıyor)').length-1),0,'hazırlanıyor notu kalmadı');eq(await page.locator('a[href="biyoinformatik-ve-dizi-hizalama.html"],a[href="gen-muhendisligi.html"]').count()>=2,true);
       // 01 · HW
       await is('hwObs','18 / 78 / 104');await is('hwExp','18,0 / 84,0 / 98,0');await is('hwChi','χ² = 0,37 · P = 0,543');await has('hwStatus','reddedilmez');
-      await set('hwP','0.01');await set('hwN','20');{const s=await read('hwChi');ok(s==='—'||s.startsWith('χ²'));}await click('hwP1');await is('hwExp','5,0 / 10,0 / 5,0');
+      await set('hwP','0.01');await set('hwN','20');{const s=await read('hwChi');ok(s==='—'||s.startsWith('χ²'));}await click('hwLow');await is('hwExp','0,8 / 6,4 / 12,8');await click('hwHigh');await is('hwExp','12,8 / 6,4 / 0,8');await click('hwP1');await is('hwExp','5,0 / 10,0 / 5,0');
       {let rej=0;for(let s=1;s<=40;s++){await set('hwSeed',String(s));if((await read('hwStatus')).includes('I. tür'))rej++;}ok(rej<=8,'I. tür hata sayısı '+rej);}
       await click('hwNew');await click('hwReset');await is('hwObs','18 / 78 / 104');
       await is('chChi','0,83 · P = 0,362');await is('chExp','1467,4 / 141,2 / 3,4');await has('chStatus','reddedilmez');await has('chNote','Ford');

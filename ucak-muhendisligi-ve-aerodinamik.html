@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Uçak Mühendisliği ve Aerodinamik: Kanat, Performans ve Menzil</title>
-<meta name="description" content="Kanat havayı saptırır, hava kanadı taşır. Dört sekmede kaldırmayı hem basınçtan hem momentumdan ölç, en az sürükleme hızını bul, 60° yatışta iki kat ağırlaş ve bir depo yakıtın menzilini hesapla.">
+<meta name="description" content="Bir hava izinin kanattan sonra ne kadar aşağı saptığını ölç. Ardından kanadın yukarı doğru aldığı kuvveti hesapla ve basınç dağılımıyla karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -75,7 +75,7 @@ body.app-page canvas.ae-wide{aspect-ratio:1.3}
 <body class="app-page" data-page="ucak-muhendisligi-ve-aerodinamik">
 <main class="app-content">
 <h1>Uçak Mühendisliği ve Aerodinamik: Kanat, Performans ve Menzil</h1>
-<p class="hint">Kanat havayı nasıl saptırır, bir uçak en az hangi itkiyle uçar, 60° yatışta neden iki kat ağırlaşır, bir depo yakıtla ne kadar gider? Dört sekmede her sayıyı önce ölç, sonra kuramıyla karşılaştır.</p>
+<p class="hint">Kanadın iki yanından geçen hava aynı anda mı varıyor? İki işaretin süresini ölç. Sonra kaldırmayı basınçlardan hesapla ve başka bir sınır seçince hangi terimleri eklemen gerektiğini araştır.</p>
 
 <div class="ae-tabs" role="tablist" aria-label="Aerodinamik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-foil" role="tab" aria-controls="panel-foil" aria-selected="true" tabindex="0">01 · Kanat profili (potansiyel akış)</button>
@@ -136,7 +136,7 @@ body.app-page canvas.ae-wide{aspect-ratio:1.3}
 </aside>
 </div>
 <div class="ae-bottom">
-<article><h2>Kaldırma: basınç mı, akışın saptırılması mı?</h2><p class="ae-note">İkisi de, ve aynı sayıyı verirler. Yüzeyde kuvveti taşıyan tek şey basınçtır: sırttaki emme ile karındaki basıncı toplarsan kaldırmayı bulursun (ilk kart). Profilden uzaklaşıp bir kontrol eğrisi çizersen aynı kuvvet iki parça hâlinde görünür: eğrinin üstündeki basınç farkı ve havanın kazandığı aşağı yönlü momentum. Kontrol eğrisini büyüttükçe iki pay yarı yarıya yaklaşır; toplamları hiç değişmez. “Üstten giden hava daha uzun yol gittiği için alttakiyle aynı anda varmak zorundadır” açıklaması ise yanlıştır: duman çizgilerine bak, üstten geçen hava alttakini beklemez, daha erken varır.</p></article>
+<article><h2>Kanada dokunmadan kuvveti bul</h2><p class="ae-note">Bu sürtünmesiz modelde kanat yüzeyindeki basınç kuvvetlerinin düşey bileşenlerini topla. Sonra profilden uzakta bir kontrol eğrisi seç. Artık hem basınç kuvvetlerini hem eğriden geçen havanın momentumunu hesaba katmalısın. Eğri büyürken iki pay değişiyor. Toplamın sabit kaldığını karttan kontrol et. Başlangıç ayarında üstten geçen işaret, arka kenarın hizasına daha erken varır. İki akışın yolculuk sürelerini eşitleyen bir kural yoktur.</p></article>
 <article><h2>Bu model neyi bilmez?</h2><p class="ae-note">Akış sürtünmesiz, sıkışmaz ve iki boyutludur. Sürtünme olmadığı için sınır tabaka yoktur: akış hiçbir açıda ayrılmaz, tutunma kaybı görülmez ve sürükleme tam sıfır çıkar (d'Alembert paradoksu). Gerçek bir profilde küçük açılarda ölçülen kaldırma bu eğrinin biraz altında kalır, kritik açının ötesinde ise çöker. Kutta koşulu, sürtünmenin keskin firar kenarında yaptığı işi modele elle koyar: sirkülasyonu belirleyen odur. Sıkışmazlık yaklaşık Mach 0,3'e kadar iyidir; sayfa emme tepesindeki yerel hız bunu aşarsa uyarır.</p></article>
 </div>
 </section>
@@ -256,7 +256,7 @@ body.app-page canvas.ae-wide{aspect-ratio:1.3}
 </aside>
 </div>
 <div class="ae-bottom">
-<article><h2>Yatış neden ağırlaştırır?</h2><p class="ae-note">Yatmış kanadın kaldırması da yatar. Düşey bileşeni L·cos φ ağırlığı taşımak zorundadır; öyleyse kaldırma W/cos φ'ye çıkmalıdır. 60° yatışta bu tam iki kattır: pilot koltuğa iki katı ağırlıkla bastırılır, kanat iki katı yük taşır ve tutunma kaybı hızı √2 katına çıkar. Yarıçap hızın karesiyle büyür: iki kat hızlı uçak aynı yatışla dört kat geniş döner. Yarıçap ve dönüş hızı gerçek hava hızına bağlıdır; aynı gösterge hızında yüksek irtifada dönüş daha geniştir.</p></article>
+<article><h2>Yatışta kanadın yükü neden artar?</h2><p class="ae-note">Dönüşte kaldırma kuvveti de kanatla birlikte eğilir. İrtifayı korumak için düşey bileşen L·cos φ ağırlığı dengelemeli. 60° yatışta cos φ = 0,5 olduğundan kanat aynı ağırlığı taşımak için iki kat kaldırma üretir. Uçağın kütlesi değişmez. Aynı yatışta dönüş yarıçapı gerçek hava hızının karesiyle büyür.</p></article>
 <article><h2>Bu model neyi bilmez?</h2><p class="ae-note">Standart atmosfer bir ortalamadır: gerçek gün daha sıcak ya da soğuk, basınç daha yüksek ya da alçak olabilir; nem hesaba katılmaz. Jeopotansiyel yükseklik, yerçekiminin yükseklikle azalmasını yüksekliğin içine gömer; 20 km'de geometrik yükseklikten yaklaşık 63 m kısadır. Dönüş benzetimi itkinin sürüklemeyi tam karşıladığını ve dönüşün kaymasız (koordineli) olduğunu varsayar; V–n diyagramında sağanak (türbülans) yükleri yoktur.</p></article>
 </div>
 </section>

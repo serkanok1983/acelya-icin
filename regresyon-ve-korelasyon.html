@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Regresyon ve Korelasyon: En Küçük Kareler, Artıklar ve Nedensellik</title>
-<meta name="description" content="Bir nokta bulutundan geçen en iyi doğru iki satırlık bir denklemle bulunur. Zor olan, o doğrunun ne zaman yalan söylediğini anlamaktır: artıklar, tek bir uzak nokta ve gizli bir ortak neden.">
+<meta name="description" content="Bir ölçümün hatası büyürken toplam hata küçülebilir mi? Bir doğruyu döndür, artık karelerinin alanlarını izle ve tek bir noktanın eğimi nasıl değiştirdiğini gör.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -76,7 +76,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="regresyon-ve-korelasyon">
 <main class="app-content">
 <h1>Regresyon ve Korelasyon</h1>
-<p class="hint">Bir nokta bulutuna "en iyi" doğruyu çizmek, bir ölçüt seçmek demektir: en küçük kareler, dikey uzaklıkların karelerinin toplamını en küçük yapar. Burada o kareleri gerçekten kare olarak göreceksin, doğruyu iki ayrı yoldan bulacaksın, artıklarla modelin varsayımlarını sınayacak, tek bir noktanın eğimi nasıl ele geçirebildiğini ölçecek ve korelasyonun nedensellikten neden ayrı olduğunu sayılarla göreceksin. Her kartta ölçülen değer kuramın yanında durur.</p>
+<p class="hint">Bir doğruyu döndürürken hangi ölçümlere yaklaştığına bak. Önce artıkların karelerini topla. Ardından bir noktayı çıkarıp eğimi yeniden hesapla. Çizdiğin doğru en çok hangi ölçüme bağlı?</p>
 
 <div class="rk-tabs" role="tablist" aria-label="Regresyon ve korelasyon deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ols" role="tab" aria-controls="panel-ols" aria-selected="true" tabindex="0">01 · En küçük kareler</button>

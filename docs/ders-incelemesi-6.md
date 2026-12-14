@@ -47,9 +47,9 @@ Her ders için iki koşulun da aynı anını seçtik. Tablodaki yüzde, **Ara ka
 - Kuantum atölyesinde iki hazır devrenin Z tabanındaki olasılıklarını ve Bloch küresindeki son konumları sınadık.
 - Bu kontroller görüntü ve kayıt davranışını sınar. Soruların okura ne kadar yardımcı olduğunu anlamak için okurun kendi açıklamalarını dinlemek gerekir.
 
-## Yedinci tur önerisi
+## Yedinci tur için seçilen dersler
 
-Altı turda 317 farklı ders yenilendi. Kalan 183 dersin 46’sında [ilk incelemedeki](ders-incelemesi.md) dil puanı 2. Diğer 137 ders üç ölçütte de 3 almıştı. Dil puanı 2 olanların ilk 22’sinde hareket, kuvvet, ısı ve olasılıktan başlayalım. Her derste önce okurun ölçebileceği iki niceliği belirleyip sonra aralarındaki ilişkiyi sınayalım.
+Altı turda 317 farklı ders yenilendi. Kalan 183 dersin 46’sında [ilk incelemedeki](ders-incelemesi.md) dil puanı 2. Diğer 137 ders üç ölçütte de 3 almıştı. Dil puanı 2 olanların ilk 22’sini [yedinci turda](ders-incelemesi-7.md) ele aldık. Her derste iki niceliği karşılaştırmaya yarayan bir soru seçtik.
 
 | Ders | Başlangıç sorusu |
 | --- | --- |

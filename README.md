@@ -22,6 +22,8 @@ Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir ta
 
 [21 derste bir gözlemden kavrama](docs/ders-incelemesi-6.md) altıncı turun 42 gözlem sorusuna eşlik eden ara kareleri, sekiz atölyenin yeni çizimlerini ve kuantum devrelerini anlatır. Altı turda 317 farklı ders yenilendi.
 
+[22 derste iki ölçüyü karşılaştırmak](docs/ders-incelemesi-7.md) yedinci turdaki 44 ara kare sorusunu, sahneleri ve atölyede sınanabilen değerleri ele alır. Yedi turda 339 farklı ders yenilendi.
+
 Katalogda 18 alanda 500 ders bulunuyor. Her derste animasyon, uygulama, konu anlatımı ve o derse özgü yeni bir soru var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)

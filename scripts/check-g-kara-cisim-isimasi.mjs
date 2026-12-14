@@ -212,7 +212,7 @@ const PI4_15 = Math.PI ** 4 / 15;
 
 /* ── 8 · Kaydırıcı ızgaraları ve hazır değerler ── */
 {
-  const A_GRID = K.makeGrid(100, 30000, 200, [100, 150, 200, 250, 300, 310, 400, 500, 600, 700, 800, 1000, 1200, 1500, 2000, 2500, 2700, 3000, 3600, 4000, 5000, 5772, 6000, 7000, 8000, 9940, 10000, 12000, 12100, 15000, 20000, 25000, 30000]);
+  const A_GRID = K.makeGrid(100, 30000, 200, [100, 150, 200, 250, 300, 310, 400, 500, 600, 700, 800, 1000, 1200, 1500, 2000, 2500, 2700, 3000, 3400, 3600, 4000, 5000, 5100, 5772, 6000, 6800, 7000, 8000, 9940, 10000, 12000, 12100, 15000, 20000, 25000, 30000]);
   const B_GRID = K.makeGrid(1, 50000, 120, [1, 2, 2.7255, 3, 5, 10, 20, 30, 50, 100, 200, 300, 310, 500, 800, 1000, 1500, 2000, 2500, 2700, 3000, 3600, 4000, 5000, 5772, 6000, 6500, 7000, 8000, 9940, 10000, 12100, 15000, 20000, 30000, 40000, 50000]);
   ok(html.includes("const A_GRID = makeGrid(100, 30000, 200, [") && html.includes("const B_GRID = makeGrid(1, 50000, 120, ["), "ızgaralar sayfadakiyle aynı tanım");
   for (const G of [A_GRID, B_GRID]) { ok(G.every((v, i) => i === 0 || v > G[i - 1]), "ızgara artan"); ok(G.every((v, i) => i === 0 || v / G[i - 1] < 1.04), "ızgara sık (en çok % 4 adım)"); }
@@ -304,7 +304,7 @@ if (process.argv.includes("--browser")) {
       await has("aStatus", "iki tepesi farklı yerdedir");
       await drawn("planck");
       // hazır cisimler: her biri ızgarada, b/T ile uyumlu
-      for (const [id, T] of [["insan", 310], ["lamba", 2700], ["betelgeuse", 3600], ["sirius", 9940], ["rigel", 12100], ["gunes", 5772]]) {
+      for (const [id, T] of [["s3400", 3400], ["s5100", 5100], ["s6800", 6800], ["insan", 310], ["lamba", 2700], ["betelgeuse", 3600], ["sirius", 9940], ["rigel", 12100], ["gunes", 5772]]) {
         await sel("aPreset", id); await has("aTOut", `${T} K`); await val("aLamT", B_CODATA / T, 1e-4, `${id} b/T`);
         await val("aMM", SIGMA_CODATA * T ** 4, 2e-4, `${id} M`); await has("aMD", "0.000 %");
       }

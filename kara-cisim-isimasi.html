@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kara Cisim Işıması: Planck, Wien ve Stefan–Boltzmann</title>
-  <meta name="description" content="Sıcak her şey ışır; ideal bir kara cismin tayfını ise yalnız sıcaklığı belirler. Planck eğrisinden tepeyi ve toplam gücü ölç, yıldızların rengini hesapla, bir gezegenin ısı bütçesini kızılötesinde kapat.">
+  <meta name="description" content="Sıcaklığı iki katına çıkar. Tayfın tepesi yarı dalga boyuna kayarken birim yüzeyden yayılan gücün kaç kutuya sığdığını say.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -176,7 +176,7 @@
 
 <div class="app-content">
   <h1>Kara Cisim Işıması: Planck, Wien ve Stefan–Boltzmann</h1>
-  <p class="hint">Bir sekme seç; sıcaklığı kaydırıcıyla ya da hazır bir cisimle ayarla. Tepe dalga boyunu ve toplam gücü eğrinin kendisinden sayısal olarak ölç, Wien (λ<sub>max</sub> = b/T) ve Stefan–Boltzmann (M = σT⁴) yasalarıyla karşılaştır.</p>
+  <p class="hint">Planck eğrisinde önce 3.400 K’yi karşılaştırmaya ekle. 5.100 K ve 6.800 K için tepenin yerini, yüksekliğini ve toplam gücü ayrı ayrı oku. Bu kez iki eğri aynı düşey ölçeği kullanıyor.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-planck" data-tab="planck" aria-selected="true" aria-controls="labPanel">Planck eğrisi</button>
@@ -216,6 +216,11 @@
           <label for="aPreset"><span class="lt">Hazır cisim</span></label>
           <select id="aPreset">
             <option value="">Serbest (kaydırıcı)</option>
+            <optgroup label="Görsel anlatım">
+              <option value="s3400">Başlangıç · 3400 K</option>
+              <option value="s5100">Sıcaklık 1,5 kat · 5100 K</option>
+              <option value="s6800">Sıcaklık 2 kat · 6800 K</option>
+            </optgroup>
             <option value="insan">İnsan vücudu · 310 K</option>
             <option value="lamba">Akkor lamba · 2700 K</option>
             <option value="betelgeuse">Betelgeuse · 3600 K</option>
@@ -855,7 +860,8 @@
   }
 
   /* ── A: Planck eğrisi ── */
-  const A_GRID = makeGrid(100, 30000, 200, [100, 150, 200, 250, 300, 310, 400, 500, 600, 700, 800, 1000, 1200, 1500, 2000, 2500, 2700, 3000, 3600, 4000, 5000, 5772, 6000, 7000, 8000, 9940, 10000, 12000, 12100, 15000, 20000, 25000, 30000]);
+  const curvePresets = BODIES.concat([3400, 5100, 6800].map(T => ({ id: "s" + T, T })));
+  const A_GRID = makeGrid(100, 30000, 200, [100, 150, 200, 250, 300, 310, 400, 500, 600, 700, 800, 1000, 1200, 1500, 2000, 2500, 2700, 3000, 3400, 3600, 4000, 5000, 5100, 5772, 6000, 6800, 7000, 8000, 9940, 10000, 12000, 12100, 15000, 20000, 25000, 30000]);
   const SCALES = [
     { lam: 1e-6, lamStep: 1e-9, nu: 3000e12, nuStep: 5e12 },
     { lam: 3e-6, lamStep: 5e-9, nu: 1000e12, nuStep: 1e12 },
@@ -921,7 +927,7 @@
     const tt = fmtT(A.T);
     setText(aui.TOut, tt);
     aui.T.setAttribute("aria-valuetext", tt);
-    const b = BODIES.find((x) => x.T === A.T && x.id !== "kma");
+    const b = curvePresets.find((x) => x.T === A.T && x.id !== "kma");
     aui.preset.value = b ? b.id : "";
     aui.vr.value = A.vr;
     aui.scale.value = String(A.scale);
@@ -2187,7 +2193,7 @@
 
   aui.T.addEventListener("input", () => { A.T = A_GRID[Number(aui.T.value)]; A.msg = ""; updateA(); });
   aui.preset.addEventListener("change", () => {
-    const b = BODIES.find((x) => x.id === aui.preset.value);
+    const b = curvePresets.find((x) => x.id === aui.preset.value);
     if (b) { A.T = b.T; A.msg = ""; }
     updateA();
   });

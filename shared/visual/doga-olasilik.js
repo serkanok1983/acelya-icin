@@ -25,53 +25,50 @@
   const { add, publish } = book();
   add(
     "ayrik-olasilik-dagilimlari",
-    "Atış sonuçlarını kutulara topla",
-    "Adil para atışlarının bütün sonuçlarını yazı sayısına göre yeniden yerleştir.",
+    "İki yazının kaç farklı sırası var?",
+    "Her şerit adil bir parayla yapılan bağımsız atışların olası bir sırasını gösteriyor. Yazı gelen yerleri sarı noktalarla işaretledik. Sence en yüksek yığın hangisi olacak?",
     [
-      [
-        "Olası dizileri gör",
-        "Dört atışın 16 eş olasılıklı sonucu var. Her ince şeritte dört yüz, yazı için sarı ve tura için mavi olarak kodlanır.",
-      ],
-      [
-        "Yazıları say",
-        "Şeritler, üzerlerindeki sarı nokta sayısına göre beş ayrı yığına kayar. Aynı sayı, farklı atış sıralarından gelebilir.",
-      ],
-      [
-        "Kütleyi oku",
-        "İki yazılı şeritler altı tanedir. Tam iki yazı olasılığı 6/16, dört yazı olasılığı ise 1/16'dır.",
-      ],
+      ["Sıraları ayırt et", "Sarı noktaların yeri değişirse şerit de değişir. İlk atışın tura geldiği şeritleri sol baştaki mavi noktadan tanıyabilirsin."],
+      ["İlk atışı değiştir", "İlk yarı yerini buldu. Şimdi her şeridin ilk atışını yazıya çevir. Elde ettiğin yeni şerit hangi sütuna gider?"],
+      ["Payı ve paydayı say", "İki yazı sütunundaki şerit sayısını toplam şerit sayısına böl. Üç atışa geçtiğinde pay ve payda nasıl değişiyor?"],
     ],
     (p, t) => {
-      const tosses = p.choice ? 3 : 4;
-      const filled = [0, 0, 0, 0, 0],
-        k = smooth(t);
-      for (const i of seq(2 ** tosses)) {
-        const bits = seq(tosses).map((j) => (i >> j) & 1),
-          n = bits.reduce((a, b) => a + b),
-          slot = filled[n]++,
-          x = mix(139 + (i % 4) * 163, 112 + n * 141, k),
-          y = mix(83 + Math.floor(i / 4) * 55, 263 - slot * 29, k);
-        p.box(x - 32, y - 9, 64, 18, deep, dim, 6);
-        bits.forEach((b, j) => p.dot(x - 22 + j * 15, y, 4.6, b ? sun : sky));
+      const n = p.choice ? 3 : 4, total = 2 ** n;
+      const filled = Array(n + 1).fill(0), landed = filled.slice();
+      const X = i => 400 + (i - n / 2) * 135;
+      p.text(38, 30, "● Yazı", 22, sun, "left");
+      p.text(150, 30, "● Tura", 22, sky, "left");
+      p.text(764, 30, total + " olası sıra", 22, white, "right");
+      p.box(X(2) - 61, 138, 122, 197, "#ffd77a10", "#ffd77a61", 12);
+      for (let i = 0; i < total; i++) {
+        const bits = seq(n).map(j => (i >> (n - j - 1)) & 1);
+        const k = bits.reduce((a, b) => a + b, 0), rank = filled[k]++;
+        const row = Math.floor(i / (total / 2));
+        const q = smooth(phase(t * 2 - row, (i % (total / 2)) / total, (i % (total / 2)) / total + 0.56));
+        if (q === 1) landed[k]++;
+        const x0 = 400 + (i % (total / 2) - (total / 2 - 1) / 2) * (p.choice ? 135 : 94);
+        const x = mix(x0, X(k), q), y = mix(106 - 35 * row, 279 - rank * 25, q);
+        const gap = mix(19, 23, q);
+        p.box(x - gap * n / 2 - 4, y - 11, gap * n + 8, 22, deep, k === 2 && q ? sun : dim, 6);
+        bits.forEach((b, j) => p.dot(x + gap * (j - (n - 1) / 2), y, 6.5, b ? sun : sky));
       }
-      for (const i of seq(tosses + 1)) p.text(112 + 141 * i, 311, i + " yazı", 17);
-      p.text(400, 359, p.choice ? "1 : 3 : 3 : 1" : "1 : 4 : 6 : 4 : 1", 22, sun);
+      for (const k of seq(n + 1)) {
+        p.text(X(k), 314, k + " yazı", 20, k === 2 ? sun : white);
+        p.text(X(k), 363, landed[k] + " / " + total, 23, k === 2 ? sun : faint);
+      }
     },
     {
       label: "Adil para atışlarının sayısı",
       options: ["Dört atış", "Üç atış"],
       results: [
-        "On altı eş olasılıklı dizilişin altısı iki yazı içerir. Beş sütuna 1, 4, 6, 4, 1 diziliş düşer.",
-        "Üç atışın sekiz dizilişi dört sütunda 1, 3, 3, 1 olarak toplanır. Bir ve iki yazı eşit olasılığa sahiptir.",
+        "İki yazı sütununa 16 şeridin altısı düştü. İlk atışı tura olan üç şeride ilk atışı yazı olan üç şerit katıldı. Olasılık 6/16, yani %37,5.",
+        "İki yazı sütununa sekiz şeridin üçü düştü. İlk atışı tura olan tek şeride ilk atışı yazı olan iki şerit katıldı. Olasılık 3/8, yine %37,5.",
       ],
-      captions: [
-        null,
-        [
-          "Sekiz kartın her birinde üç atışın sıralı sonucu yer alır.",
-          "Yazı sayısı aynı olan dizilişler aynı sütunda toplanır.",
-          "Üç atışın sekiz dizilişi dört sütunda 1, 3, 3, 1 olarak toplanır. Bir ve iki yazı eşit olasılığa sahiptir.",
-        ],
-      ],
+      captions: [null, [
+        "İlk noktası mavi olan dört şeridi izle. Hangi şeridin ikinci ve üçüncü noktaları sarı?",
+        "İlk noktası sarı olan dört şerit şimdi yola çıkıyor. İki yazı sütununa gitmeleri için son iki atışta kaç yazı gelmiş olmalı?",
+        "Bir ve iki yazı sütunlarının yüksekliklerini karşılaştır. Her şeritte sarıyla maviyi değiştirirsen bu iki sütun nasıl eşleşir?",
+      ]],
     },
   );
   add(
@@ -294,126 +291,127 @@
   );
   add(
     "rastgele-yuruyus",
-    "Kaç yol başlangıca döner?",
-    "Aynı noktadan başlayan aynı sayıda adımdan oluşan eş olasılıklı yürüyüşleri bir zaman şeridine yerleştir.",
+    "Aynı yere çıkan yolları tek tek say",
+    "Her adımda bağımsız bir yazı tura at. Yazı gelirse bir sağa, tura gelirse bir sola git. Aşağı doğru her sıra bir adımı, her daire o konuma çıkan yol sayısını gösteriyor.",
     [
-      [
-        "Bir adım at",
-        "Her yürüyüşçü sağa veya sola bir birim ilerler. Yatay yön konumu, aşağı doğru ilerleyiş ise geçen adım sayısını gösterir.",
-      ],
-      [
-        "Yolları aç",
-        "Konuma farklı yollardan ulaşılabilir. Çakışan yolların sayısı arttıkça çizgi kalınlaşır.",
-      ],
-      [
-        "Başlangıcı yeniden bul",
-        "Dört adımda başlangıca dönen altı yol vardır. İlk adımların birbirini götürmesi tek olasılık değildir.",
-      ],
+      ["İkiye ayrıl", "İlk adımda ortadaki sütun boş kalır. İkinci adımda aynı sütuna iki farklı yönden ulaşabilirsin."],
+      ["Komşuları topla", "Bir konuma gelen iki kolu geriye doğru izle. Her komşuya giden yolların hepsi buraya birer adım uzatılabilir."],
+      ["Dönüşleri say", "Son sırada ortada biten altı yolun kaçı daha önce de sıfıra uğramıştı? İkinci sıranın ortasından başlayan kolları izle."],
     ],
     (p, t) => {
-      const steps = p.choice ? 3 : 4;
-      const xy = (pos, step) => [400 + 72 * pos, 61 + 57 * step];
-      let counts = new Map([[0, 1]]);
-      for (const i of seq(steps)) {
-        const next = new Map(),
-          k = phase(steps * t, i, i + 1);
-        for (const [s, n] of counts)
+      const n = p.choice ? 3 : 4;
+      const X = k => 400 + 80 * k, Y = i => 60 + 57 * i;
+      const u = t * n, done = Math.floor(u);
+      p.box(376, 36, 48, 291, "#ffd77a10", null, 14);
+      p.dash(400, 45, 400, 323, sun);
+      p.text(31, 30, "Adım  " + done + " / " + n, 22, white, "left");
+      p.text(768, 30, "Yol sayısı  " + 2 ** done, 22, sea, "right");
+      const rows = [[1]];
+      for (const i of seq(n)) {
+        const k = phase(u, i, i + 1);
+        const next = Array(i + 2).fill(0);
+        rows[i].forEach((count, j) => {
+          const pos = 2 * j - i;
           for (const d of [-1, 1]) {
-            next.set(s + d, (next.get(s + d) || 0) + n);
+            next[j + (d + 1) / 2] += count;
+            const x = X(pos), y = Y(i);
+            p.line(x, y, X(pos + d), Y(i + 1), dim, 1.6);
             if (!k) continue;
-            const a = xy(s, i),
-              b = xy(s + d, i + 1);
-            p.line(...a, mix(a[0], b[0], k), mix(a[1], b[1], k), d > 0 ? sea : sky, 1.5 + n);
-            if (i === Math.min(steps - 1, Math.floor(steps * t)))
-              p.dot(mix(a[0], b[0], k), mix(a[1], b[1], k), 4, sun);
+            const a = mix(x, X(pos + d), k), b = mix(y, Y(i + 1), k);
+            const color = d === 1 ? sea : sky;
+            p.line(x, y, a, b, color, 2 + count * 1.3);
+            if (k < 1) {
+              p.glow(a, b, 8, color);
+              for (const q of seq(count)) p.dot(a + 7 * (q - (count - 1) / 2), b, 3.5, white);
+            }
           }
-        counts = next;
+        });
+        rows.push(next);
       }
-      p.dash(400, 62, 400, 301, dim);
-      p.dot(400, 61, 7, sun);
-      if (!p.choice && t > 0.93) p.dot(400, 289, 9, sun);
-      p.text(400, 348, p.choice ? "Üç adım sonunda dönüş 0 / 8" : "Dört adım sonunda dönüş 6 / 16", 22);
+      rows.slice(0, done + 1).forEach((row, i) => row.forEach((v, j) => {
+        const pos = 2 * j - i, x = X(pos), y = Y(i);
+        const c = pos ? (i === done ? white : faint) : sun;
+        p.dot(x, y, 16 + v / 2, deep, c, 2.5);
+        p.text(x, y, v, 21, c);
+      }));
+      for (const k of seq(2 * n + 1).map(j => j - n))
+        p.text(X(k), 319, k > 0 ? "+" + k : k, 19, k === 0 ? sun : faint);
+      p.text(400, 366, done ? "Sıfırda biten yollar   " + (rows[done][done / 2] || 0) + " / " + 2 ** done : "Başlangıç konumu   0", 24, sun);
     },
     {
       label: "Gözlem ufku",
       options: ["Dört adım", "Üç adım"],
       results: [
-        "Dört adımın on altı eş olasılıklı yolundan altısı başlangıç sütununa döner.",
-        "Üç adım sonunda olası konumlar −3, −1, +1 ve +3’tür. Sekiz yolun hiçbiri sıfıra dönmez.",
+        "Dört adımda sıfırda biten 6 yol var. Bunların 4’ü ikinci adımda da sıfıra uğradı. Yalnızca 2 yol ilk kez dördüncü adımda geri döndü.",
+        "Üç adımın sonunda 8 yolun hiçbiri sıfırda bitmedi. İkinci adımda sıfıra uğrayan yollar bile üçüncü adımda oradan ayrıldı.",
       ],
-      captions: [
-        null,
-        [
-          "Orijinden başlayan okur her adımda bir sütun sağa veya sola gider.",
-          "Üç karar noktasından sonra bütün yollar tek sayılı bir konumda biter.",
-          "Üç adım sonunda olası konumlar −3, −1, +1 ve +3’tür. Sekiz yolun hiçbiri sıfıra dönmez.",
-        ],
-      ],
+      captions: [null, [
+        "İlk adımda bir birim sağa ya da sola git. İkinci adımda sıfıra dönmek için hangi yönü seçmen gerekir?",
+        "İkinci adımda sıfırda buluşan iki yolu izle. Üçüncü adımda her biri iki kola ayrılıyor.",
+        "Son satırda numarası çift olan bir konum bulabildin mi? Sıfırda bitmek için aynı sayıda sağ ve sol adım gerekir.",
+      ]],
     },
   );
   add(
     "regresyon-ve-korelasyon",
-    "Hataların kareleri hangi doğruyu seçer?",
-    "Altı ölçümün düşey artıklarını alanı ölçülebilen karelere dönüştür.",
+    "Bir kare büyürken toplam küçülür mü?",
+    "Sarı doğruyu altı noktanın ağırlık merkezi çevresinde döndür. Düşey farkları karelerin kenarı olarak kullanıyoruz. Sağdaki iki sayaçtan hangisi en küçük kareler yönteminin kararını belirler?",
     [
-      [
-        "Aday doğruyu gör",
-        "Sarı çizgi, noktaların x değerlerinden y için tahmin üretir. Her noktanın çizgiye düşey uzaklığı artıktır.",
-      ],
-      [
-        "Karelere dönüştür",
-        "Her artığın büyüklüğünü bir karenin kenarı yap. Yanları farklı karelerin alanları aynı birimde toplanabilir.",
-      ],
-      [
-        "Eğimi yerine getir",
-        "Animasyon sıradan en küçük kareler doğrusuna ulaşır. Toplam kare alanı başlangıca göre küçülür, fakat her tek artık küçülmek zorunda değildir.",
-      ],
+      ["Ortalamadan başla", "Yatay çizginin yüksekliği altı ölçümün ortalaması. Düşey kenarı kısa bir karenin alana katkısı ne kadar?"],
+      ["Tek noktayı izle", "Sağ uçtaki halkalı noktaya bak. Sarı doğru noktaya yaklaşıp onu geçtiğinde karesine ne oluyor?"],
+      ["Alanları topla", "Bu konumda toplam alan en küçük. Sarı doğru son noktayı geçerken onun karesinin önce kaybolup sonra yeniden belirdiğini görebildin mi?"],
     ],
     (p, t) => {
-      const xs = [0, 1, 2, 3, 4, 5],
-        ys = [1, 1.1, 2.6, 2.2, 3.8, p.choice ? 0.6 : 3.6],
-        mx = 2.5,
-        my = ys.reduce((a, b) => a + b) / 6,
-        m = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / 17.5,
-        beta = mix(-0.05, m, t),
-        X = (x) => 154 + 92 * x,
-        Y = (y) => 268 - 44 * y;
-      let rss = 0;
-      xs.forEach((x, i) => {
-        const pred = my + beta * (x - mx),
-          h = Y(ys[i]) - Y(pred),
-          col = h > 0 ? sky : red;
-        rss += (ys[i] - pred) ** 2;
-        p.box(
-          X(x),
-          Math.min(Y(pred), Y(ys[i])),
-          Math.abs(h),
-          Math.abs(h),
-          h > 0 ? "#273e53" : "#573e40",
-          col,
-          0,
-        );
-        p.line(X(x), Y(pred), X(x), Y(ys[i]), col, 3);
-        p.dot(X(x), Y(ys[i]), 6, white);
+      const ys = [1, 1.1, 2.6, 2.2, 3.8, p.choice ? 0.6 : 3.6];
+      const mean = ys.reduce((s, y) => s + y, 0) / 6;
+      const slope = ys.reduce((s, y, i) => s + (i - 2.5) * y, 0) * t / 17.5;
+      const X = x => 38 + 87 * x, Y = y => 301 - 45 * y;
+      const fit = x => mean + slope * (x - 2.5);
+      for (const j of seq(6)) {
+        p.line(36, Y(j), 536, Y(j), dim, 1);
+        p.text(19, Y(j), j, 17, faint);
+      }
+      const sq = ys.map((y, i) => (y - fit(i)) ** 2);
+      ys.forEach((y, i) => {
+        const h = Math.sqrt(sq[i]) * 45, top = Y(Math.max(y, fit(i)));
+        const c = i === 5 ? sun : y > fit(i) ? sea : sky;
+        p.box(X(i), top, h, h, c + "38", c, 0);
+        p.box(X(i) - 2, top, 4, h, c, null, 0);
+        p.dot(X(i), Y(y), 6, white);
+        p.text(X(i), 323, i, 19, faint);
       });
-      p.line(X(-0.3), Y(my + beta * (-0.3 - mx)), X(5.5), Y(my + beta * (5.5 - mx)), sun, 3);
-      p.text(400, 347, "Artık kareleri toplamı   " + fmt(rss, 2), 22);
+      p.line(X(-0.18), Y(fit(-0.18)), X(5.55), Y(fit(5.55)), sun, 3);
+      p.dot(X(2.5), Y(mean), 7, deep, sun, 3);
+      p.dot(X(5), Y(ys[5]), 12, null, sun, 2.5);
+      p.text(37, 36, "Son ölçüm   " + fmt(ys[5]), 22, white, "left");
+      p.text(505, 36, "Eğim   " + fmt(slope, 3), 22, sea, "right");
+      for (const i of [0, 1]) {
+        const top = 58 + 142 * i, c = i ? white : sun;
+        p.box(555, top, 222, 124, deep, dim, 16);
+        p.text(666, top + 26, i ? "Toplam alan" : "Son kare", 21, c);
+        p.text(666, top + 65, fmt(i ? sq.reduce((a, b) => a + b) : sq[5], 2), 29, c);
+        let x = 573;
+        p.box(x, top + 93, 186, 12, stone);
+        for (const j of i ? seq(6) : [5]) {
+          const w = 186 * sq[j] / 8;
+          p.box(x, top + 93, w, 12, j === 5 ? sun : ys[j] > fit(j) ? sea : sky, null, 0);
+          x += w;
+        }
+      }
+      p.text(400, 366, "Başlangıçtaki toplam   " + fmt(ys.reduce((s, y) => s + (y - mean) ** 2, 0), 2), 22, faint);
     },
     {
       label: "Son gözlemin yüksekliği",
       options: ["Gözlenen değer 3,6", "Gözlenen değer 0,6"],
       results: [
-        "Son nokta yükselen örüntüyü izler. En küçük kareler doğrusunun eğimi yaklaşık 0,59’dur.",
-        "Yalnızca son noktayı aşağı çekince doğrunun eğimi yaklaşık 0,16’ya iner. En sağdaki artık karesi büyür.",
+        "Eğim 0,591’e çıktı. Sağdaki kare önce sıfıra kadar küçüldü, sonra 0,07’ye büyüdü. O sırada toplam alan azalmayı sürdürerek 1,01’e indi.",
+        "Eğim 0,163’e çıktı. Son kare 1,65’ten 2,86’ya büyüdü. Öteki beş karedeki toplam azalma daha büyük olduğu için tüm alan 7,33’ten 6,86’ya indi.",
       ],
-      captions: [
-        null,
-        [
-          "İlk beş noktayı sabit bırakıp son gözlemi aşağı taşı.",
-          "Doğrunun eğimini bütün noktaların artık kareleri birlikte belirler.",
-          "Yalnızca son noktayı aşağı çekince doğrunun eğimi yaklaşık 0,16’ya iner. En sağdaki artık karesi büyür.",
-        ],
-      ],
+      captions: [null, [
+        "Son noktayı 0,6’ya indirdik. Yatay başlangıç doğrusu da aşağı kaydı. Bunun ortalamayla nasıl bir ilişkisi var?",
+        "Doğru yukarı dönerken son karenin alanını ve bütün karelerin toplamını aynı anda izle.",
+        "En iyi doğrunun son noktaya göre yanılgısı başlangıçtakinden büyük. Öbür noktaların kareleri bu artışı nasıl karşılamış olabilir?",
+      ]],
     },
   );
   add(
@@ -476,58 +474,66 @@
   );
   add(
     "kombinatorik-ve-sayma",
-    "Bir tokalaşmayı iki kez mi saydın?",
-    "Bir gruptaki her kişi çifti arasına tek bir bağ çek. Bir kişinin kendi kendisiyle veya aynı çiftle yeniden eşleşmesini önle.",
+    "Bir selam, iki kayıt",
+    "Altı ya da beş kişinin her biri ötekilerle bir kez tokalaşıyor. Solda her tokalaşmaya bir çizgi çek. Sağda iki kişinin de defterine birer işaret koy.",
     [
-      ["İlk kişiyi seç", "A kişisi başka beş kişiyle eşleşebilir. İlk beş bağ A'nın çevresinde görünür."],
-      [
-        "Sırayı devam ettir",
-        "B'nin A ile olan bağı zaten çizildi. B yalnız dört yeni bağ ekler; sonraki kişiler üç, iki ve bir bağ ekler.",
-      ],
-      [
-        "İki sayımı birleştir",
-        "Toplam 5 + 4 + 3 + 2 + 1 = 15 olur. Altı kişinin beşer seçeneğini sayıp ikiye bölmek de aynı sonucu verir.",
-      ],
+      ["İki kutuyu bul", "A ile B arasındaki çizgi tamamlanınca hem A satırına hem B satırına birer nokta konuyor. Bu iki kayıt arasında nasıl bir simetri var?"],
+      ["Yarısını ayır", "Sıra B’ye geldiğinde A ile çoktan tokalaştı. B satırında önceden dolmuş kutuyu izle. B kaç yeni bağ kuracak?"],
+      ["Çiftleri say", "Tablodaki köşegen boş kalır. Üstündeki ve altındaki noktaları eşleştir. Her çifti tek kez saymak için hangi yarıyı seçerdin?"],
     ],
     (p, t) => {
-      const people = p.choice ? 5 : 6,
-        pairs = (people * (people - 1)) / 2;
-      const nodes = seq(people).map((i) => [
-        400 + 158 * Math.cos((tau * i) / people - 0.5),
-        181 + 106 * Math.sin((tau * i) / people - 0.5),
-      ]);
-      let count = 0;
-      for (const i of seq(people))
-        for (let j = i + 1; j < people; j++) {
-          const k = phase(pairs * t, count, count + 1);
-          if (k) {
-            const a = nodes[i],
-              b = nodes[j];
-            p.line(...a, mix(a[0], b[0], k), mix(a[1], b[1], k), [sea, sky, sun, red, pink][i], 2.5);
-          }
-          count++;
+      const n = p.choice ? 5 : 6;
+      const total = n * (n - 1) / 2, u = t * total;
+      const name = i => "ABCDEF"[i], cols = [sea, sky, sun, red, pink];
+      const nodes = seq(n).map(i => [206 + 137 * Math.sin(tau * i / n), 190 - 121 * Math.cos(tau * i / n)]);
+      const grid = i => 590 + (i - (n - 1) / 2) * 42;
+      const row = i => grid(i) - 390;
+      p.text(203, 25, "Tokalaşma   " + Math.floor(u), 23, sea);
+      p.text(590, 25, "Kayıt   " + 2 * Math.floor(u), 23, white);
+      for (const i of seq(n)) {
+        p.text(grid(i), row(0) - 34, name(i), 19, faint);
+        p.text(grid(0) - 34, row(i), name(i), 19, faint);
+        for (const j of seq(n)) {
+          const x = grid(j), y = row(i);
+          p.box(x - 18, y - 18, 36, 36, i === j ? dim : deep, null, 6);
+          if (i === j) p.line(x - 7, y - 7, x + 7, y + 7, faint, 2);
         }
+      }
+      let count = 0, active = [];
+      for (const i of seq(n)) for (let j = i + 1; j < n; j++) {
+        const k = phase(u, count, count + 1), c = cols[i];
+        count++;
+        if (!k) continue;
+        const [x, y] = nodes[i], [X, Y] = nodes[j];
+        const a = mix(x, X, k), b = mix(y, Y, k);
+        p.line(x, y, a, b, c, k < 1 ? 5 : 3);
+        if (k < 1) {
+          active = [i, j];
+          p.glow(a, b, 8, c);
+          for (const [s, r] of [[i, j], [j, i]]) p.box(grid(s) - 18, row(r) - 18, 36, 36, null, c, 6);
+        } else {
+          p.dot(grid(j), row(i), 10, c);
+          p.dot(grid(i), row(j), 9, null, c, 3);
+        }
+      }
       nodes.forEach(([x, y], i) => {
-        p.dot(x, y, 14, deep, white);
-        p.text(x, y, String.fromCharCode(65 + i), 15);
+        p.dot(x, y, 18, deep, active.includes(i) ? sun : faint, 2.5);
+        p.text(x, y, name(i), 21);
       });
-      p.text(400, 345, "Tamamlanan çiftler  " + Math.floor(pairs * t) + " / " + pairs, 23);
+      p.text(400, 365, "Dolu nokta   " + Math.floor(u) + "      Halka   " + Math.floor(u), 22, sun);
     },
     {
       label: "Kümedeki kişi sayısı",
       options: ["Altı kişi", "Beş kişi"],
       results: [
-        "Altı kişiden sırasız 15 çift seçilir. Her kenar daha önce karşılaşmamış bir çifti birleştirir.",
-        "Bir kişiyi çıkarınca ona bağlı beş kenar da kaybolur. Beş kişi arasında 10 ayrı çift kalır.",
+        "Her satırda beş kayıt var. Altı satırdaki 30 kayıt birbirinin aynası olan 15 çifte ayrılıyor. Böylece 15 tokalaşma sayıyoruz.",
+        "Beş kişi dörder kayıt tuttu. 20 kayıt, 10 farklı tokalaşmaya ait. Altıncı kişiyi çıkarınca onun beş bağı da silindi.",
       ],
-      captions: [
-        null,
-        [
-          "Beş harf beş kişiyi çevre üzerinde gösterir.",
-          "Her kişiden daha ilerideki harflere birer kenar çiz.",
-          "Bir kişiyi çıkarınca ona bağlı beş kenar da kaybolur. Beş kişi arasında 10 ayrı çift kalır.",
-        ],
-      ],
+      captions: [null, [
+        "A diğer dört kişiyle tokalaşırken her karşılaşma için biri dolu, biri halka biçiminde iki işaret beliriyor.",
+        "B ikinci sırada. A ile tokalaştığına göre kaç yeni işaret ekleyebilir? İlk iki satırın üst üçgendeki dolu noktalarını say.",
+        "Bir satır seçip işaretlerini say. Beş satırdaki işaretlerin yarısı neden üst üçgende kalıyor?",
+      ]],
     },
   );
   add(

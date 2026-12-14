@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Popülasyon Genetiği: Hardy–Weinberg, Sürüklenme, Seçilim ve Göç</title>
-<meta name="description" content="Alel ve genotip sıklıkları, gametlerin rastgele birleşmesinden Hardy–Weinberg dengesi ve ki-kare testi; Wright–Fisher sürüklenmesi, heterozigotluk kaybı ve etkin büyüklük; seçilim modelleri, heterozigot üstünlüğü ve mutasyon–seçilim dengesi; göç, F_ST ve akrabalı yetişme; insan genetik çeşitliliğinin kaynaklı ve doğru okunuşu.">
+<meta name="description" content="A alelinin payını %20’den %80’e taşı. Aynı genotipi veren iki sarı alanı topla ve başlangıçtaki değerin neden geri geldiğini açıkla.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -96,8 +96,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="populasyon-genetigi">
 <main class="app-content">
 <h1>Popülasyon Genetiği</h1>
-<p class="hint">Mendel tek bir ailenin yavrularını sayar; popülasyon genetiği bütün bir gen havuzunu. Rastgele çiftleşme neden p², 2pq, q² verir, bir veri bu beklentiyle nasıl sınanır, rastlantı bir aleli nasıl sabitler ya da siler, seçilim ne hızla işler, göç popülasyonları nasıl birbirine bağlar? Her bölümde bir simülasyon ölçer, yanında kuramın verdiği değer durur; sonunda üç seviyeli alıştırmalar ve sık yapılan sekiz hata var.</p>
-<p class="pg-help" id="yardim" role="note"><b>Bu sayfa bir öğretim laboratuvarıdır.</b> Simülasyonlar tohumludur (aynı ayarlar aynı sonucu verir); “yapay veri” diye işaretli sayımlar gerçek bir popülasyondan gelmez. Gerçek veriler ve uyum değerleri açılan kaynaklardan, yılıyla verilir; öğretim için seçilen uyum değerleri ayrıca “öğretim değeri” diye işaretlidir. İnsan çeşitliliği bölümü, bilimsel uzlaşıyı kaynaklarıyla aktarır: genetik, insan gruplarını sıralamaz. Sayfa hiçbir şey kaydetmez, hiçbir yere göndermez. Bir sağlık ya da soy sorusu için bir genetik danışmana başvurun.</p>
+<p class="hint">Karenin iki kenarından birer alel seç. Önce beklenen payları hesapla. Sonra sonlu bir örneklemde saydığın bireylerle karşılaştır. Tohumu değiştirdiğinde hangi sayılar aynı kalıyor?</p>
+<p class="pg-help" id="yardim" role="note"><b>Aynı ayarlar ve aynı tohum aynı örneği verir.</b> Tablodaki “yapay veri” ibaresi, sayımların bir simülasyondan geldiğini gösterir. Gerçek gözlemler için kaynak ve yıl verilir. Bu model insan gruplarını sıralamaz. Atölye ürettiği örneklemi kaydetmez veya sunucuya göndermez. Kaydetmeyi seçtiğin notları bu tarayıcıdaki defterinde bulabilirsin. Sağlık veya soy hakkındaki kişisel sorular için genetik danışmana başvur.</p>
 <div class="pg-tabs" role="tablist" aria-label="Popülasyon genetiği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-hw" role="tab" aria-controls="panel-hw" aria-selected="true" tabindex="0">01 · Hardy–Weinberg</button>
 <button type="button" class="app-btn-ghost" id="tab-drift" role="tab" aria-controls="panel-drift" aria-selected="false" tabindex="-1">02 · Sürüklenme</button>
@@ -126,7 +126,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="pg-field"><label for="hwP">A alelinin sıklığı p<output id="hwPOut"></output></label><input id="hwP" type="range" min="0.01" max="0.99" step="0.01" value="0.3"></div>
 <div class="pg-field"><label for="hwN">Birey sayısı N<output id="hwNOut"></output></label><input id="hwN" type="range" min="20" max="2000" step="10" value="200"></div>
 <div class="pg-field"><label for="hwSeed">Örneklem no (tohum)<output id="hwSeedOut"></output></label><input id="hwSeed" type="range" min="1" max="999" step="1" value="1"></div>
-<div class="pg-row"><button type="button" class="app-btn-ghost" id="hwNew">Yeni örneklem</button><button type="button" class="app-btn-ghost" id="hwP1">p = 0,5</button><button type="button" class="app-btn-ghost" id="hwP2">Nadir alel (p = 0,05)</button><button type="button" class="app-btn-ghost" id="hwReset">Sekmeyi sıfırla</button></div>
+<div class="pg-row"><button type="button" class="app-btn-ghost" id="hwNew">Yeni örneklem</button><button type="button" class="app-btn-ghost" id="hwLow">p = 0,2</button><button type="button" class="app-btn-ghost" id="hwP1">p = 0,5</button><button type="button" class="app-btn-ghost" id="hwHigh">p = 0,8</button><button type="button" class="app-btn-ghost" id="hwP2">Nadir alel (p = 0,05)</button><button type="button" class="app-btn-ghost" id="hwReset">Sekmeyi sıfırla</button></div>
 <p class="pg-note">Örneklem no aynı kaldıkça aynı bireyler çekilir. Tohumu değiştirip birkaç kez dene: χ² testi, rastgele çiftleşmeden gelen örneklemlerin yaklaşık 20’de 1’ini yine de “uyumsuz” bulur. %5 anlamlılık düzeyinin anlamı budur.</p>
 </aside></div>
 <details class="pg-why"><summary>Neden p², 2pq, q²? Türetme ve varsayımlar</summary>
@@ -939,7 +939,10 @@ document.addEventListener('keydown',e=>{if(e.key!=='r'&&e.key!=='R')return;if(e.
 /* olaylar */
 const on=(ids,ev,fn)=>ids.forEach(id=>$(id).addEventListener(ev,fn));
 on(['hwP','hwN','hwSeed'],'input',renderHW);$('hwNew').addEventListener('click',()=>{const s=$('hwSeed');s.value=String(num('hwSeed')%999+1);renderHW();});
-$('hwP1').addEventListener('click',()=>{$('hwP').value='0.5';renderHW();});$('hwP2').addEventListener('click',()=>{$('hwP').value='0.05';renderHW();});$('hwReset').addEventListener('click',resetHW);
+for (const [button, p] of [['hwLow',0.2],['hwP1',0.5],['hwHigh',0.8],['hwP2',0.05]]) {
+  $(button).addEventListener('click',()=>{ $('hwP').value=String(p); renderHW(); });
+}
+$('hwReset').addEventListener('click',resetHW);
 $('chData').addEventListener('change',loadChi);on(['chAA','chAa','chaa'],'input',renderChi);$('chReload').addEventListener('click',loadChi);
 $('xQ').addEventListener('input',renderX);on(['aboA','aboB'],'input',renderAbo);
 on(['drP0','drT','drBt0','drBlen','drSeed'],'input',renderDriftD);on(['drN','drR','drNb','drBott'],'change',renderDrift);

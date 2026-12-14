@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Hareket ve Grafikler: Eğim, Alan ve Ölçüm Gürültüsü</title>
-<meta name="description" content="Bir eğrinin eğimi hızı, altındaki alan yer değiştirmeyi söyler. Bu iki okuma türev ile integralin ta kendisidir; gürültülü bir sensörde ise türev almanın neden tehlikeli olduğunu da gösterir.">
+<meta name="description" content="İki vagon aynı rayı aynı sürede geçiyor. Biri hızlanırken diğeri sabit hızla gidiyor. Saniye saniye izlerini ve hız grafiklerindeki alanları karşılaştır.">
 <style>
 .mg-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.mg-tabs button{flex:1;padding:14px 8px;font:inherit;font-size:.86rem}.mg-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .mg-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start}.mg-grid>div,.mg-grid>aside{min-width:0}
@@ -37,7 +37,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="hareket-ve-grafikler">
 <main class="app-content">
 <h1>Hareket ve Grafikler</h1>
-<p class="hint">Aynı hareketin üç grafiği vardır: konum, hız ve ivme. Bir grafiğin eğimi bir sonrakini, altındaki alan bir öncekinin değişimini verir. Bu laboratuvarda eğimi sonlu farkla, alanı dikdörtgenlerle ölçecek; ölçtüğünü kesin değerin karşısına koyacak, gürültülü bir sensörün türevi nasıl bozduğunu görecek ve sonunda verilen bir grafiğe uyan hareketi kendin kuracaksın. Telefonda zaman imlecine dokunup sürükle; boş yerde parmak sayfayı kaydırır.</p>
+<p class="hint">Bir aracı ileri giderken ve geri dönerken izle. Zaman imlecini kaydırıp konumun en büyük olduğu anda hızın ve ivmenin ne olduğunu bul. Ardından sensörün küçük ölçüm hatalarının bu iki grafiği nasıl etkilediğini araştır.</p>
 
 <div class="mg-tabs" role="tablist" aria-label="Hareket grafikleri deneyleri">
   <button type="button" class="app-btn-ghost" id="tab-read" role="tab" aria-controls="panel-read" aria-selected="true" tabindex="0">01 · x–t, v–t, a–t okuma</button>
