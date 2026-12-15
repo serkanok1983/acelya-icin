@@ -369,6 +369,13 @@ function inspectLesson(host) {
     field.value = value;
     field.dispatchEvent(new Event("input", { bubbles: true }));
   }
+  // WebKit aynı görevde değişen hidden durumunu yerleşimden önce eski hâliyle okuyabiliyor.
+  // Önce güncel kutuyu ölç, ardından görünürlüğü de denetle.
+  function visibleRecord(element) {
+    if (!element) return false;
+    const { width, height } = element.getBoundingClientRect();
+    return width > 0 && height > 0 && element.checkVisibility();
+  }
   for (const [field, value] of [[conclusion, slug + " · iki denemeden çıkardığım sonuç <1>."],
     [evidence, trials[0].reflection + " / " + trials[1].reflection]]) {
     const rect = field.getBoundingClientRect();
@@ -378,7 +385,7 @@ function inspectLesson(host) {
   }
   comment.requestSubmit();
   const link = comment.querySelector("a");
-  require(link?.checkVisibility() && link.pathname.endsWith("/defterim.html") && link.hash.startsWith("#" + slug + "-"),
+  require(visibleRecord(link) && link.pathname.endsWith("/defterim.html") && link.hash.startsWith("#" + slug + "-"),
     "Karşılaştırma yorumu kendi defter kaydına açılmalı");
   const notes = window.AcelyaComparisonNotes;
   const firstId = link?.hash.slice(slug.length + 2);
@@ -390,7 +397,7 @@ function inspectLesson(host) {
         snapshot.observation === trial.outcome && snapshot.reflection === trial.reflection;
     }), "Vardığım sonuç ve dayanağım defterde iki özgün denemenin tamamıyla saklanmalı");
   const history = () => shadow.querySelector("section.comment-history");
-  require(!history()?.checkVisibility(), "Aynı derste ilk yorum tek başına değişim karşılaştırması oluşturmamalı");
+  require(!visibleRecord(history()), "Aynı derste ilk yorum tek başına değişim karşılaştırması oluşturmamalı");
   if (!saved) return result;
 
   for (const [i, radio] of options.entries()) {
@@ -402,7 +409,7 @@ function inspectLesson(host) {
     reflectionSubmit.click();
     result.forecasts++;
   }
-  require(!history()?.checkVisibility(), "İkinci yorum yazılmadan önce değişim değerlendirmesi açıldı");
+  require(!visibleRecord(history()), "İkinci yorum yazılmadan önce değişim değerlendirmesi açıldı");
   const newFinding = slug + " · tekrar denediğimde vardığım sonuç <2>.";
   const newEvidence = reflectionInput.value;
   fill(conclusion, newFinding);
@@ -410,7 +417,7 @@ function inspectLesson(host) {
   comment.requestSubmit();
   const currentId = link.hash.slice(slug.length + 2);
   const view = history();
-  require(currentId !== firstId && view?.checkVisibility(), "Tekrarlanan iki koşulun yorumları birlikte açılmalı");
+  require(currentId !== firstId && visibleRecord(view), "Tekrarlanan iki koşulun yorumları birlikte açılmalı");
   if (!view) return result;
   const columns = [...view.querySelectorAll(".history-column")];
   const expected = [["Önceki yorumum", saved.conclusion, saved.evidence], ["Yeni yorumum", newFinding, newEvidence]];
@@ -438,7 +445,7 @@ function inspectLesson(host) {
   require(notes.readChange(slug === "integral" ? "pong" : "integral", currentId) === null,
     "Bir dersin değişim notu başka derste görünmemeli");
   const historyLink = [...shadow.querySelectorAll("a")].find(a => a.textContent === "Değişim notumu defterde aç");
-  require(historyLink?.checkVisibility() && historyLink.href === link.href, "Değişim notu yeni yorumun defter kartına gitmeli");
+  require(visibleRecord(historyLink) && historyLink.href === link.href, "Değişim notu yeni yorumun defter kartına gitmeli");
   return result;
 }
 
