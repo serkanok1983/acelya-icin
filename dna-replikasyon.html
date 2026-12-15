@@ -65,6 +65,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 body.app-page canvas.dr-canvas{aspect-ratio:1.05}
 body.app-page canvas.dr-chart{aspect-ratio:1.4}
 }
+#iz-ciftler { display: grid; gap: .6rem; }
+#iz-ciftler > div { display: grid; gap: 3px; grid-template-columns: repeat(8, minmax(0,1fr)); }
+#iz-ciftler b { grid-column: 1 / -1; font-weight: 500; font-size: .9rem; }
+#iz-ciftler i { display: grid; padding: 4px 0; border: 1px solid var(--border); border-radius: .4rem; text-align: center; font: 600 1.15rem/1.25 var(--font); }
+#iz-ciftler em { font-style: normal; }
+#iz-ciftler .original { text-decoration: underline 3px var(--accent); text-underline-offset: 2px; }
 </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
@@ -85,8 +91,9 @@ body.app-page canvas.dr-chart{aspect-ratio:1.4}
   <label for="iz-tur">Kopyalama turu <output id="iz-tur-sayi"></output></label>
   <input id="iz-tur" type="range" min="0" max="3" step="1" value="1">
 </div>
-<div id="iz-ciftler" aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:.5rem;font-size:1.4rem"></div>
-<p class="dr-note">Her çerçeve bir çift. Çizgi, üzerinde işaret olmayan bir ipliği gösteriyor. Başlangıçtan beri izsiz bir iplik de bu çizgiyle gösterilir.</p>
+<label for="iz-koken" class="dr-check" style="min-height:44px"><input type="checkbox" id="iz-koken">Başlangıçtaki ipliklerin altını çiz</label>
+<div id="iz-ciftler" aria-hidden="true"></div>
+<p class="dr-note">Her kutu bir çift. Kısa çizgi işaretsiz bir ipliği gösterir. Önce halkayı kaldır. Sonra başlangıç ipliklerinin altını çizdir. Hangi çiftte yalnızca çizgiler görüyorsun?</p>
 <output id="iz-sonuc" aria-live="polite"></output>
 </section>
 
@@ -629,7 +636,7 @@ $('mNext').onclick=()=>{$('mGen').value=Math.min(4,num('mGen')+1);updateMS();};
 ['eBase','eProof','eMMR','eGenome','eLogG','eN','eSeed'].forEach(id=>$(id).addEventListener('input',updateErr));['eGenome','eN'].forEach(id=>$(id).addEventListener('change',updateErr));
 ['mutType','mutPos','mutBase','mutN'].forEach(id=>{$(id).addEventListener('input',updateMut);$(id).addEventListener('change',updateMut);});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button,a,textarea,summary')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='r')reset(active);else if(e.code==='Space'&&active==='fork'){e.preventDefault();toggleFork();}});
-new ResizeObserver(()=>draw()).observe(document.querySelector('main'));
+new ResizeObserver(() => requestAnimationFrame(() => draw())).observe(document.querySelector('main'));
 new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 for(const t of tabs)setValues(defaults[t]);updateHelix();resetFork();updateMS();updateErr();updateMut();tab('helix');requestAnimationFrame(frame);
 })();
@@ -642,20 +649,36 @@ for(const t of tabs)setValues(defaults[t]);updateHelix();resetFork();updateMS();
     const n = Number(lab.querySelector("#iz-tur").value);
     const first = lab.querySelector("#iz-ust").checked ? "◆" : "─";
     const second = lab.querySelector("#iz-alt").checked ? "○" : "─";
-    let pairs = [[first,second]];
-    for (let i=0;i<n;i++) pairs = pairs.flatMap(([a,b]) => [[a,"─"],["─",b]]);
     lab.querySelector("#iz-tur-sayi").textContent = n;
     const shapes = lab.querySelector("#iz-ciftler");
+    const trace = lab.querySelector("#iz-koken").checked;
     shapes.replaceChildren();
-    for (const [a,b] of pairs) {
-      const card = document.createElement("span");
-      card.style.cssText = "border:1px solid var(--border);border-radius:.42rem;padding:.35rem .7rem;white-space:pre;text-align:center;line-height:1";
-      card.textContent = a+"\n"+b;
-      shapes.append(card);
+    // Bir işareti kaldırmak, ipliğin hangi turdan geldiğini değiştirmez.
+    let pairs = [[first, second]];
+    for (let generation = 0; generation <= n; generation++) {
+      if (generation) pairs = pairs.flatMap(([a, b]) => [[a, null], [null, b]]);
+      const row = document.createElement("div");
+      const title = document.createElement("b");
+      title.textContent = generation ? generation + ". tur" : "Başlangıç";
+      row.append(title);
+      for (const pair of pairs) {
+        const card = document.createElement("i");
+        card.style.gridColumn = "span " + (8 / pairs.length);
+        for (const mark of pair) {
+          const strand = document.createElement("em");
+          strand.textContent = mark || "─";
+          if (trace && mark !== null) strand.className = "original";
+          card.append(strand);
+        }
+        row.append(card);
+      }
+      shapes.append(row);
     }
-    const marked = pairs.filter(pair => pair.some(v=>v!=="─")).length;
-    result.textContent = "Toplam "+pairs.length+" çiftin "+marked+" tanesinde işaret var. İlk iki iplik " +
-      (n ? "ayrı çiftlerde." : "henüz aynı çiftte.");
+    const marked = pairs.filter(pair => pair.some(v => v && v !== "─")).length;
+    const origins = n ? 2 : 1;
+    result.textContent = "Toplam " + pairs.length + " çiftin " + marked + " tanesinde işaret var. " +
+      (n ? "İlk iki iplik ayrı çiftlerde." : "İki iplik henüz aynı çiftte.") +
+      (trace ? " Başlangıçtan iplik taşıyan " + origins + " çiftin " + (origins - marked) + " tanesi işaretsiz." : "");
   }
   lab.addEventListener("input",display);
   display();

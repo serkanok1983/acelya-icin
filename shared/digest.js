@@ -113,6 +113,19 @@
       </section>`;
   }
 
+  function renderDetail(item) {
+    const formula = item.formula ? `<div class="digest-formula">${sanitize(item.formula)}${
+      item.formulaNote ? `<small>${sanitize(item.formulaNote)}</small>` : ""
+    }</div>` : "";
+    if (!item.further) return formula;
+    return `${item.advancedFormula ? "" : formula}
+      <details class="reading-further">
+        <summary>${esc(item.more || "Ayrıntıyı incele")}</summary>
+        ${paragraphs(item.further)}
+        ${item.advancedFormula ? formula : ""}
+      </details>`;
+  }
+
   function renderCore(d) {
     if (!d.core?.length) return "";
     const cards = d.core
@@ -122,13 +135,7 @@
           <span class="digest-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
           <h4>${sanitize(item.heading)}</h4>
           <div class="digest-body">${paragraphs(item.body)}</div>
-          ${
-            item.formula
-              ? `<div class="digest-formula">${sanitize(item.formula)}${
-                  item.formulaNote ? `<small>${sanitize(item.formulaNote)}</small>` : ""
-                }</div>`
-              : ""
-          }
+          ${renderDetail(item)}
         </article>`,
       )
       .join("");
@@ -509,9 +516,88 @@
     sync(progress.read());
   }
 
+  // Okur yalnızca ekranda açtığı çözüm adımlarını duyar. Konuşma
+  // kesildiğinde geç gelen bir onend yeni bölümü başlatmamalı.
+  function listenBySection(root, firstButton) {
+    const engine = window.speechSynthesis;
+    const status = document.createElement("span");
+    status.className = "visually-hidden";
+    status.setAttribute("role", "status");
+    firstButton.after(status);
+    let active;
+    function stop() {
+      if (!active) return;
+      const { button, label, line } = active;
+      active = null;
+      line?.removeAttribute("data-speaking");
+      button.textContent = label;
+      button.setAttribute("aria-pressed", "false");
+      engine.cancel();
+    }
+    function bind(parent, label, nodes, button = firstButton) {
+      const block = root.querySelector(parent);
+      if (!block) return;
+      if (button !== firstButton) {
+        button.removeAttribute("id");
+        block.querySelector(".digest-section-head").append(button);
+      }
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        const same = active?.button === button;
+        stop();
+        if (same) return;
+        const lines = [...block.querySelectorAll(nodes)].filter(node => !node.hidden);
+        if (!lines.length) return;
+        const session = active = { button, label };
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = "Durdur";
+        status.textContent = "";
+        const voice = engine.getVoices().find(v => /^tr/i.test(v.lang));
+        function next() {
+          if (session !== active) return;
+          session.line?.removeAttribute("data-speaking");
+          const line = session.line = lines.shift();
+          if (!line || line.hidden) return stop();
+          line.setAttribute("data-speaking", "");
+          const utterance = new SpeechSynthesisUtterance(line.textContent.trim());
+          utterance.lang = "tr-TR";
+          if (voice) utterance.voice = voice;
+          utterance.rate = 0.98;
+          utterance.onend = next;
+          utterance.onerror = () => {
+            if (session !== active) return;
+            stop();
+            status.textContent = "Bu cihazda sesli okuma başlatılamadı.";
+          };
+          engine.speak(utterance);
+        }
+        next();
+      });
+    }
+    bind(".reading-theory", "Ana fikri dinle", ".digest-idea p");
+    bind("#defter-kavramlar", "Kavramları dinle", "h4, .digest-body p", firstButton.cloneNode());
+    bind("#defter-ornek", "Soruyu dinle", ".digest-prompt, li:not([hidden]), .digest-result:not([hidden])", firstButton.cloneNode());
+    const worked = root.querySelector("#defter-ornek");
+    worked?.addEventListener("click", event => {
+      if (!event.target.closest("[data-next-step], [data-all-steps]")) return;
+      const audio = worked.querySelector(".digest-section-head button");
+      if (active?.button === audio) stop();
+      audio.textContent = worked.querySelector("li:not([hidden])") ? "Soruyu ve açık adımları dinle" : "Soruyu dinle";
+    });
+    bind("#defter-hikaye.digest-section", "Öyküyü dinle", ".digest-story p", firstButton.cloneNode());
+    root.querySelector(".reading-more")?.addEventListener("toggle", event => {
+      if (!event.currentTarget.open && event.currentTarget.contains(active?.button)) stop();
+    });
+    document.addEventListener("click", event => {
+      if (event.target.closest("[data-listen], [data-phrasing], #bell-play, #gorsel-anlatim")) stop();
+    }, true);
+    window.addEventListener("pagehide", stop);
+  }
+
   function bindListen(root, d) {
     const btn = root.querySelector("#digestListenBtn");
     if (!btn) return;
+    if (d.reading) return listenBySection(root, btn);
     const text = [d.hook, d.bigIdea, ...(d.story || [])].filter(Boolean).map(textOf).join(" ");
     const stop = () => {
       window.speechSynthesis.cancel();
@@ -625,6 +711,132 @@
     sync();
   }
 
+  // Pilot derslerde konu başlıklarını yatay bir şeride gizleme. Her deneyin
+  // sonunda da sıradaki deneyin adını ve özgün sekme düğmesini kullan.
+  function showExperiments(tabs) {
+    const guide = document.createElement("div");
+    guide.className = "lesson-steps reading-steps";
+    tabs.before(guide);
+    guide.append(tabs);
+    const items = [...tabs.querySelectorAll('[role="tab"]')];
+    items.forEach((tab, i) => {
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      const next = items[i + 1];
+      const button = document.createElement(next ? "button" : "a");
+      button.className = "reading-continue";
+      if (next) {
+        button.type = "button";
+        button.textContent = "Sıradaki deney · " + next.textContent.trim() + " →";
+        button.addEventListener("click", () => {
+          next.click();
+          next.focus({ preventScroll: true });
+          guide.scrollIntoView({ block: "start" });
+        });
+      } else {
+        button.href = "#defter-laboratuvar";
+        button.textContent = "Gözlemlerini yorumla →";
+      }
+      panel.append(button);
+    });
+  }
+
+  function organizeReading(d, section, native, opening) {
+    document.body.classList.add("reading-mode");
+    const inner = section.querySelector(".digest-inner");
+    const pick = id => section.querySelector("#" + id);
+    const head = section.querySelector(".digest-head");
+    const idea = section.querySelector(".digest-idea");
+    const done = pick("digestDoneBtn");
+    const quiz = pick("defter-sinav");
+    const practice = pick("deney-yeni-ornek");
+    const worked = pick("defter-ornek");
+    const title = document.createElement("h2");
+    title.id = "uygulama-baslik";
+    title.tabIndex = -1;
+    title.textContent = d.reading.practice || "Şimdi sen dene";
+    native.prepend(title);
+    opening.addEventListener("keydown", event => {
+      if (event.target.closest("button, input, a")) event.stopPropagation();
+    });
+    const first = native.querySelector("[data-after-concepts]");
+    if (first) title.after(first);
+    const local = native.querySelector(".lesson-nav");
+    if (local) {
+      local.querySelector('a[href="#sinama"]')?.remove();
+      local.setAttribute("aria-label", "Uygulamadaki bölümler");
+    }
+    const map = document.createElement("nav");
+    map.className = "reading-map";
+    map.setAttribute("aria-label", "Dersin bölümleri");
+    for (const [target, label] of [
+      [head.querySelector("h2"), "Kavramlar"], [worked, "Örnek"],
+      [title, "Dene"], [practice, "Yorumla"], [quiz, "Sınama"]
+    ]) {
+      if (!target) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.textContent = label;
+      map.append(link);
+    }
+    opening.querySelector(".reading-intro").after(map);
+    // Aynı öğeleri taşı. Formlar, ilerleme kayıtları ve eski # bağlantıları
+    // tek bir kök altında, sayfanın kendi deneyleri kendi stillerinde kalır.
+    const theory = document.createElement("div");
+    theory.className = "digest reading-theory";
+    const firstHalf = document.createElement("div");
+    firstHalf.className = "digest-inner";
+    theory.append(firstHalf);
+    firstHalf.append(...[head, idea, pick("defter-kavramlar"), worked].filter(Boolean));
+    const follow = document.createElement("div");
+    follow.className = "digest";
+    follow.append(inner);
+    section.className = "reading-lesson";
+    native.before(section);
+    section.append(theory, native, follow);
+
+    // Eski sayfadaki sorular ve kaynaklar bir kez, kapanışta yer alır.
+    for (const [selector, target] of [
+      ["[data-reading-check]", quiz], ["[data-reading-next]", pick("defter-sonraki")],
+      ["[data-reading-sources]", pick("defter-kaynaklar")]
+    ]) {
+      const extra = native.querySelector(selector);
+      if (!extra || !target) continue;
+      const heading = extra.querySelector("h2");
+      if (heading) heading.hidden = true;
+      const existing = new Set([...target.querySelectorAll("a")].map(link => link.href));
+      for (const link of extra.querySelectorAll("li > a:only-child")) {
+        if (existing.has(link.href)) link.closest("li").remove();
+      }
+      if (target === quiz) target.querySelector(".digest-section-head").after(extra);
+      else target.append(extra);
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "reading-finish";
+    wrap.innerHTML = '<p>' + esc(d.reading.takeaway) + '</p>';
+    if (done) wrap.append(done);
+    // Sözlük ve kaynaklar adreslenebilir kalır. Yalnızca ek okumaları katla.
+    const extra = document.createElement("details");
+    extra.className = "reading-more";
+    extra.innerHTML = "<summary>Derinleş · Öykü, ayrıntılar ve ileri okuma</summary>";
+    for (const id of ["defter-hikaye", "defter-vay", "defter-kopru"]) {
+      const block = pick(id);
+      if (block && block.classList.contains("digest-section")) extra.append(block);
+    }
+    const order = [pick("defter-laboratuvar"), pick("defter-yanilgilar"), practice, quiz, wrap,
+      extra, pick("defter-sozluk"), pick("defter-sonraki"), pick("defter-kaynaklar"), inner.querySelector("footer")];
+    inner.append(...order.filter(Boolean));
+    function reveal() {
+      if (!location.hash) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && extra.contains(target) && !extra.open) {
+        extra.open = true;
+        target.scrollIntoView({ block: "start" });
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+  }
+
   function introduce(d, section) {
     const scene = document.getElementById("gorsel-anlatim");
     const bar = document.querySelector(".app-topbar");
@@ -636,8 +848,9 @@
     const meta = [d.field, d.level, d.minutes && d.minutes + " dk"].filter(Boolean);
     const hook = textOf(d.hook).trim();
     const question = hook.match(/^[^?]{12,215}\?(?=\s|$)/u)?.[0];
-    const lead = question || textOf(d.tagline);
-    const remaining = question ? hook.slice(question.length).trim() : hook;
+    const reading = !game && d.reading;
+    const lead = reading?.question || question || textOf(d.tagline);
+    const remaining = reading ? "" : question ? hook.slice(question.length).trim() : hook;
     opening.innerHTML = `
       <div class="opening-meta">${meta.map(esc).join(" &nbsp; · &nbsp; ")}</div>
       <h1>${esc(d.title)}</h1>
@@ -651,21 +864,36 @@
       if (heading) opening.querySelector("h1").replaceWith(heading);
       bar.after(opening);
       const intro = native.querySelector(".lesson-intro");
-      if (intro) {
+      if (reading && intro) intro.hidden = true;
+      else if (intro) {
         for (const p of intro.querySelectorAll("p")) {
           if ([lead, hook, textOf(d.tagline)].includes(p.textContent.trim())) p.hidden = true;
         }
         if (!intro.querySelector(":scope > :not([hidden])")) intro.hidden = true;
       }
       const local = native.querySelector("nav.lesson-nav");
-      if (local) {
+      if (local && !reading) {
         const choices = document.createElement("details");
         choices.className = "lesson-contents";
         choices.innerHTML = "<summary>Uygulamadaki bölümler</summary>";
         local.before(choices);
         choices.append(local);
       }
-      native.querySelectorAll('[role="tablist"]').forEach(guideSteps);
+      native.querySelectorAll('[role="tablist"]').forEach(reading ? showExperiments : guideSteps);
+    }
+    if (reading) {
+      const intro = document.createElement("p");
+      intro.className = "reading-intro";
+      intro.textContent = reading.intro;
+      opening.append(intro);
+      const first = native.querySelector("[data-first-look]");
+      if (first) opening.append(first);
+      const guide = scene?.shadowRoot?.querySelector(".heading");
+      if (guide) {
+        const line = guide.querySelector("p") || document.createElement("p");
+        line.textContent = reading.lens;
+        guide.append(line);
+      }
     }
     if (scene) opening.append(scene);
     bar.querySelector(".app-topbar-title").textContent = d.title;
@@ -681,7 +909,7 @@
       // Ok tuşlarıyla ölçüyü değiştirirken oyun arka planda hamle yapmasın.
       measure.addEventListener("keydown", event => event.stopPropagation());
     }
-    if (!game) {
+    if (!game && !reading) {
       const start = document.createElement("h2");
       start.className = "lesson-action";
       start.textContent = "Şimdi sen dene";
@@ -734,6 +962,7 @@
         card.querySelector(".digest-num").textContent = String(++number).padStart(2, "0");
       }
     }
+    if (reading) organizeReading(d, section, native, opening);
     if (location.hash === "#gorsel-anlatim") scene?.scrollIntoView({ block: "start" });
     if (location.hash === "#kesif-defteri") focusDigest(section);
   }
@@ -755,11 +984,14 @@
 
   function focusLinkedTarget() {
     // Defter sonradan eklenir. Dış bağlantıdaki hedef ilk HTML'de henüz görünmez.
-    if (!/^#(?:kavram-|deney-|defter-)/.test(location.hash)) return;
+    if (!location.hash) return;
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
     const term = document.getElementById(id);
-    if (!term?.matches(".digest-glossary dt, .digest-exp, .digest-section, #defter-hikaye, .lesson-transfer")) return;
+    if (!term) return;
+    const activity = term.matches(".reading-mode [data-first-look], .reading-mode #uygulama-baslik, .reading-mode .app-content > section[id]:not([hidden], [data-lesson-workshop], [role=tabpanel])");
+    if (!activity && !term.matches(".digest-glossary dt, .digest-exp, .digest-section, #defter-hikaye, .lesson-transfer")) return;
+    if (activity && !term.hasAttribute("tabindex")) term.tabIndex = -1;
     const isTerm = term.matches(".digest-glossary dt");
     const workshop = document.querySelector(".app-workshop-target");
     const workshopLink = workshop && document.querySelector(`.app-lesson-nav a[href="#${CSS.escape(workshop.id)}"]`);
@@ -777,7 +1009,12 @@
     // Yazı tipi yüklenemediğinde de defterin satırları yeniden kırılabilir.
     const observer = new ResizeObserver(() => {
       const { top, bottom } = term.getBoundingClientRect();
-      if (document.activeElement === term && (top < 0 || (isTerm ? bottom > innerHeight : top >= innerHeight))) align();
+      if (document.activeElement !== term) return;
+      if (activity) {
+        // İlk düzen değişirken tarayıcı bölümü sabit başlığın altına taşıyabilir.
+        const margin = parseFloat(getComputedStyle(term).scrollMarginTop);
+        if (Math.abs(top - margin) > 2) align();
+      } else if (top < 0 || (isTerm ? bottom > innerHeight : top >= innerHeight)) align();
     });
     observer.observe(document.body);
     const listening = new AbortController();
@@ -805,6 +1042,7 @@
     // Okur yanıtını düzenlerken oklar, boşluk ve Enter oyuna iletilmesin.
     for (const type of ["keydown", "keypress", "keyup"]) {
       section.addEventListener(type, event => {
+        if (d.reading && event.target.closest(".app-content")) return;
         if (event.target.closest("textarea, input, select, button, summary, a")) event.stopPropagation();
       });
     }

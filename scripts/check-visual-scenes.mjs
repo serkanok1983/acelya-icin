@@ -98,6 +98,23 @@ function inspectFlow(host) {
     if (!guide) { problems.push("Adım denetimi eksik"); continue; }
     const active = () => tabs.querySelector('[aria-selected="true"]');
     const previous = active();
+    if (guide.classList.contains("reading-steps")) {
+      const entries = [...tabs.querySelectorAll('[role="tab"]')];
+      check(tabs.scrollWidth <= tabs.clientWidth + 1 && entries.every(tab => tab.checkVisibility()), "Tüm deneyler görünür olmalı");
+      previous.click();
+      for (const [i, tab] of entries.entries()) {
+        tab.click();
+        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+        check(tab === active() && panel?.checkVisibility(), "Deney açılmadı " + tab.id);
+        if (i + 1 < entries.length) {
+          panel.querySelector(".reading-continue").click();
+          check(active() === entries[i + 1], "Sonraki deney seçilemedi");
+        }
+      }
+      previous.click();
+      check(active() === previous, "İlk deneye dönülemedi");
+      continue;
+    }
     const count = guide.querySelector(".step-count");
     count.click();
     check(count.getAttribute("aria-expanded") === "true", "Adım listesi açılmadı");

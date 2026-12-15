@@ -1,5 +1,12 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["dna-replikasyon"] = {
+  reading: {
+    "question": "Bir DNA çiftinde işaret yoksa iki iplik de yeni midir?",
+    "intro": "Bir merdivenin iki yanını düşün. Her yan ayrıldığında karşısına yeni bir eş geliyor. İlk merdivenin yalnız bir yanına bir işaret koyarsan öteki yanı nasıl takip edersin?",
+    "lens": "Önce baklavayı izle. İkinci denemede halkayı kaldır ve alttaki gri çizgiyi başlangıca kadar gözünle takip et.",
+    "practice": "İşaretlerin izini sür",
+    "takeaway": "Her yeni çiftte önceki turdan bir iplik bulunur. Başlangıçta yalnız bir ipliği işaretlersen onun izini tek bir çiftte bulursun. Öteki çiftin geçmişini okuyabilmek için hangi ipliği işaretsiz bıraktığını da bilmen gerekir."
+  },
   "moments": {
     "İkisi de renkli": {
       "at": 575,
@@ -34,40 +41,50 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
   ],
   core: [
     {
-      heading: "Tamamlayıcılık: kalıp molekülün kendi içinde",
-      body: 'Bir ipliğin dizisini biliyorsan ötekini bilirsin. Adenin yalnız timinle (iki hidrojen bağı), guanin yalnız sitozinle (üç hidrojen bağı) eşleşir; çünkü yalnız bu çiftler hem doğru hidrojen bağlarını kurar hem de sarmalın 2 nanometrelik genişliğine tam sığar. Hücrenin ayrı bir "orijinal" saklamasına gerek yoktur: her iplik ötekinin negatifidir. İki iplik zıt yöne bakar (<strong>antiparalel</strong>): üstteki solda 5′ ile başlarsa alttaki solda 3′ ile başlar. Bu yüzden alt ipliği kendi 5′ ucundan okumak için hem tamamlamak hem ters çevirmek gerekir; buna <strong>ters tamamlayıcı</strong> denir. Erime sıcaklığı için sayfa iki kaba kural kullanır: 14 bazdan kısa diziler için Wallace kuralı T<sub>m</sub> ≈ 2·(A+T) + 4·(G+C) °C, daha uzunlar için T<sub>m</sub> ≈ 64.9 + 41·(G+C − 16.4)/N °C. İkisi de tuz ve iplik derişimini sabit sayar, komşu bazların etkisini hiç hesaba katmaz; gerçek değer birkaç °C, hatta daha fazla sapabilir. Geçerlilik sınırı da süs değildir: GC formülü kısa dizilerde anlamını yitirir, 6 bazlık GAATTC için 64.9 + 41·(2 − 16.4)/6 ≈ −33.5 °C gibi fiziksel olmayan bir sayı verir. Sayfa bu yüzden orada değer yerine "—" yazar.',
-      formula: "A = T, G ≡ C · H-bağı = 2·n<sub>AT</sub> + 3·n<sub>GC</sub>",
-      formulaNote:
-        "Çizgi sayısı hidrojen bağı sayısıdır. G–C bakımından zengin DNA daha yüksek sıcaklıkta ayrılır. Bunun asıl nedeni, üst üste dizilen bazların birbirini çekmesinin (<strong>baz istiflenmesi</strong>) G–C çiftlerinde daha güçlü olmasıdır; fazladan hidrojen bağı da katkı verir.",
+      "heading": "İki iplik birbirini nasıl tamamlar?",
+      "body": "DNA’yı oluşturan iki iplik, merdivenin basamakları boyunca eşleşir. Bir yanda A varsa karşısında T, G varsa karşısında C bulunur. Bir iplik ayrıldığında, üzerindeki harfler yeni eşinde hangi harflerin yer alacağını belirler. Bu yüzden her birine <strong>kalıp</strong> diyoruz.",
+      "more": "Yön ve tamamlayıcılık",
+      "further": "Her ipliğin birbirinden farklı iki ucu vardır. Bunlar 5′ ve 3′ diye adlandırılır. Merdivenin bir yanında 5′ ucundan başlayıp aşağı inersen öteki yanında aynı hizadaki uç 3′ olur. Bu ters yönlü düzene <strong>antiparalel</strong> denir.",
+      "advancedFormula": true,
+      "formula": "A = T, G ≡ C · H-bağı = 2·n<sub>AT</sub> + 3·n<sub>GC</sub>",
+      "formulaNote": "Çizgi sayısı hidrojen bağı sayısıdır. G–C bakımından zengin DNA daha yüksek sıcaklıkta ayrılır. Bunun asıl nedeni, üst üste dizilen bazların birbirini çekmesinin (<strong>baz istiflenmesi</strong>) G–C çiftlerinde daha güçlü olmasıdır; fazladan hidrojen bağı da katkı verir."
     },
     {
-      heading: "Eski iplik ile izli iplik aynı mı?",
-      body: "Animasyonda turkuaz ipliklerin ikisi de yeni. Birinci denemede eski ipliklerin ikisine de ayrı birer işaret koydun. İkinci denemede alt ipliğin işaretini kaldır. Gri ipliğin kesintisiz çizgisini izlediğinde onun yine ilk çiftten geldiğini görebilirsin. Bu basitleştirilmiş çizim, ipliklerin kökenini gösterir. Yeni ipliklerin hangi yönde ve hangi sırayla yapıldığı ayrı bir sorudur.<br><br>İlk iki ipliğin de izli olduğunu varsay. İşaretlerin kaybolmadığı bu modelde, ilk turdan itibaren iki çiftin içinde birer başlangıç ipliği vardır. Toplam çift sayısı her turda iki katına çıkar. Üçüncü turda baştan kalan işaretleri sekiz çiftin yalnız ikisinde bulursun.",
-      formula: "melez = 2<sup>1−g</sup>, hafif = 1 − 2<sup>1−g</sup> (g ≥ 1)",
-      formulaNote:
-        "İki başlangıç ipliğinin de işaretli olduğu ideal modelde g kopyalama turu sonunda başlangıçtan bir iplik taşıyan çiftlerin payı 2/2<sup>g</sup> olur.",
+      "heading": "Eski iplik ile izli iplik aynı mı?",
+      "body": "Gri ipliğin üzerinde halka görünmese de çizgisi başlangıca kadar uzanır. İpliğin yaşı ile üzerine koyduğun işaret iki ayrı bilgidir. Hangi ipliğin ilk çiftten geldiğini çizgisini izleyerek, hangisinin işaretlendiğini ise simgesine bakarak anlarsın.",
+      "more": "İki işaretin payı her turda nasıl değişir?",
+      "further": "İlk iki ipliğin de izli olduğunu varsay. İşaretlerin kaybolmadığı bu modelde, ilk turdan itibaren iki çiftin içinde birer başlangıç ipliği vardır. Toplam çift sayısı her turda iki katına çıkar. Üçüncü turda baştan kalan işaretleri sekiz çiftin yalnız ikisinde bulursun.",
+      "advancedFormula": true,
+      "formula": "melez = 2<sup>1−g</sup>, hafif = 1 − 2<sup>1−g</sup> (g ≥ 1)",
+      "formulaNote": "İki başlangıç ipliğinin de işaretli olduğu ideal modelde g kopyalama turu sonunda başlangıçtan bir iplik taşıyan çiftlerin payı 2/2<sup>g</sup> olur."
     },
     {
-      heading: "Çatalda çalışan ekip",
-      body: "Replikasyon tek bir enzimin değil, bir makinenin işidir. <strong>Helikaz</strong> hidrojen bağlarını kopararak iki ipliği ayırır; açılan Y biçimli bölgeye <strong>replikasyon çatalı</strong> denir. Tek kalan iplikleri <strong>tek iplik bağlayıcı proteinler</strong> yeniden sarılmasın diye tutar. Çatalın önünde biriken burulmayı <strong>topoizomeraz</strong> gevşetir. <strong>Primaz</strong>, kalıba 5–10 nükleotitlik kısa bir RNA parçası (<strong>primer</strong>) yazar; çünkü polimeraz boşa başlayamaz, uzatacak bir 3′ ucu ister. Sonra <strong>DNA polimeraz</strong> (bakteride Pol III) primeri uzatır. Bir Okazaki parçası bitince <strong>DNA polimeraz I</strong>, bu parçanın 3′ ucundan devam ederek önündeki parçanın RNA primerini söker ve yerine DNA yazar; <strong>ligaz</strong> da kalan çentiği kapatır.",
-      formula: "Helikaz → tek iplik bağlayıcı → primaz → Pol III → Pol I → ligaz",
-      formulaNote:
-        "Çatalda iş sırası. 02 sekmesinde helikaz turuncu okla, Pol III dairelerle, primerler morla, kapatılmamış çentikler kırmızı çizgiyle görünür. Tek iplik bağlayıcı proteinler, topoizomeraz ve kayan kıskaç çizilmez.",
+      "heading": "Ayrılma nerede başlar?",
+      "body": "Merdivenin bir ucunu iki yana açtığını düşün. Açılmış iki yanla henüz birleşik bölümün buluştuğu yerde bir Y görürsün. Bu bölgeye <strong>replikasyon çatalı</strong> denir. Çatal ilerledikçe eşleşmeye hazır iki kalıp ortaya çıkar.",
+      "more": "Çatal çizimini oku",
+      "further": "Replikasyon tek bir enzimin değil, bir makinenin işidir. <strong>Helikaz</strong> hidrojen bağlarını kopararak iki ipliği ayırır; açılan Y biçimli bölgeye <strong>replikasyon çatalı</strong> denir. Tek kalan iplikleri <strong>tek iplik bağlayıcı proteinler</strong> yeniden sarılmasın diye tutar. Çatalın önünde biriken burulmayı <strong>topoizomeraz</strong> gevşetir. <strong>Primaz</strong>, kalıba 5–10 nükleotitlik kısa bir RNA parçası (<strong>primer</strong>) yazar; çünkü polimeraz boşa başlayamaz, uzatacak bir 3′ ucu ister. Sonra <strong>DNA polimeraz</strong> (bakteride Pol III) primeri uzatır. Bir Okazaki parçası bitince <strong>DNA polimeraz I</strong>, bu parçanın 3′ ucundan devam ederek önündeki parçanın RNA primerini söker ve yerine DNA yazar; <strong>ligaz</strong> da kalan çentiği kapatır.",
+      "advancedFormula": true,
+      "formula": "Helikaz → tek iplik bağlayıcı → primaz → Pol III → Pol I → ligaz",
+      "formulaNote": "Çatalda iş sırası. 02 sekmesinde helikaz turuncu okla, Pol III dairelerle, primerler morla, kapatılmamış çentikler kırmızı çizgiyle görünür. Tek iplik bağlayıcı proteinler, topoizomeraz ve kayan kıskaç çizilmez."
     },
     {
-      heading: "Yön sorunu: öncü ve geciken iplik",
-      body: "Polimeraz yeni nükleotidi yalnızca büyüyen zincirin serbest 3′-OH ucuna ekler; yani her yeni iplik 5′→3′ yönünde uzar ve kalıbını 3′→5′ okur. İki kalıp antiparalel olduğu için bu yön bir kalıpta çatalla aynı, ötekinde çatalın tersidir. Sayfadaki çatal soldan sağa açılır. Alt kalıp solda 3′ ile başladığı için onun karşısındaki yeni iplik 5′ ucu solda, 3′ ucu çatala dönük olarak kesintisiz uzar: <strong>öncü iplik</strong>. Üst kalıp solda 5′ ile başlar; karşısındaki yeni iplik 5′→3′ yazılabilmek için sola, çatalın tersine büyümek zorundadır. Çatal ℓ kadar tek iplik açtıkça primaz yeni bir primer koyar ve polimeraz oradan geriye doğru yazar: <strong>geciken iplik</strong>, kısa <strong>Okazaki parçaları</strong> hâlinde. L uzunluğunda bir bölgede ⌈L/ℓ⌉ parça ve bir fazlası kadar primer gerekir; parça sayısı hızdan bağımsızdır. Okazaki parçaları bakteride 1000–2000, insan hücresinde 100–200 nükleotit uzunluğundadır; sayfa ℓ = 1000 nt'yi öğretim değeri olarak kullanır.",
-      formula: "Yeni nükleotit yalnız serbest 3′-OH ucuna eklenir",
-      formulaNote:
-        "Gelen nükleotit üç fosfatlıdır (dATP, dGTP…); iki fosfatı koparken açığa çıkan enerji yeni bağı kurar. Neden hep bu yön? Enerji gelen nükleotitte taşındığı için, düzeltme okuması yanlış harfi söktüğünde zincirin ucu uzatılmaya hazır kalır. Ters yönde yazan bir enzim, her düzeltmede enerji kaynağını da kesip atardı.",
+      "heading": "İki yönde tek kural",
+      "body": "Karşılıklı iki iplik ters yönlere bakar. Yeni ipliklerin ikisi de yalnızca bir yönde uzayabildiği için biri çatalla birlikte ilerlerken öteki kısa parçalar hâlinde oluşur. Bu parçalar birleştiğinde iki kesintisiz çift ortaya çıkar.",
+      "more": "Öncü ve geciken iplik",
+      "further": "Polimeraz yeni nükleotidi yalnızca büyüyen zincirin serbest 3′-OH ucuna ekler; yani her yeni iplik 5′→3′ yönünde uzar ve kalıbını 3′→5′ okur. İki kalıp antiparalel olduğu için bu yön bir kalıpta çatalla aynı, ötekinde çatalın tersidir. Sayfadaki çatal soldan sağa açılır. Alt kalıp solda 3′ ile başladığı için onun karşısındaki yeni iplik 5′ ucu solda, 3′ ucu çatala dönük olarak kesintisiz uzar: <strong>öncü iplik</strong>. Üst kalıp solda 5′ ile başlar; karşısındaki yeni iplik 5′→3′ yazılabilmek için sola, çatalın tersine büyümek zorundadır. Çatal ℓ kadar tek iplik açtıkça primaz yeni bir primer koyar ve polimeraz oradan geriye doğru yazar: <strong>geciken iplik</strong>, kısa <strong>Okazaki parçaları</strong> hâlinde. L uzunluğunda bir bölgede ⌈L/ℓ⌉ parça ve bir fazlası kadar primer gerekir; parça sayısı hızdan bağımsızdır. Okazaki parçaları bakteride 1000–2000, insan hücresinde 100–200 nükleotit uzunluğundadır; sayfa ℓ = 1000 nt'yi öğretim değeri olarak kullanır.",
+      "advancedFormula": true,
+      "formula": "Yeni nükleotit yalnız serbest 3′-OH ucuna eklenir",
+      "formulaNote": "Gelen nükleotit üç fosfatlıdır (dATP, dGTP…); iki fosfatı koparken açığa çıkan enerji yeni bağı kurar. Neden hep bu yön? Enerji gelen nükleotitte taşındığı için, düzeltme okuması yanlış harfi söktüğünde zincirin ucu uzatılmaya hazır kalır. Ters yönde yazan bir enzim, her düzeltmede enerji kaynağını da kesip atardı."
     },
     {
-      heading: "Hata, düzeltme ve Poisson sayımı",
-      body: "Polimeraz hızlıdır ama kusursuz değildir. Eklediği nükleotidi hemen kontrol eden bir <strong>düzeltme okuması</strong> vardır: yanlış eşleşmeyi hisseder, geri gider ve 3′→5′ yönünde söker. Replikasyondan sonra devreye giren <strong>yanlış eşleşme onarımı</strong> yeni iplikteki kalan hataların çoğunu temizler. Sayfa bunları öğretim değerleriyle çarpar: polimeraz tek başına baz başına 10⁻⁵, düzeltme ve onarım her biri 100 kat; toplam p = 10⁻⁹. Bu sayılar büyüklük mertebesidir ve enzime, canlıya göre değişir. Sayım tarafı ise kesindir: G baz, her biri bağımsız ve küçük p olasılıkla yanlış kopyalanırsa kopya başına hata sayısı binom dağılır; p küçük, G büyük olduğunda bu dağılım ortalaması E = pG olan <strong>Poisson dağılımına</strong> yaklaşır. Poisson'da varyans ortalamaya eşittir ve hiç hata olmama olasılığı e<sup>−E</sup>'dir.",
-      formula: "E = p·G · P(k hata) ≈ Eᵏ e<sup>−E</sup> / k!",
-      formulaNote:
-        "p = 10⁻⁵ × 10⁻² × 10⁻² = 10⁻⁹ (öğretim değerleri). E. coli'de E = 0.0046, hatasız kopya payı e<sup>−0.0046</sup> ≈ 99.5 %; 6×10⁹ bazlık insan hücresinde E = 6, hatasız kopya payı yalnız 0.2 %.",
-    },
+      "heading": "Ortalama, tek bir kopyayı anlatır mı?",
+      "body": "Bir çizimde her kopyada ortalama bir hata gösteriliyorsa hatasız bir kopya görebilir misin? Evet. Örneğin iki kopyadan birinde hiç hata yokken diğerinde iki hata varsa ortalama yine birdir. Düzeltme, hataların ne kadar sık kaldığını değiştirir.",
+      "more": "Dağılım ve ortalama",
+      "further": "Polimeraz hızlıdır ama kusursuz değildir. Eklediği nükleotidi hemen kontrol eden bir <strong>düzeltme okuması</strong> vardır: yanlış eşleşmeyi hisseder, geri gider ve 3′→5′ yönünde söker. Replikasyondan sonra devreye giren <strong>yanlış eşleşme onarımı</strong> yeni iplikteki kalan hataların çoğunu temizler. Sayfa bunları öğretim değerleriyle çarpar: polimeraz tek başına baz başına 10⁻⁵, düzeltme ve onarım her biri 100 kat; toplam p = 10⁻⁹. Bu sayılar büyüklük mertebesidir ve enzime, canlıya göre değişir. Sayım tarafı ise kesindir: G baz, her biri bağımsız ve küçük p olasılıkla yanlış kopyalanırsa kopya başına hata sayısı binom dağılır; p küçük, G büyük olduğunda bu dağılım ortalaması E = pG olan <strong>Poisson dağılımına</strong> yaklaşır. Poisson'da varyans ortalamaya eşittir ve hiç hata olmama olasılığı e<sup>−E</sup>'dir.",
+      "advancedFormula": true,
+      "formula": "E = p·G · P(k hata) ≈ Eᵏ e<sup>−E</sup> / k!",
+      "formulaNote": "p = 10⁻⁵ × 10⁻² × 10⁻² = 10⁻⁹ (öğretim değerleri). E. coli'de E = 0.0046, hatasız kopya payı e<sup>−0.0046</sup> ≈ 99.5 %; 6×10⁹ bazlık insan hücresinde E = 6, hatasız kopya payı yalnız 0.2 %."
+    }
   ],
   lab: {
     intro:
@@ -136,7 +153,8 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
       "İlk iki iplik ilk turda ayrılır. Sonraki her turda bu ipliklerin her biri tek bir çiftte kalır. Başlangıç ipliği taşıyan iki ayrı çift vardır.",
       "Baklava eski ipliklerden yalnız birine kondu. Sekiz çiftten birinde onu görürsün. İlk çiftin öbür ipliği, geri kalan yedi çiftten birindedir."
     ],
-    "result": "İki çiftte başlangıç ipliği var. Yalnız birini baklavadan tanırsın. Yedi işaretsiz çiftten altısı başlangıçtaki iki ipliğin hiçbirini taşımıyor."
+    "result": "İki çiftte başlangıç ipliği var. Yalnız birini baklavadan tanırsın. Yedi işaretsiz çiftten altısı başlangıçtaki iki ipliğin hiçbirini taşımıyor.",
+    "title": "Tek işaretin yolculuğu"
   },
   misconceptions: [
     {

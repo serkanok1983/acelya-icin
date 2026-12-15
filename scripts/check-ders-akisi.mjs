@@ -1,0 +1,208 @@
+// node scripts/check-ders-akisi.mjs [--webkit] [--shots]
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium, webkit } from "playwright";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const pilots = [
+  "sarkac", "turev", "histogram-sinif-baslangici", "dna-replikasyon",
+  "platon-felsefesi", "film-cozumleme-atolyesi", "bellek-ve-ogrenme", "legato-ve-staccato"
+];
+const files = readdirSync(resolve(root, "shared/digest")).filter(name => name.endsWith(".js"));
+const schedule = readFileSync(resolve(root, "docs/ders-akisi-turlari.md"), "utf8");
+const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
+  [...text.matchAll(/\]\(https:\/\/serkanok1983\.github\.io\/acelya-icin\/([\w+-]+)\.html\)/g)].map(m => m[1]));
+assert.equal(groups.length, 41);
+assert.ok(groups.every(list => list.length === 12));
+assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
+
+const engine = process.argv.includes("--webkit") ? webkit : chromium;
+const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
+if (out) mkdirSync(out, { recursive: true });
+const origin = "http://127.0.0.1:8392";
+const browser = await engine.launch();
+const clicks = async (page, slug) => {
+  const el = selector => page.locator(selector);
+  const text = selector => el(selector).textContent();
+  async function range(sel, value) {
+    await el(sel).evaluate((element, x) => {
+      element.value = x;
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
+  }
+  switch (slug) {
+    case "sarkac":
+      for (let i = 0; i < 3; i++) await el("#bell-play").press("Enter");
+      assert.match(await text("#bell-note"), /Üçüncü zil/);
+      await el("#bell-check button").nth(1).press("Enter");
+      assert.match(await text("#bell-feedback"), /Evet/);
+      break;
+    case "turev":
+      await range("#iki-yan-aralik", 4);
+      assert.match(await text("#iki-yan-sonuc"), /1,99.*2,01/);
+      await el("#iki-yan-model").selectOption("corner");
+      assert.match(await text("#iki-yan-sonuc"), /-1 m\/s.*1 m\/s/);
+      break;
+    case "histogram-sinif-baslangici":
+      await el("#sag-genislik").selectOption("12.5");
+      assert.match(await text("#sag-alan"), /12,5 × 0,04 = 0,5/);
+      break;
+    case "dna-replikasyon":
+      await el("#iz-alt").uncheck();
+      await el("#iz-koken").check();
+      await range("#iz-tur", 3);
+      assert.equal(await el("#iz-ciftler > div:last-child i").count(), 8);
+      assert.equal(await el("#iz-ciftler > div:last-child .original").count(), 2);
+      assert.match(await text("#iz-sonuc"), /8 çiftin 1 tanesinde.*1 tanesi işaretsiz/);
+      break;
+    case "platon-felsefesi":
+      await range("#genislik", 4);
+      await range("#aci", 90);
+      for (const id of ["#kenarlar", "#acilar"]) assert.match(await text(id), /Kare oldu/);
+      break;
+    case "film-cozumleme-atolyesi":
+      await el("#pencere summary").press("Enter");
+      assert.ok(await el("#pencere details[open]").isVisible());
+      assert.match(await text("#pencere details"), /0:09/);
+      break;
+    case "bellek-ve-ogrenme":
+      for (const [i, value] of ["%50,0", "%40,0"].entries()) {
+        await el("[data-times]").nth(i).press("Enter");
+        assert.equal(await text("#svQ"), value);
+      }
+      break;
+    case "legato-ve-staccato":
+      await range("#tut", 30);
+      assert.equal(await text("#sus"), "0,30 s ses + 0,10 s sessizlik = 0,40 s");
+      await el("[data-phrasing]").click();
+      assert.equal(await el("[data-phrasing]").getAttribute("aria-pressed"), "true");
+      await range("#tut", 40);
+      assert.equal(await el("[data-phrasing]").getAttribute("aria-pressed"), "false");
+      assert.match(await text("#sus"), /0,00 s sessizlik/);
+  }
+};
+
+try {
+  for (const width of [390, 1280, 320]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 844 }, locale: "tr-TR", reducedMotion: "reduce", serviceWorkers: "block"
+    });
+    await context.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.protocol === "blob:") return route.continue();
+      const file = resolve(root, "." + decodeURIComponent(url.pathname));
+      if (url.origin !== origin || !file.startsWith(resolve(root) + sep)) return route.abort();
+      await route.fulfill({ path: file });
+    });
+    await context.addInitScript(theme => {
+      localStorage.setItem("acelya-theme", theme);
+      // Sesin donanımsal kalitesini ölçmez. Türkçe metni ve durdurma sırasını sınar.
+      window.readback = [];
+      Object.defineProperty(window, "speechSynthesis", { value: {
+        getVoices: () => [], cancel: () => {},
+        speak: entry => window.readback.push(entry)
+      }});
+      Object.defineProperty(window, "SpeechSynthesisUtterance", { value: class {
+        constructor(text) { this.text = text; }
+      }});
+    }, width === 390 ? "dark" : "light");
+    for (const slug of pilots) {
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      page.setDefaultTimeout(10000);
+      try {
+        await page.goto(origin + "/" + slug + ".html");
+        await page.locator(".reading-finish").waitFor();
+        const places = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const d = window.ACELYA_DIGEST[document.body.dataset.page];
+          const select = s => document.querySelector(s);
+          const verify = (ok, message) => { if (!ok) throw new Error(message); };
+          const rect = el => el.getBoundingClientRect();
+          const order = [".opening-lead", ".reading-intro", ".reading-map", "#gorsel-anlatim", ".digest-idea",
+            "#defter-kavramlar", "#defter-ornek", "#uygulama-baslik", "#defter-laboratuvar", "#deney-yeni-ornek",
+            "#defter-sinav", ".reading-finish", "#digestDoneBtn", "#defter-sonraki", "#defter-kaynaklar"];
+          const positions = order.map(selector => {
+            const element = select(selector);
+            verify(element && rect(element).height > 0, selector);
+            return Math.round(rect(element).top + scrollY);
+          });
+          verify(positions.every((y, i) => !i || y > positions[i-1]), "Ders sırası " + positions.join(", "));
+          verify(select(".opening-lead").textContent === d.reading.question, "Açılış");
+          verify(select("#gorsel-anlatim").shadowRoot.querySelector(".heading p").textContent === d.reading.lens, "Bakış yönergesi");
+          verify(select(".reading-finish p").textContent === d.reading.takeaway, "Özet");
+          verify([...document.querySelectorAll(".reading-map a")].every(link =>
+            rect(link).height >= 43 && document.getElementById(link.hash.slice(1))), "Ders haritası");
+          for (const label of ["Kendini sına", "Kaynaklar"]) {
+            verify([...document.querySelectorAll("h2, h3")].filter(h => rect(h).height && h.textContent.trim() === label).length === 1,
+              "Kapanış tekrarı " + label);
+          }
+          for (const tab of document.querySelectorAll('[role="tab"]')) {
+            const box = rect(tab);
+            verify(box.left >= 0 && box.right <= innerWidth + 1 && box.height > 0, tab.id);
+          }
+          for (const p of document.querySelectorAll("p + p")) {
+            if (p.textContent.length > 70) verify(p.textContent.trim() !== p.previousElementSibling.textContent.trim(), "Yinelenen paragraf");
+          }
+          for (const block of document.querySelectorAll(".app-content > section[id]")) {
+            verify(parseFloat(getComputedStyle(block).scrollMarginTop) >= rect(select(".app-topbar")).height,
+              "Üst çubuk başlığı kapatıyor " + block.id);
+          }
+          verify(!select(".digest-result").checkVisibility(), "Çözüm erken açıldı");
+          verify(document.documentElement.scrollWidth <= innerWidth + 1, "Yatay taşma");
+          return [positions[4], positions[6]];
+        });
+        const snapshot = async (suffix, selector) => {
+          if (!out || width === 320) return;
+          await page.evaluate(sel => scrollTo(0, sel ? document.querySelector(sel).getBoundingClientRect().top + scrollY - 62 : 0), selector);
+          await page.screenshot({ path: resolve(out, slug + "-" + width + suffix + ".jpg"), quality: 87 });
+        };
+        await snapshot("");
+        await page.locator(".reading-map a").nth(1).press("Enter");
+        await page.waitForFunction(() => location.hash === "#defter-ornek");
+        await page.locator("#defter-ornek .digest-section-head button").click();
+        assert.equal(await page.evaluate(() => window.readback[0].text), (await page.locator(".digest-prompt").textContent()).trim());
+        await page.locator("#defter-ornek [data-next-step]").click();
+        await page.locator("#defter-ornek .digest-section-head button").click();
+        const spoken = await page.evaluate(() => {
+          const [previous, current] = window.readback;
+          previous.onend();
+          current.onend();
+          window.readback.at(-1).onend();
+          return window.readback.map(s => [s.lang, s.text]);
+        });
+        assert.equal(spoken.length, 3);
+        assert.equal(spoken[2][0], "tr-TR");
+        assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
+        await clicks(page, slug);
+        await snapshot("-dene", {
+          sarkac: "#sarkac-gecisleri", "bellek-ve-ogrenme": "#iki-sure", "dna-replikasyon": "#iz-atolyesi",
+          "legato-ve-staccato": ".articulation"
+        }[slug] || "[data-after-concepts]");
+        if (await page.locator(".reading-steps").count()) {
+          await snapshot("-deneyler", ".reading-steps");
+          await page.locator('.reading-steps [role=tab]').first().press("ArrowRight");
+          assert.equal(await page.locator('.reading-steps [role=tab]').nth(1).getAttribute("aria-selected"), "true");
+          await page.locator('[role=tabpanel]:visible .reading-continue').press("Enter");
+          assert.equal(await page.locator('.reading-steps [role=tab]').nth(2).getAttribute("aria-selected"), "true");
+        }
+        const form = page.locator("#deney-yeni-ornek");
+        await form.locator("textarea").fill("Gözlemim · " + slug);
+        await form.locator("button").press("Enter");
+        assert.ok(await form.locator("details[open] blockquote").isVisible());
+        await page.locator("#digestDoneBtn").click();
+        await page.goto(origin + "/" + slug + ".html#defter-hikaye");
+        await page.locator(".reading-more[open] .digest-story").waitFor();
+        assert.equal(await page.locator("#digestDoneBtn").getAttribute("aria-pressed"), "true");
+        assert.equal(await form.locator("textarea").inputValue(), "Gözlemim · " + slug);
+        assert.deepEqual(errors, []);
+        console.log(engine.name(), width, slug, "ana fikir ve örnek (px)", ...places, "PASS");
+      } catch (e) { throw new Error(slug + " " + width + "px · " + e.message, { cause: e }); }
+      finally { await page.close(); }
+    }
+    await context.close();
+  }
+} finally { await browser.close(); }

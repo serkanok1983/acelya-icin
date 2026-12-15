@@ -12,37 +12,37 @@ window.ACELYA_DIGEST["platon-felsefesi"] = {
   "minutes": 35,
   "tagline": "Aynı tapınağa çıkan iki rotayı izle. Platon’un Menon ve Devlet diyaloglarında doğru bir kanaati, onu destekleyen gerekçeyi ve ortak ölçüt arayışını araştır.",
   "hook": "Biri kenti avucunun içi gibi biliyor. Öteki yolu doğru tahmin etti. İkisi de seni tapınağa götürdüyse yalnız varışa bakarak hangisinin yolu bildiğini anlayabilir misin? Bu kez orta köprüyü kapatalım.",
-  "bigIdea": "Menon’da doğru kanaat, yol gösterirken bilgi kadar işe yarayabilir. Sokrates, bir kanaatin neden doğru olduğunu açıklayabilmenin onu nasıl daha kalıcı kıldığını sorar. Sonuca bak. Ardından sonuca götüren gerekçeyi sınayacak bir şey değiştir.",
+  "bigIdea": "Bir kanaatin doğru çıkmasıyla onu neden doğru saydığını açıklayabilmek arasındaki farkı, aynı hedefe çıkan iki yolda ara.",
   "story": [
-    "Bir kente ilk kez geldin. Kapıda iki rehber de aynı yolu tarif ediyor. İkisi de haklı çıkıyor. Günün sonunda elinde tek bir fotoğraf var. Tapınak, taş basamaklar ve yanında duran iki rehber. Fotoğrafın hangi ayrıntısı birinin yolu bildiğini, ötekinin doğru tahmin ettiğini gösterir?",
-    "Platon’un <em>Menon</em> diyaloğunda Sokrates, Larissa’ya giden yolu bilen biriyle o yol hakkında doğru bir kanaati olan birini karşılaştırır. Yolcuyu ulaştırmak bakımından ikisi de başarılı olabilir. Peki öyleyse bilgiyi neden daha değerli buluruz? Diyalogda bu soru, yerinde durması için bağlanması gereken bir heykel benzetmesine kadar uzanır.",
-    "Köprüler bu ders için çizildi. Şimdi iki rehberin ilk tarifini koru ve orta köprüyü kapat. Rehberlerden biri “Üst sokağa çık” diyor. Öteki, “Üst köprü aynı kıyıya çıkıyor, oradan güneye inince tapınağı bulursun” diyor. İki talimat da işini görebilir. Hangisini haritaya bakarak adım adım sınayabilirsin?"
+    "Tapınağın önünde iki rehberle çekilmiş bir fotoğrafın var. İkisi de sana doğru yolu göstermiş. Rehberlerden biri bu kente dün gelmiş. Fotoğrafa bir şey daha ekleyebilseydin, hangisinin yolu bildiğine karar vermek için neyi kayda alırdın?",
+    "Platon’un <em>Menon</em> diyaloğunda Sokrates bu soruyu Larissa’ya giden bir yolcu üzerinden tartışır. Kenti hiç görmemiş biri de yol hakkında doğru bir kanaate sahipse yolcuya iyi bir rehber olabilir. Öyleyse bilgiye neden daha çok değer verelim?",
+    "Bunu sınamak için Larissa örneğine iki köprü ekleyelim. Rehberlerden biri “Üst sokağa çık” diyor. Öteki “Üst köprü de karşı kıyıya çıkıyor, oradan güneye inince tapınağı bulursun” diyor. İkinci tarifte haritaya bakarak denetleyebileceğin hangi iki bağlantı var?"
   ],
   "core": [
     {
-      "heading": "Bir kareyi neye göre düzeltiyorsun?",
-      "body": "Kâğıda serbest elle bir kare çiz. Eğri kenarı düzeltmek istediğinde elindeki şekli neyle karşılaştırdın? <strong>Form</strong> düşüncesine giden sorulardan biri, tek tek örnekleri değerlendirmeyi sağlayan ortak ölçütün ne olduğudur. Geometrik ölçüt kullandığını göstermekle o ölçütün nasıl bir varlığı olduğunu açıklamak arasında hâlâ bir tartışma vardır."
+      "heading": "Doğru kanaat neden elden kaçabilir?",
+      "body": "Bugün doğru sokağa saptın. Yarın aynı kavşakta duraksarsan ne yaparsın? <em>Menon</em>’da Sokrates, doğru kanaatleri kaçıp gidebilen Daidalos heykellerine benzetir. Heykeli yerinde tutan bağın düşüncedeki karşılığı, kanaatin <strong>neden doğru olduğunu açıklayabilmektir</strong>. İki sokağın nasıl birleştiğini bilirsen unuttuğun tarifi yeniden kurabilirsin."
     },
     {
-      "heading": "Doğru yol ve doğru kanaat",
-      "body": "Yolcuyu hedefine ulaştırmakla yolun neden oraya çıktığını anlatmak ayrı işlerdir. <em>Menon</em>’da Sokrates doğru kanaatin iş görebildiğini kabul eder. Onun neden doğru olduğunu bir açıklamayla bağlamak, kanaatin elde tutulmasına yardım eder. Bir köprüyü kapatıp açıklamayı denemek bu ayrımı düşünmenin bir yoludur. Tek sınamada başarı, rehberin ne bildiğini kesinleştirmez."
+      "heading": "İki çizimi aynı kuralla nasıl düzeltiriz?",
+      "body": "Bir dörtgenin bütün kenarları eşit olabilir. Peki açılardan biri 60° ise ona kare der misin? Çizimi düzeltirken kenarları eşit ve açıları dik olan kareyi ölçü alırsın. <em>Devlet</em>’in VI. kitabında geometrinin konusu, çizdiğimiz tek tek şekillerin ötesine uzanır. <strong>Form</strong> düşüncesi, değişen örnekleri değerlendirdiğimiz bu ortak ölçütün nasıl var olduğu sorusunu gündeme getirir."
     },
     {
-      "heading": "Mağarada aynı gölgeye ikinci kez bakmak",
-      "body": "<em>Devlet</em>’in VII. kitabında duvardaki gölgeler mahkûmun alıştığı dünyayı oluşturur. Arkasına döndüğünde ışığı ve taşınan nesneleri görür. Duvara bir daha baktığında aynı gölgeyi bu kez onu oluşturan ilişkilerle birlikte düşünebilir. Eğitim, neye baktığını ve bir şeyi neye dayanarak bildiğini değiştiren bir süreç olarak anlatılır."
+      "heading": "Gölgeyi tanımakla kaynağını bilmek",
+      "body": "<em>Devlet</em>’in VII. kitabında bir mahkûm duvardaki gölgeleri tanır. Arkasına dönünce önce gözleri kamaşır. Işığa alıştığında ateşle duvar arasında taşınan nesneleri görür. Artık gölgenin neden hareket ettiğini de açıklayabilir. Mağara benzetmesinde eğitim, alıştığımız görüntüyü doğuran koşullara dikkatimizi çevirmeyi gerektirir."
     },
     {
-      "heading": "Kentteki düzen ruha taşınır mı?",
-      "body": "<em>Devlet</em>’te adalet önce daha büyük ölçekte, bir kentin iş bölümünde aranır. Sokrates sonra ruhun akıl, istek ve öfkeyle ilişkili yönlerine döner. İki düzeyde de her parçanın kendi işini yapması fikrini araştırır. Burada bir <strong>analoji</strong> kuruluyor. Bir kentte yararlı olan düzenin tek bir insan için neden geçerli olacağını ayrıca sormak gerekir."
+      "heading": "Kentteki adaletten insanın iç dünyasına",
+      "body": "<em>Devlet</em>’in IV. kitabında Sokrates, adaleti önce kentte arar. Herkes kendi işini iyi yaparsa kent nasıl bir düzene kavuşur? Ardından insanın içinde de bir iş bölümü arar. Akıl kararlarımızı tartar, istekler bizi bir şeye yöneltir, atılganlık haksızlık karşısında öfkeyle kendini gösterebilir. Bir alandaki ilişkiyi öteki alanı anlamak için kullanmaya <strong>analoji</strong> denir. Peki bir kentte farklı insanların üstlendiği görevler tek bir kişide nasıl ayrılır?"
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Formlar ve ölçüt",
-        "predict": "İki kişinin çizdiği farklı kareleri hangi ortak ölçüte dayanarak düzeltebilirsin?",
-        "do": "“Formlar ve ölçüt” kartını seç. Bir karenin kenarlarını, diğerinin açılarını boz. Her çizimde neyi düzeltmek istediğini söyle.",
-        "observe": "Eşit kenarlar ve dik açılar iki farklı kusuru fark etmeni sağladı.",
+        "predict": "Bir dörtgenin dört kenarı eşitse onu kare sayabilir misin?",
+        "do": "<a href=\"#kare-olcutu\">İki çizimi aç</a>. Dikdörtgenin genişliğini ve eşkenar dörtgenin işaretli açısını değiştir. Her ikisini de kareye dönüştür.",
+        "observe": "Dikdörtgenin genişliğini 4 birime getirince kenarlar eşitlendi. Eşkenar dörtgende kenarlar zaten eşitti. İşaretli açı 90° olunca öteki üç açı da dik oldu.",
         "explain": "Ölçütü kullanman, o ölçütün çizimlerden bağımsız bir varlığı bulunduğunu tek başına kanıtlamaz."
       },
       {
@@ -130,34 +130,34 @@ window.ACELYA_DIGEST["platon-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "İki rehber aynı hedefe ulaşıyorsa hangi karşılaştırma hâlâ mümkündür?",
+      "question": "İki rehber de tapınağa vardı. Hangisinin yolu bildiğini anlamak için hangi ek bilgi daha yararlı olur?",
       "options": [
-        "Nedeni açıklama",
-        "Hedefin yeri",
-        "Varışın doğruluğu"
+        "Üst sokağın tapınağa nasıl bağlandığını açıklayabilmesi",
+        "Aynı yolu ikinci kez seçmesi",
+        "Tapınağa ötekinden önce varması"
       ],
       "answer": 0,
-      "explanation": "İki sonuç aynı olduğunda bile her rehberin kabulünün dayanağı farklı olabilir."
+      "explanation": "Bir seçimi tekrarlamak ya da hızlı yürümek alışkanlıkla da açıklanabilir. Bağlantıları tarif eden rehberin gerekçesini haritada sınayabilirsin."
     },
     {
-      "question": "Bir şehir düzeninden ruh hakkında sonuç çıkarmanın kilit koşulu nedir?",
+      "question": "Kentteki görev ayrımının bir insanda da karşılığı olabileceğini en iyi hangi örnek destekler?",
       "options": [
-        "Terimlerin eşit uzunluğu",
-        "İlgili ilişkilerin benzerliği",
-        "Kentteki nüfus"
+        "Birinin hem yönetici hem üretici olması",
+        "Susayan birinin suyu kirli bulup içmemesi",
+        "Bir kentin üç mahalleye ayrılması"
       ],
       "answer": 1,
-      "explanation": "Benzetme ancak sonuca etki eden benzerlikler korunursa destek sağlar."
+      "explanation": "Su içme isteğiyle suyun güvenliğine ilişkin yargı ayrı yönlere çekebilir. Bu çatışma, tek kişide iki ayrı işlevi görmemizi sağlar."
     },
     {
-      "question": "Bir ölçütün kullanılmasından onun ayrı varlığına geçiş için ne gerekir?",
+      "question": "İki öğrenci, farklı çizimleri aynı kare tanımıyla düzeltti. Hangi sonuç için ek gerekçe gerekir?",
       "options": [
-        "Aynı şekli çizmek",
-        "Daha büyük bir kâğıt",
-        "Ayrı bir gerekçe"
+        "İki öğrenci de ortak bir ölçüt kullandı.",
+        "Aynı ölçüt farklı çizimlere uygulanabildi.",
+        "Kare Formu bütün çizimlerden bağımsız olarak vardır."
       ],
       "answer": 2,
-      "explanation": "Bir ölçütün işe yaraması onun nerede veya nasıl var olduğu sorusunu tek başına çözmez."
+      "explanation": "Öğrencilerin ne yaptığını izleyerek ortak bir kural kullandıklarını görebiliriz. Kuralın nasıl var olduğu sorusu açık kalır."
     }
   ],
   "next": [
@@ -201,5 +201,11 @@ window.ACELYA_DIGEST["platon-felsefesi"] = {
       "question": "Orta köprünün kapalı olduğunu ve rehberin başka bir yol bulduğunu hangi iki izden okuyorsun?",
       "description": "Kırmızı çarpı orta köprünün girişinde. Sarı nokta üst köprüde, turkuaz iz kavşaktan kuzeye çıkıyor. Tapınağa varmak için karşı kıyıda güneye dönmek gerekiyor."
     }
+  },
+  "reading": {
+    "question": "Doğru yolu bulmak, yolu bildiğini gösterir mi?",
+    "intro": "Bir yolun tapınağa çıktığını düşünüyorsun. Yol gerçekten oraya çıkıyorsa bu konuda doğru bir kanaatin var.",
+    "lens": "Kırmızı çarpı orta köprüyü kapattığında sarı noktanın hangi kavşaktan yön değiştirdiğini izle.",
+    "takeaway": "Varış, tarifin işe yaradığını gösterir. Rehberin ne bildiğini anlamak için gerekçesini de sınamak gerekir."
   }
 };

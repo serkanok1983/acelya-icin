@@ -1,5 +1,12 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
+  reading: {
+    "question": "Bir şiiri söyleyemiyorsan onu bütünüyle unuttun mu?",
+    "intro": "Birinin ilk sözcüğü söylemesi yetiyor ve dizeyi tamamlıyorsun. Biraz önce kendiliğinden bulamadığın dizeye bu kez bir ipucuyla ulaştın. Peki ilk sözcüğü de sana kimse vermese bellekte bir iz kaldığını nasıl anlardın?",
+    "lens": "Kart kapanınca heceyi söylemeyi dene. O anda kart boş muydu, ilk harf mi görünüyordu, yoksa hecenin tamamı mı?",
+    "practice": "İki süreyi karşılaştır",
+    "takeaway": "Belleğini sınarken önce senden ne istendiğine bak. İpucuyla bulduğun bir sözcüğü kendiliğinden hatırlayamayabilirsin. İkisini de başaramasan bile aynı listeyi daha çabuk öğrenebilirsin."
+  },
   slug: "bellek-ve-ogrenme",
   title: "Bellek ve Öğrenme: Unutmayı Ölçmek",
   field: "Zihin ve Davranış",
@@ -24,38 +31,55 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
   ],
   core: [
     {
-      heading: "Unutulanı yeniden öğrenerek ölçmek",
-      body:
-        "Bir listeyi ilk denemende 100 saniyede öğrendin. Bir gün sonra tek bir heceyi bile kendiliğinden söyleyemiyorsun. Fakat aynı başarı düzeyine bu kez 66,3 saniyede ulaştın. Aradaki 33,7 saniye, ilk öğrenme sürenin %33,7’si. Ebbinghaus bu kazanca <strong>tasarruf</strong> adını verdi. Bu yüzdeyi doğru hatırlanan hecelerin oranı diye okursan iki ayrı ölçümü karıştırmış olursun.",
-      formula: "Q = (L − R) / L",
-      formulaNote: "L ilk öğrenme, R yeniden öğrenme süresi. R, L'den uzun sürerse Q negatiftir; sayfadaki Tasarruf hesapla kaydırıcıları bunu da gösterir.",
-    },
-    {
-      heading: "Unutmanın biçimi: üç aday eğri",
-      body:
+      "heading": "Unutulanı yeniden öğrenerek ölçmek",
+      "body": "Bir listeyi ilk denemende 100 saniyede öğrendin. Bir gün sonra tek bir heceyi bile kendiliğinden söyleyemiyorsun. Fakat aynı başarı düzeyine bu kez 66,3 saniyede ulaştın. Aradaki 33,7 saniye, ilk öğrenme sürenin %33,7’si. Ebbinghaus bu kazanca <strong>tasarruf</strong> adını verdi. Bu yüzdeyi doğru hatırlanan hecelerin oranı diye okursan iki ayrı ölçümü karıştırmış olursun. Bekleme süresi değiştikçe bu kazancın nasıl değiştiğini görmek için yatay eksene bekleme süresini, dikey eksene tasarrufu yerleştir.",
+      "formula": "Q = (L − R) / L",
+      "formulaNote": "L ilk öğrenme, R yeniden öğrenme süresi. R, L’den büyükse Q negatiftir. Yeniden öğrenmek ilk seferden uzun sürmüştür.",
+      "more": "Unutma eğrisi nasıl seçilir?",
+      "further": [
+        "Aynı listeyi bir saat sonra ve bir gün sonra yeniden öğrenmek için gereken süreleri düşün. İkinci ölçümde daha az zaman kazanırsan eğride ikinci nokta aşağıda kalır. Bu iki noktanın arasından pek çok eğri geçebilir. Hangisi henüz ölçmediğin bir günü daha iyi öngörür?",
         "Tek üstel model Q = μ·e<sup>−t/τ</sup> her izin sabit bir oranla bozunduğunu varsayar; kendine özgü bir zaman ölçeği τ vardır. Kuvvet modeli Q = μ·t<sup>−a</sup> ise ölçekten bağımsızdır: süre on katına çıktığında tasarruf hep aynı çarpanla, 10<sup>−a</sup> ile küçülür. Ebbinghaus verisinin en iyi kuvvet uyumunda a = 0,130, yani her on katlık bekleme Q'yu yaklaşık 0,74 ile çarpar; 20 dakikadan 31 güne (2232 kat) eğri başlangıcın %37'sine iner. Ebbinghaus'un kendi formülü Q = k/((log₁₀ t)<sup>c</sup> + k) üçüncü bir adaydır. Hangi biçimin doğru olduğu açık bir tartışmadır; Murre ve Dros'un uyarısı önemlidir: farklı hızlarla unutulan maddelerin ortalaması, hiçbiri kuvvet yasasına uymasa da kuvvet fonksiyonuna benzeyen bir eğri verebilir.",
-      formula: "Q(t) = μ·t<sup>−a</sup> ⇒ Q(10t) / Q(t) = 10<sup>−a</sup>",
-      formulaNote: "Log–log eksende kuvvet modeli eğimi −a olan düz bir çizgidir; üstel model ise sonunda hızla aşağı kıvrılır.",
+        "Q(t) = μ·t<sup>−a</sup> ⇒ Q(10t) / Q(t) = 10<sup>−a</sup>",
+        "Log–log eksende kuvvet modeli eğimi −a olan düz bir çizgidir; üstel model ise sonunda hızla aşağı kıvrılır.",
+        "Yedi ölçümün her birinden geçen kıvrımlı bir çizgi çizebilirsin. Sekizinci ölçümde o kıvrımların hiçbiri işine yaramayabilir. Bu yüzden bir modeli değerlendirirken çizginin noktalara yakınlığı kadar, o çizgiyi çizmek için kaç ayar yaptığını da hesaba kat.",
+        "Bir modelin parametreleri, ölçülen ile öngörülen değerlerin farklarının kareleri toplamını (SSD) en küçük yapacak biçimde seçilir: <strong>en küçük kareler</strong>. Bir eğriye eklenen serbest parametreler ölçümlere uyumu iyileştirebilir. Bu yüzden tek başına SSD yetmez. <strong>Akaike bilgi ölçütü</strong> (AIC) uyumu parametre sayısıyla cezalandırır; küçük olan iyidir ve kaba bir kurala göre iki model arasında 2'den küçük fark, onları ayırmaya yetmez. Parametre sayısı eşit iki model için fark yalnız SSD oranına bağlıdır: ΔAIC = n·ln(SSD₁/SSD₂). Ebbinghaus verisinde tek üstelin SSD'si kuvvetinkinin yaklaşık 20 katıdır; 7·ln 20,4 ≈ 21,1 puanlık bir farktır.",
+        "AIC = n·ln(2π·SSD/n) + n + 2(p + 1)",
+        "n veri sayısı (burada 7), p parametre sayısı; +1 hata varyansı içindir. Sayfadaki bu biçim Murre ve Dros (2015) tablolarındaki AIC değerlerini verir."
+      ]
     },
     {
-      heading: "Modeli veriyle yarıştırmak: SSD ve AIC",
-      body:
-        "Bir modelin parametreleri, ölçülen ile öngörülen değerlerin farklarının kareleri toplamını (SSD) en küçük yapacak biçimde seçilir: <strong>en küçük kareler</strong>. Ama daha çok parametreli bir eğri yedi noktaya hep daha iyi uyar; bu yüzden SSD tek başına yarışmayı belirlemez. <strong>Akaike bilgi ölçütü</strong> (AIC) uyumu parametre sayısıyla cezalandırır; küçük olan iyidir ve kaba bir kurala göre iki model arasında 2'den küçük fark, onları ayırmaya yetmez. Parametre sayısı eşit iki model için fark yalnız SSD oranına bağlıdır: ΔAIC = n·ln(SSD₁/SSD₂). Ebbinghaus verisinde tek üstelin SSD'si kuvvetinkinin yaklaşık 20 katıdır; 7·ln 20,4 ≈ 21,1 puanlık bir farktır.",
-      formula: "AIC = n·ln(2π·SSD/n) + n + 2(p + 1)",
-      formulaNote: "n veri sayısı (burada 7), p parametre sayısı; +1 hata varyansı içindir. Sayfadaki bu biçim Murre ve Dros (2015) tablolarındaki AIC değerlerini verir.",
+      "heading": "Listenin başı, ortası ve sonu",
+      "body": "Bir alışveriş listesini dinledikten hemen sonra son birkaç ürünü saymak kolay gelebilir. Araya geriye doğru sayma görevi koyarsan bu avantaj azalabilir. Toplam doğru sayın aynı kalsa bile hatırladığın sözcüklerin listedeki yerlerine bak.",
+      "more": "Seri konum etkisi nasıl açıklanıyor?",
+      "further": "Bir listeyi serbestçe hatırlarken ilk sözcükler (<strong>öncelik etkisi</strong>) ve son sözcükler (<strong>yenilik etkisi</strong>) ortadakilerden iyi hatırlanır. Murdock'un (1962) 10–40 sözcüklük listelerinde öncelik ilk dört konumu kapsıyordu, yenilik son sekiz konumda en güçlüydü ve liste uzunluğundan bağımsızdı. İki depolu yorumda (Atkinson ve Shiffrin 1968) son sözcükler hatırlama başladığında hâlâ kısa süreli depodadır ve oradan \"boşaltılır\"; ilk sözcükler ise depoyu az sözcükle paylaştıkları için daha çok tekrarlanır ve uzun süreli depoya geçer (Rundus 1971 sesli tekrarla bunu gördü). Glanzer ve Cunitz'in (1966) düzeneğinde, liste bittikten sonra rastgele tek basamaklı bir sayıdan başlayıp sesli saymak 10 saniyede yenilik tepesinin çoğunu, 30 saniyede tamamını sildi; yalnız beklemek ise bu kadar etkili değildi. Sayfadaki \"geriye say\" seçeneği bunun bir benzeridir, aynısı değildir: orada üçer üçer geriye sayılır. Uzun süreli yenilik etkisi (Bjork ve Whitten 1974) ise basit iki depo modelinin açıklayamadığı bir bulgu olarak durur.",
+      "advancedFormula": true,
+      "formula": "s<sub>j</sub> ← s<sub>j</sub> + θ / |tampon| ; P(hatırla) = 1 − e<sup>−s</sup>",
+      "formulaNote": "Sayfadaki tampon modeli: tampondaki her sözcüğün iz gücü her adımda θ'nın tampondaki sözcük sayısına bölümü kadar artar. Bir öğretim modelidir, veriye uydurulmamıştır."
     },
     {
-      heading: "Seri konum eğrisi ve iki depo",
-      body:
-        "Bir listeyi serbestçe hatırlarken ilk sözcükler (<strong>öncelik etkisi</strong>) ve son sözcükler (<strong>yenilik etkisi</strong>) ortadakilerden iyi hatırlanır. Murdock'un (1962) 10–40 sözcüklük listelerinde öncelik ilk dört konumu kapsıyordu, yenilik son sekiz konumda en güçlüydü ve liste uzunluğundan bağımsızdı. İki depolu yorumda (Atkinson ve Shiffrin 1968) son sözcükler hatırlama başladığında hâlâ kısa süreli depodadır ve oradan \"boşaltılır\"; ilk sözcükler ise depoyu az sözcükle paylaştıkları için daha çok tekrarlanır ve uzun süreli depoya geçer (Rundus 1971 sesli tekrarla bunu gördü). Glanzer ve Cunitz'in (1966) düzeneğinde, liste bittikten sonra rastgele tek basamaklı bir sayıdan başlayıp sesli saymak 10 saniyede yenilik tepesinin çoğunu, 30 saniyede tamamını sildi; yalnız beklemek ise bu kadar etkili değildi. Sayfadaki \"geriye say\" seçeneği bunun bir benzeridir, aynısı değildir: orada üçer üçer geriye sayılır. Uzun süreli yenilik etkisi (Bjork ve Whitten 1974) ise basit iki depo modelinin açıklayamadığı bir bulgu olarak durur.",
-      formula: "s<sub>j</sub> ← s<sub>j</sub> + θ / |tampon| ; P(hatırla) = 1 − e<sup>−s</sup>",
-      formulaNote: "Sayfadaki tampon modeli: tampondaki her sözcüğün iz gücü her adımda θ'nın tampondaki sözcük sayısına bölümü kadar artar. Bir öğretim modelidir, veriye uydurulmamıştır.",
+      "heading": "Kaç parça tutuyorsun?",
+      "body": "1, 9, 2, 3. Dört rakamı ayrı ayrı aklında tutmayı dene. Şimdi onları tanıdığın bir yıl olarak, 1923 diye oku. Aynı dört işaret tek bir anlamlı <strong>öbek</strong> olabilir. Çalışma belleğinin yükü, bilgiyi nasıl grupladığına da bağlı.",
+      "more": "Öbekler ve çalışma belleği modelleri",
+      "further": "Miller (1956) uzamın, öğenin taşıdığı bilgi bit olarak çok farklı olsa da (ikili rakam, onlu rakam, sözcük) yaklaşık yedi öğede kaldığını gördü ve sınırın <strong>öbeklerde</strong> olduğunu söyledi; \"sihirli\" sözcüğünü bir söz sanatı olarak kullandı. Uzam malzemeye göre değişir: rakamlarda yaklaşık yedi, harflerde altı, sözcüklerde beş. Cowan (2001) ise tekrar ve öbekleme engellendiğinde merkezî bir sınırın ortalama dört öbek olduğunu savundu. İki sayı çelişmez, farklı şeyleri ölçer: yedi, tekrarın ve öbeklemenin serbest olduğu bir görevin sonucudur; dört, saf kapasite için önerilen bir kestirimdir. Baddeley ve Hitch (1974) kısa süreli belleği tek bir depo değil, bir <strong>çalışma belleği</strong> olarak modelledi: merkezî yönetici, sesbilgisel döngü, görsel-uzamsal kayıt defteri; 2000'de epizodik tampon eklendi. Kanıt çift görev deneylerinden gelir: farklı duyu alanlarındaki iki görev, aynı alandaki iki görevden daha az çakışır."
     },
     {
-      heading: "Yedi mi, dört mü? Öbekler ve çalışma belleği",
-      body:
-        "Miller (1956) uzamın, öğenin taşıdığı bilgi bit olarak çok farklı olsa da (ikili rakam, onlu rakam, sözcük) yaklaşık yedi öğede kaldığını gördü ve sınırın <strong>öbeklerde</strong> olduğunu söyledi; \"sihirli\" sözcüğünü bir söz sanatı olarak kullandı. Uzam malzemeye göre değişir: rakamlarda yaklaşık yedi, harflerde altı, sözcüklerde beş. Cowan (2001) ise tekrar ve öbekleme engellendiğinde merkezî bir sınırın ortalama dört öbek olduğunu savundu. İki sayı çelişmez, farklı şeyleri ölçer: yedi, tekrarın ve öbeklemenin serbest olduğu bir görevin sonucudur; dört, saf kapasite için önerilen bir kestirimdir. Baddeley ve Hitch (1974) kısa süreli belleği tek bir depo değil, bir <strong>çalışma belleği</strong> olarak modelledi: merkezî yönetici, sesbilgisel döngü, görsel-uzamsal kayıt defteri; 2000'de epizodik tampon eklendi. Kanıt çift görev deneylerinden gelir: farklı duyu alanlarındaki iki görev, aynı alandaki iki görevden daha az çakışır.",
+      "heading": "Tekrarı ne zaman yapmalı?",
+      "body": "Bir sayfayı art arda iki kez okumak kolay gelir. Araya zaman koyup kitabı açmadan önce ana fikri hatırlamaya çalış. İki çalışma biçimini karşılaştırmak için her birinde son çalışmadan sınava kadar aynı süreyi bırak.",
+      "more": "İki çalışma takvimini modelle hesapla",
+      "further": [
+        "Sayfanın aralıklı tekrar modelinde hatırlama R(t) = (1 + t/S)<sup>−d</sup>'dir. Varsayılan değerler S₀ = 1 gün, G = 2, d = 0,5. Bir bilgiyi bugün öğrenip 7 gün sonra tekrar ediyor, ikinci oturumdan 35 gün sonra sınava giriyorsun. Sınavda hatırlama olasılığını hesapla ve aynı gün iki kez çalışmakla (toplu tekrar) karşılaştır.",
+        "Önce yedinci gündeki hatırlama olasılığını bul. R(7 gün) = (1 + 7/1)<sup>−0,5</sup> = 1/√8 ≈ 0,354. Modelin iki olası yolu var. Hatırlama olasılığı yaklaşık %35,4, hatırlayamama olasılığı ise %64,6.",
+        "Başarılı tekrar izi güçlendirir: S = S₀ + G·boşluk = 1 + 2·7 = 15 gün. Sınavda hatırlama R(35 gün) = (1 + 35/15)<sup>−0,5</sup> = (10/3)<sup>−0,5</sup> ≈ 0,548.",
+        "Başarısız tekrar yeniden öğrenmedir: S = S₀ = 1 gün, sınavda R(35 gün) = 36<sup>−0,5</sup> = 1/6 ≈ 0,167.",
+        "İki yolu kendi olasılıklarıyla ağırlıklandır. Ara adımlarda yuvarlamadan hesaplarsan P = (1/√8) × √(3/10) + (1 − 1/√8) × 1/6 ≈ 0,3014 bulursun. “Seçtiğin boşlukta hatırlama” kutusunda bu değer %30,1 olarak görünür.",
+        "Toplu tekrarda boşluk 0'dır: R(0) = 1, ama S = 1 + 2·0 = 1 gün kalır ve sınavda yine 1/6 ≈ %16,7 (Toplu tekrar kutusu). Modelin en iyi boşluğu kutusu 8,1 gün ve %30,2 gösterir; Boşluğu en iyiye ayarla düğmesi kaydırıcıyı en yakın yarım güne, 8 güne getirir ve kutu yine %30,2 olur. Eğri tepe çevresinde düzdür: 7 ile 8,1 gün arasındaki fark puanın onda birinden azdır (%30,14 ile %30,17).",
+        "35 gün sonraki sınav için model, araya yedi gün konduğunda %30,1, aynı gün tekrarda %16,7 hatırlama öngörüyor. Fark 13,4 yüzde puan. Bu sayılar verilen parametrelerle hesaplandı. Gerçek bir öğrenci grubunda aynı farkın çıkıp çıkmayacağını görmek için iki çalışma düzenini aynı gecikmeyle sınamak gerekir."
+      ]
     },
+    {
+      "heading": "Tanıdık gelen her sözcüğü gördün mü?",
+      "body": "“Yastık, yatak, rüya” sözcüklerini okudun. Şimdi “uyku” sözcüğünün listede olup olmadığını sorayım. Diğerleri onu aklına getirmiş olabilir. Listeye geri dönüp kontrol ettiğinde tanıdıklık duygusuyla sözcüğü gerçekten görmüş olmayı ayırabilirsin."
+    }
   ],
   lab: {
     intro:
@@ -110,18 +134,14 @@ window.ACELYA_DIGEST["bellek-ve-ogrenme"] = {
     },
   ],
   worked: {
-    title: "İki oturum, bir sınav: aralık modelini elle hesaplamak",
-    prompt:
-      "Sayfanın aralıklı tekrar modelinde hatırlama R(t) = (1 + t/S)<sup>−d</sup>'dir. Varsayılan değerler S₀ = 1 gün, G = 2, d = 0,5. Bir bilgiyi bugün öğrenip 7 gün sonra tekrar ediyor, ikinci oturumdan 35 gün sonra sınava giriyorsun. Sınavda hatırlama olasılığını hesapla ve aynı gün iki kez çalışmakla (toplu tekrar) karşılaştır.",
-    steps: [
-      "Önce yedinci gündeki hatırlama olasılığını bul. R(7 gün) = (1 + 7/1)<sup>−0,5</sup> = 1/√8 ≈ 0,354. Modelin iki olası yolu var. Hatırlama olasılığı yaklaşık %35,4, hatırlayamama olasılığı ise %64,6.",
-      "Başarılı tekrar izi güçlendirir: S = S₀ + G·boşluk = 1 + 2·7 = 15 gün. Sınavda hatırlama R(35 gün) = (1 + 35/15)<sup>−0,5</sup> = (10/3)<sup>−0,5</sup> ≈ 0,548.",
-      "Başarısız tekrar yeniden öğrenmedir: S = S₀ = 1 gün, sınavda R(35 gün) = 36<sup>−0,5</sup> = 1/6 ≈ 0,167.",
-      "İki yolu kendi olasılıklarıyla ağırlıklandır. Ara adımlarda yuvarlamadan hesaplarsan P = (1/√8) × √(3/10) + (1 − 1/√8) × 1/6 ≈ 0,3014 bulursun. “Seçtiğin boşlukta hatırlama” kutusunda bu değer %30,1 olarak görünür.",
-      "Toplu tekrarda boşluk 0'dır: R(0) = 1, ama S = 1 + 2·0 = 1 gün kalır ve sınavda yine 1/6 ≈ %16,7 (Toplu tekrar kutusu). Modelin en iyi boşluğu kutusu 8,1 gün ve %30,2 gösterir; Boşluğu en iyiye ayarla düğmesi kaydırıcıyı en yakın yarım güne, 8 güne getirir ve kutu yine %30,2 olur. Eğri tepe çevresinde düzdür: 7 ile 8,1 gün arasındaki fark puanın onda birinden azdır (%30,14 ile %30,17).",
+    "title": "Daha çok saniye kazanan mı önde?",
+    "prompt": "Ada bir listeyi önce 60, sonra 30 saniyede öğreniyor. Ece aynı listeyi önce 100, sonra 60 saniyede öğreniyor. İkisi de aynı ölçüte ulaşıyor. İlk süresine göre kim daha fazla zaman kazandı?",
+    "steps": [
+      "Ada 60 − 30 = 30 saniye, Ece 100 − 60 = 40 saniye kazandı. Saniyeleri sayarsan Ece önde.",
+      "Her iki kazancı da o kişinin ilk süresine böl. Ada için 30/60 = 0,50. Ece için 40/100 = 0,40.",
+      "Ada ilk süresinin yarısını, Ece beşte ikisini kazandı. Soruda kıyaslanan oranlar olduğu için sıra değişti."
     ],
-    result:
-      "35 gün sonraki sınav için model, araya yedi gün konduğunda %30,1, aynı gün tekrarda %16,7 hatırlama öngörüyor. Fark 13,4 yüzde puan. Bu sayılar verilen parametrelerle hesaplandı. Gerçek bir öğrenci grubunda aynı farkın çıkıp çıkmayacağını görmek için iki çalışma düzenini aynı gecikmeyle sınamak gerekir.",
+    "result": "Göreli tasarruf Ada’da %50, Ece’de %40. Bu iki sayı tek başına kimin daha çok sözcük hatırladığını söylemez."
   },
   misconceptions: [
     {

@@ -74,6 +74,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
  body.app-page canvas.bl-canvas{aspect-ratio:1.4}
  .bl-stage{font-size:1.8rem;min-height:130px}
 }
+#iki-sure { margin-bottom: 1.5rem; }
+#iki-sure :is(p,h3) { margin: 0; font-size: 1.04rem; line-height: 1.55; }
+#iki-sure input { min-height: 44px; margin: 0; }
+.time-bars div::after { content: ""; display: block; width: var(--width); height: .7rem; background: var(--accent); margin: .1rem 0 .4rem; }
+.time-bars div + div::after { background: var(--accent-warm); }
 </style>
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script defer src="shared/visual/player.js"></script>
@@ -82,7 +87,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="bellek-ve-ogrenme">
 <main class="app-content">
 <h1>Bellek ve Öğrenme</h1>
-<p class="hint">Bellek doğrudan görülmez; deneysel psikoloji onu ne kadar sürede yeniden öğrendiğimizden, hangi sözcükleri geri çağırdığımızdan, yanlış olarak neyi "hatırladığımızdan" çıkarır. Bu sayfada Hermann Ebbinghaus'un 1885'te yayımladığı unutma verisine model uydurur, kendi üzerinde bir serbest hatırlama, bir sayı uzamı ve bir yanlış anı deneyi yapar, aralıklı tekrarın bir modelini kurcalarsın. Kendi üzerinde yaptığın bellek deneylerinin yanıtları sayfa kapanınca silinir. Sonuçlar bir öğrenme deneyidir; bir yeteneğin, sağlığın ya da tanının ölçüsü değildir.</p>
+<section class="bl-panel" id="iki-sure" aria-label="İki öğrenme süresini karşılaştır">
+<h3>Tasarruf hesapla</h3>
+<p>Önce Ada ve Ece’nin sürelerini karşılaştır. Ardından ilk süreyi sabit tutup ikinciyi değiştir. İki şerit aynı uzunluğa geldiğinde ne kadar zaman kazandın?</p>
+<div class="bl-row">
+  <button type="button" class="app-btn-ghost" data-times="60,30">Ada · 60 ve 30 s</button>
+  <button type="button" class="app-btn-ghost" data-times="100,60">Ece · 100 ve 60 s</button>
+</div>
+<div class="bl-field"><label for="svL">İlk öğrenme süresi L <output id="svLOut"></output></label><input id="svL" type="range" min="60" max="1200" step="10" value="600"></div>
+<div class="bl-field"><label for="svR">Yeniden öğrenme süresi R <output id="svROut"></output></label><input id="svR" type="range" min="0" max="1200" step="10" value="400"></div>
+<div class="time-bars" aria-hidden="true"><div>İlk öğrenme</div><div>Yeniden öğrenme</div></div>
+<output for="svL svR"><span id="timeDiff"></span> · Tasarruf <strong id="svQ"></strong></output>
+</section>
 
 
 <section id="ikinci-gun-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="ikinci-gun-baslik">
@@ -141,11 +157,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="bl-row"><button type="button" class="app-btn-ghost" id="fgFit">En iyi uyumu bul</button><button type="button" class="app-btn-ghost" id="fgEbb">Ebbinghaus'un değerleri</button></div>
 <div class="bl-field"><label for="fgAxis">Zaman ekseni</label><select id="fgAxis"><option value="log">Logaritmik (dakika)</option><option value="lin">Doğrusal (gün)</option></select></div>
 <div class="bl-formula" id="fgFormula"></div>
-<h3>Tasarruf hesapla</h3>
-<p class="bl-note">Bir listeyi ilk öğrenmen L saniye, aynı listeyi bir süre sonra yeniden öğrenmen R saniye sürdüyse tasarruf Q = (L − R) / L olur.</p>
-<div class="bl-field"><label for="svL">İlk öğrenme süresi L <output id="svLOut"></output></label><input id="svL" type="range" min="60" max="1200" step="10" value="600"></div>
-<div class="bl-field"><label for="svR">Yeniden öğrenme süresi R <output id="svROut"></output></label><input id="svR" type="range" min="0" max="1200" step="10" value="400"></div>
-<p class="bl-note">Tasarruf: <strong id="svQ"></strong></p>
 <button type="button" class="app-btn-ghost" id="fgReset" style="min-height:44px">Varsayılana dön (R)</button>
 </aside></div>
 <div class="bl-bottom"><article><h2>Tasarruf yöntemi: tek denek, iki yıl</h2><p class="bl-note">Ebbinghaus, anlamı ve çağrışımı olmayan malzeme istediği için iki ünsüz arasına bir ünlü koyarak yaklaşık 2300 hece kurdu ve bunlardan rastgele diziler çekti. Unutma deneyleri 1879–80'de yapıldı ve 163 çift sınama içerdi: her sınamada 13 heceden oluşan sekiz dizi (saat 11–12 arasındaki 38 sınamada altı dizi), iki kez hatasız okunana dek öğrenildi; aynı diziler belli bir süre sonra aynı ölçüte dek yeniden öğrenildi. Ölçü, yeniden öğrenmede kazanılan süredir (tasarruf). Bu yöntem, kişinin artık hatırlayamadığı ama izi kalmış bilgiyi de yakalar. Ölçüt önemlidir: tabloda bir gün sonraki %33,7, "hecelerin üçte biri hatırlandı" demek değildir; yeniden öğrenmenin ilk öğrenmenin %66,3'ü kadar sürdüğü demektir. Ders kitaplarında bu değerler "20 dakikada %50, bir günde %70 unutulur" biçiminde yuvarlanarak aktarılır. Verinin en büyük sınırı açıktır: tek denek, Ebbinghaus'un kendisi. Bu yüzden bir yüzyıl sonra yapılan yinelemeler önemlidir; "Veri dizisi" listesinde üçünü bulursun. Verilerin seçilmesi ve uydurulması için <a href="bilimsel-yontem-olcme-ve-belirsizlik.html">Bilimsel Yöntem, Ölçme ve Belirsizlik</a> sayfasına bak.</p></article><article><h2>Hangi eğri? Açık bir tartışma</h2><p class="bl-note">Unutmanın biçimi, belleğin nasıl çalıştığına dair bir ipucu sayıldığı için tartışılır. Tek üstel eğri, her anıyı sabit bir hızla bozunan bir iz gibi düşünür; Ebbinghaus'un verisine çok kötü uyar. Kuvvet fonksiyonu, unutma hızının zamanla yavaşladığını söyler ve Wixted ile Ebbesen (1991) gibi birçok yazar tarafından önerildi. Murre ve Dros (2015) bir uyarı ekler: farklı hızlarla unutulan maddelerin ya da kişilerin ortalaması, tek tek hiçbiri kuvvet yasasına uymasa da kuvvet fonksiyonu gibi görünen bir eğri verebilir. Aynı çalışmada iki üstelin toplamı dört veri dizisinin ortalamasında en düşük AIC'yi verdi, ama kuvvet fonksiyonuna üstünlüğü yalnız 1,5'ti. Dizilerde bir ya da iki gün sonra beklenenden az unutma, yer yer küçük bir yükselme görülür; yazarlar bunu ilk gecenin uykusuyla ilişkilendiren araştırmaları anar, ama bu deney türünde nedenin uyku olduğunun ayrıca kanıtlanması gerektiğini söyler. Bu sayfa kazananı ilan etmez: yedi nokta, modelleri ayırmak için azdır. Uydurma ve artıklar için <a href="regresyon-ve-korelasyon.html">Regresyon ve Korelasyon</a> sayfasına bak.</p></article></div>
@@ -596,6 +607,12 @@ function fgUpdate() {
   else if (m === 'exp2') st = 'İki üstelin toplamı bir hızlı, bir yavaş bileşenle kuyruğu yakalar. Murre ve Dros (2015), bu biçimin iki depolu bir pekiştirme modelinden (Memory Chain Model) de çıktığını, ama yeterince üstel toplanınca her eğriye uyulabileceğini hatırlatır.';
   else st = `Bu veri dizisinde en iyi uyum: ${fgParamText(m, best.p)}, SSD ${fmt(best.sse, 5)}. Kaydırıcılarla eğriyi elle uydurmayı dene; SSD'yi en iyinin 1,1 katının altına indirebilir misin? Mack'in dizisinde 2 günlük değer 1 günlükten yüksektir: tek deneklerin verisi gürültülüdür.`;
   put('fgStatus', st);
+  const initial = Number($('svL').value), repeated = Number($('svR').value);
+  document.querySelectorAll('.time-bars div').forEach((bar, i) => {
+    bar.style.setProperty('--width', (i ? repeated : initial) / Math.max(initial, repeated) * 100 + '%');
+  });
+  put('timeDiff', initial === repeated ? 'İki süre eşit' :
+    Math.abs(initial - repeated) + (initial > repeated ? ' saniye kazandın' : ' saniye daha uzun sürdü'));
   put('svLOut', fmt(+$('svL').value, 0) + ' s'); put('svROut', fmt(+$('svR').value, 0) + ' s');
   put('svQ', pc((+$('svL').value - +$('svR').value) / +$('svL').value, 1) + (+$('svR').value > +$('svL').value ? ' (negatif: yeniden öğrenme daha uzun sürdü)' : ''));
   put('fgCap', `Noktalar: ${D.label} tasarruf değerleri${D.pe ? ' (çubuklar Ebbinghaus\'un verdiği olası hata)' : ''}; çizgi: seçili model, senin parametrelerinle; ince kesikli çizgi: aynı modelin en küçük kareler uyumu. Tasarruf Q: yeniden öğrenmede kazanılan sürenin ilk öğrenme süresine oranı.`);
@@ -874,6 +891,10 @@ TABS.forEach((t, i) => {
 // 1
 $('fgData').addEventListener('change', () => fgModelChange(false));
 $('fgModel').addEventListener('change', () => fgModelChange(false));
+document.querySelectorAll('[data-times]').forEach(button => button.addEventListener('click', () => {
+  [$('svL').value, $('svR').value] = button.dataset.times.split(',');
+  fgUpdate();
+}));
 ['fgP1', 'fgP2', 'svL', 'svR'].forEach((id) => $(id).addEventListener('input', fgUpdate));
 $('fgAxis').addEventListener('change', fgUpdate);
 $('fgFit').onclick = () => { fgSetSliders(fg.fit.p); fgUpdate(); };

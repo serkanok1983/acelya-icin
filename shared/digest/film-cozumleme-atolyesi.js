@@ -12,24 +12,28 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
   "minutes": 55,
   "tagline": "İki elin hareketinden bir ayna yorumunu sına. The Great Train Robbery ve Frankenstein’da yinelenen mekânları ve değişen yansımayı zaman belirterek karşılaştır.",
   "hook": "Dondurulmuş bir görüntüde iki el aynı yükseklikte, iki yüz birbirine dönük. Ortada da bir çerçeve var. Birinin ötekinin yansıması olduğuna karar vermeden önce birkaç saniye geriye gitme hakkın olsa neye bakardın?",
-  "bigIdea": "Yorumunu, başka bir izleyicinin de bulabileceği ayrıntılarla kur. İki elin nerede durduğunu tek kareden okuyabilirsin. Aynı anda kalkıp kalkmadıklarını anlamak içinse bir süreyi izlemen gerekir.",
+  "bigIdea": "Gözlemle yorum arasına bir gerekçe koy. Bir ayna görüyorsam elim kıpırdadığı anda yansımasının da hareket etmesini beklerim. Bu beklenti, yorumu hangi anda sınayabileceğimi söyler.",
   "story": [
-    "Çizimdeki eller en yüksek noktaya ulaştığında görüntüyü durdur. Sağdaki profilin bir yansıma olduğunu düşündüysen buna dayanak olan iki ayrıntıyı say. Şimdi başa dön. Bir el yerinden kıpırdadığı anda öteki ne yapıyor? İlk kararını bir cümleyle gözden geçir.",
-    "Bu kısa çizim, bir filme bakarken kullanabileceğin bir alıştırma. Şimdi <em>Frankenstein</em> filminin 1910 tarihli uyarlamasına geç. Bu kez el aramana gerek yok. Aynayı ilk gördüğün bölümde oda ile yüzeyin içindeki görüntü nasıl bağlanıyor? Filmin sonunda aynı ilişki sürüyor mu?",
-    "Bir başka filmde, <em>The Great Train Robbery</em>’de, telgraf bürosunu iki ayrı zamanda görürsün. İlk görüntüden bir masa, bir pencere ve bir insanın konumunu aklında tut. Büro yeniden karşına çıktığında mekânı tanımana hangi ayrıntının, olayları birbirine bağlamana hangisinin yardım ettiğini ayır."
+    "Bir arkadaşın son kareyi gösterip “İşte ayna, eller aynı yükseklikte” diyor. İki oyuncu bu pozu birlikte verse nasıl görünürdü? Tek fotoğraftan ayıramadığın iki olasılığı sınamak için birkaç saniye geriye dön.",
+    "İlk elin kıpırdadığı anı bul. Öteki el hâlâ duruyorsa sıradan bir ayna açıklaması zorlaşır. İkisi birlikte hareket ediyorsa ayna olasılığı güçlenir. Peki hareketlerini önceden çalışmış iki oyuncu ihtimalini eleyebilir misin?",
+    "Bu soruyu iki arşiv filmine taşıyalım. <em>The Great Train Robbery</em>’de bir odayı yeniden tanımamızı ne sağlıyor? <em>Frankenstein</em>’da aynı aynayı ikinci kez gördüğümüzde ilk sahnedeki beklentimiz ne kadar işe yarıyor?"
   ],
   "core": [
     {
-      "heading": "Görüntünün adresi",
-      "body": "Bir gözlemin başına izlediğin kopyayı ve yaklaşık zamanı yaz. Bu atölyedeki tren filminde 0:25 dolayında başlayan büro bölümüne git. Bir plan, kesintisiz görüntü parçasıdır. Tek bir sahne ise birden fazla plan ve ara yazı içerebilir. Bu yüzden seçicinin gösterdiği bölümün içinde de kesmeleri ara."
+      "heading": "Bir gözlem nasıl bulunur?",
+      "body": "“Bir adam kaygılı” dediğinde başka bir izleyici sana katılmayabilir. “Adam beş saniye içinde üç kez kapıya bakıyor” dersen ikiniz de dönüp sayabilirsiniz. Gözlemin yanına izlediğin kopyayı ve yaklaşık zamanı yaz. Böylece yorumunuz ayrışsa da aynı görüntüyü konuşursunuz."
     },
     {
-      "heading": "Aynı nesne, değişen ilişki",
-      "body": "Bir nesneye tek başına anlam yüklemeden önce onunla kurulan ilişkiyi iki yerde tarif et. Ayna karşısındaki figürle yüzeydeki görüntü birlikte mi kayboluyor? Ayrıldıkları anı saptamak, aynanın iki sahnede üstlendiği farklı işleri anlatmana yardım eder."
+      "heading": "Bir plan, bir sahneye eşit mi?",
+      "body": "<strong>Plan</strong>, iki kesme ya da geçiş arasındaki kesintisiz görüntüdür. Örneğin önce pencereye bakan bir çocuğu, sonra sokağı görürüz. Arada bir kesme varsa iki plan izlemişizdir. Bu iki plan, çocuğun bekleyişini anlatan tek bir <strong>sahnenin</strong> parçası olabilir. Sessiz filmlerde görüntülerin arasına giren yazılı kartlara <strong>ara yazı</strong> denir."
     },
     {
-      "heading": "Neyi bilemezsin?",
-      "body": "Bir yüzeydeki görüntünün daha uzun kaldığını izleyerek saptayabilirsin. Bunun çekim sırasında mı, sonradan mı ve hangi teknikle elde edildiğini kanıtlamak için yapım belgeleri gerekebilir. Gözleminden çıkan yorumun nerede bittiğini de yaz."
+      "heading": "“Çünkü”den sonra ne gelir?",
+      "body": "“Aynı büroya döndük <strong>çünkü</strong> masa ile pencereyi yine aynı konumda gördüm.” İlk kısım yorum, ikinci kısım onu destekleyen gözlem. Masa tek başına birçok odada bulunabilir. Pencereye göre yerini de belirtmek, iki mekânı karşılaştırırken neden bu ayrıntıya güvendiğini açıklar."
+    },
+    {
+      "heading": "Hangi soru açık kaldı?",
+      "body": "Bir etkinin ekranda ne kadar sürdüğünü ölçebilirsin. Hangi teknikle üretildiğini veya yönetmenin ne amaçladığını söylemek için başka kanıtlar gerekir. Yorumunu yazarken aynı görüntüye uyan ikinci bir olasılık düşün ve ikisini ayıracak ek ipucunu ara."
     }
   ],
   "lab": {
@@ -38,7 +42,7 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
         "title": "Telgraf bürosuna dön",
         "predict": "Büronun aynı yer olduğunu ve aradan bir olay geçtiğini aynı ipuçlarıyla mı anlarsın?",
         "do": "Tren filminde 0:25 dolayındaki Telgraf bürosu ile 9:14 dolayındaki Büroya dönüş ve haberin yayılması bölümlerini karşılaştır.",
-        "observe": "Masa ve pencere büronun düzenini hatırlatır. İlk bölümün sonunda yerde kalan görevliye dönüşte bir çocuk yaklaşır.",
+        "observe": "Masa ve pencere büronun düzenini hatırlatır. İlk bölümün sonunda görevli yerde kalır. Büroya döndüğümüzde bir çocuğun ona yaklaştığını görürüz.",
         "explain": "Büroyu tanımanı eşyanın konumu sağlar. Çocuğun girişi, aynı mekânda eylemin yeni bir aşamaya geçtiğini gösterir."
       },
       {
@@ -53,10 +57,10 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
         "predict": "Aynanın önündeki figür görünmez olduğunda yüzeydeki görüntünün de aynı anda kaybolmasını bekler misin?",
         "do": "<a href='#ayna-atolyesi'>Frankenstein’da ayna atölyesini aç</a>. Her sahneden bir ayrıntı seç, kendi yorumunu kaydet ve örnek okumayla karşılaştır.",
         "observe": "6:47 dolayında başlayan bölümde yaratığın aynayla karşılaşmasını görürsün. 11:07 dolayında başlayan son bölümde figür kaybolduktan sonra görüntüsü bir süre aynada kalır.",
-        "explain": "İlk sahne olağan bir yansıma beklentisi kurar. Son bölümdeki zaman farkı, aynanın artık odadaki durumu aşan bir şey anlattığı yorumunu destekler. Bunun ne olabileceğini kendi sözlerinle açıkla."
+        "explain": "İlk sahne, bedenle yansımanın birlikte hareket etmesini beklememize yol açar. Son sahnede bu beklenti bozulur. Ara yazıyı bir an için dışarıda bırakırsan gecikmeyi kaç farklı biçimde açıklayabilirsin?"
       }
     ],
-    "intro": "Her sahnenin önce bir ayrıntısını ve yaklaşık zamanını kaydet. İkinci izleyişte ilk yorumunu zayıflatabilecek bir ipucu ara. Çizimdeki el hareketi için kullandığın yöntemi iki arşiv kopyasında farklı ayrıntılara uygula."
+    "intro": "Her sahnede yaklaşık zamanı ve gördüğün bir ayrıntıyı not et. İkinci izleyişte yorumunu zayıflatabilecek bir ipucu ara. Videoya erişemiyorsan <a href=\"#baglam\">iki filmin yazılı sahne anlatımlarını</a> kullanabilirsin."
   },
   "wow": [
     {
@@ -223,5 +227,11 @@ window.ACELYA_DIGEST["film-cozumleme-atolyesi"] = {
       "question": "Soldaki el yükselirken sağdaki elin ve ona ait şeridin durumu ayna yorumunu nasıl etkiliyor?",
       "description": "Sol el yükseldi, sağ el henüz hareketsiz. Solda hareket izi var, sağda iz henüz başlamadı."
     }
+  },
+  "reading": {
+    "question": "“İki el aynı yükseklikte” ve “Bu bir ayna” derken aynı şeyi mi yapıyoruz?",
+    "intro": "Bir başkasının da görüntüye bakarak denetleyebileceği ayrıntıya gözlem deriz. O ayrıntının ne anlama geldiğine ilişkin açıklamamız ise bir yorumdur.",
+    "lens": "Ellerin son duruşundan önceki ana bak ve soldaki el kalkarken sağdakinin ne yaptığını izle.",
+    "takeaway": "Gözlemini başkasının da bulabileceği biçimde tarif et. Sonra bu ayrıntının hangi yorumu neden güçlendirdiğini açıkla."
   }
 };

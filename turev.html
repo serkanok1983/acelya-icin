@@ -121,6 +121,18 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<style>
+  #iki-yan { margin-block: 1.25rem; border-block: 1px solid var(--border); padding-block: 1rem; }
+  #iki-yan h3, #iki-yan p { margin: 0 0 .65rem; }
+  #iki-yan label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  #iki-yan select { font: inherit; color: inherit; background-color: var(--bg-input); padding: .45rem; border: 1px solid var(--border); border-radius: .5rem; height: 44px; max-width: 100%; }
+  #iki-yan svg { display: block; margin: .65rem auto; width: min(100%, 26rem); font: 16px var(--font, sans-serif); fill: currentColor; font-variant-numeric: tabular-nums; }
+  #iki-yan input { display: block; width: calc(100% - 12px); min-height: 44px; margin: .6rem auto; accent-color: var(--accent); cursor: pointer; }
+  #iki-yan output { display: block; line-height: 1.55; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    #iki-yan [data-slope] { transition: transform .2s ease-out; }
+  }
+</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-analiz.js"></script>
@@ -128,8 +140,8 @@
 <body class="app-page" data-page="turev">
 
 <div class="app-content">
-  <h1>Türev: Kesenden Teğete (Limit Laboratuvarı)</h1>
-  <p class="hint">İki fotoğraf arasındaki süreyi kısalt. Rayda ölçtüğün ortalama hızın grafikteki teğet eğimine nasıl yaklaştığını incele.</p>
+  <h1>Türev: Anlık Değişimi Yakalamak</h1>
+  <p class="hint">x² eğrisinde A noktasını 1’de tut. B’yi A’ya yaklaştırırken önce kesenin eğimini, sonra mutlak hatayı izle.</p>
 
   <div class="lab" id="lab" style="scroll-margin-top:calc(var(--topbar-h,56px) + 12px)">
     <div class="lab-stage">
@@ -224,7 +236,66 @@
       <p class="note" id="errorNote"></p>
     </div>
   </div>
+  <section data-after-concepts id="iki-yan" aria-labelledby="iki-yan-baslik">
+    <h3 id="iki-yan-baslik">İki eğim nerede buluşur?</h3>
+    <p>Birinci saniyedeki kareyi sabitle. Bir kareyi bu andan biraz önce, ötekini biraz sonra çek. Her birini sabit kareyle karşılaştır. Aralığı daralttığında iki eğim arasındaki fark ne oluyor?</p>
+    <label>Ölçülen büyüklük
+      <select id="iki-yan-model">
+        <option value="parabola">Vagonun konumu t²</option>
+        <option value="corner">İşarete uzaklık |t − 1|</option>
+      </select>
+    </label>
+    <svg viewBox="0 0 340 114" aria-hidden="true">
+      <g stroke="currentColor" fill="none">
+        <path d="M95 24H319M95 62H319" opacity=".6"/>
+        <path d="M95 9V78M151 9V78M207 9V78M263 9V78M319 9V78" opacity=".4" stroke-dasharray="3 3"/>
+      </g>
+      <text x="4" y="30">Önce</text>
+      <text x="4" y="68">Sonra</text>
+      <g text-anchor="middle">
+        <text x="95" y="100">−1</text><text x="151" y="100">0</text>
+        <text x="207" y="100">1</text><text x="263" y="100">2</text>
+        <text x="319" y="100">3</text>
+      </g>
+      <text x="4" y="100">Eğim</text>
+      <circle data-slope="before" cy="24" r="8" stroke="currentColor" fill="var(--accent)"/>
+      <rect data-slope="after" x="-7" y="55" width="14" height="14" stroke="currentColor" fill="var(--accent-warm, #df9436)"/>
+    </svg>
+    <label for="iki-yan-aralik">Her iki yöndeki zaman aralığı <strong id="iki-yan-sure"></strong></label>
+    <input type="range" id="iki-yan-aralik" min="0" max="4" step="1" value="0">
+    <output for="iki-yan-model iki-yan-aralik" id="iki-yan-sonuc" aria-atomic="true"></output>
+  </section>
 </div>
+
+<script>
+(() => {
+  const host = document.getElementById('iki-yan');
+  const model = host.querySelector('select');
+  const range = host.querySelector('input');
+  const before = host.querySelector('[data-slope="before"]');
+  const after = host.querySelector('[data-slope="after"]');
+  const result = host.querySelector('output');
+  const tr = new Intl.NumberFormat('tr-TR');
+  function updateSlopes() {
+    const h = [1, 0.5, 0.25, 0.1, 0.01][range.valueAsNumber];
+    const corner = model.value === 'corner';
+    const left = corner ? -1 : 2 - h;
+    const right = corner ? 1 : 2 + h;
+    before.style.transform = 'translateX(' + (151 + 56 * left) + 'px)';
+    after.style.transform = 'translateX(' + (151 + 56 * right) + 'px)';
+    const interval = tr.format(h) + ' saniye';
+    range.setAttribute('aria-valuetext', interval);
+    host.querySelector('#iki-yan-sure').textContent = interval;
+    result.textContent = 'Önceki aralıkta eğim ' + tr.format(left) + ' m/s, sonrakinde ' + tr.format(right) + ' m/s. ' +
+      (corner
+        ? 'Oyuncak işarete yaklaşırken uzaklık azalır, geçince artar. Aralık ne kadar daralsa da iki eğim ayrı kalır.'
+        : 'Aradaki fark ' + tr.format(2 * h) + ' m/s. Aralığı daralttıkça iki eğim de 2 m/s’ye yaklaşır.');
+  }
+  range.addEventListener('input', updateSlopes);
+  model.addEventListener('change', updateSlopes);
+  updateSlopes();
+})();
+</script>
 
 <script>
 (function () {
@@ -1382,7 +1453,7 @@
 
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target instanceof Element && e.target.closest("input, select, textarea, button, a, [contenteditable]")) return;
+    if (e.target instanceof Element && e.target.closest("input, select, textarea, button, a, summary, [contenteditable]")) return;
     const r = lab.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return; // laboratuvar görünmüyorsa Boşluk sayfayı kaydırsın
     if (e.code === "Space") {
@@ -1499,7 +1570,7 @@
   syncH();
   settingsChanged();
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   for (const c of [graph, strip, errc]) ro.observe(c);
   resize();
   refresh();

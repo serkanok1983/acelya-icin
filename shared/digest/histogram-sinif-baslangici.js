@@ -12,10 +12,10 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   "minutes": 25,
   "tagline": "Bir cetvel, on boncuk, üç bölme. Başlangıcı bir birim kaydır. Hiçbir ölçüm değişmeden histogramın iki eşit sütunu nasıl üç sütuna dönüşür?",
   "hook": "İki kişi aynı on parçayı ölçmüş. Biri sonuçları duvara asınca yan yana iki eşit sütun görüyorsun. Ötekinin çiziminde üçüncü bir sütun daha var. Kayıtları karşılaştırdığında tek bir fark bile bulamıyorsun. O zaman çizimlerin neresine bakmalısın?",
-  "bigIdea": "Histogramın sütunları, belirli aralıklara düşen kayıtları sayar. Aralıkların genişliği aynı kaldığında bile başlangıç yerini değiştirmek birkaç kaydı komşu sütuna taşıyabilir.",
+  "bigIdea": "Histogramda aynı verileri farklı biçimlerde gruplayabilirsin. Sınırları bir birim kaydırman bile bazı kayıtları komşu sütunlara taşır. Çizimi yorumlarken önce aralıkların nerede başladığına ve ne kadar geniş olduğuna bak.",
   "story": [
-    "Bir marangoz on tahta çıtanın uzunluğunu ölçüyor. Kayıtları küçükten büyüğe sırala. 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19. Her çıtaya bir boncuk ayır ve üzerine uzunluğunu yaz. İki boncuğun üstünde 11, iki tanesinde 15 yazıyor. Bu çiftlerin her biri cetvelde aynı yere gelecek. Yine de toplam on boncuğun var.",
-    "Çıtaları beşer birimlik boy gruplarına ayıracaksın. İlk grup 10 ile başlarsa iki tane 15 tam bir sınırda durur. Sınırı bir birim sola alırsan bu iki çıta yine ikinci gruptadır ama 14 de onlara katılır. İkinci grupta fazladan bir çıta mı var? Sağ sınırına bak. Şimdi 19 o gruptan çıkmış olmalı."
+    "Bir marangoz on çıtanın uzunluğunu ölçüp sonuçları küçükten büyüğe sıralıyor. Cetvele sırasıyla 10, 11, 11, 12, 14, 15, 15, 17, 18 ve 19 yazılı boncukları diz. İki 11 üst üste gelecek. İki 15 de öyle. Her boncuk ayrı bir çıtayı temsil ediyor.",
+    "Cetveli beşer birimlik bölmelere ayır. Önce 10’dan, sonra 9’dan başla. İki çizimden birinde yalnız iki dolu bölme, diğerinde üç dolu bölme göreceksin. Ölçümler aynı kaldığına göre bu farkı hangi boncuk açıklıyor?"
   ],
   "core": [
     {
@@ -29,13 +29,13 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
     },
     {
       "heading": "Sayı mı, alan mı?",
-      "body": "Bu çizimde sınıfların genişlikleri eşit ve yükseklik kayıt sayısı. Daha geniş aralıkları daha dar olanlarla karşılaştırırken geniş sütunun daha fazla kayıt toplama olanağı vardır. Bir olasılık yoğunluğu histogramında her sütunun alanını o aralığa düşen paya eşitleriz. Genişlik arttıkça aynı payı daha kısa sütunla gösterebiliriz.",
-      "formula": "Yoğunluk = sınıftaki kayıt sayısı / (toplam sayı × sınıf genişliği)",
-      "formulaNote": "On kayıttan beşinin düştüğü beş birimlik bir aralıkta yoğunluk 0,1 olur. Alan 5 × 0,1 = 0,5’tir."
+      "body": "Buraya kadar her aralık beş birim genişliğindeydi. Yükseklik, o aralığa düşen kayıt sayısını gösteriyordu. Peki bir sınıfı iki kat genişletirsek ne olur? <strong>Yoğunluk histogramında</strong> her kayda eşit alan ayırırız. Kayıt sayısı sabitken genişlik iki katına çıkarsa yükseklik yarıya iner. Böylece sütunun alanı, o sınıftaki kayıtların toplam içindeki payını verir.",
+      "formula": "Sınıfın payı = genişlik × yoğunluk",
+      "formulaNote": "Beş çıtanın on çıta içindeki payı 5 / 10 = 0,5. Bu payı beş birime yayarsan yoğunluk 0,5 / 5 = 0,1 olur."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. İlk sınıfın alt sınırını değiştirirken her seferinde üç sütunun sayılarını soldan sağa yaz. Sonra bir de yalnız en yüksek sütunun kaç kayıt taşıdığını oku.",
+    "intro": "<a href=\"#inceleme\">Çizimi aç</a> ve başlangıcı değiştir. Her seferinde üç sütunun kayıt sayılarını soldan sağa yaz. Yalnız en yüksek sütunu izleseydin hangi değişimi kaçırırdın?",
     "experiments": [
       {
         "id": "deney-ilk-kutuyu-yerlestir",
@@ -50,8 +50,8 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
         "title": "Sınırı iki aynı sayıdan geçir",
         "predict": "Sınır bir birim kaydığında bir sütundan iki kayıt birden çıkabilir mi?",
         "do": "Başlangıcı 6’ya, ardından 7’ye getir. İlk iki sütunun yüksekliklerini sırayla yaz.",
-        "observe": "6’da sayılar 1, 6 ve 3. 7’de 3, 4 ve 3. İlk sütunda iki kayıt birden arttı.",
-        "explain": "Sağ uç 11’den 12’ye geçerken her iki 11 de ilk sınıfa girdi. 16 değerinde kayıt olmadığı için ikinci sınıfa öteki taraftan katılan olmadı."
+        "observe": "Başlangıç 6 iken sütunlarda sırasıyla 1, 6 ve 3 kayıt var. Başlangıcı 7’ye alınca sayılar 3, 4 ve 3 oluyor. İlk sütuna iki kayıt birden geçiyor.",
+        "explain": "İlk sütunun sağ sınırı 11’den 12’ye kayınca her iki 11 de ilk sınıfa geçer. Uzunluğu 16 birim olan bir çıta bulunmadığından ikinci sınıfa sağdan yeni kayıt girmez."
       },
       {
         "id": "deney-en-kalabalik-kutu",
@@ -66,10 +66,10 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   "wow": [
     {
       "title": "Sütun boyu bir takası gizleyebilir",
-      "body": "Bir bölmeye giren 14 ile öbür taraftan ayrılan 19’u aynı renkle işaretle. Beş kayıtlık sütun değişmeden kaldığında iki boncuğun yer değiştirdiğini ancak etiketlerinden anlarsın."
+      "body": "Başlangıcı 10’dan 9’a aldığında 14 orta bölmeye girer, 19 son bölmeye geçer. Sadece sütunun boyuna bakarsan bu takası fark edemezsin."
     },
     {
-      "title": "Onu yeniden bul",
+      "title": "Toplam kaç olmalı?",
       "body": "Her ölçüm bir kez sayıldığında üç sütunun toplamı her ayarda ondur. Toplam on biri bulursa önce tam sınırlardaki kayıtları iki kez sayıp saymadığına bak."
     },
     {
@@ -116,7 +116,7 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
     },
     {
       "term": "Özet ölçü",
-      "definition": "Bir listeden seçilmiş bir özelliği tek sayıyla ifade eden değer."
+      "definition": "Bir veri kümesinin tek bir özelliğini sayı ile ifade eden değer. Bu derste en kalabalık sınıftaki kayıt sayısını izliyorsun."
     }
   ],
   "bridge": {
@@ -132,34 +132,34 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
   },
   "quiz": [
     {
-      "question": "İlk sınır 10 iken 15 hangi sınıfa girer?",
+      "question": "İlk sınıf 10’dan başlıyor. Aralıklar beşer birim genişliğinde ve sol uçlar sınıfa dâhil. Uzunluğu 15 birim olan iki çıtayı nereye yazarsın?",
       "options": [
-        "İlk sınıfa",
-        "İki sınıfa da",
-        "İkinci sınıfa"
+        "İkisini de ilk sınıfa",
+        "Birini ilk, diğerini ikinci sınıfa",
+        "İkisini de ikinci sınıfa"
       ],
       "answer": 2,
-      "explanation": "İkinci sınıf 15’i içeren sol sınırla başlar. İlk sınıfın sağ sınırı açık kalır."
+      "explanation": "İlk sınıf [10, 15) olduğu için 15’i içermez. İki ayrı çıta aynı ölçüye sahip. İkisini de [15, 20) sınıfına birer kez yazarsın."
     },
     {
-      "question": "Kaydırılan sınır hangi özelliği korur?",
+      "question": "Başlangıç 10’dan 9’a kayınca ortadaki sütun hâlâ beş kayıt gösteriyor. Bu nasıl mümkün?",
       "options": [
-        "On kaydın tamamını",
-        "Tepe sınıfının etiketini",
-        "Her çubuğun boyunu"
+        "14 girdi, 19 çıktı.",
+        "Ölçümler sabit olduğu için sınıfın üyeleri değişmedi.",
+        "İki tane 15 birbirini dengeledi."
       ],
       "answer": 0,
-      "explanation": "Seçeneklerin tümünde üç sınıf birlikte en küçük ve en büyük değer dâhil her ölçümü bir kez kapsıyor."
+      "explanation": "[15, 20) aralığı [14, 19) oldu. İki 15 de yerinde kaldı. Sınırların birinden giren tek kayıt, diğerinden çıkan tek kaydı sayıca dengeledi."
     },
     {
-      "question": "Sınıf genişlikleri farklı bir yoğunluk histogramında olasılık hangi büyüklükle okunur?",
+      "question": "Bir yoğunluk histogramında soldaki sütunun genişliği 4, yüksekliği 0,1. Sağdakinin genişliği 8, yüksekliği 0,075. Hangi sınıfta daha fazla kayıt var?",
       "options": [
-        "Yalnız yüksekliğiyle",
-        "Çubuğun alanıyla",
-        "Sol kenar rengiyle"
+        "Solda, çünkü sütun daha yüksek.",
+        "Sağda, çünkü sütunun alanı daha büyük.",
+        "Sayılar eşit, çünkü geniş sütun daha kısa."
       ],
       "answer": 1,
-      "explanation": "Yoğunlukla aralık genişliğini çarptığında o aralıktaki payı bulursun. Bu çarpım sütunun alanıdır."
+      "explanation": "Soldaki alan 4 × 0,1 = 0,4, sağdaki alan 8 × 0,075 = 0,6. Sağ sütun daha kısa olsa da kayıtların %60’ını içeriyor."
     }
   ],
   "next": [
@@ -198,5 +198,11 @@ window.ACELYA_DIGEST["histogram-sinif-baslangici"] = {
       "question": "Üçüncü bölme tam hangi boncuğun altında başlıyor?",
       "description": "19 son bölmenin ilk değeri. 14 ise ikinci bölmenin sol kenarında."
     }
+  },
+  "reading": {
+    "question": "Tam 15 birimlik bir çıtayı hangi sütuna yazarsın?",
+    "intro": "Histogramda her sütun bir ölçüm aralığını, yani bir sınıfı temsil eder. İlk sınıfa 10 birimden başlayıp 15 birimin altında kalan ölçümleri yazarsan tam 15 birimlik çıta ikinci sınıfa girer.",
+    "lens": "İlk sınırı 10’dan 9’a kaydırırken 14 ve 19 yazılı boncukların hangi bölmelere geçtiğine bak.",
+    "takeaway": "Sınırlar kayınca sütunun boyu aynı kalsa bile içindeki ölçümler değişebilir. Yoğunluk histogramında bir sınıfın payını sütunun alanından okursun."
   }
 };

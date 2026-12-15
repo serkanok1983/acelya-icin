@@ -1,5 +1,12 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["legato-ve-staccato"] = {
+  reading: {
+    "question": "Aynı dört nota, hızlanmadan nasıl daha canlı duyulur?",
+    "intro": "Masaya eşit aralıklarla dört kez vur. Her vuruşta bir “la” söyle. Bir turda sesi bir sonraki vuruşa kadar uzat, öbüründe hemen kes. Elin aynı tempoyu tutarken kulağın iki farklı söyleyiş duyuyor.",
+    "lens": "Re sesi kesildiği anda parmağını kaldır. Mi başladığında yeniden vur. İki icrada parmağın havada aynı süre mi kalıyor?",
+    "practice": "Ezginin arasına sessizlik koy",
+    "takeaway": "Tempo, vuruşların ne zaman geldiğini belirler. Aynı vuruşlarda başlayıp sesi daha erken keserek iki nota arasına sessizlik ekleyebilirsin. Bu ezginin kesik duyulması için hızlanmana gerek yok."
+  },
   "predict": "Re başladığı anda saati sıfırlasan mi’yi duymadan önce kaç saniye sessizlik ölçerdin?",
   "transfer": {
     "prompt": "Metronom dakikada 120 vuruş veriyor. Her vuruşta bir nota çalıp sesi 0,15 saniye sonra kesiyorsun. Notalar arasındaki boşluğu kısaltırken aynı tempoyu nasıl korursun?",

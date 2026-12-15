@@ -3,7 +3,7 @@
   const root = document.querySelector(".insan-lab");
   if (!root) return;
   const cards = [...root.querySelectorAll("[data-belge]")];
-  const buttons = [...root.querySelectorAll("[data-listen], [data-middle]")];
+  const buttons = [...root.querySelectorAll("[data-listen], [data-middle], [data-phrasing]")];
   let context;
   let playing;
   let generation = 0;
@@ -22,7 +22,7 @@
     }
     voices = [];
     if (playing) {
-      playing.textContent = playing.dataset.middle !== undefined ? "Orta iki sesi dinle" : "İcrayı dinle";
+      playing.textContent = playing.dataset.idleLabel;
       playing.setAttribute("aria-pressed", "false");
       playing = null;
     }
@@ -73,8 +73,24 @@
     }
     mark();
   }
+  const keyboard = root.querySelector(".articulation");
+  if (keyboard) {
+    const hold = keyboard.querySelector("#tut");
+    const seconds = n => (n / 100).toFixed(2).replace(".", ",");
+    function update() {
+      stop();
+      const length = Number(hold.value);
+      keyboard.style.setProperty("--held", length / 40 * 100 + "%");
+      hold.setAttribute("aria-valuetext", seconds(length) + " saniye");
+      keyboard.querySelector("#sus").textContent =
+        seconds(length) + " s ses + " + seconds(40 - length) + " s sessizlik = 0,40 s";
+    }
+    hold.addEventListener("input", update);
+    update();
+  }
   buttons.forEach(button => {
-    const card = button.closest("[data-belge]");
+    button.dataset.idleLabel = button.textContent;
+    const card = button.closest("[data-belge], .articulation");
     const middle = button.hasAttribute("data-middle");
     const beats = [...card.querySelectorAll("[data-beat]")];
     button.addEventListener("click", async () => {
@@ -97,7 +113,13 @@
         await context.resume();
         if (generation !== current) return;
         const start = context.currentTime + .04;
-        let notes = JSON.parse(middle ? card.querySelector("[data-listen]").dataset.listen : button.dataset.listen);
+        const custom = button.hasAttribute("data-phrasing");
+        const source = custom ? root.querySelector("[data-listen]") : middle ? card.querySelector("[data-listen]") : button;
+        let notes = JSON.parse(source.dataset.listen);
+        if (custom) {
+          const length = Number(keyboard.querySelector("#tut").value) / 100;
+          for (const note of notes) note[2] = length;
+        }
         if (middle) {
           const shift = notes[1][0];
           notes = notes.slice(1, 3).map(([at, ...rest]) => [at - shift, ...rest]);
@@ -105,7 +127,7 @@
         notes.forEach(note => soundNote(start, note));
         if (beats.length) follow(notes, start, middle ? beats.slice(1, 3) : beats);
         // Sondaki yazılı sus da çalma süresine dahildir.
-        const duration = middle ? notes[1][0] + notes[1][2] : Number(button.dataset.length);
+        const duration = middle || custom ? notes.at(-1)[0] + notes.at(-1)[2] : Number(button.dataset.length);
         timer = setTimeout(stop, (duration + .05) * 1000);
       } catch {
         if (generation !== current) return;
@@ -115,5 +137,8 @@
     });
   });
 
+  if (keyboard) document.addEventListener("click", event => {
+    if (event.target.closest("#gorsel-anlatim, .digest-section-head button, #digestListenBtn")) stop();
+  }, true);
   window.addEventListener("pagehide", stop);
 })();

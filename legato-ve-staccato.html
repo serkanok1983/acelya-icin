@@ -10,6 +10,20 @@
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
   <script src="shared/app.js"></script>
   <script defer src="shared/insan-karsilastirma.js"></script>
+  <style>
+    .articulation { margin: 1.4rem 0; padding-bottom: .8rem; border-bottom: 1px solid var(--border); }
+    .articulation input { display: block; width: 100%; min-height: 44px; margin: 0; }
+    .articulation label, .articulation output { font-variant-numeric: tabular-nums; font-weight: 550; }
+    .articulation .phrasing-score { display: grid; grid-template-columns: repeat(4,1fr); margin-bottom: .7rem; }
+    .articulation .phrasing-score span { border-inline-start: 1px dashed var(--text-muted); padding-top: .25rem; }
+    .articulation .phrasing-score span::before {
+      content: ""; display: block; height: .95rem; border-radius: 0 4px 4px 0;
+      width: var(--held); background: var(--accent); margin-block-end: .3rem;
+    }
+    .articulation .phrasing-score span[aria-current]::before { background: #f9ba56; box-shadow: 0 0 0 2px var(--text); }
+    .articulation output { display: block; margin-bottom: .8rem; }
+    .articulation [role="status"]:empty { display: none; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
@@ -20,6 +34,18 @@
       <h2 id="atolye-baslik">İki icrayı karşılaştır</h2>
       <p>Önce iki örnekte de yalnızca tuşlara basıldığı anları say. Yeniden dinlerken re’nin ne zaman sustuğuna odaklan. Ses kapalıysa re’nin sağ kenarından mi’nin sol kenarına kadar olan boşluğu izle.</p>
       <p class="lesson-limit">İcralar bu ders için bestelenmiş kısa ses dizileridir. Ses açmadan da yazılı dökümü karşılaştırabilirsin.</p>
+      <div class="articulation">
+        <h3>Re ile mi arasına ne kadar sessizlik sığar?</h3>
+        <p>Başlangıçlar sabit. Re’nin sonunu mi’ye kadar uzat, sonra aralarında 0,10 saniye boşluk bırak. Çizgiler sesin başladığı anı, renkli şeritler sesin süresini gösteriyor.</p>
+        <label for="tut">Tuşu basılı tutma süresi</label>
+        <input id="tut" type="range" min="8" max="40" step="2" value="16">
+        <div class="phrasing-score" aria-hidden="true">
+          <span data-beat>Do</span><span data-beat>Re</span><span data-beat>Mi</span><span data-beat>Fa</span>
+        </div>
+        <output for="tut" id="sus"></output>
+        <button type="button" class="app-btn-ghost" data-phrasing aria-pressed="false">Kendi icramı dinle</button>
+        <p role="status"></p>
+      </div>
       <fieldset class="insan-secim"><legend>Görünüm</legend><label><input type="radio" name="gorunum" value="0"> Bağlı icra</label><label><input type="radio" name="gorunum" value="1"> Kesik icra</label><label><input type="radio" name="gorunum" value="ikisi" checked> Yan yana</label></fieldset>
       <div class="insan-alan"><article data-belge><h3>Bağlı icra</h3><svg viewBox="0 0 300 140" role="img" aria-label="Do–re–mi–fa. Başlangıçlar 0,4 saniye aralıklı, her ses 0,4 saniye sürer."><path d="M15.0 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M82.5 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M150.0 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M217.5 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M285.0 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><rect x="15.00" y="96.50" width="67.50" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><rect x="82.50" y="68.50" width="67.50" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><rect x="150.00" y="40.50" width="67.50" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><rect x="217.50" y="26.50" width="67.50" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><text x="15" y="131" font-size="12" fill="#203e5c">0 sn</text><text x="285" y="131" text-anchor="end" font-size="12" fill="#203e5c">1,6 sn</text></svg><p>Çubuklar soldan sağa zamanı, yükseklikleri perdeyi, uzunlukları süreyi, kalınlıkları gürlüğü gösterir.</p><button type="button" class="app-btn-ghost" aria-pressed="false" data-length="1.6" data-listen="[[0.0,60,0.4,0.7],[0.4,62,0.4,0.7],[0.8,64,0.4,0.7],[1.2,65,0.4,0.7]]">İcrayı dinle</button><p role="status" aria-live="polite"></p><blockquote>Do–re–mi–fa. Başlangıçlar 0,4 saniye aralıklı, her ses 0,4 saniye sürer.</blockquote><details><summary>Okuma notu</summary><p>Bir sesin çubuğunun bittiği an, sonraki çubuğun başlangıcıyla buluşur.</p><p>Sesler arasında ölçülebilir bir sus payı bırakılmaması bu basit modelde birbirine bağlı bir çizgi oluşturur.</p></details></article>
 <article data-belge><h3>Kesik icra</h3><svg viewBox="0 0 300 140" role="img" aria-label="Do–re–mi–fa. Başlangıçlar 0,4 saniye aralıklı, her ses 0,16 saniye sürer."><path d="M15.0 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M82.5 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M150.0 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M217.5 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><path d="M285.0 18v94" stroke="#bbb3a0" stroke-width="1" stroke-dasharray="2 5"/><rect x="15.00" y="96.50" width="27.00" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><rect x="82.50" y="68.50" width="27.00" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><rect x="150.00" y="40.50" width="27.00" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><rect x="217.50" y="26.50" width="27.00" height="11.00" rx="1.5" fill="#234663" stroke="#fbf4e4" stroke-width=".7"/><text x="15" y="131" font-size="12" fill="#203e5c">0 sn</text><text x="285" y="131" text-anchor="end" font-size="12" fill="#203e5c">1,6 sn</text></svg><p>Çubuklar soldan sağa zamanı, yükseklikleri perdeyi, uzunlukları süreyi, kalınlıkları gürlüğü gösterir.</p><button type="button" class="app-btn-ghost" aria-pressed="false" data-length="1.36" data-listen="[[0.0,60,0.16,0.7],[0.4,62,0.16,0.7],[0.8,64,0.16,0.7],[1.2,65,0.16,0.7]]">İcrayı dinle</button><p role="status" aria-live="polite"></p><blockquote>Do–re–mi–fa. Başlangıçlar 0,4 saniye aralıklı, her ses 0,16 saniye sürer.</blockquote><details><summary>Okuma notu</summary><p>Kısa icrada her sesin ardından sonraki başlangıca kadar 0,24 saniye boşluk kalır.</p><p>Başlangıçların yeri korunurken bırakma anı erkene gelmiştir. Dört perde aynı sırada daha ayrık duyulur.</p></details></article></div>
