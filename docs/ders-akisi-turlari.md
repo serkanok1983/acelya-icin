@@ -65,6 +65,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 4. tur · Hukuk, siyaset ve sosyal kuram
 
+**Tamamlandı · 15 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#hukuk-siyaset-ve-sosyal-kuram-turu) ile birlikte 56 ders hazır. Kalan 37 turda 444 ders var.
+
 1. [Hukuka Giriş: Norm, Kaynak, Yorum](https://serkanok1983.github.io/acelya-icin/hukuka-giris.html)
 2. [Roma Hukuku: Taş Kaybolur, Kural Kalır](https://serkanok1983.github.io/acelya-icin/roma-hukuku.html)
 3. [Anayasa Hukuku: Değişiklik, Sınırlama, Ölçülülük](https://serkanok1983.github.io/acelya-icin/anayasa-hukuku-ve-temel-haklar.html)

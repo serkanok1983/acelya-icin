@@ -169,6 +169,10 @@ if(process.argv.includes('--browser')){
       cls=async(id,c)=>{eq((await page.locator('#'+id).getAttribute('class')).split(' ').includes(c),true,id+' sınıfı '+c);},
       noflow=async tag=>{eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'yatay taşma: '+tag+' '+width);};
     eq(await page.evaluate(()=>document.title.length<=80),true);
+    // Artan tek pul ve iki uç paylaşım.
+    await range('ada-payi',5);await has('pul-sonuc','Ada 5, Bora 3');await has('pul-sonuc','son pulu');
+    await range('ada-payi',0);await has('pul-sonuc','Ada 0, Bora 6');await noflow('Bora tek başına');
+    await range('ada-payi',12);await has('pul-sonuc','Ada 12, Bora 0');await noflow('Ada tek başına');
     /* 1. sekme */
     await has('tCount','0 kabul · 7 askıda · 0 ret');await has('tStatus','Henüz hiçbir teze');await has('tBest','—');eq(await page.locator('#tRows tr').count(),7);
     await click('t-T1-kabul');await has('tCount','1 kabul · 6 askıda · 0 ret');await has('tB-pozitivizm','1,0 / 1 · %100');await has('tB-dogal','0,5 / 1 · %50');await has('tB-dworkin','0,0 / 1 · %0');await has('tB-elestirel','karşılaştırılacak tez yok');

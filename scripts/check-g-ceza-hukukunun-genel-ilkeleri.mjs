@@ -150,16 +150,21 @@ if(process.argv.includes('--browser')){
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.status()>=400&&!(!digestExists&&r.url().endsWith(`/shared/digest/${SLUG}.js`)))errors.push(r.status()+' '+r.url());});
       page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errors.push(m.text());});
-      await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);await page.waitForTimeout(300);
+      await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);await page.locator('.reading-finish').waitFor();
       const click=id=>page.locator('#'+id).click(),read=async id=>(await page.locator('#'+id).textContent()).replace(/[  ]/g,' '),set=(id,v)=>page.locator('#'+id).evaluate((e,v)=>{if(e.type==='checkbox'){e.checked=v;e.dispatchEvent(new Event('change',{bubbles:true}));return;}e.value=v;e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));},v),is=async(id,t)=>{eq(await read(id),t,id);},has=async(id,t)=>{const s=await read(id);ok(s.includes(t),`${id}: “${s}” içinde “${t}” yok`);},fits=async()=>eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'yatay taşma'),sel=async t=>eq(await page.locator('#tab-'+t).getAttribute('aria-selected'),'true');
       const unlabeled=()=>page.evaluate(()=>[...document.querySelectorAll('.app-content input,.app-content select,.app-content textarea')].filter(e=>!document.querySelector('label[for="'+e.id+'"]')).map(e=>e.id).join());
       eq(await unlabeled(),'');
       eq(await page.evaluate(()=>Object.isFrozen(CezaLab)&&!Object.getOwnPropertyDescriptor(window,'CezaLab').writable),true);
       eq(await page.evaluate(()=>/[̀-ͯ]/.test(document.body.innerHTML)),false,'birleşik aksan işareti yok');
       eq(await page.evaluate(()=>document.querySelectorAll('input[type=number]').length),0);eq(await page.evaluate(()=>document.title.length<=80),true);
-      eq(await page.evaluate(()=>['mantik-ve-argumantasyon','bayes-olasilik','karar-ve-bilissel-yanliliklar','felsefi-dusunce-deneyleri'].every(s=>document.querySelector('.ch-next a[href="'+s+'.html"]'))),true,'sonraki sayfa bağlantıları');
+      eq(await page.evaluate(()=>['mantik-ve-argumantasyon','bayes-olasilik','karar-ve-bilissel-yanliliklar','felsefi-dusunce-deneyleri'].every(s=>document.querySelector('#defter-sonraki a[href="'+s+'.html"]'))),true,'sonraki sayfa bağlantıları');
       eq(await page.evaluate(()=>document.querySelectorAll('.ch-next a[href="hukuka-giris.html"],.ch-next a[href="anayasa-hukuku-ve-temel-haklar.html"],.ch-next a[href="borclar-ve-sozlesme-hukuku.html"],.ch-next a[href="hukuk-felsefesi.html"]').length===4&&!/\(hazırlanıyor\)/.test(document.querySelector('.ch-next').textContent)),true,'öteki hukuk sayfalarına bağlantı');
       await has('calmNote','Bu sayfa hukuki danışmanlık değildir');
+      // Kurgusal kuralda 18.00 sınırı dâhil.
+      await has('gol-sonuc','zaman koşulunu karşılamıyor');
+      await page.locator('#gol-saat').press('ArrowRight');
+      await has('gol-sonuc','18.00');await has('gol-sonuc','iki koşul da');
+      await page.locator('#gol-kurek').check();await has('gol-sonuc','kıyas');
       // 01
       await is('zApplied','Hüküm anındaki kanun');await is('zRule','TCK m. 7/2');eq(await page.locator('#zBox2').getAttribute('class'),'is-on');
       await set('zK0','0');await is('zApplied','Hiçbiri: ceza verilemez');await has('zRule','Anayasa m. 38/1');

@@ -206,8 +206,13 @@ if(process.argv.includes('--browser')){
  try{browser=await chromium.launch();
   for(const[width,theme]of[[390,'light'],[1280,'dark']]){const page=await browser.newPage({viewport:{width,height:900}});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!(!digestExists&&/404|Failed to load resource/.test(m.text())))errors.push(m.text());});
    await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
-   if(digestExists){await page.waitForSelector('section.digest',{state:'visible',timeout:15000});ok(true);}
+   if(digestExists){await page.waitForSelector('section.reading-lesson .digest.reading-theory',{state:'visible',timeout:15000});ok(true);}
    const text=id=>page.locator('#'+id).textContent(),has=async(id,t)=>{const x=await text(id);assert(x.includes(t),id+': '+x+' / '+t);checks++;},click=id=>page.locator('#'+id).click();
+   // Geri alma öneriyle aynı anda ulaşırsa ve geç ulaşıp aynı anda öğrenilirse.
+   await page.locator('#geri-saat').fill('10');
+   await has('ileti-sonuc','aynı anda ulaştı');await has('ileti-sonuc','yapılmamış sayılır');
+   await page.locator('#geri-saat').fill('14');
+   await has('ileti-sonuc','aynı anda öğrenildi');await has('ileti-sonuc','geri alma etkisiz');
    // 01
    await has('relTitle','1 / 6');await page.locator('#relAlacakli').selectOption('B');await page.locator('#relEdim').selectOption('verme');await page.locator('#relKaynak').selectOption('haksiz');await click('relCheck');await has('relScore','2 / 3');await has('relResult','doğrusu sözleşme');
    await click('relNext');await click('relCheck');await has('relStatus','Önce üç sorunun');await page.locator('#relCase').selectOption('4');await has('relTitle','5 / 6');await click('borcReset');await has('relTitle','1 / 6');await has('relDone','0 / 6');

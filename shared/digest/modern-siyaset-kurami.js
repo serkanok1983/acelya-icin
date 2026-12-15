@@ -1,43 +1,46 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
-  "predict": "Kazanan düzende daha az alan kişinin payı sekiz birimi geçecek mi?",
+  "predict": "En küçük payı ve toplamı ayrı ayrı izlediğinde hangi plan öne çıkacak? Kıyı’nın onuncu öğrencisine yer kalacak mı?",
   "transfer": {
-    "prompt": "Bir belediye bütün mahallelere eşit sayıda toplantı hakkı tanıyor. Toplantıların hepsi mesai saatinde ve tek binada yapılıyor. Katılımda eşitliği değerlendirmek için hangi bilgiyi toplarsın?",
-    "answer": "Kimlerin toplantıya gelebildiğine, kimlerin söz alabildiğine ve hangi önerilerin karara yansıdığına bakabilirsin. Çalışma saatleri, bakım yükü ve ulaşım süresi, kâğıt üzerinde aynı olan katılım hakkının kullanımını farklılaştırabilir."
+    "prompt": "İki okulun spor salonu için haftalık saatleri ilk planda 6 ve 12, ikinci planda 7 ve 10. En az saat alan okulu gözetirsen hangisini seçersin? Bu okulun fazladan saati son servis kalktıktan sonraya denk geliyorsa hangi ek kanıtı ararsın?",
+    "answer": "Küçük pay 6’dan 7’ye çıktığı için ikinci planı seçerdim. Toplam ise 18’den 17’ye iniyor. Servise bağımlı öğrenciler o saatte kalamıyorsa kâğıt üzerindeki artış onlara yaramayabilir. Yoklama ile servis kayıtlarını karşılaştırır, saat seçiminde kimlerin söz alabildiğini araştırırdım."
   },
   "slug": "modern-siyaset-kurami",
   "title": "Modern Siyaset Kuramı",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 55,
-  "tagline": "Kamusal eylem, özgürlük, hak sahipliği ve bakım nasıl farklı adalet soruları doğurur? Dokuz düşünürün ölçütlerini bir örnek üzerinden sınamayı dene.",
-  "hook": "Bir belediye iki mahalleye çalışma alanı açacak. Bir plan en az hizmet alan mahalleye daha çok yer ayırıyor. Öteki plan toplamda daha çok kişiye yer sağlıyor. Hangi planın daha adil olduğunu söylemek için önce hangi soruyu yanıtlamalısın?",
-  "bigIdea": "Bir dağılımı değerlendirirken toplamı ve en az pay alanın durumunu ayrı ayrı hesaplayabilirsin. Hangi sayının kararı belirleyeceği, savunduğun adalet anlayışına bağlıdır. Bu küçük model, siyasal kuramların dayandığı ölçütlerden yalnızca ikisini karşılaştırır.",
+  "tagline": "Bir mahalleye beş, diğerine otuz yer düştü. Çalışma salonunun dağıtım planını değiştir, ardından kimin söz alabildiğine ve kimin dışarıda kaldığına bak.",
+  "hook": "Çalışma salonu otuz yerine otuz beş öğrenci alacak. Yine de dün girebilen beş öğrenci bugün kapıda kaldı. Yerler iki mahalle arasında nasıl dağıtılmış olabilir?",
+  "bigIdea": "Aynı plan daha çok kişiye yer açarken zaten az yer alan mahalleyi daha da geride bırakabilir. Adalet tartışması, sayıları hangi ölçütle karşılaştırdığımızı ve hangi soruların bu sayıların dışında kaldığını açıklamayı gerektirir.",
   "story": [
-    "Arendt İnsanlık Durumu’nda (1958) çoğulluk içinde konuşma ve birlikte eyleme ağırlık verir. Schmitt Siyasal Kavramı’nın 1932 baskısında siyasal ayrımın dost ve düşman üzerinden belirebileceğini savunur. Bu görüş, Schmitt’in Nazi rejimiyle ilişkisi ve dışlama sorunlarıyla tarihsel bağlamda ele alınır. Berlin’in 1958 tarihli İki Özgürlük Kavramı, dış müdahalenin yokluğu ile kişinin kendi yaşamını yönlendirmesi arasında ayrım yapar.",
-    "Rawls Bir Adalet Teorisi’nde (1971) temel özgürlükler, adil fırsat eşitliği ve en az avantajlıların konumunu birlikte ele alır. Nozick Anarşi, Devlet ve Ütopya’da (1974) hak sahipliğinin tarihini tartışır. MacIntyre (1981) pratiklerin içsel iyilerine, Taylor (1992) tanınmaya odaklanır. Okin (1989) aile içi bakım yükünü, Young (1990) ise katılımı sınırlayan kurumsal ilişkileri adalet tartışmasına taşır.",
-    "Rawls’ın cehalet peçesi düşünce deneyi, toplumsal konumlarını bilmeyen tarafların adalet ilkelerini nasıl seçeceğini sorar. Taraflar toplum hakkında genel bilgilere sahiptir. Soru belirli bir kişinin gelirini gizli tutmakla sınırlı değildir. Kurumlar için hangi ilkelere tarafsız koşullarda razı olunabileceğini sınar."
+    "Salonun kapısında iki duyuru asılı. İlkinde “Beş kişiye daha yer açtık” yazıyor. Ötekinde Kıyı’dan bir öğrencinin imzası var. “Geçen hafta arkadaşlarımla girebildiğim salona bu hafta giremedim.” İkisi de doğru söylüyor olabilir.",
+    "Salona giremeyen öğrenciler bir akşam toplantısı düzenliyor. Kardeşine bakmak zorunda olan biri toplantıya da gelemiyor. Ertesi gün öğrencilere kararın oybirliğiyle alındığı söyleniyor. Bu kez salondaki yerleri sayarken sorduğun soruyu toplantıya sor. Hangi liste, kimin dışarıda kaldığını görmene yardım eder?"
   ],
   "core": [
     {
-      "heading": "Kamusal eylem ve çatışma",
-      "body": "Arendt, farklı kişilerin söz ve eylem yoluyla ortak bir dünyada görünür olmasına bakar. Schmitt siyasi çatışmanın hangi durumda kolektif dışlama sınırına ulaştığını sorgular. İki yaklaşımın kamusal çoğulluk için sonuçları ayrıca tartışılır."
+      "heading": "En az yer alan mahalleye bak",
+      "body": "Kıyı’ya 10, Yaka’ya 20 yer ayıran planda toplam 30 yer var. Kıyı’dan 5 yer alıp Yaka’ya 10 yer eklersen toplam büyür ama Kıyı’nın payı yarıya iner. Her planda küçük olan payı seçip bunların en büyüğünü aradığında başka bir sıralama elde edersin.",
+      "more": "Rawls’ın fark ilkesi ne kadarını anlatıyor?",
+      "further": "Rawls, toplumun temel kurumlarını tartışır. Eşit temel özgürlükler ve adil fırsat eşitliği önceliklidir. Bu koşullar sağlandığında fark ilkesi, toplumsal ve ekonomik eşitsizliklerin en az avantajlıların en büyük yararına olmasını ister. Salon örneğinde öncelikli koşulları eşit tutup yalnızca bir hizmeti ölçüyoruz. Kimin hayatta en az avantaja sahip olduğunu bu tablo belirleyemez."
     },
     {
-      "heading": "Özgürlük ve özne",
-      "body": "Berlin, başka kişilerin müdahalesine maruz kalmama ile kişinin kendisine yön verebilmesi arasındaki farkı ele alır. İki özgürlük iddiasına dayanan kurumların koşulları ve zorlamayı nasıl gerekçelendirdiği ayrı sınanabilir."
+      "heading": "Aynı sayılar, iki ayrı geçmiş",
+      "body": "Salonun bir katını komşu okulun isteyerek devrettiğini düşün. Şimdi de o kata okulun rızası olmadan el konduğunu düşün. Yer sayıları aynı. Nozick’in <strong>hak sahipliği</strong> anlayışında kimin neye hakkı olduğunu anlamak için ilk edinimi, devirleri ve varsa haksızlıkların nasıl giderildiğini araştırırsın.",
+      "more": "Mahalleni bilmeden kural koy",
+      "further": "Rawls’ın başlangıç durumunda taraflar kendi toplumsal konumlarını bilmeden adalet ilkeleri seçer. Hangi mahallede oturacağını bilmeden bir dağıtım kuralı seçmek bu düşünce deneyine küçük bir giriş. Nozick’in sorusu ise geçmişte belli bir kişinin sahip olduğu şeyi bir başkasına nasıl aktardığını izlemeyi gerektirir."
     },
     {
-      "heading": "Dağıtım ve geçmiş",
-      "body": "Rawls, temel hak ve fırsat koşullarının önceliğini koruyarak en az avantajlıların konumunu karşılaştırır. Nozick edinim, devir ve telafi geçmişinin önemini vurgular. Aynı sayıların iki kuram için hangi bilgiyi taşıdığı değişir."
+      "heading": "Kapı açık, toplantıda kim var?",
+      "body": "Kardeşine bakan bir öğrenci akşam toplantısına katılamıyor. Okin’in sorusuyla bakım işini evde kimin üstlendiğini araştır. Young’ın sorusuyla toplantı saatini kimin belirlediğine ve gelemeyenlerin kararı nasıl etkileyebildiğine bak. Aynı boş sandalyeyi açıklamak için iki farklı kayıt ararsın.",
+      "more": "Berlin’in iki özgürlük sorusu",
+      "further": "Bir görevli içeri girmeni engelliyor mu? Kendi hayatına yön verirken kararlarını kim alıyor? Berlin’in negatif ve pozitif özgürlük ayrımı bu iki soruyu ayırmaya yardım eder. Evde sorumluluk üstlenen kişinin durumunu anlamak için seçme koşullarını ve başkalarının müdahalesini ayrıca öğrenmek gerekir."
     },
     {
-      "heading": "Tanınma ve pratik",
-      "body": "Taylor kamusal olarak tanınmanın eşitlik ve farkla ilişkisini, MacIntyre ortak pratiklere katılarak edinilen içsel iyileri tartışır. Kurumun insanlara hangi kimlik ve hangi eylem olanağını verdiğine farklı sorular yönelir."
-    },
-    {
-      "heading": "Bakım ve karar hakkı",
-      "body": "Okin aile içi iş bölümünün kamusal fırsatlarla bağlantısına, Young ise tahakküm ve dışlamanın karar süreçlerindeki işleyişine bakar. Dağıtılan miktar kadar bakım zamanı, ilerleme olanağı ve söz hakkı araştırılabilir."
+      "heading": "Toplantıda yeni bir şey başlatmak",
+      "body": "Öğrenciler akşam toplantısının tutanağını okumakla kalmayıp gündüz grubu kuruyor ve iki grubun birlikte karar almasını öneriyor. Arendt’in <strong>çoğulluk</strong> düşüncesi, farklı insanların söz alarak ve birlikte eyleyerek nasıl yeni bir başlangıç yapabildiğine dikkat çeker.",
+      "more": "Birlikte çalışmanın değeri nerede?",
+      "further": "Taylor’ın tanınma sorusuyla bir grubun dilinin toplantıda nasıl karşılandığına bak. MacIntyre’ın bir pratiğin içsel iyileri dediği değerleri arıyorsan tartışmaya katıla katıla başkasının gerekçesini daha iyi değerlendirmeyi düşün. Schmitt’in dost ve düşman ayrımını ise her anlaşmazlığa uygulayamazsın. Salon saatini tartışmakla bir topluluğu varlığına tehdit saymak arasında önemli bir mesafe var."
     }
   ],
   "lab": {
@@ -45,32 +48,33 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
       {
         "title": "Arendt ve kamusal eylem",
         "predict": "Merkez açık olduğunda herkes ortak bir öneri başlatabiliyor mu?",
-        "do": "Argüman haritasında “Arendt ve kamusal eylem” seç. Bir duyuruyu okumayı, söz almayı ve ortak iş başlatmayı birbirinden ayır.",
-        "observe": "Kamusal eylem, kural hakkında bilgi almaktan daha geniş bir katılım alanı içerir.",
-        "explain": "Arendtçi bir değerlendirme, farklı seslerin görülebildiği ve yeni bir şey başlayabildiği koşullara bakar."
+        "do": "Arendt’in savını oku. Günün programını panodan okumakla bir gündüz grubu kurup yeni saatler önermeyi karşılaştır.",
+        "observe": "İlkinde çalışma saatlerini öğrenirsin. İkincisinde başkalarıyla birlikte programı değiştirecek bir girişim başlatırsın.",
+        "explain": "Arendt’in kamusal eylem anlayışında farklı kişilerin birbirlerini duyabilmeleri ve birlikte yeni bir başlangıç yapabilmeleri önem taşır."
       },
       {
         "title": "Rawls ve fark ilkesi",
         "predict": "En yüksek toplamı veren düzen en düşük payı da en çok artırıyor mu?",
-        "do": "Argüman haritasında “Rawls ve fark ilkesi” seç. Her çiftte en düşük sayıyı bul. Ardından toplamlarla karşılaştır.",
-        "observe": "Toplamı en yüksek üçüncü düzenin en düşük payı 5. İkinci düzende bu pay 10.",
-        "explain": "Fark ilkesinin ölçütü toplamı en çok artırmakla aynı sıralamayı vermeyebilir."
+        "do": "C planındaki aktarımı sıfırla. Rawls’ın savını oku. B ve C’yi karşılaştırdıktan sonra altı yer aktar ve aynı soruyu yeniden yanıtla.",
+        "observe": "Başlangıçta C’nin toplamı en yüksek ama küçük payı yalnızca 5. Altı yer aktarınca küçük pay 11’e çıkar ve B’yi geçer.",
+        "explain": "Toplamı hiç değiştirmeden en az yer alan mahallenin durumunu değiştirdin. Bu karşılaştırma, temel özgürlükler ve fırsatların durumu hakkında tek başına bilgi vermez."
       },
       {
         "title": "Nozick ve hak sahipliği",
         "predict": "Aynı son dağılım, iki farklı işlem geçmişinde aynı şekilde değerlendirilir mi?",
-        "do": "Argüman haritasında “Nozick ve hak sahipliği” seç. İki eş kaynak çiftine farklı edinim ve devir geçmişleri ata.",
-        "observe": "Paylar aynı kalırken önceki işlemlerin gerekçesi ve düzeltme ihtiyacı değişebilir.",
-        "explain": "Tarihsel hak sahipliği, sonuçtaki düzene tek başına bakmaz."
+        "do": "Nozick’in savını aç. Salonun bir katının devrine ilişkin tutanağı önce iki tarafın da imzaladığını, sonra bir imzanın sahte çıktığını düşün.",
+        "observe": "Salona aynı sayıda öğrenci sığıyor. İkinci durumda devreden tarafın gerçekten rıza gösterip göstermediğini araştırman gerekiyor.",
+        "explain": "Bugünkü dağılımın nasıl ortaya çıktığını sorduğunda daha önce bakmadığın bir belge önem kazanıyor."
       },
       {
         "title": "Young ve kurumsal dışlanma",
         "predict": "Eşit kaynak verilen kişiler karar sürecine farklı ölçüde katılabiliyor mu?",
-        "do": "Argüman haritasında “Young ve kurumsal dışlanma” seç. Paylaşım miktarını, konuşma hakkını ve alınan yanıtları ayrı kaydet.",
-        "observe": "Dağıtım eşit görünürken katılım koşulları ve etkisi farklı olabilir.",
-        "explain": "Adalet değerlendirmesine kurumun kimin karar verebildiğine ilişkin kuralları da eklenir."
+        "do": "Young’ın savını aç. İki mahalleye de sekiz yer ayrıldığını, ancak yalnız Yaka’dan gelenlerin toplantı gündemine madde ekleyebildiğini düşün.",
+        "observe": "Yer sayıları eşit kaldı. Kıyı’nın önerisi, Yaka’dan destek bulamazsa tartışmaya bile açılamıyor.",
+        "explain": "Bir kaynak eşit dağılırken o kaynağın geleceği hakkında karar verme gücü bir grupta toplanabilir."
       }
-    ]
+    ],
+    "intro": "<a href=\"#argumanlar\">Argüman haritasında</a> önce Rawls’ı, sonra Nozick’i seç. Salonun yerlerini saymak hangi soruna ışık tutuyor? Şimdi Okin’i seç ve toplantıya gelemeyenlerin hangi bilgiyi ekleyebileceğini düşün."
   },
   "wow": [
     {
@@ -87,14 +91,14 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
     }
   ],
   "worked": {
-    "title": "Üç kurum tasarımı",
-    "prompt": "Temel özgürlük ve adil fırsat koşulları aynı olan üç kurgusal düzenin kaynak çiftleri (8, 8), (10, 20) ve (5, 30). Ölçütleri ayır.",
+    "title": "Otuz kişilik salondan otuz beş kişilik salona",
+    "prompt": "Kıyı ve Yaka için üç plan var. A’da 8 ve 8, B’de 10 ve 20, C’de 5 ve 30 yer ayrılıyor. Her öğrenci bir saat çalışıyor. Hangi plan Kıyı’da onuncu sıradaki öğrenciye yer verir?",
     "steps": [
-      "En düşük payları 8, 10 ve 5 olarak sırala.",
-      "Toplamları 16, 30 ve 35 olarak karşılaştır.",
-      "Sonucun nasıl oluştuğunu da sorarsan hangi kaydın eksik kaldığını belirle."
+      "Kıyı’nın paylarını oku. A’da sekizinci, B’de onuncu, C’de beşinci öğrenci son yeri alır. Sıra sana yalnız B’de gelir.",
+      "Her planda küçük payı bul. A’da paylar eşit. B ve C’de küçük pay Kıyı’nın. Üç değer 8, 10 ve 5. B önde.",
+      "Şimdi iki mahalleyi birlikte say. A’da 16, B’de 30, C’de 35 kişi var. B’den C’ye geçerken Yaka 10 yer kazanıyor, Kıyı 5 yer kaybediyor."
     ],
-    "result": "İkinci düzenin en düşük payı 10, üçüncünün 5’tir. Buna karşılık ikinci düzende toplam 30, üçüncüde 35 çıkar. En az pay alanın durumuna mı yoksa toplama mı baktığımız sıralamayı değiştirir. Kaynakların meşru aktarılıp aktarılmadığını değerlendirmek için bu sayıların yanına edinim ve devir geçmişi gerekir."
+    "result": "B’den C’ye geçince salona beş kişi daha sığıyor. Buna karşılık Kıyı’nın altıncı öğrencisinden onuncusuna kadar beş kişi yerini kaybediyor. C’nin toplamını koruyarak onların geri dönmesini sağlayabilir misin?"
   },
   "misconceptions": [
     {
@@ -113,11 +117,11 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
     },
     {
       "term": "Negatif özgürlük",
-      "definition": "Başkalarının müdahalesinden serbest kalınan alanla ilgili özgürlük kavramı."
+      "definition": "Kişinin başkalarının müdahalesi olmadan hareket edebildiği alan."
     },
     {
       "term": "Fark ilkesi",
-      "definition": "Rawls’ta eşitsizlikleri en az avantajlıların yararı bakımından sınayan ilke."
+      "definition": "Rawls’ta eşit temel özgürlükler ve adil fırsat eşitliği koşulları altında, eşitsizliklerin en az avantajlıların en büyük yararına olmasını isteyen ilke."
     },
     {
       "term": "Hak sahipliği",
@@ -144,34 +148,34 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
   },
   "quiz": [
     {
-      "question": "Üç düzenin en düşük payları 8, 10 ve 5 ise diğer öncelikli koşullar eşitken fark ilkesi hangi seçeneği öne çıkarır?",
+      "question": "Bir planda yerler 9 ve 18, diğerinde 8 ve 22. Hangi karşılaştırma doğru?",
       "options": [
-        "İkinci düzen",
-        "Üçüncü düzen",
-        "Her üçü aynı"
-      ],
-      "answer": 0,
-      "explanation": "En düşük payı 10 olan ikinci düzen, bu koşullarda en az avantajlıların konumuna göre öne çıkar."
-    },
-    {
-      "question": "Aynı paylar birinde gönüllü takasla, ötekinde el koymayla oluştuysa hangi ek kanıt önemlidir?",
-      "options": [
-        "Sayıların yazım sırası",
-        "Edinim ve devir geçmişi",
-        "Kurumun kapı rengi"
+        "İlk planın toplamı, ikincinin küçük payı daha büyük.",
+        "İlk planın küçük payı, ikincinin toplamı daha büyük.",
+        "Her iki ölçüt de ikinci planı öne çıkarıyor."
       ],
       "answer": 1,
-      "explanation": "Nozick’in hak sahipliği anlayışı, son durumun hangi işlemlerle oluştuğuna da bakar."
+      "explanation": "Küçük paylar 9 ve 8. Toplamlar 27 ve 30. Ölçütü değiştirdiğinde iki planın sırası tersine döner."
     },
     {
-      "question": "Herkese aynı giriş hakkı var. Bakım yükü bazı kişilerin gelmesini engelliyorsa hangi ayrım gerekir?",
+      "question": "Kıyı’ya daha çok yer açmak için Yaka’daki öğrencilerin eleştiri hakkı kaldırılıyor. Rawls açısından önce hangi soruyu sorarsın?",
       "options": [
-        "Miktar ile yazım",
-        "Yönetim adı ile adres",
-        "Biçimsel hak ile fiilî erişim"
+        "Artışın en az avantajlılara düşen miktarı kaç?",
+        "Yer sayısının toplamı hangi düzeyde kalıyor?",
+        "Yeni düzen eşit temel özgürlükleri koruyor mu?"
       ],
       "answer": 2,
-      "explanation": "Okin ve Young’ın soruları, biçimsel kuralların arkasındaki uygulama ve kaynak koşullarını incelemeyi gerektirir."
+      "explanation": "Temel özgürlükler önceliklidir. Bir grubun siyasal ifade özgürlüğündeki kaybı daha çok yer vererek telafi edilmiş sayamayız."
+    },
+    {
+      "question": "Bir kurul akşam toplantısını öğleye aldı. Katılım artmadı. Young’ın kurumsal dışlanma sorusunu hangi bulgu derinleştirir?",
+      "options": [
+        "Öneri sunma hakkı yalnız kurulun eski üyelerine tanınıyor.",
+        "İki mahalleye aynı sayıda sandalye ayrılıyor.",
+        "Salonu önceki kuşak mahalle sakinleri bağışlamış."
+      ],
+      "answer": 0,
+      "explanation": "Saat değiştiği hâlde gündemi belirleme yetkisi dar bir grupta kalmış. Kimin kararı etkileyebildiğini araştırmak için bu kuralı inceleyebiliriz."
     }
   ],
   "next": [
@@ -218,5 +222,24 @@ window.ACELYA_DIGEST["modern-siyaset-kurami"] = {
       "note": "Bakım, tahakküm ve politik temsil."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "En düşük payı yükselt": {
+      "at": 400,
+      "question": "Kıyı’da onuncu sıradasın. Kutular üst üste gelmeden önce hangi planın sana yer verdiğini bulabilir misin?",
+      "description": "A planında sekiz, B’de on, C’de beş turkuaz kutu var. Onuncu kutunun çerçevesi yalnız B satırında görünüyor."
+    },
+    "Toplam payı yükselt": {
+      "at": 400,
+      "question": "Yaka’daki otuz kutuya Kıyı’dakileri eklersen toplam kaç olur? O planda Kıyı’nın onuncu öğrencisine yer var mı?",
+      "description": "C satırında beş turkuaz ve otuz kiremit rengi kutu var. İki payı topladığında 35 yer bulursun. Kıyı’da sıra beşinci öğrencide kesiliyor."
+    }
+  },
+  "reading": {
+    "question": "Beş yer daha açılınca kim kaybediyor?",
+    "intro": "Kıyı ve Yaka’da aynı sayıda öğrenci çalışma salonuna girmek istiyor. Salonun bir saatlik kapasitesi seçilen plana göre değişiyor. Sen Kıyı’da onuncu sıradasın. Daha çok kişinin salona girebildiği bir planda sen dışarıda kalabilir misin?",
+    "lens": "Her satır ayrı bir plan. Turkuaz kutular Kıyı’nın, kiremit rengi kutular Yaka’nın. Önce onuncu turkuaz kutuyu ara. Ardından iki rengin toplamını karşılaştır.",
+    "practice": "İki mahalle arasında yer aktar",
+    "takeaway": "Bir planı savunurken kimin ne kazandığını ve hangi ölçütle karar verdiğini açıkla. Sonra tabloya sığmayan bir soru seç. Bu yerlere kim hak kazandı, kim saatinde gelebiliyor, kararı kimler birlikte aldı?"
+  }
 };

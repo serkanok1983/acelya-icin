@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Toplum Sözleşmesi ve Siyaset Felsefesi</title>
-  <meta name="description" content="Bir sulama kararını üç masada izle. Ortak bir kuralın neden istendiğini ve o kuralı uygulayanların yetkisini kimin denetleyebildiğini araştır.">
+  <meta name="description" content="Listede bahçen yok. İtirazını listeyi hazırlayanlar mı inceleyecek? Sulama sırasını kimin belirlediğini ve bu yetkiyi kimin denetlediğini araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,51 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Toplum Sözleşmesi ve Siyaset Felsefesi</h1>
-      <p>Bir sulama kararını üç masada izle. Ortak bir kuralın neden istendiğini ve o kuralı uygulayanların yetkisini kimin denetleyebildiğini araştır.</p>
+      <p>Listede bahçen yok. İtirazını listeyi hazırlayanlar mı inceleyecek? Sulama sırasını kimin belirlediğini ve bu yetkiyi kimin denetlediğini araştır.</p>
     </header>
+    <section class="field-study" data-after-concepts id="itiraz-kurulu" aria-labelledby="kurul-baslik">
+      <h3 id="kurul-baslik">Cem kendi hazırladığı listeyi inceleyebilir mi?</h3>
+      <p>A masası kuralı koydu. B’nin listesinde bir hata buldun. C itirazını haklı bulursa ne olur? Önce üyeleri, sonra C’nin yetkisini değiştir.</p>
+      <svg viewBox="0 0 336 202" aria-hidden="true">
+        <defs>
+          <g id="kurul-uye">
+            <circle cy="-7" r="8"/>
+            <path d="M-14 11 Q-13 1 0 1 T14 11 V14 H-14 Z"/>
+          </g>
+        </defs>
+        <g fill="#1b344e" stroke="#52708b">
+          <rect x="10" y="12" width="145" height="122" rx="12"/>
+          <rect x="181" y="12" width="145" height="122" rx="12"/>
+        </g>
+        <path fill="#79e6ed" d="M34 20 Q15 46 34 46 Q53 46 34 20"/>
+        <text x="95" y="39">B · Liste</text>
+        <text x="254" y="39">C · İtiraz</text>
+        <g fill="#89e3df">
+          <use href="#kurul-uye" x="48" y="76"/>
+          <use href="#kurul-uye" x="291" y="76"/>
+        </g>
+        <g fill="#ffd580">
+          <use href="#kurul-uye" x="117" y="76"/>
+          <g id="ortak-uye">
+            <use href="#kurul-uye" x="219" y="76"/>
+            <text x="219" y="116" id="kurul-ad">Cem</text>
+          </g>
+          <text x="117" y="116">Cem</text>
+          <path d="M137 76 H199" fill="none" stroke="#ffd580" stroke-width="3" id="uye-bagi"/>
+        </g>
+        <text x="48" y="116">Ece</text>
+        <text x="291" y="116">Ada</text>
+        <g stroke="#89e3df" stroke-width="3" fill="none" stroke-linejoin="round">
+          <path id="kurul-oku" d="M288 134 V158 H48 V135" stroke-dasharray="5 5"/>
+          <path d="M41 143 L48 135 L55 143"/>
+        </g>
+        <text id="kurul-yetki" x="168" y="186">Tavsiye</text>
+      </svg>
+      <label><input type="checkbox" id="ayri-uyeler">C’de Cem’in yerine Nil görev alsın.</label>
+      <label><input type="checkbox" id="geri-gonder">C, listeyi yeniden incelenmek üzere B’ye geri gönderebilsin.</label>
+      <output id="kurul-sonuc" for="ayri-uyeler geri-gonder" aria-live="polite"></output>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#gorevler">İtirazı kim inceleyecek?</a>
       <a href="#argumanlar">Argüman haritası</a>
@@ -80,14 +123,14 @@
         <div class="lesson-output">
           <dl class="lesson-metrics history-claims" id="su-sav-metni" tabindex="-1" aria-live="polite">
             <div><dt>Metin ve bağlam</dt><dd data-result>Hükümdar (1532) · Söylevler (1531)</dd></div>
-            <div><dt>Sav</dt><dd data-result>Yönetimin devamlılığı, yöneticilerin değişen koşullara karşı geliştirebildiği siyasi kapasiteyle ilişkilidir.</dd></div>
-            <div><dt>Gerekçe</dt><dd data-result>Kıtlığın şiddeti ve kurulun desteği değişebilir. Hükümdar’da koşula uyum ve itibar, Söylevler’de çatışmayı işleyen kurumlar ayrı önem kazanır.</dd></div>
+            <div><dt>Sav</dt><dd data-result>Bir yönetici dün işe yarayan bir yönteme bugün de güvenirse değişen koşullarda iktidarını kaybedebilir.</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>Bol su varken herkesin uyduğu takvim kıtlıkta bozulabilir. Hükümdar’ı okurken yöneticinin yeni duruma nasıl uyum sağladığını, Söylevler’i okurken mahalleler arası anlaşmazlığı hangi kurumların çözebileceğini sor.</dd></div>
           </dl>
           <details class="history-objection">
             <summary>İtiraz ve olası yanıt</summary>
             <dl class="lesson-metrics history-claims" aria-live="polite">
               <div><dt>İtiraz</dt><dd data-result>Bir düzenin korunması, kullanılan yöntemi tek başına haklı kılar mı?</dd></div>
-              <div><dt>Olası yanıt</dt><dd data-result>Siyasi etkililik hakkında çıkarım ile ahlaki gerekçe ayrı kurulabilir. Machiavelli’nin iki eserindeki kurum ve amaç farkı bu ayrımı açar.</dd></div>
+              <div><dt>Olası yanıt</dt><dd data-result>Bir kurulun su kapaklarını elinde tutarak muhaliflerini nasıl susturduğunu açıklayabiliriz. Onları susturmanın haklı olduğunu savunmak içinse başka bir gerekçe gerekir.</dd></div>
             </dl>
           </details>
         </div>
@@ -128,19 +171,21 @@
       <h3>Rıza ve sınırlar</h3>
       <p>Locke’un Yönetim Üzerine İki İnceleme’si (1690 tarihli ilk baskı) yönetimin hakları korumaya bağlı yetkisini tartışır. Rousseau Toplum Sözleşmesi’nde (1762), yurttaşların ortak çıkarı gözeten yasa yapımına katılmasını ele aldı. Montesquieu Kanunların Ruhu’nda (1748) siyasal özgürlüğü, yetkilerin tek elde yığılmasını sınırlayan kurumsal düzenle ilişkilendirdi.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Herkes ortak kurala başka kişilerin de uyacağından emin olmak istiyor. Hangi sorun öne çıkar?</summary><p>Hobbes kartında ortak otorite, karşılıklı uyumun öngörülebilirliğini artırmak için yetkilendirilir.</p></details>
-      <details class="lesson-question"><summary>Kurul yetkisini kuruluş amacı dışında kullanıyorsa Locke kartında hangi sorun açılır?</summary><p>Güvene bağlı yetkinin kullanılma amacı, uygulamayı değerlendirmek için bir ölçüttür.</p></details>
-      <details class="lesson-question"><summary>Kuralı koyan makam kendi kararına itirazı da çözüyor. Montesquieu hangi düzenlemeyi sorgular?</summary><p>Soru, uygulayan ve yargılayan makamların konumlarının kararın denetimini nasıl etkilediğidir.</p></details>
+      <details class="lesson-question"><summary>Sıranı devrettiğin komşu yarın aynı şeyi yapacağına söz veriyor. Hobbes’un sorusu nerede başlar?</summary><p>İkinizin de sözünden dönmek için bir nedeni olabilir. Ortak bir güç anlaşmayı uygulatabiliyorsa karşındakine güvenmek için yeni bir dayanağın olur.</p></details>
+      <details class="lesson-question"><summary>Kurul bütün bahçelere tam vaktinde su veriyor ama başvuranların adreslerini satıyor. Locke açısından neyi sorgularsın?</summary><p>Görevini zamanında yapması, elindeki bilgiyi başka amaçlarla kullanma yetkisine sahip olduğunu göstermez. Yetkinin hangi amaçla verildiğini ve hangi hakları koruması gerektiğini araştırırım.</p></details>
+      <details class="lesson-question"><summary>İtiraz kurulunu listeyi hazırlayanlar diledikleri anda görevden alabiliyor. Üyeleri ayırmak yeter mi?</summary><p>Bu durumda iki kurulda farklı kişiler otursa bile üyeler karar verirken görevden alınma baskısı duyabilir. Denetimin bağımsızlığı için atama ve görevden alma koşulları da önemli.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="modern-siyaset-kurami.html">Siyasal özgürlük, dağıtım ve katılım için sonraki ölçütleri karşılaştır</a></li>
         <li><a href="anayasa-hukuku-ve-temel-haklar.html">Kurumsal sınırlama ve temel hakları ayrı bir hukuk dersiyle incele</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/machiavelli/">Stanford Encyclopedia of Philosophy, Niccolò Machiavelli</a></li>
@@ -161,38 +206,38 @@
       const argumentsByKey = {
         "machiavelli": [
           "Hükümdar (1532) · Söylevler (1531)",
-          "Yönetimin devamlılığı, yöneticilerin değişen koşullara karşı geliştirebildiği siyasi kapasiteyle ilişkilidir.",
-          "Kıtlığın şiddeti ve kurulun desteği değişebilir. Hükümdar’da koşula uyum ve itibar, Söylevler’de çatışmayı işleyen kurumlar ayrı önem kazanır.",
+          "Bir yönetici dün işe yarayan bir yönteme bugün de güvenirse değişen koşullarda iktidarını kaybedebilir.",
+          "Bol su varken herkesin uyduğu takvim kıtlıkta bozulabilir. Hükümdar’ı okurken yöneticinin yeni duruma nasıl uyum sağladığını, Söylevler’i okurken mahalleler arası anlaşmazlığı hangi kurumların çözebileceğini sor.",
           "Bir düzenin korunması, kullanılan yöntemi tek başına haklı kılar mı?",
-          "Siyasi etkililik hakkında çıkarım ile ahlaki gerekçe ayrı kurulabilir. Machiavelli’nin iki eserindeki kurum ve amaç farkı bu ayrımı açar."
+          "Bir kurulun su kapaklarını elinde tutarak muhaliflerini nasıl susturduğunu açıklayabiliriz. Onları susturmanın haklı olduğunu savunmak içinse başka bir gerekçe gerekir."
         ],
         "hobbes": [
           "Leviathan (1651), XIII ve XVII · Yetkilendirme",
-          "Eşit kırılganlık ve karşılıklı güvensizlik, uyumu güvenceye alacak ortak bir otorite için gerekçe oluşturabilir.",
-          "Suyu kısan biri, diğerlerinin de uyacağına güvenmezse tek taraflı kayıp yaşar. Ortak egemen, kurallara uymanın beklentisini değiştirebilir.",
-          "Yaptırım gücünün birikmesi bizzat güvensizlik yaratırsa ne olur?",
-          "Hobbes korumayı itaatin merkezine yerleştirir. Yetkilendirmenin kapsamı ve özsavunmanın sınırı ayrı tartışılır."
+          "Herkesin başkasına zarar verebildiği bir ortamda, sözleşmeleri uygulatacak ortak bir otoriteye ihtiyaç duyabiliriz.",
+          "Kamusal bir yaptırım yoksa vanayı kapatan kişi yarın susuz kalma riskini göze alıyor. Aynı kurala iki komşuyu da bağlayabilen bir güç, bu riski azaltabilir.",
+          "Yaptırım uygulayan gücün kendisinden korkmaya başlarsak ne olur?",
+          "Hobbes’ta itaat yükümlülüğü egemenin koruma gücüyle bağlantılıdır. Bir kişinin kendi hayatını savunma hakkından vazgeçip geçemeyeceğini bu noktada sormak gerekir."
         ],
         "locke": [
           "Yönetim Üzerine İki İnceleme (1690 tarihli baskı)",
-          "Siyasi yetki hakların korunması için güvene verilmiş, amaçla sınırlı bir yetkidir.",
+          "Yönetenlere insanların haklarını korumaları için yetki veririz. Bu amaç, verilen yetkinin sınırını da belirler.",
           "Kurul suyu adil biçimde dağıtmak için görevlendirilmiş olabilir. Yetkisini kendi çıkarı için kullanması ona verilen güvenin ihlali sayılabilir.",
           "Kişinin bir yerde yaşaması rızasının kanıtı sayılabilir mi?",
-          "Açık ve örtük rızanın koşullarını ayırmak gerekir. Çıkış imkânının ne kadar gerçekçi olduğu itirazın bir parçasıdır."
+          "Bir kurulun kararını açıkça kabul etmekle onun yönettiği yerde yaşamayı sürdürmek aynı şey mi? Taşınma imkânı olmayan birinin kalışını örtük rıza saymak güçleşir."
         ],
         "rousseau": [
           "Toplum Sözleşmesi (1762), II. kitap",
-          "Yurttaşların genel çıkarı gözeterek yasa yapması, bireysel tercihlerin sayıca toplamından ayrı değerlendirilir.",
-          "Su kuralı her yurttaş için bir ölçüt koyabilir. Ayrıcalıkları koruyan bir çoğunluk kararı, ortak yarar iddiasını ayrıca gerekçelendirmelidir.",
+          "Genel irade, yurttaşların ortak yararı gözeterek yasa yapmasıyla ilgilidir. Oyları toplamak bize kararın hangi yararı gözettiğini söylemez.",
+          "Yukarı mahalle her akşam önce kendi bahçelerini sulamak için yeterli oy bulabiliyor. Sıra aşağı mahalleye gelmeden su biterse bu kararın herkesin yararına olduğunu nasıl savunursun?",
           "Bir çoğunluğun kendi çıkarını ortak irade diye sunmasını ne önler?",
-          "Kuralın genelliği, yurttaşların eşit konumu ve ayrışmış çıkarların etkisi incelenerek iddia sınanabilir."
+          "Önerinin herkese hangi koşullarda uygulanacağını sor. Kararın hangi gruplara ayrıcalık tanıdığını ve diğerlerinin kararı etkileyip etkileyemediğini incele."
         ],
         "montesquieu": [
           "Kanunların Ruhu (1748), XI. kitap",
-          "Yasama, uygulama ve yargılama görevleri arasındaki ayrımlar özgürlüğün kurumsal koşullarından biridir.",
+          "Yasama, yürütme ve yargı yetkilerinin tek elde toplanmasını önlemek siyasal özgürlüğü korumaya yardım eder.",
           "Su kuralını yazan, uygulayan ve itirazı karara bağlayan aynı makam olduğunda kararın denetlenmesi güçleşebilir.",
-          "Ayrı makamlar gerekli işi engelleyecek kadar birbirine bağlanırsa ne olur?",
-          "Denetim ve karar alma arasında denge aranır. Yetki ayrımı, her kurumun tümüyle ilişkisiz işlemesini gerektirmez."
+          "Her itiraz su dağıtımını durdurursa bahçeler susuz kalmaz mı?",
+          "Yetkileri ayırmak kurumların birlikte çalışmasını engellemek zorunda kalmaz. Örneğin yalnızca tartışmalı sırayı yeniden inceleyip diğer bahçelere su vermeyi sürdürebilirsin."
         ]
       };
 
@@ -251,6 +296,27 @@
         document.getElementById("su-sav-metni").focus();
       });
     }
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("itiraz-kurulu");
+      function goster() {
+        const ayri = panel.querySelector("#ayri-uyeler").checked;
+        const yetkili = panel.querySelector("#geri-gonder").checked;
+        panel.querySelector("#ortak-uye").setAttribute("fill", ayri ? "#89e3df" : "#ffd580");
+        panel.querySelector("#kurul-ad").textContent = ayri ? "Nil" : "Cem";
+        panel.querySelector("#uye-bagi").setAttribute("opacity", ayri ? 0 : 1);
+        panel.querySelector("#kurul-oku").setAttribute("stroke-dasharray", yetkili ? "none" : "5 5");
+        panel.querySelector("#kurul-yetki").textContent = yetkili ? "Zorunlu inceleme" : "Tavsiye";
+        const kim = ayri ? "Ortak üye kalmadı. İtirazı Nil ve Ada inceliyor." : "Cem hem listeyi hazırlıyor hem de itirazı inceliyor.";
+        const ne = yetkili
+          ? "C listeyi geri gönderirse B kararı yeniden incelemek zorunda. Bu, sonucun değişeceğini garanti etmez."
+          : "C ancak tavsiye verebilir. B ilk kararını yeniden incelemeden sürdürebilir.";
+        panel.querySelector("#kurul-sonuc").textContent = kim + " " + ne;
+      }
+      panel.addEventListener("input", goster);
+      goster();
+    })();
   </script>
 </body>
 </html>

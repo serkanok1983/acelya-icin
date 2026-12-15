@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 3).flat()];
+const lessons = [...pilots, ...groups.slice(0, 4).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -309,6 +309,103 @@ const clicks = async (page, slug) => {
       await range("#kapanis", 11);
       assert.match(await text("#kapi-sonuc"), /1000 kişi.*%100/);
       break;
+    case "hukuka-giris":
+      await range("#teblig-gunu", 14);
+      assert.match(await text("#takvim-yorumu"), /28 Temmuz.*7 Eylül/);
+      await el("#isci-davasi").check();
+      assert.match(await text("#takvim-yorumu"), /28 Temmuz.*uzamaz/);
+      break;
+    case "roma-hukuku":
+      for (const group of ["timeline", "branchGrid", "corpusGrid"]) {
+        const first = el("#" + group + " button").first();
+        const detail = "#" + await first.getAttribute("aria-controls");
+        const initial = await text(detail);
+        await first.press("Enter");
+        assert.equal(await first.getAttribute("aria-pressed"), "true");
+        assert.equal(await el("#" + group + ' [aria-pressed="true"]').count(), 1);
+        assert.notEqual(await text(detail), initial);
+      }
+      await el("#odeme-kaydi").check();
+      assert.match(await text("#alim-yorumu"), /Ödeme kanıtlandı.*teslim belirsiz/);
+      await el("#teslim-kaydi").check();
+      assert.match(await text("#alim-yorumu"), /İki edim de kanıtlandı/);
+      break;
+    case "anayasa-hukuku-ve-temel-haklar":
+      await range("#kabul-oyu", 399);
+      assert.match(await text("#oy-yorumu"), /halkoylaması zorunlu/);
+      await range("#kabul-oyu", 400);
+      assert.match(await text("#oy-yorumu"), /halkoylaması isteğe bağlı/);
+      break;
+    case "ceza-hukukunun-genel-ilkeleri":
+      await range("#gol-saat", 19);
+      assert.match(await text("#gol-sonuc"), /19\.00.*iki koşul da/);
+      await el("#gol-kurek").check();
+      assert.match(await text("#gol-sonuc"), /Kürekli tekne.*kıyas/);
+      break;
+    case "borclar-ve-sozlesme-hukuku":
+      await range("#geri-saat", 12);
+      assert.match(await text("#ileti-sonuc"), /12\.00.*önce öğrenildi.*yapılmamış sayılır/);
+      await el("#erken-oku").check();
+      assert.match(await text("#ileti-sonuc"), /11\.00.*geri alma etkisiz/);
+      break;
+    case "hukuk-felsefesi":
+      await range("#ada-payi", 4);
+      assert.match(await text("#pul-sonuc"), /Ada 4.*Bora 4.*8 geçiş/);
+      await range("#ada-payi", 6);
+      assert.match(await text("#pul-sonuc"), /Ada 6.*Bora 3.*9 geçiş/);
+      break;
+    case "toplum-sozlesmesi-ve-siyaset-felsefesi":
+      await el("#ayri-uyeler").check();
+      assert.match(await text("#kurul-sonuc"), /Ortak üye kalmadı.*tavsiye/);
+      await el("#geri-gonder").check();
+      assert.match(await text("#kurul-sonuc"), /yeniden incelemek zorunda/);
+      break;
+    case "modern-siyaset-kurami":
+      await range("#saat-aktar", 5);
+      assert.match(await text("#pay-sonuc"), /10 ve 25.*eşit/);
+      await range("#saat-aktar", 6);
+      assert.match(await text("#pay-sonuc"), /11 ve 24.*35.*C planı/);
+      break;
+    case "ibn-haldun-ve-tarih-felsefesi":
+      await el("#diger-gun").check();
+      assert.match(await text("#makbuz-sonuc"), /başka güne.*2 ya da 3/);
+      await el("#ayni-gun").check();
+      assert.match(await text("#makbuz-sonuc"), /aynı gün.*3 tahsilat/);
+      break;
+    case "sosyolojinin-kuruculari":
+      await el("#kapi-gozlem").check();
+      assert.match(await text("#kapi-yorum"), /yan yana.*gerekçe/);
+      await el("#kapi-gorusme").check();
+      assert.match(await text("#kapi-yorum"), /Ela.*Can.*farklı/);
+      await el("#kapi-gozlem").uncheck();
+      assert.match(await text("#kapi-yorum"), /birlikte geldiklerini göstermez/);
+      break;
+    case "frankfurt-okulu-ve-habermas":
+      assert.ok(await el("#kiyi-evet").isDisabled());
+      await range("#kiyi-yanit", 7);
+      assert.match(await text("#oy-aralik"), /6 ile 7.*ulaşılamıyor/);
+      await range("#kiyi-evet", 2);
+      assert.match(await text("#oy-aralik"), /8 ile 9.*desteği kesin/);
+      await range("#kiyi-evet", 0);
+      await range("#kiyi-yanit", 5);
+      assert.match(await text("#oy-aralik"), /6 ile 9/);
+      await range("#kiyi-evet", 3);
+      assert.match(await text("#oy-aralik"), /9 ile 12/);
+      await range("#kiyi-yanit", 8);
+      assert.match(await text("#oy-aralik"), /9 kişi.*%64/);
+      await range("#kiyi-yanit", 0);
+      assert.match(await text("#oy-aralik"), /6 ile 14/);
+      assert.ok(await el("#kiyi-evet").isDisabled());
+      assert.equal(await el("#kiyi-evet").inputValue(), "0");
+      break;
+    case "yirminci-yuzyil-sosyal-kurami":
+      await el("#sunucu-degis").check();
+      assert.match(await text("#sure-yorum"), /A sunuyor.*D.*kişi/);
+      await el("#sure-degis").check();
+      assert.match(await text("#sure-yorum"), /A sunuyor.*görev/);
+      await el("#sunucu-degis").uncheck();
+      assert.match(await text("#sure-yorum"), /D sunuyor.*A.*açıklama/);
+      break;
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -408,7 +505,7 @@ try {
         assert.equal(spoken[2][0], "tr-TR");
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         await clicks(page, slug);
-        if (groups[1].includes(slug) || groups[2].includes(slug)) {
+        if (groups.slice(1, 4).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];
@@ -425,6 +522,19 @@ try {
           await snapshot("-deneyler", ".reading-steps");
           await page.locator('.reading-steps [role=tab]').first().press("ArrowRight");
           assert.equal(await page.locator('.reading-steps [role=tab]').nth(1).getAttribute("aria-selected"), "true");
+          if (slug === "borclar-ve-sozlesme-hukuku" || slug === "anayasa-hukuku-ve-temel-haklar") {
+            const selector = slug === "borclar-ve-sozlesme-hukuku" ? "#fmSvg" : "#tlAxis";
+            const view = page.viewportSize();
+            for (const width of [view.width > 600 ? 390 : 1280, view.width]) {
+              await page.setViewportSize({ ...view, width });
+              await page.waitForFunction(sel => {
+                const svg = document.querySelector(sel);
+                const w = svg.getBoundingClientRect().width;
+                const expected = sel === "#fmSvg" ? (w < 520 ? 420 : 720) : Math.max(320, Math.round(w));
+                return w > 0 && svg.viewBox.baseVal.width === expected;
+              }, selector);
+            }
+          }
           await page.locator('[role=tabpanel]:visible .reading-continue').press("Enter");
           assert.equal(await page.locator('.reading-steps [role=tab]').nth(2).getAttribute("aria-selected"), "true");
         }

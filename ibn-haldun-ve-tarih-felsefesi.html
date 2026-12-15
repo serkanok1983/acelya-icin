@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>İbn Haldun ve Tarih Felsefesi</title>
-  <meta name="description" content="Gemi sayısıyla tahsilat sayısını ayrı tut. Bir liman haberini İbn Haldun’un sorularıyla incele, sonra şehirden uygarlığa geçerken kanıtının ne kadarını taşıyabildiğini sına.">
+  <meta name="description" content="Limanın makbuzları yarıya düştü. Gemiler de mi azaldı? İbn Haldun’un haberleri nasıl sınadığını düşün, sonra bir vergi kaydının izini sür.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,8 +16,63 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>İbn Haldun ve Tarih Felsefesi</h1>
-      <p>Gemi sayısıyla tahsilat sayısını ayrı tut. Bir liman haberini İbn Haldun’un sorularıyla incele, sonra şehirden uygarlığa geçerken kanıtının ne kadarını taşıyabildiğini sına.</p>
+      <p>Limanın makbuzları yarıya düştü. Gemiler de mi azaldı? İbn Haldun’un haberleri nasıl sınadığını düşün, sonra bir vergi kaydının izini sür.</p>
     </header>
+    <section class="field-study" data-after-concepts id="makbuz-eslesmesi" aria-labelledby="makbuz-baslik">
+      <h3 id="makbuz-baslik">Silinen satırı hangi makbuz tamamlar?</h3>
+      <p>15 Mayıs’ta üçüncü geminin kaydı silinmiş. Geminin işareti eşkenar dörtgen. Bu limanda her gemi günde en çok bir kez yanaşıyor. Muaf olmayanlar vergiyi girişte ödüyor. Kasadan çıkan iki makbuzu sırayla aç.</p>
+      <svg viewBox="0 0 330 210" aria-hidden="true">
+        <defs>
+          <path id="gemi-muhru" d="M0 -10 L9 0 L0 10 L-9 0 Z"/>
+          <path id="belge" d="M0 0 H91 V28 a7 7 0 0 0 0 14 V70 H0 V42 a7 7 0 0 0 0 -14 Z"/>
+        </defs>
+        <text x="90" y="26">15 Mayıs</text>
+        <text x="267" y="26">Makbuzlar</text>
+        <rect x="11" y="38" width="158" height="158" rx="9" fill="#fff1d5"/>
+        <g stroke="#bfa98c">
+          <path d="M11 77 H169 M11 116 H169 M11 155 H169 M52 38 V196"/>
+        </g>
+        <g fill="#29445b">
+          <circle cx="31" cy="58" r="8"/>
+          <path d="M31 86 L41 104 H21 Z"/>
+          <use href="#gemi-muhru" x="31" y="136"/>
+          <rect x="23" y="168" width="16" height="16"/>
+          <text x="111" y="64">Tahsilat</text>
+          <text x="111" y="103">Tahsilat</text>
+          <text x="111" y="181">Muafiyet</text>
+        </g>
+        <rect x="56" y="120" width="109" height="31" rx="5" fill="#dbc8ab" id="satir-zemin"/>
+        <text x="111" y="141" fill="#423533" id="satir-damga">?</text>
+        <g id="eski-belge" opacity="0">
+          <path d="M221 73 H193 V106 M186 105 L200 119 M200 105 L186 119" stroke="#ffb087" fill="none" stroke-width="3"/>
+          <use href="#belge" x="221" y="38" fill="#ffbf90"/>
+          <g fill="#403135">
+            <use href="#gemi-muhru" x="266" y="60"/>
+            <text x="266" y="93">14 Mayıs</text>
+          </g>
+        </g>
+        <g id="yeni-belge" opacity="0">
+          <path d="M221 161 H193 V136 H170 M178 128 L170 136 L178 144" stroke="#82decf" fill="none" stroke-width="3"/>
+          <use href="#belge" x="221" y="126" fill="#82decf"/>
+          <g fill="#173547">
+            <use href="#gemi-muhru" x="266" y="148"/>
+            <text x="266" y="181">15 Mayıs</text>
+          </g>
+        </g>
+        <g id="kapali-belge">
+          <use href="#belge" x="221" y="38" fill="#254761"/>
+          <text x="266" y="78">1</text>
+        </g>
+        <g id="kapali-ikinci">
+          <use href="#belge" x="221" y="126" fill="#254761"/>
+          <text x="266" y="166">2</text>
+        </g>
+      </svg>
+      <label><input type="checkbox" id="diger-gun">Birinci makbuzu aç.</label>
+      <label><input type="checkbox" id="ayni-gun">İkinci makbuzu aç.</label>
+      <output id="makbuz-sonuc" for="diger-gun ayni-gun" aria-live="polite"></output>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#iskele">İki defteri karşılaştır</a>
       <a href="#argumanlar">Argüman haritası</a>
@@ -79,14 +134,14 @@
         <div class="lesson-output">
           <dl class="lesson-metrics history-claims" aria-live="polite">
             <div><dt>Metin ve bağlam</dt><dd data-result>Mukaddime · 14. yüzyıl</dd></div>
-            <div><dt>Sav</dt><dd data-result>Bir siyasal birliğin ortaya çıkması ve devamı, ortak eylemi taşıyan bağların gücüyle birlikte incelenebilir.</dd></div>
-            <div><dt>Gerekçe</dt><dd data-result>Hanedanı kuran koalisyon, yerleşik yönetimde gelir, iş bölümü ve askerî örgütlenme değiştikçe yeni ilişkilere dayanabilir. Asabiyet bir dayanışma ve güç ilişkisi olarak iş görür.</dd></div>
+            <div><dt>Sav</dt><dd data-result>İbn Haldun, bir hanedanın nasıl güç kazandığını açıklarken onu destekleyen grubu bir arada tutan bağlara bakar.</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>Yönetimin ilk yıllarında aynı aileler hem borçlara kefil oluyor hem rıhtımı birlikte onarıyor. Sonraki yıllarda bu işleri ücretli görevliler devralıyor. Ortak hareket etmeyi sağlayan dayanışmanın, yani asabiyetin nasıl değiştiğini araştırabiliriz.</dd></div>
           </dl>
           <details class="history-objection">
             <summary>İtiraz ve olası yanıt</summary>
             <dl class="lesson-metrics history-claims" aria-live="polite">
-              <div><dt>İtiraz</dt><dd data-result>Kurumların güçlenmesi bağların zayıflamasını telafi ederse sabit bir döngüden söz edilebilir mi?</dd></div>
-              <div><dt>Olası yanıt</dt><dd data-result>Hanedan örüntüsünü sınamak için dayanışmaya ilişkin belgeler ile mali ve idari süreklilik verileri ayrı karşılaştırılır.</dd></div>
+              <div><dt>İtiraz</dt><dd data-result>Güçlü kurumlar dayanışmadaki azalmayı telafi edebiliyorsa hanedanın sonunu nasıl öngörebiliriz?</dd></div>
+              <div><dt>Olası yanıt</dt><dd data-result>Kefalet belgeleriyle grupların ilişkilerini, gelir defterleriyle yönetimin işleyişini ayrı ayrı izleriz. Bu iki sürecin aynı anda değiştiğini baştan varsayamayız.</dd></div>
             </dl>
           </details>
         </div>
@@ -101,21 +156,24 @@
       <h3>Tarihin ölçeği</h3>
       <p>Hegel’in ölümünden sonra yayımlanan tarih felsefesi dersleri, özgürlük bilincinin tarihsel kurumlarla ilişkisini ele alır. Spengler Batı’nın Çöküşü’nde (1918 ve 1922) yüksek kültürlerin biçimlerini karşılaştırdı. Toynbee 1934’te yayımlanmaya başlayan Bir Tarih İncelemesi’nde, uygarlıkların karşılaştıkları güçlükleri ve verdikleri yanıtları birlikte değerlendirdi. Bu geniş çerçeveler seçim ve ölçek yanlılığına açıktır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Bir hanedan değişirken idari kayıt sürüyorsa hangi ayrım önem kazanır?</summary><p>Toplumsal bağın dönüşmesi ve idari düzenin sürmesi birlikte gözlenebilir.</p></details>
-      <details class="lesson-question"><summary>Bir yanıtı sonuca göre adlandırmak hangi sorunu yaratabilir?</summary><p>Başarıya göre seçilen önceki olay, başarının bağımsız açıklaması olmayabilir.</p></details>
-      <details class="lesson-question"><summary>Bir özgürlük ilkesinin kimlerce kullanılabildiğini anlamak için hangi veri gerekir?</summary><p>Açıkça tanınan hak ve fiilen kullanılabilen hak ayrı kanıtlarla izlenir.</p></details>
+      <details class="lesson-question"><summary>Hanedan değişince yeni hükümdarın kâtipleri eski defterleri kullanmaya devam ediyor. Nerede süreklilik görüyorsun?</summary><p>Defterler kayıt düzeninin en azından bir süre korunduğunu düşündürüyor. Yeni hükümdarı destekleyen grupları öğrenmek için başka belgelere ihtiyacım var.</p></details>
+      <details class="lesson-question"><summary>Bir liman büyüdüğü için yöneticilerinin krize iyi yanıt verdiğini, iyi yanıt verdiği için de büyüdüğünü söylüyorsun. Bu döngüden nasıl çıkarsın?</summary><p>Önce yanıtı büyümeden bağımsız bir eylemle tanımlarım. Örneğin kapanan yolun yerine altı ay içinde yeni bir güzergâh açılmış mı? Sonra aynı adımı atan ve atmayan şehirlerde ticaretin nasıl değiştiğine bakarım.</p></details>
+      <details class="lesson-question"><summary>Her kaptan karara itiraz edebiliyor. Hangi belgeler bu hakkı kimlerin kullanabildiğini gösterir?</summary><p>Başvuru defterini kaptan listesiyle karşılaştırır, hangi grupların başvurularının kayda geçtiğine bakarım. Hiç başvuru görünmeyen grupta masraf, dil veya süre engeli olup olmadığını ayrıca araştırırım.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="tarihsel-veri-ve-haritalar.html">Tarihsel birim ve dönem seçimini veriyle sına</a></li>
         <li><a href="alman-idealizmi.html">Hegel’in özgürlük ve tanınma düşüncesinin başka yönlerini incele</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
+        <li><a href="https://islamansiklopedisi.org.tr/ibn-haldun">TDV İslâm Ansiklopedisi, İbn Haldûn. Tarihî haber, umran ve asabiyet</a></li>
         <li><a href="https://islamansiklopedisi.org.tr/mukaddime">TDV İslâm Ansiklopedisi, Mukaddime</a></li>
         <li><a href="https://plato.stanford.edu/entries/vico/">Stanford Encyclopedia of Philosophy, Giambattista Vico</a></li>
         <li><a href="https://plato.stanford.edu/entries/hegel/">Stanford Encyclopedia of Philosophy, Georg Wilhelm Friedrich Hegel</a></li>
@@ -133,38 +191,38 @@
       const argumentsByKey = {
         "haldun": [
           "Mukaddime · 14. yüzyıl",
-          "Bir siyasal birliğin ortaya çıkması ve devamı, ortak eylemi taşıyan bağların gücüyle birlikte incelenebilir.",
-          "Hanedanı kuran koalisyon, yerleşik yönetimde gelir, iş bölümü ve askerî örgütlenme değiştikçe yeni ilişkilere dayanabilir. Asabiyet bir dayanışma ve güç ilişkisi olarak iş görür.",
-          "Kurumların güçlenmesi bağların zayıflamasını telafi ederse sabit bir döngüden söz edilebilir mi?",
-          "Hanedan örüntüsünü sınamak için dayanışmaya ilişkin belgeler ile mali ve idari süreklilik verileri ayrı karşılaştırılır."
+          "İbn Haldun, bir hanedanın nasıl güç kazandığını açıklarken onu destekleyen grubu bir arada tutan bağlara bakar.",
+          "Yönetimin ilk yıllarında aynı aileler hem borçlara kefil oluyor hem rıhtımı birlikte onarıyor. Sonraki yıllarda bu işleri ücretli görevliler devralıyor. Ortak hareket etmeyi sağlayan dayanışmanın, yani asabiyetin nasıl değiştiğini araştırabiliriz.",
+          "Güçlü kurumlar dayanışmadaki azalmayı telafi edebiliyorsa hanedanın sonunu nasıl öngörebiliriz?",
+          "Kefalet belgeleriyle grupların ilişkilerini, gelir defterleriyle yönetimin işleyişini ayrı ayrı izleriz. Bu iki sürecin aynı anda değiştiğini baştan varsayamayız."
         ],
         "vico": [
           "Yeni Bilim · 1744 baskısı",
           "İnsanların kurduğu düzenler, onları oluşturan dil, hukuk ve eylem izleri üzerinden bilinebilir.",
           "Liman düzenindeki anlaşmaları ve kullanılan adları birlikte okumak, kurumun ne zaman ve nasıl anlam kazandığını gösterebilir.",
           "İzlerin çoğu yönetici gruplardan kalmışsa bu okuma kimin dünyasını açıklıyor?",
-          "Başka gruplardan kalan anlatı ve kayıtları eklemek, elde olmayan sesleri görünür kılan bir araştırma sınırı koyar."
+          "Yönetici kayıtlarının yanına kaptanların mektuplarını, liman işçilerinin dilekçelerini koy. Kimlerin sesine hâlâ ulaşamadığını da belirt."
         ],
         "hegel": [
-          "Tarih felsefesi dersleri · Ölüm sonrası ilk neşir 1837",
+          "Tarih felsefesi dersleri · Ölümünden sonra ilk basım, 1837",
           "Tarih, özgürlüğün hangi kurumlarla anlaşılır ve uygulanabilir hâle geldiği bakımından yorumlanabilir.",
-          "İki şehirden birinde haklar yalnız ilke olarak anılıyor, diğerinde kullanılabiliyor olabilir. Kurumlar bu farkın görülebileceği düzeydir.",
+          "İki şehir de itiraz hakkı tanıyor. Birinde dilekçeleri karara bağlayan bir kurul var, diğerinde kimse dilekçeleri almıyor. Aynı hak farklı kurumlarda farklı anlamlar kazanıyor.",
           "Belirli bir yön varsayılırsa dışarıda kalan tarihsel deneyimler gözden kaçmaz mı?",
           "İlerleme iddiasını her vaka için peşinen varsaymak yerine, özgürlük ölçütünün hangi kurumda ve kimler için gerçekleştiğini sormak gerekir."
         ],
         "spengler": [
           "Batı’nın Çöküşü (1918, 1922) · Kültürel biçimbilim",
-          "Spengler ayrı kültürlerin sanat, siyaset ve düşünce biçimlerini yaşam evreleri analojisiyle karşılaştırdı.",
-          "Bir limanın anıtları ile yönetim örgütünü bir gelişim biçiminin öğeleri olarak okumak, benzer biçimler arayan bir yorumdur.",
+          "Spengler farklı kültürlerin sanat, siyaset ve düşünce biçimlerini karşılaştırırken bir canlının yaşam evrelerinden yararlanan bir benzetme kurar.",
+          "İki kentte de anıt yapımının azalmasıyla ticaret yapılarının çoğalması aynı döneme denk gelmiş olabilir. Bu benzerliği ortak bir gelişim evresinin işareti olarak okumayı deneyebilirsin.",
           "Bir kültürü organizmaya benzetmek, tarihsel ilişkileri biyolojik bir yazgı gibi okumaya yol açmaz mı?",
           "Benzetme karşılaştırma sorusu üretebilir. Sabit aşamalar savı, uymayan olaylar ve toplumlar arası etkileşimle sınanır."
         ],
         "toynbee": [
           "A Study of History · İlk ciltler 1934",
           "Benzer güçlüklerle karşılaşan toplumlar farklı örgütlenme ve yanıtlar geliştirebilir.",
-          "İki limanda ticaret azalması ortak koşul olabilir. Birinin karayolu bağlantısı kurması, diğerinin işi olduğu gibi sürdürmesi ayrı yanıtlar olarak araştırılır.",
+          "Ticaret yolu kapanınca bir liman kara yolu bağlantısı kuruyor, bir başkası gemi onarımına yöneliyor. İki kentte de kararın ne zaman alındığına ve uygulanıp uygulanmadığına bak.",
           "Başarı görüldükten sonra her önceki olay ‘meydan okuma’ olarak seçilirse açıklama döngüsel olmaz mı?",
-          "Baskı ve yanıtı sonuçtan önce oluşmuş, bağımsız kayıtlarla tanımlamak sonradan uydurulan açıklamaları sınırlar."
+          "Önce kapanan yolun kaydını ve yeni güzergâhın açılış tarihini bul. Bu tarihlerden sonra trafiğin değişip değişmediğine bakarsan açıklamanı sınama şansın olur."
         ]
       };
 
@@ -203,6 +261,28 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("makbuz-eslesmesi");
+      function karsilastir() {
+        const eski = panel.querySelector("#diger-gun").checked;
+        const yeni = panel.querySelector("#ayni-gun").checked;
+        panel.querySelector("#eski-belge").setAttribute("opacity", eski ? 1 : 0);
+        panel.querySelector("#kapali-belge").setAttribute("opacity", eski ? 0 : 1);
+        panel.querySelector("#yeni-belge").setAttribute("opacity", yeni ? 1 : 0);
+        panel.querySelector("#kapali-ikinci").setAttribute("opacity", yeni ? 0 : 1);
+        panel.querySelector("#satir-damga").textContent = yeni ? "Tahsilat" : "?";
+        panel.querySelector("#satir-zemin").setAttribute("fill", yeni ? "#82decf" : "#dbc8ab");
+        const bir = eski ? "İlk makbuzda aynı işaret var ama ödeme başka güne, 14 Mayıs’a ait. " : "";
+        const iki = yeni
+          ? "İkinci makbuz hem aynı gemiyi hem de aynı günü gösteriyor. 15 Mayıs’ta 3 tahsilat var. Tutarları hâlâ bilmiyoruz."
+          : "15 Mayıs’ta 2 ya da 3 tahsilat olabilir. Üçüncü geminin muaf olup olmadığını henüz bilmiyoruz.";
+        panel.querySelector("#makbuz-sonuc").textContent = bir + iki;
+      }
+      panel.addEventListener("input", karsilastir);
+      karsilastir();
+    })();
   </script>
 </body>
 </html>

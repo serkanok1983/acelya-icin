@@ -15,16 +15,16 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
   "slug": "ibn-haldun-ve-tarih-felsefesi",
   "predict": "Üçüncü yelkendeki eşkenar dörtgen iskele sütununa geçtiğinde karşısına hangi damga gelecek? Gün bittiğinde kaç ödeme sayacaksın?",
   "transfer": {
-    "prompt": "Bir kıtlığın ardından iki kentten biri ortak ambar kuruyor, ötekinde mahalleler ayrı hareket ediyor. Asabiyetin etkisini sınamak için hangi eski kayıtlara bakarsın?",
-    "answer": "Kıtlıktan önceki ortak işlere kimlerin katıldığını gösteren kayıtları ararsın. Ambarı kuran mahalleler önceden de dayanışma içindeyse savın güçlenir. Kentlerin tahıl stokları arasındaki fark da sonucu açıklayabilir."
+    "prompt": "Bir şehrin yıllığında geçen yıl 80, bu yıl 50 pazar tezgâhı için harç ödendiği yazıyor. Bir gezgin şehirden 30 esnafın ayrıldığını söylüyor. Esnaf sayısı değişmeden bu iki kayıt nasıl ortaya çıkmış olabilir? Hangi belgelerle sınarsın?",
+    "answer": "Aynı 80 esnaf birer tezgâh açmayı sürdürmüş, bu yıl 30 tezgâh harçtan muaf tutulmuş olabilir. İki yılın tezgâh listelerindeki adları ve muafiyet kayıtlarını karşılaştırırım. Tezgâhını kapatan biri de başka bir iş için şehirde kalmış olabilir. Ayrıldığını söylemek için ikamet kaydı gibi ek bir iz ararım."
   },
   "title": "İbn Haldun ve Tarih Felsefesi",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Gemi sayısıyla tahsilat sayısını ayrı tut. Bir liman haberini İbn Haldun’un sorularıyla incele, sonra şehirden uygarlığa geçerken kanıtının ne kadarını taşıyabildiğini sına.",
+  "tagline": "Limanın makbuzları yarıya düştü. Gemiler de mi azaldı? İbn Haldun’un haberleri nasıl sınadığını düşün, sonra bir vergi kaydının izini sür.",
   "hook": "Dün dört makbuz kesilmiş, bugün iki. Limana gelen gemi sayısı yarıya mı düştü? Gemilerin yelkenindeki işaretleri iki defterde de ara.",
-  "bigIdea": "Bir kaydın hangi olay üzerine tutulduğunu öğren. İskeleye yanaşan her gemiden vergi alınmayabilir. İbn Haldun’un haberleri toplumsal koşullar içinde sınama düşüncesini, aynı günü iki kurumun kayıtlarından yeniden kurarak dene.",
+  "bigIdea": "Makbuz, kasaya giren bir ödemeden haber verir. Gemileri sayabilmek için hangi gelişlerde ödeme alındığını da bilmen gerekir. İbn Haldun, bir haberi değerlendirirken anlatılan olayın o toplumun koşullarında nasıl mümkün olabileceğini araştırır.",
   "story": [
     "Bir liman kâtibinin önünde aynı güne ait iki defter var. Birine her gelişte yelkendeki işareti çiziyor. Ötekine tahsilatı ya da muafiyeti kaydediyor. Akşam bir tüccar iki makbuz sayıp “Bu liman artık iş yapmıyor” diye yola çıkıyor. Kâtip pencereyi açıp ona iskeledeki dört gemiyi gösterebilir. İki yüz yıl sonra aynı haberi okuyan biri neye bakabilir?",
     "Bu liman kurmaca. Onu İbn Haldun’un <em>Mukaddime</em>’de sorduğu türden bir soruyu denemek için kurduk. Anlatılan olay, o toplumda işlerin nasıl yürüdüğüyle bağdaşıyor mu? Vergi düzenini bilmeden iki makbuzu iki gemi diye okursan doğru saydığın kâğıtlardan yanlış bir haber üretebilirsin. Tarihçinin bir işi de bu bağlantıyı sınamaktır.",
@@ -32,24 +32,28 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
   ],
   "core": [
     {
-      "heading": "Dayanışmanın izini nerede ararsın?",
-      "body": "İbn Haldun’un <strong>asabiyet</strong> kavramı, bir grubun birlikte davranmasını sağlayan bağları anlamaya yardım eder. Fırtına sonrası aynı mahalleler rıhtımı birlikte onarıyor. Bu dayanışma fırtınadan önce de var mıydı? Eski ortaklık kayıtlarına, kimin kime kefil olduğuna ve onarımın giderini kimin üstlendiğine bak. Yalnızca yeni rıhtımı görüp bu bağların güçlü olduğuna karar verirsen açıklamak istediğin sonucu kanıt olarak kullanmış olursun."
+      "heading": "Bir gemi nasıl iz bırakır?",
+      "body": "Bu kurmaca limanda her gemi yanaşınca iskele kâtibi bir satır açıyor. Gümrük kâtibi ise gemi vergi ödediğinde makbuz kesiyor. Vergiden muaf gemi iskele defterinde yer alıyor ama makbuz bırakmıyor. Tüccarın sayımı doğru olsa bile gemiler hakkında çıkardığı sonuç yanlış olabilir.",
+      "more": "İbn Haldun’un umran dediği nedir?",
+      "further": "İnsanlar geçimlerini nasıl sağlar, nasıl bir arada yaşar, nasıl yönetilir? İbn Haldun, <em>Mukaddime</em>’de toplumsal hayatı ve onu biçimlendiren koşulları umran adıyla inceler. Haber veren kişinin güvenilirliğinin yanında anlattığı olayın bu koşullarla bağdaşıp bağdaşmadığına da bakar. Bir olayın mümkün olduğunu göstermek, gerçekleştiğine karar vermek için ilk adımdır."
     },
     {
-      "heading": "Vico ile bir kelimenin peşine düş",
-      "body": "Bir anlaşmadaki “yabancı gemi” sözü bir dönem başka bir limana, başka bir dönem başka bir hükümdara bağlı gemiyi anlatabilir. Vico’nun insan eliyle kurulmuş dünyayı araştırma düşüncesi, sözcükleri kurallarla ve kurumlarla birlikte okumaya çağırır. Adı aynı kalan bir kategorinin kapsamı değişmiş olabilir."
+      "heading": "Yeni rıhtımı kim kurdu?",
+      "body": "Fırtınadan sonra birkaç mahalle birleşip rıhtımı onarıyor. İbn Haldun’un <strong>asabiyet</strong> dediği dayanışma, bir grubun birlikte hareket etmesini, hatta siyasi güç kazanmasını sağlayabilir. Bu mahalleler eskiden beri birbirlerini destekliyor muydu? Fırtınadan önce kimlerin birbirine kefil olduğuna bak.",
+      "more": "Neden onarımdan önceki kayıtlar?",
+      "further": "“Dayanışmaları güçlüydü, çünkü rıhtımı onardılar. Rıhtımı onardılar, çünkü dayanışmaları güçlüydü.” Aynı olayı hem açıklama hem kanıt olarak kullandık. Önceki kefalet belgeleri, ortak gider kayıtları ve onarım için ücret ödenip ödenmediği, bu döngüden çıkmaya yardım eder."
     },
     {
-      "heading": "Hegel ile tanınan hakkı ve kullanımını ayır",
-      "body": "Her kaptan liman vergisine itiraz edebilir. Kuralı okudun. Başvuruların yalnız büyük tüccarlardan geldiğini öğrendiğinde ne sorarsın? Hegel’in özgürlük ve kurumlar ilişkisine açılan sorulardan biri, tanınmış bir hakkın hangi toplumsal düzen içinde kullanılabilir hâle geldiğidir."
+      "heading": "Aynı kelime, aynı kurum mu?",
+      "body": "Bir defterde “yabancı gemi” başka limandan geleni, diğerinde başka bir hükümdara bağlı olanı anlatıyor. İki yılın sayılarını doğrudan karşılaştırabilir misin? Vico’nun insan eliyle kurulmuş dünyayı anlama çabası, sözcüklerin anlamını dönemin kurallarıyla birlikte aramayı düşündürür.",
+      "more": "Hegel’in özgürlük sorusunu limana taşı",
+      "further": "“Her kaptan vergiye itiraz edebilir” cümlesi bir hakkı tanır. Bu hak hangi kurumlar sayesinde kullanılabilir hâle geliyor? Hegel’in özgürlük ve kurumlar üzerine düşüncelerinden yola çıkarak limanda dilekçelerin kime verildiğini, kimin adına yazıldığını ve nasıl karara bağlandığını sorabilirsin."
     },
     {
-      "heading": "Spengler ile benzer biçimleri karşılaştır",
-      "body": "İki kentte anıtların yapımı durmuş, liman binaları aynı dönemde genişlemiş. Spengler’in kültürlerin gelişiminde benzer evreler arayan yaklaşımıyla bu örüntüyü karşılaştırabilirsin. Şimdi anıt yapımı sürerken limanı büyüyen bir üçüncü kent ekle. Hangi benzerlik hâlâ açıklama gerektiriyor?"
-    },
-    {
-      "heading": "Toynbee ile aynı baskıya iki yanıt ara",
-      "body": "Bir ticaret yolu kesilince iki kentten biri kara bağlantısını güçlendiriyor, diğeri gemi onarımına yöneliyor. Toynbee’nin meydan okuma ve yanıt ilişkisini düşün. Kentlerin daha sonra büyüyüp büyümediğini öğrenmeden önce hangi kaydı, hangi tarih aralığını ve hangi güçlüğü karşılaştıracağını belirle."
+      "heading": "Limandan uygarlığa nasıl geçersin?",
+      "body": "Ticaret yolu kapanan iki kentten biri kara yolu açıyor, öteki gemi onarımına yöneliyor. Toynbee’nin meydan okuma ve yanıt düşüncesiyle önce ortak güçlüğü, sonra verilen yanıtları karşılaştır. Bir limanın bir günlük kaydıyla bütün bir uygarlığın yönünü açıklamak içinse arada pek çok adım eksik.",
+      "more": "Spengler’in aradığı benzerliği sına",
+      "further": "Spengler kültürlerin gelişiminde benzer evreler arar. İki kentte anıt yapımı dururken liman binaları genişlemiş olsun. Bir üçüncü kentte her ikisi de büyüyorsa onu da karşılaştırmaya kat. Hangi kentleri ve hangi dönemleri seçtiğin, bulduğun benzerlikleri etkiler."
     }
   ],
   "lab": {
@@ -57,16 +61,16 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
       {
         "title": "İbn Haldun ve asabiyet",
         "predict": "Bir hanedan değişince kayıtları tutan kişilerin de değiştiğini varsayabilir misin?",
-        "do": "İbn Haldun’un savını aç. Yeni yönetimin ilk yılında tutulan gümrük kayıtlarını önceki yılla karşılaştır. Görevli adlarıyla ortak kefillerin adlarını ayrı ayrı izle.",
-        "observe": "Kâtiplerin adları aynı kalabilir. Aynı dönemde belirli mahallelerden gelen kefillerin yerini başka bir grup almış olabilir.",
-        "explain": "Bir belgenin biçimi uzun süre değişmeden kalabilir. Ortak hareket edenlerin kimler olduğunu görmek için kişileri birbirine bağlayan kayıtlara bakmalısın."
+        "do": "İbn Haldun’un savını aç. Bir limanda kâtiplerin görevde kaldığını ama onarım giderlerine kefil olanların değiştiğini düşün. Hangi kayıtta nasıl bir değişim görürdün?",
+        "observe": "Defterlerde aynı kâtiplerin imzaları görünebilir. Kefalet belgelerinde farklı mahallelerden gelen adlar öne çıkabilir.",
+        "explain": "Kayıt tutma usulüyle yöneticileri destekleyen grupların tarihi farklı hızlarda değişebilir. Kefillerin değişmesi siyasi desteğin el değiştirdiğini tek başına kanıtlamaz."
       },
       {
         "title": "Hegel ve özgürlük kurumları",
-        "predict": "Kayıtta tanınan bir hakkın uygulanması aynı kanıtla mı gösterilir?",
-        "do": "Argüman haritasında “Hegel ve özgürlük kurumları” seç. Hak cümlesiyle o hakkı kullananların başvuru kayıtlarını ayır.",
-        "observe": "Bir metin tanımayı, uygulama kaydı olanakları gösterir.",
-        "explain": "Özgürlük iddiası kimin ve hangi koşulda hareket edebildiğini araştırır."
+        "predict": "Bütün kaptanların itiraz hakkı varsa başvuru defterinde her kaptanı görmeyi bekler misin?",
+        "do": "Hegel’in savını aç. Önce hakkı tanıyan metni, sonra başvuruların kayda geçtiği defteri düşün. Kimlerin başvurabildiğini nereden öğrenebilirsin?",
+        "observe": "Yönetmelik kimlerin başvuru hakkı olduğunu söyler. Defter hangi başvuruların kayda geçtiğini gösterir.",
+        "explain": "Bir kaptan itiraz etmek istememiş de olabilir, ücretini karşılayamamış da. Yokluğunu açıklamak için daha fazla kanıta ihtiyacın var."
       },
       {
         "title": "Toynbee ve meydan okuma–yanıt",
@@ -76,7 +80,7 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
         "explain": "Bir kentin baskıya verdiği yanıtı açıklamadan önce baskının varlığını bağımsız bir ölçüyle belirle. Önce yük miktarlarına, sonra ticaret yollarını değiştiren kararlara bak."
       }
     ],
-    "intro": "<a href=\"#iskele\">İskeleyle gümrüğün kayıtlarını karşılaştır.</a> Üçüncü satırı okunamaz hâle getir. Dördüncü gemiyi de muaf tut. Şimdi tahsilat sayısı için tek bir sayı mı, bir aralık mı verebilirsin?"
+    "intro": "<a href=\"#iskele\">İskele ile gümrüğün kayıtlarını karşılaştır.</a> İki satırı birden okunamaz hâle getir. Tahsilat sayısı için hangi aralık kaldı? Sonra <a href=\"#argumanlar\">İbn Haldun’un savını</a> aç. Bir grubu birlikte hareket etmeye neyin yönelttiğini araştırmak için başka hangi kayıtlara bakarsın?"
   },
   "wow": [
     {
@@ -93,14 +97,14 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "Tek bir satır silinince",
-    "prompt": "Dört ayrı gemi geldi. İlk iki gemi ödeme yaptı. Üçüncü satır okunamıyor. Dördüncü geminin muafiyet kaydı var. Her gemi için ya tek tahsilat ya da muafiyet kaydediliyor. Kaç tahsilat yapılmış olabilir?",
+    "title": "Silinen satır kaç ödeme saklıyor?",
+    "prompt": "15 Mayıs’ta dört farklı gemi yanaştı. Bu limanda her giriş için bir tahsilat veya bir muafiyet kaydı var. İlk iki gemi vergi ödedi, üçüncünün satırı okunamıyor, dördüncü muaf. O gün kaç tahsilat yapıldı?",
     "steps": [
-      "İlk iki tahsilat kesin. Dördüncü geminin muafiyeti o satırdan ödeme çıkmasını engelliyor.",
-      "Üçüncü satırda da muafiyet varsa toplam iki tahsilat var. O satır bir ödeme ise toplam üçe çıkar.",
-      "İki olasılığı ayırt etmek için aynı günün kasa kayıtlarında üçüncü geminin eşkenar dörtgen işaretini veya kaptanın makbuzunu ara."
+      "Kesin bilgiyi ayır. Daire ve üçgen işaretli ilk iki geminin makbuzları var. Kare işaretli dördüncü geminin muafiyetini kâtip açıkça yazmış.",
+      "Üçüncü gemiyi iki kez düşün. Muafsa iki ödemede kalırız. Vergi ödediyse ikiye bir ekleriz.",
+      "Hangi belge bu iki olasılığı ayırabilir? Üçüncü geminin işareti eşkenar dörtgen. Aynı gemi başka günlerde de uğrayabildiği için makbuzdaki işaret kadar tarih de önemli."
     ],
-    "result": "Gemi sayısı dört. Ödeme sayısı iki ya da üç. Kasaya giren toplam para için ayrıca tutarları bilmek gerekiyor. Kayıp satırı kendiliğinden sıfır saymak bu iki olasılıktan birini kanıtsız elemek olur."
+    "result": "Dört gemi geldiğini biliyoruz. Ödeme sayısı iki ya da üç. Silinen satırı sıfır sayarsak üçüncü geminin vergi ödemiş olabileceğini kanıtsız elemiş oluruz."
   },
   "misconceptions": [
     {
@@ -119,7 +123,7 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
     },
     {
       "term": "Umran",
-      "definition": "Toplumsal yaşamın ve yerleşmenin koşullarının incelenmesinde kullanılan kavram."
+      "definition": "İbn Haldun’da insanların birlikte yaşayarak kurduğu toplumsal hayat. Geçim, yerleşme ve yönetim biçimleri de bu kavramın kapsamına girer."
     },
     {
       "term": "Tarihsel birim",
@@ -146,34 +150,34 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Yeni hükümdarın ilk ayında aynı kâtipler aynı yöntemle kayıt tutuyor. Hangi çıkarım bu gözleme en yakın?",
+      "question": "15 Mayıs’ta iki geminin vergi ödediği kesin. Kalan iki satır okunmuyor. Her gemi bir kez girdi ve giriş başına en çok bir tahsilat var. Hangi toplamlar mümkün?",
       "options": [
-        "Yönetim değişse de kayıt düzeni sürmüş olabilir.",
-        "Kâtipler aynı kaldığına göre yönetici ittifak da aynıdır.",
-        "Eski yöntem sürdüğüne göre vergi tutarı sabittir."
-      ],
-      "answer": 0,
-      "explanation": "Görevli adları ve kayıt yöntemi, aynı kurumun sürekliliği için ipucu verir. İttifakların ve ödemelerin ayrıca belgelenmesi gerekir."
-    },
-    {
-      "question": "Yalnız zenginleşen limanları seçip onların açtığı yolları başarılı yanıt sayıyorsun. Hangi sorun doğar?",
-      "options": [
-        "Yolların yapıldığı yılları kesinlikle bulamazsın.",
-        "Aynı yolu açıp yoksullaşan limanları baştan dışarıda bırakmış olursun.",
-        "Birden çok limanı inceleyince yerel kayıtlar kullanılamaz."
+        "Yalnız 2",
+        "2, 3 veya 4",
+        "Yalnız 2 veya 4"
       ],
       "answer": 1,
-      "explanation": "Seçimi sonuca bakarak yaptığında açıklamanı sınayacak karşı örnekler baştan dışarıda kalabilir."
+      "explanation": "İki geminin ikisi de muaf olabilir, biri ödemiş olabilir veya ikisi de ödeme yapmış olabilir. Kayıp satırlar aynı türden olmak zorunda değil."
     },
     {
-      "question": "Liman vergisine itiraz hakkını kimlerin kullanabildiğini araştırıyorsun. Hangi iki kayıt en doğrudan kanıtı sağlar?",
+      "question": "Yeni bir belge, ödemenin bir gün sonra da yapılabildiğini gösteriyor. 15 Mayıs tarihli eşkenar dörtgenli makbuzun hangi özelliği artık eksik kalır?",
       "options": [
-        "Gelir defteriyle liman girişleri",
-        "Hükümdar listesiyle vergi oranları",
-        "Başvuru kurallarıyla kabul ve ret kayıtları"
+        "Ödemenin hangi girişe ait olduğu",
+        "Ödemenin hangi gün yapıldığı",
+        "Makbuzda hangi işaretin bulunduğu"
+      ],
+      "answer": 0,
+      "explanation": "Makbuzun tarihi ödemeyi tarihlendirir. Aynı gemi 14 Mayıs’ta da geldiyse önceki girişin borcunu kapatmış olabilir. Giriş numarası iki kaydı ayırabilir."
+    },
+    {
+      "question": "İki mahalle rıhtımı birlikte onardı. Aralarında fırtınadan önce de dayanışma bulunduğu savını hangi kayıt en iyi sınar?",
+      "options": [
+        "Onarım bittikten sonra çizilmiş yeni liman haritası",
+        "Onarımın hızını öven bir tüccarın mektubu",
+        "Eski borçlarda mahalle sakinlerinin birbirine verdiği kefaletler"
       ],
       "answer": 2,
-      "explanation": "Bir hakkın kimlere tanındığını kurallar, kimlerin hangi karşılığı aldığını başvuru kayıtları gösterir."
+      "explanation": "Kefaletler hem onarımdan önceye ait hem de insanların birbirleri için üstlendiği sorumluluğu gösteriyor. Bu bağların onarımda rol oynayıp oynamadığını ayrıca araştırırız."
     }
   ],
   "next": [
@@ -215,5 +219,12 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
       "note": "Oxford University Press baskısının bibliyografik kaydı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İki makbuz, iskelede iki gemi mi demek?",
+    "intro": "Bir tüccar dün dört makbuz saymış, bugün iki. Komşu limanda gemilerin yarısının artık buraya uğramadığını anlatıyor. Onun gördüğü makbuzları sen de saydın. Bu haberi doğrulamak için şimdi hangi defteri açarsın?",
+    "lens": "Eşkenar dörtgenli yelkeni izle. İşareti iskele defterinde bulunca aynı satırda sağa bak. Gümrük damgası iki koşulda nasıl değişiyor?",
+    "practice": "Bir makbuzun hangi gemiye ait olduğunu sına",
+    "takeaway": "Bir haberi sınarken önce kaydı hangi işlemin doğurduğunu sor. Sonra tarihi ve işareti eşleştir. Geminin geldiğini, vergi ödediğini ve limanın zenginleştiğini göstermek için üç ayrı kanıta ihtiyacın var."
+  }
 };

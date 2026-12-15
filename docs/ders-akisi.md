@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**15 Aralık 2026 · 44/500 ders tamamlandı.** Sekiz pilotun ardından psikoloji, felsefe ve doğa bilimleriyle ilgili üç turda 36 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada hukuk, siyaset ve sosyal kuram var. Kalan 456 ders 38 tura ayrıldı.
+**15 Aralık 2026 · 56/500 ders tamamlandı.** Sekiz pilotun ardından dört turda 48 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada edebiyat eleştirisi, anlatı ve şiir var. Kalan 444 ders 37 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -81,6 +81,27 @@ Bir görüntüden hangi sonuca varabilirsin? Bir karşı örnek bulunca hangi id
 | [Kent planlama](https://serkanok1983.github.io/acelya-icin/kent-planlama.html#okul-kapisi) | Köprüyü açıyor ve okulun kapanış saatini değiştiriyor. | Yol kısaldığı hâlde neden bazen aynı sayıda kişi yetişiyor? |
 
 390 × 844 piksel Chromium görünümünde `34d7a62` ile bu turu karşılaştırdık. 12 dersin ortalamasında ana fikir başlığı 9,75 ekran yüksekliğinden 1,70’e, çözümlü örnek 18,61’den 3,39’a geldi. Tamamlama düğmesi sınamadan sonra olduğu için ortalama 9,81 yerine 16,28 ekran aşağıda. Beş bölüm bağlantısı ile doğrudan istenen adıma gidilebiliyor. Ölçüm yöntemi aşağıda.
+
+## Hukuk, siyaset ve sosyal kuram turu
+
+Bu turda öğrenci her kaydın hangi soruyu yanıtladığını araştırıyor. Örneğin bir satışta satıcının parayı aldığını görse bile atın teslim edildiğini ayrıca kontrol ediyor. Bağlantılar doğrudan alıştırmayı açar.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Hukuka giriş](https://serkanok1983.github.io/acelya-icin/hukuka-giris.html#tatil-takvimi) | Tebliğ gününü ve davanın türünü değiştiriyor. | Takvimde iki hafta geçince hangi dosyada ayrıca adli tatili hesaba kattın? |
+| [Roma hukuku](https://serkanok1983.github.io/acelya-icin/roma-hukuku.html#iki-edim) | Ödeme ve teslim kayıtlarını ayrı ayrı açıyor. | Alıcının atı teslim alması hangi mülkiyet sorusunu açık bırakıyor? |
+| [Anayasa hukuku](https://serkanok1983.github.io/acelya-icin/anayasa-hukuku-ve-temel-haklar.html#kabul-esigi) | Kabul oylarını 360 ve 400 çevresinde değiştiriyor. | 385 kabul oyu ve yayım kaydı varken hangi sonuca ulaşmak için bir belge daha gerekiyor? |
+| [Ceza hukuku](https://serkanok1983.github.io/acelya-icin/ceza-hukukunun-genel-ilkeleri.html#gol-kaydi) | Kurgusal göl kuralında saati ve tekne türünü değiştiriyor. | Bir motorlu tekne için yazılmış hükmü kürekli tekneye de uygulamak neden sorunlu? |
+| [Borçlar ve sözleşme hukuku](https://serkanok1983.github.io/acelya-icin/borclar-ve-sozlesme-hukuku.html#iki-ileti) | İki mektubun geliş ve açılış saatlerini karşılaştırıyor. | Daha geç gelen mektup nasıl önce okunabilir ve bu neden önemli? |
+| [Hukuk felsefesi](https://serkanok1983.github.io/acelya-icin/hukuk-felsefesi.html#gecis-pullari) | On iki pulu, geçiş bedelleri farklı iki yolcuya dağıtıyor. | Geçiş sayısını eşitlemek için kaç pulu kime vermek gerekir? |
+| [Toplum sözleşmesi](https://serkanok1983.github.io/acelya-icin/toplum-sozlesmesi-ve-siyaset-felsefesi.html#itiraz-kurulu) | İtirazı inceleyen kurulun üyelerini ve yetkisini değiştiriyor. | Üyelerin farklı olması kararı yeniden inceletmeye yeter mi? |
+| [Modern siyaset kuramı](https://serkanok1983.github.io/acelya-icin/modern-siyaset-kurami.html#calisma-saatleri) | Kıyı ve Yaka arasında birer kişilik yer aktarıyor. | Toplam değişmeden en küçük pay hangi adımda B planını geçiyor? |
+| [İbn Haldun ve tarih felsefesi](https://serkanok1983.github.io/acelya-icin/ibn-haldun-ve-tarih-felsefesi.html#makbuz-eslesmesi) | Eksik bir gümrük kaydını iki makbuzla karşılaştırıyor. | Aynı geminin işaretini taşıyan iki makbuzdan hangisini neden seçtin? |
+| [Sosyolojinin kurucuları](https://serkanok1983.github.io/acelya-icin/sosyolojinin-kuruculari.html#kapi-defteri) | Giriş fişlerini kapı görevlisinin notuyla ve iki görüşmeyle karşılaştırıyor. | İki kişinin yan yana yürüdüğünü bilmek, erken gelme gerekçelerini de açıklar mı? |
+| [Frankfurt Okulu ve Habermas](https://serkanok1983.github.io/acelya-icin/frankfurt-okulu-ve-habermas.html#mahalle-oylari) | Gelen yanıtlarla evet oylarını ayrı ayrı değiştiriyor. | Çoğunluğu bilmekle bir itirazın nasıl karşılandığını bilmek için hangi kayıtlar gerekir? |
+| [20. yüzyıl sosyal kuramı](https://serkanok1983.github.io/acelya-icin/yirminci-yuzyil-sosyal-kurami.html#ikinci-oturum) | İki oturumda sunucunun kimliğini ve konuşma sürelerini karşılaştırıyor. | En uzun konuşmanın kişiyi mi görevi mi izlediğini hangi karşılaştırma gösteriyor? |
+
+390 × 844 piksel Chromium görünümünde `b0bf080` ile bu turu karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,32 ekran yüksekliğinden 1,63’e, çözümlü örneğinki 17,00’den 3,66’ya indi. Tamamlama düğmesi sınamadan sonraya taşındığı için 8,38 yerine 15,81 ekran aşağıda. Öğrenci baştaki bölüm bağlantılarını kullanarak örneğe, alıştırmaya ya da sınamaya geçebilir. Bu ölçüm yerleşimi gösterir. Öğrenme kazanımı için ayrıca öğrenci yanıtlarını değerlendirmek gerekir.
 
 ## Her ders için çalışma biçimi
 

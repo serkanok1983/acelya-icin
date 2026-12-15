@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sosyolojinin Kurucuları</title>
-  <meta name="description" content="Bir okul kulübü neden aynı kuralları izler? Comte, Durkheim, Weber, Simmel ve Tönnies ile veri birimini ve açıklama düzeyini değiştir.">
+  <meta name="description" content="İki giriş kaydında aynı saat yazıyor. Gözlemcinin notunu ve öğrencilerin sözlerini aç. Bir alışkanlığı, bir kuralı ve bir ilişkiyi nasıl ayırt edersin?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,28 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Sosyolojinin Kurucuları</h1>
-      <p>Bir okul kulübü neden aynı kuralları izler? Comte, Durkheim, Weber, Simmel ve Tönnies ile veri birimini ve açıklama düzeyini değiştir.</p>
+      <p>İki giriş kaydında aynı saat yazıyor. Gözlemcinin notunu ve öğrencilerin sözlerini aç. Bir alışkanlığı, bir kuralı ve bir ilişkiyi nasıl ayırt edersin?</p>
     </header>
+    <section class="field-study" id="kapi-defteri" data-after-concepts aria-labelledby="kapi-baslik">
+      <h3 id="kapi-baslik">Üç kayıttan hangisi neyi anlatıyor?</h3>
+      <p>İki giriş fişi var. Sırayla birer belge aç. Yalnız görüşmeler kalsaydı iki öğrencinin geliş yolunu çizebilir miydin?</p>
+      <svg viewBox="0 0 340 170" aria-hidden="true">
+        <g fill="#203b50" stroke="#46657a">
+          <rect x="12" y="16" width="115" height="138" rx="8"/>
+          <rect x="213" y="16" width="115" height="138" rx="8"/>
+        </g>
+        <text x="70" y="43">Ela</text><text x="270" y="43">Can</text>
+        <g font-size="22" fill="#8de4d9"><text x="70" y="73">09.50</text><text x="270" y="73">09.50</text></g>
+        <path id="kapi-bag" d="M70 90 H270" stroke="#f9cf84" stroke-width="3" stroke-dasharray="3 7"/>
+        <circle cx="70" cy="90" r="5" fill="#f9cf84"/><circle cx="270" cy="90" r="5" fill="#f9cf84"/>
+        <text id="kapi-eslik" x="170" y="77" fill="#f9cf84">?</text>
+        <text x="70" y="118" fill="#c0cedd">Gerekçe</text><text x="270" y="118" fill="#c0cedd">Gerekçe</text>
+        <text id="ela-sozu" x="70" y="140">?</text><text id="can-sozu" x="270" y="140">?</text>
+      </svg>
+      <label><input id="kapi-gozlem" type="checkbox"> Kapı görevlisinin notunu aç</label>
+      <label><input id="kapi-gorusme" type="checkbox"> İki kısa görüşmeyi aç</label>
+      <output id="kapi-yorum" for="kapi-gozlem kapi-gorusme" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -97,19 +117,21 @@
       <h3>Eylem ve ilişki</h3>
       <p>Weber, Ekonomi ve Toplum’da (ölüm sonrası ilk yayım 1922) eylemin başkalarına yönelen anlamını ve meşru otorite biçimlerini inceledi. Simmel, Sosyoloji’de (1908) etkileşimin biçimlerine, örneğin iki kişilik ilişkiye üçüncünün katılmasıyla ortaya çıkan olanaklara baktı. Tönnies 1887’de cemaat ve cemiyet ayrımıyla ilişki düzenlerinin niteliğini karşılaştırdı.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Üyeler aynı saatte geliyor ama farklı gerekçeler veriyorsa hangi yaklaşım bunu temel soru yapar?</summary><p>Weber’in yaklaşımı eylemin diğer kişilere yönelen anlamını açıklamaya çalışır.</p></details>
       <details class="lesson-question"><summary>Yeni bir kişi iki üyeyi uzlaştırabiliyorsa Simmel hangi değişkeni vurgular?</summary><p>Üçüncü kişinin katılımı arabuluculuğa ve başka ilişki biçimlerine alan açar.</p></details>
       <details class="lesson-question"><summary>Ortak bir kuralı anlamak için oran dışında hangi kayıt gerekir?</summary><p>Yaptırım ve tepkiler, düzenliliğin toplumsal kural olarak nasıl işlediğini gösterir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="yirminci-yuzyil-sosyal-kurami.html">Kurucuların sorularının farklı ölçekteki devamını izle</a></li>
         <li><a href="sosyal-modeller-ve-aglar.html">Bir ilişki ağı modelinde grubun yapısının nasıl ölçüldüğüne bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/comte/">Stanford Encyclopedia of Philosophy, Auguste Comte</a></li>
@@ -204,6 +226,28 @@
       select.dispatchEvent(new Event("input", { bubbles: true }));
       select.focus();
     });
+  </script>
+  <script>
+    (() => {
+      const find = id => document.getElementById(id);
+      function compare() {
+        const pair = find("kapi-gozlem").checked;
+        const interviews = find("kapi-gorusme").checked;
+        find("kapi-bag").setAttribute("stroke-dasharray", pair ? "none" : "3 7");
+        find("kapi-eslik").textContent = pair ? "Yan yana" : "?";
+        find("ela-sozu").textContent = interviews ? "Yardım" : "?";
+        find("can-sozu").textContent = interviews ? "Otobüs" : "?";
+        const path = pair
+          ? "Görevli, Ela ile Can’ı son köşeden kapıya kadar yan yana yürürken gördü. Nerede buluştuklarını bilmiyoruz."
+          : "İki fişte de 09.50 yazması birlikte geldiklerini göstermez.";
+        const reasons = interviews
+          ? "Ela “Mikrofonları kurmaya yardım etmek istedim” diyor. Can “Bir sonraki otobüs çok geç geliyor” diyor. Erken gelmek için farklı gerekçeler verdiler."
+          : "İkisinin erken gelme gerekçelerini öğrenmek için görüşmelere bak.";
+        find("kapi-yorum").textContent = path + " " + reasons;
+      }
+      find("kapi-defteri").addEventListener("change", compare);
+      compare();
+    })();
   </script>
 </body>
 </html>

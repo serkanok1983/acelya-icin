@@ -10,33 +10,35 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Bir okul kulübü neden aynı kuralları izler? Comte, Durkheim, Weber, Simmel ve Tönnies ile veri birimini ve açıklama düzeyini değiştir.",
+  "tagline": "İki giriş kaydında aynı saat yazıyor. Gözlemcinin notunu ve öğrencilerin sözlerini aç. Bir alışkanlığı, bir kuralı ve bir ilişkiyi nasıl ayırt edersin?",
   "hook": "Dört kulüp üyesi toplantıya erken geliyor. İkisini aynı dakikada kaydetmiş olman, birlikte geldiklerini kanıtlar mı? Bir gözlemcinin tuttuğu saat çizelgesiyle kapıda gördüğü eşleşmeleri ayrı ayrı oku.",
-  "bigIdea": "Düzenlilik, toplumsal olgu, aktörün anlamı ve ilişkinin biçimi aynı gözlem için ayrı araştırma soruları üretir.",
+  "bigIdea": "Bir sabah iki kişinin erken geldiğini gördün. <strong>Düzenlilik</strong> için başka sabahlara, <strong>kural</strong> için gecikenlere ne olduğuna, <strong>anlam</strong> için üyelerin kimin ne yapacağını düşünerek davrandığına bak. Sosyolojinin kurucularını aynı defterin başına oturtsak her biri hangi sütunu eklerdi?",
   "story": [
-    "Comte, Pozitif Felsefe Dersleri’nde (1830–1842) toplumun düzenini ve değişimini bilimsel olarak incelemeyi amaçladı. Tarihin aşamalarına ilişkin görüşleri sosyolojinin kuruluş bağlamını anlamaya yarar. Durkheim Sosyolojik Yöntemin Kuralları’nda (1895), toplumsal olguların bireye dışarıdan gelen ve davranışa baskı uygulayabilen özelliklerini araştırdı.",
-    "Weber, Ekonomi ve Toplum’da (ölüm sonrası ilk yayım 1922) eylemin başkalarına yönelen anlamını ve meşru otorite biçimlerini inceledi. Simmel, Sosyoloji’de (1908) etkileşimin biçimlerine, örneğin iki kişilik ilişkiye üçüncünün katılmasıyla ortaya çıkan olanaklara baktı. Tönnies 1887’de cemaat ve cemiyet ayrımıyla ilişki düzenlerinin niteliğini karşılaştırdı."
+    "İlk üç salı bütün ekip 09.50’de oradaydı. Dördüncü salı otobüs seferi değişti. İki üye 09.58’de geldi. Biri paltosunu çıkarmadan ses ayarına koştu. Öteki çay almaya gitti. İkisini de geç kaldı diye işaretlemeden önce kulübün neyi zamanında gelmek saydığını öğrenmen gerekiyor.",
+    "Başkan ikisine de “Prova onda, burada ona on kala oluruz” dedi. Saat çizelgesine ilk kez bir cümle ekledin. Artık hem sabahları kaçta geldiklerini hem de birbirlerinden ne beklediklerini araştırabilirsin."
   ],
   "core": [
     {
-      "heading": "Comte ve düzenli gözlem",
-      "body": "Toplumsal düzen, sistemli gözlem ve vakalar arası karşılaştırmayla incelenebilir. Bir toplantıya ilişkin izlenimi haftalık kayıt ve başka kulüplerin düzeniyle karşılaştırmak değişimin izini sağlar."
+      "heading": "Comte hangi gözlemleri karşılaştırırdı?",
+      "body": "Comte’un sistemli gözlem fikrini dene. Her toplantıda aynı şeyi ölç. Bir hafta binaya girişi, ertesi hafta stüdyoya oturuşu kaydedersen aradaki farkı merdivenler bile açıklayabilir. Aynı ölçüyü başka bir kulüpte de kullan."
     },
     {
-      "heading": "Durkheim ve toplumsal olgu",
-      "body": "Bir davranışa uygulanan ortak kural, tek tek kişilerin tercihlerinden ayrı bir araştırma nesnesidir. Geç kalmanın ayıplanması, yazılı bildirimler ve kulübün üyeler değiştiğinde de süren alışkanlığı, zaman kuralının dışsal yönünü araştırmaya elverir."
+      "heading": "Durkheim için bir kural ne zaman görünür?",
+      "body": "Çoğu üye erken geliyor. Belki de hepsi aynı otobüsten iniyor. Bir gün daha geç gelen olursa ötekiler ne yapıyor? Hatırlatma, kınama ya da görev değişikliği, grubun kişiye nasıl baskı uyguladığını gösteren izlerdir.",
+      "more": "Kimse uyarı almazsa kural yok mu?",
+      "further": "Üyeler beklentiyi çoktan benimsemiş olabilir. Yeni gelenlere ne anlatıldığını sor. Geç kalacak birinin henüz kimse aramadan özür mesajı yazması da araştırmaya değer."
     },
     {
-      "heading": "Weber ve eylemin anlamı",
-      "body": "Aynı gözlenebilir eylem, onu yapanların yöneldiği nedenlere göre farklı toplumsal anlam taşıyabilir. Biri kuralları benimsediği, diğeri söz verdiği arkadaşını bekletmek istemediği için erken gelebilir. Yetkiye itaatin gerekçesi de çeşitli olabilir."
+      "heading": "Weber kimin aklından geçeni sorardı?",
+      "body": "Ela, “Can tek başına mikrofonları kurmasın diye geldim” diyor. Weber’in <strong>toplumsal eylem</strong> kavramında kilit nokta, Ela’nın davranışını başkasının yapacağını düşündüğü işe göre ayarlaması. Can’ın o sabah gerçekten yardıma ihtiyacı olup olmadığını ayrıca sorabilirsin."
     },
     {
-      "heading": "Simmel ve üçüncü kişi",
-      "body": "Bir ilişkiye üçüncü kişi katıldığında ilişki biçimi değişebilir. İki kişi arasındaki anlaşmazlığa üçüncü bir kişi katılınca aracılık veya iki kişinin üçüncüye karşı birleşmesi mümkün olur."
+      "heading": "Simmel’in üçüncü sandalyesi",
+      "body": "Ela ile Can yayın sırasını belirleyemiyor. Duru gelince ikisinin de kabul edebileceği bir öneri sunabilir. Can’la anlaşıp Ela’yı azınlıkta da bırakabilir. Simmel’in dikkat çektiği değişimi görmek için oylamadan önce kimin kime nasıl karşılık verdiğini dinle."
     },
     {
-      "heading": "Tönnies ve bağın niteliği",
-      "body": "Yaygın aidiyet bağları ile belirli bir amaç çevresinde kurulan sözleşmesel bağlar karşılaştırılabilir. Aynı kulüp, dayanışmaya dayanan dostluklar ve görev tanımıyla belirlenen ilişkiler taşıyabilir."
+      "heading": "Tönnies hangi bağı izlerdi?",
+      "body": "Can nöbet listesinde adı olduğu için kabloları topluyor. Nöbeti bitince de arkadaşı Ela’ya yardım ediyor. Tönnies’in <strong>cemaat</strong> ve <strong>cemiyet</strong> ayrımıyla yakınlık ve karşılıklı yükümlülüklerin aynı kulüpte nasıl iç içe geçtiğini inceleyebilirsin."
     }
   ],
   "lab": {
@@ -80,14 +82,14 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
     }
   ],
   "worked": {
-    "title": "Aynı saat, üç gözlem",
-    "prompt": "Bir kulübe her hafta on dakika erken gelen üyeler var. Durkheim, Weber ve Simmel’e göre üç ayrı araştırma kaydı seç.",
+    "title": "Otobüs mü, kulüp kuralı mı?",
+    "prompt": "Altı üyenin tamamı üç hafta boyunca 09.50’de geldi. “Erken gelmek zorunlu” sonucunu hangi karşılaştırmayla sınarsın?",
     "steps": [
-      "Geç kalanlara verilen ortak tepkileri kaydet.",
-      "Erken gelenlerin kendi gerekçelerini ayrı sorularla topla.",
-      "Küçük gruplardaki eşlik ve arabuluculuk ilişkilerini gözle."
+      "Önce rakip açıklamayı yaz. Altısı da aynı otobüsten iniyorsa girişlerin çakışması için kulübün bir talimat vermesi gerekmez.",
+      "Sefer değiştiğinde kimin daha erken bir otobüse geçtiğini, kimin eski seferi kullanıp geç geldiğini kaydet.",
+      "Eski seferle gelen iki üyeye başkanın “Yarın 09.50’de burada olun” dediğini duydun. Diğer dördüne de otobüslerini neden değiştirdiklerini sor."
     ],
-    "result": "Erken gelmeyene nasıl tepki verildiği kulübün kuralını, erken gelenlerin kendi açıklamaları eyleme verdikleri anlamı, kapıda kimin kimi karşıladığı ise etkileşimin biçimini aydınlatır. Tek bir saat kaydı, bu üç inceleme için aynı kanıtı sağlamaz."
+    "result": "Başkanın sözü, kulüpte bir saat beklentisi olduğunu destekler. İlk üç haftanın düzeninde otobüsün de payı olabilir. Her üyenin kararını aynı gerekçeyle açıklamak için henüz erken."
   },
   "misconceptions": [
     {
@@ -133,34 +135,34 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
   },
   "quiz": [
     {
-      "question": "Üyeler aynı saatte geliyor ama farklı gerekçeler veriyorsa hangi yaklaşım bunu temel soru yapar?",
+      "question": "Kulüp bu ay giriş saatini bina kapısı yerine stüdyo kapısında ölçtü. Kayıtlardaki iki dakikalık gecikmeyi ilk nasıl sınarsın?",
       "options": [
-        "Weber’in anlam araştırması",
-        "Yalnız yoklama hesabı",
-        "Saat kadranını karşılaştırma"
+        "İki kapıda aynı hafta ölçüm yaparım.",
+        "Önceki ayın kayıtlarını çoğaltırım.",
+        "Bir başka kulübün stüdyosuna bakarım."
       ],
       "answer": 0,
-      "explanation": "Weber’in yaklaşımı eylemin diğer kişilere yönelen anlamını açıklamaya çalışır."
+      "explanation": "İki kapı arasındaki yürüyüşü ölçünce, kayıt yerinin değişmesinin farkı açıklayıp açıklamadığını görebilirsin."
     },
     {
-      "question": "Yeni bir kişi iki üyeyi uzlaştırabiliyorsa Simmel hangi değişkeni vurgular?",
+      "question": "Hangi cümlede kişi davranışını bir başkasının beklenen eylemine göre ayarlıyor?",
       "options": [
-        "Takvim",
-        "Grup büyüklüğü ve ilişki biçimi",
-        "Kulübün adı"
+        "Duvar saati beş dakika ileriymiş.",
+        "Ece kapıda kalmasın diye anahtarı erken getirdim.",
+        "O sabah erkenden uyandım."
       ],
       "answer": 1,
-      "explanation": "Üçüncü kişinin katılımı arabuluculuğa ve başka ilişki biçimlerine alan açar."
+      "explanation": "Anahtarı getiren kişi, Ece’nin gelişini hesaba kattığını doğrudan söylüyor. Diğer ifadelerde böyle bir yönelim belirtilmiyor."
     },
     {
-      "question": "Ortak bir kuralı anlamak için oran dışında hangi kayıt gerekir?",
+      "question": "Üçüncü üye gelince karar çıktı. Arabuluculuğu çoğunluk oylamasından ayırmaya en çok hangi kayıt yardım eder?",
       "options": [
-        "Ödeme birimi",
-        "Sözlük sırası",
-        "Kurala uyulmadığında verilen tepkiler"
+        "İlk iki üyenin geliş sırası",
+        "Karar ile yayın arasındaki süre",
+        "Önerilerin nasıl değiştiğini ve kimin kabul ettiğini gösteren tutanak"
       ],
       "answer": 2,
-      "explanation": "Yaptırım ve tepkiler, düzenliliğin toplumsal kural olarak nasıl işlediğini gösterir."
+      "explanation": "İki kişi üçüncüyü oylamada geçebilir. Önerinin iki tarafın itirazları üzerine değiştiğini ve ikisinin de benimsediğini görmek uzlaştırma yorumunu güçlendirir."
     }
   ],
   "next": [
@@ -202,5 +204,24 @@ window.ACELYA_DIGEST["sosyolojinin-kuruculari"] = {
       "note": "Cambridge baskısı. Cemaat ve cemiyet karşılaştırması."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "İkili eşleşmeler": {
+      "at": 700,
+      "question": "İki ayrı saat eşleşmesi var. Gözlemci şimdiye kadar hangi çifti çizgiyle birleştirdi?",
+      "description": "Ela ve Can’ın altında 09.50 yazıyor ve aralarında bir çizgi var. Duru ile Efe’nin saatleri de aynı. İkinci çizgi henüz çizilmedi."
+    },
+    "Tek tek geliş": {
+      "at": 700,
+      "question": "Gözlemci 09.51’i yazdı. Sıradaki iki öğrencinin gelişi hakkında şu ana kadar ne biliyorsun?",
+      "description": "Ela 09.50’de, Can 09.51’de geldi. İki öğrenci için daha kayıt bekleniyor. Gözlemci ilk iki üyeyi birbirine bağlamadı."
+    }
+  },
+  "reading": {
+    "question": "Aynı dakikada gelen iki öğrenci birlikte mi yürüdü?",
+    "intro": "Kulüp saat onda toplanıyor. Kapıdaki cihaz Ela ve Can için 09.50 yazdı. Bir arkadaşın, “İkisi de birbirini beklemiş” diyor. Bu cümleyi sınamak için nereye bakarsın?",
+    "lens": "Önce saatleri oku. Sonra gözlemcinin kimler arasına çizgi çektiğine bak. Çizgiyi silsen hangi bilgiyi kaybedersin?",
+    "practice": "Kapıdaki kaydı tamamla",
+    "takeaway": "Saat, kapıya ne zaman geldiklerini gösterir. Yan yana yürüdüklerini bir gözlemci kaydedebilir. Birbirlerini bekleyip beklemediklerini anlamak içinse anlatılarını dinleyip başka izlerle karşılaştırırsın."
+  }
 };

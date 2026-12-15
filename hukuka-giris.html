@@ -55,11 +55,46 @@ body.app-page .hg-table td.v-yasak{color:var(--danger);font-weight:600}body.app-
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.hg-grid.eq,.hg-intro,.hg-grid,.hg-cards,.hg-cards.c3,.hg-map,.hg-courts{grid-template-columns:1fr}.hg-panel{padding:14px}.hg-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.hg-checks{grid-template-columns:1fr}
  .hg-pyr .l1{width:58%}.hg-pyr .l2{width:100%}.hg-pyr .l3{width:76%}.hg-pyr .l4{width:88%}.hg-pyr .l5{width:100%}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
-</head><body class="app-page" data-page="hukuka-giris"><main class="app-content"><h1>Hukuka Giriş: Norm, Kaynak, Yorum</h1><p class="hint">Hukuk, devlet gücüyle desteklenen kurallar düzenidir; ama hukukçunun asıl işi bu kuralları bulmak, sıralamak ve yorumlamaktır. Bir kuralın hangi dala girdiğini ayır, hâkimin TMK m. 1’deki yolunu izle, çatışan iki normdan hangisinin uygulanacağını bul, “parka araçla girmek yasaktır” kuralını dört yöntemle yorumla, ehliyet ve iyiniyet olaylarını çöz, yargı örgütünü gez ve kurgusal olaylarda süre hesapla.</p>
+</head><body class="app-page" data-page="hukuka-giris"><main class="app-content"><h1>Hukuka Giriş: Norm, Kaynak, Yorum</h1>
 <p class="hg-legal" role="note"><strong>Bu sayfa hukuki danışmanlık değildir;</strong> somut bir durum için bir avukata ya da baro adli yardım bürosuna başvurun. Bütün olaylar kurgusaldır. Kanun maddeleri 13 Kasım 2026’da mevzuat.gov.tr’deki metinlerden aktarılmıştır; kanunlar değişir, güncel metni kontrol edin.</p>
-<section class="hg-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>Kural, kaynak, yorum</h2><p>Bir hukuk sorusunun üç adımı vardır: hangi kural uygulanır (kaynak), birden çok kural çatışıyorsa hangisi öne geçer (normlar hiyerarşisi) ve kuralın sözcükleri bu olayı kapsıyor mu (yorum). Sayfanın sekmeleri bu sırayı izler.</p></article><article><h2>Alan nasıl bilir?</h2><p>Hukukçu deney yapmaz; metin okur ve gerekçe kurar. Bir yorumun gücü, kanun metnine, sistemin bütününe, kuralın amacına ve yerleşik yargı kararlarına ne kadar iyi dayandığına bağlıdır. Karşı tarafın da gerekçesi vardır: hukuk tartışarak ilerler, son sözü yetkili mahkeme söyler.</p></article><article><h2>Komşu sayfalar</h2><p>Bugünkü kıta Avrupası hukukunun kökleri <a href="roma-hukuku.html">Roma Hukuku</a> sayfasında. Geçerli çıkarım ve safsatalar <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a>, sözcük anlamının bulanık sınırları <a href="anlambilim-ve-edimbilim.html">Anlambilim ve Edimbilim</a> sayfasında.</p></article></section>
+<section id="tatil-takvimi" class="field-study" data-after-concepts aria-labelledby="takvim-baslik">
+  <h3 id="takvim-baslik">Hangi işaret yerinde kalır?</h3>
+  <p>İlk dosyada tebliği bir gün ileri al. Altın renkli işaretin nereye gittiğine bak. Sonra tarihi sabit tutup davayı değiştir. İki dosyada da istinaf süresi iki hafta.</p>
+  <svg viewBox="0 0 320 183" aria-hidden="true">
+    <defs>
+      <pattern id="takvim-tarama" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="9" height="9" fill="#2c3748"/><path d="M0 0V9" stroke="#394960" stroke-width="4"/>
+      </pattern>
+    </defs>
+    <rect x="56" y="48" width="202" height="60" rx="5" fill="url(#takvim-tarama)"/>
+    <g fill="#b9d6ef" font-size="14"><text x="157" y="24">Adli tatil</text>
+      <text x="56" y="42">20 Tem.</text><text x="258" y="42">31 Ağu.</text></g>
+    <path d="M24 78H292" stroke="#afbed0" stroke-width="2"/>
+    <path d="M56 48V108M258 48V108" stroke="#b9d6ef" stroke-dasharray="4 4"/>
+    <path id="takvim-ilk" d="M24 78H89" fill="none" stroke="#68e2d7" stroke-width="5"/>
+    <path id="takvim-uzama" d="M89 78H292" fill="none" stroke="#fbd282" stroke-width="4" stroke-dasharray="6 4"/>
+    <circle id="takvim-basla" cx="24" cy="78" r="6" fill="#68e2d7"/>
+    <rect id="takvim-hesap" x="83" y="72" width="12" height="12" fill="#f7fbff"/>
+    <circle id="takvim-bitir" cx="292" cy="78" r="12" stroke="#fbd282" stroke-width="4" fill="none"/>
+    <path d="M24 88L48 121M89 94L160 121M292 94L270 121" id="takvim-imler" stroke="#8599ba" fill="none"/>
+    <g font-size="14">
+      <text x="48" y="141">Tebliğ</text><text x="160" y="141">İki hafta sonra</text><text x="270" y="141">Son gün</text>
+    </g>
+    <text id="takvim-gun" x="48" y="165" fill="#68e2d7">13 Tem.</text>
+    <text id="takvim-ikinci" x="160" y="165">27 Tem.</text>
+    <text id="takvim-son" x="270" y="165" fill="#fbd282">7 Eyl.</text>
+  </svg>
+  <div class="field-row">
+    <label for="teblig-gunu">Tebliğ günü <span id="teblig-etiket" aria-hidden="true">13 Temmuz</span></label>
+    <input type="range" id="teblig-gunu" min="13" max="14" step="1" value="13">
+  </div>
+  <label for="isci-davasi"><input type="checkbox" id="isci-davasi">Davayı işçi, iş sözleşmesinden doğan ücret alacağı için açtı.</label>
+  <output id="takvim-yorumu" for="teblig-gunu isci-davasi"></output>
+  <p>Bu kurgusal 2027 takviminde son günlerin iş günü olduğunu varsayıyoruz. Gerçek bir başvuru süresini bu örnekle hesaplama.</p>
+</section>
 
 <div class="hg-tabs" role="tablist" aria-label="Hukuka giriş bölümleri"><button type="button" class="app-btn-ghost" id="tab-kural" role="tab" aria-controls="panel-kural" aria-selected="true" tabindex="0">01 · Kural ve dallar</button><button type="button" class="app-btn-ghost" id="tab-kaynak" role="tab" aria-controls="panel-kaynak" aria-selected="false" tabindex="-1">02 · Kaynaklar</button><button type="button" class="app-btn-ghost" id="tab-hiyerarsi" role="tab" aria-controls="panel-hiyerarsi" aria-selected="false" tabindex="-1">03 · Normlar hiyerarşisi</button><button type="button" class="app-btn-ghost" id="tab-yorum" role="tab" aria-controls="panel-yorum" aria-selected="false" tabindex="-1">04 · Yorum</button><button type="button" class="app-btn-ghost" id="tab-hak" role="tab" aria-controls="panel-hak" aria-selected="false" tabindex="-1">05 · Hak ve kişi</button><button type="button" class="app-btn-ghost" id="tab-yargi" role="tab" aria-controls="panel-yargi" aria-selected="false" tabindex="-1">06 · Yargı ve sistemler</button><button type="button" class="app-btn-ghost" id="tab-alistirma" role="tab" aria-controls="panel-alistirma" aria-selected="false" tabindex="-1">07 · Alıştırma</button></div>
 
@@ -174,16 +209,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="hg-sec"><h2>Sık yapılan hatalar</h2><p>Her kutuda yanlış bir akıl yürütme var. Önce kendin bul, sonra açıklamayı aç.</p><div id="mkList"></div></div>
 </section>
 
-<section class="hg-next" aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
+<section class="hg-next" data-reading-next aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
 <p>Bu sayfa “Hukukçu” öğrenme yolunun ilk durağıdır. Yolun öbür sayfaları:</p>
 <ul><li><a href="roma-hukuku.html">Roma Hukuku</a>: kişi, eşya, borç kavramlarının ve kodifikasyon düşüncesinin kökleri.</li><li><a href="hukuk-felsefesi.html">Hukuk Felsefesi</a>: Hart ile Fuller’ın tartışması, hukuk ile ahlakın ilişkisi.</li><li><a href="anayasa-hukuku-ve-temel-haklar.html">Anayasa Hukuku ve Temel Haklar</a>: devletin kuruluşu, temel hakların sınırlanması, anayasa yargısı.</li><li><a href="ceza-hukukunun-genel-ilkeleri.html">Ceza Hukukunun Genel İlkeleri</a>: kanunilik, kast ve taksir, hukuka uygunluk sebepleri.</li><li><a href="borclar-ve-sozlesme-hukuku.html">Borçlar ve Sözleşme Hukuku</a>: icap ve kabul, haksız fiil, sebepsiz zenginleşme.</li><li><a href="uluslararasi-iliskiler.html">Uluslararası İlişkiler</a>: devletler arası düzen, andlaşmalar ve uluslararası kurumlar.</li><li><a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> ve <a href="anlambilim-ve-edimbilim.html">Anlambilim ve Edimbilim</a>: hukuki gerekçenin ve yorumun araçları.</li></ul>
 <p>Hukuk fakültelerinde bu konular ilk yılın “Hukuka Giriş” (Hukukun Temel Kavramları) dersinde, Medeni Hukuk (Başlangıç Hükümleri ve Kişiler Hukuku), Anayasa Hukuku ve Roma Hukuku dersleriyle birlikte işlenir; yargı örgütü ve süreler ileride Medeni Usul, Ceza Muhakemesi ve İdari Yargılama derslerinde ayrıntılanır.</p></section>
 
-<details class="hg-sources"><summary>Kaynaklar, metin notları ve sayı biçimi</summary>
+<details class="hg-sources" data-reading-sources><summary>Kaynaklar, metin notları ve sayı biçimi</summary>
 <p>Mevzuat (hepsi 13 Kasım 2026’da mevzuat.gov.tr’de açılan güncel metin; kanunlar değişir, güncel metni kontrol edin): <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Türkiye Cumhuriyeti Anayasası (2709)</a>, m. 7, 11, 38, 87, 89, 90, 91, 104, 124, 125, 138, 142, 146–155, 158, 175 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Türk Medeni Kanunu (4721)</a>, m. 1–3, 8–16, 28, 47–50, 124, 405–406, 429, 988–989, 1023–1024, 1029 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Hukuk Muhakemeleri Kanunu (6100)</a>, m. 90–94, 102–104, 341, 345, 361 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">İdari Yargılama Usulü Kanunu (2577)</a>, m. 7, 8, 45, 46, 61 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Ceza Muhakemesi Kanunu (5271)</a>, m. 272, 273, 286, 291 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Türk Ceza Kanunu (5237)</a>, m. 2 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5235&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">5235 sayılı Kanun</a> (adli yargı ilk derece ve bölge adliye mahkemeleri), m. 2–5 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2576&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">2576 sayılı Kanun</a> (bölge idare, idare ve vergi mahkemeleri), m. 1–3 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2797&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Yargıtay Kanunu (2797)</a>, m. 45 · <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">Ulusal Bayram ve Genel Tatiller Hakkında Kanun (2429)</a>, m. 1–3.</p>
 <p>Öbür kaynaklar: <a href="https://en.wikipedia.org/wiki/Hart%E2%80%93Fuller_debate" rel="noopener">Hart–Fuller debate</a> (Harvard Law Review 71/4, 1958; Hart s. 593–629, Fuller s. 630–672) · <a href="https://en.wikipedia.org/wiki/Civil_law_(legal_system)" rel="noopener">Civil law (legal system)</a> · <a href="https://en.wikipedia.org/wiki/Common_law" rel="noopener">Common law</a> · <a href="https://tr.wikipedia.org/wiki/T%C3%BCrk_Medeni_Kanunu" rel="noopener">Türk Medeni Kanunu</a> (1926 Türk Kanunu Medenisi ve İsviçre Medeni Kanunu).</p>
 <p>Metin notları: Kanunlardan yapılan alıntılar on beş sözcüğü geçmez ve tırnak içindedir; geri kalanı kendi sözlerimizle aktarılmıştır. Bütün olaylar, kişi adları, normlar (“Kurgusal Park Yönetmeliği” gibi) ve gerekçeler bu sayfa için uydurulmuştur. Ölçütler, yorum yöntemleri ve sınıflandırmalar Türk hukuk öğretisinde yaygın olan anlatımı izler; bazı sınıflandırmalar kitaptan kitaba değişir ve sayfada tartışmalı oldukları belirtilmiştir. Bu sayfa hukuki danışmanlık değildir.</p>
-<p>Biçim: tarihler “7 Eylül 2027 Salı”, madde numaraları “m. 1” biçiminde yazılır; tarih yanıtlarında nokta, eğik çizgi ya da ay adı kabul edilir. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
+<p>Biçim: tarihler “7 Eylül 2027 Salı”, madde numaraları “m. 1” biçiminde yazılır; tarih yanıtlarında nokta, eğik çizgi ya da ay adı kabul edilir. R tuşu, bir form denetiminin içinde değilken etkin bölümü sıfırlar.</p></details>
 </main>
 <script>
 /* KERNEL-BEGIN */
@@ -729,4 +764,32 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
 /* başlangıç */
 tabs.forEach(t=>RESET[t]());
 })();
-</script></body></html>
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const start = get("teblig-gunu"), worker = get("isci-davasi");
+  function compare() {
+    const day = start.valueAsNumber, ordinary = day + 14;
+    const x = 24 + (day - 13) * 4.7, y = x + 65, end = worker.checked ? y : 292;
+    start.setAttribute("aria-valuetext", day + " Temmuz 2027");
+    get("teblig-etiket").textContent = day + " Temmuz";
+    get("takvim-gun").textContent = day + " Tem.";
+    get("takvim-ikinci").textContent = ordinary + " Tem.";
+    get("takvim-son").textContent = worker.checked ? ordinary + " Tem." : "7 Eyl.";
+    get("takvim-basla").setAttribute("cx",x);
+    get("takvim-hesap").setAttribute("x",y - 6);
+    get("takvim-bitir").setAttribute("cx",end);
+    get("takvim-ilk").setAttribute("d",`M${x} 78H${y}`);
+    get("takvim-uzama").setAttribute("d",`M${y} 78H${end}`);
+    get("takvim-imler").setAttribute("d",`M${x} 88L48 121M${y} 94L160 121M${end} 94L270 121`);
+    get("takvim-yorumu").textContent = `${day} Temmuz’dan iki hafta sonra ${ordinary} Temmuz’a gelirsin. ` +
+      (worker.checked ? "İşçinin bu davası adli tatilde görülür. Süre adli tatil nedeniyle uzamaz (HMK m. 103/1-ç)."
+        : "Dava adli tatile tabi. Bir haftayı 31 Ağustos’tan sayınca son gün 7 Eylül olur (HMK m. 104).");
+  }
+  start.addEventListener("input", compare);
+  worker.addEventListener("change", compare);
+  compare();
+})();
+</script>
+</body></html>

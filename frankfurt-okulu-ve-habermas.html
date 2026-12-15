@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Frankfurt Okulu ve Habermas</title>
-  <meta name="description" content="Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.">
+  <meta name="description" content="Kütüphane altıda kapansın mı? İki sokağa giden davetleri izle, eksik oyların sonucu nasıl değiştirdiğini hesapla ve bir itirazın izini sür.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,8 +16,29 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Frankfurt Okulu ve Habermas</h1>
-      <p>Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.</p>
+      <p>Kütüphane altıda kapansın mı? İki sokağa giden davetleri izle, eksik oyların sonucu nasıl değiştirdiğini hesapla ve bir itirazın izini sür.</p>
     </header>
+    <section class="field-study" id="mahalle-oylari" data-after-concepts aria-labelledby="oy-baslik">
+      <h3 id="oy-baslik">Kıyı’dan haber geldikçe</h3>
+      <p>Çınar’daki altı kişi de evet dedi. Kıyı’daki sekiz komşuya tek tek sor. Kaç yanıt aldığını ve kaçının evet olduğunu seç. Çoğunluğun kararından ne zaman emin olabilirsin?</p>
+      <svg viewBox="0 0 340 179" aria-hidden="true">
+        <defs>
+          <path id="oy-ev" d="M-15 0 V-20 L0 -31 L15 -20 V0 Z"/>
+        </defs>
+        <text x="170" y="22">Çınar Sokağı</text>
+        <g id="cinar-evler" transform="translate(75 61)"></g>
+        <text x="170" y="91">Kıyı Sokağı</text>
+        <g id="kiyi-evler" transform="translate(37 130)"></g>
+        <text x="70" y="161" fill="#8de4d9">+ Evet</text><text x="166" y="161" fill="#ffb095">− Hayır</text><text x="261" y="161">? Bilinmiyor</text>
+      </svg>
+      <div class="field-row">
+        <label for="kiyi-yanit">Kıyı’dan gelen yanıtlar <span id="kiyi-sayi"></span></label>
+        <input id="kiyi-yanit" type="range" min="0" max="8" value="0">
+        <label for="kiyi-evet">Bu yanıtlardaki evetler <span id="kiyi-onay"></span></label>
+        <input id="kiyi-evet" type="range" min="0" max="0" value="0" disabled>
+      </div>
+      <output id="oy-aralik" for="kiyi-yanit kiyi-evet" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#yoklama">Duyuruyu değiştir, tutanağı oku</a>
       <a href="#argumanlar">Argüman haritası</a>
@@ -99,19 +120,21 @@
       <h3>Kamusal alan ve iletişim</h3>
       <p>Marcuse Tek Boyutlu İnsan’da (1964) ihtiyaçların ve toplumsal seçeneklerin nasıl biçimlendirildiğini tartıştı. Habermas Kamusallığın Yapısal Dönüşümü’nde (1962) modern kamusal tartışmanın tarihini, İletişimsel Eylem Kuramı’nda (1981) karşılıklı anlaşmaya yönelik eylemin koşullarını araştırdı. Kuramların çoğunda dışlama biçimleri ve eleştirinin kendi dayanağı tartışmaya açıktır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Benzer yayın biçimleri görülürse hangi veri ayrıca gerekir?</summary><p>Üretimdeki benzerliğin alımlama etkisi kendiliğinden oluşmaz. İzleyici yorumları ayrı incelenir.</p></details>
       <details class="lesson-question"><summary>Duyuru, söz hakkı ve yanıt olanağı birlikte neyi değerlendirmeye yarar?</summary><p>Kamusal tartışma hem erişim hem gerekçe ve itiraz alışverişiyle ilgilidir.</p></details>
       <details class="lesson-question"><summary>Anket yalnız toplantıya gelenleri kapsıyorsa hangi soru kalır?</summary><p>Örneklemin erişim koşulu, bulgunun hangi kişilere genellenebileceğini belirler.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="marx-ve-marksist-gelenek.html">Gramsci’nin rıza ve hegemonya tartışmasını karşılaştır</a></li>
         <li><a href="modern-siyaset-kurami.html">Kamusal eylem, katılım ve adalet ölçütlerini incele</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/critical-theory/">Stanford Encyclopedia of Philosophy, Critical Theory (Frankfurt School)</a></li>
@@ -194,6 +217,38 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const find = id => document.getElementById(id);
+      const yes = find("kiyi-evet");
+      function street(id, size, known, support) {
+        find(id).innerHTML = Array.from({length: size}, (_, i) => {
+          const [color, sign] = i < support ? ["#8de4d9", "+"] : i < known ? ["#ffb095", "−"] : ["#bccbd9", "?"];
+          return '<g transform="translate(' + i * 38 + ' 0)"><use href="#oy-ev" fill="' + color + '"/><text y="-5" font-size="19" fill="#102032">' + sign + '</text></g>';
+        }).join("");
+      }
+      function count() {
+        const n = Number(find("kiyi-yanit").value);
+        yes.max = n;
+        yes.disabled = !n;
+        const y = Number(yes.value);
+        find("kiyi-sayi").textContent = n + "/8";
+        find("kiyi-onay").textContent = n ? y + "/" + n : "—";
+        street("kiyi-evler", 8, n, y);
+        const low = 6 + y, high = low + 8 - n;
+        const total = n === 8
+          ? low + " kişi evet dedi. Destek oranı " + (low % 7 ? "yaklaşık " : "") + "%" + Math.round(100 * low / 14) + "."
+          : (8 - n) + " görüş eksik. Evet diyenlerin sayısı " + low + " ile " + high + " arasında olabilir.";
+        const decision = low >= 8 ? "Çoğunluğun desteği kesin." : high < 8
+          ? "Çoğunluk için gereken sekiz oya ulaşılamıyor."
+          : "Çoğunluk için sekiz evet gerekiyor. Sonuç henüz belli değil.";
+        find("oy-aralik").textContent = total + " " + decision;
+      }
+      street("cinar-evler", 6, 6, 6);
+      find("mahalle-oylari").addEventListener("input", count);
+      count();
+    })();
   </script>
 </body>
 </html>
