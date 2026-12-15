@@ -7,6 +7,57 @@
   <title>Sarkaç Laboratuvarı</title>
   <meta name="description" content="Sarkaç düşeyden iki kez geçince bir salınım tamamlanır mı? İki bilyenin izlerini oku, ip uzunluğunu değiştir ve dönüş süresini ölç.">
   <style>
+    #sarkac-gecisleri {
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+      gap: clamp(16px, 3vw, 32px);
+      align-items: center;
+      margin: 1rem auto 1.75rem;
+      max-width: 920px;
+      scroll-margin-top: calc(var(--topbar-h) + 14px);
+    }
+    #sarkac-gecisleri .bell-stage {
+      background: radial-gradient(ellipse at 50% 57%, #183849, #0a1723 78%);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      color: #ebf7ff;
+    }
+    #sarkac-gecisleri svg { width: 100%; height: auto; display: block; }
+    #sarkac-gecisleri .bell-log {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font: 500 .9rem/1.45 var(--font);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    #sarkac-gecisleri .bell-log li {
+      margin: 0;
+      padding: 7px 0 10px;
+      color: #aec3d4 !important;
+      border-top: 2px solid #365165;
+    }
+    #sarkac-gecisleri .bell-log li + li { border-inline-start: 1px solid #294252; }
+    #sarkac-gecisleri .bell-log strong { display: block; font-size: 1.03em; }
+    #sarkac-gecisleri .bell-log .heard { color: #7ff4db !important; border-top-color: currentColor; background: #1a4044; }
+    #sarkac-gecisleri .bell-log .heard:nth-child(2) { color: #ffd383 !important; background: #403326; }
+    #sarkac-gecisleri p { color: var(--text) !important; margin: 0; font-size: 1.02rem; line-height: 1.5; max-width: 53ch; }
+    #sarkac-gecisleri .bell-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: .8rem; }
+    #sarkac-gecisleri button { min-height: 44px; padding: 8px 14px; font-size: .97rem; }
+    #sarkac-gecisleri .app-btn-primary { color: #092023; background: #73ebd0; }
+    #sarkac-gecisleri .app-btn-ghost { color: var(--text); }
+    #sarkac-gecisleri label:not([hidden]) { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; cursor: pointer; }
+    #sarkac-gecisleri input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+    #sarkac-gecisleri .bell-check { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+    #sarkac-gecisleri .bell-check button[aria-pressed="true"] { outline: 2px solid currentColor; font-weight: bold; }
+    #bell-feedback:not(:empty) { padding-top: 10px; }
+    @media (max-width: 700px) {
+      #sarkac-gecisleri { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+      #sarkac-gecisleri .bell-actions { margin-top: .6rem; }
+    }
     .lab {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
@@ -105,7 +156,52 @@
 
 <div class="app-content">
   <h1>Sarkaç Laboratuvarı</h1>
-  <p class="hint">Bilyeyi sürükleyip bırak. Düşeyden art arda iki geçişini izle. Aynı yöndeki iki geçişin arasını ölçersen bulduğun süre nasıl değişir? Bu süreyi küçük açı formülünün verdiği değerle karşılaştır.</p>
+  <section data-first-look id="sarkac-gecisleri" aria-label="Bir tam salınımı ölç">
+    <div class="bell-stage">
+      <svg viewBox="0 0 340 172" role="img" aria-label="Tek bir bilye, kesikli düşey çizgiyi geçerken ok hareket yönünü gösterir. Her geçiş aşağıya kaydedilir.">
+        <defs>
+          <radialGradient id="ball-finish" cx=".33" cy=".24" r=".78">
+            <stop stop-color="#fffae4"/><stop offset=".38" stop-color="#ffe0a2"/>
+            <stop offset=".78" stop-color="#ec9946"/><stop offset="1" stop-color="#984e33"/>
+          </radialGradient>
+        </defs>
+        <path d="M141 17H199" stroke="#8bacbd" stroke-width="4" stroke-linecap="round"/>
+        <path d="M170 18V165" stroke="#94ccdc" stroke-dasharray="4 4"/>
+        <path d="M70.96 101.57A130 130 0 0 0 269.04 101.57" fill="none" stroke="#6893a7" stroke-width="1.6"/>
+        <path d="M70.96 101.57L170 17L269.04 101.57" stroke="#426578" fill="none" stroke-dasharray="2 5"/>
+        <circle id="bell-ring" cx="170" cy="147" r="19" stroke="#fbce7d" stroke-width="2" fill="none" opacity="0"/>
+        <g id="bell-arm" transform="rotate(49.65 170 17)">
+          <path d="M170 17V147" stroke="#d0eded" stroke-width="2.2"/>
+          <circle cx="170" cy="147" r="13" fill="url(#ball-finish)" stroke="#ffdfad"/>
+          <path id="bell-arrow" d="M190 147H225M217 140L225 147L217 154" stroke="#7ff4db" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+        </g>
+        <circle cx="170" cy="17" r="5" fill="#162f40" stroke="#a7c4cf" stroke-width="2"/>
+        <text id="bell-clock" x="18" y="32" fill="#ebf7ff" font-size="18" font-weight="600" style="font-variant-numeric:tabular-nums">0,00 s</text>
+        <text id="bell-marker" x="322" y="32" fill="#aae7db" font-size="14" text-anchor="end">Hazır</text>
+      </svg>
+      <ol class="bell-log" aria-label="Zil çaldığında geçen süre ve yön">
+        <li>1. zil<strong>—</strong></li>
+        <li>2. zil<strong>—</strong></li>
+        <li>3. zil<strong>—</strong></li>
+      </ol>
+    </div>
+    <div>
+      <p id="bell-note" role="status">İlk zilde saati başlatacağız. İkinci zilde görüntü duracak. Bilye iki kez aynı yönde mi geçecek?</p>
+      <div class="bell-actions">
+        <button class="app-btn-primary" type="button" id="bell-play">Bilyeyi bırak</button>
+        <label><input id="bell-sound" type="checkbox">Zil sesi</label>
+      </div>
+      <div class="bell-check" id="bell-check" hidden>
+        <p id="bell-test">Başka bir sarkaçta ilk zilden beşinci zile kadar 6 saniye geçiyor. Bir tam salınım kaç saniye sürer?</p>
+        <div class="bell-actions" role="group" aria-labelledby="bell-test">
+          <button class="app-btn-ghost" type="button" aria-pressed="false">1,5 s</button>
+          <button class="app-btn-ghost" type="button" aria-pressed="false">3 s</button>
+          <button class="app-btn-ghost" type="button" aria-pressed="false">6 s</button>
+        </div>
+        <p id="bell-feedback" role="status"></p>
+      </div>
+    </div>
+  </section>
 
   <section class="prediction" id="sarkac-atolyesi" data-lesson-workshop aria-labelledby="trialTitle">
     <h2 id="trialTitle">İp dört kat uzarsa periyot nasıl değişir?</h2>
@@ -134,8 +230,8 @@
       <canvas id="pendulumCanvas" class="sim-canvas" width="900" height="600" role="img" aria-label="Sarkaç animasyonu: çubuğu, topu ve açıyı gösterir"></canvas>
       <canvas id="angleChart" class="chart-canvas" width="900" height="300" role="img" aria-label="Açı-zaman grafiği"></canvas>
       <div class="readouts" role="group" aria-label="Anlık simülasyon ölçümleri">
-        <div class="readout"><small>Açı θ</small><strong id="angleDisplay">0.0°</strong></div>
-        <div class="readout"><small>Açısal hız ω</small><strong id="angularVelocityDisplay">0.00 rad/s</strong></div>
+        <div class="readout"><small>Açı θ</small><strong id="angleDisplay">0,0°</strong></div>
+        <div class="readout"><small>Açısal hız ω</small><strong id="angularVelocityDisplay">0,00 rad/s</strong></div>
         <div class="readout"><small>Formül T₀ = 2π√(L/g)</small><strong id="periodDisplay">—</strong></div>
         <div class="readout is-highlight"><small>Ölçülen periyot</small><strong id="measuredDisplay">—</strong></div>
         <div class="readout"><small>Fark</small><strong id="diffDisplay">—</strong></div>
@@ -152,7 +248,7 @@
     <div class="panel" aria-label="Kontroller">
       <h2>Deney ayarları</h2>
       <div class="field">
-        <label for="lengthRange">Uzunluk L <output id="lengthOut">1.00 m</output></label>
+        <label for="lengthRange">Uzunluk L <output id="lengthOut">1,00 m</output></label>
         <input type="range" id="lengthRange" min="0.25" max="3" step="0.05" value="1">
       </div>
       <div class="field">
@@ -160,21 +256,21 @@
         <input type="range" id="angleRange" min="2" max="170" step="1" value="20">
       </div>
       <div class="field">
-        <label for="massRange">Kütle m <output id="massOut">1.0 kg</output></label>
+        <label for="massRange">Kütle m <output id="massOut">1,0 kg</output></label>
         <input type="range" id="massRange" min="0.1" max="5" step="0.1" value="1">
       </div>
       <div class="field">
-        <label for="gravitySelect">Yerçekimi g <output id="gravityOut">9.81 m/s²</output></label>
+        <label for="gravitySelect">Yerçekimi g <output id="gravityOut">9,81 m/s²</output></label>
         <select id="gravitySelect">
-          <option value="1.62">Ay · 1.62</option>
-          <option value="3.71">Mars · 3.71</option>
-          <option value="9.81" selected>Dünya · 9.81</option>
-          <option value="24.79">Jüpiter · 24.79</option>
+          <option value="1.62">Ay · 1,62</option>
+          <option value="3.71">Mars · 3,71</option>
+          <option value="9.81" selected>Dünya · 9,81</option>
+          <option value="24.79">Jüpiter · 24,79</option>
         </select>
       </div>
       <label class="check"><input type="checkbox" id="dampingCheck"> Sönüm (hava direnci) açık</label>
       <div class="field" id="dampingField" hidden>
-        <label for="dampingRange">Sönüm katsayısı b <output id="dampingOut">0.10 /s</output></label>
+        <label for="dampingRange">Sönüm katsayısı b <output id="dampingOut">0,10 /s</output></label>
         <input type="range" id="dampingRange" min="0.02" max="1" step="0.02" value="0.1">
       </div>
       <div class="row">
@@ -182,11 +278,133 @@
         <button type="button" id="resetBtn">Sıfırla</button>
         <button type="button" onclick="location.href='cift-sarkac.html'">Çift sarkaca geç</button>
       </div>
-      <p class="note">Kısayollar: <kbd>Boşluk</kbd> duraklat, <kbd>R</kbd> sıfırla. Topu sürüklediğinde sarkaç durur; bıraktığında o açıdan (en yakın tam dereceye yuvarlanarak) salınmaya başlar. Uzunluk, açı ya da yerçekimi değişince sarkaç θ₀'dan yeniden bırakılır. Model, kütlesiz ve esnemez bir çubuğun ucundaki noktasal kütledir: ipli bir sarkaçta ip 90°'nin üstünde gevşerdi, çubuk gevşemez.</p>
+      <p class="note"><kbd>Boşluk</kbd> hareketi durdurur veya sürdürür. <kbd>R</kbd> deneyi sıfırlar. Bilyeyi sürükleyip bıraktığında başlangıç açısı en yakın tam dereceye yuvarlanır. Uzunluğu, açıyı ya da yerçekimini değiştirince hareket yeniden başlar. Modelde bilye, kütlesiz ve bükülmeyen bir çubuğun ucunda. Bu sayede 90°’nin üstünde bile aynı yayı izler. İp kullansaydık bu açılardan bıraktığımızda ip gevşerdi.</p>
     </div>
   </div>
 </div>
 
+<script>
+(() => {
+  const root = document.getElementById("sarkac-gecisleri");
+  const part = id => root.querySelector("#bell-" + id);
+  const play = part("play"), sound = part("sound"), note = part("note");
+  const arm = part("arm"), arrow = part("arrow"), ring = part("ring");
+  const clock = part("clock"), marker = part("marker");
+  const log = root.querySelectorAll(".bell-log li");
+  const answers = root.querySelectorAll(".bell-check button");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const directions = ["Sağa", "Sola", "Sağa"];
+  let audio, frame, started, reached = -1, target;
+
+  // Ses açılmasa da yönü, süreyi ve geçiş sayısını okuyabilirsin.
+  function enableAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) { sound.parentElement.hidden = true; return; }
+    try {
+      audio ||= new Audio();
+      if (audio.state === "suspended") audio.resume().catch(() => { sound.checked = false; });
+    } catch {
+      sound.checked = false;
+      sound.parentElement.hidden = true;
+    }
+  }
+  sound.addEventListener("change", () => { if (sound.checked) enableAudio(); });
+  function ding() {
+    if (!sound.checked || !audio) return;
+    const t = audio.currentTime;
+    const tone = audio.createOscillator(), gain = audio.createGain();
+    tone.frequency.value = 880;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(.09, t + .006);
+    gain.gain.exponentialRampToValueAtTime(.0001, t + .34);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(t);
+    tone.stop(t + .35);
+  }
+  function show(time) {
+    // Süreyi ilk denge geçişinden say. Bilye yarım saniye sonra sağ uca varır.
+    const swing = Math.sin(Math.PI * time);
+    const angle = 49.65 * swing * (1 + .016 * (1 - swing * swing));
+    arm.setAttribute("transform", "rotate(" + (-angle) + " 170 17)");
+    const right = Math.cos(Math.PI * time) >= 0;
+    arrow.setAttribute("transform", right ? "translate(0 0)" : "translate(340 0) scale(-1 1)");
+    arrow.setAttribute("stroke", right ? "#7ff4db" : "#ffd383");
+    arrow.setAttribute("opacity", Math.min(1, 5 * Math.abs(Math.cos(Math.PI * time))));
+    clock.textContent = Math.max(0, time).toFixed(2).replace(".", ",") + " s";
+    ring.setAttribute("opacity", Math.max(0, 1 - 6 * Math.abs(time - Math.round(time))));
+    const index = Math.floor(time);
+    if (index <= reached) return;
+    reached = index;
+    const direction = directions[index];
+    marker.textContent = (index + 1) + ". zil · " + direction;
+    log[index].classList.add("heard");
+    log[index].querySelector("strong").textContent = index + " s · " + direction;
+    ding();
+  }
+  function finish() {
+    frame = null;
+    if (target === 0) {
+      play.textContent = "İkinci geçişi gör";
+      note.textContent = "İlk zil çaldı. Bilye sağa gidiyor. Saati şimdi başlattık.";
+    } else if (target === 1) {
+      play.textContent = "Bir geçiş daha izle";
+      note.textContent = "İlk zilde sağa, ikinci zilde sola. Bir saniye geçti. Bilye aynı yere geldi ama yönü değişti. İlk hareketi yeniden görmek için kaç zil daha beklemelisin?";
+    } else {
+      play.textContent = "Yeniden izle";
+      note.textContent = "Üçüncü zilde bilye yeniden sağa geçiyor. İlk iki zil arası yarım salınımdı. Bir tam salınımın süresine periyot deriz. Burada periyot 2 saniye.";
+      part("check").hidden = false;
+    }
+  }
+  function tick(now) {
+    // Yavaş karelerde ilk zili ve yön kaydını atlama.
+    const t = Math.min(target, reached + 1, (now - started) / 1000);
+    show(t);
+    if (t === target) finish();
+    else frame = requestAnimationFrame(tick);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    reached = -1;
+    for (const item of log) {
+      item.classList.remove("heard");
+      item.querySelector("strong").textContent = "—";
+    }
+    marker.textContent = "Hazır";
+    play.textContent = "Bilyeyi bırak";
+    note.textContent = "İlk iki geçişte okların yönünü karşılaştır.";
+    show(-.5);
+  }
+  play.addEventListener("click", () => {
+    if (frame != null) { reset(); return; }
+    if (reached === 2) reset();
+    if (sound.checked) enableAudio();
+    target = reached < 0 && !reduced.matches ? 1 : reached + 1;
+    if (reduced.matches) {
+      show(target);
+      finish();
+      return;
+    }
+    started = performance.now() - 1000 * Math.max(reached, -.5);
+    play.textContent = "Başa dön";
+    frame = requestAnimationFrame(tick);
+  });
+  function interrupt() { if (frame != null) reset(); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) interrupt(); });
+  reduced.addEventListener("change", interrupt);
+  if (reduced.matches) note.textContent = "Her basışında bir geçiş göreceksin. İlk zilde saati başlat. Bilye her seferinde aynı yönde mi geçiyor?";
+  const replies = [
+    "1,5 saniye, iki komşu zil arasındaki süre. Bilye bu aralıkta yön değiştirdi. Aynı yönde iki geçiş için kaç aralık gerekir?",
+    "Evet. İlk, üçüncü ve beşinci geçişler aynı yönde. Aralarında iki tam salınım var. 6 saniyeyi ikiye böldüğünde periyot 3 saniye çıkar.",
+    "6 saniye bütün ölçümün süresi. Bilye daha üçüncü zilde bir salınımı tamamlamıştı. Beşinci zilde kaç salınım yaptı?"
+  ];
+  answers.forEach((button, i) => button.addEventListener("click", () => {
+    answers.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    part("feedback").textContent = replies[i];
+  }));
+  show(-.5);
+})();
+</script>
 <script>
 (function () {
   "use strict";
@@ -238,6 +456,7 @@
     crossings: [],
     maxEnergy: 0,
   };
+  const decimal = (n, digits) => n.toFixed(digits).replace(".", ",");
   const HISTORY_SECONDS = 12;
   const DT = 1 / 240;
   let lastFrame = 0;
@@ -366,13 +585,13 @@
     state.m = Number(ui.mass.value);
     state.g = Number(ui.gravity.value);
     state.damping = ui.dampingCheck.checked ? Number(ui.damping.value) : 0;
-    ui.lengthOut.textContent = `${state.L.toFixed(2)} m`;
+    ui.lengthOut.textContent = `${decimal(state.L, 2)} m`;
     ui.angleOut.textContent = `${ui.angle.value}°`;
-    ui.massOut.textContent = `${state.m.toFixed(1)} kg`;
-    ui.gravityOut.textContent = `${state.g.toFixed(2)} m/s²`;
-    ui.dampingOut.textContent = `${Number(ui.damping.value).toFixed(2)} /s`;
+    ui.massOut.textContent = `${decimal(state.m, 1)} kg`;
+    ui.gravityOut.textContent = `${decimal(state.g, 2)} m/s²`;
+    ui.dampingOut.textContent = `${decimal(Number(ui.damping.value), 2)} /s`;
     ui.dampingField.hidden = !ui.dampingCheck.checked;
-    ui.periodDisplay.textContent = `${(2 * Math.PI * Math.sqrt(state.L / state.g)).toFixed(3)} s`;
+    ui.periodDisplay.textContent = `${decimal((2 * Math.PI * Math.sqrt(state.L / state.g)), 3)} s`;
   }
 
   function resetMotion(angleDeg) {
@@ -424,9 +643,9 @@
     for (let i = 1; i < c.length; i++) periods.push(c[i] - c[i - 1]);
     const measured = periods.slice(-3).reduce((a, b) => a + b, 0) / Math.min(3, periods.length);
     const formula = 2 * Math.PI * Math.sqrt(state.L / state.g);
-    ui.measuredDisplay.textContent = `${measured.toFixed(3)} s`;
+    ui.measuredDisplay.textContent = `${decimal(measured, 3)} s`;
     const diff = ((measured - formula) / formula) * 100;
-    ui.diffDisplay.textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} %`;
+    ui.diffDisplay.textContent = `${diff >= 0 ? "+" : "−"}%${decimal(Math.abs(diff), 2)}`;
     if (measuring) {
       if (trial.short === null) {
         trial.short = measured;
@@ -441,17 +660,17 @@
   }
 
   function updateReadouts() {
-    ui.angleDisplay.textContent = `${((state.theta * 180) / Math.PI).toFixed(1)}°`;
-    ui.omegaDisplay.textContent = `${state.omega.toFixed(2)} rad/s`;
+    ui.angleDisplay.textContent = `${decimal(((state.theta * 180) / Math.PI), 1)}°`;
+    ui.omegaDisplay.textContent = `${decimal(state.omega, 2)} rad/s`;
     const ek = kinetic(), ep = potential(), et = ek + ep;
     state.maxEnergy = Math.max(state.maxEnergy, et, 1e-9);
     const pct = (v) => `${Math.max(0, Math.min(100, (v / state.maxEnergy) * 100)).toFixed(1)}%`;
     ui.kinBar.style.width = pct(ek);
     ui.potBar.style.width = pct(ep);
     ui.totBar.style.width = pct(et);
-    ui.kinVal.textContent = `${ek.toFixed(2)} J`;
-    ui.potVal.textContent = `${ep.toFixed(2)} J`;
-    ui.totVal.textContent = `${et.toFixed(2)} J`;
+    ui.kinVal.textContent = `${decimal(ek, 2)} J`;
+    ui.potVal.textContent = `${decimal(ep, 2)} J`;
+    ui.totVal.textContent = `${decimal(et, 2)} J`;
   }
 
   /* ── Çizim ── */
@@ -563,7 +782,7 @@
 
     ctx.fillStyle = t.muted;
     ctx.textAlign = "left";
-    ctx.fillText(`L = ${state.L.toFixed(2)} m · m = ${state.m.toFixed(1)} kg · g = ${state.g.toFixed(2)} m/s²`, 12 * dpr, H - 12 * dpr);
+    ctx.fillText(`L = ${decimal(state.L, 2)} m · m = ${decimal(state.m, 1)} kg · g = ${decimal(state.g, 2)} m/s²`, 12 * dpr, H - 12 * dpr);
   }
 
   function drawChart() {
@@ -681,7 +900,7 @@
   });
   ui.angle.addEventListener("input", () => { readControls(); resetMotion(); });
   window.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, select, textarea, button")) return;
+    if (e.defaultPrevented || e.target.closest("input, select, textarea, button, summary, a, [contenteditable]")) return;
     if (e.code === "Space") { e.preventDefault(); setRunning(!state.running); }
     if (e.key === "r" || e.key === "R") { readControls(); resetMotion(); setRunning(true); }
   });
@@ -741,7 +960,7 @@
   canvas.addEventListener("pointercancel", release);
 
   window.addEventListener("resize", resize);
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(() => requestAnimationFrame(resize)).observe(canvas);
   restoreTrial();
   readControls();
   resetMotion();

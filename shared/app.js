@@ -1273,6 +1273,10 @@ window.AcelyaTouch = (function () {
     setOpen(false);
     trigger.addEventListener("click", () => setOpen(nav.hidden));
     bar.querySelector(".app-topbar-actions").prepend(trigger, nav);
+    // Menü bağlantısındaki Enter, açık dersin klavye kısayoluna gitmesin.
+    nav.addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.closest("a")) e.stopPropagation();
+    });
     nav.addEventListener("click", e => {
       if (e.target.closest("a")) setOpen(false);
     });
@@ -1299,6 +1303,15 @@ window.AcelyaTouch = (function () {
         const link = makeLink(label);
         link.href = "#" + id;
         nextLink.before(link);
+      }
+      if (document.body.classList.contains("reading-mode")) {
+        // Menüde de öğrencinin okuyacağı sırayı izle.
+        const solved = nav.querySelector('a[href="#defter-ornek"]');
+        const trial = nav.querySelector('a[href="#deney-yeni-ornek"]');
+        const activity = workshop && nav.querySelector('a[href="#' + CSS.escape(workshop.id) + '"]');
+        for (const link of [digestLink, solved, activity, trial].filter(Boolean)) {
+          nav.querySelector('a[href="#defter-sinav"]').before(link);
+        }
       }
       digestNext = event.detail.next;
       refresh();

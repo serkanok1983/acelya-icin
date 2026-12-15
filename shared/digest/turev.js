@@ -12,75 +12,82 @@ window.ACELYA_DIGEST["turev"] = {
   "minutes": 40,
   "tagline": "Bir vagonun iki fotoğrafından anlık hızına ulaş. Zaman aralığı daraldıkça tahminin ne zaman iyileştiğini, ekrandaki hesabın ne zaman bozulduğunu gözle.",
   "hook": "Raydaki vagonu tam birinci saniyede fotoğrafladın. Karede bir metre işaretinin üzerinde görünüyor. Hızını da bu kareden okuyabilir misin? Yanına biraz sonra çekilmiş ikinci bir fotoğraf koy. Fotoğraflar arasındaki süreyi kısalttığında iki konumdan hesapladığın hız nasıl değişiyor?",
-  "bigIdea": "İki ölçüm arasındaki konum farkını süreye bölmek ortalama hızı verir. İkinci ölçümü birinciye yaklaştırdığında bu oranın yaklaştığı değer varsa o andaki türevi bulursun. Grafikte aynı değişimi kesenin teğete yaklaşmasından okuyabilirsin.",
+  "bigIdea": "Vagonun konumunu zamana karşı çiz. İki noktayı birleştiren doğrunun eğimi, iki kare arasındaki ortalama hızdır. Kareleri birbirine yaklaştırınca bu eğimin bir sınır değeri varsa o andaki hızı bulursun.",
   "story": [
-    "Teğet sorusu kalkülüsten çok eskidir. 1630'larda Pierre de Fermat bir eğrinin en yüksek noktasını ve teğetini bulmak için garip bir numara kullanıyordu: bilinmeyen küçük bir <em>e</em> miktarı ekliyor, denklemi sadeleştiriyor, sonra <em>e</em>'yi siliyordu. Yöntem işliyordu ama Fermat neden işlediğini hiçbir zaman tam açıklamadı; <em>e</em> önce sıfır değildi (bölebilmek için), sonra sıfırdı (atabilmek için). Bugün bu, sayfadaki <strong>h</strong>'nin ta kendisidir.",
-    "1665 yazında veba Cambridge Üniversitesi'ni kapattı; 22 yaşındaki Isaac Newton Woolsthorpe'taki aile çiftliğine çekildi ve iki yıl içinde akıp değişen niceliklerin anlık değişim hızlarını hesaplayan bir yöntem kurdu; bu hızlara sonradan <em>fluxion</em> (akış) adını verdi. Harfin üstüne nokta koyduğu ẋ gösterimini 1690'larda benimsedi; fizikçiler zamana göre türevi bugün hâlâ böyle yazar. Ama Newton sonuçlarını yıllarca çekmecede tuttu. Gottfried Wilhelm Leibniz Paris'te aynı fikre bağımsız olarak ulaştı, 1675 sonbaharındaki notlarında bugün kullandığımız d ve ∫ işaretlerini icat etti ve 1684'te <em>Acta Eruditorum</em>'da birkaç sayfalık bir makale bastırdı: diferansiyel hesabın ilk basılı anlatımı. Sonrası çirkin bir öncelik kavgasıdır. 1712'de Royal Society'nin kurduğu komite Newton'u haklı buldu; raporun, Society'nin başkanı olan Newton tarafından bizzat yazıldığı sonradan anlaşıldı. Kavga İngiliz matematiğini Kıta Avrupası'ndan onlarca yıl kopardı.",
-    "Yöntem işliyordu ama temeli çürüktü. 1734'te Piskopos George Berkeley, <em>The Analyst</em> adlı kitapçığında alay etti: artım önce sıfır değil, sonra sıfır; bunlar 'ölmüş niceliklerin hayaletleri' değil de ne? Haklıydı. Sağlam cevap neredeyse yüz yıl sürdü. 1820'lerde Augustin-Louis Cauchy türevi, h'yi sıfır yaparak değil, fark bölümünün h sıfıra <em>yaklaşırken</em> yaklaştığı değer, yani bir <strong>limit</strong> olarak tanımladı. Karl Weierstrass 1860'larda Berlin derslerinde limiti ε ve δ harfleriyle, 'yaklaşmak' sözcüğüne bile ihtiyaç duymadan yazdı. Sayfada bir hata payı seçip 'Mutlak hata' kutusu onun altına inene kadar h'yi küçültmek, bu tanımı elle oynamaktır.",
-    "Bir videoya bakarken iki kare arasında kaç metre gidildiğini ölçebilirsin. Kameranın saniyede daha fazla kare çekmesi daha kısa sürelerde hız tahmini yapmana imkân verir. Yine de bir sınır var. Vagon tek karede bir pikselden daha az yer değiştiriyorsa iki konumu ayırt etmek zorlaşır. Sayısal hesapta da benzer bir sorun çıkıyor. Çok yakın iki değeri yuvarlayıp birbirinden çıkardığında geriye kalan basamaklarda ölçmek istediğin küçük değişim kaybolabilir. Atölyede aralığı gittikçe küçülterek bu etkinin başladığı yeri arayacaksın."
+    "Rayın yanına her metreye bir işaret koyduğunu düşün. Birinci saniyede vagon 1 metre, ikinci saniyede 4 metre işaretinde. Bir saniyede üç metre ilerlemiş. Peki aradaki her anda aynı hızla mı gidiyordu?",
+    "Kameranın bir buçuk saniyede çektiği kareyi aç. Vagon 2,25 metrede. İlk yarım saniyede 1,25 metre, sonraki yarım saniyede 1,75 metre ilerlemiş. Eşit sürelerde farklı yollar aldığına göre tek bir ortalama, hareketin ayrıntılarını gizliyor.",
+    "Birinci saniyeye daha yakın bir kare seçseydin o andaki hız için nasıl bir tahminde bulunurdun? Aynı soruyu grafiğe de sorabilirsin. Bir noktayı yerinde tut. İkinci noktayı birinciye yaklaştırırken aralarından geçen doğrunun nasıl döndüğünü izle."
   ],
   "core": [
     {
-      "heading": "İki fotoğraftan geçen doğru",
-      "body": "İlk fotoğrafı a saniyede, diğerini h saniye sonra çek. Konum s(t) = t² ise iki kare arasında (a + h)² − a² = 2ah + h² metre yol var. Bunu h’ye bölünce ortalama hız 2a + h çıkar. Örneğin a = 1 ve h = 0,25 ise 0,5625 metreyi çeyrek saniyede geçtin. Hızın ortalaması 2,25 m/s. İlk kareyi yarım saniyeye çekersen aynı süre aralığında ortalama 1,25 m/s’ye iner. Grafikte iki konumu birleştiren doğruya <strong>kesen</strong> denir. Doğrunun düşeydeki değişimini yataydaki değişimine bölersen az önce raydan bulduğun hızı elde edersin.",
-      "formula": "D<sub>h</sub> = [f(a+h) − f(a)] / h",
-      "formulaNote": "h sıfırdan farklıyken ifadeyi sadeleştir. 2a + h ifadesi h sıfıra yaklaşırken 2a’ya gider. İlk kesirde doğrudan h = 0 yazmak ise 0/0 verir."
+      "heading": "İki kare arasındaki hız",
+      "body": "Konumun metre cinsinden değeri, saniye cinsinden zamanın karesi olsun. Bunu s(t) = t² diye yazarız. Kronometre 1 saniye gösterdiğinde vagon 1 metreye, 1,5 saniye gösterdiğinde 2,25 metreye ulaşır. Konum farkını süreye bölersen <strong>ortalama hızı</strong> bulursun.",
+      "formula": "(2,25 − 1) / (1,5 − 1) = 2,5 m/s",
+      "formulaNote": "Grafikte bu iki noktadan geçen doğruya kesen denir. Düşeydeki 1,25 metrelik değişimi yataydaki 0,5 saniyeye böldük. Bulduğumuz hız aynı zamanda kesenin eğimi."
     },
     {
-      "heading": "Limit: h'yi sıfır yapmadan sıfıra götürmek",
-      "body": "h = 0 koyarsan 0/0 çıkar; hiçbir şey söylemez. Numara şu: önce h ≠ 0 iken sadeleştir, sonra h'yi küçült. f(x) = x², a = 1 için pay (1 + h)² − 1 = 2h + h²'dir; h'ye bölünce 2 + h kalır ve h küçüldükçe 2'ye yerleşir: f′(1) = 2. Aynı açılım her kuvvette işler: (a + h)ⁿ − aⁿ = n·aⁿ⁻¹·h + (h² ve daha yüksek kuvvetli terimler), bu yüzden (xⁿ)′ = n·xⁿ⁻¹. 'Yerleşmek' sözcüğünün kesin anlamı <strong>ε–δ tanımıdır</strong>: her ε &gt; 0 için öyle bir δ &gt; 0 bulunur ki 0 &lt; |h| &lt; δ olan her h'de |D<sub>h</sub> − L| &lt; ε olur. Yani hangi hata payını istersen iste, h'yi yeterince küçük tutarak o payın içine girersin. x² için |D<sub>h</sub> − 2| = |h| olduğundan δ = ε yeter. Sayfadaki 'Mutlak hata' kutusu, tanımdaki |D<sub>h</sub> − L|'nin kendisidir.",
-      "formula": "f′(a) = lim<sub>h→0</sub> [f(a+h) − f(a)] / h",
-      "formulaNote": "0 < |h| koşulu önemlidir: limit h = 0'daki değere hiç bakmaz, zaten orada tanımsızdır. Limit var ve sonlu bir sayıysa f, a'da türevlenebilir denir."
+      "heading": "İki kareyi yaklaştırınca",
+      "body": "İkinci kareyi ilkinden h saniye sonra çek. Vagonun konumu (1 + h)² metreye ulaşır. İlk konum olan 1’i çıkarınca 2h + h² kalır. İki terimde de h çarpanı var. Süre sıfırdan farklı olduğu için h ile sadeleştirebilirsin.",
+      "formula": "[(1 + h)² − 1] / h = (2h + h²) / h = 2 + h",
+      "formulaNote": "Aralık 0,1 saniyeyse ortalama hız 2,1 m/s. Aralık 0,01 saniyeye indiğinde 2,01 m/s bulursun. Her adımda 2 m/s’ye ne kadar yaklaştığını h’den okuyabilirsin.",
+      "further": "İlk kareyi a saniyede çekersen (a + h)² − a² = 2ah + h² olur. Süreye böldüğünde 2a + h kalır. Aynı hesap, başlangıç anını 0,5 saniye seçtiğinde neden 1 m/s’ye yaklaştığını da açıklar.",
+      "more": "İlk kareyi başka bir anda çekersek"
     },
     {
-      "heading": "Türevlenebilirlik: süreklilik yetmez",
-      "body": "Türev için fark bölümünün limiti var ve sonlu olmalıdır. |x| fonksiyonu 0'da kopmaz ama köşelidir: sağdan her fark bölümü +1, soldan −1'dir. İki <strong>tek yanlı türev</strong> farklı olduğu için türev yoktur. √x ise 0'da dikleşir: fark bölümü √h/h = 1/√h, h → 0'da sınırsız büyür; teğet dikeydir ve eğimi bir sayı değildir. Ters yön her zaman doğrudur: a'da türevlenebilen fonksiyon a'da süreklidir, çünkü f(a + h) − f(a) = D<sub>h</sub>·h → f′(a)·0 = 0. Süreklilik gereklidir ama yeterli değildir. En uç örnek, her yerde sürekli olup hiçbir noktada türevi olmayan Weierstrass fonksiyonudur.",
-      "formula": "f′(a) var ⇔ lim<sub>h→0⁻</sub> D<sub>h</sub> = lim<sub>h→0⁺</sub> D<sub>h</sub> ve bu ortak değer sonlu",
-      "formulaNote": "|x| için 0'da sol limit −1, sağ limit +1. Merkezi fark ikisinin ortalamasını, yani 0'ı verir; bu yüzden köşeyi göremez."
+      "heading": "İki yönden tek bir değere",
+      "body": "İkinci kareyi daha erken bir andan seçmek için h’ye negatif değer ver. Örneğin h = −0,1 için eğim 1,9 çıkar. Birinci saniyeye iki yandan yaklaştığında da eğimin <strong>limiti</strong> 2 olur. Bu, konumun o andaki <strong>türevi</strong> ve grafiğin o noktadaki teğetinin eğimidir.",
+      "formula": "f′(a) = lim<sub>h→0</sub> [f(a + h) − f(a)] / h",
+      "formulaNote": "Burada f ölçülen büyüklüğü, a seçtiğin anı, h ise ona göre zaman farkını gösterir. İki farklı kare kullandığın sürece h sıfır olmaz.",
+      "further": "Fark bölümünü Dₕ diye yazalım. Limitin L olması, seçtiğin her ε > 0 hata payı için bir δ > 0 bulabilmen demektir. 0 < |h| < δ olan her h için |Dₕ − L| < ε olmalıdır. Vagon örneğinde |Dₕ − 2| = |h| olduğundan δ = ε yeter.",
+      "more": "Hata payı ile limitin kesin tanımı"
     },
     {
-      "heading": "Taylor'ın merceği: kesme hatası nereden gelir?",
-      "body": "Eğim üçgeni küçülünce sayfada bir Büyüteç açılır; h her yarılandığında büyütme iki katına çıkar ve pencerede eğri, kesen ve teğet giderek tek bir doğruya kaynaşır. Pürüzsüz bir eğri yakından bakınca doğrudur. Ne kadar doğru olduğunu Taylor açılımı söyler: f(a + h) = f(a) + f′(a)·h + f″(a)·h²/2 + f‴(a)·h³/6 + …. İlk iki terim teğet doğrusudur; gerisi fark bölümünün <strong>kesme hatası</strong>nı üretir. İleri farkta f(a)'yı çıkarıp h'ye bölünce hata f″(a)·h/2 + … olur: h on kat küçülürse hata on kat küçülür. Merkezi farkta f(a + h) − f(a − h) farkında çift kuvvetli terimler birbirini götürür ve hata f‴(a)·h²/6 + … olur: on kat küçük h, yüz kat küçük hata. eˣ'te ileri farktan merkezi farka geçince log–log grafikteki kehribar kesikli çizginin eğimi 1'den 2'ye döner. x²'de f‴ = 0 olduğu için merkezi farkın kesme hatası hiç yoktur; tam aritmetikte her h ile 2a'yı verir. Ana grafiğin altındaki şerit bunu bütün x'ler için gösterir: ileri farkın D<sub>h</sub>(x) = 2x + h doğrusu f′(x) = 2x'in h kadar üstünden gider, merkezi farka geçince ikisi çakışır.",
-      "formula": "D<sub>h</sub><sup>ileri</sup> − f′(a) ≈ f″(a)·h/2,   D<sub>h</sub><sup>merkezi</sup> − f′(a) ≈ f‴(a)·h²/6",
-      "formulaNote": "Hata h üzeri p ile orantılıysa p, yöntemin mertebesidir: ileri fark birinci, merkezi fark ikinci mertebedendir. f″(a) = 0 olan yerde (sin x, a = 0) ileri fark da ikinci mertebeye çıkar."
+      "heading": "Eğimler buluşmazsa",
+      "body": "Başka bir oyuncak saniyede bir metre sabit süratle gidiyor. Birinci saniyede bir işaretin önünden geçiyor. Bu kez işarete uzaklığı ölç. Uzaklık önce saniyede bir metre azalır, ardından aynı hızla artar. Grafik kesintisizdir ama dönüş noktasında keskin bir köşe vardır.",
+      "formula": "Uzaklık = |t − 1|",
+      "formulaNote": "Soldan gelen eğim −1, sağdan gelen +1. Ortak bir limit oluşmadığı için uzaklığın o anda türevi yoktur. Oyuncağın kendisi ise aynı yönde ilerlemeyi sürdürür.",
+      "further": "İki yandaki ölçümleri tek bir doğruyla birleştirmek köşeyi gizleyebilir. Merkezî fark [f(a + h) − f(a − h)] / (2h), eşit uzaklıklar için sıfır çıkar. Türevin varlığını sınamak için iki yönü ayrı ayrı kontrol et. Limitin sonlu olması da gerekir. √x için sıfırın sağındaki fark bölümü 1/√h olur ve sınırsız büyür.",
+      "more": "Merkezî fark köşeyi nasıl gizler?"
     },
     {
-      "heading": "Kayan nokta: h'yi fazla küçültmenin bedeli",
-      "body": "Çift duyarlıklı <strong>kayan nokta</strong> aritmetiği (IEEE 754) her sayıyı 53 ikili basamağa yuvarlar. 1'den büyük ilk sayı 1 + ε'dur, ε = 2<sup>−52</sup> ≈ 2.2·10<sup>−16</sup>: her değer yaklaşık 16 anlamlı basamak taşır ve dört işlemin her biri bağıl olarak en çok ε/2 yanılır. h küçükken f(a + h) ile f(a) ilk basamaklarında aynıdır; çıkarınca ortak basamaklar silinir, geriye yuvarlama kırıntıları kalır. Buna <strong>anlamlı basamak kaybı</strong> denir. Kırıntı yaklaşık ε·|f(a)| büyüklüğündedir ve h'ye bölünür: yuvarlama hatası ≈ ε·|f(a)|/h, h küçüldükçe büyür. Toplam hata bir bütçedir: h küçüldükçe kesme payı azalır, yuvarlama payı artar. İleri farkta |f″|·h/2 + ε·|f|/h toplamı h* = √(2ε·|f|/|f″|) civarında en küçüktür; |f| ile |f″| 1 mertebesindeyse h* ve en iyi hata √ε ≈ 10<sup>−8</sup> mertebesindedir: 16 basamağın yarısı gider. Merkezi farkta en iyi adım ∛ε ≈ 10<sup>−5</sup>, en iyi hata ε<sup>2/3</sup> ≈ 10<sup>−11</sup> mertebesindedir.",
-      "formula": "E(h) ≈ |f″(a)|·h/2 + ε·|f(a)|/h  ⇒  h* = √(2ε·|f(a)| / |f″(a)|)",
-      "formulaNote": "Sayfa yuvarlama payını ε·(|f(a)| + |a·f′(a)|)/|h| ile tahmin eder (merkezi farkta bunun yarısı); ikinci terim a + h toplamının kendi yuvarlamasıdır. Kırmızı kesikli çizgi bu tahmin, noktalı dikey çizgi h*'tır."
+      "heading": "Kamera ve bilgisayar ne kadarını ayırt edebilir?",
+      "body": "Vagon iki kare arasında bir pikselden az ilerlediğinde yerini ölçmek zorlaşır. Bilgisayar da konumları sınırlı sayıda basamakla tutar. İki konum aynı sayıya yuvarlanırsa hesaplanan fark sıfır çıkar. Bu yüzden aralığı daha da küçültmek hız tahminini bazen kötüleştirir.",
+      "formula": "Mutlak hata = |hesaplanan eğim − gerçek türev|",
+      "formulaNote": "Örneğin gerçek hız 2 m/s iken 1,99 m/s ve 2,01 m/s tahminlerinin mutlak hatası aynıdır. İkisi de gerçek değerden 0,01 m/s uzakta.",
+      "further": "Yeterince düzgün eğrilerde Taylor açılımı, ileri farkın ilk hata terimini f″(a)h/2 olarak verir. Merkezî farkta çift kuvvetli terimler birbirini götürür ve ilk hata terimi f‴(a)h²/6 olur. Bu terimler sıfırdan farklıysa adımı on kat küçültmek kesme hatasını sırasıyla yaklaşık on ve yüz kat azaltır. Çok küçük adımlarda yuvarlama baskın hâle gelebilir.",
+      "more": "Taylor açılımı ile hata tahmini"
     }
   ],
   "lab": {
-    "intro": "Önce x² ve ileri farkı seç. <strong>Nokta a</strong> sürgüsü ilk fotoğrafın zamanını belirlesin. 0 ile 2 arasında bir değer seçince vagonun konumu ve hızı görünür. <strong>Hızdan yolu bul</strong> bağlantısıyla aynı anı integral dersinde aç. Döndüğünde h’yi küçült. Kesenin eğimiyle tam türev arasındaki farkı grafikte göremediğin anda bile sayı kutularında ölçebiliyor musun?",
+    "intro": "Önce x² ve ileri farkı seç. <strong>Nokta a</strong> ilk karenin zamanını, <strong>Adım |h|</strong> iki kare arasındaki süreyi belirler. İkinci kareyi yaklaştır. Kesen ile teğeti gözle ayırt edemediğin anda mutlak hata kutusunda hâlâ bir fark görüyor musun?",
     "experiments": [
       {
         "title": "x²'de kesen eğimi tam 2 + h, sonra bir sürpriz",
         "predict": "İlk kare birinci saniyede. Sonraki kareyi 0,5 saniye yerine 0,1 saniye sonra çekersen ortalama hızdaki hata kaç kat küçülür? h çok küçükken de aynı düzeni görmeyi bekler misin?",
-        "do": "Açılış ayarında (x², ileri fark, a = 1.00) <strong>Adım |h|</strong> kaydırıcısını 0.5, 0.1 ve 0.01'e getir; her seferinde <strong>Kesen eğimi D<sub>h</sub></strong> ve <strong>Mutlak hata</strong> kutularını oku, sonra <strong>h &lt; 0</strong>'ı seç. Ardından <strong>h &gt; 0</strong>'a dönüp |h| = 10<sup>−8</sup>'i dene, sonra aynı |h| ile bir kez daha h &lt; 0'ı seç. En son <strong>Sıfırla</strong>'ya, sonra <strong>h → 0</strong>'a bas ve on saniye hata grafiğini izle.",
-        "observe": "2.50000000000000, 2.10000000000000 ve 2.01000000000000; h = −0.5'te 1.50000000000000. Hata iki yanda da tam |h|. 10<sup>−8</sup>'de okuma 1.99999998784506: 2'nin altında, hata 1.22·10<sup>−8</sup>. h = −10<sup>−8</sup>'de ise 1.99999999894729, hata on bir kattan fazla küçük (1.05·10<sup>−9</sup>): kırıntının büyüklüğü h'nin işaretine bile bağlıdır. «h → 0»'da hata h = 1.49·10<sup>−8</sup>'e kadar h'ye eşittir; bir sonraki yarılamada (h ≈ 7.45·10<sup>−9</sup>) D<sub>h</sub> tam 2.00000000000000 olur, hata 0'a düşer ve noktalar grafiğin tabanında üçgenlere dönüşür.",
-        "explain": "[(1+h)² − 1]/h = 2 + h, yani |D<sub>h</sub> − 2| = |h|: ε–δ tanımında δ = ε yeter. 10<sup>−8</sup> ikili sistemde tam yazılamaz; 1 + h toplamı ve kare alma 10<sup>−16</sup> mertebesinde yuvarlanır, h'ye bölününce bu kırıntı 10<sup>−8</sup>'e büyür. «h → 0» ise ikinin tam kuvvetlerini kullanır: 1 + h tam yazılır, h² ise 1'in yanındaki en küçük basamağın (2<sup>−52</sup>) yarısından küçülünce saklanamaz. Bilgisayar (1+h)²'yi 1 + 2h yapar; yani limitin yaptığını yapar."
+        "do": "x² ve <strong>İleri fark</strong> ile a = 1 noktasında başla. <strong>Adım |h|</strong> değerini sırayla 0,5, 0,1 ve 0,01 yap. Eğimle mutlak hatayı oku. Sonra h’nin işaretini değiştir. Son olarak |h| = 10⁻⁸ ile iki işareti tekrar dene.",
+        "observe": "İlk üç eğim 2,5, 2,1 ve 2,01. İlk aralığı beş kat daraltınca hata da beş kat küçülüyor. h = −0,01 seçersen eğim 1,99 olur. |h| = 10⁻⁸ düzeyinde ise iki yöndeki hataların birbirinden farklı olduğunu görebilirsin.",
+        "explain": "Kâğıt üzerinde eğim 2 + h olduğu için hata her iki yönde de |h| kadardır. Bilgisayarda 1 + h ve karesi sınırlı basamakla saklanır. Çıkarma işleminden sonra kalan küçük yuvarlama payı h’ye bölünürken büyür."
       },
       {
         "title": "(sin h)/h → 1: tek yanlı formül, ikinci mertebe",
-        "predict": "sin x için a = 0'da teğetin eğimi cos 0 = 1'dir; ileri fark burada (sin h)/h olur. Bu oran 1'in üstünde mi kalır, altında mı? h on kat küçülünce hata kaç kat küçülür? Çok küçük h'de hata yeniden büyür mü?",
-        "do": "<strong>Fonksiyon f(x)</strong> menüsünden sin x seç ve <strong>Nokta a</strong>'yı 0.00'a getir. |h| = 1, 0.1, 0.01, 10<sup>−3</sup> ve 10<sup>−4</sup>'ü dene, bir kez de h &lt; 0'ı seç. Sonra <strong>Tüm h değerlerini tara</strong>'ya bas ve |h|'yi 10<sup>−8</sup>'e indir.",
-        "observe": "0.841470984807897, 0.998334166468282, 0.999983333416666, 0.999999833333342, 0.999999998333333: hep 1'in altında. Hatalar 0.159, 0.00167, 1.67·10<sup>−5</sup>, 1.67·10<sup>−7</sup>, 1.67·10<sup>−9</sup>: her on katta yüz kat düşüş. h &lt; 0 aynı sayıları verir. |h| ≤ 2·10<sup>−8</sup> için okuma tam 1.00000000000000; tarama eğrisi tabana iner ve bir daha kalkmaz. Kırmızı yuvarlama çizgisi ve h* çizgisi hiç çıkmaz.",
-        "explain": "sin h = h − h³/6 + … olduğundan (sin h)/h = 1 − h²/6 + …: hata h²/6. sin″(0) = 0 olduğu için ileri farkın h'li terimi kaybolur, tek yanlı formül bile ikinci mertebeden davranır. Yuvarlama da büyümez: sin 0 tam sıfırdır, birbirine yakın iki sayı çıkarılmaz. h²/6 yaklaşık 10<sup>−16</sup>'nın altına inince sin h, h'nin kendisine yuvarlanır ve oran tam 1 olur. Bu limit, (sin x)′ = cos x kuralının temel taşlarından biridir."
+        "predict": "Açı radyan cinsinden veriliyor. sin x eğrisinin sıfırdaki teğetinin eğimi 1. Adımı on kat küçülttüğünde (sin h) / h oranının 1’e uzaklığı da on kat mı küçülür?",
+        "do": "<strong>İleri fark</strong> ile sin x seç ve a = 0 yap. h değerini 1, 0,1 ve 0,01 olarak değiştir. İki küçük adımın mutlak hatalarını karşılaştır. Sonra h’nin işaretini değiştir.",
+        "observe": "Eğimler yaklaşık 0,84147, 0,99833 ve 0,99998. Son iki adımın hataları yaklaşık 0,00167 ve 0,0000167. Adımı on kat küçültmek hatayı yaklaşık yüz kat azaltıyor. İşaret değişince sonuç aynı kalıyor.",
+        "explain": "Sıfıra yakınken sin h ≈ h − h³/6 olur. h’ye bölünce ilk düzeltme −h²/6 çıkar. Bu terimde h’nin karesi bulunduğundan hata yaklaşık h² ile orantılıdır. İşareti ters çevirince hem sin h hem de h işaret değiştirdiğinden oran korunur."
       },
       {
         "title": "Daha küçük h, daha kötü cevap: eˣ'te iki hata yarışır",
-        "predict": "eˣ için a = 1'de tam türev e = 2.71828182845905'tir. İleri farkla |h| = 10<sup>−4</sup>, 10<sup>−8</sup> ve 10<sup>−12</sup>'den hangisi en küçük hatayı verir? Merkezi farka geçince en iyi h büyür mü, küçülür mü?",
-        "do": "eˣ seç ve <strong>Sıfırla</strong>'ya bas: a = 1.00 ve h = +1 olur, tarama kapanır, fark bölümü ileri fark kalır. |h|'yi 10<sup>−1</sup>'den 10<sup>−12</sup>'ye on katlık adımlarla indir, her adımda <strong>Mutlak hata</strong>'yı yaz; sonra <strong>Tüm h değerlerini tara</strong>'ya bas. Tarama açık kalsın: <strong>Fark bölümü</strong> menüsünden <strong>Merkezi fark</strong>'ı seçince eğri kendiliğinden yeniden çizilir. On katlık adımları bir kez daha dene.",
-        "observe": "İleri fark: 0.141, 0.0136, 0.00136, … 1.36·10<sup>−6</sup> (10<sup>−6</sup>) ve en iyisi 6.60·10<sup>−9</sup> (10<sup>−8</sup>); sonra hata büyür: 2.15·10<sup>−7</sup> (10<sup>−9</sup>), 3.26·10<sup>−5</sup> (10<sup>−11</sup>), 0.000432 (10<sup>−12</sup>). Tarama bir V çizer; dibi, noktalı h* ≈ 2.9·10<sup>−8</sup> çizgisinin yanındadır. Merkezi fark: 0.00453, 4.53·10<sup>−5</sup>, 4.53·10<sup>−7</sup>, 4.53·10<sup>−9</sup> ve en iyisi 5.86·10<sup>−11</sup> (10<sup>−5</sup>), yüz kat daha iyi; dip h* ≈ 8.9·10<sup>−6</sup>'ya kayar. 10<sup>−6</sup>'da hata 1.63·10<sup>−10</sup>'a çıkar, 10<sup>−7</sup>'de şans eseri yine 5.86·10<sup>−11</sup> olur, sonra hızla büyür.",
-        "explain": "V'nin sağ kolu kesme hatasıdır: ileri farkta ≈ (e/2)·h, eğim 1; merkezi farkta ≈ (e/6)·h², eğim 2. Sol kol yuvarlamadır: f(a+h) ile f(a)'nın ortak basamakları çıkarmada silinir, kalan 10<sup>−16</sup> mertebesindeki kırıntı h'ye bölünür ve h küçüldükçe büyür. Dip, iki kolun kesiştiği yerdir: tek yanlı farkta h* ∝ √ε, merkezi farkta ∝ ∛ε. Sol koldaki noktalar dağınıktır: kırıntılar bazen birbirini götürür, bu yüzden şans eseri iyi çıkan h'ler olur (ileri farkta 2·10<sup>−9</sup> de 6.60·10<sup>−9</sup> verir). Kırmızı çizgi yuvarlama payının kaba bir üst tahminidir; sol koldaki noktalar onun altında saçılır."
+        "predict": "eˣ eğrisinde a = 1 için tam türev e ≈ 2,71828. İleri farkta 10⁻⁴, 10⁻⁸ ve 10⁻¹² adımlarından hangisi en küçük hatayı verir? Merkezî farkta aynı adımı mı seçersin?",
+        "do": "eˣ seç, a = 1 ve h &gt; 0 ayarlarını kontrol et. <strong>İleri fark</strong> ile üç adımı dene. <strong>Tüm h değerlerini tara</strong> düğmesine bas. Sonra <strong>Merkezi fark</strong> seç ve hata eğrisinin en alçak bölümünün nasıl kaydığına bak.",
+        "observe": "İleri farkta üç hata sırasıyla yaklaşık 0,000136, 0,0000000066 ve 0,000432. En küçük adım en büyük hatayı verdi. Merkezî farkta hata eğrisinin alçak bölümü yaklaşık 10⁻⁵ çevresine kayar.",
+        "explain": "Adım büyükken kesenin eğimi teğetin eğiminden uzaktır. Adım çok küçükken birbirine yakın iki yuvarlanmış değerin farkı güvenilirliğini yitirir. Merkezî fark eğrinin iki yanından bilgi aldığı için daha geniş bir aralıkta da iyi bir yaklaşım verebilir."
       },
       {
         "title": "Köşe ve dikey teğet: türevin olmadığı yerler",
-        "predict": "|x| için a = 0'da ileri fark h &gt; 0 iken kaç verir, h &lt; 0 iken kaç? Merkezi fark kaç verir ve o sayı türev midir? √x için a = 0'da h küçüldükçe kesenin eğimi ne olur?",
-        "do": "|x| seç, <strong>Nokta a</strong>'yı 0.00 yap ve <strong>Fark bölümü</strong> menüsünden <strong>İleri fark</strong>'a dön. |h| = 0.001 ve 10<sup>−12</sup> için h &gt; 0 ve h &lt; 0'ı dene; sonra <strong>Geri fark</strong>'a ve <strong>Merkezi fark</strong>'a geç. Son olarak √x seç (a = 0 kaydırıcının sol ucudur), farkı yeniden <strong>İleri fark</strong> yap, <strong>h &gt; 0</strong>'ı seç ve |h|'yi 1, 0.01, 10<sup>−4</sup>, 10<sup>−6</sup> yap; bir kez de h &lt; 0'ı seç.",
-        "observe": "İleri fark h &gt; 0'da 1.00000000000000, h &lt; 0'da −1.00000000000000, |h| ne olursa olsun. Geri fark tersini verir, merkezi fark her h için 0. Tam türev kutusu 'yok (sol türev −1, sağ türev +1)' yazar; grafikte eğimi −1 ve +1 olan iki kesikli doğru çıkar. √x'te D<sub>h</sub> = 1, 10, 100, 1000; tam türev 'yok: dikey teğet (+∞)', h &lt; 0'da ise 'tanımsız'.",
-        "explain": "Türev için sağdan ve soldan gelen fark bölümleri aynı sayıya gitmelidir; |x|'te biri +1'de, öteki −1'de takılı kalır. Merkezi fark ileri ve geri farkın ortalamasıdır: (1 + (−1))/2 = 0. Bu 0 bir eğim değil, köşeyi gizleyen bir ortalamadır. √x'te D<sub>h</sub> = √h/h = 1/√h, h → 0'da sınırsız büyür: teğet dikeydir, eğimi bir sayı değildir. İki fonksiyon da 0'da süreklidir; süreklilik türev için yetmez."
+        "predict": "|x| eğrisinin köşesinde, h’nin işaretini değiştirirsen eğim nasıl değişir? √x grafiğinde sıfıra sağdan yaklaşırsan eğim sonlu bir sayıya yaklaşır mı?",
+        "do": "|x| seçip a = 0 yap. <strong>İleri fark</strong> ile h’nin iki işaretini dene. Sonra <strong>Merkezi fark</strong> seç. Son olarak √x eğrisinde a = 0, ileri fark ve h &gt; 0 ile 1, 0,01, 10⁻⁴ ve 10⁻⁶ adımlarını dene.",
+        "observe": "|x| için eğimler solda −1, sağda +1. Merkezî fark 0 gösteriyor. √x eğrisinde sağdaki eğimler ise sırasıyla 1, 10, 100 ve 1000.",
+        "explain": "|x| için iki yönün eğimleri farklıdır. Simetrik iki noktayı seçmek bu farkı gizler. √x için eğim √h / h = 1 / √h olur. h sıfıra yaklaşırken eğim sınırsız büyür ve sıfırda dikey bir teğet oluşur."
       }
     ]
   },
@@ -90,42 +97,40 @@ window.ACELYA_DIGEST["turev"] = {
       "body": "Konum t² iken birinci saniyenin iki yanından eşit aralıklarla fotoğraf çek. 0,5 ve 1,5 saniyelerdeki konumlar 0,25 ve 2,25 metre. Aralarında bir saniye var. Bulduğun 2 m/s, tam ortadaki anlık hızla aynı. Bu eşitliğin kübik eğride de sürüp sürmediğini merkezî farkla dene."
     },
     {
-      "title": "175 milyar türev, hiçbiri fark bölümüyle değil",
-      "body": "2020'de tanıtılan GPT-3 dil modelinin 175 milyar ayarlanabilir sayısı vardı; eğitimin her adımı, hatanın bu sayıların her birine göre türevini istiyordu. Fark bölümüyle bu, her adımda modeli 175 milyar kez daha çalıştırmak demekti ve her türev bu sayfadaki kesme–yuvarlama ikilemine takılırdı. Bunun yerine <strong>geri yayılım</strong> kullanıldı: zincir kuralını hesabın sonundan başına doğru uygular ve bütün türevleri, modeli birkaç kez çalıştırma maliyetiyle, yalnızca yuvarlama hatasıyla verir. Bu ters yönlü otomatik türevin ilk yayımlanmış tarifi, Seppo Linnainmaa'nın 1970'te Helsinki'de yazdığı yüksek lisans tezindedir; tezin konusu, bir algoritmada biriken yuvarlama hatasıydı."
+      "title": "Bir hesapta çok sayıda eğim",
+      "body": "Bir modelin tahmini, çok sayıda ayara bağlı olabilir. Her ayarı tek tek değiştirip sonucu yeniden hesaplamak pahalıdır. <strong>Geri yayılım</strong>, hesap boyunca kullanılan işlemlerin türevlerini zincir kuralıyla sondan başa birleştirir. Böylece bir hatanın her ayara ne kadar duyarlı olduğunu bulabilirsin."
     },
     {
-      "title": "Her yerde sürekli, hiçbir yerde türevlenemez",
-      "body": "18 Temmuz 1872'de Karl Weierstrass, Berlin'deki Prusya Bilimler Akademisi'nde grafiği hiç kopmayan ama hiçbir noktasında teğeti olmayan bir fonksiyon sundu: W(x) = Σ aⁿ·cos(bⁿπx), 0 &lt; a &lt; 1, b tek tamsayı ve ab &gt; 1 + 3π/2. Ne kadar yakınlaştırırsan yakınlaştır eğri düzleşmez, her ölçekte yeniden titrer; sayfadaki Büyüteç'in gösterdiğinin tam tersi. Bu, kamuya sunulan ilk örnekti; Bolzano'nunki gibi daha eskileri kâğıtlarda kalmıştı. Charles Hermite 1893'te Stieltjes'e yazdığı bir mektupta 'türevi olmayan sürekli fonksiyonların bu acıklı belasından dehşet ve korkuyla yüz çeviriyorum' dedi. Bugün o 'bela', Brown hareketinin ve fraktalların matematiğidir."
+      "title": "Her ölçekte yeni ayrıntı",
+      "body": "x² eğrisine yeterince yakından baktığında teğetiyle neredeyse çakışır. Weierstrass fonksiyonunda ise yakınlaştıkça yeni dalgalanmalar görürsün. Grafik her noktada süreklidir ama hiçbir noktada sonlu bir türevi yoktur. Tek bir köşe, sürekli bir grafiğin türevsiz kalmasının yalnızca bir örneğidir."
     }
   ],
   "worked": {
-    "title": "İki yandan ölçmek neden daha iyi sonuç verir?",
-    "prompt": "Üç kez sürekli türevlenebilir bir f için merkezî farktaki kesme hatasının f‴(ξ)·h²/6 biçiminde olduğunu göster. İleri farkla karşılaştır. eˣ için a = 1 ve h = 0,01 seçip iki hatayı tahmin et. Bağıl duyarlık ε ≈ 2,2 × 10<sup>−16</sup> ise merkezî farktaki toplam hatayı en küçük yapan adımı ve hata büyüklüğünü bul.",
+    "title": "İkinci saniyede hız ne kadar?",
+    "prompt": "Vagonun konumu s(t) = t² metre. İkinci saniyenin 0,1 saniye öncesindeki ve sonrasındaki karelerden iki ayrı hız tahmini yap. Sonra anlık hızı bul.",
     "steps": [
-      "Taylor'ı iki yana kalanlı yaz: f(a ± h) = f(a) ± f′(a)·h + f″(a)·h²/2 ± f‴(ξ<sub>±</sub>)·h³/6. Çıkarınca f(a) ile f″ terimleri götürür: f(a+h) − f(a−h) = 2f′(a)·h + [f‴(ξ<sub>+</sub>) + f‴(ξ<sub>−</sub>)]·h³/6. 2h'ye böl; f‴ sürekli olduğu için iki değerin ortalaması aradaki bir f‴(ξ)'ye eşittir: D<sub>h</sub> − f′(a) = f‴(ξ)·h²/6, ξ ∈ (a − h, a + h).",
-      "İleri farkta tek taraf vardır ve f″ terimi kalır: D<sub>h</sub> − f′(a) = f″(ξ)·h/2. Biri h ile, öteki h² ile küçülür. Sınama: x³'te f‴ = 6 sabittir, merkezi farkın hatası tam h²'dir. Sayfada x³, a = 1, merkezi farkla h = 0.1 → 3.01000000000000, h = 0.01 → 3.00010000000000; aynı h'lerde ileri fark 3.31000000000000 ve 3.03009999999999 gösterir (tam değer 3 + 3h + h² = 3.0301; son basamaktaki fark yuvarlamadır).",
-      "eˣ, a = 1: f″ = f‴ = e ≈ 2.718. h = 0.01'de ileri hata ≈ (2.718/2)·0.01 ≈ 0.0136, merkezi hata ≈ (2.718/6)·10<sup>−4</sup> ≈ 4.53·10<sup>−5</sup>. Sayfa ikisini de aynen gösterir: 0.0136 ve 4.53·10<sup>−5</sup>. Aynı h ile merkezi fark yaklaşık 300 kat daha isabetlidir.",
-      "Yuvarlamayı ekle: f(a ± h) değerleri ε·|f| mertebesinde yanılır, a ± h toplamları da yuvarlanır. Sayfanın modeli merkezi farkta bu payı ε·(|f(a)| + |a·f′(a)|)/(2h) alır; eˣ ve a = 1 için e·ε/h. Toplam: E(h) ≈ (e/6)·h² + e·ε/h. Türevi sıfırla: (e/3)·h = e·ε/h², yani h³ = 3ε ve h* = ∛(3ε) = ∛(6.7·10<sup>−16</sup>) ≈ 8.7·10<sup>−6</sup>. Sayfa aynı hesabı bir ızgara üzerinde yapıp h* ≈ 8.9·10<sup>−6</sup> yazar.",
-      "En küçük toplam: E(h*) ≈ 3.5·10<sup>−11</sup> + 6.9·10<sup>−11</sup> ≈ 1.0·10<sup>−10</sup>. Sayfada h = 10<sup>−5</sup>'te ölçülen hata 5.86·10<sup>−11</sup>'dir, tahminin altında; gerçek kırıntılar kısmen birbirini götürür. İleri farkta aynı hesap h* = 2√ε ≈ 3·10<sup>−8</sup> ve en küçük toplam ≈ 8·10<sup>−8</sup> verir; sayfanın 10<sup>−8</sup>'deki ölçümü 6.60·10<sup>−9</sup>'dur."
+      "Üç kareyi sırala. t = 1,9 için konum 3,61 metre, t = 2 için 4 metre, t = 2,1 için 4,41 metredir.",
+      "Önceki aralıkta ortalama hız (4 − 3,61) / 0,1 = 3,9 m/s. Sonrakinde (4,41 − 4) / 0,1 = 4,1 m/s.",
+      "Aralığı istediğin kadar daraltabilmek için h kullan. Fark bölümü [(2 + h)² − 4] / h = (4h + h²) / h = 4 + h olur."
     ],
-    "result": "Merkezi farkta kesme hatası h² ile azalır. Ancak eˣ’in çok yakın iki değerini birbirinden çıkarınca yuvarlama hatasının etkisi büyür. x = 1 örneğinde bu iki etki yaklaşık h = 10⁻⁵ düzeyinde dengelenir ve mutlak hata yaklaşık 10⁻¹⁰ olur. Bir sonraki daha küçük h daha büyük hata verirse gözlemini yalnız Taylor kalanıyla açıklayamazsın."
+    "result": "h iki yönden de sıfıra yaklaşırken 4 + h ifadesi 4’e yaklaşır. Vagon ikinci saniyede 4 metre işaretinden 4 m/s hızla geçer. İki sayının birimleri sana hangi büyüklüğü ölçtüğünü söyler."
   },
   "misconceptions": [
     {
-      "myth": "h = 0 koyunca 0/0 çıkıyor; demek ki türev tanımsız.",
-      "truth": "Limit h'yi sıfır yapmak değil, sıfıra yaklaştırmaktır; tanımdaki 0 &lt; |h| koşulu h = 0'ı zaten dışarıda bırakır. Önce h ≠ 0 iken sadeleştir: x² için fark bölümü 2a + h olur, artık payda yok. Sonra h'yi küçült; 2a'ya yerleşir. 0/0 başlangıçtaki biçimdir, sonucun kendisi değil."
+      "myth": "h = 0 yazınca 0/0 çıkıyor. Öyleyse türev yok.",
+      "truth": "Türev tanımı h sıfıra yaklaşırken oranın nasıl değiştiğini sorar. h sıfırdan farklıyken [(1 + h)² − 1] / h ifadesi 2 + h olur. Bu ifadenin limiti 2’dir."
     },
     {
-      "myth": "Türev sıfırsa orası maksimum ya da minimumdur.",
-      "truth": "Yatay teğet yalnızca aday verir. Sayfada x³ seç ve <strong>Nokta a</strong>'yı 0.00'a getir: tam türev 0, ama ileri fark bölümü h² olduğu için h &gt; 0 da h &lt; 0 da seçsen kesen eğimi pozitif kalır (|h| = 0.5'te 0.250000000000000). Eğri sıfırın iki yanında da yükselir: ne tepe ne çukur. Karar için türevin işaretinin noktanın iki yanında değişip değişmediğine bakılır."
+      "myth": "Türev sıfırsa bir tepe ya da çukur vardır.",
+      "truth": "x³ eğrisini sıfırın iki yanında izle. Eğri yükselirken sıfırda teğeti yataylaşır ve eğri yükselmeyi sürdürür. Bir tepe ya da çukur arıyorsan noktanın iki yanındaki değişimin yönünü de incele."
     },
     {
-      "myth": "h ne kadar küçükse bilgisayarın bulduğu türev o kadar doğrudur.",
-      "truth": "Yalnızca bir yere kadar. eˣ için a = 1'de ileri fark h = 10<sup>−8</sup>'de 6.60·10<sup>−9</sup> hatayla en iyi sonucu verir; h = 10<sup>−12</sup>'de hata 0.000432'ye, yaklaşık 65 bin katına çıkar. Sebep anlamlı basamak kaybıdır: birbirine çok yakın iki sayının farkı, yuvarlama kırıntılarını h'ye bölerek büyütür. Pratik kural: a 1 mertebesindeyse tek yanlı farkta h'yi 10<sup>−8</sup>, merkezi farkta 10<sup>−5</sup> civarında seç; a büyükse h'yi a ile ölçekle."
+      "myth": "En küçük adım her zaman en iyi sayısal sonucu verir.",
+      "truth": "eˣ eğrisinde a = 1 için 10⁻⁸ ve 10⁻¹² adımlarını karşılaştır. Daha küçük adımda konumlar arasındaki fark öylesine küçülür ki yuvarlamanın etkisi hız tahmininde belirginleşir."
     },
     {
-      "myth": "|x| 0'da sürekli ve merkezi fark orada 0 veriyor; öyleyse |x|'in 0'daki türevi 0'dır.",
-      "truth": "Süreklilik türev için gereklidir ama yeterli değildir; merkezi fark ise köşeyi göremez. Sayfada |x| seç, a = 0 yap: ileri fark h &gt; 0 için +1, h &lt; 0 için −1 verir, h ne kadar küçülürse küçülsün. Merkezi fark bu iki tek yanlı bölümün ortalamasıdır: (1 + (−1))/2 = 0. Bu 'simetrik türev' vardır ama türev değildir. Tuzak gerçektir: TI-83 ve TI-84 gibi grafik hesap makineleri türevi h = 0.001'lik merkezi farkla hesapladığı için |x|'in 0'daki türevine 0 der."
+      "myth": "Merkezî fark sıfır çıktığına göre teğet yataydır.",
+      "truth": "|x| grafiğinde sıfırın iki yanında kalan simetrik noktaların yükseklikleri eşittir. Aralarından geçen doğru yataydır. Köşeden geçen kesenlerin eğimleriyse solda −1, sağda +1 olduğu için ortak bir türev yoktur."
     }
   ],
   "glossary": [
@@ -165,8 +170,10 @@ window.ACELYA_DIGEST["turev"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Lisede türev bir kurallar listesidir; üniversitede önce bir <strong>tanım</strong>a dönüşür. Analiz I (Calculus I) dersinde limit ε–δ diliyle yazılır ve 'türevlenebilen fonksiyon süreklidir' gibi cümleler ispatlanır. Ardından <strong>Ortalama Değer Teoremi</strong> gelir: [a, b]'de sürekli, (a, b)'de türevlenebilen bir fonksiyonun, uçları birleştiren kesene paralel en az bir teğeti vardır; 'iki saatte 180 km gittiysen bir an tam 90 km/sa gitmişsindir' cümlesinin matematiği budur. Teoremin genellemesi kalanlı Taylor formülünü verir: f(a + h) = f(a) + f′(a)·h + f″(ξ)·h²/2. Bu satır sayfadaki kesme hatasının kesin hâlidir; ileri farkın hatası tam olarak f″(ξ)·h/2'dir. Teğete h², h³… terimleri ekleme fikri, sin ve e<sup>x</sup> hesaplayan program kütüphanelerinin de temelidir: argüman önce küçük bir aralığa indirilir, sonra katsayıları Taylor katsayılarına çok yakın, ama hatayı o aralığın tamamında en küçük yapacak biçimde ayarlanmış bir polinom hesaplanır.",
-      "İkinci sıçrama sayısaldır. <strong>Sayısal Analiz</strong> dersinde bu sayfanın ikilemi bir tasarım sorusuna dönüşür. Richardson ekstrapolasyonu iki farklı h ile alınan sonuçları birleştirip baştaki hata terimini yok eder: merkezi farkta (4D<sub>h/2</sub> − D<sub>h</sub>)/3 hatayı h⁴ mertebesine indirir. f analitik ve gerçel eksende gerçel değerliyse, yani formülü karmaşık sayılarla da hesaplanabiliyorsa, karmaşık adım yöntemi f′(a) ≈ Im f(a + ih)/h hiç çıkarma yapmaz; anlamlı basamak kaybı olmadığı için h = 10<sup>−200</sup> gibi akıl almaz küçüklükte bir adım bile işe yarar. Otomatik türev ise zincir kuralını programın her işlemine uygulayarak türevi yuvarlama dışında tam verir; yapay sinir ağlarını eğiten geri yayılım budur. <strong>Çok Değişkenli Kalkülüs</strong>te türev kısmi türeve ve gradyana dönüşür; <strong>Kısmi Diferansiyel Denklemler</strong> ve sayısal yöntem derslerinde ısı ve dalga denklemleri bilgisayarda [f(x + h) − 2f(x) + f(x − h)]/h² gibi sonlu farklarla çözülür. Bütçe orada da aynıdır: bu ikinci farkta yuvarlama ε/h² ile büyür."
+      "İki saatlik yolculukta 180 km gittiysen ortalama süratin 90 km/sa olur. Peki bir anda tam 90 km/sa ile gitmiş olman gerekir mi? <strong>Ortalama Değer Teoremi</strong> bu soruyu yanıtlar. Alınan yol zamanın sürekli bir fonksiyonuysa ve aralığın içindeki her noktada türevlenebiliyorsa teğetin eğimi en az bir anda kesenin eğimine eşit olur.",
+      "Merkezî farkın hata hesabında f(a + h) ve f(a − h) için Taylor açılımlarını çıkar. Çift kuvvetli terimler birbirini götürür. Üçüncü türev sürekli ise farkı 2h’ye böldüğünde hata, aralıktaki bir ξ için tam olarak f‴(ξ)h²/6 olur. Örneğin x³ için f‴ = 6 olduğundan hata h² kadardır.",
+      "eˣ için a = 1 ve h = 0,01 seç. İleri farkın hatası yaklaşık e·h/2 = 0,0136, merkezî farkınki yaklaşık e·h²/6 = 0,0000453 olur. Merkezî fark bu örnekte aynı adımla yaklaşık 300 kat daha küçük hata verir. Bunu hata grafiğinde sınayabilirsin.",
+      "Bilgisayarda 1’den büyük en küçük çift duyarlıklı sayı ile 1 arasındaki fark ε = 2⁻⁵² kadardır. Bu örnekte merkezî farkın toplam hatasını e·h²/6 + e·ε/h ile tahmin edebilirsin. Pozitif h için bu tahmini en küçük yapan adım ∛(3ε) ≈ 8,7 × 10⁻⁶ olur. Gerçek yuvarlama etkisi adımdan adıma değiştiğinden grafikteki en iyi ölçüm biraz farklı çıkabilir."
     ],
     "topics": [
       "ε–δ ile limit ve süreklilik",
@@ -181,37 +188,36 @@ window.ACELYA_DIGEST["turev"] = {
   },
   "quiz": [
     {
-      "question": "x² için a = 1'de ileri fark bölümü Dₕ = 2 + h'dir. ε–δ tanımında ε = 10⁻³ seçilirse, 0 < |h| < δ olan her h için |Dₕ − 2| < ε olmasını sağlayan en büyük δ kaçtır?",
+      "question": "Bir vagonun konumu 0,5 saniyede 1 metreden 2,25 metreye çıkıyor. Bu iki ölçümden kesin olarak ne söyleyebilirsin?",
       "options": [
-        "10<sup>−6</sup>",
-        "10<sup>−3</sup>",
-        "√(10<sup>−3</sup>) ≈ 0.032",
-        "Hiçbiri: h = 0 alınamadığı için δ bulunamaz"
+        "Son andaki hızı 2,5 m/s.",
+        "Bu aralıktaki ortalama hızı 2,5 m/s.",
+        "Ortalama hızı 1,25 m/s.",
+        "İlk andaki hızı 2 m/s."
       ],
       "answer": 1,
-      "explanation": "|Dₕ − 2| = |h| olduğu için koşul |h| < 10⁻³ demektir; δ = 10⁻³ tam yeter. Daha büyük bir δ işe yaramaz: 10⁻³ ile δ arasında bir h seçilirse hata ε'u aşar (δ = 0.002 iken h = 0.0015 gibi). 10⁻⁶ de çalışır ama en büyük değildir. Tanım h = 0'ı zaten dışarıda bırakır: 0 < |h|."
+      "explanation": "1,25 metre konum farkıdır. Bunu 0,5 saniyeye böldüğünde 2,5 m/s elde edersin. Vagonun arada nasıl hareket ettiğini bilmeden tek bir andaki hızını belirleyemezsin."
     },
     {
-      "question": "Merkezi farkla hesaplanan bir türevin hatası h = 0.01'de 4.5·10⁻⁵'tir. Kesme hatası baskın kaldıkça h = 0.001'de hata yaklaşık ne olur?",
+      "question": "Bir noktaya soldan yaklaşırken eğim −1, sağdan yaklaşırken +1 kalıyor. Noktanın iki yanından eşit uzaklıkta seçilen iki ölçümün arasındaki eğim sıfır. Bu noktada türev kaçtır?",
       "options": [
-        "4.5·10<sup>−6</sup>",
-        "4.5·10<sup>−7</sup>",
-        "4.5·10<sup>−8</sup>",
-        "Değişmez"
+        "Sıfırdır.",
+        "−1’dir.",
+        "+1’dir.",
+        "Türev yoktur."
       ],
-      "answer": 1,
-      "explanation": "Merkezi farkın hatası f‴·h²/6 ile, yani h² ile orantılıdır: h on kat küçülünce hata yüz kat küçülür. Sayfada eˣ, a = 1 için tam bu görülür: 4.53·10⁻⁵'ten 4.53·10⁻⁷'ye. İleri fark olsaydı yalnızca on kat düşerdi (4.5·10⁻⁶). Kural sonsuza dek sürmez: 10⁻⁵'in altında yuvarlama baskın gelir."
+      "answer": 3,
+      "explanation": "Sıfır, köşenin iki yanını tek doğruyla birleştirince elde edilen eğimdir. Bir noktadaki türev içinse o noktadan geçen kesenlerin soldan ve sağdan aynı sonlu eğime yaklaşması gerekir."
     },
     {
-      "question": "Bir program ileri farkı tek duyarlıklı sayılarla (ε ≈ 1.2·10⁻⁷) hesaplıyor; a, f(a) ve f″(a) 1 mertebesinde. En iyi adım h* yaklaşık kaçtır?",
+      "question": "Bir programda h’yi küçülttükçe türev tahmini önce iyileşiyor, sonra kötüleşiyor. Bunun hangi hesap adımıyla ilişkisi olabilir?",
       "options": [
-        "10<sup>−8</sup>",
-        "3·10<sup>−4</sup>",
-        "1.2·10<sup>−7</sup>",
-        "10<sup>−16</sup>"
+        "Birbirine çok yakın iki yuvarlanmış değeri çıkarıp küçük bir sayıya bölmekle.",
+        "h’yi küçülttüğümüzde gerçek türevin de küçülmesiyle.",
+        "Adım küçüldükçe kesenin teğetten uzaklaşması gerektiğiyle."
       ],
-      "answer": 1,
-      "explanation": "Tek yanlı farkta h* ≈ √ε'dur: √(1.2·10⁻⁷) ≈ 3.5·10⁻⁴. Çift duyarlıkta işe yarayan 10⁻⁸ burada felakettir: tek duyarlıkta 1 + 10⁻⁸ yine 1'e yuvarlanır ve pay sıfır çıkar. En iyi hata da √ε mertebesinde kalır, 10⁻⁴ ile 10⁻³ arası: yalnızca üç-dört doğru basamak. Basamak azaldıkça en iyi h büyür."
+      "answer": 0,
+      "explanation": "Türev seçtiğin noktaya bağlıdır. Küçük h değerlerinde iki konumun farkı, sayıları saklarken yapılan yuvarlamayla aynı büyüklüğe inebilir. Küçük h’ye böldüğünde yuvarlamanın etkisi hız hesabında büyür."
     }
   ],
   "next": [
@@ -270,5 +276,11 @@ window.ACELYA_DIGEST["turev"] = {
       "question": "İlk kare 0,5 saniyede, ikinci kare 0,75 saniyede. Aradaki ortalama hız kaç?",
       "description": "Konum farkı 0,5625 − 0,25 = 0,3125 metre. Çeyrek saniyeye böldüğünde 1,25 m/s elde edersin."
     }
+  },
+  "reading": {
+    "question": "Bir fotoğraftan vagonun o andaki hızını bulabilir misin?",
+    "intro": "Tek bir kare vagonun konumunu gösterir. İkinci bir kare eklersen konumdaki değişimi geçen süreye bölüp o aralıktaki ortalama hızı bulabilirsin.",
+    "lens": "İlk kareyi sabit tutup ikincisini yaklaştırırken grafikte iki noktadan geçen doğrunun eğiminin hangi değere yaklaştığını izle.",
+    "takeaway": "Bir iç noktada soldan ve sağdan hesaplanan eğimler aynı sonlu değere yaklaşıyorsa bu değer türevdir. Konumun zamana göre türevi anlık hızı verir."
   }
 };

@@ -18,6 +18,12 @@
       cursor: pointer;
     }
     #kopru input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+    #kare-olcutu .cizimler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+    #kare-olcutu label { display: block; min-width: 0; cursor: pointer; }
+    #kare-olcutu svg { display: block; margin-bottom: .5rem; width: 100%; height: 9rem; border-radius: .65rem; background: #10212b; }
+    #kare-olcutu input { display: block; width: 100%; margin: 0; min-height: 44px; accent-color: var(--accent); }
+    #kare-olcutu output { display: block; font-variant-numeric: tabular-nums; }
+    #kare-olcutu input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
@@ -76,6 +82,33 @@
       <p class="lesson-limit">Köprüler bu dersin düşünce deneyine ait. <a href="#argumanlar">Menon’daki örnekte</a> Sokrates, Larissa yolunu doğru tahmin eden bir rehberden söz eder.</p>
     </section>
 
+    <section class="lesson-explanation" id="kare-olcutu" data-after-concepts aria-labelledby="kare-baslik">
+      <h2 id="kare-baslik">Dört eşit kenar yeter mi?</h2>
+      <p>İki çizimi de kareye dönüştür. Dikdörtgenin yüksekliği 4 birim. Eşkenar dörtgenin ise her kenarı 4 birim. Kesikli çizgilerle gösterilen kareye ulaşmak için her birinde neyi değiştirmelisin?</p>
+      <div class="cizimler">
+        <label>
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <rect id="dikdortgen" x="36" y="24" width="108" height="72" fill="#65dfce" fill-opacity=".2" stroke="#65dfce" stroke-width="3"/>
+            <rect x="54" y="24" width="72" height="72" fill="none" stroke="#f7edda" stroke-width="2" stroke-dasharray="4 5"/>
+          </svg>
+          <strong>Dikdörtgenin genişliği</strong>
+          <input type="range" id="genislik" min="2" max="6" value="6" step=".5" aria-label="Dikdörtgenin genişliği">
+          <output for="genislik" id="kenarlar">6 × 4 birim. İki kenar daha uzun.</output>
+        </label>
+        <label>
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <polygon id="eskenar" points="54,96 126,96 162,33.65 90,33.65" fill="#ffc46d" fill-opacity=".2" stroke="#ffc46d" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="54" y="24" width="72" height="72" fill="none" stroke="#f7edda" stroke-width="2" stroke-dasharray="4 5"/>
+            <circle cx="54" cy="96" r="4" fill="#ffc46d"/>
+          </svg>
+          <strong>İşaretli köşedeki açı</strong>
+          <input type="range" id="aci" min="45" max="135" value="60" step="15" aria-label="İşaretli köşedeki açı">
+          <output for="aci" id="acilar">60°. Kenarlar eşit ama açı dar.</output>
+        </label>
+      </div>
+      <p>İki çizimi de aynı kuralla denetleyebildin. Peki kuralı kâğıda dökebilmen, onun bütün çizimlerden bağımsız olarak var olduğunu göstermeye yeter mi?</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
       <p>Menon kartında varış ile açıklamayı ayır. Öteki kartlarda ortak ölçütü, gölgenin kaynağını ve kentle ruh arasında kurulan benzerliği sorgula.</p>
@@ -94,15 +127,15 @@
         </form>
         <div class="lesson-output">
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Metin ve bağlam</dt><dd data-result>Devlet, VI · Form ve duyulur örnek</dd></div>
-            <div><dt>Sav</dt><dd data-result>Eksik ve değişen çizimler, aynı geometrik ölçüte göre değerlendirilir.</dd></div>
-            <div><dt>Gerekçe</dt><dd data-result>Çizilmiş iki kare tam eşit olmayabilir. Eşitlik ve karelik üzerine konuşmak, her örnekte kusursuz biçimde bulunmayan bir ölçüte yönelmeyi gerektirir.</dd></div>
+            <div><dt>Metin ve bağlam</dt><dd data-result>Devlet, VI · Çizim ve Form</dd></div>
+            <div><dt>Sav</dt><dd data-result>İki farklı çizimi düzeltirken aynı kareyi ölçü alabiliriz.</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>Bir çizimde bütün açılar dik, ötekinde bütün kenarlar eşit. İkisine de kare diyebilmek için iki koşulu birden ararız. Bu ölçütü çizimlerden biriyle özdeşleştiremeyiz.</dd></div>
           </dl>
           <details class="history-objection">
             <summary>İtiraz ve olası yanıt</summary>
             <dl class="lesson-metrics history-claims" aria-live="polite">
-              <div><dt>İtiraz</dt><dd data-result>Bir ortak ölçüt kullanmak, onun duyulur nesnelerden ayrı varlığını gösterir mi?</dd></div>
-              <div><dt>Olası yanıt</dt><dd data-result>Form görüşü ortaklığın nesnel dayanağını açıklamaya çalışır. Ayrı varlık savı için örneğin ötesinde gerekçe gerekir.</dd></div>
+              <div><dt>İtiraz</dt><dd data-result>Bir kareyi tanımlamak için insanlar bir kural üzerinde anlaşmış olamaz mı?</dd></div>
+              <div><dt>Olası yanıt</dt><dd data-result>Anlaşma, aynı sözcüğü kullanmamızı açıklar. Peki herkes bir açı 60° olduğu hâlde şekle kare derse ölçüm yaparak bu ortak yargıyı sorgulayabilir miyiz? Form düşüncesi, ölçütün uzlaşmadan bağımsızlığını açıklamaya çalışır.</dd></div>
             </dl>
           </details>
         </div>
@@ -117,19 +150,21 @@
       <h3>Devlet’te eğitimin yönü</h3>
       <p>Devlet’in VI ve VII. kitaplarında bölünmüş çizgi ile mağara benzetmesi birbirini izler. İyi ideası çevresinde hem bir şeyi bilmenin hem de onun değerini kavramanın koşulları tartışılır. Mağaraya dönüş bu düşünceyi başkalarına karşı sorumluluk sorununa bağlar.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bir rehberin yolu bildiğini varış fotoğrafından çıkarabilir misin?</summary><p>Doğru bir tahminle de aynı fotoğraf çekilebilir. Gerekçeyi öğrenmek için rehbere yol üzerindeki bağlantıları sor.</p></details>
       <details class="lesson-question"><summary>Bir gölgeyi öncekinden daha iyi açıklamak için gölgenin değişmesi şart mı?</summary><p>Işığın ve nesnenin konumunu öğrenebilirsin. Aynı biçimin nasıl oluştuğunu artık açıklayabilirsin.</p></details>
-      <details class="lesson-question"><summary>Kent ile ruhu karşılaştırırken neye dikkat edersin?</summary><p>Sonucu taşıyan benzerliği belirt. Kentteki iş bölümünün ruhun işleyişiyle nerede ayrıştığını da araştır.</p></details>
+      <details class="lesson-question"><summary>Kent ile ruhu karşılaştırırken neye dikkat edersin?</summary><p>Kentte farklı insanlar ayrı işler üstlenir. İnsan ise kendi içinde çatışan istekler duyabilir. İkisi arasındaki benzerliği hangi örneğin desteklediğini sor.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="aristoteles-felsefesi.html">Form ve nesne ilişkisine farklı bir açıklamayla bak</a></li>
         <li><a href="epistemoloji.html">Bilgi ve doğru inanç ayrımını karşı örneklerle sına</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.gutenberg.org/files/1497/1497-h/1497-h.htm">Platon, Devlet</a></li>
@@ -142,36 +177,63 @@
   <script>
     "use strict";
 
+    const widthControl = document.getElementById("genislik");
+    const angleControl = document.getElementById("aci");
+    function updateRectangle() {
+      const width = widthControl.valueAsNumber;
+      const value = width.toLocaleString("tr-TR");
+      const rect = document.getElementById("dikdortgen");
+      rect.setAttribute("x", 90 - width * 9);
+      rect.setAttribute("width", width * 18);
+      widthControl.setAttribute("aria-valuetext", value + " birim");
+      document.getElementById("kenarlar").value = value + " × 4 birim. " +
+        (width === 4 ? "Kare oldu. Dört kenar da eşit." : width > 4 ? "Yatay kenarlar daha uzun." : "Dikey kenarlar daha uzun.");
+    }
+    function updateRhombus() {
+      const degrees = angleControl.valueAsNumber;
+      const radians = degrees * Math.PI / 180;
+      const dx = 72 * Math.cos(radians);
+      const top = 96 - 72 * Math.sin(radians);
+      document.getElementById("eskenar").setAttribute("points", `54,96 126,96 ${126 + dx},${top} ${54 + dx},${top}`);
+      angleControl.setAttribute("aria-valuetext", degrees + " derece");
+      document.getElementById("acilar").value = degrees + "°. " +
+        (degrees === 90 ? "Kare oldu. Dört açı da dik." : degrees < 90 ? "Kenarlar eşit ama açı dar." : "Kenarlar eşit ama açı geniş.");
+    }
+    widthControl.addEventListener("input", updateRectangle);
+    angleControl.addEventListener("input", updateRhombus);
+    updateRectangle();
+    updateRhombus();
+
     window.LessonModel = (() => {
       /* KERNEL-BEGIN */
       const argumentsByKey = {
         "form": [
-          "Devlet, VI · Form ve duyulur örnek",
-          "Eksik ve değişen çizimler, aynı geometrik ölçüte göre değerlendirilir.",
-          "Çizilmiş iki kare tam eşit olmayabilir. Eşitlik ve karelik üzerine konuşmak, her örnekte kusursuz biçimde bulunmayan bir ölçüte yönelmeyi gerektirir.",
-          "Bir ortak ölçüt kullanmak, onun duyulur nesnelerden ayrı varlığını gösterir mi?",
-          "Form görüşü ortaklığın nesnel dayanağını açıklamaya çalışır. Ayrı varlık savı için örneğin ötesinde gerekçe gerekir."
+          "Devlet, VI · Çizim ve Form",
+          "İki farklı çizimi düzeltirken aynı kareyi ölçü alabiliriz.",
+          "Bir çizimde bütün açılar dik, ötekinde bütün kenarlar eşit. İkisine de kare diyebilmek için iki koşulu birden ararız. Bu ölçütü çizimlerden biriyle özdeşleştiremeyiz.",
+          "Bir kareyi tanımlamak için insanlar bir kural üzerinde anlaşmış olamaz mı?",
+          "Anlaşma, aynı sözcüğü kullanmamızı açıklar. Peki herkes bir açı 60° olduğu hâlde şekle kare derse ölçüm yaparak bu ortak yargıyı sorgulayabilir miyiz? Form düşüncesi, ölçütün uzlaşmadan bağımsızlığını açıklamaya çalışır."
         ],
         "menon": [
           "Menon 97a–98a · Yol örneği",
-          "Doğru kanaat bir işi başarmaya yardım edebilir. Bilgi, nedenin hesabını verebilmesi bakımından daha kalıcı bir konumda düşünülür.",
-          "Larissa yolunu bilen biri de doğru tahmin eden biri de yolcuyu kente ulaştırabilir. İkisinden de yolun neden oraya çıktığını açıklamasını iste.",
-          "Bir rehber doğru yolu bulup sonradan makul bir gerekçe uydurmuş olamaz mı?",
-          "Bu örnek gerekçenin önemini gösterir. Bilgi için yeterlilik koşulu başka karşı örneklerle incelenebilir."
+          "Doğru kanaat yolcuya bilgi kadar yararlı olabilir. Sokrates, nedenini açıklayabildiğimiz bir kanaatin daha kalıcı olduğunu savunur.",
+          "Bir rehber Larissa yolunu bilir. Ötekinin yol hakkında doğru bir kanaati vardır. İkisi de yolcuyu kente ulaştırabilir. Yalnızca varışa bakarsak aradaki farkı göremeyiz.",
+          "Bir rehber yolu tesadüfen bulup sonradan akla yatkın bir açıklama uydurmuş olamaz mı?",
+          "Köprüyü kapatmadan önce rehbere öteki geçidin nereye çıktığını sor. Yanıtını haritayla karşılaştır. Böylece gerekçesini bağımsız olarak sınarsın. Rehberin ikinci kez doğru tahmin etmiş olma ihtimali hâlâ var."
         ],
         "magara": [
           "Devlet VII, 514a–521b · Mağara benzetmesi",
-          "Eğitim, dikkati ve neyin bilgi sayıldığını yönlendiren bir dönüşüm olarak tasarlanır.",
-          "Mahkûm gölgelere alışmıştır. Gölgenin nasıl oluştuğunu gördükçe aynı görünüşü başka bir nedensel bağ içinde anlamlandırır.",
-          "Kimin bakışının daha iyi olduğu ve kimin eğitim vereceği nasıl belirlenecek?",
-          "Yön değişikliği savı ortak bir sınama ve gerekçe gerektirir. Benzetme bunu araştırmaya çağırır."
+          "Eğitim, bildiğimizi sandığımız şeyin kaynağını araştırmayı gerektirir.",
+          "Mahkûm önce duvardaki gölgeyi tanır. Arkasına dönünce ışığı ve taşınan nesneyi görür. Şimdi gölgenin neden hareket ettiğini de açıklayabilir.",
+          "Gölgenin ardında bir nesne olduğunu söyleyen öğretmene neden inanalım?",
+          "Mahkûm, nesne durduğunda gölgenin ne yapacağını önceden söyleyip duvara bakabilir. Böyle bir sınama, öğretmenin sözünü kendi gözlemiyle değerlendirmesine yardım eder."
         ],
         "adalet": [
-          "Devlet IV · Adaletin araştırılması",
-          "Adalet, kentin ve ruhun farklı işlevlerini düzenli bir bütün içinde düşünmek için kullanılır.",
-          "Kentin farklı işlevleriyle insanın akıl, istek ve atılganlık yönleri arasında analoji kurulur. Düzen fikri iki düzeyde de çalıştırılır.",
-          "Bir siyasi düzenin modeli, bireyin iç işleyişiyle aynı ölçütleri karşılamayabilir.",
-          "Analojinin değeri benzer ve ayrışan yanları ortaya çıkarmasında aranabilir. Sonucu otomatik olarak taşımaz."
+          "Devlet IV · Kent ve ruh",
+          "Sokrates, kentte ve insanda adaleti her parçanın kendi işini yapmasında arar.",
+          "Kentte yöneticiler karar verir, koruyucular savunur, üreticiler ihtiyaçları karşılar. Ruhta akıl neyin iyi olduğunu tartar. Atılganlık haksızlığa karşı öfkeyle ortaya çıkabilir. İstekler bizi örneğin yemeye ve içmeye yöneltir.",
+          "Bir insan hem karar verip hem de üretebilir. Kentteki görev ayrımını tek bir kişinin içinde nasıl bulacağız?",
+          "Susadığın hâlde suyun kirli olduğunu düşünüp içmekten vazgeçebilirsin. Bu çatışma, düşünme ve istemeyi ayırmak için bir gerekçe sunar. Ruhta tam üç yön bulunduğunu savunmak için başka gerekçeler de gerekir."
         ]
       };
 

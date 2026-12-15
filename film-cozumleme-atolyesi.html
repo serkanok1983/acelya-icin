@@ -9,6 +9,17 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
   <script src="shared/app.js"></script>
+  <style>
+    #pencere .planlar { display:grid; grid-template-columns:repeat(3,1fr); margin:0; padding:0; gap:.55rem; list-style:none; }
+    #pencere .planlar svg { display:block; width:100%; border-radius:.45rem; margin-bottom:.45rem; }
+    #pencere .planlar li { font-size:.96rem; line-height:1.4; }
+    #pencere .planlar strong { display:block; font-size:.88rem; color:var(--text); }
+    #pencere summary { min-height:44px; padding:.5rem 0; cursor:pointer; font-weight:600; }
+    @media(max-width:520px) {
+      #pencere .planlar { grid-template-columns:1fr; }
+      #pencere .planlar svg { width:36%; float:left; margin:0 .8rem 0 0; }
+    }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-sinema.js"></script>
 </head>
@@ -24,6 +35,62 @@
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+    <section id="pencere" class="lesson-explanation" data-after-concepts aria-labelledby="pencere-baslik">
+      <h2 id="pencere-baslik">Bir pencere, iki olası hikâye</h2>
+      <p>İlk üç planı sırayla oku. Çocuk neden kapıya koşuyor olabilir?</p>
+      <ol class="planlar">
+        <li>
+          <svg viewBox="0 0 200 124" aria-hidden="true">
+            <rect width="200" height="124" fill="#152739"/>
+            <rect x="34" y="8" width="134" height="106" fill="#fbdea5"/>
+            <path fill="#9c7568" d="M34 77h20V52l16-14 22 18v21h47V40l29-10v84H34z"/>
+            <path fill="#456473" d="M34 88h134v26H34z"/>
+            <path fill="#264555" d="M29 5h42q0 57-29 71l9 41H26zm141 0h-39q4 55 26 70l-7 40h24z"/>
+            <path stroke="#17283b" stroke-width="5" d="M98 6v107M33 30h136"/>
+            <path fill="#eb7851" d="M69 119v-14q3-22 26-24 22 1 29 25l4 14z"/>
+            <path fill="#d99362" d="M91 84q25 5 27-12l5-2-5-7-2-11-24-5z"/>
+            <path fill="#152739" d="M109 44q-23-15-36 8-10 21 12 35l17-3q-5-12 4-14l4-11 12-3-6-5 4-6z"/>
+            <circle cx="114" cy="64" r="1.5" fill="#152739"/>
+          </svg>
+          <strong>0:00</strong> Bir çocuk perdenin arasından sokağa bakıyor.
+        </li>
+        <li>
+          <svg viewBox="0 0 200 124" aria-hidden="true">
+            <rect width="200" height="124" fill="#fbdea5"/>
+            <path fill="#9c7568" d="M0 29l34-12v20h32V26l27-16 23 17v20h28V20h56v96H0z"/>
+            <path fill="#314959" d="M0 89h200v35H0z"/>
+            <path fill="#64c2bb" d="M13 93V47q0-11 14-11h133q18 0 19 15l4 42z"/>
+            <path fill="#122538" d="M18 44h25v22H18zm29 0h25v22H47zm29 0h25v22H76zm29 0h25v22h-25zm31 0h16v48h-16zm20 0h13q6 0 6 9l1 13h-20z"/>
+            <path stroke="#ffde89" stroke-width="5" d="M13 74h119m25 0h24"/>
+            <g stroke="#142639" stroke-width="7" fill="#d1c1a2"><circle cx="46" cy="93" r="10"/><circle cx="117" cy="93" r="10"/></g>
+            <path stroke="#dad7b8" stroke-width="4" d="M0 109h200"/>
+          </svg>
+          <strong>0:03</strong> Bir otobüs kaldırıma yanaşıyor.
+        </li>
+        <li>
+          <svg viewBox="0 0 200 124" aria-hidden="true">
+            <rect width="200" height="124" fill="#264555"/>
+            <path fill="#fbdea5" d="M136 9h48v95h-48zM18 9h45v62H18z"/>
+            <path fill="#9c7568" d="M18 50l16-15 29 12v24H18zM0 104h200v20H0z"/>
+            <path stroke="#152739" stroke-width="4" d="M42 8v63M17 29h48"/>
+            <path fill="#152739" d="M0 0h34l-12 57 7 28H0zm69 0H52l9 50-5 35h13zm116 0h15v104h-15z"/>
+            <path fill="#fad99d" d="M137 104h47l-40 20H49z"/>
+            <path d="M94 75l-7 17-23-3M95 75l16 11 8 17" stroke="#162638" stroke-linejoin="round" stroke-linecap="round" stroke-width="10" fill="none"/>
+            <path d="M80 78l19-30 15 7-10 26z" fill="#eb7851"/>
+            <path d="M99 57L83 60 75 70m31-13 6 10 11-8" stroke="#eb7851" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <circle cx="111" cy="40" r="13" fill="#d99362"/>
+            <path fill="#152739" d="M125 35q-12-18-27-5-8 10 2 19l8-2 3-9z"/>
+          </svg>
+          <strong>0:06</strong> Çocuk perdeyi bırakıp kapıya koşuyor.
+        </li>
+      </ol>
+      <p>“Çocuk kapıya koştu” cümlesini son planda kontrol edebilirsin. “Çocuk otobüsten inecek birini karşılayacak” derken bir adım daha attın. Bu üç görüntüyü hangi ilişkiyle birbirine bağladın?</p>
+      <details class="lesson-question">
+        <summary>Bir plan daha görürsen fikrin değişir mi?</summary>
+        <p><strong>0:09</strong> · Çocuk sırt çantasını takıyor, otobüsün basamağına adım atıyor.</p>
+        <p>İlk yorumda, çocuğun koşmasıyla otobüsün gelişini birbirine bağladın. Aynı zamanlama, çocuğun otobüse yetişmeye çalıştığı yorumuna da uyuyor. Son planda çocuğun nereye adım attığını görmek bu ikinci yorumu güçlendiriyor.</p>
+      </details>
+    </section>
     <section id="atolye" class="lesson-lab" aria-labelledby="atolye-title">
       <h2 id="atolye-title">Sahneyi seç ve çözümle</h2>
       <p>Bir film ve bölüm seç. Oynatınca sessiz arşiv videosu seçtiğin yerden başlar. Önce gördüğün ayrıntının zamanını not et. Sonra plan açıklamalarını ve gözlem sorusunu kendi notunla karşılaştır.</p>
@@ -85,7 +152,7 @@
     </section>
     <section class="lesson-lab mirror-workshop" id="ayna-atolyesi" data-lesson-workshop aria-labelledby="ayna-baslik" tabindex="-1">
       <h2 id="ayna-baslik">Frankenstein’da ayna neyi değiştiriyor?</h2>
-      <p>İki sahneyi izle. Her birinden yorumunu destekleyen bir ayrıntı seç. Ayna iki sahnede aynı işi mi görüyor? Seçtiğin ayrıntılar başka bir okumayı da destekliyor mu?</p>
+      <p>İki sahneyi izle. Her sahneden bir ayrıntı seç. Ayna iki sahnede aynı işi mi görüyor? Videoyu açamıyorsan <a href="#baglam">sahnelerin yazılı anlatımını oku</a>.</p>
       <div class="mirror-scenes" aria-label="Frankenstein’ın ayna sahneleri" role="group">
         <button type="button" class="app-btn-ghost" data-mirror-scene="ayna">6:47 · İlk ayna sahnesini izle</button>
         <button type="button" class="app-btn-ghost" data-mirror-scene="son">11:07 · Son ayna sahnesini izle</button>
@@ -99,8 +166,9 @@
             <textarea name="son" rows="3" required maxlength="2400"></textarea>
           </label>
         </div>
+        <p id="ayna-gerekce">“İlk sahnede … görmüştüm. Bu yüzden sonda … bekledim. Oysa … oldu. Bu ayrıntı bana … düşündürdü.”</p>
         <label>İki ayrıntıyı birlikte nasıl yorumluyorsun?
-          <textarea name="yorum" rows="3" required maxlength="2400"></textarea>
+          <textarea name="yorum" aria-describedby="ayna-gerekce" rows="3" required maxlength="2400"></textarea>
         </label>
         <p class="lesson-limit">Kaydettiğin gözlemler ve yorum bu tarayıcıda saklanır.</p>
         <button type="submit" class="app-btn-ghost mirror-save">Yorumumu kaydet ve karşılaştır</button>
@@ -108,7 +176,7 @@
       <div id="ayna-karsilastirma" hidden>
         <h3 tabindex="-1">Notun ve örnek okuma</h3>
         <div id="ayna-okumalari"></div>
-        <p>Hangi ayrıntıya iki okuma da dayanıyor? Sence sahnede başka bir yorumu destekleyen ne var?</p>
+        <p>Ara yazıyı kapatsak iç çatışma yorumunu hangi görüntü destekler? Aynı ayrıntı doğaüstü bir aynayla da açıklanabilir mi?</p>
         <button type="button" class="app-btn-ghost" id="ayna-duzenle">Notumu düzenle</button>
         <a href="defterim.html#kayit-film-cozumleme-atolyesi">Defterimde aç</a>
       </div>
@@ -116,26 +184,29 @@
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
-      <h3>Görüntüyü önce tarif et</h3>
-      <p>Bir gözlemin başına izlediğin kopyayı ve yaklaşık zamanı yaz. Bu atölyedeki tren filminde 0:25 dolayında başlayan büro bölümüne git. Bir plan, kesintisiz görüntü parçasıdır. Tek bir sahne ise birden fazla plan ve ara yazı içerebilir. Bu yüzden seçicinin gösterdiği bölümün içinde de kesmeleri ara.</p>
-      <h3>Gözlemden yoruma geç</h3>
-      <p>Bir nesneye tek başına anlam yüklemeden önce onunla kurulan ilişkiyi iki yerde tarif et. Ayna karşısındaki figürle yüzeydeki görüntü birlikte mi kayboluyor? Ayrıldıkları anı saptamak, aynanın iki sahnede üstlendiği farklı işleri anlatmana yardım eder.</p>
-      <h3>Yapım tekniğini görüntüden anlayabilir misin?</h3>
-      <p>Bir yüzeydeki görüntünün daha uzun kaldığını izleyerek saptayabilirsin. Bunun çekim sırasında mı, sonradan mı ve hangi teknikle elde edildiğini kanıtlamak için yapım belgeleri gerekebilir. Gözleminden çıkan yorumun nerede bittiğini de yaz.</p>
+      <h3>Metinle izle</h3>
+      <p>Filmi açamıyorsan ya da hareketi adım adım incelemek istiyorsan sahne seçicinin altındaki plan sırasını oku. Bölüm saatleri hareketin tam başlangıcını göstermiyor. Aşağıdaki iki örnekte aynı yerde kalana ve sonradan değişene ayrı ayrı bak.</p>
+      <p><strong>Telgraf bürosu · 0:25 ve 9:14.</strong> İlk bölümde görevli masada çalışıyor. Aynı planda pencereyi de görüyoruz. Bölümün sonunda görevli yerde kalıyor. Büroya dönüldüğünde masa ve pencere aynı yerde. Bir çocuk yerdeki görevliye yaklaşıyor. Hangi ayrıntı mekânı tanımanı, hangisi olayın ilerlediğini anlamanı sağlıyor?</p>
+      <p><strong>Ayna · 6:47 ve 11:07.</strong> İlk bölümde yaratık aynaya yöneliyor. Onu ve aynadaki görüntüsünü aynı çerçevede görüyorsun. Son bölümde yaratık gözden kayboluyor. Görüntüsü bir süre daha aynada kalıyor.</p>
+      <h3>Ara yazıyı okumadan sahneyi nasıl yorumlardın?</h3>
+      <p>İlk karşılaşma, bir bedene karşılık bir yansıma görme beklentisi kuruyor. Sondaki gecikme bu beklentiyi bozuyor. Bir izleyici, “Yaratık gitse de Frankenstein’ın içindeki çatışma sürüyor” diyebilir. Başka biri, “Bu dünyada aynalar görüntüyü saklayabiliyor” diyebilir. Gecikme iki okumaya da uyuyor.</p>
+      <p>Son bölümün ara yazısı, olayı ahlaki bir çatışma olarak okumaya yöneltiyor. Bu, ilk yorum için görüntüye ek bir dayanak. Peki bu etkiyi nasıl çektiklerini de öğrenebilir miyiz? O soruya yanıt vermek için bir yapım kaydı gibi başka bir kaynağa ihtiyacımız var.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>İki görüntünün aynı anda hareket ettiğini hangi gözlemle sınarsın?</summary><p>Hareketlerin zamanlamasını görmek için başlangıç ve bitişlere bak. Son poz tek başına gecikmeyi gizleyebilir.</p></details>
       <details class="lesson-question"><summary>Aynı büroya dönüldüğünü en iyi hangi ayrıntı destekler?</summary><p>Süre ve hareket pek çok sahnede benzer olabilir. İki sabit öğenin yerleşimi mekânı tanımana yardım eder.</p></details>
-      <details class="lesson-question"><summary>Ayna sahnesindeki gözlemle hangi iddiayı doğrudan sınayabilirsin?</summary><p>İki görüntünün kayboluş sırasını planı izleyerek kontrol edebilirsin. Diğer iki iddia için ek kaynak gerekir.</p></details>
+      <details class="lesson-question"><summary>Ayna sahnesinde görüntüden neyi kontrol edebilirsin?</summary><p>Yaratığın ve yansımasının hangi sırayla gözden kaybolduğunu kontrol edebilirsin. Bu sıranın ne anlama geldiği ise gerekçe göstermen gereken bir yorum.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="film-kuramlari.html">İki filmden seçtiğin bir ayrıntıyı farklı kuramlarla yeniden oku.</a></li>
         <li><a href="sinemada-kurgu-ve-zaman.html">Kesmenin mekân ve olay zamanı ilişkisini nasıl değiştirdiğini dene.</a></li>
         <li><a href="sinemada-mizansen.html">Bir oda, ayna ve oyuncu konumunun görüntüdeki ilişkisini araştır.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.loc.gov/item/00694220/">Library of Congress, The Great Train Robbery</a> · 1903 tarihli film ve plan sıralaması hakkında arşiv kaydı.</li>
@@ -422,7 +493,7 @@
               "Oyuncuların girişleri ve hareketi aynayı eyleme katar."
             ],
             "readouts": [
-              "Yansıma ayrı bir kamera bakışıyla verilmez. Odanın aynı kadrajında hem kişiler hem de bir yansıtıcı yüzey görülebilir.",
+              "Yaratık aynaya yönelir. Onu ve aynadaki görüntüsünü aynı oda planında birlikte görürüz.",
               "Ayna bir dekor öğesiyken karakterin kendini görmesiyle bir anlatı aracına dönüşür. Aynı yüzey son bölümde tekrar kullanılır.",
               "Bir yüzeye simgesel anlam yüklemeden önce sahnedeki eylemini ve başka hangi anlarda tekrarlandığını açıkla."
             ],
@@ -458,12 +529,12 @@
               "Son bölüm · Aynada görünenle ayna önündeki figürün ilişkisi değişir."
             ],
             "readouts": [
-              "Yüzeyde ve odada aynı anda görülen figürler farklılaşır. Ayna, odadakinin basit yansıması olarak davranmadığı bir an içerir.",
-              "Film bir iç çatışmayı yansımanın görünür biçimde değişmesiyle kurar. Ara yazı yoruma yön verir, ama etkiyi görüntünün nasıl ürettiği ayrıca okunabilir.",
-              "Bu son, romanın anlatım ve kapanış işini aynen üstlenmez. Uyarlamada yeni bir görüntü ve neden ilişkisi olarak değerlendir."
+              "Yaratık odada gözden kaybolduktan sonra aynadaki görüntüsü bir süre daha kalır.",
+              "Yansıma, yaratığın yokluğunda bile göründüğü için Frankenstein’ın içinde süren bir çatışmanın izi olarak okunabilir. Ara yazının ahlaki vurgusu da bu yorumu destekler.",
+              "Görüntü tek başına, doğaüstü bir aynanın yansımayı sakladığı yorumuna da uyar. İki yorumun hangisine ara yazının daha çok destek verdiğini düşün."
             ],
             "question": "Son görüntüde aynayı önceki sahneyle birlikte okumak ne kazandırır?",
-            "answer": "Önce kendini görmeye yarayan yüzeyin daha sonra bedenle yansıma arasındaki ayrımı göstermek için kullanıldığını fark edebiliriz."
+            "answer": "İlk sahnede yaratığı ve yansımasını birlikte gördüğüm için ikisinin birlikte kaybolmasını bekledim. Yansımanın bir süre daha kalması, yaratık gitse de Frankenstein’ın içindeki çatışmanın sürdüğünü düşündürdü. Bu yorumu ara yazı da destekliyor."
           }
         ]
       }

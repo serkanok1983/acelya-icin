@@ -13,6 +13,12 @@ window.ACELYA_DIGEST["sarkac"] = {
     },
   },
   slug: "sarkac",
+  reading: {
+    question: "Bir tam salınımı ölçmek için kaç zil duymalısın?",
+    intro: "Bir salıncağın tam ortadan her geçişinde zil çalıyor. İlk iki zil arasında bir saniye var. O sırada salıncak hangi yöne gidiyor? Okun ucunu izle.",
+    lens: "Bu kez iki bilyeyi de sağ uçtan bırakıyoruz. Soldaki ilk kez sağ uca dönene kadar sağdakinin oraya kaç kez döndüğünü say.",
+    takeaway: "Bir tam salınımı ölçmek için aynı noktadan aynı yönde art arda iki geçişi eşleştir. Aynı yerde, küçük açılarda ipin boyunu dört katına çıkarırsan salınım süresi iki katına çıkar."
+  },
   title: "Sarkaç: Zamanı Ölçen Salınım",
   field: "Fizik",
   level: "Lise–Lisans",
@@ -29,71 +35,72 @@ window.ACELYA_DIGEST["sarkac"] = {
   bigIdea:
     "Bir hareketin tekrarlanması için konumun yanında yönün de başlangıçtakiyle aynı olması gerekir. Küçük açılı salınımlarda periyot ip uzunluğunun kareköküyle orantılıdır. Serbestçe salınan ideal bir sarkaçta kütle bu süreyi değiştirmez.",
   story: [
-    "Vincenzo Viviani’nin anlattığına göre genç Galileo, Pisa Katedrali’nde sallanan bir kandili nabzıyla zamanlamış. Öyküyü bir an için kendi deneyin gibi düşün. Kandil her dönüşte biraz daha kısa bir yay çiziyor. Bu yayı daha kısa sürede mi geçecektir? Yol kısalırken kandilin hızı da azalır. Galileo’nun 1602 tarihli bir mektubunda anlattığı deneylerin ilginç yanı burada. Küçük açılarda salınımın süresi, genlik değişse de hemen hemen aynı kalır. Saat yapımında işe yarayan bu özelliğe <strong>eşzamanlılık</strong> denir.",
-    "1656'da Christiaan Huygens bu fikri bir makineye dönüştürdü. İlk sarkaçlı saatler, günde çeyrek saat kadar şaşan eski saatlerin hatasını günde on beş saniye civarına indirdi. Huygens daha ileri gitti: 1673'te yayımladığı <em>Horologium Oscillatorium</em>'da büyük açılarda eşzamanlılığın bozulduğunu kanıtladı ve topun bir <em>sikloit</em> eğrisi üzerinde salındığı, her genlikte tam eşzamanlı bir sarkaç tasarladı. Bir ip ve bir ağırlık, bilimin ilk hassas ölçüm aletlerinden birine dönüşmüştü.",
-    "Sarkaç yalnızca saat değildir; aynı zamanda bir <strong>yerçekimi ölçeridir</strong>. Periyot g'ye bağlı olduğu için, aynı sarkaç dünyanın farklı yerlerinde farklı hızda tıklar. 1672'de Fransız Guyanası'ndaki Cayenne'de gözlem yapan Jean Richer, Paris'te ayarlı sarkaçlı saatinin günde iki dakikadan fazla geri kaldığını gördü. Bu fark, yerçekiminin enlemle değiştiğinin gözlemsel ipuçlarından biriydi. Sarkaç ile yaydaki küçük titreşimlerin denklemleri benzer biçimdedir. Birinde geri döndüren etkiyi yerçekimi, diğerinde yayın esnekliği sağlar.",
+    "Bir salıncağı kendi hâline bıraktığında her seferinde biraz daha kısa bir yay çizer. Peki gidip gelmesi de giderek kısalır mı? Yol kısalırken hızı da azalır. Küçük açılarda bu iki etki birbirini neredeyse dengeler. Salıncağın ne kadar açıldığına <strong>genlik</strong>, bir tam gidiş dönüşün süresine <strong>periyot</strong> denir.",
+    "Vincenzo Viviani’nin anlattığına göre genç Galileo, Pisa Katedrali’nde sallanan bir kandilin salınımlarını nabzıyla ölçmüş. Sen de bir geçişi saymak yerine on tam salınımın süresini ölçüp ona bölebilirsin. Böylece saati biraz geç durdurmanın tek bir salınım için hesapladığın süreye etkisi azalır.",
+    "Bir saat için asıl önemli olan, genlik değişse de her salınımın aynı süreyi almasıdır. Buna <strong>eşzamanlılık</strong> denir. Christiaan Huygens 1656’da sarkaçlı saati tasarladı. Peki saatin sarkacını daha geniş bir açıdan bıraktığında bu düzen ne ölçüde korunur?",
   ],
   core: [
     {
-      heading: "Geri çağıran kuvvet",
+      heading: "Bilye ortada neden durmaz?",
       body:
-        "Topu dengeden uzaklaştırdığında yerçekimi onu doğrudan aşağı çeker, ama ip gerilimi hareketi bir çember yayına hapseder. İşe yarayan kısım, yerçekiminin yay boyunca bileşenidir: <em>mg·sin θ</em>. Top yana çekilip bırakıldığında bu bileşen onu denge noktasına doğru hızlandırır. Top denge noktasında da hareketlidir ve o noktayı geçer.",
+        "Bilyeyi sağa çekip bırak. Ağırlığı hep aşağı doğru etki eder. Gergin ip bilyeyi bir çember yayı üzerinde tutar. Ağırlığın bu yaya teğet bileşeni bilyeyi ortaya doğru hızlandırır. Tam ortada bu bileşen sıfırdır ama bilye o ana kadar hız kazanmıştır. Karşı tarafa tırmanırken yavaşlar.",
       formula: "F<sub>teğet</sub> = −mg·sin θ",
-      formulaNote: "Eksi işareti kuvvetin daima açıyı küçültme yönünde olduğunu söyler.",
+      formulaNote: "m bilyenin kütlesi, g yerçekimi ivmesi, θ ipin düşeyle yaptığı açıdır. Sağı pozitif seçersen sağdaki bilyeyi sola çeken kuvvetin işareti eksi olur.",
     },
     {
-      heading: "Bir tepe ile bir sonraki tepe arasındaki süre",
+      heading: "İki tepe arasında ne kadar zaman var?",
       body:
-        "Açı izindeki iki komşu tepenin arası bir periyottur. Bu süreyi hesaplamak için ip doğrultusuna dik kuvveti yaz. Newton’un ikinci yasasından mLθ″ = −mg sin θ elde edersin. Ağır bilye daha büyük bir kuvvetle çekilir ama aynı oranda daha zor ivmelenir. Bu yüzden kütle sadeleşir. Açıyı radyanla ölçtüğünde, küçük açılarda sin θ ≈ θ alabilirsin. Böylece θ″ = −(g/L)θ olur. Bilyeyi durgun hâlde bırakırsan çözüm θ(t) = θ₀ cos(√(g/L)t) biçimindedir. Kosinüsün içi 2π kadar ilerleyince bir sonraki tepeye varırsın.",
-      formula: "T = 2π√(L/g)",
-      formulaNote: "Aynı küçük açı ve yerçekiminde uzunluğu dört katına çıkarmak periyodu ikiye katlar. Kütleyi değiştirmek periyodu korur, fakat topun mekanik enerjisi değişir.",
+        "Açı grafiğindeki her tepe, bilyenin sağ uçta yön değiştirdiği bir anı gösterir. Bir tepeden bir sonraki tepeye kadar geçen süre bir periyottur. İpin boyunu (L) dört katına çıkarırsan süre iki katına çıkar. Çünkü küçük açılarda süre, uzunluğun kareköküyle orantılıdır.",
+      further: "Bilyenin yay boyunca ivmesi Lθ″ olur. Burada θ″ açının zamana göre ikinci türevi, yani açısal ivmedir. Newton’un ikinci yasasına göre mLθ″ = −mg sin θ. Kütle iki tarafta sadeleşir. Açıyı radyanla ölçüp küçük açılarda sin θ ≈ θ yazarsan θ″ ≈ −(g/L)θ bulursun. Bu modelde bilyeyi θ₀ açısında durgun hâlde bıraktığında θ(t) = θ₀ cos(√(g/L) t) olur. Kosinüsün içi 2π kadar ilerleyince aynı tepeye dönersin. Dolayısıyla √(g/L) T₀ = 2π.",
+      formula: "T₀ = 2π√(L/g)",
+      formulaNote: "T₀ küçük açı modelinin verdiği süredir. L’yi metre, g’yi m/s² cinsinden yazarsan süreyi saniye cinsinden bulursun. Ağır bilye daha büyük bir kuvvetle çekilir ama onu hızlandırmak da aynı oranda güçtür. Bu yüzden kütle formülde yer almaz.",
     },
     {
       heading: "Enerjinin iki yüzü",
       body:
-        "En yüksek noktada top bir an durur: bütün enerji potansiyeldir. En alt noktada hız en büyüktür: bütün enerji kinetiktir. Arada enerji sürekli biçim değiştirir ama toplamı sabit kalır. Sayfadaki enerji çubukları tam bu değiş tokuşu gösterir. Sönümü açtığında toplam çubuğun yavaşça eridiğini görürsün; enerji yok olmaz, havaya ısı olarak dağılır.",
+        "En alt noktayı sıfır yüksekliği seç. Bilye uçta bir an durduğunda mekanik enerjisinin tamamı potansiyel enerjidir. Ortadan geçerken tamamı kinetik enerjiye dönüşür. Sönüm kapalıyken bir çubuk kısaldıkça öteki aynı miktarda uzar. Sönümü açarsan toplam mekanik enerji azalır. Enerjinin bir kısmı sürtünmeyle çevreye aktarılır.",
       formula: "E = ½m(Lω)² + mgL(1 − cos θ)",
-      formulaNote: "ω açısal hız; Lω topun çizgisel hızı. Potansiyel enerji en alt noktada sıfır alınmıştır.",
+      formulaNote: "ω açının değişim hızıdır. Lω bilyenin yay boyunca hızını verir. İlk terim kinetik, ikinci terim potansiyel enerjidir.",
     },
     {
       heading: "Büyük açılarda formül nerede yanılır?",
       body:
-        "sin θ ≈ θ yaklaşımı açı büyüdükçe kötüleşir; gerçek sarkaç formülün dediğinden daha <strong>yavaş</strong> salınır. 20°'de fark yüzde bir bile değildir, 45°'de yüzde dört, 90°'de yüzde on sekize çıkar. Tam çözüm elips integrali denen özel bir fonksiyon gerektirir; ama ilk düzeltme terimi işin özünü anlatır.",
+        "Bilyeyi daha yüksekten bıraktığında salınımın süresi uzar. Küçük açı formülünün verdiği süreye göre fark 20°’de yüzde birin altında kalır. 45°’de yüzde dörde, 90°’de yüzde on sekize çıkar. Aşağıdaki düzeltme, başlangıç açısı iki katına çıktığında küçük farkların neden yaklaşık dört katına çıktığını gösterir.",
       formula: "T ≈ T<sub>0</sub>·(1 + θ<sub>0</sub>²/16 + …)",
-      formulaNote: "θ₀ radyan cinsinden başlangıç açısı. 45° için 1 + 0.039 ≈ 1.04, yani yüzde dört daha uzun periyot.",
+      formulaNote: "θ₀ başlangıç açısının radyan cinsinden değeridir. 45° için θ₀ ≈ 0,785 ve θ₀²/16 ≈ 0,039 olur. Bu ilk düzeltmeye göre periyot yaklaşık %3,9 uzar.",
     },
   ],
   lab: {
     intro:
-      "Animasyonda küçük açı yaklaşımıyla iki izi yan yana karşılaştırdın. Şimdi aynı uzunlukları <strong>0,50 m</strong> ve <strong>2,00 m</strong> olarak sırayla dene. Buradaki model sinüsü olduğu gibi kullanıyor. Önce 15° ile ölç. Sonra serbest deneyde başlangıç açısını 45° yapıp ölçümü tekrarla. <strong>Ölçülen periyot</strong> için bilyenin düşeyden aynı yönde iki geçişi arasındaki süreye bakıyoruz. İlk ölçüm yaklaşık iki salınım sonra görünür. <strong>Fark</strong> kutusundan ölçümün <strong>Formül T₀</strong> değerini yüzde kaç aştığını oku.",
+      "İki sarkacın izlerini küçük açı modelinde karşılaştırdın. Şimdi <strong>0,50 m</strong> ve <strong>2,00 m</strong> uzunlukları 15°’de sırayla dene. Bu deneyde model, açının sinüsünü doğrudan kullanıyor. Saat, bilyenin ortadan aynı yönde art arda iki geçişi arasındaki süreyi ölçüyor. Sonra serbest deneyde açıyı 45° yap. <strong>Ölçülen periyot</strong> ile <strong>Formül T₀</strong> arasındaki yüzde fark nasıl değişti?",
     experiments: [
       {
         title: "Kütle gerçekten önemsiz mi?",
         predict: "Kütleyi 0,5 kg yerine 5 kg seçersen ölçülen periyot artar mı, azalır mı, aynı mı kalır?",
         do: "İp boyunu 1 m, açıyı 20°, kütleyi 0,5 kg seç. Birkaç salınım bekleyip periyodu kaydet. Kütleyi 5 kg yap, sıfırla ve yeniden ölç.",
         observe: "Her iki ölçümde de 2,021 s bulursun. Küçük açı formülü 2,006 s verir. Yaklaşık %0,77 farkın nedeni başlangıç açısı. Toplam enerji ise ağır bilyede on katına çıkar.",
-        explain: "Yerçekimi kuvveti kütleyle orantılı, ivmeye direnç de kütleyle orantılı; ikisi sadeleşir. Serbest düşmede neden aynı anda düştüklerini hatırla.",
+        explain: "Ağırlık da bilyenin ivmelenmeye gösterdiği direnç de on katına çıkar. Aynı açıda iki bilyenin ivmesi eşit kalır.",
       },
       {
         title: "İpi dört kat uzatırsan ne olur?",
         predict: "İpi 0,50 m’den 2,00 m’ye uzattığında bir tam salınımın süresi kaç katına çıkar?",
         do: "<a href='#sarkac-atolyesi'>Sarkaç atölyesinde tahminini kaydet</a>. İki sarkacı da Dünya’da, 15° başlangıç açısı ve sönümsüz hareketle ölç. İkinci süreyi birinciye bölüp tahmininle karşılaştır.",
         observe: "15° açıyla kısa ipte 1,425 s, uzun ipte 2,849 s ölçersin. İki sürenin oranı yaklaşık 2. İki katı hesaplarken son basamakta görülen fark, ekrandaki sayıların yuvarlanmasından gelir.",
-        explain: "Periyot L'nin kendisiyle değil kareköküyle büyür. √4 = 2 olduğu için dört kat uzunluk iki kat süre demektir.",
+        explain: "İki ipin uzunluklarının oranı 4. Sürelerin oranıysa bunun karekökü, yani 2.",
       },
       {
-        title: "Ay'da sarkaçlı saat",
-        predict: "Aynı sarkacı Ay'a götürürsen (g = 1.62 m/s²) periyot kaç katına çıkar? Tahminini √(9.81/1.62) ile karşılaştır.",
-        do: "L = 1.00 m, θ₀ = 20° ile Dünya'da ölç. Yerçekimi menüsünden Ay'ı seç ve sıfırla; sonra aynısını Jüpiter'le yap.",
-        observe: "Dünya'da 2.021 s, Ay'da 4.974 s, Jüpiter'de 1.272 s; Fark üçünde de +0.77 %. Ay'da salınım ağır çekimde gibi görünür; hız vektörü de kısalır.",
-        explain: "g paydada ve karekök içinde: yerçekimi 9.81/1.62 ≈ 6.06 kat azalınca periyot √6.06 ≈ 2.46 kat uzar. Ölçümlerin oranı da 2.46'dır, çünkü 20°'lik genliğin düzeltme çarpanı her gezegende aynıdır. Sarkaçlı saat Ay'da günde saatlerce geri kalırdı.",
+        title: "Ay’da sarkaçlı saat",
+        predict: "Aynı sarkacı Ay’a götürürsen (g = 1,62 m/s²) periyot kaç katına çıkar?",
+        do: "L = 1,00 m ve θ₀ = 20° seç. Önce Dünya’da ölç. Yerçekimi menüsünden sırayla Ay’ı ve Jüpiter’i seçip ölçümü tekrarla.",
+        observe: "Dünya’da 2,021 s, Ay’da 4,974 s, Jüpiter’de 1,272 s ölçersin. Her üçünde de ölçülen periyot küçük açı formülünün verdiği süreden yaklaşık %0,77 daha uzun.",
+        explain: "Ay’daki süreyi Dünya’dakine bölersen 4,974/2,021 ≈ 2,46 bulursun. Formülde g paydada ve karekök içinde olduğu için beklenen oran √(9,81/1,62) ≈ 2,46. İki yerde de başlangıç açısı aynı olduğundan açı düzeltmesi oranda sadeleşir.",
       },
       {
         title: "Küçük açı nerede biter?",
         predict: "θ₀ = 10°, 45° ve 90° için <strong>Fark</strong> kutusunda hangi yüzdeleri bekliyorsun? Formül yukarı mı, aşağı mı yanılır?",
-        do: "Sönüm kapalıyken sırayla 10°, 45° ve 90° başlangıç açılarını dene; her seferinde birkaç salınım bekleyip farkı oku.",
-        observe: "+0.19 %, +4.00 % ve +18.03 %. Gerçek periyot hep formülden uzundur; 90°'de kesikli çizgiler kırmızı eğrinin yukarı yönlü geçişlerine artık oturmaz, her salınımda yaklaşık 0.36 s kayar.",
-        explain: "sin θ, θ'dan küçüktür; geri çağıran kuvvet formülün varsaydığından zayıftır, top daha tembel döner. Düzeltme terimi θ₀²/16 bunu nicel olarak verir: 10°'de % 0.19, 45°'de % 3.9. 90°'de ise yalnız % 15.4 verir; kalan farkı serinin sonraki terimleri kapatır.",
+        do: "Dünya’da ipi 1 m seç, sönümü kapat. Sırayla 10°, 45° ve 90° başlangıç açılarını dene. Her seferinde birkaç salınım bekleyip farkı oku.",
+        observe: "Ölçtüğün süreler formülün verdiği değeri sırasıyla %0,19, %4,00 ve %18,03 aşar. 90°’de her salınım için yaklaşık 0,36 saniye daha beklersin.",
+        explain: "Açı büyüdükçe bilyeyi ortaya çeken kuvvet küçük açı modelinin öngördüğünden daha zayıf kalır. θ₀²/16 düzeltmesi 10°’de %0,19, 45°’de %3,9, 90°’de %15,4 verir. Büyük açılarda tek düzeltme terimi yetersiz kalır.",
       },
     ],
   },
@@ -104,14 +111,14 @@ window.ACELYA_DIGEST["sarkac"] = {
         "1790’da Fransa’da tartışılan uzunluk ölçülerinden biri, yarım salınımı bir saniye süren sarkacın boyuydu. Formüle T = 2 s yaz. Yerçekimi ivmesini 9,81 m/s² alınca L = g/π² ≈ 0,994 m elde edersin. Bir metreden yalnızca 6 mm kısa. Peki aynı tarifi başka bir enlemde uygularsan ne olur? Yerçekimi ivmesindeki küçük fark cetveline de yansır.",
     },
     {
-      title: "Dünya'nın döndüğünü gösteren ip",
+      title: "Dünya’nın döndüğünü gösteren ip",
       body:
-        "1851'de Léon Foucault, Paris Panthéon'unun kubbesine 67 metrelik bir tele 28 kilogramlık bir top astı. Salınım düzlemi saatte 11 derece dönüyordu. Düzlemi döndüren sarkaç değil, altındaki yer kürenin dönüşüydü: kutupta bir tam tur bir gün sürerdi, Paris'in enleminde yaklaşık 32 saat sürüyordu. İnsanlık ilk kez Dünya'nın dönüşünü gökyüzüne bakmadan, bir odanın içinde gördü.",
+        "1851’de Léon Foucault, Paris’teki Panthéon’un kubbesinden 67 metrelik bir telle 28 kilogramlık bir top sarkıttı. Yerde bir işaret koyduğunu düşün. Bir saat sonra salınım doğrultusuyla işaretin arasında yaklaşık 11° fark görürdün. Dünya döndükçe salınım düzlemi de zemine göre yön değiştirir. Bir tam dönüşün süresi Paris’te yaklaşık 32 saattir.",
     },
     {
       title: "Günde iki buçuk dakika, basık bir gezegen",
       body:
-        "Richer'nin Cayenne'de geri kalan saati, ekvatora yakın yerlerde yerçekiminin biraz daha zayıf olduğunu söylüyordu. Bir yerde salınımı ölçmek yerel yerçekimini verir. Gezegenin biçimine ilişkin çıkarım yapmak için farklı enlemlerdeki ölçümleri ve Dünya’nın dönüşünü birlikte değerlendirmek gerekir.",
+        "Jean Richer, Paris’te ayarladığı sarkaçlı saatin Ekvator’a yakın Cayenne’de her gün iki dakikadan fazla geri kaldığını gördü. Hangi büyüklük değişmiş olabilir? Aynı sıcaklıkta ve aynı uzunlukta salınım süresinin uzaması, yerel yerçekimi ivmesinin daha küçük olduğuna işaret eder. Dünya’nın biçimi hakkında çıkarım yapmak için farklı enlemlerdeki ölçümleri ve Dünya’nın dönüşünü birlikte değerlendirmek gerekir.",
     },
   ],
   worked: {
@@ -120,10 +127,10 @@ window.ACELYA_DIGEST["sarkac"] = {
       "İpi 1 m olan bir sarkacı Dünya’da 20° açıdan bırak. Önce g = 9,81 m/s² ile küçük açı periyodunu hesapla, ardından ölçümle karşılaştır. Son olarak bir saniyede tam bir salınım yapacak sarkacın küçük açı modelindeki boyunu bul.",
     steps: [
       "Formülde L/g = 1/9,81 ≈ 0,1019 s². Karekök aldığında birimin saniyeye dönüştüğünü kontrol et.",
-      "√0,1019 ≈ 0,3193. Bunu 2π ile çarpınca T ≈ 2,006 s çıkar. Düşeyden art arda iki geçişin arası yaklaşık 1,003 s. İlk geçiş sağa, ikincisi sola olduğu için bu yalnız yarım salınım.",
-      "Büyük açı düzeltmesini ekle: θ₀ = 20° = 0.349 rad için θ₀²/16 = 0.0076, yani T ≈ 2.006 s × 1.0076 ≈ 2.021 s. Sayfa 2.021 s ölçer, Fark kutusu +0.77 % gösterir; serinin sonraki terimi (11θ₀⁴/3072) yalnızca 0.0001 s ekler.",
+      "√0,1019 ≈ 0,319. Bunu 2π ile çarpınca T₀ ≈ 2,006 s çıkar. Bilyeyi sağ uçtan bırakırsan önce sola, sonra sağa geçer. Aradaki 1,003 s yalnızca yarım salınımdır.",
+      "20° yaklaşık 0,349 radyandır. İlk düzeltme θ₀²/16 ≈ 0,0076 verir. Süreyi düzelttiğinde 2,006 s × 1,0076 ≈ 2,021 s bulursun. Deneyde de 2,021 s ölçülür. Ekrandaki %0,77 fark, süreler yuvarlanmadan önce hesaplanır.",
       "Bu kez tam salınımı bir saniyeye indir. T = 1 s koyduğunda L = gT²/(4π²) ≈ 9,81/39,48 m ≈ 0,248 m. Yarım salınımı bir saniye süren sarkaçla boylarını karşılaştır.",
-      "Sayfada dene: kaydırıcı 0.05 m'lik adımlarla ilerlediği için L = 0.25 m ve θ₀ = 5° seç. Formül T₀ kutusu 1.003 s, ölçülen periyot 1.004 s gösterir (Fark +0.05 %); 20°'de ise 1.011 s'ye çıkar.",
+      "Kaydırıcı 0,05 m’lik adımlarla ilerliyor. Bulduğun değere en yakın uzunluğu (0,25 m) ve 5° başlangıç açısını seç. Formül 1,003 s, ölçüm 1,004 s verir. Açıyı 20° yapınca ölçülen süre 1,011 s’ye çıkar.",
     ],
     result:
       "Bir metrelik sarkacın küçük açı periyodu 2,006 s’dir. Aynı sarkaç 20°’den bırakıldığında turu yaklaşık 2,021 s sürer. Süreyi denge noktasından başlatıyorsan topun oradan aynı yönde yeniden geçmesini bekle. Ters yöndeki ilk geçiş yalnızca yarım turdur. Aynı küçük açıda uzunluğu 25 cm’ye indirmek tam turun süresini yarıya indirir.",
@@ -132,60 +139,60 @@ window.ACELYA_DIGEST["sarkac"] = {
     {
       myth: "Ağır top daha hızlı salınır.",
       truth:
-        "Periyot formülünde kütle yoktur. Daha büyük kütle daha büyük kuvvet görür ama o kadar da zor ivmelenir. Sayfada kütleyi on katına çıkar ve birkaç salınım bekle; ölçülen periyot yine aynı değeri gösterir.",
+        "Kütleyi on katına çıkardığında ağırlık da aynı oranda büyür. Bilyenin ivmesi değişmez. Sönümü kapatıp kütleyi değiştirerek periyodu ve toplam enerjiyi karşılaştır. Hangisi on katına çıktı?",
     },
     {
       myth: "T = 2π√(L/g) her açıda tam doğrudur.",
       truth:
-        "Bu bir küçük açı yaklaşımıdır. 20°'ye kadar hata yüzde birin altında kalır; 90°'de periyot formülün dediğinden yüzde on sekiz uzundur. Formülün sınırlarını bilmek onu bilmek kadar önemlidir.",
+        "Bu formül küçük açı yaklaşımıdır. 20°’ye kadar fark yüzde birin altında kalır. 90°’de ise salınım, formülün verdiği süreden yaklaşık yüzde on sekiz daha uzun sürer.",
     },
     {
       myth: "En alt noktada top anlık olarak durur.",
       truth:
-        "Tam tersi: en alt noktada hız en büyüktür, sıfır olan teğet ivmedir. Top uç noktalarda durur; teğet ivme de orada en büyüktür. Hız vektörünün uzunluğunu izleyerek bunu doğrula.",
+        "Bilye en alt noktada en hızlıdır. O anda teğet ivme sıfırdır ama yönü değiştiği için merkeze doğru ivmesi vardır. Bilye yalnızca iki uçta bir an durur.",
     },
     {
       myth: "İp her an aynı kuvvetle gerilir.",
       truth:
-        "Gerilim açıyla değişir; en alt noktada hem ağırlığı taşır hem de topu çember üzerinde tutmak için ek kuvvet uygular. 45°'den bırakılan bir sarkaçta alt noktadaki gerilim ağırlığın yaklaşık 1.6 katıdır.",
+        "En alt noktada ip, ağırlığı dengelemenin yanı sıra bilyenin yörüngesini eğmek için de kuvvet uygular. 45°’den bırakılan bir sarkaçta bu noktadaki gerilim ağırlığın yaklaşık 1,6 katıdır.",
     },
   ],
   glossary: [
-    { term: "Periyot (T)", definition: "Bir tam gidiş-dönüşün süresi; saniye ile ölçülür." },
-    { term: "Frekans (f)", definition: "Saniyedeki salınım sayısı, f = 1/T; birimi hertz." },
-    { term: "Genlik", definition: "Denge noktasından en büyük uzaklaşma; sarkaçta başlangıç açısı θ₀." },
-    { term: "Basit harmonik hareket", definition: "Geri çağıran kuvvetin yer değiştirmeyle orantılı olduğu hareket; konum zamanla sinüs gibi değişir." },
-    { term: "Küçük açı yaklaşımı", definition: "Radyan cinsinden küçük θ için sin θ ≈ θ alınması; sarkacı harmonik salınıcıya dönüştüren adım." },
-    { term: "Sönüm", definition: "Hava direnci ve sürtünmenin salınım enerjisini zamanla ısıya çevirmesi; sönüm hızla orantılıysa (sayfadaki model) genlik üstel biçimde azalır." },
-    { term: "Eşzamanlılık (izokronizm)", definition: "Periyodun genlikten bağımsız olması; sarkacı saat yapan, basit sarkaçta yalnız küçük açılarda yaklaşık, sikloit sarkaçta tam geçerli özellik." },
-    { term: "Açısal hız (ω)", definition: "Açının değişim hızı, rad/s. Topun çizgisel hızı v = Lω." },
+    { term: "Periyot (T)", definition: "Bir tam salınımın süresi. Birimi saniyedir." },
+    { term: "Frekans (f)", definition: "Saniyedeki tam salınım sayısı. Birimi hertzdir ve f = 1/T bağıntısıyla hesaplanır." },
+    { term: "Genlik", definition: "Denge noktasından en büyük sapma. Başlangıçta duran bir sarkaçta genlik, bırakma açısının büyüklüğüdür." },
+    { term: "Basit harmonik hareket", definition: "Geri çağıran kuvvetin denge noktasından uzaklıkla doğru orantılı olduğu salınım." },
+    { term: "Küçük açı yaklaşımı", definition: "Radyan cinsinden küçük bir θ açısı için sin θ yerine yaklaşık olarak θ yazmak." },
+    { term: "Sönüm", definition: "Sürtünme gibi etkilerin salınımın mekanik enerjisini zamanla azaltması." },
+    { term: "Eşzamanlılık (izokronizm)", definition: "Genlik değiştiğinde periyodun aynı kalması. Basit sarkaç küçük açılarda yaklaşık olarak bu özelliği gösterir." },
+    { term: "Açısal hız (ω)", definition: "Açının zamana göre değişim hızı. Birimi rad/s’dir. Bilyenin yay boyunca hızı v = Lω olur." },
   ],
   bridge: {
     heading: "Üniversiteye köprü",
     body: [
-      "Lisede sarkaç bir formüldür; üniversitede (önce <strong>Fizik I</strong>'de, sonra <strong>Diferansiyel Denklemler</strong> dersinde) bir <strong>diferansiyel denklem</strong>: θ'' + (g/L)·sin θ = 0. Bu denklemin temel fonksiyonlarla yazılan bir çözümü yoktur; büyük açılarda periyot elips integralleriyle, bilgisayarda ise tam bu sayfanın yaptığı gibi 1/240 saniyelik adımlarla, dördüncü mertebe Runge–Kutta (RK4) yöntemiyle sayısal olarak bulunur. Sönüm ve dışarıdan itme eklendiğinde <em>rezonans</em> ortaya çıkar: salıncağı doğru anda itmekle bir radyonun tek bir istasyonu seçmesi aynı matematiktir.",
-      "İkinci sarkacı birincinin ucuna astığında ise bambaşka bir dünyaya girersin: çift sarkaç, büyük açılarda başlangıç koşullarına aşırı duyarlı <strong>kaotik</strong> bir sistemdir. Aynı denklemler kuantum mekaniğinde harmonik salınıcı olarak, elektronikte LC devresi olarak, moleküllerde bağ titreşimi olarak karşına çıkar. Bu bir rastlantı değildir: kararlı bir dengenin yakınında potansiyel enerji hemen her zaman bir parabole benzer, bu yüzden küçük salınımlar harmoniktir.",
+      "Küçük açı yaklaşımını kaldırırsan sönümsüz hareketin denklemi θ″ + (g/L) sin θ = 0 olur. Periyodu hesaplamanın bir yolu <strong>eliptik integral</strong> kullanmaktır. Buradaki deney başka bir yol izliyor. Her 1/240 saniyede bir açının ve açısal hızın nasıl değiştiğini dördüncü mertebe Runge–Kutta yöntemiyle hesaplıyor. Sonra denge noktasından aynı yöndeki geçişlerin zamanlarını karşılaştırıyor.",
+      "Yan yana iki sarkacın hareketlerini ayrı ayrı hesaplayabilirsin. İkinci sarkacı birincinin ucuna astığında ise her birinin hareketi diğerini etkiler. Bu <strong>çift sarkaç</strong> büyük açılarda kaotik davranabilir. Neredeyse aynı yerden bıraktığın iki çift sarkacın izleri bir süre çakışır, sonra bütünüyle ayrılabilir.",
     ],
     topics: ["Diferansiyel denklemler", "Faz uzayı", "Sönümlü ve sürülen salınıcı", "Rezonans", "Kaos ve çift sarkaç", "Lagrange mekaniği"],
   },
   quiz: [
     {
-      question: "Bir sarkacın periyodunu iki katına çıkarmak için ne yapmalısın?",
+      question: "Yerçekimi ve küçük başlangıç açısı sabitken periyodu iki katına çıkarmak için ne yapmalısın?",
       options: ["Kütleyi iki katına çıkarmak", "Uzunluğu iki katına çıkarmak", "Uzunluğu dört katına çıkarmak", "Başlangıç açısını iki katına çıkarmak"],
       answer: 2,
-      explanation: "T, L'nin kareköküyle orantılıdır; iki kat periyot için dört kat uzunluk gerekir. Kütle denklemde yoktur, küçük açılarda genlik de etkisizdir.",
+      explanation: "Periyot uzunluğun kareköküyle orantılıdır. √4 = 2 olduğundan ipin boyunu dört katına çıkarmalısın.",
     },
     {
       question: "Sarkaç en alt noktadan geçerken hangisi doğrudur?",
       options: ["Hız sıfır, ivme en büyük", "Hız en büyük, teğet ivme sıfır", "Hem hız hem ivme sıfır", "Potansiyel enerji en büyük"],
       answer: 1,
-      explanation: "Alt noktada geri çağıran kuvvet sıfırdır (sin 0 = 0), bu yüzden teğet ivme sıfırdır; ama top en hızlı oradadır ve enerji tümüyle kinetiktir.",
+      explanation: "Ortadan geçerken bilyenin hızı en büyüktür. Ağırlığın teğet bileşeni sıfır olduğu için bu anda teğet ivme de sıfırdır.",
     },
     {
-      question: "Aynı sarkaç Ay'a götürülürse (g altı kat küçük) periyodu yaklaşık kaç kat olur?",
-      options: ["Altı kat", "Yaklaşık 2.45 kat", "Değişmez", "Altıda bir"],
+      question: "Dünya’daki yerçekimi ivmesini Ay’dakinin altı katı al. Aynı sarkacın Ay’daki periyodu Dünya’dakinin kaç katıdır?",
+      options: ["Altı kat", "Yaklaşık 2,45 kat", "Değişmez", "Altıda bir"],
       answer: 1,
-      explanation: "g paydada ve karekök içindedir: √6 ≈ 2.45. Sayfada Yerçekimi g menüsünden Ay'ı seçip ölç: oran 2.46 çıkar, çünkü 9.81/1.62 tam 6 değil, 6.06'dır.",
+      explanation: "Periyot g’nin kareköküyle ters orantılıdır. Beklenen oran √6 ≈ 2,45 olur. Deneydeki değerleri kullanırsan √(9,81/1,62) ≈ 2,46 bulursun.",
     },
   ],
   next: [
