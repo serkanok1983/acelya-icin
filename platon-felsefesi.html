@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Platon: Formlar, Bilgi ve Adalet</title>
-  <meta name="description" content="Çizilmiş bir kare, doğru bir tahmin ve mağaradaki gölge aynı tür bilgi mi verir? Platon’un diyaloglarında ölçütü ve gerekçeyi araştır.">
+  <meta name="description" content="Aynı tapınağa çıkan iki rotayı izle. Platon’un Menon ve Devlet diyaloglarında doğru bir kanaati, onu destekleyen gerekçeyi ve ortak ölçüt arayışını araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #kopru label {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    #kopru input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,18 +26,59 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Platon: Formlar, Bilgi ve Adalet</h1>
-      <p>Çizilmiş bir kare, doğru bir tahmin ve mağaradaki gölge aynı tür bilgi mi verir? Platon’un diyaloglarında ölçütü ve gerekçeyi araştır.</p>
+      <p>Aynı tapınağa çıkan iki rotayı izle. Platon’un Menon ve Devlet diyaloglarında doğru bir kanaati, onu destekleyen gerekçeyi ve ortak ölçüt arayışını araştır.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#kopru">Rehberin tarifini sına</a>
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-lab" id="kopru" aria-labelledby="kopru-baslik">
+      <h2 id="kopru-baslik">Rehberin tarifini sına</h2>
+      <p>Bir geçit seç. Orta köprüyü kapattığında aynı tarif seni hâlâ tapınağa götürüyor mu?</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div role="group" aria-label="Rehberin seçtiği yol">
+            <label><input type="radio" name="route" value="middle" checked> Orta köprüden geç</label>
+            <label><input type="radio" name="route" value="upper"> Üst köprüden geç</label>
+          </div>
+          <label><input type="checkbox" name="closed"> Orta köprüyü kapat</label>
+          <button type="reset" class="app-btn-ghost">İlk tarife dön</button>
+        </form>
+        <div class="lesson-output">
+          <svg viewBox="0 0 380 170" width="100%" aria-hidden="true">
+            <rect width="380" height="170" rx="9" fill="#10212b"/>
+            <path d="M194 0V170" stroke="#235270" stroke-width="56"/>
+            <path d="M39 135H112V33H302V94H112" stroke="#50676e" stroke-width="12" fill="none" stroke-linejoin="round"/>
+            <path d="M158 33H230 M158 94H230" stroke="#e9bd77" stroke-width="18"/>
+            <path d="M158 33H230 M158 94H230" stroke="#936842" stroke-width="18" stroke-dasharray="2 6"/>
+            <path id="gezi-izi" d="M39 135H112V94H302" stroke="#65dfce" stroke-width="6" stroke-linejoin="round" fill="none"/>
+            <circle cx="39" cy="135" r="6" fill="#ffc46d"/>
+            <circle cx="302" cy="94" r="10" stroke="#f7edda" stroke-width="2" fill="none"/>
+            <g id="kopru-engeli" visibility="hidden">
+              <circle cx="153" cy="94" r="12" fill="#3e2732"/>
+              <path d="M147 88L159 100 M147 100L159 88" stroke="#f28c79" stroke-width="4"/>
+            </g>
+            <circle id="gezi-sonu" cx="302" cy="94" r="6" fill="#ffc46d"/>
+            <g fill="#f7edda" font-size="17" text-anchor="middle">
+              <text x="39" y="117">Kapı</text><text x="302" y="126">Tapınak</text>
+            </g>
+          </svg>
+          <dl class="lesson-metrics history-claims" aria-live="polite" aria-atomic="true">
+            <div><dt>Yolculuk</dt><dd data-result>Orta köprüden geçip tapınağa vardın.</dd></div>
+            <div><dt>Rehbere ne sorarsın?</dt><dd data-result>Bu köprü kapanırsa hangi geçidi kullanırsın?</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="lesson-limit">Köprüler bu dersin düşünce deneyine ait. <a href="#argumanlar">Menon’daki örnekte</a> Sokrates, Larissa yolunu doğru tahmin eden bir rehberden söz eder.</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Bir şekli tanımak, doğru yolu bulmak ve bir eğitimin neyi değiştirdiğini açıklamak birbirinden farklı sınamalar getirir. Üç metin kesitini karşılaştır.</p>
+      <p>Menon kartında varış ile açıklamayı ayır. Öteki kartlarda ortak ölçütü, gölgenin kaynağını ve kentle ruh arasında kurulan benzerliği sorgula.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -61,16 +112,16 @@
 
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
-      <h3>Diyalog biçimi</h3>
-      <p>Platon’un eserlerinde Sokrates ve başka kişiler soru sorar, örnek kurar ve birbirini sınar. Menon’da erdemin öğretilip öğretilemeyeceği tartışması araştırmanın nasıl başlayabildiği sorusuna dönüşür. Diyalog kişisinin savını tarihsel Sokrates’in görüşü diye atfetmek için başka kanıtlar gerekir.</p>
-      <h3>Formlar ve öğrenme</h3>
-      <p>Devlet’in VI ve VII. kitaplarında bölünmüş çizgi ve mağara benzetmesi, fark edilir görünüş ile akılla kavranan dayanağın ayrımını kurar. Aynı eserde adalet, kent ve ruh arasındaki bir karşılaştırmayla tartışılır. İyi ideası bilme ve değer sorunlarının birleştiği yerde durur.</p>
+      <h3>Diyalogda kimin sözü?</h3>
+      <p>Menon’da erdemin öğretilip öğretilemeyeceği sorusu araştırma, öğrenme ve bilgi üzerine yeni sorular açar. Yol örneği, doğru kanaatin bir eyleme nasıl kılavuzluk edebileceğini tartışmak için kullanılır. Metindeki Sokrates’in sözlerini tarihsel Sokrates’e doğrudan aktarmak için başka kanıtlar gerekir.</p>
+      <h3>Devlet’te eğitimin yönü</h3>
+      <p>Devlet’in VI ve VII. kitaplarında bölünmüş çizgi ile mağara benzetmesi birbirini izler. İyi ideası çevresinde hem bir şeyi bilmenin hem de onun değerini kavramanın koşulları tartışılır. Mağaraya dönüş bu düşünceyi başkalarına karşı sorumluluk sorununa bağlar.</p>
     </section>
     <section class="lesson-explanation" id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>İki rehber aynı hedefe ulaşıyorsa hangi karşılaştırma hâlâ mümkündür?</summary><p>İki sonuç aynı olduğunda bile her rehberin kabulünün dayanağı farklı olabilir.</p></details>
-      <details class="lesson-question"><summary>Bir şehir düzeninden ruh hakkında sonuç çıkarmanın kilit koşulu nedir?</summary><p>Benzetme ancak sonuca etki eden benzerlikler korunursa destek sağlar.</p></details>
-      <details class="lesson-question"><summary>Bir ölçütün kullanılmasından onun ayrı varlığına geçiş için ne gerekir?</summary><p>Bir ölçütün işe yaraması onun nerede veya nasıl var olduğu sorusunu tek başına çözmez.</p></details>
+      <details class="lesson-question"><summary>Bir rehberin yolu bildiğini varış fotoğrafından çıkarabilir misin?</summary><p>Doğru bir tahminle de aynı fotoğraf çekilebilir. Gerekçeyi öğrenmek için rehbere yol üzerindeki bağlantıları sor.</p></details>
+      <details class="lesson-question"><summary>Bir gölgeyi öncekinden daha iyi açıklamak için gölgenin değişmesi şart mı?</summary><p>Işığın ve nesnenin konumunu öğrenebilirsin. Aynı biçimin nasıl oluştuğunu artık açıklayabilirsin.</p></details>
+      <details class="lesson-question"><summary>Kent ile ruhu karşılaştırırken neye dikkat edersin?</summary><p>Sonucu taşıyan benzerliği belirt. Kentteki iş bölümünün ruhun işleyişiyle nerede ayrıştığını da araştır.</p></details>
     </section>
     <section class="lesson-explanation">
       <h2>Bundan sonra</h2>
@@ -104,8 +155,8 @@
         "menon": [
           "Menon 97a–98a · Yol örneği",
           "Doğru kanaat bir işi başarmaya yardım edebilir. Bilgi, nedenin hesabını verebilmesi bakımından daha kalıcı bir konumda düşünülür.",
-          "Larissa yolunu doğru bilen gibi doğru sanan kişi de yolcuyu ulaştırabilir. Diyalog, doğru kanaatin gerekçeyle bağlanmasını vurgular.",
-          "İyi kurulan bir gerekçe dahi yanlış veya rastlantısal olabilir.",
+          "Larissa yolunu bilen biri de doğru tahmin eden biri de yolcuyu kente ulaştırabilir. İkisinden de yolun neden oraya çıktığını açıklamasını iste.",
+          "Bir rehber doğru yolu bulup sonradan makul bir gerekçe uydurmuş olamaz mı?",
           "Bu örnek gerekçenin önemini gösterir. Bilgi için yeterlilik koşulu başka karşı örneklerle incelenebilir."
         ],
         "magara": [
@@ -137,7 +188,30 @@
     const selection = new URLSearchParams(location.search).get("sav");
     if (selection && window.LessonModel.read(selection)) select.value = selection;
 
+    document.querySelector("#kopru a[href='#argumanlar']").addEventListener("click", () => {
+      select.value = "menon";
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("#argumanlar .history-objection").open = true;
+    });
+
     window.AcelyaLessonLab.mount({
+      kopru({ route, closed }) {
+        const upper = route === "upper";
+        const blocked = !upper && closed;
+        const trace = upper ? "V33H302V94" : blocked ? "V94H132" : "V94H302";
+        document.getElementById("gezi-izi").setAttribute("d", "M39 135H112" + trace);
+        document.getElementById("gezi-sonu").setAttribute("cx", blocked ? 132 : 302);
+        document.getElementById("kopru-engeli").setAttribute("visibility", closed ? "visible" : "hidden");
+        if (blocked) return { readouts: [
+          "Orta köprünün girişinde durdun. Karşı kıyıya geçemedin.",
+          "Kavşağa dönsen hangi yoldan aynı kıyıya geçebilirsin?",
+        ] };
+        const result = upper ? "Üst köprüden geçip güneye indin ve tapınağa vardın." : "Orta köprüden geçip tapınağa vardın.";
+        const question = closed
+          ? "Üst sokağın tapınağa bağlandığını hangi dönemeçten anlayabilirim?"
+          : "İki köprü de açık. Varışımıza bakarak hangi yolu seçtiğimizi anlayabilir miyiz?";
+        return { readouts: [result, question] };
+      },
       argumanlar({ argument }) {
         return { readouts: window.LessonModel.read(argument) };
       },

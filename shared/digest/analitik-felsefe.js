@@ -5,88 +5,90 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Aynı gönderim neden farklı bilgi verir? Bir betimleme, bir dil oyunu ve yanlış çıkan bir tahmin üzerinden analitik felsefenin yöntemlerini karşılaştır.",
-  "hook": "‘Sabah yıldızı’ ve ‘akşam yıldızı’ aynı gezegeni gösteriyor. Bu bilgiyi öğrenmek, ‘Venüs Venüs’tür’ demekten niçin daha çok şey söyler?",
-  "predict": "İkinci anahtarı denediğinde kapıyı yalnız paslı anahtarın açtığını söyleyebilecek misin?",
+  "tagline": "Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.",
+  "hook": "Bir kilit ve iki anahtar var. Paslı anahtarı çevirdin, kapı açıldı. “Bu kilidi açan tek anahtar paslıdır” diyen birini doğruladın mı? Cümlede ikinci bir denemeyi gerektiren sözcüğü bul.",
+  "predict": "İkinci anahtarı denediğinde ilk gözlemin değişmeden kalacak. Peki “tek” sözcüğünü hangi sonuçtan sonra kullanabilirsin?",
   "transfer": {
     "prompt": "Bir okur, romanın yazarıyla gazetede her hafta okuduğu eleştirmenin aynı kişi olduğunu yeni öğreniyor. İki ad da aynı kişiyi gösteriyorsa okur ne öğrendi?",
     "answer": "Okur bu kişiyi iki ayrı yönüyle tanıyordu. Frege’nin ayrımıyla, adların gönderimi aynı olsa da kişiyi sunuş biçimleri farklıydı. Özdeşlik cümlesi, okurun ayrı tuttuğu iki bilgiyi birbirine bağladı."
   },
-  "bigIdea": "Analitik felsefe dili ve çıkarımı çözümlemenin farklı yollarını geliştirdi. Aynı örnek anlam, mantıksal biçim veya sınama sorusu doğurabilir.",
+  "bigIdea": "Bir cümlenin doğru sayılması için dünyada neler olması gerektiğini sor. “Bir anahtar açtı” diyebilmek için bir başarı yeter. “Tek anahtar açtı” diyebilmek için başka hiçbir adayın kilidi açmadığını da göstermen gerekir. İncelediğin adayları baştan belirle.",
   "story": [
-    "Frege Anlam ve Gönderim Üzerine’de (1892) bir ifadenin nesneyi sunuş biçimi ile gönderdiği nesneyi ayırdı. Russell On Denoting’de (1905) belirli betimlemeleri varlık ve teklik koşullarıyla çözümledi. Bu ayrımlar, gündelik dilde benzer görünen cümlelerin mantıksal biçiminin farklı olabileceğini gösterir.",
-    "Viyana Çevresi 1920’ler ve 1930’larda mantık ve empirik sınamanın bilim dilindeki rolünü tartıştı. Wittgenstein’ın Tractatus’u ile daha sonraki Felsefi Soruşturmalar’ı dil üzerine farklı görevler koyar. Quine 1951’de analitik–sentetik ayrımının dayanağını ve tek tek önermelerin bağımsız doğrulanabildiğini sorguladı."
+    "Bir arkadaşın kapıya şöyle bir not bırakmış. “Sana verdiğim iki anahtardan bu kapıyı açan tek anahtar paslıdır.” Paslı anahtarla ilk denemede kapıyı açıyorsun. Telaşın varsa içeri girersin. Amacın notu sınamaksa kapıyı yeniden kilitleyip parlak anahtarı da denersin. Aynı yerde, aynı nesnelerle, iki ayrı işi tamamlamak için gereken kanıt farklı.",
+    "Kapıyı açınca masada iki fotoğraf buldun. Birinde gün doğmadan önce, öbüründe gün battıktan sonra gökte parlak bir nokta görünüyor. İki fotoğrafın da Venüs’ü gösterdiğini öğrendiğinde gökyüzüne bir gezegen eklemedin. Zihninde ayrı duran iki kaydı birleştirdin. Frege’nin sorduğu soru tam burada doğuyor. Aynı şeyi gösteren iki ifade nasıl olur da sana yeni bir bilgi verir?",
+    "Şimdi kapının önündeki arkadaşın elini uzatıp “Anahtar!” diye sesleniyor. Sözcüğün hangi nesneyi gösterdiğini bildiğin hâlde, ona bir şey uzatman mı yoksa elindekini tanıtman mı gerektiğini nereden biliyorsun? Wittgenstein’ın geç döneminde üzerinde durduğu kullanım sorusu, konuşmanın geçtiği etkinliğe bakmanı gerektiriyor."
   ],
   "core": [
     {
-      "heading": "Frege ve aynı gönderim",
-      "body": "İki ifade aynı nesneye gönderse bile o nesneyi kavrayış biçimleri farklı olabilir. Sabah yıldızı ve akşam yıldızı Venüs’e gönderir. Birinin iki ifade arasındaki özdeşliği öğrenmesi bilgi kazanımı olabilir."
+      "heading": "Aynı gezegeni iki kez tanımak",
+      "body": "“Sabah yıldızı sabah yıldızıdır” sözünü duyan biri için araştıracak pek bir şey kalmaz. “Sabah yıldızı akşam yıldızıdır” sözü ise gökyüzündeki iki gözlemi birbirine bağlar. Frege’nin terimleriyle iki ifadenin <strong>gönderimi</strong> aynı, nesneyi <strong>sunuş biçimleri</strong> farklıdır. Bu yüzden iki cümlenin bilgi değeri farklı olabilir."
     },
     {
-      "heading": "Russell ve belirli betimleme",
-      "body": "‘Odanın tek anahtarı paslıdır’ gibi bir betimlemeyi tek bir özel ad gibi almak gerekmeyebilir. Çözümleme bir anahtarın var olmasını, tek olmasını ve paslı olmasını üç ayrı koşul hâline getirir."
+      "heading": "Üç ayrı sınama",
+      "body": "Russell’ın belirli betimlemeler için önerdiği çözümlemeyi anahtarlara uygula. Birincisi, kilidi açan en az bir anahtar var mı? İkincisi, kilidi açan her anahtar az önce bulduğun anahtarla aynı mı? Üçüncüsü, bu anahtar paslı mı? İlk iki soruya evet diyebildiğinde özellik yükleyeceğin tek bir aday kalır. Parlak anahtar da açarsa ikinci koşul aksar."
     },
     {
-      "heading": "Wittgenstein ve dil oyunu",
-      "body": "Sözcüğün anlamını araştırmak için gerçek bir etkinlikte nasıl kullanıldığına bakılabilir. Atölyede ‘anahtar’ sesi bazen bir araç adı, bazen aracı getirme isteği işlevi görür. Etkinliğin düzeni işlevi değiştirebilir."
+      "heading": "Bir sözcük, birkaç iş",
+      "body": "Bir çocuk aletin adını öğrenirken “Anahtar” deyip doğru nesneyi gösterir. Bir usta aynı sözcükle yardımcısından aleti ister. İlkinde sözcüğün uygunluğunu işaret edilen nesneden, ikincisinde işin nasıl sürdüğünden anlayabilirsin. Wittgenstein bu tür ortak etkinliklere bağlı dil kullanımlarını <strong>dil oyunları</strong> olarak ele alır."
     },
     {
-      "heading": "Viyana Çevresi ve sınama",
-      "body": "Bir iddianın deneyimle nasıl karşılaşacağını açıklamak, bilimsel bir savı incelemeyi kolaylaştırır. Bir ses kuralı öne sürülüyorsa hangi kayıtların onu destekleyip hangilerinin zayıflatacağı sorulur. Çevre üyeleri doğrulama ölçütü hakkında farklı görüşler geliştirdi."
+      "heading": "Bir savın sınanması",
+      "body": "“Bu kutudaki her anahtar kilidi açar” diyen birinin savını, kapıyı açmayan tek örnek çürütebilir. Bir tek başarılı deneme bütün kutu için yeterli mi? Kutudaki sayıyı biliyorsan kalanları deneyebilirsin. Kapsamı bütün zamanlara yayılan bir yasada listeyi böyle tüketemezsin. Viyana Çevresi’nde sınanabilirlik üzerine tartışmalar bu güçlüğü de kapsıyordu."
     },
     {
-      "heading": "Quine ve önermelerin ağı",
-      "body": "Bir gözlem, tek bir önermeden çok birbirine bağlı varsayımlar kümesiyle karşılaştırılabilir. Bir sıcaklık tahmini tutmazsa model, başlangıç verisi veya ölçüm aracının ayarı sorgulanabilir. Gözlem tek başına onarımın yerini göstermez."
+      "heading": "Denemeyi neye dayanarak yorumladın?",
+      "body": "Parlak anahtar kapıda dönmedi. Dişleri uyumsuz olabilir. Kilit de sıkışmış olabilir. Aynı anda birden çok varsayıma dayanarak “anahtar yanlış” sonucuna vardın. Quine’ın <strong>bütüncül sınama</strong> düşüncesini burada dene. Az önce çalışan paslı anahtarı yeniden çevirmek iki olasılığı ayırmana nasıl yardım eder?"
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Frege ve aynı gönderim",
-        "predict": "Venüs’ü iki ayrı zamanda tanımak aynı bilgiyi mi verir?",
-        "do": "Argüman haritasında “Frege ve aynı gönderim” seç. İki ifadenin gönderimini ve sunuş biçimini ayrı yaz.",
-        "observe": "Gönderim aynı, sunuş biçimleri farklı olabilir.",
-        "explain": "Bu fark özdeşlik cümlesinin niçin bilgi taşıdığını açıklar."
+        "predict": "Akşam ve sabah görülen iki parlak noktanın aynı gezegen olduğunu bilmeyen biri, iki adı da doğru kullanabilir mi?",
+        "do": "“Frege ve aynı gönderim” kartını aç. İki gözlemi saatlerine göre kaydet. Sonra iki kaydın da Venüs’e ait olduğunu düşün.",
+        "observe": "Saatler ayrı kalır. İki gözlemin aynı gezegeni izlediğini öğrendiğinde, birindeki konum bilgisini ötekine bağlayabilirsin.",
+        "explain": "Bir özdeşliği öğrenmek, iki ayrı betimlemeyi aynı nesnenin kaydı olarak okuyabilmeni sağlar."
       },
       {
         "title": "Russell ve belirli betimleme",
-        "predict": "Odada iki anahtar varsa cümle hangi koşulda aksar?",
-        "do": "Argüman haritasında “Russell ve belirli betimleme” seç. Varlık ile tekliği ayır. Ardından bir anahtar için paslılık koşulunu düşün.",
-        "observe": "İki anahtar bulununca teklik koşulu karşılanmaz.",
-        "explain": "Çözümleme dildeki bir betimlemeyi ayrı doğruluk koşullarına açar."
+        "predict": "Parlak anahtar da kapıyı açarsa paslı anahtarla ilgili kurduğun cümlelerden hangisi değişir?",
+        "do": "“İki anahtarı sına” bölümünde önce yalnız paslı anahtarı seç. Sonra parlak olanı da işaretle. İki cümlenin doğruluk değerlerini izle.",
+        "observe": "Paslı bir anahtarın kapıyı açtığı her iki durumda da doğru. Kilidi açanların sayısı birden ikiye çıkınca yalnız ikinci cümle değişir.",
+        "explain": "“Bir” sözüne uygun tek tanık yeter. “Tek” dediğinde aynı işi gören ikinci bir tanığı da dışlamış olursun."
       },
       {
         "title": "Quine ve önermelerin ağı",
-        "predict": "Bir tahmin yanlış çıktığında model mi, alet mi değişmeli?",
-        "do": "Argüman haritasında “Quine ve önermelerin ağı” seç. İtirazı aç ve aynı gözleme rağmen iki olası onarım yaz.",
-        "observe": "Hem aleti sınamak hem de tahmin varsayımlarını gözden geçirmek mümkündür.",
-        "explain": "Gözlem, tahmini oluşturan varsayımların birlikte sınandığını gösterir."
+        "predict": "Parlak anahtar dönmediyse anahtarın kapıya uymadığını kesin söyleyebilir misin?",
+        "do": "“Quine ve önermelerin ağı” kartında itirazı aç. Anahtarları değiştirmeden önce yalnız kilidin durumunu değiştirip başka bir açıklama kur.",
+        "observe": "Sıkışmış bir kilit de farklı dişleri olan bir anahtar da aynı sonucu verebilir.",
+        "explain": "Az önce işe yarayan anahtarı tekrar denemek, kilidin hâlâ çalıştığı varsayımını ayrıca sınamana yardım eder."
       }
-    ]
+    ],
+    "intro": "<a href=\"#kilit\">İki anahtarı sına</a> İki anahtarın hangilerinin kapıyı açacağını seç. Sonra <a href=\"#argumanlar\">argüman haritasında</a> savı ve itirazı karşılaştır."
   },
   "wow": [
     {
-      "title": "Bir özdeşlik bilgi verir",
-      "body": "İki ifadede aynı nesneye ulaşıldığını keşfetmek, nesnenin yalnız bir adını tekrar etmekten farklıdır."
+      "title": "Tek bir tanık",
+      "body": "“En az bir anahtar kapıyı açmaz” sözünü doğrulamak için kaç başarısızlık ararsın? Tek örnek yeter. Sözün içinde “açmaz” geçmesi örnek sayısını artırmıyor."
     },
     {
-      "title": "Tek bir sözcükle istek",
-      "body": "Bir aletin adı, yapılan işin bağlamında o aleti getirme talebi olarak duyulabilir."
+      "title": "İki ayrı liste",
+      "body": "“Masada tek anahtar var” ile “Masada kilidi açan tek anahtar var” cümlelerinde saydığın şeyleri yaz. Masaya işe yaramayan üçüncü bir anahtar koyunca ikinci sayım değişmez."
     },
     {
-      "title": "Gözlem bir ağa dokunur",
-      "body": "Bir modelin yanlış tahmini, veri veya ölçüm ayarıyla ilgili yardımcı varsayımları da tartışmaya açar."
+      "title": "Teklik korunabilir",
+      "body": "Paslı anahtarın yerine parlak olan çalışsın. Hâlâ tek bir anahtar kapıyı açar. Bu kez cümlenin yalnızca paslı olma koşulu bozulur."
     }
   ],
   "worked": {
-    "title": "İki anahtar",
-    "prompt": "‘Odanın tek anahtarı paslıdır’ deniyor. Odada biri paslı, ikisi de kapıyı açan iki anahtar var. Russell’ın çözümlemesini uygula.",
+    "title": "Yedek anahtar gelince",
+    "prompt": "Tek aday paslı bir anahtar ve kilidi açıyor. Aday listesine parlak bir anahtar ekledin. Onu denemeden önce bildiklerinle denedikten sonra bildiklerini ayır.",
     "steps": [
-      "En az bir anahtar bulunması koşulunu kontrol et.",
-      "Birden fazla anahtar olduğu için teklik koşulunu yeniden denetle.",
-      "Paslı bir anahtar bulunması ile tek paslı anahtara ilişkin savı ayır."
+      "Paslı anahtarın açtığını kaydet. Yeni aday gelince bu gözlem kaybolmadı.",
+      "İkinci adayın açıp açmadığı henüz bilinmiyor. Teklik hakkında kararını beklet.",
+      "Parlak anahtarın da kapıyı açtığını görürsen kilidi açanların sayısını ikiye çıkar. Açmadıysa birde tut."
     ],
-    "result": "Odada bir anahtarın bulunması varlık koşulunu sağlar. Kapıyı iki anahtarın açması ise “tek anahtar” koşulunu bozar. Paslı anahtarı göstermek cümleyi kurtarmaz, çünkü Russell’ın çözümlemesinde üç koşulun birlikte sağlanması gerekir."
+    "result": "Yeni bir adayın varlığı tek başına teklik koşulunu bozmaz. O adayın da kilidi açması gerekir. İki adayı denediğinde sonucu bu liste için söyleyebilirsin."
   },
   "misconceptions": [
     {
@@ -201,5 +203,17 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
       "note": "İki Dogma ve doğrulama bütüncülüğü."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "İki anahtar": {
+      "at": 920,
+      "question": "İkinci kapının eşiğinde gördüğün ışık, ilk anahtarla ilgili hangi cümleyi değiştirdi?",
+      "description": "İki kapı da açık. Paslı anahtarın kilidi açtığı hâlâ doğru, üstelik parlak anahtar da kilidi açtı. Teklik koşulu bozuldu."
+    },
+    "Yalnız paslı anahtar": {
+      "at": 840,
+      "question": "İki adaydan birini elemek için neyi görmen gerekti?",
+      "description": "Sağdaki parlak anahtar denendi ve kapı kapalı kaldı. Solda ise aynı kilit paslı anahtarla açılmıştı. Bu ikisi arasında bir tek paslı anahtar işe yarıyor."
+    }
+  }
 };

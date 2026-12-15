@@ -873,6 +873,45 @@ body.app-page .lesson-opening .lesson-context {
   max-width: 68ch;
   margin: clamp(24px, 3vw, 40px) auto;
 }
+body.app-page .lesson-measure {
+  margin: 1.25rem auto;
+  padding: 1rem 0;
+  width: min(100%, 73ch);
+  border-block: 1px solid var(--border);
+  color: var(--text);
+  font: 400 1rem/1.55 var(--font);
+}
+.lesson-measure label {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.lesson-measure input[type=range], .lesson-measure select {
+  box-sizing: border-box;
+  display: block;
+  min-height: 44px;
+  margin: .6rem 0;
+  width: 100%;
+  accent-color: var(--accent);
+  font: inherit;
+}
+.lesson-measure select {
+  padding: .4rem .75rem;
+  border-radius: .5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: inherit;
+}
+.lesson-measure output {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-measure strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-bottom: .25rem;
+}
 body.app-page .lesson-opening .lesson-action,
 body.app-page .digest .lesson-transfer h2,
 body.app-page .digest-head h2 {

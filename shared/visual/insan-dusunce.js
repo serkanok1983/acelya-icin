@@ -175,43 +175,78 @@
     g.circle(x, y, 38, ivory, brass, 3);
     g.line(x, y, x + 25 * Math.sin(angle), y - 25 * Math.cos(angle), black, 4);
   }
+  // Aynı kapının iki ayrı denemesi. İkinci anahtar ilk denemenin kapısını devralmaz.
   add(
     "analitik-felsefe",
-    "Tek anahtar koşulu",
-    "“Odanın tek anahtarı paslıdır” cümlesini iki anahtarlı bir odada sına.",
+    "Bir kilit, iki deneme",
+    "Eldeki iki anahtarı aynı kapıda sırayla deniyoruz. “Bu kilidi açan tek anahtar paslıdır.” İlk açılışı görmek bu cümleye inanmak için yeter mi?",
     [
-      ["Varlık", "Kapıyı açan en az bir anahtar var. Birinci koşul sağlanıyor."],
-      ["Biriciklik", "İkinci anahtar da aynı kilidi açıyorsa “tek” koşulu bozulur."],
-      [
-        "Nitelik",
-        "Bir anahtarın paslı olması, tek anahtar bulunduğunu göstermez. Russell’ın çözümlemesinde koşullar birlikte gerekir.",
-      ],
+      ["Önce paslı anahtar", "İki resimde de aynı kilit var. Soldaki denemede kapı aralanınca hangi sözü doğrulayabilirsin?"],
+      ["Sırada parlak anahtar", "Soldaki sonucu sakla. İkinci denemede kapıyı baştan kapattık. Sağda anahtar döndüğünde eşikte ışık belirecek mi?"],
+      ["“Tek” sözü", "Açılan kapıları say. İki denemenin sonunda “Bir paslı anahtar açtı” ile “Kilidi açan tek anahtar paslıdır” aynı sonucu mu veriyor?"],
     ],
     (g, t) => {
-      door(g, 572, 269, 113);
-      let p = g.phase(t, 0.1, 0.85);
-      drawKey(g, 169 + 182 * p, 142, 1.15, clay);
-      if (!g.choice) drawKey(g, 182 + 180 * p, 222, 1.05, brass);
-      if (g.choice) label(g, 399, 260, "Tek anahtar");
-      else cap(g, "İki anahtar  •  tek kapı");
+      const { paper, teal, coral, gold, muted } = g.colors;
+      g.rect(0, 0, 800, 400, "#0f202c");
+      g.line(400, 34, 400, 312, "#3a525d", 2);
+      let tried = 0, count = 0;
+      for (let i = 0; i < 2; i++) {
+        const x = 20 + 392 * i, p = g.phase(t * 2 - i, 0, 1);
+        const success = !i || !g.choice;
+        const key = i ? gold : coral;
+        const decided = p >= .6;
+        if (decided) {
+          tried++;
+          if (success) count++;
+        }
+        g.text(x + 184, 43, i ? "2   Parlak anahtar" : "1   Paslı anahtar", 24, key, "center");
+        // Kapı kanadı sağ kenardaki menteşeden döner. İçerideki manzara hep aynı.
+        const opening = success ? g.phase(p, .6, .89) : 0;
+        const left = x + 168, right = left + 135;
+        const edge = right - 135 * Math.cos(opening * 1.28);
+        const rise = Math.sin(opening * 1.28) * 14;
+        g.rect(left - 9, 64, 153, 199, "#334951", "#6e8186", 2);
+        g.rect(left, 72, 135, 188, "#f8cf85");
+        g.circle(left + 55, 123, 22, "#fff6ce");
+        g.path([[left,175],[left+32,133],[left+64,178],[left+90,147],[right,178],[right,260],[left,260]], null, 0, "#50868c", true);
+        g.path([[left,186],[left+38,203],[left+89,166],[right,206],[right,260],[left,260]], null, 0, "#27505b", true);
+        g.path([[edge,72+rise],[right,72],[right,260],[edge,260-rise]], "#dfb277", 3, "#6c4739", true);
+        for (const u of [.12, .38, .62, .88]) {
+          const xx = edge + (right - edge) * u;
+          g.line(xx, 82 + rise * (1-u), xx, 250 - rise * (1-u), "#94634d", 2);
+        }
+        for (const yy of [96, 229]) {
+          g.line(right, yy, edge + (right - edge) * .15, yy + (yy < 164 ? rise : -rise) * .85, "#382e30", 7);
+          g.circle(right - 6, yy, 4, brass);
+        }
+        const lock = edge + (right - edge) * .18;
+        g.circle(lock, 170, 13, "#192731", brass, 3);
+        g.line(lock, 164, lock, 176, gold, 3);
+        if (opening > 0) g.path([[left,260],[edge,260-rise],[edge-10,273],[left-31,273]], null, 0, "#eab86a80", true);
+        g.line(left - 19, 262, right + 18, 262, ivory, 4);
+        const approach = g.phase(p, 0, .38) - g.phase(p, .60, .96);
+        const dx = left + 24 - 104 - (1-approach) * 55;
+        const shake = success ? 0 : 5 * Math.sin(6 * Math.PI * g.phase(p, .42, .61));
+        g.ctx.save();
+        g.ctx.translate(dx + shake, 170);
+        g.ctx.scale(1, Math.cos(Math.PI * (g.phase(p, .38, .60) - g.phase(p, .66, .90))));
+        drawKey(g, 0, 0, 1.43, key);
+        if (!i) for (const q of [33,61,87]) g.circle(q, -1, 2.8, "#8b432c");
+        g.ctx.restore();
+        const color = decided ? success ? teal : coral : muted;
+        g.text(x + 184, 305, decided ? success ? "Açıldı" : "Açılmadı" : p ? "Deneniyor" : "Sırada", 24, color, "center");
+        g.line(x + 38, 322, x + 330, 322, "#3a505a", 4);
+        g.line(x + 38, 322, x + 38 + 292*p, 322, color, 4);
+      }
+      g.text(400, 375, "Açan   " + count + "      ·      " + (tried < 2 ? "Sırada   " + (2-tried) : count === 1 ? "Tek anahtar" : "İki anahtar"), 25, paper, "center");
     },
+    ["İki anahtar", "Yalnız paslı anahtar"],
+    [
+      "Paslı anahtar kilidi açtı. Parlak anahtar da açınca “tek” koşulu bozuldu. İlk gözlem doğru kaldı.",
+      "Parlak anahtar kapıyı açamadı. İki adaydan yalnız biri kilidi açtı ve o da paslıydı. Listeye bir anahtar daha girse onu da denemek gerekirdi.",
+    ],
   );
-  scenes["analitik-felsefe"].choices = {
-    label: "Kilidi açan anahtarlar",
-    options: ["İki anahtar", "Yalnız paslı anahtar"],
-    results: [
-      "İki anahtar da kilidi açtığında “tek” koşulu bozulur.",
-      "Kapıyı yalnız paslı anahtar açıyorsa varlık, biriciklik ve paslı olma koşulları birlikte sağlanır.",
-    ],
-    captions: [
-      null,
-      [
-        "Paslı anahtar kapıya ilerler.",
-        "İkinci anahtar bu kilidin anahtarları arasında yer almaz.",
-        "Kapıyı yalnız paslı anahtar açıyorsa varlık, biriciklik ve paslı olma koşulları birlikte sağlanır.",
-      ],
-    ],
-  };
+  scenes["analitik-felsefe"].choices.label = "Kilidi açan anahtarlar";
   add(
     "aristoteles-felsefesi",
     "Bir kemer için dört niçin",
@@ -425,42 +460,81 @@
   };
   add(
     "empirist-felsefe",
-    "Çekmece yarın da açılır mı?",
-    "Her çekişin geçmişteki bir deneme olduğunu düşün. Gelecek denemeyi ayrıca izle.",
+    "Çekmece üçüncü kez ne kadar açılır?",
+    "Çekmeceyi yandan görüyorsun. Üç çekişin de başladığı çizgi aynı. Ön kenardaki sarı işareti alttaki üç ölçüyle eşleştir.",
     [
-      ["Kayıt", "Önceki denemelerin tümünde çekmece açıldı."],
-      [
-        "Beklenti",
-        "Aynı davranışın yine görülmesini bekleyebilirsin. Bu beklenti geçmişten geleceğe bir geçiş içerir.",
-      ],
-      [
-        "Olası durum",
-        "Raya yeni giren bir engel gelecek denemeyi değiştirir. Geçmiş kayıtlar bu durumla mantıksal olarak çelişmez.",
-      ],
+      ["İlk iz", "Sarı işaret kapalı konumdan kaç santimetre uzaklaştı? Çekmece geri girerken ilk izin ucuna bak."],
+      ["İkinci iz", "İkinci çekiş de ilk çizginin sonuna kadar gitti mi? Üçüncü çizginin nereye kadar uzayacağını tahmin et."],
+      ["Yeni çekiş", "Rayı kontrol et. İlk iki ölçüyü silmeden farklı bir sonuç alabilir misin? Bir beklentinin nasıl oluştuğunu ve ne zaman boşa çıkabileceğini ayır."],
     ],
     (g, t) => {
-      let a = Math.sin(t * Math.PI * 3) ** 2 * (g.choice && t > 0.66 ? 0.23 : 1);
-      g.rect(205, 115, 300, 140, "#675647", brass, 3);
-      g.rect(225 + 95 * a, 137, 256, 86, "#ab845c", ivory, 2);
-      g.line(397 + 70 * a, 171, 432 + 70 * a, 171, black, 5);
-      if (g.choice && t > 0.66)
-        g.path(
-          [
-            [485, 239],
-            [520, 239],
-            [504, 215],
-          ],
-          null,
-          0,
-          clay,
-          true,
-        );
-      cap(g, g.choice ? "Son denemede raya giren takoz" : "Serbest rayda aynı çekiş");
+      const { gold, paper, teal, coral, muted } = g.colors;
+      g.rect(0, 0, 800, 400, "#10212b");
+      const turn = Math.min(2, Math.floor(3*t));
+      const p = 3*t - turn;
+      // İlk iki çekişte çekmece kapanır, çizgi ulaşılan en uzak noktayı tutar.
+      const travel = 20 * g.phase(p,.06,.60);
+      const stop = g.choice && turn === 2;
+      const peak = Math.min(travel, stop ? 8 : 20);
+      const opening = turn < 2 ? peak * (1-g.phase(p,.66,1)) : peak;
+      const X = cm => 337 + cm * 13;
+      const front = X(opening);
+      g.text(37, 40, (turn+1) + ". çekiş", 24, paper);
+      g.text(761, 40, stop ? "Engel   ·   8 cm" : "Ray açık", 23, stop ? coral : muted, "right");
+      g.rect(38, 63, 299, 134, "#142d35", stone, 3);
+      for (let y of [62,187]) {
+        g.rect(33, y, 304, 12, "#a87553", ivory, 1);
+        g.line(48, y+6, 302, y+6, "#6d4736", 2);
+      }
+      g.line(337, 183, 615, 183, "#4a6572", 8);
+      const force = g.phase(p,.06,.60) - g.phase(p,.6,.97);
+      if (force>0) {
+        const tip = front + 60 + force * 24;
+        g.line(front+42,126,tip,126,gold,3);
+        g.path([[tip-8,119],[tip,126],[tip-8,133]], gold, 3);
+      }
+      g.rect(front-282, 91, 273, 79, "#81583e", "#c89468", 2);
+      for (let i=0;i<5;i++) {
+        const x = front - 269 + i*54;
+        g.line(x,101,x+33,101,"#b48157",3);
+        g.line(x+15,154,x+44,154,"#62442e",2);
+        g.circle(x+10,176,7,black,stone,3);
+      }
+      g.rect(front-19, 81, 19, 101, "#bd8452", gold, 2);
+      g.path([[front,109],[front+18,109],[front+18,143],[front,143]], gold, 6);
+      g.circle(front+18,126,6,ivory);
+      if (stop) {
+        const lift=16*(1-g.phase(p,0,.13));
+        g.path([[X(8),183+lift],[X(8),153+lift],[X(8)+30,183+lift]], coral, 2, "#ac5041", true);
+      }
+      g.line(X(0),210,X(20),210,stone,2);
+      for (let i=0;i<=20;i++) {
+        const x=X(i);
+        g.line(x,210,x,i%4?216:221,stone,2);
+        if (i%4===0) g.text(x,243,i,20,muted,"center");
+      }
+      g.text(673,237,"cm",20,muted);
+      g.line(front,185,front,208,gold,3);
+      g.path([[front-6,201],[front+6,201],[front,211]],null,0,gold,true);
+      for (let i=0;i<3;i++) {
+        const y=269+43*i, cm=i<turn?20:i===turn?peak:0;
+        const c=i===2?stop?coral:gold:teal;
+        g.text(37,y+7,i===2?"3   Yeni ölçü":(i+1)+"   Önceki ölçü",22,i<=turn?paper:muted);
+        g.line(X(0),y,X(20),y,"#314956",9);
+        if (cm>0) {
+          g.line(X(0),y,X(cm),y,c,9);
+          g.circle(X(cm),y,7,paper,c,3);
+        }
+        const amount=Number(cm.toFixed(1)).toLocaleString("tr-TR");
+        g.text(761,y+7,i>turn?"—":amount+" cm",22,c,"right");
+      }
+      g.rect(37,383,726,3,"#284755");
+      g.rect(37,383,t*726,3,teal);
     },
     ["Serbest ray", "Yeni engel"],
     [
-      "Çekmece tekrarlanan çekişlerde aynı mesafeyi kat ediyor. Son açılış önceki izlerle uyuşuyor.",
-      "Son denemede raya bir takoz giriyor. Çekmece yine çekiliyor ama önceki denemelerdeki kadar açılamıyor.",
+      "Üç çizgi de 20 cm’de bitti. Bu deneme beklentini destekliyor. Dördüncü çekişin de 20 cm olacağını ileri sürmek için ray hakkında ne varsayıyorsun?",
+      "İlk iki ölçü 20 cm olarak kaldı. Üçüncü çekişte ön kenar takozun bulunduğu 8 cm çizgisinde durdu. Eski kayıtlar doğruyken yeni beklenti boşa çıkabildi.",
     ],
   );
   add(
@@ -1094,49 +1168,95 @@
       ],
     ],
   };
-  function streets(g) {
-    for (let y of [133, 206, 267]) g.line(110, y, 686, y, "#536e76", 9);
-    for (let x of [180, 350, 535, 652]) g.line(x, 102, x, 282, "#536e76", 9);
-  }
+  // İki yol da aynı kapıya çıkar. Hangi köprüden geçildiğini yürünmüş iz gösterir.
   add(
     "platon-felsefesi",
-    "İki rehber, bir kapalı yol",
-    "Her iki rehber de ilk gün doğru adrese ulaşıyor. Yol kapanınca ikinci bir deneme yap.",
+    "Rehber yolu biliyor mu?",
+    "Kent kapısından çıkıp karşı kıyıdaki tapınağa gidiyorsun. Rehber iki köprüden birini seçecek. Yalnız varış noktasını görseydin seçimini anlayabilir miydin?",
     [
-      ["İlk varış", "Aynı doğru sonuca ulaşmak, yolun neden doğru olduğunu bilen kişiyi ayırmaya yetmez."],
-      ["Değişiklik", "Kestirme geçit kapandığında ezberlenen yol kesilir."],
-      [
-        "Gerekçe",
-        "Yeni bir güzergâh kurup neden aynı adrese ulaştığını açıklayabilmek, bilginin gerekçesi için yeni bir sınamadır.",
-      ],
+      ["Ortak sokak", "Kapıdan ilk kavşağa kadar iki yolculuğun izleri aynı. Hangi köprünün açık olduğunu nasıl anlayabilirsin?"],
+      ["Yol ayrımı", "Ortadaki köprünün girişini kontrol et. Turkuaz iz hangi sokağa sapıyor? Rehberin seçiminin gerekçesi ne olabilir?"],
+      ["Aynı hedef", "İki izi üst üste düşündüğünde tapınağa çıkan son iki yol nerede birleşiyor? Rehberin bu kenti ne kadar iyi bildiğini sınamak için yeni bir soru tasarla."],
     ],
     (g, t) => {
-      streets(g);
-      let pts = g.choice
-        ? [
-            [180, 267],
-            [180, 133],
-            [652, 133],
-            [652, 206],
-          ]
-        : [
-            [180, 267],
-            [350, 267],
-            [350, 206],
-            [652, 206],
-          ];
-      if (g.choice) g.line(338, 232, 362, 246, clay, 8);
-      let k = Math.min(2, Math.floor(t * 3)),
-        p = t === 1 ? 1 : (t * 3) % 1,
-        [a, b] = [pts[k], pts[k + 1]];
-      g.path(pts, g.colors.teal, 3);
-      g.circle(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, 10, brass);
-      cap(g, "Başlangıçtan aynı adrese iki güzergâh");
+      const { paper, muted, coral, gold, teal } = g.colors;
+      const closed = !!g.choice, bridge = closed ? 84 : 166;
+      const path = [[96,282],[210,282],[210,bridge],[445,bridge],[445,166]].slice(0,closed?5:4);
+      g.rect(0,0,800,400,"#0e202b");
+      g.rect(26,26,490,294,"#1a363a",stone,1);
+      g.rect(260,27,66,292,"#1d4c64");
+      for (let i=0;i<10;i++) {
+        const x = 269+29*(i%2), y = 35+i*27;
+        const ripple = Math.sin(t*16+i)*3;
+        g.path([[x,y],[x+8,y+ripple],[x+16,y],[x+23,y+ripple]],"#72abb8",2);
+      }
+      // Kentin avluları ve iki köprü.
+      for (const [x,y] of [[70,86],[141,86],[70,178],[141,178],[374,125],[374,240],[460,253]]) {
+        g.rect(x-19,y-21,44,49,"#112a30");
+        g.rect(x-23,y-25,44,49,"#345051",stone,1);
+        g.rect(x-16,y-18,31,34,"#223e40","#476364",2);
+        g.line(x-19,y-22,x-19,y+18,ivory,1);
+      }
+      for (const [x,y] of [[50,133],[102,127],[142,233],[79,236],[482,205],[413,268],[480,62],[234,45]]) {
+        g.circle(x+3,y+4,12,"#122c30");
+        g.circle(x,y,10,"#2f685d","#669880");
+        g.circle(x-3,y-3,4,"#84ab79");
+      }
+      const roads = [[[96,282],[210,282],[210,84],[445,84],[445,166]],[[210,166],[445,166]]];
+      for (const road of roads) {
+        g.path(road,"#202c2e",23);
+        g.path(road,"#7e755e",17);
+        g.path(road,"#ac9771",8);
+      }
+      for (const yy of [84,166]) {
+        const c = closed && yy===166 ? "#705249" : "#e3bd84";
+        g.rect(249,yy-13,88,26,"#614839",c,2);
+        for(let x=253;x<337;x+=8) g.line(x,yy-9,x,yy+9,c,5);
+      }
+      if (closed) {
+        g.circle(245,166,17,"#3a2630",coral,3);
+        g.line(237,158,253,174,coral,4);
+        g.line(253,158,237,174,coral,4);
+      }
+      g.rect(65,265,27,35,"#28383b",brass,3);
+      g.line(65,265,92,265,ivory,5);
+      g.line(75,282,75,300,ivory,5);
+      g.text(78,252,"Kapı",20,paper,"center");
+      for (let x=426;x<=464;x+=12) g.rect(x,120,6,25,ivory);
+      g.path([[415,119],[445,101],[475,119]],brass,2,ivory,true);
+      g.line(417,146,473,146,brass,5);
+      g.text(447,207,"Tapınak",20,paper,"center");
+      const lengths = path.slice(1).map(([x,y],i)=>Math.hypot(x-path[i][0],y-path[i][1]));
+      const distance = lengths.reduce((sum,len)=>sum+len,0)*t;
+      let remains = distance, point = path[0];
+      for (let i=0;i<lengths.length;i++) {
+        const [x,y]=path[i], [xx,yy]=path[i+1], f=Math.min(1,remains/lengths[i]);
+        point=[x+(xx-x)*f,y+(yy-y)*f];
+        g.line(x,y,...point,"#123e43",10);
+        g.line(x,y,...point,teal,5);
+        g.circle(x,y,5,teal);
+        remains-=lengths[i];
+        if (remains<=0) break;
+      }
+      g.circle(...point,15+3*Math.sin(14*Math.PI*t),null,gold,2);
+      g.circle(...point,9,gold,black,3);
+      g.text(546,62,"Orta köprü",23,paper);
+      g.text(546,103,closed?"Kapalı":"Açık",29,closed?coral:teal);
+      g.line(546,128,768,128,"#4e6a70",2);
+      const crossed=lengths[0]+lengths[1]+127;
+      const log = [[0,"Kent kapısı"],[114,"İlk kavşak"],[crossed,closed?"Üst köprü":"Orta köprü"],[lengths.reduce((a,b)=>a+b,0),"Tapınak"]];
+      g.line(558,165,558,288,"#4e6a70",4);
+      for (const [j,[at,what]] of log.entries()) {
+        const y=165+j*41, reached=distance>=at;
+        g.circle(558,y,8,reached?teal:black,reached?teal:stone,2);
+        g.text(581,y+7,what,22,reached?paper:muted);
+      }
+      g.text(400,370,point[0]<260 ? "Hangi geçit açık?" : point[0]<=326 ? "İki kıyı arasında" : "Aynı adrese hangi yoldan geldin?",24,gold,"center");
     },
     ["İlk güzergâh", "Kestirme kapalı"],
     [
-      "İşaret açık kestirmeden geçerek adrese varıyor. Bu tek varış, rehberin yolu nasıl bildiğini açıklamıyor.",
-      "Kestirmedeki engel görünürken işaret üst sokaktan dolaşıp aynı adrese varıyor. Hedef sabit, izlenen yol değişiyor.",
+      "Rehber orta köprüden geçti ve tapınağa ulaştı. Doğru bir tahmin de seni buraya getirebilirdi. Hangi soruyla yolu nasıl bulduğunu öğrenirsin?",
+      "Orta köprü kapalıyken rehber üst köprüden geçip tapınağa indi. Yeni yol da işe yaradı. Seçimini hangi bağlantılara dayanarak yaptığını hâlâ sorman gerekiyor.",
     ],
   );
   add(

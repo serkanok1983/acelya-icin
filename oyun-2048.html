@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
     <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="On dokuz yaşında bir geliştiricinin hafta sonu projesi, ikinin kuvvetlerini dört yöne kaydırtıyor. Skorun içinde gizli bir sayaç, tahtada bozulmayan bir toplam ve 131 072'de duran bir tavan var.">
+  <meta name="description" content="İki 4’ün geçmişini renkli izlerden oku. Aynı satıra farklı puanlarla ulaşmayı dene ve toplamı koruyan işlemle puan getiren işlemi ayır.">
   <title>2048</title>
   <style>
     * { box-sizing: border-box; }
@@ -82,6 +82,12 @@
 <div class="game-stage">
   <canvas id="gameCanvas" width="520" height="520" role="img" aria-label="2048 oyun tahtası"></canvas>
 </div>
+
+<section class="lesson-measure" aria-labelledby="measureLabel">
+  <label id="measureLabel" for="measureSetting">Aynı sola kaydırmayı hangi satırda deneyelim?</label>
+  <select id="measureSetting"><option value="2,2,2,2">2 · 2 · 2 · 2</option><option value="2,2,4,8">2 · 2 · 4 · 8</option><option value="2,0,2,4">2 · Boş · 2 · 4</option><option value="4,4,0,0">4 · 4 · Boş · Boş</option><option value="4,4,4,4">4 · 4 · 4 · 4</option></select>
+  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+</section>
 
 <script>
   const GAME_W = 520;
@@ -196,6 +202,22 @@
     }
     while (out.length < N) out.push(0);
     return { row: out, gained, changed: out.some((v, i) => v !== row[i]) };
+  }
+
+  // Animasyonun hesabını oyun durumunu değiştirmeden yeniden dene.
+  {
+    const setting = document.getElementById("measureSetting");
+    function measure() {
+      const input = setting.value.split(",").map(Number);
+      const {row, gained} = slide(input);
+      const result = row.map(n => n || "Boş").join(" · ");
+      const reason = "Yeni taş gelmeden toplam " + row.reduce((a,b) => a+b, 0) + ". Bu hamlede " + gained + " puan kazandın. " +
+        (row[0] === row[1] ? "İlk iki sayı eşit, ama yeniden birleşmeleri için bir hamle daha gerekir." : "İki 4 tek bir 8 oldu.");
+      document.getElementById("measureValue").textContent = result;
+      document.getElementById("measureReason").textContent = reason;
+    }
+    setting.addEventListener("input", measure);
+    measure();
   }
 
   function rotateRight(g) {

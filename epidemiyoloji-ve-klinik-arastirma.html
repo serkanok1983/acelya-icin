@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Epidemiyoloji ve Klinik Araştırma: Risk, Karıştırıcı, Randomizasyon ve Kanıt</title>
-<meta name="description" content="Bir tedavinin işe yarayıp yaramadığını nasıl biliriz? 2×2 tablodan risk, göreli risk, olasılık oranı ve NNT; çalışma tasarımları; karıştırıcılar ve Simpson paradoksu; randomizasyonun gizli farkları nasıl dengelediği; güç, anlamlılık süzgeci ve araştırma etiği.">
+<meta name="description" content="Bir kurada gruplara sekizer kişi düştü. Şekilleri sayıp iki grubun hangi bakımdan farklı kaldığını bul. Tek bir takasın farkı nasıl kapattığını gör.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -122,8 +122,22 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="epidemiyoloji-ve-klinik-arastirma">
 <main class="app-content">
 <h1>Epidemiyoloji ve Klinik Araştırma</h1>
-<p class="hint">Bir tedavinin işe yaradığını, bir maruziyetin hastalık yaptığını nasıl biliriz? Epidemiyoloji sayarak bilir: kimde olay oldu, kimde olmadı, hangi grupta daha sık. Bu sayfada bir 2×2 tablodan risk ölçülerini hesaplar, çalışma tasarımlarını seçer, yapay bir nüfusta bir karıştırıcının nasıl sahte bir ilişki ürettiğini ve randomizasyonun gizli farkları nasıl dengelediğini ölçer, küçük çalışmaların etkiyi neden abarttığını görürsün. Her deneyde benzetimden ölçülen değer kuramın yanında durur.</p>
+<p class="hint">Üçgenler ve daireler, gruplar kurulurken bilinen bir özelliği gösteriyor. Her iki grubu da sekiz kişide tut. Bir grupta bir üçgeni daireyle değiştirdiğinde ötekinde tersini yapmış olacaksın.</p>
 <p class="ep-care" id="careNote">Bu sayfa tıbbın bilimsel yöntemini anlatır: kimseye tanı koymaz, kimseyi taramaz, tedavi, ilaç ya da doz önermez. Bütün hasta, deneme ve ölçüm verileri yapay veridir ve öyle işaretlenmiştir; yalnız kaynağıyla birlikte verilen yayımlanmış toplu sayılar gerçektir. Girdiğin hiçbir şey kaydedilmez ya da gönderilmez. Sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun; acil durumda 112.</p>
+
+<section class="ep-panel" id="iz-atolyesi" aria-labelledby="iz-baslik">
+<h2 id="iz-baslik">Tek bir takas neyi değiştirir?</h2>
+<div class="ep-field">
+  <label for="iz-sayi">A grubundaki üçgen sayısı <output id="iz-adet"></output></label>
+  <input id="iz-sayi" type="range" min="0" max="8" step="1" value="5">
+</div>
+<div class="scene-examples">
+  <button type="button" class="app-btn-ghost" data-count="5">Kuradaki dağılım</button>
+  <button type="button" class="app-btn-ghost" data-count="4">Dengeli dağılım</button>
+</div>
+<div id="iz-siralar" style="display:grid;gap:.6rem" aria-hidden="true"></div>
+<output id="iz-sonuc" aria-live="polite"></output>
+</section>
 
 <div class="ep-tabs" role="tablist" aria-label="Epidemiyoloji ve klinik araştırma deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-olcu" role="tab" aria-controls="panel-olcu" aria-selected="true" tabindex="0">01 · Ölçüler ve 2×2 tablo</button>
@@ -1546,6 +1560,43 @@ new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; reques
 new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 t3Hill(); hRender(); pTypes(); pLoad(); mRun();
 setTab('olcu');
+})();
+</script>
+<script>
+(() => {
+  const lab = document.getElementById("iz-atolyesi");
+  const result = lab.querySelector("#iz-sonuc");
+  const amount = lab.querySelector("#iz-sayi");
+  const rows = lab.querySelector("#iz-siralar");
+  function count() {
+    const a = Number(amount.value), b = 8-a;
+    lab.querySelector("#iz-adet").textContent = a;
+    rows.replaceChildren();
+    for (const [name, triangles] of [["A",a],["B",b]]) {
+      const row = document.createElement("div");
+      row.style.cssText = "display:grid;grid-template-columns:1.2em repeat(8, 1fr);gap:.4rem;align-items:center;max-width:29rem";
+      row.textContent = name;
+      for (let i=0;i<8;i++) {
+        const shape = document.createElement("span");
+        shape.style.cssText = "aspect-ratio:1;max-width:2rem;width:100%;";
+        if (i<triangles) {
+          shape.style.background = "#cd8b1f";
+          shape.style.clipPath = "polygon(50% 0,100% 100%,0 100%)";
+        } else {
+          shape.style.background = "#259c96";
+          shape.style.borderRadius = "50%";
+        }
+        row.append(shape);
+      }
+      rows.append(row);
+    }
+    const diff = (Math.abs(a-b)*100/8).toLocaleString("tr-TR");
+    result.textContent = "A’da " + a + " üçgen ve " + b + " daire, B’de " + b + " üçgen ve " + a + " daire var. " +
+      (a===b ? "Üçgenlerin payı iki grupta da %50." : "Üçgenlerin payları arasında "+diff+" yüzde puan fark var.");
+  }
+  amount.addEventListener("input",count);
+  for (const button of lab.querySelectorAll("[data-count]")) button.onclick = () => {amount.value=button.dataset.count; count();};
+  count();
 })();
 </script>
 </body>

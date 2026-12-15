@@ -280,108 +280,122 @@
   );
   add(
     "epidemiyoloji-ve-klinik-arastirma",
-    "Atamayı sonuçtan önce yap",
-    "Başlangıç özellikleri farklı on altı gönüllüyü önceden belirlenmiş bir atamayla iki gruba ayır.",
+    "Sekize sekiz. Peki şekiller?",
+    "On altı kişide bir başlangıç özelliğine bakıyorsun. Sekizinde üçgen, sekizinde daire var. İki gruba kimler düştü? Son iki kişi yerini almadan saymayı dene.",
     [
-      [
-        "Başlangıç farkını gör",
-        "Şekiller iki farklı başlangıç özelliğini kodlar. Hepsi önce tek bir gönüllü havuzunda görülür.",
-      ],
-      [
-        "Atamanın sırasını izle",
-        "Katılımcılar sonuçları henüz bilinmeden A ve B gruplarına ayrılır. Gösterim olası bir rastgele atama örneğidir.",
-      ],
-      [
-        "Küçük grup farkını say",
-        "Her iki grupta sekizer kişi bulunması özelliklerin de eşit dağılacağını garanti etmez. Karşılaştırmada bu örneklem dalgalanması hesaba katılır.",
-      ],
+      ["Tek bir özellik", "Şekiller baştan belli. Henüz hiçbirinin sonucunu bilmiyorsun. Dıştaki boş yerler, her gruba sekiz kişinin düştüğü bu örnekteki yerleri gösteriyor."],
+      ["Gelenleri say", "Her turda A ve B’ye birer kişi geliyor. Önce dolu yerleri, sonra her gruptaki üçgenleri say. İki sayım da aynı şeyi mi söylüyor?"],
+      ["Son iki işaret", "Yedinci sıradan sonra ortadaki iki şekle bak. Grupların eşit büyüklükte olmasıyla, şekillerin eşit dağılması arasında nasıl bir fark var?"],
     ],
     (p, t) => {
-      const perm = p.choice
-          ? [0, 3, 4, 7, 8, 11, 12, 15, 1, 2, 5, 6, 9, 10, 13, 14]
-          : [0, 1, 2, 5, 6, 9, 10, 14, 3, 4, 7, 8, 11, 12, 13, 15],
-        k = smooth(t);
-      for (const i of seq(16)) {
-        const ord = perm.indexOf(i),
-          group = Math.floor(ord / 8),
-          x = mix(252 + (i % 4) * 96, 92 + group * 388 + (ord % 4) * 69, k),
-          y = mix(89 + Math.floor(i / 4) * 56, 125 + Math.floor((ord % 8) / 4) * 87, k);
-        if (i % 2) p.dot(x, y, 13, sea);
-        else
-          p.path(
-            [
-              [x, y - 15],
-              [x + 15, y + 12],
-              [x - 15, y + 12],
-            ],
-            null,
-            0,
-            sun,
-          );
+      // Aynı kişilerin iki sabit kaydı. İkinci kayıtta her şekil kendi içinde ikiye ayrılır.
+      const groups = p.choice
+        ? [[0,4,8,12,3,7,11,15], [2,6,10,14,1,5,9,13]]
+        : [[0,1,2,5,6,9,10,14], [3,4,7,8,11,12,13,15]];
+      const progress = 8*t, done = Math.floor(progress);
+      const origin = id => [328 + 48*(id%4), 126 + 48*Math.floor(id/4)];
+      const shape = (x, y, id) => {
+        if (id%2) p.dot(x,y,15,sea);
+        else p.path([[x,y-17],[x+17,y+13],[x-17,y+13]], null, 0, sun);
+      };
+      p.box(0,0,800,400,"#0a1e2a",null,0);
+      p.text(400,38,p.choice ? "Şekle göre dengele" : "Tek bir kura örneği",22);
+      p.text(400,79,"Bekleyen   " + (16-2*done),21,faint);
+      for (const id of seq(16)) p.dot(...origin(id),19,deep,dim,1);
+      for (const side of [0,1]) {
+        const cx = side ? 657 : 143, group = groups[side];
+        const dest = i => [cx-81+54*(i%4), 135+62*Math.floor(i/4)];
+        const triangles = group.slice(0,done).filter(id => !(id%2)).length;
+        p.box(cx-119,91,238,150,deep,dim,14);
+        p.text(cx,57,(side ? "B" : "A") + " grubu   ·   " + done + "/8",24);
+        for (const i of seq(8)) {
+          const [x,y] = dest(i);
+          p.dot(x,y,21,"#122330",i===done ? white : dim,1.5);
+          if (i < done) shape(x,y,group[i]);
+          if (i > done) shape(...origin(group[i]),group[i]);
+        }
+        for (const j of [0,1]) {
+          const x = cx-80 + j*109;
+          shape(x,279,j);
+          p.text(x+40,279,j ? done-triangles : triangles,29, j ? sea : sun);
+        }
+        const start = cx-110;
+        for (const i of seq(8)) p.box(start+i*28,312,24,11,i<triangles ? sun : i<done ? sea : stone);
       }
-      p.labelPair(207, 307, "A grubu", "8 kişi", sea);
-      p.labelPair(590, 307, "B grubu", "8 kişi", sky);
+      for (const side of [0,1]) {
+        if (done === 8) break;
+        const id = groups[side][done], [x,y] = origin(id);
+        const X = (side ? 576 : 62) + 54*(done%4), Y = 135 + 62*Math.floor(done/4);
+        const f = smooth(phase(progress-done,.05,1));
+        const point = u => [mix(x,X,u),mix(y,Y,u)+(side ? 1 : -1)*34*Math.sin(Math.PI*u)];
+        p.trace(point,0,f,id%2 ? "#377e7b" : "#977f49",3,22);
+        p.dot(...point(f),21,"#0a1e2a",white);
+        shape(...point(f),id);
+      }
+      p.text(400,320,done + " / 8 tur",22);
+      p.text(400,367,p.choice ? "Her şekil kendi içinde paylaşılıyor" : "Başlangıçta sekiz üçgen ve sekiz daire",22,sky);
     },
     {
       label: "Katılımcıları gruplara ayır",
       options: ["Bir basit rastgele atama", "Özelliğe göre dengeli atama"],
       results: [
-        "İlk atamada A’da beş üçgen ve üç daire, B’de üç üçgen ve beş daire bulunur.",
-        "Örnekte başlangıç özelliğine göre dengeleme yapılınca her grupta dört üçgen ve dört daire vardır.",
-      ],
-      captions: [
-        null,
-        [
-          "İki başlangıç özelliğini üçgen ve daire olarak ayır.",
-          "Her özelliğin kendi içinden yarısı A grubuna, yarısı B grubuna yerleşir.",
-          "Örnekte başlangıç özelliğine göre dengeleme yapılınca her grupta dört üçgen ve dört daire vardır.",
-        ],
+        "Bu kurada A’ya beş üçgen ve üç daire, B’ye üç üçgen ve beş daire düştü. İki grubun büyüklüğü aynı. Üçgenlerin payları ise %62,5 ve %37,5.",
+        "Her şekli kendi içinde yarı yarıya paylaştırdın. İki grupta da dört üçgen ve dört daire var. Dengeyi yalnız izlediğin özellik için doğruladın.",
       ],
     },
   );
   add(
     "farmakokinetik",
-    "Yarılanma sırasında hangi yarı gider?",
-    "Kuramsal tek bölmeli bir modelde her eşit zaman aralığından sonra kalan miktarı gör.",
+    "Dört birime ne zaman iner?",
+    "Sarı çizgi dört birimi gösteriyor. İki başlangıcı sırayla dene. Turkuaz nokta çizgiye geldiğinde kaç yarı ömür geçti? Sağdaki izlerde her seferinde neyin yarısı kaldı?",
     [
-      [
-        "Bir başlangıç seç",
-        "Kap, otuz iki eşit miktar birimiyle doludur. Model tek bölmeli ve birinci dereceden atılımlıdır.",
-      ],
-      [
-        "Bir yarı ömür bekle",
-        "İlk aralıkta miktar otuz ikiden on altıya, ikinci aralıkta on altıdan sekize iner.",
-      ],
-      [
-        "Eşit zamanları karşılaştır",
-        "Üçüncü aralık sonunda dört birim kalır. Eşit sürede kaybolan kesir aynıdır, mutlak miktar küçülür.",
-      ],
+      ["Aynı cetvel", "İki denemede de düşey cetvel 32 birime kadar çıkıyor. Önce başlangıçtaki miktarı bul. Yatay cetvelde bir aralık bir yarı ömür."],
+      ["İki işaretin arası", "İnce kesikli çizgi ardışık ölçümleri düz bir yolla birleştiriyor. Turkuaz eğriyi izle. Sürenin tam ortasında miktar da iki ölçümün tam ortasında mı?"],
+      ["Aynı miktar", "Sarı çizgiyi eğrinin kestiği anı bul. Şimdi sağdaki şeritleri karşılaştır. Dört birim, seçtiğin başlangıcın ne kadarı?"],
     ],
     (p, t) => {
-      const left = (p.choice ? 16 : 32) * 2 ** (-3 * t);
-      p.tank(188, 73, 242, 217, left / 32);
-      seq(3).forEach((i) => {
-        const n = 16 / 2 ** i,
-          y = 290 - (217 * n) / 32;
-        p.dash(434, y, 502, y, sky);
-        p.text(512, y, n + " birim", 17, sky, "left");
-      });
-      p.text(400, 345, fmt(3 * t, 1) + " yarı ömür     ·     " + fmt(left, 1) + " birim kalır", 23);
+      const start = p.choice ? 16 : 32, time = 3*t;
+      const amount = u => start * 2**(-u);
+      const X = u => 77 + 128*u, Y = v => 305 - v*7.45;
+      const curve = u => [X(u),Y(amount(u))];
+      const [x,y] = curve(time), hit = p.choice ? 2 : 3;
+      p.box(0,0,800,400,"#0a1e2a",null,0);
+      p.text(45,30,"Miktar   ·   " + fmt(amount(time),1) + " birim",23,sea,"left");
+      p.text(634,31,"Kalan pay",23);
+      for (const v of [0,4,8,16,24,32]) {
+        p.text(56,Y(v),v,20,v===4 ? sun : faint,"right");
+        p.line(X(0),Y(v),X(3),Y(v),v===4 ? sun : dim,v===4 ? 2.5 : 1);
+      }
+      for (const i of seq(4)) {
+        p.line(X(i),Y(0),X(i),Y(32),dim,1);
+        p.text(X(i),331,i,20,i<=time ? white : faint);
+        if (i>0 && i-1<=time) p.dash(...curve(i-1),...curve(i),faint);
+        const row = 87+66*i, full = i<=time;
+        p.text(507,row,["Başlangıç","1. yarı ömür","2. yarı ömür","3. yarı ömür"][i],20,full ? white : faint,"left");
+        p.text(760,row,full ? ["1","1/2","1/4","1/8"][i] : "…",21,full ? sea : faint,"right");
+        p.box(507,row+18,253,19,deep,dim);
+        if (i<=time+1) {
+          const value = full ? amount(i) : amount(time);
+          p.box(507,row+18,253 * value/start,19,full ? sea : sky);
+          if (i>0) p.line(507+253/2**i,row+14,507+253/2**i,row+41,white,2);
+        }
+      }
+      const track = seq(91).map(i=>curve(time*i/90));
+      p.path([...track,[x,Y(0)],[X(0),Y(0)]],null,0,"#6de1d41a");
+      p.path(track,sea,4);
+      p.dash(x,y,x,Y(0),sky);
+      for (let i=0; i<=time; i++) p.dot(...curve(i),6,white,deep);
+      if (time>=hit) p.dot(...curve(hit),12,null,sun,3);
+      p.glow(x,y,11,time>=hit ? sun : sea);
+      p.text(263,371,fmt(time,2)+" yarı ömür",23,white);
+      p.text(634,371,time>=hit ? "4 birim   ·   " + hit + ". yarı ömür" : "4 birimin üstünde",22,sun);
     },
     {
       label: "Modelde başlangıçtaki işaret miktarı",
       options: ["32 birim", "16 birim"],
       results: [
-        "Üç yarı ömür sonra 32 birimlik işaretin 4 birimi kalır.",
-        "Aynı yarılanma kuralı 16 birimlik işareti 2 birime indirir. Başlangıç miktarı yarılansa da kalan oran sekizde birdir.",
-      ],
-      captions: [
-        null,
-        [
-          "Kapta başlangıçta 16 birimlik kuramsal iz var.",
-          "Her eşit süre, o anda kalanın yarısını götürür.",
-          "Aynı yarılanma kuralı 16 birimlik işareti 2 birime indirir. Başlangıç miktarı yarılansa da kalan oran sekizde birdir.",
-        ],
+        "32’den 16’ya, sonra 8’e ve en son 4’e indin. Dört birim, başlangıcın sekizde biri. Üç eşit sürede azalan miktarlar sırasıyla 16, 8 ve 4 birim.",
+        "16’dan başladığın için ikinci yarı ömürde 4’e ulaştın. O sırada başlangıcın dörtte biri kalmıştı. Üçüncü yarı ömrün sonunda 2 birim, yani yine sekizde bir kalır.",
       ],
     },
   );

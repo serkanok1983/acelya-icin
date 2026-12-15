@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hücre Biyolojisi: Zar, Organeller, Taşıma ve Boyutun Sınırı</title>
-<meta name="description" content="Hücre kuramı nasıl kuruldu, organeller ne iş görür, hücreler neden küçüktür, su zardan hangi yöne geçer? Etkileşimli hücre haritası, atomdan yumurtaya log ölçek, yüzey/hacim ve difüzyon süresi, alyuvarda osmoz, Na⁺/K⁺ pompası, protein trafiği ve çözümlü alıştırmalar.">
+<meta name="description" content="Tek küpü önce iki prizmaya, sonra sekiz küpe ayır. Bir aralığın açtığı karşılıklı yüzleri say. Hücrenin boyutu ile yüzeyden alışverişi arasında bağ kur.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -146,7 +146,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="hucre-biyolojisi">
 <main class="app-content">
 <h1>Hücre Biyolojisi: Zar, Organeller, Taşıma ve Boyutun Sınırı</h1>
-<p class="hint">Her canlı hücrelerden yapılmıştır, ama bunu bilmek iki yüz yıl sürdü. Bu derste hücre kuramının nasıl kurulduğunu, organellerin ne iş gördüğünü ve nasıl keşfedildiğini, hücrelerin neden küçük kaldığını ve zarın neyi nasıl geçirdiğini kendin ölçerek göreceksin. Her bölümde önce bir model kur, sonra sayıyla sına; en sonda çözümlü alıştırmalar var. Sayfa hiçbir cevabını saklamaz ya da göndermez.</p>
+<p class="hint">Bir kenarı iki birim olan küpün tam ortasından geçen düzlemleri seç. Her aralık iki karşılıklı yüzey açıyor. Aralıkları başka bir sırada açarsan toplam alan değişir mi?</p>
+
+<section class="hb-panel" id="iz-atolyesi" aria-labelledby="iz-baslik">
+<h2 id="iz-baslik">Üç aralığı tek tek aç</h2>
+<div class="hb-row">
+  <label for="iz-sag" class="hb-check" style="min-height:44px"><input type="checkbox" id="iz-sag" checked>Sağ ve sol</label>
+  <label for="iz-on" class="hb-check" style="min-height:44px"><input type="checkbox" id="iz-on">Ön ve arka</label>
+  <label for="iz-ust" class="hb-check" style="min-height:44px"><input type="checkbox" id="iz-ust">Üst ve alt</label>
+</div>
+<div class="scene-examples">
+  <button type="button" class="app-btn-ghost" data-split="0">Tek küp</button>
+  <button type="button" class="app-btn-ghost" data-split="1">İki prizma</button>
+  <button type="button" class="app-btn-ghost" data-split="3">Sekiz küp</button>
+</div>
+<div style="display:flex;gap:.4rem" aria-hidden="true" id="iz-alan"></div>
+<p class="hb-note">Mavi şerit ilk 24 birimkareyi, her altın şerit iki yüzde toplam 8 birimkareyi gösterir.</p>
+<output id="iz-sonuc" aria-live="polite"></output>
+</section>
 
 <div class="hb-tabs" role="tablist" aria-label="Hücre biyolojisi bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · Hücre kuramı ve harita</button>
@@ -1282,6 +1299,34 @@ new ResizeObserver(schedule).observe(document.querySelector('.app-content'));
 new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 t1Draw();OS.sim=osSim(290);OS.shown=OS.sim.tEnd;t6Load();t6Score();t4p();t5();
 window.HucreBioUI=Object.freeze({tab});
+})();
+</script>
+<script>
+(() => {
+  const lab = document.getElementById("iz-atolyesi");
+  const result = lab.querySelector("#iz-sonuc");
+  const axes = lab.querySelectorAll("input");
+  function measure() {
+    const cuts = Array.from(axes).filter(box=>box.checked).length;
+    const pieces = 2**cuts, area = 24+8*cuts;
+    const scale = lab.querySelector("#iz-alan");
+    scale.replaceChildren();
+    for (let i=0;i<=3;i++) {
+      const mark = document.createElement("span");
+      mark.style.cssText = "height:1.25rem;border-radius:.25rem";
+      mark.style.flex = i ? "1" : "3";
+      mark.style.background = i===0 ? "#487fb6" : i<=cuts ? "#d49426" : "var(--border)";
+      scale.append(mark);
+    }
+    result.textContent = pieces+" parça, toplam 8 birimküp. Dış yüzey 24 + "+(8*cuts)+" = "+area+
+       " birimkare. Birim hacim başına "+area/8+" birimkare düşüyor.";
+  }
+  lab.addEventListener("change",measure);
+  for (const button of lab.querySelectorAll("[data-split]")) button.onclick = () => {
+    axes.forEach((box,i)=>{box.checked=i<Number(button.dataset.split);});
+    measure();
+  };
+  measure();
 })();
 </script>
 </body>

@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["empirist-felsefe"] = {
   "slug": "empirist-felsefe",
-  "predict": "Çekmecenin ön kenarı son çekişte eski izlerin neresine kadar gelecek?",
+  "predict": "Üçüncü çekişte işaretin 20 cm’ye ulaşmasını bekliyor musun? Yeni bir engel çıkarsa önceki ölçülerden hangisini düzeltmen gerekir?",
   "transfer": {
     "prompt": "Hiç tarçın koklamamış birine, tarçın kokusunu eksiksiz tarif edebilir misin? Deneyci bir filozof hangi ayrımı yapardı?",
     "answer": "Sözcüklerle tarçının hangi kokulara benzediğini anlatabilirsin. Dinleyen bu ipuçlarını kendi duyumlarıyla birleştirerek bir fikir kurar. Tarçını tanıyacak kadar bilgi edinmekle o kokuyu bizzat duymak arasındaki fark yine de kalır."
@@ -10,74 +10,77 @@ window.ACELYA_DIGEST["empirist-felsefe"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir rengin fikri, algıladığın masa ve yarına ilişkin beklentin nereden gelir? Üç empiristin deneyime verdiği farklı görevleri karşılaştır.",
-  "hook": "Sabah açtığın bir çekmeceyi odadan çıkınca görmüyorsun. Onun orada bulunduğunu düşünmeni, algının kendisi mi yoksa daha önceki deneyimlerin mi sağlar?",
-  "bigIdea": "Fikirlerin deneyimden gelmesi, algının nesnesi ve geçmişten geleceğe yapılacak çıkarım üç farklı sorudur.",
+  "tagline": "Bir çekmecenin üç açılışını karşılaştır. Locke, Berkeley ve Hume ile duyduğun sesi, gördüğün nesneyi ve bir sonraki çekişe ilişkin beklentini ayır.",
+  "hook": "Çekmeceyi iki kez çektin. İkisinde de ön kenar tam 20 santimetre ilerledi. Üçüncü çekişte elin nerede duracak? Aklına gelen sayının hangi kısmını ölçtün, hangi kısmını bekliyorsun?",
+  "bigIdea": "“Önceki iki çekişte 20 cm ölçtüm” geçmişi anlatır. “Birazdan yine 20 cm ölçeceğim” sözü ise henüz yapmadığın bir denemeye uzanır. Hume, bu geçişi yapma alışkanlığımızı açıklamakla geçişin zorunlu olduğunu kanıtlamayı birbirinden ayırır.",
   "story": [
-    "Locke, İnsan Anlığı Üzerine Bir Deneme’de (1690 tarihli baskı) fikirlerin duyum ve düşünümden geldiğini ileri sürer. Duyum dış deneyime, düşünüm zihnin kendi işlemlerini fark etmesine dayanır. Berkeley İnsan Bilgisinin İlkeleri’nde (1710), algının nesnesini açıklamak için zihinden bağımsız maddi bir taşıyıcının zorunlu olup olmadığını sorgular.",
-    "Hume İnsan Doğası Üzerine Bir İnceleme (1739–1740) ve İnsan Anlığı Üzerine Bir Soruşturma’da (1748) izlenim ve fikirler ile deneyimden yapılan çıkarımları araştırır. Bir olayın ardından daima başka bir olay görülmüş olabilir. Geçmişteki düzenin gelecekte de sürmesini mantıksal kesinlikle çıkarmak için ayrı bir gerekçe gerekir."
+    "Bir çekmeceyi açarken çıkan sesi kaydet. Çekmeceyi kapattıktan sonra o sesi zihninde yeniden canlandır. Şimdi bir de hatırladığına dikkat et. Çekmeceyle başlayan birkaç saniyelik deneyimde hem sesi duydun hem de kendi zihninin bir işini fark ettin. Locke bu iki kaynağı ayırarak fikirlerimizin nereden geldiğini sorar.",
+    "Bu kez elini çekmecenin kulpuna koy. Soğukluğu, sertliği, parmaklarına yaptığı basıncı sayabilirsin. Berkeley sana bu nitelikleri tek tek saydırdıktan sonra bir soru daha yöneltebilirdi. Bütün bunların altında bulunduğunu düşündüğün maddi dayanağı nasıl algıladın? Nesneyi açıklamak için neye ihtiyaç duyduğunu tartışmaya başladın bile.",
+    "Çekmeceyi bir kez daha çekecekken kaydı durdur. Elinin nereye kadar gideceğini tahmin ediyorsun. Geçmişin iki kaydı da duruyor, ama üçüncü çekişin kaydı henüz yok. Hume’un tümevarım sorununu burada görebilirsin. Önceki tek bir kaydı bile değiştirmeden yarınki çekiş için iki ayrı son düşünebilir misin?"
   ],
   "core": [
     {
-      "heading": "Locke ve fikirlerin kökeni",
-      "body": "Basit fikirler deneyimle edinilir. Zihin bunları karşılaştırabilir, birleştirebilir ve soyutlayabilir. Sarı renk bir duyum örneğidir. Hatırlama ve isteme gibi işlemlerin fark edilmesi ise düşünüm için bir örnek verir."
+      "heading": "Duyduğun ses ve hatırladığını fark etmek",
+      "body": "Locke’un <strong>duyum</strong> dediği kaynaktan dışarıdaki nesnelerin etkileriyle fikirler ediniriz. Çekmecenin gıcırtısı buna örnek. <strong>Düşünüm</strong> ise hatırlama, kuşkulanma, isteme gibi zihinsel işlemlere dikkatini çevirdiğinde devreye girer. Gıcırtıyı hatırlaman ile hatırlama işinin farkına varman arasında ince bir ayrım var."
     },
     {
-      "heading": "Berkeley ve algının nesnesi",
-      "body": "Algılanır şeyleri açıklarken algıdan bağımsız maddi taşıyıcı varsayımının ne iş gördüğü sorgulanabilir. Renk ve sertlik duyusal deneyimde görünür. Berkeley fiziksel nesnelerin açıklamasını fikirler ve algılayan ruhlar üzerinden kurar."
+      "heading": "Sertlik neyin özelliği?",
+      "body": "Bir kulpu tanımana yardım eden şekil, renk ve sertliği bir arada düşün. Berkeley algılayan özne ile algılanan fikirleri ayırır. Duyulur nesneleri bu ilişkiler üzerinden açıklar. Özellikleri taşıdığı düşünülen, hiçbir zihinle ilişkisi olmayan bir maddeyi ayrıca varsaymanın ne işe yaradığını sorar. Buradan, odadan her çıktığında çekmecenin yok olduğu sonucu hemen çıkmaz."
     },
     {
-      "heading": "Hume ve tümevarım",
-      "body": "Geçmişte aynı biçimde gerçekleşen olaylar sonrakinin de böyle olacağının mantıksal garantisini vermez. Bir çekmece önceki her açılışında hareket etmiş olsa da sıkışacağını düşünmek çelişki değildir. Deneyimle beklenti arasındaki ilişki alışkanlıkla açıklanabilir."
+      "heading": "Tümevarımda eksik kalan adım",
+      "body": "İlk iki çizginin birbirine eşit olması üçüncü çizginin de eşit olmasını beklemene yol açabilir. Hume bu beklentinin oluşmasında <strong>alışkanlığa</strong> dikkat çeker. “Daha önce böyle tahmin ettim ve haklı çıktım” dersen yine geçmiş başarılardan yola çıkarsın. Sorulan şey tam da geçmiş deneyimin yeni duruma aktarılmasını neyin haklı kıldığıdır."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Locke ve fikirlerin kökeni",
-        "predict": "Bir rengin fikri ile hatırladığının farkına varma aynı yolla mı gerçekleşir?",
-        "do": "Argüman haritasında “Locke ve fikirlerin kökeni” seç. Gerekçeyi okuyup örnekleri iki farklı kaynağa ayır.",
-        "observe": "Birinde duyusal özellik, ötekinde zihinsel işlem söz konusudur.",
-        "explain": "Deneyim, Locke’ta dış duyumla sınırlı değildir."
+        "predict": "Gıcırtıyı duymakla o sesi hatırladığını fark etmek aynı yoldan mı bilgi verir?",
+        "do": "“Locke ve fikirlerin kökeni” kartını seç. Çekmeceyi düşünerek iki kısa cümle kur. İlki bir ses, ikincisi zihninin yaptığı bir iş hakkında olsun.",
+        "observe": "İlk cümlenin konusu işittiğin ses. İkincisinde onu hatırlayabildiğini fark ediyorsun.",
+        "explain": "Locke duyum ve düşünümü iki ayrı deneyim kaynağı sayar. Sesi daha canlı hatırlaman bu kaynaklar arasındaki ayrımı kaldırmaz."
       },
       {
         "title": "Berkeley ve algının nesnesi",
-        "predict": "Bir nesnenin görülen rengini sildiğinde ‘taşıyıcı’ nitelik gözlenir mi?",
-        "do": "Argüman haritasında “Berkeley ve algının nesnesi” seç. İtirazı aç ve süreklilik sorusunu renk sorusundan ayır.",
-        "observe": "Algılanan nitelik ile nesnenin algılanmadığında devamı ayrı iddialardır.",
-        "explain": "Kuram, doğrudan deneyim ile dünyayı açıklamak için önerilen varlıkları ayırır."
+        "predict": "Kulp hakkında duyularından öğrendiğin her şeyi sayınca, özellikleri taşıdığını varsaydığın maddeyi de listeye ekleyebilir misin?",
+        "do": "“Berkeley ve algının nesnesi” kartını seç. Kulpun dokusunu ve rengini betimle. Sonra itirazı aç ve odadan çıktığın anı düşün.",
+        "observe": "Bir liste algıladığın özellikleri anlatır. Kimse odaya bakmadığında neyin sürdüğü sorusu için ayrıca bir açıklama gerekir.",
+        "explain": "Berkeley’in tartıştığı şey, algılanan nitelikleri açıklamak için onlardan bağımsız bir maddi taşıyıcıya başvurmanın gerekip gerekmediğidir."
       },
       {
         "title": "Hume ve tümevarım",
-        "predict": "Her açılışın kaydını tutmak, sonrakinin kesinliğini sağlar mı?",
-        "do": "Argüman haritasında “Hume ve tümevarım” seç. Gerekçede son gözlem ile yeni tahmini ayrı cümle yap.",
-        "observe": "Bir cümle kayıt, diğeri gözlenmemiş olay hakkında iddiadır.",
-        "explain": "Tümevarım, mantıksal kesinlikten farklı bir destek biçimi taşır."
+        "predict": "Eski ölçü sayısını 2’den 200’e çıkarırsan raydaki takozun etkisi değişir mi?",
+        "do": "Takozu 8 cm’ye getir. Kayıt sayısını değiştirirken yeni ölçüyü izle. Sonra sayıyı sabit tutup “Rayı aç” düğmesine bas.",
+        "observe": "İki eski ölçüyle de iki yüz eski ölçüyle de yeni çizgi 8 cm’de kalır. Rayı açınca 20 cm’ye ulaşır.",
+        "explain": "Daha çok kayıt beklentini güçlendirebilir. Geçmişteki sayım ise rayın bugünkü durumunu belirlemez."
       }
-    ]
+    ],
+    "intro": "<a href=\"#ray\">Takozun yerini değiştir</a> Önce rayın sınırını, sonra eski kayıtların sayısını değiştir. <a href=\"#argumanlar\">Üç düşünürün savlarını</a> bu tek çekmece üzerinde dene."
   },
   "wow": [
     {
-      "title": "İç deneyim",
-      "body": "Locke, zihnin kendi işlemlerine ilişkin düşünümü de deneyimin bir kaynağı olarak kullanır."
+      "title": "Bir sesin iki anı",
+      "body": "Gıcırtıyı duymak ve biraz sonra hatırlamak aynı konuya ilişkin olabilir. Hume canlı bir izlenimle onun zihninde beliren daha soluk fikrini ayırt eder."
     },
     {
-      "title": "Oda dışındaki nesne",
-      "body": "Berkeley’de algılayan ruh ile algılanan fikrin rolleri ayrıdır. Kuram bu nedenle bir süreklilik açıklaması gerektirir."
+      "title": "Ölçü kalır, çıkarım değişir",
+      "body": "Önceki bütün çizgileri gizleyip yalnız takozu göster. Bu çizimde takozun konumu, çekmecenin ne kadar açılabileceği hakkında doğrudan bir sınır veriyor."
     },
     {
-      "title": "Geleceğin kanıtı",
-      "body": "Yarın farklı sonuç alınacağını söylemek saçma gelebilir. Mantıksal çelişki ile düşük beklentiyi ayırmak gerekir."
+      "title": "Takozu kaldırınca",
+      "body": "Rayın eski hâline dönmesi, geçmiş ölçülerin ötesinde yeni bir kanıt verir. Bu modelde takozdan başka engel yok. Gerçek bir çekmecede rayın eğilmiş olması da hesaba katılabilir."
     }
   ],
   "worked": {
-    "title": "Sıkışan çekmece",
-    "prompt": "Çekmece son 100 kez rahat açıldı. Yarın kesin açılır çıkarımının saklı varsayımını bul.",
+    "title": "Yüz açılıştan sonraki çekiş",
+    "prompt": "Her seferinde 20 cm ölçtüğün yüz kaydın var. Sonraki ölçümün kesinlikle 20 cm olacağı sonucuna hangi ek kabulle ulaşırsın?",
     "steps": [
-      "Geçmiş 100 durumu gözlem listesine yaz.",
-      "Yeni durumun aynı koşulları sürdüreceği varsayımını ayrı ekle."
+      "Yüz ölçüyü bir gözlem cümlesinde topla. Hepsi geçmişte kaldı.",
+      "Aynı çekme kuvvetinin uygulanacağını ve rayın yeni bir engelle karşılaşmayacağını varsay. Bu bilgiler ölçüm listesinde yazıyor mu?",
+      "Son çekişten önce rayın 8. santimetresine takoz yerleştirildiğini düşün. Bu durumda yüz kaydın kaçını değiştirmen gerekiyor?"
     ],
-    "result": "İlk yüz açılış çekmecenin geçmişte nasıl davrandığını gösterir. “Yarın da açılacak” diyebilmek için ray, yük ve benzeri koşulların ilgili bakımlardan süreceğini varsayarız. Bu gece ray değişirse geçmiş kayıtların hiçbiri yanlışlanmadan yarınki beklenti boşa çıkabilir."
+    "result": "Yüz kaydın tamamı doğru kalabilir. Yeni ölçünün 20 cm olacağı beklentisi, hareketi belirleyen koşulların sürmesine dayanır. Takoz bu koşullardan birini değiştirir."
   },
   "misconceptions": [
     {
@@ -187,5 +190,17 @@ window.ACELYA_DIGEST["empirist-felsefe"] = {
       "note": "Kamu malı metin. IV ve V. bölümler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Serbest ray": {
+      "at": 880,
+      "question": "Üç çizginin şu anda eşit olması dördüncü çizgi için sana ne söyler?",
+      "description": "Sarı çizginin ucu iki turkuaz izin ucuyla aynı hizada. Üçü de 20 cm. Dördüncü çekiş için henüz bir ölçüm yok."
+    },
+    "Yeni engel": {
+      "at": 880,
+      "question": "Önceki çizgilerin boyunu değiştirmeden üçüncü çizgiyi ne kısalttı?",
+      "description": "Üstteki iki çizgi hâlâ 20 cm. Üçüncü çizgi raydaki takozla aynı hizada, 8 cm’de bitti. Aradaki fark 12 cm."
+    }
+  }
 };

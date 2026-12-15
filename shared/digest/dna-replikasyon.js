@@ -1,22 +1,34 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["dna-replikasyon"] = {
+  "moments": {
+    "İkisi de renkli": {
+      "at": 575,
+      "question": "Sol tarafta baklava ve halka artık aynı çiftte mi?",
+      "description": "Baklavanın altında, halkanın üstünde turkuaz birer eş belirdi. Sağda henüz ayrılmamış bölgede iki işareti aynı merdivende görebilirsin."
+    },
+    "Yalnız üst zincir izli": {
+      "at": 575,
+      "question": "Alttaki yeni çiftte ilk ana kadar izleyebildiğin bir kenar var mı?",
+      "description": "Alt çiftin gri kenarını sağa doğru izle. Turkuaz eşin bittiği yerden sonra da sürüyor. Üzerinde halka yok ama bu iplik başlangıçta da vardı."
+    }
+  },
   slug: "dna-replikasyon",
   title: "DNA Replikasyonu: Kendi Kalıbını Taşıyan Molekül",
   field: "Biyoloji",
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "Bir dizi yaz, çift sarmalı say; çatalda Okazaki parçalarını, Meselson–Stahl tüplerinde bantları, kopya başına hataları ölç. Hepsinin altında tek bir kural yatar: yeni iplik yalnız 5′→3′ uzar.",
-  hook: '25 Nisan 1953\'te Nature dergisinde çıkan kısa bir makalenin sonlarına doğru, neredeyse fısıltıyla söylenmiş bir cümle vardı: "Önerdiğimiz özgül eşleşmenin, genetik malzeme için olası bir kopyalama mekanizmasını hemen akla getirdiği gözümüzden kaçmadı." Bir molekül nasıl olur da kendi kendinin kalıbı olabilir?',
-  predict: "Açılma bittiğinde yeni çiftlerin kaçında başlangıçtaki renkli izi görürsün?",
+    "Başlangıçtaki iki ipliği birer işaretle izle. Biri işaretsiz kalırsa hangi sonuca hâlâ ulaşabilirsin? Kâğıt modeliyle üç kopyalama turunu karşılaştır.",
+  hook: "İki yeni DNA çiftinden yalnız birinde renkli işaret görüyorsun. Öteki çiftin iki ipliği de yeni olabilir mi? İşaretleri koyduğumuz ilk ana dön. Cevabın orada saklı.",
+  predict: "İki çift oluştuğunda kaçında başlangıçtan gelen bir iplik, kaçında bir işaret bulacaksın? Bu iki sayı her zaman aynı mı?",
   transfer: {
     prompt: "Bir çizimde başlangıçtaki DNA’nın iki ipliğini maviye, sonradan oluşanları sarıya boyuyorsun. İki kopyalanma turundan sonra dört çift sarmalın kaçında mavi iplik görürsün?",
     answer: "İlk turda iki mavi iplik ayrı çift sarmallara geçer. İkinci turda da her eski iplik yalnız bir çift sarmalda kalır. Sonuçta iki çift sarmal mavi ve sarı, diğer ikisi tümüyle sarıdır."
   },
   bigIdea:
-    "DNA'nın iki ipliği birbirinin <strong>tamamlayıcısıdır</strong>; sarmal açılınca her eski iplik yeni bir ipliğe kalıp olur ve ortaya çıkan iki molekülün her biri bir eski, bir yeni iplik taşır: <em>yarı korunumlu</em> kopyalama.",
+    "DNA’nın iki ipliği ayrıldığında her biri yeni eşine kalıp olur. Her yeni çiftte bir eski ve bir yeni iplik vardır. Buna <strong>yarı korunumlu kopyalama</strong> denir. Eski bir ipliğe işaret koymadıysan onun geçtiği çifti yalnızca işaretlere bakarak tanıyamazsın.",
   story: [
-    "1950'de Erwin Chargaff, incelediği her canlının DNA'sında adenin miktarının timine, guaninin sitozine eşit olduğunu gösterdi; ama bunun ne anlama geldiğini kimse bilmiyordu. Mayıs 1952'de Londra King's College'da Rosalind Franklin'in doktora öğrencisi Raymond Gosling, DNA liflerinin bir X-ışını kırınım görüntüsünü çekti; sonradan \"51 numaralı fotoğraf\" diye ünlenen kare, molekülün sarmal olduğunu ve boyutlarını ele veriyordu. Ocak 1953'te Maurice Wilkins bu fotoğrafı, Franklin'in haberi olmadan, Cambridge'den gelen James Watson'a gösterdi. Watson ve Francis Crick ipuçlarını kartondan baz modelleriyle birleştirdi: A her zaman T ile, G her zaman C ile hidrojen bağı kurarsa iki iplik birbirine tam oturuyordu. Chargaff'ın oranları artık bir sayı değil, bir <strong>yapı</strong>ydı. Makalenin sonlarına doğru gelen o ünlü cümle de buradan doğdu: iplikler birbirinin tamamlayıcısıysa, ayrıldıklarında her biri ötekini yeniden kurabilir. 1962 Nobel Tıp Ödülü Watson, Crick ve Wilkins'e verildi. Franklin dört yıl önce, 37 yaşında ölmüştü; Nobel kuralları ölmüş birinin aday gösterilmesine izin vermez.",
+    "Bir kurdelenin üstüne bir baklava, ötekine bir halka çiz. İki kurdeleyi yan yana koy. Şimdi onları ayırıp her birinin yanına boş bir kurdele yerleştir. Başlangıçtaki işaretler yeni kurdelelere geçmedi. Kopyalanan bir bilgi ile o bilgiyi taşıyan malzemenin geçmişini böyle ayırabilirsin.<br><br>DNA’da yeni ipliğin hangi bilgiyi taşıyacağını eski ipliğin dizilişi belirler. İpliklerin birbirini tamamlaması, her birinin ayrı ayrı kalıp görevi görebilmesini açıklar. Peki ilk iki ipliğin kopyalama sonunda gerçekten ayrıldığını hangi gözlem gösterebilir?",
     "Fikir güzeldi ama kanıt değildi; üstelik üç rakip senaryo vardı. <strong>Korunumlu</strong> modelde eski molekül olduğu gibi kalır, yanına yepyeni bir molekül yapılır. <strong>Yarı korunumlu</strong> modelde her yeni molekül bir eski, bir yeni iplik taşır. <strong>Dağılımlı</strong> modelde eski ve yeni parçalar her iplikte karışık durur. 1958'de Matthew Meselson ve Franklin Stahl, Caltech'te bu üçünü tek deneyle ayırdı. <em>E. coli</em> bakterilerini nesiller boyu ağır azot (¹⁵N) içeren besiyerinde büyüttüler; DNA'ları \"ağır\" olmuştu. Sonra bakterileri normal azotlu (¹⁴N) besiyerine aktardılar ve her nesilde DNA'yı sezyum klorür çözeltisinde ultrasantrifüjle yoğunluğuna göre ayırdılar. Bir nesil sonra tek bir bant vardı, ağır ile hafifin arasında: her molekül yarı eski, yarı yeniydi. İki nesil sonra iki bant vardı: biri yine arada, biri hafif konumda. Korunumlu model ilk nesilde, dağılımlı model ikinci nesilde elendi. Biyolog John Cairns'in deyişiyle bu, \"biyolojinin en güzel deneyi\"dir.",
     "Peki kopyalamayı kim yapıyordu? 1956'da Arthur Kornberg, <em>E. coli</em> özütünden nükleotitleri zincire ekleyen bir enzim ayırdı: <strong>DNA polimeraz</strong>. 1959'da bu buluşla, Severo Ochoa ile birlikte Nobel Tıp Ödülü'nü aldı. Ama enzimin bir huyu kafaları karıştırdı: yeni nükleotidi yalnızca zincirin 3′ ucuna ekleyebiliyor, yani hep tek yönde çalışıyordu. Oysa çift sarmalın iki ipliği zıt yönde uzanır. İki iplik aynı anda, aynı çatalda nasıl kopyalanıyordu? Cevabı 1968'de Nagoya'da Reiji ve Tsuneko Okazaki verdi: ipliklerden biri kesintisiz, öteki ise kısa parçalar hâlinde, geri geri yapılıp sonradan dikiliyordu. O parçalar bugün onların adını taşır. Reiji Okazaki 14 yaşındayken Hiroşima'da atom bombasının radyasyonuna maruz kalmıştı; 1975'te, 44 yaşında lösemiden öldü. Tsuneko Okazaki araştırmayı sürdürdü.",
   ],
@@ -29,11 +41,11 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
         "Çizgi sayısı hidrojen bağı sayısıdır. G–C bakımından zengin DNA daha yüksek sıcaklıkta ayrılır. Bunun asıl nedeni, üst üste dizilen bazların birbirini çekmesinin (<strong>baz istiflenmesi</strong>) G–C çiftlerinde daha güçlü olmasıdır; fazladan hidrojen bağı da katkı verir.",
     },
     {
-      heading: "Yarı korunumlu: her kopyada bir eski iplik",
-      body: 'Replikasyon bittiğinde ortada iki molekül vardır ve her birinde bir iplik ana molekülden, bir iplik yeni sentezden gelir. Bunun iki sonucu vardır. Birincisi, hücre asla "sıfırdan" DNA yazmaz; her yeni harf, eski bir ipliğin okunmasıyla yazılır. İkincisi, eski iplikler yok edilmez: ilk molekülün iki ipliği, kaç kez kopyalanırsa kopyalansın, iki ayrı molekülün içinde sağlam durur. ¹⁵N\'li bir kültürü ¹⁴N\'ye aktardığında başlangıçtaki her molekül g nesil sonra 2<sup>g</sup> moleküle dönüşür ve bunların yalnız ikisi eski iplik taşır; bu melez moleküllerin payı 2/2<sup>g</sup> = 2<sup>1−g</sup> olur, geri kalan her şey tamamen hafiftir. Korunumlu model ise 2<sup>−g</sup> oranında tam ağır molekül bırakırdı; dağılımlı modelde tek bant 2<sup>−g</sup> konumuna kayardı.',
+      heading: "Eski iplik ile izli iplik aynı mı?",
+      body: "Animasyonda turkuaz ipliklerin ikisi de yeni. Birinci denemede eski ipliklerin ikisine de ayrı birer işaret koydun. İkinci denemede alt ipliğin işaretini kaldır. Gri ipliğin kesintisiz çizgisini izlediğinde onun yine ilk çiftten geldiğini görebilirsin. Bu basitleştirilmiş çizim, ipliklerin kökenini gösterir. Yeni ipliklerin hangi yönde ve hangi sırayla yapıldığı ayrı bir sorudur.<br><br>İlk iki ipliğin de izli olduğunu varsay. İşaretlerin kaybolmadığı bu modelde, ilk turdan itibaren iki çiftin içinde birer başlangıç ipliği vardır. Toplam çift sayısı her turda iki katına çıkar. Üçüncü turda baştan kalan işaretleri sekiz çiftin yalnız ikisinde bulursun.",
       formula: "melez = 2<sup>1−g</sup>, hafif = 1 − 2<sup>1−g</sup> (g ≥ 1)",
       formulaNote:
-        "Yarı korunumlu modelin bant payları; sayfa bunları 03 sekmesinin formül kutusunda verir. g = 1'de tek melez bant, g = 2'de yarı melez yarı hafif, g = 3'te 25 % melez, 75 % hafif. Ders kitabı 1958 deneyinden yalnız bantların konumunu aktarır; sayfadaki paylar modelin hesabıdır.",
+        "İki başlangıç ipliğinin de işaretli olduğu ideal modelde g kopyalama turu sonunda başlangıçtan bir iplik taşıyan çiftlerin payı 2/2<sup>g</sup> olur.",
     },
     {
       heading: "Çatalda çalışan ekip",
@@ -59,7 +71,7 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
   ],
   lab: {
     intro:
-      "Laboratuvar dört sekmedir ve her sekmede simülasyonun saydığı değer, formülün verdiği değerin yanında durur. <strong>01 · Çift sarmal</strong>: üst ipliği 5′ ucundan 3′ ucuna yazarsın (ya da hazır düğmelerden birini seçersin); sayfa alt ipliği, ters tamamlayıcıyı, hidrojen bağlarını, Chargaff oranlarını, uzunluğu (N × 0.34 nm), tur sayısını (N / 10) ve iki kaba erime sıcaklığı kuralını gösterir. <strong>02 · Replikasyon çatalı</strong>: soldan sağa açılan tek bir çatal; kaydırıcılar <strong>Kopyalanan bölge L</strong>, <strong>Okazaki parçası boyu ℓ</strong>, <strong>Çatal hızı v</strong> ve <strong>RNA primeri boyu</strong>dur. <strong>Başlat</strong> gerçek zamanda oynatır, <strong>Sonuna kadar hesapla</strong> sonuca atlar. <strong>03 · Yarı korunumlu: Meselson–Stahl</strong>: <strong>Kopyalama modeli</strong> menüsü ve <strong>¹⁴N besiyerinde geçen nesil</strong> kaydırıcısıyla beş santrifüj tüpünü ve seçili neslin profilini görürsün; yoğunluk göreli ölçektedir (0 hafif, 1 ağır). <strong>04 · Hata ve onarım</strong>: hata oranını, düzeltme okumasını, onarımı ve genomu seçip binlerce kopyadaki hata sayısını Poisson dağılımıyla karşılaştırırsın; altta 30 bazlık bir okuma çerçevesinde mutasyon yaparsın. Hata oranları, Okazaki boyu ve erime sıcaklığı kuralları öğretim değerleridir; sayfa bunu her yerde söyler.",
+      "<a href=\"#iz-atolyesi\">Kâğıt modelinde işaretleri değiştir.</a> İlk iki ipliğin de işaretli olduğu hâle dön. Kopyalama sayısını artırırken ilk iki işaretin geçtiği çiftleri say. Ardından yarı korunumlu kopyalamayı ele alan üçüncü bölümde tarihsel gözlemlerin hangi modelleri ayırt ettiğini incele.",
     experiments: [
       {
         title: "Chargaff yalnız çift iplikte geçerli",
@@ -84,10 +96,10 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
       {
         title: "Meselson–Stahl: hangi model iki nesle dayanır?",
         predict:
-          "Korunumlu model birinci nesilde kaç bant verir? Dağılımlı model birinci nesli geçerse ikinci nesilde ne olur? Önce <strong>Senin kararın</strong> menüsünden bir model seç.",
+          "Bir kuramı tek gözlemle seçebilir misin? İlk kopyalamanın ardından tek bir orta bant görülüyorsa hangi iki açıklama hâlâ mümkün? İkinci gözlemde onları nasıl ayırırsın?",
         do: "03 sekmesinde <strong>Kopyalama modeli</strong>'ni Korunumlu yap, nesil 1'de bant kartlarını ve \"1958 gözlemiyle\" kartını oku. Dağılımlı'ya geç; 1. nesle, sonra <strong>Bir nesil daha</strong> ile 2. nesle bak. Yarı korunumlu modeli 2. nesilde dene. Son olarak <strong>İplikleri ayırarak ölç</strong> kutusunu aç ve yarı korunumlu ile dağılımlı modelleri 1. nesilde karşılaştır.",
         observe:
-          "Korunumlu, 1. nesil: \"1.000 (ağır) · 50.0 % | 0.000 (hafif) · 50.0 %\", \"uymuyor\". Dağılımlı, 1. nesil: \"0.500 (melez) · 100.0 %\", \"uyuyor\"; 2. nesil: \"0.250 (arada) · 100.0 %\", \"uymuyor\". Yarı korunumlu, 2. nesil: \"0.500 (melez) · 50.0 % | 0.000 (hafif) · 50.0 %\", \"uyuyor\". İplikler ayrılınca yarı korunumlu 1. nesil \"1.000 (ağır) · 50.0 % | 0.000 (hafif) · 50.0 %\" verir, dağılımlı tek bant 0.500'de kalır; gözlem kartı \"1958 gözlemi çift iplik içindir\" der.",
+          "Korunumlu model ilk turda iki ayrı bant öngörür. Tarihsel gözlemde tek bir orta bant olduğundan bu açıklama elenir. Dağılımlı ve yarı korunumlu modeller ilk gözlemde aynı sonucu verir. İkinci turda dağılımlı model tek bant, yarı korunumlu model eşit paylı iki bant öngörür. İkinci gözleme uyan ikincisidir. Renkli ipliklerle kurduğun çizim, bu gözlemi yorumlamak için kullanılan bir modeldir.",
         explain:
           "Birinci nesil yalnız korunumlu modeli eler: yarı korunumlu ve dağılımlı modelde her molekülün yarısı ağırdır, ikisi de tek melez bant verir. Ayrımı ikinci nesil yapar: yarı korunumlu modelde melez bant durur ve yanına hafif bant eklenir (1958'de görülen budur), dağılımlı modelde tek bant dörtte bir konumuna kayar. Kaynak bantların konumunu verir; kartlardaki 50.0 % gibi paylar modelin 2<sup>1−g</sup> hesabıdır, 1958 ölçümünün bir değeri değil. İplik ayırma kutusu bir düşünce deneyidir: eski ipliklerin bölünmeden durduğunu birinci nesilde gösterirdi.",
       },
@@ -113,23 +125,18 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
       body: "<em>E. coli</em>'de bir replikasyon çatalı saniyede yaklaşık 1000 baz çifti ilerler; çataldaki iki polimerazın her biri saniyede 1000 kadar nükleotit ekler. Sarmal 10.5 baz çiftinde bir döndüğü için her saniye yaklaşık 95 tur çözülür. Topoizomeraz olmasaydı çatalın önündeki DNA ya dakikada 5700 devirle, bir çamaşır makinesinin sıkma devrinden kat kat hızlı dönmek ya da kurulan bir yay gibi gittikçe burulmak zorunda kalırdı. 4.6 milyon baz çiftlik kromozom iki çatalla yaklaşık 40 dakikada kopyalanır; ama bakteri iyi koşullarda 20 dakikada bölünür. Çözüm: bir kopyalama turu bitmeden bir sonrakini başlatır.",
     },
     {
-      title: "Bir tüpte bir milyar kopya",
-      body: "1983'te Kary Mullis, replikasyonu tüpe taşıyan <strong>polimeraz zincir tepkimesini</strong> (PCR) tasarladı; 1993'te Nobel Kimya Ödülü'nü aldı. Numune ısıtılınca iplikler ayrılır, soğuyunca primerler bağlanır, polimeraz eksik ipliği tamamlar; her döngüde hedef DNA ideal olarak iki katına çıkar. Tek bir molekülden başlayan 30 döngünün sonunda 2³⁰ ≈ 1.07 milyar kopya olur. Yöntemi pratik yapan enzim, Yellowstone kaplıcalarında yaşayan <em>Thermus aquaticus</em> bakterisinin polimerazıdır (Taq). 95 °C'de yarı ömrü yaklaşık 40 dakika olduğu için döngülerdeki kısa ısıtmalara defalarca dayanır. Pandemideki testler RT-PCR'dı: virüsün RNA'sı önce DNA'ya çevrilir, sonra bu döngüyle çoğaltılırdı.",
+      title: "Üç tur sonunda kaç farklı geçmiş var?",
+      body: "Sekiz çiftin hepsi son turda üretilmiş bir iplik taşır. Buna karşılık başlangıç anından beri var olan iki iplik yalnız iki çifttedir. “Eski” derken hangi ana göre konuştuğunu belirtmezsen sekiz de iki de doğru görünebilir.",
     },
   ],
   worked: {
-    title: "Bir bakteri kromozomunun bütçesi: süre, parça, primer, hata",
-    prompt:
-      "<em>E. coli</em>'nin halka kromozomu yaklaşık 4.6×10⁶ baz çifti (bç) taşır. Kopyalama tek bir başlangıç noktasından iki yöne ilerler; her çatal saniyede yaklaşık 1000 nükleotit açar (OpenStax Biology 2e, 14.4). Okazaki parçası boyunu ℓ = 1000 nt, baz başına hata oranını p = 10⁻⁹ al (ikisi de öğretim değeri). (a) Kopyalama kaç dakika sürer? (b) Kaç Okazaki parçası ve primer gerekir? (c) Bir yavru kromozomda kaç yeni hata beklenir, kopyaların ne kadarı hatasızdır? Onarım olmasaydı?",
-    steps: [
-      "(a) Çatallar zıt yönde ilerler ve halkanın yarısını, 2.3×10⁶ nt'yi açtıklarında karşılaşırlar. Süre = 2.3×10⁶ nt ÷ 1000 nt/s = 2300 s ≈ 38 dakika. Ölçülen değer de yaklaşık 40 dakikadır.",
-      "(b) Her çatalın geciken ipliği kendi yarısında ⌈2.3×10⁶ / 1000⌉ = 2300 parça ister; iki çatal 4600 parça. Her parçaya bir primer, iki öncü ipliğin her birine birer primer: yaklaşık 4602 primer. Hepsi sonradan Pol I ile DNA'ya çevrilir ve ligaz yaklaşık 4600 çentik kapatır. Hız bu sayıları değiştirmez; yalnız ℓ değiştirir.",
-      "(c) Her yavru molekülün bir ipliği yenidir, yani G = 4.6×10⁶ yeni nükleotit. E = pG = 10⁻⁹ × 4.6×10⁶ = 0.0046 hata/kopya. Poisson'a göre hatasız kopya olasılığı e<sup>−0.0046</sup> ≈ 0.9954, yani yaklaşık 99.5 %: kabaca her 200 kopyadan biri tek bir yeni hata taşır.",
-      "Onarım kapalıyken p = 10⁻⁵ × 10⁻² = 10⁻⁷, E = 0.46 ve hatasız kopya payı e<sup>−0.46</sup> ≈ 63 %: üç kopyadan biri hatalı çıkar. Yüz kat daha yüksek oran, hatasız kopya payını 99.5 %'ten 63 %'e indirir.",
-      "Sayfada sına: 02 sekmesinde L'yi en büyük değere, 20000 nt'ye getir (ℓ = 1000, v = 1000): Okazaki parçası \"20\", primer \"21\", çatal \"20.00 s\" ve geciken iplik 21.01 s'de biter; bir çatalın kromozomdaki işi bunun 2.3×10⁶ / 20000 = 115 katıdır. 04 sekmesinde E. coli seçiliyken E \"0.00460 hata / kopya\", Poisson e<sup>−E</sup> \"99.5 %\"; onarımı kapatınca \"0.460\" ve \"63.1 %\" (ölçülen \"62.4 %\").",
+    "prompt": "Üç kopyalama turunun sonunda sekiz çiftin yalnız birinde baklava var. İlk çiftin üst ipliğini baklavayla işaretlemiş, alt ipliğini boş bırakmıştın. İşaretler kaybolmuyor ve kopyalanmıyor. Kaç çiftte başlangıçtan kalan bir iplik vardır? Kaçını işaretinden bulabilirsin?",
+    "steps": [
+      "Her çift bir turda iki çift verir. Toplam çift sayısı 1’den 2’ye, sonra 4’e, en son 8’e çıkar.",
+      "İlk iki iplik ilk turda ayrılır. Sonraki her turda bu ipliklerin her biri tek bir çiftte kalır. Başlangıç ipliği taşıyan iki ayrı çift vardır.",
+      "Baklava eski ipliklerden yalnız birine kondu. Sekiz çiftten birinde onu görürsün. İlk çiftin öbür ipliği, geri kalan yedi çiftten birindedir."
     ],
-    result:
-      "Bu ideal örnekte kopyalanma yaklaşık 38 dakika sürer. Kopya başına beklenen hata sayısının 0,0046 olması, tek bir kopyada kesirli hata oluştuğu anlamına gelmez. Aynı koşullar altında çok sayıda kopya düşünülürse ortalama böyle bir değer alabilir. Bir kopyadaki gerçek hata sayısı tam sayıdır.",
+    "result": "İki çiftte başlangıç ipliği var. Yalnız birini baklavadan tanırsın. Yedi işaretsiz çiftten altısı başlangıçtaki iki ipliğin hiçbirini taşımıyor."
   },
   misconceptions: [
     {
@@ -275,6 +282,11 @@ window.ACELYA_DIGEST["dna-replikasyon"] = {
     },
   ],
   sources: [
+    {
+      "title": "NHGRI · DNA’nın yapısı ve kopyalanması",
+      "url": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+      "note": "İki ipliğin açılıp her birinin yeni bir eşe kalıp olması."
+    },
     {
       title: "OpenStax · Biology 2e, 14.3 Basics of DNA Replication",
       url: "https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication",

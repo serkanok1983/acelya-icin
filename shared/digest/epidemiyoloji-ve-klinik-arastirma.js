@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
+  "moments": {
+    "Bir basit rastgele atama": {
+      "at": 875,
+      "question": "Ortadaki üçgen A’ya giderse son iki kişi farkı kapatır mı?",
+      "description": "A’da dört, B’de üç üçgen var. Kalan üçgen A’ya, daire B’ye giderse üçgen sayıları beş ve üç olur. Ters yönde olsaydı iki grupta da dörder üçgen bulunurdu."
+    },
+    "Özelliğe göre dengeli atama": {
+      "at": 875,
+      "question": "Son iki kişinin yerini değiştirirsen üçgen sayıları değişir mi?",
+      "description": "İki grupta da dört üçgen var. Ortada iki daire kaldı. Son iki kişiyi hangi sırayla dağıtırsan dağıt, gruplara birer daire daha düşecek."
+    }
+  },
   slug: "epidemiyoloji-ve-klinik-arastirma",
-  predict: "Gruplar kurulduğunda A ve B’de kaçar üçgen ve daire sayarsın?",
+  predict: "Son iki kişi yerini almadan tahminini yaz. A ve B gruplarında sekizer kişi olduğunda üçgenlerin payı iki grupta da aynı mı olacak?",
   transfer: {
     prompt: "İki kasabada bir olayın sıklığı 1.000 kişide 2’den 1’e ve 100’den 50’ye düşüyor. İkisi için de “risk yarı yarıya azaldı” başlığı yeterli mi?",
     answer: "Oransal azalma iki kasabada da yüzde 50’dir. Aynı izlem süresinde mutlak farklar ise 1.000 kişide 1 ve 50 olaydır. Başlangıç riskini de yazmak, değişimin boyutunu gösterir."
@@ -11,13 +23,13 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
   level: "Lise–Lisans",
   minutes: 50,
   tagline:
-    "Tıp bir tedavinin işe yaradığını nasıl bilir? 2×2 tablo, risk ölçüleri, karıştırıcı, randomizasyon, güç ve küçük denemelerin abarttığı etkiler; yapay veriyle. Tanı ya da tedavi önerisi değildir.",
+    "Bir kurada gruplara sekizer kişi düştü. Şekilleri sayıp iki grubun hangi bakımdan farklı kaldığını bul. Tek bir takasın farkı nasıl kapattığını gör.",
   hook:
-    "Gerçek etkisi tam olarak sıfır olan bir maruziyet düşün. Yapay bir nüfusta, maruz kalanlar yalnızca daha yaşlı olduğu için hastalık riski onlarda iki katı çıkar: kaba RR 2,058. Aynı veriyi yaşa göre ikiye ayırınca oran 0,970 ve 1,056'ya iner. Sayılar yalan söylemedi; yanlış soruyu yanıtladılar.",
+    "Sekiz kişilik iki grubun fotoğrafını görüyorsun. Birinde beş, ötekinde üç kişi üçgen rozeti takmış. Bu fark, kuranın adil yapılmadığını gösterir mi? Rozetleri katılımcılar daha gruplara ayrılmadan önce dağıttık.",
   bigIdea:
-    "Bir ilişkiyi ölçmek kolaydır; zor olan, o ilişkinin <strong>maruziyetin kendisinden</strong> mi yoksa grupları zaten farklı kılan başka bir şeyden mi geldiğini ayırmaktır. Epidemiyolojinin araçları (doğru ölçü, doğru tasarım, katmanlama, rastgele atama, yeterli örneklem) bu ayrımı yapmak için vardır.",
+    "Bir kura, belli bir kişiyi belli bir gruba yerleştirmeyi zorlaştırır. Yine de tek bir çekilişte gruplar farklı görünebilir. Bir başlangıç özelliğini iki grupta dengelemek istiyorsan, o özelliği taşıyanlarla taşımayanları kendi içlerinde eşit paylaştırabilirsin. Bu düzenleme yalnızca izlediğin özelliği dengeler.",
   story: [
-    "20 Mayıs 1747'de, HMS Salisbury gemisinde iskorbüte yakalanmış on iki denizci vardı. Gemi hekimi James Lind onları ikişerli altı gruba ayırdı; hepsi aynı temel yemeği yedi, her çift farklı bir ek aldı: elma şarabı, seyreltik sülfürik asit, sirke, deniz suyu, iki portakal ve bir limon, baharatlı bir macun. Meyve alan çiftten biri altı gün sonra göreve dönebilecek durumdaydı. Lind sonucunu 1753'te yayımladı, ama donanmanın limon suyunu bütün filoya vermesi 1795'i buldu. Bu, eşzamanlı grupları aynı koşullarda karşılaştıran erken bir deneydi; kimin hangi eki alacağı ise rastgele belirlenmemişti.",
+    "Bir grupta beş üçgen görünce hemen sonuçlara bakmak isteyebilirsin. Önce bir adım geriye git. Üçgen rozeti takanların bir özelliği varsa ve bu özellik daha sonra ölçeceğin sonucu etkiliyorsa, başlamadan önce grupların ne kadar benzediğini bilmen gerekir. Sonuç tablosunu okumak, grupların nasıl kurulduğunu anlamakla başlar. 1747’de James Lind, iskorbüt hastası on iki denizciyi aynı gemide ikişer kişilik gruplara ayırmıştı. Koşulları benzer tutmaya çalıştı. Kimin hangi gruba gireceğini ise kura belirlemedi.",
     "Yüz yıl sonra, 31 Ağustos 1854'te Londra'nın Soho semtinde kolera başladı ve ilk üç günde 127 kişi öldü. John Snow ölümleri haritaya işledi, vakaların Broad Street'teki su pompasının çevresinde toplandığını gösterdi; yakındaki bira fabrikasının, pompa suyu yerine bira içen işçileri hastalanmadı. Snow ayrıca kirli Thames suyu dağıtan Southwark and Vauxhall şirketinin abonelerinde kolera ölümlerinin, Lambeth şirketinin abonelerine göre 14 kat yüksek olduğunu buldu. Kimse suyu rastgele dağıtmamıştı, ama iki şirketin abonelerinin aynı sokaklarda karışık yaşaması ona bir doğal deney sağladı.",
     "1948'de Britanya Tıbbi Araştırma Konseyi'nin akciğer tüberkülozunda streptomisin denemesi yayımlandı; tıpta yayımlanmış ilk randomize kontrollü deneme kabul edilir ve modern tasarımı yazarlarından Austin Bradford Hill'e atfedilir. İki yıl sonra Richard Doll ile Hill, yirmi Londra hastanesindeki akciğer kanseri hastalarını kanser olmayan hastalarla karşılaştırdılar ve günde 25 ya da daha fazla sigara içenlerde riskin içmeyenlerin 50 katı olabileceğini yazdılar. Ekim 1951'de başlattıkları İngiliz Hekimler Çalışmasına 40 701 hekim yanıt verdi; 34 439 erkek hekimin 50 yıllık çözümlemesi (2004), sigarayı 30 yaşından önce bırakanlarda ek ölüm görmedi, 60 yaşında bırakanlarda ise yaklaşık 7 yıl kayıp buldu.",
     "Bu yöntemin karanlık bir tarihi de var ve kayıt açıktır. 20 Ağustos 1947'de Nürnberg'deki Hekimler Davası'nın kararı on ilke sıraladı; ilki, deneğin gönüllü onamının mutlak olarak zorunlu olduğudur. Dünya Tabipler Birliği Haziran 1964'te Helsinki Bildirgesi'ni kabul etti (son revizyon Ekim 2024). Buna karşın ABD Halk Sağlığı Servisi'nin Tuskegee çalışması 1932'den 1972'ye sürdü: frengisi olan 399 Afrikalı Amerikalı erkeğe hastalıkları söylenmedi ve 1947'de penisilin standart tedavi olduğu halde onlara verilmedi. Çalışma Peter Buxtun'un bilgileri basına ulaştırmasıyla 1972'de durduruldu; ardından 1974'te National Research Act, 1979'da Belmont Raporu geldi ve 1997'de ABD başkanı hayatta kalanlardan ve ailelerinden resmen özür diledi.",
@@ -45,9 +57,9 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
       formulaNote: "Katmanlama yalnız ölçülmüş karıştırıcıları düzeltir. Ölçülmemiş bir karıştırıcıya karşı tek genel çare atamayı rastgele yapmaktır.",
     },
     {
-      heading: "Randomizasyon, niyet-tedavi ve körleme",
+      heading: "Kura hangi farkları ortadan kaldırır?",
       body:
-        "Tedaviyi yazı-turayla dağıtmak, ölçülmüş ya da ölçülmemiş her özelliği iki kola <strong>ortalamada</strong> eşit böler. Tek bir denemede ise şans farkı kalır ve bu fark kişi sayısının kareköküyle küçülür: p yaygınlığındaki gizli bir etkenin iki kol arasındaki farkının standart sapması yaklaşık √(p(1−p)·(1/n₁ + 1/n₀)). Randomizasyonun kazancı, çözümleme atanan kola göre yapılırsa korunur: <strong>niyet-tedavi (ITT)</strong>. Tedaviyi bırakanları dışarıda bırakan <strong>protokole uygun (PP)</strong> çözümleme, bırakanlar riskli kişilerse seçilmiş bir grubu karşılaştırır ve etkisiz bir tedaviye yarar yazabilir. <strong>Atamanın gizlenmesi</strong> (mühürlü zarflar, merkezi randomizasyon) sıradakinin kolunu önceden bilmeyi engeller; <strong>körleme</strong> beklentinin ölçümü çarpıtmasını.",
+        "Sekiz üçgenin her birinin A’ya düşme olasılığı yarımsa A’da ortalama dört üçgen beklersin. Bunu binlerce kuranın ortalaması olarak oku. Tek bir kurada beş üçgen çıkabilir. Animasyonda aynı sonuca dönebilmen için tek bir çekilişin kaydını izliyorsun.<br><br><strong>Tabakalı atamada</strong> benzer özelliktekiler ayrı gruplarda ele alınır. Bu örnekte her tabakada sekiz kişi var. Kurayla dördünü A’ya, dördünü B’ye ayırırsan seçilen özelliği tam dengelersin. Ölçmediğin özellikler yine farklı kalabilir.<br><br>Sonraki adımda herkesi ilk atandığı grupta değerlendirmek, başlangıçtaki karşılaştırmayı korur. Buna <strong>tedavi niyetine göre analiz</strong> (ITT) denir. Protokole uyanları seçerek analiz yapmak (PP), ayrılan kişilerin özelliklerine bağlı olarak sonucu değiştirebilir. Atama gizlendiğinde sıradaki kişinin grubu önceden bilinmez. Körleme ise sonuçları değerlendirirken beklentinin etkisini azaltmaya yardımcı olur.",
       formula: "SS(U farkı) ≈ √(p(1 − p)·(1/n₁ + 1/n₀)) ∝ 1/√n",
       formulaNote: "p = 0,3, deneme başına 100 kişi (kol başına yaklaşık 50): yaklaşık 9,2 puan. Kişi sayısı dört katına çıkınca yarıya iner.",
     },
@@ -61,7 +73,7 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
   ],
   lab: {
     intro:
-      "Sayfa beş sekmedir: <strong>01 · Ölçüler ve 2×2 tablo</strong>, <strong>02 · Çalışma tasarımları</strong>, <strong>03 · Karıştırıcı ve yanlılık</strong>, <strong>04 · Randomizasyon ve körleme</strong>, <strong>05 · Güç ve anlamlılık süzgeci</strong>. Bütün hasta, deneme ve nüfus verileri yapay veridir; gerçek olan yalnız 1986 böbrek taşı tablosu ve tarih bölümündeki yayımlanmış sayılardır. Rastgele süreçler tohumludur: aynı tohum aynı sayıları verir, aşağıdaki değerler varsayılan tohumla elde edilmiştir. Okuma kartları benzetimden <em>ölçülen</em> değeri <em>kuram</em> değerinin yanında gösterir. Her sekmede bir sıfırlama düğmesi var; R tuşu da etkin sekmeyi varsayılana döndürür. Sayfa tanı koymaz, tarama yapmaz, tedavi önermez; sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun, acil durumda 112.",
+      "<a href=\"#iz-atolyesi\">Bir üçgeni değiştir.</a> Ardından 04 · Randomizasyon ve körleme bölümüne geç. Tek bir kurada gördüğün farkı bin kuranın dağılımıyla karşılaştır. Aynı tohumu kullanınca aynı kaydı açarsın. Denemeler yapay verilerle çalışır. Yayımlanmış tarihsel örnekler ayrıca belirtilir. Buradaki sayılar kişisel sağlık kararlarında kullanılamaz.",
     experiments: [
       {
         title: "Vaka-kontrolde OR kıpırdamaz, risk uçar",
@@ -88,11 +100,11 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
       {
         title: "Kim tedaviyi seçerse ona göre yalan",
         predict:
-          "04 sekmesinde tedavinin gerçek etkisi RR = 1,00. Gizli etken U riski üç katına çıkarıyor ve kimse onu ölçmüyor. Atama rastgele olunca 1000 denemenin kaçında U'nun iki koldaki payı 10 puandan fazla farklı olur? Hekim riskli görünenleri seçerse ne olur?",
+          "04. bölümde gizli U özelliğinin oranı iki grupta farklı olabilir. Katılımcı sayısını 100’den 400’e çıkarırsan bu farkın dağılımı nasıl değişir? Her denemede sıfıra inmesini bekler misin?",
         do:
           "\"Tedaviyi kim alır?\" = \"Rastgele\" ile kartları oku; sonra \"Hekim seçer\" ve \"Gönüllü seçer\" seçeneklerini dene. Rastgeleye dönüp \"Deneme başına kişi\" kaydırıcısını 400'e çek. Alttaki ITT/PP bölümünde varsayılanı ve \"Eşit bırakma\" düğmesini karşılaştır.",
         observe:
-          "Rastgele: U farkının ortalaması −0,23 puan (kuram 0), standart sapması 9,28 puan (kuram 9,21), denemelerin %28,7'sinde |fark| &gt; 10 puan; tahmin edilen etkinin ortalaması −0,57 puan. Hekim seçer: U farkı 25,22 puan (kuram 25,21), etkisiz tedaviye ortalama 4,76 puanlık sahte zarar (beklenen 5,04). n = 400: SS 4,44 puan, |fark| &gt; 10 puan yalnız %2,9. ITT −0,07 puan, PP −2,19 puan (kuram −2,15); eşit bırakmada PP 0,01 puan.",
+          "Rastgele atamada farkın ortalaması −0,23 puan. Farkın büyüklüğü denemelerin %28,7’sinde 10 puanı geçiyor. Katılımcı sayısı 400’e çıkınca bu oran %2,9’a iniyor ve standart sapma 9,28 puandan 4,44 puana düşüyor. Seçimi hekime bıraktığında ortalama U farkı 25,22 puana çıkıyor. Modelde etki sıfır olduğu hâlde tahmin edilen zarar ortalama 4,76 puan. Son bölümde ITT ile PP’yi karşılaştır. Değerler −0,07 ve −2,19 puan. Eşit bırakmada PP 0,01 puana geliyor.",
         explain:
           "Rastgele atama U'yu ortalamada dengeler ama tek denemede dengelemez; dengesizlik 1/√n ile küçülür (n dört katında SS yarıya iner). Seçimle atamada denge ortalamada bile bozulur ve fark n büyüdükçe kaybolmaz: bu, endikasyon karıştırıcılığı ile sağlıklı kullanıcı etkisinin sayısal hâlidir. PP, bırakma riskle ilişkiliyse randomizasyonun kurduğu dengeyi geri alır.",
       },
@@ -116,9 +128,9 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
         "1986'da yayımlanan böbrek taşı karşılaştırmasında A tedavisi küçük taşlarda 81/87 (%93), büyük taşlarda 192/263 (%73) başarı gösterdi; B ise sırasıyla 234/270 (%87) ve 55/80 (%69). A her iki grupta önde. Ama toplamda A 273/350 (%78), B 289/350 (%83). Sırrı taş boyutu: A'nın hastalarının %75'i büyük taşlıydı, B'ninkilerin yalnız %23'ü. Bu bir yöntem örneğidir, tedavi önerisi değil.",
     },
     {
-      title: "Yirmi soru sorarsan bir cevap mutlaka gelir",
+      title: "Yirmi kez bakınca bir kez yanılmak kesin mi?",
       body:
-        "Hiçbir etkisi olmayan bir tedavide, birbirinden bağımsız 20 alt grup (kadınlar, 65 yaş üstü, şeker hastalığı olanlar…) ayrı ayrı test edilirse en az birinin p &lt; 0,05 çıkma olasılığı 1 − 0,95²⁰ = %64'tür. 05 sekmesinde 4000 yapay çalışmada bu oran %64,9 ölçülür. Önceden belirtilmemiş bir alt grup bulgusu yeni bir hipotezdir, kanıt değil.",
+        "Etkisiz bir karşılaştırmada yanlış alarm olasılığını %5 kabul et. Yirmi bağımsız karşılaştırmanın hepsinde de gerçekte etki yoksa hiçbirinde yanlış alarm almama olasılığın 0,95²⁰, yaklaşık %36. En az bir kez yanılma olasılığın yaklaşık %64. Hangi soruyu sonuçlara bakmadan önce seçtiğini belirtmek bu yüzden önemli.",
     },
     {
       title: "Penisilin vardı, verilmedi",
@@ -129,7 +141,7 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
   worked: {
     title: "Bir deneme tablosundan RR, güven aralığı ve NNT",
     prompt:
-      "Yapay bir denemede tedavi grubundaki 200 kişiden 15'inde, kontrol grubundaki 200 kişiden 30'unda olay (hastalığın ilerlemesi) görüldü. RR'yi ve %95 güven aralığını, risk farkını ve NNT'yi bul; aralığın etkisizlikle bağdaşıp bağdaşmadığını söyle. (Sayfanın 01 sekmesindeki varsayılan tablo.)",
+      "Kurgusal bir araştırmada iki grup aynı süre boyunca izleniyor. İlerleme kaydı tedavi grubunda 200 kişiden 15’inde, kontrol grubunda 200 kişiden 30’unda var. Riskleri ve risk farkını bul. Göreli riskin (RR) %95 güven aralığı etkisizlik değerini içeriyor mu? Bu örnekte bir ek olayı önlemek için gereken kişi sayısı (NNT) kaç? İlk bölümdeki tabloyla karşılaştır.",
     steps: [
       "Riskler: r₁ = 15/200 = 0,075 (%7,5), r₀ = 30/200 = 0,150 (%15,0). RR = 0,075/0,150 = 0,500; risk farkı RF = 0,075 − 0,150 = −0,075, yani −7,5 puan.",
       "Aralık log ölçekte kurulur: SH(ln RR) = √(1/a − 1/(a+b) + 1/c − 1/(c+d)) = √(1/15 − 1/200 + 1/30 − 1/200) = √(0,0667 − 0,0050 + 0,0333 − 0,0050) = √0,0900 = 0,300.",
@@ -235,9 +247,9 @@ window.ACELYA_DIGEST["epidemiyoloji-ve-klinik-arastirma"] = {
       note: "Denemenin özgün raporu. Tedavi gruplarının rastgele sayılarla belirlenmesi ve atamanın kapalı zarflarla gizlenmesi (İngilizce).",
     },
     {
-      title: "Wikipedia: Simpson's paradox",
-      url: "https://en.wikipedia.org/wiki/Simpson%27s_paradox",
-      note: "Böbrek taşı örneği: Charig ve ark., BMJ 292 (1986) 879–882; Julious ve Mullee, BMJ 309 (1994) 1480–1481; taş boyutuna göre başarı sayıları.",
+      title: "CONSORT 2025 · Rastgele atama ve denge",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995452/",
+      note: "Küçük örneklerde başlangıç farkları, tabakalara ayırma ve grupların büyüklüğünü dengeleme üzerine açıklamalar.",
     },
     {
       title: "Wikipedia: British Doctors Study",

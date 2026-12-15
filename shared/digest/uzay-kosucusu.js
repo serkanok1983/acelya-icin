@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["uzay-kosucusu"] = {
-  "predict": "Koşucu tepeye ulaşıncaya kadar noktaların yatay ve düşey aralıkları nasıl değişir?",
+  "moments": {
+    "Tam hız": {
+      "at": 520,
+      "question": "Son beş adımı gösteren çubukların sonuncusu neden bir nokta?",
+      "description": "18. adımda yükseklik önceki gibi 114,75 piksel. Düşey fark sıfır. Yatay yol ise 170 pikselden 180’e çıktı."
+    },
+    "Yarım hız": {
+      "at": 520,
+      "question": "Aracın yatay yolu 90 piksel oldu. Yükseklik de yarıya indi mi?",
+      "description": "18. adımda yine 114,75 piksel okuyorsun. Son adımın düşey farkı sıfır. Aynı sürede yatayda yalnız 5 piksel ilerledin."
+    }
+  },
+  "predict": "Yatay hızını seç. Sıçrayış kaçıncı adımda en yüksek noktaya ulaşır? Aynı yüksekliği bir sonraki adımda da ölçebilir misin?",
   "transfer": {
     "prompt": "Bir animasyonda sıçrayış 30 kare sürüyor. Zemin ilk denemede kare başına 4 piksel, ikinci denemede 6 piksel kayıyor. Düşey hareket aynıysa tepe noktası ve havada aşılan mesafe nasıl değişir?",
     "answer": "Düşey konumlar aynı sırayla hesaplandığı için sıçrayışın yüksekliği değişmez. İlk denemede zemin 30 × 4 = 120 piksel kayar. İkinci denemede aynı sürede 180 piksel geçtiği için yatayda 60 piksel daha ileri inersin."
@@ -11,13 +23,13 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
   level: "Lise–Lisans",
   minutes: 25,
   tagline:
-    "Tek bir tuş, sabit bir yerçekimi ve saniyede altmış kez dönen bir döngü. Zıplayan geminin arkasında atış hareketinin matematiği, paralaks yıldızlar ve kronometre kılığında bir mesafe sayacı var.",
+    "Yüksekliği iki adım üst üste aynı kalan aracı izle. Aynı sıçrayışta yatay hızı yarıya indir ve havada geçen süreyi ölç.",
   hook:
-    "Gemi her zıplayışta aynı yüksekliğe çıkar ve tam 35 adımda yere iner; oyun ne kadar hızlanırsa hızlansın havada kalış süresi bir adım bile değişmez. Öyleyse en büyük asteroidin üstünden tek zıplamayla geçmek neden oyunun en yavaş anında, ilk saniyelerde en zordur ve mavi kuyruklu yıldız yerde duran gemiye neden hiç çarpamaz?",
+    "Uzay aracının yüksekliğini iki kez ölçtün. İki ölçüm de 114,75 piksel çıktı. Aracın durduğuna karar verebilir misin? On yedinci ve on sekizinci adımlarda yatayda aldığı yolu karşılaştır.",
   bigIdea:
-    "Sonsuz koşuda gemi değil dünya hareket eder: yatay hız oyunun saatidir, dikey hareket ise her adımda <em>v ← v + g, y ← y + v</em> ile hesaplanan bir atış hareketidir ve ikisi birbirinden bağımsızdır.",
+    "Sıçrayışta iki ayrı hesabı aynı saat yönetir. Yatay yol, her adımda geçen zemin miktarıyla büyür. Yüksekliğe ise o adımın düşey hızı eklenir. Düşey hız tam bir adımda sıfır olursa iki ardışık yükseklik kaydı eşit çıkar. Araç o sırada yatayda ilerler.",
   story: [
-    "Kendiliğinden kayan bir dünyada engel atlama fikri 1980'lerin başında salon makinelerine girdi. Japon şirketi Irem'in 1982'de çıkardığı <strong>Moon Patrol</strong>'da bir ay aracı durmadan ilerler, kraterlerin üstünden zıplar ve tepeden gelen uçan dairelere ateş eder. Oyun başka bir yenilikle de anılır: arkadaki dağlar ve şehir silüeti üç ayrı katmanda, farklı hızlarda kayar. Derinlik duygusu veren bu <strong>paralaks</strong> tekniğinin sınırlı bir biçimi bir yıl önce Jump Bug'da görülmüştü; tam hâlini yan kaydırmalı oyunlara getiren oyun olarak çoğunlukla Moon Patrol gösterilir. Bu sayfadaki yıldızlar da üç katmanda, oyun hızının 0.3, 0.65 ve 1.0 katıyla akar; kırk yıllık numara hâlâ iş görüyor.",
+    "Bir sıçrayışın fotoğraflarını aynı aralıklarla çektiğini düşün. En yüksek iki fotoğrafın arasına bir cetvel koy. Düşeyde aralık yok, yatayda ise var. Bu ayrıntıyı tek bir uzun pozlamada yakalamak zor olurdu. İlk kuşak yan kaydırmalı oyunlardan Moon Patrol’da da dağlar ile önlerindeki yol farklı hızlarda geçer. Bir aracın hareketini okumak için hangi noktayı sabit tuttuğunu sormak gerekir.",
     "Türün bugünkü kalıbı çok sonra geldi. Eylül 2009'da Adam Saltsman, deneysel oyunlar üreten bir topluluk projesi için <strong>Canabalt</strong>'ı yaptı: çatıdan çatıya koşan bir adam, giderek artan hız, tek bir tuş. Oyuncu yalnızca ne zaman zıplayacağına karar verir; hız, yön ve engeller oyunundur. Tarayıcıda doğan oyun haftalar içinde telefona taşındı ve 'tek tuşlu sonsuz koşu' dokunmatik ekrana tam oturdu: Temple Run (2011), Jetpack Joyride (2011) ve Subway Surfers (2012) milyonlarca kişiye aynı şeyi yaptırdı, parmağını doğru anda oynatmayı.",
     "2014'te tek tuşlu oyun iki kez daha gündeme oturdu. Vietnamlı geliştirici Dong Nguyen'in bir yıl önce sessizce çıkardığı <strong>Flappy Bird</strong>, her dokunuşta kuşa yukarı hız veren, yerçekimine bırakıp boru aralıklarından geçiren acımasız bir oyundu. Ocak 2014 sonunda App Store'un en çok indirilen ücretsiz oyunuydu; geliştiricisi günde 50 bin dolar kazandırdığını söyledi ve 10 Şubat 2014'te, bağımlılık yarattığı için vicdan azabı duyduğunu belirterek oyunu mağazalardan kaldırdı. Aynı yılın eylül ayında Google'dan Sebastien Gabriel, Alan Bettes ve Edward Jung, Chrome'un 'internet yok' sayfasına küçük bir dinozor yerleştirdi; boşluk tuşuna basınca kaktüslerin üstünden atlamaya başlıyordu.",
     "Bu sayfadaki oyun o soydan gelir: bir gemi, bir tuş, saniyede 60 kez dönen bir döngü. Her adımda gemiye yerçekimi eklenir, engeller sola kayar, kutuların kesişip kesişmediğine bakılır ve ekran yeniden çizilir. Döngünün fizik kısmı iki satırdır; aşağıdaki sayıların hepsi o iki satırdan ve birkaç rastgele zardan çıkar.",
@@ -31,16 +43,16 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
       formulaNote: "m, göstergedeki 📏 mesafe değeridir. 300 m'de hız 10, 600 m'de 15'tir; ⚡ Hız etkinken buna 3 eklenir (tavan 18).",
     },
     {
-      heading: "Zıplama: her adımda iki satır",
+      heading: "Tepeyi paylaşan iki adım",
       body:
-        "Tuşa basınca geminin dikey hızı −13.5 piksel/adım olur (ekranda y aşağı doğru büyür; eksi, yukarı demektir). Sonra her adımda kod iki şey yapar: önce hıza yerçekimini ekler, v ← v + 0.75; sonra konumu o yeni hızla günceller, y ← y + v. n adım sonraki yükseklik bir aritmetik dizinin toplamıdır: h<sub>n</sub> = v₀·n − g·n(n + 1)/2. Hız n = v₀/g = 18. adımda sıfırlanır; tepe yüksekliği v₀²/2g − v₀/2 = 121.5 − 6.75 = 114.75 pikseldir, geminin 38 piksellik boyunun üç katı. Toplam 2v₀/g − 1 = 35. adımda sıfıra döner: 0.58 saniye. Sürekli zamanın ders kitabı formülleri v₀²/2g = 121.5 piksel ve 2v₀/g = 36 adım verir. Aradaki fark, hızın konumdan önce güncellenmesinden gelir ve adım küçüldükçe küçülür: zaman adımı Δt iken eksik yükseklik v₀·Δt/2'dir.",
+        "Kalkışta düşey hız yukarı doğru 13,5 piksel/adım. İlk adımda önce 0,75 çıkar, sonra kalan 12,75 piksel kadar yüksel. Sonraki adımda 12 piksel daha kazanırsın. 17. adımda artış yalnız 0,75. Bir sonraki adımda sıfıra düşer. Bu yüzden 17 ve 18. adımlarda yükseklik aynı, 114,75 pikseldir. 19. adımda 0,75 piksel alçalırsın.<br><br>Artışları toplarsan h(n) = 13,5n − 0,375n(n + 1) = 0,375n(35 − n) bulursun. Öyleyse 8 ve 27. adımlarda yüksekliğin neden aynı olduğunu hesap yapmadan da görebilirsin. Animasyondaki çizgi bu ayrı ölçümleri birleştirir. Sürekli hareket denklemini doğrudan kullansaydık 121,5 piksel yüksekliğe ve 36 adımlık bir süreye ulaşırdık.",
       formula: "v<sub>n+1</sub> = v<sub>n</sub> + g,  y<sub>n+1</sub> = y<sub>n</sub> + v<sub>n+1</sub>  ⇒  h<sub>tepe</sub> = v₀²/2g − v₀/2",
-      formulaNote: "g = 0.75 piksel/adım², v₀ = 13.5 piksel/adım. Bu güncelleme sırasına 'yarı örtük Euler' denir.",
+      formulaNote: "Formülde ekranın aşağı yönü artı, ilk düşey hız −13,5 ve g = 0,75. Tepe yüksekliği hesabında v₀ başlangıç hızının büyüklüğüdür. Önce hızı, sonra konumu güncellemek yarı örtük Euler yöntemidir.",
     },
     {
-      heading: "Yatay ve dikey birbirini görmez",
+      heading: "Yolun kısalması sürenin kısalmasını gerektirir mi?",
       body:
-        "Zıplama denkleminde oyun hızı hiç geçmez. Havada kalış bu yüzden hep 35 adımdır; oyun ister 5 ister 15 piksel/adımla aksın. Değişen, o 35 adımda geminin altından kaç piksel geçtiğidir: hız 5'te 175 piksel, 10'da 350, 15'te 525. Zemine bağlı çerçeveden bakınca gemi bir <strong>parabol</strong> çizer; yatayda sabit hız, düşeyde sabit ivme. Aynı yükseklikteki kemer hız arttıkça yayvanlaşır; gemi daha hızlı düşüyormuş gibi görünür ama düşmez. Buna hareket bileşenlerinin bağımsızlığı denir: yatay fırlatılan top, aynı anda bırakılan topla birlikte yere varır. Bağımsızlığın şaşırtıcı bir sonucu var. 80 piksellik en yüksek asteroidin üstünde kalabildiğin süre hep 20 adımdır; asteroidin altından geçmesi ise hız 5'te 19, hız 15'te 7 adım sürer. Aradaki fark senin payındır: başta iki üç adım, sonda on dört on beş.",
+        "Animasyon süresince yatay hızı sabit tutuyoruz. Her adımda zemin 10 piksel geçerse 35 adım sonunda 350 piksel geride kalır. Aynı süre boyunca 5 piksel geçerse yol yarıya iner. Düşey hesabın içinde bu iki sayıdan hiçbiri yok. Yere dönüş anı ve ulaşılan yükseklik korunur.<br><br>Asıl oyunda zemin zamanla hızlanıyor. Burada bir engelin yakınından geçerken hızı yaklaşık sabit alıyoruz. Geniş bir engel yavaş geçerse aracın altında daha uzun kalır. Bu yüzden yavaş oyun her zaman daha geniş bir sıçrama fırsatı sunmaz. Çözümlü örnekte ilk ve son uygun adımları sayarak bu farkı ölç.",
       formula: "Δx = v·35 adım;   zamanlama payı ≈ 21 − (w + 34)/v adım",
       formulaNote: "w asteroidin genişliği (en çok 58), 34 geminin çarpışma kutusunun genişliği; 21, uçları da sayılan 20 güvenli adımdan gelir. Parabol: h(x) = (v₀/v)·x − (g/2v²)·x².",
     },
@@ -61,7 +73,7 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
   ],
   lab: {
     intro:
-      "Bu sayfada kaydırıcı yok, tek bir eylem var: oyun alanına <strong>tıklamak ya da dokunmak</strong>, <strong>Space</strong>, <strong>↑</strong> ya da <strong>W</strong> gemiyi zıplatır; ilk basış oyunu da başlatır. Üstteki gösterge beş sayı taşır: ⭐ skor, 🏆 rekor, 📏 mesafe (m), yıldız topladıkça beliren 🔥 kombo çarpanı ve ❤️ canlar. Etkin güçlendirme (Kalkan, Mıknatıs, Hız) sahnenin üstünde sarı bir rozetle yazılır ve 5 saniye sürer. Üç can bitince 'Görev Başarısız' ekranı skoru ve mesafeyi gösterir; yarım saniye kadar sonra tıklama, Space ya da Enter yeni oyunu başlatır. Deneyler için telefonundaki kronometre ve dikkatli bir göz yeter.",
+      "<strong>Önce sıçrayışı adım adım ölç.</strong> Sürgüyü 17’den 18’e, sonra 19’a getir. Yükseklikle birlikte son adımın yönünü de izle. Tek sıçrayış için 35. adımda ne olduğunu yaz.<br><br>Oyunda alana dokunarak ya da boşluk, yukarı ok veya W tuşuyla sıçrayabilirsin. İlk basış oyunu da başlatır. Üstte skor, rekor, mesafe ve kalan canları görürsün. Yıldızları peş peşe topladığında puan çarpanını, bir güçlendirme yakaladığında süreli rozeti izle.",
     experiments: [
       {
         title: "Mesafe sayacı aslında bir kronometre",
@@ -76,12 +88,12 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
       {
         title: "Üç zıplama, bir tavan ve kristal kapı",
         predict:
-          "Yere değmeden kaç kez zıplayabilirsin? Tek zıplamada gemi kendi boyunun kaç katı yükselir? Mor kristal kapının boşluğundan tek zıplamayla geçilebilir mi?",
-        do: "Engelsiz bir anda bir kez bas ve inişi izle. Sonra art arda dört kez bas. Ardından her tepe noktasında bir kez olmak üzere üç basış dene. Son olarak bir kristal kapıya tek zıplamayla, bir sonrakine iki zıplamayla gir.",
+          "Bir sıçrayışta iki yüksekliğin art arda eşit çıktığı anı nasıl bulursun? Aracın boyunun üç katı kadar yükselmek, mor kapıdan geçmek için yeter mi?",
+        do: "Sürgüyle tek sıçrayışın en yüksek iki kaydını bul. Oyunda bir kez zıpla. Sonra havadayken iki kez daha zıplamayı dene. Yere inmeden dördüncü kez basarsan aracı izle.",
         observe:
-          "Tek zıplama 0.6 saniyeye yakın sürer ve gemiyi boyunun üç katı kadar yükseltir. Dördüncü basış hiçbir şey yapmaz; yere inince hak yenilenir. Tepe noktalarında üç basış gemiyi sahnenin üst kenarından 64 piksel aşağıya kadar taşır. Kristal kapıda tek zıplama her seferinde alt kristale çarpar.",
+          "Tek sıçrayışın en yüksek iki kaydı 114,75 piksel. Araç 38 piksel boyunda. Tek sıçrayışla yaklaşık üç araç boyuna çıkarsın. Mor kapının alt kenarını geçmeye bu kadarı yetmez. Havada iki ek sıçrayıştan sonra yeni bir hak için yere dönmen gerekir.",
         explain:
-          "Kod yere inişte zıplama hakkını 3'e kurar: yerden bir, havada iki. Her basış dikey hızı o anki değere bakmadan −13.5'e eşitler; tepe noktasında basarsan 114.75 piksel daha kazanırsın, üçü 344 piksel eder. Kapının boşluğu en alçak hâlinde bile 147 pikselden fazla yükselmeyi ister; tek zıplama 114.75'te kalır. En yüksek kapılar 229.5 pikseli, yani üçüncü zıplamayı da gerektirir.",
+          "Her geçerli basış düşey hızı baştaki değerine getirir. Tam tepede bir kez daha basarsan yeni sıçrayış o yükseklikten başlar. İlk sıçrayışın başında yeniden basarsan öncekinin sağlayacağı yükselişin büyük bölümünden vazgeçmiş olursun.",
       },
       {
         title: "Yerde kalmak ne zaman en iyi savunmadır?",
@@ -107,9 +119,9 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
   },
   wow: [
     {
-      title: "Paralaks ay yüzeyinde olgunlaştı",
+      title: "İki fotoğrafın numaralarını topla",
       body:
-        "Irem'in 1982 tarihli Moon Patrol'unda arkadaki dağlar yavaş, öndeki yol hızlı kayar; göz bunu derinlik olarak okur. Oyunun üç ayrı arka plan katmanı vardı ve yan kaydırmalı oyunlara tam paralaksı getiren oyun olarak anılır. Bugün hemen her yan kaydırmalı oyunun, bu sayfadaki üç katmanlı yıldız alanı dahil, standart parçasıdır. Aynı hile gökbilimde ölçüm aracıdır: Dünya yörüngesinde yer değiştirdikçe yakın yıldızlar uzak yıldızların önünde kayar ve kayma açısı uzaklığı verir.",
+        "8 ve 27. karelerde araç aynı yükseklikte. 17 ile 18’de de öyle. Sayılar her defasında 35 ediyor. Yükseklik formülünde n yerine 35 − n yazınca yalnız çarpanların yeri değişiyor. Bu simetriyi sınamak için sürgüde 6 ve 29’u bul.",
     },
     {
       title: "İnternet yokken oynanan oyun",
@@ -125,14 +137,14 @@ window.ACELYA_DIGEST["uzay-kosucusu"] = {
   worked: {
     title: "En büyük asteroit için zamanlama payı",
     prompt:
-      "Oyun hızı 10 piksel/adım. Karşıdan 58 piksel genişliğinde, 80 piksel yüksekliğinde bir asteroit geliyor (en büyüğü). Geminin çarpışma kutusu 34 piksel genişliğindedir ve alt kenarı çizilen geminin 4 piksel içindedir. v₀ = 13.5 piksel/adım, g = 0.75 piksel/adım². Tek zıplamayla aşmak için tuşa basabileceğin an aralığı kaç adımdır? Aynı hesabı hız 5 ve 15 için yinele.",
+      "58 piksel genişliğinde ve 80 piksel yüksekliğindeki bir asteroidi aşmak istiyorsun. Aracın çarpışma kutusu 34 piksel genişliğinde, alt kenarı gövdeden 4 piksel içeride. Yukarı doğru 13,5 piksel/adım hızla sıçrıyorsun. Her adımda hızın 0,75 azalıyor. Zemin adım başına 10 piksel geçerken kaç farklı anda sıçrayabilirsin? Hızı 5 ve 15 alarak tekrarla.",
     steps: [
       "Gereken yükseklik: kutunun altı asteroidin tepesinin üstünde olmalı. Kutu 4 piksel içeride olduğundan 80 − 4 = 76 piksel yükselmek yeter.",
       "Sürekli modelle 76 pikselin üstünde geçen süre: h(t) = v₀t − ½gt² = 76 denkleminin iki kökü arası Δt = 2√(v₀² − 2g·76)/g = 2√(182.25 − 114)/0.75 ≈ 22.0 adım.",
       "Kodun adım adım hesabıyla: h<sub>n</sub> = 13.5n − 0.375n(n + 1). n = 7'de 73.5 (yetmez), n = 8'de 81; simetriyle n = 27'de yine 81. Güvenli adımlar 8'den 27'ye: 20 adım. Sürekli modelin 22'sinden iki adım kısa.",
       "Örtüşme süresi: asteroit ile kutunun yatayda üst üste bindiği yol 58 + 34 = 92 pikseldir; hız 10'da 9.2, yani adımların denk gelişine göre 9 ya da 10 adım sürer.",
-      "Pay: 10 adımlık örtüşmeyi 20 güvenli adımın içine 20 − 10 + 1 = 11 farklı biçimde yerleştirebilirsin. Basış aralığı 11–12 adım, yani yaklaşık 0.2 saniye ya da 118 piksellik bir yaklaşma mesafesidir.",
-      "Hız 5'te örtüşme 92/5 ≈ 19 adım sürer: pay 2–3 adım, 43 milisaniye; insan tepki süresinin çok altında. Hız 15'te örtüşme 6–7 adım: pay 14–15 adım, 0.25 saniye.",
+      "Pay: 10 adımlık örtüşmeyi 20 güvenli adımın içine 20 − 10 + 1 = 11 farklı biçimde yerleştirebilirsin. Basış aralığı 11–12 ayrı başlangıç adımıdır. Bu da saniyede 60 adımda yaklaşık 0,2 saniyelik bir fırsat demektir.",
+      "Hız 5 iken örtüşme 18 ya da 19 adım sürer. Başlamak için 2 ya da 3 uygun adım kalır. Hız 15 iken 6 ya da 7 adımlık örtüşme için 14 ya da 15 başlangıç seçebilirsin.",
     ],
     result:
       "Modelde hız 10 piksel/adımken tuşa basmak için yaklaşık 12 adım, yani 0,2 saniyelik bir aralık vardır. Hız 5’te yaklaşık 2–3, hız 15’te 14–15 adım kalır. Engel aynı genişlikte olduğundan dünya yavaşladıkça gemiyle yatay örtüşmesi daha uzun sürer. Dikey hareketin yeterince yüksekte kaldığı süre ise değişmez.",

@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mitoz-mayoz"] = {
-  "predict": "Bölünmenin bu aşaması bittiğinde her kutupta kaç farklı renk kalır?",
+  "moments": {
+    "Mitoz": {
+      "at": 615,
+      "question": "Soldaki iki çubuğun kardeşleri nerede?",
+      "description": "Solda tek çizgili bir mercan ve çift çizgili bir mavi çubuk görüyorsun. Aynı işaretli kardeşleri sağa gidiyor. Soldaki iki çubukta iki ayrı halka var."
+    },
+    "Mayoz I": {
+      "at": 615,
+      "question": "Sola çekilen tek çizgili iki kardeşin arasında kaç halka kaldı?",
+      "description": "İki kardeş hâlâ tek halkayla bağlı. İkişer çizgi taşıyan mavi kardeşler sağa gidiyor. Kardeşler ayrılmadan homologlar birbirinden uzaklaştı."
+    }
+  },
+  "predict": "Bir kutba iki çubuk geldiğinde bunlar aynı rengi mi taşıyacak? Aralarındaki altın halka ne olacak?",
   "transfer": {
     "prompt": "Üç homolog kromozom çifti olan bir hücrede DNA bir kez kopyalandı. Mayozun ilk bölünmesi bittiğinde oluşan her hücrede kaç kromozom ve kaç kromatit sayarsın?",
     "answer": "Homolog çiftlerin üyeleri ayrı hücrelere geçtiği için her hücrede üç kromozom kalır. Kardeş kromatitler hâlâ birlikte durur. Bu nedenle her kromozom iki kromatit taşır ve toplam altı kromatit sayarsın."
@@ -11,20 +23,20 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
   level: "Lise–Lisans",
   minutes: 40,
   tagline:
-    "Mitozda kardeş kromatitler iki hücreye dağılır. Mayozun ilk bölünmesinde ise homolog kromozomlar ayrılır. Dört kromozomlu bir modelde ikisini renk ve sayıyla karşılaştır.",
-  hook: "Dört kromozomlu bir hücrenin DNA’sı kopyalandığında DNA miktarı iki katına çıkar. Peki kromozom sayısı da iki katına mı çıkar? Aynı renkli kardeş kromatitleri ve anne-babadan gelen homolog çiftleri izleyerek mitoz ile mayozun hangi adımda farklılaştığını bul.",
+    "Bir homolog çiftin kardeşlerini iki kutba kadar izle. Çubuk sayısı aynı kaldığında, işaretler ve bağlantılar hangi bölünmeyi gördüğünü söyleyebilir mi?",
+  hook: "Sol kutupta iki çubuk, sağda yine iki çubuk var. Az önce mitoz mu izledin, mayozun ilk bölünmesini mi? Cevabı bulmak için aynı renkteki iki kardeşin nereye gittiğine bak.",
   bigIdea:
-    "<strong>Mitoz</strong> kopyalanmış her kromozomun iki kardeş kromatitini iki hücreye paylaştırarak sayıyı korur (2n → 2n); <strong>mayoz</strong> ise tek bir kopyalamanın ardından iki bölünme yapar, önce homolog eşleri sonra kardeş kromatitleri ayırır ve sayıyı yarıya indirirken genleri karıştırır (2n → n).",
+    "Mitozda kardeş kromatitler ayrılır. Mayozun ilk bölünmesinde ise homolog çiftin iki üyesi ayrılır, kardeşler birlikte kalır. Tek bir çiftte iki kutba da ikişer çubuk gider. Farkı görmek için hangi çubukların birbirine bağlı kaldığına bak.",
   story: [
-    "1870'lerin sonunda Kiel Üniversitesi'nde anatomi profesörü olan Walther Flemming, semender larvalarının yüzgeç ve solungaç hücrelerini yeni çıkan anilin boyalarıyla boyayıp mikroskopla inceliyordu. Çekirdeğin içinde boyayı kapan bir madde vardı; ona Yunanca \"renk\" sözcüğünden <strong>kromatin</strong> dedi. Hücre bölünmeye hazırlanırken bu madde ipliklere toplanıyor, iplikler boylu boyunca ikiye yarılıyor ve yarılar karşı uçlara çekiliyordu. Flemming 1882'de <em>Zellsubstanz, Kern und Zelltheilung</em> (Hücre maddesi, çekirdek ve hücre bölünmesi) adlı kitabında süreci ayrıntılı çizimlerle anlattı ve ona Yunanca \"iplik\" anlamındaki <em>mitos</em>tan <strong>mitoz</strong> adını verdi. Gördüğü ipliklerin ne taşıdığını bilmiyordu. Mendel'in bezelye makalesi 1866'da yayımlanmıştı ama 1900'e kadar neredeyse hiç fark edilmedi. İpliklere <strong>kromozom</strong> (\"renkli cisim\") adını 1888'de Wilhelm Waldeyer verdi.",
+    "Bir kromozomun kopyalandığını düşün. İki kopyaya aynı renkte birer çizgi koy. Sonra homolog çiftin öteki üyesi için başka bir renk seç. Artık bir çubuğun hangi kromozomdan geldiğini ve kardeşiyle aynı yöne gidip gitmediğini ayrı ayrı söyleyebilirsin. Gerçek hücrelerde böyle renk kodları yok. Çizimde bir ayrılma anını kaçırdığında son görüntüyü okuyabilmen için bunları ekledik.<br><br>Walther Flemming, 19. yüzyılın sonlarında hücre bölünmesinin farklı evrelerinde ipliksi yapıların konumlarını çizdi. O çizimlerden bugüne ulaşan sorulardan biri, bir hücrede iki katına çıkan kalıtsal malzemenin yeni hücrelere nasıl paylaştırıldığıydı.",
     "Bu arada bir bilmece büyüyordu. 1876'da Oscar Hertwig, deniz kestanesi yumurtasında sperm ve yumurta çekirdeklerinin kaynaştığını bildirmişti. Gametler vücut hücreleri kadar kromozom taşısaydı, sayı her nesilde ikiye katlanırdı: on nesilde bin katından fazla. 1883'te Belçikalı zoolog Édouard van Beneden, at bağırsak solucanı <em>Ascaris</em>'in yumurtalarında, yumurta ve spermin döllenmeye eşit sayıda kromozom getirdiğini gösterdi. Birkaç yıl sonra Alman biyolog August Weismann mantığı tamamladı: eşey hücreleri oluşurken kromozom sayısını yarıya indiren özel bir <strong>indirgeme bölünmesi</strong> olmalıydı. Bugünkü adını, Yunanca \"azalma\" sözcüğünden türeyen <strong>mayoz</strong>u, 20. yüzyılın başında İngiliz botanikçi J. B. Farmer ile zoolog J. E. S. Moore önerdi.",
     "1900'de Mendel'in yasaları yeniden keşfedilince iki çizgi birleşti. 1902–1903'te, Kansas'ta başladığı çalışmayı Columbia Üniversitesi'nde lisansüstü öğrenci olarak sürdüren Walter Sutton, iri bir çekirgenin (<em>Brachystola magna</em>) sperm ana hücrelerinde kromozomların anneden ve babadan gelen eşler hâlinde bulunduğunu ve mayozda eşlerin birbirinden ayrıldığını gösterdi: tam Mendel'in \"faktörlerinden\" beklenen davranış. Aynı yıllarda Theodor Boveri, deniz kestanesi embriyolarının ancak bütün kromozomlar mevcutsa normal geliştiğini, yani her kromozomun farklı bir şey taşıdığını buldu. <strong>Kromozom kalıtım kuramı</strong> doğmuştu. 1931'de Harriet Creighton ve Barbara McClintock, mısırda mikroskopta ayırt edilebilen işaretli bir kromozomun parçalarının genlerle birlikte yer değiştirdiğini göstererek krossing-over'ın gerçekten fiziksel bir parça değişimi olduğunu kanıtladı.",
     "İnsanın kaç kromozomu olduğu ise şaşırtıcı derecede geç öğrenildi. 1920'lerde Theophilus Painter 48 saymıştı ve bu sayı otuz yılı aşkın bir süre ders kitaplarında kaldı. 22 Aralık 1955'te İsveç'in Lund kentinde, Albert Levan'ın laboratuvarında çalışan Joe Hin Tjio, kültürde büyütülen insan hücrelerini metafazda durdurup kromozomlarını birbirinden ayıran tekniklerle hazırladığı preparatlarda açıkça 46 saydı; makaleleri 1956'da İsveç'in <em>Hereditas</em> dergisinde çıktı. Üç yıl sonra, 1959'da Jérôme Lejeune, Marthe Gautier ve Raymond Turpin, Down sendromlu çocukların hücrelerinde 47 kromozom buldu: fazladan bir 21. kromozom. Kromozomların ayrılmasındaki tek bir sapmanın bir insanın hayatına nasıl yansıdığı ilk kez mikroskopta görülüyordu.",
   ],
   core: [
     {
-      heading: "Saymanın kuralı: kromozom, kromatit, homolog ve C",
-      body: "Kopyalanmamış bir kromozom, proteinlere sarılıp paketlenmiş tek bir uzun DNA molekülüdür. S evresinde bu molekül kopyalanınca iki özdeş kopya <strong>sentromer</strong> denen boğumda yapışık kalır; her birine <strong>kardeş kromatit</strong> denir ve ikisi birlikte hâlâ <em>tek</em> kromozom sayılır. Ders kitaplarındaki X şekli budur: bir kromozom, iki kromatit. <strong>Homolog kromozomlar</strong> ise kopya değildir: biri anneden, biri babadan gelen, aynı genleri aynı sırada taşıyan ama farklı alelleri taşıyabilen iki ayrı kromozomdur. İnsanın 46 kromozomu 23 homolog çifttir: 22 çift otozom ve bir çift eşey kromozomu (XX ya da XY). Bu yüzden iki ayrı sayı tutmak gerekir. <strong>Ploidi</strong> (n, 2n) hücrede her kromozomdan kaç takım olduğunu söyler; <strong>DNA miktarı</strong> ise bir haploit takımın DNA'sı birim alınarak <strong>C</strong> ile yazılır. G1'deki diploit hücre 2n ve 2C'dir, G2'deki aynı hücre hâlâ 2n ama 4C'dir. Sayı türe özgüdür ama karmaşıklığın ölçüsü değildir: köpekte 78, şempanzede 48, Avustralya'da yaşayan <em>Myrmecia pilosula</em> karıncasının dişilerinde 2, haploit erkeklerinde yalnızca 1.",
+      heading: "Önce kardeşi, sonra homologu tanı",
+      body: "Kopyalanmış bir kromozomun yan yana duran iki kopyasına <strong>kardeş kromatitler</strong> denir. İki kardeş ayrılana kadar birlikte tek kromozom sayılır. Çizimdeki altın halka, kardeşlerin sentromer bölgesinde birlikte kaldığını anlatır. Mitozda kardeşler ayrılınca her biri kendi başına bir kromozom olur. Bu yüzden aynı iki çubuğun üzerinde artık iki halka görürsün.<br><br><strong>Homolog çift</strong>, biri anneden diğeri babadan gelen ve aynı genlerin farklı sürümlerini taşıyabilen iki kromozomdan oluşur. Çizimde biri mercan rengi, öteki mavi. Kökenlerini kolay izlemek için bu örnekte parça değişimi yok.<br><br><strong>Ploidi</strong> kromozom takımlarının sayısıdır. <strong>C</strong> ise tek bir haploit takımın kopyalanmadan önceki DNA miktarıdır. Diploit hücre G1’de 2n ve 2C, DNA kopyalandıktan sonra G2’de 2n ve 4C’dir.",
       formula: "kromozom sayısı = sentromer sayısı · DNA miktarı = kromatitlerin toplamı (C birimiyle)",
       formulaNote:
         "Laboratuvarın sayaçları tam olarak bunu yapar: kromozomu sentromerden, DNA'yı her kromatidin payını toplayarak sayar. Kopyalanmış bir kromozom 2 kromatit ama 1 sentromer taşır; anafazda kromatitler ayrılınca her biri kendi sentromeriyle ayrı bir kromozom olur.",
@@ -60,15 +72,15 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
   ],
   lab: {
     intro:
-      "Laboratuvarın dört sekmesi var. <strong>01 · Mitoz</strong> ve <strong>02 · Mayoz</strong> sekmelerinde bir hücreyi <strong>Kromozom sayısı 2n</strong> (2–8) ile kurarsın; <strong>Zaman</strong> kaydırıcısı, <strong>Oynat</strong>, <strong>Önceki evre</strong> ve <strong>Sonraki evre</strong> düğmeleri seni evreler arasında gezdirir. Kartlar çizimden değil, modeldeki kromozomların tek tek sayılmasından gelir: <strong>Ölçülen DNA / hücre</strong> (C birimiyle, ör. \"4.00C\"), <strong>Ölçülen kromozom (sentromer) / hücre</strong> ve <strong>Kromatit / hücre</strong>; her birinin altında kuralın değeri ve fark yazar. Mayoz sekmesinde <strong>Krossing-over</strong> menüsü ve <strong>Tohum</strong> kutusu vardır; aynı tohum aynı mayozu verir ve dört gametin bileşimi alttaki listede parça parça yazılır. <strong>03 · Çeşitlilik</strong> binlerce tohumlu mayozla bağımsız dağılımı ve rekombinant oranını ölçer, <strong>04 · Hatalar: ayrılmama</strong> ise bir çiftin ayrılmadığı mayozların gamet oranlarını kuramla karşılaştırır. Dürüst sınırlar: kromozom boyları, sentromer konumları ve evre süreleri öğretim değerleridir; kiazma konumu tekdüzedir, interferans ve sıcak noktalar yoktur; dört gamet eşit çizilir (dişide kutup cisimcikleri modellenmez); ayrılmama olasılığı p gerçek bir sıklık değil, bir öğretim parametresidir.",
+      "<a href=\"#iz-atolyesi\">Tek çiftli hücreyi aç.</a> Önce mitozun sonunu, sonra mayozun ilk bölünmesinin sonunu seç. İki örnekte de DNA miktarını ve hücre başına kromozom sayısını oku. Sonraki denemede başlangıcı 2n = 4 yap. Ayrılma anına dönerek kromozom sayısı ile hücre sayısının ne zaman değiştiğini karşılaştır.",
     experiments: [
       {
         title: "Anafazda kromozom sayısı yarıya mı iner?",
         predict:
-          "2n = 4 olan hücre mitozda metafazdan anafaza geçiyor. Hücre başına kromozom sayısı ve DNA miktarı ne olur: yarıya mı iner, aynı mı kalır, artar mı?",
+          "2n = 4 olan hücrede kardeşler ayrıldı ama hücre henüz ikiye bölünmedi. O anda kaç kromozom sayarsın? DNA miktarı da aynı anda değişir mi?",
         do: "<strong>01 · Mitoz</strong> sekmesinde 2n = 4 ile <strong>Sonraki evre</strong>'ye basarak Metafaza, sonra Anafaza gel (ya da <strong>Zaman</strong>'ı 9.00 s ve 11.30 s yap). Ardından Sitokinezde (17.40 s) dur. Sonra 2n'yi 8 yapıp aynı üç anı yinele.",
         observe:
-          "Metafazda kartlar <strong>4.00C</strong>, 4 kromozom, 8 kromatit der. Anafazda kromozom kartı <strong>8</strong> olur (\"kural: 8 · fark 0\"), DNA <strong>4.00C</strong>'de kalır, kromatit yine 8'dir. Telofazda da tek hücre (\"1 hücre, 2 çekirdek\") 8 kromozom taşır. Sitokinezde \"2 hücre · değerler her biri için\": 2.00C, 4 kromozom, <strong>Yavrular ana hücreyle aynı mı?</strong> kartı \"Evet\". 2n = 8 ile anafazda 16 kromozom görürsün.",
+          "Metafazda 4C DNA, dört kromozom ve sekiz kromatit görürsün. Anafazda sekiz çubuk artık sekiz ayrı kromozom sayılıyor. DNA miktarı yine 4C. Telofazda iki çekirdek olsa da hücre sayısı hâlâ bir. Sitokinezde iki hücre var ve kartlar artık her biri için 2C ile dört kromozom gösteriyor. Başlangıcı 2n = 8 yaptığında anafazdaki sayım 16 kromozoma çıkıyor.",
         explain:
           "Kromozom sentromerden sayılır. Anafazda kohezin kesilince her kromatit kendi sentromeriyle ayrı bir kromozom olur: sayı 2n'den 4n'e <em>çıkar</em>, DNA değişmez. Sayı ancak sitokinez hücreyi ikiye bölünce 2n'ye döner. Yarıya inme beklentisi, bölünmeyi anafazla karıştırmaktan gelir; oysa anafazda hücre hâlâ tektir.",
       },
@@ -106,8 +118,8 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
   },
   wow: [
     {
-      title: "Tek bir insandan 8 milyondan fazla farklı gamet",
-      body: "Metafaz I'de 23 homolog çiftin her biri ortaya iki yönden biriyle dizilir ve bu yön ötekilerden bağımsızdır. Yalnız bu yüzden tek bir insan 2<sup>23</sup> = 8 388 608 farklı kromozom bileşimi taşıyan gamet üretebilir. İki ebeveynin gametleri birleşince olası bileşim sayısı 2<sup>46</sup>, yaklaşık 70 trilyondur: bugün yaşayan insan sayısının binlerce katı. Üstelik bu hesap krossing-over'ı hiç saymıyor. Onu da katınca, tek yumurta ikizin yoksa, bir kardeşinin seninle aynı kromozom takımını alması pratikte imkânsızdır.",
+      title: "Aynı miktar iki farklı pakette",
+      body: "Tek çiftli örnekte mitozun sonunda bir hücrede iki kromozom, Mayoz I’in sonunda bir kromozom var. İki durumda da hücre başına DNA miktarı 2C. İlkinde iki ayrı kromozom birer kromatit taşıyor. İkincisinde tek kromozomun iki kardeşi hâlâ bağlı.",
     },
     {
       title: "Kırk yıl duraklatılmış bir bölünme",
@@ -121,7 +133,7 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
   worked: {
     title: "Ayrılmama: Mayoz I hatası mı daha çok gameti bozar?",
     prompt:
-      "2n = 4 olan bir modelde 1. çift her mayozda p = 0.30 olasılıkla ayrılmıyor (öğretim değeri, gerçek bir sıklık değil). (a) Hata Mayoz I'de ise n + 1, n − 1 ve n gametlerinin beklenen oranları nedir? (b) Hata Mayoz II'de, iki hücreden yalnız birinde olursa? (c) 1 000 mayozluk bir deneyde n + 1 oranının standart hatası yaklaşık ne kadardır ve laboratuvarın tohum 1 ile ölçtüğü 15.55 % kuramla uyumlu mu? Sonucu <strong>04 · Hatalar: ayrılmama</strong> sekmesinde p = 30 %, 1 000 mayoz ve tohum 1 ile karşılaştır.",
+      "2n = 4 olan kuramsal bir hücre modelinde birinci çiftin ayrılmama olasılığını %30 seç. Bu sayı yalnızca bir alıştırma değeri. Hata Mayoz I’de olursa n + 1, n − 1 ve n kromozomlu gametlerin beklenen oranları nedir? Aynı hata Mayoz II’de iki hücreden birinde olursa ne değişir? 1.000 mayoz için n + 1 payının standart hatasını bul. Atölyedeki 04. bölümde tohum 1 ile görülen %15,55 sonucu kuramla uyumlu mu?",
     steps: [
       "Mayoz I hatası: iki homolog (her biri iki kromatitli) aynı kutba gider. Bir hücre o çiftten iki kromozom, öteki hiç almaz; Mayoz II bunları yalnız paylaştırır. Hatalı bir mayozun dört gametinin ikisi n + 1, ikisi n − 1 olur, hiçbiri normal değildir (OpenStax 13.2'nin anlattığı tablo). Beklenen oranlar: n + 1 = n − 1 = p/2 = 0.15, n = 1 − p = 0.70.",
       "Mayoz II hatası: Mayoz I normaldir. İki hücreden yalnız birinde o kromozomun iki kardeş kromatidi aynı kutba gider: o hücrenin bir gameti n + 1, öteki n − 1 olur; diğer hücrenin iki gameti normaldir. Hatalı mayozda gametlerin yarısı anormal: n + 1 = n − 1 = p/4 = 0.075, n = 1 − p/2 = 0.85. Aynı p ile Mayoz I hatası iki kat fazla anormal gamet üretir.",
@@ -265,6 +277,11 @@ window.ACELYA_DIGEST["mitoz-mayoz"] = {
     },
   ],
   sources: [
+    {
+      "title": "OpenStax · Concepts of Biology, 7.2, Mayoz",
+      "url": "https://openstax.org/books/concepts-biology/pages/7-2-meiosis",
+      "note": "Homolog kromozomların ve kardeş kromatitlerin farklı aşamalarda ayrılışı."
+    },
     {
       title: "OpenStax · Biology 2e, 10.2 The Cell Cycle",
       url: "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle",

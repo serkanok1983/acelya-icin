@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Üç çubuk, birkaç disk, tek kural. 1883'te Paris'te satılan bu oyuncak özyinelemenin, ikili sayıların ve üstel büyümenin en temiz dersidir: n disk tam 2ⁿ − 1 hamle ister, bir eksiği olmaz.">
+  <meta name="description" content="Büyük diskin geçişini iki küçük kule arasına yerleştir. En kısa yolun ortasını bul ve disk eklediğinde sürenin nasıl büyüdüğünü hesapla.">
   <title>Hanoi Kuleleri</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -105,6 +105,7 @@
     <div class="disk-select">
       <label for="diskCount">Disk:</label>
       <select id="diskCount">
+        <option value="2">2</option>
         <option value="3">3</option>
         <option value="4" selected>4</option>
         <option value="5">5</option>
@@ -122,6 +123,12 @@
 <div class="game-stage">
   <canvas id="hanoiCanvas" width="900" height="500" role="img" aria-label="Hanoi Kuleleri oyun alanı"></canvas>
 </div>
+
+<section class="lesson-measure" aria-labelledby="measureLabel">
+  <label id="measureLabel" for="measureSetting">En büyük disk ne zaman hareket edebilir?</label>
+  <input type="range" id="measureSetting" min="2" max="7" value="3">
+  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+</section>
 
 <script>
   const GAME_W = 900;
@@ -190,6 +197,21 @@
   }
 
   function minMoves(n) { return Math.pow(2, n) - 1; }
+
+  // Animasyonun hesabını oyun durumunu değiştirmeden yeniden dene.
+  {
+    const setting = document.getElementById("measureSetting");
+    function measure() {
+      const n = Number(setting.value);
+      const before = minMoves(n-1);
+      const result = n + " disk · En erken " + (before+1) + ". hamlede";
+      const reason = "İlk " + before + " hamlede küçük kuleyi ortaya al. Büyük diski sağa taşı. Küçük kuleyi üstüne kurmak için " + before + " hamle daha yap. Toplam " + minMoves(n) + " hamle.";
+      document.getElementById("measureValue").textContent = result;
+      document.getElementById("measureReason").textContent = reason;
+    }
+    setting.addEventListener("input", measure);
+    measure();
+  }
 
   // Şu anki dizilişten hedef çubuğa (2) en kısa çözümün hamle sayısı.
   function remainingMoves() {

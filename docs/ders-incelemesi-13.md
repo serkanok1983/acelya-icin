@@ -78,6 +78,8 @@ Yüzdeler iki koşulun ekrandaki sırasını izler. Gözlemini yazarken **Ara ka
 
 ## On dördüncü tur önerisi
 
+[Son 17 derste neler değişti?](ders-incelemesi-14.md)
+
 [İlk incelemedeki 500 dersin](ders-incelemesi.md) 483’ü artık ders bazında düzenlendi. Aynı derste iki kez çalışıldığında dersi bir kez saydık. Kalan 17 derste şu soruyu izleyebiliriz. **Son görüntüye bakarak önce ne olduğunu anlayabilir miyiz?**
 
 Aşağıdaki sorular kalan derslerin mevcut tahmin sorularıdır.

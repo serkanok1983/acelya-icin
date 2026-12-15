@@ -387,45 +387,90 @@
       ],
     ],
   };
+  // Aynı terazinin iki ayrı durgun başlangıcı. Laboratuvarın varsayılan
+  // değerleri ve sönüm yasasıyla sağ ucun teğetsel kaymasını mm olarak bul.
+  const balancePeriod = 450;
+  const balanceOffset = 6.67430e-11 * 158 * balancePeriod ** 2 * 1000 / (4 * Math.PI ** 2 * .225 ** 2);
+  function balanceReading(t, sign) {
+    const T = balancePeriod, equilibrium = sign * balanceOffset;
+    const gamma = 1 / (6 * T), w = Math.sqrt((2 * Math.PI / T) ** 2 - gamma ** 2);
+    return equilibrium * (1 - Math.exp(-gamma * t) * (Math.cos(w*t) + gamma / w * Math.sin(w*t)));
+  }
+
+  function brassSphere(g, x, y, radius, c) {
+    const gradient = g.ctx.createRadialGradient(x-radius*.36, y-radius*.46, 0, x, y, radius);
+    gradient.addColorStop(0, "#fff5cf");
+    gradient.addColorStop(.36, c);
+    gradient.addColorStop(1, "#27353f");
+    g.circle(x, y, radius, gradient, c, 1.5);
+  }
+
   scene(
     "bilim-tarihinden-deneyler",
-    "Cavendish terazisinin küçük dönüşü",
-    "İki büyük kütle yer değiştirince asılı çubuğun burulmasını yukarıdan izle.",
+    "Terazi dengeyi geçince",
+    "Büyük küreler yerlerine geldi. Çubuğun sol ucunu izle. Sağ ucun hareketi yan tarafta bir iz bırakıyor. Sarı çizgi dengeyi gösteriyor.",
     [
-      ["Askı", "Çubuk ortasından ince bir telle asılır. Uçlarında iki küçük küre vardır."],
-      [
-        "Yaklaştır",
-        "Büyük küreleri zıt uçlardaki küçük kürelere yaklaştır. Çekimler çubuğa aynı dönme yönünde moment uygular.",
-      ],
-      [
-        "Ölç",
-        "Telin geri çağırıcı momenti ile çekim dengelenir. Çizimde görünürlük için dönme açısı büyütülmüştür.",
-      ],
+      ["İki uç", "Başlangıç çizgisi yatay. Her küçük küre, yanındaki büyük küreye doğru kaymaya başlıyor. Çubuğun hangi ucu yukarı çıkıyor?"],
+      ["Dönüş noktası", "Çubuk sarı çizgiyi geçtikten sonra yavaşlıyor. İlk dönüş noktasını bul. Tam orada bir fotoğraf çeksen teraziyi dengede sanır mıydın?"],
+      ["İkinci salınım", "İki büyük sapmayı karşılaştır. Tel çubuğu geri çekerken salınım sönüyor. Dengenin yerini bulmak için tek bir kareye bakmak yeter mi?"],
     ],
     (g, t) => {
-      let a = (g.choice ? -1 : 1) * 0.14 * g.phase(t, 0.22, 0.95),
-        c = g.ctx;
-      c.save();
-      c.translate(400, 189);
-      c.rotate(a);
-      g.line(-174, 0, 174, 0, p, 5);
-      g.circle(-174, 0, 16, sand);
-      g.circle(174, 0, 16, sand);
-      c.restore();
-      g.circle(400, 189, 16, null, sea, 2);
-      g.circle(400, 189, 4, paper);
-      let sy = g.choice ? -1 : 1;
-      g.circle(226, 189 - sy * (94 - 32 * t), 37, "#799392");
-      g.circle(574, 189 + sy * (94 - 32 * t), 37, "#799392");
-      cap(g, "Üstten görünüş  •  açı büyütülmüştür");
+      const {teal, gold, muted} = g.colors;
+      const sign = g.choice ? 1 : -1, elapsed = t * 900;
+      const x = balanceReading(elapsed, sign);
+      const mm = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(3).replace(".", ",");
+      const y = v => 194 - v * 53;
+      const equilibrium = sign * balanceOffset;
+      g.rect(0, 0, 800, 400, "#0e1c28");
+      g.text(209, 39, (g.choice ? "A" : "B") + " konumu   ·   Üstten", 23, paper, "center");
+      g.text(605, 39, "Sağ ucun kayması", 23, paper, "center");
+      g.circle(209, 194, 139, "#122b37", "#38525a", 2);
+      for (let i=0; i<72; i++) {
+        const a = Math.PI*i/36, b = i % 3 ? 134 : 129;
+        g.line(209+b*Math.cos(a), 194+b*Math.sin(a), 209+139*Math.cos(a), 194+139*Math.sin(a), "#51717a", 1.6);
+      }
+      g.line(33, 194, 385, 194, "#94afb6", 1.5);
+      g.line(209, 71, 209, 317, "#375260", 1.5);
+      for (const side of [-1, 1]) {
+        const xx = 209 + side*133, yy = 194 - side*sign*98;
+        g.circle(xx, yy, 46, null, "#2c4651", 2);
+        brassSphere(g, xx, yy, 38, "#69a9a8");
+      }
+      // 100 kat büyütülen açı yalnız mekanik çizimde kullanılıyor.
+      const a = 100 * x / 914.4, dx = 133*Math.cos(a), dy = 133*Math.sin(a);
+      g.line(209-dx, 194+dy, 209+dx, 194-dy, sand, 7);
+      g.line(209-dx, 192+dy, 209+dx, 192-dy, paper, 1);
+      brassSphere(g, 209-dx, 194+dy, 14, gold);
+      brassSphere(g, 209+dx, 194-dy, 14, gold);
+      g.circle(209, 194, 13, charcoal, p, 2);
+      g.circle(209, 194, 4, p);
+      g.circle(209+dx, 194-dy, 20, null, teal, 2);
+      g.rect(445, 64, 320, 260, "#122b37", "#365463", 1);
+      for (let i=0; i<=4; i++) g.line(445+80*i, 64, 445+80*i, 324, "#334856", 1);
+      g.line(445, 194, 765, 194, muted, 1.5);
+      g.text(432, 201, "0", 19, muted, "right");
+      g.ctx.save();
+      g.ctx.setLineDash([7,6]);
+      g.line(445, y(equilibrium), 765, y(equilibrium), gold, 2);
+      g.ctx.restore();
+      const q = 445 + 320*t;
+      g.line(q, 64, q, 324, "#7797a5", 1);
+      const points = [];
+      for (let j=0; j<320*t; j++) points.push([445+j, y(balanceReading(j*900/320, sign))]);
+      points.push([q, y(x)]);
+      g.path(points, teal, 3.6);
+      g.circle(q, y(x), 7, teal, paper);
+      g.text(606, 194+sign*68, mm(x) + " mm", 26, teal, "center");
+      g.text(606, 194+sign*68+34, "Denge  " + mm(equilibrium) + " mm", 20, gold, "center");
+      g.text(209, 373, "Açı 100 kat büyütüldü", 20, muted, "center");
+      g.text(605, 373, Math.round(elapsed) + " saniye", 22, paper, "center");
     },
     ["Birinci konum", "Ters konum"],
     [
-      "Üstten bakıldığında sol uç yukarı, sağ uç aşağı kayıyor. İki büyük kürenin çekimi çubuğu saat yönünde buruyor.",
-      "Büyük küreler karşı tarafa alındığında sol uç aşağı, sağ uç yukarı kayıyor. Çubuğun dönüş yönü tersine dönüyor.",
+      "B konumunda sol uç yukarı, sağ uç aşağı gitti. Sağ uç ilk dönüşte −2,051 mm’ye ulaştı. Salınımın merkezi ise yaklaşık −1,068 mm.",
+      "A konumunda sol uç aşağı, sağ uç yukarı gitti. İlk dönüşte sağ uç 2,051 mm’ye yaklaştı. Denge yaklaşık 1,068 mm’de. İki konumun denge noktaları yaklaşık 2,14 mm aralıklı.",
     ],
   );
-
   scene(
     "borclar-ve-sozlesme-hukuku",
     "Mektubun iki ayrı zamanı",
@@ -661,33 +706,74 @@
   };
   scene(
     "frankfurt-okulu-ve-habermas",
-    "Açık salonun boş koltukları",
-    "Kapı herkese açıkken duyurunun nereye ulaştığını izle.",
+    "Davetin ulaşmadığı koltuklar",
+    "Kurmaca mahallede iki sokak, salonda iki sıra var. Bir sokağın sakinleri iki sıraya da oturabiliyor. Önce zarfı izle, sonra her sırayı say.",
     [
-      ["Kapı", "Toplantı salonunda iki çevreden katılımcı için koltuklar bulunur."],
-      ["Duyuru", "Tek çevreye gönderilen çağrı, yalnız oradaki bazı kişileri harekete geçirir."],
-      [
-        "Tartışma",
-        "Katılabilmek, itirazı dile getirebilmek ve yanıt alabilmek farklı koşullardır. Boş koltuğu tek başına ilgisizlik diye yorumlama.",
-      ],
+      ["Davet", "Çınar’da altı, Kıyı’da sekiz komşu var. İki sokağa uzanan yolların hangisinde zarf görüyorsun?"],
+      ["Yoklama", "Bu örnekte haberi alan herkes geliyor. İnce çizgi koltukları tararken tek sıraya bak. Çınar’dan gelen kaç kişi var?"],
+      ["Söz hakkı", "Şimdi iki sırayı birlikte oku. İtiraz eden birine yanıt verildiğini bu resimden anlayabilir misin? Bir sonraki adımda toplantı tutanağını incele."],
     ],
     (g, t) => {
-      gate(g, 400, 167);
-      for (let r = 0; r < 2; r++)
-        for (let i = 0; i < 7; i++) {
-          let x = 159 + i * 80,
-            y = 235 + r * 49;
-          seat(g, x, y);
-          if ((g.choice || i < 3) && t > (r + i) * 0.035 + 0.16)
-            person(g, x, y - 4, i < 3 ? sea : clay, 0.55);
+      const {teal, gold, muted} = g.colors;
+      const sent = g.phase(t, 0, .24);
+      g.rect(0, 0, 800, 400, "#101d2b");
+      g.rect(36, 23, 298, 121, "#153439", "#39686b", 2);
+      g.rect(466, 23, 298, 121, "#332e34", "#786057", 2);
+      for (let side=0; side<2; side++) {
+        const col = side ? gold : teal, x = side ? 615 : 185;
+        const reached = !side || g.choice;
+        const n = side ? 4 : 3;
+        g.text(x, 52, side ? "Kıyı   ·   8 kişi" : "Çınar   ·   6 kişi", 23, col, "center");
+        for (let i=0; i<n; i++) {
+          const xx = x + (i-(n-1)/2)*49;
+          const fill = reached && sent===1 ? col : "#567180";
+          g.path([[xx-20,95],[xx,75],[xx+20,95]], fill, 3, null);
+          g.rect(xx-15, 95, 30, 30, fill);
+          g.rect(xx-5, 107, 10, 18, deep);
         }
-      slip(g, 145 + 110 * t, 107, 0.65);
-      cap(g, "Duyuru alanı toplantıya gerçek erişimi değiştirir.");
+        const end = side ? 487 : 313;
+        g.line(400, 87, end, 87, "#587482", 2);
+        if (reached) {
+          g.line(400, 87, 400+(end-400)*sent, 87, col, 3);
+          slip(g, 380+(end-400)*sent, 74, .77);
+        } else {
+          g.line(477, 77, 497, 97, clay, 4);
+          g.line(477, 97, 497, 77, clay, 4);
+        }
+      }
+      const row = g.choice ? 7 : 3;
+      const sweep = g.phase(t,.24,1)*7;
+      const filled = Math.min(row, Math.floor(sweep+.25));
+      g.rect(42, 167, 716, 158, "#132633", "#365463", 2);
+      g.line(399, 180, 399, 312, "#57727e", 2);
+      const positions = [185,263,341,455,533,611,689];
+      for (let r=0; r<2; r++) {
+        const y = 217+r*67;
+        g.text(94, y+5, (r+1)+". sıra", 20, muted, "center");
+        positions.forEach((x, i) => {
+          const col = i < 3 ? teal : gold;
+          const progress = i < row ? Math.max(0, Math.min(1,sweep-i)) : 0;
+          g.rect(x-24, y-19, 48, 36, "#28404d", i < filled ? col : "#59727d", 2);
+          g.line(x-24, y+3, x+24, y+3, "#587381", 2);
+          if (progress>0) {
+            const arrival = Math.min(1, progress/.75);
+            const yy = y+14 - 14*(1-arrival);
+            person(g, x, yy, col, 1.07*arrival);
+          }
+          if (i < filled) g.line(x-22, y+17, x+22, y+17, col, 4);
+        });
+      }
+      const scan = 146+78*sweep+36*g.phase(sweep,2.8,3.2);
+      g.line(scan, 164, scan, 328, "#b7ddec", 2);
+      g.circle(scan, 164, 4, paper);
+      g.circle(scan, 328, 4, paper);
+      g.text(213, 371, "Her sırada  " + filled + " / 7", 23, paper, "center");
+      g.text(592, 371, "Salonda  " + (2*filled) + " / 14 kişi", 23, teal, "center");
     },
     ["Tek çevreye duyuru", "İki çevreye duyuru"],
     [
-      "Duyuru tek çevreye ulaşınca iki sıranın ilk üçer koltuğu doluyor. Toplam altı kişi geliyor.",
-      "İki çevreye de duyurulunca iki sıranın yedişer koltuğu doluyor. Örnekteki katılımcı sayısı 14’e çıkıyor.",
+      "Her sırada Çınar’dan üç kişi var. Kıyı’ya davet gitmedi. Sekiz boş koltuğu, sekiz kişinin toplantıya ilgisiz kaldığının kanıtı sayabilir misin?",
+      "İki sırada da üç Çınarlı ve dört Kıyılı var. On dört kişi geldi. Kimin söz aldığını ve hangi itirazlara yanıt verildiğini öğrenmek için tutanağa da bakmak gerekiyor.",
     ],
   );
   scene(
@@ -750,51 +836,83 @@
   };
   scene(
     "ibn-haldun-ve-tarih-felsefesi",
-    "Limandan hazineye iki iz",
-    "Gemilerin gelişi ve gümrük gelirleri aynı deftere yazılmıyor.",
+    "İskelede dört gemi, kasada kaç makbuz?",
+    "Her yelkenin bir işareti var. Önce aynı işareti iskele sütununda bul, sonra parmağını gümrük sütununa kaydır. İki kayıt aynı anda mı düşülüyor?",
     [
-      ["Hareket", "Bir geminin limana geldiği iskele kaydına geçer."],
-      [
-        "Gelir",
-        "Tahsil edilen vergi tutarı başka bir kayıttır. Daha az gelir, tek başına daha az gemi geldiğini kanıtlamaz.",
-      ],
-      [
-        "Açıklama",
-        "Tarihleri eşleştirip oran, muafiyet ve yönetim değişimi gibi olası açıklamaları ayrıca araştır.",
-      ],
+      ["Yelkeni bul", "Gemi iskeleye yanaşırken yelkenin işaretine bak. O işaret defterde belirdiğinde artık geminin geldiğini biliyorsun."],
+      ["Makbuzu bekle", "İlk iki gemi için de para alındı. Şimdi üçüncü gemiyi izle. İskele kaydından hemen sonra boş duran hücre sana henüz ne söyleyemez?"],
+      ["İki sayım", "İskele sütunundaki işaretlerle kasaya giren ödemeleri ayrı say. Hangi satır bir geminin ödeme yapmadan da girebileceğini gösteriyor?"],
     ],
     (g, t) => {
-      waves(g, t, 218);
-      boat(g, 163 + 147 * t, 206, 0.84);
-      sheet(g, 438, 85, 237, 194, "Gümrük defteri");
-      for (let i = 0; i < 4; i++) {
-        g.line(457, 145 + i * 25, 652, 145 + i * 25, "#baa991", 1);
-        if (t * 5 > i) {
-          const exempt = g.choice && i >= 2;
-          if (exempt) g.circle(627, 134 + i * 25, 9, null, clay, 2);
-          else g.rect(620, 127 + i * 25, 12, 12, sea);
-          g.text(471, 140 + i * 25, exempt ? "Muafiyet" : "Tahsilat", 15, charcoal);
+      const {teal, gold, coral} = g.colors;
+      const mark = (x,y,i,color) => {
+        if (i===0) g.circle(x,y,7,color);
+        if (i===1) g.path([[x,y-9],[x-9,y+7],[x+9,y+7]],null,0,color,true);
+        if (i===2) g.path([[x,y-10],[x-9,y],[x,y+10],[x+9,y]],null,0,color,true);
+        if (i===3) g.rect(x-7,y-7,14,14,color);
+      };
+      g.rect(0,0,800,400,"#0c2031");
+      g.rect(29,66,317,254,"#143444");
+      g.text(180,43,"Liman",23,paper,"center");
+      g.text(570,43,"Günün kayıtları",23,paper,"center");
+      g.rect(339,65,18,256,sand);
+      sheet(g,397,66,366,254);
+      g.line(565,66,565,319,"#ba946e",2);
+      g.text(481,97,"İskele",23,charcoal,"center");
+      g.text(666,97,"Gümrük",23,charcoal,"center");
+      let arrivals=0, receipts=0, exemptions=0;
+      for (let i=0; i<4; i++) {
+        const v=t*4-i, y=113+i*61, inkY=137+i*51;
+        const moored=v>=.6, stamped=v>=.87, exempt=g.choice && i>=2;
+        const u = g.phase(v,0,.6);
+        const x=84+201*u*(2-u);
+        const color = i%2 ? gold : teal;
+        for (let k=0; k<3; k++) {
+          const wave = [];
+          for (let j=0; j<=74; j++) wave.push([30+j*4.15,y+2+4*k+2*Math.sin(j*.48-t*22-k*.3)]);
+          g.path(wave, k ? "#306073" : "#649394", 1.5);
+        }
+        const bob = (1-u)*Math.sin(i*2.3 + 22*t)*2.8;
+        boat(g,x,y+bob,.68);
+        g.circle(x-16,y-16+bob,12,color,deep,1);
+        mark(x-16,y-16+bob,i,"#342c31");
+        g.rect(333,y-7,30,12,moored ? color : charcoal);
+        g.line(397,inkY-27,763,inkY-27,"#baa991",1);
+        g.text(476,inkY+7,String(i+1),20,"#745549","center");
+        if (moored) {
+          arrivals++;
+          const f=g.phase(v,.60,.70);
+          g.line(363,y,363+84*f,y+(inkY-y)*f,"#668e93",2);
+          g.circle(363+84*f,y+(inkY-y)*f,15,color,charcoal,1);
+          mark(363+84*f,y+(inkY-y)*f,i,charcoal);
+        }
+        if (stamped) {
+          if (exempt) exemptions++; else receipts++;
+          const c=exempt?"#983e35":"#1e665a";
+          const pulse=(1-g.phase(v,.87,1))*6;
+          g.rect(581-pulse,inkY-18-pulse,164+2*pulse,35+2*pulse,null,c,2);
+          if (exempt) {
+            g.circle(604,inkY,10,null,c,2);
+            g.line(597,inkY+7,611,inkY-7,c,2);
+          } else coin(g,604,inkY,10);
+          g.text(677,inkY+7,exempt?"Muafiyet":"Tahsilat",20,c,"center");
+        } else if (v>.7) {
+          const a=g.phase(v,.7,.87);
+          g.line(500,inkY,500+148*a,inkY,charcoal,2);
+          g.circle(500+148*a,inkY,5,charcoal);
         }
       }
-      cap(g, "İskele kaydı  ↔  tahsilat kaydı");
+      g.text(184,371,"Giriş   "+arrivals,24,teal,"center");
+      g.text(480,371,"Tahsilat   "+receipts,22,gold,"center");
+      g.text(666,371,"Muafiyet   "+exemptions,22,coral,"center");
     },
+    ["Dört tahsilat", "İki tahsilat, iki muafiyet"],
+    [
+      "Dört iskele kaydının yanında dört tahsilat damgası var. Ödemelerin tutarı yazmadığı için toplam geliri henüz bilmiyorsun.",
+      "Dört girişe karşılık iki tahsilat var. Son iki geminin muaf tutulduğunu damgalardan biliyorsun. Yalnız makbuzları saysaydın iki gemiyi gözden kaçırırdın.",
+    ],
   );
-  scenes["ibn-haldun-ve-tarih-felsefesi"].choices = {
-    label: "Gümrük defterindeki durum",
-    options: ["Dört tahsilat", "İki tahsilat, iki muafiyet"],
-    results: [
-      "Dört satırın her birinde tahsilat izi var.",
-      "Dört girişin ikisi muaf tutuldu. Bu dosyada daha az tahsilat, daha az giriş olduğu anlamına gelmiyor.",
-    ],
-    captions: [
-      null,
-      [
-        "İskele hareketi iki defterde de aynı kalıyor.",
-        "Son iki satırda tahsilat işareti yerine muafiyet damgası beliriyor.",
-        "Dört girişin ikisi muaf tutuldu. Bu dosyada daha az tahsilat, daha az giriş olduğu anlamına gelmiyor.",
-      ],
-    ],
-  };
+  scenes["ibn-haldun-ve-tarih-felsefesi"].choices.label = "Gümrük defterindeki durum";
   scene(
     "isletme-bilimi-ve-yonetim",
     "Bir ürün, iki talep durumu",
@@ -1627,35 +1745,62 @@
   };
   scene(
     "toplum-sozlesmesi-ve-siyaset-felsefesi",
-    "Kurulun üç ayrı işi",
-    "Kural koyan, dağıtan ve itirazı karara bağlayan makamları kurgusal bir kasabada yerleştir.",
+    "İtiraz hangi masaya gitti?",
+    "Kasabada sulama günleri belirlendi. Kural, dağıtım listesi ve itiraz dilekçesi sırayla yola çıkacak. Her belgenin ulaştığı masanın harfini oku.",
     [
-      ["Yetkiler", "Üç ayrı belge kuralı, dağıtımı ve itirazı temsil eder."],
-      [
-        "Tek kurul",
-        "Bütün belgeler tek masada toplanırsa aynı makam kendi kararına gelen itirazı da inceler.",
-      ],
-      [
-        "Ayrı masalar",
-        "Belgeleri ayırmak görev ayrımını görünür kılar. Bu düzenin nasıl gerekçelendirildiği ayrıca tartışılır.",
-      ],
+      ["Kuralı koy", "İlk belge bütün kasaba için sulama kuralını getiriyor. Dosyanın nereye bırakıldığını gösteren sarı yolu izle."],
+      ["Listeyi yap", "İkinci belge hangi bahçeye ne zaman su verileceğini belirliyor. İki imza aynı masadan mı çıktı?"],
+      ["İtirazı izle", "Bir komşu kendi sırasına itiraz etti. Dilekçe, listeyi yapan masaya mı gitti? Son teslim yeri, incelemenin nasıl yapıldığını da gösteriyor mu?"],
     ],
     (g, t) => {
-      for (let i = 0; i < 3; i++) {
-        let x = 188 + i * 212;
-        shelf(g, x - 61, 239, 123);
-        person(g, x, 213, i === 1 ? clay : sea);
-        let target = g.choice ? x : 400;
-        let q = g.phase(t, 0.12, 0.86);
-        slip(g, x + (target - x) * q - 20, 126 + 95 * q, 0.74);
-        word(g, x, 296, ["Kural", "Dağıtım", "İtiraz"][i]);
+      const {teal, gold, coral, muted} = g.colors;
+      const positions=[146,400,654], colors=[gold,teal,coral];
+      const roles=["Kural","Dağıtım","İtiraz"], desks=["A","B","C"];
+      const desk = i => g.choice ? i : 1;
+      g.rect(0,0,800,400,"#101d2b");
+      for (let i=0;i<3;i++) {
+        const x=positions[i], active=g.choice || i===1;
+        g.text(x,39,roles[i],23,colors[i],"center");
+        g.rect(x-108,217,216,111,active?"#183542":"#162532",active?"#8ba9ae":"#3b4d59",2);
+        g.rect(x-108,317,216,11,active?sand:charcoal);
+        if (active) {
+          person(g,x-85,242,sea,.95);
+          g.rect(x-104,246,208,71,"#4f413b");
+        }
+        g.text(x, active ? 301 : 284,"Masa "+desks[i],20,active?paper:muted,"center");
       }
-      cap(g, g.choice ? "Üç belgede üç ayrı masa" : "Üç belge aynı masada");
+      const record=[];
+      for (let i=0;i<3;i++) {
+        const x=positions[i], target=positions[desk(i)]+(g.choice?0:58*(i-1));
+        const q=g.phase(t*3,i,i+1), u=q*q*(3-2*q);
+        const point = k=>[x+(target-x)*k,78+185*k];
+        const color=colors[i];
+        if (u>0) {
+          const a=point(0), b=point(u);
+          g.line(...a,...b,color,2);
+          g.circle(...a,5,color);
+        }
+        const [xx,yy]=point(u);
+        if (q===1) record.push(desks[desk(i)]);
+        g.rect(xx-22,yy-22,44,38,color,"#172433",1.5);
+        if (i===0) {
+          for (let j=-1;j<=1;j++) g.line(xx-13,yy-3+7*j,xx+13,yy-3+7*j,deep,2.5);
+        } else if (i===1) {
+          g.path([[xx,yy-18],[xx-9,yy-2],[xx+9,yy-2]],null,0,deep,true);
+          g.circle(xx,yy-2,9,deep);
+        } else {
+          g.line(xx,yy-15,xx,yy-3,deep,4);
+          g.circle(xx,yy+5,2.7,deep);
+        }
+      }
+      g.rect(35,346,730,3,"#394553");
+      g.rect(35,346,730*t,3,colors[Math.min(2,Math.floor(t*3))]);
+      g.text(400,381,record.length ? "Teslim sırası    "+record.join("    →    ") : "İlk belge yola çıkıyor",22,paper,"center");
     },
     ["Tek kurul", "Ayrı görevler"],
     [
-      "Kural, dağıtım ve itiraz belgeleri ortadaki tek masada birleşiyor. Örnekte itirazı inceleyen kurul aynı zamanda ilk kararın sahibi.",
-      "Üç belge üç ayrı masada duruyor. İtirazı inceleme görevi, kural koyma ve dağıtım görevlerinden ayrı gösteriliyor.",
+      "Üç belge de B’ye ulaştı. Listeyi yapan kurul, listeye ilişkin itirazı da inceleyecek. Kararını nasıl gerekçelendirdiğini öğrenmek için bir tutanak iste.",
+      "Kural A’da, liste B’de, itiraz C’de. C’nin ayrı bir masa olması ilk ipucu. Üyelerini kimin seçtiğini ve itirazı nasıl incelediğini de araştır.",
     ],
   );
   scene(

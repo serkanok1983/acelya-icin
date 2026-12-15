@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hucre-biyolojisi"] = {
+  "moments": {
+    "Sekiz küp": {
+      "at": 530,
+      "question": "Neden daha sekiz parça olmadan 40 birimkareye ulaştın?",
+      "description": "İki yönde birer aralık açıldı. Dört prizma var. İki kez sekiz birimkare ekledin. Üçüncü yöndeki yüzler hâlâ içeride."
+    },
+    "İki dikdörtgen prizma": {
+      "at": 530,
+      "question": "İki parçayı biraz daha uzaklaştırırsan sayacın artması gerekir mi?",
+      "description": "Bir aralık açıldı. Bir yanda dört, karşısında dört kare var. Dış yüzey 32 birimkare oldu. Bundan sonra değişen yalnızca iki parçanın arasındaki uzaklık."
+    }
+  },
   slug: "hucre-biyolojisi",
-  predict: "Parçalar tamamen ayrılınca dışarı açılan yeni yüzler toplam alana kaç birimkare ekler?",
+  predict: "Seçtiğin parçalar birbirinden ayrılınca toplam dış alan kaç birimkare artar? Parçaları daha uzağa çekersen bir artış daha olur mu?",
   transfer: {
     prompt: "Küp biçimindeki bir hücre modeli, eşit büyüklükte sekiz bağımsız küpe ayrılıyor. Toplam hacim aynı kalırken çevreyle temas eden yüzey nasıl değişir?",
     answer: "Küçük küplerin her birinde kenar yarıya, yüzey alanı dörtte bire iner. Sekiz küp ayrı durduğunda toplam yüzey iki katına çıkar. Böylece aynı hacme daha geniş bir alışveriş yüzeyi düşer."
@@ -11,12 +23,12 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
   level: "Lise",
   minutes: 40,
   tagline:
-    "Hücreler neden bu kadar küçük, mikroskop neden 200 nm'de durur, alyuvar saf suda neden patlar? Organelleri tanı, sonra ölçeği, difüzyonu ve osmozu sayılarla kendin sına.",
-  hook: "Çapı 20 µm olan küresel bir hücrenin ortasına oksijen yaklaşık 7 milisaniyede ulaşır. Aynı hücre 1 cm'ye büyüseydi bu süre yarım saate yaklaşırdı. Boy yalnızca 500 katına çıkıyor; süre neden 250 000 katına çıkıyor?",
+    "Tek küpü önce iki prizmaya, sonra sekiz küpe ayır. Bir aralığın açtığı karşılıklı yüzleri say. Hücrenin boyutu ile yüzeyden alışverişi arasında bağ kur.",
+  hook: "Bir küpü ortadan ayırdığında karşına dört yeni kare çıkıyor. Alan sayacı neden sekiz artıyor? Küpün öteki yarısında göremediğin yüzü düşün.",
   bigIdea:
-    "Hücre, seçici geçirgen bir zarla çevrili küçük bir kimya fabrikasıdır: ihtiyacı hacmiyle, alışveriş gücü yüzeyiyle orantılıdır ve difüzyon süresi boyun karesiyle uzadığı için hücreler küçük kalır, büyüyünce bölünür.",
+    "Hücrenin dış ortamla alışverişi zarından geçer. Hacim büyürken yüzey aynı hızla büyümez. Aynı hacmi daha küçük parçalara bölersen içeride kalan yüzler de dışarı açılır. Bu geometri, birim hacim başına ne kadar yüzey düştüğünü gösterir. Gerçek geçiş hızını bulmak için zarın özelliklerini de bilmek gerekir.",
   story: [
-    "1665'te Robert Hooke, <em>Micrographia</em> adlı kitabında ince bir mantar dilimini anlattı ve gördüğü küçük odacıklara <strong>cell</strong> (hücre) adını verdi. Gördükleri aslında içi boşalmış bitki hücrelerinin duvarlarıydı. Kısa süre sonra Antonie van Leeuwenhoek, daha iyi merceklerle bir damla suda kıpırdayan canlılar gördü. Mercekleri yaklaşık 270 kat büyütüyordu. Royal Society'ye yazdığı 9 Ekim 1676 tarihli mektupta, hareket ettikleri için bu \"küçük hayvancıkların\" canlı olduğunu savundu. Bakteri ve tek hücrelileri ilk gözleyen oydu.",
+    "Bir küpü bal mumuna batırıp çıkardığını düşün. Küpün dışı kaplanır. Şimdi onu ikiye ayırıp iki yarıyı da yeniden batır. İlk seferde içte kalan iki yüz de kaplanır. Malzeme eklemeden dışarıyla temas eden alanı büyüttün. Hücre zarını incelerken de benzer bir hesap işimize yarar. Küp modeli, zarın biçimini ve yüzeyini düşünmek için bir başlangıçtır.<br><br>Robert Hooke 1665’te <em>Micrographia</em> adlı kitabında, mantar dokusunda gördüğü küçük odacıkları anlattı. Gördüğü şey bir zamanlar canlı olan hücrelerin geride kalan duvarlarıydı. Antonie van Leeuwenhoek’un mercekleriyle izlediği hareketli tek hücreliler ise küçük bir hacmin içinde hayatın nasıl sürdüğü sorusunu gündeme getirdi.",
     "Gözlemlerin bir kurama dönüşmesi 170 yıl sürdü. 1830'ların sonunda Matthias Schleiden bitkilerin, Theodor Schwann da hayvanların hücrelerden ya da hücre ürünlerinden yapıldığını savundu; Schwann'ın kitabı <em>Mikroskopische Untersuchungen</em> 1839'da çıktı. Ama Schleiden yeni hücrelerin bir tür kristalleşmeyle oluştuğunu sanıyordu; bu fikri 1850'lerde Remak, Virchow ve Kölliker çürüttü. Robert Remak 1852'de hücre bölünmesi gözlemlerini yayımladı. 1855'te Rudolf Virchow kuramın üçüncü önermesini Latince bir cümleyle özetledi: <em>Omnis cellula e cellula</em>, her hücre bir hücreden gelir. Fikrin Remak'a ait olduğu ve Virchow'un onu kaynak göstermeden kullandığı da ileri sürülür.",
     "Işık mikroskobu hücrenin büyük parçalarını gösterdi: çekirdek, kloroplast, mitokondri. Daha küçükleri bir duvara takıldı. Ernst Abbe 1873'te bu sınırın merceğin kalitesinden değil ışığın dalga doğasından geldiğini yazdı, 1882'de formülünü verdi. Duvarı elektron mikroskobu aştı. George Palade 1955'te endoplazmik retikulumun yüzeyindeki ribozomları tanımladı. 1960'larda o ve Lucien Caro, James Jamieson gibi meslektaşları, pankreas dokusuna kısa süre radyoaktif amino asit verip sonra işaretsiz olanla sürdürdükleri <strong>darbe-takip</strong> deneyleriyle salgı proteinlerinin yolunu izlediler: işaret önce granüllü ER'de, sonra Golgi'de, en son salgı granüllerinde göründü. Palade 1974 Nobel Fizyoloji ya da Tıp Ödülü'nü, elektron mikroskobu ve hücre fraksiyonlaması alanındaki yenilikleri için Albert Claude ve Christian de Duve ile paylaştı.",
     "Zarın kendisi de bir dedektif öyküsüdür. 1925'te Gorter ve Grendel alyuvar zarındaki yağ tabakasının iki molekül kalınlığında olduğunu buldu. 1970'te Frye ve Edidin bir fare hücresiyle bir insan hücresini kaynaştırdı: iki türün zar proteinleri önce ayrı duruyor, zamanla karışıyordu; soğutunca karışma yavaşladı. Zar katı bir kabuk değil, akışkandı. 1972'de Singer ve Nicolson bunu <strong>akışkan mozaik modeli</strong> olarak toparladı. Aynı yıllarda bir başka eski fikir yeniden canlandı: Konstantin Mereschkowski'nin 1905'te önerdiği, bazı organellerin hücreye yerleşmiş eski bakteriler olduğu düşüncesi. Lynn Margulis 1967 tarihli <em>On the origin of mitosing cells</em> makalesiyle bunu mikrobiyolojik kanıtlarla güçlendirdi. Mitokondri ve kloroplastın kökeni için bu <strong>endosimbiyoz</strong> açıklaması bugün geniş kabul görür; Margulis'in kamçıların da bakteriden geldiği önerisi ise kabul görmedi.",
@@ -37,8 +49,8 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
         "λ dalga boyu, n mercekle örnek arasındaki ortamın kırılma indisi (hava 1, immersiyon yağı yaklaşık 1,5), θ objektife giren ışık konisinin yarı açısı. Modern optikte NA yaklaşık 1,4–1,6'ya kadar çıkar; görünür ışıkla d bu yüzden yaklaşık 120–200 nm arasında takılır (380/(2·1,6) ≈ 119 nm). Tek başına parlayan küçük bir cisim yine leke olarak fark edilir, ama biçimi görülmez.",
     },
     {
-      heading: "Yüzey/hacim ve difüzyon süresi: hücreler neden küçük?",
-      body: "Hücre besinini ve oksijenini yüzeyinden alır, ihtiyacı ise hacmiyle orantılıdır. Kenarı L olan bir küpte yüzey 6L², hacim L³'tür; oranları 6/L. Boy 10 katına çıkınca her birim hacme düşen zar 10'da birine iner. İkinci sorun zamandır. Zardan giren bir molekül merkeze <strong>difüzyonla</strong>, yani rastgele çarpışarak ilerler; ortalama aldığı yol zamanın karekökü kadar büyür. Bu yüzden merkeze varma süresi uzaklığın karesiyle artar. Sayfadaki küre hesabında 1 µm'lik bir bakterinin merkezi dış derişimin yarısına 16,5 µs'de ulaşır, 20 µm'lik bir insan hücresininki 6,61 ms'de: boy 20 kat, süre 400 kat. Büyük canlılar bu yüzden tek dev hücre değil, dolaşım sistemi olan çok sayıda küçük hücredir.",
+      heading: "Bir birim hacme ne kadar yüzey düşer?",
+      body: "Kenarı iki birim olan küpün bir yüzünde dört birimkare, altı yüzünde toplam 24 birimkare bulunur. İlk aralık açıldığında karşılıklı iki yüz daha dışarı çıkar. 4 + 4 = 8 birimkare eklediğinde dış alan 32 olur. Diğer iki yönde de aynı hesabı yap. Sekiz küpün toplam alanı 48, toplam hacmi hâlâ 8. Birim hacme düşen yüzey 3’ten 6’ya çıkar.<br><br>Bir de mesafe sorunu var. Bir molekülün gördüğün ilk hareketini değil, hücrenin merkezindeki derişimin ne zaman dışarıdaki değerin yarısına ulaştığını ölç. Küre biçimindeki basit difüzyon modelinde yarıçapı iki katına çıkarırsan bu süre dört katına çıkar. Bu hesabı yaparken difüzyon katsayısını aynı tutman gerekir.",
       formula: "küp: yüzey/hacim = 6/L &nbsp;;&nbsp; küre merkezi: t½ = 0,1388·a²/D",
       formulaNote:
         "a küre yarıçapı, D difüzyon katsayısı (suda 25 °C'de O₂ için 2,10·10⁻⁹ m²/s). 0,1388 sayısı küre için difüzyon denkleminin kesin seri çözümünden gelir: merkezdeki derişimin C₀/2 olduğu an. Kaba tahmin a²/(6D) aynı ölçeği verir. Sitoplazma sudan kalabalıktır ve hücre oksijeni yolda harcar; gerçek durum bu modelden daha kötüdür.",
@@ -60,7 +72,7 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
   ],
   lab: {
     intro:
-      "Laboratuvar altı sekmedir. <strong>01 · Hücre kuramı ve harita</strong>: 17 olaylık zaman çizelgesi, <strong>Hücre türü</strong> menüsü (hayvan, bitki, bakteri), <strong>Yalnız zarla çevrili organelleri vurgula</strong> kutusu ve organel düğmeleri; her kart işlevi, zar sayısını, boyu, keşfi ve hangi mikroskopla görüldüğünü verir. <strong>02 · Ölçek ve mikroskop</strong>: atomdan insana 16 yapının log eksende boy aralıkları, <strong>Küçük olan</strong> ve <strong>Büyük olan</strong> karşılaştırması, <strong>Dalga boyu λ</strong> ve <strong>Sayısal açıklık NA</strong> kaydırıcıları ile üç hazır düğme. <strong>03 · Hücreler neden küçük?</strong>: <strong>Biçim</strong>, <strong>Boy L</strong>, <strong>Küpü her kenarda kaç parçaya böl</strong>; difüzyon için <strong>Difüzlenen madde</strong> ve <strong>Izgara aralık sayısı</strong>. Kuram kesin seri çözümden, \"ölçülen\" ise aynı denklemin ızgarada adım adım çözümünden gelir. <strong>04 · Zar ve taşıma</strong>: akı eğrileri (<strong>Dış derişim C</strong>, P, J<sub>maks</sub>, K<sub>M</sub>), alyuvarda osmoz (<strong>Dış ortamın osmolaritesi</strong>, beş hazır düğme, <strong>Yeniden oynat</strong>, <strong>Sonuca atla</strong>) ve adım adım Na⁺/K⁺ pompası. <strong>05 · Protein trafiği ve köken</strong>: yedi adımlık salgı yolu, yapay verili darbe-takip deneyi ve endosimbiyoz kanıtlarını sınıflama. <strong>06 · Alıştırma ve hatalar</strong>: üç seviyeli, tohumlu, adım adım çözümlü sorular ve sekiz yaygın hata kartı. Taşıma katsayıları, alyuvarın 36 fL'lik kısmı, objektif NA hazırları ve darbe-takip hız sabitleri sayfanın açıkça yazdığı ders değerleridir; osmozun zaman ekseni gerçek saniye değil, model birimi τ'dur ve simülasyon dengeye ya da patlamaya kadar sürer.",
+      "<a href=\"#iz-atolyesi\">Yeni yüzleri say.</a> Sonra üçüncü bölümde küpün boyunu ve her kenarın kaç parçaya ayrıldığını değiştir. Animasyonda yalnız bir yönde de kesim yapılabildiğini, ayrıntılı modeldeyse üç kenarın birlikte bölündüğünü unutma. Küreden alınan zaman ölçümünü ayrıca incele.",
     experiments: [
       {
         title: "Mikroskobun duvarı",
@@ -75,10 +87,10 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
       {
         title: "Boy 20 kat, süre 400 kat",
         predict:
-          "Küre biçimli bir hücrenin çapı 1 µm'den 20 µm'ye çıkınca merkezine oksijen varma süresi kaç katına çıkar: 20 mi, 400 mü, 8000 mi?",
+          "Küre biçimindeki modelin çapını 1 µm’den 20 µm’ye çıkar. Merkezdeki derişimin dışarıdaki değerin yarısına varması için gereken süre nasıl değişir?",
         do: "03 · Hücreler neden küçük? sekmesinde \"Bakteri, 1 µm\", sonra \"İnsan hücresi, 20 µm\", sonra \"1 cm'lik hücre\" düğmesine bas. Yüzey/hacim kartını ve aşağıdaki \"Kuram t½\" ile \"1 µm'lik bakteriye göre\" kartlarını oku. 20 µm'de \"Küpü her kenarda kaç parçaya böl\" kaydırıcısını 5 yap. Son olarak Izgara aralık sayısını 40'tan 10'a indir.",
         observe:
-          "1 µm: yüzey/hacim 6 µm⁻¹, t½ = 16,5 µs. 20 µm: 0,3 µm⁻¹, t½ = 6,61 ms, bakteriye göre 400 kat. 1 cm: t½ = 27,5 dk ve durum satırı difüzyonun dakikalar sürdüğünü yazar. Küp 125 parçaya bölününce yüzey 2400'den 12 000 µm²'ye çıkar (5 kat), hacim 8000 µm³ kalır. Izgara 40 aralıkta kuramdan −0,03 %, 10 aralıkta −0,54 % sapar.",
+          "Çap 1 µm iken birim hacim başına yüzey 6 µm⁻¹ ve süre 16,5 µs. Çap 20 µm olduğunda yüzey oranı 0,3 µm⁻¹, süre yaklaşık 6,61 ms oluyor. Yani süre 400 katına çıktı. Küp örneğinde ise 125 parçaya bölünce toplam alan 2.400’den 12.000 µm²’ye çıkıyor. Hacim 8.000 µm³ kalıyor. Son olarak ızgara aralığı sayısını 40’tan 10’a indir. Hesabın kuramdan sapması yaklaşık %0,03’ten %0,54’e çıkıyor.",
         explain:
           "Yüzey/hacim 1/L ile düşer, difüzyon süresi a² ile büyür: boy 20 kat → süre 20² = 400 kat. Bölünme hacmi değiştirmeden yüzeyi n katına çıkarır; hücre bölünmesinin yüzey/hacim açısından anlamı budur. Izgara sapması fizikten değil hesap adımından gelir: aralıkları 4 kat sıklaştırmak hatayı yaklaşık 16 kat küçültür (ikinci derece yakınsama).",
       },
@@ -110,8 +122,8 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
       body: "Leeuwenhoek'in mercekleri yaklaşık 270 kat büyütüyordu; bugün bir üniversite laboratuvarındaki ışık mikroskobu yaklaşık 400 kat büyütür. Leeuwenhoek bu merceklerle bakteri ve tek hücrelileri gördü; 9 Ekim 1676 tarihli mektubunda onların canlı olduğunu hareket etmelerine dayanarak savundu.",
     },
     {
-      title: "Enerjinin büyük payı tek bir pompaya",
-      body: "Hücreler ATP'lerinin tipik olarak yaklaşık %30'unu Na⁺/K⁺ pompasına harcar; sinir hücrelerinde bu pay %70'e kadar çıkar. Sinir sinyalinin dayandığı derişim farklarını bu pompa kurar.",
+      title: "Daha büyük bir aralık, aynı alan",
+      body: "İki prizmayı birbirinden bir santimetre ya da bir metre uzağa koy. Aradaki boşluğu büyüttün ama her prizmanın hâlâ altı yüzü var. Kullandığımız model yalnız parçaların dış yüzlerini ve kendi hacimlerini sayıyor. Aradaki havayı da hesaba katsaydın artık başka bir hacim ölçüyor olurdun.",
     },
     {
       title: "Zarın içinde saniyede 2 µm",
@@ -119,17 +131,14 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
     },
   ],
   worked: {
-    title: "Alyuvar hangi tuzlulukta patlar?",
-    prompt:
-      "Sayfanın alyuvar modeli: plazmada (π₀ = 290 mOsm/L) hacim V₀ = 90 fL, osmotik olarak etkin olmayan kısım V<sub>b</sub> = 36 fL (ders değeri), zar en fazla 150 fL'ye kadar şişebilir. (a) Hücrenin tam 150 fL'ye şiştiği dış osmolarite kaçtır? (b) Bu, kaç yüzdelik NaCl çözeltisine karşılık gelir (NaCl 58,44 g/mol, ideal ayrışma)? (c) Sayfada sına.",
-    steps: [
-      "Hücrenin içindeki çözünen miktarı sabittir: π₀·(V₀ − V<sub>b</sub>) = 290 mOsm/L · 54 fL = 15 660 mOsm·fL/L. Sayfadaki \"İçerideki çözünen miktarı\" kartı da bu sayıyı gösterir.",
-      "Dengede iç derişim dış derişime eşittir: π<sub>dış</sub> = 15 660 / (V − V<sub>b</sub>). V = 150 fL için π<sub>dış</sub> = 15 660 / 114 fL ≈ 137,4 mOsm/L. Bunun altındaki her dış ortamda denge hacmi 150 fL'yi aşar.",
-      "NaCl iki parçacığa ayrışır: 137,4 mOsm/L ÷ 2 = 68,7 mmol/L NaCl. Kütlesi 0,0687 mol/L · 58,44 g/mol ≈ 4,01 g/L, yani yaklaşık %0,40 (kütle/hacim). Karşılaştırma: %0,9 NaCl = 9 g/L → 9/58,44 · 2 ≈ 0,308 Osm/L = 308 mOsm/L.",
-      "Sayfada sına: Dış ortamın osmolaritesi kaydırıcısını 136'ya getirip Sonuca atla'ya bas: kuram kartı 151,1 fL (150 fL'yi aşar) der ve ölçülen kart \"patladı, t = 15,71 τ\" gösterir. 137'de kuram 150,3 fL'dir ve hücre 21,31 τ'da patlar; 138'de ise hem kuram hem ölçülen kart 149,5 fL der, hücre patlamaz. Eşiğe yaklaştıkça patlama gecikir, çünkü hacim dengeye yaklaştıkça şişme yavaşlar.",
+    "prompt": "Kenar uzunluğu iki birim olan küpün tamamını tek seferde sekiz küpe ayırmak yerine yalnız iki yönde aralık açıyorsun. Kaç parça elde edersin? Dış alanı iki bağımsız yoldan hesapla. Birim hacim başına alanı bul.",
+    "steps": [
+      "Birinci kesim iki prizma verir. İkinci yönde her prizma ikiye ayrılır. Dört parçanın her biri 1 × 1 × 2 boyutlarında bir prizmadır.",
+      "Bir prizmanın iki uç yüzü birer, dört yan yüzü ikişer birimkare. Toplam 2 + 8 = 10 eder. Dört prizmanın dış alanı 4 × 10 = 40 birimkare.",
+      "Başlangıç alanı 24 birimkareydi. Her kesim dört birimkarelik iki yüz açtı. İki yönde 24 + 8 + 8 = 40 bulursun.",
+      "Her parçanın hacmi iki birimküp. Toplam hacme böldüğünde 40 / 8 = 5 elde edersin."
     ],
-    result:
-      "Modelde dış ortam seyreldikçe su alyuvara girer ve hacim büyür. Yaklaşık 137 mOsm/L, seçilen hücrenin yüzey alanı ve dayanabileceği hacimle hesaplanan eşiktir. Grafikte bu noktayı, hücrenin artık küre biçiminde erişebildiği en büyük hacimle karşılaştır. Gerçek hücrelerin boyutları ve zar özellikleri farklılık gösterir.",
+    "result": "Dört prizmanın toplam alanı 40 birimkare. Her birim hacme beş birimkare düşüyor. Aralıkları ters sırada açarak sonucu sınayabilirsin."
   },
   misconceptions: [
     {
@@ -237,6 +246,11 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
     },
   ],
   sources: [
+    {
+      "title": "OpenStax · Biology 2e, 4.2, Hücre boyutunun sınırları",
+      "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+      "note": "Küplerle yüzey alanı ve hacim hesabı, hücrenin boyutu ve dış ortamla alışverişi."
+    },
     {
       title: "OpenStax · Biology 2e, 4.1 Studying Cells",
       url: "https://openstax.org/books/biology-2e/pages/4-1-studying-cells",

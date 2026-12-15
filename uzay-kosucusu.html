@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-  <meta name="description" content="Tek bir tuş, sabit bir yerçekimi ve saniyede altmış kez dönen bir döngü. Zıplayan geminin arkasında atış hareketinin matematiği, paralaks yıldızlar ve kronometre kılığında bir mesafe sayacı var.">
+  <meta name="description" content="Yüksekliği iki adım üst üste aynı kalan aracı izle. Aynı sıçrayışta yatay hızı yarıya indir ve havada geçen süreyi ölç.">
     <title>Uzay Koşucusu</title>
     <link rel="stylesheet" href="shared/theme.css" />
     <style>
@@ -134,6 +134,12 @@
       <canvas id="gameCanvas"></canvas>
       <div class="powerup-indicator hidden" id="powerupIndicator"></div>
     </div>
+
+    <section class="lesson-measure" aria-labelledby="measureLabel">
+      <label id="measureLabel" for="measureSetting">Sıçrayışın hangi adımını ölçelim?</label>
+      <input type="range" id="measureSetting" min="0" max="35" value="17">
+      <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+    </section>
 
     <script>
       (function () {
@@ -293,6 +299,27 @@
         }
 
         // --- Zıplama ---
+        // Animasyonun hesabını oyun durumunu değiştirmeden yeniden dene.
+        {
+          const setting = document.getElementById("measureSetting");
+          function measure() {
+            const n = Number(setting.value);
+            let velocity = JUMP_VEL, height = 0;
+            for (let step = 1; step <= n; step++) {
+              velocity += GRAVITY;
+              height -= velocity;
+            }
+            const value = x => x.toLocaleString("tr-TR");
+            const result = n + ". adım · Yükseklik " + value(height) + " piksel";
+            const change = n === 0 ? "Henüz kalkış anındasın." : velocity === 0 ? "Bir önceki adımla aynı yükseklikte kaldın." : "Bu adımda " + value(Math.abs(velocity)) + " piksel " + (velocity < 0 ? "yükseldin." : "alçaldın.");
+            const reason = change + " Yatayda adım başına 10 pikselle " + (10*n) + ", 5 pikselle " + (5*n) + " piksel ilerlersin.";
+            document.getElementById("measureValue").textContent = result;
+            document.getElementById("measureReason").textContent = reason;
+          }
+          setting.addEventListener("input", measure);
+          measure();
+        }
+
         function jump() {
           if (gameState === "waiting") {
             resetGame();

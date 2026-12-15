@@ -10,6 +10,8 @@ Serkan ❤️ Açelya
 
 Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir tahmin sorusu var. **Sonuçları karşılaştır** bölümünde iki koşulu tek sürgüyle aynı anda ilerletebilirsin. Böylece son kareleri aynı olsa bile aradaki farkı görebilirsin. Bu inceleme defterindeki denemeleri değiştirmez.
 
+[14 turluk inceleme tamamlandı.](docs/ders-incelemesi-14.md) 18 alanda 500 ayrı dersin düzenlendiği turları ve son 17 dersteki değişiklikleri inceleyebilirsin. 2048’de aynı sonuca iki farklı puanla ulaş, bir küpün gizli yüzlerini say ve Platon’da köprü kapandığında yol tarifini yeniden sına.
+
 [500 dersin dil, anlatım ve animasyon incelemesi](docs/ders-incelemesi.md) ilk değerlendirmeleri, ders bazında düzenlemeleri ve 13.000 örnek kareyle yapılan denetimi içerir.
 
 [111 derste anlatım ve animasyon düzenlemesi](docs/ders-incelemesi-2.md) her derste değişen anlatımı ve çizimi, 121.000 karelik denetimi ve sıradaki görsel inceleme listesini içerir.

@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["oyun-2048"] = {
-  "predict": "Sola kaydırmadan sonra hangi taşlar yan yana kalır, kaç puan kazanırsın?",
+  "moments": {
+    "2 · 2 · 2 · 2": {
+      "at": 760,
+      "question": "Toplam 8 iken alta neden yalnız 4 ulaştı?",
+      "description": "İlk çiftin iki yolu tek 4’te sona erdi. İkinci çiftin izleri hâlâ yolda. Puanı artıracak bir birleşme daha var."
+    },
+    "2 · 2 · 4 · 8": {
+      "at": 760,
+      "question": "İlk iki sonuç 4. Hangi 4 puan kazandırdı?",
+      "description": "Solda iki nokta, sağında tek nokta var. İki yolu bir araya getiren ilk 4 puan kazandırdı. Üst sıradaki 8 henüz yerine ulaşmadı."
+    }
+  },
+  "predict": "Seçtiğin satırı sola kaydırınca kaç yeni sayı oluşacak? İki 4 yan yana gelirse aynı hamlede bir de 8 yapabilir misin?",
   "transfer": {
     "prompt": "Bir tabloda ilk satırda 2, 2, 4 ve ikinci satırda 4, 4 var. Sola kaydırınca yeni taş gelmeden önce toplamlar ve kazanılan puanlar eşit mi?",
     "answer": "İlk satırda iki tane 2 birleşir. Yeni oluşan 4 aynı hamlede tekrar birleşemediği için 4 puan alırsın. İkinci satırda iki tane 4 birleşerek 8 puan kazandırır ama iki satırın da taş toplamı hâlâ 8’dir."
@@ -11,23 +23,24 @@ window.ACELYA_DIGEST["oyun-2048"] = {
   level: "Lise–Lisans",
   minutes: 25,
   tagline:
-    "On dokuz yaşında bir geliştiricinin hafta sonu projesi, ikinin kuvvetlerini dört yöne kaydırtıyor. Skorun içinde gizli bir sayaç, tahtada bozulmayan bir toplam ve 131 072'de duran bir tavan var.",
+    "İki 4’ün geçmişini renkli izlerden oku. Aynı satıra farklı puanlarla ulaşmayı dene ve toplamı koruyan işlemle puan getiren işlemi ayır.",
   hook:
-    "Oyunun adı 2048, ama 4×4'lük bu tahtada kurulabilecek en büyük taş 131 072. Daha tuhafı: oyunun sonunda skoruna ve tahtaya bakıp, oyun boyunca önüne kaç tane 4 düştüğünü tek tek saymadan söyleyebilirsin. Dört ok tuşundan ibaret bir oyunda bu kadar muhasebe nereden çıkıyor?",
+    "İki denemenin sonunda da yan yana iki tane 4 gördün. Birinde 8, ötekinde 4 puan kazandın. Aynı görüntüden iki farklı puan nasıl çıkar? Alt sıradaki her 4’ün altına bak. Nokta sayısı seni o sayının geldiği taşlara götürür.",
   bigIdea:
-    "Birleşme tahtadaki <strong>toplamı</strong> değiştirmez, yalnızca aynı toplamı daha az taşa sığdırır; toplamı büyüten tek şey her hamlede doğan 2 ya da 4'tür. Oyunun bütün sayıları, tavanı ve skoru bu tek gözlemden çıkar.",
+    "Bir sayının yer değiştirmesi puan getirmez. İki eş sayı birleştiğinde oluşan değer kadar puan alırsın ve yeni sayı bir sonraki hamleyi bekler. Dışarıdan taş eklenene kadar satırdaki sayıların toplamı değişmez.",
   story: [
+    "Bir kâğıdı ikiye böl. Sol yarıya 2, 2, 2, 2 yaz. Sağ yarıya 2, bir boşluk, 2 ve 4 koy. Her yarıyı kendi içinde sola kaydır. İkisi de 4, 4 ile bitiyor. Şimdi yalnızca bugün doğan sayıların altını çiz. İki kâğıdı birbirinden ayıran ayrıntı, son satıra bakan birinin göremeyeceği bir bilgidir.",
     "Mart 2014'te İtalyan web geliştiricisi Gabriele Cirulli on dokuz yaşındaydı ve kendine bir soru soruyordu: sıfırdan bir oyun yazabilir miyim? Bir hafta sonunu JavaScript ve CSS'e ayırdı; ortaya çıkan şeyi 9 Mart 2014'te GitHub'a açık kaynak olarak koydu ve 'vakit geçirmek için' yaptığını söyledi. Fikir ona ait değildi, bunu hiç gizlemedi: oyun, Veewo Studio'nun <em>1024</em>'ünden ve Saming'in aynı adlı <em>2048</em>'inden esinlenmişti; onların arkasında da bir ay kadar önce iOS'ta çıkan <strong>Threes</strong> vardı. Bir haftadan kısa sürede sayfayı dört milyondan fazla kişi ziyaret etti. Cirulli oyundan para kazanmayı reddetti; gerekçesi, 'kendi icat etmediği bir fikirden' kâr etmek istememesiydi.",
     "Threes'in yapımcıları Asher Vollmer ve Greg Wohlwend için tablo daha buruktu. Onların oyununda 1 ile 2 birleşip 3 oluyor, sonra üçün katları ikiye katlanıyordu ve taşlar tahtanın ucuna kadar kaymıyor, yalnızca bir kare ilerliyordu. 2048'in kuralını, yani aynı sayıların birleşmesini ve taşların duvara kadar kaymasını, geliştirme sırasında deneyip 'fazla kolay' diye elediklerini söylediler; 2014'te Wired'a, ikisinin de 2048'i ilk denemede bitirdiğini anlattılar. Bu onların anlatımıdır; ama kuralın oyunu kolaylaştırdığı doğru: duvara kadar kayan taşlar bir köşeyi sabit tutmayı mümkün kılar ve bütün iyi stratejiler bunun üstüne kuruludur.",
     "Oyunun ikinci hayatı bilgisayar bilimi dersliklerinde geçti. Kuralları bir sayfaya sığıyor, ama her hamleden sonra zar atılıyor: yeni taş rastgele bir boş kareye, yüzde 90 olasılıkla 2, yüzde 10 olasılıkla 4 olarak düşüyor. Bu, rakibi şans olan oyunlar için yazılmış <strong>expectimax</strong> aramasının ders kitabı örneği. Karmaşıklık kuramcıları da boş durmadı: 2014'te Rahul Mehta oyunun bir çeşitlemesinin PSPACE-tam olduğunu, 2015'te Stefan Langerman ile Yushi Uno, m×n'lik tahtalarda belli bir taşa ulaşılıp ulaşılamayacağına karar vermenin NP-zor olduğunu gösterdi. Bir hafta sonu projesi için fena bir akademik kariyer sayılmaz.",
   ],
   core: [
     {
-      heading: "Her taş bir ikili basamak",
+      heading: "Yeni 4 neden bekliyor?",
       body:
-        "Tahtadaki bütün sayılar ikinin kuvvetidir: 2, 4, 8, …, 2<sup>k</sup>. İki eş taşın birleşmesi 2<sup>k</sup> + 2<sup>k</sup> = 2<sup>k+1</sup> demektir; bu, ikili sayı sisteminde iki tane 1'in toplanıp bir üst basamağa 'elde' vermesinden başka bir şey değildir. Güzel bir sonucu var: tahtadaki taşların hepsi birbirinden farklıysa, taşlar toplamın ikili yazılışıdır. Örneğin 64, 32, 8 ve 2 taşları 106 eder; 106'nın ikili yazılışı 1101010'dur, yani tam olarak 64 + 32 + 8 + 2. İyi oynanan bir tahta bu yüzden bir sayaca benzer: taşlar büyükten küçüğe dizilir ve yeni gelen 2'ler en sağdaki basamaktan içeri 'elde' olarak yürür.",
+        "Boşlukları çıkarıp sayıları sola yasla. İlk iki sayı eşitse onları birleştir ve <strong>sonucu ayrı bir satıra yaz</strong>. Solda tek kalan bir sayıyı da olduğu gibi geçir. Bir sonraki çifti ararken yalnız üst satırda kalan sayılara bak.<br><br>2, 2, 4, 8 ile dene. Alttaki ilk 4’ü sen ürettin, ikinci 4 zaten vardı. İlkini üst satıra geri koysaydın işlem zincirleme sürerdi. İkili yazımdaki eldeyi hatırla. Bir üst basamağa geçmenin aritmetiği aynı olsa da burada elde bir hamle bekler.",
       formula: "2<sup>k</sup> + 2<sup>k</sup> = 2<sup>k+1</sup>",
-      formulaNote: "2048 = 2¹¹: on bir kez ikiye katlanmış bir 1. Tek bir 2'den 2048'e on katlama var.",
+      formulaNote: "İkinin her kuvvetini 2 ile çarptığında üs bir artar. 2’den 2048’e giden tek bir yol üzerinde on birleşme vardır.",
     },
     {
       heading: "Bozulmayan toplam: hamle başına 2.2",
@@ -60,17 +73,17 @@ window.ACELYA_DIGEST["oyun-2048"] = {
   ],
   lab: {
     intro:
-      "Kontroller yalın: <strong>ok tuşları</strong> (dokunmatikte tahtanın üzerinde kaydırma) bütün taşları bir yöne iter; üstte <strong>Skor</strong> ve <strong>En iyi</strong> göstergeleri, altında <strong>Yeni Oyun</strong> düğmesi var. En iyi skor tarayıcında saklanır, sayfayı kapatıp açsan da durur. Hamle sayacı yok; bu yüzden deneylerde ya kısa diziler sayacak ya da skoru sayaç olarak kullanacaksın. Tahtayı kıpırdatmayan bir tuş hiçbir şey yapmaz, yeni taş da doğmaz. Stratejilerle ilgili sayılar, sayfanın kodunun bilgisayarda oynatıldığı yirmişer bin oyunun ortalamasıdır; senin üç beş oyunun bunların çevresinde dağılır.",
+      "<strong>Önce tek satırı izle.</strong> Animasyonun altındaki menüden bir satır seç. Yeni taş eklenmeden önceki durumu ve yalnız o satırın getirdiği puanı görürsün. Sayıları değiştirirken oyun tahtan yerinde kalır.<br><br>Oyunda ok tuşları ya da parmağını kaydırman bütün tahtayı hareket ettirir. Telefonda önce tahtaya dokun. Hiçbir sayı yerinden oynamazsa yeni taş da gelmez. Hamle sayacı olmadığı için kısa dizilerde kaç kez kaydırdığını kendin say.",
     experiments: [
       {
         title: "Dört tane 2 sekiz eder mi?",
         predict:
-          "Bir satırda yan yana 2, 2, 2 varken ← tuşuna basarsan ne kalır: 4 ile 2 mi, 2 ile 4 mü? Dört tane 2 tek hamlede 8 olur mu?",
-        do: "Yeni bir oyunda taşları bir satırda biriktir. Yan yana üç eş taş yakaladığında önce ←, bir başka sefer → dene. 4, 2, 2 dizilişini bulduğunda yine ← bas. Her seferinde Skor'un kaç arttığına bak.",
+          "Dört tane 2’yi tek seferde sola itince bir tane 8 görebilir misin? Boşluk bırakarak aynı sonuca daha az puanla ulaşabilir misin?",
+        do: "Önce dört tane 2’yi seç. Sonra 2, boş, 2, 4 örneğine geç. İki son satırı ve puanları yan yana yaz. Aynı karşılaştırmayı oyunda yaparken yeni gelen taşı da işaretle.",
         observe:
-          "2, 2, 2 dizisi ← ile 4, 2 olur; → ile 2, 4. Dört tane 2, tek hamlede 4, 4 verir ve skor 8 artar; 8'i görmek için aynı tuşa bir kez daha basman gerekir. 4, 2, 2 dizisi ← ile 4, 4 olur, 8 olmaz.",
+          "İki denemede de ilk iki yerde 4 görüyorsun. İlkinde ikisi birden yeni, puan 8. İkincisinde sağdaki 4 üst satırdan tek başına geldi, puan 4.",
         explain:
-          "Kod satırı gidilen yönün ucundan başlayarak tarar, ilk eş çifti birleştirir ve birleşen taşı o hamlede bir daha birleştirmez. Bu yüzden çiftler duvara yakın uçtan kurulur ve zincirleme birleşme bir sonraki hamleye kalır. Skor, oluşan taşların toplamı kadar artar: 4 + 4 = 8.",
+          "Yeni bir 4’ün iki kaynağı vardır. Yalnızca yeri değişen 4’ün tek kaynağı olur. Son tablo aynı görünse bile puanı belirlemek için hangi sayıların birleştiğini bilmelisin.",
       },
       {
         title: "On hamlede toplam ne kadar büyür?",
@@ -106,9 +119,9 @@ window.ACELYA_DIGEST["oyun-2048"] = {
   },
   wow: [
     {
-      title: "Bir hafta sonu, dört milyon ziyaretçi",
+      title: "Sekiz birim, üç farklı puan",
       body:
-        "Gabriele Cirulli 2048'i tek bir hafta sonunda, 'sıfırdan oyun yazabilir miyim' diye kendini sınamak için yazdı ve 9 Mart 2014'te MIT lisansıyla GitHub'a koydu. Bir haftadan kısa sürede dört milyondan fazla ziyaretçi geldi. Kod açık olduğu için kısa sürede sayısız türevi çıktı; Cirulli ise 'kendi icat etmediği bir fikirden' para kazanmak istemediğini söyledi.",
+        "Yeni rastgele taşı bir an için dışarıda bırak. 8 tek başına kayarsa 0, yan yana iki 4 birleşirse 8 puan getirir. 2, 2, 4 satırıysa 4 puan getirir. Üç başlangıcın toplamı da 8. Sence son görüntüde hangi iki denemeyi ayırt etmek güçleşir?",
     },
     {
       title: "Skorun tavanı: 3 932 156",
@@ -124,7 +137,7 @@ window.ACELYA_DIGEST["oyun-2048"] = {
   worked: {
     title: "2048'e giden yolun hesabı",
     prompt:
-      "Yeni taş %90 olasılıkla 2, %10 olasılıkla 4 olur. Birleşme, oluşan taş kadar puan getirir. Tek bir 2048 taşının puana katkısını hangi koşulda tam hesaplayabilirsin? Geçerli hamle başına gelen ortalama değerden kaç hamlelik bir ölçek bulursun?",
+      "Yeni taşın 2 olma olasılığı %90, 4 olma olasılığı %10. Masadaki bir 2048’in geçmişini ne kadar geriye doğru okuyabilirsin? Puanını tam belirlemek için hangi bilgiyi bilmen gerekir? Her geçerli hamlede eklenen değerin ortalamasından yararlanarak gereken hamle sayısını kabaca tahmin et.",
     steps: [
       "Puan bağıntısını kur. Yalnız 2'lerden yapılan 2<sup>k</sup> taşı için P(k) = 2·P(k−1) + 2<sup>k</sup>, P(1) = 0. Sırayla: P(2) = 4, P(3) = 16, P(4) = 48, P(5) = 128. Örüntü P(k) = (k − 1)·2<sup>k</sup>; denetle: 2·(k − 2)·2<sup>k−1</sup> + 2<sup>k</sup> = (k − 1)·2<sup>k</sup>.",
       "2048 = 2<sup>11</sup> için P(11) = 10 × 2048 = 20 480 puan. Bu, hiç 4 doğmadığı varsayımıyla taşın tek başına getirdiği puandır.",

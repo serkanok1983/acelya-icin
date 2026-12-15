@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Farmakokinetik: Bir İlaç Vücutta Nasıl Dağılır ve Nasıl Atılır</title>
-<meta name="description" content="Uydurma bir ilaçla farmakokinetiğin matematiği: emilim, dağılım, metabolizma ve atılım; yarılanma süresi, klerens, AUC, ağızdan alım, tekrarlı doz, kararlı durum, iki bölmeli model, doymuş atılım ve gürültülü veriden parametre kestirimi. Doz önerisi değildir.">
+<meta name="description" content="İki iz aynı hız sabitiyle azalıyor. Dört birime hangi anda geldiklerini bul. Aynı miktara ulaşmakla aynı oranda azalmanın farkını gör.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -103,11 +103,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="farmakokinetik">
 <main class="app-content">
 <h1>Farmakokinetik: Bir İlaç Vücutta Nasıl Dağılır ve Nasıl Atılır</h1>
-<p class="hint">Bir ilacın kandaki derişimi, birkaç basit varsayımdan çıkan üstel fonksiyonlarla şaşırtıcı ölçüde iyi anlatılır. Bu sayfada uydurma bir ilacın ("İlaç A") yolculuğunu modelle: her formülü kısaca türet, sayısal çözümle sına, gürültülü veriden parametre kestir, alıştırmalarla pekiştir. Sayfa hiçbir cevabını saklamaz ya da göndermez.</p>
+<p class="hint">Hangi anda yalnız bir iz dört birimin altındadır? İki eğride de aynı yarılanma kuralı geçerli. Miktarlar, kurgusal bir işareti izlemek için kullanılan soyut birimler.</p>
 <div class="fk-safe" id="safeNote" role="note">
 <p><strong>Bu bir doz önerisi değildir; ilaç kullanımı için hekime ya da eczacıya danışın.</strong> "İlaç A" uydurma bir ilaçtır; bu sayfadaki bütün parametreler, doz aralıkları ve "etkili aralık" bandı öğretim değeridir, hiçbir gerçek ilaca ait değildir.</p>
 <p>Sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun; acil durumda 112.</p>
 </div>
+
+<section class="fk-panel" id="iz-atolyesi" aria-labelledby="iz-baslik">
+<h2 id="iz-baslik">Aynı anda iki başlangıcı karşılaştır</h2>
+<div class="fk-field">
+  <label for="iz-sure">Geçen süre <output id="iz-an"></output></label>
+  <input id="iz-sure" type="range" min="0" max="4" step="0.25" value="0">
+</div>
+<div class="scene-examples">
+  <button type="button" class="app-btn-ghost" data-time="2">İki yarı ömür</button>
+  <button type="button" class="app-btn-ghost" data-time="3">Üç yarı ömür</button>
+</div>
+<div style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem">
+  <label for="iz-32">32 birim</label><progress id="iz-32" max="32" style="width:100%;min-width:0"></progress><span id="iz-32-deger"></span>
+  <label for="iz-16">16 birim</label><progress id="iz-16" max="32" style="width:100%;min-width:0;accent-color:#d49426"></progress><span id="iz-16-deger"></span>
+</div>
+<output id="iz-sonuc" aria-live="polite"></output>
+</section>
 
 <div class="fk-tabs" role="tablist" aria-label="Farmakokinetik bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · Yolculuk ve tek doz</button>
@@ -1003,6 +1020,30 @@ new ResizeObserver(schedule).observe(document.querySelector('.app-content'));
 new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 adme('A');t1();t2();t3();t4();t4m();t5();t6Load();t6Score();
 window.FarmakoUI=Object.freeze({tab});
+})();
+</script>
+<script>
+(() => {
+  const lab = document.getElementById("iz-atolyesi");
+  const result = lab.querySelector("#iz-sonuc");
+  const time = lab.querySelector("#iz-sure");
+  const fmt = value => value.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  function show() {
+    const t = Number(time.value), share = 2 ** -t;
+    lab.querySelector("#iz-an").textContent = fmt(t)+" yarı ömür";
+    for (const start of [32,16]) {
+      const bar = lab.querySelector("#iz-"+start), value = start*share;
+      bar.value = value;
+      bar.setAttribute("aria-valuetext",fmt(value)+" birim");
+      lab.querySelector("#iz-"+start+"-deger").textContent = fmt(value);
+    }
+    result.textContent = "İki başlangıçtan da %"+fmt(share*100)+" kaldı. " +
+      (t<2 ? "İki miktar da dört birimin üstünde." : t===2 ? "Küçük iz tam dört birimde." :
+       t<3 ? "Yalnız küçük iz dört birimin altında." : t===3 ? "Büyük iz tam dört birimde." : "İki miktar da dört birimin altında.");
+  }
+  time.addEventListener("input",show);
+  for (const button of lab.querySelectorAll("[data-time]")) button.onclick = () => {time.value=button.dataset.time; show();};
+  show();
 })();
 </script>
 </body>

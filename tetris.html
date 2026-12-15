@@ -7,7 +7,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-  <meta name="description" content="Yedi parça, on sütun, yirmi satır. Moskova'da bir araştırmacının boş vakit oyununun arkasında polyomino sayımı, dönme matrisleri, hafızasız bir zar ve bilgisayar biliminin en ünlü açık sorusu duruyor.">
+  <meta name="description" content="Parçayı çeyrek tur döndür. Dört kareden kaçının tabana değdiğini bul ve tek bir boşluğun satırın kaderini nasıl değiştirdiğini izle.">
     <title>Tetris</title>
     <style>
       * {
@@ -119,6 +119,12 @@
         aria-label="Tetris oyun alanı"
       ></canvas>
     </div>
+
+    <section class="lesson-measure" aria-labelledby="measureLabel">
+      <label id="measureLabel" for="measureSetting">Tabanda yan yana kaç yeri boş bırakalım?</label>
+      <input type="range" id="measureSetting" min="2" max="6" value="3">
+      <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+    </section>
 
     <script>
       const GAME_W = 480;
@@ -251,6 +257,22 @@
         for (let r = 0; r < rows; r++)
           for (let c = 0; c < cols; c++) out[c][rows - 1 - r] = m[r][c];
         return out;
+      }
+
+      // Animasyonun hesabını oyun durumunu değiştirmeden yeniden dene.
+      {
+        const setting = document.getElementById("measureSetting");
+        function measure() {
+          const open = Number(setting.value);
+          const footprint = rotate(SHAPES.L.m).at(-1).reduce((n,c) => n+c,0);
+          const empty = open - footprint;
+          const result = open + " boşluk · " + footprint + " kare indi · " + empty + " boşluk kaldı";
+          const reason = empty ? "Satır yerinde kaldı. Altta " + (COLS-empty) + ", üstte 2 kare sayarsın. Toplam " + (COLS-empty+2) + " kare." : "On karelik sıra silindi. Üstte kalan iki kare bir sıra aşağı indi.";
+          document.getElementById("measureValue").textContent = result;
+          document.getElementById("measureReason").textContent = reason;
+        }
+        setting.addEventListener("input", measure);
+        measure();
       }
 
       function collides(px, py, matrix) {

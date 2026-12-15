@@ -675,6 +675,12 @@
       context.innerHTML = question ? esc(remaining) : sanitize(d.hook);
       opening.append(context);
     }
+    const measure = game && native.querySelector(".lesson-measure");
+    if (measure) {
+      opening.append(measure);
+      // Ok tuşlarıyla ölçüyü değiştirirken oyun arka planda hamle yapmasın.
+      measure.addEventListener("keydown", event => event.stopPropagation());
+    }
     if (!game) {
       const start = document.createElement("h2");
       start.className = "lesson-action";

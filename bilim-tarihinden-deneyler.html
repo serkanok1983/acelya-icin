@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bilim Tarihinden Deneyler: Eratosthenes, Galileo, Kepler, Cavendish, Rømer</title>
-<meta name="description" content="Dünya'nın çevresi, t² yasası, Mars'ın elipsi, Dünya'nın yoğunluğu ve ışığın gecikmesi: beş ünlü ölçümü yeniden kur, ne ölçüldüğünü ve bunu bugün hangi belgelerden bildiğimizi gör.">
+<meta name="description" content="Terazinin ilk dönüşünü yakala. Bir gölgeden Dünya’nın çevresine, salınan bir çubuktan Dünya’nın yoğunluğuna giderken hangi bilgiyi eklediğini bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -81,7 +81,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="bilim-tarihinden-deneyler">
 <main class="app-content">
 <h1>Bilim Tarihinden Deneyler</h1>
-<p class="hint">Ünlü sonuçların arkasında belirli aletler, belirli varsayımlar ve ölçme hataları vardır. Bu sayfada beş tarihî deneyi yeniden kuruyorsun: her birinde ne ölçüldüğünü, neyin ölçülemediğini, sonucun bugünkü değerden ne kadar uzak olduğunu ve bütün bunları tarihçilerin hangi belgelerden bildiğini görüyorsun. Benzetimlerdeki "gözlemler" öğretim amaçlı üretilmiştir; tarihî sayılar yalnız kaynaklarıyla birlikte verilir.</p>
+<p class="hint">Beş deneyden birini seç ya da animasyondaki teraziyi burada yeniden kur. Aşağıdaki iki düğme teraziyi sıfırlar ve 225. saniyede durdurur. Başlangıçta çubuk hareketsizdir.</p>
+<div class="bt-row" role="group" aria-label="Terazinin ilk dönüşünü karşılaştır">
+  <button class="app-btn-ghost" type="button" data-cav-position="-1">Birinci konum · B</button>
+  <button class="app-btn-ghost" type="button" data-cav-position="1">Ters konum · A</button>
+</div>
 
 <div class="bt-tabs" role="tablist" aria-label="Tarihî deneyler">
 <button type="button" class="app-btn-ghost" id="tab-era" role="tab" aria-controls="panel-era" aria-selected="true" tabindex="0">01 · Eratosthenes: Dünya'nın çevresi</button>
@@ -241,12 +245,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <section id="panel-cav" role="tabpanel" aria-labelledby="tab-cav" hidden>
 <div class="bt-lead"><div>
 <p>John Michell bir burulma terazisi tasarladı, ama deneyi bitiremeden 1793'te öldü. Henry Cavendish düzeneği yeniden kurdu ve 1797–98'de bir kulübenin içinde, dışarıdan teleskopla izleyerek çalıştırdı. 1,8 m'lik ahşap bir çubuğun uçlarında 0,73 kg'lık iki küçük kurşun küre, yakınlarında 158 kg'lık iki büyük kurşun küre vardı. Büyük kürelerin çekimi çubuğu çok az döndürür; tel geri burar; çubuk dakikalarca salınır.</p>
-<p>Cavendish'in amacı Dünya'nın ortalama yoğunluğunu bulmaktı. Sonucunu G cinsinden vermedi; bugün onun verisinden G'ye çeviriyoruz. Burada sen gözlemcisin: büyük küreleri bir yana getir, salınımın uç noktalarını kaydet, sonra öbür yana çevir.</p>
+<p>Cavendish Dünya’nın ortalama yoğunluğunu araştırıyordu. Biz de önce bir uzunluk okuyacağız. Sağ uç, yatay başlangıç çizgisinin ne kadar üstüne ya da altına gitti? Çubuğun geri döndüğü noktayı yeni denge konumuyla karıştırma. Dengeyi bulmak için birkaç dönüşü izlemek gerekiyor.</p>
 </div>
 <dl class="bt-facts"><dt>Ölçülen</dt><dd>Salınım periyodu ve büyük küreler bir yandan öbür yana getirildiğinde denge konumunun kayması</dd><dt>Alet</dt><dd>Burulma terazisi, teleskop, çubuk ucunda 0,01 inçten iyi okuyan verniye</dd><dt>Sonuç</dt><dd>Dünya'nın yoğunluğu suyun 5,448 ± 0,033 katı; makalede bir hesap hatası yüzünden 5,48</dd><dt>Belge durumu</dt><dd><i>Philosophical Transactions</i> 1798; ölçüm tabloları makalede yayımlandı</dd></dl>
 </div>
 <div class="bt-grid"><div>
-<div class="bt-plate"><h2>Burulma terazisi (üstten, dönme büyütülmüş)</h2><canvas class="bt-canvas" id="cavCanvas" role="img" aria-label="Üstten burulma terazisi: çubuk, küçük ve büyük küreler, çubuk ucundaki ölçek"></canvas><p class="bt-caption" id="cavCap"></p></div>
+<div class="bt-plate"><h2>Burulma terazisi (üstten, dönme büyütülmüş)</h2><canvas class="bt-canvas" id="cavCanvas" tabindex="-1" aria-describedby="cavCap" style="scroll-margin-top:calc(var(--topbar-h) + 28px)" role="img" aria-label="Üstten burulma terazisi: çubuk, küçük ve büyük küreler, çubuk ucundaki ölçek"></canvas><p class="bt-caption" id="cavCap"></p></div>
 <div class="bt-stats" aria-live="polite">
 <div class="bt-stat"><small>Ölçülen periyot</small><strong id="cavT"></strong><em id="cavTE"></em></div>
 <div class="bt-stat"><small>Denge, A konumu</small><strong id="cavEqA"></strong><em id="cavEqAE"></em></div>
@@ -275,10 +279,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="bt-myth"><strong>Yaygın yanlış: "Cavendish G'yi ölçtü."</strong> Makalenin başlığı ve amacı Dünya'nın yoğunluğudur. Cavendish bir G değeri yazmadı; onun verisinden bugünkü birimlerle hesaplanan değer yaklaşık 6,74 × 10⁻¹¹ m³ kg⁻¹ s⁻²'dir, CODATA değerinden yaklaşık 1 % büyük.</div>
 <div class="bt-bottom">
 <article><h2>Neden bu kadar zor?</h2><p class="bt-note">Bir büyük küre ile yanındaki küçük küre arasındaki çekim, Newton yasasıyla (158 kg, 0,73 kg, merkezler arası 225 mm) yaklaşık 1,5 × 10⁻⁷ N'dur: 0,016 mg'lık bir kütlenin ağırlığı kadar, küçük kürenin kendi ağırlığının kabaca 47 milyonda biri. Bu kadar küçük bir kuvveti hava akımları bile bastırabilir; Cavendish düzeneği kapalı bir kulübeye koydu, küreleri dışarıdan döndürdü, çubuğu teleskopla okudu. Bu sekmede çubuk ucunun gerçek yer değiştirmesi bir milimetre kadardır.</p></article>
-<article><h2>Nasıl karşılandı?</h2><p class="bt-note">Makalede yazan değer 5,48'di. 1821'de Francis Baily, Cavendish'in tablolarında bir aritmetik hata buldu: ölçümlerin kendisi 5,448 ± 0,033 veriyordu. Bugünkü ortalama yoğunluk 5,513 g/cm³'tür (NASA). Yani Cavendish'in asıl sonucu yaklaşık 1 % içinde doğruydu.</p></article>
+<article><h2>İki sayı neden farklı?</h2><p class="bt-note">Cavendish, Dünya’nın ortalama yoğunluğunu suyun yoğunluğunun 5,48 katı olarak yayımladı. Francis Baily hesap hatasını düzelttiğinde aynı tablodan 5,448 çıktı. Makalede ne yazdığını sorarsan ilk sayıyı, ölçümlerin düzeltilmiş ortalamasını sorarsan ikincisini aktarırsın. NASA’nın verdiği ortalama Dünya yoğunluğu 5,513 g/cm³.</p></article>
 <article><h2>G bugün</h2><p class="bt-note">CODATA 2022 önerisi G = 6,674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²; bağıl belirsizlik 2,2 × 10⁻⁵. Temel sabitler arasında en az kesinlikle bilinenidir.</p></article>
 </div>
 <ul class="bt-src">
+<li><a href="https://www.jstor.org/stable/106988">Henry Cavendish’in 1798 tarihli makalesi</a> · <a href="https://www.e-rara.ch/download/pdf/18235575.pdf#page=39">The History of the Royal Society, s. 223, dipnot 35</a> ve <a href="https://www.e-rara.ch/download/pdf/18235575.pdf#page=42">s. 226’daki düzeltilmiş değer</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Cavendish_experiment">Wikipedia: Cavendish experiment</a> (Michell, ölçüler, periyotlar, teleskop ve verniye, 5,448 ± 0,033 ve 5,48, Baily 1821, örtük G, formüller)</li>
 <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?bg">NIST CODATA 2022: Newtonian constant of gravitation</a></li>
 <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA NSSDC: Earth Fact Sheet</a> (ortalama yoğunluk 5513 kg/m³, ortalama yarıçap 6371,0 km, standart g)</li>
@@ -934,15 +939,15 @@ function cavUpdate() {
   put('cavTheta', R.theta !== null ? sci(R.theta, 3) + ' rad' : '—'); put('cavThetaE', 'model ' + sci(th, 3) + ' rad = ' + fmt(th * 180 / Math.PI, 4) + '°');
   if (R.G !== null) {
     put('cavG', sci(R.G, 3) + ' m³ kg⁻¹ s⁻²'); put('cavGE', 'CODATA 2022: 6,674 × 10⁻¹¹; fark ' + pctS((R.G / K.CAV.G - 1) * 100));
-    put('cavRho', R.rho ? fmt(R.rho / 1000, 3) + ' g/cm³' : '—'); put('cavRhoE', 'Cavendish 5,448; bugün 5,513; fark ' + (R.rho ? pctS((R.rho / K.CAV.RHO_NOW - 1) * 100) : '—'));
-  } else { put('cavG', '—'); put('cavGE', 'A ve B dengelerinin ikisi de gerekir'); put('cavRho', '—'); put('cavRhoE', 'Cavendish 5,448 (makalede 5,48)'); }
+    put('cavRho', R.rho ? fmt(R.rho / 1000, 3) + ' g/cm³' : '—'); put('cavRhoE', 'düzeltilmiş değer 5,448; bugün 5,513; fark ' + (R.rho ? pctS((R.rho / K.CAV.RHO_NOW - 1) * 100) : '—'));
+  } else { put('cavG', '—'); put('cavGE', 'A ve B dengelerinin ikisi de gerekir'); put('cavRho', '—'); put('cavRhoE', 'düzeltilmiş değer 5,448 (makalede 5,48)'); }
   let msg;
   if (cav.pos === 0) msg = 'Büyük küreler nötr konumda; çubuk durgun. "A konumuna" ile küreleri küçük kürelerin yanına getir: çekim çubuğu döndürür ve çubuk yeni denge çevresinde salınmaya başlar.';
   else if (R.eA === null || R.eB === null) msg = (R.eA === null && R.eB === null ? 'Uç noktalar kaydediliyor. ' : '') + 'Her konumda en az üç uç nokta kaydet (yaklaşık bir buçuk periyot), sonra küreleri öbür konuma çevir. Denge, ardışık üç uç noktadan bulunur; sönüm yüzünden tek uç noktayla yetinilemez.';
   else if (R.theta <= 0) msg = 'A ve B dengeleri arasında anlamlı bir kayma okunamadı (ölçek bölmesi ' + fmt(K.CAV.READ * 1000, 3) + ' mm). Kütleyi artır ya da uzaklığı azalt.';
   else { const e = (R.G / K.CAV.G - 1) * 100; msg = 'Kayma ' + mm(R.eA - R.eB) + ', yani ' + fmt((R.eA - R.eB) / K.CAV.READ, 1) + ' ölçek bölmesi. Buradan G = ' + sci(R.G, 3) + ' (' + pctS(e) + '), Dünya\'nın yoğunluğu ' + fmt(R.rho / 1000, 3) + ' g/cm³. ' + (Math.abs(e) > 2 ? 'Okuma çözünürlüğü kaymanın birkaç bölmesi kadar olduğundan sonuç birkaç yüzde oynar; daha çok uç nokta kaydet ya da konumu birkaç kez değiştir.' : 'Cavendish\'in yaklaşık 1 %\'lik doğruluğuyla aynı düzeyde.'); }
   put('cavStatus', msg);
-  put('cavCap', 'Çubuğun dönmesi 30 kat büyütülmüştür. Zaman: ' + fmt(cav.t / 60, 1) + ' dk' + (cav.running ? '' : ' (duraklatıldı)') + '. Çubuk ucunun gerçek yer değiştirmesi: ' + mm(cav.osc.at(cav.t) * c.L / 2) + '.');
+  put('cavCap', 'Çubuğun dönmesi 30 kat büyütülmüştür. Zaman: ' + fmt(cav.t / 60, 1) + ' dk' + (cav.running ? '' : ' (duraklatıldı)') + '. Sağ ucun modeldeki kayması: ' + mm(cav.osc.at(cav.t) * c.L / 2) + '.');
   put('cavRun', cav.running ? 'Duraklat' : 'Devam et'); $('cavRun').setAttribute('aria-pressed', String(!cav.running));
   $('cavA').disabled = cav.pos === 1; $('cavB').disabled = cav.pos === -1;
   cavDraw(); cavChart(R);
@@ -978,6 +983,20 @@ $('cavA').onclick = () => cavMove(1); $('cavB').onclick = () => cavMove(-1); $('
 ['cavM', 'cavR'].forEach((id) => $(id).addEventListener('input', cavStart));
 ['cavWire', 'cavSeed'].forEach((id) => $(id).addEventListener('change', cavStart));
 $('cavReset').onclick = cavReset;
+// Her iki örneği de durgun bir çubukla başlat. Sonraki hareket için
+// laboratuvarın kendi çözümünü ve kayıtlarını kullanmaya devam et.
+for (const button of document.querySelectorAll('[data-cav-position]')) {
+  button.addEventListener('click', () => {
+    $('tab-cav').click();
+    cavReset();
+    cav.running = false;
+    cavMove(Number(button.dataset.cavPosition));
+    for (let sec = 0; sec < 225; sec++) cavAdvance(1);
+    cavUpdate();
+    $('cavCanvas').focus({preventScroll:true});
+    $('cavCanvas').scrollIntoView({block:'start'});
+  });
+}
 
 /* ══════════ 5 · RØMER ══════════ */
 const ROM_DEF = { romTauIn: '0', romDay: '60', romNoise: '1', romSeed: '1' };
