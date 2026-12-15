@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Elektromanyetik İndüksiyon: Faraday Yasası, Lenz Kuralı ve Güç</title>
-  <meta name="description" content="Mıknatıs bobinin en yakınında, ibre sıfırda. Mıknatısı geri çektiğinde ne değişiyor? Akı eğrisinin eğiminden akımın yönünü oku.">
+  <meta name="description" content="Mıknatıs bobine en yakın konumdayken ibre neden sıfırda? Akının değişimini izle. Aynı yükün daha kısa sürede geçmesi için nelerin değiştiğini ölç.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -41,6 +41,15 @@
     }
   </style>
   <script src="shared/app.js"></script>
+  <style>
+    #aki-darbesi svg { display:block; width:100%; max-width:29rem; height:auto; margin:.8rem auto; background:#0d2030; border-radius:1rem; }
+    #aki-darbesi label { display:flex; align-items:center; gap:.5rem; font-weight:600; line-height:1.4; }
+    #aki-darbesi label span { margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    #aki-darbesi input[type="range"] { display:block; width:100%; min-height:44px; margin:0; touch-action:pan-y; }
+    #aki-darbesi label:has(input) { min-height:44px; cursor:pointer; }
+    #aki-darbesi input[type="checkbox"] { min-width:1.25rem; height:1.25rem; }
+    #aki-darbesi output { display:block; margin:.5rem 0; line-height:1.6; font-variant-numeric:tabular-nums; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -49,8 +58,36 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Elektromanyetik İndüksiyon: Faraday Yasası, Lenz Kuralı ve Güç</h1>
-      <p>Mıknatısı durdurunca sıfıra gelen ibreyi hatırla. Şimdi çerçeve hareket ederken de akımın kesilebildiği bir aralık bul. Akı grafiğindeki hangi ayrıntı iki durumu birbirine bağlıyor?</p>
+      <p>Mıknatısı durdurunca ibre ortada kalıyor. Çerçeve hareket ederken de aynı şey olabilir mi? Akının zamanla nasıl değiştiğini izle.</p>
     </header>
+    <section class="lesson-explanation" id="aki-darbesi" data-after-concepts aria-labelledby="aki-darbesi-baslik">
+      <h3 id="aki-darbesi-baslik">Aynı miktarda yük daha kısa sürede geçebilir mi?</h3>
+      <p>Direnci 2 Ω olan tek sarımlı çerçeve sabit hızla düzgün alana girerken akı 0’dan 30 mWb’ye yükseliyor. Geçişi 150 milisaniyeden 75 milisaniyeye indir. Akım grafiğindeki boyalı dikdörtgenin eni, yüksekliği ve alanı nasıl değişiyor?</p>
+      <svg viewBox="0 0 320 218" aria-hidden="true">
+        <defs>
+          <pattern id="yuk-tarama" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#70f5d0" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <g stroke="#658399" stroke-width="1.2" fill="none">
+          <path d="M48 31V78H296M48 101V188M48 144H296"/>
+          <path d="M48 35H296M48 103H296M48 185H296" stroke-dasharray="2 4"/>
+        </g>
+        <g font-size="14" fill="#dbedfc">
+          <text x="48" y="21" fill="#ffce8a">Akı (mWb)</text><text x="48" y="97" fill="#75f1d5">Akım (A)</text>
+          <g text-anchor="end"><text x="40" y="40">30</text><text x="40" y="82">0</text><text x="40" y="108">0,2</text><text x="40" y="149">0</text><text x="40" y="190">−0,2</text></g>
+          <g text-anchor="middle"><text x="48" y="207">0</text><text x="108" y="207">75</text><text x="168" y="207">150</text><text x="228" y="207">225</text><text x="283" y="207">300 ms</text></g>
+        </g>
+        <path id="darbe-bitisi" fill="none" stroke="#dceefe" stroke-dasharray="4 4"/>
+        <path id="darbe-aki" fill="none" stroke="#ffbf67" stroke-width="3"/>
+        <rect id="darbe-alan" x="48" fill="url(#yuk-tarama)" stroke="#78ffe1" stroke-width="2"/>
+      </svg>
+      <label for="gecis-suresi">Geçiş süresi <span id="darbe-olcu"></span></label>
+      <input id="gecis-suresi" type="range" min="75" max="300" step="15" value="150">
+      <label for="darbe-cikis"><input id="darbe-cikis" type="checkbox"> Çerçeveyi alandan çıkar</label>
+      <output id="darbe-sonuc" for="gecis-suresi darbe-cikis"></output>
+      <p>Saat yönünü pozitif seçtik. Boyalı bölgenin hangi tarafta olduğu akımın yönünü, alanı ise geçen yükün büyüklüğünü gösteriyor. Bu ideal modelde akım, geçiş biter bitmez kesiliyor.</p>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#cerceve">Manyetik bölgeye giren ve çıkan çerçeve</a>
       <a href="#cerceve-akisi-atolyesi">Tahmin atölyesi</a>
@@ -61,7 +98,7 @@
 
     <section id="cerceve" class="lesson-lab" aria-labelledby="cerceve-title">
       <h2 id="cerceve-title">Manyetik bölgeye giren ve çıkan iletken çerçeve</h2>
-      <p>Genişliği d = 0,30 m olan dikdörtgen iletken çerçeve, genişliği W = 0,60 m olan düzgün manyetik alan bölgesinden (sayfa içine doğru ×) sabit v süratiyle sağa çekiliyor. Ön kenar konumu x sürgüsünü 0 ile 0,90 m arasında kaydırarak giriş, tam içeride kalış ve çıkış evrelerini karşılaştırın.</p>
+      <p>Sağa çektiğin çerçeve 0,30 m, alan bölgesi 0,60 m genişliğinde. Çarpılar, manyetik alanın sayfanın içine yöneldiğini gösteriyor. Ön kenarı önce 0,15 m, sonra 0,45 m ve 0,75 m konumuna getir. Hangi iki konumda akı eşitken akım ters yönde?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -126,7 +163,7 @@
 
     <section class="workshop-response" id="cerceve-akisi-atolyesi" data-lesson-workshop aria-labelledby="cerceve-akisi-baslik">
       <h2 id="cerceve-akisi-baslik">Akı en büyükken akım ne olur, çekme hızı ikiye katlanınca ısınma gücü kaç kat artar?</h2>
-      <p>Yüksekliği h = 0,20 m, genişliği d = 0,30 m ve toplam direnci R = 2,0 Ω olan dikdörtgen iletken çerçeve, W = 0,60 m genişliğindeki düzgün B = 0,50 T manyetik alan bölgesinden sabit süratle geçiriliyor. İlk soru: çerçeve tamamen alanın içindeyken (0,30 m &lt; x &lt; 0,60 m) 2,0 m/s hızla ilerlerken çerçeveden geçen manyetik akı en büyük değerindedir (0,030 Wb); indüksiyon akımına ne olur? İkinci soru: ön kenar alana girerken çekme hızı 2,0 m/s değerinden 4,0 m/s değerine iki katına çıkarılırsa dirençteki ısınma gücü (I²R) kaç katına çıkar?</p>
+      <p>Çerçeve 20 cm yüksekliğinde, 30 cm genişliğinde. Direnci 2 Ω. Onu 60 cm genişliğindeki düzgün alan bölgesinden geçiriyorsun. Manyetik alan 0,50 T. Önce tamamının içeride olduğu anı düşün. Sonra ilk giriş anına dönüp sürati iki katına çıkar.</p>
       <form>
         <label for="atolye-iceride">Çerçeve tamamen manyetik alanın içindeyken (0,30 m &lt; x &lt; 0,60 m) indüksiyon akımı nasıl davranır?</label>
         <select id="atolye-iceride" name="iceride" data-answer-label="Çerçeve tamamen alanın içindeyken akım" required>
@@ -157,7 +194,7 @@
 
     <section id="lenz-guc" class="lesson-lab" aria-labelledby="lenz-guc-title">
       <h2 id="lenz-guc-title">Lenz kuvveti ve mekanik iş–Joule ısısı bütçesi</h2>
-      <p>Boyu L olan iletken çubuk (veya alana giren çerçevenin ön kenarı), R dirençli ray devresi üzerinde B manyetik alanı içinde sabit v süratiyle çekiliyor. İndüklenen akım I = BLv/R, harekete zıt yönlü F<sub>manyetik</sub> = ILB = B²L²v/R fren kuvveti doğurur. Sabit hız için dış çekme gücünün P<sub>mek</sub> = F<sub>dış</sub>·v elektriksel ısınma gücüne P<sub>ısıtma</sub> = I²R bire bir eşit olduğunu ve P ∝ v² ile P ∝ B² ölçeklenmesini sınayın.</p>
+      <p>Bu kez raylar üzerinde kayan çubuğu sabit süratle çekiyorsun. Çubuğun boyu L, devrenin direnci R. Çekme süratini artırırken kuvvet ve güçteki artışları karşılaştır. Isınma için gereken enerjiyi kim sağlıyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -213,7 +250,7 @@
 
     <section id="jenerator" class="lesson-lab" aria-labelledby="jenerator-title">
       <h2 id="jenerator-title">Dönen sarım ve alternatif EMK üretimi</h2>
-      <p>Alanı A = 0,04 m² olan N sarımlı bobin, düzgün B manyetik alanı içinde f frekansıyla dönüyor. Toplam akı bağı Φ(t) = NBA cos(2πft) iken indüklenen gerilim ℰ(t) = 2πfNBA sin(2πft) olur. Anlık dönme açısı θ sürgüsüyle akı sıfırdan geçerken EMK'nin neden tepe yaptığını gözlemleyin.</p>
+      <p>Düzgün alanın içinde dönen bobinin her sarımının alanı 0,04 m². θ, sarıma dik doğrultu ile manyetik alan arasındaki açı. Önce 0°, sonra 90° seç. Hangisinde bobinin akı bağı, hangisinde gerilimin büyüklüğü en yüksek?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -269,19 +306,19 @@
 
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
-      <h3>Akının kendisi değil, akının değişim hızı</h3>
-      <p>Bir yüzeyden geçen manyetik akı Φ<sub>B</sub> = ∫ B·dA yüzey içindeki alan çizgisi sayısının ölçüsüdür; ancak Faraday yasası ℰ = −dΦ<sub>B</sub>/dt bağıntısıyla yalnızca bu akının zamana göre türevine bakar. Dikdörtgen çerçeve W = 0,60 m genişliğindeki bölgenin bütünüyle içindeyken (0,30 m ≤ x ≤ 0,60 m) akı B·h·d tepe değerindedir, fakat çerçeveye giren yeni alan çizgisi kadar çıkan çizgi de yoktur. Aynı sonucu yük taşıyıcılarına etkiyen Lorentz kuvvetinden de okuyabilirsiniz: sağ ve sol düşey kenarlar aynı B alanında aynı v hızıyla ilerlediğinden iki kenarda da yukarı yönlü eşit Bhv hareket EMK'si oluşur ve kapalı çevrim boyunca net EMK sıfırlanır.</p>
-      <h3>Lenz kuralı ve enerji korunumu</h3>
-      <p>Faraday yasasındaki eksi işareti (Lenz kuralı), indüksiyon akımının kendisini doğuran akı değişimine karşı koyacak yönde manyetik alan ürettiğini söyler. İletken çubuk sağa çekilirken indüksiyon akımı saat yönünün tersine dolaşır ve çubuk üzerinde sola doğru F<sub>manyetik</sub> = ILB = B²L²v/R fren kuvveti oluşturur. İşaret ters olsaydı küçük bir itmeyle başlayan çubuk hem kendi kendini hızlandırır hem de R direncini ısıtarak yoktan enerji üretirdi. Gerçekte sabit v süratini korumak için dışarıdan uygulanan P<sub>mek</sub> = F<sub>dış</sub>·v = B²L²v²/R mekanik gücü, dirençte birim zamanda açığa çıkan I²R Joule ısısına tam eşittir.</p>
-      <h3>Dönen sarımda çeyrek periyotluk faz kayması ve etkin değer</h3>
-      <p>Sarım düzlemi alan çizgilerine dikken (θ = 0°) içinden geçen akı en büyüktür (Φ<sub>tepe</sub> = NBA), fakat kenar telleri o an alan çizgilerine paralel hareket ettiği için cos(ωt) eğrisinin eğimi sıfırdır ve ℰ = 0 V olur. Çeyrek tur sonra (θ = 90°) sarım düzlemi alana paraleldir; içinden geçen anlık akı sıfırdır ama kenar telleri alan çizgilerini dik keser ve akı en dik eğimle işaret değiştirir, dolayısıyla ℰ<sub>tepe</sub> = 2πfNBA tepe değerine ulaşır. Bir tam periyotta sin²(ωt) ortalaması 1/2 olduğundan aynı dirençte aynı ortalama ısıyı üreten doğru gerilim eşdeğeri ℰ<sub>etkin</sub> = ℰ<sub>tepe</sub>/√2 olur.</p>
+      <h3>İşareti seç, sonra yönü bul</h3>
+      <p>Sağ elinin başparmağını sayfanın içine doğru uzattığını düşün. Kıvrılan parmakların saat yönünü gösterir. Bu yönde dolaşımı pozitif sayarsan artan içe dönük akı negatif bir gerilim doğurur ve akım saatin tersine akar.</p>
+      <h3>Frenleme iki kez ortaya çıkar</h3>
+      <p>Çerçeve girerken sağdaki dik kenar, çıkarken soldaki dik kenar alanın içindedir. Akımın dolaşımı tersine dönse de her iki durumda alan içinde kalan dik kenardan yukarı doğru akım geçer. Manyetik kuvvet bu iki durumda da sola yönelir.</p>
+      <h3>Bir devirde ortalama gerilim neden yetmez?</h3>
+      <p>İkinci yarım devirde gerilim işaret değiştirir. Tam devirde ortalama gerilim sıfır olur. Oysa ısınma, gerilimin karesine bağlıdır. Sinüs biçimindeki gerilimin etkin değeri, tepe değerinin √2’ye bölümüdür. Aynı dirençte bu değerdeki sabit gerilimle eşit ortalama ısınma elde edilir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>Çerçeve alandan çıkarken akım yön değiştirir; peki manyetik kuvvet neden yine sola (harekete zıt) yönelir?</summary>
-        <p>Çıkışta ön kenar artık alan dışındadır; manyetik kuvvet yalnızca hâlâ alan içinde kalan sol (arka) kenara etkir. Akım saat yönüne döndüğü için sol kenardan yukarı doğru geçer ve sayfa içine bakan B alanında I(L × B) kuvveti yine sola, yani çerçevenin alandan çıkışını frenleyecek yöne işaret eder.</p>
+        <summary>Çerçeve alandan çıkarken akım yön değiştiriyor. Manyetik kuvvet neden yine sola (harekete zıt) yönelir?</summary>
+        <p>Çıkışta ön kenar artık alanın dışında. Üst ve alt kenarlardaki kuvvetler birbirini dengeler. Geriye arka kenardaki kuvvet kalır. Akım saat yönüne döndüğü için sol kenardan yukarı doğru geçer ve sayfa içine bakan B alanında I(L × B) kuvveti yine sola, yani çerçevenin alandan çıkışını frenleyecek yöne işaret eder.</p>
       </details>
       <details class="lesson-question">
         <summary>Jeneratörde yalnızca dönme frekansı f = 10 Hz değerinden 30 Hz değerine üç katına çıkarılırsa tepe akı bağı ve tepe EMK nasıl değişir?</summary>
@@ -293,7 +330,7 @@
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="manyetik-alan.html">Manyetik Alan Laboratuvarı: Akımdan Alana, Alandan Akıma</a></li>
@@ -302,6 +339,9 @@
         <li><a href="maxwell-denklemleri-ve-alanlar.html">Maxwell Denklemleri ve Alanlar: Akı, Dolaşım ve Işık</a></li>
         <li><a href="onsart.html#temel-fizik">Önşart · Temel Fizik Dizisi</a></li>
       </ul>
+    </section>
+
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law">OpenStax · University Physics Volume 2, Bölüm 13: Elektromanyetik İndüksiyon</a></li>
@@ -1003,7 +1043,7 @@
       },
     });
 
-    new ResizeObserver(drawCerceveEmkCanvas).observe(cerceveEmkCanvas);
+    window.AcelyaLessonLab.observeDrawing(drawCerceveEmkCanvas, cerceveEmkCanvas);
     new MutationObserver(drawCerceveEmkCanvas).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
@@ -1071,6 +1111,35 @@
         }
       });
     }
+  </script>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const duration = byId("gecis-suresi");
+      const leaving = byId("darbe-cikis");
+      function draw() {
+        const ms = duration.valueAsNumber;
+        const out = leaving.checked;
+        const change = window.LessonModel.fluxAtPosition(0.45) * (out ? -1 : 1);
+        const current = -change / (ms / 1000) / 2;
+        const height = Math.abs(current) * 205;
+        const width = ms * 0.8;
+        const pulse = byId("darbe-alan");
+        pulse.setAttribute("y", out ? 144 - height : 144);
+        pulse.setAttribute("height", height);
+        pulse.setAttribute("width", width);
+        byId("darbe-aki").setAttribute("d", `M48 ${out ? 35 : 78}L${48 + width} ${out ? 78 : 35}H296`);
+        byId("darbe-bitisi").setAttribute("d", `M${48 + width} 27V192`);
+        byId("darbe-olcu").textContent = ms + " ms";
+        const amps = Math.abs(current).toLocaleString("tr-TR", {minimumFractionDigits: 2, maximumFractionDigits: 4});
+        const charge = Math.round(ms * Math.abs(current));
+        byId("darbe-sonuc").textContent = `Akım ${out ? "+" : "−"}${amps} A, ${out ? "saat yönünde" : "saat yönünün tersinde"}. Geçen yükün büyüklüğü ${charge} mC. ` +
+          (ms === 150 ? "Şimdi süreyi değiştir." : ms < 150 ? "Daha dar ve yüksek bir dikdörtgen, aynı alan." : "Daha geniş ve alçak bir dikdörtgen, aynı alan.");
+      }
+      duration.addEventListener("input", draw);
+      leaving.addEventListener("change", draw);
+      draw();
+    })();
   </script>
 </body>
 </html>

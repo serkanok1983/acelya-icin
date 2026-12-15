@@ -163,7 +163,7 @@
     [
       ["İbreyi izle", "Göstergenin bağlantılarını sabit tut. Mıknatıs yaklaşırken ibrenin hangi yana saptığını ve akı eğrisinin hangi yöne eğildiğini birlikte izle."],
       ["İki saniye bekle", "Üstteki iz yataylaşınca alttaki çizginin yüksekliğini oku. Mıknatıs hâlâ çok yakın. Sıfıra dönen büyüklük hangisi?"],
-      ["İlk yolu geri al", "Geri çekilirken ibrenin ters yöne saptığı anı bul. Önceki sapmayla karşılaştır. Yalnız kutbu değiştirip hareketi tekrarlarsan bu iki iz nasıl değişir?"],
+      ["İlk yolu geri al", "İbre ters yöne sapınca renkli alan sıfır çizgisinin öbür yanında büyüyor. İki hareket aynı hızla yapıldı. Alanların büyüklükleri nasıl karşılaştırılır?"],
     ],
     (p, t) => {
       // Sağa doğru akı pozitif. Dirençli devrede öz indüksiyonu ihmal ediyoruz.
@@ -199,6 +199,8 @@
       p.text(199, 246, "0", 19);
       p.line(199, 312, 199+47*Math.sin(angle), 312-47*Math.cos(angle), sea, 5);
       p.dot(199, 312, 7, white);
+      p.text(153, 329, "−", 22, sky);
+      p.text(245, 329, "+", 22, sea);
       p.text(199, 368, Math.abs(angle)<1e-7 ? "İbre ortada" : angle>0 ? "Sağa sapıyor" : "Sola sapıyor", 22, sea);
       p.box(377, 12, 405, 369, "#10202b8c", dim, 14);
       const X = u => 410+342*u;
@@ -213,6 +215,21 @@
         p.text(580, y-71, name, 22, shade);
         p.line(399, y, 763, y, faint, 2);
         const Y = u => y-scale*f(u);
+        if (f === current) {
+          // İki akım darbesini kendi sıfır çizgilerine kadar doldur.
+          for (const start of [0, 2/3]) {
+            if (t <= start) continue;
+            const end = Math.min(t, start + 1/3);
+            const side = current(start + 1/6) > 0 ? sea : sky;
+            const points = seq(49).map(j => {
+              const u = mix(start, end, j / 48);
+              return [X(u), Y(u)];
+            });
+            p.path([[X(start), y], ...points, [X(end), y]], null, 0, side + "50");
+          }
+          p.text(392, y - 22, "+", 21, sea);
+          p.text(392, y + 22, "−", 21, sky);
+        }
         p.trace(u => [X(u), Y(u)], 0, t, shade, 4, 128);
         p.dot(X(t), Y(t), 6, shade);
       }

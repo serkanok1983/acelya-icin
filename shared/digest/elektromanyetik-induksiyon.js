@@ -1,22 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["elektromanyetik-induksiyon"] = {
-  slug: "elektromanyetik-induksiyon",
-  title: "Elektromanyetik İndüksiyon: Değişen Akının Doğurduğu Akım",
-  field: "Fizik",
-  level: "Lise–Lisans",
-  minutes: 35,
-  tagline:
-    "Mıknatıs bobinin en yakınında, ibre sıfırda. Mıknatısı geri çektiğinde ne değişiyor? Akı eğrisinin eğiminden akımın yönünü oku.",
-  hook:
-    "Mıknatısı bobine doğru götürünce ibre bir yana sapıyor. En yakın konumda iki saniye bekliyorsun. İbreyi hâlâ o yanda tutan bir etki var mı? Mıknatısı bir an gözden kaybetsen, yalnız ibrenin kaydından ne zaman durduğunu bulabilir misin?",
-  predict: "Bağlantılar sabitken mıknatısın yaklaşması, durması ve geri çekilmesi ibrede nasıl bir iz bırakır? Kutbu çevirince bu izde ne değişir?",
-  transfer: {
-    prompt: "Bir mıknatısı hızla bir bobine yaklaştırıp tam ortasında durduruyorsun. Gerilim ölçer, mıknatıs durduktan sonra niçin sıfıra döner?",
-    answer: "Mıknatıs yaklaşırken bobinin sarımlarından geçen manyetik akı değişir. Mıknatıs ve bobin hareketsiz kaldığında akı büyük olsa bile artık değişmez. İndüklenen gerilimi belirleyen, akının zamana göre değişim hızıdır."
+  "slug": "elektromanyetik-induksiyon",
+  "title": "Elektromanyetik İndüksiyon: Değişen Akının Doğurduğu Akım",
+  "field": "Fizik",
+  "level": "Lise–Lisans",
+  "minutes": 35,
+  "tagline": "Mıknatıs bobine en yakın konumdayken ibre neden sıfırda? Akının değişimini izle. Aynı yükün daha kısa sürede geçmesi için nelerin değiştiğini ölç.",
+  "hook": "Kapalı bir tel çerçevenin yanından bir mıknatıs geçiriyorsun. İbre önce bir yana, sonra öteki yana sapıyor. Mıknatısın en yakın olduğu anda ibrenin nerede duracağını nasıl kestirirsin?",
+  "predict": "Bağlantılar sabitken mıknatısın yaklaşması, durması ve geri çekilmesi ibrede nasıl bir iz bırakır? Kutbu çevirince bu izde ne değişir?",
+  "transfer": {
+    "prompt": "Bir bisiklet tekerleğindeki küçük mıknatıs her turda bisikletin kadrosuna sabitlenmiş bir bobinin yanından geçiyor. Aynı yolu iki kat hızla geçen mıknatısın yaklaşma evresinde en büyük gerilim ve geçen yükün büyüklüğü nasıl değişir? Direnç sabit, öz indüksiyon önemsiz.",
+    "answer": "Mıknatıs aynı konumlardan geçtiği için akı değişimi aynı kalır. Yaklaşma süresi yarıya inince akı eğrisi zaman doğrultusunda sıkışır, eğim ve en büyük gerilim iki katına çıkar. Akım da her eş konumda iki katına çıkar ama yarı süreyle akar. Yaklaşma boyunca geçen yükün büyüklüğü değişmez."
   },
-  bigIdea:
-    "İndüklenen gerilimi bulmak için akı eğrisinin <strong>eğimine</strong> bak. Akı sabitse bobinin yakınındaki alan güçlü de olsa indüksiyon gerilimi sıfırdır. Eğim işaret değiştirdiğinde gerilim de yön değiştirir. Kapalı bir devrede doğan akımın alanı, akıdaki değişime karşı koyar.",
-  moments: {
+  "bigIdea": "Devredeki indüksiyon gerilimi, manyetik akının ne kadar hızlı değiştiğine bağlıdır. Akı eğrisini soldan sağa oku. Eğim büyüdükçe gerilimin büyüklüğü artar. Yatay bir bölümde ise akı sıfırdan farklı olsa bile indüksiyon gerilimi sıfırdır.",
+  "moments": {
     "Kuzey": {
       "at": 500,
       "question": "Üçüncü saniyede altın renkli iz sıfır çizgisinden uzakta. İbre neden tam ortada?",
@@ -28,276 +25,248 @@ window.ACELYA_DIGEST["elektromanyetik-induksiyon"] = {
       "description": "Akı negatif ama sabit. Üçüncü saniyede eğim sıfır olduğundan ibre ortada. Mıknatısın öteki kutbunda da aynı durumu görürsün."
     }
   },
-  story: [
-    "Hans Christian Ørsted'in 1820'de elektrik akımının pusula iğnesini saptırdığını göstermesinden sonra Avrupa ve Amerika'daki fizikçiler on yıl boyunca ters sorunun peşine düştü: manyetizma elektrik üretebilir mi? Faraday 1822'de laboratuvar defterine 'manyetizmayı elektriğe dönüştür' notunu düşmüştü; ancak ilk denemelerin hepsi sonuçsuz kaldı, çünkü araştırmacılar güçlü ama durağan mıknatısların sürekli bir akım akıtmasını bekliyordu. Düğüm 29 Ağustos 1831'de Londra'daki <strong>Royal Institution</strong> laboratuvarında çözüldü. Faraday, dış çapı yaklaşık 15 cm olan yumuşak demir bir halkanın iki yanına birbirine değmeyen iki ayrı yalıtılmış bakır bobin sardı. Birinci sargıyı volta piline bağladığı anda ikinci sargıya bağlı galvanometre iğnesi bir an saptı ve sıfıra döndü; devreyi açtığında iğne bu kez ters yöne sıçradı. İzleyen haftalarda bir çubuk mıknatısı sarmal bobine sokup çıkararak ve bakır bir diski mıknatıs kutupları arasında döndürerek (ilk doğru akım dinamosu olan Faraday diski) aynı kuralı doğruladı: elektriği doğuran manyetik alanın varlığı değil, zamanla değişmesiydi.",
-    "Atlantik'in öte yakasında, New York eyaletindeki Albany Academy'de ders veren <strong>Joseph Henry</strong> de 1830–1831 sıralarında güçlü elektromıknatıslarla çalışırken hem karşılıklı indüksiyonu hem de uzun bir bobin devresi kesildiğinde sıçrayan parlak kıvılcımı, yani <strong>öz-indüksiyonu</strong> bağımsız olarak gözlemlemişti. Ancak yoğun ders yükü yüzünden bulgularını Temmuz 1832'de yayımlayabildi; Faraday ise sonuçlarını Kasım 1831'de Royal Society'ye sunmuştu. İlk yayım ve olgunun bütün koşullarını sistematik biçimde haritalama önceliği nedeniyle yasa Faraday'ın adını aldı; Henry'nin öz-indüksiyon keşfi ise sonradan indüktansın SI birimine <strong>henry (H)</strong> adı verilerek onurlandırıldı.",
-    "Faraday bir devrenin içinden geçen manyetik alanı çizgilerle düşünüyordu. Kâğıda bir halka çizip ortasından geçen çizgilerin sayısını değiştirirsen onun sorduğu soruya yaklaşırsın. Peki iğne hangi yana sapmalı? 1834’te <strong>Emil Lenz</strong>, akımın oluşturduğu alanın, onu doğuran akı değişimine karşı koyduğunu ifade etti. Mıknatısı yaklaştırırken bobinde artan akıya karşı bir alan doğar. Uzaklaştırırken aynı akının azalmasına karşı alan oluşur. O yüzden gidişte de dönüşte de elin direnç hissedebilir. Devrenin direncinde ısıya dönüşen enerjinin kaynağını ararken bu kez elinin yaptığı işi hesaba katman gerekir.",
+  "story": [
+    "Bir tel halkayı sabitleyip mıknatısı yaklaştırdın. İbre saptı. Şimdi mıknatısı sabitleyip halkayı aynı biçimde yaklaştırdığını düşün. Yine bir sapma görebilirsin. Hangi durumda mıknatısın hareket ettiğini yalnızca ibreye bakarak söylemek kolay mı?",
+    "Daha şaşırtıcı bir düzenek kur. İki bobin de yerinde kalsın. Birinden geçen akımı artırırsan ötekinin içinden geçen manyetik alan değişir. Devresi kapalı olan ikinci bobinde hiçbir parçayı hareket ettirmeden akım oluşturabilirsin. İlk bobinin akımı sabit kaldığında bu etki kaybolur."
   ],
-  core: [
+  "core": [
     {
-      heading: "Manyetik akı: yüzeyden geçen alanın ölçüsü",
-      body:
-        "Bir devrede indüksiyonu izlemek için önce devrenin sınırladığı yüzeyden ne kadar manyetik alan geçtiğini tanımlamak gerekir. Düz bir <em>A</em> yüzeyinde düzgün bir <span class=vec>B</span> alanı yüzey normali <span class=hat>n</span> ile <em>θ</em> açısı yapıyorsa <strong>manyetik akı</strong>, yalnızca yüzeye dik bileşenin alanla çarpımıdır: <em>B·A·cos θ</em>. Alan çizgileri yüzeye paralel kaydığında (<em>θ = 90°</em>) yüzeyden çizgi geçmez ve akı sıfırdır. Alan konuma göre değişiyorsa veya yüzey eğriyse yüzeyi sonsuz küçük <em>d<span class=vec>A</span> = <span class=hat>n</span> dA</em> yamalarına bölüp her yamadan geçen dik katkıyı toplarız. Sayfanın ilk düzeneğinde genişliği <em>d = 0,30 m</em> olan çerçeve <em>W = 0,60 m</em> genişliğindeki alana girerken yalnızca alan içinde kalan örtüşme uzunluğu akıya katılır; bu yüzden <em>Φ<sub>B</sub>(x)</em> önce doğrusal tırmanır, <em>0,30 m ≤ x ≤ 0,60 m</em> aralığında <em>B·h·d</em> tepesinde düz kalır, çıkışta sıfıra iner.",
-      formula: "Φ<sub>B</sub> = ∫ <span class=vec>B</span> · d<span class=vec>A</span> = B·A·cos θ",
-      formulaNote:
-        "İkinci eşitlik düzgün B alanı ve düzlemsel yüzey içindir. Akının SI birimi weberdir: 1 Wb = 1 T·m² = 1\u202f000 mWb.",
+      "heading": "Halkanın içinden ne geçiyor?",
+      "body": "Manyetik alanın bir yüzeye dik bileşeniyle yüzey alanını çarp. Düzgün alandaki bu çarpım <strong>manyetik akıyı</strong> (Φ) verir. Yüzeyi döndürmek ya da alanın içinde kalan bölümünü değiştirmek akıyı değiştirir.",
+      "more": "Halkanın yönünü hesaba kat",
+      "further": "Manyetik alanın büyüklüğü B, yüzey alanı A olsun. θ, yüzeye dik seçtiğin yönle manyetik alan arasındaki açıdır. Yüzey alana dikken akı büyüklüğü en yüksektir. Alan yüzey boyunca uzanıyorsa akı sıfırdır.",
+      "formula": "Φ = BA cos θ",
+      "formulaNote": "Akının birimi weberdir. 1 Wb = 1 T·m². Her sarımdan aynı akı geçiyorsa N sarımın akı bağı NΦ olur.",
+      "advancedFormula": true
     },
     {
-      heading: "Sabit kalan akı ile değişen akıyı nasıl ayırırsın?",
-      body:
-        "Üstteki altın renkli izi küçük bir aralıkta oku. İki uçtaki akı farkını geçen süreye böldüğünde ortalama eğimi bulursun. Aralığı küçültürsen o andaki <em>dΦ/dt</em> değerine yaklaşırsın. <strong>Faraday yasası</strong> bu değerin ters işaretlisini bir sarımda oluşan elektromotor kuvvet (EMK) olarak verir. Her sarımdan aynı akı geçiyorsa N sarımın katkısı toplanır. Animasyonda sağa doğru akıyı pozitif, ibrenin sağa sapmasını pozitif akım seçtik. Kuzey kutbu yaklaşırken akı artar, ibre sola sapar. Geri çekilirken akı hâlâ pozitif olabilir ama eğimi negatiftir, ibre sağa döner. Atölyedeki çerçevede bu kez alan sabit. Çerçevenin alan içinde kalan kısmı değiştikçe akı da değişir. Duran bir ilmekte elektrik alanının, hareketli bir iletkende ise ayrıca manyetik kuvvetin yükleri nasıl etkilediğini aynı eşitlikle izleyebilirsin.",
-      formula: "ℰ = −N · dΦ<sub>B</sub>/dt = ∮ (<span class=vec>E</span> + <span class=vec>v</span> × <span class=vec>B</span>) · d<span class=vec>l</span>",
-      formulaNote:
-        "Φ her sarımdan geçen akı, v iletkenin yerel hızı. Çerçevede N = 1. İbrenin gecikmesini ve öz indüksiyonu ihmal ettiğimiz için I = ℰ/R alıyoruz. Gerçek bir bobinde akımın sönmesi zaman alır.",
+      "heading": "Bir saniyede ne kadar değişiyor?",
+      "body": "<strong>Faraday yasasına</strong> göre tek sarımda ortalama indüksiyon gerilimi, akı değişiminin geçen süreye bölümünün ters işaretlisidir. Bu gerilime elektromotor kuvvet (EMK) denir. Kapalı bir devrede direnç R ise bu modelde akım I = ℰ/R olur.",
+      "more": "Ortalama ve anlık değer",
+      "further": "Akı grafiğinin düz bir parçasında iki uç arasındaki eğim her anda aynıdır. Eğri bir parçada tek bir andaki değeri arıyorsan o noktadaki teğetin eğimini al. Her sarımdan aynı akı geçen bir bobinde sonuç sarım sayısıyla çarpılır.",
+      "formula": "ℰ<sub>ort</sub> = −N ΔΦ/Δt   ·   ℰ(t) = −N dΦ/dt",
+      "formulaNote": "1 Wb/s, 1 volta eşittir. Devrenin kendi değişen akımının etkisini şimdilik ihmal ediyoruz.",
+      "advancedFormula": true
     },
     {
-      heading: "Hareket EMK'si, Lenz freni ve güç bütçesi",
-      body:
-        "Düzgün <span class=vec>B</span> alanına dik duran <em>L</em> boyundaki iletken çubuk <em>v</em> süratiyle çekildiğinde içindeki serbest yükler <em>q <span class=vec>v</span> × <span class=vec>B</span></em> manyetik kuvvetiyle çubuğun bir ucuna sürüklenir; uçlar arasında <em>|ℰ| = B L v</em> büyüklüğünde <strong>hareket EMK'si</strong> kurulur. Çubuk <em>R</em> dirençli raylarla kapalı bir devre oluşturuyorsa <em>I = B L v / R</em> akımı dolaşır. Akım taşıyan bu çubuğa manyetik alan <em><span class=vec>F</span><sub>manyetik</sub> = I <span class=vec>L</span> × <span class=vec>B</span></em> kuvveti uygular; büyüklüğü <em>I L B = B²L²v / R</em> olan bu kuvvet daima hıza zıt yönlüdür. Çubuğu ivmesiz (sabit <em>v</em> ile) çekmek için dışarıdan <em>F<sub>dış</sub> = F<sub>manyetik</sub></em> uygulanmalıdır. Birim zamanda harcanan mekanik güç <em>P<sub>mek</sub> = F<sub>dış</sub>·v = B²L²v² / R</em>, dirençteki <em>I²R</em> <strong>Joule ısınma gücüne</strong> özdeş olarak eşittir. Model ray sürtünmesini, ışıma kayıplarını ve ısınmayla direnç artışını dışarıda tutar.",
-      formula: "F<sub>manyetik</sub> = B²L²v / R   ·   P<sub>mek</sub> = I²R = B²L²v² / R",
-      formulaNote:
-        "Hem B hem v karesel girer: sürati ya da alanı iki katına çıkarmak fren gücünü ve ısınmayı dört kat büyütür.",
+      "heading": "Eksi işareti hangi yönü gösteriyor?",
+      "body": "<strong>Lenz kuralı</strong> akımın oluşturduğu alanın akıdaki değişime karşı koyduğunu söyler. Sayfanın içine doğru akı artarken akım dışa doğru bir alan üretir. İçe doğru akı azalmaya başlarsa akım yön değiştirir.",
+      "more": "Sabit hızda neden iş yapmak gerekir?",
+      "further": "Dikdörtgen çerçeve düzgün alana girerken yüksekliği h olan kenar v süratiyle ilerler. Her saniyede hv kadar yeni yüzey alan içine girer. Bu yüzden gerilimin büyüklüğü Bhv olur. Manyetik fren kuvvetine karşı yapılan iş, akım taşınırken direncin ısınmasını sağlar.",
+      "formula": "|ℰ| = Bhv   ·   |I| = Bhv/R   ·   P = I²R",
+      "formulaNote": "Gerilim ve akım süratle orantılıdır. Dirençte ısınma gücü ise süratin karesiyle orantılıdır.",
+      "advancedFormula": true
     },
     {
-      heading: "Dönen sarımda alternatif EMK, faz farkı ve etkin değer",
-      body:
-        "Düzgün <span class=vec>B</span> alanında sabit <em>ω = 2πf</em> açısal hızıyla dönen <em>N</em> sarımlı, <em>A</em> alanlı bir bobinde yüzey normalinin alanla yaptığı açı <em>θ(t) = ωt</em> olur ve toplam akı bağı <em>Φ(t) = N B A cos(ωt)</em> şeklinde salınır. Zamana göre türev alınınca <em>ℰ(t) = −dΦ/dt = N B A ω sin(ωt)</em> bulunur: gerilim ile akı arasında tam <em>90°</em> (çeyrek periyot) faz farkı vardır. <em>θ = 0°</em> anında sarım en çok çizgiyi yakalar ama kenar telleri alan çizgilerine paralel kaydığı için <em>ℰ = 0 V</em> olur; <em>θ = 90°</em> anında anlık akı sıfırdan geçerken kenarlar alanı dik keser ve <em>ℰ<sub>tepe</sub> = 2πfNBA</em> tepesine ulaşılır. Tam periyotta <em>ℰ(t)</em> ortalaması sıfırdır ama ısınma <em>ℰ²(t)</em> ile orantılıdır; <em>sin²(ωt)</em> fonksiyonunun periyot ortalaması <em>1/2</em> olduğundan aynı dirençte aynı ortalama ısıyı üreten <strong>etkin (RMS) gerilim</strong> tepe değerinin <em>√2</em>'ye bölümüdür. Gerçek alternatörlerde yük akımının armatür tepkisi ve demir çekirdek kayıpları bu ideal sinüsü saptırır.",
-      formula: "ℰ(t) = 2πf N B A sin(2πft)   ·   ℰ<sub>etkin</sub> = ℰ<sub>tepe</sub> / √2",
-      formulaNote:
-        "Frekansı artırmak tepe akı bağını (N·B·A) değiştirmez; aynı akı değişimini daha kısa süreye sıkıştırdığı için EMK'yi büyütür.",
-    },
+      "heading": "Bir akım darbesi ne kadar yük taşır?",
+      "body": "Akımın birimi amperdir. 1 A, telin kesitinden saniyede 1 coulomb yük geçtiğini anlatır. Akım sabitken yükü bulmak için akımla süreyi çarp. Akım grafiğinde bu, dikdörtgenin işaretli alanıdır.",
+      "more": "Gerilim değişirse",
+      "further": "Akımı değişen bir devrede grafiği dar zaman dilimlerine ayır. Her birinin işaretli alanını topla. Sabit dirençli tek sarımda, öz indüksiyonu ihmal edince toplam yükü yalnızca başlangıç ve bitiş akılarıyla hesaplayabilirsin.",
+      "formula": "Q = ∫ I dt = −ΔΦ/R",
+      "formulaNote": "Ters yönlü iki eş darbenin net yükü sıfır olabilir. Isınmayı hesaplarken I² kullanıldığından iki darbe de ısınmaya katkı verir.",
+      "advancedFormula": true
+    }
   ],
-  lab: {
-    intro:
-      "<a href='#cerceve-akisi-atolyesi'>Çerçeve bütünüyle alanın içindeyken akım ne olur?</a> Tahminini kaydet. Animasyondaki iki saniyelik bekleyişle hareket eden çerçevenin akı grafiğinde yatay kalan bölümü karşılaştır. Ardından <strong>Lenz kuvveti</strong> düzeneğinde çekme hızını iki katına çıkarıp mekanik güç ile ısınma gücünü oku. Son olarak <strong>Dönen sarım</strong> düzeneğinde akı tepeye ulaştığında gerilimin değerini bul. Her bölümde <strong>Veri tablosu</strong> ile ölçümleri açabilir, <strong>Başlangıç değerleri</strong> ile deneyi yeniden kurabilirsin.",
-    experiments: [
+  "lab": {
+    "intro": "<a href='#aki-darbesi'>Akım darbesinde</a> bulduğun sonucu hatırla. Aynı ilişkiyi hareket eden çerçevede, raylar üzerinde kayan çubukta ve dönen bobinde ayrı ayrı sına.",
+    "experiments": [
       {
-        title: "Akı tepe değerindeyken akım neden kesilir?",
-        predict:
-          "Çerçeve 0,30 m ile 0,60 m arasında hareket ederken bütünüyle düzgün alanın içinde kalıyor. Bu aralıkta akı ve akım nasıl değişir? Çıkışta akımın hangi yönde olmasını beklersin?",
-        do: "<strong>Manyetik bölgeye giren ve çıkan iletken çerçeve</strong> bölümünde <strong>Başlangıç değerleri</strong> düğmesine bas (h = 0,2 m, B = 0,5 T, v = 2 m/s, R = 2 Ω). <strong>Ön kenar konumu x</strong> sürgüsünü sırasıyla 0,15 m, 0,45 m ve 0,75 m konumlarına getir.",
-        observe:
-          "x = 0,15 m'de akı 0,015 Wb (15 mWb), EMK −0,20 V, akım 0,10 A · Saat yönü tersi ve manyetik fren kuvveti 0,010 N (10 mN) okunur. x = 0,45 m'de akı 0,030 Wb (30 mWb) tepesine çıktığı hâlde EMK 0 V, akım 0 A · Akım yok ve kuvvet 0 N olur. x = 0,75 m'de EMK +0,20 V, akım 0,10 A · Saat yönünde ve fren kuvveti yeniden 0,010 N (10 mN) değerine döner.",
-        explain:
-          "Çerçeve alana girerken içeride kalan yüzey büyür. Tamamı içeri girdiğinde ise bir kenarın taradığı alanı öteki kenar aynı hızla geride bırakır. Toplam akı değişmez. Grafikte yamuğun düz tepesi bu aralığı gösterir. Çıkarken akı azalır, akımın yönü tersine döner. Fren kuvveti her iki geçişte de harekete karşı koyar.",
+        "title": "Aynı akı, ters akım",
+        "predict": "Çerçeve yarısına kadar düzgün alana girdiğinde ve çıkarken yarısı içeride kaldığında ölçülen akımlar aynı yönde mi olur?",
+        "do": "<a href='#cerceve'>Çerçeve deneyinde</a> başlangıç değerlerine dön. Ön kenarın konumunu sırasıyla 0,15 m, 0,45 m ve 0,75 m yap. Akımla akıyı birlikte izle. <a href='#cerceve-akisi-atolyesi'>Atölyede</a> akım ve güç tahminlerini kaydet.",
+        "observe": "İlk ve son konumda akı 15 mWb. Akım önce saatin tersine, son konumda saat yönünde 0,10 A. Ortadaki konumda akı 30 mWb, akım sıfır.",
+        "explain": "Çerçeve alana girerken içerdeki yüzeyi büyür, çıkarken küçülür. Çerçevenin tamamı içerideyken ise tel hareket etse bile akı değişmez."
       },
       {
-        title: "Çekme süratini ikiye ve dörde katlayınca güç bütçesi",
-        predict:
-          "Ray üzerindeki iletken çubuğu 2 m/s yerine 4 m/s ve 8 m/s sabit süratle çekmek için gereken mekanik güç doğrusal mı yoksa karesel mi büyür?",
-        do: "<strong>Lenz kuvveti ve mekanik iş–Joule ısısı bütçesi</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas (B = 0,5 T, L = 0,2 m, R = 2 Ω). <strong>Çekme sürati v</strong> sürgüsünü 2 m/s, 4 m/s ve 8 m/s değerlerine taşı; <strong>Veri tablosu</strong>nu aç.",
-        observe:
-          "v = 2 m/s iken |ℰ| = 0,20 V, I = 0,10 A, fren kuvveti 0,010 N (10 mN), P<sub>mek</sub> ve I²R ikisi de 0,020 W (20 mW) olur. v = 4 m/s'de |ℰ| = 0,40 V, I = 0,20 A, kuvvet 0,020 N (20 mN), güçler ise dört katına çıkarak 0,080 W (80 mW) gösterir. v = 8 m/s'de kuvvet 0,040 N (40 mN), güçler on altı katına çıkarak 0,320 W (320 mW) olur; Güç bütçesi farkı hep 0 W kalır.",
-        explain:
-          "Sürat iki katına çıktığında hem indüklenen akım I = BLv/R dolayısıyla manyetik fren kuvveti iki katına çıkar, hem de bu iki kat büyük kuvvete karşı saniyede iki kat yol alınır: P<sub>mek</sub> = F<sub>dış</sub>·v = B²L²v²/R. Elektriksel tarafta aynı v² çarpanı I²R içindeki akımın karesinden gelir.",
+        "title": "Çekme kuvveti ile gücün farkı",
+        "predict": "Sürati iki katına çıkarınca çekme kuvveti ve gereken güç aynı oranda mı artar?",
+        "do": "<a href='#lenz-guc'>Raydaki çubuğun</a> ayarlarını sıfırla. Çekme süratini önce 2, sonra 4 ve 8 m/s yap. Kuvvet ve güç kartlarını karşılaştır.",
+        "observe": "Kuvvetler 0,010 N, 0,020 N ve 0,040 N. Güçler 0,020 W, 0,080 W ve 0,320 W.",
+        "explain": "İki kat hızda iki kat kuvvet gerekir. Bir saniyede gidilen yol da iki katına çıktığından harcanan güç dört katına çıkar."
       },
       {
-        title: "Manyetik alanı ikiye katlamak ve dirençle dengelemek",
-        predict:
-          "Manyetik alan şiddeti B iki katına çıkarıldığında fren kuvveti kaç kat artar; bu artışı geri almak için devre direnci R kaç kat büyütülmelidir?",
-        do: "Aynı bölümde <strong>Başlangıç değerleri</strong>ne bas (L = 0,2 m, v = 2 m/s, R = 2 Ω). Önce <strong>Manyetik alan şiddeti B</strong> sürgüsünü 0,5 T'den 1 T'ye çıkar; ardından <strong>Devre direnci R</strong> sürgüsünü 2 Ω'dan 8 Ω'a getir.",
-        observe:
-          "B = 1 T ve R = 2 Ω iken |ℰ| = 0,40 V ve I = 0,20 A olur; manyetik fren kuvveti dört katına çıkarak 0,040 N (40 mN), P<sub>mek</sub> ve I²R ise 0,080 W (80 mW) değerine yükselir. Ardından R = 8 Ω yapıldığında |ℰ| = 0,40 V sabit kalırken akım 0,05 A'e iner; fren kuvveti 0,010 N (10 mN) ve güç 0,020 W (20 mW) başlangıç değerine döner.",
-        explain:
-          "Manyetik alan hem EMK üretiminde (|ℰ| = BLv) hem de akım taşıyan çubuğa etkiyen Laplace kuvvetinde (F = ILB) çarpan olarak yer aldığından kuvvet ve güç B²/R ile ölçeklenir. Alanı ikiye katlamak B²'yi dört kat büyütür; direnci dört katına çıkarmak ise EMK'ye dokunmadan akımı dörtte bire indirip aynı fren kuvvetini geri verir.",
+        "title": "Dirençle frenleme ayarı",
+        "predict": "Alanı iki katına çıkarırsan ilk fren kuvvetini elde etmek için direnci kaç katına çıkarmalısın?",
+        "do": "<a href='#lenz-guc'>Çubuğu</a> başlangıç değerlerine döndür. B değerini 0,5 T’den 1 T’ye çıkar. Devre direncini 2 Ω’dan başlayarak artır.",
+        "observe": "Alanı ikiye katladığında kuvvet 0,010 N yerine 0,040 N olur. 8 Ω değerinde ilk kuvveti yeniden elde edersin.",
+        "explain": "Akım alanla orantılı. Akım taşıyan uzunluğu L olan çubukta kuvvetin büyüklüğü ILB. Dolayısıyla kuvvet B²/R ile orantılı ve dört kat direnç artışı dengeyi geri getirir."
       },
       {
-        title: "Dönen sarımda 90° faz kayması ve 50 Hz şebeke ölçeklenmesi",
-        predict:
-          "Sarım normali manyetik alana paralelken (θ = 0°) mi yoksa dikken (θ = 90°) mi anlık EMK tepe yapar? Dönme frekansı 10 Hz'den 50 Hz'e çıkarılırsa tepe akı bağı ve etkin EMK nasıl değişir?",
-        do: "<strong>Dönen sarım ve alternatif EMK üretimi</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas (N = 50 sarım, f = 10 Hz, B = 0,5 T, θ = 90 °). Önce <strong>Anlık dönme açısı θ</strong> sürgüsünü 0 °, 90 °, 180 ° ve 270 ° değerlerine taşı; sonra θ = 90 ° iken <strong>Dönme frekansı f</strong> sürgüsünü 50 Hz yap.",
-        observe:
-          "f = 10 Hz'de (Periyot T = 100,0 ms) θ = 0 ° iken Φ(θ) = 1,000 Wb tepe değerinde, ℰ(θ) = 0 V'tur; θ = 90 ° iken Φ(θ) = 0 Wb olur ama ℰ(θ) = +62,83 V tepesine (ℰ<sub>etkin</sub> = 44,43 V) ulaşır; 180 °'de 0 V, 270 °'de −62,83 V okunur. f = 50 Hz yapıldığında Tepe akı bağı N·B·A = 1,000 Wb sabit kalır; ℰ<sub>tepe</sub> = 314,16 V ve ℰ<sub>etkin</sub> = 222,14 V beşer katına çıkar, T = 20,0 ms olur.",
-        explain:
-          "Φ(t) = NBA cos(2πft) eğrisinin tepelerinde eğim sıfırdır, sıfır geçişlerinde ise en diktir; türev kosinüsü 90° kaymış sinüse çevirir. Frekansı beş katına çıkarmak sarımın yakaladığı en büyük akıyı (NBA) değiştirmez ama değişimi 20,0 ms periyoda sıkıştırdığı için etkin gerilimi ev şebekesi (~220–230 V) mertebesine taşır.",
-      },
-    ],
+        "title": "Bir çeyrek turda değişenler",
+        "predict": "Bobin bir çeyrek tur döndüğünde akı bağı ve gerilim en büyük değerlerine birlikte mi ulaşır?",
+        "do": "<a href='#jenerator'>Jeneratörün</a> başlangıç ayarlarını yükle. Önce 0°, ardından 90°, 180° ve 270° konumlarını incele.",
+        "observe": "0° konumunda akı bağı 1 Wb, gerilim 0 V. 90° konumunda akı bağı sıfır, gerilim yaklaşık +62,83 V. 180° ve 270° konumlarında bu büyüklüklerin işaretleri tersine döner.",
+        "explain": "Sabit açısal hızla dönen bobinde akı bağı NBA cos(2πft) ile değişir. Eğimin ters işaretlisi 2πfNBA sin(2πft) olur. Gerilim tepesi ile akı tepesinin arasında çeyrek devir vardır."
+      }
+    ]
   },
-  wow: [
+  "wow": [
     {
-      title: "Sürtünmesiz fren neden treni yokuşta tutamaz?",
-      body:
-        "Hızlı trenlerde ve lunapark hız trenlerinde kullanılan girdap akımlı manyetik frenler raya hiç sürtünmeden güçlü bir yavaşlatma sağlar; aşınacak balata ya da kıvılcım yoktur. Ancak fren kuvveti F<sub>manyetik</sub> = B²L²v/R doğrudan süratle orantılıdır: sayfadaki ray düzeneğinde 8 m/s'de 40 mN ve 320 mW üreten fren, hız sıfıra inerken kendiliğinden sıfırlanır. Bu yüzden manyetik fren treni yüksek hızdan yumuşakça yavaşlatır ama duran bir treni yokuşta sabitlemek için mekanik park freni şarttır.",
+      "title": "Aynı yük geçiyor, daha çok ısınıyor",
+      "body": "150 ms boyunca 0,10 A taşıyan 2 Ω dirençte 3 mJ enerji açığa çıkar. Aynı yük 75 ms’de geçerse akım iki katına çıkar ve 6 mJ enerji açığa çıkar. Hesapta akımı karesine yükseltmek fark yaratır."
     },
     {
-      title: "230 V prizin içindeki 325 V tepe",
-      body:
-        "Türkiye ve Avrupa ev şebekesinde anılan 230 V (50 Hz, periyot 20,0 ms) değeri tepe gerilim değil, bir dirençte aynı ortalama ısıyı üreten etkin (RMS) değerdir. Sinüs dalgasında ℰ<sub>tepe</sub> = √2 · ℰ<sub>etkin</sub> olduğundan prizdeki gerilim her saniye yüz kez sıfırdan geçip +325,27 V ile −325,27 V arasında salınır; yalıtım malzemeleri etkin değere göre değil bu tepe gerilime göre tasarlanır. Sayfadaki jeneratörde N = 50 sarım, B = 0,5 T ve f = 50 Hz seçtiğinde gördüğün 222,14 V etkin ve 314,16 V tepe değerleri bu şebeke ölçeğine çok yakındır.",
+      "title": "Durgun iki bobin",
+      "body": "Bir bobinin değişen akımı diğer bobinle ortak manyetik akıyı değiştirebilir. İdeal bir transformatörde iki bobinin uçlarındaki gerilimlerin oranı, sarım sayılarının oranına eşittir."
     },
     {
-      title: "Süre yarıya inerken geçen yük neden aynı kalır?",
-      body:
-        "Çerçeve alana 2 m/s ile girerken 0,150 saniye boyunca 0,10 A akım ölçüyorsun. Giriş hızını iki katına çıkar. Şimdi akım 0,20 A, geçiş 0,075 saniye sürüyor. İki grafikte de akımla sürenin çarpımı 0,015 coulomb. Aynı akı değişimi ve aynı direnç için aktarılan yük eşit. Isıyı hesaplarken akımın karesini kullanırsın. Bu kez 3 mJ yerine 6 mJ bulursun.",
-    },
+      "title": "Tam bir turda net yük",
+      "body": "Dönen sarım bir tur sonunda başladığı yöne gelir. Direnç sabitse bir yönde geçen yükü öteki yönde geçen yük dengeler. Direnç tam tur boyunca yine de ısınır."
+    }
   ],
-  worked: {
-    title: "Manyetik bölgeden geçen çerçevenin kuvvet ve enerji bilançosu",
-    prompt:
-      "Kenarı 0,30 m olan kare iletken çerçeveyi, 0,60 m genişliğindeki düzgün manyetik alan bölgesinden 4 m/s sabit süratle geçir. Alan 1 T, çerçevenin direnci 2 Ω. Girişte, tam içeride ve çıkışta indüksiyon gerilimi, akım ve fren kuvveti ne olur? Toplam mekanik işi, dirençte açığa çıkan ısıyla karşılaştır.",
-    steps: [
-      "Giriş evresi (0 < x < 0,30 m): Yalnızca ön kenar alan içindedir; dΦ<sub>B</sub>/dt = B·h·v = (1,0 T)(0,30 m)(4,0 m/s) = 1,20 Wb/s, dolayısıyla ℰ = −1,20 V (T·m²/s = V). Akım |I| = 1,20 V / 2,0 Ω = 0,60 A (saat yönü tersi) olarak bulunur.",
-      "Girişte fren kuvveti ve güç: Ön kenara sola doğru F<sub>manyetik</sub> = I·h·B = (0,60 A)(0,30 m)(1,0 T) = 0,180 N (180 mN; A·m·T = N) etkir. Sabit hız için gereken mekanik güç P<sub>mek</sub> = F<sub>dış</sub>·v = (0,180 N)(4,0 m/s) = 0,720 W (720 mW); dirençteki ısınma gücü de I²R = (0,60 A)²(2,0 Ω) = 0,720 W ile bire bir örtüşür.",
-      "Tam içeride (0,30 m ≤ x ≤ 0,60 m) ve çıkışta (0,60 m < x < 0,90 m): İçeride akı Φ<sub>tepe</sub> = B·h·d = (1,0 T)(0,30 m)(0,30 m) = 0,090 Wb (90 mWb) değerinde sabittir; ℰ = 0 V, I = 0 A ve F<sub>manyetik</sub> = 0 N olur. Çıkışta akı aynı eğimle azaldığından ℰ = +1,20 V, akım 0,60 A (saat yönünde) ve arka kenara etkiyen sola dönük fren kuvveti yine 0,180 N (180 mN) olur.",
-      "Toplam iş ve Joule ısısı: Giriş ve çıkış evrelerinin her biri Δt = d/v = 0,30 m / (4,0 m/s) = 0,075 s sürer. Tek evrede yapılan iş W<sub>giriş</sub> = F<sub>dış</sub>·d = (0,180 N)(0,30 m) = 0,054 J (veya P·Δt = 0,720 W × 0,075 s = 0,054 J); tam içeride iş yapılmaz. Giriş ve çıkış birlikte toplam mekanik iş ve toplam Joule ısısı 2 × 0,054 J = 0,108 J (108 mJ) eder.",
-      "Sayfada dene: İlk bölümde h = 0,3 m, B = 1 T, v = 4 m/s, R = 2 Ω seçip x'i 0,15 m → 0,45 m → 0,75 m yap; kartlarda sırasıyla −1,20 V / 0,180 N (180 mN), 0,090 Wb (90 mWb) / 0 V ve +1,20 V / 0,180 N (180 mN) görürsün. İkinci bölümde B = 1 T, L = 0,3 m, v = 4 m/s, R = 2 Ω seçince P<sub>mek</sub> = I²R = 0,720 W (720 mW) okunur.",
+  "worked": {
+    "title": "İbre sapmasının taşıdığı yük",
+    "prompt": "Direnci 2 Ω olan tek sarımda akı 150 ms boyunca düzgün biçimde 0’dan 30 mWb’ye çıkıyor. Ortalama gerilimi, akımı ve telden geçen yükü bul. Akının arttığı yüzey yönüne karşılık gelen dolaşımı pozitif al.",
+    "steps": [
+      "Önce birimleri çevir. 30 mWb = 0,030 Wb ve 150 ms = 0,150 s. Değişim pozitif.",
+      "Akının zamana göre eğimi 0,030 / 0,150 = 0,20 Wb/s. Faraday yasasındaki eksi işaretiyle gerilim −0,20 V olur.",
+      "Dirence böl. I = −0,20 / 2 = −0,10 A. Akım, pozitif seçtiğin dolaşımın ters yönünde akıyor.",
+      "Akımı süreyle çarp. Q = −0,10 × 0,150 = −0,015 C. Yükün büyüklüğü 15 milicoulomb (mC)."
     ],
-    result:
-      "Girişte ve çıkışta 0,60 A büyüklüğünde, karşıt yönlü akımlar doğdu. İki geçişin her biri 0,075 s sürdü. Isınma gücü 0,720 W olduğundan toplam ısı 2 × 0,075 × 0,720 = 0,108 J. Çekmek için yapılan iş de bu kadar. Çerçevenin bütünü içerideyken akı 0,090 Wb değerinde sabit kaldı ve akım kesildi.",
+    "result": "150 ms boyunca 0,10 A büyüklüğünde akım geçti. Akımın işareti yönü gösterir. Geçen yükün büyüklüğünü ise akım grafiğinde sıfır çizgisiyle eğri arasındaki alandan okuyabilirsin."
   },
-  misconceptions: [
+  "misconceptions": [
     {
-      myth: "Çerçeveden veya sarımdan geçen manyetik akı en büyükken indüksiyon akımı da en büyüktür.",
-      truth:
-        "İndüksiyon EMK'sini doğuran şey akının kendisi değil, zamana göre türevi −dΦ<sub>B</sub>/dt'dir. İlk düzenekte x = 0,45 m iken akı 0,030 Wb tepe değerindedir ama değişmediği için ℰ = 0 V ve I = 0 A olur; dönen sarımda da θ = 0° iken akı 1,000 Wb tepesindeyken ℰ = 0 V, θ = 90° iken akı 0 Wb'den en dik eğimle geçerken ℰ = +62,83 V tepesindedir.",
+      "myth": "Akı en yüksek değerdeyse gerilim de tepededir.",
+      "truth": "Dönen bobinde akı eğrisinin tepesinde teğet yataydır. Gerilim o anda sıfırdır."
     },
     {
-      myth: "Lenz kuralına göre indüksiyon akımının ürettiği manyetik alan her zaman dış manyetik alana zıt yöndedir.",
-      truth:
-        "Lenz kuralı dış alana değil, akıdaki değişime karşı koyar. Çerçeve sayfa içine bakan alana girerken içe doğru akı arttığı için indüksiyon akımı dışa doğru zıt alan üretir; çerçeve çıkarken ise azalan içe doğru akıyı desteklemek için dış alanla aynı yönde (sayfa içine) alan üretir. İki durumda da değişmeyen şey manyetik kuvvetin harekete zıt (sola) yönelmesidir.",
+      "myth": "İndüksiyon akımı her zaman dış alana zıt bir alan oluşturur.",
+      "truth": "Dış alanın oluşturduğu akı azalırken akım bu azalmaya karşı koyar. Oluşturduğu alan dış alanı destekleyebilir."
     },
     {
-      myth: "Çerçevede küçük bir kesik varsa (açık devre) alana girerken EMK de oluşmaz.",
-      truth:
-        "Açık devre akımı (I = 0) durdurur ama EMK'yi yok etmez. Ön kenardaki serbest yükler Lorentz kuvvetiyle uçlarda birikene kadar ayrışır ve kesik uçları arasında yine tam |ℰ| = Bhv gerilimi kurulur; ancak kapalı çevrimden sürekli akım geçmediği için F<sub>manyetik</sub> = ILB = 0 olur ve sabit hızla çekmek mekanik güç istemez.",
-    },
+      "myth": "Akım yoksa indüksiyon gerilimi de yoktur.",
+      "truth": "İletken yol kesildiğinde yükler uçlarda ayrışabilir. Akımın sürekli dolaşamadığı açık devrede de gerilim ölçülebilir."
+    }
   ],
-  glossary: [
+  "glossary": [
     {
-      term: "Manyetik akı (Φ<sub>B</sub>)",
-      definition:
-        "Bir yüzeyden dik olarak geçen manyetik alan bileşeninin yüzey alanı üzerindeki integrali; SI birimi weberdir (1 Wb = 1 T·m²).",
+      "term": "Manyetik akı (Φ<sub>B</sub>)",
+      "definition": "Yüzeye dik manyetik alan bileşeninin yüzey boyunca integrali. Birimi weberdir (Wb)."
     },
     {
-      term: "İndüksiyon EMK'si (ℰ)",
-      definition:
-        "Kapalı bir yolun sardığı manyetik akı zamanla değiştiğinde birim yük başına yapılan ve volt (1 V = 1 Wb/s) cinsinden ölçülen elektromotor iş.",
+      "term": "İndüksiyon EMK'si (ℰ)",
+      "definition": "Manyetik akı değişiminin doğurduğu, birim yük başına iş olarak ifade edilen gerilim. Birimi volttur (V)."
     },
     {
-      term: "Lenz kuralı",
-      definition:
-        "İndüklenen akımın, kendisini doğuran manyetik akı değişimine karşı koyacak yönde manyetik alan üreterek mekanik harekete direnmesi ilkesi.",
+      "term": "Lenz kuralı",
+      "definition": "İndüklenen akımın alanı, akımın doğmasına yol açan akı değişimine karşı koyar."
     },
     {
-      term: "Hareket EMK'si",
-      definition:
-        "Manyetik alan çizgilerini v süratiyle dik kesen L boyundaki iletkende manyetik Lorentz kuvvetinin yükleri ayırmasıyla oluşan |ℰ| = BLv gerilimi.",
+      "term": "Hareket EMK'si",
+      "definition": "Hareket eden iletkendeki yükler üzerinde manyetik kuvvetin etkisiyle oluşan gerilim."
     },
     {
-      term: "Girdap akımları",
-      definition:
-        "Değişen manyetik akıya maruz kalan levha veya blok biçimli hacimli iletkenlerin içinde kapalı halkalar hâlinde dolaşıp ısınma ve frenleme doğuran indüksiyon akımları.",
+      "term": "Girdap akımları",
+      "definition": "İletkenin içinde dolaşan ve değişen manyetik akıdan kaynaklanan kapalı akımlar."
     },
     {
-      term: "Etkin (RMS) gerilim",
-      definition:
-        "Periyodik bir alternatif gerilimin bir dirençte ürettiği ortalama ısınma gücünü veren doğru gerilim eşdeğeri; sinüs dalgasında ℰ<sub>tepe</sub> / √2.",
+      "term": "Etkin (RMS) gerilim",
+      "definition": "Bir dirençte aynı ortalama ısınma gücünü veren sabit gerilim. Sinüs dalgası için tepe değerinin √2’ye bölümüdür."
     },
     {
-      term: "Öz-indüktans (L)",
-      definition:
-        "Bir devreden geçen akımın kendi değişim hızına (dI/dt) karşı devrenin kendisinde doğurduğu ters EMK katsayısı; SI birimi henrydir (1 H = 1 Wb/A).",
-    },
+      "term": "Öz-indüktans (L)",
+      "definition": "Devrenin kendi akımındaki değişime karşı oluşturduğu gerilimi belirleyen katsayı. Birimi henrydir (H)."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "<strong>Fizik II</strong> ve <strong>Elektromanyetik Teori</strong> derslerinde bu sayfadaki integral yasa <em>∮ <span class=vec>E</span> · d<span class=vec>l</span> = −dΦ<sub>B</sub>/dt</em>, <strong>Çok Değişkenli Kalkülüs</strong>'teki Stokes teoremiyle yerel diferansiyel biçime çevrilir: <em>∇ × <span class=vec>E</span> = −∂<span class=vec>B</span>/∂t</em> (Maxwell–Faraday denklemi). Elektrostatikte elektrik alanın kapalı yol dolaşımı hep sıfırdır ve alan tek başına <em>−∇V</em> potansiyel gradyanından gelir; zamanla değişen manyetik alan ise kapalı halkalar çizen, korunumsuz bir elektrik alanı doğurur (<em><span class=vec>E</span> = −∇V − ∂<span class=vec>A</span>/∂t</em>). Maxwell bu denklemi Ampère yasasına eklediği yer değiştirme akımıyla birleştirdiğinde boşlukta <em>c = 1/√(μ<sub>0</sub>ε<sub>0</sub>)</em> hızıyla yayılan elektromanyetik dalgaları buldu. Üstelik Albert Einstein 1905'teki <strong>Özel Görelilik</strong> makalesini tam bu konuyla açtı: duran mıknatısın önünde hareket eden çerçevede <em><span class=vec>v</span> × <span class=vec>B</span></em> kuvveti olarak görünen etki, çerçeveyle birlikte giden gözlemci için mıknatısın değişen alanının doğurduğu burgaçlı <span class=vec>E</span> alanıdır.",
-      "Sayfanın bilerek dışarıda bıraktığı etkiler <strong>Devre Analizi</strong> ve <strong>Elektrik Makineleri</strong> derslerinin omurgasını kurar. Çevrimin <strong>öz-indüktansı</strong> <em>L</em> hesaba katıldığında akım anında <em>ℰ/R</em> değerine sıçramaz; <em>L dI/dt + R I = ℰ(t)</em> diferansiyel denklemini izleyerek <em>τ = L/R</em> zaman sabitiyle yükselir ve manyetik alanda <em>½LI²</em> enerjisi depolar. İki bobin demir bir çekirdek üzerinde eşlendiğinde Faraday'ın 1831 halkası modern <strong>transformatöre</strong> (<em>V<sub>2</sub>/V<sub>1</sub> ≈ N<sub>2</sub>/N<sub>1</sub></em>) dönüşür; çekirdeğin ince silisli sac dilimlere bölünmesi (laminasyon) istenmeyen girdap akımı kayıplarını bastırır. Dönen tek sarımın yanına birbirinden <em>120°</em> açıyla yerleştirilmiş üç sargı eklendiğinde ise ulusal elektrik şebekesini besleyen üç fazlı senkron alternatörler ve asenkron motorlar elde edilir.",
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Sabit bir kapalı yol için Maxwell–Faraday yasasını ∮ E·dl = −dΦ/dt biçiminde yazabilirsin. Hareketli iletkende yüklerin üzerine etki eden manyetik kuvveti de hesaba katarsın. Devreyle birlikte hareket eden bir gözlemcinin gördüğü elektrik ve manyetik alanların ilişkisi özel göreliliğe uzanır.",
+      "Gerçek bir bobinde akımın kendisi de manyetik alan oluşturur. Öz indüktansı L olan bir devrede akımın değişimi L dI/dt + RI = ℰ bağıntısını izler. Zaman sabiti L/R, akımın neden aniden sıçramadığını gösterir."
     ],
-    topics: [
-      "Maxwell–Faraday denklemi ve Stokes teoremi",
-      "Öz ve karşılıklı indüktans (RL devreleri)",
-      "Manyetik alan enerji yoğunluğu",
-      "Girdap akımları ve çekirdek laminasyonu",
-      "Transformatörler ve üç fazlı alternatörler",
-      "Hareketli iletkenler ve özel görelilik",
-    ],
+    "topics": [
+      "Maxwell–Faraday yasası",
+      "Öz indüktans",
+      "RL devreleri",
+      "Özel görelilik"
+    ]
   },
-  quiz: [
+  "quiz": [
     {
-      question:
-        "Ray üzerinde sabit hızla çekilen iletken çubuk düzeneğinde hem manyetik alan şiddeti B hem de çekme sürati v ikişer katına çıkarılır, devre direnci R ise iki katına büyütülürse dirençteki ısınma gücü P nasıl değişir?",
-      options: [
-        "Sekiz katına çıkar; EMK dört katına yükselirken direnç iki katına çıktığı için P = ℰ²/R sekiz kat büyür",
-        "İki katına çıkar; büyüyen direnç B ve v artışlarının çoğunu dengeler",
-        "Dört katına çıkar; devreden geçen akım iki katına çıktığı için güç dört kat büyür",
-        "On altı katına çıkar; ısınma gücü yalnızca B²v² çarpımıyla ölçeklenir",
+      "question": "Sabit alanın içinde bir tel halka, yönünü değiştirmeden ilerliyor. Alan düzgün ve halka hep içeride. İndüksiyon gerilimi ne olur?",
+      "options": [
+        "Hızla birlikte sürekli artar.",
+        "Sıfır kalır.",
+        "Halka durduğunda en büyük olur."
       ],
-      answer: 0,
-      explanation:
-        "P = B²L²v²/R bağıntısında B → 2B dört kat, v → 2v bir dört kat daha getirir; R → 2R ise sonucu ikiye böler: (4 × 4)/2 = 8 kat. Sayfada B = 0,5 T, v = 2 m/s, R = 2 Ω iken 20 mW okunan güç; B = 1 T, v = 4 m/s, R = 4 Ω yapıldığında |ℰ| = 0,80 V, I = 0,20 A ve P = 0,160 W (160 mW), yani tam sekiz kat olur.",
+      "answer": 1,
+      "explanation": "Manyetik alan, halkanın alanı ve yönü aynı kaldığında akı değişmez. İki kenardaki hareket etkileri birbirini dengeler."
     },
     {
-      question:
-        "Çerçeve düzeneğinde düzgün manyetik alan bölgesinin genişliği çerçevenin genişliğine tam eşit olsaydı (W = d = 0,30 m), sabit v = 2 m/s süratle geçen çerçevede EMK ℰ(x) grafiği nasıl davranırdı?",
-      options: [
-        "Akı yine 0,030 Wb tepesine ulaştığı için ortadaki 0 V düzlüğü aynı genişlikte kalırdı",
-        "Ortadaki 0 V düzlüğü tamamen kaybolur; akı üçgen biçimli olur ve EMK x = 0,30 m'de doğrudan −0,20 V'tan +0,20 V'a geçerdi",
-        "Ön ve arka kenarlar birbirini her konumda sıfırlayacağı için hiçbir yerde akım doğmazdı",
-        "Yalnızca girişte −0,20 V darbesi oluşur, çıkış darbesi tümüyle silinirdi",
+      "question": "Bir çerçevenin içinden geçen akı 0,1 saniyede 20 mWb azalıyor. Tek sarımlı, 2 Ω dirençli devrede ortalama akım kaç amperdir?",
+      "options": [
+        "−0,10 A",
+        "+0,20 A",
+        "+0,10 A"
       ],
-      answer: 1,
-      explanation:
-        "0 V düzlüğü çerçevenin tamamının alan içinde kalarak sabit akı taşıdığı d ≤ x ≤ W aralığından doğar. W = d = 0,30 m olduğunda ön kenar x = 0,30 m'de sağ sınırdan çıktığı anda arka kenar sol sınırdan içeri girer; akı yalnızca tek bir noktada 0,030 Wb'ye değip hemen azalmaya başlar ve EMK ara düzlük olmadan işaret değiştirir.",
+      "answer": 2,
+      "explanation": "ΔΦ = −0,020 Wb. Ortalama gerilim −ΔΦ/Δt = +0,20 V. 2 Ω dirence bölünce +0,10 A bulunur."
     },
     {
-      question:
-        "Dönen sarım jeneratöründe manyetik alan B = 0,5 T sabit tutulurken sarım sayısı N = 50'den 100'e çıkarılıp dönme frekansı f = 20 Hz'den 10 Hz'e indirilirse tepe akı bağı N·B·A ve etkin EMK ℰ<sub>etkin</sub> nasıl değişir?",
-      options: [
-        "İkisi de değişmez; sarım artışı ile frekans düşüşü her iki nicelikte birbirini götürür",
-        "Tepe akı bağı değişmez, etkin EMK yarıya iner",
-        "Hem tepe akı bağı hem etkin EMK iki katına çıkar",
-        "Tepe akı bağı iki katına çıkar; etkin EMK ise f·N çarpımı korunduğu için değişmez",
+      "question": "Sabit süratle çekilen çubukta hızı üç katına çıkarıyorsun. B, L ve R aynı kalıyorsa ısınma gücü nasıl değişir?",
+      "options": [
+        "Dokuz katına çıkar.",
+        "Üç katına çıkar.",
+        "Aynı kalır."
       ],
-      answer: 3,
-      explanation:
-        "Tepe akı bağı Φ<sub>tepe</sub> = N·B·A dönme frekansına bağlı değildir; N iki katına çıkınca 1,000 Wb'den 2,000 Wb'ye yükselir. Buna karşılık ℰ<sub>tepe</sub> = 2πfNBA ve ℰ<sub>etkin</sub> = ℰ<sub>tepe</sub>/√2 ifadelerinde f·N çarpımı (20 × 50 = 10 × 100) sabit kaldığından iki durumda da ℰ<sub>tepe</sub> = 125,66 V ve ℰ<sub>etkin</sub> = 88,86 V aynı kalır.",
-    },
+      "answer": 0,
+      "explanation": "İndüklenen akım hızla orantılıdır. Akım üç katına çıktığında I²R dokuz katına çıkar."
+    }
   ],
-  reasoning: [
+  "reasoning": [
     {
-      title: "Yarıklı bakır boruda düşen mıknatıs",
-      example:
-        "Yapay laboratuvar vakası. Öğrenciler özdeş bir neodimyum mıknatısı iki düşey bakır borunun içinden serbest bırakıyor. İki borunun da boyu, et kalınlığı ve iç çapı aynı; ikisi de mıknatıs tarafından çekilmeyen saf bakırdan üretilmiş. Bütün gövdesi kapalı silindir olan birinci boruda mıknatıs 4,2 saniyede sabit limit hızla inerken, boyunca ince bir düşey yarık açılmış ikinci boruda 0,6 saniyede düşüyor. Bir öğrenci farkı yalnızca 'yarık açılırken borudaki bakır kütlesinin azalması' ile açıklıyor.",
-      prompt:
-        "Vakanın hangi ayrıntısı 'azalan bakır kütlesi' açıklamasını zayıflatır? Kapalı çevrim akımı ve güç bütçesi açısından farkın asıl nedenini açıkla; ayrıca tam kapalı bakır borunun mıknatısı havada tamamen asılı tutup tutamayacağını (model sınırını) belirt.",
-      model:
-        "İnce bir yarık borunun bakır kütlesini yalnızca yüzde birkaç azaltır; oysa düşüş süresinin 4,2 saniyeden 0,6 saniyeye inmesi frenlemenin neredeyse tümüyle kaybolduğunu gösterir. Kapalı silindir boruda düşen mıknatısın değişen akısı, boruyu çepeçevre dolanan yatay halka akımları (girdap akımları) sürer; düşük R dirençli bu kapalı çevrimlerde büyük I akımı doğar ve kaybedilen potansiyel enerji P = I²R ısısına dönüşerek hareketi frenler. Düşey yarık bu çembersel yolu kesip açık devre yapar; akım yalnızca yüksek dirençli dar yerel ilmeklerde dönebildiği için fren kuvveti keskin biçimde düşer. Yine de tam boru bile mıknatısı havada asılı tutamaz: v = 0 iken dΦ<sub>B</sub>/dt = 0 ve F<sub>manyetik</sub> = 0 olur; bakır süperiletken (R = 0) olmadıkça frenleme için sonlu bir düşme sürati şarttır.",
-    },
+      "title": "Bir mıknatısın iki geçişi",
+      "example": "Bir mıknatıs bobine yaklaşırken ibre 2 saniye sağa sapıyor. Daha sonra mıknatısı aynı yoldan 1 saniyede geri çekiyorsun. Bobin kapalı devreye bağlı, direnç sabit.",
+      "prompt": "Geri dönüşte ikinci sapmanın ortalama büyüklüğü ile yönünü açıkla. İki geçişteki net yük hakkında ne söyleyebilirsin?",
+      "model": "Akı değişimi aynı büyüklükte ve ters işaretli. İkinci geçiş yarı sürede olduğundan ortalama akımın büyüklüğü iki katına çıkar ve ibre sola sapar. Öz indüksiyonu ihmal ettiğimiz modelde yükler eşit büyüklükte ve zıt işaretlidir. İki geçişteki net yük sıfırdır."
+    }
   ],
-  next: [
+  "next": [
     {
-      href: "lorentz-kuvveti.html",
-      title: "Lorentz Kuvveti: Yüklü Parçacık Laboratuvarı",
-      why: "Hareket EMK'sinin mikroskobik kökeni: iletken içindeki serbest yükleri ayıran q(E + v × B) kuvvetini siklotronda, hız seçicide ve kütle spektrometresinde sına.",
+      "href": "lorentz-kuvveti.html",
+      "title": "Lorentz Kuvveti: Yüklü Parçacık Laboratuvarı",
+      "why": "Hareket eden yüklerin manyetik alanda nasıl yön değiştirdiğini incele."
     },
     {
-      href: "alternatif-akim.html",
-      title: "Alternatif Akım: RLC Devresi, Fazörler ve Rezonans",
-      why: "Dönen sarımın ürettiği sinüzoidal gerilimi öz-indüktanslı ve sığalı devrelere bağla; bobinin dI/dt tepkisini fazörlerle ve rezonans eğrisiyle incele.",
+      "href": "alternatif-akim.html",
+      "title": "Alternatif Akım: RLC Devresi, Fazörler ve Rezonans",
+      "why": "Jeneratörün ürettiği gerilimle farklı devrelerin akımını karşılaştır."
     },
     {
-      href: "maxwell-denklemleri-ve-alanlar.html",
-      title: "Maxwell Denklemleri ve Alanlar: Akı, Dolaşım ve Işık",
-      why: "Faraday yasasını kapalı yol dolaşımı ∮ E·dl = −dΦ<sub>B</sub>/dt olarak sayısal integralle ölç ve Ampère–Maxwell terimiyle birleşince ışık hızında dalgaya nasıl dönüştüğünü gör.",
-    },
+      "href": "maxwell-denklemleri-ve-alanlar.html",
+      "title": "Maxwell Denklemleri ve Alanlar: Akı, Dolaşım ve Işık",
+      "why": "İndüksiyonun elektromanyetik dalgalarla bağlantısını ara."
+    }
   ],
-  sources: [
+  "sources": [
     {
-      title: "The Feynman Lectures on Physics · Cilt II, Bölüm 17: The Laws of Induction",
-      url: "https://www.feynmanlectures.caltech.edu/II_17.html",
-      note: "Hareket EMK'si (v × B) ile zamanla değişen alanın doğurduğu elektrik alanın tek akı kuralında birleşmesi, akı kuralının istisnaları ve öz-indüktans (İngilizce, açık erişim).",
+      "title": "OpenStax · 13.3 Motional Emf",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "note": "Hareket eden çubukta indüklenen gerilim, kuvvet ve enerji hesabı."
     },
     {
-      title: "MIT OpenCourseWare · 8.02 Physics II: Electricity and Magnetism",
-      url: "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/",
-      note: "Faraday yasası, Lenz kuralı, manyetik frenleme güç bütçesi ve alternatif akım jeneratörleri üzerine lisans ders notları ve çözümlü problemler (İngilizce).",
+      "title": "The Feynman Lectures on Physics · Cilt II, Bölüm 17: The Laws of Induction",
+      "url": "https://www.feynmanlectures.caltech.edu/II_17.html",
+      "note": "Hareket EMK'si (v × B) ile zamanla değişen alanın doğurduğu elektrik alanın tek akı kuralında birleşmesi, akı kuralının istisnaları ve öz-indüktans (İngilizce, açık erişim)."
     },
     {
-      title: "Wikipedia · Faraday's law of induction",
-      url: "https://en.wikipedia.org/wiki/Faraday%27s_law_of_induction",
-      note: "Faraday'ın Ağustos 1831 demir halka deneyi, Joseph Henry'nin 1830–1832 çalışmaları, Emil Lenz'in 1834 kuralı ve Maxwell–Faraday denkleminin türetilişi (İngilizce).",
+      "title": "MIT OpenCourseWare · 8.02 Physics II: Electricity and Magnetism",
+      "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/",
+      "note": "Faraday yasası, Lenz kuralı, manyetik frenleme güç bütçesi ve alternatif akım jeneratörleri üzerine lisans ders notları ve çözümlü problemler (İngilizce)."
     },
+    {
+      "title": "Wikipedia · Faraday's law of induction",
+      "url": "https://en.wikipedia.org/wiki/Faraday%27s_law_of_induction",
+      "note": "Faraday'ın Ağustos 1831 demir halka deneyi, Joseph Henry'nin 1830–1832 çalışmaları, Emil Lenz'in 1834 kuralı ve Maxwell–Faraday denkleminin türetilişi (İngilizce)."
+    }
   ],
-  revision: "Aralık 2026",
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Mıknatıs en yakındayken ibre neden sıfıra döner?",
+    "intro": "Tel halkaya bir mıknatıs yaklaştır. İbre, telden geçen akımın yönünü ve büyüklüğünü gösteriyor. İbreyi okurken halkanın içinden geçen manyetik alanın zamanla nasıl değiştiğini izleyeceğiz.",
+    "lens": "Mıknatısın durduğu iki saniyeye odaklan. Üstteki çizgi yataylaşınca alttaki iz nereye geliyor? Kutbu değiştirerek tekrar izle.",
+    "practice": "Aynı akı değişimini daha kısa sürede gerçekleştir",
+    "takeaway": "İbrenin sapmasını tahmin etmek için akının zamana göre eğimini oku. Mıknatıs beklerken akı sabit kalır, indüksiyon gerilimi sıfıra iner. Geri çekildiğinde eğim ve akımın yönü tersine döner."
+  }
 };

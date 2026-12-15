@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Isı Transferi: İletim, Taşınım, Işınım</title>
-  <meta name="description" content="Bir duvarın tam ortasında 15 °C ölçüyorsun. İki yüzü 30 ve 10 °C ise neden 20 °C okumadın? Termometreyi gezdir, sonra yalıtım kalınlığını değiştir.">
+  <meta name="description" content="Duvarın iki yüzü 30 ve 10 °C. Ortası neden her zaman 20 °C olmaz? İki levhayı ters çevir, termometreyi gezdir ve ısının izlediği yolu bul.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <script src="shared/app.js"></script>
@@ -18,6 +18,41 @@
       <h1>Isı Transferi: İletim, Taşınım, Işınım</h1>
       <p>Duvarın içinden geçen enerjiyle levhadan havaya ve çevredeki yüzeylere yayılan enerjiyi karşılaştır. Hangi durumda akıları toplarsın?</p>
     </header>
+    <section class="field-study" id="ters-duvar" data-after-concepts aria-labelledby="ters-baslik">
+      <h3 id="ters-baslik">İki levhayı yer değiştirirsen ne olur?</h3>
+      <p>İki yüzey 30 ve 10 °C’de sabit. Birleşim yerindeki beyaz ucu izle. Önce hangi değerin değişeceğini düşün. Duvarı ters çevirince ortadaki sıcaklık mı değişir, duvardan geçen güç mü?</p>
+      <svg viewBox="0 0 340 184" aria-hidden="true">
+        <defs>
+          <linearGradient id="katman-rengi">
+            <stop stop-color="#af402d"/><stop id="birlesim-rengi" offset=".5" stop-color="#435782"/><stop offset="1" stop-color="#115289"/>
+          </linearGradient>
+          <pattern id="yalitim-izi" patternUnits="userSpaceOnUse" width="14" height="18">
+            <path d="M0 9Q3 0 7 9T14 9" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect x="18" y="34" width="304" height="108" rx="5" fill="url(#katman-rengi)"/>
+        <rect id="lifler" x="18" y="34" width="152" height="108" fill="url(#yalitim-izi)"/>
+        <text x="94" y="23" id="sol-r"></text><text x="246" y="23" id="sag-r"></text>
+        <path d="M170 34V142" stroke="white" stroke-dasharray="4 3" opacity=".65"/>
+        <path id="sicaklik-izi" fill="none" stroke="white" stroke-width="2.7"/>
+        <text x="48" y="129">30 °C</text><text x="292" y="56">10 °C</text>
+        <g id="okuma">
+          <circle r="6" fill="#fff" stroke="#102032" stroke-width="2"/>
+          <rect x="-40" y="-36" width="80" height="24" rx="5" fill="#102032"/>
+          <text y="-19" id="sicaklik-an"></text>
+        </g>
+        <path d="M22 164H318l-8 -5m8 5l-8 5" stroke="#74e4d2" fill="none" stroke-width="2"/>
+        <rect x="110" y="147" width="120" height="36" fill="#102032"/><text x="170" y="169">5 W/m²</text>
+      </svg>
+      <div class="field-row">
+        <label for="olcum-yeri">Derinlik <strong id="derinlik"></strong></label>
+        <input type="range" min="0" max="100" step="5" value="50" id="olcum-yeri">
+      </div>
+      <label><input type="checkbox" id="cevir-duvar">Direnci yüksek levhayı sağa al</label>
+      <output id="duvar-okuma" for="olcum-yeri cevir-duvar" aria-live="polite"></output>
+      <p>Dalgalı levhanın direnci 3, diğerininki 1 m²·K/W. Şimdi ucu uçlardan birine götür ve levhaları yeniden değiştir. Hangi ölçümü baştan biliyordun?</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#duvar">Katmanlı duvarda sıcaklık profili</a>
       <a href="#yuzey">Açık yüzeyde iki ısı yolu</a>
@@ -117,7 +152,7 @@
       <p>Enerji dengesi ne kadar ısı aktarılabileceğini söyler. Aktarım hızı ayrıca geometriden, malzemeden ve sınır koşullarından gelir. Bir yalıtım eklemeden önce hava akışının mı, katmanın mı daha çok direnç sağladığına bak.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Yalıtım kalınlığı iki katına çıkınca toplam direnç de iki katına çıkar mı?</summary>
@@ -128,13 +163,15 @@
         <p>Işınım yasası mutlak sıcaklığa dayanır. Dördüncü kuvvete 333,15 K ve 293,15 K girer.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="termodinamik.html">Termodinamik</a></li>
         <li><a href="kara-cisim-isimasi.html">Kara Cisim Işıması</a></li>
         <li><a href="yapi-fizigi.html">Yapı Fiziği</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer">OpenStax · Isı aktarımının işleyişi</a></li>
@@ -172,6 +209,34 @@
 
     const { format: f, mount } = window.AcelyaLessonLab;
     const model = window.LessonModel;
+    // Derinlik mekânsal bir koordinat. İki levhada da kararlı akı aynı.
+    const probe = document.getElementById("olcum-yeri");
+    const reverse = document.getElementById("cevir-duvar");
+    function scanWall() {
+      const first = reverse.checked ? 1 : 3, last = 4 - first;
+      const u = probe.valueAsNumber / 100, flux = (30 - 10) / (first + last);
+      const joint = 30 - first * flux;
+      const temp = u <= .5 ? 30 - 2 * u * first * flux : joint - (2 * u - 1) * last * flux;
+      const x = 18 + 304 * u, y = t => 132 - (t - 10) * 4.4;
+      document.getElementById("derinlik").textContent = "%" + probe.value;
+      probe.setAttribute("aria-valuetext", "Sıcak yüzeyden yüzde " + probe.value);
+      document.getElementById("lifler").setAttribute("x", reverse.checked ? 170 : 18);
+      document.getElementById("birlesim-rengi").setAttribute("stop-color", reverse.checked ? "#874546" : "#385684");
+      document.getElementById("sol-r").textContent = first + " m²·K/W";
+      document.getElementById("sag-r").textContent = last + " m²·K/W";
+      document.getElementById("sicaklik-izi").setAttribute("d", "M18 44 L170 " + y(joint) + " L322 132");
+      const g = document.getElementById("okuma");
+      g.setAttribute("transform", `translate(${x} ${y(temp)})`);
+      const dx = Math.min(294, Math.max(x, 46)) - x;
+      const dy = temp > 24 ? 54 : 0;
+      g.querySelectorAll("text,rect").forEach(el => el.setAttribute("transform", `translate(${dx} ${dy})`));
+      document.getElementById("sicaklik-an").textContent = f(temp) + " °C";
+      document.getElementById("duvar-okuma").textContent =
+        `Termometre ${f(temp)} °C gösteriyor. Birleşim yeri ${joint} °C. Toplam direnç ${first} + ${last} = 4 m²·K/W olduğu için akı yine ${flux} W/m².`;
+    }
+    document.getElementById("ters-duvar").addEventListener("input", scanWall);
+    scanWall();
+
     mount({
 
       duvar({ thickness, outside }) {

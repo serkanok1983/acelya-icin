@@ -1,281 +1,259 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["donme-dinamigi-ve-acisal-momentum"] = {
-  slug: "donme-dinamigi-ve-acisal-momentum",
-  title: "Dönme Dinamiği ve Açısal Momentum: Yuvarlanma ve Korunum",
-  field: "Fizik",
-  level: "Lise–Lisans",
-  minutes: 35,
-  tagline:
-    "Aynı kütle bir diskin ortasında veya çemberinin kenarında toplanabilir. Bu farkın yuvarlanma hızına etkisini ölç. Ardından birbirine kenetlenen disklerin açısal momentumunu ve kinetik enerjisini karşılaştır.",
-  hook:
-    "Dönen bir taburenin üzerinde, kollarını açmış oturuyorsun. İki elinde eşit ağırlıklar var. Ayaklarını yere değdirmeden ellerini göğsüne çekersen bir turu kaç saniyede tamamlarsın? Sürenin nasıl değişeceğini bulmak için ağırlıkların dönme eksenine uzaklığını izle.",
-  predict: "Kütleler içeri çekildiğinde platform ilk hızının kaç katıyla döner?",
-  transfer: {
-    prompt: "Dönen bir sahnede dansçılar merkeze yaklaşıyor. Sahneyle birlikte dönmeyi sürdürüyorlar ve sistemin eylemsizlik momenti yarıya iniyor. Dış tork yoksa dönüş hızı ve dönme enerjisi nasıl değişir?",
-    answer: "Açısal momentum sabit kaldığından açısal hız iki katına çıkar. Dönme enerjisi de iki katına çıkar. Fazladan enerji, dansçıların içeri doğru ilerlerken yaptığı işten gelir."
+  "slug": "donme-dinamigi-ve-acisal-momentum",
+  "title": "Dönme Dinamiği ve Açısal Momentum: Yuvarlanma ve Korunum",
+  "field": "Fizik",
+  "level": "Lise–Lisans",
+  "minutes": 35,
+  "tagline": "İki ağırlığı merkeze çekerek dönüş hızını değiştir. Ardından yokuşta bir halka ile silindiri yarıştır ve iki disk kenetlenince enerjinin izini sür.",
+  "hook": "Bir gösteride patenci kollarını açıyor, ağır ağır bir tur atıyor. Kollarını toplayınca ikinci turunu ilkinden çok daha kısa sürede tamamlıyor. Peki onu kim hızlandırdı?",
+  "predict": "Kütleler içeri çekildiğinde platform ilk hızının kaç katıyla döner?",
+  "transfer": {
+    "prompt": "Bir uydu, dönme ekseninden uzağa doğru iki panel açıyor. Dış tork önemsiz. Paneller açılınca eylemsizlik momenti üç katına çıkıyor. Başta 8 saniye süren bir turun yeni süresini ve dönme enerjisindeki değişimi açıkla.",
+    "answer": "Açısal momentum sabit kaldığından eylemsizlik momenti üç katına çıkınca açısal hız üçte bire iner. Aynı açıyı taramak üç kat uzun sürer, bir tur 24 saniye alır. Dönme enerjisi de üçte bire iner. Geri kalan enerjinin nereye aktarıldığını öğrenmek için panelleri açan mekanizmayı incelemek gerekir."
   },
-  bigIdea:
-    "Düz bir çizgide hareket eden cismin momentumu kütlesiyle hızının çarpımıdır. Sabit bir eksen çevresinde bunun karşılığı <strong>açısal momentum</strong> L = Iω olur. Burada I eylemsizlik momenti, ω açısal hızdır. Eksen çevresinde net dış tork sıfırsa L korunur. Kütleleri içeri çekmek için yaptığın iş ise dönme enerjisini artırabilir.",
-  story: [
-    "Katı bir cismin dönme eksenine karşı ne kadar direnç gösterdiğini ölçen niceliğin hikâyesi, çoğu zaman Galileo'nun eğik düzlem deneyleriyle anlatılan gençlik öyküsünden çok daha geç başlar. İsviçreli matematikçi Leonhard Euler ve kardeşi Johann Bernoulli, 1736'da itiraf edilmesi gereken bir yarışmada <strong>delikli kolu düzgün bir koluna</strong> benzeterek katı bir vücuttaki her kütle parçasının dönme eksenine uzaklığının karesiyle katkı verdiğini gösterdi; bu fikir 1743 civarında Euler'in <em>Theoria motus corporum solidorum</em> (Katı Cisimlerin Hareket Kuramı) kitabında <em>momentum inertiae</em> adıyla sistematikleşti. Huygens bir kuşak önce sarkaç ve eğrisel hareketle uğraşırken benzer toplamları kullanmıştı; Newton ise <em>Principia</em>'da cismin ağırlık merkezinden ve şeklinden söz eder ama modern <strong>eylemsizlik momenti</strong> tablosunu kurmaz. Bugünkü <em>c = I/(mR²)</em> şekil katsayıları (küre 2/5, silindir 1/2, halka 1) bu analitik mekanik geleneğinin sonucudur; efsanevi 'yuvarlanan top' anlatılarına değil, integral hesabın sonucuna dayanırlar.",
-    "Açısal momentumun korunumu önce gökyüzünden öğrenildi. 1850'de Arago'nun dönen dambıllarıyla sürtünme deneyleri ve ardından Paris'te inşa edilen büyük <strong>Foucault sarkacı</strong>, gözlemin yalnızca sarkaçtan değil Dünya'nın döndüğünden kaynaklandığına dair tartışmayı alevlendirdi; sarkacın düzlemi, açısal momentumun eksen ekseninde korunmasıyla açıklanır. Buz pateni üzerinde kollarını toplayan sporcu tablosu daha modern bir görseldir ama aynı denklemdir: dış tork ihmal edildiğinde <em>L = Iω</em> sabit kalır, eksen boyunca radyal iç kuvvetler <em>I</em> küçülürken <em>ω</em> büyür ve kasların yaptığı iç iş <em>K₂ − K₁</em> olarak dönme enerjisine aktarılır. Bu ayrım, ötelemedeki momentum korunumu ile örülmesi gereken ama sıkça karıştırılan bir köprüdür: momentum korunumu ivmenin ortalama kuvvetten, açısal momentum korunumu ise toplam dış torktan sıfır olduğunda gelir.",
-    "Yuvarlanma hareketine gelince, Descartes ve Galileo'nun zamanına aktarılan 'hangi şekil daha çabuk iner?' yarışı tarihî olarak belirsizdir; erken modern kaynaklar daha çok düz kaymaya odaklanır. Kesin olan, 19. ve 20. yüzyıl mekanik ders kitaplarının kaymadan yuvarlanmayı <em>v = ωR</em> kısıtı altında Newton–Euler denklemlerinden türetmesidir: statik sürtünme iş yapmaz, yalnızca öteleme ile dönme arasında enerji paylaşımı kurar ve gereken minimum sürtünme <em>μ<sub>s,min</sub> = [c/(1 + c)] tan θ</em> ile ölçülür. Tren tekerlekleri, bowling topu ve depolanan enerji çarkları bugün hâlâ aynı <em>c</em> katsayılarıyla tasarlanır; sayfadaki dört cisimli yarış, bloktan halkaya kadar bu tabloyu aynı <em>m</em> ve <em>R</em> ile yalnızca kütle dağılımına göre sıralar.",
+  "bigIdea": "Bir kütleyi eksenden iki kat uzağa taşırsan dönmeyi değiştirmeye karşı gösterdiği direnç dört katına çıkar. Eksene doğru çektiğinde ise aynı açısal momentumu daha yüksek bir dönüş hızıyla taşıyabilir.",
+  "story": [
+    "Elinde uçlarında iki boncuk olan hafif bir çubuk var. Çubuğu ortasından döndürüyorsun. Bir çeyrek turda boncuğun izlediği yolu hayal et. Boncuğu eksenden iki kat uzağa koyarsan aynı sürede iki kat uzun bir yay çizmesi gerekir.",
+    "Bu çeyrek turu yine aynı sürede ve sabit hızla atarsa boncuğun sürati iki katına, hareket enerjisi dört katına çıkar. Uzaklığın karesi işte buradan gelir. İki denemede aynı hızı dayatmayı bıraktığında başka bir soruya geçersin. Sisteme dışarıdan tork etki etmiyorsa hangi hızla dönecek?"
   ],
-  core: [
+  "core": [
     {
-      heading: "Eylemsizlik momenti ve şekil katsayısı c",
-      body:
-        "Sabit bir eksen etrafında dönen katı cismin her kütle parçası <em>v<sub>i</sub> = ω r<sub>i</sub></em> süratiyle hareket eder; toplam dönme kinetik enerjisi <em>K = ½ I ω²</em> biçiminde yazılınca <strong>eylemsizlik momenti</strong> <em>I = ∑ m<sub>i</sub> r<sub>i</sub>²</em> (sürekli cisimde <em>∫ r² dm</em>) ortaya çıkar. Aynı toplam kütle ve dış yarıçap için kütlenin eksene yakınlığına göre <em>I</em> değişir: içi dolu kürede <em>I = (2/5)mR²</em>, silindirde <em>I = ½mR²</em>, ince halkada <em>I = mR²</em>. Karşılaştırmayı kolaylaştırmak için <em>c = I/(mR²)</em> tanımlanır; sayfadaki yarışta blok <em>c = 0</em>, küre 0,4, silindir 0,5, halka 1,0 değerlerini taşır. Kütle merkezi eksenden <em>d</em> kaydırıldığında <strong>paralel eksen teoremi</strong> <em>I = I<sub>km</sub> + md²</em> ekler. Net dış tork sıfır değilse <em>Iα = Στ</em> ile açısal ivme belirlenir; bu sayfa dengeyi değil sabit eksenli dönüşü inceler.",
-      formula: "K = ½ I ω²,   I = c m R²,   I = I<sub>km</sub> + m d²",
-      formulaNote:
-        "c boyutsuz şekil katsayısıdır. Eşit m ve R'de büyük c, aynı tork altında daha küçük açısal ivme demektir.",
+      "heading": "Eksenin yerini işaretle",
+      "body": "Dönme ekseninden <em>r</em> kadar uzaktaki <em>m</em> kütlesinin katkısı <strong>mr²</strong> kadardır. Parçaların katkılarını topladığında <strong>eylemsizlik momentini</strong> (I) bulursun. Eksen değişince toplam da değişebilir.",
+      "more": "Eksen kapının kenarındaysa",
+      "further": "Kütlesi m olan düzgün bir levhayı önce ortasından geçen düşey bir eksen, sonra menteşe çevresinde döndür. Eksenler arasındaki uzaklık d ise ikinci eylemsizlik momenti ilkinden md² kadar büyüktür. Buna paralel eksen teoremi denir.",
+      "formula": "I = Σ mᵢrᵢ²   ·   I = I<sub>merkez</sub> + md²",
+      "formulaNote": "rᵢ, parçanın eksene dik uzaklığıdır. I birimi kg·m².",
+      "advancedFormula": true
     },
     {
-      heading: "Kaymadan yuvarlanma: ivme, sürtünme ve enerji payı",
-      body:
-        "Eğik düzlemde kaymadan yuvarlanan cisimde kütle merkezi <em>v = ωR</em> ve <em>a = αR</em> bağı ile öteleme ve dönme kilitlenir. Kütle merkezi için <em>m g sin θ − f<sub>s</sub> = m a</em>, eksen etrafında <em>f<sub>s</sub> R = I α = (c m R²)(a/R)</em> denklemleri birlikte çözülür; <em>f<sub>s</sub> = c m a</em> ve <strong>doğrusal ivme</strong> <em>a = g sin θ/(1 + c)</em> bulunur. Hem payda hem sürtünme denkleminde <em>m</em> ve <em>R</em> sadeleşir: aynı eğimde silindir halkadan her zaman daha çabuk iner, kütle veya tekerlek boyutu değiştirilerek yarış kazanılamaz. Temas noktası anlık olarak durduğu için statik sürtünme mekanik iş yapmaz; potansiyel enerjinin <em>1/(1 + c)</em> kadarı ötelemeye, <em>c/(1 + c)</em> kadarı dönüşe gider. Kaymaya geçiş için gereken minimum statik sürtünme <em>μ<sub>s,min</sub> = [c/(1 + c)] tan θ</em> ile ölçülür.",
-      formula: "a = g sin θ / (1 + c)   ·   μ<sub>s,min</sub> = [c/(1 + c)] tan θ   ·   K<sub>öte</sub>/K = 1/(1 + c)",
-      formulaNote:
-        "c = 0 (kayan blok) için a = g sin θ ve μ<sub>s,min</sub> = 0; dönme olmayan cismin sürtünmeye ihtiyacı yoktur.",
+      "heading": "Dışarıdan kim döndürüyor?",
+      "body": "Açısal hız (ω), birim zamanda taranan açıdır. Aynı eksene göre net dış tork, yani kuvvetlerin dışarıdan uyguladığı toplam döndürme etkisi sıfırsa <strong>açısal momentum</strong> L = Iω değişmez. I küçüldüğünde ω büyür.",
+      "more": "Ek enerjinin kaynağını bul",
+      "further": "Dönme enerjisini L cinsinden yazarsan sabit L için enerjiyle eylemsizlik momentinin ters orantılı olduğunu görürsün. Ağırlıkları içeri çekerken patencinin kasları iş yapar. Patencinin kimyasal enerjisinin bir bölümü dönme enerjisine dönüşür.",
+      "formula": "K = ½Iω² = L²/(2I)",
+      "formulaNote": "Açısal hız rad/s, enerji joule cinsinden ölçülür.",
+      "advancedFormula": true
     },
     {
-      heading: "Açısal momentum korunumu ve iç mekanik iş",
-      body:
-        "Herhangi bir eksen için <strong>açısal momentum</strong> <em>L = Iω</em> (çoklu cisimde <em>L = ∑ I<sub>i</sub> ω<sub>i</sub></em>) tanımlanır. Newton'un dönme yasası <em>dL/dt = Στ<sub>dış</sub></em> olduğundan net dış tork sıfırken <em>L</em> zamanla değişmez. Buz patencisi kollarını içeri çektiğinde eksen boyunca radyal iç kuvvetler tork üretmez; <em>I</em> küçülür, <em>ω</em> büyür ve <em>L</em> sabit kalır. Dönme enerjisi ise <em>K = L²/(2I)</em> ifadesinde <em>I</em> paydada yer aldığı için <em>I</em> azalınca <em>K</em> artar; fark <em>W<sub>iç</sub> = K₂ − K₁</em> kasların yaptığı pozitif iç işten gelir. Sayfanın skater düzeneğinde varsayılan <em>I₁ = 3,6 kg·m²</em>, <em>ω₁ = 4 rad/s</em> iken <em>L = 14,40 kg·m²/s</em> korunur; <em>I₂ = 1,2 kg·m²</em> yapıldığında <em>ω₂ = 12 rad/s</em>, <em>K₁ = 28,80 J</em> → <em>K₂ = 86,40 J</em> ve <em>W<sub>iç</sub> = 57,60 J</em> okunur.",
-      formula: "L = I ω = sabit   ·   K = L²/(2I)   ·   W<sub>iç</sub> = ΔK",
-      formulaNote:
-        "Dış tork sıfırken L korunması mekanik enerjiyi korumaz; enerji bütçesi iç kuvvetlerin yaptığı işle belirlenir.",
+      "heading": "Yokuşta enerji nasıl paylaşılır?",
+      "body": "Kaymadan yuvarlanan tekerleğin merkezi ilerlerken tekerlek döner. Aynı yükseklikten bırakılan iki cisimden kütlesi dış çepere daha yakın olan, kazandığı enerjinin daha büyük payını dönmeye ayırır. Merkezinin hızı daha düşük kalır.",
+      "more": "Yarışın hesabını aç",
+      "further": "Şekil katsayısı c = I/(mR²) ince halkada 1, düzgün dolu silindirde 1/2, düzgün dolu kürede 2/5 olur. Temas noktası kaymadığı için merkezin hızı v = ωR. Enerjiyi öteleme ve dönme paylarına ayırırsan mgh = ½mv²(1 + c) elde edersin. Burada g yerçekimi ivmesi, h düşülen yükseklik.",
+      "formula": "a = g sin θ / (1 + c)   ·   v² = 2gh / (1 + c)",
+      "formulaNote": "θ eğim açısıdır. Durgun başlayan cisimlerde kayma ve yuvarlanma direnci yok sayılır.",
+      "advancedFormula": true
     },
     {
-      heading: "Esnek olmayan eş eksenli kenetlenme",
-      body:
-        "Aynı mil üzerinde bağımsız dönen iki disk yüzey sürtünmesiyle kenetlendiğinde iç torklar eşit ve zıt yönlüdür (<em>τ₁ = −τ₂</em>), dolayısıyla toplam dış tork sıfırdır ve <em>I₁ω₁ + I₂ω₂ = L</em> korunur. Kayma bittiğinde ortak açısal hız <em>ω<sub>son</sub> = (I₁ω₁ + I₂ω₂)/(I₁ + I₂)</em> olur. Sürtünme kayma sırasında negatif iç iş yapar; başlangıç toplam dönme enerjisi <em>K<sub>ilk</sub> = ½I₁ω₁² + ½I₂ω₂²</em> ile son enerji <em>K<sub>son</sub> = ½(I₁ + I₂)ω<sub>son</sub>²</em> arasındaki fark ısıdır. Azaltılmış kütle <em>μ<sub>red</sub> = I₁I₂/(I₁ + I₂)</em> ile <em>ΔK = −½ μ<sub>red</sub>(ω₁ − ω₂)²</em> yazılır. Varsayılanda <em>I₁ = 2</em>, <em>ω₁ = 10</em>, <em>I₂ = 3</em>, <em>ω₂ = −5 rad/s</em>: <em>ω<sub>son</sub> = 1 rad/s</em>, <em>L = 5 kg·m²/s</em>, <em>K<sub>ilk</sub> = 137,50 J</em>, <em>K<sub>son</sub> = 2,50 J</em>, ısı ≈ 135 J (% 98,2).",
-      formula: "ω<sub>son</sub> = (I₁ω₁ + I₂ω₂)/(I₁ + I₂)   ·   ΔK = −½ [I₁I₂/(I₁ + I₂)](ω₁ − ω₂)²",
-      formulaNote:
-        "ω₁ + ω₂ işaretli büyüklüklerdir; zıt yönlü dönüşte toplam L küçülür ama yine korunur. τ<sub>k</sub> büyüklüğü ω<sub>son</sub> ve ΔK'yi değiştirmez, yalnızca süreyi kısaltır.",
-    },
+      "heading": "İki disk tek hızda buluşursa",
+      "body": "Aynı eksende dönen iki disk sürtünmeyle kenetlendiğinde biri diğerine açısal momentum aktarır. Net dış tork yoksa toplam korunur. İşaretleri zıt iki dönüş birbirini dengeleyebilir. Bu sırada mekanik enerjinin bir kısmı ısıya dönüşebilir.",
+      "more": "Kayma sırasında açığa çıkan ısı",
+      "further": "Disklerin başlangıç hızlarını işaretleriyle al. Ortak hız, bu hızların eylemsizlik momentlerine göre ağırlıklı ortalamasıdır. Isıya dönüşen enerji, hız farkının karesiyle artar.",
+      "formula": "ω<sub>son</sub> = (I₁ω₁ + I₂ω₂)/(I₁ + I₂)   ·   Q = ½ [I₁I₂/(I₁ + I₂)] (ω₁ − ω₂)²",
+      "formulaNote": "Başlangıç hızları eşitse kayma olmaz, Q sıfırdır.",
+      "advancedFormula": true
+    }
   ],
-  lab: {
-    intro:
-      "Sayfada üç laboratuvar ve bir atölye bulunur. <a href='#yuvarlanma'>Kaymadan yuvarlanma yarışı</a> bölümünde dört cisim (<em>c</em> = 0, 0,4, 0,5, 1) aynı eğimde yarışır; <strong>Başlangıç değerleri</strong> varsayılan küreyi (<em>L = 4 m</em>, <em>θ = 20°</em>, <em>m = 2 kg</em>, <em>R = 0,15 m</em>) geri yükler, <strong>Veri tablosu</strong> tüm şekillerin ivme ve varış sürelerini listeler. <a href='#korunum'>Açısal momentum korunumu</a> skater modelinde <em>I</em> kaydırıcısını değiştirirken <em>L</em> kartının sabit kaldığını izleyin. <a href='#kenetlenme'>Eş eksenli kenetlenme</a> zıt yönlü <em>ω₂</em> ile enerji kaybını ölçer. <a href='#yuvarlanma-yarisi-atolyesi'>Yuvarlanma yarışı atölyesinde</a> silindir ile halkayı <em>L = 4 m</em>, <em>θ = 30°</em> koşullarında tahmin edip sayısal geri bildirimi karşılaştırın.",
-    experiments: [
+  "lab": {
+    "intro": "<a href='#agirlik-kollari'>İki ağırlıkla</a> bulduğun sonucu farklı kütle dağılımlarıyla sına. Bir ayarı değiştirirken diğerlerini sabit tut.",
+    "experiments": [
       {
-        title: "Aynı kütlede hangi şekil önce varır?",
-        predict:
-          "Eğik düzlemde iki kilogramlık küre ile ince halka aynı yarıçapla bırakılırsa hangisi alt uca önce varır? Kütle ve yarıçapı iki katına çıkarmak varış süresini değiştirir mi?",
-        do: "<strong>Eğik düzlemde kaymadan yuvarlanma yarışı</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas. Önce cismi <em>İnce halka</em> seçip <strong>Yarışı oynat</strong>; ardından <em>İçi dolu küre</em> ile tekrarla. Son olarak kütle ve yarıçap kaydırıcılarını iki katına çıkarıp küre yarışını yeniden çalıştır.",
-        observe:
-          "Varsayılan eğimde küre a ≈ 2,40 m/s², t ≈ 1,83 s, v ≈ 4,38 m/s ve μ<sub>s,min</sub> ≈ 0,104 okur; enerji payı yaklaşık % 71 öteleme / % 29 dönme. Halka a ≈ 1,96 m/s², t ≈ 2,02 s ile küreden sonra varır. Kütle 4 kg ve R = 0,30 m yapıldığında kürenin a ve t değerleri aynı kalır; yalnızca toplam kinetik enerji iki katına çıkar.",
-        explain:
-          "a = g sin θ/(1 + c) denkleminde m ve R yoktur; c büyüdükçe ivme küçülür. Kütle dağılımı eksenden uzaklaştıkça dönüşe daha çok enerji ayrılır ama öteleme ivmesi azalır. Paralel eksen teoremi boyutu değiştirse de şekil katsayısı c'yi değiştirmez.",
+        "title": "Halkanın geride kaldığı yarış",
+        "predict": "Aynı yarıçapta ve eşit kütlede bir küre ile bir halkayı kaymadan yuvarlatsan ne kadar süre farkı beklersin?",
+        "do": "<a href='#yuvarlanma'>Yarışta</a> başlangıç değerlerine dön. İçi dolu küreyi ve ince halkayı sırayla seç. 4 m uzunluk ve 20° eğimde süreleri karşılaştır. Sonra <a href='#yuvarlanma-yarisi-atolyesi'>silindir ve halka için</a> tahminini kaydet.",
+        "observe": "Küre yaklaşık 1,83 s, halka 2,18 s sürüyor. Halka yaklaşık 0,35 s sonra varıyor. İvmeleri sırasıyla 2,40 ve 1,68 m/s².",
+        "explain": "Kürenin ötelemeye ayırdığı pay 5/7, halkanınki 1/2. Eşit kütle ve aynı yükseklik, aynı toplam enerjiyi verir. İlerlemenin hızı bu enerjinin paylaşımına bağlıdır."
       },
       {
-        title: "Kollar toplanınca ω neden üç katına çıkar?",
-        predict:
-          "Skater modelinde I₁ = 3,6 kg·m² ve ω₁ = 4 rad/s iken eylemsizlik aniden I₂ = 1,2 kg·m² olursa ω₂ kaç rad/s olmalı? L ve K kartlarından hangisi değişmez?",
-        do: "<strong>Dış tork sıfırken açısal momentumun korunumu</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas, <strong>Geçişi canlandır</strong> düğmesine bas. I₂ kaydırıcısını 1,2 kg·m² dışında 2,4 ve 4,8 kg·m² değerlerine taşıyarak L kartını her seferinde kontrol et.",
-        observe:
-          "Varsayılanda L = 14,40 kg·m²/s sabit kalır; I₂ = 1,2 iken ω₂ = 12 rad/s, K₁ = 28,80 J → K₂ = 86,40 J ve W<sub>iç</sub> = 57,60 J ölçülür. I₂ iki katına çıkınca ω₂ altıya iner; L kartı yine 14,40 değerinde durur.",
-        explain:
-          "dL/dt = τ<sub>dış</sub> = 0 olduğundan Iω çarpımı korunur. K = L²/(2I) ifadesinde payda küçüldükçe enerji artar; eksen boyunca radyal çekme iş yapar ama tork üretmez. Eksik enerji kasların kimyasal enerjisinden gelir.",
+        "title": "Bir patenci, iki son konum",
+        "predict": "Başlangıçta I = 3,6 kg·m² ve ω = 4 rad/s. Son I değerini 1,2 yerine 2,4 kg·m² yaparsan son hızla enerji nasıl değişir?",
+        "do": "<a href='#korunum'>Patenci deneyinde</a> önce başlangıç değerleriyle geçişi canlandır. Son eylemsizlik momentini 2,4 kg·m² olarak değiştir ve tekrar oynat.",
+        "observe": "L iki denemede de 14,4 kg·m²/s. Son hız 12 rad/s yerine 6 rad/s, son enerji de 86,4 J yerine 43,2 J oluyor.",
+        "explain": "Son eylemsizlik momenti iki katına çıktığında hem L/I hem de L²/(2I) yarıya iner."
       },
       {
-        title: "Zıt yönlü diskler kenetlenince enerji nereye gider?",
-        predict:
-          "Üst disk ω₁ = +10 rad/s, alt disk ω₂ = −5 rad/s ile kenetlenince ortak ω<sub>son</sub> pozitif mi çıkar? Mekanik enerjinin yüzde kaçı ısıya gidebilir?",
-        do: "<strong>Eş eksenli iki diskin kenetlenmesi</strong> bölümünde <strong>Başlangıç değerleri</strong>ne bas (<em>I₁ = 2</em>, <em>I₂ = 3 kg·m²</em>). <strong>Kenetlenmeyi canlandır</strong>; ardından ω₂'yi +5 rad/s yapıp aynı |ω| farkıyla ikinci bir deneme çalıştır.",
-        observe:
-          "Zıt yön koşulunda ω<sub>son</sub> = 1 rad/s, L = 5 kg·m²/s, K<sub>ilk</sub> = 137,50 J, K<sub>son</sub> = 2,50 J, ΔK = −135 J (yaklaşık % 98,2 kayıp). Aynı hızlarla aynı yöne döndüklerinde ω<sub>son</sub> = 7 rad/s olur ve enerji kaybı çok daha küçüktür.",
-        explain:
-          "Kenetlenme esnek olmayan bir açısal çarpışmadır: L korunur, K korunmaz. Kayıp ΔK = −½ μ<sub>red</sub>(ω₁ − ω₂)² ile bağıl hız farkının karesine bağlıdır; zıt yönlerde fark büyük olduğundan ısıya giden pay neredeyse tamamdır.",
-      },
-    ],
+        "title": "İkinci diskin yönünü değiştir",
+        "predict": "Bir disk 10 rad/s ile dönüyor. Ötekinin hızını −5 yerine +5 rad/s yaparsan hangi durumda daha çok ısı açığa çıkar?",
+        "do": "<a href='#kenetlenme'>Diskler için</a> başlangıç değerlerine dön. Eylemsizlik momentlerini 2 ve 3 kg·m² olarak tut. Yalnız ikinci diskin yönünü değiştir.",
+        "observe": "Zıt yönde ortak hız 1 rad/s ve açığa çıkan ısı 135 J. Aynı yönde ortak hız 7 rad/s ve ısı 15 J.",
+        "explain": "İlk hız farkı 15 rad/s iken ikincisi 5 rad/s. Fark üç katına çıkınca ısı dokuz katına çıkar."
+      }
+    ]
   },
-  wow: [
+  "wow": [
     {
-      title: "Tren tekerleği neden masif bir halka gibi tasarlanır?",
-      body:
-        "Raylı sistemlerde tekerlek göbekleri hafif alaşım iken dış jant kalın ve ağırdır; tasarımcılar kütleyi eksenden uzak tutarak eylemsizlik momentini büyütür. Bu, başlangıçta yavaş hızlanma gibi görünse de kaymadan yuvarlanmada titreşimi azaltır ve kütlenin yol boyunca stabil dönmesini sağlar. Sayfadaki ince halka (c = 1) modeli aşırı uçtur: aynı R'de ivme yarıya iner; gerçek tekerlek c değerini 0,5 ile 0,7 aralığında tutmaya çalışır.",
+      "title": "Tekerleğin en hızlı noktası",
+      "body": "Kaymadan yuvarlanan tekerleğin merkezi v süratiyle ilerlerken yere değen nokta bir an durur. Tepedeki noktanın dönmeden gelen hızı ilerleme hızıyla aynı yöndedir. Yere göre sürati 2v olur."
     },
     {
-      title: "Foucault sarkacı Dünya mı dönüyor, sarkaç mı?",
-      body:
-        "1851'de Léon Foucault, 28 kg'lık küreyi 67 m ipli dev bir sarkaçla Paris Panthéon'unda sergiledi; gözlemciler salınım düzleminin saat başına yaklaşık 11° kaydığını gördü. Yerel çerçevede bakıldığında bu, sözde bir Coriolis etkisi gibi görünür; asıl açıklama sarkacın büyük açısal momentumunun yer çerçevesine göre sabit kalmasıdır. Dünya saat yönünün tersine döndükçe Kuzey yarımkürede salınım düzlemi saat yönünde kayar. Bu sayfadaki skater deneyi aynı L korunumunu mikro ölçekte gösterir.",
+      "title": "Daha büyük küre, daha az tur",
+      "body": "Aynı uzunlukta iki rampada bir kürenin yarıçapını iki katına çıkar. Hız değişmese de büyük küre aynı yolu yarı sayıda turla tamamlar. Bir turda aldığı yol 2πR’dir."
     },
     {
-      title: "Bowling topu neden içi dolu?",
-      body:
-        "Bowling topunun içi yoğun bir çekirdek ve daha hafif bir kabuktan oluşur; böylece eylemsizlik momenti, homojen bir küreden biraz daha büyük ama tam bir halkadan çok daha küçük kalır. Kaymadan yuvarlanmada c büyüdükçe aynı enerjinin daha büyük payı dönüşe gider ve öteleme hızı düşer. Profesyonel yarışlarda top seçimi, bu c değerinin bant koşullarına göre ayarlanmasıyla ilgilidir; m ve R aynı kalsa bile iç dağılım hızı belirler.",
-    },
+      "title": "Aynı enerji, farklı yön",
+      "body": "Bir diskin dönüşünü tersine çevirdiğinde kinetik enerjisi aynı kalır. Açısal momentumuysa işaret değiştirir. İki diskin hızlarını toplarken bu fark sonuca yansır."
+    }
   ],
-  worked: {
-    title: "30° eğimde silindir–halka yarışı ve enerji bilançosu",
-    prompt:
-      "Eşit kütle (m = 2 kg) ve eşit dış yarıçap (R = 0,15 m) ile içi dolu silindir (c = 0,5) ve ince halka (c = 1,0), θ = 30° eğimli L = 4 m uzunluğundaki düzlemin tepesinden kaymadan yuvarlanıyor (g = 9,81 m/s²). Her cismin ivmesini, varış süresini, alt uç hızını ve toplam kinetik enerjisini hesapla; silindirin ne kadar önde olduğunu birim denetimiyle göster.",
-    steps: [
-      "Ortak ivme formülü: sin 30° = 0,5. Silindir: a<sub>s</sub> = 9,81 × 0,5 / (1 + 0,5) = 4,905/1,5 = 3,27 m/s². Halka: a<sub>h</sub> = 4,905/2 = 2,45 m/s² (m/s² biriminde g ve sin θ boyutsuz).",
-      "Varış süresi: t = √(2L/a). Silindir: t<sub>s</sub> = √(8/3,27) = 1,56 s. Halka: t<sub>h</sub> = √(8/2,45) = 1,81 s. Fark Δt = 0,25 s; silindir önde.",
-      "Alt uç hızı: v = a t. Silindir v<sub>s</sub> = 3,27 × 1,56 = 5,11 m/s. Halka v<sub>h</sub> = 2,45 × 1,81 = 4,43 m/s. ω = v/R ile silindir ω ≈ 34,1 rad/s, halka ω ≈ 29,5 rad/s.",
-      "Enerji: düşüş yüksekliği h = L sin θ = 2 m. Toplam K = m g h = 2 × 9,81 × 2 = 39,24 J her iki cisim için eşit (statik sürtünme iş yapmaz). Silindirde K<sub>öte</sub> = 39,24 × 2/3 = 26,16 J, K<sub>dön</sub> = 13,08 J; halkada pay % 50–% 50.",
-      "Sayfada dene: atölyede silindir ve halkayı seç; ölçülen süreler 1,56 s ve 1,81 s, toplam enerji kartları 39,24 J göstermelidir. Yuvarlanma laboratuvarında cisim türlerini değiştirerek aynı a değerlerini doğrula.",
+  "worked": {
+    "title": "İki ağırlıkla bir saniyelik dönüş",
+    "prompt": "Birer kilogramlık iki küçük ağırlık eksenden 1 m uzakta, 1 rad/s hızla dönüyor. Her birini 50 cm uzaklığa çekince yeni hız ne olur? Dış torku ve ağırlıkları taşıyan düzeneğin kendi eylemsizliğini ihmal et.",
+    "steps": [
+      "Başlangıçta her ağırlığın katkısı 1 × 1² = 1 kg·m². İkisi birlikte I = 2 kg·m² yapar.",
+      "Korunacak çarpımı bul. L = Iω = 2 × 1 = 2 kg·m²/s.",
+      "50 cm’yi 0,5 m olarak yaz. İki ağırlığın yeni toplamı 2 × 1 × 0,5² = 0,5 kg·m².",
+      "Açısal momentumu yeni eylemsizlik momentine böl. ω = 2 / 0,5 = 4 rad/s. Başlangıçta bir saniyede 1 radyan tarıyordun, şimdi aynı sürede 4 radyan tarıyorsun."
     ],
-    result:
-      "Silindir 5,11 m/s, halka 4,43 m/s ile alt uca varır. İkisi de 39,24 J enerji kazanmıştır. Halka kütlesinin daha büyük bir bölümünü eksenden uzakta taşır. Kaymadan yuvarlanırken enerjisinin daha büyük bölümü dönmeye ayrıldığı için silindirden 0,25 s sonra varır.",
+    "result": "Uzaklık yarıya indiğinde iki ağırlığın katkısı dörtte bire düştü. Dönüş hızı dört katına çıktı. Bir sonraki deneyde tablanın kendisi de dönüyor. Onun katkısı da dörtte bire düşecek mi?"
   },
-  misconceptions: [
+  "misconceptions": [
     {
-      myth: "Yuvarlanma yarışında daha ağır cisim daha çabuk iner.",
-      truth:
-        "a = g sin θ/(1 + c) ifadesinde kütle yoktur. Atölyede her iki cisim de m = 2 kg taşır; silindir halkadan önce varır çünkü kütlesi eksene daha yakındır (c = 0,5 &lt; 1). Kütle ve yarıçapı birlikte iki katına çıkarmak ivmeyi değiştirmez, yalnızca enerji ölçeğini büyütür.",
+      "myth": "Patenci hızlandıysa dışarıdan tork almıştır.",
+      "truth": "Açısal momentum aynı kalırken eylemsizlik momenti azalabilir. Bu durumda açısal hız artar."
     },
     {
-      myth: "Dış tork sıfırken açısal momentum korunursa dönme enerjisi de korunmalıdır.",
-      truth:
-        "L = Iω sabitken K = L²/(2I) paydada I taşır. Skater düzeneğinde L = 14,40 kg·m²/s sabit kalırken K 28,80 J'den 86,40 J'ye çıkar; W<sub>iç</sub> = 57,60 J kas işinden gelir. Enerji korunumu ancak yalnızca konservatif dış kuvvetlerle mümkündür.",
+      "myth": "Halkanın geç varması sürtünmede daha fazla enerji kaybettiğini gösterir.",
+      "truth": "İdeal kaymadan yuvarlanmada statik sürtünme enerji tüketmez. Halkanın kazandığı enerjinin yarısı dönmeye gider."
     },
     {
-      myth: "İki disk kenetlenince sürtünme torku ortak açısal hızı ve ısınan enerjiyi değiştirir.",
-      truth:
-        "Sayfa notunda τ<sub>k</sub> öğretim amaçlı sabit tutulur ama ω<sub>son</sub> = (I₁ω₁ + I₂ω₂)/(I₁ + I₂) ve ΔK yalnızca başlangıç I ve ω değerlerine bağlıdır. Daha büyük τ<sub>k</sub> kenetlenmeyi hızlandırır, aynı son duruma ulaşılan enerji faturasını değiştirmez.",
-    },
+      "myth": "Diskler kenetlenirken toplam açısal momentum korunuyorsa ısınma olmaz.",
+      "truth": "Başlangıçtaki açısal hızlar farklıysa kayma olur. İç torklar birbirini dengelerken mekanik enerji azalabilir."
+    }
   ],
-  glossary: [
+  "glossary": [
     {
-      term: "Eylemsizlik momenti (I)",
-      definition:
-        "Katı cismin sabit bir eksen etrafındaki dönme hareketine karşı gösterdiği direnç; I = ∑ mᵢ rᵢ² veya sürekli cisimde ∫ r² dm.",
+      "term": "Eylemsizlik momenti (I)",
+      "definition": "Dönme hızındaki değişime karşı gösterilen direncin ölçüsü. Seçilen eksene göre I = Σ mᵢrᵢ² veya sürekli cisimde I = ∫ r² dm."
     },
     {
-      term: "Şekil katsayısı (c)",
-      definition:
-        "Eylemsizlik momentini c m R² biçiminde yazmayı sağlayan boyutsuz oran; küre 2/5, silindir 1/2, ince halka 1.",
+      "term": "Şekil katsayısı (c)",
+      "definition": "I = cmR² eşitliğindeki boyutsuz sayı. Düzgün dolu kürede 2/5, düzgün dolu silindirde 1/2, ince halkada 1."
     },
     {
-      term: "Açısal momentum (L)",
-      definition:
-        "Dönme hareketinin momentum karşılığı; sabit eksen için L = Iω, birimi kg·m²/s.",
+      "term": "Açısal momentum (L)",
+      "definition": "Sabit bir eksen çevresindeki dönmede eksen doğrultusundaki bileşeni L = Iω ile hesaplanan büyüklük. Birimi kg·m²/s."
     },
     {
-      term: "Kaymadan yuvarlanma",
-      definition:
-        "Temas noktasında anlık hızın sıfır olduğu yuvarlanma; v = ωR bağı ve statik sürtünme kısıtı altında a = g sin θ/(1 + c).",
+      "term": "Kaymadan yuvarlanma",
+      "definition": "Sabit zemine değen noktanın anlık hızının sıfır olduğu hareket. Merkezin hızı v = ωR."
     },
     {
-      term: "İç mekanik iş",
-      definition:
-        "Sistem içi kuvvetlerin yaptığı iş; dış tork sıfırken L korunurken K değişimini W<sub>iç</sub> = ΔK olarak açıklar.",
+      "term": "İç mekanik iş",
+      "definition": "Sistemin bir parçasının ötekine uyguladığı kuvvetin yaptığı iş. Ağırlıkları içeri çekmek buna örnektir."
     },
     {
-      term: "Azaltılmış kütle (μ<sub>red</sub>)",
-      definition:
-        "İki eksenli kenetlenmede enerji kaybı formülünde I₁I₂/(I₁ + I₂) olarak geçen etkin eylemsizlik.",
+      "term": "İndirgenmiş eylemsizlik momenti",
+      "definition": "İki disk arasındaki kaymaya bağlı enerji kaybını hesaplamada kullanılan I₁I₂/(I₁ + I₂) katsayısı. Birimi kg·m²."
     },
     {
-      term: "Paralel eksen teoremi",
-      definition:
-        "Eylemsizlik momentini kütle merkezinden d kadar kaydırınca I = I<sub>km</sub> + m d² artışını veren kural.",
-    },
+      "term": "Paralel eksen teoremi",
+      "definition": "Eksen, kütle merkezinden geçen paralel eksenden d kadar uzaktaysa I = I<sub>merkez</sub> + md² bağıntısı geçerlidir."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "<strong>Fizik I</strong> ve <strong>Klasik Mekanik</strong> derslerinde bu sayfadaki skaler denklemler vektör ve tensör diline genişler. Üç boyutta <em><strong>L</strong> = <strong>I</strong> ω</em> bağıntısında <strong>I</strong> simetrik bir tensördür; asal eksenlerde çapraz terimler sıfırlanır ve sayfadaki dört model tek eksenli özel durum olur. Euler denklemi <em>d<strong>L</strong>/dt = <strong>τ</strong><sub>dış</sub></em> ile sabit yön ekseni yerine ön işlem ve nutasyon içeren cisim hareketini açıklar. Kaymadan yuvarlanma problemleri <strong>holonom kısıtlar</strong> (v = ωR) altında Lagrange mekaniğinde türetilir; genelleştirilmiş koordinat sayısı bir azalır. Enerji paylaşımı <em>1/(1 + c)</em> oranı, ileri düzeyde normal mod analizi ve tekerlek–ray etkileşiminin basitleştirilmiş girişidir.",
-      "Kenetlenme deneyindeki enerji kaybı, <strong>makine elemanları</strong> ve fren sistemlerinde günlük bir sorudur: debriyaj disklerinin ısınması ΔK'nin tam karşılığıdır. Biyomekaniğe uzanan yolda patenci modelindeki radyal iç kuvvet, kas–tendon sisteminin yaptığı işin nicel ölçüsüne dönüşür. Gökyüzüne dönerseniz Kepler'in ikinci yasası (eşit alanlar) merkezî kuvvet altında açısal momentum korunumunun geometrik ifadesidir; bu sayfadan <a href='kepler-yasalari.html'>Kepler Yasaları</a> sayfasına geçiş doğaldır.",
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Üç boyutta açısal hızla açısal momentum farklı doğrultularda olabilir. Aralarındaki ilişkiyi eylemsizlik tensörü verir. Asal eksenlerden biri etrafında dönüşte tek bir I değeri yeterlidir.",
+      "Yörüngede de aynı soruyu sorabilirsin. Bir gezegeni Güneş’e doğru çeken kuvvetin Güneş’e göre torku sıfırdır. Gezegen yaklaşırken açısal hızı artar. <a href='kepler-yasalari.html'>Kepler’in eşit alanlar yasasında</a> bu değişimi izle."
     ],
-    topics: [
-      "Atalet tensörü ve asal eksenler",
-      "Euler denklemleri ve üç boyutlu dönme",
-      "Holonom kısıtlar ve Lagrange mekaniği",
-      "Enerji–momentum korunumu ayrımı",
-      "Debriyaj ve esnek olmayan çarpışma",
-      "Kepler yörüngelerinde L korunumu",
-    ],
+    "topics": [
+      "Eylemsizlik tensörü",
+      "Asal eksenler",
+      "Kepler yörüngeleri"
+    ]
   },
-  quiz: [
+  "quiz": [
     {
-      question:
-        "L = 4 m, θ = 20°, m = 2 kg, R = 0,15 m varsayılanında içi dolu kürenin alt uç hızı yaklaşık 4,38 m/s ölçülüyor. Yalnızca cismi ince halkaya çevirirseniz (diğer tüm kaydırıcılar sabit) alt uç hızı nasıl değişir?",
-      options: [
-        "Artar; halkanın tüm kütlesi dış çemberde olduğu için daha çabuk iner",
-        "Aynı kalır; m ve R değişmediği için hız da değişmez",
-        "Azalır; c = 1 büyük olduğu için ivme ve hız küçülür",
-        "Önce artar sonra azalır; enerji paylaşımı hızı salınımlı yapar",
+      "question": "Yalnız iki noktasal ağırlığın döndüğü düzende her uzaklık öncekinin üçte birine iniyor. Net dış tork sıfırsa açısal hız ne olur?",
+      "options": [
+        "Üç katına çıkar.",
+        "Dokuz katına çıkar.",
+        "Üçte bire iner."
       ],
-      answer: 2,
-      explanation:
-        "Halkada c = 1 olduğundan a = g sin 20°/2 ≈ 1,20 m/s²'ye düşer (kürede ≈ 2,40 m/s²). Aynı L için v = √(2 a L) kürenin yaklaşık 4,38 m/s değerinden belirgin şekilde küçük çıkar. Kütle dağılımı ivmede belirleyicidir, toplam kütle değil.",
+      "answer": 1,
+      "explanation": "Her katkı mr² olduğundan toplam I dokuzda bire iner. Iω sabit kalırsa ω dokuz katına çıkar."
     },
     {
-      question:
-        "Skater düzeneğinde I₁ = 3,6 kg·m² ve ω₁ = 4 rad/s sabitken I₂ = 0,9 kg·m² seçilirse ω₂ kaç rad/s olur ve K₂/K₁ oranı nedir?",
-      options: [
-        "ω₂ = 16 rad/s; oran 4",
-        "ω₂ = 12 rad/s; oran 3",
-        "ω₂ = 16 rad/s; oran 16/9",
-        "ω₂ = 9,6 rad/s; oran 2,67",
+      "question": "Aynı yükseklikten kaymadan inen, eşit kütleli bir silindir ve ince halka için hangi gözlem modelle tutarlıdır?",
+      "options": [
+        "Silindir önce varır. İkisinin de alttaki toplam kinetik enerjisi eşittir.",
+        "Halka önce varır. Altta daha çok enerji kazanmıştır.",
+        "İkisi aynı anda varır. Kütleleri eşittir."
       ],
-      answer: 0,
-      explanation:
-        "L = 3,6 × 4 = 14,40 kg·m²/s korunur; ω₂ = L/I₂ = 14,40/0,9 = 16 rad/s. K₂/K₁ = (L²/2I₂)/(L²/2I₁) = I₁/I₂ = 3,6/0,9 = 4. Varsayılan I₂ = 1,2 kg·m² düzeninde ω₂ = 12 rad/s ve aynı oran I₁/I₂ = 3 olur; sayfadaki kartlarla doğrula.",
+      "answer": 0,
+      "explanation": "Eşit mgh kazancı farklı paylaşılır. İçi dolu düzgün silindirin ötelemeye ayırdığı pay 2/3, halkanınki 1/2 olur."
     },
     {
-      question:
-        "Kenetlenme bölümünde I₁ = 2 kg·m², ω₁ = 10 rad/s, I₂ = 3 kg·m², ω₂ = −5 rad/s varsayılanında ısıya giden enerji yaklaşık ne kadardır ve başlangıç kinetik enerjisinin yüzde kaçına karşılık gelir?",
-      options: [
-        "≈ 15 J; yaklaşık % 11",
-        "≈ 45 J; yaklaşık % 33",
-        "≈ 135 J; yaklaşık % 98",
-        "≈ 137,5 J; % 100 (tüm enerji ısınır)",
+      "question": "Dış tork yokken özdeş iki disk +6 ve −2 rad/s ile dönüyor. Kenetlenince ne olur?",
+      "options": [
+        "Birlikte dururlar.",
+        "Ortak hız +4 rad/s olur.",
+        "Ortak hız +2 rad/s olur."
       ],
-      answer: 2,
-      explanation:
-        "ω<sub>son</sub> = (20 − 15)/5 = 1 rad/s, K<sub>ilk</sub> = 100 + 37,5 = 137,50 J, K<sub>son</sub> = ½ × 5 × 1² = 2,50 J. Kayıp 135 J, yani 135/137,5 ≈ % 98,2. ΔK formülü −½ × (6/5) × 15² = −135 J ile örtüşür.",
-    },
+      "answer": 2,
+      "explanation": "Eylemsizlik momentleri eşit olduğundan işaretli hızların ortalamasını al. (6 − 2)/2 = 2 rad/s. Bir miktar enerji ısıya dönüşür."
+    }
   ],
-  reasoning: [
+  "reasoning": [
     {
-      title: "İçi dolu küre ile içi boş kabuk aynı anda inecek mi?",
-      example:
-        "Bir öğretmen iki aynı dış yarıçaplı topu serbest bırakır: biri homojen dolu küre, öbürü ince kabuk (halka gibi). Öğrenciler 'hepsi aynı anda varır, çünkü kütle ve yarıçap eşit' der. Öğretmen eğimi 30° yapıp ikisinin de kaymadan yuvarlandığını söyler; fakat alt uçta hızları farklı ölçülür.",
-      prompt:
-        "Öğrenci gerekçesindeki hangi varsayım yanlıştır? c katsayıları farklıyken hangi nicelik değişir, hangisi değişmez? Alt uç toplam kinetik enerjilerini karşılaştır.",
-      model:
-        "Öteleme yarışında yalnızca kütle belirleyiciyken kaymadan yuvarlanmada ivme a = g sin θ/(1 + c) ile şekle bağlıdır; dolu küre c = 0,4, kabuk c = 1 alır, küre daha önce varır. m ve R eşitse toplam K = m g L sin θ aynı kalır (30°, L = 4 m, m = 2 kg için 39,24 J). Fark hız paylaşımındadır: kürede öteleme payı daha büyüktür.",
-    },
+      "title": "Dolu küre ile küresel kabuk",
+      "example": "Aynı dış yarıçapta ve eşit kütlede iki top, 2 m düşey yükseklikten kaymadan iniyor. Dolu kürede c = 2/5, ince küresel kabukta c = 2/3. Her biri 2 kg.",
+      "prompt": "Alt uçtaki toplam enerjileri eşitse aynı anda mı varırlar? İvme ve enerji paylaşımından yararlanarak açıkla.",
+      "model": "İkisi de 2 × 9,81 × 2 = 39,24 J kazanır. Dolu kürede c daha küçük olduğundan aynı eğimde ivmesi daha büyüktür ve önce varır. Dolu kürenin öteleme payı 5/7, küresel kabuğunki 3/5 olur. Küresel kabukla ince halkanın katsayıları farklıdır."
+    }
   ],
-  next: [
+  "next": [
     {
-      href: "tork-denge.html",
-      title: "Tork ve Denge: Kaldıraçtan Kayan Merdivene",
-      why: "Dönme dinamiğinin öncülü: net tork ve eylemsizlik momenti Iα = Στ denklemi kaldıraç ve kiriş deneylerinde somutlanır.",
+      "href": "tork-denge.html",
+      "title": "Tork ve Denge: Kaldıraçtan Kayan Merdivene",
+      "why": "Kuvvetin uygulandığı noktanın torku nasıl değiştirdiğini incele."
     },
     {
-      href: "dairesel-hareket.html",
-      title: "Dairesel Hareket: Hiç Yere Varmayan Düşüş",
-      why: "ω ve açısal ivme dilini düzgün dairesel hareketle pekiştir; merkezcil ivme ile dönen çerçeve sözde kuvvetlerini karşılaştır.",
+      "href": "dairesel-hareket.html",
+      "title": "Dairesel Hareket: Hiç Yere Varmayan Düşüş",
+      "why": "Merkezcil ivme ile açısal hızı ilişkilendir."
     },
     {
-      href: "is-enerji.html",
-      title: "İş, Enerji ve Güç Laboratuvarı",
-      why: "Kenetlenmede kaybolan 135 J, iç iş W<sub>iç</sub> ve potansiyel–kinetik dönüşümlerini aynı enerji bütçesi çerçevesinde oku.",
-    },
+      "href": "is-enerji.html",
+      "title": "İş, Enerji ve Güç Laboratuvarı",
+      "why": "Bir mekanik enerji kaybını iş ve ısı üzerinden açıkla."
+    }
   ],
-  sources: [
+  "sources": [
     {
-      title: "OpenStax · University Physics Vol. 1, 11.1 Rolling Motion",
-      url: "https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion",
-      note: "Kaymadan yuvarlanma ivmesi, şekil katsayıları ve eğik düzlem örnekleri (İngilizce, açık ders kitabı).",
+      "title": "OpenStax · University Physics Vol. 1, 11.1 Rolling Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion",
+      "note": "Kaymadan yuvarlanma ivmesi, şekil katsayıları ve eğik düzlem örnekleri (İngilizce, açık ders kitabı)."
     },
     {
-      title: "OpenStax · University Physics Vol. 1, 11.3 Conservation of Angular Momentum",
-      url: "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum",
-      note: "L korunumu, buz pateni örneği ve esnek olmayan çarpışmalar (İngilizce).",
+      "title": "OpenStax · University Physics Vol. 1, 11.3 Conservation of Angular Momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum",
+      "note": "L korunumu, buz pateni örneği ve esnek olmayan çarpışmalar (İngilizce)."
     },
     {
-      title: "The Feynman Lectures on Physics · Vol. I, Ch. 19: Center of Mass; Moment of Inertia",
-      url: "https://www.feynmanlectures.caltech.edu/I_19.html",
-      note: "Eylemsizlik momentinin tanımı ve katı cisimlerde dönme enerjisi (İngilizce, açık erişim).",
-    },
+      "title": "The Feynman Lectures on Physics · Vol. I, Ch. 19: Center of Mass; Moment of Inertia",
+      "url": "https://www.feynmanlectures.caltech.edu/I_19.html",
+      "note": "Eylemsizlik momentinin tanımı ve katı cisimlerde dönme enerjisi (İngilizce, açık erişim)."
+    }
   ],
-  revision: "Aralık 2026",
+  "revision": "Aralık 2026",
+  "moments": {
+    "Başlangıcın yarısı": {
+      "at": 500,
+      "question": "Kol henüz ilk uzunluğunun dörtte üçünde. Sarı dilim büyürken açısal hız hangi değere ulaştı?",
+      "description": "Yarıçap 0,75 katına indi. Aynı zaman aralığındaki açı büyüdü. Açısal hız başlangıçtakinin yaklaşık 1,78 katı, açısal momentum ise değişmedi."
+    },
+    "Başlangıcın dörtte üçü": {
+      "at": 500,
+      "question": "Yarıçap şeridi ile hız şeridi kesikli çizgiyi aynı yönde mi geçiyor? İlk koşula göre sarı dilim nasıl değişti?",
+      "description": "Kollar yarı yolda başlangıç uzunluğunun sekizde yedisine indi. Açısal hız yaklaşık 1,31 katına çıktı. İlk koşulun aynı anına göre taranan açı daha küçük."
+    }
+  },
+  "reading": {
+    "question": "Patenci kollarını topladığında neden hızlanır?",
+    "intro": "Patencinin bir saniyede ne kadar döndüğünü düşün. Ellerini gövdesine yaklaştırınca kütlesi aynı kalıyor. Değişen, bu kütlenin dönme eksenine olan uzaklığı. İki ağırlıkla aynı etkiyi inceleyelim.",
+    "lens": "Altın renkli ağırlığın eşit sürelerde bıraktığı iki izi merkeze birleştir. Aradaki açı, kol kısalırken nasıl değişiyor?",
+    "practice": "Uzaklığı değiştir, hızları karşılaştır",
+    "takeaway": "Patencinin nasıl hızlandığını açıklarken önce dış torku, sonra kütlenin yerini sor. Açısal momentum aynı kalabilir. Dönme enerjisindeki artışı ise kasların yaptığı iş açıklar."
+  }
 };

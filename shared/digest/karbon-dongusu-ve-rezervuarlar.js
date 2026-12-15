@@ -3,8 +3,8 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
   slug: "karbon-dongusu-ve-rezervuarlar",
   predict: "Sarı işaret yapraktan ayrıldıktan sonra hangi yolu izler? Hangi aşamada yeniden bir karbondioksit molekülünün parçası olur?",
   transfer: {
-    "prompt": "Bir parkın ağaçlarında 60 ton, toprağında ve dökülen yapraklarında 40 ton karbon var. Ağaçlardan yere 3 ton karbon geçiyor. Ardından ayrıştırıcılar havaya 1 ton karbon veriyor. Başka geçiş yoksa iki depoda ne kadar kalır?",
-    "answer": "Ağaçlarda 60 − 3 = 57, toprak ve dökülen yapraklarda 40 + 3 − 1 = 42 ton kalır. İki deponun toplamı 99 ton. Üç tonluk geçiş parkın içinde gerçekleşti. Parkın dışına çıkan tek miktar, havaya verilen 1 ton."
+    "prompt": "Bir derenin kıyısında ağaçlardaki karbon 60 ton, yerdeki yapraklar ve topraktaki karbon 40 ton. Ağaçlardan 3 ton karbon yapraklarla yere iniyor. Dere bu yaprakların taşıdığı karbonun 1 tonunu alanın dışına sürüklüyor. Ormanın iki deposunda ne kadar kalır? Bu bilgilerle havaya ne kadar karbon geçtiğini söyleyebilir misin?",
+    "answer": "Başka geçiş yoksa ağaçlarda 60 − 3 = 57 ton, yerde 40 + 3 − 1 = 42 ton kalır. Ormanın toplamı 99 ton. Kaybolan bir tonu dere taşıdı. Bu kaydı kullanarak havaya bir ton karbon salındığı sonucuna varamam. Bunun için havayla alışverişi ayrıca ölçmeliyim."
   },
   title: "Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi",
   field: "Yer ve Çevre Bilimleri",
@@ -24,7 +24,7 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
     }
   },
   hook: "Bir ağacın yaprağında, yazın havadan aldığı tek bir karbon atomunu işaretlediğini düşün. Sonbaharda o atomu yeniden havada buldun. Arada toprağa uğradığını söyleyebilir misin?",
-  bigIdea: "Tek bir atomu izlersen karbonun hangi yollardan taşınabildiğini görürsün. Bir ormanda ne kadar karbon biriktiğini bulmak içinse giren ve çıkan miktarları birlikte ölçersin. Bir anda içeride bulunan miktara <strong>stok</strong>, birim zamanda sınırı geçen miktara <strong>akı</strong> denir.",
+  bigIdea: "Yaprağın düşmesi ağacın karbonunu azaltır. Ağacı ve toprağı birlikte sayarsan bu geçiş içeride kalır. Karbonun nerede biriktiğini anlamanın ilk adımı, ölçtüğün alanın sınırını çizmektir.",
   story: [
     "İlk yol yaprağın üzerinde başlıyor. Fotosentez sırasında bitki havadaki karbondioksitten aldığı karbonu şekerin yapısına katar. Bu şekerin bir bölümü bitkinin kendi solunumunda kullanılır. O zaman işaretlediğin atom, yaprak hâlâ daldaysa bile karbondioksitle havaya dönebilir.",
     "Aynı karbon, yaprağın hücre duvarındaki selüloza da katılabilir. Bu kez sonbaharda yaprakla birlikte toprağa iner. Dökülen yaprakları parçalayan canlılar solunum yaparken karbonun bir bölümünü karbondioksit olarak geri verir. Bir bölümü de uzun süre toprakta kalabilir. Çizimdeki eşit oynatma süreleri bu iki yolun ne kadar sürdüğünü ölçmez.",
@@ -33,36 +33,30 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
   ],
   core: [
     {
-      "heading": "Depoda ne var, sınırdan ne geçti?",
-      "body": "Bir deponun diğer adı <strong>rezervuar</strong>. Bir anlık ölçümde atmosferde 870 gigaton karbon bulduğumuzu varsayalım. Bu bir stoktur. Bir yılda atmosferden okyanusa 80 gigaton karbon geçiyorsa akı 80 GtC/yıldır. GtC birimi yalnız karbonun kütlesini sayar. Karbondioksitteki oksijenin kütlesini bu sayıya katmayız. Modeldeki sayılar hesap yapmaya yarayan örneklerdir.",
-      "formula": "Stok değişimi = giren miktar − çıkan miktar",
-      "formulaNote": "Aynı zaman aralığını ve aynı sınırı kullan. Bir akıyı miktara çevirmek için o aralıktaki ortalama akıyla süreyi çarp."
+      "heading": "Bir fotoğraf ile bir yıllık kayıt",
+      "body": "Bir <strong>rezervuar</strong> karbon deposudur. Bir anda içindeki karbon miktarına <strong>stok</strong>, birim zamanda sınırdan geçen miktara <strong>akı</strong> denir. Örneğin bir ormanda 100 ton karbon varken bitkiler yılda 8 ton karbon alıp canlılar solunumla 6 ton geri verebilir. Başka geçiş yoksa bir yıl sonra 102 ton sayarsın.",
+      "more": "Ton ile ton/yıl nasıl toplanır?",
+      "further": "Önce ortalama akıyı süreyle çarp. Yılda 8 tonluk akı yarım yılda 4 ton taşır. Küresel hesaplarda 1 gigaton karbon (GtC) bir milyar ton karbondur. Karbondioksitteki oksijeni bu kütleye katmayız.",
+      "advancedFormula": true,
+      "formula": "Stok değişimi = (ortalama giriş akısı − ortalama çıkış akısı) × süre"
     },
     {
-      "heading": "Yüzlerce gigaton taşınsa da stok sabit kalabilir",
-      "body": "Atmosferden okyanusa yılda 80 GtC, karaya 120 GtC geçiyor. İki depodan da aynı miktarda karbon havaya dönsün. Yıllık toplam çıkış 200 GtC. Giriş de 200 GtC. Şimdi fosil yakıtlardan yılda 5 GtC daha eklersen giriş 205 GtC’ye yükselir. Diğer geçişler sabit kaldığı sürece bir yılda atmosfer 5 GtC kazanır, fosil deposu 5 GtC kaybeder.",
-      "formula": "ΔA = (205 − 200) GtC/yıl × 1 yıl = 5 GtC",
-      "formulaNote": "A atmosferi, O yüzey okyanusunu, B karadaki canlıları ve toprağı, F fosil deposunu gösterir."
+      "heading": "Stok sabitken de karbon taşınır",
+      "body": "Atmosferden yılda 80 GtC okyanusa, 120 GtC karaya geçsin. İki depo aldığını geri verirse atmosferin yıllık çıkışı da girişi de 200 GtC olur. Tek tek atomlar değişirken toplam sabit kalabilir.",
+      "more": "Dengeye fosil yakıt salımı ekle",
+      "further": "Fosil yakıtlardan yılda 5 GtC daha eklersen aynı çıkışla bir yılda atmosfer 5 GtC kazanır, fosil deposu 5 GtC kaybeder. Dört depoyu topladığında bu iki değişimin birbirini götürdüğünü görürsün."
     },
     {
-      "heading": "Bir atom ne kadar kalır?",
-      "body": "Dengede ve iyi karışmış bir depoyu düşün. Stoku birim zamanda çıkan miktara böldüğünde ortalama <strong>kalma süresini</strong> bulursun. 870 GtC için yılda 200 GtC çıkış varsa sonuç 4,35 yıldır. Bir atom daha çabuk ayrılabilir, bir başkası daha uzun kalabilir. Çıkmış bir atomun geri dönmesi de mümkün. Bu yüzden tek tek atomların değişim hızıyla atmosferdeki fazladan karbonun ne kadar sürede azalacağı ayrı sorulardır.",
-      "formula": "τ = A / (f<sub>ao</sub> + f<sub>ab</sub>)",
-      "formulaNote": "Aynı stokta çıkış iki katına çıkarsa ortalama süre yarıya iner. Bu sırada stokun sabit kalabilmesi için giriş de aynı ölçüde artmalıdır."
-    },
-    {
-      "heading": "Salımın ne kadarı havada birikti?",
-      "body": "Bir dönemde atmosfere 50 GtC ekledin. Dönem sonunda atmosferdeki net artış 22,5 GtC ise <strong>havadaki kalım oranı</strong> α = 22,5/50 = 0,45 olur. Bu bir paydır. Kalma süresindeki gibi yıl birimi taşımaz. Burada kalan 27,5 GtC’yi okyanus ve kara arasında eşit paylaştırıyoruz. Gerçekte iki deponun ne kadar karbon tuttuğunu ayrı ölçümlerle araştırman gerekir.",
-      "formula": "ΔA = α E T;  ΔO = ΔB = (1 − α) E T / 2",
-      "formulaNote": "E yıllık salım, T geçen süre. α bu örnekte dönem boyunca sabit kabul ediliyor."
-    },
-    {
-      "heading": "Modelin sınırını denetle",
-      "body": "İlk hesapta okyanus ile kara, aldıkları kadar karbon veriyordu. İkinci hesapta ise fazladan karbonun bir bölümünü tuttular. Bu iki sonucun ayrıldığı yeri bulmak için her kutuya giren oklarla çıkan okları karşılaştır. Derin okyanusa geçiş, yangınlar ve kayaların aşınması bu küçük modelin dışında kalıyor. Atmosferde biriken karbondioksitin enerji dengesini nasıl etkilediğini <a href='iklim-ve-sera-etkisi.html'>İklim ve Sera Etkisi</a> dersinde deneyebilirsin."
+      "heading": "Bir atomun süresi, bir salımın payı",
+      "body": "Dengede, iyi karışmış bir depoda stoku toplam çıkış akısına böl. Bulduğun <strong>ortalama kalma süresi</strong> bir atomun o depoda geçirdiği zamanı anlatır. Havadaki net artışı aynı dönemdeki insan kaynaklı salıma bölersen <strong>kalım oranını</strong> bulursun. Bu ikinci sayı bir paydır.",
+      "more": "4,35 yıl ile %45 ne anlatıyor?",
+      "further": "870 GtC’lik bir depodan yılda 200 GtC çıkarsa süre 870/200 = 4,35 yıl olur. Başka bir hesapta 50 GtC salıma karşılık atmosferde 22,5 GtC artış ölçersen pay 22,5/50 = %45 çıkar. Atmosferden çıkan karbon geri dönebilir. Bu yüzden fazladan salınan karbonun etkisinin ne kadar süreceğini ilk bölme işleminden öğrenemezsin.",
+      "advancedFormula": true,
+      "formula": "τ = stok / toplam çıkış akısı · α = net atmosfer artışı / toplam salım"
     }
   ],
   lab: {
-    "intro": "Önce dört depodaki bir yıllık değişimi karşılaştır. Ardından <a href='#kalma-suresi-atolyesi'>kalma süresini tahmin et</a>. Son bölümde on yıllık salımın ne kadarının havada biriktiğini ölç. Her aşamada sonucun birimini yaz. Aynı sayıyı yıl ve yüzde olarak okumak seni iki farklı yoruma götürür.",
+    "intro": "Bir yıllık hesapta dört deponun toplamını kontrol et. Ardından <a href='#kalma-suresi-atolyesi'>kalma süresini tahmin et</a>. Son hesapta on yıllık salımın ne kadarının havada biriktiğini bul. Sonuçlardan hangisini yılla, hangisini yüzdeyle ifade ediyorsun?",
     "experiments": [
       {
         "title": "İki yönde eşit akış",
@@ -121,15 +115,15 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
     }
   ],
   worked: {
-    "title": "Fazladan 0,1 gigaton nereden geldi?",
-    "prompt": "Bir rapor on yılda 50 GtC salındığını, atmosferin 22,5 GtC, kara ve okyanusun da ayrı ayrı 13,8 GtC kazandığını söylüyor. Yılda 5 GtC salım, %45 kalım ve iki eşit pay varsayımıyla bu raporu denetle.",
+    "title": "Dallar, toprak ve hava",
+    "prompt": "Bir bahçede ağaçlarda 35 ton, yerdeki yapraklar ve toprakta 15 ton karbon var. Yaprak dökümüyle 4 ton karbon yere indi. Ardından ayrıştırıcılar solunumla havaya 1 ton karbon verdi. Bahçede başka giriş ya da çıkış yok. Sonucu iki yoldan doğrula.",
     "steps": [
-      "Yıllık salımı süreyle çarp. 5 × 10 = 50 GtC. Bunun %45’i atmosferde biriktiğinden havadaki artış 0,45 × 50 = 22,5 GtC olur.",
-      "Kalan: (1 − α) E T = 0,55 × 50 = 27,5 GtC. Eşit pay: ΔO = ΔB = 27,5 / 2 = 13,75 GtC; sayfa bir ondalıkla 13,8 GtC yazar.",
-      "Toplam: 22,5 + 13,8 + 13,8 = 50,1 GtC (yuvarlama); tam aritmetik 22,5 + 13,75 + 13,75 = 50,0 GtC = E·T.",
-      "Son stoklar: A = 870 + 22,5 = 892,5 GtC; O = 900 + 13,75 = 913,75 GtC; B = 2 500 + 13,75 = 2 513,75 GtC (tabloda yuvarlanmış)."
+      "Ağaçları tek başına say. 35 − 4 = 31 ton karbon kaldı.",
+      "Yerdeki depoya önce düşenleri ekle, sonra havaya çıkanı çıkar. 15 + 4 − 1 = 18 ton.",
+      "Depoları birleştir. Son miktar 31 + 18 = 49 ton. Başlangıçta 35 + 15 = 50 tondu.",
+      "Bu kez yalnızca bahçenin dış sınırını izle. Düşen yapraklar içeride kaldı. Havaya giden 1 tonu çıkarınca yine 49 tonu bulursun."
     ],
-    "result": "Yuvarlamadan önce üç artışı topladığında 50 GtC elde edersin. Kara ve okyanus için 13,75’i ayrı ayrı 13,8’e yuvarlamak her birine görünürde 0,05 GtC ekledi. İki küçük fark rapordaki 0,1 GtC’yi açıklıyor."
+    "result": "Bahçenin kaybı 1 ton karbon. Ağaçların kaybettiği 4 tonu bir de bahçenin toplamından çıkarsan aynı geçişi iki kez sayarsın."
   },
   misconceptions: [
     {
@@ -192,37 +186,34 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
   },
   quiz: [
     {
-      "question": "Fosil salımı yok. Okyanusa geçen 80 GtC ve karaya geçen 120 GtC aynı yıl atmosfere geri dönüyor. Atmosferdeki net değişim nedir?",
+      "question": "Bütün ormanı tek depo sayıyorsun. Hangi olay karbonu bu deponun dışına taşır?",
       "options": [
-        "0 GtC",
-        "80 GtC",
-        "200 GtC",
-        "870 GtC"
-      ],
-      "answer": 0,
-      "explanation": "İki yöndeki 200 GtC birbirini dengeler. Havanın stokundaki değişim sıfırdır."
-    },
-    {
-      "question": "α = 0,45, E = 10 GtC/yıl, T = 10 yıl için ΔA kaçtır?",
-      "options": [
-        "22,5 GtC",
-        "45 GtC",
-        "4,5 GtC",
-        "100 GtC"
+        "Yaprağın dala bağlıyken kuruması",
+        "Ayrıştırıcıların havaya karbondioksit vermesi",
+        "Dökülen yaprağın toprakla karışması"
       ],
       "answer": 1,
-      "explanation": "On yılda toplam 100 GtC salınır. Bunun %45’i havada birikirse 45 GtC artış olur."
+      "explanation": "Havaya verilen karbon sınırı aşar. Yaprağın yalnızca yer değiştirmesi ormanın toplamını azaltmaz."
     },
     {
-      "question": "τ = 4,35 yıl iken çıkış akısı iki katına çıkarsa (A sabit) yeni τ yaklaşık ne olur?",
+      "question": "Dengedeki bir depoda 120 ton karbon var. Her yıl 30 ton giriyor, 30 ton çıkıyor. Ortalama kalma süresi kaç yıl?",
       "options": [
-        "8,7 yıl",
-        "4,35 yıl",
-        "2,18 yıl",
-        "0,44 yıl"
+        "4 yıl",
+        "2 yıl",
+        "0 yıl"
+      ],
+      "answer": 0,
+      "explanation": "120 tonu yılda 30 tonluk çıkışa böl. Girişle çıkışı toplarsan depodan ayrılan karbonu fazla sayarsın."
+    },
+    {
+      "question": "On yılda 80 GtC salındı ve atmosferde 32 GtC artış ölçüldü. Bu iki sayıyla ne söyleyebilirsin?",
+      "options": [
+        "Her atom 2,5 yılda havadan ayrıldı.",
+        "Kara ile okyanus tam 24’er GtC aldı.",
+        "Dönemin kalım oranı %40 oldu."
       ],
       "answer": 2,
-      "explanation": "Stok sabitken kalma süresi çıkış akısıyla ters orantılıdır. 4,35’in yarısı 2,175 yıldır."
+      "explanation": "32/80 = 0,40. Kara ile okyanusun bu artışın dışında kalan karbonu nasıl paylaştığı ayrı ölçüm gerektirir."
     }
   ],
   next: [
@@ -239,7 +230,7 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
     },
     {
       "title": "NASA Earth Observatory · Carbon Cycle",
-      "url": "https://earthobservatory.nasa.gov/features/CarbonCycle",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
       "note": "Küresel karbon akılarının öğretim diyagramı ve havuzlar (İngilizce)."
     },
     {
@@ -253,5 +244,12 @@ window.ACELYA_DIGEST["karbon-dongusu-ve-rezervuarlar"] = {
       "note": "Karbon-14’ün zamanla bozunması ve fosil yakıtlardaki radyokarbon izi."
     }
   ],
+  reading: {
+    "question": "Bir yaprak düşünce orman karbon kaybeder mi?",
+    "intro": "Yaprak dalından ayrıldı. Ağacın taşıdığı karbon azaldı, yerdeki yapraklarınki arttı. Şimdi ağacın ve toprağın çevresine tek bir sınır çiz. Bir miktar karbonun bu sınırı nasıl aşabileceğini düşün.",
+    "lens": "Sarı işaret bir karbon atomu. Yeniden iki kırmızı oksijen atomunun arasına girmeden önce toprak çizgisini geçiyor mu? Aynı son kareye varan iki yolu izle.",
+    "practice": "Önce ormanı, sonra Dünya’daki depoları izle",
+    "takeaway": "Yaprak yere düştüğünde karbon ormanın içinde yer değiştirdi. Ayrıştırıcılar solunumla havaya karbondioksit verdiğinde ormanın dışına çıktı. Birikimi hesaplarken sınırı çiz, dönemi seç, girişten çıkışı çıkar."
+  },
   revision: "Aralık 2026",
 };

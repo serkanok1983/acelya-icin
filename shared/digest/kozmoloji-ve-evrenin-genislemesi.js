@@ -2,8 +2,8 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
   predict: "İlk görüntüde tepelerin arası 400 nm. Seçtiğin genişleme sonunda bu aralık kaç nanometreye çıkar? Gökadaların arasına kaç tam dalga sığar?",
   transfer: {
-    "prompt": "İki çizginin laboratuvar dalga boyları 450 ve 600 nm. İlkini 540 nm’de gördün. İkinci çizgi için biri 690, diğeri 720 nm öneriyor. Hangi ölçüm aynı genişleme oranını destekler?",
-    "answer": "İlk çizginin dalga boyu 540/450 = 1,2 katına çıktı. İkincide 600 × 1,2 = 720 nm beklerim. 690 nm tahmini ilk çizginin 90 nm’lik artışını ötekine ekliyor. Bu durumda ikinci çizgi yalnız %15 uzamış olur."
+    "prompt": "Bir gözlemde 450 nm’lik çizgiyi 540 nm’de buldun. Başlangıçta 550 nm’deki çizgi için iki aday var, 640 ve 660 nm. Hangisi aynı oranda kaymış? Ölçümü tümüyle genişlemeye bağlarsan ışık yola çıktığında arka plan sıcaklığı bugünkünün kaç katıydı?",
+    "answer": "540/450 = 1,20. İkinci çizgi için 550 × 1,20 = 660 nm beklerim. 640 nm önerisi ilk çizgideki 90 nm farkını ikinciye ekliyor. Aynı çarpanı sıcaklığa uygularım. Geçmişteki değer bugünkünün 1,20 katı, yaklaşık 3,27 K olur."
   },
   slug: "kozmoloji-ve-evrenin-genislemesi",
   title: "Kozmoloji: Kırmızıya Kayma ve Kozmik Arka Plan",
@@ -24,41 +24,51 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
     }
   },
   hook: "Bir gökadanın tayfındaki iki çizgiyi laboratuvardaki örnekleriyle karşılaştırıyorsun. Birinde kayma 40 nanometre, ötekinde 60 nanometre. İki çizginin de aynı yolculuğu yaptığını bu farklara bakarak nasıl sınarsın?",
-  bigIdea: "<strong>Kozmolojik kırmızıya kayma</strong>, ışık yoldayken evrenin ölçeğinin ne kadar büyüdüğünü gösterir. Başlangıç dalga boyları 400 ve 600 nm olan iki çizgi sırasıyla 40 ve 60 nm kaymışsa her birinin dalga boyu %10 uzamıştır. Bu iki ölçüm aynı genişlemeyle uyumludur.",
+  bigIdea: "Bir ışık demetini dalga boylarına ayırdığında <strong>tayfı</strong> görürsün. Tayftaki çizgiler, atomların belirli dalga boylarında ışık soğurduğu veya yaydığı yerleri işaretler. Evren genişlerken ışığın dalga boyu uzar. Çizgilerin daha uzun dalga boylarına doğru bu toplu kaymasına <strong>kozmolojik kırmızıya kayma</strong> diyoruz.",
   story: [
     "Tayfta dar bir karanlık çizgi gördüğünde önce onu laboratuvardaki çizgilerle eşleştirmen gerekir. Bir tek çizgiyi başka bir elementin çizgisiyle karıştırabilirsin. Birkaç çizginin dalga boyları arasındaki oranlar ise sınayabileceğin bir desen verir. Yirminci yüzyılın başında Vesto Slipher sarmal bulutsuların tayflarını kaydederken bu desenlerin birçoğunun kırmızıya, Andromeda’nınkinin ise maviye kaydığını gördü.",
-    "Kuramsal anahtarı 1927'de Belçikalı fizikçi Georges Lemaître sundu: Einstein'ın genel görelilik denklemlerinden genişleyen bir evren çözümü türetti ve kırmızıya kaymayı ışık yoldayken uzayın gerilmesine bağlayarak uzaklıkla hız arasında doğrusal bir oran hesapladı. 1929'da Edwin Hubble, Mount Wilson'daki 100 inçlik teleskopla Sefe değişenlerinden belirlediği gökada uzaklıklarını dikey hızlarla birleştirerek <em>v = H<sub>0</sub>d</em> bağıntısını gözlemsel olarak kurdu (Uluslararası Astronomi Birliği 2018'den beri bu yasayı <strong>Hubble–Lemaître yasası</strong> olarak adlandırır). Hubble'ın ilk kalibrasyon hataları yüzünden yaklaşık yedi kat büyük bulduğu sabit, bugün iki duyarlı yöntem arasında istatistiksel bir ayrışma gösterir: erken evren Planck CMB analizi <em>H<sub>0</sub> ≈ 67,4 km/(s·Mpc)</em>, yerel Sefe ve Tip Ia süpernova uzaklık merdiveni ise <em>H<sub>0</sub> ≈ 73,0 km/(s·Mpc)</em> verir. <strong>Hubble gerilimi</strong> denen bu farkın kalibrasyon ayrıntılarından mı yoksa erken evren fiziğinden mi kaynaklandığı açık bir araştırma sorusudur.",
-    "Genişleyen bir evren geçmişte daha yoğun ve daha sıcak olmalıydı. 1940'ların sonunda Ralph Alpher, Robert Herman ve George Gamow'un öngördüğü bu fosil ışınım, 1965'te New Jersey Holmdel'deki Bell Laboratuvarları'nda Arno Penzias ve Robert Wilson tarafından boynuz biçimli mikrodalga antendeki güvercin yuvası temizlendikten sonra bile silinmeyen yaklaşık 3,5 K'lik yönden bağımsız bir gürültü olarak yakalandı; Princeton'da aynı sinyali aramaya hazırlanan Robert Dicke, James Peebles, Peter Roll ve David Wilkinson kuramsal yorumu eşzamanlı makaleyle yayımladı. 1989'da fırlatılan COBE uydusunun FIRAS tayfölçeri bu <strong>kozmik mikrodalga arka plan ışımasının</strong> (CMB) doğadaki en kusursuz kara cisim eğrisi olduğunu ve bugünkü sıcaklığının <em>T<sub>0</sub> = 2,7255 K</em> değerinde bulunduğunu gösterdi; COBE, WMAP ve ESA'nın Planck uydusu ise gökadaların tohumu olan yüz binde birlik (<em>ΔT/T ≈ 10<sup>−5</sup></em>) sıcaklık dalgalanmalarını haritaladı.",
-    "Evrenin genişleme hızını ve yapıların nasıl büyüdüğünü ise madde bütçesi belirler. Fritz Zwicky'nin 1933'te Saç (Coma) Kümesi'nde görünür yıldız kütlesinin gökadaları bir arada tutmaya yetmediğini fark etmesinin ardından, Vera Rubin ve Kent Ford 1970'te Andromeda Gökadası'ndaki iyonlaşmış hidrojen bölgelerinin tayf çizgilerini ölçtü; izleyen yıllarda onlarca sarmal gökadanın optik ve 21 cm nötr hidrojen haritaları eklendi. Parlak yıldız diskinin bittiği dış yarıçaplarda yörünge hızı Kepler yasasının öngördüğü <em>v ∝ 1/√r</em> düşüşünü göstermiyor, 200 km/s dolayında düz kalıyordu. Kütleçekimsel mercekleme ve CMB ölçümleriyle birleşen bu düz dönme eğrileri, gökadaları görünmeyen geniş bir <strong>karanlık madde halesinin</strong> sardığı standart kozmolojik tablonun temel dayanaklarından biri oldu."
+    "Georges Lemaître 1927’de genişleyen bir evrenin uzaklıkla hız arasında nasıl bir ilişki doğuracağını hesapladı. Edwin Hubble 1929’da gökada uzaklıklarını ölçülmüş görüş doğrultusu hızlarıyla karşılaştırdı. Bugün Hubble–Lemaître yasası denen ilişkiyi tek gökadadan çıkarmak güçtür. Her gökadanın kendi çevresindeki hareketi de ölçüme katılır.",
+    "Arno Penzias ve Robert Wilson’ın anteni gökyüzünde hangi yöne dönse ölçüme küçük bir fazlalık ekleniyordu. 1965’te yayımlanan bu gözlemi Princeton’daki araştırmacılar, sıcak erken evrenden kalmış bir ışınım olarak yorumladı. Sonraki ölçümler bu ışığın dalga boylarına dağılımını ve yönden yöne çok küçük sıcaklık farklarını ortaya çıkardı.",
+    "Aynı gökadanın farklı noktalarına bakmaksa başka bir kapı açtı. Vera Rubin, Kent Ford ve başka araştırmacıların izlediği pek çok sarmal gökadada hız, yıldız diskinin dışına doğru beklenenden yüksek kalıyordu. Hareketi açıklamak için görünür diskin dışında da kütle aramak gerekiyordu."
   ],
   core: [
     {
-      "heading": "Aralığı ölç, ilk değerine böl",
-      "body": "İlk görüntüde art arda iki tepe arasında 400 nm var. Uzay genişledikçe ızgaraya göre yer değiştirmeyen iki gökada arasındaki fiziksel uzaklık büyür. Aynı zaman aralığında ışığın dalga boyu da aynı oranda uzar. Bu örnekte tepeler arası 600 nm olursa artış 200 nm, <strong>kırmızıya kayma</strong> z = 200/400 = 0,5 olur. Şemada dalgayı büyüttük ve ortadaki tepeyi iki görüntüde üst üste getirdik. Böylece tepe aralıklarını karşılaştırabiliyorsun. Gökadaların gerçek uzaklığı burada çizdiğimiz dört dalga boyundan çok daha büyüktür.",
-      "formula": "1 + z = λ<sub>gözlenen</sub> / λ<sub>0</sub> = 1 / a",
-      "formulaNote": "Laboratuvar dalga boyu λ₀. Bugünkü ölçek çarpanını 1 seçtiğimizde a, ışığın yola çıktığı andaki ölçeği gösterir. Animasyondaki büyüme çarpanı 1/a’dır. Hesapta gökadaların yerel hareketlerini ihmal ettik."
+      "heading": "Tepeden tepeye ne değişti?",
+      "body": "400 nanometrelik (nm) dalga 600 nm’ye uzadıysa artış 200 nm’dir. İlk değerine bölersen 200/400 = 0,5 bulursun. Bu oranı <strong>z</strong> ile gösteririz. %50 uzayan her dalganın yeni boyunu bulmak için ilk boyu 1,5 ile çarp.",
+      "more": "Dört dalga ile bir evren nasıl karşılaştırılır?",
+      "further": "Şemada iki gökada arasına dört dalga sığacak kadar büyütülmüş bir ışık dalgası görüyorsun. Gökadaların genişlemeye eşlik ettiğini ve kendi hareketlerinin olmadığını varsaydık. Bugünkü uzaklıklarını 1 sayarsak ışık yola çıktığındaki uzaklığın buna oranına ölçek çarpanı (a) deriz. z = 0,5 için a = 1/1,5 ≈ 0,667 olur.",
+      "advancedFormula": true,
+      "formula": "1 + z = λ<sub>gözlenen</sub> / λ<sub>ilk</sub> = 1 / a"
     },
     {
-      "heading": "Hubble–Lemaître yasası ve düşük z sınırı",
-      "body": "Eş-hareketli koordinatı sabit (<em>dχ/dt = 0</em>, yani yerel kütleçekimsel <strong>özel hızı</strong> sıfır) bir gökadanın fiziksel uzaklığının zamana göre türevi alınırsa <em>v = dd/dt = (da/dt)χ = [(da/dt)/a]·d = H(t)·d</em> elde edilir. Bugünkü genişleme oranı <em>H<sub>0</sub> = (da/dt)|<sub>0</sub></em> <strong>Hubble sabiti</strong>dir ve birimi geleneksel olarak km/(s·Mpc) yazılır; 1 Mpc ≈ 3,086 × 10<sup>19</sup> km olduğundan <em>1/H<sub>0</sub></em> zaman boyutundadır ve <em>H<sub>0</sub> = 70 km/(s·Mpc)</em> için yaklaşık 14,0 milyar yıllık <strong>Hubble zamanını</strong> verir. Işığın yolculuk süresi Hubble zamanına göre çok kısaysa (<em>z ≪ 1</em>) ölçek çarpanı <em>a(t) ≈ 1 − H<sub>0</sub>(t<sub>0</sub> − t)</em> ile doğrusallaşır ve <em>z ≈ v / c = H<sub>0</sub>d / c</em> olur. Ancak <em>d = 600 Mpc</em> (<em>z ≈ 0,14</em>) ucunda göreli ve kozmolojik düzeltmeler yüzde birkaç mertebesine ulaşır; <em>z &gt; 1</em> bölgesinde <em>v = cz</em> yaklaşımı tümüyle geçersizleşir ve uzaklık <em>dz / H(z)</em> integraliyle hesaplanır.",
-      "formula": "v = H<sub>0</sub>d,  z ≈ v / c  (z ≪ 1)",
-      "formulaNote": "c = 299 792,458 km/s tam SI sabitidir. Birkaç megaparsekin altında yerel kütleçekimi özel hızları kozmik akışı bastırabilir."
+      "heading": "Bir tayf çizgisi uzaklığı verir mi?",
+      "body": "Yakın bir gökadanın bizden uzaklaşma hızı için küçük kaymalarda z ile ışık hızını çarpabilirsin. Hubble–Lemaître yasası genişlemeden gelen hız ile uzaklığı ilişkilendirir. Gökada kendi kümesinde de hareket ediyorsa iki etki tayfa birlikte yansır.",
+      "more": "Hızdan uzaklığa geç",
+      "further": "Modelde bugünkü genişleme oranını, yani Hubble sabitini (H₀), her megaparsek (Mpc) için 70 km/s seç. Küçük bir kaymada z = 0,01 ise hız yaklaşık 300.000 × 0,01 = 3.000 km/s olur. Kaymayı tümüyle genişlemeye bağlarsan 3.000/70 ≈ 43 Mpc bulursun. Büyük z değerlerinde bu hız kestirimi geçerli olmaz.",
+      "advancedFormula": true,
+      "formula": "v = H₀ d · z ≪ 1 iken v ≈ c z",
+      "formulaNote": "c ışık hızı, d uzaklıktır. 1 Mpc yaklaşık 3,26 milyon ışık yılıdır."
     },
     {
-      "heading": "Soğuyan arka plan ve (1 + z)⁴ ile (1 + z)³ ayrışması",
-      "body": "Büyük Patlama'dan yaklaşık 380 000 yıl sonra (<em>z ≈ 1090</em>) elektronlarla protonlar nötr hidrojen oluşturduğunda fotonlar serbest yayılıma geçti. Her fotonun dalga boyu <em>λ ∝ a</em> ile uzarken Planck kara cisim dağılımındaki boyutsuz <em>hc / (λ k<sub>B</sub>T)</em> üssü biçimini korur; böylece tayf kara cisim kalmaya devam eder, sıcaklığı <em>T(z) = T<sub>0</sub>(1 + z)</em> uyarınca düşer ve Wien tepe dalga boyu <em>λ<sub>max</sub> = b / T(z)</em> yakın kızılötesinden milimetrik mikrodalgaya kayar. Eş-hareketli bir küpün hacmi geçmişte <em>V ∝ a<sup>3</sup> = (1 + z)<sup>−3</sup></em> küçüldüğünden durgun kütleli maddenin yoğunluğu <em>ρ<sub>m</sub>(z)/ρ<sub>m0</sub> = (1 + z)<sup>3</sup></em> ile büyür. Fotonların sayı yoğunluğu da <em>(1 + z)<sup>3</sup></em> katına çıkar; buna ek olarak her fotonun enerjisi <em>E = hc/λ</em> bir <em>(1 + z)</em> çarpanı daha kazandığı için ışınım enerji yoğunluğu <em>u(z)/u<sub>0</sub> = (1 + z)<sup>4</sup></em> ile ölçeklenir.",
-      "formula": "T(z) = T<sub>0</sub>(1 + z),  u/u<sub>0</sub> = (1 + z)<sup>4</sup>,  ρ<sub>m</sub>/ρ<sub>m0</sub> = (1 + z)<sup>3</sup>",
-      "formulaNote": "T₀ = 2,7255 K ve b = 2,897771955 × 10⁶ nm·K. Işınımın maddeye oranı (1 + z) ile arttığından çok erken evren ışınım egemendir."
+      "heading": "Daha kısa dalgalar, daha sıcak bir geçmiş",
+      "body": "Evren saydamlaştığında serbestçe yol almaya başlayan ışığı bugün mikrodalga bölgesinde gözlüyoruz. Bu <strong>kozmik mikrodalga arka planının</strong> sıcaklığı yaklaşık 2,73 kelvin. Evrenin ölçeği bugünün yarısıyken dalgalar yarı uzunlukta, sıcaklık iki kattı.",
+      "more": "Yoğunluk çarpanları neden 8 ve 16?",
+      "further": "Kenarları yarıya inen bir küpün hacmi sekizde bire düşer. Aynı sayıda parçacık şimdi sekiz kat sıkışık. Fotonlar için de sayı yoğunluğu sekiz kat. Üstelik dalga boyu yarıya inince bir fotonun enerjisi iki katına çıkar. Işınımın enerji yoğunluğu böylece 8 × 2 = 16 kat olur.",
+      "advancedFormula": true,
+      "formula": "T = T₀ (1 + z) · u/u₀ = (1 + z)⁴ · ρ/ρ₀ = (1 + z)³",
+      "formulaNote": "T sıcaklık, u ışınım enerji yoğunluğu, ρ yavaş hareket eden maddenin kütle yoğunluğudur. Sıfır indisi bugünü gösterir."
     },
     {
-      "heading": "Gökada dönme eğrileri ve karanlık madde halesi",
-      "body": "Küresel eşdeğer yaklaşımda <em>r</em> yarıçaplı dairesel yörüngedeki bir yıldız veya gaz bulutu için merkezcil ivme kütleçekimine eşitlenir: <em>v<sup>2</sup>/r = G M(r)/r<sup>2</sup></em>, buradan <em>v(r) = √(G M(r)/r)</em> bulunur. Görünür şişkinlik ve üstel yıldız diskinin kütlesi birkaç ölçek uzunluğunun (<em>R<sub>d</sub> = 3,0 kpc</em>) ötesinde doyuma ulaşır; içerilen kütle <em>M(r) ≈ sabit</em> olduğunda hızın Güneş Sistemi'ndeki gezegenler gibi <strong>Kepler düşüşü</strong> (<em>v ∝ 1/√r</em>) göstermesi gerekir. Oysa gözlemlerde <em>v(r)</em> dış yarıçaplarda neredeyse sabit kalır. Denklemde <em>v ≈ sabit</em> koşulu içerilen kütlenin <em>M(r) ∝ r</em> ile büyümesini, küresel kabuk türevi <em>dM/dr = 4πr<sup>2</sup>ρ(r)</em> ise dış yoğunluğun <em>ρ(r) ∝ 1/r<sup>2</sup></em> biçiminde azalmasını gerektirir; sayfadaki sözde-eşsıcaklıklı hale tam bu asimptotik davranışı üretir. İnce üstel diskin tam çözümü Bessel fonksiyonlarıyla içte birkaç yüzde daha yüksek tepe verse de dış Kepler sınırı değişmez; alternatif olarak değiştirilmiş kütleçekimi modelleri de araştırılmaktadır.",
-      "formula": "v(r) = √(G M(r) / r),  v ≈ sabit  ⇒  M(r) ∝ r",
-      "formulaNote": "Sayfada G = 4,3009 × 10⁻⁶ kpc·(km/s)²/M☉ kullanılır; M(r) kütle birimi Güneş kütlesidir (M☉)."
+      "heading": "Tayf, gökadanın dönüşünü de gösterir",
+      "body": "Dönen bir gökadanın iki kenarını incele. Bize yaklaşan kenarda çizgiler ortak kaymaya göre daha kısa, uzaklaşan kenarda daha uzun dalga boylarında görünür. Bu farktan yörünge hızlarını kestirebilirsin. Dış bölgelerde hız yüksek kalıyorsa görünür madde bu hareketi açıklamaya yetiyor mu?",
+      "more": "Kütleyi hızla tart",
+      "further": "Kütleyi küresel dağılmış say. Bir yörüngenin çevrelediği kütle M, yarıçap r, hız v ve kütleçekim sabiti G olsun. M sabitken r dört katına çıkarsa hız yarıya iner. Hız yaklaşık sabitse çevrelenen kütle yarıçapla birlikte artmalıdır. Karanlık madde halesi, bu ek kütleyi açıklayan modeldir.",
+      "advancedFormula": true,
+      "formula": "v² = GM / r"
     }
   ],
   lab: {
-    "intro": "<a href='#tayf-kaymasi-atolyesi'>400 nm’den 440 nm’ye kayan çizgiyi izle.</a> Aynı tayfta hidrojen çizgisini nerede arardın? Tahminini kaydet. Karşılaştırma düğmeleriyle z = 0,10 değerini açıp sıcaklıkla dalga boyunu birlikte kontrol et. Son bölümde gökadanın kendi içindeki yörünge hareketini incele.",
+    "intro": "İki çizginin kaymasını karşılaştırdıktan sonra <a href='#tayf-kaymasi-atolyesi'>hidrojen çizgisini ve arka plan sıcaklığını tahmin et</a>. Son denemede yerel hareketi incelemek için gökadanın merkezinden dışarıya doğru ilerle.",
     "experiments": [
       {
         "title": "İki çizgiye tek çarpan",
@@ -84,10 +94,10 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
         "id": "deney-son-sacilma-yuzeyinden-bugune-1-z-4-ve-1-z-3-ayrismasi"
       },
       {
-        "title": "Karanlık madde halesi kapatılınca Kepler düşüşü",
+        "title": "Halenin katkısı olmadan hız nasıl değişir?",
         "predict": "Karanlık maddenin katkısını sıfıra indirdiğinde merkezden 5 kpc ve 30 kpc uzaktaki iki yıldızdan hangisi yörüngesinde daha hızlı ilerler?",
-        "do": "Gökada dönme eğrileri bölümünde önce varsayılan r = 20 kpc, f_hale = 1 kat durumunda kartları ve Veri tablosu satırlarını oku; ardından Karanlık hale ölçeği f_hale sürgüsünü 0 kat değerine çekip 5 kpc, 20 kpc ve 30 kpc satırlarını karşılaştır.",
-        "observe": "f_hale = 1 kat iken toplam hız 5 kpc'de 200,36 km/s (% 30,3 hale), 20 kpc'de 209,4 km/s (20,39 × 10¹⁰ M☉, % 71,1 hale) ve 30 kpc'de 208,07 km/s (30,2 × 10¹⁰ M☉, % 80,3 hale) ile neredeyse düzdür. f_hale = 0 kat yapıldığında iki eğri çakışır; hız 5 kpc'de 167,23 km/s iken 20 kpc'de 112,49 km/s (5,88 × 10¹⁰ M☉) ve 30 kpc'de 92,38 km/s (5,95 × 10¹⁰ M☉, % 0) değerine düşer.",
+        "do": "Dönme eğrilerinde 20 kpc’deki iki hızı oku. Hale ölçeğini sıfıra çek. Tabloda 5, 20 ve 30 kpc satırlarını karşılaştır.",
+        "observe": "Hale açıkken 20 kpc’de 209,4 km/s ölçtün. Kapattığında hız 5 kpc’de 167,23 km/s, 20 kpc’de 112,49 km/s ve 30 kpc’de 92,38 km/s oldu. Şimdi iki eğri örtüşüyor.",
         "explain": "Şişkinlik ve üstel diskin toplam 6,0 × 10¹⁰ M☉ görünür kütlesinin %98,1'i ilk 20 kpc içinde toplandığından dışarıda M_görünür neredeyse sabitlenir ve v = √(GM/r) hızı düşer; düz eğri için yarıçapla büyümeyi sürdüren hale kütlesi gerekir."
       }
     ]
@@ -107,71 +117,68 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
     }
   ],
   worked: {
-    "title": "Kalsiyumu buldun, hidrojeni nerede ararsın?",
-    "prompt": "Laboratuvarda 393,37 nm’deki kalsiyum çizgisini bir gökadanın tayfında 432,71 nm’de buldun. Hidrojenin Hα çizgisi laboratuvarda 656,28 nm’de. Aynı gökadadaki yerini tahmin et. Kaymayı yalnız kozmik genişlemeye bağlarsan gökadanın yaklaşık uzaklığı ve ışık yola çıktığında arka plan sıcaklığı ne olur? H₀ = 70 km/(s·Mpc) al.",
+    "title": "Üçüncü çizgiyi nerede ararsın?",
+    "prompt": "Bir kaynağın tayfında laboratuvarda 400 nm’de görülen çizgiyi 440 nm’de, 500 nm’de görüleni 550 nm’de buldun. 600 nm’deki üçüncü çizginin yerini tahmin et.",
     "steps": [
-      "Kesirli kaymayı ve ölçek çarpanını bul: z = Δλ / λ₀ = (432,71 nm − 393,37 nm) / 393,37 nm ≈ 0,1000 (boyutsuz). Işık yola çıktığında evrenin ölçek çarpanı a = 1 / (1 + z) = 1 / 1,10 ≈ 0,9091 idi.",
-      "Aynı (1 + z) = 1,10 çarpanını Hα çizgisine uygula: λ_gözlenen = 656,28 nm × 1,10 = 721,908 nm ≈ 721,91 nm ve Δλ = +65,63 nm (sabit +39,34 nm kayma varsayılsaydı 695,62 nm bulunurdu).",
-      "Düşük z Hubble–Lemaître yaklaşımıyla hızı ve uzaklığı hesapla: v ≈ c·z = (299 792,458 km/s) × 0,10 ≈ 29 979,2 km/s; d = v / H₀ = (29 979,2 km/s) / [70 km/(s·Mpc)] ≈ 428,27 Mpc. Sayfada 0,1 Mpc adımlı sürgüde d = 428,3 Mpc seçildiğinde v = 29 981 km/s, z = 0,1, a = 0,9091 ve Hα = 721,91 nm (+65,63 nm) okunur.",
-      "Salım anındaki kozmik arka plan sıcaklığını ve Wien tepesini bul: T(0,10) = T₀(1 + z) = 2,7255 K × 1,10 = 2,99805 K ≈ 2,998 K; λ_max = b / T = (2,897771955 × 10⁶ nm·K) / (2,99805 K) ≈ 966,6 µm (0,967 mm).",
-      "Yoğunluk artışlarını hesapla ve atölyeden doğrula: ışınım u / u₀ = 1,10⁴ = 1,4641 ≈ 1,46 kat, madde ρ_m / ρ_m0 = 1,10³ = 1,331 ≈ 1,33 kat. Tahmin atölyesindeki iki karşılaştırma düğmesi doğrudan bu d = 428,3 Mpc ve z = 0,10 okumalarını açar."
+      "İlk çizginin kayması 440 − 400 = 40 nm. İlk dalga boyuna böldüğünde 40/400 = 0,10 bulursun.",
+      "İkinci çizginin kayması 550 − 500 = 50 nm. Bu kez de 50/500 = 0,10. İki artışın oranı aynı.",
+      "600 nm’nin %10’u 60 nm. İlk değere ekle. 600 + 60 = 660 nm.",
+      "Karşı deneme yap. İkinci ve üçüncü çizgiye de 40 nm ekleseydin 540 ve 640 nm bulurdun. İkinci çizginin ölçümü bu kuralı zaten eliyor."
     ],
-    "result": "Hα çizgisini yaklaşık 721,91 nm’de ararsın. Kalsiyum 39,34 nm kayarken hidrojen 65,63 nm kaydı. Her ikisindeki artış %10. Tayftaki ikinci çizgiyi doğru tahmin etmek, iki çizgiyi tanımlarken kullandığın varsayımı destekler. Uzaklık için bulduğun 428 Mpc ise doğrusal yaklaşımın verdiği tahmindir."
+    "result": "Üçüncü çizgiyi 660 nm yakınında ara. Farklı bir yerde bulursan önce aynı atom çizgilerini eşleştirip eşleştirmediğini kontrol et."
   },
   misconceptions: [
     {
-      myth: "Büyük Patlama uzayın içindeki tek bir noktada gerçekleşti ve gökadalar o merkezden dış boşluğa saçıldı.",
-      truth:
-        "Büyük Patlama hazır bir boşluğun içindeki yerel bir patlama değil, uzayın her yerinin aynı anda daha sıcak ve yoğun bir durumdan genişlemesidir; gözlenebilir evrenin ayrıcalıklı bir merkezi yoktur. Hangi gökadadaki gözlemci ölçüm yaparsa yapsın uzak gökadaların v = H₀d uyarınca kendisinden uzaklaştığını ve kozmik arka planın her yönden 2,7255 K geldiğini görür."
+      "myth": "Büyük Patlama uzayın içindeki tek bir noktada gerçekleşti ve gökadalar o merkezden dış boşluğa saçıldı.",
+      "truth": "Kozmolojik modelde geçmişte her bölge daha sıcak ve yoğundu. Ölçek büyürken genişlemeye eşlik eden uzak gözlemcilerin her biri diğer gökadaların uzaklıklarının arttığını görür. Bu ölçüm tek bir patlama merkezi seçmez."
     },
     {
-      myth: "Uzak bir gökadanın tayfındaki bütün soğurma çizgileri aynı nanometre miktarı kadar kırmızıya kayar.",
-      truth:
-        "Uzayın genişlemesi dalga boylarına sabit bir uzunluk eklemez, her dalga boyunu (1 + z) çarpanıyla büyütür; dolayısıyla Δλ = z·λ₀ kayması durgun dalga boyuyla doğru orantılıdır. Örneğin d = 300 Mpc ve H₀ = 70 km/(s·Mpc) ayarında (z = 0,07) Ca II K çizgisi +27,55 nm kayarken Hα çizgisi +45,97 nm kayar; sabit kalan nicelik Δλ / λ₀ = 0,07 kesridir."
+      "myth": "Uzak bir gökadanın tayfındaki bütün soğurma çizgileri aynı nanometre miktarı kadar kırmızıya kayar.",
+      "truth": "Uzayın genişlemesi dalga boylarına sabit bir uzunluk eklemez, her dalga boyunu (1 + z) çarpanıyla büyütür; dolayısıyla Δλ = z·λ₀ kayması durgun dalga boyuyla doğru orantılıdır. Örneğin d = 300 Mpc ve H₀ = 70 km/(s·Mpc) ayarında (z = 0,07) Ca II K çizgisi +27,55 nm kayarken Hα çizgisi +45,97 nm kayar; sabit kalan nicelik Δλ / λ₀ = 0,07 kesridir."
     },
     {
-      myth: "Evren genişlediği için Dünya'nın yörüngesi, Samanyolu diski ve atomlar da zamanla büyür.",
-      truth:
-        "Elektromanyetik kuvvetle veya yerel kütleçekimiyle birbirine bağlı sistemler kozmik genişlemeye katılmaz; atomlar, gezegen yörüngeleri ve gökadalar kendi denge boyutlarını korur. Kozmik genişleme yalnızca kütleçekimsel olarak bağlı olmayan büyük gökada kümeleri ölçeğinde (onlarca megaparsek ve ötesi) egemendir; nitekim Yerel Grup'taki Andromeda Gökadası kütleçekimiyle Samanyolu'na yaklaşır."
+      "myth": "Evren genişlediği için Dünya'nın yörüngesi, Samanyolu diski ve atomlar da zamanla büyür.",
+      "truth": "Elektromanyetik kuvvetle veya yerel kütleçekimiyle birbirine bağlı sistemler kozmik genişlemeye katılmaz; atomlar, gezegen yörüngeleri ve gökadalar kendi denge boyutlarını korur. Kozmik genişleme yalnızca kütleçekimsel olarak bağlı olmayan büyük gökada kümeleri ölçeğinde (onlarca megaparsek ve ötesi) egemendir; nitekim Yerel Grup'taki Andromeda Gökadası kütleçekimiyle Samanyolu'na yaklaşır."
     }
   ],
   glossary: [
     {
-      term: "Ölçek çarpanı (a)",
-      definition: "Genişleyen evrende eş-hareketli gökadalar arasındaki fiziksel uzaklığın bugünkü değere (a₀ = 1) oranını veren boyutsuz büyüklük; a = 1 / (1 + z)."
+      "term": "Ölçek çarpanı (a)",
+      "definition": "Genişleyen evrende eş-hareketli gökadalar arasındaki fiziksel uzaklığın bugünkü değere (a₀ = 1) oranını veren boyutsuz büyüklük; a = 1 / (1 + z)."
     },
     {
-      term: "Kozmolojik kırmızıya kayma (z)",
-      definition: "Işık yoldayken uzayın gerilmesi sonucu gözlenen dalga boyunun durgun dalga boyuna göre kesirli artışı; z = (λ_gözlenen − λ₀) / λ₀."
+      "term": "Kozmolojik kırmızıya kayma (z)",
+      "definition": "Işık yoldayken uzayın gerilmesi sonucu gözlenen dalga boyunun durgun dalga boyuna göre kesirli artışı; z = (λ_gözlenen − λ₀) / λ₀."
     },
     {
-      term: "Hubble sabiti (H₀)",
-      definition: "Bugünkü yerel evrende birim uzaklık başına uzaklaşma hızını veren genişleme oranı, H₀ = (da/dt)|₀ / a₀; birimi genellikle km/(s·Mpc) olarak yazılır."
+      "term": "Hubble sabiti (H₀)",
+      "definition": "Bugünkü yerel evrende birim uzaklık başına uzaklaşma hızını veren genişleme oranı, H₀ = (da/dt)|₀ / a₀; birimi genellikle km/(s·Mpc) olarak yazılır."
     },
     {
-      term: "Megaparsek (Mpc)",
-      definition: "Gökada ölçeğinde kullanılan uzaklık birimi; bir milyon parsek, yani yaklaşık 3,26 milyon ışık yılı veya 3,086 × 10¹⁹ km."
+      "term": "Megaparsek (Mpc)",
+      "definition": "Gökada ölçeğinde kullanılan uzaklık birimi; bir milyon parsek, yani yaklaşık 3,26 milyon ışık yılı veya 3,086 × 10¹⁹ km."
     },
     {
-      term: "Kozmik mikrodalga arka plan ışıması (CMB)",
-      definition: "Büyük Patlama'dan yaklaşık 380\u202f000 yıl sonra evren şeffaflaştığında serbest kalan ve bugün T₀ = 2,7255 K kara cisim tayfıyla her yönden gözlenen fosil ışınım."
+      "term": "Kozmik mikrodalga arka plan ışıması (CMB)",
+      "definition": "Büyük Patlama'dan yaklaşık 380 000 yıl sonra evren şeffaflaştığında serbest kalan ve bugün T₀ = 2,7255 K kara cisim tayfıyla her yönden gözlenen fosil ışınım."
     },
     {
-      term: "Son saçılma yüzeyi (yeniden birleşme)",
-      definition: "z ≈ 1090 (T ≈ 2974 K) döneminde serbest elektronlarla protonların nötr hidrojen oluşturup fotonların maddeyle saçılmadan kurtulduğu kozmik sınır."
+      "term": "Son saçılma yüzeyi (yeniden birleşme)",
+      "definition": "z ≈ 1090 (T ≈ 2974 K) döneminde serbest elektronlarla protonların nötr hidrojen oluşturup fotonların maddeyle saçılmadan kurtulduğu kozmik sınır."
     },
     {
-      term: "Karanlık madde halesi",
-      definition: "Işık yaymayan ve soğurmayan, ancak kütleçekimiyle sarmal gökadaların dış dönme eğrilerini düz tutan geniş kütle dağılımı."
+      "term": "Karanlık madde halesi",
+      "definition": "Bir gökadanın parlak diskinin ötesine uzanan ve varlığını kütleçekimi üzerinden sınadığımız madde dağılımı."
     }
   ],
   bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Lisans düzeyinde <strong>Modern Fizik</strong>, <strong>Astrofizik</strong> ve <strong>Kozmolojiye Giriş</strong> derslerinde ölçek çarpanı <em>a(t)</em> hazır verilen bir oran olmaktan çıkar; <strong>Genel Görelilik</strong> alan denklemlerinin eşdağılımlı ve eşyönlü <strong>Friedmann–Lemaître–Robertson–Walker (FLRW)</strong> metriğine uygulanmasıyla elde edilen <strong>Friedmann denkleminin</strong> çözümü olur: <em>H<sup>2</sup>(t) = [(da/dt)/a]<sup>2</sup> = (8πG/3)ρ − kc<sup>2</sup>/a<sup>2</sup> + Λc<sup>2</sup>/3</em>. İkinci laboratuvarda gördüğün <em>(1 + z)<sup>4</sup></em> ışınım ve <em>(1 + z)<sup>3</sup></em> madde ölçeklenmeleri doğrudan bu denklemin sağ tarafına girer; kozmolojik sabit <em>Λ</em> (karanlık enerji) yoğunluğu ise <em>a</em>'dan bağımsız kaldığı için geç dönem evreninde baskın hale gelerek 1998'de Tip Ia süpernovalarla keşfedilen ivmelenen genişlemeyi üretir. Düşük <em>z</em> doğrusal rejiminden çıkıldığında eş-hareketli uzaklık <em>χ(z) = c ∫<sub>0</sub><sup>z</sup> dz' / H(z')</em> integraliyle hesaplanır ve parlaklık uzaklığı <em>d<sub>L</sub> = (1 + z)χ</em> ile açısal çap uzaklığı <em>d<sub>A</sub> = χ / (1 + z)</em> birbirinden ayrılır.",
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Genişleme hızının zamanla nasıl değiştiğini <strong>Friedmann denklemi</strong> ile inceleyebilirsin. Işınımın enerji yoğunluğu ölçek büyüdükçe a⁻⁴, yavaş hareket eden maddeninki a⁻³ ile azalır. Kozmolojik sabitin enerji yoğunluğu ise sabit kalır. Bu üç katkının günümüzdeki değerlerinden geçmişteki genişleme hızı H(z) hesaplanabilir.",
+      "Bugünkü ölçeği 1 seçtiğimiz düz bir evrende eş hareketli uzaklık χ = c ∫₀ᶻ dz′/H(z′) ile bulunur. Cismin parlaklığından çıkardığın uzaklık (1 + z)χ, açısal çapından çıkardığın uzaklık χ/(1 + z) olur. Aynı gökada için iki farklı uzaklık değeri görürsen önce hangisinin verildiğine bak.",
       "Üçüncü laboratuvardaki <em>v<sup>2</sup> = G M(r)/r</em> küresel eşdeğer bağıntısı ise <strong>Gökada Dinamiği</strong> dersinde <strong>Poisson denklemi</strong> <em>∇<sup>2</sup>Φ = 4πGρ</em> ile genelleştirilir: ince üstel bir yıldız diskinin kütleçekim potansiyeli silindirik koordinatlarda değiştirilmiş Bessel fonksiyonlarıyla çözülürken soğuk karanlık madde N-cisim benzetimleri <strong>Navarro–Frenk–White (NFW)</strong> yoğunluk profilini üretir. Aynı zamanda CMB haritalarındaki <em>ΔT/T ≈ 10<sup>−5</sup></em> akustik tepe tayfı erken evrendeki baryon-foton plazmasının ses dalgalarını ölçerek baryon payını, toplam madde yoğunluğunu ve uzaysal düzlüğü tek çerçevede kilitler; güncel Hubble gerilimi tam bu erken evren modeli ile yerel gözlemlerin kesişim noktasında durur."
     ],
-    topics: [
+    "topics": [
       "FLRW metriği ve eş-hareketli koordinatlar",
       "Friedmann denklemleri",
       "Parlaklık ve açısal çap uzaklığı integralleri",
@@ -182,37 +189,34 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
   },
   quiz: [
     {
-      "question": "Uzak bir gökadanın tayfında durgun dalga boyu 393,37 nm olan Ca II K çizgisi iki katına çıkarak 786,74 nm'de gözleniyor (z = 1). Aynı tayfta durgun dalga boyu 656,28 nm olan Hα çizgisi nerede gözlenir ve iki çizginin gözlenen dalga boyları oranı ne olur?",
+      "question": "500 nm’lik bir çizgi 625 nm’ye kaydı. Aynı oranda uzayan 440 nm’lik çizgi nereye gelir?",
       "options": [
-        "1049,65 nm'de gözlenir; çizgilerin dalga boyu oranı durgun tayfa göre küçülür",
-        "1312,56 nm'de gözlenir; çizgilerin dalga boyu oranı durgun tayftaki değerinde sabit kalır",
-        "1312,56 nm'de gözlenir; çizgilerin dalga boyu oranı durgun tayfa göre iki katına çıkar",
-        "984,42 nm'de gözlenir; uzun dalga boylu çizgiler kısa dalga boylulardan daha küçük oranda gerilir"
+        "565 nm",
+        "550 nm",
+        "535 nm"
       ],
       "answer": 1,
-      "explanation": "Ca II K çizgisinin 393,37 nm'den 786,74 nm'ye çıkması 1 + z = 2 (a = 0,5) çarpanı demektir. Hα çizgisi de sabit +393,37 nm eklenerek değil, 2 ile çarpılarak 656,28 × 2 = 1312,56 nm'ye (yakın kızılötesine) kayar; her iki çizgi aynı (1 + z) çarpanıyla çarpıldığı için λ_Hα / λ_Ca oranı değişmez."
+      "explanation": "625/500 = 1,25. Bu çarpanı 440 nm’ye uygularsan 550 nm bulursun. 565 nm tahmini, iki çizgiye de 125 nm ekler."
     },
     {
-      "question": "Evrenin ölçek çarpanının bugünkünün dörtte biri olduğu dönemde (a = 0,25, yani z = 3) kozmik mikrodalga arka planının enerji yoğunluğu ve madde yoğunluğu bugünkü değerlerinin kaç katıydı?",
+      "question": "Bir gökadanın iki çizgisinde aynı z değerini buldun. Hangi sonuç ölçüme dayanıyor?",
       "options": [
-        "İkisi de hacim küçülmesiyle 64 katıydı",
-        "Işınım 16 katı, madde 12 katıydı",
-        "Işınım 256 katı, madde 64 katıydı",
-        "Işınım 81 katı, madde 27 katıydı"
+        "Gökadanın küme içindeki hızı sıfırdır.",
+        "Gökadanın uzaklığını kesin olarak biliyorum.",
+        "İki çizgi ortak bir kaymayla uyumludur."
       ],
       "answer": 2,
-      "explanation": "Ölçek dörtte birine indiğinde aynı sayıdaki parçacık 64 kat daha küçük bir hacme sığar. Ayrıca her fotonun dalga boyu dörtte birine iner, enerjisi dört katına çıkar. Böylece ışınımın enerji yoğunluğu 64 × 4 = 256 katına ulaşır."
+      "explanation": "Gökadanın bize göre hareketi de iki çizgiyi aynı oranda kaydırabilir. Bileşenleri ayırmak için başka gözlemler gerekir."
     },
     {
-      "question": "Sarmal bir gökadanın dış bölgesinde yörünge hızı r = 10 kpc ile r = 30 kpc arasında sabit ölçülüyorsa, küresel eşdeğer denge v(r) = √(G M(r) / r) uyarınca 30 kpc içindeki toplam kütle 10 kpc içindekine göre nasıl olmalıdır?",
+      "question": "Genişleme sırasında iki tepe arası üç katına çıktı. Başlangıçtaki arka plan sıcaklığı bugünkünün kaç katıydı?",
       "options": [
-        "Üç katı olmalıdır; bu aralıkta ek kütle olmasaydı hız 1/√3 çarpanıyla düşerdi",
-        "Dokuz katı olmalıdır; bu aralıkta ek kütle olmasaydı hız üçte birine düşerdi",
-        "Aynı kalmalıdır; sabit merkez kütlesi dış yörüngelerde sabit çizgisel hız üretir",
-        "√3 katı olmalıdır; dairesel yörüngede merkezcil ivme yarıçaptan bağımsızdır"
+        "Üç katı",
+        "Dokuz katı",
+        "Yirmi yedi katı"
       ],
       "answer": 0,
-      "explanation": "v² = G M(r) / r bağıntısından M(r) = r v² / G yazılır; v sabit kalıyorsa içerilen kütle yarıçapla doğru orantılı artmalı, r üç katına çıktığında M(r) de üç katına çıkmalıdır. 10 kpc ile 30 kpc arasında ek kütle bulunmasaydı M sabit kalır ve hız Kepler yasası gereği 1/√3 ≈ 0,58 oranında azalırdı."
+      "explanation": "Genişleme çarpanı 1 + z = 3. Sıcaklık geçmişte üç kat, madde yoğunluğu ise 27 kat büyüktü."
     }
   ],
   reasoning: [
@@ -242,25 +246,37 @@ window.ACELYA_DIGEST["kozmoloji-ve-evrenin-genislemesi"] = {
   ],
   sources: [
     {
-      title: "NASA Science · Hubble Constant and Tension",
-      url: "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/",
-      note: "Hubble–Lemaître yasası, Sefe ve Tip Ia süpernova uzaklık merdiveni ile erken evren CMB ölçümleri arasındaki Hubble gerilimi (İngilizce)."
+      "title": "NASA Science · Hubble Constant and Tension",
+      "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/",
+      "note": "Hubble–Lemaître yasası, Sefe ve Tip Ia süpernova uzaklık merdiveni ile erken evren CMB ölçümleri arasındaki Hubble gerilimi (İngilizce)."
     },
     {
-      title: "ESA · Planck and the Cosmic Microwave Background",
-      url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background",
-      note: "Yaklaşık 380\u202f000 yıldaki yeniden birleşme yüzeyi (~3000 K), bugünkü ~2,726 K kara cisim tayfı ve Planck sıcaklık dalgalanması haritası (İngilizce)."
+      "title": "ESA · Planck and the Cosmic Microwave Background",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background",
+      "note": "Yaklaşık 380 000 yıldaki yeniden birleşme yüzeyi (~3000 K), bugünkü ~2,726 K kara cisim tayfı ve Planck sıcaklık dalgalanması haritası (İngilizce)."
     },
     {
-      title: "The Nobel Prize in Physics 2006 · John C. Mather & George F. Smoot",
-      url: "https://www.nobelprize.org/prizes/physics/2006/summary/",
-      note: "COBE uydusunun FIRAS ve DMR aygıtlarıyla kozmik mikrodalga arka planının kara cisim biçiminin ve anizotropisinin ölçümü (İngilizce)."
+      "title": "The Nobel Prize in Physics 2006 · John C. Mather & George F. Smoot",
+      "url": "https://www.nobelprize.org/prizes/physics/2006/summary/",
+      "note": "COBE uydusunun FIRAS ve DMR aygıtlarıyla kozmik mikrodalga arka planının kara cisim biçiminin ve anizotropisinin ölçümü (İngilizce)."
     },
     {
-      title: "The Nobel Prize in Physics 2019 · Popular Science Background",
-      url: "https://www.nobelprize.org/prizes/physics/2019/popular-information/",
-      note: "James Peebles'ın fiziksel kozmoloji kuramı, arka plan ışıması akustik izleri ve düz gökada dönme eğrileriyle soğuk karanlık madde kanıtları (İngilizce)."
+      "title": "The Nobel Prize in Physics 2019 · Popular Science Background",
+      "url": "https://www.nobelprize.org/prizes/physics/2019/popular-information/",
+      "note": "James Peebles'ın fiziksel kozmoloji kuramı, arka plan ışıması akustik izleri ve düz gökada dönme eğrileriyle soğuk karanlık madde kanıtları (İngilizce)."
+    },
+    {
+      "title": "NASA · What Is Cosmological Redshift?",
+      "url": "https://science.nasa.gov/asset/webb/what-is-cosmological-redshift/",
+      "note": "Dalga boyu ile uzayın genişlemesini aynı çizim üzerinde gösterir."
     }
   ],
+  reading: {
+    "question": "Bir gökadanın ışığı yolda ne kadar uzadı?",
+    "intro": "Işığın ardışık iki tepesi arasındaki uzaklığa dalga boyu denir. Laboratuvarda ölçtüğün bir ışık dalgasının tepeleri 400 nanometre aralıklı. Uzak bir gökadadan gelen aynı tür ışıkta aralık daha büyük. İlk ölçümü bir cetvel gibi kullanabilirsin.",
+    "lens": "Üstteki iki tepeyi alttakilerle eşleştir. İki sarmalın arasındaki tam dalgaları say. Gökadaların arası açılırken bir tepenin sağındaki tepeye uzaklığını izle.",
+    "practice": "İki tayf çizgisiyle genişlemeyi sına",
+    "takeaway": "İki çizginin kayması farklı uzunluklarda olabilir. Her artışı kendi başlangıç dalga boyuna böl. Aynı oranı bulman ortak bir kaymayı destekler. Bunun ne kadarının kozmik genişlemeden geldiğini anlamak için gökadanın yerel hareketini de hesaba katmalısın."
+  },
   revision: "Aralık 2026"
 };

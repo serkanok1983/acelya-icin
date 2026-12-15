@@ -528,7 +528,7 @@
       ["Açıklığı büyüt", "Gösterimde açıklık büyüdükçe kırınım lekeleri daralır. İki merkez sabit kalır."],
       [
         "Ortadaki çukuru gör",
-        "İki tepe arasında çukur oluşup oluşmadığını ortadaki beyaz noktadan izle. Bu örnek, iki nokta kaynağın tek boyutlu kırınım kesitlerini toplar.",
+        "Beyaz nokta iki tepenin arasında kaldı mı? Bu çizimde tek yarıktan gelen iki bağımsız kaynağın şiddetlerini topluyoruz. Dairesel ayna için ayrı bir ölçüt kullanacağız.",
       ],
     ],
     (p, t) => {
@@ -539,6 +539,9 @@
       const total = x => light(x, left) + light(x, right);
       p.glow(99, 196 - distance / 2, 8, sun);
       p.glow(99, 196 + distance / 2, 8, sky);
+      p.dash(50, 196 - distance / 2, 84, 196 - distance / 2, sun);
+      p.dash(50, 196 + distance / 2, 84, 196 + distance / 2, sky);
+      p.line(52, 196 - distance / 2, 52, 196 + distance / 2, white);
       p.line(205, 74, 205, 196 - gap / 2, faint, 7);
       p.line(205, 196 + gap / 2, 205, 318, faint, 7);
       p.arrow(235, 197, 307, 197, faint);
@@ -555,7 +558,9 @@
       p.trace(x => [x, 309 - 65 * total(x)], 340, 705, sea, 3, 180);
       p.dash(center, 137, center, 309 - 65 * total(center), faint);
       p.dot(center, 309 - 65 * total(center), 5, white);
-      p.text(527, 343, "Birleşik şiddet kesiti", 19, faint);
+      const valley = total(center) < total(center + 1);
+      p.text(160, 349, p.choice ? "Yakın çift" : "Geniş aralıklı çift", 22, faint);
+      p.text(center, 349, valley ? "İki tepe arasında çukur" : "Merkezde tek tepe", 23, sea);
     },
     {
       label: "İki kaynağın açısal ayrımı",
@@ -565,12 +570,12 @@
         [
           "İki yıldızın açısal aralığı bu kez daha küçük. Bu deneme boyunca o da sabit kalır.",
           "Aynı açıklığı büyütürken sağdaki toplam parlaklıkta bir çukurun ortaya çıkıp çıkmadığını izle.",
-          "Yaklaştırılmış iki kaynakta aynı açıklık daha fazla örtüşme verir. İki tepenin ayrılması daha büyük açıklık gerektirir.",
+          "İki ince eğrinin tepeleri ayrı. Turkuaz toplam eğrisi ortada hâlâ tek tepe yapıyor. Bu açıklıkta yakın çifti ayırmak zor.",
         ],
       ],
       results: [
         "Açıklık büyüdükçe geniş aralıklı kaynakların iki görüntüsü daha erken ayrışır.",
-        "Yaklaştırılmış iki kaynakta aynı açıklık daha fazla örtüşme verir. İki tepenin ayrılması daha büyük açıklık gerektirir.",
+        "Son karede bile ortada çukur oluşmadı. Aynı açıklık geniş aralıklı çifti ayırırken yakın çiftin toplam ışığı tek bir merkezî tepe verdi.",
       ],
     },
   );

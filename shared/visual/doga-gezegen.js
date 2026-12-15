@@ -330,6 +330,17 @@
       drawLeaf(220, 177, 0.41, "#59ab90");
       drawLeaf(309, 208, -0.23, "#4c997b");
       drawLeaf(...leaf(direct ? 0 : fall), -0.48 + (direct ? 0 : fall * 3.7), !direct && fall > 0.25 ? "#d4885c" : sea);
+      if (!direct && t > .58) {
+        // Ayrıştırıcılar dökülen yaprağın çevresinde. Aynı işaretli karbonu izle.
+        p.c.save();
+        p.c.globalAlpha = phase(t, .58, .69);
+        for (const i of seq(8)) {
+          const a = i * tau / 8, radius = 36 + 5 * wave(4 * t + i / 8);
+          const x = 494 + 53 * Math.cos(a), y = 279 + .65 * radius * Math.sin(a);
+          p.ellipse(x, y, 8, 3, "#bbd798", null, 1, a + t * 4);
+        }
+        p.c.restore();
+      }
       p.trace(position, 0, t, sun, 3, 90);
       const [x, y] = position(t);
       const gas = t < 0.32 ? 1 - phase(a, 0.65, 1) : direct ? phase(fall, 0, 0.35) : phase(rise, 0, 0.3);
@@ -420,6 +431,9 @@
         ran += d;
       }
       p.line(ruler(steps), 287, ruler(steps), 316, white, 2);
+      // Düz mesafenin bittiği çizgi, kuzeye çıkılan rotadaki ek yolu görünür kılar.
+      p.line(ruler(524), 284, ruler(524), 319, sun, 3);
+      if (steps > 524) p.line(ruler(524), 319, ruler(steps), 319, sky, 3);
       p.dot(...dot, 11, red, white, 3);
       p.text(136, 352, "Doğu  " + Math.round(east), 22, sun);
       p.text(396, 352, "Kuzey + güney  " + (Math.round(steps) - Math.round(east)), 22, sky);
@@ -729,6 +743,8 @@
         p.dot(400 + i * 105, 73, 4, faint);
         p.dot(400 + i * step, 179, 5, color);
       }
+      // Tek bir tepe aralığının her iki ölçümdeki karşılığı.
+      p.path([[400,73], [505,73], [400+step,179], [400,179]], null, 0, "#7dded91f");
       for (const [y, dx, col] of [[100, 105, "#c4acf8"], [206, step, color]]) {
         p.line(400 - 2 * dx, y, 400 + 2 * dx, y, dim, 1);
         p.trace(u => [400 + dx * u, y - 27 * Math.cos(tau * u)], -2, 2, col, 4, 140);
@@ -743,6 +759,7 @@
       const spectrum = p.c.createLinearGradient(100, 0, 700, 0);
       ["#8565e3", "#536cea", "#1db9db", "#4fd9a8", "#d0e45e", "#ffc34a", "#ed7560"].forEach((col, i) => spectrum.addColorStop(i / 6, col));
       p.box(100, 282, 600, 18, spectrum, null, 4);
+      p.line(100, 278, 100, 306, white, 2);
       const mark = 100 + 2 * (lambda - 400);
       p.line(mark, 278, mark, 306, white, 4);
       p.path([[mark - 7, 263], [mark, 273], [mark + 7, 263]], null, 0, white);
@@ -784,6 +801,7 @@
       };
       p.glow(210, 188, 99, sun);
       p.dot(210, 188, R, sun);
+      p.dash(53, 188, 367, 188, "#49342083");
       p.dot(pos(t), 188, r, deep, sky, 1.5);
       p.text(210, 49, p.choice ? "Yarıçap oranı 0,2" : "Yarıçap oranı 0,1", 23);
       p.text(610, 49, "Kalan ışık", 23, sea);
@@ -793,6 +811,15 @@
         p.dash(468, y, 754, y);
       }
       const xy = u => [468 + 286 * u, 104 + 43 * loss(u)];
+      // Tam örtüşmenin başlangıcı ve sonu doğrudan iki yarıçaptan gelir.
+      const enter = .5 - (R - r) / 308;
+      const leave = 1 - enter;
+      if (t > enter) {
+        const end = Math.min(t, leave);
+        p.box(xy(enter)[0], 104, 286 * (end-enter), xy(.5)[1]-104, "#5cddc72b", null, 0);
+        p.dash(xy(enter)[0], 94, xy(enter)[0], 288, "#a7d5df91");
+        if (t >= leave) p.dash(xy(leave)[0], 94, xy(leave)[0], 288, "#a7d5df91");
+      }
       p.trace(xy, 0, t, sea, 4, 140);
       p.dot(...xy(t), 6, white);
       p.text(210, 338, "Kayıp  %" + fmt(loss(t), 2), 24, sun);

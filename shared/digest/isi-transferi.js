@@ -10,9 +10,9 @@ window.ACELYA_DIGEST["isi-transferi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir duvarın tam ortasında 15 °C ölçüyorsun. İki yüzü 30 ve 10 °C ise neden 20 °C okumadın? Termometreyi gezdir, sonra yalıtım kalınlığını değiştir.",
+  "tagline": "Duvarın iki yüzü 30 ve 10 °C. Ortası neden her zaman 20 °C olmaz? İki levhayı ters çevir, termometreyi gezdir ve ısının izlediği yolu bul.",
   "hook": "Bir duvarı tam ortasından açıp içine bir termometre koyabilseydin ne okurdun? Sıcak yüzey 30 °C, soğuk yüzey 10 °C. İlk akla gelen 20 °C cevabının gizli bir varsayımı var.",
-  "bigIdea": "Isı bir katmandan ötekine geçerken her katmandaki sıcaklık düşüşü o katmanın ısıl direnciyle orantılıdır. Kesit sabitse ve içeride enerji üretilip birikmiyorsa her katmandan aynı ısı akısı geçer.",
+  "bigIdea": "Yüzeyler arasındaki 20 derecelik farkı iki levha paylaşır. Payları eşitse ortada 20 °C okursun. Sıcak taraftaki levha üç kat dirençliyse farkın dörtte üçü orada oluşur. İlk 15 dereceyi çıktığında birleşim yerinde <strong>15 °C</strong> kalır.",
   "story": [
     "İki eş kalınlıkta levhayı birbirine bastırdın. Aralarında boşluk yok ve yüzeyleri tam temas ediyor. Sıcaklıklar artık değişmiyor. Beyaz işareti soldan sağa ilerletirken bir ısınma sürecini seyretmiyorsun. Aynı anda farklı derinliklerde ölçülen sıcaklıkları okuyorsun.",
     "İlk levhaya her saniye 5 joule enerji girdiğini, ötekinden ise yalnızca 3 joule çıktığını düşün. Aradaki 2 joule her saniye içeride kalırdı. Duvarın sıcaklığı sabitken, başka bir çıkış da yoksa bu mümkün mü? İki levha aynı enerjiyi iletirken birinin iki yüzü arasındaki sıcaklık farkı daha büyük olabilir.",
@@ -20,21 +20,28 @@ window.ACELYA_DIGEST["isi-transferi"] = {
   ],
   "core": [
     {
-      "heading": "Çizgi hangi katmanda daha dik?",
-      "body": "Kalınlığı L, ısıl iletkenliği k olan düz bir katmanda birim alanın direnci L/k olur. Kalınlığı artırmak da daha az iletken bir malzeme seçmek de direnci büyütür. Birim alandan geçen güce ısı akısı diyoruz. Akının birimi W/m², direncin birimi m²·K/W.",
+      "heading": "Aynı akı, iki farklı sıcaklık düşüşü",
+      "body": "Isı akısı q, bir metrekareden geçen gücü gösterir. Duvarın sıcaklığı sabitse ve içeride enerji üretilmiyorsa birinci levhadan çıkan enerji ikinciye girer. İkisi de aynı alanı kapladığından akıları eşittir. Isıl direnç R büyüdükçe aynı akı için gereken sıcaklık farkı da büyür.",
       "formula": "R = L/k  ·  q = ΔT/(R₁ + R₂)  ·  ΔT₁ = qR₁",
-      "formulaNote": "İki yüzey arasındaki sıcaklık farkını dirençlerin toplamına böl. Bir katmandaki sıcaklık düşüşünü bulmak için akıyı yalnız o katmanın direnciyle çarp."
+      "formulaNote": "R için birim m²·K/W, q için W/m². Sıcaklık farkı ΔT, kelvin ve Celsius ölçeklerinde aynı sayıyla ifade edilir.",
+      "more": "İnce yalıtım kalın duvardan nasıl daha dirençli olur?",
+      "further": "Düz levhanın kalınlığını metre cinsinden yaz. Bu değeri, yani L’yi, malzemenin ısıl iletkenliğine (k) bölersen birim alan için ısıl direnci bulursun. İletkenliği 20 kat düşük bir levha, diğerinin yalnız onda biri kadar kalınlıkta olsa bile iki kat direnç gösterir.",
+      "advancedFormula": true
     },
     {
-      "heading": "Duvara değen hava",
-      "body": "Bir odada termometre 20 °C gösterirken duvarın iç yüzeyi 14 °C olabilir. Yüzey ile hava arasındaki alışverişi taşınım katsayısı h ile hesaba katarsın. Aynı miktarda enerji aktarılırken h büyürse gereken sıcaklık farkı küçülür.",
-      "formula": "q = h(T<sub>yüzey</sub> − T<sub>akışkan</sub>)"
+      "heading": "Havadan duvara bir adım daha",
+      "body": "Oda havası 20 °C iken duvarın iç yüzeyi 14 °C olabilir. Hava ile yüzey arasında taşınım yoluyla ısı aktarılır. Taşınım katsayısı h arttıkça aynı akı için gereken fark küçülür. Bu sınırın direnci 1/h olur.",
+      "formula": "q = h(T<sub>yüzey</sub> − T<sub>akışkan</sub>)",
+      "formulaNote": "Bu yazımda yüzeyden havaya giden akı pozitif. Hava daha sıcaksa akının yönü tersine döner."
     },
     {
-      "heading": "Işınım iki yönde de var",
-      "body": "Bir levha çevresine ışınım gönderirken çevresinden de ışınım alır. Büyük ve tek sıcaklıktaki bir çevrenin içinde duran levhanın net kaybını bulurken her iki sıcaklığı da kelvine çevir. Sonra ayrı ayrı dördüncü kuvvetlerini alıp farkı bul.",
+      "heading": "Bir yüzeyden iki çıkış",
+      "body": "Sıcak levha havaya taşınımla, çevresindeki yüzeylere ışınımla enerji aktarabilir. Bu iki yol aynı anda açıktır. Levhayı aynı sıcaklıkta tutmak için ikisinden de kaybettiği gücü yerine koyarsın.",
       "formula": "q = εσ(T<sub>levha</sub><sup>4</sup> − T<sub>çevre</sub><sup>4</sup>)",
-      "formulaNote": "ε yüzeyin yayma katsayısıdır. Burada σ, Stefan–Boltzmann sabitidir. Levha daha sıcaksa net akı dışarı yönelir."
+      "formulaNote": "ε yüzeyin yayma katsayısıdır. Burada σ, Stefan–Boltzmann sabitidir. Levha daha sıcaksa net akı dışarı yönelir.",
+      "more": "Net ışınımı neden kelvinle hesaplarız?",
+      "further": "Çevre de levhaya ışınım gönderir. Büyük ve tek sıcaklıklı bir çevrede her yönün katkısını mutlak sıcaklığın dördüncü kuvvetiyle bulur, sonra farkı alırsın. 0 °C’de levha hâlâ 273,15 kelvindir ve ışınım yayar.",
+      "advancedFormula": true
     }
   ],
   "lab": {
@@ -83,7 +90,7 @@ window.ACELYA_DIGEST["isi-transferi"] = {
     "steps": [
       "Gövdenin direnci 0,20 / 0,80 = 0,25. Yalıtımınki 0,06 / 0,04 = 1,50. İç ve dış hava için 1/8 = 0,125 ve 1/20 = 0,05 ekle.",
       "Toplam direnç 1,925 m²·K/W. Akı 20 / 1,925 ≈ 10,39 W/m².",
-      "Akıyı her dirençle çarp. İç havadan başlayarak düşüşler sırasıyla 1,30, 2,60, 15,58 ve 0,52 derece.",
+      "Her düşüşü bulmak için akıyı o bölümün direnciyle çarp. Örneğin yalıtımda (20 / 1,925) × 1,50 ≈ 15,58 derece düşüş olur. Dört düşüş sırasıyla 1,30, 2,60, 15,58 ve 0,52 derecedir.",
       "İç yüzey 18,70 °C, gövde ile yalıtımın birleşimi yaklaşık 16,10 °C, dış yüzey 0,52 °C. Son 0,52 dereceyi de çıkarınca dış havaya ulaşırsın."
     ],
     "result": "Yalnız 6 cm’lik yalıtımda farkın yaklaşık %78’i oluştu. Akının değişmediğini, her sıcaklık düşüşünü kendi direncine bölerek kontrol edebilirsin."
@@ -133,34 +140,34 @@ window.ACELYA_DIGEST["isi-transferi"] = {
   },
   "quiz": [
     {
-      "question": "Sıcak yüz 30 °C, soğuk yüz 10 °C. Sıcak tarafta R, soğuk tarafta 3R var. Birleşim yeri kaç derece?",
+      "question": "Sıcak taraf 32 °C, soğuk taraf 8 °C. İlk levhanın direnci ikincinin iki katı. Birleşim yerinde ne okursun?",
       "options": [
-        "15 °C",
-        "25 °C",
+        "24 °C",
+        "16 °C",
         "20 °C"
       ],
       "answer": 1,
-      "explanation": "İlk direnç toplamın dörtte biri. İlk katmanda 20 derece farkın yalnızca 5 derecesi düşer."
+      "explanation": "24 derecelik farkın üçte ikisi ilk levhada oluşur. Sıcak yüzden başla ve 32’den 16 çıkar."
     },
     {
-      "question": "Levha ile çevresindeki yüzeylerin sıcaklıkları eşit. Net ışınım nasıl olur?",
+      "question": "Levha ve çevresindeki yüzeyler aynı sıcaklıkta, hava daha soğuk. Levha hangi yolla net enerji kaybeder?",
       "options": [
-        "Sıfır olur",
-        "En büyük değerine çıkar",
-        "Taşınım katsayısına eşit olur"
+        "Yalnız taşınımla",
+        "Yalnız ışınımla",
+        "Her iki yolla"
       ],
       "answer": 0,
-      "explanation": "Levhanın aldığı ve verdiği ışınım birbirini dengeler."
+      "explanation": "Levhanın aldığı ve verdiği ışınım eşit. Hava ile levha arasındaki sıcaklık farkı ise taşınıma yol açar."
     },
     {
-      "question": "Enerji birikimi ve iç ısı üretimi olmayan düz duvarda tüm seri katmanlarda hangi büyüklük aynıdır?",
+      "question": "İki eş alanlı levha art arda duruyor. İlki her saniye 6 J alıp ikinciye 4 J veriyor. Başka alışveriş yoksa ne söylersin?",
       "options": [
-        "İletkenlik",
-        "Sıcaklık düşüşü",
-        "Isı akısı"
+        "İkisi de kararlı sıcaklıktadır.",
+        "İkinci levhanın direnci sıfırdır.",
+        "İlk levhada saniyede 2 J birikiyor."
       ],
       "answer": 2,
-      "explanation": "Aynı alanlı her katmana bir saniyede giren enerji o saniyede çıkmalıdır."
+      "explanation": "Her saniye 6 − 4 = 2 J ilk levhada kalıyor. Kararlı duvarda kullandığımız eşit akı varsayımını burada uygulayamayız."
     }
   ],
   "next": [
@@ -199,5 +206,12 @@ window.ACELYA_DIGEST["isi-transferi"] = {
       "question": "İki taraftaki çizgiler birleşirken eğim değişiyor mu? İlk katmanın direncini üçte birine indirince sıcaklık düşüşleri ve ısı akısı nasıl değişti?",
       "description": "Birleşim yeri 20 °C. Sıcaklık iki katmanda da 10 derece düşüyor. Isı akısı 10 W/m²."
     }
+  },
+  "reading": {
+    "question": "Duvarın tam ortası kaç derece?",
+    "intro": "Bir elini sıcak levhaya, ötekini soğuk levhaya koyduğunu düşün. İki levha eşit kalınlıkta. Biri ısıyı daha güç iletiyorsa aynı miktarda enerjiyi geçirmek için iki yüzü arasında daha büyük sıcaklık farkı gerekir.",
+    "lens": "Beyaz uç iki levhanın birleştiği yere geldiğinde sıcaklığı oku. Çizgi hangi tarafta daha dik?",
+    "practice": "Termometreyi sen yerleştir",
+    "takeaway": "Isı iki levhayı sırayla geçer. Her levhadaki sıcaklık düşüşü, o levhanın toplam dirençteki payına bağlıdır. Levhaları yer değiştirince toplam direnç aynı kalır. Ortadaki termometreyse sıcak tarafta hangi levha olduğunu ele verir."
   }
 };

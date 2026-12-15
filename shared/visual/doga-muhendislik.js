@@ -260,14 +260,24 @@
       if (t > 0.5) curve.push([400, Y(middle)]);
       p.path([...curve, [x, y]], white, 5);
       p.line(x, 62, x, 282, white, 2);
-      if (t >= 0.5) p.dot(400, Y(middle), 7, sun, deep, 2);
+      if (t >= .5) {
+        // Aynı düşey ölçekte iki düşüşü art arda göster.
+        p.path([[112, 88], [400, 88], [400, Y(middle)]], null, 0, "#ffda7038");
+        p.dash(112, 88, 400, 88, sun);
+        p.dash(400, Y(middle), 688, Y(middle), sky);
+        p.line(400, 88, 400, Y(middle), sun, 4);
+        p.line(688, Y(middle), 688, 258, sky, 4);
+        p.dot(400, Y(middle), 7, sun, deep, 2);
+      }
       p.dot(x, y, 10, white, deep, 3);
       p.dash(688, y, 733, y, white);
       p.box(732, 70, 16, 192, deep, white, 8);
       p.box(736, y, 8, 273 - y, red, null, 4);
       p.dot(740, 270, 12, red, white);
       p.text(400, 317, "Ölçülen sıcaklık   " + fmt(temp(t)) + " °C", 26);
-      p.text(400, 365, "Isı akısı   →   " + q + " W/m²", 23, sun);
+      if (t >= .5) p.text(166, 365, "İlk düşüş  " + (30-middle) + " °C", 21, sun);
+      p.text(400, 365, "Akı   →   " + q + " W/m²", 23, white);
+      if (t >= 1) p.text(640, 365, "İkinci  " + (middle-10) + " °C", 21, sky);
     },
     {
       label: "İlk katmanın ısıl direnci",
@@ -825,6 +835,8 @@
       for (const i of seq(5)) {
         const radius = 12 + 30 * ((i + 2 * t) % 5);
         p.arc(52, 188, radius, -0.72, 0.72, sky, 3);
+        // Küçük de olsa duvardan geçen katkı açıklık sıfırken de sürer.
+        for (const y of [105, 271]) p.line(253 + radius * .78, y-21, 253 + radius * .78, y+21, "#92c9ff80", 2);
         if (gap > 0) p.arc(255, 188, radius * 0.86, -0.52, 0.52, sun, 1 + gap * 3);
       }
       for (const [i,amount,name,color] of [[0,wall,"Duvar",sky],[1,gap,"Yarık",sun]]) {
@@ -834,6 +846,8 @@
         p.box(425,y+24,317,20,dim);
         if (amount > 0) p.box(425,y+24,317*amount,20,color);
       }
+      const mark = 425 + 317 * wall;
+      p.dash(mark, 137, mark, 244, sky);
       p.text(584, 302, "Toplam   %" + fmt(wall + gap,4),25);
       p.text(223, 355, "Yarık alanı   %" + fmt(gap,3),21,sun);
     },
@@ -917,6 +931,9 @@
       p.path(curve, sky, 4);
       p.line(X(0), routeY, X(excess(H)), routeY, sun, 4);
       p.dot(X(excess(H)), routeY, 7, sun);
+      const labelX = X(excess(H)) > 610 ? X(excess(H))-64 : X(excess(H))+64;
+      p.box(labelX-55, routeY-39, 110, 31, deep, null, 8);
+      p.text(labelX, routeY-24, fmt(40 * excess(H), 1) + " kPa", 21, sun);
       p.text(186, 354, "En uzun yol  " + H + " m", 23, sun);
       p.text(435, 354, fmt(day, 1) + " gün", 23);
       p.text(652, 354, "Oturma  " + fmt(80 * dissipated, 1) + " mm", 23, sea);

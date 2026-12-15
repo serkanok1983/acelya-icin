@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Faz Diyagramları ve Hâl Değişimleri: Gizli Isı ve Üçlü Nokta</title>
-  <meta name="description" content="Sabit güçte ısınma eğrisinde gizli ısı platolarını, Clausius–Clapeyron bağıntısıyla basınca bağlı kaynama noktasını ve H₂O ile CO₂ faz diyagramlarında üçlü noktayı inceleyin.">
+  <meta name="description" content="Süreyi ve gücü değiştirerek eriyen buzun kütlesini ölç. Isınma eğrisini su ve kuru buzun faz diyagramlarıyla birlikte oku.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -17,8 +17,42 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Faz Diyagramları ve Hâl Değişimleri: Gizli Isı ve Üçlü Nokta</h1>
-      <p>Hâl değişimi sırasında enerji verildiği hâlde termometre neden yerinde sayar? Suyun ısınma platolarını, dış basıncın kaynama sıcaklığına etkisini ve üçlü noktanın sıvı faz için koyduğu alt sınırı üç ayrı modelle inceleyin.</p>
+      <p>Aynı sıcaklıktaki iki kaptan birinde buz tükenmek üzere. Isıtmaya devam edince hangisinin sıcaklığı önce yükselir?</p>
     </header>
+    <section class="field-study" id="buz-saati" data-after-concepts aria-labelledby="buz-saati-baslik">
+      <h3 id="buz-saati-baslik">Aynı süre, iki ayrı ısıtıcı</h3>
+      <p>1 atm basınçta 0 °C’deki 100 g saf buzla başla. Süreyi 40 saniyeye getir. Isıtıcının gücünü iki katına çıkarırsan buz kalır mı? Isının tamamı örneğe geçiyor.</p>
+      <svg viewBox="0 0 320 172" aria-hidden="true">
+        <defs>
+          <linearGradient id="buz-su" x2="0" y2="1"><stop stop-color="#64d5d5"/><stop offset="1" stop-color="#1878a4"/></linearGradient>
+          <pattern id="buz-kristal" width="42" height="28" patternUnits="userSpaceOnUse">
+            <rect width="42" height="28" fill="#c8e9ff"/>
+            <path d="M0 0H42L23 22Z" fill="#a0cef3"/><path d="M0 0L23 22L0 28Z" fill="#e9f8ff"/>
+            <path d="M23 22L42 0V28Z" fill="#88bbe1"/>
+          </pattern>
+        </defs>
+        <g fill="#ebf7fd" text-anchor="start" font-size="15">
+          <text id="buz-kalan" x="18" y="26"/>
+          <text id="buz-eriyen" x="302" y="26" text-anchor="end" fill="#84f3eb"/>
+          <rect x="18" y="39" width="284" height="64" fill="url(#buz-su)"/>
+          <path d="M18 61q12 -9 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0M18 81h284" stroke="#b3f9fb" stroke-width="2" fill="none" opacity=".52"/>
+          <rect id="buz-kutle" x="18" y="39" height="64" fill="url(#buz-kristal)"/>
+          <path id="buz-sinir" d="M0 34V108" stroke="#ffe9a0" stroke-width="3"/>
+          <text x="18" y="130">Aktarılan ısı</text><text x="302" y="130" text-anchor="end">Sıcaklık</text>
+          <g fill="#ffda81" font-size="19" font-weight="600">
+            <text x="18" y="155" id="buz-isi"/><text x="302" y="155" id="buz-termometre" text-anchor="end"/>
+          </g>
+        </g>
+      </svg>
+      <div class="field-row">
+        <label for="buz-sure">Geçen süre <span id="buz-zaman" aria-hidden="true"></span></label>
+        <input type="range" id="buz-sure" min="0" max="75" step="1" value="20">
+      </div>
+      <label for="buz-guclu"><input type="checkbox" id="buz-guclu">Gücü 500 W’tan 1000 W’a çıkar</label>
+      <output id="buz-sonuc" for="buz-sure buz-guclu"></output>
+      <p>Çizimdeki genişlikler kütle paylarını gösteriyor. Aşağıdaki ısınma eğrisinde ise buz −20 °C’den başlıyor. Aynı ölçüme ulaşmak için önce buzu 0 °C’ye getiren enerjiyi de hesaba kat.</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#isinma">Isınma eğrisi ve gizli ısı</a>
       <a href="#erime-buharlasma-atolyesi">Erime ve süblimleşme tahmini</a>
@@ -29,7 +63,7 @@
 
     <section id="isinma" class="lesson-lab" aria-labelledby="isinma-title">
       <h2 id="isinma-title">Sabit güçte ısınma eğrisi ve gizli ısı</h2>
-      <p>1 atm sabit basınçta −20 °C sıcaklıktaki buz örneğine sabit güçle ısı aktarın. Erime (0 °C) ve kaynama (100 °C) platolarının genişliğini karşılaştırın; iki düzlüğün oranının kütleden ve ısıtıcı gücünden bağımsız olarak ΔH<sub>buh</sub> / ΔH<sub>erime</sub> = 2257 / 333,55 ≈ 6,77 kaldığını gözlemleyin.</p>
+      <p>Bu kez −20 °C’de başla. 100 g buz için eklenen ısıyı 20 kJ yap. Eriyen miktar neden ilk alıştırmadakinden az? Ardından 150 kJ’a geç. Düz kısımlardan hangisinde buhar miktarı artıyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -78,11 +112,11 @@
       <h2 id="erime-buharlasma-baslik">Erime platosu mu daha uzun sürer, kaynama platosu mu?</h2>
       <p>1 atm (101,325 kPa) dış basınçta 0 °C sıcaklıktaki 100 g saf buz, çevreye ısı kaybı olmayan bir kapta sabit 500 W (500 J/s) güçle ısıtılıyor. Buz bütünüyle eriyor, oluşan sıvı su 100 °C’ye ısınıyor ve tamamı buhara dönüşene dek kaynıyor. İkinci gözlemde ise aynı 1 atm açık hava basıncında −80 °C’deki katı karbondioksit (kuru buz) ısıtılıyor.</p>
       <form>
-        <label for="atolye-sure">100 g örneğin 0 °C’de tamamen erimesi ile 100 °C’de tamamen buharlaşması süreleri nasıl karşılaştırılır?</label>
+        <label for="atolye-sure">100 g buzun 0 °C’de erimesiyle 100 g suyun 100 °C’de buharlaşması ne kadar sürer?</label>
         <select id="atolye-sure" name="sure" data-answer-label="Tamamen erime ile tamamen kaynama süreleri" required>
           <option value="">Bir tahmin seç</option>
           <option value="yakin">İki hâl değişimi yaklaşık aynı süre sürer</option>
-          <option value="kaynama-uzun">Kaynama platosu erime platosunun 6 kattan fazlası kadar sürer</option>
+          <option value="kaynama-uzun">Kaynama süresi erime süresinin altı katını aşar</option>
           <option value="erime-uzun">Katı örgüyü kırmak zor olduğu için erime daha uzun sürer</option>
         </select>
         <label for="atolye-co2">1 atm basınçta katı CO₂ ısıtılırsa hangi hâl değişimi gözlenir?</label>
@@ -92,7 +126,7 @@
           <option value="sublim">Üçlü nokta 1 atm’nin üstünde olduğu için doğrudan gaza geçer</option>
           <option value="kritik">Doğrudan süperkritik akışkana geçer</option>
         </select>
-        <label for="atolye-gerekce">Moleküller arası etkileşimlerin erimede kısmen gevşemesini, buharlaşmada tamamen kopmasını ve üçlü nokta basıncını düşünerek iki tahminini gerekçelendir.</label>
+        <label for="atolye-gerekce">İlk tahmininde bir gram için gereken enerjileri, ikinci tahmininde 1 atm ile üçlü nokta basıncını karşılaştır. Bu iki karşılaştırma seni hangi sonuca götürdü?</label>
         <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
         <button type="submit" class="app-btn-primary">Tahminlerimi kaydet ve hesapla karşılaştır</button>
       </form>
@@ -104,7 +138,7 @@
 
     <section id="clausius" class="lesson-lab" aria-labelledby="clausius-title">
       <h2 id="clausius-title">Clausius–Clapeyron ve basınca bağlı kaynama noktası</h2>
-      <p>Sıvının denge buhar basıncı dış basınca eşitlendiğinde sıvının içinden kabarcıklar yükselir ve kaynama başlar. Yüksek dağ zirvesinden (Everest ~33 kPa, Erzurum ~80 kPa) düdüklü tencereye (200 kPa) kadar dış basıncı değiştirip kaynama noktasını okuyun.</p>
+      <p>Su için dış basıncı önce 33 kPa, sonra 80 kPa ve 200 kPa yap. Kaynama noktasını hangi yönde taşıdın? Ardından dış basıncı 80 kPa’da tut. 90 °C’deki suyun denge buhar basıncı bu değere ulaşıyor mu? Aynı sıcaklıkta etanolü de dene.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -153,7 +187,7 @@
 
     <section id="faz-haritasi" class="lesson-lab" aria-labelledby="faz-haritasi-title">
       <h2 id="faz-haritasi-title">Su ve karbondioksit faz diyagramları: üçlü nokta ve süblimleşme</h2>
-      <p>H₂O ve CO₂’nin (T, P) faz haritalarını karşılaştırın. Suyun üçlü noktası (0,01 °C; 0,611657 kPa) 1 atm’nin çok altındayken CO₂’nin üçlü noktası (−56,56 °C; 518 kPa ≈ 5,11 atm) 1 atm’nin üstündedir; bu yüzden kuru buz açık havada doğrudan süblimleşir, 518 kPa üzerinde ise sıvı CO₂ belirir.</p>
+      <p>Bir atmosfer basınçta suyla karbondioksitin haritalarında soldan sağa ilerle. Yalnız birinde sıvı bölgesinden geçiyorsun. Karbondioksit için basıncı 1000 kPa olarak ayarlayıp −50 °C’ye bak. Hangi sınırların arasındasın?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -211,33 +245,33 @@
       <p class="lesson-limit">NIST / IUPAC sabitleri: H₂O üçlü nokta 0,01 °C ve 0,611657 kPa, kritik nokta 373,95 °C ve 22 064 kPa; CO₂ üçlü nokta −56,56 °C ve 518 kPa, kritik nokta 30,98 °C ve 7377 kPa. Çok yüksek basınçlardaki buz polimorfları (buz II, III, V, VI, VII; &gt;200 MPa) bu ölçeğin dışındadır.</p>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
+    <details class="lesson-explanation lesson-question">
+      <summary>Faz sınırlarının eğimlerini ve kesişimlerini açıkla</summary>
       <h3>Gizli ısı neden sıcaklığı değiştirmez?</h3>
-      <p>Tek fazlı bölgede aktarılan ısı moleküllerin ortalama öteleme, dönme ve titreşim kinetik enerjisini büyütür; bu artış termometrede ΔT = Q/(mc) olarak okunur. Sabit basınçta erime veya kaynama sıcaklığına varıldığında ise verilen enerji sıcaklığı yükseltmek yerine moleküller arası çekimleri çözmeye (potansiyel enerjiyi artırmaya) gider. Suda erime sırasında hidrojen bağlarının yalnız küçük bir kesri koparken kaynamada moleküller birbirinden neredeyse tümüyle ayrılır; bu nedenle ΔH<sub>buh</sub> (2257 J/g), ΔH<sub>erime</sub> (333,55 J/g) değerinin 6,77 katıdır.</p>
+      <p>Tek fazda sıcaklık değişimi ΔT = Q/(mc) ile bulunur. Erime ve kaynama boyunca enerji moleküllerin birbirine göre düzenini değiştirir. Kaynamada ayrıca buhar çevreye karşı genleşme işi yapar. Modelde 1 g buzun erimesi 333,55 J, 1 g suyun kaynaması 2257 J gerektirir.</p>
       <h3>Clapeyron eğimi ve suyun yoğunluk anomalisi</h3>
-      <p>İki fazın kimyasal potansiyellerinin eşitliğinden türetilen tam Clapeyron denklemi dP/dT = ΔH/(TΔV) biçimindedir. Buharlaşmada ΔV<sub>gaz−sıvı</sub> &gt; 0 ve ΔH<sub>vap</sub> &gt; 0 olduğundan her saf sıvının kaynama noktası basınçla yükselir. Erimede ise CO₂ gibi çoğu maddede katı sıvıdan yoğundur (ΔV<sub>erime</sub> &gt; 0, dP/dT &gt; 0); buna karşılık hekzagonal buz (buz Ih) sıvı sudan daha seyrek bir hidrojen bağı kafesi kurduğu için erirken hacim küçülür (ΔV<sub>erime</sub> = −1,634 cm³/mol &lt; 0) ve suyun erime eğrisi sola yatar (dP/dT ≈ −13,5 MPa/K &lt; 0).</p>
+      <p>İki fazın kimyasal potansiyelleri faz sınırında eşittir. Bu sınır boyunca her iki potansiyelin değişimi de aynı olmalıdır. Bir mol için dμ = −S dT + V dP yazarsan ΔV dP = ΔS dT elde edersin. Dengedeki faz geçişinde ΔS = ΔH/T olduğundan eğim dP/dT = ΔH/(TΔV) olur. Buz erirken hacim azaldığı için ΔV negatiftir. Bu nedenle suyun olağan erime eğrisi sola yatar.</p>
       <h3>Gibbs faz kuralı, üçlü nokta ve kritik nokta</h3>
-      <p>Tek bileşenli (C = 1) saf bir maddede Gibbs faz kuralı F = C − P + 2 = 3 − P serbestlik derecesi verir. Tek fazlı bölgede (P = 1) sıcaklık ve basınç birbirinden bağımsız değiştirilebilir (F = 2). İki faz dengede iken (P = 2, F = 1) basınç seçildiğinde geçiş sıcaklığı tek olarak belirlenir. Üç fazın (katı, sıvı, gaz; P = 3) bir arada dengede kalabildiği üçlü noktada ise F = 0 olur: ne sıcaklık ne basınç oynatılabilir. Sıvı–gaz eğrisi kritik noktada sonlanır; T ≥ T<sub>kr</sub> ve P ≥ P<sub>kr</sub> bölgesinde sıvı ile gaz yoğunlukları eşitlenir ve faz sınırı ortadan kalkarak süperkritik akışkan oluşur.</p>
-    </section>
+      <p>Saf maddede faz sayısına n dersek Gibbs kuralına göre bağımsız seçilebilen değişken sayısı F = 3 − n olur. Tek fazda sıcaklığı ve basıncı ayrı ayrı seçebilirsin. İki fazın sınırında birini seçince öteki belirlenir. Üç fazın birlikte dengede olduğu noktada ise ikisi de bellidir. Sıvı ile gaz arasındaki ayrımın ortadan kalktığı kritik nokta, bu iki fazın sınır eğrisinin diğer ucudur.</p>
+    </details>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>Isıtıcı gücünü 500 W yerine 1000 W yaparsanız 100 g suyu kaynatmak için gereken enerji ve süre nasıl değişir?</summary>
-        <p>Gereken gizli ısı yalnız kütleye ve ΔH<sub>buh</sub> değerine bağlı olduğu için 225 700 J (225,7 kJ) olarak sabit kalır. Güç iki katına çıktığı için kaynama platosunun süresi yarıya, 451,40 saniyeden 225,70 saniyeye iner; kaynama/erime süre oranı ise yine 6,77 kalır.</p>
+        <summary>1 atm’de 100 °C’deki 100 g suyu tamamen buharlaştırmak istiyorsun. Gücü 500 W’tan 1000 W’a çıkarmak enerjiyi ve süreyi nasıl etkiler?</summary>
+        <p>Her iki durumda da 225,7 kJ gerekir. Aynı enerjiyi iki kat güçle yarı sürede aktarırsın. Böylece 451,4 saniye yerine 225,7 saniye geçer.</p>
       </details>
       <details class="lesson-question">
         <summary>Suyu da kuru buz gibi hiç erimeden doğrudan süblimleştirmek mümkün müdür?</summary>
-        <p>Evet. Dış basınç suyun üçlü nokta basıncının (0,611657 kPa ≈ 0,006 atm) altına indirilirse sıvı su fazı kararlı olamaz; buz ısıtıldığında doğrudan su buharına geçer. Gıda ve ilaç sanayisinde dondurarak kurutma (liyofilizasyon) bu ilkeyle çalışır.</p>
+        <p>Evet. Saf suyun faz diyagramında üçlü nokta basıncının altında, örneğin 0,20 kPa’da, yatay bir yol izle. Katı ve gaz bölgeleri arasında sıvı bölgesi yok.</p>
       </details>
       <details class="lesson-question">
-        <summary>Oda sıcaklığındaki (20 °C) bir CO₂ yangın söndürücü tüpün içinde sıvı CO₂ bulunabilmesi için basınç en az ne olmalıdır?</summary>
-        <p>20 °C sıcaklık CO₂’nin kritik sıcaklığının (30,98 °C) altındadır; bu sıcaklıkta sıvı CO₂ ancak denge buhar basıncında (~5756 kPa ≈ 57 atm) veya üzerinde var olabilir. Tüpten dışarı (1 atm) çıkan akışkan ise hızla genleşip soğuyarak gaz ve kuru buz karına dönüşür.</p>
+        <summary>20 °C’de karbondioksitin denge buhar basıncı yaklaşık 5756 kPa. Üçlü noktadaki 518 kPa basıncın hemen üstüne çıkmak, 20 °C’de sıvı elde etmeye yeter mi?</summary>
+        <p>Hayır. Sıvı bölgesine ulaşmak için sıcaklığı da bilmelisin. 20 °C kritik sıcaklığın altında olduğundan, gazdan başlayıp 20 °C’de basıncı artırırsan yaklaşık 5756 kPa’da sıvı ile gazın birlikte bulunabildiği sınıra ulaşırsın.</p>
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="termokimya-ve-hess-yasasi.html">Termokimya ve Hess Yasası</a></li>
@@ -246,6 +280,8 @@
         <li><a href="cozeltiler-ve-koligatif-ozellikler.html">Çözeltiler ve Koligatif Özellikler</a></li>
         <li><a href="onsart.html#temel-kimya">Önşart · Temel Kimya</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://webbook.nist.gov/">NIST Chemistry WebBook · Su ve karbondioksit termofiziksel sabitleri</a></li>
@@ -685,6 +721,35 @@
 
     const { format: f, mount } = window.AcelyaLessonLab;
     const model = window.LessonModel;
+
+    {
+      const panel = document.getElementById("buz-saati");
+      const byId = id => panel.querySelector("#" + id);
+      const time = byId("buz-sure");
+      function draw() {
+        const power = byId("buz-guclu").checked ? 1000 : 500;
+        const state = model.heatingState(100, power, power * time.valueAsNumber, 0);
+        const width = 284 * state.solidFrac;
+        const water = f(state.liquidFrac * 100) + " g";
+        const heat = f(state.qJ / 1000) + " kJ";
+        const temp = f(state.tempC) + " °C";
+        byId("buz-zaman").textContent = time.value + " s";
+        time.setAttribute("aria-valuetext", time.value + " saniye");
+        byId("buz-kutle").setAttribute("width", width);
+        byId("buz-sinir").setAttribute("transform", "translate(" + (18 + width) + " 0)");
+        byId("buz-kalan").textContent = "Buz · " + f(state.solidFrac * 100) + " g";
+        byId("buz-eriyen").textContent = "Su · " + water;
+        byId("buz-isi").textContent = heat;
+        byId("buz-termometre").textContent = temp;
+        const detail = state.qJ === 0 ? "Henüz ısı aktarılmadı." :
+          state.solidFrac > 0 ? "Isı geldikçe daha çok buz eriyor." :
+          "Erime tamamlandı. Kalan " + f((state.qJ - state.bounds.Q2) / 1000, 3) + " kJ suyu ısıttı.";
+        byId("buz-sonuc").textContent = heat + " aktarıldı. Eriyen buz " + water + ", sıcaklık " + temp + ". " + detail;
+      }
+      panel.addEventListener("input", draw);
+      draw();
+    }
+
 
     function fFixed(value, digits = 2) {
       return new Intl.NumberFormat("tr", {
@@ -1153,7 +1218,7 @@
     fazForm.addEventListener("submit", (event) => event.preventDefault());
     fazForm.addEventListener("input", (event) => refreshFazHaritasi(event.target));
     fazForm.addEventListener("reset", () => requestAnimationFrame(() => refreshFazHaritasi(null)));
-    new ResizeObserver(() => refreshFazHaritasi(null)).observe(fazCanvas);
+    window.AcelyaLessonLab.observeDrawing(() => refreshFazHaritasi(null), fazCanvas);
     new MutationObserver(() => refreshFazHaritasi(null)).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],

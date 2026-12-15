@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe</title>
-  <meta name="description" content="Tek yarıkta Fraunhofer kırınım desenini, dairesel açıklıkta Rayleigh çözünürlük ölçütünü ve mikroskopta Abbe sınırını üç laboratuvarda ölçün; ardından ilk kırınım minimumunu tahmin edin.">
+  <meta name="description" content="İki yıldızın tek bir lekeye dönüştüğünü gör. Ayna çapıyla lekeleri ayır, ardından aynı dalga etkisini bir yarıkta ve mikroskopta araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
+  <style>
+    #cift-yildiz svg { display:block; width:100%; max-width:29rem; height:auto; margin:.8rem auto; background:#0d2030; border-radius:1rem; }
+    #cift-yildiz label { display:flex; align-items:center; gap:.5rem; font-weight:600; line-height:1.4; }
+    #cift-yildiz label span { margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    #cift-yildiz input[type="range"] { display:block; width:100%; min-height:44px; margin:0; touch-action:pan-y; }
+    #cift-yildiz label:has(input) { min-height:44px; cursor:pointer; }
+    #cift-yildiz input[type="checkbox"] { min-width:1.25rem; height:1.25rem; }
+    #cift-yildiz output { display:block; margin:.5rem 0; line-height:1.6; font-variant-numeric:tabular-nums; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -17,8 +26,42 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe</h1>
-      <p>Dalga boyu, açıklık genişliği ve mesafe birlikte kırınım desenini belirler. Young çift yarığında bindirme, burada ise tek açıklığın <code>(sin β / β)²</code> ölçeği devreye girer; çözünürlük sorusu ise iki noktanın veya iki çizginin ne zaman ayırt edilebileceğine döner.</p>
+      <p>İki yıldızın görüntüsü tek bir parlak lekeye dönüşebilir. Açıklığı değiştirerek ışığın nasıl yayıldığını ve hangi ayrıntıları görebildiğini incele.</p>
     </header>
+    <section class="lesson-explanation" id="cift-yildiz" data-after-concepts aria-labelledby="cift-yildiz-baslik">
+      <h3 id="cift-yildiz-baslik">İki yıldızı ayıran en küçük ayna</h3>
+      <p>Aralarında 7 yay saniyesi (7″) olan iki yıldızı 550 nm dalga boyunda izliyorsun. Çapı birer milimetre artır. Kesikli işaretler sabitken parlak bölgeler nasıl değişiyor? Rayleigh ölçütünü karşılayan ilk çapı bul.</p>
+      <svg viewBox="0 0 320 226" aria-hidden="true">
+        <defs>
+          <radialGradient id="yildiz-lekesi"/>
+          <linearGradient id="yildiz-alan" x2="0" y2="1">
+            <stop stop-color="#50f9d0" stop-opacity=".66"/><stop offset="1" stop-color="#33bcda" stop-opacity=".06"/>
+          </linearGradient>
+          <clipPath id="gok-penceresi"><rect x="16" y="12" width="288" height="88" rx="8"/></clipPath>
+        </defs>
+        <g clip-path="url(#gok-penceresi)">
+          <rect width="320" height="100" fill="#020c1d"/>
+          <g fill="url(#yildiz-lekesi)" style="mix-blend-mode:screen">
+            <circle cx="118" cy="56" r="210"/>
+            <circle cx="202" cy="56" r="210" style="mix-blend-mode:screen"/>
+          </g>
+        </g>
+        <path d="M118 88V197M202 88V197" stroke="#fff6db" stroke-dasharray="3 4" opacity=".7"/>
+        <path d="M118 113H202M118 108V118M202 108V118" stroke="#ffcb73" stroke-width="2"/>
+        <rect x="143" y="103" width="34" height="20" fill="#0d2030"/>
+        <path d="M16 197H304" stroke="#829ab0"/>
+        <path id="yildiz-dolgu" fill="url(#yildiz-alan)"/>
+        <path id="yildiz-egri" fill="none" stroke="#6ef2da" stroke-width="2"/>
+        <g font-size="15" text-anchor="middle">
+          <text x="160" y="118" fill="#ffcb73">7″</text>
+          <text x="160" y="217" fill="#d3ebfb">Toplam ışık şiddeti</text>
+        </g>
+      </svg>
+      <label for="ayna-capi">Ayna çapı <span id="ayna-olcu"></span></label>
+      <input type="range" id="ayna-capi" min="10" max="35" step="1" value="12">
+      <output id="ayna-sonuc" for="ayna-capi"></output>
+      <p>Üstte iki kaynağın görüntüsünü, altta merkezlerinden geçen yatay kesiti görüyorsun. Görüntüde sönük halkaları seçebilmen için kontrastı artırdık. Eğri ise iki yıldızın ışık şiddetlerinin doğrudan toplamı.</p>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#tek-yarik">Tek yarık Fraunhofer</a>
       <a href="#rayleigh">Rayleigh ölçütü</a>
@@ -29,7 +72,7 @@
 
     <section id="tek-yarik" class="lesson-lab" aria-labelledby="tek-yarik-title">
       <h2 id="tek-yarik-title">Tek yarık Fraunhofer kırınımı</h2>
-      <p>Monokromatik ışık dar bir yarıktan geçsin; uzak alanda (veya linse odaklandığında Fraunhofer düzleminde) ekranda yoğunluk <code>I(β)/I₀ = (sin β / β)²</code> ile dağılır, burada <code>β = π a sinθ / λ</code>. İlk minimum <code>sinθ = λ/a</code> koşulunu ve ekrandaki <code>y ≈ L tanθ</code> konumunu ölçün.</p>
+      <p>Önce yarığın genişliğini değiştir. Eğrinin tepe noktasından sağdaki ilk sıfıra kadar olan uzaklığı <strong>y</strong> kartında izle. Sonra yalnızca ekranı uzaklaştır. Karanlık çizginin açısı da değişiyor mu?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -58,7 +101,7 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>Turkuaz eğri normalize yoğunluk <code>I/I₀</code>; dikey kesikli çizgiler ilk minimumlarda. Küçük açı ve uzak alan yaklaşımı kullanılır.</figcaption>
+            <figcaption>Merkezin bağıl şiddeti 1. İlk iki karanlık çizgi arasındaki genişlik 2y kadar.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -69,12 +112,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Monokromatik, uzak alan (Fraunhofer), düz dalga önü ve sonsuz ince yarık varsayımı. Düzlemsel ekranda küçük açıda <code>sinθ ≈ tanθ</code>; geniş açılarda odak düzlemi görüntüsü farklılaşır. Çift yarık girişimi için komşu sayfa <a href="klasik-girisim.html">Klasik Girişim</a> kullanılır; burada tek açıklık kırınımı modellenir.</p>
+      <p class="lesson-limit">Düz bir dalga cephesi ve uzak alan varsayıyoruz. Yakındaki bir ekranda bu model geçerli olmayabilir. İkinci yarığı eklersen <a href="klasik-girisim.html">çift yarık desenini</a> de inceleyebilirsin.</p>
     </section>
 
     <section id="rayleigh" class="lesson-lab" aria-labelledby="rayleigh-title">
       <h2 id="rayleigh-title">İki nokta kaynağı ve Rayleigh ölçütü</h2>
-      <p>Dairesel bir açıklıktan gelen ışık, Airy diski biçiminde yayılır. İki özdeş nokta kaynağının açısal aralığı α, merkez tepe ile birinci dip arasındaki açısal mesafe <code>θ_min = 1,22 λ/D</code> değerine eşit veya büyükse (Rayleigh tanımı) çözülmüş sayılır.</p>
+      <p>Tek yıldızın görüntüsünü iki eş parlaklıktaki yıldızın toplam görüntüsüyle karşılaştır. Burada yıldızların açısal aralığını da değiştirebilirsin. Oran 1 olduğunda birinin merkezi ötekinin ilk karanlık halkasına gelir.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -103,7 +146,7 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>İki öğretim Airy tepesi (dairesel açıklık Fraunhofer profili, <code>[2J₁(z)/z]²</code>) α kadar aralıklı; mor kesikli çizgi Rayleigh θ_min konumunu işaretler.</figcaption>
+            <figcaption>Kesintisiz eğri iki yıldızın toplam ışığını gösteriyor. Kesikli eğri, tam ortaya yerleştirilmiş tek bir yıldızın karşılaştırma için çizilen görüntüsü.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -114,12 +157,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">İki eş parlaklıklı, koherent nokta kaynağı; dairesel açıklık Fraunhofer deseni. Gösterim yalnız θ düzlemi boyunca kesittir; gerçek teleskop görüntüsü atmosfer, bozukluk ve dedektör gürültüsüyle değişir.</p>
+      <p class="lesson-limit">Kaynaklar eş parlaklıkta ve birbirinden bağımsız. Açılar yay saniyesi (″) cinsinden. Gerçek görüntüde atmosferin ve algılayıcının da etkisi var.</p>
     </section>
 
     <section id="abbe" class="lesson-lab" aria-labelledby="abbe-title">
       <h2 id="abbe-title">Mikroskop çözünürlüğü: Abbe ve Rayleigh okuması</h2>
-      <p>Objektif merceğin sayısal açıklığı NA ile giriş açısı ve kırılma birlikte en küçük ayırt edilebilir uzaklığı sınırlar. Abbe öğretim biçimi <code>d_min = λ/(2·NA)</code> (ayrık farklı fazlar); Rayleigh benzeri okuma <code>0,61 λ/NA</code> da karşılaştırma için gösterilir.</p>
+      <p>Şimdi teleskoptan mikroskoba geç. Aynı aralığı önce çizgi deseninin tekrarlanma uzaklığı, ardından iki noktanın arasındaki mesafe olarak düşün. Abbe kartı çizgi deseniyle, Rayleigh değeri ve grafik nokta çiftiyle ilgilidir.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -133,7 +176,7 @@
             <input type="range" name="wavelength" id="abbe-wavelength" min="400" max="700" step="5" value="550">
           </div>
           <div>
-            <label for="abbe-spacing">İki nokta aralığı d</label>
+            <label for="abbe-spacing">Desenin periyodu veya iki nokta aralığı d</label>
             <span data-setting="spacing" data-unit="nm" aria-hidden="true"></span>
             <input type="range" name="spacing" id="abbe-spacing" min="100" max="1200" step="10" value="350">
           </div>
@@ -143,12 +186,12 @@
           <dl class="lesson-metrics" aria-live="polite">
             <div><dt>Abbe d_min = λ/(2 NA)</dt><dd data-result>—</dd></div>
             <div><dt>Rayleigh d_R = 0,61 λ/NA</dt><dd data-result>—</dd></div>
-            <div><dt>Seçili nokta aralığı</dt><dd data-result>—</dd></div>
-            <div><dt>Abbe'ye göre çözünürlük</dt><dd data-result>—</dd></div>
+            <div><dt>Seçili aralık</dt><dd data-result>—</dd></div>
+            <div><dt>Çizgi deseni için Abbe ölçütü</dt><dd data-result>—</dd></div>
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>Turkuaz: iki Gauss benzeri nokta tepesi; mor kesikli: Abbe d_min ile Rayleigh d_R referansları. Aralık sürgüsünü bu okumalarla karşılaştırın.</figcaption>
+            <figcaption>Grafik iki bağımsız noktanın Airy desenlerini toplar. Sayısal açıklığı artırınca her noktanın lekesi daralır. İki noktanın aralığını Rayleigh değeriyle karşılaştır.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -159,12 +202,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Transmisyon ışık mikroskobu, tek λ, ideal objektif. Abbe sınırı eksenel uzaysal frekans bandını sınırlar; süper çözünürlük ve yapılandırılmış ışık teknikleri bu öğretim üst sınırını aşabilir.</p>
+      <p class="lesson-limit">Eşikler ideal bir sistemin yanal çözünürlüğü için. Faz, gürültü, özel aydınlatma yöntemleri ve mercek kusurları hesaba katılmıyor.</p>
     </section>
 
     <section class="workshop-response" id="kirinim-minimum-atolyesi" data-lesson-workshop aria-labelledby="kirinim-minimum-baslik">
       <h2 id="kirinim-minimum-baslik">λ = 550 nm ve a = 50 µm yarıkta ilk minimum nerede?</h2>
-      <p>Uzak alanda monokromatik ışık 50 µm genişlikte tek bir yarıktan geçiyor; dalga boyu 550 nm. Fraunhofer düzeninde ekrandaki <strong>ilk kırınım minimumunun</strong> açısal konumunu (sinθ veya θ) tahmin edin.</p>
+      <p>Dalga boyu 550 nm olan ışık, 50 µm genişliğindeki tek yarıktan geçiyor. Uzak alanda <strong>ilk karanlık çizgiyi</strong> hangi açıda görmeyi beklersin?</p>
       <form>
         <label for="atolye-minimum">İlk minimum için doğru açısal ifade hangisi?</label>
         <select id="atolye-minimum" name="minimum" data-answer-label="İlk minimum açısal tahminin" required>
@@ -186,31 +229,31 @@
 
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
-      <h3>Tek yarık: kırınım, girişimden farklı</h3>
-      <p>Young deneyinde iki koherent kaynak bindirme oluşturur; tek yarıkta ise sınır koşulları açılı meydanı kısıtlar ve kırınım integralinden <code>I ∝ (sin β/β)²</code> çıkar. İlk minimum β = π iken, yani <code>a sinθ = λ</code>. Bu, çift yarıkta ardışık maksimum arası <code>Δy = λL/d</code> formülünden bağımsız bir tek-açıklık sonucudur.</p>
-      <h3>Rayleigh ve dairesel açıklık</h3>
-      <p>Teleskop veya gözbebeği dairesel bir açıklıkla sınırlandığında merkez disk dışındaki halkalar zayıflar; birinci kırınım halkası yaklaşık <code>1,22 λ/D</code> açısında başlar. İki yıldızın görüntüleri ayrı kabul edilirken merkez tepe biri diğerinin ilk dip noktasına denk gelir; bu tanım ölçüt sayısı 1,22'yi verir.</p>
-      <h3>Abbe mikroskop sınırı</h3>
-      <p>Ernst Abbe, mikroskobun ayırt etme gücünün yalnız optik kusur değil dalga boyu ve NA ile sınırlı olduğunu gösterdi. Öğretimde <code>d_min = λ/(2 NA)</code> ayrık uzaysal frekans bandı için; <code>0,61 λ/NA</code> ifadesi tekrarlı dairesel açıklık Rayleigh okumasıyla karıştırılmamalı, burada ikinci bir karşılaştırma satırı olarak verilir.</p>
+      <h3>Tek açıklıkta girişim nasıl olur?</h3>
+      <p>Yarığın üst ve alt yarılarını eşleştir. Bir yönde üst uçla alt uçtan gelen ışığın yolları arasında bir dalga boyu fark varsa her eşin yol farkı yarım dalga boyudur. Eşlerin dalgaları birbirini söndürür. İlk karanlık çizgiyi böyle bulursun.</p>
+      <h3>Çukur görmek yeter mi?</h3>
+      <p>Birbirine çok yakın iki noktanın toplam şiddetinde, Rayleigh sınırına ulaşmadan da sığ bir çukur belirebilir. Ölçüt belirli bir karşılaştırma kuralı sunar. Gürültü ve kaynakların parlaklık farkı, gerçek ölçümde çukuru seçmeyi zorlaştırabilir.</p>
+      <h3>Aralığın neyi ölçtüğünü sor</h3>
+      <p>550 nm ışık ve 0,65 sayısal açıklıkla 500 nm, iki eşiğin arasında kalır. Bu periyotta bir çizgi deseni Abbe sınırını karşılar. Aralarında 500 nm olan iki nokta ise Rayleigh ölçütünü henüz karşılamaz.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Yarık genişliği iki katına çıkarsa ilk minimum ekranda nereye gider?</summary>
-        <p><code>sinθ = λ/a</code> küçülür; aynı L için y ≈ L tanθ yarıya iner. Daha geniş yarık kırınım desenini daraltır.</p>
+        <p><code>sinθ = λ/a</code> küçülür. Sabit ekran uzaklığında ve küçük açılarda y yaklaşık yarıya iner. Daha geniş yarık kırınım desenini daraltır.</p>
       </details>
       <details class="lesson-question">
-        <summary>Dalga boyu kırmızıya (λ büyürken) kayarsa Rayleigh θ_min nasıl değişir?</summary>
-        <p>θ_min ∝ λ olduğundan açısal çözünürlük kötüleşir (θ_min büyür); daha uzun dalga boyu detayı ayırmayı zorlaştırır.</p>
+        <summary>Mavi ışıktan kırmızı ışığa geçince Rayleigh sınırı nasıl değişir?</summary>
+        <p>Aynanın çapı sabitse daha uzun dalga boyunda ilk karanlık halkanın açısı büyür. Yakın yıldızları ayırt etmek zorlaşır.</p>
       </details>
       <details class="lesson-question">
         <summary>NA iki katına çıkarsa Abbe d_min nasıl değişir?</summary>
-        <p>d_min = λ/(2 NA) ters orantılıdır; NA iki katına çıkınca ayırt edilebilir mesafe yarıya iner (daha iyi çözünürlük).</p>
+        <p>d_min = λ/(2 NA) olduğundan aynı dalga boyunda sınır yarıya iner. Daha sık çizgileri ayırt edebilirsin.</p>
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="klasik-girisim.html">Klasik Girişim</a></li>
@@ -218,6 +261,9 @@
         <li><a href="elektromanyetik-dalgalar-ve-polarizasyon.html">Elektromanyetik Dalgalar ve Polarizasyon</a></li>
         <li><a href="mercek-isinlari.html">İnce Mercekler ve Işın Diyagramları</a></li>
       </ul>
+    </section>
+
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/details/books/university-physics-volume-3">OpenStax · University Physics Vol. 3</a></li>
@@ -240,6 +286,17 @@
 
       function besselJ1(x) {
         if (Math.abs(x) < 1e-12) return 0;
+        // Büyük açılarda kuvvet serisi kararsızlaşır. J₁(x) integralini
+        // [0, π] üzerinde eşit aralıklı orta noktalarda örnekle.
+        if (Math.abs(x) > 12) {
+          const n = Math.ceil(Math.abs(x)) + 32;
+          let total = 0;
+          for (let k = 0; k < n; k++) {
+            const phi = (k + 0.5) * Math.PI / n;
+            total += Math.cos(phi - x * Math.sin(phi));
+          }
+          return total / n;
+        }
         let sum = 0;
         let term = x / 2;
         sum = term;
@@ -332,12 +389,12 @@
           dRayleighNm: dRayleighM * 1e9,
           abbeResolved,
           pairProfile(xNm) {
-            const sigma = dSelectedM / 2.8;
-            const x = xNm * 1e-9;
-            const half = dSelectedM / 2;
-            const g1 = Math.exp(-((x + half) ** 2) / (2 * sigma * sigma));
-            const g2 = Math.exp(-((x - half) ** 2) / (2 * sigma * sigma));
-            return g1 + g2;
+            // Her noktanın genişliğini dalga boyu ile NA belirler.
+            const disk = distanceNm => {
+              const z = 2 * Math.PI * na * distanceNm / lambdaNm;
+              return Math.abs(z) < 1e-14 ? 1 : (2 * besselJ1(z) / z) ** 2;
+            };
+            return disk(xNm + spacingNm / 2) + disk(xNm - spacingNm / 2);
           },
         };
       }
@@ -382,7 +439,7 @@
             mm(r.centralWidth),
           ],
           chart: {
-            labels: ys.map((y, i) => (i % 5 === 0 ? mm(y) : "")),
+            labels: ys.map(mm),
             axis: "I / I₀",
             max: 1.05,
             min: 0,
@@ -395,8 +452,9 @@
       rayleigh(inputs) {
         const r = model.rayleighCriterion(+inputs.aperture, +inputs.wavelength, +inputs.separation);
         const span = Math.max(r.thetaMinArcsec * 2.5, r.alphaArcsec * 1.5);
-        const center = r.alphaArcsec / 2;
-        const count = 41;
+        // Geniş açıklıkta daralan tepelerin örnekler arasına düşmesini önle.
+        const stride = Math.ceil(2 * span / r.thetaMinArcsec);
+        const count = 10 * stride + 1;
         const arcsecs = Array.from({ length: count }, (_, i) => -span + (2 * span * i) / (count - 1));
         const radSamples = arcsecs.map((a) => (a * Math.PI) / (180 * 3600));
         const combined = radSamples.map((th) => r.peakIntensity(th));
@@ -410,7 +468,7 @@
             f(r.ratio, 2),
           ],
           chart: {
-            labels: arcsecs.map((a, i) => (i % 5 === 0 ? `${f(a, 1)}″` : "")),
+            labels: arcsecs.map(a => `${f(a, 1)}″`),
             axis: "Bağıl yoğunluk",
             series: [
               { values: combined },
@@ -419,7 +477,7 @@
           },
           rows: arcsecs
             .map((a, i) => ({ a, single: single[i], combined: combined[i] }))
-            .filter((row, i) => i % 4 === 0)
+            .filter((row, i) => i % stride === 0)
             .map(({ a, single: sVal, combined: cVal }) => [
               `${f(a, 2)}″`,
               f(sVal, 3),
@@ -431,7 +489,7 @@
       abbe(inputs) {
         const r = model.abbeMicroscope(+inputs.numerical, +inputs.wavelength, +inputs.spacing);
         const span = Math.max(r.dRayleighNm * 1.8, r.spacingNm * 1.5);
-        const count = 41;
+        const count = 121;
         const xs = Array.from({ length: count }, (_, i) => -span + (2 * span * i) / (count - 1));
         const profile = xs.map((x) => r.pairProfile(x));
         const status = r.abbeResolved ? "Ayırt edilebilir (d ≥ d_min)" : "Abbe altında (d < d_min)";
@@ -448,7 +506,7 @@
             status,
           ],
           chart: {
-            labels: xs.map((x, i) => (i % 5 === 0 ? `${f(x, 0)} nm` : "")),
+            labels: xs.map(x => `${f(x, 0)} nm`),
             axis: "İki nokta profili",
             series: [{ values: profile }],
           },
@@ -465,7 +523,7 @@
         if (minimum === "dogru") {
           feedback.push("İlk minimum açısal tahminin modelle örtüşüyor.");
         } else {
-          feedback.push("İlk minimumde β = π olduğundan a sinθ = λ; 550 nm / 50 µm = 0,011. Küçük açıda θ ≈ 11 mrad.");
+          feedback.push("İlk minimumda β = π olduğundan a sinθ = λ; 550 nm / 50 µm = 0,011. Küçük açıda θ ≈ 11 mrad.");
         }
         return [
           {
@@ -495,6 +553,38 @@
         row.focus();
       }
     });
+  </script>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const diameter = byId("ayna-capi");
+      const stops = Array.from({length: 161}, (_, i) => {
+        const stop = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+        stop.setAttribute("offset", i / 160);
+        stop.setAttribute("stop-color", "#d2fff2");
+        byId("yildiz-lekesi").append(stop);
+        return stop;
+      });
+      function draw() {
+        const model = window.LessonModel;
+        const r = model.rayleighCriterion(diameter.valueAsNumber, 550, 7);
+        const perPixel = model.ARCSEC_TO_RAD / 12;
+        stops.forEach((stop, i) => {
+          const signal = r.singleDisk(i * 210 / 160 * perPixel);
+          stop.setAttribute("stop-opacity", Math.sqrt(signal));
+        });
+        const line = Array.from({length: 289}, (_, i) =>
+          (16 + i) + "," + (197 - 44 * r.peakIntensity((i - 144) * perPixel)).toFixed(2)
+        ).join(" ");
+        byId("yildiz-egri").setAttribute("d", "M" + line);
+        byId("yildiz-dolgu").setAttribute("d", "M" + line + "V197H16Z");
+        byId("ayna-olcu").textContent = diameter.value + " mm";
+        const limit = r.thetaMinArcsec.toFixed(2).replace(".", ",");
+        byId("ayna-sonuc").textContent = `Rayleigh sınırı ${limit}″. 7″ aralıklı iki yıldız bu ölçüte göre ${r.resolved ? "ayırt edilir" : "ayırt edilemez"}.`;
+      }
+      diameter.addEventListener("input", draw);
+      draw();
+    })();
   </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kent Planlama ve Mekân Analizi</title>
-  <meta name="description" content="Nehir okul yolunu nerede uzatıyor? Geçidin yerini değiştir, yürüdüğün yolu ölç. Bir köprünün hangi mahalleye kaç dakika kazandırdığını hesapla.">
+  <meta name="description" content="Yeni bir köprü okul yolunu 12 dakika kısaltıyor. Neden bazı saatlerde okula yetişen kişi sayısı aynı kalıyor? Köprüyü aç, kapının kapanış saatini değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -19,6 +19,32 @@
       <h1>Kent Planlama ve Mekân Analizi</h1>
       <p>Bir okul haritada yakın görünürken nehir geçişi yürüyüşü uzatabilir. Kurgusal bir mahallede ağ üzerindeki süreyi ve erişimin kimlere ulaştığını hesaplayın.</p>
     </header>
+    <section class="field-study" id="okul-kapisi" data-after-concepts aria-labelledby="kapi-baslik">
+      <h3 id="kapi-baslik">Köprü açıkken ve kapalıyken kim yetişiyor?</h3>
+      <p>İki mahalle de 08.00’de yola çıkıyor. Sarı çizgi okul kapısının kapanışını gösteriyor. Çizgiyi iki varış saati arasına getir. Ardından köprüyü açıp yolculuk sürelerine yeniden bak.</p>
+      <svg viewBox="0 0 340 207" aria-hidden="true">
+        <g stroke="#3b5767" stroke-width="1" stroke-dasharray="3 4">
+          <path d="M80 34V152 M145 34V152 M210 34V152 M275 34V152 M314 34V152"/>
+        </g>
+        <text x="80" y="23">0</text><text x="145" y="23">5</text><text x="210" y="23">10</text>
+        <text x="275" y="23">15</text><text x="314" y="23">18</text>
+        <text x="40" y="23">dk</text>
+        <text x="40" y="71">Batı</text><text x="40" y="133">Doğu</text>
+        <path d="M80 66H314M80 128H314" stroke="#34495c" stroke-width="7"/>
+        <path id="eski-rota" d="M80 128H301" stroke="#91a8bf" stroke-dasharray="4 4" stroke-width="2"/>
+        <g id="kapi-saati"><path d="M0 32V155" stroke="#ffcd72" stroke-width="2"/><path d="M-6 32H6L0 40Z" fill="#ffcd72"/></g>
+        <g id="bati-yolu"></g><g id="dogu-yolu"></g>
+        <g id="mahalleler"></g>
+      </svg>
+      <div class="field-row">
+        <label for="kapanis">Kapanış <strong id="kapi-zaman"></strong></label>
+        <input type="range" id="kapanis" min="4" max="18" step="1" value="12">
+      </div>
+      <label><input type="checkbox" id="gecit-acik">Doğu’dan okula köprüyü aç</label>
+      <output id="kapi-sonuc" for="kapanis gecit-acik" aria-live="polite"></output>
+      <p>Her simge 100 kişiyi gösteriyor. Zamanında varanların simgeleri dolu. Şimdi kapanışı 08.18’e al. Erişen kişi sayısı değişmese bile köprünün bir yararı olabilir mi?</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#erisim">İki mahalle, üç hizmet</a>
       <a href="#sinama">Kendini sına</a>
@@ -82,33 +108,35 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
-      <h3>Kuş uçuşu mesafe ve ağ süresi</h3>
-      <p>Ağda kavşaklar ve hizmetler düğüm, yürünebilir bağlantılar kenardır. Kenar maliyeti dakika olduğunda yolun maliyeti sürelerin toplamıdır. Buradaki en kısa yol hesabı, sıradaki en düşük süreli düğümü sabitleyip komşu sürelerini günceller. Dijkstra algoritması bu işi negatif kenar maliyeti olmadığında yapar.</p>
-      <h3>Ortalama iyileşirken mahallelere bakın</h3>
-      <p>Okula erişen nüfus, süre eşiğini aşmayan mahallelerin nüfuslarının toplamıdır. Herkesi mahalle düğümünde varsayıyoruz. Okulun kapasitesi önemliyse bir kişinin okula ulaşabilmesiyle eğitim hizmeti alabilmesi ayrı ölçüler olur.</p>
-      <h3>Arazi kullanımı, ulaşım ve katılım</h3>
-      <p>Köprü yol süresini değiştirir. Bir hizmeti taşımak ise hedefin konumunu değiştirir. Karşılaştırılacak başka ölçütler arasında erişilebilir tasarım, güvenli geçiş, maliyet, yerinden edilme riski ve çevresel etki bulunur. Kimlerin ölçüm dışında kaldığına ve mahallelilerin deneyimine bakın.</p>
+      <h2>Bir ulaşım raporunu nasıl okursun?</h2>
+      <h3>Harita hangi yolu seçti?</h3>
+      <p>Doğu’dan yola çık. Önce doğrudan ulaşabildiğin her noktaya kaç dakikada vardığını yaz. En erken ulaştığın noktanın komşularına bak. Oradan geçmek daha kısa sürüyorsa ilgili süreyi düzelt. Dijkstra algoritması her adımda kalan noktalar arasından süresi en kısa olanı kesinleştirir. Yürüme süreleri sıfırın altına düşmediği için bu yöntem burada işe yarar.</p>
+      <h3>Ortalama kimin yolunu anlatıyor?</h3>
+      <p>Batı’daki 600 kişinin yolu 11 dakika. Doğu’daki 400 kişinin yoluysa 17 dakikadan 5’e iniyor. Kişi başına ortalama süre 0,6 × 11 + 0,4 × 17 = 13,4 dakikadan 8,6 dakikaya düşüyor. Bu kazancın tamamı tek mahallede gerçekleşti. Üstelik okulun kaç öğrenci alabildiğini henüz bilmiyoruz.</p>
+      <h3>Kararı mahalleye götür</h3>
+      <p>Köprü yapmakla okulu taşımayı karşılaştır. Hangi güzergâh tekerlekli sandalyeyle kullanılabiliyor? Hangi sokakta karşıya geçerken bekleniyor? Mahallelilerin göstereceği bu ayrıntılar önce süre hesabını, sonra da kararı değiştirebilir. Maliyet, çevresel etki ve yerinden edilme riskini de ayrı ayrı değerlendir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>Doğu'dan okula mevcut ağda en kısa rota kaç dakika?</summary>
+        <summary>Köprü kapalıyken Doğu’dan çıkıp okula en erken kaç dakikada varırsın?</summary>
         <p>Doğu–Meydan 12, Meydan–Okul 5 dakika. Toplam 17 dakika. Köprüyle doğrudan yol 5 dakikadır.</p>
       </details>
       <details class="lesson-question">
-        <summary>10 dakikalık eşikte köprü varken okula erişen pay neden % 40?</summary>
-        <p>400 kişilik Doğu 5 dakikada ulaşır. 600 kişilik Batı'nın süresi 11 dakika kalır. Bu yüzden % 40 erişir.</p>
+        <summary>Ortalama yolculuk 4,8 dakika kısaldı. Batı’daki biri neden zaman kazanmadı?</summary>
+        <p>Doğu’daki her kişi 12 dakika kazandı. Nüfusun %40’ı orada yaşadığı için ortalama kazanç 0,4 × 12 = 4,8 dakika. Batı’dan okula en kısa yol hâlâ meydandan geçiyor.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="yapi-fizigi.html">Yapı Fiziği</a></li>
         <li><a href="demografi-ve-nufus.html">Demografi ve Nüfus</a></li>
         <li><a href="yol-bulma-algoritmalari.html">Yol Bulma Algoritmaları</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.itf-oecd.org/sites/default/files/docs/accessibility-proximity-transport-performance.pdf">OECD/ITF · Kentlerde erişilebilirlik ve yakınlık</a></li>
@@ -164,6 +192,37 @@
 
     const { format: f, mount } = window.AcelyaLessonLab;
     const model = window.LessonModel;
+    const gateTime = document.getElementById("kapanis");
+    const crossing = document.getElementById("gecit-acik");
+    const clock = m => "08." + String(m).padStart(2, "0");
+    function drawGate() {
+      const budget = gateTime.valueAsNumber;
+      const { districts, school } = model.access(crossing.checked, budget);
+      document.getElementById("kapi-saati").setAttribute("transform", "translate(" + (80 + 13 * budget) + " 0)");
+      gateTime.setAttribute("aria-valuetext", clock(budget));
+      document.getElementById("kapi-zaman").textContent = clock(budget);
+      const times = districts.map(d => d[0]);
+      const people = [];
+      times.forEach(({ minutes, reachable }, i) => {
+        const x = 80 + minutes * 13, y = 66 + 62 * i;
+        const color = i ? "#94caff" : "#6be5ce";
+        const track = document.getElementById(i ? "dogu-yolu" : "bati-yolu");
+        track.innerHTML = `<path d="M80 ${y}H${x}" stroke="${color}" stroke-width="7"/>
+          <circle cx="${x}" cy="${y}" r="6" fill="${color}" stroke="#102032" stroke-width="2"/>
+          <text x="${x}" y="${y-14}" stroke="#102032" stroke-width="4" paint-order="stroke">${clock(minutes)}</text>`;
+        for (let n = 0; n < (i ? 4 : 6); n++) {
+          people.push(`<g transform="translate(${(i ? 220 : 23) + n * 31} 175)" stroke="${color}" fill="${reachable ? color : "none"}" stroke-width="1.5">
+            <circle r="5"/><path d="M-9 18V14a9 7 0 0 1 18 0V18Z"/></g>`);
+        }
+      });
+      document.getElementById("mahalleler").innerHTML = people.join("");
+      const arriving = times.map((t, i) => (i ? "Doğu " : "Batı ") + clock(t.minutes) + (t.reachable ? " ✓" : " ✕"));
+      document.getElementById("kapi-sonuc").textContent =
+        `${arriving.join(" · ")}. Zamanında varanlar ${school} kişi (%${school/10}). Doğu’dan yürüyüş ${times[1].minutes} dakika.`;
+    }
+    document.getElementById("okul-kapisi").addEventListener("input", drawGate);
+    drawGate();
+
     mount({
 
       erisim({ bridge, budget }) {

@@ -9,6 +9,15 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
+  <style>
+    #iki-yildiz svg { display:block; width:min(100%, 32rem); margin:.85rem auto; border-radius:12px; }
+    #iki-yildiz label { display:flex; align-items:center; gap:.6rem; min-height:44px; }
+    #iki-yildiz input { width:1.2rem; height:1.2rem; flex-shrink:0; }
+    @media (prefers-reduced-motion:no-preference) {
+      #iki-yildiz circle { transition:r .42s ease; }
+      #golge-cukuru { transition:transform .42s ease; transform-origin:0 151px; }
+    }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -17,8 +26,42 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Ötegezegenler ve Yaşanabilir Bölge: Geçiş, Hız ve Denge</h1>
-      <p>Uzak yıldızların önünden geçen bir gezegen ışıkta nasıl bir çukur açar? Yıldız radyal hız eğrisi minimum kütleyle nasıl okunur? Yörünge mesafesi ve yansıtıcılık denge sıcaklığını ve yaşanabilir kuşağı nasıl belirler?</p>
+      <p>Bir gezegen yıldızının önünden geçtiğinde geride bir ışık eğrisi bırakır. Bu izden gezegenin boyunu, yıldızın hareketinden ise gezegenin kütlesini nasıl çıkarırsın?</p>
     </header>
+    <section class="field-study" data-after-concepts id="iki-yildiz" aria-labelledby="golge-baslik">
+      <h3 id="golge-baslik">Aynı ışık kaybı, farklı gezegenler</h3>
+      <p>İki yıldızın da yarıçapı 10 birim, önlerindeki gezegenlerin yarıçapı 1 birim. Sağda önce yıldızı büyüt. Soldakiyle aynı derinliğe dönmek için neyi değiştirmelisin?</p>
+      <svg viewBox="0 0 320 218" role="img" aria-label="Soldaki yıldız ve gezegen sabit. Sağdaki iki diskin büyüklüğü ve aşağıdaki parlaklık çukurunun derinliği seçimlerine göre değişir. İki çizimde ölçek aynı.">
+        <defs>
+          <radialGradient id="golge-hale"><stop offset=".79" stop-color="#ffab47" stop-opacity=".55"/><stop offset="1" stop-color="#ffab47" stop-opacity="0"/></radialGradient>
+          <path id="golge-egri" d="M-65 151 H-42 L-35 163 H35 L42 151 H65"/>
+        </defs>
+        <rect width="320" height="218" fill="#0a1527"/>
+        <path d="M160 10V208" stroke="#556179" stroke-dasharray="3 5"/>
+        <g font-size="14" text-anchor="middle" fill="#ecf4fc">
+          <text x="80" y="19">İlk sistem</text><text x="240" y="19">Senin sistemin</text>
+        </g>
+        <g transform="translate(80 83)">
+          <circle r="34" fill="url(#golge-hale)"/>
+          <circle r="27" fill="#ffce75"/><circle r="2.7" fill="#081328"/>
+        </g>
+        <g transform="translate(240 83)">
+          <circle id="golge-hale-sag" r="34" fill="url(#golge-hale)"/>
+          <circle id="golge-gunes" r="27" fill="#ffce75"/><circle id="golge-disk" r="2.7" fill="#081328"/>
+        </g>
+        <path d="M15 151H145 M175 151H305" stroke="#8491ac" stroke-dasharray="3"/>
+        <g stroke="#6de3db" stroke-width="2.4" fill="none">
+          <use href="#golge-egri" x="80"/>
+          <g id="golge-cukuru"><path d="M175 151H198L205 163H275L282 151H305" vector-effect="non-scaling-stroke"/></g>
+        </g>
+        <g text-anchor="middle" font-size="14" fill="#ecf4fc"><text x="80" y="211">%1 kayıp</text><text id="golge-kayip" x="240" y="211"></text></g>
+      </svg>
+      <label for="buyuk-yildiz"><input type="checkbox" id="buyuk-yildiz">Yıldızın yarıçapını iki katına çıkar</label>
+      <label for="buyuk-gezegen"><input type="checkbox" id="buyuk-gezegen">Gezegenin yarıçapını iki katına çıkar</label>
+      <output id="golge-sonuc" role="status"></output>
+      <p class="lesson-limit">Her yıldızın geçişten önceki ışığını %100 sayıyoruz. Çizimlerde çukurun derinliğini karşılaştır. Giriş ve çıkış sürelerini burada modellemedik.</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#gecis">Geçiş derinliği ve yarıçap</a>
       <a href="#hiz">Radyal hız genliği</a>
@@ -29,7 +72,7 @@
 
     <section id="gecis" class="lesson-lab" aria-labelledby="gecis-title">
       <h2 id="gecis-title">Geçiş derinliği ve yarıçap</h2>
-      <p>Yıldız ve gezegen yarıçaplarını seçin. Opak disk geçişinde derinlik δ = (R<sub>p</sub>/R<sub>★</sub>)² ilişkisini okuyun; ışık eğrisindeki çukurla karşılaştırın.</p>
+      <p>Yıldızın yarıçapını Güneş’e, gezegeninkini Dünya’ya göre seç. Önce yarıçap oranına, sonra en derin noktadaki ışık kaybına bak. Bir milyonda kaç birim ışık eksildiğini ppm kartından okuyabilirsin.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -52,11 +95,11 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>Turkuaz eğri merkezi geçiş modelindeki ışık eğrisini gösterir. Uç değerler 1,0 (tam parlaklık) ve dip noktası 1 − δ.</figcaption>
+            <figcaption>Yatay eksen gezegen merkezinin yıldızın merkezine göre konumunu yıldız yarıçapı biriminde gösterir. Ortada en az ışığı alırsın. Eğrinin en düşük değeri 1 − δ olur.</figcaption>
           </figure>
           <figure>
-            <canvas id="gecis-disk-canvas" aria-hidden="true"></canvas>
-            <figcaption>Sol: yıldız diski ve gezegen silüeti (merkezi geçiş). Sağ: normalize ışık akısı; çukur derinliği δ ile ölçülür.</figcaption>
+            <canvas id="gecis-disk-canvas" data-custom-drawing aria-hidden="true"></canvas>
+            <figcaption>Soldaki iki diskin merkezleri çakışıyor. Sağdaki çukurun derinliğini daha iyi görebilmen için dikey ekseni büyüttük. Küçük gezegenleri diskte en az iki piksel yarıçapla gösteriyoruz.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -67,12 +110,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Model sınırı: merkezi, tam geçiş; opak gezegen diski; limb darkening ve kısmi geçişler yok. R<sub>☉</sub> = 6,957×10⁸ m, R<sub>⊕</sub> = 6,371×10⁶ m.</p>
+      <p class="lesson-limit">Gezegen ışığı geçirmiyor ve yıldız diski her noktada aynı parlaklıkta. Gezegen yıldızdan büyükse merkezden geçtiği sırada ışığın tümünü keser. En büyük kayıp %100’dür. Güneş ve Dünya için yarıçapları 695.700 km ve 6.371 km aldık.</p>
     </section>
 
     <section id="hiz" class="lesson-lab" aria-labelledby="hiz-title">
       <h2 id="hiz-title">Radyal hız genliği (minimum kütle)</h2>
-      <p>Dairesel yörüngede yıldızın radyal hız salınımı K, gezegenin yörünge düzlemine göre eğiminden yalnızca M<sub>p</sub> sin i düşürür. Kütle ve periyotla Kepler yarıçapını karşılaştırın.</p>
+      <p>Yıldızın bize yaklaşıp uzaklaşırken ulaştığı en yüksek hızın büyüklüğü K olsun. Yörüngeyi kenardan (90°) ve üstten (0°) izleyerek K değerlerini karşılaştır. Aynı gezegen neden ikinci bakışta hız eğrisinde iz bırakmıyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -117,12 +160,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Dairesel yörünge, tek gezegen; G = 6,67430×10⁻¹¹ m³ kg⁻¹ s⁻². Eksantriklik, yıldızın gerçek granülasyonu ve çoklu gezegen karışımı dışarıda. Geçiş gözlemi sin i alt sınırını verir; radyal hız tek başına yalnızca M<sub>p</sub> sin i ölçer.</p>
+      <p class="lesson-limit">Tek gezegen ve dairesel yörünge varsaydık. Eğim bilinmiyorsa hız genliği tek başına gezegenin kütlesini vermez. Yaklaşık hesapta gezegenin kütlesini yıldızınkine göre çok küçük sayıyoruz.</p>
     </section>
 
     <section id="yasam" class="lesson-lab" aria-labelledby="yasam-title">
       <h2 id="yasam-title">Denge sıcaklığı ve yaşanabilir kuşak</h2>
-      <p>Yıldız parlaklığı, yansıtıcılık, yörünge mesafesi ve isteğe bağlı basit sera faktörü ile gezegenin denge sıcaklığini hesaplayın. Güneş benzeri yıldız için Kopparapu tarzı öğretim yaşanabilir kuşağını (yaklaşık 0,95–1,37 AU) işaretleyin.</p>
+      <p>Gezegenin yansıttığı ışık payını artır. Denge sıcaklığına ne oluyor? Sonra yalnız sera faktörünü değiştir ve iki sıcaklık kartını karşılaştır.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -150,8 +193,8 @@
         <div class="lesson-output">
           <dl class="lesson-metrics" aria-live="polite">
             <div><dt>Denge sıcaklığı T<sub>eq</sub></dt><dd data-result>—</dd></div>
-            <div><dt>T<sub>eq</sub> (sera ile, öğretim)</dt><dd data-result>—</dd></div>
-            <div><dt>İnsolasyon S/S<sub>⊕</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Sera faktörüyle örnek sıcaklık</dt><dd data-result>—</dd></div>
+            <div><dt>Birim alana gelen güç (Dünya’ya göre)</dt><dd data-result>—</dd></div>
             <div><dt>Yaşanabilir kuşak (öğretim)</dt><dd data-result>—</dd></div>
           </dl>
           <figure>
@@ -159,8 +202,8 @@
             <figcaption>Turkuaz eğri seçili L ve A için yörünge mesafesine göre denge sıcaklığı T<sub>eq</sub> (K) eğilimini gösterir.</figcaption>
           </figure>
           <figure>
-            <canvas id="yasam-orbit-canvas" aria-hidden="true"></canvas>
-            <figcaption>Merkezde yıldız, turkuaz halka yaşanabilir kuşak bandı, mor nokta gezegen. L değiştikçe kuşak √L ile ölçeklenir.</figcaption>
+            <canvas id="yasam-orbit-canvas" data-custom-drawing aria-hidden="true"></canvas>
+            <figcaption>Turkuaz halka modelin yaşanabilir kuşağını, mor nokta gezegeni gösteriyor. Cetvelde gezegenin yıldıza uzaklığını kuşağın sınırlarıyla karşılaştır. Gökcisimlerinin boyutları temsilîdir.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -171,7 +214,7 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">T<sub>eq</sub> = [L(1−A)/(16πσa²)]<sup>1/4</sup>; L<sub>☉</sub> = 3,828×10²⁶ W, AU = 1,495978707×10¹¹ m, σ = 5,670374419×10⁻⁸ W m⁻² K⁻⁴. Sera düzeltmesi T<sub>eff</sub> = T<sub>eq</sub>(1+ε) yalnızca öğretim amaçlı basitleştirmedir; gerçek atmosfer modelleri daha karmaşıktır. Yaşanabilir kuşak sınırları Kopparapu tarzı öğretim bandıdır (L = 1 L<sub>☉</sub> için 0,95–1,37 AU).</p>
+      <p class="lesson-limit">Örnek kuşak, Güneş kadar ışık yayan bir yıldızda 0,95 ile 1,37 AU arasında. Sera faktörü ε, ilk sıcaklığı 1 + ε ile çarpar. Bu işlem atmosferin fiziksel özelliklerini hesaba katmadığı için yüzey sıcaklığını ölçmüş sayılmazsın.</p>
     </section>
 
     <section class="workshop-response" id="gecis-derinligi-atolyesi" data-lesson-workshop aria-labelledby="gecis-atolye-baslik">
@@ -208,14 +251,14 @@
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
       <h3>Geçiş fotometrisi</h3>
-      <p>Gezegen yıldızın diskine girdiğinde kapanan alan oranı δ = (R<sub>p</sub>/R<sub>★</sub>)² kadar ışık akısını düşürür. Bu yüzden Dünya güneş diskinde yaklaşık 80–90 ppm, Jüpiter ise yaklaşık %1 (≈10 000 ppm) derinlik açar. Kepler ve TESS bu çukurları zaman serisi olarak ölçer.</p>
+      <p>Dünya ölçeğindeki bir gezegen Güneş benzeri bir yıldızın ışığını milyonda yaklaşık 84 birim azaltır. Gözlemde aynı azalma düzenli aralıklarla tekrarlanırsa iki geçişin merkezleri arasındaki süreden dolanma süresini kestirebilirsin.</p>
       <h3>Radyal hız yöntemi</h3>
-      <p>Yıldız gezegen sisteminin ağır cisme ortak kütle merkezi etrafında küçük bir yörünge yapar. Dairesel yörüngede radyal hız genliği K, gezegen kütlesinin sin i ile orantılıdır; düşük i açılarında salınım görünmez. 1995’te 51 Pegasi b gezegeni bu yöntemle bulundu.</p>
+      <p>Aynı yıldızın hızını her gece ölçtüğünü düşün. Tayf çizgilerinin düzenli aralıklarla önce maviye, sonra kırmızıya kayması, yıldızın görüş doğrultusunda gidip geldiğini gösterir. Yakındaki bir gezegenin kütleçekimi bu hareketi açıklayabilir.</p>
       <h3>Yaşanabilir kuşak</h3>
-      <p>Denge sıcaklığı yörünge mesafesi ve yıldız parlaklığına bağlıdır: T<sub>eq</sub> ∝ L<sup>1/4</sup>a<sup>−1/2</sup>. Yaşanabilir kuşak, yüzeyde sıvı suyun uzun süre kalabileceği yörünge aralığının kabataslak sınırlarıdır; atmosfer, sera gazı ve gelişmiş tectonics bu basit ısı dengesinin ötesinde ek koşullar getirir.</p>
+      <p>Çizimdeki halkanın sınırları yıldızın gücüne göre değişiyor. Gezegenin yansıtıcılığı ise halkanın sınırlarını değiştirmeden gezegenin sıcaklığını etkiliyor. Bu modeli kullanırken kuşaktaki konumu ve sıcaklığı ayrı ayrı kaydet.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Geçiş derinliği neden yarıçapın karesiyle ölçeklenir?</summary>
@@ -223,15 +266,15 @@
       </details>
       <details class="lesson-question">
         <summary>Radyal hız genliği i = 0° iken neden sıfıra yakın olur?</summary>
-        <p>Yörünge düzlemi göz hattına dikse yıldızın yönelimi değişmez; yalnızca yörünge düzlemine bileşen M<sub>p</sub> sin i ile ölçülür.</p>
+        <p>Yörüngeye tam üstten bakarken yıldız gökyüzü düzleminde dolanır. Yörünge hareketinin bakış doğrultumuzda bir bileşeni kalmaz.</p>
       </details>
       <details class="lesson-question">
         <summary>Albedo A artınca T<sub>eq</sub> nasıl değişir?</summary>
-        <p>Daha fazla ışık yansıdığı için absorplanan güç (1−A) azalır ve denge sıcaklığı düşer.</p>
+        <p>Gelen gücün daha büyük bir payı yansır. Soğurulan güç ve dolayısıyla denge sıcaklığı azalır.</p>
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="kepler-yasalari.html">Kepler Yasaları</a></li>
@@ -239,6 +282,8 @@
         <li><a href="gunes-sistemi.html">Güneş Sistemi</a></li>
         <li><a href="kozmoloji-ve-evrenin-genislemesi.html">Kozmoloji ve Evrenin Genişlemesi</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://science.nasa.gov/exoplanets/resources/">NASA Science · Ötegezegen Kaynakları</a></li>
@@ -277,13 +322,13 @@
         const rStar = rStarSolar * R_SUN;
         const rPlanet = rPlanetEarth * R_EARTH;
         const radiusRatio = rPlanet / rStar;
-        const depth = radiusRatio * radiusRatio;
+        const depth = Math.min(1, radiusRatio ** 2);
         const ppm = depth * 1e6;
         const percent = depth * 100;
         const cases = SCALE_BODIES.map((body) => {
           const rP = body.rEarth * R_EARTH;
           const ratio = rP / rStar;
-          const d = ratio * ratio;
+          const d = Math.min(1, ratio ** 2);
           return Object.freeze({
             name: body.name,
             rEarth: body.rEarth,
@@ -356,11 +401,19 @@
         });
       }
 
-      function transitLightCurve(depth, phases) {
+      // Yıldızın yarıçapı 1. İki disk kısmen örtüştüğünde ortak alanı
+      // daire dilimlerinden üçgenlerin alanlarını çıkararak hesapla.
+      function transitLightCurve(depth, phases, radiusRatio = 0) {
+        const r = radiusRatio;
         return phases.map((phase) => {
           const x = Math.abs(phase);
-          if (x <= 1) return 1 - depth;
-          return 1;
+          if (x <= Math.abs(1 - r)) return 1 - depth;
+          if (x >= 1 + r) return 1;
+          const angle = c => Math.acos(Math.max(-1, Math.min(1, c)));
+          const a = angle((x*x + 1 - r*r)/(2*x));
+          const b = angle((x*x + r*r - 1)/(2*x*r));
+          const area = a + r*r*b - x*Math.sin(a);
+          return 1 - Math.min(depth, Math.max(0, area / Math.PI));
         });
       }
 
@@ -413,31 +466,29 @@
       ctx.fillStyle = color("--bg-card");
       ctx.fillRect(0, 0, width, height);
 
-      const mid = width * 0.5;
       const diskCx = width * 0.22;
       const curveLeft = width * 0.52;
       const curveRight = width - 12;
       const cy = height * 0.48;
-      const rStarPx = Math.min(height * 0.32, width * 0.16);
+      const rStarPx = Math.min(height * 0.32, width * 0.145);
       const rPlanetPx = Math.max(2, rStarPx * tr.radiusRatio);
 
       ctx.fillStyle = color("--accent-warm");
       ctx.beginPath();
       ctx.arc(diskCx, cy, rStarPx, 0, 2 * Math.PI);
       ctx.fill();
-      ctx.fillStyle = color("--text");
-      ctx.globalAlpha = 0.88;
+      ctx.fillStyle = "#172538";
       ctx.beginPath();
-      ctx.arc(diskCx - rStarPx * 0.35, cy - rStarPx * 0.1, rPlanetPx, 0, 2 * Math.PI);
+      ctx.arc(diskCx, cy, rPlanetPx, 0, 2 * Math.PI);
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      const phases = Array.from({ length: 80 }, (_, i) => (i / 79) * 4 - 2);
-      const flux = model.transitLightCurve(tr.depth, phases);
+      const phases = Array.from({ length: 161 }, (_, i) => (i / 80 - 1) * (1.25 + tr.radiusRatio));
+      const flux = model.transitLightCurve(tr.depth, phases, tr.radiusRatio);
       const top = 28;
       const bottom = height - 30;
       const xOf = (i) => curveLeft + ((curveRight - curveLeft) * i) / (phases.length - 1);
-      const yOf = (value) => bottom - (bottom - top) * (value - (1 - tr.depth - 0.02)) / (1.04 - (1 - tr.depth - 0.02));
+      const yOf = (value) => top + (bottom - top) * (1-value) / tr.depth;
 
       ctx.strokeStyle = color("--border-hover");
       ctx.beginPath();
@@ -461,7 +512,7 @@
       ctx.stroke();
       ctx.fillStyle = color("--text-muted");
       ctx.textAlign = "center";
-      ctx.fillText("Orbital evre", (curveLeft + curveRight) / 2, height - 8);
+      ctx.fillText("Konum", (curveLeft + curveRight) / 2, height - 8);
     }
 
     function drawYasamOrbit(canvas, eq) {
@@ -478,16 +529,17 @@
       ctx.fillStyle = color("--bg-card");
       ctx.fillRect(0, 0, width, height);
 
-      const cx = width * 0.5;
-      const cy = height * 0.5;
-      const maxAu = 2;
-      const pxPerAu = (Math.min(width, height) * 0.42) / maxAu;
+      const wide = width >= 480;
+      const cx = width * (wide ? .25 : .5);
+      const cy = wide ? height / 2 : (height - 72) / 2;
+      const maxAu = Math.max(2, Math.ceil(eq.hzOuter * 2) / 2);
+      const pxPerAu = Math.min(cx - 12, cy - 11) / maxAu;
       const rHzIn = eq.hzInner * pxPerAu;
       const rHzOut = eq.hzOuter * pxPerAu;
       const rPlanet = eq.distAu * pxPerAu;
 
       ctx.strokeStyle = color("--accent");
-      ctx.lineWidth = 10;
+      ctx.lineWidth = rHzOut - rHzIn;
       ctx.globalAlpha = 0.35;
       ctx.beginPath();
       ctx.arc(cx, cy, (rHzIn + rHzOut) / 2, 0, 2 * Math.PI);
@@ -506,14 +558,14 @@
 
       ctx.fillStyle = color("--accent-warm");
       ctx.beginPath();
-      ctx.arc(cx, cy, Math.min(14, width * 0.04), 0, 2 * Math.PI);
+      ctx.arc(cx, cy, Math.min(12, rHzIn * .6, rPlanet * .56), 0, 2 * Math.PI);
       ctx.fill();
 
       const px = cx + rPlanet;
       const py = cy;
       ctx.fillStyle = color("--accent-2");
       ctx.beginPath();
-      ctx.arc(px, py, 6, 0, 2 * Math.PI);
+      ctx.arc(px, py, Math.min(6, rPlanet * .42), 0, 2 * Math.PI);
       ctx.fill();
       ctx.strokeStyle = color("--accent-2");
       ctx.lineWidth = 1.5;
@@ -521,10 +573,24 @@
       ctx.arc(cx, cy, rPlanet, 0, 2 * Math.PI);
       ctx.stroke();
 
+      const x0 = wide ? width * .52 : 18, x1 = width - 20;
+      const y = wide ? cy : height - 37;
+      const x = au => x0 + au / maxAu * (x1-x0);
+      ctx.fillStyle = color("--border-hover");
+      ctx.fillRect(x0, y-4, x1-x0, 8);
+      ctx.fillStyle = color("--accent");
+      ctx.fillRect(x(eq.hzInner), y-6, x(eq.hzOuter)-x(eq.hzInner), 12);
+      ctx.fillStyle = color("--accent-2");
+      ctx.fillRect(x(eq.distAu)-2, y-12, 4, 24);
+      ctx.fillStyle = color("--text");
+      ctx.font = "600 12px system-ui";
+      ctx.textAlign = "center";
+      const mid = (x0+x1)/2;
+      ctx.fillText("Kuşak " + f(eq.hzInner, 2) + "–" + f(eq.hzOuter, 2) + " AU", mid, y - 19, x1-x0);
+      ctx.fillText(`Gezegen ${f(eq.distAu, 2)} AU`, mid, y + 26, x1-x0-64);
       ctx.fillStyle = color("--text-muted");
-      ctx.font = "11px system-ui";
-      ctx.fillText("YKa bandı", cx + rHzOut + 6, cy);
-      ctx.fillText(`a = ${f(eq.distAu, 2)} AU`, px + 8, py + 4);
+      ctx.fillText("0", x0, y + 25);
+      ctx.fillText(f(maxAu, 1), x1, y + 25);
     }
 
     const gecisPanel = document.getElementById("gecis");
@@ -544,17 +610,15 @@
       drawYasamOrbit(yasamOrbitCanvas, eq);
     }
 
-    const gecisResize = new ResizeObserver(refreshGecisDisk);
-    const yasamResize = new ResizeObserver(refreshYasamOrbit);
-    gecisResize.observe(gecisDiskCanvas);
-    yasamResize.observe(yasamOrbitCanvas);
+    window.AcelyaLessonLab.observeDrawing(refreshGecisDisk, gecisDiskCanvas);
+    window.AcelyaLessonLab.observeDrawing(refreshYasamOrbit, yasamOrbitCanvas);
     new MutationObserver(() => { refreshGecisDisk(); refreshYasamOrbit(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     mount({
       gecis({ rStar, rPlanet }) {
         const tr = model.transit(+rStar, +rPlanet);
-        const phases = Array.from({ length: 41 }, (_, i) => (i / 40) * 3 - 1.5);
-        const flux = model.transitLightCurve(tr.depth, phases);
+        const phases = Array.from({ length: 161 }, (_, i) => (i / 80 - 1) * (1.25 + tr.radiusRatio));
+        const flux = model.transitLightCurve(tr.depth, phases, tr.radiusRatio);
         refreshGecisDisk();
         return {
           readouts: [
@@ -563,10 +627,10 @@
             f(tr.radiusRatio, 5),
           ],
           chart: {
-            labels: phases.map((p, i) => (i % 10 === 0 ? f(p, 1) : "")),
+            labels: phases.map(p => f(p, 2)),
             axis: "I / I₀",
-            min: 1 - tr.depth - 0.001,
-            max: 1.002,
+            min: Math.max(0, 1 - tr.depth * 1.15),
+            max: 1 + tr.depth * 0.15,
             series: [{ values: flux }],
           },
           rows: tr.cases.map((c) => [
@@ -613,7 +677,8 @@
           distGrid.push(eq.distAu);
           distGrid.sort((a, b) => a - b);
         }
-        const tCurve = distGrid.map((aAu) => model.equilibrium(+lum, +albedo, aAu, +greenhouse).tEq);
+        const equalSteps = Array.from({ length: 40 }, (_, i) => (i+1)/20);
+        const tCurve = equalSteps.map((aAu) => model.equilibrium(+lum, +albedo, aAu, +greenhouse).tEq);
         return {
           readouts: [
             `${f(eq.tEq, 1)} K (${f(eq.tCelsius, 1)} °C)`,
@@ -622,8 +687,8 @@
             hzLabel,
           ],
           chart: {
-            labels: distGrid.map((aAu) => `${f(aAu, 2)} AU`),
-            axis: "T_eq (K)",
+            labels: equalSteps.map((aAu) => f(aAu, 2)),
+            axis: "T (K) · uzaklık (AU)",
             min: Math.min(...tCurve) - 10,
             max: Math.max(...tCurve) + 10,
             series: [{ values: tCurve }],
@@ -652,10 +717,10 @@
           feedback.push("İki tahminin de modelle örtüşüyor.");
         } else {
           if (dunya !== "84") {
-            feedback.push(`Dünya derinliği (R⊕/R☉)² ≈ ${f(earth.ppm, 1)} ppm; yaklaşık 84 ppm sırasındadır.`);
+            feedback.push(`Dünya ölçeğinde ışık kaybı (R⊕/R☉)² ≈ ${f(earth.ppm, 1)} ppm olur.`);
           }
           if (jupiter !== "1") {
-            feedback.push(`Jüpiter ölçeği derinliği yaklaşık %${f(jup.percent, 2)} (≈${f(jup.ppm, 0)} ppm), yani ~%1 / ~10 000 ppm sırasındadır.`);
+            feedback.push(`Jüpiter ölçeğinde kayıp yaklaşık %${f(jup.percent, 2)} olur. Bu da milyonda ${f(jup.ppm, 0)} birime karşılık gelir.`);
           }
         }
         return [
@@ -695,6 +760,29 @@
         row.focus();
       });
     }
+  </script>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const percent = n => "%" + n.toLocaleString("tr-TR",{maximumFractionDigits:2});
+      function show() {
+        const star = get("buyuk-yildiz").checked ? 2 : 1;
+        const planet = get("buyuk-gezegen").checked ? 2 : 1;
+        const loss = (planet/star) ** 2;
+        get("golge-hale-sag").setAttribute("r",34*star);
+        get("golge-gunes").setAttribute("r",27*star);
+        get("golge-disk").setAttribute("r",2.7*planet);
+        get("golge-cukuru").style.transform = "scaleY(" + loss + ")";
+        get("golge-kayip").textContent = percent(loss) + " kayıp";
+        const explanation = star === planet ?
+          (star === 1 ? "İkisinde de yarıçap oranı 1/10." : "2/20 ile 1/10 eşit. Aynı ışık kaybından iki gezegenin aynı boyda olduğunu çıkaramazsın.") :
+          (star > planet ? "Aynı gezegen şimdi dört kat büyük bir alanın önünde. Örttüğü pay dörtte bire indi." :
+            "Gezegen iki kat yarıçapla dört kat alan örttü.");
+        get("golge-sonuc").textContent = `Sağdaki ışık kaybı ${percent(loss)} ve kalan parlaklık ${percent(100-loss)}. ` + explanation;
+      }
+      get("iki-yildiz").addEventListener("input",show);
+      show();
+    })();
   </script>
 </body>
 </html>

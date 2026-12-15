@@ -385,37 +385,54 @@
       p.tank(77, 65, 645, 214, 0);
       const front = 83 + 633 * t;
       const left = p.choice ? "Katı" : "Sıvı", right = p.choice ? "Sıvı" : "Katı";
-      p.text(400, 36, "Sınırın gerisinde " + left.toLocaleLowerCase("tr") + " · önünde " + right.toLocaleLowerCase("tr"), 21);
+      p.text(400, 36, "Sınırın gerisinde " + left.toLocaleLowerCase("tr") + " · önünde " + right.toLocaleLowerCase("tr"), 23);
       p.box(78, 82, front - 78, 193, p.choice ? "#6de1d413" : "#8dbeff19", null, 0);
       p.box(front, 82, 643 - front, 193, p.choice ? "#8dbeff19" : "#6de1d413", null, 0);
+      // Ortadaki iki komşu yalnız sıvıdayken yer değiştirebilir.
+      // Donma sırasında aynı yolu ters yönde izleyip örgüye yerleşirler.
+      const exchange = u => {
+        const v = p.choice ? 1 - u : u;
+        const angle = Math.PI * smooth(phase(v, .55, .96));
+        const amplitude = 3 + 3 * phase(v, .5, .65);
+        return [21 * Math.sin(angle) + amplitude * Math.sin(48 * v),
+          -21 * Math.cos(angle) + amplitude * Math.cos(39 * v)];
+      };
+      const marked = u => {
+        const [dx, dy] = exchange(u);
+        return [389 + dx, 177 + dy];
+      };
       for (const j of seq(4))
         for (const i of seq(13)) {
           let x = 113 + i * 46,
             y = 114 + j * 42;
           const advance = phase(front, x - 29, x + 25);
           const a = p.choice ? 1 - advance : advance;
-          if (i === 6 && j === 1) {
-            const extent = 4 + 19 * a;
-            p.ellipse(x, y, extent, extent, null, white, 2);
+          if (i === 6 && (j === 1 || j === 2)) {
+            const [dx, dy] = exchange(t);
+            if (j === 1) {
+              p.trace(marked, 0, t, "#ffffffab", 2, 84);
+              p.dot(...marked(t), 14, null, white, 2.5);
+            }
+            p.dot(x + (j === 1 ? dx : -dx), 177 + (j === 1 ? dy : -dy), 9, a > .5 ? sky : sea);
+            continue;
           }
-          x += (3 + 13 * a) * Math.sin(t * 12 + i * 2.24 + j * 1.7);
-          y += (3 + 14 * a) * Math.cos(t * 10 + i * 3.16 + j * 1.1);
-          p.dot(x, y, 9, a > 0.5 ? sky : sea, i === 6 && j === 1 ? white : null);
+          x += (3 + (Math.abs(i-6) < 2 ? 3 : 10) * a) * Math.sin(t * 24 + i * 2.24 + j * 1.7);
+          y += (3 + 8 * a) * Math.cos(t * 27 + i * 3.16 + j * 1.1);
+          p.dot(x, y, 9, a > 0.5 ? sky : sea);
         }
       p.dash(front, 72, front, 274, sun);
-      p.text(
-        400,
-        337,
-        p.choice ? "Donma · sıcaklık sabit" : "Erime · sıcaklık sabit",
-        23,
-        sun,
-      );
+      const liquid = p.choice ? 1-t : t;
+      p.box(83, 300, 633, 10, sea);
+      if (liquid > 0) p.box(p.choice ? front : 83, 300, 633 * liquid, 10, sky);
+      p.text(82, 344, p.choice ? "Isı çıkıyor" : "Isı giriyor", 22, sun, "left");
+      p.text(400, 344, "Sıcaklık sabit", 23);
+      p.text(717, 344, "Sıvı  %" + Math.round(liquid * 100), 22, sky, "right");
     },
     {
       label: "Isı aktarımının yönü",
       options: ["Sisteme ısı ver", "Sistemden ısı çek"],
       results: [
-        "Faz sınırı ilerledikçe düzenli katının yerini daha hareketli sıvı alır.",
+        "Sıcaklık aynı kaldı. İşaretli tanecik erimeden önce yerinde titreşirken eridikten sonra komşusuyla yer değiştirebildi.",
         "Sınırın gerisinde hareket daralır ve tanecikler örgü noktalarına toplanır. Donarken çevreye ısı verilir.",
       ],
       captions: [
@@ -640,6 +657,9 @@
       }
       p.arrow(109, 314, 109, y(mm), "#14607f", 3, 9);
       p.arrow(303, 314, 303, y(mm * f[2]), tone[2], 3, 9);
+      // Birbirine yaklaşan lekelerin genişliğiyle merkez aralığını ayır.
+      const lo = y(mm * f[0]), hi = y(mm * f[1]);
+      p.path([[169, lo], [151, lo], [151, hi], [169, hi]], "#41345b", 3);
       p.text(208, 373, "Başlangıç çizgisi  ·  0 mm", 20, faint);
       p.text(550, 40, "Cephe   " + fmt(mm) + " mm", 24, sky);
       const colors = ["#dcabff", red, sun];

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yapı Fiziği: Isı, Işık ve Ses</title>
-  <meta name="description" content="Bir duvarın küçük bir yarıktan ne kadar ses geçirdiğini hesapla. Açıklığı küçülttüğünde kapalı kısmın payını da hesaba kat.">
+  <meta name="description" content="Kapının altındaki küçücük yarıktan ne kadar ses geçer? Camı büyütüp ısı kaybını ölç, lambayı uzaklaştırıp sayfaya düşen ışığı karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -19,6 +19,40 @@
       <h1>Yapı Fiziği: Isı, Işık ve Ses</h1>
       <p>Bir cephenin, bir armatürün ve bir bölmenin davranışını üç modelle okuyun. Alan, uzaklık ve geçirgenlik farklı sonuçları nasıl değiştirir?</p>
     </header>
+    <section class="field-study" id="cam-payi" data-after-concepts aria-labelledby="cam-baslik">
+      <h3 id="cam-baslik">Hangi pencerede iki kayıp eşitlenir?</h3>
+      <p>Her kare 1 m². Sıcaklık farkı 20 dereceyken bir turuncu kareden 28 W, bir mavi kareden 7 W geçiyor. Turuncu kareleri azalt. İki yolun eşitlendiği anda cephenin ne kadarı cam?</p>
+      <svg viewBox="0 0 340 184" aria-hidden="true">
+        <defs>
+          <linearGradient id="cam-aksam" x1="0" y1="0" x2=".25" y2="1">
+            <stop stop-color="#ffe6ab"/><stop offset="1" stop-color="#f69a4b"/>
+          </linearGradient>
+          <g id="cam-kare">
+            <rect width="28" height="28" rx="2" fill="url(#cam-aksam)"/>
+            <path d="M14 0V28M0 17H28" stroke="#603e3f" stroke-width="1.8"/>
+            <path d="M2 13L11 4M4 15L12 7" stroke="#fff" stroke-opacity=".7"/>
+          </g>
+          <g id="tas-kare">
+            <rect width="28" height="28" rx="2" fill="#709fbd"/>
+            <path d="M0 9H28M0 19H28M16 0V9M8 9V19M21 19V28" stroke="#335775"/>
+          </g>
+        </defs>
+        <path d="M14 32L101 10L188 32M13 166H189" stroke="#bfd7ec" stroke-width="3" fill="none"/>
+        <g id="cam-kareler"></g>
+        <text x="262" y="28">Pencere</text><text x="262" y="107">Duvar</text>
+        <path d="M202 48H322M202 127H322" stroke="#31485c" stroke-width="13"/>
+        <rect id="cam-deger" x="202" y="41.5" height="13" fill="#ffb56a"/>
+        <rect id="tas-deger" x="202" y="120.5" height="13" fill="#87cdef"/>
+        <text id="cam-watt" x="262" y="76"></text><text id="tas-watt" x="262" y="155"></text>
+      </svg>
+      <div class="field-row">
+        <label for="cam-adet">Cam alanı <strong id="cam-metre"></strong></label>
+        <input type="range" id="cam-adet" min="0" max="10" step="1" value="5">
+      </div>
+      <output id="cam-sonuc" for="cam-adet" aria-live="polite"></output>
+      <p>Bir kare daha cam ekle. Toplam kayıp neden 28 W artmadı? Eklediğin pencerenin yerinde ne olduğunu hatırla.</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#isi">Cepheden ısı kaybı</a>
       <a href="#isik">Çalışma düzlemine düşen ışık</a>
@@ -119,13 +153,13 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
-      <h3>Yan yana bölgelerde ısı akışı</h3>
-      <p>Duvar ve pencere aynı iç-dış sıcaklık farkına maruz kalır. Her bölge UAΔT kadar ısı gücü geçirir. Cephenin U değeri alan ağırlıklı bir ortalamadır. Binanın bütün ısı dengesinde çatı, zemin, güneş kazancı ve havalandırma da yer alır.</p>
+      <h2>Ölçümden tasarıma</h2>
+      <h3>Tek cephe, iki malzeme</h3>
+      <p>Cephenin dörtte biri pencereyse ortalama ısıl geçirgenlik 0,25 × 1,40 + 0,75 × 0,35 = 0,6125 W/(m²·K) olur. Bu değeri 20 m² ve 20 K ile çarp. Yine 245 W buldun mu? Tüm binanın ısı dengesini kurmak için çatı, zemin, güneş kazancı ve havalandırmayı da hesaba katarsın.</p>
       <h3>Aydınlık, ışık şiddeti ve kamaşma</h3>
-      <p>Aydınlık düzeyi yüzeye gelen ışık akısının alan başına miktarıdır. Bir noktasal kaynakta d uzaklığı ve θ geliş açısı için E = I cos θ/d². Yeterli bir lux değeri tek başına görsel konforu anlatmaya yetmez. Kamaşma, kontrast, dağılım ve yansımalar da incelenir.</p>
-      <h3>Desibelden enerji oranına</h3>
-      <p>40 dB azaltımda gelen ses gücünün 10⁻⁴ kadarı geçer. Açıklıktan geçen payı bulmak için önce her yolu doğrusal güç oranına çevirin ve alanla ağırlıklandırın. Toplam orana −10 log₁₀ uygulayarak birleşik azaltımı elde edersiniz. Oda içi soğurma ve odalar arası yalıtım ayrı problemlerdir.</p>
+      <p>Bir kitapla parlak bir ekranı aynı lambanın altına koy. Ölçer iki yüzeyde de aynı aydınlık düzeyini gösterebilir. Ekranda lambanın yansıması yazının üstüne geliyorsa okumak yine de zorlaşır. Işığın şiddeti kadar yönü ve yüzeyin yansıtıcılığı da önemlidir.</p>
+      <h3>Yankı mı, ses geçişi mi?</h3>
+      <p>Duvara ses soğurucu bir kaplama eklediğinde prova odasındaki yankı azalabilir. Koridordan hâlâ müzik duyuyorsan kapının altını incele. Deneydeki 40 dB’lik duvar, üzerine gelen gücün on binde birini ilettiği için küçük bir açıklığın bile etkisi büyük olabilir.</p>
     </section>
 
     <section class="workshop-response" id="iki-aciklik-atolyesi" data-lesson-workshop aria-labelledby="iki-aciklik-baslik">
@@ -150,24 +184,26 @@
         <button type="button" class="app-btn-ghost" data-ses-durumu="kapali">Kapalı bölmeyi aç</button>
       </div>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>Çalışma düzlemi 2 m'den 4 m'ye uzaklaşırsa dik gelişte aydınlık nasıl değişir?</summary>
-        <p>Uzaklık iki kat. Aydınlık dörtte bire, 150 lx'ten 37,5 lx'e düşer.</p>
+        <summary>Kitabı lambadan 2 metre yerine 4 metre uzağa koyup sayfayı 60° eğersen ne ölçersin?</summary>
+        <p>Deneyde ışık dik geldiğinde uzaklığı iki katına çıkarmak aydınlığı 150 lx’ten 37,5 lx’e indirir. Sayfayı 60° eğince cos 60° = 0,5 çarpanı da devreye girer. Sonuç 18,75 lx olur.</p>
       </details>
       <details class="lesson-question">
-        <summary>% 0,1 açıklık 40 dB duvarın sesini neden bu kadar etkiler?</summary>
+        <summary>Duvar 40 dB azaltım sağlarken alanın %0,1’i kadar bir açıklık neden bu kadar etkili?</summary>
         <p>Açıklık alanı küçük ama gelen gücün tamamını geçiriyor. Duvarın alanı yaklaşık 1000 kat büyük olsa da birim alana düşen gücün yalnız on binde birini geçiriyor.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="isi-transferi.html">Isı Transferi</a></li>
         <li><a href="mimarlik-tarihi-ve-yapi.html">Mimarlık Tarihi ve Yapı</a></li>
         <li><a href="kent-planlama.html">Kent Planlama</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.eia.gov/analysis/studies/buildings/buildingshell/">EIA · Bina kabuğu ve ısıl performans</a></li>
@@ -206,6 +242,33 @@
 
     const { format: f, mount } = window.AcelyaLessonLab;
     const model = window.LessonModel;
+    const glazing = document.getElementById("cam-adet");
+    const panes = Array.from({ length: 20 }, (_, index) => {
+      const tile = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      tile.setAttribute("x", 22 + 32 * (index % 5));
+      tile.setAttribute("y", 36 + 32 * Math.floor(index / 5));
+      document.getElementById("cam-kareler").append(tile);
+      return tile;
+    });
+    function drawFacade() {
+      const n = glazing.valueAsNumber;
+      const { solidLoss, glassLoss, total } = model.facade(n, .35);
+      const order = [7, 12, 6, 11, 8, 13, 5, 10, 9, 14];
+      panes.forEach((tile, i) => tile.setAttribute("href", order.slice(0, n).includes(i) ? "#cam-kare" : "#tas-kare"));
+      for (const [id, loss] of [["cam", glassLoss], ["tas", solidLoss]]) {
+        document.getElementById(id + "-watt").textContent = loss + " W";
+        document.getElementById(id + "-deger").setAttribute("width", 120 * loss / 280);
+      }
+      glazing.setAttribute("aria-valuetext", n + " metrekare");
+      document.getElementById("cam-metre").textContent = n + " m²";
+      const note = solidLoss === glassLoss ? "İki kayıp eşit." :
+        (glassLoss > solidLoss ? "Pencereden" : "Duvardan") + " daha çok ısı geçiyor.";
+      document.getElementById("cam-sonuc").textContent =
+        `Cam alanı %${5*n}. Pencereden ${glassLoss} W, duvardan ${solidLoss} W geçiyor. Toplam ${total} W. ${note}`;
+    }
+    glazing.addEventListener("input", drawFacade);
+    drawFacade();
+
     mount({
 
       isi({ glass, wall }) {
