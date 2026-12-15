@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="stylesheet" href="shared/theme.css">
   <title>Julia Kümeleri Laboratuvarı</title>
-  <meta name="description" content="Bir kural, binlerce başlangıç noktası: Julia ve dolu Julia kümelerini ayır, karmaşık yörüngeleri izle ve kritik noktadan Mandelbrot bağlantısını keşfet.">
+  <meta name="description" content="z² − 1 kuralında iki başlangıcı karşılaştır. İlk dönüşü ve ilk kaçışı hesapla. Haritadaki koyu alan ile o alanın sınırının neden farklı sorulara karşılık geldiğini gör.">
   <script src="shared/app.js"></script>
   <style>
     .ju-rule { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:22px; padding:22px; border:1px solid var(--border); border-radius:14px; background:var(--bg-card); margin:24px 0 16px; }
@@ -66,7 +66,8 @@
 <body class="app-page" data-page="julia-fraktali">
 <div class="app-content">
 <h1>Julia Kümeleri</h1>
-<p class="hint">Aynı işlemi durmadan yap: karesini al, c ekle. Bir nokta sıfıra yaklaşırken yanındaki neden sonsuza kaçar? Renkli haritanın arkasındaki yörüngeleri araştır.</p>
+<p class="hint">Kuralı z² − 1 olarak sabitle. İki başlangıcı da bir adım ilerletip ilk sonuçları karşılaştır. Yörünge tablosu ilk kaçışta durur. Alttaki işlem, animasyondaki ikinci adımı ayrıca gösterir.</p>
+<div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">0’dan başla</button><button type="button" class="app-btn-ghost" data-scene-example="1">1,8’den başla</button></div>
 <section class="ju-rule" aria-label="Ortak kural ve hesap ayarları">
   <div><h2>zₙ₊₁ = zₙ² + c</h2><p class="ju-small">Julia düzleminde <strong>c sabittir</strong>; her piksel başka bir başlangıç z₀'dır. Bütün sayılar boyutsuzdur. Ondalık virgül veya nokta kullanabilirsin.</p><p class="ju-small" id="currentRule" aria-live="polite"></p></div>
   <form id="ruleForm" class="ju-fields" novalidate>
@@ -109,6 +110,7 @@
     <p class="ju-caption">Noktalar ardışık iterasyonlardır; çizgiler hareket edilen fiziksel yollar değildir. Kesikli çember güvenli kaçış eşiği R'dir. Görünüm, incelenen noktaları ve çemberi eşit eksen ölçeğiyle sığdırır.</p>
     <div class="ju-stats" aria-live="polite"><div class="ju-stat"><small>İncelenen değer zₙ</small><strong id="orbitValue"></strong></div><div class="ju-stat"><small>Uzaklık |zₙ|</small><strong id="orbitModulus"></strong></div><div class="ju-stat"><small>Güvenli kaçış yarıçapı R</small><strong id="escapeRadius"></strong></div><div class="ju-stat"><small>İlk kaçış adımı</small><strong id="orbitEscape"></strong></div></div>
     <p class="ju-status" id="orbitStatus" aria-live="polite"></p>
+    <p class="ju-caption" id="sceneNext" hidden></p>
   </div><aside class="ju-panel">
     <h2>Kuralın her adımını gör.</h2>
     <p class="ju-small" id="orbitStart"></p>
@@ -190,6 +192,12 @@
   function updateReadouts(){const e=trace.escaped;const esc=e<0?`N = ${state.N} içinde yok`:`n = ${e}`;$('currentRule').textContent=`Uygulanan c: ${complex(state.c)} · N = ${state.N}`;$('mapSeed').textContent=complex(state.z);$('mapEscape').textContent=esc;$('viewSpan').textContent=`${number(state.view.span)} × ${number(state.view.span)}`;$('rasterInfo').textContent=`${state.resolution} × ${state.resolution} · N = ${state.N}`;$('analyticMap').textContent=state.c[0]===0&&state.c[1]===0?'Bu özel kuralda altın çember analitik Julia sınırıdır: |z| = 1. İçindeki disk K'+'’dir.':state.c[0]===-2&&state.c[1]===0?'Bu özel kuralda K = J = [−2, 2]. Altın doğru parçası analitik kümedir; sıfır alanlı bu küme piksel merkezleriyle tamamen kaçırılabilir.':'Bu parametrede ek bir analitik sınır çizilmiyor. Renkler, sonlu kaçış hesabının sonucudur.';$('zoomIn').disabled=state.view.span<=.02000001;$('zoomOut').disabled=state.view.span>=24;
     state.step=Math.min(state.step,trace.points.length-1);$('stepRange').max=trace.points.length-1;$('stepRange').value=state.step;$('stepOut').value=state.step;const p=trace.points[state.step];$('orbitValue').textContent=complex(p);$('orbitModulus').textContent=number(Math.hypot(...p),8);$('escapeRadius').textContent=number(trace.R);$('orbitEscape').textContent=esc;$('orbitStart').textContent=`c = ${complex(state.c)}; z₀ = ${complex(state.z)}. Başlangıcı ilk sekmedeki sayı kutularından değiştir.`;$('stepNext').disabled=state.step>=trace.points.length-1;$('stepEnd').disabled=state.step>=trace.points.length-1;
     const witness=e<0?`${state.N} adımda kaçış saptanmadı.`:`İlk |zₙ| > R koşulu n = ${e} için sağlandı.`;$('orbitStatus').textContent=`${witness} Şu an n = ${state.step} inceleniyor. ${knownOrbit()||'Genel başlangıçlar için sonlu bir yörünge listesi, sınırlılığı veya tam periyodu kanıtlamaz.'}`;
+    const next = $('sceneNext');
+    next.hidden = !(state.step === 1 && state.c[0] === -1 && state.c[1] === 0 && state.z[1] === 0 && [0, 1.8].includes(state.z[0]));
+    if (!next.hidden) {
+      next.textContent = 'Bir işlem daha yaparsan (' + number(p[0], 4) + ')² − 1 = ' + number(p[0] ** 2 - 1, 4) + ' bulursun. ' +
+        (e === 1 ? 'Kaçış ilk adımda kesinleştiği için tabloyu burada durdurduk.' : 'Başlangıç noktasına döndün.');
+    }
     const ids=[0];for(let n=Math.max(1,state.step-5);n<=state.step;n++)ids.push(n);$('orbitRows').innerHTML=ids.map((n,i)=>`${i&&n>ids[i-1]+1?'<tr><td colspan="4">…</td></tr>':''}<tr aria-current="${n===state.step}"><td>${n}</td><td>${number(trace.points[n][0],6)}</td><td>${number(trace.points[n][1],6)}</td><td>${number(Math.hypot(...trace.points[n]),6)}</td></tr>`).join('');
     const last=critical.points[critical.points.length-1];$('criticalEscape').textContent=critical.escaped<0?`N = ${state.N} içinde yok`:`n = ${critical.escaped}`;$('criticalModulus').textContent=number(Math.hypot(...last),8);$('criticalSequence').textContent='İlk değerler: '+critical.points.slice(0,5).map(complex).join(' → ')+(critical.points.length>5?' → …':'');let analytic='';if(state.c[1]===0&&[0,-1,-2,.25].includes(state.c[0]))analytic=state.c[0]===.25?'Ayrı analitik gerekçe: [0, 1/2) aralığı korunur. Bu c, M içindedir; J bağlantılıdır.':'Ayrı analitik gerekçe: kritik yörünge tam bir sabit noktaya veya çevrime girer. Bu c, M içindedir; J bağlantılıdır.';
     $('criticalStatus').textContent=critical.escaped>=0?`0'ın yörüngesinde n = ${critical.escaped} için |zₙ| = ${number(Math.hypot(...last),8)} > R = ${number(critical.R)}. Sayısal sonuç kaçışı gösteriyor. Teoreme göre kritik yörünge gerçekten kaçıyorsa c, M dışında; J bir Cantor kümesidir.`:`0'ın yörüngesi ${state.N} adımda eşiği aşmadı. ${analytic||'Bu hesap tek başına c ∈ M veya J bağlantılı kararı vermez; N artırılınca kaçış ortaya çıkabilir.'}`;
@@ -204,6 +212,14 @@
   function openTab(name,focus=false){state.tab=name;['map','orbit','critical'].forEach(n=>{$('panel-'+n).hidden=n!==name;$('tab-'+n).setAttribute('aria-selected',String(n===name));$('tab-'+n).tabIndex=n===name?0:-1;});if(focus)$('tab-'+name).focus();render();}
   const tabs=['map','orbit','critical'];tabs.forEach((name,i)=>{$('tab-'+name).addEventListener('click',()=>openTab(name));$('tab-'+name).addEventListener('keydown',e=>{let next=i;if(e.key==='ArrowRight')next=(i+1)%3;else if(e.key==='ArrowLeft')next=(i+2)%3;else if(e.key==='Home')next=0;else if(e.key==='End')next=2;else return;e.preventDefault();openTab(tabs[next],true);});});
   $('ruleForm').addEventListener('submit',e=>{e.preventDefault();const p=readPair('cReal','cImag','ruleError');if(!p)return;state.c=p;syncInputs();recompute();});$('seedForm').addEventListener('submit',e=>{e.preventDefault();const p=readPair('zReal','zImag','seedError');if(!p)return;state.z=p;syncInputs();recompute();});
+document.querySelectorAll('[data-scene-example]').forEach(button => {
+  button.addEventListener('click', () => {
+    const second = button.dataset.sceneExample === '1';
+    setPreset('basilica', 160, [second ? 1.8 : 0, 0]);
+    state.step = 1;
+    openTab('orbit');
+  });
+});
   $('presetSelect').addEventListener('change',()=>{if(PRESETS[$('presetSelect').value])setPreset($('presetSelect').value);});$('iterationSelect').addEventListener('change',()=>{state.N=Number($('iterationSelect').value);recompute();});$('resolutionSelect').addEventListener('change',()=>{state.resolution=Number($('resolutionSelect').value);render();});
   $('allReset').addEventListener('click',()=>{state.resolution=400;$('resolutionSelect').value=400;setPreset('basilica',160);});$('viewReset').addEventListener('click',()=>{state.view={x:0,y:0,span:state.c[0]===-6&&state.c[1]===0?8:4.4};render();});$('zoomIn').addEventListener('click',()=>{state.view={x:state.z[0],y:state.z[1],span:Math.max(.02,state.view.span/2)};render();});$('zoomOut').addEventListener('click',()=>{state.view.span=Math.min(24,state.view.span*2);render();});
   $('toOrbit').addEventListener('click',()=>openTab('orbit',true));$('stepRange').addEventListener('input',()=>{state.step=Number($('stepRange').value);render();});$('stepNext').addEventListener('click',()=>{state.step=Math.min(state.step+1,trace.points.length-1);render();});$('stepEnd').addEventListener('click',()=>{state.step=trace.points.length-1;render();});$('orbitReset').addEventListener('click',()=>{state.step=0;render();});$('cyclePreset').addEventListener('click',()=>setPreset('basilica'));$('edgePreset').addEventListener('click',()=>setPreset('segment'));$('radiusPreset').addEventListener('click',()=>setPreset('radius',state.N,[3,0]));$('criticalOrbit').addEventListener('click',()=>{state.z=[0,0];syncInputs();recompute();openTab('orbit',true);});$('criticalReset').addEventListener('click',()=>setPreset('basilica',160));$('shortBudget').addEventListener('click',()=>setPreset('outside',20));$('longBudget').addEventListener('click',()=>setPreset('outside',40));

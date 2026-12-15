@@ -747,3 +747,7 @@ body.app-page select {
     display: none !important;
   }
 }
+
+/* Animasyondaki koşulları atölyede yeniden kuran düğmeler */
+.scene-examples { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+.scene-examples button { min-height:44px; padding:.55rem .85rem; white-space:normal; font:inherit; }

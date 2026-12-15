@@ -5,79 +5,81 @@ window.ACELYA_DIGEST["base64-bloklari"] = {
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?",
-  "hook": "Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?",
-  "predict": "Çıktının sonunda kaç eşittir işareti görmeyi bekliyorsun, neden?",
+  "tagline": "M ile Man aynı sayıda Base64 karakteri kaplıyor. Sekizli bitleri altışarlı grupla, dolgu işaretlerinin hangi anda ortadan kalktığını gör.",
+  "hook": "M harfini yazınca dört işaret çıktı. Yanına a ve n ekledin, çıktı yine dört işaret. İki yeni harf kendine nerede yer buldu?",
+  "predict": "M’nin son iki bitini sağdan hangi bitler tamamlayacak? Çıktının sonunda kaç eşittir işareti kalacak?",
   "transfer": {
     "prompt": "Bir uygulama üç ayrı tek baytlık kaydı standart dolgulu Base64 ile kodluyor. Önce baytları birleştirip sonra kodlasaydı çıktı kaç karakter kısalırdı?",
     "answer": "Her tek bayt iki veri ve iki dolgu karakteriyle dört yer tutar. Ayrı kayıtlar toplam 12 karakter eder. Üç baytı birlikte kodlayınca tek bir tam blok dört karaktere sığar ve sekiz karakter kazanırsın."
   },
-  "bigIdea": "Üç baytın yirmi dört biti dört tane altı bitlik gruba ayrılır. Her grup bir alfabetik kod simgesi seçer. Tamamlanmayan blokta bir ya da iki eşittir işareti, son grupta kaç bayt kullanıldığını belirtir.",
+  "bigIdea": "Standart dolgulu Base64’te her üç bayt dört karakterlik bir blok kaplar. Eksik blokta önce son altılıyı sıfırlarla tamamlarsın. Sonra boş kalan karakter yerlerine eşittir işareti koyarsın. Bu iki işlemin görevleri ayrıdır.",
   "story": [
-    "Bir arşivde küçük bir resmin baytları yalnızca metin kabul eden bir alana aktarılıyor. Standart dolgulu Base64 akışı üçer bayt okur. Son bölüm kısa kalırsa veri ile tamamlayıcı işaretleri farklı sayaçlarda izleyebilirsin.",
-    "Hesap tek satırlık standart dolgulu biçimi kullanır. Satır ayırıcıları, dosya başlıkları ve dolguyu atlayan protokoller farklı uzunluk üretir. Kodlama kendi başına kaynağın içeriğini gizlemez. Metin tabanlı bir arşiv için kapasite planlarken kısa dosyaları tek tek kodlama ile hepsini tek blok akışında kodlamayı karşılaştır. Dolgunun dosya sınırlarında yeniden başladığını hesaba kat."
+    "Bir tiyatronun arşivinde afişleri de saklamak istiyorsun. Yeni katalog yalnızca metin kabul ediyor. Afişin baytlarını metinle taşıyabilmek için her baytı ayrı ayrı yazmayı düşünüyorsun. Bir arkadaşın bütün bitleri tek şerit yapmayı öneriyor. Böylece bir harfin bitleri komşusunun bitleriyle aynı kutuyu paylaşabilir.",
+    "Önce M harfini taşı. Sekiz bitini soldan sağa oku. İlk altısı 010011, yani 19. Base64 alfabesinde sıfırdan saymaya başlarsan 19’un karşısına T gelir. Geriye 01 kaldı. Arkadan yeni bir bayt gelse onun dört bitini alabilirdin. Gelmediği için bu iki bitin sağına dört sıfır koyuyorsun. İkinci altılı artık 010000, yani Q. Şimdi M’nin arkasına a ekleyip Q’nun nasıl W’ye dönüştüğünü izle."
   ],
   "core": [
     {
-      "heading": "Bayt",
-      "body": "Sekiz bitten oluşan veri birimi. Üç baytın yirmi dört biti dört tane altı bitlik gruba ayrılır. Her grup bir alfabetik kod simgesi seçer. Tamamlanmayan blokta bir ya da iki eşittir işareti, son grupta kaç bayt kullanıldığını belirtir."
+      "heading": "Baytların arasındaki sınır",
+      "body": "Bir bayt sekiz bit taşır. Örnekteki M, a ve n harflerinin her biri birer bayt. Bu özelliği her metne taşıyamazsın. Örneğin UTF-8’de ş harfi tek başına iki bayt yer tutar. Çıktı uzunluğunu hesaplarken önce metnin hangi baytlardan oluştuğunu belirle."
     },
     {
-      "heading": "Kod alfabesi",
-      "body": "Bit kümelerine karşılık gelen çıktı simgeleri. İlk üç bayt dört anlamlı karakter üretir. Geriye bir bayt kalır. Kalan sekiz bit iki anlamlı karakterle taşınır. Son bloğu iki eşittir işareti tamamlar."
+      "heading": "Altı bit, bir simge",
+      "body": "Altı bitin 64 ayrı dizilişi var. Her diziliş 0 ile 63 arasında bir sayıya karşılık gelir. Standart alfabe önce büyük harfleri, sonra küçük harfleri, ardından rakamları ve en sonda + ile / işaretlerini kullanır. 19 sayısı T’yi, 22 ise W’yi seçer."
     },
     {
-      "heading": "Dolgu",
-      "body": "Eksik bloğun kullanılmayan çıktı yerlerindeki işaret. Yeni bir dört karakterlik blok açıldığı için uzunluk dörtten sekize çıkar. Hesap tek satırlık standart dolgulu biçimi kullanır. Satır ayırıcıları, dosya başlıkları ve dolguyu atlayan protokoller farklı uzunluk üretir. Kodlama kendi başına kaynağın içeriğini gizlemez."
+      "heading": "Dört sıfır, iki dolgu",
+      "body": "M’nin ikinci grubuna eklediğin sıfırlar o grubun sayısını belirler. Sonraki iki yerde veri taşıyan grup yok. Bu yüzden iki eşittir işareti yazarsın. TQ== çözüldüğünde yalnızca M’nin sekiz biti geri gelir."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Giriş uzunluğu (bayt) ayarını değiştirince “Çıktıdaki karakter sayısı” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Giriş uzunluğunu değiştir</a>. Örnek şerit Man ile başlar ve gerektiği kadar tekrarlanır. Soldaki hesabı sabitleyip sağdaki ilk değişen karakteri bul.",
     "experiments": [
       {
         "title": "Giriş uzunluğu (bayt) · 1 bayt",
-        "predict": "Tek baytı göstermek için iki dolgu neden gerekir?",
-        "do": "“Giriş uzunluğu (bayt)” ayarını 1 bayt olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "Anlamlı Base64 karakteri = 2 / Dolgu işareti = 2 / Kodlanan uzunluk = 4. 1 giriş baytı, 8 veri biti ve 2 eşittir işareti.",
-        "explain": "Sekiz bit iki altı bitlik gruba sığar. Kalan iki çıktı konumuna dolgu gelir."
+        "predict": "Bir baytın sekiz biti tek bir Base64 simgesine sığabilir mi?",
+        "do": "1 baytı seç ve TQ== çıktısında harflerle eşittir işaretlerini ayrı ayrı say.",
+        "observe": "Sekiz veri biti iki altılı gruba yayılıyor. Dört çıktı yerinin son ikisinde eşittir işareti var.",
+        "explain": "İkinci altılının yalnızca iki biti kaynaktan gelir. Sağına eklenen dört sıfır, ikinci kod simgesinin seçilmesini sağlar."
       },
       {
         "title": "Giriş uzunluğu (bayt) · 3 bayt",
-        "predict": "Üçüncü bayt gelince dolguya ne olur?",
-        "do": "“Giriş uzunluğu (bayt)” ayarını 3 bayt olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "Anlamlı Base64 karakteri = 4 / Dolgu işareti = 0 / Kodlanan uzunluk = 4. 3 giriş baytı, 24 veri biti ve 0 eşittir işareti.",
-        "explain": "Yirmi dört bit dört grubu tam doldurur ve dolgu sayısı sıfıra iner."
+        "predict": "M, Ma ve Man örneklerinde ilk hangi karakterler aynı kalır?",
+        "do": "Önce 1 baytı sabitle. 2 ve 3 bayt düğmeleriyle sağdaki çıktıyı sırayla değiştir.",
+        "observe": "TQ==, TWE= ve TWFu dizilerinin ilk harfi T. Son ikisinde ikinci harf de W.",
+        "explain": "İlk altılı tümüyle M’ye aittir. İkinci altılı M ile a’yı birleştirdiği için a geldiğinde değişir, n eklendiğinde aynı kalır."
       },
       {
         "title": "Giriş uzunluğu (bayt) · 4 bayt",
-        "predict": "Dördüncü baytın metin maliyeti neden basamak yapar?",
-        "do": "“Giriş uzunluğu (bayt)” ayarını 4 bayt olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "Anlamlı Base64 karakteri = 6 / Dolgu işareti = 2 / Kodlanan uzunluk = 8. 4 giriş baytı, 32 veri biti ve 2 eşittir işareti.",
-        "explain": "Yeni bir dört karakterlik blok açıldığı için uzunluk dörtten sekize çıkar."
+        "predict": "Man’ın sonuna bir M eklendiğinde çıktı kaç karakter uzayacak?",
+        "do": "3 baytı sabitle. 4 baytı aç ve iki metnin ilk dörder karakterini karşılaştır.",
+        "observe": "TWFu bölümü korunur. Sağına TQ== eklenir. Toplam sekiz yerin ikisi dolgudur.",
+        "explain": "Üç baytlık blok bütünüyle dolmuştu. Yeni bayt kendi bloğunu başlattı."
       }
     ]
   },
   "wow": [
     {
-      "title": "Dolgu",
-      "body": "Tek baytı göstermek için iki dolgu neden gerekir? Sekiz bit iki altı bitlik gruba sığar. Kalan iki çıktı konumuna dolgu gelir. 1 giriş baytı, 8 veri biti ve 2 eşittir işareti."
+      "title": "Sınırdaki harf",
+      "body": "Man yazdığında T hâlâ orada. W ise M’nin son iki bitiyle a’nın ilk dört bitinin birleşmesinden doğdu. Bir kod simgesi iki komşu bayttan da bilgi taşıyabilir."
     },
     {
-      "title": "Blok",
-      "body": "Üçüncü bayt gelince dolguya ne olur? Yirmi dört bit dört grubu tam doldurur ve dolgu sayısı sıfıra iner. 3 giriş baytı, 24 veri biti ve 0 eşittir işareti."
+      "title": "Bir baytın dört kişilik yeri",
+      "body": "Üç bayta kadar tek dörtlü yeter. Dördüncü bayt yeni bir dörtlü başlatınca çıktı uzunluğu bir anda dörtten sekize çıkar."
     },
     {
-      "title": "Anlamlı karakter",
-      "body": "Dördüncü baytın metin maliyeti neden basamak yapar? Yeni bir dört karakterlik blok açıldığı için uzunluk dörtten sekize çıkar. 4 giriş baytı, 32 veri biti ve 2 eşittir işareti."
+      "title": "Yazı ile dosya arasında",
+      "body": "Arşivdeki iki afiş farklı resimler olabilir. Bayt sayıları eşitse aynı dolgulu biçimde ve satır sonu eklemeden yazıldıklarında çıktı uzunlukları da eşit olur."
     }
   ],
   "worked": {
-    "prompt": "Dört baytlık bir kayıt kaç karakter tutar?",
+    "prompt": "Beş baytı kodladın. Altıncıyı ekleyince çıktı uzar mı? Yedinciyi ekleyince ne olur?",
     "steps": [
-      "İlk üç bayt dört anlamlı karakter üretir. Geriye bir bayt kalır.",
-      "Kalan sekiz bit iki anlamlı karakterle taşınır. Son bloğu iki eşittir işareti tamamlar."
+      "İlk üç bayt bir dörtlük yer kaplar. İkinci blokta iki bayt için üç kod simgesi ve bir eşittir işareti vardır.",
+      "Altıncı bayt ikinci bloğu tamamlar. Sekiz karakterlik yer hâlâ yeterlidir.",
+      "Yedinci bayt üçüncü bloğu açar. Bu blokta iki veri simgesi ve iki eşittir işareti vardır."
     ],
-    "result": "Toplam sekiz karakterin altısı veri taşır, ikisi dolgudur."
+    "result": "Beş ve altı bayt sekizer karaktere sığar. Yedi bayt için on iki karakter gerekir.",
+    "title": "İki blok arasındaki eşik"
   },
   "misconceptions": [
     {
@@ -121,34 +123,34 @@ window.ACELYA_DIGEST["base64-bloklari"] = {
   },
   "quiz": [
     {
-      "question": "Giriş uzunluğu (bayt) → 1 bayt. “Dolgu işareti” satırında hangi değeri bulursun?",
+      "question": "Tek baytlık M’nin çıktısında kaç karakter veri taşır?",
       "options": [
         "2 karakter",
         "0 karakter",
         "4 karakter"
       ],
       "answer": 0,
-      "explanation": "Sekiz bit iki altı bitlik gruba sığar. Kalan iki çıktı konumuna dolgu gelir. 1 giriş baytı, 8 veri biti ve 2 eşittir işareti."
+      "explanation": "İlk simge altı, ikinci simge iki veri biti taşır. Son iki yer dolgudur."
     },
     {
-      "question": "Base64 Blokları ve Dolgu örneğinden hangi yorum çıkarılabilir?",
+      "question": "Bir alıcı TQ== dizisini asıl baytlarına döndürdüğünde dolguya ne olur?",
       "options": [
         "Dolgu kaynak dosyanın parçası değildir ve çözme sırasında asıl baytlara eklenmez.",
         "Her eşittir işareti dosyaya bir bayt ekler.",
         "Dört karakter dört bayt veri taşır."
       ],
       "answer": 0,
-      "explanation": "Dolgu kaynak dosyanın parçası değildir ve çözme sırasında asıl baytlara eklenmez. Hesap tek satırlık standart dolgulu biçimi kullanır. Satır ayırıcıları, dosya başlıkları ve dolguyu atlayan protokoller farklı uzunluk üretir. Kodlama kendi başına kaynağın içeriğini gizlemez."
+      "explanation": "İki eşittir işareti bir baytlık son bloğu bildirir. Çözülen metin yalnızca M’dir."
     },
     {
-      "question": "Giriş uzunluğu (bayt) → 4 bayt. “Kodlanan uzunluk” satırında hangi değeri bulursun?",
+      "question": "Dört baytı tek satırda standart dolgulu Base64 ile yazmak için kaç karakter gerekir?",
       "options": [
         "4 karakter",
         "8 karakter",
         "16 karakter"
       ],
       "answer": 1,
-      "explanation": "Yeni bir dört karakterlik blok açıldığı için uzunluk dörtten sekize çıkar. 4 giriş baytı, 32 veri biti ve 2 eşittir işareti."
+      "explanation": "İlk üç bayt bir dörtlü, son bayt bir dörtlü daha açar. İki blok sekiz karakterdir."
     }
   ],
   "next": [
@@ -175,5 +177,17 @@ window.ACELYA_DIGEST["base64-bloklari"] = {
       "note": "Bayt uzunluğu ile metin çıktısının ilişkisini çalıştırılabilir örneklerle gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Man": {
+      "at": 645,
+      "question": "İkinci altılıda iki farklı renk görmenin sebebi ne?",
+      "description": "İkinci grupta M’den gelen 01 ile a’dan gelen 0110 birleşti. Grup değeri 22."
+    },
+    "M": {
+      "at": 647,
+      "question": "İkinci altılının son dört kutusunun ilk ikisinden farkı ne?",
+      "description": "İkinci altılıdaki 01 M’den geldi. Çerçeveli dört sıfır eklendi ve grup değeri 16 oldu."
+    }
+  }
 };

@@ -63,69 +63,70 @@
   define(
     book,
     "base64-bloklari",
-    "Üç sekizliyi dört altılıya katlamak",
-    "Aynı bit şeridini bu kez altışarlı oku. Şeridin sonunda hangi sıfırların yalnızca grubu tamamladığını izle.",
+    "Bir harfin sekiz biti ikiye ayrılırsa",
+    "M’nin son iki bitini izlemek için rengini aklında tut. Yanına a ve n geldiğinde bu iki bitin yanına neler yerleşir?",
     [
-      [
-        "Baytları diz",
-        "Üst sırada her harf sekiz bit tutuyor. Harflerden oluşan girişin bitleri soldan sağa sıralanır.",
-      ],
-      [
-        "Sınırı kaydır",
-        "Aynı bitler altışarlı bölmelere akıyor. Sonda kalan kısmi altılı sıfırla tamamlanıyor.",
-      ],
-      [
-        "Alfabeyi oku",
-        "Her altılı Base64 alfabesinde bir işarete dönüşür. Çıktıdaki eşittir işaretleri son dörtlüdeki dolguyu belirtir.",
-      ],
+      ["Sekizliyi aç", "Üstteki her harfin sekiz kutusu var. M’nin son iki kutusunu bul. İlk altı bit aşağıda yan yana kalıyor."],
+      ["İkinci grubu izle", "İkinci altılının ilk iki biti M’den geliyor. Dört boş yeri başka bir baytın bitleri mi, grubu tamamlayan sıfırlar mı dolduracak?"],
+      ["Dört yeri oku", "Her dolu altılı bir sayı verir. Bu sayının alfabedeki karşılığı aşağıda belirir. Dörtlüde hiç veri almayan yerleri hangi işaret kapatıyor?"],
     ],
     (g, t) => {
-      const word = g.choice ? "M" : "Man",
-        bits = [...word].map((v) => v.charCodeAt(0).toString(2).padStart(8, "0")).join(""),
-        result = g.choice ? "TQ==" : "TWFu",
-        w = 25;
-      [...word].forEach((v, i) => {
-        ink(g, 179 + i * 207, 64, v + " · 8 bit", 20, cols[i]);
-        g.rect(78 + i * 207, 80, 200, 53, null, cols[i], 2);
-      });
-      const count = Math.ceil(bits.length / 6) * 6;
-      for (let i = 0; i < count; i++) {
-        const j = Math.floor(i / 6),
-          from = 90 + Math.floor(i / 8) * 207 + (i % 8) * w,
-          to = 72 + j * 172 + (i % 6) * w,
-          k = part(t, 0.1, 0.7);
-        if (i >= bits.length && k < 0.35) continue;
-        ink(
-          g,
-          L(from, to, k),
-          L(116, 208, k),
-          bits[i] || "0",
-          19,
-          i >= bits.length ? C.red : cols[Math.floor(i / 8)],
-        );
+      const word = g.choice ? "M" : "Man";
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      const bits = [...word].map(ch => ch.charCodeAt(0).toString(2).padStart(8, "0")).join("");
+      const count = Math.ceil(bits.length / 6);
+      const source = i => 86 + 26 * i + 15 * Math.floor(i / 8);
+      const target = i => 61 + 26 * i + 26 * Math.floor(i / 6);
+      g.rect(0, 0, 800, 400, C.night);
+      for (let j = 0; j < 3; j++) {
+        const x = source(8 * j) + 91, col = word[j] ? cols[j] : C.grid;
+        ink(g, x, 38, word[j] ? word[j] + "   ·   8 bit" : "Bayt yok", 23, word[j] ? col : C.dim);
+        g.line(x - 103, 51, x + 103, 51, col, 3);
+        for (let k = j * 8; k < j * 8 + 8; k++) {
+          const a = source(k);
+          g.rect(a - 11, 63, 22, 33, bits[k] ? col : C.tile);
+          if (bits[k]) ink(g, a, 87, bits[k], 22, C.night);
+        }
       }
       for (let j = 0; j < 4; j++) {
-        g.rect(58 + j * 172, 171, 155, 55, null, C.grid, 2);
-        if (t > 0.45)
-          tile(
-            g,
-            105 + j * 172,
-            252,
-            60,
-            47,
-            result[j],
-            result[j] === "=" ? C.tile : C.ice,
-            result[j] === "=" ? C.dim : C.night,
-          );
+        const x = target(6 * j) + 65;
+        const filled = j < count;
+        const group = bits.slice(6 * j, 6 * j + 6).padEnd(6, "0");
+        const value = parseInt(group, 2);
+        const arrival = j * 0.07 + 0.43, flip = part(t, 0.66 + j * 0.08, 0.76 + j * 0.08);
+        g.rect(x - 82, 192, 164, 51, "#142d3a", filled && t >= arrival ? C.dim : C.grid, 2);
+        if (!filled) {
+          ink(g, x, 225, "Veri yok", 20, C.dim);
+        } else {
+          for (let k = j * 6; k < j * 6 + 6; k++) {
+            const pad = k >= bits.length, col = pad ? C.red : cols[Math.floor(k / 8)];
+            const u = ease(part(t, 0.045 + j * 0.07, arrival));
+            const a = pad ? target(k) : source(k), b = target(k);
+            const y = L(pad ? 155 : 118, 217, u);
+            if (pad && u < 0.2) continue;
+            const xx = L(a, b, u);
+            if (!pad) g.line(a, 99, xx, y - 17, col + "65", 2);
+            g.rect(xx - 11, y - 16, 22, 32, pad ? C.night : col, col, 1.5);
+            ink(g, xx, y + 8, bits[k] || "0", 22, pad ? C.red : C.night);
+          }
+          if (t >= arrival) ink(g, x, 271, String(value), 23, C.white);
+        }
+        if (flip > 0) {
+          const h = 53 * ease(flip);
+          const col = filled ? C.ice : C.red;
+          g.rect(x - 36, 307 - h / 2, 72, h, col);
+          if (h > 35) ink(g, x, 317, filled ? alphabet[value] : "=", 32, C.night);
+        }
       }
-      note(g, word.length + " bayt · " + bits.length + " veri biti", "Çıktı · " + result);
+      if (g.choice && t > 0.51) ink(g, 282, 155, "4 ek sıfır", 21, C.red);
+      note(g, bits.length + " veri biti", t < 0.76 ? "Her grup 6 bit" : count + " simge  +  " + (4 - count) + " dolgu");
     },
     {
       label: "Giriş",
       options: ["Man", "M"],
       results: [
-        "Man sözcüğünün 24 biti dört altılı gruba ayrılır. Dört çıktı işareti TWFu olur ve dolgu gerekmez.",
-        "M harfinin sekiz biti için iki altılı grup gerekir. İkinci gruba dört sıfır eklenir. Çıktı iki dolgu işaretiyle TQ== olur.",
+        "M’nin son iki biti a’nın ilk dört bitine katılıyor. İkinci altılı 010110, yani 22. Karşılığı W. Dört grup doldu ve TWFu çıktı.",
+        "M’nin son iki biti 01. Sağlarına dört sıfır ekleyince 010000, yani 16 elde ediliyor. Karşılığı Q. İki boş yerle birlikte sonuç TQ== oluyor.",
       ],
     },
   );
@@ -203,40 +204,55 @@
   define(
     book,
     "dogrusal-isik-karisimi",
-    "Siyahla beyazın ortasında hangi gri var?",
-    "Yan yana iki pencerede aynı karışımı yap. Birinde ekran kodlarını, diğerinde ışık miktarlarını ortala.",
+    "Griyi hangi cetvelde ölçüyorsun?",
+    "İki pencerede de aynı payda beyaz var. Düz çizgiyi ve eğriyi yukarı doğru izle. Aynı noktadan yola çıkan iki hesap hangi grilere ulaşıyor?",
     [
-      [
-        "Uçları gör",
-        "İki pencere de siyahtan başlıyor. Sağdaki beyaz kaynak her ikisine aynı payda katılacak.",
-      ],
-      [
-        "Işığı karıştır",
-        "Üst pencere sRGB kodlarını doğrusal olarak topluyor. Alt pencere ışık miktarını topluyor ve sonucu tekrar sRGB’ye kodluyor.",
-      ],
-      [
-        "Ortayı karşılaştır",
-        "Yarı yarıya karışımın üst kodu 128, alt kodu yaklaşık 188. Gri örneklerin parlaklığı farkı doğrudan görmeyi sağlar.",
-      ],
+      ["Payı seç", "Cetvelin sol ucunda siyah, sağ ucunda beyaz var. Düşey çizgi iki hesap için aynı payı gösteriyor."],
+      ["İki kodu bul", "Turkuaz nokta sRGB kodlarını doğru boyunca karıştırıyor. Sarı nokta aynı paydaki ışığı ekran koduna çevirmek için eğriye çıkıyor."],
+      ["Işığı geri oku", "İki griyi karşılaştır. Kodların altında, her bir grinin ideal sRGB modelinde beyaza göre ne kadar ışık verdiği yazıyor."],
     ],
     (g, t) => {
-      const share = (g.choice ? 0.25 : 0.5) * t,
-        enc = (x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
-      [share, enc(share)].forEach((v, i) => {
-        const val = Math.round(255 * v),
-          y = 66 + i * 114;
-        ink(g, 165, y + 45, i ? "Doğrusal ışık" : "sRGB kodu", 21, C.white, "right");
-        g.rect(192, y, 375, 85, "rgb(" + val + "," + val + "," + val + ")", C.dim, 2);
-        ink(g, 653, y + 50, val, 31, i ? C.sun : C.ice);
-      });
-      note(g, "Beyazın karışımdaki payı", "%" + F(share * 100, 1));
+      const share = (g.choice ? 0.25 : 0.5) * ease(t);
+      const enc = x => x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
+      const dec = x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      const X = u => 80 + 320 * u, Y = v => 303 - 220 * v;
+      g.rect(0, 0, 800, 400, C.night);
+      ink(g, 225, 39, "Beyaz payı   %" + F(share * 100, 1), 25);
+      for (let j = 0; j <= 4; j++) {
+        const u = j / 4;
+        g.line(X(u), Y(0), X(u), Y(1), C.tile, 1);
+        g.line(X(0), Y(u), X(1), Y(u), C.tile, 1);
+        ink(g, X(u), 340, "%" + 25 * j, 20, C.dim);
+      }
+      ink(g, 46, 91, "255", 21, C.dim);
+      ink(g, 46, 310, "0", 21, C.dim);
+      g.line(X(0), Y(0), X(1), Y(1), C.ice + "80", 3);
+      pathFn(g, x => [X(x), Y(enc(x))], 0, 1, C.sun + "80", 3);
+      g.line(X(share), Y(0), X(share), Y(enc(share)), C.white, 2);
+      for (const [j, f] of [(x => x), enc].entries()) {
+        const val = f(share), code = Math.round(255 * val);
+        const col = j ? C.sun : C.ice;
+        pathFn(g, x => [X(x), Y(f(x))], 0, share, col, 5, 48);
+        dash(g, X(share), Y(val), X(1), Y(val), col);
+        token(g, X(share), Y(val), col, 8);
+        const y = j ? 57 : 219;
+        const rgb = "rgb(" + [code,code,code].join(",") + ")";
+        g.rect(450, y, 118, 118, rgb, col, 3);
+        ink(g, 678, y + 15, j ? "Işık karışımı" : "Kod karışımı", 22, col);
+        ink(g, 678, y + 62, String(code), 39);
+        ink(g, 678, y + 100, "Işık  %" + F(dec(code/255)*100, 1), 21, C.dim);
+        g.rect(597, y + 113, 162, 6, C.tile);
+        g.rect(597, y + 113, 162 * dec(code/255), 6, col);
+      }
+      ink(g, 241, 380, "0–255   ·   ekran kodu", 20, C.dim);
+      ink(g, 609, 380, "Beyazın ışığı   %100", 20, C.dim);
     },
     {
       label: "Hedef beyaz payı",
       options: ["%50", "%25"],
       results: [
-        "Siyah ve beyazın sRGB kodlarını yarı yarıya karıştırınca 128 elde edilir. Işık miktarlarını karıştırıp yeniden kodlayınca 188 çıkar ve alt şerit daha açık görünür.",
-        "Dörtte bir beyaz için doğrudan kod karışımı 64 verir. Aynı payı doğrusal ışıkta karıştırınca sRGB kodu 137 olur.",
+        "Kodların ortası 128. Bu kod ideal sRGB’de yaklaşık %21,6 ışık verir. Beyazın ışığının yarısına ulaşan karışım yuvarlandığında 188 çıkar.",
+        "Beyaz payını dörtte bir aldın. Kodları karıştırınca 64 çıktı. Aynı payı ışıkta karıştırınca 137 elde ettin. İlk kod ancak yaklaşık %5,1 ışığa karşılık geliyor.",
       ],
     },
   );

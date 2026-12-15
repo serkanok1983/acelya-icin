@@ -135,87 +135,81 @@
   define(
     book,
     "kritik-yol-ve-bolluk",
-    "İki koldan gelen iş ne zaman birleşir?",
-    "Bir serginin panoları ve aydınlatması ayrı ekiplerde hazırlanıyor. Son kurulum için iki ekibin de işi bitmeli.",
+    "Bir serginin açılışını hangi ekip belirliyor?",
+    "Panolar için önce üç gün hazırlık, sonra B işi var. Aydınlatma ekibi sekiz gün çalışıyor. İki ekip aynı sabah başlarsa son kuruluma kim önce hazır olur?",
     [
-      [
-        "Kolları başlat",
-        "Üst ekip önce üç günlük A işini yapar, sonra B’ye geçer. Alt ekip sekiz günlük C işine hemen başlayabilir.",
-      ],
-      [
-        "Kavşakta bekle",
-        "Her nokta aynı gün içinde ilerliyor. Erken gelen kolun kavşakta beklediği süre, o kolun bolluğudur.",
-      ],
-      [
-        "Son işi bitir",
-        "İki önkoşul da tamamlandığında iki günlük son iş başlar. B’nin süresini değiştirip hangi ekibin beklediğine bak.",
-      ],
+      ["Ekipleri başlat", "A bittiği anda B başlıyor. Aynı günlerde ışık ekibi de çalışıyor. Ortak cetvelde bir bölme bir gün."],
+      ["Boş günleri bul", "Hazır olan ilk ekiple kuruluma başlanabilen an arasındaki taralı bölmeleri say. Kurulumu ertelemeden hangi ekip kaç gün gecikebilir?"],
+      ["Kapıları aç", "Sergi ancak iki günlük kurulum da bitince açılabilir. Birinci ekibin B süresini değiştir. Bekleme payı kime geçti?"],
     ],
     (g, t) => {
-      const b = g.choice ? 7 : 3,
-        end = Math.max(3 + b, 8),
-        day = t * (end + 2),
-        X = 165,
-        Y = 200,
-        J = 596;
-      [
-        [X, Y, 240, 98],
-        [240, 98, 383, 98],
-        [383, 98, J, Y],
-        [X, Y, 305, 283],
-        [305, 283, J, Y],
-        [J, Y, 708, Y],
-      ].forEach((v) => g.line(...v, C.grid, 6));
-      ink(g, 311, 83, "A · 3 gün", 20);
-      ink(g, 478, 112, "B · " + b + " gün", 20);
-      ink(g, 416, 303, "C · 8 gün", 20);
-      ink(g, 666, 175, "Son · 2", 18);
-      function at(p, v, col) {
-        const s = Math.min(p.length - 1 - 0.00001, Math.max(0, v) * (p.length - 1)),
-          i = Math.floor(s);
-        token(g, L(p[i][0], p[i + 1][0], s - i), L(p[i][1], p[i + 1][1], s - i), col, 10);
+      g.rect(0, 0, 800, 400, C.night);
+      const b = g.choice ? 7 : 3, upper = b+3, join = Math.max(upper, 8);
+      const day = t * (join + 2);
+      const x = d => 181 + 48 * d;
+      const assembly = part(day, join, join+2);
+      const lighting = part(day, 0, 8);
+      ink(g, 37, 47, F(day, 1) + " gün", 26, C.white, "left");
+      ink(g, 37, 85, day < Math.min(upper, 8) ? "Hazırlık" : day < join ? "Bekleme" : day < join+2 ? "Kurulum" : "Açılış", 23, C.sun, "left");
+      g.rect(181, 14, 576, 110, "#203846");
+      g.rect(181, 119, 576, 7, C.grid);
+      for (let i=0; i<4; i++) {
+        const cx = 253 + 144*i;
+        const on = lighting >= (i+1)/4;
+        if (on) g.path([[cx-6,34],[cx+6,34],[cx+51,118],[cx-51,118]], null, 0, "#f6df9d22", true);
+        g.line(cx, 14, cx, 24, C.grid, 3);
+        g.path([[cx-5,22],[cx+5,22],[cx+13,34],[cx-13,34]], null, 0, on ? C.sun : C.grid, true);
+        const y = 96 - 26 * ease(part(assembly, i*0.18, i*0.18+0.42));
+        const framed = day >= 3 + b*(i+1)/4;
+        g.rect(cx-36, y-22, 72, 44, day < 3 ? C.tile : "#335568", framed ? C.ice : C.grid, 3);
+        if (framed) {
+          g.circle(cx-16, y-6, 7, C.sun);
+          g.path([[cx-33,y+19],[cx-7,y-9],[cx+5,y+1],[cx+18,y-12],[cx+33,y+4],[cx+33,y+19]], null, 0, C.ice, true);
+        }
       }
-      at(
-        day < 3
-          ? [
-              [X, Y],
-              [240, 98],
-              [383, 98],
-            ]
-          : [
-              [383, 98],
-              [J, Y],
-            ],
-        day < 3 ? day / 3 : Math.min(1, (day - 3) / b),
-        C.ice,
-      );
-      at(
-        [
-          [X, Y],
-          [305, 283],
-          [J, Y],
-        ],
-        Math.min(1, day / 8),
-        C.sun,
-      );
-      if (day >= end)
-        at(
-          [
-            [J, Y],
-            [708, Y],
-          ],
-          (day - end) / 2,
-          C.red,
-        );
-      ink(g, 94, 206, F(day, 1) + ". gün", 22);
-      note(g, "Kurulum iki kolu da bekler", "Bitiş · " + (end + 2) + ". gün");
+      for (let j=0; j<=12; j++) {
+        g.line(x(j), 163, x(j), 340, C.tile, 1.4);
+        if (j%2===0 || j===3) ink(g,x(j),154,j,20,C.dim);
+      }
+      for (const [i, label] of ["Panolar", "Işıklar", "Kurulum"].entries()) ink(g, 36, 204 + 58*i, label, 22, C.white, "left");
+      const block = (a, z, row, c, title) => {
+        const y = 175 + row*58;
+        g.rect(x(a), y, x(z)-x(a), 43, C.tile, c, 2);
+        const f = part(day, a, z);
+        if (f > 0) g.rect(x(a), y, (x(z)-x(a))*f, 43, c+"66");
+        ink(g, (x(a)+x(z))/2, y+29, title, 22);
+      };
+      block(0,3,0,C.ice,"A · 3");
+      block(3,upper,0,C.ice,"B · " + b);
+      block(0,8,1,C.sun,"C · 8");
+      block(join,join+2,2,C.red,"2 gün");
+      const wait = Math.min(upper,8), yy = upper < 8 ? 175 : 233;
+      for (let i=0; i<2; i++) {
+        const x0 = x(wait+i);
+        g.rect(x0, yy, 48, 43, "#1b303d", C.grid, 1);
+        for (let j=0; j<5; j++) {
+          const d = j*16;
+          g.line(x0+Math.max(0,d-40)+4, yy+Math.min(40,d)+2, x0+Math.min(40,d)+4, yy+Math.max(0,d-40)+2,
+            day >= wait+i ? C.white : C.grid, 2);
+        }
+      }
+      dash(g,x(join),164,x(join),342,C.red);
+      const now = x(day);
+      g.line(now,159,now,342,C.white,2);
+      for (const [i,v] of [upper,8].entries()) {
+        const d = Math.min(v, day);
+        token(g, x(d), 218+58*i, i ? C.sun : C.ice, 7);
+      }
+      if (day >= join) token(g,now,334,C.red,8);
+      note(g, day < wait ? "Ekipler aynı anda çalışıyor" : (g.choice ? "Işık" : "Pano") + " ekibi   ·   " + F(Math.min(2,day-wait),1) + " gün bekleme",
+        day < join ? "İki ekip de hazır mı?" : "Toplam   " + (join+2) + " gün");
     },
     {
       label: "B işinin süresi",
       options: ["3 gün", "7 gün"],
       results: [
-        "A ve B altı günde biter. Bu kol C’yi iki gün bekler. Kurulum sekizinci gün başlayıp onuncu gün biter.",
-        "A ve B on günde biter. Bu kez sekizinci günde biten C onları iki gün bekler. Son kurulumla toplam süre 12 gündür.",
+        "Panolar altı günde, ışıklar sekiz günde hazır oldu. Pano ekibinin iki gün bolluğu var. İki günlük kurulumla toplam süre on gün.",
+        "Işıklar sekiz günde, panolar on günde hazır oldu. Işık ekibinin iki gün bolluğu var. Kurulum bitince on iki gün geçmiş oluyor.",
       ],
     },
   );
@@ -278,53 +272,72 @@
   define(
     book,
     "ekonomik-siparis-miktari",
-    "Depoya bir seferde kaç kutu gelsin?",
-    "Bir yıl boyunca 1.200 birim satılıyor. Parti büyüyünce kamyon daha seyrek geliyor, rafta daha çok ürün bekliyor.",
+    "Bir rafın yıllık hesabı",
+    "Kırtasiye yılda 1.200 dosya satıyor. Her teslimatta raf doluyor. Dosyalar sabit hızla satıldıkça stok çizgisinin ucunu izle.",
     [
-      [
-        "Kamyonu karşıla",
-        "Her teslimatta depoya aynı miktar giriyor. Bir sonraki teslimata kadar stok düzenli tüketiliyor.",
-      ],
-      [
-        "Bir çevrimi izle",
-        "Stok sıfırla parti büyüklüğü arasında değişir. Kesikli çizgi bu çevrimdeki ortalama stoğu işaretler.",
-      ],
-      [
-        "İki bedeli tart",
-        "Her siparişin sabit bedeli 12, bir birimin yıllık elde tutma bedeli 2. 120’lik partide iki yıllık gider de 120 olur.",
-      ],
+      ["Rafı doldur", "Sol rafta her tam kutu on dosya. Sağda her dik sıçrama yeni bir teslimat. Parti iki katına çıkınca bir kutunun boşalma süresi değişir mi?"],
+      ["Ortalama stok", "Nokta aşağı inerken kesikli çizgiyi nerede kesiyor? Dosyalar aynı hızla satılırsa yarıdan çok stokla geçen süreyle yarıdan az stokla geçen süre eşittir."],
+      ["Yılı kapat", "Her sipariş için 12 birim, ortalama stoktaki her dosya için yılda 2 birim ödüyorsun. Daha az teslimattan gelen kazanç ek raf giderini karşılıyor mu?"],
     ],
     (g, t) => {
-      const q = g.choice ? 240 : 120,
-        n = 1200 / q,
-        phase = (Math.min(t, 0.999999) * n) % 1,
-        level = q * (1 - phase);
-      g.rect(57, 78, 211, 217, null, C.dim, 2);
-      for (let i = 0; i < Math.ceil(level / 8); i++) {
-        const x = 66 + (i % 5) * 38,
-          y = 260 - Math.floor(i / 5) * 29;
-        tile(g, x, y, 34, 25, "", C.sun);
+      g.rect(0, 0, 800, 400, C.night);
+      const q = g.choice ? 240 : 120, n = 1200 / q;
+      const cycle = Math.min(n - 1, Math.floor(t*n));
+      const remaining = Math.max(0, q * (1 - (t*n-cycle)));
+      const x = v => 340 + 405*v;
+      const y = v => 255 - 0.76 * v;
+      ink(g, 154, 37, "Parti   ·   " + q + " dosya", 23);
+      ink(g, 549, 37, "Teslimat   " + (cycle+1) + " / " + n, 23, C.sun);
+      g.rect(39,57,230,204,"#09202c",C.grid,3);
+      for (let j=0;j<24;j++) {
+        const cx = 48 + 36*(j%6), cy = 248 - Math.floor(j/6)*49;
+        const fill = part(remaining/10, j, j+1);
+        if(j%6===0) g.rect(42,cy,224,6,C.grid);
+        if (!fill) continue;
+        const top = cy - 39 * fill;
+        g.rect(cx, top, 30, cy - top, C.sun);
+        g.rect(cx+18, top, 6, cy - top, "#de9149");
+        if (fill > 0.6) g.rect(cx+4,top+8,10,6,C.white);
       }
-      ink(g, 161, 326, "Depo · " + Math.ceil(level) + " birim", 20);
-      axis(g, 320, 293, 416, 218);
-      const sy = (v) => 291 - v * 0.84;
-      dash(g, 320, sy(q / 2), 720, sy(q / 2));
-      for (let i = 0; i < n; i++) {
-        const a = 320 + (i * 397) / n,
-          b = 320 + ((i + 1) * 397) / n;
-        g.line(a, sy(q), b, 291, C.ice, 2);
-        g.line(b, 291, b, sy(q), C.ice, 1);
+      ink(g, 154, 296, F(remaining, 1) + " dosya", 24, C.ice);
+      for (const v of [0, 120, 240]) {
+        g.line(x(0),y(v),x(1),y(v),C.tile,2);
+        ink(g,329,y(v)+6,v,19,C.dim,"right");
       }
-      token(g, 320 + 397 * t, sy(level), C.red, 8);
-      ink(g, 522, 326, "Bir yıllık teslimat düzeni", 18);
-      note(g, "Sipariş · " + n * 12 + " / yıl", "Elde tutma · " + q + " / yıl");
+      for (let i=0; i<n; i++) {
+        const x0=x(i/n), x1=x((i+1)/n);
+        g.path([[x0,y(0)], [x0,y(q)], [x1,y(0)]], C.grid, 2);
+        if (i > cycle) continue;
+        const f = part(t*n,i,i+1);
+        const end = L(x0,x1,f), h=y(q*(1-f));
+        g.path([[x0,y(0)],[x0,y(q)],[end,h],[end,y(0)]],null,0,"#28565d",true);
+        g.path([[x0,y(0)],[x0,y(q)],[end,h]],C.ice,3);
+        g.circle(x0,y(q),4,C.sun);
+      }
+      dash(g, x(0), y(q/2), x(1), y(q/2), C.white);
+      token(g, x(t), y(remaining), C.red, 8);
+      if (q === 120) {
+        const p = Math.min(9, cycle);
+        const p0 = x(p / n), p1 = x((p+1) / n);
+        ink(g, 546, 109, "Bir teslimat  ·  120 dosya", 22);
+        g.path([[p0,137],[p0,126],[p1,126],[p1,137]],C.sun,2.5);
+      }
+      ink(g, 546, 296, "Bir yıl   ·   ortalama " + (q/2) + " dosya", 22);
+      const order = 12 * n, total = q + order;
+      const w = 1.42;
+      g.rect(41, 325, w*order, 48, C.ice);
+      g.rect(41 + w*order, 325, w*q, 48, C.sun);
+      ink(g, 41+w*order/2, 357, order, 24, C.night);
+      ink(g, 41+w*(order+q/2), 357, q, 24, C.night);
+      ink(g, 756, 340, "Sipariş + stok", 21, C.dim, "right");
+      ink(g, 756, 374, total + " birim / yıl", 24, C.white, "right");
     },
     {
       label: "Teslimat başına",
       options: ["120 birim", "240 birim"],
       results: [
-        "Yılda 10 teslimat yapılır, ortalama stok 60 birimdir. Sipariş gideri ile elde tutma gideri yılda 120’şer birimde buluşur.",
-        "Yılda 5 teslimat yapılır, ortalama stok 120 birime çıkar. Yıllık sipariş gideri 60, elde tutma gideri 240 birim olur.",
+        "On kez sipariş verildi. Rafta ortalama 60 dosya kaldı. Sipariş için 120, stok için 120 birim ödenince yıllık gider 240 oldu.",
+        "Beş kez sipariş verildi. Rafta ortalama 120 dosya kaldı. Sipariş için 60, stok için 240 birim ödenince yıllık gider 300 oldu.",
       ],
     },
   );
@@ -450,56 +463,66 @@
   define(
     book,
     "banzhaf-oy-gucu",
-    "Bir katılım oylamayı hangi anda değiştirir?",
-    "Kuruldaki üç üyenin 4, 3 ve 2 oyu var. Bir üyenin gücünü görmek için katıldığında sonucu değiştiren toplulukları say.",
+    "Kurulda sözü kim değiştiriyor?",
+    "A’nın dört, B’nin üç, C’nin iki oyu var. Her satırda bir üye sonradan katılıyor. Katılmadan önce ve sonra eşik hangi tarafta kalıyor?",
     [
-      [
-        "Koalisyonu kur",
-        "Her küçük nokta bir üyeyi gösteriyor. A’nın henüz katılmadığı dört olası topluluk solda sıralanıyor.",
-      ],
-      [
-        "A’yı ekle",
-        "A’nın dört oyu satırlara eklenir. Önce kaybedip sonra kazanan satırlarda altın işaret belirir.",
-      ],
-      [
-        "Güç payını oku",
-        "Aynı deneyi B ve C için de yapınca kritik katılım sayıları çıkar. Karar eşiği değişince aynı oy ağırlıkları farklı güç payları verebilir.",
-      ],
+      ["A’nın dört denemesi", "A boş gruba, B’ye, C’ye ve son olarak ikisine birden katılıyor. Her kutuda solda önceki oy toplamı, sağda A katıldıktan sonraki toplam var."],
+      ["Öteki üyeler", "B ve C’yi de aynı yoldan geçir. Öneri zaten kabul ediliyorsa sonradan gelen üye oy sayısını artırsa da sonucu değiştirmez."],
+      ["Işıkları say", "Sarı kutular, bir üyenin katılmasıyla ret kararının kabule döndüğü gruplar. A’nın sayısını üç satırın toplamına böl. Ağırlığıyla aynı oranı mı buldun?"],
     ],
     (g, t) => {
-      const q = g.choice ? 6 : 5,
-        vals = [4, 3, 2],
-        sw = [0, 0, 0];
-      for (let m = 0; m < 8; m++) {
-        const v = vals.reduce((a, b, i) => a + ((m >> i) & 1) * b, 0);
-        vals.forEach((d, i) => {
-          if (!(m & (1 << i)) && v < q && v + d >= q) sw[i]++;
+      g.rect(0, 0, 800, 400, C.night);
+      const quota = g.choice ? 6 : 5;
+      const weights = [4,3,2], names = ["A","B","C"];
+      const done = [0,0,0];
+      ink(g, 36, 38, "Kabul eşiği   ·   " + quota + " oy", 24, C.sun, "left");
+      ink(g, 757, 38, "Önce  →  Sonra", 22, C.dim, "right");
+      weights.forEach((weight, i) => {
+        const y = 68 + 90*i;
+        const others = [0,1,2].filter(j=>j!==i);
+        const col = [C.ice,C.sky,C.red][i];
+        ink(g, 70, y+32, names[i], 26, col);
+        ink(g, 70, y+62, weight+" oy", 19, C.dim);
+        [[],[others[0]],[others[1]],others].forEach((members, j)=>{
+          const x = 133 + j*139;
+          const before = members.reduce((s, k) => s+weights[k], 0), after=before+weight;
+          const k = i*4+j;
+          const f = part(12*t, k,k+1);
+          const swing = before < quota && after >= quota;
+          const lit = f === 1 && swing;
+          if(lit)done[i]++;
+          const edge = lit ? C.sun : f > 0 && f < 1 ? col : C.grid;
+          g.rect(x, y, 125, 78, lit ? "#564331" : "#1c3544", edge, lit ? 3 : 1.5);
+          ink(g, x+63, y+25, members.map(m=>names[m]).join(" + ") || "Boş", 19, lit ? C.sun : C.dim);
+          ink(g,x+21,y+55,before,22);
+          if(f>0) {
+            arrow(g,x+42,y+47,x+42+42*ease(f),y+47,edge,2);
+            ink(g,x+103,y+55,after,22,C.white);
+          }
+          for(let h=0; h<9; h++) {
+            const px=x+12+h*12;
+            const color = h<before ? C.dim : h<before+weight*f ? col : C.grid;
+            g.circle(px,y+67,4.3,color);
+          }
+          const gate = x + quota * 12 + 6;
+          g.line(gate,y+59,gate,y+76,C.sun,2);
         });
-      }
-      [0, 3, 2, 5].forEach((v, i) => {
-        const y = 69 + i * 63;
-        ink(g, 97, y + 8, ["Boş", "B", "C", "B + C"][i], 20, C.white);
-        for (let j = 0; j < v; j++) token(g, 164 + j * 24, y, C.sky, 8);
-        const k = part(t, 0.07 + i * 0.06, 0.52 + i * 0.06);
-        for (let j = 0; j < 4; j++) token(g, L(639, 164 + (v + j) * 24, k), y, C.ice, 8);
-        if (t > 0.7)
-          ink(
-            g,
-            530,
-            y + 6,
-            v < q && v + 4 >= q ? "Eşik aşıldı" : "Sonuç aynı",
-            18,
-            v < q && v + 4 >= q ? C.sun : C.dim,
-          );
+        ink(g, 732, y+49, t >= (i+1)/3 ? done[i] : "…", 27, C.sun);
       });
-      note(g, "Kritik katılımlar · A " + sw[0] + " / B " + sw[1] + " / C " + sw[2], "Karar eşiği · " + q);
+      if (t < 1) {
+        const i = Math.floor(t*12), member = names[Math.floor(i/4)];
+        ink(g, 400, 377, member + " katılıyor   ·   " + (i%4+1) + ". grup", 24, C.white);
+      } else {
+        const total = done.reduce((s,n)=>s+n,0);
+        ink(g, 400, 377, "A’nın güç payı    " + done[0] + " / " + total + "    ≈    %" + F(100*done[0]/total,1), 24, C.sun);
+      }
     },
     {
       label: "Karar için gereken oy",
       options: ["5 oy", "6 oy"],
       results: [
-        "Beş oy gerektiğinde A, B ve C ayrı ayrı ikişer topluluğu kaybeden taraftan kazanan tarafa geçirir. Üçünün güç payı eşittir.",
-        "Altı oy gerektiğinde A üç toplulukta, B ve C birer toplulukta sonucu değiştirir. Beş kritik katılımın üçü A’ya aittir.",
+        "B ile C’nin beş oyu zaten yeterli. A bu ikiliye katıldığında sonuç değişmiyor. Her satırda iki kritik katılım var. A’nın payı 2/6, yani üçte bir.",
+        "B ile C’nin beş oyu bu kez yetmiyor. A bu ikiliye katılınca da sonucu değiştiriyor. Kritik sayılar 3, 1 ve 1. A’nın payı 3/5, yani %60.",
       ],
     },
   );

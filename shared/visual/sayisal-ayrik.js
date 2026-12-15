@@ -275,49 +275,100 @@
   define(
     book,
     "sehir-uzaklik-metrikleri",
-    "Bir kentte aynı hedefe üç yol",
-    "Izgarada aynı hedefe giden üç yolcu var. Birinin sokakları, birinin düz yolu, birinin de çapraz adımları kullanmasına izin ver.",
+    "Kurye, kuş ve oyun taşı",
+    "Kırmızı işaret üçünün de hedefi. Kurye köşeyi dönerken, kuş uçarken ve taş çapraz giderken neyi bir birim sayıyorsun?",
     [
-      [
-        "Sokakları say",
-        "Turkuaz yolcu yalnızca yatay ve düşey ilerler. Manhattan uzaklığı iki koordinat farkının toplamıdır.",
-      ],
-      [
-        "Kestirmeyi çiz",
-        "Altın yolcu iki nokta arasındaki doğruyu izler. Uzunluğunu Pisagor bağıntısı verir.",
-      ],
-      [
-        "Çapraz adımı ekle",
-        "Mavi yolcuya birim maliyetli çapraz adım ver. Gerekli adım sayısını büyük koordinat farkı belirler.",
-      ],
+      ["Köşeyi dön", "Kurye doğuya yürüyüp son kavşakta kuzeye dönüyor. Sağa ve yukarı gittiği sokak aralıklarını ayrı ayrı say."],
+      ["Düz yolu ölç", "Kuş başlangıçtan hedefe düz uçuyor. Bu çizgi, kuryenin iki yol parçasıyla nasıl bir üçgen oluşturuyor?"],
+      ["Hamleleri say", "Taşın çapraz hamlesi doğu ve kuzey farkını aynı anda birer azaltır. Üçüncü çaprazdan sonra hedefe varmak için ne kalıyor?"],
     ],
     (g, t) => {
-      const dx = g.choice ? 5 : 3,
-        X = (a) => 169 + 76 * a,
-        Y = (a) => 289 - 76 * a;
-      for (let i = 0; i <= 6; i++) g.line(X(i), Y(3.5), X(i), Y(0), C.grid, 1);
-      for (let j = 0; j <= 3; j++) g.line(X(0), Y(j), X(6), Y(j), C.grid, 1);
-      const paths = [
-        (u) => [Math.min(dx, u * (dx + 3)), Math.max(0, u * (dx + 3) - dx)],
-        (u) => [dx * u, 3 * u],
-        (u) => [dx * u, Math.min(dx * u, 3)],
+      const dx = g.choice ? 5 : 3, x = i => 58 + i * 72, y = i => 289 - i * 72;
+      const walk = part(t, 0, 1 / 3) * (dx + 3);
+      const fly = part(t, 1 / 3, 2 / 3), move = part(t, 2 / 3, 1) * dx;
+      const colors = [C.ice, C.sun, C.sky], road = "#172f3e";
+      g.rect(22, 40, 432, 284, road);
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) {
+        const a = x(i) + 9, b = y(j + 1) + 9;
+        if ((i + 2 * j) % 4 === 1) {
+          g.rect(a, b, 54, 54, "#254b47");
+          for (const [u, v, r] of [[16, 16, 9], [18, 36, 11], [35, 23, 12]]) {
+            g.circle(a + u + 3, b + v + 4, r, "#183a36");
+            g.circle(a + u, b + v, r, "#407367");
+            g.circle(a + u - 2, b + v - 3, r * 0.58, "#58897a");
+          }
+        } else {
+          g.rect(a, b, 54, 54, "#2b4656");
+          for (const [u, v, w, h] of [[5, 5, 20, 22], [30, 5, 18, 22], [5, 32, 43, 15]]) {
+            g.rect(a + u + 3, b + v + 3, w, h, "#152b38");
+            g.rect(a + u, b + v, w, h, "#466272");
+            g.line(a + u, b + v, a + u + w, b + v, "#7195a2", 1.5);
+          }
+        }
+      }
+      for (let i = 0; i <= 5; i++) for (let j = 0; j <= 3; j++) g.circle(x(i), y(j), 3, "#7c9099");
+      const track = (points, progress, color) => {
+        const steps = Math.floor(progress);
+        for (let i = 0; i < progress; i++) {
+          const [a,b] = points(i), [c,d] = points(i + 1);
+          const to = [L(a,c,Math.min(1,progress-i)), L(b,d,Math.min(1,progress-i))];
+          g.line(a, b, ...to, C.night, 9);
+          g.line(a, b, ...to, color, 5);
+        }
+        for (let i = 1; i <= steps; i++) g.circle(...points(i), 5, color, C.night, 2);
+      };
+      const corner = u => [x(Math.min(dx, u)), y(Math.max(0, u - dx))];
+      const hop = u => [x(u), y(Math.min(3, u))];
+      track(corner, walk, C.ice);
+      if (fly) {
+        // Hedef (3, 3) iken uçuşla çaprazlar çakışır. Kalın çizginin iki yanı görünür kalır.
+        g.line(x(0), y(0), x(dx * fly), y(3 * fly), C.sun, dx === 3 ? 12 : 5);
+      }
+      if (move) track(hop, move, C.sky);
+      g.circle(x(dx), y(3), 13, C.night, C.red, 4);
+      g.circle(x(dx), y(3), 5, C.red);
+      g.circle(x(0), y(0), 8, C.night, C.white, 3);
+      ink(g, 58, 367, "Başlangıç", 21, C.dim, "left");
+      ink(g, x(dx), 30, "(" + dx + ", 3)", 21, C.red);
+      if (t < 1 / 3) {
+        token(g, ...corner(walk), C.ice, 11);
+      } else if (t < 2 / 3) {
+        const a = x(dx * fly), b = y(3 * fly), flap = Math.sin(12 * pi * fly);
+        g.path([[a - 14, b - 14 * flap], [a, b + 2], [a + 14, b - 14 * flap]], C.sun, 5);
+        token(g, a, b, C.sun, 7);
+      } else {
+        const [a,b] = hop(move);
+        const h = 16 * Math.sin((move % 1) * pi);
+        g.circle(a, b + 1, 7, C.night);
+        token(g, a, b - h, C.sky, 10);
+      }
+      const labels = ["Sokak", "Kuş uçuşu", "Oyun taşı"];
+      const totals = [dx + 3, Math.hypot(dx,3), dx];
+      const readings = [Math.floor(walk), fly * totals[1], Math.floor(move)];
+      const captions = [
+        Math.min(dx, readings[0]) + " doğu + " + Math.max(0, readings[0] - dx) + " kuzey",
+        fly === 1 ? "√(" + dx + "² + 3²)" : "Düz uçuş",
+        Math.min(3, readings[2]) + " çapraz + " + Math.max(0, readings[2] - 3) + " sağa",
       ];
-      paths.forEach((fn, i) => {
-        const project = (u) => {
-          const [x, y] = fn(u);
-          return [X(x), Y(y) + (i - 1) * 5];
-        };
-        pathFn(g, project, 0, t, [C.ice, C.sun, C.sky][i], 3);
-        token(g, ...project(t), [C.ice, C.sun, C.sky][i], 7);
+      labels.forEach((s, i) => {
+        const top = 52 + i * 105, a = 486, c = colors[i], begun = t >= i / 3;
+        ink(g, a, top, s, 23, c, "left");
+        ink(g, 763, top, begun ? F(readings[i]) : "…", 25, c, "right");
+        g.line(a, top + 20, 763, top + 20, C.grid, 4);
+        const p = part(t, i / 3, (i + 1) / 3);
+        if (p) g.line(a, top + 20, a + 277 * p, top + 20, c, 5);
+        if (i !== 1) for (let j = 0; j <= totals[i]; j++)
+          g.circle(a + 277 * j / totals[i], top + 20, 5, j <= readings[i] && begun ? c : C.grid, C.night);
+        ink(g, a, top + 57, begun ? captions[i] : "Sırada", 21, C.dim, "left");
       });
-      note(g, "Sokak · " + (dx + 3) + "    Düz · " + F(Math.hypot(dx, 3)), "Çapraz adım · " + dx);
+      ink(g, 765, 367, t < 2/3 ? "Sokak aralığı = 1 birim" : "Çapraz geçiş = 1 hamle", 22, C.white, "right");
     },
     {
       label: "Hedef",
       options: ["(3, 3)", "(5, 3)"],
       results: [
-        "Izgarada üç sağa, üç yukarı adım toplam 6 birimdir. Düz uzaklık √18, yaklaşık 4,24 birimdir. Çapraz geçişe izin verilince üç adım yeter.",
-        "Sokaklardan hedefe 8 birimde ulaşırsın. Düz uzaklık √34, yaklaşık 5,83 birimdir. Üç çapraz ve iki yatay adım ise toplam beş adım sürer.",
+        "Kurye 6 birim yürüdü, kuş √18 ≈ 4,24 birim uçtu. Taş, kuşla aynı doğruyu izledi. Her çaprazı tek hamle sayınca 3 hamle yetti.",
+        "Kurye 8 birim yürüdü, kuş √34 ≈ 5,83 birim uçtu. Taş 3 çaprazdan sonra hedefin iki sokak batısında kaldı. İki yatay hamleyle birlikte toplam 5 hamle yaptı.",
       ],
     },
   );
@@ -390,47 +441,79 @@
   define(
     book,
     "donen-kolyelerde-sayma",
-    "Döndüğünde aynı kalan kolyeler",
-    "Dört boncuktan oluşan iki renkli kolyeyi bir başvuru halkasının üzerinde çevir. Boncukların kaç grupta birlikte hareket ettiğini izle.",
+    "Boncuk yer değiştirirken desen kalır mı?",
+    "Küçük beyaz noktayla işaretli boncuğu izle. Büyük halkada iki renk sırayla dizilmiş. Sağda dört yerin bütün olası boyamaları var.",
     [
-      [
-        "Boncukları eşleştir",
-        "Açık halkalar başlangıç konumlarını tutar. Renkli boncuklar seçilen dönüş boyunca yer değiştirir.",
-      ],
-      [
-        "Döngüyü gör",
-        "Bir adımlık dönüş bütün konumları tek döngüye bağlar. İki adımda karşılıklı konumlar iki bağımsız döngü oluşturur.",
-      ],
-      [
-        "Sabit kalanları say",
-        "Her döngü tek bir renk seçebilir. Sıfır, bir, iki ve üç adımlık dönüşlerin sabit bıraktığı sayılar 16, 2, 4 ve 2’dir. Ortalamaları altıdır.",
-      ],
+      ["Kolyeyi döndür", "Dış çemberler ilk renkleri hatırlatıyor. Dönüş bittiğinde her boncuğun rengi geldiği yerdeki çemberle uyuşacak mı?"],
+      ["Eşleri bul", "Bir numaralı yuvadan başla. Aynı dönüşü üst üste yapınca kaç yuvaya uğruyorsun? Desen korunacaksa bu yuvalara aynı rengi takmalısın."],
+      ["On altı deneme", "Sağdaki dizilişleri tek tek sına. Dönüşten sonra dört yuvada da ilk renkler kalırsa çerçeve yanıyor. Tek renkli iki örneğin dışında hangileri kalıyor?"],
     ],
     (g, t) => {
-      const step = g.choice ? 2 : 1,
-        center = [283, 192],
-        r = 107;
-      g.circle(...center, r, null, C.grid, 2);
+      const step = g.choice + 1, turn = part(t, 0, 1/3);
+      const moving = turn * turn * (3 - 2 * turn) * step;
+      const hue = bit => bit ? C.sun : C.ice;
+      const point = (x, y, r, n) => [x + r * Math.sin(n * pi / 2), y - r * Math.cos(n * pi / 2)];
+      const seat = i => point(194, 192, 99, i);
+      const bit = (n, i) => (n >> (i % 4)) & 1;
+      const atRest = n => [0,1,2,3].every(i => bit(n, i) === bit(n, i + step));
+      ink(g, 194, 32, g.choice ? "2 adım   ·   180°" : "1 adım   ·   90°", 23);
+      ink(g, 596, 32, "16 renk dizilişi", 23);
+      g.circle(194, 192, 99, null, C.grid, 4);
       for (let i = 0; i < 4; i++) {
-        const a = -pi / 2 + (i * pi) / 2,
-          base = [center[0] + r * Math.cos(a), center[1] + r * Math.sin(a)];
-        g.circle(...base, 24, null, C.dim, 2);
-        const ang = a + (t * step * pi) / 2;
-        const pos = [center[0] + r * Math.cos(ang), center[1] + r * Math.sin(ang)];
-        token(g, ...pos, i % 2 ? C.sun : C.ice, 16);
-        ink(g, base[0] + 32, base[1] + 8, i + 1, 16, C.dim);
+        g.circle(...seat(i), 25, C.night, hue(i % 2), 4);
+        const [a, b] = point(194, 192, 143, i);
+        ink(g, a, b + 7, i+1, 20, C.dim);
       }
-      ink(g, 566, 136, step === 1 ? "1 → 2 → 3 → 4" : "1 ↔ 3", 22, C.ice);
-      ink(g, 566, 188, step === 1 ? "→ 1" : "2 ↔ 4", 22, C.sun);
-      ink(g, 566, 254, step === 1 ? "2 renk seçimi" : "2 × 2 renk seçimi", 20);
-      note(g, "Yansımalar ayrı tutuluyor", "(16 + 2 + 4 + 2) / 4 = 6");
+      const cycle = part(t, 1/3, 2/3) * 4;
+      for (let j = 0; j < cycle; j++) {
+        const i = g.choice ? [0, 2, 1, 3][j] : j;
+        const a = point(194, 192, 67, i), b = point(194, 192, 67, i + step);
+        const p = Math.min(1, cycle - j);
+        const color = g.choice && i % 2 ? C.sun : C.white;
+        const line = u => {
+          const bend = 18 * Math.sin(pi * u);
+          return [L(a[0], b[0], u) - (b[1]-a[1]) * bend / 134,
+            L(a[1], b[1], u) + (b[0]-a[0]) * bend / 134];
+        };
+        pathFn(g, line, 0, p, color, 2, 24);
+        arrow(g, ...line(Math.max(0, p - 0.12)), ...line(p), color, 2);
+        if (p < 1) g.circle(...line(p), 7, color);
+      }
+      if (turn < 1 && turn > 0) pathFn(g, s => point(194, 192, 99, s), 0, moving, C.white, 3);
+      for (let i = 0; i < 4; i++) {
+        const [a, b] = seat(i + moving);
+        g.circle(a, b, 16, hue(i % 2), C.night, 2);
+        if (i === 0) g.circle(a, b, 6, C.white, C.night, 2);
+      }
+      const passed = part(t, 2/3, 1) * 16;
+      let matches = 0;
+      for (let n = 0; n < 16; n++) {
+        const x = 457 + (n % 4) * 90, y = 83 + Math.floor(n/4) * 72;
+        const seen = n + 1 <= passed, fixed = seen && atRest(n), testing = passed > n && !seen;
+        if (fixed) matches++;
+        if (testing || fixed) {
+          g.rect(x-36,y-32,72,64,fixed ? "#244e50" : C.tile, fixed ? C.ice : C.white, 2);
+        }
+        g.circle(x,y,20,null,C.grid,2);
+        for (let k = 0; k < 4; k++) {
+          const c = hue(bit(n, k));
+          g.circle(...point(x, y, 20, k), 8, seen && !fixed ? C.grid : c);
+        }
+        if (fixed) g.path([[x-7,y], [x-2,y+5], [x+7,y-5]], C.white, 3);
+        if (testing) {
+          const angle = (passed - n) * step;
+          for (let k = 0; k < 4; k++) g.circle(...point(x,y,20,k + angle), 5, hue(bit(n,k)), C.night, 2);
+        }
+      }
+      ink(g, 194, 372, turn < 1 ? "Beyaz noktayı izle" : g.choice ? "İki çift   ·   1 ↔ 3 ve 2 ↔ 4" : "Tek döngü   ·   1 → 2 → 3 → 4 → 1", 20, C.dim);
+      ink(g, 596, 372, t < 2 / 3 ? "Kaçı aynı kalır?" : Math.floor(passed) + " deneme   ·   " + matches + " sabit", 22, C.sun);
     },
     {
       label: "Dönüş",
       options: ["Bir adım", "İki adım"],
       results: [
-        "Çeyrek dönüş dört konumu tek döngüye bağlar. Renklerin yerinde kalması için dördünün de aynı renk olması gerekir. İki boyama bunu sağlar.",
-        "Yarım dönüş karşılıklı konumları ikişer ikişer değiştirir. Her çift bağımsız renk seçebildiği için dört boyama yerinde kalır.",
+        "Bir adımlık dönüşte beyaz nokta 2’ye gelir. Dört yuva tek döngüde olduğu için sadece tek renkli iki diziliş sabit kalır.",
+        "İki adımlık dönüşte beyaz nokta 3’e gelir. Karşılıklı yuvalar eş renkteyse desen korunur. İki tek renkli ve iki dönüşümlü dizilişle toplam dört olasılık var.",
       ],
     },
   );

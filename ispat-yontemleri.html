@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>İspat Yöntemleri: Doğrudan, Karşıt Ters, Çelişki ve Tümevarım</title><meta name="description" content="Bir şeyin neden her zaman doğru olduğunu göstermenin yolları: doğrudan ispat, karşıt ters, çelişki, durumlara ayırma, varlık, tümevarım ve karşı örnek. İspatı adım adım kur, hatalı ispatın kusurunu bul, iddiaları sayılarla sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>İspat Yöntemleri: Doğrudan, Karşıt Ters, Çelişki ve Tümevarım</title><meta name="description" content="Kenarında tek sayıda hücre olan bir kareyi iki hücrelik taşlarla doldurmayı dene. Karşıt tersin nasıl çalıştığını gör, örneğin nerede bittiğini ve ispatın nerede başladığını araştır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .ip-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ip-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ip-intro h2{font-size:.95rem;margin:0 0 6px}.ip-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ip-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ip-tabs button{flex:1 1 140px;padding:13px 8px;font:inherit;font-size:.84rem;min-height:44px}.ip-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ip-grid>aside.ip-first{order:0}.ip-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:18px;align-items:start}.ip-grid>div,.ip-grid>aside{min-width:0}
@@ -61,7 +61,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </style><link rel="stylesheet" href="shared/workshop-response.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-sayma.js"></script>
-</head><body class="app-page" data-page="ispat-yontemleri"><main class="app-content"><h1>İspat Yöntemleri</h1><p class="hint">Bir örnekte doğru olan her zaman doğru mudur? İspat, bir iddianın sonsuz sayıda durumun hepsinde neden doğru olduğunu birkaç satırda gösterir. Yöntemleri tek tek dene, karışık adımlardan bir ispat kur, hatalı ispatın kusurlu satırını bul ve iddiaları sayılarla sına.</p>
+</head><body class="app-page" data-page="ispat-yontemleri"><main class="app-content"><h1>İspat Yöntemleri</h1><p class="hint">Döşemeyi bu kez 6 × 6 karede dene. <strong>Yöntemler</strong> bölümünde Teorem 2’nin altında 5, 6 ve 7’yi sırayla seç. Sonra hangi adımın her tek sayı için çalıştığını kendi sözlerinle anlat.</p>
 
 <section class="ip-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>Örnek kanıt değildir</h2><p>n² + n + 41 ifadesi n = 0, 1, …, 39 için hep asal sayı verir; n = 40'ta 1681 = 41 · 41 olur. Kırk başarılı deneme, kırk birincinin sonucunu söylemez. İspat ise sonsuz sayıda n'yi aynı anda kapsar.</p></article><article><h2>İspat bir zincirdir</h2><p>Her satır, tanımlardan, kabul edilmiş aksiyomlardan, daha önce kanıtlanmış sonuçlardan ya da önceki satırlardan geçerli bir kuralla çıkar. Tek bir kopuk halka bütün zinciri geçersiz kılar; sonuç doğru olsa bile.</p></article><article><h2>Önce mantık</h2><p>Bu sayfa “ve, veya, ise, değil” bağlaçlarını ve doğruluk tablolarını bildiğini varsayar; onlar <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasında. Burada aynı kuralları matematiksel ispat yazmak için kullanıyoruz.</p></article></section>
 
@@ -108,13 +108,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="ip-two"><div class="ip-field"><label for="dirA">a</label><input id="dirA" type="text" inputmode="numeric" autocomplete="off" value="14"></div><div class="ip-field"><label for="dirB">b</label><input id="dirB" type="text" inputmode="numeric" autocomplete="off" value="36"></div></div>
 <p class="ip-out" id="dirOut" aria-live="polite"></p>
 <div class="ip-field"><label for="dirN">Teorem 2 için n</label><input id="dirN" type="text" inputmode="numeric" autocomplete="off" value="7"></div>
+<div class="ip-row">
+  <button type="button" class="app-btn-ghost" data-parity="5">5 × 5</button>
+  <button type="button" class="app-btn-ghost" data-parity="6">6 × 6</button>
+  <button type="button" class="app-btn-ghost" data-parity="7">7 × 7</button>
+</div>
+<svg id="pairs" viewBox="0 0 240 240" style="display:block;width:100%;max-width:15rem;margin:1rem auto" role="img"></svg>
+<p class="ip-note" id="pairCount" aria-live="polite"></p>
 <p class="ip-out" id="dirSq" aria-live="polite"></p>
 <p class="ip-note">Örnek, ispatın her adımını somut sayılarla gösterir; ama ispat değildir. İspat, k ve m'nin <em>herhangi</em> tam sayı olabileceği genel adımlardır.</p></aside></div></article>
 
 <article class="ip-method" id="m-karsitters"><h2>Karşıt ters ile ispat</h2><p class="ip-shape"><b>Biçim:</b> p ⇒ q yerine ona denk olan ¬q ⇒ ¬p'yi doğrudan kanıtla. Sonucun değili, varsayımın değilinden daha kolay işleniyorsa işe yarar.</p>
 <div class="ip-grid"><div>
 <p class="ip-thm">Teorem 3. Bir n tam sayısı için n² çiftse n çifttir.</p>
-<ol class="ip-proof"><li>Önermenin karşıt tersi: “n çift değilse (tekse) n² çift değildir (tektir).”<em>karşıt ters</em></li><li>Bu tam olarak Teorem 2'dir: n tekse n² tektir.<em>önceki sonuç</em></li><li>p ⇒ q ile ¬q ⇒ ¬p denk olduğundan, n² çiftse n çifttir.<em>denklik</em></li></ol><p class="ip-qed">∎ Doğrudan denemek zordur: n² = 2m'den n'nin çift olduğunu görmek için karekök almak gerekir, karekök ise tam sayılarda kolay işlenmez.</p>
+<ol class="ip-proof"><li>Önermenin karşıt tersi: “n çift değilse (tekse) n² çift değildir (tektir).”<em>karşıt ters</em></li><li>Bu tam olarak Teorem 2'dir: n tekse n² tektir.<em>önceki sonuç</em></li><li>p ⇒ q ile ¬q ⇒ ¬p denk olduğundan, n² çiftse n çifttir.<em>denklik</em></li></ol><p class="ip-qed">∎ Tek bir karoyu nerede bıraktığımız önemli mi? Çiftleri başka türlü kursan da her taş iki hücre kaplar. Hücre sayısı bir çift sayının bir fazlası olduğu için hiçbir tam döşeme mümkün olmaz.</p>
 <div class="ip-card"><h3>Denklik neden geçerli?</h3><p>p ⇒ q yalnız tek bir durumda yanlıştır: p doğru, q yanlış. ¬q ⇒ ¬p de yalnız ¬q doğru, ¬p yanlış iken, yani <em>aynı durumda</em> yanlıştır. Bütün durumlarda aynı değeri alırlar; doğruluk tablosu mantık sayfasındadır. Karşıtı (q ⇒ p) ise ayrı bir iddiadır: burada o da doğru (Teorem 2'nin çift sürümü), ama genelde öyle değildir.</p></div>
 </div><aside class="ip-panel"><h3>Veri ile iddia</h3>
 <div class="ip-table-wrap"><table class="ip-table"><caption>n = 1 … 16 için n ve n²</caption><thead><tr><th scope="col">n</th><th scope="col">n tek/çift</th><th scope="col">n²</th><th scope="col">n² tek/çift</th></tr></thead><tbody id="ctRows"></tbody></table></div>
@@ -691,11 +698,41 @@ function updQuad(){const id=$('qStmt').value,N=+$('qN').value,Q=K.QUADS.find(q=>
   st.textContent=`Önerme ile karşıt tersi aynı ${fmtInt(r.orig.count)} sayıda, karşıtı ile tersi aynı ${fmtInt(r.karsit.count)} sayıda yanlışlanıyor. ${QNOTE[id]}`+(r.orig.count?'':' Karşı örnek bulunmaması tek başına ispat değildir; önermenin her n için doğru olduğunu bu kısa gerekçe gösterir.');}
 
 /* ---------- 2. sekme ---------- */
+function drawPairs(n) {
+  const board = $('pairs'), valid = n >= 1 && n <= 16;
+  board.style.display = valid ? 'block' : 'none';
+  if (!valid) {
+    put('pairCount','Karo çizimini görmek için 1 ile 16 arasında bir tam sayı seç.');
+    return;
+  }
+  const k=Math.floor(n/2), side=224/n, gap=Math.min(2,side/12);
+  const parts=['<rect width="240" height="240" rx="10" fill="#142b39"/>'];
+  function piece(i,j,w,h,c) {
+    const x=8+i*side, y=8+j*side;
+    parts.push(`<rect x="${x+gap}" y="${y+gap}" rx="2" width="${w*side-2*gap}" height="${h*side-2*gap}" fill="${c}"/>`);
+    for (let a=0; a<w; a++) for (let b=0; b<h; b++)
+      parts.push(`<circle cx="${x+(a+.5)*side}" cy="${y+(b+.5)*side}" r="${side*.105}" fill="#142b39"/>`);
+  }
+  for (let j=0; j<n; j++) for (let i=0; i<k; i++) piece(2*i,j,2,1,'#76d6bc');
+  if (n%2) {
+    for (let i=0; i<k; i++) piece(n-1,2*i,1,2,'#f8c06f');
+    piece(n-1,n-1,1,1,'#eb937e');
+  }
+  const description=`${n*k} yatay, ${n%2?k:0} dikey taş. ${n%2?'Köşede bir hücre açık kaldı.':'Bütün hücreler kapandı.'}`;
+  board.innerHTML=parts.join('');
+  board.setAttribute('aria-label',description);
+  put('pairCount',description);
+}
+document.querySelectorAll('[data-parity]').forEach(b => b.addEventListener('click',()=>{
+  $('dirN').value=b.dataset.parity;
+  updDirect();
+}));
 function updDirect(){const a=parseIntIn($('dirA').value,-1e6,1e6),b=parseIntIn($('dirB').value,-1e6,1e6);
   if(a===null||b===null)put('dirOut','a ve b için −1 000 000 ile 1 000 000 arasında birer tam sayı yaz.');
   else if(a%2===0&&b%2===0){const k=a/2,m=b/2;put('dirOut',`a = 2 · ${par(k)}, b = 2 · ${par(m)}. a + b = 2 · (${par(k)} + ${par(m)}) = 2 · ${par(k+m)} = ${fmtInt(a+b)}: çift.`);}
   else put('dirOut',`Varsayım sağlanmıyor: ${a%2?'a':'b'} tek. Teorem yalnız iki çift sayıdan söz eder; burada a + b = ${fmtInt(a+b)} (${(a+b)%2?'tek':'çift'}). Teorem bu durumda bir şey söylemez.`);
   const n=parseIntIn($('dirN').value,-1e6,1e6);
+  drawPairs(n);
   if(n===null)put('dirSq','n için −1 000 000 ile 1 000 000 arasında bir tam sayı yaz.');
   else if(n%2){const k=(n-1)/2;put('dirSq',`n = 2 · ${par(k)} + 1. n² = ${fmtInt(n*n)} = 2 · ${fmtInt(2*k*k+2*k)} + 1: tek.`);}
   else put('dirSq',`n = ${fmtInt(n)} çift; Teorem 2 tek sayılar içindir. (n² = ${fmtInt(n*n)} çifttir; bunu da benzer bir ispat gösterir.)`);}

@@ -5,79 +5,88 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?",
-  "hook": "Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?",
-  "predict": "Dönüş sonunda dört boncuğun kaç farklı boyaması kendisiyle çakışacak?",
+  "tagline": "Dört boncuğu iki renkle boya. Çeyrek turla yarım turda değişmeden kalan desenleri önce gözünle, sonra döngüleri sayarak bul.",
+  "hook": "Kolyenin tokasını çıkar. Şimdi hangi boncuğun ilk sırada olduğunu söyleyebilir misin? Dört boncuğu iki renkle boyamanın 16 yolu var. Kaçı gerçekten ayrı bir kolye?",
+  "predict": "Beyaz noktalı boncuk hangi yuvaya gelecek? İki rengin sırayla dizildiği kolye bu dönüşte ilk görünüşünü koruyacak mı?",
   "transfer": {
     "prompt": "Altı boncuklu bir bileziğin iki boncuğu mavi, dördü beyaz. Bileziği döndürebiliyor ama ters çeviremiyorsun. Kaç farklı desen yapabilirsin?",
     "answer": "Mavi boncuklardan birini başlangıç kabul et ve ötekine en kısa yoldan kaç adımda ulaştığını say. Maviler bitişik, aralarında bir beyaz olacak biçimde ya da tam karşılıklı durabilir. Dönüşler bu üç aralığı birbirine dönüştüremez."
   },
-  "bigIdea": "Her r adımlık dönüşte kendi üstüne gelen etiketli dizileri say. Dönüş konumları OBEB(n, r) gruba ayırır; aynı gruptaki boncukların rengi eşit olmalıdır. Böylece o dönüş için 2 üzeri OBEB(n, r) diziliş sabit kalır. Sayıların ortalaması farklı kolye sayısıdır.",
+  "bigIdea": "Bir dönüşün birbirine bağladığı yuvaları aynı renge boyarsan desen değişmez. Her bağımsız döngü için iki seçim yapabilirsin. Sonra bütün dönüşlerde sabit kalan boyama sayılarını toplayıp dönüş sayısına bölersin.",
   "story": [
-    "Bir tasarımcı iki renkte boncuk seçiyor. Her n boncuklu diziyi masada döndürebiliyor. Döndürülerek çakışan çizimler aynı kolyeyi gösteriyor. Kolyeyi ters çevirmeyi bu deneyde ayrı bir işlem sayıyoruz. Sürgü boncuk sayısını belirliyor.",
-    "Bütün ham dizileri n'ye bölmek, her dizinin n farklı dönmüş görüntüsü olduğunu varsayar. Tek renkli kolye her dönüşte sabittir, düzenli yinelenen bazı desenlerin de az sayıda farklı görüntüsü vardır. Ayna görüntülerini birleştirmek istersen simetri kümesine yansımaları eklemelisin."
+    "Bir kâğıda çember çiz, saat kadranındaki on iki, üç, altı ve dokuz konumlarına birer yuva aç. Üstteki yuvaya sarı, ötekilere turkuaz boncuk koy. Masanın öbür yanındaki arkadaşın sarıyı altta görüyor. İkiniz gördüğünüzü kâğıda geçirseniz iki ayrı çizim çıkar. Masada ise bir kolye var.",
+    "Şimdi sarıların karşılıklı durduğu bir desen kur. Kolyeyi çeyrek tur çevir. Sarılar turkuazların yerine geldi. Bir çeyrek tur daha çevir. Sarılar yine üstte ve altta. Bu kez kâğıttaki işaretleri saklasan başlangıçtan farklı olduğunu anlayamazsın. Beyaz nokta, hangi boncuğu taşıdığını izleyebilmen için çizildi. Renk sayımına katılmıyor.",
+    "Sarı boncuğun bir tane olduğu desende dört, iki sarının karşılıklı durduğu desende iki ayrı görünüş buldun. Tek renkli bir kolye ise her yönden aynı. O hâlde 16 boyamayı eşit büyüklükte gruplara ayıramayız. Her dönüşün hangi boyamaları yerinde bıraktığını sayarak başlayalım."
   ],
   "core": [
     {
       "heading": "Dönüş",
-      "body": "Konumları halka boyunca sabit sayıda adım kaydıran işlem. Her r adımlık dönüşte kendi üstüne gelen etiketli dizileri say. Dönüş konumları OBEB(n, r) gruba ayırır; aynı gruptaki boncukların rengi eşit olmalıdır. Böylece o dönüş için 2 üzeri OBEB(n, r) diziliş sabit kalır. Sayıların ortalaması farklı kolye sayısıdır."
+      "body": "Yuvalar masada sabit dursun. Dört boncuğu saat yönünde birer yer kaydır. İlk yuvadaki boncuk ikinciye, sonuncu da birinciye gelir. İki adımlık dönüşte her biri tam karşısındaki yuvaya gider."
     },
     {
       "heading": "Yörünge",
-      "body": "Bir dizinin izinli dönüşlerle alabileceği farklı görüntüler kümesi. Hiç çevirmemek bütün 16 diziyi sabit bırakır. Bir veya üç adımda yalnız iki tek renkli dizi sabittir. İki adımlık dönüş karşılıklı yerleri eşler ve 2² = 4 diziyi sabit bırakır. Sayılar 16, 2, 4, 2 olur."
+      "body": "Aynı dizilişi döndürerek elde ettiğin farklı görünüşler onun yörüngesidir. Tek sarılı örnekte sarı dört yerde de durabilir. Dört görünüşü de aynı kolyeye ait oldukları için bir grupta toplarsın."
     },
     {
       "heading": "Sabit diziliş",
-      "body": "Seçilen dönüş uygulandıktan sonra aynı etiketli görünümü koruyan diziliş. Sekiz konum bağımsız olarak iki renkten birini alır. Özdeşlik dönüşü 256 dizinin hepsini korur. Bütün ham dizileri n'ye bölmek, her dizinin n farklı dönmüş görüntüsü olduğunu varsayar. Tek renkli kolye her dönüşte sabittir, düzenli yinelenen bazı desenlerin de az sayıda farklı görüntüsü vardır. Ayna görüntülerini birleştirmek istersen simetri kümesine yansımaları eklemelisin."
+      "body": "Tek bir dönüş seç ve bütün yuvaların dönüşten önceki rengiyle sonraki rengini karşılaştır. Her renk yerini koruyorsa diziliş o dönüşte sabittir. Hangi boncuğun oraya geldiği sonucu etkilemez."
+    },
+    {
+      "heading": "Bir döngüye bir renk",
+      "body": "n yuvalı kolyeyi her defasında r adım döndürerek aynı boncuğun uğradığı yerleri izle. Başladığın yere dönünce bir döngüyü tamamladın. Hiç uğramadığın bir yuva varsa oradan devam et. Döngü sayısı n ile r’nin en büyük ortak bölenidir.",
+      "formula": "Sabit diziliş sayısı = 2<sup>EBOB(n, r)</sup>"
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Kolye üzerindeki boncuk sayısı ayarını değiştirince “Dönüşte sabit kalan diziliş sayısı” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Dönüşü seç</a>. Üstteki çizim seçtiğin boncuk sayısı ve dönüş için döngüleri verir. Alttaki panellerden her adımda kaç boyamanın değişmeden kaldığını oku.",
     "experiments": [
       {
         "title": "Kolye üzerindeki boncuk sayısı · 2",
-        "predict": "İki boncukla neden iki yerine üç kolye çıkar?",
-        "do": "“Kolye üzerindeki boncuk sayısı” ayarını 2 olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "0 adım dönüş = 4 / 1 adım dönüş = 2. Sabit kalan dizilişlerin ortalaması 3. Yansımalar birleştirilmedi.",
-        "explain": "İki tek renkli tasarım ve bir karışık tasarım vardır. Karışığın iki sırası dönüşle birleşir."
+        "predict": "İki boncuğun rengi farklıysa yer değiştirince görüntü korunur mu?",
+        "do": "Boncuk sayısını 2 yap. Bir adım seç ve bu örneği sabitle.",
+        "observe": "İki yuvada da A yazıyor. Renkleri eşitleyince iki sabit boyama kalır.",
+        "explain": "Sıfır adımda dört, bir adımda iki boyama sabit. Dönüş başına ortalama üç olduğundan üç ayrı kolye yapabilirsin."
       },
       {
         "title": "Kolye üzerindeki boncuk sayısı · 4",
-        "predict": "Dört boncukta iki adımlık dönüş niçin bir adımlıktan fazla diziyi korur?",
-        "do": "“Kolye üzerindeki boncuk sayısı” ayarını 4 olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "0 adım dönüş = 16 / 1 adım dönüş = 2 / 2 adım dönüş = 4 / 3 adım dönüş = 2. Sabit kalan dizilişlerin ortalaması 6. Yansımalar birleştirilmedi.",
-        "explain": "Karşılıklı boncuk çiftleri ayrı renk seçebilir. Tek adımda ise bütün konumlar birbirine bağlanır."
+        "predict": "Dört boncukta iki adım attığında hangi yuvalar aynı harfi taşıyacak?",
+        "do": "Boncuk sayısını 4 yap. Bir adımı ikiye çıkar. A ve B yuvalarının yerlerini takip et.",
+        "observe": "1 ile 3 aynı, 2 ile 4 aynı harfi alır. Alttaki iki adımlık dönüşün değeri 4 olur.",
+        "explain": "İki harf aynı renge de boyanabilir. Dört boyamadan ikisi tek renkli, ikisi dönüşümlüdür."
       },
       {
         "title": "Kolye üzerindeki boncuk sayısı · 8",
-        "predict": "Sekiz boncukta hiç döndürmeyen işlem kaç diziyi sabit bırakır?",
-        "do": "“Kolye üzerindeki boncuk sayısı” ayarını 8 olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "0 adım dönüş = 256 / 1 adım dönüş = 2 / 2 adım dönüş = 4 / 3 adım dönüş = 2 / 4 adım dönüş = 16 / 5 adım dönüş = 2 / 6 adım dönüş = 4 / 7 adım dönüş = 2. Sabit kalan dizilişlerin ortalaması 36. Yansımalar birleştirilmedi.",
-        "explain": "Sekiz konum bağımsız olarak iki renkten birini alır. Özdeşlik dönüşü 256 dizinin hepsini korur."
+        "predict": "Sekiz boncukta iki adımı dörde çıkarınca kaç bağımsız renk seçebilirsin?",
+        "do": "Boncuk sayısını 8 yap. Önce iki, sonra dört adımlık dönüşü seç.",
+        "observe": "İki adımda iki harf, dört adımda dört harf var. Sabit boyama sayısı 4’ten 16’ya yükselir.",
+        "explain": "İki adımlık dönüş birer yuva atlayarak dolaşır. Dört adımlık dönüşte ise birbirinin karşısındaki yuvalar çift olur."
       }
     ]
   },
   "wow": [
     {
-      "title": "Sabit diziliş",
-      "body": "İki boncukla neden iki yerine üç kolye çıkar? İki tek renkli tasarım ve bir karışık tasarım vardır. Karışığın iki sırası dönüşle birleşir. Sabit kalan dizilişlerin ortalaması 3. Yansımalar birleştirilmedi."
+      "title": "Aynı boncuk mu, aynı renk mi?",
+      "body": "Boncuğa koyduğun beyaz nokta bir yolculuk kaydıdır. Yarım turda yerini değiştirir. Sarılar karşılıklıysa bütün yuvaların rengi yine aynı kalır."
     },
     {
-      "title": "Özdeşlik dönüşü",
-      "body": "Dört boncukta iki adımlık dönüş niçin bir adımlıktan fazla diziyi korur? Karşılıklı boncuk çiftleri ayrı renk seçebilir. Tek adımda ise bütün konumlar birbirine bağlanır. Sabit kalan dizilişlerin ortalaması 6. Yansımalar birleştirilmedi."
+      "title": "Hiç çevirmemek de bir işlem",
+      "body": "Sıfır adımlık dönüşte her boncuk kendi yuvasında kalır. Dört ayrı döngüye renk seçersin. Dört yuvanın 16 boyaması da bu sınamayı geçer."
     },
     {
-      "title": "Burnside sayımı",
-      "body": "Sekiz boncukta hiç döndürmeyen işlem kaç diziyi sabit bırakır? Sekiz konum bağımsız olarak iki renkten birini alır. Özdeşlik dönüşü 256 dizinin hepsini korur. Sabit kalan dizilişlerin ortalaması 36. Yansımalar birleştirilmedi."
+      "title": "Altı kolyeyi elle bul",
+      "body": "Sıfır, bir, üç ya da dört sarı boncuk için birer tasarım var. İki sarı boncuğu yan yana veya karşılıklı koyabilirsin. Bu iki tasarımı da ekleyince altı kolye olur."
     }
   ],
   "worked": {
-    "prompt": "Dört boncukta yalnız dönüşleri eşitleyince kaç kolye vardır?",
+    "title": "Dört yuvada altı kolye",
+    "prompt": "Yalnızca dönüşleri kullanarak çakışan boyamaları aynı kolye say. İki renkle dört yuvadan kaç kolye çıkar?",
     "steps": [
-      "Hiç çevirmemek bütün 16 diziyi sabit bırakır. Bir veya üç adımda yalnız iki tek renkli dizi sabittir.",
-      "İki adımlık dönüş karşılıklı yerleri eşler ve 2² = 4 diziyi sabit bırakır. Sayılar 16, 2, 4, 2 olur."
+      "Hiç çevirmediğinde her boncuğun rengi yerinde kalır. Dört yuvayı bağımsız boyadığın için 16 olasılık var.",
+      "Bir adım bütün yuvaları bağlar. Üç adım da aynı döngüyü ters yönde izler. Her iki dönüşte yalnız iki tek renkli boyama sabittir.",
+      "İki adımda karşılıklı yuvalar eşleşir. İki çifti birbirinden bağımsız boyarsın. 2 × 2 = 4 boyama yerini korur.",
+      "Bir deseni dört ayrı yönden görebiliyorsan her görünüş yalnız sıfır adımda sabittir. İki yönden görebildiğin desense ikişer dönüşte sabittir. Tek renkli deseni dört dönüş de korur. Her kolyeyi toplamda dört kez saydın."
     ],
-    "result": "Toplam 24'ü dört dönüşe bölünce 6 farklı kolye elde edilir."
+    "result": "(16 + 2 + 4 + 2) ÷ 4 = 6 farklı kolye bulursun. Bir adımlık dönüşteki iki sabit diziliş, toplam kolye sayısının yalnızca bir parçasıdır."
   },
   "misconceptions": [
     {
@@ -121,34 +130,34 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
   },
   "quiz": [
     {
-      "question": "Kolye üzerindeki boncuk sayısı → 2. “0 adım dönüş” satırında hangi değeri bulursun?",
+      "question": "Dört yuvada iki renk sırayla dizilmiş. Hangi dönüş boyamayı aynı bırakır?",
       "options": [
-        "4 diziliş",
-        "16 diziliş",
-        "256 diziliş"
+        "İki adım",
+        "Bir adım",
+        "Üç adım"
       ],
       "answer": 0,
-      "explanation": "İki tek renkli tasarım ve bir karışık tasarım vardır. Karışığın iki sırası dönüşle birleşir. Sabit kalan dizilişlerin ortalaması 3. Yansımalar birleştirilmedi."
+      "explanation": "İki adımda her boncuk kendisiyle aynı renkteki karşı boncuğun yerine geçer."
     },
     {
-      "question": "Dönen İki Renkli Kolyeleri Saymak örneğinden hangi yorum çıkarılabilir?",
+      "question": "Dört boncuklu bir kolyenin 16 olası boyamasını neden doğrudan dörde bölemeyiz?",
       "options": [
-        "Tek renkli tasarımın bütün dönüşleri aynı kalır. Dönüş simetrisi arttıkça farklı görüntü sayısı azalabilir.",
-        "Her tasarım n farklı görüntü oluşturur.",
-        "Bir kolye döndürülebiliyorsa aynadaki biçimi de her zaman aynıdır."
+        "Her kolyenin farklı görünüş sayısı aynı değildir.",
+        "Her kolyede iki renk de bulunmalıdır.",
+        "Tek renkli dizilişler her dönüşte değişir."
       ],
       "answer": 0,
-      "explanation": "Tek renkli tasarımın bütün dönüşleri aynı kalır. Dönüş simetrisi arttıkça farklı görüntü sayısı azalabilir. Bütün ham dizileri n'ye bölmek, her dizinin n farklı dönmüş görüntüsü olduğunu varsayar. Tek renkli kolye her dönüşte sabittir, düzenli yinelenen bazı desenlerin de az sayıda farklı görüntüsü vardır. Ayna görüntülerini birleştirmek istersen simetri kümesine yansımaları eklemelisin."
+      "explanation": "Tek renkli boyama tek görünüşlüdür. Bir sarı boncuğun bulunduğu bir kolye dört ayrı yönden çizilebilir."
     },
     {
-      "question": "Kolye üzerindeki boncuk sayısı → 8. “0 adım dönüş” satırında hangi değeri bulursun?",
+      "question": "Sekiz boncuğu dört adım çevirince kaç boyamanın renkleri yerinde kalır?",
       "options": [
-        "4 diziliş",
-        "256 diziliş",
-        "16 diziliş"
+        "4 boyama",
+        "16 boyama",
+        "256 boyama"
       ],
       "answer": 1,
-      "explanation": "Sekiz konum bağımsız olarak iki renkten birini alır. Özdeşlik dönüşü 256 dizinin hepsini korur. Sabit kalan dizilişlerin ortalaması 36. Yansımalar birleştirilmedi."
+      "explanation": "Tam karşıdaki yuvalar eşleşir. Dört çiftin her biri için iki renk seçebildiğinden 2⁴ = 16 bulunur."
     }
   ],
   "next": [
@@ -175,5 +184,17 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
       "note": "Dönüşleri özdeş sayan kolye problemini yansımayı da birleştiren bilezikten ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Bir adım": {
+      "at": 650,
+      "question": "Birinci yuvadan başlayıp sürekli bir adım gidersen neden tek renk seçmen gerekir?",
+      "description": "Beyaz nokta ikinci yuvaya geçti. Dört yuva tek bir döngüde birleşiyor. Dış çemberler yeni renklerle uyuşmuyor."
+    },
+    "İki adım": {
+      "at": 650,
+      "question": "Beyaz nokta üçüncü yuvaya gelince karşılıklı iki çifti nasıl ayrı ayrı boyayabilirsin?",
+      "description": "İki karşılıklı çiftin izleri ayrı. Beyaz nokta altta ama bütün boncukların rengi dış çemberiyle uyuşuyor."
+    }
+  }
 };

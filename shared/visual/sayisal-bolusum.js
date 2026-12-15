@@ -23,65 +23,89 @@
   }
   add(
     "lorenz-egrisi-ve-gini",
-    "Gelir el değiştirince eğri nereye gider?",
-    "Dört kişinin gelirini tek tek say. Sonra soldaki iki kişinin payını eğrinin ortasında ara.",
+    "Yüz pulun gölgesi",
+    "Kişi başına 25 pul düşüyor. İlk iki kişinin elinde kaç pul var? Sağdaki şeklin tam ortasında onların toplamını bul.",
     [
-      [
-        "Payları diz",
-        "En küçük gelir 10, en büyük gelir 40 pul. Dört kişinin toplamı 100. Alt yarı başlangıçta 35 pul alıyor.",
-      ],
-      [
-        "Aktarımı izle",
-        "Sağdaki kişiden ayrılan her pul soldakine gidiyor. Eğrinin ortası bu aktarımın alt yarıya ulaşan kısmını izliyor.",
-      ],
-      [
-        "Köşegene bak",
-        "Toplam gelir değişmediği için eğrinin sağ ucu aynı yerde. Düşük gelirli grubun payı arttıkça eğri eşitlik doğrusuna yaklaşıyor.",
-      ],
+      ["İki kişiyi seç", "Küçükten büyüğe doğru ilerle. İkinci kişiye geldiğinde dört kişiden ikisini saydın. Onların 10 ve 25 pulunu bir araya getir."],
+      ["Bir pulu izle", "En sağdaki yığından bir pul alıp en sola taşı. İkinci kişinin kendi geliri değişmedi. Peki ya eğrinin ortasındaki nokta?"],
+      ["Boşluğu ölç", "Eşit paylaşıma uzanan kesikli çizgiyle eğri arasındaki boyalı alana bak. Hangi aktarımda alan bütünüyle kayboluyor?"],
     ],
     (g, t) => {
-      const max = g.choice ? 15 : 5,
-        u = prog(t),
-        sent = Math.min(max, Math.floor(u * (max + 1))),
-        amounts = [10 + sent, 25, 25, 40 - sent];
-      for (let i = 0; i < 4; i++) {
-        let x = 61 + i * 81;
-        person(g, x + 16, 291, C.dim, 1.1);
-        ink(g, x + 17, 330, amounts[i], 23, i === 0 ? C.ice : C.white);
-        for (let j = 0; j < amounts[i]; j++)
-          token(
-            g,
-            x + (j % 4) * 9,
-            263 - Math.floor(j / 4) * 11,
-            i === 0 ? C.ice : i === 3 ? C.sun : C.sky,
-            4.2,
-          );
-      }
-      if (sent < max && u > 0) {
-        let q = (u * (max + 1)) % 1;
-        token(g, L(323, 73, q), 153 - Math.sin(q * Math.PI) * 71, C.sun, 7);
-      }
-      axis(g, 422, 290, 318, 225);
-      dash(g, 422, 290, 722, 80, C.dim);
-      let sum = 0,
-        pts = [[422, 290]];
+      g.rect(0, 0, 800, 400, C.night);
+      const count = g.choice ? 15 : 5;
+      const moved = count * part(t, 0.28, 0.78);
+      const sent = Math.floor(moved), flying = moved > sent;
+      const amounts = [10 + sent, 25, 25, 40 - sent];
+      const spot = (i, j) => [39 + 93 * i + (j % 5) * 14, 248 - Math.floor(j / 5) * 16];
+      ink(g, 206, 41, "En azdan en çoğa", 24);
+      ink(g, 594, 41, "Birikimli gelir", 24);
+      const cover = 4 * part(t, 0, 0.28);
       amounts.forEach((v, i) => {
-        sum += v;
-        pts.push([422 + (i + 1) * 75, 290 - 2.1 * sum]);
+        const [x] = spot(i, 2);
+        const col = (i < cover || i === 0) ? (i < 2 ? C.ice : C.sun) : C.grid;
+        person(g, x, 285, col, 1.46);
+        ink(g, x, 335, v, 25, i < 2 ? C.ice : C.sun);
+        for (let j = 0; j < v - Number(i === 3 && flying); j++) {
+          const [cx, cy] = spot(i, j);
+          token(g, cx, cy, i === 0 && j >= 10 ? C.sun : col, 6.5);
+        }
       });
-      g.path(pts, C.ice, 4);
-      g.circle(...pts[2], 5, C.sun);
-      ink(g, pts[2][0], pts[2][1] - 15, "%" + (amounts[0] + 25), 22, C.sun);
-      ink(g, 586, 325, "Birikimli nüfus payı", 18);
-      ink(g, 445, 53, "Gelir payı (%)", 18, C.dim, "left");
-      note(g, "Toplam 100 pul", "Aktarılan  " + sent);
+      if (flying) {
+        const [x, y] = spot(3, amounts[3] - 1);
+        const [X, Y] = spot(0, amounts[0]);
+        const q = moved - sent;
+        for (let j = 5; j >= 0; j--) {
+          const f = Math.max(0, q - j * 0.03);
+          g.circle(L(x, X, f), L(y, Y, f) - 86 * 4 * f * (1 - f), 8 - j, j ? "#f9d28c66" : C.sun);
+        }
+      }
+      g.line(34, 351, 195, 351, C.ice, 3);
+      ink(g, 199, 385, sent + " / " + count + " pul ulaştı", 22, C.sun);
+      const X = i => 447 + 75 * i, Y = v => 294 - 2.22 * v;
+      const pts = [[0, 0]];
+      let sum = 0;
+      amounts.forEach((v,i) => pts.push([i + 1, sum += v]));
+      const progress = Math.min(4, cover);
+      const route = pts.slice(0, Math.floor(progress) + 1);
+      const k = route.length - 1;
+      if (progress > k) route.push([progress, pts[k][1] + (progress - k) * amounts[k]]);
+      const projected = route.map(([i, v]) => [X(i), Y(v)]);
+      for (let i = 0; i <= 4; i++) {
+        g.line(X(i), Y(0), X(i), Y(100), C.tile, 1.5);
+        g.line(X(0), Y(i * 25), X(4), Y(i * 25), C.tile, 1.5);
+      }
+      for (const v of [0, 50, 100]) {
+        ink(g, 434, Y(v) + 6, "%" + v, 18, C.dim, "right");
+        ink(g, X(v / 25), 321, "%" + v, 18, C.dim);
+      }
+      if (progress === 4) g.path(projected, null, 0, "#e88f4c9c", true);
+      dash(g, X(0), Y(0), X(4), Y(100), C.dim);
+      if (sent) g.path([0,10,35,60,100].map((v,i) => [X(i),Y(v)]), C.grid, 2);
+      g.path(projected, C.ice, 4);
+      token(g, ...projected.at(-1), C.ice);
+      if (progress >= 2) {
+        const v = amounts[0] + 25;
+        dash(g, X(2), Y(0), X(2), Y(v), C.sun);
+        token(g, X(2), Y(v), C.sun, 8);
+        ink(g, X(2) - 12, Y(v) - 17, "%" + v, 25, C.sun, "right");
+      }
+      if (t > 0.78) {
+        const x = part(t, 0.78, 1) * 4;
+        const i = Math.min(3, Math.floor(x));
+        const v = pts[i][1] + (x - i) * amounts[i];
+        g.line(X(x), Y(25 * x), X(x), Y(v), C.sun, 5);
+        token(g, X(x), Y(v), C.sun, 6);
+      }
+      ink(g, 600, 351, "Nüfus payı", 19, C.dim);
+      const gini = amounts.reduce((s, a, i) => s + a * (2 * i - 3), 0) / 400;
+      ink(g, 598, 385, progress === 4 ? "Gini   " + F(gini, 3) : "İlk iki kişiyi bul", 24, C.ice);
     },
     {
       label: "En yüksek gelirden en düşüğe",
       options: ["5 pul", "15 pul"],
       results: [
-        "Aktarım sonunda paylar 15, 25, 25 ve 35 puldur. Alt yarının payı %35’ten %40’a çıkar ve eğrinin orta noktası köşegene yaklaşır.",
-        "Her kişide 25 pul kalır. Alt yarı toplam gelirin %50’sini alır ve Lorenz eğrisi eşitlik köşegeniyle çakışır.",
+        "Soldaki iki kişi artık 15 + 25 = 40 pul alıyor. Eğrinin orta noktası %40’a yükseldi. Eşitlik çizgisine hâlâ 10 puan var. Gini 0,15 oldu.",
+        "Dört kişiye de 25 pul düştü. İlk iki kişi 50 pulu paylaşıyor. Eğri eşitlik çizgisinin üstüne oturdu. Arada alan kalmadı, Gini sıfıra indi.",
       ],
     },
   );
@@ -316,54 +340,76 @@
   );
   add(
     "buyumeye-katki",
-    "İki atölyenin parçalarını yeniden say",
-    "Yüz parçayı iki atölyeye dağıt. Birinin üretimi artıp diğerininki azalınca toplamı hangi atölye ne kadar oynatır?",
+    "Altı yeni parça kaybı karşılar mı?",
+    "İki atölye aynı parçayı üretiyor. İlkinde 60, ikincisinde 40 parça var. Biri daha çok üretirken öteki yavaşlarsa toplam hangi yöne gider?",
     [
-      [
-        "Başlangıcı say",
-        "Altmış turkuaz parça birinci atölyeden, kırk altın renkli parça ikinciden geliyor.",
-      ],
-      [
-        "Parçaları değiştir",
-        "Birinci atölyenin üretimi %10 büyüyünce altı parça eklenir. İkinci atölye %5 küçülünce iki parça çıkar.",
-      ],
-      [
-        "Katkıları topla",
-        "Toplamdaki değişim +6 ve −2 parçanın toplamıdır. Başlangıç yüz parça olduğu için dört parça toplamda %4 büyüme demektir.",
-      ],
+      ["Önce tabanı bul", "Birinci atölyedeki altı sıranın her birinde on parça var. Üretimi %10 arttığında alttaki yeni sıraya kaç parça gelir?"],
+      ["Kaybı say", "İkinci atölyenin kırk parçasından ayrılanları izle. Kaybın yüzdesini yüz parçaya uygulasaydın neyi yanlış saymış olurdun?"],
+      ["Bire bir eşleştir", "Altta her eksi işaretini bir artıyla eşleştir. Griye dönen çiftleri çıkarınca hangi işaretten kaç tane kalıyor?"],
     ],
     (g, t) => {
-      const u = prog(t);
-      for (let i = 0; i < 100; i++) {
-        const drop = i >= (g.choice ? 92 : 98);
-        let x = 74 + (i % 20) * 32,
-          y = 93 + Math.floor(i / 20) * 37;
-        if (drop) {
-          y += u * 80;
-          x += u * 24;
+      g.rect(0, 0, 800, 400, C.night);
+      const loss = g.choice ? 8 : 2;
+      const arrived = 6 * part(t, 0, 0.34);
+      const left = loss * part(t, 0.34, 0.68);
+      const pairs = Math.min(6, loss) * part(t, 0.68, 0.98);
+      const column = i => 264 + 40 * i;
+      const partAt = (x, y, c) => {
+        g.path([[x-11,y-5],[x-6,y-9],[x+6,y-9],[x+11,y-5],[x+11,y+5],[x+6,y+9],[x-6,y+9],[x-11,y+5]], null, 0, c, true);
+        g.circle(x, y, 4, C.night);
+      };
+      for (const i of [0,1]) {
+        const x = 35 + i * 390, c = i ? C.sun : C.ice;
+        const qty = i ? 40 - Math.floor(left) : 60 + Math.floor(arrived);
+        const rate = i ? (g.choice ? "−%20" : "−%5") : "+%10";
+        ink(g, x, 34, (i + 1) + ". atölye   " + rate, 23, c, "left");
+        ink(g, x + 340, 34, qty + " parça", 23, C.white, "right");
+        g.path([[x,221],[x,73],[x+85,47],[x+85,73],[x+170,47],[x+170,73],[x+255,47],[x+255,73],[x+340,47],[x+340,221]], C.grid, 2, "#1d3744", true);
+        for (let j = 0; j < (i ? 40 : 60); j++) {
+          const slot = 39 - j;
+          const removed = i && slot < left;
+          const X = x + 26 + 32 * (j % 10), Y = 204 - 22 * Math.floor(j / 10);
+          if (removed) {
+            g.circle(X, Y, 7, null, C.red, 2);
+            const q = ease(part(left, slot, slot + 1));
+            if (q < 1) partAt(L(X,column(slot),q), L(Y,311,q), C.red);
+          } else partAt(X, Y, c);
         }
-        g.rect(x, y, 23, 23, i < 60 ? C.ice : drop ? C.red : C.sun);
       }
-      for (let i = 0; i < 6; i++) {
-        let x = 74 + i * 32;
-        g.rect(L(x + 180, x, u), L(322, 279, u), 23, 23, C.ice);
+      ink(g, 45, 276, "Eklenen", 22, C.ice, "left");
+      ink(g, 45, 320, "Eksilen", 22, C.red, "left");
+      for (let j = 0; j < Math.max(6,loss); j++) {
+        const x = column(j);
+        const pair = part(pairs, j, j + 1);
+        for (const i of [0,1]) {
+          if (j >= (i ? loss : 6)) continue;
+          const y = 268 + 43 * i, visible = j < Math.floor(i ? left : arrived);
+          const c = pair === 1 ? C.grid : i ? C.red : C.ice;
+          g.circle(x, y, 15, visible ? c : C.tile, c, 2);
+          if (visible) {
+            g.line(x-7, y, x+7, y, C.night, 3);
+            if (!i) g.line(x, y-7, x, y+7, C.night, 3);
+          }
+        }
+        if (pair > 0) g.line(x, 283, x, 283 + 13 * pair, C.white, 3);
+        if (j < arrived) {
+          const q = ease(part(arrived, j, j + 1));
+          partAt(L(x,61+32*j,q),L(268,243,q),C.ice);
+        }
       }
-      note(g, "60 × %10 = +6", g.choice ? "40 × (−%20) = −8" : "40 × (−%5) = −2");
+      const total = 100 + Math.floor(arrived) - Math.floor(left);
+      ink(g, 680, 271, "Toplam", 21, C.dim);
+      ink(g, 680, 318, total, 42, C.white);
+      g.line(36, 343, 764, 343, C.grid, 1.5);
+      ink(g, 400, 381, t < 0.34 ? "60 parçanın onda biri" : t < 0.68 ? "Kayıp 40 parça üzerinden hesaplanır" :
+        "100 + 6 − " + loss + " = " + total + " parça", 25, t < 0.68 ? C.white : total > 100 ? C.ice : C.red);
     },
     {
       label: "İkinci atölyedeki üretim kaybı",
       options: ["%5", "%20"],
       results: [
-        "İkinci atölyeden iki parça eksilirken birinci atölye altı parça ekler. Toplam üretim 104 olur.",
-        "İkinci atölyeden sekiz parça eksilir. Birinci atölye altı parça eklese de toplam üretim 98’e düşer.",
-      ],
-      captions: [
-        null,
-        [
-          null,
-          "İkinci atölyenin kırk parçasından sekizi ayrılır. Birinci atölyede yine altı parça eklenir.",
-          "Başlangıçtaki yüz parçadan iki parça eksildi. Alt grupların katkıları +6 ve −8 yüzde puandır.",
-        ],
+        "Altı artıdan ikisi birer eksiyle eşleşti. Dört ek parça kaldı. Yeni toplam 66 + 38 = 104, büyüme %4.",
+        "Altı artının hepsi birer eksiyle eşleşti. İki eksik kaldı. Yeni toplam 66 + 32 = 98, küçülme %2.",
       ],
     },
   );
@@ -568,57 +614,75 @@
   );
   add(
     "shapley-ile-maliyet-paylasimi",
-    "Depoya kim önce giriyor?",
-    "İki giriş sırasını aynı anda takip et. Her üyenin payı, iki sırada da getirdiği ek maliyetin ortalamasıdır.",
+    "Aynı depo, iki ayrı sıra",
+    "A ve B kütüphaneleri ortak bir depo kuracak. Her kitap sırtı 10 birim maliyeti temsil ediyor. İkinci gelen, rafın ne kadarını dolduracak?",
     [
-      [
-        "Birinci sıra",
-        "A tek başına 60 birim maliyet getirir. B gelince ortak maliyet 80 olur, B’nin katkısı 20’dir.",
-      ],
-      [
-        "Sırayı ters çevir",
-        "B önce gelirse ilk 40 birimi getirir. A katıldığında kalan 40 birim A’nın marjinal katkısıdır.",
-      ],
-      [
-        "İki izi birleştir",
-        "A için (60 + 40) / 2 = 50, B için (20 + 40) / 2 = 30. İki pay toplamda ortak maliyeti karşılar.",
-      ],
+      ["İlk gelen kim?", "Üst rafta A tek başına 60 birimlik, alt rafta B tek başına 40 birimlik yer kaplıyor. İki rafta da aynı toplamı tamamlayacaksın."],
+      ["Boşluğu tamamla", "A’yı bu kez ikinci sıraya al. Alttaki boşluk için kaç turkuaz kitap daha gerekiyor? A’nın iki satırda kapladığı yerleri karşılaştır."],
+      ["İki sırayı eşitle", "Rafları aynı hizada göstermek için A’nın kitaplarını sola topla. İki ayraç ortada buluştuğunda A’nın ortalama payını okuyabilirsin."],
     ],
     (g, t) => {
-      [
-        [110, [60, g.choice ? 40 : 20], ["A", "B"]],
-        [240, [40, g.choice ? 60 : 40], ["B", "A"]],
-      ].forEach(([y, arr, names], j) => {
-        ink(g, 42, y + 27, names.join("→"), 22, C.white, "left");
-        let x = 160;
-        arr.forEach((v, i) => {
-          const col = names[i] === "A" ? C.ice : C.sun;
-          const q = part(t, i * 0.34 + j * 0.07, i * 0.34 + j * 0.07 + 0.36);
-          g.rect(x, y, v * 6 * q, 42, col);
-          if (q > 0.35) ink(g, x + v * 3 * q, y + 28, names[i] + "  " + v, 22, C.night);
-          x += v * 6;
-        });
-      });
-      note(
-        g,
-        g.choice ? "Ortak depo 100 birim" : "Ortak depo 80 birim",
-        g.choice ? "A  60   ·   B  40" : "A  50   ·   B  30",
-      );
+      g.rect(0, 0, 800, 400, C.night);
+      const cost = g.choice ? 100 : 80;
+      const n = cost / 10, mid = (6 + n - 4) / 2;
+      const start = 163, dx = 48, end = start + n * dx;
+      const bookAt = j => start + dx * j;
+      const sort = ease(part(t, 0.58, 0.77));
+      const meet = ease(part(t, 0.77, 1));
+      ink(g, 36, 38, "Ortak depo   " + cost + " birim", 25, C.white, "left");
+      ink(g, 763, 38, "Bir kitap   ·   10 birim", 21, C.dim, "right");
+      for (let j = 0; j < 2; j++) {
+        const y = 110 + j * 134;
+        ink(g, 84, y + 7, j ? "B → A" : "A → B", 25);
+        g.rect(start-5, y-44, n*dx+10, 92, "#0a1922", C.grid);
+        g.rect(start-11, y+46, n*dx+22, 7, "#9d775b");
+        for (let k = 0; k < n; k++) {
+          const first = k < (j ? 4 : 6);
+          const a = j ? !first : first;
+          const time = first ? part(t, 0, 0.27) : part(t, 0.28, 0.58);
+          const split = j ? 4 : 6;
+          const index = first ? k : k - split;
+          const f = part(time * (first ? split : n - split), index, index + 1);
+          const c = a ? C.ice : C.sun;
+          if (f === 0) continue;
+          const x = bookAt(j ? k + sort * (a ? -4 : n - 4) : k);
+          const lane = j ? Math.min(1, sort * 12, (1 - sort) * 12) : 0;
+          const h = f * (81 - lane * 43);
+          const yy = y + 43 - (a ? 43 * lane : 0);
+          g.rect(x+2, yy-h, dx-4, h, c, C.night, 2);
+          if (f > 0.72) {
+            if (h > 55) for (const v of [8, h-8]) g.line(x+8, yy-v, x+40, yy-v, C.night, 2);
+            ink(g, x+24, yy-h/2+8, a ? "A" : "B", 23, C.night);
+          }
+        }
+        ink(g, 716, y+8, (j ? "B  40" : "A  60"), 22, j ? C.sun : C.ice);
+        if (t >= 0.58) ink(g, 716, y+39, j ? "A  " + (cost-40) : "B  " + (cost-60), 22, j ? C.ice : C.sun);
+      }
+      if (t >= 0.77) {
+        for (const j of [0,1]) {
+          const x = bookAt(j ? n - 4 : 6);
+          const y = j ? 200 : 163;
+          g.line(x, y, L(x, bookAt(mid), meet), L(y, 181, meet), C.white, 3);
+          token(g, L(x, bookAt(mid), meet), L(y, 181, meet), j ? C.ice : C.white, 7);
+        }
+      }
+      if (t < 0.77) ink(g, 400, 363, t < 0.28 ? "İlk sıradaki kütüphane" : t < 0.58 ? "İkinci gelen kalan maliyeti ekler" : "Turkuaz kitapları solda hizala", 23);
+      else {
+        const x = bookAt(mid);
+        g.rect(start, 325, x-start, 50, C.ice);
+        g.rect(x, 325, end-x, 50, C.sun);
+        ink(g, 83, 358, "Pay", 22);
+        ink(g, (start+x)/2, 358, "A   " + mid*10, 24, C.night);
+        ink(g, (x+end)/2, 358, "B   " + (cost-mid*10), 24, C.night);
+        g.line(x, 325, x, 375, C.white, 3);
+      }
     },
     {
       label: "İki üye için ortak depo maliyeti",
       options: ["80 birim", "100 birim"],
       results: [
-        "Birlikte çalışmanın 20 birimlik tasarrufu eşit paylaşılır. A 50, B 30 öder.",
-        "Ortak maliyet tek başlarına ödeyecekleri 60 + 40’a eşittir. Sıra hiçbir üyenin ek maliyetini değiştirmez. A 60, B 40 öder.",
-      ],
-      captions: [
-        null,
-        [
-          "A önce geldiğinde 60 öder. B katılınca 100’e erişmek için 40 daha gerekir.",
-          "B önce gelirse 40 getirir. A’nın katılımıyla 60 daha eklenir.",
-          "İki sıra da aynı maliyet dağılımını verir. A 60, B 40 birim öder.",
-        ],
+        "A’nın iki ek maliyeti 60 ile 40. Ortalamaları 50. B’nin 20 ve 40 biriminin ortalaması 30. Her kütüphane 10 birim tasarruf etti.",
+        "A hangi sırada gelirse gelsin 60, B ise 40 birim ekliyor. Toplam 100 olunca ayrı depolara göre tasarruf kalmıyor.",
       ],
     },
   );

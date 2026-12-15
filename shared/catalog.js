@@ -169,7 +169,7 @@ window.ACELYA_CATALOG = {
   },
   "algoritma-karmasikligi": {
     "title": "Algoritma Karmaşıklığı: Büyüme, NP ve Yaklaşık Çözümler",
-    "tagline": "Bin kat hızlı bir bilgisayar, 2ⁿ adımlık bir aramaya yalnızca on öğe ekler. Büyüme sınıfları, P ve NP, indirgeme ve kanıtlı yaklaşık çözümler: hangi problemin ölçeklendiğini sayarak gör.",
+    "tagline": "Bir eşyayı ekle ya da dışarıda bırak. Dört karardan beşe geçince aday sayısını izle, ardından bütün adayları saymakla bir çözümü doğrulamayı karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -877,7 +877,7 @@ window.ACELYA_CATALOG = {
   },
   "banzhaf-oy-gucu": {
     "title": "Ağırlıklı Oylamada Banzhaf Gücü",
-    "tagline": "Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?",
+    "tagline": "Üç kişilik bir kurulda kabul eşiğini değiştir. Her üyenin gelişiyle oylama sonucunun kaç kez döndüğünü say, sayıları Banzhaf güç payına çevir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -891,7 +891,7 @@ window.ACELYA_CATALOG = {
   },
   "barnsley-egreltiotu": {
     "title": "Barnsley: Rastgele Seçimden Bir Yaprak",
-    "tagline": "Dört matrisle bir eğreltiotu çiz. Alan küçülmesini uzaklık küçülmesinden, ideal şekli ziyaret yoğunluğundan ayır; sonlu örneğin ortalamasını denklemle sınayarak ilerle.",
+    "tagline": "Eğreltiotunu nokta nokta büyüt. Aynı tohumla iki seçim düzenini dene. Dallara düşen noktaları sayarak yaprağın biçimiyle yoğunluğunu karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -908,7 +908,7 @@ window.ACELYA_CATALOG = {
   },
   "base64-bloklari": {
     "title": "Base64 Blokları ve Dolgu",
-    "tagline": "Bir dosyaya bir bayt daha eklemek, metindeki gösterimini her zaman bir karakter mi büyütür?",
+    "tagline": "M ile Man aynı sayıda Base64 karakteri kaplıyor. Sekizli bitleri altışarlı grupla, dolgu işaretlerinin hangi anda ortadan kalktığını gör.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1576,7 +1576,7 @@ window.ACELYA_CATALOG = {
   },
   "buyumeye-katki": {
     "title": "Toplam Büyümede Alt Grupların Katkısı",
-    "tagline": "Bir atölye yüzde on büyürken iki atölyenin toplam üretimi neden yalnız yüzde dört artar?",
+    "tagline": "Altmış ve kırk parçayla başlayan iki atölyenin kazançlarını ve kayıplarını eşleştir. Bir atölyedeki yüzde değişimin toplamı kaç puan oynattığını hesapla.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2194,7 +2194,7 @@ window.ACELYA_CATALOG = {
   },
   "dogrusal-isik-karisimi": {
     "title": "Griyi Işıkta ve sRGB Kodunda Karıştırmak",
-    "tagline": "Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?",
+    "tagline": "Aynı beyaz payını iki yoldan tek piksele indir. Ekran kodlarını ve ışık miktarlarını ayrı ayrı karıştırıp iki griyi karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2208,7 +2208,7 @@ window.ACELYA_CATALOG = {
   },
   "donen-kolyelerde-sayma": {
     "title": "Dönen İki Renkli Kolyeleri Saymak",
-    "tagline": "Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?",
+    "tagline": "Dört boncuğu iki renkle boya. Çeyrek turla yarım turda değişmeden kalan desenleri önce gözünle, sonra döngüleri sayarak bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2452,7 +2452,7 @@ window.ACELYA_CATALOG = {
   },
   "ekonomik-siparis-miktari": {
     "title": "Sipariş Sıklığı ile Stok Maliyetini Dengelemek",
-    "tagline": "Daha seyrek sipariş vermek sipariş giderini düşürürken toplam gideri neden artırabilir?",
+    "tagline": "Kırtasiyenin bir yıllık dosya stokunu izle. Her teslimatta rafı doldur, dosyaların ne hızla tükendiğini ölç ve sipariş gideriyle stok giderini dengele.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2743,7 +2743,7 @@ window.ACELYA_CATALOG = {
   },
   "enigma-makinesi": {
     "title": "Enigma: Her Harften Önce Değişen Yol",
-    "tagline": "Aynı A tuşu neden BDZGO üretir? Rotor adımını elektrik yolundan ayır; çift adımı, halka ayarını ve aynı başlangıçla çözmenin cebirini incele.",
+    "tagline": "Enigma’nın eğitim modelinde iki A’nın izini ayrı ayrı sür. Pencereleri, yansıtıcıyı ve yanan lambayı aynı tuş için adım tablosuyla karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -4587,7 +4587,7 @@ window.ACELYA_CATALOG = {
   },
   "ispat-yontemleri": {
     "title": "İspat Yöntemleri: Örnekten Kesinliğe",
-    "tagline": "Doğrudan ispat, karşıt ters, çelişki, durumlara ayırma, varlık ve tümevarım: her yöntemi bir hesap tezgâhında sayılarla izleyin, karışık adımlardan ispat kurun, hatalı ispatın kopuk halkasını bulun.",
+    "tagline": "Kenarında tek sayıda hücre olan bir kareyi iki hücrelik taşlarla doldurmayı dene. Karşıt tersin nasıl çalıştığını gör, örneğin nerede bittiğini ve ispatın nerede başladığını araştır.",
     "field": "Matematik",
     "level": "Lise",
     "minutes": 45,
@@ -4622,7 +4622,7 @@ window.ACELYA_CATALOG = {
   },
   "julia-fraktali": {
     "title": "Julia: Aynı Kural, Ayrı Kaderler",
-    "tagline": "Bir başlangıç sıfıra yaklaşırken diğeri kaçar. Dolu kümeyi sınırından, bir yörüngeyi bütün dinamik sistemden ayır; kritik noktanın neden özel olduğunu keşfet.",
+    "tagline": "z² − 1 kuralında iki başlangıcı karşılaştır. İlk dönüşü ve ilk kaçışı hesapla. Haritadaki koyu alan ile o alanın sınırının neden farklı sorulara karşılık geldiğini gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5539,7 +5539,7 @@ window.ACELYA_CATALOG = {
   },
   "kritik-yol-ve-bolluk": {
     "title": "Proje Ağında Kritik Yol ve Bolluk",
-    "tagline": "Bir işi bir gün hızlandırmak hangi durumda projenin bitiş tarihini hiç değiştirmez?",
+    "tagline": "Panolar ve aydınlatma aynı anda hazırlanıyor. İki ekibi ortak bir takvimde izle. Hangi gecikmenin serginin açılışını değiştireceğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5903,7 +5903,7 @@ window.ACELYA_CATALOG = {
   },
   "lissajous": {
     "title": "Lissajous: Oran, Faz ve Dolgu",
-    "tagline": "İki dik salınımın çizdiği eğri, frekans oranını kenarlara değme sayısından, fazı ise elipsin kesişimi ile dönüş yönünden okutur. Yarım hertz iki saniyelik bir turdur; irrasyonel oran dikdörtgeni doldurur.",
+    "tagline": "İki dönen kolun gölgeleriyle bir eğri çiz. Yarım sürede hangi kolun başa döndüğünü ve çizimin ne zaman yeniden başladığını keşfet.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5937,7 +5937,7 @@ window.ACELYA_CATALOG = {
   },
   "lorenz-cekici": {
     "title": "Lorenz Çekicisi: Üç Denklemin Garip Kelebeği",
-    "tagline": "Üç denklem, düzensiz iki kanat: faz hacmi birim zamanda 860 bin kat küçülür; seçili deneyde milyarda birlik başlangıç farkı yaklaşık 23 birim zamanda bir mertebesine büyür.",
+    "tagline": "Aynı akışa yandan ve yukarıdan bak. İki başlangıç arasındaki simetrinin neden hiç bozulmadığını üç denklemde ara.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 40,
@@ -5954,7 +5954,7 @@ window.ACELYA_CATALOG = {
   },
   "lorenz-cekici2": {
     "title": "Lorenz: Görüntüden Ölçüme",
-    "tagline": "Bir yörüngeyi farklı açılardan gör, yönlü kesitlerle örnekle ve adımı küçülterek hesabı sına. Faz uzayındaki görüntüyle sayısal kanıt arasındaki mesafeyi ölç.",
+    "tagline": "Lorenz yörüngesini belirli bir yükseklikte yakala. Bir yöndeki geçişleri kâğıda aktarınca karmaşık bir izden hangi desenin çıktığını gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5971,7 +5971,7 @@ window.ACELYA_CATALOG = {
   },
   "lorenz-egrisi-ve-gini": {
     "title": "Lorenz Eğrisi ve Gini Katsayısı",
-    "tagline": "Dört kişinin toplam geliri aynı kalırken eşitliğe yaklaştığımızı eğrinin neresinde görebiliriz?",
+    "tagline": "Yüz pul, dört kişi ve iki ayrı paylaşım. Bir pulu elden ele taşı, alt yarının payını Lorenz eğrisinde bul ve aradaki alanı Gini katsayısıyla ölç.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6070,7 +6070,7 @@ window.ACELYA_CATALOG = {
   },
   "mandelbrot+lorenz": {
     "title": "Harita ve Akış: Kuraldan Yörüngeye",
-    "tagline": "Bir sonraki noktayı veren kuralla anlık değişimi veren kuralı ayır. Kritik başlangıcı, Euler tahminini ve iki tam çözümü gerçek hesaplarla karşılaştır.",
+    "tagline": "Kare alma işlemini bir saatle yan yana koy. Bir dizinin adımlarını, bir akışın belirli anlarda alınan örneklerinden ayır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6087,7 +6087,7 @@ window.ACELYA_CATALOG = {
   },
   "mandelbrot-fraktali": {
     "title": "Mandelbrot: Bir Piksel Ne Kadarını Söyler?",
-    "tagline": "Sıfırın yörüngesini izle; kaçışın neden kanıt, bekleyişin neden yalnız gözlem olduğunu anla. Bir parametre haritasından koruyan aralıklara ve karmaşık dinamiğe geç.",
+    "tagline": "Bir piksel seç ve sıfırın yörüngesini bul. İki adımda tekrarlanan bir sayıyla beşinci adımda kaçan bir sayının haritada bıraktığı izleri karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8216,7 +8216,7 @@ window.ACELYA_CATALOG = {
   },
   "sehir-uzaklik-metrikleri": {
     "title": "Bir Şehirde Üç Ayrı Uzaklık",
-    "tagline": "Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.",
+    "tagline": "Üç sokak doğuda, üç sokak kuzeyde bir buluşma. Kurye, kuş ve oyun taşı aynı hedefe giderken neden üç ayrı uzaklık bulur?",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8279,7 +8279,7 @@ window.ACELYA_CATALOG = {
   },
   "sezar-sifre": {
     "title": "Sezar: Harflerin Saklayamadığı İz",
-    "tagline": "Bir mesajı kaydır, bütün anahtarlarını dene ve değişmeyen izini bul. Modüler aritmetik, Türkçe alfabe ve sonlu örnek olasılığı aynı şifrede buluşuyor.",
+    "tagline": "İki halkayı Y harfinde hizala ve içtekini kaydır. Türkçe ve A–Z alfabelerinde aynı adım sayısının hangi harfe denk geldiğini karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 28,
@@ -8296,7 +8296,7 @@ window.ACELYA_CATALOG = {
   },
   "shapley-ile-maliyet-paylasimi": {
     "title": "Ortak Maliyeti Shapley Değeriyle Paylaşmak",
-    "tagline": "İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?",
+    "tagline": "İki kütüphaneyi ortak depoya iki ayrı sırayla yerleştir. Her birinin eklediği maliyeti say, ilk gelenin avantajını ya da dezavantajını iki sıranın ortalamasıyla gider.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8566,7 +8566,7 @@ window.ACELYA_CATALOG = {
   },
   "siralama-algoritmalari": {
     "title": "Sıralama: Sonucun Sakladığı Bilgi",
-    "tagline": "1, 2, 2 doğru sıralanmış olabilir; peki iki tane 2 yer değiştirdi mi? Kayıt kimlikleriyle kararlılığı, tur sınırlarıyla doğruluğu ve tersliklerle yapılan işi ölç.",
+    "tagline": "İki eş puanlı biletin izini sür. Eklemeli, seçmeli ve kabarcık sıralamalarında aynı sayıları elde edince harflerin de aynı sırada kalıp kalmadığına bak.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -9087,7 +9087,7 @@ window.ACELYA_CATALOG = {
   },
   "tek-sayi-toplam3": {
     "title": "Tek Sayılardan Kareye: Say, Eşle, Kanıtla",
-    "tagline": "Bir kareye eklenen L katmanı neden tek sayıda hücre taşır? Hücreleri dikdörtgene eşle, ardından büyük bir bütçenin tamamlayabildiği kareyi kesin olarak bul.",
+    "tagline": "Bir kareye yeni bir sıra ve sütun ekle. Köşe karosunu iki farklı biçimde say. İlk tek sayıların toplamının neden her seferinde bir kare verdiğini gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9964,7 +9964,7 @@ window.ACELYA_CATALOG = {
   },
   "yol-bulma-algoritmalari": {
     "title": "Yol Bulma: En Kısa Neyin Kısası?",
-    "tagline": "On adımlık yol 46, on iki adımlık yol 12 maliyetli olabilir. BFS, Dijkstra ve A* ile aynı haritada amaç, öncelik ve kanıt arasındaki bağı incele.",
+    "tagline": "Aynı ızgarada adımları ve giriş bedellerini say. İki adım daha uzun bir yolun nasıl 34 birim daha ucuza geldiğini BFS, Dijkstra ve A* ile sına.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 30,

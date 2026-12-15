@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorenz-cekici"] = {
-  "predict": "Başlangıçta x ve y’nin işaretlerini ters çevirsen iz hangi eksene göre yansır?",
+  "moments": {
+    "(0,2; 0,4; 0,6)": {
+      "at": 500,
+      "question": "Turkuaz noktanın yükseklik bilgisini silsen hangi işaretten geri okursun?",
+      "description": "t = 10’da x yaklaşık −6,34, y yaklaşık −4,27. Solda iki noktayı birleştiren doğru yatay. İkisinin de z değeri yaklaşık 27,30."
+    },
+    "(−0,2; −0,4; 0,6)": {
+      "at": 500,
+      "question": "Renkler yer değiştirince sağdaki kesikli çizginin ortası nereye gitti?",
+      "description": "x yaklaşık 6,34 ve y yaklaşık 4,27 oldu. Çizginin ortası hâlâ sarı merkezde. Solda iki işaret yine aynı yükseklikte."
+    }
+  },
+  "predict": "Bir noktayı z ekseninin çevresinde yarım tur döndürüp iki noktayı aynı anda bırakırsan yükseklikleri ne zaman ayrılır?",
   "transfer": {
     "prompt": "Bir Lorenz benzetiminde başlangıçtaki küçük hatalar ortalama her iki saniyede bir iki katına çıkıyor. İlk hata payını sekizde bire indirirsen aynı hata sınırına ulaşmak ne kadar gecikir?",
     "answer": "Hatanın eski başlangıç düzeyine dönmesi için üç kez ikiye katlanması gerekir. Bu da yaklaşık altı saniye kazandırır. Hesap, hata henüz küçükken aynı ortalama büyüme hızının sürdüğü aralık için geçerlidir."
@@ -11,22 +23,22 @@ window.ACELYA_DIGEST["lorenz-cekici"] = {
   level: "Lisans",
   minutes: 40,
   tagline:
-    "Üç denklem, düzensiz iki kanat: faz hacmi birim zamanda 860 bin kat küçülür; seçili deneyde milyarda birlik başlangıç farkı yaklaşık 23 birim zamanda bir mertebesine büyür.",
+    "Aynı akışa yandan ve yukarıdan bak. İki başlangıç arasındaki simetrinin neden hiç bozulmadığını üç denklemde ara.",
   hook:
-    "Her küçük hacmi bir birim zamanda 860 bin kat ezen bir akış düşün: içine bıraktığın her damlanın hacmi hızla sıfıra gider. Yine de tipik bir başlangıçtan çıkan yörünge hiçbir noktaya yerleşmez, hiçbir turu bir öncekini tam yinelemez ve kendini asla kesmez. Hacmi sıfır olan bir kümenin içinde sonsuza dek dolaşan bir eğri nasıl mümkün?",
+    "İki nokta kelebeğin iki ayrı kanadında dönüyor. Birini kâğıtla ört. Ötekinin konumunu biliyorsan gizlediğin noktanın yerini her an bulabilir misin?",
   bigIdea:
-    "Lorenz sistemi hacmi yutar (her küçük hacim e<sup>−(σ+1+β)t</sup> ile büzülür) ama komşu yörüngeleri birbirinden ayırır (λ ≈ 0.9); bu iki etkinin uzlaştığı yer, hacmi sıfır, boyutu yaklaşık 2.06 olan sonsuz katlı bir <strong>garip çekicidir</strong> ve üzerindeki hareket belirlenimci olduğu hâlde uzun vadede öngörülemez.",
+    "Bir noktanın x ve y değerlerini birlikte tersine çevir. Yatay hızların ikisi de işaret değiştirir. Düşey hıza giren xy çarpımıysa aynı kalır. Bu yüzden başta aralarında yarım tur olan iki çözüm, hareket ne kadar düzensiz görünürse görünsün, bu ilişkiyi korur.",
   story: [
-    "Lorenz'in 1961'de 12 değişkenli hava modelinde yaşadığı yuvarlama sürprizi ve ünlü kelebek konuşması <a href=\"cift-sarkac.html\">Çift Sarkaç</a> defterinde anlatılıyor; bu sayfanın hikâyesi ondan sonra gelen, çok daha küçük modelle başlar. 1962'de Barry Saltzman, alttan ısıtılıp üstten soğutulan ince bir akışkan katmanındaki konveksiyonu (Rayleigh–Bénard konveksiyonu) sonlu sayıda Fourier bileşenine indirip ortaya çıkan adi diferansiyel denklemleri bilgisayarda çözüyordu. Bazı çözümlerde üç değişken dışında hepsi zamanla sıfıra sönüyor, kalan üçü ise düzensiz, hiç yinelemeyen dalgalanmalar yapıyordu. Lorenz modeli en baştan bu üç bileşene kesti: <em>x</em> konveksiyon hücresinin dönme hızı, <em>y</em> yükselen ve inen akımlar arasındaki sıcaklık farkı, <em>z</em> düşey sıcaklık dağılımının doğrusallıktan sapması. Sonuç, Mart 1963'te <em>Journal of the Atmospheric Sciences</em>'ta çıkan 12 sayfalık <em>Deterministic Nonperiodic Flow</em> (Belirlenimci Periyodik Olmayan Akış) makalesiydi. Lorenz σ = 10, b = 8/3, r = 28 değerlerini seçti ve (0, 1, 0) noktasından başladı; bugün aynı sayılar ρ ve β harfleriyle yazılıyor. Sayısal hesapları yürütüp çizimleri hazırlayan Ellen Fetter'dı.",
-    "Makale bugün de ders kitabı gibi okunur. Lorenz önce denge noktalarını buldu ve sabit konveksiyonun kararlı kalabileceği eşiği hesapladı: r<sub>c</sub> = σ(σ + b + 3)/(σ − b − 1) = 470/19 ≈ 24.74. Seçtiği r = 28 bu eşiğin biraz üstündeydi: hiçbir denge noktası yakınındaki bütün küçük sapmaları geri çekmiyordu. Sonra her hacmin her yerde aynı hızla büzüldüğünü gösterdi ve bir sayı verdi: denge noktalarından birinin çevresindeki tipik bir tur yaklaşık 0.7 birim zaman sürer, bu sürede her hacim 0.00007'sine iner. Bütün yörüngeler hacmi sıfır olan bir kümeye çekilmeliydi. Küme tek bir yüzey gibi görünüyordu, ama yörüngeler birleşemeyeceği için öyle olamazdı; Lorenz onu “sonsuz bir yüzeyler karmaşası” diye tarif etti. En zarif adımı bir kısaltmaydı: sürekli akışı bırakıp yalnızca z'nin ardışık tepe değerlerini kaydetti ve her tepeyi bir öncekine karşı çizdi. Noktalar sivri uçlu tek bir eğriye dizildi; kendi deyişiyle eğimin büyüklüğü “görünüşe göre her yerde” 1'i aşıyordu. Bu yaklaşık tepe ilişkisi, tek boyutlu bir yineleme modeli kurmayı sağlıyordu. Modelde bir çevrim boyunca eğimlerin çarpımının mutlak değeri 1’i aşarsa çevrim kararsızdır; çizim gerçek akışın bütün periyodik yörüngeleri için kesin kanıt vermez. Sayfanın Lorenz haritası sekmesi bu çizimi 3000 tepeyle yeniden yapar.",
+    "Alttan ısıtılan ince bir sıvı katmanı düşün. Sıvı bir yanda yükselirken öte yanda iner. Kabın arkasına geçersen az önce solda gördüğün yükselişi sağda görürsün. Sıvıya dokunmadın. Bakışını değiştirdiğinde hareketi tarif etmek için kullandığın sayılardan hangilerinin işaretini değiştirmelisin?",
+    "Barry Saltzman 1962’de bu dolaşımı bir dizi bileşene ayırarak hesapladı. Bazı denemelerde üç bileşen dışında hepsi söndü. Edward Lorenz yalnızca bu üçünü tutarak yeni bir soru sordu. Böylesine küçük bir modelde bile akış, belli bir dönemi tekrarlamadan sürebilir mi? Ellen Fetter’ın hesaplayıp çizdiği izler, Lorenz’in 1963’te yayımladığı <em>Deterministic Nonperiodic Flow</em> makalesinde okurun karşısına çıktı. Makaledeki başlangıç (0, 1, 0) idi. Burada simetriyi iki yönden görebilmek için x ile y’nin sıfırdan farklı olduğu bir çift seçtik.",
     "Lorenz'in çizdiği türden kümelere ad 1971'de verildi. David Ruelle ile Floris Takens türbülansın nasıl başladığını tartıştıkları makalede, sönümlü bir sistemin yörüngelerini kendine çeken ama bir nokta, kapalı bir eğri ya da düzgün bir yüzey olmayan kümelere <strong>garip çekici</strong> dediler; Lorenz çekicisi bu adın en ünlü örneği oldu. Aynı denklemler masaya da kondu. MIT'de Willem Malkus ve Louis Howard tabanları delik kovalarla donatılmış, tepesinden su dökülen bir çark kurdular. Su yavaş akarken çark hep aynı yöne döner; akış artınca hızlanır, yavaşlar, durur ve öngörülemez anlarda yön değiştirir. Kovaların çarkın çevresine sürekli dağıldığı ideal bir çarkta açısal hız ile kütle merkezinin iki koordinatı, değişkenler yeniden ölçeklenince tam olarak Lorenz denklemlerine uyar: çarkın yön değiştirmesi, sayfadaki yörüngenin kanat değiştirmesidir. 1975'te Hermann Haken, tek kipli bir lazerin denklemlerinin de aynı biçime indiğini gösterdi.",
     "Çizilen şeklin gerçekten var olduğunu kanıtlamak ise kırk yıla yakın sürdü. Bilgisayar çizimleri kanıt sayılmazdı: kaotik bir yörüngede her küçük hata büyür. Sayfadaki adım yarılama deneyi, belirli başlangıçlarda yaklaşık 30 birim zaman sonra iki sayısal yolun belirgin biçimde ayrıldığını gösterir. Bu süre bütün başlangıçlar için aynı değildir; iki yaklaşık yolun farkı da tek başına gerçek çözüme karşı kesin hata sınırı vermez. 1970'lerin sonunda John Guckenheimer ile Robert Williams, bağımsız olarak da Valentin Afraimovich, Vladimir Bykov ve Leonid Şilnikov, çekicinin nasıl davranması gerektiğini anlatan geometrik bir model kurdular; ama gerçek denklemlerin bu modele uyduğunu kimse gösteremedi. Stephen Smale 1998'de yeni yüzyıl için derlediği 18 problemlik listeye bunu 14. problem olarak koydu. Warwick Tucker ayrıntılı bilgisayar destekli kanıtını 2002'de yayımladı. Kanıt bilgisayar destekliydi ama yuvarlamaya teslim olmadı: <strong>aralık aritmetiği</strong> her sayıyı kesin alt ve üst sınırları olan bir aralık olarak taşıdı; yörüngelerin uzun süre oyalandığı orijin çevresindeki en zor bölge ise normal form kuramının çözümsel kestirimleriyle aşıldı. Sonuç: klasik değerlerde garip çekici gerçekten vardır ve parametrelerdeki küçük değişikliklere dayanıklıdır.",
   ],
   core: [
     {
-      heading: "Isınan bir katman, üç sayı",
+      heading: "Karşı kıyıdan görülen akış",
       body:
-        "Bir tencerede suyu alttan ısıttığında sıcak su yükselir, soğuyan su iner; ısıtma bir eşiği aşınca akışkan düzenli dönen silindirlere, <strong>konveksiyon hücrelerine</strong> bölünür. Lorenz bu hareketi üç sayıya indirdi: <em>x</em> hücrenin dönme hızı (işareti dönme yönü), <em>y</em> yükselen ve inen akımlar arasındaki sıcaklık farkı, <em>z</em> düşey sıcaklık dağılımının düz bir çizgiden sapması. σ (Prandtl sayısı) viskozitenin ısı yayınımına oranıdır: su için yaklaşık 7, hava için 0.7. ρ, ısıtmanın konveksiyon eşiğinin kaç katı olduğunu söyler; β hücrenin en-boy oranından gelir (8/3, en kolay başlayan hücre içindir). Denklemlerin doğrusal olmayan kısmı yalnız iki çarpımdır: −xz ve xy. Dürüst bir not: model gerçek konveksiyonu ancak ρ, 1'e yakınken nicel olarak anlatır; ρ = 28'de gerçek bir akışkan çok daha fazla kip kullanır. Orada incelenen, denklemlerin kendisidir.",
+        "<em>x</em> dolaşımın şiddetini ve yönünü, <em>y</em> iki taraftaki sıcaklık farkını, <em>z</em> ise sıcaklığın yükseklikle değişiminin doğrusal profilden ne kadar saptığını anlatır. Karşı tarafa geçtiğinde ilk iki işaret tersine döner. Düşey profil aynı kalır. Bunu sınamak için üç denkleme −x, −y ve z yaz. Üçüncü satırdaki (−x)(−y) sana ne söylüyor?<br><br>σ, momentum ve ısı yayınım katsayılarının oranı. Isıtmanın konveksiyon eşiğine oranını ρ, hücre geometrisinin etkisini β taşır. Burada σ = 10, ρ = 28 ve β = 8/3. Bu kadar güçlü ısıtmada gerçek akışın ayrıntılarını yakalamak için daha çok bileşen gerekir. İki izin simetrisi, bu üç denklemin bir özelliğidir.",
       formula: "dx/dt = σ(y − x),   dy/dt = x(ρ − z) − y,   dz/dt = xy − βz",
       formulaNote:
         "Değişkenler ve zaman boyutsuzdur (sayfada “birim zaman”). Klasik seçim σ = 10, β = 8/3, ρ = 28; ρ = 1, ısının yalnız iletimle taşındığı durumdan konveksiyona geçiş eşiğidir.",
@@ -66,15 +78,15 @@ window.ACELYA_DIGEST["lorenz-cekici"] = {
   ],
   lab: {
     intro:
-      "Sayfa Lorenz sistemini sabit adımlı dördüncü mertebe Runge–Kutta yöntemiyle (RK4, h = 0.005; ρ = 99.65 gibi büyük değerlerde yarısı) çözer; x, y, z ve zaman boyutsuzdur. Üç sekme var. <strong>Çekici</strong>: yedi hazır deney düğmesi, σ, ρ, β kaydırıcıları ve sayı kutuları, <strong>Başlangıç noktası</strong> menüsü ve <strong>100 birim ileri sar</strong> düğmesi; sahneyi sürükleyerek ya da Görünüm kaydırıcılarıyla döndürürsün. Tablo hacim küçülme hızını ve ⟨z⟩'yi kuramla karşılaştırır; kartlar kanat değiştirme sayısını, denge noktalarının kararlılığını ve bulutun üç üstelini verir. <strong>Kelebek etkisi</strong>: <strong>Sistem</strong> menüsü, <strong>Kopya sayısı N</strong>, <strong>Başlangıç farkı Δ (x'te)</strong> ve <strong>Ayrılma eşiği</strong>; tablo Benettin λ'sını ve ayrılma zamanını öngörü ufkuyla karşılaştırır. <strong>Lorenz haritası ve çatallanma</strong>: ardışık z tepelerinin haritası ve arka planda hesaplanan 400 sütunluk ρ taraması (<strong>Tarama aralığı</strong>, <strong>Tarama biçimi</strong>); taramaya tıklamak haritanın ρ'sunu seçer. Yörünge yalnız dört işlemle hesaplandığından aynı ayarlar her tarayıcıda aynı yolu verir. Çekici sekmesi sayfa açılır açılmaz saniyede 1 birim zaman hızla koşmaya başlar; deneylerde bu yüzden önce hazır düğmeye ya da <strong>Baştan başlat</strong>'a basıp t = 0'dan başla. Her sekmenin <strong>Sıfırla</strong> düğmesi varsayılanlara döndürür; ilk iki sekmede <kbd>Boşluk</kbd> duraklatır, <kbd>R</kbd> baştan başlatır (haritada yeniden hesaplar).",
+      "<strong>Önce tek kanadı izle.</strong> İlk izi seç ve t = 10 çevresinde dur. Yüksekliği yazdıktan sonra eş izi aç. Aynı anda x ve y’nin nerede olacağını tahmin et. Ardından iki denemenin yalnızca birinde başlangıcı biraz değiştir.",
     experiments: [
       {
         title: "Ortalama yükseklik neden 27 değil?",
         predict:
-          "Yörünge iki kanatta, yüksekliği ρ − 1 = 27 olan C₊ ve C₋ noktalarının çevresinde dolanıyor. Uzun sürede z'nin zaman ortalaması ⟨z⟩ 27'ye mi yerleşir, daha büyük mü olur, daha küçük mü?",
+          "İki denge noktası da z = 27 düzleminde. Yörünge bu noktaların çevresinde dönerken 27’nin üstünde ve altında ne kadar zaman geçiriyor? Ortalama yükseklik hangi tarafta kalır?",
         do: "Çekici sekmesinde <strong>Lorenz 1963: ρ = 28</strong> düğmesine bas (başlangıç (0, 1, 0), t = 0), hemen <strong>Duraklat</strong>'a bas, sonra <strong>100 birim ileri sar</strong> düğmesine iki kez bas. Tablodaki ⟨z⟩ ve hacim küçülme hızı satırlarını, Özdeşlik kartını, kanat değiştirme sayısını ve bulutun üç üstelini oku.",
         observe:
-          "t ≈ 200'de ⟨z⟩ ≈ 23.67 ± 0.09, Kuram 27.00 (C±), Fark yaklaşık −12 %; son basamak, Duraklat'a bastığın ana göre birkaç yüzde birlik oynar. Özdeşlik kartı ⟨x²⟩/β ve ⟨xy⟩/β için de 23.6–23.7 gösterir; kanat yaklaşık 100 kez değişmiştir. Hacim satırında Ölçülen −13.6667, Kuram −13.6667, Fark bağıl +5×10⁻⁷; üç üstel yaklaşık 0.81, 0.02 ve −14.50, toplamları yine −13.6667. Durum satırı ayrıca adımı yarıya indirilmiş ikiz hesabın bu yoldan t = 30.9'da ayrıldığını yazar.",
+          "t ≈ 200’de zaman ortalaması yaklaşık 23,7 olur. Denge yüksekliği 27 ile aradaki fark yaklaşık %12. Özdeşlik kartında ⟨x²⟩/β ve ⟨xy⟩/β değerlerini de oku. Onlar da 23,6 ile 23,7 arasında. Üç üstelin toplamını hacmin küçülme hızıyla karşılaştır. İkisi de yaklaşık −13,67 verir.",
         explain:
           "Sınırlı bir niceliğin türevinin uzun süreli ortalaması sıfıra gider. Ortalamaların limitleri varsa ż = xy − βz ve d(x²)/dt = 2σ(xy − x²), ⟨xy⟩ = β⟨z⟩ = ⟨x²⟩ verir; sonlu sürede uç terimleri kalır. 27, C±'nın yüksekliğidir, her yolun ortalaması değildir. Tek tek üstel kestirimleri değişebilir; toplamları ıraksamayla karşılaştırılır. İkiz yolların ayrılması noktasal tahmine uyarıdır. İstatistikler daha kararlı olabilir, fakat süre ve adım denetimi gerekir.",
       },
@@ -112,9 +124,9 @@ window.ACELYA_DIGEST["lorenz-cekici"] = {
   },
   wow: [
     {
-      title: "Hacmi sıfır, boyutu 2.06",
+      title: "Bir noktanın yerini bilmek ne zaman yeter?",
       body:
-        "Çekici ne bir yüzeydir ne bir hacim. Üç Lyapunov üstelinden (0.9056, 0, −14.5723) Kaplan–Yorke formülüyle boyut 2 + 0.9056/14.5723 ≈ 2.06 çıkar. Peter Grassberger ve Itamar Procaccia 1983'te yalnızca yörüngenin noktaları arasındaki uzaklıkları sayarak çekicinin “korelasyon boyutunu” 2.05 ± 0.01 ölçtü. İki bağımsız yöntem aynı şeyi söylüyor: kanatlar, aralarına hep yeni katlar sığan sonsuz ince bir deste gibidir. 2'yi aşan o 0.06, bu sonsuz katlanmanın imzasıdır.",
+        "İlk noktayı tam olarak biliyorsan eşinin x ve y işaretlerini ters çevirerek ikinciyi bulursun. Şimdi yalnız ilk noktanın x değerine milyarda bir ekle. İki başlangıç arasındaki eşitlik artık kesin değil. Bu küçük farkın büyümesini ikiz yörünge deneyinde izleyebilirsin.",
     },
     {
       title: "Isıtmayı artır, düzen geri döner",
@@ -130,7 +142,7 @@ window.ACELYA_DIGEST["lorenz-cekici"] = {
   worked: {
     title: "C± noktalarının kararlılığı: ρ = 28'de Jacobi matrisi",
     prompt:
-      "σ = 10, β = 8/3, ρ = 28 için Lorenz sisteminin denge noktalarını bul, C₊'daki Jacobi matrisini yaz, karakteristik polinomu kur ve özdeğerleri hesapla. C₊'nın yanından başlayan bir yörünge ne yapar? Sonucu C±'nın kararlılığını yitirdiği ρ<sub>H</sub> ile ve sayfanın kartlarıyla karşılaştır. (Nicelikler boyutsuzdur; özdeğerlerin birimi 1/birim zaman.)",
+      "Akış bir noktada durabilir mi? σ = 10, β = 8/3 ve ρ = 28 için üç hızı birden sıfırlayan durumları bul. C₊ çevresinde küçük bir sapmayı izleyecek Jacobi matrisini, karakteristik polinomu ve özdeğerleri çıkar. Sonucu kararlılık eşiği ρ<sub>H</sub> ve deneydeki ölçümlerle karşılaştır. Zaman ve durum değişkenleri boyutsuzdur.",
     steps: [
       "Dengede ẋ = ẏ = ż = 0. İlkinden y = x, üçüncüsünden z = x²/β; ikincisi x(ρ − 1 − z) = 0 olur. x = 0 orijini verir; öbür çözüm z = ρ − 1 = 27 ve x² = β(ρ − 1) = (8/3)·27 = 72, yani x = ±√72 = ±8.4853. C± = (±8.4853, ±8.4853, 27).",
       "Jacobi matrisinin satırları (−σ, σ, 0), (ρ − z, −1, −x), (y, x, −β)'dır. C₊'da ρ − z = 1 ve x = y = 8.4853: satırlar (−10, 10, 0), (1, −1, −8.4853), (8.4853, 8.4853, −2.6667). İzi −13.6667, yani akışın ıraksaması; özdeğerlerin toplamı da bu olmalı.",

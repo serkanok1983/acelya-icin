@@ -5,79 +5,89 @@ window.ACELYA_DIGEST["sehir-uzaklik-metrikleri"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.",
-  "hook": "Aynı başlangıç ve hedef için üç farklı uzaklık doğru olabilir mi? Hangi hareketlere izin verildiğini önce belirle.",
-  "predict": "Çapraz adıma izin verirsen hedefe en az kaç adımda ulaşırsın?",
+  "tagline": "Üç sokak doğuda, üç sokak kuzeyde bir buluşma. Kurye, kuş ve oyun taşı aynı hedefe giderken neden üç ayrı uzaklık bulur?",
+  "hook": "Kuş ile oyun taşı aynı çizgiyi izliyor. Biri 4,24 birim yol alıyor, öteki üç hamlede varıyor. Aynı çizgiden iki farklı sayı nasıl çıkıyor?",
+  "predict": "Üçüncü çapraz hamle bittiğinde oyun taşı hedefin neresinde olacak? Oradan kaç hamle daha gerekir?",
   "transfer": {
     "prompt": "Kareli bir kentte iki kafe var. Biri bulunduğun yerin 5 sokak doğusunda, öteki 3 sokak doğu ve 3 sokak kuzeyinde. Kuş uçuşu en yakın kafe, sokakları izlediğinde de en yakın mı?",
     "answer": "Sokak aralıkları eşitse ikinci kafeye kuş uçuşu uzaklık yaklaşık 4,24 birimdir. Yatay ve düşey sokakları izlemen gerektiğindeyse aynı yol 6 birime çıkar. İlk kafeye doğrudan 5 birimde yürüyebildiğin için tercih sırası değişir."
   },
-  "bigIdea": "Manhattan uzaklığı bileşen büyüklüklerinin toplamı, Öklid uzaklığı kareler toplamının karekökü, Çebişev uzaklığı bileşen büyüklüklerinin en büyüğüdür. Sonuncuda çapraz adımın maliyeti yatay adımla aynıdır.",
+  "bigIdea": "Uzaklığı ölçmeden önce bir hareketin bedelini seç. Sokakları yürürken iki yöndeki farkları toplarsın. Düz uçuşta dik üçgenin uzun kenarını ölçersin. Her çapraz bir hamle sayılıyorsa iki farkın büyüğü kadar hamle yeter.",
   "story": [
-    "Düzlemde başlangıcı (0, 0), hedefi (x, 3) işaretle. Bir kurye yalnız dik sokaklardan yürüyebiliyor, bir kuş doğrudan uçuyor, bir oyun taşı ise bir adımda iki koordinatı birden birer birim değiştirebiliyor. Her model kendi yol maliyetini sayıyor.",
-    "Gerçek şehirde çıkmaz sokaklar, engeller ve hız farkları bulunabilir. Buradaki bağıntılar boş ve düzenli bir düzlem varsayar. Çapraz geçişe izin vermek tek başına maliyeti tanımlamaz; çaprazın bir adım mı yoksa √2 birim mi sayıldığı da gerekir."
+    "Bir şehir haritasını masaya yay. Evinin üç sokak doğusuna, üç sokak kuzeyine kırmızı bir nokta koy. Bir arkadaşın orada seni bekliyor. Mahalledeki her sokak aralığı yüz metre. Kurye üç sokak doğuya gidiyor, köşeyi dönüp üç sokak daha yürüyor. Toplam altı yüz metre.",
+    "Bir kuş kestirmeden gidiyor. Onun gölgesinin izini bir iple birleştirirsen ip yaklaşık 424 metre gelir. Şimdi evinin üstüne bir oyun taşı koy. Tek hamlede komşu kavşaklara, çaprazdakilere bile gidebiliyor. Üç çapraz hamle yap. Taş kuşun gölgesini izlediği hâlde elin yalnızca üç kez kıpırdadı.",
+    "Arkadaşın buluşma yerini iki sokak daha doğuya taşıyor. Kurye iki yüz metre daha yürür. Kuş da tam iki yüz metre fazla uçar mı? Haritalardaki kırmızı hedefleri sırayla seç. Önce uçuş çizgisinin eğimine, sonra uzunluğuna bak."
   ],
   "core": [
     {
       "heading": "Metrik",
-      "body": "İki nokta arasında negatif olmayan, simetrik ve üçgen eşitsizliğini sağlayan uzaklık kuralı; sıfır ancak aynı noktada elde edilir. Manhattan uzaklığı bileşen büyüklüklerinin toplamı, Öklid uzaklığı kareler toplamının karekökü, Çebişev uzaklığı bileşen büyüklüklerinin en büyüğüdür. Sonuncuda çapraz adımın maliyeti yatay adımla aynıdır."
+      "body": "İki nokta arasındaki uzaklığı hesaplayan bir kural düşün. Değeri eksi olamaz, ancak iki nokta aynıysa sıfırdır. Noktaların sırasını değiştirince aynı sonucu verir. Üçüncü bir noktaya uğrayarak bu uzaklığı kısaltamazsın. Bu dört koşulu sağlayan kurala metrik denir."
     },
     {
-      "heading": "Manhattan uzaklığı",
-      "body": "Eksen yönlerindeki mutlak koordinat farklarının toplamı. Yalnız dik sokaklarda dört doğu ve üç kuzey adımı gerekir, toplam yedi. Kuş için kareler toplamı 16 + 9 = 25 ve doğrusal mesafe 5'tir. Oyun taşı üç çapraz ve bir yatay adım kullanır."
+      "heading": "Kuryenin hesabı",
+      "body": "Doğuda x, kuzeyde y sokak varsa kuryenin bu iki farkı da kapatması gerekir. Her adım yalnız bir farkı bir azaltır. Geri dönmeden hedefe ulaşan bütün sokak yolları aynı uzunluktadır.",
+      "formula": "Manhattan uzaklığı = |x| + |y|"
     },
     {
-      "heading": "Öklid uzaklığı",
-      "body": "Dik koordinat farklarının kareleri toplamının karekökü. Manhattan 11, Çebişev 8 verir. Öklid uzaklığı √73 olarak ikisinin arasındadır. Gerçek şehirde çıkmaz sokaklar, engeller ve hız farkları bulunabilir. Buradaki bağıntılar boş ve düzenli bir düzlem varsayar. Çapraz geçişe izin vermek tek başına maliyeti tanımlamaz; çaprazın bir adım mı yoksa √2 birim mi sayıldığı da gerekir."
+      "heading": "Kuşun hesabı",
+      "body": "Aynı düzlemde iki konumdaki yükseklik farkını sıfır kabul et. Kuryenin köşede birleşen iki yolu dik üçgenin dik kenarlarıdır. Doğruca hedefe uçan kuş hipotenüsü izler. Pisagor bağıntısı bu uzunluğu verir.",
+      "formula": "Öklid uzaklığı = √(x² + y²)"
+    },
+    {
+      "heading": "Taşın hesabı",
+      "body": "Bir hamlede doğu ve kuzey farkları en fazla birer azalır. Büyük farkı kapatmak için en az o kadar hamle gerekir. Önce küçük fark bitene kadar çapraz git, sonra düz ilerle. Böylece alt sınıra tam ulaşırsın.",
+      "formula": "Çebişev uzaklığı = max(|x|, |y|)"
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Hedefin doğu koordinatı ayarını değiştirince “Uzaklık (birim)” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Haritayı aç</a>. Üç sokaklık kuzey farkını sabit tut. Doğu farkını değiştirirken kuşun uçuşunu ve oyun taşının kaç kavşakta durduğunu karşılaştır.",
     "experiments": [
       {
         "title": "Hedefin doğu koordinatı · 0",
-        "predict": "Doğu farkı sıfırken üç uzaklık neden eşittir?",
-        "do": "“Hedefin doğu koordinatı” ayarını 0 olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "Manhattan = 3 / Öklid = 3 / Çebişev = 3. Başlangıç (0, 0), hedef (0, 3). Yatay fark 0, düşey fark 3 birim.",
-        "explain": "Yalnız kuzey boyunca üç birim ilerlenir; çapraz adım veya kestirme kazanç sağlamaz."
+        "predict": "Doğu farkını sıfırlarsan hangi yollar çakışır?",
+        "do": "Sürgüyü 0’a getir. Bu haritayı karşılaştırma için sabitle.",
+        "observe": "Üç yol da kuzeye gidiyor. Üç birimlik sokak, üç birimlik uçuş ve üç hamle aynı iz üzerinde.",
+        "explain": "Doğu farkı yokken çapraz gitmek kuzey farkını daha hızlı kapatamaz."
       },
       {
         "title": "Hedefin doğu koordinatı · 3",
-        "predict": "Hedef (3, 3) olursa oyun taşı ile yaya arasındaki fark nedir?",
-        "do": "“Hedefin doğu koordinatı” ayarını 3 olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "Manhattan = 6 / Öklid = 4,242641 / Çebişev = 3. Başlangıç (0, 0), hedef (3, 3). Yatay fark 3, düşey fark 3 birim.",
-        "explain": "Oyun taşı üç çapraz adım kullanırken yaya altı dik adım atar."
+        "predict": "Hedefi sağa üç sokak kaydırırsan taşın hamle sayısı değişecek mi?",
+        "do": "Hedef (3, 3) düğmesine dokun. Sabit örnekte doğu farkı sıfır olsun.",
+        "observe": "Uçuş yaklaşık 4,24 birime, sokak yolu 6 birime çıktı. Oyun taşı yine üç hamle yaptı.",
+        "explain": "Üç kuzey hamlesinin her birine doğu yönünde bir hareket ekleyebilirsin. Çaprazların katkısı burada görülür."
       },
       {
         "title": "Hedefin doğu koordinatı · 8",
-        "predict": "Doğu farkı sekize çıktığında en büyük ve en küçük ölçü hangileridir?",
-        "do": "“Hedefin doğu koordinatı” ayarını 8 olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "Manhattan = 11 / Öklid = 8,544004 / Çebişev = 8. Başlangıç (0, 0), hedef (8, 3). Yatay fark 8, düşey fark 3 birim.",
-        "explain": "Manhattan 11, Çebişev 8 verir. Öklid uzaklığı √73 olarak ikisinin arasındadır."
+        "predict": "Doğuda sekiz sokak varsa taşın kaç hamlesi düz olacak?",
+        "do": "Hedef (3, 3) konumunu sabitle. Sürgüyü 8’e getirip işaretli kavşakları say.",
+        "observe": "Üç çaprazdan sonra beş düz hamle kalır. Kuş yaklaşık 8,54 birim, kurye 11 birim yol alır.",
+        "explain": "Kuzey farkı ilk üç hamlede kapanır. Doğu yönünde kalan beş birim için her hamlede bir birim kazanırsın."
       }
     ]
   },
   "wow": [
     {
-      "title": "Öklid uzaklığı",
-      "body": "Doğu farkı sıfırken üç uzaklık neden eşittir? Yalnız kuzey boyunca üç birim ilerlenir; çapraz adım veya kestirme kazanç sağlamaz. Başlangıç (0, 0), hedef (0, 3). Yatay fark 0, düşey fark 3 birim."
+      "title": "Aynı yolun iki sayısı",
+      "body": "Hedef (3, 3) iken kuş ile taşın izleri üst üste gelir. Üç çapraz hamlenin her biri √2 birim uzunluktadır. Toplam 3√2 birim yol alınır."
     },
     {
-      "title": "Çebişev uzaklığı",
-      "body": "Hedef (3, 3) olursa oyun taşı ile yaya arasındaki fark nedir? Oyun taşı üç çapraz adım kullanırken yaya altı dik adım atar. Başlangıç (0, 0), hedef (3, 3). Yatay fark 3, düşey fark 3 birim."
+      "title": "Kaç kestirme var?",
+      "body": "Üç doğu ve üç kuzey adımını altı yere yerleştir. Doğu adımlarının yerleri için 20 seçim yapabilirsin. Kurye en kısa 20 ayrı sokak yolundan birini izliyor."
     },
     {
-      "title": "Adım maliyeti",
-      "body": "Doğu farkı sekize çıktığında en büyük ve en küçük ölçü hangileridir? Manhattan 11, Çebişev 8 verir. Öklid uzaklığı √73 olarak ikisinin arasındadır. Başlangıç (0, 0), hedef (8, 3). Yatay fark 8, düşey fark 3 birim."
+      "title": "Yol uzar, hamle sayısı kalır",
+      "body": "Hedefi (0, 3) konumundan (2, 3) konumuna taşı. İki yukarı adımı iki çapraza çevirebilirsin. Kuşun yolu uzar, oyun taşına yine üç hamle yeter."
     }
   ],
   "worked": {
-    "prompt": "Hedef (4, 3) için üç uzaklık ne çıkar?",
+    "title": "Üç, dört, beş ve bir hamle hesabı",
+    "prompt": "Bir arkadaşın dört sokak doğuda, üç sokak kuzeyde. Sokak aralıkları 100 metre. Kurye kaç metre yürür, kuş kaç metre uçar, oyun taşı kaç hamlede varır?",
     "steps": [
-      "Yalnız dik sokaklarda dört doğu ve üç kuzey adımı gerekir, toplam yedi.",
-      "Kuş için kareler toplamı 16 + 9 = 25 ve doğrusal mesafe 5'tir. Oyun taşı üç çapraz ve bir yatay adım kullanır."
+      "Dört doğu ve üç kuzey adımı için yedi sokak aralığı gerekir. 7 × 100 = 700 metre.",
+      "Düz uzaklık √(4² + 3²) = 5 sokak aralığıdır. Kuş 500 metre uçar.",
+      "Üç çapraz, ardından bir sağ hamle yap. Dört birimlik doğu farkı, üç hamlede kapatılamaz."
     ],
-    "result": "Üç model sırasıyla 7, 5 ve 4 birim verir. Her cevap kendi izinli hareketleriyle denetlenebilir."
+    "result": "Kurye 700 metre yürür, kuş 500 metre uçar. Oyun taşının en iyi sonucu dört hamledir. Aynı rotada yürünebilseydi yol (3√2 + 1) × 100 ≈ 524 metre olurdu."
   },
   "misconceptions": [
     {
@@ -116,39 +126,40 @@ window.ACELYA_DIGEST["sehir-uzaklik-metrikleri"] = {
     "topics": [
       "Metrik",
       "Manhattan uzaklığı",
-      "Öklid uzaklığı"
+      "Öklid uzaklığı",
+      "Çebişev uzaklığı"
     ]
   },
   "quiz": [
     {
-      "question": "Hedefin doğu koordinatı → 0. “Manhattan” satırında hangi değeri bulursun?",
+      "question": "Hedefi (0, 3) konumuna koyduğunda üç sonucun da 3 çıkmasını hangi gözlem açıklar?",
       "options": [
+        "Kuşun uçuşu hep üç birimdir.",
+        "Tek bir yönü izlemek hedefe ulaşmaya yeter.",
+        "Kurye de çapraz gidebilir."
+      ],
+      "answer": 1,
+      "explanation": "Üç sokak kuzeye gidildiğinde doğu farkı zaten sıfırdır. Sokak boyunca ilerlemek düz uçuşla çakışır."
+    },
+    {
+      "question": "Hedef (3, 3). Her çaprazın maliyetini 1 yerine 2 yaparsan aynı üç çaprazın toplam bedeli kaç olur?",
+      "options": [
+        "3 birim",
         "6 birim",
-        "3 birim",
-        "11 birim"
+        "9 birim"
       ],
       "answer": 1,
-      "explanation": "Yalnız kuzey boyunca üç birim ilerlenir; çapraz adım veya kestirme kazanç sağlamaz. Başlangıç (0, 0), hedef (0, 3). Yatay fark 0, düşey fark 3 birim."
+      "explanation": "Üç çaprazın her birine iki yazarsan toplam bedel altıdır. Altı düz hamle de aynı bedele gelir."
     },
     {
-      "question": "Bir Şehirde Üç Ayrı Uzaklık örneğinden hangi yorum çıkarılabilir?",
+      "question": "Şimdi hedef (8, 3). Kuşun uçtuğu doğru kaç birim uzunluğundadır?",
       "options": [
-        "Üç sayıdan en küçüğü doğrudan fiziksel yol uzunluğudur.",
-        "Çebişev modeli çapraz adımı bir sayar. Fiziksel doğru parçası uzunluğu hesaplandığında düzlemde Öklid uzaklığı kullanılır.",
-        "Çapraz geçişe izin verilen her oyunda aynı uzaklık geçerlidir."
-      ],
-      "answer": 1,
-      "explanation": "Çebişev modeli çapraz adımı bir sayar. Fiziksel doğru parçası uzunluğu hesaplandığında düzlemde Öklid uzaklığı kullanılır. Gerçek şehirde çıkmaz sokaklar, engeller ve hız farkları bulunabilir. Buradaki bağıntılar boş ve düzenli bir düzlem varsayar. Çapraz geçişe izin vermek tek başına maliyeti tanımlamaz; çaprazın bir adım mı yoksa √2 birim mi sayıldığı da gerekir."
-    },
-    {
-      "question": "Hedefin doğu koordinatı → 8. “Öklid” satırında hangi değeri bulursun?",
-      "options": [
-        "3 birim",
-        "4,242641 birim",
-        "8,544004 birim"
+        "8 birim",
+        "11 birim",
+        "√73 birim"
       ],
       "answer": 2,
-      "explanation": "Manhattan 11, Çebişev 8 verir. Öklid uzaklığı √73 olarak ikisinin arasındadır. Başlangıç (0, 0), hedef (8, 3). Yatay fark 8, düşey fark 3 birim."
+      "explanation": "Dik kenarlar 8 ve 3 olduğundan hipotenüsün karesi 64 + 9 = 73 eder."
     }
   ],
   "next": [
@@ -175,5 +186,17 @@ window.ACELYA_DIGEST["sehir-uzaklik-metrikleri"] = {
       "note": "En büyük mutlak koordinat farkına dayalı Çebişev uzaklığını tanımlar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "(3, 3)": {
+      "at": 900,
+      "question": "Üçüncü hamlenin sonunda mavi taş hangi kavşağa inecek?",
+      "description": "Taş üçüncü çaprazı geçiyor. Bu çizgi kuşun altın renkli uçuş çizgisiyle çakışıyor."
+    },
+    "(5, 3)": {
+      "at": 867,
+      "question": "Üç çapraz bittiğinde taş ile kırmızı işaret arasında kaç sokak kaldı?",
+      "description": "Taş (3, 3) kavşağından sağa yöneldi. Hedef aynı yükseklikte, iki sokak doğuda."
+    }
+  }
 };

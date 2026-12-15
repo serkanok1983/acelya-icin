@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorenz-egrisi-ve-gini"] = {
-  "predict": "Aktarımdan sonra en düşük gelirli iki kişinin toplam payı yüzde kaç olacak?",
+  "predict": "Son pul da yerine ulaştığında gelir sırasının başındaki iki kişinin toplamı kaç pul olacak? Eğrinin orta noktası nerede kalacak?",
   "transfer": {
     "prompt": "Bir kasabada herkesin geliri tam iki katına çıktı. En düşük ve en yüksek gelir arasındaki para farkı büyüdü. Lorenz eğrisi ve Gini katsayısı da değişir mi?",
     "answer": "Her grubun toplam geliri ile kasabanın toplam geliri aynı oranda artar. Dolayısıyla grupların gelir payları korunur. Lorenz eğrisi yerinde kalır ve ondan hesaplanan Gini katsayısı da aynı çıkar."
@@ -10,74 +10,77 @@ window.ACELYA_DIGEST["lorenz-egrisi-ve-gini"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Dört kişinin toplam geliri aynı kalırken eşitliğe yaklaştığımızı eğrinin neresinde görebiliriz?",
-  "hook": "Dört kişinin toplam geliri aynı kalırken eşitliğe yaklaştığımızı eğrinin neresinde görebiliriz?",
-  "bigIdea": "Lorenz eğrisinde yatay eksen en düşük gelirden başlayarak kapsanan nüfus yüzdesini, düşey eksen o insanların toplu gelir payını gösterir. Köşegen tam eşitliği temsil eder.",
+  "tagline": "Yüz pul, dört kişi ve iki ayrı paylaşım. Bir pulu elden ele taşı, alt yarının payını Lorenz eğrisinde bul ve aradaki alanı Gini katsayısıyla ölç.",
+  "hook": "Dört kişiye yüz pul dağıttın. Birinden beş pul alıp ötekine verdin. Ortalama yerinden oynamadı. Bu değişimin izini hangi çizgide bulabilirsin?",
+  "bigIdea": "Lorenz eğrisi, en az geliri olandan başlayarak bir grubun toplam gelirin ne kadarını aldığını gösterir. Eşitlik doğrusu ile eğri arasındaki alan daraldıkça Gini küçülür. Ortalama bu değişimi tek başına gösteremez.",
   "story": [
-    "Bir kooperatifin dört üyesi bir dönemde 10, 25, 25 ve 40 pay alıyor. Muhasebeci toplamı değiştirmeden en yüksek paydan en düşüğe aktarım yapıyor. Yalnız ortalamayı gösteren bir raporda her iki düzenlemede de kişi başına 25 pay görünür.",
-    "Eğrinin iki ucu her aktarımda yerinde kalır. Başlangıçta kimse, sonda herkes hesaba katılmıştır. İki ayrı toplumun eğrileri kesişirse tek bir Gini değeri, hangi gelir diliminde fark doğduğunu açıklamaya yetmez."
+    "Kooperatifin yıllık raporunda tek satır var. Kişi başına 25 pul. Masada dört üye oturuyor. İlk üyenin önünde 10, yanındakilerin önünde 25’er, sonuncunun önünde 40 pul görüyorsun. İlk ikisinin pullarını aynı kaba koy. Üyelerin yarısını saydın. Gelirin de yarısını topladın mı?",
+    "En sağdan beş pul alıp soldaki ilk üyeye ver. Yanındaki ikinci üyenin önünde yine 25 pul var. Buna rağmen grafikte ikinci kişiye geldiğinde işaretin yukarı çıktığını görüyorsun. Çünkü o nokta ilk iki üyenin toplamını gösteriyor. Bir de son noktayı izle. Yüz pulun tamamını sayınca aktarımın izi orada kayboluyor."
   ],
   "core": [
     {
-      "heading": "Lorenz eğrisi",
-      "body": "Birikimli nüfus payına karşı birikimli gelir payının izi. Lorenz eğrisinde yatay eksen en düşük gelirden başlayarak kapsanan nüfus yüzdesini, düşey eksen o insanların toplu gelir payını gösterir. Köşegen tam eşitliği temsil eder."
+      "heading": "Nüfusun yarısı, gelirin ne kadarı?",
+      "body": "Gelirleri küçükten büyüğe diz. Yatayda her kişi için dörtte bir adım ilerle. Düşeyde o kişinin gelir payı kadar yüksel. Başlangıç dağılımında önce %10’a, sonra %35’e, sonra %60’a ve son olarak %100’e ulaşırsın."
     },
     {
-      "heading": "Gini katsayısı",
-      "body": "Eşitlik doğrusu ile Lorenz eğrisi arasındaki alanın eşitlik doğrusu altındaki alana oranı. Yeni paylar 15, 25, 25 ve 35’tir. Nüfusun yarısı en düşük gelirli iki kişiden oluşur. İlk ikisinin geliri 40, en yüksek gelir 35 birimdir. Toplam 100 olduğu için bunlar doğrudan yüzdedir."
+      "heading": "Alan nasıl bir sayıya dönüşür?",
+      "body": "Tam eşitlikte nüfusun her dilimi kendi büyüklüğü kadar gelir alır. Bu doğrunun altında bir üçgen vardır. Eğriyle doğru arasındaki alanı bu üçgenin alanına bölünce Gini katsayısını elde edersin. Tam eşitlikte aradaki alan sıfırdır."
     },
     {
-      "heading": "Birikimli pay",
-      "body": "Sıralı grupların bir noktaya kadar toplanan payı. Dört gelir eşitlendiğinde her nüfus dilimi kendi büyüklüğünde gelir payı alır. Eğrinin iki ucu her aktarımda yerinde kalır. Başlangıçta kimse, sonda herkes hesaba katılmıştır. İki ayrı toplumun eğrileri kesişirse tek bir Gini değeri, hangi gelir diliminde fark doğduğunu açıklamaya yetmez."
+      "heading": "Bir aktarımın üç izi",
+      "body": "En yüksek gelirden en düşüğe bir pul verdiğinde ilk üç birikimli toplamın her biri bir artar. Son toplam değişmez. Bu kural burada ilk üye ile son üye yer değiştirmediği için geçerli. Sıra değişirse önce kişileri yeniden dizmen gerekir."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. En yüksek gelirden en düşüğe aktarım ayarını değiştirince “Birikimli gelir payı (%)” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Karşılaştırmayı aç</a>. Animasyondaki iki örneği yan yana getir. Her pul bir gelir birimi. Önce nüfusun %50’sini gösteren satırı, sonra iki Gini değerini oku.",
     "experiments": [
       {
         "title": "En yüksek gelirden en düşüğe aktarım · 0 birim",
-        "predict": "Aktarım yokken en düşük gelirli üye toplamın hangi bölümünü alır?",
-        "do": "“En yüksek gelirden en düşüğe aktarım” ayarını 0 birim olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "Nüfusun %25’i = 10 / Nüfusun %50’si = 35 / Nüfusun %75’i = 60 / Nüfusun tamamı = 100. Gini katsayısı 0,225. Toplam gelir 100 birim.",
-        "explain": "İlk nokta gelir sıralamasındaki tek kişiyi kapsar."
+        "predict": "Hiç pul taşımadan alt yarının açığını kaç pul bulursun?",
+        "do": "Aktarımı sıfıra indir ve karşılaştırma için sabitle. İlk iki üyeyi birlikte say.",
+        "observe": "İlk iki üye 35 pul alıyor. Eşit paylaşımda ikisine birlikte 50 pul düşerdi.",
+        "explain": "Aradaki 15 pul orta noktadaki farktır. Gini hesabı eğrinin diğer noktalarını da içerir."
       },
       {
         "title": "En yüksek gelirden en düşüğe aktarım · 5 birim",
-        "predict": "Beş birim aktarınca eğrinin son noktası hareket eder mi?",
-        "do": "“En yüksek gelirden en düşüğe aktarım” ayarını 5 birim olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "Nüfusun %25’i = 15 / Nüfusun %50’si = 40 / Nüfusun %75’i = 65 / Nüfusun tamamı = 100. Gini katsayısı 0,15. Toplam gelir 100 birim.",
-        "explain": "En üst gelirden çıkan tutar en düşük gelire eklendiği için toplam değişmez."
+        "predict": "Beş pul aktarınca nüfusun ilk dörtte üçünün payı değişecek mi?",
+        "do": "Aktarımı 5 yap. Nüfusun %75’i satırını aktarım yapılmayan örnekle karşılaştır.",
+        "observe": "İlk üç üyenin payı %60’tan %65’e çıktı. Son üyenin önünde 35 pul kaldı.",
+        "explain": "Beş pul ilk üç kişinin dışından geldi. Üçünün kendi arasında aktarım yapsaydın bu toplam korunurdu."
       },
       {
         "title": "En yüksek gelirden en düşüğe aktarım · 15 birim",
-        "predict": "On beş birim aktarınca köşegenle eğri arasında ne kadar açıklık kalır?",
-        "do": "“En yüksek gelirden en düşüğe aktarım” ayarını 15 birim olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "Nüfusun %25’i = 25 / Nüfusun %50’si = 50 / Nüfusun %75’i = 75 / Nüfusun tamamı = 100. Gini katsayısı 0. Toplam gelir 100 birim.",
-        "explain": "Dört gelir eşitlendiğinde her nüfus dilimi kendi büyüklüğünde gelir payı alır."
+        "predict": "Eğriyi eşitlik doğrusunun üstüne getirmek için kaç pul gerekir?",
+        "do": "Ayarı 15’e çıkar. Dört satırdaki gelir paylarını nüfus yüzdeleriyle karşılaştır.",
+        "observe": "Birikimli paylar %25, %50, %75 ve %100 oldu. İki çizgi üst üste bindi.",
+        "explain": "Dört kişi de 25 pul alıyor. Doğruyla eğri arasındaki alan kalmayınca Gini sıfır olur."
       }
     ]
   },
   "wow": [
     {
-      "title": "Birikimli pay",
-      "body": "Aktarım yokken en düşük gelirli üye toplamın hangi bölümünü alır? İlk nokta gelir sıralamasındaki tek kişiyi kapsar. Gini katsayısı 0,225. Toplam gelir 100 birim."
+      "title": "Yalnız bir pul",
+      "body": "Bir pul sağdan sola geçtiğinde en az kazanan kişinin geliri onda bir artar. Aynı pul en çok kazanan kişinin ilk gelirinin kırkta biridir."
     },
     {
-      "title": "Aktarım",
-      "body": "Beş birim aktarınca eğrinin son noktası hareket eder mi? En üst gelirden çıkan tutar en düşük gelire eklendiği için toplam değişmez. Gini katsayısı 0,15. Toplam gelir 100 birim."
+      "title": "Ortası aynı, şekli ayrı",
+      "body": "10, 30, 30, 30 dağılımını 15, 25, 25, 35 ile karşılaştır. İlk iki kişi ikisinde de 40 pul alır. İlk ve üçüncü noktalar ise farklıdır."
     },
     {
-      "title": "Tam eşitlik",
-      "body": "On beş birim aktarınca köşegenle eğri arasında ne kadar açıklık kalır? Dört gelir eşitlendiğinde her nüfus dilimi kendi büyüklüğünde gelir payı alır. Gini katsayısı 0. Toplam gelir 100 birim."
+      "title": "Dört kişilik sınır",
+      "body": "Dört kişiden biri yüz pulun hepsini alsaydı eğri son çeyreğe kadar yatay kalırdı. Bu dersteki hesapla Gini 0,75 olurdu. Kişi sayısı burada önemlidir."
     }
   ],
   "worked": {
-    "prompt": "Beş birim aktarıldığında en alttaki iki kişinin ve en üsttekinin gelir payları ne olur?",
+    "title": "Boyalı alanı dört dilimde ölç",
+    "prompt": "Beş pul aktarınca eğrinin köşeleri %0, %15, %40, %65 ve %100’de. Gini’yi bu beş noktadan nasıl hesaplarsın?",
     "steps": [
-      "Yeni paylar 15, 25, 25 ve 35’tir. Nüfusun yarısı en düşük gelirli iki kişiden oluşur.",
-      "İlk ikisinin geliri 40, en yüksek gelir 35 birimdir. Toplam 100 olduğu için bunlar doğrudan yüzdedir."
+      "Eşitlik çizgisinin yüksekliklerinden bu payları çıkar. Farklar 0, 10, 10, 10 ve 0 yüzde puanı.",
+      "Dört eşit dilimin her birinde iki uçtaki farkların ortalamasını al. Yükseklikler 5, 10, 10 ve 5 puan.",
+      "Her dilim genişliğin dörtte biri. Alanın tüm kareye oranı (5 + 10 + 10 + 5) / 400 = 0,075.",
+      "Eşitlik doğrusunun altındaki üçgen karenin yarısını kaplar. 0,075’i 0,5’e böl."
     ],
-    "result": "Nüfusun yarısı gelirin %40’ını alır. Başlangıçta aynı nokta %35’ti."
+    "result": "Gini 0,15 çıkar. Katsayı alanların oranıdır. En düşük gelirli kişinin payıyla aynı çıkması bu örneğe özgüdür."
   },
   "misconceptions": [
     {
@@ -121,34 +124,34 @@ window.ACELYA_DIGEST["lorenz-egrisi-ve-gini"] = {
   },
   "quiz": [
     {
-      "question": "En yüksek gelirden en düşüğe aktarım → 0 birim. “Nüfusun %50’si” satırında hangi değeri bulursun?",
+      "question": "Gelirler 10, 25, 25, 40 iken eğrinin nüfusun yarısına denk gelen yüksekliği nedir?",
       "options": [
+        "%25",
         "%35",
-        "%40",
         "%50"
       ],
-      "answer": 0,
-      "explanation": "İlk nokta gelir sıralamasındaki tek kişiyi kapsar. Gini katsayısı 0,225. Toplam gelir 100 birim."
-    },
-    {
-      "question": "Lorenz Eğrisi ve Gini Katsayısı örneğinden hangi yorum çıkarılabilir?",
-      "options": [
-        "Dört üyenin toplamı sabitken paylar değişebilir. Düşük gelirli iki üyeyi birlikte izlemek bu farkı görünür kılar.",
-        "Aynı ortalama aynı dağılım demektir.",
-        "Gini katsayısı zenginlik miktarını verir."
-      ],
-      "answer": 0,
-      "explanation": "Dört üyenin toplamı sabitken paylar değişebilir. Düşük gelirli iki üyeyi birlikte izlemek bu farkı görünür kılar. Eğrinin iki ucu her aktarımda yerinde kalır. Başlangıçta kimse, sonda herkes hesaba katılmıştır. İki ayrı toplumun eğrileri kesişirse tek bir Gini değeri, hangi gelir diliminde fark doğduğunu açıklamaya yetmez."
-    },
-    {
-      "question": "En yüksek gelirden en düşüğe aktarım → 15 birim. “Nüfusun %50’si” satırında hangi değeri bulursun?",
-      "options": [
-        "%35",
-        "%50",
-        "%40"
-      ],
       "answer": 1,
-      "explanation": "Dört gelir eşitlendiğinde her nüfus dilimi kendi büyüklüğünde gelir payı alır. Gini katsayısı 0. Toplam gelir 100 birim."
+      "explanation": "İlk iki kişiyi toplarsın. 10 + 25 = 35 pul, yüz pulun %35’i."
+    },
+    {
+      "question": "Aktarım sırasında eğrinin sağ ucu neden sabit kalır?",
+      "options": [
+        "Bütün gelirler hesaba katılmıştır.",
+        "Son kişinin geliri değişmemiştir.",
+        "Orta nokta sabittir."
+      ],
+      "answer": 0,
+      "explanation": "En yüksek gelir de eklendiğinde bütün nüfusla birlikte bütün geliri kapsarsın."
+    },
+    {
+      "question": "20, 20, 30, 30 paylaşımında ilk iki üyenin toplamı 40. Bu tek bilgi neyi belirler?",
+      "options": [
+        "Gini katsayısını",
+        "En yüksek geliri",
+        "Eğrinin orta noktasını"
+      ],
+      "answer": 2,
+      "explanation": "Örneğin 15, 25, 25, 35 paylaşımının da orta noktası %40’tır. Diğer noktalara ayrıca bakmak gerekir."
     }
   ],
   "next": [
@@ -175,5 +178,17 @@ window.ACELYA_DIGEST["lorenz-egrisi-ve-gini"] = {
       "note": "Aynı gelir ortalamasını taşıyan dağılımları karşılaştırırken hangi göstergelerin birlikte okunacağını gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "5 pul": {
+      "at": 780,
+      "question": "Son pul ulaştığında alt yarı ile eşit paylaşım arasında kaç pul kaldı?",
+      "description": "İlk iki yığında 15 ve 25 pul var. Orta nokta %40’ta, eşitlik doğrusu aynı yerde %50’de."
+    },
+    "15 pul": {
+      "at": 900,
+      "question": "Bütün yığınlar eşitlenince hangi iki çizgi üst üste geldi?",
+      "description": "Her üye 25 pul aldı. Yeni eğri kesikli köşegeni kaplıyor. Alttaki soluk çizgi önceki dağılımı gösteriyor."
+    }
+  }
 };

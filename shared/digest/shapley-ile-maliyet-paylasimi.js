@@ -5,79 +5,81 @@ window.ACELYA_DIGEST["shapley-ile-maliyet-paylasimi"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?",
-  "hook": "İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?",
-  "predict": "Ortak depo için A’nın iki sıradaki ek maliyetinin ortalaması kaç olacak?",
+  "tagline": "İki kütüphaneyi ortak depoya iki ayrı sırayla yerleştir. Her birinin eklediği maliyeti say, ilk gelenin avantajını ya da dezavantajını iki sıranın ortalamasıyla gider.",
+  "hook": "İki kütüphane ayrı depolara 60 ve 40 birim ödeyecekti. Birlikte tek depo kurunca fatura küçüldü. Tasarrufu paylaşırken ilk imzayı kimin attığı önemli mi?",
+  "predict": "A kütüphanesi ikinci sırada gelince kaç kitaplık maliyet ekleyecek? İki sıradaki maliyetinin ortalaması kaç birim olacak?",
   "transfer": {
     "prompt": "Bir sergi için Deniz tek başına 90, Ece tek başına 50 birime araç kiralayabiliyor. Birlikte tek araç 100 birim tutuyor. İki olası katılım sırasını eşit ağırlıkla sayarsan Deniz ne öder?",
     "answer": "Deniz önce katılırsa maliyeti 90 birim artırır. Ece’den sonra katılırsa 50 birimlik gider 100’e çıktığı için Deniz’in katkısı 50 birim olur. İki katkının ortalaması 70 birimdir, kalan 30 birimi Ece öder."
   },
-  "bigIdea": "İki katılımcı için Shapley payı, iki olası giriş sırasındaki marjinal maliyetlerin aritmetik ortalamasıdır. Her sırada ek maliyetler ortak toplamı verdiğinden ortalama paylar da hiçbir kalem açıkta bırakmaz.",
+  "bigIdea": "Bir üyenin katılmasıyla maliyetin ne kadar arttığını her olası sıra için hesapla. Katkıların eşit ağırlıklı ortalaması o üyenin Shapley payıdır. Bu iki kütüphanenin tasarruftan aldığı miktar eşit, faturadaki payları farklıdır.",
   "story": [
-    "A kütüphanesi tek başına 60, B tek başına 40 birime depo kurabiliyor. Ortak deponun maliyetini seç. Bir kurum ilk katılırsa kendi başına kurulum maliyetini, ikinci katılırsa ortak maliyete eklediği farkı getirir.",
-    "Burada boş koalisyonun maliyeti sıfır ve iki katılım sırası eşit ağırlıklıdır. Paylaşım kuralı kullanım yoğunluğunu, katılımcıların bütçesini veya tarafların gerçekte hangi anlaşmayı kabul edeceğini tek başına belirlemez."
+    "İki kütüphane az okunan kitaplarını ortak bir depoya taşıyacak. A kendi deposunu 60 birime, B ise 40 birime kurabiliyor. Birlikte kurduklarında fiyat 80’e düşüyor. B’nin yöneticisi “A deposunu zaten kuracaktı. Biz eklenen 20’yi ödesek yetmez mi?” diye soruyor.",
+    "Aynı mantığı bu kez B ilk gelmiş gibi yürüt. B’nin 40 birimlik deposu hazır olsun. A gelince 40 birim daha gerekiyor. Bu iki hikâyede A’nın maliyeti birinde 60, ötekinde 40. Shapley hesabı iki olasılığa da aynı ağırlığı vererek giriş sırasının etkisini dengeler."
   ],
   "core": [
     {
-      "heading": "Koalisyon",
-      "body": "Birlikte hareket eden katılımcılar kümesi. İki katılımcı için Shapley payı, iki olası giriş sırasındaki marjinal maliyetlerin aritmetik ortalamasıdır. Her sırada ek maliyetler ortak toplamı verdiğinden ortalama paylar da hiçbir kalem açıkta bırakmaz."
+      "heading": "Rafa ne kadar eklendi?",
+      "body": "Bir üye gelmeden önceki maliyeti, o üye geldikten sonraki tutardan çıkar. Elde ettiğin fark o sıradaki marjinal maliyettir. İlk üye tek başına geldiği için karşılaştıracağı boş grubun maliyetini sıfır alıyoruz."
     },
     {
-      "heading": "Marjinal maliyet",
-      "body": "Bir katılımcı gruba eklendiğinde toplam maliyetteki değişim. B tek başına önce gelirse katkısı 40’tır. A’dan sonra gelirse toplam 60’tan 80’e çıkar. B için iki katkının ortalaması (40 + 20) / 2 = 30’dur. A’nın payı 50’ye tamamlanır."
+      "heading": "Sıraların ortalaması",
+      "body": "Üst rafta A, altta B ilk sırada. Aynı kütüphaneye ait iki kitap dizisini soldan hizala. Uzunlukların tam ortasını bulmak, iki sıradaki maliyetleri toplayıp ikiye bölmenin görsel karşılığıdır."
     },
     {
-      "heading": "Katılım sırası",
-      "body": "Kuruluşların gruba eklendiği varsayımsal sıra. Birleşmeden tasarruf yoktur, iki kurum kendi tekil maliyetlerine geri döner. Burada boş koalisyonun maliyeti sıfır ve iki katılım sırası eşit ağırlıklıdır. Paylaşım kuralı kullanım yoğunluğunu, katılımcıların bütçesini veya tarafların gerçekte hangi anlaşmayı kabul edeceğini tek başına belirlemez."
+      "heading": "Faturanın kapanması",
+      "body": "Her sırada ilk ödeme ile sonradan eklenen fark ortak tutarı tamamlar. İki sırayı topladığında iki fatura kadar maliyet elde edersin. İkiye bölünce tek faturaya dönersin. Bu nedenle payların toplamı ortak maliyeti karşılar."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Birlikte kurulum maliyeti ayarını değiştirince “Maliyet birimi” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Karşılaştırmayı aç</a>. Önce iki kütüphaneyi sırayla ilk gelen olarak düşün. Her birinin maliyetini ayrı hesapladıktan sonra panellerdeki paylarla karşılaştır.",
     "experiments": [
       {
         "title": "Birlikte kurulum maliyeti · 60 birim",
-        "predict": "Ortak maliyet 60’a inince B ikinci sırada hangi ek maliyeti doğurur?",
-        "do": "“Birlikte kurulum maliyeti” ayarını 60 birim olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "A’nın maliyet payı = 40 / B’nin maliyet payı = 20. A ve B toplam 60 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim.",
-        "explain": "A’nın deposu zaten 60 birim olduğundan B ikinci gelirse toplam maliyet artmaz."
+        "predict": "Ortak depo 60 birime kurulabiliyorsa B ikinci sırada ne kadar ekler?",
+        "do": "Kurulum maliyetini 60’a getir ve bu örneği sabitle. Üst rafta A’nın tek başına kapladığı alanı düşün.",
+        "observe": "B ikinci gelirse ek maliyet sıfır. İlk gelirse 40 birim gerekiyor. B’nin ortalama payı 20.",
+        "explain": "Bir sırada hiç ek maliyet getirmemesi, her sırada sıfır getireceği anlamına gelmez."
       },
       {
         "title": "Birlikte kurulum maliyeti · 80 birim",
-        "predict": "Ortak maliyet 80 iken sıra ortalaması neden eşit bölüşümden ayrılır?",
-        "do": "“Birlikte kurulum maliyeti” ayarını 80 birim olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "A’nın maliyet payı = 50 / B’nin maliyet payı = 30. A ve B toplam 80 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim.",
-        "explain": "İlk sıradaki ayrı kurulum maliyetleri iki kurum için farklıdır."
+        "predict": "Fatura 20 birim arttığında bu artışı hangi kütüphane karşılar?",
+        "do": "Ortak maliyeti 80 yapıp iki panelde de A ve B paylarını karşılaştır.",
+        "observe": "A’nın payı 40’tan 50’ye, B’ninki 20’den 30’a çıktı.",
+        "explain": "Her üye iki sıradan birinde ikinci gelir. Ortak maliyetteki artışın yarısı bu yüzden her birinin ortalamasına eklenir."
       },
       {
         "title": "Birlikte kurulum maliyeti · 100 birim",
-        "predict": "Ortak kurulum maliyeti ayrı kurulumların toplamına, yani 100’e eşit olduğunda ne paylaşılır?",
-        "do": "“Birlikte kurulum maliyeti” ayarını 100 birim olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "A’nın maliyet payı = 60 / B’nin maliyet payı = 40. A ve B toplam 100 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim.",
-        "explain": "Birleşmeden tasarruf yoktur, iki kurum kendi tekil maliyetlerine geri döner."
+        "predict": "Ortak maliyet 100 olursa sıra hâlâ bir fark yaratır mı?",
+        "do": "Ayarı en sağa getir. A’nın ilk ve ikinci sırada ne kadar yer kaplayacağını bul.",
+        "observe": "A iki sırada da 60, B iki sırada da 40 birim maliyet ekledi.",
+        "explain": "Ortak depo ayrı depolarla aynı fiyata gelince paylaşılacak bir tasarruf kalmadı."
       }
     ]
   },
   "wow": [
     {
-      "title": "Katılım sırası",
-      "body": "Ortak maliyet 60’a inince B ikinci sırada hangi ek maliyeti doğurur? A’nın deposu zaten 60 birim olduğundan B ikinci gelirse toplam maliyet artmaz. A ve B toplam 60 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim."
+      "title": "Bir ayraçlık kazanç",
+      "body": "Ortak fatura 80 olduğunda iki kütüphane de tek başına ödeyeceğinden bir kitaplık, yani 10 birim az öder."
     },
     {
-      "title": "Shapley değeri",
-      "body": "Ortak maliyet 80 iken sıra ortalaması neden eşit bölüşümden ayrılır? İlk sıradaki ayrı kurulum maliyetleri iki kurum için farklıdır. A ve B toplam 80 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim."
+      "title": "Tam yarısı kime yarar?",
+      "body": "80’i iki eşit paya bölersen B zaten tek başına ödeyeceği 40’ı öder. Yirmi birimlik tasarrufun tamamı A’ya gider."
     },
     {
-      "title": "Bütçe dengesi",
-      "body": "Ortak kurulum maliyeti ayrı kurulumların toplamına, yani 100’e eşit olduğunda ne paylaşılır? Birleşmeden tasarruf yoktur, iki kurum kendi tekil maliyetlerine geri döner. A ve B toplam 100 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim."
+      "title": "Üçüncü bir kütüphane",
+      "body": "Üç üye olduğunda altı ayrı sıra yazabilirsin. Her biri iki kez ilk, iki kez ortanca, iki kez son üye olarak görünür. İkili grupların maliyetlerini de bilmen gerekir."
     }
   ],
   "worked": {
-    "prompt": "Ortak depo 80 birime kurulursa B’nin iki sıra içindeki maliyet katkıları nelerdir?",
+    "title": "İndirimden kim ne aldı?",
+    "prompt": "Ortak maliyet 70 birim olsun. İki ayrı depoya göre 30 birim tasarrufu Shapley hesabıyla paylaş.",
     "steps": [
-      "B tek başına önce gelirse katkısı 40’tır. A’dan sonra gelirse toplam 60’tan 80’e çıkar.",
-      "B için iki katkının ortalaması (40 + 20) / 2 = 30’dur. A’nın payı 50’ye tamamlanır."
+      "A önce gelirse 60, B ikinci gelirse 70 − 60 = 10 birim ekler.",
+      "B önce gelirse 40, A ikinci gelirse 70 − 40 = 30 birim ekler.",
+      "A için (60 + 30) / 2 = 45 ve B için (10 + 40) / 2 = 25 bulursun."
     ],
-    "result": "A 50, B 30 öder. Ayrı kurulumlara göre kazanılan 20 birimi ikisi de onar birim paylaşır."
+    "result": "Ödemeler 45 + 25 = 70. Ayrı depo fiyatlarından düşünce ikisinin de 15 birim kazandığını görürsün."
   },
   "misconceptions": [
     {
@@ -121,34 +123,34 @@ window.ACELYA_DIGEST["shapley-ile-maliyet-paylasimi"] = {
   },
   "quiz": [
     {
-      "question": "Birlikte kurulum maliyeti → 60 birim. “A’nın maliyet payı” satırında hangi değeri bulursun?",
+      "question": "Fatura 80 iken B önce gelirse A’nın ek maliyeti kaçtır?",
       "options": [
-        "50 birim",
-        "60 birim",
-        "40 birim"
+        "20",
+        "40",
+        "60"
       ],
-      "answer": 2,
-      "explanation": "A’nın deposu zaten 60 birim olduğundan B ikinci gelirse toplam maliyet artmaz. A ve B toplam 60 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim."
+      "answer": 1,
+      "explanation": "B için zaten 40 ayrılmış. A gelince toplam 80’e çıkar. Aradaki fark 40."
     },
     {
-      "question": "Ortak Maliyeti Shapley Değeriyle Paylaşmak örneğinden hangi yorum çıkarılabilir?",
+      "question": "Ortak maliyet 90’a çıkarsa A’nın iki sıradaki ortalama payı ne olur?",
       "options": [
-        "İşbirliği maliyeti her zaman yarı yarıya paylaşılır.",
-        "İlk gelen gerçekten önce depoyu kurmalıdır.",
-        "İki katılımcı olsa da bağımsız maliyetleri farklı olduğundan iki marjinal ortalama farklı çıkabilir."
-      ],
-      "answer": 2,
-      "explanation": "İki katılımcı olsa da bağımsız maliyetleri farklı olduğundan iki marjinal ortalama farklı çıkabilir. Burada boş koalisyonun maliyeti sıfır ve iki katılım sırası eşit ağırlıklıdır. Paylaşım kuralı kullanım yoğunluğunu, katılımcıların bütçesini veya tarafların gerçekte hangi anlaşmayı kabul edeceğini tek başına belirlemez."
-    },
-    {
-      "question": "Birlikte kurulum maliyeti → 100 birim. “B’nin maliyet payı” satırında hangi değeri bulursun?",
-      "options": [
-        "40 birim",
-        "20 birim",
-        "30 birim"
+        "55",
+        "45",
+        "50"
       ],
       "answer": 0,
-      "explanation": "Birleşmeden tasarruf yoktur, iki kurum kendi tekil maliyetlerine geri döner. A ve B toplam 100 birimi karşılıyor. Ayrı çalışma maliyeti 100 birim."
+      "explanation": "A ilk sırada 60, ikinci sırada 90 − 40 = 50 ekler. Ortalaması 55."
+    },
+    {
+      "question": "Sıra hesabında iki kütüphanenin maliyet payları neye eşit olarak toplanır?",
+      "options": [
+        "Ayrı depoların toplamına",
+        "Toplam tasarrufa",
+        "Ortak depo maliyetine"
+      ],
+      "answer": 2,
+      "explanation": "Her sıra aynı ortak faturayı tamamlar. Aynı toplamların ortalaması da ortak tutardır."
     }
   ],
   "next": [
@@ -175,5 +177,17 @@ window.ACELYA_DIGEST["shapley-ile-maliyet-paylasimi"] = {
       "note": "Kooperatif oyunlarda Shapley değerinin toplamı paylaşma özelliğini açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "80 birim": {
+      "at": 815,
+      "question": "Turkuaz ayraçların arasında kaç kitaplık fark görüyorsun?",
+      "description": "A üst rafta altı, alt rafta dört kitaplık maliyet ekledi. İki sınırın ortası beşinci kitabın sonunda."
+    },
+    "100 birim": {
+      "at": 825,
+      "question": "İki ayraç neden aynı düşey çizgide buluşuyor?",
+      "description": "A her iki sırada da altı kitaplık maliyet getiriyor. A’nın payı 60 birim, B’ninki 40 birim."
+    }
+  }
 };

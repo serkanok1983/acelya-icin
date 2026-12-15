@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
-  "predict": "Sol panelde sıfırdan başlayan işaret üçüncü adımda nerede olacak?",
+  "moments": {
+    "z² − 1": {
+      "at": 425,
+      "question": "Saat 3,4’ü gösteriyor. Neden dört kutu doldu?",
+      "description": "İlk kutuda başlangıç var. Üç işlemle −1, 0, −1 elde ettin. Dördüncü işlem henüz yapılmadı. Sağdaki beyaz nokta son altın işaretin ötesinde."
+    },
+    "z²": {
+      "at": 425,
+      "question": "Dört sıfır yan yana gelince zamanın durduğunu söyleyebilir misin?",
+      "description": "Başlangıçtan sonra üç işlem bitti. Sıfırın karesi yine sıfır olduğu için sonuç değişmedi. Sağda akış 3 ile 4 arasındaki bir anda."
+    }
+  },
+  "predict": "Saat 3,5’i gösterirken sol tarafta kaç işlem bitmiş olur? Sağda iki altın işaretin tam ortasına bakmak o andaki konumu bulmana yeter mi?",
   "transfer": {
     "prompt": "Bir hesapta her adımda sayının karesini alıyorsun. Diğerinde bir cismin değişim hızını kullanarak konumunu yaklaşık hesaplıyorsun. Adım sayısını iki katına çıkarmak iki hesapta da doğruluğu artırır mı?",
     "answer": "Karesini alma kuralında her ek adım dizinin yeni bir terimini verir. Hareket hesabında ise aynı süreyi daha küçük aralıklara bölebilirsin. Bu ikinci durumda uygun bir yöntemle son konumun sayısal hatasını azaltman mümkündür."
@@ -10,18 +22,18 @@ window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Bir sonraki noktayı veren kuralla anlık değişimi veren kuralı ayır. Kritik başlangıcı, Euler tahminini ve iki tam çözümü gerçek hesaplarla karşılaştır.",
-  hook: "Bir modelde 2 çemberini aşan nokta sonsuza kaçar. Diğerinde orijinden 6 birim uzakta başlayan nokta sıfıra yaklaşır. Aynı uzaklık, neden iki farklı sonuç anlatır?",
-  bigIdea: "Bir dinamik sistemin sonucu, kuralı kadar başlangıcına ve zamanın nasıl tanımlandığına bağlıdır; bir modelin kaçış ölçütü başka bir modele taşınamaz.",
+  tagline: "Kare alma işlemini bir saatle yan yana koy. Bir dizinin adımlarını, bir akışın belirli anlarda alınan örneklerinden ayır.",
+  hook: "Saati 3 ile 4 arasında durdur. Solda üçüncü işlemin sonucu hâlâ yerinde. Sağdaki nokta son işaretinden çoktan uzaklaşmış. İki çizime de aynı soruyu sorabilir misin?",
+  bigIdea: "Bir harita, elindeki sayıdan sonraki sayıyı üretir. Bir akışın denklemi ise o andaki değişim hızını verir. Birinde işlemleri sayarsın. Öbüründe zamanı seçersin. Akışı hesaplamak için zamanı küçük parçalara ayırdığında bu iki fikri bir arada kullanırsın.",
   story: [
-    "Bir hesap makinesine 1,1 yazıp tekrar tekrar karesini al: 1,21; 1,4641; 2,14358881. Burada her düğme basışı kuralın tam bir adımıdır. Şimdi bir koordinatın anlık değişim hızının sıfır olduğunu öğrendiğini düşün. Bu bilgi, biraz sonra aynı koordinatta olacağını söylemeye yetmez; diğer koordinatlar değişirken o koordinatın hızı da değişebilir. Laboratuvar bu iki soruyu yan yana koyuyor.",
+    "İki kâğıt al. İlkine 1,1 yaz. Hesap makinesinde kare tuşuna her basışında çıkan sayıyı alt satıra yaz. İlk üç sonuç 1,21, ardından 1,4641 ve 2,14358881. İkinci kâğıda bir saatin saniye kolunun konumunu saniyede bir işaretle. İki kâğıtta da birer dizi var. Şimdi üçüncü ve dördüncü kayıtların arasına git. Saatin kolunun bu aralıkta nereden geçtiğini düşünebilirsin. Peki kare tuşuna yarım kez basmanın anlamını kim tarif etti?",
     "Edward Lorenz'in 1963 tarihli Deterministic Nonperiodic Flow makalesindeki üç denklem, sadeleştirilmiş bir konveksiyon modelinden gelir. Denklem sağ tarafları bir sonraki konumu değil, o andaki değişim hızlarını verir. Burada σ = 10 ve β = 8/3 sabit tutuluyor. Bu boyutsuz modelin kısa bir sayısal parçası, gerçek atmosferin hava tahmini veya çekicinin bütün özelliklerinin ölçümü değildir.",
     "Karesel haritada ise z² + c doğrudan sonraki durumu verir. Mandelbrot sorusu, c değişirken özellikle z₀ = 0 başlangıcının ne yaptığıdır. Sayfanın ilk sekmesi c'nin yalnız gerçek eksenini inceler; yanındaki karmaşık düzlem durumları gösterir. Bir parametre kümesini, bir tek başlangıcın yörüngesini ve sürekli zamanlı bir akışı aynı resimde görmek onları aynı matematiksel nesne yapmaz.",
   ],
   core: [
     {
-      heading: "Başlangıç ile parametreyi ayrı tut",
-      body: "<strong>Harita</strong> bir durumu başka bir duruma taşır. f<sub>c</sub>(z) = z² + c için c kuralın parametresi, z₀ başlangıçtır. Mandelbrot kümesine üyelik, kritik başlangıç 0'dan çıkan yörüngenin sınırlı kalmasıyla tanımlanır. Aynı c için başka bir başlangıç kaçabilir. Örneğin c = 0 ve z₀ = 0 sabittir; z₀ = 2 ise 2 → 4 → 16 diye büyür. Bunlar aynı parametrenin iki farklı deneyidir.",
+      heading: "Hangi sayıyı değiştirdin?",
+      body: "İki boşluk bırak. Birine başlangıcı, ötekine her adımda eklenecek sayıyı yaz. <strong>Harita</strong> ilkinin karesini alır ve ikinciyi ekler. Bulduğun değeri yalnızca ilk boşluğa geri koy. İlk boşluk z, ikinci boşluk c’dir.<br><br>Mandelbrot kümesini araştırırken z₀ = 0 seçip c’yi değiştirirsin. Şimdi c = 0’da kal ve yanına z₀ = 2 ile başlayan bir deneme ekle. Biri sonsuza kadar sıfır kalırken diğeri 2, 4, 16 diye büyür. İkinci deneme bize c = 0’ı kümeden çıkarma hakkı verir mi? Üyelik sorusunda hangi başlangıcın istendiğine bak.",
       formula: "zₙ₊₁ = zₙ² + c; M = {c : z₀ = 0 yörüngesi sınırlı}",
       formulaNote: "z ve c karmaşık olabilir. Bu sayfadaki c gerçektir; deneme başlangıcının hem gerçek hem sanal bileşeni değiştirilebilir. n boyutsuz tam sayı adım sayısıdır.",
     },
@@ -51,13 +63,13 @@ window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
     },
   ],
   lab: {
-    intro: "Üç sekme birbirinden bağımsızdır. Her deneyde ilgili sekmenin Sıfırla düğmesiyle başla. Parametre çizgisi c'yi, karmaşık düzlem z'yi gösterir. Lorenz'in x-y grafiğini üç koordinatlı tabloyla birlikte oku; bütün sayılar boyutsuzdur.",
+    intro: "<strong>Önce iki sütunu eşitle.</strong> Animasyondaki sekiz adımı yeniden kur. Ardından yalnız deneme sütunundaki başlangıcı değiştir. Son bölümde akışın tam çözümünü aradaki herhangi bir anda okuyup iki tür zamanı karşılaştır.",
     experiments: [
       {
         title: "Aynı kural, iki farklı başlangıç",
-        predict: "c = 0 için 0 ve 2'den başlarsan ikisi de aynı kaderi paylaşır mı? Deneme başlangıcının kaçması Mandelbrot üyeliğini değiştirir mi?",
+        predict: "c = 0 iken başlangıçlardan biri 0, öbürü 2 olsun. İlk işlemden sonra hangi sütun kaçışı gösterecek? Bu sonuç c’nin Mandelbrot kümesindeki yerini değiştirir mi?",
         do: "Aynı c, iki başlangıç sekmesini sıfırla: c = 0, deneme Re(z₀) = 2, Im(z₀) = 0, N = 20. İlk kaçış ve son durum kartlarını karşılaştır. Sonra c = −2, z₀ = 0 düğmesine bas; tablonun ilk dört satırını oku.",
-        observe: "İlk durumda kritik yörünge 0'da kalır; deneme 2 → 4 geçişinde n = 1'de kaçar. c = −2 hazırında iki sütun da 0, −2, 2, 2 olur; kaçış görülmez. Çemberin üzerinde olmak ile dışına çıkmak farklıdır.",
+        observe: "Kritik başlangıç 0’da kalıyor. Deneme sütununda 2’den 4’e ilk adımda geçiyorsun. Şimdi c = −2 örneğini aç. İki sütun da 0, −2, 2, 2 diye başlıyor. Sınırın üzerinde duran 2 ile sınırı aşan 4’ü ayır.",
         explain: "c = 0'ın üyeliği kritik başlangıcın tam sabitliğinden bilinir; deneme yörüngesi bunu değiştirmez. c = −2 için ilk iki adımdan sonra 2 sabit noktası bulunur. Burada sınırlılık, yalnız N = 20 gözleminden değil, bu cebirsel örüntüden çıkar.",
       },
       {
@@ -84,13 +96,13 @@ window.ACELYA_DIGEST["mandelbrot+lorenz"] = {
     ],
   },
   wow: [
-    { title: "Büyüyen bir üs değil, üssün üssü", body: "c = 0 ve u₀ = 2 için sekiz adım sonunda u₈ = 2²⁵⁶ ≈ 1,1579 × 10⁷⁷. Sekiz kere 2 ile çarpmak 2⁹ verir; sekiz kere kare almak başka bir işlemdir. İki tam çözüm sekmesinde u₀ = 2, n = 8 seçerek bilimsel gösterimi görebilirsin. Bu büyük değer hâlâ tarayıcının sayı aralığındadır." },
+    { title: "Sekiz basışta 78 basamak", body: "2’den başlayıp her seferinde kare al. 2’nin üssü 1, 2, 4, 8 diye gider. Sekiz kez kare aldığında üs 256 olur. Sayı yaklaşık 1,158 × 10⁷⁷ olduğuna göre baştaki rakamla birlikte 78 basamağa ulaştın. İki tam çözümü gösteren bölümde başlangıcı 2, adım sayısını 8 yaparak bunu dene." },
     { title: "Sabit kalan bir çizim, hareketi gizleyebilir", body: "Lorenz ekseninde x = y = 0 iken x-y izdüşümü sürekli aynı noktadır. Buna rağmen z′ = −8z/3 ve z₀ > 0 için z azalır. Bir anda ne bilinir? sekmesindeki Eksen: (0; 0; 6) hazırını aç; çizimle üçüncü tablo satırını karşılaştır. Bir izdüşümde hareket görmemek, tam durum uzayında hareket olmadığı anlamına gelmez." },
     { title: "Kararsız dengeye yaklaşan özel başlangıç", body: "ρ = 28'de orijin kararsızdır ama x = y = 0 ekseninden başlayan çözümler ona yaklaşır. Çelişki yok: kararsızlık, bütün küçük sapmaların büyümesi demek değildir. Orijindeki x-y doğrusal bloğun determinantı 10(1 − 28) = −270 olduğundan bir özdeğer pozitiftir; z doğrultusunun özdeğeri ise −8/3'tür. Yaklaşma doğrultusu ile uzaklaşma doğrultusu aynı noktada bulunabilir." },
   ],
   worked: {
     title: "Lorenz noktası orijine 2 uzaklığına ne zaman gelir?",
-    prompt: "Lorenz'de (x₀; y₀; z₀) = (0; 0; 6) olsun. Orijine uzaklık ne zaman 2'ye iner? Haritada c = 0 ve u₀ = 1,1 için ilk kez 2'yi aşan adımla karşılaştır. Zamanlar ve durumlar boyutsuzdur.",
+    prompt: "Birinde süreyi, öbüründe işlem sayısını bul. Lorenz akışında (0, 0, 6) noktasının merkeze uzaklığı ne zaman 2’ye iner? Haritada c = 0 ve u₀ = 1,1 iken hangi adımda ilk kez 2’yi geçersin? Her iki hesapta da nicelikler boyutsuzdur.",
     steps: [
       "Değişmez eksende x = y = 0 ve z(t) = 6e^(−8t/3). z pozitif kaldığından Öklid normu da bu değerdir. 6e^(−8t/3) = 2 denklemini kur.",
       "Her iki tarafı 6'ya bölüp doğal logaritma al: −8t/3 = ln(1/3) = −ln 3. Buradan t* = (3/8)ln 3 ≈ 0,411979608 çıkar. Bu anda norm tam 2'dir; t > t* için 2'den küçüktür.",

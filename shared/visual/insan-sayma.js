@@ -179,47 +179,73 @@
   };
   add(
     "tek-sayi-toplam3",
-    "Bir kareyi dışarıdan büyüt",
-    "Yeni L katmanını eski karenin altına ve sağına yerleştir. Ortak köşe kaç kez sayılıyor?",
+    "Köşe karosu kimin?",
+    "Kareyi bir sıra ve bir sütun büyüt. Sağ alt köşedeki işaretli karoyu hangi parçayla birlikte saydığını izle.",
     [
-      ["Kare", "İç kısım (n − 1) × (n − 1) birim hücreden oluşur."],
-      ["İki kol", "Sağ kol n − 1 hücre taşır. Alt sıradaki n hücrenin içinde sağ alt köşe zaten vardır."],
-      [
-        "Tamamla",
-        "Eklenen hücre sayısı n + (n − 1) = 2n − 1’dir. Eski karenin alanını buna ekleyince n² elde edilir.",
-      ],
+      ["Kareyi ör", "Bir karodan başla. Her renkte bir L çizerek kenarı birer artır. Yeni katman bir öncekinden kaç karo fazla istiyor?"],
+      ["Sağ kenarı tamamla", "Sağ kenara eski karenin yüksekliği kadar karo getir. Boş kalan alt köşeye dikkat et. Bir sütunun tamamını burada saydın mı?"],
+      ["Köşeyi yerleştir", "Alt sırayı soldan sağa diz. İşaretli köşe en son yerleşiyor. İki kolu ayrı saydığında bu karonun hesabı hangi kola yazıldı?"],
     ],
     (g, t) => {
-      let n = g.choice ? 8 : 5,
-        s = Math.min(43, 213 / n),
-        x0 = 145,
-        y0 = 70;
-      let right = g.phase(t, 0.08, 0.56),
-        bottom = g.phase(t, 0.36, 0.95);
-      for (let y = 0; y < n; y++)
-        for (let x = 0; x < n; x++) {
-          let onRight = x === n - 1 && y < n - 1,
-            onBottom = y === n - 1;
-          let dx = onRight ? 86 * (1 - right) : 0,
-            dy = onBottom ? 49 * (1 - bottom) : 0;
-          g.rect(
-            x0 + x * s + dx,
-            y0 + y * s + dy,
-            s - 2,
-            s - 2,
-            onRight ? gold : onBottom ? clay : "#477d7e",
-          );
+      const n = g.choice ? 8 : 5, a = n - 1, size = 274 / n, left = 63, top = 68;
+      const formed = g.phase(t, 0, 1/3) * a;
+      const column = g.phase(t, 1/3, 2/3) * a, row = g.phase(t, 2/3, 1) * n;
+      const old = Math.floor(formed) ** 2;
+      const h = Math.floor(formed), k = h + 1;
+      const filling = Math.floor((formed - h) * (2 * k - 1));
+      const done = old + filling + Math.floor(column) + Math.floor(row);
+      center(g, 200, 37, n + " × " + n + " hedefi", 23);
+      g.rect(left, top, 274, 274, "#10212b", muted, 1.5);
+      const tile = (x,y,s,c,corner) => {
+        g.rect(x-s/2+1.5, y-s/2+1.5, s-3, s-3, c);
+        g.line(x-s/2+4, y-s/2+4, x+s/2-4, y-s/2+4, "#ffffff55", 2);
+        if (corner) g.path([[x,y-8],[x+8,y],[x,y+8],[x-8,y]], ink, 2.5, paper, true);
+      };
+      for (let j=0; j<a; j++) for (let i=0; i<a; i++) {
+        const layer = Math.max(i,j), order = i === layer ? j : 2 * layer - i;
+        const p = g.phase((formed - layer) * (2 * layer + 1) - order, 0, 1);
+        if (!p) continue;
+        const s = size * (0.35 + 0.65*p);
+        tile(left + (i+.5)*size, top + (j+.5)*size, s, layer % 2 ? "#377e82" : "#68b7aa");
+      }
+      const edge = (count, progress, side) => {
+        const c = side ? gold : clay;
+        const y = side ? 160 : 264;
+        const label = side ? "Sağ sütun" : "Alt sıra";
+        center(g, 530, y - 36, label, 22, c);
+        center(g, 704, y - 36, Math.floor(progress) + " / " + count, 23, c);
+        for (let i=0; i<count; i++) {
+          const start = 586 + 35 * (i - (count-1)/2), corner = !side && i === n-1;
+          const x1 = left + ((side ? a : i) + .5) * size;
+          const y1 = top + ((side ? i : a) + .5) * size;
+          const u = g.phase(progress - i, 0, 1), p = u * u * (3 - 2 * u);
+          g.rect(start-14, y-14, 28, 28, ink, c, 1.5);
+          if (p === 1) g.circle(start,y,5,c);
+          if (t >= 1/3) tile(start + p * (x1 - start), y + p * (y1 - y) - 25*Math.sin(p*Math.PI),
+            31 + (size - 31)*p, c, corner);
         }
-      center(g, 584, 124, "Eski kare", 20, muted);
-      center(g, 584, 162, n - 1 + " × " + (n - 1) + " = " + (n - 1) ** 2, 28);
-      center(g, 584, 221, "Dış katman", 20, muted);
-      center(g, 584, 266, n - 1 + " + " + n + " = " + (2 * n - 1), 28, gold);
-      formula(g, (n - 1) ** 2 + " + " + (2 * n - 1) + " = " + n ** 2);
+      };
+      center(g, 584, 44, done + " karo yerinde", 27, paper);
+      if (t < 1/3) {
+        center(g, 584, 96, "İlk " + a + " katman", 23, jade);
+        for (let j=0; j<a; j++) {
+          const y = 129 + 31*j, x = 459;
+          for (let q=0; q<2*j+1; q++) g.rect(x + 17*q,y-12,14,14,
+            q+1 <= (formed - j)*(2*j+1) ? jade : "#304650");
+          center(g, 718, y+1, String(2*j+1), 20, j <= formed ? paper : muted);
+        }
+      } else {
+        edge(a, column, true);
+        edge(n, row, false);
+        center(g, 584, 333, row === n ? "Köşe alt sırada" : "Köşeyi bir kez say", 22);
+      }
+      formula(g, t < 1/3 ? "Eski kare   ·   " + a + " × " + a :
+        a ** 2 + "  +  " + Math.floor(column) + "  +  " + Math.floor(row) + "  =  " + done);
     },
     ["5 × 5", "8 × 8"],
     [
-      "4 × 4 karenin kenarına 4 + 5 = 9 hücre ekleniyor. Eski 16 hücreyle birlikte 25 hücrelik kare tamamlanıyor.",
-      "7 × 7 karenin kenarına 7 + 8 = 15 hücre ekleniyor. 49 + 15 = 64 hücre yeni kareyi dolduruyor.",
+      "Eski karede 16 karo vardı. Sağa 4, alta köşeyle birlikte 5 karo geldi. Dokuz karoluk son katmanla kare 25 karoya ulaştı.",
+      "Eski karede 49 karo vardı. Sağa 7, alta 8 karo geldi. Köşeyi tek kez sayınca yeni katman 15, bütün kare 64 karo eder.",
     ],
   );
   add(
@@ -327,49 +353,79 @@
   );
   add(
     "ispat-yontemleri",
-    "Tek kenarın karesinden artan hücre",
-    "“n² çiftse n çifttir” önermesinin karşıt tersini bir döşemeyle kur.",
+    "Bir kareden kaç çift çıkar?",
+    "“n² çiftse n çifttir.” Bu cümleyi sınamak için ters yönden yaklaş. Kenardaki hücre sayısı tek olsaydı bütün kareyi ikişer ikişer kaplayabilir miydin?",
     [
-      ["Tek kenar", "Tek sayı n = 2k + 1 olsun. Bir n × n kare kur ve sağ alt hücreyi ayır."],
-      [
-        "Çiftle",
-        "Son sütun dışında her satırın uzunluğu çifttir. Son sütunun köşe dışındaki 2k hücresini de dikey çiftle.",
-      ],
-      [
-        "Karşıt ters",
-        "Yalnız bir hücre artar. Her tek n için n² tek olduğundan, n² çiftse n’nin tek olamayacağı kanıtlanır.",
-      ],
+      ["Satırları kapla", "İki hücrelik yatay taşları soldan sağa koy. İlk satır bitince bir sonraki satırın da aynı biçimde biteceğini nasıl anlarsın?"],
+      ["Sütunu kapla", "Artan hücreleri son sütunda topladın. Bu sütunun uzunluğunu ilk satırla karşılaştır. Taşları dikey yerleştirince ne kalır?"],
+      ["İddiaya dön", "Kenar 2k + 1 ise her satırda k yatay, son sütunda k dikey taş vardır. Geriye kalan hücreyi de say. Bu sayım n² çift olduğunda neyi dışlar?"],
     ],
     (g, t) => {
-      let n = g.choice ? 7 : 5,
-        s = 32,
-        ox = 240 - n * s * 0.5,
-        oy = 178 - n * s * 0.5;
-      for (let y = 0; y < n; y++)
-        for (let x = 0; x < n; x++) g.rect(ox + x * s, oy + y * s, s - 1, s - 1, "#435d67", ink, 1);
-      let pair = 0,
-        max = (n * n - 1) / 2;
-      for (let y = 0; y < n; y++)
-        for (let x = 0; x < n - 1; x += 2) {
-          let d = g.phase(t, (pair / max) * 0.55, 0.38 + (pair / max) * 0.55);
-          if (d) g.rect(ox + x * s + 2, oy + y * s + 2, (2 * s - 5) * d, s - 5, palette[y % 3]);
-          pair++;
+      const n = g.choice ? 7 : 5, k = (n - 1) / 2;
+      const x0 = 48, y0 = 60, size = 280 / n;
+      const along = g.phase(t, 0, 1/3) * n*k, down = g.phase(t, 1/3, 2/3) * k;
+      const horizontal = Math.floor(along), vertical = Math.floor(down);
+      const pairs = horizontal + vertical, left = n*n - 2*pairs;
+      const p = g.phase(t, 2/3, 1);
+      center(g, 188, 35, n + " × " + n + " kare", 24);
+      for (let y=0; y<n; y++) for (let x=0; x<n; x++)
+        g.rect(x0+x*size+1, y0+y*size+1, size-2, size-2, x===n-1 ? "#524330" : "#304d5e");
+      const domino = (i,j,turn,progress) => {
+        if (!progress) return;
+        const x = x0+(i+.5)*size, y = y0+(j+.5)*size;
+        const dx = turn ? 0 : size, dy = turn ? size : 0;
+        const c = turn ? gold : jade;
+        g.rect(x-size/2+3,y-size/2+3, size-6+dx*progress, size-6+dy*progress, c);
+        g.circle(x, y, size*.115, ink);
+        if (progress < 1) {
+          const mx=x+dx*progress, my=y+dy*progress;
+          g.circle(mx,my,size*.28,ink,paper,2);
+          g.circle(mx,my,size*.115,c);
         }
-      for (let y = 0; y < n - 1; y += 2) {
-        let d = g.phase(t, (pair / max) * 0.55, 0.38 + (pair / max) * 0.55);
-        if (d) g.rect(ox + (n - 1) * s + 2, oy + y * s + 2, s - 5, (2 * s - 5) * d, blue);
-        pair++;
+        if (progress > .62) g.circle(x+dx, y+dy, size*.115*g.phase(progress,.62,1), ink);
+        if (progress === 1) g.line(x+dx*.5 - (turn ? 9 : 0), y+dy*.5 - (turn ? 0 : 9),
+          x+dx*.5 + (turn ? 9 : 0), y+dy*.5 + (turn ? 0 : 9), ink, 2);
+      };
+      for (let i=0; i<n*k; i++) domino(2*(i%k),Math.floor(i/k),false,g.phase(along-i,0,1));
+      for (let j=0; j<k; j++) domino(n-1,2*j,true,g.phase(down-j,0,1));
+      center(g, 572, 55, "Yerleşen taşlar", 25);
+      for (const [label,c,y,count] of [["Yatay",jade,112,horizontal],["Dikey",gold,178,vertical]]) {
+        g.text(419,y,label,23,c);
+        g.text(718,y,count,26,c,"right");
       }
-      g.rect(ox + (n - 1) * s + 3, oy + (n - 1) * s + 3, s - 7, s - 7, clay);
-      center(g, 580, 143, n + " × " + n, 35);
-      center(g, 580, 203, max + " çift", 26, jade);
-      center(g, 580, 251, "+ 1 tek hücre", 24, clay);
-      formula(g, "(2k + 1)² = 2(2k² + 2k) + 1");
+      g.line(418, 205, 722, 205, muted, 1.5);
+      g.text(419,249,"Açık hücre",23,clay);
+      g.text(718,249,left,26,clay,"right");
+      if (t < 2/3) {
+        center(g, 572, 315, "2 × " + pairs + " + " + left + " = " + n*n, 25);
+        formula(g, t < 1/3 ? "Bir satıra kaç taş sığar?" : "Son sütun   ·   " + n + " hücre");
+      } else {
+        const x = 328-size/2, y=340-size/2;
+        g.rect(x-size/2+3,y-size/2+3,size-6,size-6,clay);
+        g.circle(x,y, size*.13,ink);
+        // Önce köşeyi sayaca bağla. Ardından aynı sayımı her tek kenar için yaz.
+        const u = g.phase(p,0,.57);
+        const route = [[x,y],[377,y],[377,265],[718,265],[718,258]];
+        for (let j=0; j<4; j++) {
+          const [a,b] = route[j], [c,d] = route[j+1];
+          const q = g.phase(u, j/4, (j+1)/4);
+          if (q>0) g.line(a,b,a+(c-a)*q,b+(d-b)*q,clay,3);
+          if (q>0 && q<1) g.circle(a+(c-a)*q,b+(d-b)*q,7,clay);
+        }
+        const reveal = g.phase(p,.57,1);
+        center(g,572,315,n*n + " = 2 × " + pairs + " + 1",26);
+        if (reveal) {
+          g.ctx.save();
+          g.ctx.globalAlpha = reveal;
+          formula(g, "n = 2k + 1      ⇒      n² = 2(nk + k) + 1");
+          g.ctx.restore();
+        }
+      }
     },
     ["5 × 5", "7 × 7"],
     [
-      "25 hücreden 24’ü 12 çift oluşturuyor. Sağ alt köşedeki tek hücre eşleşmeden kalıyor.",
-      "49 hücreden 48’i 24 çift oluşturuyor. Karenin kenarı uzasa da sağ alt köşede yine bir hücre artıyor.",
+      "Beş satırın her birinde iki yatay taş, son sütunda iki dikey taş var. 25 = 2 × 12 + 1. Sayım bir hücre açıkta kalmasının nedenini gösteriyor.",
+      "Yedi satırın her birinde üç yatay taş, son sütunda üç dikey taş var. 49 = 2 × 24 + 1. Yatay ve dikey taşların sayısı değişti, bir hücre yine arttı.",
     ],
   );
   add(

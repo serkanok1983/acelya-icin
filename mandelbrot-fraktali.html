@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mandelbrot Laboratuvarı: Sınırın İki Yanı</title>
-  <meta name="description" content="Bir karmaşık sayıyı seç, sıfırdan başlayan karesini al ve aynı sayıyı ekle. Mandelbrot haritasını, kaçış yörüngelerini ve sonlu hesap ile kanıt arasındaki farkı keşfet.">
+  <meta name="description" content="Bir piksel seç ve sıfırın yörüngesini bul. İki adımda tekrarlanan bir sayıyla beşinci adımda kaçan bir sayının haritada bıraktığı izleri karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <script src="shared/app.js"></script>
   <style>
@@ -29,7 +29,8 @@
 <body class="app-page" data-page="mandelbrot-fraktali">
 <div class="app-content" id="mandelLab">
   <h1>Mandelbrot: Sınırın İki Yanı</h1>
-  <p class="hint">Sıfırdan başla. Her adımda karesini alıp aynı c sayısını ekle. Bazı yörüngeler iki değerde dolaşırken bazıları yüzlerce adım sonra kaçar. Bir noktanın renginden neyi biliyoruz, neyi henüz bilmiyoruz?</p>
+  <p class="hint">Sıfırdan başla. Bir örnekte ikinci, diğerinde dördüncü adımda duracaksın. Önce ekrandaki sayının karesini alıp c ekle. Ardından <strong>Sonraki</strong> düğmesiyle hesabını kontrol et.</p>
+<div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">c = −1 · 2. adım</button><button type="button" class="app-btn-ghost" data-scene-example="1">c = 0,5 · 4. adım</button></div>
   <div class="mb-parameter">
     <div class="mb-field"><label for="cReal">c'nin gerçek kısmı</label><input id="cReal" type="text" inputmode="decimal" value="-0,75" aria-describedby="parameterNote"></div>
     <div class="mb-field"><label for="cImag">c'nin sanal kısmı</label><input id="cImag" type="text" inputmode="decimal" value="0,1" aria-describedby="parameterNote"></div>
@@ -62,7 +63,7 @@
         <div class="mb-row"><button type="button" id="inspectOrbit">Seçili yörüngeyi izle</button></div>
         <h3>Hazır parametreler</h3>
         <div class="mb-row mb-presets" aria-label="Hazır karmaşık parametreler">
-          <button type="button" data-cr="0" data-ci="0">c = 0</button><button type="button" data-cr="-1" data-ci="0">c = −1</button><button type="button" data-cr="-2" data-ci="0">c = −2</button><button type="button" data-cr="0" data-ci="1">c = i</button><button type="button" data-cr="1" data-ci="0">c = 1</button><button type="button" data-cr="-0.75" data-ci="0.1">c = −0,75 + 0,1i</button>
+          <button type="button" data-cr="0" data-ci="0">c = 0</button><button type="button" data-cr="-1" data-ci="0">c = −1</button><button type="button" data-cr="-2" data-ci="0">c = −2</button><button type="button" data-cr="0" data-ci="1">c = i</button><button type="button" data-cr="0.5" data-ci="0">c = 0,5</button><button type="button" data-cr="1" data-ci="0">c = 1</button><button type="button" data-cr="-0.75" data-ci="0.1">c = −0,75 + 0,1i</button>
         </div>
         <div class="mb-row"><button type="button" id="zoomIn">Seçili c'ye yaklaş</button><button type="button" id="zoomOut">Uzaklaş</button></div>
         <div class="mb-nav" aria-label="Harita görünümünü kaydır">
@@ -173,6 +174,14 @@
   function selectTab(name,focus=false){active=name;['map','orbit','real'].forEach(t=>{const selected=t===name;$(`tab-${t}`).setAttribute('aria-selected',String(selected));$(`tab-${t}`).tabIndex=selected?0:-1;$(`panel-${t}`).hidden=!selected;});stopPlay();if(focus)$(`tab-${name}`).focus();drawActive();}
   function drawActive(){if(active==='map')drawMap();else if(active==='orbit')drawOrbit();else drawReal();}
   ['map','orbit','real'].forEach((name,i,all)=>{$(`tab-${name}`).addEventListener('click',()=>selectTab(name));$(`tab-${name}`).addEventListener('keydown',e=>{let next=i;if(e.key==='ArrowRight')next=(i+1)%all.length;else if(e.key==='ArrowLeft')next=(i+all.length-1)%all.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=all.length-1;else return;e.preventDefault();selectTab(all[next],true);});});
+document.querySelectorAll('[data-scene-example]').forEach(button => {
+  button.addEventListener('click', () => {
+    const second = button.dataset.sceneExample === '1';
+    setParameter(second ? 0.5 : -1, 0, 100);
+    selectTab('orbit');
+    setStep(second ? 4 : 2);
+  });
+});
   $('applyParameter').addEventListener('click',applyParameter);['cReal','cImag'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')applyParameter();}));$('iterationLimit').addEventListener('change',()=>setParameter(cr,ci,+$('iterationLimit').value));document.querySelectorAll('[data-cr]').forEach(b=>b.addEventListener('click',()=>setParameter(+b.dataset.cr,+b.dataset.ci)));
   $('mapCanvas').addEventListener('click',e=>{const cv=$('mapCanvas'),r=cv.getBoundingClientRect(),b=mapBounds(cv.clientWidth,cv.clientHeight),x=(e.clientX-r.left)*cv.clientWidth/r.width,y=(e.clientY-r.top)*cv.clientHeight/r.height;if(x<b.l||x>b.r||y<b.t||y>b.b)return;const px=b.xmin+(x-b.l)/(b.r-b.l)*b.sx,py=b.ymax-(y-b.t)/(b.b-b.t)*b.sy;if(px< -3||px>2||py< -2.5||py>2.5){put('inputStatus','Bu nokta c giriş aralığının dışında. Görünümü kaydır veya kutulardan desteklenen bir parametre seç.');return;}setParameter(px,py);});
   $('zoomIn').addEventListener('click',()=>{view={x:cr,y:ci,level:Math.min(7,view.level+1)};drawMap();});$('zoomOut').addEventListener('click',()=>{view.level=Math.max(0,view.level-1);drawMap();});
