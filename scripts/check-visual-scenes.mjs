@@ -443,6 +443,9 @@ function inspectLesson(host) {
 }
 
 const musicScores = new Map([
+  ["legato-ve-staccato", [24, 24]],
+  ["ostinato-ve-degisen-ezgi", [36, 54]],
+  ["motifte-zamansal-genisleme", [18, 18]],
   ["icrada-vurgu-ve-aksan", [12, 12]],
   ["kanonda-giris-araligi", [18, 18]],
   ["muzik-kurami-ve-akort", [14, 14]],
@@ -472,6 +475,7 @@ async function checkMusic(host, slug) {
       };
       osc.stop = function (at) {
         if (at === undefined) entry.cancelled = true;
+        else entry.end = at;
         stop.call(this, at);
       };
       return osc;
@@ -508,7 +512,27 @@ async function checkMusic(host, slug) {
   const [first, second] = scores;
   assert(scores.flat().every(n => n.cancelled), "Duraklatma bekleyen notaları iptal etmedi");
   assert.equal(first[0].hz, second[0].hz, "Oynatma hızı perdeyi değiştirdi");
-  assert(Math.abs(first[1].at - first[0].at - 2 * (second[1].at - second[0].at)) < 1e-5);
+  const period = new Map([
+    ["legato-ve-staccato", 1.6], ["ostinato-ve-degisen-ezgi", 2.1], ["motifte-zamansal-genisleme", 2],
+  ]).get(slug);
+  if (period) {
+    const cards = await host.page().locator("[data-listen]").evaluateAll(nodes =>
+      nodes.map(node => JSON.parse(node.dataset.listen)));
+    assert.equal(cards.length, 2);
+    for (const [choice, notes] of scores.entries()) {
+      const card = cards[choice], rate = choice + 1;
+      assert.equal(notes.length, card.length * 6);
+      notes.forEach(({ at, end, hz }, i) => {
+        const [start, midi, duration] = card[i % card.length];
+        const offset = Math.floor(i / card.length) * period + start;
+        assert(Math.abs((at - notes[0].at) * rate - offset) < 1e-5, "Nota başlangıcı");
+        assert(Math.abs((end - at) * rate - duration) < 1e-5, "Nota süresi");
+        assert(Math.abs(hz - 440 * 2 ** ((midi - 69) / 12)) < 0.001, "Nota perdesi");
+      });
+    }
+  } else {
+    assert(Math.abs(first[1].at - first[0].at - 2 * (second[1].at - second[0].at)) < 1e-5);
+  }
   if (slug === "kanonda-giris-araligi") {
     assert.equal(first[3].at, first[1].at);
     assert.equal(second[3].at, second[2].at);

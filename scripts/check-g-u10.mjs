@@ -168,6 +168,7 @@ if (process.argv.includes("--browser")) {
         const mirror = mirrorScenes.find(({ id }) => id === "ayna");
         const finale = mirrorScenes.find(({ id }) => id === "son");
         await visit(workshop + ".html");
+        await page.locator("details.lesson-contents > summary").click();
         await page.getByRole("link", { name: "Frankenstein’da ayna", exact: true }).click();
         assert.equal(new URL(page.url()).hash, "#ayna-atolyesi");
         for (const id of ["ayna", "son"]) {

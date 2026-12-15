@@ -128,7 +128,7 @@ window.ACELYA_CATALOG = {
   },
   "algi-psikolojisi": {
     "title": "Algı Psikolojisi: Duyumu Ölçmek",
-    "tagline": "İki çizgi aynı uzunlukta, ama biri açıkça uzun görünüyor. Ne kadar uzun? Psikofizik algıyı sayıya döker; bu sayfada denek sensin: eşiğini, ölçütünü ve tepki süreni kendin ölç.",
+    "tagline": "Kanatları değiştir, iki çizgiyi gözüne eşit gelene kadar ayarla. Kendi ölçümlerinde ilk bakışın, başlangıç noktasının ve tekrarın payını araştır.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -970,7 +970,7 @@ window.ACELYA_CATALOG = {
   },
   "baski-kalibinda-ters-goruntu": {
     "title": "Baskı kalıbında ters görüntü",
-    "tagline": "Bir atölye yol ayrımı için yön levhası basacak. Bir yön levhasının baskıda sola bakmasını istiyorsan kalıbın yüzünde oku hangi yöne çevirmelisin?",
+    "tagline": "Bir okla küçük bir noktanın kalıptan kâğıda geçişini izle. İki işareti birlikte okuyarak ayna görüntüsünü yarım tur dönüşten ayır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2300,7 +2300,7 @@ window.ACELYA_CATALOG = {
   },
   "dram-ve-tiyatro": {
     "title": "Dram ve Tiyatro",
-    "tagline": "Aynı kapı sahnesini tragedya, Shakespeare, Ibsen, Çehov, epik tiyatro ve absürt tiyatro kararlarıyla yeniden sahnele.",
+    "tagline": "Bir mührü kır, bir anahtarı oyuncunun elinde tut. Aynı sözleri iki kez sahneleyip seyircinin neyi ne zaman öğrendiğini karşılaştır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2395,7 +2395,7 @@ window.ACELYA_CATALOG = {
   },
   "edebiyat-elestirisi-bicim-ve-gosterge": {
     "title": "Edebiyat Eleştirisi I · Biçim ve Gösterge",
-    "tagline": "Rus biçimciliği, Yeni Eleştiri, yapısalcılık ve göstergebilimle bir meydan sahnesinin farklı işleyişlerini karşılaştır.",
+    "tagline": "Bir belediye yeni saatini tanıtıyor. Peki eski saatin altındaki su tası niçin anlatılıyor? Üç cümleyi dört ayrı soruyla yeniden oku.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3783,7 +3783,7 @@ window.ACELYA_CATALOG = {
   },
   "goruntude-kirpma-ve-kadraj": {
     "title": "Kırpma ve kadrajın tanıklığı",
-    "tagline": "Parkın düzenini anlatan bir broşür için tek çizimden iki kadraj hazırlanıyor. Aynı bankın iki görüntüsünden birinde yön tabelası kaybolduğunda sahne hakkında hangi cümleyi savunabilirsin?",
+    "tagline": "Tek bir park resminden iki farklı haber çıkar mı? Bankı yakın plana al, tabelanın görüntüden çıktığı ânı bul ve alt yazının sınırını çiz.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3921,7 +3921,7 @@ window.ACELYA_CATALOG = {
   },
   "hasarli-metinde-tamamlama": {
     "title": "Hasarlı Metinde Editörün Tamamlaması",
-    "tagline": "Kenarından yırtılmış bir hesap pusulasını aktarıyorsun. Bir yırtığın içindeki sözcüğü tahmin edebildiğinde baskıda hangi harfleri gerçekten görmüş sayılırsın?",
+    "tagline": "“İki çuval”dan sonra kâğıt yırtılmış. Bir ambar pusulası ile bir makbuzu karşılaştır, baskıda hangi harfleri ayraç içine alacağına karar ver.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4141,7 +4141,7 @@ window.ACELYA_CATALOG = {
   },
   "humanistik-ve-varoluscu-psikoloji": {
     "title": "Hümanistik ve Varoluşçu Psikoloji",
-    "tagline": "Bir karar sırasında ihtiyaç, ilişki, anlam ve sorumluluk neyi görünür kılar? Maslow, Rogers, Frankl ve May’in farklı sorularını bir atölye öyküsünde karşılaştır.",
+    "tagline": "Son otobüs yirmi dakika daha geç kalksa Elif atölyeye devam eder mi? Bir akşamı iki kez izle. Ulaşım, kişisel anlam ve karar arasındaki farkı keşfet.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4329,7 +4329,7 @@ window.ACELYA_CATALOG = {
   },
   "ilanlarda-fiyat-ve-olcu": {
     "title": "Eski İlanda Fiyatın Birimi",
-    "tagline": "Bir gazete sayfasında iki dükkânın kumaş fiyatları görünüyor. Gazetede yan yana duran iki kumaş ilanından hangisinin metre başına daha ucuz olduğunu nasıl anlarsın?",
+    "tagline": "İki kumaş ilanında 14 ve 18 kuruş yazıyor. Bezleri cetvelde aç, aynı uzunluğun bedelini bul ve ucuz görünen paketin hangi durumda pahalıya geldiğini gör.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4843,7 +4843,7 @@ window.ACELYA_CATALOG = {
   },
   "karakter-ve-karakter-psikolojisi": {
     "title": "Karakter ve Karakter Psikolojisi",
-    "tagline": "Bir kurmaca kişinin kararını düz ve yuvarlak karakter, iç çatışma, arketip ve anlatıcı güvenilirliği üzerinden çözümle.",
+    "tagline": "Defne “Kural kuraldır” diyor. Anahtar arkadaşının cebine doğru ilerliyor. İki olası sonu izle, karakter hakkında ilk yorumunu yeni bir ipucuyla sına.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4999,7 +4999,7 @@ window.ACELYA_CATALOG = {
   },
   "kenar-notu-ve-ana-metin": {
     "title": "Kenar Notu Kimin Sesi?",
-    "tagline": "Bir seyahat anlatısının satırları düzenli ilerlerken kenarda kısacık bir “hayır” beliriyor. Bir sayfanın kıyısındaki itiraz işareti hangi koşulda ana metinden ayrı aktarılmalıdır?",
+    "tagline": "Köprü yazın mı bitti, güzün mü? Bir kenar notunu kopyalarken yerini değiştir ve yeni okurun hangi itirazı artık göremediğini bul.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5801,7 +5801,7 @@ window.ACELYA_CATALOG = {
   },
   "legato-ve-staccato": {
     "title": "Legato ve staccato arasında",
-    "tagline": "Dört basamak çıkan kısa bir ezgiyi iki icracı paylaşıyor. Ardışık tuşlara aynı anlarda basılıyorsa cümlenin bağlı veya kesik duyulmasını hangi hareket değiştirir?",
+    "tagline": "Do, re, mi, fa. Aynı dört vuruş nasıl hem akıcı hem kesik duyulur? Re tuşunun bırakıldığı anı bul, mi başlayana kadar geçen sessizliği ölç.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6475,7 +6475,7 @@ window.ACELYA_CATALOG = {
   },
   "mimarlik-tarihi-ve-yapi": {
     "title": "Mimarlık Tarihi ve Yapı: Taşı Ayakta Tutan Biçim",
-    "tagline": "Taş çekmeyi taşımaz; kemer, kubbe ve payanda bu yüzden var. İtki çizgisini taşın içinde tut, Pantheon'dan Selimiye'ye kubbeleri karşılaştır, altın oran iddialarını sına.",
+    "tagline": "Bir zinciri ters çevirerek kemerin yük yolunu araştır. Ardından kubbe kesitleri ve bir tapınak cephesi üzerinden ölçünün hangi iddiayı desteklediğini sına.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6657,7 +6657,7 @@ window.ACELYA_CATALOG = {
   },
   "motifte-zamansal-genisleme": {
     "title": "Motifin süresini genişletmek",
-    "tagline": "Bir besteci kısa bir işareti sahnenin sonunda daha geniş duymak istiyor. Üç notalık bir motif iki kat uzun sürerken hangi oranlar korunursa onu aynı ritmik biçim olarak tanıyabilirsin?",
+    "tagline": "Üç notayı iki ayrı zaman ölçeğinde dinle. Fa’ya ne zaman ulaştığını ve orada ne kadar kaldığını ölçerek motifin ritmini nasıl koruduğunu bul.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6702,7 +6702,7 @@ window.ACELYA_CATALOG = {
   },
   "muzede-nesne-biyografisi": {
     "title": "Müze Nesnesinin Yaşam Öyküsü",
-    "tagline": "Vitrindeki bakır bir tasın etiketi yalnızca yapım dönemini yazıyor. Bir tasın üzerindeki tamir izi, bağış belgesindeki tarihten hangi bakımdan farklı bir kanıt verir?",
+    "tagline": "Bir bakır tas, iki perçin ve 1972 tarihli bir fiş. Yüzeydeki izlerle arşiv kayıtlarını eşleştir ve tasın yaşamında hangi yılların hâlâ eksik olduğunu bul.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6757,7 +6757,7 @@ window.ACELYA_CATALOG = {
   },
   "negatif-alan-ve-siluet": {
     "title": "Negatif alan ve siluet",
-    "tagline": "Bir afiş için koyu kâğıttan iki dikdörtgen kesiyorsun. İki koyu parçayı hiç büyütmeden aralarındaki boşluğu daha belirgin bir biçime dönüştürebilir misin?",
+    "tagline": "İki lacivert kâğıdı kaydırıp aralarında bir geçit aç. Açıklık büyürken afişin hangi bölümünden yer aldığını kenar paylarını ölçerek bul.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7032,7 +7032,7 @@ window.ACELYA_CATALOG = {
   },
   "ortusme-ve-derinlik": {
     "title": "Örtüşmeden derinlik okumak",
-    "tagline": "Bir tiyatro afişinin taslağında bir levha ve bir disk var. Bir çizimde çemberin bir parçası kaybolduğunda hangi şekli önde okuduğunu neye dayandırırsın?",
+    "tagline": "İki renkli kâğıdı yerinden oynatmadan öndekini değiştir. Büyüteçte bir yayın ve düz bir kenarın kesişmesiyle derinliği nasıl okuduğunu keşfet.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7046,7 +7046,7 @@ window.ACELYA_CATALOG = {
   },
   "ostinato-ve-degisen-ezgi": {
     "title": "Ostinatonun üzerinde değişen ezgi",
-    "tagline": "Küçük bir topluluk provasının ilk tekrarında yalnız bas hattı duyuluyor. Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
+    "tagline": "Bir bas kalıbının üç dönüşünü dinle. Bir el do–sol çiftini yinelerken diğer elin do, si ve la seslerinin hangi vuruşlarda girdiğini bul.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7201,7 +7201,7 @@ window.ACELYA_CATALOG = {
   },
   "ozel-adlarda-yazim-varyantlari": {
     "title": "Özel Adlarda Yazım ve Kimlik Eşleme",
-    "tagline": "Bir kitapçı defteri hazırlarken iki kişi adı neredeyse aynı görünüyor. İki kayıtta benzer yazılan kişi adları tek dizin maddesinde birleştirilebilir mi?",
+    "tagline": "Bir harf yüzünden bir borç yanlış kişiye yazılabilir. Meryem ile Meriem’in kayıtlarında mahalleyi ve mesleği karşılaştır, hangi bilgiyi arayacağına karar ver.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7665,7 +7665,7 @@ window.ACELYA_CATALOG = {
   },
   "psikoloji-ekolleri-ve-tarihi": {
     "title": "Psikoloji Ekolleri ve Tarihi",
-    "tagline": "Bir melodiyi başka tondan çalınca onu nasıl tanırız? Aynı gözleme deneysel, işlevsel, Gestalt ve bilişsel sorular sorarak psikoloji ekollerinin nerede ayrıldığını gör.",
+    "tagline": "Do–mi–sol dizisini iki yoldan değiştir. Bir psikolog için ezgiyi tanıman, kaç saniyede yanıt verdiğin ve o sırada neye dikkat ettiğin nasıl farklı sorular doğurur?",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8361,7 +8361,7 @@ window.ACELYA_CATALOG = {
   },
   "siir-cozumleme": {
     "title": "Şiir Çözümleme",
-    "tagline": "Özgün kısa dizelerde imgeyi, ünlü ve ünsüz tekrarını, durakları, hece sayısını ve uyağı ayrı ayrı işit ve yorumla.",
+    "tagline": "“Camı yalayan rüzgâr” dizesinde bir sözcüğü değiştir. Diline gelen tuzla camdaki hareket arasındaki bağı, ses tekrarını ve ritmi birlikte dinle.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8502,7 +8502,7 @@ window.ACELYA_CATALOG = {
   },
   "sinemada-oyunculuk-yontemleri": {
     "title": "Sinemada Oyunculuk Yöntemleri",
-    "tagline": "Stanislavski, Method çevresi ve Brecht’in oyunculuk yaklaşımlarını aynı replikte dene. Kamera ölçeği ve çekim tekrarının etkisini izle.",
+    "tagline": "“Ben beklerim.” İki provada aynı sözü, zarfı ve kapı eşiğini izle. Bir oyuncunun yaptığını, amacını ve rolü nasıl hazırladığını ayrı ayrı tartış.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8794,7 +8794,7 @@ window.ACELYA_CATALOG = {
   },
   "sozlu-tarihte-gorusmeci": {
     "title": "Sözlü Tarihte Görüşmecinin Sorusu",
-    "tagline": "İskelede yapılan eski bir şenliği anlatan iki kısa görüşme kaydını karşılaştır. İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
+    "tagline": "İskeledeki şenlikten geriye fenerler mi kaldı, korku mu? Soruyu değiştir ve her ayrıntıyı konuşmaya ilk kimin kattığını izle.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9346,7 +9346,7 @@ window.ACELYA_CATALOG = {
   },
   "turkce-dilbilgisinin-temelleri": {
     "title": "Türkçe Dil Bilgisinin Temelleri: Kök, Ek, Tür ve Öge",
-    "tagline": "“Görüşmeyecekmişiz” tek sözcüktür ama bir cümle kadar bilgi taşır. Kökü, ekleri, sözcük türlerini ve cümle ögelerini kendi elinle kurup sökerek Türkçenin nasıl işlediğini gör.",
+    "tagline": "Bir atlası rafta bul, sonra başka bir rafa taşı. Değişen eki izle, sözcüklerin görevini sınayıp tek bir fiilin içine sığan cümleyi çöz.",
     "field": "Dil ve Edebiyat",
     "level": "Lise",
     "minutes": 35,
@@ -9363,7 +9363,7 @@ window.ACELYA_CATALOG = {
   },
   "turkcenin-ses-yapisi": {
     "title": "Türkçenin Ses Yapısı: Kural, Ek ve İstisna",
-    "tagline": "Kitapta ama kalemde, kitabı ama atı: her Türkçe konuşan bu seçimleri düşünmeden yapar. Sekiz ünlü, birkaç ses kuralı ve bir sözlük bunun nasıl işlediğini adım adım gösteriyor.",
+    "tagline": "“Ağaçlıktan” derken duyduğun t, “köyün ağaçlığından” derken neden d oluyor? İki sözcüğü yan yana kur, eklerin birbirini nasıl etkilediğini izle.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 30,

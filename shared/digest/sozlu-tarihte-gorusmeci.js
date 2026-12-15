@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
   "slug": "sozlu-tarihte-gorusmeci",
-  "predict": "İkinci görüşmede ilk duyguyu kimin adlandırmasını beklersin, soruda hangi ipucu var?",
+  "predict": "Seçtiğin soruda hangi ayrıntıları görüşmeci veriyor, hangilerini anlatıcının getirmesini bekliyorsun?",
   "transfer": {
     "prompt": "Eski bir istasyon çalışanına “Son tren giderken peron sessiz miydi?” diye sormayı düşünüyorsun. Tanığın hatırladığı seslere kendi beklentini katmamak için sorunu nasıl değiştirirsin?",
     "answer": "Önce son tren giderken peronda neler olduğunu anlatmasını iste. Ardından o andan hangi sesleri hatırladığını sorabilirsin. Böylece sessizlik sözcüğünü ilk kimin kullandığını da görüşme kaydından izleyebilirsin."
@@ -10,84 +10,86 @@ window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İskelede yapılan eski bir şenliği anlatan iki kısa görüşme kaydını karşılaştır. İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
-  "hook": "İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
-  "bigIdea": "Bir sözlü tarih kaydını incelerken soruyu da yanıtla birlikte oku. Tanık bir duyguyu kendiliğinden mi adlandırıyor, yoksa görüşmecinin sunduğu bir sözcüğü mü onaylıyor? Bu ayrım, alıntıya hangi anlamı verebileceğini belirler.",
+  "tagline": "İskeledeki şenlikten geriye fenerler mi kaldı, korku mu? Soruyu değiştir ve her ayrıntıyı konuşmaya ilk kimin kattığını izle.",
+  "hook": "Bir görüşmenin dökümünde yalnız “Gürültüden.” yazıyor. Tanığın ne hissettiğini söyleyebilmek için neden bir önceki satıra dönmen gerekir?",
+  "bigIdea": "Sözlü tarihte soruyla yanıtı birlikte okursun. Bir duyguyu ilk kimin dile getirdiğini ve öteki kişinin o sözü nasıl değiştirdiğini ancak konuşma sırasını korursan görebilirsin.",
   "story": [
-    "İskelede yapılan eski bir şenliği anlatan iki kısa görüşme kaydını karşılaştır. Konuşan kişi kadar soruyu soranın kullandığı niteleme de alıntının bağlamına girer. Söylenen sözü tek başına çekip çıkarmak bir hatırayı kendiliğinden oluşmuş bir yargı gibi gösterebilir.",
-    "““Kalabalık sizi korkuttu mu?” / “Evet, biraz tedirgindim.”” ““İskelede o günü nasıl hatırlıyorsunuz?” / “Önce fenerleri gördüm; sonra gürültü arttı.”” Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz. Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."
+    "İskeledeki eski bir şenliği anlatan sergi için kısa bir alıntı arıyorsun. Dökümde “Evet, biraz tedirgindim.” cümlesi gözüne çarpıyor. Panonun başlığına “Korku dolu bir gece” yazmak üzereyken bir satır yukarı bakıyorsun.",
+    "“Kalabalık sizi korkuttu mu?” Korkuyu ilk dile getiren görüşmeciymiş. Tanık “evet” diyor ama hemen ardından “biraz” sözcüğüyle duygunun derecesini sınırlıyor ve kendi sözcüğünü seçiyor. Panoda bunlardan hangisi kalacak?",
+    "Şimdi aynı kişiyle görüşmenin iki farklı biçimde ilerleyebileceğini düşün. Birinde söze iskeleyle başla, diğerinde korkuyla. Anlatıdaki ilk ışığın ne zaman yandığını izle. İki kurmaca konuşma, sorunun bir yanıta ne kadar yer bıraktığını denemeni sağlıyor."
   ],
   "core": [
     {
-      "heading": "Görüşmeci",
-      "body": "Anlatının üretilmesine sorduğu sorular ve izleme biçimiyle katılan kişi. Korku ihtimalini ilk dile getiren görüşmecidir. Yanıt, sunulmuş bir duyguyu kabul ederek sınırlar. Alıntıyı kullanırken sorunun bu sözcüğü içerdiğini belirtmek, anlatıcının kendi seçtiği ayrıntıyla ona sunulan çerçeveyi ayırt etmeyi sağlar."
+      "heading": "Sorudaki davet",
+      "body": "“Kalabalık sizi korkuttu mu?” bir duygu öneriyor ve hayır deme olanağı bırakıyor. “En çok neyden korktunuz?” ise korku yaşandığını baştan kabul ediyor. Anlatıcı bu varsayımı reddedebilir ama önce sorunun çerçevesine karşı çıkması gerekir."
     },
     {
-      "heading": "Açık soru",
-      "body": "Önceden belirli bir cevaba yöneltmeden anlatı kurulmasına alan açan soru. İkinci yanıtta anlatıcı görme ve işitme sırasını kendi sözcükleriyle kurar. Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz."
+      "heading": "Tanığın kendi sırası",
+      "body": "“İskelede o günü nasıl hatırlıyorsunuz?” sorusu da bir yer ve gün seçiyor. İlk ayrıntıyı anlatıcıya bırakıyor. “Önce” ile “sonra”yı işaretlediğinde tanığın görüntüden sese nasıl geçtiğini görebilirsin."
     },
     {
-      "heading": "Yönlendirme",
-      "body": "Sorudaki ifade veya seçeneklerle belli bir yanıtı öne çıkarma. Yanıt bir öneriyi kabul ederken anlatıcının kendiliğinden seçtiği açılışı göstermez. Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."
+      "heading": "Alıntının sınırı",
+      "body": "Soru değişince gerçek bir görüşmede tam olarak hangi cevabın geleceğini bilemeyiz. Bu iki döküm olası konuşmaları gösteriyor. Birini ötekine karşı doğruluk sınavı gibi kullanmak yerine her cevabın hangi soruya verildiğini kaydet."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Dökümleri önce ayrı ayrı oku. Sonra aynı sözcüğün soruda mı yanıtta mı ilk kez geçtiğine dikkat et.",
     "experiments": [
       {
         "title": "Yönlendiren soru · ilk okuma",
-        "predict": "İki görüşmede aynı kişi benzer bir anıyı farklı anlatıyorsa sorunun söz seçimi neyi değiştirmiş olabilir?",
-        "do": "“Yönlendiren soru” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Korku ihtimalini ilk dile getiren görüşmecidir. Yanıt, sunulmuş bir duyguyu kabul ederek sınırlar.",
-        "explain": "Alıntıyı kullanırken sorunun bu sözcüğü içerdiğini belirtmek, anlatıcının kendi seçtiği ayrıntıyla ona sunulan çerçeveyi ayırt etmeyi sağlar."
+        "predict": "Tanık görüşmecinin kullandığı korku sözcüğünü aynen tekrar ediyor mu?",
+        "do": "“Yönlendiren soru”yu seç. Duyguyu anlatan sözcüklerle derecesini bildiren sözü ayrı yaz.",
+        "observe": "Soruda “korkuttu”, yanıtta “biraz tedirgindim” var.",
+        "explain": "“Evet”i tek başına aktardığında anlatıcının duyguyu nasıl tanımladığını kaçırırsın."
       },
       {
         "title": "Açık çağrı · karşılaştırma",
-        "predict": "“Açık çağrı” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Korku ihtimalini ilk dile getiren görüşmecidir. Yanıt, sunulmuş bir duyguyu kabul ederek sınırlar.",
-        "do": "“Açık çağrı” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "İkinci yanıtta anlatıcı görme ve işitme sırasını kendi sözcükleriyle kurar.",
-        "explain": "Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz."
+        "predict": "“Önce” ve “sonra”yı kim kullanıyor, bu sırada hangi duyular öne çıkıyor?",
+        "do": "“Açık çağrı”yı aç. İki zaman sözcüğünün ardından gelen ayrıntıları sırala.",
+        "observe": "Anlatıcı önce ışıklardan söz ediyor, sonra gürültünün arttığını bildiriyor.",
+        "explain": "Görüşmeci duyu sırasını vermiyor. Tanık kendi anlatısında görme ile işitmeyi birbirine bağlıyor."
       },
       {
         "title": "Yönlendirme · sınır",
-        "predict": "Korkunun ilk yanıtta anılması ikinci kayıttaki fener ve gürültü ayrıntısını geçersiz kılar mı?",
-        "do": "İki kayıtta ilk duygu sözünün önce soruda mı yanıtta mı göründüğünü göster.",
-        "observe": "Korku çerçevesini ilk görüşmeci kurar. Açık soruda anlatıcı deneyimini fener ve gürültü üzerinden sıralar.",
-        "explain": "Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."
+        "predict": "“Gürültüden” sözü tek başına bir duyguyu adlandırıyor mu?",
+        "do": "Animasyonda “Korkuyu varsayan”ı seç. Yanıtı önce tek başına, sonra soruyla birlikte oku.",
+        "observe": "Duygunun adını soru veriyor. Yanıtta yalnız bu duygunun kaynağı söyleniyor.",
+        "explain": "Alıntıda soruyu saklarsan gürültü ile korku arasındaki bağın nasıl kurulduğunu da göstermiş olursun."
       }
     ]
   },
   "wow": [
     {
-      "title": "Yönlendiren soru",
-      "body": "Korku ihtimalini ilk dile getiren görüşmecidir. Yanıt, sunulmuş bir duyguyu kabul ederek sınırlar. Alıntıyı kullanırken sorunun bu sözcüğü içerdiğini belirtmek, anlatıcının kendi seçtiği ayrıntıyla ona sunulan çerçeveyi ayırt etmeyi sağlar."
+      "title": "“Biraz”ı geri koy",
+      "body": "“Tedirgindim” ile “Biraz tedirgindim” aynı yoğunluğu taşımaz. Panoya sığması için keseceğin tek bir sözcük, tanığın duygusunu büyütebilir."
     },
     {
-      "title": "Açık çağrı",
-      "body": "İkinci yanıtta anlatıcı görme ve işitme sırasını kendi sözcükleriyle kurar. Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz."
+      "title": "Bir sessizlik deneyi",
+      "body": "Fenerlerden söz eden yanıtta korku geçmiyor. Bir insan hem fenerleri hatırlayabilir hem de tedirgin olmuş olabilir. İki anlatı bir arada mümkün."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."
+      "title": "Sesin iki zamanı",
+      "body": "Anlatıcı sesin sonradan arttığını hatırlıyor. Kayıt, şenlik sırasında yapılmış bir ses ölçümü olsaydı gürültü hakkında hangi başka soruları sorabilirdin?"
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte görüşmeci",
-    "prompt": "“Çok yorulmuş olmalısınız?” sorusuna “Evet” denmiş. “Tanık anlatısına yorgunlukla başladı” yazmak yerinde mi?",
+    "title": "Perondaki eksik satır",
+    "prompt": "Elinde tek bir cevap var. “Annemin elini tuttum.” Bu cümleyi “Korkunca ne yaptınız?” ve “Tren gelince ne yaptınız?” sorularının altına sırayla yerleştir.",
     "steps": [
-      "Yorgunluk sözcüğü görüşmecinin sorusunda gelmiştir.",
-      "Yanıt bir öneriyi kabul ederken anlatıcının kendiliğinden seçtiği açılışı göstermez."
+      "İki okumada da tanığın kendi sözleriyle bildirdiği hareketi bul.",
+      "İlk soruda görüşmeci bir duygu, ikinci soruda trenin gelişiyle ilgili bir zaman bilgisi veriyor.",
+      "İlk soruyu silip yalnız yanıta baktığında korkunun kaynağını gösterecek bir sözcük aramayı dene."
     ],
-    "result": "Yazında soruyu ve yanıtı birlikte ver, yorgunluk temasının nasıl ortaya çıktığını belirt."
+    "result": "Tanık annesinin elini tuttuğunu söylüyor. Korkuyu konuşmaya kimin kattığını göstermek için ilk soruyu da yayımlarım."
   },
   "misconceptions": [
     {
-      "myth": "Soruyu silerek yanıtı bütünüyle kendiliğinden bir ifade saymak.",
-      "truth": "Alıntıyı kullanırken sorunun bu sözcüğü içerdiğini belirtmek, anlatıcının kendi seçtiği ayrıntıyla ona sunulan çerçeveyi ayırt etmeyi sağlar. Yazında soruyu ve yanıtı birlikte ver, yorgunluk temasının nasıl ortaya çıktığını belirt."
+      "myth": "Açık soru her türlü yönlendirmeyi ortadan kaldırır.",
+      "truth": "İskele ve gün seçimi bile bir sınır çizer. Açık soru, bu çerçevede ilk anıyı seçme işini anlatıcıya bırakır."
     },
     {
-      "myth": "İki farklı ayrıntı hatırlanmasını zorunlu olarak çelişki saymak.",
-      "truth": "Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz. Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."
+      "myth": "Yönlendirilmiş bir sorunun cevabı işe yaramaz.",
+      "truth": "Tanığın sunulan ifadeye katıldığını, onu daralttığını ya da reddettiğini bu tür bir yanıtta da görebilirsin."
     }
   ],
   "glossary": [
@@ -120,39 +122,39 @@ window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
       "Yönlendirme"
     ],
     "body": [
-      "“Sözlü Tarihte Görüşmecinin Sorusu” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: “Çok yorulmuş olmalısınız?” sorusuna “Evet” denmiş. “Tanık anlatısına yorgunlukla başladı” yazmak yerinde mi? Yanıt bir öneriyi kabul ederken anlatıcının kendiliğinden seçtiği açılışı göstermez. Sonradan hatırlanan bir hissin değeri yalnız kesin tarih tutturulmasına bağlı değildir. Anlatılan deneyimin anlamıyla dış olayın zamanını ayrı sorularla araştır."
+      "Kısa bir görüşme dökümünü iki sütuna ayır. İlkine görüşmecinin konuşmaya kattığı sözcükleri, ikincisine anlatıcının seçtiği ayrıntıları yaz. Bir sözcük karşı tarafa geçtiğinde biçimi ya da anlamı değişmiş mi, işaretle. Aynı alıntıyı soruyla ve sorusuz okuyan iki kişinin yorumlarını karşılaştır."
     ]
   },
   "quiz": [
     {
-      "question": "“Yönlendiren soru” ile “Açık çağrı” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Hangi soru korkunun yaşandığını baştan kabul ediyor?",
       "options": [
-        "Soruyu silerek yanıtı bütünüyle kendiliğinden bir ifade saymak",
-        "İkinci yanıtta anlatıcı görme ve işitme sırasını kendi sözcükleriyle kurar.",
-        "İki farklı ayrıntı hatırlanmasını zorunlu olarak çelişki saymak"
+        "O günü nasıl hatırlıyorsunuz?",
+        "En çok neyden korktunuz?",
+        "Kalabalık sizi korkuttu mu?"
       ],
       "answer": 1,
-      "explanation": "Açık soru da bir konu seçer, fakat yanıtlayana ilk vurguyu seçme alanı bırakır. İki cevap birbirini mantıksal olarak dışlamaz."
+      "explanation": "“En çok” ile başlayan soru korkunun kaynağını seçmeye davet ediyor."
     },
     {
-      "question": "Anlatının üretilmesine sorduğu sorular ve izleme biçimiyle katılan kişi Bu tanım hangi terime ait?",
+      "question": "“Evet, biraz tedirgindim.” yanıtında duygunun derecesini hangi sözcük sınırlıyor?",
       "options": [
-        "Açık soru",
-        "Yönlendirme",
-        "Görüşmeci"
-      ],
-      "answer": 2,
-      "explanation": "Görüşmeci bu örnekte şöyle izlenebilir: Korku ihtimalini ilk dile getiren görüşmecidir. Yanıt, sunulmuş bir duyguyu kabul ederek sınırlar."
-    },
-    {
-      "question": "“Çok yorulmuş olmalısınız?” sorusuna “Evet” denmiş. “Tanık anlatısına yorgunlukla başladı” yazmak yerinde mi?",
-      "options": [
-        "Yazında soruyu ve yanıtı birlikte ver, yorgunluk temasının nasıl ortaya çıktığını belirt.",
-        "İki farklı ayrıntı hatırlanmasını zorunlu olarak çelişki saymak.",
-        "Soruyu silerek yanıtı bütünüyle kendiliğinden bir ifade saymak."
+        "Biraz",
+        "Evet",
+        "Kalabalık"
       ],
       "answer": 0,
-      "explanation": "Yorgunluk sözcüğü görüşmecinin sorusunda gelmiştir. Yanıt bir öneriyi kabul ederken anlatıcının kendiliğinden seçtiği açılışı göstermez."
+      "explanation": "“Biraz” ifadesi tanığın verdiği onayın kapsamını daraltıyor."
+    },
+    {
+      "question": "Fenerlerin anlatıldığı dökümden ne çıkarabilirsin?",
+      "options": [
+        "Şenlikte hiç korku yaşanmadı.",
+        "Gürültü kesinlikle ölçüldü.",
+        "Anlatıcı ışıktan sonra sesten söz etti."
+      ],
+      "answer": 2,
+      "explanation": "“Önce” ile “sonra” tanığın hatırladığı sırayı veriyor."
     }
   ],
   "next": [
@@ -171,13 +173,25 @@ window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
     {
       "title": "Oral History Association · Görüşme uygulamaları",
       "url": "https://oralhistory.org/best-practices/",
-      "note": "Görüşmenin hazırlanışı, bağlamı, kaydı ve anlatıcıyla ilişkisini incele."
+      "note": "Görüşmeyi hazırlarken ve kaydederken anlatıcının söz hakkını nasıl gözetebileceğini incele."
     },
     {
       "title": "National Archives · Yazılı belgeyi çözümlemek",
       "url": "https://www.archives.gov/education/lessons/worksheets/analyze-a-written-document-intermediate",
-      "note": "Yazar, tarih ve amaç üzerine soruları belgenin içinden gösterebildiğin izlerle yanıtla."
+      "note": "Bir dökümün ne zaman, kim tarafından ve hangi amaçla hazırlandığını araştır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Açık hatırlama": {
+      "at": 606,
+      "question": "Fenerlerden ilk kim söz etti ve bu sırada gürültü anlatıya girdi mi?",
+      "description": "Anlatıcı fenerleri gördüğünü söylüyor. İskele aydınlanmış. Gürültüyü anlatan ikinci cümle henüz görünmüyor."
+    },
+    "Korkuyu varsayan": {
+      "at": 284,
+      "question": "Tanık konuşmadan hemen önce görüşmeci hangi duyguyu dile getirdi?",
+      "description": "Görüşmecinin “En çok neyden korktunuz?” sorusu görünüyor. Anlatıcının bölümünde henüz yalnız bekleme işaretleri var."
+    }
+  }
 };

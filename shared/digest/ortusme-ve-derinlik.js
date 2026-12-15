@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ortusme-ve-derinlik"] = {
-  "predict": "Son karede levhanın kenarı mı dairenin yayı mı kesintisiz görünecek?",
+  "predict": "İkinci baskıda levha öne geçince beyaz nokta kavşağı hangi yönde geçecek?",
   "transfer": {
     "prompt": "Bir resimde kırmızı kurdelenin kenarları, mavi şeritle kesiştiği yerde kesintisiz sürüyor. İkinci kesişmede ise mavi şeridin kenarları sürüyor. Bu iki ipucunu nasıl bağdaştırırsın?",
     "answer": "İlk kesişmede kırmızı, ikinci kesişmede mavi önde görünür. Kurdelelerin birbirinin altından ve üstünden geçtiği bir örgü bu iki durumu birlikte açıklar. İlk kesişmedeki sıralamayı bütün resme uygulamak yanıltıcı olur."
@@ -10,84 +10,86 @@ window.ACELYA_DIGEST["ortusme-ve-derinlik"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir tiyatro afişinin taslağında bir levha ve bir disk var. Bir çizimde çemberin bir parçası kaybolduğunda hangi şekli önde okuduğunu neye dayandırırsın?",
-  "hook": "Bir çizimde çemberin bir parçası kaybolduğunda hangi şekli önde okuduğunu neye dayandırırsın?",
-  "bigIdea": "Diskin sınırını izleyen göz, sarı levhanın kalan parçasını diskin arkasında sürüyor gibi okuyabilir. İkinci çizimde levhanın kenarı devam ederken diskin yayı iki yerde kayboluyor.",
+  "tagline": "İki renkli kâğıdı yerinden oynatmadan öndekini değiştir. Büyüteçte bir yayın ve düz bir kenarın kesişmesiyle derinliği nasıl okuduğunu keşfet.",
+  "hook": "Sarı bir levha ile mavi bir disk aynı yerde duruyor. Çizimin yalnızca küçücük bir köşesine bakarak hangisinin önde olduğunu söyleyebilir misin?",
+  "bigIdea": "İki opak biçim örtüştüğünde birinin kenarı kesintisiz sürerken ötekininki orada biter. Bu küçük birleşme, biçimlerin ön ve arka sırasına dair yerel bir ipucu verir.",
   "story": [
-    "Bir tiyatro afişinin taslağında bir levha ve bir disk var. İkisinin de kâğıt üzerindeki konumu sabit. Tasarımcı yalnızca baskı sırasını değiştirecek. Çevre çizgilerinin kesişme yakınında hangisinin sürdüğünü izle ve hangi parçanın öne çıktığını belirle.",
-    "“Mavi disk sarı levhanın sol bölümünü kapatıyor. Diskin yayı kesintisiz.” “Sarı levha mavi diskin sağ bölümünü örtüyor. Levhanın sol kenarı kesintisiz.” Aynı konumlarda bu kez levhanın sınırı bütün kaldığı için nesnelerin önde ve arkada okunma sırası tersine dönüyor. Örtüşme burada göreli bir sıra verir. İki nesne arasındaki gerçek uzaklığı santimetreyle bulmak veya birinin diğerinden fiziksel olarak büyük olduğunu söylemek için başka bilgi gerekir."
+    "İki renkli bir tiyatro afişi basıyorsun. Mavi disk sahnenin ışığı, sarı levha da perdesi olsun. İlk provada ışık perdenin önünde yüzüyor. İkinci provada perde ışığı kesiyor. İki baskıyı pencereye tutup üst üste koy. Diskin merkeziyle levhanın köşeleri aynı yerlere düşüyor. Öyleyse derinlik nereden geldi?",
+    "Bir kâğıda küçük bir delik açıp yalnız üstteki birleşmeyi görünür bırak. Sarı kenarın sağından sola yürüdüğünü düşün. İlk baskıda bir kavşağa geldiğinde önünü mavi bir yay keser. İkinci baskıda aynı noktayı hiç dönmeden geçebilirsin. Bazen bir sahnenin düzenini çözmek için resmin birkaç milimetresini okumak yeter.",
+    "Şimdi kapattığın bölgeyi geri aç. Alt kavşakta aynı sıralamayı destekleyen ikinci bir ipucu var mı? İki kâğıdın biçimini bildiğin için görünmeyen kısmı zihninde tamamlıyorsun. Gerçekte o bölümün kesilip kesilmediğini anlamak içinse üstteki kâğıdı kaldırman gerekir."
   ],
   "core": [
     {
-      "heading": "Örtüşme",
-      "body": "Bir biçimin diğerinin bir bölümünü görünmez kılacak biçimde yerleştirilmesi. Levhaya ait üst ve alt kenarlar diske değdikleri yerde sonlanıyor. Diskin sınırını izleyen göz, sarı levhanın kalan parçasını diskin arkasında sürüyor gibi okuyabilir."
+      "heading": "Konturu parmağınla izle",
+      "body": "Kontur bir biçimi çevresinden ayıran sınırdır. Ayrı bir kalem çizgisi bulunmasa da maviyle sarının buluştuğu yerde bir sınır görürsün. Parmağını o sınırda gezdirerek hangi biçime ait olabileceğini araştır."
     },
     {
-      "heading": "Kontur",
-      "body": "Bir biçimi çevresinden ayıran sınır çizgisi. İkinci çizimde levhanın kenarı devam ederken diskin yayı iki yerde kayboluyor. Aynı konumlarda bu kez levhanın sınırı bütün kaldığı için nesnelerin önde ve arkada okunma sırası tersine dönüyor."
+      "heading": "T biçimli kavşak",
+      "body": "Bir çizginin başka bir çizgiye dayanıp durduğu birleşmeyi T harfine benzetebilirsin. T’nin kesintisiz başı eğri de olabilir. Disk öndeyken yay T’nin başını oluşturur. Levha öne geçince bu görevi yatay kenar üstlenir."
     },
     {
-      "heading": "Derinlik ipucu",
-      "body": "Düz bir yüzeyde nesnelerin göreli uzamsal sırasını okumaya yarayan görsel ilişki. Gövdenin aynı noktada kesintisiz kaldığını kontrol et. Örtüşme burada göreli bir sıra verir. İki nesne arasındaki gerçek uzaklığı santimetreyle bulmak veya birinin diğerinden fiziksel olarak büyük olduğunu söylemek için başka bilgi gerekir."
+      "heading": "Sıradan mesafe çıkar mı?",
+      "body": "Örtüşme iki opak yüzeyin bakış doğrultusunda hangi sırada göründüğünü düşündürür. Ön yüzeyi kameraya yaklaştırıp boyunu uygun ölçüde küçültsen görüntüsü aynı kalabilir. İki yüzey arasındaki mesafeyi santimetreyle ölçmek için ek bilgi gerekir."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "<a href='#atolye'>İki baskının üst kavşağını aç.</a> İlkinde parmağınla yayı, ikincisinde levhanın üst kenarını izle. Sonra alt kavşağı kendin çöz.",
     "experiments": [
       {
         "title": "Disk önde · ilk okuma",
-        "predict": "Bir çizimde çemberin bir parçası kaybolduğunda hangi şekli önde okuduğunu neye dayandırırsın?",
-        "do": "“Disk önde” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Levhaya ait üst ve alt kenarlar diske değdikleri yerde sonlanıyor.",
-        "explain": "Diskin sınırını izleyen göz, sarı levhanın kalan parçasını diskin arkasında sürüyor gibi okuyabilir."
+        "predict": "Diskin önde olduğunu tek bir kenardan nasıl anlarsın?",
+        "do": "“Disk önde” görünümünde sağ üst köşeden sola ilerle. Sarı kenarın bittiği noktayı bul.",
+        "observe": "Yatay kenar mavi yaya dayanıyor. Yay bu noktanın iki yanına da uzanıyor.",
+        "explain": "Kavşakta kesintisiz süren yay diskin sınırıdır. Sarı levhanın bir bölümü onun arkasında okunabilir."
       },
       {
         "title": "Levha önde · karşılaştırma",
-        "predict": "“Levha önde” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Levhaya ait üst ve alt kenarlar diske değdikleri yerde sonlanıyor.",
-        "do": "“Levha önde” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "İkinci çizimde levhanın kenarı devam ederken diskin yayı iki yerde kayboluyor.",
-        "explain": "Aynı konumlarda bu kez levhanın sınırı bütün kaldığı için nesnelerin önde ve arkada okunma sırası tersine dönüyor."
+        "predict": "Baskıyı ters sırayla alsan aynı noktada dönüş yapmak gerekir mi?",
+        "do": "“Levha önde” görünümünde aynı yolu yürü. İlk birleşmeyi geçip sol köşeye varmayı dene.",
+        "observe": "Doğrultunu değiştirmeden sol köşeye kadar gidebilirsin. Yayı iki ayrı noktada kaybedersin.",
+        "explain": "Levha üstteyken bir önceki baskının görünür yayı artık kesintiye uğrar."
       },
       {
         "title": "Derinlik ipucu · sınır",
-        "predict": "Öndeki şekli seçmek için parçaların renklerini bilmek gerekiyor mu?",
-        "do": "Renk adlarını kullanmadan hangi sınırın kesildiğini ve hangisinin devam ettiğini tarif et.",
-        "observe": "Bir görünümde levhanın kenarı, diğerinde diskin yayı kesilir. Örtüşme sırasına bu kesintilerden de ulaşılabilir.",
-        "explain": "Örtüşme burada göreli bir sıra verir. İki nesne arasındaki gerçek uzaklığı santimetreyle bulmak veya birinin diğerinden fiziksel olarak büyük olduğunu söylemek için başka bilgi gerekir."
+        "predict": "Alt kavşak aynı ön ve arka sırasını veriyor mu?",
+        "do": "“Yan yana” görünümünde iki çizimin üst yarısını elinle kapat. Sadece alttaki birleşmelere bak.",
+        "observe": "Birinci çizimde yay, ikinci çizimde levhanın alt kenarı kesintisiz kalır.",
+        "explain": "İki yerel ipucunun uyuşması yorumu güçlendirir. Yüzeylerin birbirine ne kadar uzak olduğu hâlâ açıkta kalır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Disk önde",
-      "body": "Levhaya ait üst ve alt kenarlar diske değdikleri yerde sonlanıyor. Diskin sınırını izleyen göz, sarı levhanın kalan parçasını diskin arkasında sürüyor gibi okuyabilir."
+      "title": "T harfini döndür",
+      "body": "Afişi baş aşağı tut. Üstteki kavşak alta gider. Kesilen ve süren sınırlar aynı kaldığı için ön ve arka sırası da korunabilir."
     },
     {
-      "title": "Levha önde",
-      "body": "İkinci çizimde levhanın kenarı devam ederken diskin yayı iki yerde kayboluyor. Aynı konumlarda bu kez levhanın sınırı bütün kaldığı için nesnelerin önde ve arkada okunma sırası tersine dönüyor."
+      "title": "Bir diski hiç çizmeden",
+      "body": "Sarı levhanın arkasındaki mavi yayı kesip atsan iki baskıdan hangisi bunu ele verir? Disk öne geldiği anda eksik parçayı fark edebilirsin."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Örtüşme burada göreli bir sıra verir. İki nesne arasındaki gerçek uzaklığı santimetreyle bulmak veya birinin diğerinden fiziksel olarak büyük olduğunu söylemek için başka bilgi gerekir."
+      "title": "Sıra değiştirince örgü doğar",
+      "body": "Bir şeridi ötekinin üstünden, sonra altından geçir. İlk kesişmenin kesintisiz kenarı ikincisinde durur. Bu yerel değişim örgüyü iki düz şeritten ayırır."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte örtüşme",
-    "prompt": "Bir ağaç çiziminde gövdenin konturu düz devam ediyor, çitin yatay çizgileri gövdede kesiliyor. Hangi okuma desteklenir?",
+    "title": "İki direk, bir kurdele",
+    "prompt": "Kurdele soldaki direğin sınırında kesiliyor. Sağdaki direğin iki kenarı ise kurdeleye gelince duruyor. Yatay bir kesitte önden arkaya ne söyleyebilirsin?",
     "steps": [
-      "Çitin çizgisini soldan sağa izleyip nerede kesildiğini göster.",
-      "Gövdenin aynı noktada kesintisiz kaldığını kontrol et."
+      "Solda direğin sınırı sürekli. Bu noktada direk kurdelenin önünde görünür.",
+      "Sağda kurdelenin iki kenarı kesintisiz sürüyor. Bu noktada kurdele direği örter.",
+      "İki sonucu ayrı ayrı yaz. Kurdele iki direk arasında yön değiştirmiş olabilir."
     ],
-    "result": "Çizim ağacı çitten önde gösterir. Aralarındaki uzaklık açık kalır."
+    "result": "Kurdele ilkinin arkasından, ikincinin önünden geçiyor gibi okunur. İki direk resimde birbiriyle örtüşmediği için yalnız bu ipuçlarıyla kendi aralarındaki mesafeyi bulamazsın."
   },
   "misconceptions": [
     {
-      "myth": "Büyük görünen parça her çizimde önde olmalıdır.",
-      "truth": "Diskin sınırını izleyen göz, sarı levhanın kalan parçasını diskin arkasında sürüyor gibi okuyabilir. Çizim ağacı çitten önde gösterir. Aralarındaki uzaklık açık kalır."
+      "myth": "Büyük parça hep önde görünür.",
+      "truth": "Afişte iki biçimin boyu da korunur. Baskı sırasını değiştirince aynı büyüklükteki disk birinde önde, ötekinde arkada okunur."
     },
     {
-      "myth": "Örtüşen iki şeklin gerçek uzaklığı kenar uzunluğundan bulunur.",
-      "truth": "Aynı konumlarda bu kez levhanın sınırı bütün kaldığı için nesnelerin önde ve arkada okunma sırası tersine dönüyor. Örtüşme burada göreli bir sıra verir. İki nesne arasındaki gerçek uzaklığı santimetreyle bulmak veya birinin diğerinden fiziksel olarak büyük olduğunu söylemek için başka bilgi gerekir."
+      "myth": "Kesilen yayın devamı kesinlikle vardır.",
+      "truth": "Gördüğün sınır bir diske de kenarı oyulmuş bir kâğıda da ait olabilir. Üstteki parçayı kaldırarak iki olasılığı sınayabilirsin."
     }
   ],
   "glossary": [
@@ -120,29 +122,29 @@ window.ACELYA_DIGEST["ortusme-ve-derinlik"] = {
       "Derinlik ipucu"
     ],
     "body": [
-      "“Örtüşmeden derinlik okumak” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Bir ağaç çiziminde gövdenin konturu düz devam ediyor, çitin yatay çizgileri gövdede kesiliyor. Hangi okuma desteklenir? Gövdenin aynı noktada kesintisiz kaldığını kontrol et. Örtüşme burada göreli bir sıra verir. İki nesne arasındaki gerçek uzaklığı santimetreyle bulmak veya birinin diğerinden fiziksel olarak büyük olduğunu söylemek için başka bilgi gerekir."
+      "Görsel algı deneyinde bir gruba kavşakları, diğerine yalnız renkli alanların ortasını göster. Her gruptan öndeki parçayı seçmesini ve güven derecesini belirtmesini iste. Rengi sabit tutup kavşakların görünürlüğünü değiştirmek, sınır bilgisinin katkısını sınamaya yarar."
     ]
   },
   "quiz": [
     {
-      "question": "“Disk önde” ile “Levha önde” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Sarı levha öne alındığında hangi değişimi izlersin?",
       "options": [
         "Büyük görünen parça her çizimde önde olmalıdır",
         "İkinci çizimde levhanın kenarı devam ederken diskin yayı iki yerde kayboluyor.",
         "Örtüşen iki şeklin gerçek uzaklığı kenar uzunluğundan bulunur"
       ],
       "answer": 1,
-      "explanation": "Aynı konumlarda bu kez levhanın sınırı bütün kaldığı için nesnelerin önde ve arkada okunma sırası tersine dönüyor."
+      "explanation": "Üst ve alt kavşakta sarının kenarları sürer. Aralarındaki mavi yay örtülür."
     },
     {
-      "question": "Bir biçimin diğerinin bir bölümünü görünmez kılacak biçimde yerleştirilmesi Bu tanım hangi terime ait?",
+      "question": "Bir biçimin başka bir biçimin bir bölümünü görünmez kılmasına ne ad verilir?",
       "options": [
         "Kontur",
         "Derinlik ipucu",
         "Örtüşme"
       ],
       "answer": 2,
-      "explanation": "Örtüşme bu örnekte şöyle izlenebilir: Levhaya ait üst ve alt kenarlar diske değdikleri yerde sonlanıyor."
+      "explanation": "Örtüşmede bir konturun kesilmesi, iki biçimin ön ve arka sırasını okumaya yardım eder."
     },
     {
       "question": "Bir ağaç çiziminde gövdenin konturu düz devam ediyor, çitin yatay çizgileri gövdede kesiliyor. Hangi okuma desteklenir?",
@@ -179,5 +181,17 @@ window.ACELYA_DIGEST["ortusme-ve-derinlik"] = {
       "note": "Bir yapıttaki çizgi, alan ve düzen ilişkileri için çözümleme araçları."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Yalnız çizim": {
+      "at": 250,
+      "question": "Beyaz nokta üst kavşağı geçerken sarı çizgiyi sola doğru sürdürebiliyor musun?",
+      "description": "Beyaz nokta üstteki kırmızı çemberin merkezinde. Mavi yay çemberin iki yanına uzanıyor. Sarı yatay kenar sağdan gelip yayda bitiyor."
+    },
+    "Kılavuzları göster": {
+      "at": 750,
+      "question": "Bu kez kavşaktan düz geçebilmeni sağlayan hangi kenar?",
+      "description": "Beyaz nokta ikinci baskının üst kavşağında. Sarı yatay sınır kesintisiz. Mavi yayın levhanın altına giren kısmını kesikli iz gösteriyor."
+    }
+  }
 };

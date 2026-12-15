@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
   "slug": "humanistik-ve-varoluscu-psikoloji",
-  "predict": "Elif dersin sonuna kadar kalırsa otobüse yetişebilecek mi?",
+  "predict": "Elif atölyeden 18.00’de çıkıp beş dakika yürürse son sefere yetişebilir mi? Bu bilgiden kararı hakkında ne çıkarabilirsin?",
   "transfer": {
     "prompt": "Aslı sahneye çıkmayı reddediyor ve “Kendimi en çok dekor yaparken işe yarar hissediyorum” diyor. Bu seçimi yalnızca çekingenlikle açıklarsan neyi kaçırırsın?",
     "answer": "Aslı kendi deneyiminde neye değer verdiğini söylüyor. Ona dekor yaparken hangi anların anlamlı geldiğini sorabilirsin. Böylece dışarıdan gördüğün davranışın yanında Aslı’nın seçimine yüklediği anlamı da hesaba katarsın."
@@ -10,74 +10,77 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir karar sırasında ihtiyaç, ilişki, anlam ve sorumluluk neyi görünür kılar? Maslow, Rogers, Frankl ve May’in farklı sorularını bir atölye öyküsünde karşılaştır.",
-  "hook": "Bir öğrenci okul atölyesinde çok sevdiği projeyi bırakmayı düşünüyor. Hoca ona bir nasihat verebilir veya kararın hangi koşullarda alındığını dinleyebilir.",
-  "bigIdea": "İhtiyaç, kişinin kendi anlatısı, yaşamın anlamı ve seçim sorumluluğu birbirini tamamlayabilen dört tartışma konusudur.",
+  "tagline": "Son otobüs yirmi dakika daha geç kalksa Elif atölyeye devam eder mi? Bir akşamı iki kez izle. Ulaşım, kişisel anlam ve karar arasındaki farkı keşfet.",
+  "hook": "Elif her hafta bir arkadaşına gitar öğretiyor. Bugün “Atölyeyi bırakabilirim” dedi. Kararını yorumlamadan önce ona ne sorardın?",
+  "bigIdea": "Otobüsün saati bir seçeneği mümkün kılabilir. Elif’in ne istediğini öğrenmek için onun sözlerine de ihtiyacın var. Aynı olayda ihtiyaç, deneyim, anlam ve sorumluluk ayrı sorulara kapı açar.",
   "story": [
-    "Abraham Maslow’un 1943 makalesi ihtiyaçları göreli öncelik üzerinden düşündü ve sıra için istisnalar tanıdı. Carl Rogers’ın kişi merkezli geleneğinde, empatik anlama, içtenlik ve koşulsuz olumlu kabul, terapötik ilişkinin koşulları arasında yer alır. Rogers’ın 1957 makalesi bütün modeli altı koşul üzerinden kurdu.",
-    "Viktor Frankl logoterapi yaklaşımında yaşamda anlamı merkezi bir tema yaptı. Kamplardan sağ çıktıktan sonra yazdığı eser belirli bir tarihsel deneyimin anlatısıdır. Rollo May, varoluşçu psikolojide kaygı, belirsizlik ve seçimi birlikte ele aldı. Varoluşçu bir okuma, bir meselenin kişinin değerleri ve sorumluluklarıyla nasıl bağlandığını sorabilir."
+    "Atölyenin kapısında gitarını kılıfına yerleştiren Elif bir an duruyor. “Bugün ilk defa bütün akoru kendi başına bastı. O anda yüzünü görmeliydin.” Sonra telefonuna bakıyor. Bir mesaj var. Son otobüsün kalkmasına beş dakika kalmış. Dersin bitmesine ise on dakika var. “Böyle giderse bırakabilirim.”",
+    "Bu öyküyü iki türlü sürdürebilirsin. “Öyleyse bırak” dersen Elif’in önündeki ikilemi tek hamlede çözmüş olursun. “Birinin öğrendiğini görmek sana iyi geliyor, bir yandan da eve nasıl döneceğini düşünüyorsun. Seni doğru mu anladım?” dersen Elif’e seni düzeltme fırsatı verirsin. Belki ulaşımın yanına hiç duymadığın bir neden daha ekleyecek.",
+    "Şimdi tek bir koşulu değiştir. Otobüs 17.55 yerine 18.15’te kalksın. Elif’in yürüyüşü yine beş dakika. Dönüş sorusuna yeni bir cevap buldun. Peki, henüz konuşmadığınız dinlenme ihtiyacı ya da ertesi günkü sınavı hakkında ne öğrendin?"
   ],
   "core": [
     {
-      "heading": "Esnek öncelik",
-      "body": "Maslow’un kuramında temel ihtiyaçların göreli önceliği duruma göre değişebilir. Örneğin yorgunluk bir görevde güvenli dinlenmeyi öne çıkarırken, insan yine de o görevin kendisi için taşıdığı anlamı koruyabilir."
+      "heading": "İhtiyaçların önceliği",
+      "body": "Maslow’un 1943’te ele aldığı ihtiyaçlar farklı koşullarda farklı ağırlıklar kazanabilir. Eve rahat dönmek isteyen Elif, aynı anda arkadaşına yardım etmekten de keyif alıyor. Bir ihtiyacı fark ettiğinde ötekilerin ortadan kalktığını varsayma."
     },
     {
-      "heading": "Kişinin öznel anlatısı",
-      "body": "Rogers’ın yaklaşımında dinleyen, konuşanın deneyimini onun çerçevesinden anlamaya çalışır. Birinin sözünü doğru anlayıp anlamadığını sormakla o kişi adına ne hissettiğine karar vermek arasındaki farkı incele."
+      "heading": "Elif’in kendi sözleri",
+      "body": "Rogers’ın kişi merkezli yaklaşımında empatik anlama, içtenlik ve koşulsuz olumlu kabul önem taşır. Bir cümleyi kendi sözlerinle geri söylerken “Doğru mu anladım?” diye sorman, Elif’in deneyimini nasıl ifade edeceğine kendisinin karar vermesine yer açar."
     },
     {
-      "heading": "Anlam ve belirsizlik",
-      "body": "Frankl’da anlam, belirli bir durum ve kişi için farklılaşabilir. May’de seçim açık olasılıkları ve bedelleri birlikte taşır. Her iki tartışmada da kurgusal bir hikâyenin analizi, klinik uygulamanın etkisine ilişkin ölçüm sağlamaz."
+      "heading": "Anlam ve seçim",
+      "body": "Frankl’ın anlam sorusuyla başlarsan Elif’in başkasına bir şey öğretmeye verdiği değeri araştırırsın. May’in seçim ve belirsizlik vurgusuysa her seçeneğin getirdiği sorumluluklara bakmaya çağırır. Atölye biterse arkadaşına nasıl destek olabilir?"
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Bir ihtiyaç değişirse",
-        "predict": "Atölye saati değişse bile başka hangi güçlük kalabilir?",
-        "do": "Maslow seçeneğinde birbirine rakip koşulları çıkar.",
-        "observe": "Ulaşım ve dinlenmeyi okul beklentisinden ayrı yaz.",
-        "explain": "Birden çok gereksinim aynı anda karar üzerinde etkili olabilir."
+        "predict": "Geç sefer gelince ulaşım dışında hangi ihtiyaç hâlâ önem taşıyabilir?",
+        "do": "Maslow’u seç. Geç seferdeki on dakikalık beklemeyi Elif’in ihtiyaçlarıyla ilişkilendir.",
+        "observe": "Yolculuk mümkün hâle geldi. Eve dönüşün dinlenmeye yetecek zaman bırakıp bırakmadığını henüz bilmiyorsun.",
+        "explain": "İhtiyaçların önceliği kişiye ve zamana göre değişir. Aynı çizelge iki kişiyi farklı etkileyebilir."
       },
       {
         "title": "Cümleyi kimin kurduğunu izle",
-        "predict": "Dinleyenin bir öğüdü ile Elif’in kendi anlatısı nasıl ayrılır?",
-        "do": "Rogers seçeneğinde doğrudan söylenen cümleyi oku.",
-        "observe": "Cümlenin iki duyguyu taşıyan kısımlarını işaretle.",
-        "explain": "Empatik anlama çelişen duyguların da ifade edilmesine yer açar."
+        "predict": "“Ayrılmayı istiyorum” sözünden sonra ne gelebilir?",
+        "do": "Rogers’ı seç. İpucundaki iki duyguyu koruyarak Elif’e bir karşılık yaz.",
+        "observe": "Elif hem ayrılmayı hem birlikte yapılan işi özleyeceğini dile getiriyor.",
+        "explain": "Bir yorum önerirken Elif’e “Böyle mi hissediyorsun?” diye sorarsan cevabı baştan belirlememiş olursun."
       },
       {
         "title": "Anlam ile kararı ayır",
-        "predict": "Proje bırakıldığında değer verilen şey bütünüyle kaybolur mu?",
-        "do": "Frankl ve May seçeneklerini sırayla aç.",
-        "observe": "Öğretme değerini, atölyeye devam seçeneğinden ayrı yaz.",
-        "explain": "Kişi bir değeri farklı bir eylem biçiminde sürdürebilir."
+        "predict": "Atölye biterse öğretmeye verilen değer de kaybolur mu?",
+        "do": "Frankl ve May’i sırayla aç. Elif’in önem verdiği şeyi ve önündeki belirsizliklerden birini belirt.",
+        "observe": "Birine öğretmek değerli kalabilir. Bunun nerede ve ne zaman sürebileceği ise belirsiz.",
+        "explain": "Bir değeri tarif etmek kişinin yarın ne yapacağına tek başına cevap vermez."
       }
-    ]
+    ],
+    "intro": "<a href=\"#karsilastirma\">Atölye kararı</a> bölümünde her seçim aynı sahneye başka bir soru getirir. Elif’in sözünü, çizelgeden okuduğun bilgiyi ve kendi yorumunu ayrı ayrı yaz."
   },
   "wow": [
     {
-      "title": "Esnek öncelik",
-      "body": "Maslow’un makalesinde ihtiyaçlar göreli olarak baskınlaşır. İstisnalar, kuramın özgün sunumunda ayrıca tartışılır."
+      "title": "Yirmi dakika",
+      "body": "İki çizelgede de Elif 18.05’te durakta. Tek bir saat değişikliğiyle on dakika geç kalmaktan on dakika erken gelmeye geçti."
     },
     {
-      "title": "Koşulların bütünü",
-      "body": "Rogers’ın 1957 makalesinde üç ünlü ilişki tutumuna ek olarak başka koşullar da yer alır. Karşı tarafın kabulü algılaması bunlardan biridir."
+      "title": "Bir cümle daha",
+      "body": "“Ayrılmak istiyorum” ile “Birlikte yaptığımız işi özlerim” aynı kişiden gelebilir. İkinci cümleyi atladığında ilk cümleyi nasıl yorumluyorsun?"
     },
     {
-      "title": "Belirsizliğin çift yönü",
-      "body": "May’in ele aldığı kaygı, seçimin anlamlı olmasından da doğabilir. Kuramsal açıklama kişinin hikâyesine ve tarihsel bağlama dayanır."
+      "title": "Üçüncü bir yol",
+      "body": "Birlikte çalışmanın saati değişebilir mi? Bu soruyla kalmak ve ayrılmak arasına yeni bir seçenek ekledin. Elif’in bu seçeneğe nasıl baktığı hâlâ açık."
     }
   ],
   "worked": {
-    "title": "Kararın iki düzeyi",
-    "prompt": "Elif geç saatte ulaşım bulamıyor ve atölyedeki öğretme işini değerli görüyor. Bu ikisini hangi kavramlarla açıklarsın?",
+    "title": "On dakika neyi değiştirir?",
+    "prompt": "“Elif otobüse yetişirse kesin kalır.” Bu çıkarımın hangi bölümünü sınayabilirsin?",
     "steps": [
-      "Ulaşımı görevi mümkün kılan koşul olarak incele.",
-      "Öğretme işini değer verilen katkı olarak ayrı düşün."
+      "Atölye 18.00’de bitiyor. Beş dakikalık yürüyüşle varış 18.05.",
+      "17.55 seferi on dakika önce, 18.15 seferi on dakika sonra. Geç seferi yakalayabilir.",
+      "Elif’e sor. “Dönüş yolunu ayarladığında devam etmek konusunda nasıl hissediyorsun?”"
     ],
-    "result": "Son otobüsün saati Elif’in atölyeye ulaşmasını sınırlar. Öğretmeye verdiği değer ise saat değişince ortadan kalkmayabilir. Aynı işi daha erken bir oturumda yapmayı isteyip istemediğini sormak, ulaşım koşuluyla etkinliğe yüklediği anlamı ayırmaya yardım eder."
+    "result": "Yeni çizelge ulaşım engelini kaldırıyor. Kalmak istediğine dair kanıt için Elif’in yanıtını beklemek gerekiyor."
   },
   "misconceptions": [
     {
@@ -187,5 +190,17 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
       "note": "Özgün kitap kaydı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Erken son sefer": {
+      "at": 500,
+      "question": "Elif durağa ulaştığında otobüs kaç dakika önce kalkmıştı?",
+      "description": "Saat 18.05. Elif durakta, 17.55’te hareket eden otobüs kadrajdan çıkmış."
+    },
+    "Geç son sefer": {
+      "at": 500,
+      "question": "Elif’in önünde kaç dakika var ve bu süre sana hangi kararı söylemiyor?",
+      "description": "Saat yine 18.05. Elif durağa ulaştı ve 18.15 seferine on dakika var."
+    }
+  }
 };

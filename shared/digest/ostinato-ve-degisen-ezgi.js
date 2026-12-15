@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
-  "predict": "Parça bitene kadar pes do ile sol kaç kez çift oluşturacak?",
+  "predict": "İkinci dönüş başlarken pes do’ya hangi ses eşlik edecek? Kulağını hangi vuruşa hazırlarsın?",
   "transfer": {
     "prompt": "Bir piyanist sol eliyle sürekli do–sol–la çalıyor. Sağ eli dört notalık bir cümleyi yineliyor. Eller aynı anda başlayıp eşit aralıklarla çalarsa iki kalıp kaç vuruş sonra yeniden birlikte başlar?",
     "answer": "Sol el üç, sağ el dört vuruşta başa döner. Üç ile dördün en küçük ortak katı 12’dir. On iki vuruş tamamlandığında sol el kalıbı dört, sağ el cümlesi üç kez çalmış olur."
@@ -10,75 +10,76 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Küçük bir topluluk provasının ilk tekrarında yalnız bas hattı duyuluyor. Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
-  "hook": "Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
-  "bigIdea": "Tiz sesler do–si–la diye inerken bası dinle. Pes do–sol kalıbının üç kez tekrarlandığını duyabiliyor musun? Grafikte altı notayı ikişer ikişer gruplayarak seslerin sırasını ve ritmini karşılaştırabilirsin.",
+  "tagline": "Bir bas kalıbının üç dönüşünü dinle. Bir el do–sol çiftini yinelerken diğer elin do, si ve la seslerinin hangi vuruşlarda girdiğini bul.",
+  "hook": "Bir el sürekli do–sol çalıyor. Öteki el üç basamak iniyor. Üstteki sesler dikkatini çekince altta aynı çiftin döndüğünü nasıl anlarsın?",
+  "bigIdea": "Pes do ve sol her 0,70 saniyede aynı sırayla geri gelir. Üst ezgideki do, si ve la bu dönüşlerin başına yerleşir. Tekrarı duymak için bir sesin yüksekliğini ve giriş anını birlikte izleyebilirsin.",
   "story": [
-    "Küçük bir topluluk provasının ilk tekrarında yalnız bas hattı duyuluyor. İkinci tekrarda ona daha tiz bir ezgi katılıyor. Kalabalıklaşan sesi tek bir sıra gibi izlemek zor olabilir. İlk dinleyişte yalnız pes sesleri mırıldan, sonraki dinleyişte tiz seslerin yönüne dön.",
-    "“Pes do–sol çifti üç kez yinelenir. Altı başlangıç 0,35 saniye aralıklıdır.” “Aynı pes do–sol çiftlerinin üstünde daha uzun tiz do, si ve la duyulur.” Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır. Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz."
+    "Sol elinin iki parmağıyla masaya sırayla vur. Her ilk parmak vuruşunda sağ elini de masaya değdir. Sol elin altı kez dokunduğunda sağ elin yalnız üç kez dokunmuş olacak. Şimdi sol elin her dönüşüne başka bir hece söyle. Bir elin düzeni sürerken üstüne yeni bir cümle kurdun.",
+    "Piyanoda sol elin ilk vuruşunu pes do, ikincisini sol yapalım. Sağ eldeki tiz do ilk pes do’yla birlikte başlar. Sonra soldaki el başa dönerken sağdaki bir basamak iner. İkinci kez pes do’ya si, üçüncü kez la eşlik eder. Birkaç kez dinle. Bu defa üst sesi mırıldanırken masaya yalnızca pes do’larda vurmayı dene."
   ],
   "core": [
     {
       "heading": "Ostinato",
-      "body": "Bir bölüm boyunca belirgin biçimde yinelenen ritmik veya ezgisel kalıp. Birinci, üçüncü ve beşinci başlangıçlarda aynı pes do yeniden gelir. İki notalık sınırı seçtiğinde altı sesin üç tekrardan kurulduğunu hem dinleyerek hem de grafikte izleyebilirsin."
+      "body": "Kısa bir ritim ya da ezgi parçası bir bölüm boyunca dönüp durduğunda ona ostinato denir. Burada iki sesin adını bilmek yetmez. Bir sonraki dönüşte seslerin aynı sırayla, aynı zaman aralıklarıyla geldiğini de görmek gerekir."
     },
     {
       "heading": "Bas hattı",
-      "body": "Çok sesli dokunun pes bölgesinde izlenebilen ses dizisi. Tiz sesler do–si–la diye inerken bas, do–sol kalıbını üç kez yineler. Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır."
+      "body": "İki el bir arada çalarken en pes çizgiyi kulakla seçmeye çalış. Do ile sol arasında 0,35 saniye var. Aynı pes do’ya geri dönmekse iki adım, yani 0,70 saniye alıyor."
     },
     {
       "heading": "Üst ses",
-      "body": "Birden çok katman arasında daha tiz bölgede hareket eden ezgisel çizgi. Pes hattın ilk ve sonraki iki sesini sıra ve ritim açısından eşleştir. Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz."
+      "body": "Tiz do, si ve la her biri 0,54 saniye süren bir iniş çiziyor. Sol el ikinci sesine geçtiğinde üstteki nota hâlâ tınlıyor. İki çizgi birlikte başlayıp farklı anlarda değişebiliyor."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "<a href=\"#atolye\">İki icrayı karşılaştır</a>. Her kartta bir örnek dinlersin. Animasyondaki tam bir dinleyişte soldaki ibre üç tur atar.",
     "experiments": [
       {
         "title": "Yalnız bas kalıbı · ilk okuma",
-        "predict": "Üst ses değişmeye başladığında alttaki kalıbın aynı kaldığını dinlerken nasıl gösterebilirsin?",
-        "do": "“Yalnız bas kalıbı” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Birinci, üçüncü ve beşinci başlangıçlarda aynı pes do yeniden gelir.",
-        "explain": "İki notalık sınırı seçtiğinde altı sesin üç tekrardan kurulduğunu hem dinleyerek hem de grafikte izleyebilirsin."
+        "predict": "İki pes do arasına kaç sol girecek?",
+        "do": "Yalnız bas kalıbını aç. Birinci do’dan ikinci do’ya kadar duyduklarını say.",
+        "observe": "Do’dan 0,35 saniye sonra sol gelir. İkinci do, 0,70’inci saniyede girer.",
+        "explain": "Aynı yere dönebilmek için iki başlangıç aralığını geçmen gerekir."
       },
       {
         "title": "Bas ve üst ezgi · karşılaştırma",
-        "predict": "“Bas ve üst ezgi” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Birinci, üçüncü ve beşinci başlangıçlarda aynı pes do yeniden gelir.",
-        "do": "“Bas ve üst ezgi” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Tiz hat do–si–la diye inerken pes do–sol üç kez, önceki anlarda tekrarlanır.",
-        "explain": "Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır."
+        "predict": "İkinci dönüşte üst ses inerken basın ilk sesi de değişecek mi?",
+        "do": "Bas ve üst ezgiyi aç. Grafikte 0,70 ile 1,40 saniyedeki girişleri iki ayrı sütun gibi oku.",
+        "observe": "İki sütunda da altta pes do var. Üstte ilkinde si, ikincisinde la başlıyor.",
+        "explain": "Basın iki dönüşünü aynı yapan, eşlik eden üst seslerden bağımsız izleyebildiğin sıra ve ritimdir."
       },
       {
         "title": "Üst ses · sınır",
-        "predict": "Tiz bir nota seslendiği anda basın hangi perdesini duyacağını önceden söyleyebilir misin?",
-        "do": "Her tiz başlangıcı grafikte aşağı doğru izle ve alt hattaki aynı anı gösteren çubuğu bul.",
-        "observe": "Tiz do, si ve la seslerinin üçü de birer pes do ile aynı anda başlar. Pes sol her çiftin ikinci yarısında gelir.",
-        "explain": "Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz."
+        "predict": "İkinci sol başladığında üstteki si susmuş olur mu?",
+        "do": "İkinci sütunda si’nin sağ ucunu alttaki sol başlangıcıyla karşılaştır.",
+        "observe": "Si 0,70’te başlar ve 1,24’e kadar sürer. Sol 1,05’te girer.",
+        "explain": "İki ses 0,19 saniye birlikte duyulur. Üst ses bir bas notasından ötekine uzanır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Yalnız bas kalıbı",
-      "body": "Birinci, üçüncü ve beşinci başlangıçlarda aynı pes do yeniden gelir. İki notalık sınırı seçtiğinde altı sesin üç tekrardan kurulduğunu hem dinleyerek hem de grafikte izleyebilirsin."
+      "title": "Bir adım mı, bir tur mu?",
+      "body": "İbre aşağı geldiğinde sol notasını duyarsın. Başa döndüğünde yeniden do gelir. Tek adımda yeni bir nota, iki adımda aynı başlangıç duyulur."
     },
     {
-      "title": "Bas ve üst ezgi",
-      "body": "Tiz hat do–si–la diye inerken pes do–sol üç kez, önceki anlarda tekrarlanır. Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır."
+      "title": "İki ayrı do",
+      "body": "İlk vuruşta duyulan seslerin adı do. Aralarında iki oktav olduğu için birini pes, diğerini çok daha tiz duyarsın. İkinci dönüşte yalnızca pes olan geri gelir."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz."
+      "title": "Dönen kalıbın sınırı",
+      "body": "Üç tekrarı kayıtta duyabilirsin. Dördüncü dönüşte de aynı çiftin geleceği bir beklentidir. Müziğin devamında besteci bu beklentiyi bozabilir."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte ostinato",
-    "prompt": "Bir bölümde alt ses la–mi–la–mi giderken üstte do–re–fa–mi duyuluyor. Hangi iki sesi tekrar birimi olarak işaretlersin?",
+    "title": "Üstteki la hangi vuruşa denk gelir?",
+    "prompt": "Pes do ile sol 0,35 saniye arayla dönüşümlü çalıyor. Her do’da üstte yeni bir ses başlıyor. Do, si, la dizisinin son sesi kaçıncı bas vuruşunda girer?",
     "steps": [
-      "Önce pes hattı tiz hattan perde bölgelerine göre ayır.",
-      "Pes hattın ilk ve sonraki iki sesini sıra ve ritim açısından eşleştir."
+      "Üstteki do, ilk bas vuruşuyla birlikte başlar.",
+      "Si için bir do–sol çifti geçer. Şimdi üçüncü bas vuruşundasın.",
+      "İkinci çift de bitince dört aralık geçmiş olur. 4 × 0,35 = 1,40 saniye."
     ],
-    "result": "Gösterilen bölümde la–mi çifti tekrarlanan bas birimine adaydır."
+    "result": "La beşinci bas vuruşunda pes do ile birlikte girer. Başlangıçtaki ilk vuruşu da saydın."
   },
   "misconceptions": [
     {
@@ -120,29 +121,29 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
       "Üst ses"
     ],
     "body": [
-      "“Ostinatonun üzerinde değişen ezgi” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Bir bölümde alt ses la–mi–la–mi giderken üstte do–re–fa–mi duyuluyor. Hangi iki sesi tekrar birimi olarak işaretlersin? Pes hattın ilk ve sonraki iki sesini sıra ve ritim açısından eşleştir. Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz."
+      "Dört ölçülük bir kayıtta yalnızca basın giriş anlarını işaretle. Sonra aynı anların üzerine perde adlarını yaz. Ritim tekrarlanırken seslerin sırası farklılaşırsa kalıbın hangi özelliğine hâlâ ostinato diyebilirsin?"
     ]
   },
   "quiz": [
     {
-      "question": "“Yalnız bas kalıbı” ile “Bas ve üst ezgi” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Üst ezgi geldiğinde aynı bas kalıbının sürdüğünü hangi gözlem destekler?",
       "options": [
-        "Ostinato varsa üst ses de aynı iki notayı sürekli yinelemelidir",
-        "Tiz hat do–si–la diye inerken pes do–sol üç kez, önceki anlarda tekrarlanır.",
-        "Yeni bir ses katıldığında önceden duyulan basın temposu mutlaka değişir"
+        "İki elde de yalnız do ve sol duyulur.",
+        "Üstte do, si ve la duyulurken altta do–sol aynı aralıklarla üç kez döner.",
+        "Bas her dönüşte bir basamak aşağı iner."
       ],
       "answer": 1,
-      "explanation": "Yeni ezginin yönü dinleyenin dikkatini çekse de basın perde sırası ile başlangıç düzeni iki kayıtta aynıdır."
+      "explanation": "Pes do ile sol aynı sırada ve aynı anlarda geri gelir. Üstteki üç ses farklı bir çizgi kurar."
     },
     {
-      "question": "Bir bölüm boyunca belirgin biçimde yinelenen ritmik veya ezgisel kalıp Bu tanım hangi terime ait?",
+      "question": "Bir müzik bölümünde sürekli yinelenen kısa ritim ya da ezgi kalıbına ne ad verilir?",
       "options": [
         "Bas hattı",
         "Üst ses",
         "Ostinato"
       ],
       "answer": 2,
-      "explanation": "Ostinato bu örnekte şöyle izlenebilir: Birinci, üçüncü ve beşinci başlangıçlarda aynı pes do yeniden gelir."
+      "explanation": "Ostinato bir tekrar biçimidir. Bu örnekteki kalıp basta duyuluyor, başka bir parçada üst seste de duyulabilir."
     },
     {
       "question": "Bir bölümde alt ses la–mi–la–mi giderken üstte do–re–fa–mi duyuluyor. Hangi iki sesi tekrar birimi olarak işaretlersin?",
@@ -179,5 +180,17 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında müzikal doku bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Yalnız bas kalıbı": {
+      "at": 398,
+      "question": "İkinci turda ilk hangi bas notasına döndün?",
+      "description": "İbre ikinci turun başını geçti. Sağda ikinci sütunun altındaki do çalıyor. Üst sıra boş."
+    },
+    "Bas ve üst ezgi": {
+      "at": 398,
+      "question": "Aynı anda başlayan iki nota hangileri?",
+      "description": "Yaklaşık 0,81 saniyede ikinci sütunda altta pes do, üstte si aydınlanıyor."
+    }
+  }
 };

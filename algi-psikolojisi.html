@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Algı Psikolojisi: Yanılsamalar, Eşikler, Sinyal Saptama ve Tepki Süresi</title>
-<meta name="description" content="İki çizgi aynı uzunlukta, ama biri açıkça uzun görünüyor. Ne kadar uzun? Psikofizik algıyı sayıya döker; bu sayfada denek sensin: eşiğini, ölçütünü ve tepki süreni kendin ölç.">
+<meta name="description" content="Kanatları değiştir, iki çizgiyi gözüne eşit gelene kadar ayarla. Kendi ölçümlerinde ilk bakışın, başlangıç noktasının ve tekrarın payını araştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -81,7 +81,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="algi-psikolojisi">
 <main class="app-content">
 <h1>Algı Psikolojisi</h1>
-<p class="hint">Algı ölçülebilir mi? Psikofizik, fiziksel uyaranla onun yarattığı duyum arasındaki ilişkiyi sayıya döker. Bu sayfada denek sensin: yanılsamalarda öznel eşitlik noktanı, bir uzunluk farkını fark etme eşiğini, gürültü içinde bir işareti seçme duyarlılığını ve tepki süreni ölç. Her görevin bir benzetilmiş gözlemcisi var; görevleri yapmadan da sayfayı kullanabilirsin. Beş deney sekmesindeki denemelerin sayfa açıkken bellekte durur. Mozaik atölyesinde kaydettiğin yorum aynı tarayıcıda tekrar açılır. Sonuçlar bir öğrenme deneyidir, tanı ya da değerlendirme değildir.</p>
+<p class="hint">Kanatlı çizgileri eşit görünene kadar ayarla. Sonra alt çizginin uçlarını değiştirip yeniden dene. Her ayarın ortalamasını ayrı görebilirsin. Çizgi denemeleri bu sayfa açıkken tutulur. Mozaik atölyesindeki yorumunu daha sonra aynı tarayıcıda açabilirsin. Bu alıştırmaların amacı algıyı nasıl ölçebileceğini göstermek.</p>
 
 <div class="ap-tabs" role="tablist" aria-label="Algı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-il" role="tab" aria-controls="panel-il" aria-selected="true" tabindex="0">01 · Yanılsamalar</button>
@@ -111,7 +111,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="ap-stat"><small>Deneme sayısı</small><strong id="ilCount"></strong><em id="ilCountD"></em></div>
 </div>
 <p class="ap-status" id="ilStatus" role="status"></p>
-<div class="ap-plate"><h2>Bu yanılsamadaki denemelerin</h2><div style="padding:10px 16px"><ol class="ap-log" id="ilLog"></ol><p class="ap-note" id="ilLogEmpty">Henüz deneme yok.</p></div></div>
+<div class="ap-plate"><h2>Bu yanılsamadaki denemelerin</h2><div style="padding:10px 16px"><ul class="ap-note" id="mlGroups" aria-label="Aynı ayarla yapılan denemeler" hidden></ul><ol class="ap-log" id="ilLog"></ol><p class="ap-note" id="ilLogEmpty">Henüz deneme yok.</p></div></div>
 </div>
 <aside class="ap-panel"><h2>Yanılsama ve ayar</h2>
 <div class="ap-field"><label for="ilKind">Yanılsama</label><select id="ilKind"><option value="ml" selected>Müller-Lyer: kanatlı çizgiler</option><option value="eb">Ebbinghaus: çevrelenmiş daireler</option><option value="cafe">Kafe duvarı: eğik görünen çizgiler</option><option value="sc">Eşzamanlı karşıtlık: gri kareler</option><option value="hg">Hermann ızgarası: hayalet lekeler</option></select></div>
@@ -608,7 +608,7 @@ function ilUpdate() {
   const k = il.kind;
   ['mlAngle', 'mlFin', 'ebBig', 'ebGap', 'cfMortar', 'cfWidth', 'scBg', 'scSize', 'hgSq', 'hgSt'].forEach((id) => put(id + 'Out', fmt(+$(id).value, 0) + (id === 'mlAngle' ? '°' : id === 'cfMortar' ? '' : ' birim')));
   $('ilReveal').textContent = il.reveal ? 'Hileyi gizle' : 'Hileyi göster';
-  const log = il.log[k];
+  const log = k === 'ml' ? il.log.ml.filter(x => x.params === ilParams(k)) : il.log[k];
   if (k === 'hg') {
     put('ilSetLab', 'Koşul'); put('ilSet', hgCond()); put('ilSetD', 'kare ' + $('hgSq').value + ', sokak ' + $('hgSt').value + ' birim');
     put('ilTruth', 'aynı'); put('ilTruthD', 'bütün sokak pikselleri aynı değerde');
@@ -628,7 +628,7 @@ function ilUpdate() {
       const S = K.summarize(log.map((x) => x.v), I.truth);
       put('ilMean', adjText(k, S.mean)); put('ilMeanD', (S.n > 1 ? 'ss ' + fmt(S.sd, k === 'sc' ? 1 : 2) + ' · SH ' + fmt(S.se, 2) + ' · ' : '') + ilEffect(k, S.mean));
     } else { put('ilLast', '—'); put('ilLastD', 'Eşit görünene dek ayarla, sonra "Eşit görünüyor".'); put('ilMean', '—'); put('ilMeanD', ''); }
-    put('ilCount', String(log.length)); put('ilCountD', log.length ? 'bu yanılsamada' : 'birkaç deneme önerilir');
+    put('ilCount', String(log.length)); put('ilCountD', k === 'ml' ? 'seçili ayarlarla' : log.length ? 'bu yanılsamada' : 'birkaç deneme önerilir');
     put('ilStatus', ilStatus(k, log));
   }
   ilLogDraw(); ilDraw();
@@ -653,13 +653,18 @@ function ilStatus(k, log) {
   }
   const I = ilAdjCfg(), S = K.summarize(log.map((x) => x.v), I.truth), last = log[log.length - 1];
   let msg = '';
-  if (k === 'ml') msg = `Son denemede alttaki çizgiyi %${fmt(last.v, 1)}'e getirince eşit gördün: ${last.v >= 100 ? 'ok başlı (ya da kanatsız) çizgiyi, dışa kanatlı çizgiyle eşit görmek için fiziksel olarak uzatman gerekti' : 'karşılaştırma çizgisi fiziksel olarak kısa kaldı'}. `;
+  if (k === 'ml') {
+    const comparison = last.v === 100 ? 'İki gövdenin ölçüsü de aynı.' :
+      last.v > 100 ? 'Eşit görünmesi için alt çizgiyi uzatman gerekti.' : 'Alt çizgi daha kısayken eşit göründü.';
+    msg = `Son denemede %${fmt(last.v, 1)} ayarında çizgileri eşit gördün. ${comparison} `;
+  }
   else if (k === 'eb') msg = `Son denemede sağdaki daireyi %${fmt(last.v, 1)} çapta eşit gördün${last.v < 100 ? ': küçük dairelerle çevrili daire fiziksel olarak daha küçükken eşit göründü' : ''}. `;
   else if (k === 'cafe') msg = `Son denemede çizgileri ${fmt(Math.abs(last.v), 1)}° eğince yatay gördün; fiziksel olarak yatay oldukları 0°'de eğik görünüyorlardı. `;
   else msg = `Son denemede açık zemindeki kareyi ${fmt(last.v, 0)} düzeyinde eşit gördün; standart 128. ${last.v > 128 ? 'Koyu zemindeki kare daha açık görünüyordu.' : ''} `;
   if (S.n >= 3) {
-    const t = S.bias / S.se;
-    msg += `${S.n} denemenin ortalaması ${adjText(k, S.mean)}, standart hatası ${fmt(S.se, 2)}: sapma ${Math.abs(t) >= 2 ? 'standart hatanın ' + fmt(Math.abs(t), 1) + ' katı, rastgele saçılmayla açıklanması zor' : 'standart hatanın ' + fmt(Math.abs(t), 1) + ' katı; bu kadar denemeyle rastgele saçılmadan ayrılamıyor'}.`;
+    msg += `${S.n} denemenin ortalaması ${adjText(k, S.mean)}, standart hatası ${fmt(S.se, 2)}. `;
+    msg += S.se > 0 ? `Sapmanın büyüklüğü standart hatanın ${fmt(Math.abs(S.bias / S.se), 1)} katı. Yeni denemelerde yön ve büyüklüğü yeniden karşılaştır.` :
+      'Bütün ayarlar aynı çıktığı için sapmayı standart hataya bölemeyiz.';
   } else msg += 'Birkaç deneme daha yaparsan ortalamanın sapması ile saçılmayı karşılaştırabilirsin.';
   return msg;
 }
@@ -675,6 +680,20 @@ function ilLogDraw() {
   const html = log.map((x) => k === 'hg' ? `<li>${x.cond}: ${x.yes ? 'leke var' : 'leke yok'}</li>` : `<li>${adjText(k, x.v)} — ${ilEffect(k, x.v)} <span style="color:var(--text-muted)">(${x.params})</span></li>`).join('');
   if (ol.innerHTML !== html) ol.innerHTML = html;
   $('ilLogEmpty').hidden = log.length > 0;
+  const groups = $('mlGroups');
+  groups.hidden = k !== 'ml' || !log.length;
+  if (groups.hidden) return;
+  const bySetting = new Map();
+  for (const {params, v} of log) {
+    if (!bySetting.has(params)) bySetting.set(params, []);
+    bySetting.get(params).push(v);
+  }
+  const items = Array.from(bySetting, ([params, values]) => {
+    const li = document.createElement('li');
+    li.textContent = params + ' · ' + values.length + ' deneme · ortalama ' + adjText(k, K.summarize(values, 100).mean);
+    return li;
+  });
+  groups.replaceChildren(...items);
 }
 function ilScale(s) { const k = s.w / 600; s.g.save(); s.g.scale(k, k); return k; }
 function ilDraw() {

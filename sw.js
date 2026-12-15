@@ -8,7 +8,7 @@
  */
 
 // --- generated:version ---
-const VERSION = "acelya-0480157454";
+const VERSION = "acelya-29c9ac3225";
 // --- end:version ---
 
 // --- generated:core ---
@@ -21,7 +21,7 @@ const CORE = [
   "shared/notebook.js",
   "shared/notebook.css",
   "shared/app.js",
-  "shared/catalog.js?v=142d1c79875cc208",
+  "shared/catalog.js?v=167ae6555dcf8dbb",
   "shared/digest.css",
   "shared/digest.js",
   "shared/icons.js",

@@ -154,6 +154,16 @@ if (process.argv.includes("--browser")) {
       await page.click("#adjPlus"); await has("ilSet", "%112,5"); await page.click("#adjMinus"); await page.click("#adjMinus"); await has("ilSet", "%111,5");
       await page.click("#ilRecord"); await has("ilLast", "%111,5"); await has("ilLastD", "+%11,5"); await has("ilCount", "1"); await has("ilStatus", "uzatman gerekti"); await has("ilSet", "%85,5");
       await page.click("#ilRecord"); await page.click("#ilRecord"); await has("ilCount", "3"); await has("ilStatus", "3 denemenin ortalaması");
+      await sel("mlCmp", "none"); await has("ilCount", "0");
+      for (let i = 0; i < 3; i++) {
+        await page.locator("#adj").evaluate(el => { el.value = "100"; el.dispatchEvent(new Event("input")); });
+        await page.click("#ilRecord");
+      }
+      await has("ilStatus", "İki gövdenin ölçüsü de aynı");
+      await has("ilStatus", "standart hataya bölemeyiz");
+      await has("ilMean", "%100,0");
+      ok(await page.locator("#mlGroups li").count() === 2, "Koşul ortalamaları ayrıldı");
+      await sel("mlCmp", "in"); await has("ilCount", "3");
       await page.click("#ilReveal"); ok((await page.locator("#ilReveal").getAttribute("aria-pressed")) === "true", "hile düğmesi"); await page.click("#ilReveal");
       await sel("ilKind", "eb"); await has("ilTitle", "Ebbinghaus"); await has("ilTruthD", "52 birim"); ok((await inked("ilCanvas")) > 0.02, "Ebbinghaus çizili"); await has("ilCount", "0");
       await sel("ilKind", "cafe"); await has("ilTruth", "0,0°"); ok((await inked("ilCanvas")) > 0.2, "kafe duvarı çizili"); await sel("cfShift", "0"); await has("ilStatus", "sütunlar oluşur"); ok(!/dama/.test(await page.locator("#cfShift").textContent()), "kaymasız düzen dama tahtası değil");

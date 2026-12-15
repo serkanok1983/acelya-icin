@@ -35,23 +35,85 @@
       "Varsayımı sınırla",
       "Satırın atlanması daha kısa bir nüsha, yani kısa bir metin tanığı oluşturabilir. Farkı saptamak kopyacının niyetini bilmek için yeterli mi?",
     ],
-    [
-      "hasarli-metinde-tamamlama",
-      "Yırtığın iki kenarı",
-      "yirtik",
-      "Korunan metin",
-      "İki çuval|            |ambara girdi.",
-      "Editörün önerisi",
-      "İki çuval|[arpa?]|ambara girdi.",
-      "İki çuval",
-      "[arpa?]",
-      "Kalan izi ayır",
-      "Solda miktar, sağda varış yeri korunmuş. Aradaki mal adı kaybolmuş.",
-      "Öneriyi boşluğa taşı",
-      "Arpa sözcüğü hasarlı yere oturuyor. Ayraçlar onun editörce eklendiğini gösteriyor.",
-      "Eksik kanıtı gör",
-      "Benzer teslim listesi öneriyi destekleyebilir. Yırtık yerde görünür harf sayısı yine sıfırdır.",
-    ],
+    {
+      slug: "hasarli-metinde-tamamlama",
+      title: "Yırtıkta hangi harfi gördün?",
+      lead: "Bir ambar pusulasını baskıya hazırlıyorsun. Ortadaki yırtığı açık bırak. Malın adı ilk kez hangi kâğıtta görünecek?",
+      steps: [
+        { title: "İki kıyıyı oku", text: "Pusulanın solunda iki çuval var. Sağda nereye girdikleri yazıyor. Aradaki boşluğu doldurmadan yükün adını söyleyebilir misin?" },
+        { title: "Önerinin izini sür", text: "Editör, pusuladaki boşluğa “arpa” yazmayı düşünüyor. “Un” sözcüğünü de dene. İki okumadan birini seçmek için hangi harfe ihtiyacın var?" },
+        { title: "Yayına hazırla", text: "Baskı satırında köşeli ayraçlar eklenen sözcüğü çevreliyor. Soru işaretiyle okura bu seçimin ne kadar güvenilir olduğunu bildiriyorsun." },
+      ],
+      choices: {
+        label: "Ek belgenin türü",
+        options: ["Editörün önerisi", "Teslim makbuzu"],
+        results: [
+          "“Arpa” yalnız editörün notunda geçiyor. Pusulanın sağlam uçları çuval sayısını ve varış yerini veriyor. Malın adı için başka okumalar da mümkün.",
+          "Pusula ile makbuz aynı 42 numaralı teslimata ait. “Arpa” makbuzda açıkça okunuyor. Pusulada bu sözcüğe ait hiçbir harf görünmediği için tamamlamayı yine ayraçla gösterdim.",
+        ],
+        captions: [null, [
+          null,
+          "Makbuzda “arpa” yazıyor. İki kâğıdın numarasına ve çuval sayısına bak. Bu makbuzu başka bir yükün makbuzundan nasıl ayırdın?",
+          "Şimdi arpa için bir dayanağın var. Makbuz teslim edilen ürünü bildiriyor. Pusulayı yazan kişinin hangi sözcükleri kullandığı hâlâ açık bir soru.",
+        ]],
+      },
+      draw(g, t) {
+        const { paper, gold, teal } = g.colors;
+        const read = g.phase(t, 0, 0.3), slide = g.phase(t, 0.26, 0.53);
+        const match = g.phase(t, 0.5, 0.74), print = g.phase(t, 0.72, 1);
+        const cx = 380;
+        const ctx = g.ctx;
+        // Yırtığın iki kenarı yerinde kalır. Ek belge hep ayrı bir katmanda.
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.translate(0, (side < 0 ? 22 : -22) * (1 - read));
+          const outer = side < 0 ? 45 : 755;
+          const edge = Array.from({ length: 20 }, (_, i) => [cx + side * (69 + (13 * i + i * i) % 23), 25 + i * 7]);
+          g.path([[outer, 25], ...edge, [outer, 158]], olive, 2, sheet, true);
+          g.path(edge, "#fff4d3", 5);
+          g.line(outer - side * 12, 80, cx + side * 99, 80, olive, 1);
+          if (side < 0) {
+            g.text(70, 65, "Pusula 42", 26, wine);
+            g.text(70, 130, "İki çuval", 36, ink);
+            g.line(70, 140, 70 + 154 * read, 140, blue, 4);
+          } else {
+            g.text(514, 65, "Ambar defteri", 24, wine);
+            g.text(493, 130, "ambara girdi.", 34, ink);
+            g.line(491, 140, 491 + 237 * read, 140, blue, 4);
+          }
+          ctx.restore();
+        }
+        for (const x of [cx - 31, cx, cx + 31]) g.circle(x, 119, 4, gold);
+        const y = 188 + 30 * (1 - slide);
+        g.rect(98, y, 604, 86, g.choice ? "#bce6dd" : "#ffdfa4");
+        g.rect(106, y + 8, 588, 70, null, olive, 1);
+        g.line(302, y + 14, 302, y + 72, olive, 2);
+        g.text(206, y + 52, g.choice ? "Makbuz 42" : "Editör notu", 26, blue, "center");
+        g.text(497, y + 54, g.choice ? "İki çuval arpa" : "arpa mı, un mu?", 31, ink, "center");
+        if (g.choice && slide) {
+          const x = 65;
+          g.path([[x, 71], [x - 35, 71], [x - 35, y + 44], [x + 33, y + 44]], teal, 3);
+          g.circle(x - 35, 71 + (y - 27) * slide, 7, teal);
+          g.line(67, 71, 67 + 133 * match, 71, wine, 3);
+        }
+        const x = g.choice ? 534 : 370;
+        if (match) {
+          g.rect(x - 4, y + 19, 91 * match, 46, "#a94a391f", wine, 2);
+          g.circle(x - 4 + 91 * match, y + 65, 6, wine);
+        }
+        if (print) {
+          if (print > 0.65) g.text(195, 359, "İki çuval", 32, paper, "center");
+          const u = (1 - print) ** 2;
+          g.text(380 + (x + 39 - 380) * u, 359 - 53 * u, "[arpa?]", 34, g.choice ? teal : gold, "center");
+          if (print > 0.65) g.text(590, 359, "ambara girdi.", 32, paper, "center");
+
+          g.line(318, 373, 318 + 124 * print, 373, gold, 3);
+        } else {
+          g.text(400, 357, t < 0.29 ? "Pusulada nereye kadar okuyabildin?" :
+            g.choice ? "İki belgeyi hangi sayı bağlıyor?" : "İki sözcük de cümleye uyuyor mu?", 26, paper, "center");
+        }
+      },
+    },
     {
       slug: "kisaltmalarin-acilimi",
       title: "“kr.” hangi satırda çözülüyor?",
@@ -155,23 +217,76 @@
       "Soruyu seç",
       "Yazım tarihi araştırması eski harfleri, güncel okuma ise anlaşılır biçimi gerektirebilir.",
     ],
-    [
-      "kenar-notu-ve-ana-metin",
-      "Yazın yanına düşülen güz",
-      "kenar",
-      "Ana satır",
-      "Köprü o yaz|tamamlandı.",
-      "Kenar notu",
-      "o yaz|Hayır, güzde!",
-      "yaz",
-      "güzde",
-      "Satırın mürekkebini izle",
-      "Köprünün tamamlanışı ana metinde yaz mevsimine bağlanmış.",
-      "Kenar işaretini izle",
-      "Farklı renkteki düzeltme, o yaz ifadesinin hizasında duruyor.",
-      "İki sesi ayır",
-      "Kenar notunun yerini ve rengini aktarmak, iki mevsimi iki ayrı iddia olarak korur.",
-    ],
+    {
+      slug: "kenar-notu-ve-ana-metin",
+      title: "Mevsimi kim değiştirdi?",
+      lead: "Köprüyle ilgili cümleyi kopyalıyorsun. Kırmızı notu kenarda tutarsan ve satıra geçirirsen sonraki okur ne görür?",
+      steps: [
+        { title: "İtirazı bul", text: "Üstteki yaprağın ana satırını oku. Kenarda kırmızı yazılmış “Hayır, güzde!” sözünün hangi iki kelimeye yöneldiğini izle." },
+        { title: "İki yere kopyala", text: "Yeni yaprakta yaz mevsiminin altını çiz. Güzü hangi alana aktaracaksın? Sayfanın sağında not için ayrılan yere bak." },
+        { title: "Kopyayı tek başına oku", text: "Yaz ve güz aynı sayfada görünüyor. “Hayır” sözü de kaldığı için iki mevsim arasındaki itirazı duyabiliyorsun. Köprü hangi ayda bitti, biliyor musun?" },
+      ],
+      choices: {
+        label: "Notun konumu",
+        options: ["Sayfa kenarı", "Satır içine alınmış"],
+        results: [
+          "Yeni yaprağın ana satırında “o yaz”, kenarında “Hayır, güzde!” duruyor. İtirazın yerini korumak, iki iddiayı ayrı ayrı okumamı sağladı.",
+          "Kopyada yalnız “o güzde” kaldı. Eski yaprakla karşılaştırınca hem “yaz”ın hem itirazı bildiren “Hayır”ın kaybolduğunu gördüm. Kopya tek başına bu değişikliği göstermiyor.",
+        ],
+        captions: [null, [
+          null,
+          "Kopyacı şimdi kenardaki mevsimi alt satıra taşıyor. Cümlede hangi kelimeye yer kalmayacak? “Hayır” sözü de kopyalanıyor mu?",
+          "Alt yaprağı eline alan biri “güzde”yi doğrudan anlatıcının sözü sayabilir. Üstteki yaprak olmasaydı bunu sorgulamak için hangi ipucu kalırdı?",
+        ]],
+      },
+      draw(g, t) {
+        const { teal, gold, paper } = g.colors;
+        const a = g.phase(t, 0, 0.32), b = g.phase(t, 0.32, 0.72), c = g.phase(t, 0.72, 1);
+        // Eski yaprak ile kopyanın üst üste gelen sözcükleri aynı eksende.
+        for (const top of [17, 228]) {
+          const old = top === 17, margin = old || !g.choice;
+          g.rect(34, top, 732, 109, old ? sheet : "#ffedca");
+          g.text(56, top + 35, old ? "İlk yaprak" : "Kopya", 23, wine);
+          g.line(50, top + 47, 751, top + 47, olive, 1);
+          if (margin) g.line(507, top + 4, 507, top + 105, "#b26954", 2);
+          const y = top + 86;
+          g.text(56, y, "Köprü", 28, ink);
+          g.text(301, y, "tamamlandı.", 28, ink);
+          if (old || b >= 1) g.text(223, y, margin ? "o yaz" : "o güzde", 28, ink, "center");
+          if (old || b >= 1 && margin) g.text(636, y, "Hayır, güzde!", 29, wine, "center");
+          if (old) {
+            g.line(184, y + 9, 184 + a * 78, y + 9, wine, 4);
+            g.rect(532, y - 29, 209 * a, 40, "#bb461e16", wine, 2);
+          }
+          if (!old && c) {
+            const x = margin ? 636 : 223;
+            const w = margin ? 104 : 60;
+            g.rect(x - w, y - 28, 2 * w * c, 39, "#b7541f1f", wine, 2);
+            g.circle(x - w + 2 * w * c, y + 11, 5, wine);
+          }
+        }
+        const xx = g.choice ? 223 : 636;
+        // Eğri iz, baştan sona yalnız kenar kaydının izlediği yolu gösterir.
+        const route = s => [636 + (xx - 636) * s - 29 * Math.sin(s * Math.PI), 118 + 100 * s];
+        g.path(Array.from({ length: 41 }, (_, i) => route(i / 40)), "#496169", 3);
+        g.path(Array.from({ length: 41 }, (_, i) => route(i * b / 40)), gold, 4);
+        g.circle(...route(b), 8, gold, wine, 2);
+        if (!g.choice) {
+          g.line(223, 125, 223, 218, "#496169", 3);
+          g.circle(223, 125 + 93 * b, 7, teal);
+        }
+        if (b > 0 && b < 1) {
+          const token = (x, y, label, col) => {
+            g.rect(x - 60, y - 23, 120, 46, col);
+            g.text(x, y + 10, label, 27, ink, "center");
+          };
+          token(route(b)[0], 149 + 52 * b, "güzde", gold);
+          if (!g.choice) token(223, 149 + 52 * b, "yaz", teal);
+        }
+        g.text(400, 378, t < 0.32 ? "“Hayır” hangi söze karşı çıkıyor?" : t < 0.72 ?
+          "Güz sözcüğünün gittiği yeri izle." : g.choice ? "Tek satır  ·  İtirazın izi kayboldu." : "İki konum  ·  İki mevsim", 25, paper, "center");
+      },
+    },
     [
       "reddade-ve-yaprak-sirasi",
       "Sonraki yaprağın ilk sözü",
@@ -206,23 +321,65 @@
       "Sonu işaretle",
       "Satırın basımda kırıldığı yerle şiirin dize sınırı ayrı işaretlenince okuma yeniden kurulabilir.",
     ],
-    [
-      "ozel-adlarda-yazim-varyantlari",
-      "Bir ada üç eşlikçi",
-      "bag",
-      "İlk sipariş",
-      "Meryem|Yokuş Mahallesi|ciltçi",
-      "İkinci sipariş",
-      "Meriem|Yokuş Mahallesi|ciltçi",
-      "Meryem",
-      "Meriem",
-      "Adı bul",
-      "Birinci siparişte Meryem iki deste kâğıt istemiş.",
-      "Mahalle ile işi eşle",
-      "İkinci siparişte ad değişik yazılmış. Mahalle ve meslek iki kayıtta ortaktır.",
-      "Açık olasılığı bırak",
-      "Bu işaretler eşlemeyi güçlendirir. Aynı mahallede iki ciltçinin bulunma olasılığı ayrıca araştırılır.",
-    ],
+    {
+      slug: "ozel-adlarda-yazim-varyantlari",
+      title: "Meryem ile Meriem aynı kişi mi?",
+      lead: "İki defterin ad, mahalle ve meslek satırlarını sırayla eşleştir. Tek bir satırı değiştirince kararın ne kadar sağlam kalıyor?",
+      steps: [
+        { title: "Harfleri koru", text: "Adların ilk üç ve son iki harfi aynı. Tam ortada hangi iki farklı harf yazılı? İkisini de kaydet." },
+        { title: "Adresteki ayrıntıya bak", text: "İki kişi de Yokuş Mahallesi’nde görünüyor. Aynı dükkânda çalıştıklarını söylemek için adreslerde ne eksik?" },
+        { title: "Mesleği karşılaştır", text: "İki kayıt da bir ciltçiden söz ediyor. Peki aynı mahallede iki ayrı ciltçi çalışıyorsa bu ipuçları ne kadar işine yarar?" },
+      ],
+      choices: {
+        label: "İkinci kaydın mesleği",
+        options: ["Ciltçi", "Terzi"],
+        results: [
+          "Yokuş Mahallesi ve ciltçilik iki kayıtta ortak. Meryem ile Meriem’i olası bir eşleşme olarak işaretledim. Aynı mahallede başka bir ciltçi de çalışıyor olabilir.",
+          "Mahalle aynı kaldı. Borç kaydındaki terzilik, satış kaydındaki ciltçilikle uyuşmuyor. İki kaydın tarihlerini bilmeden meslek değişikliğini de dışlayamam.",
+        ],
+        captions: [null, [
+          null, null,
+          "Meslekler ayrılınca hangi ortak ipucu kaldı? Satışla borç arasında uzun bir süre geçtiğini öğrensen terzilik kaydını nasıl yorumlardın?",
+        ]],
+      },
+      draw(g, t) {
+        const { teal, gold, paper, coral } = g.colors;
+        const rows = [["Meryem", "Meriem"], ["Yokuş Mahallesi", "Yokuş Mahallesi"], ["ciltçi", g.choice ? "terzi" : "ciltçi"]];
+        for (const [i, x] of [26, 474].entries()) {
+          g.rect(x, 40, 300, 276, sheet);
+          g.rect(x, 40, 300, 53, i ? "#773f41" : "#264e64");
+          g.text(x + 150, 76, i ? "Borç kaydı" : "Satış kaydı", 28, paper, "center");
+          for (let j = 0; j < 8; j++) g.circle(x + 12, 106 + j * 28, 4, ink);
+          rows.forEach((line, r) => {
+            const y = 144 + r * 72;
+            const trace = g.phase(t, r / 3, (r + 1) / 3);
+            const w = 260 * trace;
+            g.rect(i ? x + 27 : x + 287 - w, y - 34, w, 46, line[0] === line[1] ? "#91cbba80" : "#ed986353");
+            g.line(x + 26, y + 13, x + 287, y + 13, olive, 1);
+            if (r === 0) {
+              g.rect(x + 159, y - 32, 30, 42, "#fabc83");
+              [...line[i]].forEach((ch, k) => g.text(x + 78 + k * 32, y, ch, 35, k === 3 ? wine : ink, "center"));
+            } else g.text(x + 157, y, line[i], r === 1 ? 28 : 33, r === 2 ? blue : ink, "center");
+          });
+        }
+        rows.forEach(([left, right], i) => {
+          const p = g.phase(t, i / 3, (i + 1) / 3);
+          const y = 133 + i * 72;
+          const col = left === right ? teal : i === 0 ? gold : coral;
+          for (const side of [-1, 1]) {
+            const x = 400 + side * 85, end = x - side * 59 * p;
+            g.line(x, y, end, y, col, 4);
+            g.circle(end, y, 5, col, blue, 1);
+          }
+          if (p > 0.68) {
+            g.circle(400, y, 25, col);
+            g.text(400, y + 11, left === right ? "=" : "≠", 34, ink, "center");
+          }
+        });
+        g.text(400, 370, t < 0.33 ? "İki yazım  ·  Dördüncü harfi bul." : t < 0.67 ?
+          "Aynı mahallede kaç dükkân olabilir?" : g.choice ? "Yalnız mahalle ortak." : "Mahalle ve meslek ortak.", 26, paper, "center");
+      },
+    },
     [
       "arsiv-fonu-ve-koken",
       "Aynı mektubun iki yolu",
@@ -347,23 +504,90 @@
       "Tarihleri sırala",
       "Yazma, postanın işlemesi ve şubeye varış üç ayrı olaydır. Mektubun okunma zamanı bu izlerden çıkmaz.",
     ],
-    [
-      "sozlu-tarihte-gorusmeci",
-      "Sorunun açtığı anlatı",
-      "ses",
-      "İlk görüşme",
-      "Kalabalık sizi|korkuttu mu?|Biraz tedirgindim.",
-      "İkinci görüşme",
-      "Nasıl hatırlıyorsunuz?|Önce fenerleri gördüm.|Sonra gürültü arttı.",
-      "korkuttu",
-      "fenerleri",
-      "Sorunun yönünü dinle",
-      "İlk görüşmeci duyguyu korku sözcüğüyle adlandırıyor.",
-      "İkinci açılışı duy",
-      "Açık soru anlatıcıya ilk ayrıntıyı seçme alanı bırakır.",
-      "Tanıklığı bağlamla oku",
-      "Işık ve gürültü ikinci anlatıda kendine yer bulur. İki kaydı soru cümleleriyle birlikte yorumla.",
-    ],
+    {
+      slug: "sozlu-tarihte-gorusmeci",
+      title: "İskelede ilk sözü kim aldı?",
+      lead: "İlk görüşmede “Kalabalık sizi korkuttu mu?” sorusuna “Evet, biraz tedirgindim.” yanıtı geliyor. İkinci görüşmede soruyu değiştir. Fenerleri, sesi ve korkuyu konuşmaya kim getiriyor?",
+      steps: [
+        { title: "Soruyu tek başına oku", text: "Anlatıcı henüz konuşmadı. Görüşmeci bir yer ve zaman belirliyor. Anının hangi ayrıntısını öne çıkarmak gerektiğini de söylüyor mu?" },
+        { title: "İlk ayrıntıyı yakala", text: "İlk cümlede iskeleyi aydınlatan fenerler beliriyor. Bu sözcüğü soruda da duydun mu? Anlatıcı ilk önce hangi duyusundan söz ediyor?" },
+        { title: "Sırayı koru", text: "“Sonra” sözüyle görmeden işitmeye geçiyoruz. Bu sırayı anlatıcı kuruyor. Korku hakkında konuşmaması, o gün hiç korkmadığını gösterir mi?" },
+      ],
+      choices: {
+        label: "İkinci görüşmenin sorusu",
+        options: ["Açık hatırlama", "Korkuyu varsayan"],
+        results: [
+          "Görüşmeci iskeleyi ve günü anıyor. Fenerleri de gürültüyü de anlatıcı kendi sırasıyla dile getiriyor. Korku hakkında bir yargı bildirmiyor.",
+          "“En çok neyden korktunuz?” sorusu, anlatıcı konuşmadan korkuyu varsayıyor. “Gürültüden” yanıtı bu duygunun kaynağını belirtiyor. Bu kayıttan korkunun kendiliğinden ilk hatırlanan duygu olduğunu çıkaramam.",
+        ],
+        captions: [null, [
+          "Anlatıcı henüz konuşmadı. “En çok” diye başlayan soru hangi duygunun yaşandığını baştan kabul ediyor?",
+          "Yanıtı sorudan ayır. “Gürültüden” sözcüğünü tek başına okuduğunda bu sesin anlatıcıyı nasıl etkilediğini anlayabiliyor musun?",
+          "Soru ile yanıtı yan yana getirince gürültünün korkuyla bağı ortaya çıkıyor. Duyguyu kim adlandırdı, neyin korku verdiğini kim söyledi?",
+        ]],
+      },
+      draw(g, t) {
+        const { teal, gold, paper } = g.colors;
+        const q = g.phase(t, 0, 0.34), first = g.phase(t, 0.34, 0.64);
+        const light = g.choice ? 0 : first, sound = g.phase(t, g.choice ? 0.4 : 0.65, 1);
+        // Kurmaca görüşmenin canlandırması. Yayılan halkalar, anlatıda sesin geçtiği anı işaretler.
+        const ctx = g.ctx;
+        const sky = ctx.createLinearGradient(0, 0, 0, 390);
+        sky.addColorStop(0, "#132534");
+        sky.addColorStop(0.68, "#274c60");
+        sky.addColorStop(0.7, "#102734");
+        sky.addColorStop(1, "#1b4251");
+        g.rect(0, 0, 800, 400, sky);
+        g.circle(701, 83, 43, "#fde5b6");
+        g.circle(683, 71, 38, "#192f40");
+        for (let i = 0; i < 21; i++) g.circle(545 + (i * 71) % 244, (i * 43) % 177, 1.5, "#cce3de");
+        // Fenerler ve sudaki yansımaları, tanığın sözcükleriyle görünür.
+        for (const x of [570, 696]) {
+          const y = x === 570 ? 184 : 157;
+          if (light) {
+            const glow = ctx.createRadialGradient(x, y, 4, x, y, 89);
+            glow.addColorStop(0, "#ffd073ad");
+            glow.addColorStop(1, "#ffcc7000");
+            ctx.save();
+            ctx.globalAlpha = light;
+            g.circle(x, y, 89, glow);
+            g.line(x, y + 20, x, 258, "#0e1e2b", 10);
+            g.path([[x - 22, y - 20], [x + 22, y - 20], [x + 15, y + 21], [x - 15, y + 21]], "#321d1b", 3, "#ffe6a0", true);
+            g.path([[x - 29, y - 21], [x, y - 41], [x + 29, y - 21]], ink, 2, "#6f3630", true);
+            g.line(x, y - 19, x, y + 21, "#974631", 3);
+            for (let i = 0; i < 13; i++) {
+              const xx = x + Math.sin(i + t * 17) * (7 + i * 0.8);
+              g.line(xx - 22 + i, 292 + i * 8, xx + 22 - i, 292 + i * 8, "#fed37ba1", 3);
+            }
+            ctx.restore();
+          }
+        }
+        for (let i = 0; i < 35; i++) {
+          const x = ((i * 241 + t * 28) % 800);
+          g.line(x - 17, 284 + i * 17 % 113, x + 17, 284 + i * 17 % 113, "#7bdad950", 2);
+        }
+        g.rect(478, 251, 322, 17, "#0c1e2b");
+        for (let x = 503; x < 800; x += 83) g.rect(x, 268, 12, 67, "#0c1e2b");
+        if (sound) {
+          for (let k = 0; k < 4; k++) {
+            const r = sound * 128 - k * 28;
+            if (r > 0) g.circle(637, 284, r, null, "#abeddfbd", 3);
+          }
+        }
+        g.text(39, 49, "Görüşmeci", 24, gold);
+        g.line(40, 60, 40 + 433 * q, 60, gold, 3);
+        g.text(40, 104, g.choice ? "En çok neyden" : "İskelede o günü", 33, paper);
+        g.text(40, 147, g.choice ? "korktunuz?" : "nasıl hatırlıyorsunuz?", 33, g.choice ? gold : paper);
+        g.text(40, 221, "Anlatıcı", 24, teal);
+        g.line(40, 233, 40 + 433 * first, 233, teal, 3);
+        if (first > 0) {
+          g.text(40, 282, g.choice ? "Gürültüden." : "Önce fenerleri gördüm.", 32, paper);
+          if (!g.choice && sound) g.text(40, 331, "Sonra gürültü arttı.", 32, paper);
+        } else {
+          for (let i = 0; i < 3; i++) g.circle(46 + 24 * i, 274, i < q * 3 ? 6 : 3, teal);
+        }
+      },
+    },
     [
       "gazete-baskilari-ve-duzeltme",
       "Aynı günün iki baskısı",
@@ -381,23 +605,71 @@
       "Kanıtı tarihle",
       "Baskı sırası duyurudaki değişimi gösterir. Toplantının başladığı an ayrı bir kayıtla sınanabilir.",
     ],
-    [
-      "ilanlarda-fiyat-ve-olcu",
-      "Kumaşı metreye ayır",
-      "bez",
-      "Birinci ilan",
-      "3 metre bez|18 kuruş|Peşin",
-      "İkinci ilan",
-      "2 metre bez|14 kuruş|Peşin",
-      "18 kuruş",
-      "14 kuruş",
-      "Bezleri aç",
-      "İlk rulo üç, ikinci rulo iki metrelik satışa karşılık geliyor.",
-      "Eşit uzunluk kes",
-      "Bir metrelik paylar için ilk fiyatı üçe, ikincisini ikiye böl.",
-      "Birim fiyatı karşılaştır",
-      "Aynı sınıftaki bezin metresi ilk ilanda altı, ikinci ilanda yedi kuruşa sunulmuş.",
-    ],
+    {
+      slug: "ilanlarda-fiyat-ve-olcu",
+      title: "On dört kuruş kaç metre eder?",
+      lead: "Aynı sınıf pamuklu bez için iki peşin fiyat var. Bir cetvelle iki parçayı da birer metrelik paylara ayır. Her paya kaç kuruş düşecek?",
+      steps: [
+        { title: "Boyları hizala", text: "Renkli bezlerin sol uçları cetvelin sıfırında. Hangi dükkânın paketi daha kısa? Hangi paketin tamamına daha az ödersin?" },
+        { title: "Fiyatı paylaştır", text: "Üstte 18 kuruşu üç eşit paya böl. Altta 14 kuruşu kaç paya böleceğini cetvelde say. Bölme işleminden hangi birim çıkacak?" },
+        { title: "Birer metreyi kıyasla", text: "İlk metreler çerçeveye giriyor. Hanın etiketi 4 kuruş daha düşükken aynı uzunluğa düşen bedeli niçin daha yüksek?" },
+      ],
+      choices: {
+        label: "İkinci ilandaki kumaş",
+        options: ["2 metre", "4 metre"],
+        results: [
+          "Han içindeki dükkân 14 kuruşa 2 metre sunuyor. Metresi 7 kuruşa gelir. Köşedeki 3 metrelik paketin metresi 6 kuruşa geldiği için köşe metre başına 1 kuruş daha ucuz.",
+          "Han içindeki dükkânın 14 kuruşluk paketinde bu kez 4 metre var. Metresi 3,5 kuruşa gelir. Köşenin 6 kuruşluk birim fiyatına göre metre başına 2,5 kuruş daha ucuz.",
+        ],
+        captions: [null, [
+          null,
+          "Hanın 14 kuruşunu dört eşit parçaya böl. Bir önceki denemeye göre bezin uzunluğu iki katına çıkınca birim fiyatın nasıl değişmesini beklersin?",
+          "İlk metrelere bak. Handa 3,5 kuruş, köşede 6 kuruş yazıyor. Etiketler yerinde kaldığı hâlde metre başına fiyat sırası nasıl tersine döndü?",
+        ]],
+      },
+      draw(g, t) {
+        const { gold, teal, paper, muted } = g.colors;
+        const unroll = g.phase(t, 0, 0.35), split = g.phase(t, 0.35, 0.68);
+        const compare = g.phase(t, 0.68, 1);
+        const n = g.choice ? 4 : 2;
+        const start = 229, metre = 128;
+        g.text(36, 58, "Peşin fiyat", 25, paper);
+        for (let tick = 0; tick <= 40; tick++) {
+          const x = start + tick * metre / 10;
+          g.line(x, tick % 10 ? 63 : 46, x, 73, muted, tick % 10 ? 1 : 3);
+          if (!(tick % 10)) g.text(x, 34, tick / 10 + " m", 23, paper, "center");
+        }
+        for (const [i, count] of [3, n].entries()) {
+          const total = i ? 14 : 18, color = i ? gold : teal, y = 93 + i * 133;
+          const each = String(total / count).replace(".", ",");
+          g.text(35, y + 31, i ? "Han içi" : "Köşe", 25, color);
+          g.text(35, y + 70, total + " kuruş", 32, paper);
+          const width = metre * count * (0.25 + 0.75 * unroll);
+          g.rect(start, y, width, 86, color);
+          for (let j = 0; j < 16 * count; j++) {
+            const x = start + j * 8;
+            if (x + 8 > start + width) break;
+            g.line(x, y, x, y + 86, "#1932462b", 2);
+            for (const v of [y + 9, y + 77]) g.line(x, v + (j % 2 ? -4 : 4), x + 8, v + (j % 2 ? 4 : -4), blue, 2);
+          }
+          for (let j = 0; j < count; j++) {
+            const x = start + j * metre;
+            if (j && split) g.line(x, y, x, y + 86 * split, "#112532", 5);
+            if (split > 0.6) g.text(x + metre / 2, y + 54, each, 34, ink, "center");
+          }
+          if (unroll < 1) {
+            const x = start + width;
+            g.rect(x - 19, y - 3, 25, 93, i ? "#c7874d" : "#408882", ink, 2);
+            g.circle(x - 7, y + 1, 11, sheet, ink, 2);
+            g.circle(x - 7, y + 1, 4, ink);
+          }
+        }
+        if (compare) {
+          g.rect(start - 6, 84, metre + 12, 238 * compare, null, paper, 4);
+          g.text(400, 374, "Metre başına  ·  6 kuruş ve " + String(14 / n).replace(".", ",") + " kuruş", 27, paper, "center");
+        } else g.text(400, 374, t < 0.35 ? "Her bez kaç metre?" : "18 ÷ 3     ve     14 ÷ " + n, 28, paper, "center");
+      },
+    },
     [
       "sefer-tarifesi-ve-seyir-defteri",
       "İskelenin iki saati",
@@ -415,23 +687,84 @@
       "İki ibreyi karşılaştır",
       "Kalkış kaydı planın on iki dakika sonrasındadır. Aynı haftanın diğer seferleri için ayrıca kayıt gerekir.",
     ],
-    [
-      "muzede-nesne-biyografisi",
-      "Tasın üzerindeki iki perçin",
-      "tas",
-      "Nesnenin yüzeyi",
-      "Bakır tas|İki perçin|Aşınmış taban",
-      "Müze fişi",
-      "1972|Bağışla alındı|A. K.",
-      "perçin",
-      "1972",
-      "Onarım izini bul",
-      "Bakır tasın kenarındaki yama iki perçinle tutturulmuş.",
-      "Kayıt fişini aç",
-      "Müzenin 1972 tarihli kaydı bağış yoluyla alımı belgeliyor.",
-      "İki zamanı ayır",
-      "Onarım kullanıma dair izdir. Fişteki yıl tasın yapım yılını vermez.",
-    ],
+    {
+      slug: "muzede-nesne-biyografisi",
+      title: "Tasın yaşı mı, yamanın yaşı mı?",
+      lead: "Vitrindeki bakır tasın kenarına yakından bak. İki perçinden tarihe giden yolda hangi belgeye ihtiyaç var?",
+      steps: [
+        { title: "Yüzeyi tara", text: "Işık soldan sağa kayarken yamanın üzerindeki iki perçini say. Bu izlere bakarak hangi işlemi tanıyabilirsin?" },
+        { title: "Fişteki eylemi bul", text: "Müzenin kabul fişinde 1972 yılının altında hangi işlem yazılı? Bu tarihle tasın yüzeyinde gördüğün olayı eşleştirebilir misin?" },
+        { title: "Eksik tarihi açık bırak", text: "Bağışı bir yıla yerleştirdik. Perçinlerin takıldığı zamanı belirlemek için üzerinde hangi ayrıntılar yazılı bir makbuz arardın?" },
+      ],
+      choices: {
+        label: "Bağış dosyasına eklenen kayıt",
+        options: ["Yalnız kabul fişi", "Tarihli tamir kaydı"],
+        results: [
+          "Yama iki perçinle tutturulmuş. 1972 tarihli fiş tasın bağış yoluyla müzeye girişini belgeliyor. Bu fişte onarımın yılı yok.",
+          "Aynı tasa ait tamir kaydı iki perçini 1956’ya tarihlendiriyor. 1972’deki bağışla arasında 16 takvim yılı var. Tasın ne zaman yapıldığını hâlâ bilmiyoruz.",
+        ],
+        captions: [null, [
+          null,
+          "Aynı tasın dosyasında şimdi iki belge var. Hangisinde yamadaki perçinlerin sayısını, hangisinde bağışçının baş harflerini buldun?",
+          "1956’daki onarımdan 1972’deki bağışa kadar kaç takvim yılı geçti? Bu iki tarih arasındaki her yıl tasın kullanıldığını söyleyebilir misin?",
+        ]],
+      },
+      draw(g, t) {
+        const { gold, teal, paper } = g.colors;
+        const ctx = g.ctx, scan = g.phase(t, 0, 0.36), file = g.phase(t, 0.31, 0.63), link = g.phase(t, 0.62, 1);
+        const oval = (x, y, rx, ry, fill, stroke) => {
+          ctx.beginPath();
+          ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
+        };
+        oval(223, 291, 178, 22, "#08141e");
+        const copper = ctx.createLinearGradient(37, 0, 401, 0);
+        const shine = 0.17 + 0.59 * scan;
+        for (const [stop, color] of [[0, "#5e2d21"], [shine - 0.16, "#b15e38"], [shine, "#ffd192"], [shine + 0.17, "#b5623a"], [1, "#6d352c"]]) copper.addColorStop(stop, color);
+        g.rect(140, 262, 160, 28, copper, "#713c2a", 3);
+        oval(220, 288, 80, 9, copper, "#bc7042");
+        ctx.beginPath();
+        ctx.moveTo(36, 99);
+        ctx.bezierCurveTo(64, 348, 376, 348, 404, 99);
+        ctx.closePath();
+        ctx.fillStyle = copper;
+        ctx.fill();
+        oval(220, 99, 184, 54, "#622e21", "#f9ba7b");
+        oval(220, 105, 168, 39, "#8a482e", "#4b2b26");
+        oval(220, 119, 141, 25, "#ac6342");
+        for (let i = 0; i < 58; i++) {
+          const y = 169 + i * 29 % 90, x = 220 + (i * 41 % 192 - 96) * (1 - (y - 169) / 260);
+          oval(x, y, 6, 3, "#431f1826");
+        }
+        g.path([[245, 160], [353, 138], [341, 203], [249, 220]], "#592a25", 3, "#c47c53", true);
+        for (const [x, y] of [[266, 186], [326, 174]]) {
+          g.circle(x, y, 12, "#5c3028");
+          g.circle(x - 2, y - 2, 9, "#b9603c");
+          g.circle(x - 5, y - 5, 4, "#ffe2af");
+          if (scan > x / 404) g.circle(x, y, 18, null, paper, 2);
+        }
+        for (const [i, date] of [g.choice ? "1956" : "?", "1972"].entries()) {
+          const top = 44 + i * 145 + 20 * (1 - file);
+          const missing = !i && !g.choice;
+          g.rect(455, top, 310, 116, missing ? "#192f38" : sheet, missing ? "#94a6a8" : olive, 2);
+          g.circle(473, top + 19, 6, "#10202b");
+          g.text(610, top + 44, date, 34, missing ? gold : wine, "center");
+          g.text(610, top + 86, i ? "Bağış  ·  A. K." : missing ? "Onarım yılı" : "Tamir  ·  2 perçin", 27, missing ? paper : ink, "center");
+        }
+        if (file) {
+          const end = 361 + 94 * file;
+          g.line(361, 162, end, 162 - 41 * file, teal, 3);
+          g.circle(end, 162 - 41 * file, 6, teal);
+        }
+        g.text(400, 370, t < 0.32 ? "Yamadaki iki perçini bul." : t < 0.64 ? "1972 hangi olayın yılı?" :
+          g.choice ? "1972 − 1956 = 16 yıl" : "Bağış 1972’de  ·  Onarım yılı açıkta", 26, paper, "center");
+        if (link) {
+          g.rect(552, 52, 116 * link, 48, "#d989362d", g.choice ? wine : gold, 3);
+          g.rect(537, 198, 146 * link, 48, "#d989362d", wine, 3);
+        }
+      },
+    },
     {
       slug: "tarihi-adres-ve-sokak-adi",
       title: "İki harita, bir han",
@@ -551,27 +884,6 @@
         g.line(xx, yy + 6, xx + ww * p, yy + 6, wine, 3);
       }
     });
-    if (mode === "yirtik") {
-      g.path(
-        [
-          [18, 95],
-          [55, 91],
-          [72, 98],
-          [103, 89],
-          [145, 95],
-          [165, 110],
-          [154, 125],
-          [110, 121],
-          [82, 132],
-          [47, 122],
-          [18, 128],
-        ],
-        "#9f795d",
-        1,
-        "#1e2933",
-        true,
-      );
-    }
     if (mode === "redaksiyon" && p > 0) g.line(20, 156, 20 + 96 * p, 151, wine, 3);
     c.restore();
   }
@@ -624,86 +936,30 @@
           g.line(xx, y, xx - 14 * Math.cos(hand * Math.PI / 360), y - 14 * Math.sin(hand * Math.PI / 360), teal, 4);
         } else g.text(xx, y + 6, minute + " Mayıs", 15, gold, "center");
       }
-    } else if (mode === "bez" || mode === "esya") {
-      const n = mode === "bez" ? (g.choice ? 7 : 5) : 3;
-      for (let i = 0; i < n; i++) {
-        const xx = (mode === "bez" && g.choice ? 113 : 210) + i * 78;
-        const ca = i < (mode === "bez" ? 3 : 1) ? teal : gold;
-        if (mode === "bez") {
-          g.rect(xx + (i - 2) * a * 7, y - 19, 64, 40, ca);
-          for (let j = 0; j < 5; j++)
-            g.line(
-              xx + (i - 2) * a * 7 + j * 12,
-              y - 19,
-              xx + (i - 2) * a * 7 + j * 12,
-              y + 21,
-              "#244455",
-              1,
-            );
-        } else {
-          g.path(
-            [
-              [xx, y - 10],
-              [xx + 54, y - 10],
-              [xx + 45, y + 19],
-              [xx + 9, y + 19],
-            ],
-            ca,
-            3,
-            null,
-            true,
-          );
-          g.line(xx + 10, y - 15, xx + 44, y - 15, ca, 3);
-        }
+    } else if (mode === "esya") {
+      for (let i = 0; i < 3; i++) {
+        const xx = 210 + i * 78;
+        const ca = i < 1 ? teal : gold;
+        g.path(
+          [
+            [xx, y - 10],
+            [xx + 54, y - 10],
+            [xx + 45, y + 19],
+            [xx + 9, y + 19],
+          ],
+          ca,
+          3,
+          null,
+          true,
+        );
+        g.line(xx + 10, y - 15, xx + 44, y - 15, ca, 3);
       }
-      if (mode === "esya" && g.choice) {
+      if (g.choice) {
         g.line(375, y, 432, y, gold, 2);
         g.line(479, y, 526, y, gold, 2);
         g.line(446, y - 10, 464, y + 10, gold, 2);
         g.line(464, y - 10, 446, y + 10, gold, 2);
         g.text(602, y + 8, "Eski 4 / yeni 14", 19, gold, "center");
-      }
-    } else if (mode === "tas") {
-      c.save();
-      c.translate(g.choice ? 294 : 400, y - 12);
-      c.scale(1, 0.48);
-      g.circle(0, 0, 65, "#bf794b", gold, 3);
-      g.circle(0, 0, 48, "#694534", gold, 2);
-      g.path(
-        [
-          [27, -52],
-          [66, -27],
-          [47, 19],
-          [13, -1],
-        ],
-        ink,
-        2,
-        "#d5a776",
-        true,
-      );
-      g.circle(27, -28, 4, ink);
-      g.circle(50, -14, 4, ink);
-      c.restore();
-      if (g.choice) {
-        g.rect(437, y - 40, 183, 75, "#d9c8ad", gold, 2);
-        g.text(529, y - 13, "1956 · iki perçin", 17, ink, "center");
-        g.line(452, y - 4, 603, y - 4, wine, 1);
-        g.text(529, y + 20, "1972 · müzeye giriş", 16, ink, "center");
-        g.line(363, y, 363 + 62 * a, y, teal, 2);
-      }
-    } else if (mode === "ses") {
-      for (let i = 0; i < 84; i++) {
-        const xx = 122 + i * 6.6,
-          hh = Math.abs(Math.sin(i * 2) * Math.cos(i * 0.13)) * (i < 38 ? 15 : 32);
-        g.line(xx, y - hh, xx, y + hh, i / 84 <= t ? teal : "#496572", 3);
-      }
-      g.line(122 + 550 * t, y - 34, 122 + 550 * t, y + 34, gold, 2);
-      if (g.choice) {
-        for (const xx of [133, 417]) {
-          g.rect(xx, y + 35, 82, 9, gold);
-          g.line(xx + 41, y + 35, xx + 41, y + 21, gold, 2);
-        }
-        g.text(400, y - 38, "İki soruda da korku sözcüğü", 16, gold, "center");
       }
     } else if (slug === "nusha-farklari-ve-elestirel-aygit") {
       const eye = (cx) => {
@@ -776,69 +1032,6 @@
         2,
       );
       g.circle(bx, by, 6, gold);
-    } else if (mode === "yirtik") {
-      for (let k = 0; k < 2; k++) {
-        let xx = 224 + k * 86;
-        g.path(
-          [
-            [xx - 20, y - 28],
-            [xx + 20, y - 28],
-            [xx + 13, y - 16],
-            [xx + 32, y + 21],
-            [xx + 20, y + 31],
-            [xx - 20, y + 31],
-            [xx - 32, y + 21],
-            [xx - 13, y - 16],
-          ],
-          gold,
-          2,
-          "#b1946b",
-          true,
-        );
-        g.line(xx - 16, y - 15, xx + 15, y - 15, ink, 3);
-      }
-      if (g.choice) {
-        g.rect(458, y - 29, 173, 57, "#ded0b5", gold, 2);
-        g.text(545, y - 9, "Teslim alındı", 15, wine, "center");
-        g.text(545, y + 16, "iki çuval arpa", 19, ink, "center");
-      } else g.text(546, y + 11, "[arpa?]", 31, teal, "center");
-      g.line(463, y + 24, 463 + 152 * a, y + 24, teal, 2);
-    } else if (slug === "ozel-adlarda-yazim-varyantlari") {
-      for (let i = 0; i < 2; i++) {
-        const xx = 223 + i * 340;
-        if (g.choice && i) {
-          g.circle(xx - 18, y + 14, 11, null, gold, 3);
-          g.circle(xx + 15, y + 16, 11, null, gold, 3);
-          g.line(xx - 11, y + 7, xx + 24, y - 30, teal, 4);
-          g.line(xx + 9, y + 6, xx - 25, y - 30, teal, 4);
-          g.circle(xx, y - 4, 4, gold);
-          continue;
-        }
-        g.rect(xx - 37, y - 30, 74, 58, "#7a6963", gold, 2);
-        g.rect(xx - 29, y - 28, 3, 54, ink);
-        g.path(
-          [
-            [xx + 12, y - 30],
-            [xx + 23, y - 30],
-            [xx + 23, y - 8],
-            [xx + 18, y - 14],
-            [xx + 12, y - 8],
-          ],
-          null,
-          0,
-          i ? teal : gold,
-          true,
-        );
-      }
-      g.line(276, y, 276 + 234 * a, y, teal, 3);
-      g.text(
-        398,
-        y + 36,
-        g.choice ? "Aynı mahalle  •  iki ayrı meslek" : "Aynı mahalle  •  aynı meslek",
-        17,
-        "#dccbb2",
-        "center",
-      );
     } else if (slug === "gazete-baskilari-ve-duzeltme") {
       for (let i = 0; i < 2; i++) {
         const xx = 269 + i * 263,
@@ -915,25 +1108,6 @@
         }
       }
       g.text(396, y + 8, "↔", 28, "#dbcaac", "center");
-    } else if (mode === "kenar") {
-      g.rect(188, y - 25, 407, 56, "#dccbac");
-      g.line(452, y - 24, 452, y + 30, wine, 1);
-      g.line(206, y - 3, 411, y - 3, ink, 3);
-      g.line(206, y + 12, 354, y + 12, ink, 3);
-      if (g.choice) {
-        g.rect(350, y - 18, 99, 30, "#dccbac");
-        g.text(400, y + 1, "güzde", 21, wine, "center");
-      } else g.text(512, y + 8, "güzde!", 21, wine, "center");
-      if (!g.choice)
-        g.path(
-          [
-            [417, y - 2],
-            [437, y - 12],
-            [452 + 19 * a, y - 12],
-          ],
-          wine,
-          2,
-        );
     } else if (mode === "yaprak") {
       for (let i = 0; i < 2; i++) {
         let xx = 232 + 268 * i - (i ? 26 * a : 0);
@@ -959,21 +1133,15 @@
   const leads = [
     "Kıyı nüshasının son sözcüğünü Tepe nüshasının aynı yerindeki fiille karşılaştır. Anlatıcının bilgi kaynağı değişiyor mu?",
     "Kopyacı aynı fiille biten iki satıra bakıyor. Tek sıçramayla bir yer adı nasıl kaybolur?",
-    "Bir teslim kaydının ortası yırtılmış. Çuval sayısından malın adına geçmek için hangi ek kanıt gerekir?",
     "Çalışma kâğıdına eklenen ikinci fiili izle. Karalanan sözcük metnin hangi eski durumunu saklıyor?",
     "Kök ve ek yazımındaki harfleri yan yana getir. Güncel aktarım kaynak metinde hangi izi değiştiriyor?",
-    "Ana satırın yanına farklı bir ses gelip “Hayır, güzde!” yazıyor. Bu iki zamanı nasıl aktarırdın?",
     "Bir sayfanın dibindeki sözcük sonraki yaprağın başına işaret edebilir. İki yaprağı izle.",
     "Sayfa daralınca aynı sözcük alt satıra düşüyor. Dizenin sonu bundan nasıl ayırt edilir?",
-    "İki kayıtta adı farklı yazılmış bir ciltçi var. Mahalle ile meslek bilgileri kimlik yorumunu ne kadar taşır?",
     "Solda belediyenin gelen evrakı var. Sağdaki kaydın numarasını ve kimde tutulduğunu kontrol et.",
     "Kapı numaraları eşleşince hane ile envanter birleşiyor. Bir tencere kaç kişiyi temsil eder?",
     "Mektup yazılıyor, yola çıkıyor ve yerine ulaşıyor. Üç tarihlendirme aynı olaya mı ait?",
-    "Aynı hatırayı önce yönlendirici, sonra açık uçlu soruyla dinle. Cevabın sözcükleri nasıl değişiyor?",
     "Gazetenin iki baskısında aynı toplantı için hangi saatler veriliyor? Akşam sayfasında bir düzeltme olup olmadığını denetle.",
-    "İki ilandaki bezin boyları ve fiyatları farklı. Aynı uzunluk başına bedeli nasıl çıkarırsın?",
     "Tarife ile halatın alındığı anı ayrı saatlerde izle. Defterdeki saat tarifenin önünde mi, gerisinde mi?",
-    "Bir tas üzerindeki tamir iziyle müzeye giriş tarihini karşılaştır. Nesnenin ömrünün hangi parçaları kayıtlı?",
   ];
   // İkinci tanık değiştiğinde yalnız bu karşılaştırmaya ait kayıtlar masaya gelir.
   const alternatives = {
@@ -1003,19 +1171,6 @@
       compare:
         "Kopyacının gözü birinci satır sonundan hemen sonraki satıra dönüyor. “Çayı geçtik” satırı iki yaprakta da kalıyor.",
     },
-    "hasarli-metinde-tamamlama": {
-      label: "Ek belgenin türü",
-      options: ["Editörün önerisi", "Teslim makbuzu"],
-      results: [
-        "Köşeli ayraç içindeki arpa editörün varsayımıdır.",
-        "Aynı teslimata ait makbuz arpa okumasına bağımsız dayanak sağlar. Yırtıktaki harfler yine okunamaz.",
-      ],
-      title: "Teslim makbuzu",
-      lines: "İki çuval|arpa|teslim alındı.",
-      key: "arpa",
-      compare:
-        "Yeni makbuzdaki çuval sayısını soldaki teslim kaydıyla eşleştir. Makbuzda yükün adı açıkça yazılmış.",
-    },
     "yazar-duzeltmeleri-ve-taslaklar": {
       label: "Tanık olarak hangi yaprak?",
       options: ["Düzeltme yaprağı", "Temize çekilmiş nüsha"],
@@ -1042,19 +1197,6 @@
       compare:
         "İki aktarımda kapusu sözcüğünün dördüncü ve altıncı harflerini karşılaştır. Mekteb sözcüğünün sonuna da bak.",
     },
-    "kenar-notu-ve-ana-metin": {
-      label: "Notun konumu",
-      options: ["Sayfa kenarı", "Satır içine alınmış"],
-      results: [
-        "Kenardaki itiraz ayrı bir elin veya ayrı bir zamanın sözü olabilir.",
-        "Kopyacı kenar notunu cümle içine alınca “güzde” ana metnin sesi gibi okunur. Önceki sayfa bu geçişi belgeler.",
-      ],
-      title: "Sonraki kopya",
-      lines: "Köprü o güzde|tamamlandı.",
-      key: "güzde",
-      compare:
-        "Sonraki kopyanın içinde “güzde” doğrudan köprünün tamamlanmasını anlatıyor. Sözcüğün metindeki konumu değişti.",
-    },
     "reddade-ve-yaprak-sirasi": {
       label: "Sonraki yaprak adayı",
       options: ["“Sonra” ile başlıyor", "“Önce” ile başlıyor"],
@@ -1079,19 +1221,6 @@
       key: "¶",
       compare:
         "Dar sütunda uyandı bir sonraki satıra düşüyor. Dize sonu imlerinin hangi iki sözcükten sonra belirdiğine bak.",
-    },
-    "ozel-adlarda-yazim-varyantlari": {
-      label: "İkinci kaydın mesleği",
-      options: ["Ciltçi", "Terzi"],
-      results: [
-        "Mahalle ve meslek iki adı aynı kişiyle ilişkilendirmeye yardımcı olur.",
-        "Aynı mahalle korunur ama meslek uyuşmaz. Benzer ad artık daha zayıf bir kimlik eşleşmesi verir.",
-      ],
-      title: "İkinci sipariş",
-      lines: "Meriem|Yokuş Mahallesi|terzi",
-      key: "terzi",
-      compare:
-        "İki siparişte mahalle yine aynı. İkinci kaydın meslek hanesinde ciltçi yerine terzi okunuyor.",
     },
     "arsiv-fonu-ve-koken": {
       label: "Sağdaki kaydı tutan",
@@ -1132,19 +1261,6 @@
       compare:
         "Mektuptaki 4 Mayıs ile zarftaki çıkış ve varış günlerini sırala. Çıkış damgası 6 Mayıs, varış damgası 10 Mayıs.",
     },
-    "sozlu-tarihte-gorusmeci": {
-      label: "İkinci görüşmenin sorusu",
-      options: ["Açık hatırlama", "Korkuyu varsayan"],
-      results: [
-        "Açık soru, fener ve ses ayrıntılarını anlatıcının kendi sırasıyla getirmesine yer açar.",
-        "“En çok neyden korktunuz?” korkunun varlığını baştan kabul eder. İki anlatıdaki benzerlik soru biçiminden de gelebilir.",
-      ],
-      title: "İkinci görüşme",
-      lines: "En çok neyden|korktunuz?|Gürültüden.",
-      key: "korktunuz",
-      compare:
-        "İkinci soru “En çok neyden korktunuz?” diye başlıyor. Hangi duyguyu, yanıt verilmeden önce adlandırıyor?",
-    },
     "gazete-baskilari-ve-duzeltme": {
       label: "Akşam baskısı",
       options: ["Düzeltme yayımlandı", "Saat tekrarlandı"],
@@ -1157,18 +1273,6 @@
       key: "dörtte",
       compare: "Akşam baskısında “saat dörtte” deniyor. Sabahın ibresiyle akşamın ibresini karşılaştır.",
     },
-    "ilanlarda-fiyat-ve-olcu": {
-      label: "İkinci ilandaki kumaş",
-      options: ["2 metre", "4 metre"],
-      results: [
-        "İkinci ilanın metre fiyatı 7 kuruş, birincininki 6 kuruştur.",
-        "İkinci ilandaki 14 kuruş dört metreye bölününce metre fiyatı 3,5 kuruş olur. Birinci ilan hâlâ metre başına 6 kuruştur.",
-      ],
-      title: "İkinci ilan",
-      lines: "4 metre bez|14 kuruş|Peşin",
-      key: "4 metre",
-      compare: "İkinci ilandaki dört metrelik parçayı eşit boylara ayır. Toplam bedel yine 14 kuruş.",
-    },
     "sefer-tarifesi-ve-seyir-defteri": {
       label: "Fiilî kalkış",
       options: ["09.22", "09.05"],
@@ -1180,19 +1284,6 @@
       lines: "Salı|Halatlar alındı|09.05",
       key: "09.05",
       compare: "Tarifedeki 09.10 ile seyir defterindeki 09.05’i iki kadranda bul. Erken olan hangisi?",
-    },
-    "muzede-nesne-biyografisi": {
-      label: "Bağış dosyasına eklenen kayıt",
-      options: ["Yalnız kabul fişi", "Tarihli tamir kaydı"],
-      results: [
-        "1972 müzeye giriş tarihidir. Perçinlerin ne zaman takıldığını tek başına göstermez.",
-        "Aynı tasa ait makbuz iki perçini 1956’ya bağlar. Onarım ile müzeye giriş arasında on altı yıl vardır.",
-      ],
-      title: "Tamir ve bağış fişleri",
-      lines: "1956 · iki perçin|1972 · müzeye giriş|Aynı bakır tas",
-      key: "1956",
-      compare:
-        "Tamir fişinin 1956 tarihi ile bağış fişinin 1972 tarihini karşılaştır. İki perçin hangi kayıtla eşleşiyor?",
     },
   };
   const scenes = {};
@@ -1238,7 +1329,7 @@
       draw(g, t) {
         const q = g.phase(t, 0.18, 0.72),
           a = g.phase(t, 0, 0.33);
-        leaf(g, 77, 62, 300, 207, -0.036, left, linesA, keyA, a, kind === "yirtik" ? kind : "");
+        leaf(g, 77, 62, 300, 207, -0.036, left, linesA, keyA, a, "");
         leaf(
           g,
           488 - 57 * q,
@@ -1257,18 +1348,6 @@
         if (kind === "atlama") {
           const k = g.phase(t, 0.2, 0.58);
           g.circle(226 - 135 * k, 136 + (g.choice ? 42 : 80) * k, 5, "#a64040");
-        }
-        if (!g.choice && kind === "kenar") {
-          g.path(
-            [
-              [310, 143],
-              [352, 132],
-              [383, 121],
-              [421 + 59 * q, 119],
-            ],
-            "#a14847",
-            2,
-          );
         }
         foot(g, kind, t, slug, keyA, g.choice ? alternative.key : keyB);
       },

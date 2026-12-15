@@ -49,6 +49,8 @@ Son sütundaki yüzde, gözlemini yazarken **Ara kareye bak** ile dönebileceği
 
 ## On ikinci tur önerisi
 
+[Bu 24 dersin yeni anlatımları ve gözlem anları](ders-incelemesi-12.md) on ikinci turda tamamlandı.
+
 On bir turda 500 dersin 435’i yenilendi. [İlk incelemeden](ders-incelemesi.md) 65 ders kaldı. Sıradaki 24 dersi okuma, müzik, görsel sanatlar, tiyatro, sinema ve psikolojiden seçtik.
 
 **Bir ayrıntı değişince aynı sözü, sesi veya görüntüyü nasıl yorumlarız?** Bir defterin kenarına düşülen tarihi, iki nota arasındaki sessizliği ya da kadrajın dışında kalan tabelayı düşün. Hangi ayrıntı yorumunu değiştirebilir?

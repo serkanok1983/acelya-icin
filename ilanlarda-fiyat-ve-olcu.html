@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Eski İlanda Fiyatın Birimi</title>
-  <meta name="description" content="Bir gazete sayfasında iki dükkânın kumaş fiyatları görünüyor. Gazetede yan yana duran iki kumaş ilanından hangisinin metre başına daha ucuz olduğunu nasıl anlarsın?">
+  <meta name="description" content="İki kumaş ilanında 14 ve 18 kuruş yazıyor. Bezleri cetvelde aç, aynı uzunluğun bedelini bul ve ucuz görünen paketin hangi durumda pahalıya geldiğini gör.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -15,19 +15,41 @@
 </head>
 <body class="app-page" data-page="ilanlarda-fiyat-ve-olcu">
   <main class="app-content lesson">
-    <header class="lesson-intro"><h1>Eski İlanda Fiyatın Birimi</h1><p>Gazetede yan yana duran iki kumaş ilanından hangisinin metre başına daha ucuz olduğunu nasıl anlarsın?</p></header>
+    <header class="lesson-intro"><h1>Eski İlanda Fiyatın Birimi</h1><p>Gazetede 14 kuruşluk bez, 18 kuruşluk bezden ucuz görünüyor. Kumaşları birer metrelik parçalara ayırınca aynı dükkân mı öne çıkar?</p></header>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
-      <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
-      <p>Bir gazete sayfasında iki dükkânın kumaş fiyatları görünüyor. Büyük rakamı gösterip pahalı olduğunu söylemeden önce o rakamın hangi uzunluğa, ürün niteliğine ve işlem koşullarına bağlandığını oku. Birim fiyat hesabı ancak aynı özellikleri karşılaştırdığında tarihsel anlam taşır.</p>
-      <p class="lesson-limit">Ekrandaki arşiv kayıtları yöntemi denemek için yazılmış kurmaca belgelerdir.</p>
+      <h2 id="atolye-baslik">Paketleri birer metreye böl</h2>
+      <p>Önce her dükkânın kartını tek başına açıp bir metreye düşen tutarı hesapla. “Yan yana” görünümünde paket ve metre fiyatlarını iki ayrı satırda karşılaştır.</p>
+      <p class="lesson-limit">Bu kurmaca ilanlar “2 metre” koşulunu gösteriyor. Pamuklu bezlerin sınıfı ve eni aynı, ödemeler peşin.</p>
       <fieldset class="insan-secim"><legend>Görünüm</legend><label><input type="radio" name="gorunum" value="0"> Köşe dükkânı</label><label><input type="radio" name="gorunum" value="1"> Han içi dükkân</label><label><input type="radio" name="gorunum" value="ikisi" checked> Yan yana</label></fieldset>
-      <div class="insan-alan"><article data-belge><h3>Köşe dükkânı</h3><blockquote>Pamuklu bez
-3 metre 18 kuruş
-peşin</blockquote><details><summary>Okuma notu</summary><p>Üç metrenin fiyatını üçe böldüğünde metre başına 6 kuruş elde edersin.</p><p>İlan satıcının teklif ettiği fiyatı belirtir. Eldeki veri, bu koşullarda ne kadar kumaşın gerçekten satıldığını göstermiyor.</p></details></article>
-<article data-belge><h3>Han içi dükkân</h3><blockquote>Aynı sınıf pamuklu bez
-2 metre 14 kuruş
-peşin</blockquote><details><summary>Okuma notu</summary><p>İkinci fiyat metre başına 7 kuruştur. Paket bedeli daha düşük olduğu hâlde birim bedel daha yüksektir.</p><p>İki ilanda ürün sınıfının ve peşin ödeme koşulunun aynı verilmesi karşılaştırmayı güçlendirir. Başka nitelikteki kumaşa oran taşınmamalıdır.</p></details></article></div>
-      <details><summary>Yorumun sınırı</summary><p>Birim fiyatlar arasında bir kuruş fark bulmak tarihsel satın alma gücü hesabı değildir. Ücretler, kalite ve başka malların fiyatları ayrıca gerekebilir.</p></details>
+      <div class="insan-alan">
+        <article data-belge>
+          <h3>Köşe dükkânı</h3>
+          <blockquote>Pamuklu bez
+3 metre · 18 kuruş
+Peşin</blockquote>
+          <details>
+            <summary>Üç metrenin birine ne düşer?</summary>
+            <p>18 ÷ 3 = 6 kuruş. Hesabını çarparak denetle. Üç metre için 3 × 6 = 18 kuruş elde etmelisin.</p>
+            <p>Tek başına bir metre alıp alamayacağın ilanda belirtilmiyor.</p>
+          </details>
+        </article>
+        <article data-belge>
+          <h3>Han içi dükkân</h3>
+          <blockquote>Pamuklu bez
+2 metre · 14 kuruş
+Peşin</blockquote>
+          <details>
+            <summary>Hangisi daha hesaplı çıktı?</summary>
+            <p>14 ÷ 2 = 7 kuruş. Köşede bir metre 6 kuruşa geliyor. Hanın toplamı düşük olsa da birim fiyatı 1 kuruş yüksek.</p>
+            <p>Animasyonda “4 metre”yi seç. 14 kuruşun kaç paya dağıldığını izle.</p>
+          </details>
+        </article>
+      </div>
+      <details>
+        <summary>Hanın satışları arttı mı?</summary>
+        <p>Dört metrelik teklifin metre fiyatı 3,5 kuruşa iner. Bu sonuç, bir müşterinin teklifi kabul edip etmediğini göstermez.</p>
+        <p>Satılan miktarı öğrenmek için dükkânın aynı tarihlerdeki satış kayıtlarını ararsın.</p>
+      </details>
     </section>
   </main>
 </body>
