@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fenomenoloji ve Varoluşçuluk</title>
-  <meta name="description" content="Bir aracın bozulması ve bir seçimin koşulları neyi görünür kılar? Husserl, Heidegger, Sartre, Beauvoir ve Camus’yü karşılaştır.">
+  <meta name="description" content="Aynı anahtarı taşıyan iki kişi için aynı kapı ne zaman açılır? Atölyenin saatini değiştirerek seçim ile koşullar arasındaki ilişkiyi incele.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #ortak-saat label, #ortak-saat output { display:block; margin:.75rem 0; line-height:1.5; }
+    #ortak-saat :is(input,select) { width:100%; max-width:100%; min-height:44px; margin:0; font:inherit; box-sizing:border-box; }
+    #ortak-saat select { padding:.4rem; }
+    #ortak-saat svg { display:block; width:100%; max-width:30rem; margin:1rem auto; background:#102737; border-radius:14px; }
+    #ortak-saat svg text { fill:#fff8ec; font:600 15px system-ui,sans-serif; text-anchor:middle; }
+    #ortak-saat output { padding:.3rem .85rem; border-inline-start:3px solid var(--accent); }
+    @media (prefers-reduced-motion:no-preference) { #ortak-saat .ders-saati { transition:transform .18s; } }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,7 +25,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Fenomenoloji ve Varoluşçuluk</h1>
-      <p>Bir aracın bozulması ve bir seçimin koşulları neyi görünür kılar? Husserl, Heidegger, Sartre, Beauvoir ve Camus’yü karşılaştır.</p>
+      <p>Aynı anahtarı taşıyan iki kişi için aynı kapı ne zaman açılır? Atölyenin saatini değiştirerek seçim ile koşullar arasındaki ilişkiyi incele.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -25,9 +34,34 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-explanation" id="ortak-saat" data-after-concepts aria-labelledby="ortak-saat-baslik">
+      <h3 id="ortak-saat-baslik">İkisi hangi saatte katılabilir?</h3>
+      <p>A saat 18.00’e kadar işte, B ise 20.00’de işe başlıyor. Açık renkli şeritler boş zamanı gösteriyor. Dersin tamamı iki üyenin de boş zamanına denk gelmeli. Yol süresini sıfır say.</p>
+      <label for="acilis-saati">Bir saatlik dersin başlangıcı (14.00–20.00)</label>
+      <input id="acilis-saati" type="range" min="14" max="20" value="14">
+      <svg viewBox="0 0 320 170" aria-hidden="true">
+        <defs><pattern id="mesai" patternUnits="userSpaceOnUse" width="8" height="8">
+          <rect width="8" height="8" fill="#324a5f"/><path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="#638398" stroke-width="2"/>
+        </pattern></defs>
+        <text x="18" y="73">A</text><text x="18" y="125">B</text>
+        <rect x="38" y="51" width="266" height="34" rx="5" fill="#80dfd0"/>
+        <rect x="38" y="103" width="266" height="34" rx="5" fill="#80dfd0"/>
+        <rect x="38" y="51" width="152" height="34" fill="url(#mesai)"/>
+        <rect x="266" y="103" width="38" height="34" fill="url(#mesai)"/>
+        <g class="saatler"></g>
+        <g class="ders-saati">
+          <path d="M11 35H27L19 44Z" fill="#ffd071"/>
+          <rect x="1" y="46" width="36" height="96" rx="5" fill="#ffbe581f" stroke="#ffd071" stroke-width="3"/>
+        </g>
+        <text x="165" y="162">Taralı saatlerde vardiya var.</text>
+      </svg>
+      <output id="saat-sonucu" for="acilis-saati" aria-atomic="true"></output>
+      <p>Bir saatlik ders için bulduğun ortak başlangıçlardan hangisi iki saatlik bir ders için de işe yarar?</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Bir atölyenin kilidi açılmıyor. Bu kurgusal sahnede deneyimin yapısını, araçla ilişkiyi ve eylem seçeneklerini ayrı incele.</p>
+      <p>İki üye için de uygun saati buldun. Şimdi atölyenin kilidinin açılmadığını düşün. Çalışmaya gelen kişi neye dikkat eder? Önünde hangi seçenekler kalır?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -62,24 +96,24 @@
 
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
-      <h3>Deneyime yönelmek</h3>
-      <p>Husserl’in Mantıksal Araştırmalar’ı (1900–1901) ve Ideas I (1913), bilincin bir şeye yönelmesi ve deneyimin nasıl belirdiğiyle ilgili soruşturmalardır. Heidegger Varlık ve Zaman’da (1927), insanın dünyayı öncelikle uğraşları, araçları ve başkalarıyla birlikte yaşaması üzerinden ele aldı.</p>
-      <h3>Özgürlük ve durum</h3>
-      <p>Sartre Varlık ve Hiçlik’te (1943) kişinin durumuyla ilişkisini ve kendini sabit bir role indirgemesini araştırdı. Beauvoir İkinci Cins’te (1949) özgürlüğün toplumsal ve maddi koşullarını inceledi. Sisifos Söyleni (1942) yazarı Camus, insanın anlam isteği ile dünyanın buna karşı sessizliği arasındaki uyumsuzluğu tartıştı ve varoluşçu etiketini benimsemedi.</p>
+      <h3>Aynı sahnede farklı sorular</h3>
+      <p>Husserl ve Heidegger ile anahtarın deneyimdeki yerini inceledin. Sartre ve Beauvoir ile bir kişinin seçeneklerine döndün. Camus ise varoluşçu adını benimsemese de anlam arayışı sorusuyla bu tartışmaya komşudur. Bir yazarın sorduğu soruyu ötekinin cevabıyla eşleştirmeden önce hangi sorunun değiştiğine bak.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Anahtarın bozulması hangi ek ilişkiyi görünür yapabilir?</summary><p>Heidegger kartı, araçla ilgili uğraş ve amaç ağının kesintiyle açılmasını vurgular.</p></details>
-      <details class="lesson-question"><summary>Aynı yazılı izin hangi etkeni eşitlemeyebilir?</summary><p>Erişim, zaman ve maddi koşullar izin aynı olsa bile kişilerin olanaklarını ayırabilir.</p></details>
-      <details class="lesson-question"><summary>Bir nesneyi hatırlamak yerine görmek neyi değiştirir?</summary><p>Fenomenolojik inceleme aynı nesnenin farklı deneyim kiplerinde nasıl verildiğine bakar.</p></details>
+      <details class="lesson-question"><summary>“Kapı kilitli, öyleyse bir daha hiç çalışamam” cümlesi nerede fazla ileri gidiyor?</summary><p>Şu anki engelden bütün geleceğe ilişkin bir hüküm çıkarıyor. Kilidi açtırmak veya çalışma saatini değiştirmek mümkün olabilir. Bu yolların gerçekten açık olup olmadığını da araştırmak gerekir.</p></details>
+      <details class="lesson-question"><summary>Açılış saati ikisine de uyarsa erişimin tüm koşulları eşitlenir mi?</summary><p>Yalnızca çizelgedeki engeli kaldırdın. Yolculuk süresini ve başka sorumlulukları henüz karşılaştırmadın.</p></details>
+      <details class="lesson-question"><summary>Camus açısından tekrar ile uyumsuzluk nasıl ayrılır?</summary><p>Tekrar bir eylemin yeniden yapılmasıdır. Uyumsuzluk, insanın kesin anlam arayışıyla dünyanın buna yanıt vermemesi arasındaki gerilimdir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="on-dokuzuncu-yuzyil-felsefesi.html">Kierkegaard’ın bağlılık ve tekil kişi sorusunu yeniden oku</a></li>
         <li><a href="humanistik-ve-varoluscu-psikoloji.html">Anlam, seçim ve ilişkinin psikolojideki ayrı kullanımına bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/phenomenology/">Stanford Encyclopedia of Philosophy, Phenomenology</a></li>
@@ -152,6 +186,28 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("ortak-saat");
+      const control = panel.querySelector("input, select");
+      const result = panel.querySelector("output");
+      const ticks = panel.querySelector(".saatler");
+      for (let h = 14; h <= 21; h++) {
+        const x = 38 * (h - 13);
+        ticks.insertAdjacentHTML("beforeend", '<text x="' + x + '" y="25">' + h + '</text><path d="M' + x + ' 39v103" stroke="#102737" opacity=".4"/>');
+      }
+      function update() {
+        const start = Number(control.value);
+        const available = start < 18 ? "yalnız B katılabilir. A işte."
+          : start >= 20 ? "yalnız A katılabilir. B işte."
+          : "ikisi de katılabilir. A işten çıkmış, B henüz işe başlamamış olur.";
+        panel.querySelector(".ders-saati").style.transform = "translateX(" + (38 * (start - 13)) + "px)";
+        result.textContent = start + ".00–" + (start + 1) + ".00 dersine " + available;
+      }
+      control.addEventListener("input", update);
+      update();
+    })();
   </script>
 </body>
 </html>

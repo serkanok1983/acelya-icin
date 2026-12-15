@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #top-kaydi svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #top-kaydi label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #top-kaydi output { display:block; margin-top:.65rem; line-height:1.6; }
+    #top-kaydi input[type=range] { display:block; width:100%; min-height:44px; margin:0; accent-color:#098b7c; }
+    .history-people { max-height:min(62vh, 30rem); overflow-y:auto; }
+    .history-people:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -18,6 +26,36 @@
       <h1>Düşünürler Dizini</h1>
       <p>İki topun hareketini kare kare izle. Olayların sırası bir neden öne sürmek ya da bir açıklamayı elemek için ne kadar yeterli?</p>
     </header>
+    <section class="lesson-explanation" id="top-kaydi" data-after-concepts aria-labelledby="top-kaydi-baslik">
+      <h3 id="top-kaydi-baslik">İlk hareket hangi karede?</h3>
+      <p>Açık renkli top beşinci karede kesik çizgiye ulaşıyor. Turuncu topun yerinden ayrıldığı ilk kareyi sen seç. İki topun birbirine değmesi hangi kayıtta mümkün?</p>
+      <svg viewBox="0 0 320 185" aria-hidden="true">
+        <defs>
+          <radialGradient id="kehribar" cx=".32" cy=".24" r=".8"><stop stop-color="#ffefaa"/><stop offset="1" stop-color="#e4771c"/></radialGradient>
+          <pattern id="film-delik" width="20" height="10" patternUnits="userSpaceOnUse"><rect x="3" y="2" width="10" height="6" rx="2" fill="#385769"/></pattern>
+        </defs>
+        <rect width="320" height="10" fill="url(#film-delik)"/>
+        <rect y="170" width="320" height="10" fill="url(#film-delik)"/>
+        <g fill="white" font-size="14">
+          <text x="14" y="34">5. kare</text>
+          <text x="14" y="119">Çizgi</text><text x="14" y="148">Hareket</text>
+        </g>
+        <path d="M100 114H292M100 143H292M14 86H306" stroke="#537083" stroke-width="1.5"/>
+        <path d="M228 111V20" stroke="#68e1c7" stroke-dasharray="3 3" />
+        <path d="M247 45V87" stroke="#ffcd7d" stroke-dasharray="3 3" />
+        <path d="M100 109v39m32 0v-39m32 0v39m32 0v-39m32 0v39m32 0v-39m32 0v39" stroke="#52758a"/>
+        <path d="M148 65h38m-8 -6 8 6-8 6" fill="none" stroke="#c1e4ed" stroke-width="2"/>
+        <circle cx="209" cy="66" r="19" fill="#e1f4f7"/>
+        <circle cx="247" cy="66" r="19" stroke-dasharray="4 3" fill="none" stroke="#ffc46d"/>
+        <circle id="turuncu-top" cy="66" r="19" fill="url(#kehribar)"/>
+        <circle cx="228" cy="114" r="9" fill="#68e1c7"/>
+        <circle id="hareket-imi" cy="143" r="9" fill="#ffc46d"/>
+      </svg>
+      <label for="hareket-karesi">Turuncu topun ilk hareketi <span id="kare-no"></span></label>
+      <input id="hareket-karesi" type="range" min="1" max="7" value="7">
+      <output id="top-yorumu" for="hareket-karesi"></output>
+      <p>Şimdi “nedensellik” sözcüğünü ara. Orta Çağ ile Erken Modern Felsefe arasında geçiş yap. Hangi kartta Hume’un tümevarım sorusunu buluyorsun?</p>
+    </section>
     <nav class="lesson-nav" aria-label="Ders listeleri">
       <a href="#felsefe-tarihi">Felsefe tarihi dersleri</a>
       <a href="#sosyal-bilimler">Sosyal bilimler ve siyaset kuramı dersleri</a>
@@ -38,7 +76,8 @@
       <button type="reset" class="app-btn-ghost">Temizle</button>
     </form>
     <p class="history-status" id="dusunur-durum" role="status">104 düşünür</p>
-    <ul class="history-people" aria-label="Düşünürler">
+    <p><a href="#defter-laboratuvar">Dizini atla ve arama alıştırmalarına geç</a></p>
+    <ul class="history-people" tabindex="0" aria-label="Düşünürler">
       <li class="history-person">
         <h2>Adam Smith</h2>
         <p>Erken Modern Felsefe</p>
@@ -772,7 +811,8 @@
         </ul>
       </li>
     </ul>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
+      <h2>Ders listeleri</h2>
       <h2 id="felsefe-tarihi">Felsefe tarihi dersleri</h2>
       <ul>
         <li><a href="sokrates-oncesi-felsefe.html">Sokrates Öncesi Felsefe</a></li>
@@ -828,6 +868,7 @@
 
     function update() {
       const terms = normalize(search.value).split(" ").filter(Boolean);
+      document.querySelector(".history-people").scrollTop = 0;
       let visible = 0;
       for (const { person, lessons } of people) {
         let match = false;
@@ -855,6 +896,27 @@
     });
     window.addEventListener("pageshow", update);
     update();
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("top-kaydi");
+      const input = panel.querySelector("input");
+      function draw() {
+        const frame = Number(input.value);
+        const delta = frame - 5;
+        panel.querySelector("#kare-no").textContent = frame + ". kare";
+        panel.querySelector("#hareket-imi").setAttribute("cx", 100 + (frame - 1) * 32);
+        panel.querySelector("#turuncu-top").setAttribute("cx", 247 + Math.max(0, 6 - frame) * 10);
+        panel.querySelector("output").textContent = delta === 0
+          ? "İki olay aynı kareye düşüyor. Hangisinin önce olduğunu ayırmak için daha sık çekilmiş bir kayıt gerekir."
+          : delta < 0
+            ? "Turuncu top " + -delta + " kare önce hareket etti. Beşinci karede arada boşluk var. Sonraki bir temas o hareketi başlatmış olamaz."
+            : "Turuncu top " + delta + " kare sonra hareket etti. Beşinci karede toplar birbirine değiyor. Kayıt bu açıklamayla uyumlu. Başka bir etkeni nasıl elerdin?";
+      }
+      panel.addEventListener("input", draw);
+      panel.addEventListener("change", draw);
+      draw();
+    })();
   </script>
 </body>
 </html>

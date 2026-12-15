@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**15 Aralık 2026 · 20/500 ders tamamlandı.** Sekiz pilotun ardından 12 psikoloji dersine geçtik. [Çalışma listesinde](ders-akisi-turlari.md) sırada felsefe tarihinin temel soruları var. Kalan 480 ders 40 tura ayrıldı.
+**15 Aralık 2026 · 32/500 ders tamamlandı.** Sekiz pilotun ardından 12 psikoloji ve 12 felsefe dersini yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada fizik, yer bilimleri ve yapı deneyleri var. Kalan 468 ders 39 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -39,6 +39,27 @@ Her derste bir açılış sorusu, ilk açıklama, iki koşullu görsel, adım ad
 | [Sosyal psikoloji](https://serkanok1983.github.io/acelya-icin/sosyal-psikoloji.html#esit-firsat) | İki gruba aynı oranda kolay yardım isteği yöneltilir. | Kolay isteklerin payı %80 olduğunda B neden 6 yüzde puan önde? |
 
 390 × 844 piksel Chromium görünümünde, aşağıdaki yöntemle `cf01e34` ile bu turu karşılaştırdık. **12 dersin ortalamasında** ana fikir başlığının sayfa başına uzaklığı 6,7 ekran yüksekliğinden 1,6’ya, çözümlü örneğinki 10,8’den 3,3’e indi. En büyük değişim 72 kişilik psikoloji dizininde görüldü. Öğrenci artık açıklamayı ve örneği listeden önce okuyabiliyor. Bu ölçüm öğrenme kazanımı hakkında bilgi vermiyor.
+
+## Felsefe turu
+
+Bir görüntüden hangi sonuca varabilirsin? Bir karşı örnek bulunca hangi iddianı değiştirirsin? Bu turda her dersin iki koşulunda da okur, tahmininin ardından belirli bir kareye geri dönebilir. Alıştırma sırasında değiştirdiği koşulu gözlemine bağlar. Örnek yanıtı görmeden önce yeni bir durum için kendi gerekçesini yazar.
+
+| Alıştırma | Okur neyi değiştiriyor? | Tartışmaya açılan soru |
+|---|---|---|
+| [Düşünürler dizini](https://serkanok1983.github.io/acelya-icin/dusunurler-dizini.html#top-kaydi) | Turuncu topun ilk hareket ettiği kareyi seçiyor. | Olayların sırası çarpışma açıklamasını hangi durumda eler? |
+| [Felsefenin doğası](https://serkanok1983.github.io/acelya-icin/felsefenin-dogasi.html#islak-taslar) | Yağmuru ve sulamayı ayrı ayrı açıyor. | Taşlar ıslakken “Yağmur yağdı” sonucu yanlış olabilir mi? |
+| [Sokrates öncesi](https://serkanok1983.github.io/acelya-icin/sokrates-oncesi-felsefe.html#odunun-izleri) | Aynı anı gösteren çizimin çerçevesini genişletiyor. | Bir izin kaybolmasıyla görünmemesi arasında nasıl bir fark var? |
+| [Aristoteles](https://serkanok1983.github.io/acelya-icin/aristoteles-felsefesi.html#kemer-taslari) | Aynı yedi taşı kıyıya yığıyor veya kemer biçiminde düzenliyor. | Yapının biçimi bize ustanın amacı hakkında ne kadar bilgi verir? |
+| [Helenistik felsefe](https://serkanok1983.github.io/acelya-icin/helenistik-felsefe.html#liman-defteri) | Geminin gövde işaretini ve bayrağını açığa çıkarıyor. | Bir gemiyi tanımak, bugün yanaşacağını bilmeye yeter mi? |
+| [Orta Çağ ve İslam felsefesi](https://serkanok1983.github.io/acelya-icin/orta-cag-ve-islam-felsefesi.html#sehir-gecidi) | Bir köprüyü ırmak boyunca kaydırarak okul ve pazar yollarını karşılaştırıyor. | İki mesafeyi eşitlemek kentin bütün ihtiyaçlarını hesaba katmak için yeterli mi? |
+| [Rasyonalistler](https://serkanok1983.github.io/acelya-icin/rasyonalist-felsefe.html#iki-raf) | Dört kitabı iki rafa paylaştırıyor. | Hangi iddiayı bir örnekle çürütebilirsin, hangisini bütün dağılımlar için savunabilirsin? |
+| [Empiristler](https://serkanok1983.github.io/acelya-icin/empirist-felsefe.html#ses-kaydi) | Çekmece sesinin önce yarısını, sonra tamamını dinliyor veya ses izini okuyor. | Ece’nin hatırladığıyla kayıttaki sesler nerede ayrılıyor? |
+| [Kant](https://serkanok1983.github.io/acelya-icin/kant-felsefesi.html#bakis-ve-olay) | Ev ve gemi görüntülerinde kareleri ters çeviriyor. | Bakış sırasını değiştirince hangi olayın anlatımı değişiyor? |
+| [Alman idealizmi](https://serkanok1983.github.io/acelya-icin/alman-idealizmi.html#itiraz-yolu) | Aynı kurul kararının üç farklı tutanağını karşılaştırıyor. | Bir itiraza gerekçeyle yanıt verilmesi o üyenin onayını gösterir mi? |
+| [19. yüzyıl](https://serkanok1983.github.io/acelya-icin/on-dokuzuncu-yuzyil-felsefesi.html#sergi-plani) | Tabloyu çıkıştan yan duvara taşıyor veya sergiden çıkarıyor. | Geçişi açan en küçük değişiklik hangisi? Hangi itiraz hâlâ geçerli? |
+| [Fenomenoloji ve varoluşçuluk](https://serkanok1983.github.io/acelya-icin/fenomenoloji-ve-varolusculuk.html#ortak-saat) | İki kişinin vardiyası arasına bir saatlik atölye yerleştiriyor. | Aynı izin hangi saatlerde ikisinin de kullanabileceği bir olanağa dönüşüyor? |
+
+390 × 844 piksel Chromium görünümünde, aşağıdaki yöntemle `337102f` ile bu turu karşılaştırdık. **12 dersin ortalamasında** ana fikir başlığı 6,5 ekran yüksekliğinden 1,6’ya, çözümlü örnek 11,3’ten 3,5’e geldi. En büyük değişim Düşünürler Dizini’nde görüldü. İlk örneğe ulaşmak için artık bütün listeyi geçmek gerekmiyor. Bu sayılar sayfa yerleşimini ölçüyor.
 
 ## Her ders için çalışma biçimi
 
@@ -87,3 +108,4 @@ Her görev için yardımsız yaptı, yardımla yaptı veya tamamlayamadı seçen
 - `node scripts/check-visual-scenes.mjs --slug sarkac` komutuna her ders için bir `--slug` daha ekle. Tahmin, gözlem ve deftere dönüşü iki tarayıcı motorunda denetle. `npm run test:atolyeler`, `npm run test:arama`, `npm run test:yollar` ve `node scripts/check-pwa.mjs` ile ortak işlevleri kontrol et.
 - Tarayıcıda sesli okuma sırasını denetleyen test, sesi taklit eder. Türkçe telaffuzu ayrıca dinle. WebKit denemesi ile fiziksel iPhone’da ana ekran simgesinden açılışı ayrı kaydet.
 - Yayından sonra `node scripts/check-ders-akisi.mjs --live --webkit` ile 390 piksel genişlikte asıl ders bağlantılarını, alıştırmaları ve deftere dönüşü denetle.
+- Felsefe turunda `node scripts/check-g-u7.mjs --browser`, `node scripts/check-g-u8.mjs --browser` ve `node scripts/check-g-felsefenin-dogasi.mjs --browser` ile dizin filtrelerini, sav seçimini ve önceki atölyeleri de sına.

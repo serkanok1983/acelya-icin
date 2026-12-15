@@ -3,8 +3,8 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
   "slug": "sokrates-oncesi-felsefe",
   "predict": "Başlangıçtaki odunu artık seçemediğinde hangi izler görüş alanında kalacak? Hangi iddiayı yalnız bu izlerle savunabileceksin?",
   "transfer": {
-    "prompt": "Bir şarkıyı yeni bir koro söylüyor. Eski korodan kimse kalmadı. “Aynı şarkıyı dinledim” derken değişmeyen neyi kastediyor olabilirsin?",
-    "answer": "Sesler ve onları çıkaran kişiler değişti. Şarkıyı melodinin aralıklarından ya da sözlerin sırasından tanıyabilirsin. Irmak örneğindeki gibi önce aynılık ölçütünü belirtmen gerekir. Melodi değişse ve yalnız sözler kalsa ölçütünü yeniden sınayabilirsin."
+    "prompt": "Bir koronun bütün üyeleri değişiyor. Yeni topluluk aynı şarkıyı başka bir tondan söylüyor. “Şarkı aynı kaldı” derken hangi ölçütü seçersin? Hangi değişiklik bu ölçütü zorlar?",
+    "answer": "Melodinin aralıklarını ölçüt alırsan farklı kişiler başka bir tondan söylese bile ezgiyi tanıyabilirsin. Yalnız sözler aynı kalır ve melodi değişirse bu ölçüt artık aynı şarkı sonucunu vermez. Irmakta olduğu gibi, önce neyin sürekliliğini aradığını belirt."
   },
   "title": "Sokrates Öncesi Felsefe",
   "field": "Felsefe ve Mantık",
@@ -12,7 +12,7 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
   "minutes": 35,
   "tagline": "Bir odun parçasının yanışını iki çerçeveden izle. Görünüşteki değişimden varlık hakkında ne çıkarabileceğini Herakleitos, Parmenides ve atomcularla tart.",
   "hook": "“Odun artık yok.” Bu sözü söyleyen kişi yere mi bakıyor, yoksa varlığın kendisi hakkında mı konuşuyor? Bir adım geri çekil. Gövdenin eski sınırının üstünde yükselen dumanı görünce cümleni nasıl değiştirirsin?",
-  "bigIdea": "<strong>Değişen ne, kalan ne?</strong> Bir ırmakta su, bir mozaikte diziliş, yanan odunda görünür biçim değişir. Sokrates öncesi düşünürleri karşılaştırırken her birinin kalıcı saydığı şeyi ve değişimi açıklamak için başvurduğu ilkeyi ayrı ayrı ara.",
+  "bigIdea": "Değişimi açıklamak için hem neyin değiştiğini hem de neyin aynı kaldığını söylemen gerekir. Erken Yunan düşünürleri bu soruya farklı başlangıç ilkeleri, düzenler ve kalıcı öğeler önererek yaklaştılar.",
   "story": [
     "Köprüden geçen biri ırmağı her sabah aynı yerde buluyor. Bir başkası aynı suyu ikinci kez bulamayacağını söylüyor. Hangisine katılırsın? İkisi de “aynı” derken neyi karşılaştırdığını açıkça söylerse aralarındaki görünür çelişkinin bir bölümü ortadan kalkabilir.",
     "MÖ 6. ve 5. yüzyıllardaki erken Yunan düşünürleri için “Sokrates öncesi” geriye dönük bir sınıflamadır. Aristoteles’e göre Thales suya temel bir rol verdi. Anaksimandros’un apeiron’u belirli bir maddeden daha belirsiz bir ilkeyi, Anaksimenes’in havası ise yoğunlaşma ve seyrelmeyle değişebilen bir başlangıcı anlatır.",
@@ -21,20 +21,24 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
   ],
   "core": [
     {
-      "heading": "Miletos’ta bir başlangıç aramak",
-      "body": "Bir masada su, taş ve yaprak görüyorsun. Hepsini bir başlangıç ilkesine, bir <strong>arkhe</strong>ye bağlamak istesen iki soruyla karşılaşırsın. Ortak olan ne? Bu kadar farklı görünüşler ondan nasıl çıkıyor? Aristoteles, Thales’in suyu temel aldığını aktarır. Anaksimandros’a bağlanan <em>apeiron</em> belirsiz ya da sınırsız bir ilkeye işaret eder. Anaksimenes’te hava, yoğunlaşma ve seyrelme yoluyla farklılaşır. Son öneride ortak ilkenin yanında bir dönüşüm süreci de bulursun."
+      "heading": "Çeşitliliğin altında ne var?",
+      "body": "Su, taş ve yaprak birbirine pek benzemez. Miletoslu düşünürlerin aradığı başlangıç ilkesine arkhe denir. Bu üç şeyi aynı ilkeden açıklayabilir misin? Thales suyu, Anaksimenes havayı öne çıkardı. Önerdiğin ilkenin bu kadar farklı görünüşlere nasıl yol açtığını da anlatman gerekir.",
+      "more": "İlke ile süreç arasındaki fark",
+      "further": "Anaksimandros’un apeiron kavramı sınırsız ya da belirsiz olanı düşündürür. Anaksimenes ise havanın seyrelmesi ve yoğunlaşmasıyla görünür çeşitliliği açıklamaya çalışır. İkinci örnekte bir malzemenin yanında bir değişme süreci de tarif ediliyor."
     },
     {
-      "heading": "Bir ırmağı iki kez nasıl tanırsın?",
-      "body": "Köprüden bir yaprak bıraktın. Ertesi gün aynı noktada başka bir yaprak suya düştü. Suyun parçaları değişmiş olsa bile akışı yatağı ve yönüyle tanıyabilirsin. Herakleitos’un ırmak üzerine sözlerini okumanın bir yolu, sürekliliğin tam da bu yenilenmeyle nasıl bağdaştığını sormaktır. <strong>Logos</strong> kavramı için önerilen yorumlardan biri değişmelerde izlenebilen ortak düzendir."
+      "heading": "Irmak hangi bakımdan aynı?",
+      "body": "Sabah geçtiğin köprüye akşam geri dön. Altından başka sular akıyor. Aynı ırmağı gördüğünü söylerken belki de yatağı ve akışın izlediği yolu ölçüt alıyorsun. Herakleitos’un ırmak örneği, yenilenmenin süreklilikle nasıl bağdaşabildiğini düşündürür. Logos kavramının yorumlarından biri değişimler boyunca izlenebilen ortak düzendir."
     },
     {
-      "heading": "Parmenides’in “yokluk” itirazı",
-      "body": "Bir yanda “Burada artık odun yok”, öte yanda “Var olan bütünüyle yokluğa gitti” cümlelerini düşün. İlkinde belirli bir yerde aradığın nesneyi tanıyamadığını söyleyebilirsin. İkincisinde varlığın kendisi hakkında bir iddia kuruyorsun. Parmenides’in şiirindeki akıl yürütmeye göre var olanın olmayandan çıktığını söylemek, olmayana açıklamada bir rol vermeyi gerektirir. Peki olmayanı nasıl düşünecek ve dile getireceksin? Bu soru algıdan çıkardığın sonucu yeniden incelemeye zorlar."
+      "heading": "“Yok” derken ne söylüyoruz?",
+      "body": "Parmenides’in itirazını oduna uygula. “Burada artık bir gövde yok” dediğinde tanıdığın bir biçimden söz ediyorsun. “Var olan, yokluğa dönüştü” dediğinde ise yokluğun kendisine açıklamada bir yer veriyorsun. Parmenides’in şiiri bizi bu güçlükle karşılaştırır. Var olmayanı nasıl düşünüp dile getirebilirsin?"
     },
     {
-      "heading": "Karışım mı, diziliş mi?",
-      "body": "Empedokles toprağı, suyu, havayı ve ateşi kalıcı dört kök sayar. Görünen çeşitliliği bunların farklı oranlarda birleşmesiyle açıklar. Leukippos ile Demokritos ise bölünmez parçaların boşlukta farklı konum ve sıralarda bulunabileceğini öne sürer. <em>Kış</em> ve <em>şık</em> sözcüklerini aynı üç harfle kurduğunda ikinci görüşün dizilişe verdiği rolü canlandırırsın. Bu benzetme, görünmeyen parçaların gerçekten var olduğunu kanıtlamaz."
+      "heading": "Öğeler kalırken düzen değişebilir mi?",
+      "body": "“Kış” ile “şık” aynı üç harften oluşur. Dizilişi değiştirince başka bir sözcük belirir. Leukippos ile Demokritos’un atomculuğunda kalıcı parçaların boşluktaki konumları ve sıraları önem taşır. Harf örneği bu düşünceyi canlandırır. Çizimde gerçekten atom gördüğünü söyleyemezsin.",
+      "more": "Bir karışım nasıl farklılaşır?",
+      "further": "Empedokles toprağı, suyu, havayı ve ateşi dört kalıcı kök sayar. Bir karışımı farklı kılan şey, bu köklerin hangi oranlarda birleştiği olabilir. Harflerin yerini değiştirmekle bir karışımdaki oranları değiştirmek iki ayrı açıklama yoludur."
     }
   ],
   "lab": {
@@ -78,15 +82,14 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
     }
   ],
   "worked": {
-    "title": "İki tanık aynı yanışı anlatıyor",
-    "prompt": "Dar çerçevedeki tanık “Odun ortadan kayboldu” diyor. Öteki “Duman hâlâ yükseliyor” diye itiraz ediyor. Birinin gözlemi ötekinin sözünü çürütüyor mu?",
+    "title": "Aynı ana iki pencereden bak",
+    "prompt": "Ece çizginin içinde kül görüyor. Deniz, çizginin üzerinde halka halka duman seçiyor. “Hiçbir şey kalmadı” sözünü nasıl düzeltmeliler?",
     "steps": [
-      "İki tanığın aynı anda nereye baktığını işaretle. Biri kesik çizginin içini, öteki çevreyi de görüyor.",
-      "İlk cümleyi daralt. “Başlangıçtaki gövdeyi artık seçemiyorum” dersen dumanın yükseldiğini söyleyen tanıkla anlaşabilirsin.",
-      "Şimdi daha güçlü bir iddiayı dene. “Gövdeyi oluşturan her şey yok oldu” demek için görünür izlerle ilk gövde arasındaki ilişkiyi ayrıca açıklaman gerekir.",
-      "Atomcu bir açıklama dene. Kalıcı parçaların başka biçimde bir araya geldiğini varsayarsan eski gövdeyi göremeyişin anlaşılır hâle gelir. Bu açıklamada hangi parçaları doğrudan gözlemlemediğini belirt."
+      "Önce iki tanığın görüş alanlarını ayır. Ece’nin görüntüsü gövdenin eski sınırında bitiyor. Deniz’in gördüğü alan bunun üstüne de uzanıyor.",
+      "Ece’nin cümlesini daralt. “Gövdeyi eski biçimiyle seçemiyorum. Alt tarafta kül var.” Böyle söylendiğinde iki anlatım da doğru olabilir.",
+      "Şimdi bir açıklama dene. Kalıcı parçaların yeniden düzenlendiğini varsayabilirsin. Gördüğün kül ve duman ile varsaydığın parçaları ayrı ayrı adlandır."
     ],
-    "result": "İki tanık da gördüğünü doğru anlatmış olabilir. “Yok oldu” sözü bir biçimin kaybolması ile mutlak yokluğa geçişi aynı cümlede birleştiriyordu. Çerçeve karşılaştırması ilkini gösteriyor. İkincisi için ek bir argüman gerekir."
+    "result": "İki pencereyi birleştirmek daha çok iz görmeyi sağlar. Hangi parçaların kalıcı olduğu ise ayrıca gerekçelendirmen gereken bir düşüncedir."
   },
   "misconceptions": [
     {
@@ -132,34 +135,34 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
   },
   "quiz": [
     {
-      "question": "Bir camın üstündeki su damlası görüş alanından çıktı. Yalnız bu gözlemle hangi cümleyi savunabilirsin?",
+      "question": "Görüntünün üst yarısı kapalıyken hangi cümle yalnızca kayıtta gördüğünü aktarır?",
       "options": [
-        "Damlayı artık o alanda seçemiyorum.",
-        "Su tümüyle yokluğa karıştı.",
-        "Damlada hiçbir değişiklik olmadı."
+        "Açık bölümde kül seçiliyor.",
+        "Külün üzerinde hiçbir iz kalmadı.",
+        "Görünmeyen parçalar yokluğa karıştı."
       ],
       "answer": 0,
-      "explanation": "Gözlem alanını terk eden damlayı artık seçemezsin. Başına ne geldiğini öğrenmek için yolunu başka bir açıdan izlemen gerekir."
+      "explanation": "İlk cümle gözlem alanını belirtiyor. Öteki cümlelerde görüntünün dışında kalanlar hakkında da iddiada bulunuyorsun."
     },
     {
-      "question": "Aynı taşları söküp balık mozaiği yerine kuş mozaiği yaptın. Atomcuların hangi fikrini canlandırdın?",
+      "question": "Irmağın suları yenilenirken aynı ırmak olduğunu söylemek için hangi ölçütü kullanabilirsin?",
       "options": [
-        "Her biçimin yeni taş gerektirdiğini",
-        "Aynı parçaların farklı dizilebildiğini",
-        "Bütün parçaların su olduğunu"
+        "Su damlalarının hiç değişmemesini",
+        "Akışın aynı yatağı izlemesini",
+        "İki anda aynı damlaların aynı sırada olmasını"
       ],
       "answer": 1,
-      "explanation": "Mozaikte parçaların yerini değiştirmen yeni bir biçim elde etmeye yetiyor. Bu örnek atomcuların diziliş fikrini açıklar. Atomların varlığına tek başına kanıt sunmaz."
+      "explanation": "Yatak ölçütünü seçtiğinde içinden geçen suyun değişmesi ırmağı yeniden tanımana engel olmaz. Yatak da değişirse ölçütü yeniden tartışabilirsin."
     },
     {
-      "question": "Yüzyıllar sonra yaşamış bir yazar Thales’in görüşünü kendi sözleriyle aktarıyor. Metni kullanırken hangi bilgiyi belirtmelisin?",
+      "question": "“Kış” ile “şık” örneği atomcu açıklamanın hangi yönünü canlandırır?",
       "options": [
-        "Thales’in sözcüklerini aynen okuduğunu",
-        "Metnin bir deney raporu olduğunu",
-        "Görüşü kimin aracılığıyla öğrendiğini"
+        "İlk ilkenin su olmasını",
+        "Parçaların ortadan kalkmasını",
+        "Öğeler korunurken dizilişin değişmesini"
       ],
       "answer": 2,
-      "explanation": "Bir tanıklık, görüşü aktaran kişinin kavramlarını ve yorumunu taşıyabilir. Bu yüzden aktarıcının adını belirtip onun yorumunu doğrudan alıntıdan ayırırsın."
+      "explanation": "İki sözcükte de aynı harfleri bulabilirsin. Değişen, harflerin sırasıdır. Bu benzetme tek başına atomculuğu doğrulamaz."
     }
   ],
   "next": [
@@ -198,5 +201,12 @@ window.ACELYA_DIGEST["sokrates-oncesi-felsefe"] = {
       "question": "Gövde küçüldüğünde çizginin dışındaki koyu bölgeyi boş sayabilir misin?",
       "description": "Kesik çizginin içinde odun ve kül görünüyor. Çizginin üstündeki alan gözleme kapalı."
     }
+  },
+  "reading": {
+    "question": "Odun görünmüyorsa her şey yok mu oldu?",
+    "intro": "Odun yanarken bir süre sonra gövdenin tanıdık biçimini seçemezsin. Bu gözlemden yola çıkarak “Artık burada odun göremiyorum” diyebilirsin. “Var olan bir şey bütünüyle yok oldu” demek için başka ne göstermen gerekir?",
+    "lens": "Kesik çizgi gövdenin ilk sınırını gösteriyor. İçeride kalan külle çizginin üstüne çıkan halkaları ayrı ayrı izle. Çevre karardığında hangi izleri artık seçemiyorsun?",
+    "takeaway": "Çerçeveyi daraltmak izleri gözden sakladı. Bir biçimin kaybolmasından mutlak yokluk sonucuna geçmek için çizimde görünenden fazlasını savunman gerekir.",
+    "practice": "Çerçeveyi genişlet, ardından bir açıklamayı sına"
   }
 };

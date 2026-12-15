@@ -157,7 +157,7 @@ if (process.argv.includes("--browser")) {
         await page.goto(`${base}/dusunurler-dizini.html`);
         const cards = page.locator(".history-person:visible");
         const search = page.getByRole("searchbox", { name: "Düşünür veya kavram" });
-        const period = page.getByLabel("Dersin dönemi");
+        const period = page.getByRole("combobox", { name: "Dersin dönemi", exact: true });
         const visibleNames = () => cards.locator("h2").allTextContents();
         const visibleLinks = () => cards.locator("a:visible").evaluateAll((nodes) => nodes.map((a) => a.getAttribute("href")));
         eq(await cards.count(), 104, `${width} 104 benzersiz düşünür`);

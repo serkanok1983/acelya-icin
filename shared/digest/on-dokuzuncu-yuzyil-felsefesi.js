@@ -2,61 +2,67 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
   "predict": "Sergiden çıkmaya çalışan biri eserin yerinden nasıl etkilenecek?",
   "transfer": {
-    "prompt": "Bir okulda sessiz kalmak yıllardır “iyi öğrenci” olmanın ölçüsü sayılıyor. Nietzsche’nin soykütük yaklaşımıyla bu ölçüyü araştırmaya hangi soruyla başlardın?",
-    "answer": "Sessizliğin hangi koşullarda erdem sayılmaya başladığını ve bu değerlendirmenin kimlerin işine yaradığını sorabilirsin. Eski ödül kayıtlarıyla öğrenci anlatılarını karşılaştırmak, bu ölçünün zaman içinde nasıl yerleştiğini gösterebilir."
+    "prompt": "Okulda sessiz kalmak yıllardır “iyi öğrenci” olmanın ölçüsü sayılıyor. Nietzsche’nin soykütük sorusuyla bu ölçüyü incelesen hangi iki kaynağa bakardın? Bunlardan hangi sonucu hemen çıkaramazsın?",
+    "answer": "Eski ödül kayıtlarıyla öğrencilerin anlatılarını karşılaştırırdım. Sessizliğin ne zaman övülmeye başladığını, kimin söz hakkının azaldığını ve düzenin kimin işine yaradığını sorardım. Bu tarih, sessizliğin her durumda iyi ya da kötü olduğunu tek başına göstermez."
   },
   "slug": "on-dokuzuncu-yuzyil-felsefesi",
   "title": "19. Yüzyıl: Schopenhauer, Kierkegaard, Nietzsche ve Mill",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Arzu, kişisel bağlılık, değerlerin soykütüğü ve zarar ilkesi aynı kararı nasıl farklı okur? Dört düşünürün sorularını karşılaştır.",
+  "tagline": "Sergide bir tabloya itiraz edildi. Tabloyu taşı ve itirazın dayanağını yeniden değerlendir. Dört düşünür aynı kararı nasıl sorgular?",
   "hook": "Kulüp bir sergi açıyor. İki ziyaretçi tablonun kaldırılmasını istiyor. Biri resimden hoşlanmamış, diğeri tablonun çıkışı kapattığını söylüyor. Bu iki itirazı aynı ölçütle mi tartardın?",
-  "bigIdea": "Bir tercihi değerlendirirken Schopenhauer bizi yönelten arzuyu, Kierkegaard kişinin seçimine nasıl bağlandığını, Nietzsche yargılarımıza yön veren değerlerin nasıl doğduğunu sorar. Mill’in <strong>zarar ilkesi</strong> ise başkasının seçimine hangi gerekçeyle müdahale edebileceğimizi tartışmaya açar.",
+  "bigIdea": "Aynı kararın ardında bir istek, bir bağlılık ve bir değer yargısı bulabilirsin. Başkasının kararını zorla değiştirmenin gerekçesi ise ayrıca tartışılmalıdır.",
   "story": [
     "Schopenhauer İsteme ve Tasarım Olarak Dünya’da (ilk baskı 1818 sonunda çıktı, başlık yılı 1819), dünyayı tasarım olarak bilme ile doymak bilmeyen istemeyi birlikte inceler. Kierkegaard Korku ve Titreme’de (1843) Johannes de silentio takma adıyla eylem, bağlılık ve paylaşılabilir gerekçe arasındaki gerilimi sahneler.",
     "Nietzsche Ahlakın Soykütüğü’nde (1887) bazı ahlaki kavramların hangi koşullarda oluşup işlediğini araştırdı. Mill Hürriyet Üzerine’de (1859) toplumun başkalarına zarar vermeyi önleme gerekçesiyle zor kullanmasını tartıştı. Faydacılık’ta ise sonuçlar ve iyi oluş üzerinden başka bir değerlendirme yürüttü."
   ],
   "core": [
     {
-      "heading": "Schopenhauer ve isteme",
-      "body": "Elde edilmesi istenen nesne değişse bile yeni istekler ortaya çıkabilir. Mesleğin prestiji kazanıldığında bile istemenin kendisi dinmeyebilir. Schopenhauer sanat deneyimi ve merhameti farklı yollar olarak inceler."
+      "heading": "Schopenhauer ile isteğin peşinden git",
+      "body": "Bir ressam önce sergiye kabul edilmeyi istiyor. Kabul edilince en iyi duvarı, ardından bir ödülü arzuluyor. İstenen şey değişiyor ama isteme sürüyor. Schopenhauer, bir isteğin doyurulmasının neden kalıcı bir dinginlik getirmeyebileceğini araştırır.",
+      "more": "Resme bakarken ne değişebilir?",
+      "further": "Ressam bir süre ödülü unutup renklerin yan yana gelişine dalabilir. Schopenhauer’ın sanat deneyimi üzerine düşünürken açtığı imkânlardan biri, dünyaya bir süre kendi isteklerimizin ötesinden bakabilmektir. Merhameti de başkalarının acısıyla ilişkimiz açısından ele alır."
     },
     {
-      "heading": "Kierkegaard ve bağlılık",
-      "body": "Birinin bir seçime nasıl bağlandığı, onu dışarıdan betimlemekten ayrı bir sorudur. Takma adlı yazar, tekil öznenin bağlılığıyla herkesçe anlaşılabilir etik gerekçenin sınırını gerilim içinde gösterir."
+      "heading": "Kierkegaard ile karara içeriden bak",
+      "body": "İki ressam da ödülden vazgeçiyor. Biri arkadaşının baskısıyla, öteki kimse görmese de sürdürmek istediği bir çalışma uğruna. Aynı davranışın kişi için taşıdığı anlam değişebilir. Kierkegaard, kişinin bir seçime nasıl bağlandığıyla başkalarına sunabildiği gerekçe arasındaki gerilimi inceler.",
+      "more": "Takma adlı anlatıcıyı neden hesaba katalım?",
+      "further": "Korku ve Titreme’de Johannes de silentio adıyla konuşan anlatıcının bir kararı nasıl yorumladığını izle. Ardından seçimi yapanın bağlılığını ve başka insanların kabul edebileceği etik gerekçeyi ayrı ayrı sor."
     },
     {
-      "heading": "Nietzsche ve soykütük",
-      "body": "Bir değerin nasıl oluştuğunu bilmek, onun bugün hangi işlevi gördüğünü araştırmaya yardım eder. Bir mesleğin ‘saygın’, diğerinin ‘boş’ sayılması kendiliğinden başlamaz. Bu ayrımlar kurumların ve duygulanımların tarihinden izlenebilir."
+      "heading": "Nietzsche ile beğeninin tarihini sor",
+      "body": "“İyi resim, gerçeğe en çok benzeyendir” kuralını jüri her yıl tekrarlıyor. Nietzsche’nin soykütük sorusunu bu örneğe taşırsan eski kataloglara, ödüllere ve itirazlara bakarsın. Bu ölçüt ne zaman yerleşti? Hangi ressamlar öne çıktı? Hangi çalışmalar görünmez oldu?",
+      "more": "Bir değerin kökenini bilmek onu çürütür mü?",
+      "further": "Bir ölçütün kimlere yarar sağladığını öğrenmek, kendiliğinden doğru saydığımız bir yargıyı yeniden düşünmemize yardım eder. Ölçütü bugün koruyup korumayacağımızı tartışırken onu destekleyen ve ona karşı çıkan gerekçeleri de incelemeliyiz."
     },
     {
-      "heading": "Mill ve zarar ilkesi",
-      "body": "Bir yetişkinin kararını zorla engellemenin gerekçesi, salt hoşnutsuzluktan daha güçlü olmalıdır. Mill’in zarar ilkesi, başkalarına zararı önlemeyi müdahale gerekçesi olarak ele alır. Toplumsal baskı da özgürlüğü sınırlayabilir."
+      "heading": "Mill ile müdahalenin sınırını çiz",
+      "body": "Bir yetişkinin sergi açma kararına zorla müdahale etmek isteyen kişiye Mill’in zarar ilkesiyle şu soruyu yönelt. Başkasına yönelik hangi zararı önlemeye çalışıyorsun? Eseri sevmeyenlerin sayısı beğeni hakkında bilgi verir. Geçişin engellendiğini göstermek içinse kapıya giden yolu incelemek gerekir."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Kierkegaard ve bağlılık",
-        "predict": "Bir karara güçlü biçimde bağlanmak onu kamusal bakımdan doğru yapar mı?",
-        "do": "Argüman haritasında “Kierkegaard ve bağlılık” seç. Kararın kişinin anlatısındaki anlamını ve başkalarına verilecek gerekçeyi ayır.",
-        "observe": "Kişisel anlam, kamusal gerekçenin yaptığı işi tek başına üstlenmez.",
-        "explain": "Kierkegaard’ın takma adlı metni tam da bu gerilimi görünür kılar."
+        "predict": "Aynı ödülü reddeden iki ressamın bağlılıkları da aynı mıdır?",
+        "do": "“Kierkegaard ve bağlılık” bölümünü aç. Ressamlardan birinin kararını kendi ağzından anlat. Jüriye hangi gerekçeyi sunabileceğini düşün.",
+        "observe": "Kararın taşıdığı kişisel anlamın tümünü jüriye anlatmak güç olabilir.",
+        "explain": "Bir seçimi içeriden anlamakla başkalarına karşı savunmak farklı sorulardır."
       },
       {
         "title": "Nietzsche ve soykütük",
-        "predict": "Bir değer yargısının nasıl doğduğunu göstermek onu hemen çürütür mü?",
-        "do": "Argüman haritasında “Nietzsche ve soykütük” seç. İtirazı aç ve tarihsel kökenle bugünkü gerekçeyi ayrı yaz.",
-        "observe": "Köken açıklandığında geçerlik sorusu hâlâ tartışılabilir.",
-        "explain": "Soykütüksel okuma değerlerin tarihini, basit bir çürütmeden daha ayrıntılı ele alır."
+        "predict": "Ödül ölçütünün eski bir başkanın zevkinden doğduğunu öğrenmek bugün onu terk etmeyi gerektirir mi?",
+        "do": "“Nietzsche ve soykütük” bölümündeki itirazı aç. Eski ödül listeleriyle bugünkü seçim gerekçelerine soracağın birer soru yaz.",
+        "observe": "Listeler hangi işlerin öne çıktığını, gerekçeler bugün neye değer verildiğini gösterebilir.",
+        "explain": "Bir yargının tarihini aydınlatmak, o yargının bugünkü dayanaklarını yeniden incelemene yardım eder."
       },
       {
         "title": "Mill ve zarar ilkesi",
-        "predict": "Çevrenin beğenmemesi hangi somut etkiyle karıştırılabilir?",
-        "do": "Argüman haritasında “Mill ve zarar ilkesi” seç. İtirazı aç ve bir tercih ile başkasının yükümlülüğünün ihlalini ayır.",
-        "observe": "Hoşnutsuzluk ve başkasının zarar görmesi ayrı dayanaklardır.",
-        "explain": "Müdahalenin haklılığı için hangi etkinin sayıldığını açıklamak gerekir."
+        "predict": "Geçiş açıkken resmi beğenmeyenlerin sayısı ikiye katlanırsa ne değişir?",
+        "do": "“Mill ve zarar ilkesi” bölümündeki itirazı aç. Bir ziyaretçinin kişisel tercihiyle başkasına yüklediği kısıtı ayır.",
+        "observe": "Hoşnutsuzluk daha yaygın olabilir. Geçişin engellendiğini gösteren ek bir kanıtın yok.",
+        "explain": "Zor kullanmayı savunurken başkalarına yönelik hangi zararın önlendiğini belirtmen gerekir."
       }
     ]
   },
@@ -75,13 +81,14 @@ window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "Bir yasağın gerekçesi",
-    "prompt": "Bir kulüp çoğunluğu, bir üyenin yaptığı sergiden hoşlanmadığı için sergiyi kapatmak istiyor. Mill’in sorusunu uygula.",
+    "title": "İki itirazı ayrı ayrı sına",
+    "prompt": "Yirmi üyeli bir kulüpte on altı kişi resmi beğenmiyor. Bir ziyaretçi tablonun önünde durup çıkışa ulaşamadığını söylüyor. Hangi itiraz için hangi kanıtı ararsın?",
     "steps": [
-      "Beğenmeme ile diğer üyelerin somut bir zarara uğraması iddiasını ayır.",
-      "Varsa zararın kaynağını ve daha dar bir çözümün mümkün olup olmadığını sor."
+      "Oylamayı oku. 16/20, üyelerin %80’inin resmi beğenmediğini gösterir. Ziyaretçinin neden durduğunu hâlâ bilmiyorsun.",
+      "Kapıyı incele. Tablonun ayağı tek geçişi kapatıyorsa ziyaretçinin yolunu kesen bir engel var.",
+      "Neyi değiştireceğini seç. Aynı tablo yan duvara taşındığında ziyaretçi kapıya ulaşabiliyorsa engel yerleşimden kaynaklanıyor."
     ],
-    "result": "Çoğunluğun sergiyi beğenmemesi, zevklerin farklı olduğunu gösterir. Mill’in zarar ilkesiyle müdahaleyi savunmak isteyenler, serginin başka bir kişiye nasıl bir zarar verdiğini ayrıca açıklamalıdır. Oyların çoğalması bu eksik gerekçeyi tek başına sağlamaz."
+    "result": "Üyelerin beğenisi değişmeden geçiş açılabiliyor. Bu durumda sergiyi kapatmayı savunan biri, daha sınırlı bir değişikliğin neden yetmeyeceğini de açıklamalı."
   },
   "misconceptions": [
     {
@@ -127,34 +134,34 @@ window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Bir yasağın desteği sadece hoşnutsuzluksa Mill’in sorusu ne olur?",
+      "question": "Mill’in ilkesiyle serginin yerleşimine itiraz ederken hangi soru belirleyici olur?",
       "options": [
-        "Birinin adı nedir?",
-        "Başkasına verilen zarar nedir?",
-        "Bu tercih eski mi?"
+        "Kaç kişi ressamın üslubunu sevmiyor?",
+        "Yerleşim kimin hangi eylemini engelliyor?",
+        "Ressam eserini hangi ödül için hazırladı?"
       ],
       "answer": 1,
-      "explanation": "Zarar ilkesi, başkalarının beğenisini aşan bir müdahale gerekçesi ister."
+      "explanation": "Geçişi kapatan yerleşimin bir başkasına etkisini araştırmak, müdahale gerekçesini sınamana yardım eder."
     },
     {
-      "question": "İnancın kökeni ve bugün savunulabilirliği arasında ne vardır?",
+      "question": "Eski jürilerin hep aynı tür resimleri ödüllendirdiğini öğrendin. Nietzsche’nin soykütük yaklaşımıyla nasıl ilerlersin?",
       "options": [
-        "Ayrı sınama soruları",
-        "Zorunlu eşitlik",
-        "Tarih farkı yoktur"
+        "Ölçütün nasıl yerleştiğini ve kimi öne çıkardığını araştırırım.",
+        "Ölçüt eski olduğu için onu geçersiz sayarım.",
+        "Ölçüt uzun süre benimsendiği için onu korurum."
       ],
       "answer": 0,
-      "explanation": "Köken araştırması bağlamı verir. Bugünkü gerekçenin gücü ayrıca incelenir."
+      "explanation": "Bir değerin nasıl üstünlük kazandığını sormak, yaşını doğruluk ölçüsü olarak almaktan farklıdır."
     },
     {
-      "question": "Kierkegaard’ın takma adlı metninde hangi katmanları ayırmak gerekir?",
+      "question": "Bir ressam ödülü reddetmiş. Kierkegaard’ın bağlılık sorusuna yaklaşmak için hangi bilgiyi ararsın?",
       "options": [
-        "Kitabın dili ve sayfa sayısını",
-        "Eserin iki baskısını",
-        "Anlatıcı, kişisel bağlılık ve kamusal gerekçeyi"
+        "Ödülün parasal değeri",
+        "Kararı destekleyenlerin oranı",
+        "Ressamın bu seçimi hayatında nasıl bir yere koyduğu"
       ],
       "answer": 2,
-      "explanation": "Takma adlı anlatıcının yorumu, eylemin görünür gerekçesi ve bağlılığın anlamı ayrı okunabilir."
+      "explanation": "Bağlılık kararın tekil kişi için ne ifade ettiğiyle ilgilidir. Dışarıdan görülen sonuçla yetinemezsin."
     }
   ],
   "next": [
@@ -191,5 +198,24 @@ window.ACELYA_DIGEST["on-dokuzuncu-yuzyil-felsefesi"] = {
       "note": "Zarar ilkesi, özgürlük ve faydacılık."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Eseri beğenmediler": {
+      "at": 890,
+      "question": "Yerdeki kesikli izi kapıya kadar takip et. Ziyaretçiyle tablo arasında nasıl bir geçiş alanı kaldı?",
+      "description": "Tablo duvarda. Ziyaretçi çerçevenin altından geçip kapıya kadar ilerledi. Başka iki kişinin resmi beğenmemesi bu yolu kesmedi."
+    },
+    "Çıkış kapandı": {
+      "at": 890,
+      "question": "Ziyaretçinin izinin bittiği yerle kapının eşiği arasında hangi nesne duruyor?",
+      "description": "Tablonun çerçevesi çıkışın önünde yere kadar uzanıyor. Çerçeveyi başka bir duvara taşımak geçişi açabilir. Eserin sergiden kaldırılması tek seçenek değil."
+    }
+  },
+  "reading": {
+    "question": "Bir tabloyu beğenmeyenler onu sergiden kaldırtabilir mi?",
+    "intro": "Sergide iki ziyaretçi tabloyu itici buluyor. Üçüncü bir ziyaretçi ise tablonun çıkışı kapattığını söylüyor. Mill’in zarar ilkesi açısından bu itirazların ağırlığını anlamak için kimin ne yapmasının engellendiğine bakabilirsin.",
+    "lens": "Kapıya yürüyen ziyaretçiyi izle. İki yerleşimde de tablo aynı. Hangi durumda ziyaretçinin yolunun kesildiğini görebiliyorsun?",
+    "practice": "Sergideki iki itirazı birbirinden ayır",
+    "takeaway": "Bir sergide hoşnutsuzluk ne kadar yaygın olursa olsun, başkasının nasıl zarar gördüğünü ayrıca göstermek gerekir. Eğer sorun kapanan geçişse tabloyu başka bir yere taşımak sergiyi sürdürürken sorunu çözebilir."
+  }
 };

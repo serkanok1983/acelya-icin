@@ -221,7 +221,7 @@ window.ACELYA_CATALOG = {
   },
   "alman-idealizmi": {
     "title": "Alman İdealizmi: Fichte, Schelling ve Hegel",
-    "tagline": "Benin etkinliği, doğanın gelişimi ve karşılıklı tanınma nasıl açıklanır? Kant sonrasındaki üç sistemi kendi öncülleriyle karşılaştır.",
+    "tagline": "Bir üyeye söz vermek, onu dinlemeye yeter mi? Kurulun kararını üç tutanakta izle. Fichte, Schelling ve Hegel’in sorularını karşılaştır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -480,7 +480,7 @@ window.ACELYA_CATALOG = {
   },
   "aristoteles-felsefesi": {
     "title": "Aristoteles: Neden, Değişim ve Erdem",
-    "tagline": "Bir kabı açıklamak için kil, biçim, çömlekçi ve kullanım neyi söyler? Aristoteles’in dört nedenini, olanak ve erdem kavramlarıyla birlikte sına.",
+    "tagline": "Aynı taşlarla bir yığın ve bir köprü kur. Aristoteles’in dört nedenini, ardından olanak, değişim ve erdem kavramlarını incele.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3112,7 +3112,7 @@ window.ACELYA_CATALOG = {
   },
   "felsefenin-dogasi": {
     "title": "Felsefenin Doğası: Soru, Argüman ve Bilme Türleri",
-    "tagline": "Felsefe yalnızca büyük sorular sormaz: hangi sorunun ölçüm, hangisinin kavram işi olduğunu ayırır, öncül ile sonucu kurar ve Kant'ın öğretim ızgarasında bilgi türlerini yerleştirir.",
+    "tagline": "Sokağı yağmur yağmadan ıslatabilir misin? Bir karşı örnek kur, sonra öncülleri, sonucu ve gerekçelerin sağlamlığını incele.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -3168,7 +3168,7 @@ window.ACELYA_CATALOG = {
   },
   "fenomenoloji-ve-varolusculuk": {
     "title": "Fenomenoloji ve Varoluşçuluk",
-    "tagline": "Bir aracın bozulması ve bir seçimin koşulları neyi görünür kılar? Husserl, Heidegger, Sartre, Beauvoir ve Camus’yü karşılaştır.",
+    "tagline": "Aynı anahtarı taşıyan iki kişi için aynı kapı ne zaman açılır? Atölyenin saatini değiştirerek seçim ile koşullar arasındaki ilişkiyi incele.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -4770,7 +4770,7 @@ window.ACELYA_CATALOG = {
   },
   "kant-felsefesi": {
     "title": "Kant: Deneyimin Koşulları ve Ödev",
-    "tagline": "Bir olayın ardışıklığını nasıl deneyimleriz, bir davranış kuralını nasıl sınarız? Kant’ın bilgi ve ahlak sorularını üç örnekle ayır.",
+    "tagline": "Ödünç alırken verilen bir sözü herkes için geçerli bir kural olarak sına. Sonra bir geminin iki görüntüsüyle olayların sırasını incele.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6925,7 +6925,7 @@ window.ACELYA_CATALOG = {
   },
   "on-dokuzuncu-yuzyil-felsefesi": {
     "title": "19. Yüzyıl: Schopenhauer, Kierkegaard, Nietzsche ve Mill",
-    "tagline": "Arzu, kişisel bağlılık, değerlerin soykütüğü ve zarar ilkesi aynı kararı nasıl farklı okur? Dört düşünürün sorularını karşılaştır.",
+    "tagline": "Sergide bir tabloya itiraz edildi. Tabloyu taşı ve itirazın dayanağını yeniden değerlendir. Dört düşünür aynı kararı nasıl sorgular?",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6990,7 +6990,7 @@ window.ACELYA_CATALOG = {
   },
   "orta-cag-ve-islam-felsefesi": {
     "title": "Orta Çağ ve İslam Felsefesi",
-    "tagline": "Bir şeyin var oluşu, bilginin güvencesi ve nedenin zorunluluğu nasıl tartışılır? Augustinus’tan Aquinas’a altı ayrı yaklaşımı karşılaştır.",
+    "tagline": "Pamuğun ateşte kararması neyi kanıtlar? Gazâlî’nin sorusundan yola çık, bir köprü tasarımını İbn Sînâ ve Fârâbî ile iki farklı açıdan oku.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -7809,7 +7809,7 @@ window.ACELYA_CATALOG = {
   },
   "rasyonalist-felsefe": {
     "title": "Rasyonalistler: Descartes, Spinoza ve Leibniz",
-    "tagline": "Şüpheye dayanıklı bir başlangıç, tek töz ve yeter neden nasıl savunulur? Üç rasyonalistin aynı kesinlik beklentisini nasıl ayırdığını incele.",
+    "tagline": "Kitabın yeri değişirken iki artı iki neden hâlâ dört eder? Dört kitabı iki rafa dağıt, hangi yargıyı tek bir örnekle çürütebildiğini bul.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,

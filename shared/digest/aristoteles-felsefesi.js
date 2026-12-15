@@ -5,30 +5,38 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir kabı açıklamak için kil, biçim, çömlekçi ve kullanım neyi söyler? Aristoteles’in dört nedenini, olanak ve erdem kavramlarıyla birlikte sına.",
+  "tagline": "Aynı taşlarla bir yığın ve bir köprü kur. Aristoteles’in dört nedenini, ardından olanak, değişim ve erdem kavramlarını incele.",
   "hook": "Çömlekçi aynı kilden bir tabak ve bir testi yapıyor. İkisinin de kilden yapılmış olması, birinden su içip ötekinde yemek yemeni açıklamaya yeter mi?",
   "predict": "Taşlar yerleşince yolcu bir kıyıdan öbürüne kesintisiz yürüyebilecek mi?",
   "transfer": {
-    "prompt": "Bir çömlekçi aynı çamurdan bir süzgeç ve bir kâse yapıyor. Aristoteles’in dört nedeninden hangileri, kapların neden farklı biçim aldığını açıklamana yardım eder?",
-    "answer": "Malzeme ve biçimi veren usta aynı kalabilir. Süzgecin suyu geçirmesi, kâsenin ise tutması beklenir. Bu iki amaç, birinde delikler açılıp ötekinde kesintisiz bir yüzey bırakılmasını anlaşılır kılar."
+    "prompt": "Aynı çömlekçi aynı kilden bir süzgeç ve bir kâse yapıyor. Dört neden sorusunu sor. Hangileri iki kabı ayırt etmene yardım ediyor?",
+    "answer": "Malzeme de usta da aynı. Süzgeçteki delikler sıvıyı geçirir, kâsenin kesintisiz yüzeyi sıvıyı tutar. İki kullanım amacı farklı biçimleri açıklar. Yapım işini de yakından izlersen ustanın hangi kapta delikler açtığını görebilirsin."
   },
-  "bigIdea": "Aristoteles aynı varlık için birden çok açıklama sorar. Değişimde olanak ile gerçekleşmeyi, eylemde ise alışkanlık ile iyi yargıyı ilişkilendirir.",
+  "bigIdea": "Aristoteles’in “neden” sözcüğüne verdiği geniş anlamı bir köprü üzerinden düşünebilirsin. Bir şeyin neyden yapıldığı, nasıl düzenlendiği, onu kimin meydana getirdiği ve ne için yapıldığı birbirini tamamlayan açıklamalardır.",
   "story": [
-    "Aristoteles MÖ 4. yüzyılda Platon’un Akademia’sıyla ilişkiliydi. Fizik ve Metafizik’te doğadaki değişimin nasıl açıklanacağını araştırdı. Dört neden, bir olayın zamansal başlangıcını aşan kapsamda kullanılır. Nedenin bir anlamı da bir şeyi o türden yapan biçim veya yapıdır.",
-    "Nikomakhos’a Etik, eudaimonia’yı bir yaşamın bütünü içinde iyi etkinlik olarak inceler. Karakter erdemleri, uygun eylemlerin tekrar edilmesiyle edinilir. Akla uygun ortayı bulmak için kişinin koşulları değerlendirmesi gerekir. Siyasal yaşam, eğitim ve dostluk bu yaşam biçiminin parçalarıdır."
+    "Bir yolcu iki kıyıyı birleştiren taş kemere bakıp “Bu köprü neden burada?” diye soruyor. Usta taşı nereden bulduğunu anlatıyor. Yolcuysa köy ile tarla arasındaki yolu kısaltma kararını merak etmiş. İki kişi aynı sözcükle farklı açıklamalar arıyor.",
+    "Usta bu kez yere bir kemer çiziyor ve her taşın yerini işaretliyor. Çizim sana hangi parçanın nereye geleceğini gösterir. Ustanın bu işi kimin için üstlendiğini öğrenmek içinse başka bir soru sormalısın."
   ],
   "core": [
     {
-      "heading": "Dört neden",
-      "body": "Aynı kabı maddesi, biçimi, meydana getiren süreç ve amacı bakımından açıklamak mümkündür. Kil maddi, suyu tutan kap biçimi biçimsel, çömlekçinin işi etkin, su saklama kullanımı ereksel açıklamaya örnektir."
+      "heading": "Neyden yapıldı, nasıl düzenlendi?",
+      "body": "Usta kıyıya taş getiriyor. Taş, köprünün maddi nedenidir. Aynı taşların gelişigüzel dizilmesiyle kemer oluşturacak biçimde yerleştirilmesi arasında bir fark var. Parçaların birbirine göre konumu ve oluşturduğu yapı, biçimsel nedeni anlamana yardım eder."
     },
     {
-      "heading": "Olanak ve edimsellik",
-      "body": "Değişim, belirli olanakları olan bir varlığın bunlardan birini gerçekleştirmesi olarak anlaşılabilir. Yumuşak kil kap biçimini alabilir. Biçim gerçekleşmeden önce dayanak vardır. Her olanak için malzeme ve koşullar aynı değildir."
+      "heading": "Kim yaptı, ne için yaptı?",
+      "body": "Taşları seçip yerleştiren ustanın işi etkin nedene örnektir. İki kıyı arasında geçiş sağlama amacı ise ereksel nedendir. Yolcu henüz yola çıkmamış olsa da köprünün hangi amaçla yapıldığını anlatabilirsin.",
+      "more": "Kullanım ile amacı ayır",
+      "further": "Bir yolcu köprüde durup manzarayı seyredebilir. Bu gözlem köprünün özellikle manzara seyretmek için tasarlandığını gösterir mi? İlk yapım amacını araştırırken ustaya verilen görevi ya da bir tasarım kaydını arayabilirsin."
     },
     {
-      "heading": "Erdem ve uygun orta",
-      "body": "Erdemli davranış, eyleme uygun duygu, amaç ve yargıyı geliştirmeyi içerir. Cesaret, korkaklık ile düşüncesiz atılganlık arasındaki uygun davranışla ilgilidir. Orta durumun tehlikesine ve seçimin nedenine göre anlaşılır."
+      "heading": "Olabilir ile oldu arasındaki adım",
+      "body": "Kıyıdaki uygun taşlarla bir kemer kurulabilir. Bu, belirli koşullarda gerçekleşebilecek bir olanaktır. Usta taşları yerleştirip kemeri kurduğunda o olanak gerçekleşmiştir. Aristoteles bu gerçekleşmiş durumu edimsellik kavramıyla anlatır. Hangi biçimlerin mümkün olduğu malzemeye ve koşullara bağlıdır."
+    },
+    {
+      "heading": "Bir davranışın uygunluğunu nasıl anlarsın?",
+      "body": "Köprüden geçmek isteyen birini düşün. Sapasağlam bir geçitten korkup kaçınmakla çöken bir geçide düşünmeden atılmak farklı uçlardır. Cesaretin gerektirdiği uygun ortayı ararken tehlikeyi, amacı ve seçenekleri tartarsın. Burada orta, iki uzaklığın sayısal ortalaması değildir.",
+      "more": "Bir eylemden karaktere",
+      "further": "Bir kez doğru davranmakla alışkanlık kazanmak farklıdır. Aristoteles’in karakter erdemleri anlayışında uygun eylemleri tekrar etmek ve koşullara göre yargıda bulunmayı öğrenmek birlikte önem taşır."
     }
   ],
   "lab": {
@@ -71,13 +79,15 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "Bir köprü açıklaması",
-    "prompt": "Taş kemerli bir köprüyü, köprüden geçen birinin sorabileceği dört ayrı ‘niçin’ ile açıkla.",
+    "title": "Aynı taşlar, iki ayrı yapı",
+    "prompt": "Bir usta elindeki taşlarla önce kıyıda bir duvar örmeyi, sonra iki kıyıyı bir kemerle birleştirmeyi tasarlıyor. İki planı dört soruyla karşılaştır.",
     "steps": [
-      "Taşı kullanılan malzeme, kemeri düzenleyen biçim olarak belirt.",
-      "Yapım işini meydana getiren süreç ve geçişi mümkün kılmayı işlev olarak belirt."
+      "Malzemeyi say. İki planda da aynı taşlar kullanılıyor. Usta da aynı kişi.",
+      "Düzeni çiz. Bir planda taşlar kıyıda üst üste. Ötekinde aradaki açıklığı aşacak biçimde birbirine yaslanıyor.",
+      "Amacı belirt. Bir duvar kıyıdaki alanı çevreleyebilir. Bu kemerin amacı ise karşıya geçiş sağlamak.",
+      "Ustanın işini tarif et. Aynı kişi iki planda taşları farklı biçimlerde yerleştirecek. Kimin yaptığıyla nasıl çalıştığını ayrı ayrı açıklayabilirsin."
     ],
-    "result": "Köprünün neyden yapıldığını taşlar, ayakta nasıl durduğunu kemerin biçimi açıklar. Taşları kimin ve hangi işle yerleştirdiği yapım sürecini, köprünün iki kıyı arasında geçiş sağlaması da amacını anlatır. Bir taşı işaret etmek bu dört sorudan yalnız ilkine yanıt verir."
+    "result": "Taşların sayısı ile ustanın adı iki planı ayırmaya yetmedi. Biçimi ve amacı ekleyince neden farklı işler yapılacağını anlatabildin."
   },
   "misconceptions": [
     {
@@ -123,34 +133,34 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Çömleğin su saklama işlevi hangi açıklama türüne girer?",
+      "question": "Hangi gözlem doğrudan biçimsel nedenle ilgilidir?",
       "options": [
-        "Maddi",
-        "Ereksel",
-        "Etkin"
+        "Taşlar aynı ocaktan gelmiş.",
+        "Taşlar iki kıyı arasında kemer oluşturmuş.",
+        "Usta sabah çalışmaya başlamış."
       ],
       "answer": 1,
-      "explanation": "Kullanım amacı, çömleğin hangi işlev için yapıldığını açıklar."
+      "explanation": "Kemer, taşların birbirine göre nasıl düzenlendiğini gösterir. Taş ocağı malzemenin kaynağı, ustanın çalışması yapım süreciyle ilgilidir."
     },
     {
-      "question": "Bir kil parçasının kap olabilmesi hangi kavramdır?",
+      "question": "Köprü bitti ama henüz kimse geçmedi. Hangi ifade bu durumu doğru anlatır?",
       "options": [
-        "Olanak",
-        "Eylemin amacı",
-        "Gözlem yanlılığı"
+        "Kemer gerçekleşti, planlanan geçiş henüz yapılmadı.",
+        "Geçen olmadığı için kemer hâlâ yalnızca bir olanaktır.",
+        "Yolcu yoksa ustanın bir amacı da olamaz."
       ],
       "answer": 0,
-      "explanation": "Kil uygun koşullarda o biçimi alabilecek durumdadır."
+      "explanation": "Bir yapının tamamlanmasıyla birinin onu kullanması farklı olaylardır. Yapım amacını ilk yolcuyu beklemeden de tarif edebilirsin."
     },
     {
-      "question": "Tehlikenin boyutunu bilmek erdem yargısında niçin önemlidir?",
+      "question": "Birinin köprüden geçmeyi reddetmesini değerlendirirken önce hangi bilgiye başvurursun?",
       "options": [
-        "Cesaret tek davranıştır",
-        "Erdem sayıyla ortalanır",
-        "Yerinde eylem koşula bağlıdır"
+        "Ustanın kaç yıldır çalıştığına",
+        "Kemer taşlarının rengine",
+        "Geçidin durumuna ve kişinin ne yapmak istediğine"
       ],
       "answer": 2,
-      "explanation": "Cesaretin hangi hareketi gerektirdiği tehlike ve hedef gibi koşullarla değişebilir."
+      "explanation": "Cesaretin hangi eylemi gerektirdiğini anlamak için tehlikenin derecesi ve eylemin amacı önemlidir. Kararı yalnız geçip geçmemeye bakarak değerlendiremezsin."
     }
   ],
   "next": [
@@ -187,5 +197,24 @@ window.ACELYA_DIGEST["aristoteles-felsefesi"] = {
       "note": "Kamu malı İngilizce çeviri. II ve VI. kitaplar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Kemer örülüyor": {
+      "at": 500,
+      "question": "İki kıyıdan yükselen taşların arasında nerede boşluk kaldı? Yolcunun beklemesini ne açıklıyor?",
+      "description": "Karşılıklı yükselen iki sıra henüz tepede birleşmedi. Yolcu sol kıyıda. Kemerin kapanacağı yerdeki boşluğu izleyebilirsin."
+    },
+    "Kıyıda istifleniyor": {
+      "at": 500,
+      "question": "Dizilen taşların sayısı artarken iki kıyı arasındaki açıklıkta ne değişiyor?",
+      "description": "Taşlar sol kıyıda üst üste geliyor. Yığın yükseliyor ama hiçbir taş nehrin üzerindeki açıklığa uzanmıyor."
+    }
+  },
+  "reading": {
+    "question": "Bir yığın taşı köprü yapan nedir?",
+    "intro": "Kıyıda bekleyen taşları tek tek saydın. Usta onları kemer biçiminde yerleştirince tek bir taş eklemeden karşıya geçebileceğin bir yol ortaya çıktı. Ne değiştiğini açıklamak için sayının yanına hangi bilgiyi koyarsın?",
+    "lens": "Ortadaki farklı renkli taşı izle. Aynı taş yığında nereye düşüyor, kemerde hangi iki taşın arasına yerleşiyor? Sonra yolcunun izlediği yolu takip et.",
+    "takeaway": "Taşlar aynı kalsa da düzenleri değiştiğinde iki kıyı birleşti. Malzeme, biçim, yapım işi ve amaç hakkında ayrı ayrı konuştuğunda köprüyü daha iyi açıklayabilirsin.",
+    "practice": "Taşları yeniden düzenle, dört soruyu birbirinden ayır"
+  }
 };

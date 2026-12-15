@@ -5,30 +5,43 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Şüpheye dayanıklı bir başlangıç, tek töz ve yeter neden nasıl savunulur? Üç rasyonalistin aynı kesinlik beklentisini nasıl ayırdığını incele.",
+  "tagline": "Kitabın yeri değişirken iki artı iki neden hâlâ dört eder? Dört kitabı iki rafa dağıt, hangi yargıyı tek bir örnekle çürütebildiğini bul.",
   "hook": "“Kitap masada” ve “İki artı iki dört eder” cümlelerinin ikisi de başlangıçta doğru. Kitabı kaldırınca hangisi yanlış olabilir? Bir önermeyi çelişkiye düşmeden reddedip edemeyeceğini düşün.",
   "predict": "Son karede kitabın hâlâ masada olduğunu söylemek doğru olacak mı?",
   "transfer": {
     "prompt": "Bir satranç oyununda beyazın üç geçerli hamlesi var. Oyuncu kalesini ilerletiyor. Leibniz’in yeter neden ilkesine göre “Kurallar buna izin veriyor” açıklaması neden eksik kalır?",
     "answer": "Kurallar üç hamlenin de mümkün olduğunu açıklar. Oysa burada sorulan, oyuncunun bu hamleyi diğer ikisine neden tercih ettiğidir. Oyuncunun birkaç hamle sonra mat tehdidi kurmayı amaçladığını göstermek bu seçimi açıklamaya yardımcı olabilir."
   },
-  "bigIdea": "Rasyonalizm tek bir sistem değildir. Descartes bilginin başlangıcını, Spinoza tözün birliğini, Leibniz ise olguların yeter nedenini farklı biçimde kurar.",
+  "bigIdea": "Akılcı filozoflar, kabul ettiğimiz yargıların dayanaklarını araştırır. Bir yargıya itiraz ettiğinde hangi öncülü reddettiğini, bir olguyu açıkladığında hangi başka olasılıkları hesaba kattığını sorabilirsin.",
   "story": [
-    "Descartes Yöntem Üzerine Konuşma’da (1637) alışılmış kabulleri yöntemli olarak incelemeyi önerir. Meditasyonlar’da (1641) düşünme veya şüphe etmenin gerçekleştiği anda öznenin varlığı güvence kazanır. Sonraki adımlar zihin, beden ve açık seçik kavrayışın güvenilirliği üzerine daha kapsamlı tartışmalar getirir.",
-    "Spinoza’nın ölümünden sonra yayımlanan Ethica’sı (1677), tek töz ve sonlu kipler kavramlarını geometrik bir sunumla ilişkilendirir. Leibniz Monadoloji’de (1714’te yazıldı) algı ve eğilim sahibi yalın tözleri ele alır. Leibniz’in yeter neden ilkesi olguların neden başka türlü değil de öyle olduğunu sorgular."
+    "Bir kütüphaneci sabah masada duran kitabın kartına “Masada” yazdı. Öğle arasında bir okur kitabı rafa kaldırdı. Kütüphaneci kartı ilk yazdığında yanılıyor muydu? Yargının hangi ana ilişkin olduğunu belirtirsen görünürdeki çelişki ortadan kalkabilir.",
+    "Şimdi öğle arasına geri dön. Okur kitabı masada bırakabilirdi. Bu kez farklı zamanlarda olup bitenleri sıralamıyorsun. Aynı an için iki olası durumu karşılaştırıyorsun. Gerçekte hangisinin yaşandığını öğrenmek için bir gözlem kaydı isteyebilirsin.",
+    "Bir de niçin sorusunu ekle. Okur kitabı rafa kendi mi kaldırdı, bir görevli mi rica etti? Karttaki konum bilgisi bu sorunun cevabını içermez. Doğru bir kaydın bile hangi sorularını açık bıraktığını görebilirsin."
   ],
   "core": [
     {
-      "heading": "Descartes ve cogito",
-      "body": "Düşündüğüm anda var olduğumu tutarlı biçimde inkâr edemem. Yanıldığımı varsaysam da yanılıyor veya aldanıyor olmam o anda bir düşünme etkinliği gerektirir."
+      "heading": "Descartes · Ya yanılıyorsam?",
+      "body": "Masanın üzerindeki şekli kitap sanıp yanılabilirsin. Peki yanıldığından kuşku duyarken gerçekten kuşku duyduğunu da inkâr edebilir misin? İnkâr etmeye çalışmak bile bir düşünme etkinliği. Descartes’ın <strong>cogito</strong> diye anılan adımı, düşündüğüm sırada var olduğumu güvenceye alır.",
+      "more": "Bu adım nerede durur?",
+      "further": "“Şimdi düşünüyorum” derken kitabın gerçekten orada bulunduğunu henüz göstermedim. Dış dünyaya ilişkin bilgi için Descartes’ın başka gerekçelere de ihtiyacı var."
     },
     {
-      "heading": "Spinoza ve bir töz",
-      "body": "Sonlu şeyler, kendi kendine yeter ayrı tözler yerine tek bir tözün kipleri olarak anlaşılır. Töz kendinde olan ve kendisiyle kavranandır. Sonlu varlıklar başka şeylere ve niteliklere bağlı olarak açıklanır."
+      "heading": "Spinoza · Neye dayanarak var?",
+      "body": "Bir dalgayı denizdeki belirli bir hareket olarak düşün. Dalganın nasıl var olduğunu anlatırken denizden söz edersin. Bu benzetme, Spinoza’nın <strong>kip</strong> dediği var olma biçimlerini düşünmeye yardım eder. Spinoza’ya göre sonlu şeyler, kendinde var olan ve kendisiyle kavranan tek bir <strong>tözün</strong> kipleridir.",
+      "more": "Bir benzetmeden ispata geçilebilir mi?",
+      "further": "Dalganın denize bağlı olması tek başına bütün varlıkların tek bir töze bağlı olduğunu göstermez. Spinoza’nın geometrik anlatımında tanımlardan ve başlangıçta kabul edilen ilkelerden hangi sonuca nasıl gidildiğini izleriz. Tözün birliği için ek gerekçeleri orada aramak gerekir."
     },
     {
-      "heading": "Leibniz ve yeter neden",
-      "body": "Bir olgunun neden öyle olduğunu ve niçin başka türlü olmadığını sormak, salt tutarlılık denetimini aşar. Zorunlu doğrular için karşıtın çelişkili olması, olumsal doğrular içinse onların gerçekleşmesini açıklayan yeter bir neden aranır."
+      "heading": "Leibniz · Olumsal ve zorunlu doğrular",
+      "body": "Kitap masadaysa “Kitap masada” cümlesi doğrudur. Onu rafa koymuş olman da çelişki yaratmazdı. Başka türlü olabilecek böyle bir doğruya <strong>olumsal</strong> deriz. <strong>Zorunlu</strong> bir doğruyu reddettiğimizde ise çelişki doğar. Olağan aritmetikte ikiye iki ekleyince dört elde etmemiz buna örnektir.",
+      "more": "Kaç kez saymak yeter?",
+      "further": "Yüz farklı masada dörder pul görmen yüz gözlem verir. Aritmetik gerekçeyi kurarken tek tek masalara bağlı kalmazsın. İkiyle başlar, bir ekleyip üçe ve bir daha ekleyip dörde ulaşırsın."
+    },
+    {
+      "heading": "Olup bitenin yeter nedeni",
+      "body": "Rafta da masada da kitaba yer vardı. “Masaya sığıyordu” cevabı bir imkânı açıklıyor. Peki neden masaya bırakıldı? “Okur, açık sayfayı birazdan yeniden okuyacaktı” cevabı bu tercihi anlamaya yardım eder. Leibniz’in <strong>yeter neden</strong> ilkesi, bir olgunun neden tam da o biçimde gerçekleştiğine yönelir.",
+      "more": "Bir ihtimali açıklamadan ayır",
+      "further": "Okurun niyeti hakkında henüz bilgi edinmediysen önerdiğin neden bir varsayımdır. Masada açık bir kitap bulman, kitabı kimin ne amaçla bıraktığını tek başına göstermez."
     }
   ],
   "lab": {
@@ -54,7 +67,8 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
         "observe": "Kitabın orada olmaması çelişki değildir. Orada bulunması yine açıklanabilir.",
         "explain": "Yeter neden ilkesi, olumsal bir olgunun niçin gerçekleştiğini sorar."
       }
-    ]
+    ],
+    "intro": "<a href=\"#argumanlar\">Üç savı sırayla aç.</a> Karşı çıktığın ilk adımı bul. İtirazın bir tanıma mı, başlangıçtaki kabule mi, yoksa sonuca geçişe mi yönelik?"
   },
   "wow": [
     {
@@ -71,13 +85,14 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
     }
   ],
   "worked": {
-    "title": "Yeter nedeni ara",
-    "prompt": "Kitap masada. Bir açıklama bu olgunun mantıksal olarak zorunlu olduğunu ileri sürüyor. Ne sorarsın?",
+    "title": "İki çantaya üç defter",
+    "prompt": "Üç defterin hepsi iki çantaya dağıtıldı. Deniz “Mavi çantada iki defter var” diyor. Ece “Çantalardan en az birinde iki ya da daha fazla defter var” diyor. Çantaları açmadan kimin haklı olduğunu gösterebilirsin?",
     "steps": [
-      "Kitabın başka bir yerde olmasının çelişki çıkarıp çıkarmadığını düşün.",
-      "Kitabın masaya bırakılma nedenini ayrıca saptamaya çalış."
+      "Deniz’in cümlesinin tersini dene. Mavi çantada bir, diğerinde iki defter olsa başlangıçtaki koşullar korunur. Bu bir karşı örnektir.",
+      "Ece’nin cümlesini yanlış say. O zaman her iki çantada da en fazla birer defter olabilir.",
+      "Sınırı hesapla. İki çantada toplam en fazla iki defter olur. Oysa üçünü de yerleştirdiğimizi kabul etmiştik."
     ],
-    "result": "“Kitabı biraz önce buraya bıraktım” sözü kitabın masada oluşunu açıklayabilir. Aynı kitabı rafa koymuş olmayı düşünmek ise bir çelişki doğurmaz. Bu ayrım, bir olgunun gerekçesini bulmakla karşıtının mantıksal olarak imkânsız olduğunu göstermek arasındadır."
+    "result": "Dağılımı bilmeden Ece’nin haklı olduğunu gösterdik. Deniz de gerçekte haklı olabilir. Bunu anlamak için mavi çantanın içini öğrenmemiz gerekir."
   },
   "misconceptions": [
     {
@@ -123,34 +138,34 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
   },
   "quiz": [
     {
-      "question": "Şüphe anında hangi iddia ilk olarak güvence kazanır?",
+      "question": "Gördüğün kitabın bir yanılsama olabileceğini düşünüyorsun. Descartes’ın ilk adımı neyi güvenceye alır?",
       "options": [
-        "Bütün maddi nesneler vardır",
-        "Şüphe eden var",
-        "Bütün anılar doğru"
+        "Kitabın yerini",
+        "Düşündüğün anda var olduğunu",
+        "Kitabın bir yanılsama olduğunu"
       ],
       "answer": 1,
-      "explanation": "Şüphe gerçekleşiyorsa bu etkinliği sürdüren öznenin o andaki varlığı söz konusudur."
+      "explanation": "Kitapla ilgili yargın değişebilir. Kuşku duyarken düşünme etkinliğini inkâr etmeye çalışman bile düşünmeyi gerektirir."
     },
     {
-      "question": "Bir olgunun karşıtı çelişkili değilse ne olabilir?",
+      "question": "Toplam dört kitap iki rafa dağıtıldı. İki rafta da en az bir kitap var. Hangi dağılım eşit sayıda kitap bulunmasının zorunlu olmadığını gösterir?",
       "options": [
-        "Olumsal",
-        "Bir mantık ilkesi",
-        "Tanım gereği doğru"
+        "Üstte bir, altta üç",
+        "Üstte iki, altta iki",
+        "Üstte dört, altta sıfır"
       ],
       "answer": 0,
-      "explanation": "Karşıtının düşünülmesi çelişki yaratmıyorsa söz konusu olguda olumsallık mümkündür."
+      "explanation": "Bir ve üç, iki rafın da kullanılması şartını korur ve eşitlik bozulur. Dört ve sıfır ise koşulu ihlal eder."
     },
     {
-      "question": "Geometrik sunumda bir itirazı yerleştirmek için ilk adım nedir?",
+      "question": "“Dalga denize bağlıdır, öyleyse tek bir töz vardır” savında ne eksiktir?",
       "options": [
-        "Yalnız sonuçları saymak",
-        "Tarihe bakmak",
-        "Tanım, aksiyom ve çıkarımı ayırmak"
+        "Dalgaların sayısı",
+        "Dalganın yüksekliği",
+        "Örnekteki bağımlılıktan bütün varlıkların birliğine götüren öncüller"
       ],
       "answer": 2,
-      "explanation": "Hangi öncülün sonuca ne katkı yaptığını görmek itirazın yerini belirler."
+      "explanation": "Bir bağımlılık örneği, her şeyin aynı töze bağlı olduğunu göstermek için yeterli bir gerekçe sunmaz."
     }
   ],
   "next": [
@@ -187,5 +202,24 @@ window.ACELYA_DIGEST["rasyonalist-felsefe"] = {
       "note": "Kamu malı İngilizce çeviri. IV. bölüm."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Masa": {
+      "at": 700,
+      "question": "Kitap aynı yerde kalırken yukarıdaki pullarda ne değişti? Her renkten hâlâ kaç pul var?",
+      "description": "Kitap masada. İki sarı ve iki turkuaz pul birbirine yaklaştı. Grupların arasındaki uzaklık azaldı, toplam sayı aynı kaldı."
+    },
+    "Raf": {
+      "at": 700,
+      "question": "Kitabın masadan ayrıldığını gösteren izi bul. O sırada pulların sayısı değişti mi?",
+      "description": "Noktalı izin başlangıcı masanın üstünde. Kitap şimdi rafla masa arasında. Yukarıda yine ikişer puldan oluşan iki grup var."
+    }
+  },
+  "reading": {
+    "question": "Kitap başka bir yerde olabilirdi. Peki iki artı iki başka bir sayı edebilir miydi?",
+    "intro": "Masada bir kitap var. Görüntünün üst kısmında ikişer puldan oluşan iki grup görüyorsun. Gördüğünü iki cümleyle anlatabilirsin. “Kitap masada.” “İki artı iki dört eder.” Şimdi bu iki cümleyi ayrı ayrı yanlış kılmayı dene.",
+    "lens": "Kitabın son konumunu ve pulların toplamını izle. Nesneler yer değiştirince hangi cümlenin doğruluğu değişiyor?",
+    "takeaway": "Kitabı rafa koyduğunda ilk cümle yanlış olabilir. Olağan aritmetikte iki artı ikinin dört etmediğini söylemekse sayılarla toplamanın anlamıyla çelişir. Bir doğrunun değişip değişemeyeceğini anlamak için gerekçesine bak.",
+    "practice": "Bir karşı örnek bul, bir de sınır göster"
+  }
 };

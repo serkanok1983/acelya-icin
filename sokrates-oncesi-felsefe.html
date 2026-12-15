@@ -9,6 +9,13 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #odunun-izleri svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #odunun-izleri label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #odunun-izleri output { display:block; margin-top:.65rem; line-height:1.6; }
+    #odunun-izleri input[type=range] { display:block; width:100%; min-height:44px; margin:0; accent-color:#098b7c; }
+
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -18,6 +25,26 @@
       <h1>Sokrates Öncesi Felsefe</h1>
       <p>“Odun artık yok.” Bu sözü söyleyen kişi yere mi bakıyor, yoksa varlığın kendisi hakkında mı konuşuyor? Bir adım geri çekil. Gövdenin eski sınırının üstünde yükselen dumanı görünce cümleni nasıl değiştirirsin?</p>
     </header>
+    <section class="lesson-explanation" id="odunun-izleri" data-after-concepts aria-labelledby="odunun-izleri-baslik">
+      <h3 id="odunun-izleri-baslik">Gördüğün alan büyürse cümlen değişir mi?</h3>
+      <p>Yanışın sonundan tek bir çizime bakıyorsun. Sarı çizginin üstü kapalı. Önce açık alandaki izleri say, ardından pencereyi yukarı doğru genişlet. Geçen zaman mı değişti, görebildiğin alan mı?</p>
+      <svg viewBox="0 0 320 202" aria-hidden="true">
+        <defs><linearGradient id="kor" x2="0" y2="1"><stop stop-color="#a7b4bd"/><stop offset="1" stop-color="#485f6f"/></linearGradient></defs>
+        <path d="M24 183H296" stroke="#6da098" stroke-width="2"/>
+        <path d="M46 183L72 175L93 176L132 158L150 163L172 154L211 169L245 174L271 183Z" fill="url(#kor)"/>
+        <path d="M105 174l24 -9 13 5M162 161l11 -3 19 9M197 171l17 5" stroke="#d5e2e6" stroke-width="3" fill="none"/>
+        <g id="halkalar" stroke="#93ccdc" stroke-width="3" fill="none">
+          <circle cx="154" cy="121" r="9"/><circle cx="179" cy="104" r="11"/>
+          <circle cx="144" cy="85" r="13"/><circle cx="174" cy="67" r="12"/>
+          <circle cx="136" cy="45" r="16"/><circle cx="183" cy="23" r="15"/>
+        </g>
+        <rect id="ortulu-alan" width="320" fill="#07131f"/>
+        <path id="pencere-siniri" stroke="#ffc46d" stroke-dasharray="7 4" stroke-width="2"/>
+      </svg>
+      <label for="gorus-alani">Açık alan <span id="gorus-yuzdesi"></span></label>
+      <input id="gorus-alani" type="range" min="0" max="100" value="0" step="5">
+      <output id="iz-yorumu" for="gorus-alani"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -68,19 +95,21 @@
       <h3>Metinlerin durumu</h3>
       <p>Bu düşünürlerin çoğundan bütün bir kitap kalmadı. Bir antik yazarın aktardığı cümle ile o yazarın bize verdiği yorum farklı kanıt türleridir. Parmenides’in şiirindeki hakikat ve görünüş bölümlerinin ilişkisi de farklı biçimlerde okunur. Bu nedenle ders, her düşünür için çalışma niteliğinde bir yeniden kurma sunar.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bir camın üstündeki su damlası görüş alanından çıktı. Yalnız bu gözlemle hangi cümleyi savunabilirsin?</summary><p>Gözlem alanını terk eden damlayı artık seçemezsin. Başına ne geldiğini öğrenmek için yolunu başka bir açıdan izlemen gerekir.</p></details>
       <details class="lesson-question"><summary>Aynı taşları söküp balık mozaiği yerine kuş mozaiği yaptın. Atomcuların hangi fikrini canlandırdın?</summary><p>Mozaikte parçaların yerini değiştirmen yeni bir biçim elde etmeye yetiyor. Bu örnek atomcuların diziliş fikrini açıklar. Atomların varlığına tek başına kanıt sunmaz.</p></details>
       <details class="lesson-question"><summary>Yüzyıllar sonra yaşamış bir yazar Thales’in görüşünü kendi sözleriyle aktarıyor. Metni kullanırken hangi bilgiyi belirtmelisin?</summary><p>Bir tanıklık, görüşü aktaran kişinin kavramlarını ve yorumunu taşıyabilir. Bu yüzden aktarıcının adını belirtip onun yorumunu doğrudan alıntıdan ayırırsın.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="platon-felsefesi.html">Duyulur değişim ile bilgi nesnesi arasındaki ayrımı izle</a></li>
         <li><a href="aristoteles-felsefesi.html">Dört ayrı açıklama türünü bir nesne üzerinde karşılaştır</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/presocratics/">Stanford Encyclopedia of Philosophy, Presocratic Philosophy</a></li>
@@ -143,6 +172,29 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("odunun-izleri");
+      const control = panel.querySelector("input");
+      const rings = [...panel.querySelectorAll("#halkalar circle")];
+      function draw() {
+        const level = Number(control.value);
+        const edge = 140 * (1 - level / 100);
+        panel.querySelector("#ortulu-alan").setAttribute("height", edge);
+        panel.querySelector("#pencere-siniri").setAttribute("d", "M0 " + edge + "H320");
+        panel.querySelector("#gorus-yuzdesi").textContent = "%" + level;
+        const count = rings.filter(r => Number(r.getAttribute("cy")) - Number(r.getAttribute("r")) >= edge).length;
+        panel.querySelector("output").textContent = level === 0
+          ? "Yalnız kül görünüyor. Örtülü alanın boş olduğunu söyleyebilir misin?"
+          : count + " duman halkası bütünüyle görünüyor. " + (count === rings.length
+            ? "Çizim hep aynıydı. Yeni izleri görmeni sağlayan, pencerenin genişlemesi oldu."
+            : "Yarım görünen halkaları sayma. Çizgiyi biraz daha yukarı taşı.");
+      }
+      panel.addEventListener("input", draw);
+      panel.addEventListener("change", draw);
+      draw();
+    })();
   </script>
 </body>
 </html>

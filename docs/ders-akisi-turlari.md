@@ -14,7 +14,7 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 1. tur · Psikoloji ekolleri, gelişim ve öğrenme
 
-**Tamamlandı · 15 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#psikoloji-turu) ile birlikte ilk 20 ders hazır. Sıradaki 40 turda 480 ders var.
+**Tamamlandı · 15 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#psikoloji-turu) ile birlikte ilk 20 ders hazır.
 
 1. [Psikoloji Ekolleri ve Tarihi](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-ve-tarihi.html)
 2. [Psikoloji Ekolleri Dizini](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-dizini.html)
@@ -30,6 +30,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Grup, Durum ve Davranış](https://serkanok1983.github.io/acelya-icin/sosyal-psikoloji.html)
 
 ## 2. tur · Felsefe tarihinin temel soruları
+
+**Tamamlandı · 15 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#felsefe-turu) ile birlikte 32 ders hazır. Sıradaki 39 turda 468 ders var.
 
 1. [Düşünürler Dizini](https://serkanok1983.github.io/acelya-icin/dusunurler-dizini.html)
 2. [Felsefenin Doğası: Soru, Argüman ve Bilme Türleri](https://serkanok1983.github.io/acelya-icin/felsefenin-dogasi.html)

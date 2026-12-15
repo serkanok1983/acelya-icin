@@ -3,64 +3,68 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
   "slug": "fenomenoloji-ve-varolusculuk",
   "predict": "Atölye açıldığında iki üyenin de boş vakti olacak mı?",
   "transfer": {
-    "prompt": "Bir koridorda beklerken aynı ayak seslerini önce beklediğin arkadaşına, sonra bir yabancıya ait sanıyorsun. Ses değişmeden deneyimin nasıl değişebilir?",
-    "answer": "İlk anda ses yaklaşan bir buluşmanın habercisidir. İkinci anda duyduğun adımlar, bekleyişinin süreceğini düşündürür. Fenomenolojik betimleme, sesin sana her seferinde hangi anlamla belirdiğine odaklanır."
+    "prompt": "Koridorda ayak sesleri duyuyorsun. Önce beklediğin arkadaşının, sonra bir yabancının yaklaştığını düşünüyorsun. Ses değişmeden yaşadığın iki anı betimle. Sesi çıkaran kişi hakkında neyi hâlâ bilmiyorsun?",
+    "answer": "İlk anda adımları buluşmamızın yaklaştığını haber veren bir ses olarak duydum. Sonra sanki biri yanımdan geçip gidecek ve bekleyişim sürecekti. Sesin bana ne ifade ettiğini anlattım. Bu iki yorumdan yola çıkarak kimin geldiğini kesinleştiremem."
   },
   "title": "Fenomenoloji ve Varoluşçuluk",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Bir aracın bozulması ve bir seçimin koşulları neyi görünür kılar? Husserl, Heidegger, Sartre, Beauvoir ve Camus’yü karşılaştır.",
+  "tagline": "Aynı anahtarı taşıyan iki kişi için aynı kapı ne zaman açılır? Atölyenin saatini değiştirerek seçim ile koşullar arasındaki ilişkiyi incele.",
   "hook": "Bir atölyeye giriş için iki üyeye aynı yazılı izin veriliyor. Biri gündüz işte, öbürü gece vardiyasında. Kapının açıldığı saati değiştirirsek ikisinin önüne aynı olanak mı çıkar?",
-  "bigIdea": "Deneyimin nasıl belirdiği, pratik bir dünya içinde ne ifade ettiği ve kişinin koşullarıyla nasıl eyleme geçtiği birbirine bağlı ama ayrı sorulardır.",
+  "bigIdea": "Fenomenoloji bir şeyin deneyimimizde nasıl belirdiğini araştırır. Özgürlük sorusuna geçtiğimizde o durumda neler yapabileceğimizi ve seçimimizin sorumluluğunu da düşünürüz.",
   "story": [
     "Husserl’in Mantıksal Araştırmalar’ı (1900–1901) ve Ideas I (1913), bilincin bir şeye yönelmesi ve deneyimin nasıl belirdiğiyle ilgili soruşturmalardır. Heidegger Varlık ve Zaman’da (1927), insanın dünyayı öncelikle uğraşları, araçları ve başkalarıyla birlikte yaşaması üzerinden ele aldı.",
     "Sartre Varlık ve Hiçlik’te (1943) kişinin durumuyla ilişkisini ve kendini sabit bir role indirgemesini araştırdı. Beauvoir İkinci Cins’te (1949) özgürlüğün toplumsal ve maddi koşullarını inceledi. Sisifos Söyleni (1942) yazarı Camus, insanın anlam isteği ile dünyanın buna karşı sessizliği arasındaki uyumsuzluğu tartıştı ve varoluşçu etiketini benimsemedi."
   ],
   "core": [
     {
-      "heading": "Husserl ve yönelimsellik",
-      "body": "Bir nesne deneyim içinde belli bir yönden, belli bir anlamla görünür. Kilide bakmak, kilidi hatırlamak ve doğru anahtarı beklemek aynı nesneye farklı kiplerde yönelir. Deneyime verilen anlam betimlenebilir."
+      "heading": "Husserl ile deneyimi betimle",
+      "body": "Masandaki anahtarı görüyorsun. Sonra evden çıkınca anahtarı hatırlıyorsun. Aynı anahtara iki ayrı biçimde yöneldin. Husserl’in yönelimsellik dediği şey, bilincin hep bir şeyin bilinci olmasıdır. Betimleme yaparken neyi gördüğünü ve onun sana nasıl göründüğünü ayır."
     },
     {
-      "heading": "Heidegger ve aletin bozulması",
-      "body": "Bir aletin önemi, onu kullandığımız uğraş ağı içinde belirginleşir. Anahtar işlemezse anahtarın yanı sıra kilit, oda, ulaşılacak araçlar ve bekleyen kişiler arasındaki bağ da daha görünür olur."
+      "heading": "Heidegger ile aksayan işi izle",
+      "body": "Anahtar döndüğünde aklın atölyede bitireceğin vazoda olabilir. Anahtar kilitte sıkışınca kapıyı, içerideki çamuru ve seni bekleyen arkadaşını düşünürsün. Aletin iş görmesini sağlayan ilişkiler aksama anında belirginleşir.",
+      "more": "Anahtarı tarif etmekle kullanımını anlatmak nasıl ayrılır?",
+      "further": "Dişlerinin biçimini, rengini ve boyunu listelemek mümkündür. O anahtarın neden cebinde olduğunu anlamak içinse hangi kapıyı açtığını, içeri neden girmek istediğini ve orada kiminle ne yapacağını bilmek gerekir."
     },
     {
-      "heading": "Sartre ve kötü niyet",
-      "body": "Kişi, gerçek sınırları inkâr ederek ya da kendini bütünüyle sabit bir role indirgeyerek durumunu eksik anlatabilir. Atölye kapalı olabilir. Bu koşulun varlığı kişinin tüm gelecek tutumlarının önceden belirlendiğini göstermez."
+      "heading": "Sartre ile iki cümleyi sınamayı dene",
+      "body": "“Mesaim sürse de istediğim an çıkarım” diyen biri çalıştığı koşulları gözden kaçırabilir. “Ben vardiyalıyım, hiçbir zaman başka bir şey yapamam” diyen ise kendini tek bir role kapatabilir. Sartre’ın kötü niyet tartışması, insanın kendisini bu iki yoldan nasıl yanıltabildiğini düşündürür."
     },
     {
-      "heading": "Beauvoir ve konumlanmış özgürlük",
-      "body": "Aynı biçimsel seçim hakkı, farklı toplumsal konumlardaki kişilere aynı hareket alanını vermeyebilir. İki üyenin atölyeye girme hakkı olabilir. Birinin anahtara, zamana veya desteğe erişimi kısıtlıysa fiilî olanakları değişir."
+      "heading": "Beauvoir ile erişimi karşılaştır",
+      "body": "Giriş izni, kapının açıldığı saatte kimin orada olabileceğini söylemez. Vardiya saatleri, ulaşım ve başkalarına karşı sorumluluklar fiilî seçenekleri değiştirir. Beauvoir’nın özgürlüğü kişinin içinde bulunduğu durumla birlikte düşünmesi, yazılı haklarla kullanılabilir imkânları ayrı ayrı incelememize yardım eder."
     },
     {
-      "heading": "Camus ve uyumsuzluk",
-      "body": "Anlam arayışı ile dünyanın bu arayışa kesin yanıt vermemesi birlikte düşünülür. Sisifos anlatısında yinelenen eylem ile nihai bir anlam beklentisi birbirinden ayrılır. Uyumsuzluk bu ilişkide ortaya çıkar."
+      "heading": "Camus ile anlam sorusuna geç",
+      "body": "Vazoyu bitirip ertesi sabah yine çamurun başına geçiyorsun. Bu emeğin nihai anlamını sorduğunda dünyadan kesin bir yanıt alamayabilirsin. Camus’nün uyumsuzluk dediği gerilim, anlam arayışınla dünyanın bu soruya sessiz kalması arasında doğar.",
+      "more": "Yinelenen her iş uyumsuzluğu mu gösterir?",
+      "further": "Aynı işi her gün seve seve yapabilirsin. Sisifos’un kayayı yeniden yukarı taşıması üzerine düşünürken tekrarın ötesine geçip insanın hangi anlamı aradığını ve arayışına nasıl bir karşılık bulduğunu sor."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Husserl ve yönelimsellik",
-        "predict": "Aynı kilidi beklemek ile görmek nasıl ayrılır?",
-        "do": "Argüman haritasında “Husserl ve yönelimsellik” seç. Gerekçeye göre değişmeyen nesneyi ve değişen deneyim kipini yaz.",
-        "observe": "Nesne aynı kalabilir. Görme, anı ve beklenti farklı yönelimlerdir.",
-        "explain": "Fenomenolojik betim, nesneden önce onun nasıl verildiğine dikkat eder."
+        "predict": "Dün evde bıraktığın anahtarı hatırlamakla onu şimdi masada görmek nasıl ayrılır?",
+        "do": "“Husserl ve yönelimsellik” bölümünü aç. Aynı anahtar hakkında biri anıyla, diğeri görmeyle başlayan iki cümle yaz.",
+        "observe": "İki cümlede de sözünü ettiğin anahtar aynı olabilir. Birinde geçmişteki görüntüsünü anımsar, diğerinde karşında görürsün.",
+        "explain": "Deneyimi betimlerken yöneldiğin nesneyle ona nasıl yöneldiğini ayrı ayrı belirtebilirsin."
       },
       {
         "title": "Heidegger ve aletin bozulması",
-        "predict": "Arıza yalnız anahtara mı dikkat çektirir?",
-        "do": "Argüman haritasında “Heidegger ve aletin bozulması” seç. Gerekçede araç dışında hangi kişiler ve amaçların ortaya çıktığını bul.",
-        "observe": "Anahtarın bozulması daha geniş bir uğraş ağını etkiler.",
-        "explain": "Örnek, nesnenin pratik anlamının ilişkilerle değiştiğini gösterir."
+        "predict": "Kilit dönmediği anda anahtar dışında hangi şeyler dikkatini çeker?",
+        "do": "“Heidegger ve aletin bozulması” bölümünde yarım kalan işi bul. Anahtardan başlayıp kapı üzerinden o işe uzanan bağı anlat.",
+        "observe": "Anahtar dönmeyince atölyeye girip arkadaşınla işe başlama planın aksar.",
+        "explain": "Aletin gündelik anlamını, aracılık ettiği iş ve bu işi paylaştığın insanlarla ilişkisi içinde kavrarsın."
       },
       {
         "title": "Beauvoir ve konumlanmış özgürlük",
-        "predict": "Her iki üyeye aynı yazılı izin verilmesi eşit erişimi garanti eder mi?",
-        "do": "Argüman haritasında “Beauvoir ve konumlanmış özgürlük” seç. Örnekte biçimsel izin ile fiilî olanağı ayrı yaz.",
-        "observe": "Anahtar ve zaman kısıtı, aynı izin altında farklı olanaklar yaratır.",
-        "explain": "Özgürlüğü konum içinde ele almak eylemin koşullarını da hesaba katar."
+        "predict": "İki üyeye aynı izni verirsen hangi koşulları hâlâ ayrıca sorman gerekir?",
+        "do": "“Beauvoir ve konumlanmış özgürlük” bölümünü aç. A’nın iş çıkışında yarım saat yol gitmesi gerekirse saat 18.00’deki dersi yeniden değerlendir.",
+        "observe": "A artık 18.30’dan önce atölyeye ulaşamaz. Bu yüzden 18.00 dersinin başını kaçırır.",
+        "explain": "Yol süresi yazılı hakkı değiştirmeden o haktan hangi saatlerde yararlanılabildiğini değiştirir."
       }
     ]
   },
@@ -79,14 +83,15 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
     }
   ],
   "worked": {
-    "title": "İki izin",
-    "prompt": "Atölye aynı yazılı izni iki üyeye veriyor. Bir üye bütün gün çalışıyor, diğerinin atölyeye uygun saati bulunuyor. Olanakları değerlendir.",
+    "title": "İki izin, tek ders saati",
+    "prompt": "Bir saatlik çömlek dersi saat 14.00’te başlıyor. A, 18.00’de işten çıkıyor. B’nin vardiyası 20.00’de başlıyor. Yol süresini şimdilik sıfır say. İkisi de dersin tamamına katılabilir mi?",
     "steps": [
-      "Biçimsel iznin ikisi için de aynı olduğunu kaydet.",
-      "Zaman ve ulaşım gibi koşulları ayrı sütuna yaz.",
-      "Aynı hakkın ne zaman uygulanabilir olduğunu açıkla."
+      "İzinleri karşılaştır. İki üyenin de aynı atölyeye giriş hakkı var.",
+      "Etkinliği zaman çizelgesine yerleştir. Üyelerin 14.00’ten 15.00’e kadar derste bulunması gerekiyor.",
+      "A bu saatte çalışıyor. B’nin vardiyası henüz başlamadı. Bu koşullarda yalnız B katılabilir.",
+      "Dersi 20.00’ye al. A artık serbest, B ise vardiyasına başlıyor. Bu kez yalnız A gelebilir."
     ],
-    "result": "İki üyeye aynı yazılı izin verilmiştir. Biri gün boyu çalışıyorsa atölyenin açık olduğu saatle boş zamanının kesişip kesişmediğine bakmak gerekir. Saatler hiç kesişmiyorsa kâğıttaki aynı izin iki kişiye fiilen farklı hareket alanları açar."
+    "result": "Atölye saatini değiştirmek kimin gelebildiğini değiştirdi. İkisi için de uygun bir saat ararken A’nın işten çıkışı ile B’nin işe başlaması arasındaki süreye bak."
   },
   "misconceptions": [
     {
@@ -132,34 +137,34 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
   },
   "quiz": [
     {
-      "question": "Anahtarın bozulması hangi ek ilişkiyi görünür yapabilir?",
+      "question": "Anahtar sıkışınca önce içeride yarım kalan işi düşünüyorsun. Heidegger’in sorusuyla hangi bağlantıyı izlersin?",
       "options": [
-        "Araç, iş ve bekleyen kişiler",
-        "Yalnız anahtarın adı",
-        "Bir mantık aksiyomu"
+        "Araç, amaç ve işi paylaştığın insanlar",
+        "Anımsadığın anahtarla gördüğün anahtar",
+        "Yazılı izinle vardiya çizelgesi"
       ],
       "answer": 0,
-      "explanation": "Heidegger kartı, araçla ilgili uğraş ve amaç ağının kesintiyle açılmasını vurgular."
+      "explanation": "Arıza anahtarı kullanmana anlam veren gündelik ilişkileri belirginleştirir."
     },
     {
-      "question": "Aynı yazılı izin hangi etkeni eşitlemeyebilir?",
+      "question": "İki üyenin izin belgeleri aynı. Beauvoir’nın sorusuyla fiilî erişimi sınamak için hangi bilgiye bakarsın?",
       "options": [
-        "Kâğıdın dili",
-        "Fiilî kullanım olanağını",
-        "Metindeki sıra"
+        "Belgelere aynı gün imza atılıp atılmadığına",
+        "İki kişinin de açık saatlerde oraya varıp varamadığına",
+        "İzin metninde aynı sözcüklerin kullanılıp kullanılmadığına"
       ],
       "answer": 1,
-      "explanation": "Erişim, zaman ve maddi koşullar izin aynı olsa bile kişilerin olanaklarını ayırabilir."
+      "explanation": "İzinleri aynı olan iki kişinin zaman ve ulaşım koşulları farklı olabilir."
     },
     {
-      "question": "Bir nesneyi hatırlamak yerine görmek neyi değiştirir?",
+      "question": "Dün gördüğün kapıyı bugün hatırlıyorsun. Husserl’in kavramlarıyla hangi ayrımı yapabilirsin?",
       "options": [
-        "Nesnenin adı",
-        "Bütün nesnelerin sayısı",
-        "Deneyimin yöneldiği kipi"
+        "Anımsadığın kapı mutlaka değişmiştir.",
+        "İki ayrı deneyim iki ayrı kapı gerektirir.",
+        "Aynı kapıya görerek ve anımsayarak yönelebilirsin."
       ],
       "answer": 2,
-      "explanation": "Fenomenolojik inceleme aynı nesnenin farklı deneyim kiplerinde nasıl verildiğine bakar."
+      "explanation": "Bir şeye yönelme biçimin değişirken deneyimin konusu aynı kalabilir."
     }
   ],
   "next": [
@@ -201,5 +206,24 @@ window.ACELYA_DIGEST["fenomenoloji-ve-varolusculuk"] = {
       "note": "Uyumsuzluk, eserler ve varoluşçuluğa mesafesi."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Gündüz": {
+      "at": 770,
+      "question": "14.00 çizgisini iki satırda da izle. Hangi üye kapıya doğru ilerliyor, hangisi işte?",
+      "description": "A’nın satırındaki çizgi çalışma saatine denk geliyor. B’nin satırında aynı saat serbest zamana düşüyor. B kapıya yaklaşıyor."
+    },
+    "Akşam vardiyasından sonra": {
+      "at": 770,
+      "question": "20.00 çizgisi B’nin iş çizelgesinde hangi sınıra denk geliyor? A’nın önünde nasıl bir imkân açıldı?",
+      "description": "Saat 20.00’de B’nin vardiyası başlıyor. A ise 18.00’den beri serbest ve atölyeye doğru ilerliyor. Yazılı izinler aynı kaldı."
+    }
+  },
+  "reading": {
+    "question": "Aynı anahtarı alan iki kişi aynı kapıdan geçebilir mi?",
+    "intro": "Atölyede saat dörtte buluşacaksınız. İkinizin de giriş izni var ama o sırada sen iştesin. Arkadaşın için buluşma yeri olan kapı sana yetişemeyeceğin bir randevuyu hatırlatıyor. Aynı nesneyle nasıl farklı ilişkiler kurduğunuza bakarak başlayalım.",
+    "lens": "A gündüz, B gece çalışıyor. Saatle birlikte kimin kapıya doğru ilerlediğini izle. Açılış saati değiştiğinde izinlerde bir değişiklik oluyor mu?",
+    "practice": "İki vardiyanın arasına bir atölye saati yerleştir",
+    "takeaway": "Anahtar kapıyı açabilir. O kapıya ulaşmak için zaman ve başka koşullar da gerekir. Deneyimi anlatırken kapının kişi için ne ifade ettiğini, özgürlüğü tartışırken kişinin önünde hangi yolların gerçekten açık olduğunu sor."
+  }
 };

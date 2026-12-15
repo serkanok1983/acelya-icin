@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups[0]];
+const lessons = [...pilots, ...groups.slice(0, 2).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -152,6 +152,76 @@ const clicks = async (page, slug) => {
       await range("#kolay-payi", 80);
       assert.match(await text("#ortak-sonuc"), /%76.*%82.*6 yüzde puan/);
       break;
+    case "dusunurler-dizini":
+      await range("#hareket-karesi", 3);
+      assert.match(await text("#top-yorumu"), /2 kare önce/);
+      await range("#hareket-karesi", 7);
+      assert.match(await text("#top-yorumu"), /2 kare sonra/);
+      break;
+    case "felsefenin-dogasi":
+      await el("#yagmur-var").uncheck();
+      assert.match(await text("#sokak-yorumu"), /Taşlar kuru/);
+      await el("#sulama-var").check();
+      assert.match(await text("#sokak-yorumu"), /Karşı örnek/);
+      break;
+    case "sokrates-oncesi-felsefe":
+      await range("#gorus-alani", 0);
+      assert.match(await text("#iz-yorumu"), /Yalnız kül/);
+      await range("#gorus-alani", 100);
+      assert.match(await text("#iz-yorumu"), /6 duman halkası/);
+      break;
+    case "aristoteles-felsefesi":
+      await el("#tas-duzeni").selectOption("yigin");
+      assert.match(await text("#kemer-yorumu"), /7 taş üst üste/);
+      await el("#tas-duzeni").selectOption("kemer");
+      assert.match(await text("#kemer-yorumu"), /7 taş iki kıyıyı/);
+      break;
+    case "helenistik-felsefe":
+      await range("#gemi-ipucu", 2);
+      assert.match(await text("#gemi-yorumu"), /Yalnız Defne/);
+      break;
+    case "orta-cag-ve-islam-felsefesi":
+      await range("#kopru-konumu", 2);
+      assert.match(await text("#gecit-yorumu"), /Okul yolu 6 adım, pazar yolu 6 adım/);
+      break;
+    case "rasyonalist-felsefe":
+      await range("#ust-kitap", 3);
+      assert.match(await text("#raf-yorumu"), /Üstte 3, altta 1/);
+      break;
+    case "empirist-felsefe":
+      await range("#kayit-asamasi", 1);
+      assert.match(await text("#ses-yorumu"), /tek tık/);
+      await range("#kayit-asamasi", 2);
+      assert.match(await text("#ses-yorumu"), /İki ayrı ses/);
+      await el("#ses-parcasi").click();
+      await el('#ses-imleci[visibility="visible"]').waitFor({state:"attached"});
+      await el('#ses-imleci[visibility="hidden"]').waitFor({state:"attached"});
+      assert.match(await text("#ses-parcasi"), /Tamamını dinle/);
+      break;
+    case "kant-felsefesi":
+      await el("#bakis-ve-olay button").click();
+      assert.match(await text("#sira-sonucu"), /Önce kapı, sonra çatı/);
+      await el("#bakis-ve-olay button").click();
+      await el("#sira-deneyi").selectOption("gemi");
+      assert.match(await text("#sira-sonucu"), /akıntının yönüyle uyumlu/);
+      await el("#bakis-ve-olay button").click();
+      assert.match(await text("#sira-sonucu"), /akıntının tersine/);
+      break;
+    case "alman-idealizmi":
+      await el("#kurul-kurali").selectOption("yanit");
+      assert.match(await text("#kurul-sonucu"), /itiraz/);
+      assert.match(await text("#kurul-sonucu"), /gerekçe/);
+      break;
+    case "on-dokuzuncu-yuzyil-felsefesi":
+      await el("#eser-yeri").selectOption("duvar");
+      assert.match(await text("#sergi-sonucu"), /geçiş/);
+      assert.match(await text("#sergi-sonucu"), /açık/);
+      break;
+    case "fenomenoloji-ve-varolusculuk":
+      await range("#acilis-saati", 18);
+      assert.match(await text("#saat-sonucu"), /18\.00/);
+      assert.match(await text("#saat-sonucu"), /ikisi de/);
+      break;
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -251,6 +321,15 @@ try {
         assert.equal(spoken[2][0], "tr-TR");
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         await clicks(page, slug);
+        if (groups[1].includes(slug)) {
+          assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
+          const targets = await page.evaluate(() => {
+            const d = window.ACELYA_DIGEST[document.body.dataset.page];
+            const options = document.querySelector("acelya-sahne").shadowRoot.querySelectorAll(".scenarios input");
+            return Array.from(options, input => d.moments?.[input.parentElement.textContent.trim()]?.at);
+          });
+          assert.ok(targets.length === 2 && targets.every(t => t > 0 && t < 1000), "İki koşulda da ara kare var");
+        }
         await snapshot("-dene", {
           sarkac: "#sarkac-gecisleri", "bellek-ve-ogrenme": "#iki-sure", "dna-replikasyon": "#iz-atolyesi",
           "legato-ve-staccato": ".articulation"

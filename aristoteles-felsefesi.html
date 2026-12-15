@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aristoteles: Neden, Değişim ve Erdem</title>
-  <meta name="description" content="Bir kabı açıklamak için kil, biçim, çömlekçi ve kullanım neyi söyler? Aristoteles’in dört nedenini, olanak ve erdem kavramlarıyla birlikte sına.">
+  <meta name="description" content="Aynı taşlarla bir yığın ve bir köprü kur. Aristoteles’in dört nedenini, ardından olanak, değişim ve erdem kavramlarını incele.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #kemer-taslari svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #kemer-taslari label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #kemer-taslari output { display:block; margin-top:.65rem; line-height:1.6; }
+    #kemer-taslari button, #kemer-taslari select { min-height:44px; max-width:100%; font-size:1rem; }
+    #tas-duzeni { border:1px solid currentColor; border-radius:.5rem; padding:.4rem; color:inherit; background:transparent; }
+    @media (prefers-reduced-motion:no-preference) {
+      #kemer-modeli use { transition:transform .5s ease-in-out; }
+    }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,8 +26,32 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Aristoteles: Neden, Değişim ve Erdem</h1>
-      <p>Bir kabı açıklamak için kil, biçim, çömlekçi ve kullanım neyi söyler? Aristoteles’in dört nedenini, olanak ve erdem kavramlarıyla birlikte sına.</p>
+      <p>Aynı taşlarla bir yığın ve bir köprü kur. Aristoteles’in dört nedenini, ardından olanak, değişim ve erdem kavramlarını incele.</p>
     </header>
+    <section class="lesson-explanation" id="kemer-taslari" data-after-concepts aria-labelledby="kemer-taslari-baslik">
+      <h3 id="kemer-taslari-baslik">Aynı taşlarla yeni bir geçit</h3>
+      <p>Animasyondaki 13 taş yerine bu küçük modelde 7 taş kullanacağız. Dizilişi değiştirirken altın renkli taşı takip et. İki kıyı ne zaman birleşiyor? Çizim yalnız düzeni gösteriyor, yapının dayanıklılığını ölçmüyor.</p>
+      <svg viewBox="0 0 320 205" aria-hidden="true">
+        <defs>
+          <linearGradient id="su" x2="0" y2="1"><stop stop-color="#2d7896"/><stop offset="1" stop-color="#21465e"/></linearGradient>
+          <path id="tas-kalibi" d="M-20.5 -16L20.5 -16L13.25 16L-13.25 16Z" stroke="#122637" stroke-width="1.5"/>
+        </defs>
+        <circle cx="276" cy="34" r="16" fill="#ffdd9b"/>
+        <rect y="176" width="320" height="29" fill="url(#su)"/>
+        <path d="M62 185q15 -6 30 0t30 0t30 0t30 0t30 0t30 0M128 196h44m14 0h29" stroke="#8cd8ed" fill="none" stroke-width="2"/>
+        <path d="M0 147H102L94 205H0M218 147H320V205H226Z" fill="#416364"/>
+        <path d="M0 147H102M218 147H320" stroke="#68e1c7" stroke-width="4"/>
+        <g fill="#ddd5c4" id="kemer-modeli">
+          <use href="#tas-kalibi"/><use href="#tas-kalibi"/><use href="#tas-kalibi"/>
+          <use href="#tas-kalibi" fill="#ffc46d"/>
+          <use href="#tas-kalibi"/><use href="#tas-kalibi"/><use href="#tas-kalibi"/>
+        </g>
+      </svg>
+      <label for="tas-duzeni">Taşların düzeni
+        <select id="tas-duzeni"><option value="yigin">Kıyıda bir yığın</option><option value="kemer">İki kıyı arasında kemer</option></select>
+      </label>
+      <output id="kemer-yorumu" for="tas-duzeni"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -27,7 +61,7 @@
 
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Çömleğin açıklamasına, kilin biçim almasına ve bir eylemin uygunluğuna ayrı gerekçeler kur.</p>
+      <p>Köprü için sorduğun dört soruyu bir çömleğe yönelt. Kil taşın, çömlekçi ustanın yerini alıyor. Peki kemerin ve karşıya geçmenin bu örnekteki karşılığı ne?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -65,19 +99,21 @@
       <h3>Etik ile uygulama</h3>
       <p>Nikomakhos’a Etik, eudaimonia’yı bir yaşamın bütünü içinde iyi etkinlik olarak inceler. Karakter erdemleri, uygun eylemlerin tekrar edilmesiyle edinilir. Akla uygun ortayı bulmak için kişinin koşulları değerlendirmesi gerekir. Siyasal yaşam, eğitim ve dostluk bu yaşam biçiminin parçalarıdır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Çömleğin su saklama işlevi hangi açıklama türüne girer?</summary><p>Kullanım amacı, çömleğin hangi işlev için yapıldığını açıklar.</p></details>
       <details class="lesson-question"><summary>Bir kil parçasının kap olabilmesi hangi kavramdır?</summary><p>Kil uygun koşullarda o biçimi alabilecek durumdadır.</p></details>
       <details class="lesson-question"><summary>Tehlikenin boyutunu bilmek erdem yargısında niçin önemlidir?</summary><p>Cesaretin hangi hareketi gerektirdiği tehlike ve hedef gibi koşullarla değişebilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="helenistik-felsefe.html">Erdemi haz ve yargıyı askıya alma ile karşılaştır</a></li>
         <li><a href="bilim-felsefesi.html">Bilimde açıklama ve kanıt ölçütlerine bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/aristotle-causality/">Stanford Encyclopedia of Philosophy, Aristotle on Causality</a></li>
@@ -135,6 +171,29 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("kemer-taslari");
+      const choice = panel.querySelector("select");
+      const stones = panel.querySelectorAll("#kemer-modeli use");
+      function draw() {
+        const arch = choice.value === "kemer";
+        stones.forEach((stone, i) => {
+          const angle = (i - 3) * Math.PI / 7;
+          const x = arch ? 160 + 74 * Math.sin(angle) : 29 + 38 * (i % 2);
+          const y = arch ? 147 - 74 * Math.cos(angle) : 130 - 33 * Math.floor(i / 2);
+          const rotation = arch ? angle * 180 / Math.PI : (i % 2 ? 180 : 0);
+          stone.style.transform = "translate(" + x + "px," + y + "px) rotate(" + rotation + "deg)";
+        });
+        panel.querySelector("output").textContent = arch
+          ? "7 taş iki kıyıyı birleştiriyor. Altın renkli taş kemerin tepesinde. Biçimi görebiliyorsun. Ustanın amacını öğrenmek için ona ne sorardın?"
+          : "7 taş üst üste ve yan yana duruyor. Altın renkli taş sağdaki sırada. Geçit kurma olanağı var, henüz bir geçit yok.";
+      }
+      panel.addEventListener("input", draw);
+      panel.addEventListener("change", draw);
+      draw();
+    })();
   </script>
 </body>
 </html>

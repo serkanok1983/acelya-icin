@@ -31,7 +31,8 @@ for (const slug of slugs) {
   const block = source.match(/\/\* KERNEL-BEGIN \*\/([\s\S]+?)\/\* KERNEL-END \*\//u)[1];
   const model = vm.runInNewContext(`(() => {${block}})()`);
   eq(Object.isFrozen(model), true, `${slug} salt okunur model`);
-  const keys = [...source.matchAll(/<option value="([^"]+)">/gu)].map((match) => match[1]);
+  const argumentSelect = source.match(/<select\b[^>]*\bid="arguman-sec"[^>]*>([\s\S]*?)<\/select>/u)[1];
+  const keys = [...argumentSelect.matchAll(/<option value="([^"]+)">/gu)].map((match) => match[1]);
   ok(keys.length >= 3, `${slug} en az üç sav`);
   eq(new Set(keys).size, keys.length, `${slug} benzersiz sav kimlikleri`);
   optionsBySlug.set(slug, keys);
@@ -127,7 +128,7 @@ if (process.argv.includes("--browser")) {
 
         await page.goto(`${base}dusunurler-dizini.html`);
         const search = page.getByRole("searchbox", { name: "Düşünür veya kavram" });
-        const period = page.getByLabel("Dersin dönemi");
+        const period = page.getByRole("combobox", { name: "Dersin dönemi", exact: true });
         const cards = page.locator(".history-person:visible");
         const headings = () => cards.locator("h2").allTextContents();
         eq(await cards.count(), directorySize, `${width} bütün düşünürler başlangıçta görünür`);

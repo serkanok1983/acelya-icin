@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Alman İdealizmi: Fichte, Schelling ve Hegel</title>
-  <meta name="description" content="Benin etkinliği, doğanın gelişimi ve karşılıklı tanınma nasıl açıklanır? Kant sonrasındaki üç sistemi kendi öncülleriyle karşılaştır.">
+  <meta name="description" content="Bir üyeye söz vermek, onu dinlemeye yeter mi? Kurulun kararını üç tutanakta izle. Fichte, Schelling ve Hegel’in sorularını karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #itiraz-yolu label, #itiraz-yolu output { display:block; margin:.75rem 0; line-height:1.5; }
+    #itiraz-yolu :is(input,select) { width:100%; max-width:100%; min-height:44px; margin:0; font:inherit; box-sizing:border-box; }
+    #itiraz-yolu select { padding:.4rem; }
+    #itiraz-yolu svg { display:block; width:100%; max-width:30rem; margin:1rem auto; background:#102737; border-radius:14px; }
+    #itiraz-yolu svg text { fill:#fff8ec; font:600 15px system-ui,sans-serif; text-anchor:middle; }
+    #itiraz-yolu output { padding:.3rem .85rem; border-inline-start:3px solid var(--accent); }
+    #itiraz-yolu .sessiz, #itiraz-yolu .bekle { font-weight:400; fill:#c0d5dd; }
+    @media (prefers-reduced-motion:no-preference) { #itiraz-yolu svg g { transition:opacity .28s; } }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,7 +26,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Alman İdealizmi: Fichte, Schelling ve Hegel</h1>
-      <p>Benin etkinliği, doğanın gelişimi ve karşılıklı tanınma nasıl açıklanır? Kant sonrasındaki üç sistemi kendi öncülleriyle karşılaştır.</p>
+      <p>Bir üyeye söz vermek, onu dinlemeye yeter mi? Kurulun kararını üç tutanakta izle. Fichte, Schelling ve Hegel’in sorularını karşılaştır.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -24,6 +34,40 @@
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
+
+    <section class="lesson-explanation" id="itiraz-yolu" data-after-concepts aria-labelledby="itiraz-yolu-baslik">
+      <h3 id="itiraz-yolu-baslik">Yeni üye ‘hayır’ diyebilirse</h3>
+      <p>Toplantı için cuma öneriliyor. Yeni üye o gün çalışıyor. Üç tutanakta da toplantı günü aynı. Üyenin gerekçesinin nereye kadar ulaştığını oklardan izle.</p>
+      <label for="kurul-kurali">Tutanakta hangi işlem var?</label>
+      <select id="kurul-kurali">
+        <option value="kapali">Sadece duyuru</option>
+        <option value="kayit">İtiraz kayda geçti</option>
+        <option value="yanit">Kurul yanıt verdi</option>
+      </select>
+      <svg viewBox="0 0 320 210" aria-hidden="true">
+        <path d="M45 40V190M275 40V190" stroke="#608399" stroke-width="2" stroke-dasharray="4 5"/>
+        <text x="45" y="27">Kurul</text><text x="275" y="27">Üye</text>
+        <g>
+          <text x="160" y="57">Cuma buluşalım.</text>
+          <path d="M45 70H269l-10-6m10 6-10 6" fill="none" stroke="#ffdc83" stroke-width="3"/>
+          <circle cx="45" cy="70" r="7" fill="#ffdc83"/>
+        </g>
+        <g class="itiraz">
+          <text x="160" y="111">Cuma işteyim.</text>
+          <path d="M275 124H51l10-6m-10 6 10 6" fill="none" stroke="#77e8d9" stroke-width="3"/>
+          <circle cx="275" cy="124" r="7" fill="#77e8d9"/>
+        </g>
+        <g class="yanit">
+          <text x="160" y="166">Tek boş gün cuma.</text>
+          <path d="M45 179H269l-10-6m10 6-10 6" fill="none" stroke="#ffdc83" stroke-width="3"/>
+          <circle cx="45" cy="179" r="7" fill="#ffdc83"/>
+        </g>
+        <text x="160" y="111" class="sessiz">Söz verilmedi.</text>
+        <text x="160" y="166" class="bekle">Yanıt yok.</text>
+      </svg>
+      <output id="kurul-sonucu" for="kurul-kurali" aria-atomic="true"></output>
+      <p>Başkanın yerinde olsan toplantı gününü koruyarak yeni üyeye hangi başka imkânı sunardın?</p>
+    </section>
 
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
@@ -60,24 +104,24 @@
 
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
-      <h3>Etkinlik ve doğa</h3>
-      <p>Fichte’nin Bilim Öğretisi’nin 1794–1795 düzenlemesi, bilgiyi benin etkinliği üzerinden temellendirmeye çalıştı. Sonlu ben direnç ve sınırla karşılaşır. Schelling doğayı kendi üretkenliğiyle düşünmeye yöneldi. 1800 tarihli Transendental İdealizm Sistemi’nde doğa ve bilinç arasındaki ilişkinin başka bir açıklamasını geliştirdi.</p>
-      <h3>Kavramsal gelişim</h3>
-      <p>Hegel’in Tinin Fenomenolojisi (1807), bilincin kendi bilgi iddialarını yaşadığı gerilimler üzerinden sınamasını anlatır. Tanınma tartışması özbilincin başka bir özbilinçle ilişkisini açar. Hegel’in diyalektiğinde bir biçimin kendi ölçütünde karşılaştığı güçlük, yeni bir ayrım veya ilişkiye yol açabilir.</p>
+      <h3>Kant’ın ardından üç soru</h3>
+      <p>Fichte’nin <em>Bilim Öğretisi</em>’nde (1794–1795) benin etkinliğini, Schelling’in <em>Transendental İdealizm Sistemi</em>’nde (1800) doğa ve bilinç ilişkisini izle. Hegel’in <em>Tinin Fenomenolojisi</em>’nde (1807) ise bilincin kendi iddialarını sınarken başka bir özneyle nasıl karşılaştığına bak.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Tek taraflı onayın eksikliği için hangi koşul önemlidir?</summary><p>Hegelci örnekte alınan kabulün değeri, tanıyanın bağımsız bir özne olarak görülmesine bağlıdır.</p></details>
-      <details class="lesson-question"><summary>Bir bitkinin son biçimi hangi ek bilgiyi tek başına vermez?</summary><p>Son durumu görmek değişimin aşamalarını açıklamaya yetmez.</p></details>
-      <details class="lesson-question"><summary>Sınırlı eylemin koşulu Fichte kartında neyle görünür olur?</summary><p>Özne bir sınırla karşılaşınca etkinliğinin neye bağlı olduğu belirginleşir.</p></details>
+      <details class="lesson-question"><summary>Yeni üye karara karşı çıkarsa karşılıklı tanınma imkânsız mı olur?</summary><p>Hayır. Üyenin gerekçesinin duyulması ve ona yanıt verilmesi mümkün. İki taraf anlaşamasalar da birbirlerinin yargısına yer açabilirler.</p></details>
+      <details class="lesson-question"><summary>Bir tomurcuğun açılışını filme alınca oluşu açıkladık mı?</summary><p>Görüntüler değişimin sırasını belgeler. O değişimi meydana getiren süreçleri açıklamak için ek araştırma gerekir.</p></details>
+      <details class="lesson-question"><summary>Yeni üyenin sessizliğini nasıl sınarsın?</summary><p>Önce konuşmayı isteyip istemediğini, sonra konuşma fırsatının bulunup bulunmadığını öğrenirim. Bir etkinlikle ona sınır koyan koşulu böyle ayırabilirim.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="kant-felsefesi.html">Kant’ın deneyim ve özerklik sorunlarının başlangıcına dön</a></li>
         <li><a href="on-dokuzuncu-yuzyil-felsefesi.html">Bu dönemdeki başka etik ve öznel soruları karşılaştır</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/johann-fichte/">Stanford Encyclopedia of Philosophy, Johann Gottlieb Fichte</a></li>
@@ -134,6 +178,27 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("itiraz-yolu");
+      const control = panel.querySelector("input, select");
+      const result = panel.querySelector("output");
+      function update() {
+        const rule = control.value;
+        panel.querySelector(".itiraz").style.opacity = rule === "kapali" ? "0" : "1";
+        panel.querySelector(".yanit").style.opacity = rule === "yanit" ? "1" : "0";
+        panel.querySelector(".sessiz").style.display = rule === "kapali" ? "" : "none";
+        panel.querySelector(".bekle").style.display = rule === "kayit" ? "" : "none";
+        result.textContent = {
+          kapali: "Tek ok var. Kurul cuma gününü öneriyor. Üyeye söz verilmediği için sessizliğini onay sayamazsın.",
+          kayit: "İki ok var. Üye cuma günü çalıştığını söyledi. İtirazın iletildiğini biliyorsun. Kurulun onu değerlendirip değerlendirmediği açıkta kalıyor.",
+          yanit: "Üçüncü ok kurula gelen itiraza yanıtı gösteriyor. Üye cuma günü işte, kurul ise gerekçe olarak salonun yalnız cuma boş olduğunu söylüyor. Görüş ayrılığı sürüyor. Üyenin onay verdiğini söyleyebilir misin?"
+        }[rule];
+      }
+      control.addEventListener("input", update);
+      update();
+    })();
   </script>
 </body>
 </html>

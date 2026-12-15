@@ -4,11 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rasyonalistler: Descartes, Spinoza ve Leibniz</title>
-  <meta name="description" content="Şüpheye dayanıklı bir başlangıç, tek töz ve yeter neden nasıl savunulur? Üç rasyonalistin aynı kesinlik beklentisini nasıl ayırdığını incele.">
+  <meta name="description" content="Kitabın yeri değişirken iki artı iki neden hâlâ dört eder? Dört kitabı iki rafa dağıt, hangi yargıyı tek bir örnekle çürütebildiğini bul.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #iki-raf svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #iki-raf label,#iki-raf output{display:block;line-height:1.55}
+    #iki-raf label{font-weight:650}
+    #iki-raf input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #iki-raf output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    @media(prefers-reduced-motion:no-preference){#iki-raf .raf-kitap{transition:transform .38s ease-in-out}}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,7 +24,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Rasyonalistler: Descartes, Spinoza ve Leibniz</h1>
-      <p>Şüpheye dayanıklı bir başlangıç, tek töz ve yeter neden nasıl savunulur? Üç rasyonalistin aynı kesinlik beklentisini nasıl ayırdığını incele.</p>
+      <p>Kitabın yeri değişirken iki artı iki neden hâlâ dört eder? Dört kitabı iki rafa dağıt, hangi yargıyı tek bir örnekle çürütebildiğini bul.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -25,9 +33,79 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-explanation" id="iki-raf" data-after-concepts aria-labelledby="iki-raf-baslik">
+      <h3 id="iki-raf-baslik">Dört kitap kaç türlü dağılır?</h3>
+      <p>İki rafın her birinde en az bir kitap kalsın. Hiç kitap eklemeden ya da çıkarmadan üst rafın doluluğunu değiştir. “Raflardaki sayılar eşit” ve “En az bir rafta iki veya daha çok kitap var” yargılarından hangisini çürütebilirsin?</p>
+      <svg viewBox="0 0 320 184" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <defs>
+          <linearGradient id="raf-isik" x2="0" y2="1"><stop stop-color="#17243c"/><stop offset="1" stop-color="#384b64"/></linearGradient>
+          <linearGradient id="raf-ahsap"><stop stop-color="#d59062"/><stop offset=".5" stop-color="#f8c687"/><stop offset="1" stop-color="#ae6745"/></linearGradient>
+        </defs>
+        <rect x="71" y="12" width="154" height="154" rx="6" fill="url(#raf-isik)" stroke="#c98662" stroke-width="5"/>
+        <path d="M62 87 H234 M62 166 H234" stroke="url(#raf-ahsap)" stroke-width="8"/>
+        <g fill="#e8d4b1" font-size="15" text-anchor="middle"><text x="35" y="58">Üst</text><text x="35" y="137">Alt</text></g>
+        <g class="raf-kitap">
+          <rect x="-17" y="-55" width="34" height="55" rx="4" fill="#79d8c9"/>
+          <path d="M-12 -50 V-4" stroke="#000" stroke-opacity=".13" stroke-width="3"/>
+          <path d="M-10 -9 H11 M-10 -14 H11 M-10 -47 H11" stroke="#1b3043" stroke-width="1.5"/>
+          <text y="-24" text-anchor="middle" font-weight="700" fill="#162536">A</text>
+        </g>
+        <g class="raf-kitap">
+          <rect x="-17" y="-58" width="34" height="58" rx="4" fill="#ffb581"/>
+          <path d="M-12 -53 V-4" stroke="#000" stroke-opacity=".13" stroke-width="3"/>
+          <path d="M-10 -9 H11 M-10 -14 H11 M-10 -50 H11" stroke="#1b3043" stroke-width="1.5"/>
+          <text y="-24" text-anchor="middle" font-weight="700" fill="#162536">B</text>
+        </g>
+        <g class="raf-kitap">
+          <rect x="-17" y="-61" width="34" height="61" rx="4" fill="#afa4ed"/>
+          <path d="M-12 -56 V-4" stroke="#000" stroke-opacity=".13" stroke-width="3"/>
+          <path d="M-10 -9 H11 M-10 -14 H11 M-10 -53 H11" stroke="#1b3043" stroke-width="1.5"/>
+          <text y="-24" text-anchor="middle" font-weight="700" fill="#162536">C</text>
+        </g>
+        <g class="raf-kitap">
+          <rect x="-17" y="-64" width="34" height="64" rx="4" fill="#f4877e"/>
+          <path d="M-12 -59 V-4" stroke="#000" stroke-opacity=".13" stroke-width="3"/>
+          <path d="M-10 -9 H11 M-10 -14 H11 M-10 -56 H11" stroke="#1b3043" stroke-width="1.5"/>
+          <text y="-24" text-anchor="middle" font-weight="700" fill="#162536">D</text>
+        </g>
+        <g text-anchor="middle" font-size="21" fill="#fff0ca">
+          <text x="273" y="57" id="raf-ust-adet"/><text x="273" y="97">+</text>
+          <text x="273" y="136" id="raf-alt-adet"/>
+        </g>
+      </svg>
+      <label for="ust-kitap">Üst raftaki kitap sayısı (1–3)</label>
+      <input type="range" min="1" max="3" step="1" value="2" id="ust-kitap">
+      <output id="raf-yorumu" for="ust-kitap" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('iki-raf');
+        const choice = panel.querySelector('input');
+        const result = panel.querySelector('output');
+        function update() {
+          const n = Number(choice.value);
+          panel.querySelectorAll('.raf-kitap').forEach((book, index) => {
+            const upper = index < n;
+            const count = upper ? n : 4 - n;
+            const slot = upper ? index : index - n;
+            const x = 148 + (slot - (count - 1) / 2) * 37;
+            book.style.transform = 'translate(' + x + 'px, ' + (upper ? 83 : 162) + 'px)';
+          });
+          panel.querySelector('#raf-ust-adet').textContent = n;
+          panel.querySelector('#raf-alt-adet').textContent = 4 - n;
+          result.textContent = 'Üstte ' + n + ', altta ' + (4 - n) + '. ' + (n === 2
+            ? 'Bu dağılımda iki yargı da doğru. Bir kitabı öteki rafa taşırsan hangisi yanlış olur?'
+            : 'Eşitlik bozuldu. İkinci yargı hâlâ doğru. Her rafta en fazla bir kitap olsaydı toplam iki kitabı aşamazdın. Diğer iki kitabı nereye koyabilirdin?');
+        }
+        choice.addEventListener('input', update);
+        update();
+      })();
+    </script>
+
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Her savda hangi öncülün sonucu taşıdığını belirle. Ardından itirazı aç ve olası yanıtın açıklama kapsamını karşılaştır.</p>
+      <p>Kitapların yerini görmek için raflara baktın. Peki en az bir rafta iki ya da daha çok kitap bulunacağını nasıl bildin? Aşağıdaki savları okurken itirazı açmadan önce hangi öncülü sorgulayacağını düşün.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -65,19 +143,21 @@
       <h3>Töz ve yeter neden</h3>
       <p>Spinoza’nın ölümünden sonra yayımlanan Ethica’sı (1677), tek töz ve sonlu kipler kavramlarını geometrik bir sunumla ilişkilendirir. Leibniz Monadoloji’de (1714’te yazıldı) algı ve eğilim sahibi yalın tözleri ele alır. Leibniz’in yeter neden ilkesi olguların neden başka türlü değil de öyle olduğunu sorgular.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Şüphe anında hangi iddia ilk olarak güvence kazanır?</summary><p>Şüphe gerçekleşiyorsa bu etkinliği sürdüren öznenin o andaki varlığı söz konusudur.</p></details>
-      <details class="lesson-question"><summary>Bir olgunun karşıtı çelişkili değilse ne olabilir?</summary><p>Karşıtının düşünülmesi çelişki yaratmıyorsa söz konusu olguda olumsallık mümkündür.</p></details>
-      <details class="lesson-question"><summary>Geometrik sunumda bir itirazı yerleştirmek için ilk adım nedir?</summary><p>Hangi öncülün sonuca ne katkı yaptığını görmek itirazın yerini belirler.</p></details>
+      <details class="lesson-question"><summary>Kitabın yerinden kuşku duyman kitabın orada bulunmadığını kanıtlar mı?</summary><p>Kuşku, düşündüğün anda var oluşuna dayanak verir. Kitabın yerini açık bırakır.</p></details>
+      <details class="lesson-question"><summary>Bir olgunun açıklamasını bulursan onun zorunlu olduğunu da göstermiş olur musun?</summary><p>Okur kitabı çalışmak için masaya bırakmış olabilir. Kitabı rafa kaldırmış olduğunu düşünmek yine de bir çelişki yaratmaz.</p></details>
+      <details class="lesson-question"><summary>Geometrik bir sunumda itirazını nereye yerleştirirsin?</summary><p>Önce hangi öncülden hangi sonuca geçildiğini bulurum. Ardından öncülün doğruluğuna mı yoksa geçişin geçerliliğine mi itiraz ettiğimi söylerim.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="empirist-felsefe.html">Fikirlerin kökeni ve tümevarım üzerinden başka bir başlangıç kur</a></li>
         <li><a href="kant-felsefesi.html">Akıl ve deney ilişkisini Kant’ın eleştirel sorusuyla incele</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/descartes/">Stanford Encyclopedia of Philosophy, René Descartes</a></li>
