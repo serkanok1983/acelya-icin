@@ -872,6 +872,18 @@ try {
             reducedMotion: "reduce",
             serviceWorkers: "block",
           });
+          // WebKit'te hızlandırılmış tuvalden üst üste okuma, aynı kenarın birkaç
+          // pikselini farklı yuvarlayabiliyor. Yalnızca kareleri taranan tuvali sık
+          // okumaya ayarla. Her RGBA değerini yine tam çözünürlükte karşılaştır.
+          if (opts.webkit) await context.addInitScript(() => {
+            const getContext = HTMLCanvasElement.prototype.getContext;
+            HTMLCanvasElement.prototype.getContext = function (type, options) {
+              if (type === "2d" && this.matches(".frame > canvas") &&
+                this.getRootNode().host?.localName === "acelya-sahne")
+                return getContext.call(this, type, { ...options, willReadFrequently: true });
+              return getContext.apply(this, arguments);
+            };
+          });
           page = await context.newPage();
           layout = profile.name;
           visits = 0;
