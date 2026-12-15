@@ -640,57 +640,75 @@
   );
   add(
     "siralama-algoritmalari",
-    "Aynı puanlı iki bilete ne olur?",
-    "Aynı değeri taşıyan iki biletin farklı kimlikleri var. Yalnız daha büyük değerleri kaydıran eklemeli sıralamada iki biletin sırasını izle.",
+    "Sırada kim vardı?",
+    "A ve B aynı puanı almış. Biletlerdeki harfler ilk sırayı hatırlatıyor. C’nin puanını değiştirirsen A ile B’nin birbirine göre sırası ne olur?",
     [
-      [
-        "Kimlikleri koru",
-        "Başlangıçta 2A, 2B, 1C biletleri var. Sıralama anahtarı sayı, harf ise kaydın kimliğidir.",
-      ],
-      [
-        "Eklenecek bileti yokla",
-        "1C yerleşirken önce 2B, sonra 2A sağa kayar. Eş değerli biletler birbirinin üzerinden atlamaz.",
-      ],
-      [
-        "Kararlılığı denetle",
-        "Son sıra 1C, 2A, 2B olur. A, B’den önceydi ve ikisi aynı anahtarı taşıdığı için A yine önce kalır.",
-      ],
+      ["İlk çifti dene", "Sayılar puanı, harfler bileti gösteriyor. Eklemeli sıralama önce A ve B’yi karşılaştırıyor. Sol puan daha büyükse yer değiştirecekler."],
+      ["C’yi sıraya al", "C’yi solundaki biletle karşılaştır. Köprüden geçen bilet, yanındakiyle yer değiştiriyor. Eşitlikte ne oluyor?"],
+      ["Harfleri oku", "Puanları kapattığını düşün. A ile B’nin adlarını soldan sağa oku. İki biletin son yerlerini ve birbirlerine göre sıralarını ayrı ayrı söyle."],
     ],
     (g, t) => {
-      const start = [204, 368, 532],
-        names = ["2A", "2B", g.choice ? "2C" : "1C"],
-        cols = [mint, amber, blue];
+      const equal = g.choice === 1;
+      const swaps = equal ? [] : [[0.42, 0.61, 1], [0.7, 0.9, 0]];
+      const checks = [[0.03, 0.22, 0, "A", "B"], [0.23, 0.42, 1, "B", "C"]];
+      if (!equal) checks.push([0.61, 0.7, 0, "A", "C"]);
+      const slot = n => 166 + n * 234;
+      const now = checks.find(([a,b]) => a <= t && t < b);
+      const compared = checks.filter(([,b]) => b <= t).length;
+      const changed = swaps.filter(([,b]) => b <= t).length;
+      const cols = [mint, amber, blue];
+      g.rect(0, 0, 800, 400, ink);
+      caption(g, 400, 38, "İlk sıra     A     ·     B     ·     C", paper, 24);
       for (let i = 0; i < 3; i++) {
-        let xx,
-          yy = 170;
-        if (g.choice) {
-          xx = start[i];
-          if (i === 2) yy -= 35 * Math.sin(Math.PI * phase(t, 0.12, 0.8));
-        } else if (i < 2) {
-          xx = start[i] + 164 * smooth(phase(t, i === 1 ? 0.18 : 0.42, i === 1 ? 0.51 : 0.77));
-        } else {
-          xx = 532 - 328 * smooth(phase(t, 0.25, 0.83));
-          yy -= 88 * Math.sin(Math.PI * phase(t, 0.02, 0.98));
+        const x = slot(i);
+        g.line(x - 78, 262, x + 78, 262, edge, 3);
+        if (now && (i === now[2] || i === now[2] + 1)) {
+          const q = smooth(phase(t, now[0], now[1]));
+          g.line(x - 78, 262, x - 78 + 156*q, 262, paper, 5);
         }
-        card(g, xx - 54, yy - 30, 108, 67, names[i], cols[i]);
       }
-      for (const x of start) g.line(x - 59, 242, x + 59, 242, edge, 3);
-      caption(g, 400, 328, "Sayı değeri · harf kayıt kimliği", faint, 20);
+      const path = (k, u, dir) => [
+        slot(k) + 117 * (1 - dir * Math.cos(u * Math.PI)),
+        174 + 74 * dir * Math.sin(u * Math.PI),
+      ];
+      for (const [a,b,k] of swaps) {
+        if (t < a || t >= b) continue;
+        for (const dir of [1,-1]) {
+          g.path(Array.from({length:37}, (_,j) => path(k,j/36,dir)), dir === 1 ? edge : blue, 3);
+        }
+      }
+      for (let i = 0; i < 3; i++) {
+        let x = slot(i), y = 174;
+        for (const [a,b,k] of swaps) {
+          if (t < a || (i !== 2 && i !== k)) continue;
+          [x,y] = path(k, smooth(phase(t,a,b)), i === 2 ? -1 : 1);
+        }
+        const color = cols[i], score = i === 2 && !equal ? 1 : 2;
+        const id = "ABC"[i];
+        if (equal && t >= 0.42) {
+          const u = phase(t, 0.42+i*0.18, 0.60+i*0.18);
+          g.line(x-78,262,x-78+156*u,262,color,5);
+          if (u===1) caption(g,x,286,"✓",color,21);
+        }
+        if (now && now.slice(3).includes(id)) y -= 14 * Math.sin(Math.PI * phase(t, now[0], now[1]));
+        g.rect(x-74, y-42, 148, 84, color);
+        for (const shift of [-1,1]) dot(g, x+shift*74, y, 8, ink);
+        for (let j = -3; j <= 3; j++) g.line(x+10, y+j*11-2, x+10, y+j*11+2, ink, 2);
+        caption(g,x-30,y+15,score,ink,43);
+        caption(g,x+38,y+12,id,ink,33);
+      }
+      const status = t < 0.23 ? "2 = 2    ·    A ve B yerinde" :
+        equal ? "2 = 2    ·    C, B’nin arkasında" :
+        t < 0.61 ? "2 > 1    ·    B ile C" : t < 0.9 ? "2 > 1    ·    A ile C" : "1C    ·    2A    ·    2B";
+      caption(g,400,321,status,paper,25);
+      caption(g,400,371,compared + " karşılaştırma     ·     " + changed + " takas     ·     " + 2*changed + " yazma",mint,23);
     },
     {
       label: "Sağdan eklenecek kayıt",
       options: ["1C", "2C"],
       results: [
-        "Sondaki 1C başa gider. 2A ve 2B sağa kayar, kendi aralarındaki sıra korunur.",
-        "2C eşit puanlı 2B’nin arkasında kalır. Hiçbir kayıt kaydırılmaz ve özgün sıra 2A, 2B, 2C olarak korunur.",
-      ],
-      captions: [
-        [],
-        [
-          "Üç kaydın da puanı 2, kimlikleri A, B ve C’dir.",
-          "Kaldırılan 2C’nin solunda aynı puanı taşıyan 2B vardır. Kural yalnız daha büyük puanları sağa kaydırır.",
-          "Eş puanlı üç kaydın sırası da korunur.",
-        ],
+        "1C önce B, sonra A ile yer değiştirir. Son sıra 1C, 2A, 2B olur. Üç karşılaştırma ve iki takas yaptın. A yine B’nin solunda.",
+        "C’nin puanı da 2. B ve C karşılaştırılınca arama durur. İki karşılaştırma, sıfır takas. Son sıra 2A, 2B, 2C.",
       ],
     },
   );
@@ -842,126 +860,111 @@
   );
   add(
     "yol-bulma-algoritmalari",
-    "Kısa yolun bedeli yüksek olabilir",
-    "İki rota aynı hedefe bağlanır. En az kenar sayısını arayan gezgin ile en düşük toplam maliyeti arayan gezginin seçtiği yolu karşılaştır.",
+    "İki adım fazla yürümeye değer mi?",
+    "B’den H’ye git. Her sarı hücreye giriş beş, öteki hücrelere giriş bir birim. Haritanın bu kesitinde kaç adım attığını ve ne ödediğini ayrı ayrı izle.",
     [
-      [
-        "Kenar bedellerini oku",
-        "Üst güzergâhta iki kenarın her biri 5 birimdir. Alt güzergâh üç kenarlıdır ve her kenar 1 birim tutar.",
-      ],
-      [
-        "Ölçüyü seç",
-        "Bütün kenarları eş sayan arama iki adımlı üst rotayı seçer. Ağırlıkları toplayan en kısa yol araması alt rotayı seçer.",
-      ],
-      [
-        "Seçilen bedeli gör",
-        "Üstte 2 adım ve 10 birim bedel, altta 3 adım ve 3 birim bedel vardır. En uygun rota belirlediğin ölçüye bağlıdır.",
-      ],
+      ["İlk ödemeyi yap", "Başladığın B hücresi ücretsiz. İlk adımın üstteki sokağa mı, sağdaki pahalı bölgeye mi gidiyor? Her girişte fişe eklenen tutarı oku."],
+      ["Fişi denetle", "Köşeli işaret gezgini gösteriyor. Beşinci adımda dur. Fişte neden beş küçük parça ya da beş uzun parça görüyorsun?"],
+      ["Hedefi de say", "H hücresine girmek bir birim tutar. Hesabı bitirince aynı haritada öteki yolu dene. İki fazla adım toplam hesabı ne kadar değiştiriyor?"],
     ],
-    (g, t) => {
-      const S = [120, 192],
-        E = [674, 192],
-        upper = [S, [399, 81], E],
-        lower = [S, [287, 278], [506, 278], E];
-      for (const [route, val] of [
-        [upper, 5],
-        [lower, 1],
-      ]) {
-        g.path(route, edge, 4);
-        for (let i = 1; i < route.length; i++)
-          caption(
-            g,
-            (route[i][0] + route[i - 1][0]) / 2,
-            (route[i][1] + route[i - 1][1]) / 2 - 10,
-            val,
-            faint,
-            17,
-          );
+    (g,t) => {
+      // Atölyedeki 9 × 13 haritanın 3–5. satırları, 1–11. sütunları.
+      const detour = g.choice === 1;
+      const cell = (j,r) => [90+62*j,80+65*r];
+      const direct = Array.from({length:11}, (_,j) => cell(j,1));
+      const path = detour ? [direct[0], ...direct.map((_,j)=>cell(j,0)), direct[10]] : direct;
+      const length = path.length-1, progress = t * length, n = Math.floor(progress + 1e-8);
+      const entries = path.slice(1).map(([,y],i) => y === 145 && i < length - 1 ? 5 : 1);
+      g.rect(0,0,800,400,ink);
+      caption(g, 400, 32, detour ? "Dijkstra   ·   en düşük maliyet" : "BFS   ·   en az adım", paper, 24);
+      for (let r = 0; r < 3; r++) {
+        for (let j = 0; j < 11; j++) {
+          const [x,y] = cell(j,r), heavy = r === 1 && j > 0 && j < 10;
+          const mark = r === 1 && !j ? "B" : r === 1 && j === 10 ? "H" : heavy ? 5 : 1;
+          g.rect(x-29,y-29,58,58,heavy ? "#614723" : board,heavy ? amber : edge,1.5);
+          caption(g,x,y+18,mark,heavy ? amber : paper,22);
+        }
       }
-      const chosen = g.choice === 1 ? lower : upper;
-      signal(g, chosen, t, g.choice === 1 ? mint : amber);
-      for (const pt of [...upper, ...lower.slice(1, -1)]) dot(g, ...pt, 8, board, paper);
-      const q = point(chosen, t);
-      gem(g, ...q, 9, g.choice === 1 ? mint : amber);
-      caption(
-        g,
-        400,
-        360,
-        g.choice === 1 ? "Üç adım · toplam maliyet 3" : "İki adım · toplam maliyet 10",
-        paper,
-        22,
-      );
+      const route = path.map(([x,y]) => [x,y-15]);
+      const q = point(route,t);
+      g.path([...route.slice(0,n+1),q],mint,4);
+      for (const p of route.slice(0,n)) dot(g,...p,4,mint);
+      gem(g,...q,10,mint);
+      const total = entries.slice(0,n).reduce((a,b)=>a+b,0);
+      let x = 77;
+      for (const [j,fee] of entries.entries()) {
+        const w = fee * 14;
+        if (j <= n) {
+          g.rect(x,285,w-2,26, j < n ? (fee === 1 ? mint : amber) : board);
+          if (j === n) g.rect(x,285,(w-2) * (progress - n),26,edge);
+        }
+        x += w;
+      }
+      for (let i = 0; i <= 45; i+=5) g.line(77+i*14,315,77+i*14,321,edge,2);
+      caption(g,400,271,"Fiş   ·   bir kısa parça 1 birim",faint,21);
+      caption(g,400,370,n + " adım     ·     " + total + " birim",paper,29);
     },
     {
       label: "Optimizasyon ölçüsü",
       options: ["En az adım", "En düşük maliyet"],
       results: [
-        "Seçilen yol hedefe iki adımda varır. Bu iki kenarın maliyetleri toplamı 10’dur.",
-        "Seçilen yol üç adımdan oluşur. Üç kenarın maliyetleri toplamı 3’tür.",
+        "BFS on adımla karşıya geçti. Dokuz pahalı hücreye 45, hedefe 1 birim ödedi. Toplam maliyet 46.",
+        "Dijkstra üst sokağa çıktı. On iki adımın her biri bir birim tuttu. İki fazla adımla 34 birim tasarruf etti.",
       ],
     },
   );
   add(
     "algoritma-karmasikligi",
-    "Bir bit ekleyince arama ağacı ikiye katlanır",
-    "Bir seçimi evet veya hayır diye ikiye ayır. Yeni bir seçim düzeyi eklendiğinde uçlardaki seçenek sayısını yapraklardan say.",
+    "Bir karara daha yer aç",
+    "Her yol bir alt kümeyi anlatıyor. Bir öğeyi dışarıda bırakmak için 0’a, almak için 1’e git. Turkuaz yoldaki seçimi sağdaki kutulardan okuyabilirsin.",
     [
-      [
-        "Boş seçimle başla",
-        "Başlangıçta yalnız bir boş dizgi var. Birinci bitin iki seçeneği iki farklı uca götürür.",
-      ],
-      [
-        "Her ucu çatalla",
-        "Her yeni bit önceki her seçeneğin sonuna 0 veya 1 ekler. Bir düzey daha bütün uçların sayısını ikiye katlar.",
-      ],
-      [
-        "Yaprakları say",
-        "Beş bit 2⁵ = 32 ayrı seçim verir. Bütün seçenekleri tek tek gezen bir yöntem bu ailede her ek bitte iki kat adayla karşılaşır.",
-      ],
+      ["İki dalı ayır", "İlk öğe için iki olasılık var. Yukarıdaki dal 0, aşağıdaki dal 1. Birlikte kaç ayrı yol başlattılar?"],
+      ["Bir yolu büyüt", "Turkuaz yolun ilk üç seçimi 1, 0, 1. Farklı bir yolu izlesen de her yeni bit iki seçenek daha açar."],
+      ["Son düzeyi say", "Her eski uçtan iki yeni dal çıktı. Aday dizilerinin sayısını ağaçtaki bütün noktaları saymadan bul. Aradığın toplam daha erken tutarsa ne değişir?"],
     ],
-    (g, t) => {
-      const bits = g.choice ? 4 : 5,
-        lev = bits * smooth(t);
-      function xy(d, i) {
-        return [110 + d * 111, 56 + ((i + 0.5) * 284) / 2 ** d];
-      }
-      for (let d = 0; d <= bits; d++) {
-        for (let i = 0; i < 2 ** d; i++) {
-          if (d === 0) {
-            dot(g, ...xy(0, 0), 6, amber);
-            continue;
-          }
-          const z = cap(lev - d + 1);
-          if (!z) continue;
-          const p = xy(d - 1, Math.floor(i / 2)),
-            q = xy(d, i);
-          g.line(...p, lerp(p[0], q[0], z), lerp(p[1], q[1], z), d === bits ? mint : edge, 2);
-          if (z === 1) dot(g, ...q, d === bits ? 3 : 4, d === bits ? mint : amber);
+    (g,t) => {
+      const n = g.choice ? 4 : 5;
+      const level = t * n, done = Math.floor(level + 1e-8);
+      const bits = "10110".slice(0,n);
+      const prefix = d => parseInt(bits.slice(0,d) || "0",2);
+      const xy = (d,i) => [37 + d * 89, 61 + (i+0.5)*284 / 2**d];
+      g.rect(0,0,800,400,ink);
+      caption(g,236,33,"Üst dal  0      ·      Alt dal  1",paper,23);
+      dot(g,...xy(0,0),6,mint);
+      for (let d=1; d<=n; d++) {
+        const u = smooth(cap(level-d+1));
+        if (!u) break;
+        for (let i=0;i<2**d;i++) {
+          const a=xy(d-1,i>>1), b=xy(d,i);
+          const x=lerp(a[0],b[0],u), y=lerp(a[1],b[1],u);
+          const selected=i===prefix(d);
+          g.line(...a,x,y,selected?mint:edge,selected?4:2);
+          dot(g,x,y,selected?5:d===5?3:4,selected?mint:u===1?amber:faint);
         }
       }
-      caption(
-        g,
-        400,
-        374,
-        Math.floor(lev) + " bit tamamlandı · " + 2 ** Math.floor(lev) + " seçenek",
-        faint,
-        20,
-      );
+      caption(g,642,82,"Bir aday",paper,24);
+      for (let i=0;i<n;i++) {
+        const x=642+(i-(n-1)/2)*46;
+        const complete = i < done;
+        g.rect(x-20,108,40,54,complete ? mint : board,complete ? mint : edge);
+        caption(g,x,144,complete ? bits[i] : "·",complete?ink:faint,27);
+      }
+      caption(g,642,213,"Aday sayısı",paper,24);
+      caption(g,642,268,"2" + "⁰¹²³⁴⁵"[done] + " = " + 2**done,amber,38);
+      const w = 220/n;
+      for (let j = 0; j<n; j++) {
+        g.rect(532+w*j,302,w-4,10,board);
+        g.rect(532+w*j,302,(w-4)*cap(level-j),10,mint);
+      }
+      caption(g,400,380, done < n ? done+" bit tamam   ·   "+2**done+" uç çatallanıyor" :
+        2**(n-1)+" eski uç   ×   2 dal   =   "+2**n+" yeni uç",paper,23);
     },
     {
       label: "İkili seçim sayısı",
       options: ["5 bit", "4 bit"],
       results: [
-        "Her uç iki yeni uca ayrılır. Beş ikili seçim 32 ayrı dizi verir.",
-        "Dördüncü düzeyde durulunca 16 ayrı dizi kalır. Beşinci seçim eklendiğinde bu sayı ikiye katlanır.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          null,
-          "Dört ikili seçim için 2⁴ = 16 yaprak vardır. Her yaprak farklı bir dört bitlik dizidir.",
-        ],
+        "Beşinci karardan önce 16 aday vardı. Her birine 0 ya da 1 ekleyince 32 dizi oluştu. Turkuaz yolun dizisi 10110.",
+        "Dördüncü karardan önce 8 aday vardı. Her biri ikiye ayrıldı. Oluşan 16 diziden biri turkuaz yolun gösterdiği 1011.",
       ],
     },
   );
@@ -1548,143 +1551,133 @@
   );
   add(
     "sezar-sifre",
-    "Alfabenin ucu bir halka olur",
-    "A–Z eğitim alfabesinin sonundan başlangıcına taşan bir kaydırmayı halka üzerinde izle. Aynı adım her harfte aynı mesafeyi korur.",
+    "Z’den sonra bir adım daha",
+    "Dış halkada Y sabit. İç halkayı kaydırırken Y’nin karşısından geçen harfleri sırayla oku. Alfabenin sonunu geçince kaç adımın kalacak?",
     [
-      [
-        "Y harfini bul",
-        "Halkada 26 harf saat yönünde dizilir. Başlangıç Y harfidir ve anahtar üç adım olarak seçilmiştir.",
-      ],
-      [
-        "Sınırı geç",
-        "Y’den Z’ye, sonra A’ya geçilir. Alfabenin sonuna ulaşıldığında adım sayımı baştan devam eder.",
-      ],
-      [
-        "Son harfi oku",
-        "Y → Z → A → B olduğundan son harf B’dir. Modüler toplama halka üzerinde yer değiştirme olarak görünür.",
-      ],
+      ["Y’yi sıfırda tut", "Başlarken Y ile Y karşı karşıya. Saymaya aynı harften başlarsan bir adım eksik gidersin. İlk adımı Z karşıya gelince say."],
+      ["Başa dön", "A harfi ikinci adımda Y ile hizalanıyor. Sağda o ana kadar katettiğin yolu bul. A’nın alfabedeki numarası sıfır."],
+      ["Kalanı oku", "Y’nin numarası 24. Tam bir alfabelik 26 adımı çıkardıktan sonra elinde hangi numara kaldı? Sağdaki harf dizisiyle denetle."],
     ],
-    (g, t) => {
-      const cx = 399,
-        cy = 196,
-        r = 131,
-        pos = (i) => [
-          cx + r * Math.cos(-Math.PI / 2 + ((i - 24) * 2 * Math.PI) / 26),
-          cy + r * Math.sin(-Math.PI / 2 + ((i - 24) * 2 * Math.PI) / 26),
-        ];
-      halo(g, cx, cy, r - 18, edge);
-      for (let i = 0; i < 26; i++) {
-        const [x, y] = pos(i);
-        caption(
-          g,
-          x,
-          y + 5,
-          String.fromCharCode(65 + i),
-          (i + 2) % 26 <= (g.choice ? 5 : 3) ? paper : faint,
-          16,
-        );
+    (g,t) => {
+      const shift = g.choice ? 5 : 3;
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const step = shift*t, at = Math.floor(step + 1e-8);
+      const angle = at + smooth(cap(step-at));
+      const x = 218, y = 200;
+      const pos = (i,r) => {
+        const a = (i-24)*Math.PI/13;
+        return [x + r*Math.sin(a), y - r*Math.cos(a)];
+      };
+      g.rect(0,0,800,400,ink);
+      dot(g,x,y,186,board,edge);
+      dot(g,x,y,142,ink,edge);
+      dot(g,x,y,100,board,edge);
+      for (let i=0;i<26;i++) {
+        const [a,b]=pos(i,163), [c,d]=pos(i-angle,121);
+        if (i === 24) dot(g,a,b,17,amber);
+        caption(g,a,b+8,alpha[i],i===24 ? ink : paper,22);
+        g.line(...pos(i+0.5,149),...pos(i+0.5,177),edge,1);
+        if (i===(24+at)%26) dot(g,c,d,14,mint);
+        caption(g,c,d+7,alpha[i],i===(24+at)%26 ? ink : faint,20);
       }
-      const curr = 24 + (g.choice ? 5 : 3) * t,
-        [x, y] = pos(curr);
-      dot(g, lerp(cx, x, 0.79), lerp(cy, y, 0.79), 6, amber);
-      arrow(g, cx, cy, lerp(cx, x, 0.72), lerp(cy, y, 0.72), mint);
-      caption(g, 400, 378, "Y + " + (g.choice ? 5 : 3) + " adım", paper, 23);
+      polygon(g,[[x-8,56],[x+8,56],[x,65]],amber,amber);
+      caption(g,x,180,"Y",amber,36);
+      arrow(g,x,192,x,214,mint,8);
+      caption(g,x,253,alpha[(24+at)%26],mint,36);
+      caption(g,600,68,"Y’den "+shift+" harf ileri",paper,26);
+      const start=600-shift*28;
+      g.line(start,144,start+shift*56,144,edge,4);
+      g.line(start,144,start+angle*56,144,mint,4);
+      for (let i=0;i<=shift;i++) {
+        const xx=start+i*56;
+        const c=i===0 ? amber : i<=at ? mint : edge;
+        dot(g,xx,144,20,i<=at ? c : ink,c);
+        caption(g,xx,152,i<=at ? alpha[(i+24)%26] : "·",i<=at ? ink : faint,24);
+        caption(g,xx,198,String(i),i===at ? mint : faint,21);
+      }
+      caption(g,600,243,"Atılan adım",faint,20);
+      const sum=24+at;
+      caption(g,600,304,"24 + "+at+" = "+sum,paper,28);
+      caption(g,600,354,sum>=26 ? sum+" − 26 = "+(sum-26)+"    ·    "+alpha[sum-26] :
+        "A = 0    ·    Z = 25",mint,24);
     },
     {
       label: "Halka üzerindeki kaydırma",
       options: ["3 harf", "5 harf"],
       results: [
-        "Y’den üç adım atınca Z, A ve B’ye gelinir. Son harf B’dir.",
-        "Beş adımda Y’den Z, A, B, C üzerinden D’ye varılır. Alfabenin sonunda halka yine başa sarar.",
-      ],
-      captions: [
-        [],
-        [
-          null,
-          "Y’den hareket et. İkinci adımda Z’den A’ya geçilir.",
-          "Beşinci adımda D’ye ulaşırsın. Halka üzerinde 24 + 5 sayısının 26’ya göre kalanı 3’tür.",
-        ],
+        "Üç adımda Y’den Z, A ve B’ye geçtin. 24 + 3 = 27. Bir turu çıkarınca 1 kaldı. A sıfır olduğu için 1, B’yi gösterir.",
+        "Beş adımda Y’den Z, A, B, C ve D’ye geçtin. 24 + 5 = 29. Bir turu çıkarınca 3 kaldı. 3, D’nin numarasıdır.",
       ],
     },
   );
   add(
     "enigma-makinesi",
-    "Hareketli eşleme aynı tuşu değiştirir",
-    "Tarihsel makinenin temel fikrini dört temaslı bir modelde izle. Hareketli bağlantı, sabit bir geri döndürme parçasına giden ve geri gelen yolu değiştirir.",
+    "Peş peşe iki A",
+    "Atölyedeki AAAAA örneğinin ilk iki tuşunu ayrı ayrı izle. I–II–III dizilişinde pencere ve halkalar başlangıçta AAA, yansıtıcı B. Her basışta önce hangi pencere değişiyor?",
     [
-      [
-        "Dört temaslı modeli oku",
-        "Soldan A girer. Hareketli bölüm dört hattı yeniden sıralar, sabit yansıtıcı karşılıklı iki çifti birbirine bağlar.",
-      ],
-      [
-        "Yolu iki yönlü izle",
-        "Giriş önce hareketli eşlemeden, sonra yansıtıcıdan, dönüşte eşlemenin tersinden geçer. Altın iz gidiş, turkuaz iz dönüştür.",
-      ],
-      [
-        "Konumu değiştir",
-        "İki farklı rotor konumunda aynı A’nın çıkışını karşılaştır. Her sabit konumda elde edilen eşleme kendi tersidir. Dört temaslı çizim tarihsel makinenin sadeleştirilmiş örneğidir.",
-      ],
+      ["Önce hareket", "İlk tuşta sağ rotor A’dan B’ye, ikinci tuşta B’den C’ye geçer. Harf bu hareket bittikten sonra eşlenir. Çizim yolu izleyebilmen için sağ rotoru ilk sırada gösterir."],
+      ["Gidişteki harfleri tut", "Altın iz sırasıyla III, II ve I rotorlarından geçer. Sonra yansıtıcıya varır. Yansıtıcıya hangi harf girdi, oradan hangisi döndü?"],
+      ["Ters yolu izle", "Turkuaz iz I, II ve III üzerinden geri gelir. Sağ rotor bir adım döndükten sonra yolun nerede ayrıldığını bul. Lambayı atölyedeki adım tablosuyla denetle."],
     ],
-    (g, t) => {
-      const offset = g.choice === 1 ? 1 : 0,
-        base = [2, 0, 3, 1],
-        perm = base.map((_, i) => (base[(i + offset) % 4] - offset + 4) % 4),
-        reflect = [1, 0, 3, 2],
-        f = perm[0],
-        r = reflect[f],
-        out = perm.indexOf(r),
-        Y = (i) => 85 + i * 61;
-      for (let i = 0; i < 4; i++) {
-        caption(g, 123, Y(i) + 6, "ABCD"[i], paper, 20);
-        g.line(151, Y(i), 251, Y(i), edge, 2);
-        g.line(251, Y(i), 454, Y(perm[i]), edge, 2);
-        g.line(454, Y(i), 552, Y(i), edge, 2);
-        dot(g, 251, Y(i), 5, edge);
-        dot(g, 454, Y(i), 5, edge);
+    (g,t) => {
+      // AAAAA referansının ilk iki satırı. Fiş çiftleri yok, yansıtıcı UKW B.
+      const j = g.choice;
+      const trace = ["ACDFSSEB","ADKNKBJD"][j];
+      const turn = smooth(phase(t,0,0.16));
+      const windowText = ["AAA","AAB","AAC"][j+(turn===1 ? 1 : 0)];
+      const columns=[80,225,370,515,673];
+      const forward=columns.slice(0,4).map(x=>[x,140]);
+      const back=columns.slice(0,4).reverse().map(x=>[x,276]);
+      const path=[...forward,[662,140],[705,178],[705,238],[662,276],...back];
+      const p = phase(t,0.16,1)*11;
+      const door = [0,1,2,3,8,9,10,11];
+      const q = point(path,p/11);
+      g.rect(0,0,800,400,ink);
+      caption(g,180,40,(j+1)+". tuş    ·    A",paper,24);
+      caption(g,555,40,"Pencereler     "+windowText.split("").join("    "),paper,25);
+      for (let k=1;k<=3;k++) {
+        const x=columns[k], col=k===1 ? amber : faint;
+        caption(g,x,86,["","III","II","I"][k],col,23);
+        dot(g,x,208,69,board,edge);
+        dot(g,x,208,52,ink,edge);
+        for (let tick=0;tick<26;tick++) {
+          const a = ((tick+(k===1 ? j+turn : 0))*Math.PI)/13;
+          const rim = r => [x + r*Math.sin(a), 208 - r*Math.cos(a)];
+          g.line(...rim(56), ...rim(65),tick===7 ? col : edge,tick===7 ? 5 : 2);
+        }
+        caption(g,x,218,k===1 ? windowText[2] : "A",col,28);
       }
-      for (let i = 0; i < 4; i += 2)
-        g.path(
-          [
-            [552, Y(i)],
-            [612, Y(i)],
-            [612, Y(i + 1)],
-            [552, Y(i + 1)],
-          ],
-          edge,
-          3,
-        );
-      const forth = [
-          [151, Y(0)],
-          [251, Y(0)],
-          [454, Y(f)],
-          [552, Y(f)],
-          [612, Y(f)],
-          [612, Y(r)],
-          [552, Y(r)],
-        ],
-        back = [
-          [552, Y(r)],
-          [454, Y(r)],
-          [251, Y(out)],
-          [151, Y(out)],
-        ];
-      signal(g, forth, phase(t, 0, 0.61), amber);
-      if (t > 0.6) signal(g, back, phase(t, 0.61, 0.98), mint);
-      caption(
-        g,
-        400,
-        351,
-        "Konum " + (offset + 1) + (t > 0.95 ? " · A → " + "ABCD"[out] : " · giriş A"),
-        mint,
-        22,
-      );
+      caption(g,columns[0],86,"Tuş",amber,21);
+      caption(g,columns[0],335,"Lamba",mint,21);
+      caption(g,678,86,"Yansıtıcı",paper,21);
+      caption(g,642,217,"B",faint,25);
+      g.path(path,edge,4);
+      if (p>0) {
+        const lines=[...path.slice(0,Math.floor(p)+1),q];
+        g.path(lines.slice(0,8),amber,5);
+        if (p>=7) g.path(lines.slice(7),mint,5);
+      }
+      door.forEach((at,i)=>{
+        const [x,y]=path[at];
+        const reached=p>=at;
+        const c=i<4 ? amber : mint;
+        dot(g,x,y,23,reached ? c : ink,reached ? c : edge);
+        caption(g,x,y+9,reached ? trace[i] : "·",reached ? ink : faint,27);
+      });
+      if (p>0 && p<11) {
+        const r = Math.abs(p - Math.round(p));
+        if (r>0.18 || p>=4 && p<=7) gem(g,...q,8,p<7?amber:mint);
+      }
+      caption(g,417,367,t<0.16 ? "Önce sağ rotor ilerler" : p<4 ? "Gidiş     III   →   II   →   I" :
+        p<7 ? "Yansıtıcı     "+trace[3]+"   →   "+trace[4] :
+        p<11 ? "Dönüş     I   →   II   →   III" : windowText+"      A   →   "+trace[7],p<7?amber:mint,25);
     },
     {
       label: "Rotor konumu",
       options: ["Birinci konum", "İkinci konum"],
       results: [
-        "Dört temaslı modelde A’dan çıkan iz, yansıtıcıdan döndüğünde C ucuna ulaşır.",
-        "Rotor bir konum kayınca aynı A girişinin dönüş yolu B ucunda biter.",
+        "İlk tuşta pencere AAA’dan AAB’ye gelir. III’ten C çıkar. Yansıtıcı F’yi S’ye bağlar. Geri dönen iz B lambasına varır.",
+        "İkinci tuşta pencere AAB’den AAC’ye gelir. Bu kez III’ten D çıkar. Yansıtıcı N’yi K’ye bağlar. D lambası yanar.",
       ],
     },
   );

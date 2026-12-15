@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["julia-fraktali"] = {
+  "moments": {
+    "0": {
+      "at": 510,
+      "question": "Haritadaki 0 ile sağda gördüğün −1 neden farklı sayılar?",
+      "description": "Sarı işaret ilk sayıda. İlk işlemin sonucu sağda −1 olarak işaretli. Bir sonraki hesap henüz tamamlanmadı."
+    },
+    "1,8": {
+      "at": 510,
+      "question": "İlk sonuç 2,24 olduğunda kaçışı göstermek için ikinci adıma ihtiyacın var mı?",
+      "description": "İşaretli ilk sonuç kesikli 2 çizgisinin üstünde. Bu kuralda 2’yi geçen uzaklık büyümeyi sürdürür."
+    }
+  },
   slug: "julia-fraktali",
-  predict: "Seçtiğin ilk noktadan iki adım sonra işaret nerede olacak?",
+  predict: "Seçtiğin sayının karesinden 1 çıkarınca nereye gelirsin? İkinci adımda başlangıca dönmeyi bekliyor musun?",
   transfer: {
     prompt: "Julia kümesini çizerken z yerine −z noktasından başlasan bir yörünge kaçarken öbürü sınırlı kalabilir mi?",
     answer: "İlk adımda her iki başlangıcın da karesini alıp aynı c sayısını eklersin. Bir sayıyla ters işaretlisinin kareleri eşit olduğundan yörüngeler o anda birleşir. Dolu Julia kümesinin merkezî simetrisini bu eşleşmeyle açıklayabilirsin."
@@ -10,18 +22,18 @@ window.ACELYA_DIGEST["julia-fraktali"] = {
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Bir başlangıç sıfıra yaklaşırken diğeri kaçar. Dolu kümeyi sınırından, bir yörüngeyi bütün dinamik sistemden ayır; kritik noktanın neden özel olduğunu keşfet.",
-  hook: "0,5'in karesini tekrar tekrar al: 0,25, 0,0625, 0,00390625… Aynı işi 1,1 ile başlatınca üçüncü adımda 2'yi aşıyorsun. Aralarında, ne içeri çöken ne de dışarı kaçan başlangıçlar nerede duruyor?",
-  bigIdea: "Julia laboratuvarında kuralı belirleyen c sabit tutulur; başlangıçları değiştirerek sınırlı yörüngelerin dolu kümesi K'yi ve onun sınırı J'yi araştırırız.",
+  tagline: "z² − 1 kuralında iki başlangıcı karşılaştır. İlk dönüşü ve ilk kaçışı hesapla. Haritadaki koyu alan ile o alanın sınırının neden farklı sorulara karşılık geldiğini gör.",
+  hook: "Bir kural yazdın ve artık değiştiremiyorsun. Yalnızca ilk sayıyı seçebilirsin. 0 ile 1,8’i aynı işlemden geçirince yolları nerede ayrılır?",
+  bigIdea: "Bir Julia haritasındaki bütün noktalar aynı kurala uyar. Her piksel ayrı bir başlangıçtır. Yörüngesi sınırlı kalan başlangıçlar dolu Julia kümesini oluşturur. Julia kümesi ise bu bölgenin sınırıdır.",
   story: [
-    "Gaston Julia'nın 1918'de yayımlanan Mémoire sur l'itération des fonctions rationnelles makalesi, Journal de Mathématiques Pures et Appliquées dergisinin 47–245. sayfalarını kaplıyordu. Konusu, rasyonel fonksiyonları tekrar tekrar uygulamaktı. Bugün ekranda birkaç saniyede gördüğümüz desenlerden önce, aynı işlemin sınırsız tekrarı başlı başına bir araştırma dünyasıydı. Bu sayfada o geniş dünyanın yalnız z² + c ailesini inceliyoruz.",
-    "Bir haritayı anlamak için önce eksenlerin kime ait olduğunu sormalısın. Julia haritasında her nokta farklı bir başlangıçtır; hepsine aynı c uygulanır. Mandelbrot haritasında ise başlangıç hep 0'dır, her noktada kuralı değiştiren c seçilir. İkisi benzer renklerle çizilebilir ama farklı sorulara cevap verir: 'Bu yolcu ne yapar?' ve 'Bu kuralın kritik yolcusu ne yapar?'",
-    "Üstelik bir resim ile resmin gösterdiği matematiksel nesne aynı değildir. c = 0 için sınırlı kalan başlangıçlar bütün bir kapalı diski doldurur, Julia kümesi yalnız bu diskin çemberidir. c = −2'de dolu küme kapalı bir doğru parçasıdır; düzlemde içi boş olduğu için sınırı kendisidir. Güzel bir deseni okumak, rengin neyi kodladığını ve hangi kararların yalnız resme bakılarak verilemeyeceğini anlamakla başlar.",
+    "Bir arkadaşınla hesap makinenize ayrı birer sayı girin. Sen 0’ı, arkadaşın 1,8’i seçsin. İkiniz de ekrandaki sayının karesini alıp 1 çıkarın. Senin ekranında −1, arkadaşınınkinde 2,24 var. Başka tuşa dokunmadan aynı işlemi bir kez daha yapın. Hangi ekranda ilk sayı geri geldi?",
+    "Bir önceki derste Mandelbrot haritasının her pikselinde başka bir c seçiyordun. Burada c’yi −1’e sabitledin. Haritadaki sarı halka artık ilk sayını gösteriyor. Sıfırın çevresindeki koyu bölgeden sağa doğru git. 1,8’e ulaştığında aynı kural, ilk işlemde 2’yi aşan bir sonuç üretiyor.",
+    "Şimdi c’yi 0 yap. Yalnızca kare alıyorsun. Yarıçapı 1 olan çemberin içinde her adımda merkeze yaklaşırsın. Çemberin üzerinde uzaklığın hep 1 kalır. Dışındaysa uzaklığın büyür. İlk iki gruptaki başlangıçların tümü dolu kümeye girer. Onları dış bölgeden ayıran çember, bu örneğin Julia kümesidir.",
   ],
   core: [
     {
-      heading: "Kural sabit, başlangıç serbest",
-      body: "z = x + iy ve c = a + ib yaz. Bir adımda karesini almak, (x² − y²) + 2xyi verir; sonra a + ib eklenir. İki yeni bileşen de aynı eski x ve y'den hesaplanır. c, bu yörüngenin bütün adımlarında sabittir. İlk sekmede z₀'ı değiştirince başka bir yol seçersin; üstteki c'yi değiştirince bütün yolları üreten kural değişir.",
+      heading: "Bir işlemi düzlemin her yerinde denemek",
+      body: "Bir pikselin yatay konumu x, düşey konumu y ise ilk sayın z = x + iy olur. Karesini alırken i² = −1 olduğu için gerçek kısım x² − y², sanal kısmın katsayısı 2xy çıkar. Sonra c = a + ib sayısını ekle. Örneğin z = i ve c = −1 için ilk sonuç −2’dir. Bir sonraki adımda 3 bulursun.",
       formula: "zₙ₊₁ = zₙ² + c; xₙ₊₁ = xₙ² − yₙ² + a; yₙ₊₁ = 2xₙyₙ + b",
       formulaNote: "Başlangıç n = 0'dır. n bir iterasyon sayısıdır, fiziksel zaman değildir; z ve c boyutsuzdur. Noktalar arasındaki çizgiler sürekli bir hareketi temsil etmez.",
     },
@@ -51,13 +63,13 @@ window.ACELYA_DIGEST["julia-fraktali"] = {
     },
   ],
   lab: {
-    intro: "Başlangıca dön, c = −1, z₀ = 0 ve N = 160'ı kurar. Hazır kural seçmek z₀'ı 0 yapar, N'yi korur. Elle c yazdığında Kuralı uygula'ya, z₀ yazdığında Noktayı seç'e bas. Deneylerde sanal kısım ayrıca belirtilmedikçe 0'dır. Yörüngedeki Adımı sıfırla yalnız incelenen n'yi sıfırlar; kuralı değiştirmez.",
+    intro: "<strong>1,8’den başla</strong> seçeneğinde tablo ilk kaçışta durur. İkinci hesabı tablonun altındaki satırla karşılaştır. Ardından <strong>0’dan başla</strong> seçeneğinde bir adım daha ilerle. Başka bir hazır kural seçersen ilk sayı 0’a döner. Haritadaki bir noktayı seçerek yalnızca başlangıcı değiştirebilirsin.",
     experiments: [
       {
         title: "Diskin içi, sınırı ve dışı",
-        predict: "c = 0 için z₀ = 0,5; 1; 1,1 başlangıçlarından hangileri dolu K'de, hangisi yalnız sınır J'de?",
+        predict: "c = 0 iken 0,5, 1 ve 1,1 sayılarını sırayla başlangıç yap. Hangileri dolu kümeye ait, hangisi tam sınırda?",
         do: "Hazır kural menüsünde c = 0 · disk ve çember'i seç. Bir kural, birçok nokta sekmesinde Re(z₀) = 0,5 ve Im(z₀) = 0 yaz; Noktayı seç, ardından Yörüngeyi aç'a bas. İncelenen adım n'yi 0'dan 3'e ilerlet. İlk sekmeye dönüp 1 ve 1,1 için tekrarla.",
-        observe: "0,5 → 0,25 → 0,0625 → 0,00390625. 1 başlangıcı hep 1 kalır. 1,1 → 1,21 → 1,4641 → 2,14358881; ilk kaçış n = 3'tür. İlk haritada altın çember |z₀| = 1 sınırını ayrıca gösterir.",
+        observe: "0,5’in ardışık kareleri sıfıra yaklaşır. 1’in her karesi yeniden 1’dir. 1,1 ile başladığında üçüncü adımda yaklaşık 2,144’e varırsın. İlk iki başlangıç sınırlı kalır. Yalnız 1 çemberin üzerindedir.",
         explain: "zₙ = z₀^(2ⁿ) formülü bütün geleceği belirler: 0,5 K'nin içindedir; 1, J üzerindedir; 1,1 K'nin dışındadır. Son örnekte bir başlangıcın kaçması c = 0'ın Mandelbrot dışında olduğunu söylemez: kritik başlangıç hâlâ 0'dır.",
       },
       {
@@ -84,13 +96,13 @@ window.ACELYA_DIGEST["julia-fraktali"] = {
     ],
   },
   wow: [
-    { title: "Bir adım sonra z ile −z aynı yoldadır", body: "Her c için f_c(−z) = (−z)² + c = z² + c = f_c(z). Dolayısıyla karşıt başlangıçlar ilk adımda birleşir; K ve J orijine göre 180° dönme simetrisine sahiptir. c = 0 için 0,5 ile −0,5'in ikisi de 0,25'e gider. Bu simetri, karmaşık c için de geçerlidir; gerçek eksene göre ayna simetrisiyle karıştırılmamalı." },
+    { title: "Farklı yerlerden çıkıp aynı noktada buluşmak", body: "1,8 ile −1,8’in kareleri eşittir. Her ikisinden de 1 çıkarırsan ilk adımda 2,24’e gelirsin. Daha genel olarak z ile −z aynı kareyi verir. Kural sabit kaldığı sürece bu iki başlangıç ilk adımdan sonra hep birlikte ilerler." },
     { title: "Julia kümesi bir doğru parçası olabilir", body: "c = −2 için K = J = [−2, 2]: uzunluğu 4, düzlemde alanı 0 olan bir doğru parçası. x = 2 cos θ yazınca x² − 2 = 2 cos(2θ) çıkar; aralık üzerindeki dönüşüm bir açı ikiye katlama kuralına bağlanır. Altın çizgi bu özel analitik sonucu gösterir. 'Julia kümesi' adı, her parametrede pürüzlü bir kıyı şekli görmek zorunda olduğumuz anlamına gelmez." },
     { title: "Düz bir çember üzerinde açı farkı büyür", body: "c = 0 ve z₀ = e<sup>iθ</sup> için zₙ = e<sup>i2ⁿθ</sup>. Çemberdeki iki başlangıcın küçük açı farkı, çember etrafında sarılmalar hesaba katılmadan önce her adımda iki katına çıkar. Örneğin 0,001 radyanlık fark 10 adımda 1,024 radyan olur. Çemberin geometrisi düzgün olsa da üzerindeki yineleme basitçe 'her nokta sabit durur' demek değildir." },
   ],
   worked: {
     title: "İki sabit nokta, iki yerel davranış",
-    prompt: "c = −0,5 için sabit noktaları bul ve hangisinin yakın başlangıçları çektiğini belirle. z₀ = −0,36 ile z₀ = 1,37'nin sayısal yollarını bu hesapla karşılaştır.",
+    prompt: "c = −0,5 için hangi iki sayı bir işlem sonunda kendisine döner? Bu iki sabit noktanın yakınında −0,36 ve 1,37 ile başla. Hangisinde ilk küçük farkın küçülmesini beklersin?",
     steps: [
       "Sabitlik w² − 0,5 = w demektir. w² − w − 0,5 = 0 denkleminin kökleri w₋ = (1 − √3)/2 ≈ −0,366025404 ve w₊ = (1 + √3)/2 ≈ 1,366025404'tür.",
       "w'ye küçük ε ekle: f(w + ε) − w = 2wε + ε². Birinci derecedeki çarpan λ = 2w'dir. w₋ için λ₋ = 1 − √3 ≈ −0,732050808; |λ₋| < 1 olduğu için yeterince yakın noktalar çekilir. w₊ için λ₊ = 1 + √3 ≈ 2,732050808; |λ₊| > 1 olduğu için nokta iticidir.",

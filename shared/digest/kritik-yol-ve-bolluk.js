@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
-  "predict": "Kurulumdan önce hangi ekip kaç gün beklemek zorunda kalacak?",
+  "predict": "Panolar mı, ışıklar mı önce hazır olacak? Diğer ekip işini bitirene kadar kaç günlük bir pay kalacak?",
   "transfer": {
     "prompt": "Bir sergi için afiş baskısı dört, salon hazırlığı altı gün sürüyor. İkisi aynı anda başlıyor. Her iki iş bittikten sonra kurulum bir gün alıyor. Baskıyı bir güne indirmek açılışı öne çeker mi?",
     "answer": "Salon altıncı günün sonunda hazır olacağı için kurulum yine yedinci gün biter. Baskı kolunun başlangıçta iki günlük boşluğu vardı. Baskıyı hızlandırmak yalnızca bu boşluğu büyütür."
@@ -10,74 +10,76 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir işi bir gün hızlandırmak hangi durumda projenin bitiş tarihini hiç değiştirmez?",
-  "hook": "Bir işi bir gün hızlandırmak hangi durumda projenin bitiş tarihini hiç değiştirmez?",
-  "bigIdea": "Paralel işler toplam süreye sırayla eklenmez. Birleşme noktasında en geç gelen kol beklenir. Kısa kolun son kurulum tarihini bozmadan kullanabileceği gecikme, bu iki süre arasındaki farktır.",
+  "tagline": "Panolar ve aydınlatma aynı anda hazırlanıyor. İki ekibi ortak bir takvimde izle. Hangi gecikmenin serginin açılışını değiştireceğini bul.",
+  "hook": "Bir serginin panolarını iki gün erken bitiriyorsun. Açılış yine aynı gün. Uğraştığın iki gün nereye gitti? Işık ekibinin takvimine de bak.",
+  "bigIdea": "İki işi birden bekleyen bir görev, son ekip hazır olduğunda başlayabilir. Erken biten kolun gecikme payına bolluk denir. Bir işin süresi değiştiğinde hangi kolun takvimi belirlediği de değişebilir.",
   "story": [
-    "Bir serginin açılışı için A işi üç gün sürüyor ve ardından B yapılıyor. Ayrı bir ekip C işini başlangıçtan itibaren sekiz günde bitiriyor. Ortak iki günlük son kurulum ancak her iki kol da bittiğinde başlayabiliyor.",
-    "Modelde ekipler bağımsızdır ve işler bölünemez. Aynı görevli iki paralel işte çalışsaydı öncelik ilişkilerinin yanı sıra kaynak takvimi de gerekirdi. Ağ üzerindeki en uzun süre böyle bir çakışmayı kendiliğinden çözmez."
+    "Bir galerinin anahtarını pazartesi sabahı aldın. Bir ekip üç gün boyunca panoları hazırlayacak. Ardından resimleri bu panolara yerleştirecek. Öteki ekip ilk günden itibaren aydınlatma üzerinde çalışacak. Galerinin ortasında ise iki ekibi de bekleyen son bir iş var. Panoları asıp ışıkların yönünü ayarlamak.",
+    "Pano ekibinin altı günde, ışık ekibinin sekiz günde hazır olduğunu düşün. Panolar altıncı günün sonunda beklemeye başlar. İki gün boyunca ışık ekibi çalışmaya devam eder. Sergiyi bir gün öne çekmek istiyorsan hangi ekibin işini kısaltman daha etkili olur?"
   ],
   "core": [
     {
-      "heading": "Öncül iş",
-      "body": "Diğer iş başlayabilsin diye önce tamamlanması gereken görev. Paralel işler toplam süreye sırayla eklenmez. Birleşme noktasında en geç gelen kol beklenir. Kısa kolun son kurulum tarihini bozmadan kullanabileceği gecikme, bu iki süre arasındaki farktır."
+      "heading": "Sırayla ve aynı anda",
+      "body": "A tamamlanmadan B başlayamaz. Bu iki işin sürelerini toplarsın. C ise ilk gün kendi ekibiyle başlar. Ortak cetvelde A ile C’nin yan yana geçen ilk üç gününü iki kez sayma."
     },
     {
-      "heading": "Kritik yol",
-      "body": "Projenin en erken bitişini belirleyen en uzun süreli öncelik yolu. A ile B ardışık olduğundan 3 + 5 = 8 gün gerekir. C kolu da sekizinci gün biter. Ortak kurulum sekizinci günün sonunda başlayıp iki gün sürer."
+      "heading": "Bolluk kimin zamanı?",
+      "body": "Üst kol altı, alt kol sekiz gün sürerse üst kolun iki günü vardır. A bir gün gecikir ve B de bir gün gecikirse bu iki günlük payı birlikte tüketirler. Her işe ayrı ayrı iki gün eklemek açılışı sarkıtır."
     },
     {
-      "heading": "Bolluk",
-      "body": "Proje bitişini etkilemeden kullanılabilen gecikme payı. C’nin süresi dokuz güne çıksa bile on bir günlük diğer kol hâlâ beklenir. Modelde ekipler bağımsızdır ve işler bölünemez. Aynı görevli iki paralel işte çalışsaydı öncelik ilişkilerinin yanı sıra kaynak takvimi de gerekirdi. Ağ üzerindeki en uzun süre böyle bir çakışmayı kendiliğinden çözmez."
+      "heading": "Kritik yol değişebilir",
+      "body": "En erken bitişi belirleyen yolun gecikme payı sıfırdır. İki kol da sekizinci günün sonunda tamamlanırsa iki kritik yol oluşur. O durumda yalnızca bir kolu hızlandırmak son kurulumu öne çekmez."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. B işinin süresi ayarını değiştirince “Gün” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Karşılaştırmayı aç</a>. B işinin süresini değiştir. Sabit örnekle seçtiğin örneğin önce iki hazırlık süresini, sonra ortak kurulumla birlikte bitiş gününü karşılaştır.",
     "experiments": [
       {
         "title": "B işinin süresi · 3 gün",
-        "predict": "B üç gün sürdüğünde A–B kolunun bekleme payı nedir?",
-        "do": "“B işinin süresi” ayarını 3 gün olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "A–B kolu = 6 / C kolu = 8 / Ortak son iş dahil proje = 10. A–B kolunun bolluğu 2, C kolunun bolluğu 0 gün.",
-        "explain": "Altı günlük kol, sekiz günlük C tamamlanıncaya kadar iki gün esneyebilir."
+        "predict": "B üç gün sürerse hazırlıkların bitişini hangi ekip belirler?",
+        "do": "Üç günü seçip örneği sabitle. A’nın üç gününü B’nin üç gününe ekle.",
+        "observe": "Panolar altı günde bitiyor. Sekiz günlük ışık işi henüz tamamlanmadığı için iki gün bekleniyor.",
+        "explain": "Kurulum sekiz gün geçince başlayabilir. Son iki günü ekleyince on gün bulursun."
       },
       {
         "title": "B işinin süresi · 5 gün",
-        "predict": "B beş gün olunca tek bir kritik yol mu vardır?",
-        "do": "“B işinin süresi” ayarını 5 gün olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "A–B kolu = 8 / C kolu = 8 / Ortak son iş dahil proje = 10. A–B kolunun bolluğu 0, C kolunun bolluğu 0 gün.",
-        "explain": "İki kol eşit uzunluğa geldiğinde her ikisi de bitiş zamanını sınırlar."
+        "predict": "B’ye iki gün daha eklemek açılışı da iki gün geciktirecek mi?",
+        "do": "B’yi beş gün yap. İki paneldeki toplam süreyi ve bolluk değerlerini karşılaştır.",
+        "observe": "Panoların süresi sekiz güne çıktı. İki ekip aynı anda hazır. Proje hâlâ on gün.",
+        "explain": "Önceki örnekteki iki günlük pay kullanıldı. Bundan sonra hangi ekip gecikirse geciksin açılış etkilenir."
       },
       {
         "title": "B işinin süresi · 8 gün",
-        "predict": "B sekiz gün olunca C’deki tek günlük gecikme neyi değiştirir?",
-        "do": "“B işinin süresi” ayarını 8 gün olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "A–B kolu = 11 / C kolu = 8 / Ortak son iş dahil proje = 13. A–B kolunun bolluğu 0, C kolunun bolluğu 3 gün.",
-        "explain": "C’nin süresi dokuz güne çıksa bile on bir günlük diğer kol hâlâ beklenir."
+        "predict": "B sekiz gün olursa ışık ekibinin bir günü daha olması neyi değiştirir?",
+        "do": "B için sekiz günü seç. A ile B toplamından C’nin sekiz gününü çıkar.",
+        "observe": "Pano işleri on bir gün sürüyor. Işıkların üç günlük payı var. Toplam süre on üç gün.",
+        "explain": "C bir gün uzarsa hâlâ iki gün erken hazır olur. Panoların on birinci günün sonunda bitmesi kurulumu belirler."
       }
     ]
   },
   "wow": [
     {
-      "title": "Bolluk",
-      "body": "B üç gün sürdüğünde A–B kolunun bekleme payı nedir? Altı günlük kol, sekiz günlük C tamamlanıncaya kadar iki gün esneyebilir. A–B kolunun bolluğu 2, C kolunun bolluğu 0 gün."
+      "title": "İki işi hızlandırmak",
+      "body": "Kollar aynı anda bitiyorsa ikisini de birer gün hızlandır. Bu durumda başlangıçta kazandığın iki iş gününün takvimdeki karşılığı bir gündür."
     },
     {
-      "title": "Birleşme noktası",
-      "body": "B beş gün olunca tek bir kritik yol mu vardır? İki kol eşit uzunluğa geldiğinde her ikisi de bitiş zamanını sınırlar. A–B kolunun bolluğu 0, C kolunun bolluğu 0 gün."
+      "title": "Ortak işin etkisi",
+      "body": "Baştaki iki kolun hangisi daha uzun olursa olsun, son kurulumu iki günden bir güne indirmek bu örnekte hep bir gün kazandırır."
     },
     {
-      "title": "Proje süresi",
-      "body": "B sekiz gün olunca C’deki tek günlük gecikme neyi değiştirir? C’nin süresi dokuz güne çıksa bile on bir günlük diğer kol hâlâ beklenir. A–B kolunun bolluğu 0, C kolunun bolluğu 3 gün."
+      "title": "Bir merdiven, iki ekip",
+      "body": "İki ekip aynı merdiveni aynı saatte kullanmak zorundaysa takvimde yeni bir bağımlılık doğar. İlk çizimde ekiplerin birbirini engellemediğini varsaydık."
     }
   ],
   "worked": {
-    "prompt": "B işi beş gün sürerse iki kol ve proje ne zaman biter?",
+    "title": "İki günlük gecikmenin izi",
+    "prompt": "B dört gün sürecekti. Malzeme gecikince altı güne çıktı. Sergi kaç gün ertelenir?",
     "steps": [
-      "A ile B ardışık olduğundan 3 + 5 = 8 gün gerekir. C kolu da sekizinci gün biter.",
-      "Ortak kurulum sekizinci günün sonunda başlayıp iki gün sürer."
+      "İlk durumda A + B = 3 + 4 = 7. Işık ekibi sekiz günde hazır olur. Kurulumla süre 10 gün.",
+      "Yeni durumda A + B = 3 + 6 = 9. Pano ekibi bu kez bir gün daha geç bitirir.",
+      "Kurulumu da ekle. Yeni bitiş 9 + 2 = 11 gün."
     ],
-    "result": "Proje süresi 10 gündür. İki kolun da bolluğu sıfırdır, yalnız birini kısaltmak açılışı erkene çekmez."
+    "result": "B iki gün uzadı. İlk gün eski bolluğu tüketti, ikinci gün açılışı bir gün geciktirdi."
   },
   "misconceptions": [
     {
@@ -121,34 +123,34 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
   },
   "quiz": [
     {
-      "question": "B işinin süresi → 3 gün. “Ortak son iş dahil proje” satırında hangi değeri bulursun?",
+      "question": "B yedi gün sürerse son iki günlük kurulum dâhil proje ne kadar sürer?",
       "options": [
         "10 gün",
-        "13 gün",
-        "15 gün"
-      ],
-      "answer": 0,
-      "explanation": "Altı günlük kol, sekiz günlük C tamamlanıncaya kadar iki gün esneyebilir. A–B kolunun bolluğu 2, C kolunun bolluğu 0 gün."
-    },
-    {
-      "question": "Proje Ağında Kritik Yol ve Bolluk örneğinden hangi yorum çıkarılabilir?",
-      "options": [
-        "Ayrı ekiplerin aynı gün çalışabildiği paralel kollar bu toplamı kısaltır.",
-        "Bütün görevlerin süresini toplamak proje süresini verir.",
-        "Kritik yol her zaman tektir."
-      ],
-      "answer": 0,
-      "explanation": "Ayrı ekiplerin aynı gün çalışabildiği paralel kollar bu toplamı kısaltır. Modelde ekipler bağımsızdır ve işler bölünemez. Aynı görevli iki paralel işte çalışsaydı öncelik ilişkilerinin yanı sıra kaynak takvimi de gerekirdi. Ağ üzerindeki en uzun süre böyle bir çakışmayı kendiliğinden çözmez."
-    },
-    {
-      "question": "B işinin süresi → 8 gün. “Ortak son iş dahil proje” satırında hangi değeri bulursun?",
-      "options": [
-        "10 gün",
-        "13 gün",
-        "15 gün"
+        "12 gün",
+        "20 gün"
       ],
       "answer": 1,
-      "explanation": "C’nin süresi dokuz güne çıksa bile on bir günlük diğer kol hâlâ beklenir. A–B kolunun bolluğu 0, C kolunun bolluğu 3 gün."
+      "explanation": "A ve B toplam 10 gün. C o sırada bittiği için 10 güne yalnızca son iki gün eklenir."
+    },
+    {
+      "question": "B beş günse hangi hazırlık kolunda gecikme payı var?",
+      "options": [
+        "Yalnız A ve B’de",
+        "Yalnız C’de",
+        "İkisinde de yok"
+      ],
+      "answer": 2,
+      "explanation": "İki kol da sekiz gün sürer. Birinin uzaması ortak işi geciktirir."
+    },
+    {
+      "question": "B üç günken A bir gün gecikiyor. A ve B kolunun kalan bolluğu kaç gün?",
+      "options": [
+        "1 gün",
+        "2 gün",
+        "0 gün"
+      ],
+      "answer": 0,
+      "explanation": "Pano işleri altı günden yedi güne çıktı. Sekiz günde hazır olan ışıklara göre bir günlük pay kaldı."
     }
   ],
   "next": [
@@ -175,5 +177,17 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
       "note": "Birbirine bağımlı işlerde gecikmenin hangi durumlarda proje bitişine taşındığını anlatır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "3 gün": {
+      "at": 700,
+      "question": "Yedi gün geçmişken panolar ne kadar süredir bekliyor?",
+      "description": "Üst kol altıncı günde bitmiş. Düşey çizgi yedide. Aydınlatma için bir gün daha gerekiyor."
+    },
+    "7 gün": {
+      "at": 750,
+      "question": "Dokuzuncu günün sonunda hangi ekip bir gün önce hazırdı?",
+      "description": "Işıklar sekizinci günün sonunda hazır. Düşey çizgi dokuzda, pano ekibi on gün dolunca bitecek."
+    }
+  }
 };

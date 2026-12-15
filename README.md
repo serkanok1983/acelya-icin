@@ -34,6 +34,8 @@ Her animasyonda seçtiğin koşula göre neye dikkat edeceğini gösteren bir ta
 
 [Bir ayrıntı değişince aynı sözü, sesi veya görüntüyü nasıl yorumlarız?](docs/ders-incelemesi-12.md) on ikinci turdaki 24 dersin gözlem anlarını gösterir. İki nota arasındaki sessizliği dinle, zinciri kemere dönüştür, kanatlı çizgilerde göz kararını cetvelle karşılaştır.
 
+[Bir kuralı adım adım uygularken ne değişir, ne korunur?](docs/ders-incelemesi-13.md) on üçüncü turdaki 24 dersin gözlem anlarını gösterir. Bir pikselin kaçışını hesapla, aynı düzlemden geçen noktaları iki yönde say, iki rotanın adım sayısı ile maliyetini karşılaştır.
+
 Katalogda 18 alanda 500 ders bulunuyor. Her derste animasyon, uygulama, konu anlatımı ve o derse özgü yeni bir soru var. 1.773 deney veya yorum sorusunda tahminini kaydedip kanıtla karşılaştırabilir, 500 çözümlü örneği adım adım açabilirsin. Kavram araması 3.311 sözlük maddesini ders içindeki tanımına bağlar. [Ders kataloğu](index.html)
 
 159 yeni ders 16 turda eklendi. Havza hidrografında eşit su hacminin akış zamanını, iki yazma nüshada bir sözcüğün tanıklığını, Lorenz eğrisinde sabit gelirin paylaşımını, bir ezginin iki icrasında vurguyu inceleyebilirsin. [16 turun konuları ve örnek dersleri](docs/341den-500e.md#tamamlanan-16-tur)

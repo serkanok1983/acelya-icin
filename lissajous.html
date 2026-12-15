@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lissajous Eğrileri: Frekans Oranı, Faz ve Harmonograf</title>
-  <meta name="description" content="İki dik salınımın çizdiği eğri, frekans oranını kenarlara değme sayısından, fazı ise elipsin kesişimi ile dönüş yönünden okutur. Yarım hertz iki saniyelik bir turdur; irrasyonel oran dikdörtgeni doldurur.">
+  <meta name="description" content="İki dönen kolun gölgeleriyle bir eğri çiz. Yarım sürede hangi kolun başa döndüğünü ve çizimin ne zaman yeniden başladığını keşfet.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -170,7 +170,8 @@
 
 <div class="app-content">
   <h1>Lissajous Eğrileri: Frekans Oranı, Faz ve Harmonograf</h1>
-  <p class="hint">İki dik salınım, x = A sin(at + δ) ve y = B sin(bt), birlikte bir eğri çizer. Kapanmayı, kenarlara değme sayılarını ve fazı eğrinin kendisinden ölç; osiloskopta iki frekansı karşılaştır; harmonografta sönümü, yay salınıcısında irrasyonel oranın dikdörtgeni doldurmasını izle.</p>
+  <p class="hint">Animasyondaki iki frekans çiftinden birini seç. Başlangıç fazı her ikisinde de 20°. Önce yatay ve düşey salınımları say. Sonra <strong>Faz</strong> ayarını tek başına değiştirip kapanma süresine bak.</p>
+<div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">2 ve 3 · faz 20°</button><button type="button" class="app-btn-ghost" data-scene-example="1">3 ve 4 · faz 20°</button></div>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-egri" data-tab="egri" aria-selected="true" aria-controls="labPanel">Eğri</button>
@@ -1338,6 +1339,7 @@
   const A_DEF = { a: 3, b: 2, dDeg: 90, irr: false, ampA: 1, ampB: 1, speed: 1, trail: 3, full: true, marks: true };
   const PRESETS_A = {
     l0: { a: 1, b: 1, dDeg: 0 }, l45: { a: 1, b: 1, dDeg: 45 }, l90: { a: 1, b: 1, dDeg: 90 },
+    p23: { a: 2, b: 3, dDeg: 20 }, p34: { a: 3, b: 4, dDeg: 20 },
     p32: { a: 3, b: 2, dDeg: 90 }, p32d: { a: 3, b: 2, dDeg: 45 }, p21: { a: 2, b: 1, dDeg: 90 },
     p54: { a: 5, b: 4, dDeg: 30 }, s2: { a: Math.SQRT2, b: 1, dDeg: 90, irr: true },
   };
@@ -2367,6 +2369,13 @@
 
   /* ── Olaylar ── */
   // (a)
+document.querySelectorAll('[data-scene-example]').forEach(button => {
+  button.addEventListener('click', () => {
+    const second = button.dataset.sceneExample === '1';
+    $('tab-egri').click();
+    applyPresetA(second ? 'p34' : 'p23');
+  });
+});
   document.querySelectorAll("[data-preset-a]").forEach((b) => b.addEventListener("click", () => applyPresetA(b.dataset.presetA)));
   aUi.ampA.addEventListener("input", () => { A.ampA = Number(aUi.ampA.value); onParamA(); });
   aUi.ampB.addEventListener("input", () => { A.ampB = Number(aUi.ampB.value); onParamA(); });

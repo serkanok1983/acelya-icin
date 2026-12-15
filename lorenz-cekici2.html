@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Lorenz: Faz Uzayı, Kesit ve Hesap</title>
-<meta name="description" content="Lorenz yörüngesini üç boyutta ve düzlem izdüşümlerinde incele; yönlü Poincaré kesitleri çıkar, Euler ve RK4 çözümlerinin kısa vadeli yakınsamasını ölç.">
+<meta name="description" content="Lorenz yörüngesini belirli bir yükseklikte yakala. Bir yöndeki geçişleri kâğıda aktarınca karmaşık bir izden hangi desenin çıktığını gör.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -18,7 +18,8 @@
 <body class="app-page" data-page="lorenz-cekici2">
 <div class="app-content">
 <h1>Lorenz: Faz Uzayı, Kesit ve Hesap</h1>
-<p class="hint">Bir kelebek resmi neyi saklar? Aynı yörüngeyi döndür, bir düzlemden geçerken yakala ve sayısal adımı küçülterek hesapladığın noktayı sınamayı dene. Burada x, y, z bir cismin konumu değil, sistemin üç durum değişkenidir.</p>
+<p class="hint">Kesiti z = 27’de bırak. İlk 20 zaman biriminde hiç geçiş atlamadan yukarı ve aşağı yönleri say. Her seferinde bulunan nokta sayısını ve son kaydın saatini karşılaştır.</p>
+<div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">20 birim · yukarı</button><button type="button" class="app-btn-ghost" data-scene-example="1">20 birim · aşağı</button></div>
 <div class="lab-tabs" role="tablist" aria-label="Lorenz deneyleri">
 <button class="app-btn-ghost" type="button" role="tab" id="tab-space" aria-controls="panel-space" aria-selected="true">1 · Faz uzayı</button>
 <button class="app-btn-ghost" type="button" role="tab" id="tab-section" aria-controls="panel-section" aria-selected="false" tabindex="-1">2 · Poincaré kesiti</button>
@@ -50,7 +51,7 @@
 <p class="eyebrow">AKIŞTAN AYRIK VERİYE</p><h2>Yönlü geçişleri topla</h2>
 <div class="field"><label for="sectionLevel">Kesit yüksekliği c <output id="sectionLevelOut" for="sectionLevel">27</output></label><input id="sectionLevel" type="range" min="20" max="60" step="1" value="27"></div>
 <div class="field"><label for="sectionDirection">Geçiş yönü</label><select id="sectionDirection"><option value="1">Yukarı · dz/dt &gt; 0</option><option value="-1">Aşağı · dz/dt &lt; 0</option></select></div>
-<div class="field"><label for="sectionDuration">Hesaplanan süre T</label><select id="sectionDuration"><option value="60">60</option><option value="120" selected>120</option><option value="240">240</option></select></div>
+<div class="field"><label for="sectionDuration">Hesaplanan süre T</label><select id="sectionDuration"><option value="20">20</option><option value="60">60</option><option value="120" selected>120</option><option value="240">240</option></select></div>
 <div class="field"><label for="sectionDiscard">İlk kaç geçiş atılsın?</label><select id="sectionDiscard"><option value="0">0</option><option value="10" selected>10</option><option value="30">30</option></select></div>
 <div class="row"><button type="button" class="app-btn-ghost" id="sectionEmpty">Yüksek kesit: c = 60</button><button type="button" class="app-btn-ghost" id="sectionReset">Sıfırla</button></div>
 <div class="cards" aria-live="polite"><div class="readout"><small>Bulunan / atılan / saklanan</small><strong id="sectionCounts">—</strong></div><div class="readout"><small>Ardışık nokta çifti</small><strong id="sectionPairs">—</strong></div><div class="readout wide"><small>Son saklanan geçiş: t ve (x; y; z)</small><strong id="sectionLast">—</strong></div><div class="readout"><small>Son geçişte dz/dt</small><strong id="sectionSlope">—</strong></div><div class="readout"><small>Ortalama dönüş aralığı</small><strong id="sectionInterval">—</strong></div></div>
@@ -112,6 +113,17 @@ function reset(key){Object.entries(defaults[key]).forEach(([id,value])=>$(id).va
 function redraw(){if(active==='space')drawSpace();if(active==='section')drawSection();if(active==='accuracy')drawAccuracy();}
 const tabs=['space','section','accuracy'];function activate(key){active=key;tabs.forEach(k=>{$('panel-'+k).hidden=k!==key;$('tab-'+k).setAttribute('aria-selected',String(k===key));$('tab-'+k).tabIndex=k===key?0:-1;});redraw();}
 tabs.forEach((k,i)=>{$('tab-'+k).addEventListener('click',()=>activate(k));$('tab-'+k).addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(e.key==='Home')n=0;if(e.key==='End')n=2;if(n!==undefined){e.preventDefault();activate(tabs[n]);$('tab-'+tabs[n]).focus();}});$(k+'Reset').addEventListener('click',()=>reset(k));});
+document.querySelectorAll('[data-scene-example]').forEach(button => {
+  button.addEventListener('click', () => {
+    const second = button.dataset.sceneExample === '1';
+    $('sectionLevel').value = 27;
+    $('sectionDirection').value = second ? -1 : 1;
+    $('sectionDuration').value = 20;
+    $('sectionDiscard').value = 0;
+    buildSection();
+    activate('section');
+  });
+});
 $('spaceDuration').addEventListener('change',buildSpace);['spaceTime','spaceYaw','spacePitch'].forEach(id=>$(id).addEventListener('input',drawSpace));$('viewXZ').addEventListener('click',()=>{$('spaceYaw').value=0;$('spacePitch').value=0;drawSpace();});$('viewXY').addEventListener('click',()=>{$('spaceYaw').value=0;$('spacePitch').value=-90;drawSpace();});['sectionLevel','sectionDirection','sectionDuration','sectionDiscard'].forEach(id=>$(id).addEventListener(id==='sectionLevel'?'input':'change',buildSection));$('sectionEmpty').addEventListener('click',()=>{$('sectionLevel').value=60;buildSection();});['accuracyStart','accuracyTime','accuracyStep'].forEach(id=>$(id).addEventListener('change',buildAccuracy));$('accuracyExact').addEventListener('click',()=>{$('accuracyStart').value='axis';buildAccuracy();});document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,[contenteditable="true"]'))return;if(e.key.toLowerCase()==='r'){e.preventDefault();reset(active);}});
 buildSpace();buildSection();buildAccuracy();new ResizeObserver(redraw).observe($('panel-space'));new ResizeObserver(redraw).observe($('panel-section'));new ResizeObserver(redraw).observe($('panel-accuracy'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.addEventListener('resize',redraw);
 })();

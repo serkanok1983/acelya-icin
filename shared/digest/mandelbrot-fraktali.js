@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
-  "predict": "İlk beş adımda işaret başlangıca dönecek mi, kaçış sınırını mı aşacak?",
+  "moments": {
+    "−1": {
+      "at": 420,
+      "question": "İkinci adımda hangi eski değeri buldun? Aynı kuralı kullanırsan sıradaki iki sayı ne olur?",
+      "description": "Sıfırdan başlayan iz −1’den sonra yeniden 0’a ulaştı. Haritadaki sarı halka hâlâ −1 üzerinde."
+    },
+    "0,5": {
+      "at": 740,
+      "question": "Dördüncü noktayı 2’nin altında buldun. Karesini alıp 0,5 eklediğinde çizginin hangi tarafına geçersin?",
+      "description": "Dördüncü değer yaklaşık 1,6289. Beşinci nokta henüz işaretlenmedi. Kesikli yatay çizgi 2’yi gösteriyor."
+    }
+  },
+  "predict": "Sıfırdan başlayınca önce ne olacak? Bir sayıya geri mi döneceksin, yoksa mutlak değeri 2’den büyük bir sayı mı bulacaksın?",
   "transfer": {
     "prompt": "Bir arkadaşın “İlk iki adımda sıfıra dönmediyse sonunda kaçar” diyor. Sıfırdan başlayıp her adımda sayının karesine −2 eklediğinde bu iddiaya ne olur?",
     "answer": "İlk adımda −2, ikinci adımda 2 elde edersin. Bundan sonra 2’nin karesinden 2 çıkarmak hep 2 verir. Yörünge sıfıra dönmeden de sınırlı kalabildiği için bu örnek iddiayı çürütür."
@@ -10,18 +22,18 @@ window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Sıfırın yörüngesini izle; kaçışın neden kanıt, bekleyişin neden yalnız gözlem olduğunu anla. Bir parametre haritasından koruyan aralıklara ve karmaşık dinamiğe geç.",
-  hook: "0,25 ile 0,2501 arasında yalnız on binde bir var. Sıfırdan başlayıp her seferinde karesini aldığın sayıya bu sabiti eklersen, iki yolun ilk yüz adımı da sakin görünür. Ama yalnız biri sonsuza kadar sınırlıdır: koyu bir piksele ne kadar güvenebilirsin?",
-  bigIdea: "Mandelbrot kümesi, z₀ = 0 yörüngesini sınırlı tutan c parametrelerinin haritasıdır; sonlu bir resim, bu sonsuz zaman koşulunun yalnız hesaplanmış bir yaklaşımıdır.",
+  tagline: "Bir piksel seç ve sıfırın yörüngesini bul. İki adımda tekrarlanan bir sayıyla beşinci adımda kaçan bir sayının haritada bıraktığı izleri karşılaştır.",
+  hook: "İlk dört adımda 0,5’ten 1,63’e bile varamadın. Beşinci adım seni 2’nin ötesine götürebilir mi? Bir pikselin rengini değiştirecek hesabı sen yap.",
+  bigIdea: "Mandelbrot haritasında bir piksel seçmek, her adımda eklenecek c sayısını seçmektir. Hesap hep 0’dan başlar. Bir değerin tekrarı çevrimi, mutlak değerin 2’yi aşması kaçışı kanıtlar. Bir süre beklemekse her zaman karar vermeye yetmez.",
   story: [
-    "Gaston Julia'nın 1918 tarihli Mémoire sur l'itération des fonctions rationnelles makalesi, aynı fonksiyonu tekrar tekrar uygulamanın geometrisini araştırıyordu. Bilgisayar ekranlarından önce de soru vardı: bir başlangıç noktası dönüşümler altında nereye gider? Pierre Fatou'nun çalışmalarıyla birlikte bu araştırma, karmaşık dinamiğin temelini oluşturdu. Bugünkü renkli görüntünün arkasında yalnız bir çizim yöntemi değil, yörüngelerin davranışını ayıran bir matematik geleneği bulunur.",
-    "Mandelbrot haritası soruyu bir kat yukarı taşır. Tek bir makineye farklı başlangıçlar vermek yerine, c'yi değiştirerek farklı makineleri karşılaştırırsın. Her pikselde sıfırdan yeniden başlanır. Bir pikselin rengi, o makinedeki yörüngenin kaçışına ilişkin kısa bir rapordur. Haritadaki komşu pikseller aynı yolun ardışık durakları değildir; birbirine yakın parametrelerle kurulmuş ayrı deneylerdir.",
-    "Bu ayrım bilgisayarı çok güçlü, fakat tek başına yetersiz kılar. c = −0,75 + 0,1i için yirminci adımda kaçış görülmez, otuz üçüncüde görülür. Gerçek c = 0,2501 için bekleyiş 312 adıma uzar. Buna karşılık gerçek eksende hangi c'lerin içeride olduğunu tek tek deneyerek değil, bütün yörüngeyi içinde tutan bir aralık kurarak kanıtlayabiliriz. Laboratuvar bu yüzden bir haritayla başlayıp bir eşitsizlikle bitiyor.",
+    "Bir kâğıda 0 yaz. Altına yazacağın sayıyı bulmak için son sayının karesini al ve 1 çıkar. Sonuç −1. Şimdi aynı işlemi −1’e uygula. Yeniden 0 buldun. Kalemi bırakabilirsin. Hesabın neden tekrar edeceğini gördüğünde bir milyonuncu satırda hangi sayının yazacağını da biliyorsun.",
+    "İkinci sütuna yine 0 yaz. Bu kez kareyi aldıktan sonra 0,5 ekle. Sırayla 0,5 ve 0,75 bulursun. Sonraki iki sayı 1,0625 ve yaklaşık 1,629. Beşinci sonucu hesaplamadan önce düşün. Bir önceki sayıyı ikiye katlamadığın hâlde artış nasıl bu kadar hızlanabilir? Karesini aldığın sayının 1’i ne zaman geçtiğine bak.",
+    "Aynı deneyi düzlemdeki her piksel için tekrarladığını düşün. Yatay konum c’nin gerçek, düşey konum sanal kısmını belirler. Her hesapta farklı bir kuralı sınarsın. Gaston Julia’nın 1918’de incelediği yineleme sorusuyla Mandelbrot haritası arasındaki ayrım burada belirginleşir. Birinde kuralı sabit tutup başlangıçları, ötekinde sıfırı sabit tutup kuralları karşılaştırırsın.",
   ],
   core: [
     {
-      heading: "Parametreyi yolcuyla karıştırma",
-      body: "Bir c seçildiğinde f_c(z) = z² + c kuralı sabitlenir. Sonra z₀ = 0, z₁ = c, z₂ = c² + c diye ilerlersin. İlk sekmedeki noktalar c değerleri, ikinci sekmedekiler seçilmiş tek bir c için z değerleridir. M'ye üyelik, bütün yörüngenin bir sonlu sınır içinde kalmasıdır; tek bir değere yakınsaması şart değildir. Örneğin c = −1 için 0 ile −1 arasında gidip gelmek sınırlı kalmanın bir yoludur.",
+      heading: "Haritadaki sayı, hesapta hangi işi yapar?",
+      body: "Önce c’yi seçersin. Sonra aynı f<sub>c</sub>(z) = z² + c işlemini son elde ettiğin sayıya uygularsın. İlk üç kayıt 0, c ve c² + c olur. Haritada seçtiğin nokta yerinde durur. Sağda her adımda gördüğün z değeri değişebilir. Sıfırdan başlayan dizinin tüm elemanlarını sonlu bir diskin içine sığdırabiliyorsan o c değeri Mandelbrot kümesindedir.",
       formula: "M = {c ∈ ℂ : sup<sub>n≥0</sub> |f_cⁿ(0)| < ∞}",
       formulaNote: "Üstteki n, fonksiyonun n kez uygulanmasıdır; f_c(z)'nin n. kuvveti değildir. Başlangıç n = 0'dadır; bütün nicelikler boyutsuzdur.",
     },
@@ -51,13 +63,13 @@ window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
     },
   ],
   lab: {
-    intro: "İlk iki sekme üstteki c ve Adım sınırı N ayarlarını paylaşır. Metin kutularını değiştirdiğinde <strong>Parametreyi uygula</strong>'ya bas; hazır c düğmeleri mevcut N'yi korur. Üçüncü sekmenin gerçek c'si bağımsızdır. <strong>Haritayı sıfırla</strong> c = −0,75 + 0,1i ve N = 100'e döner; <strong>Yörüngeyi sıfırla</strong> ise c'yi koruyup yalnız incelenen adımı sıfıra alır.",
+    intro: "<strong>c = 0,5 · 4. adım</strong> düğmesiyle başla. Sonraki değeri kendin hesaplayıp <strong>Sonraki</strong> ile karşılaştır. Sonra eksi bir örneğini aç. İki yolda da n = 0 başlangıcı gösterir. Kendi c değerini yazarsan <strong>Parametreyi uygula</strong> düğmesine bas. Gerçek eksen deneyi kendi ayarını kullanır.",
     experiments: [
       {
         title: "Aynı çembere değen iki farklı gelecek",
-        predict: "c = −2 ile c = 1 yollarında |z| = 2 görülüyor. İkisini de kaçmış sayabilir miyiz?",
+        predict: "c = −2 ve c = 1 denemelerinde birer kez tam 2 uzaklığına geliyorsun. Bir adım daha attığında ikisinde de kaçış görür müsün?",
         do: "Bir nokta, bir yörünge sekmesinde c = −2 düğmesine, ardından Seçili yörüngeyi izle'ye bas. İncelenen adım n'yi 0, 1, 2, 3 yap. Haritaya dön; c = 1 seç ve aynı adımları yinele.",
-        observe: "−2 için yol 0, −2, 2, 2; kaçış yok. 1 için yol 0, 1, 2, 5; İlk kaçış / hesaplanan adım 3 / 3 olur. n = 2'deki mutlak değer 2 her iki durumda da tek başına kaçış değildir.",
+        observe: "c = −2 için 0 → −2 → 2 → 2 dizisinde 2 artık yerinde kalıyor. c = 1 içinse 0 → 1 → 2 → 5 yolunu izliyorsun. Tam 2’den sonraki adım iki yolu ayırıyor.",
         explain: "Ölçüt sıkı > işaretidir. −2 yolunun artık 2'de kalacağını doğrudan 2² − 2 = 2 ile kanıtlarsın; 1 yolunda 5'e varınca sınırsız büyüme ölçütü devreye girer.",
       },
       {
@@ -84,13 +96,13 @@ window.ACELYA_DIGEST["mandelbrot-fraktali"] = {
     ],
   },
   wow: [
-    { title: "Bir aynanın arkasında cebir var", body: "c = −0,75 + 0,1i ile eşleniği −0,75 − 0,1i aynı adımda, 33'te kaçar. Çünkü eşlenik almak toplama ve çarpmayla uyumludur: başlangıç 0 gerçek olduğundan bütün ikinci yörünge ilkinin eşleniğidir. Mutlak değerler değişmez; Mandelbrot kümesinin gerçek eksene göre simetrisi bir resim tesadüfü değildir." },
+    { title: "İki pikselin ortak saati", body: "Gerçek eksenin iki yanındaki eşlenik c değerlerini seç. Karesini alma ve ekleme işlemleri eşlenikliği korur. İki iz birbirinin yansıması olur. Her adımda sıfıra aynı uzaklıkta oldukları için kaçış olursa ikisinde de aynı adımda olur." },
     { title: "Sabit duran iki nokta aynı biçimde davranmaz", body: "c = −2 için 2² − 2 = 2 ve (−1)² − 2 = −1: iki sabit nokta vardır. Ancak 0'dan başlayan kritik yörünge 2'ye gider, −1'e değil. 'Bu kuralın sabit noktası var' demek, bütün başlangıçların ona gideceği anlamına gelmez. Bu örnek ikinci sekmede tek bir başlangıç seçmenin neden matematiksel bir karar olduğunu gösterir." },
     { title: "Bir sınırın boyutu 2 olabilir", body: "Mitsuhiro Shishikura'nın 1998'de Annals of Mathematics'te yayımlanan çalışması, Mandelbrot kümesinin sınırının Hausdorff boyutunun 2 olduğunu gösterir. Bu, sıradan düzgün bir çemberin boyutu olan 1'den farklıdır. Boyutun 2 olması sınırın bir disk olduğu veya belirli bir alana sahip olduğu anlamına gelmez; boyut, alan ve topolojik iç ayrı kavramlardır. Sayfadaki piksel resmi bu teoremi ölçmez." },
   ],
   worked: {
     title: "Bin deneme yerine bir koruyan aralık",
-    prompt: "Gerçek c = −1,5 için sıfırın yörüngesinin sınırlı olduğunu kanıtla. İlk birkaç adımın düzensiz görünmesi kanıtı bozar mı?",
+    prompt: "c = −1,5 ile ilk birkaç adımda belirgin bir çevrim göremiyorsun. Sıfırı içeren ve işlemden sonra hiçbir sayının dışına çıkamayacağı bir aralık bulabilir misin? Böyle bir aralık neyi kanıtlar?",
     steps: [
       "f(x) = x² − 1,5 yaz. Sabit nokta denklemi α² − α − 1,5 = 0 verir; pozitif kök α = (1 + √7)/2 ≈ 1,8228756555.",
       "I = [−α, α] seç. x ∈ I ise 0 ≤ x² ≤ α²; böylece −1,5 ≤ f(x) ≤ α² − 1,5 = α.",

@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lorenz-cekici2"] = {
-  "predict": "Yörünge levhadan art arda iki kez geçtiğinde hangi geçiş iz bırakacak?",
+  "moments": {
+    "Yukarı geçiş": {
+      "at": 50,
+      "question": "Düzlem üç kez kesildi. Sağda neden iki nokta var?",
+      "description": "Yaklaşık 0,302 ve 0,859 anlarında nokta düzlemi yukarı yönde geçti. Aralarındaki aşağı geçişi gri okta görüyorsun."
+    },
+    "Aşağı geçiş": {
+      "at": 50,
+      "question": "Ortadaki oku sağdaki halkayla nasıl eşleştirirsin?",
+      "description": "Seçilen tek geçiş yaklaşık 0,590 anında. Öbür iki ok yukarıyı gösteriyor. Bir zaman birimi dolduğunda nokta düzlemin üstünde."
+    }
+  },
+  "predict": "Nokta z = 27 düzleminin altından yola çıkarsa ilk geçiş hangi yönde olur? İki sayacın farkı hiç 2 olabilir mi?",
   "transfer": {
     "prompt": "Bir Lorenz yörüngesini yalnızca yukarıdan izliyorsun. Ekranda iki izin kesiştiği anda sistemin daha önceki bir duruma döndüğünü söyleyebilir misin?",
     "answer": "Yukarıdan bakınca iki noktanın yatay koordinatları aynı görünebilir. Yükseklikleri farklıysa bu noktalar faz uzayında ayrı durumlara karşılık gelir. Görüntüyü yandan inceleyerek gizlenen farkı arayabilirsin."
@@ -10,18 +22,18 @@ window.ACELYA_DIGEST["lorenz-cekici2"] = {
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Bir yörüngeyi farklı açılardan gör, yönlü kesitlerle örnekle ve adımı küçülterek hesabı sına. Faz uzayındaki görüntüyle sayısal kanıt arasındaki mesafeyi ölç.",
-  hook: "Ekrandaki iki çizgi kesişiyor. Sistem aynı duruma iki kez mi geldi, yoksa bakış açısı farklı noktaları üst üste mi düşürdü? Bir resmi anlamak için önce hangi bilgiyi sakladığını bulmak gerekir.",
-  bigIdea: "Faz uzayının izdüşümü, yönlü kesit ve adım yarılama aynı akış hakkında farklı bilgiler verir; hiçbiri tek başına sonsuz zaman davranışının kanıtı değildir.",
+  tagline: "Lorenz yörüngesini belirli bir yükseklikte yakala. Bir yöndeki geçişleri kâğıda aktarınca karmaşık bir izden hangi desenin çıktığını gör.",
+  hook: "Bir kapıya iki sayaç koydun. Biri girişleri, öbürü çıkışları sayıyor. Akşam birinde 30, diğerinde 29 yazıyor. Kapıdan geçen tek bir noktanın nerede kaldığını söyleyebilir misin?",
+  bigIdea: "Yörüngenin tamamını bir düzleme yansıttığında üst üste binen izler görürsün. Bir kesit almak için yalnızca o düzlemden seçtiğin yönde geçen noktaları sakla. Her kaydın yüksekliği aynı olduğundan geriye iki koordinatı çizmek kalır.",
   story: [
-    "Edward N. Lorenz, 1963 tarihli Deterministic Nonperiodic Flow makalesinde ısıl konveksiyonun sadeleştirilmiş bir modelinden üç diferansiyel denklem elde etti. Modelde x akışın dönmesine, y ve z sıcaklık alanının bileşenlerine karşılık gelir. Kelebeğe benzeyen çizim bu yüzden bir hava parçacığının gökyüzündeki yolu değildir: üç durum değişkeninin birlikte nasıl değiştiğini gösterir. Makalenin §5'inde denklemler, §7'sinde sayısal sonuçlar incelenir.",
-    "Lorenz'in çalışmasının çarpıcı yanı, kesin kurallarla belirlenen bir sistemde periyodik olmayan hareketi ve tahminin sınırlarını aynı soruya dönüştürmesiydi. Bu laboratuvar σ = 10, ρ = 28, β = 8/3 değerlerini sabit tutar; başlangıç olarak seçtiği (1; 1; 1), bu sayfanın deney düzenidir. Gerçek atmosferin nicel tahminini yapmıyoruz. Sorular daha küçük ve denetlenebilir: bir bakış açısı neyi örter, bir kesit hangi geçişleri toplar, hesaplanan son nokta adım küçülünce nasıl değişir?",
+    "Şeffaf bir levhayı yatay tut ve ışıklı bir noktanın levhanın iki yanında dolaştığını düşün. Üstten bakan kamera noktanın gölgesini kesintisiz çizer. Levhaya yerleştirdiğin algılayıcıysa nokta tam içinden geçtiğinde yanar. Bir de yön seçersen aşağı inen noktayı görmezden gelebilirsin. İki resmi aynı hareketten elde ettin. Hangisinden geçiş sırasını çıkarabilirsin?",
+    "Buradaki ışık üç sayı taşıyor. Edward Lorenz’in 1963’te yayımladığı modelde biri akışkanın dolaşımını, diğer ikisi sıcaklık dağılımını anlatır. Bu üç sayının her an birlikte belirlediği noktalara <strong>faz uzayında</strong> bakıyoruz. Sağda işaretlenen her yeni nokta, değişkenlerden birinin önceden seçtiğimiz değere hangi koşullarda döndüğünü söylüyor.",
     "Poincaré kesiti, sürekli hareketi belirli bir yüzeyden geçiş anlarında kaydeder. Böylece bir zaman eğrisinden bir nokta dizisine geçilir. MIT'nin dönüş haritası dersinde de kullanılan bu düşünce, salınımlardan yürüyen robotlara kadar işe yarar: her anı saklamak yerine aynı tür olaya tekrar bakarsın. Ancak hangi yüzeyi ve hangi geçiş yönünü seçtiğin, topladığın verinin anlamını belirler.",
   ],
   core: [
     {
-      heading: "Üç koordinat, tek durum",
-      body: "Durum u = (x; y; z), sistemin o andaki üç değişkenidir. F(u) ise bu durumdaki değişim hızını verir. Denklem bir sonraki noktayı doğrudan söylemez; onu zaman boyunca çözmek gerekir. Sayfa bunu klasik dördüncü mertebe Runge–Kutta, kısaca RK4 ile yapar. İlk sekmedeki kamera yalnız bu hesaplanmış veriyi döndürür; yeni bir fiziksel çözüm üretmez. Zaman kaydırıcısı da bütün izi kısaltmak yerine seçilen örneği turuncu gösterir.",
+      heading: "Geçiş anında hangi bilgi eksik?",
+      body: "(x, y, z) o anki durumu, üç türev bu durumun nasıl değiştiğini verir. Örneğin z = 27 olduğunda üçüncü denklem dz/dt = xy − 72 olur. O hâlde kâğıdındaki x ve y sayılarından bile geçişin yönünü denetleyebilirsin. Çarpım 72’yi aşıyorsa nokta yükseliyor. 72’nin altındaysa alçalıyor. Eşitlik anında tek başına bu işlem yönü söylemez.<br><br>Atölye yörüngeyi dördüncü mertebeden Runge–Kutta yöntemiyle (RK4) hesaplar. Kamera döndüğünde bu hesap sabit kalır. Zaman sürgüsüyle aynı izin başka bir anını seçebilirsin.",
       formula: "dx/dt = 10(y − x)<br>dy/dt = x(28 − z) − y<br>dz/dt = xy − (8/3)z",
       formulaNote: "x, y, z ve t boyutsuzdur. Bir görüntüdeki piksel uzaklığını metre veya saniye diye okuyamazsın.",
     },
@@ -51,13 +63,13 @@ window.ACELYA_DIGEST["lorenz-cekici2"] = {
     },
   ],
   lab: {
-    intro: "Üç sekmenin ayarları ve Sıfırla düğmeleri bağımsızdır. Hesap, bir ayarı değiştirince yenilenir; animasyon beklemek gerekmez. Faz uzayı ve kesit h = 0,005 ile yürür. Hesaba güven sekmesinde adımı sen seçersin. Aşağıdaki sayılar bu uygulamanın çift duyarlıklı hesabına aittir; özellikle uzun zaman kesit sayıları kesin matematiksel sabitler değildir.",
+    intro: "<strong>Önce zamanı sabitle, kamerayı çevir.</strong> Sonra kesitte yukarı geçişleri seç. Animasyonla aynı 20 zaman birimini kullan ve ilk geçişleri atlama. Yalnız yönü değiştirerek sayımını tekrarla.",
     experiments: [
       {
         title: "Kamera mı değişti, durum mu?",
-        predict: "x–z görünümünden x–y görünümüne geçince Seçilen (x; y; z) kartındaki sayılar değişmeli mi?",
+        predict: "Kamera x ve z’yi gösterirken seçili konumu kaydet. Aynı anda x ve y’ye bakarsan üç sayıdan hangileri değişir?",
         do: "1 · Faz uzayı sekmesinde Sıfırla'ya bas. Hesaplanan süre T = 40, Seçilen zaman t = 10,00 kalsın. Önce x–z görünümü, sonra x–y görünümü düğmesine bas; Dönme açısı ve Bakış eğimi kaydırıcılarını da değiştir. Son olarak t'yi 0 yap.",
-        observe: "t = 10'da kart (−4,903; −3,744; 24,691), hesaplanan adım sayısı 8000 gösterir. Kamera değişince bu sayılar aynı kalır; küçük izdüşümlerde de aynı durum işaretlidir. t = 0'da kart (1,000; 1,000; 1,000) olur, bütün 0–40 izi yine görünür.",
+        observe: "t = 10’da kartta (−4,903, −3,744, 24,691) değerlerini ve 8.000 hesap adımını görürsün. Kamerayı çevirdiğinde siluet değişir, karttaki üç değer yerinde kalır. Şimdi zamanı başa sar. Seçili konum (1, 1, 1) olurken 40 birimlik izin tümü görünür.",
         explain: "Kamera koordinatları çizim için dönüştürür; denklemi yeniden tanımlamaz. Zaman seçimi bir örneği işaretler, geçmişi silmez. 8000 adım, 40/0,005 hesabıdır; başlangıç örneğiyle birlikte 8001 nokta saklanır.",
       },
       {
@@ -85,8 +97,8 @@ window.ACELYA_DIGEST["lorenz-cekici2"] = {
   },
   wow: [
     {
-      title: "İki kanadın cebirsel akrabası",
-      body: "Denklemlerde x ve y'nin işaretlerini birlikte değiştir, z'yi koru. İlk iki türev de işaret değiştirir, xy ise aynı kalır. Bu yüzden (x(t); y(t); z(t)) bir çözümse (−x(t); −y(t); z(t)) de bir çözümdür. İki kanada benzeyen düzenin bir simetrisi vardır; bu, tek bir yörüngenin iki tarafta eşit süre geçirdiğini söylemez.",
+      title: "Tek geçişten bir ikincisini üret",
+      body: "İlk yukarı geçişte x ≈ 16,89 ve y ≈ 27,16. İkisinin de işaretini değiştir. Çarpım hâlâ 72’den büyük. Bulduğun nokta, başlangıcı (−1, −1, 1) olan eş yörüngenin yukarı geçişine ait. İlk yörüngenin oraya da uğrayacağını bundan çıkaramazsın.",
     },
     {
       title: "Hacim küçülürken uzaklık büyüyebilir",
@@ -99,7 +111,7 @@ window.ACELYA_DIGEST["lorenz-cekici2"] = {
   ],
   worked: {
     title: "Aynı eksende tam çözüm, Euler ve RK4",
-    prompt: "Başlangıç (0; 0; 10), β = 8/3, son zaman T = 1 ve h = 0,005 olsun. Euler'in son z değerini tam çözümle karşılaştır; RK4'ün neden çok daha küçük hata verdiğini adım çarpanından gör. Bütün nicelikler boyutsuzdur.",
+    prompt: "Adım boyunun etkisini tam çözümünü bildiğin bir örnekte ölç. (0, 0, 10) noktasından başla. β = 8/3 ve h = 0,005 için T = 1 anındaki Euler sonucunu gerçek z değeriyle karşılaştır. Adım çarpanları RK4’ün daha küçük hatasını nasıl açıklar? Tüm nicelikler boyutsuzdur.",
     steps: [
       "x = y = 0 değişmez olduğundan dz/dt = −βz kalır. Değişkenleri ayır: dz/z = −βdt. Başlangıcı kullanınca z(t) = 10 exp(−βt); z(1) ≈ 0,694834512228 çıkar.",
       "Adım sayısı N = T/h = 200. Euler'de zₖ₊₁ = (1 − βh)zₖ ve βh = 1/75. Böylece z₂₀₀ = 10(74/75)²⁰⁰ ≈ 0,682482104053 bulunur.",

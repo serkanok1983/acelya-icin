@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?">
+  <meta name="description" content="İki kütüphaneyi ortak depoya iki ayrı sırayla yerleştir. Her birinin eklediği maliyeti say, ilk gelenin avantajını ya da dezavantajını iki sıranın ortalamasıyla gider.">
   <title>Ortak Maliyeti Shapley Değeriyle Paylaşmak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
@@ -14,15 +14,16 @@
 </head>
 <body class="app-page" data-page="shapley-ile-maliyet-paylasimi">
   <main class="app-content compare-lab">
-    <header class="lesson-intro"><h1>Ortak Maliyeti Shapley Değeriyle Paylaşmak</h1><p>İki kütüphane tek bir depo kurarken ortak maliyeti katılma sırasından bağımsız nasıl paylaşabilir?</p></header>
+    <header class="lesson-intro"><h1>Ortak Maliyeti Shapley Değeriyle Paylaşmak</h1><p>İki kütüphane ayrı depolara 60 ve 40 birim ödeyecekti. Birlikte tek depo kurunca fatura küçüldü. Tasarrufu paylaşırken ilk imzayı kimin attığı önemli mi?</p></header>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Birlikte kurulum maliyeti</h2>
-      <p>A kütüphanesi tek başına 60, B tek başına 40 birime depo kurabiliyor. Ortak deponun maliyetini seç. Bir kurum ilk katılırsa kendi başına kurulum maliyetini, ikinci katılırsa ortak maliyete eklediği farkı getirir.</p>
+      <p>A tek başına 60, B ise 40 birime depo kurabiliyor. Ortak fiyatı değiştir. Önce her kütüphanenin iki ayrı sırada ne kadar maliyet eklediğini, ardından payların toplamını kontrol et.</p>
       <div class="compare-input"><label for="ayar">Birlikte kurulum maliyeti</label><input type="range" name="ayar" id="ayar" min="60" max="100" step="5" value="80"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
+      <div class="compare-input"><button type="button" class="app-btn-ghost" data-pair="80 100">Animasyondaki iki örneği karşılaştır</button></div>
       <span role="status" data-status></span>
       <p>Maliyet birimi · İki panel aynı ölçeği kullanır.</p>
       <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Maliyet birimi"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Maliyet birimi"></dl></article></div>
-      <details><summary>Hesap ve varsayımlar</summary><p>İki katılımcı için Shapley payı, iki olası giriş sırasındaki marjinal maliyetlerin aritmetik ortalamasıdır. Her sırada ek maliyetler ortak toplamı verdiğinden ortalama paylar da hiçbir kalem açıkta bırakmaz.</p><p>Burada boş koalisyonun maliyeti sıfır ve iki katılım sırası eşit ağırlıklıdır. Paylaşım kuralı kullanım yoğunluğunu, katılımcıların bütçesini veya tarafların gerçekte hangi anlaşmayı kabul edeceğini tek başına belirlemez.</p></details>
+      <details><summary>Hesap ve varsayımlar</summary><p>Bir üye ilk sırada tek başına kurulum maliyetini getirir. İkinci sırada ise ortak fiyattan öteki üyenin tek başına kurulum tutarını çıkarmak gerekir.</p><p>Her sıra için aynı ağırlığı kullanıyoruz. Bir taraf daha fazla raf kullanıyorsa ya da farklı bir anlaşma öneriyorsa bu, ayrıca tartışılacak bir paylaşım ölçütüdür.</p></details>
       <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
     </section>
   </main>
@@ -37,7 +38,7 @@
         return {
           labels: ["A’nın maliyet payı", "B’nin maliyet payı"],
           values: [a, b],
-          answer: "A ve B toplam " + f(a + b) + " birimi karşılıyor. Ayrı çalışma maliyeti 100 birim.",
+          answer: "A için (60 + " + (x - 40) + ") / 2 = " + f(a) + ". B için (40 + " + (x - 60) + ") / 2 = " + f(b) + ". Toplam " + f(a + b) + " birim.",
         };
       });
     }

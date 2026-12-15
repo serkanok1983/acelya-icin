@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?">
+  <meta name="description" content="Dört boncuğu iki renkle boya. Çeyrek turla yarım turda değişmeden kalan desenleri önce gözünle, sonra döngüleri sayarak bul.">
   <title>Dönen İki Renkli Kolyeleri Saymak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
@@ -14,15 +14,18 @@
 </head>
 <body class="app-page" data-page="donen-kolyelerde-sayma">
   <main class="app-content compare-lab">
-    <header class="lesson-intro"><h1>Dönen İki Renkli Kolyeleri Saymak</h1><p>Boncukların ilkini işaretlemediğin iki renkli bir kolyede kaç farklı diziliş kalır?</p></header>
+    <header class="lesson-intro"><h1>Dönen İki Renkli Kolyeleri Saymak</h1><p>Kolyenin tokasını çıkar. Şimdi hangi boncuğun ilk sırada olduğunu söyleyebilir misin? Dört boncuğu iki renkle boyamanın 16 yolu var. Kaçı gerçekten ayrı bir kolye?</p></header>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
-      <h2 id="deney-basligi">Kolye üzerindeki boncuk sayısı</h2>
-      <p>Bir tasarımcı iki renkte boncuk seçiyor. Her n boncuklu diziyi masada döndürebiliyor. Döndürülerek çakışan çizimler aynı kolyeyi gösteriyor. Kolyeyi ters çevirmeyi bu deneyde ayrı bir işlem sayıyoruz. Sürgü boncuk sayısını belirliyor.</p>
+      <h2 id="deney-basligi">Bir renk seçimi kaç yuvayı bağlar?</h2>
+      <p>İki renkten istediğini kullan, tek renkli desenleri de hesaba kat. Kolye masada dönebiliyor. Ters çevirme yok. Önce dört boncukta bir ve iki adımlık dönüşleri karşılaştır. Sonra boncuk sayısını değiştir.</p>
       <div class="compare-input"><label for="ayar">Kolye üzerindeki boncuk sayısı</label><input type="range" name="ayar" id="ayar" min="2" max="8" step="1" value="4"> <strong data-setting></strong><button type="button" class="app-btn" data-keep>Karşılaştırma için sabitle</button></div>
       <span role="status" data-status></span>
-      <p>Dönüşte sabit kalan diziliş sayısı · İki panel aynı ölçeği kullanır.</p>
+      <div class="compare-input"><label for="turn">Seçtiğin örnekte dönüş</label><select id="turn"></select></div>
+      <svg id="groups" role="img" viewBox="0 0 328 194" style="display:block;width:100%;max-width:28rem;margin:auto"></svg>
+      <p id="cycles" aria-live="polite"></p>
+      <p>Aynı harfi taşıyan yuvalara aynı renk gelmeli. Farklı harflere aynı rengi de seçebilirsin. Alttaki paneller, her dönüşte kaç boyamanın değişmeden kaldığını gösterir.</p>
       <div class="compare-panels"><article class="compare-panel"><h3>Sabit örnek</h3><p data-parameter></p><output></output><dl aria-label="Dönüşte sabit kalan diziliş sayısı"></dl></article><article class="compare-panel"><h3>Seçtiğin örnek</h3><p data-parameter></p><output></output><dl aria-label="Dönüşte sabit kalan diziliş sayısı"></dl></article></div>
-      <details><summary>Hesap ve varsayımlar</summary><p>Her r adımlık dönüşte kendi üstüne gelen etiketli dizileri say. Dönüş konumları OBEB(n, r) gruba ayırır; aynı gruptaki boncukların rengi eşit olmalıdır. Böylece o dönüş için 2 üzeri OBEB(n, r) diziliş sabit kalır. Sayıların ortalaması farklı kolye sayısıdır.</p><p>Bütün ham dizileri n'ye bölmek, her dizinin n farklı dönmüş görüntüsü olduğunu varsayar. Tek renkli kolye her dönüşte sabittir, düzenli yinelenen bazı desenlerin de az sayıda farklı görüntüsü vardır. Ayna görüntülerini birleştirmek istersen simetri kümesine yansımaları eklemelisin.</p></details>
+      <details><summary>Ortalamayı neden alıyoruz?</summary><p>Dört boncuğun dördü de aynı renkteyse bir tek görünüşü vardır ve dört dönüşte de sabit kalır. Bir tek sarı boncuk varsa dört farklı görünüşü vardır ve her biri yalnızca sıfır adımda sabittir. İki tasarım da sayıma dörder kez katılmış olur.</p><p>Genel olarak n boncuğu r adım döndürdüğünde döngü sayısını n ile r’nin en büyük ortak böleni verir. Her döngü için iki seçim yapabilirsin. Bütün dönüşlerdeki sabit boyama sayılarının ortalaması da farklı kolye sayısını verir.</p></details>
       <p><a href="#defter-laboratuvar">Tahminini yaz ve gözlemle karşılaştır</a></p>
     </section>
   </main>
@@ -30,7 +33,48 @@
   <script src="shared/karsilastirma-lab.js"></script>
   <script>
     {
-      const f = window.AcelyaKarsilastirma.format;
+      const count = document.querySelector("#ayar"), turn = document.querySelector("#turn");
+      function showCycles() {
+        const n = Number(count.value), r = Number(turn.value);
+        const rows = [], owner = Array(n);
+        for (let i=0; i<n; i++) {
+          if (owner[i] !== undefined) continue;
+          const row = [];
+          for (let j=i; owner[j] === undefined; j=(j+r)%n) {
+            owner[j] = rows.length;
+            row.push(j+1);
+          }
+          rows.push(row);
+        }
+        const svg = document.querySelector("#groups");
+        const letters = "ABCDEFGH";
+        const path = rows.map(row => row.concat(row[0]).join(" → ")).join(" · ");
+        const caption = `${rows.length} döngü, ${2**rows.length} sabit boyama. ${path}`;
+        const body = owner.map((group,j) => {
+          const a=j*2*Math.PI/n, x=Math.sin(a), y=-Math.cos(a);
+          return `<circle cx="${98+62*x}" cy="${97+62*y}" r="15" fill="#203e4d" stroke="#83dfcb" stroke-width="2"/>
+            <text x="${98+62*x}" y="${103+62*y}" fill="#83dfcb">${letters[group]}</text>
+            <text x="${98+85*x}" y="${102+85*y}">${j+1}</text>`;
+        }).join("");
+        svg.innerHTML = `<rect width="328" height="194" rx="10" fill="#142b39"/>
+          <circle cx="98" cy="97" r="62" fill="none" stroke="#6993a8" stroke-width="2"/>
+          <g font-family="system-ui" font-size="15" font-weight="600" fill="#f7edda" text-anchor="middle">
+          ${body}<text x="255" y="54">${rows.length} döngü</text>
+          <text x="255" y="108" font-size="29" fill="#ffc46d">${2**rows.length}</text>
+          <text x="255" y="138">sabit boyama</text></g>`;
+        svg.setAttribute("aria-label", caption);
+        document.querySelector("#cycles").textContent = caption;
+      }
+      function turns() {
+        const selected = turn.value === "" ? 1 : Number(turn.value);
+        const n = Number(count.value);
+        turn.replaceChildren(...Array.from({length:n}, (_,i) => new Option(i+" adım",i)));
+        turn.value = Math.min(n-1,selected);
+        showCycles();
+      }
+      count.addEventListener("input", turns);
+      turn.addEventListener("change", showCycles);
+      turns();
       window.AcelyaKarsilastirma.mount((x) => {
         function gcd(a, b) {
           return b ? gcd(b, a % b) : a;

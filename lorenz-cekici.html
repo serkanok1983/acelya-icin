@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lorenz Çekicisi: Kaos ve Kelebek Etkisi</title>
-  <meta name="description" content="Isıtılan bir akışkandan süzülmüş üç satırlık denklem: yörünge iki kanat arasında hiç yinelemeden gidip gelir, her hacim birim zamanda 860 bin kat küçülür, milyarda birlik fark 23 birim zamanda milyar kat büyür.">
+  <meta name="description" content="Aynı akışa yandan ve yukarıdan bak. İki başlangıç arasındaki simetrinin neden hiç bozulmadığını üç denklemde ara.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -157,7 +157,8 @@
 
 <div class="app-content">
   <h1>Lorenz Çekicisi: Kaos ve Kelebek Etkisi</h1>
-  <p class="hint">Üç denklem, içinde hiç rastlantı yok: dx/dt = σ(y − x), dy/dt = x(ρ − z) − y, dz/dt = xy − βz. Çekicide sahneyi sürükleyerek döndür ve ρ'yu değiştir; kelebek etkisinde milyarda birlik farkın büyümesinden Lyapunov üstelini ölç; haritada ardışık z tepelerini ve ρ taramasını çiz.</p>
+  <p class="hint">İki başlangıç da aynı üç denkleme uyuyor. <strong>xz</strong> görünümünde yüksekliği, <strong>xy</strong> görünümünde noktanın merkeze göre yerini izle. Kelebek etkisini araştırırken yalnız bir kopyanın başlangıcına küçük bir fark ekle.</p>
+<div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">İlk iz · x ve y pozitif</button><button type="button" class="app-btn-ghost" data-scene-example="1">Eş iz · x ve y negatif</button></div>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-cekici" data-tab="cekici" aria-selected="true" aria-controls="labPanel">Çekici</button>
@@ -251,6 +252,8 @@
           <label for="aStart"><span class="lt">Başlangıç noktası</span><output id="aStartOut" for="aStart">(0, 1, 0)</output></label>
           <select id="aStart">
             <option value="lorenz" selected>(0, 1, 0) · Lorenz 1963</option>
+            <option value="initial">(0,2; 0,4; 0,6)</option>
+            <option value="paired">(−0,2; −0,4; 0,6)</option>
             <option value="on">(10, 10, 10)</option>
             <option value="cplus">C₊'nın yanı: C₊ + (0.1, 0.1, 0.1)</option>
             <option value="uzak">(30, −30, 80) · uzaktan</option>
@@ -614,6 +617,8 @@
   const AVG_T0 = 10, AVG_BLOCK = 10, SETTLE_HOLD = 1, TWIN_TMAX = 300;
   function startPoint(key, th, P) {
     if (key === "cplus" && th.xc !== null) return [th.xc + 0.1, th.xc + 0.1, P.rho - 1 + 0.1];
+    if (key === "initial") return [0.2, 0.4, 0.6];
+    if (key === "paired") return [-0.2, -0.4, 0.6];
     if (key === "on") return [10, 10, 10];
     if (key === "uzak") return [30, -30, 80];
     return [0, 1, 0];
@@ -1017,6 +1022,8 @@
 
   const PRESETS_A = {
     klasik: { rho: 28, start: "lorenz" },
+    initial: { rho: 28, start: "initial" },
+    paired: { rho: 28, start: "paired" },
     kararli: { rho: 20, start: "lorenz" },
     orijin: { rho: 0.5, start: "lorenz" },
     gecici: { rho: 22, start: "on" },
@@ -1120,7 +1127,7 @@
   function syncA() {
     syncASigma(); syncARho(); syncABeta();
     A.ui.start.value = A.start;
-    setText(A.ui.startOut, { lorenz: "(0, 1, 0)", on: "(10, 10, 10)", cplus: "C₊ + (0.1, 0.1, 0.1)", uzak: "(30, −30, 80)" }[A.start]);
+    setText(A.ui.startOut, { initial: "(0,2; 0,4; 0,6)", paired: "(−0,2; −0,4; 0,6)", lorenz: "(0, 1, 0)", on: "(10, 10, 10)", cplus: "C₊ + (0.1, 0.1, 0.1)", uzak: "(30, −30, 80)" }[A.start]);
     A.ui.speed.value = String(A.speed);
     setText(A.ui.speedOut, `${A.speed} birim zaman/s`);
     A.ui.trail.value = String(A.trailT);
@@ -2044,6 +2051,14 @@
 
   // (a)
   document.querySelectorAll("[data-preset-a]").forEach((b) => b.addEventListener("click", () => applyPresetA(b.dataset.presetA)));
+document.querySelectorAll('[data-scene-example]').forEach(button => {
+  button.addEventListener('click', () => {
+    const second = button.dataset.sceneExample === '1';
+    $('tab-cekici').click();
+    applyPresetA(second ? 'paired' : 'initial');
+    $('vXZ').click();
+  });
+});
   A.ui.start.addEventListener("change", () => { A.start = A.ui.start.value; onParamA(); });
   A.ui.speed.addEventListener("change", () => { A.speed = Number(A.ui.speed.value); syncA(); });
   A.ui.trail.addEventListener("input", () => { A.trailT = Number(A.ui.trail.value); syncA(); });

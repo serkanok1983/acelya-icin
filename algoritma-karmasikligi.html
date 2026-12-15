@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Algoritma Karmaşıklığı ve Ölçeklenme: Sınıflar, NP ve Yaklaşık Çözümler</title>
-<meta name="description" content="Bin kat hızlı bir bilgisayar, 2ⁿ adımlık bir aramaya yalnızca on öğe ekler. Büyüme sınıfları, P ve NP, indirgeme ve kanıtlı yaklaşık çözümler: hangi problemin ölçeklendiğini sayarak gör.">
+<meta name="description" content="Bir eşyayı ekle ya da dışarıda bırak. Dört karardan beşe geçince aday sayısını izle, ardından bütün adayları saymakla bir çözümü doğrulamayı karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -63,7 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="algoritma-karmasikligi">
 <main class="app-content">
 <h1>Algoritma Karmaşıklığı ve Ölçeklenme</h1>
-<p class="hint">Hızlı bilgisayar, yavaş büyüyen algoritmayı yenemez. Bu laboratuvar büyüme sınıflarının kesiştiği noktayı hesaplar, çözümü bulmanın onu doğrulamaktan ne kadar pahalı olduğunu adım adım sayar, bir problemi ötekine dönüştürür ve kesin çözüm yetişemediğinde yaklaşık yöntemlerin ne kadar kaybettirdiğini ölçer.</p>
+<p class="hint">Animasyondaki ağacı saymak için P ve NP bölümünde 4 bit ve 5 bit düğmelerini dene. Denenen aday sayısıyla en kötü durumdaki sayıyı ayır. Büyüme sınıflarında bir makineyi hızlandırmanın bu tabloyu nasıl değiştirdiğine bak.</p>
 <div class="ak-tabs" role="tablist" aria-label="Karmaşıklık deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-growth" role="tab" aria-controls="panel-growth" aria-selected="true" tabindex="0">01 · Büyüme sınıfları</button>
 <button type="button" class="app-btn-ghost" id="tab-np" role="tab" aria-controls="panel-np" aria-selected="false" tabindex="-1">02 · P ve NP</button>
@@ -148,6 +148,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <aside class="ak-panel"><h2>Bir NP problemi seç</h2>
 <div class="ak-field"><label for="pProb">Problem</label><select id="pProb"><option value="subset">Alt küme toplamı</option><option value="sat">3-SAT</option></select></div>
 <div class="ak-field"><label for="pN">Boyut n (öğe ya da değişken)<output id="pNOut"></output></label><input id="pN" type="range" min="4" max="22" step="1" value="16"></div>
+<div class="ak-row" role="group" aria-label="Ağaçtaki iki boyut"><button type="button" class="app-btn-ghost" data-bits="4">4 bit</button><button type="button" class="app-btn-ghost" data-bits="5">5 bit</button></div>
 <div class="ak-field"><label for="pSeed">Örnek tohumu<output id="pSeedOut"></output></label><input id="pSeed" type="range" min="1" max="50" step="1" value="1"></div>
 <div class="ak-field" id="pModeField"><label for="pMode">Hedef toplam T</label><select id="pMode"><option value="planted">Gizli bir alt kümenin toplamı (çözüm var)</option><option value="random">Rastgele T (çözüm olmayabilir)</option></select></div>
 <div class="ak-field" id="pRatioField"><label for="pRatio">Tümce/değişken oranı m/n<output id="pRatioOut"></output></label><input id="pRatio" type="range" min="1" max="8" step="0.1" value="4.3"></div>
@@ -612,6 +613,9 @@ for(const e of document.querySelectorAll('.app-content input,.app-content select
 $('gPresetSort').onclick=()=>values('growth',{gA:'n2',gCA:'1',gB:'nlogn',gCB:'30',gScale:'loglog',gMax:3});
 $('gPresetExp').onclick=()=>values('growth',{gA:'exp',gCA:'1',gB:'n3',gCB:'1000',gScale:'log',gMax:2});
 $('gPresetLog').onclick=()=>values('growth',{gA:'n',gCA:'1',gB:'log',gCB:'100',gScale:'loglog',gMax:4});
+document.querySelectorAll('[data-bits]').forEach(button => {
+  button.onclick = () => values('np', { pN: Number(button.dataset.bits) });
+});
 $('pSatHard').onclick=()=>values('np',{...defaults.np,pProb:'sat',pN:14,pRatio:4.3,pSerMax:16});
 $('pSatEasy').onclick=()=>values('np',{...defaults.np,pProb:'sat',pN:14,pRatio:2,pSerMax:16});
 $('pNo').onclick=()=>values('np',{...defaults.np,pMode:'random',pSeed:3});

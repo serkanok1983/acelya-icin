@@ -73,6 +73,8 @@ Yüzdeler ilk ve ikinci koşulun gözlem anlarını gösterir. İki yüzde aynı
 
 ## On üçüncü tur önerisi
 
+[Bu 24 derste neler değişti?](ders-incelemesi-13.md)
+
 [İlk incelemedeki](ders-incelemesi.md) 500 dersin 459’u için derse özgü düzenlemeyi bitirdik. 41 ders kaldı. Sonraki 24 derste **Bir kuralı adım adım uygularken ne değişir, ne korunur?** sorusunu izleyebiliriz. Örneğin kolyeyi döndürmek boncukların komşuluğunu, bir yolu kısaltmak maliyetini, bir başlangıç değerini azıcık değiştirmek yörüngeyi nasıl etkiler?
 
 | Ders | Başlangıç sorusu |

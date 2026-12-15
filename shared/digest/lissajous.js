@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lissajous"] = {
-  "predict": "Eğri kapanana kadar yatay ve düşey işaretler kaçar tam salınım yapacak?",
+  "moments": {
+    "2 ve 3": {
+      "at": 500,
+      "question": "Kalem ilk noktaya döndü. Mavi kolun ucu şimdi hangi yöne gidiyor?",
+      "description": "Sarı kol bir tur, mavi kol bir buçuk tur attı. Mavi uç sol taraftan aşağıya geçiyor. İlk anda sağ taraftan yukarı gidiyordu. Kalem aynı noktadan ters düşey hızla geçiyor."
+    },
+    "3 ve 4": {
+      "at": 500,
+      "question": "Bu kez iki tam turu hangi kol bitirdi?",
+      "description": "Mavi kol iki tur attı. Sarı kol bir buçuk turda ilk yönünün tersine bakıyor. Kalem yatayda artık merkezin solunda."
+    }
+  },
+  "predict": "Sürenin yarısında kollardan biri tam karşıya bakacak. Sarı kol mu, mavi kol mu? Tur sayılarını kullanarak karar verebilir misin?",
   "transfer": {
     "prompt": "Bir ışık noktası yatayda ve düşeyde eşit genlikle, aynı frekansta salınıyor. İki hareket birlikte başlarken ekranda bir doğru parçası var. Birini çeyrek dönem geciktirirsen ne çizilir?",
     "answer": "Bir eksende konum en büyük değerini alırken ötekinde sıfır olur. Eşit genlikli sinüs ve kosinüsün kareleri toplamı sabit kaldığı için noktanın merkeze uzaklığı değişmez. Bir çember görürsün."
@@ -11,21 +23,21 @@ window.ACELYA_DIGEST["lissajous"] = {
   level: "Lise–Lisans",
   minutes: 35,
   tagline:
-    "İki dik salınımın çizdiği eğri, frekans oranını kenarlara değme sayısından, fazı ise elipsin kesişimi ile dönüş yönünden okutur. Yarım hertz iki saniyelik bir turdur; irrasyonel oran dikdörtgeni doldurur.",
+    "İki dönen kolun gölgeleriyle bir eğri çiz. Yarım sürede hangi kolun başa döndüğünü ve çizimin ne zaman yeniden başladığını keşfet.",
   hook:
-    "Karanlık bir odada iki diyapazonun ucundaki küçük aynalara bir ışık demeti çarpar ve perdeye bir elips düşer. Çatallardan biri ötekinden saniyede yalnız yarım salınım hızlıysa elips iki saniyede bir kendi üzerine döner. Aynı iki sesi karıştırınca kulak da iki saniyelik bir vuru duyar: eğri, frekans farkını hem gösterir hem işitilir kılar.",
+    "Kalemin yatay hareketi bir kola, düşey hareketi başka bir kola bağlı. Kalem kendi çizgisini kestiğinde iki kol da ilk yönüne dönmüş olabilir mi? Kesişme yerinde durup kontrol et.",
   bigIdea:
-    "Birbirine dik iki salınım, x = A·sin(at + δ) ve y = B·sin(bt), frekans oranı kesirliyse kapanan, irrasyonelse bir dikdörtgeni dolduran bir eğri çizer; kenarlara değme sayısı oranı, elipsin kesişimi ile dönüş yönü de fazı ele verir.",
+    "Bir kalem aynı noktadan iki ayrı yönde geçebilir. Çizimin baştan tekrarlanması için konumla birlikte hareketin yönü ve hızı da yenilenmeli. İki kolun aynı anda ilk yönlerine döndüğü anı bulmak, bu ortak süreyi bulmanın bir yolu.",
   story: [
-    "Amerikan denizcilerinin seyir kitabıyla tanınan Nathaniel Bowditch, 1815'te bambaşka bir iz yayımladı. Kalp ve dolaşım sayfasındaki fizyolog Henry Pickering Bowditch onun torunudur; ad aynı, iş ayrı. İki ayrı noktadan asılmış sarkacı aynı yıl James Dean anlatmıştı; Bowditch, topun masada tek bir salınımın çizemeyeceği eğriler bıraktığını çözdü. Top iki hareketi birden yapıyordu: biri bir doğrultuda, öteki ona dik. Eğrinin adı henüz yoktu. Kayıt şunu gösteriyordu: iki periyodik hareket tek bir resim verir ve resmin bütün karakterini iki hızın oranı belirler. On iki yıl sonra Charles Wheatstone aynı aileyi elle tutulur bir alete çevirdi. <strong>Kaleidofon</strong>, ucunda parlak bir boncuk bulunan metal bir çubuktur; çubuk iki dik doğrultuda birden titreşince boncuk, göz görüntüyü bir an tuttuğu için havada kapalı bir iz bırakır. Salon oyuncağı ile ölçüm aleti o sırada aynı masanın üzerindeydi.",
-    "Jules Antoine Lissajous 1857'te ışığı mekanik bağdan kurtardı. İki diyapazonun her birine küçük bir ayna taktı; lamba demeti önce bir aynadan, sonra ötekinden sekip perdeye düşüyordu. Çatallar dik titreşince perde, bugün <strong>Lissajous eğrisi</strong> denen izi tutuyordu: art arda gelen noktaları birleştiren, gözün kısa süreli belleğiydi. Aynı yıl Londra'daki Royal Institution'da deneyi kendi elleriyle yaptı. Çatallardan biri biraz tiz ya da pes kalınca elips dönüyor, kulağın duyduğu vurunun periyodu eğrinin bir turuna eşit çıkıyordu. Toplantının teşekkür önergesini Faraday verdi. Yöntemin gücü, frekansı tek tek saymadan oranını görmekti. Tam bir oktav duran bir şekil bırakır; küçük bir kaçış şekli ağır ağır döndürür.",
+    "Tek bir sarkaçla kum üzerine iz bırak. Bir uçtan ötekine gidip gelen ince bir çizgi görürsün. Şimdi kâğıdı da bu çizgiye dik yönde ileri geri oynat. İki hareketin hiçbiri tek başına ilmek çizmezken birlikte nasıl bir desen oluştururlar? 1815’te James Dean’in tarif ettiği çift askılı sarkacın izlerini Nathaniel Bowditch inceledi. Bugün aynı soruyu iki dönen kolun ucunu izleyerek sorabilirsin.",
+    "Jules Antoine Lissajous 1857’de ışığı mekanik bağdan kurtardı. İki diyapazonun her birine küçük bir ayna taktı; lamba demeti önce bir aynadan, sonra ötekinden sekip perdeye düşüyordu. Çatallar dik titreşince perde, bugün <strong>Lissajous eğrisi</strong> denen izi tutuyordu: art arda gelen noktaları birleştiren, gözün kısa süreli belleğiydi. Aynı yıl Londra'daki Royal Institution'da deneyi kendi elleriyle yaptı. Çatallardan biri biraz tiz ya da pes kalınca elips dönüyor, kulağın duyduğu vurunun periyodu eğrinin bir turuna eşit çıkıyordu. Toplantının teşekkür önergesini Faraday verdi. Yöntemin gücü, frekansı tek tek saymadan oranını görmekti. Tam bir oktav duran bir şekil bırakır; küçük bir kaçış şekli ağır ağır döndürür.",
     "Eğri laboratuvardan çıkınca iki hayata ayrıldı. <strong>Harmonograf</strong>, iki sarkacın bir kalemi, isteğe bağlı üçüncü sarkacın da kâğıdı taşıyan döner masayı sürdüğü çizim makinesidir. Ortaya çıkışı 19. yüzyıl ortasına konur; tek bir mucidi güvenle söylemek zordur. Victoria salonlarında oran basit bir kesre yakın ama tam eşit değilse desen yavaşça döner, eşitse yalnız küçülürdü. Yüzyıl sonra aynı iz, fosforun kısa bir an parlak kaldığı katot ışını ekranında frekans karşılaştırmanın standart yolu oldu. Avustralya yayıncısı ABC'nin 1965 logosu, grafikçi Bill Kennard'ın osiloskoptaki 1:3 eğrisinden çıkardığı bir Lissajous eğrisidir; kurum buna 25 sterlin ödemiştir. Alfred Hitchcock'un Vertigo filminde (1958) jeneriği Saul Bass tasarladı; spiralleri John Whitney, Lissajous eğrilerine dayandırarak üretti. Düzeneği bir kaynakta sarkaca, bir başkasında pantografa ya da artakalan bir nişangâha bağlanır.",
   ],
   core: [
     {
-      heading: "Ne zaman kapanır?",
+      heading: "Kalem geçti, peki çizim başa döndü mü?",
       body:
-        "Eğri iki bağımsız salınımdır. x ekseni A genliği ve a <strong>açısal frekansıyla</strong>, y ekseni B ve b ile gider; faz δ yalnız x'e eklenir. a ve b rad/s'dir: etiket «Frekans a» kalsa da çıktı «3 rad/s» yazar, t saniye, A ve B ise br denen soyut bir uzunluktur. a/b = p/q <strong>en sade oran</strong> ise nokta T = 2π·p/a = 2π·q/b sonra hem konumuna hem hızına döner. a ve b tamsayıysa bu süre 2π/obeb(a, b) olur: 3 ile 2'de obeb 1'dir, T = 2π s ≈ 6.283185 s. 1.5 ile 1 de 3:2'dir, ama T = 4π s'dir; çünkü 1.5'in paydası süreye gizlenmiştir. Oran irrasyonelse, √2 hazır deneyinde olduğu gibi, nokta başladığı duruma hiç dönmez ve kuram sütunu «∞ (a/b irrasyonel)» yazar. Kutuya yazılan her sonlu ondalık ise bir kesirdir: 1.414214, 707107:500000 demektir ve periyodu yaklaşık 3.14×10⁶ s'dir. Arama penceresi 40·2π ≈ 251.3 s'de bittiği için bu eğri ekranda kapanmamış görünür.",
+        "Sarı kolun ucunu üst kenara, mavi kolun ucunu sol kenara izdüşür. Bu iki işaretten çizdiğin dikmelerin kesişimi kalemin konumudur. Genişliği A, yüksekliği B genliği belirler. Yatay salınımın başlangıç açısı δ, iki kolun açısal hızları a ve b’dir. Hızları saniyede radyan cinsinden yazıyoruz.<br><br>Her kol tam tur attığında ilk yönüne döner. a/b oranını en sade hâliyle p/q yaz. İlk ortak dönüşte yatay kol p tur, düşey kol q tur atar. İki kolun sürelerini eşitleyince T = 2πp/a = 2πq/b elde edersin. Örneğin 2 ve 3 rad/s için süre 2π saniyedir. Yarı sürede kalem başlangıç noktasına dönse bile kolların yönlerini kontrol et.",
       formula: "x = A·sin(at + δ),   y = B·sin(bt)",
       formulaNote: "T = 2π·p/a = 2π·q/b. a ve b tamsayıysa T = 2π/obeb(a, b).",
     },
@@ -60,13 +72,13 @@ window.ACELYA_DIGEST["lissajous"] = {
   ],
   lab: {
     intro:
-      "Üç sekme var. Eğri'de Frekans a, Frekans b ve Faz δ (°) rad/s ve derece cinsindendir; hazır düğmeler 1:1, 3:2, 2:1, 5:4 ve √2 kurar. Tablo ölçüleni, kuramı ve farkı yan yana koyar. Osiloskop iki kanalı hertz ile karşılaştırır. Ses varsayılan olarak kapalıdır. Sitenin sesi kapalıyken Sesi aç düğmesine basılırsa hoparlör susar; durum satırı «Ses kapalı: sitenin ses düğmesinden açabilirsin.» der. Harmonograf ve iki boyutlu salınıcı sekmesinde Model menüsü sönümlü sarkaçları ya da yayları seçer. Rastgele çizim tohumu 1857'den başlar. Sönüm yalnız iki sarkaçta ölçülür. Yayda Sona atla, seçilen sürenin sonuna gider.",
+      "<strong>Sarı kolu bir süreliğine gözden çıkar.</strong> Mavi kolun kaç kez ilk yönüne döndüğünü say. Sonra sarıyı da izle. İki örnekte yatay fazı 20°’de tutarak yalnızca tur sayılarını değiştir. Bir sonraki denemede oranı koruyup fazı değiştir.",
     experiments: [
       {
         title: "3:2, düz ve geri dönen",
-        predict: "Varsayılan 3:2 ve 90° için periyot 2π s, dikey değme 6, yatay değme 4, kesişme 7 olmalı. 45°'de periyot aynı kalır; değmeler 3 ve 2'ye, kesişme 1'e iner.",
+        predict: "3 ve 2 rad/s hızlarını koruyup açıyı 90°’den 45°’ye getir. Kalem bir yolu geri giderek ikinci kez çizerse kaç ayrı kesişme görürsün? Ortak süre de değişir mi?",
         do: "Eğri sekmesi 3:2 · δ = 90° ile açılır. Periyot, iki değme satırı ve kendini kesme satırını oku. Sonra 3:2 · δ = 45° (geri dönen) düğmesine bas; aynı dört satırı yeniden oku.",
-        observe: "90°'de periyot 6.283185 s, kuram 6.283185 s, fark −8.9×10⁻¹⁶ s. Değmeler 6 ve 4, kuram «2p = 6» ve «2q = 4», oran «6 : 4 = 3 : 2» ve fark «eşit». Kesişme 7, kuram «2pq − p − q = 7». 45°'de periyot yine 6.283185 s. Değmeler «3 (2 değme + 2 uç × ½)» ve «2 (1 değme + 2 uç × ½)», kuram «p = 3» ve «q = 2». Kesişme satırı «Kendini kesme (açık yay)» olur, ölçülen 1, kuram «(p − 1)(q − 1)/2 = 1».",
+        observe: "İki çizimde de ortak süre yaklaşık 6,283185 saniye. 90°’de düşey kenarlara 6, yatay kenarlara 4 değme ve 7 kesişme var. 45°’de kalem aynı yayı geri izliyor. İki uç yarımşar sayıldığında değme sayıları 3 ve 2 oluyor. Yalnız bir iç kesişme kalıyor.",
         explain: "90° genel fazdır; q = 2 çift olduğu için geri dönen fazlar 45°'nin tek katlarıdır. 45°'de eğri köşeden girip kendi izinden döner. Her iç değme iki kez sayılır, iki köşe ucu yarımşar yazılır, 6 ve 4 bu yüzden 3 ve 2 olur. Açık yay tek noktada kesişir. a ≠ b olduğu için sin δ satırları «yalnız a = b iken» der.",
       },
       {
@@ -94,9 +106,9 @@ window.ACELYA_DIGEST["lissajous"] = {
   },
   wow: [
     {
-      title: "Yarım hertz, tam iki saniye",
+      title: "Yarım hertzlik farkı gözle ölç",
       body:
-        "Osiloskopta 440.000 Hz ile 440.500 Hz, tabloya 2.0000 s ve −3.1416 rad/s olarak düşer. Kuram 1/0.5 Hz = 2 s ve eğim −π rad/s'dir. Yarım hertzlik bir kaçış, ekranda iki saniyede bir tamamlanan bir turdur; f₂ tahmini bilinen 440 Hz'in üstüne bu eğimi koyunca 440.500 Hz okunur.",
+        "İki sesin frekansları 440 Hz ve 440,5 Hz olsun. Hızlı salınım bir saniyede ötekinden yarım tur fazla atar. İkinci saniyenin sonunda aradaki fark bir tam turdur. Osiloskopta kayan şeklin ilk hâline dönmesi için geçen iki saniye, kulakla ayırmakta zorlanabileceğin farkı ölçmene yeter.",
     },
     {
       title: "616 hücrede duran oran",
@@ -112,7 +124,7 @@ window.ACELYA_DIGEST["lissajous"] = {
   worked: {
     title: "3:2'yi eğriden yaya taşımak",
     prompt:
-      "Eğri sekmesinin varsayılanı a = 3 rad/s, b = 2 rad/s, δ = 90°, A = B = 1 br. Periyodu, değmeleri ve kesişmeleri bul; δ = 45° için sayıları yeniden yaz. Sonra m = 1.00 kg, kₓ = 9 N/m, k_y = 4 N/m ile aynı oranı kur. h = 0.01 s'lik hız-Verlet'in oranı neden 1.500031 yaptığını ve 200 s'de fazın kaç radyan kaydığını hesapla.",
+      "Eğriyi a = 3 rad/s, b = 2 rad/s ve A = B = 1 ile çiz. Fazı 90°’den 45°’ye getirince periyot, kenara değme ve kesişme sayıları nasıl değişir? Aynı oranı m = 1 kg, kₓ = 9 N/m, kᵧ = 4 N/m ile kur. h = 0,01 s için hız-Verlet yönteminin neden 1,500031 oranını verdiğini ve 200 saniyedeki faz kaymasını hesapla.",
     steps: [
       "p:q = 3:2. T = 2π·p/a = 2π s = 6.283185 s. obeb(3, 2) = 1 olduğu için T = 2π/obeb(a, b) aynı sayıyı verir. Sayfa her iki sütunu da 6.283185 s yazar; fark −8.9×10⁻¹⁶ s'dir.",
       "q = 2 çift olduğundan geri dönen fazlar 45°'nin tek katlarıdır. 90° genel fazdadır: dikey değme 2p = 6, yatay 2q = 4, kesişme 2·3·2 − 3 − 2 = 7. Tablo bu üçünü kuramla birebir yazar.",

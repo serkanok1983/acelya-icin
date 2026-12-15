@@ -5,79 +5,82 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?",
-  "hook": "Dört oy taşıyan bir üye, üç oy taşıyan üyeden neden her kurulda daha güçlü çıkmaz?",
-  "predict": "Karar eşiğini aşmak için A’nın katılımı kaç grupta belirleyici olacak?",
+  "tagline": "Üç kişilik bir kurulda kabul eşiğini değiştir. Her üyenin gelişiyle oylama sonucunun kaç kez döndüğünü say, sayıları Banzhaf güç payına çevir.",
+  "hook": "A’nın dört oyu, C’nin yalnız iki oyu var. Hangi kararda ikisinin de sözü aynı ağırlıkta olabilir? Önce B ve C’nin beş oyunun tek başına yetip yetmediğine bak.",
+  "predict": "A, B ile C’nin oluşturduğu gruba katıldığında sonucu değiştirecek mi? A’nın toplam kaç kritik katılımı olacak?",
   "transfer": {
     "prompt": "Bir kurulda üç üyenin oy ağırlıkları 4, 3 ve 2. Karar için 5 oy gerekiyor. Dört oyu olan üye kararları diğerlerinden daha sık değiştirebilir mi?",
     "answer": "Hiçbir üye tek başına eşiği geçemez, her ikili ise geçer. Dolayısıyla her üye, öteki iki kişiden tam biri destek verdiğinde sonucu değiştirebilir. Üçünün de ikişer kritik katılımı ve eşit Banzhaf gücü vardır."
   },
-  "bigIdea": "Banzhaf sayımı her üye için bu kritik geçişleri toplar. Normalize pay, üyenin kritik geçiş sayısını bütün üyelerin kritik geçiş toplamına böler. Oy miktarı aynı kalsa da gereken eşik değişince güç dağılımı değişebilir.",
+  "bigIdea": "Bir üye ancak kendisi yokken kabul edilmeyen öneriyi katıldığında geçiriyorsa o grupta kritiktir. Banzhaf güç payı, üyeye ait bu geçişlerin sayısını bütün üyelerin kritik geçişleri toplamına böler.",
   "story": [
-    "Bir kurulda A dört, B üç ve C iki oy taşıyor. Karar için sabit bir kabul eşiği var. Bir üyenin gücünü okumak için onun katılmadığı her koalisyonu düşün. Katılınca kaybeden bir koalisyon kazanıyorsa o katılım kritiktir.",
-    "Bu çalışma kurulun biçimsel kurallarını inceler. Kimlerin fiilen işbirliği yaptığına, toplantıya katılmadığına veya birbirinin önerisini izlediğine ilişkin veri kullanılmaz. Sayımdaki eşit durum ağırlığı gerçek siyasi tahmin değildir."
+    "Mahallede boş bir dükkânın kütüphaneye dönüşmesi oylanıyor. A dört, B üç, C iki oy taşıyor. B ile C anlaştı. Öneri için beş oy gerekiyorsa A’nın desteğini almadan karar verebiliyorlar. Kuralı bir anlığına değiştir. Kabul için artık altı oy gereksin. B ve C’nin önünde nasıl bir engel doğdu?",
+    "Önce A’yı dışarıda bırak. Geriye dört olasılık kalır. Kimse desteklemiyor, yalnız B destekliyor, yalnız C destekliyor ya da B ile C birlikte destekliyor. A her gruba dört oy getiriyor. Bazı gruplarda yetmiyor, bazılarında kararı değiştiriyor, bazılarında karar zaten çıkmış oluyor. Şimdi aynı sayımı B ve C ile tekrarla."
   ],
   "core": [
     {
-      "heading": "Koalisyon",
-      "body": "Bir öneriyi birlikte destekleyen katılımcılar kümesi. Banzhaf sayımı her üye için bu kritik geçişleri toplar. Normalize pay, üyenin kritik geçiş sayısını bütün üyelerin kritik geçiş toplamına böler. Oy miktarı aynı kalsa da gereken eşik değişince güç dağılımı değişebilir."
+      "heading": "Kritik katılımın iki koşulu",
+      "body": "Önce grubun üye gelmeden önceki oy sayısını yaz. Sayı eşikten küçük olmalı. Sonra yeni üyenin oylarını ekle. Eşiğe tam ulaşmak da geçerlidir. Altı oy gereken bir kurulda iki oydan altı oya çıkmak sonucu değiştirir."
     },
     {
-      "heading": "Kota",
-      "body": "Kararın kabul edilmesi için gereken en düşük ağırlık. En küçük ikili B + C = 5 oy taşır, en büyük tekil A ise yalnız 4 oydur. Her üye diğer iki tekil koalisyondan herhangi birine katılıp onu kazandırır."
+      "heading": "Olası grupları saymak",
+      "body": "A için B ve C’nin katılma olasılıklarını ayrı ayrı düşün. İki üyenin her biri var ya da yok. Dört kutu böyle oluşur. A bu kutuların kaçında sonucu değiştiriyorsa ham Banzhaf sayısı odur."
     },
     {
-      "heading": "Kritik katılım",
-      "body": "Kaybeden bir kümeyi kazanana dönüştüren üye eklenmesi. A ile B yalnız yedi oy taşır. Bu eşikte kazanç için üç üye de gerekir. Bu çalışma kurulun biçimsel kurallarını inceler. Kimlerin fiilen işbirliği yaptığına, toplantıya katılmadığına veya birbirinin önerisini izlediğine ilişkin veri kullanılmaz. Sayımdaki eşit durum ağırlığı gerçek siyasi tahmin değildir."
+      "heading": "Güç payı nasıl elde edilir?",
+      "body": "A üç, B bir ve C bir grupta kritikse toplam beş kritik katılım var. A’nın güç payı 3 / 5 = %60. Bu sayım her olası gruba eşit ağırlık verir. Gerçek bir toplantıda kimin kiminle oy kullanacağını ayrıca araştırman gerekir."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Kabul için gereken oy ayarını değiştirince “Kritik katılım sayısı” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Karşılaştırmayı aç</a>. Önce A satırında kararı değiştiren kutuları say. Ayarı bir oy artır, aynı satıra yeniden bak. Sonra üç üyenin güç paylarını karşılaştır.",
     "experiments": [
       {
         "title": "Kabul için gereken oy · 4 oy",
-        "predict": "Eşik dört iken A hangi boş koalisyonu tek başına kazandırabilir?",
-        "do": "“Kabul için gereken oy” ayarını 4 oy olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "A · 4 oy = 3 / B · 3 oy = 1 / C · 2 oy = 1. Toplam kritik katılım 5. A’nın normalize güç payı %60.",
-        "explain": "A’nın dördüncü oya tek adımda ulaşması ona diğer üyelerde bulunmayan bir geçiş sağlar."
+        "predict": "Dört oy gereken kurulda A tek başına karar çıkarabilir mi?",
+        "do": "Eşiği 4 yapıp bu durumu sabitle. A’nın katılabileceği dört grubu sırayla yaz.",
+        "observe": "A boş grupta, yalnız B’nin ve yalnız C’nin bulunduğu gruplarda kritik. B ile C birlikte zaten beş oy taşıyor.",
+        "explain": "A’nın üç kritik katılımı var. B ve C’nin birer katılımıyla birlikte beş ediyor. A’nın güç payı %60."
       },
       {
         "title": "Kabul için gereken oy · 5 oy",
-        "predict": "Eşik beş iken B ile C bir araya geldiğinde A gerekli midir?",
-        "do": "“Kabul için gereken oy” ayarını 5 oy olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "A · 4 oy = 2 / B · 3 oy = 2 / C · 2 oy = 2. Toplam kritik katılım 6. A’nın normalize güç payı %33,3.",
-        "explain": "Toplamları eşiğe eşit olduğu için A olmadan kazanırlar."
+        "predict": "Kabul için beş oy gerekince üyelerin farklı oy ağırlıkları sonuçta nasıl görünür?",
+        "do": "Eşiği 5’e getir. Herhangi iki üyenin toplamını ve tek tek ağırlıklarını kontrol et.",
+        "observe": "Kimse tek başına beş oya ulaşamıyor. Üç olası ikilinin tamamı ise yeterli oya sahip.",
+        "explain": "Bir kişi destek verirken ikinci olarak katılan herkes kararı değiştirir. Üç üyenin de iki kritik katılımı var."
       },
       {
         "title": "Kabul için gereken oy · 8 oy",
-        "predict": "Eşik sekiz iken en büyük ikilinin toplamı yeterli mi?",
-        "do": "“Kabul için gereken oy” ayarını 8 oy olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "A · 4 oy = 1 / B · 3 oy = 1 / C · 2 oy = 1. Toplam kritik katılım 3. A’nın normalize güç payı %33,3.",
-        "explain": "A ile B yalnız yedi oy taşır. Bu eşikte kazanç için üç üye de gerekir."
+        "predict": "Sekiz oy için üyelerden herhangi ikisi yeterli mi?",
+        "do": "Eşiği 8’e çıkar. Önce en çok oyu olan ikiliyi, sonra üçlü grubu karşılaştır.",
+        "observe": "En güçlü ikili yedi oyda kalıyor. Üç üye birlikte dokuz oya ulaşıyor.",
+        "explain": "Her üye ancak diğer ikisi birden destekliyorsa sonucu değiştiriyor. Kritik sayılar üçü için de bir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Kritik katılım",
-      "body": "Eşik dört iken A hangi boş koalisyonu tek başına kazandırabilir? A’nın dördüncü oya tek adımda ulaşması ona diğer üyelerde bulunmayan bir geçiş sağlar. Toplam kritik katılım 5. A’nın normalize güç payı %60."
+      "title": "Eşitliğin iki yolu",
+      "body": "Eşik 5’te her üye iki grupta, eşik 8’de bir grupta kritik. Güç payı iki durumda da üçte bir çıkıyor. Aynı paya farklı sayımlarla ulaşabilirsin."
     },
     {
-      "title": "Normalize güç",
-      "body": "Eşik beş iken B ile C bir araya geldiğinde A gerekli midir? Toplamları eşiğe eşit olduğu için A olmadan kazanırlar. Toplam kritik katılım 6. A’nın normalize güç payı %33,3."
+      "title": "Tek oy değişince",
+      "body": "B ve C destekliyorsa A’nın gelmesi toplamı beşten dokuza çıkarıyor. Bu geçiş eşik 5 iken kararı değiştirmez. Eşik 6 olduğunda aynı dört oy belirleyicidir."
     },
     {
-      "title": "Ağırlıklı oy",
-      "body": "Eşik sekiz iken en büyük ikilinin toplamı yeterli mi? A ile B yalnız yedi oy taşır. Bu eşikte kazanç için üç üye de gerekir. Toplam kritik katılım 3. A’nın normalize güç payı %33,3."
+      "title": "Boş grubun yeri",
+      "body": "Henüz kimse evet dememişken A’nın gelmesiyle öneri dört oy toplar. Karar eşiği dörde indiğinde boş grubu listeden çıkarmak A’nın kritik katılımlarından birini siler."
     }
   ],
   "worked": {
-    "prompt": "Eşik beş olduğunda kararın kabulü için herhangi iki üyenin birlikte oy vermesi yeterli mi?",
+    "title": "Eşik altıya çıkarsa",
+    "prompt": "A’nın dört oyuyla kararı değiştirdiği grupları bul. B ve C’nin de kritik olduğu grupları sayarak A’nın güç payını hesapla.",
     "steps": [
-      "En küçük ikili B + C = 5 oy taşır, en büyük tekil A ise yalnız 4 oydur.",
-      "Her üye diğer iki tekil koalisyondan herhangi birine katılıp onu kazandırır."
+      "A tek başına dörtte kalır. B’ye katılırsa yedi, C’ye katılırsa altı, ikisine katılırsa dokuz oy olur. Üçünde de önceki toplam altının altındadır.",
+      "B yalnız A’ya katıldığında karar değişir. C’nin iki oyu B ile beşe çıkar. A ile C zaten altı oydadır.",
+      "C için de yalnız A’nın bulunduğu grup kritiktir. A ile B zaten yedi oy taşır.",
+      "Üç sayıyı topla. 3 + 1 + 1 = 5 kritik katılım var."
     ],
-    "result": "Her birinin iki kritik katılımı vardır. A daha çok oy taşısa da normalize güçler üçte birdir."
+    "result": "A’nın payı 3 / 5 = %60. B ve C’nin payı ayrı ayrı %20."
   },
   "misconceptions": [
     {
@@ -121,34 +124,34 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
   },
   "quiz": [
     {
-      "question": "Kabul için gereken oy → 4 oy. “A · 4 oy” satırında hangi değeri bulursun?",
+      "question": "A, yalnız C’nin desteklediği öneriye katılıyor. Hangi eşik için bu katılım kritik?",
       "options": [
-        "2 kritik katılım",
-        "1 kritik katılım",
-        "3 kritik katılım"
-      ],
-      "answer": 2,
-      "explanation": "A’nın dördüncü oya tek adımda ulaşması ona diğer üyelerde bulunmayan bir geçiş sağlar. Toplam kritik katılım 5. A’nın normalize güç payı %60."
-    },
-    {
-      "question": "Ağırlıklı Oylamada Banzhaf Gücü örneğinden hangi yorum çıkarılabilir?",
-      "options": [
-        "Dört oy her eşikte üç oydan daha yüksek güç verir.",
-        "Katılan her üye kritik sayılır.",
-        "Beş kotasında herhangi iki üye yeterlidir ve üç farklı ağırlık aynı kritik sayıya sahip olur."
-      ],
-      "answer": 2,
-      "explanation": "Beş kotasında herhangi iki üye yeterlidir ve üç farklı ağırlık aynı kritik sayıya sahip olur. Bu çalışma kurulun biçimsel kurallarını inceler. Kimlerin fiilen işbirliği yaptığına, toplantıya katılmadığına veya birbirinin önerisini izlediğine ilişkin veri kullanılmaz. Sayımdaki eşit durum ağırlığı gerçek siyasi tahmin değildir."
-    },
-    {
-      "question": "Kabul için gereken oy → 8 oy. “A · 4 oy” satırında hangi değeri bulursun?",
-      "options": [
-        "1 kritik katılım",
-        "3 kritik katılım",
-        "2 kritik katılım"
+        "6 oy",
+        "7 oy",
+        "8 oy"
       ],
       "answer": 0,
-      "explanation": "A ile B yalnız yedi oy taşır. Bu eşikte kazanç için üç üye de gerekir. Toplam kritik katılım 3. A’nın normalize güç payı %33,3."
+      "explanation": "C’nin iki oyuna dört eklenince altı olur. Bu üç eşikten yalnızca altısı sağlanır."
+    },
+    {
+      "question": "Eşik beş iken A’nın B ve C’ye birlikte katılması nasıl değerlendirilir?",
+      "options": [
+        "A tek başına kazanır.",
+        "A’nın katılımı kritiktir.",
+        "Karar A gelmeden de kabul edilir."
+      ],
+      "answer": 2,
+      "explanation": "B ve C’nin toplamı beş. A geldiğinde oylar artar ama karar aynı kalır."
+    },
+    {
+      "question": "Kritik katılım sayıları 3, 1, 1 iken ilk üyenin güç payı nedir?",
+      "options": [
+        "%75",
+        "%60",
+        "%33,3"
+      ],
+      "answer": 1,
+      "explanation": "Beş kritik katılımdan üçü ilk üyeye ait. 3 / 5 = 0,60."
     }
   ],
   "next": [
@@ -175,5 +178,17 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
       "note": "Oy ağırlığını ve koalisyon içindeki kritik rolü değişen örneklerle karşılaştırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "5 oy": {
+      "at": 350,
+      "question": "A satırının son kutusunda toplam beşten dokuza çıkınca renk neden değişmedi?",
+      "description": "B ve C’nin toplamı beş. A katılmadan önce eşik tutuyor. A satırında yalnızca iki kutu sarı."
+    },
+    "6 oy": {
+      "at": 350,
+      "question": "A satırının en sağındaki kutu neden bu kez belirleyici?",
+      "description": "B ve C’nin beş oyu yeni eşikten küçük. A ile dokuz oya çıkınca üçüncü sarı kutu beliriyor."
+    }
+  }
 };

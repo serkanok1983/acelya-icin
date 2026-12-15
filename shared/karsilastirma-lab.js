@@ -139,6 +139,15 @@ window.AcelyaKarsilastirma = (() => {
       reference = Number(control.value); draw();
       note.textContent = sampleLabel(reference) + " karşılaştırma için sabitlendi.";
     });
+    // Varsa animasyondaki iki ayarı tek adımda yükle. İkinci ayar değiştirilebilir.
+    const pair = section.querySelector("[data-pair]");
+    pair?.addEventListener("click", () => {
+      const [first, second] = pair.dataset.pair.split(" ").map(Number);
+      reference = first;
+      control.value = String(second);
+      draw();
+      note.textContent = "Sabit örnek · " + sampleLabel(first) + " / Seçtiğin örnek · " + sampleLabel(second);
+    });
     if (config.curve || config.diagram) {
       new ResizeObserver(draw).observe(section);
       new MutationObserver(draw).observe(document.documentElement, { attributes:true, attributeFilter:["data-theme"] });

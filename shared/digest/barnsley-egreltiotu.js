@@ -1,27 +1,39 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["barnsley-egreltiotu"] = {
+  "moments": {
+    "Her biri %7": {
+      "at": 334,
+      "question": "İlk yüz kayıtta iki yan dalın toplamı beklediğin 14’e ne kadar yakın?",
+      "description": "Sol dalda 6, sağda 9 kayıt var. Yüz seçimden 15’i yan dallara düştü. Sap sayacı hâlâ sıfır."
+    },
+    "Her biri %15": {
+      "at": 334,
+      "question": "Aynı yüz sayıyı kullandığında iki yan dalın toplamı 30 mu oldu?",
+      "description": "Sol dalda 9, sağda 16 seçim var. Toplam 25 kayıt, beklenen sayıdan beş eksik."
+    }
+  },
   slug: "barnsley-egreltiotu",
   title: "Barnsley: Rastgele Seçimden Bir Yaprak",
   field: "Matematik",
   level: "Lise–Lisans",
   minutes: 35,
-  tagline: "Dört matrisle bir eğreltiotu çiz. Alan küçülmesini uzaklık küçülmesinden, ideal şekli ziyaret yoğunluğundan ayır; sonlu örneğin ortalamasını denklemle sınayarak ilerle.",
-  hook: "Bir noktayı her seferinde dört kuraldan biriyle taşıyorsun. Seçimler rastgele, ortaya çıkan şekil tanıdık: bir eğreltiotu. Kuralları sabit tutup seçilme olasılıklarını değiştirirsen yaprağın şekli mi, görünürlüğü mü değişir?",
-  predict: "Yüz adımda ortalama kaç noktanın yan kopyalara düşmesini beklersin?",
+  tagline: "Eğreltiotunu nokta nokta büyüt. Aynı tohumla iki seçim düzenini dene. Dallara düşen noktaları sayarak yaprağın biçimiyle yoğunluğunu karşılaştır.",
+  hook: "İki eğreltiotunu çizmek için aynı dört kuralı ve aynı rastgele sayı dizisini kullandın. Yalnızca yan dallara düşme ihtimalini artırdın. Yaprağın neresinde fark görmeyi beklersin?",
+  predict: "Yüz kayıt içinde iki yan dala toplam kaç nokta düşmesini beklersin? Sayacın bu sayıyı tam olarak göstermesi gerekir mi?",
   transfer: {
     prompt: "İki eğreltiotu çiziminde dönüşüm kuralları aynı. Birinde alt yaprağı üreten kural çok seyrek seçiliyor. Birkaç yüz noktada görünmeyen yaprağın biçimden silindiğini söyleyebilir misin?",
     answer: "Kuralın seçilme olasılığı hâlâ pozitifse ideal biçimin o bölgesi korunur. Seyrek ziyaret edilen yerlerde noktaların birikmesi daha uzun sürer. Daha çok nokta çizdirip yaprağın belirginleşip belirginleşmediğine bakabilirsin."
   },
-  bigIdea: "Dönüşümler ideal çekicinin geometrisini kurar; seçim olasılıkları bu küme üzerindeki ziyaret dağılımını, sonlu örnek ise ekranda görebildiğimiz ayrıntıları belirler.",
+  bigIdea: "Dört küçültme kuralı yaprağın olası biçimini belirler. Her birinin seçilme şansı pozitif kaldığı sürece aynı ideal şekil korunur. Ağırlıklar değiştiğinde sonlu bir çizimde hangi dalın daha sık ziyaret edildiği değişir.",
   story: [
-    "Bir yaprağın her küçük kıvrımını tek tek çizmek yerine, görüntünün bazı parçalarının nasıl küçültülüp taşındığını tarif ettiğini düşün. Michael Barnsley'nin Fractals Everywhere kitabında anlattığı eğreltiotu örneği bu fikri görünür kılar. Cleve Moler'in Numerical Computing with MATLAB kitabındaki uygulama yalnız dört afin dönüşüm kullanır. Buradaki laboratuvar aynı katsayıları kullanıyor; sap kuralını f₁ diye numaralandırıyor.",
-    "Şeklin arkasında, tek tek noktaları çizmekten daha genel bir soru var: küçük kopyalarının birleşimi yine kendisini veren bir küme var mı? John E. Hutchinson'ın 1981 tarihli Fractals and Self Similarity makalesi, kontraksiyonlardan oluşan sistemlerin değişmez kümelerini ve üzerlerindeki olasılık ölçülerini bir çerçevede inceler. Geometrinin varlığıyla, bir noktanın bu geometriyi hangi sıklıklarla ziyaret ettiği ayrı sorulardır.",
-    "Bu ayrım resme bakarken de işe yarar. On bin kayıtta belirgin görünen bir yaprakçık, yüz kayıtta görünmeyebilir. Bir köşenin koyulaşması orada daha çok alan bulunduğunu değil, daha çok noktanın aynı piksellere düştüğünü gösterebilir. Üstelik bir bitkiye benzemek, onun biyolojik büyümesini modellemek değildir: burada hücreler, besin veya ışık yok; matrisler ve olasılıklar var.",
+    "Önüne dört renk kalem koy. Bir renk sapı, biri ana gövdenin yukarısındaki büyük kopyayı, öteki ikisi yan dalları gösterecek. Her adımda bir renk seç, son noktanı o rengin kuralıyla yeni bir yere taşı ve küçük bir iz bırak. Bir sonraki adımda yalnızca bu son noktaya ihtiyacın var.",
+    "Şimdi iki çizici aynı sayı listesini okusun. Bir sayıyı yorumlamak için ikisi de 0 ile 1 arasını dört parçaya bölsün. Birincinin sol ve sağ dala ayırdığı paylar %7’şer, ikincininkiler %15’er olsun. Örneğin 0,80 ilk çizicide ana kopyayı, ikincide sol dalı seçtirir. Aynı sayı iki farklı hareket doğurdu.",
+    "İlk yüz kayıtta yan dallara 15 ve 25 nokta düştüğünü görürsün. Beklediğin 14 ve 30 ile aradaki farkı not et. On bin kayda ulaştığında bu kez sayıları toplam kayıt sayısına böl. Bir örneğin beklenen orana yakın çıkmasıyla bir sonraki örnekte tam aynı oranı garanti etmek arasında nasıl bir fark var?",
   ],
   core: [
     {
-      heading: "Bir matris, bir öteleme, yeni bir nokta",
-      body: "<strong>Afin dönüşüm</strong>, bir doğrusal dönüşüme öteleme ekler. z = (x; y) noktasına önce A matrisi uygulanır, sonra b vektörü eklenir. f₂ için x′ = 0,85x + 0,04y ve y′ = −0,04x + 0,85y + 1,6. P = (1; 2) böylece (0,93; 3,26)'ya gider. İki yeni koordinat da aynı eski x ve y ile hesaplanır; x'i güncelleyip onu y hesabına sokmak başka bir dönüşümdür.",
+      heading: "Son noktadan yeni bir kopyaya",
+      body: "Bir <strong>afin dönüşüm</strong> önce noktayı bir matrisle dönüştürür, sonra bir miktar kaydırır. Örneğin ana kopya kuralı (0, 0) noktasını (0, 1,6) konumuna taşır. Aynı kuralı bir kez daha uygularsan x = 0,04 × 1,6 = 0,064 ve y = 0,85 × 1,6 + 1,6 = 2,96 elde edersin. Her seçimin girdisi bir önceki seçimden kalan noktadır.",
       formula: "fᵢ(z) = Aᵢz + bᵢ; zₙ₊₁ = fᵢₙ(zₙ)",
       formulaNote: "iₙ, n. geçişte seçilen kuraldır. Koordinatlar, matris katsayıları ve adım sayıları boyutsuzdur; n fiziksel zaman değildir. bᵢ bir öteleme vektörüdür.",
     },
@@ -51,13 +63,13 @@ window.ACELYA_DIGEST["barnsley-egreltiotu"] = {
     },
   ],
   lab: {
-    intro: "Üç sekme kendi ayarlarını korur. Her deneyde ilgili sekmenin Sıfırla düğmesiyle başla. İlk nokta (0; 0), kayda alınmayan ilk adım sayısı 100'dür. Nokta sayısı değişince aynı tohumdan yeniden üretilir; tohum kutusundaki değişiklik için üretme veya uygulama düğmesine bas. Geçersiz tohum ve sıfır toplam ağırlık sonuçları temizler.",
+    intro: "İki düğme de karşılaştırmayı 2026 tohumuyla ve 10.000 kayıtla açar. Önce iki yanda da klasik ağırlıkları gör. Sonra %15’i seç. Soldaki yaprak aynı kalırken sağda hangi dal belirginleşiyor? İlk yüz hazırlık adımı sayaca girmez. İlk yüz kayıt, hazırlıktan sonra gelen yüz noktadır.",
     experiments: [
       {
         title: "Yüz seçimde kaybolan sap",
-        predict: "Sap kuralının olasılığı %1 ise 100 kayıtta mutlaka bir kez seçilir mi? Aynı tohumu yeniden çalıştırınca sayımlar değişir mi?",
+        predict: "Sapın yüz seçimde bir kez çıkmasını bekliyorsun. 2026 tohumuyla ilk yüz kayıtta kaç sap noktası göreceksin?",
         do: "Noktaları üret sekmesini sıfırla. Rastgele sayı tohumu 2026 kalsın; Kaydedilen nokta sayısı N'yi 100 yap. Seçim tablosunu oku. Sonra N = 10.000 seç ve Aynı tohumla üret'e iki kez bas. Son kurala göre renklendir'i aç; renkleri tablodaki son seçim sayılarıyla birlikte yorumla.",
-        observe: "N = 100 için f₁,…,f₄ sayımları 0, 85, 6, 9'dur. N = 10.000 için 107, 8.460, 690, 743 olur; f₂'nin gözlenen payı %84,60'tır. Son nokta (−0,6256; 3,6352), son kural f₂; örnek ortalaması (0,7905; 6,1044). Aynı tohumla yeniden üretmek bunları aynen tekrarlar.",
+        observe: "İlk yüz hazırlık adımından sonra gelen yüz kayıtta sayılar sırasıyla 0, 85, 6 ve 9. Bu örnekte sap görülmedi. N’yi artırınca ilk yüz kayıt yerinde kalır, arkalarına yeni noktalar eklenir.",
         explain: "Beklenen f₁ sayısı N = 100 için 1'dir; zorunlu sonuç değildir. Sonlu örnekte bir kuralın hiç seçilmemesi, ideal çekicide onun katkısının yokluğu demek değildir. N artınca aynı dizinin daha uzun bir öneki kullanılır. Bir belirli örneğin her hatasının her artışta azalacağı garantisi yoktur.",
       },
       {
@@ -86,11 +98,11 @@ window.ACELYA_DIGEST["barnsley-egreltiotu"] = {
   wow: [
     { title: "Sıfır alan, tek nokta demek değil", body: "Sap kuralı f₁(x; y) = (0; 0,16y). Birim kareyi uzunluğu 0,16 olan bir doğru parçasına indirir: alan 0, ama bütün noktalar aynı yere gitmez. Örneğin (0; 0) ile (0; 1), aralarında 0,16 uzaklık kalacak biçimde dönüşür. Determinantın sıfır olması, matrisin tamamının sıfır olması değildir." },
     { title: "Aynı seçimlerle başlangıç unutulur", body: "İki farklı başlangıca aynı kural dizisini uygula. Bütün haritaların en büyük uzaklık çarpanı r = √0,7241 ≈ 0,850940656 olduğundan, 100 adım sonra aralarındaki uzaklık en çok r¹⁰⁰ ≈ 9,77 × 10⁻⁸ katına iner. Bu, tam aritmetikte bütün seçim dizileri için bir üst sınırdır. İlk 100 adımı atmanın neden yararlı olduğunu açıklar; sonlu örneğin tam durağan dağılım olduğunu kanıtlamaz." },
-    { title: "Yüz seçim, sapı kaçırabilir", body: "İdeal bağımsız seçim modelinde p₁ = 0,01 olsun. 100 seçim boyunca f₁'in hiç seçilmeme olasılığı (1 − 0,01)¹⁰⁰ ≈ 0,3660; yani yaklaşık %36,6'dır. Bu oran, tek bir sabit tohumun 'rastgelelik miktarı' değildir. Seçimlerin bağımsız olduğu ideal deneyler topluluğuna aittir; oluşan nokta konumları ise ardışık dönüşümler nedeniyle birbirine bağlıdır." },
+    { title: "Yüz kayıtta sap nerede?", body: "Her adımda sap kuralının seçilme olasılığı %1. Bağımsız yüz seçim boyunca sapın hiç çıkmama olasılığı 0,99’un yüzüncü kuvveti, yaklaşık %36,6. Yüz seçimde ortalama bir iz beklerken tek bir denemede hiç iz görmeyebilirsin." },
   ],
   worked: {
     title: "Eşit ağırlıklı bulutun merkezini hesapla",
-    prompt: "Dört kuralın her biri pᵢ = 1/4 olasılıkla seçilsin. Durağan ziyaret dağılımının ortalaması m = (mₓ; mᵧ) nedir? Tohum 2026 ve N = 10.000 örneğiyle karşılaştır.",
+    prompt: "Dört kurala da %25 pay ver. Noktalar uzun süre çizildiğinde ortalama konumları nereye yaklaşır? Önce iki bilinmeyenli bir denklem sistemiyle m = (mₓ, mᵧ) noktasını bul. Sonra 2026 tohumuyla üretilen 10.000 kaydın ortalamasıyla karşılaştır.",
     steps: [
       "Durağanlık ve yeni kuralın mevcut noktadan bağımsız seçilmesi, m = (∑pᵢAᵢ)m + ∑pᵢbᵢ verir. Matrisleri eşit ağırlıkla topla: ∑pᵢAᵢ = [[0,225; 0,015], [0,1125; 0,3675]], ∑pᵢbᵢ = (0; 0,91). Bu katsayılar dört kuralın aritmetik ortalamalarıdır.",
       "Bileşenleri yaz: 0,775mₓ − 0,015mᵧ = 0 ve −0,1125mₓ + 0,6325mᵧ = 0,91. İlk denklemden mₓ = (3/155)mᵧ çıkar.",

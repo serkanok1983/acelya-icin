@@ -5,79 +5,81 @@ window.ACELYA_DIGEST["dogrusal-isik-karisimi"] = {
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?",
-  "hook": "Siyahla beyazın tam ortasını isteyen iki tasarımcı neden 128 ve 188 gibi farklı gri kodları bulur?",
-  "predict": "Beyazın payı aynıyken hangi pencerede daha açık bir gri göreceksin?",
+  "tagline": "Aynı beyaz payını iki yoldan tek piksele indir. Ekran kodlarını ve ışık miktarlarını ayrı ayrı karıştırıp iki griyi karşılaştır.",
+  "hook": "Dört kareden üçünü siyaha, birini beyaza boya. Hepsini tek piksele küçülttüğünde o pikselin gri kodu kaç olmalı?",
+  "predict": "Seçtiğin beyaz payında iki gri kodu nasıl sıralarsın? Hangi hesap beyazın ışığını seçtiğin oranda korur?",
   "transfer": {
     "prompt": "Bir çizimde siyah zemin üzerindeki beyaz çizgi bir pikselin dörtte birini kaplıyor. Kenarı yumuşatırken o piksele 255’in dörtte biri olan 64 kodunu vermek neden çizgiyi fazla inceltebilir?",
     "answer": "Pikselin yaydığı ışık beyazın dörtte biri olmalı. sRGB’de 64 kodu beyazın ancak yaklaşık yüzde 5’i kadar ışık verir. Dörtte bir yoğunluğu önce doğrusal ölçekte hesaplayıp sonra kodlarsan yaklaşık 137 bulursun."
   },
-  "bigIdea": "Doğrusal ışıkta beyazın yarısı ışık yoğunluğunun yarısıdır. sRGB aktarım eğrisi doğrusal olmadığı için bu yoğunluğun kodu, siyahla beyazın sayısal kod ortalamasından daha büyüktür.",
+  "bigIdea": "sRGB kodu ile ışık miktarı arasındaki ilişki eğridir. Siyahla beyazın kodlarını ortalarsan 128, ışık miktarlarını ortalayıp sonucu sRGB’ye çevirirsen 188 elde edersin. Bunlar ekrana yazılacak iki ayrı gri kodudur.",
   "story": [
-    "Bir tasarımcı geçiş şeridinin ortasını hesaplıyor. Bir yöntemde uçların sayısal sRGB kodlarını karıştırıyor. Diğerinde uçları önce ışık yoğunluğuna dönüştürüyor, karışımı yapıp yeniden ekrana uygun kodla gösteriyor.",
-    "Model akromatik siyah ve beyaz uçları, ideal sRGB aktarımını ve sekiz bitlik çıkışı kullanır. Ekran parlaklığı, ortam aydınlığı ve gözün algısal eşit aralıkları ayrı sorulardır. Bir görüntünün kenarlarını küçültürken piksel ortalamasının hangi uzayda alınacağını belirt. Yarı siyah yarı beyaz bir örneğin tek piksele inerken ürettiği iki griyi karşılaştır."
+    "Bir fotoğraftaki satranç tahtasını o kadar küçültüyorsun ki dört kare tek piksele sığıyor. İki beyaz, iki siyah kare var. Siyahın kodu 0, beyazın 255. Dördünü toplayıp dörde böldüğünde 127,5 çıkıyor. Ekrana en yakın tam sayıyı yazıyorsun. Peki bu 128, karelerin toplam ışığını aynı alanda koruyabiliyor mu?",
+    "İdeal bir sRGB ekranında 128 kodu beyazın ışığının yaklaşık beşte birine karşılık gelir. Oysa yarısı beyazla kaplı bir alanda ortalama ışık yarım olmalıydı. Bu kez siyahı sıfır, beyazı bir birim ışık olarak al. Ortalamayı bul ve eğri üzerinde yarımdan yukarı çık. Elde ettiğin kod yaklaşık 188."
   ],
   "core": [
     {
-      "heading": "sRGB",
-      "body": "Renk bileşenleri ve aktarım eğrisi tanımlı bir renk uzayı. Doğrusal ışıkta beyazın yarısı ışık yoğunluğunun yarısıdır. sRGB aktarım eğrisi doğrusal olmadığı için bu yoğunluğun kodu, siyahla beyazın sayısal kod ortalamasından daha büyüktür."
+      "heading": "sRGB’de sayı ne anlatır?",
+      "body": "Bu örnekte kırmızı, yeşil ve mavi kanallar aynı değeri alır. Bu yüzden üç sayı yerine tek bir gri koduyla konuşabiliriz. Her kanal sekiz bit olduğunda kod 0 ile 255 arasındadır. Eşit kod farkları her yerde eşit ışık farkı üretmez."
     },
     {
-      "heading": "Doğrusal ışık",
-      "body": "Sayısal değerin ışık yoğunluğuyla orantılı olduğu gösterim. Kod ortalamasında 255 ile 0’ın ortası 127,5 eder. En yakın tam sayı 128 olur. Doğrusal ışık yoğunluğu 0,5’i sRGB ile kodladığında yaklaşık 0,735 elde edilir."
+      "heading": "Işık miktarlarını toplamak",
+      "body": "Dört eş alandan birini beyaz bırakırsan o alan bir birim, öteki üçü sıfır birim ışık verir. Alan başına ortalama ışık dörtte birdir. İdeal siyah ve beyaz uçları için bu oran doğrudan beyazın alan payına eşittir."
     },
     {
-      "heading": "Aktarım eğrisi",
-      "body": "Doğrusal ışığı kod değerine dönüştüren işlev. Eğrinin uç noktaları ortaktır. Karışımın yapıldığı uzay ara değerleri belirler. Model akromatik siyah ve beyaz uçları, ideal sRGB aktarımını ve sekiz bitlik çıkışı kullanır. Ekran parlaklığı, ortam aydınlığı ve gözün algısal eşit aralıkları ayrı sorulardır."
+      "heading": "Eğriyi iki yönde okumak",
+      "body": "Işık payını biliyorsan sarı eğriye çıkıp kodu oku. Bir kodun ne kadar ışık vereceğini merak ediyorsan tersine git. Ekrandaki kodu tam sayıya yuvarladıktan sonra geri okuduğun oran, ilk hedefinden biraz farklı olabilir."
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Beyazın payı (%) ayarını değiştirince “Ekrana yazılan gri kodu” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "<a href=\"#karsilastirma\">Beyaz payını ayarla</a>. Animasyondaki üst gri kartlarda sağda, alt gri soldadır. Tam sayı koda çevrildikten sonra her iki grinin verdiği ışığı oku.",
     "experiments": [
       {
         "title": "Beyazın payı (%) · 0 %",
-        "predict": "Siyah uçta yöntemler hangi kodu paylaşır?",
-        "do": "“Beyazın payı (%)” ayarını 0 % olarak seç. Bu durumu karşılaştırma için sabitle.",
-        "observe": "sRGB kodunda ortalama = 0 / Doğrusal ışıkta ortalama = 0. Beyazın payı %0. Her iki değer de ekrana yazılacak 8 bitlik gri koddur.",
-        "explain": "Sıfır ışık ile sıfır sRGB kodu aynı uç noktayı gösterir."
+        "predict": "Beyaz hiç yoksa iki pencere arasında fark kalır mı?",
+        "do": "Beyaz payını %0’a indir. İki kodu ve ışık yüzdelerini birlikte oku.",
+        "observe": "İki kod da sıfır ve iki pencere de siyah. Hesaplar aynı uçtan başlıyor.",
+        "explain": "Siyah, kod ile ışık eksenlerinin ortak başlangıç noktasıdır."
       },
       {
         "title": "Beyazın payı (%) · 50 %",
-        "predict": "Eşit karışımda hangi yöntem daha açık bir kod üretir?",
-        "do": "“Beyazın payı (%)” ayarını 50 % olarak seç. Sabit örnekle yan yana oku.",
-        "observe": "sRGB kodunda ortalama = 128 / Doğrusal ışıkta ortalama = 188. Beyazın payı %50. Her iki değer de ekrana yazılacak 8 bitlik gri koddur.",
-        "explain": "Işıkta yarım yoğunluk, aktarım eğrisinden yeniden geçirilince yaklaşık 188 olur."
+        "predict": "%50 beyazda gösterilen iki kodun ışığı yaklaşık kaç olur?",
+        "do": "%50’yi sabitle. %25’i aç ve iki örnekte de soldaki griyi sağdakiyle karşılaştır.",
+        "observe": "Yarım payda soldaki 128 yaklaşık %21,6 ışık verir. Sağdaki 188 yaklaşık %50,3’e ulaşır.",
+        "explain": "Önce ışığı karıştırdığında geri okunan değer hedefe yaklaşır. Kodda karıştırma ara tonları koyulaştırır."
       },
       {
         "title": "Beyazın payı (%) · 100 %",
-        "predict": "Beyaz uçta farkın kapanması neyi gösterir?",
-        "do": "“Beyazın payı (%)” ayarını 100 % olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
-        "observe": "sRGB kodunda ortalama = 255 / Doğrusal ışıkta ortalama = 255. Beyazın payı %100. Her iki değer de ekrana yazılacak 8 bitlik gri koddur.",
-        "explain": "Eğrinin uç noktaları ortaktır. Karışımın yapıldığı uzay ara değerleri belirler."
+        "predict": "Tam beyaza geldiğinde iki hesap yeniden buluşur mu?",
+        "do": "%50’yi sabit tut. Sağdaki örneği %100’e kadar ilerlet.",
+        "observe": "Son noktada iki pencerenin kodu da 255, ışık karşılığı da %100.",
+        "explain": "Kod doğrusu ile ışık eğrisi iki uçta aynı noktalardan geçer. Ara tonlarda yolları ayrılır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Aktarım eğrisi",
-      "body": "Siyah uçta yöntemler hangi kodu paylaşır? Sıfır ışık ile sıfır sRGB kodu aynı uç noktayı gösterir. Beyazın payı %0. Her iki değer de ekrana yazılacak 8 bitlik gri koddur."
+      "title": "Yarının yakınında",
+      "body": "188’i ışığa geri çevirince yaklaşık %50,3 elde edersin. Aradaki küçük fark, kodu sekiz bitlik bir tam sayıya yuvarladığın için oluştu."
     },
     {
-      "title": "Gri kodu",
-      "body": "Eşit karışımda hangi yöntem daha açık bir kod üretir? Işıkta yarım yoğunluk, aktarım eğrisinden yeniden geçirilince yaklaşık 188 olur. Beyazın payı %50. Her iki değer de ekrana yazılacak 8 bitlik gri koddur."
+      "title": "Aynı griye iki yol",
+      "body": "%50 beyazı kodda karıştırmakla yaklaşık %21,6 beyazı ışıkta karıştırmak birbirine çok yakın griler verir. İki hesabın başlangıç payları farklıdır."
     },
     {
-      "title": "Ağırlık",
-      "body": "Beyaz uçta farkın kapanması neyi gösterir? Eğrinin uç noktaları ortaktır. Karışımın yapıldığı uzay ara değerleri belirler. Beyazın payı %100. Her iki değer de ekrana yazılacak 8 bitlik gri koddur."
+      "title": "Rakamlarla gözün arasındaki fark",
+      "body": "İki gri arasındaki kod farkını hesaplayabilirsin. Hangisinin sana görsel olarak tam ortada geldiği ise çevreye ve ekrana da bağlıdır."
     }
   ],
   "worked": {
-    "prompt": "Beyazın payı yarı olduğunda iki yöntemin çıktısı nedir?",
+    "prompt": "Bir beyaz ve üç siyah kare, eşit alanlarıyla tek bir gri piksele dönüşecek. İki yöntem hangi kodları verir?",
     "steps": [
-      "Kod ortalamasında 255 ile 0’ın ortası 127,5 eder. En yakın tam sayı 128 olur.",
-      "Doğrusal ışık yoğunluğu 0,5’i sRGB ile kodladığında yaklaşık 0,735 elde edilir."
+      "Kodları topla. 255 / 4 = 63,75 olduğu için kod ortalaması 64’e yuvarlanır.",
+      "Işıkları topla. 1 / 4 = 0,25 elde edersin. Bu değeri sarı eğriye taşı.",
+      "sRGB kodlaması 255 × (1,055 × 0,25^(1/2,4) − 0,055) ≈ 136,96 verir."
     ],
-    "result": "İkinci yöntem yaklaşık 188 kodu verir. Her iki sonuç da ekrana uygulanacak gri koddur."
+    "result": "İki kod 64 ve 137. İlki beyazın ışığının yaklaşık %5,1’ini, ikincisi %25’ini üretir.",
+    "title": "Dört karenin tek pikseli"
   },
   "misconceptions": [
     {
@@ -121,34 +123,34 @@ window.ACELYA_DIGEST["dogrusal-isik-karisimi"] = {
   },
   "quiz": [
     {
-      "question": "Beyazın payı (%) → 0 %. “Doğrusal ışıkta ortalama” satırında hangi değeri bulursun?",
+      "question": "Beyaz payı sıfırsa ışığı karıştırıp ekrana çevirdiğinde hangi kodu bulursun?",
       "options": [
         "188 gri kodu",
         "255 gri kodu",
         "0 gri kodu"
       ],
       "answer": 2,
-      "explanation": "Sıfır ışık ile sıfır sRGB kodu aynı uç noktayı gösterir. Beyazın payı %0. Her iki değer de ekrana yazılacak 8 bitlik gri koddur."
+      "explanation": "İki yöntem de siyah uçta 0 verir."
     },
     {
-      "question": "Griyi Işıkta ve sRGB Kodunda Karıştırmak örneğinden hangi yorum çıkarılabilir?",
+      "question": "Aynı payda iki farklı ara gri elde etmeyi ne açıklar?",
       "options": [
         "Kod ortalaması her koşulda ışık ortalamasıdır.",
         "Daha büyük kod yalnız daha çok beyaz eklendiğini gösterir.",
         "sRGB kodları doğrusal ışıkla orantılı olmadığından ara değerler ayrılabilir."
       ],
       "answer": 2,
-      "explanation": "sRGB kodları doğrusal ışıkla orantılı olmadığından ara değerler ayrılabilir. Model akromatik siyah ve beyaz uçları, ideal sRGB aktarımını ve sekiz bitlik çıkışı kullanır. Ekran parlaklığı, ortam aydınlığı ve gözün algısal eşit aralıkları ayrı sorulardır."
+      "explanation": "Koddan ışığa geçiş doğrusal olmadığı için ortalamayı hangi değerlerle aldığın sonucu değiştirir."
     },
     {
-      "question": "Beyazın payı (%) → 100 %. “Doğrusal ışıkta ortalama” satırında hangi değeri bulursun?",
+      "question": "Beyaz payı %100 olduğunda kod ortalaması ne olur?",
       "options": [
         "255 gri kodu",
         "0 gri kodu",
         "188 gri kodu"
       ],
       "answer": 0,
-      "explanation": "Eğrinin uç noktaları ortaktır. Karışımın yapıldığı uzay ara değerleri belirler. Beyazın payı %100. Her iki değer de ekrana yazılacak 8 bitlik gri koddur."
+      "explanation": "Karışıma yalnız beyaz katılıyor. Sekiz bitlik beyazın kodu 255’tir."
     }
   ],
   "next": [
@@ -175,5 +177,17 @@ window.ACELYA_DIGEST["dogrusal-isik-karisimi"] = {
       "note": "Doğrusal kanaldan sRGB koduna dönüşümün parçalı işlevini verir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "%50": {
+      "at": 500,
+      "question": "Yolun bu anında eğri ve doğru hangi kodları gösteriyor?",
+      "description": "Beyaz payı %25’e geldi. Turkuaz doğru 64, sarı eğri 137 koduna ulaşıyor."
+    },
+    "%25": {
+      "at": 500,
+      "question": "İki kodun geri verdiği ışık oranlarından hangisi seçili anın payına daha yakın?",
+      "description": "Beyaz payı %12,5. Turkuaz noktada 32, sarı noktada 99 yazıyor."
+    }
+  }
 };
