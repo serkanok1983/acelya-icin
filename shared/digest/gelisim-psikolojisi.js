@@ -10,49 +10,55 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 21,
-  "tagline": "Kesitsel ve boylamsal veriye geçiş yapın. Yapay bir ölçümde yaş, kuşak ve ölçüm koşulunun katkısını ayırın.",
+  "tagline": "İki yaş grubunun puan farkını incele. Ardından aynı insanları yirmi yıl boyunca izleyip yaş, kuşak ve ölçüm koşullarının etkisini karşılaştır.",
   "hook": "Bir görevde kırk yaşındakiler yirmi yaşındakilerden daha düşük puan aldı. Aynı kişilerin yirmi yıl önceki puanlarını bilmeden bu farkın ne kadarını yaşa bağlayabilirsin?",
-  "bigIdea": "Yaş grupları arasındaki fark, aynı kişinin zaman içinde ne kadar değiştiğini tek başına göstermez.",
+  "bigIdea": "Aynı gün iki yaş grubunu karşılaştırmakla bir grubu yaş alırken izlemek iki ayrı soruya yanıt verir.",
   "story": [
     "Gelişim psikolojisi doğum öncesinden ileri yaşa kadar bedendeki, düşünmedeki ve ilişkilerdeki değişimi inceler. Bir çocuğun yeni bir kuralı öğrenmesi, bir yetişkinin yaşam geçişine uyumu, ileri yaşta bildik bir işi başka yöntemle yapması farklı gelişim örüntüleridir.",
     "Araştırma tasarımı öğrendiğimiz şeyin sınırını çizer. Tek bir yılda farklı kuşakları ölçmek hızlı bir karşılaştırma verir. Aynı kişileri izlemek değişimi gösterir ama arada ölçüm biçimi veya katılan insanlar değişebilir. Tasarım değişince sorulan soru da değişir."
   ],
   "core": [
     {
-      "heading": "Yaş ve kuşak",
-      "body": "Aynı yaşta ölçülen iki farklı kuşak farklı dönemlerden geçmiştir. Eğitim, dil, teknolojiye erişim ve doğum koşulları fark yaratabilir. Tek yılda yaş ile doğum kuşağı birlikte değişir."
+      "heading": "Yaş, kuşak ve dönem",
+      "body": "Yaş, doğumdan bu yana geçen süredir. Aynı yıllarda doğanlar bir kuşak oluşturur. Okulda benzer yöntemlerle yetişmiş olabilirler. Dönem ise ölçümün yapıldığı zamanı anlatır. O yıl herkes için yeni bir sınav arayüzüne geçilmesi, farklı yaşları birden etkileyebilir."
     },
     {
-      "heading": "Kesitsel ve boylamsal",
-      "body": "Kesitsel düzen aynı dönemde farklı grupları ölçer. Boylamsal düzen aynı kişilerin ölçümlerine zaman ekler. İkincisi kuşak karşılaştırmasını azaltır ama alıştırma etkisi ve katılımcı kaybıyla karşılaşabilir."
+      "heading": "Bir günün kesiti",
+      "body": "2025’te, doğum günlerini kutlamış 20 ve 40 yaşındaki iki grubu karşılaştır. İlki 2005, ikincisi 1985 doğumlu. Bu kesitsel karşılaştırmada hem yaş hem de kuşak değişiyor. Puan farkının ne kadarının yaştan kaynaklandığını bu iki ortalamaya bakarak ayıramazsın."
     },
     {
-      "heading": "Gelişim kuramı ve ölçüm",
-      "body": "Kuram gözlemi örgütler. Kesikli evre açıklamaları stratejinin nitel değişimine, süreklilik açıklamaları birikimli değişime dikkat çeker. Bir görevin sözcükleri, yönergesi ve ölçme sınırı hangi örüntünün görünür olacağını etkiler."
+      "heading": "Aynı insanları yeniden bul",
+      "body": "2005 doğumluları 2025’te ölçüp aynı kişileri 2035’te ve 2045’te yeniden çağır. Bu boylamsal düzende kimin puanının ne kadar değiştiğini görebilirsin. Fakat katılımcılar artık oyunu tanıyor. Düşük puan alanlar geri dönmezse son ortalama da değişebilir.",
+      "more": "Birden çok kuşağı izlersek ne kazanırız?",
+      "further": "Aynı yaştaki farklı kuşakları karşılaştırabiliriz. Yine de yaş, ölçüm yılı ve doğum yılı birbirine bağlıdır. Örneğin herkesin doğum gününü kutladığı yıl sonunda yaş, ölçüm yılından doğum yılının çıkarılmasıyla bulunur. Üç etkinin payını ayrı ayrı hesaplamak için ek varsayımlar gerekir."
+    },
+    {
+      "heading": "Bir modelle olasılıkları dene",
+      "body": "Şimdilik her kuşakta puanın yılda 0,4 azaldığını varsay. Aynı kişilerin ortalaması on yılda 4 puan düşer. Yılda 0,2 azaldığını varsayarsan düşüş 2 puanda kalır. Bu hızları, aynı başlangıç farkıyla uyumlu farklı açıklamalar kurmak için kendimiz seçtik."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Kesitsel fark",
-        "predict": "Kuşak farkı büyütülürse aynı yaştaki kişiler mi değişir, yaşlar arası karşılaştırma mı?",
-        "do": "Araştırma düzeni olarak Kesitsel ve sıra olarak Birinci seçin. Kuşak başına başlangıç farkı'nı 0, sonra 6 puan yapın.",
-        "observe": "Son − ilk puan farkı −8'den −20 puana gider. Karşılaştırılan yaşlar aynı kalır.",
-        "explain": "Yaş etkisine iki kuşak aralığının toplam 12 puanlık başlangıç farkı eklenir."
+        "predict": "Kuşaklar arasındaki başlangıç farkı büyürse aynı yıldaki yaş gruplarının puan farkı ne olur?",
+        "do": "Kesitsel düzeni ve birinci ölçüm yılını seç. Kuşak başına başlangıç farkını önce 0, sonra 6 puana getir.",
+        "observe": "Son puandan ilkini çıkarınca önce −8, sonra −20 bulursun. Yaşlar değişmez.",
+        "explain": "Üç kuşak arasında iki aralık var. Yaştan gelen 8 puanlık düşüşe iki aralıktan toplam 12 puan eklenir."
       },
       {
         "title": "Tek kuşağı izle",
-        "predict": "Aynı kişiler yeniden ölçülünce kuşak ofseti farkı değiştirir mi?",
-        "do": "Boylamsal düzeni ve Birinci sırayı seçin. Kuşak başına başlangıç farkı'nı −8'den 8'e getirin.",
-        "observe": "Son − ilk puan farkı −8 puan kalır. Her nokta aynı kuşağa aittir.",
-        "explain": "Aynı kuşağı kendiyle karşılaştırınca başlangıç farkı çıkarma işleminde birbirini götürür."
+        "predict": "Aynı kişilerin başlangıç puanını yükseltmek yirmi yıldaki değişimi etkiler mi?",
+        "do": "Boylamsal düzeni ve üçüncü kuşağı seç. Kuşak başına başlangıç farkını 6 puandan 0’a indir.",
+        "observe": "Puanlar 92, 88, 84 iken 80, 76, 72 olur. Son puan her iki durumda da ilkinden 8 puan düşüktür.",
+        "explain": "Başlangıç düzeyi üç ölçüme de aynı miktarda eklenir. Son puandan ilkini çıkardığında bu katkı ortadan kalkar."
       },
       {
         "title": "Ortadaki ölçüm",
-        "predict": "Arada ortam değişirse başlangıç ve son farkı bunu yakalar mı?",
-        "do": "Boylamsal düzende İkinci yıldaki ölçüm farkı'nı 0'dan −10'a çekin. Veri tablosunu açın.",
-        "observe": "Takip yılı 10 olan nokta 10 puan aşağı iner. Takip yılı 0 ve 20 değişmez.",
-        "explain": "Bir dönem etkisi yalnız o dönem ölçülen örnekleri kaydırabilir. Uç değerlerin özeti ara düşüşü gizler."
+        "predict": "İkinci ölçümde ortam değişirse yalnız ilk ve son puana bakan biri bunu fark eder mi?",
+        "do": "Boylamsal düzende ikinci ölçümdeki ortam etkisini 0’dan −10’a indir. Veri tablosunu aç.",
+        "observe": "Onuncu yıldaki puan 10 düşer. Başlangıçtaki ve yirminci yıldaki puanlar değişmez.",
+        "explain": "Tek bir dönemdeki geçici düşüşü görebilmek için ara ölçüme ihtiyacın var."
       }
     ]
   },
@@ -71,14 +77,15 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
     }
   ],
   "worked": {
-    "title": "Bir puan farkını çözümle",
-    "prompt": "Modelde genç kuşak başlangıçta 92, yaşlı kuşak 72 puan alıyor. Yaş farkı 20 yıl ve yaş etkisi yılda −0,4. Ne kadar fark kuşak teriminden gelir?",
+    "title": "Aynı yirmi puana iki açıklama",
+    "prompt": "2025’teki 92 ve 72 puandan yola çık. Ölçüm koşulları sabitken modeldeki yıllık düşüşü değiştirirsen 2045’te kırk yaşına gelenlerin puanı ne olur?",
     "steps": [
-      "Yaş terimi 20 × (−0,4) = −8 puan.",
-      "Kesitsel son − ilk fark 72 − 92 = −20 puan.",
-      "Geriye −20 − (−8) = −12 puan kalır."
+      "2025’teki fark 92 − 72 = 20 puan. Henüz iki farklı grubun puanlarını karşılaştırıyorsun.",
+      "2005 doğumluları izle. Yılda 0,4 puan düşüşle yirmi yılda 8 puan kaybederler. Kırk yaşında ortalama 92 − 8 = 84 puana gelirler.",
+      "İki kuşağı kırk yaşında karşılaştır. Bu modelde 84 − 72 = 12 puanlık farkı kuşağa bağladık.",
+      "Yılda 0,2 puan düşüşle hesabı tekrarla. Gençler 92 − 4 = 88 puana gelir. Bu kez kuşak farkı 88 − 72 = 16 puan olur."
     ],
-    "result": "Yaşlı kuşağın puanı genç kuşağınkinden 20 puan düşüktür. Model bu farkın 8 puanını yaş terimine, kalan 12 puanını kuşak terimine bağlar. İki grubun aynı gün ölçülmesi, tek bir kişinin yirmi yılda kaç puan değişeceğini doğrudan göstermez."
+    "result": "İlk günün verileri iki hesapta da aynı. 2045’te 84 mü, 88 mi, bambaşka bir puan mı göreceğimizi öğrenmek için yeni bir ölçüme ihtiyacımız var."
   },
   "misconceptions": [
     {
@@ -114,7 +121,7 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
   ],
   "bridge": {
     "body": [
-      "Gelişim Psikolojisi ve Araştırma Yöntemleri derslerinde yaşı, dönemi ve kuşağı örneklem seçimiyle birlikte tartışın. Bir görevdeki puanın zaman içinde aynı şeyi ölçüp ölçmediğini sınamak da gerekir."
+      "Gelişim Psikolojisi ve Araştırma Yöntemleri derslerinde yaşı, dönemi ve kuşağı örneklem seçimiyle birlikte tartış. Bir görevdeki puanın zaman içinde aynı şeyi ölçüp ölçmediğini sınamak da gerekir."
     ],
     "topics": [
       "Yaşam boyu gelişim",
@@ -144,14 +151,14 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
       "explanation": "İki uç aynı kaldığı için fark değişmez. Çizgi veya tablo ara hareketi gösterir."
     },
     {
-      "question": "Takipte çalışmadan ayrılanlar seçiciyse ne olabilir?",
+      "question": "İlk denemede zorlananlar ikinci ölçüme daha az katılırsa hangi risk doğar?",
       "options": [
-        "Yalnız hesap hızlanır",
-        "Kuşak sayısı artar",
-        "Kalanlar farklı bir örneklem olur"
+        "Deneyim bütün katılımcılarda eşitlenir.",
+        "Kalanların hepsi daha yüksek puan alır.",
+        "Ortalama, kimse ilerlemeden de yükselebilir."
       ],
       "answer": 2,
-      "explanation": "Katılımcı kaybı performansla ilişkiliyse aynı kişiler hakkında genelleme değişebilir."
+      "explanation": "İlk ölçümde düşük puan alanların bir kısmı ayrıldığında grubun bileşimi değişir. Geri dönenlerin kendi eski puanlarına da bak."
     }
   ],
   "reasoning": [
@@ -166,12 +173,12 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
     {
       "href": "psikometri-ve-olcme.html",
       "title": "Psikometri: Güvenirlik, Geçerlik, Faktör Analizi, Madde Tepki Kuramı, Normlar",
-      "why": "Görev puanının neyi ölçtüğünü ve ölçümün tutarlılığını sorgulayın."
+      "why": "Görev puanının neyi ölçtüğünü ve ölçümün tutarlılığını sorgula."
     },
     {
       "href": "sosyal-psikoloji.html",
       "title": "Sosyal Psikoloji",
-      "why": "Araştırma düzeninin grup etkisine dair yorumu nasıl değiştirdiğini görün."
+      "why": "Araştırma düzeninin grup etkisine dair yorumu nasıl değiştirdiğini gör."
     }
   ],
   "sources": [
@@ -191,5 +198,24 @@ window.ACELYA_DIGEST["gelisim-psikolojisi"] = {
       "note": "Kesitsel ve boylamsal düzen."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "−0,4 puan": {
+      "at": 460,
+      "question": "On yıl sonra iki puan arasındaki fark değişti mi? İki grup şu an kaç yaşında?",
+      "description": "A kuşağı 30 yaşında 88 puanda, B kuşağı 50 yaşında 68 puanda. İkisi de 4 puan kaybettiği için aradaki fark hâlâ 20 puan."
+    },
+    "−0,2 puan": {
+      "at": 460,
+      "question": "İki kuşağın da ilk ölçümünü içi boş işaretlerden oku. On yılda kaçar puan değiştiler?",
+      "description": "A kuşağı 92’den 90’a, B kuşağı 72’den 70’e indi. Her biri 2 puan kaybetti. Başlangıçtaki 20 puanlık fark değişmedi."
+    }
+  },
+  "reading": {
+    "question": "Bugünün yirmi yaşındakilerini kırk yaşında ne bekliyor?",
+    "intro": "Aynı gün iki grup bir resimdeki gizli şekilleri arıyor. Yirmi yaşındakiler ortalama 92, kırk yaşındakiler 72 puan alıyor. Gençlerin yirmi yıl sonra kaç puan alacağını kestirmek için önce iki grubun nasıl yetiştiğini düşün. Biri çocukluğundan beri böyle oyunlar oynamış olabilir.",
+    "lens": "İki grubu yirmi yıl boyunca izle. Başlangıçta kırk yaşında olanlarla sonradan kırk yaşına gelenlerin puanlarını karşılaştır.",
+    "practice": "Takvimde kimin izini sürüyorsun?",
+    "takeaway": "İki grubun bugünkü puanları gençlerin ileride kaç puan alacağını söylemez. Gençleri yeniden ölçtüğünde nasıl değiştiklerini görebilir, bu değişime yaşın yanı sıra deneyim ve ölçüm koşullarının nasıl katkıda bulunduğunu araştırabilirsin."
+  }
 };

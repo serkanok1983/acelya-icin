@@ -445,38 +445,48 @@
     "Işık yandığında ödül beklentisi",
     "Işıktan sonra ödülün verildiği ve verilmediği denemeleri aynı cetvelde karşılaştır.",
     [
-      ["İpucu", "İlk beklenti 0,60. Ödül gelirse sonuç 1, gelmezse 0 sayılıyor. İki durumda da süre ve öğrenme katsayısı aynı."],
+      ["İpucu", "Beklenti 0,60’tan başlıyor. Ödül gelirse sonuç 1, gelmezse 0. Mavi çizgi ilk beklentinin yerini gösteriyor."],
       ["Sonuç", "Bu turda ödül yoktur. Gerçek sonuç ile beklenti arasındaki fark 0 − 0,60’tır."],
       ["Güncelle", "Öğrenme katsayısı 0,25 ise yeni beklenti 0,60 + 0,25 × (−0,60) = 0,45 olur."],
     ],
     (g, t) => {
-      g.rect(415, 94, 144, 178, "#66554b", gold, 3);
-      g.circle(536, 196, 5, gold);
+      const outcome = g.choice ? 1 : 0;
+      const u = g.phase(t, 0.5, 0.88);
+      const error = outcome - 0.6;
+      const delta = 0.25 * error;
+      const value = 0.6 + delta * u;
+      const number = v => v.toFixed(2).replace(".", ",");
+      const signed = v => (v < 0 ? "−" : "+") + number(Math.abs(v));
+      const cx = 116 + 568 * value, origin = 116 + 568 * 0.6;
+      const color = g.choice ? teal : red;
+      label(g, 219, 51, "Işık", 24);
+      label(g, 565, 51, t < 0.4 ? "Kapı" : g.choice ? "Ödül var" : "Ödül yok", 24);
+      for (let i = 3; i > 0 && t < .66; i--)
+        g.circle(219, 126, 37 + i * (6 + 2 * Math.sin(10*t)), "#f0b86616");
+      g.circle(219, 126, 35, t < .66 ? gold : "#435661", light, 2);
+      g.rect(508, 78, 114, 98, "#6b5647", gold, 3);
+      g.circle(606, 134, 4, gold);
       if (g.choice) {
-        const k = g.phase(t, 0.4, 0.77);
-        g.rect(419, 98, 134 * k, 169, dark);
-        g.circle(483, 213, 14 * k, gold);
+        const k = g.phase(t, 0.4, 0.53);
+        g.rect(511, 81, 108 * k, 92, dark);
+        g.circle(565, 133, 18 * k, gold);
       }
-      g.circle(247, 145, 39, t < 0.66 ? gold : "#5b6871", light, 2);
-      g.rect(193, 209, 109, 42, "#354952", blue, 2);
-      label(
-        g,
-        248,
-        238,
-        (0.6 + (g.choice ? 0.1 : -0.15) * g.phase(t, 0.5, 1)).toFixed(2).replace(".", ","),
-        24,
-      );
-      const u = g.phase(t, 0.5, 1);
-      const x = 145 + 510 * (0.6 + (g.choice ? 0.1 : -0.15) * u);
-      g.line(145, 305, 655, 305, "#5b6871", 4);
-      g.line(451, 291, 451, 319, blue, 3);
-      g.line(451, 305, x, 305, teal, 6);
-      g.circle(x, 305, 8, gold);
-      label(g, 116, 312, "0");
-      label(g, 682, 312, "1");
-      if (t < 0.4) cap(g, "Önceki beklenti  0,60");
-      else if (g.choice) cap(g, "İpucu var  •  ödül geldi");
-      else cap(g, "İpucu var  •  bu turda ödül yok");
+      if (t < .4) label(g, 400, 225, "Başlangıç beklentisi   0,60", 24);
+      else label(g, 400, 225, "Tahmin hatası    " + outcome + " − 0,60 = " + signed(error), 24, color);
+      for (let i = 0; i <= 10; i++) {
+        const x = 116 + 56.8 * i;
+        g.line(x, 282, x, 298, "#607884", 2);
+      }
+      g.line(116, 290, 684, 290, "#607884", 4);
+      g.line(origin, 271, origin, 310, blue, 3);
+      g.line(origin, 290, cx, 290, color, 7);
+      g.circle(cx, 290, 10, u ? color : gold);
+      label(g, 91, 298, "0");
+      label(g, 709, 298, "1");
+      label(g, cx, 266, number(value), 24);
+      cap(g, t < .5 ? "Beklenti   ·   0 ile 1 arasında" :
+        u < 1 ? "Beklenti, hatanın dörtte biri kadar değişiyor" :
+        "Yeni beklenti    0,60 " + signed(delta) + " = " + number(value));
     },
   );
   scenes["davraniscilik-ve-ogrenme-kuramlari"].choices = {
@@ -679,22 +689,52 @@
       ["Kesit", "İlk tarihte genç kuşağın puanı 92, kırk yaş grubunun puanı 72’dir. Arada 20 puan vardır."],
       [
         "Aynı kuşak",
-        "Modelde yılda −0,4 puanlık yaş etkisi varsayılıyor. Yirmi yıl bu koşulda −8 puana karşılık gelir.",
+        "Bu modelde puanın her yıl 0,4 azaldığını varsay. A kuşağı 40 yaşına geldiğinde puanını B’nin ilk puanıyla karşılaştır.",
       ],
       [
         "Ayrıştır",
-        "20 puanlık kesit farkının kalan 12 puanı bu basit modelde kuşak terimine düşer. Bu ayrım model varsayımlarına bağlıdır.",
+        "İki kuşağı da 40 yaşındayken okursan A’da 84, B’de 72 puan görürsün. Dönem etkisini sıfır sayan model, aradaki 12 puanı kuşağa bağlar.",
       ],
     ],
     (g, t) => {
-      for (let i = 0; i < 2; i++) {
-        let x = 205 + i * 315;
-        person(g, x, 199, i ? red : teal, 1.55);
-        rail(g, x - 76, 249, 152, 10);
-        g.circle(x - 55 + (g.choice ? 42 : 84) * t, 249, 8, i ? red : teal);
-        label(g, x, 293, ((i ? 72 : 92) - (g.choice ? 4 : 8) * t).toFixed(0) + " puan");
+      // Her iki satırda aynı yatay konum aynı yaşı gösterir.
+      const change = g.choice ? 4 : 8;
+      const elapsed = g.phase(t, 0.14, 0.78);
+      const end = g.phase(t, 0.78, 0.90);
+      const gap = 20 - change;
+      const pointX = age => 150 + (age - 20) * 12.5;
+      const middle = pointX(40);
+      for (const age of [20, 30, 40, 50, 60]) {
+        const x = pointX(age);
+        if (age === 40) g.rect(x - 35, 62, 70, 248, "#243946");
+        g.line(x, 62, x, 310, age === 40 ? gold : "#344a55", age === 40 ? 2 : 1);
+        label(g, x, 45, age + " yaş", age === 40 ? 23 : 19, age === 40 ? gold : light);
       }
-      cap(g, "Aynı iki kuşağı modelde yirmi yıl ilerlet.");
+      [92, 72].forEach((score, row) => {
+        const y = row ? 237 : 126;
+        const from = pointX(row ? 40 : 20);
+        const now = from + elapsed * 250;
+        const color = row ? red : teal;
+        label(g, 70, y + 7, row ? "B" : "A", 27, color);
+        g.line(137, y, 666, y, "#415665", 3);
+        g.line(from, y, now, y, color, 7);
+        g.circle(from, y, 9, dark, color, 4);
+        if (elapsed > 0.28) label(g, from, y + 43, score + " puan", 20, color);
+        g.circle(now, y, 13, color, dark, 3);
+        label(g, now, y - 22, Math.round(score - change * elapsed) + " puan", 23);
+      });
+      if (end) {
+        g.line(421, 126, 441, 126, gold, 3);
+        g.line(441, 126, 441, 126 + 111 * end, gold, 3);
+        if (end === 1) {
+          g.line(421, 237, 441, 237, gold, 3);
+          label(g, 554, 176, "40 yaşta fark", 18, gold);
+          label(g, 554, 200, gap + " puan", 22, gold);
+        }
+      }
+      if (t < 0.14) cap(g, "Aynı yıl ölçülen iki kuşak   ·   92 − 72 = 20 puan");
+      else if (end < 1) cap(g, "Geçen süre   " + Math.round(elapsed * 20) + " yıl   ·   Her iki kuşağı da izle");
+      else cap(g, "Modelde 20 puan   =   yaş " + change + "   +   kuşak " + gap);
     },
   );
   scenes["gelisim-psikolojisi"].choices = {
@@ -702,14 +742,14 @@
     options: ["−0,4 puan", "−0,2 puan"],
     results: [
       "Yirmi yıldaki −8 puan yaş etkisi varsayılırsa 20 puanlık kesit farkının 12 puanı kuşak terimine kalır.",
-      "Gözlenen 20 puanlık kesit farkının bu modelde 4 puanı yaşa, 16 puanı kuşağa bağlanır.",
+      "40 yaşında A’nın puanı 88, B’nin puanı 72. Dönem etkisini sıfır sayan bu model, başlangıçtaki 20 puanın 4’ünü yaşa, 16’sını kuşağa bağlar.",
     ],
     captions: [
       null,
       [
         "İki kuşağın başlangıç puanları yine 92 ve 72.",
-        "Yirmi yıl boyunca yılda −0,2 puanlık yaş etkisi varsay. Puanlar 88 ve 68 olur.",
-        "Gözlenen 20 puanlık kesit farkının bu modelde 4 puanı yaşa, 16 puanı kuşağa bağlanır.",
+        "Her yıl 0,2 puan kaybedildiğini varsay. A kuşağı 40 yaşına geldiğinde puanını B’nin o yaştaki puanıyla karşılaştır.",
+        "40 yaşında A’nın puanı 88, B’nin puanı 72. Dönem etkisini sıfır sayan bu model, başlangıçtaki 20 puanın 4’ünü yaşa, 16’sını kuşağa bağlar.",
       ],
     ],
   };
@@ -1090,28 +1130,39 @@
     "Her grupta yirmi kişi var. İlk görevden sonra kaç kişinin çalışmaya devam ettiğini say.",
     [
       ["Başlangıç", "Her grupta yirmi katılımcı var. Bir grubun görev seçmesine izin veriliyor."],
-      ["Devam", "Seçim grubunda 12 kişi, görevi atanmış grupta 7 kişi çalışmayı sürdürüyor."],
+      ["Devam", "Sırayla beliren işaretlere bak. Turkuaz çizgi, o kişinin görevi sürdürdüğünü gösteriyor. Hangi grupta sayım daha erken durdu?"],
       [
         "Fark",
         "%60 ile %35 arasındaki fark 25 yüzde puanıdır. Bu tek örnek kişinin neden devam ettiğini açıklamaz.",
       ],
     ],
     (g, t) => {
-      [12, g.choice ? 12 : 7].forEach((n, i) => {
-        let x = 97 + i * 371;
+      const counts = [12, g.choice ? 12 : 7];
+      const finished = t >= 0.80;
+      g.line(400, 64, 400, 298, "#39515b", 2);
+      counts.forEach((n, group) => {
+        const x = 215 + 370 * group;
+        label(g, x, 52, group ? "Görev atandı" : "Seçme hakkı", 24);
+        let kept = 0;
         for (let j = 0; j < 20; j++) {
-          let d = g.phase(t, 0.13 + j * 0.016, 0.59 + j * 0.016);
-          person(
-            g,
-            x + (j % 5) * 54 + (j >= n ? 15 * d : 0),
-            147 + Math.floor(j / 5) * 42,
-            j < n ? teal : "#53636c",
-            0.57,
-          );
+          const q = g.phase(t, 0.14 + j * 0.028, 0.26 + j * 0.028);
+          const stayed = j < n;
+          const cx = x + (j % 5 - 2) * 57;
+          const y = 111 + Math.floor(j / 5) * 47;
+          const shift = (stayed ? -6 : 6) * q;
+          g.ctx.save();
+          g.ctx.globalAlpha = stayed ? 1 : 1 - 0.68 * q;
+          person(g, cx, y + shift, q < 0.5 ? "#8395a1" : stayed ? teal : "#53636c", .6);
+          g.ctx.restore();
+          if (q >= .5 && stayed) {
+            kept++;
+            g.line(cx - 10, y + 1, cx + 10, y + 1, teal, 3);
+          }
         }
-        label(g, x + 108, 303, i ? "Görev atandı" : "Seçme hakkı");
+        label(g, x, 318, t < .14 ? "20 kişi" : kept + " / 20" + (finished ? "   ·   %" + (5 * n) : ""), 25, finished ? teal : light);
       });
-      cap(g, "Renkli kişiler görevi sürdürenlerdir.");
+      if (!finished) cap(g, t < .14 ? "İki grupta da 20 kişi var" : "Altı çizilen kişiler çalışmaya devam etti");
+      else cap(g, "Devam oranları arasındaki fark   " + 5 * (counts[0] - counts[1]) + " yüzde puan");
     },
   );
   scenes["motivasyon-ve-duygu-kuramlari"].choices = {
@@ -1125,7 +1176,7 @@
       null,
       [
         "İki grubun da yirmi üyesi var.",
-        "İkinci kayıt, görevi atanmış grupta on iki kişinin devam ettiğini gösteriyor.",
+        "Her kişinin altına bak. Çalışmayı sürdürenlerin altında turkuaz bir çizgi beliriyor. İki gruptaki çizgileri say.",
         "İki grupta da 12/20 = %60 devam var. Bu örnekte oran farkı sıfırdır.",
       ],
     ],
@@ -1555,12 +1606,12 @@
   };
   add(
     "sosyal-psikoloji",
-    "Yüz denemede kim daha başarılı?",
-    "İki ekip de yüz görev üstleniyor. Başarı oranlarını karşılaştırmadan önce her ekibe kaç kolay görev düştüğüne bak.",
+    "Kim daha sık yardım ediyor?",
+    "İki grupta da yüz kez yardım istendi. Grupların kaç kez kolay, kaç kez zor bir görevle karşılaştığına bak.",
     [
-      ["Dağılım", "Her nokta bir görevi gösteriyor. A ekibine seksen kolay, yirmi zor görev düşüyor. B ekibinde bu sayılar yer değiştiriyor."],
-      ["Başarı oranı", "Dolu noktalar başarıları gösteriyor. Kolay görevlerde A ekibi 80’de 72, B ekibi 20’de 19 başarı elde ediyor. Yüzdeye çevirince hangi ekip önde?"],
-      ["Zor görevler", "Zor görevlerde A ekibi 20’de 4, B ekibi 80’de 24 başarı elde etti. Şimdi her iki görev türünde de önde olan ekibin genel toplamda önde kalıp kalmayacağını düşün."],
+      ["Dağılım", "Her nokta bir yardım isteği. A grubunda 80 istek kolay, 20 istek zor. B grubunda bu sayılar yer değiştiriyor."],
+      ["Kolay görevler", "Dolu noktalar yardım edilen durumları gösteriyor. Kolay görevlerde A grubu 80 isteğin 72’sine, B grubu 20 isteğin 19’una karşılık verdi. Hangisinin oranı daha yüksek?"],
+      ["Zor görevler", "Zor görevlerde A grubu 20 isteğin 4’ünde, B grubu 80 isteğin 24’ünde yardım etti. İki görev türünde de önde olan grup toplamda da önde kalır mı?"],
     ],
     (g, t) => {
       const merge = g.choice ? g.phase(t, 0.65, 0.91) : 0;
@@ -1574,7 +1625,7 @@
       label(g, 366, 42, "Zor", 21);
       g.circle(464, 35, 8, light);
       g.circle(487, 35, 8, null, light, 2);
-      label(g, 612, 42, "Dolu nokta = başarı", 20);
+      label(g, 612, 42, "Dolu nokta = yardım", 20);
       results.forEach(([easyN, easyK, hardK], row) => {
         const y = row ? 215 : 73;
         label(g, 66, y + 50, row ? "B" : "A", 32);
@@ -1598,20 +1649,20 @@
           label(g, 415, y + 107, total + "/100   %" + total, 23);
         }
       });
-      cap(g, merge > 0 ? "İki görev türü birlikte" : "Her ekip 100 görev üstleniyor");
+      cap(g, merge > 0 ? "İki görev türü birlikte" : "Her gruptan 100 kez yardım istendi");
     },
     ["Görevleri ayır", "Toplamı birleştir"],
     [
-      "Kolay görevde B’nin %95’i A’nın %90’ını geçiyor. Zor görevde de B’nin %30’u A’nın %20’sini geçiyor.",
-      "Görevler birleştirilince A 100’de 76, B 100’de 43 başarıya ulaşıyor. A’nın kolay görevlerde daha çok gözlemi olması toplamdaki sıralamayı tersine çeviriyor.",
+      "B grubunun yardım oranı kolay görevlerde %95, A’nınki %90. Zor görevlerde de B grubu %30 ile A’nın %20’lik oranını geçiyor.",
+      "Yüz isteğin A grubunda 76’sı, B grubunda 43’ü karşılık buldu. A’ya daha çok kolay görev düşmesi toplamda sıralamayı tersine çeviriyor.",
     ],
   );
   scenes["sosyal-psikoloji"].choices.captions = [
     null,
     [
-      "Üstteki yüz nokta A ekibine, alttaki yüz nokta B ekibine ait. Her ekipte turkuazla gösterilen kolay görevleri say.",
-      "A ekibi kolay görevlerin 72’sinde, zor görevlerin 4’ünde başarılı. B ekibinin başarı sayıları sırasıyla 19 ve 24. İki ekibin toplamlarını tahmin et.",
-      "Görevler birleşince A ekibi 76, B ekibi 43 başarıya ulaşıyor. A ekibinin payına daha çok kolay görev düştüğünü turkuaz noktalardan görebilirsin.",
+      "Üstteki yüz yardım isteği A grubuna, alttaki yüz istek B grubuna yöneltildi. Turkuazla gösterilen kolay görevleri say.",
+      "A grubu kolay görevlerin 72’sinde, zor görevlerin 4’ünde yardım etti. B grubu için bu sayılar 19 ve 24. Toplamda hangi grup daha sık yardım etti?",
+      "Görevleri birleştirince A grubunda 76, B grubunda 43 yardım kaydı görüyorsun. Turkuaz noktalar, A grubuna ne kadar çok kolay görev düştüğünü gösteriyor.",
     ],
   ];
   window.AcelyaScenes.register(scenes);

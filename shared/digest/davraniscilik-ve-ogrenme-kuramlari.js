@@ -12,23 +12,36 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
     "prompt": "Bir çocuk ağabeyini izleyerek kâğıttan kayık yapıyor. Arkadaşları beğenince ertesi gün birkaç kayık daha yapıyor. Bu öyküde iki ayrı öğrenme sürecini nasıl ayırırsın?",
     "answer": "Katlama sırasını modelden edinmesi gözlemsel öğrenmeye örnektir. Arkadaşlarının ilgisi de kayık yapma davranışının sonraki günlerde daha sık görülmesine yol açıyorsa olumlu pekiştirme işlevi görebilir. Her iki süreç aynı etkinlikte yer alabilir."
   },
-  "bigIdea": "Uyaranların eşleşmesi, davranışın sonuçları ve başka birinin eyleminin gözlenmesi farklı öğrenme düzenleridir.",
+  "bigIdea": "Birlikte gördüğümüz iki olay arasında nasıl bir bağ olduğunu anlamak için önce neyin neye bağlı olduğunu buluruz. Sonra da bu bağın ilerideki tepkileri nasıl etkilediğini ölçeriz.",
   "story": [
-    "Pavlov, başlangıçta nötr bir ipucunun başka bir uyaranla eşleştiğinde ölçülebilir tepkiyi nasıl değiştirdiğini inceledi. Watson psikolojinin programında gözlenebilir davranışa ağırlık verdi. Klasik koşullanmada ipucunu başka bir uyaran izler. Edimsel koşullanmada ise sonucun ortaya çıkması yapılan davranışa bağlıdır.",
-    "Thorndike etki yasasında, sonuçların bir davranışın yeniden ortaya çıkma olasılığıyla ilişkisini ele aldı. Skinner, sonuçların hangi zaman veya tepki sayısı düzeninde verildiğini sistematik biçimde değiştirdi. Bandura ve çalışma arkadaşları, başkasının davranışına tanık olmanın, daha sonra gözlenebilen taklitle ilişkisini deneysel gruplar üzerinden araştırdı."
+    "Ada bir bulmaca oyununda parlayan karoya basıyor ve kapı açılıyor. “Işık yanınca basmak gerekiyor” diyor. Bir sonraki odada aynı şeyi yapıyor. Kapı bu kez de açılıyor. Ada’nın önerisi işe yarıyor gibi görünüyor.",
+    "Arkadaşı “Bir kez de olduğumuz yerde bekleyelim” diyor. Işık yanıyor. Kimse kıpırdamıyor. Üç saniye sonra kapı açılıyor. Ada önceki iki odada da ışıkla kapının açılması arasında üç saniye geçmiş olabileceğini düşünüyor.",
+    "Bir sonraki odada neyi kaydederdin? Işığın yandığı saati, ayakların konumunu ve kapının açıldığı anı ayrı ayrı yazarsan karoya basmanın gerekli olup olmadığını sınayabilirsin. Odalar arasında kuralın değişmediğinden de emin olman gerekir."
   ],
   "core": [
     {
-      "heading": "Klasik koşullanma",
-      "body": "İpucu ile sonuç tekrar tekrar birlikte geldiğinde ipucu bir beklentiyle ilişkilendirilebilir. İpucu tek başına sunulduğunda tepkinin zamanla azalmasına sönme denir. Farklı bağlamlarda tepki geri dönebilir."
+      "heading": "Bir işaret ne zaman haberci olur?",
+      "body": "Bir ses, mama kabı gelmeden hemen önce tekrar tekrar duyulursa bir süre sonra tek başına salya tepkisi başlatabilir. <strong>Klasik koşullanma</strong> dediğimiz bu süreçte başlangıçta nötr olan ses, yiyeceği haber veren bir ipucuna dönüşür.",
+      "more": "Ses sürer ama mama gelmezse",
+      "further": "Sesin ardından defalarca mama gelmediğinde sese verilen tepki giderek zayıflayabilir. Buna sönme denir. Aradan zaman geçince tepkinin yeniden belirmesi, ilk öğrenmenin bütünüyle silindiği yorumunu zayıflatır."
     },
     {
-      "heading": "Edimsel koşullanma",
-      "body": "Bir sonuç, kendinden önce gelen davranışın ilerideki sıklığını artırıyorsa pekiştirici işlev görür. Sabit veya değişken oran düzeninde tepki sayısı, sabit veya değişken aralık düzeninde geçen süre önemlidir. Aralık düzeninde süre geçtikten sonra ilk tepki sonucu getirir."
+      "heading": "Hareketin sonucunu izle",
+      "body": "<strong>Edimsel koşullanmada</strong> bir davranışın sonucu, o davranışın ilerideki sıklığını etkiler. Düğmeye basınca kapı açılıyor ve oyuncu benzer kapılarda düğmeye daha sık basıyorsa açılma bir <strong>pekiştireç</strong> işlevi görüyor olabilir. Bunu anlamak için sonraki denemeleri de saymalıyız.",
+      "more": "Olumsuz pekiştirme nasıl işler?",
+      "further": "Bir tuşa basınca rahatsız edici ses kesiliyorsa ortamdan bir uyaran kalkar. Sonraki denemelerde aynı tuşa daha sık basılması olumsuz pekiştirmeye örnektir. Burada olumsuz sözcüğü uyaranın kaldırılmasını anlatır."
     },
     {
-      "heading": "Gözlemsel öğrenme",
-      "body": "Modelin bir görevi nasıl yaptığını izlemek, gözlemciye adımlar hakkında bilgi verir. Sonraki performans hem edinilen bilgiyi hem de onu ortaya koyma koşullarını yansıtır. İzleyen ve izlemeyen grupları eşit süre ve fırsatla karşılaştırmak bu yüzden önemlidir."
+      "heading": "Sayı mı, zaman mı?",
+      "body": "<strong>Sabit oran</strong> düzeninde her üç basışta bir puan alabilirsin. Hızlı basmak puanı erkene çeker. <strong>Sabit aralık</strong> düzenindeyse örneğin beş saniye dolunca puan alınabilir hâle gelir. Puanı almak için o anda ya da sonrasında düğmeye basman gerekir.",
+      "more": "Sonraki tur ne zaman başlar?",
+      "further": "İlk puanı 8. saniyede aldıysan sayaç o sırada yeniden başlar. Beş saniyelik düzende yeni puanı en erken 13. saniyedeki basışla alabilirsin."
+    },
+    {
+      "heading": "Başkasını izleyerek öğrenmek",
+      "body": "Bir oyuncu arkadaşının gizli bir geçidi açışını izliyor. Kendi sırası geldiğinde hareketleri ilk seferde doğru sırayla yapıyor. Bandura’nın ele aldığı <strong>gözlemsel öğrenme</strong> burada önemli bir olasılıktır. Oyuncu bu sırayı izlerken tek bir puan bile almamış olabilir.",
+      "more": "Öğrenme ile yapmayı ayır",
+      "further": "Çocuk hareketleri hatırladığı hâlde oyunu oynamak istemeyebilir. Sırayı anlatmasını istemek, hareketleri ne ölçüde öğrendiğini anlamanın bir başka yoludur."
     }
   ],
   "lab": {
@@ -54,7 +67,8 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
         "observe": "Tepki sıklığı ile doğru sıra ölçümünün farklılığını bul.",
         "explain": "Sonucun eyleme bağlılığı ve model izleme ayrı değişkenlerdir."
       }
-    ]
+    ],
+    "intro": "<a href=\"#eslesme\">Eşleşme modelinde</a> beklentiyi sıfırdan başlatıp sonuçların sırasını değiştir. <a href=\"#karsilastirma\">Öğrenme örneklerinde</a> ise her olayda davranışın sonucu değiştirip değiştirmediğini ara."
   },
   "wow": [
     {
@@ -71,13 +85,14 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
     }
   ],
   "worked": {
-    "title": "Tek ipucu",
-    "prompt": "Beklenti 0,6 ve katsayı 0,25. İpucu bir kez ödülsüz beliriyor. Sonraki beklenti kaç?",
+    "title": "Aynı ışık, art arda iki farklı sonuç",
+    "prompt": "Başlangıçta ödül beklentisi 0,60 olsun. Önce ödül geliyor, sonra gelmiyor. Model her seferinde beklentiyle sonuç arasındaki farkın dörtte biri kadar ilerliyor. Başladığımız yere döner miyiz?",
     "steps": [
-      "Ödül yoksa adımın hedefi sıfırdır.",
-      "Fark −0,6 olur. Bunun dörtte birini önceki beklentiye ekle."
+      "Ödül geldiğinde hedef 1. Aradaki fark 1 − 0,60 = 0,40. Bunun dörtte biri 0,10. Yeni beklenti 0,70 olur.",
+      "Ödül gelmediğinde hedef 0. Bu kez 0,70’ten başlıyoruz. Aradaki 0,70’lik uzaklığın dörtte biri 0,175 eder.",
+      "İkinci adımı çıkar. 0,70 − 0,175 = 0,525. Başlangıcın 0,075 altına indik."
     ],
-    "result": "Ödül gelmeyince tahmin hatası 0 − 0,6 = −0,6 olur. Model bunun dörtte birini eski beklentiye ekler. Yeni beklenti 0,45’tir. Tek bir ödülsüz denemeden sonra beklentinin neden sıfırlanmadığını öğrenme katsayısı açıklar."
+    "result": "İki adım birbirini götürmedi çünkü her adımın büyüklüğü o andaki beklentiye bağlıydı. Bu sayılar basitleştirilmiş bir modelin çıktılarıdır. Gerçek bir öğrenme deneyinde tepkileri ayrıca ölçmek gerekir."
   },
   "misconceptions": [
     {
@@ -123,34 +138,34 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
   },
   "quiz": [
     {
-      "question": "Kapı yalnız oyuncu bastığında açılıyorsa başlıca ilişki hangisidir?",
+      "question": "Bir sesin ardından oyuncu hiçbir şey yapmasa da kapı açılıyor. Ses duyulunca oyuncu kapıya bakmaya başlıyor. Hangi bağ buna en iyi açıklamayı sunar?",
       "options": [
-        "Uyaran–uyaran",
-        "Eylem–sonuç",
-        "Bellek kapasitesi"
+        "Bakışın kapıyı açması",
+        "Sesin açılmayı haber vermesi",
+        "Arkadaşın hareketinin taklit edilmesi"
       ],
       "answer": 1,
-      "explanation": "Kapının açılması basma eylemine bağlıdır. Bu, edimsel düzenin ayırt edici özelliğidir."
+      "explanation": "Kapının açılması oyuncunun bakışına bağlı olmadığı için ses ile açılma arasındaki eşleşme öne çıkar."
     },
     {
-      "question": "Aralık düzeninde süreden sonra ne gerekir?",
+      "question": "İlk basışlar 2, 4 ve 7. saniyelerde. Beş saniyelik sabit aralıkta ilk puan ne zaman gelir?",
       "options": [
-        "Bir tepki",
-        "Başka bir model",
-        "İki ödül"
+        "7. saniyede",
+        "5. saniyede",
+        "4. saniyede"
       ],
       "answer": 0,
-      "explanation": "Süre geçtikten sonra ilk uygun tepki pekiştirmeyi getirir."
+      "explanation": "Beş saniye dolduktan sonra gelen ilk basış 7. saniyededir. Sürenin dolması tek başına puan getirmez."
     },
     {
-      "question": "Ödülsüz ipucuna verilen tepkinin azalmasına ne denir?",
+      "question": "Önceden mama haberini veren ses artık tek başına tekrarlanıyor. Salya tepkisi azalıyor. Bu sürecin adı nedir?",
       "options": [
-        "Genelleme",
-        "Korelasyon",
+        "Gözlemsel öğrenme",
+        "Olumsuz pekiştirme",
         "Sönme"
       ],
       "answer": 2,
-      "explanation": "İpucunun eski sonucu artık getirmemesi sönme düzenini tanımlar."
+      "explanation": "Öğrenilmiş ipucunun ardından beklenen uyaran artık gelmiyor ve ipucuna verilen tepki zayıflıyor."
     }
   ],
   "reasoning": [
@@ -200,5 +215,24 @@ window.ACELYA_DIGEST["davraniscilik-ve-ogrenme-kuramlari"] = {
       "note": "Gözlemsel öğrenmenin tarihsel deney tasarımı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Ödül yok": {
+      "at": 690,
+      "question": "Hareketli nokta başlangıçtaki 0,60 çizgisinin hangi tarafında? Neden?",
+      "description": "Ödül gelmedi. Gerçekleşen değer beklentinin altında kaldığı için tahmin hatası negatif. Nokta 0,60’ın soluna doğru ilerliyor."
+    },
+    "Ödül var": {
+      "at": 690,
+      "question": "Ödül geldiğinde işaret neden 0,60’tan doğrudan 1’e sıçramıyor?",
+      "description": "İşaret sağa ilerliyor. Model, gerçekleşen değerle beklenti arasındaki 0,40 farkın yalnızca dörtte birini ilk beklentiye ekliyor."
+    }
+  },
+  "reading": {
+    "question": "Işık yanınca mı kapı açılıyor, yoksa kapıyı sen mi açıyorsun?",
+    "intro": "Bir oyunda ışık her yandığında birkaç saniye sonra kapı açılıyor. Başka bir oyunda kapıyı açmak için düğmeye basman gerekiyor. İlkinde bir işaret sana ne olacağını bildiriyor. İkincisinde ne olacağını yaptığın hareket değiştiriyor.",
+    "lens": "Işığın ardından ödül geldiğinde ve gelmediğinde beklentinin 0,60 çizgisinden hangi yöne, ne kadar uzaklaştığını karşılaştır.",
+    "takeaway": "Işık bir sonucu haber verebilir. Bir davranışın ardından gelen sonuç ise o davranışın tekrarlanma olasılığını değiştirebilir. İkisini ayırmak için “Hiçbir şey yapmasam da sonuç gelir mi?” diye sor.",
+    "practice": "Puanı hangi basış getiriyor?"
+  }
 };

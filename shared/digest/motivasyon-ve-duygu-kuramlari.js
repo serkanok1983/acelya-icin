@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
-  "predict": "İki grubun devam oranları arasında kaç yüzde puan fark bekliyorsun?",
+  "predict": "Parçasını kendi seçen 20 öğrenciden kaçı çalışmayı sürdürür? Öğretmenin parça verdiği grupla arada kaç yüzde puan fark bekliyorsun?",
   "transfer": {
     "prompt": "İki öğrenci aynı süre piyano çalıştı. Birinin hedefi sevdiği parçayı çalmak, diğerininki sınavdan yüksek not almak. Çalışma süresine bakarak motivasyonlarını ne ölçüde karşılaştırabilirsin?",
     "answer": "Süre, o gün gözlenen davranışın bir yönünü gösterir. Çalışmayı ne kadar kendi seçimleri olarak gördüklerini sorabilir, sınav geçtikten sonra hangi parçaları çalmayı sürdürdüklerini izleyebilirsin. Bu bilgiler süreye farklı anlamlar kazandırabilir."
@@ -12,23 +12,34 @@ window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
   "minutes": 35,
   "tagline": "Bir işi gönüllü sürdürmekle o işte heyecan duymak hangi süreçlere bağlı? Öz belirleme ve duygu kuramlarını sentetik grup verisiyle birlikte incele.",
   "hook": "Sahneye çıkmadan önce kalbin hızlanıyor. Bunu tehlike, merak veya heyecan olarak adlandırmanda ortamın ve hedefinin payı ne olabilir?",
-  "bigIdea": "Bir deneyimde kişinin hedefi, davranışı sürdürme nedeni, bedensel uyarılma ve durumu değerlendirmesi ayrı ölçülebilir.",
+  "bigIdea": "Motivasyon bir işe neden başlayıp onu neden sürdürdüğümüzle, duygu ise o sırada yaşadıklarımız ve duruma verdiğimiz anlamla ilgilidir.",
   "story": [
     "İçsel motivasyon, bir uğraşın kendisini ilginç veya doyurucu bulmaktır. Dışsal motivasyonda uğraş bir sonuca hizmet eder. Ryan ve Deci’nin öz belirleme kuramında dışsal gerekçeler de farklı düzeyde içselleştirilebilir. Özerklik, yeterlik ve ilişki kurma, kişilerin uğraşa nasıl katıldığını anlamak için önerilen ihtiyaçlardır.",
     "William James bedensel değişimlerin yaşantılanmasına ağırlık verdi. Cannon ve Bard ile anılan tarihsel yaklaşım duygu yaşantısı ile bedensel uyarılmanın paralel gelişebileceğini vurguladı. Schachter ve Singer uyarılma ile duruma verilen etiketi birlikte inceledi. Lazarus, olayın kişinin hedefleri bakımından değerlendirilmesine odaklandı."
   ],
   "core": [
     {
-      "heading": "Özerklik ve dışsal hedef",
-      "body": "Kişi başlangıçta aldığı not için bir işi yapabilir. İşin değerini zaman içinde kendi amaçlarıyla bağdaştırması, gerekçenin ne ölçüde benimsendiğini değiştirir. Görevin dışsal bir sonucu olması tek başına kişinin hareket alanını belirlemez."
+      "heading": "Çalışmanın kendisi mi, sonunda elde edeceğin şey mi?",
+      "body": "Yeni bir akor bulmaktan hoşlandığın için çalıyorsan içsel motivasyon söz konusudur. Bir sınavı geçmek için çalıyorsan dışsal bir hedefin var. Bir parçayı hem sevdiğin için hem de sınava hazırlanmak için çalışabilirsin."
     },
     {
-      "heading": "Uyarılma, etiket ve değerlendirme",
-      "body": "Kalp hızlanmasının yaşantılanması, onun heyecan olarak adlandırılması ve yaklaşan görevin ne anlama geldiğinin değerlendirilmesi ayrı kavramlardır. Kuramlar bunların hangi sırada veya hangi etkileşimle ortaya çıktığını farklı betimler."
+      "heading": "Seçim hakkı neden işe yarayabilir?",
+      "body": "Öz belirleme kuramında özerklik, yaptığın işi kendi isteğinle benimsemendir. Seçtiğin parçayı giderek daha iyi çalmak yeterlik duygunu, arkadaşlarınla uyum içinde çalmak ise onlarla bağını güçlendirebilir. Bu üç ihtiyacın nasıl karşılandığı, çalışmayı sürdürme isteğini etkileyebilir.",
+      "more": "Öğretmenin seçtiği parçayı da benimseyebilir misin?",
+      "further": "Öğretmenin verdiği parça ilk başta yalnızca bir ödev olabilir. Zorlandığın bir geçişi öğrenmene yardım ettiğini fark edince çalışmaya kendi hedefin doğrultusunda devam edebilirsin. Dışarıdan gelen bir gerekçeyi kendine mal etmeye içselleştirme denir."
     },
     {
-      "heading": "Gönüllü sürdürme neyi ölçer?",
-      "body": "Seçim açık bırakıldığında bir görevde geçirilen süre, sürdürmenin bir göstergesidir. Önceki deneyim, görev zorluğu, arkadaş etkisi ve mevcut zaman da bu ölçüyü etkileyebilir. Bir araştırmada davranış kaydını kişinin gerekçe bildirimiyle birlikte değerlendirmek mümkündür."
+      "heading": "Provanın bitişi bir ölçüm fırsatıdır",
+      "body": "Süre dolduğunda herkesin ayrılma hakkı olsun. Beş dakika sonra hâlâ çalışanları sayıp başlangıçtaki kişi sayısına böl. Bu oran, çalışmayı kimin sürdürdüğünü özetler. Servise yetişmek zorunda olan bir öğrenci, parçayı çok sevse bile erken ayrılabilir."
+    },
+    {
+      "heading": "Kalp hızlanınca ne hissedersin?",
+      "body": "Sahne sırası sana geldiğinde kalbinin hızlandığını fark ettin. Bu, bedensel uyarılmanın bir işareti. Ona heyecan ya da kaygı adını verebilirsin. Sahneye çıkmanın senin için bir fırsat mı, başarısızlık riski mi taşıdığı duygunu anlamak için başka bir ipucu verir.",
+      "more": "Dört kuram bu anın neresine bakar?",
+      "further": [
+        "James–Lange yaklaşımı bedendeki değişimi hissetmenin duyguyu nasıl oluşturduğunu sorar. Cannon–Bard yaklaşımında bedensel tepki ve duygu yaşantısı birlikte ortaya çıkabilir.",
+        "Schachter–Singer yaklaşımı uyarılmaya çevreden aldığın ipuçlarıyla nasıl bir ad verdiğinle ilgilenir. Lazarus ise olayı hedeflerin ve başa çıkma olanakların açısından nasıl değerlendirdiğine odaklanır."
+      ]
     }
   ],
   "lab": {
@@ -71,13 +82,14 @@ window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
     }
   ],
   "worked": {
-    "title": "Oran farkı",
-    "prompt": "Seçim verilen grupta 12 kişi, görev verilen grupta 7 kişi 20 kişilik gruplarda çalışmayı sürdürüyor. Oran farkı kaç?",
+    "title": "Beş kişi fark eder mi?",
+    "prompt": "Yirmi kişilik iki gruptan birinde herkes parçasını seçti, diğerinde öğretmen parçaları dağıttı. Sırasıyla 12 ve 7 öğrenci çalışmayı sürdürdüyse iki oran arasında ne kadar fark var?",
     "steps": [
-      "12 ÷ 20 = 0,60, 7 ÷ 20 = 0,35.",
-      "Yüzdeleri çıkar: 60 − 35."
+      "İlk grupta her öğrenci 1/20 = %5’lik bir paya sahip. On iki öğrenci için 12/20 = %60.",
+      "İkinci grup da aynı büyüklükte. Yedi öğrenci için 7/20 = %35.",
+      "İki yüzdeyi çıkar. 60 − 35 = 25 yüzde puan. Beş kişilik farkı 5 × 5 = 25 işlemiyle de bulabilirsin."
     ],
-    "result": "Seçim verilen grupta 12/20 = %60, görev verilen grupta 7/20 = %35 çalışmayı sürdürdü. Aradaki beş kişi, eşit büyüklükteki gruplarda 25 yüzde puanlık fark demektir. Farkı seçme hakkına bağlamak için katılımcıların gruplara nasıl dağıldığını da bilmek gerekir."
+    "result": "Bu iki grupta seçim yapanların devam oranı 25 yüzde puan daha yüksek. Parçaların güçlüğü ve öğrencilerin deneyimi benzer miydi? Gruplar rastgele mi oluşturuldu? Farkın nedenini tartışmadan önce bunları öğren."
   },
   "misconceptions": [
     {
@@ -123,34 +135,34 @@ window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
   },
   "quiz": [
     {
-      "question": "Yüzde 65 ile yüzde 40 arasındaki fark nedir?",
+      "question": "Yirmi kişilik iki grupta 13 ve 8 kişi kalırsa devam oranlarının farkı kaç yüzde puandır?",
       "options": [
         "25 yüzde puan",
-        "65 yüzde puan",
-        "40 yüzde puan"
+        "5 yüzde puan",
+        "65 yüzde puan"
       ],
       "answer": 0,
-      "explanation": "Oran farkı 65 − 40 = 25 yüzde puandır."
+      "explanation": "İlk grubun oranı %65, ikincinin %40. Kişi sayıları arasındaki fark 5, oranlar arasındaki fark ise 25 yüzde puan."
     },
     {
-      "question": "Olayın hedefler bakımından yorumlanması en çok hangi kuramla ilişkilidir?",
+      "question": "“Bu seçme benim için ne kadar önemli, zor bölümü çalabilecek miyim?” soruları hangi yaklaşımın merkezindedir?",
       "options": [
-        "Klasik koşullanma",
+        "James–Lange",
         "Lazarus’un değerlendirme yaklaşımı",
-        "Edimsel oran düzeni"
+        "Cannon–Bard"
       ],
       "answer": 1,
-      "explanation": "Lazarus’ta duyguyu anlamak için olayın kişiye ve hedeflerine ne ifade ettiğine bakılır."
+      "explanation": "Hedefinin önemi ve elindeki olanaklar, olayı nasıl değerlendirdiğini gösterir."
     },
     {
-      "question": "Öz belirleme kuramının üç ihtiyacı hangileridir?",
+      "question": "“Parçayı ben seçtim, geçişi sonunda öğrendim, artık grupla uyum içindeyim.” Hangi ihtiyaçlar sırayla karşılanmış olabilir?",
       "options": [
-        "Algı, bellek, dikkat",
-        "Uyaran, tepki, sonuç",
-        "Özerklik, yeterlik, ilişki"
+        "Yeterlik, özerklik, ilişki kurma",
+        "Özerklik, ilişki kurma, yeterlik",
+        "Özerklik, yeterlik, ilişki kurma"
       ],
       "answer": 2,
-      "explanation": "Kuram özerklik, yeterlik ve ilişkili olmayı temel psikolojik ihtiyaçlar olarak önerir."
+      "explanation": "İlk cümlede kendi kararın, ikincide becerinin gelişimi, sonuncuda grupla kurduğun bağ öne çıkıyor."
     }
   ],
   "next": [
@@ -192,5 +204,24 @@ window.ACELYA_DIGEST["motivasyon-ve-duygu-kuramlari"] = {
       "note": "Cannon–Bard dâhil tarihsel kuramların karşılaştırması."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "7 kişi sürdürdü": {
+      "at": 700,
+      "question": "İlk iki sıradaki çizgileri karşılaştır. Beş kişilik farkın ne kadarı bu iki sırada görülüyor?",
+      "description": "Seçim grubunun ilk iki sırasında 10, atama grubunda 7 kişi işaretli. Farkın üç kişisi burada, kalan ikisi üçüncü sırada."
+    },
+    "12 kişi sürdürdü": {
+      "at": 700,
+      "question": "İki grupta ilk iki sırayı doldurduktan sonra kaçar işaret daha sayıyorsun?",
+      "description": "İki grupta da 10 kişiye üçüncü sıradan 2 kişi ekleniyor. Aynı sayıya ulaşmaları, kişilerin aynı nedenle kaldığını göstermez."
+    }
+  },
+  "reading": {
+    "question": "Prova bittiğinde kim çalışmaya devam eder?",
+    "intro": "Müzik öğretmeni süre dolunca herkesi serbest bırakıyor. Biri sevdiği ezgiyi yeniden çalıyor, bir başkası yarınki seçmelere hazırlanıyor. İkisinin de çalışmayı sürdürdüğünü görebilirsin. Neden kaldıklarını ve ne hissettiklerini anlamak içinse onlara kulak vermen gerekir.",
+    "lens": "Her grupta 20 kişi var. Çalışmayı sürdürenler renk kazandıkça sayıları karşılaştır. Bir kişi kaç yüzde puana karşılık geliyor?",
+    "practice": "Aynı sahneyi iki amaçla düşün",
+    "takeaway": "Kimin çalışmaya devam ettiğini sayabilirsin. Seçim hakkının bunda nasıl bir rol oynadığını anlamak için grupların nasıl kurulduğuna, kişinin ne hissettiğini anlamak içinse kendi anlatımına bak."
+  }
 };

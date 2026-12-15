@@ -12,7 +12,7 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   "minutes": 35,
   "tagline": "Altı ışık yer değiştiriyor. Gözünün çizdiği sınırları komşu ışıkların uzaklıklarıyla karşılaştır. Bir vazo ile iki yüzün aynı çizgiyi nasıl paylaştığını incele.",
   "hook": "Peronda yan yana duran altı kişi düşün. Kimse konuşmuyor. Yine de aralarındaki boşluklara bakıp “Şu ikisi birlikte gelmiş olmalı” diyebilirsin. Bunu sana düşündüren neydi?",
-  "bigIdea": "Yakınlık, hangi işaretleri bir arada gördüğüne yön verebilir. Boşluğun genişliği cetvelle ölçülebilir. Gördüğün grupları öğrenmek içinse senin tarifine ihtiyaç var.",
+  "bigIdea": "Yakınlık ilkesi, birbirine yakın öğeleri bir arada görme eğilimimizi anlatır. Aynı sayıda ışığı farklı biçimlerde gruplaman için bazen yalnızca aralarındaki boşlukları değiştirmen yeter.",
   "story": [
     "Perondakiler birer adım kayıyor. Az önce üç çift gibi görünen altı kişi, şimdi üçer kişilik iki topluluğa benziyor. Onların gerçekten tanışıp tanışmadığını hâlâ bilmiyorsun. Fakat aralıkların, insanları ilk bakışta nasıl grupladığına ilişkin bir ipucun var.",
     "Görüntüden yüzleri, giysileri ve bakışları çıkar. Yerlerine aynı büyüklükte altı ışık koy. Işıkların sayısı ve iki uç arasındaki mesafe değişmeden de farklı kümeler görebiliyorsan ilk izlenimini açıklamak için elinde daha yalın bir örnek var. Bu kez tanışıklık hakkında hiçbir şey bildiğini varsayman gerekmiyor.",
@@ -20,20 +20,18 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   ],
   "core": [
     {
-      "heading": "İki ışık arasına ne sığar?",
-      "body": "Yakınlığı karşılaştırmak için ışıkların merkezlerini ölç. Altı ışık arasında beş boşluk var. Bu beş uzaklığın toplamı 11 birim olduğunda eşit paylaşım her aralığa 2,2 birim verir. Bir boşluğu genişletip iki ucu sabit tutarsan en az bir başka boşluğu daraltman gerekir."
+      "heading": "Önce boşlukları say",
+      "body": "İki ışığın merkezlerini birleştiren uzaklığa bir aralık diyelim. Altı ışık arasında beş aralık var. İlk ve son merkez arasındaki 11 birimi eşit paylaştırırsan her aralık 2,2 birim olur. Uçları sabit tutup bir aralığı genişletirsen başka bir yerdeki ışıklar birbirine yaklaşır.",
+      "more": "Kâğıdı uzaklaştırırsan",
+      "further": "Üç çift gördüğün bir çizimi yarı boyuna küçült. Cetvelle ölçtüğün bütün uzaklıklar yarıya iner. Büyük aralığın küçük aralığa oranı ise sabit kalır. Gruplama korunursa göreli uzaklığın bir rolü olabilir. Noktalar seçilemeyecek kadar küçüldüğünde bu karşılaştırmayı yapmak güçleşir."
     },
     {
       "heading": "Benzerlik başka bir yön gösterirse",
-      "body": "İkili gruplar hâlinde gördüğün noktaların her çiftinde birini boş, birini dolu çiz. Şimdi yalnız dolu olanları takip et. Aralarında daha büyük boşluklar olsa da onları tek dizi gibi izleyebiliyor musun? Doldurma biçimiyle uzaklık bazen farklı grupları öne çıkarır."
+      "body": "İkişerli gördüğün noktaların her çiftinde birini boş, birini dolu çiz. Şimdi yalnız dolu olanları takip et. Aralarında daha büyük boşluklar olsa da onları bir dizi gibi izleyebiliyor musun? Benzer görünüşlü öğeleri birlikte seçme eğilimine benzerlik ilkesi diyoruz. Yakınlıkla benzerlik farklı grupları öne çıkarabilir."
     },
     {
       "heading": "Bu kıvrım bir burun mu?",
-      "body": "Rubin’in vazo örneğinde bir kenarı parmağınla izle. Vazo öne çıktığında parmağın kabın boğazını dolaşır. Bir profil seçtiğinde aynı kıvrım bir burun ya da dudak gibi görünebilir. Çizginin yeri sabit kalırken hangi yüzeye ait göründüğü değişir."
-    },
-    {
-      "heading": "Kâğıdı uzaklaştır",
-      "body": "Üç çift gördüğün bir çizimi yarı boyuna küçült. Cetvelle ölçtüğün bütün uzaklıklar yarıya iner. Büyük aralığın küçük aralığa oranı ise sabit kalır. Gruplama korunursa göreli uzaklığın bir rolü olabilir. Noktalar seçilemeyecek kadar küçüldüğünde bu karşılaştırmayı yapmak güçleşir."
+      "body": "Edgar Rubin’in vazo örneğinde bir kenarı parmağınla izle. Vazo öne çıktığında parmağın kabın boğazını dolaşır. Bir profil seçtiğinde aynı kıvrım bir burun ya da dudak gibi görünebilir. Sınırın çevrelediğini düşündüğün yüzey şekil olarak öne çıkar, öteki yüzey zemin olur."
     }
   ],
   "lab": {
@@ -80,14 +78,14 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
     }
   ],
   "worked": {
-    "title": "Ortadaki boşluk ne kadar?",
-    "prompt": "Altı noktanın ilk ve son merkezleri arasında 11 birim var. Soldaki üç ve sağdaki üç noktanın kendi aralarında birer birim var. İki üçlü arasında kaç birim kaldı?",
+    "title": "Üç çiftten iki üçlüye",
+    "prompt": "Aralıkları soldan sağa 1, 4, 1, 4, 1 birim olan altı ışığı düşün. İki ucu oynatmadan üçer ışıklı iki grup nasıl kurulur?",
     "steps": [
-      "Üç nokta arasında iki boşluk var. İki uçtaki gruplar toplam dört küçük boşluk içeriyor.",
-      "Dört küçük boşluğun toplamı 4 birim. On biri tamamlamak için ortada 11 − 4 = 7 birim kalmalı.",
-      "Sırayla 1, 1, 7, 1, 1 uzaklıklarını çiz. Ortadaki geniş boşluğa kendiliğinden sınır koyup koymadığına bak."
+      "İki geniş aralığı bul. İkinci ve dördüncü boşluk dörder birim. Beş aralığın toplamı 11 birim.",
+      "Her üçlünün içinde iki kısa aralık gerekiyor. Her birine bir birim verirsen dört kısa aralık toplam 4 birim tutar.",
+      "Geriye kalan 11 − 4 = 7 birimi ortaya koy. Yeni sıra 1, 1, 7, 1, 1 olur. Parmağınla her üçlüdeki iki kısa aralığı izle."
     ],
-    "result": "Orta aralık 7 birimdir. Bu sayıyı hesaplayabiliriz. İlk bakışta kaç grup gördüğünü ise yalnız bu sayıdan kesinleştiremeyiz."
+    "result": "Ortadaki 7 birimlik aralık, iki üçlü arasında belirgin bir sınır oluşturur. Bir arkadaşına çizimi sayı vermeden gösterip ilk bakışta kaç küme seçtiğini sorabilirsin."
   },
   "misconceptions": [
     {
@@ -135,34 +133,34 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
   },
   "quiz": [
     {
-      "question": "Yakınlığın katkısını en iyi hangi değişiklik ayırır?",
+      "question": "Aynı sütundaki iki komşu 18, aynı satırdaki iki komşu 36 birim uzakta. Yakınlık hangi gruplamayı destekler?",
       "options": [
-        "Aynı işaretlerin aralığını değiştirmek",
-        "Aralık, renk ve sayıyı birden değiştirmek",
-        "Yalnız dizinin başlığını silmek"
+        "Dikey sütunları",
+        "Yatay satırları",
+        "İki yönü eşit ölçüde"
       ],
       "answer": 0,
-      "explanation": "Yakınlık değişirken aynı işaretler korunur. Böylece bir etken ayrı karşılaştırılabilir."
+      "explanation": "Dikey yönde bir sonraki noktaya gitmek için yatay uzaklığın yarısı kadar ilerlersin. Bu fark, sütunları birlikte görmeyi kolaylaştırabilir."
     },
     {
-      "question": "Şekil ve zemin örneğinde hangisi sabit kalabilir?",
+      "question": "Noktaları oynatmadan her ikinci satırı boş halkalara çevirdin. Hangi ipucunu değiştirdin?",
       "options": [
-        "Konturun nereye ait algılandığı",
-        "Görselin paylaşılan çizgisi",
-        "Bakışın vardığı yorum"
+        "Merkezler arasındaki uzaklığı",
+        "Komşu satırların dolgu bakımından benzerliğini",
+        "Noktaların sayısını"
       ],
       "answer": 1,
-      "explanation": "Kenar sabitken o kenarın hangi şekli sınırladığı algısı değişebilir."
+      "explanation": "Komşu satırlar artık dolgu bakımından ayrılıyor. Her satırdaki işaretlerin birbirine benzemesi yatay okumayı destekleyebilir."
     },
     {
-      "question": "Do–Re–Mi ile Fa–Sol–La arasında ne korunur?",
+      "question": "Vazo bir anda iki yüz gibi göründüğünde hangi değişikliği tarif edebilirsin?",
       "options": [
-        "Her notanın mutlak yüksekliği",
-        "Her çizginin genişliği",
-        "Ardışık iki tam seslik aralık örüntüsü"
+        "İki yeni çizgi eklendi.",
+        "Kâğıdın boyu değişti.",
+        "Ortak kenar artık yüzlerin sınırı gibi göründü."
       ],
       "answer": 2,
-      "explanation": "Notalar değişir. Aralıkların iki tam ses olarak sıralanması korunur."
+      "explanation": "Görüntü aynı kalırken kenarı hangi yüzeye ait gördüğün değişebilir. Şekil ile zemin arasındaki geçişi böyle anlatabilirsin."
     }
   ],
   "next": [
@@ -206,5 +204,12 @@ window.ACELYA_DIGEST["gestalt-psikolojisi-ve-algi"] = {
       "question": "Ortadaki açıklığı diğer dört boşluğun toplamıyla karşılaştırınca hangisi daha geniş?",
       "description": "Ortada yedi birim var. Öbür dört boşluk birer birimden toplam dört birim."
     }
+  },
+  "reading": {
+    "question": "Altı ışık ne zaman üç çift gibi görünür?",
+    "intro": "Bir peronda bekleyen altı kişi düşün. Birbirlerine biraz yaklaşınca onları çiftler hâlinde görmeye başlayabilirsin. Gestalt psikolojisi, tek tek gördüğümüz parçaların gözümüzde nasıl bir bütün oluşturduğunu araştırır.",
+    "lens": "İlk ve son ışığı gözünden ayırma. Aradaki ışıklar yer değiştirirken en geniş boşlukların nerede açıldığına bak.",
+    "takeaway": "Gözün, ışıkları aralarındaki uzaklığa ve benzerliklerine göre bir araya getirebilir. Boşluğu ölçmekle birinin hangi grubu gördüğünü öğrenmek iki ayrı gözlemdir.",
+    "practice": "Bir ışık dizisinden dört sıraya geç"
   }
 };

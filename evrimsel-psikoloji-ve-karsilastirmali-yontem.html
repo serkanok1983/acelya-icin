@@ -10,6 +10,13 @@
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
   <script src="shared/app.js"></script>
+  <style>
+    #surunun-zamani svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #surunun-zamani label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #surunun-zamani output { display:block; margin-top:.65rem; line-height:1.6; }
+    #surunun-zamani input[type=range] { display:block; width:100%; min-height:44px; margin:0; accent-color:#098b7c; }
+
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -19,6 +26,29 @@
       <h1>Evrimsel Psikoloji ve Karşılaştırmalı Yöntem</h1>
       <p>Tinbergen’in dört sorusunu davranışa uygula. Uyum hipotezini yakın süreç, öğrenme ve tarihsel alternatiflerle karşılaştır.</p>
     </header>
+    <section class="lesson-explanation" id="surunun-zamani" data-after-concepts aria-labelledby="surunun-zamani-baslik">
+      <h3 id="surunun-zamani-baslik">Bir saniye önce, bir saniye sonra</h3>
+      <p>Bu kurgusal kayıtta gölge ikinci saniyede geçiyor, kuş altıncı saniyede başını kaldırıyor. Sesin zamanını değiştir. Hangi andan sonra bu sesi olası tetikleyiciler arasından çıkarabilirsin?</p>
+      <svg viewBox="0 0 320 164" aria-hidden="true">
+        <g font-size="15" fill="white">
+          <text x="10" y="35">Gölge</text><text x="10" y="73">Ses</text><text x="10" y="111">Baş kalkar</text>
+        </g>
+        <path d="M95 30H295M95 68H295M95 106H295" stroke="#547384" stroke-width="2"/>
+        <g text-anchor="middle" font-size="14" fill="white">
+          <text x="95" y="147">0</text><text x="145" y="147">2</text><text x="195" y="147">4</text>
+          <text x="245" y="147">6</text><text x="295" y="147">8 sn</text>
+        </g>
+        <path d="M145 30V127M245 16V127" stroke="#68e1c7" stroke-dasharray="3 4"/>
+        <circle cx="145" cy="30" r="7" fill="#68e1c7"/>
+        <path d="M245 97L254 106L245 115L236 106Z" fill="#68e1c7"/>
+        <g id="ses-imi" stroke="#ffc46d" stroke-width="3" stroke-linecap="round">
+          <path d="M-8 65v6M-4 61v14M0 56v24M4 61v14M8 65v6"/>
+        </g>
+      </svg>
+      <label for="ses-ani">Sesin geldiği an <span id="ses-saniye"></span></label>
+      <input id="ses-ani" type="range" min="3" max="8" step="1" value="4">
+      <output id="sira-sonuc" for="ses-ani"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Yaklaşım atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -49,7 +79,7 @@
             <figcaption>Bu ders için hazırlanmış kurmaca örnek veya temsili düzenek</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Açıklama</dt><dd data-result>Mekanizma yakın anda davranışı başlatan algısal, fizyolojik veya çevresel süreci araştırır. Burada kısa ses aday bir tetikleyicidir.</dd></div>
+            <div><dt>Açıklama</dt><dd data-result>Mekanizma sorusu bir uyaranın nasıl algılandığını ve tepkiyi nasıl başlattığını araştırır. Bu kayıtta kısa ses, olası tetikleyicilerden biridir.</dd></div>
             <div><dt>Hangi gözlem ayırt eder?</dt><dd data-result>Sesi ve aynı şiddette farklı bir sesi ayrı sunmayı düşün. Işık, başka kuş hareketleri ve tehlike görünürlüğü sabitse sesin rolü sınanabilir.</dd></div>
             <div><dt>Yorumun sınırı</dt><dd data-result>Ses ile baş kaldırmanın art arda olması tek başına nedensellik göstermez. İkisi aynı üçüncü olaya yanıt olabilir.</dd></div>
           </dl>
@@ -67,19 +97,21 @@
       <p>Hayvan karşılaştırması, ölçülebilir davranış ve ortak soyun etkisini düşünmeyi kolaylaştırır. İnsan davranışında görev anlamı, sosyal kurumlar, dil ve kuşak farkı da ölçümü etkileyebilir. Evrimsel hipotezler bu farkları açıklayan öngörüler kurduklarında sınanabilir hale gelir.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Sese yakın anda gerçekleşen baş kaldırışı hangi soru açar?</summary><p>Algısal tetikleyici ve tepki zamanlaması yakın mekanizmaya aittir.</p></details>
-      <details class="lesson-question"><summary>Bir davranışın bugün faydalı görünmesi neyi tek başına sağlamaz?</summary><p>Evrimsel köken için bağımsız tarihsel ve karşılaştırmalı gözlem gerekir.</p></details>
-      <details class="lesson-question"><summary>Türler arasındaki benzerlikte ne savı değiştirir?</summary><p>Benzer türler bağımsız tekrar sayılmaz. Akrabalık ve çevre birlikte karşılaştırılır.</p></details>
+      <details class="lesson-question"><summary>Kuşun o anda neden başını kaldırdığını nasıl araştırırsın?</summary><p>Sesten ve gölgeden hangisinin hareketten önce geldiğine bakar, ardından bu uyaranların ayrı ayrı bulunduğu kayıtları karşılaştırırım.</p></details>
+      <details class="lesson-question"><summary>Bir davranışın bugünkü yararını bilmek evrimsel kökenini açıklamaya yeter mi?</summary><p>Kökeni araştırmak için akraba türlerdeki davranışları ve soy geçmişini de incelemek gerekir.</p></details>
+      <details class="lesson-question"><summary>Akraba iki türü karşılaştırırken ortak soy neden önemlidir?</summary><p>Benzer türler bağımsız tekrar sayılmaz. Akrabalık ve çevre birlikte karşılaştırılır.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="kulturel-ve-elestirel-psikoloji.html">Görevin yerel anlamı ve karşılaştırmanın sınırlarını hesaba kat.</a></li>
         <li><a href="gelisim-psikolojisi.html">Bir davranışın yaş ve bağlamla değişmesini karşılaştırmalı tasarımla incele.</a></li>
         <li><a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1439-0310.1963.tb01161.x">Niko Tinbergen, On Aims and Methods of Ethology</a> · 1963 tarihli dört inceleme sorusunu ayıran makale.</li>
@@ -93,20 +125,20 @@
     {
       "mekanizma": [
         "Sürünün bir üyesi kısa ses çıkardı. Ötekiler ⟦aynı anda başını kaldırdı⟧.",
-        "Mekanizma yakın anda davranışı başlatan algısal, fizyolojik veya çevresel süreci araştırır. Burada kısa ses aday bir tetikleyicidir.",
+        "Mekanizma sorusu bir uyaranın nasıl algılandığını ve tepkiyi nasıl başlattığını araştırır. Bu kayıtta kısa ses, olası tetikleyicilerden biridir.",
         "Sesi ve aynı şiddette farklı bir sesi ayrı sunmayı düşün. Işık, başka kuş hareketleri ve tehlike görünürlüğü sabitse sesin rolü sınanabilir.",
         "Ses ile baş kaldırmanın art arda olması tek başına nedensellik göstermez. İkisi aynı üçüncü olaya yanıt olabilir."
       ],
       "gelisim": [
-        "İlk yuvada yavrular başını sesle birlikte kaldırmadı. ⟦Birkaç hafta sonra düzen değişti⟧.",
+        "Yavrular ilk günlerde sesi duyunca başlarını kaldırmıyordu. ⟦Birkaç hafta sonra aynı sese tepki vermeye başladılar⟧.",
         "Gelişim sorusu, yaş, deneyim ve olgunlaşmayla örüntünün nasıl ortaya çıktığını inceler. Tek bir yaştaki karşılaştırmadan bu zaman çizgisi çıkmaz.",
-        "Benzer yaşta farklı ses deneyimi olan koşulları ve aynı koşulda zamanla değişimi karşılaştır. Gözlem, yetişkin taklidi ile yalnız yaşla değişimi ayırmaya yardım eder.",
+        "Sesi daha önce duyan ve duymayan yaşıtların tepkilerini karşılaştır. Sonra aynı yavruları birkaç hafta daha izle. Böylece yaş ve deneyimin etkilerini ayrı ayrı araştırabilirsin.",
         "Farklı yaş grupları farklı yerlerdeyse yaş ve bağlam karışabilir. Tasarım bunu ayırmadan tek bir büyüme açıklaması seçilemez."
       ],
       "islev": [
         "Sesin ardından sürü toplandı. ⟦Yırtıcının yaklaşma mesafesi farklı günlerde değişti⟧.",
         "İşlev sorusu davranışın hayatta kalma veya üreme açısından sonuçlarıyla ilgilenir. Toplanma güncel koşullarda bir koruma olasılığına işaret edebilir.",
-        "Benzer yırtıcı ve alan koşullarında tepkili ve tepkisiz olayların sonuçlarını izlemek gerekir. Uygun karşılaştırma olmadan yarar büyüklüğü çıkmaz.",
+        "Aynı yırtıcının benzer koşullarda yaklaştığı günleri seç. Sürünün toplandığı ve dağınık kaldığı günlerde kuşların ne kadar erken uzaklaşabildiğine bak.",
         "Bugünkü yarar, özelliğin aynı yarar için evrimleştiğini kanıtlamaz. Bu iddia için tarihsel ve karşılaştırmalı destek gerekir."
       ],
       "filogeni": [
@@ -125,5 +157,24 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const panel = document.getElementById("surunun-zamani");
+      const sound = panel.querySelector("#ses-ani");
+      function draw() {
+        const second = Number(sound.value);
+        const delay = 6 - second;
+        panel.querySelector("#ses-imi").setAttribute("transform", "translate(" + (95 + 25 * second) + " 0)");
+        panel.querySelector("#ses-saniye").textContent = second + ". saniye";
+        panel.querySelector("output").textContent = delay === 0
+          ? "Ses ve hareket aynı saniyeye denk geldi. Hangisinin önce olduğunu anlamak için daha hassas bir kayıt gerekir."
+          : delay > 0
+            ? "Kuş başını sesten " + delay + " saniye sonra kaldırdı. Ses de gölge de hareketten önce geldi. Hangisinin etkili olduğunu henüz bilmiyoruz."
+            : "Kuş başını sesten " + -delay + " saniye önce kaldırdı. Bu ses hareketi başlatmış olamaz. Gölgenin payını ayrıca sınaman gerekir.";
+      }
+      sound.addEventListener("input", draw);
+      draw();
+    })();
+  </script>
 </body>
 </html>

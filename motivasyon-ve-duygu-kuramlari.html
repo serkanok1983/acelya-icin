@@ -9,6 +9,12 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
   <script src="shared/app.js"></script>
+  <style>
+    #perde-acilirken label, #perde-acilirken output { display:block; margin:.75rem 0; line-height:1.5; }
+    #perde-acilirken :is(input,select) { width:100%; max-width:100%; min-height:44px; margin:0; font:inherit; box-sizing:border-box; }
+    #perde-acilirken select { color:var(--text); background:var(--bg-input); border:1px solid var(--border); border-radius:.6rem; padding:.4rem; }
+    #perde-acilirken svg { display:block; width:100%; max-width:32rem; margin:1rem auto; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -23,6 +29,25 @@
       <a href="#secim">Serbest seçim için sentetik veri</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+
+    <section class="lesson-explanation" id="perde-acilirken" data-after-concepts aria-labelledby="perde-acilirken-baslik">
+      <h3 id="perde-acilirken-baslik">Perde açılmadan bir dakika önce</h3>
+      <p>Ece aynı parçayı çalacak. İki sahnede de kalbi aynı hızlı tempoda atıyor. Dinleyicileri ve Ece’nin amacını değiştir. Duygusunu anlamana hangi sözü yardım ediyor?</p>
+      <label for="sahne-amaci">Ece kimin için çalıyor?</label>
+      <select id="sahne-amaci"><option value="prova">Arkadaşlarla prova</option><option value="secme">Jüri önünde seçme</option></select>
+      <svg aria-hidden="true" viewBox="0 0 340 158">
+        <rect width="340" height="158" rx="12" fill="#102538"/>
+        <path d="M151 0h38l60 89H91z" fill="#ffda88" opacity=".22"/>
+        <ellipse cx="170" cy="90" rx="92" ry="12" fill="#eab671" opacity=".65"/>
+        <path d="M0 0h89Q64 58 25 65l22 43H0M340 0h-89q25 58 64 65l-22 43h47" fill="#a24460"/>
+        <circle cx="170" cy="34" r="10" fill="#ffda88"/>
+        <path d="M152 83v-21q0-15 18-15t18 15v21" fill="#77e6d4"/>
+        <path d="M126 68h88v12h-88zM134 81v9m72-9v9" fill="#152436" stroke="#152436" stroke-width="4"/>
+        <g class="dinleyenler" fill="#73c6e6"></g>
+      </svg>
+      <output id="sahne-yorumu" for="sahne-amaci" aria-atomic="true"></output>
+      <p>Başka bir müzisyen jüri karşısında kendini daha rahat hissedebilir. Sen de iki sahne için Ece’nin verebileceği farklı birer yanıt düşün.</p>
+    </section>
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Sahne öncesi dört duygu okuması</h2>
@@ -76,41 +101,34 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Davranışın gerekçesi</h3>
-      <p>İçsel motivasyon, bir uğraşın kendisini ilginç veya doyurucu bulmaktır. Dışsal motivasyonda uğraş bir sonuca hizmet eder. Ryan ve Deci’nin öz belirleme kuramında dışsal gerekçeler de farklı düzeyde içselleştirilebilir. Özerklik, yeterlik ve ilişki kurma, kişilerin uğraşa nasıl katıldığını anlamak için önerilen ihtiyaçlardır.</p>
-      <h3>Duygunun bileşenleri</h3>
-      <p>William James bedensel değişimlerin yaşantılanmasına ağırlık verdi. Cannon ve Bard ile anılan tarihsel yaklaşım duygu yaşantısı ile bedensel uyarılmanın paralel gelişebileceğini vurguladı. Schachter ve Singer uyarılma ile duruma verilen etiketi birlikte inceledi. Lazarus, olayın kişinin hedefleri bakımından değerlendirilmesine odaklandı.</p>
-      <h3>Özerklik ve dışsal hedef</h3>
-      <p>Kişi başlangıçta aldığı not için bir işi yapabilir. İşin değerini zaman içinde kendi amaçlarıyla bağdaştırması, gerekçenin ne ölçüde benimsendiğini değiştirir. Görevin dışsal bir sonucu olması tek başına kişinin hareket alanını belirlemez.</p>
-      <h3>Uyarılma, etiket ve değerlendirme</h3>
-      <p>Kalp hızlanmasının yaşantılanması, onun heyecan olarak adlandırılması ve yaklaşan görevin ne anlama geldiğinin değerlendirilmesi ayrı kavramlardır. Kuramlar bunların hangi sırada veya hangi etkileşimle ortaya çıktığını farklı betimler.</p>
-      <h3>Gönüllü sürdürme neyi ölçer?</h3>
-      <p>Seçim açık bırakıldığında bir görevde geçirilen süre, sürdürmenin bir göstergesidir. Önceki deneyim, görev zorluğu, arkadaş etkisi ve mevcut zaman da bu ölçüyü etkileyebilir. Bir araştırmada davranış kaydını kişinin gerekçe bildirimiyle birlikte değerlendirmek mümkündür.</p>
+      <h2>Bir sonraki provada ne sorardın?</h2>
+      <p>Prova çıkışında kalanlara da ayrılanlara da “Bugün kararında ne etkili oldu?” diye sor. Ayrılanların çoğu son otobüse yetişmeye çalışıyorsa aynı provayı daha erken bitirip sonucu yeniden karşılaştırabilirsin.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>Yüzde 65 ile yüzde 40 arasındaki fark nedir?</summary>
-        <p>Oran farkı 65 − 40 = 25 yüzde puandır.</p>
+        <summary>Bir kişi daha kalsaydı oran her grupta beş yüzde puan artar mıydı?</summary>
+        <p>Yirmi kişilik gruplarda evet. Kırk kişilik bir grupta ise aynı kişi 1/40’lık payıyla yalnızca 2,5 yüzde puan eklerdi.</p>
       </details>
       <details class="lesson-question">
-        <summary>Olayın hedefler bakımından yorumlanması en çok hangi kuramla ilişkilidir?</summary>
-        <p>Lazarus’ta duyguyu anlamak için olayın kişiye ve hedeflerine ne ifade ettiğine bakılır.</p>
+        <summary>Bir öğrenci hem heyecanlı hem kaygılı olduğunu söylerse nabzı hangisini doğrular?</summary>
+        <p>Nabzı tek başına bu duyguları ayırt etmez. Öğrencinin hangi anı beklediğini ve neyden çekindiğini sorabilirsin.</p>
       </details>
       <details class="lesson-question">
-        <summary>Öz belirleme kuramının üç ihtiyacı hangileridir?</summary>
-        <p>Kuram özerklik, yeterlik ve ilişkili olmayı temel psikolojik ihtiyaçlar olarak önerir.</p>
+        <summary>Gönüllü çalışan herkes yaptığı işten zevk alır mı?</summary>
+        <p>Bir öğrenci çalışmayı sıkıcı bulsa da değer verdiği bir hedef için sürdürebilir. Bu durumda dışsal bir gerekçeyi benimsemiş olabilir.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="davraniscilik-ve-ogrenme-kuramlari.html">Sonuç ve gözlem düzenlerinin davranışa etkisini karşılaştır</a></li>
         <li><a href="humanistik-ve-varoluscu-psikoloji.html">Seçim, değer ve anlamı tarihsel yaklaşımlarla düşün</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/11392867/">R. Ryan ve E. Deci, Self-Determination Theory (2000)</a></li>
@@ -177,6 +195,24 @@
         return { readouts: ["% " + f(a), "% " + f(b), f(difference) + " yüzde puan"] };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("perde-acilirken");
+      const control = panel.querySelector("input, select");
+      const result = panel.querySelector("output");
+      function update() {
+        const audition = control.value === "secme";
+        const people = audition ? [100, 170, 240] : [60, 104, 148, 192, 236, 280];
+        panel.querySelector(".dinleyenler").innerHTML = people.map(x => '<g transform="translate(' + x + ' 121)"><circle r="11"/><path d="M-20 37v-8q0-14 20-14t20 14v8"/></g>').join("") +
+          (audition ? '<path d="M58 149h224" stroke="#ffc56c" stroke-width="8"/>' : "");
+        result.textContent = audition
+          ? "Ece seçme öncesinde “Ya takılırsam? Gruba girememekten kaygı duyuyorum” diyor. Jürinin kararını hedefi açısından bir risk olarak görüyor."
+          : "Ece provada “Bulduğum yeni sonu arkadaşlarıma dinleteceğim için heyecanlıyım” diyor. Sahneyi bir paylaşım fırsatı olarak görüyor.";
+      }
+      control.addEventListener("input", update);
+      update();
+    })();
   </script>
 </body>
 </html>

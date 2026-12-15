@@ -9,6 +9,17 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
   <script src="shared/app.js"></script>
+  <style>
+    #ezgi-izi svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #ezgi-izi label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #ezgi-izi output { display:block; margin-top:.65rem; line-height:1.6; }
+    #ezgi-izi input[type=range] { display:block; width:100%; min-height:44px; margin:0; accent-color:#098b7c; }
+    #ezgi-izi label:not([for]) { flex-wrap:nowrap; }
+    #ezgi-izi input[type=checkbox] { flex:none; width:1.2rem; height:1.2rem; accent-color:#098b7c; }
+    #ezgi-izi button { min-height:44px; max-width:100%; font-size:1rem; }
+    #ezgi-izi .calan { stroke:white; stroke-width:4; fill:#e6852c; }
+
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -18,6 +29,28 @@
       <h1>Psikoloji Ekolleri ve Tarihi</h1>
       <p>Üç notalık bir ezgide bütün sesler değişti. Onu yine de tanıdın. Başka bir denemede yalnız ortadaki ses değişti. Hangisi kulağına daha yabancı gelir?</p>
     </header>
+    <section class="lesson-explanation" id="ezgi-izi" data-after-concepts aria-labelledby="ezgi-izi-baslik">
+      <h3 id="ezgi-izi-baslik">Üç notayı birlikte taşı</h3>
+      <p>Kesik çizgi ilk ezgiyi, düz çizgi seninkini gösteriyor. İki komşu yatay çizgi arasındaki yükseklik farkı yarım ses. Önce üç notayı birlikte yükselt, sonra yalnızca ortadaki notayı bir adım daha yükselt. İki çizginin eğimleri hangi durumda aynı kalıyor?</p>
+      <svg viewBox="0 0 320 178" aria-hidden="true">
+        <defs><pattern id="yarim-ses" width="320" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H320" stroke="#345166"/></pattern></defs>
+        <rect x="22" y="10" width="276" height="142" fill="url(#yarim-ses)"/>
+        <g stroke="#ffc46d" stroke-width="2.5" fill="#102332">
+          <path d="M44 144L160 96L276 60" stroke-dasharray="5 5"/>
+          <circle cx="44" cy="144" r="10"/><circle cx="160" cy="96" r="10"/><circle cx="276" cy="60" r="10"/>
+        </g>
+        <g fill="#68e1c7">
+          <polyline stroke="#68e1c7" stroke-width="3" fill="none"/>
+          <circle cx="44" r="6"/><circle cx="160" r="6"/><circle cx="276" r="6"/>
+        </g>
+        <g font-size="14" text-anchor="middle" fill="white"><text x="44" y="169">1. nota</text><text x="160" y="169">2. nota</text><text x="276" y="169">3. nota</text></g>
+      </svg>
+      <label for="ezgi-aktar">Üç notayı kaç yarım ses taşıyalım? <span id="ezgi-miktar"></span></label>
+      <input type="range" min="0" max="4" value="2" id="ezgi-aktar">
+      <label><input id="ezgi-orta" type="checkbox">Ortadaki notayı bir adım daha yükselt</label>
+      <button type="button" class="app-btn-ghost" id="ezgi-dinle" data-listen>Önce ilk ezgiyi, sonra benimkini çal</button>
+      <output id="ezgi-sonuc" for="ezgi-aktar ezgi-orta"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#karsilastirma">Bir ezgiye farklı sorular</a>
       <a href="#sinama">Kendini sına</a>
@@ -52,14 +85,14 @@
       <h3>Birden çok araştırma programı</h3>
       <p>William James, 1890 tarihli eserinde bilinç akışını ve zihinsel süreçlerin gündelik yaşamdaki işlevini tartıştı. Max Wertheimer, Wolfgang Köhler ve Kurt Koffka ile anılan Gestalt geleneği algısal örgütlenmeye yöneldi. Ezgiyi tanıma örneğinde, tek tek notaların mutlak yüksekliği değişirken aralarındaki örüntü büyük ölçüde korunabilir.</p>
       <h3>Zihin nasıl incelenir?</h3>
-      <p>Deneysel programlar uyarıcı özelliklerini, yanıt süresini ve hata oranını kontrol edebilir. Gestalt araştırmacısı ses dizisinin ilişkilerini değiştirirken bir bilişsel psikolog, tanımanın bellekteki temsil ve dikkat yüküyle nasıl değiştiğine bakabilir.</p>
+      <p>Bir deneyde araştırmacı uyarıcının özelliklerini kontrol eder, yanıt süresini ve hata oranını ölçer. Gestalt araştırmacısı ses dizisinin ilişkilerini değiştirirken bir bilişsel psikolog, tanımanın bellekteki temsil ve dikkat yüküyle nasıl değiştiğine bakabilir.</p>
       <h3>Ölçülebilir davranış</h3>
       <p>Watson’ın 1913 programı gözlenebilir davranışa ağırlık verdi. Öğrenme çalışmasında geçmişte hangi uyaranların birlikte belirdiği veya hangi eylemin ardından hangi sonucun geldiği sorulabilir. Psikanaliz ayrı bir klinik geleneği izleyerek konuşma ve ilişki örüntülerini yorumladı.</p>
       <h3>Çağdaş bakışlar</h3>
       <p>Hümanistik psikoloji kişinin yaşantısını ve seçimlerini inceler. Evrimsel açıklamalar özelliklerin geçmişteki seçilimle ilişkisine hipotezler kurar. Sinirbilim ölçülebilir beyin süreçlerini araştırır. Her düzeyde açıklamayı benzer sonuç verebilecek başka süreçlerden ayıracak bir karşılaştırma gerekir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Bir ezginin tonunu değiştirip aralıkları korumak neyi sınar?</summary>
@@ -74,7 +107,7 @@
         <p>Wundt’un laboratuvarı, psikolojinin bağımsız deneysel bir alan olarak kurumlaşmasına katkı sağladı.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="davraniscilik-ve-ogrenme-kuramlari.html">Öğrenmede ipucu ve sonuçların etkisini incele</a></li>
@@ -82,6 +115,8 @@
         <li><a href="freud-ve-klasik-psikanaliz.html">Klinik yorumun tarihsel dayanaklarına bak</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology">OpenStax, Psikoloji Tarihi</a></li>
@@ -148,6 +183,99 @@
       },
 
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("ezgi-izi");
+      const shift = panel.querySelector("#ezgi-aktar");
+      const middle = panel.querySelector("#ezgi-orta");
+      const play = panel.querySelector("#ezgi-dinle");
+      const base = [0, 4, 7];
+      const notes = () => base.map((step, i) => step + Number(shift.value) + (i === 1 && middle.checked ? 1 : 0));
+      const marks = panel.querySelectorAll("polyline ~ circle");
+      const result = panel.querySelector("output");
+      function draw() {
+        const pitch = notes();
+        const points = pitch.map((step, i) => {
+          const y = 144 - step * 12;
+          marks[i].setAttribute("cy", y);
+          return (44 + 116 * i) + "," + y;
+        });
+        panel.querySelector("polyline").setAttribute("points", points.join(" "));
+        panel.querySelector("#ezgi-miktar").textContent = shift.value;
+        result.textContent = "Yeni konumlar " + pitch.join(", ") + ". Aralıklar " +
+          (pitch[1] - pitch[0]) + " ve " + (pitch[2] - pitch[1]) + " yarım ses. " +
+          (middle.checked ? "İlk adım büyüdü, ikincisi küçüldü." : "İki adım da ilk ezgideki kadar.");
+      }
+      panel.addEventListener("input", draw);
+      draw();
+
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      const dots = panel.querySelectorAll("svg circle");
+      const startLabel = play.textContent;
+      let context;
+      let playing = [];
+      let frame, active, pending;
+      function highlight(dot) {
+        if (active === dot) return;
+        active?.classList.remove("calan");
+        active = dot;
+        active?.classList.add("calan");
+      }
+      function stop() {
+        pending = null;
+        cancelAnimationFrame(frame);
+        highlight(null);
+        playing.forEach(note => note.stop());
+        playing = [];
+        play.textContent = startLabel;
+      }
+      play.hidden = !Audio;
+      play.addEventListener("click", async () => {
+        if (pending || playing.length) return stop();
+        const request = Symbol();
+        pending = request;
+        play.textContent = "Durdur";
+        try {
+          context ||= new Audio();
+          await context.resume();
+          if (pending !== request) return;
+          pending = null;
+          const start = context.currentTime + 0.04;
+          const times = [];
+          [...base, ...notes()].forEach((step, i) => {
+            const tone = context.createOscillator();
+            const volume = context.createGain();
+            const t = start + i * 0.36 + (i >= 3 ? 0.32 : 0);
+            tone.frequency.value = 261.626 * 2 ** (step / 12);
+            volume.gain.setValueAtTime(0, t);
+            volume.gain.linearRampToValueAtTime(0.1, t + 0.015);
+            volume.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+            tone.connect(volume).connect(context.destination);
+            tone.start(t);
+            tone.stop(t + 0.35);
+            playing.push(tone);
+            times.push(t);
+          });
+          // Sesle görseli aynı saatten oku. Arka plandan dönünce notalar kaymasın.
+          function follow() {
+            const now = context.currentTime;
+            if (now >= times.at(-1) + 0.35) return stop();
+            highlight(dots[times.findIndex(t => t <= now && now < t + 0.35)]);
+            frame = requestAnimationFrame(follow);
+          }
+          follow();
+        } catch {
+          stop();
+          play.textContent = "Ses açılamadı. Yeniden dene";
+        }
+      });
+      panel.addEventListener("input", stop);
+      document.addEventListener("click", event => {
+        if (event.target.closest(".digest-section-head button, #gorsel-anlatim")) stop();
+      }, true);
+      window.addEventListener("pagehide", stop);
+    })();
   </script>
 </body>
 </html>

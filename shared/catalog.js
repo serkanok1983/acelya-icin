@@ -3503,7 +3503,7 @@ window.ACELYA_CATALOG = {
   },
   "gelisim-psikolojisi": {
     "title": "Yaş ve Kuşak Nasıl Ayrılır?",
-    "tagline": "Kesitsel ve boylamsal veriye geçiş yapın. Yapay bir ölçümde yaş, kuşak ve ölçüm koşulunun katkısını ayırın.",
+    "tagline": "İki yaş grubunun puan farkını incele. Ardından aynı insanları yirmi yıl boyunca izleyip yaş, kuşak ve ölçüm koşullarının etkisini karşılaştır.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 21,
@@ -8695,7 +8695,7 @@ window.ACELYA_CATALOG = {
   },
   "sosyal-psikoloji": {
     "title": "Grup, Durum ve Davranış",
-    "tagline": "Yanıtın görünürlüğünü ve yardım fırsatının güçlüğünü değiştirin. Kurgusal iki çalışmayı karşılaştırın.",
+    "tagline": "İki grubun yardım fırsatlarını eşitle. Ardından bir çizgi oylamasında yanıtı herkes duyduğunda çoğunluğa katılımın nasıl değiştiğini incele.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 22,

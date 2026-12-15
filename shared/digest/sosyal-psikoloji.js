@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sosyal-psikoloji"] = {
   "slug": "sosyal-psikoloji",
-  "predict": "Seçtiğin gruplamada hangi ekibin başarı oranının daha yüksek çıkmasını bekliyorsun?",
+  "predict": "Görevleri bu biçimde sayınca hangi grubun daha sık yardım ettiğini göreceğini düşünüyorsun?",
   "transfer": {
     "prompt": "Bir gruba iki resimden hangisini beğendiğini soruyorsun. Önce herkes cevabını yüksek sesle veriyor, sonra gizli oy kullanıyor. Çoğunluğa katılanların sayısı azalırsa hangi açıklama güçlenir?",
     "answer": "Açık oylamada bazı kişiler gruptan ayrışmak istememiş olabilir. Gizlilik bu baskıyı azalttığı için normatif etki yorumu güçlenir. İkinci oylamanın sırf ikinci olmasından kaynaklanan farkı incelemek için başka bir grupta sırayı değiştir."
@@ -10,25 +10,33 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 22,
-  "tagline": "Yanıtın görünürlüğünü ve yardım fırsatının güçlüğünü değiştirin. Kurgusal iki çalışmayı karşılaştırın.",
-  "hook": "Yüz görevden yetmiş altısını tamamlayan bir ekiple kırk üçünü tamamlayan bir ekip düşün. Kolay ve zor görevleri ayrı ayrı inceleyince aynı ekibi mi daha başarılı bulursun?",
-  "bigIdea": "Bir grubun davranışını yorumlarken üyelerinin hangi koşullarla karşılaştığını araştır. Bir ekip daha çok kolay görev üstlenmiş olabilir. Benzer biçimde, bir kişinin yanıtını değerlendirirken de o yanıtı tek başına mı yoksa başkalarının önünde mi verdiğini bilmek önemlidir.",
+  "tagline": "İki grubun yardım fırsatlarını eşitle. Ardından bir çizgi oylamasında yanıtı herkes duyduğunda çoğunluğa katılımın nasıl değiştiğini incele.",
+  "hook": "Yüz yardım isteğinin bir grupta yetmiş altısı, ötekinde kırk üçü karşılık buluyor. Kolay ve zor istekleri ayırırsan aynı grubun daha sık yardım ettiğini görür müsün?",
+  "bigIdea": "Bir davranışı açıklamak için kişinin önündeki seçenekleri ve çevresindekilerin etkisini birlikte düşün.",
   "story": [
     "Sosyal psikoloji çevredeki insanların, normların ve rollerin düşünce veya davranışla ilişkisini araştırır. Herkes aynı sırada duruyorsa kişi bunun işe yaradığını düşünebilir, gruba aykırı görünmek istemeyebilir ya da ikisini birden yaşayabilir.",
     "Asch’ın çizgi karşılaştırma deneylerinde katılımcı, kendi yanıtını vermeden önce gruptakilerin önceden belirlenmiş yanıtlarını duyuyordu. Buradaki iki çalışmada kurgusal veriler kullanıyoruz. İlkinde yanıtın kimler tarafından duyulduğunu, ikincisinde görevin güçlüğünü izle."
   ],
   "core": [
     {
-      "heading": "Normatif ve bilgisel etki",
-      "body": "Kabul görme isteğiyle gruba uyum normatif etkiyle, başkalarının doğruyu bildiğini düşünerek uyum bilgisel etkiyle ilişkilidir. Bu süreçler aynı anda işleyebilir. Açık veya gizli yanıt tek başına niyeti ölçmez."
+      "heading": "Davranışa neden aramak",
+      "body": "Bir arkadaşın masayı taşımana yardım etmedi. “İsteksizdi” dersen davranışını kişisel bir özelliğe, “Derse yetişmesi gerekiyordu” dersen içinde bulunduğu duruma bağlıyorsun. Bir davranışa neden yüklemeye atıf denir. Bu iki açıklamayı ayırmak için arkadaşının başka günlerde ne yaptığına bakabilirsin."
     },
     {
-      "heading": "Rastgele atama",
-      "body": "Katılımcıların koşullara rastgele dağıtılması, başlangıçtaki farkları tek bir koşula yığmama amacını taşır. Bir çalışmanın sonuç özeti oranların yanı sıra örnekleme belirsizliğini ve uygulama koşullarını da belirtmelidir."
+      "heading": "Oranın içinde fırsatlar da var",
+      "body": "Yardım sayısını yardım etme fırsatlarının sayısına böl. Kolay fırsatlarda yardım oranı daha yüksekse bu fırsatların sık görüldüğü bir grupta toplam oran da yükselebilir. Grupları benzer koşullarda karşılaştırmak için önce kolay, sonra zor fırsatları kendi içinde ele al.",
+      "more": "Toplam neden tersini söyleyebilir?",
+      "further": "Her grubun toplam oranı, kolay ve zor koşullardaki oranlarının ağırlıklı ortalamasıdır. Ağırlık, o koşulun bütün fırsatlar içindeki payıdır. Her iki koşulda da önde olan grubun toplamda geriye düşmesi Simpson paradoksunun bir örneğidir. Hangi karşılaştırmayı kullanacağın sorduğun soruya bağlıdır."
     },
     {
-      "heading": "Bağlama göre oran",
-      "body": "A ekibinin her beş görevinden dördü kolay, B ekibinde bu oran beşte bir. İki görev türünü ayrı ayrı incelediğinde gördüğün sıralama, hepsini birlikte saydığında tersine dönebilir. Bu yüzden bir oranı yorumlarken paydada hangi görevlerin ağırlıkta olduğuna bak."
+      "heading": "Bir başkası seni duyunca ne değişir?",
+      "body": "Sınıfta herkes seninkinden farklı bir çizgi seçti. “Belki daha iyi gördüler” diyerek onlara katılırsan bilgisel etki, “Yanlış bile olsa tek başıma kalmayayım” dersen normatif etki öne çıkar. Çoğunluğa uyan iki kişi aynı yanıtı farklı gerekçelerle verebilir."
+    },
+    {
+      "heading": "Tek bir koşulu değiştir",
+      "body": "Herkes önce çoğunluğun yanıtını duysun. Kimin sesli yanıt vereceğini, kimin gizlice işaretleyeceğini kura belirlesin. Rastgele atama, başlangıçtaki farklılıkların bir grupta sistemli biçimde toplanmasını önlemeye yardım eder. Çoğunluğa katılımı karşılaştırırken çizgileri iki grupta da aynı tut.",
+      "more": "Gizli oylama neyi ayırır?",
+      "further": "Yanıtı gizlemek, dışlanma kaygısını azaltabilir. Yine de kişi diğerlerinin daha iyi gördüğünü düşünebilir. İki koşulun oranları arasındaki fark, tek tek insanların hangi gerekçeyle davrandığını göstermez."
     }
   ],
   "lab": {
@@ -36,24 +44,24 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
     "experiments": [
       {
         "title": "Açık ve gizli yanıt",
-        "predict": "Açık koşulda uyma oranı gizli koşulun kaç yüzde puan üzerinde?",
-        "do": "Görevin güçlüğü için Açık seçik çizgi karşılaştırması'nı seçin. Veri tablosunu açın.",
-        "observe": "14 / 40 = % 35 ve 6 / 40 = % 15. Fark 20 yüzde puan.",
-        "explain": "Her oran kendi koşulundaki kişi sayısına bölünür. Sonra oranlar doğrudan çıkarılır."
+        "predict": "Çizgiler kolay ayırt edildiğinde sesli ve gizli yanıtlar arasında ne kadar fark beklersin?",
+        "do": "Açık seçik çizgi karşılaştırmasını seç. Veri tablosunda her grubun kaç kişiden oluştuğuna bak.",
+        "observe": "Sesli yanıtta 14/40 = %35, gizli yanıtta 6/40 = %15 çoğunluğa katılıyor. Fark 20 yüzde puan.",
+        "explain": "Her grup 40 kişiden oluştuğu için sekiz kişilik farkın oranlara yansıması 8/40 = 0,20 olur."
       },
       {
         "title": "Görev güçlüğü",
-        "predict": "Belirsiz çizgilerde iki oran da artabilir mi?",
-        "do": "Görevin güçlüğü'nü Belirsiz çizgi karşılaştırması olarak değiştirin.",
-        "observe": "% 60 ve % 40 görünür. İki oran yükselir, fark 20 yüzde puan kalır.",
-        "explain": "Yapay düzen, görev güçlüğünün oranlara ortak katkısı olabileceği bir örnek. Gerçek mekanizmayı göstermek için ek ölçüm gerekir."
+        "predict": "Çizgileri ayırt etmek zorlaştığında çoğunluğun yanıtı hangi grup için daha önemli olabilir?",
+        "do": "Belirsiz çizgi karşılaştırmasını seç. Her grubun yeni oranını ilk görevdeki oranıyla karşılaştır.",
+        "observe": "Sesli yanıtta oran %60’a, gizli yanıtta %40’a yükselir. Aradaki fark yine 20 yüzde puandır.",
+        "explain": "Her iki oran da 25 yüzde puan arttı. Çizgileri ayırt etmek zorlaştıkça katılımcılar başkalarının bilgisine daha çok güvenmiş olabilir. Bunu sınamak için katılımcılara ne düşündüklerini sorabilirsin."
       },
       {
         "title": "Toplam ve tabaka",
-        "predict": "A grubu toplamda öndeyse benzer fırsatlarda da önde mi?",
-        "do": "Karşılaştırılan fırsat'ı Tümü, Kolay, Zor olarak sırayla seçin. A − B farkını okuyun.",
+        "predict": "A grubu toplamda daha sık yardım ediyorsa aynı güçlükteki fırsatlarda da önde midir?",
+        "do": "Tümü, Kolay ve Zor seçeneklerini sırayla seç. A − B farkının işaretini izle.",
         "observe": "Fark toplamda +33, kolayda −5, zorda −10 yüzde puan.",
-        "explain": "A'nın kayıtlarında yüksek başarı olasılıklı kolay fırsatlar ağırlıkta. Toplam bu farklı bileşimleri içeriyor."
+        "explain": "A grubunun karşılaştığı fırsatların çoğu kolay. Koşulları ayırınca iki grubu aynı güçlük düzeyinde karşılaştırıyorsun."
       }
     ]
   },
@@ -72,14 +80,14 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
     }
   ],
   "worked": {
-    "title": "Toplam yardım farkını bul",
-    "prompt": "A kolayda 72/80, zorda 4/20. B kolayda 19/20, zorda 24/80. Toplam fark nedir?",
+    "title": "İki koşulda da önde, toplamda geride",
+    "prompt": "A grubu 80 kolay, 20 zor fırsatla karşılaşıyor. B grubunda bu sayılar tersine dönüyor. Hangi grup daha sık yardım ediyor?",
     "steps": [
-      "A'da 72 + 4 = 76 yardım, 80 + 20 = 100 fırsat.",
-      "B'de 19 + 24 = 43 yardım, 20 + 80 = 100 fırsat.",
-      "% 76 − % 43 = 33 yüzde puan."
+      "Kolay fırsatları karşılaştır. A grubunda 72/80 = %90, B grubunda 19/20 = %95. B, 5 yüzde puan önde.",
+      "Zor fırsatlara geç. A grubunda 4/20 = %20, B grubunda 24/80 = %30. B bu kez 10 yüzde puan önde.",
+      "Şimdi her grubun kendi 100 fırsatını say. A için 72 + 4 = 76, B için 19 + 24 = 43 yardım kaydı var. Toplamda A, 33 yüzde puan öne geçti."
     ],
-    "result": "A’nın toplamı 76/100, B’ninki 43/100’dür. Oysa kolay koşulda B %95’e karşı %90, zor koşulda %30’a karşı %20 ile öndedir. A’nın 100 denemesinin 80’i kolayken B’nin yalnızca 20’si kolaydır. Toplam sıralamayı bu farklı ağırlıklar tersine çevirir."
+    "result": "A’nın fırsatlarının beşte dördü kolaydı. B’nin ise beşte dördü zordu. Ya iki grupta da kolay fırsatların payı aynı olsaydı?"
   },
   "misconceptions": [
     {
@@ -115,7 +123,7 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
   ],
   "bridge": {
     "body": [
-      "Sosyal Psikoloji ve Araştırma Yöntemleri derslerinde aynı hipotezin farklı görev ve örneklemlerde sınanması önemlidir. Nedensel bir iddia için hangi değişkenin nasıl değiştirildiğini, kimlerin izlendiğini ve hangi karşılaştırmanın yapıldığını belirleyin."
+      "Sosyal Psikoloji ve Araştırma Yöntemleri derslerinde aynı hipotezin farklı görev ve örneklemlerde sınanması önemlidir. Nedensel bir iddia için hangi değişkenin nasıl değiştirildiğini, kimlerin izlendiğini ve hangi karşılaştırmanın yapıldığını belirle."
     ],
     "topics": [
       "Toplumsal etki",
@@ -125,34 +133,34 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
   },
   "quiz": [
     {
-      "question": "% 60 ile % 40 arasındaki fark kaç yüzde puandır?",
+      "question": "Sesli yanıtta %60, gizli yanıtta %40 çoğunluğa katılıyor. Aradaki fark kaç yüzde puan?",
       "options": [
         "40",
         "50",
         "20"
       ],
       "answer": 2,
-      "explanation": "Yüzde puan hesabında iki yüzdeyi doğrudan çıkarın."
+      "explanation": "60 − 40 = 20 yüzde puan. Oransal artışı bulmak isteseydin bu farkı başlangıç düzeyine bölerdin."
     },
     {
-      "question": "Grup doğru biliyor diye yanıtını benimsemek en çok hangi etkiye örnektir?",
+      "question": "“Onlar çizgiyi daha iyi görmüştür” diye düşünerek gruba katılan kişide hangi etki öne çıkar?",
       "options": [
         "Bilgisel etki",
-        "Ölçüm hatası",
-        "Katılımcı kaybı"
+        "Normatif etki",
+        "Otoriteye itaat"
       ],
       "answer": 0,
-      "explanation": "Bu örnekte grubun doğruluk hakkında bilgi sağladığı varsayılıyor."
+      "explanation": "Kişi, çoğunluğun görüşünü doğru yanıtı bulmak için bir ipucu olarak kullanıyor."
     },
     {
-      "question": "Toplam yardım oranı ters sıralama veriyorsa ilk hangi ölçüye bakılır?",
+      "question": "Toplam yardım oranı iki alt gruptaki sıralamayı da tersine çeviriyorsa önce hangi bilgiyi ararsın?",
       "options": [
-        "Sadece A'nın toplamına",
-        "Fırsat türleri ve ağırlıklarına",
-        "Ölçüm saatinin adına"
+        "Yalnız toplam yardım sayısını",
+        "Her grupta kolay ve zor fırsatların payını",
+        "İki grubun birleşik yardım oranını"
       ],
       "answer": 1,
-      "explanation": "Tabakaların oranı ve her gruptaki bileşim hangi etkinin toplama girdiğini gösterir."
+      "explanation": "Toplam oran hesaplanırken daha sık karşılaşılan fırsat türüne daha fazla ağırlık verilir."
     }
   ],
   "reasoning": [
@@ -167,12 +175,12 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
     {
       "href": "gelisim-psikolojisi.html",
       "title": "Gelişim Psikolojisi",
-      "why": "Kuşak farkıyla yaş etkisinin aynı karşılaştırmada nasıl birleşebildiğine bakın."
+      "why": "Kuşak farkıyla yaş etkisinin aynı karşılaştırmada nasıl birleşebildiğine bak."
     },
     {
       "href": "sosyal-modeller-ve-aglar.html",
       "title": "Sosyal Modeller ve Ağlar: Basit Kurallar, Şaşırtıcı Toplumlar",
-      "why": "Davranışların bağlantılar boyunca yayılması için kullanılan modelleri deneyin."
+      "why": "Davranışların bağlantılar boyunca yayılması için kullanılan modelleri dene."
     }
   ],
   "sources": [
@@ -187,5 +195,24 @@ window.ACELYA_DIGEST["sosyal-psikoloji"] = {
       "note": "Rastgele atama ve deney koşulları."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Görevleri ayır": {
+      "at": 700,
+      "question": "Yalnızca zor görevlerdeki dolu noktaları say. Hangi grubun yardım oranı daha yüksek?",
+      "description": "A grubu 20 zor görevden 4’ünde, B grubu 80 zor görevden 24’ünde yardım etti. Oranlar sırasıyla %20 ve %30. Bu görev türünde B önde."
+    },
+    "Toplamı birleştir": {
+      "at": 860,
+      "question": "İki gruptan da yüz kez yardım istendiği hâlde turkuaz noktaların sayısı neden farklı?",
+      "description": "Turkuaz noktalar kolay görevleri gösteriyor. A’nın yüz görevinin 80’i, B’ninkilerin 20’si kolay. Yardım sayılarını toplarken farklı güçlükteki görevleri bir araya getiriyoruz."
+    }
+  },
+  "reading": {
+    "question": "Daha çok yardım eden grup daha mı yardımsever?",
+    "intro": "Bir atölyede birinin yere düşen kalemini uzatmak birkaç saniye, ağır bir masayı başka odaya taşımak çok daha uzun sürüyor. İki grubun yardım kayıtlarını okurken önce ne kadar sık yardım ettiklerini, sonra hangi fırsatlarla karşılaştıklarını incele.",
+    "lens": "Dolu işaretler yardım edilen durumları gösteriyor. Önce kolay ve zor görevleri ayrı ayrı karşılaştır. İki görev türünü birleştirdiğinde sıralamaya ne olduğuna bak.",
+    "practice": "İki gruba aynı fırsatları ver",
+    "takeaway": "A grubu toplamda daha çok yardım etti. Aynı güçlükteki fırsatları karşılaştırınca ise B’nin oranı daha yüksek. İnsanları bir özellikleriyle tanımlamadan önce hangi koşullarda seçim yaptıklarını sor."
+  }
 };

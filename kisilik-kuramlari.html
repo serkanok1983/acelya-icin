@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
   <script src="shared/app.js"></script>
+  <style>
+    #dort-sunum label, #dort-sunum output { display:block; margin:.75rem 0; line-height:1.5; }
+    #dort-sunum :is(input,select) { width:100%; max-width:100%; min-height:44px; margin:0; font:inherit; box-sizing:border-box; }
+    #dort-sunum select { color:var(--text); background:var(--bg-input); border:1px solid var(--border); border-radius:.6rem; padding:.4rem; }
+    #dort-sunum .sunumlar { display:grid; grid-template-columns:auto repeat(4,minmax(0,1fr)); align-items:center; gap:5px; background:#132536; color:#fff; padding:.8rem; border-radius:12px; }
+    #dort-sunum svg { width:100%; background:#233e52; border-radius:4px; }
+    #dort-sunum .ses { color:#77e6d4; background:#154a53; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -23,6 +31,16 @@
       <a href="#ikiz">Sentetik ikiz korelasyonları</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+
+    <section class="lesson-explanation" id="dort-sunum" data-after-concepts aria-labelledby="dort-sunum-baslik">
+      <h3 id="dort-sunum-baslik">Kayıtları sen seç</h3>
+      <p>Her satır bir sunum, her kutu bir zaman aralığı. Ses dalgası Deniz’in o aralıkta konuştuğunu gösteriyor. Tanıdık sınıftaki sunumların sayısını artırırsan genel oran nasıl değişir?</p>
+      <label for="tanik-sayisi">Tanıdık sınıftaki sunum sayısı (0–4)</label>
+      <input id="tanik-sayisi" type="range" min="0" max="4" value="2">
+      <div class="sunumlar" aria-hidden="true"></div>
+      <output id="konusma-payi" for="tanik-sayisi" aria-atomic="true"></output>
+      <p>Her ortamda aynı kuralı kullandık. Oran değiştiğinde önce hangi kayıtlara daha çok yer verdiğine bak.</p>
+    </section>
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Sunuma çıkan öğrenci</h2>
@@ -77,41 +95,34 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Sözcüklerden boyutlara</h3>
-      <p>Araştırmacılar insanları tanımlayan sözcüklerin puanlarının birlikte nasıl değiştiğine bakabilir. Faktör analizi, çok sayıda ölçümdeki ortak değişimi daha az sayıda boyutla ifade etmeye çalışır. Beş Faktör yaklaşımı dışadönüklük, uyumluluk, sorumluluk, duygusal dengesizlik ve deneyime açıklık gibi sürekli boyutlar kullanır.</p>
-      <h3>Kişi, durum ve örneklem</h3>
-      <p>Sosyal bilişsel yaklaşımlar beklentilerin, davranışın ve çevrenin karşılıklı etkisini ele alır. Psikodinamik yaklaşım çatışma ve ilişki örüntülerine, hümanistik yaklaşım öznel yaşantı ve benlik algısına bakabilir. Davranış genetiğinde ikiz korelasyonları bir örneklem içindeki farklılıkların kaynaklarına ilişkin sınırlı çıkarımlar sağlar.</p>
-      <h3>Puan bir boyut üzerindedir</h3>
-      <p>Dışadönüklük puanı düşük veya yüksek olabilir, arada da çok sayıda değer bulunur. Birden çok durumdaki davranış veya bildirim kullanılabilir. Faktörün tekrarlanabilirliği, aracın dili ve örneklemi ayrı değerlendirilir.</p>
-      <h3>ACE bileşenleri</h3>
-      <p>Basit modelde A eklemeli genetik varyans, C paylaşılan çevreye bağlı varyans, E ise paylaşılmayan çevre ve ölçüm hatası kalanıdır. Bir yumurta ikizlerinde A + C, çift yumurta ikizlerinde 0,5A + C korelasyonu beklenir.</p>
-      <h3>Varsayımlar ve sınır</h3>
-      <p>İki ikiz grubunun ölçülen özelliğe ilişkin çevresel benzerliğinin uygun olduğu varsayılır. Örneklem, ölçüm hatası ve gen-çevre ilişkisi tahminleri değiştirebilir. Bir varyans oranı toplumdaki ve bağlamdaki farklılığı özetler.</p>
+      <h2>Hesaptan sonra varsayımlara dön</h2>
+      <p>Bir varyans payı sıfırın altına inemez. Hesaplayıcı negatif bir pay verirse, iki korelasyonun bu basit modele sığmadığını görmüş olursun. Örneklemin büyüklüğü, ölçümün güvenirliği ve genlerle çevrenin nasıl ilişkili olduğu araştırılmaya değer.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>Dışadönüklük puanı Beş Faktör yaklaşımında nedir?</summary>
-        <p>Puanlar bir aralıkta yer alır, iki zorunlu kutuya ayrılmaz.</p>
+        <summary>Her sunumda yarım dakika konuşan iki kişinin işaret sayısı farklı olabilir mi?</summary>
+        <p>Evet. Biri tek seferde, diğeri dört aralığa yayarak konuşabilir. Toplam süre aynı kalır.</p>
       </details>
       <details class="lesson-question">
-        <summary>Ölçüm hatası sade ACE’nin hangi bölümüne girer?</summary>
-        <p>E, ortak genetik ve çevresel etkenler çıkarıldıktan sonra kalan varyansı içerir.</p>
+        <summary>Yeni grupta söz alma fırsatı hiç doğmadıysa hangi gözlem eksik?</summary>
+        <p>Deniz’in kendisine söz verildiğinde nasıl karşılık verdiğini bilmiyoruz. Benzer fırsatlar sunan grupları karşılaştırabiliriz.</p>
       </details>
       <details class="lesson-question">
-        <summary>Tek yumurta korelasyonu 0,60, çift yumurta 0,40 ise A kaçtır?</summary>
-        <p>A = 2 × (0,60 − 0,40) = 0,40 olarak hesaplanır.</p>
+        <summary>A = 0,40 sonucunu Deniz için nasıl yorumlarsın?</summary>
+        <p>Bu oran örneklemdeki puan farklılıklarıyla ilgilidir. Deniz’in davranışının ne kadarını genlerin belirlediği sonucunu vermez.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="psikometri-ve-olcme.html">Puanların ölçüm hatası ve geçerliğini incele</a></li>
         <li><a href="regresyon-ve-korelasyon.html">Korelasyonun neyi ölçtüğünü ve sınırlarını gör</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://projects.ori.org/lrg/pdfs_papers/goldberg.big-five-factorsstructure.jpsp.1990.pdf">L. R. Goldberg, An Alternative Description of Personality (1990)</a></li>
@@ -179,6 +190,32 @@
         };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("dort-sunum");
+      const control = panel.querySelector("input, select");
+      const result = panel.querySelector("output");
+      const grid = panel.querySelector(".sunumlar");
+      function update() {
+        const familiar = Number(control.value);
+        const marked = 4 + familiar * 3;
+        grid.replaceChildren();
+        for (let i = 0; i < 4; i++) {
+          const label = document.createElement("b");
+          label.textContent = i < familiar ? "Tanıdık" : "Yeni";
+          grid.append(label);
+          for (let j = 0; j < 4; j++) {
+            const active = i < familiar || j === 0;
+            const path = active ? "M4 16h6l3-6 4 13 5-20 6 26 4-17 3 4h9" : "M6 16h36";
+            grid.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 48 32" class="' + (active ? "ses" : "") + '"><path fill="none" stroke="currentColor" stroke-width="2" d="' + path + '"/></svg>');
+          }
+        }
+        result.textContent = familiar + " tanıdık sınıf, " + (4 - familiar) + " yeni grup. Konuşma işareti olan aralıkların payı " + marked + "/16 = %" + (marked * 6.25).toLocaleString("tr-TR") + ".";
+      }
+      control.addEventListener("input", update);
+      update();
+    })();
   </script>
 </body>
 </html>

@@ -12,23 +12,36 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
     "prompt": "Bir arkadaşın mesajını okudu ama yanıt vermedi. “Bana kızmış” düşüncesini, gözlediğin olaydan nasıl ayırırsın?",
     "answer": "Okundu işareti ve yanıtın henüz gelmemesi kaydedebildiğin iki ayrıntıdır. Kızgınlık, bu ayrıntılara verdiğin olası bir anlamdır. Aynı gözlemin “Şu anda yazacak zamanı yok” yorumuyla da bağdaşması, aradaki farkı gösterir."
   },
-  "bigIdea": "Sözcüğü okumakla mürekkebin rengini söylemek iki ayrı görevdir. İki ipucu farklı yanıtlara götürdüğünde rengi söylemek zorlaşabilir. Bunu sınamak için çok sayıda denemede yanıt sürelerini ve hataları karşılaştırmak gerekir.",
+  "bigIdea": "Bilişsel psikoloji, dikkatin ve belleğin nasıl çalıştığını gözlenebilir ipuçlarıyla araştırır. Bir tepkinin süresini ölçebiliriz. Bu süreyi hangi zihinsel işlemin uzattığını anlamak ise karşılaştırma gerektirir.",
   "story": [
-    "Bilişsel psikoloji, algı, bellek ve dildeki işlemleri gözlenebilir davranıştan hareketle açıklamaya çalışır. Stroop’un 1935 deneylerinde sözcüğü okumak ile mürekkep rengini adlandırmak ayrı görevlerdi. Uyuşmayan sözcük, renk adlandırmayı yavaşlatabilir. Tepki süresi, farklı zorluktaki görevleri karşılaştırmanın bir yoludur.",
-    "Beck, 1960’ların başında klinik anlatılardaki düşünce örüntülerini inceledi. Ellis, akılcı duygucu davranışçı terapinin öncülü olan yaklaşımında olay, inanç ve sonuç ayrımını kullandı. Piaget ve Vygotsky’nin gelişim kuramları ise düşüncenin nasıl değiştiğine yönelir. Bu ayrı araştırma sorusu gelişim psikolojisi dersinde açılır."
+    "Duru, renk kartlarını arkadaşına önce uyumlu, sonra uyumsuz sırayla gösteriyor. İkinci turun sonunda süreler birbirine çok yakın. “Demek ki arkadaşım sözcükten hiç etkilenmiyor” diye düşünüyor. Arkadaşıysa başka bir ayrıntıyı fark etmiş.",
+    "“İlk turda her karttan sonra durup sana bakıyordum. İkincide doğrudan sonraki karta geçtim.” Duru kronometrede geçen sürenin içine hem rengi söylemenin hem de kartlar arasındaki duraklamaların girdiğini anlıyor.",
+    "İkili yeni bir deneme tasarlıyor. Bu kez süreyi her kart açıldığında başlatıp yanıt verildiğinde durduracaklar. Bir de sırayı dengeleyecekler. Sen bu değişikliklerin hangisinin hangi sorunu çözeceğini ayrı ayrı açıklayabilir misin?"
   ],
   "core": [
     {
-      "heading": "Girişim ve karşılaştırma",
-      "body": "Stroop benzeri bir düzende uyumlu ve uyumsuz koşulların yanı sıra nötr bir koşul kullanmak yararlıdır. Uyumlu koşul hızlandırabilir, uyumsuz koşul yavaşlatabilir. Tek bir fark alınca bu iki katkı birlikte görünür."
+      "heading": "Okumak ve rengi söylemek",
+      "body": "Turuncu mürekkeple yazılmış “MAVİ” sözcüğünü okursan yanıtın “mavi” olur. Rengi söylemen istendiğinde doğru yanıt “turuncu”dur. Sözcüğü okuma eğilimin, rengi söylemeni yavaşlatabilir. Bu çatışmayı <strong>Stroop görevi</strong> ile inceleyebiliriz.",
+      "more": "Hızla birlikte neyi kaydedersin?",
+      "further": "Bir grupta rengi söyleme süresi kısalırken hatalar da artabilir. Doğru yanıtların sürelerini ve hatalı yanıtların oranını birlikte incelemek, hızdaki değişimi yorumlamayı kolaylaştırır."
     },
     {
-      "heading": "Bilgiyi kümelere ayırma",
-      "body": "Miller’ın 1956 çalışması mutlak yargı ve kısa süreli bellek bulgularını ayırdı. Bir dizi öğe öğrenilmiş birimlere gruplanınca aynı örüntü daha az bağımsız parça olarak hatırlanabilir. Ünlü yedi sayısı evrensel sabit olarak kullanılmaz."
+      "heading": "Nötr bir karşılaştırma bul",
+      "body": "Mavi yazılmış “MAVİ” yanıtını hızlandırabilir. Turuncu yazılmış “MAVİ” ise yavaşlatabilir. İkisini ayırmak için renk adı içermeyen “XXXX” gibi nötr bir dizinin rengini de söylet. Nötr süreye göre hızlanmaya <strong>kolaylaştırma</strong>, yavaşlamaya <strong>girişim</strong> diyoruz.",
+      "more": "Nötr bir işaret her sorunu çözer mi?",
+      "further": "Harf dizisi ile tanıdık bir sözcük farklı biçimlerde işlenebilir. Yazı boyutunu ve kullanılan renkleri eşleştirsen bile seçtiğin nötr işaretin sonuçları nasıl etkileyebileceğini düşün."
     },
     {
-      "heading": "Olay, yorum ve sonuç",
-      "body": "Ellis’in ABC şemasında olay A, inanç veya değerlendirme B, duygusal ve davranışsal sonuç C’dir. Beck’in yaklaşımında da kişinin aklına gelen ilk yorum ile olası alternatiflerin ayrımı önemlidir. Yorumun araştırılması olayın koşullarını ortadan kaldırmaz."
+      "heading": "Bellek hangi birimi tutuyor?",
+      "body": "1 9 2 3 2 0 2 3 dizisine bir an bakıp gözlerini kapat. 1923 ve 2023 sana tanıdık iki tarihse sekiz rakamı iki anlamlı küme olarak hatırlayabilirsin. Miller’ın ele aldığı <strong>kümeleme</strong>, bir bellek görevinde neyi bir birim saydığımızı değiştirir.",
+      "more": "Ön bilgi neden önemli?",
+      "further": "Aynı tarihler başka bir okur için tanıdık olmayabilir. Hangi rakamları birlikte hatırladığını sormak, kaç rakamı doğru söylediğinin yanında yeni bir bilgi sağlar."
+    },
+    {
+      "heading": "Olaydan yoruma nasıl geçeriz?",
+      "body": "Öğretmenin “Projeyi yarın konuşalım” dedi. Aklından “Yetersiz buldu” düşüncesi geçti ve sunumunu yeniden yazmaya başladın. Ellis’in <strong>ABC</strong> ayrımında A olay, B olayla ilgili inanç ya da yorum, C ise duygusal veya davranışsal sonuçtur.",
+      "more": "Beck’in otomatik düşünce kavramı",
+      "further": "Bir olayın ardından hızla beliren “Yetersiz buldu” türündeki bir yorum, otomatik düşünceye örnek olabilir. Öğretmenin amacını kendi sözlerinden araştırabiliriz. Renk söyleme süresi kişinin bu olay hakkında ne düşündüğünü göstermez."
     }
   ],
   "lab": {
@@ -54,7 +67,8 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
         "observe": "Yetersizlik ifadesi mesajın kendisinde yer almaz.",
         "explain": "Bir bilişsel şema olayın metniyle ona verilen anlamı ayırır."
       }
-    ]
+    ],
+    "intro": "<a href=\"#stroop\">Süre modelinde</a> görevlerin sırasını değiştir. <a href=\"#karsilastirma\">Örnekleri karşılaştırırken</a> hangi bilginin gözlendiğini, hangisinin çıkarım olduğunu ayır."
   },
   "wow": [
     {
@@ -71,14 +85,14 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
     }
   ],
   "worked": {
-    "title": "Sıra farkını ayır",
-    "prompt": "Girişim 90 ms, kolaylaştırma 20 ms ve pratik 40 ms. Önce uyumlu koşul ölçülürse karşılaştırma ne verir?",
+    "title": "Sırayı tersine çevirince fark neden büyüdü?",
+    "prompt": "Bir modelde uyumlu renk 580 ms, uyumsuz renk 690 ms sürüyor. İkinci sıradaki görev alıştırma sayesinde 40 ms kısalıyor. Eşit büyüklükte iki grup görevleri ters sırayla yapsın.",
     "steps": [
-      "Uyumlu süre 600 − 20 = 580 ms.",
-      "İkinci blok uyumsuz süresi 600 + 90 − 40 = 650 ms.",
-      "650’den 580’i çıkar."
+      "Önce uyumlu görevi yapan grupta uyumsuz görev 690 − 40 = 650 ms sürer. Uyumsuzdan uyumluyu çıkar. Fark 650 − 580 = 70 ms.",
+      "Önce uyumsuz görevi yapan grupta bu kez uyumlu süre 580 − 40 = 540 ms olur. Aynı çıkarma sırasını koru. Fark 690 − 540 = 150 ms.",
+      "İki grubu eşit ağırlıkla birleştir. (70 + 150) ÷ 2 = 110 ms. Başlangıçtaki 690 − 580 farkına döndün."
     ],
-    "result": "İlk ölçülen uyumlu koşul 580 ms sürer. İkinci koşulda pratik 40 ms kazandırdığından görünen fark 70 ms’ye iner. Koşulların sırasını katılımcılar arasında dengeleyince modeldeki asıl karşılaştırma olan 110 ms yeniden görünür."
+    "result": "Bu modelde alıştırma her iki görevde de aynı süreyi kazandırdığı için sırayı dengelemek işe yaradı. Şimdi 110 ms’nin ne kadarının yavaşlamadan kaynaklandığını bulmak için üçüncü bir ölçüme ihtiyacımız var."
   },
   "misconceptions": [
     {
@@ -124,34 +138,34 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
   },
   "quiz": [
     {
-      "question": "Sıra etkisini dengelemek için hangi tasarım kullanılır?",
+      "question": "İkinci görev alıştırmayla hızlanıyor. Sıra etkisini dengelemek için ne yaparsın?",
       "options": [
-        "Her zaman önce uyumlu",
-        "Her zaman önce uyumsuz",
-        "İki sırayı da eşit kullanmak"
+        "Herkese önce uyumlu görevi veririm.",
+        "Yalnız ikinci görevi tekrarlarım.",
+        "İki eşit gruba görevleri ters sırayla veririm."
       ],
       "answer": 2,
-      "explanation": "Her koşulun birinci ve ikinci sırada eşit ölçülmesi pratik etkisini dengeleyebilir."
+      "explanation": "Her koşul eşit sıklıkta ikinci sıraya gelir. Böylece modeldeki eşit alıştırma kazançları birbirini dengeler."
     },
     {
-      "question": "“Öğretmen projeyi yetersiz buldu” çıkarımı ABC’de nereye aittir?",
+      "question": "Öğretmen “Projeyi yarın konuşalım” diyor. ABC örneğinde B hangisidir?",
       "options": [
-        "A · Olay",
-        "B · Yorum",
-        "C · Sonuç"
+        "Öğretmenin cümlesi",
+        "“Projeyi yetersiz buldu” düşüncesi",
+        "Sunumu yeniden yazmak"
       ],
       "answer": 1,
-      "explanation": "Yetersiz bulduğu mesajda yazmıyorsa bu öğrencinin değerlendirmesi olarak kaydedilir."
+      "explanation": "B, öğretmenin söylediği söze yüklenen anlamdır. Sunumu yeniden yazmak bu örnekte davranışsal sonuçtur."
     },
     {
-      "question": "Nötr koşul hangi iki katkıyı ayırmaya yarar?",
+      "question": "Uyumlu süre 580 ms, nötr süre 620 ms ve uyumsuz süre 690 ms. Girişim kaç milisaniye?",
       "options": [
-        "Kolaylaştırma ve girişim",
-        "Sıra ve katılımcı sayısı",
-        "Yaş ve kültür"
+        "70 ms",
+        "40 ms",
+        "110 ms"
       ],
       "answer": 0,
-      "explanation": "Nötr bir taban, uyumlu koşuldaki hızlanma ve uyumsuz koşuldaki yavaşlamayı ayrı ölçmeye yarar."
+      "explanation": "Girişim için uyumsuz süreden nötr süreyi çıkarırız. 690 − 620 = 70 ms. Kalan 40 ms kolaylaştırmadır."
     }
   ],
   "reasoning": [
@@ -196,5 +210,24 @@ window.ACELYA_DIGEST["bilissel-psikoloji-ve-terapi"] = {
       "note": "Ellis’in erken yaklaşımından bir makale."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Uyumlu": {
+      "at": 630,
+      "question": "Sözcüğü okusan ve yalnızca sağdaki boyanın rengini söylesen iki yanıtın ne olur?",
+      "description": "Solda MAVİ yazıyor. Sağdaki renk de mavi. Bu denemede doğru yanıt, kişinin hangi ipucunu izlediğini tek başına göstermez."
+    },
+    "Uyumsuz": {
+      "at": 630,
+      "question": "Yalnızca mürekkebin rengini söylemen istendiğinde hangi yanıtı vermen gerekir?",
+      "description": "Solda MAVİ yazıyor ama sağdaki renk turuncu. Rengi doğru söylemek için turuncu demek gerekir. Bu karede yanıt süresine ilişkin bir ölçüm yok."
+    }
+  },
+  "reading": {
+    "question": "“MAVİ” sözcüğü turuncu yazılmışsa mürekkebin rengini söylemek neden zorlaşabilir?",
+    "intro": "Bir sözcüğü gördüğünde çoğu zaman onu kendiliğinden okursun. Oysa bu görevde yalnızca rengi söylemen isteniyor. Sözcükle renk farklı yanıtlar çağrıştırdığında ne olur?",
+    "lens": "Önce mürekkebin rengini sesli söyle. Sonra sözcükle rengin aynı ve farklı olduğu iki durumda aklına ilk gelen yanıtı karşılaştır.",
+    "takeaway": "Okuduğun sözcük, söylemen gereken renkle yarışabilir. Bu etkinin büyüklüğünü ölçmek için uygun bir karşılaştırma gerekir. Gündelik bir olayı yorumlarken de gördüğümüzle ona verdiğimiz anlamı ayrı tutabiliriz.",
+    "practice": "Karşılaştırma noktanı seç"
+  }
 };

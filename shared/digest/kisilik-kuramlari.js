@@ -12,23 +12,35 @@ window.ACELYA_DIGEST["kisilik-kuramlari"] = {
   "minutes": 35,
   "tagline": "Bir özellik kategori mi, boyut mu? Beş Faktör yaklaşımını ve kişilik kuramlarının farklı sorularını karşılaştır, sentetik ikiz korelasyonlarının ne anlattığını hesapla.",
   "hook": "Bir öğrenci sınıf sunumlarında rahat, yabancı bir grupta ise sessiz. Özellik ölçümünde bu gözlemler birlikte nasıl okunabilir?",
-  "bigIdea": "Kişilik araştırması gözlenen farklılıkları, onları açıklamak için kurulan modellerden ve kişi hakkında verilen kararlardan ayrı değerlendirir.",
+  "bigIdea": "Bir insanın ortalama davranışı, onu en sık hangi koşullarda gözlediğine bağlıdır.",
   "story": [
     "Araştırmacılar insanları tanımlayan sözcüklerin puanlarının birlikte nasıl değiştiğine bakabilir. Faktör analizi, çok sayıda ölçümdeki ortak değişimi daha az sayıda boyutla ifade etmeye çalışır. Beş Faktör yaklaşımı dışadönüklük, uyumluluk, sorumluluk, duygusal dengesizlik ve deneyime açıklık gibi sürekli boyutlar kullanır.",
     "Sosyal bilişsel yaklaşımlar beklentilerin, davranışın ve çevrenin karşılıklı etkisini ele alır. Psikodinamik yaklaşım çatışma ve ilişki örüntülerine, hümanistik yaklaşım öznel yaşantı ve benlik algısına bakabilir. Davranış genetiğinde ikiz korelasyonları bir örneklem içindeki farklılıkların kaynaklarına ilişkin sınırlı çıkarımlar sağlar."
   ],
   "core": [
     {
-      "heading": "Puan bir boyut üzerindedir",
-      "body": "Dışadönüklük puanı düşük veya yüksek olabilir, arada da çok sayıda değer bulunur. Birden çok durumdaki davranış veya bildirim kullanılabilir. Faktörün tekrarlanabilirliği, aracın dili ve örneklemi ayrı değerlendirilir."
+      "heading": "Bir etiketin sakladığı farklar",
+      "body": "Dışadönüklük bir boyuttur. İnsanlar yeni biriyle sohbet başlatma, kalabalığa katılma ya da söz alma eğilimlerinde derece derece farklılaşır. Deniz’in bir gün sessiz kalması, bu boyutta nerede durduğunu belirlemeye yetmez.",
+      "more": "Bir puan nasıl elde edilir?",
+      "further": "Farklı davranışları soran maddelerin yanıtlarını birleştirebilir, sonucu başka gözlemcilerin değerlendirmeleriyle karşılaştırabilirsin. Kullanılan dilin ve karşılaştırma grubunun değişmesi puanın anlamını etkileyebilir."
     },
     {
-      "heading": "ACE bileşenleri",
-      "body": "Basit modelde A eklemeli genetik varyans, C paylaşılan çevreye bağlı varyans, E ise paylaşılmayan çevre ve ölçüm hatası kalanıdır. Bir yumurta ikizlerinde A + C, çift yumurta ikizlerinde 0,5A + C korelasyonu beklenir."
+      "heading": "İki ayrı soru sor",
+      "body": "Boyutsal yaklaşım Deniz’in çeşitli ortamlarda genellikle ne kadar konuştuğunu araştırır. Sosyal bilişsel yaklaşımda ise beklentiler de önemlidir. Deniz hata yapınca arkadaşlarının güleceğini düşünüyorsa söz almaktan kaçınabilir. Bu açıklamayı sınamak için ona ne beklediğini de sor."
     },
     {
-      "heading": "Varsayımlar ve sınır",
-      "body": "İki ikiz grubunun ölçülen özelliğe ilişkin çevresel benzerliğinin uygun olduğu varsayılır. Örneklem, ölçüm hatası ve gen-çevre ilişkisi tahminleri değiştirebilir. Bir varyans oranı toplumdaki ve bağlamdaki farklılığı özetler."
+      "heading": "Saymadan önce birimi belirle",
+      "body": "Her sunumu dört eşit zaman aralığına böl. Deniz bir aralıkta bir kez de konuşsa üç kez de konuşsa o aralığa tek işaret koy. İşaretli aralıkların bütün aralıklara oranı, konuşmanın sunuma ne kadar yayıldığını gösterir. Toplam konuşma süresini buradan bulamazsın."
+    },
+    {
+      "heading": "Bireyden gruba geçince soru değişir",
+      "body": "İkiz araştırmalarında çok sayıda ikiz çiftinin puanları karşılaştırılır. Korelasyon, çiftin bir üyesinin puanı yüksekken diğerinin de yüksek olma eğilimini özetler. Tek ve çift yumurta ikizlerinin korelasyonları arasındaki fark, puanların insanlar arasında neden değiştiğini araştırmak için bir ipucudur.",
+      "more": "İkiz hesaplayıcısındaki A, C ve E ne anlama gelir?",
+      "further": [
+        "Basit ACE modeli puanların gruptaki değişkenliğini üç paya ayırır. A genlerin eklemeli etkisini, C ikizleri benzer kılan çevresel etkileri, E onları farklılaştıran çevresel etkilerle ölçüm hatasını kapsar. Model, incelenen özellik açısından çevresel benzerliğin iki ikiz grubunda eşdeğer olduğunu varsayar.",
+        "Tek yumurta ikizleri için beklenen korelasyon A + C, çift yumurta ikizleri için 0,5 × A + C olur. Farkı ikiyle çarparsan A’yı bulursun. İlk korelasyondan A’yı çıkarınca C, 1’den ilk korelasyonu çıkarınca E kalır.",
+        "İki korelasyon da 0,40 ise A = 0, C = 0,40 ve E = 0,60 çıkar. Sonuç, bu örnekleme ve varsayımlara bağlıdır. Tek bir kişinin kişiliğini bu oranlarla parçalara ayıramazsın."
+      ]
     }
   ],
   "lab": {
@@ -71,13 +83,14 @@ window.ACELYA_DIGEST["kisilik-kuramlari"] = {
     }
   ],
   "worked": {
-    "title": "Eşit korelasyon",
-    "prompt": "İki ikiz grubunun korelasyonu da 0,40 olsa sade ACE ne gösterir?",
+    "title": "Üç kayıtta ne görürsün?",
+    "prompt": "Deniz tanıdık sınıfta dört aralığın hepsinde, yeni bir grupla yalnız birinde konuşuyor. Bir tanıdık sınıf ve iki yeni grup kaydında aralıkların ne kadarı işaretli olur?",
     "steps": [
-      "A = 2 × (0,40 − 0,40) = 0.",
-      "C = 2 × 0,40 − 0,40 = 0,40 ve E = 1 − 0,40 = 0,60."
+      "Üç sunumun her biri dört aralık sürüyor. Böylece toplam 3 × 4 = 12 aralığın var.",
+      "Tanıdık sınıftan dört, iki yeni gruptan birer işaret gelir. Toplam 4 + 1 + 1 = 6.",
+      "İşaretli aralıkları bütüne böl. 6/12 = %50."
     ],
-    "result": "İki korelasyonun farkı sıfır olduğu için sade ACE modeli bu örnekte A = 0 verir. Benzerliğin 0,40’ı ortak çevre terimine, kalan 0,60 ortak olmayan etkiler ve ölçüm hatasını içeren terime gider. Buradan tek bir kişinin özelliklerinin nasıl oluştuğu okunamaz."
+    "result": "Tek başına %50’yi görsen Deniz’in her sunumda ikişer aralıkta konuştuğunu düşünebilirdin. Kayıtları ayırınca 4, 1 ve 1 dağılımını görüyorsun."
   },
   "misconceptions": [
     {
@@ -182,5 +195,24 @@ window.ACELYA_DIGEST["kisilik-kuramlari"] = {
       "note": "Sosyal bilişsel ve öğrenme odaklı kişilik yaklaşımları."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Tanıdık sınıf": {
+      "at": 655,
+      "question": "İmleç üçüncü kutudayken kaç aralıkta en az bir konuşma işareti var?",
+      "description": "İlk üç kutuda da ses dalgası görünüyor. Her kutu bir zaman aralığı. Dalgaları tek tek sayarak kaç cümle söylendiğini bulamayız."
+    },
+    "Yeni grup": {
+      "at": 655,
+      "question": "İmleç aynı yere geldiğinde hangi iki kutuda ses dalgası eksik?",
+      "description": "Yalnız ilk kutuda konuşma işareti var. İkinci ve üçüncü aralıkta henüz bir işaret görünmüyor. Dördüncü aralık başlamadı."
+    }
+  },
+  "reading": {
+    "question": "Bir sunumdan bir insanı ne kadar tanıyabilirsin?",
+    "intro": "Deniz sınıfında söze ilk girenlerden. Yeni tanıştığı öğrencilerin arasında ise çoğu zaman dinliyor. Kişilik araştırmacısı bu iki gözlemi yan yana koyar ve hangi davranışın hangi koşulda tekrarlandığını araştırır.",
+    "lens": "Dört eşit aralığı izle. Deniz’in konuştuğu kaç aralık var? Grubu değiştirip yeniden say.",
+    "practice": "Dört sunumdan bir portre çıkar",
+    "takeaway": "Deniz’in hangi ortamlarda daha çok konuştuğunu söyleyebilirsin. Kalıcı bir eğilimi değerlendirmek için farklı günlerde ve benzer fırsatlar sunan ortamlarda yeni gözlemler gerekir."
+  }
 };
