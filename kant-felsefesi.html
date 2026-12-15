@@ -4,11 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kant: Deneyimin Koşulları ve Ödev</title>
-  <meta name="description" content="Bir olayın ardışıklığını nasıl deneyimleriz, bir davranış kuralını nasıl sınarız? Kant’ın bilgi ve ahlak sorularını üç örnekle ayır.">
+  <meta name="description" content="Ödünç alırken verilen bir sözü herkes için geçerli bir kural olarak sına. Sonra bir geminin iki görüntüsüyle olayların sırasını incele.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #bakis-ve-olay label, #bakis-ve-olay output { display:block; margin:.75rem 0; line-height:1.5; }
+    #bakis-ve-olay :is(input,select) { width:100%; max-width:100%; min-height:44px; margin:0; font:inherit; box-sizing:border-box; }
+    #bakis-ve-olay select { padding:.4rem; }
+    #bakis-ve-olay svg { display:block; width:100%; max-width:30rem; margin:1rem auto; background:#102737; border-radius:14px; }
+    #bakis-ve-olay svg text { fill:#fff8ec; font:600 15px system-ui,sans-serif; text-anchor:middle; }
+    #bakis-ve-olay output { padding:.3rem .85rem; border-inline-start:3px solid var(--accent); }
+    #bakis-ve-olay .kare circle { stroke:#ffdc71; stroke-width:3; fill:none; }
+    #bakis-ve-olay .kare { transform:translate(10px,31px); }
+    #bakis-ve-olay .kare.sag { transform:translate(168px,31px); }
+    #bakis-ve-olay button { min-height:44px; }
+    @media (prefers-reduced-motion:no-preference) { #bakis-ve-olay .kare { transition:transform .36s ease; } }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,7 +29,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Kant: Deneyimin Koşulları ve Ödev</h1>
-      <p>Bir olayın ardışıklığını nasıl deneyimleriz, bir davranış kuralını nasıl sınarız? Kant’ın bilgi ve ahlak sorularını üç örnekle ayır.</p>
+      <p>Ödünç alırken verilen bir sözü herkes için geçerli bir kural olarak sına. Sonra bir geminin iki görüntüsüyle olayların sırasını incele.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -25,9 +38,54 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-explanation" id="bakis-ve-olay" data-after-concepts aria-labelledby="bakis-ve-olay-baslik">
+      <h3 id="bakis-ve-olay-baslik">Tersinden okursan ne değişir?</h3>
+      <p>Önce sarı halkaların gösterdiği iki ayrıntıya soldan sağa bak. Kareleri ters çevir. Sonra aynı denemeyi soldan sağa akan bir ırmakta akıntıyla sürüklenen gemiyle yap.</p>
+      <label for="sira-deneyi">İki karede neyi izliyorsun?</label>
+      <select id="sira-deneyi">
+        <option value="ev">Evde iki ayrıntı</option>
+        <option value="gemi">Irmakta bir gemi</option>
+      </select>
+      <svg viewBox="0 0 320 168" aria-hidden="true">
+        <defs>
+          <g id="ev-cephesi">
+            <rect width="142" height="100" rx="8" fill="#2e5065"/>
+            <circle cx="114" cy="24" r="12" fill="#ffdda0"/>
+            <path d="M0 81Q37 68 73 81T142 75V100H0Z" fill="#428177"/>
+            <path d="M31 47H111V90H31Z" fill="#e2c5a1"/>
+            <path d="M20 48L71 12L122 48Z" fill="#c0634e"/>
+            <path d="M61 90V60H81V90" fill="#20394c"/>
+            <path d="M40 60h11v12H40zm51 0h11v12H91z" fill="#538997"/>
+          </g>
+          <g id="irmak">
+            <rect width="142" height="100" rx="8" fill="#236178"/>
+            <path d="M0 15Q65 4 142 14V0H0ZM0 89Q78 78 142 90V100H0Z" fill="#639487"/>
+            <path d="M9 27h59m-6-5 6 5-6 5M79 72h51m-6-5 6 5-6 5" fill="none" stroke="#b9e7eb" stroke-width="2"/>
+          </g>
+          <g id="tekne">
+            <path d="M-19 3H19L8 12H-10Z" fill="#ff9475"/>
+            <path d="M-4 0V-18L10 0Z" fill="#fff3dc"/>
+          </g>
+        </defs>
+        <text x="81" y="21">1. kare</text><text x="239" y="21">2. kare</text>
+        <g class="kare" transform="translate(10 31)">
+          <g class="ev"><use href="#ev-cephesi"/><circle cx="71" cy="31" r="21"/></g>
+          <g class="gemi"><use href="#irmak"/><use href="#tekne" x="32" y="52"/><circle cx="32" cy="51" r="23"/></g>
+          <text x="71" y="128"></text>
+        </g>
+        <g class="kare" transform="translate(168 31)">
+          <g class="ev"><use href="#ev-cephesi"/><circle cx="71" cy="74" r="21"/></g>
+          <g class="gemi"><use href="#irmak"/><use href="#tekne" x="110" y="52"/><circle cx="110" cy="51" r="23"/></g>
+          <text x="71" y="128"></text>
+        </g>
+      </svg>
+      <button type="button" class="app-btn-ghost" aria-pressed="false">Kareleri ters çevir</button>
+      <output id="sira-sonucu" for="sira-deneyi" aria-atomic="true"></output>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Bir yargının nasıl doğrulandığını, olayları nasıl birbirine bağladığını ve davranış kuralının ne gerektirdiğini ayrı ayrı sına.</p>
+      <p>Gemi örneğini sürdürmek için “Nedensellik ve nesnel sıra”yı seç. Ardından komşuna verdiğin söze dön. Olayları anlamanı sağlayan kural ile kendi davranışına koyduğun kural hangi sorulara yanıt veriyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -60,24 +118,24 @@
 
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
-      <h3>Eleştirel dönüm</h3>
-      <p>Saf Aklın Eleştirisi’nin ilk baskısı 1781, ikinci baskısı 1787 tarihlidir. Kant, kavramın içeriğini açan analitik yargı ile ona bir şey ekleyen sentetik yargıyı ayırır. Gerekçenin deneyimden bağımsız olup olmaması ayrı bir ayrımdır. Yargıların bu iki eksende nasıl yer tuttuğu kuramın başlangıç sorularındandır.</p>
-      <h3>Deneyim ve yasa</h3>
-      <p>Kant nedensellik gibi kategorilerin nesnel deneyim için oynadığı rolü tartışır. Bu görüş, nesnelerin kendilerinde, deneyim koşullarımızdan bağımsız olarak nasıl olduklarını bilme iddiasına bir sınır çizer. Ahlak Metafiziğinin Temellendirilmesi’nde (1785) ise niyetin ilkesi ve insanların amaç olarak görülmesi öne çıkar.</p>
+      <h3>Bir sorudan diğerine</h3>
+      <p>Kant, <em>Saf Aklın Eleştirisi</em>’nde (1781, 1787) deneyimin koşullarını ve neyi bilebileceğimizi araştırır. <em>Ahlak Metafiziğinin Temellendirilmesi</em>’nde (1785) hangi ilkeye göre davranmamız gerektiğine döner. “Kitap neden el değiştirdi?” ve “Bu sözü vermeli miydim?” sorularına aynı kanıtla yanıt verebilir misin?</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Bir maksimi sınarken ilkin neyi açıklaştırmak gerekir?</summary><p>Evrenselleştirmede kullanılan ilke açık olursa kuralın kendisi sınanabilir.</p></details>
-      <details class="lesson-question"><summary>Bir geminin hareket yönü ile izleyenin bakış sırası arasında hangi ayrım vardır?</summary><p>Olayın nesnel sırasını izleyenin dikkatinin yönünden ayırmak Kant’ın örneğinin amacıdır.</p></details>
-      <details class="lesson-question"><summary>Tanıma dayanarak bilinen üç kenarlılık nasıl ele alınır?</summary><p>Üç kenarlılık örnekte üçgenin tanımına ilişkin bilgidir.</p></details>
+      <details class="lesson-question"><summary>Sözümü unutursam baştan yalan söylemiş olur muyum?</summary><p>Sözü verirken onu tutmaya niyet etmiş olabilirsin. Unutmuş olman, o anda komşunu yanıltmaya karar verdiğini göstermez.</p></details>
+      <details class="lesson-question"><summary>Sözün hemen ardından kitabı aldım. Bu sıra neden yeterli bir açıklama sunmaz?</summary><p>Komşun kitabı çoktan sana hediye etmeye karar vermiş olabilir. Sözün kararda nasıl bir rol oynadığını öğrenmek için başka kanıt gerekir.</p></details>
+      <details class="lesson-question"><summary>Bir tanımı ilk kez kitapta okumak, o tanımdan çıkaracağın her yargıyı deneyime bağlı kılar mı?</summary><p>Bir kavramı hangi yolla öğrendiğin ve bir yargıyı neye dayanarak doğruladığın ayrı sorulardır. Üçgeni kitaptan öğrenip kenar sayısını tanımıyla gerekçelendirebilirsin.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="alman-idealizmi.html">Fichte, Schelling ve Hegel’in Kant’tan açtığı yolları izle</a></li>
         <li><a href="empirist-felsefe.html">Hume’un deneyim ve nedensellik sorusuna geri dön</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/kant/">Stanford Encyclopedia of Philosophy, Immanuel Kant</a></li>
@@ -135,6 +193,36 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("bakis-ve-olay");
+      const control = panel.querySelector("input, select");
+      const result = panel.querySelector("output");
+      const reverse = panel.querySelector("button");
+      const frames = panel.querySelectorAll(".kare");
+      function update() {
+        const river = control.value === "gemi";
+        const flipped = reverse.getAttribute("aria-pressed") === "true";
+        frames.forEach((frame, i) => {
+          frame.classList.toggle("sag", flipped ? i === 0 : i === 1);
+          frame.querySelector(".ev").style.display = river ? "none" : "";
+          frame.querySelector(".gemi").style.display = river ? "" : "none";
+          frame.querySelector("text").textContent = (river ? ["Sol konum", "Sağ konum"] : ["Çatı", "Kapı"])[i];
+        });
+        result.textContent = river
+          ? flipped
+            ? "Önce sağdaki, sonra soldaki konum. Bu sırayı hareketin sırası sayarsan gemi akıntının tersine gitmiş olur. Oysa gemi yalnız akıntıyla sürükleniyor."
+            : "Önce soldaki, sonra sağdaki konum. Bu sıra akıntının yönüyle uyumlu. Kareleri tersine çevirdiğinde aynı hareketi anlatabilir misin?"
+          : (flipped ? "Önce kapı, sonra çatı. " : "Önce çatı, sonra kapı. ") + "İkisi de aynı anda yerinde. Bakışının sırası değişse de evde bir değişiklik olması gerekmez.";
+      }
+      reverse.addEventListener("click", () => {
+        reverse.setAttribute("aria-pressed", String(reverse.getAttribute("aria-pressed") !== "true"));
+        update();
+      });
+      control.addEventListener("input", update);
+      update();
+    })();
   </script>
 </body>
 </html>

@@ -9,6 +9,16 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #ses-kaydi svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #ses-kaydi label,#ses-kaydi output{display:block;line-height:1.55}
+    #ses-kaydi label{font-weight:650}
+    #ses-kaydi input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #ses-kaydi output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    #ses-kaydi svg{overflow:hidden}
+    #ses-parcasi{min-height:44px;margin-bottom:1rem}
+    @media(prefers-reduced-motion:no-preference){#ses-perde rect,#ses-perde text{transition:x .33s ease-out}}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -25,6 +35,122 @@
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
+
+    <section class="lesson-explanation" id="ses-kaydi" data-after-concepts aria-labelledby="ses-kaydi-baslik">
+      <h3 id="ses-kaydi-baslik">Kulağında kalan ses kayıttakiyle aynı mı?</h3>
+      <p>Bir çekmecenin kapanışını dinleyen Ece, tek bir tık hatırlıyor. Kaydın önce ilk yarısını, sonra tamamını aç. Bu örnek için üretilen her tık bir dalga kümesiyle gösteriliyor. Sesi açmadan da izleri karşılaştırabilirsin.</p>
+      <svg viewBox="0 0 320 206" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <text x="15" y="24">Ece’nin hatırladığı</text>
+        <text x="15" y="108">Kapanışın kaydı</text>
+        <path d="M20 55 H300 M20 139 H300" stroke="#5e809a" stroke-width="2"/>
+        <g stroke="#ffcb81"><g transform="translate(62 55)" stroke-linecap="round" stroke-width="3">
+            <path d="M0 -3 v6"/><path d="M4 -7 v14"/><path d="M8 -14 v28"/><path d="M12 -21 v42"/><path d="M16 -16 v32"/><path d="M20 -12 v24"/><path d="M24 -15 v30"/><path d="M28 -10 v20"/><path d="M32 -7 v14"/><path d="M36 -5 v10"/><path d="M40 -3 v6"/><path d="M44 -2 v4"/>
+          </g></g>
+        <g stroke="#75e4cb"><g transform="translate(62 139)" stroke-linecap="round" stroke-width="3">
+            <path d="M0 -3 v6"/><path d="M4 -7 v14"/><path d="M8 -14 v28"/><path d="M12 -21 v42"/><path d="M16 -16 v32"/><path d="M20 -12 v24"/><path d="M24 -15 v30"/><path d="M28 -10 v20"/><path d="M32 -7 v14"/><path d="M36 -5 v10"/><path d="M40 -3 v6"/><path d="M44 -2 v4"/>
+          </g><g transform="translate(191 139)" stroke-linecap="round" stroke-width="3">
+            <path d="M0 -3 v6"/><path d="M4 -7 v14"/><path d="M8 -14 v28"/><path d="M12 -21 v42"/><path d="M16 -16 v32"/><path d="M20 -12 v24"/><path d="M24 -15 v30"/><path d="M28 -10 v20"/><path d="M32 -7 v14"/><path d="M36 -5 v10"/><path d="M40 -3 v6"/><path d="M44 -2 v4"/>
+          </g></g>
+        <g id="ses-perde"><rect x="13" y="113" width="296" height="52" rx="7" fill="#2b445d"/><text x="161" y="145" text-anchor="middle" font-size="18">?</text></g>
+        <path id="ses-imleci" d="M0 113 V167 M-4 118 L0 113 L4 118" fill="none" stroke="#fff5cf" stroke-width="2" visibility="hidden"/>
+        <path d="M20 173 H300 M20 169 V177 M160 169 V177 M300 169 V177" stroke="#88a3c2" fill="none"/>
+        <text x="20" y="195">0</text><text x="160" y="195" text-anchor="middle">0,5</text><text x="300" y="195" text-anchor="end">1 saniye</text>
+      </svg>
+      <label for="kayit-asamasi">Kayıt kapalı → İlk yarı → Tamamı</label>
+      <input type="range" id="kayit-asamasi" min="0" max="2" step="1" value="0">
+      <button id="ses-parcasi" type="button" class="app-btn-ghost" data-listen disabled>Kaydı açınca dinle</button>
+      <output id="ses-yorumu" for="kayit-asamasi" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('ses-kaydi');
+        const choice = panel.querySelector('input');
+        const result = panel.querySelector('output');
+        function update() {
+          const step = Number(choice.value);
+          const mask = panel.querySelector('#ses-perde');
+          const play = listen;
+          choice.setAttribute('aria-valuetext', ['Kayıt kapalı', 'İlk yarı', 'Kaydın tamamı'][step]);
+          mask.querySelector('rect').setAttribute('x', [13, 160, 320][step]);
+          mask.querySelector('text').setAttribute('x', [161, 230, 340][step]);
+          play.disabled = !step;
+          play.textContent = ['Kaydı açınca dinle', 'İlk yarıyı dinle', 'Tamamını dinle'][step];
+          result.textContent = [
+            'Üstte Ece’nin anlattığı tek sesin temsili var. Alt satıra henüz bakmadın. Kaydı açtığında da tek bir tık bekliyor musun?',
+            'İlk yarım saniyede tek tık var. Kalan bölüm kapalı. Ece’nin anısını sınamak için ne kadarını daha dinlemelisin?',
+            'İki ayrı ses var. İlk tık Ece’nin hatırladığı yerde. İkinci tık daha sonra geliyor. Ece’nin ne hatırladığıyla kayıtta kaç ses olduğu ayrı sorular.'
+          ][step];
+        }
+        const listen = panel.querySelector('#ses-parcasi');
+        const cursor = panel.querySelector('#ses-imleci');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        let audio, frame, playback;
+        let sources = [];
+        function stop() {
+          cancelAnimationFrame(frame);
+          playback = null;
+          cursor.setAttribute('visibility', 'hidden');
+          for (const source of sources) source.stop();
+          sources = [];
+          update();
+        }
+        listen.addEventListener('click', async () => {
+          if (playback) return stop();
+          const request = Symbol();
+          playback = request;
+          listen.textContent = 'Durdur';
+          try {
+            audio ||= new (window.AudioContext || window.webkitAudioContext)();
+            await audio.resume();
+            if (playback !== request) return;
+            const now = audio.currentTime;
+            const count = Number(choice.value);
+            const clicks = [0.19, 0.65].slice(0, count);
+            for (const time of clicks) {
+              const at = now + time;
+              const oscillator = audio.createOscillator();
+              const gain = audio.createGain();
+              oscillator.frequency.setValueAtTime(740, at);
+              oscillator.frequency.exponentialRampToValueAtTime(340, at + 0.045);
+              gain.gain.setValueAtTime(0, at);
+              gain.gain.linearRampToValueAtTime(0.14, at + 0.003);
+              gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.1);
+              oscillator.connect(gain).connect(audio.destination);
+              oscillator.start(at);
+              oscillator.stop(at + 0.11);
+              sources.push(oscillator);
+            }
+            // İmleç ve tıklar aynı ses saatini izler. Azaltılmış harekette yalnızca tıkların yerini işaretle.
+            function follow() {
+              const elapsed = audio.currentTime - now;
+              if (elapsed >= count * 0.5) return stop();
+              const time = reduce.matches ? clicks.findLast(t => t <= elapsed) : elapsed;
+              if (time !== undefined) {
+                cursor.setAttribute('transform', 'translate(' + (20 + 280 * time) + ' 0)');
+                cursor.setAttribute('visibility', 'visible');
+              }
+              frame = requestAnimationFrame(follow);
+            }
+            follow();
+          } catch {
+            stop();
+            listen.textContent = 'Ses açılamadı. Yeniden dene';
+          }
+        });
+        choice.addEventListener('input', stop);
+        document.addEventListener('click', event => {
+          if (playback && event.target.closest('.digest-section-head button, #gorsel-anlatim')) stop();
+        }, true);
+        window.addEventListener('pagehide', closeAudio);
+        function closeAudio() {
+          stop();
+          audio?.close();
+          audio = null;
+        }
+        update();
+      })();
+    </script>
+
 
     <section class="lesson-lab" id="ray" aria-labelledby="ray-baslik">
       <h2 id="ray-baslik">Takozun yerini değiştir</h2>
@@ -114,19 +240,21 @@
       <h3>Bir beklentiyi açıklamak</h3>
       <p>Hume, İnsan Anlığı Üzerine Bir Soruşturma’nın IV. bölümünde deneyime dayanan çıkarımlarımızı neyin desteklediğini sorar. V. bölümde alışkanlığın rolünü tartışır. Çekmece ve santimetreler bu ders için tasarlandı.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Kulp soğuk. Bunu hatırladığımı fark ediyorum. İki cümlede dikkatim nereye yöneliyor?</summary><p>İlkinde kulpun bende oluşturduğu duyuma, ikincisinde kendi hatırlama işime.</p></details>
       <details class="lesson-question"><summary>Üçüncü ölçü 8 cm ise ilk ikisi yanlış mıydı?</summary><p>Önceki iki ölçü kendi zamanları için doğru olabilir. Yeni engel yalnız üçüncü çekişi sınırlar.</p></details>
       <details class="lesson-question"><summary>Daha önceki tahminlerim tuttu. Gelecek tahminim de tutacak mı?</summary><p>Geçmiş başarı bir beklenti doğurur. Bu beklentiyi kesinleştirmek için yine geçmiş başarıya başvurmak aynı geçişi ikinci kez yapmaktır.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="kant-felsefesi.html">Hume’dan sonra nedenselliğin deneyimin düzenindeki yerini incele</a></li>
         <li><a href="epistemoloji.html">Algı, kanıt ve bilgi arasındaki ayrımları derinleştir</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/locke/">Stanford Encyclopedia of Philosophy, John Locke</a></li>

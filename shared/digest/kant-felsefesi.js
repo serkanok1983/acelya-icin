@@ -3,56 +3,66 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
   "slug": "kant-felsefesi",
   "predict": "İade sözü verildiğinde kitabın sahibi kitabı komşusuna teslim edecek mi?",
   "transfer": {
-    "prompt": "Bir evin önce çatısına sonra kapısına bakıyorsun. Bir de çatıdan düşen yaprağı izlediğini düşün. Kant’a göre bu iki sıradan hangisini tersine çevirebilirsin?",
-    "answer": "Kapıdan başlayıp çatıya bakabilirsin, ev yine aynı evdir. Yaprağın düşüşünde ise aşağıdaki konum yukarıdakini izler. Bir olayı kavrarken algılarını, olayın kendi sırasını belirleyen bir kurala göre bağlarsın."
+    "prompt": "Aynı evin kapısıyla çatısına sırayla bakıyorsun. Ardından çatıdan kopup yere düşen bir yaprağın iki karesini inceliyorsun. Görüntülerin sırasını ters çevirince hangi durumda anlattığın olay değişir? Neden?",
+    "answer": "Ev yerinde dururken önce kapıya ya da çatıya bakabilirim. Düşen yaprak ise önce çatıda, sonra yerdedir. Kareleri tersten okuyup ilk gördüğümü ilk olay sayarsam düşüş yerine yükseliş anlatırım. Gözlem sıramla olayın sırasını ayırmalıyım."
   },
   "title": "Kant: Deneyimin Koşulları ve Ödev",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir olayın ardışıklığını nasıl deneyimleriz, bir davranış kuralını nasıl sınarız? Kant’ın bilgi ve ahlak sorularını üç örnekle ayır.",
+  "tagline": "Ödünç alırken verilen bir sözü herkes için geçerli bir kural olarak sına. Sonra bir geminin iki görüntüsüyle olayların sırasını incele.",
   "hook": "Komşunun kitabını geri vermeyi düşünmüyorsun. Yine de ödünç alabilmek için iade sözü veriyorsun. Herkes aynı gerekçeyle aynı sözü verse ve bunu herkes bilse komşun sana kitabı verir miydi?",
-  "bigIdea": "Kant bilme ve eylem için ayrı eleştiriler yürütür. Birinde deneyimi, diğerinde özgür eylemin ilkesini mümkün kılan koşullar araştırılır.",
+  "bigIdea": "Kant bir iddianın hangi koşullarda geçerli olabileceğini sorar. Ahlakta eylemin ilkesini, bilgide bir yargının dayanağını inceler.",
   "story": [
     "Saf Aklın Eleştirisi’nin ilk baskısı 1781, ikinci baskısı 1787 tarihlidir. Kant, kavramın içeriğini açan analitik yargı ile ona bir şey ekleyen sentetik yargıyı ayırır. Gerekçenin deneyimden bağımsız olup olmaması ayrı bir ayrımdır. Yargıların bu iki eksende nasıl yer tuttuğu kuramın başlangıç sorularındandır.",
     "Kant nedensellik gibi kategorilerin nesnel deneyim için oynadığı rolü tartışır. Bu görüş, nesnelerin kendilerinde, deneyim koşullarımızdan bağımsız olarak nasıl olduklarını bilme iddiasına bir sınır çizer. Ahlak Metafiziğinin Temellendirilmesi’nde (1785) ise niyetin ilkesi ve insanların amaç olarak görülmesi öne çıkar."
   ],
   "core": [
     {
-      "heading": "Yargı türleri",
-      "body": "Bir önermenin yükleminin kavramda içerilmesi ile onu bilmenin deneyime bağlılığı ayrı sorulardır. ‘Bir üçgen üç kenarlıdır’ gibi bir örnekte tanım açıklanır. Bir nesnenin ağır olduğunu öğrenmek için ise örneğe bakmak gerekebilir. Kant bazı sentetik yargıların a priori olmasını ayrıca tartışır."
+      "heading": "Kendi kuralını açıkça söyle",
+      "body": "“Kitabı ödünç aldım” yalnızca ne yaptığını anlatır. “Bir şeye ihtiyacım olursa onu almak için tutmayacağım bir söz veririm” cümlesi koşulu, eylemi ve amacı bir araya getirir. Kişinin eylemine yön veren böyle bir ilkeye maksim denir."
     },
     {
-      "heading": "Nedensellik ve nesnel sıra",
-      "body": "Bir olayın nesnel sırasını deneyimlemek, izlenimleri belirli bir kurala göre ilişkilendirmeyi gerektirir. Bir evin cephesini farklı sıralarda gözleyebilirsin. Akıntı boyunca hareket eden bir geminin olay sırası ise bakışının tercihine bağlı görülmez."
+      "heading": "Kuralı kendine saklama",
+      "body": "Kategorik buyruğun bir anlatımına göre ancak herkes için yasa olmasını da isteyebileceğin bir ilkeyle davranmalısın. Kitabı almak için komşunun sözüne güvenmesi gerekir. Yanıltıcı söz vermeyi herkesin benimsediği bir kural olarak düşündüğünde bu güveni hâlâ varsayabilir misin?",
+      "more": "Komşunun kendi kararına ne oluyor?",
+      "further": "Niyetini gizlediğinde komşunun hangi koşullarda ödünç vereceğine karar vermesini güçleştirirsin. Kant’ın insanı aynı zamanda amaç olarak görme düşüncesi burada ikinci bir soru açar. Komşunun kendi amacını ve seçimini ne ölçüde gözetiyorsun?"
     },
     {
-      "heading": "Kategorik buyruk ve söz",
-      "body": "Bir maksimin herkes için geçerli yasa olarak düşünülebilirliğini sınamak, eylemin ilkesini görünür kılar. Geri ödememek üzere borç sözü vermek, sözün güvenilmesine dayanır. Bu kural genelleştiğinde aynı güvene yaslanan uygulama çözülebilir."
+      "heading": "Bir yargıyı nasıl biliyorsun?",
+      "body": "“Üçgenin üç kenarı var” derken kavramın içerdiği bir özelliği açarsın. Bu analitik bir yargıdır. “Bu kitapta üç üçgen var” diyerek kitaba dair yeni bir bilgi verirsin. Bu sentetik yargıyı doğrulamak için sayfaları inceleyebilirsin.",
+      "more": "Analitik ile a priori aynı soruya mı yanıt verir?",
+      "further": "Analitik ve sentetik ayrımı yargının kavrama ne eklediğiyle ilgilidir. A priori bilgi, gerekçesi deneyime bağlı olmayan bilgidir. Kant bu ayrımları ayrı tutar ve bilgimizi genişlettiği hâlde deneyimden bağımsız olarak gerekçelendirilebilen yargıların nasıl mümkün olduğunu sorar."
+    },
+    {
+      "heading": "Önce gördüğün şey önce mi oldu?",
+      "body": "Bir kitabın önce arka, sonra ön kapağına bakabilirsin. Kapakların ikisi de oradadır. Kitabın komşunun elinden seninkine geçişinde ise önce onda, sonra sendedir. Kant’a göre bir olayı deneyimlemek için algılarını, bu sırayı belirleyen bir kurala göre birbirine bağlarsın.",
+      "more": "Sıralamayı bilince nedeni de bulmuş olur musun?",
+      "further": "Kitabın el değiştirmesinden hemen önce bir zil duyabilirsin. Bu sıra, teslimin zil yüzünden gerçekleştiğini tek başına göstermez. Kant’ın nedensellik sorusu, bir olayı nesnel bir zaman düzeni içinde kavramanın koşuluyla ilgilidir. Belirli bir olayın nedenini ayrıca araştırman gerekir."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Yargı türleri",
-        "predict": "Bir üçgenin üç kenarlı olduğunu bilmek için yeni üçgenler ölçer misin?",
-        "do": "Argüman haritasında “Yargı türleri” seç. Tanım ile deneyim yoluyla öğrenilen iddiayı iki sütun olarak düşün.",
-        "observe": "Kenar sayısı tanımla verilirken bir çizimin boyutu gözlemle öğrenilir.",
-        "explain": "Kavram içeriği ile doğrulama yolu ayrı incelenebilir."
+        "predict": "Önünde bir üçgen çizimi yoksa kenarlarının sayısını ve uzunluğunu bilebilir misin?",
+        "do": "Argüman haritasında “Yargı türleri”ni aç. Kenar sayısını bilmekle bir kenarı ölçmek için gereken bilgileri karşılaştır.",
+        "observe": "Üçgenin tanımı kenar sayısını verir. Belirli bir çizimdeki kenar uzunluğunu öğrenmek için ek bilgi gerekir.",
+        "explain": "Yargının kavrama ne eklediğini ve onu hangi yolla doğruladığını ayrı ayrı sorabilirsin."
       },
       {
         "title": "Nedensellik ve nesnel sıra",
-        "predict": "Bir evi aşağıdan yukarı ve yukarıdan aşağı taramak aynı olayı mı değiştirir?",
-        "do": "Argüman haritasında “Nedensellik ve nesnel sıra” seç. Geminin yolunu ve evin gözlem sırasını karşılaştır.",
-        "observe": "Cephe değişmeden tarama sırası değişebilir. Hareketin sırası nesneye ilişkindir.",
-        "explain": "Kant, öznel izlenim sırasından nesnel olay sırasına geçişi inceler."
+        "predict": "Önce aşağıdaki iskeleye bakmış olman geminin önce oradan geçtiğini gösterir mi?",
+        "do": "“Nedensellik ve nesnel sıra” bölümünü aç. Bakışının izlediği yolu bir cümleyle, geminin izlediği yolu başka bir cümleyle anlat.",
+        "observe": "Gözün iskeleler arasında iki yönde de gezebilir. Geminin bu seferde izlediği yön sabit kalır.",
+        "explain": "Olayın sırasını belirlerken bakışından bağımsız bir dayanak ararsın. Burada o dayanak akıntıyla sürüklenme koşuludur."
       },
       {
         "title": "Kategorik buyruk ve söz",
-        "predict": "Kural herkesçe uygulansa ona dayanarak borç almak hâlâ mümkün olur mu?",
-        "do": "Argüman haritasında “Kategorik buyruk ve söz” seç. Sözün işleviyle senaryodaki niyeti ayrı yaz.",
-        "observe": "Maksim, yararlandığı güveni evrenselleşince zayıflatır.",
-        "explain": "Sınama, tek seferlik sonucu aşarak eylemin ilkesine bakar."
+        "predict": "İyi niyetle ödünç alıp kitabı kaybeden biri de aynı maksime göre mi davranmış olur?",
+        "do": "“Kategorik buyruk ve söz” bölümünde niyeti bul. Kitabı geri vermeyi amaçlayan kişinin kuralını da yaz.",
+        "observe": "İki durumda da kitap geri dönmez. Kitabı kaybeden kişi, söz verdiği anda onu geri getirmeyi amaçlamış olabilir.",
+        "explain": "Bir sonuca bakarak eylemin ardındaki ilkeyi kesin olarak çıkaramazsın."
       }
     ]
   },
@@ -71,14 +81,15 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "Söz verme kuralı",
-    "prompt": "Geri vermeyeceğini bildiğin bir şeyi, iade sözü verip almak için bir maksim kur ve sına.",
+    "title": "Söz hangi koşulda amacına ulaşıyor?",
+    "prompt": "“İhtiyacım olunca geri vermeyecek olsam da iade sözü vererek ödünç alırım.” Bu kuralın kendi amacıyla tutarlı olup olmadığını nasıl sınarsın?",
     "steps": [
-      "İhtiyaç, niyet ve söz verme davranışını tek bir ilke olarak yaz.",
-      "Her kişinin aynı koşulda ilkeye göre hareket ettiğini düşün.",
-      "İlkenin güvenilir söze ihtiyacı olup olmadığını sor."
+      "Amacı belirt. Kitabın sahibi kitabı kendi isteğiyle sana versin istiyorsun.",
+      "Aracı belirle. Komşun iade sözüne güvendiği için kitabını vermeyi kabul ediyor.",
+      "Kuralı genelleştir. Aynı durumda herkesin yanıltıcı söz verdiğini ve bu uygulamanın bilindiğini düşün.",
+      "Araca geri dön. Komşun artık yalnızca bu sözü duyarak kitabın geri geleceğine güvenebilir mi?"
     ],
-    "result": "Maksim “Bir şeye ihtiyacım olunca geri vermeyi düşünmesem de iade sözü verebilirim” olsun. Herkes bu ilkeyi bilse ve uygulasa, sözü duyanın iade beklemesi için hangi neden kalırdı? Verilen söz güven uyandırmayınca eylem, yararlanmak istediği uygulamayı kendi eliyle işlemez kılar."
+    "result": "Sözün güven yaratma gücü kaybolduğunda kural kendi dayanağını ortadan kaldırır. Komşun kitabı sana hediye edebilir. O durumda kitabı elde edersin ama bunu iade sözüne duyulan güven sağlamaz."
   },
   "misconceptions": [
     {
@@ -124,34 +135,34 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Bir maksimi sınarken ilkin neyi açıklaştırmak gerekir?",
+      "question": "Bir komşu kitabı geri getirmedi. Söz verdiği andaki maksimi araştırmak için hangi soru daha yararlı?",
       "options": [
-        "Kişinin eylem ilkesini",
-        "Kimin kazanacağını",
-        "En yaygın davranışı"
+        "Sözü verirken neyi amaçlıyordu?",
+        "Kitabı kaç gün elinde tuttu?",
+        "Kitabı başka kaç kişi istedi?"
       ],
       "answer": 0,
-      "explanation": "Evrenselleştirmede kullanılan ilke açık olursa kuralın kendisi sınanabilir."
+      "explanation": "Maksimi kurmak için davranışla birlikte kişinin amacını ve içinde bulunduğu koşulu öğrenirsin."
     },
     {
-      "question": "Bir geminin hareket yönü ile izleyenin bakış sırası arasında hangi ayrım vardır?",
+      "question": "Bir teknenin iki fotoğrafını son çekilenden başlayarak inceliyorsun. Değiştirdiğin sıra hangisi?",
       "options": [
-        "Sözcük benzerliği",
-        "Olayın sırası ile gözlemin sırası",
-        "Ahlaki ödev ile duyum"
+        "Teknenin iskelelere uğrama sırası",
+        "Fotoğraflara bakma sıran",
+        "Fotoğrafların çekilme sırası"
       ],
       "answer": 1,
-      "explanation": "Olayın nesnel sırasını izleyenin dikkatinin yönünden ayırmak Kant’ın örneğinin amacıdır."
+      "explanation": "Kayıtları ters sırada okuyabilirsin. Yolculuğun hangi yönde gerçekleştiği bundan etkilenmez."
     },
     {
-      "question": "Tanıma dayanarak bilinen üç kenarlılık nasıl ele alınır?",
+      "question": "Hangi yargıyı üçgenin tanımına başvurarak gerekçelendirebilirsin?",
       "options": [
-        "Belirli bir cetvelle ölçülür",
-        "Tercihe bağlıdır",
-        "Kavram üzerinden açıklanır"
+        "Kâğıtta üç üçgen var.",
+        "En uzun kenar beş santimetre.",
+        "Her üçgenin üç kenarı var."
       ],
       "answer": 2,
-      "explanation": "Üç kenarlılık örnekte üçgenin tanımına ilişkin bilgidir."
+      "explanation": "Üç kenarlı olmak üçgen kavramında içerilir. Diğer iki iddia belirli bir çizim hakkında ek bilgi ister."
     }
   ],
   "next": [
@@ -188,5 +199,24 @@ window.ACELYA_DIGEST["kant-felsefesi"] = {
       "note": "Kamu malı İngilizce çeviri. II. kısım."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Tek söz": {
+      "at": 750,
+      "question": "Sarı ve turkuaz okların yönleri niçin farklı? Hangi hareketi henüz görmedin?",
+      "description": "Söz soldan sağa, kitap sağdan sola gidiyor. Kitabın ödünç verilmesini izliyoruz. Geri getirildiğine ilişkin bir kayıt yok."
+    },
+    "Genelleştirilmiş kural": {
+      "at": 750,
+      "question": "Sözün çizgisindeki kesintiyle kitabın konumunu birlikte oku. Ödünç verme gerçekleşti mi?",
+      "description": "Sarı çizginin ortası kopuk. Kitap hâlâ sağda, sahibinin yanında. Bu düşünce deneyinde söz tek başına güven oluşturmadı."
+    }
+  },
+  "reading": {
+    "question": "Herkes aynı sözü verse komşun kitabı yine ödünç verir mi?",
+    "intro": "Kitabı almak istiyorsun. Geri vermeye niyetin olmadığı hâlde “Yarın getiririm” diyorsun. Kant, böyle davranırken kendine hangi kuralı koyduğunu ve aynı kuralın herkes için geçerli olmasını düşünüp düşünemeyeceğini sorar.",
+    "lens": "Söz komşuna ulaştıktan sonra kitaba bak. Verdiğin söz aynı kalsın. Arkasındaki kuralı herkes bildiğinde ne değişiyor?",
+    "practice": "Gördüklerini iki farklı sıraya koy",
+    "takeaway": "Yanıltıcı iade sözü, güven uyandırdığı sürece işe yarar. İlkeyi herkes için geçerli kıldığında tam da bu güvenin dayanağını ortadan kaldırırsın. Kitabın el değiştirmesi tek başına davranışın doğruluğunu göstermez."
+  }
 };

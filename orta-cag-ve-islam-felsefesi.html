@@ -4,11 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Orta Çağ ve İslam Felsefesi</title>
-  <meta name="description" content="Bir şeyin var oluşu, bilginin güvencesi ve nedenin zorunluluğu nasıl tartışılır? Augustinus’tan Aquinas’a altı ayrı yaklaşımı karşılaştır.">
+  <meta name="description" content="Pamuğun ateşte kararması neyi kanıtlar? Gazâlî’nin sorusundan yola çık, bir köprü tasarımını İbn Sînâ ve Fârâbî ile iki farklı açıdan oku.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #sehir-gecidi svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #sehir-gecidi label,#sehir-gecidi output{display:block;line-height:1.55}
+    #sehir-gecidi label{font-weight:650}
+    #sehir-gecidi input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #sehir-gecidi output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    #sehir-gecidi svg{overflow:hidden}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,7 +24,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Orta Çağ ve İslam Felsefesi</h1>
-      <p>Bir şeyin var oluşu, bilginin güvencesi ve nedenin zorunluluğu nasıl tartışılır? Augustinus’tan Aquinas’a altı ayrı yaklaşımı karşılaştır.</p>
+      <p>Pamuğun ateşte kararması neyi kanıtlar? Gazâlî’nin sorusundan yola çık, bir köprü tasarımını İbn Sînâ ve Fârâbî ile iki farklı açıdan oku.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -25,9 +33,69 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-explanation" id="sehir-gecidi" data-after-concepts aria-labelledby="sehir-gecidi-baslik">
+      <h3 id="sehir-gecidi-baslik">Tek köprü, iki mahalle</h3>
+      <p>Çocuklar soldaki evlerden okula, esnaf sağdaki depodan pazara gidiyor. Her yol en yakın beyaz noktada başlıyor, karşı kıyıdaki noktada bitiyor. Kıyıda iki komşu nokta arası bir adım, köprü iki adım. İki grup da en fazla altı adımda varabilir mi?</p>
+      <svg viewBox="0 0 320 192" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <defs>
+          <linearGradient id="gecit-su" x2="1" y2="1"><stop stop-color="#175169"/><stop offset=".55" stop-color="#196d84"/><stop offset="1" stop-color="#193d5b"/></linearGradient>
+          <g id="gecit-yapi"><path d="M-14 0 H14 V17 H-14Z" fill="#e3c498"/><path d="M-17 1 L0 -9 L17 1Z" fill="#d57863"/><rect x="-4" y="6" width="8" height="11" fill="#58414b"/></g>
+        </defs>
+        <rect y="66" width="320" height="60" fill="url(#gecit-su)"/>
+        <g stroke="#80d3e6" stroke-linecap="round" fill="none" opacity=".62">
+          <path d="M-6 80 q8 4 16 0 t16 0 t16 0 m19 0 h17 M174 78 h30 m45 0 q8 4 16 0 t16 0 t16 0"/>
+          <path d="M23 98 h15 m25 0 q8 4 16 0 t16 0 m88 0 h6 m36 0 h32 M91 114 h35 m56 0 h27 m37 0 h15 m35 0 h28"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="42" y="23">Evler</text><text x="278" y="23">Depo</text>
+          <use href="#gecit-yapi" x="42" y="37"/><use href="#gecit-yapi" x="278" y="37"/>
+          <use href="#gecit-yapi" x="42" y="143"/><use href="#gecit-yapi" x="278" y="143"/>
+          <text x="42" y="180">Okul</text><text x="278" y="180">Pazar</text>
+          <text x="100" y="24">0</text><text x="130" y="24">1</text><text x="160" y="24">2</text><text x="190" y="24">3</text><text x="220" y="24">4</text>
+        </g>
+        <path d="M62 46 H100 M220 46 H258 M62 146 H100 M220 146 H258" stroke="#849aa4" stroke-dasharray="3 4"/>
+        <g id="gecit-kopru"><rect x="-12" y="46" width="24" height="100" fill="#926249"/><path d="M0 47 V146" stroke="#eac49a" stroke-width="23" stroke-dasharray="6 2"/></g>
+        <g fill="none" stroke-linejoin="round" stroke-width="4">
+          <path id="gecit-okul" stroke="#6cf3d0"/><path id="gecit-pazar" stroke="#ffb862" stroke-dasharray="7 2"/>
+        </g>
+        <g fill="#f5f3d9" stroke="#26415b" stroke-width="1.5">
+          <circle cx="100" cy="46" r="5"/><circle cx="130" cy="46" r="5"/><circle cx="160" cy="46" r="5"/><circle cx="190" cy="46" r="5"/><circle cx="220" cy="46" r="5"/>
+          <circle cx="100" cy="146" r="5"/><circle cx="130" cy="146" r="5"/><circle cx="160" cy="146" r="5"/><circle cx="190" cy="146" r="5"/><circle cx="220" cy="146" r="5"/>
+        </g>
+        <g text-anchor="middle" font-size="15"><text x="42" y="101" id="okul-mesafe"/><text x="278" y="101" id="pazar-mesafe"/></g>
+      </svg>
+      <label for="kopru-konumu">Köprünün konumu (0–4)</label>
+      <input type="range" min="0" max="4" value="4" step="1" id="kopru-konumu">
+      <output id="gecit-yorumu" for="kopru-konumu" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('sehir-gecidi');
+        const choice = panel.querySelector('input');
+        const result = panel.querySelector('output');
+        function update() {
+          const position = Number(choice.value);
+          const x = 100 + 30 * position;
+          const school = 2 + 2 * position;
+          const market = 2 + 2 * (4 - position);
+          panel.querySelector('#gecit-kopru').setAttribute('transform', 'translate(' + x + ' 0)');
+          panel.querySelector('#gecit-okul').setAttribute('d', 'M100 46 H' + (x - 5) + ' V146 H100');
+          panel.querySelector('#gecit-pazar').setAttribute('d', 'M220 46 H' + (x + 5) + ' V146 H220');
+          panel.querySelector('#okul-mesafe').textContent = school + ' adım';
+          panel.querySelector('#pazar-mesafe').textContent = market + ' adım';
+          result.textContent = 'Okul yolu ' + school + ' adım, pazar yolu ' + market + ' adım. ' + (position === 2
+            ? 'İki grup da altı adımda varıyor. Bu hedefi tutturduk. Kentte iyi bir yaşam için başka kimlerin ihtiyaçlarını öğrenmek isterdin?'
+            : (school > market ? 'Çocuklar' : 'Esnaf') + ' daha uzun yürüyor. Köprüyü o gruba doğru bir konum kaydır. Toplam adım sayısı değişiyor mu?');
+        }
+        choice.addEventListener('input', update);
+        update();
+      })();
+    </script>
+
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Altı düşünürün kartını aç. Gerekçenin bir tanımdan mı, gözlemden mi, metin yorumundan mı geldiğini ayır.</p>
+      <p>Pamukta bir değişim gözledin, köprüde bir amaç seçtin. Altı düşünürün savlarını okurken her birinin hangi dayanağa başvurduğunu ara. Bir tanım, bir gözlem ve bir metin yorumu hangi soruları yanıtlayabilir?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -68,19 +136,21 @@
       <h3>Tartışma ve aktarım</h3>
       <p>Gazâlî Tehâfütü’l-felâsife’de filozofların bazı metafizik sonuçlarının gösterilmiş olduğunu sorguladı. İbn Rüşd hem Aristoteles yorumları yazdı hem de Faslü’l-makāl’de felsefi ispat ile dinî yorum ilişkisini tartıştı. Aquinas 13. yüzyılda Aristotelesçi araçlarla doğa, akıl ve teoloji arasındaki ilişkileri yeniden ele aldı. Bu süreçte çeviri ve şerhler farklı okuma yolları oluşturdu.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Pamuğun hep yanması ile zorunlu yanması arasında ne değişir?</summary><p>İkinci iddia, görülen örneklerin tamamından daha güçlü bir olanak hükmü taşır.</p></details>
-      <details class="lesson-question"><summary>Bir şeyin tanımı biliniyor. Ne hâlâ ayrı bir sorudur?</summary><p>Var oluş iddiası, bir şeyin ne olduğunu belirten açıklamadan ayrılabilir.</p></details>
-      <details class="lesson-question"><summary>İbn Rüşd’de görünür çatışma için hangi inceleme gerekir?</summary><p>İspatın geçerliliği ve dilin yoruma izin veren yanları birlikte değerlendirilir.</p></details>
+      <details class="lesson-question"><summary>Kararma gözlenmeyen ikinci sahnede ne değişti?</summary><p>Pamuk uzakta kaldı. Yaklaşma koşulu gerçekleşmediği için bu sahneyi aynı koşulun tekrarı sayamayız.</p></details>
+      <details class="lesson-question"><summary>Köprüyü kendi gözlerinle gördün. İbn Sînâ açısından hâlâ neyi açıklamak gerekir?</summary><p>Köprünün varlığına ilişkin kanıt edindin. Özü bakımından mümkün olan bu yapının hangi nedenlerle varlık kazandığı sorusu sürüyor.</p></details>
+      <details class="lesson-question"><summary>İbn Rüşd’de bir metinle bir ispat çatışıyor görünüyorsa neyi araştırırsın?</summary><p>Önce ispatın gücünü, ardından metnin dilinin hangi yorumlara elverdiğini incelersin.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="din-felsefesi-ve-kelam.html">Akıl, yorum ve dinî argümanların başka örneklerine bak</a></li>
         <li><a href="empirist-felsefe.html">Düzenlilik ile zorunlu bağlantı ayrımını Hume’da izle</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/augustine/">Stanford Encyclopedia of Philosophy, Augustine of Hippo</a></li>

@@ -3,8 +3,8 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
   "slug": "helenistik-felsefe",
   "predict": "Gemi yaklaştığında, onun kimliği ve bugün limana girip girmeyeceği hakkında ayrı ayrı ne söyleyebileceksin?",
   "transfer": {
-    "prompt": "Bir yarışmada dereceye girmek istiyorsun. Jüri kararını henüz vermedi. Stoacı bir bakış, yarına kadar neyle ilgileneceğini nasıl değiştirir?",
-    "answer": "Sunumunu gözden geçirmek ve eleştiriye nasıl karşılık vereceğini düşünmek kendi seçimine bağlıdır. Jürinin kararı başka kişilerin yargılarına da dayanır. Stoacı yaklaşım, emeğini yönlendirebildiğin eylemler üzerinde toplamayı önerir."
+    "prompt": "Bir yarışmada sunumunu bitirdin. İki arkadaşın jüri kararını duyduğunu söylüyor. Biri birincisin diyor, öteki üçüncü. Gerekçeleri sana eşit güçte görünüyor. Hangi yargını erteler, hangi işi yine de yaparsın?",
+    "answer": "Resmî sonucu görmeden derecen hakkında hüküm vermeyi erteleyebilirsin. Bu, Pyrrhoncu tutuma örnek olur. Jüriyi yönetemesen de duyuruyu kontrol etmeyi ve arkadaşlarına neyi doğruladığını söylemeyi seçebilirsin. Stoacı ayrım burada işe yarar."
   },
   "title": "Helenistik Felsefe: Stoa, Epikür ve Şüphecilik",
   "field": "Felsefe ve Mantık",
@@ -12,23 +12,29 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
   "minutes": 35,
   "tagline": "Sisin içindeki yelken, beklediğin gemiyi tanımaya yeter mi? Limanda kalma kararını üç felsefe okulunun sorularıyla sınayabilirsin.",
   "hook": "Ufukta bir yelken gördün. “Beklediğimiz gemi bugün limana girecek” demek için ne bilmen gerekir? Biri gemiyi tanıdığını söylüyor, öteki rüzgârın değişeceğini. Akşama kadar bekleme kararın hangi habere bağlı?",
-  "bigIdea": "Limanda aynı haberle karşılaşan üç kişi düşün. Stoacı, <strong>nasıl davranmayı seçeceğini</strong> sorar. Epikürcü, bekleyişi uzatan arzunun ve kaygının bedelini tartar. Pyrrhoncu ise karşıt gerekçeleri araştırır. Bunlar eşit güçte görünüyorsa <strong>yargısını askıya alır</strong>.",
+  "bigIdea": "Limanda beklerken üç ayrı karar verirsin. Stoacı, nasıl davranacağını sorar. Epikürcü, seni orada tutan isteğin sana ne kazandırıp neye mal olduğunu tartar. Pyrrhoncu şüpheci, elindeki gerekçelerle hangi yargıya varabileceğini araştırır.",
   "story": [
     "Kitionlu Zenon’un kurduğu Stoa ve Atina’daki Epikür okulu, MÖ 4. yüzyıl sonu ile 3. yüzyıl başında gelişti. Stoacı felsefe mantık, doğa ve etiği bir sistem içinde ele aldı. Epikür doğa açıklamasında atomculuğa başvururken etik düşüncesinde bedensel acıdan ve sürekli kaygıdan uzak bir yaşamı öne çıkardı.",
     "Epiktetos ve Sextus Empiricus, Helenistik çağda gelişen iki geleneğin Roma dönemindeki temsilcileridir. Epiktetos, başımıza gelenle ona verdiğimiz karşılığı ayırmaya çağırır. Sextus ise karşıt gerekçelerin birbirini dengelediği anı anlatır. Limanda iki denizcinin birbirini tutmayan haberlerini duyduğunda bu ayrım önem kazanır. Haberi nasıl araştıracağını seçebilir, ama henüz hangi denizcinin haklı olduğuna karar veremeyebilirsin."
   ],
   "core": [
     {
-      "heading": "Stoa ve seçime bağlı olan",
-      "body": "Beklediğin gemi gecikirse bir sözünü yerine getiremeyeceksin. Rüzgârı yönetemezsin. Ama karşı tarafa neyi bildiğini, neyi yalnızca umduğunu dürüstçe söyleyebilirsin. Stoacı açıdan sözünün ahlaki değeri, geminin tam vaktinde gelmesine bağlı olsaydı, iyi davranmayı da rüzgâra bırakmış olurdun."
+      "heading": "Stoa · Sözünün hangi kısmı sana bağlı?",
+      "body": "Geminin vaktinde gelmesini istiyorsun. Rüzgârı seçemesen de arkadaşına “Yelkeni gördüm, gövde henüz seçilmiyor” diyebilirsin. Epiktetos’un ayrımı burada işe yarar. Bir izlenimi doğru saymadan önce onu nasıl değerlendireceğin ve neyi bildireceğin üzerinde çalışabilirsin.",
+      "more": "Kötü hava, kötü karar anlamına gelir mi?",
+      "further": "İki haberci de kaydı dikkatle kontrol edip doğru bilgi verdi. Birinin gemisi yanaştı, ötekininki fırtınaya yakalandı. Stoacı açıdan habercilerin dürüstlüğünü rüzgârın yönüne göre değerlendirmek güçtür."
     },
     {
-      "heading": "Epikür ve arzular",
-      "body": "Gemide sana ayrılmış pahalı bir sofra takımı var. Limanda aç bekliyorsun. Elindeki ekmek açlığını giderebilir. Peki konukların hayranlığını kazanma isteğin ne zaman doyacak? Epikürcü bir değerlendirme, arzunun nereden geldiğini ve peşinden gitmenin uzun vadede ne kadar huzur ya da sıkıntı getireceğini sorar."
+      "heading": "Epikür · Beklemeye değer mi?",
+      "body": "Karnın aç ve çantanda ekmek var. Gemideyse konukların hayran kalacağını umduğun pahalı bir sofra takımı bulunuyor. Ekmekle açlığın dinebilir. Herkesin hayranlığını kazanmak istediğinde “Bu kadarı yeter” diyeceğin bir sınır var mı? Epikür bir arzuyu, karşılanmasının getireceği huzur ve kaygıyla birlikte tartar.",
+      "more": "Zahmetli bir yol neden seçilir?",
+      "further": "Liman görevlisine ulaşmak için uzun bir yürüyüş gerekebilir. Bu yürüyüş seni saatlerce kaygı içinde beklemekten kurtaracaksa ilk anda yorucu görünen seçim daha çok huzur getirebilir."
     },
     {
-      "heading": "Pyrrhoncu yargıyı askıya alma",
-      "body": "“Çift halkayı görüyorum” ile “Bu gemi bugün yanaşacak” aynı iddia mı? Gövde işareti gemiyi tanımaya yardım edebilir. Varış saati içinse rüzgârı ve limana giriş koşullarını da bilmek istersin. Birbirini dengeleyen gerekçeler karşısında kesin hükmü erteleyebilir, bu sırada liman görevlisinden yeni bilgi isteyebilirsin."
+      "heading": "Pyrrhonculuk · Neyi askıya alıyorsun?",
+      "body": "Bir denizci geminin bugün yanaşacağını, bir başkası girişin kapalı kalacağını söylüyor. İki tarafın gerekçeleri sana eşit güçte görünüyorsa şimdilik ikisine de kesin onay vermeyebilirsin. Buna <strong>yargıyı askıya alma</strong> denir. Yeni bir kayıt aramak hâlâ mümkün.",
+      "more": "İki ses duymak yeter mi?",
+      "further": "Bir denizci dünkü söylentiyi aktarıyor, diğeri bugünkü giriş kaydını gösteriyorsa önce bu farkı incele. İki kişinin karşıt şeyler söylemesi, gerekçelerinin eşit ağırlıkta olduğunu göstermez."
     }
   ],
   "lab": {
@@ -54,7 +60,8 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
         "observe": "“Bugün yanaşıp yanaşmayacağını henüz bilmiyorum” diyen biri de liman görevlisine rıhtımın açık olup olmadığını sorabilir.",
         "explain": "İnancı askıya almak araştırmayı sürdürmeyi engellemez."
       }
-    ]
+    ],
+    "intro": "<a href=\"#argumanlar\">Argüman haritasına dön.</a> Geminin geciktiğini varsayarak üç görüşün hangi kararı aydınlattığını karşılaştır."
   },
   "wow": [
     {
@@ -71,13 +78,14 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
     }
   ],
   "worked": {
-    "title": "Aynı işaret, iki ayrı iddia",
-    "prompt": "Yaklaşan geminin gövdesinde, liman kaydındaki çift halkayı seçiyorsun. İki görevli bugün yanaşmasının mümkün olup olmadığı konusunda eşit güçte karşıt gerekçeler sunuyor. Hangi yargını değiştirir, hangisini ertelersin?",
+    "title": "Bir haberi iki cümleye böl",
+    "prompt": "Bir görevli “Gövdesinde çift halka var, akşama burada” diyor. Sen de iki halkayı gördün. Başka bir görevli ise rıhtımın kapalı kalacağını söylüyor. Arkadaşına ne yazarsın?",
     "steps": [
-      "İlk iddia geminin kimliğiyle ilgili. Halkalar kayıtla uyuşuyor. Aynı işareti taşıyan başka gemiler olup olmadığını araştırmak, eşleşmenin ne kadar güçlü olduğunu gösterebilir.",
-      "İkinci iddia bugünkü varışla ilgili. İşaret bu konuda karşıt gerekçelerden birini daha güçlü kılmıyor. Hükmü erteleyip limanın güncel giriş iznini sorabilirsin."
+      "Doğrudan gördüğünü yaz. “Gövdesinde iki halka bulunan bir gemi görüyorum.” Bu cümle için iki görevlinin anlaşması gerekmiyor.",
+      "Kayda dön. Aradığın gemi aynı işareti taşıyor. Başka gemilerin de çift halkası varsa kimliği ayırt etmek için yeni bir ayrıntı gerekir.",
+      "Varış haberini ayrıca tart. Görevlilerin dayandığı bilgileri henüz karşılaştırmadın. Güncel giriş iznini sorabilirsin."
     ],
-    "result": "Yeni gözlem, beklenen gemiyi görmüş olma ihtimalini güçlendirir. Varış hakkındaki gerekçeler hâlâ dengedeyse o konuda yargı askıda kalır. İki iddia aynı gemiyle ilgili olsa da biri için bulduğun kanıt ötekinin sorusunu yanıtlamayabilir."
+    "result": "“İşaret kayıttakiyle uyuşuyor. Bugün yanaşacağı haberini henüz doğrulayamadım.” Bu mesaj hem edindiğin bilgiyi hem de araştırman gereken noktayı gösterir."
   },
   "misconceptions": [
     {
@@ -123,34 +131,34 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
   },
   "quiz": [
     {
-      "question": "Liman söylentilerinden birine bağlanmadan hangisi yapılabilir?",
+      "question": "Bir geminin kimliğini doğruladın. Bugün yanaşma ihtimalini değerlendirmek için hangi bilgiyi önce ararsın?",
       "options": [
-        "Araştırmayı sürdürmek",
-        "İkisini de doğru ilan etmek",
-        "Bütün kararları bırakmak"
+        "Rıhtımın bugünkü çalışma saatlerini",
+        "Geminin eski adını",
+        "Gövde işaretinin daha net bir çizimini"
       ],
       "answer": 0,
-      "explanation": "Bir kayıt aramak, söylentilerden birine şimdiden kesin olarak inanmaya bağlı değildir."
+      "explanation": "Kimlik belli olduktan sonra rıhtımın açık olduğu saatler, yeni soruyu yanıtlamaya daha doğrudan yardım eder."
     },
     {
-      "question": "Epikürcü karşılaştırmada anlık hazzın yanına ne eklenir?",
+      "question": "Epikürcü bir yolcu, yakınındaki rahat bankı bırakıp uzaktaki görevliye yürümeyi neden seçebilir?",
       "options": [
-        "Geminin varış zamanı",
-        "Sonraki sonuçlar",
-        "Kehanet"
+        "Yorucu her iş değerli olduğu için",
+        "Uzun sürecek bir kaygıyı giderebileceği için",
+        "Beklemenin her zaman zararlı olduğunu düşündüğü için"
       ],
       "answer": 1,
-      "explanation": "Bir seçimin daha sonra getireceği huzur veya sıkıntı da hesaba katılır."
+      "explanation": "Anlık zahmet ile sonradan duyulacak huzuru aynı değerlendirmede tartabilir."
     },
     {
-      "question": "Stoacı ayrımda yolcunun seçimine en yakın eylem hangisidir?",
+      "question": "İki görevli de kaydı denetledi. Yalnız birinin beklediği gemi geldi. Stoacı açıdan dürüstlüklerini nasıl değerlendirirsin?",
       "options": [
-        "Havanın durulmasını sağlamak",
-        "Gemiye rüzgâr vermek",
-        "Haberi kime soracağını seçmek"
+        "Gelen geminin hızını ölçerim.",
+        "Önce kimin sevindiğini sorarım.",
+        "İkisinin de neyi nasıl aktardığını incelerim."
       ],
       "answer": 2,
-      "explanation": "Dış gelişmelerle kendi inceleme ve eylem tercihini birbirinden ayırabilir."
+      "explanation": "Haberi aktarırken gösterdikleri özen, kendi seçimlerine geminin varışından daha yakındır."
     }
   ],
   "next": [
@@ -187,5 +195,24 @@ window.ACELYA_DIGEST["helenistik-felsefe"] = {
       "note": "Seçim alanı ve sonraki Stoa."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Yalnız yelken": {
+      "at": 865,
+      "question": "Kayıtta iki halka varken alttaki kutuda neden bir soru işareti duruyor?",
+      "description": "Yelken görünüyor ama sis geminin gövdesini örtüyor. Bir işaretin seçilememesi o işaretin bulunmadığını göstermez."
+    },
+    "Kayıttaki çift halka": {
+      "at": 865,
+      "question": "İki çift halkanın eşleşmesi hangi iddiayı destekliyor? İskeleyle gemi arasında ne görüyorsun?",
+      "description": "Gövde işareti liman kaydıyla uyuşuyor. Gemiyle iskele arasında hâlâ su var. Bu işaret geminin bugün yanaşacağını söylemiyor."
+    }
+  },
+  "reading": {
+    "question": "Beklediğin gemiyi tanırsan bugün yanaşacağını da bilir misin?",
+    "intro": "Bir arkadaşına, gemi gelir gelmez haber vereceğine söz verdin. Ufukta bir yelken var. Liman defterinde aradığın geminin gövdesine yan yana iki halka çizilmiş.",
+    "lens": "Sis dağılmadan önce neyi seçebiliyorsun? Gövdedeki işareti gördüğünde liman kaydındaki çizimle karşılaştır.",
+    "takeaway": "Gövde işareti gemiyi tanımana yardım eder. Yanaşma zamanı için başka bir kanıt gerekir. Varışa ilişkin hükmünü ertelerken arkadaşına ne gördüğünü dürüstçe anlatabilirsin.",
+    "practice": "Yeni bir ipucuyla kararını gözden geçir"
+  }
 };

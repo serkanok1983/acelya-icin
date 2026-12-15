@@ -52,6 +52,13 @@
     [hidden]{display:none!important}
     @media(max-width:760px){.fd-intro,.fd-grid,.fd-cards,.fd-buckets{grid-template-columns:1fr}.fd-grid2{max-width:none}}
   </style>
+  <style>
+    #islak-taslar svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #islak-taslar label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #islak-taslar output { display:block; margin-top:.65rem; line-height:1.6; }
+    #islak-taslar input[type=checkbox] { flex:none; width:1.2rem; height:1.2rem; accent-color:#098b7c; }
+    #islak-taslar .su-secimi { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -59,8 +66,43 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Felsefenin Doğası: Soru, Argüman ve Bilme Türleri</h1>
-      <p>Felsefe yalnızca “büyük” sorular sormak değildir; doğru türde soru sormayı, argümanı parçalarına ayırmayı ve bilgiyi nasıl sınıflandırdığımızı bilmeyi öğretir. Bu sayfa etik veya düşünce deneyi senaryolarına girmez; felsefenin kendi yöntemine giriş yapar.</p>
+      <p>Taşların ıslaklığı yağmuru kanıtlar mı? Bir karşı örnek bul, sonra aynı yöntemi günlük hayattaki başka bir gerekçeye uygula.</p>
     </header>
+    <section class="lesson-explanation" id="islak-taslar" data-after-concepts aria-labelledby="islak-taslar-baslik">
+      <h3 id="islak-taslar-baslik">Sonucu yanlış kılabilir misin?</h3>
+      <p>Her değişiklikte yepyeni, kuru bir sokaktan başlıyoruz. Bu örnekte iki su kaynağı var. Taşları ıslak tutarken “Yağmur yağdı” cümlesini yanlış kılmayı dene.</p>
+      <svg viewBox="0 0 320 180" aria-hidden="true">
+        <defs>
+          <pattern id="kaldirim" width="70" height="38" patternUnits="userSpaceOnUse">
+            <path d="M0 0H70M0 19H70M35 0V19M0 19V38" stroke="#102332" fill="none" stroke-width="3"/>
+          </pattern>
+          <pattern id="damlalar" width="23" height="27" patternUnits="userSpaceOnUse">
+            <path d="M6 1l-4 9M18 16l-3 7" stroke="#8dd9ff" stroke-width="2.5" stroke-linecap="round"/>
+          </pattern>
+        </defs>
+        <path d="M0 94L50 62L99 85V116H0M224 65L270 25L320 65V116H224" fill="#27495f"/>
+        <path d="M243 76h17v19h-17zM280 76h17v19h-17z" fill="#ffc46d"/>
+        <path d="M18 120V89H47" stroke="#68e1c7" stroke-width="10" fill="none" stroke-linejoin="round"/>
+        <g id="sulama-izi" fill="none" stroke="#68e1c7" stroke-linecap="round" stroke-dasharray="5 3" stroke-width="3">
+          <path d="M49 90Q104 51 166 132M49 90Q92 73 116 127M49 90Q81 98 89 133"/>
+        </g>
+        <g id="yagmur-izi">
+          <path d="M64 45Q49 21 87 21Q110 -3 140 19Q172 7 181 26Q215 16 222 45Z" fill="#b2d1e6"/>
+          <rect x="73" y="48" width="148" height="82" fill="url(#damlalar)"/>
+        </g>
+        <path id="tas-rengi" d="M0 114H320V180H0Z"/>
+        <rect y="114" width="320" height="66" fill="url(#kaldirim)"/>
+        <g id="su-izi" stroke="#8dd9ff" fill="none" stroke-width="2">
+          <ellipse cx="142" cy="146" rx="64" ry="17" fill="#234f73"/>
+          <ellipse cx="120" cy="144" rx="13" ry="4"/><path d="M158 153h24m-19 -13h10"/>
+        </g>
+      </svg>
+      <div class="su-secimi">
+        <label><input id="yagmur-var" type="checkbox" checked>Yağmur</label>
+        <label><input id="sulama-var" type="checkbox">Sulama</label>
+      </div>
+      <output id="sokak-yorumu" for="yagmur-var sulama-var"></output>
+    </section>
 
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#soru-turleri">Soru türleri</a>
@@ -69,12 +111,15 @@
       <a href="#felsefi-soru-atolyesi">Felsefi soru atölyesi</a>
     </nav>
 
-    <section class="fd-intro" aria-label="Felsefenin üç yüzü">
-      <article><h2>Sorular</h2><p>Bir soru ampirik yanıt ister (ölçüm, gözlem), kavramsal açılım ister (“adalet nedir?”), yalnızca sözcük düzenine bağlıdır ya da ölçütü belirsiz olduğu için kötü kurulmuştur. Türü ayırmak, hangi kanıtın uygun olduğunu gösterir.</p></article>
-      <article><h2>Argümanlar</h2><p>Geçerlilik: öncüller doğruyken sonuç yanlış olamaz mı? Sağlamlık: geçerli mi ve öncüller gerçekten doğru mu? Mantık sayfası biçimsel kurallara odaklanır; burada doğal dildeki iskeleti kuruyorsun.</p></article>
-      <article><h2>Bilme türleri</h2><p>Kant’ın öğretim ayrımı: bilgi deneyimden mi gelir (a posteriori), gelmez mi (a priori)? İçerik tanımdan mı çıkar (analitik), dış dünyaya mı bağlıdır (sentetik)? Quine ve sonrası bu ızgarayı sorguladı; aşağıda öğretim anahtarı, tartışmayı çözmez.</p></article>
-    </section>
-    <p class="fd-privacy">Laboratuvar yanıtların yalnız bu oturumda bellekte tutulur; sayfayı yenileyince ya da “Sıfırla” deyince silinir. Atölye kaydı tarayıcıdaki mevcut düzenle aynı kurallarla tutulur.</p>
+    <details class="lesson-explanation">
+      <summary>Üç alıştırmada neye dikkat etmeliyim?</summary>
+      <div class="fd-intro">
+        <article><h3>Sorular</h3><p>Yanıtı bulmak için bir ölçüme mi, bir kavrama mı, yoksa bir sözcüğün tanımına mı ihtiyacın var? Sorunun bağlamı eksikse önce onu tamamla.</p></article>
+        <article><h3>Argümanlar</h3><p>Öncülleri doğru tutup sonucu yanlış kılabiliyor musun? Geçerli bir çıkarım bulduğunda öncüllerin gerçekten doğru olup olmadığını da denetle.</p></article>
+        <article><h3>Bilme türleri</h3><p>Bir önermeyi doğrulamak için gözlem gerekiyor mu? Yüklem özneye ilişkin kavramda zaten yer alıyor mu? Her soruyu ayrı ayrı yanıtla.</p></article>
+      </div>
+      <p class="fd-privacy">Sayfayı yenilediğinde alıştırma puanları sıfırlanır. Atölyede kaydettiğin gerekçeyi defterinden yeniden açabilirsin.</p>
+    </details>
 
     <section id="soru-turleri" class="lesson-lab" aria-labelledby="soru-turleri-baslik">
       <h2 id="soru-turleri-baslik">Soru sınıflandırma tahtası</h2>
@@ -101,7 +146,7 @@
           <div class="fd-row"><button type="button" class="app-btn-ghost" id="stQSkip">Bu soruyu atla</button><button type="button" class="app-btn-ghost" id="stQReset">Desteyi sıfırla</button></div>
         </aside>
       </div>
-      <p class="lesson-limit">Sınıflandırma öğretim anahtarıdır; sınırda duran sorular (örneğin dilbilimsel olgular) literatürde farklı etiketlenir. Burada amaç tartışmayı kapatmak değil, türleri ayırt etmeyi alıştırmaktır.</p>
+      <p class="lesson-limit">Bir soruyu birden fazla gruba yerleştirebilirsin. Örneğin bir kelimenin ne anlama geldiğini tanımdan, insanların o kelimeyi nasıl kullandığını konuşma kayıtlarından öğrenirsin. Seçimini hangi tür kanıta ihtiyaç duyduğunla açıkla.</p>
     </section>
 
     <section id="arguman" class="lesson-lab" aria-labelledby="arguman-baslik">
@@ -111,7 +156,7 @@
         <div>
           <div class="fd-field"><label for="stArgCase">Örnek argüman</label>
             <select id="stArgCase">
-              <option value="barbara">Barbara ökümmesi (Sokrates)</option>
+              <option value="barbara">Kıyas örneği (Sokrates)</option>
               <option value="sonuc">Sonucu doğrulama (yağmur örneği)</option>
             </select>
           </div>
@@ -147,7 +192,7 @@
 
     <section id="bilme" class="lesson-lab" aria-labelledby="bilme-baslik">
       <h2 id="bilme-baslik">A priori / a posteriori ve analitik / sentetik</h2>
-      <p>Her önermeyi 2×2 ızgarada bir hücreye yerleştir. Dikey eksen: bilgi kaynağı (deneyim öncesi / deneyim sonrası). Yatay eksen: öğretimdeki içerik ayrımı (analitik / sentetik).</p>
+      <p>Her önermeyi 2×2 ızgarada bir hücreye yerleştir. Önce gerekçenin deneyime dayanıp dayanmadığına göre satırı seç. Sonra yargının tanımdan çıkıp çıkmadığına göre sütunu bul.</p>
       <div class="fd-grid">
         <div>
           <div class="fd-stats" aria-live="polite">
@@ -175,7 +220,7 @@
           <div class="fd-row"><button type="button" class="app-btn-ghost" id="stGReveal">Anahtarı göster (bu önerme)</button><button type="button" class="app-btn-ghost" id="stGReset">Izgara sıfırla</button></div>
         </aside>
       </div>
-      <p class="lesson-limit">W. V. O. Quine 1951’de “analitik / sentetik” ayrımının savunulabilirliğini sorguladı; Kripke sonrası “a posteriori zorunlu” örnekleri (örneğin su = H<sub>2</sub>O) anahtarı zayıflatır. Bu sayfa Kant’ın öğretim ızgarasını kullanır, tartışmayı sonuçlandırmaz.</p>
+      <p class="lesson-limit">Bu tablo Kant’ın ayrımlarını izliyor. Quine, analitik ve sentetik yargılar arasındaki sınırı sorguladı. Kripke’nin tartıştığı bir başka soruyu da düşünebilirsin. Suyun H<sub>2</sub>O olduğunu deneyle öğrendiysek, suyun başka bir bileşimi olabileceği sonucu çıkar mı? Bir şeyi nasıl öğrendiğimizle onun başka türlü olup olamayacağını ayrı ayrı tartış.</p>
     </section>
 
     <section class="workshop-response" id="felsefi-soru-atolyesi" data-lesson-workshop aria-labelledby="felsefi-atolye-baslik">
@@ -198,16 +243,16 @@
 
     <section class="lesson-explanation">
       <h2>Felsefe nasıl ilerler?</h2>
-      <p>Felsefe deney yapar, ama çoğu kez deneyin konusu kavramlardır: adalet, bilgi, neden, zihin. Argüman kurar, karşı örnek arar, öncülleri reddeder veya ayırt eder. Bilim belirli ölçülebilir sorulara odaklanırken felsefe, o soruların önündeki kavramsal ölçütleri açığa çıkarır; ikisi rakip değil, farklı türde soru sorar.</p>
+      <p>Bir tanım öner. Tanımın kapsamadığı bir örnek ara. Sonra bu örneği de açıklamak için hangi sözcüğü değiştireceğini düşün. Aşağıdaki derslerde aynı yöntemi yeni sorulara uygulayabilirsin.</p>
       <div class="fd-cards" style="margin-top:14px">
-        <article><h3>Düşünce deneyi değil</h3><p>Düşünce deneyleri belirli senaryolarla sezgiyi sınar. Bu sayfa onların yerine geçmez; <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> sayfasında tramvay, Theseus ve benzeri örnekler var.</p></article>
-        <article><h3>Biçimsel mantık değil</h3><p>Geçerlilik burada öğretim düzeyinde doğal dil ile anlatılır. Doğruluk tablosu ve kanıt için <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasına geç.</p></article>
-        <article><h3>Etik derinleşmesi</h3><p>Niyet ve sonuç tartışması ahlak felsefesinin kalbidir; <a href="etik-ve-ahlak-felsefesi.html">Etik ve Ahlak Felsefesi</a> sayfasında kuramlar ayrıntılandırılır (sayfa henüz hazırlanıyor olabilir).</p></article>
+        <article><h3>Düşünce deneyleri</h3><p>Düşünce deneyleri belirli senaryolarla sezgiyi sınar. <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> sayfasında tramvay, Theseus ve benzeri örnekler var.</p></article>
+        <article><h3>Biçimsel mantık</h3><p>Geçerlilik burada öğretim düzeyinde doğal dil ile anlatılır. Doğruluk tablosu ve kanıt için <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasına geç.</p></article>
+        <article><h3>Etik derinleşmesi</h3><p>Niyet ve sonuç tartışması ahlak felsefesinin kalbidir; <a href="etik-ve-ahlak-felsefesi.html">Etik ve Ahlak Felsefesi</a> sayfasında kuramlar ayrıntılandırılır.</p></article>
         <article><h3>Zihin ve bilinç</h3><p>Bilme türleri epistemoloji ile birleşir; zihnin doğası için <a href="bilinc-kuramlari.html">Bilinç Kuramları</a> sayfasına bak.</p></article>
       </div>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="epistemoloji.html">Epistemoloji</a></li>
@@ -215,6 +260,8 @@
         <li><a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a></li>
         <li><a href="bilinc-kuramlari.html">Bilinç Kuramları</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/">Stanford Encyclopedia of Philosophy (ana sayfa)</a></li>
@@ -243,11 +290,11 @@
       const QUESTIONS = Object.freeze([
         { id: "q1", text: "Deniz seviyesinde saf suyun kaynama sıcaklığı kaç derecedir?", cat: "ampirik", why: "Yanıt ölçüm ve koşullara bağlıdır; tek doğru değer deneyle belirlenir." },
         { id: "q2", text: "Bilgi ile yalnızca doğru inanç arasındaki fark nedir?", cat: "kavramsal", why: "Ölçülebilir bir nicelik değil; bilgi kavramının açılımı istenir." },
-        { id: "q3", text: "Bekar kelimesinin eşanlamlısı nedir?", cat: "sozel", why: "Yanıt sözcük anlamından çıkar; dünyayı ölçmek gerekmez." },
+        { id: "q3", text: "Bekâr kelimesinin eş anlamlısı nedir?", cat: "sozel", why: "Yanıt sözcük anlamından çıkar; dünyayı ölçmek gerekmez." },
         { id: "q4", text: "Bu cümle doğru mu?", cat: "yanlis", why: "Cümle kendine gönderme yapmadan belirsiz; ölçüt verilmemiş." },
         { id: "q5", text: "İnsan özgür iradeye sahip midir?", cat: "kavramsal", why: "Özgürlük ve sorumluluk kavramları tartışılır; tek laboratuvar protokolü yoktur." },
         { id: "q6", text: "Geçen ay şehrin ortalama yağışı kaç milimetreydi?", cat: "ampirik", why: "Meteorolojik kayıtlarla yanıtlanır." },
-        { id: "q7", text: "Tüm bekarlar evli değildir önermesi çelişki içerir mi?", cat: "sozel", why: "Bekar tanımından mantıksal çıkarım yeterlidir." },
+        { id: "q7", text: "Tüm bekârlar evli değildir önermesi çelişki içerir mi?", cat: "sozel", why: "Bekâr tanımından mantıksal çıkarım yeterlidir." },
         { id: "q8", text: "Güzel sanat eseri nesnel olarak ölçülebilir mi?", cat: "kavramsal", why: "Güzellik ve ölçüt kavramları sorgulanır; ölçüm yöntemi tartışmanın parçasıdır." },
         { id: "q9", text: "Etik kurallar evrensel midir?", cat: "kavramsal", why: "Evrensellik ve kültür ilişkisi kavramsal bir tartışmadır." },
         { id: "q10", text: "Ne kadar uzun cevap vermeliyim?", cat: "yanlis", why: "Süre, bağlam ve amaç belirtilmeden soru yanıtlanamaz." }
@@ -318,11 +365,11 @@
         return Object.freeze(out);
       }
       const STATEMENTS = Object.freeze([
-        { id: "g1", text: "2 + 2 = 4.", cell: "apriori-analitik", note: "Deneyimden bağımsız; çelişki tanım veya aritmetiği reddetmeyi gerektirir." },
+        { id: "g1", text: "Her üçgenin üç kenarı vardır.", cell: "apriori-analitik", note: "Üç kenarlı olmak üçgenin tanımında yer alır." },
         { id: "g2", text: "Karın yağdığına dair gözlem raporu.", cell: "aposteriori-sentetik", note: "Duyu deneyimine dayanır; içerik dünyaya bağlıdır." },
-        { id: "g3", text: "Hiçbir bekar evli değildir.", cell: "apriori-analitik", note: "Bekarlık tanımından çıkar; olumsuzluk yine analitik sayılır." },
+        { id: "g3", text: "Hiçbir bekâr evli değildir.", cell: "apriori-analitik", note: "Bekârlık tanımından çıkar; olumsuzluk yine analitik sayılır." },
         { id: "g4", text: "Saf su 100 °C’de kaynar (deniz seviyesi).", cell: "aposteriori-sentetik", note: "Ölçümle öğrenilir; içerik dünyaya bağlıdır (öğretim düzeyi)." },
-        { id: "g5", text: "Her üçgenin iç açıları toplamı iki dik açıya eşittir.", cell: "apriori-sentetik", note: "Kant’a göre sentetik a priori örneği; geometri tartışması sürer." },
+        { id: "g5", text: "Öklid düzleminde her üçgenin iç açılarının toplamı iki dik açıya eşittir.", cell: "apriori-sentetik", note: "Kant’a göre sentetik a priori örneği; geometri tartışması sürer." },
         { id: "g6", text: "Bu elma kırmızıdır.", cell: "aposteriori-sentetik", note: "Algı veya ölçüm gerekir." },
         { id: "g7", text: "Erkek kardeş, erkek kardeştir.", cell: "apriori-analitik", note: "Tautolojik; analitik." },
         { id: "g8", text: "Parlayan cisimler hafiftir.", cell: "aposteriori-sentetik", note: "Tarihsel olarak ampirik genelleme; içerik dünyaya bağlı." }
@@ -567,6 +614,28 @@
       renderQ();
       renderArg();
       renderG();
+    })();
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("islak-taslar");
+      function draw() {
+        const rain = panel.querySelector("#yagmur-var").checked;
+        const hose = panel.querySelector("#sulama-var").checked;
+        const wet = rain || hose;
+        panel.querySelector("#yagmur-izi").style.display = rain ? "" : "none";
+        panel.querySelector("#sulama-izi").style.display = hose ? "" : "none";
+        panel.querySelector("#su-izi").style.display = wet ? "" : "none";
+        panel.querySelector("#tas-rengi").setAttribute("fill", wet ? "#427299" : "#a6896b");
+        panel.querySelector("output").textContent = !wet
+          ? "Taşlar kuru. Bu kez ikinci öncülü de kaybettin. Onu nasıl geri getirebilirsin?"
+          : rain
+            ? "Yağmur yağıyor" + (hose ? " ve sulama da açık." : ".") + " Taşlar ıslak, sonuç doğru. Yağmuru kapatınca ne olacağını düşün."
+            : "Karşı örnek buldun. Sulama taşları ıslattı. Yağmur yağmadı. Böylece öncüller doğru kalırken sonuç yanlış oldu.";
+      }
+      panel.addEventListener("input", draw);
+      panel.addEventListener("change", draw);
+      draw();
     })();
   </script>
 </body>

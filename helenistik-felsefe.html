@@ -9,6 +9,19 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #liman-defteri svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #liman-defteri label,#liman-defteri output{display:block;line-height:1.55}
+    #liman-defteri label{font-weight:650}
+    #liman-defteri input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #liman-defteri output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    #liman-defteri svg{overflow:hidden}
+    @media(prefers-reduced-motion:no-preference){
+      #liman-sis,#liman-bulut,#liman-defteri .liman-kayit{transition:opacity .42s}
+      #liman-yelkenli{animation:liman-dalga 3.8s ease-in-out 2}
+    }
+    @keyframes liman-dalga{50%{transform:translateY(-2px)}}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -24,6 +37,88 @@
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
+
+    <section class="lesson-explanation" id="liman-defteri" data-after-concepts aria-labelledby="liman-defteri-baslik">
+      <h3 id="liman-defteri-baslik">Üç gemiden hangisi?</h3>
+      <p>Bu limana yalnızca aşağıdaki üç gemi uğruyor. Üçünün de yelkeni beyaz. Önce çift halkayı, sonra bayrağı açığa çıkar. Her adımda hangi gemiyi hangi gerekçeyle elediğini söyle.</p>
+      <svg viewBox="0 0 320 192" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <defs>
+          <linearGradient id="liman-gun" x2="0" y2="1"><stop stop-color="#193758"/><stop offset="1" stop-color="#ce7657"/></linearGradient>
+          <g id="ikili-halka" stroke="#ffe6a8" stroke-width="2" fill="none"><circle cx="-6" r="4.5"/><circle cx="6" r="4.5"/></g>
+          <path id="liman-flama" d="M0 0 L22 6 L0 12 Z" fill="#fa9778"/>
+        </defs>
+        <rect width="320" height="87" fill="url(#liman-gun)"/>
+        <circle cx="75" cy="52" r="19" fill="#ffcb89"/>
+        <path d="M0 55 Q27 67 58 66 T137 81 H0Z M320 46 Q276 62 234 70 L198 82 H320Z" fill="#283e50"/>
+        <path d="M0 79 H320 V113 H0Z" fill="#174c62"/>
+        <g stroke="#ffcd89" stroke-linecap="round"><path d="M55 82 h41 m-31 6 h17 m-23 6 h30 m-21 6 h11"/></g>
+        <g id="liman-yelkenli">
+          <path d="M154 9 V80" stroke="#d5b083" stroke-width="3"/>
+          <path d="M150 17 Q117 40 109 68 H150 Z M159 27 L207 68 H159 Z" fill="#fff6dd"/>
+          <g id="gemi-bayrak"><use href="#liman-flama" x="156" y="9"/></g>
+          <path d="M98 73 H223 L204 92 H120Z" fill="#3d2934" stroke="#ffcb89"/>
+          <use id="gemi-halka" href="#ikili-halka" x="160" y="82"/>
+        </g>
+        <path d="M0 96 q26 -4 54 0 t54 0 t54 0 t54 0 t54 0 t54 0" fill="none" stroke="#6cbdc1" stroke-width="2"/>
+        <g id="liman-sis" fill="#93afbc">
+          <ellipse cx="160" cy="83" rx="76" ry="13"/><ellipse cx="184" cy="77" rx="51" ry="8"/>
+        </g>
+        <g id="liman-bulut" fill="#b0c0cc"><ellipse cx="173" cy="16" rx="45" ry="10"/><ellipse cx="172" cy="11" rx="24" ry="10"/></g>
+        <g class="liman-kayit" transform="translate(56 152)">
+          <rect x="-48" y="-32" width="96" height="64" rx="8" fill="#1f3650" stroke="#7ce4c3"/>
+          <text y="-10" text-anchor="middle">Defne</text>
+          <use href="#ikili-halka" x="-19" y="11"/>
+          <path d="M5 1 V24" stroke="#f4e2cc" stroke-width="2"/>
+          <use href="#liman-flama" x="6" y="2"/>
+          <path class="liman-ele" d="M-42 25 L42 -25" stroke="#f8b599" stroke-width="2"/>
+        </g>
+        <g class="liman-kayit" transform="translate(160 152)">
+          <rect x="-48" y="-32" width="96" height="64" rx="8" fill="#1f3650" stroke="#7ce4c3"/>
+          <text y="-10" text-anchor="middle">Ada</text>
+          <use href="#ikili-halka" x="-19" y="11"/>
+          <path d="M5 1 V24" stroke="#f4e2cc" stroke-width="2"/>
+          <rect x="6" y="2" width="22" height="12" fill="#88d8f2"/>
+          <path class="liman-ele" d="M-42 25 L42 -25" stroke="#f8b599" stroke-width="2"/>
+        </g>
+        <g class="liman-kayit" transform="translate(264 152)">
+          <rect x="-48" y="-32" width="96" height="64" rx="8" fill="#1f3650" stroke="#7ce4c3"/>
+          <text y="-10" text-anchor="middle">Ekin</text>
+          <circle cx="-19" cy="11" r="5" stroke="#ffe6a8" stroke-width="2" fill="none"/>
+          <path d="M5 1 V24" stroke="#f4e2cc" stroke-width="2"/>
+          <use href="#liman-flama" x="6" y="2"/>
+          <path class="liman-ele" d="M-42 25 L42 -25" stroke="#f8b599" stroke-width="2"/>
+        </g>
+      </svg>
+      <label for="gemi-ipucu">Yelken → Halkalar → Bayrak</label>
+      <input type="range" id="gemi-ipucu" min="0" max="2" step="1" value="0">
+      <output id="gemi-yorumu" for="gemi-ipucu" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('liman-defteri');
+        const choice = panel.querySelector('input');
+        const result = panel.querySelector('output');
+        function update() {
+          const step = Number(choice.value);
+          choice.setAttribute('aria-valuetext', ['Yalnız yelken', 'Çift halka da görünüyor', 'Üçgen bayrak da görünüyor'][step]);
+          panel.querySelector('#liman-sis').style.opacity = step >= 1 ? 0 : 1;
+          panel.querySelector('#liman-bulut').style.opacity = step >= 2 ? 0 : 1;
+          panel.querySelectorAll('.liman-kayit').forEach((entry, index) => {
+            const ruledOut = index >= 3 - step;
+            entry.style.opacity = ruledOut ? 0.62 : 1;
+            entry.querySelector('.liman-ele').style.visibility = ruledOut ? 'visible' : 'hidden';
+          });
+          result.textContent = [
+            'Yalnızca beyaz yelkeni görüyorsun. Defne, Ada ve Ekin’in üçü de olabilir. Ekin tek halka, diğerleri çift halka taşıyor. Sis dağılınca neyi arayacaksın?',
+            'Çift halka göründü. Ekin elendi. Defne’nin bayrağı üçgen, Ada’nınki dikdörtgen. İkisini ayıracak bilgi hâlâ bulutun arkasında.',
+            'Yalnız Defne hem çift halka hem de üçgen bayrak taşıyor. Üç kayıt içinde tek eşleşme var. Geminin bugün yanaşacağını söylemek için ayrıca neyi araştırırsın?'
+          ][step];
+        }
+        choice.addEventListener('input', update);
+        update();
+      })();
+    </script>
+
 
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
@@ -65,19 +160,21 @@
       <h3>Geç metinler</h3>
       <p>Epiktetos’un Roma dönemindeki öğretisi ile Sextus Empiricus’un Pyrrhoncu metinleri Helenistik geleneklerin sonraki temsilcileridir. Epiktetos seçime bağlı olanı vurgular. Sextus birbirini dengeleyen savlar karşısında kesin yargıyı askıya alma pratiğini betimler. Geleneklerin metinleri farklı tarihlerden gelir.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Liman söylentilerinden birine bağlanmadan hangisi yapılabilir?</summary><p>Bir kayıt aramak, söylentilerden birine şimdiden kesin olarak inanmaya bağlı değildir.</p></details>
       <details class="lesson-question"><summary>Epikürcü karşılaştırmada anlık hazzın yanına ne eklenir?</summary><p>Bir seçimin daha sonra getireceği huzur veya sıkıntı da hesaba katılır.</p></details>
       <details class="lesson-question"><summary>Stoacı ayrımda yolcunun seçimine en yakın eylem hangisidir?</summary><p>Dış gelişmelerle kendi inceleme ve eylem tercihini birbirinden ayırabilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="aristoteles-felsefesi.html">Erdem ve iyi yaşamı Aristoteles’in çerçevesinde incele</a></li>
         <li><a href="empirist-felsefe.html">Tanıklık ve gözlem üzerinden inançların kanıtını araştır</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/stoicism/">Stanford Encyclopedia of Philosophy, Stoicism</a></li>
