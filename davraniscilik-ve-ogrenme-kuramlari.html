@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
   <script src="shared/app.js"></script>
+  <style>
+    #ilk-sonuc svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #ilk-sonuc label,#ilk-sonuc output{display:block;line-height:1.55}
+    #ilk-sonuc label{font-weight:650}
+    #ilk-sonuc select,#ilk-sonuc input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #ilk-sonuc output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    @media(prefers-reduced-motion:no-preference){#ilk-sonuc circle{transition:cx .24s ease-out}}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -23,6 +31,46 @@
       <a href="#eslesme">Bir ipucunun öğrenme eğrisi</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+
+    <section class="lesson-explanation" id="ilk-sonuc" data-after-concepts aria-labelledby="ilk-sonuc-baslik">
+      <h3 id="ilk-sonuc-baslik">Aynı dört basış, iki ayrı kural</h3>
+      <p>Düğmeye 1, 2 ve 8. saniyelerde basılıyor. Üçüncü basışın zamanını sen seç. Üst sırada üçüncü basış, altta ise 5 saniye dolduğu anda ya da sonrasında yapılan ilk basış puan getiriyor. Her sırada yalnızca ilk puanı izle.</p>
+      <svg viewBox="0 0 320 165" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <g stroke="#8ea6bb" stroke-width="2"><path d="M24 47 H296 M24 111 H296"/><path stroke="#ffba7f" stroke-dasharray="4 3" d="M194 79 V130"/></g>
+        <text x="16" y="24">Her 3 basışta bir puan</text>
+        <text x="16" y="84">5 saniye dolunca</text>
+        <g fill="#cbddef" text-anchor="middle" font-size="13">
+          <text x="24" y="151">0</text><text x="58" y="151">1</text><text x="92" y="151">2</text><text x="126" y="151">3</text><text x="160" y="151">4</text><text x="194" y="151">5</text><text x="228" y="151">6</text><text x="262" y="151">7</text><text x="296" y="151">8 sn</text>
+        </g>
+        <g fill="#d4e2f5">
+          <g transform="translate(0,47)"><circle cx="58" r="5"/><circle cx="92" r="5"/><circle cx="296" r="5"/><circle class="basis" r="5"/><circle id="oran-puani" r="11" fill="none" stroke="#7bfad3" stroke-width="4"/></g>
+          <g transform="translate(0,111)"><circle cx="58" r="5"/><circle cx="92" r="5"/><circle cx="296" r="5"/><circle class="basis" r="5"/><circle id="aralik-puani" r="11" fill="none" stroke="#7bfad3" stroke-width="4"/></g>
+        </g>
+      </svg>
+      <label for="ucuncu-basis">Üçüncü basışın zamanı (3–7 saniye)</label>
+      <input type="range" min="3" max="7" step="1" value="6" id="ucuncu-basis">
+      <output id="basis-yorumu" for="ucuncu-basis" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('ilk-sonuc');
+        const choice = panel.querySelector('select, input');
+        const result = panel.querySelector('output');
+        function update() {
+          const t = Number(choice.value);
+          const interval = t >= 5 ? t : 8;
+          choice.setAttribute('aria-valuetext', t + '. saniye');
+          panel.querySelectorAll('.basis, #oran-puani').forEach(dot => dot.setAttribute('cx', 24 + 34 * t));
+          panel.querySelector('#aralik-puani').setAttribute('cx', 24 + 34 * interval);
+          result.textContent = 'Halkalar ilk puanı gösteriyor. Sabit oranda ' + t + '. saniyede, sabit aralıkta ' + interval + '. saniyede puan aldın. ' + (t < 5
+            ? 'Üçüncü basış erken geldi. Beş saniye dolduğunda düğmeye kimse basmadığı için sonraki basışı bekledik.'
+            : 'Üçüncü basış aynı zamanda beş saniye dolduktan sonraki ilk basış. Onu 4. saniyeye çekersen ne olur?');
+        }
+        choice.addEventListener(choice.tagName === 'SELECT' ? 'change' : 'input', update);
+        update();
+      })();
+    </script>
+
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Kapı nasıl açılıyor?</h2>
@@ -89,20 +137,22 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Eşleşme ve davranış</h3>
-      <p>Pavlov, başlangıçta nötr bir ipucunun başka bir uyaranla eşleştiğinde ölçülebilir tepkiyi nasıl değiştirdiğini inceledi. Watson psikolojinin programında gözlenebilir davranışa ağırlık verdi. Klasik koşullanmada ipucunu başka bir uyaran izler. Edimsel koşullanmada ise sonucun ortaya çıkması yapılan davranışa bağlıdır.</p>
-      <h3>Etki ve gözlem</h3>
-      <p>Thorndike etki yasasında, sonuçların bir davranışın yeniden ortaya çıkma olasılığıyla ilişkisini ele aldı. Skinner, sonuçların hangi zaman veya tepki sayısı düzeninde verildiğini sistematik biçimde değiştirdi. Bandura ve çalışma arkadaşları, başkasının davranışına tanık olmanın, daha sonra gözlenebilen taklitle ilişkisini deneysel gruplar üzerinden araştırdı.</p>
-      <h3>Klasik koşullanma</h3>
-      <p>İpucu ile sonuç tekrar tekrar birlikte geldiğinde ipucu bir beklentiyle ilişkilendirilebilir. İpucu tek başına sunulduğunda tepkinin zamanla azalmasına sönme denir. Farklı bağlamlarda tepki geri dönebilir.</p>
-      <h3>Edimsel koşullanma</h3>
-      <p>Bir sonuç, kendinden önce gelen davranışın ilerideki sıklığını artırıyorsa pekiştirici işlev görür. Sabit veya değişken oran düzeninde tepki sayısı, sabit veya değişken aralık düzeninde geçen süre önemlidir. Aralık düzeninde süre geçtikten sonra ilk tepki sonucu getirir.</p>
-      <h3>Gözlemsel öğrenme</h3>
-      <p>Modelin bir görevi nasıl yaptığını izlemek, gözlemciye adımlar hakkında bilgi verir. Sonraki performans hem edinilen bilgiyi hem de onu ortaya koyma koşullarını yansıtır. İzleyen ve izlemeyen grupları eşit süre ve fırsatla karşılaştırmak bu yüzden önemlidir.</p>
+      <details class="reading-further">
+        <summary>Kuram ve araştırma · Öğrenmeyi inceleyen deneyler</summary>
+        <h3>Eşleşme ve davranış</h3>
+        <p>Pavlov, başlangıçta nötr bir ipucunun başka bir uyaranla eşleştiğinde ölçülebilir tepkiyi nasıl değiştirdiğini inceledi. Watson psikolojinin programında gözlenebilir davranışa ağırlık verdi. Klasik koşullanmada ipucunu başka bir uyaran izler. Edimsel koşullanmada ise sonucun ortaya çıkması yapılan davranışa bağlıdır.</p>
+        <h3>Etki ve gözlem</h3>
+        <p>Thorndike etki yasasında, sonuçların bir davranışın yeniden ortaya çıkma olasılığıyla ilişkisini ele aldı. Skinner, sonuçların hangi zaman veya tepki sayısı düzeninde verildiğini sistematik biçimde değiştirdi. Bandura ve çalışma arkadaşları, başkasının davranışına tanık olmanın, daha sonra gözlenebilen taklitle ilişkisini deneysel gruplar üzerinden araştırdı.</p>
+        <h3>Klasik koşullanma</h3>
+        <p>İpucu ile sonuç tekrar tekrar birlikte geldiğinde ipucu bir beklentiyle ilişkilendirilebilir. İpucu tek başına sunulduğunda tepkinin zamanla azalmasına sönme denir. Farklı bağlamlarda tepki geri dönebilir.</p>
+        <h3>Edimsel koşullanma</h3>
+        <p>Bir sonuç, kendinden önce gelen davranışın ilerideki sıklığını artırıyorsa pekiştirici işlev görür. Sabit veya değişken oran düzeninde tepki sayısı, sabit veya değişken aralık düzeninde geçen süre önemlidir. Aralık düzeninde süre geçtikten sonra ilk tepki sonucu getirir.</p>
+        <h3>Gözlemsel öğrenme</h3>
+        <p>Modelin bir görevi nasıl yaptığını izlemek, gözlemciye adımlar hakkında bilgi verir. Sonraki performans hem edinilen bilgiyi hem de onu ortaya koyma koşullarını yansıtır. İzleyen ve izlemeyen grupları eşit süre ve fırsatla karşılaştırmak bu yüzden önemlidir.</p>
+      </details>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Kapı yalnız oyuncu bastığında açılıyorsa başlıca ilişki hangisidir?</summary>
@@ -117,13 +167,15 @@
         <p>İpucunun eski sonucu artık getirmemesi sönme düzenini tanımlar.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="bellek-ve-ogrenme.html">Tekrar, geri çağırma ve unutmayı incele</a></li>
         <li><a href="bilissel-psikoloji-ve-terapi.html">Zihinsel süreçleri tepki süresiyle araştır</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://psychclassics.yorku.ca/Pavlov/lecture1.htm">I. Pavlov, Conditioned Reflexes, Birinci Ders</a></li>

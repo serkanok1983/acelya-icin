@@ -12,32 +12,42 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
   "minutes": 35,
   "tagline": "Vygotsky, Luria, Cole, Fanon ve Martín-Baró ile görev, dil, kurum, tarih ve güç ilişkilerinin psikolojik açıklamaya etkisini karşılaştır.",
   "hook": "Bir öğrenci ızgaranın karşısına geçmek istiyor. İlk denemede yolu kesiliyor. Bir arkadaşının işaret ettiği köşeyi kullandığında ne değişir? Izgarayı, engeli ve hedefi aynı tutup rotaları karşılaştır.",
-  "bigIdea": "Bir davranışı açıklarken görev, araç, dil ve tarihin ölçülen durumun parçası olabileceğini hesaba kat.",
+  "bigIdea": "Bir yanıtı anlamak için üç şeye bakabiliriz. Kişi hangi problemi çözüyor? Hangi araçlardan yardım alıyor? Hangi yanıtın geçerli sayılacağına kim karar veriyor?",
   "story": [
-    "Vygotsky’nin çalışmaları, gelişim sırasında dil ve ortak etkinliğin düşünme yollarını nasıl dönüştürebildiğini araştırır. Yakınsal gelişim sorusu, kişinin bağımsız görevle belirli bir yardım altında gösterdiği performansı ayırır. Yardımın biçimi değiştiğinde öğrendiğimiz şey de değişebilir.",
-    "Luria ve Cole farklı dönemlerde bilişsel görevlerin eğitim, çalışma ve yerel pratik içinde nasıl anlaşılabildiğini inceledi. Tarihsel araştırma koşullarını ve kategori seçimlerini kontrol et. Bir çevirinin sözcükleri koruması, bir görevin kişiler için aynı işlevi gördüğünü güvenceye almaz.",
-    "Fanon sömürgecilik ve ırksallaştırmanın yaşanan dünyayla ilişkisini tartıştı. Martín-Baró bir araştırma sorusunun süregiden tarih ve eşitsizlikle bağını incelemeye çağırdı. Bu yaklaşımlar kurumların, kimin deneyiminin ölçüm kabul edildiğinin ve hangi sorunların görünür olduğunun açıklamaya katılmasını gerektirir."
+    "Sınıfın duvarında büyük bir mahalle haritası asılı. Ece, okula giderken kullandığı kestirme yolu işaretliyor. İki evin arasından geçen ince bir patika. Öğretmen haritaya yaklaşıyor. Evler var ama aralarında yol görünmüyor.",
+    "Bir öğrenci “Haritayı kim çizmiş?” diye soruyor. Bir diğeri, o boşluktan yalnızca okulun açık olduğu günlerde geçilebildiğini söylüyor. Çocuklar aynı kâğıda iki katman ekliyor. Önce yürüdükleri yolları, sonra kapıların hangi saatlerde açık olduğunu çiziyorlar.",
+    "Şimdi ilk soruya dön. Sınavda yalnızca basılı haritayı kullanan bir öğretmen, Ece’nin yanıtını nasıl puanlardı? Kestirmenin açık olduğunu hangi gözlemlerle doğrulayabilirsin? Bu iki sorunun ayrı ayrı yanıtlanması neden önemli?"
   ],
   "core": [
     {
-      "heading": "Vygotsky · Aracılık ve yakınsal gelişim",
-      "body": "Sosyokültürel yaklaşım görevin işaretler ve kişiler aracılığıyla nasıl yürüdüğünü inceler. Tek başına ve destekle gösterilen performans farklı bilgi verebilir. Aynı kişiyle benzer iki görevde önce bağımsız çözümü, sonra belirli tür yardımın ardından çözümü izle. Yardımın ne kadarının yeni görevde taşındığını gözle."
+      "heading": "Bir işaret düşünmeyi nasıl değiştirir?",
+      "body": "Arkadaşın parmağıyla kavşağı gösterdiğinde bakışın bir anda oraya kayar. Vygotsky, düşünceyi biçimlendiren dil ve işaretlerin bu rolüne <strong>aracılık</strong> der. Çocuk daha sonra aynı işi “Önce kavşağı bul” diye kendi kendine söyleyerek yapabilir.",
+      "more": "Yardımın miktarı ne söyler?",
+      "further": "Çocuğun tek başına çözebildiği görevlerle rehberlik eşliğinde çözebildikleri arasındaki fark, yakınsal gelişim alanını araştırmaya yardım eder. Kavşağı göstermekle bütün yolu çizmek farklı yardımlardır. Hangisinin verildiğini kaydet."
     },
     {
-      "heading": "Luria · Görev anlamı ve karşılaştırma",
-      "body": "Bir çıkarım görevi araştırmacı için varsayımsal, katılımcı için gündelik doğrulama sorusu olabilir. Luria’nın tarihsel çalışmaları görev, okullaşma ve pratikler arasındaki ilişkileri tartışmaya açtı. Sorunun nasıl anlaşıldığını kendi sözleriyle tekrar ettir. Ardından mevsimin sabit olduğu soyut ve gündelik iki koşulda benzer mantıksal ilişkiyi kullan."
+      "heading": "Aynı sözcükler, farklı görevler",
+      "body": "“Kısa” sözcüğünü herkes anlayabilir. Yine de bir öğrenci cetveli çıkarırken bir başkası geçitleri sayar. Luria’nın araştırmalarının düşündürdüğü sorulardan biri budur. İki yanıtı karşılaştırırken önce iki kişinin de aynı işi yapmaya çalıştığından nasıl emin olabiliriz?",
+      "more": "Çeviriden sonra neyi denetlersin?",
+      "further": "İki gruptan da yönergeyi kendi sözleriyle anlatmalarını iste. Biri yolun uzunluğunu, öteki yolculuk süresini ölçüyorsa iki grubun puanlarını tek bir beceri ölçüsü saymak güçleşir."
     },
     {
-      "heading": "Cole · Araç, pratik ve aktarım",
-      "body": "Kültürel psikoloji bilişsel etkinlikleri araç, iş birliği ve kurum içindeki pratiklerle birlikte araştırır. Aynı amaca farklı araçlarla varılabilir. Çizelgeyi iki kişiye de tanıtıp geçişleri eşitle. İkisini hem tanıdık hem yeni rota için gözle. Hata örüntüsü kullanılan kaynakla değişebilir."
+      "heading": "Araç değişince beceri de değişir mi?",
+      "body": "Cole’un çalışmalarında gündelik uğraşlar ve bu uğraşlarda kullanılan araçlar önem taşır. Durak levhalarını okuyarak kolayca yol bulan bir yolcu, aynı durakları çizelgede ararken zorlanabilir. Çizelgeyi okumak da öğrenilmesi gereken bir iştir.",
+      "more": "Aktarımı nasıl ararsın?",
+      "further": "Yolcuya önce tanıdığı bir güzergâhın çizelgesini göster. Simgeleri öğrendikten sonra yeni bir güzergâhta aynı simgeleri kendi başına kullanıp kullanamadığını gözle."
     },
     {
-      "heading": "Fanon · Dil, sömürgecilik ve konum",
-      "body": "Fanon, sömürgecilik ve ırksallaştırmanın dil, tanınma ve yaşantı üzerindeki ilişkilerini araştırdı. Burada değerlendiricinin yetkisi de olayın parçasıdır. Aynı içerik için verilen notları dil ve konuşanın konumu değiştiğinde karşılaştır. Kuralın tarihini ve konuşanların deneyimlerini ayrı kanıtlarla incele."
+      "heading": "Kimin anlattığı yol geçerli sayılıyor?",
+      "body": "Mahalleli bir geçidi yerel adıyla tarif ediyor. Öğretmen yalnızca resmî haritadaki adı kabul ederse puan neyi ölçer? Fanon’un sömürgecilik ve dil üzerine düşünceleri, bir konuşma biçimine tanınan üstünlüğün kimin bilgisine güvenildiğini nasıl etkileyebileceğini sorgulatır.",
+      "more": "Tarihsel bağlamı koru",
+      "further": "Bu sınıf örneği Fanon’un incelediği sömürge deneyimini temsil etmez. Böyle bir tarihsel bağ kurmak için dil politikalarını, kurumların uygulamalarını ve insanların yaşantılarını ayrıca incelemek gerekir."
     },
     {
-      "heading": "Martín-Baró · Özgürleşme psikolojisi",
-      "body": "Martín-Baró psikolojik sorunun gündelik tarih ve güç ilişkileriyle bağını kurmayı önerdi. Katılımcıların kendi deneyimleri, hangi sorunun sorulacağını değiştirebilir. Mahalle anlatılarını altyapı, güvenlik ve erişim kayıtlarıyla karşılaştır. Gözlemi katılımcı görüşüne dayandırırken içerideki görüş ayrılıklarını da kaydet."
+      "heading": "Soruyu mahalleyle birlikte kurmak",
+      "body": "Martín-Baró’nun özgürleşme psikolojisi, araştırmanın kimin gündelik sorunlarına karşılık verdiğini sorar. Çocuklarla birlikte “Kim yolu yanlış çizdi?” sorusundan “Haritada açık görünen hangi geçitleri kullanamıyorsunuz?” sorusuna geçince araştırmanın konusu da değişir.",
+      "more": "Beyanları nasıl sınarsın?",
+      "further": "Çocukların ve yetişkinlerin bildirdiği geçitleri haritada ayrı ayrı işaretle. Gözlemleri farklı günlerde karşılaştır. Aynı mahallede yaşayan herkesin koşulları aynı olmayabilir."
     }
   ],
   "lab": {
@@ -63,7 +73,8 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
         "observe": "Çizelgeyi iki kişiye de tanıtıp geçişleri eşitle. İkisini hem tanıdık hem yeni rota için gözle. Hata örüntüsü kullanılan kaynakla değişebilir.",
         "explain": "Kültürel psikoloji bilişsel etkinlikleri araç, iş birliği ve kurum içindeki pratiklerle birlikte araştırır. Aynı amaca farklı araçlarla varılabilir. Farklı yöntemler her görevde aynı doğruluk ve hızı vermez. Kullanılan ölçütün hangi pratiği avantajlı kıldığını açıkla."
       }
-    ]
+    ],
+    "intro": "<a href=\"#atolye\">Harita atölyesinde</a> aynı yanıtı farklı açılardan oku. Her seferinde öğrenciden hangi ek bilgiyi isteyeceğini düşün."
   },
   "wow": [
     {
@@ -80,14 +91,14 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
     }
   ],
   "worked": {
-    "title": "Vygotsky · Aracılık ve yakınsal gelişim",
-    "prompt": "Öğrenci tek başına bir yol çizdi. Arkadaşı aynı işaretlerden birini denemesini önerince başka bir yol buldu. İki denemede aynı kalanla değişeni ayır. Öğrencinin ipucunu sonradan kendisinin kullanabildiğini nasıl araştırırsın?",
+    "title": "Bir kavşak işareti yeterli mi?",
+    "prompt": "Ece ilk haritada çıkmaz sokağa girdi. Arkadaşı kavşağı gösterince okula ulaştı. Ertesi gün benzer bir haritada yardım almadan yolu buldu. Ece ne öğrenmiş olabilir?",
     "steps": [
-      "Atölyede ‘Vygotsky · Aracılık ve yakınsal gelişim’ seçeneğini aç ve vurguyu belirle.",
-      "Aynı kişiyle benzer iki görevde önce bağımsız çözümü, sonra belirli tür yardımın ardından çözümü izle. Yardımın ne kadarının yeni görevde taşındığını gözle.",
-      "Yardımla başarı her tür göreve aktarılmaz. Yardımın türü ve görevin nasıl anlaşıldığı ayrı olarak belirtilmelidir."
+      "İlk iki denemeyi ayır. Ece ilkinde kendi başına ilerledi. İkincisinde arkadaşının işaretini kullandı ve dönüşü kendisi seçti.",
+      "Ertesi günün haritasına bak. Sokaklar farklıysa eski yolu ezberlemek tek başına başarıyı açıklamakta zorlanır.",
+      "Ece’ye nereden başladığını sor. “Önce yolların ayrıldığı yerleri aradım” derse yeni bir yol bulma yöntemine ilişkin ek bir ipucu edinirsin."
     ],
-    "result": "Arkadaşı yeni bir işaret eklemiyor, öğrencinin zaten gördüğü işaretlerden birini denemesini öneriyor. İkinci yol bu ipucundan sonra ortaya çıkıyor. Öğrencinin aynı işareti başka bir haritada yardımsız kullanıp kullanmadığını gözlemek, sonraki öğrenme hakkında daha güçlü bir dayanak sağlar."
+    "result": "Yeni haritada bağımsız başarı, yöntemin başka bir göreve taşınmış olabileceğini gösterir. Tekrarın da payı olabilir. İşaretin etkisini ayırmak için aynı sayıda denemeyi işaretsiz yapanlarla karşılaştırmak gerekir."
   },
   "misconceptions": [
     {
@@ -131,34 +142,34 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
   },
   "quiz": [
     {
-      "question": "Bağımsız ve yardımlı çözümün farkı hangi konuyu açar?",
+      "question": "Hangi gözlem öğrenilen yöntemin aktarıldığını en güçlü biçimde destekler?",
       "options": [
-        "Yakınsal gelişim alanını",
-        "Uyak örgüsünü",
-        "Beyin görüntüleme çözünürlüğünü"
+        "Yeni haritada yardımsız çözüm",
+        "Aynı yolu arkadaşla yeniden çizme",
+        "İşaret edilen dönüşü bulma"
       ],
       "answer": 0,
-      "explanation": "Yardımın sağladığı imkânın ve yeni göreve aktarımın gözlenmesi, tek bir performans sonucuna ek bilgi verir."
+      "explanation": "Yeni haritada ipucu olmadan yön bulmak, eski yolu hatırlamanın ötesinde bir beceriye işaret eder."
     },
     {
-      "question": "Çeviriyi tamamladıktan sonra hangi soru kalır?",
+      "question": "Bir öğrenci yolculuk süresini, öbürü mesafeyi ölçüyor. İlk neyi netleştirirsin?",
       "options": [
-        "Katılımcılar aynı yazı tipini mi gördü?",
-        "Görevi benzer amaç ve kurallarla mı yorumladılar?",
-        "Araştırmacının kaç sayfası var?"
+        "Haritaların rengini",
+        "Öğrencilerin yönergeyi nasıl anladığını",
+        "Öğrencilerin bitirme sürelerini"
       ],
       "answer": 1,
-      "explanation": "Görevin dilsel çevirisi ile kişiler için taşıdığı işlev bağımsız olarak değişebilir."
+      "explanation": "Öğrencilerin neyi bulmaya çalıştıkları farklıysa doğru yanıt ölçütleri de farklı olabilir."
     },
     {
-      "question": "Fanon ve Martín-Baró’nun yaklaşımları hangi kanıtı incelemeye ekler?",
+      "question": "Yalnızca resmî sokak adları kabul ediliyor. Bu kuralın etkisini nasıl araştırırsın?",
       "options": [
-        "Yalnız cevap süresini",
-        "Yalnız anahtar kelimeleri",
-        "Tarihsel kurum, eşitsizlik ve yaşantı ilişkisini"
+        "Yol tariflerine süre sınırı koyarak",
+        "Haritayı daha büyük basarak",
+        "Aynı tarifleri yerel adları da kabul ederek yeniden puanlayarak"
       ],
       "answer": 2,
-      "explanation": "Görevde kimin sözüne yetki tanındığını ve bu yetkinin tarihini karşılaştırırız."
+      "explanation": "Tarif aynı kaldığında ölçütün değişmesiyle hangi bilgilerin görünür olduğunu inceleyebilirsin."
     }
   ],
   "next": [
@@ -200,5 +211,24 @@ window.ACELYA_DIGEST["kulturel-ve-elestirel-psikoloji"] = {
       "note": "Dil ve sömürgecilik deneyimini ele alan birincil metin."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "İlk deneme": {
+      "at": 900,
+      "question": "İz nerede kesiliyor? Hedefe doğru düz gitmek neden yetmiyor?",
+      "description": "İz, başlangıçla aynı sırada ilerleyip engelin sol kenarında kesiliyor. Hedef aynı sırada ama arada geçilemeyen bir alan var."
+    },
+    "Arkadaşın işareti": {
+      "at": 400,
+      "question": "İlk denemeden farklı olarak yolcu nerede yön değiştiriyor?",
+      "description": "Yolcu ilk kavşaktan yukarı dönüp işaretli noktaya geliyor. Engel yerinde duruyor. Yardımın kalıcı bir etkisi olup olmadığını görmek için ipucunu kaldırarak yeniden denemek gerekir."
+    }
+  },
+  "reading": {
+    "question": "“En kısa yol hangisi?” sorusuna bir öğrenci neden “Hangi mevsimde?” diye yanıt verir?",
+    "intro": "Haritadaki iki çizgiyi karşılaştırmakla okula varmak için yol seçmek iki ayrı iştir. Dereyi her kış taşarken gören bir çocuk, soruda söylenmeyen bir koşulu hesaba katabilir.",
+    "lens": "Öğrencinin ilk denemede nerede durduğunu izle. Arkadaşı işaret edince hangi noktada yön değiştiriyor?",
+    "takeaway": "Öğrenci geçilebilir bir yol arıyorsa mevsim önemlidir. Yanıtı değerlendirmeden önce ondan soruyu nasıl anladığını ve hangi bilgiyi kullandığını anlatmasını iste.",
+    "practice": "Haritada bir koşulu değiştir"
+  }
 };

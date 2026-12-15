@@ -96,7 +96,7 @@ if (process.argv.includes("--browser")) {
         await go(directory + ".html");
         const visible = page.locator(".history-person:visible");
         const search = page.getByRole("searchbox", { name: "Düşünür veya kavram" });
-        const family = page.getByLabel("Yaklaşım ailesi");
+        const family = page.getByRole("combobox", { name: "Yaklaşım ailesi", exact: true });
         assert.equal(await visible.count(), 72);
         for (const [query, name] of [
           ["kohler", "Wolfgang Köhler"], ["vygotski aracilik", "Lev Vygotsky"],

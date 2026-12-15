@@ -14,6 +14,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 1. tur · Psikoloji ekolleri, gelişim ve öğrenme
 
+**Tamamlandı · 15 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#psikoloji-turu) ile birlikte ilk 20 ders hazır. Sıradaki 40 turda 480 ders var.
+
 1. [Psikoloji Ekolleri ve Tarihi](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-ve-tarihi.html)
 2. [Psikoloji Ekolleri Dizini](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-dizini.html)
 3. [Gestalt Psikolojisi ve Algı](https://serkanok1983.github.io/acelya-icin/gestalt-psikolojisi-ve-algi.html)

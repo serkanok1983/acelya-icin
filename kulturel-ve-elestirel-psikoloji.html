@@ -10,6 +10,16 @@
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
   <script src="shared/app.js"></script>
+  <style>
+    #dere-yolu svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #dere-yolu label,#dere-yolu output{display:block;line-height:1.55}
+    #dere-yolu label{font-weight:650}
+    #dere-yolu select,#dere-yolu input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #dere-yolu output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    #dere-yolu .secilen{stroke:#72f9ce;stroke-width:6;stroke-dasharray:10 4}
+    @media(prefers-reduced-motion:no-preference){#dere-suyu{transition:stroke-width .4s}#dere-yolu .secilen{animation:dere-iz 1s linear 2}}
+    @keyframes dere-iz{to{stroke-dashoffset:-28}}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -25,6 +35,46 @@
       <a href="#sinama">Kendini sına</a>
       <a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a>
     </nav>
+
+    <section class="lesson-explanation" id="dere-yolu" data-after-concepts aria-labelledby="dere-yolu-baslik">
+      <h3 id="dere-yolu-baslik">Dereden karşıya nasıl geçersin?</h3>
+      <p>Haritada okul yolu taşların üzerinden 6 dakika, köprüden 10 dakika sürüyor. Su yükseldiğinde taşlar örtülüyor. Önce en kısa çizgiyi bul. Sonra suyu yükselt ve kullanılabilen en kısa yolu seç.</p>
+      <svg viewBox="0 0 320 165" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <path d="M153 -5 Q125 41 161 82 T160 173" stroke="#317fab" stroke-width="25" fill="none" id="dere-suyu"/>
+        <path d="M119 37 H176" stroke="#cb955d" stroke-width="18"/>
+        <path d="M119 30 H176 M119 44 H176" stroke="#ffe0b1" stroke-width="3"/>
+        <g fill="#ddcfb9" id="dere-taslari"><circle cx="161" cy="110" r="8"/><circle cx="179" cy="110" r="8"/><circle cx="197" cy="110" r="8"/></g>
+        <g stroke="#7f94ac" stroke-width="4" fill="none" stroke-linejoin="round">
+          <path id="dere-kopru" d="M28 110 L85 37 H223 L292 110"/>
+          <path id="dere-kisa" d="M28 110 H292"/>
+        </g>
+        <g fill="#ffd386"><circle cx="28" cy="110" r="7"/><circle cx="292" cy="110" r="7"/></g>
+        <g text-anchor="middle"><text x="148" y="19">Köprü · 10 dk</text><text x="179" y="146">Taşlar · 6 dk</text><text x="28" y="141">Ev</text><text x="292" y="141">Okul</text></g>
+      </svg>
+      <label for="su-duzeyi">Derenin su düzeyi</label>
+      <select id="su-duzeyi"><option value="alcak">Alçak</option><option value="yuksek">Yüksek</option></select>
+      <output id="yol-yorumu" for="su-duzeyi" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('dere-yolu');
+        const choice = panel.querySelector('select, input');
+        const result = panel.querySelector('output');
+        function update() {
+          const high = choice.value === 'yuksek';
+          panel.querySelector('#dere-suyu').setAttribute('stroke-width', high ? 60 : 25);
+          panel.querySelector('#dere-taslari').style.opacity = high ? 0 : 1;
+          panel.querySelector('#dere-kisa').classList.toggle('secilen', !high);
+          panel.querySelector('#dere-kopru').classList.toggle('secilen', high);
+          result.textContent = high
+            ? 'Köprüden 10 dakikada varırsın. Taşlar su altında kaldığı için kâğıttaki kısa yol artık kullanılamıyor. Mevsimi soran öğrenci hangi bilgiyi arıyor olabilir?'
+            : 'Taşların üzerinden 6 dakikada varırsın. İki yol da açık. Suyu yükselttiğinde haritadaki uzaklıklar değişecek mi?';
+        }
+        choice.addEventListener(choice.tagName === 'SELECT' ? 'change' : 'input', update);
+        update();
+      })();
+    </script>
+
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Yaklaşım atölyesi</h2>
       <p>Bir araştırmacı aynı rota görevini farklı koşullarda sunuyor. Her yaklaşım için neyin değiştiğini ve yorum için hangi karşılaştırmanın gerekeceğini bul.</p>
@@ -58,28 +108,31 @@
 
     </section>
     <section class="lesson-explanation" id="baglam">
-      <h2>Kavramlar ve bağlam</h2>
-      <h3>İşaretlerin ve yardımın rolü</h3>
-      <p>Vygotsky’nin çalışmaları, gelişim sırasında dil ve ortak etkinliğin düşünme yollarını nasıl dönüştürebildiğini araştırır. Yakınsal gelişim sorusu, kişinin bağımsız görevle belirli bir yardım altında gösterdiği performansı ayırır. Yardımın biçimi değiştiğinde öğrendiğimiz şey de değişebilir.</p>
-      <h3>Bir görev aynı görev mi?</h3>
-      <p>Luria ve Cole farklı dönemlerde bilişsel görevlerin eğitim, çalışma ve yerel pratik içinde nasıl anlaşılabildiğini inceledi. Tarihsel araştırma koşullarını ve kategori seçimlerini kontrol et. Bir çevirinin sözcükleri koruması, bir görevin kişiler için aynı işlevi gördüğünü güvenceye almaz.</p>
-      <h3>Tarih, kurum ve söz hakkı</h3>
-      <p>Fanon sömürgecilik ve ırksallaştırmanın yaşanan dünyayla ilişkisini tartıştı. Martín-Baró bir araştırma sorusunun süregiden tarih ve eşitsizlikle bağını incelemeye çağırdı. Bu yaklaşımlar kurumların, kimin deneyiminin ölçüm kabul edildiğinin ve hangi sorunların görünür olduğunun açıklamaya katılmasını gerektirir.</p>
-
+      <details class="reading-further">
+        <summary>Kavramlar ve bağlam · Haritada kimin bilgisi var?</summary>
+        <h3>İşaretlerin ve yardımın rolü</h3>
+        <p>Vygotsky’nin çalışmaları, gelişim sırasında dil ve ortak etkinliğin düşünme yollarını nasıl dönüştürebildiğini araştırır. Yakınsal gelişim sorusu, kişinin bağımsız görevle belirli bir yardım altında gösterdiği performansı ayırır. Yardımın biçimi değiştiğinde öğrendiğimiz şey de değişebilir.</p>
+        <h3>Bir görev aynı görev mi?</h3>
+        <p>Luria ve Cole farklı dönemlerde bilişsel görevlerin eğitim, çalışma ve yerel pratik içinde nasıl anlaşılabildiğini inceledi. Tarihsel araştırma koşullarını ve kategori seçimlerini kontrol et. Bir çevirinin sözcükleri koruması, bir görevin kişiler için aynı işlevi gördüğünü güvenceye almaz.</p>
+        <h3>Tarih, kurum ve söz hakkı</h3>
+        <p>Fanon sömürgecilik ve ırksallaştırmanın yaşanan dünyayla ilişkisini tartıştı. Martín-Baró bir araştırma sorusunun süregiden tarih ve eşitsizlikle bağını incelemeye çağırdı. Bu yaklaşımlar kurumların, kimin deneyiminin ölçüm kabul edildiğinin ve hangi sorunların görünür olduğunun açıklamaya katılmasını gerektirir.</p>
+      </details>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bağımsız ve yardımlı çözümün farkı hangi konuyu açar?</summary><p>Yardımın sağladığı imkânın ve yeni göreve aktarımın gözlenmesi, tek bir performans sonucuna ek bilgi verir.</p></details>
       <details class="lesson-question"><summary>Çeviriyi tamamladıktan sonra hangi soru kalır?</summary><p>Görevin dilsel çevirisi ile kişiler için taşıdığı işlev bağımsız olarak değişebilir.</p></details>
       <details class="lesson-question"><summary>Fanon ve Martín-Baró’nun yaklaşımları hangi kanıtı incelemeye ekler?</summary><p>Görevde kimin sözüne yetki tanındığını ve bu yetkinin tarihini karşılaştırırız.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="gelisim-psikolojisi.html">Gelişimi zaman ve bağlam etkileriyle birlikte karşılaştır.</a></li>
         <li><a href="antropoloji-kuramlari.html">Görevleri yerel pratikler içinde anlamak için etnografiye geç.</a></li>
         <li><a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.degruyterbrill.com/document/doi/10.4159/9780674076686/html">Lev Vygotsky, Mind in Society</a> · Harvard University Press baskısı, gelişim ve aracılık.</li>

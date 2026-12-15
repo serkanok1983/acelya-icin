@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sosyal Psikoloji</title>
-  <meta name="description" content="Bir grupta herkes aynı yanıtı verdiğinde yeni gelen de ona katılır mı? İki kurgusal çalışmada grup baskısını ve durumun davranış üzerindeki payını inceleyin.">
+  <meta name="description" content="Bir grupta herkes aynı yanıtı verdiğinde yeni gelen de ona katılır mı? İki kurgusal çalışmada grup baskısını ve durumun davranış üzerindeki payını incele.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
+  <style>
+    #esit-firsat label, #esit-firsat output { display:block; margin:.75rem 0; line-height:1.5; }
+    #esit-firsat :is(input,select) { width:100%; max-width:100%; min-height:44px; margin:0; font:inherit; box-sizing:border-box; }
+    #esit-firsat select { color:var(--text); background:var(--bg-input); border:1px solid var(--border); border-radius:.6rem; padding:.4rem; }
+    #esit-firsat .yardim { display:grid; grid-template-columns:auto minmax(0,1fr) 6ch; align-items:center; gap:1rem .6rem; padding:1rem; border-radius:12px; background:#122437; color:white; }
+    #esit-firsat .yardim div { display:flex; background:#354b61; border-radius:4px; overflow:hidden; height:1.4rem; }
+    #esit-firsat i { background:#71e7d2; }
+    #esit-firsat i+i { background:repeating-linear-gradient(60deg,#ffd283 0 4px,#9a612e 4px 7px); }
+    @media (prefers-reduced-motion:no-preference) { #esit-firsat i { transition:width .2s; } }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -16,13 +26,30 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Sosyal Psikoloji</h1>
-      <p>Bir grupta herkes aynı yanıtı verdiğinde yeni gelen de ona katılır mı? İki kurgusal çalışmada grup baskısını ve durumun davranış üzerindeki payını inceleyin.</p>
+      <p>Bir grupta herkes aynı yanıtı verdiğinde yeni gelen de ona katılır mı? İki kurgusal çalışmada grup baskısını ve durumun davranış üzerindeki payını incele.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#uyma">Çoğunluk ve yanıtın görünürlüğü</a>
       <a href="#baglam">Bağlamı ayırınca değişen ilişki</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+
+    <section class="lesson-explanation" id="esit-firsat" data-after-concepts aria-labelledby="esit-firsat-baslik">
+      <h3 id="esit-firsat-baslik">Kolay fırsatların payını eşitle</h3>
+      <p>Her grubun kolay ve zor koşullardaki yardım oranı sabit kalsın. İki gruba da aynı oranda kolay fırsat ver. B’nin geriye düştüğü bir ayar bulabilir misin?</p>
+      <label for="kolay-payi">Her iki grupta kolay fırsatların yüzdesi</label>
+      <input id="kolay-payi" type="range" min="0" max="100" step="10" value="50">
+      <div class="yardim" aria-hidden="true">
+        <b>A</b><div><i></i><i></i></div><strong></strong>
+        <b>B</b><div><i></i><i></i></div><strong></strong>
+      </div>
+      <p>Düz renk kolay, çizgili bölüm zor fırsatlardaki yardımı gösteriyor. Boş bölümde yardım yok.</p>
+      <output id="ortak-sonuc" for="kolay-payi" aria-atomic="true"></output>
+      <details>
+        <summary>Bu oranlar nasıl hesaplandı?</summary>
+        <p>Kolay fırsatların payı %80 ise A’nın beklenen oranı 0,80 × 90 + 0,20 × 20 = %76, B’ninki 0,80 × 95 + 0,20 × 30 = %82 olur. Burada yeni bir kayıt toplamadık. Gözlediğimiz oranların yeni koşullarda da süreceğini varsaydık.</p>
+      </details>
+    </section>
 
     <section class="workshop-response" id="cizgi-oylamasi-atolyesi" data-lesson-workshop aria-labelledby="cizgi-oylamasi-baslik">
       <h2 id="cizgi-oylamasi-baslik">Yanıt sesli verildiğinde daha çok kişi çoğunluğa katılır mı?</h2>
@@ -54,7 +81,7 @@
 
     <section id="uyma" class="lesson-lab" aria-labelledby="uyma-title">
       <h2 id="uyma-title">Çoğunluk ve yanıtın görünürlüğü</h2>
-      <p>Kurgusal bir çalışmada herkes çoğunluğun aynı yanıtı verdiğini görüyor. Kişiler yanıtı açıkça ya da gizli işaretlemek üzere rastgele atanmış. Grup yanıtına uyma oranını iki görevde ayrı ayrı okuyun.</p>
+      <p>Kurgusal bir çalışmada herkes çoğunluğun aynı yanıtı verdiğini görüyor. Kişiler yanıtı açıkça ya da gizli işaretlemek üzere rastgele atanmış. Grup yanıtına uyma oranını iki görevde ayrı ayrı oku.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="uyma-task">Görevin güçlüğü</label><select name="task" id="uyma-task"><option value="clear">Açık seçik çizgi karşılaştırması</option><option value="ambiguous">Belirsiz çizgi karşılaştırması</option></select></div>
@@ -81,7 +108,7 @@
 
     <section id="baglam" class="lesson-lab" aria-labelledby="baglam-title">
       <h2 id="baglam-title">Bağlamı ayırınca değişen ilişki</h2>
-      <p>Kurgusal atölye kayıtlarında iki gruba farklı sıklıkta kolay ve zor yardım fırsatı düşüyor. Önce toplamları karşılaştırın, sonra iki gruba aynı tür fırsat verildiğinde oranların nasıl sıralandığına bakın.</p>
+      <p>Kurgusal atölye kayıtlarında iki gruba farklı sıklıkta kolay ve zor yardım fırsatı düşüyor. Önce toplamları karşılaştır, sonra iki gruba aynı tür fırsat verildiğinde oranların nasıl sıralandığına bak.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="baglam-filter">Karşılaştırılan fırsat</label><select name="filter" id="baglam-filter"><option value="all">Tümü</option><option value="easy">Kolay</option><option value="hard">Zor</option></select></div>
@@ -110,32 +137,30 @@
       <h2>Modeli okumak</h2>
       <h3>Uyma, razı olma ve itaat</h3>
       <p>Kişi bir normu izlediğinde uyma, açık bir isteği kabul ettiğinde razı olma, otorite konumundaki birinin talimatını izlediğinde itaat söz konusudur. Aynı davranışın arkasında farklı gerekçeler olabilir. Çizgi örneğinde açık ve gizli yanıt koşulları, izleniyor olmanın etkisini sınamak için seçilmiştir.</p>
-      <h3>Bilgi ve kabul görme</h3>
-      <p>Başkalarının doğru bildiğini düşünerek onları izlemek bilgisel etkiye örnektir. Onay görmek veya dışlanmamak için gruba uymak normatif etkiye örnektir. Görev zorlaştığında gizli koşulda da uyma artabilir. Bir mekanizmayı ayırmak için koşulları önceden tanımlamak ve başka açıklamaları sınamak gerekir.</p>
-      <h3>Kişi, durum ve atıf</h3>
-      <p>Birinin yardım etmemesini karakterine bağlamadan önce fırsatın koşullarını sorun. İki grupta kolay ve zor fırsatların ağırlıkları farklıysa toplamlar ters bir sıralama verebilir. Bu örüntü Simpson paradoksu olarak bilinir. Hangi değişkene göre ayıracağınız araştırma sorusuna ve nedensel varsayımlara bağlıdır.</p>
       <h3>Araştırma etiği ve genelleme</h3>
       <p>Sosyal etki çalışmaları katılımcıyı bir grup içinde gözleyebilir. Bilgilendirilmiş onam, çekilme hakkı, gizlilik ve varsa aldatma sonrası açıklama çalışmanın parçasıdır. Tarihsel deneylerde bulunan oranları başka kültür, dönem ve görevler için yeniden ölçmek gerekir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>% 35 ile % 15 arasındaki fark kaç yüzde puan?</summary>
-        <p>20 yüzde puan. Yüzde puan, iki oranın doğrudan farkıdır.</p>
+        <summary>İki koşulda da çoğunluğa katılım artsa aradaki fark azalabilir mi?</summary>
+        <p>Evet. Sesli yanıtta %35’ten %45’e, gizli yanıtta %15’ten %35’e yükselirse fark 20 yüzde puandan 10 yüzde puana düşer.</p>
       </details>
       <details class="lesson-question">
-        <summary>A grubunun toplam yardım oranı yüksekken iki bağlamda da düşük olması mümkün mü?</summary>
-        <p>Evet. A'nın fırsatlarının çoğu kolay, B'nin çoğu zor. Kolay ve zor fırsatları ayrı ayrı kıyaslayınca B her iki koşulda da önde.</p>
+        <summary>B grubuna yalnızca zor fırsatlar verilse A grubunun toplamıyla karşılaştırmak neyi gösterir?</summary>
+        <p>Kendi fırsatları içinde ne sıklıkta yardım ettiklerini gösterir. Aynı güçlükteki davranışı karşılaştırmak için A’nın da yalnızca zor fırsatlarına bakmalısın.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="gelisim-psikolojisi.html">Gelişim Psikolojisi</a></li>
         <li><a href="karar-ve-bilissel-yanliliklar.html">Karar ve Bilişsel Yanlılıklar</a></li>
         <li><a href="sosyal-modeller-ve-aglar.html">Sosyal Modeller ve Ağlar</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience">OpenStax · Uyma, razı olma ve itaat</a></li>
@@ -231,6 +256,29 @@
         table.querySelector("summary").focus();
       });
     }
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("esit-firsat");
+      const control = panel.querySelector("input, select");
+      const result = panel.querySelector("output");
+      const bars = panel.querySelectorAll(".yardim div");
+      const fmt = n => n.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+      function update() {
+        const easy = Number(control.value);
+        const totals = Array.from(bars, (row, i) => {
+          const low = easy * (i ? 0.95 : 0.90);
+          const high = (100 - easy) * (i ? 0.30 : 0.20);
+          row.children[0].style.width = low + "%";
+          row.children[1].style.width = high + "%";
+          row.nextElementSibling.textContent = "%" + fmt(low + high);
+          return low + high;
+        });
+        result.textContent = "Kolay fırsatlar %" + easy + ", zor fırsatlar %" + (100 - easy) + ". Beklenen yardım oranı A için %" + fmt(totals[0]) + ", B için %" + fmt(totals[1]) + ". B grubu " + fmt(totals[1] - totals[0]) + " yüzde puan önde.";
+      }
+      control.addEventListener("input", update);
+      update();
+    })();
   </script>
 </body>
 </html>

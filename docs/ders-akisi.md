@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**15 Aralık 2026 · İlk uygulama 8 ders.** [Diğer 492 dersin 41 turluk çalışma listesi](ders-akisi-turlari.md) hazır. İlk değerlendirmede sekiz dersin karşılaştırması ve öğrencinin hangi adımlarda desteğe ihtiyaç duyduğu ele alınacak.
+**15 Aralık 2026 · 20/500 ders tamamlandı.** Sekiz pilotun ardından 12 psikoloji dersine geçtik. [Çalışma listesinde](ders-akisi-turlari.md) sırada felsefe tarihinin temel soruları var. Kalan 480 ders 40 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -18,6 +18,27 @@
 | [Film çözümleme](../film-cozumleme-atolyesi.html) | Üç planı yorumluyor, dördüncü planla yorumunu gözden geçiriyor. Arşiv sahnesindeki yorumunu görüntüyle sınıyor. | Görüntüde doğrulayabildiği ayrıntıyı seçiyor, hangi yorumun hâlâ mümkün olduğunu belirtiyor. |
 | [Bellek](../bellek-ve-ogrenme.html) | İpucunun zamanını değerlendiriyor, iki öğrencinin öğrenme sürelerini karşılaştırıyor. | Saniye kazancı ile göreli tasarrufun sıralamayı neden değiştirdiğini açıklıyor. |
 | [Legato ve staccato](../legato-ve-staccato.html) | Vuruş aralığını koruyarak notaların süresini değiştiriyor, icrasını dinliyor veya şeritleri okuyor. | Ses ve sessizlik sürelerinin toplamını bir sonraki vuruşa bağlıyor. |
+
+## Psikoloji turu
+
+Her derste bir açılış sorusu, ilk açıklama, iki koşullu görsel, adım adım çözülen örnek ve öğrencinin yönettiği bir alıştırma var. İki koşulun her birinde öğrenci gözlem yazarken belirli bir kareyi yeniden açabilir. Aşağıdaki bağlantılar alıştırmalara gider.
+
+| Ders | Ne değişiyor? | Hangi gözlem açıklamayı destekler? |
+|---|---|---|
+| [Psikoloji tarihi](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-ve-tarihi.html#ezgi-izi) | Üç nota birlikte taşınır, sonra ortadaki tek başına yükseltilir. | İki ezgiyi dinlerken çizgileri izle. Hangi değişiklikte 4 ve 3 yarım seslik aralıklar korunuyor? |
+| [Ekoller dizini](https://serkanok1983.github.io/acelya-icin/psikoloji-ekolleri-dizini.html#konusma-agi) | Cem son sözünü Ada’ya ya da Bora’ya söyler. | Dört söz sırası hangi durumda üç farklı çift oluşturuyor? |
+| [Gestalt](https://serkanok1983.github.io/acelya-icin/gestalt-psikolojisi-ve-algi.html#nokta-dokusu) | Dikey uzaklık ve noktaların biçimi değişir. | Satır ya da sütun algısı hangi iki ipucuna dayanıyor? |
+| [Karşılaştırmalı yöntem](https://serkanok1983.github.io/acelya-icin/evrimsel-psikoloji-ve-karsilastirmali-yontem.html#surunun-zamani) | Kuş sesi, başın kalkmasından önceye veya sonraya alınır. | Zaman sırası hangi açıklamayı eliyor? |
+| [Kültürel psikoloji](https://serkanok1983.github.io/acelya-icin/kulturel-ve-elestirel-psikoloji.html#dere-yolu) | Dere yükselince taşlar su altında kalır. | Haritadaki en kısa yol hangi koşulda kullanılamıyor? |
+| [Davranışçılık](https://serkanok1983.github.io/acelya-icin/davraniscilik-ve-ogrenme-kuramlari.html#ilk-sonuc) | Üçüncü düğme basışının zamanı değişir. | İki ödül kuralında ilk puan neden farklı anlarda geliyor? |
+| [Hümanistik psikoloji](https://serkanok1983.github.io/acelya-icin/humanistik-ve-varoluscu-psikoloji.html#iki-yanit) | Aynı otobüse yetişebilen Elif, atölyeye ilişkin iki farklı istek dile getirir. | Sefer çizelgesinin söyleyemediği hangi bilgiyi Elif’in sözünden öğrenirsin? |
+| [Bilişsel psikoloji](https://serkanok1983.github.io/acelya-icin/bilissel-psikoloji-ve-terapi.html#notr-dayanak) | Nötr işaretin adlandırılma süresi değişir. | Toplam 110 milisaniyenin ne kadarı kolaylaştırma, ne kadarı girişim? |
+| [Kişilik](https://serkanok1983.github.io/acelya-icin/kisilik-kuramlari.html#dort-sunum) | Dört sunumun kaçının tanıdık sınıfta yapıldığı değişir. | Aynı öğrencinin konuştuğu aralıkların payı neden değişiyor? |
+| [Motivasyon ve duygu](https://serkanok1983.github.io/acelya-icin/motivasyon-ve-duygu-kuramlari.html#perde-acilirken) | Ece arkadaşlarıyla provaya veya jüri önünde seçmeye çıkar. | Aynı nabızla yaşanan iki duyguyu hangi ifade ayırıyor? |
+| [Gelişim](https://serkanok1983.github.io/acelya-icin/gelisim-psikolojisi.html#kusak-takvimi) | Tabloda bir ölçüm yılını, aynı kuşağı veya aynı yaşı izle. | Doğum yılı hangi yönde sabit kalıyor? |
+| [Sosyal psikoloji](https://serkanok1983.github.io/acelya-icin/sosyal-psikoloji.html#esit-firsat) | İki gruba aynı oranda kolay yardım isteği yöneltilir. | Kolay isteklerin payı %80 olduğunda B neden 6 yüzde puan önde? |
+
+390 × 844 piksel Chromium görünümünde, aşağıdaki yöntemle `cf01e34` ile bu turu karşılaştırdık. **12 dersin ortalamasında** ana fikir başlığının sayfa başına uzaklığı 6,7 ekran yüksekliğinden 1,6’ya, çözümlü örneğinki 10,8’den 3,3’e indi. En büyük değişim 72 kişilik psikoloji dizininde görüldü. Öğrenci artık açıklamayı ve örneği listeden önce okuyabiliyor. Bu ölçüm öğrenme kazanımı hakkında bilgi vermiyor.
 
 ## Her ders için çalışma biçimi
 
@@ -59,9 +80,10 @@ Her görev için yardımsız yaptı, yardımla yaptı veya tamamlayamadı seçen
 
 ## Uygulama ve kontrol
 
-- Pilot seçimi dersin `shared/digest/<ders>.js` dosyasındaki `reading` alanıyla yapılıyor. `question`, `intro`, `lens`, `takeaway` ve isteğe bağlı `practice` her konu için yeniden yazılır. Kavramdaki `further` ve `more` ileri açıklamayı taşır. `advancedFormula` sadece ileri hesabın içinde gereken formülü o açıklamaya alır.
+- Dersin `shared/digest/<ders>.js` dosyasındaki `reading` alanı yeni okuma düzenini etkinleştirir. `question`, `intro`, `lens`, `takeaway` ve isteğe bağlı `practice` her konu için yeniden yazılır. Kavramdaki `further` ve `more` ileri açıklamayı taşır. `advancedFormula` sadece ileri hesabın içinde gereken formülü o açıklamaya alır.
 - `data-first-look` ilk gözlemi, `data-after-concepts` çözümlü örneğin ardından gelecek ilk alıştırmayı işaretler. `data-reading-check`, `data-reading-next` ve `data-reading-sources` mevcut dersin ilgili bölümlerini tek kapanışta birleştirir. Öğrencinin kayıt anahtarları ve mevcut bağlantılar korunur.
 - Her turda 12 dersi tek tek ele al. Özel deneylerin sayısal sonuçlarını ya da metin kanıtlarını ayrıca denetle. Oyunlarda başlangıç ve klavye odağını kendi bağlamında sınamadan genel düzeni uygulama.
 - `npm run build`, `npm run check:strict`, `node scripts/check-digest-catalog.mjs --browser` ve `node scripts/check-ders-akisi.mjs` çalıştır. Son komutu `--webkit` ile de tekrarla. `--shots` yerel inceleme için telefon ve masaüstü görüntülerini `.shots/ilk-akis` altında üretir.
 - `node scripts/check-visual-scenes.mjs --slug sarkac` komutuna her ders için bir `--slug` daha ekle. Tahmin, gözlem ve deftere dönüşü iki tarayıcı motorunda denetle. `npm run test:atolyeler`, `npm run test:arama`, `npm run test:yollar` ve `node scripts/check-pwa.mjs` ile ortak işlevleri kontrol et.
 - Tarayıcıda sesli okuma sırasını denetleyen test, sesi taklit eder. Türkçe telaffuzu ayrıca dinle. WebKit denemesi ile fiziksel iPhone’da ana ekran simgesinden açılışı ayrı kaydet.
+- Yayından sonra `node scripts/check-ders-akisi.mjs --live --webkit` ile 390 piksel genişlikte asıl ders bağlantılarını, alıştırmaları ve deftere dönüşü denetle.

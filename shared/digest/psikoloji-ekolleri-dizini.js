@@ -9,27 +9,30 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
   "hook": "İki arkadaş konuşurken üçüncü biri geliyor. İkisine de mi sesleniyor, hep aynı kişiye mi dönüyor? Bu küçük ayrımı kaydet. Sonra dizinde Bowen’ı ve üçgen kavramını arayarak hangi ek soruları sorabileceğini incele.",
   "predict": "Üçüncü kişi konuşmaya katıldığında üçgenin bütün kenarları tamamlanacak mı?",
   "transfer": {
-    "prompt": "Bir öğrenci “Hata yapınca neden hemen arkadaşlarıma bakıyorum?” diye soruyor. Bu soruyu dizinde ararken “pekiştirme” ve “sosyal karşılaştırma” sana hangi iki araştırma yolunu açar?",
-    "answer": "Pekiştirme açısından bakarsan arkadaşlardan gelen yanıtın sonraki bakışların sıklığını değiştirip değiştirmediğini araştırırsın. Sosyal karşılaştırma açısından ise öğrencinin kendi başarısını değerlendirirken kimi ölçüt aldığını sorarsın. Gözlenen bakış aynı kalsa da toplayacağın veriler değişir."
+    "prompt": "Bir öğrenci iki arkadaşının tartışmasına katılıyor. Dizinde “üçgen” ve “pekiştirme” aramalarıyla ulaştığın iki yaklaşım için hangi kayıtları tutarsın?",
+    "answer": "Bowen’ın üçgen kavramı için anlaşmazlığın hangi anında kimin kime yöneldiğini izle. Skinner’ın pekiştirme kavramı için öğrencinin söze katılmasını izleyen tepkileri ve benzer durumlarda yeniden söze girme sıklığını kaydet."
   },
-  "bigIdea": "Aynı olayı farklı psikoloji ekolleri farklı sorularla ele alır. Bir konuşmada kimlerin birbirine seslendiğini kaydedebilirsin. Bu kayıttan ilişkilerin niteliğini anlayabilmek için konuşmanın içeriğine ve bağlamına da bakman gerekir.",
+  "bigIdea": "Bir psikoloji kavramını öğrenirken onu bir gözlem sorusuna çevirebilirsin. Dizindeki adlar, aynı olayı hangi açılardan inceleyebileceğini bulmana yardım eder.",
   "story": [
-    "Bir düşünürün adını aradığında çalıştığı konuların kısa karşılığını ve ilgili ders bağlantısını bulursun. Yeni atölyelerde bağlantı doğrudan ilgili yaklaşımı seçer. Mevcut sayfalarda karşılaştırma deneyinin veya dersin başına açılır.",
-    "Bir kavram farklı derslerde yeniden görünebilir. Zihinselleştirme araştırması zihinsel durumlara ilişkin çıkarımlar, bağlanma araştırması ise koşullar altında gözlenebilir ilişki örüntüleri hakkında soru sorar. Kavramların birbirine yakınlığı yöntemlerini aynı kılmaz.",
-    "Ekollerin tarihsel program ve yöntemleri farklıdır. Birinin ne zaman ortaya çıktığını, hangi örneğe uygulandığını ve çıkarımı hangi kanıtın desteklediğini ayrı ayrı incele. Tarihsel bir yaklaşımın burada yer alması bir klinik sonuç iddiasını doğrulamaz."
+    "Cem iki arkadaşının yanına oturuyor. Ada ile Bora birbirlerine birer kez sesleniyor. Cem ikisine de seslenmiş olabilir mi? Yalnızca dört söz sırası saydığını bilmek bu soruyu çözmeye yetmiyor. Sözün her seferinde kime yöneldiğini de kayda geçirmen gerekiyor.",
+    "Şimdi bu konuşmayı inceleyen iki araştırmacı düşün. Biri bir soruya yanıt gelince aynı kişinin yeniden söz alma sıklığını merak ediyor. Öbürü anlaşmazlık çıktığında üçüncü kişinin nasıl devreye girdiğini soruyor. Dizinde bu iki soruyu farklı kavramlarla izleyebilirsin."
   ],
   "core": [
     {
-      "heading": "Ara ve kavramı tanımla",
-      "body": "Arama alanı düşünür, ekol ve kavramlardan birini veya birkaçını birlikte kabul eder. Örneğin yalnız ‘Rubin’ yerine ‘Rubin zemin’ yazarak şekil ve zemin ilişkisine geçebilirsin."
+      "heading": "Kişiyi mi, ilişkiyi mi sayıyorsun?",
+      "body": "Ada, Bora’ya bir soru sordu. Bora da Ada’ya yanıt verdi. İki kişi ve iki konuşma sırası var. Kimin kiminle konuştuğunu sorarsan aynı ikiliyi yalnız bir kez sayarsın. Bir araştırmada saydığın bu tek örneğe gözlem birimi denir."
     },
     {
-      "heading": "Aileleri karşılaştır",
-      "body": "Aile seçimi ilk sonuçları daraltır. Her kayıt, ilgili dersin sorusu ve adları açısından yerleştirildi. Başka bir aile içinde düşünürün başka çalışmaları bulunabilir ve ders bağlamına göre yeniden aranabilir."
+      "heading": "Çizgi ne anlatıyor?",
+      "body": "Murray Bowen’ın aile sistemleri yaklaşımındaki üçgen kavramı, iki kişi arasındaki gerilime üçüncü bir kişinin nasıl katılabildiğini düşündürür. Konuşma çizgileri sana kimin kime yöneldiğini söyler. Bir gerilim olduğunu ya da birinin arabuluculuk yaptığını anlamak için konuşmanın içeriğini ve zaman içindeki değişimini de incelemelisin.",
+      "more": "Bir çizimi sınamak",
+      "further": "Bora ile Cem hem tartışırken hem ortak bir iş planlarken birbirlerine seslenebilir. İki durumda da aynı çizgi görünür. Yorumun bu iki durumdan birini gerektiriyorsa konuşma kaydına yeniden dön."
     },
     {
-      "heading": "Eş örneklerde kanıtı ayır",
-      "body": "Bir yaklaşımın hangi gözleme dayandığını, bu gözlemin hangi başka açıklamalara da uyduğunu yaz. Dizin bir kanıt karşılaştırmasına ulaşmak için giriş noktası sunar. Atölyede örneği ve sınırı birlikte oku."
+      "heading": "Aynı sözcük seni nereye götürür?",
+      "body": "Önce “üçgen” sözcüğünü ara. Ardından “Bowen” adını ekle. Dizinde yazdığın sözcüklerin hepsi aynı kartta aranır. Yaklaşım ailesini seçtiğinde aramayı o gruptaki kartlarla sınırlarsın. Başka bir soruya geçerken filtreyi temizle.",
+      "more": "İkinci bir anlam dene",
+      "further": "Bir resimde iki yüzün arasındaki boşluk vazo gibi görünüyorsa bu kez şekil ve zemin ilişkisini araştırıyorsun. “Rubin zemin” araması seni algı konusuna götürür. Burada kaydedeceğin şey, bakan kişinin hangi şekli seçtiğidir."
     }
   ],
   "lab": {
@@ -72,14 +75,14 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
     }
   ],
   "worked": {
-    "title": "Bir adı atölyeye kadar izle",
-    "prompt": "‘Bowen üçgen’ ara ve çıkan dersin hangi gözlemi karşılaştırdığını bul.",
+    "title": "Dört konuşma sırası, kaç ayrı ikili?",
+    "prompt": "Ada Bora’ya, Bora Ada’ya, Cem de Ada’ya seslendi. Cem son sözünü Bora’ya söylerse çizimde ne değişir?",
     "steps": [
-      "Arama sözcüklerinin aynı kartta bir araya geldiğini kontrol et.",
-      "Sistemik Psikoloji ve Aile Yaklaşımları bağlantısını aç.",
-      "Seçilen örnekte üçüncü kişiye atılan mesajın sırasını izle."
+      "Ada ile Bora arasına bir çizgi çek. Bora yanıt verdiğinde kalemin aynı çizginin üzerinden geri döner.",
+      "Cem ile Ada arasına ikinci çizgiyi ekle. Henüz Bora ile Cem arasında söz geçmedi.",
+      "Cem son sözünü Bora’ya yönelttiğinde üçüncü çizgi kapanır. Ada’ya dönseydi var olan ikinci çizgiyi izlerdin."
     ],
-    "result": "“Bowen” ve “üçgen” sözcükleri seni Sistemik Psikoloji ve Aile Yaklaşımları dersine götürür. Üçüncü kişiye kimin, hangi mesajdan sonra başvurduğunu işaretle. Üç kişinin adını saymakla üçüncü kişinin iletişimi nasıl değiştirdiğini göstermek farklı kayıtlardır."
+    "result": "İki kayıtta da üç kişi var ve toplam dört kez söz alıyorlar. Son sözün kime yöneldiği, iki ayrı ikili mi yoksa üç ayrı ikili mi göreceğini belirliyor."
   },
   "misconceptions": [
     {
@@ -123,34 +126,34 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
   },
   "quiz": [
     {
-      "question": "Şekil ve zemin kavramı hangi araştırmacının kaydında bulunur?",
+      "question": "Bora, Ada’ya arka arkaya üç kez seslendi. Yönü ve tekrarları saymazsan çizime kaç bağlantı eklersin?",
       "options": [
-        "Edgar Rubin",
-        "Richard Ryan",
-        "George Engel"
+        "Bir",
+        "İki",
+        "Üç"
       ],
       "answer": 0,
-      "explanation": "Rubin’in kaydı, Gestalt dersinde paylaşılan konturun farklı örgütlenmesine açılır."
+      "explanation": "Söz sırası üç kez kayda girer. Aynı iki kişiyi birleştiren tek bir bağlantı yeterlidir."
     },
     {
-      "question": "Bir düşünürün tüm çalışmalarını anlamak için dizin kaydı tek başına yeterli mi?",
+      "question": "“Bowen üçgen” aramasında sonuç çıkmadı. “Deneysel gelenek ve algı” seçili. İlk neyi değiştirirsin?",
       "options": [
-        "Evet, her çalışma aynı aileye aittir.",
-        "Hayır, kart seçilen dersle ilgili kavramları verir.",
-        "Evet, arama sırası zamana göredir."
+        "Sonuna “Rubin” eklerim.",
+        "Yaklaşım ailesini “Tümü” yaparım.",
+        "Yalnızca soyadını silerim."
       ],
       "answer": 1,
-      "explanation": "Dizin, düşünürün dersle ilişkili çalışmalarını belirginleştirir. Ayrıntı için ders ve kaynaklarına geç."
+      "explanation": "Bowen sistemik ve klinik modeller arasında yer alır. Aile filtresi o kartı dışarıda bırakır."
     },
     {
-      "question": "Bir yaklaşım hakkında sav kurarken neyi belirtirsin?",
+      "question": "Üç bağlantı gördüğünde Cem’in arabulucu olduğunu düşünüyorsun. Hangi kayıt bu yorumu daha doğrudan sınar?",
       "options": [
-        "Kartın kaçıncı sırada göründüğünü",
-        "Ara yüzün temasını",
-        "Gözlemi, yorumu ve yorumun sınırını"
+        "Konuşmaların toplam süresi",
+        "Cem’in gün boyunca kaç kişiyle konuştuğu",
+        "Anlaşmazlıktan önce ve sonra söylenen sözler"
       ],
       "answer": 2,
-      "explanation": "Bir açıklamanın hangi duruma uyduğunu ve hangi ek gözlemin onu değiştirebileceğini yaz."
+      "explanation": "Kimin konuştuğu kadar ne söylediğini de bilmelisin. Başkalarının anlaşmazlığına nasıl katıldığını zaman sırası içinde izleyebilirsin."
     }
   ],
   "next": [
@@ -182,5 +185,24 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-dizini"] = {
       "note": "Farklı geleneklerin birincil metinleri."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "İkisiyle de konuşuyor": {
+      "at": 875,
+      "question": "C’nin sözü kime doğru ilerliyor? İletişim ağına hangi kenar eklenecek?",
+      "description": "Balon C’den B’ye gidiyor. Söz B’ye ulaştığında A ile B ve A ile C arasındaki iki bağlantıya üçüncüsü eklenecek."
+    },
+    "Yalnız biriyle konuşuyor": {
+      "at": 875,
+      "question": "C’nin yeni sözü neden üçüncü bir bağlantı kurmayacak?",
+      "description": "Balon yine A’ya doğru ilerliyor. A ile C daha önce konuştu. B ile C arasında hâlâ boşluk var."
+    }
+  },
+  "reading": {
+    "question": "Üç kişi konuşuyorsa aralarında kaç bağlantı var?",
+    "intro": "Bir masada kimin kime seslendiğini kaydettiğini düşün. Üç kişi saydın. Şimdi bakışını kişilerden aralarındaki ilişkilere çevir. Aynı masada farklı konuşma düzenleri ortaya çıkabilir.",
+    "lens": "Her çizgi, iki kişi arasında en az bir kez söz geçtiğini gösteriyor. Son konuşan kişi sözünü kime yöneltiyor? Yeni bir çizgi gerekip gerekmediğini izle.",
+    "takeaway": "Konuşanları saymakla aralarındaki bağlantıları saymak farklı soruları yanıtlıyor. Dizindeki her kavram için de önce hangi ilişkiye bakacağını, sonra onu hangi kayıtla sınayacağını belirle.",
+    "practice": "Son sözü yönlendir, ardından dizinde bir kavram ara"
+  }
 };

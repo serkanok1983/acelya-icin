@@ -104,7 +104,15 @@
   function mount(models) {
     const canvases = new Map();
     const redraw = () => canvases.forEach((chart, canvas) => draw(canvas, chart));
-    const resize = new ResizeObserver(redraw);
+    // Ders bölümleri taşınırken gözlemcinin ölçtüğü tuvali aynı turda boyutlandırma.
+    let frame;
+    const resize = new ResizeObserver(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        redraw();
+      });
+    });
     new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     for (const [id, view] of Object.entries(models)) {
@@ -134,9 +142,16 @@
       form.addEventListener("submit", (event) => event.preventDefault());
       form.addEventListener("input", refresh);
       form.addEventListener("reset", () => requestAnimationFrame(refresh));
-      if (canvas) resize.observe(canvas);
       refresh();
     }
+
+    // Açılışta ders akışı laboratuvarı taşır. WebKit geçici boyutları izlememeli.
+    if (!canvases.size) return;
+    const watchSize = () => requestAnimationFrame(() => {
+      for (const canvas of canvases.keys()) resize.observe(canvas);
+    });
+    if (document.readyState === "complete") watchSize();
+    else window.addEventListener("load", watchSize, { once: true });
   }
 
   window.AcelyaLessonLab = Object.freeze({ format, mount });

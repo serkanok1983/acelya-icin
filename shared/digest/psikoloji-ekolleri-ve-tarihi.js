@@ -12,7 +12,7 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
     "prompt": "Bir ekranda eşit aralıklı sekiz nokta görüyorsun. Noktaları ikişer ikişer yaklaştırınca dört çift seçmeye başlıyorsun. Gestalt yaklaşımına göre bu değişimi nasıl sınarsın?",
     "answer": "Noktaların sayısını, rengini ve büyüklüğünü koruyup yalnız aralarındaki uzaklıkları değiştir. Yakın noktaların birlikte algılandığı varsayımı doğruysa aralıklar belirginleştikçe daha çok izleyici aynı çiftleri bildirecektir. Böylece algılanan grupları noktalar arasındaki ilişkiye bağlayabilirsin."
   },
-  "bigIdea": "Bir ezgiyi tanıma anı birçok araştırma sorusuna dönüşebilir. Gestalt yaklaşımında sesler arasındaki ilişkiyi, dikkat araştırmasında ek bir görevin etkisini, öğrenme deneyinde ise önceki eşleşmeleri sınayabilirsin.",
+  "bigIdea": "Psikolojide bir ekol, insan davranışını ve deneyimini incelemek için hangi sorulara ve yöntemlere öncelik verildiğini anlatır. Aynı ezgiyi dinleyen birinin tepkisi birkaç ayrı soruya konu olabilir.",
   "story": [
     "Bir arkadaşın okul zilinin üç sesini mırıldanıyor. Onun sesi zilden çok daha pes ama ezgiyi hemen tanıyorsun. Sonra “Ortadaki ses hangisiydi?” diye soruyor. Cevabından o kadar da emin değilsin. Tek bir sesi adlandırmadan bir ezgiyi tanıman nasıl mümkün oldu?",
     "Önce neyi kaydedeceğini seç. Arkadaşının ezgiyi bitirmesiyle elini kaldırman arasında geçen süreyi ölçebilirsin. Ya da aynı üç sesi farklı biçimlerde değiştirip her seferinde “Aynı ezgi mi?” diye sorabilirsin. İki deneyde de aynı müziği kullanırsın. İlkinde kronometreye, ikincisinde hangi değişiklikleri kabul ettiğine bakarsın.",
@@ -20,16 +20,20 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
   ],
   "core": [
     {
-      "heading": "Ölçüyü seçmek",
-      "body": "Bir araştırmacı dinleyiciden en küçük ses farkını fark ettiğinde düğmeye basmasını ister. Bir diğeri aynı ezgiyi gürültülü bir ortamda seçebilmenin günlük işlevini sorar. Deneysel ölçümle işlevsel açıklama aynı olaya iki ayrı yönden yaklaşır."
+      "heading": "Tanımayı nasıl ölçersin?",
+      "body": "Wilhelm Wundt’un 1879’da Leipzig’de kurduğu laboratuvar, deneyimi kontrollü koşullarda inceleyen çalışmaların önemli merkezlerinden biriydi. Sen de bir deney kurabilirsin. Dinleyiciye iki ezgi çal, aynı olup olmadıklarını bir tuşla bildirmesini iste. Verdiği yanıtı ve son notadan tuşa basana kadar geçen süreyi ayrı ayrı kaydet.",
+      "more": "Bir zili duymak ne işe yarar?",
+      "further": "William James’in işlev üzerine sorduğu soruları düşün. Ders bittiğinde zili duyan öğrenci neye dikkat etmeyi bırakıyor, ne yapmaya hazırlanıyor? Bu sorunun yanıtı için öğrencinin o sırada neyle uğraştığını da bilmek gerekir."
     },
     {
-      "heading": "Davranış ve öğrenme",
-      "body": "Watson’ın 1913’te öne çıkardığı gözlenebilir davranışı bu örnekte bir tuşa basma olarak kaydedebilirsin. Daha önce ödülle eşleşen ses geldiğinde tuşa daha sık basılıyor mu? Karşılaştırma için ödülle eşleşmeyen bir ses de gerekir."
+      "heading": "Hangi ilişkiyi duyuyorsun?",
+      "body": "Gestalt psikologları, parçaların bir araya gelişinin algıyı nasıl biçimlendirdiğiyle ilgilendi. Piyanoda siyah tuşlar dâhil yan yana iki tuşun sesleri arasındaki en küçük adım yarım sestir. Bir ezgiyi başka bir tuştan başlatıp bu adımları korursan tek tek sesler değişir, ezginin çıkış ve inişleri korunur."
     },
     {
-      "heading": "Örüntü ve dikkat",
-      "body": "Gestalt sorusunu sınamak için aralıkları koruyup notaları değiştir. Dikkatin rolünü sınamak içinse ezgiyi sabit tutup dinleyiciden aynı anda geriye saymasını iste. Her değişiklik farklı bir açıklamaya dair ipucu verir."
+      "heading": "Aynı tuşa neden daha sık basıyorsun?",
+      "body": "Davranışçı bir araştırmacı, doğru yanıtın hemen ardından verilen puanın sonraki seçimleri nasıl değiştirdiğine bakabilir. Bilişsel bir araştırmacı ise dinlerken bir sayı dizisini de akılda tutmanın tanımayı zorlaştırıp zorlaştırmadığını sorabilir. İlk soruda puan kuralını, ikincisinde belleğe yüklenen işi değiştirirsin.",
+      "more": "İki etkiyi ayırmak",
+      "further": "Sayıları hatırlamaya çalışanlara aynı zamanda daha az puan verirsen iki koşul birden değişir. Başarıdaki farkı belleğin yüküne bağlamadan önce puan kuralını eşitle."
     }
   ],
   "lab": {
@@ -73,14 +77,14 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
     }
   ],
   "worked": {
-    "title": "Uçları aynı olan iki dizi",
-    "prompt": "Do–mi–sol ile do–fa–sol aynı sesle başlayıp aynı sesle bitiyor. Yalnızca bu iki sesi karşılaştırırsan neyi kaçırırsın?",
+    "title": "İlk ve son nota aynıysa",
+    "prompt": "Do–mi–sol ile do–fa–sol aynı seslerle başlayıp bitiyor. Ezginin içindeki değişikliği nasıl gösterebilirsin?",
     "steps": [
-      "Do’dan mi’ye dört, mi’den sol’e üç yarım ses çık.",
-      "Mi yerine fa’yı koy. İlk aralık bir adım büyüdü, ikincisi bir adım küçüldü.",
-      "İki toplam da yedi. Şimdi re–fa diyez–la dizisini dene. Başlangıç değişti ama aralıklar yine dört ve üç."
+      "İlk do sesine sıfır de. Yarım seslerle sayınca mi dördüncü, sol yedinci adımda. İlk aralık 4, sonraki 7 − 4 = 3.",
+      "Ortadaki mi yerine fa çal. Fa beşinci adımda olduğu için aralıklar 5 ve 7 − 5 = 2 oldu.",
+      "Şimdi ilk dizinin her notasını iki adım incelt. Re, fa diyez ve la sesleri 2, 6 ve 9 noktalarına düşer. Farklar yine 4 ve 3."
     ],
-    "result": "Aralıkları korumanın tanımaya katkısını araştırmak için dinleyicilere iki sürümü de sun. Sırayı değiştir, süre ve tınıyı sabit tut. Hangi sürümü ilk ezgiyle eşleştirdiklerini kaydet."
+    "result": "İki uç arasındaki toplam uzaklık üç örnekte de yedi yarım ses. Dinleyicinin içteki aralıkları izleyip izlemediğini sınamak için son iki sürümü farklı sıralarla dinlet. Hangi sürümü ilk ezgiye daha yakın bulduğunu sor."
   },
   "misconceptions": [
     {
@@ -126,34 +130,34 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
   },
   "quiz": [
     {
-      "question": "Bir ezginin tonunu değiştirip aralıkları korumak neyi sınar?",
+      "question": "Hangi dizi 0, 4, 7 ile aynı sırada aynı aralıkları verir?",
       "options": [
-        "Algısal örgütlenmeyi",
-        "Ödül büyüklüğünü",
-        "Grup uyumunu"
+        "3, 7, 10",
+        "0, 5, 7",
+        "3, 6, 10"
       ],
       "answer": 0,
-      "explanation": "Aralıklar ilişkisel örüntüyü sabit tutar. Bu tasarım, mutlak perde değişirken örüntünün katkısını araştırır."
+      "explanation": "3’ten 7’ye dört, 7’den 10’a üç adım var. Son seçenekte de toplam yedi adım var ama aralıkların sırası değişiyor."
     },
     {
-      "question": "Tek görev ve çift görev tanıma karşılaştırmasında değiştirilen nedir?",
+      "question": "Ezgiye eşlik eden bellek yükünün etkisini hangi karşılaştırma ayırır?",
       "options": [
-        "Ton",
-        "Dikkat yükü",
-        "İşitme eşiği"
+        "Puan verilen ve verilmeyenler",
+        "Aynı ezgiyi sayı tutarak ve tutmadan dinleyenler",
+        "Farklı hızlarda çalınan iki ezgi"
       ],
       "answer": 1,
-      "explanation": "Aynı uyaran kullanıldığı için ek görevin getirdiği dikkat yükü değiştirilen koşuldur."
+      "explanation": "Ezginin hızı ve puan kuralı sabitken akılda sayı tutma görevini değiştirmek, belleğe yüklenen ek işi sınar."
     },
     {
-      "question": "1879 Leipzig hangi açıdan bir dönüm noktasıdır?",
+      "question": "Bir dinleyici ikinci turda daha hızlı yanıt verdi. Tanımadaki başarısını değerlendirirken hangi kayıt en çok işe yarar?",
       "options": [
-        "Gestalt’ın doğuşu",
-        "Ruhsal tanı standardı",
-        "Deneysel kurumun kurulması"
+        "İkinci turdaki en hızlı yanıtın süresi",
+        "Her turda çalınan nota sayısı",
+        "Her turdaki doğru ve yanlış yanıtlar"
       ],
       "answer": 2,
-      "explanation": "Wundt’un laboratuvarı, psikolojinin bağımsız deneysel bir alan olarak kurumlaşmasına katkı sağladı."
+      "explanation": "Hızlanırken daha çok hata yapmak da mümkün. Yanıt süresiyle doğruluğu birlikte incelemek bu olasılığı görmeni sağlar."
     }
   ],
   "reasoning": [
@@ -220,5 +224,12 @@ window.ACELYA_DIGEST["psikoloji-ekolleri-ve-tarihi"] = {
       "question": "Dıştaki iki nokta yerindeyken iki komşu aralık nasıl değişti?",
       "description": "Ortadaki fa eski mi’nin bir basamak üstünde. Aralıklar beş ve iki yarım ses oldu."
     }
+  },
+  "reading": {
+    "question": "Bütün notalar değişse de bir ezgiyi tanıyabilir misin?",
+    "intro": "Okul zilini kendi sesinle mırıldan. Zilin sesine pek benzemesen de arkadaşın hangi ezgiyi söylediğini bulabilir. Belki de kulağına tanıdık gelen, bir sesten ötekine ne kadar yükseldiğindir.",
+    "lens": "Her nokta bir notayı gösteriyor. Nokta yükseldikçe ses inceliyor. Önce üçü birlikte yer değiştirirken aralarındaki yükseklik farklarını izle.",
+    "takeaway": "Üç notayı birlikte taşıyınca aralıklar korundu. Bunun tanımaya yetip yetmediğini anlamak için dinleyicinin seçimini de kaydetmek gerekir. Psikolojide sorduğun soru, neyi ölçeceğine yön verir.",
+    "practice": "Ezgiyi değiştir, sonra bir araştırma sorusu seç"
   }
 };

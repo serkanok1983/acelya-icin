@@ -10,6 +10,15 @@
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
   <script src="shared/app.js"></script>
+  <style>
+    #nokta-dokusu svg { display:block; width:100%; max-width:28rem; height:auto; margin:1rem auto; border-radius:1rem; background:#102332; }
+    #nokta-dokusu label { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; font-weight:600; }
+    #nokta-dokusu output { display:block; margin-top:.65rem; line-height:1.6; }
+    #nokta-dokusu input[type=range] { display:block; width:100%; min-height:44px; margin:0; accent-color:#098b7c; }
+    #nokta-dokusu label:not([for]) { flex-wrap:nowrap; }
+    #nokta-dokusu input[type=checkbox] { flex:none; width:1.2rem; height:1.2rem; accent-color:#098b7c; }
+
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -19,6 +28,23 @@
       <h1>Gestalt Psikolojisi ve Algı</h1>
       <p>Aynı altı ışığın arasını açıp kapat. Gözün onları kaç grup hâlinde görüyor? Şekil ile zemin yer değiştirince bir sınırın kime ait göründüğünü de izle.</p>
     </header>
+    <section class="lesson-explanation" id="nokta-dokusu" data-after-concepts aria-labelledby="nokta-dokusu-baslik">
+      <h3 id="nokta-dokusu-baslik">Önce hangi yönü görüyorsun?</h3>
+      <p>Yatay komşular arasındaki uzaklık hep 36 birim. Dikey uzaklığı önce azalt, sonra artır. İlk bakışta gördüğün yönü aklında tut. Ardından her ikinci satırı halkalara çevir. Hangi ipucu daha baskın geldi?</p>
+      <svg viewBox="0 0 268 200" aria-hidden="true">
+        <defs><g id="dort-isaret" stroke="#68e1c7" stroke-width="2.4">
+          <circle cx="80" r="5"/><circle cx="116" r="5"/><circle cx="152" r="5"/><circle cx="188" r="5"/>
+        </g></defs>
+        <g fill="#68e1c7">
+          <use href="#dort-isaret"/><use href="#dort-isaret"/>
+          <use href="#dort-isaret"/><use href="#dort-isaret"/>
+        </g>
+      </svg>
+      <label for="satir-arasi">Dikey uzaklık <span id="dikey-olcu"></span></label>
+      <input type="range" id="satir-arasi" min="18" max="54" step="3" value="36">
+      <label><input type="checkbox" id="bos-halka">İkinci ve dördüncü satırları halkalara çevir</label>
+      <output id="yakinlik-sonuc" for="satir-arasi bos-halka"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Yaklaşım atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -67,18 +93,20 @@ Aralık dizisi: 1, 4, 1, 4, 1</blockquote>
       <p>Sadece aralığı değiştirirsen yakınlık için bir karşılaştırma kurabilirsin. Biçimi de değiştirirsen hangi etkenin yorumu değiştirdiğini belirlemek için aralık ve biçimi ayrı ayrı değiştirmen gerekir. Ölçülebilir bir deneyde görsel açı, karşıtlık ve görev yönergesi de yeniden üretilebilir biçimde belirtilir.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Yakınlığın katkısını en iyi hangi değişiklik ayırır?</summary><p>Yakınlık değişirken aynı işaretler korunur. Böylece bir etken ayrı karşılaştırılabilir.</p></details>
       <details class="lesson-question"><summary>Şekil ve zemin örneğinde hangisi sabit kalabilir?</summary><p>Kenar sabitken o kenarın hangi şekli sınırladığı algısı değişebilir.</p></details>
       <details class="lesson-question"><summary>Do–Re–Mi ile Fa–Sol–La arasında ne korunur?</summary><p>Notalar değişir. Aralıkların iki tam ses olarak sıralanması korunur.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="algi-psikolojisi.html">Algıdaki farklılıkları eşik, hata ve cevap süresiyle araştır.</a></li>
         <li><a href="psikoloji-ekolleri-dizini.html">Algı araştırmacılarını ilgili ekoller ve derslerle eşleştir.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://psychclassics.yorku.ca/Wertheimer/Forms/forms.htm">Max Wertheimer, Laws of Organization in Perceptual Forms</a> · 1923 tarihli özgün metnin 1938 İngilizce çevirisi, gruplama örnekleri.</li>
@@ -117,5 +145,27 @@ Aralık dizisi: 1, 4, 1, 4, 1</blockquote>
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const panel = document.getElementById("nokta-dokusu");
+      const spacing = panel.querySelector("#satir-arasi");
+      const rings = panel.querySelector("#bos-halka");
+      const rows = panel.querySelectorAll("use");
+      function draw() {
+        const gap = Number(spacing.value);
+        rows.forEach((row, i) => {
+          row.setAttribute("y", 100 + (i - 1.5) * gap);
+          row.setAttribute("fill", rings.checked && i % 2 ? "none" : "#68e1c7");
+        });
+        panel.querySelector("#dikey-olcu").textContent = gap + " birim";
+        panel.querySelector("output").textContent = (gap < 36
+          ? "Sütunlar boyunca komşular daha yakın."
+          : gap > 36 ? "Satırlar boyunca komşular daha yakın." : "İki yöndeki uzaklık eşit.") +
+          (rings.checked ? " Halkaların benzerliği yatay sıraları öne çıkarabilir. Senin gördüğün düzen değişti mi?" : " Şimdilik bütün noktalar birbirine benziyor.");
+      }
+      panel.addEventListener("input", draw);
+      draw();
+    })();
+  </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// node scripts/check-ders-akisi.mjs [--webkit] [--shots]
+// node scripts/check-ders-akisi.mjs [--webkit] [--shots] [--live]
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { resolve, sep } from "node:path";
@@ -17,11 +17,13 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
+const lessons = [...pilots, ...groups[0]];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
 if (out) mkdirSync(out, { recursive: true });
-const origin = "http://127.0.0.1:8392";
+const live = process.argv.includes("--live");
+const origin = live ? "https://serkanok1983.github.io/acelya-icin" : "http://127.0.0.1:8392";
 const browser = await engine.launch();
 const clicks = async (page, slug) => {
   const el = selector => page.locator(selector);
@@ -81,15 +83,86 @@ const clicks = async (page, slug) => {
       await range("#tut", 40);
       assert.equal(await el("[data-phrasing]").getAttribute("aria-pressed"), "false");
       assert.match(await text("#sus"), /0,00 s sessizlik/);
+      break;
+    case "psikoloji-ekolleri-ve-tarihi":
+      await range("#ezgi-aktar", 3);
+      assert.match(await text("#ezgi-sonuc"), /4 ve 3/);
+      await el("#ezgi-orta").check();
+      assert.match(await text("#ezgi-sonuc"), /5 ve 2/);
+      await el("#ezgi-dinle").click();
+      await el("#ezgi-izi svg circle.calan").first().waitFor();
+      await el("#ezgi-izi svg polyline ~ circle.calan").first().waitFor();
+      await el("#ezgi-dinle").click();
+      assert.equal(await el("#ezgi-izi .calan").count(), 0);
+      assert.match(await text("#ezgi-dinle"), /ezgiyi/);
+      break;
+    case "psikoloji-ekolleri-dizini":
+      await el("#son-soz").selectOption("b");
+      assert.match(await text("#bag-sayisi"), /3 bağlantı/);
+      await el("#son-soz").selectOption("a");
+      assert.match(await text("#bag-sayisi"), /2 bağlantı/);
+      await el("#ekol-ara").fill("Bowen üçgen");
+      assert.deepEqual(await el(".psychology-directory .history-person:visible h2").allTextContents(), ["Murray Bowen"]);
+      break;
+    case "gestalt-psikolojisi-ve-algi":
+      await range("#satir-arasi", 18);
+      assert.match(await text("#yakinlik-sonuc"), /Sütunlar/);
+      await range("#satir-arasi", 54);
+      assert.match(await text("#yakinlik-sonuc"), /Satırlar/);
+      break;
+    case "evrimsel-psikoloji-ve-karsilastirmali-yontem":
+      await range("#ses-ani", 8);
+      assert.match(await text("#sira-sonuc"), /sesten 2 saniye önce/);
+      await range("#ses-ani", 3);
+      assert.match(await text("#sira-sonuc"), /sesten 3 saniye sonra/);
+      break;
+    case "kulturel-ve-elestirel-psikoloji":
+      await el("#su-duzeyi").selectOption("yuksek");
+      assert.match(await text("#yol-yorumu"), /Köprüden/);
+      await page.waitForFunction(() => getComputedStyle(document.querySelector("#dere-taslari")).opacity === "0");
+      assert.equal(await el("#dere-yolu .secilen").getAttribute("id"), "dere-kopru");
+      break;
+    case "davraniscilik-ve-ogrenme-kuramlari":
+      await range("#ucuncu-basis", 4);
+      assert.match(await text("#basis-yorumu"), /4\. saniyede.*8\. saniyede/);
+      break;
+    case "humanistik-ve-varoluscu-psikoloji":
+      await el("#elif-yaniti").selectOption("ara");
+      assert.match(await text("#elif-sozu"), /ara vermek/);
+      break;
+    case "bilissel-psikoloji-ve-terapi":
+      await range("#notr-sure", 650);
+      assert.match(await text("#sure-yorumu"), /70 ms.*40 ms/);
+      break;
+    case "kisilik-kuramlari":
+      await range("#tanik-sayisi", 3);
+      assert.match(await text("#konusma-payi"), /13\/16.*%81,25/);
+      break;
+    case "motivasyon-ve-duygu-kuramlari":
+      await el("#sahne-amaci").selectOption("secme");
+      assert.match(await text("#sahne-yorumu"), /seçme.*kaygı/);
+      break;
+    case "gelisim-psikolojisi":
+      await el("#takvim-okuma").selectOption("izle");
+      assert.match(await text("#takvim-yorumu"), /2005.*40 yaş/);
+      await el("#takvim-okuma").selectOption("yas");
+      assert.match(await text("#takvim-yorumu"), /20 yaş/);
+      break;
+    case "sosyal-psikoloji":
+      await range("#kolay-payi", 80);
+      assert.match(await text("#ortak-sonuc"), /%76.*%82.*6 yüzde puan/);
+      break;
+    default:
+      assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
 };
 
 try {
-  for (const width of [390, 1280, 320]) {
+  for (const width of live ? [390] : [390, 1280, 320]) {
     const context = await browser.newContext({
       viewport: { width, height: 844 }, locale: "tr-TR", reducedMotion: "reduce", serviceWorkers: "block"
     });
-    await context.route("**/*", async route => {
+    if (!live) await context.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.protocol === "blob:") return route.continue();
       const file = resolve(root, "." + decodeURIComponent(url.pathname));
@@ -108,11 +181,11 @@ try {
         constructor(text) { this.text = text; }
       }});
     }, width === 390 ? "dark" : "light");
-    for (const slug of pilots) {
+    for (const slug of lessons) {
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
-      page.setDefaultTimeout(10000);
+      page.setDefaultTimeout(live ? 30000 : 10000);
       try {
         await page.goto(origin + "/" + slug + ".html");
         await page.locator(".reading-finish").waitFor();

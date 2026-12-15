@@ -12,7 +12,7 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
   "minutes": 35,
   "tagline": "Son otobüs yirmi dakika daha geç kalksa Elif atölyeye devam eder mi? Bir akşamı iki kez izle. Ulaşım, kişisel anlam ve karar arasındaki farkı keşfet.",
   "hook": "Elif her hafta bir arkadaşına gitar öğretiyor. Bugün “Atölyeyi bırakabilirim” dedi. Kararını yorumlamadan önce ona ne sorardın?",
-  "bigIdea": "Otobüsün saati bir seçeneği mümkün kılabilir. Elif’in ne istediğini öğrenmek için onun sözlerine de ihtiyacın var. Aynı olayda ihtiyaç, deneyim, anlam ve sorumluluk ayrı sorulara kapı açar.",
+  "bigIdea": "Hümanistik psikoloji, kişinin kendi yaşantısını nasıl anladığına kulak verir. Varoluşçu psikoloji, insanın değiştiremediği koşullar içinde hangi seçeneklere sahip olduğunu ve seçimine nasıl anlam verdiğini de sorar.",
   "story": [
     "Atölyenin kapısında gitarını kılıfına yerleştiren Elif bir an duruyor. “Bugün ilk defa bütün akoru kendi başına bastı. O anda yüzünü görmeliydin.” Sonra telefonuna bakıyor. Bir mesaj var. Son otobüsün kalkmasına beş dakika kalmış. Dersin bitmesine ise on dakika var. “Böyle giderse bırakabilirim.”",
     "Bu öyküyü iki türlü sürdürebilirsin. “Öyleyse bırak” dersen Elif’in önündeki ikilemi tek hamlede çözmüş olursun. “Birinin öğrendiğini görmek sana iyi geliyor, bir yandan da eve nasıl döneceğini düşünüyorsun. Seni doğru mu anladım?” dersen Elif’e seni düzeltme fırsatı verirsin. Belki ulaşımın yanına hiç duymadığın bir neden daha ekleyecek.",
@@ -20,16 +20,28 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
   ],
   "core": [
     {
-      "heading": "İhtiyaçların önceliği",
-      "body": "Maslow’un 1943’te ele aldığı ihtiyaçlar farklı koşullarda farklı ağırlıklar kazanabilir. Eve rahat dönmek isteyen Elif, aynı anda arkadaşına yardım etmekten de keyif alıyor. Bir ihtiyacı fark ettiğinde ötekilerin ortadan kalktığını varsayma."
+      "heading": "Aynı anda iki ihtiyaç",
+      "body": "Yorgunken eve erken varmak isteyebilirsin. Aynı akşam, beklediğin bir buluşmaya gitmek için de can atabilirsin. Maslow’un <strong>göreli öncelik</strong> düşüncesi, bu ihtiyaçlardan hangisinin o anda daha ağır bastığına dikkat çeker. İkisi de davranışına yön verebilir.",
+      "more": "Bir piramit neyi gözden kaçırır?",
+      "further": "İhtiyaçları katı bir sıraya koyarsak insanın yorulduğu hâlde arkadaşlarıyla zaman geçirmek isteyebilmesini açıklamakta zorlanırız. Bir ihtiyacın önem kazanması için diğerinin tümüyle karşılanması gerekmez."
     },
     {
-      "heading": "Elif’in kendi sözleri",
-      "body": "Rogers’ın kişi merkezli yaklaşımında empatik anlama, içtenlik ve koşulsuz olumlu kabul önem taşır. Bir cümleyi kendi sözlerinle geri söylerken “Doğru mu anladım?” diye sorman, Elif’in deneyimini nasıl ifade edeceğine kendisinin karar vermesine yer açar."
+      "heading": "Kendi yorumuna düzeltme payı bırak",
+      "body": "Rogers’ın kişi merkezli yaklaşımında <strong>empati</strong>, bir durumu karşındaki kişinin gözünden anlamaya çalışmaktır. “Seni yoran şey yetişme telaşı mı, doğru mu anladım?” diye sorduğunda Elif “Asıl mesele başka” diyebilir. O düzeltme konuşmanın yönünü değiştirir.",
+      "more": "Kabul ile onay nasıl ayrılır?",
+      "further": "Elif’in deneyimini ciddiye almak için onunla aynı kararı verecek olman gerekmez. Yargılamadan dinleyebilir, anlamadığın noktayı açıkça söyleyebilir ve kararını kendi sözcükleriyle anlatmasına fırsat verebilirsin."
     },
     {
-      "heading": "Anlam ve seçim",
-      "body": "Frankl’ın anlam sorusuyla başlarsan Elif’in başkasına bir şey öğretmeye verdiği değeri araştırırsın. May’in seçim ve belirsizlik vurgusuysa her seçeneğin getirdiği sorumluluklara bakmaya çağırır. Atölye biterse arkadaşına nasıl destek olabilir?"
+      "heading": "Bir etkinliği değerli kılan ne?",
+      "body": "Frankl’ın <strong>anlam</strong> üzerine düşüncesi bizi gündelik bir soruya götürür. Elif neden her hafta yeniden geliyor? “Arkadaşımın ilk kez bir akoru tek başına basışını görmek için” derse başkasının öğrenmesine katkıda bulunmanın onun için taşıdığı değeri duyarız.",
+      "more": "Sözün sınırını gözet",
+      "further": "Bir anın Elif için değerli olduğunu biliyoruz. Bu değerin her hafta aynı ağırlığı taşıyacağını ya da dinlenme isteğine her zaman üstün geleceğini bilemeyiz."
+    },
+    {
+      "heading": "Belirsizlik içinde seçim",
+      "body": "May’in üzerinde durduğu seçim ve sorumluluk, sonucun kesin olmadığı durumlarda belirginleşir. Elif gelecek hafta ne kadar yorulacağını bilmiyor. Yine de bir hafta ara vermeyi seçip arkadaşına haber verebilir. Yükümlülüğünü nasıl yerine getireceği de kararının bir parçasıdır.",
+      "more": "Seçenekleri kim belirliyor?",
+      "further": "Elif otobüs saatini tek başına değiştiremiyor. Eldeki seçenekleri tartışırken ulaşım kısıtını hesaba katmak, her sonucu kişisel iradeye bağlamamıza engel olur."
     }
   ],
   "lab": {
@@ -73,14 +85,14 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
     }
   ],
   "worked": {
-    "title": "On dakika neyi değiştirir?",
-    "prompt": "“Elif otobüse yetişirse kesin kalır.” Bu çıkarımın hangi bölümünü sınayabilirsin?",
+    "title": "“Söz verdim” cümlesini açmak",
+    "prompt": "Yeni seferi öğrenen Elif “Yetişirim ama arkadaşıma her hafta geleceğime söz verdim” diyor. Bu cümleden devam etmek istediği sonucuna varabilir misin?",
     "steps": [
-      "Atölye 18.00’de bitiyor. Beş dakikalık yürüyüşle varış 18.05.",
-      "17.55 seferi on dakika önce, 18.15 seferi on dakika sonra. Geç seferi yakalayabilir.",
-      "Elif’e sor. “Dönüş yolunu ayarladığında devam etmek konusunda nasıl hissediyorsun?”"
+      "Zamanı hesapla. Elif 18.00’de çıkıp beş dakika yürürse 18.05’te durakta olur. Otobüsün kalkmasına on dakika kalır.",
+      "Söylediğiyle senin eklediğini ayır. Elif bir söz verdiğini söyledi. Bu sözü sevinçle mi yoksa yük hissederek mi hatırladığını henüz söylemedi.",
+      "“Verdiğin söz şu an senin için ne ifade ediyor?” diye sor. “Birlikte çalışmak hoşuma gidiyor” ile “Onu kırmaktan çekiniyorum” farklı yorumlara götürür."
     ],
-    "result": "Yeni çizelge ulaşım engelini kaldırıyor. Kalmak istediğine dair kanıt için Elif’in yanıtını beklemek gerekiyor."
+    "result": "Elif’in otobüse yetişebileceğini hesapladık. Verdiği sözü nasıl yaşadığını anlamak içinse ona kendi gerekçesini anlatma fırsatı tanıdık."
   },
   "misconceptions": [
     {
@@ -126,34 +138,34 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
   },
   "quiz": [
     {
-      "question": "Kişinin öznel sözünü anlamaya odaklanan yaklaşım hangisidir?",
+      "question": "Hangi soru Elif’e ilk yorumunu düzeltme fırsatı verir?",
       "options": [
-        "Rogers",
-        "Thorndike",
-        "Titchener"
+        "“Yetişme telaşı seni yoruyor gibi geldi. Doğru mu anladım?”",
+        "“Erken çıkman daha iyi olmaz mı?”",
+        "“Arkadaşına verdiğin sözü tutacaksın, öyle mi?”"
       ],
       "answer": 0,
-      "explanation": "Rogers’ın kişi merkezli yaklaşımı empatik anlamaya ağırlık verir."
+      "explanation": "İlk ifade dinleyenin yorumunu açık ediyor ve Elif’in onu düzeltmesine alan bırakıyor."
     },
     {
-      "question": "Maslow’un özgün metninde ihtiyaç sırası nasıldır?",
+      "question": "Elif yorgunken de akor öğretmek istiyor. Göreli öncelik bunu nasıl açıklar?",
       "options": [
-        "Sabit ve eksiksiz",
-        "Göreli ve istisnalı",
-        "Yalnız ekonomik"
+        "Dinlenme ihtiyacı karşılanmıştır.",
+        "İki ihtiyaç aynı anda etkili olabilir.",
+        "Öğretmek her koşulda ilk sırada gelir."
       ],
       "answer": 1,
-      "explanation": "Öncelikler zaman ve koşula göre değişebilir. Makale istisnalar da verir."
+      "explanation": "Koşullar değiştikçe ihtiyaçların ağırlıkları da değişebilir. Tek bir seçimden kalıcı bir sıralama çıkaramayız."
     },
     {
-      "question": "Frankl’ın tarihsel yaklaşımında hangi konu merkezîdir?",
+      "question": "Elif’in gitar öğretmeye yüklediği anlamı en doğrudan hangi bilgi aydınlatır?",
       "options": [
-        "Oran düzeni",
-        "Duyusal eşik",
-        "Anlam"
+        "Haftalık ders sayısı",
+        "Prova bitimindeki otobüs saati",
+        "En değerli bulduğu anı nasıl anlattığı"
       ],
       "answer": 2,
-      "explanation": "Logoterapi yaşamın belirli koşullarında anlam sorusuna öncelik verir."
+      "explanation": "Kişinin kendi anlatımı, etkinliğin onun açısından neden değerli olduğunu öğrenmeye yardım eder."
     }
   ],
   "next": [
@@ -202,5 +214,12 @@ window.ACELYA_DIGEST["humanistik-ve-varoluscu-psikoloji"] = {
       "question": "Elif’in önünde kaç dakika var ve bu süre sana hangi kararı söylemiyor?",
       "description": "Saat yine 18.05. Elif durağa ulaştı ve 18.15 seferine on dakika var."
     }
+  },
+  "reading": {
+    "question": "Son otobüse yetişebileceğini öğrenince Elif gitar atölyesine devam edecek mi?",
+    "intro": "Elif her hafta bir arkadaşına gitar öğretiyor. Bugün ilk kez “Atölyeyi bırakabilirim” dedi. Dönüş saatine bakarak önündeki seçenekleri bulabilirsin. Bu seçeneklerin Elif için ne anlama geldiğini nereden öğrenirsin?",
+    "lens": "Atölyenin bitiş saatini ve yürüyüş süresini sabit tut. Otobüsün kalkış saati değiştiğinde Elif’in hangi seçeneği mümkün hâle geliyor?",
+    "takeaway": "Yeni sefer Elif’in atölye bitene kadar kalmasına imkân veriyor. Devam etmek isteyip istemediğini anlamak için ona söz ver. Kararını hangi ihtiyaçlarına ve hangi değerlerine dayandırdığını en iyi o anlatabilir.",
+    "practice": "Elif’in yanıtını dinle"
   }
 };

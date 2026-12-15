@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
   <script src="shared/app.js"></script>
+  <style>
+    #notr-dayanak svg{display:block;width:100%;max-width:32rem;margin:1rem auto;background:#101f34;border-radius:1rem}
+    #notr-dayanak label,#notr-dayanak output{display:block;line-height:1.55}
+    #notr-dayanak label{font-weight:650}
+    #notr-dayanak select,#notr-dayanak input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:.4rem 0 .8rem;font:inherit;accent-color:#148778}
+    #notr-dayanak output{border-inline-start:3px solid #239e90;padding-inline-start:.8rem}
+    #notr-sure{cursor:ew-resize}
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-zihin.js"></script>
 </head>
@@ -23,6 +31,47 @@
       <a href="#stroop">Sentetik Stroop karşılaştırması</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
+
+    <section class="lesson-explanation" id="notr-dayanak" data-after-concepts aria-labelledby="notr-dayanak-baslik">
+      <h3 id="notr-dayanak-baslik">110 milisaniyeyi ikiye ayır</h3>
+      <p>Uyumlu sözcüğü gördüğünde rengi 580 ms’de, uyumsuz sözcükte 690 ms’de söylediğini varsay. Nötr işaretin rengini söyleme süresini değiştir. Hangi değerde kolaylaştırma ve girişim birbirine eşit olur?</p>
+      <svg viewBox="0 0 320 165" aria-hidden="true" font-size="14" fill="#f3fbff">
+        <text x="18" y="24">Uyumlu</text><text x="302" y="24" text-anchor="end">Uyumsuz</text>
+        <text x="18" y="46">580 ms</text><text x="302" y="46" text-anchor="end">690 ms</text>
+        <rect x="20" y="67" width="280" height="22" rx="4" fill="#ffb66c"/>
+        <rect id="notr-hiz" x="20" y="67" height="22" fill="#65e4c4"/>
+        <path id="notr-isaret" d="M0 55 V105 M-6 55 H6 M-6 105 H6" stroke="#ffffff" stroke-width="3"/>
+        <text id="notr-etiket" x="160" y="124" text-anchor="middle"></text>
+        <text x="18" y="149" fill="#65e4c4">Kolaylaştırma</text>
+        <text x="302" y="149" text-anchor="end" fill="#ffb66c">Girişim</text>
+      </svg>
+      <label for="notr-sure">Nötr işaretin süresi (ms)</label>
+      <input type="range" id="notr-sure" min="580" max="690" step="5" value="600">
+      <output id="sure-yorumu" for="notr-sure" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const panel = document.getElementById('notr-dayanak');
+        const choice = panel.querySelector('select, input');
+        const result = panel.querySelector('output');
+        function update() {
+          const n = Number(choice.value);
+          const left = n - 580;
+          const right = 690 - n;
+          const width = left * 280 / 110;
+          choice.setAttribute('aria-valuetext', n + ' milisaniye');
+          panel.querySelector('#notr-hiz').setAttribute('width', width);
+          panel.querySelector('#notr-isaret').setAttribute('transform', 'translate(' + (20 + width) + ' 0)');
+          panel.querySelector('#notr-etiket').textContent = 'Nötr · ' + n + ' ms';
+          result.textContent = 'Kolaylaştırma ' + left + ' ms, girişim ' + right + ' ms. ' + (left === right
+            ? '635 ms tam ortada. İki katkıyı eşit paylaştırdın.'
+            : 'Toplam fark yine 110 ms. Nötr süreyi bilmeden bu farkın ne kadarının girişimden geldiğini bulabilir miydin?');
+        }
+        choice.addEventListener(choice.tagName === 'SELECT' ? 'change' : 'input', update);
+        update();
+      })();
+    </script>
+
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Aynı mesaj, üç farklı kayıt</h2>
@@ -82,20 +131,22 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Bilgi işleme</h3>
-      <p>Bilişsel psikoloji, algı, bellek ve dildeki işlemleri gözlenebilir davranıştan hareketle açıklamaya çalışır. Stroop’un 1935 deneylerinde sözcüğü okumak ile mürekkep rengini adlandırmak ayrı görevlerdi. Uyuşmayan sözcük, renk adlandırmayı yavaşlatabilir. Tepki süresi, farklı zorluktaki görevleri karşılaştırmanın bir yoludur.</p>
-      <h3>Bilişsel terapi ve gelişim</h3>
-      <p>Beck, 1960’ların başında klinik anlatılardaki düşünce örüntülerini inceledi. Ellis, akılcı duygucu davranışçı terapinin öncülü olan yaklaşımında olay, inanç ve sonuç ayrımını kullandı. Piaget ve Vygotsky’nin gelişim kuramları ise düşüncenin nasıl değiştiğine yönelir. Bu ayrı araştırma sorusu gelişim psikolojisi dersinde açılır.</p>
-      <h3>Girişim ve karşılaştırma</h3>
-      <p>Stroop benzeri bir düzende uyumlu ve uyumsuz koşulların yanı sıra nötr bir koşul kullanmak yararlıdır. Uyumlu koşul hızlandırabilir, uyumsuz koşul yavaşlatabilir. Tek bir fark alınca bu iki katkı birlikte görünür.</p>
-      <h3>Bilgiyi kümelere ayırma</h3>
-      <p>Miller’ın 1956 çalışması mutlak yargı ve kısa süreli bellek bulgularını ayırdı. Bir dizi öğe öğrenilmiş birimlere gruplanınca aynı örüntü daha az bağımsız parça olarak hatırlanabilir. Ünlü yedi sayısı evrensel sabit olarak kullanılmaz.</p>
-      <h3>Olay, yorum ve sonuç</h3>
-      <p>Ellis’in ABC şemasında olay A, inanç veya değerlendirme B, duygusal ve davranışsal sonuç C’dir. Beck’in yaklaşımında da kişinin aklına gelen ilk yorum ile olası alternatiflerin ayrımı önemlidir. Yorumun araştırılması olayın koşullarını ortadan kaldırmaz.</p>
+      <details class="reading-further">
+        <summary>Kuram ve araştırma · Dikkatten olayların yorumuna</summary>
+        <h3>Bilgi işleme</h3>
+        <p>Bilişsel psikoloji, algı, bellek ve dildeki işlemleri gözlenebilir davranıştan hareketle açıklamaya çalışır. Stroop’un 1935 deneylerinde sözcüğü okumak ile mürekkep rengini adlandırmak ayrı görevlerdi. Uyuşmayan sözcük, renk adlandırmayı yavaşlatabilir. Tepki süresi, farklı zorluktaki görevleri karşılaştırmanın bir yoludur.</p>
+        <h3>Bilişsel terapi ve gelişim</h3>
+        <p>Beck, 1960’ların başında klinik anlatılardaki düşünce örüntülerini inceledi. Ellis, akılcı duygucu davranışçı terapinin öncülü olan yaklaşımında olay, inanç ve sonuç ayrımını kullandı. Piaget ve Vygotsky’nin gelişim kuramları ise düşüncenin nasıl değiştiğine yönelir. Bu ayrı araştırma sorusu gelişim psikolojisi dersinde açılır.</p>
+        <h3>Girişim ve karşılaştırma</h3>
+        <p>Stroop benzeri bir düzende uyumlu ve uyumsuz koşulların yanı sıra nötr bir koşul kullanmak yararlıdır. Uyumlu koşul hızlandırabilir, uyumsuz koşul yavaşlatabilir. Tek bir fark alınca bu iki katkı birlikte görünür.</p>
+        <h3>Bilgiyi kümelere ayırma</h3>
+        <p>Miller’ın 1956 çalışması mutlak yargı ve kısa süreli bellek bulgularını ayırdı. Bir dizi öğe öğrenilmiş birimlere gruplanınca aynı örüntü daha az bağımsız parça olarak hatırlanabilir. Ünlü yedi sayısı evrensel sabit olarak kullanılmaz.</p>
+        <h3>Olay, yorum ve sonuç</h3>
+        <p>Ellis’in ABC şemasında olay A, inanç veya değerlendirme B, duygusal ve davranışsal sonuç C’dir. Beck’in yaklaşımında da kişinin aklına gelen ilk yorum ile olası alternatiflerin ayrımı önemlidir. Yorumun araştırılması olayın koşullarını ortadan kaldırmaz.</p>
+      </details>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Sıra etkisini dengelemek için hangi tasarım kullanılır?</summary>
@@ -110,13 +161,15 @@
         <p>Nötr bir taban, uyumlu koşuldaki hızlanma ve uyumsuz koşuldaki yavaşlamayı ayrı ölçmeye yarar.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="gelisim-psikolojisi.html">Piaget ve Vygotsky’nin gelişim sorularını karşılaştır</a></li>
         <li><a href="bellek-ve-ogrenme.html">Hatırlama performansı ile öğrenme düzenini incele</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://psychclassics.yorku.ca/Stroop/">J. R. Stroop, Studies of Interference in Serial Verbal Reactions (1935)</a></li>

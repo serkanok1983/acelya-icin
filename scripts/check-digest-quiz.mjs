@@ -27,7 +27,9 @@ const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "
 const server = createServer((req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;
   if (pathname === "/fixture.html") {
-    res.writeHead(200, { "Content-Type": mime[".html"] }).end('<!doctype html><body class="app-page"><script src="/shared/digest.js"></script>');
+    res.writeHead(200, { "Content-Type": mime[".html"] }).end(`<!doctype html><body class="app-page">
+      <header class="app-topbar"><span class="app-topbar-title"></span></header>
+      <main class="app-content"></main><script src="/shared/digest.js"></script>`);
     return;
   }
   const file = resolve(root, "." + pathname);
@@ -57,6 +59,7 @@ try {
       window.AcelyaDigest.mount(digest);
       const section = document.getElementById("kesif-defteri");
       const fields = [...section.querySelectorAll(".digest-quiz fieldset")];
+      if (fields.length !== digest.quiz.length) invalid.push(digest.slug + ": soru sayısı");
       fields.forEach((field, i) => {
         const { answer, options } = digest.quiz[i];
         const order = [...field.querySelectorAll("input")].map((input) => Number(input.value));
@@ -69,6 +72,7 @@ try {
         if (actualSlot !== answer) moved++;
       });
       section.remove();
+      document.querySelector(".lesson-opening").remove();
     }
     return { slots, moved, invalid };
   }, cases);
