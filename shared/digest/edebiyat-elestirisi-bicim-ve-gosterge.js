@@ -5,85 +5,86 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Rus biçimciliği, Yeni Eleştiri, yapısalcılık ve göstergebilimle bir meydan sahnesinin farklı işleyişlerini karşılaştır.",
-  "hook": "Yeni bir saat gerçekten zamanı mı söyler, yoksa meydanda olanların nasıl görülmesi gerektiğini mi duyurur?",
-  "predict": "Saatin yanındaki ayrıntılar eski bir alışkanlığın sürdüğünü düşünmene yetecek mi?",
+  "tagline": "Bir belediye yeni saatini tanıtıyor. Peki eski saatin altındaki su tası niçin anlatılıyor? Üç cümleyi dört ayrı soruyla yeniden oku.",
+  "hook": "“Artık kimse geç kalmayacak.” Belediye hoparlörü böyle duyuruyor. Araya eski saatin altına her sabah bırakılan bir tas su girince neden bir an için saati unutuyorsun?",
+  "predict": "Yeni saatin altında göreceğin manzara, eski alışkanlığın sürüp sürmediği konusunda sana ne söyleyecek?",
   "transfer": {
     "prompt": "Bir şiirde ilk üç dize “ev” sözcüğüyle biterken son dize “eşik” ile bitiyor. Son sözcüğün etkisini şiirin biçiminden yola çıkarak nasıl açıklarsın?",
     "answer": "Üç tekrarın ardından her dize sonunda eve dönmeyi beklersin. Son dize bu alışkanlığı tam kapının önünde bozar. “Eşik” sözcüğündeki duraksama duygusunu, önceki dizelerin kurduğu beklentiyle ilişkilendirebilirsin."
   },
-  "bigIdea": "Bir yöntemin neyi kanıt saydığını görmek, yöntemler arasındaki farkı akım adlarından daha açık kılar.",
+  "bigIdea": "Bir ayrıntının anlamını sınamak için cümledeki yerini, başka bir sözcükle ilişkisini ve çağrıştırdığı değerleri ayrı ayrı incele. Aynı metinden farklı sorulara yanıt alabilirsin.",
   "story": [
-    "Şklovski’nin 1917 tarihli sanat yazısı, alışkanlığın algıyı nasıl kısalttığına ve sanatın algıyı nasıl uzatabildiğine odaklanır. Yeni Eleştiri içindeki Cleanth Brooks ise şiirde ironi, gerilim ve parçaların bütün içindeki ilişkisini izler. Aynı ayrıntıya baksalar da sordukları sorular ayrıdır.",
-    "Saussure’ün gösteren ve gösterilen ayrımı, dil göstergesinin ses imgesi ile kavram arasındaki ilişkiyi düşündürür. ‘Saat’ sözcüğü, gösterilen kavram ve meydandaki somut nesne üç ayrı çözümleme düzeyidir. İlişkisel değer, bir göstergenin başka göstergelerden ayrıldığı yerde belirginleşir.",
-    "Barthes’ın kültürel gösterge yorumlarında sıradan biçimler tarihsel değerler taşır. Bir düzen vaadinin ‘doğal’ görünmesi bir kültürün o vaadi nasıl sunduğu ile ilişkilidir. Metin incelemesinde hem göstergeyi hem de onu bu şekilde okuyabilmemizi sağlayan başka işaretleri göster."
+    "Bir gazetenin yerel haberler sayfasını hazırlıyorsun. İlk cümlede belediye meydana bir saat asıyor. Son cümlede artık kimsenin geç kalmayacağını duyuruyor. Arada eski bir alışkanlığı anlatan tek cümle var. Yer daralınca onu siler miydin?",
+    "Silmeden bir kez oku. “Eski saatin altına her sabah bir tas su bırakılırdı.” Kimin bıraktığını, suyun kime gittiğini bilmiyorsun. Yine de meydanı artık iki ayrı düzenle düşünebilirsin. Biri kadrandaki dakikalar, öteki sabahları tekrarlanan bir iş.",
+    "Animasyon açılıştan sonraki sabahı da gösteriyor. Öyküyü yeniden oku ve o görüntünün kaynağını ara. Tası kaldırmak da doldurmak da öykü bittikten sonra bizim verdiğimiz bir karar. Hangi okumada bu ayrımı özellikle belirtmek istersin?"
   ],
   "core": [
     {
-      "heading": "Rus biçimciliği",
-      "body": "Şklovski’nin alışılanı yadırgatma düşüncesiyle bakınca, saatin altındaki su gündelik zaman ölçümünü tuhaflaştıran bir yazınsal tertiptir. Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar."
+      "heading": "Yadırgatma ve su tası",
+      "body": "Şklovski’nin yadırgatma düşüncesini denemek için ilk cümleden son cümleye atla. Bir saat ile dakiklik vaadi birbirine kolayca bağlanıyor. Aradaki tas, alışılmış bağlantıyı geciktiriyor. Meydanın sakinleri için çok sıradan bir davranış okurun dikkatini yeniden uyandırabilir."
     },
     {
-      "heading": "Yeni Eleştiri",
-      "body": "Yakın okuma, kesin duyurunun su ritüelinin belirsiz anlamıyla kurduğu gerilime bakar. Eserin kendi içindeki ironi ve bağları izler. Herkesi kapsayan ‘kimse’ ile her sabah tekrarlanan tek yerel davranışı karşılaştır. Olayın anlamı, ölçüm vaadi ile eski zaman alışkanlığının ilişkisine dayanır."
+      "heading": "Yakın okuma ve iki zaman",
+      "body": "Yeni Eleştiri açısından “her sabah” ile “artık” ifadelerini birlikte oku. Biri geçmişte yinelenen bir işi, diğeri geleceğe dönük bir vaadi kuruyor. Geleceğin kesinliğini ilan eden anlatıda eski alışkanlığın akıbeti belirsiz kalıyor. Gerilimi bu iki sözle gösterebilirsin."
     },
     {
-      "heading": "Yapısalcılık · Saussure",
-      "body": "Saat, metindeki yeni/eski ve resmî/gündelik ayrımlarında bir konum kazanır. Yapısalcı okuma tek ayrıntıdan onun içinde anlam kazandığı ilişki ağına geçer. Eski saat, yeni saatle karşıtlık içinde işaretlenir. Her iki saat de zamanla ilgili olsa da anlatıda farklı düzen ve değerleri çağırır."
+      "heading": "Gösteren, gösterilen ve nesne",
+      "body": "Saussure’ün ayrımında “saat” sözcüğünün zihindeki ses imgesi gösteren, çağırdığı kavram gösterilendir. Meydana asılan belirli saat ise sözünü ettiğimiz nesnedir. Bir de metin içindeki ilişkiye bak. “Eski” sıfatı, ilk cümlede asılan saati “yeni” diye okumamıza yardım eder."
     },
     {
-      "heading": "Göstergebilim · Barthes",
-      "body": "Saat ve hoparlör birlikte kamusal düzenin göstergeleri gibi işleyebilir. Barthes’ın çözümlemeleri, doğal görünen anlamların kültürel kodlarla kurulduğunu düşündürür. Açılış, araç ve kesin slogan birlikte bir ilerleme anlatısını örgütler. Saati bir ölçüm aracı olarak tanımakla ona bağlanan toplumsal değeri ayrı yaz."
+      "heading": "Bir araç nasıl vaat taşır?",
+      "body": "Saat, zamanı ölçmeye yarar. Açılış töreni ve hoparlörle duyurulan kesin vaat, onu kamusal düzenin simgesi gibi gösterebilir. Barthes’ın gündelik göstergelere yönelttiği soruyu burada dene. “Saat asılırsa kimse gecikmez” düşüncesini hangi sunuş biçimi inandırıcı kılıyor?"
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Rus biçimciliği",
-        "predict": "Eski saatin altındaki su tasını okumadan geçebilir miydin? Hangi iki nesnenin yan yana gelişi seni duraksatır?",
-        "do": "Atölyede ‘Rus biçimciliği’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar.",
-        "explain": "Şklovski’nin alışılanı yadırgatma düşüncesiyle bakınca, saatin altındaki su gündelik zaman ölçümünü tuhaflaştıran bir yazınsal tertiptir. Su bırakma meydanın gündelik uygulaması olabilir. Yadırgatma, olayın insanlar için garip olmasını gerektirmez, okumanın nasıl düzenlendiğini açıklar."
+        "predict": "Haberin ortasından hangi ayrıntıyı çıkarırsan açılış daha hızlı okunur?",
+        "do": "Rus biçimciliğini seç. Ortadaki cümleyi atlayarak oku. Sonra tası geri getirip duraksadığın yeri bul.",
+        "observe": "İlk ve son cümle saati dakiklikle bağlıyor. Su tası araya başka bir gündelik iş katıyor.",
+        "explain": "Yadırgatmayı göstermek için suyun tuhaf olduğunu iddia etmen gerekmez. Haber akışını nerede yavaşlattığını gösterebilirsin."
       },
       {
         "title": "Yeni Eleştiri",
-        "predict": "‘Kimse’ sözcüğünü içeren açılış vaadiyle ‘her sabah’ tekrarlanan davranış arasında nasıl bir gerilim bekliyorsun?",
-        "do": "Atölyede ‘Yeni Eleştiri’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Herkesi kapsayan ‘kimse’ ile her sabah tekrarlanan tek yerel davranışı karşılaştır. Olayın anlamı, ölçüm vaadi ile eski zaman alışkanlığının ilişkisine dayanır.",
-        "explain": "Yakın okuma, kesin duyurunun su ritüelinin belirsiz anlamıyla kurduğu gerilime bakar. Eserin kendi içindeki ironi ve bağları izler. Yazarın mektubuna başvurmak başka bir soru açabilir. Bu okuma önce metin içindeki bağları sınar."
+        "predict": "“Kimse” yerine “daha az kişi” dense vaadin tonu değişir mi?",
+        "do": "Yeni Eleştiri okumasında son sözü “Artık daha az kişi geç kalacak” biçiminde tekrarla.",
+        "observe": "İkinci cümlede gecikenler hâlâ var. İlk vaatte istisnaya yer yok.",
+        "explain": "“Kimse” sözü kesinliği büyütür. Gerçekleştiği henüz gösterilmeyen böyle büyük bir vaadi ironik de okuyabilirsin."
       },
       {
         "title": "Yapısalcılık · Saussure",
-        "predict": "Eski saat kaldırılıp yerine yenisi konduğunda meydandaki hangi karşıtlığın anlam kazanacağını düşünüyorsun?",
-        "do": "Atölyede ‘Yapısalcılık · Saussure’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Eski saat, yeni saatle karşıtlık içinde işaretlenir. Her iki saat de zamanla ilgili olsa da anlatıda farklı düzen ve değerleri çağırır.",
-        "explain": "Saat, metindeki yeni/eski ve resmî/gündelik ayrımlarında bir konum kazanır. Yapısalcı okuma tek ayrıntıdan onun içinde anlam kazandığı ilişki ağına geçer. Saussure’ün dil göstergesi kuramı bir roman çözümlemesinin tümünü vermez. Geçişi yapmak için metinde tekrarlanan ilişkileri göstermek gerekir."
+        "predict": "İlk saatin yeni olduğunu hangi sözcükten çıkarıyorsun?",
+        "do": "Yapısalcılık okumasında “eski” sıfatını sil ve paragrafta iki ayrı saat gördüğün yeri yeniden bul.",
+        "observe": "Sıfatı silince aynı saatin altından da söz ediliyor olabilir.",
+        "explain": "Yeni sözcüğü ilk cümlede yer almıyor. İki saatin karşıtlığı, sonraki cümlede seçilen sıfatla kuruluyor."
       }
-    ]
+    ],
+    "intro": "Aynı üç cümlede menüden okuma biçimini değiştir. Her seferinde vurgulanan sözün yerine daha sıradan bir söz koy. Yorumunun hangi bölümünü yeniden yazman gerektiğini belirt."
   },
   "wow": [
     {
-      "title": "Rus biçimciliği",
-      "body": "Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar. Su bırakma meydanın gündelik uygulaması olabilir. Yadırgatma, olayın insanlar için garip olmasını gerektirmez, okumanın nasıl düzenlendiğini açıklar."
+      "title": "Özne saklanınca",
+      "body": "“Bir tas su bırakılırdı” sözünü “Fırıncı su bırakırdı” diye değiştir. Bilmediğin bir kişiye ad verdin. Artık kaybolabilecek şey bir meydan alışkanlığı kadar belirli birinin sabah işi."
     },
     {
-      "title": "Yeni Eleştiri",
-      "body": "Herkesi kapsayan ‘kimse’ ile her sabah tekrarlanan tek yerel davranışı karşılaştır. Olayın anlamı, ölçüm vaadi ile eski zaman alışkanlığının ilişkisine dayanır. Yazarın mektubuna başvurmak başka bir soru açabilir. Bu okuma önce metin içindeki bağları sınar."
+      "title": "“Artık” sözcüğünü çıkar",
+      "body": "“Kimse geç kalmayacak” da geleceğe ilişkin güçlü bir söz. “Artık” eklendiğinde öncesiyle sonrası arasında bir eşik duyarsın. Yeni saatin bir şeyleri düzelttiği izlenimi buradan güç alır."
     },
     {
-      "title": "Yapısalcılık · Saussure",
-      "body": "Eski saat, yeni saatle karşıtlık içinde işaretlenir. Her iki saat de zamanla ilgili olsa da anlatıda farklı düzen ve değerleri çağırır. Saussure’ün dil göstergesi kuramı bir roman çözümlemesinin tümünü vermez. Geçişi yapmak için metinde tekrarlanan ilişkileri göstermek gerekir."
+      "title": "Hoparlörü bir fısıltıyla değiştir",
+      "body": "Aynı vaadi saatçinin çırağı bir arkadaşına fısıldasın. Sözler yerinde kaldı. Onları kamusal bir güvence gibi duymanda sesin kaynağının ne kadar payı olduğunu şimdi tartabilirsin."
     }
   ],
   "worked": {
-    "title": "Rus biçimciliği",
-    "prompt": "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak. Saatin altında duran su tasını metinden çıkarsan meydanın açılışı sana nasıl görünürdü?",
+    "title": "Yarın da su olacak mı?",
+    "prompt": "“Eski saatin altına her sabah bir tas su bırakılırdı.” Bu cümleye dayanarak açılıştan sonraki gün de su bırakıldığını yazabilir misin?",
     "steps": [
-      "Açılışı önce su tasının geçtiği cümleyle, sonra o cümleyi atlayarak oku.",
-      "Saat ile tas normalde aynı görev alanına ait değildir. Metnin bu ikisini gerekçesiz yan yana getirmesi okurun ayrıntıya dönüp bakmasını sağlar.",
-      "Su bırakma meydanın gündelik uygulaması olabilir. Yadırgatma, olayın insanlar için garip olmasını gerektirmez, okumanın nasıl düzenlendiğini açıklar."
+      "“Her sabah” tekrarın sıklığını, “bırakılırdı” tekrarın geçmişteki yerini gösterir.",
+      "Son cümledeki gelecek zamanı bul. “Geç kalmayacak” sözü suyla ilgili bir vaat içeriyor mu?",
+      "İki görüntüyü sırayla düşün. Öyküde bunlardan birini olanaksız kılan bir cümle ara."
     ],
-    "result": "Meydandaki saat ve “geç kalmayacak” anonsu, zamanı herkes için aynı biçimde ölçüyor. Altına her sabah bırakılan su tası bu alışılmış ilişkiyi kesintiye uğratıyor. Tası çıkarınca açılış sıradan bir hizmet duyurusu gibi okunabiliyor."
+    "result": "İki devam da mümkün. Yarın su bırakılacağını yazarsan öyküye bir sahne eklemiş olursun. Bunu okur olarak kurduğun bir olasılık diye belirt."
   },
   "misconceptions": [
     {
@@ -127,34 +128,34 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   },
   "quiz": [
     {
-      "question": "Su tasının bilinen bir davranışı tuhaf göstermesi hangi soruyla ilgilidir?",
+      "question": "Bir ayrıntının alışılmış anlatım akışını yavaşlatmasını hangi kavramla inceleyebilirsin?",
       "options": [
         "Yadırgatma",
-        "Yayın sözleşmesi",
-        "Bilet fiyatı"
+        "Gösterilen",
+        "Anlatıcı değişimi"
       ],
       "answer": 0,
-      "explanation": "Rus biçimciliği bu tür tertiplerin algıyı nasıl yenilediğiyle ilgilenir."
+      "explanation": "Yadırgatma, su tası örneğinde olduğu gibi alışılmış bir bağlantıyı geciktirip dikkati tazeleyebilir."
     },
     {
-      "question": "Saat sözcüğünün kavramsal yönü nedir?",
+      "question": "“Saat” sözcüğünün gösterileni hangisidir?",
       "options": [
-        "Gösteren",
-        "Gösterilen",
-        "Yazar"
+        "Ses imgesi",
+        "Zihinde çağrılan kavram",
+        "Meydana asılan tekil nesne"
       ],
       "answer": 1,
-      "explanation": "Gösterilen, bir göstergeyi oluşturan kavram yönüdür."
+      "explanation": "Gösterilen kavramdır. Ses imgesi gösterendir. Meydana asılan saat ise belirli bir nesnedir."
     },
     {
-      "question": "Açılışın ilerleme işaretine dönüşmesinde ne aranır?",
+      "question": "Hangi ayrıntı yeni saatin herkese düzen getireceği yorumunu doğrudan destekler?",
       "options": [
-        "Tek bir kelimenin evrensel anlamı",
-        "Kâğıdın rengi",
-        "Birlikte çalışan kültürel işaretler"
+        "Tasın eski saatin altında oluşu",
+        "Suyun her sabah bırakılması",
+        "“Artık kimse geç kalmayacak” duyurusu"
       ],
       "answer": 2,
-      "explanation": "Slogan, ses aygıtı ve açılışın birlikteliği kültürel bir kodu akla getirir."
+      "explanation": "Duyurudaki “kimse” sözü vaadi herkes için geçerli kılar."
     }
   ],
   "reasoning": [
@@ -204,5 +205,17 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
       "note": "Gündelik kültürel biçimlerin işaret olarak okunmasına birincil kaynak."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Tas bırakılıyor": {
+      "at": 872,
+      "question": "Tastaki halkalar hangi sabahı gösteriyor? Öykü o sabahı gerçekten anlatmış mıydı?",
+      "description": "Yeni saatin altında suya düşen damlanın halkaları yayılıyor."
+    },
+    "Tas kaldırılıyor": {
+      "at": 723,
+      "question": "Tas uzaklaşırken hangi ayrıntı yerinde kaldı? Başka bir köşeye su bırakılmış olabilir mi?",
+      "description": "Yeni saat yerinde duruyor. Tas sağa doğru taşınıyor."
+    }
+  }
 };

@@ -5,90 +5,90 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Aynı kapı sahnesini tragedya, Shakespeare, Ibsen, Çehov, epik tiyatro ve absürt tiyatro kararlarıyla yeniden sahnele.",
-  "hook": "Bir kapı yüzümüze kapandığında neye tepki veririz? Eylemin sonucuna, dekorun sesine, oyuncunun susmasına ya da bir levhanın sorusuna mı?",
-  "predict": "Tanıma anını yorumlarken bekçinin sözüne hangi bedensel ipucunu ekleyebileceksin?",
+  "tagline": "Bir mührü kır, bir anahtarı oyuncunun elinde tut. Aynı sözleri iki kez sahneleyip seyircinin neyi ne zaman öğrendiğini karşılaştır.",
+  "hook": "Oyuncu “Kapıyı kapatan benmişim” diyor. Sonra elinden bir anahtar düşüyor. Sahneyi bir saniye erken bitirsen seyirci hangi bilgiyi yine edinir, hangi duyguyu yorumlamakta zorlanır?",
+  "predict": "Giden kişinin geçmişte yaptığını anladığı anı hangi sözle, hangi hareketle açıklayabileceksin?",
   "transfer": {
     "prompt": "Oyuncu “Geç kalmadın” derken duvardaki saati seyirciye çeviriyor. Aynı cümleyi saatin üstünü örterek söylese sahnedeki ilişki nasıl değişebilir?",
     "answer": "Saati göstermek seyirciyi gecikmeye tanık eder ve söze sitem katabilir. Saati örtmekse karşısındakini mahcup olmaktan koruma çabası gibi okunabilir. Bu iki yorumu sınamak için diğer oyuncunun bakışını ve yanıt vermeden önceki duraksamasını izle."
   },
-  "bigIdea": "Sahneleme, yazılı sözü eyleme, mekâna, zamana ve seyirciyle kurulan ilişkiye dönüştürür.",
+  "bigIdea": "Sahnede bir olayı öğrenmekle o olayın kişideki etkisini görmek farklı anlara denk gelebilir. Repliği, hareketi ve sesi sırayla değiştirerek yorumunun neye dayandığını bulabilirsin.",
   "story": [
-    "Aristoteles’in Poetika’sında tragedyanın eylem düzeni, olayların birbirini nasıl gerektirdiğini izlemeyi sağlar. Shakespeare’de seyircinin bildiğini kişilerden gizlemek veya yalnız bir konuşmayı seyirciye açmak, sahnenin etik ve duygusal gerilimini başka yollardan kurar.",
-    "Ibsen’in ev içi çatışmasında ekonomik yükümlülük ve toplumsal yetki, eşyaların ve belgelerin küçük hareketlerinde görünür. Çehov’da bir boş bekleyiş veya sahne dışı ses, gündelik sözün karşılayamadığı zaman değişimine işaret edebilir. Bir nesnenin anlamını onu oynayan beden hareketleriyle birlikte izle.",
-    "Brecht’in epik tiyatrosu levha ve anlatıcı gibi yöntemlerle toplumsal koşulların anlaşılmasına yer açabilir. Absürt başlığı altında tartışılan oyunlar tekrar, bekleme ve çözülemeyen iletişimle çalışabilir. Bu iki çizgi sahne alışkanlıklarını zorlar ve amaçlarını ayrı biçimde kurar."
+    "Prova salonunda ışıkları kapat. Önce yalnız sesleri dinlediğini düşün. Bekçi “Bu mühür senindi” diyor. Karşısındaki “Kapıyı kapatan benmişim” diye yanıtlıyor. Şimdi görüntüyü geri getir. İki kişi arasındaki bilgi alışverişine ne ekleniyor?",
+    "İlk provada anahtar yere çarpıyor. İkinci provada oyuncu onu elinde tutuyor. İlkine şaşkınlık, ikincisine soğukkanlılık demek kolay. Ya ilk oyuncunun eli zaten titriyorsa? Ya ikinci oyuncu elindekini sıkıca kavrayarak korkusunu gizliyorsa?",
+    "Seyirciye vereceğin bir sonraki ipucunu seç. Oyuncu kapıya mı, bekçiye mi bakacak? Bakışını bekçiye çevirdiğinde geçmişini öğrenen birinin, karşısındaki kişinin ne zamandır bunu bildiğini merak ettiğini düşünebilirsin. Bunu bir yönetmen kararı olarak yaz."
   ],
   "core": [
     {
-      "heading": "Aristoteles · Eylem ve tanıma",
-      "body": "Poetika’da olay örgüsü eylemlerin neden ve sonuç ilişkisini taşır. Tanıma, bilgisizlikten bilgiye geçiştir. Bu geçiş önceki eylemlerin anlamını değiştirebilir. Kırılan mühür ile kimin kapıyı kapattığının öğrenilmesi arasında sahnede izlenebilen bir neden vardır. Anahtarın düşmesi yeni bilginin bedensel sonucudur."
+      "heading": "Tanıma anını bulmak",
+      "body": "Aristoteles’in tanıma kavramı, kişinin bilmediği bir şeyi öğrenmesiyle ilgilidir. Örnekte mühür bir eşyayı geçmişe bağlar. Kişinin kapıyı kimin kapattığını anladığını kendi sözünden öğrenirsin. Bu bilgiden sonra kapıyı açma kararının hangi yeni anlamı taşıyacağını sor."
     },
     {
-      "heading": "Shakespeare · Kamusal söz ve yalnız ses",
-      "body": "Yalnız konuşma, kararın geçici veya çatışmalı yanını seyirciye açabilir. Hamlet, oyun içinde oyun gibi başka yollarla da kimin ne bildiğini düzenler. Bekçinin çıkışı ve seyirciye dönme, yanıtı sahne içindeki konuşma arkadaşından ayırır. Soru, tek bir düşünceyi ilan etmek yerine kararsızlığı uzatır."
+      "heading": "Seyircinin bildiği",
+      "body": "Sahnede bekçi varken susan birinin o çıktıktan sonra seyirciye döndüğünü düşün. Soruyu bekçi duymayacak. Seyirci ile sahnedeki öteki kişi arasında bir bilgi farkı doğar. Tek başına konuşmayı yorumlarken sesin kime ulaştığını da hesaba kat."
     },
     {
-      "heading": "Ibsen · Nesne ve toplumsal çatışma",
-      "body": "A Doll’s House’ta evin içindeki nesneler bir ilişkinin dışında işleyen borç, yetki ve toplumsal beklentilerle çatışabilir. Kapı eylemi evin düzenini görünür kılar. Senet ile anahtar aynı masada görüldüğünde sözleşme ile evdeki hareket alanı birlikte düşünülür. Kapının sesi kararı fiziksel olarak tamamlar."
+      "heading": "Bir nesne ne zaman çatışma yaratır?",
+      "body": "Masaya bir borç senedi koy. İmza tartışmalıysa kapıyı çekip gitmek, birinin üstüne kalabilecek borçla ilişki kazanır. İmzanın kime ait olduğunu seyirciye önce ya da sonra göstermeyi dene. Aynı çıkış hareketi nasıl değişti?"
     },
     {
-      "heading": "Çehov · Alt metin ve sahne dışı ses",
-      "body": "Gündelik cümle ile sahne dışındaki değişim arasındaki fark, konuşulmayan bir durumun ağırlığını arttırır. Çehov’un Vişne Bahçesi ayrılanların bıraktığı mekâna dikkat çeker. Testere ve hareketsiz fincan iki ayrı düzlem kurar. Birincisi dışarıdaki değişimi işitir, ikincisi kişinin yanıt vermeyişini gösterir."
+      "heading": "Alt metni dinlemek",
+      "body": "“Çay soğudu” diyen kişiye yanıt gelmez. Uzakta bir testere çalışır. İkinci kişi fincanı kaldırmaz. Gündelik konuşmanın altındaki kaygıyı böyle bir susuşa dayandırabilirsin. Sesin neyi kestiğini bilmeden kaygının nedenini kesinleştirme."
     },
     {
-      "heading": "Brecht · Epik tiyatro",
-      "body": "Levha, oyuncunun rolden çıkışı ve sahnenin parçalanması, olayın değiştirilebilir toplumsal koşullarını görünür kılabilir. Brecht seyircinin bu koşulları yargılayabilmesini önemser. Levha tek olay yerine bir süre verir. Ardından oyuncu karakterin durumu hakkında doğrudan bir soru açarak seyircinin bakışını değiştirir."
+      "heading": "Bekleyişi kim düzenliyor?",
+      "body": "Levha mahalledeki insanların üç yıldır beklediğini söylerse tek kapıdaki soruna kamusal bir geçmiş eklenir. Absürt tiyatro örneğinde aynı soru ve sessizlik yinelenir. Birinde bekleyişin sorumlusunu, diğerinde neden hiçbir şeyin ilerlemediğini sorabilirsin."
     }
   ],
   "lab": {
-    "intro": "<a href='#tren-sesi-atolyesi'>Tren sesi repliğin neresine girmeli?</a> Sahneleme kararını ve yönetmen notunu kaydet. Aynı sözü iki ayrı sırayla prova et.",
+    "intro": "Önce mühür sahnesinde iki repliği oku. Sonra <a href=\"#tren-sesi-atolyesi\">tren sesinin yerini seçip yönetmen notunu kaydet</a>. Bu kez seyircinin ne zaman şüpheye düştüğünü izle.",
     "experiments": [
       {
         "title": "Aristoteles · Eylem ve tanıma",
-        "predict": "Kırık mührü gören kişinin kapıyı kimin kapattığını öğrendiğini hangi hareketinden anlayabilirsin?",
-        "do": "Atölyede ‘Aristoteles · Eylem ve tanıma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Kırılan mühür ile kimin kapıyı kapattığının öğrenilmesi arasında sahnede izlenebilen bir neden vardır. Anahtarın düşmesi yeni bilginin bedensel sonucudur.",
-        "explain": "Poetika’da olay örgüsü eylemlerin neden ve sonuç ilişkisini taşır. Tanıma, bilgisizlikten bilgiye geçiştir. Bu geçiş önceki eylemlerin anlamını değiştirebilir. Her şaşırma tanıma değildir. Bilginin olay örgüsünü ve kişinin ilişkilerini nasıl değiştirdiğine bak."
+        "predict": "Kişinin kendi payını fark ettiğini hangi sözcükte duyarsın?",
+        "do": "Aristoteles okumasında son yönergeyi elinle kapat. İki repliği oku, ardından yönergeyi aç.",
+        "observe": "Bekçi mührün sahibini, “benmişim” sözü kapıyı kapatanı bildiriyor.",
+        "explain": "Düşüşü silince tanıma hâlâ anlaşılır. Hareketin hangi duygu yorumunu desteklediğini ayrıca yaz."
       },
       {
         "title": "Shakespeare · Kamusal söz ve yalnız ses",
-        "predict": "Bekçi sahneden çıkınca konuşan kişinin sorusu artık kime yöneliyor olabilir? Bir sahne hareketi öner.",
-        "do": "Atölyede ‘Shakespeare · Kamusal söz ve yalnız ses’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Bekçinin çıkışı ve seyirciye dönme, yanıtı sahne içindeki konuşma arkadaşından ayırır. Soru, tek bir düşünceyi ilan etmek yerine kararsızlığı uzatır.",
-        "explain": "Yalnız konuşma, kararın geçici veya çatışmalı yanını seyirciye açabilir. Hamlet, oyun içinde oyun gibi başka yollarla da kimin ne bildiğini düzenler. Yalnız konuşma her zaman karakterin kendine tamamen saydam olduğunu göstermez. Sözün tonunu ve önceki eylemleri karşılaştır."
+        "predict": "Bekçi sahnede kalsaydı aynı soru kime yönelirdi?",
+        "do": "Shakespeare okumasını seç. Bekçinin çıkışını önce uygula, sonra o sahnedeyken aynı soruyu tekrarla.",
+        "observe": "İlkinde soruyu yalnız seyirci işitiyor. İkinci provada bekçi de olası bir muhatap.",
+        "explain": "Yanıt bekleme biçimi değişiyor. Bir iç hesaplaşmayı, bekçiye yöneltilen bir itiraz gibi de sahneleyebilirsin."
       },
       {
         "title": "Ibsen · Nesne ve toplumsal çatışma",
-        "predict": "Senetle evin anahtarını aynı masaya koyan bir sahne, kişinin vereceği karara nasıl bir anlam yükleyebilir?",
-        "do": "Atölyede ‘Ibsen · Nesne ve toplumsal çatışma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Senet ile anahtar aynı masada görüldüğünde sözleşme ile evdeki hareket alanı birlikte düşünülür. Kapının sesi kararı fiziksel olarak tamamlar.",
-        "explain": "A Doll’s House’ta evin içindeki nesneler bir ilişkinin dışında işleyen borç, yetki ve toplumsal beklentilerle çatışabilir. Kapı eylemi evin düzenini görünür kılar. Bu sahne Ibsen’den alıntı değildir. Kapanan kapıyı tek başına tarihsel cinsiyet ve hukuk koşulları hakkında kanıt olarak kullanma."
+        "predict": "Borç senedi görünmezse kapının kapanmasını nasıl yorumlarsın?",
+        "do": "Ibsen okumasında imzayı gizle. Oyuncuyu kapıdan çıkar. Aynı hareketi bu kez senedi öne alarak düşün.",
+        "observe": "Kapı iki kez de kapanıyor. Tartışmalı imza, gidenin geride bıraktığı olası yükü görünür kılıyor.",
+        "explain": "Senedin kime ait olduğunu ve çıkışla bağını öğrenmeden kişiyi borçtan kaçmakla suçlayamazsın."
       }
     ]
   },
   "wow": [
     {
-      "title": "Aristoteles · Eylem ve tanıma",
-      "body": "Kırılan mühür ile kimin kapıyı kapattığının öğrenilmesi arasında sahnede izlenebilen bir neden vardır. Anahtarın düşmesi yeni bilginin bedensel sonucudur. Her şaşırma tanıma değildir. Bilginin olay örgüsünü ve kişinin ilişkilerini nasıl değiştirdiğine bak."
+      "title": "Bir sessizlik ikiye bölünür",
+      "body": "“Çay soğudu.” Testere sesini cümlenin hemen arkasına koy, sonra beş saniye beklet. İkinci provada ses gelene kadar beklediğin yanıtı ilkinde de bekledin mi?"
     },
     {
-      "title": "Shakespeare · Kamusal söz ve yalnız ses",
-      "body": "Bekçinin çıkışı ve seyirciye dönme, yanıtı sahne içindeki konuşma arkadaşından ayırır. Soru, tek bir düşünceyi ilan etmek yerine kararsızlığı uzatır. Yalnız konuşma her zaman karakterin kendine tamamen saydam olduğunu göstermez. Sözün tonunu ve önceki eylemleri karşılaştır."
+      "title": "Kapı açıkken kimse geçmiyor",
+      "body": "Bir kapının açık olduğunu öğrenmek genellikle bir engeli kaldırır. Aynı soruyu bir kez daha duyunca dikkatin kilitten oyuncunun neden kıpırdamadığına kayabilir."
     },
     {
-      "title": "Ibsen · Nesne ve toplumsal çatışma",
-      "body": "Senet ile anahtar aynı masada görüldüğünde sözleşme ile evdeki hareket alanı birlikte düşünülür. Kapının sesi kararı fiziksel olarak tamamlar. Bu sahne Ibsen’den alıntı değildir. Kapanan kapıyı tek başına tarihsel cinsiyet ve hukuk koşulları hakkında kanıt olarak kullanma."
+      "title": "Levha sahneyi geriye götürür",
+      "body": "Oyuncu birkaç saniyedir bekliyor. Levhadaki “üç yıldır” ifadesiyle seyirci aynı anda çok daha uzun bir bekleyişi düşünmeye başlıyor. Sahne değişmeden zaman ölçeği değişti."
     }
   ],
   "worked": {
-    "title": "Aristoteles · Eylem ve tanıma",
-    "prompt": "[Mühür kırılır.] Bekçi: Bu mühür senindi. Giden kişi: Kapıyı kapatan benmişim. [Anahtar elinden düşer.] Kişi neyi hangi anda öğreniyor? Öne sürdüğün anı bir replik ve bir hareketle destekle.",
+    "title": "İki provada bir tren",
+    "prompt": "Deniz “Daha vaktimiz var” diyor. Hızlanıp uzaklaşan tren sesini nereye koyarsan seyirci bu söze ilk anda kuşkuyla bakabilir?",
     "steps": [
-      "Atölyede ‘Aristoteles · Eylem ve tanıma’ seçeneğini aç ve vurguyu belirle.",
-      "Kırılan mühür ile kimin kapıyı kapattığının öğrenilmesi arasında sahnede izlenebilen bir neden vardır. Anahtarın düşmesi yeni bilginin bedensel sonucudur.",
-      "Her şaşırma tanıma değildir. Bilginin olay örgüsünü ve kişinin ilişkilerini nasıl değiştirdiğine bak."
+      "Önce treni duyur. Seyirci uzaklaşan sesi işittikten sonra Deniz’in güven veren sözünü duysun.",
+      "Sırayı değiştir. Önce replikle bir beklenti kur, sonra tren sesiyle onu sars.",
+      "İki provada da Ece’nin valizi dizlerine aldığı anı koru. Davranışını hangi ipucuyla ilişkilendirdiğini yaz."
     ],
-    "result": "“Kapıyı kapatan benmişim” sözü, kişinin mühürdeki izi kendi eylemiyle ilişkilendirdiği andır. Ardından düşen anahtar bu fark edişi sahnede görünür kılar. Anahtar tek başına görülseydi düşmesinin nedenini bilemezdik."
+    "result": "Önce ses gelirse seyirci daha ilk sözcükte kuşkulanabilir. Önce söz gelirse kuşku sonradan doğabilir. Deniz’in yalan söylediğine karar vermek için onun da treni duyduğunu bilmek gerekir."
   },
   "misconceptions": [
     {
@@ -132,34 +132,34 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   },
   "quiz": [
     {
-      "question": "Mühürle öğrenilen bilgi önceki eylemi yeniden anlamlandırırsa hangi kavram uygundur?",
+      "question": "Kişinin kapıyı kimin kapattığını o anda öğrenmesine ne ad verilir?",
       "options": [
         "Tanıma",
-        "Redif",
-        "Serbest nazım"
+        "Sahne yönergesi",
+        "Alt metin"
       ],
       "answer": 0,
-      "explanation": "Tanıma, bir karar bağlamını değiştiren bilgiyi eylemin içine katar."
+      "explanation": "“Benmişim” sözü, tanıma anını, yani kişinin geçmişteki payını öğrenmesini işitilir kılar."
     },
     {
-      "question": "Çehov örneğinde konuşmadaki boşluk hangi ayrıntıyla çalışır?",
+      "question": "“Çay soğudu” sözünden sonraki susuşa hangi işitsel ayrıntı eşlik ediyor?",
       "options": [
-        "Sahne dışındaki testere sesi",
-        "Yazarın kitabındaki önsöz",
-        "Bir sayı dizisi"
+        "Uzakta çalışan testere",
+        "Anahtarın düşmesi",
+        "Uzaklaşan tren"
       ],
       "answer": 0,
-      "explanation": "Ses uzaktaki değişimi görünür kılmadan duyurur ve fincanı kaldırmama eylemiyle eşleşir."
+      "explanation": "Uzakta çalışan testereyi duyarız. İkinci kişinin fincanı kaldırmaması susuşa görsel bir karşılık verir."
     },
     {
-      "question": "Epik örnekte levha ne katıyor?",
+      "question": "Levha seyircinin hangi bilgiyi edinmesini sağlıyor?",
       "options": [
-        "Olayı bütünle ilgisiz kılıyor",
-        "Bekleyişin toplumsal ve zamansal ölçeğini",
-        "Kıyının ışık miktarını"
+        "Kapının neden kapalı kaldığını",
+        "Mahallenin ne kadar süredir beklediğini",
+        "Bekçinin kime hizmet ettiğini"
       ],
       "answer": 1,
-      "explanation": "Üç yıllık bekleme tek kişinin kapı hareketini daha geniş koşullara bağlar."
+      "explanation": "“Üç yıldır” sözü mahallenin bekleyiş süresini verir. Bekçinin kime hizmet ettiği seyirciye yöneltilen sorudur."
     }
   ],
   "next": [
@@ -201,5 +201,17 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
       "note": "Yayınevi, epik tiyatroya ilişkin birincil metinler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Anahtar düşer": {
+      "at": 862,
+      "question": "Anahtar yere değmeden önce kapıyı kimin kapattığını biliyor musun? Hangi sözü hatırlıyorsun?",
+      "description": "Mühür ikiye ayrıldı. Parmaklar açıldı ve anahtar havada."
+    },
+    "Anahtar elde kalır": {
+      "at": 797,
+      "question": "Parmaklar açılmadığında kişinin ne öğrendiğini hangi replikten çıkarabiliyorsun?",
+      "description": "Sahne ışığı elin üzerinde. Oyuncu iki replikten sonra da anahtarı tutuyor."
+    }
+  }
 };

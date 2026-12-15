@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["siir-cozumleme"] = {
   "slug": "siir-cozumleme",
-  "predict": "Rüzgârın camdaki hareketi ilk dizedeki “dilimde” sözcüğüyle nasıl bir bağ kuracak?",
+  "predict": "İkinci dizede seçtiğin sözcük kaç hece sürecek? İlk dizedeki “dilimde” sözüyle nasıl bir bağ kuracak?",
   "transfer": {
     "prompt": "“Sazlıkta su sustu” dizesini “Sazlıkta su durdu” diye değiştir. İlk dizedeki hangi ses ve anlam ilişkisi zayıfladı?",
     "answer": "“Sustu” sözcüğündeki iki s sesi, “sazlıkta” ve “su” ile başlayan hışırtıyı sürdürür. Dize sessizliği anlatırken o hışırtıyı sana duyurur. “Durdu” ise dikkatini sudan gelen sesten suyun hareketine çeker."
@@ -10,91 +10,94 @@ window.ACELYA_DIGEST["siir-cozumleme"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Özgün kısa dizelerde imgeyi, ünlü ve ünsüz tekrarını, durakları, hece sayısını ve uyağı ayrı ayrı işit ve yorumla.",
-  "hook": "İki dize aynı hece sayısına sahip olduğu hâlde başka hızda okunabilir. Farkı bir virgül, ses tekrarı veya dize sonu nasıl yaratır?",
-  "bigIdea": "Şiir çözümlemesi dizedeki ses, durak, imge ve anlam ilişkilerini sayılabilir veya gösterilebilir ayrıntılarla kurar.",
+  "tagline": "“Camı yalayan rüzgâr” dizesinde bir sözcüğü değiştir. Diline gelen tuzla camdaki hareket arasındaki bağı, ses tekrarını ve ritmi birlikte dinle.",
+  "hook": "“Dilimde bir tuz kıyısı” dizesini yavaşça söyle. Sonraki dizede rüzgâr camı yalarsa bu kez kimin dili varmış gibi gelir? Ya rüzgâr camı sarsarsa?",
+  "bigIdea": "Bir sözcüğün şiirdeki işini anlamak için komşu dizelere kulak ver. Aynı sözcük başka bir dizedeki imgeyi sürdürebilir, ritmi uzatabilir ve bir sesi geri getirebilir.",
   "story": [
-    "Önce konuşan sesi, yöneldiği kişiyi veya nesneyi ve değişim anını bul. Ardından duyusal ayrıntıları, tekrarlanan sesleri ve dize sonlarını yaz. Yorumun birden çok şiir kararının aynı yerde çalıştığını gösterebilir. İlk duygusal izlenim, yakından bakınca daha belirgin bir dayanak kazanır.",
-    "Ölçü yinelenen bir biçim ölçütüdür. Türkçe hecede hece sayısı, aruzda açık ve kapalı hece düzeni önemlidir. Ritim okunuşta bütün tekrar, vurgu, durak ve söz diziminden oluşabilir. Uyak dize sonundaki ses benzerliğidir. Şiirin sesi ölçü ve uyak dışında da örgütlenebilir.",
-    "Bir gözlem yaz ve etkisini açıklayan tek cümle ekle. Örneğin niteleyen sözcük dize sonunda askıda kalır, nitelediği varlık sonraki dizeye geçer. Bu gecikme ilerideki kırılmayı nasıl hazırlar? Bir sözcüğü veya dize bölmesini değiştirip iki sürümü kıyaslamak iddiayı görünür kılar."
+    "Bir kıyının diline sığması zor. Ama denizden çıkınca dudaklarında kalan tuzu düşün. “Dilimde bir tuz kıyısı” dizesi, uzaktan baktığın bir yeri ağzında hissedebileceğin kadar yaklaştırıyor. Şimdi o tadı aklında tutarak ikinci dizeye geç.",
+    "“Camı yalayan rüzgâr.” İlk dizede diliyle duyumsayan kişi, ikinci dizede sanki rüzgâra bir dil ödünç vermiş. Yalamak fiilini sesli söylerken dilinin hareketine dikkat et. Bu okuma için iki dizeden birer sözcük seçmen yeterli olabilir.",
+    "Şimdi “Camı sarsan rüzgâr” de. Rüzgâr yine orada, cam da öyle. Bu kez camın çıkardığı sesi hayal etmiş olabilirsin. Söz de bir hece kısaldı. Duyduğun etkinin ne kadarını anlama, ne kadarını söylenişe bağladığını sınamak için üçüncü bir sözcük dene."
   ],
   "core": [
     {
-      "heading": "İmge · Duyusal iz",
-      "body": "Dilin üstündeki tat, bir kıyının genişliği ve rüzgâr hareketi aynı iki dizede buluşur. Okuma duyumlar arasındaki bağı izler. İlk dize tat duyusunu mekâna açar. İkinci dize rüzgârın hareketini canlı bir eylemle betimler. İki dizeye de bir beden imgesi girer."
+      "heading": "İmge iki dizeye yayılınca",
+      "body": "İlk dizede tuz tat duyusunu, kıyı geniş bir manzarayı çağırıyor. İkinci dizedeki “yalayan” sözü ilk dizeye geri baktırır. Dil artık tadın duyulduğu yer olmanın yanında bir hareketi hayal etmemize de yardım ediyor."
     },
     {
-      "heading": "Ses yinelemesi · Aliterasyon ve asonans",
-      "body": "İlk dizede s ünsüzünün, ikinci dizede a ünlüsünün yinelemesi işitilebilir bir örüntü kurar. Bu iki ses örgüsü farklı türdedir. Dizeyi ‘Duman saçak altına çekildi’ diye değiştir. Yakın anlam korunabilir, s seslerinin kümelenmesi ve dize ritmi değişir."
+      "heading": "Ünsüzü ve ünlüyü ayrı dinle",
+      "body": "“Sis saçak altına sindi” dizesindeki dört s sesini bul. Ünsüz yinelemesine aliterasyon denir. “Dar taşlar ağır ağır ısındı” dizesinde tekrarlanan a ünlülerini dinle. Bu da asonanstır. Tek bir sese sabit bir duygu yüklemeden önce onu çevreleyen sözcükleri değiştir."
     },
     {
-      "heading": "Hece ve durak",
-      "body": "Kı-yı-da taş dört, a-vu-cum-da dört hecedir. Rüz-gâr e-ser dört, a-ğır a-ğır dört hecedir. Her dize sekiz hece ve 4+4 durakla okunabilir. İki dizedeki ünlüleri saymaya başla ve sözcük sınırlarından sonra durmayı dene. Virgülün yeri önerilen durağı destekler."
+      "heading": "Ölçü ve ritim",
+      "body": "“Kıyıda taş, avucumda” dizesi sekiz hece. Virgül dört heceden sonra soluk almayı önerir. “Rüzgâr eser, ağır ağır” da aynı bölünmeye izin verir. İkinci dizedeki tekrarı uzatarak oku. Hece sayısı eşitken okuma süreleri değişebilir.",
+      "formula": "Kı-yı-da taş / a-vu-cum-da",
+      "formulaNote": "İki bölümde de dört hece var. Durağı sesinle nasıl belirginleştirdiğini dinle."
     },
     {
-      "heading": "Uyak ve redif",
-      "body": "‘-da’ bulunma eki iki dize sonunda aynı görev ve sesle gelir, rediftir. Kök sonlarındaki ortak ‘l’ ise bu örnekte yarım uyak oluşturur. Dal + da ve yol + da ayrımını yap. Önce eklerin görevini, sonra eklerden önceki ses benzerliğini karşılaştır."
+      "heading": "Ekin önündeki sesi bul",
+      "body": "“Bir taş kaldı dalda / Günün izi yolda” dizelerinde sonda aynı görevle gelen -da bulunma eki rediftir. Eki ayır. Geriye dal ve yol kalır. Köklerin sonundaki ortak l sesi bu örnekte yarım uyak kurar."
     },
     {
-      "heading": "Dize sonu ve söz dizimi",
-      "body": "Söz dizimi dize sonunda tamamlanmaz. ‘Gelen’ sözcüğünün nitelediği varlık bir sonraki dizenin başına ertelenir. Metni ‘Camdan ışık geldi. / Masada kırıldı.’ diye böl ve bekleyişi karşılaştır. İki sürümde de cam, ışık ve masa kalır."
+      "heading": "Dize biter, cümle sürer",
+      "body": "“Camın karanlığından gelen” sözünden sonra dur. Gelen ne? Bir sonraki dizenin ilk sözcüğü “ışık” olunca sorunun yanıtı gecikir. Cümle kuruluşunun dize sonunu aşmasına dize taşması denir. Duraksamanın süresini değiştirerek aynı taşmayı farklı duyurabilirsin."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Dize nerede bitsin?",
-        "predict": "“Camın karanlığından gelen” dizesinde durduğunda sonraki dizeden ne bekliyorsun?",
-        "do": "<a href='#dize-sonu-atolyesi'>İki dizilişi oku ve yorumunu kaydet</a>. Her birinde dize sonunu çevreleyen sözcükleri göster.",
-        "observe": "İlk dizeyi bitiren sözcüğü ve “ışık” sözcüğünü nerede vurguladığına dikkat et.",
-        "explain": "Kaydını örnek okumayla karşılaştır. Aynı sözcükte farklı bir etki duyduysan iki dizilişi bir kez de yüksek sesle oku."
+        "predict": "“Gelen” sözcüğünde durunca neyin gelmesini bekliyorsun?",
+        "do": "<a href=\"#dize-sonu-atolyesi\">İki dizilişi oku ve yorumunu kaydet</a>. İkisinde de dize sonundaki sözcüğü bul.",
+        "observe": "Işık ilk dizenin sonuna ya da sonraki dizenin başına yerleşiyor.",
+        "explain": "Sözcükler aynı. “Gelen ne?” sorusunu ne kadar süre taşıdığını iki okumada karşılaştır."
       },
       {
         "title": "İmge · Duyusal iz",
-        "predict": "Kıyıyı dilinde kalan bir tatla anlatan dizede hangi iki duyumun yan yana geleceğini düşünüyorsun?",
-        "do": "Atölyede ‘İmge · Duyusal iz’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "İlk dize tat duyusunu mekâna açar. İkinci dize rüzgârın hareketini canlı bir eylemle betimler. İki dizeye de bir beden imgesi girer.",
-        "explain": "Dilin üstündeki tat, bir kıyının genişliği ve rüzgâr hareketi aynı iki dizede buluşur. Okuma duyumlar arasındaki bağı izler. Tuzun belirli bir duyguyu gösterdiğini söylemek için şiirin başka ayrıntılarına ihtiyaç var. Önce duyusal bağları açıkla."
+        "predict": "Tuzun tadı ile camdaki hareket nerede buluşur?",
+        "do": "İmge seçeneğini aç. İlk dizedeki beden parçasını ve ikinci dizede ona bir iş veren sözcüğü bul.",
+        "observe": "“Dilimde” ile “yalayan” sözleri iki ayrı dizede yer alıyor.",
+        "explain": "Yalama hareketi ilk dizedeki tat organını hatırlatır. “Sarsan” ile okuduğunda bu bağı hâlâ duyup duymadığını yaz."
       },
       {
         "title": "Ses yinelemesi · Aliterasyon ve asonans",
-        "predict": "Bir dizedeki s seslerini daha az içeren eş anlamlı sözcükler seçersen, yüksek sesle okurken hangi değişikliği duyarsın?",
-        "do": "Atölyede ‘Ses yinelemesi · Aliterasyon ve asonans’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Dizeyi ‘Duman saçak altına çekildi’ diye değiştir. Yakın anlam korunabilir, s seslerinin kümelenmesi ve dize ritmi değişir.",
-        "explain": "İlk dizede s ünsüzünün, ikinci dizede a ünlüsünün yinelemesi işitilebilir bir örüntü kurar. Bu iki ses örgüsü farklı türdedir. Bir sesin her zaman aynı duyguyu yarattığı söylenemez. Burada yinelemeyi kelime anlamı ve okuma hızıyla birlikte değerlendir."
+        "predict": "“Sis” yerine “duman” koyarsan kaç s sesi eksilir?",
+        "do": "Ses yinelemesi seçeneğinde işaretli harfleri say. Yalnız ilk sözcüğü değiştirip dizeyi tekrarla.",
+        "observe": "“Sis” iki s taşır. “Saçak” ve “sindi” sözcüklerindeki birer s yerinde kalır.",
+        "explain": "Dört s ikiye indi. Duman ayrıca iki hecelidir. Okuma hızındaki değişimi yalnız ünsüzlere bağlamadan bu farkı da hesaba kat."
       },
       {
         "title": "Hece ve durak",
-        "predict": "‘Kıyıda taş, avucumda’ dizesini iki solukta okusan nerede durursun? İki parçanın hece sayısını tahmin et.",
-        "do": "Atölyede ‘Hece ve durak’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "İki dizedeki ünlüleri saymaya başla ve sözcük sınırlarından sonra durmayı dene. Virgülün yeri önerilen durağı destekler.",
-        "explain": "Kı-yı-da taş dört, a-vu-cum-da dört hecedir. Rüz-gâr e-ser dört, a-ğır a-ğır dört hecedir. Her dize sekiz hece ve 4+4 durakla okunabilir. Aynı hece sayısı aynı ritim değildir. Uzanma, sözcük vurgusu ve okurun nefesi okuma hızını değiştirir."
+        "predict": "İki sekiz heceli dizeyi aynı sürede mi bitirirsin?",
+        "do": "Hece ve durak seçeneğinde virgüllere kadar dört vuruş say. İkinci okumada “ağır ağır” sözünü uzat.",
+        "observe": "İki dize de dörder heceli iki bölüme ayrılıyor. İkinci okuma daha uzun sürebiliyor.",
+        "explain": "Hece sayısını sayarak, ritmi ise tekrarı ve duruşu dinleyerek tarif et. İkisi farklı gözlemlere dayanıyor."
       }
-    ]
+    ],
+    "intro": "Önce “İmge” okumasında iki dizeyi seslendir. Ardından aynı sözcükleri yerinden oynatmadan yalnız dize sonunu değiştiren iki dizilişi dene."
   },
   "wow": [
     {
-      "title": "İmge · Duyusal iz",
-      "body": "İlk dize tat duyusunu mekâna açar. İkinci dize rüzgârın hareketini canlı bir eylemle betimler. İki dizeye de bir beden imgesi girer. Tuzun belirli bir duyguyu gösterdiğini söylemek için şiirin başka ayrıntılarına ihtiyaç var. Önce duyusal bağları açıkla."
+      "title": "Üç hecelik bir karşı deney",
+      "body": "“Camı döverek” yerine “Camı döven” diye kısaltınca ritim de değişiyor. Şimdi “Camı titreten rüzgâr” de. “Titreten” ile “yalayan” üçer hece. Hareketi bu kez hece sayısını koruyarak değiştirdin."
     },
     {
-      "title": "Ses yinelemesi · Aliterasyon ve asonans",
-      "body": "Dizeyi ‘Duman saçak altına çekildi’ diye değiştir. Yakın anlam korunabilir, s seslerinin kümelenmesi ve dize ritmi değişir. Bir sesin her zaman aynı duyguyu yarattığı söylenemez. Burada yinelemeyi kelime anlamı ve okuma hızıyla birlikte değerlendir."
+      "title": "Sessizliği s ile söylemek",
+      "body": "“Su sustu” derken ağzından üç kez s sesi çıkar. Sessizliği anlatmak için kullandığın söz, kendi içinde küçük bir hışırtı taşıyabilir."
     },
     {
-      "title": "Hece ve durak",
-      "body": "İki dizedeki ünlüleri saymaya başla ve sözcük sınırlarından sonra durmayı dene. Virgülün yeri önerilen durağı destekler. Aynı hece sayısı aynı ritim değildir. Uzanma, sözcük vurgusu ve okurun nefesi okuma hızını değiştirir."
+      "title": "Tekrarın süresi",
+      "body": "“Ağır ağır” ile “usul usul” dörder hece. İkisini de acele ederek ve uzatarak oku. Yavaşlığı sözcüğün anlamından mı, seslendirmenden mi aldığını tart."
     }
   ],
   "worked": {
-    "title": "İmge · Duyusal iz",
-    "prompt": "Dilimde bir tuz kıyısı\nCamı yalayan rüzgâr\nİlk dizedeki hangi duyum ikinci dizedeki fiille yeniden canlanıyor? Rüzgâr için “yalayan” yerine “sarsan” denseydi iki dize arasındaki bağ nasıl değişirdi?",
+    "title": "Hangi sözcük dizeyi kısalttı?",
+    "prompt": "“Camı yalayan rüzgâr” ile “Camı sarsan rüzgâr” dizelerinin ikincisini daha sert duydun. Bu etkiyi yalnız uzunluğa bağlayabilir misin?",
     "steps": [
-      "Atölyede ‘İmge · Duyusal iz’ seçeneğini aç ve vurguyu belirle.",
-      "İlk dize tat duyusunu mekâna açar. İkinci dize rüzgârın hareketini canlı bir eylemle betimler. İki dizeye de bir beden imgesi girer.",
-      "Tuzun belirli bir duyguyu gösterdiğini söylemek için şiirin başka ayrıntılarına ihtiyaç var. Önce duyusal bağları açıkla."
+      "Ortak bölümleri ayır. “Ca-mı” iki, “rüz-gâr” iki hece. Her iki dizede dört hece aynı kaldı.",
+      "Ya-la-yan üç, sar-san iki hece sürüyor. Toplamlar yedi ve altı.",
+      "Bir de “Camı titreten rüzgâr” diye oku. Tit-re-ten üç hece. İlk dizenin uzunluğu geri geldi. Yalama çağrışımı geri geldi mi?"
     ],
-    "result": "“Dilimde” ve “tuz” tadı çağırırken “kıyı” bu duyumu bir mekâna yayar. İkinci dizede cama değen rüzgâr için kullanılan “yalayan” sözü ilk dizedeki dili yeniden hatırlatır. İki dizeyi birbirine bağlayan, tat ile dokunuş arasındaki bu geçiştir."
+    "result": "Üçüncü denemede aynı uzunlukta başka bir hareket duyabilirsin. Sertlik yorumunu yazarken fiilin anlamı, sesleri ve dize uzunluğu için ayrı birer dayanak göster."
   },
   "misconceptions": [
     {
@@ -214,5 +217,17 @@ window.ACELYA_DIGEST["siir-cozumleme"] = {
       "note": "Akım kavramı ve temel okul adları."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Yalayan": {
+      "at": 702,
+      "question": "Altın renkli kaç hece yandı? Bu hareket ilk dizedeki hangi organa ait olabilir?",
+      "description": "Camın üstünden geçen çizgilerin altında ya, la ve yan heceleri aydınlanmış."
+    },
+    "Sarsan": {
+      "at": 664,
+      "question": "Sarı heceler bittiğinde cam nasıl hareket ediyor? “Dilimde” sözüyle bağ kurmak şimdi nasıl değişti?",
+      "description": "Rüzgâr camın kenarına yaklaşıyor. Sar ve san heceleri aydınlanmış."
+    }
+  }
 };

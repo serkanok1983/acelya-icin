@@ -726,30 +726,74 @@
   );
   scene(
     "sinemada-oyunculuk-yontemleri",
-    "Bir söz, iki jest",
-    "“Ben beklerim.” Oyuncunun zarfı tuttuğu yeri değiştir ve iki provayı karşılaştır.",
+    "Zarf kimin görüş alanında?",
+    "Aynı repliği iki kez izle. Dikey çizgi oyuncunun gövdesinin ön kenarını gösteriyor. Zarf bu çizgiden uzaklaşırken hangi yoruma yaklaşıyorsun?",
     [
-      ["Söz", "İki provada da oyuncu aynı cümleyi söyler."],
-      ["Jest", "Öne uzatılan zarf partnerin görüşüne girer. Geri çekilen zarf bedenin arkasında kaybolur."],
-      [
-        "Niyet",
-        "Jesti tarif etmekle niyetini yorumlamak arasında bir adım vardır. Açıklık ya da saklama yorumuna hangi kare dayanak sağlar?",
-      ],
+      ["Yaklaşma", "Oyuncu kapıdaki görevliye yaklaşırken zarfı nerede tutuyor? Zarfın mühürlü yüzünü ve gövdeye uzaklığını aklında tut."],
+      ["Replik", "“Ben beklerim.” sözü ekrana gelirken zarf hangi yöne gidiyor? Gövdenin önündeki çizgiyi referans al."],
+      ["Durak", "Son karede görüneni tek cümleyle yaz. Sonra aynı harekete iki ayrı amaç bul. Hangisini sınamak için görevlinin karşılığını görmek isterdin?"],
     ],
     (g, t) => {
-      room(g);
-      let x = 233 + t * 49;
-      let reach = g.phase(t, 0.15, 0.8);
-      if (g.choice) envelope(g, x + 2 - 12 * reach, 223, 37);
-      actor(g, x, 292, 1.9, g.colors.teal, 1, g.choice ? 0 : reach);
-      if (!g.choice) envelope(g, x + 18 + 47 * reach, 238 - 15 * reach, 37);
-      actor(g, 542, 292, 1.9, g.colors.coral, -1);
-      film(g, "“Ben beklerim.”");
+      const { paper, teal, gold } = g.colors;
+      const c = g.ctx;
+      const ease = (v) => v * v * (3 - 2 * v);
+      const approach = ease(g.phase(t, 0, 0.39));
+      const extend = ease(g.phase(t, 0.33, 0.9));
+      const x = 162 + 86 * approach;
+      const hand = x + 104 + (g.choice ? -110 : 85) * extend;
+      const y = 232 - (g.choice ? -9 : 45) * extend - 14 * Math.sin(Math.PI * extend);
+      const voice = t >= 0.34 && t <= 0.82;
+      g.rect(0, 0, 800, 400, "#112130");
+      g.rect(0, 22, 800, 305, "#294451");
+      for (let i = 0; i < 16; i++) g.line(45*i, 22, 45*i, 327, "#233c49", 2);
+      g.rect(526, 23, 206, 302, "#996950", "#172731", 12);
+      g.rect(542, 30, 175, 297, "#ffd392");
+      g.path([[542,30],[717,30],[717,327],[120,327]], null, 0, "#ffcd8533", true);
+      for (let i = 0; i < 5; i++) g.line(545, 215 + i*20, 715, 215 + i*20, "#efbb79", 5);
+      clock(g, 420, 80, 30);
+      // Aynı kadraj ve replik zamanında değişen tek eylem zarfın hareketi.
+      function profile(cx, cy, direction, jacket, collar, speaking) {
+        c.save();
+        c.translate(cx,cy);
+        c.scale(direction,1);
+        g.path([[-56,0],[-49,-118],[-18,-150],[21,-148],[45,-108],[46,0]],null,0,jacket,true);
+        g.path([[-20,-153],[18,-159],[32,-105],[-2,-126]],null,0,collar,true);
+        g.rect(-13,-182,28,39,"#c98462");
+        g.circle(0,-192,34,"#edb988");
+        g.path([[20,-208],[39,-181],[30,-178],[26,-160],[-5,-166]],null,0,"#edb988",true);
+        g.path([[-34,-171],[-43,-207],[-23,-227],[16,-229],[36,-210],[14,-211],[-15,-180],[-18,-167]],null,0,"#29303c",true);
+        g.circle(-13,-184,8,"#d89370");
+        g.line(12,-202,23,-204,"#3c3940",3);
+        g.circle(20,-195,3,"#202837");
+        g.line(19,-171,28,-171,"#823c39",speaking ? 2 + 5 * Math.sin(32*t)**2 : 2);
+        for (let j=0;j<3;j++) g.circle(24,-82+j*28,3,collar);
+        c.restore();
+      }
+      profile(618,327,-1,"#934738","#f4b174",false);
+      g.rect(585,209,28,17,paper);
+      for (const j of [0,5]) g.line(591,215+j,607,215+j,"#6f6259",2);
+      g.line(x+6,202,x+49+34*extend*(g.choice?-1:1),265,"#286466",35);
+      g.line(x+49+34*extend*(g.choice?-1:1),265,hand-12,y+5,"#4ba69e",28);
+      envelope(g, hand - 38, y - 24, 76);
+      g.circle(hand,y+1,7,"#a3352b");
+      g.line(hand-25,y+18,hand-12,y+11,"#de956e",11);
+      profile(x,327,1,"#347b7c",teal,voice);
+      c.setLineDash([6,8]);
+      g.line(x+46,165,x+46,313,paper,2);
+      c.setLineDash([]);
+      if (voice) {
+        g.rect(302,118,239,45,"#132634");
+        g.text(421,149,"“Ben beklerim.”",26,paper,"center");
+      }
+      g.text(42,373,t < 0.34 ? "Yaklaşma" : voice ? "Replik" : "Durak",24,paper);
+      g.line(215,365,750,365,"#637482",5);
+      g.line(215+535*0.34,365,215+535*0.82,365,gold,6);
+      g.circle(215+535*t,365,10,teal,"#122231",2);
     },
     ["Zarfı göster", "Zarfı sakla"],
     [
-      "Oyuncu “Ben beklerim” derken kolunu öne uzatıyor. Zarf karşısındaki kişinin görüşüne giriyor.",
-      "Aynı söz söylenirken zarf geri çekilip gövdenin arkasında kalıyor. Yorumunu değiştirebilecek ipucu oyuncunun jesti.",
+      "Replik sırasında mühür çizgiden uzaklaştı. Durakta zarf oyuncuyla görevli arasında, görünür kaldı. Görevlinin bunu nasıl yorumladığını henüz bilmiyoruz.",
+      "Zarf gövdeye yaklaştı. Önce sol kenarı, sonra mührü örtüldü. Durakta zarfı göremiyoruz. İçeriğini gizlemek ve vermekten vazgeçmek bu jestin iki olası yorumu.",
     ],
   );
   scene(

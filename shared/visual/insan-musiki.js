@@ -227,36 +227,6 @@
   };
   const notes = [
     [
-      "legato-ve-staccato",
-      "Sürenin ucundaki sessizlik",
-      "Başlangıcı say",
-      "Do, re, mi ve fa iki icrada da aynı vuruşlarda başlar.",
-      "Tuş bırakılınca",
-      "Kesik icrada ses 0,16 saniyede biter ve bir sonraki başlangıca kadar boşluk kalır.",
-      "Şeridi izle",
-      "Bağlı icranın bitişi bir sonraki notanın başlangıcına değiyor. Sessizlik ezginin perdelerini değiştirmedi.",
-    ],
-    [
-      "ostinato-ve-degisen-ezgi",
-      "Dönen çiftin üstünde üç ses",
-      "Alt çifti izle",
-      "Pes do ve sol dönüşümlü basıldığında klavyede aynı iki tuş yeniden aydınlanır.",
-      "Üst sesi ekle",
-      "İkinci icrada yinelenen çiftin üzerinde daha uzun do, si ve la duyulur.",
-      "İki zamanı ayır",
-      "Alt çizginin dönüş aralığı sürerken üst çizginin kendi cümlesini nasıl kurduğunu izle.",
-    ],
-    [
-      "motifte-zamansal-genisleme",
-      "Bir saniyeden iki saniyeye",
-      "Kısa motifi izle",
-      "İlk do ve re birer çeyrek saniye, fa yarım saniye sürer.",
-      "Zamanı genişlet",
-      "İkinci icrayı seçince tüm başlangıç araları ve ses süreleri iki katına çıkar.",
-      "Oranları koru",
-      "Fa yine ilk sesin iki katı uzundur; ezginin toplam süresi artık iki saniyedir.",
-    ],
-    [
       "ezgisel-cevrim",
       "Re sesinde ayna",
       "İlk adımı tanı",
@@ -308,9 +278,6 @@
     ],
   ];
   const leads = [
-    "Nota şeritlerinde bitişten sonraki boşluğu bul. Sonraki tuş aynı anda mı başlıyor?",
-    "Alt sesin döngüsünü izle. Üst ezgi eklenince ortak başlangıçları nerede buluyorsun?",
-    "İki icrayı ortak zaman cetveline yerleştir. Notanın kendi süresiyle bütün cümlenin süresi arasındaki oranı gör.",
     "Re perdesinden çıkan iki çizgi birer ayna görüntüsü oluşturuyor. Notalar değişirken hangi uzaklıklar korunuyor?",
     "Dört mi notasını dinle. Klavyede basılan tuş ile tuşun üzerinde açılan halkayı karşılaştır.",
     "Üstteki ses çiftleri değişirken en alttaki teli izle. Pes ses yerinde kalınca ne duyuluyor?",
@@ -359,63 +326,6 @@
           bottom.unshift([x, 152 + h]);
         }
         g.path([...top, ...bottom], ready(at) ? gold : dim, 2, ready(at) ? "#507e79" : "#283f49", true);
-      }
-      cursor();
-    } else if (slug === "legato-ve-staccato") {
-      for (const [at, n, d] of list) {
-        let x = cx(at),
-          y = 196 - (n - 60) * 18;
-        g.line(x, y, cx(at + d), y, ready(at) ? teal : dim, 11);
-        note(g, x + 4, y, 7, ready(at) ? light : dim);
-        g.line(x, 213, x, 222, dim, 2);
-      }
-      if (!g.choice) {
-        const c = g.ctx;
-        c.beginPath();
-        c.moveTo(95, 142);
-        c.quadraticCurveTo(362, 35, 670, 81);
-        c.strokeStyle = gold;
-        c.lineWidth = 2.5;
-        c.stroke();
-      }
-      cursor();
-    } else if (slug === "ostinato-ve-degisen-ezgi") {
-      const x = 225,
-        y = 148,
-        r = 62;
-      g.circle(x, y, r, null, dim, 2);
-      [
-        ["Do", 0],
-        ["Sol", 1],
-      ].forEach(([s, k]) => {
-        let xx = x + (k ? 1 : -1) * r;
-        g.circle(xx, y, 11, teal);
-        word(xx, y + 38, s);
-      });
-      let a = Math.PI + (2 * Math.PI * time) / 0.7;
-      g.circle(x + r * Math.cos(a), y + r * Math.sin(a), 8, gold);
-      g.line(380, 176, 674, 176, dim, 1);
-      const upper = list.filter((n) => n[1] >= 69);
-      if (upper.length) {
-        upper.forEach(([at, n, d]) => {
-          let xx = 384 + at * 141,
-            yy = 109 + (72 - n) * 25;
-          g.line(xx, yy, xx + d * 141, yy, ready(at) ? gold : dim, 6);
-          word(xx + 20, yy + 25, name[n % 12]);
-        });
-      } else word(531, 149, "Üst ses henüz girmedi", dim);
-    } else if (slug === "motifte-zamansal-genisleme") {
-      for (let k = 0; k < 2; k++) {
-        let n = sc.performances[k],
-          y = 112 + k * 79;
-        for (let i = 0; i < n.length; i++) {
-          let [at, pitch, d] = n[i],
-            x = cx(at),
-            w = (d / limit) * 610;
-          g.rect(x, y - 20, w - 3, 40, k === g.choice ? [teal, gold, blue][i] : "#344a55");
-          word(x + w / 2, y + 5, name[pitch % 12], k === g.choice ? "#17313d" : light);
-        }
-        g.line(91, y + 28, cx(n.at(-1)[0] + n.at(-1)[2]), y + 28, dim, 2);
       }
       cursor();
     } else if (slug === "ezgisel-cevrim") {
@@ -688,6 +598,163 @@
     g.circle(x, y, r * (1 + phase), null, c, 4);
     g.ctx.restore();
   }
+  // Her bölümde aynı örneği iki kez çal. Birim hızda cetvelde geçen
+  // bir saniye ile dinleme kartındaki bir saniye bire bir örtüşür.
+  function phrase(slug, seconds, draw) {
+    const sc = scores[slug];
+    return {
+      duration: 6000 * seconds,
+      sound: soundtrack(choice => repeat([0, 1].flatMap(pass =>
+        sc.performances[choice].map(([at, midi, d, v]) => [
+          (pass + at / seconds) / 2, (pass + (at + d) / seconds) / 2,
+          440 * 2 ** ((midi - 69) / 12), v,
+        ])))),
+      draw(g, t) {
+        const time = t === 1 ? seconds : (t * 6 % 1) * seconds;
+        g.rect(0, 0, 800, 400, ink);
+        const list = sc.performances[g.choice];
+        const playing = list.filter(([at, , d]) => time >= at && time < at + d - 1e-8);
+        const sound = playing.map(n => name[n[1] % 12]).join(" + ");
+        g.text(40, 40, sc.options[g.choice], 24, light);
+        center(g, 400, 40, t === 1 ? "Bitiş" : sound || "Sessizlik", 25, sound ? gold : blue);
+        g.text(760, 40, time.toFixed(2).replace(".", ",") + " sn", 23, light, "right");
+        draw(g, time, list, sc.performances);
+      },
+    };
+  }
+
+  const touch = "legato-ve-staccato";
+  scenes[touch] = {
+    title: "Re bitti. Mi ne zaman başlıyor?",
+    lead: "Dört sesi parmağınla say. Sesi açarsan her dinleyişte tuşların ne zaman bırakıldığını da duyabilirsin.",
+    choices: { label: "İcra", options: scores[touch].options, results: scores[touch].results },
+    steps: [
+      { title: "Vuruşu tut", text: "Her dik çizgide yeni bir tuş yanar. Do ile re arasına kaç saniye sığıyor? Sonraki iki başlangıcın arasını da ölç." },
+      { title: "Re’yi bırak", text: "Re tuşu söndüğünde imleci izle. Mi’ye kadar geçen sürenin ne kadarını ses, ne kadarını sessizlik dolduruyor?" },
+      { title: "Arayı ölç", text: "İki icrayı da dene. Re’nin sol ucu sabitken sağ ucunun nereye geldiğini bul. Kısa çalmak vuruşu öne çekti mi?" },
+    ],
+    ...phrase(touch, 1.6, (g, time, list) => {
+      const x = s => 64 + 420 * s;
+      list.forEach(([at, n, d], i) => {
+        const left = x(at), end = x(at + d), y = 198 - (n - 60) * 22;
+        const p = (time - at) / d, down = p >= 0 && p < 1 - 1e-8;
+        g.line(left, 72, left, 242, dim, 1.5);
+        g.rect(left, y - 16, end - left, 32, "#23484d");
+        if (p > 0) g.rect(left, y - 16, (end - left) * Math.min(p, 1), 32, down ? gold : teal);
+        center(g, left + 33, y + 8, name[n % 12], 22, p > 0.73 || down && x(time) - left > 52 ? ink : light);
+        if (g.choice && i < 3) {
+          const next = x(list[i + 1][0]);
+          g.line(end, y, next, y, blue, 2);
+          for (const a of [end, next]) g.line(a, y - 6, a, y + 6, blue, 2);
+          center(g, (end + next) / 2, y - 12, "0,24", 20, blue);
+        }
+        center(g, left, 267, at.toFixed(1).replace(".", ","), 21);
+        const k = 212 + i * 94;
+        g.rect(k, 287, 89, 84, "#536670");
+        g.rect(k, 287, 89, down ? 84 : 77, down ? gold : light);
+        center(g, k + 44, down ? 359 : 352, name[n % 12], 22, ink);
+        pulse(g, k + 44, 308, p, gold, 13);
+      });
+      for (const k of [284, 378]) g.rect(k, 287, 38, 44, ink);
+      g.line(736, 72, 736, 242, dim, 1.5);
+      center(g, 736, 267, "1,6", 21);
+      g.line(x(time), 63, x(time), 241, light, 3);
+      g.circle(x(time), 64, 6, gold);
+      center(g, 110, 318, "Ses süresi", 21);
+      center(g, 110, 352, g.choice ? "0,16 sn" : "0,40 sn", 23, teal);
+      center(g, 688, 318, "Boşluk", 21);
+      center(g, 688, 352, g.choice ? "0,24 sn" : "0 sn", 23, blue);
+    }),
+  };
+
+  const bass = "ostinato-ve-degisen-ezgi";
+  scenes[bass] = {
+    title: "Üç dönüş, tek bas kalıbı",
+    lead: "Solda her tur pes do ile başlıyor. Sesi açıp sağdaki üç sütunda do’ya hangi sesin eşlik ettiğini izle.",
+    choices: { label: "İcra", options: scores[bass].options, results: scores[bass].results },
+    steps: [
+      { title: "Dönüşü yakala", text: "İbre yukarıdayken do, aşağıdayken sol başlar. Bir tam dönüşte duyduğun iki sesi parmağınla vur." },
+      { title: "Sütunları oku", text: "İkinci sütunda başlayan pes do’ya bak. Bir önceki do ile arasında kaç saniye var? Üst ses açıkken aynı anda hangi nota başlıyor?" },
+      { title: "İki sesi ayır", text: "Üst ezgiyi ekleyip üç dönüşü izle. Alt sıradaki altı başlangıçtan hangileri üst sırayla çakışıyor?" },
+    ],
+    ...phrase(bass, 2.1, (g, time, list) => {
+      const p = time / 0.7, a = p * Math.PI * 2;
+      const point = (r, angle) => [161 + r * Math.sin(angle), 210 - r * Math.cos(angle)];
+      for (let i = 0; i < 3; i++) {
+        const r = 86 + i * 11, f = Math.max(0, Math.min(1, p - i));
+        g.circle(161, 210, r, null, dim, 2);
+        g.path(Array.from({ length: 73 }, (_, j) => point(r, j * f * Math.PI / 36)), teal, 5);
+      }
+      const tip = point(118, a);
+      g.line(161, 210, ...tip, gold, 4);
+      g.circle(...tip, 9, gold);
+      g.circle(161, 210, 50, "#193744", teal);
+      center(g, 161, 217, Math.min(3, 1 + Math.floor(p)) + ". tur", 23);
+      center(g, 161, 82, "Do", 23, teal);
+      center(g, 161, 352, "Sol", 23, teal);
+      const x = s => 320 + 200 * s;
+      for (let i = 0; i <= 3; i++) {
+        const xx = x(0.7 * i);
+        g.line(xx, 83, xx, 308, dim);
+        center(g, xx, 339, (0.7 * i).toFixed(1).replace(".", ","), 21);
+      }
+      if (!g.choice) center(g, 530, 146, "Üst ses yok", 22, blue);
+      list.forEach(([at, n, d]) => {
+        const top = n >= 69, c = top ? gold : teal;
+        const y = top ? 102 + 23 * (72 - n) : n === 48 ? 277 : 221;
+        const active = time >= at && time < at + d;
+        g.rect(x(at), y - 21, d * 200, 42, active ? c : time < at ? ink : "#263e49", c);
+        center(g, x(at + d / 2), y + 8, name[n % 12], 22, active ? ink : c);
+      });
+      g.line(x(time), 68, x(time), 308, light, 3);
+      g.circle(x(time), 69, 6, gold);
+      center(g, 530, 380, "Bir tur   ·   0,70 sn", 22, teal);
+    }),
+  };
+
+  const stretch = "motifte-zamansal-genisleme";
+  scenes[stretch] = {
+    title: "Fa’ya gelince saat kaç?",
+    lead: "İki şerit de do ile başlıyor. Sesi açıp seçtiğin şeridi izle. Fa’yı duyduğun an saati durdurabilir misin?",
+    choices: { label: "İcra", options: scores[stretch].options, results: scores[stretch].results },
+    steps: [
+      { title: "İki parçaya böl", text: "İlk iki sesi bir grup say, fa’yı tek başına bırak. Şeridi tam ortasından katlasan hangi notalar üst üste gelirdi?" },
+      { title: "Bir saniyeyi bul", text: "Dikey çizgi bir saniyeye geldiğinde kısa biçim sona eriyor. Genişletilmiş biçimde aynı çizgide hangi nota başlıyor?" },
+      { title: "Oranı dinle", text: "İki icrada da her küçük bölmede bir vuruş tut. Fa başladığında vurmayı sürdür. Bu ses kaç bölme boyunca duyuluyor?" },
+    ],
+    ...phrase(stretch, 2, (g, time, list, rows) => {
+      const x = s => 88 + 312 * s;
+      const colors = [teal, gold, blue];
+      for (let i = 0; i < 3; i++) {
+        const [at, , d] = rows[0][i], a = x(at), b = x(at + d), c = x(at * 2), e = x((at + d) * 2);
+        g.path([[a, 136], [b, 136], [e, 239], [c, 239]], ink, 2, colors[i] + "36", true);
+        const p = Math.max(0, Math.min(1, (time - at * 2) / (2 * d)));
+        g.line(a + p * (b - a), 136, c + p * (e - c), 239, colors[i], 3);
+      }
+      rows.forEach((row, j) => {
+        const y = 111 + 153 * j;
+        row.forEach(([at, n, d], i) => {
+          const c = colors[i], selected = g.choice === j, on = selected && time >= at && time < at + d;
+          g.rect(x(at), y - 25, d * 312, 50, selected ? c : "#1c323e", ink, 2);
+          if (i === 2) g.line(x(at + d / 2), y - 25, x(at + d / 2), y - 16, ink, 4);
+          center(g, x(at + d / 2), y + 8, name[n % 12], 23, selected ? ink : c);
+          if (on) g.circle(x(time), y - 35, 8, light);
+        });
+        if (g.choice === j) g.path([[44, y-11], [60, y], [44, y+11]], gold, 2, gold, true);
+      });
+      center(g, 575, 121, "1 + 1 + 2  =  4 birim", 24, light);
+      for (let i = 0; i <= 8; i++) {
+        const xx = x(i / 4);
+        g.line(xx, 307, xx, i % 2 ? 314 : 321, dim, 2);
+        if (i % 2 === 0) center(g, xx, 350, (i / 4).toFixed(1).replace(".", ","), 21);
+      }
+      g.line(88, 307, 712, 307, dim);
+      g.line(x(time), 67, x(time), 316, light, 3);
+      g.circle(x(time), 307, 6, gold);
+      center(g, 400, 387, g.choice ? "Bir birim   ·   0,50 sn" : "Bir birim   ·   0,25 sn", 22, teal);
+    }),
+  };
+
   const accent = "icrada-vurgu-ve-aksan";
   scenes[accent] = {
     title: "Aynı do, dört ayrı dokunuş",

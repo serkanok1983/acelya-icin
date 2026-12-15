@@ -158,32 +158,6 @@
       "Bir grubun içinden",
       "Çoğul, iyelik ve ayrılma parçaları “okuyabileceklerimiz arasından” anlamını kurar.",
     ],
-    [
-      "turkce-dilbilgisinin-temelleri",
-      "Kitap nasıl bir yere dönüşür?",
-      "Aynı köke gelen dört parça anlamı adım adım değiştiriyor.",
-      ["kitap", "lık", "lar", "ımız", "da"],
-      "kitaplıklarımızda",
-      "Nesne",
-      "Kök bir nesneyi adlandırır.",
-      "Yeni ad",
-      "“-lık” eklenince kitapların konduğu eşyanın adı oluşur.",
-      "Yer bildir",
-      "Çoğuldan sonra gelen iyelik ve bulunma ekleri kitaplıkların kiminle ilişkili olduğunu ve konumu anlatır.",
-    ],
-    [
-      "turkcenin-ses-yapisi",
-      "Kökün ardından ses seçimi",
-      "Ağaç sözcüğünden başlayarak her yeni ekte hangi ünlünün ve ünsüzün duyulduğunu izle.",
-      ["ağaç", "lığ", "ı", "ndan"],
-      "ağaçlığından",
-      "Türet",
-      "Ağaç kökü “-lık” ile birleşince “ağaçlık” olur.",
-      "Yumuşama",
-      "Ünlüyle başlayan iyelik eki önünde türemiş sözcüğün sonundaki k, ğ olur.",
-      "Bağlantı",
-      "İyelikli biçime ayrılma eki geldiğinde arada n duyulur. Sonuç “ağaçlığından”dır.",
-    ],
   ];
   const inflections = {
     "sozdizimi-ve-dilbilgisi": {
@@ -202,46 +176,6 @@
             "Oku kökü eylemi gösterir.",
             "Yeterlik ve gelecek anlamı korunur. Çoğul ve iyelik ekleri bu eylemi adlaştıran yapıya katılır.",
             "Son ek çıkınca “okuyabileceklerimiz” kalır. Artık grup içinden ayrılma anlamı yoktur.",
-          ],
-        ],
-      },
-    },
-    "turkce-dilbilgisinin-temelleri": {
-      parts: ["kitap", "lık", "lar", "ımız", "a"],
-      result: "kitaplıklarımıza",
-      choices: {
-        label: "Yer veya yön",
-        options: ["Bulunma eki", "Yönelme eki"],
-        results: [
-          "“Kitaplıklarımızda” varlığın bulunduğu yeri gösterir.",
-          "Son parça -a olunca “kitaplıklarımıza” yönelmeyi, -da ile biten biçim ise bulunmayı anlatır.",
-        ],
-        captions: [
-          null,
-          [
-            "Kitap köküne yeniden bak.",
-            "Kitaplık adı, çoğul ve iyelik ekleri bu iki biçimde ortaktır.",
-            "Son parça -a olunca “kitaplıklarımıza” yönelmeyi, -da ile biten biçim ise bulunmayı anlatır.",
-          ],
-        ],
-      },
-    },
-    "turkcenin-ses-yapisi": {
-      parts: ["ağaç", "lık", "tan"],
-      result: "ağaçlıktan",
-      choices: {
-        label: "İyelikten önceki yapı",
-        options: ["İyelik eki var", "İyelik eki yok"],
-        results: [
-          "İyelik ünlüsünden önce k, ğ’ye döner. Ayrılma ekinden önce n duyulur.",
-          "“Ağaçlıktan” biçiminde -tan gelir. İyelikli biçimdeki ğ ve aradaki n bu dizide yoktur.",
-        ],
-        captions: [
-          null,
-          [
-            "Ağaç kökü ve -lık eki “ağaçlık” biçimini kurar.",
-            "İyelik ünlüsü gelmeyince k korunur. Ayrılma eki bu kez doğrudan sert ünsüzlü gövdeye eklenir.",
-            "“Ağaçlıktan” biçiminde -tan gelir. İyelikli biçimdeki ğ ve aradaki n bu dizide yoktur.",
           ],
         ],
       },
@@ -469,60 +403,710 @@
       "“Can”, “dan”, “san” ve “dır” büyük, öteki dört hece küçük taşla gösteriliyor. Sekiz hecenin yapısı iki ayrı gruba ayrılıyor.",
     ],
   );
-  add(
-    "dram-ve-tiyatro",
-    "Mühür ne zaman kırıldı?",
-    "Bir sahne yönergesinden tanıma anına giden üç somut izi takip et.",
+  // İki okumada ortak kalan ipuçlarını aynı yerde tut.
+  function reading(slug, title, lead, label, options, chapters, results, draw) {
+    scenes[slug] = {
+      title,
+      lead,
+      draw,
+      steps: chapters.map(([title, text]) => ({ title, text })),
+      choices: {
+        label,
+        options,
+        results,
+        captions: [null, chapters.map(([, text, other]) => other || text)],
+      },
+    };
+  }
+  const midnight = "#132337",
+    cream = "#fff2cf",
+    mint = "#76ead2",
+    sunset = "#ffb570";
+  function light(g, upper, lower) {
+    const sky = g.ctx.createLinearGradient(0, 0, 0, 400);
+    sky.addColorStop(0, upper);
+    sky.addColorStop(1, lower);
+    g.rect(0, 0, 800, 400, sky);
+  }
+  function centered(g, x, y, value, size = 32, color = cream) {
+    g.text(x, y, value, size, color, "center");
+  }
+  function strip(g, text) {
+    g.rect(0, 332, 800, 68, midnight);
+    centered(g, 400, 379, text, 33);
+  }
+  function smooth(g, t, a, b) {
+    const p = g.phase(t, a, b);
+    return p * p * (3 - 2 * p);
+  }
+  function brassKey(g, x, y, angle) {
+    const c = g.ctx;
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    g.circle(0, 0, 18, null, "#c67832", 9);
+    g.circle(0, -1, 18, null, "#ffdc86", 6);
+    g.line(0, 18, 0, 76, "#c67832", 11);
+    g.line(-2, 18, -2, 73, "#ffdf8e", 6);
+    for (const h of [56, 72]) g.line(1, h, 15, h, "#ffca60", 8);
+    c.restore();
+  }
+  reading(
+    "turkce-dilbilgisinin-temelleri",
+    "Atlas nerede, nereye gidiyor?",
+    "Altın renkli atlası izle. Yerini tarif ederken ve onu rafa taşırken “kitaplıklarımız” sözcüğünün sonuna hangi eki getirirsin?",
+    "Yer veya yön",
+    ["Bulunma eki", "Yönelme eki"],
     [
-      ["Mühür", "Yazılı yönerge sahnede görünür bir eyleme dönüşür. Mührün iki yarısı birbirinden ayrılır."],
-      ["Söz", "Bekçinin “Bu mühür senindi” sözü, nesneyi kişinin geçmişine bağlar."],
       [
-        "Tepki",
-        "Anahtarın düşüşü karakterin bedensel tepkisidir. Tanıma anını sözle birlikte yorumlayabilirsin.",
+        "Adı kur",
+        "Kitap, eline aldığın nesne. Kökün yanına -lık geldiğinde onu saklayabileceğin eşyanın adı oluşuyor.",
+      ],
+      [
+        "Kimin?",
+        "İkinci kitaplık belirdiğinde -lar ekleniyor. İki kitaplığı birlikte gösteren çizginin altında -ımız ekini ara. İkisi de bizim.",
+      ],
+      [
+        "Yeri sor",
+        "Atlasın bulunduğu rafı göster. “Nerede duruyor?” sorusunun yanıtında son parça -da.",
+        "Altın renkli atlasın yolunu izle. “Nereye taşıyoruz?” sorusunun yanıtında son parça -a.",
       ],
     ],
+    [
+      "Atlas kitaplıklarımızda duruyor. Son ek -da, atlasın bulunduğu yeri bildiriyor.",
+      "Atlası kitaplıklarımıza taşıyoruz. Son ek -a, hareketin hedefini gösteriyor.",
+    ],
     (g, t) => {
-      let p = g.phase(t, 0.13, 0.5);
-      for (let i = 0; i < 2; i++) {
-        let ctx = g.ctx;
-        ctx.save();
-        ctx.translate(235 + (i ? 1 : -1) * (2 + 18 * p), 180);
-        ctx.beginPath();
-        ctx.rect(i ? 0 : -50, -52, 50, 104);
-        ctx.clip();
-        g.circle(0, 0, 47, red, "#713d34", 3);
-        g.circle(0, 0, 32, null, "#d3a684", 2);
-        ctx.restore();
+      light(g, "#30273c", "#6d4144");
+      const c = g.ctx,
+        second = smooth(g, t, 0.28, 0.47),
+        ours = g.phase(t, 0.44, 0.65),
+        travel = smooth(g, t, 0.58, 0.98);
+      function volume(x, y, w, h, tone) {
+        g.rect(x, y - h, w, h, tone, midnight, 2);
+        for (let d of [7, h - 9]) g.line(x + 4, y - d, x + w - 4, y - d, "#fff1c9b0", 2);
       }
-      key(g, 515, 141 + (g.choice ? 0 : 94) * g.phase(t, 0.58, 0.95), 1.6);
-      caption(
+      for (let j = 0; j < 2; j++) {
+        const x = 100 + j * 323;
+        c.save();
+        c.globalAlpha = j ? second : 1;
+        c.translate(x, j ? 32 * (1 - second) : 0);
+        g.rect(0, 29, 277, 195, "#291d2c", "#ab654a", 11);
+        for (let y of [123, 220]) {
+          g.line(0, y, 277, y, "#d88d60", 8);
+          for (let i = 0; i < 10; i++) {
+            if (!j && y === 123 && (i === 4 || i === 5)) continue;
+            volume(
+              12 + i * 25,
+              y - 6,
+              24,
+              48 + ((i * 17 + y + j * 11) % 32),
+              ["#477075", "#a64648", "#517267", "#935c72", "#376786"][(i + y + j) % 5],
+            );
+          }
+        }
+        g.rect(-9, 21, 295, 10, "#e8b17c");
+        c.restore();
+      }
+      const x = g.choice ? -70 + 190 * travel : 120,
+        y = g.choice ? 216 - 99 * travel - 35 * Math.sin(travel * Math.PI) : 117;
+      if (g.choice && travel > 0) {
+        c.save();
+        c.setLineDash([6, 10]);
+        c.beginPath();
+        c.moveTo(50, 216);
+        c.quadraticCurveTo(145, 97, 240, 117);
+        c.strokeStyle = cream;
+        c.lineWidth = 4;
+        c.stroke();
+        c.restore();
+      }
+      if (!g.choice) {
+        const radius = 27 + 9 * (Math.sin(t * 19) + 1);
+        g.circle(240, 80, radius + 7, null, "#ffe99fbb", 4);
+        g.circle(240, 80, radius, null, "#ffe99f88", 3);
+      }
+      c.save();
+      c.translate(x + 120, y);
+      c.rotate(g.choice ? (travel - 1) * 0.23 : 0);
+      c.shadowBlur = 11 + 6 * Math.cos(20 * t);
+      c.shadowColor = "#ffc257";
+      volume(-7, 0, 43, 74, "#f29d28");
+      c.shadowBlur = 0;
+      g.circle(14, -38, 11, midnight, cream, 2);
+      g.line(14, -46, 14, -30, cream, 2);
+      g.line(6, -38, 22, -38, cream, 2);
+      c.restore();
+      if (ours)
+        g.path(
+          [
+            [101, 236],
+            [101, 248],
+            [101 + 600 * ours, 248],
+            [101 + 600 * ours, 236],
+          ],
+          mint,
+          4,
+        );
+      const parts = ["kitap", "lık", "lar", "ımız", g.choice ? "a" : "da"];
+      parts.forEach((v, i) => {
+        const p = i ? smooth(g, t, [0, 0.1, 0.28, 0.44, 0.62][i], [0, 0.3, 0.47, 0.65, 0.82][i]) : 1;
+        if (!p) return;
+        c.save();
+        c.globalAlpha = p;
+        centered(
+          g,
+          [153, 290, 399, 518, 649][i],
+          306 - 14 * (1 - p),
+          v,
+          46,
+          [cream, sunset, mint, mint, sunset][i],
+        );
+        c.restore();
+      });
+      strip(
         g,
-        t < 0.47
-          ? "[Mühür kırılır.]"
-          : t < 0.72
-            ? "“Bu mühür senindi.”"
-            : g.choice
-              ? "[Anahtarı tutmayı sürdürür.]"
-              : "[Anahtar elinden düşer.]",
+        t < 0.28
+          ? "Hangi eşya?"
+          : t < 0.6
+            ? "Kaç tane?   Kimin?"
+            : t < 0.82
+              ? g.choice
+                ? "Atlası nereye taşıyoruz?"
+                : "Atlas nerede duruyor?"
+              : g.choice
+                ? "Kitaplıklarımıza taşıyoruz."
+                : "Kitaplıklarımızda duruyor.",
       );
     },
   );
-  scenes["dram-ve-tiyatro"].choices = {
-    label: "Son sahne yönergesi",
-    options: ["Anahtar düşer", "Anahtar elde kalır"],
-    results: [
-      "Düşen anahtar, bekçinin sözüne gözlenebilir bir bedensel tepki ekler.",
-      "Anahtar düşmeyince tanıma yorumunun bedensel dayanağı kaybolur. Mühür ve söz hâlâ yorumlanabilir.",
-    ],
-    captions: [
-      null,
+  reading(
+    "turkcenin-ses-yapisi",
+    "Bir ek iki harfi nasıl değiştirir?",
+    "“Ağaçlıktan geçtim.” Bir de köyün ağaçlığından geçtiğini söyle. Aynı çıkış noktasından iki ayrı sözcüğe giden yolu izle.",
+    "İyelik eki",
+    ["İyelik eki var", "İyelik eki yok"],
+    [
+      ["Gövde", "Ağaç köküne -lık geldi. Kökteki ç yerinde duruyor. Gövdenin sonundaki k harfine bak."],
       [
-        "Mühür yine ikiye ayrılır.",
-        "Bekçi yine aynı sözü söyler. Anahtarı tuttuğu yüksekliği izle.",
-        "Anahtar düşmeyince tanıma yorumunun bedensel dayanağı kaybolur. Mühür ve söz hâlâ yorumlanabilir.",
+        "Komşu",
+        "Köyün ağaçlığı derken iyelik ünlüsü ı geliyor. Yazıda k, ğ oluyor. Hâl ekinden önce araya bir n giriyor.",
+        "Ağaçlık sözcüğüne doğrudan ayrılma eki gelecek. Araya bir ünlü girmediği için k yerinde kalıyor.",
+      ],
+      [
+        "Ayrılma",
+        "Bağlantıyı sağlayan n’den sonra -dan geliyor. Bu iki yolda ekin ünlüsü aynı kaldı.",
+        "Sert k’den sonra ek -tan biçimini alıyor. -dan ile -tan arasındaki seçimi gövdenin son ünsüzü belirledi.",
       ],
     ],
-  };
+    [
+      "Köyün ağaçlığından geçtim. İyelik ünlüsünden önce k, yazıda ğ oldu. Ardından gelen n, ayrılma ekinin d ile başlamasına yol açtı.",
+      "Ağaçlıktan geçtim. Sert k korundu ve ona bitişen ayrılma eki t ile başladı.",
+    ],
+    (g, t) => {
+      light(g, "#122538", "#234953");
+      centered(g, 400, 55, "ağaç   +   lık", 38);
+      const selected = g.choice ? 1 : 0;
+      for (let j = 0; j < 2; j++) {
+        const y = 134 + 132 * j,
+          active = selected === j,
+          col = active ? (j ? sunset : mint) : "#a9bcc6";
+        const nodes = j ? ["k", "t", "a", "n"] : ["ğ", "ı", "n", "d", "a", "n"];
+        const pos = nodes.map((v, i) => [i * 74 + 315 + (j && i ? 148 : 0), y]);
+        const path = (p) => [160 + 155 * p, 200 + (y - 200) * (0.5 - 0.5 * Math.cos(Math.PI * p))];
+        const curve = Array.from({ length: 41 }, (_, i) => path(i / 40));
+        g.path([...curve, ...pos], active ? "#577878" : "#4a6070", 5);
+        centered(g, 208, j ? 294 : 112, j ? "İyeliksiz" : "İyelikli", 25, col);
+        if (active) {
+          const p = g.phase(t, 0, 0.36);
+          g.path(curve.slice(0, 1 + Math.ceil(40 * p)), col, 6);
+          if (p < 1) g.circle(...path(p), 13, col, cream, 3);
+          const to = 315 + 370 * g.phase(t, 0.36, 1);
+          if (t >= 0.36) g.line(315, y, to, y, col, 6);
+        }
+        nodes.forEach((v, i) => {
+          const [x, h] = pos[i];
+          const on = active && t >= 0.36 + ((x - 315) / 370) * 0.62;
+          const emphasis = on && (v === "t" || v === "d" || (v === "n" && i === 2));
+          g.circle(x, h, on ? 31 : 28, on ? (emphasis ? cream : col) : midnight, col, 3);
+          if (on || t > 0.92) centered(g, x, h + 11, v, 34, on ? midnight : col);
+          else g.circle(x, h, 4, col);
+        });
+        if (active && t >= 0.36) {
+          const to = 315 + 370 * g.phase(t, 0.36, 1);
+          const flip = j ? 1 : -1;
+          g.path(
+            [
+              [to - 10, y + 59 * flip],
+              [to + 10, y + 59 * flip],
+              [to, y + 39 * flip],
+            ],
+            null,
+            1,
+            cream,
+            true,
+          );
+        }
+      }
+      g.rect(16, 164, 176, 72, midnight, cream, 3);
+      centered(g, 104, 211, "ağaçlık", 37);
+      const suffix =
+        t < 0.34
+          ? "Son harf  k"
+          : t < 0.68
+            ? selected
+              ? "k korunur"
+              : t < 0.48
+                ? "k → ğ"
+                : t < 0.6
+                  ? "ğ + ı"
+                  : "ğ + ı + n"
+            : selected
+              ? "k + tan"
+              : "n + dan";
+      strip(g, t < 0.9 ? suffix : selected ? "ağaçlıktan" : "köyün ağaçlığından");
+    },
+  );
+  reading(
+    "dram-ve-tiyatro",
+    "Anahtar düşünce ne öğreniriz?",
+    "İki provada da aynı sözler var. Kapıyı kimin kapattığını öğrendiğin anı, oyuncunun tepki verdiği andan ayır.",
+    "Son sahne yönergesi",
+    ["Anahtar düşer", "Anahtar elde kalır"],
+    [
+      ["Mühür", "Mühür kırılıyor. Üstündeki işarete bakarak onun kime ait olduğunu söyleyebilir misin?"],
+      [
+        "İki ses",
+        "Bekçi mührün sahibini söylüyor. Giden kişinin “benmişim” sözü geçmişteki eylemi kimin yaptığını açığa vuruyor.",
+      ],
+      [
+        "Sessizlik",
+        "Oyuncu parmaklarını açıyor. Anahtarın düşüşü, biraz önce işittiğin sözün etkisini görünür kılabilir.",
+        "Oyuncu anahtarı hâlâ tutuyor. Yeni bilgiyi hangi replikten edindiğini hatırla. Oyuncunun içinden ne geçtiğini kestirmek güçleşti mi?",
+      ],
+    ],
+    [
+      "“Kapıyı kapatan benmişim” sözüyle kişi geçmişteki payını anlıyor. Anahtarın ardından düşmesi, sarsıldığı yorumuna bir dayanak daha veriyor.",
+      "Oyuncu anahtarı bırakmıyor. Tanımayı yine “benmişim” sözüne dayandırabilirsin. Tepkisini sakladığı yorumu için başka bir ipucu gerekir.",
+    ],
+    (g, t) => {
+      light(g, "#1d162d", "#7e4046");
+      const c = g.ctx;
+      for (let j = 0; j < 2; j++) {
+        let x = j ? 800 : 0;
+        for (let i = 0; i < 5; i++) {
+          const w = (j ? -1 : 1) * (96 - i * 19 - 35 * g.phase(t, 0, 0.35));
+          g.path(
+            [
+              [x, 0],
+              [x + w, 0],
+              [x + w * 0.39, 179],
+              [x + w, 315],
+              [x, 315],
+            ],
+            null,
+            1,
+            i % 2 ? "#6d203d" : "#9e3041",
+            true,
+          );
+        }
+      }
+      g.rect(0, 294, 800, 38, "#623034");
+      for (let i = 0; i < 13; i++) g.line(i * 70, 294, i * 89 - 116, 332, "#311e32", 2);
+      const beam = g.phase(t, 0.25, 0.78),
+        drop = g.choice ? 0 : g.phase(t, 0.69, 0.935);
+      const x = 184 + 369 * beam;
+      g.path(
+        [
+          [354, 0],
+          [426, 0],
+          [x + 120, 296],
+          [x - 120, 296],
+        ],
+        null,
+        1,
+        "#ffde8950",
+        true,
+      );
+      for (let k = 0; k < 2; k++) {
+        const dir = k ? 1 : -1,
+          split = smooth(g, t, 0.035, 0.3);
+        c.save();
+        c.translate(199 + dir * 26 * split, 193);
+        c.rotate(dir * 0.19 * split);
+        c.beginPath();
+        c.moveTo(0, -78);
+        for (let i = 0; i < 7; i++) c.lineTo(i % 2 ? 11 : -8, -60 + 20 * i);
+        c.lineTo(0, 78);
+        c.lineTo(dir * 83, 78);
+        c.lineTo(dir * 83, -78);
+        c.clip();
+        g.circle(0, 0, 69, "#b74142", "#692037", 6);
+        g.circle(0, 0, 55, null, "#ffc797", 4);
+        g.path(
+          [
+            [-37, 18],
+            [-29, -17],
+            [-12, 1],
+            [0, -28],
+            [12, 1],
+            [29, -17],
+            [37, 18],
+          ],
+          "#ffbe7a",
+          6,
+          null,
+          true,
+        );
+        c.restore();
+      }
+      const open = g.choice ? 0 : smooth(g, t, 0.625, 0.72);
+      g.rect(624, 93, 145, 61, "#343558", "#c1976c", 3);
+      g.line(650, 123, 572, 107, "#efb488", 42);
+      for (let i = 0; i < 3; i++)
+        g.line(578 + i * 19, 103, 568 + i * 20 + 23 * open, 134 - 13 * open + i * 5, "#df9e78", 19);
+      const after = g.phase(t, 0.935, 1),
+        h = 141 + 141 * drop * drop - 8 * Math.sin(Math.PI * after);
+      brassKey(g, 551 - 38 * drop, h, 0.11 * Math.sin(t * 13) - 1.55 * drop);
+      g.line(601, 113, 552 + 24 * open, 126 - 27 * open, "#ffd3aa", 24);
+      if (after && !g.choice)
+        for (let i = 0; i < 5; i++) {
+          const a = Math.PI * (0.16 + i * 0.17);
+          g.line(
+            522 + 28 * Math.cos(a),
+            283 - 24 * Math.sin(a),
+            522 + (44 + 27 * after) * Math.cos(a),
+            283 - (37 + 22 * after) * Math.sin(a),
+            sunset,
+            4,
+          );
+        }
+      const stage = t < 0.3 ? 0 : t < 0.49 ? 1 : t < 0.675 ? 2 : 3;
+      centered(
+        g,
+        400,
+        57,
+        ["Mühür kırılır.", "“Bu mühür senindi.”", "“Kapıyı kapatan benmişim.”", "Sessizlik"][stage],
+        34,
+      );
+      strip(
+        g,
+        [
+          "Mührü tanıdın mı?",
+          "Bekçi konuşuyor.",
+          "Giden kişi yanıtlıyor.",
+          g.choice ? "Anahtar elde kalıyor." : drop < 1 ? "Parmaklar açılıyor." : "Anahtar yere düşüyor.",
+        ][stage],
+      );
+    },
+  );
+  reading(
+    "edebiyat-elestirisi-bicim-ve-gosterge",
+    "Açılıştan sonraki sabah",
+    "Öykü açılış günü bitiyor. Ertesi sabahı iki ayrı biçimde hayal et. Eski saatin altına her sabah bırakılan tasın izini sür.",
+    "Meydandaki su tası",
+    ["Tas bırakılıyor", "Tas kaldırılıyor"],
+    [
+      [
+        "Geçmiş",
+        "“Her sabah” ile “bırakılırdı” sözleri eski saatin altındaki su tasını bir alışkanlığa bağlıyor. Tası bırakanın adı geçiyor mu?",
+      ],
+      [
+        "Açılış",
+        "Saatin çerçevesi değişiyor. Yeni kadranla birlikte ertesi sabaha geçiyoruz. Bundan sonrasını metinde bulabilir misin?",
+      ],
+      [
+        "Olasılık",
+        "Yeni saatin altında tası yeniden görüyoruz. Bir sabah daha su bırakılmış olması her gün süreceğini gösterir mi?",
+        "Tas gözden kayboluyor. Aynı alışkanlığın başka bir yerde sürüp sürmediğini bu meydandan anlayabilir misin?",
+      ],
+    ],
+    [
+      "Tas yeni saatin altında yine suyla dolu. Eski alışkanlığın bir sabah daha sürdüğünü hayal ettik. Öykü bize yalnız geçmişte yinelendiğini söylüyor.",
+      "Yeni saatin altında tas görünmüyor. Bu olası devam sahnesi, başka bir yerde su bırakılıp bırakılmadığı konusunda bilgi vermiyor.",
+    ],
+    (g, t) => {
+      light(g, "#273a5d", "#ffbf85");
+      const dawn = g.phase(t, 0.3, 1),
+        change = smooth(g, t, 0.32, 0.56),
+        remove = g.choice ? smooth(g, t, 0.51, 0.9) : 0;
+      const c = g.ctx;
+      g.circle(615, 277 - 146 * dawn, 64, "#ffde92");
+      g.circle(615, 277 - 146 * dawn, 82, "#ffe09733");
+      for (let i = 0; i < 10; i++) {
+        const x = i * 84,
+          y = 198 + 31 * Math.sin(i * 13);
+        g.rect(x, y, 80, 300 - y, "#493c57");
+        g.path(
+          [
+            [x, y],
+            [x + 40, y - 30],
+            [x + 80, y],
+          ],
+          null,
+          1,
+          "#493c57",
+          true,
+        );
+        for (let j = 0; j < 3; j++)
+          g.rect(x + 10 + j * 23, y + 14, 11, 17, (j + i) % 2 ? "#997566" : "#f7b478");
+      }
+      g.rect(0, 268, 800, 64, "#92655b");
+      for (let i = 0; i < 12; i++) g.line(i * 71, 269, i * 94 - 144, 330, "#694753", 3);
+      g.rect(310, 102, 158, 184, "#966e56", midnight, 5);
+      for (let i = 0; i < 4; i++) g.rect(325 + i * 37, 128, 17, 148, "#6f4c48");
+      const frame = 89 - 16 * Math.sin(Math.PI * change);
+      g.circle(389, 147, frame, change > 0.5 ? mint : "#bb7948", midnight, 5);
+      clock(g, 389, 147, frame - 12, t * 2 * Math.PI, Math.PI * 1.5 + t * 0.52);
+      g.rect(373, 220, 32, 48, "#73504a");
+      c.save();
+      c.translate(389 + 505 * remove, 271 - 44 * Math.sin(Math.PI * remove));
+      c.scale(1.5, 1.5);
+      bowl(g, 0, 0);
+      c.restore();
+      if (!g.choice && t > 0.55) {
+        const fall = g.phase(t, 0.55, 0.82);
+        if (fall < 1) g.circle(389, 222 + 49 * fall * fall, 7, "#a0edff");
+        if (fall === 1) {
+          c.save();
+          c.translate(389, 273);
+          c.scale(1, 0.2);
+          g.circle(0, 0, 6 + 56 * g.phase(t, 0.82, 1), null, "#78ebff", 5);
+          c.restore();
+        }
+      }
+      centered(g, 149, 69, t < 0.45 ? "Eski saat" : "Yeni saat", 30);
+      strip(
+        g,
+        t < 0.32
+          ? "Her sabah su bırakılırdı."
+          : t < 0.56
+            ? "Açılış günü"
+            : g.choice
+              ? "Ertesi sabah tası kaldırıyorlar."
+              : "Ertesi sabah yine su var.",
+      );
+    },
+  );
+  reading(
+    "karakter-ve-karakter-psikolojisi",
+    "Defne hangi anda karar verdi?",
+    "“Kural kuraldır.” Defne bekçinin sözünü tekrarlıyor. Paltonun cebine doğru ilerleyen anahtarı durdurup iki olası son düşün.",
+    "Anahtara ne oluyor?",
+    ["Arkadaşının cebine giriyor", "Geri çekiliyor"],
+    [
+      [
+        "Söz",
+        "Defne’nin sözü bekçiden aldığını biliyoruz. Bu sözü içtenlikle mi, alayla mı söylediğini anlatıcı açıklıyor mu?",
+      ],
+      [
+        "Yaklaşma",
+        "Anahtarın konumu değişiyor. Sarı iz yalnızca o ana kadar gördüğün hareketi gösteriyor. Henüz hangi karardan emin olamazsın?",
+      ],
+      [
+        "Eşik",
+        "Anahtarın ucu dikiş çizgisini geçiyor. Arkadaşına yardım ettiği yorumunu sınamak için kural hakkında ne öğrenmek istersin?",
+        "İkinci iz ilkinden ayrılıyor. Anahtar geri döndü. Defne’nin korktuğu yorumunu destekleyecek bir ayrıntı düşünebilir misin?",
+      ],
+    ],
+    [
+      "Defne anahtarı arkadaşının cebine koydu. Kural anahtarı paylaşmayı yasaklıyorsa sözle davranış arasında gerilim var. Kuralın içeriği metinde açık kalıyor.",
+      "Anahtar arkadaşının cebine girmedi. Defne’nin neden geri çekildiği açık kalıyor. Bekçiyi fark etmesi ile fikrini değiştirmesi iki ayrı olasılık.",
+    ],
+    (g, t) => {
+      light(g, "#36283d", "#765054");
+      const c = g.ctx;
+      g.line(600, 0, 600, 41, "#e1b67f", 6);
+      g.path(
+        [
+          [443, 119],
+          [600, 36],
+          [757, 119],
+        ],
+        "#dfae76",
+        6,
+        null,
+        true,
+      );
+      g.path(
+        [
+          [448, 330],
+          [411, 306],
+          [462, 105],
+          [562, 58],
+          [629, 58],
+          [736, 105],
+          [784, 306],
+          [738, 323],
+          [704, 208],
+          [722, 333],
+          [474, 333],
+          [488, 194],
+        ],
+        midnight,
+        5,
+        "#508586",
+        true,
+      );
+      g.path(
+        [
+          [523, 78],
+          [566, 48],
+          [603, 165],
+          [631, 47],
+          [676, 80],
+          [649, 104],
+          [666, 119],
+          [604, 177],
+          [536, 119],
+          [549, 104],
+        ],
+        midnight,
+        4,
+        "#97b49d",
+        true,
+      );
+      g.line(606, 174, 606, 331, midnight, 3);
+      for (let i = 0; i < 4; i++) g.circle(626, 188 + i * 37, 7, sunset, midnight, 2);
+      centered(g, 204, 69, "“Kural kuraldır.”", 37);
+      const point = (u) => {
+        const p = smooth(g, u, 0.04, 0.62),
+          end = smooth(g, u, 0.62, 0.99);
+        return [
+          100 + 433 * p - (g.choice ? 378 : 0) * end,
+          180 - 49 * Math.sin(p * Math.PI) - 30 * p + (g.choice ? 111 : 84) * end,
+        ];
+      };
+      const [x, y] = point(t);
+      c.save();
+      c.setLineDash([6, 12]);
+      g.path(
+        Array.from({ length: 90 }, (_, i) => point((i * t) / 89)),
+        sunset,
+        4,
+      );
+      c.restore();
+      brassKey(
+        g,
+        x,
+        y,
+        -0.84 * (1 - smooth(g, t, 0.05, 0.6)) + (g.choice ? 0.73 : 0) * smooth(g, t, 0.63, 0.98),
+      );
+      g.path(
+        [
+          [481, 246],
+          [588, 246],
+          [582, 308],
+          [533, 321],
+          [487, 308],
+        ],
+        midnight,
+        4,
+        "#326065",
+        true,
+      );
+      c.save();
+      c.setLineDash([4, 6]);
+      g.path(
+        [
+          [489, 254],
+          [580, 254],
+          [575, 302],
+          [533, 313],
+          [494, 302],
+          [489, 254],
+        ],
+        cream,
+        2,
+      );
+      c.restore();
+      strip(
+        g,
+        t < 0.62
+          ? "Defne’nin sözü değişmiyor."
+          : g.choice
+            ? "Anahtar geri dönüyor."
+            : "Anahtar cebin içine kayıyor.",
+      );
+    },
+  );
+  reading(
+    "siir-cozumleme",
+    "Bir fiilin değdiği iki dize",
+    "İlk dizeyi sesli oku. İkinci dizede yalnız bir sözcüğü değiştirince hem camın hareketi hem de dizenin uzunluğu nasıl değişiyor?",
+    "Rüzgârın hareketi",
+    ["Yalayan", "Sarsan"],
+    [
+      [
+        "Tat",
+        "“Dilimde bir tuz kıyısı.” Bir an için kıyının genişliğini dilinin ucunda hisset. Burada “dil” sözcüğünü hangi anlamda okudun?",
+      ],
+      [
+        "Hareket",
+        "Çizgiler cam boyunca kayıyor. “Yalayan” sözcüğünün her hecesinde bir ışık beliriyor. İlk dizedeki hangi sözcük bu hareketle yeniden canlanıyor?",
+        "Çerçeve yerinde kalırken cam titreşiyor. “Sarsan” sözcüğünün hecelerini say ve aynı sözcüğü “yalayan” ile değiştir.",
+      ],
+      [
+        "Ritim",
+        "Üç hecenin ardından ikinci dize yedi heceye ulaşıyor. Yalama hareketinin ilk dizedeki tada nasıl bağlandığını düşün.",
+        "İki heceli sözcükle ikinci dize altı heceye iniyor. Rüzgârı daha kesik duyduysan bunda anlamın ve hece sayısının payını ayrı ayrı tart.",
+      ],
+    ],
+    [
+      "“Yalayan” üç hece. Yedi heceli ikinci dizede dilin yaptığı bir hareket cama taşınıyor. İlk dizedeki tat, rüzgârın dokunuşuyla birleşebiliyor.",
+      "“Sarsan” iki hece. Altı heceli ikinci dize, rüzgârın cama uyguladığı kuvveti öne çıkarıyor. Dille kurulan doğrudan bağ zayıflıyor.",
+    ],
+    (g, t) => {
+      light(g, "#162138", "#26546a");
+      const c = g.ctx,
+        p = g.phase(t, 0.24, 0.86),
+        move = g.choice ? 10 * Math.sin(9 * Math.PI * p) * Math.sin(Math.PI * p) : 0;
+      serif(g, 218, 82, "Dilimde bir tuz kıyısı", 39, cream);
+      g.line(46, 96, 46 + 128 * g.phase(t, 0, 0.24), 96, mint, 4);
+      c.save();
+      c.translate(move, 0);
+      g.rect(469, 33, 282, 259, "#2a5065");
+      g.circle(679, 99, 39, "#ffe4a0");
+      for (let i = 0; i < 8; i++) {
+        const points = Array.from({ length: 49 }, (_, k) => [
+          469 + k * 5.875,
+          161 + 15 * i + Math.sin(0.26 * k + t * 7 + i) * 10,
+        ]);
+        g.path([...points, [751, 292], [469, 292]], null, 1, ["#498795", "#306b7f", "#295069"][i % 3], true);
+        g.path(points, "#bee6c697", 2);
+      }
+      g.line(607, 38, 607, 292, "#af8c6b", 10);
+      g.rect(469, 33, 282, 259, null, "#d5b26f", 6);
+      c.restore();
+      g.rect(452, 20, 316, 286, null, "#78594b", 10);
+      for (let i = 0; i < 4; i++) {
+        const n = g.phase(t, 0.16 + i * 0.025, 0.81);
+        const stop = g.choice ? 470 + move : 780;
+        const x = 74 + (stop - 74) * n;
+        const pts = Array.from({ length: 48 }, (_, k) => {
+          const xx = x - k * (2 + 3 * n);
+          return [xx, 155 + 26 * i + 13 * Math.sin(0.025 * xx - 9 * t + i * 0.75)];
+        });
+        if (n > 0) {
+          c.save();
+          c.globalAlpha = 0.45 + 0.49 * n;
+          g.path(pts, i % 2 ? cream : mint, 3);
+          g.circle(...pts[0], 5, cream);
+          c.restore();
+        }
+      }
+      const parts = g.choice
+        ? ["Ca", "mı", "sar", "san", "rüz", "gâr"]
+        : ["Ca", "mı", "ya", "la", "yan", "rüz", "gâr"];
+      const count = Math.floor(g.phase(t, 0.21, 0.87) * parts.length);
+      parts.forEach((v, i) => {
+        const cx = 217 + (i - (parts.length - 1) / 2) * 55;
+        if (i < count) g.circle(cx, 298, 23, i < 2 || i >= parts.length - 2 ? cream : sunset);
+        centered(g, cx, 306, v, 23, i < count ? midnight : cream);
+      });
+      strip(g, t < 0.23 ? "Dilimde bir tuz kıyısı" : g.choice ? "Camı sarsan rüzgâr" : "Camı yalayan rüzgâr");
+    },
+  );
   add(
     "edebiyat-akimlari",
     "Memurun iki yönü",
@@ -578,54 +1162,6 @@
         "Tren yine perondan ayrılır. Memurun görev hakkında söylediği söz değişmez.",
         "“Görevim burada kalmak” diyen memurun anahtarı trenle aynı yöne gidiyor. Sözle eylem arasındaki farkı izle.",
         "Memurun trene binmesiyle söz ve eylem arasında gerilim doğar. Sözün içtenliği ve koşullar yeni yorumlara açılır.",
-      ],
-    ],
-  };
-  function square(g, t) {
-    clock(g, 226, 145, 51, t * 0.6);
-    bowl(g, 526, 225);
-    g.line(90, 258, 702, 258, honey, 2);
-  }
-  add(
-    "edebiyat-elestirisi-bicim-ve-gosterge",
-    "Meydanda saat ve tas",
-    "Yeni saatin yanında eski su tası duruyor. Metnin bu iki nesneyi nasıl yan yana getirdiğini oku.",
-    [
-      ["Saat", "Kadran kamusal zamanı okunur kılar."],
-      ["Tas", "Her sabah bırakılan su, aynı meydanda yinelenen farklı bir eylemin izidir."],
-      [
-        "Karşılaşma",
-        "İki nesneyi aynı bakışta görmek, yeni düzen ile eski alışkanlık arasındaki ilişkiyi yorumlamayı mümkün kılar.",
-      ],
-    ],
-    (g, t) => {
-      if (!g.choice) square(g, t);
-      else {
-        clock(g, 226, 145, 51, t * 0.6);
-        g.line(90, 258, 702, 258, honey, 2);
-        g.ctx.save();
-        g.ctx.globalAlpha = 1 - g.phase(t, 0.15, 0.62);
-        bowl(g, 526 + 90 * g.phase(t, 0.15, 0.62), 225);
-        g.ctx.restore();
-      }
-      let x = 226 + (g.choice ? 0 : 300) * g.phase(t, 0.2, 0.9);
-      g.line(x - 36, 282, x + 36, 282, red, 3);
-      caption(g, g.choice ? "Tası olmayan meydanda saat" : "Kadran ve kap  •  aynı meydanda iki işaret");
-    },
-  );
-  scenes["edebiyat-elestirisi-bicim-ve-gosterge"].choices = {
-    label: "Meydandaki su tası",
-    options: ["Tas bırakılıyor", "Tas kaldırılıyor"],
-    results: [
-      "Saat ve su tası, kamusal zaman ile yinelenen bakım eylemini aynı meydanda okumaya imkân verir.",
-      "Tası kaldırınca bakıma ilişkin nesnel ipucu kaybolur. Saat hâlâ kamusal zaman yorumuna dayanak verir.",
-    ],
-    captions: [
-      null,
-      [
-        "Meydanın kadranı görünüyor.",
-        "Tası bu kez çerçeveden çıkar. Taş zeminde geriye ne kaldığını izle.",
-        "Tası kaldırınca bakıma ilişkin nesnel ipucu kaybolur. Saat hâlâ kamusal zaman yorumuna dayanak verir.",
       ],
     ],
   };
@@ -866,77 +1402,6 @@
     ],
   };
   add(
-    "karakter-ve-karakter-psikolojisi",
-    "Söz ile cebin arasındaki mesafe",
-    "Defne’nin sözü ile anahtarı bıraktığı yeri birlikte incele.",
-    [
-      ["Söz", "Defne bekçinin “Kural kuraldır” sözünü tekrarlar."],
-      ["Eylem", "Anahtarı arkadaşının paltosunun cebine koyar."],
-      [
-        "Yorum",
-        "Kuralı savunuyor görünen bir söz ile arkadaşına yardım edebilecek bir eylem yan yana gelir. Gerekçe, sonraki kanıtlarla sınanacak bir yorumdur.",
-      ],
-    ],
-    (g, t) => {
-      let p = g.phase(t, 0.27, 0.85);
-      serif(g, 218, 158, "“Kural kuraldır.”", 29);
-      g.path(
-        [
-          [489, 102],
-          [534, 82],
-          [569, 100],
-          [593, 218],
-          [570, 226],
-          [562, 177],
-          [567, 292],
-          [469, 292],
-          [476, 177],
-          [459, 226],
-          [438, 212],
-        ],
-        ink,
-        3,
-        "#79918c",
-        true,
-      );
-      key(
-        g,
-        358 + 151 * (g.choice ? 0.8 * Math.sin(Math.PI * p) : p),
-        161 + 52 * (g.choice ? 0.8 * Math.sin(Math.PI * p) : p),
-        0.85,
-      );
-      g.path(
-        [
-          [493, 213],
-          [538, 213],
-          [534, 240],
-          [500, 249],
-        ],
-        ink,
-        2,
-        "#657e78",
-        true,
-      );
-      caption(g, "Söylenen söz ve yapılan iş ayrı kanıtlar sunar.");
-    },
-  );
-  scenes["karakter-ve-karakter-psikolojisi"].choices = {
-    label: "Anahtara ne oluyor?",
-    options: ["Arkadaşının cebine giriyor", "Geri çekiliyor"],
-    results: [
-      "Arkadaşının cebine giren anahtar, kuralı savunan söz ile yardım eylemi arasında gerilim oluşturur.",
-      "Anahtarın geri çekilmesiyle arkadaşına teslim edildiği yorumu desteğini yitirir. Vazgeçme nedeni hâlâ açık bir sorudur.",
-    ],
-    captions: [
-      null,
-      [
-        "Defne aynı sözü tekrarlar.",
-        "Anahtar cebe yaklaşır, ardından geri çekilir. Cebin ağzı ile anahtar arasındaki mesafeyi izle.",
-        "Anahtarın geri çekilmesiyle arkadaşına teslim edildiği yorumu desteğini yitirir. Vazgeçme nedeni hâlâ açık bir sorudur.",
-      ],
-    ],
-  };
-  add(
     "metinlerarasilik-ve-uyarlama",
     "Saatin sustuğunu kim söylüyor?",
     "Aynı bilgi doğrudan anlatılabilir ya da bir defterdeki cümleye dayandırılabilir.",
@@ -989,39 +1454,6 @@
     [
       "Saat dörtte duruyor. Olayı okura doğrudan anlatıcı bildiriyor.",
       "Saat yine dörtte duruyor. Bu sürümde bilginin kaynağı anlatıcının aktardığı defter kaydı.",
-    ],
-  );
-  add(
-    "siir-cozumleme",
-    "Rüzgârın iki fiili",
-    "Camı yalayan bir rüzgâr ile camı sarsan bir rüzgârın hareketlerini karşılaştır.",
-    [
-      ["Duyum", "“Dilimde bir tuz kıyısı” dizesi tat ve dokunma duyularına seslenir."],
-      ["Fiil", "“Yalayan” cam boyunca kayan bir hareketi, “sarsan” camın yerinden oynamasını çağrıştırır."],
-      [
-        "Bağ",
-        "Dil ile yalama arasındaki bağ, fiili değiştirdiğinde zayıflar. Sözcük seçimi iki dize arasındaki ilişkiyi değiştirir.",
-      ],
-    ],
-    (g, t) => {
-      let dx = g.choice ? 6 * Math.sin(t * 40) : 0;
-      g.rect(296 + dx, 76, 210, 198, "#b4c9c3", "#745f4c", 6);
-      g.line(400 + dx, 79, 400 + dx, 272, "#8b7761", 3);
-      for (let i = 0; i < 4; i++) {
-        let pts = [];
-        for (let n = 0; n < 54; n++) {
-          let x = 85 + n * 9,
-            y = 143 + i * 25 + Math.sin(n * 0.14 - t * 5 + i) * 13;
-          pts.push([x, y]);
-        }
-        g.path(pts, sea, 2);
-      }
-      caption(g, g.choice ? "“Camı sarsan rüzgâr”" : "“Camı yalayan rüzgâr”");
-    },
-    ["Yalayan", "Sarsan"],
-    [
-      "Rüzgâr çizgileri cam boyunca akıyor. Cam yerinde kalıyor. “Yalayan” sözü, ilk dizedeki “dilimde” ile duyusal bir bağ kuruyor.",
-      "Cam sağa sola titriyor. “Sarsan” sözü darbeyi öne çıkarıyor ve “dilimde” ile kurulan yalama çağrışımı zayıflıyor.",
     ],
   );
   add(

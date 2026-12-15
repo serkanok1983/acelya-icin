@@ -163,59 +163,65 @@
   }
   add(
     "algi-psikolojisi",
-    "Cetvel gelince çizgiler ne söylüyor?",
-    "İki çizginin uçlarındaki kanatlar değişirken ana gövdelerin uzunluğunu karşılaştır.",
+    "İlk bakışta hangi çizgi daha uzun?",
+    "Üstteki mi, alttaki mi, yoksa ikisi de aynı mı? Cetvel gelmeden birini seç. Kanatların uçlarını ölçüye katma.",
     [
-      ["Bak", "İki ana çizgi yataydır. Uçlarındaki kanatlar ters yönlere açılır."],
-      ["Ölç", "Cetvel kaydıkça iki çizginin de aynı başlangıç ve bitiş izine denk geldiğini gör."],
-      [
-        "Ayır",
-        "Uç biçimi uzunluk yargısını etkileyebilir. Kendi algın ile cetvelin gösterdiği uzunluğu ayrı kaydet.",
-      ],
+      ["Göz kararı", "İki yatay gövdeye sırayla bak. Çizgilerin iki yanındaki boşluklar farklı. Hangi noktaları başlangıç ve bitiş olarak aldın?"],
+      ["Uçları hizala", "İki çizgi yatayda kayıyor. Sol uçlar üst üste gelince sağdaki işaretlerin nereye düştüğünü izle."],
+      ["Cetveli oku", "Sıfırdan başlayıp son çizgiye kadar say. İlk izleniminle ölçümün uyuşması da ayrışması da mümkün. Öteki görünümde ne görüyorsun?"],
     ],
     (g, t) => {
-      for (let i = 0; i < 2; i++) {
-        let y = 131 + i * 110;
-        g.line(235, y, 565, y, light, 4);
-        let dir = i ? -1 : 1;
-        if (!g.choice)
-          for (let [x, d] of [
-            [235, dir],
-            [565, -dir],
-          ])
-            g.path(
-              [
-                [x + 36 * d, y - 29],
-                [x, y],
-                [x + 36 * d, y + 29],
-              ],
-              i ? red : teal,
-              4,
-            );
+      const slide = g.phase(t, 0.32, 0.59);
+      const shift = 66 * (1 - slide ** 2 * (3 - 2 * slide));
+      const measure = g.phase(t, 0.6, 0.94);
+      const end = 220 + 360 * measure;
+      const c = g.ctx;
+      label(g, 400, 42, t < 0.32 ? "Önce birini seç" : t < 0.6 ? "Sol uçları izle" : "Gövdenin uzunluğu", 25);
+      for (const i of [0, 1]) {
+        const y = 113 + 120 * i, left = 220 + (i ? shift : -shift), color = i ? red : teal;
+        g.line(left, y, left + 360, y, light, 6);
+        for (const side of [0, 1]) {
+          const x = left + 360 * side;
+          const outer = x + (i === side ? -49 : 49);
+          if (!g.choice) g.path([[outer, y - 35], [x, y], [outer, y + 35]], color, 6);
+          if (t >= 0.32) {
+            g.circle(x, y, 7, color, dark);
+            g.circle(x, y, 7 + 9 * (1 - slide), null, color);
+          }
+        }
       }
-      let y = 299 - 42 * g.phase(t, 0.14, 0.86);
-      rail(g, 235, y, 330, 15);
-      g.line(235, 107, 235, y, "#687e84", 1);
-      g.line(565, 107, 565, y, "#687e84", 1);
-      cap(g, "İki gövde aynı iki düşey iz arasındadır.");
+      if (t < 0.32) {
+        const x = 140 + 520 * t / 0.32;
+        g.line(140, 320, 660, 320, dark, 4);
+        g.line(140, 320, x, 320, gold, 4);
+        g.circle(x, 320, 7, gold);
+        cap(g, g.choice ? "Karşılaştırma   ·   iki düz uç çifti" : "Karşılaştırma   ·   ters yönlü kanatlar");
+        return;
+      }
+      c.save();
+      c.globalAlpha = slide;
+      c.setLineDash([6, 7]);
+      for (const x of [220, 580]) g.line(x, 72, x, 300, blue, 2);
+      c.restore();
+      if (t < 0.6) return;
+      g.rect(203, 290, 394, 67, "#263b47");
+      for (let j = 0; j <= 24; j++) {
+        const x = 220 + 15 * j;
+        g.line(x, 290, x, j % 6 ? 301 : 310, x <= end ? gold : "#738b99", 2);
+        if (j % 6 === 0) label(g, x, 340, j * 10, 22, light);
+      }
+      g.line(220, 290, end, 290, gold, 4);
+      g.line(end, 91, end, 289, gold, 2);
+      for (const y of [113, 233]) g.circle(end, y, 6, gold);
+      label(g, 400, 389, measure === 1 ? "İki gövde de 240 birim" : Math.round(measure * 240) + " birim", 22, gold);
     },
+    ["Ters yönlü kanatlar", "Kanatsız uçlar"],
+    [
+      "Üstte kanatlar dışa, altta içe açılıyor. İki gövde de cetvelin 0 ve 240 çizgilerine oturuyor. İlk yargını bu ölçüyle karşılaştır.",
+      "Kanatları kaldırınca gövdeler yine 0 ile 240 arasına sığıyor. Kanatlar varken verdiğin yanıt değişti mi?",
+    ],
   );
-  scenes["algi-psikolojisi"].choices = {
-    label: "Çizgi uçları",
-    options: ["Ters yönlü kanatlar", "Kanatsız uçlar"],
-    results: [
-      "Zıt kanatlara rağmen iki gövde 330 çizim birimi uzunluğundadır.",
-      "Kanatsız görünümde de iki çizgi eşit uzunluktadır. İki görünüm arasında kendi uzunluk yargını karşılaştır.",
-    ],
-    captions: [
-      null,
-      [
-        "Uçlardaki kanatları kaldır, çizgilerin başlangıç ve bitiş noktalarını koru.",
-        "Cetvel iki gövdenin altına ilerliyor. İşaretler yine aynı uçlara düşüyor.",
-        "Kanatsız görünümde de iki çizgi eşit uzunluktadır. İki görünüm arasında kendi uzunluk yargını karşılaştır.",
-      ],
-    ],
-  };
+  scenes["algi-psikolojisi"].choices.label = "Çizgi uçları";
   add(
     "bellek-ve-ogrenme",
     "İlk harf ne zaman yardım etti?",
@@ -764,31 +770,66 @@
   scenes["gestalt-psikolojisi-ve-algi"].choices.label = "Işıkların son düzeni";
   add(
     "humanistik-ve-varoluscu-psikoloji",
-    "Atölyeden sonra son otobüs",
-    "Elif’in öğretme isteğiyle ulaşım koşulunu aynı akşamın iki ayrı izi olarak izle.",
+    "Elif’in eve dönüşü",
+    "Elif sonuna kadar kalırsa atölyeden 18.00’de çıkacak. Durağa yürümek beş dakika sürüyor. Aynı akşamı iki sefer saatiyle izle.",
     [
-      [
-        "Değer",
-        "Elif için atölyede ders vermek anlamlıdır. Bu, okunan vakadaki kişinin bildirdiği bir değerdir.",
-      ],
-      ["Koşul", "Atölye bittiğinde son otobüs gitmişse pratik erişim güçlüğü doğar."],
-      ["Karşılaştır", "Otobüs saatini ileri alınca aynı değer korunurken fiilî seçenek değişir."],
+      ["Elif’in sözü", "“Birine ilk akorunu öğretmeyi seviyorum.” Saat 18.00’e kadar derste kalırsa Elif’in önünde hangi yol açık?"],
+      ["Yolun süresi", "Elif atölyeden çıkıp durağa yürürken alttaki saati izle. Durağa varmasıyla otobüsün kalkışı arasında kaç dakika var?"],
+      ["Kararı açık bırak", "Sefer saatini değiştir. Çizelgeye bakıp Elif’in yetişip yetişemeyeceğini söyleyebilirsin. Kalmak isteyip istemediğini öğrenmek için ona ne sorarsın?"],
     ],
     (g, t) => {
-      g.rect(117, 125, 121, 118, "#5a777a", light, 2);
-      g.rect(161, 169, 39, 74, dark);
-      person(g, 251 + 158 * t, 250, teal, 1.15);
-      let d = g.choice ? g.phase(t, 0.74, 1) : g.phase(t, 0.16, 0.6);
-      let x = 493 + 158 * d;
-      g.rect(x, 182, 86, 53, gold);
-      for (let i = 0; i < 3; i++) g.rect(x + 7 + i * 24, 190, 17, 17, dark);
-      [17, 68].forEach((k) => g.circle(x + k, 236, 8, dark, light, 1));
-      cap(g, g.choice ? "Geç sefer var." : "Son sefer atölye dağılmadan hareket ediyor.");
+      const m = t * 30, dep = g.choice ? 25 : 5, walk = g.phase(m, 10, 15);
+      const time = min => (min < 10 ? "17." : "18.") + String(Math.floor(min + 50) % 60).padStart(2, "0");
+      const sky = g.ctx.createLinearGradient(0, 0, 0, 260);
+      sky.addColorStop(0, "#102235");
+      sky.addColorStop(1, "#915c54");
+      g.rect(0, 0, 800, 260, sky);
+      g.circle(640, 102 + 80 * t, 36, "#f7c288");
+      for (let i = 0; i < 19; i++) {
+        const x = i * 44, y = 182 - i * 29 % 73;
+        g.rect(x, y, 42, 260 - y, "#263446");
+        for (let j = 0; j < 4; j++) if ((i * 7 + j) % 3) g.rect(x + 9 + 16 * (j%2), y + 9 + 17 * (j>>1), 7, 10, "#bd9070");
+      }
+      g.text(36, 47, "Son sefer   " + time(dep), 25, gold);
+      label(g, 666, 47, time(m), 32);
+      g.rect(33, 99, 184, 155, "#365468");
+      g.rect(24, 88, 202, 14, teal);
+      label(g, 125, 136, "Atölye", 24);
+      g.rect(50, 154, 62, 61, gold);
+      g.rect(77, 153, 6, 64, dark);
+      g.rect(135, 154, 58, 100, "#162938");
+      g.line(477, 113, 477, 253, light, 6);
+      g.rect(419, 82, 116, 45, teal);
+      label(g, 477, 113, "Durak", 22, dark);
+      g.rect(0, 254, 800, 21, "#52636b");
+      g.line(0, 253, 800, 253, "#b7bdba", 3);
+      const move = g.phase(m, dep, dep + 4);
+      const x = 508 + 320 * move ** 1.5;
+      g.rect(x, 165, 190, 76, gold);
+      g.rect(x + 12, 176, 28, 65, dark);
+      for (let i = 0; i < 4; i++) g.rect(x + 51 + i * 34, 176, 29, 32, dark);
+      for (const d of [48, 151]) {
+        g.circle(x+d, 241, 13, "#0e1720");
+        g.circle(x+d, 241, 6, light);
+      }
+      const foot = 164 + 274 * walk;
+      if (walk) g.line(164, 258, foot, 258, teal, 5);
+      const step = 10 * Math.sin(walk * 16 * Math.PI);
+      for (const d of [-1,1]) g.line(foot, 228, foot + d * (6 + step), 250, light, 6);
+      person(g, foot, 231 - Math.abs(step) / 4, teal, 1.08);
+      const tick = min => 70 + min * 22;
+      g.line(70, 303, 730, 303, "#6d8390", 4);
+      g.line(tick(10), 303, tick(15), 303, teal, 8);
+      g.line(tick(dep), 284, tick(dep), 315, gold, 4);
+      for (const mark of [dep, 10, 15]) label(g, tick(mark), 339, time(mark), 21, mark === dep ? gold : teal);
+      g.circle(tick(m), 303, 8, light, dark);
+      cap(g, m < 10 ? "“Birine ilk akorunu öğretmeyi seviyorum.”" : m < 15 ? "Durağa yürüyüş   ·   5 dakika" :
+        g.choice ? "Varıştan 10 dakika sonra sefer var." : "Otobüs varıştan 10 dakika önce kalktı.");
     },
     ["Erken son sefer", "Geç son sefer"],
     [
-      "Son otobüs atölye dağılmadan hareket ediyor. Elif dersin sonuna kadar kalırsa bu sefere yetişemiyor.",
-      "Otobüs atölye dağıldıktan sonra kalkıyor. Elif’in atölyede kalmasıyla son sefere yetişmesi bu çizelgede bağdaşıyor.",
+      "Elif 18.05’te durağa varırsa 17.55 otobüsünü on dakika farkla kaçırır. Bu saatler öğretmeye verdiği değeri ölçmez.",
+      "Elif 18.05’te durakta olabilir. 18.15 otobüsüne on dakika kalır. Ulaşım mümkün hâle geldi. Elif’in kararı hâlâ açık.",
     ],
   );
   add(
@@ -1299,32 +1340,56 @@
   };
   add(
     "psikoloji-ekolleri-ve-tarihi",
-    "Ezginin taşınan biçimi",
-    "Üç notanın her biri iki yarım ses yükselirse aralarındaki uzaklıklara ne olur?",
+    "Üç sesin arasında ne var?",
+    "Do, mi, sol. Üç notayı da değiştirince mi, yalnızca ortadakini değiştirince mi ilk ezginin izini daha kolay bulursun?",
     [
-      ["Dizi", "İlk sıra do, mi ve sol olarak belirir."],
-      ["Taşı", "Bütün notaları aynı miktarda yükseltince re, fa diyez ve la elde edilir."],
-      [
-        "Kontrol",
-        "Bir tek orta notayı değiştirirsen iki aralık da değişir. Bu kontrol, mutlak ses yüksekliği ile aralık örüntüsünü ayırır.",
-      ],
+      ["Basamakları say", "Her yatay çizgi bir yarım seslik adımı gösterir. İlk iki nokta arasında kaç adım, son ikisi arasında kaç adım var?"],
+      ["İlk izi sakla", "Kesikli çizgi başlangıçtaki ezgiyi gösteriyor. Yeni dizide hangi noktalar ondan uzaklaşıyor? İki çizginin eğimlerini karşılaştır."],
+      ["Tanımayı sına", "Yeni aralıkları alttaki ilk çiftle karşılaştır. Dinleyici bu iki diziyi aynı ezgi sayar mı? Bunu anlamak için hangi yanıtı kaydetmelisin?"],
     ],
     (g, t) => {
-      let a = [0, 4, 7],
-        b = g.choice ? [0, 5, 7] : [2, 6, 9];
-      for (let i = 0; i < 10; i++) g.line(178, 262 - i * 17, 622, 262 - i * 17, "#3c505e", 1);
-      let pts = a.map((n, i) => [225 + i * 175, 259 - 17 * (n + (b[i] - n) * t)]);
-      g.path(pts, teal, 3);
-      pts.forEach(([x, y], i) => {
-        g.circle(x, y, 11, gold);
-        g.line(x + 10, y, x + 10, y - 37, gold, 3);
+      const a = [0, 4, 7], b = g.choice ? [0, 5, 7] : [2, 6, 9];
+      const p = g.phase(t, 0.33, 0.66), u = p * p * (3 - 2 * p);
+      const notes = a.map((v, i) => v + u * (b[i] - v));
+      const x = i => 146 + i * 254, y = n => 277 - 21 * n;
+      const names = ["Do", "", "Re", "", "Mi", "Fa", "Fa♯", "Sol", "", "La"];
+      const target = t >= 0.66;
+      label(g, 400, 40, g.choice ? "Orta ses bir basamak yukarı" : "Üç ses de iki basamak yukarı", 25);
+      for (let j = 0; j <= 9; j++) g.line(75, y(j), 725, y(j), "#394f60", 1.5);
+      if (p > 0) {
+        g.ctx.save();
+        g.ctx.setLineDash([7, 7]);
+        g.path(a.map((v,i) => [x(i), y(v)]), "#8b9cab", 3);
+        g.ctx.restore();
+        a.forEach((v, i) => g.circle(x(i), y(v), 10, dark, "#8b9cab"));
+      }
+      const k = target ? g.phase(t, 0.66, 1) : g.phase(t, 0, 0.33);
+      g.path(notes.map((v, i) => [x(i), y(v)]), teal, 4);
+      for (let i = 0; i < 2; i++) {
+        const from = notes[i], to = notes[i+1];
+        const xx = x(i) + 165, f = Math.min(1, Math.max(0, 2*k-i));
+        g.line(xx, y(from), xx, y(to), "#577788", 3);
+        g.line(xx, y(from), xx, y(from + (to-from) * f), gold, 5);
+        if (p === 0 || target) {
+          for (let j = 0; j <= Math.round(to-from); j++) {
+            g.line(xx-6, y(from+j), xx+6, y(from+j), j <= f*(to-from) ? gold : light, 2);
+          }
+          label(g, xx+29, y((from+to)/2)+8, "+" + Math.round(to-from), 23, gold);
+        }
+      }
+      notes.forEach((v, i) => {
+        g.circle(x(i), y(v), 11, teal, dark);
+        if (p === 0 || target || a[i] === b[i]) label(g, x(i), y(v)-20, names[Math.round(v)], 23);
       });
-      cap(g, g.choice ? "Yalnız orta ses bir yarım ses yükseliyor." : "Her ses iki yarım ses yükseliyor.");
+      const seg = Math.min(1, Math.floor(k*2)), q = k*2-seg;
+      g.circle(x(seg+q), y(notes[seg]+q*(notes[seg+1]-notes[seg])), 7, gold);
+      label(g, 400, 333, "İlk aralıklar    4 + 3 yarım ses", 22, light);
+      label(g, 400, 375, target ? "Yeni aralıklar    " + (g.choice ? "5 + 2" : "4 + 3") + " yarım ses" : "Yeni aralıklar    ? + ?", 23, gold);
     },
     ["Ezginin tamamı", "Yalnız orta nota"],
     [
-      "Do–mi–sol, re–fa diyez–la dizisine taşınıyor. Komşu sesler arasındaki dört ve üç yarım seslik aralıklar korunuyor.",
-      "Yalnız orta nota bir yarım ses yükselince dizi do–fa–sol oluyor. Aralıklar beş ve iki yarım sese dönüşüyor.",
+      "Re, fa diyez ve la, ilk üç notanın her birinden iki yarım ses yukarıda. Önce dört, sonra üç adım çıkıyorsun. Aralıklar korundu.",
+      "Do ile sol yerinde kaldı. Mi yerine fa gelince ilk aralık beş adıma çıktı, ikincisi ikiye indi. Dıştaki sesler hâlâ yedi adım uzakta.",
     ],
   );
   add(

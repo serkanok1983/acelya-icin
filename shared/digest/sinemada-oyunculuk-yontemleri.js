@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   "slug": "sinemada-oyunculuk-yontemleri",
-  "predict": "“Ben beklerim” sözü bittiğinde karşıdaki kişi zarfı görebilecek mi?",
+  "predict": "Söz bittiğinde zarfın mührü nerede kalacak? Bu konumu görevliye verilmiş nasıl bir işaret olarak okursun?",
   "transfer": {
     "prompt": "Bir oyuncu “Çok sevindim” derken masanın altında yumruğunu sıkıyor. Yönetmen yalnızca yüzünü yakın planda çekerse bu oyunculuk seçimini seyirci nasıl fark edebilir?",
     "answer": "Yumruğun sıkıldığını göremezsin. Oyuncu sözle beden arasındaki gerilimi kısa bir nefes kesintisiyle ya da bakışıyla yüzüne taşıyabilir. Görünen ipuçlarıyla yorum yapabilir, rolü hangi yöntemle hazırladığını ise ancak ek bilgiyle öğrenebilirsin."
@@ -10,84 +10,82 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Stanislavski, Method çevresi ve Brecht’in oyunculuk yaklaşımlarını aynı replikte dene. Kamera ölçeği ve çekim tekrarının etkisini izle.",
-  "hook": "Bir oyuncu ‘Ben beklerim’ diyor. Söz, ayrı bir amaç, partner tepkisi veya seyirciye dönük bir hareketle nasıl değişir?",
-  "bigIdea": "Oyunculuğu okurken ses ve bedende gözlenebilen seçimlerle onları hazırlayan prova yöntemini ayrı düşün.",
+  "tagline": "“Ben beklerim.” İki provada aynı sözü, zarfı ve kapı eşiğini izle. Bir oyuncunun yaptığını, amacını ve rolü nasıl hazırladığını ayrı ayrı tartış.",
+  "hook": "Görevli kapıda duruyor. Elinde bir zarfla yaklaşıp “Ben beklerim.” diyorsun. Zarfı ona doğru uzatınca ve geri çekince aynı sözü mü vermiş oluyorsun?",
+  "bigIdea": "Bir oyuncunun jestini tarif edebilir, eyleminin amacını yorumlayabilir ve prova yöntemini araştırabilirsin. Bu üç sorunun her biri farklı bir kanıt ister.",
   "story": [
-    "Bir repliğin eylemi, oyuncunun karşısındaki kişiden ne elde etmeye çalıştığına dayanabilir. Aynı sözle oyalamak, güven vermek veya tepki ölçmek farklı seçimler doğurur. Stanislavski’nin tarihsel sistemi, metinde verilmiş koşullar ile sahnede sürdürülen somut eylemleri birbirine bağlar.",
-    "ABD’de Stanislavski’den hareketle gelişen eğitimler ortak bir kök paylaşır. Strasberg’in duyusal çalışması ve Adler’in imgelem ile metin dünyasına verdiği ağırlık ayrı odaklardır. Bir oyuncunun hazırlık tekniği her zaman seyirciye görünmez. Görüntüdeki seçimi ve söylenen prova yöntemini ayrı değerlendir.",
-    "Brecht oyuncu ve seyirci ilişkisinde toplumsal tutumun gösterilmesini önemser. Kamera ise bakışın yönünü, jestin büyüklüğünü ve oyun sürekliliğini farklı çekim ölçeklerine taşır. Bir filmde duygulanım, düşünme ve biçimsel mesafe bir arada bulunabilir."
+    "Bir çekim arasında devamlılık notlarını tutuyorsun. Senaryo tek satır. Kapıdaki görevli, elinde zarfla yaklaşan kişiyi durduruyor. O da “Ben beklerim.” diyor. İlk çekimde oyuncu zarfı görevliye doğru uzatıyor. Yönetmen “Bir de geri çekerek dene,” diyor. Şimdi iki çekimden hangisini seçtiğini anlatman gerekecek.",
+    "İlk notun “Oyuncu vazgeçti” olsun. Kurgucu bu cümleden zarfı hangi karede kesmesi gerektiğini çıkarabilir mi? Bir kez de “Replik biterken mühür gövdenin arkasına geçti” yaz. İkinci cümlede ikinizin de görüntüde yerini bulabileceği bir olay var. İlk cümle o olaya verdiğin anlamlardan yalnızca biri.",
+    "Bir olasılık daha dene. Zarf bekleyen bir başkasına aitse, geri çekmek onu görevliye yanlışlıkla teslim etmemek için yapılmış olabilir. Oyuncuya tek bir sözcüğü değiştirmeden bu amacı oynat. Görevlinin bakışı ya da bir sonraki plan hangi yorumun ağır bastığını değiştirebilir."
   ],
   "core": [
     {
-      "heading": "Stanislavski · Verili koşul ve eylem",
-      "body": "Zarfı göstermek partnerin dikkatini ona çekebilir. Zarfı saklamak, aynı sözün bir şeyi gizlemek için söylendiği yorumuna alan açar. İki amaç da provada sınanacak birer öneridir. Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir."
+      "heading": "Amacı eyleme çevir",
+      "body": "“Endişeli ol” sözü oyuncuya ne yapacağını söylemeyebilir. “Görevliyi zarfı almaya ikna et” dersen karşısındaki kişi ve bir hedef belirlersin. Stanislavski’nin sistemindeki verili koşulları düşün. Kapı neden kapalı, süre ne kadar, zarfın sahibi kim?"
     },
     {
-      "heading": "Strasberg · Method geleneği",
-      "body": "Görüntüde küçük bir el hareketi ve durak gözlenir. Oyuncunun o anda hangi deneyimi düşündüğü plandan saptanamaz. Strasberg’in çalışmalarında dikkat, duyusal çalışma ve bazı alıştırmalarda duygusal bellek yer alır. Bunlar kişinin verili koşullarda yaşantıyı hazırlamasına dönük prova yollarıdır."
+      "heading": "Prova odası ile perde",
+      "body": "Strasberg’in eğitiminde dikkat ve duyusal çalışmalar, Adler’in yaklaşımında imgelem ve metnin dünyası öne çıkar. Zarfın sert kenarına odaklanan biri de son vapuru kaçıran yolcuyu düşünerek oynayan biri de kâğıdı aynı biçimde sıkabilir. Yöntemi tartışmak için prova kaydına dön."
     },
     {
-      "heading": "Stella Adler · İmgelem ve koşullar",
-      "body": "Oyuncunun bakışı partnerden iskeleye geçer. Sözden önce başka bir kişinin varlığı ve bekleyişi sahneye girer. Adler çevresindeki çalışmada imgelem, metnin dünyası ve eylemin koşulları önemlidir. Oyuncu sahne dünyası hakkında ayrıntı kurup eylemin kapsamını değiştirebilir."
+      "heading": "Toplumsal jest",
+      "body": "Kimin bekleyip kimin geçeceğini belirleyen bir rozet düşün. Rozeti taşıyan oyuncu seyirciye dönüp sırayı gösterdiğinde, bekleme hakkındaki söz bir ayrıcalığı sorgulatabilir. Brecht’in gestus kavramını burada iki kişi arasındaki toplumsal ilişki üzerinden okuyabilirsin."
     },
     {
-      "heading": "Brecht · Toplumsal jest ve seyirci",
-      "body": "Rol içindeki cümleyle seyirciye işaret ayrı eylemler. Rozet ve sıra, bekleyişin bir toplumsal düzen içinde gerçekleştiğini görünür kılar. Brecht’in epik tiyatrosunda gestus, insanlar arasındaki toplumsal ilişkiyi görünür kılan tutum ve eyleme işaret edebilir. Oyuncu bir durumu sergileyip seyircinin yargısına alan açar."
-    },
-    {
-      "heading": "Kamera ölçeği ve çekim tekrarı",
-      "body": "Yakın planda ince el hareketi, geniş planda bedenin yer değiştirmesi daha çok yer kaplar. İki çekimde eylem çizgisi korunabilir. Kamera küçük hareketi büyütebilir. Farklı ölçekler ayrı çekildiğinde eylemin başlangıç ve bitişi, bakış noktası ve eldeki nesnenin yeri kurgu sürekliliği için karşılaştırılır."
+      "heading": "Çekim sürekliliği",
+      "body": "Aynı eylem farklı ölçeklerde tekrar çekildiğinde bir çekimin sonunda elin konumunu ve hareket yönünü kaydet. Öteki çekimin başında aynı ipuçlarını ara. Yakın planda mühür büyük görünebilir. Hangi yöne ilerlediği ise iki çekimi birleştirmene yardım eder."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Stanislavski · Verili koşul ve eylem",
-        "predict": "Oyuncu replikten sonra zarfı görünür tutup beklerse, karşısındakinden ne istediğini hangi eylemden çıkarırsın?",
-        "do": "Atölyede ‘Stanislavski · Verili koşul ve eylem’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Zarfı göstermek partnerin dikkatini ona çekebilir. Zarfı saklamak, aynı sözün bir şeyi gizlemek için söylendiği yorumuna alan açar. İki amaç da provada sınanacak birer öneridir.",
-        "explain": "Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir. Sistem farklı dönemlerde gelişmiştir. Yöntemi yalnız bir duyguyu çağırma veya cümleyi doğal söyleme kuralına indirgeme."
+        "predict": "Görevliyi ikna etmeye çalışan biri zarfı nerede tutabilir?",
+        "do": "“Stanislavski” seçeneğinde çekim sırasını oku. Animasyonun zarfı gösteren son karesiyle karşılaştır.",
+        "observe": "Oyuncu kapıda duruyor. Zarf ikisinin arasında görünür kalıyor.",
+        "explain": "Görevlinin dikkatini zarfa çekmek sınanabilir bir amaç. Görevli bakmadan kapıyı kapatırsa oyuncunun bir sonraki hamlesini düşün."
       },
       {
         "title": "Strasberg · Method geleneği",
-        "predict": "Bir el hareketiyle kısa bir duraklamayı gördüğünde oyuncunun hazırlığı hakkında hangi soruyu yalnız görüntüyle yanıtlayabilirsin?",
-        "do": "Atölyede ‘Strasberg · Method geleneği’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Görüntüde küçük bir el hareketi ve durak gözlenir. Oyuncunun o anda hangi deneyimi düşündüğü plandan saptanamaz.",
-        "explain": "Strasberg’in çalışmalarında dikkat, duyusal çalışma ve bazı alıştırmalarda duygusal bellek yer alır. Bunlar kişinin verili koşullarda yaşantıyı hazırlamasına dönük prova yollarıdır. Aynı görünür oyun farklı hazırlıklarla üretilebilir. Bir sahneden oyuncunun hangi okulda çalıştığı veya kişisel geçmişi hakkında sonuç çıkarma."
+        "predict": "Zarfın kenarını düzeltmek hangi hazırlığı ele verir?",
+        "do": "“Strasberg” seçeneğinde önce çekim satırını oku. Sonra prova notundaki duyusal ayrıntıları bul.",
+        "observe": "Kâğıdın köşesi düzeltiliyor. Oyuncunun neyi dinlediğini prova notundan öğreniyorsun.",
+        "explain": "Hareketi doğrudan görebilirsin. Hareketin hangi alıştırmadan çıktığını öğrenmek için çekimin dışına çıkman gerekir."
       },
       {
         "title": "Stella Adler · İmgelem ve koşullar",
-        "predict": "Oyuncu konuşmadan önce iskeleye bakarsa, orada bekleyen birinin varlığı söylediği sözün muhatabını nasıl değiştirebilir?",
-        "do": "Atölyede ‘Stella Adler · İmgelem ve koşullar’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Oyuncunun bakışı partnerden iskeleye geçer. Sözden önce başka bir kişinin varlığı ve bekleyişi sahneye girer.",
-        "explain": "Adler çevresindeki çalışmada imgelem, metnin dünyası ve eylemin koşulları önemlidir. Oyuncu sahne dünyası hakkında ayrıntı kurup eylemin kapsamını değiştirebilir. İmgelem ile duygusal çalışma farklı vurgular olsa da okullar tek seferde tek teknik kullanmaz. Açıklamada prova kararı ile görüntü kanıtını ayır."
+        "predict": "Oyuncu başını çevirirse beklediği kişinin kimliği kesinleşir mi?",
+        "do": "“Stella Adler” seçeneğinde oyuncunun bakışını izle. Dışarıda yolcu yerine görevlinin amiri olsaydı sözü nasıl okurdun?",
+        "observe": "Bakışın yönü sabit kalsa bile dışarıdaki kişi değiştiğinde bekleme sözünün muhatabı değişebilir.",
+        "explain": "İmgelem, sahnenin koşullarını ayrıntılandırır. Seyirciye bu bilgiyi taşımak için bir karşı plan ya da yeni bir eylem gerekebilir."
       }
-    ]
+    ],
+    "intro": "<a href='#atolye'>Aynı repliğin prova notlarını aç.</a> İlk üç tercihte birer hareket seç. Ardından Brecht ve kamera seçenekleriyle kimin neyi görebildiğini sınayabilirsin."
   },
   "wow": [
     {
-      "title": "Stanislavski · Verili koşul ve eylem",
-      "body": "Stanislavski’nin sisteminde verili koşullar içinde amaç ve oynanabilir eylem çalışılır. ‘Görevliyi karar vermeye ikna et’ gibi bir eylem tarifi prova için karşılaştırılabilir seçimler üretir. Sistem farklı dönemlerde gelişmiştir. Yöntemi yalnız bir duyguyu çağırma veya cümleyi doğal söyleme kuralına indirgeme."
+      "title": "Mühür kadar bir kesme noktası",
+      "body": "Zarf geri çekilirken mühür kaybolur, kâğıdın ucu biraz daha görünür kalır. Aynı jestin içinde iki ayrı kurgu kararı için işaret buldun."
     },
     {
-      "title": "Strasberg · Method geleneği",
-      "body": "Strasberg’in çalışmalarında dikkat, duyusal çalışma ve bazı alıştırmalarda duygusal bellek yer alır. Bunlar kişinin verili koşullarda yaşantıyı hazırlamasına dönük prova yollarıdır. Aynı görünür oyun farklı hazırlıklarla üretilebilir. Bir sahneden oyuncunun hangi okulda çalıştığı veya kişisel geçmişi hakkında sonuç çıkarma."
+      "title": "Beklemek de eylemdir",
+      "body": "Görevli kapıyı kapatmak istiyorsa eşikte durmak onu engelleyebilir. Bedeni hiç kıpırdamayan oyuncunun sahnede ne yaptığını anlamak için partnerinin amacını sor."
     },
     {
-      "title": "Stella Adler · İmgelem ve koşullar",
-      "body": "Adler çevresindeki çalışmada imgelem, metnin dünyası ve eylemin koşulları önemlidir. Oyuncu sahne dünyası hakkında ayrıntı kurup eylemin kapsamını değiştirebilir. İmgelem ile duygusal çalışma farklı vurgular olsa da okullar tek seferde tek teknik kullanmaz. Açıklamada prova kararı ile görüntü kanıtını ayır."
+      "title": "Bir rozet, iki sıra",
+      "body": "Rozetli kişi kuyruğun önüne geçmek yerine beklerse sözü başka türlü duyabilirsin. Kamerayı yalnız yüzüne yaklaştırdığında seçimini anlamaya yarayan hangi bilgiler dışarıda kalır?"
     }
   ],
   "worked": {
-    "title": "Stanislavski · Verili koşul ve eylem",
-    "prompt": "Oyuncu kapıdaki partnerine yaklaşırken “Ben beklerim” diyor ve elindeki zarfı görünür tutuyor. Aynı sözü bir de zarfı saklayarak söylemesini iste. Bu iki prova hangi amaç yorumunu karşılaştırmana yardım eder?",
+    "title": "İki çekimi nerede birleştirirsin?",
+    "prompt": "Geniş planda zarf geri çekiliyor. Mühür henüz görünürken yakın plana geçeceksin. Bir çekimde mühür açığa çıkıyor, ötekinde kayboluyor. Hangisini seçersin?",
     "steps": [
-      "İki provada da “Ben beklerim” sözünü ve kapıya yaklaşmayı koru. Birinde zarfı partnerin görebileceği biçimde tut, ötekinde sakla. Seyirci olarak hangi eylemi gözlediğini, amaç hakkında hangi çıkarımı yaptığını ayır.",
-      "Zarfı göstermek partnerin dikkatini ona çekebilir. Zarfı saklamak, aynı sözün bir şeyi gizlemek için söylendiği yorumuna alan açar. İki amaç da provada sınanacak birer öneridir.",
-      "Sistem farklı dönemlerde gelişmiştir. Yöntemi yalnız bir duyguyu çağırma veya cümleyi doğal söyleme kuralına indirgeme."
+      "Geniş planın son iki karesini karşılaştır. Mühür ile gövde arasındaki aralık daralıyor.",
+      "Yakın planda da aralığın daraldığı iki kare ara. Görüntü büyüklüğü değiştiği için piksel sayısından çok hareket yönünü karşılaştır.",
+      "Geniş planı mühür kaybolmadan hemen önce bitir. Yakın planda geri çekilmenin bir sonraki evresine geç.",
+      "Sesle birlikte izle. Repliğin aynı hecesini iki kez duymadığını ve elin ansızın geri sıçramadığını kontrol et."
     ],
-    "result": "Oyuncu “Ben beklerim” derken zarfı partnerinin görebileceği yerde tutuyor. Zarfı göstermeyi bir ikna girişimi olarak oynarsa partnerinin bakışı yeni bir prova ipucu olur. Aynı sözü zarfı saklayarak söylemek, önerilen eylemin sahnedeki etkisini karşılaştırmaya yarar."
+    "result": "Tek bir geri çekilme duygusu istiyorsan mührün kaybolduğu çekimi seç. Aynı noktada ters yöne geçen bir el, oyuncunun yeniden uzandığı izlenimini yaratabilir."
   },
   "misconceptions": [
     {
@@ -122,7 +120,9 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
     }
   ],
   "bridge": {
-    "body": "Senaryo dersinde alt metni söz ile eylemden çıkar, mizansende oyuncunun kapıya göre durduğu yeri karşılaştır. Her iki ders de oyuncu kararının çekim ölçeği ve kurgu ile hangi kanıta dönüşebileceğini görmeye yardım eder.",
+    "body": [
+      "Dramaturji çalışmasında aynı hareket için iki farklı amaç öner. Mizansende yalnız partnerin konumunu değiştir. Sonra çekim ölçeğini daraltarak hangi ipucunun yitirildiğini kaydet. Prova notu ile görüntüdeki kanıtı ayrı sütunlara yazmak, hazırlık yöntemine dair çıkarımlarını denetlemeyi kolaylaştırır."
+    ],
     "topics": [
       "Dramaturji",
       "Mizansen",
@@ -200,5 +200,17 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
       "note": "İmgelem ve oyunculuk eğitimi üzerine kurum açıklaması."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Zarfı göster": {
+      "at": 600,
+      "question": "Mühür kesikli çizgiden uzaklaşırken zarf kime doğru ilerliyor?",
+      "description": "Replik ekranda. Oyuncunun gövdesi yerinde duruyor. Mühür çizginin sağında, görevliye doğru ilerliyor."
+    },
+    "Zarfı sakla": {
+      "at": 675,
+      "question": "Mühür gözden kaybolduğunda zarfın hangi kenarı hâlâ görünür durumda?",
+      "description": "Mühür gövdenin arkasında kaldı. Sağdaki açık renkli uç oyuncunun gövdesinden dışarı uzanıyor."
+    }
+  }
 };

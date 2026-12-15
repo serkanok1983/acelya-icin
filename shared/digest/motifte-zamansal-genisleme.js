@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
-  "predict": "Fa notasının şeridi ilk do notasının kaç katı uzunlukta olacak?",
+  "predict": "İlk saniye dolduğunda seçtiğin icrada fa yeni mi başlayacak, yoksa bitmiş mi olacak?",
   "transfer": {
     "prompt": "Bir davul kalıbında üç vuruşun süreleri sırasıyla 1, 2 ve 1 birim. Davulcu her süreye birer birim ekliyor. Duyduğun şey aynı kalıbın orantılı genişlemesi mi?",
     "answer": "Yeni süreler 2, 3 ve 2 birim olur. Ortadaki vuruş önceden komşularının iki katı sürerken şimdi bir buçuk katı sürer. Oranı koruyarak iki kat genişletmek için 2, 4 ve 2 birim gerekir."
@@ -10,75 +10,76 @@ window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir besteci kısa bir işareti sahnenin sonunda daha geniş duymak istiyor. Üç notalık bir motif iki kat uzun sürerken hangi oranlar korunursa onu aynı ritmik biçim olarak tanıyabilirsin?",
-  "hook": "Üç notalık bir motif iki kat uzun sürerken hangi oranlar korunursa onu aynı ritmik biçim olarak tanıyabilirsin?",
-  "bigIdea": "Süreleri en kısa ses cinsinden yazınca do, re ve fa için bir, bir, iki dizisi elde edilir. Bütün süreler iki katına çıkarken bir, bir, iki oranı ve perde sırası korunur.",
+  "tagline": "Üç notayı iki ayrı zaman ölçeğinde dinle. Fa’ya ne zaman ulaştığını ve orada ne kadar kaldığını ölçerek motifin ritmini nasıl koruduğunu bul.",
+  "hook": "Bir saniye doldu. İlk piyanist elini tuşlardan çekiyor, ikincisi tam o anda fa’ya basıyor. Bu iki cümlenin aynı motiften geldiğini nasıl gösterirsin?",
+  "bigIdea": "Do ve re birer birim, fa iki birim sürüyor. Birimi çeyrek saniyeden yarım saniyeye çıkarınca her nota iki kat uzuyor. Fa her iki icrada da motifin tam ortasında başlıyor.",
   "story": [
-    "Bir besteci kısa bir işareti sahnenin sonunda daha geniş duymak istiyor. İlk iki ses eşit uzunlukta, üçüncü ses ikisinin toplamı kadar. Yeni taslakta her süreyi aynı sayıyla çarpıyor. Dinlerken üç sesin toplamından önce ilk iki sesin son sesle ilişkisini izle.",
-    "“Do 0,25 saniye, re 0,25 saniye, fa 0,5 saniye. Toplam 1 saniye.” “Do 0,5 saniye, re 0,5 saniye, fa 1 saniye. Toplam 2 saniye.” Aynı katsayının üç süreye uygulanması ritmik genişletmeyi gösterir. İkinci kayıtta üç sesli motifin tamamı iki saniye sürer. Burada yalnız bir motif dinleniyor. Bütün eserin temposunun düştüğünü veya yalnız motifin genişletildiğini ayırmak için aynı anda süren bağımsız bir vuruş ya da eşlik gerekir."
+    "Bir kâğıt şeridi dörde katla. Açtığında ilk bölmeye do, ikinciye re, son iki bölmeye birlikte fa yaz. Şeridi soldan sağa parmağınla tara. Son iki bölmenin ortasındaki kat çizgisinden geçerken yeni bir tuşa basma. Fa’yı sürdür. Dört eşit bölmeye üç nota yerleştirdin.",
+    "Şimdi ilk şeridin iki katı uzunlukta bir şerit hazırla ve aynı yerlerden katla. Parmağını aynı hızla gezdirirsen ikinci şeridi bitirdiğinde iki kat zaman geçmiş olur. Birinciyi bitirdiğin anda ikincinin ortasına, tam da fa’nın başlayacağı yere gelirsin. İki şeridi soldan hizalayınca bu ilişkiyi görebilirsin."
   ],
   "core": [
     {
       "heading": "Ritmik genişletme",
-      "body": "Bir motifin sürelerini ortak katsayıyla uzatarak ritmik oranlarını koruma. Son fa, ilk iki sesin her birinden iki kat uzun sürer. Süreleri en kısa ses cinsinden yazınca do, re ve fa için bir, bir, iki dizisi elde edilir."
+      "body": "Bir motifin sürelerini aynı katsayıyla çarptığında ritmik genişletme elde edersin. Do 0,25 yerine 0,50 saniye, re 0,25 yerine 0,50 saniye, fa ise 0,50 yerine 1 saniye çalınır."
     },
     {
       "heading": "Süre oranı",
-      "body": "İki sesin uzunluklarının birbirine göre ölçüsü. Bütün süreler iki katına çıkarken bir, bir, iki oranı ve perde sırası korunur. Aynı katsayının üç süreye uygulanması ritmik genişletmeyi gösterir. İkinci kayıtta üç sesli motifin tamamı iki saniye sürer."
+      "body": "Her sesi o icranın en kısa notasına böl. İlk şeritte yarım saniyelik fa iki çeyrek, ikincide bir saniyelik fa iki yarım eder. İki icrada da elde ettiğin sayı dizisi 1, 1, 2 olur."
     },
     {
       "heading": "Motif sınırı",
-      "body": "Karşılaştırılan kısa müzik biriminin başladığı ve bittiği yer. Üç süreyi de aynı katsayıyla, bu örnekte üçle çarp. Burada yalnız bir motif dinleniyor. Bütün eserin temposunun düştüğünü veya yalnız motifin genişletildiğini ayırmak için aynı anda süren bağımsız bir vuruş ya da eşlik gerekir."
+      "body": "Kısa motif bir saniyede biter. Ortak cetvel iki saniyeye uzandığı için kalan zamanda sessizlik duyarsın. Bu boşluğu motifin içine katarsan fa’nın toplam içindeki payını yanlış hesaplarsın."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "<a href=\"#atolye\">İki icrayı karşılaştır</a>. Kartlarda her kayıt kendi süresinde biter. Animasyonda iki kayıt aynı iki saniyelik cetveli paylaşır.",
     "experiments": [
       {
         "title": "Kısa biçim · ilk okuma",
-        "predict": "Üç notalık bir motif iki kat uzun sürerken hangi oranlar korunursa onu aynı ritmik biçim olarak tanıyabilirsin?",
-        "do": "“Kısa biçim” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Son fa, ilk iki sesin her birinden iki kat uzun sürer.",
-        "explain": "Süreleri en kısa ses cinsinden yazınca do, re ve fa için bir, bir, iki dizisi elde edilir."
+        "predict": "Kısa motifin ilk yarısı kaç ayrı sesle dolacak?",
+        "do": "Kısa biçimi dinle. Do ve re’den sonra fa başladığında masaya bir kez vur.",
+        "observe": "Do ve re birer çeyrek saniye, fa tek başına yarım saniye sürer.",
+        "explain": "Birbirini izleyen ilk iki notanın toplamı son notanın süresine eşit."
       },
       {
         "title": "Genişletilmiş biçim · karşılaştırma",
-        "predict": "“Genişletilmiş biçim” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Son fa, ilk iki sesin her birinden iki kat uzun sürer.",
-        "do": "“Genişletilmiş biçim” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Bütün süreler iki katına çıkarken bir, bir, iki oranı ve perde sırası korunur.",
-        "explain": "Aynı katsayının üç süreye uygulanması ritmik genişletmeyi gösterir. İkinci kayıtta üç sesli motifin tamamı iki saniye sürer."
+        "predict": "Genişletilmiş biçimde fa ilk notanın kaç katı sürer?",
+        "do": "İkinci karttaki üç süreyi oku. Hepsini bu karttaki do’nun süresine böl.",
+        "observe": "Yarım, yarım ve bir saniye için sırasıyla 1, 1 ve 2 bulursun.",
+        "explain": "Uzun biçimde saydığın birim büyüdü. Birimlerin dizilişi korundu."
       },
       {
         "title": "Motif sınırı · sınır",
-        "predict": "Her icrayı kendi toplam süresine göre dörde bölersen son ses aynı noktada mı başlar?",
-        "do": "İki kayıtta fa’nın başladığı anı toplam süreye böl ve elde ettiğin zaman paylarını karşılaştır.",
-        "observe": "Fa kısa biçimde 0,5/1, uzun biçimde 1/2 noktasında başlar. İkisinde de motifin ikinci yarısını kaplar.",
-        "explain": "Burada yalnız bir motif dinleniyor. Bütün eserin temposunun düştüğünü veya yalnız motifin genişletildiğini ayırmak için aynı anda süren bağımsız bir vuruş ya da eşlik gerekir."
+        "predict": "İki şerit aynı genişlikteyse aynı süreyi mi gösterir?",
+        "do": "Kartların sağ ucunu oku. Ardından animasyonda bir saniye çizgisini bul.",
+        "observe": "Kartlardaki bir tam genişlik önce bir, sonra iki saniyeye karşılık gelir.",
+        "explain": "Ortak cetvelde kısa şerit uzun olanın yarısı kadar yer kaplar. Farklı ölçeklerdeki uzunlukları doğrudan karşılaştıramazsın."
       }
     ]
   },
   "wow": [
     {
-      "title": "Kısa biçim",
-      "body": "Son fa, ilk iki sesin her birinden iki kat uzun sürer. Süreleri en kısa ses cinsinden yazınca do, re ve fa için bir, bir, iki dizisi elde edilir."
+      "title": "İki ayrı son",
+      "body": "İlk cümle bittiği anda uzun cümle henüz son notasına girdi. Bir şeridin sağ ucunu ötekinin renk değiştirdiği çizgiyle eşleştir."
     },
     {
-      "title": "Genişletilmiş biçim",
-      "body": "Bütün süreler iki katına çıkarken bir, bir, iki oranı ve perde sırası korunur. Aynı katsayının üç süreye uygulanması ritmik genişletmeyi gösterir. İkinci kayıtta üç sesli motifin tamamı iki saniye sürer."
+      "title": "Üç nota, dört bölme",
+      "body": "Fa iki bölmeye yayılsa da bir kez çalınıyor. Bölme sınırlarıyla tuşa basma anlarını ayrı ayrı sayarsan farkı görebilirsin."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Burada yalnız bir motif dinleniyor. Bütün eserin temposunun düştüğünü veya yalnız motifin genişletildiğini ayırmak için aynı anda süren bağımsız bir vuruş ya da eşlik gerekir."
+      "title": "Bir eşlik ekle",
+      "body": "İki icrada da saniyede dört kez masaya vur. Kısa motif dört, genişletilmiş motif sekiz vuruşluk yer kaplar. Elinin hızıysa aynı kalır."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte ritmik genişletme",
-    "prompt": "Bir motifin süreleri 0,2, 0,4 ve 0,2 saniye. Üç kat genişletmede yeni süre dizisi nasıl olmalı?",
+    "title": "Toplam süre yeter mi?",
+    "prompt": "Biri 0,50 + 0,50 + 1,00, öteki 0,25 + 0,25 + 1,50 saniye süren iki do–re–fa kaydı var. Hangisi kısa motifin iki kat genişletilmiş hâli?",
     "steps": [
-      "Birinci ve üçüncü sesin eşitliğini, ortadaki sesin iki kat oluşunu not et.",
-      "Üç süreyi de aynı katsayıyla, bu örnekte üçle çarp."
+      "İki kaydın süresini topla. İkisi de iki saniye sürer.",
+      "Her kayıtta fa’nın başladığı anı bul. İlkinde bir saniye, ikincide yalnızca yarım saniye geçti.",
+      "İlk kayıtta fa motifin yarısını, ikincide dörtte üçünü doldurur."
     ],
-    "result": "Yeni süreler 0,6, 1,2 ve 0,6 saniyedir. İç oran bir, iki, bir kalır."
+    "result": "İlk kayıt 1, 1, 2 oranını korur. İkinci kayıt yalnızca son sesi uzatmış."
   },
   "misconceptions": [
     {
@@ -120,29 +121,29 @@ window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
       "Motif sınırı"
     ],
     "body": [
-      "“Motifin süresini genişletmek” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Bir motifin süreleri 0,2, 0,4 ve 0,2 saniye. Üç kat genişletmede yeni süre dizisi nasıl olmalı? Üç süreyi de aynı katsayıyla, bu örnekte üçle çarp. Burada yalnız bir motif dinleniyor. Bütün eserin temposunun düştüğünü veya yalnız motifin genişletildiğini ayırmak için aynı anda süren bağımsız bir vuruş ya da eşlik gerekir."
+      "Tek bir ses kaydında bütün parçayı yavaşlatmak ile bir motifi daha uzun nota değerleriyle yazmak benzer duyulabilir. Düzenli bir eşlik ekle ve her icrada bir motifin kaç eşlik vuruşu sürdüğünü say. Karşılaştırma için dışarıdan bir zaman ölçüsü kazandın."
     ]
   },
   "quiz": [
     {
-      "question": "“Kısa biçim” ile “Genişletilmiş biçim” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "İki saniyelik biçimin kısa motifin orantılı genişlemesi olduğunu hangi ölçüm gösterir?",
       "options": [
-        "Motifi genişletmek için yalnız son sesi uzatmak yeterlidir",
-        "Bütün süreler iki katına çıkarken bir, bir, iki oranı ve perde sırası korunur.",
-        "Süreler iki katına çıkınca perdeler de bir oktav yükselir"
+        "Yalnızca fa bir saniye uzamıştır.",
+        "Üç süre de iki katına çıkmıştır.",
+        "İki kayıtta da üç nota duyulmuştur."
       ],
       "answer": 1,
-      "explanation": "Aynı katsayının üç süreye uygulanması ritmik genişletmeyi gösterir. İkinci kayıtta üç sesli motifin tamamı iki saniye sürer."
+      "explanation": "Üç süreyi de aynı sayıyla çarptığında hem fa’nın iki birimlik yeri hem de do ile re’nin eşitliği korunur."
     },
     {
-      "question": "Bir motifin sürelerini ortak katsayıyla uzatarak ritmik oranlarını koruma Bu tanım hangi terime ait?",
+      "question": "Bütün nota sürelerini aynı oranda uzatan işleme ne ad verilir?",
       "options": [
         "Süre oranı",
         "Motif sınırı",
         "Ritmik genişletme"
       ],
       "answer": 2,
-      "explanation": "Ritmik genişletme bu örnekte şöyle izlenebilir: Son fa, ilk iki sesin her birinden iki kat uzun sürer."
+      "explanation": "Ritmik genişletmede her sesin süresi aynı katsayıyla çarpılır. Bu örnekte kullanılan katsayı ikidir."
     },
     {
       "question": "Bir motifin süreleri 0,2, 0,4 ve 0,2 saniye. Üç kat genişletmede yeni süre dizisi nasıl olmalı?",
@@ -179,5 +180,17 @@ window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında nota ve sus süreleri bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Kısa biçim": {
+      "at": 425,
+      "question": "İmleç bir saniyeyi geçtiğinde kısa şeritte neden ses yok?",
+      "description": "İmleç 1,10 saniyede. Kısa biçimdeki fa bitmiş, seçilen şeridin sağında boşluk kalmış."
+    },
+    "Genişletilmiş biçim": {
+      "at": 425,
+      "question": "Aynı anda uzun şeridin hangi notasındasın?",
+      "description": "Saat 1,10 saniyeyi gösteriyor. İmleç alt şeritteki fa’ya yeni girmiş."
+    }
+  }
 };

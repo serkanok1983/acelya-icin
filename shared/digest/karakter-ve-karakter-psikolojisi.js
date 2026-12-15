@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   "slug": "karakter-ve-karakter-psikolojisi",
-  "predict": "Anahtarın son konumu Defne’nin sözüyle davranışı arasında nasıl bir ilişki düşündürecek?",
+  "predict": "Defne’nin sözüyle anahtarın son konumu arasında nasıl bir ilişki kuracaksın? Kural hakkında ne bilmen gerekecek?",
   "transfer": {
     "prompt": "Bir anlatıcı “Mektubu çoktan unuttum” dedikten sonra zarfın köşesindeki mürekkep lekesini anlatıyor. Bu ayrıntı anlatıcı hakkındaki yorumunu nasıl değiştirir?",
     "answer": "Lekenin bellekteki canlılığıyla unutma iddiası arasında bir gerilim var. Anlatıcı mektubun etkisini kendinden bile gizlemeye çalışıyor olabilir. Başka sahnelerde de böyle çelişkiler arayarak yorumunu sınayabilirsin."
@@ -10,84 +10,85 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir kurmaca kişinin kararını düz ve yuvarlak karakter, iç çatışma, arketip ve anlatıcı güvenilirliği üzerinden çözümle.",
-  "hook": "Defne’nin bıraktığı anahtar bir arkadaşını korumasına da verdiği sözü bozmasına da işaret edebilir. Hangisini metinden çıkarabilirsin?",
-  "bigIdea": "Bir karakter yorumu davranış, anlatım ve bağlam arasındaki açıklanabilir ilişkiye dayanır.",
+  "tagline": "Defne “Kural kuraldır” diyor. Anahtar arkadaşının cebine doğru ilerliyor. İki olası sonu izle, karakter hakkında ilk yorumunu yeni bir ipucuyla sına.",
+  "hook": "Defne’nin elini arkadaşının cebine birkaç santim kala durdur. Şimdi onun hakkında kesin olarak ne söyleyebilirsin? Hareketi tamamladığında hangi sorular hâlâ açık kalacak?",
+  "bigIdea": "Bir kişinin söylediği sözü ve yaptığı işi gösterebilirsin. Neden böyle davrandığını açıklarken bir çıkarım yaparsın. Güçlü bir yorum, başka bir olasılıkla nasıl sınanacağını da gösterir.",
   "story": [
-    "Yazar bize bir kişinin özelliklerini söyleyebilir veya onu seçim yaparken gösterebilir. Elimizdeki söz ve eylemler karakter okumasının malzemesidir. Bir açıklama önce ayrıntıları ortaya koyar, sonra hangi amaç varsayımının onları birlikte karşılayacağını araştırır.",
-    "Forster’ın iki terimi, karakterlerin nasıl düzenlendiğini tartışır. Tek özellik çevresinde çizilen bir kişi komedi ritmini ve sahne ekonomisini güçlendirebilir. Daha karmaşık bir karakterin çok sayıda özelliği bulunabilir, bunların her sürprizi açıklaması için önceki sahneler de dikkate alınır.",
-    "Arketiple çalışma metinler arasında benzer şekilleri buldurabilir. Benzerliğin yanında farklı geleneğin ve türün işlevini de sor. Anlatıcı söz konusu olduğunda olay, gözlem ve yorum ayrı kanıtlar üretir. Okur anlatıcının kendi açıklamasını, başka kişilerin gözlemiyle karşılaştırabilir."
+    "Defne, bekçiden her gün duyduğu sözü tekrarlıyor. “Kural kuraldır.” Sonra bir anahtarı arkadaşının paltosuna doğru uzatıyor. Bekçinin sesini taklit ederken gülümsediğini düşündün mü? Sahneyi yeniden oku. O gülümsemeyi metne kim ekledi?",
+    "Bir olasılık yaz. Defne, arkadaşını dışarıda bırakmak istemiyor. Bir tane daha yaz. Belki de ödünç aldığı anahtarı sahibine geri veriyor. İlk yorum için arkadaşının kapıda kaldığını, ikinci yorum için anahtarın ona ait olduğunu öğrenmek isteyebilirsin.",
+    "Şimdi anahtarı geri çek. İlk yorumun bütünüyle çöktü mü? Defne yardım etmek istediği hâlde vazgeçmiş de olabilir. Niyet ile sonucu birbirinden ayırdığında aynı sahneden iki farklı karakter yorumu çıkarabilir, her biri için yeni bir ipucu arayabilirsin."
   ],
   "core": [
     {
-      "heading": "Düz ve yuvarlak",
-      "body": "Forster’ın düz karakteri çoğunlukla tek bir nitelik etrafında kurulur. Yuvarlak kişi, daha önceki davranışlarıyla ilişkilendirilebilen türden bir sürpriz yapabilir. Bekçinin tekrarı onu bir nitelikle tanıtır. Defne’nin sözü ile eyleminin farklı yönlere gitmesi, geçmiş davranışlarıyla sınanabilecek bir karmaşıklık kurar."
+      "heading": "Düz ve yuvarlak karakter",
+      "body": "Forster’ın ayrımını bir beklentiyle dene. Bekçi her gelişinde aynı sözü tekrarlar. Defne bu sözü devralıp beklenmedik bir hareket yaptığında şaşırırsın. Başka sahnelerdeki davranışları bu sürprizi inandırıcı kılıyorsa karakterin farklı yönlerini birlikte okumaya başlarsın."
     },
     {
-      "heading": "Karakter arkı",
-      "body": "Ark, bir hikâye boyunca kararların veya değerlerin nasıl değiştiğini izlemenin bir yoludur. Başlangıç ve son arasında bir fark gösterir. Eskiden anahtarı sahiplenen kişinin bu defa onu bırakması karşılaştırılabilir iki eylem sağlar. Ardından arkadaşının davranışı değişimin sonucunu gösterir."
+      "heading": "Değişimi zamana yaymak",
+      "body": "“Aylarca” ile “bu kez” sözleri arasındaki mesafeyi bul. Anahtarı hep yanında taşıyan Defne çantasında yerini boş bırakıyor. Bir karakterin zaman içindeki değişimini anlatan karakter arkını kurmak için bu kararın sonraki bir sınamada sürüp sürmediğini ara."
     },
     {
-      "heading": "Motivasyon ve iç çatışma",
-      "body": "Bir eylemin ardında bağdaşmayan iki amaç olabilir. Verilmiş sözü tutmak ve arkadaşının yanında olmak aynı anda istenebilir. Açıklama, sözün açıkça anılması ve ardından anahtarın verilmesiyle desteklenir. Sözün içeriğinin bir sonraki sahnede öğrenilmesi yorumu değiştirir."
+      "heading": "Birbiriyle yarışan amaçlar",
+      "body": "“Söz verdim” diyen Defne kapı dışındaki öksürüğü duyuyor. Arkadaşını içeri almakla verdiği sözü tutmak arasında kalmış olabilir. İç çatışma yorumunu sınamanın ilk yolu, sözün kime ve ne için verildiğini araştırmaktır."
     },
     {
-      "heading": "Arketip ve kahramanın yolculuğu",
-      "body": "Jung ve Campbell farklı amaçlarla yinelenen imgeleri ve anlatı rolleri ele aldı. Eşik, görev ve dönüş kimi anlatılarda karşılaştırmayı kolaylaştırır. Ayrılışta alınan anahtarın dönüşte el değiştirmesi, iki eşik eylemini görünür kılar. Okuma bu tekrarla sınanabilir."
+      "heading": "Eşiğin iki tarafı",
+      "body": "Önce Defne anahtarı bekçiden alır. Döndüğünde onu bir başkasına verir. Başka öykülerde de rastlanan eşik bekçisi rolünü burada iki kişi üstlenebilir. Arketip benzerliğini savunurken anahtarı alanla verenin elindeki yetkiyi ayrı ayrı incele."
     },
     {
-      "heading": "Güvenilmez anlatıcı",
-      "body": "Booth’un açtığı tartışmada anlatıcının yorumlarıyla anlatının başka işaretleri arasındaki ayrım önemlidir. Okur anlatıcının açıklamasını sorgulayabilir. Anahtarın bir cebe kendiliğinden düşmesi olağan dışı bir nedensellik önerir. Açıklamanın öncesindeki kesin inkâr, savunma okumasını destekler."
+      "heading": "Anlatıcı sorumluluğu nereye koyuyor?",
+      "body": "“Vermedim” sözü ile “kendiliğinden düştü” açıklamasını birlikte oku. İkinci cümlede anahtar hareket ediyor, anlatıcının eli görünmez oluyor. Güvenilirliği sınamak için aynı anı bir tanığın nasıl anlattığını arayabilirsin."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Düz ve yuvarlak",
-        "predict": "Defne’nin sözüyle anahtarı tutan eli farklı şeyler anlatırsa, onu bekçiden ayıran hangi özelliği araştırırsın?",
-        "do": "Atölyede ‘Düz ve yuvarlak’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Bekçinin tekrarı onu bir nitelikle tanıtır. Defne’nin sözü ile eyleminin farklı yönlere gitmesi, geçmiş davranışlarıyla sınanabilecek bir karmaşıklık kurar.",
-        "explain": "Forster’ın düz karakteri çoğunlukla tek bir nitelik etrafında kurulur. Yuvarlak kişi, daha önceki davranışlarıyla ilişkilendirilebilen türden bir sürpriz yapabilir. Tek bir beklenmedik hareket yuvarlaklığı göstermez. Kararın önceki ve sonraki seçimlerle nasıl birleştiği önemlidir."
+        "predict": "Bekçinin sözünü tekrarlayan Defne’den nasıl bir davranış beklersin?",
+        "do": "“Düz ve yuvarlak” seçeneğinde son cümleyi kapat. Beklentini yazıp işaretli eylemle karşılaştır.",
+        "observe": "Söz bekçiden alınmış. Anahtarı cebine koyduğu kişi Defne’nin arkadaşı.",
+        "explain": "Kuralın anahtar paylaşmayı yasakladığını varsayarsan davranış şaşırtıcı olur. Varsayımını metinde aramayı unutma."
       },
       {
         "title": "Karakter arkı",
-        "predict": "Defne daha önce sahiplendiği anahtarı bu kez bırakırsa, arkadaşının hangi tepkisi değişimin sonucunu gösterebilir?",
-        "do": "Atölyede ‘Karakter arkı’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Eskiden anahtarı sahiplenen kişinin bu defa onu bırakması karşılaştırılabilir iki eylem sağlar. Ardından arkadaşının davranışı değişimin sonucunu gösterir.",
-        "explain": "Ark, bir hikâye boyunca kararların veya değerlerin nasıl değiştiğini izlemenin bir yoludur. Başlangıç ve son arasında bir fark gösterir. Aradaki olaylar olmadan bir değer değişimini kesinleştiremeyiz. Defne yalnızca o gün yorgun veya aceleci de olabilir."
+        "predict": "Bir defalık kararı alışkanlıktan hangi ifadeyle ayırırsın?",
+        "do": "Karakter arkı okumasında iki zaman ifadesini bul. “Bu kez” yerine “o günden sonra hep” diyerek yeniden oku.",
+        "observe": "İlk sürüm tek bir farklı davranış gösteriyor. Değiştirdiğin sürüm bunun sürdüğünü de bildiriyor.",
+        "explain": "İki sürümde de çantadaki yer boş kalıyor. Kalıcı değişim iddiasını destekleyen ayrıntı zaman ifadesi."
       },
       {
         "title": "Motivasyon ve iç çatışma",
-        "predict": "Verilmiş bir söz ile anahtarı teslim etme kararı çatışıyorsa, Defne’nin gerekçesini anlamak için hangi bilgiyi ararsın?",
-        "do": "Atölyede ‘Motivasyon ve iç çatışma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Açıklama, sözün açıkça anılması ve ardından anahtarın verilmesiyle desteklenir. Sözün içeriğinin bir sonraki sahnede öğrenilmesi yorumu değiştirir.",
-        "explain": "Bir eylemin ardında bağdaşmayan iki amaç olabilir. Verilmiş sözü tutmak ve arkadaşının yanında olmak aynı anda istenebilir. Bir karakterin dürtülerini gerçek bir kişinin klinik değerlendirmesi gibi ele alma. Yorumun ölçütü metinde kurulan ilişkilerdir."
+        "predict": "Dışarıdaki öksürük olmasa Defne’nin acele ettiğini düşünür müydün?",
+        "do": "Motivasyon ve iç çatışma okumasında önce yalnız sözü ve hareketi oku. Sonra aralarındaki sesi geri getir.",
+        "observe": "Öksürük sözden sonra, anahtarın uzatılmasından önce duyuluyor.",
+        "explain": "Sıralama bir gerekçe düşündürür. Öksürüğün Defne’nin kararını değiştirdiğini sınamak için tepkisini de görmek isteriz."
       }
-    ]
+    ],
+    "intro": "Paltonun cebini izledikten sonra “Düz ve yuvarlak” okumasını aç. Anlatıcının hangi sonu seçtiğini bul. Öteki okumalar farklı kısa sahneler sunuyor. Ayrıntıları birinden ötekine taşırken bunu bir varsayım olarak belirt."
   },
   "wow": [
     {
-      "title": "Düz ve yuvarlak",
-      "body": "Bekçinin tekrarı onu bir nitelikle tanıtır. Defne’nin sözü ile eyleminin farklı yönlere gitmesi, geçmiş davranışlarıyla sınanabilecek bir karmaşıklık kurar. Tek bir beklenmedik hareket yuvarlaklığı göstermez. Kararın önceki ve sonraki seçimlerle nasıl birleştiği önemlidir."
+      "title": "Bir cümlenin öznesi kaybolur",
+      "body": "“Anahtarı cebine koydum.” Şimdi “Anahtar cebine düştü” de. İki cümle aynı son konumu anlatıyor. İkincide hareketi başlatan kişinin izi kayboldu."
     },
     {
-      "title": "Karakter arkı",
-      "body": "Eskiden anahtarı sahiplenen kişinin bu defa onu bırakması karşılaştırılabilir iki eylem sağlar. Ardından arkadaşının davranışı değişimin sonucunu gösterir. Aradaki olaylar olmadan bir değer değişimini kesinleştiremeyiz. Defne yalnızca o gün yorgun veya aceleci de olabilir."
+      "title": "Boşluk da anlatabilir",
+      "body": "Çantadaki boş yeri anlamlı kılan, anahtarın önceden hep orada olmasıdır. “Aylarca” sözcüğünü sil. Boşluğun bir karar gibi görünmesi zorlaşıyor mu?"
     },
     {
-      "title": "Motivasyon ve iç çatışma",
-      "body": "Açıklama, sözün açıkça anılması ve ardından anahtarın verilmesiyle desteklenir. Sözün içeriğinin bir sonraki sahnede öğrenilmesi yorumu değiştirir. Bir karakterin dürtülerini gerçek bir kişinin klinik değerlendirmesi gibi ele alma. Yorumun ölçütü metinde kurulan ilişkilerdir."
+      "title": "Aynı ses, başka tutum",
+      "body": "“Kural kuraldır” sözünü bir kez fısılda, bir kez bekçinin tonunu abartarak söyle. İlkini kaygı, ikincisini alay diye yorumladıysan yazılı metne hangi ipucunu eklediğini bul."
     }
   ],
   "worked": {
-    "title": "Düz ve yuvarlak",
-    "prompt": "Bekçi her gelişinde “Kural kuraldır” derdi. Defne de aynı sözü söyledi. Sonra anahtarı arkadaşının paltosuna koydu. Defne’nin sözünü tek başına okusan nasıl bir özellik çıkarırdın? Son hareket bu ilk yargını nasıl etkiliyor?",
+    "title": "Defne yardım mı etti?",
+    "prompt": "“Defne anahtarı arkadaşının paltosuna koydu.” Bu cümleden yardım ettiği sonucunu çıkarabilir misin?",
     "steps": [
-      "Atölyede ‘Düz ve yuvarlak’ seçeneğini aç ve vurguyu belirle.",
-      "Bekçinin tekrarı onu bir nitelikle tanıtır. Defne’nin sözü ile eyleminin farklı yönlere gitmesi, geçmiş davranışlarıyla sınanabilecek bir karmaşıklık kurar.",
-      "Tek bir beklenmedik hareket yuvarlaklığı göstermez. Kararın önceki ve sonraki seçimlerle nasıl birleştiği önemlidir."
+      "Görünen davranışı niyet bildiren sözcük kullanmadan yaz. Anahtar elden paltonun cebine geçiyor.",
+      "Bir açıklama kur. Defne arkadaşının içeri girmesini istiyor olabilir. Bu açıklama için anahtarın hangi kapıyı açtığını bilmek istersin.",
+      "Rakip açıklamayı yaz. Defne anahtarı iade ediyor olabilir. Bunun için de anahtarın daha önce kime ait olduğunu sor."
     ],
-    "result": "Bekçi sözünü hep aynı biçimde tekrarlar. Defne aynı sözü söylerken anahtarı arkadaşının paltosuna koyar. Sözü ile eylemi arasındaki gerilim bir yorum kapısı açar. Defne’nin bunu neden yaptığını anlamak için sonraki seçimlerine de bakmak gerekir."
+    "result": "Aktarma iki açıklamaya da uyuyor. Arkadaşın “Sonunda anahtarımı geri aldım” dediği bir devam, iade yorumunu güçlendirirdi. Bu son cümleyi biz ekledik."
   },
   "misconceptions": [
     {
@@ -131,34 +132,34 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   },
   "quiz": [
     {
-      "question": "İki olası amacı tek örnekte hangisi görünür kılar?",
+      "question": "İç çatışma yorumunu hangi iki ayrıntı birlikte destekleyebilir?",
       "options": [
-        "Söz verme ve anahtar uzatma",
-        "Mekânın adını öğrenme",
-        "Sözcük sayısını bulma"
+        "Verilmiş bir söz ve dışarıda öksüren arkadaşa uzanan anahtar",
+        "Anahtarın rengi ve büyüklüğü",
+        "Bekçinin adı ve yaşı"
       ],
       "answer": 0,
-      "explanation": "Bir söz ile ona karşı gelebilecek bir eylemin yan yana verilmesi çatışma yorumunu açar."
+      "explanation": "Verilmiş bir söz ile arkadaşa uzatılan anahtar iki ayrı amaç düşündürebilir. Sözün içeriğini bilmek bu yorumu sınamaya yardım eder."
     },
     {
-      "question": "Güvenilirlik değerlendirmesi için hangi kanıt daha doğrudan?",
+      "question": "“Anahtar kendiliğinden düştü” iddiasını nasıl sınarsın?",
       "options": [
-        "Anlatıcı hakkında kişisel beğeni",
-        "Anlatıcı sözüyle sahnenin ayrılması",
-        "Eserin sayfa sayısı"
+        "Bekçinin sesini tarif ederim",
+        "Aynı anı gören birinin anlatımıyla karşılaştırırım",
+        "Anahtarın hangi kapıyı açtığını bulurum"
       ],
       "answer": 1,
-      "explanation": "Anlatıcının iddiasının başka bir metin ayrıntısıyla bozulması yorumlanabilir."
+      "explanation": "Aynı ana tanık olan başka biri elin hareketini anlatarak kaza iddiasını sınamana yardım edebilir."
     },
     {
-      "question": "Bir yolculuk modelini farklı geleneklere uygularken ne aranır?",
+      "question": "İki öyküde de bir eşik bekçisi varsa neyi karşılaştırırsın?",
       "options": [
-        "Her yapıt için tek şablon",
-        "Yalnız ortak isimler",
-        "Hem ortaklık hem biçim ve bağlam farkı"
+        "Yalnız karakterlerin adlarını",
+        "Yalnız kapının rengini",
+        "Bekçinin geçişi nasıl ve hangi yetkiyle düzenlediğini"
       ],
       "answer": 2,
-      "explanation": "Tekrarlanan öğeler benzerlik kurar. Ayrı işlev ve tarihler de yorumun kapsamını belirler."
+      "explanation": "Bekçinin geçişi nasıl ve hangi yetkiyle düzenlediğine bakmak, ortak rolü ve bağlam farklarını birlikte gösterir."
     }
   ],
   "next": [
@@ -190,5 +191,17 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
       "note": "Campbell’ın karşılaştırmalı mit okuma modelinin tanımı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Arkadaşının cebine giriyor": {
+      "at": 784,
+      "question": "Anahtarın bir kısmı dikişin arkasında kaldı. Bu gözlem sana hangi eylemi gösteriyor, hangi niyeti açık bırakıyor?",
+      "description": "Anahtarın dişleri cebin içine girdi, halkası görünüyor."
+    },
+    "Geri çekiliyor": {
+      "at": 838,
+      "question": "İkinci iz ilkinden nerede ayrıldı? Geri dönüşü gördüğünde Defne hakkında hangi yorumunu değiştirdin?",
+      "description": "Anahtar cebin ağzından geri dönüyor. İki kesik çizgi farklı yönlere uzanıyor."
+    }
+  }
 };

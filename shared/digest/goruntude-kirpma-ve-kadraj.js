@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
   "slug": "goruntude-kirpma-ve-kadraj",
-  "predict": "Bank büyüdükçe sağdaki tabelanın konumunu son kareden okuyabilecek misin?",
+  "predict": "Kadraj daralırken tabelanın sağ kenarı kesildiği anda direği hâlâ görebilecek misin?",
   "transfer": {
     "prompt": "Bir fotoğrafta yarışın bitiş çizgisini geçen tek bir koşucu görüyorsun. Fotoğrafın kenarları kesilmişse “yarışı tek başına tamamladı” başlığını nasıl sınarsın?",
     "answer": "Önce geniş kadrajı ararım. Kırpılan bölümde aynı anda bitiren başka koşucular bulunabilir. Tam görüntüde de kimse görünmüyorsa yarışın tamamı hakkında konuşmak için başka anlara ait kayıtlar gerekir."
@@ -10,84 +10,88 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Parkın düzenini anlatan bir broşür için tek çizimden iki kadraj hazırlanıyor. Aynı bankın iki görüntüsünden birinde yön tabelası kaybolduğunda sahne hakkında hangi cümleyi savunabilirsin?",
-  "hook": "Aynı bankın iki görüntüsünden birinde yön tabelası kaybolduğunda sahne hakkında hangi cümleyi savunabilirsin?",
-  "bigIdea": "Geniş görüntü iki öğeyi ortak bir sahnede ilişkilendirmeye yeter. Uzaktaki tabelanın üzerindeki yazıyı göstermez. Dar kesitte bankın ayrıntısı belirginleşirken tabela görünmez oluyor.",
+  "tagline": "Tek bir park resminden iki farklı haber çıkar mı? Bankı yakın plana al, tabelanın görüntüden çıktığı ânı bul ve alt yazının sınırını çiz.",
+  "hook": "Bir park broşüründe bankı görüyorsun, yön tabelasını göremiyorsun. Bu resme bakarak parkta tabela bulunmadığını söyleyebilir misin?",
+  "bigIdea": "Kırpma, bir görüntünün hangi bölümünü görebildiğini değiştirir. Yakın kesitte yer almayan bir nesnenin sahnede bulunup bulunmadığını sınamak için kaynak görüntüye dön.",
   "story": [
-    "Parkın düzenini anlatan bir broşür için tek çizimden iki kadraj hazırlanıyor. Geniş görünüm bankı ve uzaktaki tabelayı birlikte gösteriyor. Dar görünüm bankın çevresine yaklaşıyor. Görüntüde seçebildiğin öğelerle, parkta bulunduğunu ileri sürdüğün öğeleri ayrı düşün.",
-    "“Bank görüntünün solunda, direkli tabela sağda. İkisi de çerçeve içinde.” “Bank büyütülmüş görünür. Tabelanın bulunduğu sağ bölüm kadrajın dışında.” İki görüntü aynı çizimden alındığı için tabelanın kayboluşunu çerçevenin sağ sınırı açıklar. Dar görüntü tek başına verilseydi tabelanın parkta bulunup bulunmadığı açık kalırdı. Kırpma sırasında kaybolan çevre bilgisini kurtarmak için daha geniş kayıt gerekir."
+    "Bir parkın girişine yeni bir tabela kondu. Broşürün kapağında ise yalnızca bir bank ve ardındaki tepeler görünüyor. Editörün “Tabela söküldü mü?” diye soruyor. Önünde aynı çizimden hazırlanmış iki görüntü var. Yanıtı ararken önce bankın ayaklarını bul. İki görüntüde de aralarındaki yolun ve oturma tahtasının konumuna bak.",
+    "Soldaki çizim sabit kalsın. Sağdaki çerçeve yaklaşırken tabelanın okunu takip et. Bir an gelir ki ok kesilir ama direk hâlâ görünür. Biraz sonra direkte de aynı şeyi görürsün. Tabelayı yerinden kaldıran birini hiç görmedin. Sadece hangi bölümün görüntüye girdiğini değiştirdin.",
+    "Kaynak çizimi kapat. Yakın görüntüye bakıp tek başına savunabileceğin bir alt yazı kur. “Bankın arkasında tepeler görünüyor” diyebilirsin. “Bankın çevresinde yön tabelası yok” dersen kadrajın dışını da tarif etmiş olursun. Şimdi geniş resmi açıp bu iki cümleyi ayrı ayrı sına."
   ],
   "core": [
     {
-      "heading": "Kadraj",
-      "body": "Bir sahnenin görüntü içine alınan bölümünü belirleyen çerçeve. Bankın ve tabelanın soldan sağa sırasını aynı çerçeve içinde okuyabilirsin. Geniş görüntü iki öğeyi ortak bir sahnede ilişkilendirmeye yeter. Uzaktaki tabelanın üzerindeki yazıyı göstermez."
+      "heading": "Kadrajı dört kenardan oku",
+      "body": "Kadraj, sahnenin görüntüye alınan kısmını belirler. Bir görüntüyü incelerken önce ortadaki konuya bak. Ardından kenar boyunca dolaş. Çerçeveye dayanıp kesilen bir yol ya da dal sana dışarıda kalan bölüm hakkında soru sordurabilir."
     },
     {
-      "heading": "Kırpma",
-      "body": "Var olan bir görüntünün kenarlarını dışarıda bırakarak yeni çerçeve seçme işlemi. Dar kesitte bankın ayrıntısı belirginleşirken tabela görünmez oluyor. İki görüntü aynı çizimden alındığı için tabelanın kayboluşunu çerçevenin sağ sınırı açıklar."
+      "heading": "Kırpma ve büyütme",
+      "body": "Kırpınca kaynak görüntünün daha küçük bir alanını seçersin. Bu alanı eski çerçeveye yeniden sığdırırsan nesneler daha büyük görünür. Bankın tahtasındaki bir işaretin daha geniş görünmesi, kaynakta bulunmayan bir yazıyı okunur hâle getirmez."
     },
     {
-      "heading": "Bağlam kaybı",
-      "body": "Seçilen parça çevresinden ayrılınca daha önce kurulabilen bir ilişkinin görünmez olması. Çaydanlığın görünmediği alanın geniş fotoğrafta nerede kaldığını göster. Dar görüntü tek başına verilseydi tabelanın parkta bulunup bulunmadığı açık kalırdı. Kırpma sırasında kaybolan çevre bilgisini kurtarmak için daha geniş kayıt gerekir."
+      "heading": "Sağ kenarı hesapla",
+      "body": "Kaynakta bir noktanın soldan uzaklığına x diyelim. Kesitin sol sınırı 27 ve genişliği 144 birimse sağ sınır 171’dedir. Tabelanın en soldaki noktası 214’te başlar. Bu yüzden genişliğin tamamı kadrajın dışında kalır.",
+      "formula": "Sağ sınır = sol sınır + genişlik",
+      "formulaNote": "Bir noktanın kadraja girmesi için yüksekliği de üst ve alt sınırlar arasında kalmalı."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "<a href='#atolye'>İki park çizimini aç.</a> İlk okumanı dar kadrajla yap. Geniş kadrajı açtığında alt yazında değiştireceğin tek ifadeyi seç.",
     "experiments": [
       {
         "title": "Geniş kadraj · ilk okuma",
-        "predict": "Aynı bankın iki görüntüsünden birinde yön tabelası kaybolduğunda sahne hakkında hangi cümleyi savunabilirsin?",
-        "do": "“Geniş kadraj” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Bankın ve tabelanın soldan sağa sırasını aynı çerçeve içinde okuyabilirsin.",
-        "explain": "Geniş görüntü iki öğeyi ortak bir sahnede ilişkilendirmeye yeter. Uzaktaki tabelanın üzerindeki yazıyı göstermez."
+        "predict": "Geniş kadrajdan bankın ve tabelanın hangi ilişkisini çıkarırsın?",
+        "do": "“Geniş kadraj” görünümünde bankın sağ ayağını ve tabela direğini bul. Soldan sağa sırala.",
+        "observe": "Bankın sağ ayağı solda, direk onun sağında kalır. İkisi aynı zeminde görünür.",
+        "explain": "Çizim iki konumun resimdeki sırasını verir. Aralarındaki mesafeyi metreyle okumak için ölçek gerekir."
       },
       {
         "title": "Dar kadraj · karşılaştırma",
-        "predict": "“Dar kadraj” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Bankın ve tabelanın soldan sağa sırasını aynı çerçeve içinde okuyabilirsin.",
-        "do": "“Dar kadraj” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Dar kesitte bankın ayrıntısı belirginleşirken tabela görünmez oluyor.",
-        "explain": "İki görüntü aynı çizimden alındığı için tabelanın kayboluşunu çerçevenin sağ sınırı açıklar."
+        "predict": "Dar kesitte hangi gözlem hâlâ doğrulanabilir?",
+        "do": "“Dar kadraj” görünümünde bankın kaç ayağını görebildiğini say. Tabelanın yerine bakmayı dene.",
+        "observe": "Bankın iki ayağı da seçilir. Sağdaki tabela için artık kadrajda bir yer gösteremezsin.",
+        "explain": "Aynı kesit bazı gözlemleri korur, başkaları için gereken çevre bilgisini kaybettirir."
       },
       {
         "title": "Bağlam kaybı · sınır",
-        "predict": "Bankın büyümüş görünüşünden oturma yerinin gerçek ölçüsünün değiştiği sonucu çıkar mı?",
-        "do": "Kırpmanın içeride bıraktığı bank parçalarını geniş çizimdeki aynı parçalara eşleştir.",
-        "observe": "Bankın tahta ve ayaklarının birbirine göre yerleri korunur. Dar alanın aynı ekran genişliğine sığdırılması bankı daha iri gösterir.",
-        "explain": "Dar görüntü tek başına verilseydi tabelanın parkta bulunup bulunmadığı açık kalırdı. Kırpma sırasında kaybolan çevre bilgisini kurtarmak için daha geniş kayıt gerekir."
+        "predict": "Kaybın nedeni kırpma mı, nesnenin taşınması mı?",
+        "do": "“Yan yana” seçeneğinde bankın tahta uçlarını eşleştir. Animasyonda beyaz çerçeveyi son kareye kadar izle.",
+        "observe": "Kaynak çizimde direk yerinde durur. Sağ kenar direği geçip bankın yakınına gelir.",
+        "explain": "İki görüntünün aynı kaynaktan alındığını bildiğimiz için kaybı yeniden kırparak açıklayabiliriz."
       }
     ]
   },
   "wow": [
     {
-      "title": "Geniş kadraj",
-      "body": "Bankın ve tabelanın soldan sağa sırasını aynı çerçeve içinde okuyabilirsin. Geniş görüntü iki öğeyi ortak bir sahnede ilişkilendirmeye yeter. Uzaktaki tabelanın üzerindeki yazıyı göstermez."
+      "title": "Sabit resimde yaklaşma",
+      "body": "300 birim genişliğindeki resmi 144’e kırpıp aynı çerçevede göster. Bank yaklaşık 2,08 kat geniş görünür. Kamerayı taşımadan yaklaşma izlenimi elde ettin."
     },
     {
-      "title": "Dar kadraj",
-      "body": "Dar kesitte bankın ayrıntısı belirginleşirken tabela görünmez oluyor. İki görüntü aynı çizimden alındığı için tabelanın kayboluşunu çerçevenin sağ sınırı açıklar."
+      "title": "Direksiz levha",
+      "body": "Animasyonu direğin kaybolduğu anda durdur. Levhanın küçük bir parçası hâlâ kenarda asılı gibi görünür. Çerçevenin tesadüfi kesişimi nesnenin yapısını yanlış okutabilir."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Dar görüntü tek başına verilseydi tabelanın parkta bulunup bulunmadığı açık kalırdı. Kırpma sırasında kaybolan çevre bilgisini kurtarmak için daha geniş kayıt gerekir."
+      "title": "Kayıp bilgi geri gelir mi?",
+      "body": "Dar kesiti daha küçük gösterirsen çevresinde boş yer açılır. O boşluğa tabelanın konumunu geri koymak için yine kaynak resme ulaşman gerekir."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte kadraj",
-    "prompt": "Bir masanın fotoğrafında çaydanlık ve bardak var. Bardağa yakın kırpmada çaydanlık görünmüyor. Alt yazı nasıl kurulmalı?",
+    "title": "Bir başlığı sınamak",
+    "prompt": "Bir gazete, “Tabelasız park” başlığına kanıt olarak soldan 190’da başlayan ve 40 birim genişliğindeki bir kesiti veriyor. Levha 214 ile 245 arasında. Bu kesit levhanın ne kadarını tutar?",
     "steps": [
-      "Yakın kadrajın gerçekten gösterdiği nesneyi belirt.",
-      "Çaydanlığın görünmediği alanın geniş fotoğrafta nerede kaldığını göster."
+      "Sağ sınırı bul. 190 + 40 = 230 birim.",
+      "Levha 214’te başlıyor. Kesitte 214 ile 230 arası görünür. Yüksekliğin tamamını içerdiğini varsay.",
+      "230 − 214 = 16 birim görünür. Geriye kalan 15 birim çerçevenin dışında."
     ],
-    "result": "Yakın kadraj bardağı gösterir. Bu kesit masada çaydanlık bulunmadığı iddiasını desteklemez."
+    "result": "Levhanın yarıdan fazlası bu kesitte. Görünen kısmı tanıyamamak, yokluk iddiasını doğrulamaz. Başlığı sınamadan önce kaynak resmi iste."
   },
   "misconceptions": [
     {
-      "myth": "Kırpılan nesne görüntüden çıkarsa sahneden kaldırıldığı kesinleşir.",
-      "truth": "Geniş görüntü iki öğeyi ortak bir sahnede ilişkilendirmeye yeter. Uzaktaki tabelanın üzerindeki yazıyı göstermez. Yakın kadraj bardağı gösterir. Bu kesit masada çaydanlık bulunmadığı iddiasını desteklemez."
+      "myth": "Kadrajdan çıkan nesne sahneden kaldırılmıştır.",
+      "truth": "Kaynak çizimin sağını kestiğinde tabela kaybolur. Tam çizime geri döndüğünde onu aynı yerde bulursun."
     },
     {
-      "myth": "Yakın kadraj her durumda daha fazla çevre bilgisi verir.",
-      "truth": "İki görüntü aynı çizimden alındığı için tabelanın kayboluşunu çerçevenin sağ sınırı açıklar. Dar görüntü tek başına verilseydi tabelanın parkta bulunup bulunmadığı açık kalırdı. Kırpma sırasında kaybolan çevre bilgisini kurtarmak için daha geniş kayıt gerekir."
+      "myth": "Daha büyük görüntü daha çok çevre bilgisi verir.",
+      "truth": "Bir kesiti büyütmek seçili alandaki ayrıntıları incelemeyi kolaylaştırabilir. Dışarıda kalan öğeleri geri getirmez."
     }
   ],
   "glossary": [
@@ -120,29 +124,29 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
       "Bağlam kaybı"
     ],
     "body": [
-      "“Kırpma ve kadrajın tanıklığı” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: Bir masanın fotoğrafında çaydanlık ve bardak var. Bardağa yakın kırpmada çaydanlık görünmüyor. Alt yazı nasıl kurulmalı? Çaydanlığın görünmediği alanın geniş fotoğrafta nerede kaldığını göster. Dar görüntü tek başına verilseydi tabelanın parkta bulunup bulunmadığı açık kalırdı. Kırpma sırasında kaybolan çevre bilgisini kurtarmak için daha geniş kayıt gerekir."
+      "Aynı haber fotoğrafından konuyu merkezde tutan ve çevresini gösteren iki kesit hazırla. Her kesite bir alt yazı ekle. Bir arkadaşın hangi ifadelerin görüntüde gösterilebildiğini işaretlesin. Sonra yazıları değiştirip yorumda çerçevenin ve sözcüklerin payını ayrı ayrı incele."
     ]
   },
   "quiz": [
     {
-      "question": "“Geniş kadraj” ile “Dar kadraj” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "Dar kesiti geniş kadrajla karşılaştırdığında hangi gözlemi doğrularsın?",
       "options": [
         "Kırpılan nesne görüntüden çıkarsa sahneden kaldırıldığı kesinleşir",
         "Dar kesitte bankın ayrıntısı belirginleşirken tabela görünmez oluyor.",
         "Yakın kadraj her durumda daha fazla çevre bilgisi verir"
       ],
       "answer": 1,
-      "explanation": "İki görüntü aynı çizimden alındığı için tabelanın kayboluşunu çerçevenin sağ sınırı açıklar."
+      "explanation": "Kaynakta tabela bankın sağındadır. Dar kesit bu bölgeye ulaşmadan biter."
     },
     {
-      "question": "Bir sahnenin görüntü içine alınan bölümünü belirleyen çerçeve Bu tanım hangi terime ait?",
+      "question": "Sahnenin görüntüye giren bölümünü belirleyen çerçevenin adı nedir?",
       "options": [
         "Kırpma",
         "Bağlam kaybı",
         "Kadraj"
       ],
       "answer": 2,
-      "explanation": "Kadraj bu örnekte şöyle izlenebilir: Bankın ve tabelanın soldan sağa sırasını aynı çerçeve içinde okuyabilirsin."
+      "explanation": "Kadraj görünür sınırları belirler. Kırpma, kaydedilmiş görüntü içinde yeni bir kadraj seçmektir."
     },
     {
       "question": "Bir masanın fotoğrafında çaydanlık ve bardak var. Bardağa yakın kırpmada çaydanlık görünmüyor. Alt yazı nasıl kurulmalı?",
@@ -179,5 +183,17 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
       "note": "Müze koleksiyonundan örneklerle görsel öğenin bir eserde nasıl kullanıldığını incele."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Yalnız çizim": {
+      "at": 500,
+      "question": "Tabelanın hangi parçası kesilmişken direğin tamamını hâlâ seçebiliyorsun?",
+      "description": "Sağ kenar tabelanın levhasını kısmen kesiyor. Direk ve bankın iki ayağı hâlâ sağdaki kesitin içinde."
+    },
+    "Kılavuzları göster": {
+      "at": 600,
+      "question": "Sağ sınır 223 dolayına indiğinde tabelanın sol ucuyla direğinden hangisi içeride?",
+      "description": "Sol uç 214’te, direk 226’da başlıyor. Beyaz çerçevenin sağ kenarı bu iki konumun arasından geçiyor."
+    }
+  }
 };

@@ -1,8 +1,8 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ozel-adlarda-yazim-varyantlari"] = {
-  "predict": "İki siparişi aynı kişiye bağlarken mahalle dışında hangi ayrıntı kararını etkiler?",
+  "predict": "Borç kaydında seçtiğin meslek, iki adın aynı kişiye ait olma ihtimalini nasıl etkiler?",
   "transfer": {
-    "prompt": "Bir kitabın kapağında “S. Çelik”, önsözünde “Selma Çelik” yazıyor. Başka bir kitapta da “S. Çelik” imzasını gördün. Dizininde bu üç adı nasıl ilişkilendirirsin?",
+    "prompt": "Bir kitabın kapağında “S. Çelik”, ön sözünde “Selma Çelik” yazıyor. Başka bir kitapta da “S. Çelik” imzasını gördün. Dizininde bu üç adı nasıl ilişkilendirirsin?",
     "answer": "İlk kitaptaki imzaların aynı kişiye ait olduğunu eser içindeki görev ve atıflardan sınarsın. İkinci kitap için tek başına baş harf yeterli olmaz. Her yazımı kaynağıyla saklarsan yeni bir belge geldiğinde eşlemeyi düzeltebilirsin."
   },
   "slug": "ozel-adlarda-yazim-varyantlari",
@@ -10,84 +10,86 @@ window.ACELYA_DIGEST["ozel-adlarda-yazim-varyantlari"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir kitapçı defteri hazırlarken iki kişi adı neredeyse aynı görünüyor. İki kayıtta benzer yazılan kişi adları tek dizin maddesinde birleştirilebilir mi?",
-  "hook": "İki kayıtta benzer yazılan kişi adları tek dizin maddesinde birleştirilebilir mi?",
-  "bigIdea": "Bir kişinin birden çok yazımı olabilir. Ad alanının yanı sıra her kaydın dayandığı belgeyi saklamak eşlemeyi geri alınabilir kılar. Yazım değişse de mahalle ve meslek örtüşür. İki kaydın aynı kişiye ait olduğu varsayımı güçlenir.",
+  "tagline": "Bir harf yüzünden bir borç yanlış kişiye yazılabilir. Meryem ile Meriem’in kayıtlarında mahalleyi ve mesleği karşılaştır, hangi bilgiyi arayacağına karar ver.",
+  "hook": "Meryem kâğıt satın almış. Meriem’in hanesine cilt bezi borcu yazılmış. Bu iki kaydı aynı kişiye bağlamadan önce hangi ayrıntıyı kontrol edersin?",
+  "bigIdea": "Benzer adlar, incelenecek bir kayıt çifti bulmana yardım eder. Mahalle, meslek, tarih ve adresi karşılaştırarak bağı sınarsın. İlk yazımları korursan yeni kanıt geldiğinde kararını değiştirebilirsin.",
   "story": [
-    "Bir kitapçı defteri hazırlarken iki kişi adı neredeyse aynı görünüyor. İki kaydı birleştirirsen alışverişlerin toplamı değişecek. Yazım benzerliği bir başlangıçtır. Mahalle, meslek ve tarih gibi bağımsız tanımlayıcıların gerçekten birbirini destekleyip desteklemediğine bak.",
-    "“Meryem, Yokuş Mahallesi, ciltçi; iki deste kâğıt.” “Meriem, Yokuş Mahallesi, ciltçi; bir cilt bezi.” Aynı mahallede aynı mesleği yapan iki kişi bulunabilir. Bağımsız bir imza, dükkân adresi veya sağlam tarihle eşleştirme yeniden sınanır. Kimlik numarası araştırmacının verdiği bağdır. Kaynaktaki imla o numaradan kendiliğinden çıkmaz. Kişilerin adaş olabileceği durumları açık bırak."
+    "Bir kitapçının iki eski defterini dizine geçiriyorsun. İlk defterde Meryem iki deste kâğıt almış. İkincisinde Meriem bir cilt bezi borçlanmış. Bilgisayarda “Meryem” diye aradığında yalnız ilk kaydı görüyorsun. Öteki adın dördüncü harfi farklı.",
+    "İki adı aynı biçimde yazmak cazip. Böylece tek aramada hem kâğıdı hem cilt bezini bulabileceksin. Ama aynı mahallede iki ciltçi varsa birinin borcu ötekinin adına geçebilir. Bir arama kolaylığı, fark etmeden bir kimlik iddiasına dönüştü.",
+    "İki kartı da olduğu gibi saklayıp aralarına bir soru işareti koyduğunu düşün. Şimdi ikinci karttaki mesleği değiştir. Bu küçük denemeyle ortak mahalleye ne kadar güvendiğini ve mesleğin kararında ne kadar payı olduğunu ayırabilirsin."
   ],
   "core": [
     {
-      "heading": "Ad varyantı",
-      "body": "Aynı adın farklı belgelere geçen yazılış biçimlerinden biri. Kayıt adı bir mahalle ve meslek bilgisiyle birlikte veriyor. Bu iki ayrıntı eşleştirmede kullanılabilir. Bir kişinin birden çok yazımı olabilir. Ad alanının yanı sıra her kaydın dayandığı belgeyi saklamak eşlemeyi geri alınabilir kılar."
+      "heading": "Harfleri karşılaştır",
+      "body": "Meryem ve Meriem yazımlarında dördüncü harf sırasıyla “y” ve “i”. Bir yazıcı aynı adı iki biçimde kaydetmiş olabilir. İki ayrı kişi de bu adları taşıyabilir. Yazım farkını olduğu gibi kopyalayarak iki olasılığı da açık tut."
     },
     {
-      "heading": "Kimlik eşleme",
-      "body": "Farklı kayıtlardaki ifadelerin aynı varlığa ait olup olmadığını araştırma. Yazım değişse de mahalle ve meslek örtüşür. İki kaydın aynı kişiye ait olduğu varsayımı güçlenir. Aynı mahallede aynı mesleği yapan iki kişi bulunabilir. Bağımsız bir imza, dükkân adresi veya sağlam tarihle eşleştirme yeniden sınanır."
+      "heading": "Aynı mahallede kaç ciltçi var?",
+      "body": "Bir ipucunun ayırt etme gücü çevresine bağlıdır. Yokuş Mahallesi’nde bir ciltçi varsa meslek benzerliği daha çok iş görür. Bir ciltçiler çarşısında ise aynı işi yapan çok sayıda kişi bulursun. Dönemin dükkân listesini aramanın nedeni bu."
     },
     {
-      "heading": "Yetke kaydı",
-      "body": "Bir kişi veya yer için ad biçimlerini ve onu ayırt eden bilgileri toplu tutan kayıt. Eksik adres, adreslerin aynı olduğuna dair bir veri sağlamaz. Kimlik numarası araştırmacının verdiği bağdır. Kaynaktaki imla o numaradan kendiliğinden çıkmaz. Kişilerin adaş olabileceği durumları açık bırak."
+      "heading": "Adı ve kişiyi ayrı kaydet",
+      "body": "Bir yetke kaydında kişi için tercih edilen ad, başka yazılışlar ve ayırt edici bilgiler birlikte tutulabilir. Bu örnekte iki satıra ayrı kayıt numaraları ver. Eşleşme henüz belirsizse iki adı hangi gerekçeyle ilişkilendirdiğini bir notta belirt."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Önce iki adı farklı biçimleriyle dizine geçir. Birbirine bağlamak istediğin kayıtların yanına gerekçeni ve hâlâ ihtiyaç duyduğun bilgiyi ekle.",
     "experiments": [
       {
         "title": "Satış kaydı · ilk okuma",
-        "predict": "İki kayıtta benzer yazılan kişi adları tek dizin maddesinde birleştirilebilir mi?",
-        "do": "“Satış kaydı” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
-        "observe": "Kayıt adı bir mahalle ve meslek bilgisiyle birlikte veriyor. Bu iki ayrıntı eşleştirmede kullanılabilir.",
-        "explain": "Bir kişinin birden çok yazımı olabilir. Ad alanının yanı sıra her kaydın dayandığı belgeyi saklamak eşlemeyi geri alınabilir kılar."
+        "predict": "İlk defterdeki müşteriyi yeniden bulmak için adı dışında neleri kaydedersin?",
+        "do": "“Satış kaydı”nı seç. Alınan malı bir yana, kişiyi tanıtan sözcükleri başka bir yana yaz.",
+        "observe": "Yokuş Mahallesi ile ciltçilik müşteriyi tanıtmaya yardım ediyor. İki deste kâğıt bu alışverişin miktarı.",
+        "explain": "İkinci alışverişte alınan mal değişebilir. Bu yüzden mal adının aynen tekrarlanmasını beklemeye gerek yok."
       },
       {
         "title": "Borç kaydı · karşılaştırma",
-        "predict": "“Borç kaydı” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Kayıt adı bir mahalle ve meslek bilgisiyle birlikte veriyor. Bu iki ayrıntı eşleştirmede kullanılabilir.",
-        "do": "“Borç kaydı” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
-        "observe": "Yazım değişse de mahalle ve meslek örtüşür. İki kaydın aynı kişiye ait olduğu varsayımı güçlenir.",
-        "explain": "Aynı mahallede aynı mesleği yapan iki kişi bulunabilir. Bağımsız bir imza, dükkân adresi veya sağlam tarihle eşleştirme yeniden sınanır."
+        "predict": "İki kaydı yan yana getirdiğinde ilk yazım farkı hangi harfte ortaya çıkar?",
+        "do": "“Borç kaydı”nı aç. İki adı soldan sağa oku. Sonra yan yana görünümde mahalle ve mesleği karşılaştır.",
+        "observe": "İlk üç harf aynı. Ardından “y” ve “i” geliyor. İki kartta da aynı mahallede ciltçilik yazılı.",
+        "explain": "Ortak bilgiler bir bağ düşündürüyor. Kaç ciltçinin bu özellikleri taşıdığını öğrenirsen eşleşmenin gücünü daha iyi tartabilirsin."
       },
       {
         "title": "Yetke kaydı · sınır",
-        "predict": "Adları eşlerken hangi iki meslek ve yer işareti birlikte denetlenebilir?",
-        "do": "İki kayıttaki yer ve meslek bilgisini alım kalemlerinden ayrı iki sütunda karşılaştır.",
-        "observe": "Her iki kayıtta Yokuş Mahallesi ve ciltçilik birleşir. Kâğıt ve bez alımlarının farklı oluşu aynı kimliğe tek başına engel oluşturmaz.",
-        "explain": "Kimlik numarası araştırmacının verdiği bağdır. Kaynaktaki imla o numaradan kendiliğinden çıkmaz. Kişilerin adaş olabileceği durumları açık bırak."
+        "predict": "Borç kartında terzi yazsaydı iki kaydın farklı kişilere ait olduğuna hemen karar verir miydin?",
+        "do": "Animasyonda “Terzi”yi seç. Kayıtların aynı gün ve yirmi yıl arayla yazıldığı iki ayrı durum düşün.",
+        "observe": "Ortak mahalle yerinde kalıyor. Tarih farkını sınayacak gün ya da yıl bilgisi bu iki kartta yok.",
+        "explain": "Zaman aralığı uzadığında bir kişinin mesleğini değiştirmiş olabileceğini de araştırmak istersin."
       }
     ]
   },
   "wow": [
     {
-      "title": "Satış kaydı",
-      "body": "Kayıt adı bir mahalle ve meslek bilgisiyle birlikte veriyor. Bu iki ayrıntı eşleştirmede kullanılabilir. Bir kişinin birden çok yazımı olabilir. Ad alanının yanı sıra her kaydın dayandığı belgeyi saklamak eşlemeyi geri alınabilir kılar."
+      "title": "Bir harflik arama",
+      "body": "Meryem diye bire bir arama yaptığında Meriem sonucunu kaçırırsın. İki yazımı da aramak erişimi artırır. Bulduğun her kaydı tek kişiye bağlamak ise ayrı bir karardır."
     },
     {
-      "title": "Borç kaydı",
-      "body": "Yazım değişse de mahalle ve meslek örtüşür. İki kaydın aynı kişiye ait olduğu varsayımı güçlenir. Aynı mahallede aynı mesleği yapan iki kişi bulunabilir. Bağımsız bir imza, dükkân adresi veya sağlam tarihle eşleştirme yeniden sınanır."
+      "title": "Bir mahalle, iki anlam",
+      "body": "Yokuş Mahallesi bir defterde iş yerini, ötekinde ev adresini gösterebilir. İki sütunu karşılaştırmadan önce başlıkları ve defterlerin düzenlenme amacını incele."
     },
     {
-      "title": "Sonucun sınırı",
-      "body": "Kimlik numarası araştırmacının verdiği bağdır. Kaynaktaki imla o numaradan kendiliğinden çıkmaz. Kişilerin adaş olabileceği durumları açık bırak."
+      "title": "Kopyalanan yanlış",
+      "body": "İkinci defter birinciden kopyalandıysa aynı meslek bilgisi iki kez yazılmış olabilir. Kayıtların nasıl oluştuğunu öğrenmek, kaç bağımsız ipucun olduğunu da değiştirir."
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte ad varyantı",
-    "prompt": "İki “Ali” kaydında farklı yıllar ve aynı meslek var, adreslerin biri eksik. Dizinde ne yaparsın?",
+    "title": "İki ayrı N. Kaya",
+    "prompt": "Aynı yıl bir derginin iki sayısında “N. Kaya” imzalı yazılar var. İlk yazar listesinde Nermin Kaya, ikincisinde Nevin Kaya yer alıyor. Dizini nasıl hazırlarsın?",
     "steps": [
-      "Meslek eşleşmesi olası ortaklığı destekler ama tek başına ayırıcı değildir.",
-      "Eksik adres, adreslerin aynı olduğuna dair bir veri sağlamaz."
+      "İki imzayı da sayı ve sayfa bilgisiyle kaydet. Baş harfin iki ada da uyduğunu göster.",
+      "Her yazıyı kendi sayısındaki içerik listesiyle karşılaştır. Tam adı doğrudan yazı başlığına bağlayan bir satır ara.",
+      "Bağ kurulana kadar her yazının yanına olası adı ve dayandığın listeyi belirt."
     ],
-    "result": "Kayıtları olası eşleşme olarak ilişkilendir ve kesin birleştirme için ayırt edici yeni kanıt ara."
+    "result": "İki imzayı ayrı tutarım. Bir sayının genel yazar listesi, listedeki kişinin hangi yazıyı yazdığını her zaman göstermeyebilir."
   },
   "misconceptions": [
     {
-      "myth": "Aynı yazılan her adı tek kişide birleştirmek.",
-      "truth": "Bir kişinin birden çok yazımı olabilir. Ad alanının yanı sıra her kaydın dayandığı belgeyi saklamak eşlemeyi geri alınabilir kılar. Kayıtları olası eşleşme olarak ilişkilendir ve kesin birleştirme için ayırt edici yeni kanıt ara."
+      "myth": "Adı aynı yazılan iki satırı birleştirebilirim.",
+      "truth": "Aynı adı taşıyan kişiler bulunabilir. Aynı dükkân numarası veya tutarlı bir tarih dizisi gibi başka bir ipucu ara."
     },
     {
-      "myth": "Ortak bir mahalleden kesin akrabalık çıkarmak.",
-      "truth": "Aynı mahallede aynı mesleği yapan iki kişi bulunabilir. Bağımsız bir imza, dükkân adresi veya sağlam tarihle eşleştirme yeniden sınanır. Kimlik numarası araştırmacının verdiği bağdır. Kaynaktaki imla o numaradan kendiliğinden çıkmaz. Kişilerin adaş olabileceği durumları açık bırak."
+      "myth": "Farklı meslekler her durumda iki kişiyi gösterir.",
+      "truth": "Tarihleri bilinmeyen kayıtlar arasında yıllar geçmiş olabilir. Bir kişi zaman içinde iş değiştirmiş ya da birden çok iş yapmış olabilir."
     }
   ],
   "glossary": [
@@ -120,39 +122,39 @@ window.ACELYA_DIGEST["ozel-adlarda-yazim-varyantlari"] = {
       "Yetke kaydı"
     ],
     "body": [
-      "“Özel Adlarda Yazım ve Kimlik Eşleme” üzerine bir incelemede şu soruyu yeni bir örneğe taşı: İki “Ali” kaydında farklı yıllar ve aynı meslek var, adreslerin biri eksik. Dizinde ne yaparsın? Eksik adres, adreslerin aynı olduğuna dair bir veri sağlamaz. Kimlik numarası araştırmacının verdiği bağdır. Kaynaktaki imla o numaradan kendiliğinden çıkmaz. Kişilerin adaş olabileceği durumları açık bırak."
+      "Bir sınıf dizininde iki eşleme kuralını dene. İlk kural yalnız adın harflerine, ikincisi ortak adresle mesleğe baksın. Kimliği başka bilgilerle doğrulanmış birkaç örnekte hangi kuralın aynı kişiyi ikiye ayırdığını, hangisinin iki kişiyi yanlışlıkla birleştirdiğini say. Arama yaparken ve borç kaydı tutarken bu iki hata neden farklı önem taşıyabilir?"
     ]
   },
   "quiz": [
     {
-      "question": "“Satış kaydı” ile “Borç kaydı” arasındaki ilişkiyi hangi gözlem destekler?",
+      "question": "İki karttaki adlar nerede ayrılıyor?",
       "options": [
-        "Aynı yazılan her adı tek kişide birleştirmek",
-        "Yazım değişse de mahalle ve meslek örtüşür. İki kaydın aynı kişiye ait olduğu varsayımı güçlenir.",
-        "Ortak bir mahalleden kesin akrabalık çıkarmak"
-      ],
-      "answer": 1,
-      "explanation": "Aynı mahallede aynı mesleği yapan iki kişi bulunabilir. Bağımsız bir imza, dükkân adresi veya sağlam tarihle eşleştirme yeniden sınanır."
-    },
-    {
-      "question": "Aynı adın farklı belgelere geçen yazılış biçimlerinden biri Bu tanım hangi terime ait?",
-      "options": [
-        "Kimlik eşleme",
-        "Yetke kaydı",
-        "Ad varyantı"
-      ],
-      "answer": 2,
-      "explanation": "Ad varyantı bu örnekte şöyle izlenebilir: Kayıt adı bir mahalle ve meslek bilgisiyle birlikte veriyor. Bu iki ayrıntı eşleştirmede kullanılabilir."
-    },
-    {
-      "question": "İki “Ali” kaydında farklı yıllar ve aynı meslek var, adreslerin biri eksik. Dizinde ne yaparsın?",
-      "options": [
-        "Kayıtları olası eşleşme olarak ilişkilendir ve kesin birleştirme için ayırt edici yeni kanıt ara.",
-        "Ortak bir mahalleden kesin akrabalık çıkarmak.",
-        "Aynı yazılan her adı tek kişide birleştirmek."
+        "Dördüncü harfte",
+        "İlk harfte",
+        "Son iki harfte"
       ],
       "answer": 0,
-      "explanation": "Meslek eşleşmesi olası ortaklığı destekler ama tek başına ayırıcı değildir. Eksik adres, adreslerin aynı olduğuna dair bir veri sağlamaz."
+      "explanation": "Meryem ve Meriem adlarında “Mer” ortak. Ardından “y” ve “i” geliyor."
+    },
+    {
+      "question": "Hangisi ortak mesleğin ayırt etme gücünü azaltır?",
+      "options": [
+        "Aynı dükkân numarasının bulunması",
+        "Mahallede çok sayıda ciltçi bulunması",
+        "Adların farklı defterlerde olması"
+      ],
+      "answer": 1,
+      "explanation": "Çok sayıda kişi bu mesleği yapıyorsa aynı mesleği paylaşan farklı kişilere rastlamak kolaylaşır."
+    },
+    {
+      "question": "Yeni bir bulguya göre kimlik eşlemesini düzeltmeyi ne kolaylaştırır?",
+      "options": [
+        "İki adı aynı yazıma çevirmek",
+        "İlk kartı silip borcu ikinciye taşımak",
+        "İki özgün kaydı ve bağın gerekçesini saklamak"
+      ],
+      "answer": 2,
+      "explanation": "Özgün bilgiler korununca yanlış bağlantıyı kaldırabilir ve her kaydı kendi kaynağından yeniden inceleyebilirsin."
     }
   ],
   "next": [
@@ -171,13 +173,25 @@ window.ACELYA_DIGEST["ozel-adlarda-yazim-varyantlari"] = {
     {
       "title": "TEI P5 · Kişi adları",
       "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html",
-      "note": "Metindeki yayın kararını karşılaştırabileceğin bölüm: Kişi adları."
+      "note": "Bir kişi adının metinde geçtiği yeri ve özgün yazılışını nasıl kaydedebileceğini incele."
     },
     {
       "title": "TEI P5 · Adlar, tarihler, kişiler ve yerler",
       "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/ND.html",
-      "note": "Metindeki yayın kararını karşılaştırabileceğin bölüm: Adlar, tarihler, kişiler ve yerler."
+      "note": "Belgedeki adlarla kişiler hakkındaki bilgileri birbiriyle ilişkilendirmenin farklı yollarını karşılaştır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Ciltçi": {
+      "at": 945,
+      "question": "Adların yazılışı farklıyken hangi iki satırda eşitlik işareti var?",
+      "description": "Üstte “y” ve “i” harfleri ayrılıyor. Yokuş Mahallesi ile ciltçilik satırları iki kartta da aynı."
+    },
+    "Terzi": {
+      "at": 931,
+      "question": "Meslek satırında iki ayrı sözcük görünürken hangi ortak bilgi kaldı?",
+      "description": "Borç kartına terzi yazılmış. Satış kaydında ciltçi yazıyor. Mahalle satırında hâlâ eşitlik işareti var."
+    }
+  }
 };
