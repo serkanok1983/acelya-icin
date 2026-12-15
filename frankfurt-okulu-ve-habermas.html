@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Frankfurt Okulu ve Habermas</title>
-  <meta name="description" content="Bir yayın düzeni neyi görünür kılıyor ve kamusal karar nasıl sınanabiliyor? Eleştirel kuram ile iletişim ve kamusal alan tartışmasını karşılaştır.">
+  <meta name="description" content="Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,14 +16,47 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Frankfurt Okulu ve Habermas</h1>
-      <p>Bir yayın düzeni neyi görünür kılıyor ve kamusal karar nasıl sınanabiliyor? Eleştirel kuram ile iletişim ve kamusal alan tartışmasını karşılaştır.</p>
+      <p>Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#yoklama">Duyuruyu değiştir, tutanağı oku</a>
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
+
+    <section class="lesson-lab" id="yoklama" aria-labelledby="yoklama-baslik">
+      <h2 id="yoklama-baslik">Duyuruyu değiştir, tutanağı oku</h2>
+      <p>Toplantıda kütüphanenin erken kapanmasına bir kişi itiraz ediyor. Haberi alan herkesin katıldığını varsay. Önce davet listesini, sonra aynı katılımla tutanağı değiştir.</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="yoklama-street">Duyuru kime ulaştı?</label>
+            <select id="yoklama-street" name="street">
+              <option value="single">Yalnız Çınar</option>
+              <option value="both">Çınar ve Kıyı</option>
+            </select>
+          </div>
+          <div>
+            <label for="yoklama-minutes">Tutanakta ne var?</label>
+            <select id="yoklama-minutes" name="minutes">
+              <option value="unknown">Tutanak bulunamadı</option>
+              <option value="silent">İtiraz yanıtsız kaldı</option>
+              <option value="reply">Kurul gerekçe verdi</option>
+            </select>
+          </div>
+          <button type="reset" class="app-btn-ghost">İlk duruma dön</button>
+        </form>
+        <div class="lesson-output">
+          <dl class="lesson-metrics history-claims" aria-live="polite" aria-atomic="true">
+            <div><dt>Yoklama</dt><dd data-result></dd></div>
+            <div><dt>İtirazın ardından</dt><dd data-result></dd></div>
+            <div><dt>Hangi bilgi eksik?</dt><dd data-result></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
@@ -140,6 +173,23 @@
 
     const { mount } = window.AcelyaLessonLab;
     mount({
+      yoklama({ street, minutes }) {
+        const both = street === "both";
+        const attendance = both
+          ? "Çınar’dan 6, Kıyı’dan 8 kişi geldi. Her sırada 7 kişi var."
+          : "Çınar’dan 6 kişi geldi. Her sırada 3 kişi var. Kıyı’daki 8 komşu daveti almadı.";
+        const record = {
+          unknown: "Kapanış saatine itiraz edildiğini biliyoruz. Kurulun yanıt verip vermediğini bilmiyoruz.",
+          silent: "Başkan itirazı kayda geçirip oturumu kapattı. Kimse yanıt vermedi.",
+          reply: "Kurul, son otobüse yetişebilmek için çalışanların erken çıkması gerektiğini söyledi.",
+        };
+        const test = {
+          unknown: "Tutanak kayıpsa yanıt verilmediğini söyleyemezsin. Oturumun ses kaydı var mı?",
+          silent: "İtirazı dinlemekle gerekçesine yanıt vermek ayrı adımlar. Bu soru sonraki oturumda ele alındı mı?",
+          reply: "Yanıt var. Peki gerekçe sınanabilir mi? Otobüs saatlerine ve başka vardiya önerilerinin tartışılıp tartışılmadığına bak.",
+        };
+        return { readouts: [attendance, record[minutes], test[minutes]] };
+      },
       argumanlar({ argument }) {
         return { readouts: window.LessonModel.read(argument) };
       },

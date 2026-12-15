@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hanoi-kuleleri"] = {
+  "moments": {
+    "3 disk": {
+      "at": 500,
+      "question": "Dördüncü hamlede sağ çubuk neden boş bırakıldı?",
+      "description": "İki küçük disk üç hamlede ortada toplandı. Havada olan büyük disk, sağda daha küçük bir disk olsaydı oraya inemezdi. Çizelgenin sağında üç hamle daha var."
+    },
+    "2 disk": {
+      "at": 500,
+      "question": "İkinci hamle sırasında küçük diskin başka bir yerde olması mümkün mü?",
+      "description": "En büyük disk havada. Küçük disk solda kalsa büyüğü kaldıramazdın, sağa gitse büyüğü bırakamazdın. Geriye ortadaki tek seçenek kalıyor."
+    }
+  },
   slug: "hanoi-kuleleri",
-  predict: "En büyük disk kaçıncı hamlede hareket eder, o sırada diğer diskler nerededir?",
+  predict: "En kısa çözümde en büyük disk kaçıncı hamlede sağa geçer? O hamle sırasında öteki disklerin hepsinin nerede olması gerekir?",
   transfer: {
     prompt: "Üç çubuklu Hanoi oyununda bir arkadaşın dört diski en az hamleyle taşırken en büyük diski altıncı hamlede oynattığını söylüyor. Bu mümkün mü?",
     answer: "En büyük disk hareket etmeden önce üzerindeki üç disk başka bir çubukta toplanmış olmalı. Üç diski taşımak en az yedi hamle sürer. Bu yüzden en büyük disk en erken sekizinci hamlede oynayabilir."
@@ -11,30 +23,31 @@ window.ACELYA_DIGEST["hanoi-kuleleri"] = {
   level: "Lise–Lisans",
   minutes: 25,
   tagline:
-    "Üç çubuk, birkaç disk, tek kural. 1883'te Paris'te satılan bu oyuncak özyinelemenin, ikili sayıların ve üstel büyümenin en temiz dersidir: n disk tam 2ⁿ − 1 hamle ister, bir eksiği olmaz.",
+    "Büyük diskin geçişini iki küçük kule arasına yerleştir. En kısa yolun ortasını bul ve disk eklediğinde sürenin nasıl büyüdüğünü hesapla.",
   hook:
-    "Sayfadaki yedi diski en az 127 hamlede taşırsın; her biri bir saniye sürse iki dakika eder. Aynı oyunu 64 diskle, yine saniyede bir hamleyle oynayan biri ise işini evrenin bugünkü yaşının kırk iki katı sürede bitirir. Yedi ile altmış dört arasında ne oldu?",
+    "En büyük diski sağa taşımak tek hamle sürüyor. Peki bu hamleyi neden en başta yapamıyorsun? Yalnız o disk hareket ederken durdur ve ötekilerin nerede beklediğine bak.",
   bigIdea:
-    "n diskli kuleyi taşımak, <strong>n − 1 diskli kuleyi iki kez taşımak ve arada en büyük diski bir kez oynatmak</strong> demektir: T(n) = 2·T(n − 1) + 1 = 2ⁿ − 1. Her yeni disk işi ikiye katlar.",
+    "En büyük disk sağa geçerken hem üstü hem gideceği çubuk boş olmalı. Küçük disklerin tamamı ortada düzgün bir kule kurmak zorunda. Önce o kuleyi ortaya taşırsın. Büyük diski geçirdikten sonra aynı boydaki kuleyi son kez sağa alırsın.",
   story: [
+    "Hamleleri anlatan bir kaydın ilk yarısı kayıp. Elinde kalan ilk görüntüde en büyük disk havada, ötekilerin hepsi ortada. Kaybolan bölümde ne olduğunu bilebilir misin? Her bir hamleyi kestiremeyebilirsin ama en az kaç tanesinin yapıldığını bulabilirsin. Üç diskli çizimde ortadaki iki diski önce kendi başına bir kule olarak düşün.",
     "1883'te Paris'te oyuncakçılarda bir kutu belirdi: tahta bir taban, üç çubuk, ortası delik, boy boy diskler. Kapağında <em>La Tour d'Hanoï</em> yazıyordu; oyunu Tonkin'den getiren kişi de 'Li-Sou-Stian Koleji mandarini Profesör N. Claus (de Siam)' olarak tanıtılıyordu. Böyle bir profesör yoktu. Harfleri yeniden dizersen <em>N. Claus de Siam</em> 'Lucas d'Amiens' olur, <em>Li-Sou-Stian</em> da 'Saint-Louis': oyunun mucidi, Amiens doğumlu matematikçi <strong>Édouard Lucas</strong>, Paris'teki Saint-Louis Lisesi'nde öğretmendi. Adı da tesadüf değildi; Fransa o yıl Tonkin'de savaşıyordu ve Hanoi'nin adı gazetelerden düşmüyordu.",
     "Kutudan çıkan kâğıt bir de efsane anlatıyordu: Benares'teki tapınakta Brahma'nın kutsal kulesi durur; 64 altın diskten örülmüştür. Rahipler nöbetleşe, gece gündüz diskleri taşır; son disk yerine oturduğunda kule de rahipler de yıkılacak, dünya sona erecektir. Bugün anlatılan süslü ayrıntılar, dünyanın merkezini gösteren kubbe ve üç elmas iğne, kısa süre sonra bilim yazarı Henri de Parville'in kaleminden eklendi. Hikâye o kadar güzeldir ki hâlâ 'eski bir Hint efsanesi' diye aktarılır. Kanıt ise başka şey söylüyor: efsanenin bilinen en eski kaydı Lucas'nın kendi oyuncağının tanıtım yazısıdır. Tapınak, rahipler ve altın diskler büyük olasılıkla bir matematikçinin pazarlama zekâsıdır. Hesabı ise gerçektir.",
     "Lucas oyuncakçı değildi. Fibonacci dizisinin kardeşi olan Lucas sayıları onun adını taşır; 1876'da 2<sup>127</sup> − 1'in asal olduğunu kâğıt kalemle gösterdi. 39 basamaklı bu sayı, elle bulunmuş en büyük asal olarak kaldı. 1891'de bir yemekte yere düşen tabaktan sıçrayan parça yanağını kesti; yara iltihaplandı ve Lucas birkaç gün içinde, 49 yaşında öldü. Oyuncağı ondan uzun yaşadı: bugün programlama derslerinde <strong>özyineleme</strong> bu bulmacayla anlatılır, nöropsikologlar planlama becerisini onun türevleriyle ölçer, sistem yöneticileri yedek bantlarını 'Hanoi düzeni'yle döndürür.",
   ],
   core: [
     {
-      heading: "Özyineleme: sorunu kendisinin küçüğüne devret",
+      heading: "Büyük diskin iki yanındaki aynı soru",
       body:
-        "En büyük diski A'dan C'ye taşıyabilmen için üstündeki her şeyin yoldan çekilmiş, üstelik C'nin de boş olması gerekir. Yani küçük n − 1 diskin tamamı B'de, düzgün bir kule hâlinde durmalıdır. Plan kendiliğinden çıkar: üstteki n − 1 diski B'ye taşı, en büyük diski C'ye koy, n − 1 diski B'den C'ye getir. 'n − 1 diski taşı' adımı aynı bulmacanın bir küçüğüdür; onu da aynı planla çözersin, ta ki tek disk kalana dek. Sayfadaki <strong>Çöz</strong> düğmesinin kodu tam olarak bu üç satırdır. Hamle sayısı T(n) için plan bir <strong>yineleme bağıntısı</strong> verir.",
+        "Çubuklara soldan sağa A, B ve C diyelim. Üç diskle başla. En büyük disk A’dan C’ye geçerken küçüklerin ikisi de B’de olmak zorunda. İki diskli denemeyi bir kez A’dan B’ye, bir kez B’den C’ye çözmen gerekecek. Her biri üç hamle tutar.<br><br>Şimdi üç yerine <em>n</em> yaz. Çözmek istediğin işin içinde aynı işin bir disk eksilmiş hâlini iki kez görüyorsun. Buna <strong>özyineleme</strong> denir. Önemli ayrıntı, çağrıların yalnız disk sayısını değil çubukların görevini de değiştirmesidir. Bir önceki aşamada hedef olan çubuk bir sonrakinde başlangıç olur.",
       formula: "T(n) = 2·T(n − 1) + 1,  T(1) = 1",
-      formulaNote: "İki küçük kule taşıması ve aradaki tek büyük disk hamlesi. T(2) = 3, T(3) = 7, T(4) = 15.",
+      formulaNote: "İki disk için 1 + 1 + 1 = 3. Üç disk için 3 + 1 + 3 = 7. Dört disk için 7 + 1 + 7 = 15.",
     },
     {
       heading: "2ⁿ − 1: tümevarımla ispat ve neden daha kısası yok",
       body:
         "Dizi 1, 3, 7, 15, 31 diye gidiyor; her terim bir sonraki 2'nin kuvvetinin bir eksiği. Tahmin T(n) = 2ⁿ − 1. <strong>Tümevarım</strong>la ispatı iki satırdır. Temel: T(1) = 2¹ − 1 = 1. Adım: T(n − 1) = 2<sup>n−1</sup> − 1 doğruysa T(n) = 2·(2<sup>n−1</sup> − 1) + 1 = 2ⁿ − 1. Hile yapmadan da görebilirsin: bağıntının iki yanına 1 ekle, T(n) + 1 = 2·(T(n − 1) + 1) olur; 'bir fazlası' her adımda ikiye katlanan bir dizidir. Peki daha kurnaz bir yol olamaz mı? Olamaz. En büyük disk en az bir kez oynamak zorundadır; ilk oynayışından önce küçükler tek çubukta toplanmış olmalı (en az T(n − 1) hamle), son oynayışından sonra da onun üstüne taşınmalıdır (en az T(n − 1) hamle daha). Alt sınır ile planın hamle sayısı çakışır; sayfadaki <strong>Minimum</strong> göstergesi bu yüzden bir tahmin değil, bir teoremdir.",
       formula: "T(n) = 2ⁿ − 1",
-      formulaNote: "Sayfadaki Disk menüsüyle: 3 → 7, 4 → 15, 5 → 31, 6 → 63, 7 → 127.",
+      formulaNote: "Disk sayısı ve en az hamle sayısı birlikte büyür. 2 → 3, 3 → 7, 4 → 15, 5 → 31, 6 → 63, 7 → 127.",
     },
     {
       heading: "İkili sayaç: hangi disk, ne zaman?",
@@ -60,17 +73,17 @@ window.ACELYA_DIGEST["hanoi-kuleleri"] = {
   ],
   lab: {
     intro:
-      "Bir çubuğa tıklayınca en üstteki disk kalkar ve <strong>↑ seçili</strong> yazısı çıkar; ikinci tıklama diski bırakır, aynı çubuğa yeniden tıklarsan seçim iptal olur. Yasak hamlede ekran titrer. <strong>Disk</strong> menüsü 3 ile 7 arasında seçim yaptırır (açılışta 4), <strong>Hamle</strong> ve <strong>Minimum</strong> göstergeleri üsttedir, <strong>Geri Al</strong> son hamleyi siler. <strong>Çöz</strong> her zaman başlangıç dizilişine dönüp oradan başlar ve 0.4 saniyede bir hamle yapar. En değerli ölçü aletin sayaçların altındaki durum satırıdır: her hamleden sonra 'En kısa yoldasın' ya da 'En kısa yoldan k hamle fazla' yazar. Buradaki k, yaptığın hamleler ile bulunduğun konumdan hedefe kalan en kısa yolun toplamından 2ⁿ − 1 çıkarılarak bulunur; yani bundan sonra kusursuz oynasan bile kaç hamle kaybettiğini söyler. Bitişte hüküm 'Tam minimum hamlede' ya da '+k fazla hamle' olur.",
+      "<strong>İki diskten başla.</strong> Disk menüsünden 2’yi seç. Çubuklardan birine dokunarak üstteki diski seç, diğerine dokunarak bırak. Seçimi kaldırmak için aynı çubuğa bir kez daha dokun. Üçüncü hamleden sonra hedefe ulaştıysan aynı çözümün hangi bölümünün üç diskte işe yarayacağını düşün.<br><br>Menüde 2 ile 7 arasında seçim yapabilirsin. <strong>Geri Al</strong> bir önceki konuma döndürür. <strong>Çöz</strong> başlangıçtan itibaren tüm hamleleri gösterir. Durum satırında fazladan yazan sayı, bundan sonra en iyi yolu seçsen bile kaç hamle kaybettiğini söyler.",
     experiments: [
       {
         title: "İlk hamle kaderdir",
         predict:
-          "3 diskte en küçük diski ilk hamlede B'ye mi, C'ye mi koymalısın? Fark eder mi? Ya 4 diskte?",
-        do: "Disk menüsünden 3'ü seç. İlk hamlede en küçük diski B'ye koy ve durum satırını oku; oradan sonra elinden gelen en iyi oyunu oyna. Sonra Yeni Oyun'a basıp bu kez ilk hamleyi C'ye yap. Aynı karşılaştırmayı 4 diskle tekrarla.",
+          "İki diskle başlarken en küçüğü ortaya aldın. Bir disk daha eklediğinde yine ortaya koyarsan en kısa yolda kalır mısın?",
+        do: "Üç disk seç. Önce küçüğü ortadaki B çubuğuna götür ve alttaki yazıyı oku. Geri Al ile başa dön, aynı diski bu kez en sağdaki C’ye taşı. Dört diskle karşılaştırmayı tekrarla.",
         observe:
-          "3 diskte B'ye konan ilk diskten hemen sonra satır 'En kısa yoldan 1 hamle fazla' der; hüküm ilk hamlede verilmiştir. Oradan en iyi oyun 8 hamlede biter: 'Tamamlandı! (+1 fazla hamle)'. C ile başlarsan satır 'En kısa yoldasın' yazar ve 7 hamlede 'Mükemmel!' yazısını görürsün. 4 diskte durum tersine döner: B ile başlayan 15'te bitirir, C ile başlayan en iyi ihtimalle 16'da.",
+          "Üç diskte ortaya gidince en iyi olasılıkla sekiz, sağa gidince yedi hamlede bitirebilirsin. Dört diskte durum tersine dönüyor. Ortadan başlayan en kısa yol 15, sağdan başlayan en kısa yol 16 hamle sürer.",
         explain:
-          "Plan geriye doğru okunur: n diski C'ye taşımak için n − 1 disk B'ye, onun için n − 2 disk C'ye gitmelidir; hedef her katta değişir. En küçük diskin ilk durağı bu yüzden disk sayısı tekse hedef çubuk, çiftse yardımcı çubuktur. Yanlış başlangıç tam bir hamleye mal olur: durum çizgesinde kenardan bir adım içeri girmiş, bir adımla geri dönmüşsündür.",
+          "Üç diskte ilk hedef iki küçük diski ortaya toplamaktır. Bunun için en küçüğün önce sağa gitmesi gerekir. Bir disk daha ekleyince küçük kulenin hedefi değişir. En küçük diskin ilk durağı bu yüzden disk sayısı tekse sağ, çiftse orta çubuktur.",
       },
       {
         title: "Çöz'ü izle: cetvelin çentikleri",
@@ -106,9 +119,9 @@ window.ACELYA_DIGEST["hanoi-kuleleri"] = {
   },
   wow: [
     {
-      title: "Profesör Claus'un şifresi",
+      title: "Yarım filmi geriye doğru oynat",
       body:
-        "1883'teki kutunun üstündeki 'N. Claus de Siam' ile 'Lucas d'Amiens' aynı harflerden oluşur; 'Li-Sou-Stian' da 'Saint-Louis'nin karıştırılmışıdır. Édouard Lucas kendi adını ve çalıştığı okulu bir anagrama gizlemiş, oyunu Tonkin'den gelmiş bir Doğu bilmecesi gibi satmıştı. Benares tapınağı ve 64 altın disk efsanesi de bilinen en eski hâliyle aynı kutunun tanıtım yazısında geçer.",
+        "En büyük diskin taşınmasından önceki hamleleri ters sırada izle. Sol ve sağ çubukların adlarını da değiştir. Küçük kuleyi ortadan hedefe taşıyan bir çözüm elde ettin. Alt şeritteki iki yarının aynı boydaki diskleri göstermesini böyle açıklayabilirsin.",
     },
     {
       title: "466/885: rastgele iki konumun arası",
@@ -124,7 +137,7 @@ window.ACELYA_DIGEST["hanoi-kuleleri"] = {
   worked: {
     title: "Efsanenin hesabı: 64 disk, saniyede bir hamle",
     prompt:
-      "Benares rahipleri 64 diski hiç hata yapmadan, saniyede bir hamleyle taşıyor. İş kaç yıl sürer? Evrenin yaşı (yaklaşık 13.8 milyar yıl) içinde aynı tempoyla en çok kaç diskli bir kule bitirilebilirdi? En büyük disk ne zaman oynar?",
+      "Efsanedeki 64 diski üç çubuk arasında hiç gereksiz hareket yapmadan taşıdığını düşün. Saniyede bir hamle yaparsan en büyük diski ne zaman oynatırsın? İşin tamamı kaç yıl sürer? Aynı hızla 13,8 milyar yılda kaç diskli bir kuleyi bitirebilirdin?",
     steps: [
       "Hamle sayısı: T(64) = 2<sup>64</sup> − 1 = 18 446 744 073 709 551 615, yaklaşık 1.845 × 10<sup>19</sup> hamle. Saniyede bir hamleyle bu kadar saniye eder.",
       "Yıla çevir: bir yıl 365.25 gün × 86 400 s = 31 557 600 s ≈ 3.156 × 10<sup>7</sup> s. Süre = 1.845 × 10<sup>19</sup> s / 3.156 × 10<sup>7</sup> s/yıl ≈ 5.85 × 10<sup>11</sup> yıl, yani 585 milyar yıl.",

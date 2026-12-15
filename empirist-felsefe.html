@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Empiristler: Locke, Berkeley ve Hume</title>
-  <meta name="description" content="Bir rengin fikri, algıladığın masa ve yarına ilişkin beklentin nereden gelir? Üç empiristin deneyime verdiği farklı görevleri karşılaştır.">
+  <meta name="description" content="Bir çekmecenin üç açılışını karşılaştır. Locke, Berkeley ve Hume ile duyduğun sesi, gördüğün nesneyi ve bir sonraki çekişe ilişkin beklentini ayır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,18 +16,67 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Empiristler: Locke, Berkeley ve Hume</h1>
-      <p>Bir rengin fikri, algıladığın masa ve yarına ilişkin beklentin nereden gelir? Üç empiristin deneyime verdiği farklı görevleri karşılaştır.</p>
+      <p>Bir çekmecenin üç açılışını karşılaştır. Locke, Berkeley ve Hume ile duyduğun sesi, gördüğün nesneyi ve bir sonraki çekişe ilişkin beklentini ayır.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#ray">Takozun yerini değiştir</a>
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-lab" id="ray" aria-labelledby="ray-baslik">
+      <h2 id="ray-baslik">Takozun yerini değiştir</h2>
+      <p>Önceki bütün çekişler 20 cm’de bitti. Önce takozun yerini, sonra eski ölçülerin sayısını değiştir. Hangisi bugünkü çizginin ucunu oynatıyor?</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <div>
+            <label for="takoz">Rayın sınırı</label>
+            <output data-setting="limit" data-unit="cm" for="takoz">8 cm</output>
+            <input id="takoz" name="limit" type="range" min="0" max="20" value="8" step="1">
+          </div>
+          <button id="rayi-ac" type="button" class="app-btn-ghost">Rayı aç</button>
+          <button id="rayi-sinirla" type="button" class="app-btn-ghost">Takozu 8 cm’ye getir</button>
+          <div>
+            <label for="olcum">Eski ölçü sayısı</label>
+            <output data-setting="history" data-unit="" for="olcum">2</output>
+            <input id="olcum" name="history" type="range" min="2" max="200" step="1" value="2">
+          </div>
+        </form>
+        <div class="lesson-output">
+          <svg viewBox="0 0 380 132" width="100%" aria-hidden="true">
+            <rect width="380" height="132" rx="9" fill="#10212b"/>
+            <g fill="#f7edda" font-size="17">
+              <text x="14" y="36">Önce</text>
+              <text x="14" y="81">Şimdi</text>
+              <text x="315" y="36">20 cm</text>
+              <text x="315" y="81" id="yeni-cm">8 cm</text>
+            </g>
+            <g stroke-width="10" stroke-linecap="round">
+              <path d="M82 30H302" stroke="#65dfce"/>
+              <path d="M82 75H302" stroke="#3f5763"/>
+              <line id="yeni-iz" x1="82" x2="170" y1="75" y2="75" stroke="#ffc46d"/>
+            </g>
+            <path id="ray-engeli" d="M0 91V61L14 91Z" transform="translate(170)" fill="#f28c79"/>
+            <path d="M82 97H302" stroke="#78959a"/>
+            <g fill="#c3d6d8" text-anchor="middle" font-size="15">
+              <text x="82" y="120">0</text><text x="126" y="120">4</text><text x="170" y="120">8</text>
+              <text x="214" y="120">12</text><text x="258" y="120">16</text><text x="302" y="120">20</text>
+            </g>
+          </svg>
+          <dl class="lesson-metrics history-claims" aria-live="polite" aria-atomic="true">
+            <div><dt>Önceki kayıtlarla karşılaştır</dt><dd data-result>2 kaydın her birinde 20 cm. Bu kez 8 cm.</dd></div>
+            <div><dt>Ne öğrendin?</dt><dd data-result>Yeni ölçü 12 cm daha kısa.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="lesson-limit">Çekmecenin yalnızca bir takozla durduğunu varsaydık. Rayı açınca sonuna, yani 20 cm’ye ulaşır. <a href="#argumanlar">Hume’un itirazını</a> bu modelle karşılaştır.</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Bir nesneyi algılama ile nesnenin varlığına ve sonraki davranışına ilişkin çıkarımı üç kartta ayrı ayrı ele al.</p>
+      <p>Locke’un kartında ilk sesin kaynağına, Berkeley’de çekmecenin varlığına, Hume’da yeni bir çekişe duyduğun güvene odaklan.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -60,16 +109,16 @@
 
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
-      <h3>Deneyimin kaynakları</h3>
-      <p>Locke, İnsan Anlığı Üzerine Bir Deneme’de (1690 tarihli baskı) fikirlerin duyum ve düşünümden geldiğini ileri sürer. Duyum dış deneyime, düşünüm zihnin kendi işlemlerini fark etmesine dayanır. Berkeley İnsan Bilgisinin İlkeleri’nde (1710), algının nesnesini açıklamak için zihinden bağımsız maddi bir taşıyıcının zorunlu olup olmadığını sorgular.</p>
-      <h3>Alışkanlık ve beklenti</h3>
-      <p>Hume İnsan Doğası Üzerine Bir İnceleme (1739–1740) ve İnsan Anlığı Üzerine Bir Soruşturma’da (1748) izlenim ve fikirler ile deneyimden yapılan çıkarımları araştırır. Bir olayın ardından daima başka bir olay görülmüş olabilir. Geçmişteki düzenin gelecekte de sürmesini mantıksal kesinlikle çıkarmak için ayrı bir gerekçe gerekir.</p>
+      <h3>Fikirlerin kaynağı</h3>
+      <p>Locke, 1690 tarihini taşıyan İnsan Anlığı Üzerine Bir Deneme’nin ikinci kitabında basit fikirlerin kaynaklarını inceler. Berkeley, 1710’da yayımladığı İnsan Bilgisinin İlkeleri’nde duyulur şeylerin varlığını ve algıyla ilişkisini ele alır. Aynı nesne üzerinden bu iki soruyu ayrı ayrı sorabilirsin.</p>
+      <h3>Bir beklentiyi açıklamak</h3>
+      <p>Hume, İnsan Anlığı Üzerine Bir Soruşturma’nın IV. bölümünde deneyime dayanan çıkarımlarımızı neyin desteklediğini sorar. V. bölümde alışkanlığın rolünü tartışır. Çekmece ve santimetreler bu ders için tasarlandı.</p>
     </section>
     <section class="lesson-explanation" id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Unutmayı fark etmen Locke’ta hangi kaynağa daha yakındır?</summary><p>Unutmayı fark etmek zihnin bir işlemi üzerine iç gözlem örneğidir.</p></details>
-      <details class="lesson-question"><summary>Çekmece 100 kez açıldı önermesi neyi doğrudan kaydeder?</summary><p>Geçmiş olayları kaydetmek gelecekteki durum için tümevarımsal destek sağlayabilir.</p></details>
-      <details class="lesson-question"><summary>Berkeley’in maddi taşıyıcı sorusu hangi ayrımı açar?</summary><p>Eleştiri, deneyimdeki özellikleri onların açıklaması için varsayılan varlıktan ayırır.</p></details>
+      <details class="lesson-question"><summary>Kulp soğuk. Bunu hatırladığımı fark ediyorum. İki cümlede dikkatim nereye yöneliyor?</summary><p>İlkinde kulpun bende oluşturduğu duyuma, ikincisinde kendi hatırlama işime.</p></details>
+      <details class="lesson-question"><summary>Üçüncü ölçü 8 cm ise ilk ikisi yanlış mıydı?</summary><p>Önceki iki ölçü kendi zamanları için doğru olabilir. Yeni engel yalnız üçüncü çekişi sınırlar.</p></details>
+      <details class="lesson-question"><summary>Daha önceki tahminlerim tuttu. Gelecek tahminim de tutacak mı?</summary><p>Geçmiş başarı bir beklenti doğurur. Bu beklentiyi kesinleştirmek için yine geçmiş başarıya başvurmak aynı geçişi ikinci kez yapmaktır.</p></details>
     </section>
     <section class="lesson-explanation">
       <h2>Bundan sonra</h2>
@@ -103,17 +152,17 @@
         ],
         "berkeley": [
           "İnsan Bilgisinin İlkeleri (1710) · Algılanan nitelikler",
-          "Algılanır şeyleri açıklarken algıdan bağımsız maddi taşıyıcı varsayımının ne iş gördüğü sorgulanabilir.",
+          "Duyulur şeyleri açıklamak için algıdan bağımsız bir maddi taşıyıcı varsaymak gerekir mi?",
           "Renk ve sertlik duyusal deneyimde görünür. Berkeley fiziksel nesnelerin açıklamasını fikirler ve algılayan ruhlar üzerinden kurar.",
-          "Kimse odaya bakmadığında çekmecenin gidip gelmediğini nasıl açıklayabiliriz?",
-          "Berkeley düzenli algıya dayanan bir süreklilik açıklar ve Tanrı’ya başvurur. Bu başvurunun gerekçesi ek tartışma konusudur."
+          "Kimse odaya bakmadığında çekmecenin varlığını sürdürmesini nasıl açıklarız?",
+          "Berkeley duyusal deneyimlerin düzenini açıklamak için Tanrı’ya başvurur. Böyle bir açıklamanın dayanağı da tartışılabilir."
         ],
         "hume": [
           "İnsan Anlığı Üzerine Bir Soruşturma IV–V · Deneyimden çıkarım",
           "Geçmişte aynı biçimde gerçekleşen olaylar sonrakinin de böyle olacağının mantıksal garantisini vermez.",
           "Bir çekmece önceki her açılışında hareket etmiş olsa da sıkışacağını düşünmek çelişki değildir. Deneyimle beklenti arasındaki ilişki alışkanlıkla açıklanabilir.",
           "Geçmişte başarılı olduğu için bu yöntemi gelecekte kullanmak haklı değil mi?",
-          "Başarı bir olabilirlik gerekçesi olarak kullanılabilir. Geleceğe geçişi önceki başarıyla kesin olarak kurmak aynı ilkeye yeniden başvurur."
+          "Geçmişteki başarından gelecek sefer de başarılı olacağına geçerken gerekçesini aradığın yöntemi bir kez daha kullandın."
         ]
       };
 
@@ -130,7 +179,34 @@
     const selection = new URLSearchParams(location.search).get("sav");
     if (selection && window.LessonModel.read(selection)) select.value = selection;
 
+    const limit = document.getElementById("takoz");
+    for (const [id, cm] of [["rayi-ac", 20], ["rayi-sinirla", 8]]) {
+      document.getElementById(id).addEventListener("click", () => {
+        limit.value = cm;
+        limit.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }
+
+    document.querySelector("#ray a[href='#argumanlar']").addEventListener("click", () => {
+      select.value = "hume";
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("#argumanlar .history-objection").open = true;
+    });
+
     window.AcelyaLessonLab.mount({
+      ray({ limit, history }) {
+        const cm = Number(limit);
+        const x = 82 + 11 * cm;
+        document.getElementById("yeni-cm").textContent = cm + " cm";
+        document.getElementById("yeni-iz").setAttribute("x2", x);
+        const block = document.getElementById("ray-engeli");
+        block.setAttribute("transform", "translate(" + x + ")");
+        block.setAttribute("visibility", cm === 20 ? "hidden" : "visible");
+        const idea = cm === 20
+          ? "Yeni ölçü geçmişle uyuştu. Bu, sonraki çekişte rayın yine açık olacağını garanti eder mi?"
+          : "Yeni ölçü " + (20 - cm) + " cm daha kısa. Eski kayıtların sayısını artırırsan takozun yeri değişir mi?";
+        return { readouts: [history + " kaydın her birinde 20 cm. Bu kez " + cm + " cm.", idea] };
+      },
       argumanlar({ argument }) {
         return { readouts: window.LessonModel.read(argument) };
       },

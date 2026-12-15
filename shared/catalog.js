@@ -269,7 +269,7 @@ window.ACELYA_CATALOG = {
   },
   "analitik-felsefe": {
     "title": "Analitik Felsefe: Dil, Mantık ve Kanıt",
-    "tagline": "Aynı gönderim neden farklı bilgi verir? Bir betimleme, bir dil oyunu ve yanlış çıkan bir tahmin üzerinden analitik felsefenin yöntemlerini karşılaştır.",
+    "tagline": "Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -1262,7 +1262,7 @@ window.ACELYA_CATALOG = {
   },
   "bilim-tarihinden-deneyler": {
     "title": "Bilim Tarihinden Beş Deney: Ölçüm, Belge ve Efsane",
-    "tagline": "Dünya'nın çevresi, t² yasası, Mars'ın elipsi, Dünya'nın yoğunluğu ve ışığın gecikmesi: beş ünlü ölçümü yeniden kur, ne ölçüldüğünü ve bunu bugün hangi belgelerden bildiğimizi gör.",
+    "tagline": "Terazinin ilk dönüşünü yakala. Bir gölgeden Dünya’nın çevresine, salınan bir çubuktan Dünya’nın yoğunluğuna giderken hangi bilgiyi eklediğini bul.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1559,7 +1559,7 @@ window.ACELYA_CATALOG = {
   },
   "breakout": {
     "title": "Breakout: Yansıyan Top, Kırılan Duvar",
-    "tagline": "1976'da Pong'un tek kişilik hâli olarak doğdu; devresini Steve Wozniak dört gecede kurdu. Altında yansıma yasasının vektör hâli, kutu çarpışması ve ayrık zamanın tuzakları var.",
+    "tagline": "Topun giriş ve çıkış izlerinden çarptığı yüzü bul. Yatay adımı değiştir, sonra raketin merkezinden uzakta bir vuruş dene.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2160,7 +2160,7 @@ window.ACELYA_CATALOG = {
   },
   "dna-replikasyon": {
     "title": "DNA Replikasyonu: Kendi Kalıbını Taşıyan Molekül",
-    "tagline": "Bir dizi yaz, çift sarmalı say; çatalda Okazaki parçalarını, Meselson–Stahl tüplerinde bantları, kopya başına hataları ölç. Hepsinin altında tek bir kural yatar: yeni iplik yalnız 5′→3′ uzar.",
+    "tagline": "Başlangıçtaki iki ipliği birer işaretle izle. Biri işaretsiz kalırsa hangi sonuca hâlâ ulaşabilirsin? Kâğıt modeliyle üç kopyalama turunu karşılaştır.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2687,7 +2687,7 @@ window.ACELYA_CATALOG = {
   },
   "empirist-felsefe": {
     "title": "Empiristler: Locke, Berkeley ve Hume",
-    "tagline": "Bir rengin fikri, algıladığın masa ve yarına ilişkin beklentin nereden gelir? Üç empiristin deneyime verdiği farklı görevleri karşılaştır.",
+    "tagline": "Bir çekmecenin üç açılışını karşılaştır. Locke, Berkeley ve Hume ile duyduğun sesi, gördüğün nesneyi ve bir sonraki çekişe ilişkin beklentini ayır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2808,7 +2808,7 @@ window.ACELYA_CATALOG = {
   },
   "epidemiyoloji-ve-klinik-arastirma": {
     "title": "Epidemiyoloji ve Klinik Araştırma: Sayarak Bilmek",
-    "tagline": "Tıp bir tedavinin işe yaradığını nasıl bilir? 2×2 tablo, risk ölçüleri, karıştırıcı, randomizasyon, güç ve küçük denemelerin abarttığı etkiler; yapay veriyle. Tanı ya da tedavi önerisi değildir.",
+    "tagline": "Bir kurada gruplara sekizer kişi düştü. Şekilleri sayıp iki grubun hangi bakımdan farklı kaldığını bul. Tek bir takasın farkı nasıl kapattığını gör.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -3048,7 +3048,7 @@ window.ACELYA_CATALOG = {
   },
   "farmakokinetik": {
     "title": "Farmakokinetik: Bir İlacın Vücuttaki Yolculuğu",
-    "tagline": "Uydurma bir ilaçla emilim, dağılım ve atılımın matematiği: yarılanma süresi, klerens, eğri altındaki alan, birikim, iki bölme ve doyan enzimler. Doz önerisi değildir; yalnız bilimi anlatır.",
+    "tagline": "İki iz aynı hız sabitiyle azalıyor. Dört birime hangi anda geldiklerini bul. Aynı miktara ulaşmakla aynı oranda azalmanın farkını gör.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -3433,7 +3433,7 @@ window.ACELYA_CATALOG = {
   },
   "frankfurt-okulu-ve-habermas": {
     "title": "Frankfurt Okulu ve Habermas",
-    "tagline": "Bir yayın düzeni neyi görünür kılıyor ve kamusal karar nasıl sınanabiliyor? Eleştirel kuram ile iletişim ve kamusal alan tartışmasını karşılaştır.",
+    "tagline": "Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -3887,7 +3887,7 @@ window.ACELYA_CATALOG = {
   },
   "hanoi-kuleleri": {
     "title": "Hanoi Kuleleri: Kendini Çağıran Bulmaca",
-    "tagline": "Üç çubuk, birkaç disk, tek kural. 1883'te Paris'te satılan bu oyuncak özyinelemenin, ikili sayıların ve üstel büyümenin en temiz dersidir: n disk tam 2ⁿ − 1 hamle ister, bir eksiği olmaz.",
+    "tagline": "Büyük diskin geçişini iki küçük kule arasına yerleştir. En kısa yolun ortasını bul ve disk eklediğinde sürenin nasıl büyüdüğünü hesapla.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4076,7 +4076,7 @@ window.ACELYA_CATALOG = {
   },
   "hucre-biyolojisi": {
     "title": "Hücre Biyolojisi: Zar, Organeller ve Boyutun Sınırı",
-    "tagline": "Hücreler neden bu kadar küçük, mikroskop neden 200 nm'de durur, alyuvar saf suda neden patlar? Organelleri tanı, sonra ölçeği, difüzyonu ve osmozu sayılarla kendin sına.",
+    "tagline": "Tek küpü önce iki prizmaya, sonra sekiz küpe ayır. Bir aralığın açtığı karşılıklı yüzleri say. Hücrenin boyutu ile yüzeyden alışverişi arasında bağ kur.",
     "field": "Biyoloji",
     "level": "Lise",
     "minutes": 40,
@@ -4169,7 +4169,7 @@ window.ACELYA_CATALOG = {
   },
   "ibn-haldun-ve-tarih-felsefesi": {
     "title": "İbn Haldun ve Tarih Felsefesi",
-    "tagline": "Bir hanedan, bir kurum ve bir uygarlık aynı tarihsel birim midir? İbn Haldun, Vico, Hegel, Spengler ve Toynbee ile açıklama ölçeğini değiştir.",
+    "tagline": "Gemi sayısıyla tahsilat sayısını ayrı tut. Bir liman haberini İbn Haldun’un sorularıyla incele, sonra şehirden uygarlığa geçerken kanıtının ne kadarını taşıyabildiğini sına.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6529,7 +6529,7 @@ window.ACELYA_CATALOG = {
   },
   "mitoz-mayoz": {
     "title": "Mitoz ve Mayoz: Kopyalamak ve Karıştırmak",
-    "tagline": "Mitozda kardeş kromatitler iki hücreye dağılır. Mayozun ilk bölünmesinde ise homolog kromozomlar ayrılır. Dört kromozomlu bir modelde ikisini renk ve sayıyla karşılaştır.",
+    "tagline": "Bir homolog çiftin kardeşlerini iki kutba kadar izle. Çubuk sayısı aynı kaldığında, işaretler ve bağlantılar hangi bölünmeyi gördüğünü söyleyebilir mi?",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7143,7 +7143,7 @@ window.ACELYA_CATALOG = {
   },
   "oyun-2048": {
     "title": "2048: İkinin Kuvvetleriyle Muhasebe",
-    "tagline": "On dokuz yaşında bir geliştiricinin hafta sonu projesi, ikinin kuvvetlerini dört yöne kaydırtıyor. Skorun içinde gizli bir sayaç, tahtada bozulmayan bir toplam ve 131 072'de duran bir tavan var.",
+    "tagline": "İki 4’ün geçmişini renkli izlerden oku. Aynı satıra farklı puanlarla ulaşmayı dene ve toplamı koruyan işlemle puan getiren işlemi ayır.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7479,7 +7479,7 @@ window.ACELYA_CATALOG = {
   },
   "platon-felsefesi": {
     "title": "Platon: Formlar, Bilgi ve Adalet",
-    "tagline": "Çizilmiş bir kare, doğru bir tahmin ve mağaradaki gölge aynı tür bilgi mi verir? Platon’un diyaloglarında ölçütü ve gerekçeyi araştır.",
+    "tagline": "Aynı tapınağa çıkan iki rotayı izle. Platon’un Menon ve Devlet diyaloglarında doğru bir kanaati, onu destekleyen gerekçeyi ve ortak ölçüt arayışını araştır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9209,7 +9209,7 @@ window.ACELYA_CATALOG = {
   },
   "tetris": {
     "title": "Tetris: Dört Karenin Matematiği",
-    "tagline": "Yedi parça, on sütun, yirmi satır. Moskova'da bir araştırmacının boş vakit oyununun arkasında polyomino sayımı, dönme matrisleri, hafızasız bir zar ve bilgisayar biliminin en ünlü açık sorusu duruyor.",
+    "tagline": "Parçayı çeyrek tur döndür. Dört kareden kaçının tabana değdiğini bul ve tek bir boşluğun satırın kaderini nasıl değiştirdiğini izle.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -9257,7 +9257,7 @@ window.ACELYA_CATALOG = {
   },
   "toplum-sozlesmesi-ve-siyaset-felsefesi": {
     "title": "Toplum Sözleşmesi ve Siyaset Felsefesi",
-    "tagline": "Güvenlik, rıza, ortak yarar ve yetki sınırı aynı kurumu nasıl değiştirir? Machiavelli’den Montesquieu’ye beş siyasi gerekçeyi karşılaştır.",
+    "tagline": "Bir sulama kararını üç masada izle. Ortak bir kuralın neden istendiğini ve o kuralı uygulayanların yetkisini kimin denetleyebildiğini araştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -9583,7 +9583,7 @@ window.ACELYA_CATALOG = {
   },
   "uzay-kosucusu": {
     "title": "Uzay Koşucusu: Tek Tuşla Yerçekimi",
-    "tagline": "Tek bir tuş, sabit bir yerçekimi ve saniyede altmış kez dönen bir döngü. Zıplayan geminin arkasında atış hareketinin matematiği, paralaks yıldızlar ve kronometre kılığında bir mesafe sayacı var.",
+    "tagline": "Yüksekliği iki adım üst üste aynı kalan aracı izle. Aynı sıçrayışta yatay hızı yarıya indir ve havada geçen süreyi ölç.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,

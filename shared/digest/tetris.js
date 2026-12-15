@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tetris"] = {
-  "predict": "Parça döndükten sonra alt sırada kaç hücre boş kalır?",
+  "moments": {
+    "İki boşluk": {
+      "at": 800,
+      "question": "Alttaki on kareyi bir kâğıtla örtersen neler görünür kalır?",
+      "description": "Sekiz mavi karenin arasındaki iki yeri sarılar doldurdu. Turkuaz iki kare, dolu satırın üstünde duruyor. Silme işleminden sonra ikisi de bir sıra inecek."
+    },
+    "Üç boşluk": {
+      "at": 800,
+      "question": "Satırın dolmasını engelleyen tek hücre nerede?",
+      "description": "İki sarı karenin hemen sağında kırmızı çerçeveli boş bir hücre var. Yedi mavi ve iki sarı kare dokuz ediyor. Üstteki iki kare bu boşluğu dolduramaz."
+    }
+  },
+  "predict": "Dönüşten sonra dört karenin kaçı yere değecek? Parça yerleşip dolu satır silindiğinde ekranda kaç kare görmeyi beklersin?",
   "transfer": {
     "prompt": "Kareli kâğıtta yan yana üç kare çiz, soldakinin altına bir kare daha ekle. Kâğıdı çevirmeden yalnızca döndürüp kaydırarak fazladan kareyi en sağa, yine sıranın altına getirebilir misin?",
     "answer": "Yarım tur döndürürsen fazladan kare sağa geçer ama bu kez sıranın üstünde kalır. Çeyrek turda üçlü sıra dikey olur. İstediğin biçim parçanın ayna görüntüsüdür ve yalnızca düzlemde döndürmeyle elde edilemez."
@@ -11,12 +23,13 @@ window.ACELYA_DIGEST["tetris"] = {
   level: "Lise–Lisans",
   minutes: 30,
   tagline:
-    "Yedi parça, on sütun, yirmi satır. Moskova'da bir araştırmacının boş vakit oyununun arkasında polyomino sayımı, dönme matrisleri, hafızasız bir zar ve bilgisayar biliminin en ünlü açık sorusu duruyor.",
+    "Parçayı çeyrek tur döndür. Dört kareden kaçının tabana değdiğini bul ve tek bir boşluğun satırın kaderini nasıl değiştirdiğini izle.",
   hook:
-    "Dört kareyi kenarlarından birleştirdiğinde kaç farklı parça yapabilirsin? Döndürülmüş bir L’yi aynı parça sayarsan ve aynadaki görüntüsünü ayrı tutarsan yedi şekil bulursun. Oyunda göreceğin parçalar bu kuralla seçilir. Peki bir parçanın bir süredir gelmemesi sıradaki çekilişi etkiler mi?",
+    "Dört karelik bir parça, yan yana üç boşluğu neden kapatamıyor? Üstten görünen kareleri saymak yerine parçanın tabanda bıraktığı izi izle. İnişten sonra hangi kareler görünür kalacak?",
   bigIdea:
-    "Dört kareyi kenarlarından birleştirerek bir <strong>tetromino</strong> elde edersin. Bu parçayı boşluğa sığdırmak için hangi dönüşün işe yarayacağını geometriyle araştırabilirsin. Bu dersteki modelde her yeni parça bağımsız seçildiği için belirli bir parçayı beklemenin riskini de olasılıkla hesaplayabilirsin.",
+    "Bir parçanın alanı ile tabana değen kısmını ayrı say. Dönüş dört kareyi korur, ama hangi karelerin aynı sırada duracağını değiştirir. Bir satırın silinmesi için on hücrenin de dolması gerekir. Tek bir eksik hücre, öteki dokuzunun yerinde kalmasına yeter.",
   story: [
+    "Bir kâğıdın üstüne yan yana üç kare çiz. En sağdakinin üzerine bir kare daha koy. Ortadaki kareye iğne takıp kâğıdı saat yönünde çeyrek tur döndür. Az önce sağda üst üste duran iki kare şimdi yan yana. Kâğıdı aşağı kaydırırsan masanın kenarına önce hangileri değecek? Bu küçük deneme parçanın tamamını çizmeden iniş yerini görmene yardım eder.",
     "Moskova, 1980'lerin ortası. Sovyet Bilimler Akademisi'ne bağlı Dorodnitsın Hesaplama Merkezi'nde konuşma tanıma ve yapay zekâ üzerine çalışan Aleksey Pajitnov, bir <strong>pentomino</strong> seti satın alır: beşer kareden oluşan on iki tahta parça ve onları kutuya geri sığdırma bulmacası. Parçaları masasında evirip çevirirken bunu bilgisayara taşımayı düşünür. On iki şekil fazla karışıktır; kare sayısını dörde indirir ve elinde yedi parça kalır. Kullandığı makine, bir PDP-11 kopyası olan Elektronika 60'tır ve grafik ekranı yoktur; Pajitnov parçaları köşeli parantez ve boşluk karakterleriyle çizer. İlk sürüm yaklaşık üç haftada çıkar. Adı, Yunanca dört anlamındaki <em>tetra</em> ile en sevdiği spor olan tenisi birleştirerek koyar. Tarih konusunda kaynaklar ayrışır: oyunun doğum günü yaygın olarak 6 Haziran 1984 diye kutlanır, kimi kaynaklar ise ilk sürümü 1985'e yerleştirir.",
     "Oyun enstitüde elden ele dolaşır. Pajitnov, meslektaşı Dmitri Pavlovski ve o sırada 16 yaşında olan Vadim Gerasimov'la birlikte onu IBM PC'ye taşır; iş yaklaşık iki ay sürer, Gerasimov renkleri, Pavlovski skor tablosunu ekler. Disketten diskete kopyalanan oyun önce Moskova'ya, sonra Doğu Avrupa'ya yayılır. Asıl karmaşa bundan sonra başlar: Sovyetler Birliği'nde bir araştırmacının iş yerinde yazdığı program devlete aittir ve Batılı şirketler, kimde olduğu belli olmayan hakları birbirine satmaya koyulur. 1989'da Henk Rogers Moskova'ya gidip el konsolu haklarını Nintendo için alır; Tetris aynı yıl Game Boy'un kutusundan çıkan oyun olur ve yalnızca o sürüm 35 milyon adet satar. Pajitnov ise kendi oyunundan gelir elde etmek için 1996'yı bekler: o yıl Rogers'la anlaşır ve oyunun lisanslarını bugün de yöneten The Tetris Company kurulur.",
     "Matematikçiler bu şekilleri oyundan önce tanıyordu. Solomon Golomb onlara 1953'te <strong>polyomino</strong> adını vermiş, kaç tane olduklarını ve hangi tahtaları döşeyebildiklerini sormuştu. Tetris bu eski soruya zamanı ve şansı ekledi, yeni sorular da böyle doğdu. Kusursuz bir oyuncu sonsuza kadar oynayabilir mi? 1992'de John Brzustowski ve 1997'de Heidi Burgiel hayır dedi. Parçaların sırası baştan bilinse en iyi oyun kolayca hesaplanır mı? 2002'de MIT'den üç araştırmacı bunun bilgisayar biliminin en zor problem sınıflarından birine düştüğünü gösterdi. Bu sayfadaki sürüm, o soruların sorulduğu ilk Tetris'lere benzer: zar hafızasızdır, kurallar yalındır, hesap yapmaya elverişlidir.",
@@ -30,11 +43,11 @@ window.ACELYA_DIGEST["tetris"] = {
       formulaNote: "O'nun 1, I, S ve Z'nin 2'şer, T, J ve L'nin 4'er farklı yönelimi vardır; toplamı 19 eder.",
     },
     {
-      heading: "Döndürmek bir matris çarpımıdır",
+      heading: "Halkalı karenin gözünden bir dönüş",
       body:
-        "<kbd>↑</kbd> tuşuna bastığında kod parçanın 0-1 tablosunu alır ve her kareyi yeni yerine taşır: r. satır, c. sütundaki kare, c. satıra ve (satır sayısı − 1 − r). sütuna gider. Ekranda bu, saat yönünde 90° dönmedir. Koordinatlarla yazarsan kayma dışında (x, y) → (−y, x) olur; yani 2×2'lik bir matrisle çarpmaktır. Matrisi dört kez uygularsan başladığın yere dönersin: R⁴ = I. Dört dönme (0°, 90°, 180°, 270°) birlikte dört elemanlı bir <strong>grup</strong> oluşturur; I, S ve Z ikinci basışta, O daha ilkinde kendine döndüğü için yönelim sayısı 7 × 4 = 28 değil 19'dur. Determinant da bir şey söyler: det R = +1. Ayna yansımasının determinantı −1'dir ve +1'leri ne kadar çarparsan çarp −1 elde edemezsin; S'yi kaç kez döndürsen de Z olmamasının cebirsel nedeni budur. Bu sayfaya özgü bir ayrıntı: kod tabloyu sol üst köşesinden sabit tutar ve yeni hâl bir yere çarpıyorsa dönüşü sessizce reddeder. Modern Tetris'lerdeki 'duvardan itme' burada yoktur.",
+        "Dönüşü izlerken halkalı kareyi başlangıç noktası say. Ekranda sağa ve aşağı doğru sayılar büyüsün. Sağdaki komşu (1, 0) noktasından (0, 1) noktasına iner. Sağ üst köşedeki (1, −1) ise (1, 1) olur. İkisi de artık alt sırada.<br><br>Her kare için aynı kuralı kullandın. Dört çeyrek turdan sonra bütün kareler ilk yerine döner. Kare biçimli parça tek dönüşte bile kendisiyle çakışır. Çubuk iki dönüş ister. L biçiminde ise dört yönelimin hepsini görebilirsin.<br><br>Animasyonda hareketi görebilmek için halkalı kareyi sabitledik. Oyun, parçayı içine alan tablonun sol üst köşesini sabit tutar. Bu nedenle dönüşten sonra aynı biçimi biraz kaymış bulabilirsin. Yeni konum duvara taşarsa oyun dönüşü kabul etmez.",
       formula: "R = [0 −1; 1 0],  R·(x, y) = (−y, x),  R⁴ = I,  det R = 1",
-      formulaNote: "Noktalı virgül matrisin satırlarını ayırır; y ekranda aşağı doğru artar. Kodda karşılığı: out[c][satır − 1 − r] = m[r][c].",
+      formulaNote: "Ekranda saat yönünde çeyrek tur için (x, y) ikilisini (−y, x) yap. Önce sağdaki iki kareyi, sonra soldakini dene.",
     },
     {
       heading: "Sıradaki parça: hafızasız zar",
@@ -60,7 +73,7 @@ window.ACELYA_DIGEST["tetris"] = {
   ],
   lab: {
     intro:
-      "Kontroller: <kbd>←</kbd> <kbd>→</kbd> parçayı bir sütun kaydırır, <kbd>↑</kbd> saat yönünde döndürür, <kbd>↓</kbd> bir satır indirir, <kbd>Space</kbd> anında yere bırakır; dokunmatikte dokunmak döndürür, yana kaydırmak bir sütun oynatır, aşağı kaydırmak anında yere bırakır. Üstte <strong>Skor</strong>, <strong>Satır</strong> ve <strong>Seviye</strong> yazar; sağdaki <strong>Sonraki</strong> kutusu bir sonraki parçayı gösterir. Kuyu 10 sütun, 20 satırdır. Parça 1. seviyede 0.6 saniyede bir satır düşer; her 10 satırda seviye artar ve bu süre 50 ms kısalır.",
+      "<strong>Önce tabanı değiştir.</strong> Sürgüyle aynı yerde iki, sonra üç boşluk bırak. Her seferinde yere değecek iki kareyi ve yukarıda kalanları ayrı say.<br><br>Oyun alanı 10 sütun ve 20 satırdan oluşur. Oklarla parçayı sağa, sola ve aşağı hareket ettirebilirsin. Yukarı ok saat yönünde döndürür. Boşluk tuşu parçayı indirir. Telefonda döndürmek için dokun, taşımak için yana, indirmek için aşağı kaydır. Satır sayacının ne zaman arttığını izle.",
     experiments: [
       {
         title: "Hiç dokunmazsan: en kötü oyuncu",
@@ -85,12 +98,12 @@ window.ACELYA_DIGEST["tetris"] = {
       {
         title: "Dönmenin köşesi: I çubuğu duvarda",
         predict:
-          "Yatay I çubuğunu ↑ ile dikleştirince çubuk, kapladığı dört sütundan hangisinde durur: ortada mı, uçta mı? Dik çubuğu sağ duvara yaslayıp yeniden ↑'ya basarsan ne olur?",
-        do: "I gelince ↑'ya bir kez bas ve hangi sütunda dikildiğine bak. → ile sağ duvara kadar götür (6 basış) ve ↑'ya bas. Sonra ← ile üç sütun geri gelip ↑'yı yeniden dene. Başka parçalarda ↑'ya kaç basışta ilk görünüme dönüldüğünü say: T, S ve O.",
+          "Yatay çubuğu dik konuma getirdikten sonra sağ kenara taşı. Tekrar dönmek için kaç sütun geri gelmen gerekecek?",
+        do: "Düz çubuğu yukarı okla döndür. Sağa doğru gidebildiği kadar ilerlet. Sonra her sola kaydırışta bir dönüş dene. İlk başarılı dönüşten sonra kapladığı sütunları oku.",
         observe:
-          "I, yatayken kapladığı dört sütunun en solundakinde (4. sütun) dikilir. Sağ duvarda ↑ hiçbir şey yapmaz. Üç sütun geri gelince çubuk yatar ve 7.–10. sütunları tam doldurur. T dört, S iki, O bir basışta ilk görünümüne döner.",
+          "Dikey çubuk son sütunda tek başına durabiliyor. Bir ve iki sütun geri gelince de yatamıyor. Üçüncü kaydırıştan sonra 7, 8, 9 ve 10. sütunları kaplıyor.",
         explain:
-          "Kod parçanın tablosunu sol üst köşesinden tutar: 1×4'lük tablo 4×1 olur ve aynı köşeye yerleşir. Duvardaki dik çubuğun yatay hâli 10.–13. sütunları isterdi; çarpışma denetimi bunu reddeder ve dönüş iptal olur. Yatabilmesi için sağında üç boş sütun gerekir. Basış sayıları parçanın simetrisini sayar: T'nin dört, S'nin iki, O'nun tek yönelimi vardır. Hepsi için R⁴ = I geçerlidir ama simetrik parça kendine daha erken döner.",
+          "Dönüş için gereken dört sütun, parçanın tablosunun sol kenarından sağa doğru sayılıyor. Alanın dışına taşan bir kare varsa oyun parçayı otomatik olarak kenardan uzaklaştırmıyor. İlk sığan konumu bu yüzden kendin buluyorsun.",
       },
       {
         title: "Dörtlü mü, dört tekli mi?",
@@ -106,9 +119,9 @@ window.ACELYA_DIGEST["tetris"] = {
   },
   wow: [
     {
-      title: "Parantezden parçalar",
+      title: "Tek bir boş hücrenin hesabı",
       body:
-        "İlk Tetris'in çalıştığı Elektronika 60'ın grafik ekranı yoktu; yalnızca harf ve işaret basabiliyordu. Pajitnov her kareyi bir çift köşeli parantezle, yani '[ ]' ile çizdi; düşen parçalar yazı karakterlerinden ibaretti. Renkler ancak IBM PC sürümüyle, 16 yaşındaki Vadim Gerasimov'un elinden geldi.",
+        "Tabanda sekiz kare varsa dört yeni kareyle birlikte on ikiye ulaşırsın. Onu silince iki kalır. Tabandan yalnız bir kare çıkarıp deneyi baştan yap. Şimdi yediye dört ekledin ve hiç satır silmedin. Başta bir kare eksikken sonda dokuz kare fazlan oldu.",
     },
     {
       title: "13 yaşında, 157. seviye",
@@ -124,7 +137,7 @@ window.ACELYA_DIGEST["tetris"] = {
   worked: {
     title: "I çubuğu ne kadar gecikir?",
     prompt:
-      "Bu sayfadaki oyunda sağ kenarda dört satırlık bir kuyu hazırladın ve I bekliyorsun. Yığının üstünde 6 parçalık yer kaldı. (a) I'nın bu 6 parça içinde gelme olasılığı nedir? (b) Ortalama ve ortanca bekleme kaç parçadır? (c) Yüzde 90 güven için kaç parçalık pay gerekir? (d) Torbalı bir oyunda en kötü bekleme ne olurdu?",
+      "Sağda dört satırlık bir boşluk bıraktın. Taşmadan önce altı parça daha sığacak. Beklediğin düz çubuk bu sürede hangi olasılıkla gelir? Ortalama ve ortanca bekleme sürelerini bul. Şansını %90’a çıkarmak için kaç parçalık yer ayırmalısın? Her yedi parçanın birer kez bulunduğu torbalardan çekseydin en uzun bekleyiş ne olurdu?",
     steps: [
       "Modeli kur: her parça bağımsızdır ve I olma olasılığı p = 1/7, olmama olasılığı q = 6/7'dir.",
       "(a) Altı parçanın hiçbirinin I olmaması: q⁶ = (6/7)⁶ = 46 656 / 117 649 ≈ 0.397. En az bir I gelmesi: 1 − 0.397 = 0.603.",

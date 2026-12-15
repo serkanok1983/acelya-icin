@@ -1,40 +1,53 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["breakout"] = {
+  "moments": {
+    "Üst yüz": {
+      "at": 750,
+      "question": "Çarpmadan sonra top neden başladığı kareye dönmedi?",
+      "description": "Temastan bu yana iki kare sağa, bir buçuk kare yukarı gitti. Ayna yalnız düşey yönü değiştirdi. Sağdaki yatay ok hâlâ sağa bakıyor."
+    },
+    "Sol yüz": {
+      "at": 750,
+      "question": "Gerçek iz ile kesikli izin uçları neden aynı yükseklikte?",
+      "description": "Temastan sonra her iki uç da bir buçuk kare aşağı indi. Biri iki kare sola, diğeri iki kare sağa gitti. Yatay hızın işareti değişti."
+    }
+  },
   slug: "breakout",
   title: "Breakout: Yansıyan Top, Kırılan Duvar",
   field: "Oyun",
   level: "Lise–Lisans",
   minutes: 25,
   tagline:
-    "1976'da Pong'un tek kişilik hâli olarak doğdu; devresini Steve Wozniak dört gecede kurdu. Altında yansıma yasasının vektör hâli, kutu çarpışması ve ayrık zamanın tuzakları var.",
+    "Topun giriş ve çıkış izlerinden çarptığı yüzü bul. Yatay adımı değiştir, sonra raketin merkezinden uzakta bir vuruş dene.",
   hook:
-    "Kaliforniya, 1970'lerin ortası. Gündüzleri Hewlett-Packard'da çalışan genç bir mühendis, dört gece üst üste Atari'de sabahlayıp bir oyunun devresini kuruyor; arkadaşı Steve Jobs teslim tarihini dört gün diye söz vermiş. Ekranda bir top, bir raket ve bir tuğla duvarı var. Peki top, tuğlaya alttan mı yandan mı çarptığını nereden biliyor?",
-  predict: "Bu yüzeye çarpan topun yatay ve düşey hareketlerinden hangisi yön değiştirir?",
+    "Bir top sağa ve aşağı giderken sekiyor. Sonra sola ve aşağı yol alıyor. Görmediğin duvarın yönünü bu iki izden bulabilir misin? Kareli zeminde her iki yolun yatay ve düşey parçalarını say.",
+  predict: "Dört birim sağa, üç birim aşağı giden top seçtiğin yüze değince nereye gider? Yön değişince hızın büyüklüğü de değişir mi?",
   transfer: {
     prompt: "Oyundaki top önce sağdaki dik duvara, sonra tavana çarpıyor. İki çarpışma da köşeden uzakta ve hız kaybı yok. Top ilk hareketine göre hangi yönde yol alır?",
     answer: "Sağ duvar yatay hız bileşeninin, tavan da düşey bileşenin işaretini değiştirir. İki bileşen de ters döndüğü için top başlangıç yönünün tam tersine gider. İzlediği doğrular paralel olabilir, aynı çizgiden geri dönmesi gerekmez."
   },
   bigIdea:
-    "Top duvara ya da tuğlaya çarptığında hızının yüzeye dik bileşeni yön değiştirir. Raketten ayrılırken gideceği yönü topun raketin neresine çarptığı belirler. Bu yüzden aynı açıyla gelen iki topu farklı yönlere gönderebilirsin.",
+    "Düz bir yüzeyden kayıpsız seken top, yüzey boyunca aynı yönde ilerlemeyi sürdürür. Yüzeye dik yönde ise yaklaştığı hızla uzaklaşır. Bu yüzden gidiş ve dönüş izleri, görünmeyen bir duvarın yönünü ele verebilir.",
   story: [
+    "İki fotoğrafta aynı topu görüyorsun. İlkinde top duvara gelirken, ikincisinde uzaklaşırken kısa birer iz bırakmış. Fotoğrafları üst üste koy. Topun hep aynı yöne gittiği bir eksen var mı? Eksenin yönünü bulduğunda duvarın yönünü de buldun. Peki fotoğrafların hangisinin önce çekildiğini de söyleyebilir misin? Hareketin yönünü gösteren okları kaldırıp dene.",
     "Pong 1972'de iki kişiyi karşı karşıya getirmişti; rakibin yoksa oyun da yoktu. Atari'nin kurucusu Nolan Bushnell aynı topu ve raketi tek kişinin oynayabileceği bir oyuna çevirmek istedi ve Steve Bristow'la birlikte fikri buldu: rakibin yerine bir duvar koy, top duvardan parça koparsın. Fikir tümüyle yeni değildi; Ramtek'in 1974 tarihli Clean Sweep'i benzer bir şey denemişti. Asıl sorun maliyetti. O yılların oyunlarında işlemci yoktu; her şey mantık çipleriyle kuruluyordu ve bir Atari oyunu 150–170 çip tutuyordu. Bushnell prototip işini şirketin genç teknisyeni Steve Jobs'a verdi: 750 dolar, ayrıca tasarım 50 çipin altına indiği her çip için 100 dolar prim. Jobs dört günde teslim edeceğini söyledi.",
     "Jobs işi arkadaşı Steve Wozniak'a götürdü. Wozniak gündüz Hewlett-Packard'daki işine gidiyor, gece Atari'de çalışıyordu; dört gecenin sonunda devre hazırdı. Çizimi 42 çip kullanıyordu, teslim edilen deneme kartında 44 çip vardı. Atari bu tasarımı üretmedi: kart o kadar sıkıştırılmıştı ki şirketin alışılmış montaj ve test yöntemlerine uymuyordu. Fabrikadan çıkan sürümde 100 dolayında çip vardı; Wozniak yine de oyunun kendi tasarımıyla birebir aynı oynandığını söyler. Hikâyenin para kısmı Wozniak'ın anlatımına ve sonradan yazılanlara dayanır: Wozniak 350 dolar aldığını, toplamın 700 dolar olduğunu sandığını anlatır; sonradan yazılanlara göre ise Atari 5000 dolarlık bir prim ödemiş, Jobs bunu ondan gizlemiştir.",
     "Breakout 13 Mayıs 1976'da salonlara çıktı; ilk üretimde 11 000 kabin yapıldı. Özgün oyunda sekiz sıra tuğla vardı: alttan üste ikişer sıra sarı, yeşil, turuncu ve kırmızı; sırasıyla 1, 3, 5 ve 7 puan. Top dördüncü ve on ikinci vuruşta, bir de turuncu ve kırmızı sıralara ilk değdiğinde hızlanıyor; kırmızı sırayı delip tavana vurduğunda raket yarı boyuna iniyordu. Oyunun kalıcı etkisi ise bir bilgisayarın içinde saklı: Wozniak, Apple II'ye renkli grafiği, raket kumandası girişini ve sesi, Breakout'u bu kez yazılımla yazabilmek için koyduğunu anlatır. 1978'de Super Breakout, 1986'da Taito'nun Arkanoid'i geldi. Bu sayfadaki sürüm sadedir: 5 sıra, 8 sütun, her tuğla 10 puan, tek can.",
   ],
   core: [
     {
-      heading: "Yansıma: dik bileşeni çevir",
+      heading: "İşaret değiştiren sayıyı bul",
       body:
-        "Topun hızı iki bileşenli bir vektördür: v = (v<sub>x</sub>, v<sub>y</sub>). Düz bir yüzeye çarptığında hızın yüzeye paralel kısmı değişmez, dik kısmı işaret değiştirir. Yüzeyin dışarı bakan birim dikmesine <strong>normal</strong> denir ve n ile gösterilir; kural tek satıra sığar: v′ = v − 2(v·n)n. Sol duvarda n = (1, 0)'dır, formül yalnızca v<sub>x</sub>'in işaretini çevirir; tavanda n = (0, 1), çevrilen v<sub>y</sub>'dir. İki sonuç hemen çıkar. Hızın büyüklüğü korunur, çünkü bir bileşenin işaretini değiştirmek karelerin toplamını değiştirmez. Geliş açısı da gidiş açısına eşittir: ışığın aynada yaptığının aynısı. Fizikte bu, yerinden oynamayan bir duvarla <strong>esnek çarpışma</strong>dır: enerji kaybı yoktur. Kodda bir incelik var: duvarlar işareti çevirmek yerine mutlak değer kullanır (sol duvarda v<sub>x</sub> = |v<sub>x</sub>|). Böylece duvarın içinde kalmış bir top ikinci kez çevrilip duvara yapışmaz.",
+        "Ekranda sağa gidişi ve aşağı inişi artı işaretiyle yazalım. (4, 3) hızını iki ayrı oka ayır. Top üst yüze çarparsa aşağıyı gösteren ok ters döner ve (4, −3) elde edersin. Sol yüzdeyse sağa bakan ok döner. Sonuç (−4, 3) olur. İki durumda da okun uzunluğu √(4² + 3²) = 5.<br><br>Eğik bir duvarda yatay ve düşey eksenleri duvarla birlikte döndürmek işini kolaylaştırır. <strong>n</strong> duvara dik, birim uzunlukta bir ok olsun. Hızın bu yöndeki parçası (v·n)n olur. Bu parçayı bir kez çıkardığında yalnız duvar boyunca hareket kalır. İkinci kez çıkardığında dik parça ters yönde geri gelir.",
       formula: "v′ = v − 2(v·n)n",
-      formulaNote: "v ve n vektördür, v·n iç çarpımdır. Sol duvar için n = (1, 0): (v<sub>x</sub>, v<sub>y</sub>) → (−v<sub>x</sub>, v<sub>y</sub>).",
+      formulaNote: "İç çarpım v·n, hızın n yönünde ne kadar ilerleme sağladığını işaretiyle verir. n’yi ters çevirirsen hem v·n hem n işaret değiştirir. Yansıma aynı kalır.",
     },
     {
-      heading: "Tuğla: hangi yüzünden girdim?",
+      heading: "Bir köşeye iki yönden yaklaş",
       body:
-        "Tuğla bir dikdörtgendir, top ise kodun gözünde 16 piksellik bir kare. Kenarları eksenlere paralel iki kutunun kesişip kesişmediği dört karşılaştırmayla anlaşılır: yatayda da dikeyde de aralıklar üst üste biniyorsa çarpışma vardır. Bu sınamaya eksen hizalı sınır kutusu, kısaca <strong>AABB</strong> testi denir. Zor olan sonrasıdır: top hangi yüze çarptı? Kod iki eksendeki örtüşmeyi ölçer; top, en az gömüldüğü eksenden girmiş sayılır ve hızın o bileşeni ters çevrilir. Yatay örtüşme küçükse yan yüz (v<sub>x</sub> döner), değilse alt ya da üst yüz (v<sub>y</sub> döner). Kural basit ve hızlıdır ama iki kusuru vardır. Topu kare saymak köşelerde erken tetiklenir: karenin köşesi daireden 8·(√2 − 1) ≈ 3.3 piksel dışarı taşar. Ayrıca kod adım başına tek tuğla işler; sıralar arasındaki 10 piksellik aralık topun çapından dar olduğundan top iki tuğlaya birden değebilir ve ikinci tuğla bir sonraki adımda hızı yeniden çevirir.",
+        "Oyunda tercih yapman gereken bir an var. Topun merkezi iki hesap adımı arasında ilerlerken tuğlanın içine biraz girmiş olabilir. Kod, 16 piksel genişliğindeki kare bir bölgeyi tuğlayla karşılaştırır. İki kutu her iki eksende de örtüştüğünde daha küçük örtüşme hangi eksendeyse o yöndeki hızı ters çevirir.<br><br>Bir öneri dene. Bir piksel yatay, beş piksel düşey örtüşmeyi çiz. Sonra ikisini de üç piksel yap. İkinci çizimden ilk temasın yerini çıkarabilir misin? Tek bir örneğe bakarak karar veren yöntemin sınırı tam bu köşede kendini gösterir.",
       formula: "örtüşme<sub>x</sub> &lt; örtüşme<sub>y</sub> ⇒ v<sub>x</sub> → −v<sub>x</sub>;  değilse v<sub>y</sub> → −v<sub>y</sub>",
-      formulaNote: "Örtüşme, iki kutunun o eksende iç içe geçtiği uzunluktur. Küçük olan, topun içeri yeni girdiği yönü gösterir.",
+      formulaNote: "Eşit örtüşmede sayfa düşey bileşeni seçer. Bu, konumları belirli aralıklarla denetleyen oyunun karar kuralıdır.",
     },
     {
       heading: "Raket: yasayı çiğneyen kural",
@@ -60,7 +73,7 @@ window.ACELYA_DIGEST["breakout"] = {
   ],
   lab: {
     intro:
-      "Kontroller: <kbd>←</kbd> <kbd>→</kbd> tuşları raketi her basışta 50 piksel kaydırır; dokunmatikte raket parmağını izler. <strong>Yeni Oyun</strong> düğmesi ya da oyun bitince Enter yeniden başlatır. Tek gösterge <strong>Skor</strong>'dur: her tuğla 10 puan, 40 tuğla 400 puan. Alan 800×500 pikseldir; tuğlalar 5 sıra, 8 sütundur ve her biri 80×20 pikseldir. Top 16 piksel çapındadır, ortadan 45°'yle yukarı doğru başlar; tek canın vardır. Sayılar oyun alanının kendi pikselleridir; ekranın küçükse hepsi aynı oranda küçülür, süreler değişmez.",
+      "<strong>Önce yön, sonra hız.</strong> Animasyonun altındaki sürgüyle yatay adımı değiştir. Bir yan yüz ve bir üst yüz için iki çıkış oku çiz. Sonra oyunda bir tuğlaya yandan vuruş yakala.<br><br>Ok tuşları raketi 50 piksel kaydırır. Telefonda parmağını oyun alanında yatay sürükle. Her biri 80 × 20 piksel olan 40 tuğla onar puan getirir. Topun çapı 16 piksel. Oyun alanındaki ölçüler 800 × 500 piksellik çizime ait. <strong>Yeni Oyun</strong> ile başa dönebilirsin.",
     experiments: [
       {
         title: "İlk top: 1.6 saniyen var",
@@ -85,12 +98,12 @@ window.ACELYA_DIGEST["breakout"] = {
       {
         title: "Alttan mı, yandan mı?",
         predict:
-          "Top bir tuğlaya alt yüzünden çarparsa hangi bileşeni değişir? İki sütun arasındaki 20 piksellik boşluğa girip bir tuğlaya yandan değerse ne olur? Yan vuruşlar ne kadar sıktır?",
-        do: "Bir oyun boyunca her tuğla kırılışında topun dikey yönünün mü, yatay yönünün mü değiştiğine bak ve yan vuruşları say. Sütun aralarına dalan toplara ve iki tuğlanın peş peşe kaybolduğu anlara özellikle dikkat et.",
+          "Girdiği sütundan yana kaçan top yukarı çıkmaya devam edebilir mi? Yandan vuruşu nasıl tanırsın?",
+        do: "Düşey ve yatay adımları önce 3’e eşitle. İki çıkış yönünü yaz. Ardından oyunda tuğla sıralarının arasına giren bir topun, tuğlayı kırmadan hemen önceki ve sonraki yönlerine bak.",
         observe:
-          "Çoğu vuruşta top aşağı ya da yukarı döner. Kabaca dört tuğladan biri yandan kırılır (benzetimde yüzde 25–29): top yatay yönünü değiştirir, dikey gidişini sürdürür ve çoğu kez bir üst sıraya dalar. Seyrek olarak üst üste iki tuğla art arda iki adımda kırılır ve top hiç dönmemiş gibi yoluna devam eder.",
+          "Top sağa ve yukarı giderken bir tuğlayı kırıp sola ve yukarı gidiyorsa yatay işaret değişmiştir. İlk anda gözden kaçırdıysan yalnız yukarı mı aşağı mı gittiğine odaklanarak tekrar dene.",
         explain:
-          "Kod topu 16 piksellik bir kare sayar ve tuğlayla örtüşmesini iki eksende ölçer; hangisi küçükse top o yüzden girmiştir ve o bileşen ters çevrilir. Sıralar arasındaki 10 piksellik aralık topun çapından dardır, top iki sıraya birden değebilir. Kod adım başına tek tuğla işlediğinden ilk adımda dikey hız döner, sonraki adımda öteki tuğla onu geri çevirir. İki tuğla gider, yön aynı kalır.",
+          "Yan temasta yatay bileşen ters döner. Birden fazla tuğlaya değerken her teması ayrı değerlendir. Düz bir duvarın kuralını rakete taşımadan önce merkezden ve uçtan vuruşları karşılaştır.",
       },
       {
         title: "Duvarın arkasına geç",
@@ -106,9 +119,9 @@ window.ACELYA_DIGEST["breakout"] = {
   },
   wow: [
     {
-      title: "44 çip, dört gece",
+      title: "Aynı izi geriye doğru da okuyabilirsin",
       body:
-        "O yıllarda bir Atari oyunu 150–170 mantık çipiyle kuruluyordu. Wozniak'ın dört gecede bitirdiği Breakout devresi çizimde 42, teslim edilen deneme kartında 44 çip kullanıyordu. Atari tasarımı üretime alamadı; fabrika sürümü 100 dolayında çiple çıktı. Wozniak, bitmiş makinenin kendi devresiyle aynı oynandığını söyler.",
+        "Bir çıkış okunu ters çevirip aynı aynaya gönder. Yolunu geriye doğru takip ederek geliş çizgisine döner. Bunun denklemini iki kez uyguladığında da aynı şeyi görürsün. Bir işareti iki kez çevirmek başlangıç değerini verir.",
     },
     {
       title: "Apple II'nin içindeki Breakout",
@@ -124,7 +137,7 @@ window.ACELYA_DIGEST["breakout"] = {
   worked: {
     title: "Bu top nereye düşer?",
     prompt:
-      "Raket başlangıç konumunda, merkezi x = 400'de duruyor. Hızı 5.66 piksel/adım olan top raketin merkezinin 20 piksel sağına çarpıyor. (a) Dönüş açısını ve hız bileşenlerini bul. (b) Top hangi tuğlaya, kaç saniye sonra çarpar? (c) Raket hizasına nerede ve ne zaman döner; klavyeyle kaç basış gerekir?",
+      "Raketin merkezi x = 400’de. Hızı adım başına 5,66 piksel olan top merkezin 20 piksel sağına değiyor. Hangi açıyla dönecek? Hız bileşenlerinden yararlanarak ilk tuğlayı ve çarpma anını bul. Topun raket hizasına döndüğü yeri, zamanı ve oraya yetişmek için gereken tuş sayısını hesapla.",
     steps: [
       "(a) θ = 20/50 × 60° = 24°. v<sub>x</sub> = 5.66 × sin 24° = 2.30, v<sub>y</sub> = −5.66 × cos 24° = −5.17 piksel/adım. Denetim: 2.30² + 5.17² ≈ 32.0 = 5.66².",
       "(b) Top raketten merkez yüksekliği y = 471.5'te ayrılır. Alt sıranın alt yüzü y = 170'tedir; yarıçap 8 olduğundan merkez 178'in üstüne çıkınca temas başlar. 293.5 / 5.17 = 56.8, yani 57 adım: 57/60 = 0.95 s.",

@@ -1,6 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
-  "predict": "Dağıtım kararına itiraz edildiğinde belge ilk kararı veren masaya mı dönecek?",
+  "moments": {
+    "Tek kurul": {
+      "at": 700,
+      "question": "Dilekçe henüz yoldayken B masasında hangi iki belge bulunuyor?",
+      "description": "Kuralı gösteren sarı belge ve dağıtım listesini gösteren damla B’de. İtiraz da B’ye ulaşırsa listeyi yapan kurul kendi işlemini inceleyecek."
+    },
+    "Ayrı görevler": {
+      "at": 700,
+      "question": "Sarı belge ve damla farklı masalara ulaştı. Bu bilgi itirazın kime gideceğini tek başına belirler mi?",
+      "description": "Kural A’ya, dağıtım listesi B’ye ulaştı. Ünlem henüz masaya teslim edilmedi. Üçüncü görevi kimin üstlendiğini dilekçenin sonunda göreceksin."
+    }
+  },
+  "predict": "Kuralı sarı belge, dağıtımı damla, itirazı ünlem gösteriyor. Damlayla ünlemi aynı masada mı göreceksin? Hangi iki belgeyi ayırmak istersin?",
   "transfer": {
     "prompt": "Bir ada halkı fırtına sırasında limanın yönetimini tek bir kurula bırakıyor. Fırtına geçince kurulun aynı yetkileri süresiz kullanması gerektiği sonucunu çıkarabilir misin?",
     "answer": "Kararların hızlanması kurulun o sırada ne işe yaradığını açıklayabilir. Locke’un yaklaşımından bakarsan halkın kurula hangi amaçla ve hangi sınırlar içinde yetki verdiğini de sorarsın. Geçici bir yetkinin süresiz kullanılması ayrıca gerekçe ister."
@@ -10,44 +22,45 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Güvenlik, rıza, ortak yarar ve yetki sınırı aynı kurumu nasıl değiştirir? Machiavelli’den Montesquieu’ye beş siyasi gerekçeyi karşılaştır.",
-  "hook": "Bir kasaba su kıtlığında dağıtımı düzenlemek için yeni bir kurul istiyor. Kurulun emir verebilmesini güvenlik mi, yurttaşların onayı mı, yetkilerinin sınırı mı haklı kılar?",
-  "bigIdea": "Bir iktidarın nasıl elde edilip sürdürüldüğü, hangi koşullarda meşru olduğu ve neleri yapmaya yetkili olduğu ayrı sorulardır.",
+  "tagline": "Bir sulama kararını üç masada izle. Ortak bir kuralın neden istendiğini ve o kuralı uygulayanların yetkisini kimin denetleyebildiğini araştır.",
+  "hook": "Sulama listesinde bahçeni bulamadın. İtiraz dilekçen listeyi hazırlayan kişinin önüne mi dönecek? Üç belgenin izini sür, sonra kasabanın görev dağılımını değiştir.",
+  "bigIdea": "Bir kurala neden ihtiyaç duyduğunu açıklamak, yetkiyi kime ve hangi sınırlar içinde vereceğini belirlemeye yetmez. Kasabanın su kararında güveni, rızayı, ortak çıkarı ve itirazın nasıl incelendiğini ayrı ayrı tart.",
   "story": [
-    "Machiavelli, yaklaşık 1513’te kaleme aldığı ve 1532’de basılan Hükümdar’da iktidarın korunmasını, koşullara uyum ve siyasal eylemin sonuçları üzerinden inceledi. Söylevler’de cumhuriyet kurumlarını da tartıştı. Hobbes Leviathan’da (1651) ortak bir iktidarın yokluğunda güven problemini ve bireylerin birbirleriyle anlaşarak ortak egemeni yetkilendirmesini ele aldı.",
-    "Locke’un Yönetim Üzerine İki İnceleme’si (1690 tarihli ilk baskı) yönetimin hakları korumaya bağlı yetkisini tartışır. Rousseau Toplum Sözleşmesi’nde (1762), yurttaşların ortak çıkarı gözeten yasa yapımına katılmasını ele aldı. Montesquieu Kanunların Ruhu’nda (1748) siyasal özgürlüğü, yetkilerin tek elde yığılmasını sınırlayan kurumsal düzenle ilişkilendirdi."
+    "Çeşmenin başında sıradasın. Önündeki komşu kendi bahçesini sulamak için suyu açık bırakmış. Akşam olduğunda sıra sana gelmiyor. Her ev bir sonraki komşunun suyu vaktinde kapatacağına güvenebilse çizelge işleyebilir. Peki hiç tanımadığın yüzlerce komşuyla bu güveni nasıl kurarsın?",
+    "Kasaba bir kurul seçiyor. Artık herkes hangi akşam sulama yapacağını biliyor. Bir gün çizelgenin arkasında beş bahçenin her akşam su alabileceğini görüyorsun. Biraz önce sana güven veren düzen şimdi yeni bir soru doğuruyor. Bu beş bahçeyi kim, hangi gerekçeyle seçti?",
+    "Dilekçeni yazıp kapıdan içeri verdin. Nerede durduğunu görmek için masalara bak. Dilekçeyi alan kişinin ayrı bir odada olması tek başına bağımsız bir incelemeyi güvenceye alır mı? Aynı olaya Hobbes’un güven, Locke’un yetki sınırı, Rousseau’nun ortak çıkar ve Montesquieu’nün yetkinin dağılımı sorularıyla döneceğiz."
   ],
   "core": [
     {
-      "heading": "Machiavelli ve iktidarın sürdürülmesi",
-      "body": "Yönetimin devamlılığı, yöneticilerin değişen koşullara karşı geliştirebildiği siyasi kapasiteyle ilişkilidir. Kıtlığın şiddeti ve kurulun desteği değişebilir. Hükümdar’da koşula uyum ve itibar, Söylevler’de çatışmayı işleyen kurumlar ayrı önem kazanır."
+      "heading": "Machiavelli ile kararın nasıl yürüdüğüne bak",
+      "body": "Bir yöneticinin su sırasını duyurmasıyla kasabanın o sıraya uyması arasında ne var? Bir yanda kararı uygulayacak görevliler, öte yanda yöneticinin kaybetmek istemediği destekçiler. Machiavelli’nin iktidarın nasıl elde tutulduğuna ilişkin sorularıyla kararın uygulanma koşullarını incele. Kuralların cumhuriyet içinde nasıl sürdürüldüğü de ayrı bir araştırma konusu."
     },
     {
-      "heading": "Hobbes ve ortak güvenlik",
-      "body": "Eşit kırılganlık ve karşılıklı güvensizlik, uyumu güvenceye alacak ortak bir otorite için gerekçe oluşturabilir. Suyu kısan biri, diğerlerinin de uyacağına güvenmezse tek taraflı kayıp yaşar. Ortak egemen, kurallara uymanın beklentisini değiştirebilir."
+      "heading": "Hobbes ile sıradakinin kaygısını duy",
+      "body": "Bugün vanayı kapatırsan yarın sıra sana geldiğinde başkasının da onu kapatacağına nasıl güveneceksin? Ortak bir gücün kuralları uygulayabilmesi, başkalarının sözünü tutmayacağı kaygısını azaltabilir. Hobbes’un ortak egemeni yetkilendirme düşüncesini böyle bir güven sorunundan hareketle tartışabilirsin."
     },
     {
-      "heading": "Locke ve sınırlı yönetim",
-      "body": "Siyasi yetki hakların korunması için güvene verilmiş, amaçla sınırlı bir yetkidir. Kurul suyu adil biçimde dağıtmak için görevlendirilmiş olabilir. Yetkisini kendi çıkarı için kullanması ona verilen güvenin ihlali sayılabilir."
+      "heading": "Locke ile verilen yetkiyi izle",
+      "body": "Kasaba kurula su sırasını düzenleme görevi verdi. Kurul, elindeki bahçe listesini bambaşka bir amaçla kullanmaya kalkarsa ne değişir? Locke’un sınırlı yönetim düşüncesi, yönetenlerin hangi hakları korumak üzere yetkilendirildiğini ve bu güvene sadık kalıp kalmadığını sordurur."
     },
     {
-      "heading": "Rousseau ve genel irade",
-      "body": "Yurttaşların genel çıkarı gözeterek yasa yapması, bireysel tercihlerin sayıca toplamından ayrı değerlendirilir. Su kuralı her yurttaş için bir ölçüt koyabilir. Ayrıcalıkları koruyan bir çoğunluk kararı, ortak yarar iddiasını ayrıca gerekçelendirmelidir."
+      "heading": "Rousseau ile oyların arkasındaki amacı sor",
+      "body": "Şimdiki listede adını henüz görmediğini düşün. Her akşam sulama hakkı hangi ölçüte göre dağıtılsın isterdin? Rousseau’nun genel irade kavramı, kararın ortak çıkara yönelip yönelmediği sorusunu açar. Oy sayısı bize desteği gösterir. Kuralın kimin yararını gözettiğini ayrıca tartışmalısın."
     },
     {
-      "heading": "Montesquieu ve yetki dengesi",
-      "body": "Yasama, uygulama ve yargılama görevleri arasındaki ayrımlar özgürlüğün kurumsal koşullarından biridir. Su kuralını yazan, uygulayan ve itirazı karara bağlayan aynı makam olduğunda kararın denetlenmesi güçleşebilir."
+      "heading": "Montesquieu ile üç masayı sınamaya al",
+      "body": "Üç ayrı masada üç ayrı kişi otursa bile biri ötekilere sonucun ne olması gerektiğini söyleyebiliyorsa bağımsızlık sorusu sürer. Montesquieu’nün yetkilerin bir elde toplanmasını sınırlama düşüncesini burada küçük bir örnekle sınayabilirsin. Üç masa, bir kurumun gerçekte nasıl çalıştığını göstermek için başlangıçtır."
     }
   ],
   "lab": {
-    "intro": "<a href='#su-karari-atolyesi'>Su kararının kayıtlarını incele.</a> Oy sonucuna ilişkin yorumunu kaydet, ardından sulama çizelgesi ve itiraz tutanağıyla karşılaştır. Argüman haritasında Rousseau’nun ortak çıkar ve Montesquieu’nün yetki dengesi sorularını açabilirsin.",
+    "intro": "<a href=\"#gorevler\">İtirazı inceleyecek masayı seç.</a> İki görev aynı yerde toplandığında ortaya çıkan soruyu yaz. Ardından <a href=\"#su-karari-atolyesi\">su kararının kayıtlarını</a> açmak için ilk yorumunu kaydet. Karar ekiyle tutanaktan hangisi hangi soruna ışık tutuyor?",
     "experiments": [
       {
         "title": "Hobbes ve ortak güvenlik",
-        "predict": "Tek bir ailenin suyu kısmaya söz vermesi neden yetersiz kalabilir?",
-        "do": "Argüman haritasında “Hobbes ve ortak güvenlik” seç. Kuralsız durumda uyumun başkalarının davranışına nasıl bağlı olduğunu yaz.",
-        "observe": "Bireysel iyi niyet, ortak uyumun öngörülebilirliğini kendiliğinden sağlamaz.",
-        "explain": "Yetkilendirme gerekçesi bir eşgüdüm ve güven sorununu hedefler."
+        "predict": "Bir ailenin vanayı zamanında kapatması diğer ailelerin de kapatacağına güvenmesi için yeterli mi?",
+        "do": "Argüman haritasında Hobbes’u seç. Önce yalnız evlerin söz verdiği, sonra ortak bir kurulun sırayı izlediği iki akşam düşün.",
+        "observe": "İlk akşam başkalarının sözüne güvenmen gerekiyor. İkinci akşam gecikmeyi görüp müdahale edebilecek bir görevli var.",
+        "explain": "Bu örnek ortak bir otoriteye neden ihtiyaç duyulabileceğini anlatır. Müdahalenin adil olup olmadığını ayrıca değerlendirmek gerekir."
       },
       {
         "title": "Locke ve sınırlı yönetim",
@@ -58,10 +71,10 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
       },
       {
         "title": "Montesquieu ve yetki dengesi",
-        "predict": "İtirazı ilk kararı veren kurul incelerse hangi denetim zayıflar?",
-        "do": "Argüman haritasında “Montesquieu ve yetki dengesi” seç. Kuralı koyma, uygulama ve itirazı karara bağlama görevlerini ayrı yaz.",
-        "observe": "İtiraz makamının konumu, kararın bağımsızca sınanmasını etkiler.",
-        "explain": "Montesquieu’nün sorusu yetkinin nasıl örgütlenip sınırlanacağıdır."
+        "predict": "Kuralı A’ya, dağıtımı B’ye verirsen itirazı inceleyen makam da otomatik olarak değişir mi?",
+        "do": "“İtirazı kim inceleyecek?” bölümünde kural için A’yı seç. İtirazı önce B’ye, ardından C’ye ver. Değişen harfle birlikte sorulması gereken yeni soruyu yaz.",
+        "observe": "A → B → B dizisinde listeyi yapan B kendi kararını inceliyor. A → B → C dizisinde inceleme başka bir masaya gidiyor.",
+        "explain": "İkinci düzende görevler ayrıldı. Üçüncü masadakilerin ilk kararı verenlerden talimat alıp almadığını sınamak için atama ve karar usullerini de öğrenmelisin."
       }
     ]
   },
@@ -80,14 +93,14 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "Su kurulunun üç görevi",
-    "prompt": "Kasaba kuruluna aynı anda kural koyma, dağıtımı yapma ve bütün itirazları sonuca bağlama yetkisi verildi. İki yaklaşımın gerekçesini ayır.",
+    "title": "İki görev ayrıldı, üçüncüsü nerede?",
+    "prompt": "Kuralı A masası koyuyor. Listeyi B hazırlıyor. Bir komşu itiraz ettiğinde B yeniden karar veriyor. İtirazı C’ye aktarmak, ortak kuralı uygulama gücünü ortadan kaldırır mı?",
     "steps": [
-      "Hobbes kartından ortak kuralın güven sağlama gerekçesini çıkar.",
-      "Montesquieu kartından itirazın kimce incelendiği sorusunu çıkar.",
-      "Ortak bir kural ile denetlenebilir uygulamanın aynı tasarım içinde mümkün olup olmadığını incele."
+      "İlk görev dizisini yaz. A → B → B. İlk kararı veren B, kendi kararına gelen itirazı da inceliyor.",
+      "Yalnızca son harfi değiştir. A → B → C. B hâlâ çizelgeyi uyguluyor. Yeni görevi alan C, bir itiraz üzerine ilk kararı inceliyor.",
+      "Hobbes’un sorusuyla ortak kuralı kimin uyguladığını, Montesquieu’nün sorusuyla bu uygulamanın nasıl denetlendiğini ayrı ayrı açıkla."
     ],
-    "result": "Kurulun ortak kurallar koyması, kasabadakilerin başkalarının nasıl davranacağını öngörmesine yardım edebilir. Ama dağıtım kararına itiraz eden kişi yine aynı kurulun önüne çıkıyorsa kararın bağımsızca incelenmesi ayrı bir sorun olarak kalır. İki soru kurum tasarımının farklı yönlerine bakar."
+    "result": "Kuralı uygulama görevi B’de kaldı. İtirazın gittiği yer değişti. Bu değişikliğin ne kadar etkili olduğunu anlamak için C’nin yetkilerini ve B ile ilişkisinin sınırlarını öğrenmek gerekir."
   },
   "misconceptions": [
     {
@@ -133,34 +146,34 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Herkes ortak kurala başka kişilerin de uyacağından emin olmak istiyor. Hangi sorun öne çıkar?",
+      "question": "Komşular çizelgeyi adil buluyor ama başkaları kurala uymazsa su alamayacaklarından korkuyorlar. Önce hangi soruna bakarsın?",
       "options": [
-        "Eşgüdüm ve güven",
-        "Yalnız oy sayısı",
-        "Yargının yazım biçimi"
+        "Sıraya uyulacağına ilişkin güven",
+        "İtirazı alan kurulun atanma süresi",
+        "İlk öneriyi kaç kişinin desteklediği"
       ],
       "answer": 0,
-      "explanation": "Hobbes kartında ortak otorite, karşılıklı uyumun öngörülebilirliğini artırmak için yetkilendirilir."
+      "explanation": "Kaygı, karşılıklı sözlerin yerine getirilip getirilmeyeceğiyle ilgili. Ortak uygulama gücü bu noktada önem kazanır."
     },
     {
-      "question": "Kurul yetkisini kuruluş amacı dışında kullanıyorsa Locke kartında hangi sorun açılır?",
+      "question": "Kurul, sulama için toplanan parayı yetki verilmemiş bir işte kullanıyor. Locke’un yaklaşımıyla ilk hangi belgeyi istersin?",
       "options": [
-        "Metin tarihi",
-        "Verilen güvenin sınırı",
-        "Nüfus sayımı"
+        "Kurul üyelerinin toplantı takvimini",
+        "Kurula hangi görevlerin verildiğini belirten kararı",
+        "Son oylamada kullanılan oy sayısını"
       ],
       "answer": 1,
-      "explanation": "Güvene bağlı yetkinin kullanılma amacı, uygulamayı değerlendirmek için bir ölçüttür."
+      "explanation": "Verilen güvenin sınırını incelemek için önce kurulun hangi amaçla yetkilendirildiğini bilmelisin."
     },
     {
-      "question": "Kuralı koyan makam kendi kararına itirazı da çözüyor. Montesquieu hangi düzenlemeyi sorgular?",
+      "question": "B masası hem listeyi yapıyor hem itirazları inceliyor. Görevlerin dağılımını hangi değişiklik etkiler?",
       "options": [
-        "Yurttaşların yaşı",
-        "Görevlinin kıdemi",
-        "Yetkilerin dağılımı"
+        "B masasının bütün tutanaklarını yayımlamak",
+        "B masasının başvuru süresini uzatmak",
+        "İnceleme yetkisini B’den bağımsız bir heyete vermek"
       ],
       "answer": 2,
-      "explanation": "Soru, uygulayan ve yargılayan makamların konumlarının kararın denetimini nasıl etkilediğidir."
+      "explanation": "Tutanaklar görünürlüğü, başvuru süresi erişimi değiştirebilir. Son seçenek, itiraz hakkında karar verme yetkisini başka bir organa taşır."
     }
   ],
   "next": [

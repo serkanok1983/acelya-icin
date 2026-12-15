@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="1976'da Pong'un tek kişilik hâli olarak doğdu; devresini Steve Wozniak dört gecede kurdu. Altında yansıma yasasının vektör hâli, kutu çarpışması ve ayrık zamanın tuzakları var.">
+  <meta name="description" content="Topun giriş ve çıkış izlerinden çarptığı yüzü bul. Yatay adımı değiştir, sonra raketin merkezinden uzakta bir vuruş dene.">
   <title>Breakout</title>
   <style>
     * { box-sizing: border-box; }
@@ -85,6 +85,12 @@
   <canvas id="breakoutCanvas" width="800" height="500" role="img" aria-label="Breakout oyun alanı"></canvas>
 </div>
 
+<section class="lesson-measure" aria-labelledby="measureLabel">
+  <label id="measureLabel" for="measureSetting">Üç birim inerken kaç birim sağa gitsin?</label>
+  <input type="range" id="measureSetting" min="1" max="9" value="4">
+  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+</section>
+
 <script>
 (function () {
   "use strict";
@@ -137,6 +143,21 @@
     window.visualViewport.addEventListener("resize", resizeGame);
   }
   resizeGame();
+
+  // Animasyonun hesabını oyun durumunu değiştirmeden yeniden dene.
+  {
+    const setting = document.getElementById("measureSetting");
+    function measure() {
+      const dx = Number(setting.value);
+      const speed = Math.hypot(dx, 3);
+      const result = dx + " sağa · 3 aşağı · Hız " + (Number.isInteger(speed) ? "= " : "≈ ") + speed.toLocaleString("tr-TR", {maximumFractionDigits:2});
+      const reason = "Üst yüzeyden sekince " + dx + " sağa ve 3 yukarı gidersin. Sol yüzeyden sekince " + dx + " sola ve 3 aşağı gidersin. İki durumda da hızın büyüklüğü aynı kalır.";
+      document.getElementById("measureValue").textContent = result;
+      document.getElementById("measureReason").textContent = reason;
+    }
+    setting.addEventListener("input", measure);
+    measure();
+  }
 
   var paddle = { x: 350, y: 480, width: 100, height: 10, speed: 50 };
   var ball = { x: 400, y: 250, dx: 4, dy: -4, radius: 8 };

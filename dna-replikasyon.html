@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DNA ve Replikasyon Laboratuvarı</title>
-<meta name="description" content="Bir dizi yaz, çift sarmalı say; çatalda Okazaki parçalarını, Meselson–Stahl tüplerinde bantları, kopya başına hataları ölç. Hepsinin altında tek bir kural yatar: yeni iplik yalnız 5′→3′ uzar.">
+<meta name="description" content="Başlangıçtaki iki ipliği birer işaretle izle. Biri işaretsiz kalırsa hangi sonuca hâlâ ulaşabilirsin? Kâğıt modeliyle üç kopyalama turunu karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -73,7 +73,22 @@ body.app-page canvas.dr-chart{aspect-ratio:1.4}
 <body class="app-page" data-page="dna-replikasyon">
 <main class="app-content">
 <h1>DNA ve Replikasyon Laboratuvarı</h1>
-<p class="hint">Bir DNA dizisi yaz ve tamamlayıcısını gör, replikasyon çatalını çalıştırıp Okazaki parçalarını say, Meselson–Stahl deneyinde üç kopyalama modelini sına, kopyalama hatalarını ve bir mutasyonun okuma çerçevesine etkisini ölç. Her sekmede simülasyonun saydığı değer, formülün verdiği değerin yanında durur.</p>
+<p class="hint">Bir kâğıt modeli düşün. Her turda her çift ayrılır ve iki ipliğin de yeni bir eşi olur. İşaretleri yalnız başlangıçtaki ipliklere koyabilirsin. Bir sonraki turda işareti de kopyalıyor musun?</p>
+
+<section class="dr-panel" id="iz-atolyesi" aria-labelledby="iz-baslik">
+<h2 id="iz-baslik">Kaç çiftte iz kalır?</h2>
+<div class="dr-row">
+  <label for="iz-ust" class="dr-check" style="min-height:44px"><input type="checkbox" id="iz-ust" checked>Üst iplikte baklava</label>
+  <label for="iz-alt" class="dr-check" style="min-height:44px"><input type="checkbox" id="iz-alt" checked>Alt iplikte halka</label>
+</div>
+<div class="dr-field">
+  <label for="iz-tur">Kopyalama turu <output id="iz-tur-sayi"></output></label>
+  <input id="iz-tur" type="range" min="0" max="3" step="1" value="1">
+</div>
+<div id="iz-ciftler" aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:.5rem;font-size:1.4rem"></div>
+<p class="dr-note">Her çerçeve bir çift. Çizgi, üzerinde işaret olmayan bir ipliği gösteriyor. Başlangıçtan beri izsiz bir iplik de bu çizgiyle gösterilir.</p>
+<output id="iz-sonuc" aria-live="polite"></output>
+</section>
 
 <div class="dr-tabs" role="tablist" aria-label="DNA deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-helix" role="tab" aria-controls="panel-helix" aria-selected="true" tabindex="0">01 · Çift sarmal</button>
@@ -617,6 +632,33 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button
 new ResizeObserver(()=>draw()).observe(document.querySelector('main'));
 new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 for(const t of tabs)setValues(defaults[t]);updateHelix();resetFork();updateMS();updateErr();updateMut();tab('helix');requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const lab = document.getElementById("iz-atolyesi");
+  const result = lab.querySelector("#iz-sonuc");
+  function display() {
+    const n = Number(lab.querySelector("#iz-tur").value);
+    const first = lab.querySelector("#iz-ust").checked ? "◆" : "─";
+    const second = lab.querySelector("#iz-alt").checked ? "○" : "─";
+    let pairs = [[first,second]];
+    for (let i=0;i<n;i++) pairs = pairs.flatMap(([a,b]) => [[a,"─"],["─",b]]);
+    lab.querySelector("#iz-tur-sayi").textContent = n;
+    const shapes = lab.querySelector("#iz-ciftler");
+    shapes.replaceChildren();
+    for (const [a,b] of pairs) {
+      const card = document.createElement("span");
+      card.style.cssText = "border:1px solid var(--border);border-radius:.42rem;padding:.35rem .7rem;white-space:pre;text-align:center;line-height:1";
+      card.textContent = a+"\n"+b;
+      shapes.append(card);
+    }
+    const marked = pairs.filter(pair => pair.some(v=>v!=="─")).length;
+    result.textContent = "Toplam "+pairs.length+" çiftin "+marked+" tanesinde işaret var. İlk iki iplik " +
+      (n ? "ayrı çiftlerde." : "henüz aynı çiftte.");
+  }
+  lab.addEventListener("input",display);
+  display();
 })();
 </script>
 </body>

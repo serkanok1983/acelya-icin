@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
+  "moments": {
+    "Tek çevreye duyuru": {
+      "at": 780,
+      "question": "Tarama çizgisi Kıyı tarafına geçti. Boş yerlerin nedeni hakkında hangi ek ipucunu bulabilirsin?",
+      "description": "Her sırada üç kişi oturuyor. Çınar’a giden yolun sonunda bir zarf, Kıyı yolunun ucunda bir çarpı var. Kıyı’ya henüz davet gitmedi."
+    },
+    "İki çevreye duyuru": {
+      "at": 780,
+      "question": "Kıyı’daki bütün komşular şu anda yerinde mi?",
+      "description": "Her sırada üç Çınarlı ve iki Kıyılı oturuyor. Şimdilik toplam on kişi var. Sağ üstteki zarf, duyurunun Kıyı’ya da ulaştığını gösteriyor. Yoklama henüz bitmedi."
+    }
+  },
   "slug": "frankfurt-okulu-ve-habermas",
-  "predict": "Duyurunun ulaştığı çevreleri düşününce her sırada kaç dolu koltuk bekliyorsun?",
+  "predict": "Her sırada kaç komşu olacak? İki sırayı da doldurursan Kıyı’daki bir komşunun itirazına yanıt verildiğini de söyleyebilir misin?",
   "transfer": {
     "prompt": "Bir müzik uygulaması yüzlerce liste sunuyor. İlk on parçanın sekizi bütün listelerde aynı. Seçeneklerin çeşitliliğini araştırmak için hangi sayıları karşılaştırırsın?",
     "answer": "Liste sayısının yanında kaç farklı parçanın öne çıktığını ve hangi parçaların tekrarlandığını sayarım. Böylece farklı adlar altında aynı içeriğin dolaşıp dolaşmadığını görebilirim. Dinleyicinin bu tekrarı nasıl yaşadığını anlamak için ayrıca ona sormak gerekir."
@@ -10,55 +22,57 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Bir yayın düzeni neyi görünür kılıyor ve kamusal karar nasıl sınanabiliyor? Eleştirel kuram ile iletişim ve kamusal alan tartışmasını karşılaştır.",
-  "hook": "Bir mahalle toplantısı herkese açık. Duyuruyu çok az kişi gördüyse ve itirazlara zaman kalmadıysa toplantının açıklığı hangi anlamda eksik sayılabilir?",
-  "bigIdea": "Eleştirel kuram, bir düzenin nasıl sürdüğünü sorarken onu değerlendirmek için hangi ölçütlerin kullanılabileceğini de tartışır.",
+  "tagline": "Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.",
+  "hook": "Salonda sekiz boş koltuk gördün. “Mahalleli kütüphaneyle ilgilenmiyor” diye bir haber yazar mısın? Önce zarfların hangi sokağa gittiğini kontrol et.",
+  "bigIdea": "Bir toplantının kapısı açık olabilir. Haberi kimin aldığını, kimin gelebildiğini, kimin konuştuğunu ve hangi sözlerin yanıt bulduğunu ayrı ayrı araştır. Eleştirel kuram, bir sonuca nasıl ulaştığımızı ve soruyu kimin hangi koşullarda sorabildiğini de incelemeye çağırır.",
   "story": [
-    "Horkheimer 1937’de Geleneksel ve Eleştirel Kuram metninde toplumsal araştırmanın kendi koşullarını ve amaçlarını da sorgulamasını istedi. Horkheimer ile Adorno’nun Aydınlanmanın Diyalektiği 1944’te dolaşıma girdi ve 1947’de yayımlandı. Kültür endüstrisi kavramı, kültürel üretimin standartlaşması ve dağıtım koşulları üzerine bir teşhis önerdi.",
-    "Marcuse Tek Boyutlu İnsan’da (1964) ihtiyaçların ve toplumsal seçeneklerin nasıl biçimlendirildiğini tartıştı. Habermas Kamusallığın Yapısal Dönüşümü’nde (1962) modern kamusal tartışmanın tarihini, İletişimsel Eylem Kuramı’nda (1981) karşılıklı anlaşmaya yönelik eylemin koşullarını araştırdı. Kuramların çoğunda dışlama biçimleri ve eleştirinin kendi dayanağı tartışmaya açıktır."
+    "“Kütüphane altıda kapansın mı?” Çınar Sokağı’nda oturan altı komşu, toplantıdan bir gün önce bu başlığı taşıyan birer zarf aldı. Altısı da geldi. Toplantının ardından mahalle gazetesi salondaki herkesin yeni saatlerden memnun olduğunu yazdı. Kıyı Sokağı’nda yaşayan sekiz komşu için toplantının ilk haberi ertesi sabah okudukları bu yazıydı.",
+    "Gazetenin sayımı doğru bile olabilir. Salona girenlere tek tek sorduysan o altı kişinin görüşünü öğrenmişsindir. Fakat araştırmayı kütüphaneden yararlanan herkesin görüşü diye duyurursan davet listesini de savunman gerekir. Horkheimer’ın eleştirel kuramına açılan sorulardan biri tam burada karşına çıkıyor. Araştırmanın koşulları, kimleri duyabildiğimizi nasıl belirledi?",
+    "Şimdi duyuruyu iki sokağa da ilet. Bu kez bütün koltuklar dolsun. Bir komşu saat altıda işten çıktığı için kitap alamayacağını söylediğinde başkan ne yaptı? İlk sorunun peşindeyken zarfı aradın. Bu yeni soru seni tutanağa götürüyor. Habermas’ın kamusal gerekçe tartışmasına bu kez konuşanlarla onlara yanıt verenler arasındaki ilişki üzerinden yaklaşabilirsin."
   ],
   "core": [
     {
-      "heading": "Horkheimer ve eleştirel kuram",
-      "body": "Toplumsal araştırma, elde ettiği bulgunun hangi koşullarda ve hangi amaçla üretildiğini de inceleyebilir. Bir katılım anketi sadece salona girebilenleri kapsıyorsa, çoğunluk memnunluğu sorusu erişimin koşullarını kaçırır."
+      "heading": "Anket neden salonda başlıyor?",
+      "body": "Mahallenin kütüphane ihtiyacını ölçmek istiyorsun. Anketi yalnız toplantıya girenlere dağıtırsan o akşam vardiyada çalışan komşunun vereceği yanıtı hiç duyamazsın. Horkheimer’ın yaklaşımıyla ilk sayımı sakla. Sonra o sayımı mümkün kılan ve aynı anda bazı sesleri dışarıda bırakan araştırma düzenini incele."
     },
     {
-      "heading": "Adorno ve kültür endüstrisi",
-      "body": "Üretim ve dağıtım yapısı kültürel ürünlerin hangi biçimlerde tekrar ettiğini etkileyebilir. Mahalle yayınının hazırlanma süresi ve gelir kaynağı değiştiğinde bazı konular daha sık tekrarlanabilir. İzleyicilerin alımlaması ise ayrıca araştırılır."
+      "heading": "Aynı yayın kalıbının izi",
+      "body": "Horkheimer ile Adorno’nun <strong>kültür endüstrisi</strong> eleştirisini mahalle gazetesinde dene. Her hafta farklı bir konu seçildiği hâlde haberler daima aynı iki kişinin sözleriyle bitiyor. Editörün ne kadar zamanı var? Görüş almak için kimi arayabiliyor? Aynı kalıbın nasıl üretildiğini araştırdıktan sonra okurların bunu nasıl yorumladığını ayrıca sor."
     },
     {
-      "heading": "Marcuse ve seçeneklerin daralması",
-      "body": "Bir toplumda görünür ve normal sayılan seçeneklerin nasıl üretildiği eleştirel inceleme konusu olabilir. Yayında her ihtiyaca yalnız bir satın alma yolu öneriliyorsa ortak hizmet veya paylaşım gibi seçenekler duyulmayabilir."
+      "heading": "Seçenekler ne zaman daraldı?",
+      "body": "“Kitap alamayanlar hangi ücretli uygulamayı kullansın?” sorusu pek çok yanıta izin verir. Fakat kütüphanenin daha geç kapanmasını önermeye yer bırakmaz. Marcuse’nin eleştirisinden hareketle, bir tercih sorusunun hangi ihtiyaçları ve hangi çözüm yollarını baştan kabul ettiğini inceleyebilirsin."
     },
     {
-      "heading": "Habermas ve kamusal gerekçe",
-      "body": "Bir kararın kamusal gerekçesi, katılanların itiraz edebilmesi ve gerekçelere karşılık alabilmesiyle ilişkilidir. Toplantıya duyuru, söz alma ve yanıt kuralları eklenirse kararın gerekçesi daha çok kişi tarafından sınanabilir."
+      "heading": "Yanıt ne zaman tartışılabilir?",
+      "body": "“Çalışanların son otobüse yetişmesi gerekiyor” cümlesi bir gerekçe sunar. Bir komşu otobüs saatini gösterebilir, bir başkası vardiya önerebilir. Habermas’la birlikte sorulabilecek soru, kararın dayanaklarını kimlerin eleştirebildiği ve bu eleştirinin nasıl karşılandığıdır. Sonunda herkesin aynı görüşte olması gerekmez."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Adorno ve kültür endüstrisi",
-        "predict": "Bir programın içeriği tekrar ediyorsa izleyiciler aynı anlamı mı çıkarır?",
-        "do": "Argüman haritasında “Adorno ve kültür endüstrisi” seç. Üretim kararı ile izleyici görüşlerini ayrı kaydet.",
-        "observe": "Benzer biçimler, farklı izleme ve yeniden yorumlama yollarına açık olabilir.",
-        "explain": "Standartlaşma hipotezi üretimle alımlamayı tek nedene indirgemez."
+        "predict": "Üç ayrı program aynı iki konuğa söz verdi. Üç programın da dinleyicileri aynı görüşü mü benimsedi?",
+        "do": "Argüman haritasında Adorno’yu seç. Konuk listelerini karşılaştırdıktan sonra programların ardından gelen okur mektuplarını iste.",
+        "observe": "Programlarda aynı kişilerin konuştuğunu görebilirsin. Bir okur ikna olmuş, bir başkası tekrarları fark edip programa güvenini yitirmiş olabilir.",
+        "explain": "Konuk listesi, yayının kimi görünür kıldığını gösterir. Mektuplar ise yazmayı seçenlerin yorumlarına ulaşmanı sağlar. İkinci kayıt da sessiz kalanları kapsamaz."
       },
       {
         "title": "Marcuse ve seçeneklerin daralması",
-        "predict": "Bir ihtiyacın karşılanabileceği yolun tek görünmesi nasıl araştırılır?",
-        "do": "Argüman haritasında “Marcuse ve seçeneklerin daralması” seç. Yayında geçen seçenekleri ve izleyicilerin düşündüğü başka seçenekleri ayır.",
-        "observe": "Yayın kapsamı ile kişilerin gerçekten istediği şey aynı veri değildir.",
-        "explain": "İhtiyaçların biçimlenmesi savı, erişilen seçenekler ve gerekçelerle sınanabilir."
+        "predict": "Kitap alamayanlara üç ayrı abonelik önerildi. Üç seçeneğin ortak varsayımı ne olabilir?",
+        "do": "Marcuse’nin savını aç. Üç ücretli seçeneğin yanına çalışma saatlerini değiştirme önerisini ekle. İlk soruyu yeniden yaz.",
+        "observe": "Yeni soru “Hangi abonelik?” yerine “Kitaba hangi yollardan ulaşabiliriz?” biçimini alabilir.",
+        "explain": "Soru genişleyince daha önce görünmeyen bir öneri tartışmaya girdi. Hangi önerinin işe yaradığını değerlendirmek için kullanım koşulları da gerekir."
       },
       {
         "title": "Habermas ve kamusal gerekçe",
-        "predict": "Kapının açık olması herkesin tartışmaya katıldığı anlamına gelir mi?",
-        "do": "Argüman haritasında “Habermas ve kamusal gerekçe” seç. Katılımdan önce duyuruya, sırasında söz alma ve yanıt kayıtlarına bak.",
-        "observe": "Açık giriş, duyurudan haberdar olma ve etkili itiraz farklı koşullardır.",
-        "explain": "Kamusal gerekçelendirme, biçimsel olanakla kullanılabilir katılımı karşılaştırır."
+        "predict": "On dört kişinin de geldiği bir toplantıda itirazın duyulup duyulmadığını nasıl anlayabilirsin?",
+        "do": "İki sokağa da duyuru yap. Tutanak menüsünde sırayla üç kaydı aç. Her seçimde hangi sayının aynı kaldığını ve hangi yargını değiştirdiğini yaz.",
+        "observe": "Üç kayıtta da dolu koltuk sayısı on dört. Yalnız birinde yanıtın gerekçesi var. Birinde yanıt verilmemiş. Ötekinde elimizde tutanak yok.",
+        "explain": "Kanıtın bulunmamasıyla bir eylemin gerçekleşmediğini gösteren kayıt farklıdır. Gerekçe bulunduğunda da onu hangi bilginin doğrulayacağını sormalısın."
       }
-    ]
+    ],
+    "intro": "<a href=\"#yoklama\">Davet listesini ve tutanağı değiştir.</a> Aynı doluluktaki iki toplantıya bak. Birinde tutanak kayıp, ötekinde başkan itiraz üzerine sözü kapatmış. İkisi için aynı haberi yazabilir misin?"
   },
   "wow": [
     {
@@ -66,8 +80,8 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
       "body": "Anketin kime ulaştığı ve hangi soruları dışarıda bıraktığı, sonucun yorumunda önem taşır."
     },
     {
-      "title": "Yayın izleyicinin yorumu değildir",
-      "body": "Üretim koşulunun benzer içerik çıkarma ihtimaliyle farklı izleyicilerin anlam vermesi birlikte araştırılabilir."
+      "title": "İki kapalı zarf",
+      "body": "Biri hiç postalanmamış bir davet. Öteki zamanında varmış ama alıcısı o gün şehir dışında. İki sandalye de boş. Kapıdaki yoklamadan ayırt edemediğin iki durumu hangi ek kayıtla ayırırsın?"
     },
     {
       "title": "Açık kapı yeterli koşul olmayabilir",
@@ -75,13 +89,14 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
     }
   ],
   "worked": {
-    "title": "Bir toplantının kaydı",
-    "prompt": "Salon herkese açık ama duyuru yalnız tek bir çevreye iletilmiş. İtiraz edenlere yanıt verilmemiş. Hangi aşamalar incelenebilir?",
+    "title": "Bir haber başlığını daralt",
+    "prompt": "Çınar’daki altı kişi toplantıya geldi. Altısı da yeni kapanış saatini onayladı. Gazete “Mahallede yüzde yüz destek” diye yazdı. Hangi yüzdeleri gerçekten biliyorsun?",
     "steps": [
-      "Duyurunun kime ulaştığını ve toplantıya kimlerin gelebildiğini kaydet.",
-      "Kimlerin konuştuğunu ve hangi gerekçelerin yanıtlandığını ayrı incele."
+      "Salondaki desteği hesapla. Altı katılımcının altısı onay verdi. Bu grubun içinde destek %100.",
+      "Mahalledeki on dört kişiyi payda yap. Bildiğin altı onay, en az 6/14 yani yaklaşık %43 destek demek. Sekiz komşunun ne düşündüğünü henüz bilmiyorsun.",
+      "Kalan sekiz kişinin hepsi onay verirse destek %100’e çıkar. Hiçbiri onay vermezse yaklaşık %43’te kalır. İki uç da aynı yoklama kâğıdıyla uyumlu."
     ],
-    "result": "Açık kapı, salonu bulabilen birinin içeri girebildiğini gösterir. Katılımı değerlendirmek için duyurunun ulaştığı çevreleri ve tutanaktaki itirazların hangilerine gerekçeli yanıt verildiğini de incelemek gerekir. Davet listesiyle konuşma tutanağı farklı soruları yanıtlar."
+    "result": "“Toplantıya katılan altı komşunun altısı da onay verdi” başlığı kanıta uyuyor. Mahallenin tamamı için kesin bir yüzde vermek istiyorsan Kıyı’dakilere de ulaşmalısın."
   },
   "misconceptions": [
     {
@@ -127,34 +142,34 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
   },
   "quiz": [
     {
-      "question": "Benzer yayın biçimleri görülürse hangi veri ayrıca gerekir?",
+      "question": "Dört program da aynı görüntülerle başladı. Bu tekrarın izleyicide güven uyandırdığını sınamak için hangi yeni kayda bakarsın?",
       "options": [
-        "İzleyicilerin nasıl yorumladığı",
-        "Metin kâğıdının kalınlığı",
-        "Takvimdeki günlerin sırası"
+        "İzleyenlerin güvene ilişkin yorumlarına",
+        "Görüntüleri seçen editörün notlarına",
+        "Ortak açılışın yayın saatlerine"
       ],
       "answer": 0,
-      "explanation": "Üretimdeki benzerliğin alımlama etkisi kendiliğinden oluşmaz. İzleyici yorumları ayrı incelenir."
+      "explanation": "Editörün amacı ile izleyicinin tepkisi farklı olabilir. Tepkiyi anlamak için doğrudan izleyicilere ulaşman gerekir."
     },
     {
-      "question": "Duyuru, söz hakkı ve yanıt olanağı birlikte neyi değerlendirmeye yarar?",
+      "question": "Bir toplantıda kamusal tartışma olanağını hangi kayıtlar birlikte en iyi gösterir?",
       "options": [
-        "Yazım biçimini",
-        "Kamusal katılımı",
-        "Kişisel harcamayı"
+        "Yayın sıklığı, reklam geliri ve sayfa sayısı",
+        "Duyuru listesi, söz alanlar ve itirazlara verilen yanıtlar",
+        "Toplam oy, oy farkı ve sayım süresi"
       ],
       "answer": 1,
-      "explanation": "Kamusal tartışma hem erişim hem gerekçe ve itiraz alışverişiyle ilgilidir."
+      "explanation": "İkinci dizi, haberi alan kişiden itirazına karşılık bulabilen kişiye kadar süreci izler."
     },
     {
-      "question": "Anket yalnız toplantıya gelenleri kapsıyorsa hangi soru kalır?",
+      "question": "Yalnız altı katılımcıya memnuniyet soruldu. On dört kişilik mahallenin görüşünü açıklamadan önce en önemli soru hangisi?",
       "options": [
-        "Anketin kâğıt boyutu",
-        "Günün tarihi",
-        "Katılmayanların hangi koşullarda dışarıda kaldığı"
+        "Katılımcılara kaç soru soruldu?",
+        "Altı kişinin hepsi aynı saatte mi geldi?",
+        "Diğer sekiz kişiye duyuru ulaştı mı, onlar ne düşünüyor?"
       ],
       "answer": 2,
-      "explanation": "Örneklemin erişim koşulu, bulgunun hangi kişilere genellenebileceğini belirler."
+      "explanation": "İlk iki soru anketin ayrıntılarıyla ilgili. Üçüncüsü anketin kimi dışarıda bıraktığını araştırıyor."
     }
   ],
   "next": [

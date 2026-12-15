@@ -4,11 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Analitik Felsefe: Dil, Mantık ve Kanıt</title>
-  <meta name="description" content="Aynı gönderim neden farklı bilgi verir? Bir betimleme, bir dil oyunu ve yanlış çıkan bir tahmin üzerinden analitik felsefenin yöntemlerini karşılaştır.">
+  <meta name="description" content="Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <script src="shared/app.js"></script>
+  <style>
+    #kilit label {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    #kilit input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
@@ -16,18 +26,55 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Analitik Felsefe: Dil, Mantık ve Kanıt</h1>
-      <p>Aynı gönderim neden farklı bilgi verir? Bir betimleme, bir dil oyunu ve yanlış çıkan bir tahmin üzerinden analitik felsefenin yöntemlerini karşılaştır.</p>
+      <p>Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#kilit">İki anahtarı sına</a>
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
       <a href="#sinama">Kendini sına</a>
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="lesson-lab" id="kilit" aria-labelledby="kilit-baslik">
+      <h2 id="kilit-baslik">İki anahtarı sına</h2>
+      <p>Masada yalnızca bu iki anahtar var. Kilidi açanları işaretle. Birinci cümle doğru kalırken ikinciyi yanlış yapan durumu bulabilir misin?</p>
+      <div class="lesson-workbench">
+        <form class="lesson-controls">
+          <label><input type="checkbox" name="rusty" checked> Paslı anahtar açıyor</label>
+          <label><input type="checkbox" name="bright" checked> Parlak anahtar açıyor</label>
+          <button type="reset" class="app-btn-ghost">İkisini de seç</button>
+        </form>
+        <div class="lesson-output">
+          <svg viewBox="0 0 380 76" width="100%" aria-hidden="true">
+            <defs>
+              <g id="anahtar-simgesi" fill="none" stroke-width="5" stroke-linecap="round">
+                <circle cx="31" cy="38" r="14"/>
+                <path d="M45 38H95 M74 38V51 M87 38V47"/>
+              </g>
+            </defs>
+            <rect width="380" height="76" rx="9" fill="#10212b"/>
+            <path d="M190 12V64" stroke="#536e76"/>
+            <use href="#anahtar-simgesi" stroke="#f28c79"/>
+            <use href="#anahtar-simgesi" x="190" stroke="#ffc46d"/>
+            <g font-size="17" text-anchor="middle" font-weight="600">
+              <text id="pasli-durum" x="141" y="44" fill="#65dfce">Açtı</text>
+              <text id="parlak-durum" x="331" y="44" fill="#65dfce">Açtı</text>
+            </g>
+          </svg>
+          <dl class="lesson-metrics history-claims" aria-live="polite" aria-atomic="true">
+            <div><dt>Paslı bir anahtar kilidi açıyor.</dt><dd data-result>Doğru</dd></div>
+            <div><dt>Bu kilidi açan tek anahtar paslıdır.</dt><dd data-result>Yanlış</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>İki anahtar da açıyor. “Tek” koşulu bozuldu.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="lesson-limit">Yeni bir anahtar ekleseydik onu da denemek gerekirdi. <a href="#argumanlar">Argüman haritasında</a> Russell’ın çözümlemesini incele.</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Önce bir ifadenin neyi gösterdiğini düşün. Sonra ifadeyi doğru kılan koşulu ve onu kullanmanın hangi işe yaradığına ilişkin başka kartları dene.</p>
+      <p>Frege’de iki adın neyi gösterdiğine, Russell’da “tek” sözcüğünün ne istediğine bak. Ardından bir itiraz seç ve verdiğin yanıtı aynı örnekte sına.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -46,7 +93,7 @@
           <dl class="lesson-metrics history-claims" aria-live="polite">
             <div><dt>Metin ve bağlam</dt><dd data-result>Anlam ve Gönderim Üzerine (1892)</dd></div>
             <div><dt>Sav</dt><dd data-result>İki ifade aynı nesneye gönderse bile o nesneyi kavrayış biçimleri farklı olabilir.</dd></div>
-            <div><dt>Gerekçe</dt><dd data-result>Sabah yıldızı ve akşam yıldızı Venüs’e gönderir. Birinin iki ifade arasındaki özdeşliği öğrenmesi bilgi kazanımı olabilir.</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>Sabah yıldızı ve akşam yıldızı adları Venüs’ü gösterir. Bunu öğrenen kişi iki gözlem arasındaki bağı keşfeder.</dd></div>
           </dl>
           <details class="history-objection">
             <summary>İtiraz ve olası yanıt</summary>
@@ -62,16 +109,16 @@
 
     <section class="lesson-explanation" id="baglam">
       <h2>Tarihsel bağlam</h2>
-      <h3>Mantık ve dil</h3>
-      <p>Frege Anlam ve Gönderim Üzerine’de (1892) bir ifadenin nesneyi sunuş biçimi ile gönderdiği nesneyi ayırdı. Russell On Denoting’de (1905) belirli betimlemeleri varlık ve teklik koşullarıyla çözümledi. Bu ayrımlar, gündelik dilde benzer görünen cümlelerin mantıksal biçiminin farklı olabileceğini gösterir.</p>
-      <h3>Doğrulama, kullanım ve bütüncülük</h3>
-      <p>Viyana Çevresi 1920’ler ve 1930’larda mantık ve empirik sınamanın bilim dilindeki rolünü tartıştı. Wittgenstein’ın Tractatus’u ile daha sonraki Felsefi Soruşturmalar’ı dil üzerine farklı görevler koyar. Quine 1951’de analitik–sentetik ayrımının dayanağını ve tek tek önermelerin bağımsız doğrulanabildiğini sorguladı.</p>
+      <h3>Betimlemeyi çözümlemek</h3>
+      <p>Frege, 1892’de yayımladığı Anlam ve Gönderim Üzerine’de özdeşlik cümlelerinin bilgi değerini tartıştı. Russell 1905 tarihli On Denoting’de bir nesneyi tekil olarak tarif eden ifadelerin cümleye nasıl bir katkıda bulunduğunu inceledi. Anahtar örneği bu ayrımı sınamak için burada kuruldu.</p>
+      <h3>Birbirinden ayrılan sorular</h3>
+      <p>Viyana Çevresi’nin üyeleri 1920’ler ve 1930’larda bilim dilinin deneyimle nasıl ilişkilendiğini tartıştı. Wittgenstein’ın 1953’te yayımlanan Felsefi Soruşturmalar’ında dilin gündelik etkinliklerdeki kullanımını izleriz. Quine 1951’de, önermeleri birbirinden bağımsız olarak doğrulayabileceğimiz düşüncesine itiraz etti.</p>
     </section>
     <section class="lesson-explanation" id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>İki gezegen adı aynı nesneye aitse bilgi hangi bakımdan değişebilir?</summary><p>Frege aynı gönderimin farklı biçimlerde sunulabileceğini ileri sürer.</p></details>
-      <details class="lesson-question"><summary>Betimlemenin nesnesinden iki tane varsa hangi koşul aksar?</summary><p>Russell’ın çözümlemesinde yalnız bir nesne betimlemeyi karşılamalıdır.</p></details>
-      <details class="lesson-question"><summary>Tek tahmin sapmasıyla aşağıdakilerden hangisi otomatik belirlenmez?</summary><p>Sapma tahmin ağındaki birçok etkenle bağlantılı olabilir. Bağımsız ölçüm gerekir.</p></details>
+      <details class="lesson-question"><summary>İki gezegen adı niçin iki gezegen gerektirmez?</summary><p>Bir nesneye farklı zamanlarda karşılaştığın iki özelliğiyle ad verebilirsin.</p></details>
+      <details class="lesson-question"><summary>Paslı anahtar yoksa tek bir anahtar yine de kilidi açabilir mi?</summary><p>Evet. Yalnız parlak anahtar açıyorsa teklik sağlanır, paslı olma koşulu aksar.</p></details>
+      <details class="lesson-question"><summary>Bir anahtarın dönmemesi hangi iki açıklamaya uyabilir?</summary><p>Dişleri uymayabilir ya da kilit sıkışmış olabilir. Daha önce çalışan bir anahtarı yeniden dene.</p></details>
     </section>
     <section class="lesson-explanation">
       <h2>Bundan sonra</h2>
@@ -82,6 +129,7 @@
       </ul>
       <h2>Kaynaklar</h2>
       <ul>
+        <li><a href="https://plato.stanford.edu/entries/descriptions/">Stanford Encyclopedia of Philosophy, Descriptions</a></li>
         <li><a href="https://plato.stanford.edu/entries/frege/">Stanford Encyclopedia of Philosophy, Gottlob Frege</a></li>
         <li><a href="https://plato.stanford.edu/entries/russell/">Stanford Encyclopedia of Philosophy, Bertrand Russell</a></li>
         <li><a href="https://plato.stanford.edu/entries/wittgenstein/">Stanford Encyclopedia of Philosophy, Ludwig Wittgenstein</a></li>
@@ -100,14 +148,14 @@
         "frege": [
           "Anlam ve Gönderim Üzerine (1892)",
           "İki ifade aynı nesneye gönderse bile o nesneyi kavrayış biçimleri farklı olabilir.",
-          "Sabah yıldızı ve akşam yıldızı Venüs’e gönderir. Birinin iki ifade arasındaki özdeşliği öğrenmesi bilgi kazanımı olabilir.",
+          "Sabah yıldızı ve akşam yıldızı adları Venüs’ü gösterir. Bunu öğrenen kişi iki gözlem arasındaki bağı keşfeder.",
           "Sunuş biçimi kişinin aklındaki özel imgeden ibaretse paylaşılan anlam nasıl açıklanır?",
           "Frege’nin anlamı özel imgeden farklı, dil kullanıcılarının ortakça kavrayabileceği bir yol olarak incelenir."
         ],
         "russell": [
           "On Denoting (1905) · Varlık ve teklik",
-          "‘Odanın tek anahtarı paslıdır’ gibi bir betimlemeyi tek bir özel ad gibi almak gerekmeyebilir.",
-          "Çözümleme bir anahtarın var olmasını, tek olmasını ve paslı olmasını üç ayrı koşul hâline getirir.",
+          "“Bu kilidi açan tek anahtar paslıdır” sözünde hangi anahtarın kastedildiğini üç koşul belirler.",
+          "En az bir anahtar kilidi açmalı, başka hiçbiri açmamalı ve kilidi açan anahtar paslı olmalı.",
           "Gündelik konuşmada varlık ve teklik her zaman önermenin içeriğinde mi, yoksa arka plan kabulünde mi bulunur?",
           "Bazı dil kuramları bu soruyu önvarsayım üzerinden ele alır. Russell’ın mantıksal çözümlemesi ayrı bir öneridir."
         ],
@@ -147,7 +195,25 @@
     const selection = new URLSearchParams(location.search).get("sav");
     if (selection && window.LessonModel.read(selection)) select.value = selection;
 
+    document.querySelector("#kilit a[href='#argumanlar']").addEventListener("click", () => {
+      select.value = "russell";
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("#argumanlar .history-objection").open = true;
+    });
+
     window.AcelyaLessonLab.mount({
+      kilit({ rusty, bright }) {
+        const first = Boolean(rusty), second = Boolean(bright);
+        for (const [id, opened] of [["pasli-durum", first], ["parlak-durum", second]]) {
+          const label = document.getElementById(id);
+          label.textContent = opened ? "Açtı" : "Açmadı";
+          label.setAttribute("fill", opened ? "#65dfce" : "#f28c79");
+        }
+        const why = first
+          ? second ? "İki anahtar da açıyor. “Tek” koşulu bozuldu." : "Yalnızca bir anahtar açıyor ve o anahtar paslı. Üç koşul da sağlandı."
+          : second ? "Kilidi bir tek parlak anahtar açıyor. Bu kez paslı olma koşulu aksadı." : "Kilidi açan anahtar yok. İlk koşul olan varlık bile sağlanmadı.";
+        return { readouts: [first ? "Doğru" : "Yanlış", first && !second ? "Doğru" : "Yanlış", why] };
+      },
       argumanlar({ argument }) {
         return { readouts: window.LessonModel.read(argument) };
       },

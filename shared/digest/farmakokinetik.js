@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["farmakokinetik"] = {
+  "moments": {
+    "32 birim": {
+      "at": 500,
+      "question": "Bir buçuk yarı ömürde nokta neden kesikli doğrunun altında?",
+      "description": "Birinci yarı ömrün sonunda 16, ikincinin sonunda 8 birim kalacak. Arada doğrusal bir azalma olsaydı 12 görürdün. Turkuaz nokta yaklaşık 11,3 birimde."
+    },
+    "16 birim": {
+      "at": 500,
+      "question": "İki ölçümün ortasındaki altı birimi geçtin mi?",
+      "description": "Sekizden dörde giden eğri, aradaki sürenin yarısında yaklaşık 5,7 birime inmiş durumda. Altı birimin altına indin. Sarı çizgiye henüz gelmedin."
+    }
+  },
   slug: "farmakokinetik",
-  predict: "Üç yarı ömür sonunda kaç birim kalır, başlangıcın hangi kesridir?",
+  predict: "Dört birim çizgisine ulaşmak kaç yarı ömür sürer? Başlangıcı iki katına çıkarınca geçen süre de iki katına çıkar mı?",
   transfer: {
     prompt: "Bir modelde madde miktarı ilk saatte 80 birimden 60’a düşüyor. Her saat aynı oran kayboluyorsa ikinci saatin sonunda 40 birim mi kalır?",
     answer: "İlk saatte başlangıç miktarının dörtte biri kayboldu. İkinci saatte kalan 60 birimin dörtte biri 15 olduğu için miktar 45’e iner. Sabit oranlı azalışta grafiğin eğimi giderek yatıklaşır."
@@ -11,13 +23,13 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
   level: "Lise–Lisans",
   minutes: 45,
   tagline:
-    "Uydurma bir ilaçla emilim, dağılım ve atılımın matematiği: yarılanma süresi, klerens, eğri altındaki alan, birikim, iki bölme ve doyan enzimler. Doz önerisi değildir; yalnız bilimi anlatır.",
+    "İki iz aynı hız sabitiyle azalıyor. Dört birime hangi anda geldiklerini bul. Aynı miktara ulaşmakla aynı oranda azalmanın farkını gör.",
   hook:
-    "Bir ilacın dozunu iki katına çıkarırsan vücutta iki kat uzun mu kalır? Hayır: birinci derece atılımda yarılanma süresi yerinden kıpırdamaz, yalnız eğri yukarı kayar. Ama atılımı yapan enzimler doyarsa aynı soru bambaşka bir cevap alır: dozu ikiye katlamak eğri altındaki alanı üç kattan fazla büyütebilir.",
+    "Bir ölçümde dört birim kaldığını öğrendin. Başta ne kadar olduğunu bilmeden kaç yarı ömür geçtiğini bulabilir misin? Aynı sarı çizgiye iki farklı başlangıçtan ulaşmayı dene.",
   bigIdea:
-    "Vücut, ilacı çoğu zaman <strong>miktarıyla orantılı bir hızla</strong> temizler; bu tek varsayımdan üstel azalış, sabit yarılanma süresi, AUC = D/CL ve kararlı duruma 4–5 yarılanma süresinde varış çıkar. Varsayım bozulduğunda (dağılım anlık değilse, enzim doyarsa) modelin nerede yanıldığını da aynı matematik gösterir.",
+    "Yarı ömür, eldeki miktarın yarıya inmesi için geçen süredir. Buradaki tek bölmeli modelde her yarı ömürde kalanın yarısı gider. Başlangıçtaki miktarı iki katına çıkarmak aynı eşiğe ulaşma süresine yalnızca bir yarı ömür ekler.",
   story: [
-    "Sözcük, Eski Yunanca <em>pharmakon</em> (ilaç) ile <em>kinetikos</em> (harekete geçiren) sözcüklerinden gelir: ilacın vücuttaki hareketi. Soru basit görünür ama ölçmesi zordur, çünkü kandaki derişimi zaman içinde tekrar tekrar ölçmeyi ve bu sayıları bir modele bağlamayı gerektirir. 1922'de İsveçli profesör Erik Widmark parmak ucundan alınan küçük kan örneklerinde alkol miktarını ölçmenin bir yolunu yayımladı; aynı on yıl içinde bu ölçümlere dayanarak alkolün vücuttaki seyrini anlatan bir model kurdu.",
+    "Bir çizelgede yalnız üç ölçüm görebiliyorsun. Eşit aralıklarla alınan değerler 16, 8 ve 4. Soldaki ilk sütun yırtılmış. Bir önceki değeri 24 olarak tamamlarsan ilk aralıkta sekiz, ikincisinde yine sekiz, sonuncusunda dört birim eksilmiş olur. Oysa her aralıkta aynı oran eksilecekse 32 yazman gerekir. Hangi sayıyı seçtiğin, maddenin nasıl azaldığına dair varsayımını da açığa çıkarır. Farmakokinetikte bir maddenin vücuttaki miktarının zaman içinde nasıl değiştiğini böyle modellerle inceleriz.",
     "Widmark'ın modeli bugünkü dille tek bölmeli bir modeldir: alkol anında emilmiş sayılır ve kandan <strong>sabit hızla</strong>, yani sıfırıncı derece kinetikle temizlenir. Bugün nedeni bilinir: alkolü yıkan enzim, alkol dehidrogenaz, olağan derişimlerde doymuştur. Hızın derişime nasıl bağlı olduğunu anlatan denklem ise 1913'te Leonor Michaelis ile Maud Menten'in invertaz enzimi üzerine önerdiği modeldir; sayfadaki doymuş atılım bölümü bu denklemi kullanır.",
     "1937'de Teorell, \"Kinetics of distribution of substances administered to the body\" başlıklı çalışmasını <em>Archives Internationales de Pharmacodynamie et de Thérapie</em> dergisinde yayımladı. Bilimsel literatürde anlatılan bu ilk farmakokinetik model aslında organları ayrı ayrı ele alan, fizyolojiye dayalı bir modeldi; ama denklemleri o günün araçlarıyla çözülemeyecek kadar ağırdı. Alan bu yüzden üstellerin toplamıyla kapalı biçimde çözülebilen basit bölme modellerine döndü. Bilgisayarlar ve sayısal integrasyon 1970'lerin başında fizyolojik modellere ilgiyi yeniden canlandırdı. Bu sayfa da iki dünyayı birleştirir: her formülü kapalı biçimde türetir, sonra aynı denklemi RK4 yöntemiyle adım adım çözerek sınar.",
   ],
@@ -30,9 +42,9 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
       formulaNote: "Damardan (IV) anlık doz. Varsayımlar: anlık ve düzgün karışma, birinci derece atılım, zamanla değişmeyen parametreler.",
     },
     {
-      heading: "Yarılanma, klerens ve eğri altındaki alan",
+      heading: "Aynı payın ardındaki saat",
       body:
-        "C₀/2 = C₀e<sup>−k·t½</sup> denkleminde C₀ sadeleşir: t½ = ln 2/k, başlangıç ne olursa olsun. <strong>Klerens</strong> CL, birim zamanda ilaçtan temizlenen plazma hacmidir; atılım hızı hem CL·C hem kV·C olduğundan CL = kV. Buradan t½ = ln 2·V/CL çıkar: yarılanmayı doz değil, hacim ile klerensin oranı belirler. Eğri altındaki alan ∫C dt = C₀/k = D/CL'dir; ölçülen AUC'den klerens bulunur. Sayfanın varsayılan İlaç A'sında (D = 500 mg, V = 50 L, t½ = 5 sa) k = 0,1386 1/sa, CL = 6,931 L/sa, AUC = 72,13 mg·sa/L.",
+        "Tek bölmeye yeni madde girmediğini ve azalma hızının o anda kalan miktarla orantılı olduğunu varsay. Sabit hacimde derişim de aynı kuralla azalır. Başlangıç derişimini C₀ ile gösterirsek yarı ömür sonunda C₀/2 = C₀e<sup>−k·t½</sup> yazabiliriz. C₀ iki yanda da var. Sadeleşince t½ = ln 2/k kalır. Başlangıcın neden süreyi değiştirmediğini şimdi görebilirsin.<br><br><strong>Klerens</strong> (CL), birim zamanda maddeden temizlenmiş sayılabilecek eşdeğer plazma hacmidir. Tek bölmeli modelde CL = kV olduğundan t½ = ln 2·V/CL bulunur. Bu modelde başlangıç miktarı D ile eğrinin altında kalan alan (AUC) arasında AUC = D/CL bağı vardır. Klerens sabitse D’yi iki katına çıkarınca alan da iki katına çıkar.",
       formula: "t½ = ln 2 / k = ln 2·V / CL · AUC = D / CL",
       formulaNote: "n yarılanma süresi sonra 2<sup>−n</sup> kesri kalır: 2 t½'de %25, 4 t½'de %6,25. Sıfıra hiçbir sonlu sürede inilmez.",
     },
@@ -60,16 +72,16 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
   ],
   lab: {
     intro:
-      "Sayfa altı sekmedir ve bütün sayılar uydurma <strong>İlaç A</strong>'ya ait öğretim değerleridir; 4–12 mg/L gri bant da gerçek bir tedavi aralığı değildir. Bu bir doz önerisi değildir; ilaç kullanımı için hekime ya da eczacıya danışın. Her sekmede kaydırıcılar (Doz D, Dağılım hacmi V, Yarılanma süresi t½ …), \"Yarı logaritmik eksen\" kutusu ve \"Bölümü sıfırla\" düğmesi var. Okuma kartları RK4 sayısal çözümünden <em>ölçülen</em> değeri, kapalı formülün verdiği <em>kuram</em> değerini ve farkı yan yana gösterir. 05 · Veriden k ve V sekmesinde \"İki bölmeli İlaç A\" verisinde \"Regresyonu çiz\"e bas: bütün noktalarla k %151 büyük çıkar; \"Regresyona katılan ilk ölçüm\"ü 10 sa'e alınca fark −2,1 %'ye iner. 06 · Alıştırma ve hatalar sekmesi üç seviyede soru ve yedi yaygın hata kartı sunar.",
+      "<a href=\"#iz-atolyesi\">İki başlangıcın saatini eşleştir.</a> Ardından ilk bölümde başlangıç değerini değiştirip yarı ömür ile eğri altında kalan alanı karşılaştır. Doymuş atılım örneğinde aynı kuralın sürüp sürmediğine bak. Tüm sayılar kurgusal İlaç A için seçilmiş öğretim değerleridir. Bu modelden ilaç kullanımına ilişkin karar çıkarılamaz.",
     experiments: [
       {
         title: "Doz iki katına çıkınca ne değişir?",
         predict:
-          "01 · Yolculuk ve tek doz sekmesinde Doz D'yi 500 mg'dan 1000 mg'a çıkaracaksın. Yarılanma süresi, C₀ ve AUC'nin her biri için tahmin et: aynı kalır mı, iki katına mı çıkar, başka bir şey mi olur?",
+          "Kurgusal İlaç A modelinde başlangıç miktarını iki katına çıkar. Aynı anda iki kat büyük olan derişim, başlangıç değerinin yarısına kaç saatte gelir? Eğri altında kalan alan da sabit kalır mı?",
         do:
           "Varsayılan ayarlarla (D = 500 mg, V = 50 L, t½ = 5 sa, imleç t = 10 sa) okumaları not et. Sonra Doz D'yi 1000 mg'a getir. Ardından dozu 500'e geri alıp Dağılım hacmi V'yi 100 L yap.",
         observe:
-          "Varsayılanda C₀ 10 mg/L, CL 6,931 L/sa, ölçülen t½ 5 sa, AUC 72,13 mg·sa/L, C(10) = 2,5 mg/L. 1000 mg'da C₀ 20 mg/L, AUC 144,3 mg·sa/L, C(10) 5 mg/L; t½ yine 5 sa ve durum satırı yine \"başlangıçtaki ilacın %25 kadarı vücutta kalır\" der. V = 100 L'de C₀ 5 mg/L'ye, AUC 36,07'ye düşer, CL 13,86 L/sa'e çıkar.",
+          "İlk durumda başlangıç derişimi 10 mg/L, 10. saatte 2,5 mg/L. İkinci durumda aynı iki değer 20 ve 5 mg/L. İki eğri de 5 saatte yarılanıyor. Geçen iki yarı ömrün sonunda başlangıcın %25’i kalıyor. Alan ise 72,13’ten yaklaşık 144,3 mg·sa/L’ye çıkıyor. Son denemede hacmi 100 L yaptığında ve başlangıç miktarını eski değerine döndürdüğünde ilk derişim 5 mg/L, alan 36,07 mg·sa/L oluyor.",
         explain:
           "t½ = ln 2·V/CL içinde doz yoktur; doz yalnız eğriyi ölçekler, AUC = D/CL de dozla doğru orantılıdır. Kaydırıcıda t½'yi sabit tutup V'yi büyütünce sayfa k'yi sabit bırakır, bu yüzden CL = kV iki katına çıkar ve AUC yarıya iner. Ölçülen ile kuram arasındaki fark %0,0001'in altındadır: RK4 adımı (0,01 sa) bu model için çok küçüktür.",
       },
@@ -110,9 +122,9 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
   },
   wow: [
     {
-      title: "Bir sonraki yarılanma neredeyse dörtte bir",
+      title: "Tam ortada neden on iki kalmadı?",
       body:
-        "Sayfanın doyan İlaç A'sında derişim 20 mg/L'den 10 mg/L'ye 6,386 saatte iner; altıncı yarılanma (0,625'ten 0,3125 mg/L'ye) yalnız 1,543 saat sürer. Birinci derece atılımda bu iki sayı eşit olurdu. Alkol gerçek hayattaki bilinen örnektir: olağan derişimlerde alkol dehidrogenaz doyar ve kandan yaklaşık sabit hızla temizlenir.",
+        "16 ile 8’in aritmetik ortalaması 12. Oysa yarı ömrün yarısı geçtiğinde kalan miktar yaklaşık 11,31. İki yarım sürede de aynı oranın kalması gerekiyor. Bu oran kendisiyle çarpıldığında 1/2 veren 1/√2 sayısıdır. Kesikli doğruyla eğri arasındaki küçük aralık bu iki hesabın farkı.",
     },
     {
       title: "23 litrelik kap, 240 litrelik görünür hacim",
@@ -128,7 +140,7 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
   worked: {
     title: "Tekrarlı dozda birikim çarpanı ve kararlı düzey",
     prompt:
-      "Uydurma İlaç A tek bölmeli modele uyuyor: t½ = 5 sa, V = 50 L. Her 6 saatte bir damardan 300 mg veriliyor (öğretim örneği; doz önerisi değildir). k, CL, birikim çarpanı R, kararlı durumdaki tepe ve dip derişimleri, ortalama derişim ve tepenin kararlı tepenin %90'ını ilk geçtiği doz numarası nedir?",
+      "Kurgusal İlaç A için tek bölmeli öğretim modelinde t½ = 5 saat ve V = 50 L. Model her 6 saatte bir aynı 300 mg’lık ani girişi yineliyor. Bu yapay verilerle k, CL ve birikim çarpanı R’yi hesapla. Kararlı durumdaki tepe, dip ve ortalama derişimleri bul. Kaçıncı girişte tepe ilk kez kararlı tepenin %90’ını aşar? Bu sayılar yalnız matematik alıştırmasına aittir.",
     steps: [
       "Hız sabiti ve klerens: k = ln 2/t½ = 0,6931/5 sa = 0,1386 1/sa; CL = kV = 0,1386 1/sa × 50 L = 6,931 L/sa.",
       "Bir aralıkta kalan kesir: kτ = 0,1386 × 6 = 0,8318, r = e<sup>−0,8318</sup> = 0,4353. Birikim çarpanı R = 1/(1 − 0,4353) = 1,771. Tek dozun tepesi D/V = 300 mg / 50 L = 6 mg/L.",
@@ -257,9 +269,9 @@ window.ACELYA_DIGEST["farmakokinetik"] = {
       note: "Kurumun yayımladığı kılavuz. Bir modelin varsayımlarının, parametrelerinin ve doğrulama sonuçlarının nasıl belgelenmesini istediğini gösterir (İngilizce).",
     },
     {
-      title: "Pharmacokinetics (Wikipedia)",
-      url: "https://en.wikipedia.org/wiki/Pharmacokinetics",
-      note: "Sözcüğün kökeni (pharmakon, kinetikos), bölme modelleri ve doğrusal olmayan farmakokinetikte Michaelis–Menten kinetiği.",
+      title: "NCBI Bookshelf · Birinci ve sıfırıncı derece kinetik",
+      url: "https://www.ncbi.nlm.nih.gov/sites/books/NBK499866/",
+      note: "Sabit oranda ve sabit miktarda azalmanın farkı ile birinci derece modelde sabit yarı ömür.",
     },
     {
       title: "Physiologically based pharmacokinetic modelling (Wikipedia)",

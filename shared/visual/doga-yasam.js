@@ -278,61 +278,78 @@
   );
   add(
     "dna-replikasyon",
-    "Eski zincir nereye gider?",
-    "Başlangıçta işaretlediğin zincirlerin ayrılmasını izle. Yeni çiftlerin her birinde başlangıçtaki hangi iz bulunuyor?",
+    "Bir işaret eksilince hangi iplik kaybolur?",
+    "Eski ipliklere konan işaretleri izle. Üstteki iplikte baklava, alttakinde seçimine göre halka var. Turkuaz parçalar sonradan oluşan eşleri gösteriyor.",
     [
-      [
-        "İki eski zinciri seç",
-        "Mercan ve mavi iplikler başlangıçtaki iki zincirdir. Çizim, sarmalı açılmış bir merdiven gibi gösterir.",
-      ],
-      [
-        "Ayrılan halkayı izle",
-        "Açılma sınırı ilerlerken eski zincirler birbirinden uzaklaşır. Her eski zincirin karşısında yeni bir eş belirir.",
-      ],
-      [
-        "Yavruları karşılaştır",
-        "İki yeni çiftin her birinde bir eski ve bir yeni zincir bulunur. Yarı korunumlu kopyalamanın izlenebilir sonucu budur.",
-      ],
+      ["Başlangıcı dondur", "Sarmalı daha kolay izlemek için düz bir merdiven gibi açıyoruz. İki uzun kenarın her birinde hangi işaretleri görüyorsun?"],
+      ["Bir basamağı izle", "Kesikli çizginin solunda aynı hizaya bak. İki yeni merdiven oluşuyor. Her birinde turkuaz kenarın karşısına hangi eski iplik geliyor?"],
+      ["İz mi, iplik mi?", "İki çiftin de eski ipliklerini soldan sağa izle. İşaret sayısını azaltınca alt çifte ne oldu? İki denemede de kaç yeni iplik oluştu?"],
     ],
     (p, t) => {
-      const front = 80 + 650 * t;
-      for (const [s, c] of [
-        [-1, red],
-        [1, p.choice ? faint : sky],
-      ]) {
-        const yp = (x) => 194 + s * (15 + 57 * phase(front, x - 22, x + 65));
-        p.trace((x) => [x, yp(x)], 74, 728, c, 5);
-        for (const i of seq(26)) {
-          const x = 82 + i * 25,
-            k = phase(front, x - 17, x + 34),
-            y = yp(x);
-          p.line(x, y, x, y - s * 12, c, 3);
-          if (k > 0.15) {
-            p.line(x, y - s * 13, x, y - s * (13 + 12 * k), sea, 3);
-            p.line(x - 9, y - s * (15 + 12 * k), x + 9, y - s * (15 + 12 * k), sea, 3);
-          }
+      const left = 55, span = 690, n = 32, center = 197;
+      const original = [red, p.choice ? faint : sky];
+      const front = mix(-.13,1.16,phase(t,.15,1));
+      const twist = 1-smooth(phase(t,0,.19));
+      const turn = u => tau * (u * 3.5 - .5*t);
+      const spread = u => smooth(phase(front-u,-.11,.11));
+      const pair = u => smooth(phase(front-u,.06,.16));
+      const X = u => left+span*u;
+      const position = (u,side) => {
+        const half = mix(19+76*spread(u),48*Math.cos(turn(u)),twist);
+        return center + side*half;
+      };
+      const ribbon = (x,y,kind) => {
+        if (kind===0) p.path([[x,y-9],[x+9,y],[x,y+9],[x-9,y],[x,y-9]],white,2.5,red);
+        else if (!p.choice) p.dot(x,y,7,deep,sky,4);
+      };
+      p.box(0,0,800,400,"#091d29",null,0);
+      p.text(42,34,t<.19 ? "Başlangıçtaki iki iplik" : "Kopyalanan bölümü izle",23,white,"left");
+      p.text(758,34,p.choice ? "Tek iplik izli" : "İki iplik izli",22,sun,"right");
+      for (const j of seq(n+1)) {
+        const u=j/n, x=X(u);
+        if (spread(u)<.015) p.line(x,position(u,-1),x,position(u,1),dim,4);
+        if (pair(u)>0) for (const side of [-1,1]) {
+          const y=position(u,side), z=y-side*37;
+          p.line(x,y,x,y-side*18,stone,4);
+          p.line(x,z,x,z+side*18*pair(u),sea,4);
         }
       }
-      p.line(188, 333, 212, 333, red, 4);
-      p.line(188, 340, 212, 340, p.choice ? faint : sky, 4);
-      p.text(226, 335, p.choice ? "Üst zincirde iz" : "Başlangıçtaki zincirler", 19, white, "left");
-      p.line(456, 335, 481, 335, sea, 4);
-      p.text(492, 335, "Yeni eşler", 19, white, "left");
+      for (const side of [-1,1]) {
+        const end = phase(front,.16,1.16);
+        if (end>0) p.trace(u => [X(u),position(u,side)-side*37],0,end,sea,6,64);
+      }
+      // Derinliğe göre önce arkadaki şeridi çiz. İşaretler kendi ipliklerinden ayrılmaz.
+      for (const shadow of [true,false]) for (const k of seq(128)) {
+        const u=k/128, v=(k+1)/128, d=twist*Math.sin(turn((u+v)/2));
+        for (const side of d>0 ? [-1,1] : [1,-1]) {
+          const a=position(u,side), b=position(v,side);
+          if (shadow) p.line(X(u),a,X(v),b,"#091d29",11+2*d*side);
+          else p.line(X(u),a,X(v),b,original[side<0 ? 0 : 1],7+2*d*side);
+        }
+      }
+      for (const j of [2,9,16,23,30]) {
+        const u=j/n;
+        for (const side of [-1,1]) ribbon(X(u),position(u,side),side<0 ? 0 : 1);
+      }
+      if (front>0 && front<1) {
+        p.dash(X(front),68,X(front),317,sun);
+        p.dot(X(front),68,5,sun);
+        p.dot(X(front),317,5,sun);
+      }
+      ribbon(50,354,0);
+      p.text(72,355,"Eski üst",21,red,"left");
+      if (p.choice) p.line(250,355,278,355,faint,6);
+      else ribbon(264,354,1);
+      p.text(289,355,p.choice ? "Eski alt · izsiz" : "Eski alt",21,original[1],"left");
+      p.line(576,355,605,355,sea,6);
+      p.text(620,355,"Yeni eş",21,sea,"left");
     },
     {
       label: "Eski zincirlerdeki izleyici",
       options: ["İkisi de renkli", "Yalnız üst zincir izli"],
-      captions: [
-        null,
-        [
-          "Yalnızca üstteki eski zincir renkli bir iz taşır. Alt zincir de başlangıçta vardır.",
-          "Açılma boyunca iki eski zincirin karşısında birer yeni eş belirir.",
-          "Tek eski zincir işaretlenirse iki yeni çiftten yalnız biri izi taşır. Her iki çift yine bir eski ve bir yeni zincir içerir.",
-        ],
-      ],
       results: [
-        "Her yeni çiftte başlangıçtan gelen renkli bir zincir görülür.",
-        "Tek eski zincir işaretlenirse iki yeni çiftten yalnız biri izi taşır. Her iki çift yine bir eski ve bir yeni zincir içerir.",
+        "Baklava üstteki, halka alttaki çifte geçti. İki çiftte de birer eski iplik ve birer yeni eş var. İşaretleri taşıyan eski iplikler birbirinden ayrıldı.",
+        "Yalnız üst çiftte baklava var. Alttaki çiftin gri ipliğini başa kadar izle. İşaretsiz olsa da başlangıçtan geliyor. İki çift de birer eski iplik taşıyor.",
       ],
     },
   );
@@ -811,79 +828,74 @@
   );
   add(
     "hucre-biyolojisi",
-    "Aynı hacmi bölünce alan nasıl değişir?",
-    "Toplam hacmi korurken dış ortamla temas eden yüzeyi artırmanın geometrisini izle.",
+    "Bir aralığın iki yüzü",
+    "Küpü boyadığını düşün. İlk anda boyayabildiğin yüzler mavi. Parçaları ayırınca açılan yüzler altın rengi. Birbirine bakan iki yüzün ikisini de görebiliyor musun?",
     [
-      ["Küpü ölç", "Bir kenarı iki birim olan bir küpün hacmi sekiz, yüzey alanı yirmi dört birimkaredir."],
-      [
-        "Parçaları ayır",
-        "Kenarları bir birim olan sekiz küp aralandıkça önceden içeride kalan yüzeyler dışarı açılır.",
-      ],
-      [
-        "Alanı yeniden say",
-        "Parçaların toplam hacmi yine sekizdir. Tam ayrıldıklarında toplam yüzey alanı kırk sekize çıkar. Bu geometri madde alışverişine katkı yapar.",
-      ],
+      ["Hacmi sakla", "Başta tek bir küpün kenarı iki birim. Her dış yüzde dört birimkare say. Altı yüzün toplamını sağa yazdık."],
+      ["Bir katmanı aç", "İki parçayı ayırdığında gördüğün dört kareye karşı tarafta bir dört kare daha ekleniyor. Arayı genişletince alan bir kez daha artar mı?"],
+      ["Paydayı denetle", "Altın kareleri başlangıçtaki mavi yüzlere ekle. Hacim hâlâ sekiz birimküp. Her birim hacme düşen dış yüzey ne kadar arttı?"],
     ],
     (p, t) => {
-      const k = smooth(t),
-        unit = 48,
-        dx = 26,
-        dy = -15;
-      for (const z of [1, 0])
-        for (const y of [0, 1])
-          for (const x of [0, 1]) {
-            const X = 285 + (unit + 64 * k) * x + (dx + (p.choice ? 0 : 41) * k) * z,
-              Y = 137 + (unit + (p.choice ? 0 : 32) * k) * y + (dy - (p.choice ? 0 : 27) * k) * z;
-            p.path(
-              [
-                [X, Y],
-                [X + dx, Y + dy],
-                [X + dx + unit, Y + dy],
-                [X + unit, Y],
-              ],
-              dim,
-              1,
-              "#498d94",
-            );
-            p.path(
-              [
-                [X + unit, Y],
-                [X + dx + unit, Y + dy],
-                [X + dx + unit, Y + dy + unit],
-                [X + unit, Y + unit],
-              ],
-              dim,
-              1,
-              water,
-            );
-            p.box(X, Y, unit, unit, "#3a737b", dim, 0);
-          }
-      p.text(181, 103, "Başlangıç", 18, faint);
-      p.text(181, 132, "6 × 2² = 24", 19, sun);
-      p.text(631, 212, "Ayrıldığında", 18, faint);
-      p.text(631, 241, p.choice ? "2 × 16 = 32" : "8 × 6 × 1² = 48", 19, sea);
-      p.text(
-        400,
-        335,
-        p.choice ? "Toplam hacim 2 × (1 × 2 × 2) = 8 birim³" : "Toplam hacim 2³ = 8 × 1³ = 8 birim³",
-        21,
-      );
-      p.text(400, 363, p.choice ? "Alan / hacim 3 → 4 birim⁻¹" : "Alan / hacim 3 → 6 birim⁻¹", 18, faint);
+      const gap = [
+        smooth(phase(t,.12,p.choice ? .81 : .32)),
+        p.choice ? 0 : smooth(phase(t,.38,.63)),
+        p.choice ? 0 : smooth(phase(t,.69,.96)),
+      ];
+      const opened = gap.filter(g=>g>0).length;
+      const area = 24+8*opened;
+      const angle = .39+.56*t, height = .43+.15*Math.sin(t*Math.PI);
+      const cs=Math.cos(angle), sn=Math.sin(angle), sh=Math.sin(height), ch=Math.cos(height);
+      const project = ([x,z,y]) => [
+        222 + 59*(cs*x-sn*z),
+        201 + 59*(sh*(sn*x+cs*z)-ch*y),
+      ];
+      const blocks = [];
+      // Aralıktaki iki yüzeyden yalnız biri kameraya bakar. İkisi de alana katılır.
+      for (const x of [-1,1]) for (const z of [-1,1]) for (const y of [-1,1]) {
+        const signs = [x,z,y];
+        const pos = signs.map((v,i)=>v*(.5+.45*gap[i]));
+        const depth = ch*(sn*pos[0]+cs*pos[1])+sh*pos[2];
+        blocks.push({pos,signs,depth});
+      }
+      p.box(0,0,800,400,"#0a1e2a",null,0);
+      p.text(220,29,"Hacim   ·   8 birimküp",22,white);
+      p.text(612,29,"Dış yüzey   ·   birimkare",21,white);
+      const square = [[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]];
+      for (const {pos,signs} of blocks.sort((a,b)=>a.depth-b.depth)) {
+        for (const axis of [0,1,2]) {
+          if (signs[axis]<0 && !gap[axis]) continue;
+          const points=square.map(([u,v])=>{
+            const q=pos.slice();
+            q[axis]+=.5;
+            q[(axis+1)%3]+=u*.5;
+            q[(axis+2)%3]+=v*.5;
+            return project(q);
+          });
+          const openedFace = signs[axis]<0;
+          p.path(points,"#0e2330",2,openedFace ? ["#d89646","#edb850",sun][axis] : ["#5585ae","#386c97","#96c9ed"][axis]);
+        }
+      }
+      p.text(465,85,"Başlangıç",22,sky,"left");
+      p.text(746,85,"24",25,sky,"right");
+      for (const i of seq(3)) {
+        const y=143+57*i, color=gap[i]>0 ? sun : dim;
+        p.text(465,y,(i+1)+". aralık",21,gap[i]>0 ? white : faint,"left");
+        for (const j of seq(2)) for (const k of seq(4))
+          p.box(574+j*57+(k%2)*17+(j-.5)*gap[i]*13,y-16+Math.floor(k/2)*17,15,15,color,null,2);
+        p.text(746,y,i<opened ? "+ 8" : "—",23,color,"right");
+      }
+      p.line(465,289,746,289,dim);
+      p.text(465,321,"Toplam",22,white,"left");
+      p.text(746,321,area,29,sea,"right");
+      p.text(222,370,2**opened+" parça",22,white);
+      p.text(605,370,area+" / 8 = "+area/8+" birim⁻¹",22,sea);
     },
     {
       label: "Parçaların ayrılma biçimi",
       options: ["Sekiz küp", "İki dikdörtgen prizma"],
       results: [
-        "Sekiz ayrı birim küpün toplam dış yüzeyi 48 birimkare, toplam hacmi 8 birimküptür.",
-        "Yalnız bir yönde iki parçaya ayrılan küpün dış yüzeyi 32 birimkaredir. Tek kesim 4 birimkarelik iki yeni yüz açar.",
-      ],
-      captions: [
-        null,
-        [
-          "Kenarları iki birim olan küpün içindeki birim hücreleri izle. Dış alanı 24 birimkaredir.",
-          "Yalnız iki karşılıklı katman birbirinden uzaklaşır. Yan yana kalan hücrelerin ortak yüzleri içte kalır.",
-          "Yalnız bir yönde iki parçaya ayrılan küpün dış yüzeyi 32 birimkaredir. Tek kesim 4 birimkarelik iki yeni yüz açar.",
-        ],
+        "Üç yönde açılan aralıklardan her biri sekiz birimkare ekledi. Toplam alan 24’ten 48’e çıktı. Hacim değişmediği için alanın hacme oranı iki katına çıktı.",
+        "İki prizmanın birbirine bakan iki yüzü var. Her biri dört birimkare. Dış alan 24 + 8 = 32 birimkareye çıktı. Arayı açmaya devam etmek yeni bir yüz ortaya çıkarmadı.",
       ],
     },
   );
@@ -936,43 +948,77 @@
   );
   add(
     "mitoz-mayoz",
-    "İlk ayrılıkta ne ayrılır?",
-    "İki homolog kromozomun renklerini koru ve hücrenin iki kutbuna hangi parçaların ulaştığını karşılaştır.",
+    "Aynı sayıda çubuk, farklı yol arkadaşları",
+    "Tek bir homolog çifte bakıyorsun. Her kromozomun iki kardeş kromatiti var. Altın halkalar kardeşlerin birleştiği yerleri gösteriyor. Halkaları izlersen hangi iki çubuğun birlikte gideceğini anlayabilir misin?",
     [
-      [
-        "Kopyaları tanı",
-        "Her renk bir homologu gösterir. Aynı renkte yan yana duran iki çubuk kardeş kromatitleri temsil eder.",
-      ],
-      [
-        "Kutuplara bak",
-        "Mitozda kardeşler ayrılır. Mayoz I seçildiğinde aynı rengin iki kardeşi birlikte bir kutba gider.",
-      ],
-      [
-        "Renkleri yeniden say",
-        "Mitoz sonunda iki kutupta da iki renk vardır. Mayoz I sonunda kutup başına bir renk ve hâlâ bir arada duran iki kardeş düşer.",
-      ],
+      ["Aynı renkten iki kardeş", "Mercan rengi kromozomda birer çizgi, mavi kromozomda ikişer çizgi var. Renkler ve çizgiler kökeni gösteriyor. Bu örnekte parça değişimi yok."],
+      ["İplikleri takip et", "Hücrenin solundan gelen ince ipliklere bak. İki farklı renge mi bağlanıyorlar, aynı renkteki iki kardeşe mi?"],
+      ["Bir kutba yaklaş", "Solda toplanan iki çubuğu say. Kaç renk, kaç halka var? Öteki kutupta hangi işaretlerin bulunması gerektiğini söyle."],
     ],
-    (p, t) => {
-      p.ellipse(400, 179, 323, 116, deep, faint);
-      const k = smooth(t);
-      [0, 1].forEach((h) =>
-        [0, 1].forEach((s) => {
-          const init = 360 + h * 70 + s * 14,
-            side = p.choice ? h : s,
-            X = mix(init, side ? 556 + (p.choice ? s : h) * 17 : 226 + (p.choice ? s : h) * 17, k);
-          p.line(X - 7, 150, X + 3, 177, h ? sky : red, 9);
-          p.line(X + 3, 177, X - 6, 207, h ? sky : red, 9);
-          p.dash(side ? 690 : 109, 178, X, 178, dim);
-        }),
-      );
-      p.text(400, 332, p.choice ? "Mayoz I • homologlar ayrılır" : "Mitoz • kardeş kromatitler ayrılır", 22);
+    (p,t) => {
+      const move=smooth(phase(t,.34,.87)), join=smooth(phase(t,.06,.30));
+      const drawIn=smooth(phase(t,.73,1));
+      const first=Boolean(p.choice);
+      const outline=seq(161).map(i=>{
+        const a=tau*i/160, x=Math.cos(a);
+        return [400+335*x,184+124*Math.sin(a)*(1-.58*drawIn*Math.exp(-15*x*x))];
+      });
+      p.box(0,0,800,400,"#091e2a",null,0);
+      p.path(outline,"#7fabb5",3,"#102e3c");
+      p.text(400,28,first ? "Mayoz I   ·   tek homolog çift" : "Mitoz   ·   tek homolog çift",23,white);
+      p.dash(400,65,400,304,dim);
+      for (const side of [-1,1]) {
+        const pole=400+side*286;
+        for (const i of seq(12)) {
+          const a=tau*i/12;
+          p.line(pole,184,pole+22*Math.sin(a),184+22*Math.cos(a),sky,1.5);
+        }
+        p.glow(pole,184,11,sky);
+      }
+      const bodies=[];
+      for (const homolog of [-1,1]) for (const sister of [-1,1]) {
+        const side=first ? homolog : sister;
+        const x=mix(first ? 400+homolog*45+sister*9 : 400+sister*7,400+side*189+(first ? sister*9 : 0),move);
+        const y=first ? 184 : 184+homolog*49;
+        const pole=400+side*286;
+        const color=homolog<0 ? red : sky;
+        const bend=first ? 13*sister : mix(15*sister,-31*side,move);
+        for (const k of [-1,1]) p.trace(v=>[mix(pole,x,v),mix(184,y,v)+k*22*Math.sin(Math.PI*v)],0,join,"#739397",2,22);
+        bodies.push({x,y,bend,color,homolog,sister});
+      }
+      for (const {x,y,bend,color,homolog} of bodies) {
+        for (const k of [-1,1]) {
+          const arm=u=>[x+bend*smooth(u),y+k*36*u];
+          p.trace(arm,0,1,"#081924",15,16);
+          p.trace(arm,0,1,color,11,16);
+          for (const u of homolog<0 ? [.72] : [.60,.84]) {
+            const [X,Y]=arm(u);
+            p.line(X-5,Y,X+5,Y,deep,3);
+          }
+        }
+      }
+      for (const {x,y,sister} of bodies) {
+        if (first || move===0) {
+          if (sister>0) {
+            const offset=first ? 9 : 7;
+            p.line(x-2*offset,y,x,y,sun,6);
+            p.dot(x-offset,y,9,deep,sun,4);
+          }
+        } else p.dot(x,y,7,deep,sun,3);
+      }
+      for (const [side,caption] of [[-1,"Sol kutup"],[1,"Sağ kutup"]]) {
+        const X=400+side*187;
+        p.text(X,334,caption,21,faint);
+        const count=first ? 1 : 2;
+        p.text(X,368,move===1 ? count+" renk   ·   "+count+" halka" : move>0 ? "Kaç halka geliyor?" : "İplikleri izle",23,move===1 ? sun : white);
+      }
     },
     {
       label: "Bölünme",
       options: ["Mitoz", "Mayoz I"],
       results: [
-        "Her renkten kardeş kromatitler ayrı kutuplara çekilir. İki kutbun her birine iki renkten de birer kromatit gider.",
-        "Homologlar ayrı kutuplara çekilir. Her kutupta tek renk görülür ve aynı renkteki iki kardeş kromatit birlikte kalır.",
+        "Kardeşler ayrıldı. Her kutba biri mercan rengi, öteki mavi iki çubuk ulaştı. Artık her çubuk başlı başına bir kromozom. Bir kutupta iki halka sayıyorsun.",
+        "Her kutba aynı renkten iki kardeş birlikte ulaştı. İki çubuğu tek halka bağlıyor. Bir kutupta hâlâ iki kromatitli tek bir kromozom var. Kardeşler ikinci bölünmede ayrılacak.",
       ],
     },
   );

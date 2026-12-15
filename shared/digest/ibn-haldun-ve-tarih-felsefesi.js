@@ -1,7 +1,19 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
+  "moments": {
+    "Dört tahsilat": {
+      "at": 735,
+      "question": "Üçüncü geminin gümrükten geçtiğini hangi iki iz birlikte gösteriyor?",
+      "description": "İskele sütununda eşkenar dörtgen, yanında tahsilat damgası var. Üç giriş ile üç ödeme eşleşti. Kare işaretli dördüncü gemi henüz açıkta."
+    },
+    "İki tahsilat, iki muafiyet": {
+      "at": 735,
+      "question": "İskele sayacı üçe çıktı. Kasanın sayacı neden ikide kaldı?",
+      "description": "Üçüncü satır boş kalmadı. Eşkenar dörtgenin yanında muafiyet damgası var. Girişi sayıyoruz, ödeme eklemiyoruz."
+    }
+  },
   "slug": "ibn-haldun-ve-tarih-felsefesi",
-  "predict": "Dört geminin giriş kaydına karşılık defterde kaç tahsilat izi bulacaksın?",
+  "predict": "Üçüncü yelkendeki eşkenar dörtgen iskele sütununa geçtiğinde karşısına hangi damga gelecek? Gün bittiğinde kaç ödeme sayacaksın?",
   "transfer": {
     "prompt": "Bir kıtlığın ardından iki kentten biri ortak ambar kuruyor, ötekinde mahalleler ayrı hareket ediyor. Asabiyetin etkisini sınamak için hangi eski kayıtlara bakarsın?",
     "answer": "Kıtlıktan önceki ortak işlere kimlerin katıldığını gösteren kayıtları ararsın. Ambarı kuran mahalleler önceden de dayanışma içindeyse savın güçlenir. Kentlerin tahıl stokları arasındaki fark da sonucu açıklayabilir."
@@ -10,43 +22,44 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Bir hanedan, bir kurum ve bir uygarlık aynı tarihsel birim midir? İbn Haldun, Vico, Hegel, Spengler ve Toynbee ile açıklama ölçeğini değiştir.",
-  "hook": "İki liman şehri benzer bir ticaret kaybı yaşıyor. Biri yönetimini değiştiriyor, diğeri ortak kurumlarını koruyor. Bu ayrım için hangi kanıtı ararsın?",
-  "bigIdea": "Tarihsel bir örüntünün neyi açıklayabildiği, seçilen inceleme birimine ve karşı örneklerin nasıl ele alındığına bağlıdır.",
+  "tagline": "Gemi sayısıyla tahsilat sayısını ayrı tut. Bir liman haberini İbn Haldun’un sorularıyla incele, sonra şehirden uygarlığa geçerken kanıtının ne kadarını taşıyabildiğini sına.",
+  "hook": "Dün dört makbuz kesilmiş, bugün iki. Limana gelen gemi sayısı yarıya mı düştü? Gemilerin yelkenindeki işaretleri iki defterde de ara.",
+  "bigIdea": "Bir kaydın hangi olay üzerine tutulduğunu öğren. İskeleye yanaşan her gemiden vergi alınmayabilir. İbn Haldun’un haberleri toplumsal koşullar içinde sınama düşüncesini, aynı günü iki kurumun kayıtlarından yeniden kurarak dene.",
   "story": [
-    "İbn Haldun, 14. yüzyılda yazdığı Mukaddime’de haberlerin nasıl sınanabileceğini ve toplumların kuruluş koşullarını tartıştı. Asabiyet ortak eylemi mümkün kılan dayanışmaya işaret eder. Vico’nun Yeni Bilim’inin 1725, 1730 ve 1744 baskıları, insan yapımı kurumları dil, hukuk ve mitler üzerinden araştıran bir program geliştirir.",
-    "Hegel’in ölümünden sonra yayımlanan tarih felsefesi dersleri, özgürlük bilincinin tarihsel kurumlarla ilişkisini ele alır. Spengler Batı’nın Çöküşü’nde (1918 ve 1922) yüksek kültürlerin biçimlerini karşılaştırdı. Toynbee 1934’te yayımlanmaya başlayan Bir Tarih İncelemesi’nde, uygarlıkların karşılaştıkları güçlükleri ve verdikleri yanıtları birlikte değerlendirdi. Bu geniş çerçeveler seçim ve ölçek yanlılığına açıktır."
+    "Bir liman kâtibinin önünde aynı güne ait iki defter var. Birine her gelişte yelkendeki işareti çiziyor. Ötekine tahsilatı ya da muafiyeti kaydediyor. Akşam bir tüccar iki makbuz sayıp “Bu liman artık iş yapmıyor” diye yola çıkıyor. Kâtip pencereyi açıp ona iskeledeki dört gemiyi gösterebilir. İki yüz yıl sonra aynı haberi okuyan biri neye bakabilir?",
+    "Bu liman kurmaca. Onu İbn Haldun’un <em>Mukaddime</em>’de sorduğu türden bir soruyu denemek için kurduk. Anlatılan olay, o toplumda işlerin nasıl yürüdüğüyle bağdaşıyor mu? Vergi düzenini bilmeden iki makbuzu iki gemi diye okursan doğru saydığın kâğıtlardan yanlış bir haber üretebilirsin. Tarihçinin bir işi de bu bağlantıyı sınamaktır.",
+    "Şimdi pencereyi biraz daha aç. Tahsilatı yapan topluluk değişse ama defter aynı biçimde tutulsa neyi değişmiş sayarsın? Bir yönetici grubunun tarihini, bir kurumun tarihini ve bütün bir şehrin tarihini aynı tarihten başlatıp bitirmek zorunda mısın? Vico’dan Toynbee’ye uzanan tartışmada inceleme birimini her değiştirdiğinde kanıtını yeniden tart."
   ],
   "core": [
     {
-      "heading": "İbn Haldun ve asabiyet",
-      "body": "Bir siyasal birliğin ortaya çıkması ve devamı, ortak eylemi taşıyan bağların gücüyle birlikte incelenebilir. Hanedanı kuran koalisyon, yerleşik yönetimde gelir, iş bölümü ve askerî örgütlenme değiştikçe yeni ilişkilere dayanabilir. Asabiyet bir dayanışma ve güç ilişkisi olarak iş görür."
+      "heading": "Dayanışmanın izini nerede ararsın?",
+      "body": "İbn Haldun’un <strong>asabiyet</strong> kavramı, bir grubun birlikte davranmasını sağlayan bağları anlamaya yardım eder. Fırtına sonrası aynı mahalleler rıhtımı birlikte onarıyor. Bu dayanışma fırtınadan önce de var mıydı? Eski ortaklık kayıtlarına, kimin kime kefil olduğuna ve onarımın giderini kimin üstlendiğine bak. Yalnızca yeni rıhtımı görüp bu bağların güçlü olduğuna karar verirsen açıklamak istediğin sonucu kanıt olarak kullanmış olursun."
     },
     {
-      "heading": "Vico ve insan yapımı dünya",
-      "body": "İnsanların kurduğu düzenler, onları oluşturan dil, hukuk ve eylem izleri üzerinden bilinebilir. Liman düzenindeki anlaşmaları ve kullanılan adları birlikte okumak, kurumun ne zaman ve nasıl anlam kazandığını gösterebilir."
+      "heading": "Vico ile bir kelimenin peşine düş",
+      "body": "Bir anlaşmadaki “yabancı gemi” sözü bir dönem başka bir limana, başka bir dönem başka bir hükümdara bağlı gemiyi anlatabilir. Vico’nun insan eliyle kurulmuş dünyayı araştırma düşüncesi, sözcükleri kurallarla ve kurumlarla birlikte okumaya çağırır. Adı aynı kalan bir kategorinin kapsamı değişmiş olabilir."
     },
     {
-      "heading": "Hegel ve özgürlük kurumları",
-      "body": "Tarih, özgürlüğün hangi kurumlarla anlaşılır ve uygulanabilir hâle geldiği bakımından yorumlanabilir. İki şehirden birinde haklar yalnız ilke olarak anılıyor, diğerinde kullanılabiliyor olabilir. Kurumlar bu farkın görülebileceği düzeydir."
+      "heading": "Hegel ile tanınan hakkı ve kullanımını ayır",
+      "body": "Her kaptan liman vergisine itiraz edebilir. Kuralı okudun. Başvuruların yalnız büyük tüccarlardan geldiğini öğrendiğinde ne sorarsın? Hegel’in özgürlük ve kurumlar ilişkisine açılan sorulardan biri, tanınmış bir hakkın hangi toplumsal düzen içinde kullanılabilir hâle geldiğidir."
     },
     {
-      "heading": "Spengler ve kültür biçimleri",
-      "body": "Spengler ayrı kültürlerin sanat, siyaset ve düşünce biçimlerini yaşam evreleri analojisiyle karşılaştırdı. Bir limanın anıtları ile yönetim örgütünü bir gelişim biçiminin öğeleri olarak okumak, benzer biçimler arayan bir yorumdur."
+      "heading": "Spengler ile benzer biçimleri karşılaştır",
+      "body": "İki kentte anıtların yapımı durmuş, liman binaları aynı dönemde genişlemiş. Spengler’in kültürlerin gelişiminde benzer evreler arayan yaklaşımıyla bu örüntüyü karşılaştırabilirsin. Şimdi anıt yapımı sürerken limanı büyüyen bir üçüncü kent ekle. Hangi benzerlik hâlâ açıklama gerektiriyor?"
     },
     {
-      "heading": "Toynbee ve meydan okuma–yanıt",
-      "body": "Benzer güçlüklerle karşılaşan toplumlar farklı örgütlenme ve yanıtlar geliştirebilir. İki limanda ticaret azalması ortak koşul olabilir. Birinin karayolu bağlantısı kurması, diğerinin işi olduğu gibi sürdürmesi ayrı yanıtlar olarak araştırılır."
+      "heading": "Toynbee ile aynı baskıya iki yanıt ara",
+      "body": "Bir ticaret yolu kesilince iki kentten biri kara bağlantısını güçlendiriyor, diğeri gemi onarımına yöneliyor. Toynbee’nin meydan okuma ve yanıt ilişkisini düşün. Kentlerin daha sonra büyüyüp büyümediğini öğrenmeden önce hangi kaydı, hangi tarih aralığını ve hangi güçlüğü karşılaştıracağını belirle."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "İbn Haldun ve asabiyet",
-        "predict": "Bir koalisyonun dağılması otomatik olarak devletin sonu mudur?",
-        "do": "Argüman haritasında “İbn Haldun ve asabiyet” seç. Gerekçeden dayanışma ve idari yapı için ayrı gözlemler türet.",
-        "observe": "Koalisyon değişebilirken kayıt ve gelir düzeni sürebilir.",
-        "explain": "Mekanizmanın açıklayıcı olup olmadığını aynı baskıya maruz başka örneklerle sınamak gerekir."
+        "predict": "Bir hanedan değişince kayıtları tutan kişilerin de değiştiğini varsayabilir misin?",
+        "do": "İbn Haldun’un savını aç. Yeni yönetimin ilk yılında tutulan gümrük kayıtlarını önceki yılla karşılaştır. Görevli adlarıyla ortak kefillerin adlarını ayrı ayrı izle.",
+        "observe": "Kâtiplerin adları aynı kalabilir. Aynı dönemde belirli mahallelerden gelen kefillerin yerini başka bir grup almış olabilir.",
+        "explain": "Bir belgenin biçimi uzun süre değişmeden kalabilir. Ortak hareket edenlerin kimler olduğunu görmek için kişileri birbirine bağlayan kayıtlara bakmalısın."
       },
       {
         "title": "Hegel ve özgürlük kurumları",
@@ -57,12 +70,13 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
       },
       {
         "title": "Toynbee ve meydan okuma–yanıt",
-        "predict": "Hangi olayın bir baskı oluşturduğunu başarıyı öğrenmeden belirleyebilir misin?",
-        "do": "Argüman haritasında “Toynbee ve meydan okuma–yanıt” seç. İki şehir için sonuçtan önce yazılmış birer ölçüt öner.",
-        "observe": "Ticaret hacminde düşüş ve karar kayıtları ayrı tarihlenebilir.",
-        "explain": "Zaman sırası, sadece sonuçla uyumlu örnek seçme yanlılığını azaltır."
+        "predict": "Limanın gelirinde düşüş olduğunu yalnız tahsilat sayısından anlayabilir misin?",
+        "do": "İki gemiyi muaf tut. Sonra dört tahsilat durumuna dön. Bir tüccarın “Ticaret azaldı” sözünü sınamak için hangi ek kayıtlara başvuracağını yaz.",
+        "observe": "İki durumda da dört gemi var. Yük miktarları ve makbuzlardaki tutarlar bilinmiyor. Ticaretin ne kadar değiştiğini söyleyemezsin.",
+        "explain": "Bir kentin baskıya verdiği yanıtı açıklamadan önce baskının varlığını bağımsız bir ölçüyle belirle. Önce yük miktarlarına, sonra ticaret yollarını değiştiren kararlara bak."
       }
-    ]
+    ],
+    "intro": "<a href=\"#iskele\">İskeleyle gümrüğün kayıtlarını karşılaştır.</a> Üçüncü satırı okunamaz hâle getir. Dördüncü gemiyi de muaf tut. Şimdi tahsilat sayısı için tek bir sayı mı, bir aralık mı verebilirsin?"
   },
   "wow": [
     {
@@ -70,8 +84,8 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
       "body": "Mukaddime, bir tarihsel haberin anlattığı olayın toplumun koşullarında mümkün olup olmadığını da sorgular."
     },
     {
-      "title": "Kurumlar insan yapımıdır",
-      "body": "Vico’nun araştırma yolu, hukuku ve dili onları üreten toplumsal etkinlikler üzerinden okur."
+      "title": "Dört kayıt, dört gemi mi?",
+      "body": "Bu örnekte dört farklı işaretimiz var. İşaretler silinseydi aynı gemi sabah ve akşam yanaşmış olabilirdi. Her gelişte açılan satırların sayısı, farklı gemilerin sayısını ancak ek bir koşulla verir."
     },
     {
       "title": "Tek karşı örneğin yeri",
@@ -79,14 +93,14 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "İki defter, iki hipotez",
-    "prompt": "Bir limanın vergi geliri düşüyor ve yönetici koalisyonu değişiyor. Hangisinin açıklamada nasıl yer aldığını sınamak için iki kayıt seç.",
+    "title": "Tek bir satır silinince",
+    "prompt": "Dört ayrı gemi geldi. İlk iki gemi ödeme yaptı. Üçüncü satır okunamıyor. Dördüncü geminin muafiyet kaydı var. Her gemi için ya tek tahsilat ya da muafiyet kaydediliyor. Kaç tahsilat yapılmış olabilir?",
     "steps": [
-      "Koalisyonun değiştiğini ve bunun ne zaman olduğunu ayrı bir olay dizisinde kaydet.",
-      "Aynı dönem için gelir serisini ve gelirle birlikte hareket eden alternatif etkenleri belirle.",
-      "Mümkünse baskıyı yaşayıp koalisyonu değişmeyen başka bir limanla karşılaştır."
+      "İlk iki tahsilat kesin. Dördüncü geminin muafiyeti o satırdan ödeme çıkmasını engelliyor.",
+      "Üçüncü satırda da muafiyet varsa toplam iki tahsilat var. O satır bir ödeme ise toplam üçe çıkar.",
+      "İki olasılığı ayırt etmek için aynı günün kasa kayıtlarında üçüncü geminin eşkenar dörtgen işaretini veya kaptanın makbuzunu ara."
     ],
-    "result": "Vergi gelirinin düşmeye başladığı tarihle koalisyondaki değişiklikleri aynı çizelgeye koy. Benzer gelir kaybı yaşayan fakat koalisyonu değişmeyen bir liman bulabilirsen, ekonomik baskının tek başına yeterli bir açıklama olup olmadığını da sınarsın. Olayların sırası, tek başına aralarındaki nedeni göstermez."
+    "result": "Gemi sayısı dört. Ödeme sayısı iki ya da üç. Kasaya giren toplam para için ayrıca tutarları bilmek gerekiyor. Kayıp satırı kendiliğinden sıfır saymak bu iki olasılıktan birini kanıtsız elemek olur."
   },
   "misconceptions": [
     {
@@ -132,34 +146,34 @@ window.ACELYA_DIGEST["ibn-haldun-ve-tarih-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Bir hanedan değişirken idari kayıt sürüyorsa hangi ayrım önem kazanır?",
+      "question": "Yeni hükümdarın ilk ayında aynı kâtipler aynı yöntemle kayıt tutuyor. Hangi çıkarım bu gözleme en yakın?",
       "options": [
-        "Koalisyon ile kurum ayrımı",
-        "Harita ile renk ayrımı",
-        "Mevsim ile saat ayrımı"
+        "Yönetim değişse de kayıt düzeni sürmüş olabilir.",
+        "Kâtipler aynı kaldığına göre yönetici ittifak da aynıdır.",
+        "Eski yöntem sürdüğüne göre vergi tutarı sabittir."
       ],
       "answer": 0,
-      "explanation": "Toplumsal bağın dönüşmesi ve idari düzenin sürmesi birlikte gözlenebilir."
+      "explanation": "Görevli adları ve kayıt yöntemi, aynı kurumun sürekliliği için ipucu verir. İttifakların ve ödemelerin ayrıca belgelenmesi gerekir."
     },
     {
-      "question": "Bir yanıtı sonuca göre adlandırmak hangi sorunu yaratabilir?",
+      "question": "Yalnız zenginleşen limanları seçip onların açtığı yolları başarılı yanıt sayıyorsun. Hangi sorun doğar?",
       "options": [
-        "Daha eski dil",
-        "Sonuçtan geriye seçim",
-        "Kayıt sayısını artırma"
+        "Yolların yapıldığı yılları kesinlikle bulamazsın.",
+        "Aynı yolu açıp yoksullaşan limanları baştan dışarıda bırakmış olursun.",
+        "Birden çok limanı inceleyince yerel kayıtlar kullanılamaz."
       ],
       "answer": 1,
-      "explanation": "Başarıya göre seçilen önceki olay, başarının bağımsız açıklaması olmayabilir."
+      "explanation": "Seçimi sonuca bakarak yaptığında açıklamanı sınayacak karşı örnekler baştan dışarıda kalabilir."
     },
     {
-      "question": "Bir özgürlük ilkesinin kimlerce kullanılabildiğini anlamak için hangi veri gerekir?",
+      "question": "Liman vergisine itiraz hakkını kimlerin kullanabildiğini araştırıyorsun. Hangi iki kayıt en doğrudan kanıtı sağlar?",
       "options": [
-        "Bir eserin kapak rengi",
-        "Başka çağın nüfusu",
-        "Kurallar ile uygulanma kayıtları"
+        "Gelir defteriyle liman girişleri",
+        "Hükümdar listesiyle vergi oranları",
+        "Başvuru kurallarıyla kabul ve ret kayıtları"
       ],
       "answer": 2,
-      "explanation": "Açıkça tanınan hak ve fiilen kullanılabilen hak ayrı kanıtlarla izlenir."
+      "explanation": "Bir hakkın kimlere tanındığını kurallar, kimlerin hangi karşılığı aldığını başvuru kayıtları gösterir."
     }
   ],
   "next": [
